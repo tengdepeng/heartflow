@@ -17,6 +17,14 @@ import {
 } from '../index'
 import type { Habit } from '../types'
 import type { StreakRecord } from '../streak-system'
+import { getLocalDateKey } from '../../../utils/time'
+
+/** 相对今天偏移 offset 天的本地日键 */
+function dayKey(offset: number): string {
+  const d = new Date()
+  d.setDate(d.getDate() + offset)
+  return getLocalDateKey(d)
+}
 
 // ============================================================
 // 预设库测试
@@ -170,7 +178,7 @@ describe('连续打卡系统', () => {
   })
 
   it('连续打卡应增加连续天数', () => {
-    const yesterday = new Date(Date.now() - 86400000).toISOString().split('T')[0]
+    const yesterday = dayKey(-1)
     tracker.recordCheckin('habit-1', '阅读', yesterday)
     const record = tracker.recordCheckin('habit-1', '阅读')
     expect(record.currentStreak).toBe(2)
@@ -192,8 +200,8 @@ describe('连续打卡系统', () => {
   })
 
   it('应正确更新最长连续天数', () => {
-    const yesterday = new Date(Date.now() - 86400000).toISOString().split('T')[0]
-    const twoDaysAgo = new Date(Date.now() - 2 * 86400000).toISOString().split('T')[0]
+    const yesterday = dayKey(-1)
+    const twoDaysAgo = dayKey(-2)
     tracker.recordCheckin('habit-1', '阅读', twoDaysAgo)
     tracker.recordCheckin('habit-1', '阅读', yesterday)
     const record = tracker.recordCheckin('habit-1', '阅读')
@@ -787,5 +795,116 @@ describe('核心 workshop 透传', () => {
     const morning = bridge.getRitualsByTime('morning')
     expect(morning.length).toBe(1)
     expect(morning[0].title).toBe('晨间')
+  })
+})
+
+// ============================================================
+// 三态打卡 + 负习惯（INCR-528）
+// ============================================================
+
+describe('三态打卡与负习惯', () => {
+  let bridge: ReturnType<typeof useDisciplineBridge>
+
+  beforeEach(() => {
+    bridge = useDisciplineBridge()
+    bridge.reset()
+    bridge.init()
+  })
+
+  it('跳过今日：落跳过标记、不计数、不计分、不解徽章', () => {
+    const habit = bridge.addHabit('阅读', '', '📖', 'easy', 'daily', 1)
+    habit.completedDates = [dayKey(-1)]
+    habit.streak = 1
+
+    const result = bridge.completeHabit(habit.id, 'skip')
+    expect(result).not.toBeNull()
+    expect(result!.status).toBe('skip')
+    expect(result!.totalPoints).toBe(0)
+    expect(result!.newlyUnlockedBadges).toHaveLength(0)
+
+    const updated = bridge.habits.value.find(h => h.id === habit.id)!
+    expect(updated.skippedDates).toContain(dayKey(0))
+    expect(updated.completedDates).not.toContain(dayKey(0))
+    expect(updated.totalCompleted).toBe(0)
+    // 跳过不改变连续天数
+    expect(updated.streak).toBe(1)
+  })
+
+  it('跳过幂等：同日重复跳过返回 null', () => {
+    const habit = bridge.addHabit('阅读', '', '📖', 'easy', 'daily', 1)
+    expect(bridge.completeHabit(habit.id, 'skip')).not.toBeNull()
+    expect(bridge.completeHabit(habit.id, 'skip')).toBeNull()
+  })
+
+  it('已完成后再跳过返回 null', () => {
+    const habit = bridge.addHabit('阅读', '', '📖', 'easy', 'daily', 1)
+    bridge.completeHabit(habit.id)
+    expect(bridge.completeHabit(habit.id, 'skip')).toBeNull()
+  })
+
+  it('当日先跳过后补做完成：以完成为准，移除跳过标记', () => {
+    const habit = bridge.addHabit('阅读', '', '📖', 'easy', 'daily', 1)
+    bridge.completeHabit(habit.id, 'skip')
+    const result = bridge.completeHabit(habit.id)
+    expect(result).not.toBeNull()
+    expect(result!.status).toBe('done')
+
+    const updated = bridge.habits.value.find(h => h.id === habit.id)!
+    expect(updated.completedDates).toContain(dayKey(0))
+    expect(updated.skippedDates ?? []).not.toContain(dayKey(0))
+    expect(updated.totalCompleted).toBe(1)
+  })
+
+  it('跳过日作桥接：不计数但不断连续', () => {
+    const habit = bridge.addHabit('阅读', '', '📖', 'easy', 'daily', 1)
+    // 前天完成、昨天跳过、今天完成 → 连续 = 2（前天 + 今天），昨天的跳过不计数
+    habit.completedDates = [dayKey(-2)]
+    habit.skippedDates = [dayKey(-1)]
+
+    bridge.completeHabit(habit.id)
+    const updated = bridge.habits.value.find(h => h.id === habit.id)!
+    expect(updated.streak).toBe(2)
+  })
+
+  it('clearHabitCheckin 应撤销今日完成并重算连续与总数', () => {
+    const habit = bridge.addHabit('阅读', '', '📖', 'easy', 'daily', 1)
+    bridge.completeHabit(habit.id)
+    expect(bridge.clearHabitCheckin(habit.id)).toBe(true)
+
+    const updated = bridge.habits.value.find(h => h.id === habit.id)!
+    expect(updated.completedDates).not.toContain(dayKey(0))
+    expect(updated.totalCompleted).toBe(0)
+    expect(updated.streak).toBe(0)
+  })
+
+  it('clearHabitCheckin 应撤销今日跳过', () => {
+    const habit = bridge.addHabit('阅读', '', '📖', 'easy', 'daily', 1)
+    bridge.completeHabit(habit.id, 'skip')
+    expect(bridge.clearHabitCheckin(habit.id)).toBe(true)
+
+    const updated = bridge.habits.value.find(h => h.id === habit.id)!
+    expect(updated.skippedDates ?? []).not.toContain(dayKey(0))
+  })
+
+  it('clearHabitCheckin 对无记录的习惯返回 false', () => {
+    const habit = bridge.addHabit('阅读', '', '📖', 'easy', 'daily', 1)
+    expect(bridge.clearHabitCheckin(habit.id)).toBe(false)
+  })
+
+  describe('负习惯（戒除型）', () => {
+    it('addHabit 支持创建负习惯', () => {
+      const habit = bridge.addHabit('不喝奶茶', '戒除含糖饮料', '🚫', 'medium', 'daily', 1, undefined, true)
+      expect(habit.isNegative).toBe(true)
+      expect(habit.skippedDates).toEqual([])
+    })
+
+    it('负习惯打卡语义为「今日守住」，正常计分并进连续', () => {
+      const habit = bridge.addHabit('不抽烟', '', '🚭', 'hard', 'daily', 1, undefined, true)
+      const result = bridge.completeHabit(habit.id)
+      expect(result).not.toBeNull()
+      expect(result!.habit.totalCompleted).toBe(1)
+      expect(result!.streak.currentStreak).toBe(1)
+      expect(result!.totalPoints).toBeGreaterThan(0)
+    })
   })
 })

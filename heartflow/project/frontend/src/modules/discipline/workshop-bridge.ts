@@ -8,7 +8,7 @@
 // ============================================================
 
 import { ref } from 'vue'
-import type { Habit, DisciplineChallenge, DailyRitual } from './types'
+import type { Habit, DisciplineChallenge, DailyRitual, HabitCheckinStatus } from './types'
 import { HABIT_DIFFICULTY_META } from './types'
 import { getLocalDateKey } from '../../utils/time'
 import { useDisciplineWorkshop } from './workshop'
@@ -60,6 +60,26 @@ export interface HabitCompletionResult {
   newlyUnlockedBadges: AchievementBadge[]
   bundleCompletions: { bundle: HabitBundle; bonus: number }[]
   totalPoints: number
+  /** 本次打卡状态：完成 / 跳过（跳过不计分、不解徽章） */
+  status: HabitCheckinStatus
+}
+
+/** 三态打卡：跳过时若无既有连续记录，返回零值记录占位，避免空引用 */
+function emptyStreakRecord(habitId: string, habitName: string): StreakRecord {
+  return {
+    habitId,
+    habitName,
+    currentStreak: 0,
+    longestStreak: 0,
+    totalCheckins: 0,
+    monthlyCheckins: 0,
+    weeklyCheckins: 0,
+    lastCheckinDate: null,
+    streakHistory: [],
+    completionRate: 0,
+    level: 'bronze',
+    daysToNextLevel: 3,
+  }
 }
 
 export interface DisciplineStats {
@@ -167,21 +187,34 @@ export function useDisciplineBridge() {
   // ============================================================
 
   /**
-   * 完成习惯（增强版）：
-   * 1. 调用 workshop 完成习惯
-   * 2. 更新连续打卡记录
-   * 3. 检测并解锁徽章
-   * 4. 检测习惯组合完成
-   * 5. 计算积分奖励
-   * 6. 持久化状态
+   * 完成习惯（增强版，三态）：
+   * - status='done'：1) workshop 打卡 2) 更新连续 3) 解锁徽章 4) 组合奖励 5) 计分 6) 持久化
+   * - status='skip'：仅落「跳过」标记；不计分、不解徽章、不更新连续（连续链不断）
    */
-  function completeHabit(habitId: string): HabitCompletionResult | null {
+  function completeHabit(
+    habitId: string,
+    status: HabitCheckinStatus = 'done',
+  ): HabitCompletionResult | null {
     const habit = workshop.habits.value.find(h => h.id === habitId)
     if (!habit || !habit.enabled) return null
 
     // 1. 完成习惯
-    const success = workshop.completeHabit(habitId)
+    const success = workshop.completeHabit(habitId, status)
     if (!success) return null
+
+    // 跳过：不计分、不解徽章、不更新连续记录
+    if (status === 'skip') {
+      saveBridgeState()
+      const streak = streakTracker.getStreak(habitId) ?? emptyStreakRecord(habitId, habit.title)
+      return {
+        habit: { ...habit },
+        streak,
+        newlyUnlockedBadges: [],
+        bundleCompletions: [],
+        totalPoints: 0,
+        status: 'skip',
+      }
+    }
 
     // 2. 更新连续打卡
     const streak = streakTracker.recordCheckin(habitId, habit.title)
@@ -225,6 +258,7 @@ export function useDisciplineBridge() {
       newlyUnlockedBadges: newlyUnlocked,
       bundleCompletions,
       totalPoints,
+      status: 'done',
     }
   }
 
@@ -622,6 +656,7 @@ export function useDisciplineBridge() {
     toggleHabit: workshop.toggleHabit,
     removeHabit: workshop.removeHabit,
     updateHabit: workshop.updateHabit,
+    clearHabitCheckin: workshop.clearHabitCheckin,
     getTodayHabits: workshop.getTodayHabits,
     getHabitStats: workshop.getHabitStats,
     createChallenge: workshop.createChallenge,

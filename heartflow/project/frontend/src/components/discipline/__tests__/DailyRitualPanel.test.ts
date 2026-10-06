@@ -7,6 +7,7 @@ import { mount } from '@vue/test-utils'
 import { ref } from 'vue'
 import type { DailyRitual } from '../../../modules/discipline/types'
 import type { RitualTemplate } from '../../../modules/discipline/preset-library'
+import { getLocalDateKey } from '../../../utils/time'
 
 const mockRituals = ref<DailyRitual[]>([])
 const mockCreateRitual = vi.fn()
@@ -30,7 +31,8 @@ vi.mock('../../../modules/discipline/workshop-bridge', () => ({
   }),
 }))
 
-const today = new Date().toISOString().split('T')[0]
+// 业务「今天」按本地日历日（与面板判定口径一致）
+const today = getLocalDateKey(new Date())
 
 async function getWrapper() {
   const { default: DailyRitualPanel } = await import('../DailyRitualPanel.vue')

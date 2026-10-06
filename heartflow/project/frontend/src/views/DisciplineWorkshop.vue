@@ -60,25 +60,52 @@
         <div
           v-for="habit in todayHabits"
           :key="habit.id"
-          :class="['habit-card', { completed: isHabitCompletedToday(habit) }]"
+          :class="['habit-card', {
+            completed: isHabitCompletedToday(habit),
+            skipped: isHabitSkippedToday(habit),
+            negative: habit.isNegative,
+          }]"
         >
           <div class="habit-info">
             <span class="habit-icon">{{ getHabitIcon(habit) }}</span>
             <div class="habit-detail">
-              <span class="habit-name">{{ habit.title }}</span>
+              <span class="habit-name">
+                {{ habit.title }}
+                <span v-if="habit.isNegative" class="habit-negative-tag" title="戒除型习惯：目标是「不做」">戒除</span>
+              </span>
               <span class="habit-streak">
-                🔥 {{ habit.streak }} 天连续
+                🔥 {{ habit.streak }} 天{{ habit.isNegative ? '连续守住' : '连续' }}
                 <span v-if="habit.bestStreak > 0" class="best-streak">（最佳 {{ habit.bestStreak }} 天）</span>
+                <span v-if="isHabitSkippedToday(habit)" class="habit-skip-hint">· 今日已跳过（不断连续）</span>
               </span>
             </div>
           </div>
-          <button
-            :class="['habit-check-btn', { done: isHabitCompletedToday(habit) }]"
-            @click="toggleHabit(habit)"
-            :disabled="isHabitCompletedToday(habit)"
-          >
-            {{ isHabitCompletedToday(habit) ? '✓ 已完成' : '打卡' }}
-          </button>
+          <div class="habit-actions">
+            <button
+              :class="['habit-check-btn', { done: isHabitCompletedToday(habit) }]"
+              @click="toggleHabit(habit)"
+              :disabled="isHabitCompletedToday(habit) || isHabitSkippedToday(habit)"
+            >
+              {{ isHabitCompletedToday(habit)
+                ? (habit.isNegative ? '✓ 已守住' : '✓ 已完成')
+                : (habit.isNegative ? '今日守住' : '打卡') }}
+            </button>
+            <button
+              :class="['habit-skip-btn', { skipped: isHabitSkippedToday(habit) }]"
+              @click="skipHabit(habit)"
+              :disabled="isHabitCompletedToday(habit) || isHabitSkippedToday(habit)"
+            >
+              {{ isHabitSkippedToday(habit) ? '⏭ 已跳过' : '跳过' }}
+            </button>
+            <button
+              v-if="isHabitCompletedToday(habit) || isHabitSkippedToday(habit)"
+              class="habit-undo-btn"
+              title="撤销今日打卡 / 跳过"
+              @click="undoHabitCheckin(habit)"
+            >
+              撤销
+            </button>
+          </div>
           <label class="habit-auto" :title="'完成一次专注（计时器）后自动打卡此习惯'">
             <input
               type="checkbox"
@@ -498,6 +525,12 @@ function isHabitCompletedToday(habit: Habit): boolean {
   return habit.completedDates.includes(today)
 }
 
+function isHabitSkippedToday(habit: Habit): boolean {
+  // 跳过 = 主动选择「今天特殊」：不计分、不解徽章，但连续链不断
+  const today = getLocalDateKey()
+  return (habit.skippedDates ?? []).includes(today)
+}
+
 function getHabitCategory(habit: Habit): string {
   return habitCategoryMap.value[habit.title] || 'productivity'
 }
@@ -572,8 +605,21 @@ function diffLabel(d: HabitDifficulty): string {
 }
 
 function toggleHabit(habit: Habit) {
-  if (isHabitCompletedToday(habit)) return
+  if (isHabitCompletedToday(habit) || isHabitSkippedToday(habit)) return
   bridge.completeHabit(habit.id)
+  loadData()
+}
+
+/** 三态打卡：跳过今日（不计分、不解徽章、不断连续） */
+function skipHabit(habit: Habit) {
+  if (isHabitCompletedToday(habit) || isHabitSkippedToday(habit)) return
+  bridge.completeHabit(habit.id, 'skip')
+  loadData()
+}
+
+/** 撤销今日打卡 / 跳过，回退到「未完成」 */
+function undoHabitCheckin(habit: Habit) {
+  bridge.clearHabitCheckin(habit.id)
   loadData()
 }
 
@@ -671,18 +717,27 @@ onMounted(() => {
 .habit-list { display: flex; flex-direction: column; gap: 0.75rem; }
 .habit-card {
   display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 0.5rem;
   padding: 1rem; border-radius: 10px;
   background: var(--bg-surface, rgba(255, 255, 255, 0.03));
   border: 1px solid var(--border, #334155);
   transition: all 0.2s;
 }
 .habit-card.completed { opacity: 0.7; border-color: rgba(16, 185, 129, 0.3); }
+.habit-card.skipped { border-color: rgba(148, 163, 184, 0.4); }
+.habit-card.negative { border-left: 3px solid #e07a5f; }
 .habit-info { display: flex; align-items: center; gap: 0.75rem; }
 .habit-icon { font-size: 1.25rem; }
 .habit-detail { display: flex; flex-direction: column; }
-.habit-name { font-weight: 600; color: var(--text-primary, #e8e0d8); }
+.habit-name { font-weight: 600; color: var(--text-primary, #e8e0d8); display: inline-flex; align-items: center; gap: 0.4rem; }
+.habit-negative-tag {
+  padding: 0.05rem 0.4rem; border-radius: 999px; font-size: 0.65rem; font-weight: 600;
+  color: #e07a5f; border: 1px solid rgba(224, 122, 95, 0.4); background: rgba(224, 122, 95, 0.12);
+}
 .habit-streak { font-size: 0.8rem; color: var(--text-muted, rgba(232, 224, 216, 0.44)); }
 .best-streak { color: var(--accent, #d4a574); }
+.habit-skip-hint { color: #94a3b8; }
+.habit-actions { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
 .habit-check-btn {
   padding: 0.5rem 1.25rem; border-radius: 8px; border: 1px solid var(--accent, #d4a574);
   background: transparent; cursor: pointer; color: var(--accent, #d4a574);
@@ -691,6 +746,20 @@ onMounted(() => {
 .habit-check-btn:hover:not(:disabled) { background: rgba(245, 158, 11, 0.15); }
 .habit-check-btn.done { background: rgba(16, 185, 129, 0.15); border-color: #10b981; color: #10b981; cursor: default; }
 .habit-check-btn:disabled { cursor: not-allowed; }
+.habit-skip-btn {
+  padding: 0.5rem 0.9rem; border-radius: 8px; border: 1px solid var(--border, #334155);
+  background: transparent; cursor: pointer; color: var(--text-muted, rgba(232, 224, 216, 0.6));
+  font-size: 0.8rem; font-weight: 600; transition: all 0.2s;
+}
+.habit-skip-btn:hover:not(:disabled) { border-color: #94a3b8; color: #cbd5e1; }
+.habit-skip-btn.skipped { border-color: #94a3b8; color: #cbd5e1; background: rgba(148, 163, 184, 0.12); cursor: default; }
+.habit-skip-btn:disabled { cursor: not-allowed; }
+.habit-undo-btn {
+  padding: 0.35rem 0.6rem; border-radius: 8px; border: 1px dashed var(--border, #334155);
+  background: transparent; cursor: pointer; color: var(--text-muted, rgba(232, 224, 216, 0.44));
+  font-size: 0.72rem; transition: all 0.2s;
+}
+.habit-undo-btn:hover { border-color: #e07a5f; color: #e07a5f; }
 
 .habit-auto {
   display: inline-flex; align-items: center; gap: 0.35rem;

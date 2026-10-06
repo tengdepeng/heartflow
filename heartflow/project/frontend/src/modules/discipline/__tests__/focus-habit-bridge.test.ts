@@ -6,9 +6,11 @@ import { createMockStorage } from '../../../engine/storage/__tests__/test-utils'
 import { useDisciplineWorkshop } from '../workshop'
 import { useDisciplineBridge } from '../workshop-bridge'
 import { autoCheckInFocusHabits } from '../focus-habit-bridge'
+import { getLocalDateKey } from '../../../utils/time'
 
 function today(): string {
-  return new Date().toISOString().split('T')[0]
+  // 业务「今天」按本地日历日（与 completeHabit 写入口径一致）
+  return getLocalDateKey(new Date())
 }
 
 describe('计时↔习惯直连 · 专注完成自动打卡', () => {

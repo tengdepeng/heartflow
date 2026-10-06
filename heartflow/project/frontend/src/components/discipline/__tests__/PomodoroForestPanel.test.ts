@@ -2,6 +2,7 @@ import { describe, it, expect, vi } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { createMockStorage } from '../../../engine/storage/__tests__/test-utils'
 import { invalidateCache } from '../../../engine/storage/core'
+import { getLocalDateKey } from '../../../utils/time'
 
 const INTERRUPTIONS_KEY = 'hf:discipline:interruptions'
 const TASKS_KEY = 'hf:tasks'
@@ -92,7 +93,8 @@ describe('PomodoroForestPanel 番茄树园', () => {
   })
 
   it('展示既有中断记录', async () => {
-    const todayIso = new Date().toISOString().slice(0, 10)
+    // 业务「今天」按本地日历日（与面板统计口径一致）
+    const todayIso = getLocalDateKey(new Date())
     const wrapper = await mountPanel({
       [INTERRUPTIONS_KEY]: [{
         id: 'i1',

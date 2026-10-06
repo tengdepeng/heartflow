@@ -68,6 +68,7 @@ vi.mock('../../modules/discipline/workshop-bridge', () => ({
     BUNDLE_PRESETS: [{ name: '晨间唤醒', habitIds: [], bonusMultiplier: 1.2 }],
     createBundleFromPreset: mockCreateBundleFromPreset,
     completeHabit: vi.fn(),
+    clearHabitCheckin: vi.fn(),
     createHabitFromTemplate: vi.fn(),
     createChallengeFromTemplate: vi.fn(),
     createChallenge: mockCreateChallenge,

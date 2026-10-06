@@ -4,7 +4,7 @@
 // ============================================================
 
 import { ref } from 'vue'
-import type { Habit, HabitDifficulty, HabitFrequency, DisciplineChallenge, DailyRitual } from './types'
+import type { Habit, HabitDifficulty, HabitFrequency, DisciplineChallenge, DailyRitual, HabitCheckinStatus } from './types'
 import { HABIT_DIFFICULTY_META, DISCIPLINE_STORAGE_KEYS } from './types'
 import { getLocalDateKey } from '../../utils/time'
 import { storage } from '../../engine/storage'
@@ -14,7 +14,12 @@ function generateId(): string {
 }
 
 function loadHabits(): Habit[] {
-  try { return JSON.parse(storage.getKV<string>(DISCIPLINE_STORAGE_KEYS.habits, '[]')) } catch { return [] }
+  try {
+    const parsed = JSON.parse(storage.getKV<string>(DISCIPLINE_STORAGE_KEYS.habits, '[]'))
+    if (!Array.isArray(parsed)) return []
+    // 归一化：旧数据无 skippedDates 字段，补齐为数组，避免三态逻辑读到 undefined
+    return parsed.map((h: Habit) => ({ ...h, skippedDates: Array.isArray(h.skippedDates) ? h.skippedDates : [] }))
+  } catch { return [] }
 }
 function saveHabits(data: Habit[]) { storage.setKV(DISCIPLINE_STORAGE_KEYS.habits, JSON.stringify(data)) }
 
@@ -44,27 +49,63 @@ export function useDisciplineWorkshop() {
   function addHabit(
     title: string, description: string, icon: string,
     difficulty: HabitDifficulty, frequency: HabitFrequency,
-    target: number, customFrequency?: string,
+    target: number, customFrequency?: string, isNegative = false,
   ): Habit {
     const habit: Habit = {
       id: generateId(), title, description, icon, difficulty, frequency, customFrequency,
       target, streak: 0, bestStreak: 0, totalCompleted: 0,
-      enabled: true, createdAt: new Date().toISOString(), completedDates: [],
+      enabled: true, createdAt: new Date().toISOString(), completedDates: [], skippedDates: [],
+      isNegative,
     }
     habits.value = [...habits.value, habit]
     saveHabits(habits.value)
     return habit
   }
 
-  function completeHabit(id: string): boolean {
+  /**
+   * 打卡（三态）：`done` 完成 / `skip` 跳过。
+   * - done：计数 + 进连续 + 计分资格；若当日曾跳过则改为完成
+   * - skip：不计分、不断连续（跳过日仅作连续链的"桥接"）
+   * 幂等：当日已有同类记录则返回 false。
+   */
+  function completeHabit(id: string, status: HabitCheckinStatus = 'done'): boolean {
     const habit = habits.value.find(h => h.id === id)
     if (!habit || !habit.enabled) return false
     const today = todayStr()
+    const skipped = habit.skippedDates ?? []
+
+    if (status === 'skip') {
+      if (habit.completedDates.includes(today) || skipped.includes(today)) return false
+      habit.skippedDates = [...skipped, today]
+      habits.value = [...habits.value]
+      saveHabits(habits.value)
+      return true
+    }
+
     if (habit.completedDates.includes(today)) return false // 今天已完成
     habit.completedDates = [...habit.completedDates, today]
+    // 当日先跳过、后补做完成：以完成为准，移除跳过标记
+    if (skipped.includes(today)) habit.skippedDates = skipped.filter(d => d !== today)
     habit.totalCompleted++
-    habit.streak = calculateStreak(habit.completedDates)
+    habit.streak = calculateStreak(habit.completedDates, habit.skippedDates ?? [])
     habit.bestStreak = Math.max(habit.bestStreak, habit.streak)
+    habits.value = [...habits.value]
+    saveHabits(habits.value)
+    return true
+  }
+
+  /** 撤销今日打卡/跳过（三态误操作回退）；重算连续与总完成数。 */
+  function clearHabitCheckin(id: string): boolean {
+    const habit = habits.value.find(h => h.id === id)
+    if (!habit) return false
+    const today = todayStr()
+    const wasDone = habit.completedDates.includes(today)
+    const wasSkipped = (habit.skippedDates ?? []).includes(today)
+    if (!wasDone && !wasSkipped) return false
+    habit.completedDates = habit.completedDates.filter(d => d !== today)
+    habit.skippedDates = (habit.skippedDates ?? []).filter(d => d !== today)
+    if (wasDone) habit.totalCompleted = Math.max(0, habit.totalCompleted - 1)
+    habit.streak = calculateStreak(habit.completedDates, habit.skippedDates ?? [])
     habits.value = [...habits.value]
     saveHabits(habits.value)
     return true
@@ -168,7 +209,7 @@ export function useDisciplineWorkshop() {
 
   return {
     habits, challenges, rituals,
-    addHabit, completeHabit, toggleHabit, removeHabit, updateHabit,
+    addHabit, completeHabit, clearHabitCheckin, toggleHabit, removeHabit, updateHabit,
     getTodayHabits, getHabitStats,
     createChallenge, advanceChallengeDay, getActiveChallenges,
     addRitual, completeRitual, getRitualsByTime,
@@ -176,18 +217,44 @@ export function useDisciplineWorkshop() {
 }
 
 // ---- 辅助 ----
-function calculateStreak(dates: string[]): number {
-  if (dates.length === 0) return 0
-  const sorted = [...new Set(dates)].sort().reverse()
-  let streak = 1
-  const today = new Date()
-  const firstDate = new Date(sorted[0])
-  if (Math.abs(today.getTime() - firstDate.getTime()) > 2 * 86400000) return 0
-  for (let i = 1; i < sorted.length; i++) {
-    const prev = new Date(sorted[i - 1])
-    const curr = new Date(sorted[i])
-    if (Math.round((prev.getTime() - curr.getTime()) / 86400000) === 1) streak++
-    else break
+
+/** 本地日键 → 天数序号（以 UTC 解析纯日期，规避时区偏移） */
+function dayKeyToOrdinal(key: string): number {
+  const [y, m, d] = key.split('-').map(Number)
+  return Math.floor(Date.UTC(y, (m || 1) - 1, d || 1) / 86400000)
+}
+
+function ordinalToDayKey(ordinal: number): string {
+  const dt = new Date(ordinal * 86400000)
+  const y = dt.getUTCFullYear()
+  const m = String(dt.getUTCMonth() + 1).padStart(2, '0')
+  const d = String(dt.getUTCDate()).padStart(2, '0')
+  return `${y}-${m}-${d}`
+}
+
+/**
+ * 计算连续天数（对齐三态打卡）：
+ * - 完成日计数；
+ * - 跳过日作「桥接」：不计数，但不断链；
+ * - 今天尚未记录不算断链（当日仍可补打卡）。
+ * 自今天回溯，遇到既非完成也非跳过的空缺即停。
+ */
+function calculateStreak(dates: string[], skippedDates: string[] = []): number {
+  const done = new Set(dates)
+  if (done.size === 0) return 0
+  const skipped = new Set(skippedDates)
+  const todayOrdinal = dayKeyToOrdinal(todayStr())
+  let streak = 0
+  for (let i = 0; i < 3660; i++) {
+    const key = ordinalToDayKey(todayOrdinal - i)
+    if (done.has(key)) {
+      streak++
+    } else if (skipped.has(key) || i === 0) {
+      // 跳过日桥接连续链；今天未记录则视为「尚可补打」，均不计数也不断链
+      continue
+    } else {
+      break
+    }
   }
   return streak
 }

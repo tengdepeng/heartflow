@@ -9,6 +9,14 @@ export type HabitDifficulty = 'easy' | 'medium' | 'hard' | 'extreme'
 /** 习惯频率 */
 export type HabitFrequency = 'daily' | 'weekly' | 'monthly' | 'custom'
 
+/**
+ * 打卡状态（三态，对齐 Streaks）：
+ * - `done` 完成：计数、进连续、计分、可解徽章
+ * - `skip` 跳过：主动选择（今天特殊），**不计分、不解徽章、不断连续**
+ * - 未记录 = 未完成（当日无任何记录）
+ */
+export type HabitCheckinStatus = 'done' | 'skip'
+
 /** 习惯记录 */
 export interface Habit {
   id: string
@@ -35,6 +43,17 @@ export interface Habit {
   createdAt: string
   /** 完成记录日期 */
   completedDates: string[]
+  /**
+   * 跳过记录日期（本地日键）。跳过 = 主动选择"今天特殊"，不计分、不解徽章，
+   * 且**不断连续**（连续天数按完成日累计，跳过日仅作"桥接"不使链断裂）。
+   * 旧数据可能缺省，读取时需归一化为数组。
+   */
+  skippedDates?: string[]
+  /**
+   * 是否戒除型习惯（负习惯）：目标是「不做」某行为（如戒烟、不喝奶茶）。
+   * 打卡语义为"今日守住了"，连续天数即"连续守住天数"。
+   */
+  isNegative?: boolean
   /** 计时↔习惯直连：专注会话（mode==='focus'）完成后是否自动打卡此习惯。默认关闭，用户显式开启。 */
   autoCheckInOnFocus?: boolean
 }
