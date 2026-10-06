@@ -42,6 +42,16 @@ const mockCreateChallenge = vi.fn()
 const mockStreaks = ref<any[]>([])
 const mockRituals = ref<any[]>([])
 const mockGetTopStreaks = vi.fn((_limit: number = 10) => mockStreaks.value)
+// INCR-537：打卡日历适配层（自律工坊习惯 → 成长庭院 HabitLike 形状）
+const mockHabitsToCalendarLikes = vi.fn((habits: any[]) =>
+  habits.map(h => ({
+    id: h.id,
+    text: h.title,
+    streak: h.streak ?? 0,
+    streakPct: 0,
+    ticks: [...(h.completedDates ?? [])].sort(),
+  })),
+)
 vi.mock('../../modules/discipline/workshop-bridge', () => ({
   useDisciplineBridge: () => ({
     init: vi.fn(),
@@ -92,6 +102,7 @@ vi.mock('../../modules/discipline/workshop-bridge', () => ({
   }),
   getHabitTemplatesByCategory: () => [],
   getChallengeTemplatesByDifficulty: () => [],
+  habitsToCalendarLikes: mockHabitsToCalendarLikes,
 }))
 
 // ---- 模拟 modules/tasks（四象限看板引擎；importOriginal 保留 buildQuadrantBoard 等计算用于真实分类） ----
@@ -527,5 +538,57 @@ describe('集成：每日仪式 + 健康度建议（INCR-441）', () => {
     expect(wrapper.text()).toContain('自律大师')
     expect(wrapper.text()).toContain('继续保持，你已经是自律的榜样')
     expect(wrapper.find('.health-suggestions').exists()).toBe(true)
+  })
+})
+
+// =============================================================
+// 集成：打卡日历热力图（INCR-537：复用成长庭院 HabitCalendarPanel，零引擎改动）
+// =============================================================
+
+describe('集成：打卡日历热力图（INCR-537）', () => {
+  beforeEach(() => {
+    vi.clearAllMocks()
+    mockHabits.value = []
+  })
+
+  async function switchToCalendar(wrapper: any) {
+    const tab = wrapper.findAll('.dw-tab').find((t: any) => t.text().includes('打卡日历'))
+    expect(tab).toBeTruthy()
+    await tab.trigger('click')
+    await wrapper.vm.$nextTick()
+  }
+
+  it('标签导航包含打卡日历', async () => {
+    const wrapper = await getWrapper()
+    expect(wrapper.findAll('.dw-tab').some((t: any) => t.text().includes('打卡日历'))).toBe(true)
+  })
+
+  it('默认页不渲染，切至打卡日历后挂载面板并显示本房间空态', async () => {
+    const wrapper = await getWrapper()
+    expect(wrapper.find('.hcp-panel').exists()).toBe(false)
+    await switchToCalendar(wrapper)
+    expect(wrapper.find('.hcp-panel').exists()).toBe(true)
+    expect(wrapper.text()).toContain('打卡日历')
+    // 空态文案应为自律工坊口径，而非成长庭院默认文案
+    expect(wrapper.text()).toContain('自律工坊尚未立下习惯')
+    expect(wrapper.find('.hcp-badge-neutral').exists()).toBe(true)
+  })
+
+  it('有习惯时经适配层映射为热图与维度统计（完成日计命中）', async () => {
+    mockHabits.value = [
+      {
+        id: 'h1', title: '晨跑', icon: '🏃', enabled: true, streak: 3,
+        bestStreak: 5, frequency: 'daily', createdAt: '2026-01-01',
+        completedDates: ['2026-09-08', '2026-09-07'], skippedDates: [],
+        targetDays: 7, autoCheckInOnFocus: false, area: 'body', difficulty: 'normal',
+      },
+    ]
+    const wrapper = await getWrapper()
+    await switchToCalendar(wrapper)
+    expect(mockHabitsToCalendarLikes).toHaveBeenCalled()
+    expect(wrapper.find('.hcp-dim').exists()).toBe(true)
+    expect(wrapper.text()).toContain('晨跑')
+    expect(wrapper.text()).toContain('2 次')
+    expect(wrapper.text()).toContain('🔥 3 天')
   })
 })

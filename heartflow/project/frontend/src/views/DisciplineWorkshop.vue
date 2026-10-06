@@ -342,6 +342,14 @@
         </div>
       </div>
     </section>
+    <!-- 打卡日历（成长庭院·HabitCalendarPanel 复用上盘：近 28 天热图 + 维度统计，INCR-537） -->
+    <section v-if="activeTab === 'calendar'" data-enter class="dw-section">
+      <HabitCalendarPanel
+        :habits="calendarHabits"
+        empty-text="自律工坊尚未立下习惯。先在「今日打卡」里完成一次，这里便会铺开一张近 28 天的热力图，记录每一日的坚持。"
+      />
+    </section>
+
     <!-- 番茄树园 -->
     <section v-if="activeTab === 'forest'" data-enter class="dw-section">
       <PomodoroForestPanel />
@@ -383,10 +391,11 @@ import HabitPredictorPanel from '../components/HabitPredictorPanel.vue'
 import type { Habit, DisciplineChallenge, HabitDifficulty } from '../modules/discipline/types'
 import { STREAK_LEVELS } from '../modules/discipline'
 import type { StreakLevel } from '../modules/discipline'
-import { getHabitTemplatesByCategory, getChallengeTemplatesByDifficulty } from '../modules/discipline/workshop-bridge'
+import { getHabitTemplatesByCategory, getChallengeTemplatesByDifficulty, habitsToCalendarLikes } from '../modules/discipline/workshop-bridge'
 import type { HabitTemplate, ChallengeTemplate } from '../modules/discipline/preset-library'
 import PomodoroForestPanel from '../components/discipline/PomodoroForestPanel.vue'
 import DailyRitualPanel from '../components/discipline/DailyRitualPanel.vue'
+import HabitCalendarPanel from '../components/HabitCalendarPanel.vue'
 import MeditationStudio from '../components/MeditationStudio.vue'
 import ChallengeAdvisorPanel from '../components/ChallengeAdvisorPanel.vue'
 import type { ChallengeRecommendation } from '../modules/discipline/challenge-recommender'
@@ -410,6 +419,7 @@ const tabs = [
   { key: 'challenges', icon: '⚔️', label: '挑战赛' },
   { key: 'badges', icon: '🏅', label: '徽章墙' },
   { key: 'stats', icon: '📊', label: '统计' },
+  { key: 'calendar', icon: '🗓', label: '打卡日历' },
   { key: 'forest', icon: '🌳', label: '番茄树园' },
   { key: 'meditation', icon: '🧘', label: '冥想工坊' },
   { key: 'tasks', icon: '🗂️', label: '任务看板' },
@@ -476,6 +486,9 @@ const todayHabits = ref<Habit[]>([])
 const activeChallenges = ref<DisciplineChallenge[]>([])
 const allBadges = ref<any[]>([])
 const unlockedBadges = computed(() => allBadges.value.filter(b => b.unlocked))
+
+// 打卡日历数据（INCR-537）：自律工坊习惯 → 日历面板所需形状（跳过日不计入打卡命中）
+const calendarHabits = computed(() => habitsToCalendarLikes(bridge.habits.value))
 
 // 最长连续打卡
 const topStreakCount = computed(() => {

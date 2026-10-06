@@ -30,10 +30,12 @@ export {
   useDisciplineBridge,
   getHabitTemplatesByCategory,
   getChallengeTemplatesByDifficulty,
+  habitsToCalendarLikes,
 } from './workshop-bridge'
 export type {
   HabitCompletionResult,
   DisciplineStats,
+  HabitCalendarLike,
 } from './workshop-bridge'
 
 // ---- 预设库 ----

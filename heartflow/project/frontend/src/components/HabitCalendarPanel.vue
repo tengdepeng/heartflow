@@ -13,7 +13,7 @@
 
     <!-- 空态 -->
     <p v-if="habits.length === 0" class="hcp-empty">
-      成长庭院尚未种下习惯。先在习惯追踪里补上一次打卡，这里便会铺开一张近 28 天的热力图，记录每一日的坚持。
+      {{ emptyText }}
     </p>
 
     <template v-if="habits.length > 0">
@@ -78,10 +78,14 @@ import {
   toLocalDate,
 } from '../modules/garden/habit-calendar'
 
-const props = defineProps<{
+const props = withDefaults(defineProps<{
   habits: HabitLike[]
   now?: Date
-}>()
+  /** 空态文案；默认成长庭院口径，其他房间（如自律工坊）可覆写 */
+  emptyText?: string
+}>(), {
+  emptyText: '成长庭院尚未种下习惯。先在习惯追踪里补上一次打卡，这里便会铺开一张近 28 天的热力图，记录每一日的坚持。',
+})
 
 const DOW = ['日', '一', '二', '三', '四', '五', '六']
 const dowLabels = ref(DOW)

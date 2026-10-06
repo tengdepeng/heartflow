@@ -713,3 +713,36 @@ export function getChallengeTemplatesByDifficulty(
 ): ChallengeTemplate[] {
   return CHALLENGE_TEMPLATES.filter(t => t.difficulty === difficulty)
 }
+
+// ============================================================
+// 打卡日历适配（INCR-537）
+// ============================================================
+
+/**
+ * 打卡日历所需的最小习惯形状。以结构化类型表达，结构兼容成长庭院的
+ * `HabitLike`，从而避免 discipline → garden 的跨域类型耦合。
+ */
+export interface HabitCalendarLike {
+  id: string
+  text: string
+  streak: number
+  streakPct: number
+  ticks: string[]
+}
+
+/**
+ * 把自律工坊习惯映射为打卡日历数据（INCR-537）。
+ * - `ticks` 仅取完成日（`completedDates`）：跳过是「今天特殊」，不算打卡命中；
+ * - 负习惯的「守住日」同样落在 `completedDates`，语义上即一次成功打卡；
+ * - `ticks` 升序排序，保证日历引擎按末位取「最近打卡日期」正确；
+ * - `streakPct` 沿用成长庭院口径（连续 30 天 = 100%）。
+ */
+export function habitsToCalendarLikes(habits: Habit[]): HabitCalendarLike[] {
+  return habits.map(h => ({
+    id: h.id,
+    text: h.title,
+    streak: h.streak,
+    streakPct: Math.min(Math.round((h.streak * 100) / 30), 100),
+    ticks: [...h.completedDates].sort(),
+  }))
+}
