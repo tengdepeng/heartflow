@@ -491,6 +491,96 @@
         </div>
       </div>
     </Transition></Teleport>
+
+    <!-- 低摩擦速记（INCR-548）：悬浮入口 + 「选人 · 类型 · 一句话」三步面板 -->
+    <button
+      v-if="rel.persons.value.length > 0"
+      type="button"
+      class="ql-fab"
+      data-test="quicklog-fab"
+      aria-label="快速记录互动"
+      @click="openQuickLog"
+    >
+      <span class="ql-fab-icon">&#x270D;&#xFE0F;</span>
+      <span class="ql-fab-text">速记</span>
+    </button>
+
+    <Teleport to="body"><Transition name="modal">
+      <div v-if="showQuickLog" class="modal-overlay" data-test="quicklog-overlay" @click.self="closeQuickLog">
+        <div class="modal-card ql-card">
+          <h3>快速记录</h3>
+          <p class="ql-sub">选人 · 选类型 · 一句话，十秒记完</p>
+
+          <div class="ql-block">
+            <label class="ql-label">记录谁</label>
+            <div class="ql-persons" data-test="quicklog-persons">
+              <button
+                v-for="p in quickCandidates"
+                :key="p.id"
+                type="button"
+                class="ql-person"
+                :class="{ active: quickDraft.personId === p.id }"
+                :data-test="'quicklog-person-' + p.id"
+                @click="pickQuickPerson(p.id)"
+              >
+                <span class="ql-avatar" :style="{ background: p.color || '#d4a574' }">{{ p.name.slice(0, 1) }}</span>
+                <span class="ql-person-name">{{ p.name }}</span>
+              </button>
+            </div>
+            <button
+              v-if="quickHasMore"
+              type="button"
+              class="ql-more"
+              data-test="quicklog-more"
+              @click="quickShowAll = true"
+            >展开全部（{{ rel.persons.value.length }}）</button>
+          </div>
+
+          <div class="ql-block">
+            <label class="ql-label">怎么联系</label>
+            <div class="ql-kinds" data-test="quicklog-kinds">
+              <button
+                v-for="k in QUICK_LOG_KINDS"
+                :key="k"
+                type="button"
+                class="ql-kind"
+                :class="{ active: quickDraft.kind === k }"
+                :data-test="'quicklog-kind-' + k"
+                @click="pickQuickKind(k)"
+              >{{ quickLogKindIcon(k) }} {{ quickLogKindLabel(k) }}</button>
+            </div>
+          </div>
+
+          <div class="ql-block">
+            <label class="ql-label">一句话</label>
+            <textarea
+              v-model="quickDraft.summary"
+              class="ql-summary"
+              data-test="quicklog-summary"
+              rows="2"
+              placeholder="聊了些什么？（例如：聊到最近换了工作）"
+              @input="quickSaved = false"
+            />
+          </div>
+
+          <div class="ql-actions">
+            <span v-if="quickSaved" class="ql-saved" data-test="quicklog-saved">&#x2713; 已记录</span>
+            <button type="button" class="btn-cancel" @click="closeQuickLog">关闭</button>
+            <button type="button" class="btn-save" data-test="quicklog-save" :disabled="!quickCanSave" @click="saveQuickLog">记下</button>
+          </div>
+
+          <div v-if="quickRecent.length > 0" class="ql-recent" data-test="quicklog-recent">
+            <span class="ql-recent-title">最近记录</span>
+            <div v-for="r in quickRecent" :key="r.id" class="ql-recent-item" data-test="quicklog-recent-item">
+              <span class="ql-recent-kind">{{ r.kindIcon }}</span>
+              <span class="ql-recent-name">{{ r.personName }}</span>
+              <span class="ql-recent-summary">{{ r.summary }}</span>
+              <span class="ql-recent-day">{{ r.dayLabel }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </Transition></Teleport>
     </RoomLayout>
   </div>
 </template>
@@ -516,6 +606,16 @@ import {
 } from '../modules/relation/relation-circles'
 import { promptsFor } from '../modules/relation/relation-prompts'
 import type { PromptLine } from '../modules/relation/relation-prompts'
+import {
+  QUICK_LOG_KINDS,
+  emptyQuickLogDraft,
+  normalizeQuickLogDraft,
+  quickLogValid,
+  quickLogKindLabel,
+  quickLogKindIcon,
+  recentLogPersons,
+  recentLogEntries,
+} from '../modules/relation/relation-quick-log'
 import { useInteractionJournal, useAnniversaries } from '../modules/relation/interaction-journal'
 import {
   CADENCE_PRESETS,
@@ -679,6 +779,63 @@ const personCards = computed<PersonCardVM[]>(() =>
 const promptOpenId = ref<string | null>(null)
 function togglePrompt(id: string) {
   promptOpenId.value = promptOpenId.value === id ? null : id
+}
+
+// ============================================================
+// 低摩擦互动速记（INCR-548）
+// 「选人 + 类型 + 一句话」三步；本地记录，不联网、不预设情绪。
+// ============================================================
+const showQuickLog = ref(false)
+const quickDraft = reactive(emptyQuickLogDraft())
+const quickShowAll = ref(false)
+/** 刚保存成功的提示（再次操作即清除） */
+const quickSaved = ref(false)
+
+/** 速记候选：最近互动过的在前，其余按亲密度；默认 8 个，可展开全部 */
+const quickCandidates = computed(() =>
+  recentLogPersons(rel.persons.value, journal.interactions.value, quickShowAll.value ? rel.persons.value.length : 8),
+)
+
+/** 候选是否被截断（用于「展开全部」按钮） */
+const quickHasMore = computed(() => rel.persons.value.length > 8 && !quickShowAll.value)
+
+/** 最近记录回显（最多 5 条，带人物名与相对日） */
+const quickRecent = computed(() =>
+  recentLogEntries(journal.interactions.value, rel.persons.value, new Date(), 5),
+)
+
+const quickCanSave = computed(() => quickLogValid(quickDraft))
+
+function openQuickLog() {
+  Object.assign(quickDraft, emptyQuickLogDraft())
+  quickShowAll.value = false
+  quickSaved.value = false
+  showQuickLog.value = true
+}
+
+function closeQuickLog() {
+  showQuickLog.value = false
+}
+
+function pickQuickPerson(id: string) {
+  quickDraft.personId = quickDraft.personId === id ? null : id
+  quickSaved.value = false
+}
+
+function pickQuickKind(kind: (typeof QUICK_LOG_KINDS)[number]) {
+  quickDraft.kind = kind
+  quickSaved.value = false
+}
+
+function saveQuickLog() {
+  const norm = normalizeQuickLogDraft(quickDraft)
+  if (!norm) return
+  journal.recordInteraction(norm.personId, norm.kind, 'neutral', norm.summary)
+  // 同步 lastContact，保持概览「最近联系」与节奏/触达口径一致
+  rel.update(norm.personId, { lastContact: new Date().toISOString() })
+  Object.assign(quickDraft, emptyQuickLogDraft())
+  quickShowAll.value = false
+  quickSaved.value = true
 }
 
 // ============================================================
@@ -2368,4 +2525,227 @@ function savePerson() {
   }
 }
 :deep(.room-layout){position:relative;z-index:1}
+
+/* ============================================================
+   低摩擦速记（INCR-548）
+   ============================================================ */
+.ql-fab {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 900;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(var(--accent-rgb), 0.3);
+  background: linear-gradient(180deg, rgba(46, 38, 30, 0.98), rgba(28, 23, 18, 0.98));
+  color: var(--accent);
+  font-family: inherit;
+  font-size: 13px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.ql-fab:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+}
+
+.ql-fab-icon {
+  font-size: 15px;
+}
+
+.ql-card {
+  width: 420px;
+}
+
+.ql-sub {
+  margin: -6px 0 0;
+  text-align: center;
+  font-size: 11px;
+  color: var(--text-dim);
+  letter-spacing: 0.5px;
+}
+
+.ql-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ql-label {
+  font-size: 11px;
+  color: var(--text-dim);
+  letter-spacing: 1px;
+}
+
+.ql-persons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ql-person {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px 4px 4px;
+  border-radius: 999px;
+  border: 1px solid rgba(var(--accent-rgb), 0.08);
+  background: transparent;
+  color: var(--text-dim);
+  font-family: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.ql-person:hover {
+  border-color: rgba(var(--accent-rgb), 0.2);
+  color: rgba(var(--text-primary-rgb), 0.7);
+}
+
+.ql-person.active {
+  border-color: rgba(var(--accent-rgb), 0.4);
+  background: rgba(var(--accent-rgb), 0.12);
+  color: var(--accent);
+}
+
+.ql-avatar {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  color: #fff;
+}
+
+.ql-more {
+  align-self: flex-start;
+  padding: 2px 8px;
+  border-radius: 6px;
+  border: none;
+  background: transparent;
+  color: var(--text-dim);
+  font-size: 11px;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.ql-more:hover {
+  color: var(--accent);
+}
+
+.ql-kinds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ql-kind {
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(var(--accent-rgb), 0.08);
+  background: transparent;
+  color: var(--text-dim);
+  font-family: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.ql-kind:hover {
+  border-color: rgba(var(--accent-rgb), 0.2);
+}
+
+.ql-kind.active {
+  border-color: rgba(var(--accent-rgb), 0.4);
+  background: rgba(var(--accent-rgb), 0.12);
+  color: var(--accent);
+}
+
+.ql-summary {
+  padding: 10px 12px;
+  border: 1px solid rgba(var(--accent-rgb), 0.1);
+  border-radius: 10px;
+  background: var(--card-bg);
+  color: rgba(var(--text-primary-rgb), 0.75);
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+  resize: vertical;
+  transition: border-color 0.2s;
+}
+
+.ql-summary:focus {
+  border-color: rgba(var(--accent-rgb), 0.25);
+}
+
+.ql-summary::placeholder {
+  color: rgba(var(--text-primary-rgb), 0.18);
+}
+
+.ql-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.ql-saved {
+  margin-right: auto;
+  font-size: 12px;
+  color: #34d399;
+}
+
+.ql-recent {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border-top: 1px solid rgba(var(--accent-rgb), 0.08);
+  padding-top: 12px;
+}
+
+.ql-recent-title {
+  font-size: 11px;
+  color: var(--text-dim);
+  letter-spacing: 1px;
+}
+
+.ql-recent-item {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.ql-recent-kind {
+  flex: none;
+}
+
+.ql-recent-name {
+  flex: none;
+  color: rgba(var(--text-primary-rgb), 0.7);
+}
+
+.ql-recent-summary {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-dim);
+}
+
+.ql-recent-day {
+  flex: none;
+  font-size: 11px;
+  color: rgba(var(--text-primary-rgb), 0.35);
+}
 </style>

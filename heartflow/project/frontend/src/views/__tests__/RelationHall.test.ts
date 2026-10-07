@@ -1022,4 +1022,144 @@ describe('RelationHall 视图', () => {
       expect(wrapper.find('[data-test="card-prompts"]').exists()).toBe(false)
     })
   })
+
+  // ============================================================
+  // 集成：低摩擦互动速记（INCR-548）
+  // ============================================================
+
+  describe('集成：低摩擦速记', () => {
+    function mkPerson(over: Record<string, any> = {}) {
+      return {
+        id: 'p1',
+        name: '张三',
+        relation: 'friend',
+        color: '#7c5cfc',
+        closeness: 0.5,
+        notes: '',
+        importantDates: [],
+        tags: [],
+        createdAt: '2026-01-01T00:00:00.000Z',
+        updatedAt: '2026-01-01T00:00:00.000Z',
+        ...over,
+      }
+    }
+    /** 速记面板经 Teleport 到 body；取最后一个避免跨用例残留干扰 */
+    function quickOverlay(): HTMLElement | null {
+      const all = document.querySelectorAll('[data-test="quicklog-overlay"]')
+      return all.length ? (all[all.length - 1] as HTMLElement) : null
+    }
+    async function openPanel(wrapper: any) {
+      await wrapper.find('[data-test="quicklog-fab"]').trigger('click')
+      await wrapper.vm.$nextTick()
+      return quickOverlay()!
+    }
+
+    beforeEach(() => {
+      // 恢复为读 mockStore，并清空跨用例残留（既有用例 setKV 写入的键）
+      mockGetKV.mockImplementation((_key: string, def: any) => mockStore[_key] ?? def)
+      for (const k of Object.keys(mockStore)) delete mockStore[k]
+    })
+
+    it('无人物时不渲染速记悬浮按钮', async () => {
+      const wrapper = await getWrapper()
+      expect(wrapper.find('[data-test="quicklog-fab"]').exists()).toBe(false)
+    })
+
+    it('有人物时渲染速记悬浮按钮并可打开面板', async () => {
+      mockPersons.value = [mkPerson()]
+      const wrapper = await getWrapper()
+      await wrapper.vm.$nextTick()
+      expect(wrapper.find('[data-test="quicklog-fab"]').exists()).toBe(true)
+
+      const overlay = await openPanel(wrapper)
+      expect(overlay).not.toBeNull()
+      expect(overlay.textContent).toContain('快速记录')
+    })
+
+    it('面板展示候选人物与全部速记类型', async () => {
+      mockPersons.value = [mkPerson(), mkPerson({ id: 'p2', name: '李四' })]
+      const wrapper = await getWrapper()
+      await wrapper.vm.$nextTick()
+      const overlay = await openPanel(wrapper)
+
+      expect(overlay.querySelectorAll('[data-test^="quicklog-person-"]')).toHaveLength(2)
+      // 7 类速记类型（QUICK_LOG_KINDS）
+      expect(overlay.querySelectorAll('[data-test^="quicklog-kind-"]')).toHaveLength(7)
+    })
+
+    it('未选人或未填一句话时「记下」按钮禁用', async () => {
+      mockPersons.value = [mkPerson()]
+      const wrapper = await getWrapper()
+      await wrapper.vm.$nextTick()
+      const overlay = await openPanel(wrapper)
+
+      const save = overlay.querySelector('[data-test="quicklog-save"]') as HTMLButtonElement
+      expect(save.disabled).toBe(true)
+
+      // 只选人仍禁用
+      ;(overlay.querySelector('[data-test="quicklog-person-p1"]') as HTMLButtonElement).click()
+      await wrapper.vm.$nextTick()
+      expect(save.disabled).toBe(true)
+    })
+
+    it('选人 + 类型 + 一句话 → 记下落库并提示已记录', async () => {
+      mockPersons.value = [mkPerson()]
+      const wrapper = await getWrapper()
+      await wrapper.vm.$nextTick()
+      const overlay = await openPanel(wrapper)
+
+      ;(overlay.querySelector('[data-test="quicklog-person-p1"]') as HTMLButtonElement).click()
+      ;(overlay.querySelector('[data-test="quicklog-kind-call"]') as HTMLButtonElement).click()
+      const summary = overlay.querySelector('[data-test="quicklog-summary"]') as HTMLTextAreaElement
+      summary.value = '  聊了最近的近况  '
+      summary.dispatchEvent(new Event('input'))
+      await wrapper.vm.$nextTick()
+
+      const save = overlay.querySelector('[data-test="quicklog-save"]') as HTMLButtonElement
+      expect(save.disabled).toBe(false)
+      save.click()
+      await wrapper.vm.$nextTick()
+
+      const stored = mockStore['hf:relation_interactions']
+      expect(stored).toHaveLength(1)
+      expect(stored[0].personId).toBe('p1')
+      expect(stored[0].kind).toBe('call')
+      expect(stored[0].mood).toBe('neutral')
+      expect(stored[0].summary).toBe('聊了最近的近况')
+
+      // 已记录提示 + 最近记录出现新条目
+      expect(overlay.querySelector('[data-test="quicklog-saved"]')).not.toBeNull()
+      const recent = overlay.querySelectorAll('[data-test="quicklog-recent-item"]')
+      expect(recent).toHaveLength(1)
+      expect(recent[0].textContent).toContain('张三')
+      expect(recent[0].textContent).toContain('聊了最近的近况')
+    })
+
+    it('打开面板即回显已有最近记录', async () => {
+      mockPersons.value = [mkPerson()]
+      mockStore['hf:relation_interactions'] = [
+        { id: 'i1', personId: 'p1', kind: 'meal', date: new Date().toISOString(), mood: 'neutral', summary: '一起吃了饭', tags: [], createdAt: new Date().toISOString() },
+      ]
+      const wrapper = await getWrapper()
+      await wrapper.vm.$nextTick()
+      const overlay = await openPanel(wrapper)
+
+      const recent = overlay.querySelectorAll('[data-test="quicklog-recent-item"]')
+      expect(recent).toHaveLength(1)
+      expect(recent[0].textContent).toContain('一起吃了饭')
+      expect(recent[0].textContent).toContain('今天')
+    })
+
+    it('超过 8 人时可展开全部候选', async () => {
+      mockPersons.value = Array.from({ length: 10 }, (_, i) => mkPerson({ id: `p${i}`, name: `人${i}` }))
+      const wrapper = await getWrapper()
+      await wrapper.vm.$nextTick()
+      const overlay = await openPanel(wrapper)
+
+      expect(overlay.querySelectorAll('[data-test^="quicklog-person-"]')).toHaveLength(8)
+      ;(overlay.querySelector('[data-test="quicklog-more"]') as HTMLButtonElement).click()
+      await wrapper.vm.$nextTick()
+      expect(overlay.querySelectorAll('[data-test^="quicklog-person-"]')).toHaveLength(10)
+    })
+  })
 })

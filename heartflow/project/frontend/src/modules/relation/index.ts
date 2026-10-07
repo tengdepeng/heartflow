@@ -151,6 +151,20 @@ export {
 } from './relation-prompts'
 export type { PromptKind, PromptLine, PromptContext } from './relation-prompts'
 
+// ---- 低摩擦互动速记（INCR-548）----
+export {
+  QUICK_LOG_KINDS,
+  emptyQuickLogDraft,
+  quickLogValid,
+  normalizeQuickLogDraft,
+  quickLogKindLabel,
+  quickLogKindIcon,
+  recentLogPersons,
+  recentLogEntries,
+  relativeDayLabel,
+} from './relation-quick-log'
+export type { QuickLogDraft, NormalizedQuickLog, QuickLogRecentItem } from './relation-quick-log'
+
 // ---- 视图桥接层 (P21-6) ----
 export { useBondBridge } from './bond-bridge'
 export type {

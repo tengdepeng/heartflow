@@ -41,6 +41,7 @@ import {
 } from './relation-decay'
 import { buildTierBoard, summarizeTiers, type TierMember, type TierBoard } from './relation-tiers'
 import { buildCircleBoard, normalizeCircles, type CircleBoard } from './relation-circles'
+import { normalizeQuickLogDraft } from './relation-quick-log'
 import { useEffect } from '../constitution/use-effect'
 
 export type {
@@ -607,6 +608,23 @@ export function useBondBridge() {
     return journal.recordInteraction(personId, kind, mood, summary, tags, duration, location)
   }
 
+  /**
+   * 低摩擦速记（INCR-548）：只给「人 + 类型 + 一句话」，情绪默认 neutral。
+   * 记录同时刷新 lastContact，保持概览「最近联系」与节奏/触达口径一致。
+   */
+  function quickLog(personId: string, kind: InteractionKind, summary: string): InteractionEntry | null {
+    const normalized = normalizeQuickLogDraft({ personId, kind, summary })
+    if (!normalized) return null
+    const entry = journal.recordInteraction(
+      normalized.personId,
+      normalized.kind,
+      'neutral',
+      normalized.summary,
+    )
+    relationModule.update(normalized.personId, { lastContact: entry.date })
+    return entry
+  }
+
   /** 创建纪念日 */
   function createAnniversary(
     personId: string,
@@ -706,6 +724,7 @@ export function useBondBridge() {
     focusPerson,
     clearFocus,
     recordInteraction,
+    quickLog,
     createAnniversary,
     createSeat,
     markDeceased,
