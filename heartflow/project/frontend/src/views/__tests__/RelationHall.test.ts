@@ -955,4 +955,71 @@ describe('RelationHall 视图', () => {
       expect(mockPersons.value[0].circles).toEqual(['前同事', '大学同学', '读书会'])
     })
   })
+
+  // ============================================================
+  // 集成：聊点什么 / 会话建议（INCR-546）
+  // ============================================================
+
+  describe('集成：聊点什么', () => {
+    function mkPerson(over: Record<string, any> = {}) {
+      return {
+        id: 'p1',
+        name: '张三',
+        relation: 'friend',
+        color: '#7c5cfc',
+        closeness: 0.5,
+        notes: '',
+        importantDates: [],
+        tags: [],
+        createdAt: '2026-01-01T00:00:00.000Z',
+        updatedAt: '2026-01-01T00:00:00.000Z',
+        ...over,
+      }
+    }
+
+    it('卡片展示「聊点什么」按钮且默认收起', async () => {
+      mockPersons.value = [mkPerson()]
+      const wrapper = await getWrapper()
+      await wrapper.vm.$nextTick()
+      expect(wrapper.find('[data-test="prompt-toggle"]').exists()).toBe(true)
+      expect(wrapper.find('[data-test="card-prompts"]').exists()).toBe(false)
+    })
+
+    it('点击展开显示开场与话题建议', async () => {
+      mockPersons.value = [mkPerson()]
+      const wrapper = await getWrapper()
+      await wrapper.vm.$nextTick()
+      await wrapper.find('[data-test="prompt-toggle"]').trigger('click')
+      await wrapper.vm.$nextTick()
+      const panel = wrapper.find('[data-test="card-prompts"]')
+      expect(panel.exists()).toBe(true)
+      expect(panel.text()).toContain('开场')
+      expect(panel.text()).toContain('话题')
+      // 无任何数据时兜底开场
+      expect(panel.find('[data-test="prompt-opener"]').text()).toContain('最近有什么新鲜事')
+    })
+
+    it('带标签的人展示共同兴趣话题', async () => {
+      mockPersons.value = [mkPerson({ tags: ['摄影'] })]
+      const wrapper = await getWrapper()
+      await wrapper.vm.$nextTick()
+      await wrapper.find('[data-test="prompt-toggle"]').trigger('click')
+      await wrapper.vm.$nextTick()
+      const topics = wrapper.findAll('[data-test="prompt-topic"]')
+      expect(topics.some((t) => t.text().includes('摄影'))).toBe(true)
+    })
+
+    it('再次点击收起建议', async () => {
+      mockPersons.value = [mkPerson()]
+      const wrapper = await getWrapper()
+      await wrapper.vm.$nextTick()
+      const toggle = wrapper.find('[data-test="prompt-toggle"]')
+      await toggle.trigger('click')
+      await wrapper.vm.$nextTick()
+      expect(wrapper.find('[data-test="card-prompts"]').exists()).toBe(true)
+      await toggle.trigger('click')
+      await wrapper.vm.$nextTick()
+      expect(wrapper.find('[data-test="card-prompts"]').exists()).toBe(false)
+    })
+  })
 })

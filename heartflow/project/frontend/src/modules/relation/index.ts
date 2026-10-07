@@ -139,6 +139,18 @@ export {
 } from './relation-circles'
 export type { CircleGroup, CircleBoard } from './relation-circles'
 
+// ---- 会话开场 / 跟进建议（INCR-546）----
+export {
+  LONG_GAP_DAYS,
+  PROMPT_ANNIVERSARY_WINDOW,
+  FOLLOWUP_WINDOW_DAYS,
+  suggestOpeners,
+  suggestTopics,
+  followUpFor,
+  promptsFor,
+} from './relation-prompts'
+export type { PromptKind, PromptLine, PromptContext } from './relation-prompts'
+
 // ---- 视图桥接层 (P21-6) ----
 export { useBondBridge } from './bond-bridge'
 export type {

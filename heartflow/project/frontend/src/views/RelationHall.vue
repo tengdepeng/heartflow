@@ -283,6 +283,33 @@
             {{ d.label }}: {{ d.date }}
           </span>
         </div>
+        <!-- 聊点什么（INCR-546）：本地模板化开场/话题/跟进，非联网 AI -->
+        <button
+          type="button"
+          class="card-prompt-toggle"
+          data-test="prompt-toggle"
+          :aria-expanded="promptOpenId === card.person.id"
+          @click.stop="togglePrompt(card.person.id)"
+        >
+          <span class="cpt-icon">&#x1F4A1;</span>
+          <span class="cpt-text">聊点什么</span>
+        </button>
+        <div v-if="promptOpenId === card.person.id" class="card-prompts" data-test="card-prompts">
+          <div v-if="card.followUp" class="cp-followup" data-test="prompt-followup">
+            <span class="cp-tag">{{ card.followUp.source }}</span>
+            <span class="cp-line">{{ card.followUp.text }}</span>
+          </div>
+          <div v-if="card.openers.length > 0" class="cp-group">
+            <span class="cp-group-title">开场</span>
+            <span v-for="(o, i) in card.openers" :key="'o' + i" class="cp-line" data-test="prompt-opener">
+              <span class="cp-tag">{{ o.source }}</span>{{ o.text }}
+            </span>
+          </div>
+          <div v-if="card.topics.length > 0" class="cp-group">
+            <span class="cp-group-title">话题</span>
+            <span v-for="(t, i) in card.topics" :key="'t' + i" class="cp-chip" data-test="prompt-topic">{{ t.text }}</span>
+          </div>
+        </div>
         <button class="card-del" @click.stop="rel.remove(card.person.id)">×</button>
       </div>
     </div>
@@ -487,6 +514,8 @@ import {
   filterByCircle,
   normalizeCircles,
 } from '../modules/relation/relation-circles'
+import { promptsFor } from '../modules/relation/relation-prompts'
+import type { PromptLine } from '../modules/relation/relation-prompts'
 import { useInteractionJournal, useAnniversaries } from '../modules/relation/interaction-journal'
 import {
   CADENCE_PRESETS,
@@ -616,25 +645,41 @@ const cadenceSummary = computed(() =>
   summarizeCadence(buildCadenceBoard(rel.persons.value, journal.interactions.value)),
 )
 
-/** 卡片视图模型：人物 + 已设节奏的状态（未设节奏为 null）+ 档案摘要行 + 圈子 */
+/** 卡片视图模型：人物 + 已设节奏的状态（未设节奏为 null）+ 档案摘要行 + 圈子 + 会话建议 */
 interface PersonCardVM {
   person: Person
   cadence: CadenceStatus | null
   profile: ProfileLine[]
   circles: string[]
+  openers: PromptLine[]
+  topics: PromptLine[]
+  followUp: PromptLine | null
 }
 
 const personCards = computed<PersonCardVM[]>(() =>
   filteredPersons.value.map((person) => {
     const status = cadenceByPerson.value.get(person.id)
+    const prompts = promptsFor(person, {
+      interactions: journal.interactions.value,
+      anniversaries: anniversaries.anniversaries.value,
+    })
     return {
       person,
       cadence: status && status.state !== 'none' ? status : null,
       profile: profileLines(person.profile).slice(0, 3),
       circles: normalizeCircles(person.circles),
+      openers: prompts.openers,
+      topics: prompts.topics,
+      followUp: prompts.followUp,
     }
   }),
 )
+
+/** 「聊点什么」展开的卡片 id（同一时刻只展开一张） */
+const promptOpenId = ref<string | null>(null)
+function togglePrompt(id: string) {
+  promptOpenId.value = promptOpenId.value === id ? null : id
+}
 
 // ============================================================
 // 今日触达（INCR-541）
@@ -1391,6 +1436,98 @@ function savePerson() {
 .circle-more {
   font-size: 10px;
   color: var(--text-faint);
+}
+
+/* ---- 聊点什么（INCR-546） ---- */
+.card-prompt-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 8px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(var(--accent-rgb), 0.14);
+  background: rgba(var(--accent-rgb), 0.04);
+  color: var(--text-dim);
+  font-size: 10px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.card-prompt-toggle:hover {
+  border-color: rgba(var(--accent-rgb), 0.3);
+  color: var(--accent);
+}
+
+.card-prompt-toggle[aria-expanded='true'] {
+  background: rgba(var(--accent-rgb), 0.1);
+  border-color: rgba(var(--accent-rgb), 0.3);
+  color: var(--accent);
+}
+
+.cpt-icon {
+  font-size: 11px;
+  line-height: 1;
+}
+
+.card-prompts {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 10px;
+  border-radius: 10px;
+  background: rgba(var(--accent-rgb), 0.04);
+  border: 1px solid rgba(var(--accent-rgb), 0.1);
+}
+
+.cp-followup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed rgba(var(--accent-rgb), 0.14);
+}
+
+.cp-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.cp-group-title {
+  font-size: 10px;
+  color: var(--accent);
+  opacity: 0.8;
+  min-width: 24px;
+}
+
+.cp-tag {
+  display: inline-block;
+  font-size: 9px;
+  padding: 1px 6px;
+  margin-right: 5px;
+  border-radius: 999px;
+  background: rgba(var(--accent-rgb), 0.1);
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.cp-line {
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--text-secondary, var(--text-dim));
+}
+
+.cp-chip {
+  font-size: 10px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(var(--text-primary-rgb), 0.05);
+  color: var(--text-dim);
+  border: 1px solid rgba(var(--text-primary-rgb), 0.06);
 }
 
 .card-del {
