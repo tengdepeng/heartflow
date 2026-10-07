@@ -153,6 +153,42 @@
       </div>
     </div>
 
+    <!-- 可能的重复（INCR-549）：同名 / 姓名相近 / 联系方式相同的联系人，确认后合并 -->
+    <section
+      v-if="duplicateCandidates.length > 0"
+      class="rh-dupes"
+      data-test="dupe-section"
+      aria-label="可能的重复联系人"
+    >
+      <div class="rd-head">
+        <span class="rd-title">&#x1F50D; 可能的重复</span>
+        <span class="rd-sub">同名或资料相近，确认后合并</span>
+        <span class="rd-count">{{ duplicateCandidates.length }}</span>
+      </div>
+      <div class="rd-list">
+        <div
+          v-for="c in duplicateCandidates"
+          :key="c.aId + '-' + c.bId"
+          class="rd-item"
+          data-test="dupe-item"
+        >
+          <span
+            class="rd-level"
+            :style="{ color: DUP_LEVEL_META[c.level].color, borderColor: DUP_LEVEL_META[c.level].color + '33' }"
+          >{{ DUP_LEVEL_META[c.level].label }}</span>
+          <span class="rd-names">{{ c.aName }} · {{ c.bName }}</span>
+          <span class="rd-reasons">{{ c.reasons.join(' / ') }}</span>
+          <span class="rd-score">{{ c.score }}</span>
+          <button
+            type="button"
+            class="rd-merge"
+            data-test="dupe-merge"
+            @click="confirmMerge(c)"
+          >合并</button>
+        </div>
+      </div>
+    </section>
+
     <!-- 关系网络图 SVG 径向布局 -->
     <div class="rh-network" v-if="rel.persons.value.length > 0">
       <div class="net-center-label">羁绊之网</div>
@@ -581,6 +617,30 @@
         </div>
       </div>
     </Transition></Teleport>
+
+    <!-- 合并确认（INCR-549）：先展示保留方与并入方，用户确认后再迁移 -->
+    <Teleport to="body"><Transition name="modal">
+      <div v-if="mergeTarget && mergePlan" class="modal-overlay" data-test="merge-overlay" @click.self="mergeTarget = null">
+        <div class="modal-card rd-merge-card">
+          <h3>合并联系人</h3>
+          <p class="rd-merge-sub">将「{{ mergePlan.drop.name }}」并入「{{ mergePlan.keep.name }}」，互动与纪念日一并迁移。</p>
+          <div class="rd-merge-row">
+            <span class="rd-merge-tag keep">保留</span>
+            <span class="rd-merge-name">{{ mergePlan.keep.name }}</span>
+            <span class="rd-merge-note">资料更完整</span>
+          </div>
+          <div class="rd-merge-row">
+            <span class="rd-merge-tag drop">并入</span>
+            <span class="rd-merge-name">{{ mergePlan.drop.name }}</span>
+            <span class="rd-merge-note">合并后删除</span>
+          </div>
+          <div class="modal-actions">
+            <button type="button" class="btn-cancel" @click="mergeTarget = null">取消</button>
+            <button type="button" class="btn-save" data-test="merge-confirm" @click="doMerge">确认合并</button>
+          </div>
+        </div>
+      </div>
+    </Transition></Teleport>
     </RoomLayout>
   </div>
 </template>
@@ -617,6 +677,13 @@ import {
   recentLogEntries,
 } from '../modules/relation/relation-quick-log'
 import { useInteractionJournal, useAnniversaries } from '../modules/relation/interaction-journal'
+import {
+  DUP_LEVEL_META,
+  findDuplicates,
+  suggestKeeper,
+  mergePersons,
+} from '../modules/relation/relation-dedupe'
+import type { DuplicateCandidate } from '../modules/relation/relation-dedupe'
 import {
   CADENCE_PRESETS,
   computeCadenceStatus,
@@ -836,6 +903,45 @@ function saveQuickLog() {
   Object.assign(quickDraft, emptyQuickLogDraft())
   quickShowAll.value = false
   quickSaved.value = true
+}
+
+// ============================================================
+// 重复联系人检测 / 合并（INCR-549）
+// 检测同名 / 姓名相近 / 联系方式相同；须用户确认后才合并。
+// ============================================================
+/** 可能的重复候选（按相似度降序） */
+const duplicateCandidates = computed<DuplicateCandidate[]>(() =>
+  findDuplicates(rel.persons.value),
+)
+
+/** 待确认合并的候选 */
+const mergeTarget = ref<DuplicateCandidate | null>(null)
+
+/** 合并计划：保留方 / 并入方（资料更丰富者保留） */
+const mergePlan = computed(() => {
+  if (!mergeTarget.value) return null
+  const a = rel.persons.value.find((p) => p.id === mergeTarget.value!.aId)
+  const b = rel.persons.value.find((p) => p.id === mergeTarget.value!.bId)
+  if (!a || !b) return null
+  return suggestKeeper(a, b)
+})
+
+function confirmMerge(c: DuplicateCandidate) {
+  mergeTarget.value = c
+}
+
+function doMerge() {
+  const plan = mergePlan.value
+  if (!plan) {
+    mergeTarget.value = null
+    return
+  }
+  const { keep, drop } = plan
+  journal.reassignPersonId(drop.id, keep.id)
+  anniversaries.reassignPersonId(drop.id, keep.id)
+  rel.replace(mergePersons(keep, drop))
+  rel.remove(drop.id)
+  mergeTarget.value = null
 }
 
 // ============================================================
@@ -2488,6 +2594,75 @@ function savePerson() {
 .rh-circle-filter:hover { border-color: rgba(var(--accent-rgb), 0.2); color: rgba(var(--text-primary-rgb), 0.6); }
 .rh-circle-filter.active { background: rgba(var(--accent-rgb), 0.1); border-color: rgba(var(--accent-rgb), 0.3); color: var(--accent); }
 .rcf-n { font-size: 10px; opacity: 0.7; }
+
+/* ============================================================
+   重复联系人检测 / 合并（INCR-549）
+   ============================================================ */
+.rh-dupes {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(var(--accent-rgb), 0.1);
+  background: rgba(var(--accent-rgb), 0.03);
+}
+.rd-head { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+.rd-title { font-size: 13px; color: var(--text-primary); }
+.rd-sub { font-size: 11px; color: var(--text-dim); }
+.rd-count {
+  margin-left: auto;
+  font-size: 11px;
+  padding: 1px 8px;
+  border-radius: 8px;
+  background: rgba(var(--accent-rgb), 0.12);
+  color: var(--accent);
+}
+.rd-list { display: flex; flex-direction: column; gap: 6px; }
+.rd-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.02);
+  font-size: 12px;
+}
+.rd-level {
+  font-size: 10px;
+  padding: 1px 6px;
+  border-radius: 6px;
+  border: 1px solid;
+  flex-shrink: 0;
+}
+.rd-names { color: var(--text-primary); }
+.rd-reasons { color: var(--text-dim); font-size: 11px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rd-score { margin-left: auto; font-size: 11px; color: var(--text-dim); }
+.rd-merge {
+  flex-shrink: 0;
+  padding: 3px 12px;
+  border-radius: 6px;
+  border: 1px solid rgba(var(--accent-rgb), 0.25);
+  background: transparent;
+  color: var(--accent);
+  font-size: 11px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.2s;
+  min-height: 26px;
+}
+.rd-merge:hover { background: rgba(var(--accent-rgb), 0.12); }
+.rd-merge-card { max-width: 380px; }
+.rd-merge-sub { font-size: 12px; color: var(--text-dim); margin: 6px 0 12px; line-height: 1.5; }
+.rd-merge-row { display: flex; align-items: center; gap: 8px; padding: 6px 0; font-size: 13px; }
+.rd-merge-tag {
+  font-size: 10px;
+  padding: 1px 8px;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+.rd-merge-tag.keep { background: rgba(52, 211, 153, 0.15); color: #34d399; }
+.rd-merge-tag.drop { background: rgba(148, 163, 184, 0.15); color: #94a3b8; }
+.rd-merge-name { color: var(--text-primary); }
+.rd-merge-note { margin-left: auto; font-size: 11px; color: var(--text-dim); }
 
 /* 480px: 极紧凑 — 窄屏 */
 @media (max-width: 480px) {

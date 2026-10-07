@@ -165,6 +165,21 @@ export {
 } from './relation-quick-log'
 export type { QuickLogDraft, NormalizedQuickLog, QuickLogRecentItem } from './relation-quick-log'
 
+// ---- 重复联系人检测 / 合并（INCR-549）----
+export {
+  DUP_LEVEL_META,
+  DUP_THRESHOLD,
+  normalizeName,
+  nameSimilarity,
+  dupLevelOf,
+  personSimilarity,
+  findDuplicates,
+  richnessOf,
+  suggestKeeper,
+  mergePersons,
+} from './relation-dedupe'
+export type { DupLevel, DuplicateCandidate } from './relation-dedupe'
+
 // ---- 视图桥接层 (P21-6) ----
 export { useBondBridge } from './bond-bridge'
 export type {

@@ -67,6 +67,10 @@ vi.mock('../../modules/relation', () => ({
       const p = mockPersons.value.find((x: any) => x.id === id)
       if (p) Object.assign(p, data)
     },
+    replace: (person: any) => {
+      const idx = mockPersons.value.findIndex((x: any) => x.id === person.id)
+      if (idx !== -1) mockPersons.value[idx] = person
+    },
   }),
 }))
 
@@ -1160,6 +1164,117 @@ describe('RelationHall 视图', () => {
       ;(overlay.querySelector('[data-test="quicklog-more"]') as HTMLButtonElement).click()
       await wrapper.vm.$nextTick()
       expect(overlay.querySelectorAll('[data-test^="quicklog-person-"]')).toHaveLength(10)
+    })
+  })
+
+  // ============================================================
+  // 集成：重复联系人检测 / 合并（INCR-549）
+  // ============================================================
+
+  describe('集成：重复联系人合并', () => {
+    function mkPerson(over: Record<string, any> = {}) {
+      return {
+        id: 'p1',
+        name: '张三',
+        relation: 'friend',
+        color: '#7c5cfc',
+        closeness: 0.5,
+        notes: '',
+        importantDates: [],
+        tags: [],
+        createdAt: '2026-01-01T00:00:00.000Z',
+        updatedAt: '2026-01-01T00:00:00.000Z',
+        ...over,
+      }
+    }
+    function mergeOverlay(): HTMLElement | null {
+      const all = document.querySelectorAll('[data-test="merge-overlay"]')
+      return all.length ? (all[all.length - 1] as HTMLElement) : null
+    }
+
+    beforeEach(() => {
+      mockGetKV.mockImplementation((_key: string, def: any) => mockStore[_key] ?? def)
+      for (const k of Object.keys(mockStore)) delete mockStore[k]
+    })
+
+    it('无重复时不渲染「可能的重复」区块', async () => {
+      mockPersons.value = [mkPerson({ id: 'p1', name: '张三' }), mkPerson({ id: 'p2', name: '李四' })]
+      const wrapper = await getWrapper()
+      await wrapper.vm.$nextTick()
+      expect(wrapper.find('[data-test="dupe-section"]').exists()).toBe(false)
+    })
+
+    it('同名联系人显示为候选并带理由', async () => {
+      mockPersons.value = [
+        mkPerson({ id: 'p1', name: '张三', notes: '老同学', tags: ['x'] }),
+        mkPerson({ id: 'p2', name: '张三' }),
+      ]
+      const wrapper = await getWrapper()
+      await wrapper.vm.$nextTick()
+      const section = wrapper.find('[data-test="dupe-section"]')
+      expect(section.exists()).toBe(true)
+      const items = wrapper.findAll('[data-test="dupe-item"]')
+      expect(items).toHaveLength(1)
+      expect(items[0].text()).toContain('同名')
+    })
+
+    it('点击合并打开确认弹窗，展示保留方与并入方', async () => {
+      mockPersons.value = [
+        mkPerson({ id: 'p1', name: '张三', notes: '老同学', tags: ['x'] }),
+        mkPerson({ id: 'p2', name: '张三' }),
+      ]
+      const wrapper = await getWrapper()
+      await wrapper.vm.$nextTick()
+      await wrapper.find('[data-test="dupe-merge"]').trigger('click')
+      await wrapper.vm.$nextTick()
+
+      const overlay = mergeOverlay()
+      expect(overlay).not.toBeNull()
+      expect(overlay!.textContent).toContain('合并联系人')
+      expect(overlay!.textContent).toContain('保留')
+      expect(overlay!.textContent).toContain('并入')
+      expect(overlay!.textContent).toContain('张三')
+    })
+
+    it('确认合并 → 迁移互动/纪念日、删除被并入方、区块消失', async () => {
+      mockPersons.value = [
+        mkPerson({ id: 'p1', name: '张三', notes: '老同学', tags: ['x'] }),
+        mkPerson({ id: 'p2', name: '张三' }),
+      ]
+      const now = new Date().toISOString()
+      mockStore['hf:relation_interactions'] = [
+        { id: 'i1', personId: 'p2', kind: 'call', date: now, mood: 'neutral', summary: 's', tags: [], createdAt: now },
+      ]
+      mockStore['hf:relation_anniversaries'] = [
+        { id: 'a1', personId: 'p2', title: '生日', date: '01-01', type: 'birthday', recurring: true, reminderDays: 3, createdAt: now },
+      ]
+
+      const wrapper = await getWrapper()
+      await wrapper.vm.$nextTick()
+      await wrapper.find('[data-test="dupe-merge"]').trigger('click')
+      await wrapper.vm.$nextTick()
+
+      ;(mergeOverlay()!.querySelector('[data-test="merge-confirm"]') as HTMLButtonElement).click()
+      await wrapper.vm.$nextTick()
+
+      // 被并入方 p2 被删除，保留 p1
+      expect(mockPersons.value).toHaveLength(1)
+      expect(mockPersons.value[0].id).toBe('p1')
+      // 互动与纪念日改挂到 p1
+      expect(mockStore['hf:relation_interactions'][0].personId).toBe('p1')
+      expect(mockStore['hf:relation_anniversaries'][0].personId).toBe('p1')
+      // 合并后无重复候选，区块消失
+      expect(wrapper.find('[data-test="dupe-section"]').exists()).toBe(false)
+    })
+
+    it('留座 / 逝者不参与重复检测', async () => {
+      mockPersons.value = [
+        mkPerson({ id: 'p1', name: '张三' }),
+        mkPerson({ id: 'p2', name: '张三', isSeat: true }),
+      ]
+      const wrapper = await getWrapper()
+      await wrapper.vm.$nextTick()
+      expect(wrapper.find('[data-test="dupe-section"]').exists()).toBe(false)
     })
   })
 })

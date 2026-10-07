@@ -190,6 +190,19 @@ export function useInteractionJournal() {
     return true
   }
 
+  /** 把某人的互动全部改挂到另一人（INCR-549 合并去重）。返回迁移条数。 */
+  function reassignPersonId(fromId: string, toId: string): number {
+    let n = 0
+    interactions.value.forEach(i => {
+      if (i.personId === fromId) {
+        i.personId = toId
+        n++
+      }
+    })
+    if (n > 0) saveInteractions()
+    return n
+  }
+
   function saveInteractions(): void {
     storage.setKV(INTERACTION_STORAGE_KEYS.INTERACTIONS, interactions.value)
   }
@@ -203,6 +216,7 @@ export function useInteractionJournal() {
     daysSinceLastInteraction,
     computeInteractionFrequency,
     removeInteraction,
+    reassignPersonId,
   }
 }
 
@@ -297,6 +311,19 @@ export function useAnniversaries() {
     return true
   }
 
+  /** 把某人的纪念日全部改挂到另一人（INCR-549 合并去重）。返回迁移条数。 */
+  function reassignPersonId(fromId: string, toId: string): number {
+    let n = 0
+    anniversaries.value.forEach(a => {
+      if (a.personId === fromId) {
+        a.personId = toId
+        n++
+      }
+    })
+    if (n > 0) saveAnniversaries()
+    return n
+  }
+
   function saveAnniversaries(): void {
     storage.setKV(INTERACTION_STORAGE_KEYS.ANNIVERSARIES, anniversaries.value)
   }
@@ -310,6 +337,7 @@ export function useAnniversaries() {
     getReminderAnniversaries,
     daysUntilAnniversary,
     removeAnniversary,
+    reassignPersonId,
   }
 }
 

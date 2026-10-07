@@ -57,6 +57,14 @@ export function useRelation() {
     save(persons.value)
   }
 
+  /** 用合并后的结果整体替换某人（INCR-549 去重合并） */
+  function replace(person: Person) {
+    const idx = persons.value.findIndex(p => p.id === person.id)
+    if (idx === -1) return
+    persons.value[idx] = person
+    save(persons.value)
+  }
+
   function remove(id: string) {
     persons.value = persons.value.filter(p => p.id !== id)
     save(persons.value)
@@ -121,5 +129,5 @@ export function useRelation() {
     return seat
   }
 
-  return { persons, count, network, familyTree, networkStats, setDeceased, addSeat, load: () => { persons.value = load() }, create, update, remove, addDate, removeDate, updateDate }
+  return { persons, count, network, familyTree, networkStats, setDeceased, addSeat, load: () => { persons.value = load() }, create, update, replace, remove, addDate, removeDate, updateDate }
 }

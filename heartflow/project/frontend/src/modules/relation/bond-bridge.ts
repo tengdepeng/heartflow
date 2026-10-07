@@ -42,6 +42,12 @@ import {
 import { buildTierBoard, summarizeTiers, type TierMember, type TierBoard } from './relation-tiers'
 import { buildCircleBoard, normalizeCircles, type CircleBoard } from './relation-circles'
 import { normalizeQuickLogDraft } from './relation-quick-log'
+import {
+  findDuplicates,
+  suggestKeeper,
+  mergePersons as mergePersonData,
+  type DuplicateCandidate,
+} from './relation-dedupe'
 import { useEffect } from '../constitution/use-effect'
 
 export type {
@@ -65,6 +71,7 @@ export type {
   TierMember,
   TierBoard,
   CircleBoard,
+  DuplicateCandidate,
 }
 
 // ---- 人物概览（含健康度） ----
@@ -561,6 +568,13 @@ export function useBondBridge() {
     buildCircleBoard(relationModule.persons.value),
   )
 
+  // ---- 重复联系人检测 / 合并（INCR-549）----
+
+  /** 可能的重复：同名 / 姓名相近 / 联系方式相同等，按相似度降序 */
+  const duplicateCandidates = computed<DuplicateCandidate[]>(() =>
+    findDuplicates(relationModule.persons.value),
+  )
+
   // ---- 操作入口 ----
 
   /** 创建人物 */
@@ -658,6 +672,26 @@ export function useBondBridge() {
     relationModule.update(id, { circles: normalizeCircles(circles) })
   }
 
+  /**
+   * 合并重复联系人（INCR-549）：以资料更丰富的一方为主体，
+   * 迁移另一方的互动与纪念日，再删除被合并方。纯本地、须用户确认后调用。
+   * 返回保留下来的人物；找不到任一方时返回 null。
+   */
+  function mergePersons(keepId: string, dropId: string): Person | null {
+    if (keepId === dropId) return null
+    const a = relationModule.persons.value.find((p) => p.id === keepId)
+    const b = relationModule.persons.value.find((p) => p.id === dropId)
+    if (!a || !b) return null
+
+    const { keep, drop } = suggestKeeper(a, b)
+    journal.reassignPersonId(drop.id, keep.id)
+    anniversariesModule.reassignPersonId(drop.id, keep.id)
+    const merged = mergePersonData(keep, drop)
+    relationModule.replace(merged)
+    relationModule.remove(drop.id)
+    return merged
+  }
+
   /** 刷新所有数据 */
   function refreshAll(): void {
     relationModule.load()
@@ -717,6 +751,9 @@ export function useBondBridge() {
     // 圈子 / 分组（INCR-545）
     circleBoard,
 
+    // 重复联系人检测 / 合并（INCR-549）
+    duplicateCandidates,
+
     // 操作入口
     createPerson,
     updatePerson,
@@ -730,6 +767,7 @@ export function useBondBridge() {
     markDeceased,
     setCadence,
     setCircles,
+    mergePersons,
     refreshAll,
 
     // 筛选
