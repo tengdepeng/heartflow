@@ -313,6 +313,29 @@
       <p v-if="mbError" class="tbp-form-error">{{ mbError }}</p>
     </div>
 
+    <!-- 未完成回查 Replan（INCR-530）：未完成且已过期的时间块 → 重排/删除/移入待办池 -->
+    <div class="tbp-replan" :class="{ 'tbp-dim': anyRunning }">
+      <div class="tbp-replan-head">
+        <span class="tbp-replan-title">🔍 未完成回查</span>
+        <span class="tbp-replan-sub">
+          <template v-if="replanInfo.calm">今日没有未完成的排程</template>
+          <template v-else>{{ replanInfo.unfinishedCount }} 块未完成 · 共 {{ replanInfo.unfinishedMin }}′<template v-if="replanInfo.linkedTaskCount"> · {{ replanInfo.linkedTaskCount }} 块关联待办</template></template>
+        </span>
+      </div>
+      <p v-if="replanMsg" class="tbp-replan-msg">{{ replanMsg }}</p>
+      <div v-if="!replanInfo.calm" class="tbp-replan-list">
+        <div v-for="item in replanItems" :key="item.block.id" class="tbp-replan-item">
+          <span class="tbp-replan-time">{{ minutesToLabel(item.block.startMin) }}–{{ minutesToLabel(item.block.startMin + item.block.durationMin) }}</span>
+          <span class="tbp-replan-title-cell">{{ item.block.title }}</span>
+          <span class="tbp-replan-actions">
+            <button type="button" class="tbp-btn tbp-btn--ghost" title="顺延到明日同一时刻" @click="replanTomorrow(item)">顺延</button>
+            <button v-if="item.hasTask" type="button" class="tbp-btn tbp-btn--ghost" title="移除块并把待办顺延到明日（回到待办池）" @click="replanToPool(item)">待办池</button>
+            <button type="button" class="tbp-btn tbp-btn--danger" title="删除该块" @click="replanDrop(item)">删除</button>
+          </span>
+        </div>
+      </div>
+    </div>
+
     <!-- 计划 vs 实际 复盘报表（INCR-419） -->
     <div class="tbp-report" :class="{ 'tbp-dim': anyRunning }">
       <div class="tbp-report-head">
@@ -367,11 +390,15 @@ import {
   resolveFreeStart,
   maxDurationInGap,
   parseTaskInput,
+  collectUnfinishedBlocks,
+  replanSummary,
+  nextDateKey,
   type WorkCategory,
   type TimeBlock,
   type PlanActualReport,
   type PlanActualCategoryRow,
   type FocusVsPlanRow,
+  type ReplanItem,
 } from '../modules/clepsydra'
 
 const DAY_START = 7 * 60
@@ -684,6 +711,39 @@ function endFocusSession(): void {
 const planActual = computed<PlanActualReport>(() =>
   viewMode.value === 'week' ? tb.planActualForWeek(weekDays.value) : tb.planActualForDate(activeDate.value),
 )
+
+// ---- 未完成回查 Replan（INCR-530）----
+// 日终/晨间把当前视图日「未完成且已过期」的块列出来，三选一：重排（挪到今天后续时刻/
+// 顺延到明天）/ 删除 / 移入待办池（块移除 + 其关联待办顺延到明天）。纯判定走 replan 纯函数，
+// 落库复用既有原语（moveBlock/setBlockPlacement/removeBlock/updateTask）。
+const replanItems = computed<ReplanItem[]>(() => {
+  // 回查以「当日已过完」为口径（END_OF_DAY_MIN 默认）：把当天没做完的都列出来
+  return collectUnfinishedBlocks(tb.blocks.value, activeDate.value)
+})
+const replanInfo = computed(() => replanSummary(tb.blocks.value, activeDate.value))
+const replanMsg = ref('')
+/** 重排：挪到明日同一时刻（跨天） */
+function replanTomorrow(item: ReplanItem) {
+  tb.setBlockPlacement(item.block.id, nextDateKey(activeDate.value), item.block.startMin)
+  replanMsg.value = `已顺延「${item.block.title}」到明日`
+  setTimeout(() => (replanMsg.value = ''), 2200)
+}
+/** 删除：直接丢弃该块（removeBlock 级联清理联动记录） */
+function replanDrop(item: ReplanItem) {
+  tb.removeBlock(item.block.id)
+  replanMsg.value = `已删除「${item.block.title}」`
+  setTimeout(() => (replanMsg.value = ''), 2200)
+}
+/** 移入待办池：移除块 + 其关联待办顺延到明日（未排程候选） */
+function replanToPool(item: ReplanItem) {
+  const title = item.block.title
+  if (item.hasTask && item.taskId) {
+    tb.updateTask(item.taskId, { date: nextDateKey(activeDate.value) })
+  }
+  tb.removeBlock(item.block.id)
+  replanMsg.value = `「${title}」已移入待办池`
+  setTimeout(() => (replanMsg.value = ''), 2200)
+}
 
 // ---- 块侧专注实况（INCR-426）：复用 INCR-425 聚合，按 blockId 索引，在每个时间块上显示「实际专注/计划 + 偏差色」 ----
 // 纯展示：不写存储、不发提醒，与光仪 INCR-425 同源数据。inScope 传 () => true 纳入全部日期的块，
@@ -1065,6 +1125,21 @@ function blockTimeLabel(b: { startMin: number; durationMin: number }): string {
 .tbp-manual-row { display: flex; gap: 6px; flex-wrap: wrap; }
 .tbp-form-error { font-size: 11px; color: #c46a5a; }
 
+/* INCR-530 · 未完成回查 */
+.tbp-replan { display: flex; flex-direction: column; gap: 8px; padding: 12px; border-radius: 12px; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(var(--accent-rgb), 0.12); }
+.tbp-replan-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.tbp-replan-title { font-size: 13px; font-weight: 600; color: var(--text-primary); }
+.tbp-replan-sub { font-size: 11px; color: var(--text-secondary); }
+.tbp-replan-msg { margin: 0; font-size: 11px; color: var(--accent); }
+.tbp-replan-list { display: flex; flex-direction: column; gap: 6px; }
+.tbp-replan-item { display: flex; align-items: center; gap: 8px; font-size: 12px; padding: 5px 8px; border-radius: 8px; background: rgba(255, 255, 255, 0.04); }
+.tbp-replan-time { flex: 0 0 auto; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+.tbp-replan-title-cell { flex: 1; min-width: 0; color: var(--text-primary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tbp-replan-actions { flex: 0 0 auto; display: flex; gap: 5px; }
+.tbp-btn--ghost { background: transparent; color: var(--text-secondary); border-color: rgba(var(--accent-rgb), 0.25); }
+.tbp-btn--ghost:hover { background: rgba(var(--accent-rgb), 0.1); color: var(--accent); }
+.tbp-btn--danger { background: transparent; color: #c46a5a; border-color: rgba(196, 106, 90, 0.35); }
+.tbp-btn--danger:hover { background: rgba(196, 106, 90, 0.12); color: #d97b68; }
 .tbp-report { display: flex; flex-direction: column; gap: 10px; padding: 12px; border-radius: 12px; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(var(--accent-rgb), 0.12); }
 .tbp-report-head { display: flex; align-items: center; justify-content: space-between; font-size: 13px; color: var(--text-primary); letter-spacing: 1px; }
 .tbp-report-scope { font-size: 11px; color: var(--text-secondary); }

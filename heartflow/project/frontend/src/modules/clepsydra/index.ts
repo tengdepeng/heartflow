@@ -46,6 +46,15 @@ export type { CountdownStatus, CountdownTimer, CountdownRepeat } from './countdo
 export { parseTaskText, TASK_CATEGORY_KEYWORDS } from './task-parse'
 export type { ParsedTask } from './task-parse'
 
+// ---- 未完成回查 Replan（INCR-530）----
+export {
+  collectUnfinishedBlocks,
+  replanSummary,
+  nextDateKey,
+  END_OF_DAY_MIN,
+} from './replan'
+export type { ReplanItem, ReplanSummary } from './replan'
+
 // ---- 时间块日规划 ----
 export {
   TASK_STORAGE_KEY,
