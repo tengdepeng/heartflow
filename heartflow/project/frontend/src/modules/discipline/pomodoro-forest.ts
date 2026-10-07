@@ -259,6 +259,70 @@ export function interruptionStats(records: InterruptionRecord[], now = new Date(
   return { total: records.length, today: todayCount, byCategory, mostCommon, avgFocusMs }
 }
 
+/** 中断热点：某个本地小时的聚合结果 */
+export interface InterruptionHotspot {
+  /** 本地小时 0~23 */
+  hour: number
+  /** 该时段中断次数 */
+  count: number
+  /** 该时段平均坚持时长（ms） */
+  avgFocusMs: number
+  /** 该时段最常见原因类别 */
+  topCategory: InterruptionCategory
+}
+
+/** 时段中文标签（把 0~23 映射为可读时段，便于 UI 直接展示） */
+export function hourLabel(hour: number): string {
+  const h = ((hour % 24) + 24) % 24
+  if (h < 6) return '深夜'
+  if (h < 9) return '清晨'
+  if (h < 12) return '上午'
+  if (h < 14) return '午间'
+  if (h < 18) return '下午'
+  if (h < 22) return '晚间'
+  return '夜里'
+}
+
+/**
+ * 中断热点分析（INCR-534）：按「本地小时」聚合中断记录，指出高频打断时段。
+ *
+ * 「原因 × 时段 × 时长」里最缺的就是**时段**维度——`interruptionStats` 已有原因分类与
+ * 平均时长，但无法回答「我一般在什么时段容易被打断」。本函数补上时段维度：
+ * 对每个有中断的本地小时，聚合次数、平均坚持时长、最常见原因，按次数倒序返回。
+ * 纯函数、不碰存储（可单测）。occurredAt 为 UTC ISO，取本地小时需先转本地再 getHours。
+ *
+ * @param records 中断记录
+ * @param minCount 达到该次数的小时才计入（过滤偶发，阈值可调）
+ */
+export function interruptionHotspots(
+  records: InterruptionRecord[],
+  minCount = 1,
+): InterruptionHotspot[] {
+  const byHour = new Map<number, { count: number; focusSum: number; byCat: Record<string, number> }>()
+  for (const r of records) {
+    const d = new Date(r.occurredAt)
+    if (Number.isNaN(d.getTime())) continue
+    const hour = d.getHours() // 本地小时
+    const cur = byHour.get(hour) ?? { count: 0, focusSum: 0, byCat: {} }
+    cur.count += 1
+    cur.focusSum += r.focusMs
+    cur.byCat[r.category] = (cur.byCat[r.category] ?? 0) + 1
+    byHour.set(hour, cur)
+  }
+  return [...byHour.entries()]
+    .filter(([, v]) => v.count >= minCount)
+    .map(([hour, v]) => {
+      const topCategory = (Object.entries(v.byCat).sort((a, b) => b[1] - a[1])[0]?.[0] ?? 'other') as InterruptionCategory
+      return {
+        hour,
+        count: v.count,
+        avgFocusMs: Math.round(v.focusSum / v.count),
+        topCategory,
+      }
+    })
+    .sort((a, b) => b.count - a.count || a.hour - b.hour)
+}
+
 // ============================================================
 // 中断记录存储（KV 持久化）
 // ============================================================

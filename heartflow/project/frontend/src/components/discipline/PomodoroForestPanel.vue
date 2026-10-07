@@ -71,6 +71,24 @@
         </span>
         <span class="pfp-intr-chip">平均坚持 {{ fmtMin(intrStats.avgFocusMs) }}</span>
       </div>
+      <!-- INCR-534 · 中断热点：高频打断时段（原因×时段×时长 的时段维度） -->
+      <div v-if="intrHotspots.length" class="pfp-intr-hotspots">
+        <div
+          v-for="h in intrHotspots"
+          :key="h.hour"
+          class="pfp-hotspot"
+          :title="`${h.hour}:00 ${hourLabel(h.hour)} · ${h.count} 次 · 平均坚持 ${fmtMin(h.avgFocusMs)} · 多为${categoryMeta(h.topCategory).label}`"
+        >
+          <span class="pfp-hotspot-hour">{{ h.hour }}时</span>
+          <span class="pfp-hotspot-bar-wrap">
+            <span class="pfp-hotspot-bar" :style="{ width: hotspotPct(h.count) + '%' }"></span>
+          </span>
+          <span class="pfp-hotspot-count">{{ h.count }}次</span>
+        </div>
+      </div>
+      <p v-if="intrHotspots.length" class="pfp-intr-hint">
+        你常在{{ hourLabel(intrHotspots[0].hour) }}（{{ intrHotspots[0].hour }}时）被打断——留意这个时段的安排。
+      </p>
       <div class="pfp-intr-row">
         <input v-model="intrReason" class="pfp-input" placeholder="中断原因…" />
         <select v-model="intrCategory" class="pfp-select">
@@ -99,6 +117,8 @@ import {
   forestDailyTrend,
   taskFocusRows,
   interruptionStats,
+  interruptionHotspots,
+  hourLabel,
   TREE_SPECIES_META,
   INTERRUPTION_CATEGORY_META,
   INTERRUPTION_CATEGORIES,
@@ -115,6 +135,9 @@ const intrCategory = ref<InterruptionCategory>('distraction')
 
 const interruptions = computed(() => forest.interruptions.value)
 const intrStats = computed(() => interruptionStats(interruptions.value))
+// INCR-534 · 中断热点：按本地小时聚合，取次数最多的前 6 个时段做热力条
+const intrHotspots = computed(() => interruptionHotspots(interruptions.value).slice(0, 6))
+const intrHotspotMax = computed(() => Math.max(...intrHotspots.value.map(h => h.count), 1))
 
 const trees = computed(() => buildForest(getAllSessions()))
 const overview = computed(() => forestOverview(trees.value))
@@ -143,6 +166,10 @@ function fmtMin(ms: number): string {
 function fmtDate(iso: string): string {
   const d = new Date(iso)
   return `${d.getMonth() + 1}/${d.getDate()}`
+}
+/* INCR-534：时段热点条宽度按次数占最大值的百分比 */
+function hotspotPct(count: number): number {
+  return Math.max(Math.round((count / intrHotspotMax.value) * 100), 8)
 }
 function recordIntr() {
   if (!intrReason.value.trim()) return
@@ -325,6 +352,42 @@ onMounted(() => {
   border-radius: 6px;
   background: rgba(var(--accent-rgb, 212, 165, 116), 0.08);
   color: rgba(var(--accent-rgb, 212, 165, 116), 0.6);
+}
+/* INCR-534 · 中断热点时段条 */
+.pfp-intr-hotspots {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 8px 0 6px;
+}
+.pfp-hotspot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+}
+.pfp-hotspot-hour { flex: 0 0 34px; color: var(--text-primary, #e8e0d8); }
+.pfp-hotspot-bar-wrap {
+  flex: 1;
+  min-width: 0;
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(100, 116, 139, 0.2);
+  overflow: hidden;
+}
+.pfp-hotspot-bar {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: linear-gradient(90deg, rgba(var(--accent-rgb, 212, 165, 116), 0.5), rgba(var(--accent-rgb, 212, 165, 116), 0.9));
+  transition: width 0.4s ease;
+}
+.pfp-hotspot-count { flex: 0 0 auto; min-width: 26px; text-align: right; }
+.pfp-intr-hint {
+  margin: 2px 0 8px;
+  font-size: 11px;
+  color: rgba(var(--accent-rgb, 212, 165, 116), 0.7);
 }
 .pfp-intr-row {
   display: flex;
