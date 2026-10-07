@@ -2,7 +2,7 @@
   <section class="pmp-panel" aria-label="人格建模">
     <div class="pmp-head">
       <span class="pmp-title">🧬 人格建模</span>
-      <span class="pmp-sub">风格画像 · 价值观 · 成长轨迹 · 自我认知 · 演化预测</span>
+      <span class="pmp-sub">风格画像 · 价值观 · 成长轨迹 · 自我认知 · 演化预测 · 用词</span>
     </div>
     <div class="pmp-badge">
       <span>{{ styleProfiles.length }} 画像</span>
@@ -201,6 +201,37 @@
         </template>
         <p v-else class="pmp-empty-hint">需要至少 2 次风格与价值观画像快照才能预测演化</p>
       </div>
+
+      <!-- 用词画像（INCR-539：接 personality-portrait-analytics 唯一未被 personality-model 覆盖的维度） -->
+      <div v-if="activeTab === 'vocabulary'" class="pmp-body">
+        <div class="pmp-meta">
+          <span>共分析 {{ dialogues.length }} 条自我对话</span>
+        </div>
+        <div v-if="vocabulary.words.length" class="pmp-block">
+          <span class="pmp-block-label">惯用词</span>
+          <div class="pmp-vocab-words">
+            <span
+              v-for="(w, i) in vocabulary.words"
+              :key="i"
+              class="pmp-vocab-word"
+              :style="{ opacity: vocabWordOpacity(i) }"
+              :title="`${w.word} · 出现 ${w.count} 次`"
+            >{{ w.word }}<em>{{ w.count }}</em></span>
+          </div>
+        </div>
+        <div v-if="vocabulary.patterns.length" class="pmp-block">
+          <span class="pmp-block-label">常用句式</span>
+          <ul class="pmp-list">
+            <li v-for="(p, i) in vocabulary.patterns" :key="i" class="pmp-item">
+              <span class="pmp-item-title">{{ p.pattern }}</span>
+              <span class="pmp-item-desc">占 {{ (p.frequency * 100).toFixed(0) }}% 的发言</span>
+            </li>
+          </ul>
+        </div>
+        <p v-if="!vocabulary.words.length && !vocabulary.patterns.length" class="pmp-empty-hint">
+          对话还太少，多说几句就能看出你的用词习惯
+        </p>
+      </div>
     </template>
   </section>
 </template>
@@ -208,6 +239,7 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue'
 import { usePersonalityModel, STYLE_DIMENSION_META, GROWTH_PHASE_META } from '../modules/mirror/personality-model'
+import { portraitVocabulary } from '../modules/mirror/personality-portrait-analytics'
 import type { EvolutionPrediction } from '../modules/mirror/personality-model'
 import type { DialogueEntry } from '../modules/mirror/types'
 import type { SelfTalk } from '../modules/self'
@@ -237,16 +269,28 @@ const latestPrediction = computed(() => model.getLatestPrediction())
 
 const isEmpty = computed(() => dialogues.value.length === 0)
 
-type TabId = 'style' | 'values' | 'trajectory' | 'report' | 'prediction'
+type TabId = 'style' | 'values' | 'trajectory' | 'report' | 'prediction' | 'vocabulary'
 const TABS: { id: TabId; label: string; icon: string }[] = [
   { id: 'style', label: '风格', icon: '💬' },
   { id: 'values', label: '价值观', icon: '💎' },
   { id: 'trajectory', label: '轨迹', icon: '🌱' },
   { id: 'report', label: '报告', icon: '📋' },
   { id: 'prediction', label: '预测', icon: '🔮' },
+  // INCR-539：接 personality-portrait-analytics 的用词画像（唯一未被 personality-model 覆盖的维度）
+  { id: 'vocabulary', label: '用词', icon: '🗒️' },
 ]
 const activeTab = ref<TabId>('style')
 const horizon = ref<EvolutionPrediction['horizon']>('3_months')
+
+/** 用词画像：惯用 bigram 词频 + 常见句式占比（纯函数，随对话实时重算） */
+const vocabulary = computed(() => portraitVocabulary(dialogues.value))
+
+/** 惯用词按排名递减透明度（首词最实，末词最淡），纯展示 */
+function vocabWordOpacity(index: number): number {
+  const n = vocabulary.value.words.length
+  if (n <= 1) return 1
+  return Math.round((1 - (index / (n - 1)) * 0.6) * 100) / 100
+}
 
 const STYLE_META = STYLE_DIMENSION_META
 const PHASE_META = GROWTH_PHASE_META
@@ -496,6 +540,29 @@ function runPredict() {
   font-style: normal;
   color: var(--text-dim);
   font-size: 10px;
+}
+/* INCR-539 · 用词画像 */
+.pmp-vocab-words {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+.pmp-vocab-word {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 3px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  color: var(--text-primary, #e8e0d8);
+  background: rgba(var(--accent-rgb, 212, 165, 116), 0.1);
+  border: 1px solid rgba(var(--accent-rgb, 212, 165, 116), 0.25);
+}
+.pmp-vocab-word em {
+  font-style: normal;
+  font-size: 10px;
+  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
 }
 .pmp-list {
   list-style: none;
