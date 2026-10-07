@@ -120,3 +120,11 @@ export {
   strengthLevel,
 } from './habit-strength'
 export type { StrengthLevel, HabitStrengthOptions } from './habit-strength'
+
+// ============================================================
+// ---- INCR-536 新增：每日仪式 → 时间块一键套用（纯函数桥）----
+// 把 DailyRitual.steps（文本步骤）铺成更漏时间块：按步骤均分总时长、
+// 按 triggerTime 定位起始时刻、顺次排入时间轴。
+// ============================================================
+export { ritualToBlockTemplate, RITUAL_TRIGGER_START } from './ritual-to-blocks'
+export type { RitualApplyOptions } from './ritual-to-blocks'

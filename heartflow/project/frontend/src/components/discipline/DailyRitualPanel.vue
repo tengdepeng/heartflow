@@ -48,6 +48,7 @@
           共 {{ rituals.length }} 个仪式 · 今日已点亮 {{ completedTodayCount }} 个
         </span>
       </div>
+      <p v-if="planMsg" class="drp-plan-msg">{{ planMsg }}</p>
 
       <div
         v-for="group in timeGroups"
@@ -97,6 +98,13 @@
               >
                 {{ isDoneToday(ritual) ? '今日已完成' : '完成一次' }}
               </button>
+              <!-- INCR-536：把仪式步骤一键铺进当日时间块 -->
+              <button
+                class="drp-plan-btn"
+                type="button"
+                :title="'把仪式的 ' + ritual.steps.length + ' 个步骤按时长铺入今日时间轴'"
+                @click="planToTimeline(ritual)"
+              >铺入时间轴</button>
             </div>
           </div>
         </div>
@@ -106,11 +114,13 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 import { useDisciplineBridge } from '../../modules/discipline/workshop-bridge'
+import { ritualToBlockTemplate } from '../../modules/discipline/ritual-to-blocks'
 import type { DailyRitual } from '../../modules/discipline/types'
 import { getLocalDateKey } from '../../utils/time'
 import type { RitualTemplate } from '../../modules/discipline/preset-library'
+import { useTimeBlock } from '../../modules/clepsydra'
 
 const bridge = useDisciplineBridge()
 
@@ -150,6 +160,27 @@ function complete(ritual: DailyRitual) {
   bridge.completeRitual(ritual.id)
 }
 
+// ---- INCR-536：把仪式一键铺进今日时间轴 ----
+// 用 ritualToBlockTemplate 桥出时间块（按步骤均分时长、按 triggerTime 定位起始），
+// 再逐块 addBlock 落到今日。纯展示辅助，不改仪式本身。
+const tb = useTimeBlock()
+const planMsg = ref('')
+function planToTimeline(ritual: DailyRitual) {
+  const tpl = ritualToBlockTemplate(ritual, ritual.id)
+  const date = getLocalDateKey(new Date())
+  for (const b of tpl.blocks) {
+    tb.addBlock({
+      date,
+      startMin: b.startMin,
+      durationMin: b.durationMin,
+      category: b.category,
+      title: b.title,
+    })
+  }
+  planMsg.value = `已把「${ritual.title}」${tpl.blocks.length} 个步骤铺入今日时间轴`
+  setTimeout(() => (planMsg.value = ''), 2600)
+}
+
 function formatDate(dateStr: string): string {
   const d = new Date(dateStr)
   return `${d.getMonth() + 1}/${d.getDate()}`
@@ -176,6 +207,25 @@ function formatDate(dateStr: string): string {
   margin-bottom: 1rem;
 }
 .drp-block-title { font-size: 1.05rem; font-weight: 600; color: var(--text-primary, #e8e0d8); }
+/* INCR-536 · 铺入时间轴按钮 + 提示 */
+.drp-plan-btn {
+  padding: 0.35rem 0.7rem;
+  border-radius: 6px;
+  border: 1px solid rgba(var(--accent-rgb, 212, 165, 116), 0.4);
+  background: transparent;
+  color: var(--accent, #d4a574);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+  white-space: nowrap;
+}
+.drp-plan-btn:hover { background: rgba(var(--accent-rgb, 212, 165, 116), 0.14); }
+.drp-plan-msg {
+  margin: 0.4rem 0 0.2rem;
+  font-size: 0.8rem;
+  color: var(--accent, #d4a574);
+}
 .drp-block-sub { font-size: 0.78rem; color: var(--text-muted, rgba(232, 224, 216, 0.44)); }
 
 .drp-time-group { margin-top: 1rem; }
