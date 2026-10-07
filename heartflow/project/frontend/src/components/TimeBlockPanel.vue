@@ -53,7 +53,7 @@
 
     <!-- 新增待办 -->
     <div class="tbp-add">
-      <input v-model="newTitle" class="tbp-input" placeholder="今天要做什么？（如：写周报 40分钟）" @keyup.enter="addTask" />
+      <input v-model="newTitle" class="tbp-input" placeholder="今天要做什么？（如：明天下午3点 写周报 60分钟 !高）" @keyup.enter="addTask" />
       <select v-model="newCategory" class="tbp-select">
         <option v-for="c in categoryOptions" :key="c.key" :value="c.key">{{ c.icon }} {{ c.label }}</option>
       </select>
@@ -366,6 +366,7 @@ import {
   detectOverlapIds,
   resolveFreeStart,
   maxDurationInGap,
+  parseTaskInput,
   type WorkCategory,
   type TimeBlock,
   type PlanActualReport,
@@ -746,14 +747,32 @@ const newCategory = ref<WorkCategory>('project')
 const newEst = ref(30)
 
 function addTask(): void {
-  const t = newTitle.value.trim()
-  if (!t) return
-  tb.addTask({
-    title: t,
+  const raw = newTitle.value.trim()
+  if (!raw) return
+  // INCR-533：自然语言解析（日期/时长/优先级/起始时间），未命中则回退手动输入
+  const [y, m, d] = activeDate.value.split('-').map(Number)
+  const parsed = parseTaskInput(raw, { baseDate: new Date(y, m - 1, d), defaultMinutes: newEst.value })
+  const t = tb.addTask({
+    title: parsed.title,
     category: newCategory.value,
-    estimatedMinutes: newEst.value,
-    date: activeDate.value,
+    estimatedMinutes: parsed.estimatedMinutes,
+    date: parsed.date,
+    priority: parsed.priority,
   })
+  // 解析到具体起始时间 → 在该日顺带排一个时间块（贴近 TickTick NLP 排程）
+  if (parsed.startTime != null) {
+    const start = resolveFreeStart(tb.blocks.value, parsed.date, parsed.startTime, parsed.estimatedMinutes)
+    tb.addBlock({
+      date: parsed.date,
+      startMin: start,
+      durationMin: parsed.estimatedMinutes,
+      category: newCategory.value,
+      title: parsed.title,
+      taskId: t.id,
+    })
+  }
+  // 解析出的日期若不是当前视图日，切到该日让用户看到录入结果
+  if (parsed.date !== activeDate.value) activeDate.value = parsed.date
   newTitle.value = ''
 }
 

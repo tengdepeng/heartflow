@@ -84,9 +84,12 @@ export {
   buildFocusReview,
   GOAL_STORAGE_KEY,
   useTimeBlock,
+  parseTaskInput,
 } from './time-block'
 export type {
   PlannedTask,
+  TaskPriority,
+  ParsedTaskInput,
   TimeBlock,
   Interval,
   AutoScheduleOptions,

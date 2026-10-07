@@ -26,6 +26,9 @@ export const GOAL_STORAGE_KEY = 'hf:clepsydra_focus_goal'
 // 类型
 // ------------------------------------------------------------
 
+/** 任务优先级（自然语言录入解析所得；仅作标记，不影响排程） */
+export type TaskPriority = 'high' | 'mid' | 'low' | 'none'
+
 /** 一条待办（规划池中的任务，含预估时长） */
 export interface PlannedTask {
   id: string
@@ -33,6 +36,8 @@ export interface PlannedTask {
   title: string
   /** 分类（复用更漏五色） */
   category: WorkCategory
+  /** 优先级（高/中/低/无；自然语言「!高」等解析所得，默认 none） */
+  priority?: TaskPriority
   /** 预估时长（分钟） */
   estimatedMinutes: number
   /** 所属日期（localDateKey） */
@@ -261,6 +266,158 @@ export function todayKey(): string {
 
 /** 一周起点（周一=1） */
 export const WEEK_START_DOW = 1
+
+// ------------------------------------------------------------
+// 自然语言快速录入解析（INCR-533）
+// 纯函数，不读存储、不改入参；把「明天下午3点 写周报 60分钟 !高」
+// 解析为 { title, estimatedMinutes, date, priority, startTime? }。
+// 仅在命中对应 token 时覆盖；未命中则回退默认值，向后兼容。
+// ------------------------------------------------------------
+
+/** 自然语言解析结果 */
+export interface ParsedTaskInput {
+  /** 清洗后的标题（已剔除时长/时间/日期/优先级 token） */
+  title: string
+  /** 预估时长（分钟，默认 30 或由 defaultMinutes 指定） */
+  estimatedMinutes: number
+  /** 所属日期（localDateKey；未解析到则取 baseDate 当天） */
+  date: string
+  /** 优先级（默认 none） */
+  priority: TaskPriority
+  /** 解析到的起始时间（距零点分钟数）；未解析则为 undefined */
+  startTime?: number
+}
+
+const WEEKDAY_CN: Record<string, number> = {
+  日: 0, 天: 0, 一: 1, 二: 2, 三: 3, 四: 4, 五: 5, 六: 6,
+  1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 0,
+}
+
+/** 本地零点日期按 n 天平移（与私有 addDaysLocal 同义，解析器自持避免跨函数依赖） */
+function shiftLocalDay(d: Date, n: number): Date {
+  const x = new Date(d.getFullYear(), d.getMonth(), d.getDate())
+  x.setDate(x.getDate() + n)
+  return x
+}
+
+/** 求下一个指定星期几（严格晚于 base；若 base 即该星期几则取下周） */
+function nextWeekday(base: Date, dow: number): Date {
+  const today = new Date(base.getFullYear(), base.getMonth(), base.getDate())
+  let diff = (dow - today.getDay() + 7) % 7
+  if (diff === 0) diff = 7
+  return shiftLocalDay(today, diff)
+}
+
+/**
+ * 解析自然语言任务录入串。
+ * @param raw   原始输入，如「明天下午3点 写周报 60分钟 !高」
+ * @param opts  baseDate 作为相对日期与默认日期基准；now 仅用于取「今天」键；defaultMinutes 未命中时长 token 时回退
+ */
+export function parseTaskInput(
+  raw: string,
+  opts?: { baseDate?: Date; now?: Date; defaultMinutes?: number },
+): ParsedTaskInput {
+  const now = opts?.now ?? new Date()
+  const base = opts?.baseDate ?? now
+  let text = raw.trim()
+  let estimatedMinutes = opts?.defaultMinutes ?? 30
+  let priority: TaskPriority = 'none'
+  let startTime: number | undefined
+  let dateKey = localDateKey(base)
+
+  // ---- 时长：90分钟 / 40min / 1.5h / 2小时 / 30m ----
+  const durRe = /(\d+(?:\.\d+)?)\s*(小时|时|h|hr|hrs|分钟|分|min|m)/i
+  const dm = text.match(durRe)
+  if (dm) {
+    const n = parseFloat(dm[1])
+    const u = dm[2].toLowerCase()
+    estimatedMinutes = /小时|时|^h|^hr|^hrs/.test(u) ? Math.round(n * 60) : Math.round(n)
+    text = (text.slice(0, dm.index!) + text.slice(dm.index! + dm[0].length)).trim()
+  }
+
+  // ---- 优先级：!高 / !中 / !低（含英文 high/mid/low）----
+  const priRe = /!\s*(高|中|低|high|mid|low)/i
+  const pm = text.match(priRe)
+  if (pm) {
+    const v = pm[1].toLowerCase()
+    priority = v === '高' || v === 'high' ? 'high' : v === '低' || v === 'low' ? 'low' : 'mid'
+    text = (text.slice(0, pm.index!) + text.slice(pm.index! + pm[0].length)).trim()
+  }
+
+  // ---- 时间：下午3点 / 3:30 / 15:00 / 晚上8点 / 9am ----
+  const cnTimeRe = /(凌晨|早上|上午|中午|下午|傍晚|晚上|晚间)?\s*(\d{1,2})(?:[:：](\d{2}))?\s*(点|时)/
+  const ampmTimeRe = /(\d{1,2})(?:[:：](\d{2}))?\s*(am|pm)/i
+  const colonTimeRe = /(\d{1,2})[:：](\d{2})/
+  const cn = text.match(cnTimeRe)
+  if (cn) {
+    const period = (cn[1] || '').toLowerCase()
+    let h = parseInt(cn[2], 10)
+    const min = cn[3] ? parseInt(cn[3], 10) : 0
+    if (/下午|傍晚|晚上|晚间/.test(period)) { if (h < 12) h += 12 }
+    else if (/中午/.test(period)) h = 12
+    if (h === 24) h = 0
+    startTime = Math.min(23 * 60 + 59, Math.max(0, h * 60 + min))
+    text = text.replace(cnTimeRe, ' ').trim()
+  } else {
+    const ampm = text.match(ampmTimeRe)
+    const colon = text.match(colonTimeRe)
+    if (ampm) {
+      let h = parseInt(ampm[1], 10)
+      const min = ampm[2] ? parseInt(ampm[2], 10) : 0
+      const ap = (ampm[3] || '').toLowerCase()
+      if (ap === 'pm' && h < 12) h += 12
+      else if (ap === 'am' && h === 12) h = 0
+      if (h === 24) h = 0
+      startTime = Math.min(23 * 60 + 59, Math.max(0, h * 60 + min))
+      text = text.replace(ampmTimeRe, ' ').trim()
+    } else if (colon) {
+      const h = parseInt(colon[1], 10)
+      const min = parseInt(colon[2], 10)
+      startTime = Math.min(23 * 60 + 59, Math.max(0, h * 60 + min))
+      text = text.replace(colonTimeRe, ' ').trim()
+    }
+  }
+
+  // ---- 日期：今天/明天/后天/周X/下周X/M月D日/M-D ----
+  if (/(今天|今日|today|now)/i.test(text)) {
+    dateKey = localDateKey(base)
+    text = text.replace(/(今天|今日|today|now)/i, ' ').trim()
+  } else if (/(后天|overmorrow)/i.test(text)) {
+    dateKey = localDateKey(shiftLocalDay(base, 2))
+    text = text.replace(/(后天|overmorrow)/i, ' ').trim()
+  } else if (/(明天|明日|tomorrow)/i.test(text)) {
+    dateKey = localDateKey(shiftLocalDay(base, 1))
+    text = text.replace(/(明天|明日|tomorrow)/i, ' ').trim()
+  } else {
+    const wdRe = /(下)?\s*(周|星期|礼拜)\s*([一二三四五六日天1-7])/
+    const wm = text.match(wdRe)
+    if (wm) {
+      const dow = WEEKDAY_CN[wm[3]] ?? 1
+      let d = nextWeekday(base, dow)
+      if (wm[1]) d = shiftLocalDay(d, 7)
+      dateKey = localDateKey(d)
+      text = text.replace(wdRe, ' ').trim()
+    } else {
+      const mdRe = /(\d{1,2})\s*月\s*(\d{1,2})\s*日?|(\d{1,2})[\/／-](\d{1,2})/
+      const md = text.match(mdRe)
+      if (md) {
+        const mo = md[1] ? parseInt(md[1], 10) : parseInt(md[3], 10)
+        const da = md[2] ? parseInt(md[2], 10) : parseInt(md[4], 10)
+        let cand = new Date(base.getFullYear(), mo - 1, da)
+        const today0 = new Date(base.getFullYear(), base.getMonth(), base.getDate())
+        if (cand < today0) cand = new Date(base.getFullYear() + 1, mo - 1, da)
+        dateKey = localDateKey(cand)
+        text = text.replace(mdRe, ' ').trim()
+      }
+    }
+  }
+
+  // 余下文本作为标题（折叠空白、剔首尾标点）
+  text = text.replace(/\s+/g, ' ').trim()
+  const title = text.replace(/^[，,。.、；;：:!！?？\s]+|[，,。.、；;：:!！?？\s]+$/g, '').trim() || '未命名任务'
+
+  return { title, estimatedMinutes, date: dateKey, priority, startTime }
+}
 
 /** 返回包含 anchor 的那一周的 7 个 localDateKey（周一→周日） */
 export function weekDaysOf(anchor: Date): string[] {
@@ -512,6 +669,7 @@ export function instantiateTemplate(
     id: genId(),
     title: t.title,
     category: t.category,
+    priority: 'none',
     estimatedMinutes: t.estimatedMinutes,
     date: targetDate,
     done: false,
@@ -1366,11 +1524,13 @@ export function useTimeBlock() {
     category?: WorkCategory
     estimatedMinutes?: number
     date: string
+    priority?: TaskPriority
   }): PlannedTask {
     const t: PlannedTask = {
       id: genId(),
       title: input.title.trim(),
       category: input.category ?? 'project',
+      priority: input.priority ?? 'none',
       estimatedMinutes: Math.max(0, Math.round(input.estimatedMinutes ?? 30)),
       date: input.date,
       done: false,
