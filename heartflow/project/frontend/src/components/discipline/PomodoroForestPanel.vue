@@ -18,6 +18,27 @@
       <span class="pfp-meta">累计专注 {{ fmtMin(overview.totalFocusMs) }} · 今日 {{ fmtMin(overview.todayFocusMs) }} · 最佳品种 {{ speciesLabel(overview.bestSpecies) }}</span>
     </div>
 
+    <!-- 专注质量（INCR-535 · 三源归一：计划完成 × 抗中断 × 效率） -->
+    <div class="pfp-block">
+      <span class="pfp-block-label">专注质量</span>
+      <div class="pfp-fq">
+        <div class="pfp-fq-total">
+          <span class="pfp-fq-score" :class="'lv-' + focusQuality.level">{{ focusQuality.overall }}</span>
+          <span class="pfp-fq-level">{{ focusQuality.level }}</span>
+        </div>
+        <div class="pfp-fq-dims">
+          <div v-for="d in focusQuality.dimensions" :key="d.key" class="pfp-fq-dim" :title="`${d.label}（权重 ${Math.round(d.weight * 100)}%）${d.missing ? ' · 数据不足按中性计' : ''}`">
+            <span class="pfp-fq-dim-label">{{ d.label }}</span>
+            <span class="pfp-fq-dim-bar-wrap">
+              <span class="pfp-fq-dim-bar" :class="{ missing: d.missing }" :style="{ width: Math.round(d.score * 100) + '%' }"></span>
+            </span>
+            <span class="pfp-fq-dim-num">{{ d.missing ? '—' : Math.round(d.score * 100) }}</span>
+          </div>
+        </div>
+      </div>
+      <p class="pfp-fq-advice">{{ focusQuality.advice }}</p>
+    </div>
+
     <!-- 7 日趋势 -->
     <div class="pfp-block">
       <span class="pfp-block-label">7 日专注趋势</span>
@@ -124,8 +145,14 @@ import {
   INTERRUPTION_CATEGORIES,
 } from '../../modules/discipline/pomodoro-forest'
 import type { InterruptionCategory } from '../../modules/discipline/pomodoro-forest'
+import { computeFocusQuality } from '../../modules/discipline/focus-quality'
+import type { FocusQualityResult } from '../../modules/discipline/focus-quality'
 import { getAllSessions } from '../../modules/timer'
 import { useTaskManager } from '../../modules/tasks'
+import { useTimeBlock } from '../../modules/clepsydra'
+import { useWorklog } from '../../modules/worklog'
+import { useProductivityPrediction } from '../../modules/worklog/productivity-prediction'
+import { getLocalDateKey } from '../../utils/time'
 
 const forest = usePomodoroForest()
 const taskManager = useTaskManager()
@@ -138,6 +165,22 @@ const intrStats = computed(() => interruptionStats(interruptions.value))
 // INCR-534 · 中断热点：按本地小时聚合，取次数最多的前 6 个时段做热力条
 const intrHotspots = computed(() => interruptionHotspots(interruptions.value).slice(0, 6))
 const intrHotspotMax = computed(() => Math.max(...intrHotspots.value.map(h => h.count), 1))
+
+// ---- INCR-535 · 专注质量（三源归一：计划完成率 × 抗中断 × 效率）----
+const tb = useTimeBlock()
+const worklog = useWorklog()
+const prodPredict = useProductivityPrediction()
+const focusQuality = computed<FocusQualityResult>(() => {
+  const todayKey = getLocalDateKey()
+  const planActual = tb.planActualForDate(todayKey)
+  const intrStatsForQuality = interruptionStats(interruptions.value)
+  const effScore = prodPredict.scoreEfficiency(worklog.entries.value)
+  return computeFocusQuality({
+    plan: planActual,
+    interruptions: intrStatsForQuality,
+    efficiency: effScore,
+  })
+})
 
 const trees = computed(() => buildForest(getAllSessions()))
 const overview = computed(() => forestOverview(trees.value))
@@ -340,6 +383,69 @@ onMounted(() => {
   font-size: 12px;
   color: var(--accent, #d4a574);
   flex-shrink: 0;
+}
+/* INCR-535 · 专注质量（三源归一） */
+.pfp-fq {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+.pfp-fq-total {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 0 0 auto;
+  min-width: 56px;
+}
+.pfp-fq-score {
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--accent, #d4a574);
+}
+.pfp-fq-score.lv-优秀 { color: #34d399; }
+.pfp-fq-score.lv-良好 { color: #a3e635; }
+.pfp-fq-score.lv-一般 { color: var(--accent, #d4a574); }
+.pfp-fq-score.lv-待提升 { color: #f87171; }
+.pfp-fq-level { font-size: 11px; color: var(--text-secondary, rgba(232, 224, 216, 0.55)); }
+.pfp-fq-dims {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.pfp-fq-dim {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+}
+.pfp-fq-dim-label { flex: 0 0 48px; color: var(--text-primary, #e8e0d8); }
+.pfp-fq-dim-bar-wrap {
+  flex: 1;
+  min-width: 0;
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(100, 116, 139, 0.2);
+  overflow: hidden;
+}
+.pfp-fq-dim-bar {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: rgba(var(--accent-rgb, 212, 165, 116), 0.8);
+  transition: width 0.4s ease;
+}
+.pfp-fq-dim-bar.missing {
+  background: rgba(148, 163, 184, 0.45);
+}
+.pfp-fq-dim-num { flex: 0 0 22px; text-align: right; }
+.pfp-fq-advice {
+  margin: 8px 0 0;
+  font-size: 11px;
+  color: rgba(var(--accent-rgb, 212, 165, 116), 0.7);
 }
 .pfp-intr-stats {
   display: flex;
