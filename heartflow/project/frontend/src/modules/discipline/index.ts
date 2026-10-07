@@ -106,3 +106,17 @@ export type {
   HealthScore,
   PredictorConfig,
 } from './habit-predictor'
+
+// ============================================================
+// ---- INCR-529 新增：习惯强度模型（纯函数引擎，并行叠加 streak）----
+// 设计红线：不改 Habit 类型、不改 healthScore、不破坏 streak 体系。
+// 强度是"稳固度"镜头：完成→升、错过→渐近衰减不清零、跳过→中性。
+// ============================================================
+export {
+  STRENGTH_BASE_GAMMA,
+  computeHabitStrength,
+  computeHabitStrengthAsOf,
+  strengthTrend,
+  strengthLevel,
+} from './habit-strength'
+export type { StrengthLevel, HabitStrengthOptions } from './habit-strength'

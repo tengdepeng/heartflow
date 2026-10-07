@@ -66,6 +66,19 @@
             negative: habit.isNegative,
           }]"
         >
+          <!-- INCR-529 · 强度环：稳固度为主镜头 -->
+          <div class="habit-strength" :title="strengthTitle(habit)">
+            <div
+              class="strength-ring"
+              :style="{ background: `conic-gradient(var(--accent, #d4a574) ${strengthOf(habit).value}%, rgba(255,255,255,0.08) 0)` }"
+            >
+              <div class="strength-hole">
+                <span class="strength-num">{{ strengthOf(habit).value }}</span>
+              </div>
+            </div>
+            <span class="strength-label">{{ strengthOf(habit).level }}</span>
+          </div>
+
           <div class="habit-info">
             <span class="habit-icon">{{ getHabitIcon(habit) }}</span>
             <div class="habit-detail">
@@ -76,8 +89,13 @@
               <span class="habit-streak">
                 🔥 {{ habit.streak }} 天{{ habit.isNegative ? '连续守住' : '连续' }}
                 <span v-if="habit.bestStreak > 0" class="best-streak">（最佳 {{ habit.bestStreak }} 天）</span>
+                <span class="habit-strength-mini">
+                  · 强度 <b>{{ strengthOf(habit).value }}</b>（{{ strengthOf(habit).level }}）
+                  <span class="trend" :class="trendClass(habit)" :title="`近30天趋势 ${strengthOf(habit).trend > 0 ? '+' : ''}${strengthOf(habit).trend}`">{{ trendArrow(habit) }}</span>
+                </span>
                 <span v-if="isHabitSkippedToday(habit)" class="habit-skip-hint">· 今日已跳过（不断连续）</span>
               </span>
+              <span class="strength-note">错过只衰减不清零，不必从零开始</span>
             </div>
           </div>
           <div class="habit-actions">
@@ -389,8 +407,8 @@ import HabitSuggestionPanel from '../components/HabitSuggestionPanel.vue'
 import HabitBundlePanel from '../components/HabitBundlePanel.vue'
 import HabitPredictorPanel from '../components/HabitPredictorPanel.vue'
 import type { Habit, DisciplineChallenge, HabitDifficulty } from '../modules/discipline/types'
-import { STREAK_LEVELS } from '../modules/discipline'
-import type { StreakLevel } from '../modules/discipline'
+import { STREAK_LEVELS, computeHabitStrength, strengthTrend, strengthLevel } from '../modules/discipline'
+import type { StreakLevel, StrengthLevel } from '../modules/discipline'
 import { getHabitTemplatesByCategory, getChallengeTemplatesByDifficulty, habitsToCalendarLikes } from '../modules/discipline/workshop-bridge'
 import type { HabitTemplate, ChallengeTemplate } from '../modules/discipline/preset-library'
 import PomodoroForestPanel from '../components/discipline/PomodoroForestPanel.vue'
@@ -486,6 +504,36 @@ const todayHabits = ref<Habit[]>([])
 const activeChallenges = ref<DisciplineChallenge[]>([])
 const allBadges = ref<any[]>([])
 const unlockedBadges = computed(() => allBadges.value.filter(b => b.unlocked))
+
+// INCR-529 · 习惯强度环（纯引擎：强度为主镜头、streak 为辅；错过只衰减不清零）
+const habitStrengthMap = computed<Record<string, { value: number; level: StrengthLevel; trend: number }>>(() => {
+  const map: Record<string, { value: number; level: StrengthLevel; trend: number }> = {}
+  for (const h of todayHabits.value) {
+    const value = computeHabitStrength(h)
+    map[h.id] = { value, level: strengthLevel(value), trend: strengthTrend(h) }
+  }
+  return map
+})
+function strengthOf(habit: Habit) {
+  return habitStrengthMap.value[habit.id] ?? { value: 0, level: '弱' as StrengthLevel, trend: 0 }
+}
+function trendArrow(habit: Habit): string {
+  const t = strengthOf(habit).trend
+  if (t > 0) return `↑${t}`
+  if (t < 0) return `↓${-t}`
+  return '→0'
+}
+function trendClass(habit: Habit): string {
+  const t = strengthOf(habit).trend
+  if (t > 0) return 'trend-up'
+  if (t < 0) return 'trend-down'
+  return 'trend-flat'
+}
+function strengthTitle(habit: Habit): string {
+  const m = strengthOf(habit)
+  const t = m.trend > 0 ? `+${m.trend}` : `${m.trend}`
+  return `强度 ${m.value}（${m.level}）· 近30天趋势 ${t} —— 错过只衰减不清零，不必从零开始`
+}
 
 // 打卡日历数据（INCR-537）：自律工坊习惯 → 日历面板所需形状（跳过日不计入打卡命中）
 const calendarHabits = computed(() => habitsToCalendarLikes(bridge.habits.value))
@@ -750,6 +798,28 @@ onMounted(() => {
 .habit-streak { font-size: 0.8rem; color: var(--text-muted, rgba(232, 224, 216, 0.44)); }
 .best-streak { color: var(--accent, #d4a574); }
 .habit-skip-hint { color: #94a3b8; }
+
+/* INCR-529 · 习惯强度环（强度为主镜头） */
+.habit-strength { display: flex; flex-direction: column; align-items: center; gap: 0.25rem; flex: 0 0 auto; width: 56px; }
+.strength-ring {
+  width: 52px; height: 52px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.4s ease;
+}
+.strength-hole {
+  width: 40px; height: 40px; border-radius: 50%;
+  background: var(--bg-surface, rgba(20, 22, 28, 0.92));
+  display: flex; align-items: center; justify-content: center;
+}
+.strength-num { font-size: 0.95rem; font-weight: 700; color: var(--text-primary, #e8e0d8); line-height: 1; }
+.strength-label { font-size: 0.62rem; color: var(--accent, #d4a574); font-weight: 600; letter-spacing: 0.02em; }
+.habit-strength-mini { color: var(--text-muted, rgba(232, 224, 216, 0.58)); }
+.habit-strength-mini b { color: var(--text-primary, #e8e0d8); font-weight: 600; }
+.trend { font-size: 0.72rem; font-weight: 700; margin-left: 0.15rem; }
+.trend-up { color: #34d399; }
+.trend-down { color: #f87171; }
+.trend-flat { color: var(--text-muted, rgba(232, 224, 216, 0.5)); }
+.strength-note { font-size: 0.68rem; color: var(--text-muted, rgba(232, 224, 216, 0.38)); font-style: italic; }
 .habit-actions { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
 .habit-check-btn {
   padding: 0.5rem 1.25rem; border-radius: 8px; border: 1px solid var(--accent, #d4a574);
