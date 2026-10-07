@@ -63,6 +63,12 @@
             <strong class="pfp-tree-name">{{ speciesLabel(t.species) }}</strong>
             <span class="pfp-tree-meta">{{ fmtMin(t.focusMs) }} · {{ fmtDate(t.plantedAt) }}</span>
           </div>
+          <!-- 成长阶段（INCR-538 上盘 TREE_STAGE_META：种子→新芽→树苗→成树→繁花；枯萎树不显示） -->
+          <span
+            v-if="t.status === 'growing'"
+            class="pfp-tree-stage"
+            :title="stageTitle(t.stage)"
+          >{{ stageIcon(t.stage) }} {{ stageLabel(t.stage) }}</span>
           <span class="pfp-tree-status">{{ t.status === 'growing' ? '🌱 成活' : '🥀 枯萎' }}</span>
         </div>
       </div>
@@ -140,6 +146,7 @@ import {
   interruptionStats,
   interruptionHotspots,
   hourLabel,
+  TREE_STAGE_META,
   TREE_SPECIES_META,
   INTERRUPTION_CATEGORY_META,
   INTERRUPTION_CATEGORIES,
@@ -194,6 +201,23 @@ function speciesLabel(s: string): string {
 }
 function speciesIcon(s: string): string {
   return TREE_SPECIES_META[s as keyof typeof TREE_SPECIES_META]?.icon ?? '🌰'
+}
+/* INCR-538：成长阶段（0-4）徽标；越界兜底回种子 */
+function stageMeta(stage: number) {
+  return TREE_STAGE_META[stage] ?? TREE_STAGE_META[0]
+}
+function stageIcon(stage: number): string {
+  return stageMeta(stage).icon
+}
+function stageLabel(stage: number): string {
+  return stageMeta(stage).label
+}
+function stageTitle(stage: number): string {
+  const m = stageMeta(stage)
+  const next = TREE_STAGE_META[stage + 1]
+  return next
+    ? `成长阶段：${m.label}（累计专注满 ${Math.round(m.minMs / 60000)} 分钟）· 再专注 ${Math.round((next.minMs - m.minMs) / 60000)} 分钟升为「${next.label}」`
+    : `成长阶段：${m.label}（已满 ${Math.round(m.minMs / 60000)} 分钟·最高阶段）`
 }
 function categoryMeta(cat: string) {
   return INTERRUPTION_CATEGORY_META[cat as InterruptionCategory] ?? INTERRUPTION_CATEGORY_META.other
@@ -458,6 +482,17 @@ onMounted(() => {
   border-radius: 6px;
   background: rgba(var(--accent-rgb, 212, 165, 116), 0.08);
   color: rgba(var(--accent-rgb, 212, 165, 116), 0.6);
+}
+/* INCR-538 · 成长阶段徽标 */
+.pfp-tree-stage {
+  flex: 0 0 auto;
+  font-size: 10px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  color: var(--accent, #d4a574);
+  border: 1px solid rgba(var(--accent-rgb, 212, 165, 116), 0.35);
+  background: rgba(var(--accent-rgb, 212, 165, 116), 0.1);
+  white-space: nowrap;
 }
 /* INCR-534 · 中断热点时段条 */
 .pfp-intr-hotspots {
