@@ -845,4 +845,114 @@ describe('RelationHall 视图', () => {
       expect(wrapper.find('[data-test="card-profile"]').text()).toContain('产品经理')
     })
   })
+
+  // ============================================================
+  // 集成：圈子 / 分组（INCR-545）
+  // ============================================================
+
+  describe('集成：圈子', () => {
+    function mkPerson(over: Record<string, any> = {}) {
+      return {
+        id: 'p1',
+        name: '张三',
+        relation: 'friend',
+        color: '#7c5cfc',
+        closeness: 0.5,
+        notes: '',
+        importantDates: [],
+        tags: [],
+        createdAt: '2026-01-01T00:00:00.000Z',
+        updatedAt: '2026-01-01T00:00:00.000Z',
+        ...over,
+      }
+    }
+    function lastOverlay(): Element | null {
+      const all = document.querySelectorAll('.modal-overlay')
+      return all.length ? all[all.length - 1] : null
+    }
+
+    it('无人有圈子时不展示圈子筛选行', async () => {
+      mockPersons.value = [mkPerson()]
+      const wrapper = await getWrapper()
+      await wrapper.vm.$nextTick()
+      expect(wrapper.find('[data-test="circle-filters"]').exists()).toBe(false)
+    })
+
+    it('有圈子时展示筛选行并带人数', async () => {
+      mockPersons.value = [
+        mkPerson({ id: 'p1', name: '张三', circles: ['大学同学'] }),
+        mkPerson({ id: 'p2', name: '李四', circles: ['大学同学'] }),
+        mkPerson({ id: 'p3', name: '王五', circles: ['前同事'] }),
+      ]
+      const wrapper = await getWrapper()
+      await wrapper.vm.$nextTick()
+      const filters = wrapper.find('[data-test="circle-filters"]')
+      expect(filters.exists()).toBe(true)
+      const chips = filters.findAll('.rh-circle-filter')
+      // 全部 + 大学同学 + 前同事
+      expect(chips).toHaveLength(3)
+      const uni = chips.find((c) => c.text().includes('大学同学'))!
+      expect(uni.text()).toContain('2')
+    })
+
+    it('点击圈子筛选只显示该圈成员', async () => {
+      mockPersons.value = [
+        mkPerson({ id: 'p1', name: '张三', circles: ['大学同学'] }),
+        mkPerson({ id: 'p2', name: '李四', circles: ['前同事'] }),
+      ]
+      const wrapper = await getWrapper()
+      await wrapper.vm.$nextTick()
+      const chip = wrapper
+        .find('[data-test="circle-filters"]')
+        .findAll('.rh-circle-filter')
+        .find((c) => c.text().includes('大学同学'))!
+      await chip.trigger('click')
+      const grid = wrapper.find('.person-grid')
+      expect(grid.text()).toContain('张三')
+      expect(grid.text()).not.toContain('李四')
+    })
+
+    it('卡片展示圈子芯片', async () => {
+      mockPersons.value = [mkPerson({ circles: ['大学同学', '挚友'] })]
+      const wrapper = await getWrapper()
+      await wrapper.vm.$nextTick()
+      const circles = wrapper.find('[data-test="card-circles"]')
+      expect(circles.exists()).toBe(true)
+      expect(circles.text()).toContain('大学同学')
+      expect(circles.text()).toContain('挚友')
+    })
+
+    it('编辑弹窗可切换预设与自定义添加，保存写回 circles', async () => {
+      mockPersons.value = [mkPerson({ circles: ['前同事'] })]
+      const wrapper = await getWrapper()
+      await wrapper.vm.$nextTick()
+      await wrapper.find('.person-card').trigger('click')
+      await wrapper.vm.$nextTick()
+
+      const overlay = lastOverlay()!
+      // 预选已有圈子
+      const presets = Array.from(overlay.querySelectorAll('.circle-preset')) as HTMLElement[]
+      const former = presets.find((b) => b.textContent?.includes('前同事'))!
+      expect(former.classList.contains('active')).toBe(true)
+
+      // 切换一个预设
+      const uni = presets.find((b) => b.textContent?.includes('大学同学'))!
+      uni.click()
+      await wrapper.vm.$nextTick()
+      expect(uni.classList.contains('active')).toBe(true)
+
+      // 自定义添加
+      const input = overlay.querySelector('[data-test="circle-input"]') as HTMLInputElement
+      input.value = '读书会'
+      input.dispatchEvent(new Event('input'))
+      await wrapper.vm.$nextTick()
+      ;(overlay.querySelector('[data-test="circle-add"]') as HTMLButtonElement).click()
+      await wrapper.vm.$nextTick()
+
+      ;(overlay.querySelector('.btn-save') as HTMLButtonElement).click()
+      await wrapper.vm.$nextTick()
+
+      expect(mockPersons.value[0].circles).toEqual(['前同事', '大学同学', '读书会'])
+    })
+  })
 })

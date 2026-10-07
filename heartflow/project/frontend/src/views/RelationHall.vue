@@ -137,6 +137,20 @@
           @click="activeRelationFilter = opt.value"
         >{{ opt.label }}</button>
       </div>
+      <!-- 圈子筛选（INCR-545）：至少有一个真实圈子时才出现 -->
+      <div
+        v-if="circleBoard.groups.length > 0"
+        class="rh-circle-filters"
+        data-test="circle-filters"
+      >
+        <button
+          v-for="opt in circleFilterOptions"
+          :key="opt.value"
+          class="rh-circle-filter"
+          :class="{ active: activeCircleFilter === opt.value }"
+          @click="activeCircleFilter = opt.value"
+        >{{ opt.label }}<span class="rcf-n">{{ opt.count }}</span></button>
+      </div>
     </div>
 
     <!-- 关系网络图 SVG 径向布局 -->
@@ -258,6 +272,11 @@
           <span v-for="line in card.profile" :key="line.key" class="profile-chip">
             <span class="pc-icon">{{ line.icon }}</span>{{ line.value }}
           </span>
+        </div>
+        <!-- 圈子（INCR-545） -->
+        <div v-if="card.circles.length > 0" class="card-circles" data-test="card-circles">
+          <span v-for="c in card.circles.slice(0, 3)" :key="c" class="circle-chip">{{ c }}</span>
+          <span v-if="card.circles.length > 3" class="circle-more">+{{ card.circles.length - 3 }}</span>
         </div>
         <div class="card-dates" v-if="card.person.importantDates.length > 0">
           <span v-for="d in card.person.importantDates.slice(0,2)" :key="d.label" class="date-chip">
@@ -410,6 +429,34 @@
             </div>
             <span class="form-block-hint">本地手填，随时可改；不联网补全</span>
           </div>
+          <!-- 圈子（INCR-545） -->
+          <div class="form-block">
+            <label class="form-block-label">圈子</label>
+            <div class="circle-pick">
+              <button
+                v-for="c in CIRCLE_PRESETS"
+                :key="c"
+                class="circle-preset"
+                :class="{ active: form.circles.includes(c) }"
+                @click="toggleCircle(c)"
+              >{{ c }}</button>
+            </div>
+            <div class="circle-input-row">
+              <input
+                v-model="newCircle"
+                class="form-input circle-input"
+                placeholder="自定义圈子，回车添加"
+                data-test="circle-input"
+                @keydown.enter.prevent="addCircle"
+              />
+              <button class="circle-add" data-test="circle-add" @click="addCircle">添加</button>
+            </div>
+            <div v-if="form.circles.length > 0" class="circle-chips" data-test="circle-chips">
+              <span v-for="c in form.circles" :key="c" class="circle-chip">
+                {{ c }}<button class="circle-chip-x" :aria-label="'移除 ' + c" @click="removeCircle(c)">×</button>
+              </span>
+            </div>
+          </div>
           <div class="modal-actions">
             <button class="btn-cancel" @click="showModal=false">取消</button>
             <button class="btn-save" @click="savePerson" :disabled="!form.name.trim()">保存</button>
@@ -433,6 +480,13 @@ import {
   profileLines,
 } from '../modules/relation/relation-profile'
 import type { ProfileLine } from '../modules/relation/relation-profile'
+import {
+  CIRCLE_PRESETS,
+  UNCIRCLED_KEY,
+  buildCircleBoard,
+  filterByCircle,
+  normalizeCircles,
+} from '../modules/relation/relation-circles'
 import { useInteractionJournal, useAnniversaries } from '../modules/relation/interaction-journal'
 import {
   CADENCE_PRESETS,
@@ -486,6 +540,8 @@ onMounted(() => {
 
 const searchQuery = ref('')
 const activeRelationFilter = ref('all')
+/** 圈子筛选（INCR-545）：'all' = 全部；UNCIRCLED_KEY = 未归圈；其余为圈子名 */
+const activeCircleFilter = ref<string>('all')
 const sortOrder = ref('closeness-desc')
 
 const relationFilterOptions = [
@@ -497,6 +553,25 @@ const relationFilterOptions = [
   { value: 'mentor', label: '导师' },
   { value: 'other', label: '其他' },
 ]
+
+// ============================================================
+// 圈子（INCR-545）
+// ============================================================
+const circleBoard = computed(() => buildCircleBoard(rel.persons.value))
+
+/** 圈子筛选选项：全部 + 各圈子（含人数）+ 未归圈（有人时才出） */
+const circleFilterOptions = computed(() => {
+  const opts: { value: string; label: string; count: number }[] = [
+    { value: 'all', label: '全部', count: rel.persons.value.length },
+  ]
+  for (const g of circleBoard.value.groups) {
+    opts.push({ value: g.name, label: g.name, count: g.count })
+  }
+  if (circleBoard.value.uncircled > 0) {
+    opts.push({ value: UNCIRCLED_KEY, label: '未归圈', count: circleBoard.value.uncircled })
+  }
+  return opts
+})
 
 const filteredPersons = computed(() => {
   let list = [...rel.persons.value]
@@ -513,6 +588,8 @@ const filteredPersons = computed(() => {
   if (activeRelationFilter.value !== 'all') {
     list = list.filter(p => p.relation === activeRelationFilter.value)
   }
+  // 圈子筛选
+  list = filterByCircle(list, activeCircleFilter.value)
   // 排序
   if (sortOrder.value === 'closeness-desc') {
     list.sort((a, b) => (b.closeness || 0) - (a.closeness || 0))
@@ -539,11 +616,12 @@ const cadenceSummary = computed(() =>
   summarizeCadence(buildCadenceBoard(rel.persons.value, journal.interactions.value)),
 )
 
-/** 卡片视图模型：人物 + 已设节奏的状态（未设节奏为 null）+ 档案摘要行 */
+/** 卡片视图模型：人物 + 已设节奏的状态（未设节奏为 null）+ 档案摘要行 + 圈子 */
 interface PersonCardVM {
   person: Person
   cadence: CadenceStatus | null
   profile: ProfileLine[]
+  circles: string[]
 }
 
 const personCards = computed<PersonCardVM[]>(() =>
@@ -553,6 +631,7 @@ const personCards = computed<PersonCardVM[]>(() =>
       person,
       cadence: status && status.state !== 'none' ? status : null,
       profile: profileLines(person.profile).slice(0, 3),
+      circles: normalizeCircles(person.circles),
     }
   }),
 )
@@ -706,12 +785,36 @@ const form = reactive({
   closeness: 0.3,
   contactCadenceDays: 0,
   profile: emptyProfile(),
+  circles: [] as string[],
 })
+
+/** 圈子编辑：自定义输入缓冲 */
+const newCircle = ref('')
+
+function toggleCircle(name: string) {
+  const idx = form.circles.indexOf(name)
+  if (idx >= 0) form.circles.splice(idx, 1)
+  else form.circles.push(name)
+}
+
+function addCircle() {
+  const name = newCircle.value.trim()
+  if (!name) return
+  if (!form.circles.includes(name)) form.circles.push(name)
+  newCircle.value = ''
+}
+
+function removeCircle(name: string) {
+  const idx = form.circles.indexOf(name)
+  if (idx >= 0) form.circles.splice(idx, 1)
+}
 
 function openCreate() {
   editing.value = false; editingId.value = null
   form.name = ''; form.relation = 'friend'; form.notes = ''; form.closeness = 0.3; form.contactCadenceDays = 0
   form.profile = emptyProfile()
+  form.circles = []
+  newCircle.value = ''
   showModal.value = true
 }
 
@@ -720,6 +823,8 @@ function editPerson(p: Person) {
   form.name = p.name; form.relation = p.relation; form.notes = p.notes; form.closeness = p.closeness
   form.contactCadenceDays = p.contactCadenceDays ?? 0
   form.profile = { ...emptyProfile(), ...(p.profile ?? {}) }
+  form.circles = normalizeCircles(p.circles)
+  newCircle.value = ''
   showModal.value = true
 }
 
@@ -727,12 +832,13 @@ function savePerson() {
   if (!form.name.trim()) return
   const cadence = form.contactCadenceDays > 0 ? form.contactCadenceDays : undefined
   const profile = normalizeProfile(form.profile)
+  const circles = normalizeCircles(form.circles)
   if (editing.value && editingId.value) {
-    rel.update(editingId.value, { name: form.name, relation: form.relation, notes: form.notes, closeness: form.closeness, contactCadenceDays: cadence, profile })
+    rel.update(editingId.value, { name: form.name, relation: form.relation, notes: form.notes, closeness: form.closeness, contactCadenceDays: cadence, profile, circles })
   } else {
     rel.create(form.name, form.relation)
     const p = rel.persons.value[rel.persons.value.length - 1]
-    if (p) rel.update(p.id, { notes: form.notes, closeness: form.closeness, contactCadenceDays: cadence, profile })
+    if (p) rel.update(p.id, { notes: form.notes, closeness: form.closeness, contactCadenceDays: cadence, profile, circles })
   }
   showModal.value = false
 }
@@ -1260,6 +1366,33 @@ function savePerson() {
   line-height: 1;
 }
 
+/* ---- 圈子（INCR-545） ---- */
+.card-circles {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.circle-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(var(--accent-rgb), 0.08);
+  color: var(--accent);
+  border: 1px solid rgba(var(--accent-rgb), 0.14);
+  white-space: nowrap;
+}
+
+.circle-more {
+  font-size: 10px;
+  color: var(--text-faint);
+}
+
 .card-del {
   position: absolute;
   top: 12px;
@@ -1516,6 +1649,82 @@ function savePerson() {
 
 .pf-input {
   font-size: 12px;
+}
+
+/* ---- 圈子录入（INCR-545） ---- */
+.circle-pick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.circle-preset {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(var(--accent-rgb), 0.08);
+  background: transparent;
+  color: var(--text-dim);
+  font-size: 12px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.circle-preset:hover {
+  border-color: rgba(var(--accent-rgb), 0.15);
+  color: rgba(var(--text-primary-rgb), 0.65);
+}
+
+.circle-preset.active {
+  border-color: rgba(var(--accent-rgb), 0.3);
+  background: rgba(var(--accent-rgb), 0.1);
+  color: var(--accent);
+}
+
+.circle-input-row {
+  display: flex;
+  gap: 6px;
+}
+
+.circle-input {
+  flex: 1;
+}
+
+.circle-add {
+  padding: 0 14px;
+  border-radius: 8px;
+  border: 1px solid rgba(var(--accent-rgb), 0.15);
+  background: rgba(var(--accent-rgb), 0.06);
+  color: var(--accent);
+  font-size: 12px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.circle-add:hover {
+  background: rgba(var(--accent-rgb), 0.12);
+}
+
+.circle-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.circle-chip-x {
+  border: none;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font-size: 12px;
+  line-height: 1;
+  padding: 0;
+  opacity: 0.6;
+}
+
+.circle-chip-x:hover {
+  opacity: 1;
 }
 
 .modal-actions {
@@ -1964,6 +2173,27 @@ function savePerson() {
 }
 .rh-rel-filter:hover { border-color: rgba(var(--accent-rgb), 0.2); color: rgba(var(--text-primary-rgb), 0.6); }
 .rh-rel-filter.active { background: rgba(var(--accent-rgb), 0.1); border-color: rgba(var(--accent-rgb), 0.3); color: var(--accent); }
+
+/* 圈子筛选（INCR-545） */
+.rh-circle-filters { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.rh-circle-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(var(--accent-rgb), 0.08);
+  background: transparent;
+  color: var(--text-dim);
+  font-size: 11px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.2s;
+  min-height: 26px;
+}
+.rh-circle-filter:hover { border-color: rgba(var(--accent-rgb), 0.2); color: rgba(var(--text-primary-rgb), 0.6); }
+.rh-circle-filter.active { background: rgba(var(--accent-rgb), 0.1); border-color: rgba(var(--accent-rgb), 0.3); color: var(--accent); }
+.rcf-n { font-size: 10px; opacity: 0.7; }
 
 /* 480px: 极紧凑 — 窄屏 */
 @media (max-width: 480px) {

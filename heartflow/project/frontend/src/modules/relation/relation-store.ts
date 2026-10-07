@@ -36,6 +36,7 @@ export function useRelation() {
       name: name.trim(),
       relation,
       tags: [],
+      circles: [],
       notes: '',
       closeness: 0.3,
       color: colors[Math.floor(Math.random() * colors.length)],
@@ -49,7 +50,7 @@ export function useRelation() {
     return p
   }
 
-  function update(id: string, data: Partial<Pick<Person, 'name'|'relation'|'tags'|'notes'|'closeness'|'lastContact'|'contactCadenceDays'|'profile'>>) {
+  function update(id: string, data: Partial<Pick<Person, 'name'|'relation'|'tags'|'circles'|'notes'|'closeness'|'lastContact'|'contactCadenceDays'|'profile'>>) {
     const p = persons.value.find(p => p.id === id)
     if (!p) return
     Object.assign(p, data, { updatedAt: new Date().toISOString() })

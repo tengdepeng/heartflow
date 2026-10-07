@@ -40,6 +40,7 @@ import {
   type DecayTrend,
 } from './relation-decay'
 import { buildTierBoard, summarizeTiers, type TierMember, type TierBoard } from './relation-tiers'
+import { buildCircleBoard, normalizeCircles, type CircleBoard } from './relation-circles'
 import { useEffect } from '../constitution/use-effect'
 
 export type {
@@ -62,6 +63,7 @@ export type {
   DecayTrend,
   TierMember,
   TierBoard,
+  CircleBoard,
 }
 
 // ---- 人物概览（含健康度） ----
@@ -551,6 +553,13 @@ export function useBondBridge() {
     summarizeTiers(tierItems.value, relationModule.persons.value),
   )
 
+  // ---- 圈子 / 分组（INCR-545）----
+
+  /** 圈子分布：按人数降序的具名分组 + 未归圈人数 + 最大圈 */
+  const circleBoard = computed<CircleBoard>(() =>
+    buildCircleBoard(relationModule.persons.value),
+  )
+
   // ---- 操作入口 ----
 
   /** 创建人物 */
@@ -561,7 +570,7 @@ export function useBondBridge() {
   /** 更新人物 */
   function updatePerson(
     id: string,
-    data: Partial<Pick<Person, 'name' | 'relation' | 'tags' | 'notes' | 'closeness' | 'lastContact' | 'contactCadenceDays'>>,
+    data: Partial<Pick<Person, 'name' | 'relation' | 'tags' | 'circles' | 'notes' | 'closeness' | 'lastContact' | 'contactCadenceDays'>>,
   ): void {
     relationModule.update(id, data)
   }
@@ -626,6 +635,11 @@ export function useBondBridge() {
     relationModule.update(id, { contactCadenceDays: days > 0 ? Math.floor(days) : undefined })
   }
 
+  /** 设定圈子（归一化去空白去重）；空数组表示不归圈 */
+  function setCircles(id: string, circles: string[]): void {
+    relationModule.update(id, { circles: normalizeCircles(circles) })
+  }
+
   /** 刷新所有数据 */
   function refreshAll(): void {
     relationModule.load()
@@ -682,6 +696,9 @@ export function useBondBridge() {
     // 关系分层（INCR-547）
     tierBoard,
 
+    // 圈子 / 分组（INCR-545）
+    circleBoard,
+
     // 操作入口
     createPerson,
     updatePerson,
@@ -693,6 +710,7 @@ export function useBondBridge() {
     createSeat,
     markDeceased,
     setCadence,
+    setCircles,
     refreshAll,
 
     // 筛选

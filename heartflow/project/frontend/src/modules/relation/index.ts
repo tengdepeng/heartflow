@@ -126,6 +126,19 @@ export {
 } from './relation-profile'
 export type { ProfileFieldMeta, ProfileLine } from './relation-profile'
 
+// ---- 圈子 / 分组（INCR-545）----
+export {
+  CIRCLE_PRESETS,
+  UNCIRCLED_KEY,
+  normalizeCircleName,
+  normalizeCircles,
+  circlesOf,
+  isInCircle,
+  buildCircleBoard,
+  filterByCircle,
+} from './relation-circles'
+export type { CircleGroup, CircleBoard } from './relation-circles'
+
 // ---- 视图桥接层 (P21-6) ----
 export { useBondBridge } from './bond-bridge'
 export type {

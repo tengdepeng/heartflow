@@ -32,6 +32,11 @@ export interface Person {
   relation: 'family' | 'lover' | 'friend' | 'colleague' | 'mentor' | 'other'
   /** 自定义标签 */
   tags: string[]
+  /**
+   * 圈子（INCR-545）：具名分组，如「大学同学」「前同事」。
+   * 与扁平 tags 互补——tags 是散点特征，circles 是"把人归堆"的维度。
+   */
+  circles?: string[]
   /** 自由笔记 */
   notes: string
   /** 联系频率 (0-1) */
