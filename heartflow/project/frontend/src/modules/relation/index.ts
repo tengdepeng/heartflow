@@ -99,6 +99,20 @@ export {
 } from './relation-decay'
 export type { DecayLevel, DecayStatus, DecayTrend, DecayBoard } from './relation-decay'
 
+// ---- 关系分层（INCR-547）----
+export {
+  TIER_META,
+  TIER_ORDER,
+  TIER_THRESHOLDS,
+  tierOf,
+  strengthOf,
+  tierMemberOf,
+  buildTierBoard,
+  summarizeTiers,
+  tierLabel,
+} from './relation-tiers'
+export type { Tier, TierMember, TierGroup, TierBoard } from './relation-tiers'
+
 // ---- 视图桥接层 (P21-6) ----
 export { useBondBridge } from './bond-bridge'
 export type {

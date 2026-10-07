@@ -39,6 +39,7 @@ import {
   type DecayBoard,
   type DecayTrend,
 } from './relation-decay'
+import { buildTierBoard, summarizeTiers, type TierMember, type TierBoard } from './relation-tiers'
 import { useEffect } from '../constitution/use-effect'
 
 export type {
@@ -59,6 +60,8 @@ export type {
   DecayStatus,
   DecayBoard,
   DecayTrend,
+  TierMember,
+  TierBoard,
 }
 
 // ---- 人物概览（含健康度） ----
@@ -535,6 +538,18 @@ export function useBondBridge() {
   /** 互动走向：近 30 天 vs 前 30 天 */
   const interactionTrend = computed<DecayTrend>(() => decayTrend(journal.interactions.value))
 
+  // ---- 关系分层（INCR-547）----
+
+  /** 分层看板条目：全部非留座/逝者，按强度降序 */
+  const tierItems = computed<TierMember[]>(() =>
+    buildTierBoard(relationModule.persons.value, journal.interactions.value),
+  )
+
+  /** 分层汇总：四层分组 + 计数 + 占比 + 最强一人 */
+  const tierBoard = computed<TierBoard>(() =>
+    summarizeTiers(tierItems.value, relationModule.persons.value),
+  )
+
   // ---- 操作入口 ----
 
   /** 创建人物 */
@@ -662,6 +677,9 @@ export function useBondBridge() {
     decayBoard,
     decaySummary,
     interactionTrend,
+
+    // 关系分层（INCR-547）
+    tierBoard,
 
     // 操作入口
     createPerson,

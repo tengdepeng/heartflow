@@ -128,6 +128,39 @@
         </ul>
       </template>
     </div>
+
+    <!-- ================= 关系分层（INCR-547） ================= -->
+    <div class="rip-block">
+      <h3 class="rip-btitle">关系分层</h3>
+      <p class="rip-hint">按强度把联系人分为核心圈 / 活跃 / 温热 / 沉寂</p>
+      <template v-if="tierBoard.total > 0">
+        <div class="rip-tier" data-test="tiers">
+          <svg viewBox="0 0 160 160" class="rip-tier-svg" role="img" aria-label="关系分层环图">
+            <circle cx="80" cy="80" :r="DONUT_R" class="rip-tier-track" />
+            <circle
+              v-for="s in donutSegments"
+              :key="s.tier"
+              cx="80" cy="80" :r="DONUT_R"
+              class="rip-tier-arc"
+              :stroke="s.color"
+              :stroke-dasharray="`${s.len} ${DONUT_C - s.len}`"
+              :stroke-dashoffset="-s.offset"
+            />
+            <text x="80" y="78" text-anchor="middle" class="rip-tier-center-num">{{ tierBoard.total }}</text>
+            <text x="80" y="94" text-anchor="middle" class="rip-tier-center-label">位联系人</text>
+          </svg>
+          <ul class="rip-tier-legend" data-test="tierlegend">
+            <li v-for="g in tierBoard.groups" :key="g.tier" class="rip-tier-li">
+              <span class="rip-tier-dot" :style="{ background: g.color }" />
+              <span class="rip-tier-name">{{ g.label }}</span>
+              <span class="rip-tier-en">{{ g.en }}</span>
+              <span class="rip-tier-count">{{ g.count }} 人 · {{ g.pct }}%</span>
+            </li>
+          </ul>
+        </div>
+      </template>
+      <p v-else class="rip-empty" data-test="tiersempty">还没有可分层的联系人，添加后在此看到关系分层。</p>
+    </div>
   </section>
 </template>
 
@@ -144,6 +177,7 @@ import {
   RADAR_DIMENSIONS,
 } from '../modules/relation/relation-visualization'
 import type { Person } from '../modules/relation/types'
+import { buildTierBoard, summarizeTiers } from '../modules/relation/relation-tiers'
 
 const props = defineProps<{ persons: Person[] }>()
 
@@ -254,6 +288,28 @@ const radarValue = computed(() => {
     const p = radarPoint(i, d.value / d.maxValue)
     return `${p.x},${p.y}`
   }).join(' ')
+})
+
+// ---- 关系分层（INCR-547）----
+const tierBoard = computed(() => {
+  storageVersion.value
+  return summarizeTiers(buildTierBoard(props.persons, interactions.value), props.persons)
+})
+
+const DONUT_R = 60
+const DONUT_C = 2 * Math.PI * DONUT_R
+/** 环图分段：按各层人数占比切弧，从 12 点方向顺时针排布 */
+const donutSegments = computed(() => {
+  const total = tierBoard.value.total || 1
+  let acc = 0
+  return tierBoard.value.groups
+    .filter((g) => g.count > 0)
+    .map((g) => {
+      const len = (g.count / total) * DONUT_C
+      const seg = { tier: g.tier, color: g.color, len, offset: acc }
+      acc += len
+      return seg
+    })
 })
 </script>
 
@@ -517,6 +573,73 @@ const radarValue = computed(() => {
   font-size: 12px;
   color: var(--text-medium);
   line-height: 1.8;
+}
+/* 分层（INCR-547） */
+.rip-tier {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.rip-tier-svg {
+  width: 160px;
+  height: 160px;
+  flex-shrink: 0;
+}
+.rip-tier-track {
+  fill: none;
+  stroke: rgba(var(--accent-rgb), 0.08);
+  stroke-width: 16;
+}
+.rip-tier-arc {
+  fill: none;
+  stroke-width: 16;
+  transform: rotate(-90deg);
+  transform-origin: 80px 80px;
+}
+.rip-tier-center-num {
+  fill: var(--text-high);
+  font-size: 26px;
+  font-weight: 600;
+}
+.rip-tier-center-label {
+  fill: var(--text-faint);
+  font-size: 10px;
+}
+.rip-tier-legend {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+  min-width: 180px;
+}
+.rip-tier-li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+}
+.rip-tier-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.rip-tier-name {
+  color: var(--text-high);
+  font-weight: 600;
+}
+.rip-tier-en {
+  color: var(--text-faint);
+  font-size: 10px;
+}
+.rip-tier-count {
+  margin-left: auto;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
 }
 .rip-empty {
   margin: 0;

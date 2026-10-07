@@ -110,4 +110,23 @@ describe('RelationInsightPanel 组件', () => {
     const svg = wrapper.find('[data-test="radarsvg"]')
     expect(svg.exists()).toBe(true)
   })
+
+  it('有人物时渲染关系分层环图与四层图例（INCR-547）', async () => {
+    seedInteractions()
+    const wrapper = await makeWrapper({ persons: makePersons() })
+    expect(wrapper.find('[data-test="tiers"]').exists()).toBe(true)
+    const legend = wrapper.find('[data-test="tierlegend"]')
+    expect(legend.exists()).toBe(true)
+    expect(legend.text()).toContain('核心圈')
+    expect(legend.text()).toContain('活跃')
+    expect(legend.text()).toContain('温热')
+    expect(legend.text()).toContain('沉寂')
+    expect(wrapper.find('[data-test="tiersempty"]').exists()).toBe(false)
+  })
+
+  it('无人物时关系分层显示空态（INCR-547）', async () => {
+    const wrapper = await makeWrapper()
+    expect(wrapper.find('[data-test="tiersempty"]').exists()).toBe(true)
+    expect(wrapper.find('[data-test="tiers"]').exists()).toBe(false)
+  })
 })
