@@ -30,6 +30,7 @@
         <span class="qbp-title">🗂️ 四象限看板</span>
         <span class="qbp-badge qbp-badge-gold">{{ totalStats.total }} 件任务</span>
       </div>
+      <p v-if="linkMsg" class="qbp-link-msg">{{ linkMsg }}</p>
 
       <!-- 看板汇总 -->
       <div class="qbp-summary">
@@ -63,8 +64,15 @@
               <span class="qbp-task-title">{{ t.title }}</span>
               <div class="qbp-task-meta">
                 <span class="qbp-task-status" :class="`s-${t.status}`">{{ statusLabel(t.status) }}</span>
-                <span v-if="t.focusCount > 0" class="qbp-task-focus">🔥 {{ t.focusCount }}</span>
+                <span v-if="t.focusCount > 0" class="qbp-task-focus" :title="`已投入专注 ${t.focusCount} 次${t.lastFocusAt ? '，最近 ' + fmtFocusAt(t.lastFocusAt) : ''}`">🔥 {{ t.focusCount }}</span>
                 <span v-if="dueMeta(t).status !== 'none'" class="qbp-task-due" :class="dueClass(t)">{{ dueMeta(t).label }}</span>
+                <!-- INCR-532：回溯式把最近一条未绑定的已完成专注补绑到本任务 -->
+                <button
+                  v-if="canLinkFocus"
+                  class="qbp-task-link"
+                  title="把最近一条未绑定的已完成专注关联到本任务（番茄数/专注时长随之计入）"
+                  @click.stop="linkFocus(t.id)"
+                >关联专注</button>
               </div>
               <button class="qbp-task-del" @click.stop="deleteTask(t.id)" title="删除">✕</button>
             </div>
@@ -86,7 +94,7 @@
 
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { useTaskManager, buildQuadrantBoard, computeQuadrantStats, dueMeta } from '../modules/tasks'
+import { useTaskManager, buildQuadrantBoard, computeQuadrantStats, dueMeta, linkLatestFocus, hasLinkableSession } from '../modules/tasks'
 import type { Task, TaskStatus } from '../modules/tasks'
 import type { QuadrantBoardColumn } from '../modules/tasks'
 
@@ -115,6 +123,33 @@ function toggleTask(id: string) {
 
 function deleteTask(id: string) {
   taskManager.removeTask(id)
+}
+
+// ---- INCR-532：回溯式任务↔专注绑定 ----
+// 数据源是 discipline/pomodoro-forest 的 taskFocusRows（按 session.carrierId 聚合）。
+// 这里把「最近一条未绑定的已完成专注」补绑到本任务，绑定后森林页番茄数/时长即真实计入。
+const linkTick = ref(0) // 变更计数：绑定后驱动 canLinkFocus / hasLinkableSession 重算
+const canLinkFocus = computed(() => {
+  linkTick.value // 依赖收集（每次绑定后失效重算）
+  return hasLinkableSession()
+})
+const linkMsg = ref('')
+function linkFocus(taskId: string) {
+  const res = linkLatestFocus(taskId)
+  if (res.ok) {
+    // 同步看板 🔍 计数：recordFocus 让本任务的 focusCount+1（与 pomodoro 聚合口径并存）
+    taskManager.recordFocus(taskId)
+    linkTick.value++
+    linkMsg.value = '已关联最近一条专注'
+  } else {
+    linkMsg.value = res.reason === 'no-candidate' ? '没有可关联的未绑定专注' : '关联失败'
+  }
+  setTimeout(() => (linkMsg.value = ''), 2200)
+}
+function fmtFocusAt(iso: string): string {
+  const d = new Date(iso)
+  if (Number.isNaN(d.getTime())) return ''
+  return `${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`
 }
 
 const board = computed(() => buildQuadrantBoard(tasks.value))
@@ -380,6 +415,25 @@ function dueClass(t: Task): string {
 .qbp-task-focus {
   font-size: 10px;
   color: #c46a5a;
+}
+/* INCR-532 · 回溯式关联最近专注 */
+.qbp-task-link {
+  font-size: 10px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--qbp-c, #f0c040) 40%, transparent);
+  background: transparent;
+  color: var(--qbp-c, #f0c040);
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.qbp-task-link:hover {
+  background: color-mix(in srgb, var(--qbp-c, #f0c040) 14%, transparent);
+}
+.qbp-link-msg {
+  margin: 0 0 10px;
+  font-size: 12px;
+  color: var(--qbp-c, #f0c040);
 }
 .qbp-task-due {
   font-size: 10px;

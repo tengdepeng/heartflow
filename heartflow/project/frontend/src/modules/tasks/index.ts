@@ -22,3 +22,7 @@ export type { QuadrantBoard, QuadrantBoardColumn, QuadrantStats } from './quadra
 
 export { parseDueText, sortByDue } from './time-parse'
 export type { DueInfo } from './time-parse'
+
+// ---- INCR-532：任务 ↔ 专注 回溯式绑定 ----
+export { findLinkableSession, linkLatestFocus, hasLinkableSession } from './task-focus-link'
+export type { LinkResult } from './task-focus-link'
