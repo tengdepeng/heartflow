@@ -360,11 +360,12 @@ export function useBondBridge() {
     return buildInteractionHeatmap(journal.interactions.value)
   })
 
-  /** 关系时间线 */
+  /** 关系时间线（INCR-543：多源统一——互动 + 纪念日 + 留座 + 关系变更） */
   const timelineData = computed(() => {
     return buildRelationshipTimeline(
       relationModule.persons.value,
       journal.interactions.value,
+      anniversariesModule.anniversaries.value,
     )
   })
 

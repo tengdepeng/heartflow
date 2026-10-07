@@ -77,6 +77,18 @@
           <span>跨度 {{ timeline.timeSpan.start }} ~ {{ timeline.timeSpan.end }}</span>
           <span>事件密度 {{ timeline.eventDensity.toFixed(1) }} 条/月 · 共 {{ timeline.events.length }} 条</span>
         </div>
+        <div class="rip-tl-filter" data-test="tlfilter">
+          <button
+            v-for="f in SOURCE_FILTERS"
+            :key="f.key"
+            class="rip-tl-chip"
+            :class="{ active: sourceFilter === f.key }"
+            :style="sourceFilter === f.key ? { borderColor: f.color, color: f.color } : {}"
+            @click="sourceFilter = f.key"
+          >
+            {{ f.label }}<span class="rip-tl-chip-n">{{ f.count }}</span>
+          </button>
+        </div>
         <ol class="rip-tl-list" data-test="timeline">
           <li v-for="ev in recentEvents" :key="ev.id" class="rip-tl-item">
             <span class="rip-tl-date">{{ ev.date }}</span>
@@ -88,6 +100,7 @@
             </span>
           </li>
         </ol>
+        <p v-if="recentEvents.length === 0" class="rip-empty" data-test="tlfilterempty">该来源暂无事件。</p>
       </template>
       <p v-else class="rip-empty" data-test="tlempty">还没有互动与纪念日记录，时间线将随记录沉淀。</p>
     </div>
@@ -167,7 +180,7 @@
 <script setup lang="ts">
 import { ref, computed, watch, onMounted } from 'vue'
 import { storageVersion } from '../engine/storage'
-import { useInteractionJournal } from '../modules/relation/interaction-journal'
+import { useInteractionJournal, useAnniversaries } from '../modules/relation/interaction-journal'
 import {
   computeForceLayout,
   buildInteractionHeatmap,
@@ -175,15 +188,20 @@ import {
   computeRelationshipRadar,
   DAY_LABELS,
   RADAR_DIMENSIONS,
+  TIMELINE_SOURCE_META,
+  TIMELINE_SOURCE_ORDER,
 } from '../modules/relation/relation-visualization'
 import type { Person } from '../modules/relation/types'
+import type { TimelineSource } from '../modules/relation/relation-visualization'
 import { buildTierBoard, summarizeTiers } from '../modules/relation/relation-tiers'
 
 const props = defineProps<{ persons: Person[] }>()
 
 const journal = useInteractionJournal()
+const anniversaries = useAnniversaries()
 onMounted(() => {
   journal.loadInteractions()
+  anniversaries.loadAnniversaries()
   if (props.persons.length && !radarTargetId.value) {
     radarTargetId.value = props.persons[0].id
   }
@@ -231,12 +249,32 @@ function cellColor(intensity: number): string {
 
 const timeline = computed(() => {
   storageVersion.value
-  return buildRelationshipTimeline(props.persons, interactions.value)
+  return buildRelationshipTimeline(props.persons, interactions.value, anniversaries.anniversaries.value)
 })
 const TYPE_LABEL: Record<string, string> = {
-  interaction: '互动', anniversary: '纪念', contact: '联系', milestone: '里程碑', seat: '留座',
+  interaction: '互动', anniversary: '纪念', contact: '初识', milestone: '告别', seat: '留座',
 }
-const recentEvents = computed(() => [...timeline.value.events].reverse().slice(0, 10))
+// ---- 多源筛选（INCR-543）----
+const sourceFilter = ref<'all' | TimelineSource>('all')
+const SOURCE_FILTERS = computed(() => {
+  const counts: Partial<Record<TimelineSource, number>> = {}
+  for (const ev of timeline.value.events) counts[ev.source] = (counts[ev.source] ?? 0) + 1
+  return [
+    { key: 'all' as const, label: '全部', color: 'var(--accent)', count: timeline.value.events.length },
+    ...TIMELINE_SOURCE_ORDER.map((s) => ({
+      key: s,
+      label: TIMELINE_SOURCE_META[s].label,
+      color: TIMELINE_SOURCE_META[s].color,
+      count: counts[s] ?? 0,
+    })),
+  ]
+})
+const recentEvents = computed(() => {
+  const evs = sourceFilter.value === 'all'
+    ? timeline.value.events
+    : timeline.value.events.filter((e) => e.source === sourceFilter.value)
+  return [...evs].reverse().slice(0, 10)
+})
 
 const radarPerson = computed<Person | null>(() => {
   storageVersion.value
@@ -427,6 +465,34 @@ const donutSegments = computed(() => {
   font-size: 11px;
   color: var(--text-secondary);
   margin-bottom: 12px;
+}
+.rip-tl-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.rip-tl-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(var(--accent-rgb), 0.18);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s;
+}
+.rip-tl-chip.active {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.rip-tl-chip-n {
+  font-variant-numeric: tabular-nums;
+  opacity: 0.7;
 }
 .rip-tl-list {
   list-style: none;

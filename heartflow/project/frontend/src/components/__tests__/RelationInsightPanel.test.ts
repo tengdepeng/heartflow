@@ -129,4 +129,28 @@ describe('RelationInsightPanel 组件', () => {
     expect(wrapper.find('[data-test="tiersempty"]').exists()).toBe(true)
     expect(wrapper.find('[data-test="tiers"]').exists()).toBe(false)
   })
+
+  it('时间线支持多源筛选（INCR-543）', async () => {
+    seedInteractions()
+    const wrapper = await makeWrapper({ persons: makePersons() })
+    const filter = wrapper.find('[data-test="tlfilter"]')
+    expect(filter.exists()).toBe(true)
+    expect(filter.text()).toContain('互动')
+    expect(filter.text()).toContain('纪念日')
+    expect(filter.text()).toContain('留座')
+    expect(filter.text()).toContain('关系变更')
+
+    // 默认全部：既含互动摘要，也含关系变更「初识」
+    const tlAll = wrapper.find('[data-test="timeline"]')
+    expect(tlAll.text()).toContain('一起吃饭聊了很久很愉快')
+    expect(tlAll.text()).toContain('初识')
+
+    // 切到「关系变更」：只剩初识，不再含互动摘要
+    const relChip = filter.findAll('button').find((c) => c.text().includes('关系变更'))!
+    await relChip.trigger('click')
+    await nextTick()
+    const tlRel = wrapper.find('[data-test="timeline"]')
+    expect(tlRel.text()).toContain('初识')
+    expect(tlRel.text()).not.toContain('一起吃饭聊了很久很愉快')
+  })
 })

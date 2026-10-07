@@ -15,6 +15,8 @@ export {
   DAY_LABELS,
   RADAR_DIMENSIONS,
   DEFAULT_LAYOUT_CONFIG,
+  TIMELINE_SOURCE_META,
+  TIMELINE_SOURCE_ORDER,
 } from './relation-visualization'
 export type {
   ForceNode,
@@ -23,6 +25,7 @@ export type {
   HeatmapCell,
   InteractionHeatmap,
   TimelineEvent,
+  TimelineSource,
   RelationshipTimeline,
   RadarDimension,
   RelationshipRadar,

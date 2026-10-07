@@ -7,7 +7,7 @@
 
 import type { Person } from './types'
 import { getLocalMonthKey } from '../../utils/time'
-import type { InteractionEntry } from './interaction-journal'
+import type { InteractionEntry, Anniversary } from './interaction-journal'
 
 // ---- 力导向布局 ----
 
@@ -290,12 +290,27 @@ export function buildInteractionHeatmap(interactions: InteractionEntry[]): Inter
 
 // ---- 关系时间线 ----
 
+/** 时间线事件来源：互动 / 纪念日 / 留座 / 关系变更（INCR-543 多源统一） */
+export type TimelineSource = 'interaction' | 'anniversary' | 'seat' | 'relationship'
+
+export const TIMELINE_SOURCE_META: Record<TimelineSource, { label: string; color: string }> = {
+  interaction: { label: '互动', color: '#8aca70' },
+  anniversary: { label: '纪念日', color: '#f0c040' },
+  seat: { label: '留座', color: '#c46a5a' },
+  relationship: { label: '关系变更', color: '#6b9fc4' },
+}
+
+/** 来源展示顺序 */
+export const TIMELINE_SOURCE_ORDER: TimelineSource[] = ['interaction', 'anniversary', 'seat', 'relationship']
+
 export interface TimelineEvent {
   id: string
   date: string
   personId: string
   personName: string
   type: 'interaction' | 'anniversary' | 'contact' | 'milestone' | 'seat'
+  /** 事件来源（多源统一时间线） */
+  source: TimelineSource
   title: string
   description: string
   intensity: number
@@ -314,19 +329,27 @@ export interface RelationshipTimeline {
   eventDensity: number
 }
 
+function dateOnly(value: string | undefined): string {
+  return value ? value.slice(0, 10) : ''
+}
+
 /**
  * 构建关系时间线
- * 汇总所有互动、纪念日、重要日期到一条时间线
+ * 汇总互动日志、纪念日（人物内嵌重要日期 + 独立纪念日模块）、
+ * 留座纪念、关系变更（初识 / 告别）到一条多源时间线。
+ * 第三参数可选，缺省时退化为「互动 + 内嵌重要日期 + 留座」。
  */
 export function buildRelationshipTimeline(
   persons: Person[],
   interactions: InteractionEntry[],
+  anniversaries: Anniversary[] = [],
 ): RelationshipTimeline {
   const events: TimelineEvent[] = []
+  const personById = new Map(persons.map((p) => [p.id, p]))
 
   // 互动事件
   for (const interaction of interactions) {
-    const person = persons.find(p => p.id === interaction.personId)
+    const person = personById.get(interaction.personId)
     if (!person) continue
 
     events.push({
@@ -335,6 +358,7 @@ export function buildRelationshipTimeline(
       personId: interaction.personId,
       personName: person.name,
       type: 'interaction',
+      source: 'interaction',
       title: interaction.kind,
       description: interaction.summary || '',
       intensity: interaction.mood === 'positive' ? 1 : interaction.mood === 'neutral' ? 0.7 : 0.4,
@@ -342,23 +366,21 @@ export function buildRelationshipTimeline(
     })
   }
 
-  // 重要日期事件
+  // 人物内嵌重要日期 → 纪念日事件（按年展开，最近 3 年）
   for (const person of persons) {
     for (const date of person.importantDates || []) {
-      // 生成年度事件
-      const [year, month, day] = date.date.split('-').map(Number)
-      if (!year || !month || !day) continue
+      const [, month, day] = date.date.split('-').map(Number)
+      if (!month || !day) continue
 
-      // 为每个相关年份生成事件（最近3年）
       const currentYear = new Date().getFullYear()
       for (let y = currentYear - 2; y <= currentYear; y++) {
-        const eventDate = `${y}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`
         events.push({
           id: `tl_d_${person.id}_${date.label}_${y}`,
-          date: eventDate,
+          date: `${y}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`,
           personId: person.id,
           personName: person.name,
           type: 'anniversary',
+          source: 'anniversary',
           title: date.label,
           description: `${person.name}的${date.label}`,
           intensity: 0.8,
@@ -366,8 +388,38 @@ export function buildRelationshipTimeline(
         })
       }
     }
+  }
 
-    // 留座事件
+  // 独立纪念日模块 → 纪念日事件（与内嵌重要日期同口径：循环纪念日按近 3 年展开）
+  for (const ann of anniversaries) {
+    const person = personById.get(ann.personId)
+    if (!person) continue
+    const parts = ann.date.split('-').map(Number)
+    const year = parts[0]
+    const month = parts[1]
+    const day = parts[2]
+    if (!month || !day) continue
+
+    const currentYear = new Date().getFullYear()
+    const years = ann.recurring ? [currentYear - 2, currentYear - 1, currentYear] : [year || currentYear]
+    for (const y of years) {
+      events.push({
+        id: `tl_ann_${ann.id}_${y}`,
+        date: `${y}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`,
+        personId: ann.personId,
+        personName: person.name,
+        type: 'anniversary',
+        source: 'anniversary',
+        title: ann.title,
+        description: ann.note || `${person.name}的${ann.title}`,
+        intensity: 0.8,
+        color: person.color,
+      })
+    }
+  }
+
+  // 留座纪念 + 关系变更（初识 / 告别）
+  for (const person of persons) {
     if (person.isSeat && person.seattedAt) {
       events.push({
         id: `tl_seat_${person.id}`,
@@ -375,10 +427,41 @@ export function buildRelationshipTimeline(
         personId: person.id,
         personName: person.name,
         type: 'seat',
+        source: 'seat',
         title: '留座',
-        description: person.seatReason || '在这个位置留下回忆',
+        description: person.memorial || person.seatReason || '在这个位置留下回忆',
         intensity: 0.5,
         color: '#555',
+      })
+    }
+
+    if (person.deceased) {
+      events.push({
+        id: `tl_bye_${person.id}`,
+        date: dateOnly(person.seattedAt || person.updatedAt || person.createdAt),
+        personId: person.id,
+        personName: person.name,
+        type: 'milestone',
+        source: 'relationship',
+        title: '告别',
+        description: person.memorial || `与${person.name}的告别`,
+        intensity: 0.6,
+        color: '#c46a5a',
+      })
+    }
+
+    if (person.createdAt) {
+      events.push({
+        id: `tl_meet_${person.id}`,
+        date: dateOnly(person.createdAt),
+        personId: person.id,
+        personName: person.name,
+        type: 'contact',
+        source: 'relationship',
+        title: '初识',
+        description: `把${person.name}请进羁绊之厅`,
+        intensity: 0.4,
+        color: person.color,
       })
     }
   }
