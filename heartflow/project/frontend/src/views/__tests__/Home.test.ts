@@ -71,11 +71,14 @@ const mockTimer = {
   isCompleted: ref(false),
   isIdle: ref(true),
   remainingSeconds: ref(0),
+  overflowEnabled: ref(false),
+  isOverflowing: ref(false),
   start: vi.fn(),
   pause: vi.fn(),
   reset: vi.fn(),
   finish: vi.fn(),
   setMode: vi.fn(),
+  setOverflow: vi.fn(),
 }
 
 vi.mock('../../resonance/bridges/timer', () => ({

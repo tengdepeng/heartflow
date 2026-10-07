@@ -59,6 +59,11 @@ export interface FocusSession {
   note: string
   /** 载体 ID */
   carrierId: string | null
+  /**
+   * 溢出模式：达到预设时长后不判失败、不自动完成，继续累积 elapsed。
+   * 用于「无预设时长的正计时」与「超出预设仍不断链」（Forest 无限种树口径）。
+   */
+  overflow?: boolean
   /** 是否已软归档（data:cleanup 手动整理，仅标记、非硬删、可逆） */
   archived?: boolean
 }

@@ -59,11 +59,31 @@
       <span class="countdown-input__unit">分钟</span>
     </div>
 
+    <!-- 溢出模式开关：预设时长仅作里程碑，到点不判失败、持续累积（正计时本身即无限，无需开关） -->
+    <button
+      v-if="currentMode !== 'countup'"
+      class="overflow-toggle"
+      :class="{ active: overflow }"
+      type="button"
+      :aria-pressed="overflow ? 'true' : 'false'"
+      :title="overflow ? '溢出模式已开启：超过预设时长不判失败，可持续累积' : '开启溢出模式：超过预设时长不判失败'"
+      @click="$emit('toggleOverflow')"
+    >
+      <span class="overflow-toggle__icon">♾</span>
+      <span class="overflow-toggle__label">{{ overflow ? '溢出 · 开' : '溢出模式' }}</span>
+    </button>
+
       <!-- Controls -->
       <div class="action-row">
         <button class="btn btn-primary" type="button" @click="$emit('toggle')">
           {{ isRunning ? '停一停' : isPaused ? '接续' : '开始流动' }}
         </button>
+        <button
+          v-if="showFinish"
+          class="btn btn-finish"
+          type="button"
+          @click="$emit('finish')"
+        >结束记录</button>
         <button class="btn btn-secondary" type="button" :disabled="!canReset" @click="$emit('reset')">
           归零
         </button>
@@ -112,12 +132,18 @@ const props = defineProps<{
   remainingSeconds: number
   totalSeconds: number
   pomodoroPhase?: 'work' | 'break'
+  /** 溢出模式是否开启（预设时长仅作里程碑，到点不判失败） */
+  overflow?: boolean
+  /** 当前会话是否已越过预设时长（溢出正计时越界态） */
+  isOverflowing?: boolean
 }>()
 
 const emit = defineEmits<{
   toggle: []
   reset: []
   switchMode: [mode: string, minutes?: number]
+  toggleOverflow: []
+  finish: []
 }>()
 
 const mainModes = [
@@ -175,11 +201,12 @@ const ringColor = computed(() => {
 })
 
 const shownTime = computed(() => {
-  if (props.currentMode === 'countup') return props.displayTime
+  if (props.currentMode === 'countup' || props.isOverflowing) return props.displayTime
   return formatMMSS(props.remainingSeconds)
 })
 
 const modeLabel = computed(() => {
+  if (props.isOverflowing) return '溢出 · 持续流动'
   switch (props.currentMode) {
     case 'focus': return '专注模式'
     case 'nap': return '小憩模式'
@@ -203,11 +230,11 @@ const statusTone = computed(() => {
   return 'idle'
 })
 
-const modeMeta = computed(() =>
-  props.currentMode === 'countup'
-    ? `已计时 ${props.displayTime}`
-    : `剩余 ${formatMMSS(props.remainingSeconds)}`,
-)
+const modeMeta = computed(() => {
+  if (props.currentMode === 'countup') return `已计时 ${props.displayTime}`
+  if (props.isOverflowing) return `已流动 ${props.displayTime}`
+  return `剩余 ${formatMMSS(props.remainingSeconds)}`
+})
 
 const progressPercent = computed(() => {
   const total = props.totalSeconds || 1500
@@ -215,11 +242,18 @@ const progressPercent = computed(() => {
   return Math.round(ratio * 100)
 })
 
-const progressText = computed(() =>
-  props.currentMode === 'countup' ? '' : `已流动 ${progressPercent.value}%`,
-)
+const progressText = computed(() => {
+  if (props.currentMode === 'countup') return ''
+  if (props.isOverflowing) return '已超出预设 · 不断链'
+  return `已流动 ${progressPercent.value}%`
+})
 
 const canReset = computed(() => props.isRunning || props.isPaused || props.remainingSeconds !== props.totalSeconds)
+
+/** 无限/溢出会话进行中：提供「结束记录」入口（正计时无到点自动完成，需手动收束为完成会话） */
+const showFinish = computed(() =>
+  (props.currentMode === 'countup' || !!props.overflow) && (props.isRunning || props.isPaused),
+)
 </script>
 
 <style scoped>
@@ -443,6 +477,41 @@ const canReset = computed(() => props.isRunning || props.isPaused || props.remai
   color: rgba(255, 255, 255, 0.6);
 }
 
+/* ── 溢出模式开关 ── */
+.overflow-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.045);
+  color: rgba(255, 255, 255, 0.62);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  backdrop-filter: blur(12px);
+  transition: all var(--transition);
+}
+
+.overflow-toggle:hover {
+  color: rgba(255, 255, 255, 0.86);
+  background: rgba(255, 255, 255, 0.07);
+  transform: translateY(-1px);
+}
+
+.overflow-toggle.active {
+  background: linear-gradient(180deg, rgba(124, 108, 240, 0.26), rgba(124, 108, 240, 0.16));
+  border-color: rgba(124, 108, 240, 0.32);
+  color: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 8px 18px rgba(124, 108, 240, 0.22);
+}
+
+.overflow-toggle__icon {
+  font-size: 13px;
+  line-height: 1;
+}
+
 /* ── Action Row ── */
 .action-row {
   display: flex;
@@ -483,6 +552,19 @@ const canReset = computed(() => props.isRunning || props.isPaused || props.remai
 
 .btn-secondary:hover {
   background: rgba(255, 255, 255, 0.07);
+  transform: translateY(-1px);
+}
+
+/* 结束记录：把无限/溢出会话收束为一次完成（不断链） */
+.btn-finish {
+  min-width: 96px;
+  background: linear-gradient(180deg, rgba(95, 237, 187, 0.22), rgba(95, 237, 187, 0.12));
+  border-color: rgba(95, 237, 187, 0.28);
+  color: rgba(232, 255, 247, 0.94);
+}
+
+.btn-finish:hover {
+  background: linear-gradient(180deg, rgba(95, 237, 187, 0.28), rgba(95, 237, 187, 0.16));
   transform: translateY(-1px);
 }
 

@@ -27,6 +27,8 @@ export const useTimerStore = defineStore('timer', () => {
   const isRunning = ref(false)    // 是否正在走时
   const intervalId = ref<number | null>(null)
   const pomodoroPhase = ref<'work' | 'break'>('work') // 番茄钟当前阶段
+  // 溢出模式：开启后预设时长仅作里程碑，到点不判失败、不自动完成，继续累积（Forest 无限种树口径）
+  const overflowEnabled = ref(false)
 
   // ---- 计算属性 ----
   const progress = computed(() => calcProgress(elapsed.value, session.value.plannedDuration))
@@ -35,6 +37,10 @@ export const useTimerStore = defineStore('timer', () => {
   const isPaused = computed(() => session.value.status === 'paused')
   const isCompleted = computed(() => session.value.status === 'completed')
   const isIdle = computed(() => session.value.status === 'idle')
+  // 是否已溢出预设时长（溢出模式下的正计时越界态，供 UI 显示"已流动"而非"剩余"）
+  const isOverflowing = computed(() =>
+    !!session.value.overflow && elapsed.value >= session.value.plannedDuration
+  )
   const sanctuaryResumeMode = ref<'focusing' | 'paused' | null>(null)
 
   // 今日完成的专注次数
@@ -75,6 +81,9 @@ export const useTimerStore = defineStore('timer', () => {
           cyclePomodoro()
         } else if (session.value.mode === 'countup') {
           // 正计时：无上限，仅持续累加 elapsed，不自动完成
+          // no-op
+        } else if (session.value.overflow) {
+          // 溢出模式：达到预设时长仅作里程碑，不判失败、不自动完成，持续累加（不断链）
           // no-op
         } else {
           finish()
@@ -118,7 +127,7 @@ export const useTimerStore = defineStore('timer', () => {
     if (isRunning.value || isPaused.value) {
       interrupt()
     }
-    session.value = createSession(safeMode, safeMinutes * 60 * 1000)
+    session.value = { ...createSession(safeMode, safeMinutes * 60 * 1000), overflow: overflowEnabled.value }
     elapsed.value = 0
 
     // 宪法门控（A2 · focus:auto-start，disable 型，elastic-exploration 默认启用）：
@@ -144,7 +153,10 @@ export const useTimerStore = defineStore('timer', () => {
 
   function start() {
     if (session.value.status === 'idle' || session.value.status === 'completed' || session.value.status === 'interrupted') {
-      session.value = startSession(createSession(session.value.mode, session.value.plannedDuration))
+      session.value = startSession({
+        ...createSession(session.value.mode, session.value.plannedDuration),
+        overflow: session.value.overflow ?? overflowEnabled.value,
+      })
       elapsed.value = 0
       isRunning.value = true
       startTick()
@@ -205,8 +217,20 @@ export const useTimerStore = defineStore('timer', () => {
     stopTick()
     isRunning.value = false
     pomodoroPhase.value = 'work'
-    session.value = createSession(session.value.mode, session.value.plannedDuration)
+    session.value = { ...createSession(session.value.mode, session.value.plannedDuration), overflow: overflowEnabled.value }
     elapsed.value = 0
+  }
+
+  /**
+   * 切换溢出模式。开启后预设时长仅作里程碑：到点不判失败、不自动完成，继续累积；
+   * 用户手动结束（finish）时仍记为一次完成会话（不断链）。
+   */
+  function setOverflow(on: boolean) {
+    overflowEnabled.value = !!on
+    // 同步到当前空闲会话，令 UI 立即反映开关态（计时中不改变本会话的溢出语义，避免中途改判）
+    if (isIdle.value) {
+      session.value = { ...session.value, overflow: overflowEnabled.value }
+    }
   }
 
   function pauseForSanctuary() {
@@ -238,6 +262,7 @@ export const useTimerStore = defineStore('timer', () => {
     elapsed,
     isRunning,
     pomodoroPhase,
+    overflowEnabled,
     // computed
     progress,
     display,
@@ -245,10 +270,12 @@ export const useTimerStore = defineStore('timer', () => {
     isPaused,
     isCompleted,
     isIdle,
+    isOverflowing,
     todayCompletedCount,
     longBreakDue,
     // actions
     setMode,
+    setOverflow,
     start,
     pause,
     resume,

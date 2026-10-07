@@ -184,4 +184,43 @@ describe('TimerControls', () => {
     expect(wrapper.text()).toContain('已计时')
     expect(wrapper.text()).not.toContain('剩余 99999 秒')
   })
+
+  it('溢出开关：点击 emit toggleOverflow，开启态高亮', async () => {
+    const wrapper = mount(TimerControls, { props: baseProps })
+    const toggle = wrapper.find('.overflow-toggle')
+    expect(toggle.exists()).toBe(true)
+    await toggle.trigger('click')
+    expect(wrapper.emitted('toggleOverflow')).toHaveLength(1)
+
+    const on = mount(TimerControls, { props: { ...baseProps, overflow: true } })
+    expect(on.find('.overflow-toggle').classes()).toContain('active')
+    expect(on.text()).toContain('溢出 · 开')
+  })
+
+  it('正计时模式不显示溢出开关（本身即无限）', () => {
+    const wrapper = mount(TimerControls, { props: { ...baseProps, currentMode: 'countup' } })
+    expect(wrapper.find('.overflow-toggle').exists()).toBe(false)
+  })
+
+  it('溢出运行中显示「结束记录」并 emit finish', async () => {
+    const wrapper = mount(TimerControls, {
+      props: { ...baseProps, overflow: true, isRunning: true, remainingSeconds: 0 },
+    })
+    const finish = wrapper.find('.btn-finish')
+    expect(finish.exists()).toBe(true)
+    await finish.trigger('click')
+    expect(wrapper.emitted('finish')).toHaveLength(1)
+  })
+
+  it('溢出越界态显示「持续流动 / 已流动 / 不断链」', () => {
+    const wrapper = mount(TimerControls, {
+      props: {
+        ...baseProps, overflow: true, isOverflowing: true, isRunning: true,
+        displayTime: '27:30', remainingSeconds: 0,
+      },
+    })
+    expect(wrapper.text()).toContain('溢出 · 持续流动')
+    expect(wrapper.text()).toContain('已流动 27:30')
+    expect(wrapper.text()).toContain('不断链')
+  })
 })

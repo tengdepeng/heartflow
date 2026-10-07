@@ -4,7 +4,7 @@
 // 用户关闭约束后 setMode 专注自动开始计时）。
 // ============================================================
 
-import { describe, expect, it, beforeEach, vi } from 'vitest'
+import { describe, expect, it, beforeEach, afterEach, vi } from 'vitest'
 import { setActivePinia, createPinia } from 'pinia'
 import { createMockStorage } from '../../engine/storage/__tests__/test-utils'
 
@@ -126,5 +126,81 @@ describe('useTimerStore · 计时多样性（番茄/倒计时/正计时）', () 
     timer.pomodoroPhase = 'break'
     timer.reset()
     expect(timer.pomodoroPhase).toBe('work')
+  })
+})
+
+describe('useTimerStore · 溢出模式（INCR-531）', () => {
+  beforeEach(async () => {
+    setActivePinia(createPinia())
+    ;(globalThis as any).localStorage = createMockStorage()
+    const { invalidateCache } = await import('../../engine/storage/core')
+    invalidateCache()
+    vi.mocked(isTargetActive).mockReset()
+    vi.mocked(isTargetActive).mockReturnValue(true)
+    vi.useFakeTimers()
+  })
+
+  afterEach(() => {
+    vi.useRealTimers()
+  })
+
+  it('setOverflow 开启/关闭：标记溢出并同步到空闲会话', async () => {
+    const { useTimerStore } = await import('../timer')
+    const timer = useTimerStore()
+
+    expect(timer.overflowEnabled).toBe(false)
+    expect(timer.session.overflow).toBeFalsy()
+
+    timer.setOverflow(true)
+    expect(timer.overflowEnabled).toBe(true)
+    expect(timer.session.overflow).toBe(true)
+
+    timer.setOverflow(false)
+    expect(timer.overflowEnabled).toBe(false)
+    expect(timer.session.overflow).toBe(false)
+  })
+
+  it('溢出模式：达到预设时长不自动完成、持续累积；手动结束记为完成（不断链）', async () => {
+    const { useTimerStore } = await import('../timer')
+    const timer = useTimerStore()
+
+    timer.setOverflow(true)
+    timer.setMode('countdown', 1) // 预设 1 分钟
+    timer.start()
+    expect(timer.isRunning).toBe(true)
+
+    vi.advanceTimersByTime(61_000) // 越过预设时长
+
+    expect(timer.session.status).toBe('focusing') // 不自动完成
+    expect(timer.isOverflowing).toBe(true)
+    expect(timer.elapsed).toBeGreaterThanOrEqual(60_000)
+
+    timer.finish() // 用户主动结束
+    expect(timer.session.status).toBe('completed') // 记为一次完成，不断链
+    expect(timer.isRunning).toBe(false)
+  })
+
+  it('未开溢出：达到预设时长仍自动完成（回归）', async () => {
+    const { useTimerStore } = await import('../timer')
+    const timer = useTimerStore()
+
+    timer.setMode('countdown', 1)
+    timer.start()
+    vi.advanceTimersByTime(61_000)
+
+    expect(timer.session.status).toBe('completed')
+    expect(timer.isOverflowing).toBe(false)
+  })
+
+  it('溢出开关随模式切换保持：新会话继承溢出标记', async () => {
+    const { useTimerStore } = await import('../timer')
+    const timer = useTimerStore()
+
+    timer.setOverflow(true)
+    timer.setMode('countdown', 30)
+    expect(timer.session.overflow).toBe(true)
+
+    timer.reset()
+    expect(timer.session.overflow).toBe(true)
   })
 })

@@ -72,9 +72,13 @@
               :remainingSeconds="remainingSeconds"
               :totalSeconds="Math.floor(session.plannedDuration / 1000)"
               :pomodoro-phase="pomodoroPhase"
+              :overflow="overflowEnabled"
+              :isOverflowing="isOverflowing"
               @toggle="toggle"
               @reset="reset"
               @switchMode="switchMode"
+              @toggleOverflow="toggleOverflow"
+              @finish="finishFocusSession"
             />
           </div>
         </div>
@@ -178,7 +182,7 @@ const { enterSanctuary, exitSanctuary } = useRuntimeState()
 const timer = useTimer()
 const {
   session, isRunning, progress, display, isFocusing, isPaused,
-  remainingSeconds, pomodoroPhase,
+  remainingSeconds, pomodoroPhase, elapsed, overflowEnabled, isOverflowing,
 } = toRefs(timer)
 
 function toggle() {
@@ -198,14 +202,23 @@ function switchMode(mode: string, minutes?: number) {
 
 function reset() { timer.reset() }
 
-// 玉珠上的时间：倒计时/番茄显示剩余，正计时显示已计（向上）
+// 溢出模式开关：预设时长仅作里程碑，到点不判失败、持续累积
+function toggleOverflow() {
+  timer.setOverflow(!overflowEnabled.value)
+}
+
+// 玉珠上的时间：倒计时/番茄显示剩余，正计时/溢出显示已计（向上）
 const beadTime = computed(() =>
-  session.value.mode === 'countup' ? display.value : formatTimerClock(remainingSeconds.value * 1000),
+  session.value.mode === 'countup' || isOverflowing.value
+    ? display.value
+    : formatTimerClock(remainingSeconds.value * 1000),
 )
 
-// 本轮已沉淀秒数（总时长 - 剩余），供 FocusStats「本轮流动」胶囊
+// 本轮已沉淀秒数（总时长 - 剩余）；溢出后改用实际已流动时长，避免"本轮流动"停在预设值
 const focusElapsedSeconds = computed(() =>
-  Math.max(0, Math.floor(session.value.plannedDuration / 1000) - remainingSeconds.value),
+  isOverflowing.value
+    ? Math.floor(elapsed.value / 1000)
+    : Math.max(0, Math.floor(session.value.plannedDuration / 1000) - remainingSeconds.value),
 )
 
 function finishFocusSession() {

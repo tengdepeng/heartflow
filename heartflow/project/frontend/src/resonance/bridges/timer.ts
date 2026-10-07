@@ -17,7 +17,7 @@ export function useTimer() {
   const {
     session, elapsed, isRunning, progress, display,
     isFocusing, isPaused, isCompleted, isIdle,
-    longBreakDue, pomodoroPhase,
+    longBreakDue, pomodoroPhase, overflowEnabled, isOverflowing,
   } = storeToRefs(store)
 
   const remainingSeconds = computed(() =>
@@ -35,10 +35,13 @@ export function useTimer() {
     isPaused,
     isCompleted,
     isIdle,
+    isOverflowing,
     longBreakDue,
+    overflowEnabled,
     remainingSeconds,
     get todayCompletedCount(): number { return store.todayCompletedCount },
     setMode: store.setMode?.bind(store),
+    setOverflow: store.setOverflow?.bind(store),
     start(...args: Parameters<typeof store.start>) {
       return store.start(...args)
     },
