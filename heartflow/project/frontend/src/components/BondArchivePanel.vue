@@ -82,6 +82,21 @@
       </div>
     </div>
 
+    <!-- 变冷预警（INCR-542） -->
+    <div v-if="decayAlerts.length" class="bap-decay">
+      <div class="bap-decay-head">
+        <span class="bap-decay-t">变冷预警</span>
+        <span class="bap-decay-sub">{{ decaySummary.atRiskCount }} 段关系正在变冷</span>
+      </div>
+      <div v-for="d in decayAlerts" :key="d.personId" class="bap-decay-row">
+        <span class="bap-decay-dot" :style="{ background: levelMeta(d.level).color }" />
+        <span class="bap-decay-name">{{ d.personName }}</span>
+        <span class="bap-decay-reason">{{ d.reason }}</span>
+        <span class="bap-decay-level" :style="{ color: levelMeta(d.level).color }">{{ levelMeta(d.level).label }}</span>
+      </div>
+      <div v-if="trendNote" class="bap-decay-trend">{{ trendNote }}</div>
+    </div>
+
     <!-- 温和洞察 -->
     <div v-if="insights.length" class="bap-insights">
       <span class="bap-insights-t">温和洞察</span>
@@ -104,6 +119,13 @@ import {
   relationInsights,
   daysSinceLast,
 } from '../modules/relation/relation-analytics'
+import {
+  buildDecayBoard,
+  summarizeDecay,
+  decayTrend,
+  DECAY_LEVEL_META,
+  type DecayLevel,
+} from '../modules/relation/relation-decay'
 
 const props = defineProps<{ persons: Person[] }>()
 
@@ -124,6 +146,21 @@ const typeRows = computed(() =>
   relationTypeRows(props.persons).filter((r) => r.count > 0),
 )
 const insights = computed(() => relationInsights(props.persons, interactions.value))
+
+// ---- 变冷预警（INCR-542）----
+const decayBoard = computed(() => buildDecayBoard(props.persons, interactions.value))
+const decaySummary = computed(() => summarizeDecay(decayBoard.value))
+/** 只上盘「正在变冷 / 已冷落」，最多 5 条 */
+const decayAlerts = computed(() =>
+  decayBoard.value.filter((d) => d.level === 'at-risk' || d.level === 'cold').slice(0, 5),
+)
+const levelMeta = (level: DecayLevel) => DECAY_LEVEL_META[level]
+const trendNote = computed(() => {
+  const t = decayTrend(interactions.value)
+  if (t.trend === 'cooling') return `近 30 天互动 ${t.recent} 次，比前一月少 ${Math.abs(t.deltaPct)}%`
+  if (t.trend === 'warming') return `近 30 天互动 ${t.recent} 次，比前一月多 ${t.deltaPct}%`
+  return ''
+})
 
 // INCR-446: 揭示「最久未联系的人」——洞察只给沉寂计数不给具体人，这里补上具名提醒。
 // daysSinceLast 此前是 relation-analytics 唯一未被任何 UI 消费的纯函数（仅 relationHealth 内部用 + 测试）。
@@ -200,6 +237,18 @@ const healthRing = computed(() =>
 .bap-insights { background: #161a15; border-radius: 10px; padding: 10px; }
 .bap-insights-list { margin: 6px 0 0; padding-left: 2px; list-style: none; display: flex; flex-direction: column; gap: 5px; }
 .bap-insights-list li { font-size: 12px; color: #b7c0a8; line-height: 1.5; }
+
+/* ---- 变冷预警（INCR-542） ---- */
+.bap-decay { background: #161a15; border-radius: 10px; padding: 10px; margin-bottom: 8px; display: flex; flex-direction: column; gap: 7px; }
+.bap-decay-head { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.bap-decay-t { font-size: 12px; color: #e0a96d; }
+.bap-decay-sub { font-size: 11px; color: #8a9a7a; }
+.bap-decay-row { display: flex; align-items: center; gap: 8px; font-size: 12px; }
+.bap-decay-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+.bap-decay-name { color: #d9decf; font-weight: 600; flex-shrink: 0; }
+.bap-decay-reason { flex: 1; min-width: 0; color: #b7c0a8; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bap-decay-level { flex-shrink: 0; font-size: 11px; }
+.bap-decay-trend { font-size: 11px; color: #8a9a7a; padding-top: 5px; border-top: 1px solid rgba(255,255,255,0.05); }
 
 @media (max-width: 720px) {
   .bap-stats { grid-template-columns: repeat(3, 1fr); }

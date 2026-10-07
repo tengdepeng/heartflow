@@ -31,6 +31,14 @@ import {
   type CadenceSummary,
 } from './relation-cadence'
 import { buildReachOutList, summarizeReachOut, type ReachOutBoard } from './relation-reachout'
+import {
+  buildDecayBoard,
+  summarizeDecay,
+  decayTrend,
+  type DecayStatus,
+  type DecayBoard,
+  type DecayTrend,
+} from './relation-decay'
 import { useEffect } from '../constitution/use-effect'
 
 export type {
@@ -48,6 +56,9 @@ export type {
   CadenceBoardItem,
   CadenceSummary,
   ReachOutBoard,
+  DecayStatus,
+  DecayBoard,
+  DecayTrend,
 }
 
 // ---- 人物概览（含健康度） ----
@@ -511,6 +522,19 @@ export function useBondBridge() {
     ),
   )
 
+  // ---- 关系衰减预警（INCR-542）----
+
+  /** 衰减看板：全部非留座/逝者，按风险降序 */
+  const decayBoard = computed<DecayStatus[]>(() =>
+    buildDecayBoard(relationModule.persons.value, journal.interactions.value),
+  )
+
+  /** 衰减汇总：各等级人数 + 预警人数 + 最冷的一段 */
+  const decaySummary = computed<DecayBoard>(() => summarizeDecay(decayBoard.value))
+
+  /** 互动走向：近 30 天 vs 前 30 天 */
+  const interactionTrend = computed<DecayTrend>(() => decayTrend(journal.interactions.value))
+
   // ---- 操作入口 ----
 
   /** 创建人物 */
@@ -633,6 +657,11 @@ export function useBondBridge() {
 
     // 今日触达（INCR-541）
     todayReachOuts,
+
+    // 关系衰减预警（INCR-542）
+    decayBoard,
+    decaySummary,
+    interactionTrend,
 
     // 操作入口
     createPerson,

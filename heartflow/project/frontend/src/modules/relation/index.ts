@@ -83,6 +83,22 @@ export {
 } from './relation-reachout'
 export type { ReachOutReason, ReachOutItem, ReachOutBoard } from './relation-reachout'
 
+// ---- 关系衰减预警（INCR-542）----
+export {
+  COLD_FACTOR,
+  DECAY_LEVEL_META,
+  importanceOf,
+  expectedIntervalDays,
+  decayRisk,
+  daysToCold,
+  decayStatus,
+  buildDecayBoard,
+  summarizeDecay,
+  decayTrend,
+  decayLevelLabel,
+} from './relation-decay'
+export type { DecayLevel, DecayStatus, DecayTrend, DecayBoard } from './relation-decay'
+
 // ---- 视图桥接层 (P21-6) ----
 export { useBondBridge } from './bond-bridge'
 export type {

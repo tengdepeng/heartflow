@@ -169,4 +169,44 @@ describe('BondArchivePanel', () => {
     )
     expect(wrapper.find('.bap-neglected').exists()).toBe(false)
   })
+
+  it('INCR-542 展示「变冷预警」区块（含姓名与理由）', async () => {
+    const past = new Date(Date.now() - 90 * 86400000).toISOString()
+    const wrapper = mountPanel(
+      [person({ id: 'p1', name: '张三' })],
+      [interaction({ personId: 'p1', date: past })],
+    )
+    await wrapper.vm.$nextTick()
+    const decay = wrapper.find('.bap-decay')
+    expect(decay.exists()).toBe(true)
+    expect(decay.text()).toContain('变冷预警')
+    expect(decay.text()).toContain('张三')
+    expect(decay.text()).toContain('已冷落')
+  })
+
+  it('INCR-542 全部温热时不展示变冷预警', async () => {
+    const wrapper = mountPanel(
+      [person({ id: 'p1', name: '张三' })],
+      [interaction({ personId: 'p1', date: new Date().toISOString() })],
+    )
+    await wrapper.vm.$nextTick()
+    expect(wrapper.find('.bap-decay').exists()).toBe(false)
+  })
+
+  it('INCR-542 互动走向变疏时展示趋势文案', async () => {
+    const d = (n: number) => new Date(Date.now() - n * 86400000).toISOString()
+    const wrapper = mountPanel(
+      [person({ id: 'p1', name: '张三' }), person({ id: 'p2', name: '李四' })],
+      [
+        interaction({ id: 'i1', personId: 'p1', date: d(90) }),
+        interaction({ id: 'i2', personId: 'p2', date: d(5) }),
+        interaction({ id: 'i3', personId: 'p2', date: d(35) }),
+        interaction({ id: 'i4', personId: 'p2', date: d(45) }),
+      ],
+    )
+    await wrapper.vm.$nextTick()
+    const trend = wrapper.find('.bap-decay-trend')
+    expect(trend.exists()).toBe(true)
+    expect(trend.text()).toContain('比前一月少 50%')
+  })
 })
