@@ -71,6 +71,18 @@ export type {
   CadenceSummary,
 } from './relation-cadence'
 
+// ---- 今日触达（INCR-541）----
+export {
+  REACHOUT_REASON_META,
+  DEFAULT_ANNIVERSARY_WINDOW,
+  DEFAULT_DORMANT_DAYS,
+  daysUntilAnniversary,
+  buildReachOutList,
+  summarizeReachOut,
+  reachOutReasonLabel,
+} from './relation-reachout'
+export type { ReachOutReason, ReachOutItem, ReachOutBoard } from './relation-reachout'
+
 // ---- 视图桥接层 (P21-6) ----
 export { useBondBridge } from './bond-bridge'
 export type {

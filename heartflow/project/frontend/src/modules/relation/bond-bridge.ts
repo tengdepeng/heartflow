@@ -30,6 +30,7 @@ import {
   type CadenceBoardItem,
   type CadenceSummary,
 } from './relation-cadence'
+import { buildReachOutList, summarizeReachOut, type ReachOutBoard } from './relation-reachout'
 import { useEffect } from '../constitution/use-effect'
 
 export type {
@@ -46,6 +47,7 @@ export type {
   CadenceStatus,
   CadenceBoardItem,
   CadenceSummary,
+  ReachOutBoard,
 }
 
 // ---- 人物概览（含健康度） ----
@@ -493,6 +495,22 @@ export function useBondBridge() {
   /** 节奏汇总 */
   const cadenceSummary = computed<CadenceSummary>(() => summarizeCadence(cadenceBoard.value))
 
+  // ---- 今日触达（INCR-541）----
+
+  /**
+   * 「今日该联系谁」只读清单：节奏逾期/到点 + 纪念日临近 + 长期疏远。
+   * 不受 `relation:auto-analyze` 门控——本项**只读展示、不主动推送**（推送须另行过门控）。
+   */
+  const todayReachOuts = computed<ReachOutBoard>(() =>
+    summarizeReachOut(
+      buildReachOutList(
+        relationModule.persons.value,
+        journal.interactions.value,
+        anniversariesModule.anniversaries.value,
+      ),
+    ),
+  )
+
   // ---- 操作入口 ----
 
   /** 创建人物 */
@@ -612,6 +630,9 @@ export function useBondBridge() {
     // 联系节奏（INCR-540）
     cadenceBoard,
     cadenceSummary,
+
+    // 今日触达（INCR-541）
+    todayReachOuts,
 
     // 操作入口
     createPerson,

@@ -636,4 +636,113 @@ describe('RelationHall 视图', () => {
       expect(monthly.classList.contains('active')).toBe(false)
     })
   })
+
+  // ============================================================
+  // 集成：今日触达（INCR-541）
+  // ============================================================
+
+  describe('集成：今日触达', () => {
+    const DAY = 86400000
+    function daysAgoIso(n: number): string {
+      return new Date(Date.now() - n * DAY).toISOString()
+    }
+    function mkPerson(over: Record<string, any> = {}) {
+      return {
+        id: 'p1',
+        name: '张三',
+        relation: 'friend',
+        color: '#7c5cfc',
+        closeness: 0.5,
+        notes: '',
+        importantDates: [],
+        tags: [],
+        createdAt: '2026-01-01T00:00:00.000Z',
+        updatedAt: '2026-01-01T00:00:00.000Z',
+        ...over,
+      }
+    }
+
+    beforeEach(() => {
+      // 恢复为读 mockStore，并清空跨用例残留（既有用例 setKV 写入的键）
+      mockGetKV.mockImplementation((_key: string, def: any) => mockStore[_key] ?? def)
+      for (const k of Object.keys(mockStore)) delete mockStore[k]
+    })
+
+    it('无人物时展示标题与空态', async () => {
+      const wrapper = await getWrapper()
+      expect(wrapper.find('.rh-reachout').exists()).toBe(true)
+      expect(wrapper.text()).toContain('今日触达')
+      expect(wrapper.find('.ro-empty').exists()).toBe(true)
+    })
+
+    it('节奏逾期的人进入今日触达清单', async () => {
+      mockPersons.value = [mkPerson({ contactCadenceDays: 7, lastContact: daysAgoIso(10) })]
+      const wrapper = await getWrapper()
+      await wrapper.vm.$nextTick()
+      expect(wrapper.find('.ro-empty').exists()).toBe(false)
+      const item = wrapper.find('.ro-item')
+      expect(item.exists()).toBe(true)
+      expect(item.find('.ro-name').text()).toBe('张三')
+      expect(item.find('.ro-tag').text()).toBe('该联系了')
+      expect(item.text()).toContain('已逾期 3 天')
+    })
+
+    it('长期未联系（无节奏）的人进入清单', async () => {
+      mockPersons.value = [mkPerson()]
+      mockStore['hf:relation_interactions'] = [
+        { id: 'i1', personId: 'p1', kind: 'message', date: daysAgoIso(90), mood: 'positive', summary: '', tags: [], createdAt: daysAgoIso(90) },
+      ]
+      const wrapper = await getWrapper()
+      await wrapper.vm.$nextTick()
+      const item = wrapper.find('.ro-item')
+      expect(item.exists()).toBe(true)
+      expect(item.find('.ro-tag').text()).toBe('久未联系')
+      expect(item.text()).toContain('90 天未联系')
+    })
+
+    it('纪念日临近的人进入清单', async () => {
+      mockPersons.value = [mkPerson()]
+      const d = new Date(Date.now() + 5 * DAY)
+      const dateStr = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+      mockStore['hf:relation_anniversaries'] = [
+        { id: 'a1', personId: 'p1', title: '相识纪念日', date: dateStr, type: 'meet', recurring: true, reminderDays: 3, createdAt: '2026-01-01' },
+      ]
+      const wrapper = await getWrapper()
+      await wrapper.vm.$nextTick()
+      const item = wrapper.find('.ro-item')
+      expect(item.exists()).toBe(true)
+      expect(item.find('.ro-tag').text()).toBe('纪念日临近')
+      expect(item.text()).toContain('相识纪念日')
+    })
+
+    it('展示各来源命中人数芯片', async () => {
+      mockPersons.value = [mkPerson({ contactCadenceDays: 7, lastContact: daysAgoIso(10) })]
+      const wrapper = await getWrapper()
+      await wrapper.vm.$nextTick()
+      const chips = wrapper.findAll('.ro-chip')
+      expect(chips.length).toBe(1)
+      expect(chips[0].text()).toContain('该联系了')
+      expect(chips[0].text()).toContain('1')
+    })
+
+    it('点击触达项打开该人编辑弹窗', async () => {
+      mockPersons.value = [mkPerson({ contactCadenceDays: 7, lastContact: daysAgoIso(10) })]
+      const wrapper = await getWrapper()
+      await wrapper.vm.$nextTick()
+      await wrapper.find('.ro-item').trigger('click')
+      await wrapper.vm.$nextTick()
+      const overlays = document.querySelectorAll('.modal-overlay')
+      const overlay = overlays[overlays.length - 1]
+      expect(overlay).not.toBeNull()
+      expect(overlay!.textContent).toContain('编辑')
+    })
+
+    it('未命中任何来源的人不进清单', async () => {
+      mockPersons.value = [mkPerson({ contactCadenceDays: 30, lastContact: daysAgoIso(1) })]
+      const wrapper = await getWrapper()
+      await wrapper.vm.$nextTick()
+      expect(wrapper.find('.ro-item').exists()).toBe(false)
+      expect(wrapper.find('.ro-empty').exists()).toBe(true)
+    })
+  })
 })

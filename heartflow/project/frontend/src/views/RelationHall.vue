@@ -63,6 +63,57 @@
       </span>
     </div>
 
+    <!-- 今日触达（INCR-541）只读清单：节奏逾期/到点 + 纪念日临近 + 长期疏远 -->
+    <section class="rh-reachout" aria-label="今日触达">
+      <div class="ro-head">
+        <span class="ro-title">&#x1F4E8; 今日触达</span>
+        <span class="ro-sub">该联系谁 · 只读提醒</span>
+        <span v-if="reachOutBoard.total > 0" class="ro-count">{{ reachOutBoard.total }}</span>
+      </div>
+
+      <template v-if="reachOutBoard.total > 0">
+        <div class="ro-chips">
+          <span
+            v-for="chip in reachOutChips"
+            :key="chip.reason"
+            class="ro-chip"
+            :style="{ color: chip.color, borderColor: chip.color + '33' }"
+          >{{ chip.label }} {{ chip.count }}</span>
+        </div>
+        <div class="ro-list">
+          <button
+            v-for="item in reachOutBoard.items"
+            :key="item.personId"
+            type="button"
+            class="ro-item"
+            :aria-label="'查看 ' + item.personName"
+            @click="focusReachOut(item.personId)"
+          >
+            <span
+              class="ro-avatar"
+              :style="{
+                background: REACHOUT_REASON_META[item.primaryReason].color + '22',
+                color: REACHOUT_REASON_META[item.primaryReason].color,
+              }"
+            >{{ item.personName[0] }}</span>
+            <span class="ro-info">
+              <span class="ro-name">{{ item.personName }}</span>
+              <span class="ro-reason">{{ item.reasonText }}</span>
+            </span>
+            <span
+              class="ro-tag"
+              :style="{
+                color: REACHOUT_REASON_META[item.primaryReason].color,
+                borderColor: REACHOUT_REASON_META[item.primaryReason].color + '33',
+              }"
+            >{{ reachOutReasonLabel(item.primaryReason) }}</span>
+          </button>
+        </div>
+      </template>
+
+      <p v-else class="ro-empty">今天没有需要特别联系的人，关系维护得很好。</p>
+    </section>
+
     <!-- 添加按钮 -->
     <div class="rh-actions">
       <button class="btn-new" @click="openCreate">+ 添加羁绊</button>
@@ -354,7 +405,7 @@ import { useRelation } from '../modules/relation'
 import { useMemorialSeats } from '../modules/relation/memorial-seats'
 import { RELATION_LABELS } from '../modules/relation/types'
 import type { Person } from '../modules/relation/types'
-import { useInteractionJournal } from '../modules/relation/interaction-journal'
+import { useInteractionJournal, useAnniversaries } from '../modules/relation/interaction-journal'
 import {
   CADENCE_PRESETS,
   computeCadenceStatus,
@@ -363,6 +414,13 @@ import {
   cadenceStateLabel,
 } from '../modules/relation/relation-cadence'
 import type { CadenceStatus } from '../modules/relation/relation-cadence'
+import {
+  REACHOUT_REASON_META,
+  buildReachOutList,
+  summarizeReachOut,
+  reachOutReasonLabel,
+} from '../modules/relation/relation-reachout'
+import type { ReachOutBoard, ReachOutReason } from '../modules/relation/relation-reachout'
 import BondArchivePanel from '../components/BondArchivePanel.vue'
 import AnniversaryHealthPanel from '../components/AnniversaryHealthPanel.vue'
 import RelationInsightPanel from '../components/RelationInsightPanel.vue'
@@ -390,10 +448,12 @@ const activeRelationTab = ref<RelationTab>('network')
 const rel = useRelation()
 const memorial = useMemorialSeats()
 const journal = useInteractionJournal()
+const anniversaries = useAnniversaries()
 onMounted(() => {
   rel.load()
   memorial.load()
   journal.loadInteractions()
+  anniversaries.loadAnniversaries()
 })
 
 const searchQuery = ref('')
@@ -463,6 +523,38 @@ const personCards = computed<PersonCardVM[]>(() =>
     return { person, cadence: status && status.state !== 'none' ? status : null }
   }),
 )
+
+// ============================================================
+// 今日触达（INCR-541）
+// ============================================================
+/** 「今日该联系谁」只读清单：节奏逾期/到点 + 纪念日临近 + 长期疏远 */
+const reachOutBoard = computed<ReachOutBoard>(() =>
+  summarizeReachOut(
+    buildReachOutList(
+      rel.persons.value,
+      journal.interactions.value,
+      anniversaries.anniversaries.value,
+    ),
+  ),
+)
+
+/** 各来源命中人数（仅显示命中的来源） */
+const reachOutChips = computed(() =>
+  (Object.keys(REACHOUT_REASON_META) as ReachOutReason[])
+    .filter((r) => reachOutBoard.value.byReason[r] > 0)
+    .map((r) => ({
+      reason: r,
+      label: REACHOUT_REASON_META[r].label,
+      color: REACHOUT_REASON_META[r].color,
+      count: reachOutBoard.value.byReason[r],
+    })),
+)
+
+/** 点击触达项 → 打开该人编辑弹窗 */
+function focusReachOut(personId: string) {
+  const person = rel.persons.value.find((p) => p.id === personId)
+  if (person) editPerson(person)
+}
 
 // ============================================================
 // 网络图径向布局
@@ -731,6 +823,150 @@ function savePerson() {
   font-size: 13px;
   line-height: 1.5;
   color: rgba(var(--text-primary-rgb), 0.75);
+}
+
+/* ---- 今日触达（INCR-541） ---- */
+.rh-reachout {
+  position: relative;
+  z-index: 1;
+  margin-bottom: 16px;
+  padding: 16px;
+  border-radius: 14px;
+  background: rgba(var(--bg-card-rgb), 0.35);
+  border: 1px solid rgba(var(--accent-rgb), 0.08);
+}
+
+.ro-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ro-title {
+  font-size: 14px;
+  font-weight: 500;
+  color: rgba(var(--text-primary-rgb), 0.85);
+}
+
+.ro-sub {
+  font-size: 11px;
+  color: var(--text-low);
+}
+
+.ro-count {
+  margin-left: auto;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 7px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+  background: rgba(var(--accent-rgb), 0.12);
+  border: 1px solid rgba(var(--accent-rgb), 0.2);
+}
+
+.ro-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.ro-chip {
+  font-size: 10px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+}
+
+.ro-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.ro-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(var(--accent-rgb), 0.06);
+  background: rgba(var(--accent-rgb), 0.03);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.ro-item:hover {
+  background: rgba(var(--accent-rgb), 0.07);
+  border-color: rgba(var(--accent-rgb), 0.14);
+  transform: translateY(-1px);
+}
+
+.ro-item:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.ro-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.ro-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ro-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(var(--text-primary-rgb), 0.85);
+}
+
+.ro-reason {
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--text-dim);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ro-tag {
+  flex-shrink: 0;
+  font-size: 10px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+}
+
+.ro-empty {
+  margin: 12px 0 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--text-low);
+  text-align: center;
 }
 
 /* ============================================================
