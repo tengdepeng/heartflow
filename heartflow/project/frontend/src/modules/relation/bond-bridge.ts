@@ -22,6 +22,14 @@ import {
 } from './relation-visualization'
 import { RELATION_LABELS, RELATION_COLORS } from './types'
 import type { InteractionKind, InteractionEntry, Anniversary, RelationshipHealth, InteractionStats } from './interaction-journal'
+import {
+  computeCadenceStatus,
+  buildCadenceBoard,
+  summarizeCadence,
+  type CadenceStatus,
+  type CadenceBoardItem,
+  type CadenceSummary,
+} from './relation-cadence'
 import { useEffect } from '../constitution/use-effect'
 
 export type {
@@ -35,6 +43,9 @@ export type {
   Anniversary,
   RelationshipHealth,
   InteractionStats,
+  CadenceStatus,
+  CadenceBoardItem,
+  CadenceSummary,
 }
 
 // ---- 人物概览（含健康度） ----
@@ -50,6 +61,8 @@ export interface PersonOverview {
   hasUpcomingAnniversary: boolean
   isDeceased: boolean
   isSeat: boolean
+  /** 联系节奏状态（INCR-540）：未设节奏时为 state='none' */
+  cadence: CadenceStatus
 }
 
 // ---- 羁绊健康度 ----
@@ -148,6 +161,7 @@ export function useBondBridge() {
         hasUpcomingAnniversary: upcoming.length > 0,
         isDeceased: person.deceased ?? false,
         isSeat: person.isSeat ?? false,
+        cadence: computeCadenceStatus(person, journal.interactions.value),
       }
     })
   })
@@ -469,6 +483,16 @@ export function useBondBridge() {
     })
   })
 
+  // ---- 联系节奏（INCR-540） ----
+
+  /** 节奏看板：只含设了节奏的人，逾期优先 */
+  const cadenceBoard = computed<CadenceBoardItem[]>(() =>
+    buildCadenceBoard(relationModule.persons.value, journal.interactions.value),
+  )
+
+  /** 节奏汇总 */
+  const cadenceSummary = computed<CadenceSummary>(() => summarizeCadence(cadenceBoard.value))
+
   // ---- 操作入口 ----
 
   /** 创建人物 */
@@ -479,7 +503,7 @@ export function useBondBridge() {
   /** 更新人物 */
   function updatePerson(
     id: string,
-    data: Partial<Pick<Person, 'name' | 'relation' | 'tags' | 'notes' | 'closeness' | 'lastContact'>>,
+    data: Partial<Pick<Person, 'name' | 'relation' | 'tags' | 'notes' | 'closeness' | 'lastContact' | 'contactCadenceDays'>>,
   ): void {
     relationModule.update(id, data)
   }
@@ -539,6 +563,11 @@ export function useBondBridge() {
     return relationModule.setDeceased(id, memorial)
   }
 
+  /** 设定联系节奏（天）；0 表示取消节奏 */
+  function setCadence(id: string, days: number): void {
+    relationModule.update(id, { contactCadenceDays: days > 0 ? Math.floor(days) : undefined })
+  }
+
   /** 刷新所有数据 */
   function refreshAll(): void {
     relationModule.load()
@@ -580,6 +609,10 @@ export function useBondBridge() {
     // 推荐
     bondRecommendations,
 
+    // 联系节奏（INCR-540）
+    cadenceBoard,
+    cadenceSummary,
+
     // 操作入口
     createPerson,
     updatePerson,
@@ -590,6 +623,7 @@ export function useBondBridge() {
     createAnniversary,
     createSeat,
     markDeceased,
+    setCadence,
     refreshAll,
 
     // 筛选

@@ -54,6 +54,23 @@ export { useRelation } from './relation-store'
 // ---- 留座（纪念座位）数据层 ----
 export { useMemorialSeats } from './memorial-seats'
 
+// ---- 联系节奏（INCR-540）----
+export {
+  CADENCE_PRESETS,
+  computeCadenceStatus,
+  buildCadenceBoard,
+  summarizeCadence,
+  cadenceLabel,
+  cadenceStateLabel,
+} from './relation-cadence'
+export type {
+  CadencePreset,
+  CadenceState,
+  CadenceStatus,
+  CadenceBoardItem,
+  CadenceSummary,
+} from './relation-cadence'
+
 // ---- 视图桥接层 (P21-6) ----
 export { useBondBridge } from './bond-bridge'
 export type {

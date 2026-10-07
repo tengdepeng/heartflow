@@ -19,6 +19,11 @@ export interface Person {
   color: string
   /** 最近联系日期 */
   lastContact: string | null
+  /**
+   * 联系节奏（天）：为该联系人设定的「多久联系一次」。
+   * 0 / 缺省 = 未设节奏（不参与触达提醒）。下次应联系日期由 relation-cadence 引擎推算。
+   */
+  contactCadenceDays?: number
   /** 重要日期（生日等） */
   importantDates: { label: string; date: string }[]
   /** 是否已逝 */

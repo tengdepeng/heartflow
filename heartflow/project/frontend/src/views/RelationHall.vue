@@ -54,6 +54,15 @@
          关系网 Tab
          ============================================================ -->
     <template v-if="activeRelationTab === 'network'">
+    <!-- 联系节奏提醒（INCR-540） -->
+    <div v-if="cadenceSummary.overdue > 0" class="rh-cadence-alert">
+      <span class="rca-icon">&#x1F514;</span>
+      <span class="rca-text">
+        有 {{ cadenceSummary.overdue }} 位联系人该联系了
+        <template v-if="cadenceSummary.mostOverdue">，最久的是「{{ cadenceSummary.mostOverdue.name }}」（逾期 {{ cadenceSummary.mostOverdue.overdueDays }} 天）</template>
+      </span>
+    </div>
+
     <!-- 添加按钮 -->
     <div class="rh-actions">
       <button class="btn-new" @click="openCreate">+ 添加羁绊</button>
@@ -161,38 +170,44 @@
     <!-- 人物卡片列表 -->
     <div class="person-grid" v-if="rel.persons.value.length > 0">
       <div
-        v-for="p in filteredPersons"
-        :key="p.id"
+        v-for="card in personCards"
+        :key="card.person.id"
         class="person-card"
-        :style="{ borderColor: p.color + '33' }"
+        :style="{ borderColor: card.person.color + '33' }"
         role="button"
         tabindex="0"
-        :aria-label="'编辑羁绊 ' + p.name"
-        @click="editPerson(p)"
-        @keydown.enter.prevent="editPerson(p)"
-        @keydown.space.prevent="editPerson(p)"
+        :aria-label="'编辑羁绊 ' + card.person.name"
+        @click="editPerson(card.person)"
+        @keydown.enter.prevent="editPerson(card.person)"
+        @keydown.space.prevent="editPerson(card.person)"
       >
         <div class="card-top">
-          <span class="card-avatar" :style="{ background: p.color + '22', color: p.color }">
-            {{ p.name[0] }}
+          <span class="card-avatar" :style="{ background: card.person.color + '22', color: card.person.color }">
+            {{ card.person.name[0] }}
           </span>
           <div class="card-info">
-            <span class="card-name">{{ p.name }}</span>
-            <span class="card-rel">{{ RELATION_LABELS[p.relation] }}</span>
+            <span class="card-name">{{ card.person.name }}</span>
+            <span class="card-rel">{{ RELATION_LABELS[card.person.relation] }}</span>
           </div>
-          <span class="closeness" :style="{ opacity: 0.3 + p.closeness * 0.7 }">
-            {{ Math.round(p.closeness * 100) }}%
+          <span class="closeness" :style="{ opacity: 0.3 + card.person.closeness * 0.7 }">
+            {{ Math.round(card.person.closeness * 100) }}%
           </span>
         </div>
-        <div class="card-body" v-if="p.notes">
-          <p>{{ p.notes.slice(0, 80) }}{{ p.notes.length > 80 ? '…' : '' }}</p>
+        <!-- 联系节奏徽标（INCR-540） -->
+        <div v-if="card.cadence" class="card-cadence" :class="'cadence-' + card.cadence.state">
+          <span class="cc-dot" />
+          <span class="cc-text">{{ cadenceStateLabel(card.cadence) }}</span>
+          <span class="cc-cycle">{{ card.cadence.label }}</span>
         </div>
-        <div class="card-dates" v-if="p.importantDates.length > 0">
-          <span v-for="d in p.importantDates.slice(0,2)" :key="d.label" class="date-chip">
+        <div class="card-body" v-if="card.person.notes">
+          <p>{{ card.person.notes.slice(0, 80) }}{{ card.person.notes.length > 80 ? '…' : '' }}</p>
+        </div>
+        <div class="card-dates" v-if="card.person.importantDates.length > 0">
+          <span v-for="d in card.person.importantDates.slice(0,2)" :key="d.label" class="date-chip">
             {{ d.label }}: {{ d.date }}
           </span>
         </div>
-        <button class="card-del" @click.stop="rel.remove(p.id)">×</button>
+        <button class="card-del" @click.stop="rel.remove(card.person.id)">×</button>
       </div>
     </div>
 
@@ -304,6 +319,24 @@
             <input v-model.number="form.closeness" type="range" min="0" max="1" step="0.1" />
             <span>{{ Math.round(form.closeness * 100) }}%</span>
           </div>
+          <div class="form-block">
+            <label class="form-block-label">联系节奏</label>
+            <div class="cadence-pick">
+              <button
+                class="cadence-btn"
+                :class="{ active: form.contactCadenceDays === 0 }"
+                @click="form.contactCadenceDays = 0"
+              >不设</button>
+              <button
+                v-for="preset in CADENCE_PRESETS"
+                :key="preset.days"
+                class="cadence-btn"
+                :class="{ active: form.contactCadenceDays === preset.days }"
+                @click="form.contactCadenceDays = preset.days"
+              >{{ preset.label }}</button>
+            </div>
+            <span class="form-block-hint">设定后会在该联系时提醒你，不设则不打扰</span>
+          </div>
           <div class="modal-actions">
             <button class="btn-cancel" @click="showModal=false">取消</button>
             <button class="btn-save" @click="savePerson" :disabled="!form.name.trim()">保存</button>
@@ -321,6 +354,15 @@ import { useRelation } from '../modules/relation'
 import { useMemorialSeats } from '../modules/relation/memorial-seats'
 import { RELATION_LABELS } from '../modules/relation/types'
 import type { Person } from '../modules/relation/types'
+import { useInteractionJournal } from '../modules/relation/interaction-journal'
+import {
+  CADENCE_PRESETS,
+  computeCadenceStatus,
+  buildCadenceBoard,
+  summarizeCadence,
+  cadenceStateLabel,
+} from '../modules/relation/relation-cadence'
+import type { CadenceStatus } from '../modules/relation/relation-cadence'
 import BondArchivePanel from '../components/BondArchivePanel.vue'
 import AnniversaryHealthPanel from '../components/AnniversaryHealthPanel.vue'
 import RelationInsightPanel from '../components/RelationInsightPanel.vue'
@@ -347,9 +389,11 @@ const activeRelationTab = ref<RelationTab>('network')
 // ============================================================
 const rel = useRelation()
 const memorial = useMemorialSeats()
+const journal = useInteractionJournal()
 onMounted(() => {
   rel.load()
   memorial.load()
+  journal.loadInteractions()
 })
 
 const searchQuery = ref('')
@@ -389,6 +433,36 @@ const filteredPersons = computed(() => {
   }
   return list
 })
+
+// ============================================================
+// 联系节奏（INCR-540）
+// ============================================================
+/** 各人联系节奏状态（含未设节奏者，state='none'） */
+const cadenceByPerson = computed<Map<string, CadenceStatus>>(() => {
+  const map = new Map<string, CadenceStatus>()
+  for (const p of rel.persons.value) {
+    map.set(p.id, computeCadenceStatus(p, journal.interactions.value))
+  }
+  return map
+})
+
+/** 节奏汇总：仅统计设了节奏的人 */
+const cadenceSummary = computed(() =>
+  summarizeCadence(buildCadenceBoard(rel.persons.value, journal.interactions.value)),
+)
+
+/** 卡片视图模型：人物 + 已设节奏的状态（未设节奏为 null） */
+interface PersonCardVM {
+  person: Person
+  cadence: CadenceStatus | null
+}
+
+const personCards = computed<PersonCardVM[]>(() =>
+  filteredPersons.value.map((person) => {
+    const status = cadenceByPerson.value.get(person.id)
+    return { person, cadence: status && status.state !== 'none' ? status : null }
+  }),
+)
 
 // ============================================================
 // 网络图径向布局
@@ -494,28 +568,30 @@ function addMemorial() {
 const showModal = ref(false)
 const editing = ref(false)
 const editingId = ref<string | null>(null)
-const form = reactive({ name: '', relation: 'friend' as Person['relation'], notes: '', closeness: 0.3 })
+const form = reactive({ name: '', relation: 'friend' as Person['relation'], notes: '', closeness: 0.3, contactCadenceDays: 0 })
 
 function openCreate() {
   editing.value = false; editingId.value = null
-  form.name = ''; form.relation = 'friend'; form.notes = ''; form.closeness = 0.3
+  form.name = ''; form.relation = 'friend'; form.notes = ''; form.closeness = 0.3; form.contactCadenceDays = 0
   showModal.value = true
 }
 
 function editPerson(p: Person) {
   editing.value = true; editingId.value = p.id
   form.name = p.name; form.relation = p.relation; form.notes = p.notes; form.closeness = p.closeness
+  form.contactCadenceDays = p.contactCadenceDays ?? 0
   showModal.value = true
 }
 
 function savePerson() {
   if (!form.name.trim()) return
+  const cadence = form.contactCadenceDays > 0 ? form.contactCadenceDays : undefined
   if (editing.value && editingId.value) {
-    rel.update(editingId.value, { name: form.name, relation: form.relation, notes: form.notes, closeness: form.closeness })
+    rel.update(editingId.value, { name: form.name, relation: form.relation, notes: form.notes, closeness: form.closeness, contactCadenceDays: cadence })
   } else {
     rel.create(form.name, form.relation)
     const p = rel.persons.value[rel.persons.value.length - 1]
-    if (p) rel.update(p.id, { notes: form.notes, closeness: form.closeness })
+    if (p) rel.update(p.id, { notes: form.notes, closeness: form.closeness, contactCadenceDays: cadence })
   }
   showModal.value = false
 }
@@ -630,6 +706,31 @@ function savePerson() {
 .btn-new:hover {
   background: rgba(var(--accent-rgb), 0.14);
   border-color: rgba(var(--accent-rgb), 0.3);
+}
+
+/* ---- 联系节奏提醒（INCR-540） ---- */
+.rh-cadence-alert {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: rgba(240, 192, 64, 0.08);
+  border: 1px solid rgba(240, 192, 64, 0.2);
+}
+
+.rca-icon {
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.rca-text {
+  font-size: 13px;
+  line-height: 1.5;
+  color: rgba(var(--text-primary-rgb), 0.75);
 }
 
 /* ============================================================
@@ -873,6 +974,52 @@ function savePerson() {
   color: var(--danger);
 }
 
+/* ---- 联系节奏徽标（INCR-540） ---- */
+.card-cadence {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-size: 11px;
+}
+
+.cc-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: currentColor;
+}
+
+.cc-text {
+  font-weight: 500;
+}
+
+.cc-cycle {
+  color: var(--text-low);
+}
+
+.cadence-overdue {
+  color: #f0c040;
+  background: rgba(240, 192, 64, 0.1);
+  border-color: rgba(240, 192, 64, 0.22);
+}
+
+.cadence-due-soon {
+  color: #d98c7a;
+  background: rgba(217, 140, 122, 0.1);
+  border-color: rgba(217, 140, 122, 0.22);
+}
+
+.cadence-ok {
+  color: #6b9fc4;
+  background: rgba(107, 159, 196, 0.08);
+  border-color: rgba(107, 159, 196, 0.18);
+}
+
 
 /* ============================================================
    模态弹窗
@@ -987,6 +1134,52 @@ function savePerson() {
   min-width: 32px;
   text-align: right;
   color: var(--accent);
+}
+
+/* ---- 联系节奏选择（INCR-540） ---- */
+.form-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-block-label {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.cadence-pick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.cadence-btn {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(var(--accent-rgb), 0.08);
+  background: transparent;
+  color: var(--text-dim);
+  font-size: 12px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.cadence-btn:hover {
+  color: rgba(var(--text-primary-rgb), 0.65);
+  border-color: rgba(var(--accent-rgb), 0.15);
+}
+
+.cadence-btn.active {
+  border-color: rgba(var(--accent-rgb), 0.3);
+  background: rgba(var(--accent-rgb), 0.1);
+  color: var(--accent);
+}
+
+.form-block-hint {
+  font-size: 11px;
+  color: var(--text-faint);
 }
 
 .modal-actions {

@@ -49,7 +49,7 @@ export function useRelation() {
     return p
   }
 
-  function update(id: string, data: Partial<Pick<Person, 'name'|'relation'|'tags'|'notes'|'closeness'|'lastContact'>>) {
+  function update(id: string, data: Partial<Pick<Person, 'name'|'relation'|'tags'|'notes'|'closeness'|'lastContact'|'contactCadenceDays'>>) {
     const p = persons.value.find(p => p.id === id)
     if (!p) return
     Object.assign(p, data, { updatedAt: new Date().toISOString() })

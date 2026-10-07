@@ -536,4 +536,104 @@ describe('RelationHall 视图', () => {
       expect(rip.text()).toContain('关系洞察')
     })
   })
+
+  // ============================================================
+  // 集成：联系节奏（INCR-540）
+  // ============================================================
+
+  describe('集成：联系节奏', () => {
+    const DAY = 86400000
+    function daysAgoIso(n: number): string {
+      return new Date(Date.now() - n * DAY).toISOString()
+    }
+    function personWithCadence(over: Record<string, any> = {}) {
+      return {
+        id: 'p1',
+        name: '张三',
+        relation: 'friend',
+        color: '#7c5cfc',
+        closeness: 0.5,
+        notes: '',
+        importantDates: [],
+        tags: [],
+        contactCadenceDays: 7,
+        lastContact: daysAgoIso(10),
+        createdAt: '2026-01-01T00:00:00.000Z',
+        updatedAt: '2026-01-01T00:00:00.000Z',
+        ...over,
+      }
+    }
+    /** 弹窗经 Teleport 到 body，取最后一个 overlay 避免跨用例残留干扰 */
+    function lastOverlay(): Element | null {
+      const all = document.querySelectorAll('.modal-overlay')
+      return all.length ? all[all.length - 1] : null
+    }
+
+    it('已逾期的人卡片展示节奏徽标', async () => {
+      mockPersons.value = [personWithCadence()]
+      const wrapper = await getWrapper()
+      await wrapper.vm.$nextTick()
+      const chip = wrapper.find('.card-cadence')
+      expect(chip.exists()).toBe(true)
+      expect(chip.text()).toContain('已逾期')
+      expect(chip.classes()).toContain('cadence-overdue')
+    })
+
+    it('未设节奏的人不显示节奏徽标', async () => {
+      mockPersons.value = [
+        { id: 'p1', name: '张三', relation: 'friend', color: '#7c5cfc', closeness: 0.5, notes: '', importantDates: [], tags: [] },
+      ]
+      const wrapper = await getWrapper()
+      await wrapper.vm.$nextTick()
+      expect(wrapper.find('.card-cadence').exists()).toBe(false)
+    })
+
+    it('有逾期联系人时展示提醒横幅（含姓名与逾期天数）', async () => {
+      mockPersons.value = [personWithCadence()]
+      const wrapper = await getWrapper()
+      await wrapper.vm.$nextTick()
+      const alert = wrapper.find('.rh-cadence-alert')
+      expect(alert.exists()).toBe(true)
+      expect(alert.text()).toContain('张三')
+      expect(alert.text()).toContain('逾期 3 天')
+    })
+
+    it('无逾期联系人不展示提醒横幅', async () => {
+      mockPersons.value = [personWithCadence({ lastContact: daysAgoIso(1) })]
+      const wrapper = await getWrapper()
+      await wrapper.vm.$nextTick()
+      expect(wrapper.find('.rh-cadence-alert').exists()).toBe(false)
+    })
+
+    it('编辑弹窗展示节奏选择并预选已设节奏', async () => {
+      mockPersons.value = [personWithCadence({ contactCadenceDays: 30, lastContact: daysAgoIso(1) })]
+      const wrapper = await getWrapper()
+      await wrapper.vm.$nextTick()
+      await wrapper.find('.person-card').trigger('click')
+      await wrapper.vm.$nextTick()
+      const overlay = lastOverlay()
+      expect(overlay).not.toBeNull()
+      const btns = Array.from(overlay!.querySelectorAll('.cadence-btn')) as HTMLElement[]
+      // 不设 + 6 个预设
+      expect(btns.length).toBe(7)
+      const active = btns.find((b) => b.classList.contains('active'))
+      expect(active?.textContent).toContain('每月')
+    })
+
+    it('点击节奏预设切换选中态', async () => {
+      mockPersons.value = [personWithCadence({ contactCadenceDays: 30, lastContact: daysAgoIso(1) })]
+      const wrapper = await getWrapper()
+      await wrapper.vm.$nextTick()
+      await wrapper.find('.person-card').trigger('click')
+      await wrapper.vm.$nextTick()
+      const overlay = lastOverlay()!
+      const btns = Array.from(overlay.querySelectorAll('.cadence-btn')) as HTMLElement[]
+      const weekly = btns.find((b) => b.textContent?.includes('每周'))!
+      weekly.click()
+      await wrapper.vm.$nextTick()
+      expect(weekly.classList.contains('active')).toBe(true)
+      const monthly = btns.find((b) => b.textContent?.includes('每月'))!
+      expect(monthly.classList.contains('active')).toBe(false)
+    })
+  })
 })
