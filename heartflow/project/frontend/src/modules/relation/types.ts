@@ -4,6 +4,27 @@
 
 import { CATEGORY_PALETTE } from '../../theme/categoryColors'
 
+/**
+ * 联系人结构化档案（INCR-544）。
+ * 全部选填、本地手填，不做联网 enrichment（对齐 compliance 约束）。
+ */
+export interface PersonProfile {
+  /** 职位 / 头衔 */
+  title?: string
+  /** 公司 / 组织 */
+  company?: string
+  /** 所在地 */
+  location?: string
+  /** 生日（YYYY-MM-DD 或 MM-DD） */
+  birthday?: string
+  /** 如何相识 */
+  metVia?: string
+  /** 联系方式（电话 / 邮箱，本地手填） */
+  contact?: string
+  /** 社交账号（微信 / 微博 …） */
+  social?: string
+}
+
 export interface Person {
   id: string
   name: string
@@ -26,6 +47,8 @@ export interface Person {
   contactCadenceDays?: number
   /** 重要日期（生日等） */
   importantDates: { label: string; date: string }[]
+  /** 结构化档案（职位/公司/所在地/生日/如何相识/联系方式/社交账号） */
+  profile?: PersonProfile
   /** 是否已逝 */
   deceased?: boolean
   /** 是否留座（失联/逝者保留位置） */

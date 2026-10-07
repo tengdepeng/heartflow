@@ -116,6 +116,16 @@ export {
 } from './relation-tiers'
 export type { Tier, TierMember, TierGroup, TierBoard } from './relation-tiers'
 
+// ---- 联系人档案（INCR-544）----
+export {
+  PROFILE_FIELDS,
+  normalizeProfile,
+  profileCompleteness,
+  profileLines,
+  profileSummary,
+} from './relation-profile'
+export type { ProfileFieldMeta, ProfileLine } from './relation-profile'
+
 // ---- 视图桥接层 (P21-6) ----
 export { useBondBridge } from './bond-bridge'
 export type {

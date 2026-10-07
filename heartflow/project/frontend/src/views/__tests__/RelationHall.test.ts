@@ -58,6 +58,15 @@ vi.mock('../../modules/relation', () => ({
     persons: mockPersons,
     load: () => {},
     remove: (id: string) => { mockPersons.value = mockPersons.value.filter((p: any) => p.id !== id) },
+    create: (name: string, relation: string) => {
+      const p = { id: 'p_new', name, relation, color: '#7c5cfc', closeness: 0.3, notes: '', tags: [], importantDates: [], createdAt: '', updatedAt: '' }
+      mockPersons.value = [...mockPersons.value, p]
+      return p
+    },
+    update: (id: string, data: Record<string, any>) => {
+      const p = mockPersons.value.find((x: any) => x.id === id)
+      if (p) Object.assign(p, data)
+    },
   }),
 }))
 
@@ -743,6 +752,97 @@ describe('RelationHall 视图', () => {
       await wrapper.vm.$nextTick()
       expect(wrapper.find('.ro-item').exists()).toBe(false)
       expect(wrapper.find('.ro-empty').exists()).toBe(true)
+    })
+  })
+
+  // ============================================================
+  // 集成：联系人档案（INCR-544）
+  // ============================================================
+
+  describe('集成：联系人档案', () => {
+    function mkPerson(over: Record<string, any> = {}) {
+      return {
+        id: 'p1',
+        name: '张三',
+        relation: 'friend',
+        color: '#7c5cfc',
+        closeness: 0.5,
+        notes: '',
+        importantDates: [],
+        tags: [],
+        createdAt: '2026-01-01T00:00:00.000Z',
+        updatedAt: '2026-01-01T00:00:00.000Z',
+        ...over,
+      }
+    }
+    function lastOverlay(): Element | null {
+      const all = document.querySelectorAll('.modal-overlay')
+      return all.length ? all[all.length - 1] : null
+    }
+
+    it('未填档案的卡片不展示档案区', async () => {
+      mockPersons.value = [mkPerson()]
+      const wrapper = await getWrapper()
+      await wrapper.vm.$nextTick()
+      expect(wrapper.find('[data-test="card-profile"]').exists()).toBe(false)
+    })
+
+    it('已填档案的卡片展示档案摘要', async () => {
+      mockPersons.value = [
+        mkPerson({ profile: { title: '产品经理', company: '某某科技', location: '上海' } }),
+      ]
+      const wrapper = await getWrapper()
+      await wrapper.vm.$nextTick()
+      const profile = wrapper.find('[data-test="card-profile"]')
+      expect(profile.exists()).toBe(true)
+      expect(profile.text()).toContain('产品经理')
+      expect(profile.text()).toContain('某某科技')
+      expect(profile.text()).toContain('上海')
+    })
+
+    it('编辑弹窗展示 7 个档案字段并预填已有值', async () => {
+      mockPersons.value = [mkPerson({ profile: { title: '设计师', metVia: '大学同学' } })]
+      const wrapper = await getWrapper()
+      await wrapper.vm.$nextTick()
+      await wrapper.find('.person-card').trigger('click')
+      await wrapper.vm.$nextTick()
+
+      const overlay = lastOverlay()
+      expect(overlay).not.toBeNull()
+      expect(overlay!.textContent).toContain('档案')
+
+      const inputs = Array.from(overlay!.querySelectorAll('[data-test^="profile-"]')) as HTMLInputElement[]
+      expect(inputs).toHaveLength(7)
+      expect((overlay!.querySelector('[data-test="profile-title"]') as HTMLInputElement).value).toBe('设计师')
+      expect((overlay!.querySelector('[data-test="profile-metVia"]') as HTMLInputElement).value).toBe('大学同学')
+      // 未填字段为空
+      expect((overlay!.querySelector('[data-test="profile-company"]') as HTMLInputElement).value).toBe('')
+    })
+
+    it('保存时档案写回人物（空值被丢弃）', async () => {
+      mockPersons.value = [mkPerson()]
+      const wrapper = await getWrapper()
+      await wrapper.vm.$nextTick()
+      await wrapper.find('.person-card').trigger('click')
+      await wrapper.vm.$nextTick()
+
+      const overlay = lastOverlay()!
+      const set = async (key: string, val: string) => {
+        const el = overlay.querySelector(`[data-test="profile-${key}"]`) as HTMLInputElement
+        el.value = val
+        el.dispatchEvent(new Event('input'))
+      }
+      await set('title', ' 产品经理 ')
+      await set('company', '某某科技')
+      await wrapper.vm.$nextTick()
+
+      const save = overlay.querySelector('.btn-save') as HTMLButtonElement
+      save.click()
+      await wrapper.vm.$nextTick()
+
+      expect(mockPersons.value[0].profile).toEqual({ title: '产品经理', company: '某某科技' })
+      // 保存后卡片出现档案摘要
+      expect(wrapper.find('[data-test="card-profile"]').text()).toContain('产品经理')
     })
   })
 })

@@ -253,6 +253,12 @@
         <div class="card-body" v-if="card.person.notes">
           <p>{{ card.person.notes.slice(0, 80) }}{{ card.person.notes.length > 80 ? '…' : '' }}</p>
         </div>
+        <!-- 档案摘要（INCR-544） -->
+        <div v-if="card.profile.length > 0" class="card-profile" data-test="card-profile">
+          <span v-for="line in card.profile" :key="line.key" class="profile-chip">
+            <span class="pc-icon">{{ line.icon }}</span>{{ line.value }}
+          </span>
+        </div>
         <div class="card-dates" v-if="card.person.importantDates.length > 0">
           <span v-for="d in card.person.importantDates.slice(0,2)" :key="d.label" class="date-chip">
             {{ d.label }}: {{ d.date }}
@@ -388,6 +394,22 @@
             </div>
             <span class="form-block-hint">设定后会在该联系时提醒你，不设则不打扰</span>
           </div>
+          <!-- 档案字段（INCR-544）本地手填，不联网补全 -->
+          <div class="form-block">
+            <label class="form-block-label">档案</label>
+            <div class="profile-grid">
+              <label v-for="f in PROFILE_FIELDS" :key="f.key" class="profile-field">
+                <span class="pf-label">{{ f.icon }} {{ f.label }}</span>
+                <input
+                  v-model="form.profile[f.key]"
+                  class="form-input pf-input"
+                  :placeholder="f.placeholder"
+                  :data-test="'profile-' + f.key"
+                />
+              </label>
+            </div>
+            <span class="form-block-hint">本地手填，随时可改；不联网补全</span>
+          </div>
           <div class="modal-actions">
             <button class="btn-cancel" @click="showModal=false">取消</button>
             <button class="btn-save" @click="savePerson" :disabled="!form.name.trim()">保存</button>
@@ -404,7 +426,13 @@ import { ref, reactive, computed, onMounted } from 'vue'
 import { useRelation } from '../modules/relation'
 import { useMemorialSeats } from '../modules/relation/memorial-seats'
 import { RELATION_LABELS } from '../modules/relation/types'
-import type { Person } from '../modules/relation/types'
+import type { Person, PersonProfile } from '../modules/relation/types'
+import {
+  PROFILE_FIELDS,
+  normalizeProfile,
+  profileLines,
+} from '../modules/relation/relation-profile'
+import type { ProfileLine } from '../modules/relation/relation-profile'
 import { useInteractionJournal, useAnniversaries } from '../modules/relation/interaction-journal'
 import {
   CADENCE_PRESETS,
@@ -511,16 +539,21 @@ const cadenceSummary = computed(() =>
   summarizeCadence(buildCadenceBoard(rel.persons.value, journal.interactions.value)),
 )
 
-/** 卡片视图模型：人物 + 已设节奏的状态（未设节奏为 null） */
+/** 卡片视图模型：人物 + 已设节奏的状态（未设节奏为 null）+ 档案摘要行 */
 interface PersonCardVM {
   person: Person
   cadence: CadenceStatus | null
+  profile: ProfileLine[]
 }
 
 const personCards = computed<PersonCardVM[]>(() =>
   filteredPersons.value.map((person) => {
     const status = cadenceByPerson.value.get(person.id)
-    return { person, cadence: status && status.state !== 'none' ? status : null }
+    return {
+      person,
+      cadence: status && status.state !== 'none' ? status : null,
+      profile: profileLines(person.profile).slice(0, 3),
+    }
   }),
 )
 
@@ -660,11 +693,25 @@ function addMemorial() {
 const showModal = ref(false)
 const editing = ref(false)
 const editingId = ref<string | null>(null)
-const form = reactive({ name: '', relation: 'friend' as Person['relation'], notes: '', closeness: 0.3, contactCadenceDays: 0 })
+
+/** 空白档案（表单用；保存时经 normalizeProfile 丢弃空值） */
+function emptyProfile(): PersonProfile {
+  return { title: '', company: '', location: '', birthday: '', metVia: '', contact: '', social: '' }
+}
+
+const form = reactive({
+  name: '',
+  relation: 'friend' as Person['relation'],
+  notes: '',
+  closeness: 0.3,
+  contactCadenceDays: 0,
+  profile: emptyProfile(),
+})
 
 function openCreate() {
   editing.value = false; editingId.value = null
   form.name = ''; form.relation = 'friend'; form.notes = ''; form.closeness = 0.3; form.contactCadenceDays = 0
+  form.profile = emptyProfile()
   showModal.value = true
 }
 
@@ -672,18 +719,20 @@ function editPerson(p: Person) {
   editing.value = true; editingId.value = p.id
   form.name = p.name; form.relation = p.relation; form.notes = p.notes; form.closeness = p.closeness
   form.contactCadenceDays = p.contactCadenceDays ?? 0
+  form.profile = { ...emptyProfile(), ...(p.profile ?? {}) }
   showModal.value = true
 }
 
 function savePerson() {
   if (!form.name.trim()) return
   const cadence = form.contactCadenceDays > 0 ? form.contactCadenceDays : undefined
+  const profile = normalizeProfile(form.profile)
   if (editing.value && editingId.value) {
-    rel.update(editingId.value, { name: form.name, relation: form.relation, notes: form.notes, closeness: form.closeness, contactCadenceDays: cadence })
+    rel.update(editingId.value, { name: form.name, relation: form.relation, notes: form.notes, closeness: form.closeness, contactCadenceDays: cadence, profile })
   } else {
     rel.create(form.name, form.relation)
     const p = rel.persons.value[rel.persons.value.length - 1]
-    if (p) rel.update(p.id, { notes: form.notes, closeness: form.closeness, contactCadenceDays: cadence })
+    if (p) rel.update(p.id, { notes: form.notes, closeness: form.closeness, contactCadenceDays: cadence, profile })
   }
   showModal.value = false
 }
@@ -1182,6 +1231,35 @@ function savePerson() {
   border: 1px solid rgba(var(--accent-rgb), 0.06);
 }
 
+/* ---- 档案摘要（INCR-544） ---- */
+.card-profile {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+
+.profile-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(var(--accent-rgb), 0.05);
+  color: var(--text-dim);
+  border: 1px solid rgba(var(--accent-rgb), 0.08);
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pc-icon {
+  font-size: 10px;
+  line-height: 1;
+}
+
 .card-del {
   position: absolute;
   top: 12px;
@@ -1416,6 +1494,28 @@ function savePerson() {
 .form-block-hint {
   font-size: 11px;
   color: var(--text-faint);
+}
+
+/* ---- 档案录入（INCR-544） ---- */
+.profile-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.profile-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.pf-label {
+  font-size: 11px;
+  color: var(--text-faint);
+}
+
+.pf-input {
+  font-size: 12px;
 }
 
 .modal-actions {
