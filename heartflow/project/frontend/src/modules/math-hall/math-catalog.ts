@@ -51,6 +51,7 @@ const ROOM_TIMELINE = '/time-corridor' // 时间长廊
 const ROOM_WILL = '/discipline-workshop' // 自律工坊
 const ROOM_GARDEN = '/garden' // 情绪花房
 const ROOM_ANCHOR = '/anchor' // 逐日心锚（照片/日记）
+const ROOM_WORKLOG = '/worklog' // 更漏
 
 export const MATH_MODELS: MathModel[] = [
   // ---------------- 任务价值 ----------------
@@ -69,10 +70,10 @@ export const MATH_MODELS: MathModel[] = [
   { id: 5, name: '90min 超日节律', pool: '脑力精力', formula: 'Rhythm(Δt) = |sin(π · (t mod 90) / 90)|', status: 'implemented', room: ROOM_TIMELINE, note: '已在时间长廊以「超日节律」呈现（#5）' },
   { id: 6, name: '精力恢复饱和', pool: '脑力精力', formula: 'R(s) = Rmax · (1 − e^(−s/τ))', status: 'reference', note: '无精力计量底座，仅参考' },
   { id: 17, name: '个性化昼夜余弦节律', pool: '脑力精力', formula: 'C(t) = cos(2π (t − φ) / 24)', status: 'implemented', room: ROOM_TIMELINE, note: '已在时间长廊以「昼夜余弦」呈现（#17）' },
-  { id: 19, name: '任务切换损耗', pool: '脑力精力', formula: 'Switch = α · log(switches)', status: 'reference', note: '无切换事件底座，仅参考' },
+  { id: 19, name: '任务切换损耗', pool: '脑力精力', formula: 'Switch = α · log(switches)', status: 'implemented', room: ROOM_WORKLOG, note: '已在更漏以「任务切换损耗」呈现（INCR-567，跨工作分类切换频度）' },
 
   // ---------------- 记忆认知 ----------------
-  { id: 7, name: 'SM-2 记忆算法', pool: '记忆认知', formula: 'Iₙ₊₁ = Iₙ + Δ(I|R), EF = I × 2.5', status: 'reference', note: '外部间隔重复算法，本应用未内置，仅参考' },
+  { id: 7, name: 'SM-2 记忆算法', pool: '记忆认知', formula: 'Iₙ₊₁ = Iₙ + Δ(I|R), EF = I × 2.5', status: 'implemented', room: ROOM_KNOWLEDGE, note: '已在经略阁闪卡面板以本地 SM-2 实现（easiness 初始 2.5 / 质量 q 0~5），间隔重复调度' },
   { id: 8, name: '记忆干扰衰减', pool: '记忆认知', formula: 'Retention = e^(−a · similarity)', status: 'reference', note: '无干扰实验底座，仅参考' },
   { id: 20, name: '认知负荷模型', pool: '记忆认知', formula: 'Load = w₁·intrinsic + w₂·extraneous', status: 'reference', note: '无负荷采样底座，仅参考' },
   { id: 21, name: '记忆泛化衰减', pool: '记忆认知', formula: 'G = e^(−distance / σ)', status: 'reference', note: '无泛化测量底座，仅参考' },
@@ -124,7 +125,7 @@ export const MATH_MODELS: MathModel[] = [
   { id: 26, name: '卡尔曼滤波耗时校准', pool: '风险', formula: 'x̂ = K·z + (1−K)·x̂_prev', status: 'reference', note: '需时序观测底座，仅参考' },
 
   // ---------------- 全局 ----------------
-  { id: 13, name: '任务熵', pool: '全局', formula: 'H = −Σ pᵢ · log pᵢ', status: 'reference', note: '无统一任务分布底座，仅参考' },
+  { id: 13, name: '任务熵', pool: '全局', formula: 'H = −Σ pᵢ · log pᵢ', status: 'implemented', room: ROOM_WORKLOG, note: '已在更漏以「任务熵」呈现（INCR-567，五大工作分类的时长分布）' },
   { id: 28, name: '稳态恢复裕度', pool: '全局', formula: 'Margin = capacity − load', status: 'reference', note: '无容量计量底座，仅参考' },
   { id: 50, name: '身心-财富权衡', pool: '全局', formula: 'Tradeoff(W, H) = αW − βH', status: 'redline', note: '财富/健康权衡评判，撞红线刻意不实现' },
   { id: 58, name: '社交-精力权衡', pool: '全局', formula: 'Tradeoff(S, E) = γS − δE', status: 'redline', note: '社交/精力权衡评判，撞红线刻意不实现' },
