@@ -265,7 +265,7 @@
       </div>
     </section>
 
-    <!-- 记忆节律·呈现（INCR-561：市面借鉴反哺 · 规格记忆认知群 #93/#94/#95/#102） -->
+    <!-- 记忆节律·呈现（INCR-561/#93/#94/#95/#102 + INCR-565/#96/#97/#98/#99 + #100/#101 科普卡：市面借鉴反哺 · 规格记忆认知群） -->
     <section data-enter class="memory-rhythm" v-if="hasMemoryData">
       <div class="section-label-row">
         <span class="section-label">记忆节律 · 呈现</span>
@@ -328,6 +328,81 @@
             <span class="entropy-pct">{{ pct(b.share) }}%</span>
           </div>
         </div>
+      </div>
+
+      <!-- INCR-565 #96~#99：中性呈现卡 + #100/#101 科普卡 -->
+
+      <!-- #96 叙事自我连续性 -->
+      <div class="mr-card">
+        <div class="mr-label">你持续在场的时间形态</div>
+        <div class="mr-note">仅呈现连续在场的形态，不评判连续好坏</div>
+        <div class="mr-stats">
+          <span>跨度 {{ continuitySpanDays }} 天</span>
+          <span>活跃月份 {{ continuity.activeMonths }}</span>
+          <span>连续在场 {{ continuity.activeStreakMonths }} 月</span>
+          <span>连续度 {{ continuity.continuityScore }}</span>
+        </div>
+      </div>
+
+      <!-- #97 回忆权重高斯隆起 -->
+      <div class="mr-card">
+        <div class="mr-label">回忆权重向近处隆起</div>
+        <div class="mr-note">记忆权重随年龄呈隆起形态，越近越被唤起</div>
+        <svg class="mr-curve" viewBox="0 0 240 64" preserveAspectRatio="none" aria-hidden="true">
+          <path :d="gaussianPath" fill="none" stroke="var(--accent)" stroke-width="1.5" />
+        </svg>
+        <div class="mr-stats">
+          <span>隆起峰 ≈ {{ gaussianPeakDays }} 天前</span>
+          <span>平均权重 {{ gaussianAvgPct }}%</span>
+        </div>
+      </div>
+
+      <!-- #98 回忆检索成本 -->
+      <div class="mr-card">
+        <div class="mr-label">不同印记被唤起的难易</div>
+        <div class="mr-note">越久远、越少锚点、越少被重访 → 检索越费力</div>
+        <div class="mr-stats">
+          <span>平均检索成本 {{ recallAvgPct }}%</span>
+          <span v-if="recall.easiest">最易唤起 {{ eventLabel(recall.easiest.id) }}</span>
+          <span v-if="recall.hardest">最费劲 {{ eventLabel(recall.hardest.id) }}</span>
+        </div>
+        <div class="mr-salience" v-if="recallHardest.length">
+          <div v-for="e in recallHardest" :key="e.id" class="salience-row">
+            <span class="salience-label">{{ eventLabel(e.id) }}</span>
+            <span class="salience-bar"><i :style="{ width: e.costPct + '%' }"></i></span>
+            <span class="salience-score">{{ e.costPct }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- #99 叙事效用 U_nar -->
+      <div class="mr-card">
+        <div class="mr-label">叙事素材的丰满度</div>
+        <div class="mr-note">可用叙事素材的复合丰满度，非人生效用优化目标</div>
+        <div class="mr-stats">
+          <span>U_nar {{ uNarPct }}%</span>
+        </div>
+        <div class="mr-entropy">
+          <div v-for="c in utilComp" :key="c.label" class="entropy-row">
+            <span class="entropy-label">{{ c.label }}</span>
+            <span class="entropy-bar"><i :style="{ width: c.pct + '%' }"></i></span>
+            <span class="entropy-pct">{{ c.pct }}%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- #100 负向印记（科普卡：无个人数据，不采集效价/不作创伤评估） -->
+      <div class="mr-card mr-science">
+        <div class="mr-label">关于负向印记 <span class="science-tag">科普</span></div>
+        <div class="mr-note">本应用不采集情绪效价，也不作创伤评估</div>
+        <p class="science-text">规格中的"负向印记权重"试图用痛苦强度给记忆加权。为避免越界评判与二次创伤，我们刻意不落地该项——只呈现你主动记录的行为信号，不推断你"该记住什么痛苦"。</p>
+      </div>
+
+      <!-- #101 记忆重构偏差（科普卡：无个人数据） -->
+      <div class="mr-card mr-science">
+        <div class="mr-label">关于记忆重构 <span class="science-tag">科普</span></div>
+        <div class="mr-note">记忆会随每一次提取被改写</div>
+        <p class="science-text">心理学上，提取记忆本身会改变记忆（重构偏差）。本应用只保存你当时留下的原始时间戳与领域，不推断你"记错了什么"，也不为此做偏差校正——呈现的是你当时留下的印记，而非"真相"。</p>
       </div>
     </section>
 
@@ -421,6 +496,7 @@ import { useRoomResonance } from '../modules/room-resonance'
 import { useLightPavilion, MEDITATION_TYPE_META } from '../modules/light'
 import {
   forgettingCurve, memorySalience, repeatedDayCompression, narrativeEntropy,
+  narrativeContinuity, reminiscenceGaussian, recallCost, narrativeUtility,
   type MemoryEvent,
 } from '../modules/light/memory-rhythm'
 
@@ -685,7 +761,7 @@ function toggleExpandPlan(planId: string) {
 }
 
 // ================================================================
-// 记忆节律·呈现（INCR-561：市面借鉴反哺 · 规格记忆认知群）
+// 记忆节律·呈现（INCR-561/#93/#94/#95/#102 + INCR-565/#96/#97/#98/#99 + #100/#101 科普卡：市面借鉴反哺 · 规格记忆认知群）
 // 数据源 = 留光阁自有记忆事件流：意图/专项 + 冥想/释怀（用户拍板含修习）
 // 宪法约束：只呈现不评判（不评分重要性、不推送）
 // ================================================================
@@ -719,6 +795,47 @@ const forgetting = computed(() => forgettingCurve(memoryEvents.value))
 const salience = computed(() => memorySalience(memoryEvents.value).slice(0, 6))
 const compression = computed(() => repeatedDayCompression(memoryEvents.value))
 const entropy = computed(() => narrativeEntropy(memoryEvents.value))
+
+// ---- INCR-565：#96/#97/#98/#99 呈现式引擎接线（沿用默认 now=Date.now()，与上方一致）----
+const continuity = computed(() => narrativeContinuity(memoryEvents.value))
+const gaussian = computed(() => reminiscenceGaussian(memoryEvents.value))
+const recall = computed(() => recallCost(memoryEvents.value))
+const util = computed(() => narrativeUtility(memoryEvents.value))
+
+// 模板格式化派生（避免在模板里调用 Math）
+const continuitySpanDays = computed(() => Math.round(continuity.value.spanDays))
+const gaussianPeakDays = computed(() => Math.round(gaussian.value.peakAgeDays))
+const gaussianAvgPct = computed(() => Math.round(gaussian.value.avgWeight * 100))
+const recallAvgPct = computed(() => Math.round(recall.value.avgCost * 100))
+const uNarPct = computed(() => Math.round(util.value.uNar * 100))
+/** #98：检索成本最高的前 3 个印记（预格式化百分比） */
+const recallHardest = computed(() =>
+  [...recall.value.entries]
+    .sort((a, b) => b.cost - a.cost)
+    .slice(0, 3)
+    .map((e) => ({ id: e.id, costPct: Math.round(e.cost * 100) })),
+)
+/** #99：U_nar 四分量（预格式化百分比，供熵条复用） */
+const utilComp = computed(() => {
+  const c = util.value.components
+  return [
+    { label: '铺开度', pct: Math.round(c.entropy * 100) },
+    { label: '显著性', pct: Math.round(c.salience * 100) },
+    { label: '连续性', pct: Math.round(c.continuity * 100) },
+    { label: '丰富度', pct: Math.round(c.richness * 100) },
+  ]
+})
+/** #97 高斯隆起 SVG 路径（weight 0..1 → y 反向，复用遗忘曲线坐标） */
+const gaussianPath = computed(() => {
+  const w = 240, h = 64, pad = 4
+  const pts = gaussian.value.curve
+  if (pts.length < 2) return ''
+  return pts.map((p, i) => {
+    const x = pad + (i / (pts.length - 1)) * (w - pad * 2)
+    const y = pad + (1 - p.weight) * (h - pad * 2)
+    return `${i === 0 ? 'M' : 'L'}${x.toFixed(1)},${y.toFixed(1)}`
+  }).join(' ')
+})
 
 /** 模板用格式化值（避免在模板里调用 Math） */
 const forgettingAvgPct = computed(() => Math.round(forgetting.value.avgRetention * 100))
@@ -2094,5 +2211,25 @@ function pct(n: number): number {
   text-align: right;
   font-size: 12px;
   color: var(--text-secondary);
+}
+/* ---- INCR-565：科普卡（#100/#101，无个人数据，虚线区分）---- */
+.mr-science {
+  border-style: dashed;
+  border-color: rgba(var(--accent-rgb), 0.18);
+}
+.mr-science .science-tag {
+  font-size: 9px;
+  color: var(--text-low);
+  border: 1px solid rgba(var(--accent-rgb), 0.25);
+  border-radius: 4px;
+  padding: 1px 5px;
+  margin-left: 6px;
+  vertical-align: middle;
+}
+.mr-science .science-text {
+  font-size: 11px;
+  line-height: 1.65;
+  color: var(--text-low);
+  margin: 8px 0 0;
 }
 </style>
