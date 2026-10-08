@@ -146,6 +146,26 @@ export {
 } from './emotion-body-map'
 export type { BodySensationPreset, BodySensationStat, EmotionBodyCell } from './emotion-body-map'
 
+// INCR-560：呈现式情绪动力学（对标规格情绪池 #9/#23/#30/#31/#32/#33，呈现式不评判）
+export {
+  valenceBaseline,
+  stressAccumulation,
+  emotionInertia,
+  emotionResourceShare,
+  emotionSwitching,
+  emotionFatigue,
+} from './emotion-dynamics'
+export type {
+  ValenceBaseline,
+  StressPoint,
+  StressAccumulation,
+  EmotionInertia,
+  EmotionResourceShare,
+  EmotionSwitching,
+  FatiguePoint,
+  EmotionFatigue,
+} from './emotion-dynamics'
+
 // 模块级共享状态（singleton pattern，与 useCanvasRoom 一致）
 const records = ref<EmotionRecord[]>([])
 

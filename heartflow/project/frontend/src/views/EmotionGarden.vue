@@ -554,6 +554,51 @@
         </table>
       </section>
 
+      <!-- INCR-560：情绪节律 · 呈现（规格情绪池 #9/#23/#30/#31/#32/#33；中性呈现，不评分不评判） -->
+      <section class="dynamics-section" v-if="hasDynamicsData" data-enter>
+        <h3 class="section-title">情绪节律 · 呈现</h3>
+        <p class="assoc-hint">只是把你记录里的节律摊开看看，不评好坏、不给建议。</p>
+        <div class="dyn-grid">
+          <article class="dyn-card">
+            <span class="dyn-label">情绪基线</span>
+            <strong class="dyn-value">{{ baselineTrendLabel(baseline.trend) }}</strong>
+            <span class="dyn-note">均价态 {{ baseline.mean.toFixed(2) }}（仅参考）</span>
+          </article>
+          <article class="dyn-card">
+            <span class="dyn-label">压力累积 / 释放</span>
+            <strong class="dyn-value">{{ stress.current }} / {{ stress.peak }}</strong>
+            <span class="dyn-note">当前累积 / 峰值；释放 {{ stress.releases }} 次</span>
+            <svg class="dyn-spark" viewBox="0 0 120 28" preserveAspectRatio="none" v-if="stress.points.length > 1">
+              <polyline :points="sparkPoints(stress.points.map(p => p.cumulative))" fill="none" stroke="var(--accent)" stroke-width="1.5" />
+            </svg>
+          </article>
+          <article class="dyn-card">
+            <span class="dyn-label">情绪惯性</span>
+            <strong class="dyn-value" v-if="inertia.longestRunType">{{ EMOTION_FLOWERS[inertia.longestRunType].label }} ×{{ inertia.longestRunLength }}</strong>
+            <span class="dyn-note">最常连续保持的情绪段</span>
+          </article>
+          <article class="dyn-card">
+            <span class="dyn-label">情绪资源占用</span>
+            <strong class="dyn-value">{{ resourceShare.positivePct.toFixed(0) }}% / {{ resourceShare.negativePct.toFixed(0) }}%</strong>
+            <span class="dyn-note">偏明 / 偏暗 占比（中性分割）</span>
+          </article>
+          <article class="dyn-card">
+            <span class="dyn-label">情绪切换频率</span>
+            <strong class="dyn-value">{{ (switching.rate * 100).toFixed(0) }}%</strong>
+            <span class="dyn-note" v-if="switching.mostFrequentTransition">最常 {{ EMOTION_FLOWERS[switching.mostFrequentTransition[0]].label }}→{{ EMOTION_FLOWERS[switching.mostFrequentTransition[1]].label }}</span>
+            <span class="dyn-note" v-else>切换较少</span>
+          </article>
+          <article class="dyn-card">
+            <span class="dyn-label">情绪疲劳累积</span>
+            <strong class="dyn-value">{{ fatigue.current.toFixed(1) }}</strong>
+            <span class="dyn-note">负向负荷累计（中性观察）</span>
+            <svg class="dyn-spark" viewBox="0 0 120 28" preserveAspectRatio="none" v-if="fatigue.points.length > 1">
+              <polyline :points="sparkPoints(fatigue.points.map(p => p.cumulative))" fill="none" stroke="var(--accent)" stroke-width="1.5" />
+            </svg>
+          </article>
+        </div>
+      </section>
+
       <!-- INCR-559：年度情绪像素（对标 Daylio Year in Pixels） -->
       <section class="year-pixels-section">
         <div class="yp-head">
@@ -792,6 +837,15 @@ import {
   emotionBodyMatrix,
   CORE_TYPES,
 } from '../modules/emotion'
+// INCR-560：呈现式情绪动力学（规格情绪池 #9/#23/#30/#31/#32/#33，呈现式不评判）
+import {
+  valenceBaseline,
+  stressAccumulation,
+  emotionInertia,
+  emotionResourceShare,
+  emotionSwitching,
+  emotionFatigue,
+} from '../modules/emotion'
 import type { FirstAid, ThinkingTrap } from '../modules/emotion'
 import { useAdvisor } from '../resonance/bridges/advisor'
 import GardenFlower from '../components/GardenFlower.vue'
@@ -865,6 +919,27 @@ const bodyMatrix = computed(() => emotionBodyMatrix(garden.records.value))
 const hasBodyData = computed(() => bodyMatrix.value.length > 0)
 function coreLabel(t: EmotionType): string {
   return EMOTION_FLOWERS[t].label
+}
+
+// INCR-560：呈现式情绪动力学（规格情绪池，中性呈现，不评分不评判）
+const baseline = computed(() => valenceBaseline(garden.records.value))
+const stress = computed(() => stressAccumulation(garden.records.value))
+const inertia = computed(() => emotionInertia(garden.records.value))
+const resourceShare = computed(() => emotionResourceShare(garden.records.value))
+const switching = computed(() => emotionSwitching(garden.records.value))
+const fatigue = computed(() => emotionFatigue(garden.records.value))
+const hasDynamicsData = computed(() => garden.records.value.length >= 2)
+function baselineTrendLabel(t: 'rising' | 'falling' | 'flat'): string {
+  return t === 'rising' ? '整体走高' : t === 'falling' ? '整体走低' : '大致平稳'
+}
+// 迷你折线点串（压力/疲劳累积曲线呈现用）
+function sparkPoints(values: number[], width = 120, height = 28): string {
+  if (values.length < 2) return ''
+  const max = Math.max(...values, 1)
+  const step = width / (values.length - 1)
+  return values
+    .map((v, i) => `${(i * step).toFixed(1)},${(height - (v / max) * height).toFixed(1)}`)
+    .join(' ')
 }
 
 // INCR-554：思维陷阱温和提示（保存备注后检测，仅提供换视角，不评判）
@@ -3389,6 +3464,55 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
 .body-table .cell-on { color: rgba(var(--accent-rgb), 0.95); font-weight: 600; }
 .body-table .cell-off { color: var(--text-low); opacity: 0.5; }
 .body-icon { margin-right: 4px; }
+
+/* ---- INCR-560：情绪节律 · 呈现（规格情绪池，中性呈现） ---- */
+.dynamics-section {
+  width: min(680px, 100%);
+  margin: 18px auto;
+  padding: 14px 16px;
+  border-radius: var(--radius, 16px);
+  background: rgba(var(--bg-card-rgb), 0.28);
+  border: 1px solid rgba(var(--accent-rgb), 0.08);
+  backdrop-filter: blur(12px);
+  text-align: left;
+}
+.dyn-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+.dyn-card {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(var(--bg-card-rgb), 0.32);
+  border: 1px solid rgba(var(--accent-rgb), 0.07);
+}
+.dyn-label {
+  font-size: 11px;
+  color: rgba(var(--text-primary-rgb), 0.5);
+  letter-spacing: 0.5px;
+}
+.dyn-value {
+  font-size: 17px;
+  font-weight: 600;
+  color: rgba(var(--text-primary-rgb), 0.86);
+  font-family: inherit;
+}
+.dyn-note {
+  font-size: 10px;
+  color: var(--text-dim);
+  line-height: 1.4;
+}
+.dyn-spark {
+  width: 100%;
+  height: 28px;
+  margin-top: 4px;
+  opacity: 0.7;
+}
 
 /* ---- INCR-555：舒缓策略卡 ---- */
 .coping-cards {
