@@ -265,6 +265,72 @@
       </div>
     </section>
 
+    <!-- 记忆节律·呈现（INCR-561：市面借鉴反哺 · 规格记忆认知群 #93/#94/#95/#102） -->
+    <section data-enter class="memory-rhythm" v-if="hasMemoryData">
+      <div class="section-label-row">
+        <span class="section-label">记忆节律 · 呈现</span>
+        <span class="section-note">只呈现，不评判</span>
+      </div>
+
+      <!-- #93 生活事件遗忘曲线 -->
+      <div class="mr-card">
+        <div class="mr-label">生活印记的留存</div>
+        <div class="mr-note">久远意图仍停留在你注意中的程度</div>
+        <svg class="mr-curve" viewBox="0 0 240 64" preserveAspectRatio="none" aria-hidden="true">
+          <path :d="forgettingPath" fill="none" stroke="var(--accent)" stroke-width="1.5" />
+        </svg>
+        <div class="mr-stats">
+          <span>平均留存 {{ forgettingAvgPct }}%</span>
+          <span>已淡出 {{ forgettingFadedPct }}%</span>
+          <span>半衰期 ≈ {{ forgettingHalf }} 天</span>
+        </div>
+      </div>
+
+      <!-- #94 记忆显著性 -->
+      <div class="mr-card">
+        <div class="mr-label">被你触碰最久的印记</div>
+        <div class="mr-note">按中性信号合成，非重要性评分</div>
+        <div class="mr-salience">
+          <div v-for="s in salience" :key="s.id" class="salience-row">
+            <span class="salience-label">{{ eventLabel(s.id) }}</span>
+            <span class="salience-bar"><i :style="{ width: s.score + '%' }"></i></span>
+            <span class="salience-score">{{ s.score }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- #95 重复日压缩合并 -->
+      <div class="mr-card">
+        <div class="mr-label">记忆的聚集与铺展</div>
+        <div class="mr-note">你在 {{ compression.distinctDays }} 个日子留下 {{ compression.totalEvents }} 个印记</div>
+        <div class="mr-stats">
+          <span>压缩比 {{ compressionRatioPct }}%</span>
+          <span>密集日 {{ compression.clusterDays.length }}</span>
+          <span v-if="compression.maxCluster">单日最多 {{ compression.maxCluster }}</span>
+        </div>
+        <div class="mr-clusters" v-if="compression.clusterDays.length">
+          <span v-for="c in compression.clusterDays.slice(0, 3)" :key="c.dateKey" class="cluster-chip">{{ c.dateKey }} · {{ c.count }}</span>
+        </div>
+      </div>
+
+      <!-- #102 叙事熵 -->
+      <div class="mr-card">
+        <div class="mr-label">叙事的铺开度</div>
+        <div class="mr-note">熵值只呈现分散程度，不评好坏</div>
+        <div class="mr-stats">
+          <span>熵 {{ entropyBitsStr }} bit</span>
+          <span>归一化 {{ entropyNormPct }}%</span>
+        </div>
+        <div class="mr-entropy">
+          <div v-for="b in entropy.distribution" :key="b.key" class="entropy-row">
+            <span class="entropy-label">{{ bucketLabel(b.key) }}</span>
+            <span class="entropy-bar"><i :style="{ width: (b.share * 100) + '%' }"></i></span>
+            <span class="entropy-pct">{{ pct(b.share) }}%</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- 目标生长进度档案 · 进度快照/生长日志/里程碑轨迹（goal/goal-progress 引擎，INCR-270 补挂载孤儿组件，薄委托化：宿主注入目标） -->
     <section data-enter class="ggap-section">
       <GoalGrowthArchivePanel :goals="goal.goals.value" />
@@ -352,6 +418,11 @@ import LightVeinPanel from '../components/LightVeinPanel.vue'
 import LightMilestoneTrail from '../components/LightMilestoneTrail.vue'
 import OldDreamPanel from '../components/OldDreamPanel.vue'
 import { useRoomResonance } from '../modules/room-resonance'
+import { useLightPavilion, MEDITATION_TYPE_META } from '../modules/light'
+import {
+  forgettingCurve, memorySalience, repeatedDayCompression, narrativeEntropy,
+  type MemoryEvent,
+} from '../modules/light/memory-rhythm'
 
 const { entranceRef, entranceClass } = useViewEntrance()
 const goal = useGoal(); onMounted(() => goal.load())
@@ -611,6 +682,85 @@ const expandedPlanId = ref<string | null>(null)
 
 function toggleExpandPlan(planId: string) {
   expandedPlanId.value = expandedPlanId.value === planId ? null : planId
+}
+
+// ================================================================
+// 记忆节律·呈现（INCR-561：市面借鉴反哺 · 规格记忆认知群）
+// 数据源 = 留光阁自有记忆事件流：意图/专项 + 冥想/释怀（用户拍板含修习）
+// 宪法约束：只呈现不评判（不评分重要性、不推送）
+// ================================================================
+const lp = useLightPavilion()
+
+/** 归一化记忆事件流（意图流 + 冥想/释怀），喂入呈现式引擎 */
+const memoryEvents = computed<MemoryEvent[]>(() => {
+  const out: MemoryEvent[] = []
+  for (const g of goal.goals.value) {
+    out.push({
+      id: g.id, at: g.createdAt, kind: 'intention',
+      domain: g.domain, tier: g.tier, status: g.status,
+      anchorCount: g.anchorCount, anchorDone: g.anchorDone,
+      createdAt: g.createdAt,
+    })
+  }
+  for (const sp of light.specialPlans.value) {
+    out.push({ id: sp.id, at: sp.createdAt, kind: 'special', createdAt: sp.createdAt })
+  }
+  for (const m of lp.meditations.value) {
+    out.push({ id: m.id, at: m.timestamp, kind: 'meditation' })
+  }
+  for (const r of lp.releases.value) {
+    out.push({ id: r.id, at: `${r.date}T12:00:00`, kind: 'release' })
+  }
+  return out
+})
+
+const hasMemoryData = computed(() => memoryEvents.value.length >= 2)
+const forgetting = computed(() => forgettingCurve(memoryEvents.value))
+const salience = computed(() => memorySalience(memoryEvents.value).slice(0, 6))
+const compression = computed(() => repeatedDayCompression(memoryEvents.value))
+const entropy = computed(() => narrativeEntropy(memoryEvents.value))
+
+/** 模板用格式化值（避免在模板里调用 Math） */
+const forgettingAvgPct = computed(() => Math.round(forgetting.value.avgRetention * 100))
+const forgettingFadedPct = computed(() => Math.round(forgetting.value.fadedShare * 100))
+const forgettingHalf = computed(() => Math.round(forgetting.value.halfLifeDays))
+const compressionRatioPct = computed(() => Math.round(compression.value.compressionRatio * 100))
+const entropyBitsStr = computed(() => entropy.value.entropyBits.toFixed(2))
+const entropyNormPct = computed(() => Math.round(entropy.value.normalized * 100))
+
+/** 遗忘曲线 SVG 路径（retention 0..1 → y 反向） */
+const forgettingPath = computed(() => {
+  const w = 240, h = 64, pad = 4
+  const pts = forgetting.value.curve
+  if (pts.length < 2) return ''
+  return pts.map((p, i) => {
+    const x = pad + (i / (pts.length - 1)) * (w - pad * 2)
+    const y = pad + (1 - p.retention) * (h - pad * 2)
+    return `${i === 0 ? 'M' : 'L'}${x.toFixed(1)},${y.toFixed(1)}`
+  }).join(' ')
+})
+
+/** 事件标签（意图/专项取标题，修习取类型） */
+function eventLabel(id: string): string {
+  const g = goal.goals.value.find((x) => x.id === id)
+  if (g) return g.title
+  const sp = light.specialPlans.value.find((x) => x.id === id)
+  if (sp) return sp.title
+  const m = lp.meditations.value.find((x) => x.id === id)
+  if (m) return MEDITATION_TYPE_META[m.type].label
+  const r = lp.releases.value.find((x) => x.id === id)
+  if (r) return `释怀 · ${r.date}`
+  return id
+}
+
+/** 熵分布桶标签（领域用中文标签，修习/未归用原词） */
+function bucketLabel(key: string): string {
+  return (DOMAIN_LABELS as Record<string, string>)[key] || key
+}
+
+/** 占比转整数百分比（避免在模板里调用 Math） */
+function pct(n: number): number {
+  return Math.round(n * 100)
 }
 </script>
 
@@ -1806,5 +1956,143 @@ function toggleExpandPlan(planId: string) {
 @media (max-width: 480px) {
   .pavilion { padding: 0 12px 56px; }
   .stats-overview { gap: 6px; flex-direction: column; }
+}
+
+/* ---- 记忆节律·呈现（INCR-561）---- */
+.memory-rhythm {
+  margin-top: 8px;
+}
+.memory-rhythm .section-label-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.memory-rhythm .section-note {
+  font-size: 10px;
+  color: var(--text-low);
+  letter-spacing: 0.5px;
+}
+.mr-card {
+  background: var(--bg-card);
+  border: 1px solid rgba(var(--accent-rgb), 0.12);
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 10px;
+}
+.mr-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-high);
+  letter-spacing: 0.5px;
+}
+.mr-note {
+  font-size: 11px;
+  color: var(--text-low);
+  margin: 3px 0 10px;
+}
+.mr-curve {
+  width: 100%;
+  height: 64px;
+  display: block;
+}
+.mr-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 8px;
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+.mr-stats span {
+  background: rgba(var(--accent-rgb), 0.06);
+  border-radius: 6px;
+  padding: 3px 8px;
+}
+.mr-salience {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.salience-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.salience-label {
+  flex: 0 0 38%;
+  font-size: 12px;
+  color: var(--text-high);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.salience-bar {
+  flex: 1;
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(var(--accent-rgb), 0.08);
+  overflow: hidden;
+}
+.salience-bar i {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  border-radius: 3px;
+  transition: width 0.4s ease;
+}
+.salience-score {
+  flex: 0 0 28px;
+  text-align: right;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+.mr-clusters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+.cluster-chip {
+  font-size: 11px;
+  color: var(--text-secondary);
+  background: rgba(var(--accent-rgb), 0.08);
+  border-radius: 6px;
+  padding: 3px 8px;
+}
+.mr-entropy {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 4px;
+}
+.entropy-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.entropy-label {
+  flex: 0 0 28%;
+  font-size: 12px;
+  color: var(--text-high);
+}
+.entropy-bar {
+  flex: 1;
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(var(--accent-rgb), 0.08);
+  overflow: hidden;
+}
+.entropy-bar i {
+  display: block;
+  height: 100%;
+  background: rgba(var(--accent-rgb), 0.55);
+  border-radius: 3px;
+}
+.entropy-pct {
+  flex: 0 0 34px;
+  text-align: right;
+  font-size: 12px;
+  color: var(--text-secondary);
 }
 </style>

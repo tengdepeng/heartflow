@@ -35,3 +35,24 @@ export type { LightBridgeState } from './light-bridge'
 
 // ---- 视图数据层（LightPavilion.vue 下沉：财富目标 + 专项规划）----
 export { useLightPavilionData } from './pavilion-data'
+
+// ---- 呈现式记忆节律引擎（INCR-561：市面借鉴反哺 · 规格记忆认知群）----
+export {
+  forgettingCurve,
+  memorySalience,
+  repeatedDayCompression,
+  narrativeEntropy,
+} from './memory-rhythm'
+export type {
+  MemoryEvent,
+  MemoryEventKind,
+  ForgettingCurve,
+  ForgettingPoint,
+  EventRetention,
+  SalienceEntry,
+  SalienceFactor,
+  RepeatedDayCompression,
+  ClusterDay,
+  NarrativeEntropy,
+  EntropyBucket,
+} from './memory-rhythm'
