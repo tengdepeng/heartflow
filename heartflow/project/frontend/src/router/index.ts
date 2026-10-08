@@ -237,6 +237,12 @@ const routes: RouteRecordRaw[] = [
     meta: { title: '经略阁 · 关系图谱' },
   }),
   withRoomMeta({
+    path: '/math-hall',
+    name: 'math-hall',
+    component: () => import('../views/MathHall.vue'),
+    meta: { title: '数学殿堂' },
+  }),
+  withRoomMeta({
     path: '/carrier-editor',
     name: 'carrier-editor',
     component: () => import('../views/CarrierEditor.vue'),

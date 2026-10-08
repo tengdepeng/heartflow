@@ -145,6 +145,16 @@
             <span class="overview-label">导入来源</span>
           </div>
         </div>
+
+        <!-- 数学殿堂入口（INCR-566）：112 模型全集索引 -->
+        <button class="kt-mathhall-entry hf-press" type="button" @click="goMathHall">
+          <span class="kt-mh-icon">∑</span>
+          <span class="kt-mh-text">
+            <span class="kt-mh-title">数学殿堂</span>
+            <span class="kt-mh-sub">112 模型全集索引 · 已落地公式可跳转对应房间</span>
+          </span>
+          <span class="kt-mh-arrow" aria-hidden="true">↗</span>
+        </button>
       </template>
 
     <!-- 知识档案（INCR-18）档案概览/图谱形状/导入来源/温和洞察 -->
@@ -312,6 +322,7 @@
 
 <script setup lang="ts">
 import { provide } from 'vue'
+import { useRouter } from 'vue-router'
 import { useKnowledgeTowerUi, KT_UI_KEY } from '../modules/knowledge/useKnowledgeTowerUi'
 import { useViewEntrance } from '../composables/useViewEntrance'
 import RoomLayout from '../components/RoomLayout.vue'
@@ -353,6 +364,12 @@ import { lifeCyclePerception } from '../modules/knowledge'
 const ui = useKnowledgeTowerUi()
 provide(KT_UI_KEY, ui)
 const { entranceRef, entranceClass } = useViewEntrance()
+
+// 数学殿堂入口（INCR-566）：跳转至 112 模型全集索引
+const router = useRouter()
+function goMathHall() {
+  router.push('/math-hall')
+}
 
 // 骨架自身仅需驱动 chrome（头部/概览/标签/搜索）与三个独立弹窗的编排。
 const {
