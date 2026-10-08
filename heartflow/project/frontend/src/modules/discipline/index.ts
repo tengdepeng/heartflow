@@ -128,3 +128,22 @@ export type { StrengthLevel, HabitStrengthOptions } from './habit-strength'
 // ============================================================
 export { ritualToBlockTemplate, RITUAL_TRIGGER_START } from './ritual-to-blocks'
 export type { RitualApplyOptions } from './ritual-to-blocks'
+
+// ============================================================
+// ---- INCR-563 新增：呈现式意志力感知（市面借鉴反哺 · 规格意志力群 #82/#74/#83）----
+// 宪法约束：只呈现不评判；排除优化器/无数据底座的 #73/#75/#76/#78/#79/#80/#81/#84。
+// ============================================================
+export {
+  habitAutomation,
+  taskCostDistribution,
+  willpowerCircadian,
+} from './willpower-perception'
+export type {
+  AutomationLevelBucket,
+  HabitAutomation,
+  DifficultyBucket,
+  TaskCostDistribution,
+  DayPhase,
+  PhaseBucket,
+  WillpowerCircadian,
+} from './willpower-perception'

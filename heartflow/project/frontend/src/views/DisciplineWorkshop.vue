@@ -27,6 +27,64 @@
       </div>
     </div>
 
+    <!-- INCR-563 · 意志力感知（呈现式 · 只呈现不评判） -->
+    <section data-enter class="dw-perception">
+      <h3>意志力感知 · 呈现</h3>
+      <p class="perception-note">只呈现你已有的习惯与仪式数据，不评分、不评判、不给处方。</p>
+
+      <div v-if="hasWillpowerData" class="perception-grid">
+        <!-- #82 习惯自动化：强度等级分布 + 已自动化占比 -->
+        <div class="perception-card">
+          <div class="pc-head"><span class="pc-icon">🪞</span><span class="pc-title">习惯自动化</span></div>
+          <p class="pc-desc">习惯越稳固，越「自动运转」，越省意志力。</p>
+          <div class="pc-figure">
+            <span class="pc-big">{{ habitAuto.automatedCount }}</span>
+            <span class="pc-big-label">已自动化（强 + 极强）</span>
+          </div>
+          <div class="pc-sub">占 {{ automatedSharePct }}% · 中位强度 {{ medianStrength }}</div>
+          <div class="pc-bars">
+            <div v-for="b in habitAuto.levelBuckets" :key="b.level" class="pc-bar-row">
+              <span class="pc-bar-label">{{ b.level }}</span>
+              <span class="pc-bar-track"><span class="pc-bar-fill" :style="{ width: (b.share * 100) + '%' }"></span></span>
+              <span class="pc-bar-count">{{ b.count }}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- #74 难度构成：中性成本代理 -->
+        <div class="perception-card">
+          <div class="pc-head"><span class="pc-icon">🧱</span><span class="pc-title">难度构成</span></div>
+          <p class="pc-desc">你立下的习惯按难度（简单 / 中等 / 困难 / 极限）的分布。</p>
+          <div class="pc-bars">
+            <div v-for="b in taskCost.buckets" :key="b.difficulty" class="pc-bar-row">
+              <span class="pc-bar-label">{{ b.label }}</span>
+              <span class="pc-bar-track"><span class="pc-bar-fill" :style="{ width: (b.share * 100) + '%' }"></span></span>
+              <span class="pc-bar-count">{{ b.count }}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- #83 时段偏好：粗粒度代理（习惯本身不含时刻） -->
+        <div class="perception-card">
+          <div class="pc-head"><span class="pc-icon">🕯️</span><span class="pc-title">仪式时段偏好</span></div>
+          <p class="pc-desc">你安排仪式的时段偏好（粗粒度代理：习惯本身不含时刻）。</p>
+          <div class="pc-figure">
+            <span class="pc-big">{{ scheduledSharePct }}%</span>
+            <span class="pc-big-label">有明确时段偏好</span>
+          </div>
+          <div class="pc-bars">
+            <div v-for="b in wpCircadian.phaseBuckets" :key="b.phase" class="pc-bar-row">
+              <span class="pc-bar-label">{{ b.label }}</span>
+              <span class="pc-bar-track"><span class="pc-bar-fill" :style="{ width: (b.share * 100) + '%' }"></span></span>
+              <span class="pc-bar-count">{{ b.count }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p v-else class="perception-empty">还没有可呈现的习惯或仪式数据。</p>
+    </section>
+
     <!-- 标签导航 -->
     <div data-enter class="dw-tabs">
       <button
@@ -409,6 +467,7 @@ import HabitPredictorPanel from '../components/HabitPredictorPanel.vue'
 import type { Habit, DisciplineChallenge, HabitDifficulty } from '../modules/discipline/types'
 import { STREAK_LEVELS, computeHabitStrength, strengthTrend, strengthLevel } from '../modules/discipline'
 import type { StreakLevel, StrengthLevel } from '../modules/discipline'
+import { habitAutomation, taskCostDistribution, willpowerCircadian } from '../modules/discipline'
 import { getHabitTemplatesByCategory, getChallengeTemplatesByDifficulty, habitsToCalendarLikes } from '../modules/discipline/workshop-bridge'
 import type { HabitTemplate, ChallengeTemplate } from '../modules/discipline/preset-library'
 import PomodoroForestPanel from '../components/discipline/PomodoroForestPanel.vue'
@@ -534,6 +593,23 @@ function strengthTitle(habit: Habit): string {
   const t = m.trend > 0 ? `+${m.trend}` : `${m.trend}`
   return `强度 ${m.value}（${m.level}）· 近30天趋势 ${t} —— 错过只衰减不清零，不必从零开始`
 }
+
+// INCR-563 · 意志力感知（呈现式：市面借鉴反哺 #82/#74/#83）
+// 宪法约束：只呈现不评判、零新存储、零新采集。数据源走既有桥。
+// 引擎已在 willpower-perception.ts 以中性口径聚合：强度等级分布 / 难度构成 / 仪式时段偏好（粗粒度代理）。
+const perceptionHabits = computed<Habit[]>(() => bridge.habits.value)
+const perceptionRituals = computed(() => bridge.rituals.value)
+
+const habitAuto = computed(() => habitAutomation(perceptionHabits.value))
+const taskCost = computed(() => taskCostDistribution(perceptionHabits.value))
+const wpCircadian = computed(() => willpowerCircadian(perceptionRituals.value))
+
+const hasWillpowerData = computed(
+  () => habitAuto.value.totalHabits > 0 || wpCircadian.value.totalRituals > 0,
+)
+const automatedSharePct = computed(() => Math.round(habitAuto.value.automatedShare * 100))
+const medianStrength = computed(() => habitAuto.value.medianStrength)
+const scheduledSharePct = computed(() => Math.round(wpCircadian.value.scheduledShare * 100))
 
 // 打卡日历数据（INCR-537）：自律工坊习惯 → 日历面板所需形状（跳过日不计入打卡命中）
 const calendarHabits = computed(() => habitsToCalendarLikes(bridge.habits.value))
@@ -1035,5 +1111,36 @@ onMounted(() => {
   .stats-grid { grid-template-columns: 1fr; }
   .badge-grid { grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); }
   .dw-tabs { flex-wrap: wrap; }
+}
+
+/* INCR-563 · 意志力感知（呈现式中性面板） */
+.dw-perception { margin-bottom: 2rem; }
+.dw-perception h3 { font-size: 1.1rem; margin: 0 0 0.4rem; color: var(--text-primary, #e8e0d8); }
+.perception-note { font-size: 0.78rem; color: var(--text-muted, rgba(232, 224, 216, 0.5)); margin: 0 0 1rem; }
+.perception-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.perception-card {
+  padding: 1rem 1.1rem; border-radius: 12px;
+  background: var(--bg-surface, rgba(255, 255, 255, 0.03));
+  border: 1px solid var(--border, #334155);
+  display: flex; flex-direction: column; gap: 0.5rem;
+}
+.pc-head { display: flex; align-items: center; gap: 0.4rem; }
+.pc-icon { font-size: 1.1rem; }
+.pc-title { font-weight: 600; color: var(--text-primary, #e8e0d8); font-size: 0.95rem; }
+.pc-desc { font-size: 0.74rem; color: var(--text-muted, rgba(232, 224, 216, 0.5)); margin: 0; line-height: 1.4; }
+.pc-figure { display: flex; flex-direction: column; align-items: center; gap: 0.15rem; padding: 0.3rem 0; }
+.pc-big { font-size: 1.8rem; font-weight: 700; color: var(--accent, #d4a574); line-height: 1; }
+.pc-big-label { font-size: 0.7rem; color: var(--text-muted, rgba(232, 224, 216, 0.5)); }
+.pc-sub { font-size: 0.75rem; color: var(--text-muted, rgba(232, 224, 216, 0.6)); }
+.pc-bars { display: flex; flex-direction: column; gap: 0.35rem; }
+.pc-bar-row { display: grid; grid-template-columns: 52px 1fr 28px; align-items: center; gap: 0.5rem; }
+.pc-bar-label { font-size: 0.72rem; color: var(--text-muted, rgba(232, 224, 216, 0.7)); text-align: right; }
+.pc-bar-track { height: 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.06); overflow: hidden; }
+.pc-bar-fill { display: block; height: 100%; border-radius: 999px; background: var(--accent, #d4a574); transition: width 0.4s ease; }
+.pc-bar-count { font-size: 0.72rem; color: var(--text-primary, #e8e0d8); text-align: right; font-variant-numeric: tabular-nums; }
+.perception-empty { font-size: 0.8rem; color: var(--text-muted, rgba(232, 224, 216, 0.5)); text-align: center; padding: 1.5rem 0; }
+
+@media (max-width: 640px) {
+  .perception-grid { grid-template-columns: 1fr; }
 }
 </style>
