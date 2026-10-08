@@ -170,11 +170,11 @@ export const MATH_MODELS: MathModel[] = [
   { id: 64, name: '时间熵', pool: '时间', formula: 'H_t = −Σ pᵢ · log pᵢ', status: 'implemented', room: ROOM_TIMELINE, note: '已在时间长廊以「时间熵」呈现（#64）' },
 
   // ---------------- 不确定性 ----------------
-  { id: 65, name: '贝叶斯信念更新', pool: '不确定性', formula: 'P(H|D) = P(D|H)·P(H) / P(D)', status: 'reference', note: '无信念追踪底座，仅参考' },
-  { id: 66, name: '前景理论（损失厌恶）', pool: '不确定性', formula: 'v(x) = x^α (x≥0); −λ(−x)^β (x<0)', status: 'reference', note: '行为经济学参考，无决策底座' },
-  { id: 67, name: '能力置信区间', pool: '不确定性', formula: 'CI = μ ± z·σ/√n', status: 'reference', note: '无能力采样底座，仅参考' },
+  { id: 65, name: '贝叶斯信念更新', pool: '不确定性', formula: 'P(H|D) = P(D|H)·P(H) / P(D)', status: 'reference', note: '无信念追踪底座；已在经略阁以科普卡演示数学形态（INCR-568），不涉及个人数据' },
+  { id: 66, name: '前景理论（损失厌恶）', pool: '不确定性', formula: 'v(x) = x^α (x≥0); −λ(−x)^β (x<0)', status: 'reference', note: '行为经济学参考，无决策底座；已在经略阁作科普卡（INCR-568）' },
+  { id: 67, name: '能力置信区间', pool: '不确定性', formula: 'CI = μ ± z·σ/√n', status: 'reference', note: '无能力采样底座；已在经略阁以科普卡演示 √n 收窄形态（INCR-568）' },
   { id: 68, name: '实物期权价值', pool: '不确定性', formula: 'Option = max(0, S − K)', status: 'reference', note: '金融期权，仅参考' },
-  { id: 70, name: '认知偏见叠加修正', pool: '不确定性', formula: 'bias_total = Π(1 + biasᵢ)', status: 'reference', note: '无偏见标注底座，仅参考' },
+  { id: 70, name: '认知偏见叠加修正', pool: '不确定性', formula: 'bias_total = Π(1 + biasᵢ)', status: 'reference', note: '无偏见标注底座；已在经略阁作科普卡（INCR-568）' },
 
   // ---------------- 顶层 ----------------
   { id: 71, name: '多目标帕累托前沿', pool: '顶层', formula: 'Pareto = {x : ¬dominated}', status: 'reference', note: '优化器，仅参考' },
