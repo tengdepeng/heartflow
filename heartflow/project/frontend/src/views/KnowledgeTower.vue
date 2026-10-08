@@ -150,6 +150,79 @@
     <!-- 知识档案（INCR-18）档案概览/图谱形状/导入来源/温和洞察 -->
     <KnowledgeArchivePanel :nodes="nodes" :sources="importSources" />
 
+    <!-- 人生周期·呈现（INCR-564，#85/#86/#89 通用科普式：中性常识，不绑个人、不引入年龄字段） -->
+    <section data-enter class="kt-lifecycle">
+      <h3 class="kt-lc-title">人生周期 · 常识镜</h3>
+      <p class="kt-lc-sub">基于 80 岁寿命假设与黄金分割的数学常识，仅作呈现，不评判你身处哪个阶段。</p>
+
+      <!-- #86 黄金分割人生三阶段 -->
+      <div class="kt-lc-card">
+        <div class="kt-lc-head">
+          <span class="kt-lc-icon">◈</span>
+          <span>黄金分割人生三阶段（#86）</span>
+        </div>
+        <div class="kt-lc-bar">
+          <div
+            v-for="s in lifeCycle.stages"
+            :key="s.key"
+            class="kt-lc-seg"
+            :class="'kt-lc-seg--' + s.key"
+            :style="{ flexGrow: s.width }"
+          >
+            <span class="kt-lc-seg-label">{{ s.label }}</span>
+            <span class="kt-lc-seg-range">{{ s.startAge }}–{{ s.endAge }}岁</span>
+          </div>
+        </div>
+        <p class="kt-lc-note">两个黄金拐点约在 {{ lifeCycle.goldenKnots[0] }} 岁与 {{ lifeCycle.goldenKnots[1] }} 岁。</p>
+      </div>
+
+      <!-- #85 主观时间稀释 + #89 试错成本曲线 -->
+      <div class="kt-lc-grid">
+        <div class="kt-lc-card">
+          <div class="kt-lc-head">
+            <span class="kt-lc-icon">◷</span>
+            <span>主观时间稀释（#85）</span>
+          </div>
+          <div class="kt-lc-rows">
+            <div v-for="d in lifeCycle.dilution" :key="d.age" class="kt-lc-row">
+              <span class="kt-lc-row-label">{{ d.age }}岁</span>
+              <div class="kt-lc-track">
+                <div class="kt-lc-fill" :style="{ width: (d.coefficient / lifeCycle.maxDilution * 100) + '%' }"></div>
+              </div>
+              <span class="kt-lc-row-val">{{ d.coefficient }}</span>
+            </div>
+          </div>
+          <p class="kt-lc-note">相对 18 岁，40 岁一年主观上只有约 {{ lifeCycle.dilutionRatio40 }} 的长度。</p>
+        </div>
+
+        <div class="kt-lc-card">
+          <div class="kt-lc-head">
+            <span class="kt-lc-icon">⚖</span>
+            <span>试错成本曲线（#89）</span>
+          </div>
+          <div class="kt-lc-rows">
+            <div v-for="t in lifeCycle.trialCost" :key="t.age" class="kt-lc-row">
+              <span class="kt-lc-row-label">{{ t.age }}岁</span>
+              <div class="kt-lc-track">
+                <div class="kt-lc-fill kt-lc-fill--trial" :style="{ width: (t.cost / lifeCycle.trialCostMax * 100) + '%' }"></div>
+              </div>
+              <span class="kt-lc-row-val">{{ t.cost }}×</span>
+            </div>
+          </div>
+          <p class="kt-lc-note">试错代价随年龄指数增长，40 岁后显著抬升。</p>
+        </div>
+      </div>
+
+      <!-- 对冲提示（#95 重复日压缩 / #110 外部记忆锚定，已在留光阁 / 照片日记落地） -->
+      <div class="kt-lc-hedge">
+        <span class="kt-lc-hedge-icon">⤷</span>
+        <span>
+          时间飞逝感并非错觉：年龄倒数稀释（#85）叠加重复日压缩（#95，已在留光阁落地）。
+          对冲之道——主动制造高信息密度体验，并以照片 / 日记做外部记忆锚定（#110，已在照片日记落地）。
+        </span>
+      </div>
+    </section>
+
     <!-- 展示模式切换 -->
     <div data-enter class="kt-tabs">
       <button v-for="m in modes" :key="m.key" :class="['kt-tab', 'hf-press',{active:mode===m.key}]" @click="mode=m.key">{{m.icon}} {{m.label}}</button>
@@ -274,6 +347,7 @@ import ScenarioPlannerPanel from '../components/knowledge-tower/ScenarioPlannerP
 import MasteryDashboardPanel from '../components/MasteryDashboardPanel.vue'
 import KnowledgeCircle from '../components/knowledge/KnowledgeCircle.vue'
 import KnowledgeArchivePanel from '../components/KnowledgeArchivePanel.vue'
+import { lifeCyclePerception } from '../modules/knowledge'
 
 // 视图级 UI 实例（每挂载实例全新状态），经 provide 下发，子面板 inject 共享同一实例。
 const ui = useKnowledgeTowerUi()
@@ -296,6 +370,10 @@ const {
   editingNodeId,
   form,
 } = ui
+
+// 人生周期·呈现（INCR-564，#85/#86/#89 通用科普式）：消费固定数学常量，
+// 仅作中性常识呈现，不绑个人、不引入年龄/生日采集字段。
+const lifeCycle = lifeCyclePerception()
 </script>
 
 <style scoped src="../components/knowledge-tower/knowledge-shared.css"></style>

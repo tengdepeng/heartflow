@@ -941,6 +941,182 @@
   border-radius: 2px;
 }
 
+/* ============================================================
+   人生周期 · 常识镜（INCR-564，#85/#86/#89 通用科普式）
+   ============================================================ */
+.kt-lifecycle {
+  position: relative;
+  z-index: 1;
+  margin-bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.kt-lc-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: rgba(var(--accent-rgb), 0.75);
+  letter-spacing: 1px;
+}
+
+.kt-lc-sub {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.6;
+  color: rgba(var(--accent-rgb), 0.38);
+}
+
+.kt-lc-card {
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--card-bg);
+  border: 1px solid rgba(var(--accent-rgb), 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.kt-lc-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(var(--text-primary-rgb), 0.82);
+}
+
+.kt-lc-icon {
+  color: rgba(var(--accent-rgb), 0.55);
+  font-size: 14px;
+}
+
+/* #86 三阶段条 */
+.kt-lc-bar {
+  display: flex;
+  gap: 4px;
+  height: 56px;
+}
+
+.kt-lc-seg {
+  flex-basis: 0;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 4px;
+  min-width: 0;
+  background: rgba(var(--accent-rgb), 0.1);
+  border: 1px solid rgba(var(--accent-rgb), 0.14);
+}
+
+.kt-lc-seg--build { background: rgba(var(--accent-rgb), 0.08); }
+.kt-lc-seg--peak  { background: rgba(var(--accent-rgb), 0.16); }
+.kt-lc-seg--legacy{ background: rgba(var(--accent-rgb), 0.06); }
+
+.kt-lc-seg-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.kt-lc-seg-range {
+  font-size: 10px;
+  color: rgba(var(--text-primary-rgb), 0.45);
+  white-space: nowrap;
+}
+
+.kt-lc-note {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.6;
+  color: rgba(var(--text-primary-rgb), 0.42);
+}
+
+/* #85 / #89 双栏 */
+.kt-lc-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.kt-lc-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.kt-lc-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.kt-lc-row-label {
+  width: 34px;
+  flex-shrink: 0;
+  font-size: 11px;
+  color: var(--text-low);
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.kt-lc-track {
+  flex: 1;
+  height: 8px;
+  border-radius: 4px;
+  background: rgba(var(--bg-card-rgb), 0.5);
+  overflow: hidden;
+}
+
+.kt-lc-fill {
+  height: 100%;
+  border-radius: 4px;
+  background: rgba(var(--accent-rgb), 0.45);
+  transition: width 0.6s ease;
+}
+
+.kt-lc-fill--trial {
+  background: linear-gradient(90deg, rgba(var(--accent-rgb), 0.3), rgba(var(--accent-rgb), 0.6));
+}
+
+.kt-lc-row-val {
+  width: 42px;
+  flex-shrink: 0;
+  text-align: right;
+  font-size: 11px;
+  color: var(--text-medium);
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* 对冲提示 */
+.kt-lc-hedge {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: rgba(var(--accent-rgb), 0.04);
+  border-left: 2px solid rgba(var(--accent-rgb), 0.18);
+  font-size: 12px;
+  line-height: 1.7;
+  color: rgba(var(--text-primary-rgb), 0.6);
+}
+
+.kt-lc-hedge-icon {
+  color: rgba(var(--accent-rgb), 0.5);
+  flex-shrink: 0;
+  line-height: 1.7;
+}
+
+@media (max-width: 640px) {
+  .kt-lc-grid { grid-template-columns: 1fr; }
+  .kt-lc-seg-label { font-size: 11px; }
+}
+
 /* === Entrance Animation === */
 @keyframes fade-slide-up {
   from { opacity: 0; transform: translateY(24px); }

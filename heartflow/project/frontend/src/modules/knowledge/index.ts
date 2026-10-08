@@ -153,6 +153,25 @@ export type {
   KnowledgeInsight,
 } from './knowledge-analytics'
 
+// ---- 人生周期·呈现（INCR-564，#85/#86/#89 通用科普式）----
+export {
+  LIFESPAN_ASSUMPTION,
+  GOLDEN_RATIO,
+  TRIAL_COST_RATE,
+  DILUTION_REFERENCE_AGES,
+  TRIAL_COST_REFERENCE_AGES,
+  goldenRatioLifeStages,
+  subjectiveTimeDilution,
+  subjectiveTimeRelative,
+  trialCostCurve,
+  lifeCyclePerception,
+} from './life-cycle-perception'
+export type {
+  LifeStage,
+  LifeStageKey,
+  LifeCyclePerception,
+} from './life-cycle-perception'
+
 // ---- 决策分析单例仓库（DecisionTreePanel / ScenarioPlannerPanel / StrategyEvaluatorPanel） ----
 export { getDecisionAnalysisStore } from './decision-analysis-store'
 export {
