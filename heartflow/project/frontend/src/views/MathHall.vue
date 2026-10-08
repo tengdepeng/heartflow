@@ -3,7 +3,8 @@
 // INCR-566：数学殿堂
 // 规格 112 模型全集的纯参考房间：按资源池分组的公式卡 + 状态徽章（已落地/红线/参考）
 // 宪法约束：零网络、纯静态目录；已落地卡可跳转对应房间真实呈现面板；
-// 红线项（评分/处方/优化器内核/健康建议/社交财富评判）仅作公式科普，刻意不实现。
+// INCR-569：原 39 条模块级禁令项，已依弹性宪法第4条「只呈现不评判」解锁为呈现式口径
+// （只呈现、不评判、不建议、不替你优化即合宪）；redline 仅保留给违反内核级宪法（第1/2条）。
 // ============================================================
 import { computed, ref } from 'vue'
 import { useRouter } from 'vue-router'
@@ -23,6 +24,9 @@ const activeFilter = ref<Filter>('all')
 
 const statusCounts = computed(() => countByStatus(MATH_MODELS))
 const total = MATH_MODELS.length
+
+/** 带宪法依据的条数（INCR-569 解锁项） */
+const clauseCount = computed(() => MATH_MODELS.filter((m) => m.clause).length)
 
 /** 池 → 数量（用于筛选 chips 计数） */
 const poolCounts = computed(() => {
@@ -60,7 +64,13 @@ function openRoom(room?: string) {
         <span class="mh-subtitle">{{ total }} 模型全集 · 本地纯参考</span>
       </div>
       <p class="mh-intro">
-        规格中全部 112 个数学模型的目录。已落地的以呈现式收进对应房间（可跳转）；与宪法红线硬冲突的仅作公式科普，刻意不实现。
+        规格中全部 112 个数学模型的目录，已落地的以呈现式收进对应房间（可跳转）。
+        原按规格模块级禁令标记的 39 项，已依弹性宪法<b>第4条「只呈现不评判」</b>重新界定为
+        <b>呈现式口径并全部解锁</b>——只要只呈现、不评判、不建议、不替你优化，即合宪。
+        内核级<b>第1条本地私有</b>、<b>第2条超级自定义</b>不可撼动，112 项无一违反。
+      </p>
+      <p class="mh-intro mh-intro--clause">
+        带宪法依据 {{ clauseCount }} 条 · 已落地 {{ statusCounts.implemented }} 条 · 可呈现待数据底座 {{ statusCounts.reference }} 条
       </p>
     </header>
 
@@ -72,7 +82,12 @@ function openRoom(room?: string) {
       <button class="mh-chip ok" :class="{ active: activeFilter === 'implemented' }" @click="setFilter('implemented')">
         已落地 {{ statusCounts.implemented }}
       </button>
-      <button class="mh-chip danger" :class="{ active: activeFilter === 'redline' }" @click="setFilter('redline')">
+      <button
+        v-if="statusCounts.redline > 0"
+        class="mh-chip danger"
+        :class="{ active: activeFilter === 'redline' }"
+        @click="setFilter('redline')"
+      >
         红线 {{ statusCounts.redline }}
       </button>
       <button
@@ -118,6 +133,11 @@ function openRoom(room?: string) {
         <div class="mh-formula">{{ m.formula }}</div>
 
         <p v-if="m.note" class="mh-note">{{ m.note }}</p>
+        <div v-if="m.clause" class="mh-clause">
+          <span class="mh-clause-tag">宪法依据</span>
+          <span>{{ m.clause }}</span>
+        </div>
+        <p v-if="m.presentation" class="mh-present">呈现式：{{ m.presentation }}</p>
       </div>
     </section>
   </div>
@@ -286,5 +306,32 @@ function openRoom(room?: string) {
   line-height: 1.6;
   color: var(--text-low);
   margin: 7px 0 0;
+}
+.mh-intro--clause {
+  margin-top: 4px;
+  color: rgba(var(--accent-rgb), 0.5);
+}
+.mh-clause {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  font-size: 11px;
+  color: rgba(var(--accent-rgb), 0.62);
+}
+.mh-clause-tag {
+  flex: 0 0 auto;
+  font-size: 10px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  color: var(--accent);
+  background: rgba(var(--accent-rgb), 0.10);
+  border: 0.5px solid rgba(var(--accent-rgb), 0.28);
+}
+.mh-present {
+  font-size: 11px;
+  line-height: 1.6;
+  color: rgba(var(--accent-rgb), 0.5);
+  margin: 5px 0 0;
 }
 </style>

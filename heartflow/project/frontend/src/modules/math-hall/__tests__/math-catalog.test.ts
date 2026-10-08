@@ -64,12 +64,31 @@ describe('math-catalog 数据完整性', () => {
     }
   })
 
-  it('countByStatus 三态计数之和 = 总量且各态非空', () => {
+  it('countByStatus 三态计数之和 = 总量；红线已按宪法全部解锁（redline 计 0）', () => {
     const c = countByStatus()
     expect(c.implemented + c.redline + c.reference).toBe(112)
     expect(c.implemented).toBeGreaterThan(0)
-    expect(c.redline).toBeGreaterThan(0)
+    // INCR-569：39 条原红线按弹性宪法第4条「只呈现不评判」重新界定为呈现式口径，全部解锁
+    expect(c.redline).toBe(0)
     expect(c.reference).toBeGreaterThan(0)
+  })
+
+  it('39 条解锁项均带宪法依据与呈现式口径，且不再是红线', () => {
+    const unlocked = MATH_MODELS.filter((m) => m.clause)
+    expect(unlocked).toHaveLength(39)
+    for (const m of unlocked) {
+      expect(m.status, `模型 #${m.id} 解锁后不应仍为 redline`).not.toBe('redline')
+      expect(m.presentation, `模型 #${m.id} 缺呈现式口径`).toBeTruthy()
+    }
+  })
+
+  it('内核级宪法不可解锁：若出现 redline 必须可追溯到第1/2条', () => {
+    // 内核级第1条本地私有 / 第2条超级自定义不可撼动；其余均应按第4条解锁为呈现式
+    for (const m of MATH_MODELS) {
+      if (m.status === 'redline') {
+        expect(m.clause, `redline 模型 #${m.id} 必须标注内核级宪法依据`).toMatch(/第[12]条/)
+      }
+    }
   })
 
   it('STATUS_LABEL 含三态键', () => {
