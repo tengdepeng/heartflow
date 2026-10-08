@@ -140,6 +140,24 @@
         </div>
       </transition>
 
+      <!-- INCR-554：思维陷阱温和提示（保存备注后检测，仅提供换视角，不评判不评分） -->
+      <transition name="care-fade">
+        <div v-if="showThinkingTraps && thinkingTraps.length" class="thinking-traps">
+          <div class="tt-head">
+            <span class="tt-icon">🪞</span>
+            <span class="tt-title">刚才那句话里，似乎有几种常见的思维习惯</span>
+            <button class="tt-close" type="button" @click="showThinkingTraps = false" aria-label="关闭提示">×</button>
+          </div>
+          <ul class="tt-list">
+            <li v-for="t in thinkingTraps" :key="t.id" class="tt-item">
+              <span class="tt-name">{{ t.name }}</span>
+              <span class="tt-prompt">{{ t.reframePrompt }}</span>
+            </li>
+          </ul>
+          <p class="tt-note">只是换个角度看，不评对错。</p>
+        </div>
+      </transition>
+
       <!-- 统计概览 -->
       <section class="stats-section">
         <div class="stats-grid">
@@ -208,6 +226,28 @@
         </button>
       </div>
 
+      <!-- 情绪强度（INCR-550，可选）：只描述强弱，不表达好坏 -->
+      <div
+        class="intensity-picker"
+        :style="{ '--intensity-color': EMOTION_FLOWERS[selectedType].color }"
+        title="强度只描述强弱，不代表好坏"
+      >
+        <span class="intensity-hint">强度</span>
+        <button
+          v-for="lv in INTENSITY_LEVELS"
+          :key="lv.value"
+          :class="['intensity-btn', { active: selectedIntensity === lv.value }]"
+          :title="lv.label"
+          @click="selectedIntensity = lv.value"
+        >
+          <span
+            class="intensity-dot"
+            :style="{ width: (3 + lv.value * 2) + 'px', height: (3 + lv.value * 2) + 'px' }"
+          />
+        </button>
+        <span class="intensity-label">{{ intensityLabel }}</span>
+      </div>
+
       <!-- 天气第二轴（可选） -->
       <div class="weather-picker" title="天气是可选项，可叠加在情绪之上">
         <span class="weather-hint">天气（可选）</span>
@@ -219,6 +259,79 @@
           @click="toggleWeather(opt.type)"
         >{{ opt.icon }}</button>
       </div>
+
+      <!-- INCR-551：活动多选（可叠加在情绪之上，用于活动↔情绪关联） -->
+      <div class="activity-picker" title="活动是可选项，可叠加在情绪之上，用来观察哪些情境常伴某些情绪">
+        <span class="activity-hint">活动（可选）</span>
+        <button
+          v-for="a in ACTIVITY_PRESETS"
+          :key="a.id"
+          :class="['activity-btn', 'hf-press', { active: selectedActivities.includes(a.id) }]"
+          @click="toggleActivity(a.id)"
+        >{{ a.icon }} {{ a.label }}</button>
+      </div>
+
+      <!-- INCR-552：心情格（能量 × 愉悦两轴，可选叠加；不评分不评判，花朵体系零破坏） -->
+      <div class="mood-meter" title="心情格是可选的附加维度：能量描述激活度、愉悦描述舒服度，都不代表好坏">
+        <span class="activity-hint">心情格（可选）</span>
+        <div class="mm-row">
+          <label class="mm-label">能量</label>
+          <input class="mm-slider" type="range" min="1" max="5" step="1" v-model.number="selectedEnergy" />
+          <span class="mm-val">{{ selectedEnergy }}</span>
+        </div>
+        <div class="mm-row">
+          <label class="mm-label">愉悦</label>
+          <input class="mm-slider" type="range" min="1" max="5" step="1" v-model.number="selectedPleasantness" />
+          <span class="mm-val">{{ selectedPleasantness }}</span>
+        </div>
+        <p class="mm-quadrant" v-if="moodQuadrantLabel">此刻定位：{{ moodQuadrantLabel }}</p>
+        <div class="fine-words">
+          <button
+            v-for="w in EMOTION_FINE_WORDS[selectedType]"
+            :key="w"
+            :class="['fine-word-btn', 'hf-press']"
+            @click="pickFineWord(w)"
+          >{{ w }}</button>
+        </div>
+        <p class="mm-hint">点细分词会归到对应花朵类型；能量 / 愉悦只作参考，不评分。</p>
+      </div>
+
+      <!-- INCR-553：身体感受多选（可叠加在情绪之上，用于情绪×身体地图） -->
+      <div class="body-picker" title="身体感受是可选项，用来观察情绪常伴哪些身体信号">
+        <span class="activity-hint">身体感受（可选）</span>
+        <button
+          v-for="b in BODY_SENSATION_PRESETS"
+          :key="b.id"
+          :class="['body-btn', 'hf-press', { active: selectedBody.includes(b.id) }]"
+          @click="toggleBody(b.id)"
+        >{{ b.icon }} {{ b.label }}</button>
+      </div>
+
+      <!-- INCR-555：舒缓策略卡（按当前所选情绪 + 强度，温和呈现，不评判） -->
+      <transition name="care-fade">
+        <div v-if="copingSuggestions.length" class="coping-cards">
+          <span class="coping-hint">此刻或许可以试试</span>
+          <div class="coping-list">
+            <span v-for="(c, i) in copingSuggestions" :key="i" class="coping-chip">{{ c }}</span>
+          </div>
+        </div>
+      </transition>
+
+      <!-- INCR-556：低情绪急救包（复用安全岛光路语义，温和浮现，不弹窗不推送） -->
+      <transition name="safety-fade">
+        <section v-if="firstAid" class="first-aid" data-enter>
+          <span class="fa-icon">❀</span>
+          <div class="fa-body">
+            <p class="fa-line">这一刻有点沉，这里有几件可以慢慢做的小事。</p>
+            <ul class="fa-list">
+              <li v-for="(s, i) in firstAid.coping" :key="'c'+i">{{ s }}</li>
+            </ul>
+            <p v-if="firstAid.happyBox.length" class="fa-sub">快乐盒子：{{ firstAid.happyBox.join('、') }}</p>
+            <p v-if="firstAid.soundscape" class="fa-sub">可以听听：{{ firstAid.soundscape.name }}</p>
+            <button class="fa-btn" @click="goSanctuary">{{ firstAid.sanctuary.label }}，去走走</button>
+          </div>
+        </section>
+      </transition>
 
       <!-- 输入行 -->
       <div class="input-row">
@@ -239,6 +352,7 @@
       <div class="selected-preview">
         <span class="preview-dot" :style="{ background: EMOTION_FLOWERS[selectedType].color }" />
         <span>正在安放：{{ EMOTION_FLOWERS[selectedType].label }}</span>
+        <span class="preview-intensity">强度 {{ intensityLabel }}</span>
         <span v-if="selectedWeather" class="preview-weather">{{ weatherLabel }}</span>
         <span class="preview-note">{{ previewNote }}</span>
       </div>
@@ -366,6 +480,122 @@
         </div>
       </section>
 
+      <!-- INCR-551：活动↔情绪关联（基于全部记录只读聚合） -->
+      <section class="assoc-section" v-if="hasActivityData">
+        <h3 class="section-title">活动与情绪</h3>
+        <p class="assoc-hint">只是看看哪些情境常伴某些情绪，不评好坏。</p>
+        <div class="assoc-cols">
+          <div class="assoc-col">
+            <h4 class="assoc-col-title">常伴好状态</h4>
+            <ul class="assoc-list">
+              <li v-for="s in activityRankUp.slice(0,5)" :key="s.activity" class="assoc-item">
+                <span class="assoc-icon">{{ s.icon }}</span>
+                <span class="assoc-label">{{ s.label }}</span>
+                <span class="assoc-count">{{ s.count }} 次</span>
+                <span class="assoc-val" :class="s.avgValence >= 0 ? 'val-up' : 'val-down'">{{ s.avgValence >= 0 ? '+' : '' }}{{ s.avgValence.toFixed(1) }}</span>
+              </li>
+            </ul>
+          </div>
+          <div class="assoc-col">
+            <h4 class="assoc-col-title">常伴低落</h4>
+            <ul class="assoc-list">
+              <li v-for="s in activityRankDown.slice(0,5)" :key="s.activity" class="assoc-item">
+                <span class="assoc-icon">{{ s.icon }}</span>
+                <span class="assoc-label">{{ s.label }}</span>
+                <span class="assoc-count">{{ s.count }} 次</span>
+                <span class="assoc-val" :class="s.avgValence >= 0 ? 'val-up' : 'val-down'">{{ s.avgValence >= 0 ? '+' : '' }}{{ s.avgValence.toFixed(1) }}</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- INCR-558：跨域因素关联（只读桥接 body / timer，按本地日键） -->
+      <section class="factor-section" v-if="hasFactorData">
+        <h3 class="section-title">生活方式与情绪</h3>
+        <p class="assoc-hint">在你记了情绪的日子里，看看睡眠 / 运动 / 专注是否和情绪有些关联（仅供参考）。</p>
+        <ul class="factor-list">
+          <li v-for="f in factorImpacts" :key="f.factor" class="factor-item">
+            <span class="factor-label">{{ f.label }}</span>
+            <span class="factor-detail">
+              有{{ f.label }}的日子均价态 {{ f.withFactor.toFixed(2) }}，没{{ f.label }}的日子 {{ f.withoutFactor.toFixed(2) }}
+            </span>
+            <span class="factor-delta" :class="f.delta >= 0 ? 'val-up' : 'val-down'">
+              {{ f.delta >= 0 ? '更明朗' : '更收暗' }} {{ Math.abs(f.delta).toFixed(2) }}
+            </span>
+            <span class="factor-days">{{ f.presentDays }} 天</span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- INCR-553：情绪 × 身体共现地图（基于全部记录只读聚合） -->
+      <section class="body-section" v-if="hasBodyData">
+        <h3 class="section-title">情绪与身体</h3>
+        <p class="assoc-hint">只是看看某些情绪常伴哪些身体信号，不评好坏。</p>
+        <table class="body-table">
+          <thead>
+            <tr>
+              <th class="bt-name">身体信号</th>
+              <th v-for="t in CORE_TYPES" :key="t">{{ coreLabel(t) }}</th>
+              <th class="bt-total">合计</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="cell in bodyMatrix.slice(0,8)" :key="cell.sensation">
+              <td class="bt-name"><span class="body-icon">{{ cell.icon }}</span> {{ cell.label }}</td>
+              <td
+                v-for="t in CORE_TYPES"
+                :key="t"
+                :class="cell.byEmotion[t] > 0 ? 'cell-on' : 'cell-off'"
+              >{{ cell.byEmotion[t] }}</td>
+              <td class="bt-total">{{ cell.total }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- INCR-559：年度情绪像素（对标 Daylio Year in Pixels） -->
+      <section class="year-pixels-section">
+        <div class="yp-head">
+          <h3 class="section-title">年度情绪像素</h3>
+          <button class="yp-toggle" @click="showYearPixels = !showYearPixels">{{ showYearPixels ? '收起' : '展开' }}</button>
+        </div>
+        <div class="yp-summary" v-if="yearPixels.stats.totalDays > 0">
+          本年已记 <strong>{{ yearPixels.stats.totalDays }}</strong> 天 · 连续记录 <strong>{{ yearPixels.stats.streak }}</strong> 天
+          <button class="yp-copy" @click="copyYearPixels">复制年度概览</button>
+        </div>
+        <div class="yp-empty" v-else>还没有足够记录生成年度像素。</div>
+        <transition name="export-fade">
+          <div v-if="showYearPixels && yearPixels.stats.totalDays > 0" class="yp-grid-wrap">
+            <div class="yp-months" :style="{ gridTemplateColumns: 'repeat(' + yearPixels.weeks.length + ', 1fr)' }">
+              <span
+                v-for="m in yearPixelMonthLabels"
+                :key="m.index"
+                class="yp-month"
+                :style="{ gridColumn: (m.index + 1) }"
+              >{{ m.label }}</span>
+            </div>
+            <div class="yp-grid" :style="{ gridTemplateColumns: 'repeat(' + yearPixels.weeks.length + ', 1fr)' }">
+              <template v-for="(week, wi) in yearPixels.weeks" :key="wi">
+                <span
+                  v-for="(p, di) in week"
+                  :key="wi + '-' + di"
+                  class="yp-pixel"
+                  :style="{ background: p.color || 'rgba(255,255,255,0.04)' }"
+                  :title="p.dateKey + (p.type ? ' · ' + EMOTION_FLOWERS[p.type].label : '')"
+                />
+              </template>
+            </div>
+            <div class="yp-legend">
+              <span v-for="opt in EMOTION_OPTIONS" :key="opt.type" class="yp-legend-item">
+                <span class="yp-legend-dot" :style="{ background: EMOTION_FLOWERS[opt.type].color }" />
+                {{ opt.label }}
+              </span>
+            </div>
+          </div>
+        </transition>
+      </section>
+
       <!-- 导出 -->
       <section class="export-section">
         <button class="export-btn" @click="toggleExport">
@@ -414,6 +644,7 @@
               :note="r.note"
               :createdAt="r.createdAt"
               :envScore="envScore"
+              :intensity="r.intensity"
               @dblclick="garden.remove(r.id)"
             />
           </div>
@@ -443,7 +674,7 @@
                   '--delay': f.delay + 's',
                 }"
                 @click="deleteRecord(f.id)"
-                :title="`${EMOTION_FLOWERS[f.type].label}${f.note ? ': ' + f.note : ''}`"
+                :title="zoneFlowerTitle(f)"
               >
                 <span class="zf-dot" :style="{ background: EMOTION_FLOWERS[f.type].color }" />
               </div>
@@ -471,7 +702,7 @@
                   '--delay': f.delay + 's',
                 }"
                 @click="deleteRecord(f.id)"
-                :title="`${EMOTION_FLOWERS[f.type].label}${f.note ? ': ' + f.note : ''}`"
+                :title="zoneFlowerTitle(f)"
               >
                 <span class="zf-dot" :style="{ background: EMOTION_FLOWERS[f.type].color }" />
               </div>
@@ -499,7 +730,7 @@
                   '--delay': f.delay + 's',
                 }"
                 @click="deleteRecord(f.id)"
-                :title="`${EMOTION_FLOWERS[f.type].label}${f.note ? ': ' + f.note : ''}`"
+                :title="zoneFlowerTitle(f)"
               >
                 <span class="zf-dot" :style="{ background: EMOTION_FLOWERS[f.type].color }" />
               </div>
@@ -534,8 +765,34 @@
 import { ref, onMounted, watch, computed } from 'vue'
 import { } from 'vue-router'
 import { useEmotionGarden } from '../modules/emotion'
-import { EMOTION_OPTIONS, EMOTION_FLOWERS, WEATHER_OPTIONS } from '../modules/emotion/types'
+import { EMOTION_OPTIONS, EMOTION_FLOWERS, WEATHER_OPTIONS, INTENSITY_LEVELS, DEFAULT_INTENSITY, normalizeIntensity } from '../modules/emotion/types'
 import type { EmotionType, EmotionWeather } from '../modules/emotion/types'
+// INCR-551/554/555/556/558/559：市面借鉴反哺引擎（Daylio 线）
+import {
+  ACTIVITY_PRESETS,
+  activityMoodStats,
+  rankActivities,
+  detectThinkingTraps,
+  reframePrompts,
+  suggestCoping,
+  buildFirstAid,
+  isLowMood,
+  collectDayFactors,
+  collectDayFactorsFromModules,
+  buildYearPixels,
+  pixelMonthLabels,
+  // INCR-552：情绪粒度 / 心情格
+  EMOTION_FINE_WORDS,
+  DEFAULT_AXIS,
+  moodMeterQuadrant,
+  MOOD_QUADRANT_LABELS,
+  mapToCoreEmotion,
+  // INCR-553：身体感受
+  BODY_SENSATION_PRESETS,
+  emotionBodyMatrix,
+  CORE_TYPES,
+} from '../modules/emotion'
+import type { FirstAid, ThinkingTrap } from '../modules/emotion'
 import { useAdvisor } from '../resonance/bridges/advisor'
 import GardenFlower from '../components/GardenFlower.vue'
 import GardenHealthPanel from '../components/GardenHealthPanel.vue'
@@ -570,7 +827,98 @@ const advisor = useAdvisor()
 const { emitRoomSignal } = useRoomResonance()
 const selectedType = ref<EmotionType>('calm')
 const selectedWeather = ref<EmotionWeather | null>(null)
+// INCR-550：情绪强度（1-5，缺省 3 中性），仅描述强弱不代表好坏
+const selectedIntensity = ref<number>(DEFAULT_INTENSITY)
 const noteText = ref('')
+
+// ============================================================
+// INCR-551：活动多选（可叠加在情绪之上，用于活动↔情绪关联分析）
+// ============================================================
+const selectedActivities = ref<string[]>([])
+function toggleActivity(a: string) {
+  selectedActivities.value = selectedActivities.value.includes(a)
+    ? selectedActivities.value.filter(x => x !== a)
+    : [...selectedActivities.value, a]
+}
+
+// INCR-552：心情格（能量 × 愉悦两轴，可选附加维度；不评分、不评判，花朵体系零破坏）
+const selectedEnergy = ref<number>(DEFAULT_AXIS)
+const selectedPleasantness = ref<number>(DEFAULT_AXIS)
+// 点细分词：把它归到对应花朵类型（细分词始终回映射 5 类，花朵体系零破坏）
+function pickFineWord(word: string) {
+  const core = mapToCoreEmotion(word)
+  if (core) selectedType.value = core
+}
+const moodQuadrantLabel = computed(() =>
+  MOOD_QUADRANT_LABELS[moodMeterQuadrant(selectedEnergy.value, selectedPleasantness.value)],
+)
+
+// INCR-553：身体感受多选（可叠加在情绪之上，用于情绪×身体共现地图）
+const selectedBody = ref<string[]>([])
+function toggleBody(b: string) {
+  selectedBody.value = selectedBody.value.includes(b)
+    ? selectedBody.value.filter(x => x !== b)
+    : [...selectedBody.value, b]
+}
+// INCR-553：情绪 × 身体共现地图（基于全部记录只读聚合）
+const bodyMatrix = computed(() => emotionBodyMatrix(garden.records.value))
+const hasBodyData = computed(() => bodyMatrix.value.length > 0)
+function coreLabel(t: EmotionType): string {
+  return EMOTION_FLOWERS[t].label
+}
+
+// INCR-554：思维陷阱温和提示（保存备注后检测，仅提供换视角，不评判）
+const showThinkingTraps = ref(false)
+const thinkingTraps = ref<ThinkingTrap[]>([])
+const thinkingReframes = ref<string[]>([])
+
+// INCR-555：舒缓策略卡（按当前所选情绪 + 强度）
+const copingSuggestions = computed(() => suggestCoping(selectedType.value, selectedIntensity.value))
+
+// INCR-556：低情绪急救包（复用安全岛光路语义，不弹窗不推送）
+const firstAidDeps = {
+  happyBoxItems: ['一段想重温的旧照片', '一首让自己放松的歌', '一句写给自己的话'],
+  soundscapes: [
+    { id: 'rain', name: '雨声' },
+    { id: 'wave', name: '海浪' },
+    { id: 'white', name: '白噪音' },
+  ],
+  sanctuaryRoute: 'sanctuary',
+  sanctuaryLabel: '安全岛',
+}
+const firstAid = computed<FirstAid | null>(() =>
+  isLowMood(selectedType.value, selectedIntensity.value) ? buildFirstAid(selectedType.value, firstAidDeps) : null,
+)
+
+// INCR-551：活动↔情绪关联（基于全部记录只读聚合）
+const activityStats = computed(() => activityMoodStats(garden.records.value))
+const activityRankUp = computed(() => rankActivities(activityStats.value, 'up'))
+const activityRankDown = computed(() => rankActivities(activityStats.value, 'down'))
+const hasActivityData = computed(() => activityStats.value.length > 0)
+
+// INCR-558：跨域因素关联（只读桥接 body / timer，按本地日键对齐）
+const dayFactors = computed(() => collectDayFactorsFromModules(garden.records.value))
+const factorResult = computed(() => collectDayFactors(dayFactors.value, garden.records.value))
+const factorImpacts = computed(() => factorResult.value.impacts.filter(i => i.presentDays > 0))
+const hasFactorData = computed(() => factorImpacts.value.length > 0)
+
+// INCR-559：年度像素视图（53×7 网格 + 连续天数）
+const showYearPixels = ref(false)
+const yearPixels = computed(() => buildYearPixels(garden.records.value, new Date().getFullYear()))
+const yearPixelMonthLabels = computed(() => pixelMonthLabels(yearPixels.value.weeks))
+// INCR-559：年度像素导出（Markdown 概览，复制到剪贴板）
+const yearPixelsExportText = computed(() => {
+  const s = yearPixels.value.stats
+  const lines = [`=== 情绪年度像素 ${new Date().getFullYear()} ===`, `记录天数：${s.totalDays}`, `连续记录：${s.streak} 天`, '']
+  for (const opt of EMOTION_OPTIONS) {
+    const c = s.byType[opt.type] || 0
+    if (c) lines.push(`${opt.icon} ${opt.label}：${c} 天`)
+  }
+  return lines.join('\n')
+})
+function copyYearPixels() {
+  navigator.clipboard?.writeText(yearPixelsExportText.value).catch(() => {})
+}
 
 // 情绪趋势深度分析入参：garden.records 为模块级 ref，模板需解包后传入
 const allEmotionRecords = computed(() => garden.records.value)
@@ -612,15 +960,37 @@ const weatherLabel = computed(
   () => WEATHER_OPTIONS.find(o => o.type === selectedWeather.value)?.label || '',
 )
 
+// INCR-550：当前强度档位文案
+const intensityLabel = computed(
+  () => INTENSITY_LEVELS.find(l => l.value === selectedIntensity.value)?.label || '',
+)
+
 function toggleWeather(type: EmotionWeather) {
   selectedWeather.value = selectedWeather.value === type ? null : type
 }
 
 function plantFlower() {
-  garden.add(selectedType.value, noteText.value, selectedWeather.value ?? undefined)
-  advisor.onEmotionLogged(selectedType.value, noteText.value)
+  const note = noteText.value
+  // INCR-551/552/553：透传活动标签、能量/愉悦轴、身体感受（第五/六/七参）
+  garden.add(selectedType.value, note, selectedWeather.value ?? undefined, selectedIntensity.value, selectedActivities.value, selectedEnergy.value, selectedPleasantness.value, selectedBody.value)
+  advisor.onEmotionLogged(selectedType.value, note)
+  // INCR-554：保存后温和检测思维陷阱（仅当备注非空），提供换视角而非评判
+  const traps = note.trim() ? detectThinkingTraps(note) : []
+  if (traps.length) {
+    thinkingTraps.value = traps
+    thinkingReframes.value = reframePrompts(traps)
+    showThinkingTraps.value = true
+  } else {
+    showThinkingTraps.value = false
+  }
   noteText.value = ''
   selectedWeather.value = null
+  selectedIntensity.value = DEFAULT_INTENSITY
+  selectedActivities.value = []
+  // INCR-552/553：重置心情格与身体感受（仅记录时一次性取值，不累积）
+  selectedEnergy.value = DEFAULT_AXIS
+  selectedPleasantness.value = DEFAULT_AXIS
+  selectedBody.value = []
 }
 
 // 花房氛围自动回应
@@ -873,8 +1243,11 @@ function toggleExport() {
     const typeLabel = EMOTION_FLOWERS[r.type]?.label || r.type
     const icon = EMOTION_OPTIONS.find(o => o.type === r.type)?.icon || ''
     const weatherPart = r.weather ? ` 天气：${WEATHER_OPTIONS.find(o => o.type === r.weather)?.label || ''}` : ''
+    const intensityPart = r.intensity !== undefined
+      ? ` 强度：${INTENSITY_LEVELS.find(l => l.value === normalizeIntensity(r.intensity))?.label || ''}`
+      : ''
     const notePart = r.note ? ` 备注：${r.note}` : ''
-    return `${icon} [${dateStr}] ${typeLabel}${weatherPart}${notePart}`
+    return `${icon} [${dateStr}] ${typeLabel}${intensityPart}${weatherPart}${notePart}`
   })
   exportText.value = `=== 情绪花房导出 ===\n总记录数：${records.length}\n\n${lines.join('\n')}`
   showExport.value = true
@@ -920,6 +1293,8 @@ interface ZoneFlower {
   x: number
   y: number
   delay: number
+  /** 情绪强度 1-5（INCR-550，可选） */
+  intensity?: number
 }
 
 interface ZoneData {
@@ -943,7 +1318,7 @@ const zoneData = computed<ZoneData>(() => {
     const x = 5 + ((hash * 13) % 90)
     const y = 5 + ((hash * 7) % 80)
     const delay = (hash % 20) * 0.3
-    const flower: ZoneFlower = { id: r.id, type: r.type, note: r.note || '', x, y, delay }
+    const flower: ZoneFlower = { id: r.id, type: r.type, note: r.note || '', x, y, delay, intensity: r.intensity }
     if (zone === 'sun') sun.push(flower)
     else if (zone === 'shade') shade.push(flower)
     else meadow.push(flower)
@@ -955,6 +1330,17 @@ const zoneData = computed<ZoneData>(() => {
     shade: { count: shade.length, flowers: shade },
   }
 })
+
+// INCR-550：布局视图花朵悬浮文案（含强度档位）
+function zoneFlowerTitle(f: ZoneFlower): string {
+  const parts = [EMOTION_FLOWERS[f.type].label]
+  if (f.intensity !== undefined) {
+    const label = INTENSITY_LEVELS.find(l => l.value === normalizeIntensity(f.intensity))?.label || ''
+    if (label) parts.push(`强度${label}`)
+  }
+  if (f.note) parts.push(f.note)
+  return parts.join(' · ')
+}
 
 // ============================================================
 // 7. LOD 降级系统
@@ -1638,6 +2024,62 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   letter-spacing: 0.5px;
 }
 
+/* ---- 情绪强度（INCR-550） ---- */
+.intensity-picker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+.intensity-hint {
+  font-size: 10px;
+  color: var(--text-low);
+  letter-spacing: 0.5px;
+  margin-right: 2px;
+  opacity: 0.6;
+}
+.intensity-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  border: 1px solid rgba(var(--accent-rgb), 0.08);
+  background: rgba(var(--bg-card-rgb), 0.3);
+  cursor: pointer;
+  padding: 0;
+  font-family: inherit;
+  transition: all 0.2s, box-shadow 0.2s;
+}
+.intensity-btn:hover {
+  background: rgba(55, 48, 40, 0.5);
+  border-color: rgba(var(--accent-rgb), 0.12);
+  transform: translateY(-1px);
+}
+.intensity-btn.active {
+  background: rgba(var(--accent-rgb), 0.12);
+  border-color: var(--intensity-color, rgba(var(--accent-rgb), 0.3));
+  box-shadow: 0 0 10px rgba(var(--accent-rgb), 0.04);
+  transform: translateY(-1px);
+}
+.intensity-dot {
+  border-radius: 50%;
+  background: rgba(var(--text-primary-rgb), 0.25);
+  transition: background 0.2s, transform 0.2s;
+}
+.intensity-btn.active .intensity-dot {
+  background: var(--intensity-color, rgba(var(--accent-rgb), 0.7));
+}
+.intensity-label {
+  font-size: 11px;
+  color: rgba(var(--text-primary-rgb), 0.6);
+  min-width: 26px;
+  text-align: left;
+}
+
 /* ---- 天气第二轴（可选） ---- */
 .weather-picker {
   display: flex;
@@ -1754,6 +2196,13 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   transition: opacity 0.3s;
 }
 .preview-weather {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: rgba(var(--accent-rgb), 0.06);
+  border: 1px solid rgba(var(--accent-rgb), 0.1);
+  color: rgba(var(--text-primary-rgb), 0.6);
+}
+.preview-intensity {
   padding: 1px 8px;
   border-radius: 999px;
   background: rgba(var(--accent-rgb), 0.06);
@@ -2756,5 +3205,537 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   }
   .care-message { font-size: 12px; }
   .care-icon { font-size: 18px; }
+}
+
+/* ============================================================
+   INCR-551/554/555/556/558/559：市面借鉴反哺新增 UI
+   ============================================================ */
+
+/* ---- INCR-551：活动多选 ---- */
+.activity-picker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+.activity-hint {
+  font-size: 10px;
+  color: var(--text-low);
+  letter-spacing: 0.5px;
+  margin-right: 2px;
+  opacity: 0.6;
+}
+.activity-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(var(--accent-rgb), 0.08);
+  background: rgba(var(--bg-card-rgb), 0.3);
+  color: var(--text-dim);
+  font-size: 11px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.2s, box-shadow 0.2s;
+}
+.activity-btn:hover {
+  background: rgba(55, 48, 40, 0.5);
+  border-color: rgba(var(--accent-rgb), 0.12);
+  transform: translateY(-1px);
+}
+.activity-btn.active {
+  background: rgba(var(--accent-rgb), 0.12);
+  border-color: rgba(var(--accent-rgb), 0.3);
+  color: rgba(var(--text-primary-rgb), 0.85);
+  box-shadow: 0 0 10px rgba(var(--accent-rgb), 0.04);
+  transform: translateY(-1px);
+}
+
+/* ---- INCR-552：心情格 ---- */
+.mood-meter {
+  width: min(680px, 100%);
+  margin: 0 auto 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.mm-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 360px;
+}
+.mm-label {
+  font-size: 11px;
+  color: var(--text-dim);
+  width: 32px;
+  text-align: right;
+}
+.mm-slider {
+  flex: 1;
+  accent-color: rgb(var(--accent-rgb));
+}
+.mm-val {
+  font-size: 11px;
+  color: rgba(var(--text-primary-rgb), 0.7);
+  width: 14px;
+  text-align: center;
+}
+.mm-quadrant {
+  font-size: 11px;
+  color: rgba(var(--accent-rgb), 0.9);
+  margin: 2px 0 0;
+}
+.fine-words {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 2px;
+}
+.fine-word-btn {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(var(--accent-rgb), 0.08);
+  background: rgba(var(--bg-card-rgb), 0.3);
+  color: var(--text-dim);
+  font-size: 11px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.fine-word-btn:hover {
+  background: rgba(var(--accent-rgb), 0.12);
+  color: rgba(var(--text-primary-rgb), 0.85);
+  transform: translateY(-1px);
+}
+.mm-hint {
+  font-size: 10px;
+  color: var(--text-low);
+  opacity: 0.6;
+  margin: 2px 0 0;
+  text-align: center;
+}
+
+/* ---- INCR-553：身体感受选择器 ---- */
+.body-picker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+.body-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(var(--accent-rgb), 0.08);
+  background: rgba(var(--bg-card-rgb), 0.3);
+  color: var(--text-dim);
+  font-size: 11px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.2s, box-shadow 0.2s;
+}
+.body-btn:hover {
+  background: rgba(55, 48, 40, 0.5);
+  border-color: rgba(var(--accent-rgb), 0.12);
+  transform: translateY(-1px);
+}
+.body-btn.active {
+  background: rgba(var(--accent-rgb), 0.12);
+  border-color: rgba(var(--accent-rgb), 0.3);
+  color: rgba(var(--text-primary-rgb), 0.85);
+  box-shadow: 0 0 10px rgba(var(--accent-rgb), 0.04);
+  transform: translateY(-1px);
+}
+
+/* ---- INCR-553：情绪 × 身体共现地图 ---- */
+.body-section {
+  width: min(680px, 100%);
+  margin: 18px auto;
+  padding: 14px 16px;
+  border-radius: var(--radius, 16px);
+  background: rgba(var(--bg-card-rgb), 0.28);
+  border: 1px solid rgba(var(--accent-rgb), 0.08);
+  backdrop-filter: blur(12px);
+  text-align: left;
+}
+.body-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11px;
+  margin-top: 8px;
+}
+.body-table th, .body-table td {
+  padding: 5px 6px;
+  text-align: center;
+  border-bottom: 1px solid rgba(var(--accent-rgb), 0.06);
+}
+.body-table th {
+  color: rgba(var(--text-primary-rgb), 0.5);
+  font-weight: 500;
+}
+.body-table .bt-name { text-align: left; color: var(--text-dim); }
+.body-table .bt-total { color: rgba(var(--text-primary-rgb), 0.7); }
+.body-table .cell-on { color: rgba(var(--accent-rgb), 0.95); font-weight: 600; }
+.body-table .cell-off { color: var(--text-low); opacity: 0.5; }
+.body-icon { margin-right: 4px; }
+
+/* ---- INCR-555：舒缓策略卡 ---- */
+.coping-cards {
+  width: min(680px, 100%);
+  margin: 0 auto 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.coping-hint {
+  font-size: 11px;
+  color: rgba(var(--text-primary-rgb), 0.45);
+  letter-spacing: 0.5px;
+}
+.coping-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+.coping-chip {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(var(--accent-rgb), 0.06);
+  border: 1px solid rgba(var(--accent-rgb), 0.1);
+  color: rgba(var(--text-primary-rgb), 0.6);
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+/* ---- INCR-556：低情绪急救包 ---- */
+.first-aid {
+  width: min(860px, 100%);
+  margin: 0 auto 18px;
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(212, 165, 116, 0.08), rgba(212, 165, 116, 0.03));
+  border: 1px solid rgba(212, 165, 116, 0.18);
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+.fa-icon {
+  font-size: 22px;
+  color: rgba(212, 165, 116, 0.6);
+  line-height: 1.4;
+}
+.fa-body { flex: 1; }
+.fa-line {
+  font-size: 13px;
+  line-height: 1.7;
+  color: rgba(var(--text-primary-rgb), 0.72);
+  margin: 0 0 8px;
+}
+.fa-list {
+  margin: 0 0 8px;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.fa-list li {
+  font-size: 12px;
+  line-height: 1.6;
+  color: rgba(var(--text-primary-rgb), 0.62);
+}
+.fa-sub {
+  font-size: 11px;
+  line-height: 1.6;
+  color: rgba(var(--text-primary-rgb), 0.45);
+  margin: 4px 0 0;
+}
+.fa-btn {
+  margin-top: 10px;
+  padding: 7px 16px;
+  border-radius: 8px;
+  border: 1px solid rgba(212, 165, 116, 0.3);
+  background: rgba(212, 165, 116, 0.12);
+  color: rgba(212, 165, 116, 0.9);
+  font-size: 12px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.fa-btn:hover { background: rgba(212, 165, 116, 0.2); }
+
+/* ---- INCR-554：思维陷阱温和提示 ---- */
+.thinking-traps {
+  width: min(860px, 100%);
+  margin: 0 auto 18px;
+  padding: 14px 18px;
+  border-radius: 16px;
+  background: rgba(43, 108, 176, 0.06);
+  border: 1px solid rgba(43, 108, 176, 0.16);
+}
+.tt-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.tt-icon { font-size: 18px; opacity: 0.6; }
+.tt-title {
+  flex: 1;
+  font-size: 12px;
+  color: rgba(var(--text-primary-rgb), 0.7);
+}
+.tt-close {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1px solid rgba(var(--text-primary-rgb), 0.1);
+  background: rgba(var(--text-primary-rgb), 0.04);
+  color: rgba(var(--text-primary-rgb), 0.4);
+  font-size: 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.tt-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.tt-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(var(--bg-card-rgb), 0.3);
+}
+.tt-name {
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(var(--text-primary-rgb), 0.75);
+}
+.tt-prompt {
+  font-size: 11px;
+  line-height: 1.6;
+  color: rgba(var(--text-primary-rgb), 0.5);
+}
+.tt-note {
+  margin: 8px 0 0;
+  font-size: 10px;
+  color: rgba(var(--text-primary-rgb), 0.4);
+  text-align: right;
+}
+
+/* ---- INCR-551：活动↔情绪关联区块 ---- */
+.assoc-section,
+.factor-section,
+.year-pixels-section {
+  width: min(860px, 100%);
+  margin: 0 auto 20px;
+}
+.assoc-hint {
+  font-size: 11px;
+  color: rgba(var(--text-primary-rgb), 0.4);
+  text-align: center;
+  margin: 0 0 14px;
+}
+.assoc-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.assoc-col {
+  background: rgba(var(--bg-card-rgb), 0.25);
+  border: 1px solid rgba(var(--accent-rgb), 0.08);
+  border-radius: 14px;
+  padding: 12px 14px;
+}
+.assoc-col-title {
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(var(--text-primary-rgb), 0.6);
+  margin: 0 0 10px;
+}
+.assoc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.assoc-item {
+  display: flex;
+  align-items: center;
+  gap:8px;
+  font-size: 12px;
+  color: rgba(var(--text-primary-rgb), 0.65);
+}
+.assoc-icon { font-size: 14px; }
+.assoc-label { flex: 1; }
+.assoc-count {
+  font-size: 10px;
+  color: rgba(var(--text-primary-rgb), 0.4);
+}
+.assoc-val {
+  font-size: 11px;
+  font-weight: 500;
+  min-width: 34px;
+  text-align: right;
+}
+.val-up { color: rgba(124, 182, 142, 0.85); }
+.val-down { color: rgba(107, 142, 155, 0.85); }
+
+/* ---- INCR-558：因素关联区块 ---- */
+.factor-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.factor-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: rgba(var(--bg-card-rgb), 0.25);
+  border: 1px solid rgba(var(--accent-rgb), 0.08);
+}
+.factor-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(var(--text-primary-rgb), 0.7);
+  min-width: 36px;
+}
+.factor-detail {
+  flex: 1;
+  font-size: 11px;
+  line-height: 1.5;
+  color: rgba(var(--text-primary-rgb), 0.5);
+  min-width: 200px;
+}
+.factor-delta {
+  font-size: 11px;
+  font-weight: 500;
+}
+.factor-days {
+  font-size: 10px;
+  color: rgba(var(--text-primary-rgb), 0.4);
+}
+
+/* ---- INCR-559：年度像素 ---- */
+.yp-head {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.yp-toggle {
+  padding: 4px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(var(--accent-rgb), 0.1);
+  background: rgba(var(--bg-card-rgb), 0.3);
+  color: rgba(var(--text-primary-rgb), 0.5);
+  font-size: 11px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.yp-toggle:hover { background: rgba(55, 48, 40, 0.5); color: var(--text-bright); }
+.yp-summary {
+  text-align: center;
+  font-size: 12px;
+  color: rgba(var(--text-primary-rgb), 0.55);
+  margin-bottom: 12px;
+}
+.yp-summary strong { color: rgba(var(--text-primary-rgb), 0.8); }
+.yp-copy {
+  margin-left: 10px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(var(--accent-rgb), 0.1);
+  background: transparent;
+  color: var(--text-low);
+  font-size: 10px;
+  font-family: inherit;
+  cursor: pointer;
+}
+.yp-copy:hover { background: rgba(var(--bg-card-rgb), 0.5); }
+.yp-empty {
+  text-align: center;
+  font-size: 12px;
+  color: rgba(var(--text-primary-rgb), 0.35);
+  margin-bottom: 12px;
+}
+.yp-grid-wrap {
+  overflow-x: auto;
+  padding: 4px 0 8px;
+}
+.yp-months {
+  display: grid;
+  gap: 2px;
+  margin-bottom: 4px;
+}
+.yp-month {
+  font-size: 9px;
+  color: rgba(var(--text-primary-rgb), 0.4);
+  text-align: center;
+}
+.yp-grid {
+  display: grid;
+  gap: 2px;
+  min-width: 520px;
+}
+.yp-pixel {
+  aspect-ratio: 1;
+  border-radius: 2px;
+  transition: transform 0.15s ease;
+}
+.yp-pixel:hover { transform: scale(1.3); }
+.yp-legend {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+.yp-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10px;
+  color: var(--text-low);
+}
+.yp-legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+}
+
+@media (max-width: 640px) {
+  .assoc-cols { grid-template-columns: 1fr; }
+  .factor-detail { min-width: 100%; }
 }
 </style>

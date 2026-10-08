@@ -21,6 +21,39 @@ export interface EmotionRecord {
   createdAt: string
   /** 可选天气第二轴（情绪前置、文字可选之外的附加维度） */
   weather?: EmotionWeather
+  /** 可选情绪强度 1-5（INCR-550，缺省 3 = 中性；仅作强度记录，不含好坏评判） */
+  intensity?: number
+  /** 可选活动/情境标签（INCR-551，多选；如 工作/运动/社交…），用于活动↔情绪关联分析 */
+  activities?: string[]
+  /** 可选能量轴 1-5（INCR-552，心情格；仅描述激活度高低，不表达好坏） */
+  energy?: number
+  /** 可选愉悦轴 1-5（INCR-552，心情格；仅描述愉悦高低，不表达好坏） */
+  pleasantness?: number
+  /** 可选身体感受标签（INCR-553，多选；如 肩颈紧/心跳快…），用于情绪×身体共现地图 */
+  bodySensations?: string[]
+}
+
+/** 情绪强度档位（INCR-550）：仅描述强弱，不表达好坏 */
+export const INTENSITY_LEVELS: { value: number; label: string }[] = [
+  { value: 1, label: '很轻' },
+  { value: 2, label: '较轻' },
+  { value: 3, label: '中等' },
+  { value: 4, label: '较强' },
+  { value: 5, label: '很强' },
+]
+
+/** 强度缺省值（中性档） */
+export const DEFAULT_INTENSITY = 3
+
+/** 把任意输入归一化为合法强度 1-5，非法值回落缺省 */
+export function normalizeIntensity(value: unknown): number {
+  if (value === null || value === undefined || value === '') return DEFAULT_INTENSITY
+  const n = typeof value === 'number' ? value : Number(value)
+  if (!Number.isFinite(n)) return DEFAULT_INTENSITY
+  const r = Math.round(n)
+  if (r < 1) return 1
+  if (r > 5) return 5
+  return r
 }
 
 /** 情绪 → 花朵配置映射 */
@@ -94,3 +127,15 @@ export const WEATHER_OPTIONS: { type: EmotionWeather; label: string; icon: strin
   { type: 'windy', label: '风', icon: '🌬' },
   { type: 'snowy', label: '雪', icon: '❄️' },
 ]
+
+/**
+ * 情绪价态（valence）：正向为 +，负向为 −，平静/中性略正。
+ * 仅用于关联分析（活动/因素/年度像素）的量化，不表达好坏评判。
+ */
+export const EMOTION_VALENCE: Record<EmotionType, number> = {
+  happy: 1,
+  calm: 0.5,
+  sad: -1,
+  anxious: -0.6,
+  angry: -0.8,
+}
