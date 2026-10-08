@@ -233,6 +233,91 @@
       </div>
     </section>
 
+    <!-- ===== 决策认知 · 常识镜（INCR-568：#65/#66/#67/#70 通用科普式，不绑个人数据） ===== -->
+    <section data-enter class="kt-cognition">
+      <h3 class="kt-lc-title">决策认知 · 常识镜</h3>
+      <p class="kt-lc-sub">四个决策与认知的经典数学模型。本应用无信念追踪 / 决策记录 / 能力采样 / 偏见标注的数据底座，故仅以固定示例数值演示数学形态本身，不涉及你的任何数据。</p>
+
+      <!-- #65 贝叶斯信念更新 -->
+      <div class="kt-lc-card">
+        <div class="kt-lc-head">
+          <span class="kt-lc-icon">⟳</span>
+          <span>贝叶斯信念更新（#65）</span>
+        </div>
+        <div class="kt-lc-rows">
+          <div v-for="b in cognition.bayes" :key="b.step" class="kt-lc-row">
+            <span class="kt-lc-row-label">{{ b.step === 0 ? '先验' : b.step + '次' }}</span>
+            <div class="kt-lc-track">
+              <div class="kt-lc-fill" :style="{ width: pct(b.posterior) + '%' }"></div>
+            </div>
+            <span class="kt-lc-row-val">{{ pct(b.posterior) }}%</span>
+          </div>
+        </div>
+        <p class="kt-lc-note">同一条证据反复出现，后验才逐步逼近确定：信念是渐进更新的，不是一次翻转。</p>
+      </div>
+
+      <!-- #66 前景理论（损失厌恶） -->
+      <div class="kt-lc-card">
+        <div class="kt-lc-head">
+          <span class="kt-lc-icon">⚖</span>
+          <span>前景理论 · 损失厌恶（#66）</span>
+        </div>
+        <div class="kt-lc-rows">
+          <div v-for="p in cognition.prospect" :key="p.magnitude" class="kt-lc-row">
+            <span class="kt-lc-row-label">{{ p.magnitude }}</span>
+            <div class="kt-lc-track">
+              <div class="kt-lc-fill" :style="{ width: pct(p.gain / prospectMax) + '%' }"></div>
+            </div>
+            <span class="kt-lc-row-val">+{{ p.gain }}</span>
+          </div>
+        </div>
+        <p class="kt-lc-note">以 {{ prospectExample.magnitude }} 为例：收益主观值 +{{ prospectExample.gain }}，损失主观值 {{ prospectExample.loss }}——等量损失的强度是等量收益的 {{ cognition.lossAversion }} 倍，且两端都边际递减。</p>
+      </div>
+
+      <!-- #67 能力置信区间 -->
+      <div class="kt-lc-card">
+        <div class="kt-lc-head">
+          <span class="kt-lc-icon">◎</span>
+          <span>能力置信区间（#67）</span>
+        </div>
+        <div class="kt-lc-rows">
+          <div v-for="r in cognition.ci" :key="r.n" class="kt-lc-row">
+            <span class="kt-lc-row-label">n={{ r.n }}</span>
+            <div class="kt-lc-track">
+              <div class="kt-lc-fill" :style="{ width: pct(r.halfWidth / ciMax) + '%' }"></div>
+            </div>
+            <span class="kt-lc-row-val">±{{ r.halfWidth }}</span>
+          </div>
+        </div>
+        <p class="kt-lc-note">区间半宽按 √n 收窄：样本量翻 4 倍，区间才收窄一半——想让估计精确一倍，样本要翻两番。</p>
+      </div>
+
+      <!-- #70 认知偏见叠加修正 -->
+      <div class="kt-lc-card">
+        <div class="kt-lc-head">
+          <span class="kt-lc-icon">⊕</span>
+          <span>认知偏见叠加（#70）</span>
+        </div>
+        <div class="kt-lc-rows">
+          <div class="kt-lc-row">
+            <span class="kt-lc-row-label">连乘</span>
+            <div class="kt-lc-track">
+              <div class="kt-lc-fill" :style="{ width: pct((cognition.bias.multiplicative - 1) / biasScale) + '%' }"></div>
+            </div>
+            <span class="kt-lc-row-val">×{{ cognition.bias.multiplicative }}</span>
+          </div>
+          <div class="kt-lc-row">
+            <span class="kt-lc-row-label">相加</span>
+            <div class="kt-lc-track">
+              <div class="kt-lc-fill" :style="{ width: pct((cognition.bias.additive - 1) / biasScale) + '%' }"></div>
+            </div>
+            <span class="kt-lc-row-val">×{{ cognition.bias.additive }}</span>
+          </div>
+        </div>
+        <p class="kt-lc-note">多个偏差同时作用时效应按连乘复合，比直觉的「相加」多放大 {{ cognition.bias.gapPct }} 个百分点。</p>
+      </div>
+    </section>
+
     <!-- 展示模式切换 -->
     <div data-enter class="kt-tabs">
       <button v-for="m in modes" :key="m.key" :class="['kt-tab', 'hf-press',{active:mode===m.key}]" @click="mode=m.key">{{m.icon}} {{m.label}}</button>
@@ -359,11 +444,21 @@ import MasteryDashboardPanel from '../components/MasteryDashboardPanel.vue'
 import KnowledgeCircle from '../components/knowledge/KnowledgeCircle.vue'
 import KnowledgeArchivePanel from '../components/KnowledgeArchivePanel.vue'
 import { lifeCyclePerception } from '../modules/knowledge'
+import { decisionCognition } from '../modules/knowledge'
 
 // 视图级 UI 实例（每挂载实例全新状态），经 provide 下发，子面板 inject 共享同一实例。
 const ui = useKnowledgeTowerUi()
 provide(KT_UI_KEY, ui)
 const { entranceRef, entranceClass } = useViewEntrance()
+
+// 决策认知 · 常识镜（INCR-568）：#65/#66/#67/#70 无个人数据底座，
+// 一律以固定示例数值演示数学形态本身，不采集、不推断、不评判。
+const cognition = decisionCognition()
+const pct = (v: number): number => Math.round(v * 100)
+const prospectMax = Math.max(...cognition.prospect.map((p) => p.gain))
+const ciMax = Math.max(...cognition.ci.map((r) => r.halfWidth))
+const prospectExample = cognition.prospect.find((p) => p.magnitude === 100) ?? cognition.prospect[0]
+const biasScale = Math.max(cognition.bias.multiplicative - 1, cognition.bias.additive - 1) || 1
 
 // 数学殿堂入口（INCR-566）：跳转至 112 模型全集索引
 const router = useRouter()

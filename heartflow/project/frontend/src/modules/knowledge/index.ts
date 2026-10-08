@@ -172,6 +172,29 @@ export type {
   LifeCyclePerception,
 } from './life-cycle-perception'
 
+// ---- 呈现式决策认知常识（INCR-568：#65 贝叶斯 / #66 前景理论 / #67 置信区间 / #70 偏见叠加）----
+export {
+  BAYES_DEMO,
+  PROSPECT_PARAMS,
+  CI_DEMO,
+  BIAS_RATES,
+  bayesianUpdate,
+  bayesianSequence,
+  prospectValue,
+  prospectSeries,
+  confidenceHalfWidth,
+  confidenceSeries,
+  biasCompounding,
+  decisionCognition,
+} from './decision-cognition'
+export type {
+  BayesStep,
+  ProspectPoint,
+  CiRow,
+  BiasCompounding,
+  DecisionCognition,
+} from './decision-cognition'
+
 // ---- 决策分析单例仓库（DecisionTreePanel / ScenarioPlannerPanel / StrategyEvaluatorPanel） ----
 export { getDecisionAnalysisStore } from './decision-analysis-store'
 export {
