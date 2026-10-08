@@ -83,6 +83,92 @@
       <p class="tcv-focus-tip" v-if="focusStats.longBreakDue">✦ 今日已完成 {{ focusStats.todayCompleted }} 个番茄，建议来一场长休息</p>
     </div>
 
+    <!-- 时间感知·呈现（INCR-562：市面借鉴反哺 · 规格时间/精力节律群 #5/#17/#61/#63/#64） -->
+    <section data-enter class="tcv-perception" v-if="hasPerceptionData">
+      <div class="section-label-row">
+        <span class="section-label">时间感知 · 呈现</span>
+        <span class="section-note">只呈现，不评判</span>
+      </div>
+
+      <!-- #5 90min 超日节律：专注启动时段分布 -->
+      <div class="tp-card">
+        <div class="tp-label">你常在哪些时段启动专注</div>
+        <div class="tp-note">#5 超日节律 · 启动时刻的自身分布</div>
+        <div class="tp-hours">
+          <div v-for="b in ultradianBars" :key="b.hour" class="tp-hour" :title="`${b.hour}时 · ${b.count}`">
+            <span class="tp-hour-bar" :style="{ height: b.h + '%' }"></span>
+            <span class="tp-hour-tick" v-if="b.hour % 6 === 0">{{ b.hour }}</span>
+          </div>
+        </div>
+        <div class="tp-stats">
+          <span>峰值 {{ peakHoursLabel }}</span>
+          <span>跨度 {{ spanLabel }}</span>
+        </div>
+      </div>
+
+      <!-- #17 个性化昼夜余弦节律：实际起伏 vs 余弦模板吻合度 -->
+      <div class="tp-card">
+        <div class="tp-label">你专注时段的起伏</div>
+        <div class="tp-note">#17 昼夜余弦 · 与你自身节律的吻合度</div>
+        <div class="tp-stats">
+          <span>峰值昼相 {{ circadian.dayPhase }}</span>
+          <span>吻合度 {{ alignmentPct }}%</span>
+        </div>
+      </div>
+
+      <!-- #61 时间碎片化损耗：专注块构成 + 同日间隔 -->
+      <div class="tp-card">
+        <div class="tp-label">你的专注块构成</div>
+        <div class="tp-note">#61 碎片化 · 长度分布与同日间隔</div>
+        <div class="tp-durs">
+          <div v-for="d in durationBars" :key="d.label" class="tp-dur">
+            <span class="tp-dur-bar" :style="{ width: Math.round(d.share * 100) + '%' }"></span>
+            <span class="tp-dur-label">{{ d.label }}</span>
+            <span class="tp-dur-pct">{{ Math.round(d.share * 100) }}%</span>
+          </div>
+        </div>
+        <div class="tp-stats">
+          <span>碎片占比 {{ shortSharePct }}%</span>
+          <span>均长 {{ avgSessionMin }}min</span>
+          <span>最长 {{ longestMin }}min</span>
+          <span v-if="avgGapMin !== null">同日间隔 {{ avgGapMin }}min</span>
+        </div>
+      </div>
+
+      <!-- #63 时间稀缺感知：近期每日专注投入 -->
+      <div class="tp-card">
+        <div class="tp-label">你近期每天投入多少专注</div>
+        <div class="tp-note">#63 稀缺感知 · 近 {{ scarcity.windowDays }} 日逐日铺开</div>
+        <div class="tp-days">
+          <div v-for="b in scarcityBars" :key="b.key" class="tp-day" :title="`${b.key} · ${b.minutes}min`">
+            <span class="tp-day-bar" :style="{ height: b.h + '%' }"></span>
+          </div>
+        </div>
+        <div class="tp-stats">
+          <span>日均 {{ scarcityAvgMin }}min</span>
+          <span>活跃 {{ scarcity.activeDays }} 天</span>
+          <span>连续 {{ scarcity.recentActiveStreak }} 天</span>
+        </div>
+      </div>
+
+      <!-- #64 时间熵：专注领域分布 -->
+      <div class="tp-card">
+        <div class="tp-label">专注领域的铺开度</div>
+        <div class="tp-note">#64 时间熵 · 只呈现分散度，不评好坏</div>
+        <div class="tp-stats">
+          <span>熵 {{ entropyBitsStr }} bit</span>
+          <span>归一化 {{ entropyNormPct }}%</span>
+        </div>
+        <div class="tp-entropy" v-if="entropyBars.length">
+          <div v-for="b in entropyBars" :key="b.key" class="entropy-row">
+            <span class="entropy-label">{{ b.key }}</span>
+            <span class="entropy-bar"><i :style="{ width: Math.round(b.share * 100) + '%' }"></i></span>
+            <span class="entropy-pct">{{ Math.round(b.share * 100) }}%</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- 天文日历 · 观星时节（INCR-05：让时间/星空看得见，纯本地计算） -->
     <div data-enter class="tcv-astro">
       <AstronomyPanel />
@@ -180,6 +266,14 @@ import {
   getStreakDays,
   isLongBreakDue,
 } from '../modules/timer'
+// 呈现式时间感知引擎（INCR-562：#5/#17/#61/#63/#64，排除优化器内核 #59/#60/#62）
+import {
+  ultradianRhythm,
+  circadianCosine,
+  fragmentation,
+  scarcityPerception,
+  timeEntropy,
+} from '../modules/timeline/time-perception'
 
 const { entranceRef, entranceClass } = useViewEntrance()
 const router = useRouter()
@@ -238,6 +332,62 @@ onMounted(() => {
     longBreakDue: isLongBreakDue(),
   }
 })
+
+// ================================================================
+// 时间感知·呈现（INCR-562：市面借鉴反哺 · 规格时间/精力节律群）
+// 数据源 = storage.getSessions() 的 FocusSession[]（与更漏同源）。
+// 宪法约束：只呈现不评判（不评分、不处方、不推送）。
+// 引擎已自行过滤无效会话（startedAt 非空且 elapsed>0）。
+// ================================================================
+const sessionsList = computed<FocusSession[]>(() => [...sessionMap.value.values()])
+
+const hasPerceptionData = computed(
+  () => sessionsList.value.filter((s) => s.startedAt && (s.elapsed || 0) > 0).length >= 2,
+)
+
+const ultradian = computed(() => ultradianRhythm(sessionsList.value))
+const circadian = computed(() => circadianCosine(sessionsList.value))
+const frag = computed(() => fragmentation(sessionsList.value))
+const scarcity = computed(() => scarcityPerception(sessionsList.value))
+const tEntropy = computed(() => timeEntropy(sessionsList.value))
+
+// —— 模板用格式化（避免在模板里调 Math） ——
+const peakHoursLabel = computed(() =>
+  ultradian.value.peakHours.length
+    ? ultradian.value.peakHours.map((h) => `${h}时`).join(' / ')
+    : '—',
+)
+const spanLabel = computed(() => {
+  const e = ultradian.value.earliestHour
+  const l = ultradian.value.latestHour
+  if (e === null || l === null) return '—'
+  return `${e}时 – ${l}时`
+})
+const alignmentPct = computed(() => Math.round(circadian.value.alignment * 100))
+const shortSharePct = computed(() => Math.round(frag.value.shortShare * 100))
+const avgSessionMin = computed(() => Math.round(frag.value.avgSessionMin))
+const longestMin = computed(() => Math.round(frag.value.longestSingleMin))
+const avgGapMin = computed(() => (frag.value.avgGapMin != null ? Math.round(frag.value.avgGapMin) : null))
+const scarcityAvgMin = computed(() => Math.round(scarcity.value.avgMinutes))
+const entropyBitsStr = computed(() => tEntropy.value.entropyBits.toFixed(2))
+const entropyNormPct = computed(() => Math.round(tEntropy.value.normalized * 100))
+
+// 24h 启动分布条（按峰值归一到 100%）
+const ultradianBars = computed(() => {
+  const b = ultradian.value.hourBuckets
+  const max = Math.max(1, ...b.map((x) => x.count))
+  return b.map((x) => ({ hour: x.hour, count: x.count, h: Math.round((x.count / max) * 100) }))
+})
+// 近 14 日专注投入条（按峰值归一到 100%）
+const scarcityBars = computed(() => {
+  const d = scarcity.value.daily
+  const max = Math.max(1, ...d.map((x) => x.minutes))
+  return d.map((x) => ({ key: x.dateKey.slice(5), minutes: x.minutes, h: Math.round((x.minutes / max) * 100) }))
+})
+const durationBars = computed(() =>
+  frag.value.durationBuckets.map((b) => ({ label: b.label, share: b.share })),
+)
+const entropyBars = computed(() => tEntropy.value.distribution.map((b) => ({ key: b.key, share: b.share })))
 
 // ---- 时光胶囊：接入已存在的 modules/capsule ----
 // 本地私有（hf:time_capsules，与笔记同源）、沉默默认（不主动提醒，仅走廊内联展示）、
@@ -658,5 +808,204 @@ function navTo(path: string) {
 .tcv-capsule-submit:disabled {
   opacity: 0.4;
   cursor: not-allowed;
+}
+
+/* ---- 时间感知·呈现（INCR-562） ---- */
+.tcv-perception {
+  position: relative;
+  z-index: 1;
+  margin: 16px 24px 0;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: var(--bg-card);
+  border: 1px solid rgba(var(--accent-rgb), 0.08);
+  flex-shrink: 0;
+}
+
+.tcv-perception .section-label-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.tcv-perception .section-label {
+  font-size: 13px;
+  color: rgba(var(--accent-rgb), 0.6);
+  letter-spacing: 2px;
+}
+
+.tcv-perception .section-note {
+  font-size: 10px;
+  color: rgba(var(--accent-rgb), 0.3);
+  letter-spacing: 1px;
+}
+
+.tp-card {
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  border-radius: 10px;
+  background: var(--card-bg);
+  border: 1px solid rgba(var(--accent-rgb), 0.08);
+}
+
+.tp-card:last-child {
+  margin-bottom: 0;
+}
+
+.tp-label {
+  font-size: 12px;
+  color: rgba(var(--accent-rgb), 0.7);
+  letter-spacing: 1px;
+}
+
+.tp-note {
+  font-size: 10px;
+  color: rgba(var(--accent-rgb), 0.32);
+  margin-top: 2px;
+}
+
+.tp-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin-top: 8px;
+  font-size: 11px;
+  color: rgba(var(--accent-rgb), 0.5);
+}
+
+/* #5 24h 启动分布条 */
+.tp-hours {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 48px;
+  margin-top: 8px;
+}
+
+.tp-hour {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  height: 100%;
+  min-width: 0;
+}
+
+.tp-hour-bar {
+  width: 100%;
+  min-height: 1px;
+  background: rgba(var(--accent-rgb), 0.35);
+  border-radius: 1px 1px 0 0;
+}
+
+.tp-hour-tick {
+  position: absolute;
+  bottom: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 8px;
+  color: rgba(var(--accent-rgb), 0.3);
+}
+
+/* #61 时长分布条 */
+.tp-durs {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.tp-dur {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: rgba(var(--accent-rgb), 0.5);
+}
+
+.tp-dur-bar {
+  display: block;
+  height: 8px;
+  min-width: 2px;
+  background: rgba(var(--accent-rgb), 0.4);
+  border-radius: 4px;
+}
+
+.tp-dur-label {
+  flex: 1;
+  white-space: nowrap;
+}
+
+.tp-dur-pct {
+  color: rgba(var(--accent-rgb), 0.4);
+}
+
+/* #63 近 14 日条 */
+.tp-days {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 44px;
+  margin-top: 8px;
+}
+
+.tp-day {
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  height: 100%;
+  min-width: 0;
+}
+
+.tp-day-bar {
+  width: 100%;
+  min-height: 1px;
+  background: rgba(var(--accent-rgb), 0.35);
+  border-radius: 1px 1px 0 0;
+}
+
+/* #64 熵分布条（复用 memory-rhythm 同款样式语义） */
+.tp-entropy {
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.tp-entropy .entropy-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+}
+
+.tp-entropy .entropy-label {
+  width: 64px;
+  color: rgba(var(--accent-rgb), 0.55);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tp-entropy .entropy-bar {
+  flex: 1;
+  height: 7px;
+  background: rgba(var(--accent-rgb), 0.1);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.tp-entropy .entropy-bar i {
+  display: block;
+  height: 100%;
+  background: rgba(var(--accent-rgb), 0.4);
+  border-radius: 4px;
+}
+
+.tp-entropy .entropy-pct {
+  width: 34px;
+  text-align: right;
+  color: rgba(var(--accent-rgb), 0.4);
 }
 </style>

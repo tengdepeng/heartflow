@@ -177,3 +177,25 @@ export type {
   BridgeFilterOptions,
   BridgeExportOptions,
 } from './timeline-bridge'
+
+// ---- 呈现式时间感知（INCR-562：市面借鉴反哺 · 规格时间/精力节律群 #5/#17/#61/#63/#64） ----
+// 宪法约束：只呈现不评判；排除优化器内核 #59/#60/#62。
+export {
+  ultradianRhythm,
+  circadianCosine,
+  fragmentation,
+  scarcityPerception,
+  timeEntropy,
+} from './time-perception'
+
+export type {
+  HourCount,
+  UltradianRhythm,
+  CircadianCosine,
+  DurationBucket,
+  Fragmentation,
+  DayFocus,
+  ScarcityPerception,
+  EntropyBucket,
+  TimeEntropy,
+} from './time-perception'
