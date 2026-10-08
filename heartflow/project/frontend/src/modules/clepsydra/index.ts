@@ -24,6 +24,10 @@ export type {
   ClepsydraSummary,
 } from './clepsydra'
 
+// ---- 呈现式工作节律（INCR-567：#13 任务熵 / #19 任务切换损耗）----
+export { taskEntropy, taskSwitchCost, workRhythmPerception } from './work-rhythm'
+export type { CategorySlice, TaskEntropyResult, TaskSwitchResult, WorkRhythmResult } from './work-rhythm'
+
 // ---- 时间哨塔（倒计时）----
 export {
   createCountdown,

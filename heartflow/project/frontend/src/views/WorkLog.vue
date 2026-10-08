@@ -59,6 +59,54 @@
       <ClepsydraPanel />
     </section>
 
+    <!-- ===== 任务节律·呈现（INCR-567：#13 任务熵 / #19 任务切换损耗，只呈现不评判） ===== -->
+    <section v-if="hasRhythmData" data-enter class="wl-rhythm-section">
+      <h3 class="wl-rhythm-title">任务节律 · 呈现</h3>
+
+      <!-- #13 任务熵 -->
+      <div class="wl-rhythm-card">
+        <div class="wl-rhythm-head">
+          <span class="wl-rhythm-icon">◍</span>
+          <span>#13 任务熵（分布铺开度）</span>
+        </div>
+        <div class="wl-rhythm-bar">
+          <div class="wl-rhythm-fill" :style="{ width: entropyPct + '%' }"></div>
+        </div>
+        <div class="wl-rhythm-meta">
+          <span>{{ entropyBits }} bit / 上限 {{ entropyMaxBits }} bit</span>
+          <span v-if="rhythm.entropy.dominant">投入最多：{{ rhythm.entropy.dominant.label }}</span>
+          <span>铺开度 {{ entropyPct }}%</span>
+        </div>
+        <div class="wl-rhythm-dist">
+          <div v-for="d in rhythm.entropy.distribution" :key="d.category" class="wl-rhythm-row">
+            <span class="wl-rhythm-name">{{ d.label }}</span>
+            <span class="wl-rhythm-track">
+              <span class="wl-rhythm-seg" :style="{ width: pct(d.share) + '%' }"></span>
+            </span>
+            <span class="wl-rhythm-val">{{ pct(d.share) }}%</span>
+          </div>
+        </div>
+        <p class="wl-rhythm-note">只看投入在五类工作间的分布形态，不评判哪种分布更好。</p>
+      </div>
+
+      <!-- #19 任务切换损耗 -->
+      <div class="wl-rhythm-card">
+        <div class="wl-rhythm-head">
+          <span class="wl-rhythm-icon">⇄</span>
+          <span>#19 任务切换损耗（切换频度）</span>
+        </div>
+        <div class="wl-rhythm-stats">
+          <span>切换 {{ rhythm.switch.switches }} 次</span>
+          <span>连续段 {{ rhythm.switch.segments }} 段</span>
+          <span>切换率 {{ switchRatePct }}%</span>
+          <span>最长连续 {{ rhythm.switch.longestRun }} 条</span>
+          <span>平均段长 {{ rhythm.switch.avgRun }} 条</span>
+          <span>损耗指数 {{ rhythm.switch.switchCost }}</span>
+        </div>
+        <p class="wl-rhythm-note">只呈现跨工作分类的切换频度与连续段形态，不折算成效率分。</p>
+      </div>
+    </section>
+
     <!-- ===== 时间块日规划（INCR-414 新能力：useTimeBlock 把待办按预估时长排入当日时间轴空闲隙，薄委托面板直驱引擎，衔接更漏"时间织机"主题） ===== -->
     <section data-enter class="wl-timeblock-section">
       <TimeBlockPanel />
@@ -413,8 +461,20 @@ import WorklogBridgePanel from '../components/WorklogBridgePanel.vue'
 import ClepsydraPanel from '../components/ClepsydraPanel.vue'
 import TimeBlockPanel from '../components/TimeBlockPanel.vue'
 import EmptyState from '../components/EmptyState.vue'
+import { useClepsydra, workRhythmPerception } from '../modules/clepsydra'
 
 const { entranceRef, entranceClass } = useViewEntrance()
+
+// ---- 呈现式工作节律（INCR-567：#13 任务熵 / #19 任务切换损耗）----
+// 数据源：更漏光仪工作记录（WorkRecord.category 五分类 + 时长）。只呈现不评判。
+const clep = useClepsydra()
+const rhythm = computed(() => workRhythmPerception(clep.records.value))
+const hasRhythmData = computed(() => rhythm.value.entropy.recordCount > 0)
+const pct = (v: number): number => Math.round(v * 100)
+const entropyBits = computed(() => rhythm.value.entropy.entropy)
+const entropyMaxBits = computed(() => rhythm.value.entropy.maxEntropy)
+const entropyPct = computed(() => pct(rhythm.value.entropy.normalized))
+const switchRatePct = computed(() => pct(rhythm.value.switch.switchRate))
 
 // ---- 工作日志分析模块集成 ----
 const worklogAnalytics = useWorklogAnalytics()
@@ -1264,5 +1324,27 @@ function navigateToRoom(key: string) {
 
 @media (max-width: 640px) {
   .wl-analytics-grid { grid-template-columns: repeat(2, 1fr); }
+}
+/* ===== 任务节律·呈现（INCR-567：#13 任务熵 / #19 任务切换损耗） ===== */
+.wl-rhythm-section { margin-bottom: 24px; position: relative; z-index: 1; }
+.wl-rhythm-title { font-size: 14px; font-weight: 400; margin-bottom: 10px; color: rgba(var(--accent-rgb), 0.6); letter-spacing: 1px; }
+.wl-rhythm-card { padding: 13px 15px; border-radius: 12px; background: var(--card-bg); border: 1px solid rgba(var(--accent-rgb), 0.08); margin-bottom: 10px; }
+.wl-rhythm-head { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--text-secondary); margin-bottom: 8px; }
+.wl-rhythm-icon { color: var(--accent); font-size: 13px; }
+.wl-rhythm-bar { height: 6px; border-radius: 999px; background: rgba(var(--accent-rgb), 0.10); overflow: hidden; margin-bottom: 8px; }
+.wl-rhythm-fill { height: 100%; border-radius: 999px; background: rgba(var(--accent-rgb), 0.45); transition: width calc(0.3s / var(--hf-animate-speed, 1)); }
+.wl-rhythm-meta { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 11px; color: rgba(var(--accent-rgb), 0.55); margin-bottom: 10px; }
+.wl-rhythm-dist { display: flex; flex-direction: column; gap: 6px; }
+.wl-rhythm-row { display: flex; align-items: center; gap: 8px; font-size: 11px; }
+.wl-rhythm-name { flex: 0 0 52px; color: var(--text-secondary); }
+.wl-rhythm-track { flex: 1; height: 5px; border-radius: 999px; background: rgba(var(--accent-rgb), 0.08); overflow: hidden; }
+.wl-rhythm-seg { display: block; height: 100%; border-radius: 999px; background: rgba(var(--accent-rgb), 0.38); }
+.wl-rhythm-val { flex: 0 0 34px; text-align: right; color: var(--text-secondary); }
+.wl-rhythm-stats { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 11px; color: rgba(var(--accent-rgb), 0.55); }
+.wl-rhythm-note { font-size: 11px; line-height: 1.6; color: rgba(var(--accent-rgb), 0.42); margin: 8px 0 0; }
+
+@media (max-width: 640px) {
+  .wl-rhythm-meta { gap: 4px 10px; }
+  .wl-rhythm-stats { gap: 4px 10px; }
 }
 </style>
