@@ -54,7 +54,9 @@ describe('KnowledgeTower 人生周期·常识镜（INCR-564）', () => {
     expect(wrapper.text()).toContain('40岁')
     // #89 采样年龄（取代表性）
     expect(wrapper.text()).toContain('50岁')
-    expect(wrapper.findAll('.kt-lc-fill')).toHaveLength(9) // 4 稀释 + 5 试错
+    // 仅统计人生周期区（INCR-564）的 .kt-lc-fill：4 稀释 + 5 试错；
+    // 决策认知区（INCR-568）复用同一类名，须限定在 .kt-lifecycle 内，否则会多算。
+    expect(wrapper.find('.kt-lifecycle').findAll('.kt-lc-fill')).toHaveLength(9)
   })
 
   it('对冲提示引用 #95 / #110 已落地', async () => {
