@@ -23,6 +23,10 @@ import {
   countInventoryBySource,
 } from '../modules/math-hall/math-inventory'
 import type { InventorySource } from '../modules/math-hall/math-inventory'
+import { analyzeQuery, type ModelResult } from '../modules/math-hall/math-analyzer'
+import { storage } from '../engine/storage'
+import { INTERACTION_STORAGE_KEYS } from '../modules/relation/interaction-journal'
+import type { InteractionEntry } from '../modules/relation/interaction-journal'
 
 const router = useRouter()
 
@@ -79,10 +83,158 @@ const invGrouped = computed(() => {
 function setInvFilter(f: InvFilter) {
   invFilter.value = f
 }
+
+// ---- INCR-571：启用模型 + 自然语言综合分析 ----
+const ENABLED_KEY = 'hf:mathhall:enabled'
+const DEFAULT_ENABLED = [
+  'APP-15','APP-16','APP-17','APP-18','APP-19','APP-20',
+  'APP-21','APP-22','APP-23','APP-24','APP-25','APP-26',
+]
+
+function loadEnabled(): Set<string> {
+  const raw = storage.getKV<string[]>(ENABLED_KEY, [])
+  if (Array.isArray(raw) && raw.length) return new Set(raw)
+  return new Set(DEFAULT_ENABLED)
+}
+const enabledSet = ref<Set<string>>(loadEnabled())
+
+function isEnabled(id: string): boolean {
+  return enabledSet.value.has(id)
+}
+function toggleEnable(id: string): void {
+  const next = new Set(enabledSet.value)
+  if (next.has(id)) next.delete(id)
+  else next.add(id)
+  enabledSet.value = next
+  storage.setKV(ENABLED_KEY, [...next])
+}
+
+const queryText = ref('')
+const report = ref<ReturnType<typeof analyzeQuery> | null>(null)
+const analyzing = ref(false)
+// 可见性：默认显示关系与情绪数值组，处方/解读组折叠（决策③）
+const visibleGroups = ref<Set<string>>(new Set(['关系与连接', '情绪动力']))
+const ANYLYZABLE_GROUP_NAMES = ['关系与连接', '情绪动力', '解读与提示']
+
+function currentData() {
+  return {
+    persons: storage.getRelations(),
+    interactions: storage.getKV<InteractionEntry[]>(INTERACTION_STORAGE_KEYS.INTERACTIONS, []) ?? [],
+    emotions: storage.getEmotions(),
+  }
+}
+
+function runAnalysis(): void {
+  const q = queryText.value.trim()
+  if (!q) return
+  analyzing.value = true
+  const full = analyzeQuery(q, currentData())
+  report.value = { ...full, results: full.results.filter((r) => enabledSet.value.has(r.id)) }
+  analyzing.value = false
+}
+
+function toggleGroup(g: string): void {
+  const next = new Set(visibleGroups.value)
+  if (next.has(g)) next.delete(g)
+  else next.add(g)
+  visibleGroups.value = next
+}
+
+const resultGroups = computed<{ name: string; items: ModelResult[] }[]>(() => {
+  const r = report.value
+  if (!r) return []
+  const map = new Map<string, ModelResult[]>()
+  for (const res of r.results) {
+    const g = res.prescription ? '解读与提示' : res.domain
+    if (!map.has(g)) map.set(g, [])
+    map.get(g)!.push(res)
+  }
+  return [...map.entries()].map(([name, items]) => ({ name, items }))
+})
+
 </script>
 
 <template>
   <div class="math-hall">
+    <!-- INCR-571：自然语言综合分析入口 -->
+    <section class="mh-analyze">
+      <div class="mh-title-row">
+        <span class="mh-title">综合分析</span>
+        <span class="mh-subtitle">一句话触发某类所有数学模型</span>
+      </div>
+      <p class="mh-intro">
+        输入一句话（如「我追这个女生的概率多大」），系统会调用对应领域（感情 / 关系 / 情绪）下
+        <b>你已启用</b>的全部数学模型做呈现式分析。结果为基于你历史数据的呈现，仅供参考，
+        不构成任何评判或建议。
+      </p>
+      <div class="mh-query-row">
+        <input
+          v-model="queryText"
+          class="mh-query-input"
+          type="text"
+          placeholder="我追这个女生的概率多大…"
+          @keyup.enter="runAnalysis"
+        />
+        <button class="mh-analyze-btn" :disabled="analyzing" @click="runAnalysis">分析</button>
+      </div>
+
+      <div v-if="report" class="mh-report">
+        <div class="mh-report-head">
+          <span class="mh-report-query">「{{ report.query }}」</span>
+          <span v-if="report.targetMissingData" class="mh-report-flag mh-report-flag--warn">缺真实数据 · 默认参数</span>
+          <span v-else-if="report.targetName" class="mh-report-flag">锚定 {{ report.targetName }}</span>
+        </div>
+
+        <div v-if="report.composite !== null" class="mh-composite">
+          <span class="mh-composite-num">{{ report.composite }}</span>
+          <span class="mh-composite-label">/ 100 综合呈现指数</span>
+        </div>
+        <p v-if="report.compositeNote" class="mh-composite-note">{{ report.compositeNote }}</p>
+
+        <!-- 可见性按钮：看哪些 / 不看哪些（决策③） -->
+        <div class="mh-filters">
+          <button
+            v-for="g in ANYLYZABLE_GROUP_NAMES"
+            :key="g"
+            class="mh-chip"
+            :class="{ active: visibleGroups.has(g) }"
+            @click="toggleGroup(g)"
+          >
+            {{ g }} {{ visibleGroups.has(g) ? '显示' : '隐藏' }}
+          </button>
+        </div>
+
+        <section
+          v-for="grp in resultGroups"
+          :key="grp.name"
+          v-show="visibleGroups.has(grp.name)"
+          class="mh-group mh-result-group"
+        >
+          <div class="mh-group-head">
+            <span class="mh-group-name">{{ grp.name }}</span>
+            <span class="mh-group-count">{{ grp.items.length }}</span>
+          </div>
+          <div
+            v-for="res in grp.items"
+            :key="res.id"
+            class="mh-card mh-result-card"
+            :class="{ 'mh-result--none': res.dataBasis === 'none' }"
+          >
+            <div class="mh-card-top">
+              <span class="mh-id">{{ res.id }}</span>
+              <span class="mh-name">{{ res.name }}</span>
+              <span
+                class="mh-badge"
+                :class="res.dataBasis === 'real' ? 'mh-badge--ok' : res.dataBasis === 'default' ? 'mh-badge--app' : 'mh-badge--ref'"
+              >{{ res.dataBasis === 'real' ? '真实数据' : res.dataBasis === 'default' ? '默认参数' : '无数据' }}</span>
+            </div>
+            <div v-if="res.value !== null" class="mh-formula">{{ res.value }}{{ res.unit }}</div>
+            <p class="mh-note">{{ res.detail }}</p>
+          </div>
+        </section>
+      </div>
+    </section>
+
     <!-- 规格 112 模型全集目录（INCR-566/569） -->
     <div class="mh-catalog">
     <header class="mh-header">
@@ -230,6 +382,11 @@ function setInvFilter(f: InvFilter) {
             >
               {{ SOURCE_LABEL[m.source] }}
             </span>
+            <button
+              class="mh-enable"
+              :class="{ active: isEnabled(m.id) }"
+              @click="toggleEnable(m.id)"
+            >{{ isEnabled(m.id) ? '已启用' : '启用' }}</button>
           </div>
 
           <div class="mh-formula">{{ m.formula }}</div>
@@ -463,5 +620,115 @@ function setInvFilter(f: InvFilter) {
   color: var(--text-low);
   margin: 6px 0 0;
   word-break: break-all;
+}
+
+/* ---- INCR-571：综合分析 ---- */
+.mh-analyze {
+  margin-bottom: 26px;
+  padding-bottom: 18px;
+  border-bottom: 0.5px solid rgba(var(--accent-rgb), 0.18);
+}
+.mh-query-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+.mh-query-input {
+  flex: 1;
+  font-size: 13px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 0.5px solid rgba(var(--accent-rgb), 0.25);
+  background: rgba(var(--accent-rgb), 0.06);
+  color: var(--text-high);
+  outline: none;
+}
+.mh-query-input:focus {
+  border-color: rgba(var(--accent-rgb), 0.5);
+}
+.mh-analyze-btn {
+  font-size: 13px;
+  padding: 9px 18px;
+  border-radius: 10px;
+  border: 0.5px solid rgba(var(--accent-rgb), 0.4);
+  background: rgba(var(--accent-rgb), 0.14);
+  color: var(--accent);
+  cursor: pointer;
+}
+.mh-analyze-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.mh-report {
+  margin-top: 16px;
+}
+.mh-report-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.mh-report-query {
+  font-size: 13px;
+  color: var(--text-high);
+}
+.mh-report-flag {
+  font-size: 10.5px;
+  padding: 1px 7px;
+  border-radius: 5px;
+  color: var(--accent);
+  background: rgba(var(--accent-rgb), 0.1);
+  border: 0.5px solid rgba(var(--accent-rgb), 0.28);
+}
+.mh-report-flag--warn {
+  color: #e0a96d;
+  background: rgba(224, 169, 109, 0.12);
+  border-color: rgba(224, 169, 109, 0.35);
+}
+.mh-composite {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.mh-composite-num {
+  font-size: 30px;
+  font-weight: 600;
+  color: var(--accent);
+}
+.mh-composite-label {
+  font-size: 12px;
+  color: var(--text-low);
+}
+.mh-composite-note {
+  font-size: 11px;
+  line-height: 1.6;
+  color: rgba(var(--accent-rgb), 0.55);
+  margin: 0 0 10px;
+}
+.mh-result-group {
+  margin-top: 6px;
+}
+.mh-result-card {
+  margin-bottom: 8px;
+}
+.mh-result--none {
+  opacity: 0.7;
+}
+.mh-enable {
+  flex: 0 0 auto;
+  font-size: 11px;
+  padding: 2px 9px;
+  border-radius: 6px;
+  border: 0.5px solid rgba(var(--accent-rgb), 0.25);
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+.mh-enable.active {
+  background: rgba(var(--accent-rgb), 0.14);
+  color: var(--accent);
+  border-color: rgba(var(--accent-rgb), 0.4);
 }
 </style>

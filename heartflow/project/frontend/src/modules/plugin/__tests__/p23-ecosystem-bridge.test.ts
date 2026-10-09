@@ -19,7 +19,7 @@ import type { MarketplaceStats } from '../plugin-marketplace'
 // 测试数据工厂
 // ============================================================
 
-/** 创建核心插件运行时列表（5 个核心插件） */
+/** 创建核心插件运行时列表（按 CORE_PLUGINS 全量，含 core-math） */
 function makeCorePluginRuntimes(): PluginRuntime[] {
   return CORE_PLUGINS.map((m, idx) => ({
     id: m.meta.id,
@@ -640,16 +640,16 @@ describe('P23 插件生态视图桥接层', () => {
     // 插件概览
     // ============================================================
     describe('插件概览', () => {
-      it('pluginOverview 反映核心插件数量（6 个核心插件）', () => {
-        expect(bridge.pluginOverview.value.corePlugins).toBe(6)
+      it('pluginOverview 反映核心插件数量（7 个核心插件）', () => {
+        expect(bridge.pluginOverview.value.corePlugins).toBe(7)
       })
 
-      it('pluginOverview 有 totalPlugins 为 6', () => {
-        expect(bridge.pluginOverview.value.totalPlugins).toBe(6)
+      it('pluginOverview 有 totalPlugins 为 7', () => {
+        expect(bridge.pluginOverview.value.totalPlugins).toBe(7)
       })
 
-      it('pluginOverview 有 enabledPlugins 为 6', () => {
-        expect(bridge.pluginOverview.value.enabledPlugins).toBe(6)
+      it('pluginOverview 有 enabledPlugins 为 7', () => {
+        expect(bridge.pluginOverview.value.enabledPlugins).toBe(7)
       })
 
       it('pluginOverview 有 loadedPlugins 为 4', () => {
@@ -680,7 +680,7 @@ describe('P23 插件生态视图桥接层', () => {
 
       it('pluginOverview 有 tierCounts', () => {
         expect(bridge.pluginOverview.value.tierCounts).toBeDefined()
-        expect(bridge.pluginOverview.value.tierCounts.official).toBe(5)
+        expect(bridge.pluginOverview.value.tierCounts.official).toBe(6)
         expect(bridge.pluginOverview.value.tierCounts.community).toBe(0)
         // demo-room 示例插件为 experimental 分级
         expect(bridge.pluginOverview.value.tierCounts.experimental).toBe(1)
@@ -1071,7 +1071,7 @@ describe('P23 插件生态视图桥接层', () => {
       it('getPluginsByTier 按分级筛选', () => {
         const official = bridge.getPluginsByTier('official')
         expect(Array.isArray(official)).toBe(true)
-        expect(official.length).toBe(5)
+        expect(official.length).toBe(6)
         official.forEach((p: any) => {
           expect(p.tier).toBe('official')
         })
@@ -1101,7 +1101,7 @@ describe('P23 插件生态视图桥接层', () => {
       it('getCorePlugins 返回核心插件', () => {
         const core = bridge.getCorePlugins()
         expect(Array.isArray(core)).toBe(true)
-        expect(core.length).toBe(6)
+        expect(core.length).toBe(7)
         core.forEach((p: any) => {
           expect(p.isCore).toBe(true)
         })
@@ -1165,13 +1165,13 @@ describe('P23 插件生态视图桥接层', () => {
         expect(violations.guardState).toBeDefined()
 
         const official = bridge.getPluginsByTier('official')
-        expect(official.length).toBe(5)
+        expect(official.length).toBe(6)
 
         const visual = bridge.getPluginsByCategory('visual')
         expect(visual.length).toBe(3)
 
         const core = bridge.getCorePlugins()
-        expect(core.length).toBe(6)
+        expect(core.length).toBe(7)
       })
 
       it('启用 → 禁用 → 加载 → 卸载 完整流程', () => {

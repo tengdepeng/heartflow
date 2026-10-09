@@ -246,6 +246,29 @@ export const CORE_PLUGINS: PluginManifest[] = [
   },
   {
     meta: {
+      id: 'core-math',
+      name: '数学殿堂分析',
+      version: '1.0.0',
+      description: '自然语言触发数学模型综合分析',
+      tier: 'official',
+      category: 'knowledge',
+      icon: '🧮',
+    },
+    permissions: ['read:history'],
+    sandbox: { isolateFS: false, isolateNetwork: true, isolateDOM: false },
+    entry: 'core:math',
+    capabilities: [
+      {
+        id: 'math-analyze',
+        label: '数学模型分析',
+        description: '用一句话触发某类数学模型做呈现式综合分析',
+        keywords: ['概率多大', '感情', '关系分析', '算算', '分析一下', '谈恋爱', '暧昧', '追', '情绪分析'],
+        permission: 'read:history',
+      },
+    ],
+  },
+  {
+    meta: {
       id: 'demo-room',
       name: '示例插件房',
       version: '0.1.0',

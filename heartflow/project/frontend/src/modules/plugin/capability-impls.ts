@@ -8,6 +8,9 @@
 import { useTimer } from '../../resonance/bridges/timer'
 import { storage } from '../../engine/storage'
 import { registerPluginCapability } from './capability-registry'
+import { INTERACTION_STORAGE_KEYS } from '../relation/interaction-journal'
+import type { InteractionEntry } from '../relation/interaction-journal'
+import { analyzeQuery, summarizeReportForMirror } from '../math-hall/math-analyzer'
 
 let registered = false
 
@@ -114,6 +117,19 @@ export function registerCorePluginCapabilities(): void {
         constitution.immutableRules.length + elasticCount
       } 条：不可变 ${constitution.immutableRules.length} 条，弹性 ${elasticCount} 条。想查具体条款，可以说「宪法第 3 条」。`,
     }
+  })
+
+  // ---- core-math · math-analyze：自然语言触发「某类所有数学模型」综合分析 ----
+  // 与数学殿堂输入框共用同一套 analyzeQuery 引擎；读真实数据，结果回镜我气泡（呈现式，不加评判）。
+  registerPluginCapability('core-math', 'math-analyze', (args) => {
+    const query = String(args.query ?? '')
+    const data = {
+      persons: storage.getRelations(),
+      interactions: storage.getKV<InteractionEntry[]>(INTERACTION_STORAGE_KEYS.INTERACTIONS, []) ?? [],
+      emotions: storage.getEmotions(),
+    }
+    const report = analyzeQuery(query, data)
+    return { summary: summarizeReportForMirror(report) }
   })
 }
 
