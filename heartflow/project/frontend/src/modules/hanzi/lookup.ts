@@ -124,3 +124,38 @@ export function strokeBuckets(db: HanziEntry[]): StrokeBucket[] {
 export function cloneHanzi(e: HanziEntry): HanziEntry {
   return { ...e, words: [...(e.words ?? [])] }
 }
+
+/** 查字入口标识 */
+export type LookupModeId =
+  | 'pinyin'
+  | 'radical'
+  | 'stroke'
+  | 'keyword'
+  | 'handwriting'
+  | 'voice'
+  | 'photo'
+
+/** 查字入口元数据（阅览殿·谷子典 多维查字；第04类落地要点） */
+export interface LookupMode {
+  id: LookupModeId
+  /** 中文标签 */
+  label: string
+  /** 是否有本地引擎支撑（false = 占位，待 UI 接入或降级，绝不联网） */
+  engine: boolean
+}
+
+/** 多维查字入口：拼音/部首/笔画/关键字/手写 已有本地引擎；语音/拍照为本地占位（不联网） */
+export const READER_LOOKUP_MODES: LookupMode[] = [
+  { id: 'pinyin', label: '拼音', engine: true },
+  { id: 'radical', label: '部首', engine: true },
+  { id: 'stroke', label: '笔画', engine: true },
+  { id: 'keyword', label: '关键字', engine: true },
+  { id: 'handwriting', label: '手写', engine: true }, // handwriting.ts 本地离线识别引擎已存在，待 UI 接入
+  { id: 'voice', label: '语音', engine: false }, // 浏览器 SpeechRecognition 本地，失败降级，待 UI 接入
+  { id: 'photo', label: '拍照', engine: false }, // 本地文件导入 + 人工取词占位，不联网
+]
+
+/** 仅返回已有本地引擎支撑的查字入口 */
+export function supportedLookupModes(): LookupMode[] {
+  return READER_LOOKUP_MODES.filter((m) => m.engine)
+}

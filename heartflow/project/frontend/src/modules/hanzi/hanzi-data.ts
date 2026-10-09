@@ -29,6 +29,10 @@ export interface HanziEntry {
   meaning: string
   /** 常用组词 */
   words: string[]
+  /** 笔顺动画序列（如「横,竖,撇…」）；谷子典·汉字五层详情用，数据缺失时为 undefined */
+  strokeOrder?: string
+  /** 字源演变（甲骨文→金文→篆→隶→楷 简述）；数据缺失时为 undefined */
+  etymology?: string
 }
 
 /** 是否内置（内置字不会被自定义删除） */

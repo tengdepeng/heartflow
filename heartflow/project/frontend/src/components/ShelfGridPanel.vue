@@ -43,15 +43,25 @@
               <span v-for="t in b.tags" :key="t" class="sgp-tag">
                 {{ t }}<button class="sgp-tag-x" type="button" :title="`移除标签 ${t}`" @click.stop="removeTag(b, t)">×</button>
               </span>
-              <input
-                v-if="tagEditId === b.id"
-                v-model="tagDraft"
-                class="sgp-tag-input"
-                type="text"
-                placeholder="加标签，回车"
-                @keyup.enter="commitTag(b)"
-                @blur="commitTag(b)"
-              />
+              <template v-if="tagEditId === b.id">
+                <input
+                  v-model="tagDraft"
+                  class="sgp-tag-input"
+                  type="text"
+                  placeholder="加标签，回车"
+                  @keyup.enter="commitTag(b)"
+                  @blur="commitTag(b)"
+                />
+                <button
+                  v-for="qt in QUICK_TAGS"
+                  :key="qt"
+                  type="button"
+                  class="sgp-tag-quick"
+                  :disabled="(b.tags ?? []).includes(qt)"
+                  :title="`快捷归入「${qt}」书类`"
+                  @click.stop="quickAddTag(b, qt)"
+                >{{ qt }}</button>
+              </template>
               <button v-else class="sgp-tag-add" type="button" title="添加标签" @click.stop="startTagEdit(b.id)">＋</button>
             </div>
           </div>
@@ -114,15 +124,25 @@
               <span v-for="t in b.tags" :key="t" class="sgp-tag">
                 {{ t }}<button class="sgp-tag-x" type="button" :title="`移除标签 ${t}`" @click.stop="removeTag(b, t)">×</button>
               </span>
-              <input
-                v-if="tagEditId === b.id"
-                v-model="tagDraft"
-                class="sgp-tag-input"
-                type="text"
-                placeholder="加标签，回车"
-                @keyup.enter="commitTag(b)"
-                @blur="commitTag(b)"
-              />
+              <template v-if="tagEditId === b.id">
+                <input
+                  v-model="tagDraft"
+                  class="sgp-tag-input"
+                  type="text"
+                  placeholder="加标签，回车"
+                  @keyup.enter="commitTag(b)"
+                  @blur="commitTag(b)"
+                />
+                <button
+                  v-for="qt in QUICK_TAGS"
+                  :key="qt"
+                  type="button"
+                  class="sgp-tag-quick"
+                  :disabled="(b.tags ?? []).includes(qt)"
+                  :title="`快捷归入「${qt}」书类`"
+                  @click.stop="quickAddTag(b, qt)"
+                >{{ qt }}</button>
+              </template>
               <button v-else class="sgp-tag-add" type="button" title="添加标签" @click.stop="startTagEdit(b.id)">＋</button>
             </div>
           </div>
@@ -205,6 +225,16 @@ function commitTag(b: Book): void {
   if (!tokens.length) return
   const set = new Set(b.tags ?? [])
   for (const t of tokens) set.add(t)
+  emit('update-tags', b.id, [...set])
+}
+
+// 预设书类快捷标签（谷子典·书籍字典类可归入，INCR-574 欧路前置）
+const QUICK_TAGS = ['字典', '工具书', '古籍', '外语'] as const
+
+function quickAddTag(b: Book, t: string): void {
+  if ((b.tags ?? []).includes(t)) return
+  const set = new Set(b.tags ?? [])
+  set.add(t)
   emit('update-tags', b.id, [...set])
 }
 
@@ -492,6 +522,28 @@ function openReading(b: Book): void {
 .sgp-tag-add:hover {
   border-color: rgba(var(--accent-rgb), 0.6);
   color: var(--accent);
+}
+
+.sgp-tag-quick {
+  border: 1px solid rgba(var(--accent-rgb), 0.3);
+  background: rgba(var(--accent-rgb), 0.08);
+  color: var(--accent);
+  cursor: pointer;
+  font-size: 9px;
+  line-height: 1;
+  padding: 2px 7px;
+  border-radius: 6px;
+  font-family: inherit;
+}
+
+.sgp-tag-quick:hover:not(:disabled) {
+  background: rgba(var(--accent-rgb), 0.18);
+  border-color: rgba(var(--accent-rgb), 0.5);
+}
+
+.sgp-tag-quick:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
 }
 
 .sgp-act {

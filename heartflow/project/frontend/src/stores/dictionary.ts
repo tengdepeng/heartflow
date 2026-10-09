@@ -21,6 +21,10 @@ export interface DictEntry {
   relatedNoteIds?: string[]
   tags?: string[]
   status?: 'active' | 'archived'
+  /** 查词来源语境（谷子典·欧路查词一键收录时记录原文句） */
+  context?: string
+  /** 词源/出处（如某词典或文献） */
+  source?: string
 }
 
 // ---- 存储键 ----
@@ -85,6 +89,18 @@ export const useDictionaryStore = defineStore('dictionary', () => {
     return entry
   }
 
+  function addFromLookup(
+    word: string,
+    definition: string,
+    opts: { context?: string; source?: string; category?: string; tags?: string[] } = {},
+  ): DictEntry {
+    const entry = addEntry(word, definition, opts.category ?? '', opts.tags ?? [])
+    if (opts.context !== undefined) entry.context = opts.context
+    if (opts.source !== undefined) entry.source = opts.source
+    persist()
+    return entry
+  }
+
   function updateEntry(id: string, fields: Partial<Pick<DictEntry, 'word' | 'definition' | 'category' | 'tags' | 'status'>>) {
     const e = entries.value.find(x => x.id === id)
     if (!e) return
@@ -144,6 +160,64 @@ export const useDictionaryStore = defineStore('dictionary', () => {
     return { added, skipped: imported.length - added }
   }
 
+  function parseImportText(text: string): Array<Partial<DictEntry> & { word: string }> {
+    const trimmed = (text ?? '').trim()
+    if (!trimmed) return []
+    const lines = trimmed.split(/\r?\n/).map((l) => l.trim()).filter(Boolean)
+    const out: Array<Partial<DictEntry> & { word: string }> = []
+    for (const line of lines) {
+      if (/^word\s*,|释义|^词条/.test(line)) continue // 跳过 CSV 表头
+      let word = ''
+      let definition = ''
+      let category = ''
+      if (line.includes(',')) {
+        const parts = line.split(',')
+        word = (parts[0] ?? '').trim()
+        definition = (parts[1] ?? '').trim()
+        category = (parts[2] ?? '').trim()
+      } else if (line.includes('\t')) {
+        const parts = line.split('\t')
+        word = (parts[0] ?? '').trim()
+        definition = (parts[1] ?? '').trim()
+      } else {
+        const m = line.match(/^(.+?)[\s:：\-－]\s*(.+)$/)
+        if (m) {
+          word = m[1].trim()
+          definition = m[2].trim()
+        } else {
+          word = line
+        }
+      }
+      if (word) out.push({ word, definition, category })
+    }
+    return out
+  }
+
+  function importDictText(text: string): { added: number; skipped: number } {
+    const parsed = parseImportText(text)
+    if (parsed.length === 0) throw new Error('格式不正确或内容为空')
+    const existing = new Set(entries.value.map((x) => x.word))
+    let added = 0
+    for (const item of parsed) {
+      if (item.word && !existing.has(item.word)) {
+        const entry: DictEntry = {
+          id: `dict_import_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+          word: item.word.trim(),
+          definition: (item.definition ?? '').trim(),
+          category: (item.category ?? '').trim(),
+          tags: [],
+          createdAt: new Date().toISOString(),
+          status: 'active',
+        }
+        entries.value.push(entry)
+        existing.add(item.word)
+        added++
+      }
+    }
+    persist()
+    return { added, skipped: parsed.length - added }
+  }
+
   function linkNote(entryId: string, noteId: string) {
     const e = entries.value.find(x => x.id === entryId)
     if (!e) return
@@ -194,6 +268,8 @@ export const useDictionaryStore = defineStore('dictionary', () => {
     linkNote,
     unlinkNote,
     linkRoom,
+    addFromLookup,
+    importDictText,
     persist,
   }
 })

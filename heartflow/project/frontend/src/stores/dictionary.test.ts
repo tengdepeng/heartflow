@@ -196,4 +196,46 @@ describe('dictionary store', () => {
     const store = useDictionaryStore()
     expect(store.getEntry('nonexistent')).toBeUndefined()
   })
+
+  it('addFromLookup 收录并带语境/出处', () => {
+    const store = useDictionaryStore()
+    const entry = store.addFromLookup('心流', '完全沉浸的状态', { context: '原文句…', source: '体验流' })
+    expect(store.entries).toHaveLength(1)
+    expect(entry.context).toBe('原文句…')
+    expect(entry.source).toBe('体验流')
+    expect(entry.status).toBe('active')
+  })
+
+  it('importDictText 导入 CSV（含表头跳过）', () => {
+    const store = useDictionaryStore()
+    const csv = 'word,definition,category\n心流,完全沉浸,心理\n冥想,练习,心理'
+    const result = store.importDictText(csv)
+    expect(result.added).toBe(2)
+    expect(store.entries).toHaveLength(2)
+    expect(store.entries[0].word).toBe('心流')
+  })
+
+  it('importDictText 导入纯文本 word:definition', () => {
+    const store = useDictionaryStore()
+    const text = '心流:完全沉浸的状态\n冥想:练习'
+    const result = store.importDictText(text)
+    expect(result.added).toBe(2)
+    expect(store.entries.some((e) => e.word === '心流' && e.definition === '完全沉浸的状态')).toBe(true)
+    expect(store.entries.some((e) => e.word === '冥想' && e.definition === '练习')).toBe(true)
+  })
+
+  it('importDictText 空内容/纯空白抛异常', () => {
+    const store = useDictionaryStore()
+    expect(() => store.importDictText('')).toThrow()
+    expect(() => store.importDictText('   ')).toThrow()
+  })
+
+  it('importDictText 按 word 去重', () => {
+    const store = useDictionaryStore()
+    store.addEntry('心流', '已存在', '心理')
+    const result = store.importDictText('心流,重复,心理')
+    expect(result.added).toBe(0)
+    expect(result.skipped).toBe(1)
+    expect(store.entries).toHaveLength(1)
+  })
 })

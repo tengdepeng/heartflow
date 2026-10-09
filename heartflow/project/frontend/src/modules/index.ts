@@ -417,6 +417,9 @@ export type {
 // ---- hanzi（殿堂辞典·汉字本体/查字/档案/手写）----
 export * from './hanzi'
 
+// ---- guzidian（谷子典·本地字典整合引擎）----
+export * from './guzidian'
+
 // ---- garden（成长庭院·种子/习惯/罗盘 + 成长气象 + 打卡日历）----
 export { useGardenFlourish } from './garden'
 export { growthOverview, domainDistribution, stageDistribution, habitReview, growthMomentum, growthInsights, STAGE_LABELS } from './garden/growth-meteor'

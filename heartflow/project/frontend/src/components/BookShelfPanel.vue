@@ -138,15 +138,25 @@
               <span v-for="t in b.tags" :key="t" class="bsf-tag">
                 {{ t }}<button class="bsf-tag-x" type="button" :title="`移除标签 ${t}`" @click.stop="removeTag(b, t)">×</button>
               </span>
-              <input
-                v-if="tagEditId === b.id"
-                v-model="tagDraft"
-                class="bsf-tag-input"
-                type="text"
-                placeholder="加标签"
-                @keyup.enter="commitTag(b)"
-                @blur="commitTag(b)"
-              />
+              <template v-if="tagEditId === b.id">
+                <input
+                  v-model="tagDraft"
+                  class="bsf-tag-input"
+                  type="text"
+                  placeholder="加标签，回车"
+                  @keyup.enter="commitTag(b)"
+                  @blur="commitTag(b)"
+                />
+                <button
+                  v-for="qt in QUICK_TAGS"
+                  :key="qt"
+                  type="button"
+                  class="bsf-tag-quick"
+                  :disabled="(b.tags ?? []).includes(qt)"
+                  :title="`快捷归入「${qt}」书类`"
+                  @click.stop="quickAddTag(b, qt)"
+                >{{ qt }}</button>
+              </template>
               <button v-else class="bsf-tag-add" type="button" title="添加标签" @click.stop="startTagEdit(b.id)">＋</button>
             </div>
           </div>
@@ -391,6 +401,16 @@ function commitTag(b: Book): void {
   bridge.updateBook(b.id, { tags: [...set] })
 }
 
+// 预设书类快捷标签（谷子典·书籍字典类可归入，INCR-574 欧路前置）
+const QUICK_TAGS = ['字典', '工具书', '古籍', '外语'] as const
+
+function quickAddTag(b: Book, t: string): void {
+  if ((b.tags ?? []).includes(t)) return
+  const set = new Set(b.tags ?? [])
+  set.add(t)
+  bridge.updateBook(b.id, { tags: [...set] })
+}
+
 // ---- 年度目标 ----
 const editingGoal = ref(false)
 const goalForm = reactive({ yearlyTarget: 12, dailyTarget: 30 })
@@ -535,6 +555,9 @@ void openGoalEditor
 .bsf-tag-input:focus { outline: none; border-color: rgba(var(--accent-rgb), 0.5); }
 .bsf-tag-add { border: 1px dashed rgba(var(--accent-rgb), 0.35); background: transparent; color: rgba(var(--accent-rgb), 0.6); cursor: pointer; font-size: 11px; line-height: 1; padding: 1px 6px; border-radius: 6px; }
 .bsf-tag-add:hover { border-color: rgba(var(--accent-rgb), 0.6); color: var(--accent); }
+.bsf-tag-quick { border: 1px solid rgba(var(--accent-rgb), 0.3); background: rgba(var(--accent-rgb), 0.08); color: var(--accent); cursor: pointer; font-size: 9px; line-height: 1; padding: 2px 7px; border-radius: 6px; font-family: inherit; }
+.bsf-tag-quick:hover:not(:disabled) { background: rgba(var(--accent-rgb), 0.18); border-color: rgba(var(--accent-rgb), 0.5); }
+.bsf-tag-quick:disabled { opacity: 0.35; cursor: not-allowed; }
 
 /* 标签筛选条 */
 .bsf-tagbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
