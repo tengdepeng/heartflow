@@ -172,6 +172,11 @@ export function useReadingBridge() {
     return hall.updateBookStatus(id, status)
   }
 
+  /** 通用书籍更新（书架灵活标签等扩展字段走此通道） */
+  function updateBook(id: string, patch: Partial<Book>): boolean {
+    return hall.updateBook(id, patch)
+  }
+
   function addQuote(bookId: string, text: string, page?: number, chapter?: string, note?: string) {
     return hall.addQuote(bookId, text, page, chapter, note)
   }
@@ -291,6 +296,7 @@ export function useReadingBridge() {
     setBookProgress,
     flowHighlightToStudy,
     updateBookStatus,
+    updateBook,
     addQuote,
     rateBook,
     recordSession,

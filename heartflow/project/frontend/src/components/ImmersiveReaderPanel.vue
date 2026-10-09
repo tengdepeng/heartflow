@@ -38,6 +38,34 @@
           :title="fullscreen ? '退出沉浸' : '沉浸全屏'"
           @click="fullscreen = !fullscreen"
         >{{ fullscreen ? '退出' : '沉浸' }}</button>
+        <button
+          v-if="prefs.mode === 'scroll'"
+          class="ird-icon-btn"
+          :class="{ active: autoScrollPlaying }"
+          :title="autoScrollPlaying ? '暂停自动滚动' : '自动滚动（免手持阅读）'"
+          @click="toggleAutoScroll"
+        >{{ autoScrollPlaying ? '暂停' : '自动' }}</button>
+        <button
+          class="ird-icon-btn"
+          :class="{ active: gestureOpen }"
+          title="手势自定义（点按 / 滑动动作可配）"
+          @click="gestureOpen = !gestureOpen"
+        >手势</button>
+      </div>
+    </div>
+
+    <!-- 手势自定义面板 -->
+    <div v-if="gestureOpen" class="ird-gesture-pop">
+      <div class="ird-gesture-pop-title">手势自定义</div>
+      <div v-for="s in READER_GESTURE_SLOTS" :key="s.id" class="ird-gesture-row">
+        <span class="ird-gesture-label">{{ s.label }}</span>
+        <select
+          class="ird-gesture-select"
+          :value="prefs.gestures[s.id]"
+          @change="setGesture(s.id, ($event.target as HTMLSelectElement).value as ReaderGestureAction)"
+        >
+          <option v-for="a in READER_GESTURE_ACTIONS" :key="a.id" :value="a.id">{{ a.label }}</option>
+        </select>
       </div>
     </div>
 
@@ -52,7 +80,27 @@
           :style="{ background: t.bg, borderColor: t.accent }"
           :title="t.label"
           @click="setPref('themeId', t.id)"
-        ><span class="ird-theme-dot" :style="{ background: t.text }"></span></button>
+        ><span class="ird-theme-dot" :style="{ background: t.text }"></span>        </button>
+      </div>
+      <div class="ird-layouts" role="group" aria-label="排版方向">
+        <button
+          v-for="l in READER_LAYOUTS"
+          :key="l.id"
+          class="ird-mode"
+          :class="{ active: prefs.layout === l.id }"
+          :title="l.hint"
+          @click="setLayout(l.id)"
+        >{{ l.label }}</button>
+        <template v-if="prefs.layout === 'vertical'">
+          <button
+            v-for="d in verticalDirEntries"
+            :key="d.id"
+            class="ird-mode ird-sub"
+            :class="{ active: prefs.verticalDir === d.id }"
+            :title="d.hint"
+            @click="setPref('verticalDir', d.id)"
+          >{{ d.label }}</button>
+        </template>
       </div>
       <div class="ird-steppers">
         <div class="ird-stepper">
@@ -65,7 +113,12 @@
           <span class="ird-step-val">{{ prefs.lineHeight.toFixed(1) }}</span>
           <button class="ird-step" @click="bumpLine(0.1)">行+</button>
         </div>
-        <button class="ird-reset" title="恢复默认" @click="reset">重置</button>
+        <div v-if="prefs.mode === 'scroll'" class="ird-stepper">
+          <button class="ird-step" @click="bumpAutoScroll(-10)">慢</button>
+          <span class="ird-step-val">{{ prefs.autoScrollSpeed }}</span>
+          <button class="ird-step" @click="bumpAutoScroll(10)">快</button>
+        </div>
+        <button class="ird-reset" title="恢复默认" @click="doReset">重置</button>
       </div>
     </div>
 
@@ -73,11 +126,14 @@
     <div
       ref="scrollerRef"
       class="ird-surface"
-      :class="`mode-${prefs.mode}`"
-      :style="{ fontSize: prefs.fontSize + 'px', lineHeight: prefs.lineHeight }"
+      :class="surfaceClass"
+      :style="surfaceStyle"
       tabindex="0"
       @mouseup="emit('text-select')"
       @scroll="onScroll"
+      @wheel.passive="onWheel"
+      @touchstart.passive="onTouchStart"
+      @touchend.passive="onTouchEnd"
     >
       <!-- 翻页动画容器：翻页模式下按页重建以触发方向动画 -->
       <div class="ird-page" :class="turnClass" :key="pageKey">
@@ -114,21 +170,23 @@
         </div>
         <div v-if="!visibleParagraphs.length" class="ird-empty">暂无正文</div>
       </div>
-      <!-- 翻页模式：左右点击热区（不遮挡中段摘录点击） -->
+      <!-- 翻页模式：左右点击热区（受手势自定义驱动；不遮挡中段摘录点击） -->
       <template v-if="prefs.mode === 'paged'">
         <button
+          v-if="prefs.gestures.tapLeft !== 'none'"
           class="ird-hotzone ird-hotzone-prev"
-          :disabled="currentPage <= 0"
-          aria-label="上一页"
-          title="上一页"
-          @click="goPage(-1)"
+          :disabled="hotzoneDisabled('tapLeft')"
+          aria-label="左区手势"
+          title="左侧点按"
+          @click="handleGesture('tapLeft')"
         ><svg class="ird-hotzone-glyph" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></button>
         <button
+          v-if="prefs.gestures.tapRight !== 'none'"
           class="ird-hotzone ird-hotzone-next"
-          :disabled="currentPage >= totalPages - 1"
-          aria-label="下一页"
-          title="下一页"
-          @click="goPage(1)"
+          :disabled="hotzoneDisabled('tapRight')"
+          aria-label="右区手势"
+          title="右侧点按"
+          @click="handleGesture('tapRight')"
         ><svg class="ird-hotzone-glyph" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></button>
       </template>
     </div>
@@ -165,10 +223,15 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, watch, nextTick, onMounted, onBeforeUnmount } from 'vue'
+import { ref, computed, watch, nextTick, onMounted, onBeforeUnmount, type CSSProperties } from 'vue'
 import {
   useImmersiveReader,
   READER_THEMES,
+  READER_LAYOUTS,
+  READER_VERTICAL_DIRS,
+  READER_GESTURE_SLOTS,
+  READER_GESTURE_ACTIONS,
+  clampAutoScrollSpeed,
   charsPerPageFor,
   countChars,
   paginateParagraphs,
@@ -179,7 +242,13 @@ import {
   clampFontSize,
   clampLineHeight,
 } from '../modules/reading/immersive-reader'
-import type { ReaderMode } from '../modules/reading/immersive-reader'
+import type {
+  ReaderMode,
+  ReaderLayout,
+  ReaderVerticalDir,
+  ReaderGestureSlot,
+  ReaderGestureAction,
+} from '../modules/reading/immersive-reader'
 import type { ParagraphAnnotation } from '../modules/reading/annotation-layer'
 import type { Excerpt } from '../modules/reading/reading-content'
 
@@ -217,6 +286,33 @@ const { prefs, theme, setPref, reset } = useImmersiveReader()
 const fullscreen = ref(false)
 const currentPage = ref(0)
 const scrollerRef = ref<HTMLElement | null>(null)
+
+// ---- 排版方向 · 自动滚动 · 手势自定义（静读天下式） ----
+const autoScrollPlaying = ref(false)
+const gestureOpen = ref(false)
+const autoScrollRaf = ref<number | undefined>(undefined)
+const autoScrollLast = ref(0)
+const touchStartX = ref(0)
+const touchStartY = ref(0)
+
+const surfaceClass = computed(() => [`mode-${prefs.value.mode}`, `layout-${prefs.value.layout}`])
+const surfaceStyle = computed<CSSProperties>(() => ({
+  fontSize: prefs.value.fontSize + 'px',
+  lineHeight: prefs.value.lineHeight,
+  writingMode:
+    prefs.value.layout === 'vertical'
+      ? prefs.value.verticalDir === 'rl'
+        ? 'vertical-rl'
+        : 'vertical-lr'
+      : 'horizontal-tb',
+}))
+const verticalDirEntries = computed(() =>
+  (Object.keys(READER_VERTICAL_DIRS) as ReaderVerticalDir[]).map((id) => ({
+    id,
+    label: READER_VERTICAL_DIRS[id].label,
+    hint: READER_VERTICAL_DIRS[id].hint,
+  })),
+)
 
 // 翻页方向（驱动仿真翻页动画）
 const turnDir = ref<'next' | 'prev'>('next')
@@ -405,7 +501,10 @@ function onKeydown(e: KeyboardEvent): void {
 }
 
 function scrollSurfaceTop(): void {
-  if (scrollerRef.value) scrollerRef.value.scrollTop = 0
+  const scroller = scrollerRef.value
+  if (!scroller) return
+  if (prefs.value.layout === 'vertical') scroller.scrollLeft = 0
+  else scroller.scrollTop = 0
 }
 
 function scrollToParagraph(idx: number): void {
@@ -413,7 +512,9 @@ function scrollToParagraph(idx: number): void {
   if (!scroller) return
   const ps = scroller.querySelectorAll('p')
   const target = ps[idx] as HTMLElement | undefined
-  if (target) scroller.scrollTop = target.offsetTop
+  if (!target) return
+  if (prefs.value.layout === 'vertical') scroller.scrollLeft = target.offsetLeft
+  else scroller.scrollTop = target.offsetTop
 }
 
 function goPage(delta: number): void {
@@ -453,13 +554,142 @@ function onScroll(): void {
   if (prefs.value.mode !== 'scroll' || !scrollerRef.value) return
   const scroller = scrollerRef.value
   const ps = scroller.querySelectorAll('p')
+  const isVertical = prefs.value.layout === 'vertical'
   let idx = 0
   for (let i = 0; i < ps.length; i++) {
-    if ((ps[i] as HTMLElement).offsetTop - scroller.scrollTop <= 4) idx = i
+    const off = isVertical
+      ? (ps[i] as HTMLElement).offsetLeft - scroller.scrollLeft
+      : (ps[i] as HTMLElement).offsetTop - scroller.scrollTop
+    if (off <= 4) idx = i
     else break
   }
   currentPage.value = pageForParagraph(pages.value, idx)
   emit('progress', idx)
+}
+
+// ---- 排版方向（横板 / 竖板） ----
+
+function setLayout(layout: ReaderLayout): void {
+  if (layout === prefs.value.layout) return
+  setPref('layout', layout)
+}
+
+function bumpAutoScroll(delta: number): void {
+  setPref('autoScrollSpeed', clampAutoScrollSpeed(prefs.value.autoScrollSpeed + delta))
+}
+
+function setGesture(slot: ReaderGestureSlot, action: ReaderGestureAction): void {
+  setPref('gestures', { ...prefs.value.gestures, [slot]: action })
+}
+
+function hotzoneDisabled(slot: ReaderGestureSlot): boolean {
+  const action = prefs.value.gestures[slot]
+  if (action === 'prev') return currentPage.value <= 0
+  if (action === 'next') return currentPage.value >= totalPages.value - 1
+  return false
+}
+
+// ---- 自动滚动（免手持阅读，仅滚动模式） ----
+
+function toggleAutoScroll(): void {
+  if (prefs.value.mode !== 'scroll') return
+  if (autoScrollPlaying.value) stopAutoScroll()
+  else startAutoScroll()
+}
+
+function startAutoScroll(): void {
+  if (autoScrollPlaying.value) return
+  autoScrollPlaying.value = true
+  autoScrollLast.value = performance.now()
+  autoScrollRaf.value = requestAnimationFrame(autoScrollLoop)
+}
+
+function stopAutoScroll(): void {
+  autoScrollPlaying.value = false
+  if (autoScrollRaf.value !== undefined) {
+    cancelAnimationFrame(autoScrollRaf.value)
+    autoScrollRaf.value = undefined
+  }
+}
+
+function autoScrollLoop(ts: number): void {
+  if (!autoScrollPlaying.value) return
+  const scroller = scrollerRef.value
+  const dt = ts - autoScrollLast.value
+  autoScrollLast.value = ts
+  if (scroller && dt > 0) {
+    const step = (prefs.value.autoScrollSpeed * dt) / 1000
+    const isVertical = prefs.value.layout === 'vertical'
+    if (isVertical) scroller.scrollLeft += step
+    else scroller.scrollTop += step
+    const atEnd = isVertical
+      ? scroller.scrollLeft >= scroller.scrollWidth - scroller.clientWidth - 1
+      : scroller.scrollTop >= scroller.scrollHeight - scroller.clientHeight - 1
+    if (atEnd) {
+      stopAutoScroll()
+      return
+    }
+  }
+  autoScrollRaf.value = requestAnimationFrame(autoScrollLoop)
+}
+
+// ---- 手势动作分发 ----
+
+function pageOrScrollViewport(dir: number): void {
+  if (prefs.value.mode === 'paged') {
+    goPage(dir)
+    return
+  }
+  const scroller = scrollerRef.value
+  if (!scroller) return
+  const isVertical = prefs.value.layout === 'vertical'
+  const viewport = isVertical ? scroller.clientWidth : scroller.clientHeight
+  const delta = dir * Math.max(40, viewport * 0.9)
+  if (isVertical) scroller.scrollLeft = Math.max(0, Math.min(scroller.scrollWidth - scroller.clientWidth, scroller.scrollLeft + delta))
+  else scroller.scrollTop = Math.max(0, Math.min(scroller.scrollHeight - scroller.clientHeight, scroller.scrollTop + delta))
+}
+
+function handleGesture(slot: ReaderGestureSlot): void {
+  const action = prefs.value.gestures[slot]
+  if (action === 'none') return
+  if (action === 'fullscreen') {
+    fullscreen.value = !fullscreen.value
+    return
+  }
+  if (action === 'autoscroll') {
+    toggleAutoScroll()
+    return
+  }
+  if (action === 'prev') pageOrScrollViewport(-1)
+  else if (action === 'next') pageOrScrollViewport(1)
+}
+
+function onWheel(): void {
+  if (autoScrollPlaying.value) stopAutoScroll()
+}
+
+function onTouchStart(e: TouchEvent): void {
+  const t = e.changedTouches[0]
+  if (t) {
+    touchStartX.value = t.clientX
+    touchStartY.value = t.clientY
+  }
+  if (autoScrollPlaying.value) stopAutoScroll()
+}
+
+function onTouchEnd(e: TouchEvent): void {
+  const t = e.changedTouches[0]
+  if (!t) return
+  const dx = t.clientX - touchStartX.value
+  const dy = t.clientY - touchStartY.value
+  if (Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 30) {
+    handleGesture(dy < 0 ? 'swipeUp' : 'swipeDown')
+  }
+}
+
+function doReset(): void {
+  stopAutoScroll()
+  reset()
 }
 
 function onParagraphClick(idx: number, text: string): void {
@@ -496,6 +726,7 @@ onMounted(() => {
 })
 onBeforeUnmount(() => {
   if (clockTimer !== undefined) window.clearInterval(clockTimer)
+  stopAutoScroll()
 })
 </script>
 
@@ -731,6 +962,63 @@ onBeforeUnmount(() => {
 .ird-surface.mode-paged {
   overflow: hidden;
   perspective: 1400px;
+}
+
+/* 竖排：滚动模式改为横向滚动；翻页模式栏高撑满、超出裁切为「一页之宽」 */
+.ird-surface.layout-vertical.mode-scroll {
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+.ird-surface.layout-vertical.mode-paged .ird-page {
+  height: 100%;
+}
+
+/* ---- 排版方向切换 ---- */
+.ird-layouts {
+  display: flex;
+  border-radius: 8px;
+  padding: 2px;
+  background: color-mix(in srgb, var(--ird-text, #2f2a24) 8%, transparent);
+  flex-wrap: wrap;
+}
+.ird-mode.ird-sub {
+  font-size: 11px;
+  padding: 3px 9px;
+}
+
+/* ---- 手势自定义面板 ---- */
+.ird-gesture-pop {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 14px;
+  border-bottom: 1px solid color-mix(in srgb, var(--ird-text, #2f2a24) 8%, transparent);
+  background: color-mix(in srgb, var(--ird-text, #2f2a24) 4%, transparent);
+}
+.ird-gesture-pop-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ird-text, #2f2a24);
+}
+.ird-gesture-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.ird-gesture-label {
+  font-size: 12px;
+  color: var(--ird-muted, #8a8375);
+}
+.ird-gesture-select {
+  font-family: inherit;
+  font-size: 12px;
+  padding: 3px 6px;
+  border-radius: 6px;
+  border: 1px solid color-mix(in srgb, var(--ird-text, #2f2a24) 16%, transparent);
+  background: transparent;
+  color: var(--ird-text, #2f2a24);
+  cursor: pointer;
 }
 
 .ird-surface:focus {

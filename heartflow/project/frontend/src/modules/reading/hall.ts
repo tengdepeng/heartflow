@@ -178,11 +178,34 @@ export function useReadingHall() {
     return true
   }
 
+  /** 通用书籍更新：合并补丁字段并持久化（书架灵活标签等扩展字段走此通道） */
+  function updateBook(id: string, patch: Partial<Book>): boolean {
+    const book = books.value.find(b => b.id === id)
+    if (!book) return false
+    const next: Book = { ...book, ...patch }
+    if (patch.tags) {
+      // 标签去空、去重、保持首次顺序
+      const seen = new Set<string>()
+      const tags: string[] = []
+      for (const t of patch.tags) {
+        const v = t.trim()
+        if (v && !seen.has(v)) {
+          seen.add(v)
+          tags.push(v)
+        }
+      }
+      next.tags = tags
+    }
+    books.value = books.value.map(b => (b.id === id ? next : b))
+    saveBooks(books.value)
+    return true
+  }
+
   return {
     books, sessions, readingGoal,
     addBook, addBookFromText, updateBookStatus, addQuote, rateBook, getBooksByStatus,
     recordSession, getReadingStats, setBookProgress,
     updateGoal, getGoalProgress,
-    removeBook,
+    removeBook, updateBook,
   }
 }

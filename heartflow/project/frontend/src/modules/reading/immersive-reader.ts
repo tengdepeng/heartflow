@@ -20,6 +20,87 @@ export const READER_PREFS_KEY = 'hf:reading:reader_prefs'
 /** 翻页（一屏一页，可点击翻页）/ 滚动（连续滚动） */
 export type ReaderMode = 'paged' | 'scroll'
 
+// ---- 排版方向（静读天下式：横板 / 竖板） ----
+
+/** 排版方向：横板（文字从左往右、逐行向下）/ 竖板（文字自上而下、逐栏排列） */
+export type ReaderLayout = 'horizontal' | 'vertical'
+
+/** 竖板栏方向：自左向右（现代）/ 自右向左（传统线装） */
+export type ReaderVerticalDir = 'lr' | 'rl'
+
+export const READER_LAYOUTS: { id: ReaderLayout; label: string; hint: string }[] = [
+  { id: 'horizontal', label: '横板', hint: '文字从左往右，逐行向下' },
+  { id: 'vertical', label: '竖板', hint: '文字自上而下，逐栏排列' },
+]
+
+export const READER_VERTICAL_DIRS: Record<ReaderVerticalDir, { label: string; hint: string }> = {
+  lr: { label: '自左向右', hint: '栏从左往右排列（现代竖排）' },
+  rl: { label: '自右向左', hint: '栏从右往左排列（传统线装）' },
+}
+
+// ---- 自动滚动（静读天下招牌：hands-free 阅读） ----
+
+export const AUTO_SCROLL_SPEED_MIN = 10
+export const AUTO_SCROLL_SPEED_MAX = 120
+export const DEFAULT_AUTO_SCROLL_SPEED = 30
+
+export function clampAutoScrollSpeed(v: number): number {
+  if (!Number.isFinite(v)) return DEFAULT_AUTO_SCROLL_SPEED
+  return Math.max(AUTO_SCROLL_SPEED_MIN, Math.min(AUTO_SCROLL_SPEED_MAX, Math.round(v)))
+}
+
+// ---- 手势自定义（点按 / 滑动动作可配） ----
+
+/** 手势槽位：左右点击热区 + 上下滑动（触屏） */
+export type ReaderGestureSlot = 'tapLeft' | 'tapRight' | 'swipeUp' | 'swipeDown'
+
+/** 手势可绑定动作 */
+export type ReaderGestureAction = 'prev' | 'next' | 'fullscreen' | 'autoscroll' | 'none'
+
+export const READER_GESTURE_SLOTS: { id: ReaderGestureSlot; label: string }[] = [
+  { id: 'tapLeft', label: '左侧点按' },
+  { id: 'tapRight', label: '右侧点按' },
+  { id: 'swipeUp', label: '上滑' },
+  { id: 'swipeDown', label: '下滑' },
+]
+
+export const READER_GESTURE_ACTIONS: { id: ReaderGestureAction; label: string }[] = [
+  { id: 'prev', label: '上一页/上滚' },
+  { id: 'next', label: '下一页/下滚' },
+  { id: 'fullscreen', label: '切换沉浸' },
+  { id: 'autoscroll', label: '切换自动滚动' },
+  { id: 'none', label: '无' },
+]
+
+export interface ReaderGestureMap {
+  tapLeft: ReaderGestureAction
+  tapRight: ReaderGestureAction
+  swipeUp: ReaderGestureAction
+  swipeDown: ReaderGestureAction
+}
+
+export const DEFAULT_GESTURE_MAP: ReaderGestureMap = {
+  tapLeft: 'prev',
+  tapRight: 'next',
+  swipeUp: 'none',
+  swipeDown: 'none',
+}
+
+/** 归一化手势映射：剔除未知槽位/动作，缺位补默认 */
+export function normalizeGestures(raw: unknown): ReaderGestureMap {
+  const o = raw && typeof raw === 'object' ? (raw as Partial<ReaderGestureMap>) : {}
+  const validActions: ReaderGestureAction[] = ['prev', 'next', 'fullscreen', 'autoscroll', 'none']
+  const slotIds: ReaderGestureSlot[] = ['tapLeft', 'tapRight', 'swipeUp', 'swipeDown']
+  const out = { ...DEFAULT_GESTURE_MAP }
+  for (const slot of slotIds) {
+    const v = (o as Record<string, unknown>)[slot]
+    if (validActions.includes(v as ReaderGestureAction)) {
+      out[slot] = v as ReaderGestureAction
+    }
+  }
+  return out
+}
+
 // ---- 主题（背景四色盘） ----
 
 export interface ReaderTheme {
@@ -62,6 +143,14 @@ export interface ReaderPrefs {
   themeId: string
   /** 阅读速度（字/分），用于剩余时间估算 */
   charsPerMinute: number
+  /** 排版方向：横板 / 竖板 */
+  layout: ReaderLayout
+  /** 竖板栏方向（仅 layout=vertical 生效）：自左向右 / 自右向左 */
+  verticalDir: ReaderVerticalDir
+  /** 自动滚动速度（px/秒，仅滚动模式生效） */
+  autoScrollSpeed: number
+  /** 手势自定义映射 */
+  gestures: ReaderGestureMap
 }
 
 export const FONT_SIZE_MIN = 14
@@ -76,6 +165,10 @@ export const DEFAULT_READER_PREFS: ReaderPrefs = {
   lineHeight: 1.8,
   themeId: DEFAULT_READER_THEME_ID,
   charsPerMinute: DEFAULT_CHARS_PER_MINUTE,
+  layout: 'horizontal',
+  verticalDir: 'lr',
+  autoScrollSpeed: DEFAULT_AUTO_SCROLL_SPEED,
+  gestures: { ...DEFAULT_GESTURE_MAP },
 }
 
 export function clampFontSize(v: number): number {
@@ -198,6 +291,12 @@ function normalize(raw: Partial<ReaderPrefs> | null | undefined): ReaderPrefs {
       typeof raw.charsPerMinute === 'number' && raw.charsPerMinute > 0
         ? raw.charsPerMinute
         : d.charsPerMinute,
+    layout: raw.layout === 'horizontal' || raw.layout === 'vertical' ? raw.layout : d.layout,
+    verticalDir: raw.verticalDir === 'lr' || raw.verticalDir === 'rl' ? raw.verticalDir : d.verticalDir,
+    autoScrollSpeed: clampAutoScrollSpeed(
+      typeof raw.autoScrollSpeed === 'number' ? raw.autoScrollSpeed : d.autoScrollSpeed,
+    ),
+    gestures: normalizeGestures(raw.gestures),
   }
 }
 

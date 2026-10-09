@@ -211,3 +211,56 @@ describe('useImmersiveReader 偏好读写', () => {
     expect(mockSetKV).toHaveBeenLastCalledWith(m.READER_PREFS_KEY, m.DEFAULT_READER_PREFS)
   })
 })
+
+describe('排版方向 / 自动滚动 / 手势（静读天下式）', () => {
+  beforeEach(() => {
+    vi.resetModules()
+    vi.clearAllMocks()
+    for (const k of Object.keys(store)) delete store[k]
+    mockGetKV.mockImplementation((key: string, fallback: unknown) =>
+      key in store ? store[key] : fallback,
+    )
+  })
+
+  it('常量与默认值齐备', async () => {
+    const m = await loadEngine()
+    expect(m.READER_LAYOUTS.map((l) => l.id)).toEqual(['horizontal', 'vertical'])
+    expect(Object.keys(m.READER_VERTICAL_DIRS)).toEqual(['lr', 'rl'])
+    expect(m.DEFAULT_READER_PREFS.layout).toBe('horizontal')
+    expect(m.DEFAULT_READER_PREFS.verticalDir).toBe('lr')
+    expect(m.DEFAULT_READER_PREFS.autoScrollSpeed).toBe(m.DEFAULT_AUTO_SCROLL_SPEED)
+    expect(m.DEFAULT_READER_PREFS.gestures).toEqual(m.DEFAULT_GESTURE_MAP)
+  })
+
+  it('clampAutoScrollSpeed 夹取 10~120 并取整', async () => {
+    const m = await loadEngine()
+    expect(m.clampAutoScrollSpeed(5)).toBe(m.AUTO_SCROLL_SPEED_MIN)
+    expect(m.clampAutoScrollSpeed(999)).toBe(m.AUTO_SCROLL_SPEED_MAX)
+    expect(m.clampAutoScrollSpeed(33.7)).toBe(34)
+    expect(m.clampAutoScrollSpeed(Number.NaN)).toBe(m.DEFAULT_AUTO_SCROLL_SPEED)
+  })
+
+  it('normalizeGestures 剔除未知槽位/动作并补默认', async () => {
+    const m = await loadEngine()
+    expect(m.normalizeGestures(null)).toEqual(m.DEFAULT_GESTURE_MAP)
+    expect(
+      m.normalizeGestures({ tapLeft: 'bogus', tapRight: 'next', swipeUp: 'prev' }),
+    ).toEqual({ ...m.DEFAULT_GESTURE_MAP, tapRight: 'next', swipeUp: 'prev' })
+  })
+
+  it('存储中的新字段被归一化', async () => {
+    store['hf:reading:reader_prefs'] = {
+      layout: 'sideways',
+      verticalDir: 'zz',
+      autoScrollSpeed: 9999,
+      gestures: { tapLeft: 'fullscreen', swipeDown: 'ghost' },
+    }
+    const m = await loadEngine()
+    const { prefs } = m.useImmersiveReader()
+    expect(prefs.value.layout).toBe(m.DEFAULT_READER_PREFS.layout)
+    expect(prefs.value.verticalDir).toBe(m.DEFAULT_READER_PREFS.verticalDir)
+    expect(prefs.value.autoScrollSpeed).toBe(m.AUTO_SCROLL_SPEED_MAX)
+    expect(prefs.value.gestures.tapLeft).toBe('fullscreen')
+    expect(prefs.value.gestures.swipeDown).toBe(m.DEFAULT_GESTURE_MAP.swipeDown)
+  })
+})

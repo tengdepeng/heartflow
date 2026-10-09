@@ -74,10 +74,29 @@
       </label>
     </div>
 
+    <!-- 标签筛选条（静读天下式灵活标签：按标签横向过滤两个视图） -->
+    <div v-if="allTagList.length" class="bsf-tagbar">
+      <button
+        type="button"
+        class="bsf-tagchip"
+        :class="{ active: activeTag === '' }"
+        @click="activeTag = ''"
+      >全部 {{ visibleBooks.length }}</button>
+      <button
+        v-for="t in allTagList"
+        :key="t.tag"
+        type="button"
+        class="bsf-tagchip"
+        :class="{ active: activeTag === t.tag }"
+        :title="`按标签「${t.tag}」过滤`"
+        @click="activeTag = activeTag === t.tag ? '' : t.tag"
+      >{{ t.tag }} {{ t.count }}</button>
+    </div>
+
     <!-- 封面网格视图 -->
     <ShelfGridPanel
       v-if="shelfPrefs.view === 'grid'"
-      :books="visibleBooks"
+      :books="tagFilteredBooks"
       :pinned-ids="shelfPinned"
       :private-ids="shelfPrivate"
       :sort="shelfPrefs.sort"
@@ -85,6 +104,7 @@
       @open-reading="openReadingById"
       @toggle-pin="togglePin"
       @toggle-private="togglePrivate"
+      @update-tags="onUpdateTags"
     />
 
     <!-- 列表分区视图 -->
@@ -114,8 +134,20 @@
               <template v-if="b.totalPages"> · {{ b.currentPage }}/{{ b.totalPages }} 页</template>
               <template v-if="b.totalReadingTime"> · 已读 {{ b.totalReadingTime }} 分</template>
             </div>
-            <div v-if="b.tags.length" class="bsf-tags">
-              <span v-for="t in b.tags" :key="t" class="bsf-tag">{{ t }}</span>
+            <div class="bsf-tags">
+              <span v-for="t in b.tags" :key="t" class="bsf-tag">
+                {{ t }}<button class="bsf-tag-x" type="button" :title="`移除标签 ${t}`" @click.stop="removeTag(b, t)">×</button>
+              </span>
+              <input
+                v-if="tagEditId === b.id"
+                v-model="tagDraft"
+                class="bsf-tag-input"
+                type="text"
+                placeholder="加标签"
+                @keyup.enter="commitTag(b)"
+                @blur="commitTag(b)"
+              />
+              <button v-else class="bsf-tag-add" type="button" title="添加标签" @click.stop="startTagEdit(b.id)">＋</button>
             </div>
           </div>
 
@@ -195,6 +227,8 @@ import {
   useShelfOrganizer,
   orderBooks,
   SHELF_SORT_META,
+  allTags,
+  booksWithTag,
 } from '../modules/reading/shelf-organizer'
 import type { ShelfSort, ShelfView } from '../modules/reading/shelf-organizer'
 import type { Book, ReadingStatus } from '../modules/reading/types'
@@ -229,12 +263,24 @@ function openReadingById(id: string): void {
   emit('open-reading', id)
 }
 
+// 网格卡片标签编辑回写引擎（updateBook 经 hall 持久化）
+function onUpdateTags(id: string, tags: string[]): void {
+  bridge.updateBook(id, { tags })
+}
+
 /** 私密过滤后的可见书目（showPrivate 关闭时隐藏私密藏书） */
 const visibleBooks = computed(() => {
   if (shelfPrefs.value.showPrivate) return books.value
   const priv = new Set(shelfPrivate.value)
   return books.value.filter((b) => !priv.has(b.id))
 })
+
+// ---- 标签筛选（静读天下式灵活标签） ----
+const activeTag = ref('')
+const tagFilteredBooks = computed(() =>
+  activeTag.value ? booksWithTag(visibleBooks.value, activeTag.value) : visibleBooks.value,
+)
+const allTagList = computed(() => allTags(visibleBooks.value))
 
 /** 被隐藏的私密藏书数量（供提示文案） */
 const hiddenPrivate = computed(() => {
@@ -250,7 +296,7 @@ const listByStatus = computed<Record<ReadingStatus, Book[]>>(() => {
   const out = {} as Record<ReadingStatus, Book[]>
   for (const st of STATUS_ORDER) {
     out[st] = orderBooks(
-      visibleBooks.value.filter((b) => b.status === st),
+      tagFilteredBooks.value.filter((b) => b.status === st),
       shelfPinned.value,
       shelfPrefs.value.sort,
     )
@@ -320,6 +366,29 @@ function onRemove(b: Book) {
 // 打开逐书阅读器（由父组件 ReadingHall 接管加载正文 + 续读定位）
 function openReading(b: Book) {
   emit('open-reading', b.id)
+}
+
+// ---- 列表态标签编辑（静读天下式灵活标签，与网格卡片同语义） ----
+const tagEditId = ref('')
+const tagDraft = ref('')
+
+function startTagEdit(id: string): void {
+  tagEditId.value = id
+  tagDraft.value = ''
+}
+
+function removeTag(b: Book, t: string): void {
+  bridge.updateBook(b.id, { tags: (b.tags ?? []).filter((x) => x !== t) })
+}
+
+function commitTag(b: Book): void {
+  const tokens = tagDraft.value.split(/[,，\s]+/).map((s) => s.trim()).filter(Boolean)
+  tagEditId.value = ''
+  tagDraft.value = ''
+  if (!tokens.length) return
+  const set = new Set(b.tags ?? [])
+  for (const t of tokens) set.add(t)
+  bridge.updateBook(b.id, { tags: [...set] })
 }
 
 // ---- 年度目标 ----
@@ -458,8 +527,20 @@ void openGoalEditor
 .bsf-book-main { flex: 1; min-width: 180px; display: flex; flex-direction: column; gap: 3px; }
 .bsf-book-title { font-size: 14px; color: rgba(var(--text-primary-rgb), 0.9); }
 .bsf-book-meta { font-size: 11px; color: rgba(var(--text-primary-rgb), 0.4); }
-.bsf-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 2px; }
-.bsf-tag { font-size: 9px; padding: 2px 8px; border-radius: 6px; background: rgba(var(--accent-rgb), 0.1); color: rgba(var(--text-primary-rgb), 0.6); }
+.bsf-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 2px; align-items: center; }
+.bsf-tag { font-size: 9px; padding: 2px 7px; border-radius: 6px; background: rgba(var(--accent-rgb), 0.1); color: rgba(var(--text-primary-rgb), 0.6); display: inline-flex; align-items: center; gap: 2px; }
+.bsf-tag-x { border: none; background: transparent; color: inherit; cursor: pointer; font-size: 11px; line-height: 1; padding: 0 0 0 2px; opacity: 0.55; }
+.bsf-tag-x:hover { opacity: 1; color: #c46a5a; }
+.bsf-tag-input { width: 64px; font-size: 9px; padding: 1px 5px; border-radius: 6px; border: 1px solid rgba(var(--accent-rgb), 0.25); background: rgba(0,0,0,0.22); color: var(--text-high); font-family: inherit; }
+.bsf-tag-input:focus { outline: none; border-color: rgba(var(--accent-rgb), 0.5); }
+.bsf-tag-add { border: 1px dashed rgba(var(--accent-rgb), 0.35); background: transparent; color: rgba(var(--accent-rgb), 0.6); cursor: pointer; font-size: 11px; line-height: 1; padding: 1px 6px; border-radius: 6px; }
+.bsf-tag-add:hover { border-color: rgba(var(--accent-rgb), 0.6); color: var(--accent); }
+
+/* 标签筛选条 */
+.bsf-tagbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.bsf-tagchip { display: inline-flex; align-items: center; gap: 4px; padding: 4px 11px; border-radius: 14px; border: 1px solid rgba(var(--accent-rgb), 0.14); background: transparent; color: rgba(var(--text-primary-rgb), 0.5); font-size: 11px; font-family: inherit; cursor: pointer; transition: all 0.2s; }
+.bsf-tagchip:hover { background: rgba(var(--accent-rgb), 0.06); }
+.bsf-tagchip.active { border-color: rgba(var(--accent-rgb), 0.45); background: rgba(var(--accent-rgb), 0.12); color: var(--accent); }
 
 .bsf-book-side { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .bsf-stars { display: inline-flex; gap: 1px; }

@@ -163,4 +163,49 @@ describe('BookShelfPanel 书架录入（接 hall 引擎）', () => {
     expect(w.text()).toContain('秘藏')
     expect(w.find('.bsf-hidden-note').exists()).toBe(false)
   })
+
+  it('标签筛选条按标签过滤书目', async () => {
+    bridge.addBook('三体', '刘慈欣', 300, ['科幻'])
+    bridge.addBook('活着', '余华', 200, ['现实'])
+    const w = mount(BookShelfPanel)
+    const chips = w.findAll('.bsf-tagchip')
+    expect(chips).toHaveLength(3) // 全部 + 科幻 + 现实
+
+    const sci = chips.find((c) => c.text().includes('科幻'))!
+    await sci.trigger('click')
+    await w.vm.$nextTick()
+    expect(w.text()).toContain('三体')
+    expect(w.text()).not.toContain('活着')
+  })
+
+  it('列表态点击＋添加标签写入引擎', async () => {
+    const book = bridge.addBook('三体', '刘慈欣', 300, [])
+    const w = mount(BookShelfPanel)
+    expect(w.find('.bsf-tag-add').exists()).toBe(true)
+    await w.find('.bsf-tag-add').trigger('click')
+    await w.vm.$nextTick()
+    const input = w.find('.bsf-tag-input')
+    await input.setValue('科幻')
+    await input.trigger('keyup', { key: 'Enter' })
+    await w.vm.$nextTick()
+    expect(bridge.books.value.find((b) => b.id === book.id)!.tags).toEqual(['科幻'])
+  })
+
+  it('网格态经 @update-tags 回写引擎', async () => {
+    const book = bridge.addBook('三体', '刘慈欣', 300, [])
+    const w = mount(BookShelfPanel)
+    const viewBtns = w.findAll('.bsf-view-btn')
+    await viewBtns[1].trigger('click') // 切到网格
+    await w.vm.$nextTick()
+
+    const grid = w.find('.sgp')
+    expect(grid.exists()).toBe(true)
+    await grid.find('.sgp-tag-add').trigger('click')
+    await w.vm.$nextTick()
+    const input = grid.find('.sgp-tag-input')
+    await input.setValue('经典')
+    await input.trigger('keyup', { key: 'Enter' })
+    await w.vm.$nextTick()
+    expect(bridge.books.value.find((b) => b.id === book.id)!.tags).toEqual(['经典'])
+  })
 })

@@ -189,8 +189,28 @@ export {
   BASE_CHARS_PER_PAGE,
   CHARS_PER_PAGE_MIN,
   CHARS_PER_PAGE_MAX,
+  READER_LAYOUTS,
+  READER_VERTICAL_DIRS,
+  AUTO_SCROLL_SPEED_MIN,
+  AUTO_SCROLL_SPEED_MAX,
+  DEFAULT_AUTO_SCROLL_SPEED,
+  clampAutoScrollSpeed,
+  READER_GESTURE_SLOTS,
+  READER_GESTURE_ACTIONS,
+  DEFAULT_GESTURE_MAP,
+  normalizeGestures,
 } from './immersive-reader'
-export type { ReaderMode, ReaderTheme, ReaderPrefs, ReaderPage } from './immersive-reader'
+export type {
+  ReaderMode,
+  ReaderTheme,
+  ReaderPrefs,
+  ReaderPage,
+  ReaderLayout,
+  ReaderVerticalDir,
+  ReaderGestureSlot,
+  ReaderGestureAction,
+  ReaderGestureMap,
+} from './immersive-reader'
 
 // ---- 书架整理面（INCR-522：视图/排序偏好 · 置顶 · 私密藏书 · 进度环数据） ----
 export {
@@ -203,6 +223,9 @@ export {
   orderBooks,
   shelfSections,
   shelfStats,
+  toggleBookTag,
+  allTags,
+  booksWithTag,
   SHELF_ORGANIZER_KEYS,
   DEFAULT_SHELF_PREFS,
   SHELF_SORT_META,

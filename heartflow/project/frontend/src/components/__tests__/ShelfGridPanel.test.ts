@@ -102,4 +102,31 @@ describe('ShelfGridPanel 封面网格', () => {
     expect(reads).toHaveLength(1)
     expect(reads[0].text()).toContain('阅读')
   })
+
+  it('无标签书也能点＋打开输入框并回车 emit update-tags', async () => {
+    const w = mount(ShelfGridPanel, {
+      props: { books: [mkBook('a', '三体', { tags: [] })] },
+    })
+    expect(w.find('.sgp-tag-add').exists()).toBe(true)
+    await w.find('.sgp-tag-add').trigger('click')
+    await w.vm.$nextTick()
+    const input = w.find('.sgp-tag-input')
+    expect(input.exists()).toBe(true)
+    await input.setValue('科幻')
+    await input.trigger('keyup', { key: 'Enter' })
+    await w.vm.$nextTick()
+    expect(w.emitted('update-tags')).toBeTruthy()
+    expect(w.emitted('update-tags')![0]).toEqual(['a', ['科幻']])
+  })
+
+  it('点击标签×向上 emit update-tags 移除该标签', async () => {
+    const w = mount(ShelfGridPanel, {
+      props: { books: [mkBook('a', '三体', { tags: ['科幻', '经典'] })] },
+    })
+    const xs = w.findAll('.sgp-tag-x')
+    expect(xs).toHaveLength(2)
+    await xs[0].trigger('click')
+    await w.vm.$nextTick()
+    expect(w.emitted('update-tags')![0]).toEqual(['a', ['经典']])
+  })
 })

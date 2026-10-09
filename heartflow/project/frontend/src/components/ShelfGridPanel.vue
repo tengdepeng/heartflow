@@ -39,6 +39,21 @@
           <div class="sgp-meta">
             <div class="sgp-name">{{ b.title }}</div>
             <div class="sgp-author">{{ b.author || '佚名' }}</div>
+            <div class="sgp-tags">
+              <span v-for="t in b.tags" :key="t" class="sgp-tag">
+                {{ t }}<button class="sgp-tag-x" type="button" :title="`移除标签 ${t}`" @click.stop="removeTag(b, t)">×</button>
+              </span>
+              <input
+                v-if="tagEditId === b.id"
+                v-model="tagDraft"
+                class="sgp-tag-input"
+                type="text"
+                placeholder="加标签，回车"
+                @keyup.enter="commitTag(b)"
+                @blur="commitTag(b)"
+              />
+              <button v-else class="sgp-tag-add" type="button" title="添加标签" @click.stop="startTagEdit(b.id)">＋</button>
+            </div>
           </div>
           <div class="sgp-actions">
             <button
@@ -95,6 +110,21 @@
           <div class="sgp-meta">
             <div class="sgp-name">{{ b.title }}</div>
             <div class="sgp-author">{{ b.author || '佚名' }}</div>
+            <div class="sgp-tags">
+              <span v-for="t in b.tags" :key="t" class="sgp-tag">
+                {{ t }}<button class="sgp-tag-x" type="button" :title="`移除标签 ${t}`" @click.stop="removeTag(b, t)">×</button>
+              </span>
+              <input
+                v-if="tagEditId === b.id"
+                v-model="tagDraft"
+                class="sgp-tag-input"
+                type="text"
+                placeholder="加标签，回车"
+                @keyup.enter="commitTag(b)"
+                @blur="commitTag(b)"
+              />
+              <button v-else class="sgp-tag-add" type="button" title="添加标签" @click.stop="startTagEdit(b.id)">＋</button>
+            </div>
           </div>
           <div class="sgp-actions">
             <button
@@ -126,10 +156,10 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 import type { Book } from '../modules/reading/types'
 import type { ShelfSort } from '../modules/reading/shelf-organizer'
-import { progressPercent, shelfSections, shelfStats } from '../modules/reading/shelf-organizer'
+import { progressPercent, shelfSections, shelfStats, toggleBookTag } from '../modules/reading/shelf-organizer'
 import { hasBookContent } from '../modules/reading/book-content'
 
 const props = withDefaults(
@@ -152,7 +182,31 @@ const emit = defineEmits<{
   (e: 'open-reading', id: string): void
   (e: 'toggle-pin', id: string): void
   (e: 'toggle-private', id: string): void
+  (e: 'update-tags', id: string, tags: string[]): void
 }>()
+
+// ---- 每卡片标签编辑（静读天下式灵活标签） ----
+const tagEditId = ref('')
+const tagDraft = ref('')
+
+function startTagEdit(id: string): void {
+  tagEditId.value = id
+  tagDraft.value = ''
+}
+
+function removeTag(b: Book, t: string): void {
+  emit('update-tags', b.id, toggleBookTag(b, t))
+}
+
+function commitTag(b: Book): void {
+  const tokens = tagDraft.value.split(/[,，\s]+/).map((s) => s.trim()).filter(Boolean)
+  tagEditId.value = ''
+  tagDraft.value = ''
+  if (!tokens.length) return
+  const set = new Set(b.tags ?? [])
+  for (const t of tokens) set.add(t)
+  emit('update-tags', b.id, [...set])
+}
 
 const sections = computed(() =>
   shelfSections(props.books, {
@@ -371,6 +425,73 @@ function openReading(b: Book): void {
   display: flex;
   align-items: center;
   gap: 4px;
+}
+
+.sgp-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+
+.sgp-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 9px;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: rgba(var(--accent-rgb), 0.1);
+  color: rgba(var(--text-primary-rgb), 0.6);
+  white-space: nowrap;
+}
+
+.sgp-tag-x {
+  border: none;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font-size: 11px;
+  line-height: 1;
+  padding: 0 0 0 2px;
+  opacity: 0.55;
+}
+
+.sgp-tag-x:hover {
+  opacity: 1;
+  color: #c46a5a;
+}
+
+.sgp-tag-input {
+  width: 64px;
+  font-size: 9px;
+  padding: 1px 5px;
+  border-radius: 6px;
+  border: 1px solid rgba(var(--accent-rgb), 0.25);
+  background: rgba(0, 0, 0, 0.2);
+  color: var(--text-high);
+  font-family: inherit;
+}
+
+.sgp-tag-input:focus {
+  outline: none;
+  border-color: rgba(var(--accent-rgb), 0.5);
+}
+
+.sgp-tag-add {
+  border: 1px dashed rgba(var(--accent-rgb), 0.35);
+  background: transparent;
+  color: rgba(var(--accent-rgb), 0.6);
+  cursor: pointer;
+  font-size: 11px;
+  line-height: 1;
+  padding: 1px 6px;
+  border-radius: 6px;
+}
+
+.sgp-tag-add:hover {
+  border-color: rgba(var(--accent-rgb), 0.6);
+  color: var(--accent);
 }
 
 .sgp-act {

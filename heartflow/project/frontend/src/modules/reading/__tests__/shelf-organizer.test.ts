@@ -10,6 +10,9 @@ import {
   useShelfOrganizer,
   DEFAULT_SHELF_PREFS,
   SHELF_ORGANIZER_KEYS,
+  toggleBookTag,
+  allTags,
+  booksWithTag,
 } from '../shelf-organizer'
 import { storage } from '../../../engine/storage'
 import type { Book } from '../types'
@@ -175,5 +178,46 @@ describe('shelf-organizer · 组合式（持久化）', () => {
     expect(s.prefs.value).toEqual(DEFAULT_SHELF_PREFS)
     expect(s.pinned.value).toEqual([])
     expect(s.privateIds.value).toEqual([])
+  })
+})
+
+describe('shelf-organizer · 灵活标签（静读天下式）', () => {
+  it('toggleBookTag 添加 / 移除单个标签，去空去重', () => {
+    const b = mkBook('1', 'A', { tags: ['科幻'] })
+    expect(toggleBookTag(b, '经典')).toEqual(['科幻', '经典'])
+    expect(toggleBookTag(b, '科幻')).toEqual([]) // 再切移除
+    expect(toggleBookTag(b, '  ')).toEqual(['科幻']) // 空白为 no-op，返回当前标签
+    // 不改动原书对象
+    expect(b.tags).toEqual(['科幻'])
+  })
+
+  it('toggleBookTag 对无标签书安全添加', () => {
+    const b = mkBook('2', 'B', { tags: [] })
+    expect(toggleBookTag(b, '随笔')).toEqual(['随笔'])
+  })
+
+  it('allTags 汇总去重并频次降序、频次相同按名称', () => {
+    const books = [
+      mkBook('1', 'A', { tags: ['科幻', '经典'] }),
+      mkBook('2', 'B', { tags: ['科幻'] }),
+      mkBook('3', 'C', { tags: ['随笔', '经典'] }),
+    ]
+    const out = allTags(books)
+    expect(out).toEqual([
+      { tag: '科幻', count: 2 },
+      { tag: '经典', count: 2 },
+      { tag: '随笔', count: 1 },
+    ])
+  })
+
+  it('booksWithTag 按标签过滤，空标签返回全部', () => {
+    const books = [
+      mkBook('1', 'A', { tags: ['科幻'] }),
+      mkBook('2', 'B', { tags: ['随笔'] }),
+      mkBook('3', 'C', { tags: [] }),
+    ]
+    expect(booksWithTag(books, '科幻').map((b) => b.id)).toEqual(['1'])
+    expect(booksWithTag(books, '  ')).toHaveLength(3)
+    expect(booksWithTag(books, '科幻').length).toBe(1)
   })
 })

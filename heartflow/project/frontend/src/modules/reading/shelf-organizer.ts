@@ -159,6 +159,38 @@ export function shelfStats(books: Book[], pinnedIds: string[], privateIds: strin
   }
 }
 
+// ---- 书架灵活标签（静读天下式：每书多标签，独立于固定状态分组） ----
+
+/** 切换某书的单个标签：已存在则移除，否则添加（去空 / 去重） */
+export function toggleBookTag(book: Book, tag: string): string[] {
+  const v = tag.trim()
+  if (!v) return book.tags ?? []
+  const has = (book.tags ?? []).includes(v)
+  return has ? book.tags!.filter((t) => t !== v) : [...(book.tags ?? []), v]
+}
+
+/** 汇总全部书籍的去重标签（按出现频次降序，频次相同按名称） */
+export function allTags(books: Book[]): { tag: string; count: number }[] {
+  const freq = new Map<string, number>()
+  for (const b of books) {
+    for ( const t of b.tags ?? []) {
+      const v = t.trim()
+      if (!v) continue
+      freq.set(v, (freq.get(v) ?? 0) + 1)
+    }
+  }
+  return [...freq.entries()]
+    .map(([tag, count]) => ({ tag, count }))
+    .sort((a, b) => b.count - a.count || (a.tag < b.tag ? -1 : a.tag > b.tag ? 1 : 0))
+}
+
+/** 按标签过滤书籍（标签为空返回全部；未匹配返回空） */
+export function booksWithTag(books: Book[], tag: string): Book[] {
+  const v = tag.trim()
+  if (!v) return books
+  return books.filter((b) => (b.tags ?? []).includes(v))
+}
+
 // ---- 模块级单例（偏好 / 置顶 / 私密集合） ----
 
 const prefs = ref<ShelfPrefs>(normalizeShelfPrefs(loadJSON(SHELF_ORGANIZER_KEYS.prefs, null)))
