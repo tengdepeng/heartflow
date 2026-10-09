@@ -46,6 +46,13 @@
           @click="toggleAutoScroll"
         >{{ autoScrollPlaying ? '暂停' : '自动' }}</button>
         <button
+          v-if="prefs.mode === 'paged'"
+          class="ird-icon-btn"
+          :class="{ active: autoFlipPlaying }"
+          :title="autoFlipPlaying ? '暂停自动翻页' : '自动翻页（免手持）'"
+          @click="toggleAutoFlip"
+        >{{ autoFlipPlaying ? '暂停翻' : '自动翻' }}</button>
+        <button
           class="ird-icon-btn"
           :class="{ active: gestureOpen }"
           title="手势自定义（点按 / 滑动动作可配）"
@@ -118,6 +125,25 @@
           <span class="ird-step-val">{{ prefs.autoScrollSpeed }}</span>
           <button class="ird-step" @click="bumpAutoScroll(10)">快</button>
         </div>
+        <div v-if="prefs.mode === 'paged'" class="ird-stepper">
+          <button class="ird-step" @click="bumpAutoFlip(-3)">慢</button>
+          <span class="ird-step-val">{{ prefs.autoFlipIntervalSec }}s</span>
+          <button class="ird-step" @click="bumpAutoFlip(3)">快</button>
+        </div>
+        <button
+          class="ird-step"
+          :class="{ 'ird-step-on': prefs.hyphenate }"
+          :title="prefs.hyphenate ? '断词：开（连字符 + 长词折行）' : '断词：关'"
+          @click="setPref('hyphenate', !prefs.hyphenate)"
+        >断词</button>
+        <select
+          class="ird-gesture-select"
+          :value="prefs.textLang"
+          :title="'正文语言（断词连字符规则）'"
+          @change="setPref('textLang', ($event.target as HTMLSelectElement).value)"
+        >
+          <option v-for="l in READER_TEXT_LANGS" :key="l.id" :value="l.id">{{ l.label }}</option>
+        </select>
         <button class="ird-reset" title="恢复默认" @click="doReset">重置</button>
       </div>
     </div>
@@ -128,6 +154,7 @@
       class="ird-surface"
       :class="surfaceClass"
       :style="surfaceStyle"
+      :lang="prefs.textLang"
       tabindex="0"
       @mouseup="emit('text-select')"
       @scroll="onScroll"
@@ -232,6 +259,8 @@ import {
   READER_GESTURE_SLOTS,
   READER_GESTURE_ACTIONS,
   clampAutoScrollSpeed,
+  clampAutoFlipInterval,
+  READER_TEXT_LANGS,
   charsPerPageFor,
   countChars,
   paginateParagraphs,
@@ -295,6 +324,10 @@ const autoScrollLast = ref(0)
 const touchStartX = ref(0)
 const touchStartY = ref(0)
 
+// ---- 自动翻页（番茄式：paged 模式 hands-free 定时翻页） ----
+const autoFlipPlaying = ref(false)
+const autoFlipTimer = ref<number | undefined>(undefined)
+
 const surfaceClass = computed(() => [`mode-${prefs.value.mode}`, `layout-${prefs.value.layout}`])
 const surfaceStyle = computed<CSSProperties>(() => ({
   fontSize: prefs.value.fontSize + 'px',
@@ -305,6 +338,8 @@ const surfaceStyle = computed<CSSProperties>(() => ({
         ? 'vertical-rl'
         : 'vertical-lr'
       : 'horizontal-tb',
+  hyphens: prefs.value.hyphenate ? 'auto' : 'manual',
+  overflowWrap: prefs.value.hyphenate ? 'anywhere' : 'normal',
 }))
 const verticalDirEntries = computed(() =>
   (Object.keys(READER_VERTICAL_DIRS) as ReaderVerticalDir[]).map((id) => ({
@@ -517,7 +552,8 @@ function scrollToParagraph(idx: number): void {
   else scroller.scrollTop = target.offsetTop
 }
 
-function goPage(delta: number): void {
+function goPage(delta: number, fromAuto = false): void {
+  if (!fromAuto && autoFlipPlaying.value) stopAutoFlip()
   const next = currentPage.value + delta
   if (next < 0 || next >= totalPages.value) return
   turnDir.value = delta >= 0 ? 'next' : 'prev'
@@ -529,6 +565,7 @@ function goPage(delta: number): void {
 
 function setMode(mode: ReaderMode): void {
   if (mode === prefs.value.mode) return
+  stopAutoFlip()
   const anchor = pageInfo.value?.paraStart ?? 0
   turnDir.value = 'next'
   setPref('mode', mode)
@@ -633,6 +670,52 @@ function autoScrollLoop(ts: number): void {
   autoScrollRaf.value = requestAnimationFrame(autoScrollLoop)
 }
 
+// ---- 自动翻页（番茄式：paged 模式定时翻页，免手持） ----
+
+function toggleAutoFlip(): void {
+  if (prefs.value.mode !== 'paged') return
+  if (autoFlipPlaying.value) stopAutoFlip()
+  else startAutoFlip()
+}
+
+function startAutoFlip(): void {
+  if (autoFlipPlaying.value || prefs.value.mode !== 'paged') return
+  if (currentPage.value >= totalPages.value - 1) return
+  autoFlipPlaying.value = true
+  const tick = (): void => {
+    if (!autoFlipPlaying.value) return
+    if (currentPage.value >= totalPages.value - 1) {
+      stopAutoFlip()
+      return
+    }
+    goPage(1, true)
+  }
+  autoFlipTimer.value = window.setInterval(tick, Math.max(1000, prefs.value.autoFlipIntervalSec * 1000))
+}
+
+function stopAutoFlip(): void {
+  autoFlipPlaying.value = false
+  if (autoFlipTimer.value !== undefined) {
+    clearInterval(autoFlipTimer.value)
+    autoFlipTimer.value = undefined
+  }
+}
+
+function bumpAutoFlip(delta: number): void {
+  setPref('autoFlipIntervalSec', clampAutoFlipInterval(prefs.value.autoFlipIntervalSec + delta))
+}
+
+// 翻页间隔在播放中调整 → 重启定时器
+watch(
+  () => prefs.value.autoFlipIntervalSec,
+  () => {
+    if (autoFlipPlaying.value) {
+      stopAutoFlip()
+      startAutoFlip()
+    }
+  },
+)
+
 // ---- 手势动作分发 ----
 
 function pageOrScrollViewport(dir: number): void {
@@ -666,6 +749,7 @@ function handleGesture(slot: ReaderGestureSlot): void {
 
 function onWheel(): void {
   if (autoScrollPlaying.value) stopAutoScroll()
+  if (autoFlipPlaying.value) stopAutoFlip()
 }
 
 function onTouchStart(e: TouchEvent): void {
@@ -675,6 +759,7 @@ function onTouchStart(e: TouchEvent): void {
     touchStartY.value = t.clientY
   }
   if (autoScrollPlaying.value) stopAutoScroll()
+  if (autoFlipPlaying.value) stopAutoFlip()
 }
 
 function onTouchEnd(e: TouchEvent): void {
@@ -689,6 +774,7 @@ function onTouchEnd(e: TouchEvent): void {
 
 function doReset(): void {
   stopAutoScroll()
+  stopAutoFlip()
   reset()
 }
 
@@ -727,6 +813,7 @@ onMounted(() => {
 onBeforeUnmount(() => {
   if (clockTimer !== undefined) window.clearInterval(clockTimer)
   stopAutoScroll()
+  stopAutoFlip()
 })
 </script>
 
@@ -926,6 +1013,12 @@ onBeforeUnmount(() => {
 .ird-step:hover {
   border-color: var(--ird-accent, #c46a5a);
   color: var(--ird-accent, #c46a5a);
+}
+
+.ird-step-on {
+  border-color: var(--ird-accent, #c46a5a);
+  color: var(--ird-accent, #c46a5a);
+  background: color-mix(in srgb, var(--ird-accent, #c46a5a) 12%, transparent);
 }
 
 .ird-step-val {

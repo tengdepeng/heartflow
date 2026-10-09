@@ -264,3 +264,56 @@ describe('排版方向 / 自动滚动 / 手势（静读天下式）', () => {
     expect(prefs.value.gestures.swipeDown).toBe(m.DEFAULT_GESTURE_MAP.swipeDown)
   })
 })
+
+describe('自动翻页 / 断词（番茄式）', () => {
+  beforeEach(() => {
+    vi.resetModules()
+    vi.clearAllMocks()
+    for (const k of Object.keys(store)) delete store[k]
+    mockGetKV.mockImplementation((key: string, fallback: unknown) =>
+      key in store ? store[key] : fallback,
+    )
+  })
+
+  it('clampAutoFlipInterval 夹取 3~120 并取整', async () => {
+    const m = await loadEngine()
+    expect(m.clampAutoFlipInterval(1)).toBe(m.AUTO_FLIP_INTERVAL_MIN)
+    expect(m.clampAutoFlipInterval(999)).toBe(m.AUTO_FLIP_INTERVAL_MAX)
+    expect(m.clampAutoFlipInterval(13.4)).toBe(13)
+    expect(m.clampAutoFlipInterval(Number.NaN)).toBe(m.DEFAULT_AUTO_FLIP_INTERVAL)
+  })
+
+  it('默认值含自动翻页间隔 / 断词 / 语言', async () => {
+    const m = await loadEngine()
+    expect(m.DEFAULT_READER_PREFS.autoFlipIntervalSec).toBe(m.DEFAULT_AUTO_FLIP_INTERVAL)
+    expect(m.DEFAULT_READER_PREFS.hyphenate).toBe(false)
+    expect(m.DEFAULT_READER_PREFS.textLang).toBe('zh-CN')
+    expect(m.READER_TEXT_LANGS.map((l) => l.id)).toContain('en')
+  })
+
+  it('normalize 非法新字段回落默认', async () => {
+    store['hf:reading:reader_prefs'] = {
+      autoFlipIntervalSec: 9999,
+      hyphenate: 'yes',
+      textLang: '',
+    }
+    const m = await loadEngine()
+    const { prefs } = m.useImmersiveReader()
+    expect(prefs.value.autoFlipIntervalSec).toBe(m.AUTO_FLIP_INTERVAL_MAX)
+    expect(prefs.value.hyphenate).toBe(false)
+    expect(prefs.value.textLang).toBe(m.DEFAULT_READER_PREFS.textLang)
+  })
+
+  it('normalize 保留合法新字段', async () => {
+    store['hf:reading:reader_prefs'] = {
+      autoFlipIntervalSec: 20,
+      hyphenate: true,
+      textLang: 'en',
+    }
+    const m = await loadEngine()
+    const { prefs } = m.useImmersiveReader()
+    expect(prefs.value.autoFlipIntervalSec).toBe(20)
+    expect(prefs.value.hyphenate).toBe(true)
+    expect(prefs.value.textLang).toBe('en')
+  })
+})

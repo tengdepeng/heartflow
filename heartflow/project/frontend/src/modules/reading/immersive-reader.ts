@@ -49,6 +49,26 @@ export function clampAutoScrollSpeed(v: number): number {
   return Math.max(AUTO_SCROLL_SPEED_MIN, Math.min(AUTO_SCROLL_SPEED_MAX, Math.round(v)))
 }
 
+// ---- 自动翻页（番茄式：paged 模式 hands-free 定时翻页） ----
+
+export const AUTO_FLIP_INTERVAL_MIN = 3
+export const AUTO_FLIP_INTERVAL_MAX = 120
+export const DEFAULT_AUTO_FLIP_INTERVAL = 15
+
+export function clampAutoFlipInterval(v: number): number {
+  if (!Number.isFinite(v)) return DEFAULT_AUTO_FLIP_INTERVAL
+  return Math.max(AUTO_FLIP_INTERVAL_MIN, Math.min(AUTO_FLIP_INTERVAL_MAX, Math.round(v)))
+}
+
+// ---- 断词语言（用于 hyphens 连字符规则） ----
+
+export const READER_TEXT_LANGS: { id: string; label: string }[] = [
+  { id: 'zh-CN', label: '中文' },
+  { id: 'en', label: '英文' },
+  { id: 'ja', label: '日文' },
+  { id: 'ko', label: '韩文' },
+]
+
 // ---- 手势自定义（点按 / 滑动动作可配） ----
 
 /** 手势槽位：左右点击热区 + 上下滑动（触屏） */
@@ -151,6 +171,12 @@ export interface ReaderPrefs {
   autoScrollSpeed: number
   /** 手势自定义映射 */
   gestures: ReaderGestureMap
+  /** 自动翻页间隔（秒，仅翻页模式生效） */
+  autoFlipIntervalSec: number
+  /** 断词：启用连字符换行 + 长词折行（窄栏 / 西文混排更美观） */
+  hyphenate: boolean
+  /** 正文语言（用于断词连字符规则，如 zh-CN / en / ja） */
+  textLang: string
 }
 
 export const FONT_SIZE_MIN = 14
@@ -169,6 +195,9 @@ export const DEFAULT_READER_PREFS: ReaderPrefs = {
   verticalDir: 'lr',
   autoScrollSpeed: DEFAULT_AUTO_SCROLL_SPEED,
   gestures: { ...DEFAULT_GESTURE_MAP },
+  autoFlipIntervalSec: DEFAULT_AUTO_FLIP_INTERVAL,
+  hyphenate: false,
+  textLang: 'zh-CN',
 }
 
 export function clampFontSize(v: number): number {
@@ -297,6 +326,12 @@ function normalize(raw: Partial<ReaderPrefs> | null | undefined): ReaderPrefs {
       typeof raw.autoScrollSpeed === 'number' ? raw.autoScrollSpeed : d.autoScrollSpeed,
     ),
     gestures: normalizeGestures(raw.gestures),
+    autoFlipIntervalSec: clampAutoFlipInterval(
+      typeof raw.autoFlipIntervalSec === 'number' ? raw.autoFlipIntervalSec : d.autoFlipIntervalSec,
+    ),
+    hyphenate: raw.hyphenate === true,
+    textLang:
+      typeof raw.textLang === 'string' && raw.textLang.trim() ? raw.textLang.trim() : d.textLang,
   }
 }
 
