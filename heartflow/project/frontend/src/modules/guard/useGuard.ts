@@ -46,6 +46,28 @@ export interface GuardCrashLog {
   message: string
 }
 
+// 网络词典外链（欧路③）：可插拔外源接口
+// 守宪法第1条：外源仅在 externalDictionary 开启、且由用户自配端点（endpoint）查询时生效；
+// 任何源实现都不得硬编码密钥或预置联网词典。
+export interface ExternalDictHit {
+  /** 来源标识（如 'user-eudic'） */
+  source: string
+  word: string
+  definition: string
+}
+
+export interface DictionarySource {
+  /** 唯一标识 */
+  id: string
+  /** 展示名（如「欧路词典·自配端点」） */
+  label: string
+  /**
+   * 查词（异步）。endpoint 必须由用户配置传入，组件不得内置任何密钥或默认端点。
+   * 仅当外部词典能力位（externalDictionary）开启时，调用方才应调用本方法。
+   */
+  lookup: (query: string, endpoint: string) => Promise<ExternalDictHit[]>
+}
+
 // ---- 存储键（严格保留原值）----
 const SESSION_KEY = 'hf:session_activity'
 const CONTACTS_KEY = 'hf:contacts'
@@ -56,6 +78,8 @@ const CRASH_LOG_KEY = 'hf:guard_crash_logs'
 const ANON_MODE_KEY = 'hf:guard_anonymous_mode'
 const DATA_REFLUX_KEY = 'hf:guard_data_reflux'
 const EXTERNAL_LINK_KEY = 'hf:guard_external_link'
+// 网络词典外链（欧路③）：独立默认关能力位，守宪法第1条本地私有
+const EXTERNAL_DICTIONARY_KEY = 'hf:guard_external_dictionary'
 
 // ============================================================
 // 模块级单例 ref
@@ -71,6 +95,8 @@ const dataReflux = ref(false)
 const anonymousMode = ref(false)
 // 外部链接控制（UI 状态，安全台网络开关写入、安全台及视图评分读取，统一下沉为单例）
 const externalLinkControl = ref(true)
+// 网络词典外链：默认关（绝不预置任何联网词典；仅用户显式开启且自配端点后才可能联网查词）
+const externalDictionary = ref(false)
 
 // ---- 权限光点默认值 ----
 function defaultPermissionLights(): GuardPermissionLight[] {
@@ -266,18 +292,40 @@ function loadPrivacyControls() {
   try { anonymousMode.value = storage.getKV<boolean>(ANON_MODE_KEY, false) } catch { /* 默认 false */ }
   try { dataReflux.value = storage.getKV<boolean>(DATA_REFLUX_KEY, false) } catch { /* 默认 false */ }
   try { externalLinkControl.value = storage.getKV<boolean>(EXTERNAL_LINK_KEY, true) } catch { /* 默认 true */ }
+  try { externalDictionary.value = storage.getKV<boolean>(EXTERNAL_DICTIONARY_KEY, false) } catch { /* 默认 false */ }
 }
 
 function savePrivacyControls() {
   storage.setKV(ANON_MODE_KEY, anonymousMode.value)
   storage.setKV(DATA_REFLUX_KEY, dataReflux.value)
   storage.setKV(EXTERNAL_LINK_KEY, externalLinkControl.value)
+  storage.setKV(EXTERNAL_DICTIONARY_KEY, externalDictionary.value)
 }
 
 // 隐私开关实时持久化（守宪法第1条本地私有）
 watch(anonymousMode, savePrivacyControls)
 watch(dataReflux, savePrivacyControls)
 watch(externalLinkControl, savePrivacyControls)
+watch(externalDictionary, savePrivacyControls)
+
+// ---- 网络词典外链（欧路③）：可插拔注册表 ----
+// 默认空。外源由用户/后续模块按需 register，绝不预置任何联网词典。
+const dictionarySources: DictionarySource[] = []
+
+/** 注册一个网络词典外源（用户自配端点；默认不启用任何外源） */
+export function registerDictionarySource(src: DictionarySource): void {
+  if (!dictionarySources.some((s) => s.id === src.id)) dictionarySources.push(src)
+}
+
+/** 列出已注册的网络词典外源（默认空） */
+export function listDictionarySources(): readonly DictionarySource[] {
+  return dictionarySources
+}
+
+/** 外部词典能力位是否开启（开启后才允许按用户端点联网查词） */
+export function isExternalDictionaryEnabled(): boolean {
+  return externalDictionary.value
+}
 
 /**
  * 使用守护室数据层
@@ -293,6 +341,7 @@ export function useGuard() {
     dataReflux,
     anonymousMode,
     externalLinkControl,
+    externalDictionary,
     // 统一加载
     load,
     // 数据完整性辅助

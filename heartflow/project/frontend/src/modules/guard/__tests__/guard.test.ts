@@ -19,7 +19,12 @@ vi.mock('../../../engine/storage', () => ({
   },
 }))
 
-import { useGuard } from '../useGuard'
+import {
+  useGuard,
+  registerDictionarySource,
+  listDictionarySources,
+  isExternalDictionaryEnabled,
+} from '../useGuard'
 
 describe('useGuard', () => {
   beforeEach(() => {
@@ -169,5 +174,47 @@ describe('useGuard', () => {
     expect(useGuard().anonymousMode.value).toBe(true)
     expect(useGuard().dataReflux.value).toBe(true)
     expect(useGuard().externalLinkControl.value).toBe(false)
+  })
+
+  // ===== 欧路③ 网络词典外链能力位（默认关，守宪法第1条本地私有） =====
+  it('externalDictionary 默认关闭', () => {
+    const guard = useGuard()
+    expect(guard.externalDictionary.value).toBe(false)
+  })
+
+  it('externalDictionary 切换后实时持久化到 hf:guard_external_dictionary', async () => {
+    const guard = useGuard()
+    guard.externalDictionary.value = true
+    await nextTick()
+    expect(store['hf:guard_external_dictionary']).toBe(true)
+    guard.externalDictionary.value = false
+    await nextTick()
+    expect(store['hf:guard_external_dictionary']).toBe(false)
+  })
+
+  it('load 读取已持久化的 externalDictionary', async () => {
+    store['hf:guard_external_dictionary'] = true
+    useGuard().load()
+    await nextTick()
+    expect(useGuard().externalDictionary.value).toBe(true)
+  })
+
+  it('registerDictionarySource 可注册、按 id 去重；listDictionarySources 可见', () => {
+    const before = listDictionarySources().length
+    const src = { id: 'unit-eudic', label: '测试欧路', lookup: async () => [] }
+    registerDictionarySource(src)
+    expect(listDictionarySources().length).toBe(before + 1)
+    expect(listDictionarySources().some((s) => s.id === 'unit-eudic')).toBe(true)
+    // 同 id 重复注册不去重新增
+    registerDictionarySource(src)
+    expect(listDictionarySources().length).toBe(before + 1)
+  })
+
+  it('isExternalDictionaryEnabled 反映能力位开关', () => {
+    const guard = useGuard()
+    guard.externalDictionary.value = true
+    expect(isExternalDictionaryEnabled()).toBe(true)
+    guard.externalDictionary.value = false
+    expect(isExternalDictionaryEnabled()).toBe(false)
   })
 })

@@ -146,6 +146,18 @@
         </select>
         <button class="ird-reset" title="恢复默认" @click="doReset">重置</button>
       </div>
+      <div class="ird-toolbar-config">
+        <span class="ird-config-label">工具条显示</span>
+        <label v-for="t in READER_TOOLBAR_ITEMS" :key="t.id" class="ird-config-item" :title="t.hint">
+          <input
+            type="checkbox"
+            class="ird-config-check"
+            :checked="prefs.toolbarItems[t.id]"
+            @change="setToolbarItem(t.id, ($event.target as HTMLInputElement).checked)"
+          />
+          <span>{{ t.label }}</span>
+        </label>
+      </div>
     </div>
 
     <!-- 阅读面 -->
@@ -156,7 +168,7 @@
       :style="surfaceStyle"
       :lang="prefs.textLang"
       tabindex="0"
-      @mouseup="emit('text-select')"
+      @mouseup="onSurfaceMouseUp"
       @scroll="onScroll"
       @wheel.passive="onWheel"
       @touchstart.passive="onTouchStart"
@@ -218,9 +230,10 @@
       </template>
     </div>
 
-    <!-- 底部：进度 + 翻页 -->
+    <!-- 底部：进度 + 翻页（欧路①：各项按 toolbarItems 可勾选） -->
     <div class="ird-footer">
       <div
+        v-if="prefs.toolbarItems.progress"
         class="ird-progress"
         role="progressbar"
         :aria-valuenow="Math.round(progress * 100)"
@@ -231,21 +244,48 @@
       </div>
       <div class="ird-footer-row">
         <button
-          v-if="prefs.mode === 'paged'"
+          v-if="prefs.toolbarItems.prevNext && prefs.mode === 'paged'"
           class="ird-nav"
           :disabled="currentPage <= 0"
           @click="goPage(-1)"
         >上一页</button>
-        <span class="ird-indicator">{{ pageIndicator }}</span>
+        <span v-if="prefs.toolbarItems.pageIndicator" class="ird-indicator">{{ pageIndicator }}</span>
         <button
-          v-if="prefs.mode === 'paged'"
+          v-if="prefs.toolbarItems.prevNext && prefs.mode === 'paged'"
           class="ird-nav"
           :disabled="currentPage >= totalPages - 1"
           @click="goPage(1)"
         >下一页</button>
+        <button
+          v-if="prefs.toolbarItems.dictionary"
+          ref="dictBtnRef"
+          class="ird-nav ird-dict-btn"
+          type="button"
+          title="查词（本地谷子典）"
+          @click="openDictFromToolbar"
+        >查词</button>
       </div>
-      <p v-if="prefs.mode === 'paged'" class="ird-hint">两侧点击或 ← → 翻页 · 空格下一页</p>
+      <input
+        v-if="dictInputOpen && prefs.toolbarItems.dictionary"
+        ref="dictInputRef"
+        v-model="dictInputText"
+        class="ird-dict-input"
+        type="text"
+        placeholder="输入词 / 字，查本地谷子典"
+        @keyup.enter="openDictFromToolbar"
+        @blur="onDictInputBlur"
+      />
+      <p v-if="prefs.toolbarItems.hint && prefs.mode === 'paged'" class="ird-hint">两侧点击或 ← → 翻页 · 空格下一页</p>
     </div>
+
+    <!-- 欧路②：选中查词弹层（本地谷子典） -->
+    <ReaderWordPopup
+      v-if="wordPopup"
+      :query="wordPopup.query"
+      :x="wordPopup.x"
+      :y="wordPopup.y"
+      @close="closeWordPopup"
+    />
   </section>
 </template>
 
@@ -261,6 +301,8 @@ import {
   clampAutoScrollSpeed,
   clampAutoFlipInterval,
   READER_TEXT_LANGS,
+  READER_TOOLBAR_ITEMS,
+  type ReaderToolbarItemId,
   charsPerPageFor,
   countChars,
   paginateParagraphs,
@@ -271,6 +313,7 @@ import {
   clampFontSize,
   clampLineHeight,
 } from '../modules/reading/immersive-reader'
+import ReaderWordPopup from './ReaderWordPopup.vue'
 import type {
   ReaderMode,
   ReaderLayout,
@@ -315,6 +358,13 @@ const { prefs, theme, setPref, reset } = useImmersiveReader()
 const fullscreen = ref(false)
 const currentPage = ref(0)
 const scrollerRef = ref<HTMLElement | null>(null)
+
+// ---- 欧路① 工具条可勾选项 + 欧路② 选中查词弹层 ----
+const wordPopup = ref<{ query: string; x: number; y: number } | null>(null)
+const dictInputOpen = ref(false)
+const dictInputText = ref('')
+const dictBtnRef = ref<HTMLButtonElement | null>(null)
+const dictInputRef = ref<HTMLInputElement | null>(null)
 
 // ---- 排版方向 · 自动滚动 · 手势自定义（静读天下式） ----
 const autoScrollPlaying = ref(false)
@@ -499,11 +549,17 @@ function isEditableTarget(target: EventTarget | null): boolean {
 }
 
 function onKeydown(e: KeyboardEvent): void {
-  if (isEditableTarget(e.target)) return
-  if (e.key === 'Escape' && fullscreen.value) {
-    fullscreen.value = false
-    return
+  if (e.key === 'Escape') {
+    if (wordPopup.value) {
+      closeWordPopup()
+      return
+    }
+    if (fullscreen.value) {
+      fullscreen.value = false
+      return
+    }
   }
+  if (isEditableTarget(e.target)) return
   if (e.key === '=' || e.key === '+') {
     e.preventDefault()
     bumpFont(1)
@@ -588,6 +644,7 @@ function bumpLine(delta: number): void {
 }
 
 function onScroll(): void {
+  if (wordPopup.value) closeWordPopup()
   if (prefs.value.mode !== 'scroll' || !scrollerRef.value) return
   const scroller = scrollerRef.value
   const ps = scroller.querySelectorAll('p')
@@ -778,6 +835,64 @@ function doReset(): void {
   reset()
 }
 
+// ---- 欧路① 工具条可勾选项设置 ----
+function setToolbarItem(id: ReaderToolbarItemId, val: boolean): void {
+  const next = { ...prefs.value.toolbarItems }
+  next[id] = val
+  setPref('toolbarItems', next)
+}
+
+// ---- 欧路② 选中查词弹层（本地谷子典） ----
+function onSurfaceMouseUp(): void {
+  emit('text-select')
+  captureSelection()
+}
+
+function captureSelection(): void {
+  const sel = window.getSelection?.()
+  const text = sel?.toString().trim() ?? ''
+  if (!text || text.length > 30) return
+  const rect = sel && sel.rangeCount > 0 ? sel.getRangeAt(0).getBoundingClientRect() : null
+  if (!rect || (rect.width === 0 && rect.height === 0)) return
+  showWordPopup(text, rect.left, rect.bottom + 8)
+}
+
+function showWordPopup(query: string, x: number, y: number): void {
+  const vw = window.innerWidth
+  const vh = window.innerHeight
+  const px = Math.min(Math.max(8, x), vw - 272)
+  const py = Math.min(Math.max(8, y), vh - 40)
+  wordPopup.value = { query, x: px, y: py }
+}
+
+function closeWordPopup(): void {
+  wordPopup.value = null
+}
+
+function openDictFromToolbar(): void {
+  if (dictInputText.value.trim()) {
+    const r = dictBtnRef.value?.getBoundingClientRect()
+    showWordPopup(dictInputText.value.trim(), r?.left ?? 80, (r?.top ?? 80) - 8)
+    dictInputText.value = ''
+    dictInputOpen.value = false
+  } else {
+    dictInputOpen.value = !dictInputOpen.value
+    if (dictInputOpen.value) nextTick(() => dictInputRef.value?.focus())
+  }
+}
+
+function onDictInputBlur(): void {
+  dictInputOpen.value = false
+}
+
+// 点击弹层以外的区域关闭查词弹层
+function onDocMouseDown(e: MouseEvent): void {
+  if (!wordPopup.value) return
+  const el = e.target as HTMLElement | null
+  if (el && el.closest('.rwp')) return
+  closeWordPopup()
+}
+
 function onParagraphClick(idx: number, text: string): void {
   emit('paragraph-click', idx, text)
 }
@@ -809,11 +924,13 @@ onMounted(() => {
     nowTick.value = Date.now()
   }, 30_000)
   loadBattery()
+  window.addEventListener('mousedown', onDocMouseDown)
 })
 onBeforeUnmount(() => {
   if (clockTimer !== undefined) window.clearInterval(clockTimer)
   stopAutoScroll()
   stopAutoFlip()
+  window.removeEventListener('mousedown', onDocMouseDown)
 })
 </script>
 
@@ -1393,6 +1510,61 @@ onBeforeUnmount(() => {
   font-size: 10px;
   letter-spacing: 0.3px;
   color: color-mix(in srgb, var(--ird-muted, #8a8375) 78%, transparent);
+}
+
+/* ---- 欧路① 工具条显示配置（设置面板内） ---- */
+.ird-toolbar-config {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-left: 4px;
+}
+
+.ird-config-label {
+  font-size: 12px;
+  color: var(--ird-muted, #8a8375);
+}
+
+.ird-config-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--ird-text, #2f2a24);
+  cursor: pointer;
+}
+
+.ird-config-check {
+  accent-color: var(--ird-accent, #c46a5a);
+  cursor: pointer;
+}
+
+/* ---- 欧路① 底部查词按钮 + 手动输入 ---- */
+.ird-dict-btn {
+  border-color: color-mix(in srgb, var(--ird-accent, #c46a5a) 40%, transparent);
+  color: var(--ird-accent, #c46a5a);
+}
+
+.ird-dict-input {
+  margin-top: 8px;
+  width: 100%;
+  padding: 5px 10px;
+  border: 1px solid color-mix(in srgb, var(--ird-text, #2f2a24) 16%, transparent);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ird-text, #2f2a24);
+  font-size: 12px;
+  font-family: inherit;
+}
+
+.ird-dict-input::placeholder {
+  color: var(--ird-muted, #8a8375);
+}
+
+.ird-dict-input:focus {
+  outline: none;
+  border-color: var(--ird-accent, #c46a5a);
 }
 
 @media (max-width: 640px) {

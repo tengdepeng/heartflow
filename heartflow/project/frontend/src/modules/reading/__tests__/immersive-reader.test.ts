@@ -317,3 +317,64 @@ describe('自动翻页 / 断词（番茄式）', () => {
     expect(prefs.value.textLang).toBe('en')
   })
 })
+
+describe('欧路① 工具条可勾选（toolbarItems）', () => {
+  beforeEach(() => {
+    vi.resetModules()
+    vi.clearAllMocks()
+    for (const k of Object.keys(store)) delete store[k]
+    mockGetKV.mockImplementation((key: string, fallback: unknown) =>
+      key in store ? store[key] : fallback,
+    )
+  })
+
+  it('READER_TOOLBAR_ITEMS 含 5 个可勾选项且 id 齐备', async () => {
+    const m = await loadEngine()
+    expect(m.READER_TOOLBAR_ITEMS.map((t) => t.id)).toEqual([
+      'progress',
+      'prevNext',
+      'pageIndicator',
+      'hint',
+      'dictionary',
+    ])
+  })
+
+  it('DEFAULT_TOOLBAR_ITEMS 默认全开', async () => {
+    const m = await loadEngine()
+    expect(m.DEFAULT_TOOLBAR_ITEMS).toEqual({
+      progress: true,
+      prevNext: true,
+      pageIndicator: true,
+      hint: true,
+      dictionary: true,
+    })
+  })
+
+  it('DEFAULT_READER_PREFS.toolbarItems 与 DEFAULT_TOOLBAR_ITEMS 一致', async () => {
+    const m = await loadEngine()
+    expect(m.DEFAULT_READER_PREFS.toolbarItems).toEqual(m.DEFAULT_TOOLBAR_ITEMS)
+  })
+
+  it('normalizeToolbarItems 缺项补默认、剔除未知键', async () => {
+    const m = await loadEngine()
+    expect(m.normalizeToolbarItems(null)).toEqual(m.DEFAULT_TOOLBAR_ITEMS)
+    expect(
+      m.normalizeToolbarItems({ progress: false, ghost: true } as never),
+    ).toEqual({ ...m.DEFAULT_TOOLBAR_ITEMS, progress: false })
+  })
+
+  it('normalize 把 toolbarItems 收进偏好（存储缺项补默认）', async () => {
+    store['hf:reading:reader_prefs'] = { fontSize: 20 }
+    const m = await loadEngine()
+    const { prefs } = m.useImmersiveReader()
+    expect(prefs.value.toolbarItems).toEqual(m.DEFAULT_TOOLBAR_ITEMS)
+  })
+
+  it('setPref 更新 toolbarItems 单项并保持其余默认', async () => {
+    const m = await loadEngine()
+    const { prefs, setPref } = m.useImmersiveReader()
+    setPref('toolbarItems', { ...m.DEFAULT_TOOLBAR_ITEMS, dictionary: false })
+    expect(prefs.value.toolbarItems.dictionary).toBe(false)
+    expect(prefs.value.toolbarItems.progress).toBe(true)
+  })
+})

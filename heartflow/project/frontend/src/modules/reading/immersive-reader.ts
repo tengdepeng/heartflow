@@ -69,6 +69,41 @@ export const READER_TEXT_LANGS: { id: string; label: string }[] = [
   { id: 'ko', label: '韩文' },
 ]
 
+// ---- 底部工具条可勾选显示项（欧路①） ----
+
+export type ReaderToolbarItemId = 'progress' | 'prevNext' | 'pageIndicator' | 'hint' | 'dictionary'
+
+export interface ReaderToolbarItem {
+  id: ReaderToolbarItemId
+  label: string
+  hint: string
+}
+
+/** 底部工具条可勾选项清单（设置面板据此渲染开关） */
+export const READER_TOOLBAR_ITEMS: ReaderToolbarItem[] = [
+  { id: 'progress', label: '进度条', hint: '底部阅读进度' },
+  { id: 'prevNext', label: '翻页导航', hint: '上一页 / 下一页' },
+  { id: 'pageIndicator', label: '页码指示', hint: '当前页码 / 百分比' },
+  { id: 'hint', label: '操作提示', hint: '翻页 / 快捷键提示' },
+  { id: 'dictionary', label: '查词按钮', hint: '底部工具条手动查词入口（欧路②）' },
+]
+
+export interface ReaderToolbarItems {
+  progress: boolean
+  prevNext: boolean
+  pageIndicator: boolean
+  hint: boolean
+  dictionary: boolean
+}
+
+export const DEFAULT_TOOLBAR_ITEMS: ReaderToolbarItems = {
+  progress: true,
+  prevNext: true,
+  pageIndicator: true,
+  hint: true,
+  dictionary: true,
+}
+
 // ---- 手势自定义（点按 / 滑动动作可配） ----
 
 /** 手势槽位：左右点击热区 + 上下滑动（触屏） */
@@ -177,6 +212,8 @@ export interface ReaderPrefs {
   hyphenate: boolean
   /** 正文语言（用于断词连字符规则，如 zh-CN / en / ja） */
   textLang: string
+  /** 底部工具条可勾选显示项（欧路①：用户自定工具条内容） */
+  toolbarItems: ReaderToolbarItems
 }
 
 export const FONT_SIZE_MIN = 14
@@ -198,6 +235,7 @@ export const DEFAULT_READER_PREFS: ReaderPrefs = {
   autoFlipIntervalSec: DEFAULT_AUTO_FLIP_INTERVAL,
   hyphenate: false,
   textLang: 'zh-CN',
+  toolbarItems: { ...DEFAULT_TOOLBAR_ITEMS },
 }
 
 export function clampFontSize(v: number): number {
@@ -208,6 +246,18 @@ export function clampFontSize(v: number): number {
 export function clampLineHeight(v: number): number {
   if (!Number.isFinite(v)) return DEFAULT_READER_PREFS.lineHeight
   return Math.max(LINE_HEIGHT_MIN, Math.min(LINE_HEIGHT_MAX, Math.round(v * 10) / 10))
+}
+
+/** 归一化工具条可勾选项：缺项按默认（true）补齐，剔除未知键 */
+export function normalizeToolbarItems(raw: unknown): ReaderToolbarItems {
+  const o = raw && typeof raw === 'object' ? (raw as Partial<ReaderToolbarItems>) : {}
+  return {
+    progress: o.progress !== false,
+    prevNext: o.prevNext !== false,
+    pageIndicator: o.pageIndicator !== false,
+    hint: o.hint !== false,
+    dictionary: o.dictionary !== false,
+  }
 }
 
 // ---- 分页 ----
@@ -332,6 +382,7 @@ function normalize(raw: Partial<ReaderPrefs> | null | undefined): ReaderPrefs {
     hyphenate: raw.hyphenate === true,
     textLang:
       typeof raw.textLang === 'string' && raw.textLang.trim() ? raw.textLang.trim() : d.textLang,
+    toolbarItems: normalizeToolbarItems(raw.toolbarItems),
   }
 }
 

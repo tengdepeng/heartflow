@@ -135,6 +135,11 @@
             <span>外部链接控制</span>
             <label class="toggle"><input type="checkbox" v-model="externalLinkControl" /><span class="toggle-slider" /></label>
           </div>
+          <div class="setting-row">
+            <span>网络词典外链</span>
+            <label class="toggle"><input type="checkbox" v-model="externalDictionary" /><span class="toggle-slider" /></label>
+          </div>
+          <p class="setting-hint">默认关闭：仅在你开启后、并自配端点时才可能联网查词，绝不硬编码密钥。</p>
         </div>
       </div>
     </div>
@@ -349,7 +354,7 @@ import { useSecurityDashboard, THREAT_LEVEL_META, THREAT_TYPE_META } from '../..
 import { useCryptoGuard } from '../../modules/safety'
 
 const guard = useGuard()
-const { sessionActivity, contacts, visitLogs, anonymousMode, dataReflux, externalLinkControl } = guard
+const { sessionActivity, contacts, visitLogs, anonymousMode, dataReflux, externalLinkControl, externalDictionary } = guard
 
 const configBridge = useConfig()
 const advisorEnabled = computed({
@@ -452,6 +457,7 @@ const securityScore = computed(() => {
   if (advisorEnabled.value) score += 10
   if (!dataReflux.value) score += 15
   if (externalLinkControl.value) score += 10
+  if (!externalDictionary.value) score += 10
   if (contacts.value.length > 0) score += 10
   if (visitLogs.value.length > 0) score += 10
   return score
