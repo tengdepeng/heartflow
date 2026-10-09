@@ -420,8 +420,9 @@ export * from './hanzi'
 // ---- guzidian（谷子典·本地字典整合引擎）----
 export * from './guzidian'
 
-// ---- morphology（古典语引·词法形态引擎，波次①切片1）----
+// ---- morphology（古典语引·词法形态引擎，波次①切片1 名词 / 切片2 动词）----
 export * from './morphology'
+export * from './morphology-verbs'
 
 // ---- garden（成长庭院·种子/习惯/罗盘 + 成长气象 + 打卡日历）----
 export { useGardenFlourish } from './garden'
