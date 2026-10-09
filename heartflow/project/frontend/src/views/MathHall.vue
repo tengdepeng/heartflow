@@ -1,5 +1,6 @@
 <script setup lang="ts">
 // ============================================================
+// INCR-570：新增「本应用模型库」分区（已实现 + 经典常模，143 条）
 // INCR-566：数学殿堂
 // 规格 112 模型全集的纯参考房间：按资源池分组的公式卡 + 状态徽章（已落地/红线/参考）
 // 宪法约束：零网络、纯静态目录；已落地卡可跳转对应房间真实呈现面板；
@@ -15,6 +16,13 @@ import {
   countByStatus,
   STATUS_LABEL,
 } from '../modules/math-hall/math-catalog'
+import {
+  INVENTORY,
+  SOURCE_LABEL,
+  groupInventoryByDomain,
+  countInventoryBySource,
+} from '../modules/math-hall/math-inventory'
+import type { InventorySource } from '../modules/math-hall/math-inventory'
 
 const router = useRouter()
 
@@ -54,10 +62,29 @@ function setFilter(f: Filter) {
 function openRoom(room?: string) {
   if (room) router.push(room)
 }
+
+/** ---- INCR-570：本应用模型库 ---- */
+type InvFilter = 'all' | InventorySource
+
+const invFilter = ref<InvFilter>('all')
+const invCounts = computed(() => countInventoryBySource(INVENTORY))
+const invTotal = INVENTORY.length
+
+const invGrouped = computed(() => {
+  const f = invFilter.value
+  const list = f === 'all' ? INVENTORY : INVENTORY.filter((m) => m.source === f)
+  return groupInventoryByDomain(list)
+})
+
+function setInvFilter(f: InvFilter) {
+  invFilter.value = f
+}
 </script>
 
 <template>
   <div class="math-hall">
+    <!-- 规格 112 模型全集目录（INCR-566/569） -->
+    <div class="mh-catalog">
     <header class="mh-header">
       <div class="mh-title-row">
         <span class="mh-title">数学殿堂</span>
@@ -138,6 +165,83 @@ function openRoom(room?: string) {
           <span>{{ m.clause }}</span>
         </div>
         <p v-if="m.presentation" class="mh-present">呈现式：{{ m.presentation }}</p>
+      </div>
+    </section>
+    </div>
+
+    <!-- INCR-570：本应用模型库（扩展全集，与 112 目录互不相交） -->
+    <section class="mh-inv">
+      <header class="mh-inv-head">
+        <div class="mh-title-row">
+          <span class="mh-title">本应用模型库</span>
+          <span class="mh-subtitle">
+            {{ invTotal }} 条 · 已实现 {{ invCounts.app }} · 经典常模 {{ invCounts.classic }}
+          </span>
+        </div>
+        <p class="mh-intro">
+          规格 112 全集之外的扩展。<b>已实现</b>条目全部来自本应用代码，标注
+          <b>文件:函数</b>出处，可跳转到消费它的房间；<b>经典常模</b>为教科书常模科普卡，本应用未实现。
+          与上方 112 目录互不相交——已收录在 112 中的（贝叶斯 #65、前景理论 #66、帕累托 #12、现值 #25 等）此处不再重复。
+        </p>
+      </header>
+
+      <div class="mh-filters">
+        <button class="mh-chip" :class="{ active: invFilter === 'all' }" @click="setInvFilter('all')">
+          全部 {{ invTotal }}
+        </button>
+        <button class="mh-chip ok" :class="{ active: invFilter === 'app' }" @click="setInvFilter('app')">
+          已实现 {{ invCounts.app }}
+        </button>
+        <button
+          class="mh-chip"
+          :class="{ active: invFilter === 'classic' }"
+          @click="setInvFilter('classic')"
+        >
+          经典常模 {{ invCounts.classic }}
+        </button>
+      </div>
+
+      <div v-for="g in invGrouped" :key="g.domain" class="mh-group">
+        <div class="mh-group-head">
+          <span class="mh-group-name">{{ g.domain }}</span>
+          <span class="mh-group-count">{{ g.models.length }}</span>
+        </div>
+
+        <div
+          v-for="m in g.models"
+          :key="m.id"
+          class="mh-card"
+          :class="{ 'mh-card--app': m.source === 'app' }"
+        >
+          <div class="mh-card-top">
+            <span class="mh-id">{{ m.id }}</span>
+            <span class="mh-name">{{ m.name }}</span>
+            <button
+              v-if="m.room"
+              class="mh-badge mh-badge--ok"
+              @click="openRoom(m.room)"
+            >
+              {{ SOURCE_LABEL[m.source] }} · 进房间 ↗
+            </button>
+            <span
+              v-else
+              class="mh-badge"
+              :class="m.source === 'app' ? 'mh-badge--app' : 'mh-badge--ref'"
+            >
+              {{ SOURCE_LABEL[m.source] }}
+            </span>
+          </div>
+
+          <div class="mh-formula">{{ m.formula }}</div>
+
+          <p v-if="m.origin" class="mh-origin">出处 {{ m.origin }}</p>
+          <div v-if="m.clause" class="mh-clause">
+            <span class="mh-clause-tag">宪法依据</span>
+            <span>{{ m.clause }}</span>
+          </div>
+          <p v-if="m.presentation" class="mh-present">呈现式：{{ m.presentation }}</p>
+          <p v-if="m.note" class="mh-note">{{ m.note }}</p>
+        </div>
       </div>
     </section>
   </div>
@@ -333,5 +437,31 @@ function openRoom(room?: string) {
   line-height: 1.6;
   color: rgba(var(--accent-rgb), 0.5);
   margin: 5px 0 0;
+}
+
+/* ---- INCR-570：本应用模型库 ---- */
+.mh-inv {
+  margin-top: 26px;
+  padding-top: 18px;
+  border-top: 0.5px solid rgba(var(--accent-rgb), 0.18);
+}
+.mh-inv-head {
+  margin-bottom: 12px;
+}
+.mh-card--app {
+  border-color: rgba(var(--accent-rgb), 0.2);
+}
+.mh-badge--app {
+  color: var(--accent);
+  background: rgba(var(--accent-rgb), 0.1);
+  border: 0.5px solid rgba(var(--accent-rgb), 0.32);
+}
+.mh-origin {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 10.5px;
+  line-height: 1.5;
+  color: var(--text-low);
+  margin: 6px 0 0;
+  word-break: break-all;
 }
 </style>
