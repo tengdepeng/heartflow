@@ -8,7 +8,9 @@
 //   4 变位法 + 第三变位法 -iō 变体。完成时词干无法从_present 词干可靠派生，按动词存储 perfectStem（第三主要部分去尾 -ī）。
 // 切片6 范围：在切片2/4/5 之上增补「将来时主动态·直陈式」(futūrum·actīvum·indicātīvus)，把主动直陈六时态(pres/imp/fut/perf/plup/futperf)做满。
 //   1st/2nd 变位法：裸词干 + 主题元音(ā/ē) + b + 人称词尾；3rd/4th（+3rd -iō）：裸词干 + a/e 主题 + 现在式人称词尾。
-// DEFER（后续子切片）：被动态 / 虚拟式·命令式 / 不规则动词其他时态
+// 切片7 范围：在切片2/4/6 之上增补「被动态·直陈式 合成三时态」(passīvum·indicātīvus：praes/imperfectum/futūrum)，把主动三合成时态做被动对照(act→pass)。
+//   被动人称词尾 -r/-ris/-tur/-mur/-minī/-ntur 替换主动词尾；与切片2/4/6 同源派生（共用裸词干+主题元音）。
+//   DEFER（切片7b）：被动态 分析三时态(perf/plup/futperf passīvum，amātus sum 类，需第四主要部分+性范畴) / 虚拟式·命令式 / 不规则动词其他时态
 //   （sum·esse / posse / ferre / īre / velle·nōlle·mālle / eō）/ 古希腊·梵语动词 / 与三维 FSRS / 磨耳朵联动。
 // ============================================================
 
@@ -16,7 +18,7 @@ export type LatinVerbConjugation = 1 | 2 | 3 | 4
 export type LatinPerson = '1sg' | '2sg' | '3sg' | '1pl' | '2pl' | '3pl'
 export type LatinNumber = 'sg' | 'pl'
 export type LatinTense = 'pres' | 'imp' | 'perf' | 'plup' | 'futperf' | 'fut'
-export type LatinVoice = 'act'
+export type LatinVoice = 'act' | 'pass'
 export type LatinMood = 'ind'
 
 /** 单个动词形态（已生成或反向解析结果） */
@@ -275,6 +277,78 @@ export function generateLatinVerbFuture(entry: LatinVerbEntry): LatinVerbForm[] 
   return forms
 }
 
+// ---- 被动态·直陈式 合成三时态（passīvum·indicātīvus：praesēns/imperfectum/futūrum）----
+// 被动人称词尾 -r/-ris/-tur/-mur/-minī/-ntur 替换主动词尾；与切片2/4/6 共用裸词干+主题元音。
+// 词尾长短音依权威范式（Wiktionary / orbilat 古典拉丁）：amor·amāris·amātur·amāmur·amāminī·amantur /
+//   amābar·amābāris·amābātur·amābāmur·amābāminī·amābantur / amābor·amāberis·amābitur·amābimur·amābiminī·amābuntur。
+// 3rd -iō 与 4th 将来时/未完成时同形插 i（capior/audiēbar）；现在时 3rd -iō 在 2sg/2pl 无 i（caperis/capiminī），与 4th 有别。
+type PassCat = 'c1' | 'c2' | 'c3' | 'c4' | 'c3io'
+function passCat(entry: LatinVerbEntry): PassCat {
+  if (entry.conjugation === 1) return 'c1'
+  if (entry.conjugation === 2) return 'c2'
+  if (entry.conjugation === 4) return 'c4'
+  return entry.io ? 'c3io' : 'c3'
+}
+
+const PASS_PRES_ENDINGS: Record<PassCat, EndingRow> = {
+  c1: ['or', 'āris', 'ātur', 'āmur', 'āminī', 'antur'],
+  c2: ['eor', 'ēris', 'ētur', 'ēmur', 'ēminī', 'entur'],
+  c3: ['or', 'eris', 'itur', 'imur', 'iminī', 'untur'],
+  c4: ['ior', 'īris', 'ītur', 'īmur', 'īminī', 'iuntur'],
+  c3io: ['ior', 'eris', 'itur', 'imur', 'iminī', 'iuntur'],
+}
+const PASS_IMP_ENDINGS: Record<PassCat, EndingRow> = {
+  c1: ['ābar', 'ābāris', 'ābātur', 'ābāmur', 'ābāminī', 'ābantur'],
+  c2: ['ēbar', 'ēbāris', 'ēbātur', 'ēbāmur', 'ēbāminī', 'ēbantur'],
+  c3: ['ēbar', 'ēbāris', 'ēbātur', 'ēbāmur', 'ēbāminī', 'ēbantur'],
+  c4: ['iēbar', 'iēbāris', 'iēbātur', 'iēbāmur', 'iēbāminī', 'iēbantur'],
+  c3io: ['iēbar', 'iēbāris', 'iēbātur', 'iēbāmur', 'iēbāminī', 'iēbantur'],
+}
+const PASS_FUT_ENDINGS: Record<PassCat, EndingRow> = {
+  c1: ['ābor', 'āberis', 'ābitur', 'ābimur', 'ābiminī', 'ābuntur'],
+  c2: ['ēbor', 'ēberis', 'ēbitur', 'ēbimur', 'ēbiminī', 'ēbuntur'],
+  c3: ['ar', 'ēris', 'ētur', 'ēmur', 'ēminī', 'entur'],
+  c4: ['iar', 'iēris', 'iētur', 'iēmur', 'iēminī', 'ientur'],
+  c3io: ['iar', 'iēris', 'iētur', 'iēmur', 'iēminī', 'ientur'],
+}
+
+function buildPassiveForms(
+  entry: LatinVerbEntry,
+  endings: Record<PassCat, EndingRow>,
+  tense: LatinTense,
+  tenseLabel: string,
+): LatinVerbForm[] {
+  const stem = bareStem(entry.lemma, entry.conjugation)
+  const e = endings[passCat(entry)]
+  const forms: LatinVerbForm[] = []
+  for (let i = 0; i < 6; i++) {
+    const person = PERSONS[i]
+    forms.push({
+      lemma: entry.lemma,
+      conjugation: entry.conjugation,
+      io: !!entry.io,
+      person,
+      number: NUMBERS[i],
+      tense,
+      voice: 'pass',
+      mood: 'ind',
+      form: (stem + e[i]).toLowerCase(),
+      features: `${LATIN_PERSON_LABELS[person]}·${tenseLabel}·被动态·直陈式`,
+    })
+  }
+  return forms
+}
+
+export function generateLatinVerbPassivePresent(entry: LatinVerbEntry): LatinVerbForm[] {
+  return buildPassiveForms(entry, PASS_PRES_ENDINGS, 'pres', '现在时')
+}
+export function generateLatinVerbPassiveImperfect(entry: LatinVerbEntry): LatinVerbForm[] {
+  return buildPassiveForms(entry, PASS_IMP_ENDINGS, 'imp', '未完成时')
+}
+export function generateLatinVerbPassiveFuture(entry: LatinVerbEntry): LatinVerbForm[] {
+  return buildPassiveForms(entry, PASS_FUT_ENDINGS, 'fut', '将来时')
+}
+
 // ---- 内置种子词库（拉丁语常用规则动词，覆盖 4 变位法 + 第三变位法 -iō 变体；后续波次扩数据） ----
 // perfectStem 取第三主要部分去尾 -ī（amāre→amāv- / monēre→monu- / regere→rēx- / capere→cēp- / audīre→audīv-）。
 export const LATIN_VERB_SEED_LEXICON: LatinVerbEntry[] = [
@@ -297,6 +371,9 @@ function buildVerbIndex(): Map<string, LatinVerbAnalysis> {
       ...generateLatinVerbPluperfect(entry),
       ...generateLatinVerbFuturePerfect(entry),
       ...generateLatinVerbFuture(entry),
+      ...generateLatinVerbPassivePresent(entry),
+      ...generateLatinVerbPassiveImperfect(entry),
+      ...generateLatinVerbPassiveFuture(entry),
     ]) {
       if (!idx.has(f.form)) {
         idx.set(f.form, {

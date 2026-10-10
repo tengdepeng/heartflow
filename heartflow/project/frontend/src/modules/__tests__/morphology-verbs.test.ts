@@ -6,6 +6,9 @@ import {
   generateLatinVerbPluperfect,
   generateLatinVerbFuturePerfect,
   generateLatinVerbFuture,
+  generateLatinVerbPassivePresent,
+  generateLatinVerbPassiveImperfect,
+  generateLatinVerbPassiveFuture,
   analyzeLatinVerb,
   LATIN_VERB_SEED_LEXICON,
   type LatinVerbEntry,
@@ -374,6 +377,116 @@ describe('拉丁动词反向还原 覆盖将来时（切片6）', () => {
     expect(LATIN_VERB_SEED_LEXICON).toHaveLength(5)
     for (const e of LATIN_VERB_SEED_LEXICON) {
       expect(generateLatinVerbFuture(e)).toHaveLength(6)
+    }
+  })
+})
+
+
+type PickedForm = { person: string; form: string }
+function toMapPass(entry: LatinVerbEntry, fn: (e: LatinVerbEntry) => PickedForm[]): Record<string, string> {
+  const forms = fn(entry)
+  expect(forms).toHaveLength(6)
+  const m: Record<string, string> = {}
+  for (const f of forms) m[f.person] = f.form
+  return m
+}
+
+describe('拉丁动词 被动态·直陈式 合成三时态 形态生成（切片7）', () => {
+  it('第一变位法 amāre 被动态现在时 6 形', () => {
+    const by = toMapPass({ lemma: 'amāre', conjugation: 1 }, generateLatinVerbPassivePresent)
+    expect(by['1sg']).toBe('amor')
+    expect(by['2sg']).toBe('amāris')
+    expect(by['3sg']).toBe('amātur')
+    expect(by['1pl']).toBe('amāmur')
+    expect(by['2pl']).toBe('amāminī')
+    expect(by['3pl']).toBe('amantur')
+  })
+
+  it('第三变位法 regere 被动态现在时 6 形', () => {
+    const by = toMapPass({ lemma: 'regere', conjugation: 3 }, generateLatinVerbPassivePresent)
+    expect(by['1sg']).toBe('regor')
+    expect(by['2sg']).toBe('regeris')
+    expect(by['3sg']).toBe('regitur')
+    expect(by['3pl']).toBe('reguntur')
+  })
+
+  it('第四变位法 audīre 被动态现在时 6 形（ī 主题）', () => {
+    const by = toMapPass({ lemma: 'audīre', conjugation: 4 }, generateLatinVerbPassivePresent)
+    expect(by['1sg']).toBe('audior')
+    expect(by['2sg']).toBe('audīris')
+    expect(by['3sg']).toBe('audītur')
+    expect(by['3pl']).toBe('audiuntur')
+  })
+
+  it('第三变位法 -iō 变体 capere 被动态现在时 6 形（2sg/2pl 无 i，与 4th 有别）', () => {
+    const by = toMapPass({ lemma: 'capere', conjugation: 3, io: true }, generateLatinVerbPassivePresent)
+    expect(by['1sg']).toBe('capior')
+    expect(by['2sg']).toBe('caperis')
+    expect(by['3sg']).toBe('capitur')
+    expect(by['2pl']).toBe('capiminī')
+    expect(by['3pl']).toBe('capiuntur')
+  })
+
+  it('amāre 被动态未完成时 6 形', () => {
+    const by = toMapPass({ lemma: 'amāre', conjugation: 1 }, generateLatinVerbPassiveImperfect)
+    expect(by['1sg']).toBe('amābar')
+    expect(by['3sg']).toBe('amābātur')
+    expect(by['3pl']).toBe('amābantur')
+  })
+
+  it('amāre 被动态将来时 6 形', () => {
+    const by = toMapPass({ lemma: 'amāre', conjugation: 1 }, generateLatinVerbPassiveFuture)
+    expect(by['1sg']).toBe('amābor')
+    expect(by['3sg']).toBe('amābitur')
+    expect(by['3pl']).toBe('amābuntur')
+  })
+
+  it('regere 被动态将来时 6 形（a/e 主题无 i）', () => {
+    const by = toMapPass({ lemma: 'regere', conjugation: 3 }, generateLatinVerbPassiveFuture)
+    expect(by['1sg']).toBe('regar')
+    expect(by['3sg']).toBe('regētur')
+    expect(by['3pl']).toBe('regentur')
+  })
+})
+
+describe('拉丁动词反向还原 覆盖被动态（切片7）', () => {
+  it('amantur → amāre / 3pl / 现在时 / 被动态', () => {
+    const a = analyzeLatinVerb('amantur')
+    expect(a).not.toBeNull()
+    expect(a!.lemma).toBe('amāre')
+    expect(a!.person).toBe('3pl')
+    expect(a!.tense).toBe('pres')
+    expect(a!.voice).toBe('pass')
+  })
+
+  it('regētur → regere / 3sg / 将来时 / 被动态', () => {
+    const a = analyzeLatinVerb('regētur')
+    expect(a!.lemma).toBe('regere')
+    expect(a!.person).toBe('3sg')
+    expect(a!.tense).toBe('fut')
+    expect(a!.voice).toBe('pass')
+  })
+
+  it('amābātur → amāre / 3sg / 未完成时 / 被动态', () => {
+    const a = analyzeLatinVerb('amābātur')
+    expect(a!.tense).toBe('imp')
+    expect(a!.voice).toBe('pass')
+  })
+
+  it('主动态形态仍可被还原（回归，不破坏切片2/4/5/6）', () => {
+    expect(analyzeLatinVerb('amant')!.voice).toBe('act')
+    expect(analyzeLatinVerb('amant')!.tense).toBe('pres')
+    expect(analyzeLatinVerb('amābant')!.tense).toBe('imp')
+    expect(analyzeLatinVerb('amāvērunt')!.tense).toBe('perf')
+    expect(analyzeLatinVerb('amābunt')!.tense).toBe('fut')
+  })
+
+  it('种子词库 5 词条各被动态三时态 18 形', () => {
+    expect(LATIN_VERB_SEED_LEXICON).toHaveLength(5)
+    for (const e of LATIN_VERB_SEED_LEXICON) {
+      expect(generateLatinVerbPassivePresent(e)).toHaveLength(6)
+      expect(generateLatinVerbPassiveImperfect(e)).toHaveLength(6)
+      expect(generateLatinVerbPassiveFuture(e)).toHaveLength(6)
     }
   })
 })
