@@ -13,9 +13,14 @@ import {
   generateLatinVerbSubjunctiveImperfect,
   generateLatinVerbImperativePresent,
   generateLatinVerbInfinitivePresent,
+  generateLatinVerbPerfectPassiveParticiple,
+  generateLatinVerbPassivePerfect,
+  generateLatinVerbPassivePluperfect,
+  generateLatinVerbPassiveFuturePerfect,
   analyzeLatinVerb,
   LATIN_VERB_SEED_LEXICON,
   type LatinVerbEntry,
+  type LatinGender,
 } from '../morphology-verbs'
 
 function toMap(entry: LatinVerbEntry): Record<string, string> {
@@ -811,6 +816,179 @@ describe('拉丁动词反向还原 覆盖 未完成虚拟式（切片8b）', () 
     expect(LATIN_VERB_SEED_LEXICON).toHaveLength(5)
     for (const e of LATIN_VERB_SEED_LEXICON) {
       expect(generateLatinVerbSubjunctiveImperfect(e)).toHaveLength(6)
+    }
+  })
+})
+
+
+describe('拉丁动词 被动态·完成时系统 分析形式（切片7b，分词 + sum）', () => {
+  const AM: LatinVerbEntry = { lemma: 'amāre', conjugation: 1, passiveParticipleStem: 'amāt' }
+
+  /** 取指定时态 + 指定性别下的 6 人称短语形态 */
+  function byGenderTense(
+    entry: LatinVerbEntry,
+    tense: 'perf' | 'plup' | 'futperf',
+    gender: LatinGender,
+  ): Record<string, string> {
+    const gen =
+      tense === 'perf'
+        ? generateLatinVerbPassivePerfect
+        : tense === 'plup'
+          ? generateLatinVerbPassivePluperfect
+          : generateLatinVerbPassiveFuturePerfect
+    const forms = gen(entry)
+    expect(forms).toHaveLength(18) // 6 人称 × 3 性别
+    const m: Record<string, string> = {}
+    for (const f of forms) {
+      expect(f.mood).toBe('ind')
+      expect(f.voice).toBe('pass')
+      expect(f.tense).toBe(tense)
+      if (f.gender !== gender) continue
+      m[f.person] = f.form
+    }
+    expect(Object.keys(m)).toHaveLength(6)
+    return m
+  }
+
+  it('完成时被动 阳性 6 人称（amātus sum 类）', () => {
+    const m = byGenderTense(AM, 'perf', 'm')
+    expect(m['1sg']).toBe('amātus sum')
+    expect(m['2sg']).toBe('amātus es')
+    expect(m['3sg']).toBe('amātus est')
+    expect(m['1pl']).toBe('amātī sumus')
+    expect(m['2pl']).toBe('amātī estis')
+    expect(m['3pl']).toBe('amātī sunt')
+  })
+
+  it('完成时被动 阴性 6 人称（amāta sum / amātae sumus）', () => {
+    const m = byGenderTense(AM, 'perf', 'f')
+    expect(m['1sg']).toBe('amāta sum')
+    expect(m['3sg']).toBe('amāta est')
+    expect(m['1pl']).toBe('amātae sumus')
+    expect(m['3pl']).toBe('amātae sunt')
+  })
+
+  it('完成时被动 中性 3sg/3pl（amātum est / amāta sunt）', () => {
+    const m = byGenderTense(AM, 'perf', 'n')
+    expect(m['1sg']).toBe('amātum sum')
+    expect(m['3sg']).toBe('amātum est')
+    expect(m['3pl']).toBe('amāta sunt')
+  })
+
+  it('过去完成时被动 阳性（分词 + sum 未完成时 eram 类）', () => {
+    const m = byGenderTense(AM, 'plup', 'm')
+    expect(m['1sg']).toBe('amātus eram')
+    expect(m['3sg']).toBe('amātus erat')
+    expect(m['1pl']).toBe('amātī erāmus')
+    expect(m['3pl']).toBe('amātī erant')
+  })
+
+  it('将来完成时被动 阳性（分词 + sum 将来时 erō 类）', () => {
+    const m = byGenderTense(AM, 'futperf', 'm')
+    expect(m['1sg']).toBe('amātus erō')
+    expect(m['3sg']).toBe('amātus erit')
+    expect(m['1pl']).toBe('amātī erimus')
+    expect(m['3pl']).toBe('amātī erint')
+  })
+
+  it('第三变位法 regere 用第四主要部分 rēct-（不可规则派生）', () => {
+    const m = byGenderTense(
+      { lemma: 'regere', conjugation: 3, passiveParticipleStem: 'rēct' },
+      'perf',
+      'm',
+    )
+    expect(m['1sg']).toBe('rēctus sum')
+    expect(m['3pl']).toBe('rēctī sunt')
+  })
+
+  it('缺第四主要部分时静默跳过、不崩', () => {
+    const bare: LatinVerbEntry = { lemma: 'amāre', conjugation: 1 }
+    expect(generateLatinVerbPassivePerfect(bare)).toHaveLength(0)
+    expect(generateLatinVerbPassivePluperfect(bare)).toHaveLength(0)
+    expect(generateLatinVerbPassiveFuturePerfect(bare)).toHaveLength(0)
+    expect(generateLatinVerbPerfectPassiveParticiple(bare)).toHaveLength(0)
+  })
+})
+
+describe('拉丁动词 完成时被动分词 单词形态（切片7b，mood=ptc）', () => {
+  it('amāt- 生成 6 形（3 性别 × 2 数，主格）', () => {
+    const forms = generateLatinVerbPerfectPassiveParticiple({
+      lemma: 'amāre',
+      conjugation: 1,
+      passiveParticipleStem: 'amāt',
+    })
+    expect(forms).toHaveLength(6)
+    const list = forms.map((f) => f.form)
+    expect(list).toContain('amātus')
+    expect(list).toContain('amāta')
+    expect(list).toContain('amātum')
+    expect(list).toContain('amātī')
+    expect(list).toContain('amātae')
+    for (const f of forms) {
+      expect(f.mood).toBe('ptc')
+      expect(f.voice).toBe('pass')
+      expect(f.tense).toBe('perf')
+      expect(f.person).toBe('3sg') // 分词无人称，沿用不定式同样的哨兵
+    }
+  })
+})
+
+describe('拉丁动词反向还原 覆盖 被动态完成时系统（切片7b）', () => {
+  it('短语 amātus sum → amāre / 1sg / 完成时 / 被动态 / 阳性', () => {
+    const a = analyzeLatinVerb('amātus sum')
+    expect(a).not.toBeNull()
+    expect(a!.lemma).toBe('amāre')
+    expect(a!.person).toBe('1sg')
+    expect(a!.tense).toBe('perf')
+    expect(a!.voice).toBe('pass')
+    expect(a!.mood).toBe('ind')
+    expect(a!.gender).toBe('m')
+  })
+
+  it('短语 rēcta sunt → regere / 3pl / 完成时 / 被动态 / 中性', () => {
+    const a = analyzeLatinVerb('rēcta sunt')
+    expect(a).not.toBeNull()
+    expect(a!.lemma).toBe('regere')
+    expect(a!.person).toBe('3pl')
+    expect(a!.tense).toBe('perf')
+    expect(a!.voice).toBe('pass')
+    expect(a!.gender).toBe('n')
+  })
+
+  it('分词单词 amātus → amāre / ptc / 阳性单数（查词弹层按词消费）', () => {
+    const a = analyzeLatinVerb('amātus')
+    expect(a).not.toBeNull()
+    expect(a!.lemma).toBe('amāre')
+    expect(a!.mood).toBe('ptc')
+    expect(a!.gender).toBe('m')
+    expect(a!.number).toBe('sg')
+  })
+
+  it('拉丁固有歧义：amāta 先入为阴性单数（与中性复数同形）', () => {
+    const a = analyzeLatinVerb('amāta')
+    expect(a!.mood).toBe('ptc')
+    expect(a!.gender).toBe('f')
+    expect(a!.number).toBe('sg')
+  })
+
+  it('前序切片形态仍可还原（回归，不破坏切片2/4/5/6/7/8/8b）', () => {
+    expect(analyzeLatinVerb('amant')!.tense).toBe('pres')
+    expect(analyzeLatinVerb('amābant')!.tense).toBe('imp')
+    expect(analyzeLatinVerb('amāvērunt')!.tense).toBe('perf')
+    expect(analyzeLatinVerb('amābunt')!.tense).toBe('fut')
+    expect(analyzeLatinVerb('amantur')!.voice).toBe('pass')
+    expect(analyzeLatinVerb('amem')!.mood).toBe('sub')
+    expect(analyzeLatinVerb('amārem')!.mood).toBe('sub')
+  })
+
+  it('种子词库 5 词条均带第四主要部分，三时态各 18 形', () => {
+    expect(LATIN_VERB_SEED_LEXICON).toHaveLength(5)
+    for (const e of LATIN_VERB_SEED_LEXICON) {
+      expect(e.passiveParticipleStem).toBeTruthy()
+      expect(generateLatinVerbPassivePerfect(e)).toHaveLength(18)
+      expect(generateLatinVerbPassivePluperfect(e)).toHaveLength(18)
+      expect(generateLatinVerbPassiveFuturePerfect(e)).toHaveLength(18)
+      expect(generateLatinVerbPerfectPassiveParticiple(e)).toHaveLength(6)
     }
   })
 })

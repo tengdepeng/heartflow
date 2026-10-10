@@ -134,4 +134,22 @@ export function analyzeIrregularVerb(form: string): LatinIrregularAnalysis | nul
 }
 
 /** 别名，语义等价（查词弹层/词库接入时统一用 analyzeIrregularVerb） */
+// ============================================================
+// sum（esse）作助动词：现在时 / 未完成时 / 将来时 6 人称形式
+// 用途：被动态完成时系统的「完成时被动分词 + sum」分析形式合成（由 morphology-verbs.ts 引入）。
+// 权威范式（Wiktionary / orbilat 古典拉丁）：
+//   现在时   sum / es / est / sumus / estis / sunt
+//   未完成时 eram / erās / erat / erāmus / erātis / erant
+//   将来时   erō / eris / erit / erimus / eritis / erint
+// 注：现在时形式与切片3 的 'sum' 词条 presInd 同源；此处仅为跨模块复用而显式导出。
+//    DEFER：未来「不规则动词全时态」子切片做通后可把这三时态并入统一范式表。
+// ============================================================
+export const SUM_AUX_TENSES = ['pres', 'imp', 'fut'] as const
+export type LatinAuxTense = (typeof SUM_AUX_TENSES)[number]
+export const SUM_AUX_FORMS: Record<LatinAuxTense, readonly string[]> = {
+  pres: ['sum', 'es', 'est', 'sumus', 'estis', 'sunt'],
+  imp: ['eram', 'erās', 'erat', 'erāmus', 'erātis', 'erant'],
+  fut: ['erō', 'eris', 'erit', 'erimus', 'eritis', 'erint'],
+}
+
 export const lookupIrregularVerb = analyzeIrregularVerb

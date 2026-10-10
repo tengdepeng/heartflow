@@ -13,15 +13,24 @@
 // 切片8 范围：在切片2 之上增补「现在虚拟式/现在命令式/现在不定式」(praesēns coniūnctīvus/imperātīvus/īnfinītīvus)，补语气维度(mood)。
 //   现在虚拟式 6 人称：1st 用 e 主题（amem）、2nd 用 ea 主题（moneam）、3rd 用 a 主题（regam）、4th 与 3rd -iō 用 ia 主题（audiam/capiam）；现在命令式仅 2sg/2pl；现在不定式=lemma 本身。
 //   切片8b 已做 未完成虚拟式(impf subj, 现在词干 + rē(1/2) / erē(3/4/io) 标记 + 主动人称词尾, 主动 6 人称, mood=sub/tense=imp)；与现在虚拟式(切片8)共用同套人称词尾, 差异在主题(现在虚拟式用 e/ea/a/ia, 未完成虚拟式用 rē/erē)。
+// 切片7b 范围：在切片5（完成时系统）/切片7（被动态·合成三时态）之上增补「被动态·完成时系统 分析形式」
+//   (passīvum：perfectum / plūsquamperfectum / futūrum perfectum)，拉丁语此处为「分析形式」而非合成词尾。
+//   形成 = 完成时被动分词（第四主要部分，主格，随主语性数变）+ 助动词 sum 的相应时态；
+//   引入性别范畴(gender)与第四主要部分(passiveParticipleStem)，并新增 mood='ptc'（分词）。
+//   分词 + sum 的两词短语形态（amātus sum）与既有单词 token 模型不同；同时把分词单词单独挂入反向索引，
+//   以便 ReaderWordPopup 查词弹层/磨耳朵按「词」消费。
 //   （sum·esse / posse / ferre / īre / velle·nōlle·mālle / eō）/ 古希腊·梵语动词 / 与三维 FSRS / 磨耳朵联动。
 // ============================================================
+
+import { SUM_AUX_FORMS, type LatinAuxTense } from './morphology-irregular'
 
 export type LatinVerbConjugation = 1 | 2 | 3 | 4
 export type LatinPerson = '1sg' | '2sg' | '3sg' | '1pl' | '2pl' | '3pl'
 export type LatinNumber = 'sg' | 'pl'
 export type LatinTense = 'pres' | 'imp' | 'perf' | 'plup' | 'futperf' | 'fut'
 export type LatinVoice = 'act' | 'pass'
-export type LatinMood = 'ind' | 'sub' | 'imp' | 'inf'
+export type LatinMood = 'ind' | 'sub' | 'imp' | 'inf' | 'ptc'
+export type LatinGender = 'm' | 'f' | 'n'
 
 /** 单个动词形态（已生成或反向解析结果） */
 export interface LatinVerbForm {
@@ -33,6 +42,8 @@ export interface LatinVerbForm {
   tense: LatinTense
   voice: LatinVoice
   mood: LatinMood
+  /** 性别范畴：仅「完成时被动分词」及其参与的合成形态有值（主格，随主语性数变）；缺省表示不涉及性范畴（切片1-8b 全部形态）。 */
+  gender?: LatinGender
   form: string
   features: string
 }
@@ -47,6 +58,7 @@ export interface LatinVerbAnalysis {
   tense: LatinTense
   voice: LatinVoice
   mood: LatinMood
+  gender?: LatinGender
 }
 
 /** 词条（生成用；lemma 为现在不定式，如 amāre） */
@@ -57,6 +69,9 @@ export interface LatinVerbEntry {
   io?: boolean
   /** 完成时词干（第三主要部分去尾 -ī），如 amāre→amāv-；无法从_present 词干可靠派生，须按动词存储。缺省则该动词不参与完成时系统生成。 */
   perfectStem?: string
+  /** 完成时被动分词词干（第四主要部分去尾 -us），如 amātum→amāt- / monitum→monit- / rēctum→rēct-；
+   *  无法可靠派生，须按动词存储。缺省则该动词不参与被动态完成时系统生成（静默跳过）。 */
+  passiveParticipleStem?: string
 }
 
 export const LATIN_PERSON_LABELS: Record<LatinPerson, string> = {
@@ -490,14 +505,122 @@ export function generateLatinVerbSubjunctiveImperfect(entry: LatinVerbEntry): La
 }
 
 
+// ---- 完成时被动分词（第四主要部分）与被动态·完成时系统 分析形式（切片7b）----
+// 拉丁语被动态完成时系统为「分析形式」= 完成时被动分词（第四主要部分，主格，随主语性数变）+ 助动词 sum 的相应时态：
+//   完成时(perf)      = 分词 + sum 现在时      → amātus sum / amāta es / amātum est ...
+//   过去完成时(plup)   = 分词 + sum 未完成时     → amātus eram / amāta erās ...
+//   将来完成时(futperf) = 分词 + sum 将来时      → amātus erō / amāta eris ...
+// 分词主格词尾（性别 × 数）：阳性 sg -us / pl -ī；阴性 sg -a / pl -ae；中性 sg -um / pl -a。
+export const LATIN_GENDER_LABELS: Record<LatinGender, string> = {
+  m: '阳性',
+  f: '阴性',
+  n: '中性',
+}
+const PPP_NOM: Record<LatinGender, Record<LatinNumber, string>> = {
+  m: { sg: 'us', pl: 'ī' },
+  f: { sg: 'a', pl: 'ae' },
+  n: { sg: 'um', pl: 'a' },
+}
+const GENDERS: LatinGender[] = ['m', 'f', 'n']
+const PARTICIPLE_NUMBERS: LatinNumber[] = ['sg', 'pl']
+/** 被动态完成时三时态 → 所搭配的助动词 sum 时态 */
+const PASSIVE_PERFECT_AUX: Record<'perf' | 'plup' | 'futperf', LatinAuxTense> = {
+  perf: 'pres',
+  plup: 'imp',
+  futperf: 'fut',
+}
+const PASSIVE_PERFECT_TENSE_LABELS: Record<'perf' | 'plup' | 'futperf', string> = {
+  perf: '完成时',
+  plup: '过去完成时',
+  futperf: '将来完成时',
+}
+
+/**
+ * 完成时被动分词单词形态（6 形：3 性别 × 2 数，主格）。
+ * mood='ptc'；person 用 3sg 哨兵（分词无人称），number 随分词数；专供反向还原按「单词」消费（查词弹层）。
+ * 拉丁固有歧义：阴性单数与中性复数同形（amāta）——遍历按 number 外层(sg→pl)、gender 内层(m→f→n)，
+ *   故阴性单数先入索引，反向还原解析为阴性单数；已用文档+测试规避（不可指望单查得中性复数）。
+ */
+export function generateLatinVerbPerfectPassiveParticiple(entry: LatinVerbEntry): LatinVerbForm[] {
+  const stem = entry.passiveParticipleStem
+  if (!stem) return []
+  const forms: LatinVerbForm[] = []
+  for (const num of PARTICIPLE_NUMBERS) {
+    for (const g of GENDERS) {
+      forms.push({
+        lemma: entry.lemma,
+        conjugation: entry.conjugation,
+        io: !!entry.io,
+        person: '3sg',
+        number: num,
+        tense: 'perf',
+        voice: 'pass',
+        mood: 'ptc',
+        gender: g,
+        form: (stem + PPP_NOM[g][num]).toLowerCase(),
+        features: `${LATIN_GENDER_LABELS[g]}·${num === 'sg' ? '单数' : '复数'}·完成时被动分词`,
+      })
+    }
+  }
+  return forms
+}
+
+/** 被动态·完成时系统 分析形式合成（内部复用）：分词（随人称对应数 + 性别）+ sum 助动词 */
+function buildPassivePerfectAnalytic(
+  entry: LatinVerbEntry,
+  tense: 'perf' | 'plup' | 'futperf',
+): LatinVerbForm[] {
+  const stem = entry.passiveParticipleStem
+  if (!stem) return []
+  const aux = SUM_AUX_FORMS[PASSIVE_PERFECT_AUX[tense]]
+  const forms: LatinVerbForm[] = []
+  for (let i = 0; i < 6; i++) {
+    const person = PERSONS[i]
+    const num = NUMBERS[i]
+    for (const g of GENDERS) {
+      const participle = stem + PPP_NOM[g][num]
+      forms.push({
+        lemma: entry.lemma,
+        conjugation: entry.conjugation,
+        io: !!entry.io,
+        person,
+        number: num,
+        tense,
+        voice: 'pass',
+        mood: 'ind',
+        gender: g,
+        form: `${participle} ${aux[i]}`.toLowerCase(),
+        features: `${LATIN_PERSON_LABELS[person]}·${PASSIVE_PERFECT_TENSE_LABELS[tense]}·被动态·直陈式·${LATIN_GENDER_LABELS[g]}`,
+      })
+    }
+  }
+  return forms
+}
+
+/** 被动态·完成时 直陈式（perfectum passīvum）：分词 + sum 现在时 → amātus sum */
+export function generateLatinVerbPassivePerfect(entry: LatinVerbEntry): LatinVerbForm[] {
+  return buildPassivePerfectAnalytic(entry, 'perf')
+}
+
+/** 被动态·过去完成时 直陈式（plūsquamperfectum passīvum）：分词 + sum 未完成时 → amātus eram */
+export function generateLatinVerbPassivePluperfect(entry: LatinVerbEntry): LatinVerbForm[] {
+  return buildPassivePerfectAnalytic(entry, 'plup')
+}
+
+/** 被动态·将来完成时 直陈式（futūrum perfectum passīvum）：分词 + sum 将来时 → amātus erō */
+export function generateLatinVerbPassiveFuturePerfect(entry: LatinVerbEntry): LatinVerbForm[] {
+  return buildPassivePerfectAnalytic(entry, 'futperf')
+}
+
 // ---- 内置种子词库（拉丁语常用规则动词，覆盖 4 变位法 + 第三变位法 -iō 变体；后续波次扩数据） ----
 // perfectStem 取第三主要部分去尾 -ī（amāre→amāv- / monēre→monu- / regere→rēx- / capere→cēp- / audīre→audīv-）。
+// passiveParticipleStem 取第四主要部分（完成时被动分词）去尾 -us（amātum→amāt- / monitum→monit- / rēctum→rēct- / captum→capt- / audītum→audīt-）。
 export const LATIN_VERB_SEED_LEXICON: LatinVerbEntry[] = [
-  { lemma: 'amāre', conjugation: 1, perfectStem: 'amāv' }, // 爱
-  { lemma: 'monēre', conjugation: 2, perfectStem: 'monu' }, // 警告
-  { lemma: 'regere', conjugation: 3, perfectStem: 'rēx' }, // 统治
-  { lemma: 'capere', conjugation: 3, io: true, perfectStem: 'cēp' }, // 取
-  { lemma: 'audīre', conjugation: 4, perfectStem: 'audīv' }, // 听
+  { lemma: 'amāre', conjugation: 1, perfectStem: 'amāv', passiveParticipleStem: 'amāt' }, // 爱
+  { lemma: 'monēre', conjugation: 2, perfectStem: 'monu', passiveParticipleStem: 'monit' }, // 警告
+  { lemma: 'regere', conjugation: 3, perfectStem: 'rēx', passiveParticipleStem: 'rēct' }, // 统治
+  { lemma: 'capere', conjugation: 3, io: true, perfectStem: 'cēp', passiveParticipleStem: 'capt' }, // 取
+  { lemma: 'audīre', conjugation: 4, perfectStem: 'audīv', passiveParticipleStem: 'audīt' }, // 听
 ]
 
 let verbIndex: Map<string, LatinVerbAnalysis> | null = null
@@ -519,6 +642,10 @@ function buildVerbIndex(): Map<string, LatinVerbAnalysis> {
       ...generateLatinVerbSubjunctiveImperfect(entry),
       ...generateLatinVerbImperativePresent(entry),
       ...generateLatinVerbInfinitivePresent(entry),
+      ...generateLatinVerbPerfectPassiveParticiple(entry),
+      ...generateLatinVerbPassivePerfect(entry),
+      ...generateLatinVerbPassivePluperfect(entry),
+      ...generateLatinVerbPassiveFuturePerfect(entry),
     ]) {
       if (!idx.has(f.form)) {
         idx.set(f.form, {
@@ -530,6 +657,7 @@ function buildVerbIndex(): Map<string, LatinVerbAnalysis> {
           tense: f.tense,
           voice: f.voice,
           mood: f.mood,
+        gender: f.gender,
         })
       }
     }
