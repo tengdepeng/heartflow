@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import {
   generateLatinVerb,
+  generateLatinVerbImperfect,
   analyzeLatinVerb,
   LATIN_VERB_SEED_LEXICON,
   type LatinVerbEntry,
@@ -100,5 +101,84 @@ describe('拉丁动词反向还原（analyzeLatinVerb）', () => {
     for (const e of LATIN_VERB_SEED_LEXICON) {
       expect(generateLatinVerb(e)).toHaveLength(6)
     }
+  })
+})
+
+function toMapImp(entry: LatinVerbEntry): Record<string, string> {
+  const forms = generateLatinVerbImperfect(entry)
+  expect(forms).toHaveLength(6)
+  const m: Record<string, string> = {}
+  for (const f of forms) m[f.person] = f.form
+  return m
+}
+
+describe('拉丁动词 未完成时主动态直陈式 形态生成（切片4）', () => {
+  it('第一变位法 amāre 未完成时 6 形', () => {
+    const by = toMapImp({ lemma: 'amāre', conjugation: 1 })
+    expect(by['1sg']).toBe('amābam')
+    expect(by['2sg']).toBe('amābās')
+    expect(by['3sg']).toBe('amābat')
+    expect(by['1pl']).toBe('amābāmus')
+    expect(by['2pl']).toBe('amābātis')
+    expect(by['3pl']).toBe('amābant')
+  })
+
+  it('第二变位法 monēre 未完成时 6 形', () => {
+    const by = toMapImp({ lemma: 'monēre', conjugation: 2 })
+    expect(by['1sg']).toBe('monēbam')
+    expect(by['3sg']).toBe('monēbat')
+    expect(by['3pl']).toBe('monēbant')
+  })
+
+  it('第三变位法 regere 未完成时（主题元音 ē）6 形', () => {
+    const by = toMapImp({ lemma: 'regere', conjugation: 3 })
+    expect(by['1sg']).toBe('regēbam')
+    expect(by['2sg']).toBe('regēbās')
+    expect(by['3sg']).toBe('regēbat')
+    expect(by['2pl']).toBe('regēbātis')
+  })
+
+  it('第三变位法 -iō 变体 capere 未完成时（iē）6 形', () => {
+    const by = toMapImp({ lemma: 'capere', conjugation: 3, io: true })
+    expect(by['1sg']).toBe('capiēbam')
+    expect(by['3sg']).toBe('capiēbat')
+    expect(by['3pl']).toBe('capiēbant')
+  })
+
+  it('第四变位法 audīre 未完成时（īē）6 形', () => {
+    const by = toMapImp({ lemma: 'audīre', conjugation: 4 })
+    expect(by['1sg']).toBe('audiēbam')
+    expect(by['3sg']).toBe('audiēbat')
+    expect(by['3pl']).toBe('audiēbant')
+  })
+})
+
+describe('拉丁动词反向还原（analyzeLatinVerb）覆盖未完成时', () => {
+  it('amābant → amāre / 第三人称复数 / 未完成时', () => {
+    const a = analyzeLatinVerb('amābant')
+    expect(a).not.toBeNull()
+    expect(a!.lemma).toBe('amāre')
+    expect(a!.person).toBe('3pl')
+    expect(a!.tense).toBe('imp')
+  })
+
+  it('regēbat → regere / 第三人称单数 / 未完成时', () => {
+    const a = analyzeLatinVerb('regēbat')
+    expect(a!.lemma).toBe('regere')
+    expect(a!.person).toBe('3sg')
+    expect(a!.tense).toBe('imp')
+  })
+
+  it('capiēbam → capere / 第一人称单数 / 未完成时（-iō 变体）', () => {
+    const a = analyzeLatinVerb('capiēbam')
+    expect(a!.lemma).toBe('capere')
+    expect(a!.io).toBe(true)
+    expect(a!.tense).toBe('imp')
+  })
+
+  it('现在时形态仍可被还原（回归，不破坏切片2）', () => {
+    const a = analyzeLatinVerb('amant')
+    expect(a!.tense).toBe('pres')
+    expect(a!.person).toBe('3pl')
   })
 })
