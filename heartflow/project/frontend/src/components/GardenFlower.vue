@@ -42,6 +42,19 @@
 
     <!-- 标签 -->
     <span class="flower-label">{{ config.label }}</span>
+    <!-- 情绪强度（INCR-550）：五格点阵，仅描述强弱不代表好坏 -->
+    <span
+      v-if="showIntensity"
+      class="flower-intensity"
+      :title="`强度：${intensityLabel}`"
+    >
+      <span
+        v-for="n in 5"
+        :key="n"
+        class="fi-dot"
+        :style="{ background: n <= intensityValue ? config.color : 'rgba(255,255,255,0.18)' }"
+      />
+    </span>
     <span v-if="note" class="flower-note">{{ note }}</span>
     <span class="flower-time">{{ timeLabel }}</span>
   </div>
@@ -50,7 +63,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import type { EmotionType } from '../modules/emotion/types'
-import { EMOTION_FLOWERS } from '../modules/emotion/types'
+import { EMOTION_FLOWERS, INTENSITY_LEVELS, normalizeIntensity } from '../modules/emotion/types'
 
 const props = withDefaults(defineProps<{
   type: EmotionType
@@ -59,11 +72,14 @@ const props = withDefaults(defineProps<{
   paused?: boolean
   size?: number
   envScore?: number
+  /** 情绪强度 1-5（INCR-550，可选） */
+  intensity?: number
 }>(), {
   note: '',
   paused: false,
   size: 100,
   envScore: undefined,
+  intensity: undefined,
 })
 
 const config = computed(() => EMOTION_FLOWERS[props.type] ?? EMOTION_FLOWERS.calm)
@@ -82,6 +98,13 @@ const timeLabel = computed(() => {
   const d = new Date(props.createdAt)
   return `${d.getMonth() + 1}/${d.getDate()}`
 })
+
+// 情绪强度（INCR-550）：仅在显式记录时展示
+const showIntensity = computed(() => props.intensity !== undefined)
+const intensityValue = computed(() => normalizeIntensity(props.intensity))
+const intensityLabel = computed(
+  () => INTENSITY_LEVELS.find(l => l.value === intensityValue.value)?.label || '',
+)
 
 const flowerStyle = computed(() => ({
   width: `${props.size}px`,
@@ -191,6 +214,21 @@ function petalPath(): string {
   text-overflow: ellipsis;
   white-space: nowrap;
   text-align: center;
+}
+
+/* ---- 情绪强度点阵（INCR-550） ---- */
+.flower-intensity {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  margin: 1px 0;
+}
+
+.fi-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  transition: background 0.3s;
 }
 
 .flower-time {

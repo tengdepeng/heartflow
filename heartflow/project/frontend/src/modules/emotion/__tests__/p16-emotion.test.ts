@@ -8,6 +8,7 @@ import { useEmotionDetector } from '../emotion-detector'
 import { useGardenSocial } from '../garden-social'
 import { useEmotionTrends } from '../emotion-trends'
 import type { EmotionRecord } from '../types'
+import { getLocalDateKey } from '../../../utils/time'
 
 // ============================================================
 // 测试数据工厂
@@ -781,6 +782,35 @@ describe('P16-14 情绪趋势分析仪表盘', () => {
         expect(point.diversity).toBeLessThanOrEqual(1)
         expect(point.avgIntensity).toBeGreaterThanOrEqual(0)
       }
+    })
+
+    it('avgIntensity 反映记录真实强度（INCR-550，非占位计数）', () => {
+      const now = new Date()
+      const mk = (intensity?: number): EmotionRecord => ({
+        id: `i_${Math.random()}`,
+        type: 'calm',
+        note: '',
+        createdAt: now.toISOString(),
+        intensity,
+      })
+      const points = trends.buildTrends([mk(1), mk(5), mk(5)], 'daily', 1)
+      const today = points.find(p => p.label === getLocalDateKey(now))
+      expect(today).toBeDefined()
+      // (1 + 5 + 5) / 3 = 3.67；旧占位实现（每条 +1）会得到 1
+      expect(today!.avgIntensity).toBeCloseTo(3.67, 2)
+    })
+
+    it('缺省强度按中性 3 计入平均（INCR-550）', () => {
+      const now = new Date()
+      const mk = (): EmotionRecord => ({
+        id: `i_${Math.random()}`,
+        type: 'sad',
+        note: '',
+        createdAt: now.toISOString(),
+      })
+      const points = trends.buildTrends([mk(), mk()], 'daily', 1)
+      const today = points.find(p => p.label === getLocalDateKey(now))
+      expect(today!.avgIntensity).toBeCloseTo(3, 2)
     })
   })
 

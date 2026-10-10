@@ -99,4 +99,39 @@ describe('GardenFlower', () => {
     const wrapper = mount(GardenFlower, { props: { type: 'calm' as any } })
     expect(wrapper.find('svg').exists()).toBe(true)
   })
+
+  // ---- 情绪强度点阵（INCR-550） ----
+  it('未提供 intensity 时不渲染强度点阵', () => {
+    const wrapper = mount(GardenFlower, { props: { type: 'calm' } })
+    expect(wrapper.find('.flower-intensity').exists()).toBe(false)
+  })
+
+  it('提供 intensity 时渲染 5 格点阵并显示强度档位', () => {
+    const wrapper = mount(GardenFlower, { props: { type: 'calm', intensity: 4 } })
+    const dots = wrapper.findAll('.fi-dot')
+    expect(dots).toHaveLength(5)
+    expect(wrapper.find('.flower-intensity').attributes('title')).toBe('强度：较强')
+  })
+
+  it('强度点阵填充数量与强度一致', () => {
+    const wrapper = mount(GardenFlower, { props: { type: 'calm', intensity: 4 } })
+    const dots = wrapper.findAll('.fi-dot')
+    const filled = dots.filter(d => {
+      const bg = (d.element as HTMLElement).style.background || ''
+      return !bg.includes('255, 255, 255') && !bg.includes('255,255,255')
+    })
+    expect(filled).toHaveLength(4)
+  })
+
+  it('强度档位文案随档位变化', () => {
+    const weak = mount(GardenFlower, { props: { type: 'sad', intensity: 1 } })
+    expect(weak.find('.flower-intensity').attributes('title')).toBe('强度：很轻')
+    const strong = mount(GardenFlower, { props: { type: 'angry', intensity: 5 } })
+    expect(strong.find('.flower-intensity').attributes('title')).toBe('强度：很强')
+  })
+
+  it('越界强度按归一化档位展示', () => {
+    const wrapper = mount(GardenFlower, { props: { type: 'happy', intensity: 99 } })
+    expect(wrapper.find('.flower-intensity').attributes('title')).toBe('强度：很强')
+  })
 })

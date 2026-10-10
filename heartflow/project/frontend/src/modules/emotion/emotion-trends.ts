@@ -6,6 +6,7 @@
 import { ref, computed } from 'vue'
 import { getLocalMonthKey, getLocalDateKey } from '../../utils/time'
 import type { EmotionRecord } from './types'
+import { normalizeIntensity } from './types'
 
 // ============================================================
 // 类型定义
@@ -302,7 +303,8 @@ export function useEmotionTrends(config?: Partial<EmotionTrendsConfig>) {
 
       for (const r of groupRecords) {
         counts[r.type] = (counts[r.type] ?? 0) + 1
-        totalIntensity += 1
+        // INCR-550：改用记录真实强度（1-5，缺省 3 中性），此前为 totalIntensity += 1 的占位
+        totalIntensity += normalizeIntensity(r.intensity)
       }
 
       const total = groupRecords.length

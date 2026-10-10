@@ -435,10 +435,10 @@ export function useEmotionBridge() {
   // ---- 操作入口 ----
 
   /**
-   * 记录情绪
+   * 记录情绪（INCR-550：可选强度 1-5）
    */
-  function logEmotion(type: EmotionType, note: string = ''): EmotionRecord {
-    const record = garden.add(type, note)
+  function logEmotion(type: EmotionType, note: string = '', intensity?: number): EmotionRecord {
+    const record = garden.add(type, note, undefined, intensity)
     // 同步更新趋势
     trends.analyzeAll(garden.records.value)
     return record
@@ -447,7 +447,7 @@ export function useEmotionBridge() {
   /**
    * 编辑情绪记录
    */
-  function editEmotion(id: string, data: { type?: EmotionType; note?: string }): boolean {
+  function editEmotion(id: string, data: { type?: EmotionType; note?: string; intensity?: number }): boolean {
     const result = garden.update(id, data)
     if (result) {
       trends.analyzeAll(garden.records.value)

@@ -28,6 +28,9 @@ vi.mock('../../engine/storage', () => ({
     getAdvisorMessages: () => [],
     setAdvisorMessages: vi.fn(),
     getConfig: () => ({
+      advisorEnabled: true,
+      operationMode: 'silent',
+      complianceOverride: {},
       advisor: {
         affinityIncrements: {},
         messageStorageLimit: 100,
@@ -37,6 +40,8 @@ vi.mock('../../engine/storage', () => ({
         affinityMax: 100,
         bubbleDuration: 5000,
         advisorResetDate: '',
+        rateLimitInterval: 0,
+        dailyResponseLimit: 1000,
       },
     }),
     setConfig: vi.fn(),
@@ -815,5 +820,81 @@ describe('集成：花园社交面板', () => {
     expect(gsp.find('[data-test="gsp-add-btn"]').exists()).toBe(true)
     expect(gsp.find('[data-test="gsp-name"]').exists()).toBe(true)
     expect(gsp.find('[data-test="gsp-garden"]').exists()).toBe(true)
+  })
+})
+
+// ============================================================
+// 情绪强度（INCR-550）
+// 记录器新增强度选择（1-5，缺省 3 中性），预览与花朵卡片同步展示。
+// ============================================================
+describe('EmotionGarden 情绪强度（INCR-550）', () => {
+  beforeEach(() => {
+    setActivePinia(createPinia())
+    mockRecords.value = []
+  })
+
+  it('渲染强度选择器与 5 个档位', async () => {
+    const wrapper = await getWrapper()
+    expect(wrapper.find('.intensity-picker').exists()).toBe(true)
+    expect(wrapper.findAll('.intensity-btn')).toHaveLength(5)
+  })
+
+  it('默认选中中等（强度 3）', async () => {
+    const wrapper = await getWrapper()
+    const active = wrapper.findAll('.intensity-btn').filter(b => b.classes().includes('active'))
+    expect(active).toHaveLength(1)
+    expect(active[0].attributes('title')).toBe('中等')
+    expect(wrapper.find('.intensity-label').text()).toBe('中等')
+  })
+
+  it('点击档位切换选中并更新预览文案', async () => {
+    const wrapper = await getWrapper()
+    const btns = wrapper.findAll('.intensity-btn')
+    await btns[4].trigger('click')
+    await wrapper.vm.$nextTick()
+    expect(btns[4].classes()).toContain('active')
+    expect(wrapper.find('.intensity-label').text()).toBe('很强')
+    expect(wrapper.find('.preview-intensity').text()).toContain('很强')
+  })
+
+  it('种下花朵时把所选强度写入记录', async () => {
+    const wrapper = await getWrapper()
+    const btns = wrapper.findAll('.intensity-btn')
+    await btns[0].trigger('click') // 很轻
+    await wrapper.find('.plant-btn').trigger('click')
+    await wrapper.vm.$nextTick()
+    expect(mockRecords.value).toHaveLength(1)
+    expect(mockRecords.value[0].intensity).toBe(1)
+  })
+
+  it('种下后强度回落到缺省中性档', async () => {
+    const wrapper = await getWrapper()
+    const btns = wrapper.findAll('.intensity-btn')
+    await btns[4].trigger('click')
+    await wrapper.find('.plant-btn').trigger('click')
+    await wrapper.vm.$nextTick()
+    const active = wrapper.findAll('.intensity-btn').filter(b => b.classes().includes('active'))
+    expect(active[0].attributes('title')).toBe('中等')
+  })
+
+  it('花朵卡片显示强度点阵', async () => {
+    mockRecords.value = [{
+      id: 'i1',
+      type: 'calm',
+      note: '',
+      createdAt: new Date().toISOString(),
+      intensity: 4,
+    }]
+    const wrapper = await getWrapper()
+    await wrapper.vm.$nextTick()
+    expect(wrapper.find('.flower-item .flower-intensity').exists()).toBe(true)
+    expect(wrapper.findAll('.flower-item .fi-dot')).toHaveLength(5)
+  })
+
+  it('无强度的旧记录不显示强度点阵', async () => {
+    mockRecords.value = createRecords(1)
+    const wrapper = await getWrapper()
+    await wrapper.vm.$nextTick()
+    expect(wrapper.find('.flower-item .flower-intensity').exists()).toBe(false)
   })
 })
