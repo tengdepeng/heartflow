@@ -12,7 +12,7 @@
 //   被动人称词尾 -r/-ris/-tur/-mur/-minī/-ntur 替换主动词尾；与切片2/4/6 同源派生（共用裸词干+主题元音）。
 // 切片8 范围：在切片2 之上增补「现在虚拟式/现在命令式/现在不定式」(praesēns coniūnctīvus/imperātīvus/īnfinītīvus)，补语气维度(mood)。
 //   现在虚拟式 6 人称：1st 用 e 主题（amem）、2nd 用 ea 主题（moneam）、3rd 用 a 主题（regam）、4th 与 3rd -iō 用 ia 主题（audiam/capiam）；现在命令式仅 2sg/2pl；现在不定式=lemma 本身。
-//   DEFER（切片8b）：未完成虚拟式(impf subj, 用 perfect stem+re-)/ 被动态分析三时态(amātus sum 类)/ 不规则动词其他时态
+//   切片8b 已做 未完成虚拟式(impf subj, 现在词干 + rē(1/2) / erē(3/4/io) 标记 + 主动人称词尾, 主动 6 人称, mood=sub/tense=imp)；与现在虚拟式(切片8)共用同套人称词尾, 差异在主题(现在虚拟式用 e/ea/a/ia, 未完成虚拟式用 rē/erē)。
 //   （sum·esse / posse / ferre / īre / velle·nōlle·mālle / eō）/ 古希腊·梵语动词 / 与三维 FSRS / 磨耳朵联动。
 // ============================================================
 
@@ -440,6 +440,56 @@ export function generateLatinVerbInfinitivePresent(entry: LatinVerbEntry): Latin
   }]
 }
 
+// ---- 未完成虚拟式（imperfect subjunctive，impf subj，主动态）----
+// 形成：现在词干 + rē(1st/2nd/4th) 或 erē(3rd/3rd-io) + 主动人称词尾(-m/-s/-t/-mus/-tis/-nt)；4th 与 1st/2nd 同用 rē（词干已含 ī 主题元音）。
+// 与现在虚拟式(切片8)同套人称词尾，差异在主题：现在虚拟式用 e/ea/a/ia，未完成虚拟式用 rē/erē 标记。
+// 词尾长短音依权威范式（Wiktionary / orbilat 古典拉丁）：amārem·amārēs·amārēt·amārēmus·amārētis·amārent /
+//   regerem·regerēs·regeret·regerēmus·regerētis·regerent / audīrem·audīrēs·audīret·audīrēmus·audīrētis·audīrent。
+// 注：3rd -iō 未完成虚拟式与 3rd 同形（caperem，不用 ia 主题），区别于现在虚拟式的 capiam。
+// 现在词干（带主题元音），用于未完成虚拟式等须保留主题元音的形态：
+//   1st/2nd/4th 主题元音 ā/ē/ī 属词干，仅去尾 -re → amāre→amā / monēre→monē / audīre→audī；
+//   3rd/3rd-io 主题元音 e 属词尾 -ere，须去尾 -ere → regere→reg / capere→cap。
+// 与 bareStem（去整段词尾 -āre/-ēre/-ere/-īre，得 am/mon/reg/cap/aud）不同；未完成虚拟式须带主题元音。
+function presentStem(lemma: string, conjugation: LatinVerbConjugation): string {
+  const low = lemma.toLowerCase()
+  if (conjugation === 3) {
+    if (low.endsWith('ere')) return low.slice(0, low.length - 3)
+    return low
+  }
+  if (low.endsWith('re')) return low.slice(0, low.length - 2)
+  return low
+}
+const SUBJ_IMP_12_ENDINGS: EndingRow = ['rem', 'rēs', 'ret', 'rēmus', 'rētis', 'rent']
+const SUBJ_IMP_34_ENDINGS: EndingRow = ['erem', 'erēs', 'eret', 'erēmus', 'erētis', 'erent']
+function subjImpCat(entry: LatinVerbEntry): 'c12' | 'c34' {
+  // 1st/2nd/4th 用 rē 主题（词干已含主题元音 ā/ē/ī）；3rd/3rd-io 用 erē（词干无主题元音）。
+  if (entry.conjugation === 3) return 'c34'
+  return 'c12'
+}
+
+export function generateLatinVerbSubjunctiveImperfect(entry: LatinVerbEntry): LatinVerbForm[] {
+  const stem = presentStem(entry.lemma, entry.conjugation)
+  const e = subjImpCat(entry) === 'c12' ? SUBJ_IMP_12_ENDINGS : SUBJ_IMP_34_ENDINGS
+  const forms: LatinVerbForm[] = []
+  for (let i = 0; i < 6; i++) {
+    const person = PERSONS[i]
+    forms.push({
+      lemma: entry.lemma,
+      conjugation: entry.conjugation,
+      io: !!entry.io,
+      person,
+      number: NUMBERS[i],
+      tense: 'imp',
+      voice: 'act',
+      mood: 'sub',
+      form: (stem + e[i]).toLowerCase(),
+      features: `${LATIN_PERSON_LABELS[person]}·未完成时·主动态·虚拟式`,
+    })
+  }
+  return forms
+}
+
+
 // ---- 内置种子词库（拉丁语常用规则动词，覆盖 4 变位法 + 第三变位法 -iō 变体；后续波次扩数据） ----
 // perfectStem 取第三主要部分去尾 -ī（amāre→amāv- / monēre→monu- / regere→rēx- / capere→cēp- / audīre→audīv-）。
 export const LATIN_VERB_SEED_LEXICON: LatinVerbEntry[] = [
@@ -466,6 +516,7 @@ function buildVerbIndex(): Map<string, LatinVerbAnalysis> {
       ...generateLatinVerbPassiveImperfect(entry),
       ...generateLatinVerbPassiveFuture(entry),
       ...generateLatinVerbSubjunctivePresent(entry),
+      ...generateLatinVerbSubjunctiveImperfect(entry),
       ...generateLatinVerbImperativePresent(entry),
       ...generateLatinVerbInfinitivePresent(entry),
     ]) {

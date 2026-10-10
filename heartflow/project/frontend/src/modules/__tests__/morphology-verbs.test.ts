@@ -10,6 +10,7 @@ import {
   generateLatinVerbPassiveImperfect,
   generateLatinVerbPassiveFuture,
   generateLatinVerbSubjunctivePresent,
+  generateLatinVerbSubjunctiveImperfect,
   generateLatinVerbImperativePresent,
   generateLatinVerbInfinitivePresent,
   analyzeLatinVerb,
@@ -699,6 +700,117 @@ describe('拉丁动词反向还原 覆盖 虚拟式/命令式/不定式（切片
       expect(generateLatinVerbSubjunctivePresent(e)).toHaveLength(6)
       expect(generateLatinVerbImperativePresent(e)).toHaveLength(2)
       expect(generateLatinVerbInfinitivePresent(e)).toHaveLength(1)
+    }
+  })
+})
+
+
+describe('拉丁动词 未完成虚拟式 形态生成（切片8b）', () => {
+  function toMapSubjImp(entry: LatinVerbEntry): Record<string, string> {
+    const forms = generateLatinVerbSubjunctiveImperfect(entry)
+    expect(forms).toHaveLength(6)
+    const m: Record<string, string> = {}
+    for (const f of forms) { m[f.person] = f.form; expect(f.mood).toBe('sub'); expect(f.tense).toBe('imp') }
+    return m
+  }
+
+  it('第一变位法 amāre 未完成虚拟式 6 形（rē 主题）', () => {
+    const by = toMapSubjImp({ lemma: 'amāre', conjugation: 1 })
+    expect(by['1sg']).toBe('amārem')
+    expect(by['2sg']).toBe('amārēs')
+    expect(by['3sg']).toBe('amāret')
+    expect(by['1pl']).toBe('amārēmus')
+    expect(by['2pl']).toBe('amārētis')
+    expect(by['3pl']).toBe('amārent')
+  })
+
+  it('第二变位法 monēre 未完成虚拟式 6 形（rē 主题）', () => {
+    const by = toMapSubjImp({ lemma: 'monēre', conjugation: 2 })
+    expect(by['1sg']).toBe('monērem')
+    expect(by['3sg']).toBe('monēret')
+    expect(by['3pl']).toBe('monērent')
+  })
+
+  it('第三变位法 regere 未完成虚拟式 6 形（erē 主题）', () => {
+    const by = toMapSubjImp({ lemma: 'regere', conjugation: 3 })
+    expect(by['1sg']).toBe('regerem')
+    expect(by['2sg']).toBe('regerēs')
+    expect(by['3sg']).toBe('regeret')
+    expect(by['2pl']).toBe('regerētis')
+    expect(by['3pl']).toBe('regerent')
+  })
+
+  it('第三变位法 -iō 变体 capere 未完成虚拟式 6 形（erē 主题，与 3rd 同形，不用 ia）', () => {
+    const by = toMapSubjImp({ lemma: 'capere', conjugation: 3, io: true })
+    expect(by['1sg']).toBe('caperem')
+    expect(by['3sg']).toBe('caperet')
+    expect(by['3pl']).toBe('caperent')
+  })
+
+  it('第四变位法 audīre 未完成虚拟式 6 形（rē 主题，与 1st/2nd 同形）', () => {
+    const by = toMapSubjImp({ lemma: 'audīre', conjugation: 4 })
+    expect(by['1sg']).toBe('audīrem')
+    expect(by['3sg']).toBe('audīret')
+    expect(by['3pl']).toBe('audīrent')
+  })
+})
+
+describe('拉丁动词反向还原 覆盖 未完成虚拟式（切片8b）', () => {
+  it('amārem → amāre / 1sg / 未完成时 / 虚拟式', () => {
+    const a = analyzeLatinVerb('amārem')
+    expect(a).not.toBeNull()
+    expect(a!.lemma).toBe('amāre')
+    expect(a!.person).toBe('1sg')
+    expect(a!.tense).toBe('imp')
+    expect(a!.mood).toBe('sub')
+  })
+
+  it('amārent → amāre / 3pl / 未完成时 / 虚拟式', () => {
+    const a = analyzeLatinVerb('amārent')
+    expect(a!.lemma).toBe('amāre')
+    expect(a!.person).toBe('3pl')
+    expect(a!.tense).toBe('imp')
+    expect(a!.mood).toBe('sub')
+  })
+
+  it('regerent → regere / 3pl / 未完成时 / 虚拟式', () => {
+    const a = analyzeLatinVerb('regerent')
+    expect(a!.lemma).toBe('regere')
+    expect(a!.person).toBe('3pl')
+    expect(a!.tense).toBe('imp')
+    expect(a!.mood).toBe('sub')
+  })
+
+  it('audīrent → audīre / 3pl / 未完成时 / 虚拟式', () => {
+    const a = analyzeLatinVerb('audīrent')
+    expect(a!.lemma).toBe('audīre')
+    expect(a!.person).toBe('3pl')
+    expect(a!.tense).toBe('imp')
+    expect(a!.mood).toBe('sub')
+  })
+
+  it('caperent → capere / 3pl / 未完成时 / 虚拟式（-iō 变体）', () => {
+    const a = analyzeLatinVerb('caperent')
+    expect(a!.lemma).toBe('capere')
+    expect(a!.io).toBe(true)
+    expect(a!.person).toBe('3pl')
+    expect(a!.tense).toBe('imp')
+    expect(a!.mood).toBe('sub')
+  })
+
+  it('现在时/未完成时/完成时/将来时/被动态/现在虚拟式形态仍可被还原（回归，不破坏切片2/4/5/6/7/8）', () => {
+    expect(analyzeLatinVerb('amant')!.tense).toBe('pres')
+    expect(analyzeLatinVerb('amābant')!.tense).toBe('imp')
+    expect(analyzeLatinVerb('amāvērunt')!.tense).toBe('perf')
+    expect(analyzeLatinVerb('amābunt')!.tense).toBe('fut')
+    expect(analyzeLatinVerb('amantur')!.voice).toBe('pass')
+    expect(analyzeLatinVerb('amem')!.mood).toBe('sub')
+  })
+
+  it('种子词库 5 词条各 未完成虚拟式 6 形', () => {
+    expect(LATIN_VERB_SEED_LEXICON).toHaveLength(5)
+    for (const e of LATIN_VERB_SEED_LEXICON) {
+      expect(generateLatinVerbSubjunctiveImperfect(e)).toHaveLength(6)
     }
   })
 })
