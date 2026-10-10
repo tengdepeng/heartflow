@@ -10,7 +10,9 @@
 //   1st/2nd 变位法：裸词干 + 主题元音(ā/ē) + b + 人称词尾；3rd/4th（+3rd -iō）：裸词干 + a/e 主题 + 现在式人称词尾。
 // 切片7 范围：在切片2/4/6 之上增补「被动态·直陈式 合成三时态」(passīvum·indicātīvus：praes/imperfectum/futūrum)，把主动三合成时态做被动对照(act→pass)。
 //   被动人称词尾 -r/-ris/-tur/-mur/-minī/-ntur 替换主动词尾；与切片2/4/6 同源派生（共用裸词干+主题元音）。
-//   DEFER（切片7b）：被动态 分析三时态(perf/plup/futperf passīvum，amātus sum 类，需第四主要部分+性范畴) / 虚拟式·命令式 / 不规则动词其他时态
+// 切片8 范围：在切片2 之上增补「现在虚拟式/现在命令式/现在不定式」(praesēns coniūnctīvus/imperātīvus/īnfinītīvus)，补语气维度(mood)。
+//   现在虚拟式 6 人称：1st 用 e 主题（amem）、2nd 用 ea 主题（moneam）、3rd 用 a 主题（regam）、4th 与 3rd -iō 用 ia 主题（audiam/capiam）；现在命令式仅 2sg/2pl；现在不定式=lemma 本身。
+//   DEFER（切片8b）：未完成虚拟式(impf subj, 用 perfect stem+re-)/ 被动态分析三时态(amātus sum 类)/ 不规则动词其他时态
 //   （sum·esse / posse / ferre / īre / velle·nōlle·mālle / eō）/ 古希腊·梵语动词 / 与三维 FSRS / 磨耳朵联动。
 // ============================================================
 
@@ -19,7 +21,7 @@ export type LatinPerson = '1sg' | '2sg' | '3sg' | '1pl' | '2pl' | '3pl'
 export type LatinNumber = 'sg' | 'pl'
 export type LatinTense = 'pres' | 'imp' | 'perf' | 'plup' | 'futperf' | 'fut'
 export type LatinVoice = 'act' | 'pass'
-export type LatinMood = 'ind'
+export type LatinMood = 'ind' | 'sub' | 'imp' | 'inf'
 
 /** 单个动词形态（已生成或反向解析结果） */
 export interface LatinVerbForm {
@@ -349,6 +351,95 @@ export function generateLatinVerbPassiveFuture(entry: LatinVerbEntry): LatinVerb
   return buildPassiveForms(entry, PASS_FUT_ENDINGS, 'fut', '将来时')
 }
 
+// ---- 现在虚拟式 / 现在命令式 / 现在不定式（praesēns coniūnctīvus / imperātīvus / īnfinītīvus）----
+// 现在虚拟式：1st 用 e 主题（amem）、2nd 用 ea 主题（moneam）、3rd 用 a 主题（regam）、4th 与 3rd -iō 用 ia 主题（audiam/capiam）。
+// 词尾长短音依权威范式（Wiktionary / orbilat 古典拉丁）：amem·amēs·amet·amēmus·amētis·ament /
+//   regam·regās·regat·regāmus·regātis·regant / audiam·audiās·audiat·audiāmus·audiātis·audiant。
+// 注：3rd/4th/3rd-io 现在虚拟式 1sg 与将来时主动 1sg 同形（regam/audiam/capiam），拉丁固有歧义，反向索引取先入者。
+const SUBJ_ENDINGS: Record<'c1' | 'c2' | 'c3' | 'c4io', EndingRow> = {
+  c1: ['em', 'ēs', 'et', 'ēmus', 'ētis', 'ent'],
+  c2: ['eam', 'eās', 'eat', 'eāmus', 'eātis', 'eant'],
+  c3: ['am', 'ās', 'at', 'āmus', 'ātis', 'ant'],
+  c4io: ['iam', 'iās', 'iat', 'iāmus', 'iātis', 'iant'],
+}
+function subjCat(entry: LatinVerbEntry): 'c1' | 'c2' | 'c3' | 'c4io' {
+  if (entry.conjugation === 1) return 'c1'
+  if (entry.conjugation === 2) return 'c2'
+  if (entry.conjugation === 3 && entry.io) return 'c4io'
+  if (entry.conjugation === 4) return 'c4io'
+  return 'c3'
+}
+
+// 现在命令式（仅 2sg/2pl）：1st ā/āte、2nd ē/ēte、3rd e/ite、4th ī/īte（3rd -iō 与 3rd 同形）。
+const IMPERATIVE_ENDINGS: Record<LatinVerbConjugation, [string, string]> = {
+  1: ['ā', 'āte'],
+  2: ['ē', 'ēte'],
+  3: ['e', 'ite'],
+  4: ['ī', 'īte'],
+}
+const IMP_PERSONS: LatinPerson[] = ['2sg', '2pl']
+const IMP_NUMBERS: LatinNumber[] = ['sg', 'pl']
+
+export function generateLatinVerbSubjunctivePresent(entry: LatinVerbEntry): LatinVerbForm[] {
+  const stem = bareStem(entry.lemma, entry.conjugation)
+  const e = SUBJ_ENDINGS[subjCat(entry)]
+  const forms: LatinVerbForm[] = []
+  for (let i = 0; i < 6; i++) {
+    const person = PERSONS[i]
+    forms.push({
+      lemma: entry.lemma,
+      conjugation: entry.conjugation,
+      io: !!entry.io,
+      person,
+      number: NUMBERS[i],
+      tense: 'pres',
+      voice: 'act',
+      mood: 'sub',
+      form: (stem + e[i]).toLowerCase(),
+      features: `${LATIN_PERSON_LABELS[person]}·现在时·主动态·虚拟式`,
+    })
+  }
+  return forms
+}
+
+export function generateLatinVerbImperativePresent(entry: LatinVerbEntry): LatinVerbForm[] {
+  const stem = bareStem(entry.lemma, entry.conjugation)
+  const e = IMPERATIVE_ENDINGS[entry.conjugation]
+  const forms: LatinVerbForm[] = []
+  for (let i = 0; i < 2; i++) {
+    const person = IMP_PERSONS[i]
+    forms.push({
+      lemma: entry.lemma,
+      conjugation: entry.conjugation,
+      io: !!entry.io,
+      person,
+      number: IMP_NUMBERS[i],
+      tense: 'pres',
+      voice: 'act',
+      mood: 'imp',
+      form: (stem + e[i]).toLowerCase(),
+      features: `${LATIN_PERSON_LABELS[person]}·现在时·主动态·命令式`,
+    })
+  }
+  return forms
+}
+
+// 现在不定式 = lemma 本身（规则动词不定式即词典形）；person 用 3sg 哨兵（无真实人称），以 mood='inf' 标注。
+export function generateLatinVerbInfinitivePresent(entry: LatinVerbEntry): LatinVerbForm[] {
+  return [{
+    lemma: entry.lemma,
+    conjugation: entry.conjugation,
+    io: !!entry.io,
+    person: '3sg',
+    number: 'sg',
+    tense: 'pres',
+    voice: 'act',
+    mood: 'inf',
+    form: entry.lemma.toLowerCase(),
+    features: '现在时·主动态·不定式',
+  }]
+}
+
 // ---- 内置种子词库（拉丁语常用规则动词，覆盖 4 变位法 + 第三变位法 -iō 变体；后续波次扩数据） ----
 // perfectStem 取第三主要部分去尾 -ī（amāre→amāv- / monēre→monu- / regere→rēx- / capere→cēp- / audīre→audīv-）。
 export const LATIN_VERB_SEED_LEXICON: LatinVerbEntry[] = [
@@ -374,6 +465,9 @@ function buildVerbIndex(): Map<string, LatinVerbAnalysis> {
       ...generateLatinVerbPassivePresent(entry),
       ...generateLatinVerbPassiveImperfect(entry),
       ...generateLatinVerbPassiveFuture(entry),
+      ...generateLatinVerbSubjunctivePresent(entry),
+      ...generateLatinVerbImperativePresent(entry),
+      ...generateLatinVerbInfinitivePresent(entry),
     ]) {
       if (!idx.has(f.form)) {
         idx.set(f.form, {

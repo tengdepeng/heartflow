@@ -9,6 +9,9 @@ import {
   generateLatinVerbPassivePresent,
   generateLatinVerbPassiveImperfect,
   generateLatinVerbPassiveFuture,
+  generateLatinVerbSubjunctivePresent,
+  generateLatinVerbImperativePresent,
+  generateLatinVerbInfinitivePresent,
   analyzeLatinVerb,
   LATIN_VERB_SEED_LEXICON,
   type LatinVerbEntry,
@@ -487,6 +490,215 @@ describe('拉丁动词反向还原 覆盖被动态（切片7）', () => {
       expect(generateLatinVerbPassivePresent(e)).toHaveLength(6)
       expect(generateLatinVerbPassiveImperfect(e)).toHaveLength(6)
       expect(generateLatinVerbPassiveFuture(e)).toHaveLength(6)
+    }
+  })
+})
+
+
+describe('拉丁动词 现在虚拟式 形态生成（切片8）', () => {
+  it('第一变位法 amāre 现在虚拟式 6 形（e 主题）', () => {
+    const forms = generateLatinVerbSubjunctivePresent({ lemma: 'amāre', conjugation: 1 })
+    expect(forms).toHaveLength(6)
+    const by: Record<string, string> = {}
+    for (const f of forms) { by[f.person] = f.form; expect(f.mood).toBe('sub') }
+    expect(by['1sg']).toBe('amem')
+    expect(by['2sg']).toBe('amēs')
+    expect(by['3sg']).toBe('amet')
+    expect(by['1pl']).toBe('amēmus')
+    expect(by['2pl']).toBe('amētis')
+    expect(by['3pl']).toBe('ament')
+  })
+
+  it('第二变位法 monēre 现在虚拟式 6 形（ea 主题）', () => {
+    const forms = generateLatinVerbSubjunctivePresent({ lemma: 'monēre', conjugation: 2 })
+    const by: Record<string, string> = {}
+    for (const f of forms) by[f.person] = f.form
+    expect(by['1sg']).toBe('moneam')
+    expect(by['3sg']).toBe('moneat')
+    expect(by['3pl']).toBe('moneant')
+  })
+
+  it('第三变位法 regere 现在虚拟式 6 形（a 主题）', () => {
+    const forms = generateLatinVerbSubjunctivePresent({ lemma: 'regere', conjugation: 3 })
+    const by: Record<string, string> = {}
+    for (const f of forms) by[f.person] = f.form
+    expect(by['1sg']).toBe('regam')
+    expect(by['3sg']).toBe('regat')
+    expect(by['3pl']).toBe('regant')
+  })
+
+  it('第四变位法 audīre 现在虚拟式 6 形（ia 主题）', () => {
+    const forms = generateLatinVerbSubjunctivePresent({ lemma: 'audīre', conjugation: 4 })
+    const by: Record<string, string> = {}
+    for (const f of forms) by[f.person] = f.form
+    expect(by['1sg']).toBe('audiam')
+    expect(by['3sg']).toBe('audiat')
+    expect(by['3pl']).toBe('audiant')
+  })
+
+  it('第三变位法 -iō 变体 capere 现在虚拟式 6 形（ia 主题，插 i）', () => {
+    const forms = generateLatinVerbSubjunctivePresent({ lemma: 'capere', conjugation: 3, io: true })
+    const by: Record<string, string> = {}
+    for (const f of forms) by[f.person] = f.form
+    expect(by['1sg']).toBe('capiam')
+    expect(by['3sg']).toBe('capiat')
+    expect(by['3pl']).toBe('capiant')
+  })
+})
+
+describe('拉丁动词 现在命令式 形态生成（切片8）', () => {
+  it('第一变位法 amāre 现在命令式 仅 2sg/2pl', () => {
+    const forms = generateLatinVerbImperativePresent({ lemma: 'amāre', conjugation: 1 })
+    expect(forms).toHaveLength(2)
+    const by: Record<string, string> = {}
+    for (const f of forms) { by[f.person] = f.form; expect(f.mood).toBe('imp') }
+    expect(by['2sg']).toBe('amā')
+    expect(by['2pl']).toBe('amāte')
+  })
+
+  it('第二变位法 monēre 现在命令式', () => {
+    const forms = generateLatinVerbImperativePresent({ lemma: 'monēre', conjugation: 2 })
+    const by: Record<string, string> = {}
+    for (const f of forms) by[f.person] = f.form
+    expect(by['2sg']).toBe('monē')
+    expect(by['2pl']).toBe('monēte')
+  })
+
+  it('第三变位法 regere 现在命令式', () => {
+    const forms = generateLatinVerbImperativePresent({ lemma: 'regere', conjugation: 3 })
+    const by: Record<string, string> = {}
+    for (const f of forms) by[f.person] = f.form
+    expect(by['2sg']).toBe('rege')
+    expect(by['2pl']).toBe('regite')
+  })
+
+  it('第四变位法 audīre 现在命令式', () => {
+    const forms = generateLatinVerbImperativePresent({ lemma: 'audīre', conjugation: 4 })
+    const by: Record<string, string> = {}
+    for (const f of forms) by[f.person] = f.form
+    expect(by['2sg']).toBe('audī')
+    expect(by['2pl']).toBe('audīte')
+  })
+
+  it('第三变位法 -iō 变体 capere 现在命令式（与第三变位法同形）', () => {
+    const forms = generateLatinVerbImperativePresent({ lemma: 'capere', conjugation: 3, io: true })
+    const by: Record<string, string> = {}
+    for (const f of forms) by[f.person] = f.form
+    expect(by['2sg']).toBe('cape')
+    expect(by['2pl']).toBe('capite')
+  })
+})
+
+describe('拉丁动词 现在不定式 形态生成（切片8）', () => {
+  it('amāre 现在不定式 = lemma 本身（3sg 哨兵 person + mood=inf）', () => {
+    const forms = generateLatinVerbInfinitivePresent({ lemma: 'amāre', conjugation: 1 })
+    expect(forms).toHaveLength(1)
+    const f = forms[0]
+    expect(f.form).toBe('amāre')
+    expect(f.mood).toBe('inf')
+    expect(f.person).toBe('3sg')
+    expect(f.tense).toBe('pres')
+    expect(f.voice).toBe('act')
+  })
+
+  it('regere 现在不定式 = lemma 本身', () => {
+    const f = generateLatinVerbInfinitivePresent({ lemma: 'regere', conjugation: 3 })[0]
+    expect(f.form).toBe('regere')
+    expect(f.mood).toBe('inf')
+  })
+})
+
+describe('拉丁动词反向还原 覆盖 虚拟式/命令式/不定式（切片8）', () => {
+  it('amem → amāre / 1sg / 现在时 / 虚拟式', () => {
+    const a = analyzeLatinVerb('amem')
+    expect(a).not.toBeNull()
+    expect(a!.lemma).toBe('amāre')
+    expect(a!.person).toBe('1sg')
+    expect(a!.tense).toBe('pres')
+    expect(a!.mood).toBe('sub')
+  })
+
+  it('ament → amāre / 3pl / 现在时 / 虚拟式', () => {
+    const a = analyzeLatinVerb('ament')
+    expect(a!.lemma).toBe('amāre')
+    expect(a!.person).toBe('3pl')
+    expect(a!.mood).toBe('sub')
+  })
+
+  it('regant → regere / 3pl / 现在时 / 虚拟式', () => {
+    const a = analyzeLatinVerb('regant')
+    expect(a!.lemma).toBe('regere')
+    expect(a!.person).toBe('3pl')
+    expect(a!.mood).toBe('sub')
+  })
+
+  it('audiant → audīre / 3pl / 现在时 / 虚拟式', () => {
+    const a = analyzeLatinVerb('audiant')
+    expect(a!.lemma).toBe('audīre')
+    expect(a!.person).toBe('3pl')
+    expect(a!.mood).toBe('sub')
+  })
+
+  it('capiant → capere / 3pl / 现在时 / 虚拟式（-iō 变体）', () => {
+    const a = analyzeLatinVerb('capiant')
+    expect(a!.lemma).toBe('capere')
+    expect(a!.io).toBe(true)
+    expect(a!.person).toBe('3pl')
+    expect(a!.mood).toBe('sub')
+  })
+
+  it('amā → amāre / 2sg / 现在时 / 命令式', () => {
+    const a = analyzeLatinVerb('amā')
+    expect(a!.lemma).toBe('amāre')
+    expect(a!.person).toBe('2sg')
+    expect(a!.mood).toBe('imp')
+  })
+
+  it('amāte → amāre / 2pl / 现在时 / 命令式', () => {
+    const a = analyzeLatinVerb('amāte')
+    expect(a!.lemma).toBe('amāre')
+    expect(a!.person).toBe('2pl')
+    expect(a!.mood).toBe('imp')
+  })
+
+  it('cape → capere / 2sg / 现在时 / 命令式（-iō 变体）', () => {
+    const a = analyzeLatinVerb('cape')
+    expect(a!.lemma).toBe('capere')
+    expect(a!.person).toBe('2sg')
+    expect(a!.mood).toBe('imp')
+  })
+
+  it('amāre → amāre / 现在时 / 不定式（lemma 本身即不定式）', () => {
+    const a = analyzeLatinVerb('amāre')
+    expect(a).not.toBeNull()
+    expect(a!.lemma).toBe('amāre')
+    expect(a!.mood).toBe('inf')
+    expect(a!.tense).toBe('pres')
+    expect(a!.voice).toBe('act')
+  })
+
+  it('虚拟式 1sg 与将来时同形（拉丁固有歧义）→ 反向索引取将来时（文档化约束）', () => {
+    const r = analyzeLatinVerb('regam')
+    expect(r).not.toBeNull()
+    expect(r!.lemma).toBe('regere')
+    expect(r!.person).toBe('1sg')
+    expect(r!.tense).toBe('fut')
+  })
+
+  it('主动/被动/各时态形态仍可被还原（回归，不破坏切片2/4/5/6/7）', () => {
+    expect(analyzeLatinVerb('amant')!.tense).toBe('pres')
+    expect(analyzeLatinVerb('amābant')!.tense).toBe('imp')
+    expect(analyzeLatinVerb('amāvērunt')!.tense).toBe('perf')
+    expect(analyzeLatinVerb('amābunt')!.tense).toBe('fut')
+    expect(analyzeLatinVerb('amantur')!.voice).toBe('pass')
+  })
+
+  it('种子词库 5 词条各 虚拟式6形/命令式2形/不定式1形', () => {
+    expect(LATIN_VERB_SEED_LEXICON).toHaveLength(5)
+    for (const e of LATIN_VERB_SEED_LEXICON) {
+      expect(generateLatinVerbSubjunctivePresent(e)).toHaveLength(6)
+      expect(generateLatinVerbImperativePresent(e)).toHaveLength(2)
+      expect(generateLatinVerbInfinitivePresent(e)).toHaveLength(1)
     }
   })
 })
