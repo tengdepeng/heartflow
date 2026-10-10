@@ -2,6 +2,9 @@ import { describe, it, expect } from 'vitest'
 import {
   generateLatinVerb,
   generateLatinVerbImperfect,
+  generateLatinVerbPerfect,
+  generateLatinVerbPluperfect,
+  generateLatinVerbFuturePerfect,
   analyzeLatinVerb,
   LATIN_VERB_SEED_LEXICON,
   type LatinVerbEntry,
@@ -180,5 +183,110 @@ describe('拉丁动词反向还原（analyzeLatinVerb）覆盖未完成时', () 
     const a = analyzeLatinVerb('amant')
     expect(a!.tense).toBe('pres')
     expect(a!.person).toBe('3pl')
+  })
+})
+
+
+function toMapPerf(entry: LatinVerbEntry): Record<string, string> {
+  const forms = generateLatinVerbPerfect(entry)
+  expect(forms).toHaveLength(6)
+  const m: Record<string, string> = {}
+  for (const f of forms) m[f.person] = f.form
+  return m
+}
+function toMapPlup(entry: LatinVerbEntry): Record<string, string> {
+  const forms = generateLatinVerbPluperfect(entry)
+  expect(forms).toHaveLength(6)
+  const m: Record<string, string> = {}
+  for (const f of forms) m[f.person] = f.form
+  return m
+}
+function toMapFutperf(entry: LatinVerbEntry): Record<string, string> {
+  const forms = generateLatinVerbFuturePerfect(entry)
+  expect(forms).toHaveLength(6)
+  const m: Record<string, string> = {}
+  for (const f of forms) m[f.person] = f.form
+  return m
+}
+
+describe('拉丁动词 完成时系统·主动态·直陈式 形态生成（切片5）', () => {
+  it('第一变位法 amāre 完成时 6 形', () => {
+    const by = toMapPerf({ lemma: 'amāre', conjugation: 1, perfectStem: 'amāv' })
+    expect(by['1sg']).toBe('amāvī')
+    expect(by['2sg']).toBe('amāvistī')
+    expect(by['3sg']).toBe('amāvit')
+    expect(by['1pl']).toBe('amāvimus')
+    expect(by['2pl']).toBe('amāvistis')
+    expect(by['3pl']).toBe('amāvērunt')
+  })
+
+  it('第三变位法 regere 完成时（rēx-）6 形', () => {
+    const by = toMapPerf({ lemma: 'regere', conjugation: 3, perfectStem: 'rēx' })
+    expect(by['1sg']).toBe('rēxī')
+    expect(by['3sg']).toBe('rēxit')
+    expect(by['3pl']).toBe('rēxērunt')
+  })
+
+  it('第四变位法 audīre 完成时（audīv-）6 形', () => {
+    const by = toMapPerf({ lemma: 'audīre', conjugation: 4, perfectStem: 'audīv' })
+    expect(by['1sg']).toBe('audīvī')
+    expect(by['2sg']).toBe('audīvistī')
+    expect(by['3pl']).toBe('audīvērunt')
+  })
+
+  it('amāre 过去完成时 6 形', () => {
+    const by = toMapPlup({ lemma: 'amāre', conjugation: 1, perfectStem: 'amāv' })
+    expect(by['1sg']).toBe('amāveram')
+    expect(by['3sg']).toBe('amāverat')
+    expect(by['3pl']).toBe('amāverant')
+  })
+
+  it('amāre 将来完成时 6 形', () => {
+    const by = toMapFutperf({ lemma: 'amāre', conjugation: 1, perfectStem: 'amāv' })
+    expect(by['1sg']).toBe('amāverō')
+    expect(by['3sg']).toBe('amāverit')
+    expect(by['3pl']).toBe('amāverint')
+  })
+
+  it('缺 perfectStem 的词条完成时系统返回空（纯函数不崩）', () => {
+    const e: LatinVerbEntry = { lemma: 'amāre', conjugation: 1 }
+    expect(generateLatinVerbPerfect(e)).toHaveLength(0)
+    expect(generateLatinVerbPluperfect(e)).toHaveLength(0)
+    expect(generateLatinVerbFuturePerfect(e)).toHaveLength(0)
+  })
+})
+
+describe('拉丁动词反向还原 覆盖完成时系统（切片5）', () => {
+  it('amāvērunt → amāre / 3pl / 完成时', () => {
+    const a = analyzeLatinVerb('amāvērunt')
+    expect(a).not.toBeNull()
+    expect(a!.lemma).toBe('amāre')
+    expect(a!.person).toBe('3pl')
+    expect(a!.tense).toBe('perf')
+  })
+
+  it('amāverant → amāre / 3pl / 过去完成时', () => {
+    const a = analyzeLatinVerb('amāverant')
+    expect(a!.tense).toBe('plup')
+  })
+
+  it('amāverō → amāre / 1sg / 将来完成时', () => {
+    const a = analyzeLatinVerb('amāverō')
+    expect(a!.person).toBe('1sg')
+    expect(a!.tense).toBe('futperf')
+  })
+
+  it('现在时/未完成时形态仍可被还原（回归，不破坏切片2/4）', () => {
+    expect(analyzeLatinVerb('amant')!.tense).toBe('pres')
+    expect(analyzeLatinVerb('amābant')!.tense).toBe('imp')
+  })
+
+  it('种子词库 5 词条各完成时系统 18 形（perf+plup+futperf）', () => {
+    expect(LATIN_VERB_SEED_LEXICON).toHaveLength(5)
+    for (const e of LATIN_VERB_SEED_LEXICON) {
+      expect(generateLatinVerbPerfect(e)).toHaveLength(6)
+      expect(generateLatinVerbPluperfect(e)).toHaveLength(6)
+      expect(generateLatinVerbFuturePerfect(e)).toHaveLength(6)
+    }
   })
 })

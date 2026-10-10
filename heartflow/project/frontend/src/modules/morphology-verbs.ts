@@ -4,14 +4,16 @@
 // 纯函数 + 数据驱动词尾表；宪法红线：全本地静态数据，绝不联网、不硬编码密钥。
 // 切片2 范围：现在时·主动态·直陈式（praesens·actīvum·indicātīvus），4 变位法 + 第三变位法 -iō 变体，规则动词。
 // 切片4 范围：在切片2 之上增补未完成时·主动态·直陈式（imperfectum，全规则派生），4 变位法 + 第三变位法 -iō 变体。
-// DEFER（后续子切片）：其他时态（完/过未/将来）/ 被动态 / 虚拟式·命令式 / 不规则动词
+// 切片5 范围：在切片2/4 之上增补「完成时系统」·主动态·直陈式——完成时(perfect)/过去完成时(pluperfect)/将来完成时(future perfect)，
+//   4 变位法 + 第三变位法 -iō 变体。完成时词干无法从_present 词干可靠派生，按动词存储 perfectStem（第三主要部分去尾 -ī）。
+// DEFER（后续子切片）：将来时主动（amābō 类，非完成时）/ 被动态 / 虚拟式·命令式 / 不规则动词
 //   （sum·esse / posse / ferre / īre / velle·nōlle·mālle / eō）/ 古希腊·梵语动词 / 与三维 FSRS / 磨耳朵联动。
 // ============================================================
 
 export type LatinVerbConjugation = 1 | 2 | 3 | 4
 export type LatinPerson = '1sg' | '2sg' | '3sg' | '1pl' | '2pl' | '3pl'
 export type LatinNumber = 'sg' | 'pl'
-export type LatinTense = 'pres' | 'imp'
+export type LatinTense = 'pres' | 'imp' | 'perf' | 'plup' | 'futperf'
 export type LatinVoice = 'act'
 export type LatinMood = 'ind'
 
@@ -47,6 +49,8 @@ export interface LatinVerbEntry {
   conjugation: LatinVerbConjugation
   /** 第三变位法 -iō 变体（如 capere），词尾同 -iō 而非标准第三变位法 */
   io?: boolean
+  /** 完成时词干（第三主要部分去尾 -ī），如 amāre→amāv-；无法从_present 词干可靠派生，须按动词存储。缺省则该动词不参与完成时系统生成。 */
+  perfectStem?: string
 }
 
 export const LATIN_PERSON_LABELS: Record<LatinPerson, string> = {
@@ -169,13 +173,72 @@ export function generateLatinVerbImperfect(entry: LatinVerbEntry): LatinVerbForm
   return forms
 }
 
+// ---- 完成时系统（perfect / pluperfect / future perfect）主动态·直陈式 词尾 ----
+// 完成时词干（perfectStem）无法从_present 词干可靠派生，须按动词显式存储（第三主要部分去尾 -ī）。
+// 词尾长短音依权威范式（elōn.io / orbilat / Wiktionary 古典拉丁）：
+//   完成时主动直陈：-ī/-istī/-it/-imus/-istis/-ērunt
+//   过去完成时：-eram/-erās/-erat/-erāmus/-erātis/-erant
+//   将来完成时：-erō/-eris/-erit/-erimus/-eritis/-erint
+const PERF_ENDINGS: EndingRow = ['ī', 'istī', 'it', 'imus', 'istis', 'ērunt']
+const PLUP_ENDINGS: EndingRow = ['eram', 'erās', 'erat', 'erāmus', 'erātis', 'erant']
+const FUTPERF_ENDINGS: EndingRow = ['erō', 'eris', 'erit', 'erimus', 'eritis', 'erint']
+
+/**
+ * 把完成时系统某一时态的 6 人称形态推入 forms（纯函数、零副作用、零网络）。
+ * 缺 perfectStem 时静默跳过（该词条不参与完成时系统，不崩）。
+ */
+function pushPerfectForms(
+  forms: LatinVerbForm[],
+  entry: LatinVerbEntry,
+  endings: EndingRow,
+  tense: LatinTense,
+  tenseLabel: string,
+): void {
+  const stem = entry.perfectStem
+  if (!stem) return
+  for (let i = 0; i < 6; i++) {
+    const person = PERSONS[i]
+    forms.push({
+      lemma: entry.lemma,
+      conjugation: entry.conjugation,
+      io: !!entry.io,
+      person,
+      number: NUMBERS[i],
+      tense,
+      voice: 'act',
+      mood: 'ind',
+      form: (stem + endings[i]).toLowerCase(),
+      features: `${LATIN_PERSON_LABELS[person]}·${tenseLabel}·主动态·直陈式`,
+    })
+  }
+}
+
+export function generateLatinVerbPerfect(entry: LatinVerbEntry): LatinVerbForm[] {
+  const forms: LatinVerbForm[] = []
+  pushPerfectForms(forms, entry, PERF_ENDINGS, 'perf', '完成时')
+  return forms
+}
+
+export function generateLatinVerbPluperfect(entry: LatinVerbEntry): LatinVerbForm[] {
+  const forms: LatinVerbForm[] = []
+  pushPerfectForms(forms, entry, PLUP_ENDINGS, 'plup', '过去完成时')
+  return forms
+}
+
+export function generateLatinVerbFuturePerfect(entry: LatinVerbEntry): LatinVerbForm[] {
+  const forms: LatinVerbForm[] = []
+  pushPerfectForms(forms, entry, FUTPERF_ENDINGS, 'futperf', '将来完成时')
+  return forms
+}
+
 // ---- 内置种子词库（拉丁语常用规则动词，覆盖 4 变位法 + 第三变位法 -iō 变体；后续波次扩数据） ----
+// perfectStem 取第三主要部分去尾 -ī（amāre→amāv- / monēre→monu- / regere→rēx- / capere→cēp- / audīre→audīv-）。
 export const LATIN_VERB_SEED_LEXICON: LatinVerbEntry[] = [
-  { lemma: 'amāre', conjugation: 1 }, // 爱
-  { lemma: 'monēre', conjugation: 2 }, // 警告
-  { lemma: 'regere', conjugation: 3 }, // 统治
-  { lemma: 'capere', conjugation: 3, io: true }, // 取
-  { lemma: 'audīre', conjugation: 4 }, // 听
+  { lemma: 'amāre', conjugation: 1, perfectStem: 'amāv' }, // 爱
+  { lemma: 'monēre', conjugation: 2, perfectStem: 'monu' }, // 警告
+  { lemma: 'regere', conjugation: 3, perfectStem: 'rēx' }, // 统治
+  { lemma: 'capere', conjugation: 3, io: true, perfectStem: 'cēp' }, // 取
+  { lemma: 'audīre', conjugation: 4, perfectStem: 'audīv' }, // 听
 ]
 
 let verbIndex: Map<string, LatinVerbAnalysis> | null = null
@@ -183,7 +246,13 @@ let verbIndex: Map<string, LatinVerbAnalysis> | null = null
 function buildVerbIndex(): Map<string, LatinVerbAnalysis> {
   const idx = new Map<string, LatinVerbAnalysis>()
   for (const entry of LATIN_VERB_SEED_LEXICON) {
-    for (const f of [...generateLatinVerb(entry), ...generateLatinVerbImperfect(entry)]) {
+    for (const f of [
+      ...generateLatinVerb(entry),
+      ...generateLatinVerbImperfect(entry),
+      ...generateLatinVerbPerfect(entry),
+      ...generateLatinVerbPluperfect(entry),
+      ...generateLatinVerbFuturePerfect(entry),
+    ]) {
       if (!idx.has(f.form)) {
         idx.set(f.form, {
           lemma: f.lemma,
