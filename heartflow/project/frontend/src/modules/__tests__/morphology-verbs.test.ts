@@ -5,6 +5,7 @@ import {
   generateLatinVerbPerfect,
   generateLatinVerbPluperfect,
   generateLatinVerbFuturePerfect,
+  generateLatinVerbFuture,
   analyzeLatinVerb,
   LATIN_VERB_SEED_LEXICON,
   type LatinVerbEntry,
@@ -287,6 +288,92 @@ describe('拉丁动词反向还原 覆盖完成时系统（切片5）', () => {
       expect(generateLatinVerbPerfect(e)).toHaveLength(6)
       expect(generateLatinVerbPluperfect(e)).toHaveLength(6)
       expect(generateLatinVerbFuturePerfect(e)).toHaveLength(6)
+    }
+  })
+})
+
+
+function toMapFut(entry: LatinVerbEntry): Record<string, string> {
+  const forms = generateLatinVerbFuture(entry)
+  expect(forms).toHaveLength(6)
+  const m: Record<string, string> = {}
+  for (const f of forms) m[f.person] = f.form
+  return m
+}
+
+describe('拉丁动词 将来时主动态·直陈式 形态生成（切片6）', () => {
+  it('第一变位法 amāre 将来时 6 形（āb 主题）', () => {
+    const by = toMapFut({ lemma: 'amāre', conjugation: 1 })
+    expect(by['1sg']).toBe('amābō')
+    expect(by['2sg']).toBe('amābis')
+    expect(by['3sg']).toBe('amābit')
+    expect(by['1pl']).toBe('amābimus')
+    expect(by['2pl']).toBe('amābitis')
+    expect(by['3pl']).toBe('amābunt')
+  })
+
+  it('第二变位法 monēre 将来时 6 形（ēb 主题）', () => {
+    const by = toMapFut({ lemma: 'monēre', conjugation: 2 })
+    expect(by['1sg']).toBe('monēbō')
+    expect(by['3sg']).toBe('monēbit')
+    expect(by['3pl']).toBe('monēbunt')
+  })
+
+  it('第三变位法 regere 将来时 6 形（a/e 主题）', () => {
+    const by = toMapFut({ lemma: 'regere', conjugation: 3 })
+    expect(by['1sg']).toBe('regam')
+    expect(by['2sg']).toBe('regēs')
+    expect(by['3sg']).toBe('reget')
+    expect(by['1pl']).toBe('regēmus')
+    expect(by['2pl']).toBe('regētis')
+    expect(by['3pl']).toBe('regent')
+  })
+
+  it('第四变位法 audīre 将来时 6 形（a/e 主题）', () => {
+    const by = toMapFut({ lemma: 'audīre', conjugation: 4 })
+    expect(by['1sg']).toBe('audiam')
+    expect(by['2sg']).toBe('audiēs')
+    expect(by['3sg']).toBe('audiet')
+    expect(by['3pl']).toBe('audient')
+  })
+
+  it('第三变位法 -iō 变体 capere 将来时 6 形（插 i）', () => {
+    const by = toMapFut({ lemma: 'capere', conjugation: 3, io: true })
+    expect(by['1sg']).toBe('capiam')
+    expect(by['2sg']).toBe('capiēs')
+    expect(by['3sg']).toBe('capiet')
+    expect(by['3pl']).toBe('capient')
+  })
+})
+
+describe('拉丁动词反向还原 覆盖将来时（切片6）', () => {
+  it('amābunt → amāre / 3pl / 将来时', () => {
+    const a = analyzeLatinVerb('amābunt')
+    expect(a).not.toBeNull()
+    expect(a!.lemma).toBe('amāre')
+    expect(a!.person).toBe('3pl')
+    expect(a!.tense).toBe('fut')
+  })
+
+  it('regam → regere / 1sg / 将来时', () => {
+    const a = analyzeLatinVerb('regam')
+    expect(a!.lemma).toBe('regere')
+    expect(a!.person).toBe('1sg')
+    expect(a!.tense).toBe('fut')
+  })
+
+  it('现在时/未完成时/完成时形态仍可被还原（回归，不破坏切片2/4/5）', () => {
+    expect(analyzeLatinVerb('amant')!.tense).toBe('pres')
+    expect(analyzeLatinVerb('amābant')!.tense).toBe('imp')
+    expect(analyzeLatinVerb('amāvērunt')!.tense).toBe('perf')
+    expect(analyzeLatinVerb('amāverant')!.tense).toBe('plup')
+    expect(analyzeLatinVerb('amāverō')!.tense).toBe('futperf')
+  })
+
+  it('种子词库 5 词条各将来时 6 形', () => {
+    expect(LATIN_VERB_SEED_LEXICON).toHaveLength(5)
+    for (const e of LATIN_VERB_SEED_LEXICON) {
+      expect(generateLatinVerbFuture(e)).toHaveLength(6)
     }
   })
 })
