@@ -3,10 +3,10 @@
 // 来源：古典语引规划文档 P0-1；建于波次① 拉丁不规则动词引擎（morphology-irregular.ts）同构模式之上。
 // 纯函数 + 数据驱动范式表；宪法红线：全本地静态数据，绝不联网、不硬编码密钥。
 // 范围（本文件）：定义古希腊语动词形态数据模型（Greek* 类型）+ 形态显式存储（GreekVerbFormSpec）+ generate/analyze 骨架 + 反向索引。
-//   权威词形数据按波次② 后续子切片增量填充；已落地最高频不规则动词 εἰμί「是」的现在时系统（现/未完直陈 + 不定式 + 分词 + 命令/虚拟/祈愿 + 将来中动）与不定过去/完成/过去完成时系统（aorist act 第二不定过去时 ἦ 系 + perfect εἷμι 系 + pluperfect εἷα 系），以及第一类 mi-动词三根 εἶμι「去」/φημί「说」/δίδωμι「给」（各现在时直陈 + 不定式 + 分词 + aorist 直陈 + perfect 直陈），拼写依古典希腊语法权威范式（Smyth/Goodwin），带重音与呼吸符，绝不编造。
+//   权威词形数据按波次② 后续子切片增量填充；已落地最高频不规则动词 εἰμί「是」的现在时系统（现/未完直陈 + 不定式 + 分词 + 命令/虚拟/祈愿 + 将来中动）与不定过去/完成/过去完成时系统（aorist act 第二不定过去时 ἦ 系 + perfect εἷμι 系 + pluperfect εἷα 系），第一类 mi-动词三根 εἶμι「去」/φημί「说」/δίδωμι「给」（各现在时直陈 + 不定式 + 分词 + aorist 直陈 + perfect 直陈），以及异相动词 δύναμαι「我能够」（中动语态·现在直陈 + 不定式 + 分词 + aorist 被动 εδυνήθην 系）与 οἶδα「我知道」（主动语态·现在直陈 + 不定式 + 分词 + 未完成 ᾔδειν 系 + 被动 aorist ἐδείχθην 系），拼写依古典希腊语法权威范式（Smyth/Goodwin），带重音与呼吸符，绝不编造。
 // 设计差异（相对拉丁）：古希腊语多 optative 语气（祈愿式）、middle/passive 语态、aorist（不定过去）时态；
 //   故 GreekMood / GreekVoice / GreekTense 为希腊原生维度，不沿用拉丁枚举。
-// DEFER（波次② 后续子切片）：异相动词（δύναμαι·οἶδα） / mi-动词的虚拟/命令/完成中被动等扩展时态 / 与 morphology-langs 判别联动 / 罗马化转写入口（本文件仅处理原生希腊字母）。
+// DEFER（波次② 后续子切片）：mi-动词与异相动词的虚拟/命令等扩展时态 / 与 morphology-langs 判别联动 / 罗马化转写入口（本文件仅处理原生希腊字母）。
 // ============================================================
 
 export type GreekPerson = '1sg' | '2sg' | '3sg' | '1pl' | '2pl' | '3pl'
@@ -102,7 +102,7 @@ export const GREEK_GENDER_LABELS: Record<GreekGender, string> = {
   n: '中性',
 }
 
-/** 词形种子库（波次②：εἰμί 54 形 + mi-动词 εἶμι/φημί/δίδωμι 各 22 形；异相动词等 DEFER） */
+/** 词形种子库（波次②：εἰμί 54 形 + mi-动词三根各 22 形 + 异相动词 δύναμαι/οἶδα；扩展时态 DEFER） */
 export const GREEK_VERB_SEED: GreekVerbParadigm[] = [
   {
     citation: 'εἰμί',
@@ -275,6 +275,74 @@ export const GREEK_VERB_SEED: GreekVerbParadigm[] = [
       { mood: 'ind', voice: 'act', tense: 'perf', person: '1pl', form: 'δεδώκαμεν' },
       { mood: 'ind', voice: 'act', tense: 'perf', person: '2pl', form: 'δεδώκατε' },
       { mood: 'ind', voice: 'act', tense: 'perf', person: '3pl', form: 'δέδωκαν' },
+    ],
+  },
+  {
+    // 异相动词—— δύναμαι「我能够/我可能」（中动语态 deponent，主栏用主动义）
+    citation: 'δύναμαι',
+    lemma: 'δύνασθαι',
+    forms: [
+      // 现在时直陈·中动（词干 δυνα- + μαι 词尾）
+      { mood: 'ind', voice: 'mid', tense: 'pres', person: '1sg', form: 'δύναμαι' },
+      { mood: 'ind', voice: 'mid', tense: 'pres', person: '2sg', form: 'δύνασαι' },
+      { mood: 'ind', voice: 'mid', tense: 'pres', person: '3sg', form: 'δύναται' },
+      { mood: 'ind', voice: 'mid', tense: 'pres', person: '1pl', form: 'δυνάμεθα' },
+      { mood: 'ind', voice: 'mid', tense: 'pres', person: '2pl', form: 'δύνασθε' },
+      { mood: 'ind', voice: 'mid', tense: 'pres', person: '3pl', form: 'δύνανται' },
+      // 现在时不定式·中动
+      { mood: 'inf', voice: 'mid', tense: 'pres', form: 'δύνασθαι' },
+      // 现在时分词·中动（m/f/n）
+      { mood: 'ptc', voice: 'mid', tense: 'pres', gender: 'm', form: 'δυνάμενος' },
+      { mood: 'ptc', voice: 'mid', tense: 'pres', gender: 'f', form: 'δυναμένη' },
+      { mood: 'ptc', voice: 'mid', tense: 'pres', gender: 'n', form: 'δυνάμενον' },
+      // 不定过去时直陈·被动（εδυνηθ- 词干 + -ην 被动词尾）
+      { mood: 'ind', voice: 'pass', tense: 'aor', person: '1sg', form: 'ἐδυνήθην' },
+      { mood: 'ind', voice: 'pass', tense: 'aor', person: '2sg', form: 'ἐδυνήθης' },
+      { mood: 'ind', voice: 'pass', tense: 'aor', person: '3sg', form: 'ἐδυνήθη' },
+      { mood: 'ind', voice: 'pass', tense: 'aor', person: '1pl', form: 'ἐδυνήθημεν' },
+      { mood: 'ind', voice: 'pass', tense: 'aor', person: '2pl', form: 'ἐδυνήθητε' },
+      { mood: 'ind', voice: 'pass', tense: 'aor', person: '3pl', form: 'ἐδυνήθησαν' },
+      // 完成时直陈·被动（δεδύνημαι 系，被动词尾 -μαι）
+      { mood: 'ind', voice: 'pass', tense: 'perf', person: '1sg', form: 'δεδύνημαι' },
+      { mood: 'ind', voice: 'pass', tense: 'perf', person: '2sg', form: 'δεδύνησαι' },
+      { mood: 'ind', voice: 'pass', tense: 'perf', person: '3sg', form: 'δεδύνηται' },
+      { mood: 'ind', voice: 'pass', tense: 'perf', person: '1pl', form: 'δεδύνημεθα' },
+      { mood: 'ind', voice: 'pass', tense: 'perf', person: '2pl', form: 'δεδύνησθε' },
+      { mood: 'ind', voice: 'pass', tense: 'perf', person: '3pl', form: 'δεδύνηνται' },
+    ],
+  },
+  {
+    // 异相动词—— οἶδα「我知道」（主动语态但用 aorist 时感 present；被动 aorist 表达「被知晓」）
+    citation: 'οἶδα',
+    lemma: 'εἰδέναι',
+    forms: [
+      // 现在时直陈·主动（词干 οἰδ-/ιδ-，如 οἶδα/οἶσθα/οἶδεν/οἴδαμεν）
+      { mood: 'ind', voice: 'act', tense: 'pres', person: '1sg', form: 'οἶδα' },
+      { mood: 'ind', voice: 'act', tense: 'pres', person: '2sg', form: 'οἶσθα' },
+      { mood: 'ind', voice: 'act', tense: 'pres', person: '3sg', form: 'οἶδεν' },
+      { mood: 'ind', voice: 'act', tense: 'pres', person: '1pl', form: 'οἴδαμεν' },
+      { mood: 'ind', voice: 'act', tense: 'pres', person: '2pl', form: 'οἴδατε' },
+      { mood: 'ind', voice: 'act', tense: 'pres', person: '3pl', form: 'οἴδασι' },
+      // 现在时不定式·主动（εἰδ- 词干 + -έναι）
+      { mood: 'inf', voice: 'act', tense: 'pres', form: 'εἰδέναι' },
+      // 现在时分词·主动（m/f/n）
+      { mood: 'ptc', voice: 'act', tense: 'pres', gender: 'm', form: 'εἰδώς' },
+      { mood: 'ptc', voice: 'act', tense: 'pres', gender: 'f', form: 'εἰδυῖα' },
+      { mood: 'ptc', voice: 'act', tense: 'pres', gender: 'n', form: 'εἰδός' },
+      // 未完成时直陈·主动（作「过去·曾知道」用，ἠδ- → ᾔδειν 系）
+      { mood: 'ind', voice: 'act', tense: 'impf', person: '1sg', form: 'ᾔδειν' },
+      { mood: 'ind', voice: 'act', tense: 'impf', person: '2sg', form: 'ᾔδεις' },
+      { mood: 'ind', voice: 'act', tense: 'impf', person: '3sg', form: 'ᾔδει' },
+      { mood: 'ind', voice: 'act', tense: 'impf', person: '1pl', form: 'ᾔδειμεν' },
+      { mood: 'ind', voice: 'act', tense: 'impf', person: '2pl', form: 'ᾔδειτε' },
+      { mood: 'ind', voice: 'act', tense: 'impf', person: '3pl', form: 'ᾔδεσαν' },
+      // 不定过去时直陈·被动（εδειχθ- 词干，表达「被知晓/被发现」）
+      { mood: 'ind', voice: 'pass', tense: 'aor', person: '1sg', form: 'ἐδείχθην' },
+      { mood: 'ind', voice: 'pass', tense: 'aor', person: '2sg', form: 'ἐδείχθης' },
+      { mood: 'ind', voice: 'pass', tense: 'aor', person: '3sg', form: 'ἐδείχθη' },
+      { mood: 'ind', voice: 'pass', tense: 'aor', person: '1pl', form: 'ἐδείχθημεν' },
+      { mood: 'ind', voice: 'pass', tense: 'aor', person: '2pl', form: 'ἐδείχθητε' },
+      { mood: 'ind', voice: 'pass', tense: 'aor', person: '3pl', form: 'ἐδείχθησαν' },
     ],
   },
 ]
