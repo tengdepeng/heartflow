@@ -87,6 +87,75 @@ export interface SymptomRecord {
   at: string
 }
 
+/** 用药 / 补剂类型 */
+export type MedicationKind = 'medication' | 'supplement'
+
+/** 服药频率 */
+export type MedicationFrequency = 'daily' | 'weekly' | 'asNeeded'
+
+/** 用药 / 补剂条目（本地私有：仅本机存储，可一键清空；不构成用药建议） */
+export interface MedicationItem {
+  id: string
+  /** 名称 */
+  name: string
+  /** 类型：药品 / 补剂 */
+  kind: MedicationKind
+  /** 单次剂量数值（可空，仅作记录） */
+  amount?: number
+  /** 剂量单位（片/粒/ml…） */
+  unit?: string
+  /** 频率 */
+  frequency: MedicationFrequency
+  /** 每日服药时点 HH:MM（可多个） */
+  times: string[]
+  /** 每周服药日（0=周日…6=周六），仅 frequency='weekly' 生效 */
+  weekdays?: number[]
+  /** 起始日期 YYYY-MM-DD */
+  startDate: string
+  /** 结束日期 YYYY-MM-DD（可空=长期） */
+  endDate?: string
+  /** 备注（可空） */
+  note?: string
+  /** 是否启用 */
+  enabled: boolean
+  /** 创建时间戳（ISO） */
+  createdAt: string
+}
+
+/** 服药记录（一条 = 某时点的一次服药 / 跳过） */
+export interface MedicationDose {
+  id: string
+  /** 关联的用药条目 id */
+  itemId: string
+  /** 计划时点 HH:MM（可空=临时服药） */
+  slot?: string
+  /** 是否标记为跳过 */
+  skipped?: boolean
+  /** 备注（可空） */
+  note?: string
+  /** 本地日历日 YYYY-MM-DD */
+  date: string
+  /** 记录时间戳（ISO） */
+  at: string
+}
+
+/** 副作用记录（与症状分开记录，本地私有） */
+export interface SideEffectLog {
+  id: string
+  /** 副作用名（预设或自定义） */
+  name: string
+  /** 严重度 0-3（主观程度，非医疗分级） */
+  severity: SymptomSeverity
+  /** 关联的用药条目 id（可空） */
+  itemId?: string
+  /** 备注（可空） */
+  note?: string
+  /** 本地日历日 YYYY-MM-DD */
+  date: string
+  /** 记录时间戳（ISO） */
+  at: string
+}
+
 /** 能量等级 */
 export type EnergyLevel = 'depleted' | 'low' | 'moderate' | 'high' | 'peak'
 

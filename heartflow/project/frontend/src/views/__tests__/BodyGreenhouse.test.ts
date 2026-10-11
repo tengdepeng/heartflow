@@ -47,6 +47,14 @@ const mockAddSleepLog = vi.fn()
 const mockSetSleepGoal = vi.fn()
 const mockSetWaterGoal = vi.fn()
 const mockAddSymptomLog = vi.fn()
+let mockMedItems: any[] = []
+let mockMedDoses: any[] = []
+let mockSideEffects: any[] = []
+const mockAddMedicationItem = vi.fn()
+const mockRemoveMedicationItem = vi.fn()
+const mockToggleMedicationItem = vi.fn()
+const mockLogMedicationDose = vi.fn()
+const mockAddSideEffectLog = vi.fn()
 
 vi.mock('../../stores/health', () => ({
   useHealthStore: () => ({
@@ -57,6 +65,14 @@ vi.mock('../../stores/health', () => ({
     addSleepLog: (...args: any[]) => mockAddSleepLog(...args),
     setSleepGoal: (...args: any[]) => mockSetSleepGoal(...args),
     addSymptomLog: (...args: any[]) => mockAddSymptomLog(...args),
+    medicationItems: mockMedItems,
+    medicationDoses: mockMedDoses,
+    sideEffectLogs: mockSideEffects,
+    addMedicationItem: (...args: any[]) => mockAddMedicationItem(...args),
+    removeMedicationItem: (...args: any[]) => mockRemoveMedicationItem(...args),
+    toggleMedicationItem: (...args: any[]) => mockToggleMedicationItem(...args),
+    logMedicationDose: (...args: any[]) => mockLogMedicationDose(...args),
+    addSideEffectLog: (...args: any[]) => mockAddSideEffectLog(...args),
     sleepGoalMinutes: 480,
     waterGoalMl: 0,
     setWaterGoal: (...args: any[]) => mockSetWaterGoal(...args),
@@ -118,6 +134,15 @@ vi.mock('pinia', () => ({
   createPinia: () => ({}),
 }))
 
+// ---- 模拟殿堂触角通知引擎（用药提醒不弹窗，仅落通知列表） ----
+const { mockNotifyState } = vi.hoisted(() => ({ mockNotifyState: { quiet: false, sent: [] as any[][] } }))
+vi.mock('../../modules/touchpoints/notification-engine', () => ({
+  useNotificationEngine: () => ({
+    isInQuietHours: () => mockNotifyState.quiet,
+    send: (...args: any[]) => { mockNotifyState.sent.push(args) },
+  }),
+}))
+
 async function getWrapper() {
   const { default: BodyGreenhouse } = await import('../BodyGreenhouse.vue')
   return mount(BodyGreenhouse, {
@@ -157,6 +182,11 @@ describe('BodyGreenhouse 视图', () => {
     mockCycleData.lastStart = ''
     mockCycleData.lastDuration = 5
     mockCycleData.history = []
+    mockMedItems = []
+    mockMedDoses = []
+    mockSideEffects = []
+    mockNotifyState.quiet = false
+    mockNotifyState.sent = []
     // 默认设为健康状态（联动卡片隐藏）
     mockDashboard.value = { overallScore: 85, achievementRate: 1, greenhouseHealth: 80, streak: 5, activeGoals: [{}] }
     mockRouter.push.mockClear()
@@ -442,6 +472,79 @@ describe('BodyGreenhouse 视图', () => {
     const wrapper = await getWrapper()
     const recent = wrapper.find('.recent-logs')
     expect(recent.text()).toContain('症状 头痛')
+  })
+
+  // ---- 用药与补剂（INCR-591）----
+  const medItem = {
+    id: 'med_阿司匹林',
+    name: '阿司匹林',
+    kind: 'medication',
+    frequency: 'daily',
+    times: ['08:00'],
+    enabled: true,
+    startDate: '2026-01-01',
+    createdAt: '2026-01-01T00:00:00.000Z',
+  }
+
+  it('挂载用药与补剂面板并含免责声明', async () => {
+    const wrapper = await getWrapper()
+    const panel = wrapper.find('.medication-panel')
+    expect(panel.exists()).toBe(true)
+    expect(panel.text()).toContain('用药与补剂')
+    expect(panel.text()).toContain('不构成任何用药建议')
+  })
+
+  it('面板新增条目回调 store.addMedicationItem', async () => {
+    const wrapper = await getWrapper()
+    const panel = wrapper.findComponent({ name: 'MedicationPanel' })
+    panel.vm.$emit('add-item', { name: '维生素D', kind: 'supplement', frequency: 'daily', times: [] })
+    await wrapper.vm.$nextTick()
+    expect(mockAddMedicationItem).toHaveBeenCalledWith({
+      name: '维生素D',
+      kind: 'supplement',
+      frequency: 'daily',
+      times: [],
+    })
+  })
+
+  it('今日时点标记已服回调 logMedicationDose', async () => {
+    mockMedItems = [medItem]
+    const wrapper = await getWrapper()
+    await wrapper.find('.mp-slot-btn').trigger('click')
+    expect(mockLogMedicationDose).toHaveBeenCalledWith({
+      itemId: 'med_阿司匹林',
+      slot: '08:00',
+      skipped: false,
+    })
+  })
+
+  it('副作用记录逐条落库 addSideEffectLog', async () => {
+    const wrapper = await getWrapper()
+    const panel = wrapper.findComponent({ name: 'MedicationPanel' })
+    panel.vm.$emit('add-side-effect', { names: ['恶心', '头晕'], severity: 2 })
+    await wrapper.vm.$nextTick()
+    expect(mockAddSideEffectLog).toHaveBeenCalledTimes(2)
+    expect(mockAddSideEffectLog).toHaveBeenNthCalledWith(1, { name: '恶心', severity: 2, itemId: undefined })
+    expect(mockAddSideEffectLog).toHaveBeenNthCalledWith(2, { name: '头晕', severity: 2, itemId: undefined })
+  })
+
+  it('同步提醒经殿堂触角发送（不弹窗）', async () => {
+    mockMedItems = [medItem]
+    const wrapper = await getWrapper()
+    await wrapper.find('.mp-sync').trigger('click')
+    expect(mockNotifyState.sent.length).toBe(1)
+    const [type, title, , options] = mockNotifyState.sent[0]
+    expect(type).toBe('reminder')
+    expect(title).toBe('用药提醒')
+    expect(options.metadata).toEqual({ itemId: 'med_阿司匹林', slot: '08:00' })
+  })
+
+  it('静默时段不发送用药提醒', async () => {
+    mockMedItems = [medItem]
+    mockNotifyState.quiet = true
+    const wrapper = await getWrapper()
+    await wrapper.find('.mp-sync').trigger('click')
+    expect(mockNotifyState.sent.length).toBe(0)
   })
 })
 

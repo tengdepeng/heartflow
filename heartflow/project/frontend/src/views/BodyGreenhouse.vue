@@ -235,6 +235,19 @@
     <!-- 症状追踪（INCR-592：结构化症状多选 + 严重度 0-3 + 事实对照） -->
     <SymptomPanel :logs="logs" :cycle-history="cycleRecord.history" @add="onAddSymptoms" />
 
+    <!-- 用药与补剂（INCR-591：清单 + 时点 + 依从率 + 副作用单独记录，提醒经殿堂触角） -->
+    <MedicationPanel
+      :items="medItems"
+      :doses="medDoses"
+      :side-effects="medSideEffects"
+      @add-item="onAddMedicationItem"
+      @remove-item="onRemoveMedicationItem"
+      @toggle-item="onToggleMedicationItem"
+      @log-dose="onLogDose"
+      @add-side-effect="onAddSideEffect"
+      @sync-reminders="onSyncMedicationReminders"
+    />
+
     <!-- 运动分析：近4周趋势 -->
     <section class="chart-section" v-if="exerciseChartData.length > 0">
       <h3 class="section-title">🏃 近4周运动趋势</h3>
@@ -390,7 +403,9 @@ import { useViewEntrance } from '../composables/useViewEntrance'
 import RoomLayout from '../components/RoomLayout.vue'
 import EmptyState from '../components/EmptyState.vue'
 import { useHealthDashboard, useBodyGreenhouse, learnCycleLength, predictNextPeriod, fertileWindow, cyclePhaseAt, cycleDeviation, CYCLE_PHASE_META, CYCLE_DISCLAIMER, SYMPTOM_SEVERITY_META } from '../modules/body'
+import type { MedicationItemInput, MedicationDoseInput, SideEffectInput } from '../modules/body'
 import { getLocalDateKey } from '../utils/time'
+import { useNotificationEngine } from '../modules/touchpoints/notification-engine'
 import BodyRingsPanel from '../components/BodyRingsPanel.vue'
 import NutritionPanel from '../components/NutritionPanel.vue'
 import MealNutritionPanel from '../components/MealNutritionPanel.vue'
@@ -398,6 +413,7 @@ import ExerciseTrackerPanel from '../components/ExerciseTrackerPanel.vue'
 import SleepStagesPanel from '../components/SleepStagesPanel.vue'
 import HydrationPanel from '../components/HydrationPanel.vue'
 import SymptomPanel from '../components/SymptomPanel.vue'
+import MedicationPanel from '../components/MedicationPanel.vue'
 import ChronotypeAnalysisPanel from '../components/ChronotypeAnalysisPanel.vue'
 import HealthGoalsPanel from '../components/HealthGoalsPanel.vue'
 import HealthRemindersPanel from '../components/HealthRemindersPanel.vue'
@@ -427,7 +443,11 @@ const dashboardSummary = computed(() => {
 })
 
 const health = useHealth()
-const { bodyLogs: logs, thisWeekSleepAvg: sleepAvgNum, sleepGoalMinutes, waterGoalMl } = health
+const { bodyLogs: logs, thisWeekSleepAvg: sleepAvgNum, sleepGoalMinutes, waterGoalMl, medicationItems, medicationDoses, sideEffectLogs } = health
+// 用药 / 补剂（INCR-591）：面板以空数组兜底，避免旧数据/桩环境缺字段时渲染异常
+const medItems = computed(() => medicationItems?.value ?? [])
+const medDoses = computed(() => medicationDoses?.value ?? [])
+const medSideEffects = computed(() => sideEffectLogs?.value ?? [])
 
 // ---- 补水追踪（INCR-590：复用 greenhouse 的 water 指标链路） ----
 const greenhouse = useBodyGreenhouse()
@@ -535,6 +555,51 @@ function onAddSymptoms(payload: { names: string[]; severity: number }) {
     if (!n) continue
     if (health.addSymptomLog) health.addSymptomLog({ name: n, severity: payload.severity })
     else addLog('symptom', { name: n, severity: payload.severity })
+  }
+}
+
+// ---- 用药 / 补剂（INCR-591）：条目 / 服药 / 副作用分离，提醒经殿堂触角 ----
+const notificationEngine = useNotificationEngine()
+
+function onAddMedicationItem(payload: MedicationItemInput) {
+  health.addMedicationItem?.(payload)
+}
+function onRemoveMedicationItem(id: string) {
+  health.removeMedicationItem?.(id)
+}
+function onToggleMedicationItem(id: string) {
+  health.toggleMedicationItem?.(id)
+}
+function onLogDose(payload: { itemId: string; slot: string; skipped: boolean }) {
+  if (!payload?.itemId) return
+  const input: MedicationDoseInput = {
+    itemId: payload.itemId,
+    slot: payload.slot || undefined,
+    skipped: !!payload.skipped,
+  }
+  health.logMedicationDose?.(input)
+}
+function onAddSideEffect(payload: { names: string[]; severity: number; itemId?: string }) {
+  const names = Array.isArray(payload?.names) ? payload.names : []
+  for (const name of names) {
+    const n = typeof name === 'string' ? name.trim() : ''
+    if (!n) continue
+    const input: SideEffectInput = { name: n, severity: payload.severity, itemId: payload.itemId }
+    health.addSideEffectLog?.(input)
+  }
+}
+
+/** 用药提醒经殿堂触角（不弹窗）：尊重静默时段，逐条落入通知列表 */
+function onSyncMedicationReminders(slots: { itemId: string; name: string; slot: string }[]) {
+  if (!Array.isArray(slots) || slots.length === 0) return
+  if (notificationEngine.isInQuietHours()) return
+  for (const s of slots) {
+    notificationEngine.send('reminder', '用药提醒', `${s.name}${s.slot ? ' · ' + s.slot : ''} 到记录时间了`, {
+      icon: '💊',
+      channel: 'widget',
+      roomId: 'body-greenhouse',
+      metadata: { itemId: s.itemId, slot: s.slot },
+    })
   }
 }
 

@@ -5,7 +5,7 @@
 export { useBodyGreenhouse } from './greenhouse'
 export { useBodyBridge } from './body-bridge'
 export { BODY_METRIC_META, ENERGY_LEVEL_META, BODY_STORAGE_KEYS, SLEEP_STAGE_META, DEFAULT_SLEEP_GOAL_MINUTES, DEFAULT_WATER_GOAL_ML } from './types'
-export type { BodyMetricType, BodyMetric, SleepRecord, SleepStages, SleepStageKey, EnergyLevel, BodyGreenhouseState } from './types'
+export type { BodyMetricType, BodyMetric, SleepRecord, SleepStages, SleepStageKey, EnergyLevel, BodyGreenhouseState, SymptomSeverity, SymptomRecord, MedicationKind, MedicationFrequency, MedicationItem, MedicationDose, SideEffectLog } from './types'
 
 // ---- 睡眠分析（INCR-586） ----
 export {
@@ -103,6 +103,43 @@ export type {
   SymptomFactorComparison,
   SymptomPhaseCount,
 } from './symptom'
+
+// ---- 用药 / 补剂追踪（INCR-591） ----
+export {
+  MEDICATION_KIND_META,
+  MEDICATION_FREQUENCY_META,
+  SIDE_EFFECT_PRESETS,
+  MEDICATION_DISCLAIMER,
+  MEDICATION_ADHERENCE_WINDOW_DAYS,
+  MEDICATION_SERIES_WINDOW_DAYS,
+  normalizeTimeSlot,
+  normalizeWeekdays,
+  normalizeMedicationItem,
+  medicationsFromItems,
+  normalizeDose,
+  dosesFromList,
+  scheduledDatesInWindow,
+  medicationAdherence,
+  medicationTodaySlots,
+  pendingMedicationSlots,
+  medicationDailySeries,
+  normalizeSideEffect,
+  sideEffectsFromList,
+  sideEffectStats,
+  sideEffectByMedication,
+  medicationAdherenceInsight,
+} from './medication'
+
+export type {
+  MedicationItemInput,
+  MedicationDoseInput,
+  SideEffectInput,
+  MedicationAdherence,
+  MedicationTodaySlot,
+  MedicationDay,
+  SideEffectStat,
+  SideEffectItemStat,
+} from './medication'
 
 // ---- 健康仪表盘 ----
 export {

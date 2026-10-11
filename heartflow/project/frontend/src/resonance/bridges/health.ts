@@ -12,7 +12,7 @@ export function useHealth() {
     bodyLogs, cycleData, bodyNotes, senseNotes, sutraNotes,
     meridianLogs, wisdomLogs, readingLogs, guardHeartRateLogs,
     thisWeekExerciseMinutes, thisWeekSleepAvg, sleepGoalMinutes,
-    waterGoalMl,
+    waterGoalMl, medicationItems, medicationDoses, sideEffectLogs,
   } = storeToRefs(store)
 
   return {
@@ -30,6 +30,9 @@ export function useHealth() {
     thisWeekSleepAvg,
     sleepGoalMinutes,
     waterGoalMl,
+    medicationItems,
+    medicationDoses,
+    sideEffectLogs,
 
     // 身体日志
     addBodyLog: store.addBodyLog?.bind(store),
@@ -41,6 +44,13 @@ export function useHealth() {
 
     // 症状（INCR-592）
     addSymptomLog: store.addSymptomLog?.bind(store),
+
+    // 用药 / 补剂（INCR-591）
+    addMedicationItem: store.addMedicationItem?.bind(store),
+    removeMedicationItem: store.removeMedicationItem?.bind(store),
+    toggleMedicationItem: store.toggleMedicationItem?.bind(store),
+    logMedicationDose: store.logMedicationDose?.bind(store),
+    addSideEffectLog: store.addSideEffectLog?.bind(store),
 
     // 饮水（INCR-590）
     setWaterGoal: store.setWaterGoal?.bind(store),

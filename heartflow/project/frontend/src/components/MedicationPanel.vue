@@ -1,0 +1,678 @@
+<template>
+  <section data-enter class="medication-panel">
+    <header class="mp-head">
+      <span class="mp-title">💊 用药与补剂</span>
+      <span class="mp-hint">记录 · 时点 · 只呈现不评判</span>
+    </header>
+    <p class="mp-note">{{ disclaimer }} 记录仅存本机，可随时删除。</p>
+
+    <!-- 新增条目 -->
+    <div class="mp-form">
+      <div class="mp-form-row">
+        <input v-model="nameInput" class="mp-input mp-input-name" placeholder="药品 / 补剂名称…" aria-label="名称" />
+        <select v-model="kind" class="mp-select" aria-label="类型">
+          <option value="medication">药品</option>
+          <option value="supplement">补剂</option>
+        </select>
+      </div>
+      <div class="mp-form-row">
+        <input v-model.number="amountInput" type="number" min="0" step="0.5" class="mp-input mp-input-num" placeholder="单次剂量" aria-label="剂量" />
+        <input v-model="unitInput" class="mp-input mp-input-unit" placeholder="单位(片/粒/ml)" aria-label="单位" />
+        <select v-model="frequency" class="mp-select mp-select-freq" aria-label="频率">
+          <option value="daily">每日</option>
+          <option value="weekly">每周</option>
+          <option value="asNeeded">按需</option>
+        </select>
+      </div>
+      <div class="mp-form-row" v-if="frequency !== 'asNeeded'">
+        <input v-model="timesText" class="mp-input mp-input-times" placeholder="服药时点，如 08:00, 20:00" aria-label="服药时点" />
+      </div>
+      <div class="mp-form-row mp-weekdays" v-if="frequency === 'weekly'">
+        <span class="mp-weekday-label">服药日</span>
+        <button
+          v-for="(label, i) in WEEKDAY_LABELS"
+          :key="i"
+          class="mp-weekday"
+          :class="{ 'is-on': weekdays.includes(i) }"
+          type="button"
+          @click="toggleWeekday(i)"
+        >{{ label }}</button>
+      </div>
+      <div class="mp-form-row">
+        <label class="mp-date-field">开始<input v-model="startDate" type="date" class="mp-input mp-input-date" aria-label="开始日期" /></label>
+        <label class="mp-date-field">结束<input v-model="endDate" type="date" class="mp-input mp-input-date" aria-label="结束日期" /></label>
+        <button class="mp-submit" type="button" :disabled="!canAddItem" @click="submitItem">添加</button>
+      </div>
+      <p class="mp-form-hint">结束日期留空表示长期；时点与剂量均可留空，仅作记录。</p>
+    </div>
+
+    <!-- 今日待办 -->
+    <div class="mp-today" v-if="todaySlots.length">
+      <div class="mp-block-head">
+        <span class="mp-block-title">今日时点</span>
+        <span class="mp-block-sub">{{ pendingSlots.length }} 项待记录</span>
+      </div>
+      <div class="mp-slot-list">
+        <div v-for="s in todaySlots" :key="s.itemId + '_' + s.slot" class="mp-slot" :class="{ 'is-done': s.taken || s.skipped }">
+          <span class="mp-slot-time">{{ s.slot || '—' }}</span>
+          <span class="mp-slot-name">{{ KIND_META[s.kind].icon }} {{ s.name }}</span>
+          <span class="mp-slot-state" v-if="s.taken">已记录</span>
+          <span class="mp-slot-state mp-slot-skip" v-else-if="s.skipped">已跳过</span>
+          <template v-else>
+            <button class="mp-slot-btn" type="button" @click="markTaken(s)">已服</button>
+            <button class="mp-slot-btn mp-slot-btn-ghost" type="button" @click="markSkipped(s)">跳过</button>
+          </template>
+        </div>
+      </div>
+      <button class="mp-sync" type="button" :disabled="pendingSlots.length === 0" @click="syncReminders">
+        🔔 同步今日提醒到殿堂触角
+      </button>
+    </div>
+
+    <!-- 条目列表 -->
+    <div class="mp-items" v-if="itemsList.length">
+      <div class="mp-block-head">
+        <span class="mp-block-title">我的清单</span>
+        <span class="mp-block-sub">{{ itemsList.length }} 项</span>
+      </div>
+      <div class="mp-item" v-for="it in itemsList" :key="it.id" :class="{ off: !it.enabled }">
+        <div class="mp-item-main">
+          <span class="mp-item-icon">{{ KIND_META[it.kind].icon }}</span>
+          <div class="mp-item-info">
+            <span class="mp-item-name">{{ it.name }}</span>
+            <span class="mp-item-meta">
+              {{ KIND_META[it.kind].label }} ·
+              {{ doseText(it) }} ·
+              {{ FREQ_META[it.frequency].label }}<template v-if="it.times.length"> · {{ it.times.join('/') }}</template><template v-if="it.weekdays && it.weekdays.length"> · {{ weekdayText(it.weekdays) }}</template>
+            </span>
+          </div>
+          <span class="mp-item-rate" v-if="rateOf(it.id) !== null">{{ rateOf(it.id) }}%</span>
+          <span class="mp-item-rate mp-item-rate-na" v-else>按需</span>
+        </div>
+        <div class="mp-item-actions">
+          <button class="mp-item-toggle" :class="{ on: it.enabled }" type="button" @click="emit('toggle-item', it.id)">{{ it.enabled ? '启用' : '停用' }}</button>
+          <button class="mp-item-remove" type="button" @click="emit('remove-item', it.id)">删除</button>
+        </div>
+      </div>
+      <p class="mp-adherence-insight">{{ adherenceInsight }}</p>
+    </div>
+    <p class="mp-empty" v-else>还没有用药或补剂条目，先在上方添加一条。</p>
+
+    <!-- 逐日服药 -->
+    <div class="mp-days">
+      <div class="mp-block-head">
+        <span class="mp-block-title">近 {{ seriesWindow }} 日</span>
+        <span class="mp-block-sub">记录 {{ recordedDays }} 天</span>
+      </div>
+      <div class="mp-bars" v-if="recordedDays > 0">
+        <div
+          v-for="d in days"
+          :key="d.date"
+          class="mp-bar-col"
+          :title="d.date + (d.hasData ? ' 已服 ' + d.taken + ' 跳过 ' + d.skipped : ' 无记录')"
+        >
+          <span v-if="!d.hasData" class="mp-bar-none"></span>
+          <span v-else class="mp-bar" :style="{ height: barHeight(d.taken + d.skipped) }"></span>
+        </div>
+      </div>
+      <p class="mp-empty" v-else>近 {{ seriesWindow }} 日还没有服药记录，记录后这里会出现逐日柱。</p>
+    </div>
+
+    <!-- 副作用记录 -->
+    <div class="mp-se">
+      <div class="mp-block-head">
+        <span class="mp-block-title">副作用记录</span>
+        <span class="mp-block-sub">与症状分开记录</span>
+      </div>
+      <div class="mp-chips">
+        <button
+          v-for="p in SE_PRESETS"
+          :key="p"
+          class="mp-chip"
+          :class="{ 'is-on': seSelected.includes(p) }"
+          type="button"
+          @click="toggleSe(p)"
+        >{{ p }}</button>
+      </div>
+      <div class="mp-custom-row">
+        <input v-model="seCustom" class="mp-input" placeholder="自定义副作用…" aria-label="自定义副作用" @keydown.enter.prevent="addSeCustom" />
+        <button class="mp-add-btn" type="button" @click="addSeCustom">加入</button>
+      </div>
+      <div class="mp-form-row">
+        <span class="mp-sev-label">程度</span>
+        <div class="mp-sev-group" role="group" aria-label="严重度 0-3">
+          <button
+            v-for="s in SEVERITY_KEYS"
+            :key="s"
+            class="mp-sev"
+            :class="{ 'is-on': seSeverity === s }"
+            :style="seSeverity === s ? { borderColor: SEV_META[s].color, color: SEV_META[s].color } : undefined"
+            type="button"
+            @click="seSeverity = s"
+          >{{ SEV_META[s].label }}</button>
+        </div>
+        <select v-model="seItemId" class="mp-select" aria-label="关联条目">
+          <option value="">不关联条目</option>
+          <option v-for="it in itemsList" :key="it.id" :value="it.id">{{ it.name }}</option>
+        </select>
+        <button class="mp-submit" type="button" :disabled="!canSubmitSe" @click="submitSideEffect">记录</button>
+      </div>
+
+      <div class="mp-se-stats" v-if="seStats.length">
+        <div v-for="s in seStats.slice(0, 6)" :key="s.name" class="mp-se-stat">
+          <span class="mp-stat-dot" :style="{ background: SEV_META[s.maxSeverity].color }"></span>
+          <span class="mp-stat-name">{{ s.name }}</span>
+          <span class="mp-stat-count">{{ s.count }} 次</span>
+          <span class="mp-stat-avg">均 {{ s.avgSeverity }}</span>
+        </div>
+      </div>
+      <div class="mp-se-by-item" v-if="seByItem.length">
+        <span v-for="s in seByItem" :key="s.itemId || 'none'" class="mp-se-tag">{{ s.name }} {{ s.count }}</span>
+      </div>
+      <p class="mp-se-hint">仅为自我记录的事实汇总，不代表因果，也不构成任何医疗判断。</p>
+    </div>
+  </section>
+</template>
+
+<script setup lang="ts">
+import { computed, ref } from 'vue'
+import type { MedicationItem, MedicationDose, SideEffectLog, MedicationItemInput } from '../modules/body'
+import {
+  MEDICATION_KIND_META,
+  MEDICATION_FREQUENCY_META,
+  SIDE_EFFECT_PRESETS,
+  MEDICATION_DISCLAIMER,
+  MEDICATION_SERIES_WINDOW_DAYS,
+  SYMPTOM_SEVERITY_META,
+  normalizeTimeSlot,
+  medicationsFromItems,
+  medicationTodaySlots,
+  medicationAdherence,
+  medicationDailySeries,
+  sideEffectStats,
+  sideEffectByMedication,
+  medicationAdherenceInsight,
+} from '../modules/body'
+import { getLocalDateKey } from '../utils/time'
+
+const props = withDefaults(defineProps<{
+  items?: ReadonlyArray<MedicationItem>
+  doses?: ReadonlyArray<MedicationDose>
+  sideEffects?: ReadonlyArray<SideEffectLog>
+}>(), {
+  items: () => [],
+  doses: () => [],
+  sideEffects: () => [],
+})
+
+const emit = defineEmits<{
+  (e: 'add-item', payload: MedicationItemInput): void
+  (e: 'remove-item', id: string): void
+  (e: 'toggle-item', id: string): void
+  (e: 'log-dose', payload: { itemId: string; slot: string; skipped: boolean }): void
+  (e: 'add-side-effect', payload: { names: string[]; severity: number; itemId?: string }): void
+  (e: 'sync-reminders', payload: { itemId: string; name: string; slot: string }[]): void
+}>()
+
+const KIND_META = MEDICATION_KIND_META
+const FREQ_META = MEDICATION_FREQUENCY_META
+const SE_PRESETS = SIDE_EFFECT_PRESETS
+const SEV_META = SYMPTOM_SEVERITY_META
+const SEVERITY_KEYS = [0, 1, 2, 3] as const
+const WEEKDAY_LABELS = ['日', '一', '二', '三', '四', '五', '六']
+const disclaimer = MEDICATION_DISCLAIMER
+const seriesWindow = MEDICATION_SERIES_WINDOW_DAYS
+
+// ---- 新增条目表单 ----
+const nameInput = ref('')
+const kind = ref<'medication' | 'supplement'>('medication')
+const amountInput = ref(0)
+const unitInput = ref('')
+const frequency = ref<'daily' | 'weekly' | 'asNeeded'>('daily')
+const timesText = ref('')
+const weekdays = ref<number[]>([])
+const startDate = ref(getLocalDateKey())
+const endDate = ref('')
+
+const canAddItem = computed(() => nameInput.value.trim().length > 0)
+
+function toggleWeekday(i: number) {
+  const idx = weekdays.value.indexOf(i)
+  if (idx >= 0) weekdays.value.splice(idx, 1)
+  else weekdays.value.push(i)
+}
+
+function submitItem() {
+  if (!canAddItem.value) return
+  const times = timesText.value.split(',').map(normalizeTimeSlot).filter(Boolean)
+  emit('add-item', {
+    name: nameInput.value.trim(),
+    kind: kind.value,
+    amount: amountInput.value > 0 ? amountInput.value : undefined,
+    unit: unitInput.value.trim() || undefined,
+    frequency: frequency.value,
+    times,
+    weekdays: frequency.value === 'weekly' ? [...weekdays.value] : undefined,
+    startDate: startDate.value || undefined,
+    endDate: endDate.value || undefined,
+  })
+  nameInput.value = ''
+  amountInput.value = 0
+  unitInput.value = ''
+  timesText.value = ''
+  weekdays.value = []
+}
+
+// ---- 副作用表单 ----
+const seSelected = ref<string[]>([])
+const seCustom = ref('')
+const seSeverity = ref<number>(1)
+const seItemId = ref('')
+
+const canSubmitSe = computed(() => seSelected.value.length > 0)
+
+function toggleSe(name: string) {
+  const i = seSelected.value.indexOf(name)
+  if (i >= 0) seSelected.value.splice(i, 1)
+  else seSelected.value.push(name)
+}
+
+function addSeCustom() {
+  const v = seCustom.value.trim()
+  if (!v) return
+  if (!seSelected.value.includes(v)) seSelected.value.push(v)
+  seCustom.value = ''
+}
+
+function submitSideEffect() {
+  if (!canSubmitSe.value) return
+  emit('add-side-effect', {
+    names: [...seSelected.value],
+    severity: seSeverity.value,
+    itemId: seItemId.value || undefined,
+  })
+  seSelected.value = []
+}
+
+// ---- 计算 ----
+const itemsList = computed(() => medicationsFromItems(props.items))
+const todaySlots = computed(() => medicationTodaySlots(props.items, props.doses))
+const pendingSlots = computed(() => todaySlots.value.filter(s => !s.taken && !s.skipped))
+const adherence = computed(() => medicationAdherence(props.items, props.doses))
+const adherenceInsight = computed(() => medicationAdherenceInsight(adherence.value))
+const days = computed(() => medicationDailySeries(props.doses))
+const recordedDays = computed(() => days.value.filter(d => d.hasData).length)
+const seStats = computed(() => sideEffectStats(props.sideEffects))
+const seByItem = computed(() => sideEffectByMedication(props.sideEffects, props.items))
+const maxDayCount = computed(() => days.value.reduce((m, d) => Math.max(m, d.taken + d.skipped), 1))
+
+function rateOf(itemId: string): number | null {
+  const a = adherence.value.find(x => x.itemId === itemId)
+  return a ? a.rate : null
+}
+
+function doseText(it: MedicationItem): string {
+  if (!it.amount) return '未记剂量'
+  return `${it.amount}${it.unit ?? ''}`
+}
+
+function weekdayText(list: number[]): string {
+  return list.map(d => WEEKDAY_LABELS[d]).join('·')
+}
+
+function barHeight(count: number): string {
+  const pct = Math.min(100, (count / maxDayCount.value) * 100)
+  return `${Math.max(6, pct)}%`
+}
+
+function markTaken(s: { itemId: string; slot: string }) {
+  emit('log-dose', { itemId: s.itemId, slot: s.slot, skipped: false })
+}
+
+function markSkipped(s: { itemId: string; slot: string }) {
+  emit('log-dose', { itemId: s.itemId, slot: s.slot, skipped: true })
+}
+
+function syncReminders() {
+  emit('sync-reminders', pendingSlots.value.map(s => ({ itemId: s.itemId, name: s.name, slot: s.slot })))
+}
+</script>
+
+<style scoped>
+.medication-panel {
+  margin-bottom: 24px;
+  padding: 16px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.mp-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+.mp-title { font-size: 15px; font-weight: 600; }
+.mp-hint { font-size: 12px; color: #c8a24a; }
+.mp-note {
+  margin: 0 0 14px;
+  font-size: 12px;
+  line-height: 1.6;
+  opacity: 0.62;
+}
+
+/* 表单 */
+.mp-form {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  margin-bottom: 14px;
+}
+.mp-form-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+.mp-input {
+  padding: 5px 8px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.05);
+  color: inherit;
+  font-size: 12px;
+  font-family: inherit;
+  outline: none;
+}
+.mp-input:focus { border-color: rgba(200, 162, 74, 0.45); }
+.mp-input-name { flex: 1; min-width: 120px; }
+.mp-input-num { width: 76px; }
+.mp-input-unit { width: 96px; }
+.mp-input-times { flex: 1; min-width: 140px; }
+.mp-input-date { width: 130px; }
+.mp-select {
+  padding: 5px 8px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.05);
+  color: inherit;
+  font-size: 12px;
+  font-family: inherit;
+  outline: none;
+  cursor: pointer;
+}
+.mp-date-field {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  opacity: 0.75;
+}
+.mp-weekdays { gap: 6px; }
+.mp-weekday-label { font-size: 12px; opacity: 0.7; }
+.mp-weekday {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: transparent;
+  color: inherit;
+  font-size: 12px;
+  font-family: inherit;
+  cursor: pointer;
+}
+.mp-weekday.is-on {
+  border-color: rgba(200, 162, 74, 0.6);
+  background: rgba(200, 162, 74, 0.16);
+  color: #e6c878;
+}
+.mp-submit {
+  padding: 6px 18px;
+  border-radius: 8px;
+  border: 1px solid rgba(200, 162, 74, 0.45);
+  background: rgba(200, 162, 74, 0.16);
+  color: #e6c878;
+  font-size: 12px;
+  font-family: inherit;
+  cursor: pointer;
+}
+.mp-submit:disabled { opacity: 0.4; cursor: not-allowed; }
+.mp-form-hint {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.6;
+  opacity: 0.5;
+}
+
+/* 通用块头 */
+.mp-block-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.mp-block-title { font-size: 13px; font-weight: 600; }
+.mp-block-sub { font-size: 11px; opacity: 0.55; }
+
+/* 今日时点 */
+.mp-today {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  margin-bottom: 14px;
+}
+.mp-slot-list { display: flex; flex-direction: column; gap: 6px; }
+.mp-slot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+}
+.mp-slot.is-done { opacity: 0.55; }
+.mp-slot-time { min-width: 42px; opacity: 0.8; }
+.mp-slot-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mp-slot-state { font-size: 11px; opacity: 0.7; }
+.mp-slot-skip { opacity: 0.5; }
+.mp-slot-btn {
+  padding: 3px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(200, 162, 74, 0.4);
+  background: rgba(200, 162, 74, 0.12);
+  color: #e6c878;
+  font-size: 11px;
+  font-family: inherit;
+  cursor: pointer;
+}
+.mp-slot-btn-ghost {
+  border-color: rgba(255, 255, 255, 0.14);
+  background: transparent;
+  color: inherit;
+  opacity: 0.7;
+}
+.mp-sync {
+  margin-top: 10px;
+  padding: 5px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: transparent;
+  color: inherit;
+  font-size: 11px;
+  font-family: inherit;
+  cursor: pointer;
+}
+.mp-sync:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* 条目列表 */
+.mp-items {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  margin-bottom: 14px;
+}
+.mp-item {
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+.mp-item:last-of-type { border-bottom: none; }
+.mp-item.off { opacity: 0.5; }
+.mp-item-main {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.mp-item-icon { font-size: 15px; }
+.mp-item-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.mp-item-name { font-size: 13px; }
+.mp-item-meta { font-size: 11px; opacity: 0.6; }
+.mp-item-rate { font-size: 12px; color: #e6c878; }
+.mp-item-rate-na { opacity: 0.5; color: inherit; }
+.mp-item-actions { display: flex; gap: 6px; margin-top: 6px; }
+.mp-item-toggle {
+  padding: 3px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: transparent;
+  color: inherit;
+  font-size: 11px;
+  font-family: inherit;
+  cursor: pointer;
+}
+.mp-item-toggle.on { border-color: rgba(90, 184, 160, 0.5); color: #5ab8a0; }
+.mp-item-remove {
+  padding: 3px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(224, 108, 138, 0.3);
+  background: transparent;
+  color: #e06c8a;
+  font-size: 11px;
+  font-family: inherit;
+  cursor: pointer;
+}
+.mp-adherence-insight {
+  margin: 10px 0 0;
+  font-size: 11px;
+  line-height: 1.6;
+  opacity: 0.6;
+}
+.mp-empty {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.6;
+  opacity: 0.55;
+}
+
+/* 逐日柱 */
+.mp-days {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  margin-bottom: 14px;
+}
+.mp-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 56px;
+}
+.mp-bar-col {
+  position: relative;
+  flex: 1;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+.mp-bar {
+  width: 62%;
+  max-width: 18px;
+  border-radius: 3px 3px 0 0;
+  background: linear-gradient(180deg, rgba(200, 162, 74, 0.7), rgba(200, 162, 74, 0.3));
+  transition: height 0.4s;
+}
+.mp-bar-none {
+  width: 62%;
+  max-width: 18px;
+  height: 2px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+/* 副作用 */
+.mp-se {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+.mp-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.mp-chip {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: transparent;
+  color: inherit;
+  font-size: 12px;
+  font-family: inherit;
+  cursor: pointer;
+}
+.mp-chip.is-on {
+  border-color: rgba(200, 162, 74, 0.6);
+  background: rgba(200, 162, 74, 0.16);
+  color: #e6c878;
+}
+.mp-custom-row { display: flex; gap: 8px; margin-bottom: 10px; }
+.mp-custom-row .mp-input { flex: 1; min-width: 0; }
+.mp-add-btn {
+  padding: 5px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: transparent;
+  color: inherit;
+  font-size: 12px;
+  font-family: inherit;
+  cursor: pointer;
+}
+.mp-sev-label { font-size: 12px; opacity: 0.7; }
+.mp-sev-group { display: flex; gap: 6px; }
+.mp-sev {
+  padding: 4px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: transparent;
+  color: inherit;
+  font-size: 12px;
+  font-family: inherit;
+  cursor: pointer;
+}
+.mp-sev.is-on { background: rgba(255, 255, 255, 0.06); font-weight: 600; }
+.mp-se-stats { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+.mp-se-stat { display: flex; align-items: center; gap: 8px; font-size: 12px; }
+.mp-stat-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.mp-stat-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mp-stat-count { opacity: 0.7; }
+.mp-stat-avg { opacity: 0.5; font-size: 11px; }
+.mp-se-by-item { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.mp-se-tag {
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 11px;
+  opacity: 0.75;
+}
+.mp-se-hint {
+  margin: 10px 0 0;
+  font-size: 11px;
+  line-height: 1.6;
+  opacity: 0.5;
+}
+
+@media (max-width: 640px) {
+  .mp-input-name { min-width: 100px; }
+  .mp-bars { gap: 3px; }
+}
+</style>

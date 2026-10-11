@@ -7,8 +7,16 @@ import { defineStore } from 'pinia'
 import { ref, computed } from 'vue'
 import { storage } from '../engine/storage'
 import { getLocalDateKey } from '../utils/time'
-import type { SleepStages } from '../modules/body/types'
+import type { SleepStages, MedicationItem, MedicationDose, SideEffectLog } from '../modules/body/types'
 import { DEFAULT_SLEEP_GOAL_MINUTES } from '../modules/body/types'
+import {
+  normalizeMedicationItem,
+  normalizeDose,
+  normalizeSideEffect,
+  type MedicationItemInput,
+  type MedicationDoseInput,
+  type SideEffectInput,
+} from '../modules/body/medication'
 
 // ---- 类型定义 ----
 
@@ -91,6 +99,10 @@ const MERIDIAN_KEY = 'hf:meridian_logs'
 const WISDOM_KEY = 'hf:wisdom_logs'
 const READING_KEY = 'hf:reading_logs'
 const GUARD_HR_KEY = 'hf:heart_rate_logs'
+// 用药 / 补剂（INCR-591）：条目为可编辑配置，服药与副作用为事件流，均本地私有
+const MEDICATIONS_KEY = 'hf:body:medications'
+const MEDICATION_DOSES_KEY = 'hf:body:medication_doses'
+const SIDE_EFFECTS_KEY = 'hf:body:side_effects'
 
 // ---- 加载辅助函数 ----
 
@@ -244,6 +256,68 @@ export const useHealthStore = defineStore('health', () => {
     saveKV(GUARD_HR_KEY, guardHeartRateLogs.value)
   }
 
+  // ---- 用药 / 补剂（INCR-591） ----
+
+  const medicationItems = ref<MedicationItem[]>(loadKV(MEDICATIONS_KEY, []))
+
+  function persistMedicationItems() { saveKV(MEDICATIONS_KEY, medicationItems.value) }
+
+  /** 新增用药 / 补剂条目，返回新条目 id（名称为空返回 null） */
+  function addMedicationItem(input: MedicationItemInput): string | null {
+    const item = normalizeMedicationItem(input)
+    if (!item) return null
+    medicationItems.value.unshift(item)
+    persistMedicationItems()
+    return item.id
+  }
+
+  /** 删除条目（连带清理其服药记录，避免留下孤儿数据） */
+  function removeMedicationItem(id: string) {
+    medicationItems.value = medicationItems.value.filter(i => i.id !== id)
+    persistMedicationItems()
+    const before = medicationDoses.value.length
+    medicationDoses.value = medicationDoses.value.filter(d => d.itemId !== id)
+    if (medicationDoses.value.length !== before) persistMedicationDoses()
+  }
+
+  function toggleMedicationItem(id: string) {
+    const item = medicationItems.value.find(i => i.id === id)
+    if (!item) return
+    item.enabled = !item.enabled
+    persistMedicationItems()
+  }
+
+  const medicationDoses = ref<MedicationDose[]>(loadKV(MEDICATION_DOSES_KEY, []))
+
+  function persistMedicationDoses() { saveKV(MEDICATION_DOSES_KEY, medicationDoses.value) }
+
+  /**
+   * 写入一条服药记录（同一条目 + 同一天 + 同一时点视为同一次，覆盖旧记录）。
+   * 仅透传已提供的字段，条目 id 缺失则忽略。
+   */
+  function logMedicationDose(input: MedicationDoseInput) {
+    const dose = normalizeDose(input)
+    if (!dose) return
+    const key = dose.slot ?? ''
+    medicationDoses.value = medicationDoses.value.filter(
+      d => !(d.itemId === dose.itemId && d.date === dose.date && (d.slot ?? '') === key),
+    )
+    medicationDoses.value.unshift(dose)
+    persistMedicationDoses()
+  }
+
+  const sideEffectLogs = ref<SideEffectLog[]>(loadKV(SIDE_EFFECTS_KEY, []))
+
+  function persistSideEffectLogs() { saveKV(SIDE_EFFECTS_KEY, sideEffectLogs.value) }
+
+  /** 写入一条副作用记录（与症状分开记录），名称缺失则忽略 */
+  function addSideEffectLog(input: SideEffectInput) {
+    const rec = normalizeSideEffect(input)
+    if (!rec) return
+    sideEffectLogs.value.unshift(rec)
+    persistSideEffectLogs()
+  }
+
   // ---- 计算属性 ----
 
   /** 本周运动总分钟数 */
@@ -313,6 +387,18 @@ export const useHealthStore = defineStore('health', () => {
     // 守卫室
     guardHeartRateLogs,
     addGuardHeartRateLog,
+    // 用药 / 补剂（INCR-591）
+    medicationItems,
+    medicationDoses,
+    sideEffectLogs,
+    addMedicationItem,
+    removeMedicationItem,
+    toggleMedicationItem,
+    logMedicationDose,
+    addSideEffectLog,
+    persistMedicationItems,
+    persistMedicationDoses,
+    persistSideEffectLogs,
     // 计算属性
     thisWeekExerciseMinutes,
     thisWeekSleepAvg,
