@@ -462,3 +462,70 @@ describe('拉丁不规则动词 未完成虚拟式（切片3g，对称切片8b �
     expect(generateIrregularVerb(all[0]).filter((f) => f.mood === 'ind' && f.voice !== 'pass')).toHaveLength(36)
   })
 })
+
+describe('拉丁不规则动词 完成时虚拟式 / 过去完成时虚拟式（切片3h，对称切片5 完成时系统）', () => {
+  const all = LATIN_IRREGULAR_VERB_SEED
+  it('7 动词均产出完成时虚拟式 6 形（mood=sub, tense=perf）与过去完成时虚拟式 6 形（mood=sub, tense=plup）', () => {
+    for (const p of all) {
+      const perf = generateIrregularVerb(p).filter((f) => f.mood === 'sub' && f.tense === 'perf')
+      const plup = generateIrregularVerb(p).filter((f) => f.mood === 'sub' && f.tense === 'plup')
+      expect(perf).toHaveLength(6)
+      expect(plup).toHaveLength(6)
+      expect(p.perfStem).toBeDefined()
+    }
+  })
+
+  it('各动词完成时虚拟式代表形生成正确（fuerim/fuerint…potuerim/potuissem/ierim/issem/tulerim/tulissem/voluerim/voluissem/nōluerim/nōluissem/māluerim/māluissem）', () => {
+    const checks: Array<[number, string, string]> = [
+      [0, 'fuerim', 'sum'], [0, 'fuerint', 'sum'],
+      [1, 'potuerim', 'possum'], [1, 'potuissem', 'possum'],
+      [2, 'ierim', 'eō'], [2, 'issem', 'eō'],
+      [3, 'tulerim', 'ferō'], [3, 'tulissem', 'ferō'],
+      [4, 'voluerim', 'volō'], [4, 'voluissem', 'volō'],
+      [5, 'nōluerim', 'nōlō'], [5, 'nōluissem', 'nōlō'],
+      [6, 'māluerim', 'mālō'], [6, 'māluissem', 'mālō'],
+    ]
+    for (const [idx, form, cit] of checks) {
+      const f = generateIrregularVerb(all[idx]).find((x) => x.form === form && x.mood === 'sub')!
+      expect(f.citation).toBe(cit)
+      expect(f.mood).toBe('sub')
+      // ierim/issem 为完成时虚拟式；其余带 erim 者为完成时、带 issem 者为过去完成时
+      if (form.endsWith('issem')) expect(f.tense).toBe('plup')
+      else expect(f.tense).toBe('perf')
+    }
+  })
+
+  it('反向还原完成时虚拟式 → mood=sub, tense=perf（fuerim→sum 1sg；ierim→eō 1sg）', () => {
+    expect(analyzeIrregularVerb('fuerim')!.citation).toBe('sum')
+    expect(analyzeIrregularVerb('fuerim')!.mood).toBe('sub')
+    expect(analyzeIrregularVerb('fuerim')!.tense).toBe('perf')
+    expect(analyzeIrregularVerb('fuerim')!.person).toBe('1sg')
+    expect(analyzeIrregularVerb('ierim')!.citation).toBe('eō')
+    expect(analyzeIrregularVerb('ierim')!.mood).toBe('sub')
+    expect(analyzeIrregularVerb('ierim')!.tense).toBe('perf')
+  })
+
+  it('反向还原过去完成时虚拟式 → mood=sub, tense=plup（fuissem→sum；issem→eō）', () => {
+    expect(analyzeIrregularVerb('fuissem')!.citation).toBe('sum')
+    expect(analyzeIrregularVerb('fuissem')!.mood).toBe('sub')
+    expect(analyzeIrregularVerb('fuissem')!.tense).toBe('plup')
+    expect(analyzeIrregularVerb('issem')!.citation).toBe('eō')
+    expect(analyzeIrregularVerb('issem')!.mood).toBe('sub')
+    expect(analyzeIrregularVerb('issem')!.tense).toBe('plup')
+  })
+
+  it('完成时虚拟式不与同动词直陈完成时串味（fuerim≠fuī 直陈；ierim≠īrem 未完虚拟；tulerim≠tulit 直陈）', () => {
+    expect(analyzeIrregularVerb('fuerim')!.mood).toBe('sub')
+    expect(analyzeIrregularVerb('fuī')!.mood).toBe('ind') // 直陈完成时（sum）
+    expect(analyzeIrregularVerb('ierim')!.mood).toBe('sub')
+    expect(analyzeIrregularVerb('īrem')!.mood).toBe('sub')
+    expect(analyzeIrregularVerb('īrem')!.tense).toBe('imp') // 未完成虚拟（eō）
+    expect(analyzeIrregularVerb('tulerim')!.mood).toBe('sub')
+    expect(analyzeIrregularVerb('tulit')!.mood).toBe('ind') // 直陈完成时（ferō）
+  })
+
+  it('indMap 仍只取直陈式，presInd 最后写入使 indMap(sum) 不破（主动直陈六时态仍 36）', () => {
+    expect(indMap(all[0])['1sg']).toBe('sum')
+    expect(generateIrregularVerb(all[0]).filter((f) => f.mood === 'ind' && f.voice !== 'pass')).toHaveLength(36)
+  })
+})

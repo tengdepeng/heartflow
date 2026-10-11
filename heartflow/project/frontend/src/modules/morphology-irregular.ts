@@ -25,7 +25,11 @@
 //   拉丁语未完成虚拟式 = 现在不定式词干（去 -re）+ rē 主题词尾（rem/rēs/ret/rēmus/rētis/rent），全变位法统一，无 c12/c34 分野（区别于现在虚拟式）。
 //   不规则动词同样不可规则派生，故显式存储权威范式 `impSub`（essem… possem… īrem… ferrem… vellem… nōllem… māllem）；
 //   7 动词范式无跨动词/跨时态同形冲突（essem≠eram、ferrem≠ferēbam、īrem≠ībam 等），索引无需优先级处理。
-// DEFER（后续子切片）：不规则动词完成时虚拟式 / 被动态完成时虚拟式 / 古希腊·梵语不规则词 / 易混淆形态标记 UI / 规则录入 UI。
+// 切片3h 范围：在切片3g 之上把「完成时虚拟式（mood='sub', tense='perf'）+ 过去完成时虚拟式（mood='sub', tense='plup'）·各 6 人称」接上，对称切片5 完成时系统；
+//   拉丁语虚拟式仅四时态（现/未完/完成/过去完成），无将来完成时虚拟式。不规则动词虚拟式不可规则派生（eō 的 issem 收缩形无法由 perfStem 规则派生），
+//   故像切片3/3f/3g 那样显式存储权威范式 `perfSubj`/`plupSubj`（fuerim/fuerint… potuerim/potuissem/ierim/issem/tulerim/tulissem…），与规则动词切片5 同口径。
+//   拉丁固有歧义：7 动词范式无跨动词/跨时态同形冲突（fuerim≠fuī 直陈、ierim≠īrem 未完虚拟、tulerim≠tulit 直陈），反向索引无需优先级处理。
+// DEFER（后续子切片）：不规则动词被动态完成时虚拟式（amātus sim 类）/ 古希腊·梵语不规则词 / 易混淆形态标记 UI / 规则录入 UI。
 // ============================================================
 
 export type LatinIrregularMood = 'ind' | 'imp' | 'inf' | 'ptc' | 'sub'
@@ -81,6 +85,10 @@ export interface LatinIrregularParadigm {
   presSub?: [string, string, string, string, string, string]
   /** 未完成虚拟式 6 人称（切片3g 引入；与规则动词切片8b 对称；缺省则该动词不参与未完成虚拟式，静默跳过） */
   impSub?: [string, string, string, string, string, string]
+  /** 完成时虚拟式 6 人称（切片3h 引入；与规则动词切片5 对称；缺省则该动词不参与完成时虚拟式，静默跳过） */
+  perfSubj?: [string, string, string, string, string, string]
+  /** 过去完成时虚拟式 6 人称（切片3h 引入；与规则动词切片5/切片3d 对称；缺省则该动词不参与过去完成时虚拟式，静默跳过） */
+  plupSubj?: [string, string, string, string, string, string]
   passiveParticipleStem?: string
 }
 
@@ -138,13 +146,13 @@ const FUTPERF_ENDINGS: string[] = ['erō', 'eris', 'erit', 'erimus', 'eritis', '
 
 // ---- 内置种子范式（拉丁语最高频不规则动词；后续波次扩数据，不动引擎） ----
 export const LATIN_IRREGULAR_VERB_SEED: LatinIrregularParadigm[] = [
-  { citation: 'sum', lemma: 'esse', presInd: ['sum', 'es', 'est', 'sumus', 'estis', 'sunt'], presImp: { '2sg': 'es', '2pl': 'este' }, presInf: 'esse', impInd: ['eram', 'erās', 'erat', 'erāmus', 'erātis', 'erant'], futInd: ['erō', 'eris', 'erit', 'erimus', 'eritis', 'erint'], perfStem: 'fu', presSub: ['sim', 'sīs', 'sit', 'sīmus', 'sītis', 'sint'], impSub: ['essem', 'essēs', 'esset', 'essēmus', 'essētis', 'essent'] },
-  { citation: 'possum', lemma: 'posse', presInd: ['possum', 'potes', 'potest', 'possumus', 'potestis', 'possunt'], presInf: 'posse', impInd: ['poteram', 'poterās', 'poterat', 'poterāmus', 'poterātis', 'poterant'], futInd: ['poterō', 'poteris', 'poterit', 'poterimus', 'poteritis', 'poterunt'], perfStem: 'potu', presSub: ['possim', 'possīs', 'possit', 'possīmus', 'possītis', 'possint'], impSub: ['possem', 'possēs', 'posset', 'possēmus', 'possētis', 'possent'] },
-  { citation: 'eō', lemma: 'īre', presInd: ['eō', 'īs', 'it', 'īmus', 'ītis', 'eunt'], presImp: { '2sg': 'ī', '2pl': 'īte' }, presInf: 'īre', impInd: ['ībam', 'ībās', 'ībat', 'ībāmus', 'ībātis', 'ībant'], futInd: ['ībō', 'ībis', 'ībit', 'ībimus', 'ībitis', 'ībunt'], perfStem: 'i', passiveParticipleStem: 'īt', presSub: ['eam', 'eās', 'eat', 'eāmus', 'eātis', 'eant'], impSub: ['īrem', 'īrēs', 'īret', 'īrēmus', 'īrētis', 'īrent'] },
-  { citation: 'ferō', lemma: 'ferre', presInd: ['ferō', 'fers', 'fert', 'ferimus', 'fertis', 'ferunt'], presImp: { '2sg': 'fer', '2pl': 'ferte' }, presInf: 'ferre', impInd: ['ferēbam', 'ferēbās', 'ferēbat', 'ferēbāmus', 'ferēbātis', 'ferēbant'], futInd: ['feram', 'ferēs', 'feret', 'ferēmus', 'ferētis', 'ferent'], perfStem: 'tul', passiveParticipleStem: 'lāt', presSub: ['feram', 'ferās', 'ferat', 'ferāmus', 'ferātis', 'ferant'], impSub: ['ferrem', 'ferrēs', 'ferret', 'ferrēmus', 'ferrētis', 'ferrent'] },
-  { citation: 'volō', lemma: 'velle', presInd: ['volō', 'vīs', 'vult', 'volumus', 'vultis', 'volunt'], presInf: 'velle', impInd: ['volēbam', 'volēbās', 'volēbat', 'volēbāmus', 'volēbātis', 'volēbant'], futInd: ['volam', 'volēs', 'volet', 'volēmus', 'volētis', 'volent'], perfStem: 'volu', presSub: ['velim', 'velīs', 'velit', 'velīmus', 'velītis', 'velint'], impSub: ['vellem', 'vellēs', 'vellet', 'vellēmus', 'vellētis', 'vellent'] },
-  { citation: 'nōlō', lemma: 'nōlle', presInd: ['nōlō', 'nōn vīs', 'nōn vult', 'nōlumus', 'nōn vultis', 'nōlunt'], presImp: { '2sg': 'nōlī', '2pl': 'nōlīte' }, presInf: 'nōlle', impInd: ['nōlēbam', 'nōlēbās', 'nōlēbat', 'nōlēbāmus', 'nōlēbātis', 'nōlēbant'], futInd: ['nōlam', 'nōlēs', 'nōlet', 'nōlēmus', 'nōlētis', 'nōlent'], perfStem: 'nōlu', presSub: ['nōlim', 'nōlīs', 'nōlit', 'nōlīmus', 'nōlītis', 'nōlint'], impSub: ['nōllem', 'nōllēs', 'nōllet', 'nōllēmus', 'nōllētis', 'nōllent'] },
-  { citation: 'mālō', lemma: 'mālle', presInd: ['mālō', 'māvīs', 'māvult', 'mālumus', 'māvultis', 'mālunt'], presInf: 'mālle', impInd: ['mālēbam', 'mālēbās', 'mālēbat', 'mālēbāmus', 'mālēbātis', 'mālēbant'], futInd: ['mālam', 'mālēs', 'mālet', 'mālēmus', 'mālētis', 'mālent'], perfStem: 'mālu', presSub: ['mālim', 'mālīs', 'mālit', 'mālīmus', 'mālītis', 'mālint'], impSub: ['māllem', 'māllēs', 'māllet', 'māllēmus', 'māllētis', 'māllent'] },
+  { citation: 'sum', lemma: 'esse', presInd: ['sum', 'es', 'est', 'sumus', 'estis', 'sunt'], presImp: { '2sg': 'es', '2pl': 'este' }, presInf: 'esse', impInd: ['eram', 'erās', 'erat', 'erāmus', 'erātis', 'erant'], futInd: ['erō', 'eris', 'erit', 'erimus', 'eritis', 'erint'], perfStem: 'fu', presSub: ['sim', 'sīs', 'sit', 'sīmus', 'sītis', 'sint'], impSub: ['essem', 'essēs', 'esset', 'essēmus', 'essētis', 'essent'], perfSubj: ['fuerim', 'fuerīs', 'fuerit', 'fuerīmus', 'fuerītis', 'fuerint'], plupSubj: ['fuissem', 'fuissēs', 'fuisset', 'fuissēmus', 'fuissētis', 'fuissent'] },
+  { citation: 'possum', lemma: 'posse', presInd: ['possum', 'potes', 'potest', 'possumus', 'potestis', 'possunt'], presInf: 'posse', impInd: ['poteram', 'poterās', 'poterat', 'poterāmus', 'poterātis', 'poterant'], futInd: ['poterō', 'poteris', 'poterit', 'poterimus', 'poteritis', 'poterunt'], perfStem: 'potu', presSub: ['possim', 'possīs', 'possit', 'possīmus', 'possītis', 'possint'], impSub: ['possem', 'possēs', 'posset', 'possēmus', 'possētis', 'possent'], perfSubj: ['potuerim', 'potuerīs', 'potuerit', 'potuerīmus', 'potuerītis', 'potuerint'], plupSubj: ['potuissem', 'potuissēs', 'potuisset', 'potuissēmus', 'potuissētis', 'potuissent'] },
+  { citation: 'eō', lemma: 'īre', presInd: ['eō', 'īs', 'it', 'īmus', 'ītis', 'eunt'], presImp: { '2sg': 'ī', '2pl': 'īte' }, presInf: 'īre', impInd: ['ībam', 'ībās', 'ībat', 'ībāmus', 'ībātis', 'ībant'], futInd: ['ībō', 'ībis', 'ībit', 'ībimus', 'ībitis', 'ībunt'], perfStem: 'i', passiveParticipleStem: 'īt', presSub: ['eam', 'eās', 'eat', 'eāmus', 'eātis', 'eant'], impSub: ['īrem', 'īrēs', 'īret', 'īrēmus', 'īrētis', 'īrent'], perfSubj: ['ierim', 'ierīs', 'ierit', 'ierīmus', 'ierītis', 'ierint'], plupSubj: ['issem', 'issēs', 'isset', 'issēmus', 'issētis', 'issent'] },
+  { citation: 'ferō', lemma: 'ferre', presInd: ['ferō', 'fers', 'fert', 'ferimus', 'fertis', 'ferunt'], presImp: { '2sg': 'fer', '2pl': 'ferte' }, presInf: 'ferre', impInd: ['ferēbam', 'ferēbās', 'ferēbat', 'ferēbāmus', 'ferēbātis', 'ferēbant'], futInd: ['feram', 'ferēs', 'feret', 'ferēmus', 'ferētis', 'ferent'], perfStem: 'tul', passiveParticipleStem: 'lāt', presSub: ['feram', 'ferās', 'ferat', 'ferāmus', 'ferātis', 'ferant'], impSub: ['ferrem', 'ferrēs', 'ferret', 'ferrēmus', 'ferrētis', 'ferrent'], perfSubj: ['tulerim', 'tulerīs', 'tulerit', 'tulerīmus', 'tulerītis', 'tulerint'], plupSubj: ['tulissem', 'tulissēs', 'tulisset', 'tulissēmus', 'tulissētis', 'tulissent'] },
+  { citation: 'volō', lemma: 'velle', presInd: ['volō', 'vīs', 'vult', 'volumus', 'vultis', 'volunt'], presInf: 'velle', impInd: ['volēbam', 'volēbās', 'volēbat', 'volēbāmus', 'volēbātis', 'volēbant'], futInd: ['volam', 'volēs', 'volet', 'volēmus', 'volētis', 'volent'], perfStem: 'volu', presSub: ['velim', 'velīs', 'velit', 'velīmus', 'velītis', 'velint'], impSub: ['vellem', 'vellēs', 'vellet', 'vellēmus', 'vellētis', 'vellent'], perfSubj: ['voluerim', 'voluerīs', 'voluerit', 'voluerīmus', 'voluerītis', 'voluerint'], plupSubj: ['voluissem', 'voluissēs', 'voluisset', 'voluissēmus', 'voluissētis', 'voluissent'] },
+  { citation: 'nōlō', lemma: 'nōlle', presInd: ['nōlō', 'nōn vīs', 'nōn vult', 'nōlumus', 'nōn vultis', 'nōlunt'], presImp: { '2sg': 'nōlī', '2pl': 'nōlīte' }, presInf: 'nōlle', impInd: ['nōlēbam', 'nōlēbās', 'nōlēbat', 'nōlēbāmus', 'nōlēbātis', 'nōlēbant'], futInd: ['nōlam', 'nōlēs', 'nōlet', 'nōlēmus', 'nōlētis', 'nōlent'], perfStem: 'nōlu', presSub: ['nōlim', 'nōlīs', 'nōlit', 'nōlīmus', 'nōlītis', 'nōlint'], impSub: ['nōllem', 'nōllēs', 'nōllet', 'nōllēmus', 'nōllētis', 'nōllent'], perfSubj: ['nōluerim', 'nōluerīs', 'nōluerit', 'nōluerīmus', 'nōluerītis', 'nōluerint'], plupSubj: ['nōluissem', 'nōluissēs', 'nōluisset', 'nōluissēmus', 'nōluissētis', 'nōluissent'] },
+  { citation: 'mālō', lemma: 'mālle', presInd: ['mālō', 'māvīs', 'māvult', 'mālumus', 'māvultis', 'mālunt'], presInf: 'mālle', impInd: ['mālēbam', 'mālēbās', 'mālēbat', 'mālēbāmus', 'mālēbātis', 'mālēbant'], futInd: ['mālam', 'mālēs', 'mālet', 'mālēmus', 'mālētis', 'mālent'], perfStem: 'mālu', presSub: ['mālim', 'mālīs', 'mālit', 'mālīmus', 'mālītis', 'mālint'], impSub: ['māllem', 'māllēs', 'māllet', 'māllēmus', 'māllētis', 'māllent'], perfSubj: ['māluerim', 'māluerīs', 'māluerit', 'māluerīmus', 'māluerītis', 'māluerint'], plupSubj: ['māluissem', 'māluissēs', 'māluisset', 'māluissēmus', 'māluissētis', 'māluissent'] },
 ]
 
 /**
@@ -221,6 +229,41 @@ export function generateIrregularVerb(p: LatinIrregularParadigm): LatinIrregular
         number: NUMBERS[i],
         form: (p.perfStem + FUTPERF_ENDINGS[i]).toLowerCase(),
         features: `${LATIN_PERSON_LABELS[person]}·将来完成时·主动态·直陈式`,
+      })
+    }
+  }
+  // 完成时虚拟式（切片3h）：mood='sub' tense='perf' 6 人称；对称切片5 完成时系统。
+  // 不规则动词虚拟式不可规则派生（eō 的 issem 等无法由 perfStem 规则派生），故像 presSub/impSub 那样显式存储权威范式 `perfSubj`。
+  // 无同形冲突，索引无需优先级；置于 presInd 之前（与切片3d 直陈完成时同口径）。
+  if (p.perfSubj) {
+    for (let i = 0; i < 6; i++) {
+      const person = PERSONS[i]
+      forms.push({
+        citation: p.citation,
+        lemma: p.lemma,
+        mood: 'sub',
+        tense: 'perf',
+        person,
+        number: NUMBERS[i],
+        form: p.perfSubj[i].toLowerCase(),
+        features: `${LATIN_PERSON_LABELS[person]}·完成时·虚拟式`,
+      })
+    }
+  }
+  // 过去完成时虚拟式（切片3h）：mood='sub' tense='plup' 6 人称；对称切片3d pluperfect 直陈 -eram。
+  // 同样显式存储 `plupSubj`（eō 的 issem 收缩形无法由 perfStem 派生）。
+  if (p.plupSubj) {
+    for (let i = 0; i < 6; i++) {
+      const person = PERSONS[i]
+      forms.push({
+        citation: p.citation,
+        lemma: p.lemma,
+        mood: 'sub',
+        tense: 'plup',
+        person,
+        number: NUMBERS[i],
+        form: p.plupSubj[i].toLowerCase(),
+        features: `${LATIN_PERSON_LABELS[person]}·过去完成时·虚拟式`,
       })
     }
   }
