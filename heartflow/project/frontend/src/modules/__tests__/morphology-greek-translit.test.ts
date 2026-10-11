@@ -3,7 +3,7 @@ import {
   greekToTranslit,
   normalizeTranslitKey,
 } from '../morphology-greek-translit'
-import { analyzeGreekVerbTranslit } from '../morphology-greek'
+import { analyzeGreekVerbTranslit, analyzeGreekVerbTranslits } from '../morphology-greek'
 
 describe('古典语引 希腊语罗马化转写（波次② 自动识别）', () => {
   it('希腊 → 拉丁：高频形态转写正确（重音/呼吸丢弃）', () => {
@@ -64,5 +64,42 @@ describe('古典语引 希腊语罗马化转写（波次② 自动识别）', ()
     expect(analyzeGreekVerbTranslit('zzzznotgreek')).toBeNull()
     // 非希腊的拉丁输入（希腊字母才建索引）
     expect(analyzeGreekVerbTranslit('sum')).toBeNull()
+  })
+
+  it('严格体 strict：长短元音区分（η→ē / ω→ō，χ→ch / υ→y）', () => {
+    // simple（默认）折叠长短元音，strict 保留长音符——ISO 843 严格变体的核心差异
+    expect(greekToTranslit('εἴην')).toBe('eien') // εἴην = εἰ + η 长元音 opt 1sg
+    expect(greekToTranslit('εἴην', 'strict')).toBe('eiēn')
+    expect(greekToTranslit('ἐλθω')).toBe('eltho')
+    expect(greekToTranslit('ἐλθω', 'strict')).toBe('elthō')
+    // χ 是 chi 不是 phi：ISO 843 与古典学术体系均作 ch（simple 的 ph 系既有宽松处理，strict 纠正）
+    expect(greekToTranslit('δυνηθῶ', 'strict')).toBe('dynēthō')
+    expect(greekToTranslit('δυνηθῶ')).toBe('dunetho') // simple：η→e、υ→u
+    // 无长元音的形态两变体同键
+    expect(greekToTranslit('εἰμί', 'strict')).toBe('eimi')
+    expect(greekToTranslit('ἐστί', 'strict')).toBe('esti')
+  })
+
+  it('normalizeTranslitKey strict 保留长音符、仍剥离重音', () => {
+    // 严格体下长音符（U+0304 macron）不被折叠，否则 ē/ō 无法与严格体索引键匹配
+    expect(normalizeTranslitKey('ēimi', 'strict')).toBe('ēimi')
+    expect(normalizeTranslitKey('dynēthō', 'strict')).toBe('dynēthō')
+    // 重音（acute）仍剥离
+    expect(normalizeTranslitKey('eími', 'strict')).toBe('eimi')
+    // simple（默认）维持原行为：全部折叠
+    expect(normalizeTranslitKey('ēimi')).toBe('eimi')
+    expect(normalizeTranslitKey('eími')).toBe('eimi')
+  })
+
+  it('严格体查词：长元音输入命中，宽容体输入不受影响（两套键并存）', () => {
+    // 长元音写法（严格体）
+    expect(analyzeGreekVerbTranslits('eiēn').map((a) => a.citation)).toEqual(['εἰμί'])
+    expect(analyzeGreekVerbTranslits('dynēthō').map((a) => a.citation)).toEqual(['δύναμαι'])
+    expect(analyzeGreekVerbTranslits('dynēthō')[0]?.tense).toBe('aor')
+    // 短元音（宽容体）写法仍命中各自那一组，不因严格体上线而失效
+    expect(analyzeGreekVerbTranslits('eien').map((a) => a.citation)).toEqual(['εἰμί'])
+    expect(analyzeGreekVerbTranslits('dunetho').map((a) => a.citation)).toEqual(['δύναμαι'])
+    // 无长元音的形态两写法同键
+    expect(analyzeGreekVerbTranslits('eimi').length).toBeGreaterThan(1)
   })
 })

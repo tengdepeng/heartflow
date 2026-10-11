@@ -24,9 +24,30 @@
 //   · 罗马化含重音修饰符（eími）或长音符（eîmi）时，先折叠掉这些修饰符再匹配。
 //   · 无法唯一确定希腊形态时（如多词共享同一罗马化键），保留首个命中
 //     ——与既有反向索引「先到先得」策略一致，避免臆造歧义消解规则。
-// DEFER（后续）：ISO 843 严格变体（含长短元音区分 ē/ō 与 e/o）·希腊重音回填
-//   （在拉丁串上标注重音位置）· 与 sandhi/天城体映射的交叉场景。
+// 变体说明（ISO 843:1997 与古典学术体系的差异，避免误用）：
+//   ISO 843:1997 正表按**现代希腊语读音**转写——η→ī、φ→f、β→v、υ→y；
+//   本项目面向**古希腊语**，故 'strict' 取古典学术值：η→ē、ω→ō、χ→ch、υ→y、φ→ph、β→b。
+//   （η 的 ē/ī 分歧是两体系唯一实质冲突点，已在 GREEK_TO_LATIN_STRICT 注释中标注。）
+//   两套键同时进索引：simple 容错（eimi 命中）、strict 精确（ēimi 命中）。
+// DEFER（后续）：希腊重音回填（在拉丁串上标注重音位置）· 与 sandhi/天城体映射的交叉场景。
 // ============================================================
+
+/**
+ * 罗马化变体：
+ * - 'simple'（默认）：学术通用 ASCII 化，长短元音不区分（η→e、ω→o），最宽容、容错最高。
+ * - 'strict'：严格体，区分长短元音（η→ē、ω→ō）并按古典惯例区分 χ/υ
+ *   （χ→ch、υ→y；ISO 843:1997 正表按现代希腊语读音把 η 转 ī、φ 转 f、β 转 v，
+ *    本项目面向**古希腊语**，故 η 取古典学术值 ē、φ 取 ph、β 取 b，见文件头说明）。
+ */
+export type GreekTranslitVariant = 'simple' | 'strict'
+
+/** 严格体字母映射（与 GREEK_TO_LATIN 的差异仅在长元音与 χ/υ） */
+const GREEK_TO_LATIN_STRICT: Record<string, string> = {
+  α: 'a', β: 'b', γ: 'g', δ: 'd', ε: 'e', ζ: 'z',
+  η: 'ē', θ: 'th', ι: 'i', κ: 'k', λ: 'l', μ: 'm',
+  ν: 'n', ξ: 'x', ο: 'o', π: 'p', ρ: 'r', σ: 's',
+  ς: 's', τ: 't', υ: 'y', φ: 'ph', χ: 'ch', ψ: 'ps', ω: 'ō',
+}
 
 /** 希腊字母（含带重音/呼吸符的预组合序列已在上层剥离）→ 拉丁转写 */
 const GREEK_TO_LATIN: Record<string, string> = {
@@ -57,13 +78,18 @@ const GREEK_ROUGH_PREFIX: Record<string, boolean> = {
 }
 
 /**
- * 希腊形态 → 罗马化拉丁键（规范化：小写、丢弃变音符、长元音折叠）。
+ * 希腊形态 → 罗马化拉丁键（规范化：小写、丢弃变音符；simple 下长元音折叠）。
  * 粗呼吸形态在其拉丁键前加 'h'（如 ἐστι → esti、光呼吸；ῥ → hr 等）。
  * @param greek 原生希腊字母形态（可含重音/呼吸符）
+ * @param variant 'simple'（默认，η→e/ω→o）/ 'strict'（η→ē/ω→ō，古典严格体）
  * @returns 规范化拉丁键；无希腊字母可转写时返回 null
  */
-export function greekToTranslit(greek: string): string | null {
+export function greekToTranslit(
+  greek: string,
+  variant: GreekTranslitVariant = 'simple',
+): string | null {
   if (!greek) return null
+  const table = variant === 'strict' ? GREEK_TO_LATIN_STRICT : GREEK_TO_LATIN
   // NFKD 分解：把预组合序列（如 ἐ / ί / ῳ）拆成「基字母 + 组合变音符」，
   // 使逐字符转写既能取到字母、又能识别变音符（重音/呼吸）。
   const decomposed = greek.normalize('NFKD')
@@ -90,7 +116,7 @@ export function greekToTranslit(greek: string): string | null {
       continue
     }
 
-    const latin = GREEK_TO_LATIN[ch]
+    const latin = table[ch]
     if (latin) {
       // 首元音之前若已有粗呼吸 → 拉丁前缀 h
       if (!seenVowel && firstSyllableHasRough && isVowelLatin(latin)) {
@@ -118,18 +144,29 @@ function isVowelLatin(latin: string): boolean {
  * 规范化拉丁输入键（供查询侧使用）：
  * 去掉拉丁自身修饰符（长音符 ^ ¯、重音 ´ `、连字符/下划线）、小写。
  * 使 eími / eîmi / eĩmi 等写法都能折叠到 eimi 参与匹配。
+ *
+ * @param variant 'strict' 时**保留长音符**（U+0304 macron），使 ē/ō 不被折叠成 e/o，
+ *                从而能与严格体索引键（η→ē、ω→ō）匹配；其余变音符仍剥离。
  */
-export function normalizeTranslitKey(input: string): string | null {
+export function normalizeTranslitKey(
+  input: string,
+  variant: GreekTranslitVariant = 'simple',
+): string | null {
   if (!input) return null
   // NFKD 先分解组合符，再剔除变音符
   const decomposed = input.normalize('NFKD')
   let out = ''
   for (const ch of decomposed) {
     const cc = ch.codePointAt(0) ?? 0
-    // 跳过组合变音符区（U+0300–U+036F）
-    if (cc >= 0x0300 && cc <= 0x036f) continue
+    if (cc >= 0x0300 && cc <= 0x036f) {
+      // 严格体保留长音符（macron），用于区分 ē/ō 与 e/o
+      if (variant === 'strict' && cc === 0x0304) out += ch
+      continue
+    }
     if (ch === '_' || ch === '-' || ch === ' ') continue
     out += ch.toLowerCase()
   }
-  return out || null
+  // 严格体下把「基字母 + 长音符」重组回预组合形式，保证与索引键（NFC）一致
+  const normalized = variant === 'strict' ? out.normalize('NFC') : out
+  return normalized || null
 }

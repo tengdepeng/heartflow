@@ -607,10 +607,24 @@ let greekTranslitIndex: Map<string, GreekVerbAnalysis[]> | null = null
  */
 function buildGreekTranslitIndex(): Map<string, GreekVerbAnalysis[]> {
   const idx = new Map<string, GreekVerbAnalysis[]>()
+  const push = (key: string, analysis: GreekVerbAnalysis) => {
+    const list = idx.get(key)
+    if (list) {
+      const dup = list.some(
+        (a) =>
+          a.citation === analysis.citation &&
+          a.mood === analysis.mood &&
+          a.voice === analysis.voice &&
+          a.tense === analysis.tense &&
+          a.person === analysis.person,
+      )
+      if (!dup) list.push(analysis)
+    } else {
+      idx.set(key, [analysis])
+    }
+  }
   for (const p of GREEK_VERB_SEED) {
     for (const f of generateGreekVerb(p)) {
-      const key = greekToTranslit(f.form)
-      if (!key) continue
       const analysis: GreekVerbAnalysis = {
         citation: f.citation,
         lemma: f.lemma,
@@ -621,20 +635,12 @@ function buildGreekTranslitIndex(): Map<string, GreekVerbAnalysis[]> {
         number: f.number,
         gender: f.gender,
       }
-      const list = idx.get(key)
-      if (list) {
-        const dup = list.some(
-          (a) =>
-            a.citation === analysis.citation &&
-            a.mood === analysis.mood &&
-            a.voice === analysis.voice &&
-            a.tense === analysis.tense &&
-            a.person === analysis.person,
-        )
-        if (!dup) list.push(analysis)
-      } else {
-        idx.set(key, [analysis])
-      }
+      // simple 键（η→e/ω→o，容错）与 strict 键（η→ē/ω→ō，严格体）同时登记；
+      // 两键相同时（形态不含长元音）只登记一次，避免索引虚增。
+      const simpleKey = greekToTranslit(f.form)
+      if (simpleKey) push(simpleKey, analysis)
+      const strictKey = greekToTranslit(f.form, 'strict')
+      if (strictKey && strictKey !== simpleKey) push(strictKey, analysis)
     }
   }
   return idx
@@ -659,7 +665,11 @@ export function analyzeGreekVerbTranslit(form: string): GreekVerbAnalysis | null
 export function analyzeGreekVerbTranslits(form: string): GreekVerbAnalysis[] {
   if (!form) return []
   if (!greekTranslitIndex) greekTranslitIndex = buildGreekTranslitIndex()
-  const key = normalizeTranslitKey(form)
+  const simpleKey = normalizeTranslitKey(form)
+  const strictKey = normalizeTranslitKey(form, 'strict')
+  // 输入含长音符（ē/ō）→ 只走严格体键，否则会把短元音形态（e/o）一并捞回、过度匹配；
+  // 输入无长音符（两键相同）→ 走宽容的 simple 键。
+  const key = strictKey && strictKey !== simpleKey ? strictKey : simpleKey
   if (!key) return []
   return greekTranslitIndex.get(key) ?? []
 }

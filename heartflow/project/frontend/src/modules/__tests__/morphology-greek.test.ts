@@ -350,4 +350,18 @@ describe('古典语引 古希腊语动词引擎（波次② 6 词条 270 形·�
     expect(GREEK_TENSE_LABELS.perf).toBe('完成时')
     expect(GREEK_TENSE_LABELS.plup).toBe('过去完成时')
   })
+
+  it('严格体索引：长元音键与宽容体键并存，查词按输入是否带长音符分流', () => {
+    // 索引同时登记 simple（η→e/ω→o）与 strict（η→ē/ω→ō）两套键，
+    // 查询时输入含长音符走 strict 键、否则走 simple 键——避免长音输入把短音形态一并捞回。
+    const strict = analyzeGreekVerbTranslits('eiēn')
+    expect(strict).toHaveLength(1)
+    expect(strict[0].citation).toBe('εἰμί')
+    expect(strict[0].mood).toBe('opt')
+    const loose = analyzeGreekVerbTranslits('eien')
+    expect(loose).toHaveLength(1)
+    expect(loose[0].citation).toBe('εἰμί')
+    // 两键指向同一批形态（同一词形的两种写法），不因双键登记而虚增
+    expect(loose[0].mood).toBe(strict[0].mood)
+  })
 })
