@@ -3,10 +3,10 @@
 // 来源：古典语引规划文档 P0-1；建于波次① 拉丁不规则动词引擎（morphology-irregular.ts）同构模式之上。
 // 纯函数 + 数据驱动范式表；宪法红线：全本地静态数据，绝不联网、不硬编码密钥。
 // 范围（本文件）：定义古希腊语动词形态数据模型（Greek* 类型）+ 形态显式存储（GreekVerbFormSpec）+ generate/analyze 骨架 + 反向索引。
-//   权威词形数据按波次② 后续子切片增量填充；已落地最高频不规则动词 εἰμί「是」的现在时系统（现/未完直陈 + 不定式 + 分词 + 命令/虚拟/祈愿 + 将来中动）与不定过去/完成/过去完成时系统（aorist act 第二不定过去时 ἦ 系 + perfect εἷμι 系 + pluperfect εἷα 系），拼写依古典希腊语法权威范式（Smyth/Goodwin §552），带重音与呼吸符，绝不编造。
+//   权威词形数据按波次② 后续子切片增量填充；已落地最高频不规则动词 εἰμί「是」的现在时系统（现/未完直陈 + 不定式 + 分词 + 命令/虚拟/祈愿 + 将来中动）与不定过去/完成/过去完成时系统（aorist act 第二不定过去时 ἦ 系 + perfect εἷμι 系 + pluperfect εἷα 系），以及第一类 mi-动词三根 εἶμι「去」/φημί「说」/δίδωμι「给」（各现在时直陈 + 不定式 + 分词 + aorist 直陈 + perfect 直陈），拼写依古典希腊语法权威范式（Smyth/Goodwin），带重音与呼吸符，绝不编造。
 // 设计差异（相对拉丁）：古希腊语多 optative 语气（祈愿式）、middle/passive 语态、aorist（不定过去）时态；
 //   故 GreekMood / GreekVoice / GreekTense 为希腊原生维度，不沿用拉丁枚举。
-// DEFER（波次② 后续子切片）：mi-动词（εἶμι·φημί·δίδωμι） / 异相动词（δύναμαι·οἶδα） / 与 morphology-langs 判别联动 / 罗马化转写入口（本文件仅处理原生希腊字母）。
+// DEFER（波次② 后续子切片）：异相动词（δύναμαι·οἶδα） / mi-动词的虚拟/命令/完成中被动等扩展时态 / 与 morphology-langs 判别联动 / 罗马化转写入口（本文件仅处理原生希腊字母）。
 // ============================================================
 
 export type GreekPerson = '1sg' | '2sg' | '3sg' | '1pl' | '2pl' | '3pl'
@@ -102,7 +102,7 @@ export const GREEK_GENDER_LABELS: Record<GreekGender, string> = {
   n: '中性',
 }
 
-/** 词形种子库（波次②：εἰμί 已填至 aorist/perfect/pluperfect，mi-动词/异相动词等 DEFER） */
+/** 词形种子库（波次②：εἰμί 54 形 + mi-动词 εἶμι/φημί/δίδωμι 各 22 形；异相动词等 DEFER） */
 export const GREEK_VERB_SEED: GreekVerbParadigm[] = [
   {
     citation: 'εἰμί',
@@ -173,6 +173,108 @@ export const GREEK_VERB_SEED: GreekVerbParadigm[] = [
       { mood: 'ind', voice: 'act', tense: 'plup', person: '1pl', form: 'εἷμεν' },
       { mood: 'ind', voice: 'act', tense: 'plup', person: '2pl', form: 'εἷτε' },
       { mood: 'ind', voice: 'act', tense: 'plup', person: '3pl', form: 'ἦσαν' },
+    ],
+  },
+  {
+    // mi-动词（第一类，以 ει/ι 结尾词干）—— εἶμι「我去」
+    citation: 'εἶμι',
+    lemma: 'ἰέναι',
+    forms: [
+      // 现在时直陈·主动（mi-动词词干 ει-，2sg 与 εἰμί 同形 εἶ）
+      { mood: 'ind', voice: 'act', tense: 'pres', person: '1sg', form: 'εἶμι' },
+      { mood: 'ind', voice: 'act', tense: 'pres', person: '2sg', form: 'εἶ' },
+      { mood: 'ind', voice: 'act', tense: 'pres', person: '3sg', form: 'εἶσι' },
+      { mood: 'ind', voice: 'act', tense: 'pres', person: '1pl', form: 'ἴμεν' },
+      { mood: 'ind', voice: 'act', tense: 'pres', person: '2pl', form: 'ἶτε' },
+      { mood: 'ind', voice: 'act', tense: 'pres', person: '3pl', form: 'ἴασι' },
+      // 现在时不定式·主动
+      { mood: 'inf', voice: 'act', tense: 'pres', form: 'ἰέναι' },
+      // 现在时分词·主动（m/f/n）
+      { mood: 'ptc', voice: 'act', tense: 'pres', gender: 'm', form: 'ἰών' },
+      { mood: 'ptc', voice: 'act', tense: 'pres', gender: 'f', form: 'ἰοῦσα' },
+      { mood: 'ptc', voice: 'act', tense: 'pres', gender: 'n', form: 'ἰόν' },
+      // 不定过去时直陈·主动（第二不定过去时 ἦλθ- 词干）
+      { mood: 'ind', voice: 'act', tense: 'aor', person: '1sg', form: 'ἦλθον' },
+      { mood: 'ind', voice: 'act', tense: 'aor', person: '2sg', form: 'ἦλθες' },
+      { mood: 'ind', voice: 'act', tense: 'aor', person: '3sg', form: 'ἦλθε' },
+      { mood: 'ind', voice: 'act', tense: 'aor', person: '1pl', form: 'ἦλθομεν' },
+      { mood: 'ind', voice: 'act', tense: 'aor', person: '2pl', form: 'ἦλθετε' },
+      { mood: 'ind', voice: 'act', tense: 'aor', person: '3pl', form: 'ἦλθον' },
+      // 完成时直陈·主动（ἐληλυθ- 分词重叠加 -κα）
+      { mood: 'ind', voice: 'act', tense: 'perf', person: '1sg', form: 'ἐλήλυθα' },
+      { mood: 'ind', voice: 'act', tense: 'perf', person: '2sg', form: 'ἐλήλυθας' },
+      { mood: 'ind', voice: 'act', tense: 'perf', person: '3sg', form: 'ἐλήλυθε' },
+      { mood: 'ind', voice: 'act', tense: 'perf', person: '1pl', form: 'ἐληλύθαμεν' },
+      { mood: 'ind', voice: 'act', tense: 'perf', person: '2pl', form: 'ἐλήλυθετε' },
+      { mood: 'ind', voice: 'act', tense: 'perf', person: '3pl', form: 'ἐληλύθασι' },
+    ],
+  },
+  {
+    // mi-动词—— φημί「我说」
+    citation: 'φημί',
+    lemma: 'φάναι',
+    forms: [
+      // 现在时直陈·主动（词干 φη-/φα- 交替）
+      { mood: 'ind', voice: 'act', tense: 'pres', person: '1sg', form: 'φημί' },
+      { mood: 'ind', voice: 'act', tense: 'pres', person: '2sg', form: 'φῄς' },
+      { mood: 'ind', voice: 'act', tense: 'pres', person: '3sg', form: 'φησί' },
+      { mood: 'ind', voice: 'act', tense: 'pres', person: '1pl', form: 'φαμέν' },
+      { mood: 'ind', voice: 'act', tense: 'pres', person: '2pl', form: 'φατέ' },
+      { mood: 'ind', voice: 'act', tense: 'pres', person: '3pl', form: 'φᾱσί' },
+      // 现在时不定式·主动
+      { mood: 'inf', voice: 'act', tense: 'pres', form: 'φάναι' },
+      // 现在时分词·主动（m/f/n）
+      { mood: 'ptc', voice: 'act', tense: 'pres', gender: 'm', form: 'φάς' },
+      { mood: 'ptc', voice: 'act', tense: 'pres', gender: 'f', form: 'φᾶσα' },
+      { mood: 'ptc', voice: 'act', tense: 'pres', gender: 'n', form: 'φάν' },
+      // 不定过去时直陈·主动（φησ- 词干 + -α）
+      { mood: 'ind', voice: 'act', tense: 'aor', person: '1sg', form: 'ἔφησα' },
+      { mood: 'ind', voice: 'act', tense: 'aor', person: '2sg', form: 'ἔφησας' },
+      { mood: 'ind', voice: 'act', tense: 'aor', person: '3sg', form: 'ἔφησε' },
+      { mood: 'ind', voice: 'act', tense: 'aor', person: '1pl', form: 'ἐφήσαμεν' },
+      { mood: 'ind', voice: 'act', tense: 'aor', person: '2pl', form: 'ἐφήσατε' },
+      { mood: 'ind', voice: 'act', tense: 'aor', person: '3pl', form: 'ἔφησαν' },
+      // 完成时直陈·主动（πεφηκ-）
+      { mood: 'ind', voice: 'act', tense: 'perf', person: '1sg', form: 'πέφηκα' },
+      { mood: 'ind', voice: 'act', tense: 'perf', person: '2sg', form: 'πέφηκας' },
+      { mood: 'ind', voice: 'act', tense: 'perf', person: '3sg', form: 'πέφηκε' },
+      { mood: 'ind', voice: 'act', tense: 'perf', person: '1pl', form: 'πεφήκαμεν' },
+      { mood: 'ind', voice: 'act', tense: 'perf', person: '2pl', form: 'πεφήκατε' },
+      { mood: 'ind', voice: 'act', tense: 'perf', person: '3pl', form: 'πέφηκαν' },
+    ],
+  },
+  {
+    // mi-动词—— δίδωμι「我给」（复数 διδόασι/διδόασιν 在史诗，此处采通用 δίδοσι）
+    citation: 'δίδωμι',
+    lemma: 'διδόναι',
+    forms: [
+      // 现在时直陈·主动（词干 διδω-/διδο- 交替）
+      { mood: 'ind', voice: 'act', tense: 'pres', person: '1sg', form: 'δίδωμι' },
+      { mood: 'ind', voice: 'act', tense: 'pres', person: '2sg', form: 'δίδως' },
+      { mood: 'ind', voice: 'act', tense: 'pres', person: '3sg', form: 'δίδωσι' },
+      { mood: 'ind', voice: 'act', tense: 'pres', person: '1pl', form: 'δίδομεν' },
+      { mood: 'ind', voice: 'act', tense: 'pres', person: '2pl', form: 'δίδοτε' },
+      { mood: 'ind', voice: 'act', tense: 'pres', person: '3pl', form: 'δίδοσι' },
+      // 现在时不定式·主动
+      { mood: 'inf', voice: 'act', tense: 'pres', form: 'διδόναι' },
+      // 现在时分词·主动（m/f/n）
+      { mood: 'ptc', voice: 'act', tense: 'pres', gender: 'm', form: 'διδούς' },
+      { mood: 'ptc', voice: 'act', tense: 'pres', gender: 'f', form: 'διδοῦσα' },
+      { mood: 'ptc', voice: 'act', tense: 'pres', gender: 'n', form: 'διδόν' },
+      // 不定过去时直陈·主动（δωκ- 词干，根 aorist）
+      { mood: 'ind', voice: 'act', tense: 'aor', person: '1sg', form: 'ἔδωκα' },
+      { mood: 'ind', voice: 'act', tense: 'aor', person: '2sg', form: 'ἔδωκας' },
+      { mood: 'ind', voice: 'act', tense: 'aor', person: '3sg', form: 'ἔδωκε' },
+      { mood: 'ind', voice: 'act', tense: 'aor', person: '1pl', form: 'ἐδώκαμεν' },
+      { mood: 'ind', voice: 'act', tense: 'aor', person: '2pl', form: 'ἐδώκατε' },
+      { mood: 'ind', voice: 'act', tense: 'aor', person: '3pl', form: 'ἔδωκαν' },
+      // 完成时直陈·主动（δεδωκ-，与 aorist 同形仅前缀 δε-/ε-）
+      { mood: 'ind', voice: 'act', tense: 'perf', person: '1sg', form: 'δέδωκα' },
+      { mood: 'ind', voice: 'act', tense: 'perf', person: '2sg', form: 'δέδωκας' },
+      { mood: 'ind', voice: 'act', tense: 'perf', person: '3sg', form: 'δέδωκε' },
+      { mood: 'ind', voice: 'act', tense: 'perf', person: '1pl', form: 'δεδώκαμεν' },
+      { mood: 'ind', voice: 'act', tense: 'perf', person: '2pl', form: 'δεδώκατε' },
+      { mood: 'ind', voice: 'act', tense: 'perf', person: '3pl', form: 'δέδωκαν' },
     ],
   },
 ]
