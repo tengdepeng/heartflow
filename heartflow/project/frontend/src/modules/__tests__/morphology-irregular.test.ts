@@ -64,10 +64,10 @@ describe('拉丁不规则动词 命令式 + 不定式', () => {
     expect(forms.find((f) => f.mood === 'inf')!.form).toBe('esse')
   })
 
-  it('volō 无命令式（仅直陈 + 不定式）', () => {
+  it('volō 无命令式（仅直陈 + 不定式；直陈三时态共 18 形）', () => {
     const forms = generateIrregularVerb(LATIN_IRREGULAR_VERB_SEED[4])
     expect(forms.filter((f) => f.mood === 'imp')).toHaveLength(0)
-    expect(forms.filter((f) => f.mood === 'ind')).toHaveLength(6)
+    expect(forms.filter((f) => f.mood === 'ind')).toHaveLength(18) // 现/未完/将来 各 6
   })
 })
 
@@ -134,11 +134,81 @@ describe('拉丁不规则动词 未完成时/将来时 直陈式（切片3b，�
     expect(analyzeIrregularVerb('erant')!.person).toBe('3pl')
   })
 
-  it('缺 impInd/futInd 的动词（possum）不产出 eram 系列，直陈仍 6 形', () => {
-    const by = indMap(LATIN_IRREGULAR_VERB_SEED[1])
-    expect(Object.keys(by)).toHaveLength(6)
-    expect(by['1sg']).toBe('possum')
+  it('possum（切片3c）现已产出未完/将来直陈式，直陈三时态共 18 形', () => {
     const forms = generateIrregularVerb(LATIN_IRREGULAR_VERB_SEED[1])
-    expect(forms.map((f) => f.form)).not.toContain('eram')
+    expect(forms.filter((f) => f.mood === 'ind')).toHaveLength(18)
+    expect(indMap(LATIN_IRREGULAR_VERB_SEED[1])['1sg']).toBe('possum') // presInd 仍最后写入，1sg 不破
+    for (const w of [
+      'poteram', 'poterās', 'poterat', 'poterāmus', 'poterātis', 'poterant',
+      'poterō', 'poteris', 'poterit', 'poterimus', 'poteritis', 'poterunt',
+    ]) {
+      expect(forms.map((f) => f.form)).toContain(w)
+    }
+    expect(forms.find((f) => f.form === 'poteram')!.features).toContain('未完成时')
+    expect(forms.find((f) => f.form === 'poterō')!.features).toContain('将来时')
+  })
+})
+
+describe('拉丁不规则动词 未完成时/将来时 直陈式（切片3c，其余 6 动词）', () => {
+  const others = LATIN_IRREGULAR_VERB_SEED.slice(1) // possum..mālō
+
+  it('6 动词均产出未完/将来直陈式（直陈共 18 形）', () => {
+    for (const p of others) {
+      expect(generateIrregularVerb(p).filter((f) => f.mood === 'ind')).toHaveLength(18)
+      expect(p.impInd).toBeDefined()
+      expect(p.futInd).toBeDefined()
+    }
+  })
+
+  it('各动词未完/将来 代表形生成正确（poteram/ībam/ferēbat/volēbat/nōlēbat/mālēbat）', () => {
+    const checks: Array<[number, string, string]> = [
+      [1, 'poteram', 'possum'],
+      [2, 'ībam', 'eō'],
+      [3, 'ferēbat', 'ferō'],
+      [4, 'volēbat', 'volō'],
+      [5, 'nōlēbat', 'nōlō'],
+      [6, 'mālēbat', 'mālō'],
+    ]
+    for (const [idx, form, cit] of checks) {
+      const forms = generateIrregularVerb(LATIN_IRREGULAR_VERB_SEED[idx])
+      const f = forms.find((x) => x.form === form)!
+      expect(f.citation).toBe(cit)
+      expect(f.features).toContain('未完成时')
+    }
+  })
+
+  it('反向还原未完/将来代表形 → 正确动词/人称，且不串味', () => {
+    expect(analyzeIrregularVerb('poterat')!.citation).toBe('possum')
+    expect(analyzeIrregularVerb('poterat')!.person).toBe('3sg')
+    expect(analyzeIrregularVerb('ībit')!.citation).toBe('eō') // 将来 3sg
+    expect(analyzeIrregularVerb('ībit')!.person).toBe('3sg')
+    expect(analyzeIrregularVerb('feret')!.citation).toBe('ferō')
+    expect(analyzeIrregularVerb('volet')!.citation).toBe('volō')
+    expect(analyzeIrregularVerb('nōlet')!.citation).toBe('nōlō')
+    expect(analyzeIrregularVerb('mālet')!.citation).toBe('mālō')
+    expect(analyzeIrregularVerb('eram')!.citation).toBe('sum') // 不与 sum 串味
+  })
+
+  it('未完/将来 代表形经生成标记正确时态（poterō=将来 / ībit=将来）', () => {
+    const posse = generateIrregularVerb(LATIN_IRREGULAR_VERB_SEED[1])
+    expect(posse.find((f) => f.form === 'poterō')!.features).toContain('将来时')
+    const eo = generateIrregularVerb(LATIN_IRREGULAR_VERB_SEED[2])
+    expect(eo.find((f) => f.form === 'ībit')!.features).toContain('将来时')
+  })
+
+  it('nōlō 未完/将来 不带 nōn 前缀（否定已内置于动词形态）', () => {
+    const forms = generateIrregularVerb(LATIN_IRREGULAR_VERB_SEED[5])
+    for (const f of forms) {
+      if (f.features.includes('未完成时') || f.features.includes('将来时')) {
+        expect(f.form).not.toContain('nōn')
+      }
+    }
+  })
+
+  it('种子范式总形态数随三时态扩展（7 词条均 ≥19 形）', () => {
+    for (const p of LATIN_IRREGULAR_VERB_SEED) {
+      const f = generateIrregularVerb(p)
+      expect(f.length).toBeGreaterThanOrEqual(19) // 现/未完/将来 18 + 至少不定式
+    }
   })
 })

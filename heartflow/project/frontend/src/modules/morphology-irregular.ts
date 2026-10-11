@@ -6,9 +6,11 @@
 //   覆盖 sum·esse / possum·posse / eō·īre / ferō·ferre / volō·velle / nōlō·nōlle / mālō·mālle。
 // 切片3b 范围：在切片3 之上把「未完成时·将来时·主动态·直陈式」接上——先覆盖最高频的 sum·esse
 //   （其 eram/erō 范式同时经下文的 SUM_AUX_FORMS 导出供被动态完成时系统复用，与 verbs 文件同源；
-//   这一处重复待「不规则全时态」子切片做通后并入统一范式表）。其余 6 动词（possum/eō/ferō/volō/nōlō/mālō）
-//   的未完/将来暂未填（缺 impInd/futInd 字段则静默跳过），留 DEFER。
-// DEFER（后续子切片）：不规则动词其他时态（完成/过去完成/将来完成 主动，及 6 动词的未完/将来）/ 被动态 / 虚拟式 / 古希腊·梵语不规则词 / 易混淆形态标记 UI / 规则录入 UI。
+//   这一处重复待「不规则全时态」子切片做通后并入统一范式表）。
+// 切片3c 范围：把其余 6 动词（possum/eō/ferō/volō/nōlō/mālō）的未完成时/将来时 主动直陈也接上，
+//   完成不规则动词「直陈式三时态（现/未完/将来）」维度（与规则动词切片2/4/6 对齐）；范式独立存储
+//   （这 6 动词的未完/将来不规则，无法由现在时派生，故显式填 impInd/futInd）。缺字段则静默跳过（预留后续 Greek/Sanskrit）。
+// DEFER（后续子切片）：不规则动词完成/过去完成/将来完成 主动 + 被动态 + 虚拟式 / 古希腊·梵语不规则词 / 易混淆形态标记 UI / 规则录入 UI。
 // ============================================================
 
 export type LatinIrregularMood = 'ind' | 'imp' | 'inf'
@@ -74,12 +76,12 @@ const NUMBERS: LatinNumber[] = ['sg', 'sg', 'sg', 'pl', 'pl', 'pl']
 // ---- 内置种子范式（拉丁语最高频不规则动词；后续波次扩数据，不动引擎） ----
 export const LATIN_IRREGULAR_VERB_SEED: LatinIrregularParadigm[] = [
   { citation: 'sum', lemma: 'esse', presInd: ['sum', 'es', 'est', 'sumus', 'estis', 'sunt'], presImp: { '2sg': 'es', '2pl': 'este' }, presInf: 'esse', impInd: ['eram', 'erās', 'erat', 'erāmus', 'erātis', 'erant'], futInd: ['erō', 'eris', 'erit', 'erimus', 'eritis', 'erint'] },
-  { citation: 'possum', lemma: 'posse', presInd: ['possum', 'potes', 'potest', 'possumus', 'potestis', 'possunt'], presInf: 'posse' },
-  { citation: 'eō', lemma: 'īre', presInd: ['eō', 'īs', 'it', 'īmus', 'ītis', 'eunt'], presImp: { '2sg': 'ī', '2pl': 'īte' }, presInf: 'īre' },
-  { citation: 'ferō', lemma: 'ferre', presInd: ['ferō', 'fers', 'fert', 'ferimus', 'fertis', 'ferunt'], presImp: { '2sg': 'fer', '2pl': 'ferte' }, presInf: 'ferre' },
-  { citation: 'volō', lemma: 'velle', presInd: ['volō', 'vīs', 'vult', 'volumus', 'vultis', 'volunt'], presInf: 'velle' },
-  { citation: 'nōlō', lemma: 'nōlle', presInd: ['nōlō', 'nōn vīs', 'nōn vult', 'nōlumus', 'nōn vultis', 'nōlunt'], presImp: { '2sg': 'nōlī', '2pl': 'nōlīte' }, presInf: 'nōlle' },
-  { citation: 'mālō', lemma: 'mālle', presInd: ['mālō', 'māvīs', 'māvult', 'mālumus', 'māvultis', 'mālunt'], presInf: 'mālle' },
+  { citation: 'possum', lemma: 'posse', presInd: ['possum', 'potes', 'potest', 'possumus', 'potestis', 'possunt'], presInf: 'posse', impInd: ['poteram', 'poterās', 'poterat', 'poterāmus', 'poterātis', 'poterant'], futInd: ['poterō', 'poteris', 'poterit', 'poterimus', 'poteritis', 'poterunt'] },
+  { citation: 'eō', lemma: 'īre', presInd: ['eō', 'īs', 'it', 'īmus', 'ītis', 'eunt'], presImp: { '2sg': 'ī', '2pl': 'īte' }, presInf: 'īre', impInd: ['ībam', 'ībās', 'ībat', 'ībāmus', 'ībātis', 'ībant'], futInd: ['ībō', 'ībis', 'ībit', 'ībimus', 'ībitis', 'ībunt'] },
+  { citation: 'ferō', lemma: 'ferre', presInd: ['ferō', 'fers', 'fert', 'ferimus', 'fertis', 'ferunt'], presImp: { '2sg': 'fer', '2pl': 'ferte' }, presInf: 'ferre', impInd: ['ferēbam', 'ferēbās', 'ferēbat', 'ferēbāmus', 'ferēbātis', 'ferēbant'], futInd: ['feram', 'ferēs', 'feret', 'ferēmus', 'ferētis', 'ferent'] },
+  { citation: 'volō', lemma: 'velle', presInd: ['volō', 'vīs', 'vult', 'volumus', 'vultis', 'volunt'], presInf: 'velle', impInd: ['volēbam', 'volēbās', 'volēbat', 'volēbāmus', 'volēbātis', 'volēbant'], futInd: ['volam', 'volēs', 'volet', 'volēmus', 'volētis', 'volent'] },
+  { citation: 'nōlō', lemma: 'nōlle', presInd: ['nōlō', 'nōn vīs', 'nōn vult', 'nōlumus', 'nōn vultis', 'nōlunt'], presImp: { '2sg': 'nōlī', '2pl': 'nōlīte' }, presInf: 'nōlle', impInd: ['nōlēbam', 'nōlēbās', 'nōlēbat', 'nōlēbāmus', 'nōlēbātis', 'nōlēbant'], futInd: ['nōlam', 'nōlēs', 'nōlet', 'nōlēmus', 'nōlētis', 'nōlent'] },
+  { citation: 'mālō', lemma: 'mālle', presInd: ['mālō', 'māvīs', 'māvult', 'mālumus', 'māvultis', 'mālunt'], presInf: 'mālle', impInd: ['mālēbam', 'mālēbās', 'mālēbat', 'mālēbāmus', 'mālēbātis', 'mālēbant'], futInd: ['mālam', 'mālēs', 'mālet', 'mālēmus', 'mālētis', 'mālent'] },
 ]
 
 /**
