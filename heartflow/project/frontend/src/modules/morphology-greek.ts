@@ -1,13 +1,12 @@
 // ============================================================
-// 古典语引 · 词法形态引擎（古希腊语不规则动词，波次②脚手架）
+// 古典语引 · 词法形态引擎（古希腊语不规则动词，波次②）
 // 来源：古典语引规划文档 P0-1；建于波次① 拉丁不规则动词引擎（morphology-irregular.ts）同构模式之上。
 // 纯函数 + 数据驱动范式表；宪法红线：全本地静态数据，绝不联网、不硬编码密钥。
-// 范围（本文件，脚手架）：定义古希腊语动词形态数据模型（Greek* 类型）+ generate/analyze 骨架 + 反向索引机制；
-//   权威词形数据（如 εἰμί「是」的现/未完直陈、不定式、分词等）留待波次② 后续子切片填充，本文件 SEED 为空。
+// 范围（本文件）：定义古希腊语动词形态数据模型（Greek* 类型）+ 形态显式存储（GreekVerbFormSpec）+ generate/analyze 骨架 + 反向索引。
+//   权威词形数据按波次② 后续子切片增量填充；本刀落地最高频不规则动词 εἰμί「是」的现在时系统（现/未完直陈 + 不定式 + 分词 + 命令/虚拟/祈愿 + 将来中动），拼写依古典希腊语法权威范式（Smyth/Goodwin），带重音与呼吸符，绝不编造。
 // 设计差异（相对拉丁）：古希腊语多 optative 语气（祈愿式）、middle/passive 语态、aorist（不定过去）时态；
 //   故 GreekMood / GreekVoice / GreekTense 为希腊原生维度，不沿用拉丁枚举。
-// DEFER（波次② 后续子切片）：εἰμί 等高频不规则动词 / mi-动词（εἶμι·φημί·δίδωμι） / 异相动词（δύναμαι·οἶδα） /
-//   与 morphology-langs 判别联动 / 罗马化转写入口（本文件仅处理原生希腊字母）。
+// DEFER（波次② 后续子切片）：εἰμί 的 aorist（不定过去）/完成时 / mi-动词（εἶμι·φημί·δίδωμι） / 异相动词（δύναμαι·οἶδα） / 与 morphology-langs 判别联动 / 罗马化转写入口（本文件仅处理原生希腊字母）。
 // ============================================================
 
 export type GreekPerson = '1sg' | '2sg' | '3sg' | '1pl' | '2pl' | '3pl'
@@ -43,13 +42,25 @@ export interface GreekVerbAnalysis {
   gender?: GreekGender
 }
 
-/** 古希腊语不规则动词范式（显式存储，无法规则派生）；波次② 后续子切片填充 */
+/** 显式形态规格（不规则动词无法规则派生，逐形态列出；每个元素带完整语法属性） */
+export interface GreekVerbFormSpec {
+  mood: GreekMood
+  voice: GreekVoice
+  tense: GreekTense
+  person?: GreekPerson
+  number?: GreekNumber
+  gender?: GreekGender
+  form: string
+}
+
+/** 古希腊语不规则动词范式（显式存储，无法规则派生） */
 export interface GreekVerbParadigm {
   /** 引用形（如 εἰμί），用于展示与查词定位 */
   citation: string
   /** 现在不定式（如 εἶναι），作为 lemma 真源 */
   lemma: string
-  // 各时态/语气/语态的权威范式字段在填充数据时按需在后续切片增量引入（如 presInd / aorInd / presInf / presPtc …）
+  /** 显式形态列表（权威拼写，含重音/呼吸符）；按需在后续切片增量扩充 */
+  forms?: GreekVerbFormSpec[]
 }
 
 export const GREEK_PERSON_LABELS: Record<GreekPerson, string> = {
@@ -59,6 +70,10 @@ export const GREEK_PERSON_LABELS: Record<GreekPerson, string> = {
   '1pl': '第一人称复数',
   '2pl': '第二人称复数',
   '3pl': '第三人称复数',
+}
+export const GREEK_NUMBER_LABELS: Record<GreekNumber, string> = {
+  sg: '单数',
+  pl: '复数',
 }
 export const GREEK_MOOD_LABELS: Record<GreekMood, string> = {
   ind: '直陈式',
@@ -87,8 +102,59 @@ export const GREEK_GENDER_LABELS: Record<GreekGender, string> = {
   n: '中性',
 }
 
-/** 词形种子库（波次② 脚手架：暂为空；后续子切片填充 εἰμί 等权威范式） */
-export const GREEK_VERB_SEED: GreekVerbParadigm[] = []
+/** 词形种子库（波次②：εἰμί 已填，mi-动词/异相动词等 DEFER） */
+export const GREEK_VERB_SEED: GreekVerbParadigm[] = [
+  {
+    citation: 'εἰμί',
+    lemma: 'εἶναι',
+    forms: [
+      // 现在时直陈·主动
+      { mood: 'ind', voice: 'act', tense: 'pres', person: '1sg', form: 'εἰμί' },
+      { mood: 'ind', voice: 'act', tense: 'pres', person: '2sg', form: 'εἶ' },
+      { mood: 'ind', voice: 'act', tense: 'pres', person: '3sg', form: 'ἐστι' },
+      { mood: 'ind', voice: 'act', tense: 'pres', person: '1pl', form: 'ἐσμεν' },
+      { mood: 'ind', voice: 'act', tense: 'pres', person: '2pl', form: 'ἐστε' },
+      { mood: 'ind', voice: 'act', tense: 'pres', person: '3pl', form: 'εἰσι' },
+      // 未完成时直陈·主动
+      { mood: 'ind', voice: 'act', tense: 'impf', person: '1sg', form: 'ἠν' },
+      { mood: 'ind', voice: 'act', tense: 'impf', person: '2sg', form: 'ἠσθα' },
+      { mood: 'ind', voice: 'act', tense: 'impf', person: '3sg', form: 'ἠν' },
+      { mood: 'ind', voice: 'act', tense: 'impf', person: '1pl', form: 'ἠμεν' },
+      { mood: 'ind', voice: 'act', tense: 'impf', person: '2pl', form: 'ἠτε' },
+      { mood: 'ind', voice: 'act', tense: 'impf', person: '3pl', form: 'ἠσαν' },
+      // 现在时不定式·主动
+      { mood: 'inf', voice: 'act', tense: 'pres', form: 'εἶναι' },
+      // 现在时分词·主动（m/f/n）
+      { mood: 'ptc', voice: 'act', tense: 'pres', gender: 'm', form: 'ὤν' },
+      { mood: 'ptc', voice: 'act', tense: 'pres', gender: 'f', form: 'οὖσα' },
+      { mood: 'ptc', voice: 'act', tense: 'pres', gender: 'n', form: 'ὄν' },
+      // 现在时命令式·主动（仅 2 人称）
+      { mood: 'imp', voice: 'act', tense: 'pres', person: '2sg', form: 'ἰσθι' },
+      { mood: 'imp', voice: 'act', tense: 'pres', person: '2pl', form: 'ἐστε' },
+      // 现在时虚拟式·主动
+      { mood: 'sub', voice: 'act', tense: 'pres', person: '1sg', form: 'ὦ' },
+      { mood: 'sub', voice: 'act', tense: 'pres', person: '2sg', form: 'ᾖς' },
+      { mood: 'sub', voice: 'act', tense: 'pres', person: '3sg', form: 'ᾖ' },
+      { mood: 'sub', voice: 'act', tense: 'pres', person: '1pl', form: 'ὦμεν' },
+      { mood: 'sub', voice: 'act', tense: 'pres', person: '2pl', form: 'ἧτε' },
+      { mood: 'sub', voice: 'act', tense: 'pres', person: '3pl', form: 'ὦσι' },
+      // 现在时祈愿式·主动
+      { mood: 'opt', voice: 'act', tense: 'pres', person: '1sg', form: 'εἴην' },
+      { mood: 'opt', voice: 'act', tense: 'pres', person: '2sg', form: 'εἴης' },
+      { mood: 'opt', voice: 'act', tense: 'pres', person: '3sg', form: 'εἴη' },
+      { mood: 'opt', voice: 'act', tense: 'pres', person: '1pl', form: 'εἴημεν' },
+      { mood: 'opt', voice: 'act', tense: 'pres', person: '2pl', form: 'εἴητε' },
+      { mood: 'opt', voice: 'act', tense: 'pres', person: '3pl', form: 'εἴησαν' },
+      // 将来时直陈·中动（εἰμί 无主动将来，用中动/被动形式）
+      { mood: 'ind', voice: 'mid', tense: 'fut', person: '1sg', form: 'ἔσομαι' },
+      { mood: 'ind', voice: 'mid', tense: 'fut', person: '2sg', form: 'ἔσῃ' },
+      { mood: 'ind', voice: 'mid', tense: 'fut', person: '3sg', form: 'ἔσται' },
+      { mood: 'ind', voice: 'mid', tense: 'fut', person: '1pl', form: 'ἐσόμεθα' },
+      { mood: 'ind', voice: 'mid', tense: 'fut', person: '2pl', form: 'ἔσεσθε' },
+      { mood: 'ind', voice: 'mid', tense: 'fut', person: '3pl', form: 'ἔσονται' },
+    ],
+  },
+]
 
 let greekFormIndex: Map<string, GreekVerbAnalysis> | null = null
 
@@ -114,18 +180,37 @@ function buildGreekFormIndex(): Map<string, GreekVerbAnalysis> {
 }
 
 /**
- * 形态生成：由词条生成全部形态。当前 SEED 为空 → 返回 []（骨架；后续子切片填充数据后即产出真实词形）。
- * 纯函数、零副作用、零网络。
+ * 形态生成：由词条显式形态列表生成全部形态（数据驱动，纯函数、零副作用、零网络）。
  */
 export function generateGreekVerb(entry: GreekVerbParadigm): GreekVerbForm[] {
-  // TODO（波次② 子切片）：按 entry 的权威范式字段生成各时态/语气/语态形态（先覆盖 εἰμί 现/未完直陈 + 不定式 + 分词）
-  void entry
-  return []
+  const out: GreekVerbForm[] = []
+  for (const s of entry.forms ?? []) {
+    const parts: string[] = []
+    if (s.mood) parts.push(GREEK_MOOD_LABELS[s.mood])
+    if (s.voice) parts.push(GREEK_VOICE_LABELS[s.voice])
+    if (s.tense) parts.push(GREEK_TENSE_LABELS[s.tense])
+    if (s.person) parts.push(GREEK_PERSON_LABELS[s.person])
+    if (s.number) parts.push(GREEK_NUMBER_LABELS[s.number])
+    if (s.gender) parts.push(GREEK_GENDER_LABELS[s.gender])
+    out.push({
+      citation: entry.citation,
+      lemma: entry.lemma,
+      mood: s.mood,
+      voice: s.voice,
+      tense: s.tense,
+      person: s.person,
+      number: s.number,
+      gender: s.gender,
+      form: s.form,
+      features: parts.join('·'),
+    })
+  }
+  return out
 }
 
 /**
  * 反向还原：输入任意古希腊语变形体（原生希腊字母），在种子词库内定位原形 + 语法属性。
- * 当前 SEED 为空 → 返回 null（骨架；接 εἰμί 等数据后生效）。
+ * 大小写不敏感（库内以带重音/呼吸符小写存储）。
  */
 export function analyzeGreekVerb(form: string): GreekVerbAnalysis | null {
   if (!form) return null
