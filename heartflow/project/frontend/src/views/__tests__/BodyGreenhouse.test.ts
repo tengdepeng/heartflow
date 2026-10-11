@@ -40,7 +40,7 @@ function calcSleepAvg(logs: BodyLog[]): number {
 
 // ---- 模拟 health store (Pinia 自动解包 ref，返回普通值) ----
 let mockBodyLogs: BodyLog[] = [...mockLogs]
-const mockCycleData = { lastStart: '', lastDuration: 5, history: [] }
+const mockCycleData: { lastStart: string; lastDuration: number; history: { start: string; duration: number }[] } = { lastStart: '', lastDuration: 5, history: [] }
 const mockAddBodyLog = vi.fn()
 const mockLogCycle = vi.fn()
 const mockAddSleepLog = vi.fn()
@@ -152,6 +152,9 @@ describe('BodyGreenhouse 视图', () => {
   beforeEach(() => {
     vi.clearAllMocks()
     mockBodyLogs = [...mockLogs]
+    mockCycleData.lastStart = ''
+    mockCycleData.lastDuration = 5
+    mockCycleData.history = []
     // 默认设为健康状态（联动卡片隐藏）
     mockDashboard.value = { overallScore: 85, achievementRate: 1, greenhouseHealth: 80, streak: 5, activeGoals: [{}] }
     mockRouter.push.mockClear()
@@ -364,6 +367,44 @@ describe('BodyGreenhouse 视图', () => {
     panel.vm.$emit('update:goalOverrideMl', 2400)
     await wrapper.vm.$nextTick()
     expect(mockSetWaterGoal).toHaveBeenCalledWith(2400)
+  })
+
+  // ---- 周期预测（INCR-593）----
+  it('无周期记录时不渲染预测区', async () => {
+    const wrapper = await getWrapper()
+    expect(wrapper.find('.cycle-predict-section').exists()).toBe(false)
+  })
+
+  it('有周期历史时渲染预测区、阶段标签与免责声明', async () => {
+    mockCycleData.history = [
+      { start: '2026-01-05', duration: 5 },
+      { start: '2026-02-02', duration: 5 },
+      { start: '2026-03-02', duration: 5 },
+      { start: '2026-03-30', duration: 5 },
+    ]
+    mockCycleData.lastStart = '2026-03-30'
+    const wrapper = await getWrapper()
+    const section = wrapper.find('.cycle-predict-section')
+    expect(section.exists()).toBe(true)
+    expect(section.text()).toContain('周期预测')
+    expect(section.text()).toContain('非医疗建议')
+    expect(section.find('.cycle-phase-tag').exists()).toBe(true)
+    expect(section.text()).toContain('下次经期（预测）')
+    expect(section.text()).toContain('易孕窗口（参考）')
+  })
+
+  it('预测区展示周期阶段与参考周期长度', async () => {
+    mockCycleData.history = [
+      { start: '2026-01-05', duration: 5 },
+      { start: '2026-02-02', duration: 5 },
+      { start: '2026-03-02', duration: 5 },
+      { start: '2026-03-30', duration: 5 },
+    ]
+    mockCycleData.lastStart = '2026-03-30'
+    const wrapper = await getWrapper()
+    const section = wrapper.find('.cycle-predict-section')
+    expect(section.text()).toContain('参考周期 28 天')
+    expect(section.find('.cycle-predict-item').exists()).toBe(true)
   })
 })
 

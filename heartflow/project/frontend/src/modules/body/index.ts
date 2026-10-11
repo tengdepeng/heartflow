@@ -52,6 +52,33 @@ export type {
   WaterDayTotal,
 } from './hydration'
 
+// ---- 周期预测（INCR-593） ----
+export {
+  learnCycleLength,
+  predictNextPeriod,
+  fertileWindow,
+  cyclePhaseAt,
+  cycleDeviation,
+  CYCLE_PHASE_META,
+  CYCLE_DISCLAIMER,
+  CYCLE_MIN_DAYS,
+  CYCLE_MAX_DAYS,
+  DEFAULT_CYCLE_LENGTH,
+  DEFAULT_PERIOD_DURATION,
+  LUTEAL_PHASE_DAYS,
+  FERTILE_DAYS_BEFORE_OVULATION,
+  FERTILE_DAYS_AFTER_OVULATION,
+} from './cycle-prediction'
+
+export type {
+  CyclePhase,
+  CycleSample,
+  CycleLengthStats,
+  NextPeriodPrediction,
+  FertileWindow,
+  CyclePhaseInfo,
+} from './cycle-prediction'
+
 // ---- 健康仪表盘 ----
 export {
   useHealthDashboard,

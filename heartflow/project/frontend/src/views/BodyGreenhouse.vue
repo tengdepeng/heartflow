@@ -301,8 +301,37 @@
           </span>
         </div>
       </div>
-      <div class="cycle-insight" v-if="cycleInsightText">
-        <span>{{ cycleInsightText }}</span>
+      <div class="cycle-insight" v-if="cycleDeviationText">
+        <span>{{ cycleDeviationText }}</span>
+      </div>
+    </section>
+
+    <!-- 周期预测（INCR-593：纯本地推算，非医疗口径） -->
+    <section data-enter class="cycle-predict-section" v-if="cycleRecord.history.length > 0">
+      <h3 class="section-title">🌸 周期预测</h3>
+      <p class="cycle-disclaimer">{{ cycleDisclaimer }}</p>
+
+      <div class="cycle-phase-row" v-if="cyclePhaseInfo.hasData">
+        <span class="cycle-phase-tag" :style="{ borderColor: phaseColor, color: phaseColor }">
+          {{ cyclePhaseInfo.label }}
+        </span>
+        <span class="cycle-phase-day">周期第 {{ cyclePhaseInfo.dayInCycle }} 天 · 参考周期 {{ cyclePhaseInfo.cycleLength }} 天</span>
+      </div>
+
+      <div class="cycle-predict-grid" v-if="cyclePrediction">
+        <div class="cycle-predict-item">
+          <span class="cp-label">下次经期（预测）</span>
+          <span class="cp-value">{{ cyclePrediction.predictedStart }}</span>
+          <span class="cp-sub">区间 {{ cyclePrediction.earliestStart }} ~ {{ cyclePrediction.latestStart }}</span>
+          <span class="cp-sub">
+            {{ cyclePrediction.daysUntil >= 0 ? '约 ' + cyclePrediction.daysUntil + ' 天后' : '预测日已过 ' + (-cyclePrediction.daysUntil) + ' 天' }}
+          </span>
+        </div>
+        <div class="cycle-predict-item" v-if="cycleFertile">
+          <span class="cp-label">易孕窗口（参考）</span>
+          <span class="cp-value">{{ cycleFertile.start }} ~ {{ cycleFertile.end }}</span>
+          <span class="cp-sub">排卵日约 {{ cycleFertile.ovulation }}</span>
+        </div>
       </div>
     </section>
 
@@ -356,7 +385,7 @@ import { useHealth } from '../resonance/bridges/health'
 import { useViewEntrance } from '../composables/useViewEntrance'
 import RoomLayout from '../components/RoomLayout.vue'
 import EmptyState from '../components/EmptyState.vue'
-import { useHealthDashboard, useBodyGreenhouse } from '../modules/body'
+import { useHealthDashboard, useBodyGreenhouse, learnCycleLength, predictNextPeriod, fertileWindow, cyclePhaseAt, cycleDeviation, CYCLE_PHASE_META, CYCLE_DISCLAIMER } from '../modules/body'
 import { getLocalDateKey } from '../utils/time'
 import BodyRingsPanel from '../components/BodyRingsPanel.vue'
 import NutritionPanel from '../components/NutritionPanel.vue'
@@ -625,21 +654,33 @@ const mealPlantIcon = computed(() => {
 const mealPlantStyle = computed(() => ({ opacity: 0.5 + Math.min(mealCount.value / 40, 0.5) }))
 
 // ---- 周期 ----
+// 周期预测（INCR-593）：以本地日历日推算，纯函数引擎，非医疗口径
+const cycleStats = computed(() => learnCycleLength(cycleRecord.value.history))
+const cyclePrediction = computed(() => predictNextPeriod(cycleRecord.value.history, getLocalDateKey()))
+const cycleFertile = computed(() => cyclePrediction.value ? fertileWindow(cyclePrediction.value.predictedStart) : null)
+const cyclePhaseInfo = computed(() => cyclePhaseAt(getLocalDateKey(), cycleRecord.value.history, cycleStats.value))
+const cycleDeviationText = computed(() => cycleDeviation(cycleStats.value))
+const cycleDisclaimer = CYCLE_DISCLAIMER
+const phaseColor = computed(() => CYCLE_PHASE_META[cyclePhaseInfo.value.phase].color)
+const lastCycleDuration = computed(() => {
+  const h = cycleRecord.value.history
+  if (!h.length) return cycleRecord.value.lastDuration || 5
+  const sorted = [...h].sort((a, b) => (a.start < b.start ? -1 : a.start > b.start ? 1 : 0))
+  return sorted[sorted.length - 1].duration || 5
+})
+
 const cyclePlantIcon = computed(() => {
-  if (!cycleRecord.value.lastStart) return '🌸'
-  const now = Date.now(); const start = new Date(cycleRecord.value.lastStart).getTime()
-  const daysSince = Math.floor((now - start) / 86400000); const dur = cycleRecord.value.lastDuration
-  if (daysSince < 0) return '🌸'; if (daysSince <= dur) return '🌺'
-  if (daysSince <= dur + 7) return '🌷'; return '🌸'
+  const info = cyclePhaseInfo.value
+  if (!info.hasData || info.phase === 'unknown') return '🌸'
+  if (info.phase === 'menstrual') return '🌺'
+  if (info.phase === 'ovulation') return '🌷'
+  return '🌸'
 })
 const cyclePhase = computed(() => {
-  if (!cycleRecord.value.lastStart) return '待记录'
-  const now = Date.now(); const start = new Date(cycleRecord.value.lastStart).getTime()
-  const daysSince = Math.floor((now - start) / 86400000); const dur = cycleRecord.value.lastDuration
-  if (daysSince < 0) return '即将开始'
-  if (daysSince <= dur) return `第${daysSince + 1}/${dur}天`
-  if (daysSince <= dur + 7) return '休息期'
-  return '待记录'
+  const info = cyclePhaseInfo.value
+  if (!info.hasData || info.phase === 'unknown') return '待记录'
+  if (info.phase === 'menstrual') return `第${info.dayInCycle}/${lastCycleDuration.value}天`
+  return info.label
 })
 const cyclePlantStyle = computed(() => {
   if (!cycleRecord.value.lastStart) return { opacity: 0.5 }
@@ -662,22 +703,9 @@ const cycleIntervals = computed(() => {
   return intervals
 })
 
-const cycleInsightText = computed(() => {
-  const intervals = cycleIntervals.value
-  if (intervals.length === 0) return ''
-  const avg = Math.round(intervals.reduce((a, b) => a + b, 0) / intervals.length)
-  if (avg >= 25 && avg <= 35) return `周期规律，平均间隔 ${avg} 天`
-  if (avg > 35) return `周期偏长，平均间隔 ${avg} 天`
-  return `周期平均间隔 ${avg} 天`
-})
-
 const cycleEffect = computed(() => {
-  if (!cycleRecord.value.lastStart) return null
-  const intervals = cycleIntervals.value
-  if (intervals.length >= 2) {
-    const avg = Math.round(intervals.reduce((a, b) => a + b, 0) / intervals.length)
-    if (avg >= 25 && avg <= 35) return { text: '🌸 周期规律', color: '#34d399' }
-  }
+  const s = cycleStats.value
+  if (s && s.sampleCount >= 2 && s.isRegular) return { text: '🌸 周期规律', color: '#34d399' }
   return null
 })
 
@@ -1036,6 +1064,54 @@ const recentLogs = computed(() =>
 .cycle-h-interval { margin-left: auto; font-size: 11px; color: rgba(var(--accent-rgb), 0.5); }
 .cycle-insight { margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(var(--accent-rgb), 0.06); font-size: 11px; color: rgba(52,211,153,0.6); }
 
+/* ===== 周期预测（INCR-593） ===== */
+.cycle-predict-section {
+  margin-bottom: 24px;
+  padding: 16px;
+  border-radius: 14px;
+  background: var(--amber-card-bg);
+  border: 1px solid var(--amber-border);
+}
+.cycle-disclaimer {
+  margin: 0 0 12px;
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--amber-text-muted);
+  opacity: 0.7;
+}
+.cycle-phase-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+.cycle-phase-tag {
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+  font-size: 12px;
+  font-weight: 600;
+}
+.cycle-phase-day { font-size: 11px; color: var(--amber-text-muted); }
+.cycle-predict-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.cycle-predict-item {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(var(--accent-rgb), 0.04);
+  border: 1px solid rgba(var(--accent-rgb), 0.08);
+}
+.cp-label { font-size: 11px; color: var(--amber-text-muted); }
+.cp-value { font-size: 14px; font-weight: 600; color: var(--amber-text-secondary); }
+.cp-sub { font-size: 11px; color: var(--amber-text-muted); opacity: 0.8; }
+
 /* ===== 近期记录 ===== */
 .recent-logs { margin-bottom: 16px; }
 .recent-logs h3 { font-size: 14px; margin-bottom: 10px; color: var(--amber-text-secondary); }
@@ -1217,6 +1293,10 @@ const recentLogs = computed(() =>
 
   .cycle-h-interval {
     display: none;
+  }
+
+  .cycle-predict-grid {
+    grid-template-columns: 1fr;
   }
 }
 
