@@ -13,10 +13,14 @@
 // 切片3d 范围：在切片3c 之上把「完成时系统（完成时·过去完成时·将来完成时）·主动态·直陈式」接上，
 //   完成不规则动词「直陈式六时态」维度（与规则动词切片5 对齐）；复用切片5 的 PERF/PLUP/FUTPERF 词尾，
 //   各动词显式存 `perfStem`（fu-/potu-/i-/tul-/volu-/nōlu-/mālu-，第三主要部分去尾 -ī，无法派生）。缺 perfStem 静默跳过。
-// DEFER（后续子切片）：不规则动词被动态 + 虚拟式 / 古希腊·梵语不规则词 / 易混淆形态标记 UI / 规则录入 UI。
+// 切片3e 范围：在切片3d 之上把「被动态·完成时系统（完成时·过去完成时·将来完成时）·分词 + sum 分析形式」接上，
+//   复用切片7b 机制与本文件已导出的 SUM_AUX_FORMS（助动词 sum 三时态）；完成不规则动词「被动态完成时」维度（与规则动词切片7b 对齐）。
+//   仅 eō(ītus)/ferō(lātus) 真有被动分词，sum/possum/volō/nōlō/mālō 无被动分词 → 静默跳过（与切片7b 同口径：缺 passiveParticipleStem 跳过）。
+//   分词随主语性数变，采用全 3 性别 × 2 数粒度（m·f·n × sg·pl），阴性单数(īta)与中性复数(īta)同形按 sg 外层 f 先入解析为阴性单数。
+// DEFER（后续子切片）：不规则动词虚拟式 / 古希腊·梵语不规则词 / 易混淆形态标记 UI / 规则录入 UI。
 // ============================================================
 
-export type LatinIrregularMood = 'ind' | 'imp' | 'inf'
+export type LatinIrregularMood = 'ind' | 'imp' | 'inf' | 'ptc'
 export type LatinPerson = '1sg' | '2sg' | '3sg' | '1pl' | '2pl' | '3pl'
 export type LatinNumber = 'sg' | 'pl'
 
@@ -27,6 +31,9 @@ export interface LatinIrregularForm {
   mood: LatinIrregularMood
   person?: LatinPerson
   number?: LatinNumber
+  gender?: LatinIrregularGender
+  voice?: 'act' | 'pass'
+  tense?: 'pres' | 'imp' | 'fut' | 'perf' | 'plup' | 'futperf'
   form: string
   features: string
 }
@@ -38,6 +45,9 @@ export interface LatinIrregularAnalysis {
   mood: LatinIrregularMood
   person?: LatinPerson
   number?: LatinNumber
+  gender?: LatinIrregularGender
+  voice?: 'act' | 'pass'
+  tense?: 'pres' | 'imp' | 'fut' | 'perf' | 'plup' | 'futperf'
 }
 
 /** 不规则动词范式（显式存储，无法规则派生） */
@@ -58,6 +68,8 @@ export interface LatinIrregularParadigm {
   futInd?: [string, string, string, string, string, string]
   /** 完成时系统词干（切片3d 引入；第三主要部分去尾 -ī，如 sum→fu / ferō→tul；缺省则该动词不参与完成时系统，静默跳过） */
   perfStem?: string
+  /** 完成时被动分词词干（切片3e 引入；第四主要部分去尾 -us，如 eō→īt / ferō→lāt；缺省则该动词不参与被动态完成时系统，静默跳过） */
+  passiveParticipleStem?: string
 }
 
 export const LATIN_PERSON_LABELS: Record<LatinPerson, string> = {
@@ -73,6 +85,34 @@ export const LATIN_IRREGULAR_MOOD_LABELS: Record<LatinIrregularMood, string> = {
   ind: '直陈式',
   imp: '命令式',
   inf: '不定式',
+  ptc: '分词',
+}
+
+// 性别（被动态分词/分析形式随主语性数变；与 morphology-verbs.ts 切片7b 同源口径，本地定义避免跨模块运行期循环依赖）
+export type LatinIrregularGender = 'm' | 'f' | 'n'
+export const LATIN_IRREGULAR_GENDER_LABELS: Record<LatinIrregularGender, string> = {
+  m: '阳性',
+  f: '阴性',
+  n: '中性',
+}
+// 完成时被动分词主格词尾（性别 × 数）：阳性 sg -us / pl -ī；阴性 sg -a / pl -ae；中性 sg -um / pl -a
+const PPP_NOM: Record<LatinIrregularGender, Record<LatinNumber, string>> = {
+  m: { sg: 'us', pl: 'ī' },
+  f: { sg: 'a', pl: 'ae' },
+  n: { sg: 'um', pl: 'a' },
+}
+const IRREG_GENDERS: LatinIrregularGender[] = ['m', 'f', 'n']
+const PARTICIPLE_NUMBERS: LatinNumber[] = ['sg', 'pl']
+// 被动态完成时三时态 → 所搭配的助动词 sum 时态（与切片7b PASSIVE_PERFECT_AUX 同源）
+const PASSIVE_PERFECT_AUX: Record<'perf' | 'plup' | 'futperf', 'pres' | 'imp' | 'fut'> = {
+  perf: 'pres',
+  plup: 'imp',
+  futperf: 'fut',
+}
+const PASSIVE_PERFECT_TENSE_LABELS: Record<'perf' | 'plup' | 'futperf', string> = {
+  perf: '完成时',
+  plup: '过去完成时',
+  futperf: '将来完成时',
 }
 
 const PERSONS: LatinPerson[] = ['1sg', '2sg', '3sg', '1pl', '2pl', '3pl']
@@ -87,8 +127,8 @@ const FUTPERF_ENDINGS: string[] = ['erō', 'eris', 'erit', 'erimus', 'eritis', '
 export const LATIN_IRREGULAR_VERB_SEED: LatinIrregularParadigm[] = [
   { citation: 'sum', lemma: 'esse', presInd: ['sum', 'es', 'est', 'sumus', 'estis', 'sunt'], presImp: { '2sg': 'es', '2pl': 'este' }, presInf: 'esse', impInd: ['eram', 'erās', 'erat', 'erāmus', 'erātis', 'erant'], futInd: ['erō', 'eris', 'erit', 'erimus', 'eritis', 'erint'], perfStem: 'fu' },
   { citation: 'possum', lemma: 'posse', presInd: ['possum', 'potes', 'potest', 'possumus', 'potestis', 'possunt'], presInf: 'posse', impInd: ['poteram', 'poterās', 'poterat', 'poterāmus', 'poterātis', 'poterant'], futInd: ['poterō', 'poteris', 'poterit', 'poterimus', 'poteritis', 'poterunt'], perfStem: 'potu' },
-  { citation: 'eō', lemma: 'īre', presInd: ['eō', 'īs', 'it', 'īmus', 'ītis', 'eunt'], presImp: { '2sg': 'ī', '2pl': 'īte' }, presInf: 'īre', impInd: ['ībam', 'ībās', 'ībat', 'ībāmus', 'ībātis', 'ībant'], futInd: ['ībō', 'ībis', 'ībit', 'ībimus', 'ībitis', 'ībunt'], perfStem: 'i' },
-  { citation: 'ferō', lemma: 'ferre', presInd: ['ferō', 'fers', 'fert', 'ferimus', 'fertis', 'ferunt'], presImp: { '2sg': 'fer', '2pl': 'ferte' }, presInf: 'ferre', impInd: ['ferēbam', 'ferēbās', 'ferēbat', 'ferēbāmus', 'ferēbātis', 'ferēbant'], futInd: ['feram', 'ferēs', 'feret', 'ferēmus', 'ferētis', 'ferent'], perfStem: 'tul' },
+  { citation: 'eō', lemma: 'īre', presInd: ['eō', 'īs', 'it', 'īmus', 'ītis', 'eunt'], presImp: { '2sg': 'ī', '2pl': 'īte' }, presInf: 'īre', impInd: ['ībam', 'ībās', 'ībat', 'ībāmus', 'ībātis', 'ībant'], futInd: ['ībō', 'ībis', 'ībit', 'ībimus', 'ībitis', 'ībunt'], perfStem: 'i', passiveParticipleStem: 'īt' },
+  { citation: 'ferō', lemma: 'ferre', presInd: ['ferō', 'fers', 'fert', 'ferimus', 'fertis', 'ferunt'], presImp: { '2sg': 'fer', '2pl': 'ferte' }, presInf: 'ferre', impInd: ['ferēbam', 'ferēbās', 'ferēbat', 'ferēbāmus', 'ferēbātis', 'ferēbant'], futInd: ['feram', 'ferēs', 'feret', 'ferēmus', 'ferētis', 'ferent'], perfStem: 'tul', passiveParticipleStem: 'lāt' },
   { citation: 'volō', lemma: 'velle', presInd: ['volō', 'vīs', 'vult', 'volumus', 'vultis', 'volunt'], presInf: 'velle', impInd: ['volēbam', 'volēbās', 'volēbat', 'volēbāmus', 'volēbātis', 'volēbant'], futInd: ['volam', 'volēs', 'volet', 'volēmus', 'volētis', 'volent'], perfStem: 'volu' },
   { citation: 'nōlō', lemma: 'nōlle', presInd: ['nōlō', 'nōn vīs', 'nōn vult', 'nōlumus', 'nōn vultis', 'nōlunt'], presImp: { '2sg': 'nōlī', '2pl': 'nōlīte' }, presInf: 'nōlle', impInd: ['nōlēbam', 'nōlēbās', 'nōlēbat', 'nōlēbāmus', 'nōlēbātis', 'nōlēbant'], futInd: ['nōlam', 'nōlēs', 'nōlet', 'nōlēmus', 'nōlētis', 'nōlent'], perfStem: 'nōlu' },
   { citation: 'mālō', lemma: 'mālle', presInd: ['mālō', 'māvīs', 'māvult', 'mālumus', 'māvultis', 'mālunt'], presInf: 'mālle', impInd: ['mālēbam', 'mālēbās', 'mālēbat', 'mālēbāmus', 'mālēbātis', 'mālēbant'], futInd: ['mālam', 'mālēs', 'mālet', 'mālēmus', 'mālētis', 'mālent'], perfStem: 'mālu' },
@@ -171,6 +211,51 @@ export function generateIrregularVerb(p: LatinIrregularParadigm): LatinIrregular
       })
     }
   }
+  // 被动态·完成时系统（切片3e）：复用切片7b 机制 + 本文件已导出的 SUM_AUX_FORMS
+  // 置于 presInd 之前，保障 presInd 最后写入使 indMap(sum) 现有 by['1sg']==='sum' 不破；缺 passiveParticipleStem 静默跳过
+  if (p.passiveParticipleStem) {
+    const stem = p.passiveParticipleStem
+    // 分词单词（3 性别 × 2 数，主格）：sg 外层、gender 内层(m→f→n)，保障阴性单数先于中性复数入索引
+    for (const num of PARTICIPLE_NUMBERS) {
+      for (const g of IRREG_GENDERS) {
+        forms.push({
+          citation: p.citation,
+          lemma: p.lemma,
+          mood: 'ptc',
+          voice: 'pass',
+          tense: 'perf',
+          gender: g,
+          person: '3sg',
+          number: num,
+          form: (stem + PPP_NOM[g][num]).toLowerCase(),
+          features: `${LATIN_IRREGULAR_GENDER_LABELS[g]}·${num === 'sg' ? '单数' : '复数'}·完成时被动分词`,
+        })
+      }
+    }
+    // 分词 + sum 三时态分析形式（perf/plup/futperf × 6 人称 × 3 性别）
+    for (const tense of ['perf', 'plup', 'futperf'] as const) {
+      const aux = SUM_AUX_FORMS[PASSIVE_PERFECT_AUX[tense]]
+      for (let i = 0; i < 6; i++) {
+        const person = PERSONS[i]
+        const num = NUMBERS[i]
+        for (const g of IRREG_GENDERS) {
+          const participle = stem + PPP_NOM[g][num]
+          forms.push({
+            citation: p.citation,
+            lemma: p.lemma,
+            mood: 'ind',
+            voice: 'pass',
+            tense,
+            gender: g,
+            person,
+            number: num,
+            form: `${participle} ${aux[i]}`.toLowerCase(),
+            features: `${LATIN_PERSON_LABELS[person]}·${PASSIVE_PERFECT_TENSE_LABELS[tense]}·被动态·直陈式·${LATIN_IRREGULAR_GENDER_LABELS[g]}`,
+          })
+        }
+      }
+    }
+  }
   for (let i = 0; i < 6; i++) {
     const person = PERSONS[i]
     forms.push({
@@ -207,6 +292,9 @@ function buildIrrIndex(): Map<string, LatinIrregularAnalysis> {
           mood: f.mood,
           person: f.person,
           number: f.number,
+          gender: f.gender,
+          voice: f.voice,
+          tense: f.tense,
         })
       }
     }

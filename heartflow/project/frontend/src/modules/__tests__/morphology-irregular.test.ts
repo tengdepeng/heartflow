@@ -156,7 +156,7 @@ describe('拉丁不规则动词 未完成时/将来时 直陈式（切片3c，�
 
   it('6 动词直陈六时态共 36 形（现/未完/将来/完成/过去完成/将来完成 各 6）', () => {
     for (const p of others) {
-      expect(generateIrregularVerb(p).filter((f) => f.mood === 'ind')).toHaveLength(36)
+      expect(generateIrregularVerb(p).filter((f) => f.mood === 'ind' && f.voice !== 'pass')).toHaveLength(36) // 主动直陈六时态（被动态不计入）
       expect(p.impInd).toBeDefined()
       expect(p.futInd).toBeDefined()
       expect(p.perfStem).toBeDefined()
@@ -221,7 +221,7 @@ describe('拉丁不规则动词 完成时系统 主动直陈式（切片3d，7 �
 
   it('7 动词均产出完成时/过去完成时/将来完成时（直陈共 36 形）', () => {
     for (const p of all) {
-      expect(generateIrregularVerb(p).filter((f) => f.mood === 'ind')).toHaveLength(36) // 六时态 × 6
+      expect(generateIrregularVerb(p).filter((f) => f.mood === 'ind' && f.voice !== 'pass')).toHaveLength(36) // 主动直陈六时态 × 6（被动态不计入）
       expect(p.perfStem).toBeDefined()
     }
     const sum = generateIrregularVerb(all[0])
@@ -269,5 +269,76 @@ describe('拉丁不规则动词 完成时系统 主动直陈式（切片3d，7 �
     expect(analyzeIrregularVerb('iit')!.person).toBe('3sg')
     expect(analyzeIrregularVerb('it')!.citation).toBe('eō')
     expect(analyzeIrregularVerb('iit')!.citation).toBe('eō')
+  })
+})
+
+describe('拉丁不规则动词 被动态·完成时系统（切片3e，复用切片7b + SUM_AUX_FORMS）', () => {
+  it('仅 eō/ferō 产出被动态形态（其余 5 动词无被动分词，静默跳过）', () => {
+    const expected: Array<[number, boolean]> = [
+      [0, false], [1, false], [2, true], [3, true], [4, false], [5, false], [6, false],
+    ]
+    for (const [idx, hasPass] of expected) {
+      const pass = generateIrregularVerb(LATIN_IRREGULAR_VERB_SEED[idx]).filter((f) => f.voice === 'pass')
+      expect(pass.length).toBe(hasPass ? 6 + 54 : 0) // 分词单词 6 + 分词+sum 三时态各 18
+      if (hasPass) {
+        expect(pass.filter((f) => f.mood === 'ptc')).toHaveLength(6)
+        expect(pass.filter((f) => f.mood === 'ind')).toHaveLength(54)
+      }
+    }
+  })
+
+  it('eō 被动分词单词正确（ītus/ītī/īta/ītae/ītum/īta，性×数）', () => {
+    const eo = generateIrregularVerb(LATIN_IRREGULAR_VERB_SEED[2])
+    const ptc = eo.filter((f) => f.mood === 'ptc' && f.voice === 'pass').map((f) => f.form)
+    expect(ptc).toEqual(['ītus', 'īta', 'ītum', 'ītī', 'ītae', 'īta'])
+  })
+
+  it('ferō 被动分词单词正确（lātus/lātī/lāta/lātae/lātum/lāta）', () => {
+    const fe = generateIrregularVerb(LATIN_IRREGULAR_VERB_SEED[3])
+    const ptc = fe.filter((f) => f.mood === 'ptc' && f.voice === 'pass').map((f) => f.form)
+    expect(ptc).toEqual(['lātus', 'lāta', 'lātum', 'lātī', 'lātae', 'lāta'])
+  })
+
+  it('分词+sum 分析形式：eō 完成时 18 形且特征含「被动态·完成时」', () => {
+    const eo = generateIrregularVerb(LATIN_IRREGULAR_VERB_SEED[2])
+    const perf = eo.filter((f) => f.voice === 'pass' && f.tense === 'perf' && f.mood === 'ind')
+    expect(perf).toHaveLength(18)
+    const one = eo.find((f) => f.form === 'ītus sum' && f.voice === 'pass')!
+    expect(one.features).toContain('完成时')
+    expect(one.features).toContain('被动态')
+    expect(one.gender).toBe('m')
+    expect(one.person).toBe('1sg')
+  })
+
+  it('分词+sum 分析形式：ferō 将来完成时 3pl 中性 = lāta erint（性·数·人称吻合）', () => {
+    const fe = generateIrregularVerb(LATIN_IRREGULAR_VERB_SEED[3])
+    const futperf3plN = fe.find((f) => f.form === 'lāta erint' && f.voice === 'pass')!
+    expect(futperf3plN.tense).toBe('futperf')
+    expect(futperf3plN.gender).toBe('n')
+    expect(futperf3plN.number).toBe('pl')
+    expect(futperf3plN.person).toBe('3pl')
+    const plup3sgF = fe.find((f) => f.form === 'lāta erat' && f.voice === 'pass')!
+    expect(plup3sgF.tense).toBe('plup')
+    expect(plup3sgF.gender).toBe('f')
+  })
+
+  it('反向还原 分词单词 → 正确动词/性别/数（ītus→eō m/sg；lāta→ferō f/sg 而非 n/pl）', () => {
+    const a = analyzeIrregularVerb('ītus')!
+    expect(a.citation).toBe('eō'); expect(a.gender).toBe('m'); expect(a.number).toBe('sg'); expect(a.mood).toBe('ptc')
+    const b = analyzeIrregularVerb('lāta')! // 同形 f/sg 与 n/pl → 取先入阴性单数
+    expect(b.citation).toBe('ferō'); expect(b.gender).toBe('f'); expect(b.number).toBe('sg')
+  })
+
+  it('反向还原 分析形式短语（ītus sum → eō 被动态完成时 1sg；lātae sunt → ferō f/pl 3pl）', () => {
+    const a = analyzeIrregularVerb('ītus sum')!
+    expect(a.citation).toBe('eō'); expect(a.voice).toBe('pass'); expect(a.tense).toBe('perf'); expect(a.person).toBe('1sg')
+    const b = analyzeIrregularVerb('lātae sunt')!
+    expect(b.citation).toBe('ferō'); expect(b.gender).toBe('f'); expect(b.number).toBe('pl'); expect(b.person).toBe('3pl')
+  })
+
+  it('eō 主动直陈仍 36 形（被动态不计入主动直陈，且 presInd 最后写入使 indMap 不破）', () => {
+    const eo = generateIrregularVerb(LATIN_IRREGULAR_VERB_SEED[2]).filter((f) => f.mood === 'ind' && f.voice !== 'pass')
+    expect(eo).toHaveLength(36)
+    expect(indMap(LATIN_IRREGULAR_VERB_SEED[2])['3sg']).toBe('it') // 不受影响
   })
 })

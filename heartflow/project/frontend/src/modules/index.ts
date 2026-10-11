@@ -426,9 +426,10 @@ export * from './morphology-verbs'
 export * from './morphology-irregular'
 // 消歧：morphology / morphology-verbs / morphology-irregular 重复定义同名类型与常量，
 // 显式再导出以消除星号导出歧义（TS2308）
-export type { LatinNumber } from './morphology'
+export type { LatinNumber, LatinGender } from './morphology'
 export type { LatinPerson } from './morphology-verbs'
 export { LATIN_PERSON_LABELS } from './morphology-verbs'
+export { LATIN_GENDER_LABELS } from './morphology'
 
 // ---- garden（成长庭院·种子/习惯/罗盘 + 成长气象 + 打卡日历）----
 export { useGardenFlourish } from './garden'
