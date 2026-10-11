@@ -9,7 +9,7 @@ import {
   type GreekVerbForm,
 } from '../morphology-greek'
 
-describe('古典语引 古希腊语动词引擎（波次② 6 词条 215 形·语气全维度）', () => {
+describe('古典语引 古希腊语动词引擎（波次② 6 词条 249 形·语气全维度+aorist 交叉）', () => {
   it('SEED 含 εἰμί + mi-动词三根 + 异相动词两词（共 6 词条；语气全维度已落地）', () => {
     expect(GREEK_VERB_SEED).toHaveLength(6)
     expect(GREEK_VERB_SEED[0].citation).toBe('εἰμί')
@@ -23,11 +23,11 @@ describe('古典语引 古希腊语动词引擎（波次② 6 词条 215 形·�
     ])
   })
 
-  it('generateGreekVerb 全库形态总数 215（6 词条实测：54/34/34/35/29/29）', () => {
+  it('generateGreekVerb 全库形态总数 249（6 词条实测：54/48/47/42/29/29）', () => {
     const total = GREEK_VERB_SEED.reduce((n, e) => n + generateGreekVerb(e).length, 0)
-    expect(total).toBe(215)
-    // 逐词条实测数：εἰμί 54 + εἶμι 34 + φημί 34 + δίδωμι 35 + δύναμαι 29 + οἶδα 29
-    expect(GREEK_VERB_SEED.map((e) => generateGreekVerb(e).length)).toEqual([54, 34, 34, 35, 29, 29])
+    expect(total).toBe(249)
+    // 逐词条实测数：εἰμί 54 + εἶμι 48 + φημί 47 + δίδωμι 42 + δύναμαι 29 + οἶδα 29
+    expect(GREEK_VERB_SEED.map((e) => generateGreekVerb(e).length)).toEqual([54, 48, 47, 42, 29, 29])
     // 每个 mi-动词基础形态 = 现在直陈 6 + 不定式 1 + 分词 3 + aorist 直陈 6 + perfect 直陈 6
     // 限定 slice(1,4)：δύναμαι 为中动语态（见异相动词用例），语态结构不同不套 active 断言
     for (const e of GREEK_VERB_SEED.slice(1, 4)) {
@@ -70,6 +70,42 @@ describe('古典语引 古希腊语动词引擎（波次② 6 词条 215 形·�
       (f) => f.mood === 'sub' && f.tense === 'pres' && f.person === '1sg',
     )
     expect(sub1?.features).toBe('虚拟式·主动·现在时·第一人称单数')
+  })
+
+  it('「扩展时态 × 语气」交叉：aorist subjunctive/optative/imperative（34 形）', () => {
+    // εἶμι aorist 虚拟式·主动（ἐλθω 子形，aorist ἦλθ- → ἐλθ-）
+    expect(analyzeGreekVerb('ἐλθω')?.mood).toBe('sub')
+    expect(analyzeGreekVerb('ἐλθω')?.tense).toBe('aor')
+    expect(analyzeGreekVerb('ἐλθω')?.citation).toBe('εἶμι')
+    // εἶμι aorist 祈愿式（ἐλθοιμι 系）+ 命令式（ἐλθέ）+ 不定式（ἐλθεῖν）
+    expect(analyzeGreekVerb('ἐλθοιμι')?.mood).toBe('opt')
+    expect(analyzeGreekVerb('ἐλθοιμι')?.tense).toBe('aor')
+    expect(analyzeGreekVerb('ἐλθέ')?.mood).toBe('imp')
+    expect(analyzeGreekVerb('ἐλθεῖν')?.mood).toBe('inf')
+    // φημί aorist 虚拟式 φήσω + 命令式 φάθι + 祈愿式 φήσοιμι
+    expect(analyzeGreekVerb('φήσω')?.tense).toBe('aor')
+    expect(analyzeGreekVerb('φήσω')?.mood).toBe('sub')
+    expect(analyzeGreekVerb('φάθι')?.mood).toBe('imp')
+    expect(analyzeGreekVerb('φήσοιμι')?.mood).toBe('opt')
+    // δίδωμι aorist 虚拟式 δώσω + 命令式 δός
+    expect(analyzeGreekVerb('δώσω')?.tense).toBe('aor')
+    expect(analyzeGreekVerb('δώσω')?.mood).toBe('sub')
+    expect(analyzeGreekVerb('δός')?.mood).toBe('imp')
+    expect(analyzeGreekVerb('δός')?.tense).toBe('aor')
+    // aorist 虚拟式 features 串（tense 标签正确）
+    const eimiAor = GREEK_VERB_SEED.find((e) => e.citation === 'εἶμι')!
+    const aorSub = generateGreekVerb(eimiAor).find(
+      (f) => f.mood === 'sub' && f.tense === 'aor' && f.person === '1sg',
+    )
+    expect(aorSub?.features).toBe('虚拟式·主动·不定过去时·第一人称单数')
+    // δίδωμι aorist optative 与 present optative 同形（δοίην 系），indic/present 先登记
+    // 故 δοίην 锁定 present optative（aorist optative 未填，避免同形撞索引）
+    expect(analyzeGreekVerb('δοίην')?.mood).toBe('opt')
+    expect(analyzeGreekVerb('δοίην')?.tense).toBe('pres')
+    // aorist 祈愿式 3sg ἐλθοι 非冲突形态
+    expect(analyzeGreekVerb('ἐλθοι')?.mood).toBe('opt')
+    expect(analyzeGreekVerb('ἐλθοι')?.tense).toBe('aor')
+    expect(analyzeGreekVerb('ἐλθοι')?.person).toBe('3sg')
   })
 
   it('mi-动词代表性形态与 features（εἶμι/φημί/δίδωμι）', () => {
