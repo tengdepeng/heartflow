@@ -3,10 +3,10 @@
 // 来源：古典语引规划文档 P0-1；建于波次① 拉丁不规则动词引擎（morphology-irregular.ts）同构模式之上。
 // 纯函数 + 数据驱动范式表；宪法红线：全本地静态数据，绝不联网、不硬编码密钥。
 // 范围（本文件）：定义古希腊语动词形态数据模型（Greek* 类型）+ 形态显式存储（GreekVerbFormSpec）+ generate/analyze 骨架 + 反向索引。
-//   权威词形数据按波次② 后续子切片增量填充；本刀落地最高频不规则动词 εἰμί「是」的现在时系统（现/未完直陈 + 不定式 + 分词 + 命令/虚拟/祈愿 + 将来中动），拼写依古典希腊语法权威范式（Smyth/Goodwin），带重音与呼吸符，绝不编造。
+//   权威词形数据按波次② 后续子切片增量填充；已落地最高频不规则动词 εἰμί「是」的现在时系统（现/未完直陈 + 不定式 + 分词 + 命令/虚拟/祈愿 + 将来中动）与不定过去/完成/过去完成时系统（aorist act 第二不定过去时 ἦ 系 + perfect εἷμι 系 + pluperfect εἷα 系），拼写依古典希腊语法权威范式（Smyth/Goodwin §552），带重音与呼吸符，绝不编造。
 // 设计差异（相对拉丁）：古希腊语多 optative 语气（祈愿式）、middle/passive 语态、aorist（不定过去）时态；
 //   故 GreekMood / GreekVoice / GreekTense 为希腊原生维度，不沿用拉丁枚举。
-// DEFER（波次② 后续子切片）：εἰμί 的 aorist（不定过去）/完成时 / mi-动词（εἶμι·φημί·δίδωμι） / 异相动词（δύναμαι·οἶδα） / 与 morphology-langs 判别联动 / 罗马化转写入口（本文件仅处理原生希腊字母）。
+// DEFER（波次② 后续子切片）：mi-动词（εἶμι·φημί·δίδωμι） / 异相动词（δύναμαι·οἶδα） / 与 morphology-langs 判别联动 / 罗马化转写入口（本文件仅处理原生希腊字母）。
 // ============================================================
 
 export type GreekPerson = '1sg' | '2sg' | '3sg' | '1pl' | '2pl' | '3pl'
@@ -102,7 +102,7 @@ export const GREEK_GENDER_LABELS: Record<GreekGender, string> = {
   n: '中性',
 }
 
-/** 词形种子库（波次②：εἰμί 已填，mi-动词/异相动词等 DEFER） */
+/** 词形种子库（波次②：εἰμί 已填至 aorist/perfect/pluperfect，mi-动词/异相动词等 DEFER） */
 export const GREEK_VERB_SEED: GreekVerbParadigm[] = [
   {
     citation: 'εἰμί',
@@ -152,6 +152,27 @@ export const GREEK_VERB_SEED: GreekVerbParadigm[] = [
       { mood: 'ind', voice: 'mid', tense: 'fut', person: '1pl', form: 'ἐσόμεθα' },
       { mood: 'ind', voice: 'mid', tense: 'fut', person: '2pl', form: 'ἔσεσθε' },
       { mood: 'ind', voice: 'mid', tense: 'fut', person: '3pl', form: 'ἔσονται' },
+      // 不定过去时（第二不定过去时 second aorist）直陈·主动 —— ἦ 系（Smyth §552）
+      { mood: 'ind', voice: 'act', tense: 'aor', person: '1sg', form: 'ἦ' },
+      { mood: 'ind', voice: 'act', tense: 'aor', person: '2sg', form: 'ἦς' },
+      { mood: 'ind', voice: 'act', tense: 'aor', person: '3sg', form: 'ἦ' },
+      { mood: 'ind', voice: 'act', tense: 'aor', person: '1pl', form: 'ἦμεν' },
+      { mood: 'ind', voice: 'act', tense: 'aor', person: '2pl', form: 'ἦτε' },
+      { mood: 'ind', voice: 'act', tense: 'aor', person: '3pl', form: 'ἦσαν' },
+      // 完成时直陈·主动 —— εἷμι 系（粗气呼吸 ἐ + ἷ；3sg ἑστί）
+      { mood: 'ind', voice: 'act', tense: 'perf', person: '1sg', form: 'εἷμι' },
+      { mood: 'ind', voice: 'act', tense: 'perf', person: '2sg', form: 'εἷ' },
+      { mood: 'ind', voice: 'act', tense: 'perf', person: '3sg', form: 'ἑστί' },
+      { mood: 'ind', voice: 'act', tense: 'perf', person: '1pl', form: 'ἐσμέν' },
+      { mood: 'ind', voice: 'act', tense: 'perf', person: '2pl', form: 'ἐστέ' },
+      { mood: 'ind', voice: 'act', tense: 'perf', person: '3pl', form: 'εἰσί' },
+      // 过去完成时（pluperfect）直陈·主动 —— εἷα / ἦν 系（Smyth §552）
+      { mood: 'ind', voice: 'act', tense: 'plup', person: '1sg', form: 'εἷα' },
+      { mood: 'ind', voice: 'act', tense: 'plup', person: '2sg', form: 'ἦσθα' },
+      { mood: 'ind', voice: 'act', tense: 'plup', person: '3sg', form: 'ἦν' },
+      { mood: 'ind', voice: 'act', tense: 'plup', person: '1pl', form: 'εἷμεν' },
+      { mood: 'ind', voice: 'act', tense: 'plup', person: '2pl', form: 'εἷτε' },
+      { mood: 'ind', voice: 'act', tense: 'plup', person: '3pl', form: 'ἦσαν' },
     ],
   },
 ]
