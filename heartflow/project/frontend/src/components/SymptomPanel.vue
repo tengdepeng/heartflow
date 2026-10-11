@@ -1,0 +1,477 @@
+<template>
+  <section data-enter class="symptom-panel">
+    <header class="sp-head">
+      <span class="sp-title">🩺 症状追踪</span>
+      <span class="sp-hint">结构化记录 · 只呈现不评判</span>
+    </header>
+    <p class="sp-note">{{ disclaimer }} 记录仅存本机，可随时清空。</p>
+
+    <!-- 记录表单 -->
+    <div class="sp-form">
+      <div class="sp-chips">
+        <button
+          v-for="p in presets"
+          :key="p"
+          class="sp-chip"
+          :class="{ 'is-on': selected.includes(p) }"
+          type="button"
+          @click="togglePreset(p)"
+        >{{ p }}</button>
+      </div>
+      <div class="sp-custom-row">
+        <input
+          v-model="custom"
+          class="sp-input"
+          placeholder="自定义症状…"
+          aria-label="自定义症状名"
+          @keydown.enter.prevent="addCustom"
+        />
+        <button class="sp-add-btn" type="button" @click="addCustom">加入</button>
+      </div>
+
+      <div class="sp-sev-row">
+        <span class="sp-sev-label">严重度</span>
+        <div class="sp-sev-group" role="group" aria-label="严重度 0-3">
+          <button
+            v-for="s in SEVERITY_KEYS"
+            :key="s"
+            class="sp-sev"
+            :class="{ 'is-on': severity === s }"
+            :style="severity === s ? { borderColor: sevMeta[s].color, color: sevMeta[s].color } : undefined"
+            type="button"
+            @click="severity = s"
+          >{{ sevMeta[s].label }}</button>
+        </div>
+      </div>
+
+      <div class="sp-submit-row">
+        <span class="sp-selected" v-if="selected.length">已选 {{ selected.length }} 项：{{ selected.join('、') }}</span>
+        <span class="sp-selected sp-selected-empty" v-else>请选择或输入症状</span>
+        <button class="sp-submit" type="button" :disabled="!canSubmit" @click="submit">记录</button>
+      </div>
+    </div>
+
+    <!-- 频次统计 -->
+    <div class="sp-stats" v-if="stats.length">
+      <div class="sp-block-head">
+        <span class="sp-block-title">高频症状</span>
+        <span class="sp-block-sub">近 {{ corrWindow }} 天 · {{ stats.length }} 类</span>
+      </div>
+      <div class="sp-stat-list">
+        <div v-for="s in stats.slice(0, 8)" :key="s.name" class="sp-stat-item">
+          <span class="sp-stat-dot" :style="{ background: sevMeta[s.maxSeverity].color }"></span>
+          <span class="sp-stat-name">{{ s.name }}</span>
+          <span class="sp-stat-count">{{ s.count }} 次</span>
+          <span class="sp-stat-avg">均 {{ s.avgSeverity }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 逐日分布 -->
+    <div class="sp-days">
+      <div class="sp-block-head">
+        <span class="sp-block-title">近 {{ seriesWindow }} 日</span>
+        <span class="sp-block-sub">记录 {{ recordedDays }} 天</span>
+      </div>
+      <div class="sp-bars" v-if="recordedDays > 0">
+        <div
+          v-for="d in days"
+          :key="d.date"
+          class="sp-bar-col"
+          :title="d.hasData ? d.date + ' ' + d.count + ' 条' : d.date + ' 无记录'"
+        >
+          <span v-if="!d.hasData" class="sp-bar-none"></span>
+          <span v-else class="sp-bar" :style="{ height: barHeight(d.count), background: sevMeta[d.maxSeverity].color }"></span>
+        </div>
+      </div>
+      <p class="sp-empty" v-else>近 {{ seriesWindow }} 日还没有症状记录，记录后这里会出现逐日柱。</p>
+    </div>
+
+    <!-- 关联对照 -->
+    <div class="sp-corr">
+      <div class="sp-block-head">
+        <span class="sp-block-title">事实对照</span>
+        <span class="sp-block-sub">有症状日 vs 无症状日</span>
+      </div>
+      <div class="sp-corr-list">
+        <div v-for="c in correlations" :key="c.key" class="sp-corr-item">
+          <span class="sp-corr-label">{{ c.label }}</span>
+          <template v-if="c.hasSignal">
+            <span class="sp-corr-val">有 {{ c.withSymptomAvg }}{{ c.unit }}</span>
+            <span class="sp-corr-vs">vs</span>
+            <span class="sp-corr-val">无 {{ c.withoutSymptomAvg }}{{ c.unit }}</span>
+            <span
+              class="sp-corr-delta"
+              v-if="c.delta !== null"
+              :class="c.delta > 0 ? 'is-up' : c.delta < 0 ? 'is-down' : ''"
+            >{{ c.delta > 0 ? '+' : '' }}{{ c.delta }}{{ c.unit }}</span>
+          </template>
+          <span class="sp-corr-insufficient" v-else>样本不足，暂不呈现</span>
+        </div>
+      </div>
+      <p class="sp-corr-hint">仅为记录之间的事实对照，不代表因果，也不构成医疗判断。</p>
+    </div>
+
+    <!-- 周期阶段分布 -->
+    <div class="sp-phase" v-if="phaseCounts.length">
+      <div class="sp-block-head">
+        <span class="sp-block-title">周期阶段分布</span>
+        <span class="sp-block-sub">按阶段归入</span>
+      </div>
+      <div class="sp-phase-list">
+        <div v-for="p in phaseCounts" :key="p.phase" class="sp-phase-item">
+          <span class="sp-phase-tag" :style="{ borderColor: p.color, color: p.color }">{{ p.label }}</span>
+          <span class="sp-phase-count">{{ p.count }} 条</span>
+        </div>
+      </div>
+      <p class="sp-phase-insight">{{ phaseInsight }}</p>
+    </div>
+  </section>
+</template>
+
+<script setup lang="ts">
+import { computed, ref } from 'vue'
+import type { CycleSample } from '../modules/body'
+import {
+  SYMPTOM_PRESETS,
+  SYMPTOM_SEVERITY_META,
+  SYMPTOM_DISCLAIMER,
+  SYMPTOM_CORRELATION_WINDOW_DAYS,
+  SYMPTOM_SERIES_WINDOW_DAYS,
+  symptomsFromLogs,
+  symptomStats,
+  symptomDailySeries,
+  symptomCorrelations,
+  symptomPhaseBreakdown,
+  symptomPhaseInsight,
+  type SymptomLogLike,
+} from '../modules/body'
+
+const props = withDefaults(defineProps<{
+  logs: ReadonlyArray<SymptomLogLike>
+  cycleHistory?: ReadonlyArray<CycleSample>
+}>(), {
+  cycleHistory: () => [],
+})
+
+const emit = defineEmits<{ (e: 'add', payload: { names: string[]; severity: number }): void }>()
+
+const presets = SYMPTOM_PRESETS
+const sevMeta = SYMPTOM_SEVERITY_META
+const SEVERITY_KEYS = [0, 1, 2, 3] as const
+const disclaimer = SYMPTOM_DISCLAIMER
+const corrWindow = SYMPTOM_CORRELATION_WINDOW_DAYS
+const seriesWindow = SYMPTOM_SERIES_WINDOW_DAYS
+
+const selected = ref<string[]>([])
+const custom = ref('')
+const severity = ref<number>(1)
+
+const records = computed(() => symptomsFromLogs(props.logs, SYMPTOM_CORRELATION_WINDOW_DAYS))
+const stats = computed(() => symptomStats(records.value, 0))
+const days = computed(() => symptomDailySeries(records.value, SYMPTOM_SERIES_WINDOW_DAYS))
+const recordedDays = computed(() => days.value.filter(d => d.hasData).length)
+const correlations = computed(() => symptomCorrelations(records.value, props.logs, SYMPTOM_CORRELATION_WINDOW_DAYS))
+const phaseCounts = computed(() => symptomPhaseBreakdown(records.value, props.cycleHistory))
+const phaseInsight = computed(() => symptomPhaseInsight(phaseCounts.value))
+
+const canSubmit = computed(() => selected.value.length > 0)
+const maxDayCount = computed(() => days.value.reduce((m, d) => Math.max(m, d.count), 1))
+
+function barHeight(count: number): string {
+  const pct = Math.min(100, (count / maxDayCount.value) * 100)
+  return `${Math.max(6, pct)}%`
+}
+
+function togglePreset(name: string) {
+  const i = selected.value.indexOf(name)
+  if (i >= 0) selected.value.splice(i, 1)
+  else selected.value.push(name)
+}
+
+function addCustom() {
+  const v = custom.value.trim()
+  if (!v) return
+  if (!selected.value.includes(v)) selected.value.push(v)
+  custom.value = ''
+}
+
+function submit() {
+  if (!canSubmit.value) return
+  emit('add', { names: [...selected.value], severity: severity.value })
+  selected.value = []
+}
+</script>
+
+<style scoped>
+.symptom-panel {
+  margin-bottom: 24px;
+  padding: 16px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.sp-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+.sp-title { font-size: 15px; font-weight: 600; }
+.sp-hint { font-size: 12px; color: #c8a24a; }
+.sp-note {
+  margin: 0 0 14px;
+  font-size: 12px;
+  line-height: 1.6;
+  opacity: 0.62;
+}
+
+/* 记录表单 */
+.sp-form {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  margin-bottom: 14px;
+}
+.sp-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.sp-chip {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: transparent;
+  color: inherit;
+  font-size: 12px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+.sp-chip:hover { border-color: rgba(200, 162, 74, 0.4); }
+.sp-chip.is-on {
+  border-color: rgba(200, 162, 74, 0.6);
+  background: rgba(200, 162, 74, 0.16);
+  color: #e6c878;
+}
+.sp-custom-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.sp-input {
+  flex: 1;
+  min-width: 0;
+  padding: 5px 8px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.05);
+  color: inherit;
+  font-size: 12px;
+  font-family: inherit;
+  outline: none;
+}
+.sp-input:focus { border-color: rgba(200, 162, 74, 0.45); }
+.sp-add-btn {
+  padding: 5px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: transparent;
+  color: inherit;
+  font-size: 12px;
+  font-family: inherit;
+  cursor: pointer;
+}
+.sp-sev-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.sp-sev-label { font-size: 12px; opacity: 0.7; }
+.sp-sev-group { display: flex; gap: 6px; }
+.sp-sev {
+  padding: 4px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: transparent;
+  color: inherit;
+  font-size: 12px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+}
+.sp-sev.is-on { background: rgba(255, 255, 255, 0.06); font-weight: 600; }
+.sp-submit-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.sp-selected {
+  flex: 1;
+  min-width: 0;
+  font-size: 12px;
+  opacity: 0.72;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sp-selected-empty { opacity: 0.42; }
+.sp-submit {
+  padding: 6px 18px;
+  border-radius: 8px;
+  border: 1px solid rgba(200, 162, 74, 0.45);
+  background: rgba(200, 162, 74, 0.16);
+  color: #e6c878;
+  font-size: 12px;
+  font-family: inherit;
+  cursor: pointer;
+}
+.sp-submit:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* 通用块头 */
+.sp-block-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.sp-block-title { font-size: 13px; font-weight: 600; }
+.sp-block-sub { font-size: 11px; opacity: 0.55; }
+
+/* 频次统计 */
+.sp-stats {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  margin-bottom: 14px;
+}
+.sp-stat-list { display: flex; flex-direction: column; gap: 6px; }
+.sp-stat-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+}
+.sp-stat-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.sp-stat-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sp-stat-count { opacity: 0.7; }
+.sp-stat-avg { opacity: 0.5; font-size: 11px; }
+
+/* 逐日分布 */
+.sp-days {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  margin-bottom: 14px;
+}
+.sp-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 56px;
+}
+.sp-bar-col {
+  position: relative;
+  flex: 1;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+.sp-bar {
+  width: 62%;
+  max-width: 18px;
+  border-radius: 3px 3px 0 0;
+  transition: height 0.4s;
+}
+.sp-bar-none {
+  width: 62%;
+  max-width: 18px;
+  height: 2px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.14);
+}
+.sp-empty {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.6;
+  opacity: 0.55;
+}
+
+/* 关联对照 */
+.sp-corr {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  margin-bottom: 14px;
+}
+.sp-corr-list { display: flex; flex-direction: column; gap: 8px; }
+.sp-corr-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 12px;
+}
+.sp-corr-label { min-width: 40px; opacity: 0.75; }
+.sp-corr-val { opacity: 0.85; }
+.sp-corr-vs { opacity: 0.4; font-size: 11px; }
+.sp-corr-delta { font-size: 11px; opacity: 0.7; }
+.sp-corr-delta.is-up { color: #e06c8a; }
+.sp-corr-delta.is-down { color: #6b9fc4; }
+.sp-corr-insufficient { opacity: 0.45; font-size: 11px; }
+.sp-corr-hint {
+  margin: 10px 0 0;
+  font-size: 11px;
+  line-height: 1.6;
+  opacity: 0.5;
+}
+
+/* 周期阶段分布 */
+.sp-phase {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+.sp-phase-list { display: flex; flex-direction: column; gap: 6px; }
+.sp-phase-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+}
+.sp-phase-tag {
+  padding: 2px 10px;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+  font-size: 11px;
+}
+.sp-phase-count { opacity: 0.6; }
+.sp-phase-insight {
+  margin: 10px 0 0;
+  font-size: 11px;
+  line-height: 1.6;
+  opacity: 0.6;
+}
+
+@media (max-width: 640px) {
+  .sp-selected { white-space: normal; }
+  .sp-bars { gap: 3px; }
+}
+</style>

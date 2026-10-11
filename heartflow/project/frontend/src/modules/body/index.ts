@@ -79,6 +79,31 @@ export type {
   CyclePhaseInfo,
 } from './cycle-prediction'
 
+// ---- 症状追踪（INCR-592） ----
+export {
+  SYMPTOM_PRESETS,
+  SYMPTOM_SEVERITY_META,
+  SYMPTOM_DISCLAIMER,
+  SYMPTOM_CORRELATION_WINDOW_DAYS,
+  SYMPTOM_SERIES_WINDOW_DAYS,
+  symptomSeverityLabel,
+  normalizeSymptomLog,
+  symptomsFromLogs,
+  symptomStats,
+  symptomDailySeries,
+  symptomCorrelations,
+  symptomPhaseBreakdown,
+  symptomPhaseInsight,
+} from './symptom'
+
+export type {
+  SymptomLogLike,
+  SymptomStat,
+  SymptomDay,
+  SymptomFactorComparison,
+  SymptomPhaseCount,
+} from './symptom'
+
 // ---- 健康仪表盘 ----
 export {
   useHealthDashboard,

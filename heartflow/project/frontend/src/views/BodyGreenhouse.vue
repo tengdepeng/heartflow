@@ -148,6 +148,7 @@
         <option value="sleep">睡眠</option>
         <option value="exercise">运动</option>
         <option value="meal">饮食</option>
+        <option value="symptom">症状</option>
       </select>
     </div>
 
@@ -230,6 +231,9 @@
 
     <!-- 补水追踪（INCR-590：个性化参考目标 + 进度环 + 近 7 日） -->
     <HydrationPanel :metrics="bodyMetrics" :goal-override-ml="waterGoalMl" @update:goal-override-ml="onSetWaterGoal" />
+
+    <!-- 症状追踪（INCR-592：结构化症状多选 + 严重度 0-3 + 事实对照） -->
+    <SymptomPanel :logs="logs" :cycle-history="cycleRecord.history" @add="onAddSymptoms" />
 
     <!-- 运动分析：近4周趋势 -->
     <section class="chart-section" v-if="exerciseChartData.length > 0">
@@ -385,7 +389,7 @@ import { useHealth } from '../resonance/bridges/health'
 import { useViewEntrance } from '../composables/useViewEntrance'
 import RoomLayout from '../components/RoomLayout.vue'
 import EmptyState from '../components/EmptyState.vue'
-import { useHealthDashboard, useBodyGreenhouse, learnCycleLength, predictNextPeriod, fertileWindow, cyclePhaseAt, cycleDeviation, CYCLE_PHASE_META, CYCLE_DISCLAIMER } from '../modules/body'
+import { useHealthDashboard, useBodyGreenhouse, learnCycleLength, predictNextPeriod, fertileWindow, cyclePhaseAt, cycleDeviation, CYCLE_PHASE_META, CYCLE_DISCLAIMER, SYMPTOM_SEVERITY_META } from '../modules/body'
 import { getLocalDateKey } from '../utils/time'
 import BodyRingsPanel from '../components/BodyRingsPanel.vue'
 import NutritionPanel from '../components/NutritionPanel.vue'
@@ -393,6 +397,7 @@ import MealNutritionPanel from '../components/MealNutritionPanel.vue'
 import ExerciseTrackerPanel from '../components/ExerciseTrackerPanel.vue'
 import SleepStagesPanel from '../components/SleepStagesPanel.vue'
 import HydrationPanel from '../components/HydrationPanel.vue'
+import SymptomPanel from '../components/SymptomPanel.vue'
 import ChronotypeAnalysisPanel from '../components/ChronotypeAnalysisPanel.vue'
 import HealthGoalsPanel from '../components/HealthGoalsPanel.vue'
 import HealthRemindersPanel from '../components/HealthRemindersPanel.vue'
@@ -521,6 +526,17 @@ function quickWater(ml: number) {
   greenhouse.addMetric('water', ml)
 }
 function onSetWaterGoal(ml: number) { health.setWaterGoal?.(ml) }
+
+// ---- 症状记录（INCR-592）：多选症状共用同一严重度，逐条落库 ----
+function onAddSymptoms(payload: { names: string[]; severity: number }) {
+  const names = Array.isArray(payload?.names) ? payload.names : []
+  for (const name of names) {
+    const n = typeof name === 'string' ? name.trim() : ''
+    if (!n) continue
+    if (health.addSymptomLog) health.addSymptomLog({ name: n, severity: payload.severity })
+    else addLog('symptom', { name: n, severity: payload.severity })
+  }
+}
 
 const cycleRecord = computed(() => health.cycleData.value)
 function logCycle() {
@@ -757,6 +773,7 @@ const recentLogs = computed(() =>
         if (l.type === 'sleep' && !String(l.value.hours).includes(q)) return false
         if (l.type === 'exercise' && !(l.value.type || '').toLowerCase().includes(q) && !String(l.value.minutes).includes(q)) return false
         if (l.type === 'meal' && !(l.value.note || '').toLowerCase().includes(q)) return false
+        if (l.type === 'symptom' && !(l.value.name || '').toLowerCase().includes(q)) return false
       }
       return true
     })
@@ -765,6 +782,7 @@ const recentLogs = computed(() =>
       const time = `${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`
       if (l.type === 'sleep') return { id: l.id, icon: '😴', text: `睡眠 ${l.value.hours}h`, time }
       if (l.type === 'exercise') return { id: l.id, icon: '🏃', text: `${l.value.type || '运动'} ${l.value.minutes}分钟`, time }
+      if (l.type === 'symptom') return { id: l.id, icon: '🩺', text: `症状 ${l.value.name} · ${SYMPTOM_SEVERITY_META[(l.value.severity ?? 0) as 0 | 1 | 2 | 3]?.label ?? ''}`, time }
       return { id: l.id, icon: '🍽', text: l.value.note, time }
     })
 )

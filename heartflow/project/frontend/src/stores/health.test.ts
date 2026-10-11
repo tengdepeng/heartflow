@@ -69,6 +69,40 @@ describe('health store', () => {
     expect(raw[0].type).toBe('meal')
   })
 
+  // ---- 症状记录（INCR-592）----
+  it('addSymptomLog 添加症状日志', () => {
+    const health = useHealthStore()
+    health.addSymptomLog({ name: '头痛', severity: 2 })
+    expect(health.bodyLogs.length).toBe(1)
+    expect(health.bodyLogs[0].type).toBe('symptom')
+    expect(health.bodyLogs[0].value.name).toBe('头痛')
+    expect(health.bodyLogs[0].value.severity).toBe(2)
+  })
+
+  it('addSymptomLog 症状名为空时忽略', () => {
+    const health = useHealthStore()
+    health.addSymptomLog({ name: '   ', severity: 1 })
+    expect(health.bodyLogs.length).toBe(0)
+  })
+
+  it('addSymptomLog 透传可选字段并修剪症状名', () => {
+    const health = useHealthStore()
+    health.addSymptomLog({ name: '  腹痛 ', severity: 3, part: '下腹', durationMin: 20.4, note: '饭后' })
+    const v = health.bodyLogs[0].value
+    expect(v.name).toBe('腹痛')
+    expect(v.part).toBe('下腹')
+    expect(v.durationMin).toBe(20)
+    expect(v.note).toBe('饭后')
+  })
+
+  it('addSymptomLog 持久化到 storage', () => {
+    const health = useHealthStore()
+    health.addSymptomLog({ name: '疲劳', severity: 1 })
+    const raw = storage.getKV<any[]>('hf:body_logs', [])
+    expect(raw.length).toBe(1)
+    expect(raw[0].type).toBe('symptom')
+  })
+
   // ---- 周期记录 ----
   it('初始 cycleData 有默认值', () => {
     const health = useHealthStore()

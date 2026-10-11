@@ -65,6 +65,28 @@ export interface SleepRecord {
   date: string
 }
 
+/** 症状严重度 0-3（仅描述记录时的主观程度，非医疗分级） */
+export type SymptomSeverity = 0 | 1 | 2 | 3
+
+/** 症状记录（本地私有：仅本机存储，可一键清空） */
+export interface SymptomRecord {
+  id: string
+  /** 症状名（预设或自定义） */
+  name: string
+  /** 严重度 0-3 */
+  severity: SymptomSeverity
+  /** 部位（可空） */
+  part?: string
+  /** 持续时长（分钟，可空） */
+  durationMin?: number
+  /** 备注（可空） */
+  note?: string
+  /** 本地日历日 YYYY-MM-DD */
+  date: string
+  /** 记录时间戳（ISO） */
+  at: string
+}
+
 /** 能量等级 */
 export type EnergyLevel = 'depleted' | 'low' | 'moderate' | 'high' | 'peak'
 

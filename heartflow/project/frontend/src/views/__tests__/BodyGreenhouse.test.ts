@@ -46,6 +46,7 @@ const mockLogCycle = vi.fn()
 const mockAddSleepLog = vi.fn()
 const mockSetSleepGoal = vi.fn()
 const mockSetWaterGoal = vi.fn()
+const mockAddSymptomLog = vi.fn()
 
 vi.mock('../../stores/health', () => ({
   useHealthStore: () => ({
@@ -55,6 +56,7 @@ vi.mock('../../stores/health', () => ({
     logCycle: (...args: any[]) => mockLogCycle(...args),
     addSleepLog: (...args: any[]) => mockAddSleepLog(...args),
     setSleepGoal: (...args: any[]) => mockSetSleepGoal(...args),
+    addSymptomLog: (...args: any[]) => mockAddSymptomLog(...args),
     sleepGoalMinutes: 480,
     waterGoalMl: 0,
     setWaterGoal: (...args: any[]) => mockSetWaterGoal(...args),
@@ -405,6 +407,41 @@ describe('BodyGreenhouse 视图', () => {
     const section = wrapper.find('.cycle-predict-section')
     expect(section.text()).toContain('参考周期 28 天')
     expect(section.find('.cycle-predict-item').exists()).toBe(true)
+  })
+
+  // ---- 症状追踪（INCR-592）----
+  it('挂载症状追踪面板并含免责声明', async () => {
+    const wrapper = await getWrapper()
+    const panel = wrapper.find('.symptom-panel')
+    expect(panel.exists()).toBe(true)
+    expect(panel.text()).toContain('症状追踪')
+    expect(panel.text()).toContain('不构成任何诊断或医疗建议')
+  })
+
+  it('多选症状共用同一严重度逐条落库', async () => {
+    const wrapper = await getWrapper()
+    const panel = wrapper.findComponent({ name: 'SymptomPanel' })
+    panel.vm.$emit('add', { names: ['头痛', '疲劳'], severity: 2 })
+    await wrapper.vm.$nextTick()
+    expect(mockAddSymptomLog).toHaveBeenCalledTimes(2)
+    expect(mockAddSymptomLog).toHaveBeenNthCalledWith(1, { name: '头痛', severity: 2 })
+    expect(mockAddSymptomLog).toHaveBeenNthCalledWith(2, { name: '疲劳', severity: 2 })
+  })
+
+  it('类型筛选下拉含症状选项', async () => {
+    const wrapper = await getWrapper()
+    const options = wrapper.findAll('.gh-filter-select option').map(o => o.attributes('value'))
+    expect(options).toContain('symptom')
+  })
+
+  it('症状记录渲染到近期记录列表', async () => {
+    mockBodyLogs = [
+      ...mockLogs,
+      { id: 'l6', type: 'symptom', value: { name: '头痛', severity: 2 }, at: '2026-07-22T16:00:00.000Z' },
+    ]
+    const wrapper = await getWrapper()
+    const recent = wrapper.find('.recent-logs')
+    expect(recent.text()).toContain('症状 头痛')
   })
 })
 

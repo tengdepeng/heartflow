@@ -25,7 +25,7 @@ import { MERIDIAN_HOURS } from './types'
 /** 被动意象的本地日志输入（与 store 中 BodyLog 同构，id 可选以放宽要求） */
 export interface IPassiveBodyLog {
   id?: string
-  type: 'sleep' | 'exercise' | 'meal' | 'cycle'
+  type: 'sleep' | 'exercise' | 'meal' | 'cycle' | 'symptom'
   value: Record<string, any>
   at: string
 }

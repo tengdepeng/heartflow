@@ -14,7 +14,7 @@ import { DEFAULT_SLEEP_GOAL_MINUTES } from '../modules/body/types'
 
 export interface BodyLog {
   id: string
-  type: 'sleep' | 'exercise' | 'meal' | 'cycle'
+  type: 'sleep' | 'exercise' | 'meal' | 'cycle' | 'symptom'
   value: Record<string, any>
   at: string
 }
@@ -26,6 +26,15 @@ export interface SleepLogValue {
   bedtime?: string
   wakeTime?: string
   quality?: number
+}
+
+/** 症状日志载荷：症状名 + 严重度 0-3 + 可选部位/时长/备注 */
+export interface SymptomLogValue {
+  name: string
+  severity: number
+  part?: string
+  durationMin?: number
+  note?: string
 }
 
 export interface CycleRecord {
@@ -115,6 +124,20 @@ export const useHealthStore = defineStore('health', () => {
     if (value.wakeTime) payload.wakeTime = value.wakeTime
     if (typeof value.quality === 'number') payload.quality = value.quality
     addBodyLog('sleep', payload)
+  }
+
+  /**
+   * 写入一条症状日志（INCR-592：结构化症状记录）。
+   * 仅透传已提供的字段，症状名缺失则忽略；严重度由引擎归一化到 0-3。
+   */
+  function addSymptomLog(value: SymptomLogValue) {
+    const name = typeof value.name === 'string' ? value.name.trim() : ''
+    if (!name) return
+    const payload: Record<string, any> = { name, severity: value.severity }
+    if (value.part) payload.part = value.part
+    if (typeof value.durationMin === 'number' && value.durationMin > 0) payload.durationMin = Math.round(value.durationMin)
+    if (value.note) payload.note = value.note
+    addBodyLog('symptom', payload)
   }
 
   // ---- 睡眠目标（INCR-586：债务对照基准，非医疗建议；4h~12h 夹取） ----
@@ -259,6 +282,8 @@ export const useHealthStore = defineStore('health', () => {
     addSleepLog,
     sleepGoalMinutes,
     setSleepGoal,
+    // 症状（INCR-592）
+    addSymptomLog,
     // 饮水（INCR-590）
     waterGoalMl,
     setWaterGoal,

@@ -39,6 +39,9 @@ export function useHealth() {
     addSleepLog: store.addSleepLog?.bind(store),
     setSleepGoal: store.setSleepGoal?.bind(store),
 
+    // 症状（INCR-592）
+    addSymptomLog: store.addSymptomLog?.bind(store),
+
     // 饮水（INCR-590）
     setWaterGoal: store.setWaterGoal?.bind(store),
 
