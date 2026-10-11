@@ -3,6 +3,10 @@ import {
   devanagariToIast,
   iastToDevanagari,
 } from '../morphology-sanskrit-devanagari'
+import {
+  SANSKRIT_VERB_SEED,
+  generateSanskritVerb,
+} from '../morphology-sanskrit'
 
 describe('古典语引 梵语 IAST ↔ 天城体变体映射（波次②）', () => {
   it('IAST → 天城体：梵语引擎真实词形（√as/√bhū/√kṛ/√vid 全部代表形）', () => {
@@ -76,6 +80,50 @@ describe('古典语引 梵语 IAST ↔ 天城体变体映射（波次②）', ()
       expect(dev).not.toBeNull()
       expect(devanagariToIast(dev!)).toBe(w)
     }
+  })
+
+  it('词尾连写边界：裸辅音结尾须带 virama（否则回读多出 inherent a）', () => {
+    // vidus 若输出 विदुस（无 virama）回读即成 vidusa——连写边界丢失
+    expect(iastToDevanagari('vidus')).toBe('विदुस्')
+    expect(devanagariToIast('विदुस्')).toBe('vidus')
+    expect(iastToDevanagari('bhavan')).toBe('भवन्')
+    expect(devanagariToIast('भवन्')).toBe('bhavan')
+    expect(iastToDevanagari('āsīt')).toBe('आसीत्')
+    expect(devanagariToIast('आसीत्')).toBe('āsīt')
+    // 元音结尾的词不受影响（不加 virama）
+    expect(iastToDevanagari('asti')).toBe('अस्ति')
+  })
+
+  it('全 SEED 58 形往返恒等（iast→天城体→iast，覆盖词尾连写边界）', () => {
+    const forms = SANSKRIT_VERB_SEED.flatMap((p) => generateSanskritVerb(p))
+    expect(forms.length).toBe(58)
+    const broken: string[] = []
+    for (const f of forms) {
+      const dv = iastToDevanagari(f.form)
+      if (!dv || devanagariToIast(dv) !== f.form) broken.push(`${f.form}->${dv}`)
+    }
+    // 修复前 23 形不恒等（全部以辅音结尾：smas/āsīt/bhavan/asitum…）
+    expect(broken).toEqual([])
+  })
+
+  it('多词 / 复合词：空格透传，整串双向转换', () => {
+    expect(iastToDevanagari('asti bhavati')).toBe('अस्ति भवति')
+    expect(devanagariToIast('अस्ति भवति')).toBe('asti bhavati')
+    expect(iastToDevanagari('vidus āsus')).toBe('विदुस् आसुस्')
+    expect(devanagariToIast('विदुस् आसुस्')).toBe('vidus āsus')
+    // 首尾多余空格归一化，不参与转写
+    expect(iastToDevanagari('  asti  ')).toBe('अस्ति')
+    expect(devanagariToIast(' अस्ति ')).toBe('asti')
+  })
+
+  it('合体字（virama 连写簇）：क्ष / ज्ञ / कृष्ण 往返恒等', () => {
+    for (const w of ['kṛṣṇa', 'jñāna', 'saṃskṛta', 'vidyā']) {
+      const dv = iastToDevanagari(w)
+      expect(dv).not.toBeNull()
+      expect(devanagariToIast(dv!)).toBe(w)
+    }
+    expect(iastToDevanagari('kṛṣṇa')).toBe('कृष्ण')
+    expect(iastToDevanagari('saṃskṛta')).toBe('संस्कृत')
   })
 
   it('边界：空串/非目标文字/未收录字符返回 null（不臆造）', () => {

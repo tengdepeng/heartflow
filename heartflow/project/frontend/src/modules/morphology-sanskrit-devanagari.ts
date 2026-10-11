@@ -10,7 +10,8 @@
 //     「辅音/元音符号/virama/独立元音/Nukta」四类字素簇解析，覆盖学术通用 IAST↔天城体
 //     对应；未收录的组合（罕见变体、复合词连写边界）返回 null，由调用方决定降级策略。
 //   · 本文件不做连声（sandhi）——连声是形态外的音变规则，见 morphology-sanskrit-sandhi。
-// DEFER（后续）：天城体复合词/连写边界处理 · 罕见辅音变体 · 与 sandhi 串联的全流程入口。
+// 已落地：词尾连写边界（裸辅音补 virama）+ 多词/复合词空格透传 + 合体字（virama 连写簇如 क्ष/ज्ञ/कृष्ण）。
+// DEFER（后续）：罕见辅音变体（吠陀重音标记等）· 与 sandhi 串联的全流程入口。
 // ============================================================
 
 /** 天城体元音符号（依附于前置辅音，构成字素簇的元音部分） */
@@ -136,6 +137,12 @@ export function devanagariToIast(text: string): string | null {
       i++
       continue
     }
+    // 词间空格（复合词/词组边界）：透传，使多词天城体能整体转 IAST
+    if (ch === ' ') {
+      clusters.push(' ')
+      i++
+      continue
+    }
     // 其它符号（ः ं ऽ ँ）
     if (DEVANAGARI_OTHER[ch]) {
       clusters.push(DEVANAGARI_OTHER[ch])
@@ -165,7 +172,10 @@ export function devanagariToIast(text: string): string | null {
     }
     return null // 无法识别的天城体字符 → 失败
   }
-  return clusters.join('') || null
+  // 多词输入首尾空格不参与转写，内部空格保留
+  const joined = clusters.join('').replace(/ +/g, ' ')
+  const trimmed = joined.trim()
+  return trimmed || null
 }
 
 // ============================================================
@@ -187,6 +197,7 @@ export function iastToDevanagari(text: string): string | null {
     | { kind: 'cons'; cons: string }   // 辅音（元音归属序列化阶段决定）
     | { kind: 'indep'; v: string }     // 独立元音 token
     | { kind: 'other'; v: string }     // ḥ ṃ ' 等
+    | { kind: 'space' }                // 词间空格（复合词/词组边界）
 
   const toks: Tok[] = []
   let i = 0
@@ -220,6 +231,12 @@ export function iastToDevanagari(text: string): string | null {
       i++
       continue
     }
+    // 词间空格（复合词/词组边界）：透传，使多词 IAST 能整体转天城体
+    if (rest[0] === ' ') {
+      toks.push({ kind: 'space' })
+      i++
+      continue
+    }
     // 其它符号（ḥ ṃ '）
     if (OTHER_TO_DEVANAGARI[rest[0]]) {
       toks.push({ kind: 'other', v: rest[0] })
@@ -237,6 +254,8 @@ export function iastToDevanagari(text: string): string | null {
     if (t.kind === 'indep') {
       // 独立元音 token：若上一辅音已消费它则不会走到这里；否则为词首元音
       out.push(IAST_TO_DEVANAGARI_INDEPENDENT_VOWEL[t.v])
+    } else if (t.kind === 'space') {
+      out.push(' ')
     } else if (t.kind === 'other') {
       out.push(OTHER_TO_DEVANAGARI[t.v])
     } else {
@@ -255,10 +274,15 @@ export function iastToDevanagari(text: string): string | null {
         // → 天城体须加 virama（्）表示连写、本辅音不发 inherent a
         out.push(t.cons + VIRAMA)
       } else {
-        // 词尾裸辅音 → 天城体默认发 inherent a，即「辅音 + 无元音符号」，不追加字符
-        out.push(t.cons)
+        // 词尾裸辅音 / 辅音后接空格或符号 → 天城体须加 virama（्）表示「不发 inherent a」。
+        // 反例：vidus 若输出 विदुस（无 virama），回读即成 vidusa —— 连写边界丢失，
+        // SEED 58 形中有 23 形以辅音结尾（smas/āsīt/bhavan/asitum…），此前全部往返不恒等。
+        out.push(t.cons + VIRAMA)
       }
     }
   }
-  return out.join('') || null
+  // 多词输入首尾空格不参与转写，内部空格保留
+  const joined = out.join('').replace(/ +/g, ' ')
+  const trimmed = joined.trim()
+  return trimmed || null
 }
