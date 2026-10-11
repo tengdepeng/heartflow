@@ -178,6 +178,14 @@ export const GREEK_VERB_SEED: GreekVerbParadigm[] = [
       { mood: 'ind', voice: 'act', tense: 'plup', person: '1pl', form: 'εἷμεν' },
       { mood: 'ind', voice: 'act', tense: 'plup', person: '2pl', form: 'εἷτε' },
       { mood: 'ind', voice: 'act', tense: 'plup', person: '3pl', form: 'ἦσαν' },
+      // 不定过去时虚拟式·主动（属格变位 genuine aorist：ᾖ 系，长 η 词干 + εἰ-，Smyth §552）
+      // 属格变位保留了 present 虚拟式的部分词形，故单数人称与 present 段同形
+      // （1sg ᾖ = present 3sg ᾖ、2sg ᾖς = present 2sg ᾖς、3sg ᾖ = present 3sg ᾖ），
+      // present 段先登记 → 反向索引先到先得锁 present。
+      // 为避免同形撞索引与臆造歧义消解，此处只登记 present 未占用的复数人称。
+      { mood: 'sub', voice: 'act', tense: 'aor', person: '1pl', form: 'ᾖμεν' },
+      { mood: 'sub', voice: 'act', tense: 'aor', person: '2pl', form: 'ᾖτε' },
+      { mood: 'sub', voice: 'act', tense: 'aor', person: '3pl', form: 'ᾖσι' },
     ],
   },
   {
