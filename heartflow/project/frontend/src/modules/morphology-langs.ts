@@ -8,8 +8,9 @@
 //   因其 IAST/罗马化与梵语同为拉丁字母、无法凭字符区分）。
 //   依赖 morphology-greek（希腊原生字母，含重音呼吸符）与 morphology-sanskrit（IAST 罗马化），
 //   二者均为纯函数数据驱动，本文件仅做路由与结果归一，零网络零副作用。
-// DEFER（波次② 后续子切片）：罗马化希腊语（transliterated greek）自动识别 / 天城体变体映射 /
-//   易混淆形态标记 UI / 规则录入 UI / 与三维 FSRS·磨耳朵联动。
+//   多解能力：引擎层（希腊 685818a / 梵语 ea5e3535）+ 本路由层 resolveClassicalVerbs 均已落地。
+// DEFER（波次② 后续子切片）：ISO 843 严格变体（罗马化长短元音 ē/ō）/ 希腊重音回填 /
+//   天城体复合词与合体字 / 与 sandhi 串联 / 易混淆形态标记 UI / 规则录入 UI / 与三维 FSRS·磨耳朵联动。
 // ============================================================
 
 /** 古典语引支持的语言标签 */
@@ -60,12 +61,12 @@ export function detectClassicalLanguage(form: string): ClassicalLanguage | null 
 // ============================================================
 
 import {
-  analyzeGreekVerb,
-  analyzeGreekVerbTranslit,
+  analyzeGreekVerbs,
+  analyzeGreekVerbTranslits,
   type GreekVerbAnalysis,
 } from './morphology-greek'
 import {
-  analyzeSanskritVerb,
+  analyzeSanskritVerbs,
   type SanskritVerbAnalysis,
 } from './morphology-sanskrit'
 import { devanagariToIast } from './morphology-sanskrit-devanagari'
@@ -100,47 +101,77 @@ export interface ClassicalVerbResolution {
  * @param form 变形体（原生希腊字母 / 天城体 / IAST 罗马化 / 拉丁字母）
  * @param hintLanguage 可选语言提示：用于罗马化等无法凭字符判别的场景（显式指定 latin/sanskrit 等）
  */
-export function resolveClassicalVerb(
+/**
+ * 统一还原（一形多解）：与 resolveClassicalVerb 同一套路由策略，但返回**全部**候选解读。
+ *
+ * 古典语同形极多（希腊 ᾖ = present 与 aorist 虚拟式、eimi = εἰμί pres 与 εἷμι perf；
+ * 梵语 āsa = 完成时 1sg/3sg/2pl、vidus = 现在时与完成时 3pl），
+ * 单值路由只能给出先到的一条，UI 需要提示「这一形有多种解读」时须用本函数。
+ *
+ * 未命中（含 latin、空串、无 hint 的罗马化）返回空数组，不抛错。
+ */
+export function resolveClassicalVerbs(
   form: string,
   hintLanguage?: ClassicalLanguage,
-): ClassicalVerbResolution | null {
-  if (!form) return null
+): ClassicalVerbResolution[] {
+  if (!form) return []
   const detected = detectClassicalLanguage(form)
   // 粗判别优先；未命中才用调用方提示（罗马化场景）
   const language = detected ?? hintLanguage ?? null
-  if (!language) return null
+  if (!language) return []
 
   if (language === 'greek') {
     // 先试原生希腊字母精确匹配；未命中再试罗马化转写索引（罗马化输入自动识别）
-    const analysis = analyzeGreekVerb(form) ?? analyzeGreekVerbTranslit(form)
-    if (!analysis) return null
-    return {
-      language: 'greek',
-      analysis,
-      citation: analysis.citation,
-      lemma: analysis.lemma,
-      label: greekAnalysisLabel(analysis),
-    }
+    const native = analyzeGreekVerbs(form)
+    const list = native.length > 0 ? native : analyzeGreekVerbTranslits(form)
+    return list.map(toGreekResolution)
   }
 
   if (language === 'sanskrit') {
     // 天城体（Devanagari）输入先转 IAST 再查引擎——引擎词库以 IAST 存储；
     // 已是 IAST 的输入原样查询（转换函数对非天城体返回 null，不影响既有路径）
     const iast = devanagariToIast(form) ?? form
-    const analysis = analyzeSanskritVerb(iast)
-    if (!analysis) return null
-    return {
-      language: 'sanskrit',
-      analysis,
-      citation: analysis.citation,
-      lemma: analysis.root,
-      label: sanskritAnalysisLabel(analysis),
-    }
+    return analyzeSanskritVerbs(iast).map(toSanskritResolution)
   }
 
   // latin：波次① 拉丁引擎走 morphology-irregular，其反向索引不在本模块，
   // 故此处仅按语言上下文透传（由调用方用拉丁引擎自行还原）；不臆造分析结果。
-  return null
+  return []
+}
+
+/**
+ * 统一还原：输入任意古典语动词变形体，自动路由到对应语言引擎并还原。
+ * 同形时返回先登记的那条（与多解改造前行为完全一致，向后兼容）；
+ * 要全部候选请用 resolveClassicalVerbs。
+ */
+export function resolveClassicalVerb(
+  form: string,
+  hintLanguage?: ClassicalLanguage,
+): ClassicalVerbResolution | null {
+  const list = resolveClassicalVerbs(form, hintLanguage)
+  return list.length > 0 ? list[0] : null
+}
+
+/** 希腊分析结果 → 统一还原结果 */
+function toGreekResolution(analysis: GreekVerbAnalysis): ClassicalVerbResolution {
+  return {
+    language: 'greek',
+    analysis,
+    citation: analysis.citation,
+    lemma: analysis.lemma,
+    label: greekAnalysisLabel(analysis),
+  }
+}
+
+/** 梵语分析结果 → 统一还原结果 */
+function toSanskritResolution(analysis: SanskritVerbAnalysis): ClassicalVerbResolution {
+  return {
+    language: 'sanskrit',
+    analysis,
+    citation: analysis.citation,
+    lemma: analysis.root,
+    label: sanskritAnalysisLabel(analysis),
+  }
 }
 
 /** 希腊分析结果 → 归一标签（语态·时态·人称） */

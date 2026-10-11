@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest'
 import {
   detectClassicalLanguage,
   resolveClassicalVerb,
+  resolveClassicalVerbs,
   CLASSICAL_LANGUAGES,
   CLASSICAL_LANGUAGE_LABELS,
   type ClassicalLanguage,
@@ -107,5 +108,63 @@ describe('古典语引 罗马化希腊语自动识别（路由层）', () => {
     expect(resolveClassicalVerb('estí', 'greek')?.citation).toBe('εἰμί')
     // aorist 虚拟式 eltho → ἐλθω「去」
     expect(resolveClassicalVerb('eltho', 'greek')?.citation).toBe('εἶμι')
+  })
+
+  it('resolveClassicalVerbs 一形多解：梵语 āsa 三解（完成时 1sg/3sg/2pl 同形）', () => {
+    const list = resolveClassicalVerbs('āsa', 'sanskrit')
+    expect(list).toHaveLength(3)
+    expect(list.every((r) => r.language === 'sanskrit')).toBe(true)
+    expect(list.every((r) => r.lemma === 'as')).toBe(true)
+    expect(list.map((r) => r.label).sort()).toEqual([
+      'ind·para·perf·1·sg',
+      'ind·para·perf·2·pl',
+      'ind·para·perf·3·sg',
+    ])
+    // 单值接口仍取先登记的一条（向后兼容，行为与改造前一致）
+    expect(resolveClassicalVerb('āsa', 'sanskrit')?.label).toBe('ind·para·perf·1·sg')
+  })
+
+  it('resolveClassicalVerbs 一形多解：梵语 vidus 跨时态两解（现在时 3pl 与完成时 3pl）', () => {
+    const list = resolveClassicalVerbs('vidus', 'sanskrit')
+    expect(list).toHaveLength(2)
+    expect(list.map((r) => r.label).sort()).toEqual(['ind·para·perf·3·pl', 'ind·para·pres·3·pl'])
+    expect(list.every((r) => r.lemma === 'vid')).toBe(true)
+  })
+
+  it('resolveClassicalVerbs 一形多解：希腊 ᾖ 含 present 与 aorist 两种解读', () => {
+    const list = resolveClassicalVerbs('ᾖ')
+    expect(list.length).toBeGreaterThan(1)
+    expect(list.every((r) => r.language === 'greek')).toBe(true)
+    const tenses = list.map((r) => (r.analysis as { tense: string }).tense)
+    expect(tenses).toContain('pres')
+    expect(tenses).toContain('aor')
+  })
+
+  it('resolveClassicalVerbs 罗马化多解：eimi 落三解（εἰμί 现在时/完成时 + εἶμι「去」）', () => {
+    // 罗马化丢重音：εἰμί（现在时 1sg）、εἰμί 的完成时 1sg（词形 εἷμι）、mi-动词 εἶμι「去」三者同键。
+    const list = resolveClassicalVerbs('eimi', 'greek')
+    expect(list).toHaveLength(3)
+    const cites = list.map((r) => r.citation)
+    expect(cites).toContain('εἰμί')
+    expect(cites).toContain('εἶμι')
+    const eimiTenses = list
+      .filter((r) => r.citation === 'εἰμί')
+      .map((r) => (r.analysis as { tense: string }).tense)
+    expect(eimiTenses.sort()).toEqual(['perf', 'pres'])
+  })
+
+  it('resolveClassicalVerbs 天城体多解：अस्ति 走天城体→IAST 后仍只有一解（不虚增）', () => {
+    const list = resolveClassicalVerbs('अस्ति')
+    expect(list).toHaveLength(1)
+    expect(list[0].language).toBe('sanskrit')
+    expect(list[0].citation).toBe('as')
+  })
+
+  it('resolveClassicalVerbs 未命中与边界返回空数组（不抛错、不臆造）', () => {
+    expect(resolveClassicalVerbs('')).toEqual([])
+    expect(resolveClassicalVerbs('ψψψ')).toEqual([]) // 希腊字母但不在词库
+    expect(resolveClassicalVerbs('sum', 'latin')).toEqual([]) // latin 不代劳
+    expect(resolveClassicalVerbs('asti')).toEqual([]) // 无 hint 的罗马化 → 不臆造
+    expect(resolveClassicalVerbs('asti', 'sanskrit')).toHaveLength(1) // 唯一形不虚增
   })
 })
