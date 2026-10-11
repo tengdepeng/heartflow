@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest'
 import {
   generateSanskritVerb,
   analyzeSanskritVerb,
+  analyzeSanskritVerbs,
   SANSKRIT_VERB_SEED,
   SANSKRIT_NUMBER_LABELS,
   SANSKRIT_VOICE_LABELS,
@@ -14,9 +15,9 @@ describe('古典语引 梵语动词引擎（波次② √as/√bhū/√kṛ/√v
     expect(SANSKRIT_VERB_SEED.map((p) => p.root)).toEqual(['as', 'bhū', 'kṛ', 'vid'])
   })
 
-  it('generateSanskritVerb 产出全部显式形态（46 形）', () => {
+  it('generateSanskritVerb 产出全部显式形态（58 形，含 √as/√vid 完成时）', () => {
     const all: SanskritVerbForm[] = SANSKRIT_VERB_SEED.flatMap((p) => generateSanskritVerb(p))
-    expect(all).toHaveLength(46)
+    expect(all).toHaveLength(58)
     // 代表性：√as 现在直陈 3sg
     const as3 = all.find(
       (f) =>
@@ -46,6 +47,45 @@ describe('古典语引 梵语动词引擎（波次② √as/√bhū/√kṛ/√v
   it('analyzeSanskritVerb 大小写不敏感（IAST 罗马化小写存储）', () => {
     expect(analyzeSanskritVerb('ASTI')?.root).toBe('as')
     expect(analyzeSanskritVerb('Bhavati')?.root).toBe('bhū')
+  })
+
+  it('analyzeSanskritVerbs 一形多解：āsa 三解（完成时 1sg / 3sg / 2pl 同形）', () => {
+    // 梵语完成时词尾：1sg 与 3sg 同为 -a，2pl 亦为 -a；√as 完成时 ās+a 三处同形，
+    // 这是教科书级同形例，单值索引只能保留先到的一条，故必须走多解。
+    const list = analyzeSanskritVerbs('āsa')
+    expect(list).toHaveLength(3)
+    expect(list.map((a) => `${a.tense}/${a.purusha}/${a.number}`).sort()).toEqual([
+      'perf/1/sg',
+      'perf/2/pl',
+      'perf/3/sg',
+    ])
+    expect(list.every((a) => a.root === 'as')).toBe(true)
+    // 单值查询仍返回先登记的那条（向后兼容，行为与改造前一致）
+    expect(analyzeSanskritVerb('āsa')?.purusha).toBe('1')
+    expect(analyzeSanskritVerb('āsa')?.number).toBe('sg')
+  })
+
+  it('analyzeSanskritVerbs 一形多解：vidus 跨时态两解（现在时 3pl 与完成时 3pl）', () => {
+    // √vid 第2类(athematic) 现在时 3pl 词尾 -us 与完成时 3pl 词尾 -us 同形。
+    const list = analyzeSanskritVerbs('vidus')
+    expect(list).toHaveLength(2)
+    expect(list.map((a) => a.tense).sort()).toEqual(['perf', 'pres'])
+    expect(list.every((a) => a.root === 'vid')).toBe(true)
+    expect(list.every((a) => a.purusha === '3' && a.number === 'pl')).toBe(true)
+  })
+
+  it('analyzeSanskritVerbs 一形多解：veda 两解（完成时 1sg / 3sg）', () => {
+    const list = analyzeSanskritVerbs('veda')
+    expect(list).toHaveLength(2)
+    expect(list.map((a) => a.purusha).sort()).toEqual(['1', '3'])
+    expect(list.every((a) => a.root === 'vid' && a.tense === 'perf')).toBe(true)
+  })
+
+  it('analyzeSanskritVerbs 未命中与空输入返回空数组（不抛错）', () => {
+    expect(analyzeSanskritVerbs('')).toEqual([])
+    expect(analyzeSanskritVerbs('zzzzz')).toEqual([])
+    // 唯一形仍只有一条，不因改造而虚增
+    expect(analyzeSanskritVerbs('asti')).toHaveLength(1)
   })
 
   it('梵语原生维度标签齐全（双数 dual / 他善·自善·被动）', () => {

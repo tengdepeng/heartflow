@@ -122,6 +122,13 @@ export const SANSKRIT_VERB_SEED: SanskritVerbParadigm[] = [
       { mood: 'ind', voice: 'para', tense: 'impf', purusha: '1', number: 'pl', form: 'āsma' },
       { mood: 'ind', voice: 'para', tense: 'impf', purusha: '2', number: 'pl', form: 'āsta' },
       { mood: 'ind', voice: 'para', tense: 'impf', purusha: '3', number: 'pl', form: 'āsan' },
+      // 完成时直陈·他善（Whitney：āsa 一式三解——1sg/3sg/2pl 同形，梵语经典同形例）
+      { mood: 'ind', voice: 'para', tense: 'perf', purusha: '1', number: 'sg', form: 'āsa' },
+      { mood: 'ind', voice: 'para', tense: 'perf', purusha: '2', number: 'sg', form: 'āsitha' },
+      { mood: 'ind', voice: 'para', tense: 'perf', purusha: '3', number: 'sg', form: 'āsa' },
+      { mood: 'ind', voice: 'para', tense: 'perf', purusha: '1', number: 'pl', form: 'āsima' },
+      { mood: 'ind', voice: 'para', tense: 'perf', purusha: '2', number: 'pl', form: 'āsa' },
+      { mood: 'ind', voice: 'para', tense: 'perf', purusha: '3', number: 'pl', form: 'āsus' },
       // 现在分词（m/f/n）
       { mood: 'ptc', voice: 'para', tense: 'pres', gender: 'm', form: 'san' },
       { mood: 'ptc', voice: 'para', tense: 'pres', gender: 'f', form: 'satī' },
@@ -179,6 +186,13 @@ export const SANSKRIT_VERB_SEED: SanskritVerbParadigm[] = [
       { mood: 'ind', voice: 'para', tense: 'pres', purusha: '1', number: 'pl', form: 'vidmas' },
       { mood: 'ind', voice: 'para', tense: 'pres', purusha: '2', number: 'pl', form: 'vittha' },
       { mood: 'ind', voice: 'para', tense: 'pres', purusha: '3', number: 'pl', form: 'vidus' },
+      // 完成时直陈·他善（√vid 完成时取「现在」义「我知道」；3pl vidus 与现在时 3pl 同形——跨时态同形例）
+      { mood: 'ind', voice: 'para', tense: 'perf', purusha: '1', number: 'sg', form: 'veda' },
+      { mood: 'ind', voice: 'para', tense: 'perf', purusha: '2', number: 'sg', form: 'vettha' },
+      { mood: 'ind', voice: 'para', tense: 'perf', purusha: '3', number: 'sg', form: 'veda' },
+      { mood: 'ind', voice: 'para', tense: 'perf', purusha: '1', number: 'pl', form: 'vidma' },
+      { mood: 'ind', voice: 'para', tense: 'perf', purusha: '2', number: 'pl', form: 'vida' },
+      { mood: 'ind', voice: 'para', tense: 'perf', purusha: '3', number: 'pl', form: 'vidus' },
       // 现在分词
       { mood: 'ptc', voice: 'para', tense: 'pres', gender: 'm', form: 'vidvan' },
       { mood: 'ptc', voice: 'para', tense: 'pres', gender: 'f', form: 'viduṣī' },
@@ -189,23 +203,41 @@ export const SANSKRIT_VERB_SEED: SanskritVerbParadigm[] = [
   },
 ]
 
-let sanskritFormIndex: Map<string, SanskritVerbAnalysis> | null = null
+let sanskritFormIndex: Map<string, SanskritVerbAnalysis[]> | null = null
 
-function buildSanskritFormIndex(): Map<string, SanskritVerbAnalysis> {
-  const idx = new Map<string, SanskritVerbAnalysis>()
+function buildSanskritFormIndex(): Map<string, SanskritVerbAnalysis[]> {
+  const idx = new Map<string, SanskritVerbAnalysis[]>()
   for (const p of SANSKRIT_VERB_SEED) {
     for (const f of generateSanskritVerb(p)) {
-      if (!idx.has(f.form)) {
-        idx.set(f.form, {
-          root: f.root,
-          citation: f.citation,
-          mood: f.mood,
-          voice: f.voice,
-          tense: f.tense,
-          purusha: f.purusha,
-          number: f.number,
-          gender: f.gender,
-        })
+      const analysis: SanskritVerbAnalysis = {
+        root: f.root,
+        citation: f.citation,
+        mood: f.mood,
+        voice: f.voice,
+        tense: f.tense,
+        purusha: f.purusha,
+        number: f.number,
+        gender: f.gender,
+      }
+      // 键统一 NFC：IAST/天城体的预组合与分解写法视觉相同但码位不同，
+      // 不归一会把同形拆成两个键，导致多解虚增、单词查词漏解。
+      const key = f.form.normalize('NFC')
+      const list = idx.get(key)
+      if (list) {
+        // 去重后追加（同一词形的同一组语法属性只留一条），而非先到先得覆盖
+        const dup = list.some(
+          (a) =>
+            a.root === analysis.root &&
+            a.mood === analysis.mood &&
+            a.voice === analysis.voice &&
+            a.tense === analysis.tense &&
+            a.purusha === analysis.purusha &&
+            a.number === analysis.number &&
+            a.gender === analysis.gender,
+        )
+        if (!dup) list.push(analysis)
+      } else {
+        idx.set(key, [analysis])
       }
     }
   }
@@ -242,13 +274,26 @@ export function generateSanskritVerb(entry: SanskritVerbParadigm): SanskritVerbF
 }
 
 /**
+ * 反向还原（一形多解）：输入任意梵语变形体，返回库内**全部**候选分析。
+ * 梵语同形极多（如 veda = 完成时 1sg/3sg；vidus = 现在时 3pl 与完成时 3pl），
+ * 单值查询只能保留先到的一条，UI 需要提示「这一形有多种解读」时用本函数。
+ * 大小写不敏感（库内以 IAST 小写存储）；未命中返回空数组。
+ */
+export function analyzeSanskritVerbs(form: string): SanskritVerbAnalysis[] {
+  if (!form) return []
+  if (!sanskritFormIndex) sanskritFormIndex = buildSanskritFormIndex()
+  return sanskritFormIndex.get(form.trim().toLowerCase().normalize('NFC')) ?? []
+}
+
+/**
  * 反向还原：输入任意梵语变形体（IAST 罗马化或天城体），在种子词库内定位 root + 语法属性。
  * 大小写不敏感（库内以 IAST 小写存储）。
+ * 注：同形时返回先登记的那条（与改造前行为完全一致，向后兼容）；要全部候选请用 analyzeSanskritVerbs。
  */
 export function analyzeSanskritVerb(form: string): SanskritVerbAnalysis | null {
   if (!form) return null
-  if (!sanskritFormIndex) sanskritFormIndex = buildSanskritFormIndex()
-  return sanskritFormIndex.get(form.trim().toLowerCase()) ?? null
+  const list = analyzeSanskritVerbs(form)
+  return list.length > 0 ? list[0] : null
 }
 
 /** 别名，语义等价（查词弹层/词库接入时统一用 analyzeSanskritVerb） */

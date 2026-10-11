@@ -529,7 +529,7 @@ function buildGreekFormIndex(): Map<string, GreekVerbAnalysis[]> {
         )
         if (!dup) list.push(analysis)
       } else {
-        idx.set(f.form, [analysis])
+        idx.set(key, [analysis])
       }
     }
   }
