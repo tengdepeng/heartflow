@@ -67,9 +67,23 @@ describe('古典语引 跨引擎统一路由（波次② 判别联动）', () =>
     expect(r.label).toContain('pres') // 梵语现在时 tense 值（与希腊同构枚举）
   })
 
-  it('「文字判别到语言」与「引擎精确还原」是两层：天城体判为 sanskrit 但库内 IAST 存故返 null', () => {
+  it('天城体输入：先转 IAST 再查梵语引擎，故能命中真实词形', () => {
+    // 文字判别命中 sanskrit，且天城体经 IAST 映射后命中引擎词库
     expect(detectClassicalLanguage('अस्ति')).toBe('sanskrit')
-    expect(resolveClassicalVerb('अस्ति')).toBeNull()
+    const r = resolveClassicalVerb('अस्ति') as ClassicalVerbResolution
+    expect(r.language).toBe('sanskrit')
+    expect(r.citation).toBe('as')
+    expect(r.label).toContain('pres')
+    // 更多天城体真实词形（√bhū/√kṛ/√vid）
+    expect((resolveClassicalVerb('भवति') as ClassicalVerbResolution).citation).toBe('bhū')
+    expect((resolveClassicalVerb('करोति') as ClassicalVerbResolution).citation).toBe('kṛ')
+    expect((resolveClassicalVerb('वेद्मि') as ClassicalVerbResolution).citation).toBe('vid')
+    expect((resolveClassicalVerb('वेत्ति') as ClassicalVerbResolution).citation).toBe('vid')
+  })
+
+  it('天城体字形在词库外时仍返 null（不臆造还原）', () => {
+    // 天城体但非引擎词库形态
+    expect(resolveClassicalVerb('अहम्')).toBeNull()
   })
 
   it('拉丁语不代劳（latin 反向索引在 morphology-irregular，本模块不臆造分析结果）', () => {

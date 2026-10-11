@@ -67,6 +67,7 @@ import {
   analyzeSanskritVerb,
   type SanskritVerbAnalysis,
 } from './morphology-sanskrit'
+import { devanagariToIast } from './morphology-sanskrit-devanagari'
 
 /** 跨引擎统一的动词还原结果（把希腊/梵语各自的语法维度归一到一块） */
 export interface ClassicalVerbResolution {
@@ -90,6 +91,8 @@ export interface ClassicalVerbResolution {
  * 2. 粗判别命中 → 委派对应引擎的 analyze* 精确还原（大小写不敏感，库内带重音小写存储）。
  * 3. 粗判别未命中（拉丁字母 / 罗马化 / 空串）→ 若调用方显式传入 hintLanguage 则按 hint 委派；
  *    否则返回 null——罗马化转写（如 IAST梵语、拉丁语）无法凭字符区分语言，须由调用方携带语言上下文。
+ * 4. 命中 sanskrit 时，若输入是天城体（Devanagari）则先转 IAST 再查引擎（引擎词库以 IAST 存储），
+ *    使天城体书写/输入也能定位形态；IAST 输入原样查询（见 morphology-sanskrit-devanagari）。
  *
  * @param form 变形体（原生希腊字母 / 天城体 / IAST 罗马化 / 拉丁字母）
  * @param hintLanguage 可选语言提示：用于罗马化等无法凭字符判别的场景（显式指定 latin/sanskrit 等）
@@ -117,7 +120,10 @@ export function resolveClassicalVerb(
   }
 
   if (language === 'sanskrit') {
-    const analysis = analyzeSanskritVerb(form)
+    // 天城体（Devanagari）输入先转 IAST 再查引擎——引擎词库以 IAST 存储；
+    // 已是 IAST 的输入原样查询（转换函数对非天城体返回 null，不影响既有路径）
+    const iast = devanagariToIast(form) ?? form
+    const analysis = analyzeSanskritVerb(iast)
     if (!analysis) return null
     return {
       language: 'sanskrit',

@@ -1,0 +1,89 @@
+import { describe, it, expect } from 'vitest'
+import {
+  devanagariToIast,
+  iastToDevanagari,
+} from '../morphology-sanskrit-devanagari'
+
+describe('古典语引 梵语 IAST ↔ 天城体变体映射（波次②）', () => {
+  it('IAST → 天城体：梵语引擎真实词形（√as/√bhū/√kṛ/√vid 全部代表形）', () => {
+    expect(iastToDevanagari('asti')).toBe('अस्ति')
+    expect(iastToDevanagari('asmi')).toBe('अस्मि')
+    expect(iastToDevanagari('bhavati')).toBe('भवति')
+    expect(iastToDevanagari('bhavāmi')).toBe('भवामि')
+    expect(iastToDevanagari('karoti')).toBe('करोति')
+    expect(iastToDevanagari('karomi')).toBe('करोमि')
+    expect(iastToDevanagari('vedmi')).toBe('वेद्मि')
+    expect(iastToDevanagari('vetti')).toBe('वेत्ति')
+  })
+
+  it('天城体 → IAST：逆向还原同一批词形', () => {
+    expect(devanagariToIast('अस्ति')).toBe('asti')
+    expect(devanagariToIast('अस्मि')).toBe('asmi')
+    expect(devanagariToIast('भवति')).toBe('bhavati')
+    expect(devanagariToIast('भवामि')).toBe('bhavāmi')
+    expect(devanagariToIast('करोति')).toBe('karoti')
+    expect(devanagariToIast('करोमि')).toBe('karomi')
+    expect(devanagariToIast('वेद्मि')).toBe('vedmi')
+    expect(devanagariToIast('वेत्ति')).toBe('vetti')
+  })
+
+  it('双码点单元音 ai/au：依附辅音时用元音符号，词首时用独立元音', () => {
+    // 辅音 + ai/au → 元音符号（कै/नौ）
+    expect(iastToDevanagari('kai')).toBe('कै')
+    expect(iastToDevanagari('nau')).toBe('नौ')
+    expect(devanagariToIast('कै')).toBe('kai')
+    expect(devanagariToIast('नौ')).toBe('nau')
+    // 词首独立 ai/au → 独立元音（ऐ/औ）
+    expect(iastToDevanagari('ai')).toBe('ऐ')
+    expect(iastToDevanagari('au')).toBe('औ')
+    expect(devanagariToIast('ऐ')).toBe('ai')
+    expect(devanagariToIast('औ')).toBe('au')
+  })
+
+  it('辅音簇（virama 连写）：IAST 连续辅音 → 天城体加 virama', () => {
+    // asti 的 st 辅音簇 → स् 不发 inherent a
+    expect(iastToDevanagari('asti')).toBe('अस्ति')
+    expect(devanagariToIast('अस्ति')).toBe('asti')
+    // क्रमेत = क्-र-मे-त → krameta（末尾 त 发 inherent a）
+    expect(iastToDevanagari('krameta')).toBe('क्रमेत')
+    expect(devanagariToIast('क्रमेत')).toBe('krameta')
+  })
+
+  it('inherent a 规则：无元音辅音默认发 a（词尾），辅音簇则 virama', () => {
+    // vetti 中 t 结尾带元音 i；karoti 中 k/r/o 显式元音
+    expect(iastToDevanagari('karoti')).toBe('करोति')
+    // IAST 的 'a'（inherent）对应天城体「辅音 + 无元音符号」=裸辅音；
+    // 而天城体 'का' 的 ā 是长元音符号，对应 IAST 'kā'（非 'ka'）
+    expect(iastToDevanagari('ka')).toBe('क')
+    expect(devanagariToIast('क')).toBe('ka')
+    expect(iastToDevanagari('kā')).toBe('का')
+    expect(devanagariToIast('का')).toBe('kā')
+  })
+
+  it('长元音/长 ī：ā/ī 等元音符号映射', () => {
+    expect(iastToDevanagari('ā')).toBe('आ')
+    expect(iastToDevanagari('bhavāmi')).toBe('भवामि')
+    expect(devanagariToIast('भवामि')).toBe('bhavāmi')
+    // ṛ 独立元音
+    expect(iastToDevanagari('ṛ')).toBe('ऋ')
+    expect(devanagariToIast('ऋ')).toBe('ṛ')
+  })
+
+  it('往返一致性：IAST → 天城体 → IAST 恒等（真实词库代表形全绿）', () => {
+    const words = ['asti', 'asmi', 'vedmi', 'vetti', 'bhavati', 'karoti', 'karomi', 'bhavāmi', 'krameta']
+    for (const w of words) {
+      const dev = iastToDevanagari(w)
+      expect(dev).not.toBeNull()
+      expect(devanagariToIast(dev!)).toBe(w)
+    }
+  })
+
+  it('边界：空串/非目标文字/未收录字符返回 null（不臆造）', () => {
+    expect(iastToDevanagari('')).toBeNull()
+    expect(devanagariToIast('')).toBeNull()
+    // 未收录的 IAST 字符（如 x/y 外的符号 $）
+    expect(iastToDevanagari('xyz$')).toBeNull()
+    // 非天城体输入（纯拉丁）→ 无法转换
+    expect(devanagariToIast('abc')).toBeNull()
+  })
+})
