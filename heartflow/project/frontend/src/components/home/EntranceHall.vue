@@ -118,7 +118,7 @@
 
 <script setup lang="ts">
 import { ref, computed, onMounted, onUnmounted } from 'vue'
-import { storage } from '../../engine/storage'
+import { storage, trackStorage } from '../../engine/storage'
 import { getLocalDateKey } from '../../utils/time'
 
 const emit = defineEmits<{
@@ -174,6 +174,7 @@ function loadTodayMood() {
 
 // ---- 近 7 日心情趋势（接通真实情绪时间线）----
 const weekMoodTrend = computed(() => {
+  trackStorage()
   const emotions = storage.getEmotions()
   const weekAgo = new Date()
   weekAgo.setDate(weekAgo.getDate() - 6)
@@ -228,6 +229,7 @@ let timerInterval: ReturnType<typeof setInterval> | null = null
 
 // ---- 出门提醒 ----
 const leaveReminder = computed(() => {
+  trackStorage()
   const sessions = storage.getSessions()
   const activeSession = sessions.find(
     (s) => s.status === 'focusing' || s.status === 'paused',
@@ -263,11 +265,13 @@ function isToday(iso?: string | null): boolean {
 }
 
 const todayNoteCount = computed(() => {
+  trackStorage()
   const notes = storage.getNotes()
   return notes.filter((n) => isToday(n.createdAt)).length
 })
 
 const todayFocusMinutes = computed(() => {
+  trackStorage()
   const sessions = storage.getSessions()
   return sessions
     .filter((s) => isToday(s.startedAt))
@@ -275,6 +279,7 @@ const todayFocusMinutes = computed(() => {
 })
 
 const todayEmotionCount = computed(() => {
+  trackStorage()
   const emotions = storage.getEmotions()
   return emotions.filter((e) => isToday(e.createdAt)).length
 })

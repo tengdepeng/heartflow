@@ -31,7 +31,7 @@
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import { storage } from '../engine/storage'
+import { storage, trackStorage } from '../engine/storage'
 
 const props = withDefaults(defineProps<{
   days?: number
@@ -43,6 +43,7 @@ const hourLabels = ['0', '3', '6', '9', '12', '15', '18', '21']
 
 // 构建热力图数据
 const cells = computed(() => {
+  trackStorage()
   const sessions = storage.getSessions().filter(s => s.status === 'completed' || s.status === 'interrupted')
   const now = new Date()
   const result: { color: string; title: string }[] = []

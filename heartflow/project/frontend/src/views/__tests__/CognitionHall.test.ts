@@ -12,6 +12,9 @@ const mockGetKV = vi.fn((key: string, def: any) => mockStore[key] ?? def)
 const mockSetKV = vi.fn((key: string, val: any) => { mockStore[key] = val })
 
 vi.mock('../../engine/storage', () => ({
+  // trackStorage：组件里 computed 用它建立存储依赖边（见 engine/storage.ts）。
+  // mock 掉 storage 后无需真实依赖边，但导出必须存在。
+  trackStorage: () => {},
   storage: {
     getSessions: (...args: any[]) => (mockGetSessions as any)(...args),
     getKV: (...args: any[]) => (mockGetKV as any)(...args),

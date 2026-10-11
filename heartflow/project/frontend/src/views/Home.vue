@@ -132,7 +132,7 @@ import { useTimer } from '../resonance/bridges/timer'
 import { useConstitution } from '../resonance/bridges/constitution'
 import { useConfig } from '../resonance/bridges/config'
 import { useRuntimeState } from '../resonance/bridges/runtime'
-import { storage } from '../engine/storage'
+import { storage, trackStorage } from '../engine/storage'
 import { formatTimerClock } from '../engine/timer'
 import { useEmotion } from '../resonance/bridges/emotion'
 import { useAnchorBridge } from '../resonance/bridges/anchor'
@@ -295,6 +295,7 @@ const moodMap: Record<string, string> = {
 const latestEmotion = computed(() => emotion.records.value[0])
 const pendingAnchors = computed(() => anchor.todayAnchors.value.filter(item => !item.done))
 const totalFocusMinutes = computed(() => {
+  trackStorage()
   // ⚠️ 今日专注按本地日历日；completedAt 是 UTC ISO 串，用 startsWith 前缀匹配会漏掉凌晨记录。
   const today = getLocalDateKey()
   return storage.getSessions()

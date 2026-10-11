@@ -8,6 +8,9 @@ import { mount } from '@vue/test-utils'
 const mockGetSessions = vi.fn()
 
 vi.mock('../../engine/storage', () => ({
+  // 组件里computed 会调 trackStorage() 建立存储依赖边（见 engine/storage.ts）。
+  // mock 掉 storage 后无需真实依赖边，但导出必须存在，否则 import 拿到 undefined。
+  trackStorage: () => {},
   storage: {
     getSessions: (...args: any[]) => mockGetSessions(...args),
   },

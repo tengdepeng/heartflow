@@ -480,7 +480,7 @@
 import RoomLayout from '../components/RoomLayout.vue'
 import EmptyState from '../components/EmptyState.vue'
 import { ref, reactive, computed, onMounted, watch } from 'vue'
-import { storage } from '../engine/storage'
+import { storage, trackStorage } from '../engine/storage'
 import { useGoal } from '../modules/goal'
 import { DOMAIN_LABELS, DOMAIN_COLORS, STATUS_LABELS } from '../modules/goal/types'
 import type { GoalTier, GoalStatus, Goal } from '../modules/goal/types'
@@ -621,6 +621,8 @@ const wealthGoal = ref(0)
 const wealthTarget = light.wealthTarget
 const wealthCurrent = computed(() => {
   try {
+    // trackStorage：建立存储依赖边，否则记账变化后这里的净值不会刷新。
+    trackStorage()
     const l = storage.getKV<any[]>('hf:ledger', [])
     const inc = l.filter((r: any) => r.type === 'income').reduce((a: number, r: any) => a + (r.amount || 0), 0)
     const exp = l.filter((r: any) => r.type === 'expense').reduce((a: number, r: any) => a + (r.amount || 0), 0)

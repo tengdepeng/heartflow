@@ -6,7 +6,7 @@ import { ref, computed } from 'vue'
 import type { TimeCrystal } from '../../types'
 import type { CanvasLayoutMode, CanvasCrystal, GravityConfig, CanvasState } from './types'
 import { DEFAULT_GRAVITY_CONFIG } from './types'
-import { storage } from '../../engine/storage'
+import { storage, trackStorage } from '../../engine/storage'
 
 export type { CanvasLayoutMode, CanvasCrystal, GravityConfig, CanvasState } from './types'
 
@@ -163,6 +163,7 @@ export function useCanvasRoom() {
 
   /** 选中的结晶关联的 session */
   const selectedSession = computed(() => {
+    trackStorage()
     const c = selectedCrystal.value
     if (!c) return null
     return storage.getSessions().find(s => s.id === c.sessionId) ?? null

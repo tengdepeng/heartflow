@@ -134,7 +134,7 @@
 <script setup lang="ts">
 import { getLocalDateKey } from '../../utils/time'
 import { computed, ref, onMounted } from 'vue'
-import { storage } from '../../engine/storage'
+import { storage, trackStorage } from '../../engine/storage'
 
 const emit = defineEmits<{
   navigate: [roomId: string]
@@ -232,6 +232,7 @@ function navigateTo(roomId: string) {
 
 // ---- 近 7 日餐食数（真实数据联动）----
 const weekMealCount = computed(() => {
+  trackStorage()
   const all = storage.getKV<MealEntry[]>('hf:home:meals', [])
   const weekAgo = new Date()
   weekAgo.setDate(weekAgo.getDate() - 6)

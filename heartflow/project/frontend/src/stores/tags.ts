@@ -5,7 +5,7 @@
 
 import { defineStore } from 'pinia'
 import { ref, computed } from 'vue'
-import { storage } from '../engine/storage'
+import { storage, trackStorage } from '../engine/storage'
 import type { TagCategory } from '../types'
 
 /** 标签颜色映射 */
@@ -28,6 +28,7 @@ export const useTagsStore = defineStore('tags', () => {
 
   /** 所有标签（含从数据中提取的） */
   const allTags = computed(() => {
+    trackStorage()
     const set = new Set(customTags.value)
     // 从笔记中提取
     for (const n of storage.getNotes()) {

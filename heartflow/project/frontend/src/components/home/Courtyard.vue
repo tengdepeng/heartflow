@@ -283,7 +283,7 @@
 
 <script setup lang="ts">
 import { ref, computed, onMounted } from 'vue'
-import { storage } from '../../engine/storage'
+import { storage, trackStorage } from '../../engine/storage'
 import { useBodyBridge } from '../../modules/body'
 import { getLocalDateKey } from '../../utils/time'
 
@@ -292,10 +292,15 @@ const emit = defineEmits<{
 }>()
 
 // ---- 记忆藏量（真实数据联动）----
-const vaultNoteCount = computed(
-  () => (storage.getNotes?.() ?? []).filter((n: any) => !n.archived).length,
-)
-const vaultCrystalCount = computed(() => (storage.getCrystals?.() ?? []).length)
+// trackStorage() 必须写在 getter 内，否则 computed 永久缓存（数字不刷新且零报错）。
+const vaultNoteCount = computed(() => {
+  trackStorage()
+  return (storage.getNotes?.() ?? []).filter((n: any) => !n.archived).length
+})
+const vaultCrystalCount = computed(() => {
+  trackStorage()
+  return (storage.getCrystals?.() ?? []).length
+})
 
 // ---- 氛围光色 ----
 const AMBIENT_COLOR = '#d8e8c8' // 5000K 自然光

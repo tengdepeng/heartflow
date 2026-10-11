@@ -93,7 +93,7 @@
 <script setup lang="ts">
 import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { getLocalDateKey } from '../../utils/time'
-import { storage } from '../../engine/storage'
+import { storage, trackStorage } from '../../engine/storage'
 
 const emit = defineEmits<{
   (e: 'navigate', roomId: string): void
@@ -155,6 +155,7 @@ function removeMoment(idx: number) {
 
 // ---- 今日思绪（真实笔记数据）----
 const todayNoteCount = computed(() => {
+  trackStorage()
   const notes = storage.getNotes()
   const today = getLocalDateKey()
   return notes.filter((n: { createdAt?: string }) => !!n.createdAt && getLocalDateKey(new Date(n.createdAt)) === today).length

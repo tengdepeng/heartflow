@@ -11,6 +11,9 @@ const mockGetKV = vi.fn((_key: string, def: any) => mockStore[_key] ?? def)
 const mockSetKV = vi.fn((key: string, val: any) => { mockStore[key] = val })
 
 vi.mock('../../engine/storage', () => ({
+  // 组件里computed 会调 trackStorage() 建立存储依赖边（见 engine/storage.ts）。
+  // mock 掉 storage 后无需真实依赖边，但导出必须存在，否则 import 拿到 undefined。
+  trackStorage: () => {},
   storage: {
     getKV: (...args: any[]) => (mockGetKV as any)(...args),
     setKV: (...args: any[]) => (mockSetKV as any)(...args),

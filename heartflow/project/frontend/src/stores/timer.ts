@@ -6,7 +6,7 @@ import { defineStore } from 'pinia'
 import { ref, computed } from 'vue'
 import type { FocusSession, FocusMode } from '../types'
 import { createSession, startSession, pauseSession, resumeSession, completeSession, interruptSession, calcProgress, formatTimerClock } from '../engine/timer'
-import { storage } from '../engine/storage'
+import { storage, trackStorage } from '../engine/storage'
 import { isTargetActive } from '../engine/constitution-effect'
 import { completeWithCrystal } from '../modules/crystal'
 import { autoCheckInFocusHabits } from '../modules/discipline/focus-habit-bridge'
@@ -47,6 +47,7 @@ export const useTimerStore = defineStore('timer', () => {
   // 口径：completedAt 存的是 UTC ISO 时间戳（engine/timer.ts createSession/completeSession），
   // 故「今日边界」与「记录边界」须同取本地日历日键，否则东八区 00:00–08:00 会将本地今日误判为 UTC 昨日。
   const todayCompletedCount = computed(() => {
+    trackStorage()
     const today = getLocalDateKey(new Date())
     return storage.getSessions().filter(s =>
       s.status === 'completed' && s.completedAt && getLocalDateKey(new Date(s.completedAt)) === today

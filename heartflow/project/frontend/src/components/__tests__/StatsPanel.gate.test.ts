@@ -11,6 +11,9 @@ const mockGetSessions = vi.fn()
 const mockGetCrystals = vi.fn()
 
 vi.mock('../../engine/storage', () => ({
+  // trackStorage：组件里 computed 用它建立存储依赖边（见 engine/storage.ts）。
+  // mock 掉 storage 后无需真实依赖边，但导出必须存在。
+  trackStorage: () => {},
   storage: {
     getSessions: (...args: any[]) => mockGetSessions(...args),
     getCrystals: (...args: any[]) => mockGetCrystals(...args),

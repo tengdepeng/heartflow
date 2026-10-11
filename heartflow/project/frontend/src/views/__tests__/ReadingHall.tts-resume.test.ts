@@ -12,6 +12,9 @@ const mockGetKV = vi.fn((_key: string, def: any) => mockStore[_key] ?? def)
 const mockSetKV = vi.fn((key: string, val: any) => { mockStore[key] = val })
 
 vi.mock('../../engine/storage', () => ({
+  // 组件里computed 会调 trackStorage() 建立存储依赖边（见 engine/storage.ts）。
+  // mock 掉 storage 后无需真实依赖边，但导出必须存在，否则 import 拿到 undefined。
+  trackStorage: () => {},
   storage: {
     getKV: (...args: any[]) => (mockGetKV as any)(...args),
     setKV: (...args: any[]) => (mockSetKV as any)(...args),
@@ -82,14 +85,20 @@ async function getWrapper() {
 }
 
 // 切到书架 → 打开有正文的书 → 进入书卷 tab 的沉浸阅读器 + 听书面板
-async function openSeededBook(wrapper: any) {
-  const tabs = wrapper.findAll('.rh-tab')
-  await tabs[5].trigger('click')
-  await wrapper.vm.$nextTick()
-  await wrapper.find('.bsf-read').trigger('click')
-  await wrapper.vm.$nextTick()
-  await wrapper.vm.$nextTick()
-}
+  async function openSeededBook(wrapper: any) {
+    const tabs = wrapper.findAll('.rh-tab')
+    await tabs[5].trigger('click')
+    await wrapper.vm.$nextTick()
+    // 入口守卫：「打开阅读」按钮不存在 ⇒ 后面全部操作都是空转，
+    // 而空转不会报错，只会静默产生假绿。必须在这里就断言出来。
+    const readBtn = wrapper.find('.bsf-read')
+    expect(readBtn.exists(), '书架应渲染「打开阅读」按钮').toBe(true)
+    await readBtn.trigger('click')
+    await wrapper.vm.$nextTick()
+    await wrapper.vm.$nextTick()
+    // 阅读器必须真的挂上了，否则后续 .ird-* 查询全是空数组
+    expect(wrapper.find('.reading-area').exists(), '应进入沉浸阅读器').toBe(true)
+  }
 
 describe('ReadingHall · 读↔听续接（INCR-526）', () => {
   beforeEach(() => {
@@ -167,11 +176,22 @@ describe('ReadingHall · 读↔听续接（INCR-526）', () => {
   // 长正文：确保翻页模式分多页，页码导航可用
   const LONG_TEXT = Array.from({ length: 40 }, (_, i) => `第${i}段` + '字'.repeat(200)).join('\n')
   // 切到翻页模式并翻到下一页（触发阅读器 progress 回声）
+  //
+  // ⚠️ 必须按**文本**定位「下一页」，不能用 navs[navs.length - 1]。
+  // ImmersiveReaderPanel 的 .ird-nav 实测有三个：上一页 | 下一页 | 查词
+  //（查词是 `ird-nav ird-dict-btn`），取最后一个会点开查词弹层而不是翻页。
+  // 更阴的是**它不报错**：翻页没发生 → 不发 progress → 存储不被回写，
+  // 断言「值没变」的用例会假绿，断言「值该变」的用例会莫名失败。
   async function turnReaderPage(wrapper: any) {
     await wrapper.findAll('.ird-mode')[0].trigger('click')
     await wrapper.vm.$nextTick()
-    const navs = wrapper.findAll('.ird-nav')
-    await navs[navs.length - 1].trigger('click')
+    const nextBtn = wrapper
+      .findAll('.ird-nav')
+      .find((b: any) => b.text().trim() === '下一页')
+    expect(nextBtn, '应存在「下一页」按钮').toBeTruthy()
+    expect(nextBtn.attributes('disabled'), '「下一页」不应被禁用（需有多页）').toBeUndefined()
+    await nextBtn.trigger('click')
+    await wrapper.vm.$nextTick()
     await wrapper.vm.$nextTick()
   }
 
@@ -187,8 +207,13 @@ describe('ReadingHall · 读↔听续接（INCR-526）', () => {
     await wrapper.vm.$nextTick()
     await turnReaderPage(wrapper)
 
+    // 咬合力断言：确认「翻页真的发生了」。缺这一条时，本用例在空转下
+    // 也会通过（值恰好等于初始状态），变成测不出任何东西的假绿。
+    const indicator = wrapper.find('.ird-indicator').text()
+    expect(indicator.trim().split('/')[0].trim(), '页码应已翻到第 2 页').not.toBe('1')
+
+    // 跟读开启时，阅读器回声不得把 lastChunkOffset 抹平为段首
     const saved = JSON.parse(mockStore['hf:reading:books'])
-    expect(saved[0].lastPosition).toBe(0)
     expect(saved[0].lastChunkOffset).toBe(1)
   })
 

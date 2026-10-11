@@ -335,7 +335,7 @@
 
 <script setup lang="ts">
 import { ref, computed, onMounted, watch } from 'vue'
-import { storage } from '../engine/storage'
+import { storage, trackStorage } from '../engine/storage'
 import { useViewEntrance } from '../composables/useViewEntrance'
 import RoomLayout from '../components/RoomLayout.vue'
 import EmptyState from '../components/EmptyState.vue'
@@ -614,13 +614,27 @@ function formatTime(iso: string): string {
 }
 
 // ---- 回顾统计 ----
-const sessions = computed(() => storage.getSessions().filter(s => s.status === 'completed'))
+// trackStorage() 必须写在 getter 内：loadSchema 不碰任何 ref，
+// 不建立依赖边则 computed 永久缓存（统计数字不刷新且零报错）。
+const sessions = computed(() => {
+  trackStorage()
+  return storage.getSessions().filter((s) => s.status === 'completed')
+})
 const totalFocusMinutes = computed(() => {
   return Math.round(sessions.value.reduce((sum, s) => sum + s.elapsed / 60000, 0))
 })
-const crystalCount = computed(() => storage.getCrystals().length)
-const noteCount = computed(() => storage.getNotes().length)
-const emotionCount = computed(() => storage.getEmotions().length)
+const crystalCount = computed(() => {
+  trackStorage()
+  return storage.getCrystals().length
+})
+const noteCount = computed(() => {
+  trackStorage()
+  return storage.getNotes().length
+})
+const emotionCount = computed(() => {
+  trackStorage()
+  return storage.getEmotions().length
+})
 
 // ---- 阅读洞察（来自 reading 模块） ----
 const readingAnalytics = computed(() => {

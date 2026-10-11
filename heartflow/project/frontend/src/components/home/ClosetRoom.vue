@@ -112,7 +112,7 @@
 
 <script setup lang="ts">
 import { ref, computed, onMounted } from 'vue'
-import { storage } from '../../engine/storage'
+import { storage, trackStorage } from '../../engine/storage'
 
 const emit = defineEmits<{
   (e: 'navigate', roomId: string): void
@@ -153,13 +153,20 @@ const showMemoryForm = ref(false)
 const memoryForm = ref({ title: '', content: '' })
 
 // ---- 记忆藏量（真实数据联动）----
-const noteCount = computed(
-  () => storage.getNotes().filter((n) => !n.archived && !n.deletedAt).length,
-)
-const crystalCount = computed(() => storage.getCrystals().length)
-const memoryCount = computed(
-  () => storage.getKV<ClosetMemory[]>('hf:home:closet:memories', []).length,
-)
+// trackStorage() 必须写在 getter 内：loadSchema 不碰任何 ref，
+// 不显式建立依赖边的话 computed 会永久缓存（数字不刷新且零报错）。见 engine/storage.ts。
+const noteCount = computed(() => {
+  trackStorage()
+  return storage.getNotes().filter((n) => !n.archived && !n.deletedAt).length
+})
+const crystalCount = computed(() => {
+  trackStorage()
+  return storage.getCrystals().length
+})
+const memoryCount = computed(() => {
+  trackStorage()
+  return storage.getKV<ClosetMemory[]>('hf:home:closet:memories', []).length
+})
 
 // ---- 工具 ----
 

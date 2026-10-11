@@ -77,7 +77,7 @@
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import { storage } from '../engine/storage'
+import { storage, trackStorage } from '../engine/storage'
 import { useConfig } from '../resonance/bridges/config'
 import { formatDuration, formatDate, getLocalDateKey } from '../utils/time'
 import { useEffect } from '../modules/constitution/use-effect'
@@ -91,6 +91,7 @@ const statsPanelVisible = useEffect('stats:show-panel')
 
 // ---- 统计数据 ----
 const stats = computed(() => {
+  trackStorage()
   const sessions = storage.getSessions()
   const completed = sessions.filter(s => s.status === 'completed')
 
@@ -131,6 +132,7 @@ const dailyProgress = computed(() => {
 
 // 近7天趋势
 const weekTrend = computed(() => {
+  trackStorage()
   const days: { date: Date; label: string; shortLabel: string; minutes: number }[] = []
   const today = new Date()
   const sessions = storage.getSessions()

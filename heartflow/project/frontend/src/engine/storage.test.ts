@@ -753,6 +753,43 @@ describe('storage 模块 · 响应式变更通知', () => {
     storage.clear()
     expect(storageVersion.value).toBe(initial + 2)
   })
+
+  // trackStorage 是 UI 层「computed 读storage」的配套依赖边。
+  // 若它失效，所有 `computed(() => { trackStorage(); return storage.getXxx() })`
+  // 会退化成永久缓存的 computed——数据存进去了但界面数字不动，且零报错。
+  it('trackStorage 让 computed 在写入后重新求值', async () => {
+    const { computed, nextTick } = await import('vue')
+    await freshStorage()
+    const { storage, trackStorage } = await import('./storage')
+
+    const count = computed(() => {
+      trackStorage() // 必须写在 getter 内；写在外层无效
+      return storage.getSessions().length
+    })
+    expect(count.value).toBe(0)
+
+    storage.addSession(makeSession())
+    await nextTick()
+    // 没有依赖边时这里会是 0（computed 永久缓存）⇒ 本断言即咬合力所在
+    expect(count.value).toBe(1)
+
+    storage.addSession(makeSession())
+    await nextTick()
+    expect(count.value).toBe(2)
+  })
+
+  it('对照：不调 trackStorage 的 computed 不会因写入而刷新（证明依赖边是必要的）', async () => {
+    const { computed, nextTick } = await import('vue')
+    await freshStorage()
+    const { storage } = await import('./storage')
+
+    const naive = computed(() => storage.getSessions().length)
+    expect(naive.value).toBe(0)
+    storage.addSession(makeSession())
+    await nextTick()
+    // 这正是本helper 要解决的现象：写进去了，值却没变
+    expect(naive.value).toBe(0)
+  })
 })
 
 // ============================================================

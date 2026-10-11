@@ -17,6 +17,9 @@ vi.mock('vue-router', () => ({
 }))
 
 vi.mock('../../engine/storage', () => ({
+  // trackStorage：被测链路上的组件用它建立存储依赖边（见 engine/storage.ts）。
+  // mock 掉 storage 后无需真实依赖边，但导出必须存在，否则 import 拿到 undefined。
+  trackStorage: () => {},
   storage: {
     getSessions: () => [],
     getAnchors: () => [],

@@ -344,7 +344,7 @@
 
 <script setup lang="ts">
 import { ref, computed, onMounted, watch } from 'vue'
-import { storage } from '../engine/storage'
+import { storage, trackStorage } from '../engine/storage'
 import { useViewEntrance } from '../composables/useViewEntrance'
 import { useMeditationAnalytics, evaluateFourLights, LIGHT_META, LIGHT_ORDER, type FourLightsInput, useCognitionReflections } from '../modules/cognition'
 import LightRecordsPanel from '../components/LightRecordsPanel.vue'
@@ -450,7 +450,12 @@ function translateB() {
   translation.value = translations[hashStr(behavior.value) % translations.length]
 }
 
-const recentSessions = computed(() => storage.getSessions().filter(s => s.status === 'completed'))
+// trackStorage() 必须写在 getter 内：loadSchema 不碰任何 ref，
+// 不建立依赖边则 computed 永久缓存（回顾列表不刷新且零报错）。
+const recentSessions = computed(() => {
+  trackStorage()
+  return storage.getSessions().filter((s) => s.status === 'completed')
+})
 const recentCount = computed(() => Math.min(recentSessions.value.length, 20))
 const breadth = computed(() =>
   clampInt(20 + fourLightsInput.value.focusTagVariety * 10 + wordMirrorWords.value.length * 3),
