@@ -95,3 +95,17 @@ describe('古典语引 跨引擎统一路由（波次② 判别联动）', () =>
     expect(resolveClassicalVerb('ψψψ')).toBeNull() // 希腊字母但不在词库
   })
 })
+describe('古典语引 罗马化希腊语自动识别（路由层）', () => {
+  it('罗马化拉丁输入经 hint=greek 或默认路由命中希腊引擎', () => {
+    // 罗马化希腊（esti/eimi）字符是拉丁字母，detectClassicalLanguage 无法判别
+    expect(detectClassicalLanguage('esti')).toBeNull()
+    // 显式 hint greek → 命中罗马化索引
+    const hinted = resolveClassicalVerb('esti', 'greek')
+    expect(hinted?.language).toBe('greek')
+    expect(hinted?.citation).toBe('εἰμί')
+    // 带重音修饰符同样命中
+    expect(resolveClassicalVerb('estí', 'greek')?.citation).toBe('εἰμί')
+    // aorist 虚拟式 eltho → ἐλθω「去」
+    expect(resolveClassicalVerb('eltho', 'greek')?.citation).toBe('εἶμι')
+  })
+})

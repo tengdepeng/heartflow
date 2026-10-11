@@ -61,6 +61,7 @@ export function detectClassicalLanguage(form: string): ClassicalLanguage | null 
 
 import {
   analyzeGreekVerb,
+  analyzeGreekVerbTranslit,
   type GreekVerbAnalysis,
 } from './morphology-greek'
 import {
@@ -93,6 +94,8 @@ export interface ClassicalVerbResolution {
  *    否则返回 null——罗马化转写（如 IAST梵语、拉丁语）无法凭字符区分语言，须由调用方携带语言上下文。
  * 4. 命中 sanskrit 时，若输入是天城体（Devanagari）则先转 IAST 再查引擎（引擎词库以 IAST 存储），
  *    使天城体书写/输入也能定位形态；IAST 输入原样查询（见 morphology-sanskrit-devanagari）。
+ * 5. 命中 greek 时，原生希腊字母精确匹配失败会回退罗马化转写索引（如 esti → ἐστí），
+ *    使罗马化输入自动识别（见 morphology-greek-translit）。
  *
  * @param form 变形体（原生希腊字母 / 天城体 / IAST 罗马化 / 拉丁字母）
  * @param hintLanguage 可选语言提示：用于罗马化等无法凭字符判别的场景（显式指定 latin/sanskrit 等）
@@ -108,7 +111,8 @@ export function resolveClassicalVerb(
   if (!language) return null
 
   if (language === 'greek') {
-    const analysis = analyzeGreekVerb(form)
+    // 先试原生希腊字母精确匹配；未命中再试罗马化转写索引（罗马化输入自动识别）
+    const analysis = analyzeGreekVerb(form) ?? analyzeGreekVerbTranslit(form)
     if (!analysis) return null
     return {
       language: 'greek',

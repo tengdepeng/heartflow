@@ -9,6 +9,11 @@
 // DEFER（波次② 后续子切片）：εἰμί 的 aorist 语气属格变位特殊且不定式与现在同形（把握不足未填）· 异相动词的 aorist 语气 / 与 morphology-langs 判别联动 / 罗马化转写入口（本文件仅处理原生希腊字母）。
 // ============================================================
 
+import {
+  greekToTranslit,
+  normalizeTranslitKey,
+} from './morphology-greek-translit'
+
 export type GreekPerson = '1sg' | '2sg' | '3sg' | '1pl' | '2pl' | '3pl'
 export type GreekNumber = 'sg' | 'pl'
 export type GreekMood = 'ind' | 'sub' | 'opt' | 'imp' | 'inf' | 'ptc' // 直陈/虚拟/祈愿/命令/不定式/分词
@@ -516,3 +521,51 @@ export function analyzeGreekVerb(form: string): GreekVerbAnalysis | null {
 
 /** 别名，语义等价（查词弹层/词库接入时统一用 analyzeGreekVerb） */
 export const lookupGreekVerb = analyzeGreekVerb
+
+// ------------------------------------------------------------
+// 罗马化转写反向索引（波次②：罗马化希腊语自动识别）
+// ------------------------------------------------------------
+
+let greekTranslitIndex: Map<string, GreekVerbAnalysis> | null = null
+
+/**
+ * 构建罗马化反向索引：从权威希腊词库**正向转写**出拉丁键并登记。
+ * 不做「拉丁 → 希腊」猜测式还原——重音/呼吸在罗马化中不可逆，
+ * 从词库正向生成可保证拉丁键必然对应库内某个权威形态，不编造重音位置。
+ * 同键多形态（如 εἰμί/εἷμι 均转写为 eimi）保留首个命中，与既有「先到先得」一致。
+ */
+function buildGreekTranslitIndex(): Map<string, GreekVerbAnalysis> {
+  const idx = new Map<string, GreekVerbAnalysis>()
+  for (const p of GREEK_VERB_SEED) {
+    for (const f of generateGreekVerb(p)) {
+      const key = greekToTranslit(f.form)
+      if (key && !idx.has(key)) {
+        idx.set(key, {
+          citation: f.citation,
+          lemma: f.lemma,
+          mood: f.mood,
+          voice: f.voice,
+          tense: f.tense,
+          person: f.person,
+          number: f.number,
+          gender: f.gender,
+        })
+      }
+    }
+  }
+  return idx
+}
+
+/**
+ * 罗马化希腊语查词：输入罗马化拉丁串（如 eimi / esti / eltho），
+ * 经键规范化（去重音修饰符/长音符/连字符、小写）后在正向转写索引中匹配。
+ * @param form 罗马化希腊语变形体
+ * @returns 命中的希腊分析结果；未命中或非法输入返回 null
+ */
+export function analyzeGreekVerbTranslit(form: string): GreekVerbAnalysis | null {
+  if (!form) return null
+  if (!greekTranslitIndex) greekTranslitIndex = buildGreekTranslitIndex()
+  const key = normalizeTranslitKey(form)
+  if (!key) return null
+  return greekTranslitIndex.get(key) ?? null
+}
