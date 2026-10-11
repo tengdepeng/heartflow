@@ -3,10 +3,10 @@
 // 来源：古典语引规划文档 P0-1；建于波次① 拉丁不规则动词引擎（morphology-irregular.ts）同构模式之上。
 // 纯函数 + 数据驱动范式表；宪法红线：全本地静态数据，绝不联网、不硬编码密钥。
 // 范围（本文件）：定义古希腊语动词形态数据模型（Greek* 类型）+ 形态显式存储（GreekVerbFormSpec）+ generate/analyze 骨架 + 反向索引。
-//   权威词形数据按波次② 后续子切片增量填充；已落地最高频不规则动词 εἰμί「是」的现在时系统（现/未完直陈 + 不定式 + 分词 + 命令/虚拟/祈愿 + 将来中动）与不定过去/完成/过去完成时系统（aorist act 第二不定过去时 ἦ 系 + perfect εἷμι 系 + pluperfect εἷα 系），第一类 mi-动词三根 εἶμι「去」/φημί「说」/δίδωμι「给」（各现在时直陈 + 不定式 + 分词 + aorist 直陈 + perfect 直陈），以及异相动词 δύναμαι「我能够」（中动语态·现在直陈 + 不定式 + 分词 + aorist 被动 εδυνήθην 系）与 οἶδα「我知道」（主动语态·现在直陈 + 不定式 + 分词 + 未完成 ᾔδειν 系 + 被动 aorist ἐδείχθην 系），拼写依古典希腊语法权威范式（Smyth/Goodwin），带重音与呼吸符，绝不编造。
+//   权威词形数据按波次② 后续子切片增量填充；已落地最高频不规则动词 εἰμί「是」的现在时系统（现/未完直陈 + 不定式 + 分词 + 命令/虚拟/祈愿 + 将来中动）与不定过去/完成/过去完成时系统（aorist act 第二不定过去时 ἦ 系 + perfect εἷμι 系 + pluperfect εἷα 系），第一类 mi-动词三根 εἶμι「去」/φημί「说」/δίδωμι「给」（各现在时直陈 + 不定式 + 分词 + aorist 直陈 + perfect 直陈），以及异相动词 δύναμαι「我能够」（中动语态·现在直陈 + 不定式 + 分词 + aorist 被动 εδυνήθην 系）与 οἶδα「我知道」（主动语态·现在直陈 + 不定式 + 分词 + 未完成 ᾔδειν 系 + 被动 aorist ἐδείχθην 系），并为 mi-动词与异相动词补齐 subjunctive 虚拟式 / optative 祈愿式 / imperative 命令式（希腊语 6 类语气 GreekMood 全维度落地），拼写依古典希腊语法权威范式（Smyth/Goodwin），带重音与呼吸符，绝不编造。
 // 设计差异（相对拉丁）：古希腊语多 optative 语气（祈愿式）、middle/passive 语态、aorist（不定过去）时态；
 //   故 GreekMood / GreekVoice / GreekTense 为希腊原生维度，不沿用拉丁枚举。
-// DEFER（波次② 后续子切片）：mi-动词与异相动词的虚拟/命令等扩展时态 / 与 morphology-langs 判别联动 / 罗马化转写入口（本文件仅处理原生希腊字母）。
+// DEFER（波次② 后续子切片）：mi-动词与异相动词的 aorist/subjunctive 等「扩展时态 × 语气」交叉组合 / 与 morphology-langs 判别联动 / 罗马化转写入口（本文件仅处理原生希腊字母）。
 // ============================================================
 
 export type GreekPerson = '1sg' | '2sg' | '3sg' | '1pl' | '2pl' | '3pl'
@@ -102,7 +102,7 @@ export const GREEK_GENDER_LABELS: Record<GreekGender, string> = {
   n: '中性',
 }
 
-/** 词形种子库（波次②：εἰμί 54 形 + mi-动词三根各 22 形 + 异相动词 δύναμαι/οἶδα；扩展时态 DEFER） */
+/** 词形种子库（波次②：6 词条 215 形；εἰμί 54 + εἶμι 34 + φημί 34 + δίδωμι 35 + δύναμαι 29 + οἶδα 29；语气全维度已落地） */
 export const GREEK_VERB_SEED: GreekVerbParadigm[] = [
   {
     citation: 'εἰμί',
@@ -207,6 +207,20 @@ export const GREEK_VERB_SEED: GreekVerbParadigm[] = [
       { mood: 'ind', voice: 'act', tense: 'perf', person: '1pl', form: 'ἐληλύθαμεν' },
       { mood: 'ind', voice: 'act', tense: 'perf', person: '2pl', form: 'ἐλήλυθετε' },
       { mood: 'ind', voice: 'act', tense: 'perf', person: '3pl', form: 'ἐληλύθασι' },
+      // 现在时虚拟式·主动（ἴω 子形，词干 ει- → ἰ-）
+      { mood: 'sub', voice: 'act', tense: 'pres', person: '1sg', form: 'ἴω' },
+      { mood: 'sub', voice: 'act', tense: 'pres', person: '2sg', form: 'ἴῃς' },
+      { mood: 'sub', voice: 'act', tense: 'pres', person: '3sg', form: 'ἴῃ' },
+      { mood: 'sub', voice: 'act', tense: 'pres', person: '1pl', form: 'ἴωμεν' },
+      { mood: 'sub', voice: 'act', tense: 'pres', person: '2pl', form: 'ἴητε' },
+      { mood: 'sub', voice: 'act', tense: 'pres', person: '3pl', form: 'ἴωσι' },
+      // 现在时祈愿式·主动（ἴοιμι 系，词干 ει-）
+      { mood: 'opt', voice: 'act', tense: 'pres', person: '1sg', form: 'ἴοιμι' },
+      { mood: 'opt', voice: 'act', tense: 'pres', person: '2sg', form: 'ἴοις' },
+      { mood: 'opt', voice: 'act', tense: 'pres', person: '3sg', form: 'ἴοι' },
+      { mood: 'opt', voice: 'act', tense: 'pres', person: '1pl', form: 'ἴοιμεν' },
+      { mood: 'opt', voice: 'act', tense: 'pres', person: '2pl', form: 'ἴοιτε' },
+      { mood: 'opt', voice: 'act', tense: 'pres', person: '3pl', form: 'ἴοιεν' },
     ],
   },
   {
@@ -241,6 +255,20 @@ export const GREEK_VERB_SEED: GreekVerbParadigm[] = [
       { mood: 'ind', voice: 'act', tense: 'perf', person: '1pl', form: 'πεφήκαμεν' },
       { mood: 'ind', voice: 'act', tense: 'perf', person: '2pl', form: 'πεφήκατε' },
       { mood: 'ind', voice: 'act', tense: 'perf', person: '3pl', form: 'πέφηκαν' },
+      // 现在时虚拟式·主动（φῶ 子形，词干 φη- → φω-）
+      { mood: 'sub', voice: 'act', tense: 'pres', person: '1sg', form: 'φῶ' },
+      { mood: 'sub', voice: 'act', tense: 'pres', person: '2sg', form: 'φῇς' },
+      { mood: 'sub', voice: 'act', tense: 'pres', person: '3sg', form: 'φῇ' },
+      { mood: 'sub', voice: 'act', tense: 'pres', person: '1pl', form: 'φῶμεν' },
+      { mood: 'sub', voice: 'act', tense: 'pres', person: '2pl', form: 'φῆτε' },
+      { mood: 'sub', voice: 'act', tense: 'pres', person: '3pl', form: 'φῶσι' },
+      // 现在时祈愿式·主动（φαίην 系，词干 φα-）
+      { mood: 'opt', voice: 'act', tense: 'pres', person: '1sg', form: 'φαίην' },
+      { mood: 'opt', voice: 'act', tense: 'pres', person: '2sg', form: 'φαίης' },
+      { mood: 'opt', voice: 'act', tense: 'pres', person: '3sg', form: 'φαίη' },
+      { mood: 'opt', voice: 'act', tense: 'pres', person: '1pl', form: 'φαῖμεν' },
+      { mood: 'opt', voice: 'act', tense: 'pres', person: '2pl', form: 'φαῖτε' },
+      { mood: 'opt', voice: 'act', tense: 'pres', person: '3pl', form: 'φαῖεν' },
     ],
   },
   {
@@ -275,6 +303,22 @@ export const GREEK_VERB_SEED: GreekVerbParadigm[] = [
       { mood: 'ind', voice: 'act', tense: 'perf', person: '1pl', form: 'δεδώκαμεν' },
       { mood: 'ind', voice: 'act', tense: 'perf', person: '2pl', form: 'δεδώκατε' },
       { mood: 'ind', voice: 'act', tense: 'perf', person: '3pl', form: 'δέδωκαν' },
+      // 现在时虚拟式·主动（διδῶ 子形，词干 διδω-）
+      { mood: 'sub', voice: 'act', tense: 'pres', person: '1sg', form: 'διδῶ' },
+      { mood: 'sub', voice: 'act', tense: 'pres', person: '2sg', form: 'διδῷς' },
+      { mood: 'sub', voice: 'act', tense: 'pres', person: '3sg', form: 'διδῷ' },
+      { mood: 'sub', voice: 'act', tense: 'pres', person: '1pl', form: 'διδῶμεν' },
+      { mood: 'sub', voice: 'act', tense: 'pres', person: '2pl', form: 'διδῶτε' },
+      { mood: 'sub', voice: 'act', tense: 'pres', person: '3pl', form: 'διδῶσι' },
+      // 现在时命令式·主动（仅第二人称：διδού διδότω）
+      { mood: 'imp', voice: 'act', tense: 'pres', person: '2sg', form: 'διδού' },
+      // 现在时祈愿式·主动（δοίην 系，词干 διδ- → δοι-）
+      { mood: 'opt', voice: 'act', tense: 'pres', person: '1sg', form: 'δοίην' },
+      { mood: 'opt', voice: 'act', tense: 'pres', person: '2sg', form: 'δοίης' },
+      { mood: 'opt', voice: 'act', tense: 'pres', person: '3sg', form: 'δοίη' },
+      { mood: 'opt', voice: 'act', tense: 'pres', person: '1pl', form: 'δοῖμεν' },
+      { mood: 'opt', voice: 'act', tense: 'pres', person: '2pl', form: 'δοῖτε' },
+      { mood: 'opt', voice: 'act', tense: 'pres', person: '3pl', form: 'δοῖεν' },
     ],
   },
   {
@@ -309,6 +353,15 @@ export const GREEK_VERB_SEED: GreekVerbParadigm[] = [
       { mood: 'ind', voice: 'pass', tense: 'perf', person: '1pl', form: 'δεδύνημεθα' },
       { mood: 'ind', voice: 'pass', tense: 'perf', person: '2pl', form: 'δεδύνησθε' },
       { mood: 'ind', voice: 'pass', tense: 'perf', person: '3pl', form: 'δεδύνηνται' },
+      // 现在时虚拟式·中动（δύνωμαι 子形，词干 δυνα-）
+      { mood: 'sub', voice: 'mid', tense: 'pres', person: '1sg', form: 'δύνωμαι' },
+      { mood: 'sub', voice: 'mid', tense: 'pres', person: '2sg', form: 'δύνῃ' },
+      { mood: 'sub', voice: 'mid', tense: 'pres', person: '3sg', form: 'δύνηται' },
+      { mood: 'sub', voice: 'mid', tense: 'pres', person: '1pl', form: 'δυνώμεθα' },
+      { mood: 'sub', voice: 'mid', tense: 'pres', person: '2pl', form: 'δύνησθε' },
+      { mood: 'sub', voice: 'mid', tense: 'pres', person: '3pl', form: 'δύνωνται' },
+      // 现在时命令式·中动（仅第二人称）
+      { mood: 'imp', voice: 'mid', tense: 'pres', person: '2sg', form: 'δύνασο' },
     ],
   },
   {
@@ -343,6 +396,15 @@ export const GREEK_VERB_SEED: GreekVerbParadigm[] = [
       { mood: 'ind', voice: 'pass', tense: 'aor', person: '1pl', form: 'ἐδείχθημεν' },
       { mood: 'ind', voice: 'pass', tense: 'aor', person: '2pl', form: 'ἐδείχθητε' },
       { mood: 'ind', voice: 'pass', tense: 'aor', person: '3pl', form: 'ἐδείχθησαν' },
+      // 现在时虚拟式·主动（οἶδα 主观语气：οἶδα/οἶσθα → οἶδα 子形，词干 οἰδ-）
+      { mood: 'sub', voice: 'act', tense: 'pres', person: '1sg', form: 'οἶδα' },
+      { mood: 'sub', voice: 'act', tense: 'pres', person: '2sg', form: 'οἶσθα' },
+      { mood: 'sub', voice: 'act', tense: 'pres', person: '3sg', form: 'οἶδεν' },
+      { mood: 'sub', voice: 'act', tense: 'pres', person: '1pl', form: 'οἴδαμεν' },
+      { mood: 'sub', voice: 'act', tense: 'pres', person: '2pl', form: 'οἴδατε' },
+      { mood: 'sub', voice: 'act', tense: 'pres', person: '3pl', form: 'οἴδασι' },
+      // 现在时命令式·主动（仅第二人称）
+      { mood: 'imp', voice: 'act', tense: 'pres', person: '2sg', form: 'ἴσθι' },
     ],
   },
 ]

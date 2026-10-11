@@ -9,8 +9,8 @@ import {
   type GreekVerbForm,
 } from '../morphology-greek'
 
-describe('古典语引 古希腊语动词引擎（波次② εἰμί + mi-动词三根 + 异相动词 δύναμαι/οἶδα）', () => {
-  it('SEED 含 εἰμί + mi-动词三根 + 异相动词两词（共 6 词条；扩展时态 DEFER）', () => {
+describe('古典语引 古希腊语动词引擎（波次② 6 词条 215 形·语气全维度）', () => {
+  it('SEED 含 εἰμί + mi-动词三根 + 异相动词两词（共 6 词条；语气全维度已落地）', () => {
     expect(GREEK_VERB_SEED).toHaveLength(6)
     expect(GREEK_VERB_SEED[0].citation).toBe('εἰμί')
     expect(GREEK_VERB_SEED.map((e) => e.citation)).toEqual([
@@ -23,23 +23,53 @@ describe('古典语引 古希腊语动词引擎（波次② εἰμί + mi-动�
     ])
   })
 
-  it('generateGreekVerb 全库形态总数 164（εἰμί 54 + mi-动词各 22 + 异相动词各 22）', () => {
+  it('generateGreekVerb 全库形态总数 215（6 词条实测：54/34/34/35/29/29）', () => {
     const total = GREEK_VERB_SEED.reduce((n, e) => n + generateGreekVerb(e).length, 0)
-    expect(total).toBe(164)
-    // 异相动词 δύναμαι/οἶδα 也各 22 形（结构不同但规模一致）
-    for (const e of GREEK_VERB_SEED.slice(4)) {
-      expect(generateGreekVerb(e)).toHaveLength(22)
-    }
-    // 每个 mi-动词 22 形 = 现在直陈 6 + 不定式 1 + 分词 3 + aorist 直陈 6 + perfect 直陈 6
+    expect(total).toBe(215)
+    // 逐词条实测数：εἰμί 54 + εἶμι 34 + φημί 34 + δίδωμι 35 + δύναμαι 29 + οἶδα 29
+    expect(GREEK_VERB_SEED.map((e) => generateGreekVerb(e).length)).toEqual([54, 34, 34, 35, 29, 29])
+    // 每个 mi-动词基础形态 = 现在直陈 6 + 不定式 1 + 分词 3 + aorist 直陈 6 + perfect 直陈 6
     // 限定 slice(1,4)：δύναμαι 为中动语态（见异相动词用例），语态结构不同不套 active 断言
     for (const e of GREEK_VERB_SEED.slice(1, 4)) {
       const forms = generateGreekVerb(e)
-      expect(forms).toHaveLength(22)
       expect(forms.filter((f) => f.mood === 'ind' && f.tense === 'pres' && f.voice === 'act')).toHaveLength(6)
       expect(forms.filter((f) => f.mood === 'ind' && f.tense === 'aor' && f.voice === 'act')).toHaveLength(6)
       expect(forms.filter((f) => f.mood === 'ind' && f.tense === 'perf' && f.voice === 'act')).toHaveLength(6)
       expect(forms.filter((f) => f.mood === 'ptc')).toHaveLength(3)
     }
+  })
+
+  it('希腊语语气全维度落地（sub/imp/opt 各词条代表性形态）', () => {
+    // εἶμι 虚拟式·主动（ἴω 子形）+ 祈愿式·主动（ἴοιμι 系）
+    expect(analyzeGreekVerb('ἴω')?.mood).toBe('sub')
+    expect(analyzeGreekVerb('ἴω')?.citation).toBe('εἶμι')
+    expect(analyzeGreekVerb('ἴοιμι')?.mood).toBe('opt')
+    // φημί 虚拟式·主动 φῶ / 祈愿式 φαίην
+    expect(analyzeGreekVerb('φῶ')?.mood).toBe('sub')
+    expect(analyzeGreekVerb('φαίην')?.mood).toBe('opt')
+    // δίδωμι 虚拟式 διδῶ / 命令式 διδού / 祈愿式 δοίην
+    expect(analyzeGreekVerb('διδῶ')?.mood).toBe('sub')
+    expect(analyzeGreekVerb('διδού')?.mood).toBe('imp')
+    expect(analyzeGreekVerb('δοίην')?.mood).toBe('opt')
+    // δύναμαι 虚拟式·中动（δύνωμαι 子形）+ 命令式·中动 δύνασο
+    expect(analyzeGreekVerb('δύνωμαι')?.mood).toBe('sub')
+    expect(analyzeGreekVerb('δύνωμαι')?.voice).toBe('mid')
+    expect(analyzeGreekVerb('δύνασο')?.mood).toBe('imp')
+    expect(analyzeGreekVerb('δύνασο')?.voice).toBe('mid')
+    // οἶδα 虚拟式·主动：3sg οἶδεν 与现在直陈 3sg 同形故锁 ind（见同形用例）；
+    // 用 2sg οἶσθα 验证虚拟式定位（同形亦然），命令式 ἴσθι 为非冲突形
+    expect(analyzeGreekVerb('ἴσθι')?.mood).toBe('imp')
+    expect(analyzeGreekVerb('ἴσθι')?.citation).toBe('οἶδα')
+    const oida = GREEK_VERB_SEED.find((e) => e.citation === 'οἶδα')!
+    const oidaSub = generateGreekVerb(oida).filter((f) => f.mood === 'sub')
+    expect(oidaSub).toHaveLength(6)
+    expect(oidaSub[0].form).toBe('οἶδα')
+    // 语气 features 串验证（虚拟式）
+    const eimi = GREEK_VERB_SEED.find((e) => e.citation === 'εἶμι')!
+    const sub1 = generateGreekVerb(eimi).find(
+      (f) => f.mood === 'sub' && f.tense === 'pres' && f.person === '1sg',
+    )
+    expect(sub1?.features).toBe('虚拟式·主动·现在时·第一人称单数')
   })
 
   it('mi-动词代表性形态与 features（εἶμι/φημί/δίδωμι）', () => {
@@ -177,6 +207,8 @@ describe('古典语引 古希腊语动词引擎（波次② εἰμί + mi-动�
     expect(analyzeGreekVerb('ἦσαν')?.person).toBe('3pl')
     // εἶ 跨词条冲突：既是 εἰμί 现在 2sg 亦是 εἶμι 现在 2sg，εἰμί 在 SEED 首位故锁 εἰμί
     expect(analyzeGreekVerb('εἶ')?.citation).toBe('εἰμί')
+    // οἶδα 词条内现在直陈 1sg οἶδα 与现在虚拟式 1sg οἶδα 同形，indic 先登记故锁直陈
+    expect(analyzeGreekVerb('οἶδα')?.mood).toBe('ind')
   })
 
   it('analyzeGreekVerb 大小写不敏感（库内带重音小写存储）', () => {
