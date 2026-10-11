@@ -12,6 +12,7 @@
 
 import {
   greekToTranslit,
+  greekToTranslitAccented,
   normalizeTranslitKey,
 } from './morphology-greek-translit'
 
@@ -635,12 +636,16 @@ function buildGreekTranslitIndex(): Map<string, GreekVerbAnalysis[]> {
         number: f.number,
         gender: f.gender,
       }
-      // simple 键（η→e/ω→o，容错）与 strict 键（η→ē/ω→ō，严格体）同时登记；
-      // 两键相同时（形态不含长元音）只登记一次，避免索引虚增。
-      const simpleKey = greekToTranslit(f.form)
-      if (simpleKey) push(simpleKey, analysis)
-      const strictKey = greekToTranslit(f.form, 'strict')
-      if (strictKey && strictKey !== simpleKey) push(strictKey, analysis)
+      // 四套键同时登记（去重后），由具体到宽松：
+      //   strict+重音（ē/ō + 重音）→ strict（ē/ō）→ simple+重音 → simple（e/o，容错）
+      // 两键相同时（形态不含长元音/重音）只登记一次，避免索引虚增。
+      const keys = [
+        greekToTranslitAccented(f.form, 'strict'),
+        greekToTranslit(f.form, 'strict'),
+        greekToTranslitAccented(f.form),
+        greekToTranslit(f.form),
+      ]
+      for (const key of keys) if (key) push(key, analysis)
     }
   }
   return idx
@@ -665,11 +670,19 @@ export function analyzeGreekVerbTranslit(form: string): GreekVerbAnalysis | null
 export function analyzeGreekVerbTranslits(form: string): GreekVerbAnalysis[] {
   if (!form) return []
   if (!greekTranslitIndex) greekTranslitIndex = buildGreekTranslitIndex()
-  const simpleKey = normalizeTranslitKey(form)
-  const strictKey = normalizeTranslitKey(form, 'strict')
-  // 输入含长音符（ē/ō）→ 只走严格体键，否则会把短元音形态（e/o）一并捞回、过度匹配；
-  // 输入无长音符（两键相同）→ 走宽容的 simple 键。
-  const key = strictKey && strictKey !== simpleKey ? strictKey : simpleKey
-  if (!key) return []
-  return greekTranslitIndex.get(key) ?? []
+  // 由具体到宽松依次尝试，取**首个命中**的那一组即返回：
+  //   带重音的严格体 → 严格体 → 带重音的宽容体 → 宽容体
+  // 这样带重音/长音符的输入能精确命中（乃至消歧），而不把它们退化为宽松匹配导致过度召回。
+  const candidates = [
+    normalizeTranslitKey(form, 'strict', true),
+    normalizeTranslitKey(form, 'strict', false),
+    normalizeTranslitKey(form, 'simple', true),
+    normalizeTranslitKey(form, 'simple', false),
+  ]
+  for (const key of candidates) {
+    if (!key) continue
+    const hit = greekTranslitIndex.get(key)
+    if (hit && hit.length > 0) return hit
+  }
+  return []
 }

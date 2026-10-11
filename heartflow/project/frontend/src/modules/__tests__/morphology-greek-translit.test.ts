@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import {
   greekToTranslit,
+  greekToTranslitAccented,
   normalizeTranslitKey,
 } from '../morphology-greek-translit'
 import { analyzeGreekVerbTranslit, analyzeGreekVerbTranslits } from '../morphology-greek'
@@ -89,6 +90,47 @@ describe('古典语引 希腊语罗马化转写（波次② 自动识别）', ()
     // simple（默认）维持原行为：全部折叠
     expect(normalizeTranslitKey('ēimi')).toBe('eimi')
     expect(normalizeTranslitKey('eími')).toBe('eimi')
+  })
+
+  it('重音回填：希腊→拉丁是正向的，重音位置与性质完全可知（非逆向猜测）', () => {
+    // 锐音符 acute
+    expect(greekToTranslitAccented('εἰμί')).toBe('eimí')
+    expect(greekToTranslitAccented('ἑστί')).toBe('estí')
+    // 曲折符 circumflex（περισπωμένη → 拉丁 U+0302）
+    expect(greekToTranslitAccented('εἷμι')).toBe('eîmi')
+    expect(greekToTranslitAccented('δυνηθῶ')).toBe('dunethô')
+    // 无重音的 enclitic 形（ἐστι）回填后仍无重音——与带重音的 ἑστί 区分开
+    expect(greekToTranslitAccented('ἐστι')).toBe('esti')
+    // 严格体 + 重音可叠加（长音符 + 曲折符）
+    expect(greekToTranslitAccented('εἴην', 'strict')).toBe('eíēn')
+    expect(greekToTranslitAccented('δυνηθῶ', 'strict')).toBe('dynēthō̂')
+    // 默认 greekToTranslit 不受影响（重音仍丢弃）
+    expect(greekToTranslit('εἰμί')).toBe('eimi')
+  })
+
+  it('normalizeTranslitKey keepAccent：保留重音、仍剥离呼吸符', () => {
+    expect(normalizeTranslitKey('eimí', 'simple', true)).toBe('eimí')
+    expect(normalizeTranslitKey('eîmi', 'simple', true)).toBe('eîmi')
+    // 不带 keepAccent 仍按原行为折叠
+    expect(normalizeTranslitKey('eimí')).toBe('eimi')
+  })
+
+  it('重音回填带来消歧：带重音输入比无重音输入命中更精确', () => {
+    // eimi 三解（εἰμί pres 1sg / εἰμί perf 1sg 词形 εἷμι / εἶμι「去」pres 1sg）
+    expect(analyzeGreekVerbTranslits('eimi')).toHaveLength(3)
+    // eimí 只对应带锐音符的 εἰμί pres 1sg
+    const accented = analyzeGreekVerbTranslits('eimí')
+    expect(accented).toHaveLength(1)
+    expect(accented[0].citation).toBe('εἰμί')
+    expect(accented[0].tense).toBe('pres')
+    // esti 两解（enclitic ἐστι 无重音 / ἑστί 带锐音符），estí 只对应带重音的完成时 3sg
+    expect(analyzeGreekVerbTranslits('esti')).toHaveLength(2)
+    const esti = analyzeGreekVerbTranslits('estí')
+    expect(esti).toHaveLength(1)
+    expect(esti[0].citation).toBe('εἰμί')
+    expect(esti[0].tense).toBe('perf')
+    // 曲折符 eîmi 两解（εἰμί perf 1sg 词形 εἷμι + εἶμι「去」pres 1sg）
+    expect(analyzeGreekVerbTranslits('eîmi')).toHaveLength(2)
   })
 
   it('严格体查词：长元音输入命中，宽容体输入不受影响（两套键并存）', () => {
