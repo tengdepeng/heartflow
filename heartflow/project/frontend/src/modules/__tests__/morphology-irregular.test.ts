@@ -279,7 +279,7 @@ describe('拉丁不规则动词 被动态·完成时系统（切片3e，复用�
     ]
     for (const [idx, hasPass] of expected) {
       const pass = generateIrregularVerb(LATIN_IRREGULAR_VERB_SEED[idx]).filter((f) => f.voice === 'pass')
-      expect(pass.length).toBe(hasPass ? 6 + 54 : 0) // 分词单词 6 + 分词+sum 三时态各 18
+      expect(pass.length).toBe(hasPass ? 6 + 54 + 36 : 0) // 分词单词 6 + 分词+sum 直陈三时态各 18 + 分词+sum 虚拟式两时态各 18（切片3i）
       if (hasPass) {
         expect(pass.filter((f) => f.mood === 'ptc')).toHaveLength(6)
         expect(pass.filter((f) => f.mood === 'ind')).toHaveLength(54)
@@ -340,6 +340,58 @@ describe('拉丁不规则动词 被动态·完成时系统（切片3e，复用�
     const eo = generateIrregularVerb(LATIN_IRREGULAR_VERB_SEED[2]).filter((f) => f.mood === 'ind' && f.voice !== 'pass')
     expect(eo).toHaveLength(36)
     expect(indMap(LATIN_IRREGULAR_VERB_SEED[2])['3sg']).toBe('it') // 不受影响
+  })
+})
+
+describe('拉丁不规则动词 被动态·完成时系统·虚拟式（切片3i，分词 + sum 虚拟式助动词）', () => {
+  it('仅 eō/ferō 产出被动态虚拟式（各 36 形 = 2 时态 × 6 人称 × 3 性别；sum/possum/volō/nōlō/mālō 无被动分词 → 0）', () => {
+    const expected: Array<[number, boolean]> = [
+      [0, false], [1, false], [2, true], [3, true], [4, false], [5, false], [6, false],
+    ]
+    for (const [idx, hasPass] of expected) {
+      const subPass = generateIrregularVerb(LATIN_IRREGULAR_VERB_SEED[idx]).filter((f) => f.mood === 'sub' && f.voice === 'pass')
+      expect(subPass.length).toBe(hasPass ? 36 : 0) // 完成时(perf)+过去完成时(plup) 各 18
+      if (hasPass) {
+        expect(subPass.filter((f) => f.tense === 'perf')).toHaveLength(18)
+        expect(subPass.filter((f) => f.tense === 'plup')).toHaveLength(18)
+      }
+    }
+  })
+
+  it('eō 被动虚拟式代表形（ītus sim→perf 1sg m；ītus essem→plup 1sg m）', () => {
+    const eo = generateIrregularVerb(LATIN_IRREGULAR_VERB_SEED[2])
+    const perf1sgM = eo.find((f) => f.form === 'ītus sim' && f.voice === 'pass')!
+    expect(perf1sgM.mood).toBe('sub'); expect(perf1sgM.tense).toBe('perf')
+    expect(perf1sgM.gender).toBe('m'); expect(perf1sgM.person).toBe('1sg')
+    const plup1sgM = eo.find((f) => f.form === 'ītus essem' && f.voice === 'pass')!
+    expect(plup1sgM.mood).toBe('sub'); expect(plup1sgM.tense).toBe('plup')
+    expect(plup1sgM.gender).toBe('m'); expect(plup1sgM.person).toBe('1sg')
+  })
+
+  it('ferō 被动虚拟式代表形（lāta sim→perf 1sg f；lāta essem→plup 1sg f）', () => {
+    const fe = generateIrregularVerb(LATIN_IRREGULAR_VERB_SEED[3])
+    const perf1sgF = fe.find((f) => f.form === 'lāta sim' && f.voice === 'pass')!
+    expect(perf1sgF.mood).toBe('sub'); expect(perf1sgF.tense).toBe('perf')
+    expect(perf1sgF.gender).toBe('f'); expect(perf1sgF.person).toBe('1sg')
+    const plup1sgF = fe.find((f) => f.form === 'lāta essem' && f.voice === 'pass')!
+    expect(plup1sgF.mood).toBe('sub'); expect(plup1sgF.tense).toBe('plup')
+    expect(plup1sgF.gender).toBe('f'); expect(plup1sgF.person).toBe('1sg')
+  })
+
+  it('反向还原 分词+虚拟式助动词（ītus sim→eō mood=sub voice=pass tense=perf；lāta essem→ferō mood=sub voice=pass tense=plup）', () => {
+    const a = analyzeIrregularVerb('ītus sim')!
+    expect(a.citation).toBe('eō'); expect(a.mood).toBe('sub'); expect(a.voice).toBe('pass')
+    expect(a.tense).toBe('perf'); expect(a.gender).toBe('m'); expect(a.person).toBe('1sg')
+    const b = analyzeIrregularVerb('lāta essem')!
+    expect(b.citation).toBe('ferō'); expect(b.mood).toBe('sub'); expect(b.voice).toBe('pass')
+    expect(b.tense).toBe('plup'); expect(b.gender).toBe('f'); expect(b.person).toBe('1sg')
+  })
+
+  it('被动态虚拟式不与 分词+sum 直陈串味（ītus sim mood=sub ≠ ītus sum mood=ind；lāta essem mood=sub ≠ lāta erat mood=ind）', () => {
+    expect(analyzeIrregularVerb('ītus sim')!.mood).toBe('sub')
+    expect(analyzeIrregularVerb('ītus sum')!.mood).toBe('ind') // 直陈完成时（eō）
+    expect(analyzeIrregularVerb('lāta essem')!.mood).toBe('sub')
+    expect(analyzeIrregularVerb('lāta erat')!.mood).toBe('ind') // 直陈过去完成时（ferō）
   })
 })
 
@@ -467,8 +519,8 @@ describe('拉丁不规则动词 完成时虚拟式 / 过去完成时虚拟式（
   const all = LATIN_IRREGULAR_VERB_SEED
   it('7 动词均产出完成时虚拟式 6 形（mood=sub, tense=perf）与过去完成时虚拟式 6 形（mood=sub, tense=plup）', () => {
     for (const p of all) {
-      const perf = generateIrregularVerb(p).filter((f) => f.mood === 'sub' && f.tense === 'perf')
-      const plup = generateIrregularVerb(p).filter((f) => f.mood === 'sub' && f.tense === 'plup')
+      const perf = generateIrregularVerb(p).filter((f) => f.mood === 'sub' && f.tense === 'perf' && f.voice !== 'pass')
+      const plup = generateIrregularVerb(p).filter((f) => f.mood === 'sub' && f.tense === 'plup' && f.voice !== 'pass')
       expect(perf).toHaveLength(6)
       expect(plup).toHaveLength(6)
       expect(p.perfStem).toBeDefined()

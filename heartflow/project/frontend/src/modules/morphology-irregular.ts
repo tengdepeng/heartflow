@@ -29,7 +29,11 @@
 //   拉丁语虚拟式仅四时态（现/未完/完成/过去完成），无将来完成时虚拟式。不规则动词虚拟式不可规则派生（eō 的 issem 收缩形无法由 perfStem 规则派生），
 //   故像切片3/3f/3g 那样显式存储权威范式 `perfSubj`/`plupSubj`（fuerim/fuerint… potuerim/potuissem/ierim/issem/tulerim/tulissem…），与规则动词切片5 同口径。
 //   拉丁固有歧义：7 动词范式无跨动词/跨时态同形冲突（fuerim≠fuī 直陈、ierim≠īrem 未完虚拟、tulerim≠tulit 直陈），反向索引无需优先级处理。
-// DEFER（后续子切片）：不规则动词被动态完成时虚拟式（amātus sim 类）/ 古希腊·梵语不规则词 / 易混淆形态标记 UI / 规则录入 UI。
+// 切片3i 范围：在切片3e（被动态·完成时系统 分析形式 分词+sum 直陈）之上，把「被动态完成时虚拟式（mood='sub', voice='pass', tense='perf'）+ 被动态过去完成时虚拟式（tense='plup'）」接上；
+//   对称切片7b/3e 的「分词 + sum 助动词」机制，但助动词取 sum 的虚拟式（而非直陈 SUM_AUX_FORMS）：完成时被动 = 分词 + sum 现在虚拟式（sim/sīs/sit…），过去完成时被动 = 分词 + sum 未完成虚拟式（essem/essēs…）。
+//   仅 eō(ītus)/ferō(lātus) 真有被动分词（切片3e 口径），sum/possum/volō/nōlō/mālō 无被动分词 → 静默跳过。复用 sum 种子 presSub/impSub 作助动词，机械派生，无同形冲突（ītus sim 与 ītus sum 直陈不同词）。
+//   收尾动词侧波次①（动词虚拟式四时态 + 被动态完成时虚拟式均已做满；与规则动词切片7b 同源）。
+// DEFER（后续子切片）：古希腊·梵语不规则词 / 易混淆形态标记 UI / 规则录入 UI / 与三维 FSRS·磨耳朵联动。
 // ============================================================
 
 export type LatinIrregularMood = 'ind' | 'imp' | 'inf' | 'ptc' | 'sub'
@@ -307,6 +311,33 @@ export function generateIrregularVerb(p: LatinIrregularParadigm): LatinIrregular
             number: num,
             form: `${participle} ${aux[i]}`.toLowerCase(),
             features: `${LATIN_PERSON_LABELS[person]}·${PASSIVE_PERFECT_TENSE_LABELS[tense]}·被动态·直陈式·${LATIN_IRREGULAR_GENDER_LABELS[g]}`,
+          })
+        }
+      }
+    }
+    // 被动态·完成时系统·虚拟式（切片3i）：分词 + sum 虚拟式助动词（对称切片7b/3e 分词+sum 直陈 + 切片3f/3g 的 sum 虚拟式）
+    // 完成时被动虚拟式 = 分词 + sum 现在虚拟式（sim/sīs/sit…）；过去完成时被动虚拟式 = 分词 + sum 未完成虚拟式（essem/essēs…）。
+    // 仅 eō/ferō 有被动分词（切片3e 口径）；复用 sum 种子 presSub/impSub 作助动词，机械派生，无同形冲突（ītus sim ≠ ītus sum 直陈）。
+    const sumSubjPres = LATIN_IRREGULAR_VERB_SEED[0].presSub!
+    const sumSubjImp = LATIN_IRREGULAR_VERB_SEED[0].impSub!
+    const SUBJ_PERF_PASSIVE_AUX: Array<['perf' | 'plup', string[]]> = [['perf', sumSubjPres], ['plup', sumSubjImp]]
+    for (const [subTense, aux] of SUBJ_PERF_PASSIVE_AUX) {
+      for (let i = 0; i < 6; i++) {
+        const person = PERSONS[i]
+        const num = NUMBERS[i]
+        for (const g of IRREG_GENDERS) {
+          const participle = stem + PPP_NOM[g][num]
+          forms.push({
+            citation: p.citation,
+            lemma: p.lemma,
+            mood: 'sub',
+            voice: 'pass',
+            tense: subTense,
+            gender: g,
+            person,
+            number: num,
+            form: `${participle} ${aux[i]}`.toLowerCase(),
+            features: `${LATIN_PERSON_LABELS[person]}·${subTense === 'perf' ? '完成时' : '过去完成时'}·被动态·虚拟式·${LATIN_IRREGULAR_GENDER_LABELS[g]}`,
           })
         }
       }
