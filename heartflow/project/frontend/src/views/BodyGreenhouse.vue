@@ -105,6 +105,12 @@
       </div>
       <div class="log-row"><span>🏃 运动</span><input v-model.number="exerciseForm.minutes" type="number" min="0" step="5" placeholder="分钟" class="bh-input"/><input v-model="exerciseForm.type" placeholder="类型…" class="bh-input"/><button class="bh-btn" @click="logExercise">记录</button></div>
       <div class="log-row"><span>🍽 饮食</span><input v-model="mealForm.note" placeholder="吃了什么…" class="bh-input" style="flex:2"/><button class="bh-btn" @click="logMeal">记录</button></div>
+      <div class="log-row water-row">
+        <span>💧 饮水</span>
+        <input v-model.number="waterForm.ml" type="number" min="0" step="50" placeholder="ml" class="bh-input"/>
+        <button class="bh-btn" @click="logWater">记录</button>
+        <button v-for="q in WATER_QUICK" :key="q" class="bh-btn" @click="quickWater(q)">+{{ q }}</button>
+      </div>
     </section>
 
     <!-- 呼吸跟随引导（纯CSS动画，可关闭，尊重减弱动效） -->
@@ -221,6 +227,9 @@
 
     <!-- 睡眠分期与债务（INCR-586：分期堆叠条 + 7/14 日债务条 + 作息规律性） -->
     <SleepStagesPanel :logs="logs" :goal-minutes="sleepGoalMinutes" @update:goal-minutes="onSetSleepGoal" />
+
+    <!-- 补水追踪（INCR-590：个性化参考目标 + 进度环 + 近 7 日） -->
+    <HydrationPanel :metrics="bodyMetrics" :goal-override-ml="waterGoalMl" @update:goal-override-ml="onSetWaterGoal" />
 
     <!-- 运动分析：近4周趋势 -->
     <section class="chart-section" v-if="exerciseChartData.length > 0">
@@ -347,13 +356,14 @@ import { useHealth } from '../resonance/bridges/health'
 import { useViewEntrance } from '../composables/useViewEntrance'
 import RoomLayout from '../components/RoomLayout.vue'
 import EmptyState from '../components/EmptyState.vue'
-import { useHealthDashboard } from '../modules/body'
+import { useHealthDashboard, useBodyGreenhouse } from '../modules/body'
 import { getLocalDateKey } from '../utils/time'
 import BodyRingsPanel from '../components/BodyRingsPanel.vue'
 import NutritionPanel from '../components/NutritionPanel.vue'
 import MealNutritionPanel from '../components/MealNutritionPanel.vue'
 import ExerciseTrackerPanel from '../components/ExerciseTrackerPanel.vue'
 import SleepStagesPanel from '../components/SleepStagesPanel.vue'
+import HydrationPanel from '../components/HydrationPanel.vue'
 import ChronotypeAnalysisPanel from '../components/ChronotypeAnalysisPanel.vue'
 import HealthGoalsPanel from '../components/HealthGoalsPanel.vue'
 import HealthRemindersPanel from '../components/HealthRemindersPanel.vue'
@@ -383,7 +393,11 @@ const dashboardSummary = computed(() => {
 })
 
 const health = useHealth()
-const { bodyLogs: logs, thisWeekSleepAvg: sleepAvgNum, sleepGoalMinutes } = health
+const { bodyLogs: logs, thisWeekSleepAvg: sleepAvgNum, sleepGoalMinutes, waterGoalMl } = health
+
+// ---- 补水追踪（INCR-590：复用 greenhouse 的 water 指标链路） ----
+const greenhouse = useBodyGreenhouse()
+const bodyMetrics = greenhouse.metrics
 
 // 蓝图13:1106 身体温室↔情绪花房 互指：身体疲惫（温室健康<60% 或连续记录中断）时，
 // 以非侵入的温和卡片引向情绪花房，不评判、不催促。
@@ -439,6 +453,9 @@ const stageMinutes = computed(() =>
 )
 const exerciseForm = ref({ minutes: 30, type: '' })
 const mealForm = ref({ note: '' })
+// 补水快速记录（INCR-590）：默认 250ml，另提供 200/300/500 一键档
+const waterForm = ref({ ml: 250 })
+const WATER_QUICK = [200, 300, 500] as const
 const showDetail = ref('')
 const cycleShowForm = ref(false)
 // ⚠️ 周期起始日按本地日历日（date input 的值即用户所在时区的日期）
@@ -467,6 +484,14 @@ function logExercise() {
 function logMeal() {
   if (mealForm.value.note.trim()) { addLog('meal', { note: mealForm.value.note }); mealForm.value.note = '' }
 }
+function logWater() {
+  const ml = Number(waterForm.value.ml)
+  if (ml > 0) greenhouse.addMetric('water', Math.round(ml))
+}
+function quickWater(ml: number) {
+  greenhouse.addMetric('water', ml)
+}
+function onSetWaterGoal(ml: number) { health.setWaterGoal?.(ml) }
 
 const cycleRecord = computed(() => health.cycleData.value)
 function logCycle() {
@@ -840,6 +865,9 @@ const recentLogs = computed(() =>
   border-color: rgba(var(--accent-rgb), 0.25);
   color: var(--amber-text-secondary);
 }
+
+/* ===== 补水快速记录（INCR-590，按钮较多，允许换行） ===== */
+.water-row { flex-wrap: wrap; }
 
 /* ===== 睡眠分期录入（INCR-586，可留空） ===== */
 .sleep-stage-form {

@@ -73,6 +73,7 @@ export interface GuardHeartRateLog {
 
 const BODY_LOGS_KEY = 'hf:body_logs'
 const SLEEP_GOAL_KEY = 'hf:body:sleep_goal'
+const WATER_GOAL_KEY = 'hf:body:water_goal'
 const CYCLE_KEY = 'hf:cycle_data'
 const BODY_NOTES_KEY = 'hf:body_notes'
 const SENSE_NOTES_KEY = 'hf:sense_notes'
@@ -125,6 +126,15 @@ export const useHealthStore = defineStore('health', () => {
       : DEFAULT_SLEEP_GOAL_MINUTES
     sleepGoalMinutes.value = v
     saveKV(SLEEP_GOAL_KEY, v)
+  }
+
+  // ---- 饮水目标（INCR-590：0 = 自动按体重/活动量估算；500~6000 夹取，非医疗建议） ----
+  const waterGoalMl = ref<number>(loadKV(WATER_GOAL_KEY, 0))
+
+  function setWaterGoal(ml: number) {
+    const v = Number.isFinite(ml) && ml > 0 ? Math.round(Math.max(500, Math.min(6000, ml))) : 0
+    waterGoalMl.value = v
+    saveKV(WATER_GOAL_KEY, v)
   }
 
   // ---- 周期记录 ----
@@ -249,6 +259,9 @@ export const useHealthStore = defineStore('health', () => {
     addSleepLog,
     sleepGoalMinutes,
     setSleepGoal,
+    // 饮水（INCR-590）
+    waterGoalMl,
+    setWaterGoal,
     // 周期
     cycleData,
     logCycle,

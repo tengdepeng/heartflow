@@ -76,13 +76,16 @@ export interface BodyGreenhouseState {
   sleepAvg7d: number
   /** 运动频率（每周次数） */
   exerciseFrequency: number
-  /** 水分摄入（杯/天） */
+  /** 水分摄入（ml/天） */
   waterIntake: number
   /** 身体评分 0-100 */
   bodyScore: number
   /** 温室植物健康度 0-100 */
   plantHealth: number
 }
+
+/** 默认每日饮水目标（ml）——仅作进度对照基准，非医疗建议 */
+export const DEFAULT_WATER_GOAL_ML = 2000
 
 /** 指标元数据 */
 export const BODY_METRIC_META: Record<BodyMetricType, { label: string; icon: string; unit: string; target: number }> = {
@@ -92,7 +95,7 @@ export const BODY_METRIC_META: Record<BodyMetricType, { label: string; icon: str
   energy: { label: '精力', icon: '⚡', unit: '级', target: 4 },
   mood: { label: '情绪', icon: '😊', unit: '分', target: 7 },
   exercise: { label: '运动', icon: '🏃', unit: '分钟', target: 30 },
-  water: { label: '饮水', icon: '💧', unit: '杯', target: 8 },
+  water: { label: '饮水', icon: '💧', unit: 'ml', target: DEFAULT_WATER_GOAL_ML },
   nutrition: { label: '营养', icon: '🥗', unit: '餐', target: 3 },
   custom: { label: '自定义', icon: '📝', unit: '', target: 0 },
 }

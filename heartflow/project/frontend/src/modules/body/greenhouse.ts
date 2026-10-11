@@ -5,7 +5,7 @@
 
 import { ref, computed } from 'vue'
 import type { BodyMetric, BodyMetricType, SleepRecord, SleepStages, EnergyLevel, BodyGreenhouseState } from './types'
-import { BODY_METRIC_META, BODY_STORAGE_KEYS } from './types'
+import { BODY_METRIC_META, BODY_STORAGE_KEYS, DEFAULT_WATER_GOAL_ML } from './types'
 import { storage } from '../../engine/storage'
 import { getLocalDateKey } from '../../utils/time'
 
@@ -110,7 +110,7 @@ export function useBodyGreenhouse() {
 
     const sleepScore = Math.min(100, Math.round((sleepAvg / 480) * 50))
     const exerciseScore = Math.min(30, exerciseThisWeek * 10)
-    const waterScore = Math.min(20, waterToday * 2.5)
+    const waterScore = Math.min(20, Math.round((waterToday / DEFAULT_WATER_GOAL_ML) * 20))
     const bodyScore = Math.min(100, sleepScore + exerciseScore + waterScore)
 
     const plantHealth = bodyScore // 植物健康度与身体评分同步

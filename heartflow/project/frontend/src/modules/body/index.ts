@@ -4,7 +4,7 @@
 
 export { useBodyGreenhouse } from './greenhouse'
 export { useBodyBridge } from './body-bridge'
-export { BODY_METRIC_META, ENERGY_LEVEL_META, BODY_STORAGE_KEYS, SLEEP_STAGE_META, DEFAULT_SLEEP_GOAL_MINUTES } from './types'
+export { BODY_METRIC_META, ENERGY_LEVEL_META, BODY_STORAGE_KEYS, SLEEP_STAGE_META, DEFAULT_SLEEP_GOAL_MINUTES, DEFAULT_WATER_GOAL_ML } from './types'
 export type { BodyMetricType, BodyMetric, SleepRecord, SleepStages, SleepStageKey, EnergyLevel, BodyGreenhouseState } from './types'
 
 // ---- 睡眠分析（INCR-586） ----
@@ -27,6 +27,30 @@ export type {
   SleepRegularityResult,
   SleepSample,
 } from './sleep-analysis'
+
+// ---- 补水分析（INCR-590） ----
+export {
+  computeWaterGoal,
+  hydrationProgress,
+  hydrationAdvice,
+  waterIntakeByDay,
+  todayWaterIntake,
+  todayExerciseMinutes,
+  latestWeightKg,
+  formatWaterVolume,
+  WATER_METRIC_META,
+  HYDRATION_ML_PER_KG,
+  HYDRATION_ML_PER_EXERCISE_MIN,
+  DEFAULT_BODY_WEIGHT_KG,
+  WATER_GOAL_MIN_ML,
+  WATER_GOAL_MAX_ML,
+} from './hydration'
+
+export type {
+  HydrationStatus,
+  HydrationProgress,
+  WaterDayTotal,
+} from './hydration'
 
 // ---- 健康仪表盘 ----
 export {

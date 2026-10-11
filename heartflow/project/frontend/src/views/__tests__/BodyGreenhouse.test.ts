@@ -45,6 +45,7 @@ const mockAddBodyLog = vi.fn()
 const mockLogCycle = vi.fn()
 const mockAddSleepLog = vi.fn()
 const mockSetSleepGoal = vi.fn()
+const mockSetWaterGoal = vi.fn()
 
 vi.mock('../../stores/health', () => ({
   useHealthStore: () => ({
@@ -55,6 +56,8 @@ vi.mock('../../stores/health', () => ({
     addSleepLog: (...args: any[]) => mockAddSleepLog(...args),
     setSleepGoal: (...args: any[]) => mockSetSleepGoal(...args),
     sleepGoalMinutes: 480,
+    waterGoalMl: 0,
+    setWaterGoal: (...args: any[]) => mockSetWaterGoal(...args),
     thisWeekExerciseMinutes: calcExerciseMinutes(mockBodyLogs),
     thisWeekSleepAvg: calcSleepAvg(mockBodyLogs),
     persistBodyLogs: vi.fn(),
@@ -324,6 +327,43 @@ describe('BodyGreenhouse 视图', () => {
     panel.vm.$emit('update:goalMinutes', 420)
     await wrapper.vm.$nextTick()
     expect(mockSetSleepGoal).toHaveBeenCalledWith(420)
+  })
+
+  // ---- 补水追踪（INCR-590）----
+  it('挂载补水追踪面板', async () => {
+    const wrapper = await getWrapper()
+    expect(wrapper.find('.hydration-panel').exists()).toBe(true)
+    expect(wrapper.text()).toContain('补水追踪')
+  })
+
+  it('快速记录区含饮水行与一键档', async () => {
+    const wrapper = await getWrapper()
+    const waterRow = wrapper.find('.water-row')
+    expect(waterRow.exists()).toBe(true)
+    expect(waterRow.text()).toContain('饮水')
+    // 记录按钮 + 200/300/500 三档
+    expect(waterRow.findAll('.bh-btn').length).toBe(4)
+  })
+
+  it('一键补水写入 water 指标（复用 greenhouse 指标链路）', async () => {
+    const wrapper = await getWrapper()
+    const { useBodyGreenhouse } = await import('../../modules/body')
+    const gh = useBodyGreenhouse()
+    const before = gh.metrics.value.length
+    const btns = wrapper.find('.water-row').findAll('.bh-btn')
+    await btns[1].trigger('click') // +200
+    const added = gh.metrics.value.slice(before)
+    expect(added.length).toBe(1)
+    expect(added[0].type).toBe('water')
+    expect(added[0].value).toBe(200)
+  })
+
+  it('补水面板目标变更回调 setWaterGoal', async () => {
+    const wrapper = await getWrapper()
+    const panel = wrapper.findComponent({ name: 'HydrationPanel' })
+    panel.vm.$emit('update:goalOverrideMl', 2400)
+    await wrapper.vm.$nextTick()
+    expect(mockSetWaterGoal).toHaveBeenCalledWith(2400)
   })
 })
 
