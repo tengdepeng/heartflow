@@ -3,6 +3,7 @@ import {
   generateIrregularVerb,
   analyzeIrregularVerb,
   LATIN_IRREGULAR_VERB_SEED,
+  SUM_AUX_FORMS,
   type LatinIrregularParadigm,
 } from '../morphology-irregular'
 
@@ -101,5 +102,43 @@ describe('拉丁不规则动词反向还原（analyzeIrregularVerb）', () => {
       const f = generateIrregularVerb(p)
       expect(f.length).toBeGreaterThanOrEqual(7) // 6 直陈 + 至少不定式
     }
+  })
+})
+
+
+describe('拉丁不规则动词 未完成时/将来时 直陈式（切片3b，先覆盖 sum）', () => {
+  it('SUM_AUX_FORMS 未完/将来 6 人称（与切片7b 被动态完成时同源，单一真源校验）', () => {
+    expect(SUM_AUX_FORMS.imp).toEqual(['eram', 'erās', 'erat', 'erāmus', 'erātis', 'erant'])
+    expect(SUM_AUX_FORMS.fut).toEqual(['erō', 'eris', 'erit', 'erimus', 'eritis', 'erint'])
+  })
+
+  it('sum 经 generateIrregularVerb 产出未完/将来直陈式（含 eram/erit，特征区分时态）', () => {
+    const forms = generateIrregularVerb(LATIN_IRREGULAR_VERB_SEED[0])
+    const list = forms.map((f) => f.form)
+    for (const w of [
+      'eram', 'erās', 'erat', 'erāmus', 'erātis', 'erant',
+      'erō', 'eris', 'erit', 'erimus', 'eritis', 'erint',
+    ]) {
+      expect(list).toContain(w)
+    }
+    const imperf = forms.find((f) => f.form === 'eram')!
+    expect(imperf.features).toContain('未完成时')
+    const fut = forms.find((f) => f.form === 'erō')!
+    expect(fut.features).toContain('将来时')
+  })
+
+  it('反向还原 eram / erit / erant → sum / 直陈式 / 对应人称', () => {
+    expect(analyzeIrregularVerb('eram')!.citation).toBe('sum')
+    expect(analyzeIrregularVerb('eram')!.person).toBe('1sg')
+    expect(analyzeIrregularVerb('erit')!.person).toBe('3sg')
+    expect(analyzeIrregularVerb('erant')!.person).toBe('3pl')
+  })
+
+  it('缺 impInd/futInd 的动词（possum）不产出 eram 系列，直陈仍 6 形', () => {
+    const by = indMap(LATIN_IRREGULAR_VERB_SEED[1])
+    expect(Object.keys(by)).toHaveLength(6)
+    expect(by['1sg']).toBe('possum')
+    const forms = generateIrregularVerb(LATIN_IRREGULAR_VERB_SEED[1])
+    expect(forms.map((f) => f.form)).not.toContain('eram')
   })
 })

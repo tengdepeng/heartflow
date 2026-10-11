@@ -4,7 +4,11 @@
 // 纯函数 + 数据驱动范式表（不规则词无法规则派生，故用权威范式显式存储）；宪法红线：全本地静态数据，绝不联网、不硬编码密钥。
 // 切片3 范围：高频不规则动词「现在时·主动态·直陈式（6 人称）+ 现在不定式 + 现在命令式（2sg/2pl）」。
 //   覆盖 sum·esse / possum·posse / eō·īre / ferō·ferre / volō·velle / nōlō·nōlle / mālō·mālle。
-// DEFER（后续子切片）：不规则动词其他时态（未完/完/将来）/ 被动态 / 虚拟式 / 古希腊·梵语不规则词 / 易混淆形态标记 UI / 规则录入 UI。
+// 切片3b 范围：在切片3 之上把「未完成时·将来时·主动态·直陈式」接上——先覆盖最高频的 sum·esse
+//   （其 eram/erō 范式同时经下文的 SUM_AUX_FORMS 导出供被动态完成时系统复用，与 verbs 文件同源；
+//   这一处重复待「不规则全时态」子切片做通后并入统一范式表）。其余 6 动词（possum/eō/ferō/volō/nōlō/mālō）
+//   的未完/将来暂未填（缺 impInd/futInd 字段则静默跳过），留 DEFER。
+// DEFER（后续子切片）：不规则动词其他时态（完成/过去完成/将来完成 主动，及 6 动词的未完/将来）/ 被动态 / 虚拟式 / 古希腊·梵语不规则词 / 易混淆形态标记 UI / 规则录入 UI。
 // ============================================================
 
 export type LatinIrregularMood = 'ind' | 'imp' | 'inf'
@@ -43,6 +47,10 @@ export interface LatinIrregularParadigm {
   presImp?: Partial<Record<'2sg' | '2pl', string>>
   /** 现在不定式 */
   presInf: string
+  /** 未完成时·主动态·直陈式 6 人称（切片3b 引入；缺省则该动词不参与，静默跳过） */
+  impInd?: [string, string, string, string, string, string]
+  /** 将来时·主动态·直陈式 6 人称（切片3b 引入；缺省则该动词不参与，静默跳过） */
+  futInd?: [string, string, string, string, string, string]
 }
 
 export const LATIN_PERSON_LABELS: Record<LatinPerson, string> = {
@@ -65,7 +73,7 @@ const NUMBERS: LatinNumber[] = ['sg', 'sg', 'sg', 'pl', 'pl', 'pl']
 
 // ---- 内置种子范式（拉丁语最高频不规则动词；后续波次扩数据，不动引擎） ----
 export const LATIN_IRREGULAR_VERB_SEED: LatinIrregularParadigm[] = [
-  { citation: 'sum', lemma: 'esse', presInd: ['sum', 'es', 'est', 'sumus', 'estis', 'sunt'], presImp: { '2sg': 'es', '2pl': 'este' }, presInf: 'esse' },
+  { citation: 'sum', lemma: 'esse', presInd: ['sum', 'es', 'est', 'sumus', 'estis', 'sunt'], presImp: { '2sg': 'es', '2pl': 'este' }, presInf: 'esse', impInd: ['eram', 'erās', 'erat', 'erāmus', 'erātis', 'erant'], futInd: ['erō', 'eris', 'erit', 'erimus', 'eritis', 'erint'] },
   { citation: 'possum', lemma: 'posse', presInd: ['possum', 'potes', 'potest', 'possumus', 'potestis', 'possunt'], presInf: 'posse' },
   { citation: 'eō', lemma: 'īre', presInd: ['eō', 'īs', 'it', 'īmus', 'ītis', 'eunt'], presImp: { '2sg': 'ī', '2pl': 'īte' }, presInf: 'īre' },
   { citation: 'ferō', lemma: 'ferre', presInd: ['ferō', 'fers', 'fert', 'ferimus', 'fertis', 'ferunt'], presImp: { '2sg': 'fer', '2pl': 'ferte' }, presInf: 'ferre' },
@@ -80,6 +88,34 @@ export const LATIN_IRREGULAR_VERB_SEED: LatinIrregularParadigm[] = [
  */
 export function generateIrregularVerb(p: LatinIrregularParadigm): LatinIrregularForm[] {
   const forms: LatinIrregularForm[] = []
+  if (p.impInd) {
+    for (let i = 0; i < 6; i++) {
+      const person = PERSONS[i]
+      forms.push({
+        citation: p.citation,
+        lemma: p.lemma,
+        mood: 'ind',
+        person,
+        number: NUMBERS[i],
+        form: p.impInd[i].toLowerCase(),
+        features: `${LATIN_PERSON_LABELS[person]}·未完成时·主动态·直陈式`,
+      })
+    }
+  }
+  if (p.futInd) {
+    for (let i = 0; i < 6; i++) {
+      const person = PERSONS[i]
+      forms.push({
+        citation: p.citation,
+        lemma: p.lemma,
+        mood: 'ind',
+        person,
+        number: NUMBERS[i],
+        form: p.futInd[i].toLowerCase(),
+        features: `${LATIN_PERSON_LABELS[person]}·将来时·主动态·直陈式`,
+      })
+    }
+  }
   for (let i = 0; i < 6; i++) {
     const person = PERSONS[i]
     forms.push({
