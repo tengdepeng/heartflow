@@ -64,10 +64,10 @@ describe('拉丁不规则动词 命令式 + 不定式', () => {
     expect(forms.find((f) => f.mood === 'inf')!.form).toBe('esse')
   })
 
-  it('volō 无命令式（仅直陈 + 不定式；直陈三时态共 18 形）', () => {
+  it('volō 无命令式（仅直陈 + 不定式；直陈六时态共 36 形）', () => {
     const forms = generateIrregularVerb(LATIN_IRREGULAR_VERB_SEED[4])
     expect(forms.filter((f) => f.mood === 'imp')).toHaveLength(0)
-    expect(forms.filter((f) => f.mood === 'ind')).toHaveLength(18) // 现/未完/将来 各 6
+    expect(forms.filter((f) => f.mood === 'ind')).toHaveLength(36) // 现/未完/将来/完成/过去完成/将来完成 各 6
   })
 })
 
@@ -134,29 +134,32 @@ describe('拉丁不规则动词 未完成时/将来时 直陈式（切片3b，�
     expect(analyzeIrregularVerb('erant')!.person).toBe('3pl')
   })
 
-  it('possum（切片3c）现已产出未完/将来直陈式，直陈三时态共 18 形', () => {
+  it('possum（切片3c/3d）现已产出未完/将来/完成时直陈式，直陈六时态共 36 形', () => {
     const forms = generateIrregularVerb(LATIN_IRREGULAR_VERB_SEED[1])
-    expect(forms.filter((f) => f.mood === 'ind')).toHaveLength(18)
+    expect(forms.filter((f) => f.mood === 'ind')).toHaveLength(36)
     expect(indMap(LATIN_IRREGULAR_VERB_SEED[1])['1sg']).toBe('possum') // presInd 仍最后写入，1sg 不破
     for (const w of [
       'poteram', 'poterās', 'poterat', 'poterāmus', 'poterātis', 'poterant',
       'poterō', 'poteris', 'poterit', 'poterimus', 'poteritis', 'poterunt',
+      'potuī', 'potuistī', 'potuit', 'potuimus', 'potuistis', 'potuērunt',
     ]) {
       expect(forms.map((f) => f.form)).toContain(w)
     }
     expect(forms.find((f) => f.form === 'poteram')!.features).toContain('未完成时')
     expect(forms.find((f) => f.form === 'poterō')!.features).toContain('将来时')
+    expect(forms.find((f) => f.form === 'potuī')!.features).toContain('完成时')
   })
 })
 
 describe('拉丁不规则动词 未完成时/将来时 直陈式（切片3c，其余 6 动词）', () => {
   const others = LATIN_IRREGULAR_VERB_SEED.slice(1) // possum..mālō
 
-  it('6 动词均产出未完/将来直陈式（直陈共 18 形）', () => {
+  it('6 动词直陈六时态共 36 形（现/未完/将来/完成/过去完成/将来完成 各 6）', () => {
     for (const p of others) {
-      expect(generateIrregularVerb(p).filter((f) => f.mood === 'ind')).toHaveLength(18)
+      expect(generateIrregularVerb(p).filter((f) => f.mood === 'ind')).toHaveLength(36)
       expect(p.impInd).toBeDefined()
       expect(p.futInd).toBeDefined()
+      expect(p.perfStem).toBeDefined()
     }
   })
 
@@ -205,10 +208,66 @@ describe('拉丁不规则动词 未完成时/将来时 直陈式（切片3c，�
     }
   })
 
-  it('种子范式总形态数随三时态扩展（7 词条均 ≥19 形）', () => {
+  it('种子范式总形态数随六时态扩展（7 词条均 ≥37 形）', () => {
     for (const p of LATIN_IRREGULAR_VERB_SEED) {
       const f = generateIrregularVerb(p)
-      expect(f.length).toBeGreaterThanOrEqual(19) // 现/未完/将来 18 + 至少不定式
+      expect(f.length).toBeGreaterThanOrEqual(37) // 现/未完/将来/完成/过去完成/将来完成 36 + 至少不定式
     }
+  })
+})
+
+describe('拉丁不规则动词 完成时系统 主动直陈式（切片3d，7 动词）', () => {
+  const all = LATIN_IRREGULAR_VERB_SEED
+
+  it('7 动词均产出完成时/过去完成时/将来完成时（直陈共 36 形）', () => {
+    for (const p of all) {
+      expect(generateIrregularVerb(p).filter((f) => f.mood === 'ind')).toHaveLength(36) // 六时态 × 6
+      expect(p.perfStem).toBeDefined()
+    }
+    const sum = generateIrregularVerb(all[0])
+    for (const w of ['fuī', 'fuistī', 'fuit', 'fuimus', 'fuistis', 'fuērunt']) {
+      expect(sum.map((f) => f.form)).toContain(w)
+    }
+  })
+
+  it('各动词完成时代表形生成正确（fuī/potuī/iit/tulit/voluit/nōluit/māluit）', () => {
+    const checks: Array<[number, string, string]> = [
+      [0, 'fuī', 'sum'],
+      [1, 'potuī', 'possum'],
+      [2, 'iit', 'eō'],
+      [3, 'tulit', 'ferō'],
+      [4, 'voluit', 'volō'],
+      [5, 'nōluit', 'nōlō'],
+      [6, 'māluit', 'mālō'],
+    ]
+    for (const [idx, form, cit] of checks) {
+      const f = generateIrregularVerb(all[idx]).find((x) => x.form === form)!
+      expect(f.citation).toBe(cit)
+      expect(f.features).toContain('完成时')
+    }
+  })
+
+  it('过去完成时/将来完成时 代表形生成正确（fueram/fuerō）', () => {
+    const sum = generateIrregularVerb(all[0])
+    expect(sum.find((f) => f.form === 'fueram')!.features).toContain('过去完成时')
+    expect(sum.find((f) => f.form === 'fuerō')!.features).toContain('将来完成时')
+  })
+
+  it('反向还原完成时代表形 → 正确动词/人称，且不串味', () => {
+    expect(analyzeIrregularVerb('fuī')!.citation).toBe('sum')
+    expect(analyzeIrregularVerb('fuī')!.person).toBe('1sg')
+    expect(analyzeIrregularVerb('fuit')!.person).toBe('3sg')
+    expect(analyzeIrregularVerb('iit')!.citation).toBe('eō') // 与 eō present 3sg 'it' 区分
+    expect(analyzeIrregularVerb('tulit')!.citation).toBe('ferō')
+    expect(analyzeIrregularVerb('potuit')!.citation).toBe('possum')
+    expect(analyzeIrregularVerb('voluit')!.citation).toBe('volō')
+    expect(analyzeIrregularVerb('fueram')!.citation).toBe('sum')
+  })
+
+  it('eō present 3sg "it" 与 perfect 3sg "iit" 不串味（各自反向正确）', () => {
+    expect(analyzeIrregularVerb('it')!.person).toBe('3sg')
+    expect(analyzeIrregularVerb('iit')!.person).toBe('3sg')
+    expect(analyzeIrregularVerb('it')!.citation).toBe('eō')
+    expect(analyzeIrregularVerb('iit')!.citation).toBe('eō')
   })
 })
