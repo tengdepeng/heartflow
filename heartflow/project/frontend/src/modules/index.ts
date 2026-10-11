@@ -436,6 +436,8 @@ export { LATIN_GENDER_LABELS } from './morphology'
 export * from './morphology-langs'
 export * from './morphology-greek'
 export * from './morphology-sanskrit'
+// 梵语连声(sandhi)子系统（波次② 后续子切片，确定性语法规则，非编造词形）
+export * from './morphology-sanskrit-sandhi'
 
 // ---- garden（成长庭院·种子/习惯/罗盘 + 成长气象 + 打卡日历）----
 export { useGardenFlourish } from './garden'
