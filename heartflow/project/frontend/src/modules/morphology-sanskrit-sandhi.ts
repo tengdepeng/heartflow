@@ -4,8 +4,12 @@
 // 纯函数、零副作用、零网络；宪法红线：全本地静态数据，绝不联网、不硬编码密钥。
 // 连声是确定性语法规则（非「编的词形」），与拉丁后缀表同性质，实装权威规则；但为控范围与准确度，本文件仅做：
 //   (A) 外部元音连声（词末元音 + 词首元音）——覆盖 同元音延长 / a+元音→e·o·ar·al / i·u·ṛ 遇元音→y·v·r 滑音 / e·ai·o·au 遇 a→aya·āya·ava·āva；
-//   (B) visarga(ḥ) 遇元音→r。
-// DEFER（连声子系统后续子切片）：辅音连声（t+c→tc 等）/ visarga 遇辅音 / 词内(形态)连声 / 天城体(Devanagari)变体 / IAST↔天城体映射。
+//   (B) visarga(ḥ) 遇元音→r；
+//   (C) 外部辅音连声（词末辅音 + 词首辅音，权威子集）——
+//         t/th/d/dh 依初辅音类别同化（腭音→c/ch/j/jh，卷舌→ṭ/ṭh/ḍ/ḍh；齿/唇/软腭保持原终辅音 t+t→tt·t+p→tp·t+k→tk）；
+//         n 腭→ñ·卷舌→ṇ（其余保持 n）；s 腭→ś·卷舌→ṣ（其余保持 s）；m 遇任意辅音→ṃ(anusvara)。
+// DEFER（连声子系统后续子切片）：visarga 遇辅音 / 词内(形态)连声 / 天城体(Devanagari)变体 / IAST↔天城体映射。
+//   注：辅音连声仅实装高频权威子集（止/齿/卷舌/腭/唇 五类 + m→ṃ）；k/ḍ 例外、半元音(y/r/l/v)、h、ḥ 末词等复杂情形留 DEFER，不编造。
 //   注：希腊语无连声（仅变音拼写），本子系统仅服务梵语。
 // ============================================================
 
@@ -46,6 +50,97 @@ function saTokens(s: string): string[] {
     }
   }
   return out
+}
+
+/**
+ * 辅音类别（依发音部位 = varga/place），用于判定「初辅音触发终辅音同化到哪个类别」。
+ * 仅建模止/齿/卷舌/腭/唇 五类 + sibilant 各自归属；半元音(y/r/l/v)、h、ḥ 等不在表中 → DEFER。
+ * 注：m 归入唇类（唇鼻音），但 m 作终辅音时统一处理为 anusvara（见 consonantSandhiFinal）。
+ */
+const SA_CONS_CLASS: Readonly<Record<string, 'palatal' | 'retroflex' | 'dental' | 'labial' | 'velar'>> = {
+  // 腭音（ca-varga + 腭咝音）
+  c: 'palatal', ch: 'palatal', j: 'palatal', jh: 'palatal', ñ: 'palatal', ś: 'palatal',
+  // 卷舌音（ṭa-varga + 卷舌咝音）
+  ṭ: 'retroflex', ṭh: 'retroflex', ḍ: 'retroflex', ḍh: 'retroflex', ṇ: 'retroflex', ṣ: 'retroflex',
+  // 齿音（ta-varga + 齿咝音）
+  t: 'dental', th: 'dental', d: 'dental', dh: 'dental', n: 'dental', s: 'dental',
+  // 唇音（pa-varga）
+  p: 'labial', ph: 'labial', b: 'labial', bh: 'labial', m: 'labial',
+  // 软腭音（ka-varga）
+  k: 'velar', kh: 'velar', g: 'velar', gh: 'velar', ṅ: 'velar',
+}
+
+/** 终辅音 t/th/d/dh 依初辅音类别的同化映射（腭/卷舌走同化；齿/唇/软腭保持原终辅音） */
+const T_DH_SET: Readonly<Record<string, string>> = { t: 't', th: 'th', d: 'd', dh: 'dh' }
+const T_DH_TO_PALATAL: Readonly<Record<string, string>> = { t: 'c', th: 'ch', d: 'j', dh: 'jh' }
+const T_DH_TO_RETROFLEX: Readonly<Record<string, string>> = { t: 'ṭ', th: 'ṭh', d: 'ḍ', dh: 'ḍh' }
+
+/**
+ * 辅音连声核心：终辅音 fin × 初辅音 init → 同化后的终辅音；无适用规则（DEFER）返回 null。
+ * 仅实装权威子集（Pāṇinian 外部辅音连声 sthāne'ntaḥ 的高频情形）：
+ *  - 终 m → ṃ（anusvara，遇任意辅音）；
+ *  - 终 t/th/d/dh → 腭音同化为 c/ch/j/jh；卷舌同化为 ṭ/ṭh/ḍ/ḍh；齿/唇/软腭保持原终辅音（t+t→tt、t+p→tp、t+k→tk）；
+ *  - 终 n → 腭 ñ / 卷舌 ṇ（其余保持 n）；
+ *  - 终 s → 腭 ś / 卷舌 ṣ（其余保持 s）。
+ * 其余终辅音（k/ḍ/g/gh/ṅ/ṇ 等）或初辅音不在五类表中（半元音/h/ḥ）→ 返回 null（DEFER，不编造）。
+ */
+function consonantSandhiFinal(fin: string, init: string): string | null {
+  const ic = SA_CONS_CLASS[init]
+  if (ic === undefined) return null // 初辅音不在已建模类别（半元音/h/ḥ 等）→ DEFER
+  // 终辅音 m → anusvara（遇任意辅音）
+  if (fin === 'm') return 'ṃ'
+  // 终辅音 t/th/d/dh
+  if (fin in T_DH_SET) {
+    if (ic === 'palatal') return T_DH_TO_PALATAL[fin]
+    if (ic === 'retroflex') return T_DH_TO_RETROFLEX[fin]
+    return fin // 齿/唇/软腭：保持原终辅音（t+t→tt、t+p→tp、t+k→tk）
+  }
+  // 终辅音 n
+  if (fin === 'n') {
+    if (ic === 'palatal') return 'ñ'
+    if (ic === 'retroflex') return 'ṇ'
+    return fin // 齿/唇/软腭：保持 n
+  }
+  // 终辅音 s
+  if (fin === 's') {
+    if (ic === 'palatal') return 'ś'
+    if (ic === 'retroflex') return 'ṣ'
+    return fin // 齿/唇/软腭：保持 s
+  }
+  return null // 其余终辅音（k/ḍ/g/gh/ṅ 等）→ DEFER
+}
+
+/**
+ * 外部辅音连声（词末辅音 × 词首辅音）。返回合并后的连声串；无适用规则（含 DEFER 区间）返回 null（hiatus / 留待后续子切片）。
+ *
+ * 边界判定：左词末 token 必须是非元音、非 ḥ 的辅音；右词首 token 必须是辅音（右词首元音由元音/visarga 连声处理）。
+ * 纯函数、零副作用、零网络。
+ */
+export function sanskritConsonantSandhiCore(left: string, right: string): string | null {
+  const L = left.trim()
+  const R = right.trim()
+  if (L.length === 0 || R.length === 0) return null
+  const lt = saTokens(L)
+  const rt = saTokens(R)
+  // 左词末 token 必须是非元音、非 visarga 的辅音
+  let li = -1
+  for (let i = lt.length - 1; i >= 0; i--) {
+    const tok = lt[i]
+    if (!SA_VOWELS.has(tok) && tok !== 'ḥ') { li = i; break }
+  }
+  if (li === -1 || li !== lt.length - 1) return null
+  // 右词首 token 必须是辅音（元音/ḥ 由其它分支处理）
+  if (SA_VOWELS.has(rt[0]) || rt[0] === 'ḥ') return null
+  const merged = consonantSandhiFinal(lt[li], rt[0])
+  if (merged === null) return null
+  // 终辅音同化为 merged，首辅音(rt[0])保留——故左词去掉原终辅音后接 merged，再整体拼接完整右词
+  lt[li] = merged
+  return lt.join('') + R.replace(/\s+/g, '')
+}
+
+/** 外部辅音连声（友好封装）：有规则则连写；无规则（hiatus / DEFER）则两词以空格分隔返回。 */
+export function sanskritConsonantSandhi(left: string, right: string): string {
+  return sanskritConsonantSandhiCore(left, right) ?? `${left.trim()} ${right.trim()}`
 }
 
 /**
@@ -137,7 +232,7 @@ export function sanskritVisargaSandhi(left: string, right: string): string {
 }
 
 /**
- * 外部连声总入口：先试元音连声，再试 visarga 连声；皆不适用则 hiatus（空格分隔）。
+ * 外部连声总入口：先试元音连声，再试 visarga 连声，再试辅音连声；皆不适用则 hiatus（空格分隔）。
  * 调用方可据返回是否含空格判断「是否发生了连声」。
  */
 export function sanskritExternalSandhi(left: string, right: string): string {
@@ -145,5 +240,7 @@ export function sanskritExternalSandhi(left: string, right: string): string {
   if (v !== null) return v
   const h = sanskritVisargaSandhiCore(left, right)
   if (h !== null) return h
+  const c = sanskritConsonantSandhiCore(left, right)
+  if (c !== null) return c
   return `${left.trim()} ${right.trim()}`
 }
