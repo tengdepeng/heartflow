@@ -9,7 +9,7 @@ import {
   type GreekVerbForm,
 } from '../morphology-greek'
 
-describe('古典语引 古希腊语动词引擎（波次② 6 词条 252 形·aorist 属格变位补全）', () => {
+describe('古典语引 古希腊语动词引擎（波次② 6 词条 267 形·异相动词 aorist 语气补全）', () => {
   it('SEED 含 εἰμί + mi-动词三根 + 异相动词两词（共 6 词条；语气全维度已落地）', () => {
     expect(GREEK_VERB_SEED).toHaveLength(6)
     expect(GREEK_VERB_SEED[0].citation).toBe('εἰμί')
@@ -23,11 +23,11 @@ describe('古典语引 古希腊语动词引擎（波次② 6 词条 252 形·ao
     ])
   })
 
-  it('generateGreekVerb 全库形态总数 252（6 词条实测：57/48/47/42/29/29）', () => {
+  it('generateGreekVerb 全库形态总数 267（6 词条实测：57/48/47/42/36/37）', () => {
     const total = GREEK_VERB_SEED.reduce((n, e) => n + generateGreekVerb(e).length, 0)
-    expect(total).toBe(252)
-    // 逐词条实测数：εἰμί 57 + εἶμι 48 + φημί 47 + δίδωμι 42 + δύναμαι 29 + οἶδα 29
-    expect(GREEK_VERB_SEED.map((e) => generateGreekVerb(e).length)).toEqual([57, 48, 47, 42, 29, 29])
+    expect(total).toBe(267)
+    // 逐词条实测数：εἰμί 57 + εἶμι 48 + φημί 47 + δίδωμι 42 + δύναμαι 36 + οἶδα 37
+    expect(GREEK_VERB_SEED.map((e) => generateGreekVerb(e).length)).toEqual([57, 48, 47, 42, 36, 37])
     // 每个 mi-动词基础形态 = 现在直陈 6 + 不定式 1 + 分词 3 + aorist 直陈 6 + perfect 直陈 6
     // 限定 slice(1,4)：δύναμαι 为中动语态（见异相动词用例），语态结构不同不套 active 断言
     for (const e of GREEK_VERB_SEED.slice(1, 4)) {
@@ -61,7 +61,8 @@ describe('古典语引 古希腊语动词引擎（波次② 6 词条 252 形·ao
     expect(analyzeGreekVerb('ἴσθι')?.mood).toBe('imp')
     expect(analyzeGreekVerb('ἴσθι')?.citation).toBe('οἶδα')
     const oida = GREEK_VERB_SEED.find((e) => e.citation === 'οἶδα')!
-    const oidaSub = generateGreekVerb(oida).filter((f) => f.mood === 'sub')
+    // οἶδα 的 sub 现含 present 6 + aorist 被动 6，故按 tense 过滤分别断言
+    const oidaSub = generateGreekVerb(oida).filter((f) => f.mood === 'sub' && f.tense === 'pres')
     expect(oidaSub).toHaveLength(6)
     expect(oidaSub[0].form).toBe('οἶδα')
     // 语气 features 串验证（虚拟式）
@@ -199,6 +200,34 @@ describe('古典语引 古希腊语动词引擎（波次② 6 词条 252 形·ao
     // 被动 aorist（ἐδείχθην 系，「被知晓」）
     expect(analyzeGreekVerb('ἐδείχθην')?.tense).toBe('aor')
     expect(analyzeGreekVerb('ἐδείχθην')?.voice).toBe('pass')
+  })
+
+  it('异相动词 aorist 语气（被动虚拟/命令/不定，δυνηθῶ 系与 δειχθῶ 系）', () => {
+    // δύναμαι 被动 aorist 虚拟式·被动 δυνηθῶ 系 + 命令式·被动 δυνηθήτι
+    const dynSub = analyzeGreekVerb('δυνηθῶ')
+    expect(dynSub?.mood).toBe('sub')
+    expect(dynSub?.tense).toBe('aor')
+    expect(dynSub?.voice).toBe('pass')
+    expect(dynSub?.citation).toBe('δύναμαι')
+    expect(analyzeGreekVerb('δυνηθῇ')?.person).toBe('3sg')
+    expect(analyzeGreekVerb('δυνηθῆτε')?.person).toBe('2pl')
+    expect(analyzeGreekVerb('δυνηθήτι')?.mood).toBe('imp')
+    expect(analyzeGreekVerb('δυνηθήτι')?.voice).toBe('pass')
+    // οἶδα 被动 aorist 虚拟式·被动 δειχθῶ 系 + 命令式 δειχθήτι + 不定式 δειχθῆναι
+    const oidaSub = analyzeGreekVerb('δειχθῶ')
+    expect(oidaSub?.mood).toBe('sub')
+    expect(oidaSub?.tense).toBe('aor')
+    expect(oidaSub?.voice).toBe('pass')
+    expect(oidaSub?.citation).toBe('οἶδα')
+    expect(analyzeGreekVerb('δειχθῶσι')?.person).toBe('3pl')
+    expect(analyzeGreekVerb('δειχθήτι')?.mood).toBe('imp')
+    expect(analyzeGreekVerb('δειχθῆναι')?.mood).toBe('inf')
+    // features 串验证（aorist 虚拟式·被动）
+    const dyn = GREEK_VERB_SEED.find((e) => e.citation === 'δύναμαι')!
+    const aorSub = generateGreekVerb(dyn).find(
+      (f) => f.mood === 'sub' && f.tense === 'aor' && f.person === '1sg',
+    )
+    expect(aorSub?.features).toBe('虚拟式·被动·不定过去时·第一人称单数')
   })
 
   it('generateGreekVerb 产出 εἰμί 全部显式形态（57 形：现在时系统 36 + aorist/perf/plup 18 + aorist 虚拟 3）', () => {

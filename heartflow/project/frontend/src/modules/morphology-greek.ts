@@ -418,6 +418,15 @@ export const GREEK_VERB_SEED: GreekVerbParadigm[] = [
       { mood: 'sub', voice: 'mid', tense: 'pres', person: '3pl', form: 'δύνωνται' },
       // 现在时命令式·中动（仅第二人称）
       { mood: 'imp', voice: 'mid', tense: 'pres', person: '2sg', form: 'δύνασο' },
+      // 不定过去时虚拟式·被动（δυνηθῶ 系，εδυνηθ- 词干）
+      { mood: 'sub', voice: 'pass', tense: 'aor', person: '1sg', form: 'δυνηθῶ' },
+      { mood: 'sub', voice: 'pass', tense: 'aor', person: '2sg', form: 'δυνηθῇς' },
+      { mood: 'sub', voice: 'pass', tense: 'aor', person: '3sg', form: 'δυνηθῇ' },
+      { mood: 'sub', voice: 'pass', tense: 'aor', person: '1pl', form: 'δυνηθῶμεν' },
+      { mood: 'sub', voice: 'pass', tense: 'aor', person: '2pl', form: 'δυνηθῆτε' },
+      { mood: 'sub', voice: 'pass', tense: 'aor', person: '3pl', form: 'δυνηθῶσι' },
+      // 不定过去时命令式·被动（仅第二人称：δυνηθήτι）
+      { mood: 'imp', voice: 'pass', tense: 'aor', person: '2sg', form: 'δυνηθήτι' },
     ],
   },
   {
@@ -461,6 +470,17 @@ export const GREEK_VERB_SEED: GreekVerbParadigm[] = [
       { mood: 'sub', voice: 'act', tense: 'pres', person: '3pl', form: 'οἴδασι' },
       // 现在时命令式·主动（仅第二人称）
       { mood: 'imp', voice: 'act', tense: 'pres', person: '2sg', form: 'ἴσθι' },
+      // 不定过去时虚拟式·被动（δειχθῶ 系，εδειχθ- 词干，「被知晓/被发现」）
+      { mood: 'sub', voice: 'pass', tense: 'aor', person: '1sg', form: 'δειχθῶ' },
+      { mood: 'sub', voice: 'pass', tense: 'aor', person: '2sg', form: 'δειχθῇς' },
+      { mood: 'sub', voice: 'pass', tense: 'aor', person: '3sg', form: 'δειχθῇ' },
+      { mood: 'sub', voice: 'pass', tense: 'aor', person: '1pl', form: 'δειχθῶμεν' },
+      { mood: 'sub', voice: 'pass', tense: 'aor', person: '2pl', form: 'δειχθῆτε' },
+      { mood: 'sub', voice: 'pass', tense: 'aor', person: '3pl', form: 'δειχθῶσι' },
+      // 不定过去时命令式·被动（仅第二人称：δειχθήτι）
+      { mood: 'imp', voice: 'pass', tense: 'aor', person: '2sg', form: 'δειχθήτι' },
+      // 不定过去时不定式·被动（δειχθῆναι）
+      { mood: 'inf', voice: 'pass', tense: 'aor', form: 'δειχθῆναι' },
     ],
   },
 ]
