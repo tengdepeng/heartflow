@@ -6,7 +6,8 @@
 //   权威词形数据按波次② 后续子切片增量填充；已落地最高频不规则动词 εἰμί「是」的现在时系统（现/未完直陈 + 不定式 + 分词 + 命令/虚拟/祈愿 + 将来中动）与不定过去/完成/过去完成时系统（aorist act 第二不定过去时 ἦ 系 + perfect εἷμι 系 + pluperfect εἷα 系），第一类 mi-动词三根 εἶμι「去」/φημί「说」/δίδωμι「给」（各现在时直陈 + 不定式 + 分词 + aorist 直陈 + perfect 直陈），以及异相动词 δύναμαι「我能够」（中动语态·现在直陈 + 不定式 + 分词 + aorist 被动 εδυνήθην 系）与 οἶδα「我知道」（主动语态·现在直陈 + 不定式 + 分词 + 未完成 ᾔδειν 系 + 被动 aorist ἐδείχθην 系），并为 mi-动词与异相动词补齐 subjunctive 虚拟式 / optative 祈愿式 / imperative 命令式（希腊语 6 类语气 GreekMood 全维度落地），以及「扩展时态 × 语气」交叉组合（mi-动词的 aorist subj/opt/imp 共 34 形），拼写依古典希腊语法权威范式（Smyth/Goodwin），带重音与呼吸符，绝不编造。
 // 设计差异（相对拉丁）：古希腊语多 optative 语气（祈愿式）、middle/passive 语态、aorist（不定过去）时态；
 //   故 GreekMood / GreekVoice / GreekTense 为希腊原生维度，不沿用拉丁枚举。
-// DEFER（波次② 后续子切片）：εἰμί 的 aorist 语气属格变位特殊且不定式与现在同形（把握不足未填）· 异相动词的 aorist 语气 / 与 morphology-langs 判别联动 / 罗马化转写入口（本文件仅处理原生希腊字母）。
+// 判别与变体映射（均由独立模块承担）：morphology-langs 跨引擎统一路由 / morphology-greek-translit 罗马化转写自动识别。
+// DEFER（波次② 后续子切片）：ISO 843 严格变体（长短元音 ē/ō）/ 希腊重音回填 / 天城体·sandhi 交叉场景 / 易混淆形态标记 UI。
 // ============================================================
 
 import {
@@ -179,10 +180,14 @@ export const GREEK_VERB_SEED: GreekVerbParadigm[] = [
       { mood: 'ind', voice: 'act', tense: 'plup', person: '2pl', form: 'εἷτε' },
       { mood: 'ind', voice: 'act', tense: 'plup', person: '3pl', form: 'ἦσαν' },
       // 不定过去时虚拟式·主动（属格变位 genuine aorist：ᾖ 系，长 η 词干 + εἰ-，Smyth §552）
-      // 属格变位保留了 present 虚拟式的部分词形，故单数人称与 present 段同形
-      // （1sg ᾖ = present 3sg ᾖ、2sg ᾖς = present 2sg ᾖς、3sg ᾖ = present 3sg ᾖ），
-      // present 段先登记 → 反向索引先到先得锁 present。
-      // 为避免同形撞索引与臆造歧义消解，此处只登记 present 未占用的复数人称。
+      // 属格变位保留了 present 虚拟式的部分词形，单数人称与 present 段天然同形
+      // （1sg ᾖ = present 3sg ᾖ、2sg ᾖς = present 2sg ᾖς、3sg ᾖ = present 3sg ᾖ）。
+      // 引擎已支持「一形多解」（analyzeGreekVerbs 返回全部候选），故此处完整登记
+      // 全部 6 人称：单值接口 analyzeGreekVerb 仍取首个（present，向后兼容），
+      // 多值接口可同时给出 aorist 解读，供 UI 呈现「这一形有多种解读」。
+      { mood: 'sub', voice: 'act', tense: 'aor', person: '1sg', form: 'ᾖ' },
+      { mood: 'sub', voice: 'act', tense: 'aor', person: '2sg', form: 'ᾖς' },
+      { mood: 'sub', voice: 'act', tense: 'aor', person: '3sg', form: 'ᾖ' },
       { mood: 'sub', voice: 'act', tense: 'aor', person: '1pl', form: 'ᾖμεν' },
       { mood: 'sub', voice: 'act', tense: 'aor', person: '2pl', form: 'ᾖτε' },
       { mood: 'sub', voice: 'act', tense: 'aor', person: '3pl', form: 'ᾖσι' },
@@ -485,23 +490,46 @@ export const GREEK_VERB_SEED: GreekVerbParadigm[] = [
   },
 ]
 
-let greekFormIndex: Map<string, GreekVerbAnalysis> | null = null
+/**
+ * 反向索引：一形多解（Map<词形, 全部候选分析>）。
+ * 希腊语大量形态天然同形（属格变位保留 present 词形、1/3sg 同形、ind·sub 同形等），
+ * 单一词形可能对应多个权威形态。故索引存**全部候选**，由调用方按需取单值
+ * （analyzeGreekVerb，取首个 = 保持既有「先到先得」行为）或取多值
+ * （analyzeGreekVerbs，供 UI 展示全部可能的语法解读）。
+ */
+let greekFormIndex: Map<string, GreekVerbAnalysis[]> | null = null
 
-function buildGreekFormIndex(): Map<string, GreekVerbAnalysis> {
-  const idx = new Map<string, GreekVerbAnalysis>()
+function buildGreekFormIndex(): Map<string, GreekVerbAnalysis[]> {
+  const idx = new Map<string, GreekVerbAnalysis[]>()
   for (const p of GREEK_VERB_SEED) {
     for (const f of generateGreekVerb(p)) {
-      if (!idx.has(f.form)) {
-        idx.set(f.form, {
-          citation: f.citation,
-          lemma: f.lemma,
-          mood: f.mood,
-          voice: f.voice,
-          tense: f.tense,
-          person: f.person,
-          number: f.number,
-          gender: f.gender,
-        })
+      const analysis: GreekVerbAnalysis = {
+        citation: f.citation,
+        lemma: f.lemma,
+        mood: f.mood,
+        voice: f.voice,
+        tense: f.tense,
+        person: f.person,
+        number: f.number,
+        gender: f.gender,
+      }
+      // 键统一 NFC：希腊语预组合序列（如 ᾖ）与分解写法（NFD）视觉相同但码位不同，
+      // 不归一会把同形拆成两个键，导致多解结果虚增、单词查词漏解。
+      const key = f.form.normalize('NFC')
+      const list = idx.get(key)
+      if (list) {
+        // 去重后追加（同词形同属性重复登记时只留一条）
+        const dup = list.some(
+          (a) =>
+            a.citation === analysis.citation &&
+            a.mood === analysis.mood &&
+            a.voice === analysis.voice &&
+            a.tense === analysis.tense &&
+            a.person === analysis.person,
+        )
+        if (!dup) list.push(analysis)
+      } else {
+        idx.set(f.form, [analysis])
       }
     }
   }
@@ -538,13 +566,28 @@ export function generateGreekVerb(entry: GreekVerbParadigm): GreekVerbForm[] {
 }
 
 /**
- * 反向还原：输入任意古希腊语变形体（原生希腊字母），在种子词库内定位原形 + 语法属性。
- * 大小写不敏感（库内以带重音/呼吸符小写存储）。
+ * 反向还原（单值）：输入任意古希腊语变形体（原生希腊字母），在种子词库内定位
+ * 原形 + 语法属性，返回**首个候选**。大小写不敏感（库内带重音/呼吸符小写存储）。
+ * 同形多解时取首个（保持既有「先到先得」行为）；需要全部候选请用 analyzeGreekVerbs。
  */
 export function analyzeGreekVerb(form: string): GreekVerbAnalysis | null {
   if (!form) return null
   if (!greekFormIndex) greekFormIndex = buildGreekFormIndex()
-  return greekFormIndex.get(form.trim().toLowerCase()) ?? null
+  const list = greekFormIndex.get(form.trim().toLowerCase().normalize('NFC'))
+  return list && list.length > 0 ? list[0] : null
+}
+
+/**
+ * 反向还原（一形多解）：返回该词形的**全部**候选分析。
+ * 希腊语形态大量天然同形（属格变位保留 present 词形、1/3sg 同形、ind·sub 同形、
+ * aorist·present 同形等），单值接口无法呈现；本函数供 UI 展示全部可能解读。
+ * @param form 原生希腊字母变形体
+ * @returns 候选数组（按登记顺序 = SEED 中词条与形态顺序）；未命中返回空数组
+ */
+export function analyzeGreekVerbs(form: string): GreekVerbAnalysis[] {
+  if (!form) return []
+  if (!greekFormIndex) greekFormIndex = buildGreekFormIndex()
+  return greekFormIndex.get(form.trim().toLowerCase().normalize('NFC')) ?? []
 }
 
 /** 别名，语义等价（查词弹层/词库接入时统一用 analyzeGreekVerb） */
@@ -554,7 +597,7 @@ export const lookupGreekVerb = analyzeGreekVerb
 // 罗马化转写反向索引（波次②：罗马化希腊语自动识别）
 // ------------------------------------------------------------
 
-let greekTranslitIndex: Map<string, GreekVerbAnalysis> | null = null
+let greekTranslitIndex: Map<string, GreekVerbAnalysis[]> | null = null
 
 /**
  * 构建罗马化反向索引：从权威希腊词库**正向转写**出拉丁键并登记。
@@ -562,22 +605,35 @@ let greekTranslitIndex: Map<string, GreekVerbAnalysis> | null = null
  * 从词库正向生成可保证拉丁键必然对应库内某个权威形态，不编造重音位置。
  * 同键多形态（如 εἰμί/εἷμι 均转写为 eimi）保留首个命中，与既有「先到先得」一致。
  */
-function buildGreekTranslitIndex(): Map<string, GreekVerbAnalysis> {
-  const idx = new Map<string, GreekVerbAnalysis>()
+function buildGreekTranslitIndex(): Map<string, GreekVerbAnalysis[]> {
+  const idx = new Map<string, GreekVerbAnalysis[]>()
   for (const p of GREEK_VERB_SEED) {
     for (const f of generateGreekVerb(p)) {
       const key = greekToTranslit(f.form)
-      if (key && !idx.has(key)) {
-        idx.set(key, {
-          citation: f.citation,
-          lemma: f.lemma,
-          mood: f.mood,
-          voice: f.voice,
-          tense: f.tense,
-          person: f.person,
-          number: f.number,
-          gender: f.gender,
-        })
+      if (!key) continue
+      const analysis: GreekVerbAnalysis = {
+        citation: f.citation,
+        lemma: f.lemma,
+        mood: f.mood,
+        voice: f.voice,
+        tense: f.tense,
+        person: f.person,
+        number: f.number,
+        gender: f.gender,
+      }
+      const list = idx.get(key)
+      if (list) {
+        const dup = list.some(
+          (a) =>
+            a.citation === analysis.citation &&
+            a.mood === analysis.mood &&
+            a.voice === analysis.voice &&
+            a.tense === analysis.tense &&
+            a.person === analysis.person,
+        )
+        if (!dup) list.push(analysis)
+      } else {
+        idx.set(key, [analysis])
       }
     }
   }
@@ -591,9 +647,19 @@ function buildGreekTranslitIndex(): Map<string, GreekVerbAnalysis> {
  * @returns 命中的希腊分析结果；未命中或非法输入返回 null
  */
 export function analyzeGreekVerbTranslit(form: string): GreekVerbAnalysis | null {
-  if (!form) return null
+  const list = analyzeGreekVerbTranslits(form)
+  return list.length > 0 ? list[0] : null
+}
+
+/**
+ * 罗马化查词（一形多解）：返回该罗马化键对应的全部候选分析。
+ * 罗马化丢弃重音/呼吸，故同键常对应多个原生形态（如 eimi → εἰμί/εἷμι），
+ * 本函数把这些候选完整返回，由调用方决定展示策略。
+ */
+export function analyzeGreekVerbTranslits(form: string): GreekVerbAnalysis[] {
+  if (!form) return []
   if (!greekTranslitIndex) greekTranslitIndex = buildGreekTranslitIndex()
   const key = normalizeTranslitKey(form)
-  if (!key) return null
-  return greekTranslitIndex.get(key) ?? null
+  if (!key) return []
+  return greekTranslitIndex.get(key) ?? []
 }

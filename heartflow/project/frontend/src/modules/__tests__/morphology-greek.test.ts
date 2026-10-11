@@ -2,6 +2,8 @@ import { describe, it, expect } from 'vitest'
 import {
   generateGreekVerb,
   analyzeGreekVerb,
+  analyzeGreekVerbs,
+  analyzeGreekVerbTranslits,
   GREEK_VERB_SEED,
   GREEK_MOOD_LABELS,
   GREEK_VOICE_LABELS,
@@ -9,7 +11,7 @@ import {
   type GreekVerbForm,
 } from '../morphology-greek'
 
-describe('古典语引 古希腊语动词引擎（波次② 6 词条 267 形·异相动词 aorist 语气补全）', () => {
+describe('古典语引 古希腊语动词引擎（波次② 6 词条 270 形·一形多解引擎）', () => {
   it('SEED 含 εἰμί + mi-动词三根 + 异相动词两词（共 6 词条；语气全维度已落地）', () => {
     expect(GREEK_VERB_SEED).toHaveLength(6)
     expect(GREEK_VERB_SEED[0].citation).toBe('εἰμί')
@@ -23,11 +25,11 @@ describe('古典语引 古希腊语动词引擎（波次② 6 词条 267 形·�
     ])
   })
 
-  it('generateGreekVerb 全库形态总数 267（6 词条实测：57/48/47/42/36/37）', () => {
+  it('generateGreekVerb 全库形态总数 270（6 词条实测：60/48/47/42/36/37）', () => {
     const total = GREEK_VERB_SEED.reduce((n, e) => n + generateGreekVerb(e).length, 0)
-    expect(total).toBe(267)
-    // 逐词条实测数：εἰμί 57 + εἶμι 48 + φημί 47 + δίδωμι 42 + δύναμαι 36 + οἶδα 37
-    expect(GREEK_VERB_SEED.map((e) => generateGreekVerb(e).length)).toEqual([57, 48, 47, 42, 36, 37])
+    expect(total).toBe(270)
+    // 逐词条实测数：εἰμί 60 + εἶμι 48 + φημί 47 + δίδωμι 42 + δύναμαι 36 + οἶδα 37
+    expect(GREEK_VERB_SEED.map((e) => generateGreekVerb(e).length)).toEqual([60, 48, 47, 42, 36, 37])
     // 每个 mi-动词基础形态 = 现在直陈 6 + 不定式 1 + 分词 3 + aorist 直陈 6 + perfect 直陈 6
     // 限定 slice(1,4)：δύναμαι 为中动语态（见异相动词用例），语态结构不同不套 active 断言
     for (const e of GREEK_VERB_SEED.slice(1, 4)) {
@@ -109,10 +111,11 @@ describe('古典语引 古希腊语动词引擎（波次② 6 词条 267 形·�
     expect(analyzeGreekVerb('ἐλθοι')?.person).toBe('3sg')
   })
 
-  it('εἰμί aorist 属格变位虚拟式（ᾖ 系复数人称，单数与 present 同形留白）', () => {
+  it('εἰμί aorist 属格变位虚拟式（ᾖ 系全 6 人称，单数同形靠一形多解呈现）', () => {
     // 属格变位保留了 present 词形：单数人称与 present 虚拟式同形
-    // （1sg ᾖ = present 3sg、2sg ᾖς = present 2sg、3sg ᾖ = present 3sg），
-    // present 段先登记 → 索引先到先得锁 present，故只登记非冲突的复数人称。
+    // （1sg ᾖ = present 3sg、2sg ᾖς = present 2sg、3sg ᾖ = present 3sg）。
+    // 一形多解落地后全部 6 人称均已登记：单值接口取 present（向后兼容），
+    // 多值接口 analyzeGreekVerbs 可同时给出 aorist 解读。
     expect(analyzeGreekVerb('ᾖμεν')?.tense).toBe('aor')
     expect(analyzeGreekVerb('ᾖμεν')?.mood).toBe('sub')
     expect(analyzeGreekVerb('ᾖμεν')?.person).toBe('1pl')
@@ -125,11 +128,47 @@ describe('古典语引 古希腊语动词引擎（波次② 6 词条 267 形·�
     const aorSub = generateGreekVerb(eimi).filter(
       (f) => f.mood === 'sub' && f.tense === 'aor',
     )
-    expect(aorSub).toHaveLength(3)
-    expect(aorSub[0].features).toBe('虚拟式·主动·不定过去时·第一人称复数')
-    // 同形锁定行为：ᾖ 既是 present 3sg 亦是 aorist 1sg，present 先登记 → 锁 present
+    // 一形多解落地后 εἰμí aorist 虚拟式补回全部 6 人称（单数与 present 同形，
+    // 靠 analyzeGreekVerbs 的多候选呈现，不再丢解读）
+    expect(aorSub).toHaveLength(6)
+    expect(aorSub[0].features).toBe('虚拟式·主动·不定过去时·第一人称单数')
+    // 单值接口仍取首个（present，向后兼容）
     expect(analyzeGreekVerb('ᾖ')?.tense).toBe('pres')
     expect(analyzeGreekVerb('ᾖς')?.tense).toBe('pres')
+  })
+
+  it('一形多解：analyzeGreekVerbs 返回全部候选（属格变位同形不再丢失解读）', () => {
+    // ᾖ 既是 present 3sg 又是 aorist 1sg/3sg —— 单值接口只给 present，多值给全部
+    const candidates = analyzeGreekVerbs('ᾖ')
+    // present sub 3sg + aorist sub 1sg + aorist sub 3sg = 3 条
+    expect(candidates).toHaveLength(3)
+    expect(candidates.map((c) => c.tense)).toContain('pres')
+    expect(candidates.map((c) => c.tense)).toContain('aor')
+    // 单值接口向后兼容：仍取首个 present
+    expect(analyzeGreekVerb('ᾖ')?.tense).toBe('pres')
+    // ᾖς：present 2sg + aorist 2sg = 2 条
+    expect(analyzeGreekVerbs('ᾖς')).toHaveLength(2)
+    expect(analyzeGreekVerbs('ᾖς').map((c) => c.tense)).toContain('aor')
+    // 非同形形态仍单解
+    expect(analyzeGreekVerbs('ᾖμεν')).toHaveLength(1)
+    expect(analyzeGreekVerbs('ᾖμεν')[0].tense).toBe('aor')
+    // 词内多解：ἦ 既是 aorist 1sg 又是 aorist 3sg（希腊 1/3sg 同形）
+    expect(analyzeGreekVerbs('ἦ')).toHaveLength(2)
+    // 未命中返回空数组（不抛错）
+    expect(analyzeGreekVerbs('ψψψ')).toEqual([])
+    expect(analyzeGreekVerbs('')).toEqual([])
+  })
+
+  it('罗马化一形多解：analyzeGreekVerbTranslits 返回同键全部候选', () => {
+    // eimi 同时对应 εἰμí（pres 1sg）与 εἷμι（perf 1sg）
+    const cands = analyzeGreekVerbTranslits('eimi')
+    expect(cands.length).toBeGreaterThanOrEqual(2)
+    const tenses = cands.map((c) => c.tense)
+    expect(tenses).toContain('pres')
+    expect(tenses).toContain('perf')
+    // 未命中返回空数组
+    expect(analyzeGreekVerbTranslits('zzzznotgreek')).toEqual([])
+    expect(analyzeGreekVerbTranslits('')).toEqual([])
   })
 
   it('mi-动词代表性形态与 features（εἶμι/φημί/δίδωμι）', () => {
@@ -230,9 +269,9 @@ describe('古典语引 古希腊语动词引擎（波次② 6 词条 267 形·�
     expect(aorSub?.features).toBe('虚拟式·被动·不定过去时·第一人称单数')
   })
 
-  it('generateGreekVerb 产出 εἰμί 全部显式形态（57 形：现在时系统 36 + aorist/perf/plup 18 + aorist 虚拟 3）', () => {
+  it('generateGreekVerb 产出 εἰμί 全部显式形态（60 形：现在时系统 36 + aorist/perf/plup 18 + aorist 虚拟 6）', () => {
     const forms: GreekVerbForm[] = generateGreekVerb(GREEK_VERB_SEED[0])
-    expect(forms).toHaveLength(57)
+    expect(forms).toHaveLength(60)
     // 代表性：现在直陈 3sg
     const ind3 = forms.find(
       (f) => f.mood === 'ind' && f.tense === 'pres' && f.person === '3sg' && f.voice === 'act',
