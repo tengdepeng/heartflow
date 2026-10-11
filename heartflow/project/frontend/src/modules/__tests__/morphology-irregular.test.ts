@@ -407,3 +407,58 @@ describe('拉丁不规则动词 现在虚拟式（切片3f，对称切片8 规�
     expect(generateIrregularVerb(all[0]).filter((f) => f.mood === 'ind' && f.voice !== 'pass')).toHaveLength(36)
   })
 })
+
+describe('拉丁不规则动词 未完成虚拟式（切片3g，对称切片8b 规则动词）', () => {
+  const all = LATIN_IRREGULAR_VERB_SEED
+  it('7 动词均产出未完成虚拟式 6 形（mood=sub, tense=imp）', () => {
+    for (const p of all) {
+      const sub = generateIrregularVerb(p).filter((f) => f.mood === 'sub' && f.tense === 'imp')
+      expect(sub).toHaveLength(6)
+      expect(p.impSub).toBeDefined()
+    }
+  })
+
+  it('各动词未完成虚拟式代表形生成正确（essem/essent…possem/possent/īrem/īrent/ferrem/ferrent/vellem/velint/nōllem/nōllent/māllem/māllent）', () => {
+    const checks: Array<[number, string, string]> = [
+      [0, 'essem', 'sum'], [0, 'essent', 'sum'],
+      [1, 'possem', 'possum'], [1, 'possent', 'possum'],
+      [2, 'īrem', 'eō'], [2, 'īrent', 'eō'],
+      [3, 'ferrem', 'ferō'], [3, 'ferrent', 'ferō'],
+      [4, 'vellem', 'volō'], [4, 'vellent', 'volō'],
+      [5, 'nōllem', 'nōlō'], [5, 'nōllent', 'nōlō'],
+      [6, 'māllem', 'mālō'], [6, 'māllent', 'mālō'],
+    ]
+    for (const [idx, form, cit] of checks) {
+      const f = generateIrregularVerb(all[idx]).find((x) => x.form === form && x.mood === 'sub')!
+      expect(f.citation).toBe(cit)
+      expect(f.mood).toBe('sub')
+      expect(f.tense).toBe('imp')
+    }
+  })
+
+  it('反向还原未完成虚拟式 → mood=sub, tense=imp（essem→sum 1sg；īrem→eō 1sg；vellem→volō 1sg）', () => {
+    expect(analyzeIrregularVerb('essem')!.citation).toBe('sum')
+    expect(analyzeIrregularVerb('essem')!.mood).toBe('sub')
+    expect(analyzeIrregularVerb('essem')!.tense).toBe('imp')
+    expect(analyzeIrregularVerb('essem')!.person).toBe('1sg')
+    expect(analyzeIrregularVerb('īrem')!.citation).toBe('eō')
+    expect(analyzeIrregularVerb('īrem')!.mood).toBe('sub')
+    expect(analyzeIrregularVerb('vellem')!.citation).toBe('volō')
+    expect(analyzeIrregularVerb('nōllem')!.citation).toBe('nōlō')
+    expect(analyzeIrregularVerb('māllem')!.citation).toBe('mālō')
+  })
+
+  it('未完成虚拟式不与同动词其他时态串味（essem≠eram 直陈未完；īrem≠ībam 直陈未完；ferrem≠ferēbam 直陈未完）', () => {
+    expect(analyzeIrregularVerb('essem')!.mood).toBe('sub')
+    expect(analyzeIrregularVerb('eram')!.mood).toBe('ind') // 直陈未完成（sum）
+    expect(analyzeIrregularVerb('īrem')!.mood).toBe('sub')
+    expect(analyzeIrregularVerb('ībam')!.mood).toBe('ind') // 直陈未完成（eō）
+    expect(analyzeIrregularVerb('ferrem')!.mood).toBe('sub')
+    expect(analyzeIrregularVerb('ferēbam')!.mood).toBe('ind') // 直陈未完成（ferō）
+  })
+
+  it('indMap 仍只取直陈式，presInd 最后写入使 indMap(sum) 不破（主动直陈六时态仍 36）', () => {
+    expect(indMap(all[0])['1sg']).toBe('sum')
+    expect(generateIrregularVerb(all[0]).filter((f) => f.mood === 'ind' && f.voice !== 'pass')).toHaveLength(36)
+  })
+})
