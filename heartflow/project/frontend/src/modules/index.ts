@@ -431,6 +431,12 @@ export type { LatinPerson } from './morphology-verbs'
 export { LATIN_PERSON_LABELS } from './morphology-verbs'
 export { LATIN_GENDER_LABELS } from './morphology'
 
+// ---- morphology 波次②：古希腊 / 梵语 不规则词 引擎脚手架（权威词形数据留待后续子切片填充）----
+// 各语言按 Greek*/Sanskrit* 前缀隔离命名空间，不污染拉丁类型；星号导出无同名歧义，无需显式再导出。
+export * from './morphology-langs'
+export * from './morphology-greek'
+export * from './morphology-sanskrit'
+
 // ---- garden（成长庭院·种子/习惯/罗盘 + 成长气象 + 打卡日历）----
 export { useGardenFlourish } from './garden'
 export { growthOverview, domainDistribution, stageDistribution, habitReview, growthMomentum, growthInsights, STAGE_LABELS } from './garden/growth-meteor'
