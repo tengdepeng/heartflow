@@ -4,8 +4,29 @@
 
 export { useBodyGreenhouse } from './greenhouse'
 export { useBodyBridge } from './body-bridge'
-export { BODY_METRIC_META, ENERGY_LEVEL_META, BODY_STORAGE_KEYS } from './types'
-export type { BodyMetricType, BodyMetric, SleepRecord, EnergyLevel, BodyGreenhouseState } from './types'
+export { BODY_METRIC_META, ENERGY_LEVEL_META, BODY_STORAGE_KEYS, SLEEP_STAGE_META, DEFAULT_SLEEP_GOAL_MINUTES } from './types'
+export type { BodyMetricType, BodyMetric, SleepRecord, SleepStages, SleepStageKey, EnergyLevel, BodyGreenhouseState } from './types'
+
+// ---- 睡眠分析（INCR-586） ----
+export {
+  sleepStageBreakdown,
+  sleepStageBar,
+  computeSleepDebt,
+  sleepRegularity,
+  sleepSamplesFromLogs,
+  formatSleepDuration,
+} from './sleep-analysis'
+
+export type {
+  SleepStageSlice,
+  SleepStageBreakdown,
+  SleepStageBar,
+  SleepStageBarSegment,
+  SleepDebtDay,
+  SleepDebtResult,
+  SleepRegularityResult,
+  SleepSample,
+} from './sleep-analysis'
 
 // ---- 健康仪表盘 ----
 export {

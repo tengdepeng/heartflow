@@ -11,7 +11,7 @@ export function useHealth() {
   const {
     bodyLogs, cycleData, bodyNotes, senseNotes, sutraNotes,
     meridianLogs, wisdomLogs, readingLogs, guardHeartRateLogs,
-    thisWeekExerciseMinutes, thisWeekSleepAvg,
+    thisWeekExerciseMinutes, thisWeekSleepAvg, sleepGoalMinutes,
   } = storeToRefs(store)
 
   return {
@@ -27,10 +27,15 @@ export function useHealth() {
     guardHeartRateLogs,
     thisWeekExerciseMinutes,
     thisWeekSleepAvg,
+    sleepGoalMinutes,
 
     // 身体日志
     addBodyLog: store.addBodyLog?.bind(store),
     persistBodyLogs: store.persistBodyLogs?.bind(store),
+
+    // 睡眠（INCR-586）
+    addSleepLog: store.addSleepLog?.bind(store),
+    setSleepGoal: store.setSleepGoal?.bind(store),
 
     // 周期
     logCycle: store.logCycle?.bind(store),

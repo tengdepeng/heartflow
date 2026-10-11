@@ -7,6 +7,8 @@ import { defineStore } from 'pinia'
 import { ref, computed } from 'vue'
 import { storage } from '../engine/storage'
 import { getLocalDateKey } from '../utils/time'
+import type { SleepStages } from '../modules/body/types'
+import { DEFAULT_SLEEP_GOAL_MINUTES } from '../modules/body/types'
 
 // ---- 类型定义 ----
 
@@ -15,6 +17,15 @@ export interface BodyLog {
   type: 'sleep' | 'exercise' | 'meal' | 'cycle'
   value: Record<string, any>
   at: string
+}
+
+/** 睡眠日志载荷：时长 + 可选分期（浅/深/REM/清醒分钟）+ 可选入睡/起床时点（HH:MM） */
+export interface SleepLogValue {
+  hours: number
+  stages?: SleepStages
+  bedtime?: string
+  wakeTime?: string
+  quality?: number
 }
 
 export interface CycleRecord {
@@ -61,6 +72,7 @@ export interface GuardHeartRateLog {
 // ---- 存储键 ----
 
 const BODY_LOGS_KEY = 'hf:body_logs'
+const SLEEP_GOAL_KEY = 'hf:body:sleep_goal'
 const CYCLE_KEY = 'hf:cycle_data'
 const BODY_NOTES_KEY = 'hf:body_notes'
 const SENSE_NOTES_KEY = 'hf:sense_notes'
@@ -89,6 +101,30 @@ export const useHealthStore = defineStore('health', () => {
   function addBodyLog(type: BodyLog['type'], value: Record<string, any>) {
     bodyLogs.value.unshift({ id: `bl_${Date.now()}`, type, value, at: new Date().toISOString() })
     persistBodyLogs()
+  }
+
+  /**
+   * 写入一条睡眠日志（INCR-586：支持分期与入睡/起床时点）。
+   * 仅透传已提供的字段，保持存量 `{ hours }` 记录结构兼容。
+   */
+  function addSleepLog(value: SleepLogValue) {
+    const payload: Record<string, any> = { hours: value.hours }
+    if (value.stages) payload.stages = value.stages
+    if (value.bedtime) payload.bedtime = value.bedtime
+    if (value.wakeTime) payload.wakeTime = value.wakeTime
+    if (typeof value.quality === 'number') payload.quality = value.quality
+    addBodyLog('sleep', payload)
+  }
+
+  // ---- 睡眠目标（INCR-586：债务对照基准，非医疗建议；4h~12h 夹取） ----
+  const sleepGoalMinutes = ref<number>(loadKV(SLEEP_GOAL_KEY, DEFAULT_SLEEP_GOAL_MINUTES))
+
+  function setSleepGoal(minutes: number) {
+    const v = Number.isFinite(minutes) && minutes >= 240 && minutes <= 720
+      ? Math.round(minutes)
+      : DEFAULT_SLEEP_GOAL_MINUTES
+    sleepGoalMinutes.value = v
+    saveKV(SLEEP_GOAL_KEY, v)
   }
 
   // ---- 周期记录 ----
@@ -209,6 +245,10 @@ export const useHealthStore = defineStore('health', () => {
     bodyLogs,
     addBodyLog,
     persistBodyLogs,
+    // 睡眠（INCR-586）
+    addSleepLog,
+    sleepGoalMinutes,
+    setSleepGoal,
     // 周期
     cycleData,
     logCycle,

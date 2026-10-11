@@ -17,6 +17,32 @@ export interface BodyMetric {
   date: string
 }
 
+/** 睡眠分期键：深睡 / 浅睡 / REM / 清醒 */
+export type SleepStageKey = 'deep' | 'light' | 'rem' | 'awake'
+
+/** 睡眠分期时长（分钟）。四段之和 ≈ 卧床时长。 */
+export interface SleepStages {
+  /** 浅睡（分钟） */
+  light: number
+  /** 深睡（分钟） */
+  deep: number
+  /** 快速眼动（分钟） */
+  rem: number
+  /** 清醒（分钟） */
+  awake: number
+}
+
+/** 分期元数据：展示名 + 堆叠条配色（本地玻璃拟态调色板） */
+export const SLEEP_STAGE_META: Record<SleepStageKey, { label: string; color: string }> = {
+  deep: { label: '深睡', color: '#6b5bd6' },
+  light: { label: '浅睡', color: '#6b9fc4' },
+  rem: { label: 'REM', color: '#5ab8a0' },
+  awake: { label: '清醒', color: '#c8a24a' },
+}
+
+/** 默认目标睡眠（分钟）——仅作债务对照基准，非医疗建议 */
+export const DEFAULT_SLEEP_GOAL_MINUTES = 8 * 60
+
 /** 睡眠记录 */
 export interface SleepRecord {
   id: string
@@ -30,6 +56,10 @@ export interface SleepRecord {
   quality: number
   /** 深度睡眠时长（分钟） */
   deepSleep?: number
+  /** 睡眠分期（浅/深/REM/清醒分钟） */
+  stages?: SleepStages
+  /** 目标睡眠（分钟），缺省用 DEFAULT_SLEEP_GOAL_MINUTES */
+  sleepGoal?: number
   /** 梦境备注 */
   dreamNote?: string
   date: string

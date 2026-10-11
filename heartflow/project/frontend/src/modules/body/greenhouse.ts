@@ -4,7 +4,7 @@
 // ============================================================
 
 import { ref, computed } from 'vue'
-import type { BodyMetric, BodyMetricType, SleepRecord, EnergyLevel, BodyGreenhouseState } from './types'
+import type { BodyMetric, BodyMetricType, SleepRecord, SleepStages, EnergyLevel, BodyGreenhouseState } from './types'
 import { BODY_METRIC_META, BODY_STORAGE_KEYS } from './types'
 import { storage } from '../../engine/storage'
 import { getLocalDateKey } from '../../utils/time'
@@ -52,12 +52,14 @@ export function useBodyGreenhouse() {
   }
 
   // ---- 睡眠追踪 ----
-  function addSleep(sleepAt: string, wakeAt: string, quality: number, dreamNote?: string): SleepRecord {
+  function addSleep(sleepAt: string, wakeAt: string, quality: number, dreamNote?: string, stages?: SleepStages, sleepGoal?: number): SleepRecord {
     const sleep = new Date(sleepAt)
     const wake = new Date(wakeAt)
     const duration = Math.round((wake.getTime() - sleep.getTime()) / 60000)
     const record: SleepRecord = {
       id: generateId(), sleepAt, wakeAt, duration, quality, dreamNote,
+      ...(stages ? { stages } : {}),
+      ...(typeof sleepGoal === 'number' && sleepGoal > 0 ? { sleepGoal } : {}),
       date: getLocalDateKey(sleep),
     }
     sleepRecords.value = [...sleepRecords.value, record]

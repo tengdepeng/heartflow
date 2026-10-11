@@ -43,6 +43,8 @@ let mockBodyLogs: BodyLog[] = [...mockLogs]
 const mockCycleData = { lastStart: '', lastDuration: 5, history: [] }
 const mockAddBodyLog = vi.fn()
 const mockLogCycle = vi.fn()
+const mockAddSleepLog = vi.fn()
+const mockSetSleepGoal = vi.fn()
 
 vi.mock('../../stores/health', () => ({
   useHealthStore: () => ({
@@ -50,6 +52,9 @@ vi.mock('../../stores/health', () => ({
     cycleData: mockCycleData,
     addBodyLog: (...args: any[]) => mockAddBodyLog(...args),
     logCycle: (...args: any[]) => mockLogCycle(...args),
+    addSleepLog: (...args: any[]) => mockAddSleepLog(...args),
+    setSleepGoal: (...args: any[]) => mockSetSleepGoal(...args),
+    sleepGoalMinutes: 480,
     thisWeekExerciseMinutes: calcExerciseMinutes(mockBodyLogs),
     thisWeekSleepAvg: calcSleepAvg(mockBodyLogs),
     persistBodyLogs: vi.fn(),
@@ -273,6 +278,52 @@ describe('BodyGreenhouse 视图', () => {
   it('挂载健康报告档案面板', async () => {
     const wrapper = await getWrapper()
     expect(wrapper.find('.hrp-stub').exists()).toBe(true)
+  })
+
+  // ---- 睡眠分期与债务（INCR-586）----
+  it('挂载睡眠分期与债务面板', async () => {
+    const wrapper = await getWrapper()
+    expect(wrapper.find('.sleep-panel').exists()).toBe(true)
+    expect(wrapper.text()).toContain('睡眠分期与债务')
+  })
+
+  it('睡眠快速记录含分期入口，展开后出现四段与时段输入', async () => {
+    const wrapper = await getWrapper()
+    expect(wrapper.find('.sleep-stage-form').exists()).toBe(false)
+    const toggle = wrapper.findAll('.bh-btn-ghost').find(b => b.text().includes('分期'))!
+    await toggle.trigger('click')
+    const form = wrapper.find('.sleep-stage-form')
+    expect(form.exists()).toBe(true)
+    expect(form.findAll('input[type="number"]').length).toBe(4)
+    expect(form.findAll('input[type="time"]').length).toBe(2)
+  })
+
+  it('记录带分期的睡眠时透传 stages 与入睡/起床时点', async () => {
+    const wrapper = await getWrapper()
+    await wrapper.findAll('.bh-btn-ghost').find(b => b.text().includes('分期'))!.trigger('click')
+    const form = wrapper.find('.sleep-stage-form')
+    const numInputs = form.findAll('input[type="number"]')
+    await numInputs[0].setValue(300) // 浅睡
+    await numInputs[1].setValue(100) // 深睡
+    await numInputs[2].setValue(80)  // REM
+    const timeInputs = form.findAll('input[type="time"]')
+    await timeInputs[0].setValue('23:00')
+    await timeInputs[1].setValue('07:00')
+    // 点击睡眠行「记录」按钮
+    await wrapper.findAll('.log-row')[0].find('.bh-btn').trigger('click')
+    expect(mockAddSleepLog).toHaveBeenCalledTimes(1)
+    const payload = mockAddSleepLog.mock.calls[0][0]
+    expect(payload.stages).toEqual({ light: 300, deep: 100, rem: 80, awake: 0 })
+    expect(payload.bedtime).toBe('23:00')
+    expect(payload.wakeTime).toBe('07:00')
+  })
+
+  it('分期面板目标睡眠变更回调 setSleepGoal', async () => {
+    const wrapper = await getWrapper()
+    const panel = wrapper.findComponent({ name: 'SleepStagesPanel' })
+    panel.vm.$emit('update:goalMinutes', 420)
+    await wrapper.vm.$nextTick()
+    expect(mockSetSleepGoal).toHaveBeenCalledWith(420)
   })
 })
 

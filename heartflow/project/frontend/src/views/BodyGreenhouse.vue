@@ -86,7 +86,23 @@
 
     <!-- 快速记录 -->
     <section data-enter class="quick-log">
-      <div class="log-row"><span>😴 睡眠</span><input v-model.number="sleepForm.hours" type="number" min="0" max="24" step="0.5" placeholder="小时" class="bh-input"/><button class="bh-btn" @click="logSleep">记录</button></div>
+      <div class="log-row"><span>😴 睡眠</span><input v-model.number="sleepForm.hours" type="number" min="0" max="24" step="0.5" placeholder="小时" class="bh-input"/><button class="bh-btn" @click="logSleep">记录</button><button class="bh-btn bh-btn-ghost" @click="sleepStageOpen = !sleepStageOpen">{{ sleepStageOpen ? '收起分期' : '分期' }}</button></div>
+      <div v-if="sleepStageOpen" class="sleep-stage-form">
+        <div class="ssf-row">
+          <label class="ssf-field">浅睡<input v-model.number="sleepStageForm.light" type="number" min="0" step="5" class="bh-input" aria-label="浅睡分钟"/></label>
+          <label class="ssf-field">深睡<input v-model.number="sleepStageForm.deep" type="number" min="0" step="5" class="bh-input" aria-label="深睡分钟"/></label>
+          <label class="ssf-field">REM<input v-model.number="sleepStageForm.rem" type="number" min="0" step="5" class="bh-input" aria-label="REM分钟"/></label>
+          <label class="ssf-field">清醒<input v-model.number="sleepStageForm.awake" type="number" min="0" step="5" class="bh-input" aria-label="清醒分钟"/></label>
+        </div>
+        <div class="ssf-row">
+          <label class="ssf-field">入睡<input v-model="sleepStageForm.bedtime" type="time" class="bh-input ssf-time" aria-label="入睡时点"/></label>
+          <label class="ssf-field">起床<input v-model="sleepStageForm.wakeTime" type="time" class="bh-input ssf-time" aria-label="起床时点"/></label>
+        </div>
+        <p class="ssf-hint">
+          分期与入睡/起床时点都可留空，填了才会出现在下方「睡眠分期与债务」里。
+          <span v-if="stageMinutes > 0">当前分期合计 {{ (stageMinutes / 60).toFixed(1) }}h。</span>
+        </p>
+      </div>
       <div class="log-row"><span>🏃 运动</span><input v-model.number="exerciseForm.minutes" type="number" min="0" step="5" placeholder="分钟" class="bh-input"/><input v-model="exerciseForm.type" placeholder="类型…" class="bh-input"/><button class="bh-btn" @click="logExercise">记录</button></div>
       <div class="log-row"><span>🍽 饮食</span><input v-model="mealForm.note" placeholder="吃了什么…" class="bh-input" style="flex:2"/><button class="bh-btn" @click="logMeal">记录</button></div>
     </section>
@@ -202,6 +218,9 @@
         </div>
       </div>
     </section>
+
+    <!-- 睡眠分期与债务（INCR-586：分期堆叠条 + 7/14 日债务条 + 作息规律性） -->
+    <SleepStagesPanel :logs="logs" :goal-minutes="sleepGoalMinutes" @update:goal-minutes="onSetSleepGoal" />
 
     <!-- 运动分析：近4周趋势 -->
     <section class="chart-section" v-if="exerciseChartData.length > 0">
@@ -334,6 +353,7 @@ import BodyRingsPanel from '../components/BodyRingsPanel.vue'
 import NutritionPanel from '../components/NutritionPanel.vue'
 import MealNutritionPanel from '../components/MealNutritionPanel.vue'
 import ExerciseTrackerPanel from '../components/ExerciseTrackerPanel.vue'
+import SleepStagesPanel from '../components/SleepStagesPanel.vue'
 import ChronotypeAnalysisPanel from '../components/ChronotypeAnalysisPanel.vue'
 import HealthGoalsPanel from '../components/HealthGoalsPanel.vue'
 import HealthRemindersPanel from '../components/HealthRemindersPanel.vue'
@@ -363,7 +383,7 @@ const dashboardSummary = computed(() => {
 })
 
 const health = useHealth()
-const { bodyLogs: logs, thisWeekSleepAvg: sleepAvgNum } = health
+const { bodyLogs: logs, thisWeekSleepAvg: sleepAvgNum, sleepGoalMinutes } = health
 
 // 蓝图13:1106 身体温室↔情绪花房 互指：身体疲惫（温室健康<60% 或连续记录中断）时，
 // 以非侵入的温和卡片引向情绪花房，不评判、不催促。
@@ -410,6 +430,13 @@ const hasPerceptionContext = computed(() =>
 function addLog(type: string, value: Record<string, any>) { health.addBodyLog(type as any, value) }
 
 const sleepForm = ref({ hours: 7 })
+// 可选分期录入（INCR-586）：留空则仅记录时长，保持存量行为不变
+const sleepStageOpen = ref(false)
+const sleepStageForm = ref({ light: 0, deep: 0, rem: 0, awake: 0, bedtime: '', wakeTime: '' })
+const stageMinutes = computed(() =>
+  (sleepStageForm.value.light || 0) + (sleepStageForm.value.deep || 0) +
+  (sleepStageForm.value.rem || 0) + (sleepStageForm.value.awake || 0),
+)
 const exerciseForm = ref({ minutes: 30, type: '' })
 const mealForm = ref({ note: '' })
 const showDetail = ref('')
@@ -418,8 +445,22 @@ const cycleShowForm = ref(false)
 const cycleForm = ref({ start: getLocalDateKey(), duration: 5 })
 
 function logSleep() {
-  if (sleepForm.value.hours > 0) { addLog('sleep', { hours: sleepForm.value.hours }); sleepForm.value.hours = 7 }
+  const hours = sleepForm.value.hours
+  if (!(hours > 0)) return
+  const f = sleepStageForm.value
+  const stages = { light: f.light || 0, deep: f.deep || 0, rem: f.rem || 0, awake: f.awake || 0 }
+  const total = stages.light + stages.deep + stages.rem + stages.awake
+  const payload: { hours: number; stages?: typeof stages; bedtime?: string; wakeTime?: string } = { hours }
+  if (total > 0) payload.stages = stages
+  if (f.bedtime) payload.bedtime = f.bedtime
+  if (f.wakeTime) payload.wakeTime = f.wakeTime
+  if (health.addSleepLog) health.addSleepLog(payload)
+  else addLog('sleep', payload)
+  sleepForm.value.hours = 7
+  sleepStageForm.value = { light: 0, deep: 0, rem: 0, awake: 0, bedtime: '', wakeTime: '' }
 }
+
+function onSetSleepGoal(minutes: number) { health.setSleepGoal?.(minutes) }
 function logExercise() {
   if (exerciseForm.value.minutes > 0) { addLog('exercise', { minutes: exerciseForm.value.minutes, type: exerciseForm.value.type || '运动' }); exerciseForm.value.minutes = 30; exerciseForm.value.type = '' }
 }
@@ -788,6 +829,46 @@ const recentLogs = computed(() =>
 .bh-btn:hover {
   background: rgba(var(--accent-rgb), 0.18);
   border-color: rgba(var(--accent-rgb), 0.45);
+}
+.bh-btn-ghost {
+  border-color: var(--amber-border);
+  background: transparent;
+  color: var(--amber-text-muted);
+}
+.bh-btn-ghost:hover {
+  background: rgba(var(--accent-rgb), 0.08);
+  border-color: rgba(var(--accent-rgb), 0.25);
+  color: var(--amber-text-secondary);
+}
+
+/* ===== 睡眠分期录入（INCR-586，可留空） ===== */
+.sleep-stage-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(var(--accent-rgb), 0.03);
+  border: 1px dashed rgba(var(--accent-rgb), 0.14);
+}
+.ssf-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+.ssf-field {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--amber-text-secondary);
+}
+.ssf-time { width: 88px; }
+.ssf-hint {
+  margin: 0;
+  font-size: 10px;
+  line-height: 1.6;
+  color: var(--amber-text-muted);
 }
 
 /* ===== 植物卡片 ===== */
