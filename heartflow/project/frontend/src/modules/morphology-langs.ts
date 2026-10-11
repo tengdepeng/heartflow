@@ -2,9 +2,13 @@
 // 古典语引 · 多语言判别（波次②脚手架）
 // 来源：古典语引规划文档 P0-1「词法形态生成引擎」；波次② 多语言扩展的入口层。
 // 纯函数、零副作用、零网络；宪法红线：全本地静态数据，绝不联网、不硬编码密钥。
-// 范围（本文件，脚手架）：定义支持语言枚举 + 基于文字系统的语言判别（希腊字母 / 天城体）。
-//   各语言形态引擎（morphology-greek / morphology-sanskrit）的权威词形数据留待后续子切片填充。
-// DEFER（波次② 后续子切片）：古希腊 εἰμί 等高频不规则动词 / 梵语 √as 等高频不规则根 / 连声(sandhi)子系统 /
+// 范围（本文件）：定义支持语言枚举 + 基于文字系统的语言判别（希腊字母 / 天城体）
+//   + 跨引擎统一路由层（resolveClassicalVerb）：输入任意古典语动词变形体，
+//   先按文字系统粗判别语言，再委派对应引擎的 analyze* 精确还原（拉丁语走显式指定，
+//   因其 IAST/罗马化与梵语同为拉丁字母、无法凭字符区分）。
+//   依赖 morphology-greek（希腊原生字母，含重音呼吸符）与 morphology-sanskrit（IAST 罗马化），
+//   二者均为纯函数数据驱动，本文件仅做路由与结果归一，零网络零副作用。
+// DEFER（波次② 后续子切片）：罗马化希腊语（transliterated greek）自动识别 / 天城体变体映射 /
 //   易混淆形态标记 UI / 规则录入 UI / 与三维 FSRS·磨耳朵联动。
 // ============================================================
 
@@ -48,4 +52,102 @@ export function detectClassicalLanguage(form: string): ClassicalLanguage | null 
     if (isDevanagariChar(ch)) hasDevanagari = true
   }
   return hasDevanagari ? 'sanskrit' : null
+}
+
+
+// ============================================================
+// 跨引擎统一路由（波次② 判别联动）
+// ============================================================
+
+import {
+  analyzeGreekVerb,
+  type GreekVerbAnalysis,
+} from './morphology-greek'
+import {
+  analyzeSanskritVerb,
+  type SanskritVerbAnalysis,
+} from './morphology-sanskrit'
+
+/** 跨引擎统一的动词还原结果（把希腊/梵语各自的语法维度归一到一块） */
+export interface ClassicalVerbResolution {
+  /** 判别出的语言（'latin' 仅在调用方显式指定时出现） */
+  language: ClassicalLanguage
+  /** 该语言引擎的原生分析结果（保留各自维度细节：希腊 person / 梵语 purusha·root 等） */
+  analysis: GreekVerbAnalysis | SanskritVerbAnalysis
+  /** 引用形（两引擎共有字段，便于统一展示） */
+  citation: string
+  /** 原形/词根真源（希腊 lemma、梵语 root） */
+  lemma: string
+  /** 归一后的可读标签串（各引擎 features 语义对齐后拼接） */
+  label: string
+}
+
+/**
+ * 统一还原：输入任意古典语动词变形体，自动路由到对应语言引擎并还原。
+ *
+ * 路由策略（纯函数、确定性）：
+ * 1. 先用 detectClassicalLanguage 按「原生文字系统」粗判别（希腊字母 → greek、天城体 → sanskrit）。
+ * 2. 粗判别命中 → 委派对应引擎的 analyze* 精确还原（大小写不敏感，库内带重音小写存储）。
+ * 3. 粗判别未命中（拉丁字母 / 罗马化 / 空串）→ 若调用方显式传入 hintLanguage 则按 hint 委派；
+ *    否则返回 null——罗马化转写（如 IAST梵语、拉丁语）无法凭字符区分语言，须由调用方携带语言上下文。
+ *
+ * @param form 变形体（原生希腊字母 / 天城体 / IAST 罗马化 / 拉丁字母）
+ * @param hintLanguage 可选语言提示：用于罗马化等无法凭字符判别的场景（显式指定 latin/sanskrit 等）
+ */
+export function resolveClassicalVerb(
+  form: string,
+  hintLanguage?: ClassicalLanguage,
+): ClassicalVerbResolution | null {
+  if (!form) return null
+  const detected = detectClassicalLanguage(form)
+  // 粗判别优先；未命中才用调用方提示（罗马化场景）
+  const language = detected ?? hintLanguage ?? null
+  if (!language) return null
+
+  if (language === 'greek') {
+    const analysis = analyzeGreekVerb(form)
+    if (!analysis) return null
+    return {
+      language: 'greek',
+      analysis,
+      citation: analysis.citation,
+      lemma: analysis.lemma,
+      label: greekAnalysisLabel(analysis),
+    }
+  }
+
+  if (language === 'sanskrit') {
+    const analysis = analyzeSanskritVerb(form)
+    if (!analysis) return null
+    return {
+      language: 'sanskrit',
+      analysis,
+      citation: analysis.citation,
+      lemma: analysis.root,
+      label: sanskritAnalysisLabel(analysis),
+    }
+  }
+
+  // latin：波次① 拉丁引擎走 morphology-irregular，其反向索引不在本模块，
+  // 故此处仅按语言上下文透传（由调用方用拉丁引擎自行还原）；不臆造分析结果。
+  return null
+}
+
+/** 希腊分析结果 → 归一标签（语态·时态·人称） */
+function greekAnalysisLabel(a: GreekVerbAnalysis): string {
+  const parts: string[] = []
+  parts.push(a.mood, a.voice, a.tense)
+  if (a.person) parts.push(a.person)
+  if (a.gender) parts.push(a.gender)
+  return parts.join('·')
+}
+
+/** 梵语分析结果 → 归一标签（语态·时态·人称·性；梵语人称维度名purusha） */
+function sanskritAnalysisLabel(a: SanskritVerbAnalysis): string {
+  const parts: string[] = []
+  parts.push(a.mood, a.voice, a.tense)
+  if (a.purusha) parts.push(a.purusha)
+  if (a.number) parts.push(a.number)
+  if (a.gender) parts.push(a.gender)
+  return parts.join('·')
 }

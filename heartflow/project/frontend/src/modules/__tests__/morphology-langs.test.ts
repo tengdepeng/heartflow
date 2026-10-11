@@ -1,9 +1,11 @@
 import { describe, it, expect } from 'vitest'
 import {
   detectClassicalLanguage,
+  resolveClassicalVerb,
   CLASSICAL_LANGUAGES,
   CLASSICAL_LANGUAGE_LABELS,
   type ClassicalLanguage,
+  type ClassicalVerbResolution,
 } from '../morphology-langs'
 
 describe('古典语引 多语言判别（波次②脚手架）', () => {
@@ -32,5 +34,50 @@ describe('古典语引 多语言判别（波次②脚手架）', () => {
     expect(CLASSICAL_LANGUAGES).toEqual(['latin', 'greek', 'sanskrit'])
     const langs: ClassicalLanguage[] = ['latin', 'greek', 'sanskrit']
     for (const l of langs) expect(CLASSICAL_LANGUAGE_LABELS[l]).toBeTruthy()
+  })
+})
+
+
+describe('古典语引 跨引擎统一路由（波次② 判别联动）', () => {
+  it('原生希腊字母自动路由到希腊引擎并还原', () => {
+    const r = resolveClassicalVerb('εἰμί') as ClassicalVerbResolution
+    expect(r.language).toBe('greek')
+    expect(r.citation).toBe('εἰμί')
+    expect(r.lemma).toBe('εἶναι')
+    // 归一标签含 mood·voice·tense·person（原始枚举值）
+    expect(r.label).toBe('ind·act·pres·1sg')
+  })
+
+  it('希腊 aorist 虚拟式等「时态×语气」交叉形态同样可路由还原', () => {
+    const r = resolveClassicalVerb('ἐλθω') as ClassicalVerbResolution
+    expect(r.language).toBe('greek')
+    expect(r.citation).toBe('εἶμι')
+    expect(r.label).toContain('sub') // 虚拟式
+    expect(r.label).toContain('aor') // 不定过去时
+  })
+
+  it('梵语 IAST 罗马化：拉丁字母无法凭字符自动判别，须给 hint 上下文路由', () => {
+    expect(detectClassicalLanguage('asti')).toBeNull() // 裸 IAST 字符是拉丁字母
+    expect(resolveClassicalVerb('asti')).toBeNull() // 无 hint → 不臆造
+    const r = resolveClassicalVerb('asti', 'sanskrit') as ClassicalVerbResolution
+    expect(r.language).toBe('sanskrit')
+    expect(r.citation).toBe('as')
+    expect(r.lemma).toBe('as') // 梵语 lemma 真源是词根 root
+    expect(r.label).toContain('ind')
+    expect(r.label).toContain('pres') // 梵语现在时 tense 值（与希腊同构枚举）
+  })
+
+  it('「文字判别到语言」与「引擎精确还原」是两层：天城体判为 sanskrit 但库内 IAST 存故返 null', () => {
+    expect(detectClassicalLanguage('अस्ति')).toBe('sanskrit')
+    expect(resolveClassicalVerb('अस्ति')).toBeNull()
+  })
+
+  it('拉丁语不代劳（latin 反向索引在 morphology-irregular，本模块不臆造分析结果）', () => {
+    expect(resolveClassicalVerb('sum', 'latin')).toBeNull()
+  })
+
+  it('边界：空串 / 未知词形返回 null 不抛错', () => {
+    expect(resolveClassicalVerb('')).toBeNull()
+    expect(resolveClassicalVerb('ψψψ')).toBeNull() // 希腊字母但不在词库
   })
 })
