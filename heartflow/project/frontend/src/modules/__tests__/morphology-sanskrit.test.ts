@@ -3,6 +3,8 @@ import {
   generateSanskritVerb,
   analyzeSanskritVerb,
   analyzeSanskritVerbs,
+  analyzeSanskritVerbsWithSandhi,
+  splitSanskritSandhi,
   SANSKRIT_VERB_SEED,
   SANSKRIT_NUMBER_LABELS,
   SANSKRIT_VOICE_LABELS,
@@ -92,5 +94,35 @@ describe('古典语引 梵语动词引擎（波次② √as/√bhū/√kṛ/√v
     expect(SANSKRIT_NUMBER_LABELS.du).toBe('双数')
     expect(SANSKRIT_VOICE_LABELS.para).toBe('他善（主动）')
     expect(SANSKRIT_VOICE_LABELS.atm).toBe('自善（中动）')
+  })
+
+  it('连声串联：连写形经连声索引还原（asmyasti = asmi + asti）', () => {
+    // 连声会改动边界（i → y），故**正向枚举词对**生成索引，而非从结果串切分点反推底层两词
+    const splits = splitSanskritSandhi('asmyasti')
+    expect(splits.length).toBeGreaterThan(0)
+    expect(splits[0].left).toBe('asmi')
+    expect(splits[0].right).toBe('asti')
+    const an = analyzeSanskritVerbsWithSandhi('asmyasti')
+    expect(an).toHaveLength(1)
+    expect(an[0].root).toBe('as')
+    expect(an[0].tense).toBe('pres')
+    expect(an[0].purusha).toBe('1')
+    expect(an[0].number).toBe('sg')
+  })
+
+  it('连声串联：astyasti 还原为 asti + asti（左词取完成时/现在时各自那一形）', () => {
+    const an = analyzeSanskritVerbsWithSandhi('astyasti')
+    expect(an).toHaveLength(1)
+    expect(an[0].root).toBe('as')
+    expect(an[0].purusha).toBe('3')
+    expect(an[0].number).toBe('sg')
+  })
+
+  it('连声串联：直接形不进连声索引，未命中与边界返回空数组（不臆造）', () => {
+    // asti 是词库内的直接形，不是连声产物
+    expect(analyzeSanskritVerbsWithSandhi('asti')).toEqual([])
+    expect(splitSanskritSandhi('asti')).toEqual([])
+    expect(analyzeSanskritVerbsWithSandhi('')).toEqual([])
+    expect(analyzeSanskritVerbsWithSandhi('zzzzz')).toEqual([])
   })
 })

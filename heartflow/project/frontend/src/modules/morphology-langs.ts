@@ -9,8 +9,8 @@
 //   依赖 morphology-greek（希腊原生字母，含重音呼吸符）与 morphology-sanskrit（IAST 罗马化），
 //   二者均为纯函数数据驱动，本文件仅做路由与结果归一，零网络零副作用。
 //   多解能力：引擎层（希腊 685818a / 梵语 ea5e3535）+ 本路由层 resolveClassicalVerbs 均已落地。
-// DEFER（波次② 后续子切片）：ISO 843 严格变体（罗马化长短元音 ē/ō）/ 希腊重音回填 /
-//   天城体复合词与合体字 / 与 sandhi 串联 / 易混淆形态标记 UI / 规则录入 UI / 与三维 FSRS·磨耳朵联动。
+//   与 sandhi 串联已落地（连声索引 + 路由兜底）。
+// DEFER（波次② 后续子切片）：易混淆形态标记 UI / 规则录入 UI / 与三维 FSRS·磨耳朵联动。
 // ============================================================
 
 /** 古典语引支持的语言标签 */
@@ -67,6 +67,7 @@ import {
 } from './morphology-greek'
 import {
   analyzeSanskritVerbs,
+  analyzeSanskritVerbsWithSandhi,
   type SanskritVerbAnalysis,
 } from './morphology-sanskrit'
 import { devanagariToIast } from './morphology-sanskrit-devanagari'
@@ -131,7 +132,11 @@ export function resolveClassicalVerbs(
     // 天城体（Devanagari）输入先转 IAST 再查引擎——引擎词库以 IAST 存储；
     // 已是 IAST 的输入原样查询（转换函数对非天城体返回 null，不影响既有路径）
     const iast = devanagariToIast(form) ?? form
-    return analyzeSanskritVerbs(iast).map(toSanskritResolution)
+    const direct = analyzeSanskritVerbs(iast)
+    if (direct.length > 0) return direct.map(toSanskritResolution)
+    // 连声兜底：输入可能是两个词连声后的连写形（如 asmyasti = asmi + asti），
+    // 词库直接查不到 → 走正向生成的连声索引还原，取左词的候选。
+    return analyzeSanskritVerbsWithSandhi(iast).map(toSanskritResolution)
   }
 
   // latin：波次① 拉丁引擎走 morphology-irregular，其反向索引不在本模块，

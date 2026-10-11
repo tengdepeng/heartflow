@@ -7,7 +7,8 @@
 // 设计差异（相对拉丁/希腊）：梵语独有双数（dual）→ SanskritNumber 含 sg/du/pl；
 //   语态按 parasmaipada（他善/主动）/ ātmanepada（自善/中动）/ passive（被动）；时态含 aorist（不定过去 luṅ）。
 //   连声(sandhi)子系统为独立后续项（不在本脚手架内）。
-// DEFER（波次② 后续子切片）：√as 等根的 ātmanepada（自善）/ 10 动词类完整映射 / aorist(luṅ) / 完成时 / 双数 / 天城体(Devanagari)入口 / 与 morphology-langs 判别联动。
+//   已落地：ātmanepada 部分 / 完成时（√as·√vid）/ 天城体入口 / 与 morphology-langs 判别联动 / 与 sandhi 串联（连声索引）。
+// DEFER（波次② 后续子切片）：√as 等根的 ātmanepada 全量 / 10 动词类完整映射 / aorist(luṅ) / 双数形态。
 // ============================================================
 
 export type SanskritPurusha = '1' | '2' | '3' // 人称（puruṣa：1 我/我们、2 你/你们、3 他/他们）
@@ -103,6 +104,8 @@ export const SANSKRIT_GENDER_LABELS: Record<SanskritGender, string> = {
 }
 
 /** 词形种子库（波次②：√as/√bhū/√kṛ/√vid 已填现直陈+未完成+分词+不定式，ātmanepada/aorist 等 DEFER） */
+import { sanskritExternalSandhi } from './morphology-sanskrit-sandhi'
+
 export const SANSKRIT_VERB_SEED: SanskritVerbParadigm[] = [
   {
     citation: 'as',
@@ -283,6 +286,86 @@ export function analyzeSanskritVerbs(form: string): SanskritVerbAnalysis[] {
   if (!form) return []
   if (!sanskritFormIndex) sanskritFormIndex = buildSanskritFormIndex()
   return sanskritFormIndex.get(form.trim().toLowerCase().normalize('NFC')) ?? []
+}
+
+/** 连声拆分结果：连声串 = 左词 + 右词经外部连声后的连写形 */
+export interface SanskritSandhiSplit {
+  /** 连声前的左词（词库内的权威形态） */
+  left: string
+  /** 连声前的右词（词库内的权威形态） */
+  right: string
+  /** 左词的全部候选分析（连声串的主解通常取左词） */
+  analyses: SanskritVerbAnalysis[]
+  /** 右词的全部候选分析 */
+  rightAnalyses: SanskritVerbAnalysis[]
+}
+
+let sanskritSandhiIndex: Map<string, SanskritSandhiSplit[]> | null = null
+
+/**
+ * 连声索引（惰性构建）：枚举词库内**有序词对**，用连声引擎正向算出连写形并登记。
+ * 之所以正向生成而非「拆输入再猜」：连声会改动边界（如 asmi+asti → asmyasti，i 变 y），
+ * 从结果串切分点反推底层两词并不可靠；正向枚举则每一条都是连声规则算出来的真值，不臆造。
+ * 只登记**真正发生连声**的组合（结果不含空格、且与简单拼接不同）。
+ */
+function buildSanskritSandhiIndex(): Map<string, SanskritSandhiSplit[]> {
+  const idx = new Map<string, SanskritSandhiSplit[]>()
+  const forms = SANSKRIT_VERB_SEED.flatMap((p) => generateSanskritVerb(p))
+  for (const lf of forms) {
+    for (const rf of forms) {
+      const merged = sanskritExternalSandhi(lf.form, rf.form)
+      // 未连声（hiatus，返回含空格）或与简单拼接相同 → 不登记
+      if (merged.includes(' ') || merged === lf.form + rf.form) continue
+      const key = merged.normalize('NFC')
+      const split: SanskritSandhiSplit = {
+        left: lf.form,
+        right: rf.form,
+        analyses: analyzeSanskritVerbs(lf.form),
+        rightAnalyses: analyzeSanskritVerbs(rf.form),
+      }
+      const list = idx.get(key)
+      if (list) {
+        if (!list.some((x) => x.left === split.left && x.right === split.right)) list.push(split)
+      } else {
+        idx.set(key, [split])
+      }
+    }
+  }
+  return idx
+}
+
+/**
+ * 反向还原（连声兜底）：输入可能是两个词连声后的连写形（如 asmyasti = asmi + asti），
+ * 直接查词库查不到时，用正向生成的连声索引还原，返回**左词**的全部候选分析。
+ * 未命中返回空数组，不抛错。
+ */
+export function analyzeSanskritVerbsWithSandhi(form: string): SanskritVerbAnalysis[] {
+  if (!form) return []
+  if (!sanskritSandhiIndex) sanskritSandhiIndex = buildSanskritSandhiIndex()
+  const key = form.trim().toLowerCase().normalize('NFC')
+  const splits = sanskritSandhiIndex.get(key)
+  if (!splits || splits.length === 0) return []
+  const out: SanskritVerbAnalysis[] = []
+  const seen = new Set<string>()
+  for (const sp of splits) {
+    for (const a of sp.analyses) {
+      const sig = `${a.root}|${a.citation}|${a.mood}|${a.voice}|${a.tense}|${a.purusha}|${a.number}|${a.gender}`
+      if (seen.has(sig)) continue
+      seen.add(sig)
+      out.push(a)
+    }
+  }
+  return out
+}
+
+/**
+ * 反向还原（连声拆分详情）：返回连声串的底层拆分（左词/右词 + 各自候选分析）。
+ * 供上层展示「这个连写形由 X + Y 连声而来」；未命中返回空数组。
+ */
+export function splitSanskritSandhi(form: string): SanskritSandhiSplit[] {
+  if (!form) return []
+  if (!sanskritSandhiIndex) sanskritSandhiIndex = buildSanskritSandhiIndex()
+  return sanskritSandhiIndex.get(form.trim().toLowerCase().normalize('NFC')) ?? []
 }
 
 /**

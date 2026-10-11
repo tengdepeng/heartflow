@@ -153,6 +153,19 @@ describe('古典语引 罗马化希腊语自动识别（路由层）', () => {
     expect(eimiTenses.sort()).toEqual(['perf', 'pres'])
   })
 
+  it('连声兜底：路由层连写形也能还原（asmyasti → asmi + asti）', () => {
+    // 词库直接查不到连写形 → 走正向生成的连声索引还原，取左词候选
+    const list = resolveClassicalVerbs('asmyasti', 'sanskrit')
+    expect(list).toHaveLength(1)
+    expect(list[0].language).toBe('sanskrit')
+    expect(list[0].lemma).toBe('as')
+    expect(list[0].citation).toBe('as')
+    // 单值接口同样命中
+    expect(resolveClassicalVerb('asmyasti', 'sanskrit')?.lemma).toBe('as')
+    // 直接形不受影响（仍走词库直查，不退化成连声）
+    expect(resolveClassicalVerb('asti', 'sanskrit')?.label).toBe('ind·para·pres·3·sg')
+  })
+
   it('resolveClassicalVerbs 天城体多解：अस्ति 走天城体→IAST 后仍只有一解（不虚增）', () => {
     const list = resolveClassicalVerbs('अस्ति')
     expect(list).toHaveLength(1)
