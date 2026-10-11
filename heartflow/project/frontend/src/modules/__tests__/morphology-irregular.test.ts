@@ -342,3 +342,68 @@ describe('拉丁不规则动词 被动态·完成时系统（切片3e，复用�
     expect(indMap(LATIN_IRREGULAR_VERB_SEED[2])['3sg']).toBe('it') // 不受影响
   })
 })
+
+describe('拉丁不规则动词 现在虚拟式（切片3f，对称切片8 规则动词）', () => {
+  const all = LATIN_IRREGULAR_VERB_SEED
+  it('7 动词均产出现在虚拟式 6 形（mood=sub, tense=pres）', () => {
+    for (const p of all) {
+      const sub = generateIrregularVerb(p).filter((f) => f.mood === 'sub' && f.tense === 'pres')
+      expect(sub).toHaveLength(6)
+      expect(p.presSub).toBeDefined()
+    }
+  })
+
+  it('各动词虚拟式代表形生成正确（sim/sint…possim/possint/eam/eant/feram/ferant/velim/velint/nōlim/nōlint/mālim/mālint）', () => {
+    const checks: Array<[number, string, string]> = [
+      [0, 'sim', 'sum'], [0, 'sint', 'sum'],
+      [1, 'possim', 'possum'], [1, 'possint', 'possum'],
+      [2, 'eam', 'eō'], [2, 'eant', 'eō'],
+      [3, 'feram', 'ferō'], [3, 'ferant', 'ferō'],
+      [4, 'velim', 'volō'], [4, 'velint', 'volō'],
+      [5, 'nōlim', 'nōlō'], [5, 'nōlint', 'nōlō'],
+      [6, 'mālim', 'mālō'], [6, 'mālint', 'mālō'],
+    ]
+    for (const [idx, form, cit] of checks) {
+      const f = generateIrregularVerb(all[idx]).find((x) => x.form === form && x.mood === 'sub')!
+      expect(f.citation).toBe(cit)
+      expect(f.mood).toBe('sub')
+      expect(f.tense).toBe('pres')
+    }
+  })
+
+  it('反向还原虚拟式 → mood=sub, tense=pres（sim→sum 1sg；eam→eō 1sg；velim→volō 1sg）', () => {
+    expect(analyzeIrregularVerb('sim')!.citation).toBe('sum')
+    expect(analyzeIrregularVerb('sim')!.mood).toBe('sub')
+    expect(analyzeIrregularVerb('sim')!.tense).toBe('pres')
+    expect(analyzeIrregularVerb('sim')!.person).toBe('1sg')
+    expect(analyzeIrregularVerb('eam')!.citation).toBe('eō')
+    expect(analyzeIrregularVerb('eam')!.mood).toBe('sub')
+    expect(analyzeIrregularVerb('velim')!.citation).toBe('volō')
+    expect(analyzeIrregularVerb('nōlim')!.citation).toBe('nōlō')
+    expect(analyzeIrregularVerb('mālim')!.citation).toBe('mālō')
+  })
+
+  it('feram 同形边界：将来时 1sg 直陈优先入索引（直陈优先于虚拟式）', () => {
+    const fe = generateIrregularVerb(all[3])
+    const feramForms = fe.filter((f) => f.form === 'feram')
+    expect(feramForms).toHaveLength(2) // 将来直陈(ind, tense 未设) + 现在虚拟(sub, tense=pres)
+    expect(feramForms.some((f) => f.mood === 'ind')).toBe(true)
+    expect(feramForms.some((f) => f.mood === 'sub' && f.tense === 'pres')).toBe(true)
+    const a = analyzeIrregularVerb('feram')!
+    expect(a.citation).toBe('ferō')
+    expect(a.mood).toBe('ind') // 直陈优先（将来直陈先于虚拟式入索引；直陈时态 tense 字段未设，靠 features 区分）
+  })
+
+  it('ferat/ferās 等虚拟式不与将来时 ferēs/feret 串味', () => {
+    expect(analyzeIrregularVerb('ferat')!.mood).toBe('sub')
+    expect(analyzeIrregularVerb('ferat')!.tense).toBe('pres')
+    expect(analyzeIrregularVerb('feret')!.mood).toBe('ind') // 将来（直陈）
+    expect(analyzeIrregularVerb('ferēs')!.mood).toBe('ind') // 将来 2sg（直陈，tense 字段未设）
+  })
+
+  it('indMap 仍只取直陈式，presInd 最后写入使 indMap(sum) 不破', () => {
+    expect(indMap(all[0])['1sg']).toBe('sum')
+    // 虚拟式不计入 ind（主动直陈六时态仍为 36，剔除被动态分析形式）
+    expect(generateIrregularVerb(all[0]).filter((f) => f.mood === 'ind' && f.voice !== 'pass')).toHaveLength(36)
+  })
+})
