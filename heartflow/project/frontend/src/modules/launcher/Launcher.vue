@@ -9,12 +9,17 @@ import { useLauncher } from './useLauncher'
 import type { ExternalAppEntry, EntryInput } from './types'
 import { storage } from '../../engine/storage'
 import { isImageIcon } from '../../utils/icon'
+import { useViewEntrance } from '../../composables/useViewEntrance'
 import LauncherSpace from './LauncherSpace.vue'
 import LauncherSpaceSettings from './LauncherSpaceSettings.vue'
 import IconPicker from '../../components/IconPicker.vue'
 
 const { entries, grouped, addEntry, updateEntry, removeEntry, moveEntry, renameCategory, launchEntry } =
   useLauncher()
+
+// 入场动画：.view-entrance 的 [data-enter] 子元素默认 opacity:0（animations.css），
+// 必须由本 composable 挂上 enter-to 才会转终态。漏掉它整屏永久不可见。
+const { entranceRef, entranceClass } = useViewEntrance()
 
 // ——— 视图模式：3D 空间 / 平面列表（选择持久化，宪法「超级自定义」）———
 type ViewMode = 'space' | 'list'
@@ -170,7 +175,7 @@ function flash(kind: 'ok' | 'warn' | 'err', text: string): void {
 </script>
 
 <template>
-  <div class="view-entrance launcher">
+  <div ref="entranceRef" :class="entranceClass" class="view-entrance launcher">
     <!-- 头部 -->
     <div data-enter class="header-section">
       <div class="header-ornament">

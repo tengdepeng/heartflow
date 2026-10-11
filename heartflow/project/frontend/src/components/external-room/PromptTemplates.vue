@@ -4,7 +4,7 @@
 // 内置模板只读；用户模板可增改删；编辑时自动解析 {{变量}} 并实时预览。
 // 复用 engine/ai/prompt 的 renderTemplate，不另造渲染逻辑。
 // ============================================================
-import { ref, computed, reactive } from 'vue'
+import { ref, computed, reactive, onUnmounted } from 'vue'
 import {
   getUserTemplates,
   getBuiltinTemplates,
@@ -40,6 +40,9 @@ function flash(kind: 'ok' | 'warn' | 'err', text: string): void {
   if (noticeTimer) clearTimeout(noticeTimer)
   noticeTimer = setTimeout(() => (notice.value = null), 3600)
 }
+onUnmounted(() => {
+  if (noticeTimer) clearTimeout(noticeTimer)
+})
 
 function reload(): void {
   templates.value = getUserTemplates()

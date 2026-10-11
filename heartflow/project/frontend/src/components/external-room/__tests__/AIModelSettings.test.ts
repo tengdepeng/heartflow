@@ -9,12 +9,18 @@ import {
 } from '../../../engine/ai/config'
 import type { AIProviderConfig } from '../../../engine/ai/types'
 
-vi.mock('../../../engine/ai/external-gate', () => ({
+vi.mock('../../../engine/ai/external-gate', async () => {
+  const { computed } = await import('vue')
+  return {
   isExternalAIConsented: () => false,
+  // UI 层用响应式入口（返回 ComputedRef）；裸函数 computed 包一层保持同形。
+  // 真实实现会读 storageVersion 建立依赖边，见 external-gate.ts 注释。
+  useExternalAIConsent: () => computed(() => false),
   // 只有 localhost / 127.0.0.1 视为本地；其余一律视为会被出口闸拦截
   isLocalAIModelHost: (url?: string) => !!url && /localhost|127\.0\.0\.1/.test(url),
   checkExternalAIGate: () => null,
-}))
+  }
+})
 
 // aiEngine 只在「测试连接」时用到，这里固定返回 true，避免真实网络外呼
 vi.mock('../../../engine/ai', () => ({

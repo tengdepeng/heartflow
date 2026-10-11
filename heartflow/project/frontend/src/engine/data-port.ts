@@ -306,15 +306,20 @@ export function importJSON(jsonStr: string): ImportCounts {
   if (Array.isArray(data.ledger)) {
     const existing = storage.getLedger()
     const ids = new Set(existing.map((r: LedgerRecord) => r.id))
+    // 先在内存里收集待追加项，最后一次性 addLedgerRecords 落盘。
+    // 旧写法逐条 addLedgerRecord = 逐条 loadSchema+saveSchema，而本地存储是
+    // 单键全量 → N 条流水触发 N 次全库序列化 + N 次落盘 = O(N²)。
+    const toAdd: LedgerRecord[] = []
     for (const r of data.ledger) {
       const record = r as any
       if (record?.id && !ids.has(record.id)) {
         if (!record.category) record.category = (record.type === 'income' ? 'salary' : 'other') as any
-        storage.addLedgerRecord(record as LedgerRecord)
+        toAdd.push(record as LedgerRecord)
         ids.add(record.id)
         counts.ledger++
       }
     }
+    storage.addLedgerRecords(toAdd)
   }
 
   // Carriers: merge

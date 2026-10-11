@@ -11,9 +11,10 @@
 // 宪法第 1 条（本地私有）：所有外部调用经 engine/ai/external-gate 出口闸，
 // 未显式同意一律拦截。房间顶部常驻显示闸门状态，让用户随时知情。
 // ============================================================
-import { ref, computed } from 'vue'
+import { ref } from 'vue'
 import { storage } from '../engine/storage'
-import { isExternalAIConsented } from '../engine/ai/external-gate'
+import { useExternalAIConsent } from '../engine/ai/external-gate'
+import { useViewEntrance } from '../composables/useViewEntrance'
 import RoomLayout from '../components/RoomLayout.vue'
 import AIModelSettings from '../components/external-room/AIModelSettings.vue'
 import PromptTemplates from '../components/external-room/PromptTemplates.vue'
@@ -41,11 +42,15 @@ const SECTIONS: ReadonlyArray<{ id: SectionId; label: string; ready: boolean }> 
   { id: 'rank', label: '榜单通道', ready: true },
 ]
 
-const externalConsented = computed(() => isExternalAIConsented())
+const externalConsented = useExternalAIConsent()
+
+// 入场动画：.view-entrance 的 [data-enter] 子元素默认 opacity:0（animations.css），
+// 必须由本 composable 挂上 enter-to 才会转终态。漏掉它整房永久不可见。
+const { entranceRef, entranceClass } = useViewEntrance()
 </script>
 
 <template>
-  <div class="view-entrance external-room">
+  <div ref="entranceRef" :class="entranceClass" class="view-entrance external-room">
     <!-- 统一房间壳层：RoomLayout 提供标准化头部（装饰菱形 / 标题 / 副标题 / 眉标） -->
     <RoomLayout
       title="外链房"

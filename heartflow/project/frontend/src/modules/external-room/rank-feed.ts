@@ -25,6 +25,30 @@ export interface RankSource {
   addedAt: string
 }
 
+/** 仅允许的 URL 协议（白名单）。 */
+const ALLOWED_PROTOCOLS = ['http:', 'https:']
+
+/**
+ * 校验外部数据源 URL：必须是可解析的绝对 http(s) 地址。
+ *
+ * 为什么必须白名单而不是「非空即可」：本模块的 url 会经 getEnabledSources()
+ * 流向下游消费方（镜我 / 顾问）。一旦下游任何一处对 s.url 发起 fetch，
+ * 放行 `javascript:` / `file:` / `data:` / `vbscript:` 等协议即等价于
+ * 打开任意本地文件读取或脚本执行的缺口（SSRF / 本地文件读取）。校验必须
+ * 落在**写入侧**——下游消费方越多，入口收口越省事。
+ */
+function isAllowedSourceUrl(url: string): boolean {
+  let u: URL
+  try {
+    u = new URL(url)
+  } catch {
+    return false
+  }
+  if (!ALLOWED_PROTOCOLS.includes(u.protocol)) return false
+  // http(s) 也必须带主机名，防止 http:///etc 这类空 host 形态蒙混过关
+  return !!u.hostname
+}
+
 function genId(): string {
   return 'rs-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7)
 }
@@ -41,10 +65,18 @@ export function getSources(): RankSource[] {
   return storage.getKV<RankSource[]>(KV_SOURCES, [])
 }
 
-/** 添加一个外部源；空 URL 或重复 URL 返回 null（不写入）。 */
+/** 导出供 UI 层做精确报错（区分「协议不允许」与「重复/为空」）。 */
+export { isAllowedSourceUrl as isValidSourceUrl }
+
+/**
+ * 添加一个外部源。
+ * URL 为空、非绝对 http(s) 协议、协议不在白名单内、或重复 URL 时返回 null（不写入）。
+ * 返回 null 的原因由调用方提示用户（见 RankChannel.add）。
+ */
 export function addSource(input: { url: string; label?: string }): RankSource | null {
   const url = input.url.trim()
   if (!url) return null
+  if (!isAllowedSourceUrl(url)) return null
   const list = getSources()
   if (list.some((s) => s.url === url)) return null
   const s: RankSource = {

@@ -5,7 +5,7 @@
 // 立即同步（推送）/ 拉取合并。不支持直写的环境降级为手动导出/导入加密 JSON。
 // 所有快照经同步口令 AES-GCM 加密落盘，零后端、零出网（宪法第 1 条）。
 // ============================================================
-import { ref, computed } from 'vue'
+import { ref, computed, onUnmounted } from 'vue'
 import { getLocalDateKey } from '../../utils/time'
 import { download as dataPortDownload } from '../../engine/data-port'
 import {
@@ -48,6 +48,9 @@ function flash(kind: 'ok' | 'warn' | 'err', text: string): void {
   if (noticeTimer) clearTimeout(noticeTimer)
   noticeTimer = setTimeout(() => (notice.value = null), 4200)
 }
+onUnmounted(() => {
+  if (noticeTimer) clearTimeout(noticeTimer)
+})
 
 function refresh(): void {
   status.value = getSyncStatus()

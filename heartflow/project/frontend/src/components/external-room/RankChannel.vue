@@ -5,14 +5,15 @@
 // 数据不渲染任何名次，仅作下游（镜我 / 顾问）参照供给。
 // 默认关闭；启用需出口闸（出网）同意；关闭时零渲染、零网络开销。
 // ============================================================
-import { ref, computed } from 'vue'
-import { isExternalAIConsented } from '../../engine/ai/external-gate'
+import { ref, computed, onUnmounted } from 'vue'
+import { useExternalAIConsent } from '../../engine/ai/external-gate'
 import {
   getSources,
   addSource,
   removeSource,
   isEnabled,
   setEnabled,
+  isValidSourceUrl,
   type RankSource,
 } from '../../modules/external-room/rank-feed'
 
@@ -22,7 +23,7 @@ const urlInput = ref('')
 const labelInput = ref('')
 const notice = ref<{ kind: 'ok' | 'warn' | 'err'; text: string } | null>(null)
 
-const consented = computed(() => isExternalAIConsented())
+const consented = useExternalAIConsent()
 const canEdit = computed(() => enabled.value && consented.value)
 
 function reload(): void {
@@ -36,6 +37,9 @@ function flash(kind: 'ok' | 'warn' | 'err', text: string): void {
   if (noticeTimer) clearTimeout(noticeTimer)
   noticeTimer = setTimeout(() => (notice.value = null), 4200)
 }
+onUnmounted(() => {
+  if (noticeTimer) clearTimeout(noticeTimer)
+})
 
 function tryToggle(): void {
   if (enabled.value) {
@@ -62,9 +66,16 @@ function add(): void {
     flash('warn', '请填写外部数据源地址')
     return
   }
-  const s = addSource({ url: urlInput.value, label: labelInput.value })
+  // 协议白名单校验前置：把「协议不合法」和「地址已存在」区分开，
+  // 否则用户填 javascript: 会收到「地址为空或已存在」这种风马牛不相及的提示。
+  const raw = urlInput.value.trim()
+  if (!isValidSourceUrl(raw)) {
+    flash('err', '仅允许 http:// 或 https:// 开头的绝对地址（防本地文件读取与脚本协议）')
+    return
+  }
+  const s = addSource({ url: raw, label: labelInput.value })
   if (!s) {
-    flash('warn', '地址为空或已存在')
+    flash('warn', '该地址已接入过了')
     return
   }
   urlInput.value = ''

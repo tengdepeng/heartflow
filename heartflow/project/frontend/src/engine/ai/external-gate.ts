@@ -15,7 +15,8 @@
 // 依赖与循环引用；saveSchema 会清空 _schemaCache，故运行时开关即时生效。
 // ============================================================
 
-import { loadSchema } from '../storage/core'
+import { computed, type ComputedRef } from 'vue'
+import { loadSchema, storageVersion } from '../storage/core'
 import { showToast } from '../../modules/toast'
 
 /**
@@ -82,6 +83,32 @@ export function isExternalAIConsented(): boolean {
   } catch {
     return false
   }
+}
+
+/**
+ * 出口闸同意状态的**响应式**读法（UI 层必须用这个，不能用 isExternalAIConsented）。
+ *
+ * 为什么不直接 `computed(() => isExternalAIConsented())`：
+ * `loadSchema()` 只读普通变量 `_schemaCache`，**不触碰任何 ref**，Vue 的依赖
+ * 收集器追踪不到东西 → computed 在首次求值后被永久缓存，`storageVersion`
+ * 递增也不会让它重算。结果是用户在宪法页开了/关了「允许远程 AI 端点」，
+ * 外链房 / 技能 / 榜单四处横幅毫无反应——**安全状态显示与真实状态脱钩**，
+ * 用户据此会误判自己的数据是否在出网。
+ *
+ * 这里在 **computed 的 getter 内部**显式读一次 `storageVersion.value` 建立依赖边：
+ * 任何 saveSchema（含 setConfig / 宪法页改授权）都会递增它，从而让授权变更
+ * 立即反映到 UI。
+ *
+ * ⚠️ 依赖读取必须写在 getter 回调体里。写在 useExternalAIConsent() 函数体
+ * 是无效的——那是一次普通函数调用，执行时机早于 getter 求值，Vue 的
+ * activeEffect 此时还没建立，依赖收集不到（这个坑已实测踩过一次）。
+ */
+export function useExternalAIConsent(): ComputedRef<boolean> {
+  return computed(() => {
+    // 依赖边：storageVersion 由 saveSchema 递增，触发本 computed 重算。
+    void storageVersion.value
+    return isExternalAIConsented()
+  })
 }
 
 /**

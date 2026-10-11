@@ -2,11 +2,13 @@
 // 外部 AI 端点出口闸测试（宪法第 I 条 本地私有 · fail-closed）
 // ============================================================
 import { describe, it, expect, beforeEach, afterEach } from 'vitest'
+import { nextTick, watchEffect } from 'vue'
 import { loadSchema, saveSchema } from '../../storage/core'
 import {
   isLocalAIModelHost,
   isExternalAIConsented,
   checkExternalAIGate,
+  useExternalAIConsent,
 } from '../external-gate'
 
 /** 通过存储切换「允许远程 AI 端点」同意状态，贴近真实运行时路径 */
@@ -83,5 +85,56 @@ describe('checkExternalAIGate', () => {
   it('undefined / 空 baseUrl → 拦截（fail-closed）', () => {
     expect(checkExternalAIGate(undefined)).not.toBeNull()
     expect(checkExternalAIGate('')).not.toBeNull()
+  })
+})
+
+// ============================================================
+// 响应式入口 useExternalAIConsent
+//
+// 这是个**咬合力测试**：如果实现退化成 `computed(() => isExternalAIConsented())`，
+// 或把依赖读取 `void storageVersion.value` 误写在 useExternalAIConsent() 函数体
+// 而非 computed getter 内部，下面的断言会红——因为那样 computed 首次求值后
+// 被永久缓存，授权变更不触发重算。
+// 该 bug 已实测踩过一次：探针写入 allowExternalAI=true 后 banner 纹丝不动。
+// ============================================================
+describe('useExternalAIConsent（响应式）', () => {
+  it('初始值与 isExternalAIConsented 一致（fail-closed 起始）', () => {
+    const c = useExternalAIConsent()
+    expect(c.value).toBe(false)
+  })
+
+  it('授权变更后自动重算（不需手动 refresh）', async () => {
+    const c = useExternalAIConsent()
+    expect(c.value).toBe(false)
+
+    // 模拟用户在宪法页勾选「允许远程 AI 端点」——走真实写盘路径
+    setConsent(true)
+    await nextTick()
+    expect(c.value).toBe(true)
+
+    // 再关掉，也必须跟着回落到 fail-closed
+    setConsent(false)
+    await nextTick()
+    expect(c.value).toBe(false)
+  })
+
+  it('在 effect 中订阅时，storageVersion 变化会重新触发 effect', async () => {
+    const c = useExternalAIConsent()
+    let runs = 0
+    let latest = false
+    const stop = watchEffect(() => {
+      runs++
+      latest = c.value
+    })
+    await nextTick()
+    const baseRuns = runs
+    expect(latest).toBe(false)
+
+    setConsent(true)
+    await nextTick()
+    // 若依赖边没建立，effect 不会重跑，runs 不变 → 断言失败
+    expect(runs).toBeGreaterThan(baseRuns)
+    expect(latest).toBe(true)
+    stop()
   })
 })

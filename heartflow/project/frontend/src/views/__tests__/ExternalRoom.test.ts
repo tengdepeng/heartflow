@@ -5,11 +5,18 @@ import { storage } from '../../engine/storage'
 
 // 外链房依赖 engine/ai/external-gate 读取合规覆盖；这里固定为「未同意远程 AI」，
 // 以便稳定断言出口闸的关闭态文案。
-vi.mock('../../engine/ai/external-gate', () => ({
-  isExternalAIConsented: () => false,
-  isLocalAIModelHost: (url?: string) => !!url && /localhost|127\.0\.0\.1/.test(url),
-  checkExternalAIGate: () => null,
-}))
+// 注意：UI 层用的是响应式入口 useExternalAIConsent()（返回 ComputedRef），
+// 不能用裸函数 computed(() => ...) —— loadSchema 不碰任何 ref，依赖收集不到，
+// 闸门状态会永久卡在首次求值。真实现的修法见 external-gate.ts 注释。
+vi.mock('../../engine/ai/external-gate', async () => {
+  const { computed } = await import('vue')
+  return {
+    isExternalAIConsented: () => false,
+    useExternalAIConsent: () => computed(() => false),
+    isLocalAIModelHost: (url?: string) => !!url && /localhost|127\.0\.0\.1/.test(url),
+    checkExternalAIGate: () => null,
+  }
+})
 
 describe('外链房 /external', () => {
   beforeEach(() => {
@@ -66,5 +73,21 @@ describe('外链房 /external', () => {
     const wrapper = mount(ExternalRoom)
     await wrapper.findAll('.tab')[2].trigger('click') // 云同步
     expect(storage.getKV<string>('external:tab', 'ai')).toBe('sync')
+  })
+
+  // 回归防线：animations.css 的 `.view-entrance > [data-enter] { opacity: 0 }`
+  // 是**默认隐藏态**，只有 useViewEntrance() 挂上 enter-to 才转终态。
+  // 曾经漏掉该 composable ⇒ 整房 opacity:0 白屏且无任何报错，极难排查。
+  it('根节点必须走 useViewEntrance（否则整房 opacity:0 不可见）', () => {
+    const wrapper = mount(ExternalRoom)
+    const root = wrapper.find('.view-entrance')
+    expect(root.exists()).toBe(true)
+    // 挂载后经 nextTick + rAF 会切到 enter-to；这里断言「不是永远停在 enter-from」
+    return new Promise<void>((resolve) => {
+      setTimeout(() => {
+        expect(root.classes()).toContain('enter-to')
+        resolve()
+      }, 60)
+    })
   })
 })

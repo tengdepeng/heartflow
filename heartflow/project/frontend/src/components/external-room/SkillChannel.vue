@@ -6,7 +6,7 @@
 // （出网需闸门同意）。视觉沿用 RankChannel / PromptTemplates（accent #d4a574）。
 // ============================================================
 import { ref, computed } from 'vue'
-import { isExternalAIConsented } from '../../engine/ai/external-gate'
+import { useExternalAIConsent } from '../../engine/ai/external-gate'
 import {
   getAllSkills,
   isEnabled,
@@ -17,7 +17,7 @@ import {
   type ExternalSkillInput,
 } from '../../modules/external-room/skills'
 
-const consented = computed(() => isExternalAIConsented())
+const consented = useExternalAIConsent()
 
 const skills = ref<SkillDef[]>(getAllSkills())
 const enabledMap = ref<Record<string, boolean>>(buildEnabledMap())

@@ -9,7 +9,7 @@
 // 合规：所有非本地端点受 external-gate 出口闸约束（宪法第 1 条 fail-closed），
 // 面板只做「状态可见 + 引导去宪法页开启」，不擅自放行。
 // ============================================================
-import { ref, computed } from 'vue'
+import { ref, computed, onUnmounted } from 'vue'
 import {
   getAIEngineConfig,
   setProviderConfig,
@@ -20,7 +20,7 @@ import {
 } from '../../engine/ai/config'
 import {
   isLocalAIModelHost,
-  isExternalAIConsented,
+  useExternalAIConsent,
 } from '../../engine/ai/external-gate'
 // 注意：aiEngine 走动态 import，不静态引入 engine/ai 的 index。
 // index 会拉起 provider / tauri-provider / prompt 一整条重链，把外链房的
@@ -51,7 +51,7 @@ const providers = computed<ProviderRow[]>(() =>
   Object.entries(cfg.value.providers ?? {}).map(([id, p]) => ({ id, cfg: p })),
 )
 
-const externalConsented = computed(() => isExternalAIConsented())
+const externalConsented = useExternalAIConsent()
 
 /** 该提供商的端点是否会被出口闸拦截（非本地且未同意） */
 function isBlocked(row: ProviderRow): boolean {
@@ -94,6 +94,9 @@ function flash(kind: 'ok' | 'warn' | 'err', text: string): void {
   if (noticeTimer) clearTimeout(noticeTimer)
   noticeTimer = setTimeout(() => (notice.value = null), 4200)
 }
+onUnmounted(() => {
+  if (noticeTimer) clearTimeout(noticeTimer)
+})
 
 function reload(): void {
   cfg.value = getAIEngineConfig()
