@@ -46,17 +46,17 @@
       </div>
 
       <!-- 未命中 -->
-      <div v-if="form && resolutions.length === 0" class="mc-empty">
+      <div v-if="form && combinedResolutions.length === 0" class="mc-empty">
         未命中词库。若输入为罗马化转写（如 IAST 梵语、拉丁字母），请在上方「语言提示」中显式指定语言。
       </div>
 
       <!-- 解析结果 -->
-      <div v-else-if="resolutions.length > 0" class="mc-results">
-        <div v-if="resolutions.length > 1" class="mc-multi">
-          一形多解：此形在引擎中有 {{ resolutions.length }} 种解读，请结合上下文判断。
+      <div v-else-if="combinedResolutions.length > 0" class="mc-results">
+        <div v-if="combinedResolutions.length > 1" class="mc-multi">
+          一形多解：此形在引擎中有 {{ combinedResolutions.length }} 种解读，请结合上下文判断。
         </div>
         <div
-          v-for="(res, i) in resolutions"
+          v-for="(res, i) in combinedResolutions"
           :key="i"
           class="mc-card"
         >
@@ -134,6 +134,105 @@
           </div>
         </div>
       </div>
+
+      <!-- 规则录入（Phase C）：本地覆盖层，追加展示，不动 canonical SEED -->
+      <div class="mc-rules">
+        <div class="mc-vocab-head">
+          <span class="mc-vocab-title">规则录入</span>
+          <span class="mc-vocab-count">{{ overrides.length }}</span>
+        </div>
+        <div class="mc-rule-form">
+          <div class="mc-rule-row">
+            <input
+              v-model="draft.form"
+              class="mc-input mc-input--sm"
+              type="text"
+              spellcheck="false"
+              autocomplete="off"
+              placeholder="变形体（如 esti）"
+              aria-label="自定义变形体"
+            />
+            <select v-model="draft.language" class="mc-select" @change="resetDraftEnums()">
+              <option value="greek">古希腊语</option>
+              <option value="sanskrit">梵语</option>
+            </select>
+          </div>
+          <div class="mc-rule-row">
+            <input
+              v-model="draft.citation"
+              class="mc-input mc-input--sm"
+              type="text"
+              spellcheck="false"
+              autocomplete="off"
+              placeholder="引用形（如 εἰμί）"
+              aria-label="自定义引用形"
+            />
+            <input
+              v-model="draft.lemma"
+              class="mc-input mc-input--sm"
+              type="text"
+              spellcheck="false"
+              autocomplete="off"
+              placeholder="词根 / 原形"
+              aria-label="自定义词根"
+            />
+          </div>
+          <div class="mc-rule-row">
+            <select v-model="draft.mood" class="mc-select" aria-label="语气">
+              <option v-for="(v, k) in moodOptions" :key="k" :value="k">{{ v }}</option>
+            </select>
+            <select v-model="draft.voice" class="mc-select" aria-label="语态">
+              <option v-for="(v, k) in voiceOptions" :key="k" :value="k">{{ v }}</option>
+            </select>
+            <select v-model="draft.tense" class="mc-select" aria-label="时态">
+              <option v-for="(v, k) in tenseOptions" :key="k" :value="k">{{ v }}</option>
+            </select>
+          </div>
+          <div class="mc-rule-row">
+            <select v-model="draft.person" class="mc-select" aria-label="人称">
+              <option value="">人称（可选）</option>
+              <option v-for="(v, k) in personOptions" :key="k" :value="k">{{ v }}</option>
+            </select>
+            <select v-model="draft.number" class="mc-select" aria-label="数">
+              <option value="">数（可选）</option>
+              <option v-for="(v, k) in numberOptions" :key="k" :value="k">{{ v }}</option>
+            </select>
+            <select v-model="draft.gender" class="mc-select" aria-label="性">
+              <option value="">性（可选）</option>
+              <option v-for="(v, k) in genderOptions" :key="k" :value="k">{{ v }}</option>
+            </select>
+          </div>
+          <div class="mc-rule-actions">
+            <button
+              type="button"
+              class="mc-add"
+              :disabled="!draft.form || !draft.citation || !draft.lemma"
+              @click="submitOverride()"
+            >
+              录入形态
+            </button>
+          </div>
+        </div>
+        <div v-if="overrides.length === 0" class="mc-vocab-empty">
+          尚无自定义形态。录入后，该形在解析时会作为「自定义」解读一并展示，canonical 词库不受影响。
+        </div>
+        <div v-else class="mc-vocab-list">
+          <div v-for="ov in overrides" :key="ov.id" class="mc-vocab-item">
+            <div class="mc-vocab-item-head">
+              <span class="mc-vocab-static">{{ ov.form }}</span>
+              <span class="mc-lang">{{ langLabel(ov.language) }}</span>
+              <button type="button" class="mc-vocab-del" @click="removeOverrideById(ov.id)">
+                删除
+              </button>
+            </div>
+            <div class="mc-vocab-res">
+              <span class="mc-cite">{{ ov.citation }}</span>
+              <span class="mc-lemma">根 / 原形 · {{ ov.lemma }}</span>
+              <span class="mc-chip">自定义</span>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </RoomLayout>
 </template>
@@ -173,6 +272,14 @@ import {
   removeVocabEntry,
   type MorphVocabEntry,
 } from '../modules/morphology-vocab'
+import {
+  getOverrides,
+  addOverride,
+  removeOverride,
+  matchOverrides,
+  type MorphOverrideEntry,
+  type MorphOverrideLanguage,
+} from '../modules/morphology-overrides'
 
 const form = ref('')
 const hint = ref<ClassicalLanguage | ''>('')
@@ -205,6 +312,17 @@ const resolutions = computed<ClassicalVerbResolution[]>(() => {
   return primary
 })
 
+// ---- 规则录入覆盖层（Phase C）：用户自定义形态，与 canonical 结果并存展示 ----
+const overrideVersion = ref(0)
+const overrideRes = computed<ClassicalVerbResolution[]>(() => {
+  void overrideVersion.value
+  return matchOverrides(form.value, hint.value || undefined)
+})
+const combinedResolutions = computed<ClassicalVerbResolution[]>(() => [
+  ...resolutions.value,
+  ...overrideRes.value,
+])
+
 const sandhiSplits = computed(() => {
   if (!form.value) return []
   return splitSanskritSandhi(form.value)
@@ -219,9 +337,9 @@ function refreshVocab() {
 }
 
 function addFormToVocab() {
-  if (!form.value || resolutions.value.length === 0) return
+  if (!form.value || combinedResolutions.value.length === 0) return
   // 按 form 去重：同一形的全部解读一并存下，从任一卡片触发都记录完整多解
-  addVocabEntry(form.value, hint.value || undefined, resolutions.value)
+  addVocabEntry(form.value, hint.value || undefined, combinedResolutions.value)
   refreshVocab()
 }
 
@@ -245,6 +363,81 @@ function formatSavedAt(iso: string): string {
     hour: '2-digit',
     minute: '2-digit',
   })
+}
+
+// ---- 规则录入（Phase C）：本地覆盖层，绝不改动 canonical SEED ----
+const overrides = ref<MorphOverrideEntry[]>(getOverrides())
+
+const draft = ref({
+  form: '',
+  language: 'greek' as MorphOverrideLanguage,
+  citation: '',
+  lemma: '',
+  mood: 'ind',
+  voice: 'act',
+  tense: 'pres',
+  person: '',
+  number: '',
+  gender: '',
+})
+
+const moodOptions = computed(() =>
+  draft.value.language === 'greek' ? GREEK_MOOD_LABELS : SANSKRIT_MOOD_LABELS,
+)
+const voiceOptions = computed(() =>
+  draft.value.language === 'greek' ? GREEK_VOICE_LABELS : SANSKRIT_VOICE_LABELS,
+)
+const tenseOptions = computed(() =>
+  draft.value.language === 'greek' ? GREEK_TENSE_LABELS : SANSKRIT_TENSE_LABELS,
+)
+const personOptions = computed(() =>
+  draft.value.language === 'greek' ? GREEK_PERSON_LABELS : SANSKRIT_PURUSHA_LABELS,
+)
+const numberOptions = computed(() =>
+  draft.value.language === 'greek' ? GREEK_NUMBER_LABELS : SANSKRIT_NUMBER_LABELS,
+)
+const genderOptions = computed(() =>
+  draft.value.language === 'greek' ? GREEK_GENDER_LABELS : SANSKRIT_GENDER_LABELS,
+)
+
+function resetDraftEnums() {
+  // 两语言枚举值域不同（voice: act vs para、person: 1sg vs 1），切语言须重置为合法默认值
+  draft.value.mood = 'ind'
+  draft.value.voice = draft.value.language === 'greek' ? 'act' : 'para'
+  draft.value.tense = 'pres'
+  draft.value.person = ''
+  draft.value.number = ''
+  draft.value.gender = ''
+}
+
+function submitOverride() {
+  if (!draft.value.form || !draft.value.citation || !draft.value.lemma) return
+  addOverride({
+    form: draft.value.form,
+    language: draft.value.language,
+    citation: draft.value.citation,
+    lemma: draft.value.lemma,
+    mood: draft.value.mood,
+    voice: draft.value.voice,
+    tense: draft.value.tense,
+    person: draft.value.person || undefined,
+    number: draft.value.number || undefined,
+    gender: draft.value.gender || undefined,
+  })
+  overrides.value = getOverrides()
+  overrideVersion.value++
+  draft.value.form = ''
+  draft.value.citation = ''
+  draft.value.lemma = ''
+  draft.value.person = ''
+  draft.value.number = ''
+  draft.value.gender = ''
+}
+
+function removeOverrideById(id: string) {
+  removeOverride(id)
+  overrides.value = getOverrides()
+  overrideVersion.value++
 }
 
 function langLabel(lang: ClassicalLanguage): string {
@@ -615,5 +808,44 @@ function featureChips(res: ClassicalVerbResolution): Chip[] {
   margin-top: 8px;
   font-size: 11px;
   color: var(--text-muted, rgba(232, 224, 216, 0.44));
+}
+
+.mc-rules {
+  background: var(--bg-card, rgba(42, 36, 30, 0.6));
+  border: 1px solid var(--border-color, rgba(212, 165, 116, 0.12));
+  border-radius: var(--radius-lg, 16px);
+  padding: 16px;
+  box-shadow: var(--shadow, 0 4px 24px rgba(0, 0, 0, 0.4));
+}
+
+.mc-rule-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.mc-rule-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.mc-input--sm {
+  flex: 1 1 180px;
+  font-size: 14px;
+  padding: 8px 12px;
+}
+
+.mc-rule-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.mc-vocab-static {
+  flex: 1 1 auto;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-primary, #e8e0d8);
 }
 </style>

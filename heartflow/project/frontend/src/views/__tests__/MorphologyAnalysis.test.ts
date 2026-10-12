@@ -5,6 +5,7 @@
 // ============================================================
 import { describe, expect, it, beforeEach } from 'vitest'
 import { mount, flushPromises } from '@vue/test-utils'
+import { invalidateCache } from '../../engine/storage/core'
 
 // ---- 桩 RoomLayout：渲染 title props + 默认插槽（shallow 下透传正文）----
 const roomLayoutStub = {
@@ -37,6 +38,7 @@ async function typeForm(wrapper: any, value: string) {
 describe('MorphologyAnalysis 视图', () => {
   beforeEach(() => {
     localStorage.clear()
+    invalidateCache()
   })
 
   it('标题经 RoomLayout 下传为「古典语引」', async () => {
@@ -115,6 +117,52 @@ describe('MorphologyAnalysis 视图', () => {
     await flushPromises()
     await wrapper.vm.$nextTick()
     expect((wrapper.find('input').element as HTMLInputElement).value).toBe('asmyasti')
+  })
+
+  it('规则录入（Phase C）：自定义形态让原本未命中的形可解析，删除后回到未命中', async () => {
+    const { addOverride } = await import('../../modules/morphology-overrides')
+    addOverride({
+      form: 'zzzzcustom',
+      language: 'greek',
+      citation: 'ζζζ',
+      lemma: 'ζζζ',
+      mood: 'ind',
+      voice: 'act',
+      tense: 'pres',
+    })
+    const wrapper = await mountView()
+    await typeForm(wrapper, 'zzzzcustom')
+    const text = wrapper.text()
+    // canonical 词库未命中，但覆盖层使其可解析（追加语义）
+    expect(text).toContain('ζζζ')
+    expect(text).not.toContain('未命中词库')
+    // 规则录入分段列出该条并标记「自定义」
+    expect(wrapper.find('.mc-rules').text()).toContain('zzzzcustom')
+    expect(wrapper.find('.mc-rules').text()).toContain('自定义')
+    // 删除覆盖层条目后回到未命中
+    const del = wrapper.findAll('.mc-rules .mc-vocab-del')[0]
+    await del.trigger('click')
+    await flushPromises()
+    await wrapper.vm.$nextTick()
+    expect(wrapper.text()).toContain('未命中词库')
+  })
+
+  it('规则录入：通过录入表单新增形态，条目出现在覆盖层列表', async () => {
+    const wrapper = await mountView()
+    const inputs = wrapper.findAll('.mc-input--sm')
+    expect(inputs.length).toBeGreaterThanOrEqual(3)
+    await inputs[0].setValue('myform')
+    await inputs[1].setValue('εἰμί')
+    await inputs[2].setValue('εἶναι')
+    await flushPromises()
+    await wrapper.vm.$nextTick()
+    const submitBtn = wrapper.find('.mc-rule-actions .mc-add')
+    expect(submitBtn.exists()).toBe(true)
+    expect((submitBtn.element as HTMLButtonElement).disabled).toBe(false)
+    await submitBtn.trigger('click')
+    await flushPromises()
+    await wrapper.vm.$nextTick()
+    expect(wrapper.find('.mc-rules').text()).toContain('myform')
   })
 })
 
