@@ -390,13 +390,17 @@ export function useDataExtradition() {
       await delay(300)
 
       const decrypted = decryptPayload(pkg.payload, key)
-      const payloadData = JSON.parse(decrypted)
 
-      // 校验数据完整性
+      // 校验数据完整性：必须放在 JSON.parse 之前。
+      // 校验对象是 decrypted 这段字符串本身（generateChecksum 不依赖解析结果），
+      // 所以提前是安全的。若先 parse，被篡改/损坏的载荷会先抛 SyntaxError，
+      // 外层 catch 只能拿到 String(e) 的原始报错，而「数据完整性校验失败」
+      // 这条友好提示就永远走不到。
       const checksum = generateChecksum(decrypted)
       if (checksum !== manifest.checksum) {
         throw new Error('数据完整性校验失败')
       }
+      const payloadData = JSON.parse(decrypted)
 
       state.currentModule = '恢复数据'
       reportProgress(30, '解包数据', undefined)

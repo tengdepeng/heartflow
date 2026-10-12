@@ -5,6 +5,7 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest'
 import { usePrivacyDashboard, DATA_CATEGORY_META, SENSITIVITY_META, EXPOSURE_STATUS_META } from '../privacy-dashboard'
 import type { DataCategory } from '../privacy-dashboard'
+import { effectScope } from 'vue'
 
 // Mock storage
 const storageMock = new Map<string, unknown>()
@@ -513,5 +514,31 @@ describe('辅助函数与元数据', () => {
       expect(EXPOSURE_STATUS_META[status as 'safe' | 'monitored' | 'exposed' | 'at_risk' | 'breached']).toBeDefined()
       expect(EXPOSURE_STATUS_META[status as 'safe' | 'monitored' | 'exposed' | 'at_risk' | 'breached'].label).toBeDefined()
     }
+  })
+})
+// ============================================================
+// 定时器生命周期（回归：组合式每次调用都新建 ref，定时器必须随作用域清理）
+// ============================================================
+
+describe('自动解锁定时器生命周期', () => {
+  it('作用域销毁时应 clearInterval，避免随挂载/卸载累积 30s 轮询', () => {
+    const setSpy = vi.spyOn(globalThis, 'setInterval')
+    const clearSpy = vi.spyOn(globalThis, 'clearInterval')
+
+    const scope = effectScope()
+    scope.run(() => {
+      usePrivacyDashboard()
+    })
+
+    expect(setSpy).toHaveBeenCalled()
+    const createdId = setSpy.mock.results[setSpy.mock.results.length - 1].value
+
+    scope.stop()
+
+    // 咬合点：若去掉 onScopeDispose 清理，这里必然不命中（断言不是恒真）
+    expect(clearSpy).toHaveBeenCalledWith(createdId)
+
+    setSpy.mockRestore()
+    clearSpy.mockRestore()
   })
 })

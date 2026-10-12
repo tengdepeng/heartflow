@@ -5,6 +5,7 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest'
 import { useSleepQuality } from '../sleep-quality'
 import type { SleepRecord } from '../sleep-quality'
+import { getLocalDateKey } from '../../../utils/time'
 
 // 模拟 storage
 const mockStorage: Record<string, string> = {}
@@ -81,7 +82,10 @@ describe('useSleepQuality', () => {
     })
 
     it('应该获取今日记录', () => {
-      const today = new Date().toISOString().split('T')[0]
+      // 必须与生产侧 todayStr() 同源（getLocalDateKey，本地日历日）。
+      // 旧写法用 toISOString() 取的是 UTC 日，在本地 00:00–08:00（GMT+8）
+      // 与本地日差一天 ⇒ 该时段内必然假红，08:00 后又自动变绿。
+      const today = getLocalDateKey()
       sleepQuality.addSleepRecord(createSleepRecord({ date: today }))
       const todayRecord = sleepQuality.getTodayRecord()
       expect(todayRecord).toBeTruthy()

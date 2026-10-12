@@ -38,6 +38,7 @@ const mockStorage = {
   setCarriers: vi.fn((c: any[]) => { mockData.carriers = c }),
   setConstitution: vi.fn((c: any) => { mockData.constitution = c }),
   addLedgerRecord: vi.fn(),
+  addLedgerRecords: vi.fn(),
 }
 
 vi.mock('./storage', () => ({ storage: mockStorage }))
@@ -59,6 +60,8 @@ describe('data-port', () => {
     mockData.sessions = []; mockData.crystals = []; mockData.notes = []; mockData.emotions = []
     mockData.anchors = []; mockData.goals = []; mockData.relations = []; mockData.ledger = []
     mockData.carriers = []; mockData.constitution = null
+    mockStorage.addLedgerRecord.mockClear()
+    mockStorage.addLedgerRecords.mockClear()
     Object.keys(kvStore).forEach(k => delete kvStore[k])
     vi.unstubAllGlobals()
   })
@@ -127,6 +130,23 @@ describe('data-port', () => {
     expect(parsed.anchors).toHaveLength(1)
     expect(parsed.exportedAt).toBeTruthy()
     expect(parsed.version).toBe(2)
+  })
+
+  it('账本批量落盘：N 条流水只触发一次 addLedgerRecords（防 O(N²) 回归）', async () => {
+    const { importJSON } = await import('./data-port')
+    const payload = {
+      ledger: [
+        { id: 'l1', type: 'expense', amount: 1 },
+        { id: 'l2', type: 'income', amount: 2 },
+        { id: 'l3', type: 'expense', amount: 3 },
+      ],
+    }
+    const counts = importJSON(JSON.stringify(payload))
+    expect(counts.ledger).toBe(3)
+    // 咬合点：若退回逐条 addLedgerRecord，这里会是 0 次、而 addLedgerRecord 变 3 次
+    expect(mockStorage.addLedgerRecords).toHaveBeenCalledTimes(1)
+    expect(mockStorage.addLedgerRecords.mock.calls[0][0]).toHaveLength(3)
+    expect(mockStorage.addLedgerRecord).not.toHaveBeenCalled()
   })
 
   it('importData 导入结构化数据', async () => {

@@ -658,7 +658,7 @@ function closeMeteors() {
   firedKey.value = null
   if (meteorRAF !== null) { cancelAnimationFrame(meteorRAF); meteorRAF = null }
   if (meteorDocHandler) {
-    document.removeEventListener('click', meteorDocHandler, true)
+    document.removeEventListener('click', meteorDocHandler, false)
     meteorDocHandler = null
   }
 }
@@ -733,7 +733,7 @@ function runMeteorAction(m: MeteorItem) {
 }
 
 onUnmounted(() => {
-  if (meteorDocHandler) document.removeEventListener('click', meteorDocHandler, true)
+  if (meteorDocHandler) document.removeEventListener('click', meteorDocHandler, false)
   if (meteorRAF !== null) cancelAnimationFrame(meteorRAF)
 })
 </script>

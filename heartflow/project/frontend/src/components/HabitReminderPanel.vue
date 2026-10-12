@@ -56,6 +56,7 @@
 
 <script setup lang="ts">
 import { getLocalDateKey } from '../utils/time'
+import { useNow } from '../utils/clock'
 import { computed } from 'vue'
 import {
   useDailyReminder,
@@ -72,17 +73,17 @@ const emit = defineEmits<{ focusForm: [] }>()
 const remind = useDailyReminder()
 const DEFAULT_TIME = DEFAULT_REMINDER_TIME
 
-const now = new Date()
-const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`
-const month = today.slice(0, 7)
-const monthLabel = today.slice(5, 7) + ' 月'
+const now = useNow()
+const today = computed(() => getLocalDateKey(now.value))
+const month = computed(() => today.value.slice(0, 7))
+const monthLabel = computed(() => `${month.value.slice(5, 7)} 月`)
 
-const todayRecorded = computed(() => hasRecordToday(props.records, today))
-const streak = computed(() => recordStreak(props.records, today))
-const monthStat = computed(() => monthActivity(props.records, month))
+const todayRecorded = computed(() => hasRecordToday(props.records, today.value))
+const streak = computed(() => recordStreak(props.records, today.value))
+const monthStat = computed(() => monthActivity(props.records, month.value))
 const monthDaysLeft = computed(() => {
-  const d = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate()
-  return Math.max(0, d - now.getDate())
+  const d = new Date(now.value.getFullYear(), now.value.getMonth() + 1, 0).getDate()
+  return Math.max(0, d - now.value.getDate())
 })
 
 const remindEnabled = computed(() => remind.config.value.enabled)
@@ -91,20 +92,20 @@ const remindTime = computed(() => remind.config.value.time || DEFAULT_TIME)
 // 近 7 天习惯点
 const weekDots = computed(() => {
   const days = new Set(props.records.map(r => getLocalDateKey(new Date(r.at))))
-  const todayIdx = now.getDay() // 0=Sunday
-  const start = new Date(now)
+  const todayIdx = now.value.getDay() // 0=Sunday
+  const start = new Date(now.value)
   start.setDate(start.getDate() - todayIdx) // 周一
   const out: { date: string; label: string; has: boolean; today: boolean }[] = []
   for (let i = 0; i < 7; i++) {
     const d = new Date(start)
     d.setDate(start.getDate() + i)
     const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
-    if (d > now) continue
+    if (d > now.value) continue
     out.push({
       date: key,
       label: ['一', '二', '三', '四', '五', '六', '日'][i],
       has: days.has(key),
-      today: key === today,
+      today: key === today.value,
     })
   }
   return out

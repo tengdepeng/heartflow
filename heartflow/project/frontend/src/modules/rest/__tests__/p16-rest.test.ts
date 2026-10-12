@@ -21,7 +21,7 @@ vi.mock('@/engine/storage', () => ({
   },
 }))
 
-import { useRestQuality } from '../quality'
+import { useRestQuality, getBreakRecords } from '../quality'
 import {
   useRestRituals, usePlantGrowth, useRestCalendar, useRestPrescription,
   PRESET_RITUALS, RITUAL_CATEGORY_META, GROWTH_PHASE_META, FATIGUE_LEVEL_META,
@@ -970,5 +970,18 @@ describe('常量验证', () => {
   it('REST_ADVANCED_STORAGE_KEYS 应有4个存储键', () => {
     const keys = REST_ADVANCED_STORAGE_KEYS
     expect(Object.keys(keys).length).toBe(4)
+  })
+})
+describe('getBreakRecords（时光河聚合入口）', () => {
+  it('按数组格式读取已落盘记录：旧实现按 JSON 字符串读会永远返回空', () => {
+    const rec: BreakRecord = {
+      id: 'br-1', activity: 'walk', duration: 10, mood: 4, date: '2026-10-12',
+    }
+    storageData.set('rest:break_records', [rec])
+    const got = getBreakRecords()
+    // 咬合点：若退回 JSON.parse(数组) 的读法，数组会被 String() 成
+    // "[object Object]" 而抛 SyntaxError 被吞 ⇒ 这里变成 0，静默丢数据。
+    expect(got).toHaveLength(1)
+    expect(got[0].id).toBe('br-1')
   })
 })

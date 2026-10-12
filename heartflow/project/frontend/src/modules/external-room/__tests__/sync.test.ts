@@ -9,7 +9,7 @@ import { describe, it, expect, beforeEach, vi } from 'vitest'
 const hoisted = vi.hoisted(() => {
   const store = new Map<string, unknown>()
   const files = new Map<string, string>() // path -> 快照文本
-  return { store, files }
+  return { store, files, failImport: false }
 })
 
 vi.mock('../../../engine/storage', () => ({
@@ -52,6 +52,8 @@ vi.mock('../../../engine/data-port', () => {
   return {
     exportAllJSON: () => JSON.stringify({ sessions: [{ id: 's1' }], notes: [] }),
     importJSON: (json: string) => {
+      // 开关模拟「明文畸形」：真实 importJSON 对明文做裸 JSON.parse，会抛 SyntaxError
+      if (hoisted.failImport) throw new SyntaxError('Unexpected token in JSON')
       lastImported = json
       return { sessions: 1, notes: 0 }
     },
@@ -158,6 +160,18 @@ describe('applyUploaded（浏览器导入路径）', () => {
   it('错误口令导入返回 VaultDecryptError 风格失败', async () => {
     const p = await buildSnapshot('pw')
     await expect(applyUploaded(serializeSnapshot(p), 'bad')).rejects.toThrow()
+  })
+
+  it('明文畸形导致导入失败：向上抛且持久化 lastError（与拉取路径一致）', async () => {
+    const p = await buildSnapshot('pw')
+    hoisted.failImport = true
+    try {
+      await expect(applyUploaded(serializeSnapshot(p), 'pw')).rejects.toThrow()
+      // 咬合点：若 applyUploaded 不在 catch 里写 KV_LAST_ERROR，这里会是 null
+      expect(getSyncStatus().lastError).toBeTruthy()
+    } finally {
+      hoisted.failImport = false
+    }
   })
 })
 

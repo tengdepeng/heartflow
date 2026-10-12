@@ -253,15 +253,20 @@ function importPayload(payload: DataPortPayload): ImportCounts {
   if (Array.isArray(payload.ledger)) {
     const existing = storage.getLedger()
     const ids = new Set(existing.map((r: LedgerRecord) => r.id))
+    // 先内存收集，最后一次性 addLedgerRecords 落盘。
+    // 逐条 addLedgerRecord = 逐次 loadSchema+saveSchema，而本地存储是单键全量写入，
+    // N 条流水就是 N 次全库序列化 + N 次落盘 = O(N²)。
+    const toAdd: LedgerRecord[] = []
     for (const r of payload.ledger) {
       const record = r as any
       if (record?.id && !ids.has(record.id)) {
         if (!record.category) record.category = (record.type === 'income' ? 'salary' : 'other') as any
-        storage.addLedgerRecord(record as LedgerRecord)
+        toAdd.push(record as LedgerRecord)
         ids.add(record.id)
         counts.ledger++
       }
     }
+    storage.addLedgerRecords(toAdd)
   }
 
   if (Array.isArray(payload.carriers)) {
@@ -282,63 +287,13 @@ function importPayload(payload: DataPortPayload): ImportCounts {
 }
 
 /** 导入 JSON 数据，合并到现有数据（不覆盖） */
+/** 导入 JSON 数据，合并到现有数据（不覆盖） */
+// 逻辑统一收敛到 importPayload：这里曾经是 importPayload 的复制体，
+// 两份实现各自漂移（账本批量落盘的修复只落在这份，另一份漏掉，
+// 导致经 importData 转换器导入时仍是 O(N²)）。改为委托，杜绝再次漂移。
 export function importJSON(jsonStr: string): ImportCounts {
   const data = JSON.parse(jsonStr) as DataPortPayload
-  const counts: ImportCounts = { sessions: 0, crystals: 0, notes: 0, emotions: 0, anchors: 0, goals: 0, relations: 0, ledger: 0, carriers: 0, constitution: 0 }
-
-  const sessions = mergeById(storage.getSessions(), data.sessions)
-  const crystals = mergeById(storage.getCrystals(), data.crystals)
-  const notes = mergeById(storage.getNotes(), data.notes)
-  const emotions = mergeById(storage.getEmotions(), data.emotions)
-  const anchors = mergeById(storage.getAnchors(), data.anchors)
-  const goals = mergeList(storage.getGoals(), data.goals)
-  const relations = mergeList(storage.getRelations(), data.relations)
-
-  if (sessions.added) { storage.setSessions(sessions.records); counts.sessions = sessions.added }
-  if (crystals.added) { storage.setCrystals(crystals.records); counts.crystals = crystals.added }
-  if (notes.added) { storage.setNotes(notes.records); counts.notes = notes.added }
-  if (emotions.added) { storage.setEmotions(emotions.records); counts.emotions = emotions.added }
-  if (anchors.added) { storage.setAnchors(anchors.records); counts.anchors = anchors.added }
-  if (goals.added) { storage.setGoals(goals.records); counts.goals = goals.added }
-  if (relations.added) { storage.setRelations(relations.records); counts.relations = relations.added }
-
-  // Ledger: append one by one to avoid duplicates, default category if missing
-  if (Array.isArray(data.ledger)) {
-    const existing = storage.getLedger()
-    const ids = new Set(existing.map((r: LedgerRecord) => r.id))
-    // 先在内存里收集待追加项，最后一次性 addLedgerRecords 落盘。
-    // 旧写法逐条 addLedgerRecord = 逐条 loadSchema+saveSchema，而本地存储是
-    // 单键全量 → N 条流水触发 N 次全库序列化 + N 次落盘 = O(N²)。
-    const toAdd: LedgerRecord[] = []
-    for (const r of data.ledger) {
-      const record = r as any
-      if (record?.id && !ids.has(record.id)) {
-        if (!record.category) record.category = (record.type === 'income' ? 'salary' : 'other') as any
-        toAdd.push(record as LedgerRecord)
-        ids.add(record.id)
-        counts.ledger++
-      }
-    }
-    storage.addLedgerRecords(toAdd)
-  }
-
-  // Carriers: merge
-  if (Array.isArray(data.carriers)) {
-    const existing = storage.getCarriers()
-    const ids = new Set(existing.map((c: any) => c.id))
-    for (const c of data.carriers) {
-      if (c?.id && !ids.has(c.id)) { existing.push(c); ids.add(c.id); counts.carriers++ }
-    }
-    if (counts.carriers > 0) storage.setCarriers(existing)
-  }
-
-  // Constitution: only import if none exists
-  if (data.constitution && !storage.getConstitution()) {
-    storage.setConstitution(data.constitution)
-    counts.constitution = 1
-  }
-
-  return counts
+  return importPayload(data)
 }
 
 // ============================================================

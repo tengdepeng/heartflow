@@ -29,7 +29,16 @@ function getCurrentSeason(): RestSeason {
  * 只读获取全部休息记录（供统一时间线聚合使用）
  */
 export function getBreakRecords(): BreakRecord[] {
-  try { return JSON.parse(storage.getKV<string>(REST_STORAGE_KEYS.RECORDS, '[]')) } catch { return [] }
+  // RECORDS 是以「数组」形式直接落盘的：本文件 setKV(RECORDS, records.value)，
+  // rest-data.ts 对同一个键 'rest:break_records' 也是直接写数组。
+  // 旧实现按 JSON 字符串读：JSON.parse(数组) 会先对数组做 String() 得到
+  // "[object Object]"，必然抛 SyntaxError 并被 catch 吞掉 ⇒ 永远返回 []，
+  // 导致 river.ts 的时光河一条休息记录都拿不到（静默丢数据，零报错）。
+  try {
+    return storage.getKV<BreakRecord[]>(REST_STORAGE_KEYS.RECORDS, [])
+  } catch {
+    return []
+  }
 }
 
 /**

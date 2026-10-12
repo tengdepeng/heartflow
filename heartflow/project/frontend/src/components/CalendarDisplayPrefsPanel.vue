@@ -9,23 +9,24 @@
 import { computed } from 'vue'
 import { useCalendarPrefs } from '../modules/calendar-prefs/calendar-prefs'
 import { weekdaysFor, buildMonthGrid } from '../modules/calendar-prefs/calendar-prefs'
+import { getLocalDateKey } from '../utils/time'
+import { useNow } from '../utils/clock'
 
 const { prefs, setPref, reset } = useCalendarPrefs()
 
 const weekdays = computed(() => weekdaysFor(prefs.value.weekStart))
 
+const now = useNow()
+
 const previewGrid = computed(() => {
-  const now = new Date()
-  return buildMonthGrid(now.getFullYear(), now.getMonth(), prefs.value.weekStart, prefs.value.sixRow)
+  const d = now.value
+  return buildMonthGrid(d.getFullYear(), d.getMonth(), prefs.value.weekStart, prefs.value.sixRow)
 })
 
-const todayKey = computed(() => {
-  const n = new Date()
-  return `${n.getFullYear()}-${n.getMonth()}-${n.getDate()}`
-})
+const todayKey = computed(() => getLocalDateKey(now.value))
 
 function isToday(d: Date): boolean {
-  return `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}` === todayKey.value
+  return getLocalDateKey(d) === todayKey.value
 }
 
 interface ToggleItem {

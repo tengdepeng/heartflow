@@ -476,6 +476,7 @@
 
 <script setup lang="ts">
 import { ref, computed, onMounted } from 'vue'
+import { useNow } from '../utils/clock'
 import { useDesktopTouchpoints } from '../composables/useDesktopTouchpoints'
 import PerceptionPanel from '../components/PerceptionPanel.vue'
 import { useViewEntrance } from '../composables/useViewEntrance'
@@ -589,8 +590,9 @@ function hexToRgb(hex: string): string {
   return `${r}, ${g}, ${b}`
 }
 
+const now = useNow()
 const todayDate = computed(() => {
-  const d = new Date()
+  const d = now.value
   const weekdays = ['周日', '周一', '周二', '周三', '周四', '周五', '周六']
   return `${d.getMonth() + 1}月${d.getDate()}日 ${weekdays[d.getDay()]}`
 })

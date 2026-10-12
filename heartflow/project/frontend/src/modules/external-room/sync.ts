@@ -145,7 +145,16 @@ export async function decryptSnapshot(payload: SyncFilePayload, passphrase: stri
 export async function applyUploaded(text: string, passphrase: string): Promise<{ syncedAt: string }> {
   const payload = parseSnapshot(text)
   const plaintext = await decryptSnapshot(payload, passphrase)
-  importJSON(plaintext) // additive merge，不抛（importJSON 内部吞解析异常）
+  // ⚠️ importJSON 并不会吞解析异常：它内部对明文做裸 JSON.parse，
+  // 明文畸形会抛 SyntaxError（旧的「内部吞解析异常」注释是错的，别再据此裸调）。
+  // 这里必须自己兜住并写 KV_LAST_ERROR：否则同步状态只记录拉取路径的失败，
+  // 看不到「上传导入」这条路径的失败，同一文件两条路径行为不一致。
+  try {
+    importJSON(plaintext) // additive merge，不覆盖
+  } catch (e) {
+    storage.setKV(KV_LAST_ERROR, e instanceof Error ? e.message : String(e))
+    throw e
+  }
   storage.setKV(KV_LAST_PULL, new Date().toISOString())
   storage.setKV(KV_LAST_REMOTE, payload.syncedAt)
   storage.removeKV(KV_LAST_ERROR)

@@ -180,4 +180,41 @@ describe('MirrorSelf', () => {
     const btns = wrapper.findAll('.ms-room-switch-btn')
     expect(btns.length).toBe(2)
   })
+
+  it('流星 document click 监听移除标志与添加一致（修复泄漏）', async () => {
+    // 监控 document 上 click 监听器的添加/移除 capture 标志，验证移除能与添加匹配。
+    // 添加用冒泡(false) 而移除误用捕获(true) 时 removeEventListener 删不掉 -> 监听泄漏。
+    const addCalls: { listener: unknown; options: unknown }[] = []
+    const removeCalls: { listener: unknown; options: unknown }[] = []
+    const origAdd = document.addEventListener.bind(document)
+    const origRemove = document.removeEventListener.bind(document)
+    document.addEventListener = vi.fn((type, listener, options) => {
+      if (type === 'click') addCalls.push({ listener, options })
+      return origAdd(type as EventListenerOrEventListenerObject, listener as EventListenerOrEventListenerObject, options as boolean | AddEventListenerOptions)
+    }) as typeof document.addEventListener
+    document.removeEventListener = vi.fn((type, listener, options) => {
+      if (type === 'click') removeCalls.push({ listener, options })
+      return origRemove(type as EventListenerOrEventListenerObject, listener as EventListenerOrEventListenerObject, options as boolean | EventListenerOptions)
+    }) as typeof document.removeEventListener
+
+    try {
+      const wrapper = await getWrapper()
+      await wrapper.find('button.mirror-self').trigger('click') // 唤起流星 -> burstMeteors
+      await new Promise((r) => setTimeout(r, 10)) // 等 setTimeout(0) 注册 document click
+      wrapper.unmount() // onUnmounted 走 removeEventListener
+      await new Promise((r) => setTimeout(r, 0))
+    } finally {
+      document.addEventListener = origAdd
+      document.removeEventListener = origRemove
+    }
+
+    // 必须有「添加且随后移除」同一引用的 click 监听器
+    const matched = addCalls.filter((a) => removeCalls.some((r) => r.listener === a.listener))
+    expect(matched.length).toBeGreaterThan(0)
+    const added = matched[0]
+    const removed = removeCalls.find((r) => r.listener === added.listener)!
+    // 移除 capture 标志必须与添加一致（均为 false），否则删不掉 = 泄漏
+    expect(added.options).toBe(false)
+    expect(removed.options).toBe(false)
+  })
 })

@@ -483,12 +483,16 @@
 
     <!-- 时令元数据（INCR-256 补挂载孤儿组件：时辰·节气·季节·天气采集） -->
     <ZeitgeistPanel />
+
+    <!-- 隐私锁（复用劳酬同源 usePrivacyLock：跨房间共享会话锁，本地加密不上云；逐日心锚传房间名） -->
+    <PrivacyLockPanel module-label="心锚日记" />
     </RoomLayout>
   </div>
 </template>
 
 <script setup lang="ts">
 import { ref, computed, onMounted, watch } from 'vue'
+import { useNow } from '../utils/clock'
 import { useAnchor, useAnchorReview, useAnchorBatch, REVIEW_PERIOD_META, BATCH_OPERATION_LABELS, BATCH_OPERATION_ICONS } from '../modules/anchor'
 import type { Anchor, ReviewPeriod, BatchOperationType } from '../modules/anchor'
 import { PRIORITY_COLORS, PRIORITY_LABELS } from '../modules/anchor/types'
@@ -512,6 +516,7 @@ import AnchorJournalPanel from '../components/AnchorJournalPanel.vue'
 import AnchorJournalRetroPanel from '../components/AnchorJournalRetroPanel.vue'
 import AnchorThreadsPanel from '../components/AnchorThreadsPanel.vue'
 import ZeitgeistPanel from '../components/ZeitgeistPanel.vue'
+import PrivacyLockPanel from '../components/PrivacyLockPanel.vue'
 
 const { entranceClass } = useViewEntrance()
 
@@ -879,7 +884,8 @@ function formatGroupTitle(dateText: string): string {
   return `${target.getFullYear()}年${target.getMonth() + 1}月${target.getDate()}日·周${w[target.getDay()]}`
 }
 
-const todayLabel = computed(() => { const d = new Date(); const w = ['日', '一', '二', '三', '四', '五', '六']; return `${d.getMonth() + 1}月${d.getDate()}日·星期${w[d.getDay()]}` })
+const now = useNow()
+const todayLabel = computed(() => { const d = now.value; const w = ['日', '一', '二', '三', '四', '五', '六']; return `${d.getMonth() + 1}月${d.getDate()}日·星期${w[d.getDay()]}` })
 const pendingCount = computed(() => pending.value.length)
 const currentStreak = computed(() => {
   const all = anchor.anchors ? anchor.anchors.value : []

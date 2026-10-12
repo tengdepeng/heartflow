@@ -3,7 +3,7 @@
 // 数据暴露面、权限审计、隐私评分、泄露预警、一键锁定
 // ============================================================
 
-import { ref, computed } from 'vue'
+import { ref, computed, getCurrentScope, onScopeDispose } from 'vue'
 import { storage } from '../../engine/storage'
 import type { ThreatLevel } from './incident-response'
 
@@ -1210,10 +1210,17 @@ export function usePrivacyDashboard() {
     initializePermissions()
   }
 
-  // 定时检查自动解锁
-  setInterval(() => {
+  // 定时检查自动解锁。必须持有句柄并在作用域销毁时清理：
+  // 本组合式每次调用都新建 ref（不是模块级单例），不清理会随挂载/卸载累积定时器，
+  // 表现为重复轮询 + 对已销毁闭包继续求值（界面已卸载仍在跑 checkAutoUnlock）。
+  const autoUnlockTimer = setInterval(() => {
     checkAutoUnlock()
   }, 30000)
+  // 组合式也会在非组件上下文被调用（如单测直接调用），此时没有 active effect scope，
+  // 直接注册 onScopeDispose 会触发 Vue 告警，故先判作用域再注册。
+  if (getCurrentScope()) {
+    onScopeDispose(() => clearInterval(autoUnlockTimer))
+  }
 
   return {
     // 配置
