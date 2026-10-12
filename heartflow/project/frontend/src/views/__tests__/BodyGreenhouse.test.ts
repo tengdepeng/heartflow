@@ -592,6 +592,17 @@ describe('BodyGreenhouse 视图', () => {
     expect(panel.text()).toContain('非医疗')
     expect(panel.text()).toContain('不构成任何医疗建议或诊断')
   })
+
+  // ---- 跨域因素关联（INCR-595） ----
+
+  it('挂载因素关联面板并含非因果声明', async () => {
+    const wrapper = await getWrapper()
+    const panel = wrapper.find('.bf-panel')
+    expect(panel.exists()).toBe(true)
+    expect(panel.text()).toContain('因素关联')
+    expect(panel.text()).toContain('同期差异 · 非因果')
+    expect(panel.text()).toContain('不表示因果')
+  })
 })
 
 // ============================================================

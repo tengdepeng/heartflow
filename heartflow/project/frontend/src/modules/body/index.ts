@@ -330,3 +330,28 @@ export type {
   BaselineDeviation,
   BaselineInsight,
 } from './baseline'
+
+// ---- 跨域因素关联 / 关联榜（INCR-595） ----
+export {
+  BODY_FACTOR_META,
+  BODY_FACTOR_KEYS,
+  BODY_FACTORS_DISCLAIMER,
+  BODY_FACTORS_WINDOW_DAYS,
+  BODY_FACTORS_MIN_DAYS,
+  BODY_FACTORS_MIN_RATED_DAYS,
+  collectDayFactors,
+  bodyScoreByDay,
+  factorImpact,
+  rankFactors,
+  analyzeBodyFactors,
+  bodyFactorsInsight,
+} from './body-factors'
+
+export type {
+  BodyFactorKey,
+  BodyFactorEntry,
+  BodySelfRating,
+  DayBodyFactor,
+  FactorImpact,
+  BodyFactorsResult,
+} from './body-factors'

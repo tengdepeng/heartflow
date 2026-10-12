@@ -260,6 +260,9 @@
     <!-- 个人基线 / 偏离预警（INCR-594：滚动窗口自身对照，非医疗口径） -->
     <BaselinePanel :metrics="bodyMetrics" />
 
+    <!-- 跨域因素关联（INCR-595：身体自评 × 睡眠/运动/饮水/专注/情绪，只读桥接、同期差异非因果） -->
+    <BodyFactorsPanel :entries="factorEntries" :ratings="bodyRatings" />
+
     <!-- 运动分析：近4周趋势 -->
     <section class="chart-section" v-if="exerciseChartData.length > 0">
       <h3 class="section-title">🏃 近4周运动趋势</h3>
@@ -411,11 +414,14 @@
 import { ref, computed, watch } from 'vue'
 import { storage } from '../engine/storage'
 import { useHealth } from '../resonance/bridges/health'
+import { useEmotion } from '../resonance/bridges/emotion'
 import { useViewEntrance } from '../composables/useViewEntrance'
 import RoomLayout from '../components/RoomLayout.vue'
 import EmptyState from '../components/EmptyState.vue'
 import { useHealthDashboard, useBodyGreenhouse, learnCycleLength, predictNextPeriod, fertileWindow, cyclePhaseAt, cycleDeviation, CYCLE_PHASE_META, CYCLE_DISCLAIMER, SYMPTOM_SEVERITY_META, sleepSamplesFromLogs } from '../modules/body'
-import type { MedicationItemInput, MedicationDoseInput, SideEffectInput } from '../modules/body'
+import type { MedicationItemInput, MedicationDoseInput, SideEffectInput, BodyFactorEntry, BodySelfRating } from '../modules/body'
+import { getAllSessions } from '../modules/timer'
+import { EMOTION_VALENCE } from '../modules/emotion'
 import { getLocalDateKey } from '../utils/time'
 import { useNotificationEngine } from '../modules/touchpoints/notification-engine'
 import BodyRingsPanel from '../components/BodyRingsPanel.vue'
@@ -428,6 +434,7 @@ import SymptomPanel from '../components/SymptomPanel.vue'
 import MedicationPanel from '../components/MedicationPanel.vue'
 import RecoveryPanel from '../components/RecoveryPanel.vue'
 import BaselinePanel from '../components/BaselinePanel.vue'
+import BodyFactorsPanel from '../components/BodyFactorsPanel.vue'
 import ChronotypeAnalysisPanel from '../components/ChronotypeAnalysisPanel.vue'
 import HealthGoalsPanel from '../components/HealthGoalsPanel.vue'
 import HealthRemindersPanel from '../components/HealthRemindersPanel.vue'
@@ -476,6 +483,66 @@ function onRemoveRestingHr(id: string) {
 // ---- 补水追踪（INCR-590：复用 greenhouse 的 water 指标链路） ----
 const greenhouse = useBodyGreenhouse()
 const bodyMetrics = greenhouse.metrics
+
+// ---- 跨域因素关联（INCR-595）：只读桥接 body / emotion / timer，按本地日键聚合 ----
+// 情绪经共振桥 useEmotion 取数（避免 body → emotion 形成循环依赖），专注经 timer 模块只读。
+const emotionBridge = useEmotion()
+
+function clampSelfScore(v: number): number {
+  return Math.max(0, Math.min(100, Number.isFinite(v) ? v : 0))
+}
+
+/** 各因素按记录时间的原始条目（睡眠/运动/饮水/专注/情绪），交由纯函数引擎按日聚合 */
+const factorEntries = computed<BodyFactorEntry[]>(() => {
+  const out: BodyFactorEntry[] = []
+  // 睡眠 / 运动：身体日志
+  for (const l of logs?.value ?? []) {
+    if (l.type === 'sleep') {
+      const hours = Number(l.value?.hours)
+      if (Number.isFinite(hours) && hours > 0) out.push({ factor: 'sleep', at: l.at, amount: Math.round(hours * 60) })
+    } else if (l.type === 'exercise') {
+      const min = Number(l.value?.minutes)
+      if (Number.isFinite(min) && min > 0) out.push({ factor: 'exercise', at: l.at, amount: min })
+    }
+  }
+  // 饮水：water 指标
+  for (const m of bodyMetrics?.value ?? []) {
+    if (m.type === 'water') {
+      const ml = Number(m.value)
+      if (Number.isFinite(ml) && ml > 0) out.push({ factor: 'water', at: m.timestamp, amount: ml })
+    }
+  }
+  // 专注：计时器已完成会话
+  for (const s of getAllSessions()) {
+    if (s.status !== 'completed' || !s.completedAt) continue
+    const min = Math.round((s.elapsed || 0) / 60000)
+    if (min > 0) out.push({ factor: 'focus', at: s.completedAt, amount: min })
+  }
+  // 情绪：情绪花房记录（价态）
+  for (const r of emotionBridge.records?.value ?? []) {
+    out.push({ factor: 'emotion', at: r.createdAt, amount: EMOTION_VALENCE[r.type] ?? 0 })
+  }
+  return out
+})
+
+/** 当日身体自评 0-100：由当天「精力」(1-5→×20) 与「心情」(0-10→×10) 指标归一化后取均值 */
+const bodyRatings = computed<BodySelfRating[]>(() => {
+  const byDay = new Map<string, number[]>()
+  for (const m of bodyMetrics?.value ?? []) {
+    let score: number | null = null
+    if (m.type === 'energy') score = clampSelfScore(m.value * 20)
+    else if (m.type === 'mood') score = clampSelfScore(m.value * 10)
+    if (score === null || !m.date) continue
+    const arr = byDay.get(m.date) ?? []
+    arr.push(score)
+    byDay.set(m.date, arr)
+  }
+  const out: BodySelfRating[] = []
+  for (const [date, arr] of byDay) {
+    out.push({ date, score: Math.round((arr.reduce((s, x) => s + x, 0) / arr.length) * 10) / 10 })
+  }
+  return out
+})
 
 // 蓝图13:1106 身体温室↔情绪花房 互指：身体疲惫（温室健康<60% 或连续记录中断）时，
 // 以非侵入的温和卡片引向情绪花房，不评判、不催促。
