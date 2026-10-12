@@ -41,6 +41,58 @@
       <button class="ex-submit" :disabled="!form.name.trim() || !form.duration" @click="submit">记录</button>
     </div>
 
+    <!-- 心率区间（可选录入） -->
+    <div class="ex-zones">
+      <button class="ex-zones-toggle" @click="toggleZones">
+        {{ zonesOpen ? '收起心率区间' : '录入心率区间（可选）' }}
+      </button>
+      <div v-if="zonesOpen" class="ex-zones-body">
+        <div v-for="z in ZONE_FIELDS" :key="z.key" class="ex-zone-row">
+          <span class="ex-zone-label">{{ z.label }}</span>
+          <input
+            v-model.number="zoneInput[z.key]"
+            :class="['ex-input', 'ex-zone-' + z.key]"
+            type="number"
+            min="0"
+            placeholder="分钟"
+          />
+          <span class="ex-zone-bpm">{{ zoneBpmHint(z) }}</span>
+        </div>
+        <div class="ex-zone-row">
+          <span class="ex-zone-label">最大心率</span>
+          <input v-model.number="maxHrInput" class="ex-input ex-max-hr" type="number" min="0" placeholder="bpm（可选）" />
+          <span class="ex-zone-bpm">用于换算各区间 bpm 参考</span>
+        </div>
+        <p class="ex-zone-note">区间时长为本地记录，有值时训练负荷按区间加权；仅作负荷对照参考。</p>
+      </div>
+    </div>
+
+    <!-- 训练负荷（近 4 周逐日留痕） -->
+    <div class="ex-load">
+      <div class="ex-load-head">
+        <span class="ex-load-title">训练负荷</span>
+        <span class="ex-load-today">今日 <b class="ex-load-num">{{ todayStrainText }}</b> / {{ STRAIN_MAX }}</span>
+      </div>
+      <div class="ex-load-bar">
+        <div class="ex-load-fill" :style="{ width: strainPct + '%' }"></div>
+      </div>
+      <div class="ex-load-status">
+        <span class="ex-band-chip" :class="'ex-band-' + status.key">{{ status.label }}</span>
+        <span class="ex-load-detail">{{ status.detail }}</span>
+      </div>
+      <div class="ex-load-meta">
+        <span>近 7 日 <b>{{ status.acuteLoad }}</b></span>
+        <span>近 4 周每周均量 <b>{{ status.chronicWeeklyLoad }}</b></span>
+        <span>前后对照 <b>{{ ratioText }}</b></span>
+      </div>
+      <div class="ex-load-days">
+        <div v-for="d in loadDays" :key="d.date" class="ex-load-day" :title="d.date + ' · ' + d.strain">
+          <div class="ex-load-day-bar" :style="{ height: dayBarHeight(d) + '%' }"></div>
+        </div>
+      </div>
+      <p class="ex-load-note">{{ TRAINING_LOAD_DISCLAIMER }}</p>
+    </div>
+
     <!-- 本周小结 -->
     <div v-if="summary.totalWorkouts > 0" class="ex-summary">
       <p class="ex-summary-text">{{ summary.summary }}</p>
@@ -70,9 +122,22 @@
 </template>
 
 <script setup lang="ts">
-import { reactive, computed } from 'vue'
+import { reactive, ref, computed } from 'vue'
 import { useExerciseTracker } from '../modules/body/exercise-tracker'
 import type { ExerciseIntensity, ExerciseType } from '../modules/body/exercise-tracker'
+import {
+  CHRONIC_WINDOW_DAYS,
+  HR_ZONE_KEYS,
+  HR_ZONE_META,
+  STRAIN_MAX,
+  TRAINING_LOAD_DISCLAIMER,
+  TRAINING_LOAD_WINDOW_DAYS,
+  normalizeHrZones,
+  trainingLoadSeries,
+  trainingStatus,
+} from '../modules/body/training-load'
+import type { TrainingLoadDay } from '../modules/body/training-load'
+import type { HrZoneKey } from '../modules/body/types'
 
 const tracker = useExerciseTracker()
 const TYPE_META = tracker.EXERCISE_TYPE_META
@@ -105,14 +170,49 @@ const form = reactive({
   intensity: 'moderate' as ExerciseIntensity,
 })
 
+// ---- 心率区间录入（可选） ----
+const ZONE_FIELDS = HR_ZONE_KEYS.map(key => ({ key, ...HR_ZONE_META[key] }))
+const zonesOpen = ref(false)
+const zoneInput = reactive<Record<HrZoneKey, number>>({ z1: 0, z2: 0, z3: 0, z4: 0, z5: 0 })
+const maxHrInput = ref(0)
+
+function toggleZones() {
+  zonesOpen.value = !zonesOpen.value
+}
+function zoneBpmHint(z: { minPct: number; maxPct: number }): string {
+  const max = maxHrInput.value
+  if (!max || max <= 0) return ''
+  return `${Math.round((max * z.minPct) / 100)}-${Math.round((max * z.maxPct) / 100)} bpm`
+}
+function resetZones() {
+  for (const key of HR_ZONE_KEYS) zoneInput[key] = 0
+}
+
+// ---- 训练负荷（近 4 周逐日序列；今日 = 序列最后一天） ----
+const load28 = computed(() => trainingLoadSeries(records.value, undefined, CHRONIC_WINDOW_DAYS))
+const loadDays = computed(() => load28.value.slice(-TRAINING_LOAD_WINDOW_DAYS))
+const todayLoad = computed(() => load28.value[load28.value.length - 1])
+const todayStrainText = computed(() => (todayLoad.value?.strain ?? 0).toFixed(1))
+const strainPct = computed(() => Math.round(((todayLoad.value?.strain ?? 0) / STRAIN_MAX) * 100))
+const status = computed(() => trainingStatus(load28.value))
+const ratioText = computed(() => (status.value.ratio === null ? '—' : status.value.ratio.toFixed(1)))
+const maxDayLoad = computed(() => Math.max(...load28.value.map(d => d.loadUnits), 1))
+
+function dayBarHeight(day: TrainingLoadDay): number {
+  if (day.loadUnits <= 0) return 0
+  return Math.max(4, Math.round((day.loadUnits / maxDayLoad.value) * 100))
+}
+
 function submit() {
   tracker.logExercise({
     type: form.type,
     name: form.name.trim(),
     duration: form.duration,
     intensity: form.intensity,
+    hrZones: normalizeHrZones(zoneInput) ?? undefined,
   })
   form.name = ''
+  resetZones()
 }
 function remove(id: string) {
   tracker.removeRecord(id)
@@ -229,4 +329,85 @@ function remove(id: string) {
   min-width: 24px;
 }
 .ex-del:hover { color: var(--danger); background: rgba(255, 107, 107, 0.1); }
+
+/* ---- 心率区间 ---- */
+.ex-zones { margin-bottom: 12px; }
+.ex-zones-toggle {
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: 1px dashed rgba(var(--accent-rgb), 0.25);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-family: inherit;
+  cursor: pointer;
+}
+.ex-zones-toggle:hover { color: var(--accent); border-color: rgba(var(--accent-rgb), 0.45); }
+.ex-zones-body {
+  margin-top: 8px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.16);
+}
+.ex-zone-row { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+.ex-zone-label { width: 52px; font-size: 11px; color: var(--text-secondary); }
+.ex-zone-row .ex-input { width: 72px; }
+.ex-zone-bpm { font-size: 10px; color: var(--text-faint); }
+.ex-zone-note { margin: 6px 0 0; font-size: 10px; color: var(--text-faint); line-height: 1.5; }
+
+/* ---- 训练负荷 ---- */
+.ex-load {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.16);
+  margin-bottom: 12px;
+}
+.ex-load-head { display: flex; justify-content: space-between; align-items: baseline; }
+.ex-load-title { font-size: 12px; font-weight: 600; }
+.ex-load-today { font-size: 11px; color: var(--text-secondary); }
+.ex-load-num { color: var(--accent); }
+.ex-load-bar {
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(0, 0, 0, 0.3);
+  margin: 8px 0;
+  overflow: hidden;
+}
+.ex-load-fill {
+  height: 100%;
+  border-radius: 3px;
+  background: var(--accent);
+  transition: width 0.3s;
+}
+.ex-load-status { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+.ex-band-chip {
+  flex-shrink: 0;
+  padding: 2px 8px;
+  border-radius: 99px;
+  border: 1px solid rgba(var(--accent-rgb), 0.25);
+  color: var(--accent);
+  font-size: 10px;
+}
+.ex-band-insufficient { color: var(--text-secondary); border-color: rgba(255, 255, 255, 0.14); }
+.ex-band-lower { color: #6b9fc4; border-color: rgba(107, 159, 196, 0.4); }
+.ex-band-higher { color: #c8a24a; border-color: rgba(200, 162, 74, 0.4); }
+.ex-band-steady { color: var(--accent); }
+.ex-load-detail { font-size: 10px; color: var(--text-secondary); line-height: 1.5; }
+.ex-load-meta { display: flex; gap: 12px; font-size: 11px; color: var(--text-secondary); margin-bottom: 8px; }
+.ex-load-meta b { color: var(--accent); }
+.ex-load-days { display: flex; align-items: flex-end; gap: 3px; height: 36px; }
+.ex-load-day {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  border-radius: 3px 3px 0 0;
+  background: rgba(0, 0, 0, 0.2);
+}
+.ex-load-day-bar {
+  width: 100%;
+  border-radius: 3px 3px 0 0;
+  background: rgba(var(--accent-rgb), 0.55);
+}
+.ex-load-note { margin: 8px 0 0; font-size: 10px; color: var(--text-faint); line-height: 1.5; }
 </style>

@@ -169,6 +169,18 @@ export interface RestingHrRecord {
   at: string
 }
 
+/** 心率区间键（Z1 热身 ~ Z5 极限，按最大心率百分比划分） */
+export type HrZoneKey = 'z1' | 'z2' | 'z3' | 'z4' | 'z5'
+
+/** 心率区间时长（分钟，五区间；可选录入、本地私有，仅作负荷对照参考） */
+export interface HrZoneMinutes {
+  z1: number
+  z2: number
+  z3: number
+  z4: number
+  z5: number
+}
+
 /** 能量等级 */
 export type EnergyLevel = 'depleted' | 'low' | 'moderate' | 'high' | 'peak'
 

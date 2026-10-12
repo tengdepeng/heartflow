@@ -5,7 +5,7 @@
 export { useBodyGreenhouse } from './greenhouse'
 export { useBodyBridge } from './body-bridge'
 export { BODY_METRIC_META, ENERGY_LEVEL_META, BODY_STORAGE_KEYS, SLEEP_STAGE_META, DEFAULT_SLEEP_GOAL_MINUTES, DEFAULT_WATER_GOAL_ML } from './types'
-export type { BodyMetricType, BodyMetric, SleepRecord, SleepStages, SleepStageKey, EnergyLevel, BodyGreenhouseState, SymptomSeverity, SymptomRecord, MedicationKind, MedicationFrequency, MedicationItem, MedicationDose, SideEffectLog, RestingHrRecord } from './types'
+export type { BodyMetricType, BodyMetric, SleepRecord, SleepStages, SleepStageKey, EnergyLevel, BodyGreenhouseState, SymptomSeverity, SymptomRecord, MedicationKind, MedicationFrequency, MedicationItem, MedicationDose, SideEffectLog, RestingHrRecord, HrZoneKey, HrZoneMinutes } from './types'
 
 // ---- 睡眠分析（INCR-586） ----
 export {
@@ -271,3 +271,39 @@ export type {
   TrendAlert,
   TrendPrediction,
 } from './metric-trends'
+
+// ---- 训练负荷 / 心率区间（INCR-588） ----
+export {
+  STRAIN_MAX,
+  STRAIN_HALF_SATURATION,
+  HR_ZONE_KEYS,
+  HR_ZONE_META,
+  INTENSITY_LOAD_WEIGHT,
+  ACUTE_WINDOW_DAYS,
+  CHRONIC_WINDOW_DAYS,
+  ACWR_LOW_BAND,
+  ACWR_HIGH_BAND,
+  MIN_CHRONIC_ACTIVE_DAYS,
+  TRAINING_LOAD_WINDOW_DAYS,
+  TRAINING_LOAD_DISCLAIMER,
+  normalizeHrZones,
+  weightedZoneMinutes,
+  strainFromLoadUnits,
+  computeStrain,
+  recordLoad,
+  trainingLoadByDay,
+  trainingLoadSeries,
+  acuteChronicRatio,
+  trainingStatus,
+} from './training-load'
+
+export type {
+  StrainZoneDetail,
+  StrainResult,
+  TrainingLoadSample,
+  RecordLoad,
+  TrainingLoadDay,
+  TrainingLoadBand,
+  AcuteChronicResult,
+  TrainingStatusResult,
+} from './training-load'

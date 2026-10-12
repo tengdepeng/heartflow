@@ -4,9 +4,10 @@
 // ============================================================
 
 import { ref } from 'vue'
-import type { BodyMetric } from './types'
+import type { BodyMetric, HrZoneMinutes } from './types'
 import { storage } from '../../engine/storage'
 import { getLocalDateKey } from '../../utils/time'
+import { normalizeHrZones } from './training-load'
 
 // ============================================================
 // 类型定义
@@ -62,6 +63,8 @@ export interface ExerciseRecord {
     max: number
     min: number
   }
+  /** 心率区间时长（可选，Z1-Z5 分钟；有值时训练负荷按区间加权，本地私有） */
+  hrZones?: HrZoneMinutes
   /** 运动地点 */
   location?: string
 }
@@ -325,6 +328,8 @@ export function useExerciseTracker() {
     note?: string
     completion?: number
     heartRate?: { avg: number; max: number; min: number }
+    /** 心率区间时长（可选，部分录入；全为 0 或缺省时不写入记录） */
+    hrZones?: Partial<HrZoneMinutes>
     location?: string
   }): ExerciseRecord {
     const meta = EXERCISE_TYPE_META[params.type]
@@ -346,6 +351,7 @@ export function useExerciseTracker() {
       timestamp: new Date().toISOString(),
       completion: params.completion ?? 1,
       heartRate: params.heartRate,
+      hrZones: normalizeHrZones(params.hrZones) ?? undefined,
       location: params.location,
     }
 
