@@ -598,6 +598,12 @@ const routes: RouteRecordRaw[] = [
     component: () => import('../views/HomeReplicaView.vue'),
     meta: { title: '家 · 1:1 复刻' },
   }),
+  withRoomMeta({
+    path: '/morphology',
+    name: 'morphology',
+    component: () => import('../views/MorphologyAnalysis.vue'),
+    meta: { title: '古典语引 · 形态解析' },
+  }),
 ]
 
 const router = createRouter({
