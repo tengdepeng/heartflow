@@ -10,8 +10,10 @@
 //     「辅音/元音符号/virama/独立元音/Nukta」四类字素簇解析，覆盖学术通用 IAST↔天城体
 //     对应；未收录的组合（罕见变体、复合词连写边界）返回 null，由调用方决定降级策略。
 //   · 本文件不做连声（sandhi）——连声是形态外的音变规则，见 morphology-sanskrit-sandhi。
-// 已落地：词尾连写边界（裸辅音补 virama）+ 多词/复合词空格透传 + 合体字（virama 连写簇如 क्ष/ज्ञ/कृष्ण）。
-// DEFER（后续）：罕见辅音变体（吠陀重音标记等）· 与 sandhi 串联的全流程入口。
+// 已落地：词尾连写边界（裸辅音补 virama）+ 多词/复合词空格透传 + 合体字（virama 连写簇如 क्ष/ज्ञ/कृष्ण）
+//   + 罕见辅音变体（nukta 借音 क़/ख़/ग़/ज़/ड़/ढ़、南印度语支 ऩ/ऱ/ऴ、长元音化 ḹ 不再被辅音表抢占）
+//   + 吠陀/重音标记（U+0951–U+0954 与 Vedic Extensions：按「不臆造」剥离而非返 null）。
+// DEFER（后续）：与 sandhi 串联的全流程入口。
 // ============================================================
 
 /** 天城体元音符号（依附于前置辅音，构成字素簇的元音部分） */
@@ -52,7 +54,7 @@ const DEVANAGARI_INDEPENDENT_VOWELS: Record<string, string> = {
 /** 天城体 virama（杀音节，删除前辅音的 inherent a） */
 const VIRAMA = '्'
 
-/** 天城体辅音 → IAST（含 nukta 复合，取无元音的裸辅音） */
+/** 天城体辅音 → IAST（取值一律为**裸辅音**；inherent a 由 devanagariToIast 的音节逻辑追加） */
 const DEVANAGARI_CONSONANTS: Record<string, string> = {
   'क': 'k', 'ख': 'kh', 'ग': 'g', 'घ': 'gh', 'ङ': 'ṅ',
   'च': 'c', 'छ': 'ch', 'ज': 'j', 'झ': 'jh', 'ञ': 'ñ',
@@ -61,9 +63,51 @@ const DEVANAGARI_CONSONANTS: Record<string, string> = {
   'प': 'p', 'फ': 'ph', 'ब': 'b', 'भ': 'bh', 'म': 'm',
   'य': 'y', 'र': 'r', 'ल': 'l', 'व': 'v',
   'श': 'ś', 'ष': 'ṣ', 'स': 's', 'ह': 'h',
-  'ळ': 'ḷ', 'क़': 'q', 'ख़': 'ḵ', 'ग़': 'ġ', 'ज़': 'ż', 'ड़': 'ṛ̂', 'ढ़': 'ṛ̂h',
-  'ऱ': 'r̥', 'ऴ': 'ḷha',
+  // 罕见独立辅音（南印度语支 / 吠陀用字）。取值必须是裸辅音——写成带 a 的形式会叠出双 a
+  // （此前 'ऴ': 'ḷha' 正是此缺陷：音节逻辑再补一个 a，实得 ḷhaa）。
+  'ळ': 'ḷ',  // ळ → ḷa
+  'ऴ': 'ḷh', // ऴ → ḷha
+  'ऩ': 'ṉ',  // ऩ → ṉa
+  'ऱ': 'ṟ',  // ऱ → ṟa（此前误取 'r̥'：那是元音化 r 的非标准写法，且反向无映射）
 }
+
+/**
+ * 「辅音 + nukta（U+093C）」借音字。
+ * ⚠️ 关键（本刀真实缺陷）：这些**不能**登记进 DEVANAGARI_CONSONANTS —— devanagariToIast 按
+ * **单字符**取簇首，多字符键（如 'क़'）永远取不到 ⇒ 'क़': 'q' 这类条目是死代码，
+ * 实际走的是通用 nukta 分支产出 'k̃'，与反向表的 'q' 对不上，双向全崩。
+ * 改由本表按簇首辅音查 nukta 复合。ड़/ढ़ 沿用带抑扬符的 ṛ̂ 系写法，
+ * 以免与元音化 ṛ（ऋ）抢同一个符号造成不可逆歧义。
+ */
+const DEVANAGARI_NUKTA_LOAN: Record<string, string> = {
+  'क': 'q',   // क़
+  'ख': 'ḵ',   // ख़
+  'ग': 'ġ',   // ग़
+  'ज': 'ż',   // ज़
+  'ड': 'ṛ̂',  // ड़
+  'ढ': 'ṛ̂h', // ढ़
+}
+
+/**
+ * 吠陀 / 重音标记（U+0951–U+0954 与 Vedic Extensions 区块），属非音段成分。
+ * 策略：**剥离，不臆造**。吠陀三调（udātta / anudātta / svarita）的 IAST 记法各家不一
+ * （acute / grave / circumflex 均有主张），按宪法「不臆造」红线，本模块只保证
+ * 含重音的文本**仍能转换**（此前含重音必然整词返 null），重音信息在转换中剥离、反向不还原。
+ */
+const VEDIC_ACCENT_MARKS = new Set([
+  '॑', // U+0951 DEVANAGARI STRESS SIGN UDATTA
+  '॒', // U+0952 DEVANAGARI STRESS SIGN ANUDATTA
+  '॓', // U+0953 DEVANAGARI GRAVE ACCENT
+  '॔', // U+0954 DEVANAGARI ACUTE ACCENT
+  '᳐', // U+1CD0 VEDIC TONE KARSHANA
+  '᳑', // U+1CD1 VEDIC TONE SHARA
+  '᳒', // U+1CD2 VEDIC TONE PRENKHA
+  '᳚', // U+1CDA VEDIC TONE DOUBLE SVARITA
+  '᳠', // U+1CE0 VEDIC TONE RIG VEDIC SVARITA
+])
+
+/** 天城体 nukta 附点（U+093C） */
+const NUKTA = '़'
 
 /** IAST → 天城体辅音（含 nukta 复合，取裸辅音形式） */
 const IAST_TO_DEVANAGARI_CONSONANT: Record<string, string> = {
@@ -74,8 +118,13 @@ const IAST_TO_DEVANAGARI_CONSONANT: Record<string, string> = {
   p: 'प', ph: 'फ', b: 'ब', bh: 'भ', m: 'म',
   y: 'य', r: 'र', l: 'ल', v: 'व',
   'ś': 'श', 'ṣ': 'ष', s: 'स', h: 'ह',
-  'ḷ': 'ळ', 'q': 'क़', 'ḵ': 'ख़', 'ġ': 'ग़', 'ż': 'ज़',
-  'ḹ': 'ऴ',
+  'ḷ': 'ळ',
+  // 借音字（nukta 复合）——与 DEVANAGARI_NUKTA_LOAN 一一对应，保证双向可逆
+  'q': 'क़', 'ḵ': 'ख़', 'ġ': 'ग़', 'ż': 'ज़', 'ṛ̂': 'ड़', 'ṛ̂h': 'ढ़',
+  // 罕见独立辅音
+  'ṉ': 'ऩ', 'ṟ': 'ऱ', 'ḷh': 'ऴ',
+  // ⚠️ 'ḹ' 不可登记为辅音：它是长元音化 ḷ（ॡ / ॣ）。登记在此会抢在独立元音表之前生效
+  // （tokenizer 先试辅音），导致 iastToDevanagari('ḹ') 产出 'ऴ' 而非 'ॡ' —— 正是本刀修的缺陷。
 }
 
 /** IAST 独立元音 → 天城体独立元音（词首无辅音时用） */
@@ -103,6 +152,7 @@ const DEVANAGARI_OTHER: Record<string, string> = {
 
 const OTHER_TO_DEVANAGARI: Record<string, string> = {
   'ḥ': 'ः', 'ṃ': 'ं', "'": 'ऽ',
+  'm̐': 'ँ', // candrabindu（此前缺反向映射：'ँ' → 'm̐' 后无法还原，且 'm̐' 会被拆成 m + 未收录组合符）
 }
 
 // ============================================================
@@ -151,13 +201,14 @@ export function devanagariToIast(text: string): string | null {
     }
     // 辅音（含 nukta 复合）
     if (isDevanagari(ch) && DEVANAGARI_CONSONANTS[ch]) {
-      const cons = DEVANAGARI_CONSONANTS[ch]
+      let cons = DEVANAGARI_CONSONANTS[ch]
       i++
-      // 附点 nukta（如 ऩ → ṩ）
-      if (i < text.length && text[i] === '़') {
-        clusters.push(cons + '̃')
+      // 附点 nukta：优先取借音表登记的 IAST（如 क़ → q）；未登记的返回原音 + 组合颚化符的通用写法。
+      // 注意此处**不能 continue**——须继续走下方元音 / virama 逻辑，否则 'क़ा' 的元音符号会被丢，
+      // 而独自存在的 'क़' 也拿不到 inherent a（此前正是 'k̃'，与反向表的 'q' 对不上）。
+      if (i < text.length && text[i] === NUKTA) {
+        cons = DEVANAGARI_NUKTA_LOAN[ch] ?? cons + '̃'
         i++
-        continue
       }
       if (i < text.length && DEVANAGARI_VOWEL_SIGNS[text[i]] !== undefined) {
         clusters.push(cons + DEVANAGARI_VOWEL_SIGNS[text[i]])
@@ -168,6 +219,11 @@ export function devanagariToIast(text: string): string | null {
       } else {
         clusters.push(cons + 'a') // 无元音符号 → 发 inherent a（不论后面是否有辅音）
       }
+      continue
+    }
+    // 吠陀 / 重音标记：剥离（不臆造 IAST 重音记法），使含重音的文本仍能转换而非整词返 null
+    if (VEDIC_ACCENT_MARKS.has(ch)) {
+      i++
       continue
     }
     return null // 无法识别的天城体字符 → 失败
@@ -203,10 +259,17 @@ export function iastToDevanagari(text: string): string | null {
   let i = 0
   while (i < text.length) {
     const rest = text.slice(i)
-    // 辅音（先试双码点再试单码点：kh/ḍh/gh 等）
+    // candrabindu（IAST 记音 m̐ = m + U+0310）：必须**先于**辅音匹配，
+    // 否则 'm' 会先被当普通辅音吃掉，剩下的 U+0310 未收录 ⇒ 整词返 null。
+    if (rest.startsWith('m̐')) {
+      toks.push({ kind: 'other', v: 'm̐' })
+      i += 'm̐'.length
+      continue
+    }
+    // 辅音（先试三/双码点再试单码点：ṛ̂h / kh / ḍh 等）
     let cons: string | null = null
     let clen = 0
-    for (const len of [2, 1]) {
+    for (const len of [3, 2, 1]) { // 3：容纳 'ढ़' 的 ṛ̂h（ṛ + U+0302 + h 三码点）
       const cand = rest.slice(0, len)
       if (IAST_TO_DEVANAGARI_CONSONANT[cand]) {
         cons = IAST_TO_DEVANAGARI_CONSONANT[cand]

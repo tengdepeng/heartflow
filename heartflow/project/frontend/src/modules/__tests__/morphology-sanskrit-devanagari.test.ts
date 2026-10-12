@@ -134,4 +134,58 @@ describe('古典语引 梵语 IAST ↔ 天城体变体映射（波次②）', ()
     // 非天城体输入（纯拉丁）→ 无法转换
     expect(devanagariToIast('abc')).toBeNull()
   })
+
+  it('罕见辅音变体：nukta 借音 क़/ख़/ग़/ज़/ड़/ढ़ 双向恒等', () => {
+    const pairs: [string, string][] = [
+      ['क़', 'qa'],
+      ['ख़', 'ḵa'],
+      ['ग़', 'ġa'],
+      ['ज़', 'ża'],
+      ['ड़', 'ṛ̂a'],
+      ['ढ़', 'ṛ̂ha'],
+    ]
+    for (const [dev, iast] of pairs) {
+      expect(devanagariToIast(dev)).toBe(iast)
+      expect(iastToDevanagari(devanagariToIast(dev)!)).toBe(dev)
+      expect(iastToDevanagari(iast)).toBe(dev)
+    }
+  })
+
+  it('罕见辅音变体：南印度语支独立辅音 ऩ/ऱ/ऴ 双向恒等（此前 ऴ 误取 ḷha 叠出双 a）', () => {
+    expect(devanagariToIast('ऩ')).toBe('ṉa')
+    expect(devanagariToIast('ऱ')).toBe('ṟa')
+    expect(devanagariToIast('ऴ')).toBe('ḷha')
+    for (const dev of ['ऩ', 'ऱ', 'ऴ']) {
+      const iast = devanagariToIast(dev)!
+      expect(iastToDevanagari(iast)).toBe(dev)
+      expect(devanagariToIast(iastToDevanagari(iast)!)).toBe(iast)
+    }
+  })
+
+  it('长元音化 ḹ 不再被辅音表抢占：ḹ ⇄ ॡ（此前 iastToDevanagari("ḹ") 误得 ऴ）', () => {
+    expect(devanagariToIast('ॡ')).toBe('ḹ')
+    expect(iastToDevanagari('ḹ')).toBe('ॡ')
+    // 依附辅音的长元音符号同样双向恒等
+    expect(devanagariToIast('कॣ')).toBe('kḹ')
+    expect(iastToDevanagari('kḹ')).toBe('कॣ')
+    expect(devanagariToIast('कॄ')).toBe('kṝ')
+    expect(iastToDevanagari('kṝ')).toBe('कॄ')
+  })
+
+  it('candrabindu ँ ⇄ m̐ 双向恒等（此前反向缺映射，m̐ 会被拆成未收录组合符）', () => {
+    expect(devanagariToIast('ँ')).toBe('m̐')
+    expect(iastToDevanagari('m̐')).toBe('ँ')
+    expect(devanagariToIast(iastToDevanagari('m̐')!)).toBe('m̐')
+  })
+
+  it('吠陀/重音标记：按「不臆造」剥离而非整词返 null（策略而非缺陷）', () => {
+    // 含重音的文本此前整词返回 null；现已能转换，重音信息按策略丢弃（不在 IAST 侧臆造记法）
+    expect(devanagariToIast('क॑')).toBe('ka')
+    expect(devanagariToIast('क᳐')).toBe('ka')
+    expect(devanagariToIast('क᳒')).toBe('ka')
+    // 反向不还原重音
+    expect(iastToDevanagari(devanagariToIast('क॑')!)).toBe('क')
+    // 重音单独成输入（无其它内容）→ 转换结果为空 → null
+    expect(devanagariToIast('॑')).toBeNull()
+  })
 })
