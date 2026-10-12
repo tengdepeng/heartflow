@@ -5,7 +5,7 @@
 export { useBodyGreenhouse } from './greenhouse'
 export { useBodyBridge } from './body-bridge'
 export { BODY_METRIC_META, ENERGY_LEVEL_META, BODY_STORAGE_KEYS, SLEEP_STAGE_META, DEFAULT_SLEEP_GOAL_MINUTES, DEFAULT_WATER_GOAL_ML } from './types'
-export type { BodyMetricType, BodyMetric, SleepRecord, SleepStages, SleepStageKey, EnergyLevel, BodyGreenhouseState, SymptomSeverity, SymptomRecord, MedicationKind, MedicationFrequency, MedicationItem, MedicationDose, SideEffectLog } from './types'
+export type { BodyMetricType, BodyMetric, SleepRecord, SleepStages, SleepStageKey, EnergyLevel, BodyGreenhouseState, SymptomSeverity, SymptomRecord, MedicationKind, MedicationFrequency, MedicationItem, MedicationDose, SideEffectLog, RestingHrRecord } from './types'
 
 // ---- 睡眠分析（INCR-586） ----
 export {
@@ -140,6 +140,29 @@ export type {
   SideEffectStat,
   SideEffectItemStat,
 } from './medication'
+
+// ---- 恢复分 / 准备度（INCR-587） ----
+export {
+  RECOVERY_LEVEL_META,
+  RECOVERY_WEIGHTS,
+  RECOVERY_BAND_MIN_AMPLE,
+  RECOVERY_BAND_MIN_STEADY,
+  RECOVERY_WINDOW_DAYS,
+  RECOVERY_DISCLAIMER,
+  recoveryLevelOf,
+  computeRecovery,
+  recoveryAdvice,
+  recoveryDailySeries,
+} from './recovery-score'
+
+export type {
+  RecoveryLevel,
+  RecoveryComponentKey,
+  RecoveryComponent,
+  RecoveryInput,
+  RecoveryResult,
+  RecoveryDay,
+} from './recovery-score'
 
 // ---- 健康仪表盘 ----
 export {

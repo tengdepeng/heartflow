@@ -55,6 +55,9 @@ const mockRemoveMedicationItem = vi.fn()
 const mockToggleMedicationItem = vi.fn()
 const mockLogMedicationDose = vi.fn()
 const mockAddSideEffectLog = vi.fn()
+let mockRestingRecords: any[] = []
+const mockLogRestingHr = vi.fn()
+const mockRemoveRestingHr = vi.fn()
 
 vi.mock('../../stores/health', () => ({
   useHealthStore: () => ({
@@ -73,6 +76,9 @@ vi.mock('../../stores/health', () => ({
     toggleMedicationItem: (...args: any[]) => mockToggleMedicationItem(...args),
     logMedicationDose: (...args: any[]) => mockLogMedicationDose(...args),
     addSideEffectLog: (...args: any[]) => mockAddSideEffectLog(...args),
+    restingHrRecords: mockRestingRecords,
+    logRestingHr: (...args: any[]) => mockLogRestingHr(...args),
+    removeRestingHr: (...args: any[]) => mockRemoveRestingHr(...args),
     sleepGoalMinutes: 480,
     waterGoalMl: 0,
     setWaterGoal: (...args: any[]) => mockSetWaterGoal(...args),
@@ -185,6 +191,7 @@ describe('BodyGreenhouse 视图', () => {
     mockMedItems = []
     mockMedDoses = []
     mockSideEffects = []
+    mockRestingRecords = []
     mockNotifyState.quiet = false
     mockNotifyState.sent = []
     // 默认设为健康状态（联动卡片隐藏）
@@ -545,6 +552,34 @@ describe('BodyGreenhouse 视图', () => {
     const wrapper = await getWrapper()
     await wrapper.find('.mp-sync').trigger('click')
     expect(mockNotifyState.sent.length).toBe(0)
+  })
+
+  // ---- 恢复分（INCR-587） ----
+
+  it('挂载恢复分面板并含非医疗声明', async () => {
+    const wrapper = await getWrapper()
+    const panel = wrapper.find('.recovery-panel')
+    expect(panel.exists()).toBe(true)
+    expect(panel.text()).toContain('恢复分')
+    expect(panel.text()).toContain('非医疗')
+    expect(panel.text()).toContain('不构成任何医疗建议或诊断')
+  })
+
+  it('恢复打卡回调 store.logRestingHr', async () => {
+    const wrapper = await getWrapper()
+    const panel = wrapper.findComponent({ name: 'RecoveryPanel' })
+    panel.vm.$emit('log-resting-hr', { bpm: 62, hrv: 55 })
+    await wrapper.vm.$nextTick()
+    expect(mockLogRestingHr).toHaveBeenCalledWith({ bpm: 62, hrv: 55 })
+  })
+
+  it('恢复记录删除回调 store.removeRestingHr', async () => {
+    mockRestingRecords = [
+      { id: 'r1', bpm: 60, date: '2026-03-09', at: '2026-03-09T07:00:00.000Z' },
+    ]
+    const wrapper = await getWrapper()
+    await wrapper.find('.rp-record-remove').trigger('click')
+    expect(mockRemoveRestingHr).toHaveBeenCalledWith('r1')
   })
 })
 

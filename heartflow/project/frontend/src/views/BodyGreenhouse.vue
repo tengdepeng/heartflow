@@ -248,6 +248,15 @@
       @sync-reminders="onSyncMedicationReminders"
     />
 
+    <!-- 恢复分 / 准备度（INCR-587：静息心率 + 睡眠对照，参考区间、非诊断） -->
+    <RecoveryPanel
+      :sleep-samples="sleepSamples"
+      :resting-records="restingRecords"
+      :sleep-goal-minutes="sleepGoalMinutes"
+      @log-resting-hr="onLogRestingHr"
+      @remove-resting-hr="onRemoveRestingHr"
+    />
+
     <!-- 运动分析：近4周趋势 -->
     <section class="chart-section" v-if="exerciseChartData.length > 0">
       <h3 class="section-title">🏃 近4周运动趋势</h3>
@@ -402,7 +411,7 @@ import { useHealth } from '../resonance/bridges/health'
 import { useViewEntrance } from '../composables/useViewEntrance'
 import RoomLayout from '../components/RoomLayout.vue'
 import EmptyState from '../components/EmptyState.vue'
-import { useHealthDashboard, useBodyGreenhouse, learnCycleLength, predictNextPeriod, fertileWindow, cyclePhaseAt, cycleDeviation, CYCLE_PHASE_META, CYCLE_DISCLAIMER, SYMPTOM_SEVERITY_META } from '../modules/body'
+import { useHealthDashboard, useBodyGreenhouse, learnCycleLength, predictNextPeriod, fertileWindow, cyclePhaseAt, cycleDeviation, CYCLE_PHASE_META, CYCLE_DISCLAIMER, SYMPTOM_SEVERITY_META, sleepSamplesFromLogs } from '../modules/body'
 import type { MedicationItemInput, MedicationDoseInput, SideEffectInput } from '../modules/body'
 import { getLocalDateKey } from '../utils/time'
 import { useNotificationEngine } from '../modules/touchpoints/notification-engine'
@@ -414,6 +423,7 @@ import SleepStagesPanel from '../components/SleepStagesPanel.vue'
 import HydrationPanel from '../components/HydrationPanel.vue'
 import SymptomPanel from '../components/SymptomPanel.vue'
 import MedicationPanel from '../components/MedicationPanel.vue'
+import RecoveryPanel from '../components/RecoveryPanel.vue'
 import ChronotypeAnalysisPanel from '../components/ChronotypeAnalysisPanel.vue'
 import HealthGoalsPanel from '../components/HealthGoalsPanel.vue'
 import HealthRemindersPanel from '../components/HealthRemindersPanel.vue'
@@ -443,11 +453,21 @@ const dashboardSummary = computed(() => {
 })
 
 const health = useHealth()
-const { bodyLogs: logs, thisWeekSleepAvg: sleepAvgNum, sleepGoalMinutes, waterGoalMl, medicationItems, medicationDoses, sideEffectLogs } = health
+const { bodyLogs: logs, thisWeekSleepAvg: sleepAvgNum, sleepGoalMinutes, waterGoalMl, medicationItems, medicationDoses, sideEffectLogs, restingHrRecords } = health
 // 用药 / 补剂（INCR-591）：面板以空数组兜底，避免旧数据/桩环境缺字段时渲染异常
 const medItems = computed(() => medicationItems?.value ?? [])
 const medDoses = computed(() => medicationDoses?.value ?? [])
 const medSideEffects = computed(() => sideEffectLogs?.value ?? [])
+
+// ---- 恢复分（INCR-587）：睡眠样本由身体日志映射，静息心率来自本机打卡 ----
+const sleepSamples = computed(() => sleepSamplesFromLogs(logs?.value ?? []))
+const restingRecords = computed(() => restingHrRecords?.value ?? [])
+function onLogRestingHr(payload: { bpm: number; hrv?: number }) {
+  health.logRestingHr?.(payload)
+}
+function onRemoveRestingHr(id: string) {
+  health.removeRestingHr?.(id)
+}
 
 // ---- 补水追踪（INCR-590：复用 greenhouse 的 water 指标链路） ----
 const greenhouse = useBodyGreenhouse()

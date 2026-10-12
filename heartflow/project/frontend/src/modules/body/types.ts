@@ -156,6 +156,19 @@ export interface SideEffectLog {
   at: string
 }
 
+/** 静息心率记录（本地私有：仅本机存储，可随时删除；非医疗数据） */
+export interface RestingHrRecord {
+  id: string
+  /** 静息心率（bpm） */
+  bpm: number
+  /** 心率变异性 HRV（ms，可空） */
+  hrv?: number
+  /** 本地日历日 YYYY-MM-DD */
+  date: string
+  /** 记录时间戳（ISO） */
+  at: string
+}
+
 /** 能量等级 */
 export type EnergyLevel = 'depleted' | 'low' | 'moderate' | 'high' | 'peak'
 

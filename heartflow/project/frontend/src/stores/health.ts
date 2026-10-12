@@ -7,7 +7,7 @@ import { defineStore } from 'pinia'
 import { ref, computed } from 'vue'
 import { storage } from '../engine/storage'
 import { getLocalDateKey } from '../utils/time'
-import type { SleepStages, MedicationItem, MedicationDose, SideEffectLog } from '../modules/body/types'
+import type { SleepStages, MedicationItem, MedicationDose, SideEffectLog, RestingHrRecord } from '../modules/body/types'
 import { DEFAULT_SLEEP_GOAL_MINUTES } from '../modules/body/types'
 import {
   normalizeMedicationItem,
@@ -103,6 +103,8 @@ const GUARD_HR_KEY = 'hf:heart_rate_logs'
 const MEDICATIONS_KEY = 'hf:body:medications'
 const MEDICATION_DOSES_KEY = 'hf:body:medication_doses'
 const SIDE_EFFECTS_KEY = 'hf:body:side_effects'
+// 恢复分 · 静息心率（INCR-587）：按本地日历日每天一条，本地私有
+const RESTING_HR_KEY = 'hf:body:resting_hr'
 
 // ---- 加载辅助函数 ----
 
@@ -318,6 +320,42 @@ export const useHealthStore = defineStore('health', () => {
     persistSideEffectLogs()
   }
 
+  // ---- 恢复分 · 静息心率（INCR-587） ----
+
+  const restingHrRecords = ref<RestingHrRecord[]>(loadKV(RESTING_HR_KEY, []))
+
+  function persistRestingHrRecords() { saveKV(RESTING_HR_KEY, restingHrRecords.value) }
+
+  /**
+   * 记录一条静息心率（同一天视为一次，覆盖旧记录）。
+   * bpm 非正数则忽略；hrv 可选，非法则记为空。
+   */
+  function logRestingHr(input: { bpm: number; hrv?: number; date?: string }) {
+    const bpm = Number(input?.bpm)
+    if (!Number.isFinite(bpm) || bpm <= 0) return
+    const date =
+      typeof input?.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(input.date)
+        ? input.date
+        : getLocalDateKey()
+    const hrv = Number(input?.hrv)
+    const rec: RestingHrRecord = {
+      id: `rhr_${Date.now()}`,
+      bpm: Math.round(bpm),
+      hrv: Number.isFinite(hrv) && hrv > 0 ? Math.round(hrv) : undefined,
+      date,
+      at: new Date().toISOString(),
+    }
+    restingHrRecords.value = restingHrRecords.value.filter(r => r.date !== date)
+    restingHrRecords.value.unshift(rec)
+    persistRestingHrRecords()
+  }
+
+  /** 删除一条静息心率记录（未知 id 不抛错） */
+  function removeRestingHr(id: string) {
+    restingHrRecords.value = restingHrRecords.value.filter(r => r.id !== id)
+    persistRestingHrRecords()
+  }
+
   // ---- 计算属性 ----
 
   /** 本周运动总分钟数 */
@@ -399,6 +437,11 @@ export const useHealthStore = defineStore('health', () => {
     persistMedicationItems,
     persistMedicationDoses,
     persistSideEffectLogs,
+    // 恢复分 · 静息心率（INCR-587）
+    restingHrRecords,
+    logRestingHr,
+    removeRestingHr,
+    persistRestingHrRecords,
     // 计算属性
     thisWeekExerciseMinutes,
     thisWeekSleepAvg,
