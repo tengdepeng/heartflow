@@ -3,7 +3,7 @@
 // 验证：标题经 RoomLayout 下传、希腊/梵语解析、连声还原、一形多解、房间注册。
 // 宪法红线：全本地静态数据、零网络；引擎纯函数，测试不 mock 引擎、只桩 RoomLayout。
 // ============================================================
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, beforeEach } from 'vitest'
 import { mount, flushPromises } from '@vue/test-utils'
 
 // ---- 桩 RoomLayout：渲染 title props + 默认插槽（shallow 下透传正文）----
@@ -35,6 +35,10 @@ async function typeForm(wrapper: any, value: string) {
 }
 
 describe('MorphologyAnalysis 视图', () => {
+  beforeEach(() => {
+    localStorage.clear()
+  })
+
   it('标题经 RoomLayout 下传为「古典语引」', async () => {
     const wrapper = await mountView()
     expect(wrapper.find('.stub-room-title').text()).toBe('古典语引')
@@ -76,6 +80,41 @@ describe('MorphologyAnalysis 视图', () => {
     const text = wrapper.text()
     expect(text).not.toContain('一形多解')
     expect(text).toContain('未命中词库')
+  })
+
+  it('生词本（Phase B）：解析后点击「加入生词本」，分段出现该条；删除后清空', async () => {
+    const wrapper = await mountView()
+    await typeForm(wrapper, 'esti')
+    // 卡片下方「加入生词本」按钮存在且可点
+    const addBtn = wrapper.find('.mc-add')
+    expect(addBtn.exists()).toBe(true)
+    expect(addBtn.text()).toBe('加入生词本')
+    await addBtn.trigger('click')
+    await flushPromises()
+    await wrapper.vm.$nextTick()
+    // 生词本分段渲染该 form，计数徽标为 1
+    const vocabText = wrapper.find('.mc-vocab').text()
+    expect(vocabText).toContain('esti')
+    expect(vocabText).toContain('1')
+    // 删除按钮移除该条，回到空态
+    const delBtn = wrapper.find('.mc-vocab-del')
+    expect(delBtn.exists()).toBe(true)
+    await delBtn.trigger('click')
+    await flushPromises()
+    await wrapper.vm.$nextTick()
+    expect(wrapper.find('.mc-vocab-empty').exists()).toBe(true)
+  })
+
+  it('生词本：回填按钮把已收藏的 form 写回输入框', async () => {
+    const { addVocabEntry } = await import('../../modules/morphology-vocab')
+    addVocabEntry('asmyasti', undefined, [])
+    const wrapper = await mountView()
+    const refiBtn = wrapper.find('.mc-vocab-form')
+    expect(refiBtn.exists()).toBe(true)
+    await refiBtn.trigger('click')
+    await flushPromises()
+    await wrapper.vm.$nextTick()
+    expect((wrapper.find('input').element as HTMLInputElement).value).toBe('asmyasti')
   })
 })
 

@@ -74,6 +74,16 @@
               <i class="mc-chip-k">{{ c.k }}</i>{{ c.v }}
             </span>
           </div>
+          <div class="mc-card-foot">
+            <button
+              type="button"
+              class="mc-add"
+              :disabled="vocabForms.has(form)"
+              @click="addFormToVocab()"
+            >
+              {{ vocabForms.has(form) ? '已收藏' : '加入生词本' }}
+            </button>
+          </div>
         </div>
       </div>
 
@@ -89,6 +99,40 @@
       <div class="mc-help">
         当前覆盖：古希腊语（εἰμί / εἶμι / φημί / δίδωμι / 异相动词…）· 梵语（√as / √bhū / √kṛ / √vid，含连声）。
         拉丁语引擎已独立落地，接线路径另计。
+      </div>
+
+      <!-- 生词本（Phase B）：纯本地收藏，可回看 / 再解析 / 删除 -->
+      <div class="mc-vocab">
+        <div class="mc-vocab-head">
+          <span class="mc-vocab-title">生词本</span>
+          <span class="mc-vocab-count">{{ vocab.length }}</span>
+        </div>
+        <div v-if="vocab.length === 0" class="mc-vocab-empty">
+          生词本为空。解析后点击卡片下方的「加入生词本」，即可在此回看与再解析。
+        </div>
+        <div v-else class="mc-vocab-list">
+          <div v-for="entry in vocab" :key="entry.id" class="mc-vocab-item">
+            <div class="mc-vocab-item-head">
+              <button type="button" class="mc-vocab-form" @click="refillFromVocab(entry)">
+                {{ entry.form }}
+              </button>
+              <button type="button" class="mc-vocab-del" @click="removeFromVocab(entry.id)">
+                删除
+              </button>
+            </div>
+            <div v-for="(res, ri) in entry.resolutions" :key="ri" class="mc-vocab-res">
+              <span class="mc-lang">{{ langLabel(res.language) }}</span>
+              <span class="mc-cite">{{ res.citation }}</span>
+              <span class="mc-lemma">根 / 原形 · {{ res.lemma }}</span>
+              <span class="mc-chips">
+                <span v-for="c in featureChips(res)" :key="c.k" class="mc-chip">
+                  <i class="mc-chip-k">{{ c.k }}</i>{{ c.v }}
+                </span>
+              </span>
+            </div>
+            <div class="mc-vocab-time">{{ formatSavedAt(entry.savedAt) }}</div>
+          </div>
+        </div>
       </div>
     </div>
   </RoomLayout>
@@ -123,6 +167,12 @@ import {
   SANSKRIT_GENDER_LABELS,
   type SanskritVerbAnalysis,
 } from '../modules/morphology-sanskrit'
+import {
+  getVocab,
+  addVocabEntry,
+  removeVocabEntry,
+  type MorphVocabEntry,
+} from '../modules/morphology-vocab'
 
 const form = ref('')
 const hint = ref<ClassicalLanguage | ''>('')
@@ -159,6 +209,43 @@ const sandhiSplits = computed(() => {
   if (!form.value) return []
   return splitSanskritSandhi(form.value)
 })
+
+// ---- 生词本（Phase B）：纯本地收藏，存储于 kvStore，不触碰引擎静态数据 ----
+const vocab = ref<MorphVocabEntry[]>(getVocab())
+const vocabForms = computed(() => new Set(vocab.value.map((e) => e.form)))
+
+function refreshVocab() {
+  vocab.value = getVocab()
+}
+
+function addFormToVocab() {
+  if (!form.value || resolutions.value.length === 0) return
+  // 按 form 去重：同一形的全部解读一并存下，从任一卡片触发都记录完整多解
+  addVocabEntry(form.value, hint.value || undefined, resolutions.value)
+  refreshVocab()
+}
+
+function refillFromVocab(entry: MorphVocabEntry) {
+  // 回填输入框 → 触发实时重解析（可回看 + 再解析）
+  form.value = entry.form
+  hint.value = entry.hint ?? ''
+}
+
+function removeFromVocab(id: string) {
+  removeVocabEntry(id)
+  refreshVocab()
+}
+
+function formatSavedAt(iso: string): string {
+  const d = new Date(iso)
+  if (Number.isNaN(d.getTime())) return ''
+  return d.toLocaleString('zh-CN', {
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+  })
+}
 
 function langLabel(lang: ClassicalLanguage): string {
   return CLASSICAL_LANGUAGE_LABELS[lang]
@@ -400,5 +487,133 @@ function featureChips(res: ClassicalVerbResolution): Chip[] {
   font-size: 12px;
   color: var(--text-muted, rgba(232, 224, 216, 0.44));
   line-height: 1.7;
+}
+
+.mc-card-foot {
+  margin-top: 12px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.mc-add {
+  background: rgba(212, 165, 116, 0.1);
+  border: 1px solid rgba(212, 165, 116, 0.3);
+  border-radius: var(--radius-md, 10px);
+  color: var(--accent, #d4a574);
+  padding: 6px 14px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.mc-add:hover:not(:disabled) {
+  background: rgba(212, 165, 116, 0.2);
+}
+
+.mc-add:disabled {
+  opacity: 0.5;
+  cursor: default;
+  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  border-color: var(--border-color, rgba(212, 165, 116, 0.12));
+}
+
+.mc-vocab {
+  background: var(--bg-card, rgba(42, 36, 30, 0.6));
+  border: 1px solid var(--border-color, rgba(212, 165, 116, 0.12));
+  border-radius: var(--radius-lg, 16px);
+  padding: 16px;
+  box-shadow: var(--shadow, 0 4px 24px rgba(0, 0, 0, 0.4));
+}
+
+.mc-vocab-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.mc-vocab-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary, #e8e0d8);
+}
+
+.mc-vocab-count {
+  font-size: 12px;
+  color: var(--accent, #d4a574);
+  border: 1px solid rgba(212, 165, 116, 0.3);
+  border-radius: 999px;
+  padding: 1px 9px;
+}
+
+.mc-vocab-empty {
+  font-size: 13px;
+  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  line-height: 1.6;
+}
+
+.mc-vocab-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mc-vocab-item {
+  border: 1px solid var(--border-light, rgba(212, 165, 116, 0.06));
+  border-radius: var(--radius-md, 10px);
+  padding: 12px;
+}
+
+.mc-vocab-item-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.mc-vocab-form {
+  flex: 1 1 auto;
+  text-align: left;
+  background: transparent;
+  border: none;
+  color: var(--text-bright, #e8e0d8);
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+}
+
+.mc-vocab-form:hover {
+  color: var(--accent, #d4a574);
+}
+
+.mc-vocab-del {
+  background: transparent;
+  border: 1px solid var(--border-color, rgba(212, 165, 116, 0.12));
+  border-radius: var(--radius-sm, 6px);
+  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  padding: 4px 10px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: color 0.18s ease, border-color 0.18s ease;
+}
+
+.mc-vocab-del:hover {
+  color: var(--warning, #f0c040);
+  border-color: rgba(240, 192, 64, 0.4);
+}
+
+.mc-vocab-res {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 4px 0;
+}
+
+.mc-vocab-time {
+  margin-top: 8px;
+  font-size: 11px;
+  color: var(--text-muted, rgba(232, 224, 216, 0.44));
 }
 </style>
