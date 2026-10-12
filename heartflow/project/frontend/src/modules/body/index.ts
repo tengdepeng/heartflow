@@ -307,3 +307,26 @@ export type {
   AcuteChronicResult,
   TrainingStatusResult,
 } from './training-load'
+
+// ---- 个人体征基线 / 偏离预警（INCR-594） ----
+export {
+  BASELINE_WINDOW_DAYS,
+  BASELINE_MIN_SAMPLES,
+  BASELINE_BAND_MULTIPLIER,
+  BASELINE_SIGMA_FLOOR_RATIO,
+  BASELINE_LEVEL_META,
+  BASELINE_DISCLAIMER,
+  buildPersonalBaseline,
+  findBaseline,
+  deviationFromBaseline,
+  baselineInsights,
+  formatBaselineValue,
+} from './baseline'
+
+export type {
+  BaselineLevel,
+  BaselineOptions,
+  PersonalBaseline,
+  BaselineDeviation,
+  BaselineInsight,
+} from './baseline'

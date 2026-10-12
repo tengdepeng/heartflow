@@ -1,10 +1,16 @@
 // ============================================================
 // 身体温室 · 健康异常检测（P16-2）
 // 指标偏离检测、睡眠异常、趋势预警、异常报告生成
+// ------------------------------------------------------------
+// INCR-594：指标偏离与固定阈值判定优先使用「个人基线」
+// （观察窗口内前序记录，排除被判定自身；见 baseline.ts），
+// 基线未建立时回退固定参考区间（固定阈值降级为兜底）。
 // ============================================================
 
 import type { BodyMetric, BodyMetricType, SleepRecord } from './types'
 import { getLocalDateKey } from '../../utils/time'
+import type { PersonalBaseline } from './baseline'
+import { buildPersonalBaseline, deviationFromBaseline, BASELINE_BAND_MULTIPLIER } from './baseline'
 
 // ---- 异常类型 ----
 
@@ -150,8 +156,16 @@ export function detectHealthAnomalies(
     const metricType = type as BodyMetricType
     const stats = computeMetricStats(typeMetrics)
 
+    // INCR-594：个人基线由窗口内「前序记录」（排除被判定自身/最近一条）建立，
+    // 样本不足时 established=false，下方检测自动回退固定参考区间。
+    const byRecency = [...typeMetrics].sort(
+      (a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime(),
+    )
+    const priorBaseline =
+      buildPersonalBaseline(byRecency.slice(1)).find(b => b.type === metricType) ?? null
+
     // 1. 指标偏离检测
-    const deviationAnomalies = detectMetricDeviations(metricType, typeMetrics, stats, cfg, now)
+    const deviationAnomalies = detectMetricDeviations(metricType, typeMetrics, stats, cfg, now, priorBaseline)
     anomalies.push(...deviationAnomalies)
 
     // 2. 趋势反转检测
@@ -159,7 +173,7 @@ export function detectHealthAnomalies(
     anomalies.push(...reversalAnomalies)
 
     // 3. 阈值突破检测
-    const thresholdAnomalies = detectThresholdBreach(metricType, typeMetrics, cfg, now)
+    const thresholdAnomalies = detectThresholdBreach(metricType, typeMetrics, cfg, now, priorBaseline)
     anomalies.push(...thresholdAnomalies)
 
     // 4. 规律中断检测
@@ -228,6 +242,7 @@ function detectMetricDeviations(
   stats: MetricStats,
   config: AnomalyDetectionConfig,
   now: string,
+  priorBaseline: PersonalBaseline | null = null,
 ): HealthAnomaly[] {
   const anomalies: HealthAnomaly[] = []
   const sorted = [...metrics].sort((a, b) =>
@@ -239,6 +254,36 @@ function detectMetricDeviations(
 
   const latest = recent[0]
   const latestValue = latest.value
+  const metricLabel = getMetricLabel(type)
+  const unit = getMetricUnit(type)
+
+  // INCR-594：个人基线优先——基线已建立时按「个人平常范围」判定，固定阈值降级为兜底
+  if (priorBaseline?.established) {
+    const dev = deviationFromBaseline(latestValue, priorBaseline, {
+      bandMultiplier: BASELINE_BAND_MULTIPLIER / (config.sensitivity + 0.5),
+    })
+    if (dev && dev.level !== 'within') {
+      anomalies.push({
+        id: `baseline-${type}-${Date.now()}`,
+        category: 'metric_deviation',
+        severity: dev.level === 'notable' ? 'warning' : 'info',
+        metricType: type,
+        title: `${metricLabel}偏离个人基线`,
+        description: `最近${metricLabel}值 ${latestValue}${unit}，${dev.detail}（个人基线 ${priorBaseline.mean}${unit}，近 ${priorBaseline.sampleCount} 次记录）`,
+        detectedValue: latestValue,
+        expectedRange: dev.band,
+        deviationPercent: dev.deviationPercent ?? 0,
+        detectedAt: now,
+        relatedDataPoints: priorBaseline.sampleCount,
+        suggestedAction: `可回顾最近${metricLabel}记录的前后变化；此处仅供自身对照，不构成医疗建议`,
+        acknowledged: false,
+        resolved: false,
+      })
+    }
+    return anomalies
+  }
+
+  // ---- 以下为基线未建立时的固定阈值兜底（原逻辑） ----
 
   // 检查是否偏离均值超过 N 个标准差
   const threshold = config.deviationStdMultiplier * (1 / (config.sensitivity + 0.5))
@@ -255,9 +300,6 @@ function detectMetricDeviations(
 
     const refRange = METRIC_REFERENCE_RANGES[type]
     const inRefRange = latestValue >= refRange[0] && latestValue <= refRange[1]
-
-    const metricLabel = getMetricLabel(type)
-    const unit = getMetricUnit(type)
 
     anomalies.push({
       id: `deviation-${type}-${Date.now()}`,
@@ -355,8 +397,12 @@ function detectThresholdBreach(
   metrics: BodyMetric[],
   _config: AnomalyDetectionConfig,
   now: string,
+  priorBaseline: PersonalBaseline | null = null,
 ): HealthAnomaly[] {
   const anomalies: HealthAnomaly[] = []
+  // INCR-594：个人基线已建立时，固定参考区间降级为兜底不再使用——
+  // 持续越界场景由上方「偏离个人基线」承接，避免两套阈值同时发声。
+  if (priorBaseline?.established) return anomalies
   const refRange = METRIC_REFERENCE_RANGES[type]
   const sorted = [...metrics].sort((a, b) =>
     new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime(),

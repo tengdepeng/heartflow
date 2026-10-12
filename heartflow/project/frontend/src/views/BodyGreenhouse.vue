@@ -257,6 +257,9 @@
       @remove-resting-hr="onRemoveRestingHr"
     />
 
+    <!-- 个人基线 / 偏离预警（INCR-594：滚动窗口自身对照，非医疗口径） -->
+    <BaselinePanel :metrics="bodyMetrics" />
+
     <!-- 运动分析：近4周趋势 -->
     <section class="chart-section" v-if="exerciseChartData.length > 0">
       <h3 class="section-title">🏃 近4周运动趋势</h3>
@@ -424,6 +427,7 @@ import HydrationPanel from '../components/HydrationPanel.vue'
 import SymptomPanel from '../components/SymptomPanel.vue'
 import MedicationPanel from '../components/MedicationPanel.vue'
 import RecoveryPanel from '../components/RecoveryPanel.vue'
+import BaselinePanel from '../components/BaselinePanel.vue'
 import ChronotypeAnalysisPanel from '../components/ChronotypeAnalysisPanel.vue'
 import HealthGoalsPanel from '../components/HealthGoalsPanel.vue'
 import HealthRemindersPanel from '../components/HealthRemindersPanel.vue'

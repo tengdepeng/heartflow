@@ -8,8 +8,16 @@ import {
   quickCheckMetric,
 } from '../health-anomaly'
 import type { BodyMetric, SleepRecord } from '../types'
+import { getLocalDateKey } from '../../../utils/time'
 
 // ---- 测试辅助 ----
+
+/** 今天往前 n 天的本地日键（基线窗口按本地日历日口径） */
+function dayKeyBefore(n: number): string {
+  const d = new Date()
+  d.setDate(d.getDate() - n)
+  return getLocalDateKey(d)
+}
 
 function createMetric(
   type: string,
@@ -294,5 +302,76 @@ describe('快速指标检测', () => {
     const sensitiveResult = quickCheckMetric('sleep', 5, [7, 7.5, 7, 8, 7], 0.9)
     // 高灵敏度时异常可能更严重
     expect(sensitiveResult.severity).toBeDefined()
+  })
+})
+
+// ============================================================
+// 个人基线判定（INCR-594）
+// 近期窗口内「前序记录」（排除被判定自身）建立个人基线 → 按个人平常范围判定；
+// 观察窗口内样本不足 → 回退固定参考区间（固定阈值降级为兜底）。
+// ============================================================
+
+describe('个人基线判定（INCR-594）', () => {
+  it('近期样本充足时按个人基线判定偏离', () => {
+    const metrics: BodyMetric[] = [
+      createMetric('sleep', 7, dayKeyBefore(6)),
+      createMetric('sleep', 7, dayKeyBefore(5)),
+      createMetric('sleep', 7, dayKeyBefore(4)),
+      createMetric('sleep', 7, dayKeyBefore(3)),
+      createMetric('sleep', 7, dayKeyBefore(2)),
+      createMetric('sleep', 7, dayKeyBefore(1)),
+      createMetric('sleep', 3, dayKeyBefore(0)), // 最新一条明显偏低
+    ]
+    const report = detectHealthAnomalies(metrics, [])
+    const baselineHits = report.anomalies.filter(
+      a => a.metricType === 'sleep' && a.title.includes('个人基线'),
+    )
+    expect(report.byCategory.metric_deviation).toBe(1)
+    expect(baselineHits.length).toBe(1)
+    expect(baselineHits[0].severity).toBe('warning')
+    // 前序 6 条均为 7 → σ 走 1% 相对下限 → 带 [6.86, 7.14]
+    expect(baselineHits[0].expectedRange).toEqual([6.86, 7.14])
+    expect(baselineHits[0].description).toContain('明显低于个人平常范围（6.86~7.14小时）')
+    expect(baselineHits[0].description).toContain('近 6 次记录')
+    expect(baselineHits[0].suggestedAction).toContain('不构成医疗建议')
+  })
+
+  it('窗口外旧数据不足以建立基线时回退固定参考区间', () => {
+    const metrics: BodyMetric[] = [
+      createMetric('sleep', 7, dayKeyBefore(66)),
+      createMetric('sleep', 7.5, dayKeyBefore(65)),
+      createMetric('sleep', 7, dayKeyBefore(64)),
+      createMetric('sleep', 6.5, dayKeyBefore(63)),
+      createMetric('sleep', 7, dayKeyBefore(62)),
+      createMetric('sleep', 7.5, dayKeyBefore(61)),
+      createMetric('sleep', 3, dayKeyBefore(60)), // 最新一条：极端偏低（但全部落在 30 日窗口外）
+    ]
+    const report = detectHealthAnomalies(metrics, [])
+    const deviations = report.anomalies.filter(a => a.category === 'metric_deviation')
+    expect(deviations.length).toBe(1)
+    expect(deviations[0].title).toContain('睡眠异常')
+    expect(deviations[0].description).toContain('历史均值')
+    expect(report.anomalies.every(a => !a.title.includes('个人基线'))).toBe(true)
+  })
+
+  it('个人基线建立后固定参考区间降级为兜底', () => {
+    // 近 8 日心率均为 105：个人基线带 [102.9, 107.1] 覆盖 105，
+    // 固定参考区间（50-100）不再单独发声，避免两套阈值同时报
+    const fresh: BodyMetric[] = Array.from({ length: 8 }, (_, i) =>
+      createMetric('heart_rate', 105, dayKeyBefore(i)),
+    )
+    const freshReport = detectHealthAnomalies(fresh, [])
+    expect(freshReport.byCategory.threshold_breach).toBe(0)
+    expect(freshReport.anomalies.length).toBe(0)
+
+    // 对照：同样的心率记录若全部落在观察窗口外，则回退固定参考区间 → 阈值突破
+    const old: BodyMetric[] = Array.from({ length: 8 }, (_, i) =>
+      createMetric('heart_rate', 105, dayKeyBefore(60 + i)),
+    )
+    const oldReport = detectHealthAnomalies(old, [])
+    const breaches = oldReport.anomalies.filter(a => a.category === 'threshold_breach')
+    expect(breaches.length).toBe(1)
+    expect(breaches[0].title).toContain('参考范围')
+    expect(oldReport.anomalies.every(a => !a.title.includes('个人基线'))).toBe(true)
   })
 })

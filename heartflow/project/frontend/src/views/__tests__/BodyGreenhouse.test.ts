@@ -581,6 +581,17 @@ describe('BodyGreenhouse 视图', () => {
     await wrapper.find('.rp-record-remove').trigger('click')
     expect(mockRemoveRestingHr).toHaveBeenCalledWith('r1')
   })
+
+  // ---- 个人基线（INCR-594） ----
+
+  it('挂载个人基线面板并含非医疗声明', async () => {
+    const wrapper = await getWrapper()
+    const panel = wrapper.find('.baseline-panel')
+    expect(panel.exists()).toBe(true)
+    expect(panel.text()).toContain('个人基线')
+    expect(panel.text()).toContain('非医疗')
+    expect(panel.text()).toContain('不构成任何医疗建议或诊断')
+  })
 })
 
 // ============================================================
