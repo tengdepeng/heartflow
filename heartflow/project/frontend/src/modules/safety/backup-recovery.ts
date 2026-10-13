@@ -293,19 +293,30 @@ export function useBackupRecovery() {
 
       const { data } = snapshot
 
+      // 批量恢复：逐键 setKV 会让每键都触发一次 loadSchema+saveSchema 的整库序列化写盘，
+      // 备份含全量 kvStore（可达数百键）时是 O(N×库大小)，会把主线程卡死甚至中途超配额
+      // 留下「半恢复」状态。这里先在内存里过滤掉备份元数据键，再一次性 setKVs 落盘。
+      const batch: Record<string, unknown> = {}
+      let batchKeyCount = 0
       for (const [key, value] of Object.entries(data)) {
         // 跳过备份元数据本身
         if (key.startsWith('hf:backup_')) {
           result.skipped++
           continue
         }
+        batch[key] = value
+        batchKeyCount++
+      }
 
+      if (batchKeyCount > 0) {
         try {
-          storage.setKV(key, value)
-          result.restored++
+          // 一次整库写盘（而非逐键 N 次）
+          storage.setKVs(batch)
+          result.restored += batchKeyCount
         } catch (err) {
-          result.failed++
-          result.errors.push(`恢复键 ${key} 失败: ${err}`)
+          // 批量写整体失败：所有待恢复键计为失败（此前逐键写会部分成功，此处语义为「未恢复」）
+          result.failed += batchKeyCount
+          result.errors.push(`批量恢复 ${batchKeyCount} 个键失败: ${err}`)
         }
       }
 

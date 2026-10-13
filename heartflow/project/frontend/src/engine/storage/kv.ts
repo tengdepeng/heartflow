@@ -25,6 +25,27 @@ export function removeKV(key: string): void {
 }
 
 /**
+ * 批量写入 KV：**一次** saveSchema 落盘，而非逐条 setKV。
+ *
+ * 动机：setKV 每次都要 loadSchema + saveSchema，而 saveSchema 会对整库做一次
+ * JSON.stringify + 落盘（本地存储是单键全量写入）。批量场景（如备份恢复全量
+ * kvStore，可达数百键）若逐条调用 setKV，N 个键就是 N 次全库序列化 + N 次落盘
+ * = O(N×库大小)，键数上百时会卡死主线程，甚至中途 QuotaExceeded 留下半恢复状态。
+ * 批量接口把写次数从 N 压到 1。
+ *
+ * 注意：调用方需自行过滤（如跳过备份元数据键）；此函数只负责一次性写入，
+ * 不做去重之外的 merge 语义。空对象直接返回（不产生无谓的 saveSchema）。
+ */
+export function setKVs(entries: Record<string, unknown>): void {
+  const keys = Object.keys(entries)
+  if (keys.length === 0) return
+  const s = loadSchema()
+  if (!s.kvStore) s.kvStore = {}
+  for (const k of keys) s.kvStore[k] = entries[k]
+  saveSchema(s)
+}
+
+/**
  * 列出 kvStore 中全部键。
  * 供「按命名空间前缀枚举自身分片」的模块使用（如 timeline-index 按 `hf:timeline_index:` 前缀
  * 找日期分片）。**不能用 localStorage.key(i) 枚举**：kvStore 整体序列化在单一

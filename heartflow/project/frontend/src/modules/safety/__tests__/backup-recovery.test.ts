@@ -53,6 +53,39 @@ describe('useBackupRecovery 加密落库与恢复', () => {
     expect(storage.getKV('hf:config', null)).toEqual({ theme: 'dark' })
   })
 
+  // 判别力用例：恢复 N 个键必须只触发「一次」整库落盘。
+  // 缺陷版（逐键 setKV）每次 setKV 都 loadSchema+saveSchema → N 次整库序列化写盘，
+  // 备份含全量 kvStore（可达数百键）时即 O(N×库大小)，会把主线程卡死、
+  // 甚至中途超配额留下「半恢复」状态。修复版改为一次性 setKVs 批量落盘 = 1 次写。
+  it('restoreBackup 批量恢复：N 键仅一次整库落盘（非逐键 O(N²) 写）', async () => {
+    const N = 20
+    for (let i = 0; i < N; i++) storage.setKV(`hf:k${i}`, { i })
+
+    const { createBackup, restoreBackup } = useBackupRecovery()
+    const meta = await createBackup('full', undefined, 'test-pass')
+    const backupKey = `hf:backup_${meta!.id}`
+    const backupBody = storage.getKV(backupKey, null)
+
+    storage.clear()
+    storage.setKV(backupKey, backupBody!)
+
+    // 统计恢复期间真实整库落盘次数（LocalStorageBackend.save = 一次 setItem）
+    const setItemSpy = vi.spyOn(globalThis.localStorage, 'setItem')
+    const result = await restoreBackup(meta!.id, 'test-pass')
+    const writeCount = setItemSpy.mock.calls.length
+    setItemSpy.mockRestore()
+
+    // 数据正确性：N 键全部还原
+    expect(result.success).toBe(true)
+    expect(result.restored).toBe(N)
+    for (let i = 0; i < N; i++) {
+      expect(storage.getKV(`hf:k${i}`, null)).toEqual({ i })
+    }
+
+    // 关键判别：N 键只落盘 1 次（缺陷版为 N 次）
+    expect(writeCount).toBe(1)
+  })
+
   it('restoreBackup 错误口令无法解密', async () => {
     storage.setKV('hf:config', { theme: 'dark' })
     const { createBackup, restoreBackup } = useBackupRecovery()
