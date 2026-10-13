@@ -63,4 +63,63 @@ class HeartflowWidgetsPlugin(private val activity: Activity) : Plugin(activity) 
         }
         invoke.resolveObject(arr)
     }
+
+    // ============================================================
+    // 主屏快捷方式（ShortcutManager）：把房间做成 launcher 图标，点击直达。
+    // 与上面的桌面小组件（AppWidgetProvider）是两套独立机制。
+    //
+    // ⚠️ 取参方式：Tauri 的 Invoke **没有** getString/getBoolean 方法，
+    //    只有 getArgs(): JSObject，故一切取参走 invoke.getArgs().getString(k, null)。
+    // ============================================================
+
+    /** 创建一枚主屏快捷方式。iconPngB64 为 PNG 的 base64（可空 → 用应用图标）。 */
+    @Command
+    fun createLauncherShortcut(invoke: Invoke) {
+        val args = invoke.getArgs()
+        val room = args.getString("room", "") ?: ""
+        val label = args.getString("label", "") ?: ""
+        val icon = args.getString("iconPngB64", null)
+        val ok = ShortcutBridge.create(activity, room, label, icon)
+        val ret = JSObject()
+        ret.put("ok", ok)
+        if (!ok) ret.put("message", "创建主屏快捷方式失败（系统可能不支持动态快捷方式）")
+        invoke.resolve(ret)
+    }
+
+    /** 删除一枚主屏快捷方式（按房间路由反推 id）。 */
+    @Command
+    fun removeLauncherShortcut(invoke: Invoke) {
+        val room = invoke.getArgs().getString("room", "") ?: ""
+        val ok = ShortcutBridge.remove(activity, room)
+        val ret = JSObject()
+        ret.put("ok", ok)
+        invoke.resolve(ret)
+    }
+
+    /** 列出本应用创建的主屏快捷方式：[{ room, name }] */
+    @Command
+    fun listLauncherShortcuts(invoke: Invoke) {
+        val arr = JSArray()
+        for ((room, label) in ShortcutBridge.list(activity)) {
+            val obj = JSObject()
+            obj.put("room", room)
+            obj.put("name", label)
+            arr.put(obj)
+        }
+        invoke.resolveObject(arr)
+    }
+
+    /**
+     * 取走 MainActivity.pendingRoom（读即清）。
+     *
+     * 前端在 onMounted 调一次即可拿到「从哪枚主屏快捷方式进来的」；
+     * 用一次性消费避免用户手动切页后又被动跳回去。
+     */
+    @Command
+    fun takePendingRoom(invoke: Invoke) {
+        val ret = JSObject()
+        ret.put("room", MainActivity.pendingRoom ?: "")
+        MainActivity.pendingRoom = null
+        invoke.resolve(ret)
+    }
 }

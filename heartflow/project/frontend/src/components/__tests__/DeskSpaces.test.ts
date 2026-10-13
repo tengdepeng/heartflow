@@ -27,6 +27,8 @@ vi.mock('@/engine/storage', () => ({
 
 vi.mock('vue-router', () => ({
   useRouter: () => ({ push: (...a: any[]) => (push as any)(...a) }),
+  // 桌面快捷方式深链（?desk=<id>）需要读 query
+  useRoute: () => ({ query: {} as Record<string, unknown> }),
 }))
 
 async function prepare() {

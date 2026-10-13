@@ -135,6 +135,22 @@
               </div>
             </div>
 
+            <!-- 桌面快捷方式：把该房间做成 Windows 桌面入口，点击直达（图标取自定义图标 → 房间默认图标） -->
+            <div v-if="canPinShortcut" class="rm-detail-field">
+              <label class="rm-detail-label">桌面快捷方式</label>
+              <div class="rm-detail-pin-row">
+                <button
+                  class="rm-detail-pin-btn"
+                  type="button"
+                  :class="{ 'is-on': roomPinned(entry.room.id) }"
+                  @click="toggleRoomShortcut(entry)"
+                >
+                  {{ roomPinned(entry.room.id) ? '移除桌面快捷方式' : '创建桌面快捷方式' }}
+                </button>
+                <span v-if="pinMessage" class="rm-detail-pin-msg">{{ pinMessage }}</span>
+              </div>
+            </div>
+
             <!-- 钉入归属：覆盖房间图默认的领域 / 宅院（与侧栏长按拖动同源，集中在此一处管理） -->
             <div class="rm-detail-field">
               <label class="rm-detail-label">归入领域</label>
@@ -269,17 +285,29 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed } from 'vue'
+import { ref, computed, onMounted } from 'vue'
 import { useRoomManager } from '../modules/room-manager'
 import type { RoomNode, RoomConfig } from '../modules/room-manager'
 import { useRoomLock } from '../modules/room-lock'
 import IconPicker from './IconPicker.vue'
 import { DOMAIN_LABELS, SLOT_LABELS } from '../modules/room-taxonomy'
 import type { RoomDomain, RoomSlot } from '../engine/room-graph'
+import {
+  createShortcutForRoom,
+  removeDesktopShortcut,
+  isShortcutSupported,
+  refreshShortcutList,
+  hasShortcutFor,
+} from '../modules/desktop-shortcut'
 
 const rm = useRoomManager()
 const { stats } = rm
 const lock = useRoomLock()
+
+// 已创建的桌面快捷方式列表（决定按钮文案），仅 Windows 桌面端需要
+onMounted(() => {
+  if (isShortcutSupported()) void refreshShortcutList()
+})
 
 const searchQuery = ref('')
 const expandedId = ref<string | null>(null)
@@ -406,6 +434,39 @@ function onPinSlotChange(roomId: string, value: string) {
   const slot = (value || null) as RoomSlot | null
   const domain = rm.getRoomConfig(roomId)?.pinnedDomain ?? null
   rm.setRoomPin(roomId, slot, domain)
+}
+
+// ---- 桌面快捷方式（仅 Windows 桌面端可见） ----
+
+const canPinShortcut = isShortcutSupported()
+const pinMessage = ref('')
+
+/** 该房间是否已有桌面快捷方式（列表在 onMounted 时刷新） */
+function roomPinned(roomId: string): boolean {
+  // roomsByGroup 是 { groupId: [{room, config}] }，展平后按房间 id 找 path
+  const groups = rm.roomsByGroup.value as Record<
+    string,
+    Array<{ room: RoomNode; config: RoomConfig }>
+  >
+  for (const list of Object.values(groups)) {
+    const hit = list.find(e => e.room.id === roomId)
+    if (hit) return hasShortcutFor(hit.room.path)
+  }
+  return false
+}
+
+async function toggleRoomShortcut(entry: { room: RoomNode; config: RoomConfig }) {
+  pinMessage.value = ''
+  const name = entry.config.customName ?? entry.room.name
+  const icon = entry.config.customIcon ?? entry.room.icon
+  if (roomPinned(entry.room.id)) {
+    const r = await removeDesktopShortcut(name, entry.room.path)
+    if (!r.ok) pinMessage.value = r.message || '移除失败'
+  } else {
+    const r = await createShortcutForRoom(name, entry.room.path, icon)
+    if (!r.ok) pinMessage.value = r.message || '创建失败'
+  }
+  await refreshShortcutList()
 }
 </script>
 
@@ -883,6 +944,37 @@ function onPinSlotChange(roomId: string, value: string) {
   font-size: 12px;
   font-family: monospace;
   color: var(--text-medium);
+}
+
+/* ---- 桌面快捷方式 ---- */
+.rm-detail-pin-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.rm-detail-pin-btn {
+  padding: 6px 14px;
+  border-radius: 8px;
+  border: 1px solid rgba(150, 170, 210, 0.28);
+  background: rgba(255, 255, 255, 0.06);
+  color: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.14s ease, border-color 0.14s ease;
+}
+.rm-detail-pin-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: var(--accent, #d4a574);
+}
+.rm-detail-pin-btn.is-on {
+  border-color: var(--accent, #d4a574);
+  background: rgba(212, 165, 116, 0.16);
+}
+.rm-detail-pin-msg {
+  font-size: 12px;
+  color: #d8a0a0;
+  opacity: 0.85;
 }
 
 /* ---- 房间锁（INCR-469） ---- */

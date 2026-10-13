@@ -27,6 +27,14 @@
           <input v-model="name" class="ds-name" aria-label="空间名称"
             @change="commitName" @keydown.enter="commitName" />
           <span class="ds-count">{{ items.length }} 项</span>
+          <button
+            v-if="canPin"
+            class="ds-btn"
+            :title="pinned ? '移除本空间的桌面快捷方式' : '在 Windows 桌面创建本空间的快捷方式'"
+            @click="togglePin"
+          >
+            {{ pinned ? '★' : '☆' }}
+          </button>
           <button class="ds-btn" :title="full ? '退出全屏' : '全屏进入'" @click="full = !full">
             {{ full ? '⤡' : '⛶' }}
           </button>
@@ -43,6 +51,7 @@
           <p v-if="!items.length" class="ds-empty">
             这个空间还空着，点下面「收纳」，把常用的房间或电脑/手机里已装的 App 收进来。
           </p>
+          <p v-if="pinHint" class="ds-pinhint">{{ pinHint }}</p>
         </div>
 
         <footer class="ds-foot">
@@ -98,11 +107,18 @@
 // 指定房间的独立空间；可全屏进入（带空间主色氛围）。
 // 数据只存房间 ID 引用，房间改名换图标后空间内自动跟随。
 // ============================================================
-import { computed, ref } from 'vue'
-import { useRouter } from 'vue-router'
+import { computed, ref, onMounted, onUnmounted, watch } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
 import { useDeskSpaces, DESK_ICON_PRESETS, DESK_ACCENT_PRESETS } from '../modules/desk'
 import type { DeskItem, DeskSpace } from '../modules/desk'
 import { launchExec } from '../modules/launcher/open'
+import {
+  createShortcutForRoom,
+  removeDesktopShortcut,
+  isShortcutSupported,
+  refreshShortcutList,
+  hasShortcutFor,
+} from '../modules/desktop-shortcut'
 
 const {
   spaces, candidates, itemsOf, createSpace, renameSpace,
@@ -110,6 +126,7 @@ const {
 } = useDeskSpaces()
 
 const router = useRouter()
+const route = useRoute()
 
 const openId = ref<string | null>(null)
 const full = ref(false)
@@ -202,6 +219,81 @@ function go(it: DeskItem) {
   // 房间：跳转对应路由
   if (it.path) void router.push(it.path)
 }
+
+// ---- 桌面快捷方式（仅 Windows 桌面端；其余平台整段隐藏） ----
+
+/** 当前平台是否可创建系统桌面快捷方式 */
+const canPin = isShortcutSupported()
+
+/** 当前空间是否已有快捷方式（列表在 onMounted 时刷新一次） */
+const pinned = computed(() => {
+  const s = current.value
+  if (!s || !canPin) return false
+  return hasShortcutFor(spaceRoute(s.id))
+})
+
+/**
+ * 空间的桌面入口寻址：/home-space?desk=<id>。
+ * 空间本身不是路由（是房间 ID 集合），故走 query 深链，
+ * 与既有 /home-space?room= 同构。
+ */
+function spaceRoute(id: string): string {
+  return `/home-space?desk=${encodeURIComponent(id)}`
+}
+
+const pinHint = ref('')
+
+async function togglePin() {
+  const s = current.value
+  if (!s || !canPin) return
+  pinHint.value = ''
+  if (pinned.value) {
+    const r = await removeDesktopShortcut(s.name, spaceRoute(s.id))
+    if (!r.ok) pinHint.value = r.message || '移除失败'
+  } else {
+    // 图标取空间图标（emoji 字形 → 前端渲染成 ICO），空则用应用默认
+    const r = await createShortcutForRoom(s.name, spaceRoute(s.id), s.icon)
+    if (!r.ok) pinHint.value = r.message || '创建失败'
+  }
+  await refreshShortcutList()
+}
+
+// 桌面快捷方式二次启动 / 深链打开：?desk=<id> 自动展开对应空间
+let stopShortcutWatch: (() => void) | null = null
+
+onMounted(async () => {
+  if (canPin) await refreshShortcutList()
+  // 冷启动：命令行 --hf-room=/home-space?desk=xxx 直接展开
+  const fromRoute = route.query.desk
+  if (typeof fromRoute === 'string' && getSpace(fromRoute)) {
+    open(fromRoute)
+  }
+  // 热接续：单实例插件转发的第二次启动
+  const { watchOpenRoom } = await import('../modules/desktop-shortcut')
+  stopShortcutWatch = await watchOpenRoom((room) => {
+    try {
+      const url = new URL(room, 'http://local')
+      if (url.pathname === '/home-space') {
+        const id = url.searchParams.get('desk')
+        if (id && getSpace(id)) open(id)
+      } else {
+        void router.push(room)
+      }
+    } catch {
+      // 非法目标路由：忽略，不打断主流程
+    }
+  })
+})
+
+onUnmounted(() => {
+  stopShortcutWatch?.()
+  stopShortcutWatch = null
+})
+
+// 路由变化时同步（用户手动改了地址栏 query）
+watch(() => route.query.desk, (id) => {
+  if (typeof id === 'string' && id && getSpace(id)) open(id)
+})
 </script>
 
 <style scoped>
@@ -316,6 +408,11 @@ function go(it: DeskItem) {
 .ds-item:hover .ds-item-out { opacity: 1; }
 .ds-item-out:hover { background: rgba(220, 90, 90, .25); color: #ff9f9f; }
 .ds-empty { grid-column: 1 / -1; margin: 12px 0; font-size: 13px; opacity: .6; text-align: center; }
+/* 快捷方式创建失败的行内提示（不弹 toast，贴在面板里更易对照） */
+.ds-pinhint {
+  grid-column: 1 / -1; margin: 8px 0 0; font-size: 12px; line-height: 1.5;
+  color: #d8a0a0; opacity: .85;
+}
 
 .ds-foot { display: flex; gap: 8px; flex: none; }
 .ds-foot-btn {

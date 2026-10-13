@@ -6,7 +6,12 @@
 import { storage } from '../engine/storage'
 import { emitOsNotification } from '../engine/os-notification'
 import { useDesktopSilentOverlay } from '../modules/sanctuary/useDesktopSilentOverlay'
-import { isTauri, hasCapability } from '../utils/platform'
+import {
+  createDesktopShortcut,
+  removeDesktopShortcut,
+  isShortcutSupported,
+} from '../modules/desktop-shortcut'
+import { isTauri } from '../utils/platform'
 
 export function useDesktopTouchpoints() {
   // 检查是否在 Tauri 环境（统一走平台能力检测，避免裸 '__TAURI__'）
@@ -26,16 +31,30 @@ export function useDesktopTouchpoints() {
     emitOsNotification({ title, options: { body, icon: '/favicon.ico' } })
   }
 
-  /** 设置桌面快捷入口（仅 Tauri） */
-  async function pinToDesktop() {
-    if (hasCapability('tauriApi')) {
-      try {
-        const { openUrl } = await import('@tauri-apps/plugin-opener')
-        await openUrl('https://heartflow.app')
-      } catch {
-        // 静默失败
-      }
+  /**
+   * 创建系统快捷方式（主窗口入口，Windows .lnk / Android 主屏）。
+   *
+   * 历史问题：此处曾是假实现——只 `openUrl('https://heartflow.app')`，
+   * 点了什么也没发生。现在接真实的快捷方式创建。
+   * 非支持平台返回 false，由调用方决定是否提示/隐藏入口。
+   *
+   * @param icon 图标来源（图片 data-uri 或 emoji 字形），空则用平台默认图标
+   * @returns 是否创建成功
+   */
+  async function pinToDesktop(icon?: string | null) {
+    if (!isShortcutSupported()) return false
+    const res = await createDesktopShortcut('Heartflow 心流工坊', '', icon)
+    if (!res.ok && res.message) {
+      console.warn('[pinToDesktop]', res.message)
     }
+    return res.ok
+  }
+
+  /** 移除已创建的系统快捷方式（主窗口入口） */
+  async function unpinFromDesktop() {
+    if (!isShortcutSupported()) return false
+    const res = await removeDesktopShortcut('Heartflow 心流工坊', '')
+    return res.ok
   }
 
   /**
@@ -77,6 +96,7 @@ export function useDesktopTouchpoints() {
     isTauri: isTauriEnv,
     showNotification,
     pinToDesktop,
+    unpinFromDesktop,
     setLockScreenGlow,
     getLockScreenGlow,
     setGreetingFloating,

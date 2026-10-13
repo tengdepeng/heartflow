@@ -13,6 +13,8 @@ use tauri_plugin_global_shortcut::{GlobalShortcutExt, Modifiers, Shortcut, Code}
 use tauri_plugin_shell;
 
 mod touchpoints;
+#[cfg(desktop)]
+mod shortcuts;
 
 /// 退出主窗时是否缩小为 aura 美化层（保活）。由前端 aura:exit-to-aura
 /// 经 set_exit_to_aura 命令同步；默认 true（与前端 KV 默认值一致）。
@@ -377,6 +379,49 @@ fn enum_system_apps() -> Vec<SystemApp> {
     enum_system_apps_impl()
 }
 
+// ============================================================
+// 桌面端明文存储后端（蓝图第一层：本地文件存储引擎 = 明文 JSON）
+// 与前端 PlaintextFileStorageBackend 对接：Rust 侧仅做「不透明 blob」读写，
+// 不解析 / 不解释 schema（schema 语义仍全在前端），与 lib.rs 顶部设计原则一致——
+// Rust 不拥有存储逻辑，只是把前端交来的整库 JSON 字符串落盘 / 读出。
+// 文件路径：app_data_dir/heartflow_storage.json（与 sync_widget_data 同目录约定）。
+// 缺失命令时前端会 catch 并回落默认 schema，导致 Tauri 端「零数据持久化」——
+// 以下三命令即补齐该缺口。
+// ============================================================
+
+const STORAGE_FILE_NAME: &str = "heartflow_storage.json";
+
+/// 读取整库存储 JSON 字符串；文件不存在或损坏返回空串（前端回落默认 schema）。
+#[tauri::command]
+fn cmd_load_storage(app: tauri::AppHandle) -> String {
+    let dir = match app.path().app_data_dir() {
+        Ok(d) => d,
+        Err(_) => return String::new(),
+    };
+    let path = dir.join(STORAGE_FILE_NAME);
+    fs::read_to_string(&path).unwrap_or_default()
+}
+
+/// 写入整库存储 JSON 字符串（前端已 JSON.stringify）。
+#[tauri::command]
+fn cmd_save_storage(app: tauri::AppHandle, data: String) -> Result<(), String> {
+    let dir = app.path().app_data_dir().map_err(|e| e.to_string())?;
+    fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
+    let path = dir.join(STORAGE_FILE_NAME);
+    fs::write(&path, data).map_err(|e| e.to_string())
+}
+
+/// 清空存储（删除文件）。文件不存在视为已清空，返回成功。
+#[tauri::command]
+fn cmd_clear_storage(app: tauri::AppHandle) -> Result<(), String> {
+    let dir = app.path().app_data_dir().map_err(|e| e.to_string())?;
+    let path = dir.join(STORAGE_FILE_NAME);
+    if path.exists() {
+        fs::remove_file(&path).map_err(|e| e.to_string())?;
+    }
+    Ok(())
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     let mut builder = tauri::Builder::default()
@@ -387,6 +432,21 @@ pub fn run() {
     #[cfg(desktop)]
     {
         builder = builder.plugin(tauri_plugin_global_shortcut::Builder::new().build());
+
+        // 单实例插件：桌面快捷方式二次点击须由既有进程接管 argv，
+        // 否则会开出第二个窗口（且第二个窗口拿不到「跳哪个房间」的语义位置）。
+        // 回调签名 (app, argv, cwd)：argv 含第二次启动的完整命令行。
+        builder = builder.plugin(tauri_plugin_single_instance::init(|app, argv, _cwd| {
+            if let Some(room) = shortcuts::parse_room_arg(&argv) {
+                // 唤起主窗（可能被隐藏）再推事件，避免「事件发了但窗没起」
+                if let Some(w) = app.get_webview_window("main") {
+                    let _ = w.show();
+                    let _ = w.unminimize();
+                    let _ = w.set_focus();
+                }
+                shortcuts::emit_open_room(app, &room);
+            }
+        }));
     }
         // 主窗关闭即退出整个应用；aura 透明窗一并销毁，避免残留导致 app 不退出。
     builder.on_window_event(|window, event| {
@@ -465,7 +525,15 @@ pub fn run() {
             toggle_desktop_widget,
             is_desktop_widget_visible,
             sync_widget_data,
-            enum_system_apps
+            enum_system_apps,
+            cmd_load_storage,
+            cmd_save_storage,
+            cmd_clear_storage,
+            // 桌面快捷方式（仅 Windows 桌面端可用，移动端命令不存在）
+            shortcuts::cmd_create_desktop_shortcut,
+            shortcuts::cmd_remove_desktop_shortcut,
+            shortcuts::cmd_list_desktop_shortcuts,
+            shortcuts::cmd_pending_open_room
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
