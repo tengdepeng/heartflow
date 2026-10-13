@@ -17,9 +17,9 @@ describe('古典语引 梵语动词引擎（波次② √as/√bhū/√kṛ/√v
     expect(SANSKRIT_VERB_SEED.map((p) => p.root)).toEqual(['as', 'bhū', 'kṛ', 'vid'])
   })
 
-  it('generateSanskritVerb 产出全部显式形态（67 形，含双数 du + √as/√vid 完成时）', () => {
+  it('generateSanskritVerb 产出全部显式形态（85 形，含双数 du + 自善 ātmanepada + √as/√vid 完成时）', () => {
     const all: SanskritVerbForm[] = SANSKRIT_VERB_SEED.flatMap((p) => generateSanskritVerb(p))
-    expect(all).toHaveLength(67)
+    expect(all).toHaveLength(85)
     // 代表性：√as 现在直陈 3sg
     const as3 = all.find(
       (f) =>
@@ -54,6 +54,36 @@ describe('古典语引 梵语动词引擎（波次② √as/√bhū/√kṛ/√v
     // features 标注含「双数」
     const f = SANSKRIT_VERB_SEED.flatMap((p) => generateSanskritVerb(p)).find((x) => x.form === 'svaḥ')
     expect(f?.features).toContain('双数')
+  })
+
+  it('自善 ātmanepada 现在时直陈：√bhū thematic 全九形 + √kṛ class-8 标准范式（绝不编造，仅填权威形）', () => {
+    // √bhū（第1类 thematic）自善词尾 -e/-ase/-ate、du -āvahe/-ethe/-ete、pl -āmahe/-adhve/-ante
+    expect(analyzeSanskritVerb('bhave')?.voice).toBe('atm')
+    expect(analyzeSanskritVerb('bhave')?.purusha).toBe('1')
+    expect(analyzeSanskritVerb('bhavase')?.purusha).toBe('2')
+    expect(analyzeSanskritVerb('bhavate')?.purusha).toBe('3')
+    expect(analyzeSanskritVerb('bhavate')?.voice).toBe('atm')
+    expect(analyzeSanskritVerb('bhavāvahe')?.number).toBe('du')
+    expect(analyzeSanskritVerb('bhavete')?.number).toBe('du')
+    expect(analyzeSanskritVerb('bhavadhve')?.number).toBe('pl')
+    expect(analyzeSanskritVerb('bhavante')?.purusha).toBe('3')
+    // √kṛ（第8类 class-8）自善：kurv- 干（1pl 弱干 kurm-āmahe→kurmahe），标准范式 Whitney §669
+    expect(analyzeSanskritVerb('kurve')?.voice).toBe('atm')
+    expect(analyzeSanskritVerb('kurve')?.purusha).toBe('1')
+    expect(analyzeSanskritVerb('kurvaṣe')?.purusha).toBe('2')
+    expect(analyzeSanskritVerb('kurute')?.purusha).toBe('3')
+    expect(analyzeSanskritVerb('kurute')?.voice).toBe('atm')
+    expect(analyzeSanskritVerb('kurvāvahe')?.number).toBe('du')
+    expect(analyzeSanskritVerb('kurvete')?.number).toBe('du')
+    expect(analyzeSanskritVerb('kurmahe')?.purusha).toBe('1')
+    expect(analyzeSanskritVerb('kurmahe')?.number).toBe('pl')
+    expect(analyzeSanskritVerb('kurvante')?.purusha).toBe('3')
+    // features 标注含「自善（中动）」
+    const f = SANSKRIT_VERB_SEED.flatMap((p) => generateSanskritVerb(p)).find((x) => x.form === 'bhavate')
+    expect(f?.features).toContain('自善（中动）')
+    // 自善形不与他善同形（库内无重复条目）
+    expect(analyzeSanskritVerbs('bhavate')).toHaveLength(1)
+    expect(analyzeSanskritVerbs('kurute')).toHaveLength(1)
   })
 
   it('analyzeSanskritVerb 反向还原（定位 root + 语法属性，不串味）', () => {
