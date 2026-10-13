@@ -232,6 +232,15 @@
     <!-- 补水追踪（INCR-590：个性化参考目标 + 进度环 + 近 7 日） -->
     <HydrationPanel :metrics="bodyMetrics" :goal-override-ml="waterGoalMl" @update:goal-override-ml="onSetWaterGoal" />
 
+    <!-- 禁食追踪（INCR-589：窗口预设 + 当前计时 + 分区 + Journal，计时中不弹窗不推送） -->
+    <FastingPanel
+      :sessions="fastingList"
+      @start="onStartFasting"
+      @end="onEndFasting"
+      @update-reflection="onUpdateFastingReflection"
+      @remove="onRemoveFastingSession"
+    />
+
     <!-- 症状追踪（INCR-592：结构化症状多选 + 严重度 0-3 + 事实对照） -->
     <SymptomPanel :logs="logs" :cycle-history="cycleRecord.history" @add="onAddSymptoms" />
 
@@ -419,7 +428,7 @@ import { useViewEntrance } from '../composables/useViewEntrance'
 import RoomLayout from '../components/RoomLayout.vue'
 import EmptyState from '../components/EmptyState.vue'
 import { useHealthDashboard, useBodyGreenhouse, learnCycleLength, predictNextPeriod, fertileWindow, cyclePhaseAt, cycleDeviation, CYCLE_PHASE_META, CYCLE_DISCLAIMER, SYMPTOM_SEVERITY_META, sleepSamplesFromLogs } from '../modules/body'
-import type { MedicationItemInput, MedicationDoseInput, SideEffectInput, BodyFactorEntry, BodySelfRating } from '../modules/body'
+import type { MedicationItemInput, MedicationDoseInput, SideEffectInput, BodyFactorEntry, BodySelfRating, FastingPresetKey } from '../modules/body'
 import { getAllSessions } from '../modules/timer'
 import { EMOTION_VALENCE } from '../modules/emotion'
 import { getLocalDateKey } from '../utils/time'
@@ -435,6 +444,7 @@ import MedicationPanel from '../components/MedicationPanel.vue'
 import RecoveryPanel from '../components/RecoveryPanel.vue'
 import BaselinePanel from '../components/BaselinePanel.vue'
 import BodyFactorsPanel from '../components/BodyFactorsPanel.vue'
+import FastingPanel from '../components/FastingPanel.vue'
 import ChronotypeAnalysisPanel from '../components/ChronotypeAnalysisPanel.vue'
 import HealthGoalsPanel from '../components/HealthGoalsPanel.vue'
 import HealthRemindersPanel from '../components/HealthRemindersPanel.vue'
@@ -464,7 +474,7 @@ const dashboardSummary = computed(() => {
 })
 
 const health = useHealth()
-const { bodyLogs: logs, thisWeekSleepAvg: sleepAvgNum, sleepGoalMinutes, waterGoalMl, medicationItems, medicationDoses, sideEffectLogs, restingHrRecords } = health
+const { bodyLogs: logs, thisWeekSleepAvg: sleepAvgNum, sleepGoalMinutes, waterGoalMl, medicationItems, medicationDoses, sideEffectLogs, restingHrRecords, fastingSessions } = health
 // 用药 / 补剂（INCR-591）：面板以空数组兜底，避免旧数据/桩环境缺字段时渲染异常
 const medItems = computed(() => medicationItems?.value ?? [])
 const medDoses = computed(() => medicationDoses?.value ?? [])
@@ -478,6 +488,21 @@ function onLogRestingHr(payload: { bpm: number; hrv?: number }) {
 }
 function onRemoveRestingHr(id: string) {
   health.removeRestingHr?.(id)
+}
+
+// ---- 禁食追踪（INCR-589）：窗口预设 + 计时 + Journal，计时中不弹窗不推送 ----
+const fastingList = computed(() => fastingSessions?.value ?? [])
+function onStartFasting(payload: { presetKey: FastingPresetKey; plannedHours: number }) {
+  health.startFasting?.(payload)
+}
+function onEndFasting(payload: { id: string; reflection?: string }) {
+  health.endFasting?.(payload.id, payload.reflection)
+}
+function onUpdateFastingReflection(payload: { id: string; reflection: string }) {
+  health.updateFastingReflection?.(payload.id, payload.reflection)
+}
+function onRemoveFastingSession(id: string) {
+  health.removeFastingSession?.(id)
 }
 
 // ---- 补水追踪（INCR-590：复用 greenhouse 的 water 指标链路） ----

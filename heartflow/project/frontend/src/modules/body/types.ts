@@ -181,6 +181,26 @@ export interface HrZoneMinutes {
   z5: number
 }
 
+/** 禁食预设键：常见间歇性禁食窗口（16:8 / 18:6 / 20:4 / OMAD / 24h）+ 自定义 */
+export type FastingPresetKey = '16:8' | '18:6' | '20:4' | 'OMAD' | '24h' | 'custom'
+
+/** 禁食会话记录（本地私有：仅本机存储，可随时删除；非医疗数据） */
+export interface FastingSession {
+  id: string
+  /** 使用的预设键 */
+  presetKey: FastingPresetKey
+  /** 计划禁食时长（小时） */
+  plannedHours: number
+  /** 开始时间戳（ISO） */
+  startedAt: string
+  /** 结束时间戳（ISO，进行中为空） */
+  endedAt?: string
+  /** 结束后的反思（Journal，可空） */
+  reflection?: string
+  /** 起始本地日历日 YYYY-MM-DD */
+  date: string
+}
+
 /** 能量等级 */
 export type EnergyLevel = 'depleted' | 'low' | 'moderate' | 'high' | 'peak'
 

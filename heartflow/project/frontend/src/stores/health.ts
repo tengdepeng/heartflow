@@ -7,7 +7,7 @@ import { defineStore } from 'pinia'
 import { ref, computed } from 'vue'
 import { storage } from '../engine/storage'
 import { getLocalDateKey } from '../utils/time'
-import type { SleepStages, MedicationItem, MedicationDose, SideEffectLog, RestingHrRecord } from '../modules/body/types'
+import type { SleepStages, MedicationItem, MedicationDose, SideEffectLog, RestingHrRecord, FastingSession } from '../modules/body/types'
 import { DEFAULT_SLEEP_GOAL_MINUTES } from '../modules/body/types'
 import {
   normalizeMedicationItem,
@@ -17,6 +17,12 @@ import {
   type MedicationDoseInput,
   type SideEffectInput,
 } from '../modules/body/medication'
+import {
+  normalizeFastingSession,
+  fastingSessionsFromList,
+  FASTING_REFLECTION_MAX,
+  type FastingSessionInput,
+} from '../modules/body/fasting'
 
 // ---- 类型定义 ----
 
@@ -105,6 +111,8 @@ const MEDICATION_DOSES_KEY = 'hf:body:medication_doses'
 const SIDE_EFFECTS_KEY = 'hf:body:side_effects'
 // 恢复分 · 静息心率（INCR-587）：按本地日历日每天一条，本地私有
 const RESTING_HR_KEY = 'hf:body:resting_hr'
+// 禁食追踪（INCR-589）：禁食会话（含进行中与 Journal 反思），本地私有
+const FASTING_KEY = 'hf:body:fasting_sessions'
 
 // ---- 加载辅助函数 ----
 
@@ -356,6 +364,51 @@ export const useHealthStore = defineStore('health', () => {
     persistRestingHrRecords()
   }
 
+  // ---- 禁食追踪（INCR-589） ----
+
+  const fastingSessions = ref<FastingSession[]>(fastingSessionsFromList(loadKV<FastingSessionInput[]>(FASTING_KEY, [])))
+
+  function persistFastingSessions() { saveKV(FASTING_KEY, fastingSessions.value) }
+
+  /** 当前进行中的禁食（无则 null） */
+  const activeFastingSession = computed(() => fastingSessions.value.find(s => !s.endedAt) ?? null)
+
+  /** 开始一次禁食，返回新会话 id；已有进行中的会话或条目非法时不开始（返回 null） */
+  function startFasting(input: FastingSessionInput): string | null {
+    if (activeFastingSession.value) return null
+    const session = normalizeFastingSession(input)
+    if (!session) return null
+    fastingSessions.value.unshift(session)
+    persistFastingSessions()
+    return session.id
+  }
+
+  /** 结束一次禁食并可选记录反思（未知 id 或已结束的会话不处理） */
+  function endFasting(id: string, reflection?: string) {
+    const session = fastingSessions.value.find(s => s.id === id)
+    if (!session || session.endedAt) return
+    session.endedAt = new Date().toISOString()
+    const text = typeof reflection === 'string' ? reflection.trim().slice(0, FASTING_REFLECTION_MAX) : ''
+    if (text) session.reflection = text
+    persistFastingSessions()
+  }
+
+  /** 更新已结束会话的反思（Journal 补充；空文本则清空） */
+  function updateFastingReflection(id: string, reflection: string) {
+    const session = fastingSessions.value.find(s => s.id === id)
+    if (!session) return
+    const text = typeof reflection === 'string' ? reflection.trim().slice(0, FASTING_REFLECTION_MAX) : ''
+    if (text) session.reflection = text
+    else delete session.reflection
+    persistFastingSessions()
+  }
+
+  /** 删除一条禁食记录（未知 id 不抛错） */
+  function removeFastingSession(id: string) {
+    fastingSessions.value = fastingSessions.value.filter(s => s.id !== id)
+    persistFastingSessions()
+  }
+
   // ---- 计算属性 ----
 
   /** 本周运动总分钟数 */
@@ -442,6 +495,14 @@ export const useHealthStore = defineStore('health', () => {
     logRestingHr,
     removeRestingHr,
     persistRestingHrRecords,
+    // 禁食追踪（INCR-589）
+    fastingSessions,
+    activeFastingSession,
+    startFasting,
+    endFasting,
+    updateFastingReflection,
+    removeFastingSession,
+    persistFastingSessions,
     // 计算属性
     thisWeekExerciseMinutes,
     thisWeekSleepAvg,

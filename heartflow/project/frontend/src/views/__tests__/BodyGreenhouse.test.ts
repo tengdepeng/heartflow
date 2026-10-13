@@ -58,6 +58,11 @@ const mockAddSideEffectLog = vi.fn()
 let mockRestingRecords: any[] = []
 const mockLogRestingHr = vi.fn()
 const mockRemoveRestingHr = vi.fn()
+let mockFastingSessions: any[] = []
+const mockStartFasting = vi.fn()
+const mockEndFasting = vi.fn()
+const mockUpdateFastingReflection = vi.fn()
+const mockRemoveFastingSession = vi.fn()
 
 vi.mock('../../stores/health', () => ({
   useHealthStore: () => ({
@@ -79,6 +84,11 @@ vi.mock('../../stores/health', () => ({
     restingHrRecords: mockRestingRecords,
     logRestingHr: (...args: any[]) => mockLogRestingHr(...args),
     removeRestingHr: (...args: any[]) => mockRemoveRestingHr(...args),
+    fastingSessions: mockFastingSessions,
+    startFasting: (...args: any[]) => mockStartFasting(...args),
+    endFasting: (...args: any[]) => mockEndFasting(...args),
+    updateFastingReflection: (...args: any[]) => mockUpdateFastingReflection(...args),
+    removeFastingSession: (...args: any[]) => mockRemoveFastingSession(...args),
     sleepGoalMinutes: 480,
     waterGoalMl: 0,
     setWaterGoal: (...args: any[]) => mockSetWaterGoal(...args),
@@ -192,6 +202,7 @@ describe('BodyGreenhouse 视图', () => {
     mockMedDoses = []
     mockSideEffects = []
     mockRestingRecords = []
+    mockFastingSessions = []
     mockNotifyState.quiet = false
     mockNotifyState.sent = []
     // 默认设为健康状态（联动卡片隐藏）
@@ -406,6 +417,20 @@ describe('BodyGreenhouse 视图', () => {
     panel.vm.$emit('update:goalOverrideMl', 2400)
     await wrapper.vm.$nextTick()
     expect(mockSetWaterGoal).toHaveBeenCalledWith(2400)
+  })
+
+  // ---- 禁食追踪（INCR-589）----
+  it('挂载禁食追踪面板', async () => {
+    const wrapper = await getWrapper()
+    expect(wrapper.find('.fast-panel').exists()).toBe(true)
+    expect(wrapper.text()).toContain('禁食追踪')
+    expect(wrapper.text()).toContain('不会弹窗或推送提醒')
+  })
+
+  it('开始禁食回调 startFasting（默认 16:8）', async () => {
+    const wrapper = await getWrapper()
+    await wrapper.find('.fast-start-btn').trigger('click')
+    expect(mockStartFasting).toHaveBeenCalledWith({ presetKey: '16:8', plannedHours: 16 })
   })
 
   // ---- 周期预测（INCR-593）----

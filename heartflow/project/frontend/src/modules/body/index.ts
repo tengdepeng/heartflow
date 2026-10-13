@@ -5,7 +5,7 @@
 export { useBodyGreenhouse } from './greenhouse'
 export { useBodyBridge } from './body-bridge'
 export { BODY_METRIC_META, ENERGY_LEVEL_META, BODY_STORAGE_KEYS, SLEEP_STAGE_META, DEFAULT_SLEEP_GOAL_MINUTES, DEFAULT_WATER_GOAL_ML } from './types'
-export type { BodyMetricType, BodyMetric, SleepRecord, SleepStages, SleepStageKey, EnergyLevel, BodyGreenhouseState, SymptomSeverity, SymptomRecord, MedicationKind, MedicationFrequency, MedicationItem, MedicationDose, SideEffectLog, RestingHrRecord, HrZoneKey, HrZoneMinutes } from './types'
+export type { BodyMetricType, BodyMetric, SleepRecord, SleepStages, SleepStageKey, EnergyLevel, BodyGreenhouseState, SymptomSeverity, SymptomRecord, MedicationKind, MedicationFrequency, MedicationItem, MedicationDose, SideEffectLog, RestingHrRecord, HrZoneKey, HrZoneMinutes, FastingPresetKey, FastingSession } from './types'
 
 // ---- 睡眠分析（INCR-586） ----
 export {
@@ -355,3 +355,30 @@ export type {
   FactorImpact,
   BodyFactorsResult,
 } from './body-factors'
+
+// ---- 禁食追踪（INCR-589） ----
+export {
+  FASTING_PRESETS,
+  FASTING_ZONES,
+  FASTING_DISCLAIMER,
+  FASTING_REFLECTION_MAX,
+  findFastingPreset,
+  fastingZoneAt,
+  computeFastingProgress,
+  formatFastingDuration,
+  normalizeFastingSession,
+  fastingSessionsFromList,
+  activeFasting,
+  fastingActualHours,
+  fastingStats,
+  fastingJournal,
+} from './fasting'
+
+export type {
+  FastingPreset,
+  FastingZone,
+  FastingProgress,
+  FastingSessionInput,
+  FastingStats,
+  FastingJournalEntry,
+} from './fasting'
