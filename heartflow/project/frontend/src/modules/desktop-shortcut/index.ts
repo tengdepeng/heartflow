@@ -9,7 +9,7 @@
 //
 // Android（主屏 launcher 快捷方式，Kotlin 侧 ShortcutBridge）：
 //   create/remove/list → plugin:heartflowWidgets|createLauncherShortcut 等
-//   接续 → plugin:heartflowWidgets|takePendingRoom（MainActivity.pendingRoom 读即清）
+//   接续 → plugin:heartflowWidgets|takePendingRoom（插件捕获 Intent，读即清）
 //   图标格式：PNG base64（ShortcutInfo.setIcon 要 Bitmap，不能用 ICO）
 //
 // 其余平台（macOS/Linux/Web/iOS）：不支持，一律 ok=false / 空列表，
@@ -186,8 +186,8 @@ export function hasShortcutFor(room: string): boolean {
  * 三条通路都要覆盖：
  *   - Windows 冷启动：cmd_pending_open_room 读 argv
  *   - Windows 热接续：hf://open-room 事件（single-instance 插件转发）
- *   - Android：takePendingRoom（MainActivity 捕获 Intent，读即清）
- *   Android 的 pendingRoom 还会在「从后台切回前台」时被写入，
+ *   - Android：takePendingRoom（HeartflowWidgetsPlugin 捕获 Intent，读即清）
+ *   Android 的 pendingRoom 还会在「从后台切回前台」时被插件写入，
  *   故每次 visibilitychange 到 visible 都补拉一次。
  */
 export async function watchOpenRoom(handler: (room: string) => void): Promise<() => void> {
@@ -206,7 +206,7 @@ export async function watchOpenRoom(handler: (room: string) => void): Promise<()
     unlisten = null
   }
 
-  // --- Android：从 MainActivity.pendingRoom 取 ---
+  // --- Android：从插件 pendingRoom 取（HeartflowWidgetsPlugin.init / onNewIntent 捕获）---
   let pollAndroid = false
   async function pullPending() {
     if (!isAndroid()) return

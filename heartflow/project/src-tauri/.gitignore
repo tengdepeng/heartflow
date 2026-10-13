@@ -1,2 +1,13 @@
 target/
 gen/
+
+# 持久化安卓构建修复：gen/ 默认被忽略，但 buildSrc（仅 BuildTask.kt + 其构建文件，体积极小）
+# 含我们修正的安卓 .so 拷贝逻辑，需纳入版本管理。其余 gen/android（巨大 gradle 工程、
+# 含 hf-dev.jks 签名密钥与 gradle wrapper）一律保持忽略，绝不放开。
+# git 父目录排除规则要求逐层放行；先用 gen/android/* 把顶层全部重新忽略（含密钥/wrapper），
+# 再单独放行 buildSrc。
+!gen/
+!gen/android/
+gen/android/*
+!gen/android/buildSrc/
+!gen/android/buildSrc/**

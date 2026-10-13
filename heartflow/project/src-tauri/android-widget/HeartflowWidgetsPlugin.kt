@@ -20,10 +20,31 @@ import app.tauri.plugin.Invoke
 @TauriPlugin
 class HeartflowWidgetsPlugin(private val activity: Activity) : Plugin(activity) {
 
+    /**
+     * 主屏快捷方式点进来时携带的目标房间（hf_room extra）。
+     *
+     * 为什么放插件而不是 MainActivity：MainActivity 在 gen/android 内（被 gitignore，
+     * `tauri android init` 重生即丢）。插件源文件在 android-widget/ 受版本管理；且
+     * Tauri 的 PluginManager 会把 onNewIntent 转发给每个插件（PluginManager.kt:91），
+     * 故冷/热启动都能在此捕获，不依赖任何 gen/ 内自定义代码。
+     * 读取即消费（takePendingRoom 置空），避免用户手动切页后被动跳回。
+     */
+    private var pendingRoom: String? = null
+
     init {
+        // 冷启动：activity.intent 即快捷方式启动 intent（系统已在 onCreate 前设好），
+        // 含 hf_room extra。取不到（正常启动）则为空，takePendingRoom 回 ""。
+        val cold = activity.intent?.getStringExtra(ShortcutBridge.EXTRA_ROOM)
+        if (!cold.isNullOrEmpty()) pendingRoom = cold
         // 冷启动即刷新一次：App 重启后 widget 不必等系统 30min 周期才拿到最新快照。
         // 失败静默（widget 尚未放置 / 服务未就绪），不阻断启动。
         runCatching { WidgetBridge.refreshAll(activity) }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        val r = intent.getStringExtra(ShortcutBridge.EXTRA_ROOM)
+        if (!r.isNullOrEmpty()) pendingRoom = r
     }
 
     @Command
@@ -110,16 +131,16 @@ class HeartflowWidgetsPlugin(private val activity: Activity) : Plugin(activity) 
     }
 
     /**
-     * 取走 MainActivity.pendingRoom（读即清）。
+     * 取走 pendingRoom（读即清）。
      *
      * 前端在 onMounted 调一次即可拿到「从哪枚主屏快捷方式进来的」；
-     * 用一次性消费避免用户手动切页后又被动跳回去。
+     * 用一次性消费避免用户手动切页后又被动跳回去。房间的捕获见本类 init / onNewIntent。
      */
     @Command
     fun takePendingRoom(invoke: Invoke) {
         val ret = JSObject()
-        ret.put("room", MainActivity.pendingRoom ?: "")
-        MainActivity.pendingRoom = null
+        ret.put("room", pendingRoom ?: "")
+        pendingRoom = null
         invoke.resolve(ret)
     }
 }
