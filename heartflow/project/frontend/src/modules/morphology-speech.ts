@@ -7,11 +7,13 @@
 // ============================================================
 import type { ClassicalLanguage } from './morphology-langs'
 
-// BCP-47 语言标签：古希腊无标准包（用现代希腊 el-GR 兜底）；梵语 sa-IN；拉丁 la（大多无包）
+// BCP-47 语言标签：古希腊无标准包（用现代希腊 el-GR 兜底）；梵语 sa-IN；拉丁 la（大多无包）；
+// 阿拉伯语 ar（候选 D 新增；阿拉伯语 TTS 包相对更易得）
 export const CLASSICAL_TTS_LANG: Record<ClassicalLanguage, string> = {
   greek: 'el-GR',
   sanskrit: 'sa-IN',
   latin: 'la',
+  arabic: 'ar',
 }
 
 /** 当前环境是否支持本地 TTS（Web Speech API） */

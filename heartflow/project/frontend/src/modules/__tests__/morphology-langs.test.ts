@@ -32,9 +32,24 @@ describe('古典语引 多语言判别（波次②脚手架）', () => {
   })
 
   it('语言枚举与中文标签齐全', () => {
-    expect(CLASSICAL_LANGUAGES).toEqual(['latin', 'greek', 'sanskrit'])
-    const langs: ClassicalLanguage[] = ['latin', 'greek', 'sanskrit']
+    // 候选 D：新增阿拉伯语（扩标后的既有枚举断言同步更新）
+    expect(CLASSICAL_LANGUAGES).toEqual(['latin', 'greek', 'sanskrit', 'arabic'])
+    const langs: ClassicalLanguage[] = ['latin', 'greek', 'sanskrit', 'arabic']
     for (const l of langs) expect(CLASSICAL_LANGUAGE_LABELS[l]).toBeTruthy()
+  })
+
+  it('候选 D：阿拉伯脚本判别 + 路由还原（新增语言不误伤既有三语）', () => {
+    // 阿拉伯字母 → arabic
+    expect(detectClassicalLanguage('كَتَبَ')).toBe('arabic')
+    // 路由可还原出候选 D 词库中的形态
+    const list = resolveClassicalVerbs('كَتَبَ')
+    expect(list.length).toBeGreaterThan(0)
+    expect(list[0].language).toBe('arabic')
+    expect(list[0].lemma).toBe('كَتَب')
+    // 既有三语判别零回归
+    expect(detectClassicalLanguage('ἐστί')).toBe('greek')
+    expect(detectClassicalLanguage('क')).toBe('sanskrit')
+    expect(detectClassicalLanguage('asti')).toBeNull() // 罗马化仍需 hint
   })
 })
 

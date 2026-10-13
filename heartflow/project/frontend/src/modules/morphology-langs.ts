@@ -14,16 +14,17 @@
 // ============================================================
 
 /** 古典语引支持的语言标签 */
-export type ClassicalLanguage = 'latin' | 'greek' | 'sanskrit'
+export type ClassicalLanguage = 'latin' | 'greek' | 'sanskrit' | 'arabic'
 
-/** 已纳入引擎的语言（latin 为波次① 已落地；greek/sanskrit 为波次② 脚手架） */
-export const CLASSICAL_LANGUAGES: ClassicalLanguage[] = ['latin', 'greek', 'sanskrit']
+/** 已纳入引擎的语言（latin 为波次① 已落地；greek/sanskrit 为波次② 脚手架；arabic 为候选 D 第一门） */
+export const CLASSICAL_LANGUAGES: ClassicalLanguage[] = ['latin', 'greek', 'sanskrit', 'arabic']
 
 /** 各语言中文名（供 UI 展示） */
 export const CLASSICAL_LANGUAGE_LABELS: Record<ClassicalLanguage, string> = {
   latin: '拉丁语',
   greek: '古希腊语',
   sanskrit: '梵语',
+  arabic: '阿拉伯语',
 }
 
 /** 字符是否落在希腊字母 Unicode 区块（Greek and Coptic + Greek Extended） */
@@ -42,16 +43,20 @@ function isDevanagariChar(ch: string): boolean {
  * 语言判别：基于文字系统（不依赖任何词库）。
  * - 含希腊字母 → 'greek'
  * - 含天城体 → 'sanskrit'
+ * - 含阿拉伯字母 → 'arabic'（候选 D 新增；与希腊同为「任一字符命中即判定」，无歧义）
  * - 其余（拉丁字母 / 罗马化转写 / 空串）→ null（拉丁语由调用方显式按语言查，不在此自动判别）
  * 说明：罗马化转写（如 "eimi"）无法仅凭字符判别，需调用方携带语言上下文，本函数仅作「原生文字」粗判别。
  */
 export function detectClassicalLanguage(form: string): ClassicalLanguage | null {
   if (!form) return null
   let hasDevanagari = false
+  let hasArabic = false
   for (const ch of form) {
     if (isGreekScriptChar(ch)) return 'greek'
+    if (isArabicScriptChar(ch)) hasArabic = true
     if (isDevanagariChar(ch)) hasDevanagari = true
   }
+  if (hasArabic) return 'arabic'
   return hasDevanagari ? 'sanskrit' : null
 }
 
@@ -70,6 +75,12 @@ import {
   analyzeSanskritVerbsWithSandhi,
   type SanskritVerbAnalysis,
 } from './morphology-sanskrit'
+import {
+  analyzeArabicVerbs,
+  isArabicScriptChar,
+  arabicAnalysisLabel,
+  type ArabicVerbAnalysis,
+} from './morphology-arabic'
 import { devanagariToIast } from './morphology-sanskrit-devanagari'
 
 /** 跨引擎统一的动词还原结果（把希腊/梵语各自的语法维度归一到一块） */
@@ -77,7 +88,7 @@ export interface ClassicalVerbResolution {
   /** 判别出的语言（'latin' 仅在调用方显式指定时出现） */
   language: ClassicalLanguage
   /** 该语言引擎的原生分析结果（保留各自维度细节：希腊 person / 梵语 purusha·root 等） */
-  analysis: GreekVerbAnalysis | SanskritVerbAnalysis
+  analysis: GreekVerbAnalysis | SanskritVerbAnalysis | ArabicVerbAnalysis
   /** 引用形（两引擎共有字段，便于统一展示） */
   citation: string
   /** 原形/词根真源（希腊 lemma、梵语 root） */
@@ -139,6 +150,12 @@ export function resolveClassicalVerbs(
     return analyzeSanskritVerbsWithSandhi(iast).map(toSanskritResolution)
   }
 
+  if (language === 'arabic') {
+    // 候选 D 第一门：原生阿拉伯脚本由 detectClassicalLanguage 直接判定，
+    // 无罗马化歧义（阿拉伯语有原生元音符号），故无需 hint 回退分支。
+    return analyzeArabicVerbs(form).map(toArabicResolution)
+  }
+
   // latin：波次① 拉丁引擎走 morphology-irregular，其反向索引不在本模块，
   // 故此处仅按语言上下文透传（由调用方用拉丁引擎自行还原）；不臆造分析结果。
   return []
@@ -176,6 +193,17 @@ function toSanskritResolution(analysis: SanskritVerbAnalysis): ClassicalVerbReso
     citation: analysis.citation,
     lemma: analysis.root,
     label: sanskritAnalysisLabel(analysis),
+  }
+}
+
+/** 阿拉伯语分析结果 → 统一还原结果（候选 D 新增） */
+function toArabicResolution(analysis: ArabicVerbAnalysis): ClassicalVerbResolution {
+  return {
+    language: 'arabic',
+    analysis,
+    citation: analysis.citation,
+    lemma: analysis.lemma,
+    label: arabicAnalysisLabel(analysis),
   }
 }
 
