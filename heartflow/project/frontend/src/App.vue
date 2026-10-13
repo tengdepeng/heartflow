@@ -26,8 +26,10 @@
       <span class="sabbath-label">数字安息日 · 今日不扰</span>
     </div>
 
-    <!-- 引力场画布背景层（跨路由持久化 — 全强度常驻） -->
-    <CanvasRoom :intensity="canvasIntensity" />
+    <!-- 引力场画布背景层（跨路由持久化 — 全强度常驻）。
+         render-mode="ambient"：全局仅作世界壳氛围背景，不渲染 crystal-count 与空态、
+         不拦截点击（否则 full 态的「N 颗结晶 / 尚未收集到任何结晶」会透到每个内容页造成杂乱）。 -->
+    <CanvasRoom :intensity="canvasIntensity" render-mode="ambient" />
 
     <!-- 中层交互面容器：整屏三态（屏风/3D正厅/2D宅院俯瞰），非屏风态整屏接管屏幕 -->
     <SurfaceStage />

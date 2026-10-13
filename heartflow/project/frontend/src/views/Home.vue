@@ -84,15 +84,6 @@
         </div>
       </div>
 
-      <p
-        class="dock-mantra__text"
-        role="button"
-        tabindex="0"
-        aria-label="替换今日箴言"
-        @click="refreshMantra"
-        @keydown.enter="refreshMantra"
-      >{{ mantra.text }}</p>
-
       <!-- 专注小结胶囊：今日沉淀 / 本轮流动 / 脉动进度（INCR-233 补挂载孤儿组件 FocusStats） -->
       <div class="home-focus-stats">
         <FocusStats
@@ -129,7 +120,6 @@ import { getLocalDateKey } from '../utils/time'
 import type { HomeRoom } from '../modules/home'
 import { useRouter } from 'vue-router'
 import { useTimer } from '../resonance/bridges/timer'
-import { useConstitution } from '../resonance/bridges/constitution'
 import { useConfig } from '../resonance/bridges/config'
 import { useRuntimeState } from '../resonance/bridges/runtime'
 import { storage, trackStorage } from '../engine/storage'
@@ -171,7 +161,6 @@ function onAstrolabeLongPressCancel() {
   astrolabe.cancelLongPress()
 }
 
-const constitution = useConstitution()
 const emotion = useEmotion()
 const anchor = useAnchorBridge()
 const router = useRouter()
@@ -275,10 +264,6 @@ function handleGesture(event: GestureEvent) {
   })
 }
 
-const mantra = ref(constitution.getRandomMantra())
-function refreshMantra(): void {
-  mantra.value = constitution.getRandomMantra()
-}
 
 const advisor = useAdvisor()
 emotion.load()
@@ -422,27 +407,6 @@ watch(() => timer.isCompleted, (done) => {
   text-shadow: 0 0 20px rgba(120, 150, 200, 0.18);
 }
 
-/* 箴言：极淡，悬停亮起 */
-.dock-mantra__text {
-  font-size: 12px;
-  line-height: 1.4;
-  color: var(--text-secondary);
-  opacity: 0.45;
-  font-style: italic;
-  max-width: 240px;
-  margin: 4px 0 0;
-  cursor: pointer;
-  transition: opacity 0.4s ease;
-}
-
-.dock-mantra__text:hover {
-  opacity: 0.55;
-}
-.dock-mantra__text:focus-visible {
-  outline: 2px solid rgba(var(--accent-rgb), 0.5);
-  outline-offset: 4px;
-  border-radius: 6px;
-}
 
 /* ---- 专注核心：透明，玉盘为绝对主角 ---- */
 .focus-orb {

@@ -17,14 +17,9 @@ const mockPush = vi.fn()
 
 vi.mock('vue-router', () => ({
   useRouter: () => ({ push: mockPush }),
-  useRoute: () => ({ path: '/' }),
-}))
-
-// ---- 模拟 constitution bridge ----
-vi.mock('../../resonance/bridges/constitution', () => ({
-  useConstitution: () => ({
-    getRandomMantra: () => ({ text: '测试箴言', source: '测试' }),
-  }),
+  // query 必须提供：Home 渲染 DeskSpaces，其 setup 内 watch(() => route.query.desk)
+  // 在 mock 缺 query 时抛 TypeError（2026-10-13 修，见 DeskSpaces.vue 路由同步 watch）。
+  useRoute: () => ({ path: '/', query: {} }),
 }))
 
 // ---- 模拟 config bridge (返回 reactive 风格，config 已自动解包) ----
@@ -255,12 +250,6 @@ describe('Home 心流视图', () => {
   it('统计卡片显示花房记录', async () => {
     const wrapper = await createWrapper()
     expect(wrapper.text()).toContain('花房记录')
-  })
-
-
-  it('渲染宪法箴言', async () => {
-    const wrapper = await createWrapper()
-    expect(wrapper.text()).toContain('测试箴言')
   })
 
   it('渲染计时器区域', async () => {

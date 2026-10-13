@@ -158,3 +158,18 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* ---- 8. 房间视图根高度归一（治本：移动端 100vh > 100dvh 撑出容器）----
+   .main-content 是唯一滚动容器（App.vue：height:100dvh; overflow-y:auto）。
+   房间视图根必须 min-height:100% 贴合容器，而非硬编码 100vh——
+   桌面 vh==dvh 无异；手机上 vh>dvh（vh 含可折叠地址/工具栏区）会令视图根
+   高于容器 → 强制溢出、右侧滚动条、justify-content:center 的中心被推离
+   可视区（=「每个房间布局都不对 / 不居中 / 不自适应」的总根因）。
+   历史迁移只做了一半（~35 视图已 100%，~19 仍 100vh）；此处对 .main-content
+   直接子级（=各视图根；transition / router-view 不产生 DOM 包裹）全局兜底，
+   并覆盖未来新增视图、防回归。仅命中视图根，不碰内部 100dvh 面板。
+   视图根 scoped 规则为 (类 + [data-v]) = 0-0-2-0，同源顺序不稳，故用 !important
+   令这条跨切面不变量恒生效（.main-content 的所有直接子级均应 100%，无例外）。 */
+.main-content > * {
+  min-height: 100% !important;
+}
