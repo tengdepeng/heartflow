@@ -257,6 +257,9 @@
       </div>
     </div>
 
+    <!-- 形态测验（OCTA 对标候选 C：本地引擎反向出题，判分计入 SM-2） -->
+    <MorphologyQuizPanel />
+
     <!-- 经略阁牌组接线（OCTA 对标候选 C：闪卡在本房间可见可复习，牌组锁定古典语引隔离其它牌组） -->
     <FlashcardsPanel :initial-deck="MORPH_REVIEW_DECK" />
   </RoomLayout>
@@ -311,6 +314,7 @@ import {
   MORPH_REVIEW_DECK,
 } from '../modules/morphology-srs'
 import FlashcardsPanel from '../components/FlashcardsPanel.vue'
+import MorphologyQuizPanel from '../components/MorphologyQuizPanel.vue'
 import { speakClassical } from '../modules/morphology-speech'
 
 const form = ref('')
