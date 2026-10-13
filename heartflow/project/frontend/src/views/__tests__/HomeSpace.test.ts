@@ -2,7 +2,7 @@
 // HomeSpace 视图测试
 // 空间地图展示：主链路流 + 房间邻接地图
 // ============================================================
-import { describe, expect, it, vi, beforeEach } from 'vitest'
+import { describe, expect, it, vi, beforeAll, beforeEach } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { createPinia, setActivePinia } from 'pinia'
 
@@ -43,6 +43,14 @@ async function getWrapper() {
     },
   })
 }
+
+// ⚠️ 重型视图的「运行时展开整张模块图」成本原本全压在**第一条**用例上：
+// 单跑本文件实测「渲染标题」独占 12452ms（其余用例 491ms），一旦机器忙就顶穿
+// 15s testTimeout 假红。这里把展开成本预热到 beforeAll（钩子可单独给超时），
+// 用例预算只留挂载本身，从「贴线」变成「有余量」。
+beforeAll(async () => {
+  await import('../HomeSpace.vue')
+}, 60000)
 
 describe('HomeSpace 空间地图视图', () => {
   beforeEach(() => {
