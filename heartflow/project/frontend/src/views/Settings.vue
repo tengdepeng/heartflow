@@ -1606,7 +1606,7 @@ const astrolabeSearchStyles = ASTROLABE_SEARCH_STYLES
   margin: 0 auto;
   padding: 40px 24px 80px;
   background: transparent;
-  min-height: 100vh;
+  min-height: 100%;
   overflow: visible;
   /* 移动端关键：允许整页收缩到视口宽，避免被子项 min-content 撑出（+28px 溢出） */
   min-width: 0;

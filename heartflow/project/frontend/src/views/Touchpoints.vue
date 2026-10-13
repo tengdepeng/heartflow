@@ -676,7 +676,7 @@ onMounted(() => {
   /* 左右/顶部内边距交给 RoomLayout 统一内容区，根仅保留底部浮层避让 */
   padding: 0 0 80px;
   /* 移动端用 dvh 替代 vh：避免底部内容被浏览器工具栏遮挡（守布局契约：禁 HARD 100vh） */
-  min-height: 100vh;
+  min-height: 100%;
   min-height: 100dvh;
   background: transparent;
   position: relative;

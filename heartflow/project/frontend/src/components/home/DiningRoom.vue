@@ -257,7 +257,7 @@ onMounted(() => {
   max-width: 860px;
   margin: 0 auto;
   padding: 48px 32px 100px;
-  min-height: 100vh;
+  min-height: 100%;
   display: flex;
   flex-direction: column;
   gap: 40px;

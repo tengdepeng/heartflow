@@ -664,7 +664,7 @@ function onStickyPin(id: string) {
   max-width: 600px;
   margin: 0 auto;
   padding: 40px 32px 80px;
-  min-height: 100vh;
+  min-height: 100%;
   background: transparent;
   position: relative;
   overflow: hidden;

@@ -200,7 +200,7 @@ onMounted(() => {
 
 .storage-room {
   position: relative;
-  min-height: 100vh;
+  min-height: 100%;
   background: transparent;
   color: var(--text-primary);
   overflow: hidden;

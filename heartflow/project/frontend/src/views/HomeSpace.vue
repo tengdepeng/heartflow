@@ -474,7 +474,7 @@ onUnmounted(() => disable3D())
   max-width: 860px;
   margin: 0 auto;
   padding: calc(48px * (0.7 + 0.3 * var(--hf-empty-space, 1))) 32px calc(100px * (0.7 + 0.3 * var(--hf-empty-space, 1)));
-  min-height: 100vh;
+  min-height: 100%;
   display: flex;
   flex-direction: column;
   gap: 40px;

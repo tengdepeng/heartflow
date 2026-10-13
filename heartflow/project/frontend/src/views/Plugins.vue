@@ -266,7 +266,7 @@ function uninstall(id: string) {
   position: relative;
   z-index: 1;
   background: transparent;
-  min-height: 100vh;
+  min-height: 100%;
 }
 
 .pl :deep(.room-layout__body) {

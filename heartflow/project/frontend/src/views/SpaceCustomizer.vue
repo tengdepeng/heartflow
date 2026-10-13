@@ -599,7 +599,7 @@ function sceneLabel(v: string): string {
   max-width: 680px;
   margin: 0 auto;
   padding: 40px 32px 80px;
-  min-height: 100vh;
+  min-height: 100%;
   overflow-y: auto;
   background: transparent;
 }

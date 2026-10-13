@@ -415,7 +415,7 @@ onMounted(() => {
 
 .study-room {
   position: relative;
-  min-height: 100vh;
+  min-height: 100%;
   min-height: 100dvh;
   background: transparent;
   color: var(--text-primary);

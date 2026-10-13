@@ -949,8 +949,9 @@ onUnmounted(() => {
 .shell-layer {
   position: fixed;
   inset: 0;
-  width: 100vw;
-  height: 100vh;
+  /* 尺寸交给 inset:0 铺满视口：fixed 定位下 top+height 并存会让 bottom 被忽略
+     （CSS over-constrained），而 100vh 在移动端 > 100dvh（含可折叠地址栏/工具栏）
+     → 底部实裁一段且无法滚动。删掉 vw/vh 即恢复整屏自适应。 */
   pointer-events: none;
   z-index: 3;
 }
@@ -961,8 +962,9 @@ onUnmounted(() => {
 .shell-hit-layer {
   position: fixed;
   inset: 0;
-  width: 100vw;
-  height: 100vh;
+  /* 尺寸交给 inset:0 铺满视口：fixed 定位下 top+height 并存会让 bottom 被忽略
+     （CSS over-constrained），而 100vh 在移动端 > 100dvh（含可折叠地址栏/工具栏）
+     → 底部实裁一段且无法滚动。删掉 vw/vh 即恢复整屏自适应。 */
   pointer-events: auto;
   z-index: 5;
   cursor: pointer;

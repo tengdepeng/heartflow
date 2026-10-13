@@ -1066,7 +1066,7 @@ const skillSummary = computed(() => {
   margin: 0 auto;
   /* 左右/顶部内边距交给 RoomLayout 统一内容区，根仅保留底部浮层避让 */
   padding: 0 0 100px;
-  min-height: 100vh;
+  min-height: 100%;
   display: flex;
   flex-direction: column;
   gap: 40px;

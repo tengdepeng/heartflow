@@ -1507,7 +1507,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
    容器 & 氛围背景
    ============================================================ */
 .emotion-garden {
-  min-height: 100vh;
+  min-height: 100%;
   display: flex;
   flex-direction: column;
   overflow: hidden;

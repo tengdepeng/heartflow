@@ -559,7 +559,7 @@ const srStats = srCtx.stats
   margin: 0 auto;
   /* 左右/顶部内边距交给 RoomLayout 统一内容区，根仅保留底部浮层避让 */
   padding: 0 0 80px;
-  min-height: 100vh;
+  min-height: 100%;
   background: transparent;
   color: var(--text-primary);
   overflow-y: auto;

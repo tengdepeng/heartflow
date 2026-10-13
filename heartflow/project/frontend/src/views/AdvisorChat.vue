@@ -234,7 +234,7 @@ function goBack() {
   max-width: 640px;
   margin: 0 auto;
   padding: 40px 32px 0;
-  min-height: 100vh;
+  min-height: 100%;
   display: flex;
   flex-direction: column;
   background: transparent;

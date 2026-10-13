@@ -85,7 +85,7 @@ const emit = defineEmits<{
 /* ---- 布局 ---- */
 .hallway {
   position: relative;
-  min-height: 100vh;
+  min-height: 100%;
   min-height: 100dvh;
   padding: 48px 32px 60px;
   display: flex;

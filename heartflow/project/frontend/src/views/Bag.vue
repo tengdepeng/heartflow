@@ -407,7 +407,7 @@ const {
   max-width: 860px;
   margin: 0 auto;
   padding: 0 0 100px;
-  min-height: 100vh;
+  min-height: 100%;
   display: flex;
   flex-direction: column;
   gap: 36px;
