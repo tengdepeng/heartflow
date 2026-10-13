@@ -582,6 +582,23 @@ describe('发布统计', () => {
     expect(stats.computedAt).toBeDefined()
   })
 
+  it('computePublishStats：period 传裸本地键时按本地日历日包含（TZ 加固）', () => {
+    const { records: recs, getRecord, updateRecord } = setup()
+    // 本地 2026-03-01 03:00 → UTC 2026-02-28T19:00Z（跨月跨日凌晨）
+    const earlyISO = new Date(2026, 2, 1, 3, 0, 0).toISOString()
+    const r1 = createTestRecord('r1', { createdAt: earlyISO, status: 'published' })
+    recs.set('r1', r1)
+    const pipeline = usePublishPipeline(getRecord, updateRecord)
+
+    const stats = pipeline.computePublishStats([r1], { start: '2026-03-01', end: '2026-03-31' })
+    // 该记录本地属 2026-03-01，应计入本月；老写法裸键比较会把 '2026-02-28T19:00Z'
+    // 判到 2026-03-01 之前而漏掉（东八区 00:00-08:00 仍在上月/前一天）。
+    expect(stats.byType.note).toBe(1)
+    // 返回的 period 保持调用方原始键，不被规范化污染
+    expect(stats.period.start).toBe('2026-03-01')
+    expect(stats.period.end).toBe('2026-03-31')
+  })
+
   it('统计应该包含审核通过率', () => {
     const { records: recs, getRecord, updateRecord } = setup()
     recs.set('r1', createTestRecord('r1'))

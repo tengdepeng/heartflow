@@ -33,6 +33,34 @@ export function getLocalMonthKey(input: Date | string | number = new Date()): st
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`
 }
 
+/**
+ * 将「日期范围」边界串规范化为完整 ISO 时刻，供绝对时间比较（>= / <=）使用。
+ *
+ * 背景：存储时间戳（createdAt / updatedAt / at …）是完整 UTC ISO 串，而 UI 的
+ * 日期范围选择器常给出裸本地日历键 'YYYY-MM-DD'。若直接把裸键和 UTC ISO 做
+ * 字典序比较，结束日整天会被漏掉（'2026-03-07T19:00Z' <= '2026-03-08' 为 false），
+ * 本地 00:00–08:00 的记录在开始日也会错档——静默缺陷。
+ *
+ * 规则：
+ * - 入参长度 > 10（已是完整 ISO 时刻）：原样返回，保持「绝对时间范围」语义。
+ * - 入参长度 ≤ 10（裸本地日历键 'YYYY-MM-DD'）：按本地时区展开为当日
+ *   00:00:00.000（isStart=true）或 23:59:59.999（isStart=false）的完整 ISO，
+ *   实现「按本地日历日包含」。
+ * - 非法 / 空串：原样返回，交由比较侧自然处理。
+ */
+export function normalizeRangeBound(bound: string, isStart: boolean): string {
+  if (typeof bound !== 'string' || bound.length === 0) return bound
+  if (bound.length > 10) return bound
+  const y = Number(bound.slice(0, 4))
+  const mo = Number(bound.slice(5, 7))
+  const da = Number(bound.slice(8, 10))
+  if (!Number.isFinite(y) || !Number.isFinite(mo) || !Number.isFinite(da)) return bound
+  const d = isStart
+    ? new Date(y, mo - 1, da, 0, 0, 0, 0)
+    : new Date(y, mo - 1, da, 23, 59, 59, 999)
+  return d.toISOString()
+}
+
 /** 格式化秒数为 mm:ss */
 export function formatTime(seconds: number): string {
   const m = Math.floor(seconds / 60)

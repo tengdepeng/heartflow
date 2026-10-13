@@ -306,6 +306,33 @@ describe('CRUD 操作', () => {
     expect(results[0].content).toBe('新笔记')
   })
 
+  it('getByDateRange：裸本地键边界按本地日历日包含，结束日不漏（TZ 加固）', () => {
+    const manager = useOutputManager()
+    // 本地 2026-03-08 03:00 → UTC 2026-03-07T19:00Z
+    const earlyISO = new Date(2026, 2, 8, 3, 0, 0).toISOString()
+    const r = manager.create({ type: 'note', content: '凌晨笔记', roomSource: 'study' })
+    manager.update(r!.id, { createdAt: earlyISO, updatedAt: earlyISO })
+
+    // 裸本地键范围 [2026-03-08, 2026-03-08]：该记录本地属 03-08，必须计入。
+    // 判别度：老写法 createdAt <= '2026-03-08' 对 '2026-03-07T19:00Z' 为 false ⇒ 漏。
+    const results = manager.getByDateRange('2026-03-08', '2026-03-08')
+    expect(results).toHaveLength(1)
+    expect(results[0].content).toBe('凌晨笔记')
+  })
+
+  it('getByDateRange：完整 ISO 边界保持绝对时间范围语义（不回归）', () => {
+    const manager = useOutputManager()
+    const r = manager.create({ type: 'note', content: '正午笔记', roomSource: 'study' })
+    // 本地 2026-03-08 12:00 → UTC 2026-03-08T04:00Z
+    const noonISO = new Date(2026, 2, 8, 12, 0, 0).toISOString()
+    manager.update(r!.id, { createdAt: noonISO, updatedAt: noonISO })
+
+    const lo = new Date(2026, 2, 8, 0, 0, 0, 0).toISOString()
+    const hi = new Date(2026, 2, 8, 23, 59, 59, 999).toISOString()
+    const results = manager.getByDateRange(lo, hi)
+    expect(results).toHaveLength(1)
+  })
+
   it('records getter 返回所有记录的副本', () => {
     const manager = useOutputManager()
     manager.create({ type: 'note', content: '测试', roomSource: 'study' })

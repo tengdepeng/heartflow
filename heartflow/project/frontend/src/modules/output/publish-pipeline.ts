@@ -5,7 +5,7 @@
 
 import { ref } from 'vue'
 import { storage } from '../../engine/storage'
-import { getLocalDateKey } from '../../utils/time'
+import { getLocalDateKey, normalizeRangeBound } from '../../utils/time'
 import type { OutputRecord, OutputRecordType } from './types'
 import { governanceCheckPublish } from './governance-gate'
 
@@ -1052,9 +1052,11 @@ export function usePublishPipeline(
   ): PublishStats {
     const start = period?.start || '1970-01-01'
     const end = period?.end || '2099-12-31'
+    const rangeLo = normalizeRangeBound(start, true)
+    const rangeHi = normalizeRangeBound(end, false)
 
     const filteredRecords = allRecords.filter(r => {
-      return r.createdAt >= start && r.createdAt <= end
+      return r.createdAt >= rangeLo && r.createdAt <= rangeHi
     })
 
     // 阶段统计

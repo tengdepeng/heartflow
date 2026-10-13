@@ -5,6 +5,7 @@
 // ============================================================
 
 import { storage } from '../../engine/storage'
+import { normalizeRangeBound } from '../../utils/time'
 import { ref } from 'vue'
 import type {
   OutputRecord,
@@ -287,9 +288,11 @@ export function useOutputManager(config: Partial<OutputConfig> = {}): IOutputMan
 
   /** 按日期范围获取记录 */
   function getByDateRange(start: string, end: string): OutputRecord[] {
-    return _records.filter(r => {
-      return r.createdAt >= start && r.createdAt <= end
-    })
+    // start/end 可能是裸本地日历键（'YYYY-MM-DD'）或完整 ISO；规范化为完整
+    // ISO 时刻边界，避免裸键与 UTC ISO 字典序比较导致结束日整天被漏（TZ）。
+    const lo = normalizeRangeBound(start, true)
+    const hi = normalizeRangeBound(end, false)
+    return _records.filter(r => r.createdAt >= lo && r.createdAt <= hi)
   }
 
   // ============================================================

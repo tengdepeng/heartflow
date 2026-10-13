@@ -6,7 +6,7 @@
 import { ref } from 'vue'
 import { storage } from '../../engine/storage'
 import type { Anchor } from './types'
-import { getLocalMonthKey } from '../../utils/time'
+import { getLocalMonthKey, normalizeRangeBound } from '../../utils/time'
 
 // ---- 手札类型 ----
 
@@ -131,8 +131,11 @@ export function useAnchorJournal() {
 
   /** 获取日期范围内的手札 */
   function getByDateRange(start: string, end: string): AnchorJournal[] {
+    // 兼容裸本地日历键与完整 ISO：规范化为完整 ISO 时刻边界后再绝对比较。
+    const lo = normalizeRangeBound(start, true)
+    const hi = normalizeRangeBound(end, false)
     return journals.value
-      .filter(j => j.createdAt >= start && j.createdAt <= end)
+      .filter(j => j.createdAt >= lo && j.createdAt <= hi)
       .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
   }
 
