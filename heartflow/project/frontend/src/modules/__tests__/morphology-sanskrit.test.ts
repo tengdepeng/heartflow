@@ -17,9 +17,9 @@ describe('古典语引 梵语动词引擎（波次② √as/√bhū/√kṛ/√v
     expect(SANSKRIT_VERB_SEED.map((p) => p.root)).toEqual(['as', 'bhū', 'kṛ', 'vid'])
   })
 
-  it('generateSanskritVerb 产出全部显式形态（119 形，含双数 du + 自善 ātmanepada + √bhū opt/imp + √as/√vid 完成时）', () => {
+  it('generateSanskritVerb 产出全部显式形态（130 形，含双数 du + 自善 ātmanepada + √bhū opt/imp + √bhū aorist + √as/√vid 完成时）', () => {
     const all: SanskritVerbForm[] = SANSKRIT_VERB_SEED.flatMap((p) => generateSanskritVerb(p))
-    expect(all).toHaveLength(119)
+    expect(all).toHaveLength(130)
     // 代表性：√as 现在直陈 3sg
     const as3 = all.find(
       (f) =>
@@ -109,6 +109,33 @@ describe('古典语引 梵语动词引擎（波次② √as/√bhū/√kṛ/√v
     expect(f?.features).toContain('祈愿式')
     const f2 = SANSKRIT_VERB_SEED.flatMap((p) => generateSanskritVerb(p)).find((x) => x.form === 'bhavāni')
     expect(f2?.features).toContain('命令式')
+  })
+
+  it('√bhū 不定过去时（aorist, root aorist）：para 全九形 + ātm 仅高置信两形，SEED 新增 11 形（119→130）', () => {
+    // 不定过去时·直陈（root aorist，带 v 插音不规则：1sg/1du/3pl 有 v）
+    expect(analyzeSanskritVerb('abhūt')?.tense).toBe('aor')
+    expect(analyzeSanskritVerb('abhūt')?.voice).toBe('para')
+    expect(analyzeSanskritVerb('abhūt')?.purusha).toBe('3')
+    expect(analyzeSanskritVerb('abhūvam')?.tense).toBe('aor')
+    expect(analyzeSanskritVerb('abhūvam')?.purusha).toBe('1')
+    expect(analyzeSanskritVerb('abhūvan')?.tense).toBe('aor')
+    expect(analyzeSanskritVerb('abhūvan')?.purusha).toBe('3')
+    expect(analyzeSanskritVerb('abhūvan')?.number).toBe('pl')
+    // ātm 仅高置信两形（3sg/3du）
+    expect(analyzeSanskritVerb('abhūta')?.tense).toBe('aor')
+    expect(analyzeSanskritVerb('abhūtām')?.tense).toBe('aor')
+    // 同形合法多解：abhūta 命中 para 2pl / ātm 3sg；abhūtām 命中 para 3du / ātm 3du（不同 voice/number，非虚增）
+    const abhutaList = analyzeSanskritVerbs('abhūta')
+    expect(abhutaList.some((a) => a.voice === 'atm' && a.purusha === '3' && a.number === 'sg' && a.tense === 'aor')).toBe(true)
+    expect(abhutaList.some((a) => a.voice === 'para' && a.purusha === '2' && a.number === 'pl' && a.tense === 'aor')).toBe(true)
+    // 单值查询返回先登记的 para（先到先得，向后兼容）
+    expect(analyzeSanskritVerb('abhūta')?.voice).toBe('para')
+    expect(analyzeSanskritVerbs('abhūtām').length).toBeGreaterThanOrEqual(2)
+    // 不与他善现在时混淆：abhūt 只命中 aorist，不含 pres
+    expect(analyzeSanskritVerbs('abhūt').every((a) => a.tense === 'aor')).toBe(true)
+    // features 标注含「不定过去时」
+    const f = SANSKRIT_VERB_SEED.flatMap((p) => generateSanskritVerb(p)).find((x) => x.form === 'abhūt')
+    expect(f?.features).toContain('不定过去时')
   })
 
   it('analyzeSanskritVerb 反向还原（定位 root + 语法属性，不串味）', () => {

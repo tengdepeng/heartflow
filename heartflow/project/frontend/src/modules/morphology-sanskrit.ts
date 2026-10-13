@@ -7,8 +7,8 @@
 // 设计差异（相对拉丁/希腊）：梵语独有双数（dual）→ SanskritNumber 含 sg/du/pl；
 //   语态按 parasmaipada（他善/主动）/ ātmanepada（自善/中动）/ passive（被动）；时态含 aorist（不定过去 luṅ）。
 //   连声(sandhi)子系统为独立后续项（不在本脚手架内）。
-//   已落地：现在时直陈 sg/du/pl（du：as/bhū/kṛ·para）+ 自善 ātmanepada 现在时直陈（√bhū thematic 全九形 + √kṛ class-8 标准范式）+ √bhū 虚拟式·命令式（opt·imp，para 全九形 + ātm 除 1sg/2sg 存疑形外；第1类 thematic 规则范式）/ 完成时（√as·√vid）/ 未完成（√as）/ 天城体入口 / 与 morphology-langs 判别联动 / 与 sandhi 串联（连声索引）。注：√as/√vid 自善因 athematic 中动不规则，待权威核 DEFER。
-// DEFER（后续子切片）：√vid 双数（不规则待权威核）/ √as·√vid 自善 ātmanepada（athematic 中动不规则）/ √bhū 自善 imp 1sg·2sg（bhavai/bhavāi、bharasva/bhavasva 存疑，待核验）/ √kṛ·√as·√vid opt·imp（非 thematic 规则，待权威核）/ aorist(luṅ) / 10 动词类完整映射。双数 du（as/bhū/kṛ·para）+ 自善 ātmanepada（√bhū·√kṛ 现在时直陈）+ √bhū opt·imp（para + ātm 除存疑形）已补。
+//   已落地：现在时直陈 sg/du/pl（du：as/bhū/kṛ·para）+ 自善 ātmanepada 现在时直陈（√bhū thematic 全九形 + √kṛ class-8 标准范式）+ √bhū 虚拟式·命令式（opt·imp，para 全九形 + ātm 除 1sg/2sg 存疑形外；第1类 thematic 规则范式）+ √bhū 不定过去时（aorist root aorist，para 全九形 + ātm 仅 3sg/3du）/ 完成时（√as·√vid）/ 未完成（√as）/ 天城体入口 / 与 morphology-langs 判别联动 / 与 sandhi 串联（连声索引）。注：√as/√vid 自善因 athematic 中动不规则，待权威核 DEFER。
+// DEFER（后续子切片）：√vid 双数（不规则待权威核）/ √as·√vid 自善 ātmanepada（athematic 中动不规则）/ √bhū 自善 imp 1sg·2sg（bhavai/bhavāi、bharasva/bhavasva 存疑，待核验）/ √bhū 自善 aorist v 存疑形（abhūvi/abhūvahi 等，待核验）/ √kṛ·√as·√vid opt·imp·aorist（s-aorist/athematic 不规则，待权威核）/ 10 动词类完整映射。双数 du（as/bhū/kṛ·para）+ 自善 ātmanepada（√bhū·√kṛ 现在时直陈）+ √bhū opt·imp（para + ātm 除存疑形）+ √bhū aorist（root aorist para 全九形 + ātm 仅 3sg/3du）已补。
 // ============================================================
 
 export type SanskritPurusha = '1' | '2' | '3' // 人称（puruṣa：1 我/我们、2 你/你们、3 他/他们）
@@ -205,6 +205,18 @@ export const SANSKRIT_VERB_SEED: SanskritVerbParadigm[] = [
       { mood: 'imp', voice: 'atm', tense: 'pres', purusha: '1', number: 'pl', form: 'bhavāmahai' },
       { mood: 'imp', voice: 'atm', tense: 'pres', purusha: '2', number: 'pl', form: 'bhavadhvam' },
       { mood: 'imp', voice: 'atm', tense: 'pres', purusha: '3', number: 'pl', form: 'bhavantām' },
+      // 不定过去时·直陈（aorist, luṅ；√bhū 走 root aorist，带 v 插音不规则：1sg/1du/3pl 有 v）；para 全九形 + ātm 仅高置信两形（3sg/3du），其余 ātm v 存疑形 DEFER
+      { mood: 'ind', voice: 'para', tense: 'aor', purusha: '1', number: 'sg', form: 'abhūvam' },
+      { mood: 'ind', voice: 'para', tense: 'aor', purusha: '2', number: 'sg', form: 'abhūs' },
+      { mood: 'ind', voice: 'para', tense: 'aor', purusha: '3', number: 'sg', form: 'abhūt' },
+      { mood: 'ind', voice: 'para', tense: 'aor', purusha: '1', number: 'du', form: 'abhūva' },
+      { mood: 'ind', voice: 'para', tense: 'aor', purusha: '2', number: 'du', form: 'abhūtam' },
+      { mood: 'ind', voice: 'para', tense: 'aor', purusha: '3', number: 'du', form: 'abhūtām' },
+      { mood: 'ind', voice: 'para', tense: 'aor', purusha: '1', number: 'pl', form: 'abhūma' },
+      { mood: 'ind', voice: 'para', tense: 'aor', purusha: '2', number: 'pl', form: 'abhūta' },
+      { mood: 'ind', voice: 'para', tense: 'aor', purusha: '3', number: 'pl', form: 'abhūvan' },
+      { mood: 'ind', voice: 'atm', tense: 'aor', purusha: '3', number: 'sg', form: 'abhūta' },
+      { mood: 'ind', voice: 'atm', tense: 'aor', purusha: '3', number: 'du', form: 'abhūtām' },
       // 现在分词
       { mood: 'ptc', voice: 'para', tense: 'pres', gender: 'm', form: 'bhavan' },
       { mood: 'ptc', voice: 'para', tense: 'pres', gender: 'f', form: 'bhavatī' },
