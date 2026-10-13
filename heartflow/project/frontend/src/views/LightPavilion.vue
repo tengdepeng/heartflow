@@ -107,6 +107,9 @@
     <!-- 光之脉络（INCR-442：复用 goal-visualization 引擎 buildRadialLayout/getDomainProgress/getTierStats，暖琥珀径向总览） -->
     <LightVeinPanel :goals="goal.goals.value" />
 
+    <!-- 目标截止日（OCTA 对标候选 E：goal-deadline 引擎，本地日期 + 温和呈现，不弹窗不推送） -->
+    <GoalDeadlinePanel />
+
     <!-- 穹顶星光（愿景） -->
     <section data-enter class="dome-section">
       <div class="tier-header vision-header"><span>✨ 愿景 · 穹顶星光</span><button class="btn-add-sm" @click="openCreate('vision')">+</button></div>
@@ -490,6 +493,7 @@ import { useLightPavilionData } from '../modules/light/pavilion-data'
 import GoalGrowthArchivePanel from '../components/GoalGrowthArchivePanel.vue'
 import SpecialPlanArchivePanel from '../components/SpecialPlanArchivePanel.vue'
 import LightVeinPanel from '../components/LightVeinPanel.vue'
+import GoalDeadlinePanel from '../components/GoalDeadlinePanel.vue'
 import LightMilestoneTrail from '../components/LightMilestoneTrail.vue'
 import OldDreamPanel from '../components/OldDreamPanel.vue'
 import { useRoomResonance } from '../modules/room-resonance'
