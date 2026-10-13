@@ -17,9 +17,9 @@ describe('古典语引 梵语动词引擎（波次② √as/√bhū/√kṛ/√v
     expect(SANSKRIT_VERB_SEED.map((p) => p.root)).toEqual(['as', 'bhū', 'kṛ', 'vid'])
   })
 
-  it('generateSanskritVerb 产出全部显式形态（139 形，含双数 du + 自善 ātmanepada + √bhū opt/imp + √bhū aorist + √kṛ imp + √as/√vid 完成时）', () => {
+  it('generateSanskritVerb 产出全部显式形态（142 形，含双数 du + 自善 ātmanepada + √bhū opt/imp + √bhū aorist + √kṛ imp/opt + √as/√vid 完成时）', () => {
     const all: SanskritVerbForm[] = SANSKRIT_VERB_SEED.flatMap((p) => generateSanskritVerb(p))
-    expect(all).toHaveLength(139)
+    expect(all).toHaveLength(142)
     // 代表性：√as 现在直陈 3sg
     const as3 = all.find(
       (f) =>
@@ -157,6 +157,21 @@ describe('古典语引 梵语动词引擎（波次② √as/√bhū/√kṛ/√v
     // features 标注含「命令式」
     const f = SANSKRIT_VERB_SEED.flatMap((p) => generateSanskritVerb(p)).find((x) => x.form === 'karotu')
     expect(f?.features).toContain('命令式')
+  })
+
+  it('√kṛ 虚拟式·祈愿式（opt，kurv-ī- 干）：仅单数三形（中置信），SEED 新增 3 形（139→142）', () => {
+    expect(analyzeSanskritVerb('kurvīt')?.mood).toBe('opt')
+    expect(analyzeSanskritVerb('kurvīt')?.voice).toBe('para')
+    expect(analyzeSanskritVerb('kurvīt')?.purusha).toBe('3')
+    expect(analyzeSanskritVerb('kurvīt')?.number).toBe('sg')
+    expect(analyzeSanskritVerb('kurvīyam')?.mood).toBe('opt')
+    expect(analyzeSanskritVerb('kurvīyam')?.purusha).toBe('1')
+    expect(analyzeSanskritVerb('kurvīḥ')?.purusha).toBe('2')
+    // 不与他善现在时/命令式混淆：kurvīt 只命中 opt
+    expect(analyzeSanskritVerbs('kurvīt').every((a) => a.mood === 'opt')).toBe(true)
+    // features 标注含「祈愿式」
+    const f = SANSKRIT_VERB_SEED.flatMap((p) => generateSanskritVerb(p)).find((x) => x.form === 'kurvīt')
+    expect(f?.features).toContain('祈愿式')
   })
 
   it('analyzeSanskritVerb 反向还原（定位 root + 语法属性，不串味）', () => {

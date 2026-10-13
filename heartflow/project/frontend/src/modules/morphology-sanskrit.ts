@@ -7,8 +7,8 @@
 // 设计差异（相对拉丁/希腊）：梵语独有双数（dual）→ SanskritNumber 含 sg/du/pl；
 //   语态按 parasmaipada（他善/主动）/ ātmanepada（自善/中动）/ passive（被动）；时态含 aorist（不定过去 luṅ）。
 //   连声(sandhi)子系统为独立后续项（不在本脚手架内）。
-//   已落地：现在时直陈 sg/du/pl（du：as/bhū/kṛ·para）+ 自善 ātmanepada 现在时直陈（√bhū thematic 全九形 + √kṛ class-8 标准范式）+ √bhū 虚拟式·命令式（opt·imp，para 全九形 + ātm 除 1sg/2sg 存疑形外；第1类 thematic 规则范式）+ √bhū 不定过去时（aorist root aorist，para 全九形 + ātm 仅 3sg/3du）+ √kṛ 命令式（imp，第8类祈使式特征范式 para 全九形）/ 完成时（√as·√vid）/ 未完成（√as）/ 天城体入口 / 与 morphology-langs 判别联动 / 与 sandhi 串联（连声索引）。注：√as/√vid 自善因 athematic 中动不规则，待权威核 DEFER。
-// DEFER（后续子切片）：√vid 双数（不规则待权威核）/ √as·√vid 自善 ātmanepada（athematic 中动不规则）/ √bhū 自善 imp 1sg·2sg（bhavai/bhavāi、bharasva/bhavasva 存疑，待核验）/ √bhū 自善 aorist v 存疑形（abhūvi/abhūvahi 等，待核验）/ √kṛ optative（疑 kurvīya- 干，待核验）/ √kṛ·√as·√vid ātm opt·imp / √as·√vid opt·imp·aorist（athematic 不规则）/ √kṛ·√as·√vid aorist（s-aorist 等，待权威核）/ 10 动词类完整映射。双数 du（as/bhū/kṛ·para）+ 自善 ātmanepada（√bhū·√kṛ 现在时直陈）+ √bhū opt·imp（para + ātm 除存疑形）+ √bhū aorist（root aorist para 全九形 + ātm 仅 3sg/3du）+ √kṛ imp（第8类特征范式 para 全九形）已补。
+//   已落地：现在时直陈 sg/du/pl（du：as/bhū/kṛ·para）+ 自善 ātmanepada 现在时直陈（√bhū thematic 全九形 + √kṛ class-8 标准范式）+ √bhū 虚拟式·命令式（opt·imp，para 全九形 + ātm 除 1sg/2sg 存疑形外；第1类 thematic 规则范式）+ √bhū 不定过去时（aorist root aorist，para 全九形 + ātm 仅 3sg/3du）+ √kṛ 命令式（imp，第8类祈使式特征范式 para 全九形）+ √kṛ 虚拟式（opt，kurv-ī- 干仅单数三形，中置信）/ 完成时（√as·√vid）/ 未完成（√as）/ 天城体入口 / 与 morphology-langs 判别联动 / 与 sandhi 串联（连声索引）。注：√as/√vid 自善因 athematic 中动不规则，待权威核 DEFER。
+// DEFER（后续子切片）：√vid 双数（不规则待权威核）/ √as·√vid 自善 ātmanepada（athematic 中动不规则）/ √bhū 自善 imp 1sg·2sg（bhavai/bhavāi、bharasva/bhavasva 存疑，待核验）/ √bhū 自善 aorist v 存疑形（abhūvi/abhūvahi 等，待核验）/ √kṛ optative du/pl 及 ātm（kurv-ī- 类推，把握不足，待核验）/ √kṛ·√as·√vid ātm opt·imp / √as·√vid opt·imp·aorist（athematic 不规则）/ √kṛ·√as·√vid aorist（s-aorist 等，待权威核）/ 10 动词类完整映射。双数 du（as/bhū/kṛ·para）+ 自善 ātmanepada（√bhū·√kṛ 现在时直陈）+ √bhū opt·imp（para + ātm 除存疑形）+ √bhū aorist（root aorist para 全九形 + ātm 仅 3sg/3du）+ √kṛ imp（第8类特征范式 para 全九形）+ √kṛ opt（kurv-ī- 干仅单数三形，中置信）已补。
 // ============================================================
 
 export type SanskritPurusha = '1' | '2' | '3' // 人称（puruṣa：1 我/我们、2 你/你们、3 他/他们）
@@ -260,6 +260,10 @@ export const SANSKRIT_VERB_SEED: SanskritVerbParadigm[] = [
       { mood: 'imp', voice: 'para', tense: 'pres', purusha: '1', number: 'pl', form: 'karavāma' },
       { mood: 'imp', voice: 'para', tense: 'pres', purusha: '2', number: 'pl', form: 'karota' },
       { mood: 'imp', voice: 'para', tense: 'pres', purusha: '3', number: 'pl', form: 'kurvantu' },
+      // 虚拟式·祈愿式（opt，第8类 kurv-ī- 干；仅单数三形中置信——kurvīt 文献实词，du/pl 类推把握不足 DEFER）
+      { mood: 'opt', voice: 'para', tense: 'pres', purusha: '1', number: 'sg', form: 'kurvīyam' },
+      { mood: 'opt', voice: 'para', tense: 'pres', purusha: '2', number: 'sg', form: 'kurvīḥ' },
+      { mood: 'opt', voice: 'para', tense: 'pres', purusha: '3', number: 'sg', form: 'kurvīt' },
       // 现在分词
       { mood: 'ptc', voice: 'para', tense: 'pres', gender: 'm', form: 'kurvan' },
       { mood: 'ptc', voice: 'para', tense: 'pres', gender: 'f', form: 'kurvatī' },
