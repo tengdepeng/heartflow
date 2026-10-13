@@ -7,6 +7,10 @@
  * 业务日期不能使用 UTC ISO 日期，以避免本地午夜附近跨日。
  */
 export function getLocalDateKey(date: Date = new Date()): string {
+  // ⚠️ 防御 Invalid Date：传入 `new Date('')` / `new Date('garbage')` 会令
+  // getFullYear 等返回 NaN，拼出 'NaN-NaN-NaN' 误命中日期分组 / 过滤。
+  // 与同文件 getLocalMonthKey 的 NaN 防御保持一致。
+  if (!(date instanceof Date) || Number.isNaN(date.getTime())) return ''
   const year = date.getFullYear()
   const month = String(date.getMonth() + 1).padStart(2, '0')
   const day = String(date.getDate()).padStart(2, '0')

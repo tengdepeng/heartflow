@@ -15,6 +15,12 @@ describe('getLocalDateKey', () => {
     const result = getLocalDateKey()
     expect(result).toMatch(/^\d{4}-\d{2}-\d{2}$/)
   })
+
+  it('非法日期返回空串而非 NaN 键（防御分组污染）', () => {
+    expect(getLocalDateKey(new Date(''))).toBe('')
+    expect(getLocalDateKey(new Date('garbage'))).toBe('')
+    expect(getLocalDateKey(new Date(NaN))).toBe('')
+  })
 })
 
 describe('formatTime', () => {
