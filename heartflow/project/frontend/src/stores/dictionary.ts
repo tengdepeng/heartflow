@@ -74,13 +74,15 @@ export const useDictionaryStore = defineStore('dictionary', () => {
     saveEntries(entries.value)
   }
 
-  function addEntry(word: string, definition: string, category: string = '', tags: string[] = []): DictEntry {
+  function addEntry(word: string, definition: string, category: string = '', tags?: string[]): DictEntry {
+    // ⚠️ 引用隔离（Class 8 · 引用共享静默串改）：tags 不可直接挂调用方传入的数组
+    // （调用方后续 mutate 会静默串改存储 entry），统一在入库存副本，切断引用共享。
     const entry: DictEntry = {
       id: `dict_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
       word: word.trim(),
       definition: definition.trim(),
       category: category.trim(),
-      tags,
+      tags: tags ? [...tags] : [],
       createdAt: new Date().toISOString(),
       status: 'active',
     }

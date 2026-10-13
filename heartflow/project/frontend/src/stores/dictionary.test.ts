@@ -49,6 +49,24 @@ describe('dictionary store', () => {
     expect(store.entries[0].tags).toEqual(['专注', '工作'])
   })
 
+  it('判别力（Class8 引用共享）：同一外部数组传给两条 entry，二者隔离不串改', () => {
+    const store = useDictionaryStore()
+    const shared = ['t1']
+    const a = store.addEntry('A词', 'x', 'c', shared)
+    const b = store.addEntry('B词', 'y', 'c', shared)
+    shared.push('t2') // 调用方后续修改共享数组
+    expect(a.tags).toEqual(['t1']) // 两条存储 entry 均不应被串改
+    expect(b.tags).toEqual(['t1'])
+  })
+
+  it('判别力（Class8 引用共享）：传入的外部 tags 数组被复制，调用方后续 mutate 不污染存储', () => {
+    const store = useDictionaryStore()
+    const external = ['t1']
+    const e = store.addEntry('C词', 'x', 'c', external)
+    external.push('t2') // 调用方后续修改自己的数组
+    expect(e.tags).toEqual(['t1']) // 存储 entry 不受影响
+  })
+
   it('categories 自动聚合分类', () => {
     const store = useDictionaryStore()
     store.addEntry('心流', '状态', '心理')
