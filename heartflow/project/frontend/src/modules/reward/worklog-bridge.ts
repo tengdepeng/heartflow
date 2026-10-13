@@ -180,7 +180,7 @@ export function useWorklogRewardBridge(
   function getTodayBridgeIncome(): number {
     const today = getLocalDateKey()
     return mappings.value
-      .filter(m => m.mappedAt.startsWith(today))
+      .filter(m => getLocalDateKey(new Date(m.mappedAt)) === today)
       .reduce((sum, m) => sum + m.amount, 0)
   }
 

@@ -8,6 +8,7 @@
 
 import type { ScarMark } from './marks'
 import { SCAR_TYPE_META } from './types'
+import { getLocalMonthKey } from '../../utils/time'
 
 const DAY = 86_400_000
 
@@ -62,7 +63,7 @@ export function scarOverview(marks: ScarMark[], now: Date = new Date()): ScarOve
     if (m.at) {
       const t = new Date(m.at).getTime()
       if (isFinite(t)) {
-        if (m.at.startsWith(yearMonth)) thisMonth++
+        if (getLocalMonthKey(m.at) === yearMonth) thisMonth++
         ageSum += Math.max(0, (nowT - t) / DAY)
         if (last === null || t > new Date(last).getTime()) last = m.at
       }

@@ -116,7 +116,7 @@ export interface ForestOverview {
 export function forestOverview(trees: FocusTree[], now = new Date()): ForestOverview {
   const today = getLocalDateKey(now)
   const growing = trees.filter(t => t.status === 'growing')
-  const todayTrees = trees.filter(t => t.plantedAt.startsWith(today))
+  const todayTrees = trees.filter(t => getLocalDateKey(new Date(t.plantedAt)) === today)
   const totalFocusMs = growing.reduce((s, t) => s + t.focusMs, 0)
   const todayFocusMs = todayTrees
     .filter(t => t.status === 'growing')
@@ -149,7 +149,7 @@ export function forestDailyTrend(trees: FocusTree[], days = 7, now = new Date())
     const d = new Date(now)
     d.setDate(d.getDate() - i)
     const key = getLocalDateKey(d)
-    const dayTrees = trees.filter(t => t.status === 'growing' && t.plantedAt.startsWith(key))
+    const dayTrees = trees.filter(t => t.status === 'growing' && getLocalDateKey(new Date(t.plantedAt)) === key)
     out.push({
       date: key,
       focusMs: dayTrees.reduce((s, t) => s + t.focusMs, 0),
@@ -240,7 +240,7 @@ export interface InterruptionStats {
 /** 中断统计（原因分布 + 平均坚持时长） */
 export function interruptionStats(records: InterruptionRecord[], now = new Date()): InterruptionStats {
   const today = getLocalDateKey(now)
-  const todayCount = records.filter(r => r.occurredAt.startsWith(today)).length
+  const todayCount = records.filter(r => getLocalDateKey(new Date(r.occurredAt)) === today).length
   const byCategory: Record<string, number> = {}
   for (const r of records) {
     byCategory[r.category] = (byCategory[r.category] ?? 0) + 1

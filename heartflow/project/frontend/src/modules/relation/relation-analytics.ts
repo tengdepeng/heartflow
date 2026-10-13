@@ -10,6 +10,7 @@ import type { Person } from './types'
 import type { InteractionEntry, InteractionKind } from './interaction-journal'
 import { RELATION_LABELS, RELATION_COLORS } from './types'
 import { INTERACTION_KIND_META } from './interaction-journal'
+import { getLocalMonthKey } from '../../utils/time'
 
 const DAY = 86_400_000
 
@@ -76,7 +77,7 @@ export function relationOverview(
   let closest: { name: string; closeness: number } | null = null
 
   for (const p of persons) {
-    if (p.createdAt && p.createdAt.startsWith(yearMonth)) thisMonthAdded++
+    if (p.createdAt && getLocalMonthKey(p.createdAt) === yearMonth) thisMonthAdded++
     if (p.deceased || p.isSeat) memorial++
     closeSum += p.closeness ?? 0.3
     dateSum += p.importantDates?.length ?? 0

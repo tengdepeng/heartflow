@@ -731,7 +731,7 @@ function computeInferredScore(metrics: BodyMetric[]): number {
   let daysWithRecords = 0
   for (let i = 0; i < 7; i++) {
     const date = getLocalDateKey(new Date(now.getTime() - i * 86400000))
-    const hasRecord = metrics.some(m => m.timestamp?.startsWith(date))
+    const hasRecord = metrics.some(m => m.timestamp && getLocalDateKey(new Date(m.timestamp)) === date)
     if (hasRecord) daysWithRecords++
   }
   if (daysWithRecords > 0) {

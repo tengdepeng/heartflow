@@ -7,6 +7,7 @@ import { ref } from 'vue'
 import type { RewardRecord, ExpenseCategory, Budget, RewardStats } from './types'
 import { EXPENSE_CATEGORY_META } from './types'
 import { categoryLabelAny } from './custom-category'
+import { getLocalDateKey, getLocalMonthKey } from '../../utils/time'
 
 // ============================================================
 // 类型定义
@@ -226,7 +227,7 @@ export function useBudgetOptimizer() {
     // 上月实际支出
     const now = new Date()
     const lastMonth = `${now.getFullYear()}-${String(now.getMonth()).padStart(2, '0')}`
-    const lastMonthExpenses = expenses.filter(r => r.recordedAt.startsWith(lastMonth))
+    const lastMonthExpenses = expenses.filter(r => getLocalMonthKey(r.recordedAt) === lastMonth)
 
     const categories: ExpenseCategory[] = ['tools', 'learning', 'health', 'social', 'other-expense']
     const allocations: BudgetAllocation[] = []
@@ -288,7 +289,7 @@ export function useBudgetOptimizer() {
     const monthProgress = dayOfMonth / daysInMonth
 
     const currentMonthExpenses = records.filter(
-      r => r.type === 'expense' && r.recordedAt.startsWith(currentMonth),
+      r => r.type === 'expense' && getLocalMonthKey(r.recordedAt) === currentMonth,
     )
 
     const newAlerts: OverspendAlert[] = []

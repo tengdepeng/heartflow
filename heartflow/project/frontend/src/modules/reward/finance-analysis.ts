@@ -568,7 +568,7 @@ export function useChartData(getRecords: () => RewardRecord[]) {
     const spent: Record<string, number> = {}
 
     for (const r of records) {
-      if (r.type === 'expense' && r.recordedAt.startsWith(currentMonth)) {
+      if (r.type === 'expense' && getLocalMonthKey(r.recordedAt) === currentMonth) {
         spent[r.category] = (spent[r.category] || 0) + r.amount
       }
     }

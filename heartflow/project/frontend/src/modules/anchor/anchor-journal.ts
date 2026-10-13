@@ -6,6 +6,7 @@
 import { ref } from 'vue'
 import { storage } from '../../engine/storage'
 import type { Anchor } from './types'
+import { getLocalMonthKey } from '../../utils/time'
 
 // ---- 手札类型 ----
 
@@ -291,7 +292,7 @@ export function useAnchorJournal() {
     for (let m = 1; m <= 12; m++) {
       const monthStr = `${year}-${String(m).padStart(2, '0')}`
       const monthAnchors = anchors.filter(a => a.targetDate.startsWith(monthStr))
-      const monthJournals = journals.filter(j => j.createdAt.startsWith(monthStr))
+      const monthJournals = journals.filter(j => getLocalMonthKey(j.createdAt) === monthStr)
       const monthDone = monthAnchors.filter(a => a.done).length
 
       // 统计该月手札的情绪

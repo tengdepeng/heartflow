@@ -140,10 +140,10 @@ export function useRewardBridge() {
     const currentMonth = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`
 
     const monthIncome = records
-      .filter(r => r.type === 'income' && r.recordedAt.startsWith(currentMonth))
+      .filter(r => r.type === 'income' && getLocalMonthKey(r.recordedAt) === currentMonth)
       .reduce((s, r) => s + r.amount, 0)
     const monthExpense = records
-      .filter(r => r.type === 'expense' && r.recordedAt.startsWith(currentMonth))
+      .filter(r => r.type === 'expense' && getLocalMonthKey(r.recordedAt) === currentMonth)
       .reduce((s, r) => s + r.amount, 0)
 
     const totalIncome = records.filter(r => r.type === 'income').reduce((s, r) => s + r.amount, 0)

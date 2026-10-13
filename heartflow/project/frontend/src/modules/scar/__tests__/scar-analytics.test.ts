@@ -229,3 +229,19 @@ describe('scarInsights', () => {
     expect(insights.length).toBeLessThanOrEqual(2)
   })
 })
+
+describe('TZ 月键比对（本地月初跨月 bug 回归）', () => {
+  // 本地 2026-03-01 01:00（UTC+8），对应 UTC ISO 为 2026-02-28。
+  // 旧写法 `m.at.startsWith(yearMonth)` 会把这条「本地本月」的印记算作「上月」。
+  const LOCAL_NOW = new Date(2026, 2, 1, 1, 0) // 本地 2026-03-01 01:00
+  const ISO_LAST_MONTH_UTC = '2026-02-28T17:00:00.000Z' // 本地即 2026-03-01 01:00
+
+  it('scarOverview 把「本地本月」的印记计入本月（即便 UTC 月份是上月）', () => {
+    const marks: ScarMark[] = [
+      { id: 'm1', bodyPart: 'hand', severity: 2, description: '', scarType: 'cut', at: ISO_LAST_MONTH_UTC },
+      { id: 'm2', bodyPart: 'arm', severity: 1, description: '', scarType: 'wear', at: '2026-01-15T00:00:00.000Z' },
+    ]
+    const ov = scarOverview(marks, LOCAL_NOW)
+    expect(ov.thisMonth).toBe(1)
+  })
+})

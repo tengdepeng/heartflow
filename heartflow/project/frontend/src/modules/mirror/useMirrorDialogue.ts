@@ -259,7 +259,7 @@ function createDefaultHandlers(): ActionHandlerRegistry {
       const today = getLocalDateKey()
 
       const completedSessions = sessions.filter(s => s.status === 'completed')
-      const todaySessions = completedSessions.filter(s => s.completedAt?.startsWith(today))
+      const todaySessions = completedSessions.filter(s => s.completedAt && getLocalDateKey(new Date(s.completedAt)) === today)
       const todayFocusMinutes = todaySessions.reduce((sum, s) => sum + (s.elapsed || 0), 0) / 60000
       const activeNotes = notes.filter(n => !n.archived && !n.deletedAt)
       const todayAnchors = anchors.filter(a => a.targetDate === today)

@@ -106,7 +106,7 @@ function gatherActOne(): EvidenceLine[] {
   const completed = sessions.filter(s => s.status === 'completed')
   const totalFocus = completed.length
   const totalMs = completed.reduce((sum, s) => sum + (s.elapsed || 0), 0)
-  const todaySessions = completed.filter(s => s.completedAt?.startsWith(localToday))
+  const todaySessions = completed.filter(s => s.completedAt && getLocalDateKey(new Date(s.completedAt)) === localToday)
   const recentSessions = completed.filter(s => isRecent(s.completedAt || ''))
 
   if (totalFocus > 0) {

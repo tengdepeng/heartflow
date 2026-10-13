@@ -7,6 +7,7 @@
 // ============================================================
 
 import type { BreakRecord, RestPractice } from './types'
+import { getLocalMonthKey } from '../../utils/time'
 
 const DAY = 86_400_000
 
@@ -57,7 +58,7 @@ export function restOverview(records: BreakRecord[], now: Date = new Date()): Re
     moodSum += r.mood
     days.add(dayKey(new Date(r.date).getTime()))
     if (r.date && last === null) last = r.date
-    if (r.date.startsWith(yearMonth)) {
+    if (getLocalMonthKey(r.date) === yearMonth) {
       thisMonth++
       thisMonthMinutes += r.duration
     }

@@ -4,7 +4,7 @@
 //       任务绑定聚合、中断记录统计与存储。
 // ============================================================
 
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import {
   treeSpeciesForFocus,
   treeStageForFocus,
@@ -16,6 +16,7 @@ import {
   usePomodoroForest,
   INTERRUPTION_CATEGORY_META,
 } from '../pomodoro-forest'
+import type { FocusTree, InterruptionRecord } from '../pomodoro-forest'
 import type { FocusSession } from '../../../types'
 
 const { mockGetKV, mockSetKV, store } = vi.hoisted(() => {
@@ -268,5 +269,47 @@ describe('INTERRUPTION_CATEGORY_META 元数据完整性', () => {
       expect(meta.label.length).toBeGreaterThan(0)
       expect(meta.icon.length).toBeGreaterThan(0)
     }
+  })
+})
+
+describe('TZ 日键比对（本地午夜跨日 bug 回归）', () => {
+  // 本地 2026-03-15 00:30（UTC+8），对应 UTC ISO 日期为 2026-03-14。
+  // 旧写法 `field.startsWith(localDayKey)` 会把这条「本地今天」的记录算作「昨天」。
+  const LOCAL_NOW = new Date(2026, 2, 15, 0, 30) // 本地 2026-03-15 00:30
+  const ISO_YESTERDAY_UTC = '2026-03-14T16:30:00.000Z' // 本地即 2026-03-15 00:30
+
+  beforeEach(() => {
+    vi.useRealTimers()
+    vi.setSystemTime(LOCAL_NOW)
+  })
+  afterEach(() => {
+    vi.useRealTimers()
+  })
+
+  it('forestOverview 把「本地今天」的树计入今日（即便 UTC 日期是昨天）', () => {
+    const trees: FocusTree[] = [
+      { id: 't1', sessionId: 's1', species: 'sapling', stage: 2, focusMs: 25 * 60 * 1000, plantedAt: ISO_YESTERDAY_UTC, status: 'growing' },
+      { id: 't2', sessionId: 's2', species: 'seed', stage: 0, focusMs: 5 * 60 * 1000, plantedAt: '2026-02-01T00:00:00.000Z', status: 'growing' },
+    ]
+    const ov = forestOverview(trees)
+    expect(ov.todayTrees).toBe(1)
+  })
+
+  it('forestDailyTrend 把「本地今天」的树归入今天那一格', () => {
+    const trees: FocusTree[] = [
+      { id: 't1', sessionId: 's1', species: 'sapling', stage: 2, focusMs: 25 * 60 * 1000, plantedAt: ISO_YESTERDAY_UTC, status: 'growing' },
+    ]
+    const trend = forestDailyTrend(trees, 7)
+    const today = trend.find((t) => t.date === '2026-03-15')
+    expect(today).toBeDefined()
+    expect(today!.count).toBe(1)
+  })
+
+  it('interruptionStats 把「本地今天」的中断计入今日', () => {
+    const records: InterruptionRecord[] = [
+      { id: 'i1', sessionId: 's1', taskId: null, reason: 'x', category: 'other', occurredAt: ISO_YESTERDAY_UTC, focusMs: 1000 },
+    ]
+    const stats = interruptionStats(records)
+    expect(stats.today).toBe(1)
   })
 })

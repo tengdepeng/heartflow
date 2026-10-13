@@ -161,10 +161,10 @@ export function useRewardMilestones() {
         }
         case 'savings-rate': {
           const monthIncome = records.value
-            .filter((r) => r.type === 'income' && r.recordedAt.startsWith(today))
+            .filter((r) => r.type === 'income' && getLocalDateKey(new Date(r.recordedAt)) === today)
             .reduce((sum, r) => sum + r.amount, 0)
           const monthExpense = records.value
-            .filter((r) => r.type === 'expense' && r.recordedAt.startsWith(today))
+            .filter((r) => r.type === 'expense' && getLocalDateKey(new Date(r.recordedAt)) === today)
             .reduce((sum, r) => sum + r.amount, 0)
           currentValue = monthIncome > 0
             ? Math.round(((monthIncome - monthExpense) / monthIncome) * 100)
