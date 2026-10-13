@@ -1041,6 +1041,25 @@ describe('P25 worklog module', () => {
       expect(yearlyResult.content).toContain('年报')
     })
 
+    it('年报：年初凌晨（本地已跨年，UTC 仍属上年）的日志必须计入本年', () => {
+      // 本地 2026-01-01 03:00 = UTC 2025-12-31T19:00Z
+      const earlyISO = new Date(2026, 0, 1, 3, 0, 0).toISOString()
+      const entries = [makeEntry({ id: 'a', createdAt: earlyISO, updatedAt: earlyISO })]
+      const summaries: WorklogDailySummary[] = [
+        { date: '2026-01-01', entryCount: 1, totalFocusMinutes: 0, keyTags: [] },
+      ]
+      const yearlyResult = exporter.generateReport(entries, summaries, null, {
+        template: 'yearly',
+        format: 'markdown',
+        period: '2026',
+        includeHabits: false,
+        includePrediction: false,
+        includeMood: true,
+      })
+      // 判别度：老写法 createdAt.startsWith('2026') 对 '2025-12-31T...Z' 为 false ⇒ 计数 0
+      expect(yearlyResult.content).toContain('总日志数：1 条')
+    })
+
     it('copyToClipboard should attempt to write to clipboard', async () => {
       const writeTextMock = vi.fn().mockResolvedValue(undefined)
       Object.defineProperty(navigator, 'clipboard', {

@@ -169,3 +169,33 @@ describe('netAssetTrend 月度趋势', () => {
     expect(s[5].month).toBe('2026-02')
   })
 })
+
+// ============================================================
+// 时区边界（TZ 比对漏拦 · 与 :90/:106 转账/还款本地化口径对齐）
+// 缺陷根因：accountBalanceAt 对 records 用 (r.at ?? '').slice(0, 10) 与 asOf 做
+// 字符串比较，而 r.at 是 UTC ISO 串。本地 00:00–08:00 发生的记账，UTC 仍属
+// 前一天，slice 取到的「日」比本地日历日小一天，导致跨日截断误判。
+// 判别度：把 :85 改回 slice(0,10) 写法，下面凌晨用例应转红。
+// ============================================================
+/** 本地某日某时 → UTC ISO 时间戳（本地 03:00 = UTC 前一天 19:00） */
+function localDayISO(y: number, m: number, d: number, h: number, min = 0): string {
+  return new Date(y, m - 1, d, h, min, 0).toISOString()
+}
+
+describe('accountBalanceAt · 时区边界（TZ 比对漏拦）', () => {
+  it('月初凌晨（本地已过 UTC 零点）的收入不得计入「前一日」asOf', () => {
+    // 本地 2026-03-15 03:00 = UTC 2026-03-14T19:00Z
+    const at = localDayISO(2026, 3, 15, 3, 0)
+    const records = [rec({ id: 'x', type: 'income', amount: 1000, at })]
+    // asOf = 本地 2026-03-14：该记录本地属于 03-15，应被截断排除
+    // 判别：老写法 slice(0,10) 取 '2026-03-14' == asOf，不跳过 → 余额虚高 1000
+    expect(accountBalanceAt(acc(), records, [], '2026-03-14')).toBe(0)
+  })
+
+  it('上半夜（本地与 UTC 同属一天）的记录计入当日 asOf', () => {
+    // 本地 2026-03-15 12:00 = UTC 2026-03-15T04:00Z，两口径同属 03-15
+    const at = localDayISO(2026, 3, 15, 12, 0)
+    const records = [rec({ id: 'y', type: 'income', amount: 500, at })]
+    expect(accountBalanceAt(acc(), records, [], '2026-03-15')).toBe(500)
+  })
+})

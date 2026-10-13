@@ -692,7 +692,7 @@ function generateYearlyReport(
   config: ReportOptions
 ): string {
   const year = config.period || new Date().getFullYear().toString()
-  const yearEntries = entries.filter(e => e.createdAt.startsWith(year))
+  const yearEntries = entries.filter(e => getLocalDateKey(new Date(e.createdAt)).startsWith(year))
 
   const totalFocus = summaries.reduce((sum, s) => sum + s.totalFocusMinutes, 0)
   const streakDays = computeStreakDays(summaries)

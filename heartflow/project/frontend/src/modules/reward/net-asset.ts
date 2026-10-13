@@ -82,7 +82,7 @@ export function accountBalanceAt(
 ): number {
   let b = acc.initialBalance
   for (const r of records) {
-    if ((r.at ?? '').slice(0, 10) > asOf) continue
+    if (getLocalDateKey(new Date(r.at)) > asOf) continue
     if ((r.account ?? DEFAULT_ACCOUNT_ID) !== acc.id) continue
     b += r.type === 'income' ? r.amount : -r.amount
   }
