@@ -20,6 +20,7 @@ import { useRuntimeStore } from './stores/runtime'
 import { useResonance } from './resonance'
 import { setRouteSource } from './modules/advisor/featureDictionary'
 import { reloadFontLibrary } from './modules/font-library/font-library'
+import { syncRemoteFonts } from './modules/guard/useRemoteFonts'
 
 async function bootstrap() {
   // 容错工具：单个初始化步骤失败只记日志，绝不阻断挂载
@@ -85,6 +86,9 @@ async function bootstrap() {
 
   // 应用已持久化的字体库选择（INCR-501，读存储后写入 CSS 变量；须在 initStorage 之后）
   void safe('fontLibrary', () => reloadFontLibrary())
+
+  // 远程 webfont 宪法门控（默认关闭 → 零外链；仅用户显式授权才注入 Google Fonts <link>）
+  void safe('remoteFonts', () => syncRemoteFonts())
 
   // 挂载（即使以上步骤有失败，也必须挂载，保证界面可见）
   app.mount('#app')

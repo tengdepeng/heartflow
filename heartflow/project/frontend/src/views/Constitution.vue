@@ -443,6 +443,23 @@
             </span>
           </label>
         </div>
+
+        <div class="override-card override-card--gate">
+          <div class="override-info">
+            <span class="override-label">允许远程字体加载</span>
+            <span class="override-desc">宪法第 I 条·本地私有（fail-closed）。开启后才从 Google Fonts 拉取品牌 webfont（Poppins / Lora / Noto Serif SC / Noto Sans SC）；默认关闭，全部回落系统字体栈。离线、内网与桌面打包场景建议保持关闭。</span>
+          </div>
+          <label class="toggle-switch">
+            <input
+              type="checkbox"
+              :checked="configStore.config.complianceOverride.allowRemoteFonts"
+              @change="toggleRemoteFonts(($event.target as HTMLInputElement).checked)"
+            />
+            <span class="toggle-track">
+              <span class="toggle-thumb"></span>
+            </span>
+          </label>
+        </div>
       </div>
     </section>
 
@@ -624,6 +641,7 @@ import { getLocalDateKey } from '../utils/time'
 import { useConstitutionStore } from '@/stores/constitution'
 import { useConfigStore } from '@/stores/config'
 import { showToast } from '@/modules/toast'
+import { syncRemoteFonts } from '@/modules/guard/useRemoteFonts'
 import type { MutableRule } from '@/types'
 import { useConstitutionEffect, useRuleEffectPreview } from '@/composables/useConstitutionEffect'
 import { ruleHasRuntimeEffect } from '@/engine/constitution-effects'
@@ -642,6 +660,22 @@ const configStore = useConfigStore()
 const effectEngine = useConstitutionEffect()
 
 const romanNumerals = ['I', 'II', 'III', 'IV']
+
+/**
+ * 远程字体授权开关：写配置后立即同步 <head> 注入，无需重启。
+ * 关 → 收回外链回落系统字体栈；开 → 注入 Google Fonts。
+ */
+function toggleRemoteFonts(enabled: boolean) {
+  configStore.updateComplianceOverride('allowRemoteFonts', enabled)
+  // 必须传入 store 内存态：updateComplianceOverride 只改内存不落盘，
+  // 若 syncRemoteFonts 走读盘会拿到旧值（单测绿、真机不注入的根因）。
+  syncRemoteFonts(enabled)
+  showToast(
+    enabled
+      ? '已允许远程字体加载：将向 Google Fonts 发起请求'
+      : '已收回远程字体：回落系统字体栈，恢复零外链',
+  )
+}
 
 const typeLabels: Record<string, string> = {
   value: '价值观',
@@ -963,7 +997,7 @@ function onThresholdChange(e: Event): void {
   /* 左右/顶部内边距交给 RoomLayout 统一内容区，根仅保留底部浮层避让 */
   padding: 0 0 80px;
   position: relative;
-  min-height: 100vh;
+  min-height: 100%;
 }
 
 /* ---- 氛围背景 ---- */

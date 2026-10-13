@@ -525,6 +525,15 @@ export interface AppConfig {
      * 此项属于第1条硬约束的「显式同意」例外，必须由用户在宪法页面主动打开，系统不默认预设任何云端地址。
      */
     allowExternalAI: boolean
+    /**
+     * 第1条「本地私有·fail-closed」远程字体显式同意闸：true = 允许从 Google Fonts
+     * （fonts.googleapis.com / fonts.gstatic.com）拉取 webfont。
+     * 默认 false（fail-closed）：开箱零外部请求，所有远程字体 `<link>` 不注入，
+     * 页面回落系统字体栈（`--font-*` 令牌已带 fallback，不会白屏）。
+     * 桌面 Tauri 打包后仍会尝试外链，故默认必须关闭。
+     * 与 `allowExternalAI` 同构但**互相独立**：允许远程 AI 不代表允许出网拉字体。
+     */
+    allowRemoteFonts: boolean
   }
   /** 世界壳（三层空间）配置单一真源 */
   worldShell: WorldShellConfig
