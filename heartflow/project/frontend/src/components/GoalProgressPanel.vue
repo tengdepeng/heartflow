@@ -15,7 +15,6 @@
         @click="tab = t.value"
       >{{ t.label }}</button>
     </div>
-
     <!-- 概览 -->
     <div v-if="tab === 'overview'" class="gp-block">
       <div v-if="stats" class="gp-stats">
@@ -55,6 +54,63 @@
         </div>
       </div>
       <p v-if="!stats || stats.totalGoals === 0" class="gp-hint">暂无目标数据，先种下一颗目标种子吧。</p>
+    </div>
+
+    <!-- 多目标对比 -->
+    <div v-if="tab === 'compare'" class="gp-block">
+      <div class="gp-snap-head">
+        <span class="gp-block-label">多目标进度对比</span>
+        <span class="gp-compare-count">已选 {{ compareGoalIds.length }} / {{ props.goals.length }}</span>
+      </div>
+
+      <div v-if="props.goals.length" class="gp-compare-picker">
+        <button
+          v-for="g in props.goals"
+          :key="g.id"
+          class="gp-chip"
+          :class="{ 'gp-chip--on': compareGoalIds.includes(g.id) }"
+          @click="toggleCompareGoal(g.id)"
+        >{{ g.title }}</button>
+      </div>
+
+      <div v-if="compareGoalIds.length === 0" class="gp-compare-picker-hint">
+        点选上方目标即可并排对比其进度。
+      </div>
+
+      <template v-else>
+        <div class="gp-compare-summary">
+          <div class="gp-stat">
+            <span class="gp-stat-num">{{ Math.round(compareResult.averageProgress * 100) }}%</span>
+            <span class="gp-stat-label">平均进度</span>
+          </div>
+          <div class="gp-stat">
+            <span class="gp-stat-num">{{ compareResult.withSnapshots }}</span>
+            <span class="gp-stat-label">有快照</span>
+          </div>
+          <div class="gp-stat">
+            <span class="gp-stat-num">{{ compareResult.withoutSnapshots }}</span>
+            <span class="gp-stat-label">无快照</span>
+          </div>
+        </div>
+
+        <div v-for="row in compareResult.rows" :key="row.goalId" class="gp-compare-row">
+          <div class="gp-compare-row-head">
+            <span class="gp-compare-title">{{ row.title }}</span>
+            <span class="gp-compare-rate" :class="'gp-rate--' + row.direction">{{ rateText(row) }}</span>
+          </div>
+          <div class="gp-bar-track">
+            <div
+              class="gp-bar-fill"
+              :style="{ width: Math.round(row.progress * 100) + '%', background: PHASE_META[row.status].color }"
+            ></div>
+          </div>
+          <div class="gp-compare-meta">
+            <span>{{ Math.round(row.progress * 100) }}%（{{ row.anchorDone }}/{{ row.anchorCount }} 锚点）</span>
+            <span>{{ statusLabel(row.status) }}</span>
+            <span>{{ row.snapshotCount }} 张快照{{ row.lastSnapshotAt ? ' · 最近 ' + formatDate(row.lastSnapshotAt) : '' }}</span>
+          </div>
+        </div>
+      </template>
     </div>
 
     <!-- 日志 -->
@@ -112,20 +168,47 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 import { useProgressStats } from '../modules/goal/goal-progress'
+import { compareGoals } from '../modules/goal/goal-compare'
+import type { GoalCompareRow } from '../modules/goal/goal-compare'
 import type { Goal, GoalStatus } from '../modules/goal'
 
 const props = defineProps<{ goals: Goal[] }>()
 
 const TABS = [
   { value: 'overview', label: '概览' },
+  { value: 'compare', label: '对比' },
   { value: 'logs', label: '日志' },
   { value: 'snapshots', label: '快照' },
 ] as const
 
 const tab = ref<string>('overview')
 const selectedGoalId = ref<string>('')
+
+// ---- 多目标对比（OCTA 候选 F） ----
+
+/** 已勾选参与对比的目标 ID（保持点选顺序） */
+const compareGoalIds = ref<string[]>([])
+
+function toggleCompareGoal(id: string) {
+  const idx = compareGoalIds.value.indexOf(id)
+  if (idx >= 0) compareGoalIds.value.splice(idx, 1)
+  else compareGoalIds.value.push(id)
+}
+
+/** 对比聚合：纯函数消费已勾选目标 + 快照（复用 statsStore.snapshots，单一数据源） */
+const compareResult = computed(() => {
+  const picked = props.goals.filter((g) => compareGoalIds.value.includes(g.id))
+  return compareGoals(picked, statsStore.snapshots.value)
+})
+
+/** 速率文案（纯事实措辞，不含评价） */
+function rateText(row: GoalCompareRow): string {
+  if (row.direction === 'up') return `上升 ${row.rate}%/天`
+  if (row.direction === 'down') return `下降 ${Math.abs(row.rate)}%/天`
+  return '平稳'
+}
 
 const statsStore = useProgressStats()
 
@@ -169,6 +252,12 @@ const phaseRows = computed(() => {
     .sort((a, b) => b.count - a.count)
 })
 
+/** 挂载即读盘：快照/日志不依赖 goals 长度变化（对比页在挂载后立刻就要读快照）。 */
+onMounted(() => {
+  statsStore.loadSnapshots()
+  statsStore.loadLogs()
+})
+
 watch(() => props.goals.length, () => {
   if (props.goals.length > 0) {
     statsStore.loadSnapshots()
@@ -202,6 +291,13 @@ function formatTime(iso: string): string {
   const d = new Date(iso)
   const pad = (n: number) => String(n).padStart(2, '0')
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`
+}
+
+/** 仅日期（对比行用，避免刷屏完整时间） */
+function formatDate(iso: string): string {
+  const d = new Date(iso)
+  const pad = (n: number) => String(n).padStart(2, '0')
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
 }
 
 const PHASE_META: Record<GoalStatus, { icon: string; label: string; color: string }> = {
@@ -442,5 +538,71 @@ const PHASE_META: Record<GoalStatus, { icon: string; label: string; color: strin
   font-size: 12px;
   color: #7a879c;
   margin: 8px 0 0;
+}
+
+/* ---- 多目标对比（OCTA 候选 F） ---- */
+.gp-compare-count {
+  font-size: 11px;
+  color: #8a97ad;
+}
+.gp-compare-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.gp-chip {
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(140, 160, 190, 0.2);
+  background: transparent;
+  color: #aab6c9;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.gp-chip:hover { border-color: rgba(140, 160, 190, 0.4); }
+.gp-chip--on {
+  background: rgba(120, 150, 200, 0.2);
+  border-color: rgba(140, 170, 220, 0.5);
+  color: #dce4f0;
+}
+.gp-compare-picker-hint {
+  font-size: 12px;
+  color: #7a879c;
+  margin: 4px 0 0;
+}
+.gp-compare-summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.gp-compare-row {
+  margin-bottom: 12px;
+}
+.gp-compare-row-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 4px;
+}
+.gp-compare-title {
+  font-size: 13px;
+  color: #c6d0e0;
+}
+.gp-compare-rate {
+  font-size: 11px;
+}
+.gp-rate--up { color: #34d399; }
+.gp-rate--down { color: #d98c7a; }
+.gp-rate--flat { color: #7a879c; }
+.gp-compare-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 4px;
+  font-size: 11px;
+  color: #7a879c;
 }
 </style>
