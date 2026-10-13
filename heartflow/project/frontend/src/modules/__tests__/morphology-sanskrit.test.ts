@@ -17,9 +17,9 @@ describe('古典语引 梵语动词引擎（波次② √as/√bhū/√kṛ/√v
     expect(SANSKRIT_VERB_SEED.map((p) => p.root)).toEqual(['as', 'bhū', 'kṛ', 'vid'])
   })
 
-  it('generateSanskritVerb 产出全部显式形态（85 形，含双数 du + 自善 ātmanepada + √as/√vid 完成时）', () => {
+  it('generateSanskritVerb 产出全部显式形态（119 形，含双数 du + 自善 ātmanepada + √bhū opt/imp + √as/√vid 完成时）', () => {
     const all: SanskritVerbForm[] = SANSKRIT_VERB_SEED.flatMap((p) => generateSanskritVerb(p))
-    expect(all).toHaveLength(85)
+    expect(all).toHaveLength(119)
     // 代表性：√as 现在直陈 3sg
     const as3 = all.find(
       (f) =>
@@ -84,6 +84,31 @@ describe('古典语引 梵语动词引擎（波次② √as/√bhū/√kṛ/√v
     // 自善形不与他善同形（库内无重复条目）
     expect(analyzeSanskritVerbs('bhavate')).toHaveLength(1)
     expect(analyzeSanskritVerbs('kurute')).toHaveLength(1)
+  })
+
+  it('√bhū 虚拟式·命令式（opt/imp）：para 全九形 + ātm 除存疑形外，SEED 新增 34 形（85→119）', () => {
+    // 虚拟式 opt（stem bháve-，第1类 thematic 规则范式）
+    expect(analyzeSanskritVerb('bhaveyam')?.mood).toBe('opt')
+    expect(analyzeSanskritVerb('bhaveyam')?.voice).toBe('para')
+    expect(analyzeSanskritVerb('bhaveyam')?.purusha).toBe('1')
+    expect(analyzeSanskritVerb('bhaveyus')?.purusha).toBe('3')
+    expect(analyzeSanskritVerb('bhaveyus')?.number).toBe('pl')
+    expect(analyzeSanskritVerb('bhaveran')?.voice).toBe('atm')
+    expect(analyzeSanskritVerb('bhaveran')?.purusha).toBe('3')
+    // 命令式 imp（stem bhava-）
+    expect(analyzeSanskritVerb('bhavāni')?.mood).toBe('imp')
+    expect(analyzeSanskritVerb('bhavāni')?.purusha).toBe('1')
+    expect(analyzeSanskritVerb('bhavatu')?.mood).toBe('imp')
+    expect(analyzeSanskritVerb('bhavatu')?.purusha).toBe('3')
+    expect(analyzeSanskritVerb('bhavatu')?.voice).toBe('para')
+    expect(analyzeSanskritVerb('bhavantām')?.mood).toBe('imp')
+    // 同形合法多解：bhavatām 同时命中 imp para 3du / imp ātm 3sg / imp ātm 3du（不同 voice/number，非虚增）
+    expect(analyzeSanskritVerbs('bhavatām').length).toBeGreaterThanOrEqual(2)
+    // features 标注含「虚拟式」/「命令式」
+    const f = SANSKRIT_VERB_SEED.flatMap((p) => generateSanskritVerb(p)).find((x) => x.form === 'bhaveyam')
+    expect(f?.features).toContain('祈愿式')
+    const f2 = SANSKRIT_VERB_SEED.flatMap((p) => generateSanskritVerb(p)).find((x) => x.form === 'bhavāni')
+    expect(f2?.features).toContain('命令式')
   })
 
   it('analyzeSanskritVerb 反向还原（定位 root + 语法属性，不串味）', () => {
