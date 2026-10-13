@@ -343,6 +343,10 @@ describe('宪法合规 · 数据主权 （第1条）', () => {
       // 书签剪藏：用户显式粘贴/剪入 URL 后，由 fetchClipMeta 抓取 OG 元信息（标题/描述/预览图）。
       // 请求目标恒为用户提供的原始 URL，无默认外联，属用户主动触发的本地私有边界收发。
       'modules/bookmarks/clip.ts',
+      // 桌面快捷方式图标：dataUriToBytes 解析**本地内联 data: URI** 为 Uint8Array 供 Tauri 用。
+      // 入参被 `dataUri.startsWith('data:')` 硬前置校验，非 data: 直接 return null，
+      // **不可能外联**；闸门为纯文本匹配 fetch( 看不穿该前置条件，属扫描器误伤（实证 2026-10-13）。
+      'modules/desktop-shortcut/icon.ts',
     ]
 
     const violations: string[] = []

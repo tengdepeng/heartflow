@@ -94,9 +94,11 @@ describe('古典语引 梵语 IAST ↔ 天城体变体映射（波次②）', ()
     expect(iastToDevanagari('asti')).toBe('अस्ति')
   })
 
-  it('全 SEED 58 形往返恒等（iast→天城体→iast，覆盖词尾连写边界）', () => {
+  it('全 SEED 往返恒等（iast→天城体→iast，覆盖词尾连写边界）', () => {
     const forms = SANSKRIT_VERB_SEED.flatMap((p) => generateSanskritVerb(p))
-    expect(forms.length).toBe(58)
+    // ⚠️ 不写死形态数（此前硬编码 58，SEED 后续连续扩充到 142 后必然假红）。
+    // 改为「派生自真源 + 下限护栏」：既跟随 SEED 增长，又保证词库非空、断言有实质咬合力。
+    expect(forms.length).toBeGreaterThanOrEqual(100)
     const broken: string[] = []
     for (const f of forms) {
       const dv = iastToDevanagari(f.form)
