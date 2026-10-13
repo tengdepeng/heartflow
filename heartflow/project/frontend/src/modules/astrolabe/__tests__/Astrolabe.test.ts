@@ -181,3 +181,34 @@ describe('Astrolabe.vue 渲染', () => {
     host.unmount()
   })
 })
+
+describe('useAstrolabe 资源泄漏守卫', () => {
+  it('搜索防抖 timer 在组件卸载时必须被清理（否则回调改写已死状态）', async () => {
+    const { api, host } = createAstrolabe()
+    const timeoutIds: any[] = []
+    const clearedIds: any[] = []
+    const origSet: any = globalThis.setTimeout
+    const origClear: any = globalThis.clearTimeout
+    vi.spyOn(globalThis, 'setTimeout').mockImplementation((fn: any, ms?: any) => {
+      const id = origSet(fn, ms)
+      timeoutIds.push(id)
+      return id
+    })
+    vi.spyOn(globalThis, 'clearTimeout').mockImplementation((id: any) => {
+      clearedIds.push(id)
+      return origClear(id)
+    })
+
+    // 触发搜索防抖：watch(search.query) → setTimeout(250)
+    api.search.value.query = '测试'
+    await nextTick()
+    // 取本次创建的最后一个 timer 句柄（happy-dom 下为对象句柄，按引用比较）
+    const debounceId = timeoutIds[timeoutIds.length - 1]
+    expect(debounceId).toBeTruthy()
+
+    // 卸载：修复版必须在 onUnmounted 中 clearTimeout(debounceTimer)
+    host.unmount()
+    expect(clearedIds).toContain(debounceId)
+    vi.restoreAllMocks()
+  })
+})

@@ -4,7 +4,7 @@
 // 支持与 App.vue 路由过渡动画协调（路由过渡完成后触发入场）
 // ============================================================
 
-import { ref, onMounted, nextTick, inject } from 'vue'
+import { ref, onMounted, onUnmounted, nextTick, inject } from 'vue'
 import type { InjectionKey, Ref } from 'vue'
 
 export const ROUTE_TRANSITION_DONE_KEY: InjectionKey<Ref<boolean>> =
@@ -71,14 +71,19 @@ export function useViewEntrance(options: EntranceOptions = {}) {
     }).catch((e) => console.error('[useViewEntrance] 异步操作失败：', e))
   }
 
+  // 卸载时必须清理的轮询句柄：若路由过渡信号在组件卸载前始终未到达，
+  // 这个 50ms 轮询会永久泄漏（组件已销毁却仍在跑）。
+  let entrancePoll: ReturnType<typeof setInterval> | null = null
+
   onMounted(() => {
     if (waitForRouteTransition && routeTransitionDone?.value === false) {
       // 路由过渡尚未完成，等待信号
       const unwatch = routeTransitionDone!
       // 用轮询或 watch 都可以，这里用 setTimeout 轮询避免额外依赖
-      const poll = setInterval(() => {
+      entrancePoll = setInterval(() => {
         if (unwatch.value === true) {
-          clearInterval(poll)
+          if (entrancePoll) clearInterval(entrancePoll)
+          entrancePoll = null
           setTimeout(triggerEntrance, baseDelay)
         }
       }, 50)
@@ -86,6 +91,11 @@ export function useViewEntrance(options: EntranceOptions = {}) {
       // 直接触发
       setTimeout(triggerEntrance, baseDelay)
     }
+  })
+
+  onUnmounted(() => {
+    if (entrancePoll) clearInterval(entrancePoll)
+    entrancePoll = null
   })
 
   return {

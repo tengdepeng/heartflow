@@ -438,6 +438,8 @@ export function useAstrolabe(opts?: {
     if (typeof window !== 'undefined') {
       window.removeEventListener('resize', onAstrolabeResize)
     }
+    // 卸载时清理未触发的搜索防抖：否则组件销毁后 setTimeout 仍会回调并改写已死的响应式状态
+    if (debounceTimer) clearTimeout(debounceTimer)
   })
 
   // 监听路由变化，记录导航历史
