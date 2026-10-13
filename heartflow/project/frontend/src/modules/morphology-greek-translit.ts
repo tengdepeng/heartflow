@@ -64,22 +64,25 @@ const GREEK_TO_LATIN: Record<string, string> = {
  */
 function isGreekDiacritic(ch: string): boolean {
   const cc = ch.codePointAt(0) ?? 0
-  // 仅组合变音符区（含粗呼吸 U+0313）。预组合多音序列（U+1Fxx）在进入本函数前
-  // 已由 NFKD 分解为「基字母 + 组合变音符」，故此处只认组合区，避免吞掉字母。
+  // 仅组合变音符区（含粗呼吸 U+0314 / 细气符 U+0313）。预组合多音序列（U+1Fxx）在
+  // 进入本函数前已由 NFKD 分解为「基字母 + 组合变音符」，故此处只认组合区，避免吞掉字母。
   return cc >= 0x0300 && cc <= 0x036f
 }
 
-/** 粗呼吸希腊字母（ῥ ῳ ῍ 类，带 U+1Fxx 前缀）→ 附加 'h' 前缀标记 */
-const GREEK_ROUGH_PREFIX: Record<string, boolean> = {
-  'ῥ': true, // ῥ rough-breathing rho
-  'ῤ': true, // ῤ rough-breathing initial rho
-  'ῲ': true, // ῲ rough-breathing omega with dasia
-  'ῴ': true, // ῴ rough-breathing omega with psili
-}
+/**
+ * 粗呼吸（dasia，U+0314）的 h 前缀处理：
+ *   希腊粗呼吸只可能落在词首元音或词首 ρ 上，且经 NFKD 后表现为「基字母 + U+0314」
+ *   （呼吸符紧跟其基字母之后）。因此：
+ *   · 词首元音（α/ε/η/ι/ο/υ/ω）→ 拉丁键前置 'h'（如 ἁ → ha、ἑ → he）；
+ *   · 词首 ρ（ῥ）→ 拉丁键后置 'h'（rh，如 ῥέω → rheō），遵循古典转写惯例。
+ *   细气符（psili，U+0313）不产生任何字符。
+ *   注：原 GREEK_ROUGH_PREFIX 预组成表在 NFKD 之后永不命中（已是死代码），此处统一由
+ *   U+0314 处理，覆盖全部粗呼吸初字母，不再依赖预组成表。
+ */
 
 /**
  * 希腊形态 → 罗马化拉丁键（规范化：小写、丢弃变音符；simple 下长元音折叠）。
- * 粗呼吸形态在其拉丁键前加 'h'（如 ἐστι → esti、光呼吸；ῥ → hr 等）。
+ * 粗呼吸形态在其拉丁键加 'h'（如 ἁ → ha、ἑ → he；ῥ → rh；光滑呼吸 ἐ → e 不加）。
  * @param greek 原生希腊字母形态（可含重音/呼吸符）
  * @param variant 'simple'（默认，η→e/ω→o）/ 'strict'（η→ē/ω→ō，古典严格体）
  * @returns 规范化拉丁键；无希腊字母可转写时返回 null
@@ -100,8 +103,7 @@ function transliterate(
   const decomposed = greek.normalize('NFKD')
   let out = ''
   let i = 0
-  let firstSyllableHasRough = false
-  let seenVowel = false
+  let hInserted = false // 粗呼吸 h 已插入（希腊粗呼吸恒为词首，仅一次）
 
   while (i < decomposed.length) {
     const ch = decomposed[i]
@@ -109,8 +111,15 @@ function transliterate(
     // 变音符（重音/呼吸/长音符）→ 默认跳过；keepAccent 时把重音回填到刚吐出的元音上
     if (isGreekDiacritic(ch)) {
       const cp = ch.codePointAt(0) ?? 0
-      // U+0313（combining comma above）= 粗呼吸
-      if (cp === 0x0313) firstSyllableHasRough = true
+      // U+0314（combining rough breathing / dasia）= 粗呼吸。希腊语粗呼吸恒为词首，
+      // 故 h 置于词首：词首为 ρ 时后置为 rh（ῥ→rh），其余前置（ἁ→ha、ἑ→he）。
+      // U+0313（psili，细气符）不处理。NFKD 顺序「基字母→呼吸符」，故 h 在首个基字母
+      // 吐出后锚定到词首；异常地出现在任何基字母之前时静默放弃（不臆造）。
+      if (cp === 0x0314 && !hInserted && out.length > 0) {
+        if (out[0] === 'r') out += 'h' // 词首 ρ → rh
+        else out = 'h' + out // 词首元音/其他 → h 前置
+        hInserted = true
+      }
       if (keepAccent) {
         const latinAccent = ACCENT_TO_LATIN[cp]
         // 重音紧跟其所属元音（NFKD 顺序：基字母 → 组合符），故回填到末位元音
@@ -120,22 +129,9 @@ function transliterate(
       continue
     }
 
-    // 粗呼吸专用字母序列（ῥ ῳ 等）
-    if (GREEK_ROUGH_PREFIX[ch]) {
-      firstSyllableHasRough = true
-      i++
-      continue
-    }
-
     const latin = table[ch]
     if (latin) {
-      // 首元音之前若已有粗呼吸 → 拉丁前缀 h
-      if (!seenVowel && firstSyllableHasRough && isVowelLatin(latin)) {
-        out += 'h'
-        firstSyllableHasRough = false
-      }
       out += latin
-      if (isVowelLatin(latin)) seenVowel = true
       i++
       continue
     }
@@ -168,10 +164,6 @@ export function greekToTranslitAccented(
   return transliterate(greek, variant === 'strict' ? GREEK_TO_LATIN_STRICT : GREEK_TO_LATIN, true)
 }
 
-/** 拉丁转写片段是否以元音开头（用于粗呼吸 h 前缀判定） */
-function isVowelLatin(latin: string): boolean {
-  return latin.length > 0 && 'aeiou'.includes(latin[0])
-}
 
 /**
  * 希腊重音（NFKD 后的组合符）→ 拉丁组合符。

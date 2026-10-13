@@ -19,9 +19,26 @@ describe('古典语引 希腊语罗马化转写（波次② 自动识别）', ()
 
   it('多音区预组合序列被 NFKD 正确分解（不吞字母）', () => {
     // 预组合带重音/呼吸序列 ἐ/ί/ῳ 分解为「基字母+变音符」，字母完整保留
-    expect(greekToTranslit('ἑστί')).toBe('esti') // rough breathing ε
-    expect(greekToTranslit('ῥαβδος')).toBe('rabdos') // rough breathing rho
+    expect(greekToTranslit('ἑστί')).toBe('hesti') // rough breathing ε → 词首 h 前缀
+    expect(greekToTranslit('ῥαβδος')).toBe('rhabdos') // rough breathing rho → rh
     expect(greekToTranslit('λύω')).toBe('luo') // 带重音 υ/ω
+  })
+
+  it('粗呼吸 h 前缀：转写带 h，且反向索引双键兼容（不输 h 仍可命中、输 h 精确消歧）', () => {
+    // 转写输出正确带词首 h（元音前置 ha/he、ρ 后置 rh）
+    expect(greekToTranslit('ἁ')).toBe('ha')
+    expect(greekToTranslit('ἑ')).toBe('he')
+    expect(greekToTranslit('ῥ')).toBe('rh')
+    expect(greekToTranslitAccented('ἑστί')).toBe('hestí')
+    // 反向索引：粗呼吸 εἷμι 同时在「带 h 键(heimi)」与「去 h 键(eimi)」登记
+    const eimi = analyzeGreekVerbTranslits('eimi')
+    expect(eimi).toHaveLength(3) // εἰμί / εἷμι / εἶμι「去」——去 h 键保证不丢失
+    expect(eimi.some((a) => a.citation === 'εἰμί')).toBe(true)
+    // 带 h 键精确命中粗呼吸 εἷμι（heimi 仅对应粗呼吸形，不混入光滑 εἰμί/εἶμι）
+    expect(analyzeGreekVerbTranslits('heimi').length).toBeGreaterThanOrEqual(1)
+    // 不输 h 仍能命中 ἑστί（向后兼容）
+    const esti = analyzeGreekVerbTranslits('esti')
+    expect(esti.some((a) => a.citation === 'εἰμί')).toBe(true)
   })
 
   it('拉丁输入规范化：折叠重音/长音符/连字符，大小写不敏感', () => {
@@ -95,9 +112,9 @@ describe('古典语引 希腊语罗马化转写（波次② 自动识别）', ()
   it('重音回填：希腊→拉丁是正向的，重音位置与性质完全可知（非逆向猜测）', () => {
     // 锐音符 acute
     expect(greekToTranslitAccented('εἰμί')).toBe('eimí')
-    expect(greekToTranslitAccented('ἑστί')).toBe('estí')
+    expect(greekToTranslitAccented('ἑστί')).toBe('hestí')
     // 曲折符 circumflex（περισπωμένη → 拉丁 U+0302）
-    expect(greekToTranslitAccented('εἷμι')).toBe('eîmi')
+    expect(greekToTranslitAccented('εἷμι')).toBe('heîmi') // εἷμι 为粗呼吸，词首 h 前缀
     expect(greekToTranslitAccented('δυνηθῶ')).toBe('dunethô')
     // 无重音的 enclitic 形（ἐστι）回填后仍无重音——与带重音的 ἑστί 区分开
     expect(greekToTranslitAccented('ἐστι')).toBe('esti')

@@ -636,14 +636,23 @@ function buildGreekTranslitIndex(): Map<string, GreekVerbAnalysis[]> {
         number: f.number,
         gender: f.gender,
       }
-      // 四套键同时登记（去重后），由具体到宽松：
-      //   strict+重音（ē/ō + 重音）→ strict（ē/ō）→ simple+重音 → simple（e/o，容错）
-      // 两键相同时（形态不含长元音/重音）只登记一次，避免索引虚增。
+      // 粗呼吸（dasia，U+0314）在转写中表现为词首 h 前缀（ἑστί→hesti、ῥαβδος→rhabdos）。
+      // 但用户罗马化输入通常不写该 h，且既有索引设计「呼吸符丢弃、同键多形态共享」已被
+      // 测试与查词契约锁定。故每形登记两套键：
+      //   ① 带 h 键——精确，支持 heimi 仅命中粗呼吸 εἷμι 类消歧；
+      //   ② 去 h 键——向后兼容，用户不输 h 仍能命中，与既有行为一致。
+      // 四套变体（strict+重音 / strict / simple+重音 / simple）各两套共八键；
+      // 同键去重由 push 保证，光滑形态两套键等价不虚增。
+      const formNoRough = f.form.normalize('NFKD').replace(/\u0314/g, '').normalize('NFC')
       const keys = [
         greekToTranslitAccented(f.form, 'strict'),
         greekToTranslit(f.form, 'strict'),
         greekToTranslitAccented(f.form),
         greekToTranslit(f.form),
+        greekToTranslitAccented(formNoRough, 'strict'),
+        greekToTranslit(formNoRough, 'strict'),
+        greekToTranslitAccented(formNoRough),
+        greekToTranslit(formNoRough),
       ]
       for (const key of keys) if (key) push(key, analysis)
     }
