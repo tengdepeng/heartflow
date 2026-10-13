@@ -194,6 +194,16 @@ async function mountScene(): Promise<void> {
   }
 }
 
+/** mountScene 为 async，createProceduralHomeScene 可能因 WebGL/资产问题 reject；
+ *  统一经此兜底挂载，避免 nextTick 后直接 .then(mountScene) 的悬空承诺逃逸成未处理拒绝。 */
+function mountSceneSafely(): void {
+  void nextTick()
+    .then(mountScene)
+    .catch((e: unknown) => {
+      console.warn('[home-replica] 场景挂载失败：', e)
+    })
+}
+
 function onRoomClick(roomId: string): void {
   if (isTransitioning.value) return
   if (roomId === currentRoomId.value) return
@@ -256,7 +266,7 @@ function onClear(): void {
   scene?.dispose()
   scene = null
   reset()
-  nextTick().then(mountScene)
+  mountSceneSafely()
 }
 
 function onExport(): void {
@@ -292,7 +302,7 @@ function onImport(): void {
     return
   }
   importText.value = ''
-  nextTick().then(mountScene)
+  mountSceneSafely()
 }
 
 function onPickFile(): void {
@@ -322,7 +332,7 @@ function onLoadSample(): void {
     sampleError.value = '示例清单格式不合法'
     return
   }
-  nextTick().then(mountScene)
+  mountSceneSafely()
 }
 
 /** 载入真实网上户型图（CC0）示例 */
@@ -332,12 +342,12 @@ function onLoadRealPlan(): void {
     sampleError.value = '示例清单格式不合法'
     return
   }
-  nextTick().then(mountScene)
+  mountSceneSafely()
 }
 
 onMounted(() => {
   load()
-  mountScene()
+  void mountScene().catch((e: unknown) => console.warn('[home-replica] 初始场景挂载失败：', e))
   window.addEventListener('keydown', onKeydown)
 })
 
