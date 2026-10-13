@@ -13,6 +13,85 @@ import {
 } from './types'
 import { categoryLabelAny } from './custom-category'
 import { getLocalDateKey, getLocalMonthKey } from '../../utils/time'
+import { roundMoney, sumMoney } from './money'
+
+/**
+ * 纯函数：计算某里程碑当前触发值。
+ * 金额以 number 浮点存储，多笔累加会产生浮点误差（如 0.1+0.2=0.30000000000000004），
+ * 直接喂 `currentValue >= threshold` 会让「实际已达标」的请求因误差落到阈值下方而
+ * 静默不颁发（例：累计收入应达 10000.00，浮点累加得 9999.9999999）。因此累加与单笔
+ * 比较前先经 roundMoney / sumMoney 归整到分。
+ * 提取为纯函数便于单测（无需 storage 依赖）。
+ */
+export function computeMilestoneValue(
+  records: RewardRecord[],
+  milestone: RewardMilestone,
+  now: Date = new Date()
+): number {
+  const today = getLocalDateKey(now)
+
+  switch (milestone.triggerType) {
+    case 'income-total': {
+      return sumMoney(
+        records.filter((r) => r.type === 'income').map((r) => r.amount)
+      )
+    }
+    case 'income-single': {
+      return roundMoney(
+        Math.max(
+          ...records.filter((r) => r.type === 'income').map((r) => r.amount),
+          0
+        )
+      )
+    }
+    case 'savings-rate': {
+      const monthIncome = sumMoney(
+        records
+          .filter((r) => r.type === 'income' && getLocalDateKey(new Date(r.recordedAt)) === today)
+          .map((r) => r.amount)
+      )
+      const monthExpense = sumMoney(
+        records
+          .filter((r) => r.type === 'expense' && getLocalDateKey(new Date(r.recordedAt)) === today)
+          .map((r) => r.amount)
+      )
+      return monthIncome > 0
+        ? Math.round(((monthIncome - monthExpense) / monthIncome) * 100)
+        : 0
+    }
+    case 'streak': {
+      // 计算连续有收入的月份数
+      const months = new Set<string>()
+      for (const r of records) {
+        if (r.type === 'income') {
+          months.add(getLocalMonthKey(r.recordedAt))
+        }
+      }
+      const sortedMonths = Array.from(months).sort().reverse()
+      let count = 1
+      for (let i = 1; i < sortedMonths.length; i++) {
+        const prev = new Date(sortedMonths[i - 1] + '-01')
+        const curr = new Date(sortedMonths[i] + '-01')
+        const diffMonths =
+          (prev.getFullYear() - curr.getFullYear()) * 12 + (prev.getMonth() - curr.getMonth())
+        if (diffMonths === 1) {
+          count++
+        } else {
+          break
+        }
+      }
+      return count
+    }
+    case 'project-count': {
+      const categories = new Set(
+        records.filter((r) => r.type === 'income').map((r) => r.category)
+      )
+      return categories.size
+    }
+    default:
+      return 0
+  }
+}
 
 /**
  * 劳酬里程碑引擎
@@ -137,72 +216,11 @@ export function useRewardMilestones() {
    */
   async function checkMilestones(): Promise<RewardMilestone[]> {
     const newlyAchieved: RewardMilestone[] = []
-    const today = getLocalDateKey()
 
     for (const milestone of milestones.value) {
       if (milestone.achieved) continue
 
-      let currentValue = 0
-      switch (milestone.triggerType) {
-        case 'income-total': {
-          currentValue = records.value
-            .filter((r) => r.type === 'income')
-            .reduce((sum, r) => sum + r.amount, 0)
-          break
-        }
-        case 'income-single': {
-          currentValue = Math.max(
-            ...records.value
-              .filter((r) => r.type === 'income')
-              .map((r) => r.amount),
-            0
-          )
-          break
-        }
-        case 'savings-rate': {
-          const monthIncome = records.value
-            .filter((r) => r.type === 'income' && getLocalDateKey(new Date(r.recordedAt)) === today)
-            .reduce((sum, r) => sum + r.amount, 0)
-          const monthExpense = records.value
-            .filter((r) => r.type === 'expense' && getLocalDateKey(new Date(r.recordedAt)) === today)
-            .reduce((sum, r) => sum + r.amount, 0)
-          currentValue = monthIncome > 0
-            ? Math.round(((monthIncome - monthExpense) / monthIncome) * 100)
-            : 0
-          break
-        }
-        case 'streak': {
-          // 计算连续有收入的月份数
-          const months = new Set<string>()
-          for (const r of records.value) {
-            if (r.type === 'income') {
-              months.add(getLocalMonthKey(r.recordedAt))
-            }
-          }
-          const sortedMonths = Array.from(months).sort().reverse()
-          currentValue = 1
-          for (let i = 1; i < sortedMonths.length; i++) {
-            const prev = new Date(sortedMonths[i - 1] + '-01')
-            const curr = new Date(sortedMonths[i] + '-01')
-            const diffMonths = (prev.getFullYear() - curr.getFullYear()) * 12 + (prev.getMonth() - curr.getMonth())
-            if (diffMonths === 1) {
-              currentValue++
-            } else {
-              break
-            }
-          }
-          break
-        }
-        case 'project-count': {
-          const categories = new Set(
-            records.value
-              .filter((r) => r.type === 'income')
-              .map((r) => r.category)
-          )
-          currentValue = categories.size
-          break
-        }
-      }
+      const currentValue = computeMilestoneValue(records.value, milestone, new Date())
 
       if (currentValue >= milestone.threshold) {
         milestone.achieved = true
