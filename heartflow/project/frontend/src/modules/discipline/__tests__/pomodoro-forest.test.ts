@@ -288,8 +288,8 @@ describe('TZ 日键比对（本地午夜跨日 bug 回归）', () => {
 
   it('forestOverview 把「本地今天」的树计入今日（即便 UTC 日期是昨天）', () => {
     const trees: FocusTree[] = [
-      { id: 't1', sessionId: 's1', species: 'sapling', stage: 2, focusMs: 25 * 60 * 1000, plantedAt: ISO_YESTERDAY_UTC, status: 'growing' },
-      { id: 't2', sessionId: 's2', species: 'seed', stage: 0, focusMs: 5 * 60 * 1000, plantedAt: '2026-02-01T00:00:00.000Z', status: 'growing' },
+      { id: 't1', sessionId: 's1', taskId: null, species: 'sapling', stage: 2, focusMs: 25 * 60 * 1000, plantedAt: ISO_YESTERDAY_UTC, status: 'growing' },
+      { id: 't2', sessionId: 's2', taskId: null, species: 'seed', stage: 0, focusMs: 5 * 60 * 1000, plantedAt: '2026-02-01T00:00:00.000Z', status: 'growing' },
     ]
     const ov = forestOverview(trees)
     expect(ov.todayTrees).toBe(1)
@@ -297,7 +297,7 @@ describe('TZ 日键比对（本地午夜跨日 bug 回归）', () => {
 
   it('forestDailyTrend 把「本地今天」的树归入今天那一格', () => {
     const trees: FocusTree[] = [
-      { id: 't1', sessionId: 's1', species: 'sapling', stage: 2, focusMs: 25 * 60 * 1000, plantedAt: ISO_YESTERDAY_UTC, status: 'growing' },
+      { id: 't1', sessionId: 's1', taskId: null, species: 'sapling', stage: 2, focusMs: 25 * 60 * 1000, plantedAt: ISO_YESTERDAY_UTC, status: 'growing' },
     ]
     const trend = forestDailyTrend(trees, 7)
     const today = trend.find((t) => t.date === '2026-03-15')

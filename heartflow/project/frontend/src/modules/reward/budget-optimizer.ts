@@ -7,7 +7,7 @@ import { ref } from 'vue'
 import type { RewardRecord, ExpenseCategory, Budget, RewardStats } from './types'
 import { EXPENSE_CATEGORY_META } from './types'
 import { categoryLabelAny } from './custom-category'
-import { getLocalDateKey, getLocalMonthKey } from '../../utils/time'
+import { getLocalMonthKey } from '../../utils/time'
 
 // ============================================================
 // 类型定义
