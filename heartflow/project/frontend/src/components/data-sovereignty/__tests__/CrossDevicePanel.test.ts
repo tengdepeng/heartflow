@@ -121,6 +121,25 @@ describe('CrossDevicePanel · 本地快照（文件接续）', () => {
       expect(wrapper.text()).toContain('已导入快照')
     })
   })
+
+  it('导入时传输层 reject → 兜底提示失败，不逃逸成未处理拒绝（悬空 Promise 加固）', async () => {
+    vi.mocked(importSnapshot).mockRejectedValue(new Error('transport boom'))
+    const wrapper = mount(CrossDevicePanel)
+    await enable(wrapper)
+
+    const blob = { format: 'hf-snapshot/v1', exportedAt: '', schema: { kvStore: {} } }
+    const file = new File([JSON.stringify(blob)], 'boom.json', { type: 'application/json' })
+    const input = wrapper.find('input[type="file"]')
+    Object.defineProperty(input.element, 'files', { value: [file], configurable: true })
+    await input.trigger('change')
+
+    // 判别度：老写法 void ....then 无 .catch，reject 时 localStatus 永远不置失败文案
+    // （此处 waitFor 超时即失败），且承诺逃逸成 unhandledrejection。
+    await vi.waitFor(() => {
+      expect(importSnapshot).toHaveBeenCalled()
+      expect(wrapper.text()).toContain('导入失败')
+    })
+  })
 })
 
 describe('CrossDevicePanel · 局域网接续（B1.4）', () => {

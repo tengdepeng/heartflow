@@ -532,9 +532,14 @@ async function importLocal(e: Event) {
     try {
       const blob = JSON.parse(reader.result as string)
       setTransportAdapter(createLocalSnapshotAdapter())
-      void importSnapshot(blob).then((ok) => {
-        localStatus.value = ok ? '已导入快照，本机数据已接续' : '导入失败：未配置传输通道'
-      })
+      void importSnapshot(blob)
+        .then((ok) => {
+          localStatus.value = ok ? '已导入快照，本机数据已接续' : '导入失败：未配置传输通道'
+        })
+        .catch(() => {
+          // 传输层 reject（通道异常等）→ 兜底提示，避免 void 承诺逃逸成未处理拒绝
+          localStatus.value = '导入失败：传输过程异常'
+        })
     } catch {
       localStatus.value = '导入失败：文件无效或已损坏'
     } finally {
