@@ -17,9 +17,9 @@ describe('古典语引 梵语动词引擎（波次② √as/√bhū/√kṛ/√v
     expect(SANSKRIT_VERB_SEED.map((p) => p.root)).toEqual(['as', 'bhū', 'kṛ', 'vid'])
   })
 
-  it('generateSanskritVerb 产出全部显式形态（130 形，含双数 du + 自善 ātmanepada + √bhū opt/imp + √bhū aorist + √as/√vid 完成时）', () => {
+  it('generateSanskritVerb 产出全部显式形态（139 形，含双数 du + 自善 ātmanepada + √bhū opt/imp + √bhū aorist + √kṛ imp + √as/√vid 完成时）', () => {
     const all: SanskritVerbForm[] = SANSKRIT_VERB_SEED.flatMap((p) => generateSanskritVerb(p))
-    expect(all).toHaveLength(130)
+    expect(all).toHaveLength(139)
     // 代表性：√as 现在直陈 3sg
     const as3 = all.find(
       (f) =>
@@ -136,6 +136,27 @@ describe('古典语引 梵语动词引擎（波次② √as/√bhū/√kṛ/√v
     // features 标注含「不定过去时」
     const f = SANSKRIT_VERB_SEED.flatMap((p) => generateSanskritVerb(p)).find((x) => x.form === 'abhūt')
     expect(f?.features).toContain('不定过去时')
+  })
+
+  it('√kṛ 命令式（imp，第8类祈使式特征范式）：para 全九形，SEED 新增 9 形（130→139）', () => {
+    // 第8类祈使式：guna kar- 插 -o- / karav- 第一人称 / kuru 2sg / kurv- 3pl
+    expect(analyzeSanskritVerb('karotu')?.mood).toBe('imp')
+    expect(analyzeSanskritVerb('karotu')?.voice).toBe('para')
+    expect(analyzeSanskritVerb('karotu')?.purusha).toBe('3')
+    expect(analyzeSanskritVerb('kuru')?.mood).toBe('imp')
+    expect(analyzeSanskritVerb('kuru')?.purusha).toBe('2')
+    expect(analyzeSanskritVerb('kurvantu')?.mood).toBe('imp')
+    expect(analyzeSanskritVerb('kurvantu')?.purusha).toBe('3')
+    expect(analyzeSanskritVerb('kurvantu')?.number).toBe('pl')
+    expect(analyzeSanskritVerb('karavāṇi')?.mood).toBe('imp')
+    expect(analyzeSanskritVerb('karavāṇi')?.purusha).toBe('1')
+    expect(analyzeSanskritVerb('karota')?.purusha).toBe('2')
+    expect(analyzeSanskritVerb('karota')?.number).toBe('pl')
+    // 不与他善现在时混淆：karotu 只命中 imp，不含 ind
+    expect(analyzeSanskritVerbs('karotu').every((a) => a.mood === 'imp')).toBe(true)
+    // features 标注含「命令式」
+    const f = SANSKRIT_VERB_SEED.flatMap((p) => generateSanskritVerb(p)).find((x) => x.form === 'karotu')
+    expect(f?.features).toContain('命令式')
   })
 
   it('analyzeSanskritVerb 反向还原（定位 root + 语法属性，不串味）', () => {
