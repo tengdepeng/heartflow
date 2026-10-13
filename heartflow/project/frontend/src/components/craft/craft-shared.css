@@ -1386,7 +1386,7 @@
 /* =============================================================
    Responsive — Mobile ( <= 640px )
    ============================================================= */
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .craft {
     padding: 20px 14px 90px;
     gap: 24px;
@@ -1697,7 +1697,7 @@
 }
 
 /* Responsive: WIP bench */
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .wip-bench {
     grid-template-columns: 1fr;
     gap: 10px;
@@ -1898,7 +1898,7 @@
 }
 
 /* Responsive: Timeline */
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .et-entry {
     gap: 10px;
   }

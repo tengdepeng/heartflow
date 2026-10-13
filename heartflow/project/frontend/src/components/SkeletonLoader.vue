@@ -307,7 +307,7 @@ const DETAIL_LINE_WIDTHS = [96, 88, 92, 70, 84, 94, 64, 90]
 }
 
 /* ---- Responsive ---- */
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .skeleton-loader {
     padding: var(--spacing-lg) var(--spacing-md);
   }

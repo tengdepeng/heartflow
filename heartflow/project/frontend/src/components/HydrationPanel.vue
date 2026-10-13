@@ -302,7 +302,7 @@ function resetToAuto() {
   opacity: 0.55;
 }
 
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .hp-ring-row { gap: 12px; }
   .hp-ring { width: 78px; height: 78px; }
 }

@@ -972,7 +972,7 @@ onMounted(() => {
 }
 
 /* ---- 响应式 ---- */
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .courtyard-content {
     padding: 32px 16px 80px;
     gap: 24px;

@@ -507,7 +507,7 @@ function copyKeyframes() {
 .cva-seq-steps { margin: 8px 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; }
 .cva-seq-step { font-size: 11px; color: rgba(var(--accent-rgb), 0.5); }
 
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .cva-preview-row { flex-direction: column; align-items: flex-start; }
   .cva-group--row { flex-direction: column; }
   .cva-preset-grid, .cva-transition-grid, .cva-seq-grid { grid-template-columns: 1fr; }

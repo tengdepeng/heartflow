@@ -3272,7 +3272,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   color: rgba(232, 224, 216, 0.6);
 }
 
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .emotion-care {
     margin: 0 8px;
     padding: 12px 14px;
@@ -3858,7 +3858,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   border-radius: 2px;
 }
 
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .assoc-cols { grid-template-columns: 1fr; }
   .factor-detail { min-width: 100%; }
 }

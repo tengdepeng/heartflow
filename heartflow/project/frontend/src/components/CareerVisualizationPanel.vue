@@ -264,7 +264,7 @@ function polyPoints(kind: 'current' | 'target') {
 .cvp-path-org { font-size: 11px; color: rgba(232, 221, 208, 0.5); }
 .cvp-path-duration { font-size: 10px; color: rgba(232, 221, 208, 0.35); }
 
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .cvp { padding: 14px 14px; }
 }
 </style>

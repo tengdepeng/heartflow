@@ -1429,7 +1429,7 @@ function strikeAnvil() {
 @media (max-width: 860px) {
   .sc { padding: 32px 20px 64px; }
 }
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .sc { padding: 24px 14px 56px; }
   .sc-title { font-size: 20px; }
   .header-kicker { font-size: 11px; }

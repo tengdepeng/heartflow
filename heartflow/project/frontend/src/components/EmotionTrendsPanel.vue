@@ -340,7 +340,7 @@ function pct(r: number): string {
   line-height: 1.6;
 }
 
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .etp-metrics { grid-template-columns: repeat(2, 1fr); }
   .etp-pred-row { grid-template-columns: repeat(5, 1fr); }
 }

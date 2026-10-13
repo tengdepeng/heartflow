@@ -464,7 +464,7 @@ async function handleImportFileChange(event: Event) {
   .stats-grid { grid-template-columns: 1fr; }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .archive { padding: 24px 14px 56px; }
   .header-overview { flex-direction: column; }
   .archive-section h2 { font-size: 12px; }

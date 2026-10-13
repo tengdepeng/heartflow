@@ -401,7 +401,7 @@ onMounted(() => { evaluate() })
 .sr-slide-enter-from, .sr-slide-leave-to { opacity: 0; max-height: 0; margin-top: 0; }
 .sr-slide-enter-to, .sr-slide-leave-from { opacity: 1; max-height: 600px; margin-top: 1.2rem; }
 
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .sr-stats { gap: 1.4rem; }
   .sr-stat-num { font-size: 1.25rem; }
   .sr-form-row { flex-direction: column; }

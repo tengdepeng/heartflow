@@ -319,7 +319,7 @@ function formatDate(dateStr: string): string {
 }
 .drp-done-btn:disabled { cursor: not-allowed; }
 
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .drp-tpl-grid, .drp-ritual-grid { grid-template-columns: 1fr; }
 }
 </style>

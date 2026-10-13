@@ -267,7 +267,7 @@ onMounted(() => {
 }
 
 /* 移动端：收窄 padding，避免溢出 */
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .data-outflow-room {
     padding: 32px 14px 88px;
     gap: 20px;

@@ -326,7 +326,7 @@ onUnmounted(() => {
 
 /* 已迁共享 EmptyState */
 
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .wl { padding: 0 0 48px; }
   .wl-now { grid-template-columns: 1fr; }
   .wl-phases { grid-template-columns: repeat(3, 1fr); }

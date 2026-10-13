@@ -927,7 +927,7 @@ function importDict(e: Event) {
   .entry-list { grid-template-columns: 1fr; }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .overview-cards { flex-direction: column; }
 }
 

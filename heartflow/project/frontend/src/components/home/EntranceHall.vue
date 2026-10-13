@@ -740,7 +740,7 @@ onUnmounted(() => {
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .entrance-hall {
     padding: 20px 14px 90px;
     gap: 24px;

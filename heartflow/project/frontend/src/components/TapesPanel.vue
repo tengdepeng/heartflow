@@ -273,7 +273,7 @@ function remove(id: string) {
   color: #7a879c;
   margin: 8px 0 0;
 }
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .tp-import-row {
     flex-wrap: wrap;
   }

@@ -1447,7 +1447,7 @@ function onStickyPin(id: string) {
   .ah-advisor-grid { gap: 8px; }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .ah { padding: 24px 14px 56px; }
   .ah-advisor-grid { grid-template-columns: 1fr; gap: 8px; }
   .ah-title { font-size: 22px; }

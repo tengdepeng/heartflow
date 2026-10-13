@@ -607,7 +607,7 @@ section h3 {
   .stats-row { grid-template-columns: 1fr; }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .stats-row { flex-direction: column; }
 }
 

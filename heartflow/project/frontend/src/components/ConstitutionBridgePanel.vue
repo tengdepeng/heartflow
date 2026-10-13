@@ -325,7 +325,7 @@ function barPct(p: number): string {
   padding: 8px 0;
 }
 
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .cbp-bar {
     grid-template-columns: 110px 1fr 40px;
     gap: 8px;

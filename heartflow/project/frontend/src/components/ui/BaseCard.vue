@@ -98,7 +98,7 @@ withDefaults(
 }
 
 /* 窄屏收一档内边距，给内容让出横向空间 */
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .hf-card__header {
     padding: var(--spacing-sm) var(--spacing-md) 0;
   }

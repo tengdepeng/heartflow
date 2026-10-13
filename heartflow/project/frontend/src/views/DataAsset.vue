@@ -320,7 +320,7 @@ onMounted(() => {
 .da-rec-title { font-size: 12px; font-weight: 600; color: var(--text-high, rgba(232, 224, 216, 0.88)); }
 .da-rec-desc { font-size: 11px; color: rgba(232, 221, 208, 0.5); margin: 0; line-height: 1.5; }
 
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .da-overview { grid-template-columns: repeat(3, 1fr); }
   .da-two-col { grid-template-columns: 1fr; }
   .da-health { grid-template-columns: repeat(2, 1fr); }

@@ -274,7 +274,7 @@ onMounted(() => generate())
 .vpp-meter-fill { height: 100%; border-radius: 3px; transition: width 0.3s, background 0.3s; }
 .vpp-strength-label { font-size: 11px; white-space: nowrap; }
 
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .vpp-opts { grid-template-columns: 1fr; }
 }
 </style>

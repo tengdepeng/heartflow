@@ -1556,7 +1556,7 @@ function tierLabel(t: PluginTier): string {
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .pm {
     padding: 24px 14px 80px;
   }

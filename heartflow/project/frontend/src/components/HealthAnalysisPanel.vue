@@ -367,7 +367,7 @@ function priorityLabel(p: string): string { return PRIORITY_LABEL[p] ?? p }
 }
 .ha-rec-desc { margin: 4px 0 0; font-size: 11px; opacity: 0.6; line-height: 1.7; }
 
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .health-analysis { padding: 16px 14px 20px; }
   .ha-score-grid { grid-template-columns: repeat(2, 1fr); }
 }

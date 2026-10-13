@@ -2071,7 +2071,7 @@ function pct(n: number): number {
   .goal-cards { grid-template-columns: 1fr; }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .pavilion { padding: 0 14px 56px; }
   .stats-overview { flex-direction: column; }
 }

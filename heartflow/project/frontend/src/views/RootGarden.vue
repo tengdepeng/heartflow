@@ -957,7 +957,7 @@ header {
   .stats-row { grid-template-columns: 1fr; }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .root { padding: 24px 14px 56px; }
   .overview-cards { flex-direction: column; }
   .tree-section h3 { font-size: 12px; }

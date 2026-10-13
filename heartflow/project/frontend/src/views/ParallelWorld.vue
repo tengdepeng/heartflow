@@ -1564,7 +1564,7 @@ section {
   .pw-fork-branch-card { margin-left: 24px; }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .pw-overview { flex-direction: column; }
   .pw-fork-form-grid { grid-template-columns: 1fr; }
   .pw-fork-tree { padding-left: 20px; }

@@ -296,7 +296,7 @@ const healthRing = computed(() => {
 .iap-path { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; font-size: 11px; color: rgba(232, 221, 208, 0.6); }
 .iap-path-node em { color: rgba(var(--accent-rgb), 0.5); margin: 0 2px; font-style: normal; }
 
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .iap { padding: 14px 14px; }
   .iap-health { flex-direction: column; align-items: flex-start; }
   .iap-health-grid { width: 100%; grid-template-columns: repeat(3, 1fr); }

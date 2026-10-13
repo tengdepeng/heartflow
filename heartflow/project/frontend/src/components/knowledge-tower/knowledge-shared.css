@@ -1175,7 +1175,7 @@
   line-height: 1.7;
 }
 
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .kt-lc-grid { grid-template-columns: 1fr; }
   .kt-lc-seg-label { font-size: 11px; }
 }
@@ -1193,7 +1193,7 @@
   .kt-tabs { grid-template-columns: 1fr; }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .kt { padding: 24px 14px 56px; }
   .overview-cards { flex-direction: column; }
 }

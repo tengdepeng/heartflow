@@ -257,7 +257,7 @@ onMounted(() => {
 .dwp-history-dot { color: rgba(232, 221, 208, 0.3); }
 .dwp-history-dot.done { color: #8a9a7a; }
 
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .dwp { padding: 14px 14px; }
   .dwp-theme-cols { grid-template-columns: 1fr; }
 }

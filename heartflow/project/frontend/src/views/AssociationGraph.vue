@@ -773,7 +773,7 @@ onMounted(() => { /* 图数据在 setup 已计算；如需实时刷新可在此�
   opacity: 0;
 }
 
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .ag { padding: 0 0 56px; }
   .ag-detail { width: 200px; }
   .ag-controls { flex-direction: column; align-items: flex-start; }

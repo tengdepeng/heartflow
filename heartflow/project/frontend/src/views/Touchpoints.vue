@@ -1213,7 +1213,7 @@ onMounted(() => {
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .tp {
     padding: 0 0 60px;
   }

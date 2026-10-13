@@ -758,7 +758,7 @@ function progressStyle(affinity: number): Record<string, string> {
   .af-overview { grid-template-columns: repeat(2, 1fr); gap: 8px; }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .af { padding: 24px 14px 56px; }
   .af-overview { grid-template-columns: 1fr; gap: 8px; }
   .af-btn-back { width: 100%; }

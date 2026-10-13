@@ -160,7 +160,7 @@ onMounted(() => {
 
 .awp-none { font-size: 12px; color: rgba(232, 221, 208, 0.45); text-align: center; padding: 16px 0; margin: 0; }
 
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .awp { padding: 14px 14px; }
   .awp-add-row { flex-direction: column; align-items: stretch; }
 }

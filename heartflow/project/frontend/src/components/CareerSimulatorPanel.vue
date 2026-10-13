@@ -327,7 +327,7 @@ const scoreRing = computed(() => {
 .csp-alt-ev { font-size: 10px; color: rgba(var(--accent-rgb), 0.75); }
 .csp-alt p { font-size: 11px; color: rgba(232, 221, 208, 0.55); margin: 0; line-height: 1.5; }
 
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .csp-scenarios { grid-template-columns: 1fr; }
   .csp { padding: 14px 14px; }
 }

@@ -451,7 +451,7 @@ section h3 { font-size: 14px; opacity: 0.7; margin-bottom: 10px; font-weight: 50
   .aw-template-grid { grid-template-columns: 1fr; }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .aw { padding: 24px 14px 56px; }
   .overview-cards { flex-direction: column; }
 }

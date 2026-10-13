@@ -783,7 +783,7 @@ function conflictSeverityLabel(s: string): string {
   border-color: rgba(138, 154, 122, 0.2);
 }
 
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .cep-stats {
     gap: 6px;
   }

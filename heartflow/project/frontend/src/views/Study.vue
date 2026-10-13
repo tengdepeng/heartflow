@@ -1397,7 +1397,7 @@ function toggleArchive(note: Note) {
 }
 
 /* ---- 响应式 ---- */
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .study-room {
     height: 100dvh;
   }

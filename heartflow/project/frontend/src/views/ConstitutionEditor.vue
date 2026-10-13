@@ -606,7 +606,7 @@ async function handleSave() {
 
 /* ---- 响应式 ---- */
 
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .locked-articles {
     grid-template-columns: 1fr;
   }

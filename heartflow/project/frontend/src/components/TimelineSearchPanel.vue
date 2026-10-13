@@ -543,7 +543,7 @@ const hitRows = computed(() =>
   border-color: #c4a060;
   color: #c4a060;
 }
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .tls-panel {
     padding: 10px;
   }

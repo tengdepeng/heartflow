@@ -464,7 +464,7 @@ watch(() => route.query.desk, (id) => {
 }
 .ds-swatch.is-on { border-color: #fff; }
 
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .ds-folder, .ds-new { width: 64px; }
   .ds-folder-grid { width: 40px; height: 40px; }
   .ds-grid { grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); }

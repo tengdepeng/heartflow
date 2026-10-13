@@ -511,7 +511,7 @@ onMounted(() => {
   .dfa { padding: 0 0 64px; }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .dfa { padding: 0 0 56px; }
   .dingyin-act-card-inner { padding: 14px 14px; gap: 10px; }
   .dingyin-detail-inner { padding: 4px 14px 14px 78px; }

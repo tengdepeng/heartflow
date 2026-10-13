@@ -1802,7 +1802,7 @@ section h3 {
   .sr-ritual-card-body { gap: 6px; }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .sr { padding: 0 0 56px; }
   .sr-stats-row { grid-template-columns: 1fr; gap: 8px; }
   .sr-season-tabs { flex-wrap: wrap; }

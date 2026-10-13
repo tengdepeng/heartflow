@@ -705,7 +705,7 @@ function saveConfig() {
   .cm-grid { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
   .cm-title { font-size: 26px; }
 }
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .cm { padding: 24px 14px 56px; }
   .cm-grid { grid-template-columns: 1fr; }
   .cm-card-actions { flex-direction: column; }

@@ -760,7 +760,7 @@ function uninstall(id: string) {
   .pl-plugin-grid { grid-template-columns: 1fr; }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .pl { padding: 24px 14px 56px; }
   .pl-overview { flex-direction: column; }
   .pl-section-title { font-size: 12px; }

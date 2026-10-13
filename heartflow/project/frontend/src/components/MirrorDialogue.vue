@@ -1322,7 +1322,7 @@ function getActionLabel(action: ExecutionAction): string {
 }
 
 /* ---- 移动端：近全宽底部表单，避让底部安全区与浮坞 ---- */
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   /* 手机端：袖珍浮卡——右锚定窄卡（贴幕僚珠），带边距飘起而非铺满屏 */
   .mirror-dialogue-panel {
     left: auto;

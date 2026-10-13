@@ -344,7 +344,7 @@ onMounted(() => {
 
 /* 已迁共享 EmptyState */
 
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .vs { padding: 20px 14px 48px; }
   .vs-overview { grid-template-columns: repeat(2, 1fr); }
   .vs-add { flex-direction: column; align-items: stretch; }

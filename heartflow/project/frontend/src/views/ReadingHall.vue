@@ -1319,7 +1319,7 @@ watch(() => [hall.books.value.length, hall.sessions.value.length], emitReadingSi
 }
 
 /* ---- 响应式 ---- */
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .overview-cards {
     flex-wrap: wrap;
     gap: 8px;

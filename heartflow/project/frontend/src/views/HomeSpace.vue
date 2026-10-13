@@ -1179,7 +1179,7 @@ onUnmounted(() => disable3D())
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   /* 移动端：完全重排 + 分层变化 */
   .home-space {
     padding: 20px 14px 90px;

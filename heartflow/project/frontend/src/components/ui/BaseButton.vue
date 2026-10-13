@@ -165,7 +165,7 @@ defineEmits<{ (e: 'click', ev: MouseEvent): void }>()
 }
 
 /* 窄屏：略收尺寸与内边距，避免长文案按钮在 360px 屏溢出 */
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .hf-btn {
     min-height: 38px;
     padding: 9px 16px;

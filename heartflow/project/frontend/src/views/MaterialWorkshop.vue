@@ -1748,7 +1748,7 @@ function handleSelectMetaphor(type: MetaphorType) {
 /* =============================================================
    Responsive — Mobile ( <= 640px )
    ============================================================= */
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .material-workshop {
     padding: 0 0 90px;
     gap: 24px;

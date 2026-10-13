@@ -202,7 +202,7 @@ const iconMap: Record<string, string> = {
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .toast-container {
     --toast-offset-top: 44px;
     --toast-offset-right: 14px;

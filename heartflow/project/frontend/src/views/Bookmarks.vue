@@ -1260,7 +1260,7 @@ function fmt(iso: string) {
   .overview-card { padding: 10px 6px; }
   .form-row { flex-wrap: wrap; }
 }
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .bookmarks { padding: 24px 14px 56px; }
   .overview-cards { flex-wrap: wrap; }
   .header-title { font-size: 20px; }

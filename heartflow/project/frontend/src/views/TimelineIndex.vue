@@ -389,7 +389,7 @@ function percentage(count: number, total: number): number {
   color: rgba(var(--accent-rgb), 0.3);
 }
 /* 窄屏：导航卡换行并弹性平分，避免四卡 min-width 把整行撑出视口（+63px） */
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .ti-nav {
     flex-wrap: wrap;
     padding: 16px 12px 0;

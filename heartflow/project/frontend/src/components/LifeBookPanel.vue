@@ -253,7 +253,7 @@ function pct(p: LifeBookPoint, list: LifeBookPoint[]): string {
 .lb-sum-num { font-size: 15px; font-weight: 500; color: var(--accent); }
 .lb-sum-label { font-size: 10px; color: rgba(var(--accent-rgb), 0.45); }
 
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .lb-proj { grid-template-columns: 1fr; }
   .lb-summary { grid-template-columns: repeat(3, 1fr); }
   .lb-body { justify-content: center; }

@@ -245,7 +245,7 @@ function switchKind(k: MorphQuizKind) {
   text-align: center;
 }
 
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .mq-options {
     grid-template-columns: 1fr;
   }

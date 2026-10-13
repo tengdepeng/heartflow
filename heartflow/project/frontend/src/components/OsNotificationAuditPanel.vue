@@ -271,7 +271,7 @@ function onClear(): void {
   opacity: 0.8;
 }
 
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .audit-summary { grid-template-columns: repeat(2, 1fr); }
 }
 </style>

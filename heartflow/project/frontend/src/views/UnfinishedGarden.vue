@@ -892,7 +892,7 @@ section h3 { font-size: 14px; color: var(--amber-text-secondary); margin-bottom:
   .stat-card { padding: 10px 4px; }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .stats-row { grid-template-columns: 1fr; gap: 6px; }
   .stat-card { flex-direction: row; justify-content: space-between; padding: 10px 14px; }
   .stat-card .stat-num { font-size: 16px; }

@@ -238,7 +238,7 @@ onMounted(() => {
 .acp-legacy-content { font-size: 11px; color: rgba(232, 221, 208, 0.55); margin: 2px 0 0; line-height: 1.5; }
 .acp-legacy-inherit { font-size: 9px; padding: 1px 6px; border-radius: 6px; background: rgba(138,154,122,0.15); color: #8a9a7a; white-space: nowrap; }
 
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .acp { padding: 14px 14px; }
   .acp-add-row { flex-direction: column; align-items: stretch; }
 }

@@ -1100,7 +1100,7 @@ section h3 {
 }
 
 /* === 响应式：双模镜像 === */
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .cog-word-grid {
     grid-template-columns: 1fr;
   }
@@ -1183,7 +1183,7 @@ section h3 {
   .cog-chart-grid { grid-template-columns: 1fr; }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .cog-overview { flex-direction: column; }
   section h3 { font-size: 12px; }
 }
@@ -1205,7 +1205,7 @@ section h3 {
 .cog-med-mood-value.positive { color: #34d399; }
 .cog-med-mood-value.negative { color: #ef4444; }
 
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .cog-meditation-grid { grid-template-columns: repeat(2, 1fr); }
 }
 </style>

@@ -654,7 +654,7 @@ function onAckAll(): void {
 }
 .backlog-item.acked .backlog-item-state { color: #5fd99a; }
 
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .status-summary {
     grid-template-columns: 1fr;
   }

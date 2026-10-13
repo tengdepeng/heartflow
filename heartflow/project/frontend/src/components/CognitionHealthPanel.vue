@@ -280,7 +280,7 @@ function barPct(p: number): string {
 .chp-mood-name { font-weight: 600; font-size: 13px; }
 .chp-mood-effective { font-size: 12.5px; opacity: 0.9; }
 .chp-mood-count { font-size: 11.5px; opacity: 0.6; }
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .chp-health-grid { grid-template-columns: 1fr; }
   .chp-streak-grid { grid-template-columns: repeat(3, 1fr); }
 }

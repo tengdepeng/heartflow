@@ -952,7 +952,7 @@ section h3 {
   .tabs::-webkit-scrollbar { display: none; }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .wh { padding: 0 0 56px; }
   .overview-cards { flex-direction: column; gap: 6px; }
   .tab { font-size: 11px; padding: 4px 10px; }

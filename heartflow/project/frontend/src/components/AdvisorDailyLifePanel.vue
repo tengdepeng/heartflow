@@ -151,7 +151,7 @@ onMounted(() => {
 .adp-btn--ghost { background: transparent; border-color: rgba(255,255,255,0.15); color: rgba(232, 221, 208, 0.6); }
 .adp-btn--ghost:hover { border-color: rgba(196,106,90,0.4); color: #c46a5a; background: rgba(196,106,90,0.08); }
 
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .adp { padding: 14px 14px; }
   .adp-scenes { grid-template-columns: 1fr; }
   .adp-item-ctrl { flex-wrap: wrap; }

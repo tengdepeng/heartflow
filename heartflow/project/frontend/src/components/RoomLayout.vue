@@ -107,7 +107,7 @@ const effAlign = computed(() => props.align ?? shell.headerAlign.value)
   letter-spacing: 4px;
 }
 
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .room-layout__body {
     padding: 16px;
     gap: 16px;

@@ -160,7 +160,7 @@ function scrollToForm(): void {
 .hr-day.has .hr-day-dot { background: #8a9a7a; }
 .hr-day.today .hr-day-dot { outline: 2px solid #e8c060; }
 
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .hr-grid { grid-template-columns: 1fr; }
 }
 </style>

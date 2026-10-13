@@ -427,7 +427,7 @@ function pct(r: number): string {
   line-height: 1.6;
 }
 
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .nap { margin: 16px 16px 0; padding: 14px; }
   .nap-health-grid { flex-direction: column; align-items: stretch; }
   .nap-health-ring { align-self: center; }

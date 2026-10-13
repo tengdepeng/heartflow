@@ -1388,7 +1388,7 @@ select.bef-input {
 }
 
 /* ---- 移动端 (max-width: 640px) ---- */
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .bag-view {
     padding: 0 0 90px;
     gap: 24px;
@@ -1637,7 +1637,7 @@ select.bef-input {
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .bag-cat-map {
     grid-template-columns: 1fr;
   }

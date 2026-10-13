@@ -831,7 +831,7 @@ onMounted(() => {
 }
 
 /* ---- 响应式 ---- */
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .sleep-dashboard {
     grid-template-columns: repeat(2, 1fr);
   }

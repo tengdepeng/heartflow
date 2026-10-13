@@ -1405,7 +1405,7 @@ section h3 {
   .wm-word-groups { grid-template-columns: 1fr; }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .wm { padding: 24px 14px 56px; }
   .wm-stats-section { flex-direction: column; }
   .wm-add-row { flex-direction: column; }

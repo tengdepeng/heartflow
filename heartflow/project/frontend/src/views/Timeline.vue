@@ -969,7 +969,7 @@ onUnmounted(stopReplay)
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   /* 移动端：完全重排 */
   .timeline-header {
     padding: 48px 12px 10px;

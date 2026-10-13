@@ -372,7 +372,7 @@ function commitGoal() {
 .sp-reg-val { font-size: 15px; font-weight: 600; }
 .sp-reg-sub { font-size: 10px; opacity: 0.5; }
 
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .sp-legend { grid-template-columns: 1fr; }
   .sp-reg-grid { grid-template-columns: 1fr; gap: 8px; }
 }

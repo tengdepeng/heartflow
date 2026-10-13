@@ -1567,7 +1567,7 @@ onBeforeUnmount(() => {
   border-color: var(--ird-accent, #c46a5a);
 }
 
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .ird-surface {
     padding: 16px 14px;
     max-height: 56vh;

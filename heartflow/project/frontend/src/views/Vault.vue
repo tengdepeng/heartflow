@@ -864,7 +864,7 @@ onMounted(() => {
   .vt-dist-value { width: 50px; }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .vt { padding: 24px 14px 56px; }
   .vt-overview { flex-direction: column; gap: 8px; }
   .vt-add-row { flex-direction: column; }

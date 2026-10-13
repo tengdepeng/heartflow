@@ -1106,7 +1106,7 @@ onMounted(() => {
 .dw-adaptive-adopt:hover { background: rgba(245, 158, 11, 0.25); }
 
 /* 响应式 */
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .overview-cards { grid-template-columns: repeat(2, 1fr); }
   .stats-grid { grid-template-columns: 1fr; }
   .badge-grid { grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); }
@@ -1140,7 +1140,7 @@ onMounted(() => {
 .pc-bar-count { font-size: 0.72rem; color: var(--text-primary, #e8e0d8); text-align: right; font-variant-numeric: tabular-nums; }
 .perception-empty { font-size: 0.8rem; color: var(--text-muted, rgba(232, 224, 216, 0.5)); text-align: center; padding: 1.5rem 0; }
 
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .perception-grid { grid-template-columns: 1fr; }
 }
 </style>

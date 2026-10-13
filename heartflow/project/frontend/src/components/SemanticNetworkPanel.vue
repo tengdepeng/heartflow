@@ -252,7 +252,7 @@ function save() {
 .snp-save { width: 100%; padding: 9px; border-radius: 10px; border: 1px solid rgba(var(--accent-rgb), 0.3); background: rgba(var(--accent-rgb), 0.1); color: var(--accent, #d4a574); font-size: 12px; font-family: inherit; cursor: pointer; transition: all 0.2s; }
 .snp-save:hover { background: rgba(var(--accent-rgb), 0.18); border-color: rgba(var(--accent-rgb), 0.5); }
 
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .snp { padding: 14px 14px; }
 }
 </style>

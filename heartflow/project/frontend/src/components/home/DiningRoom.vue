@@ -900,7 +900,7 @@ onMounted(() => {
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .dining-room {
     padding: 20px 14px 90px;
     gap: 24px;

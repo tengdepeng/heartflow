@@ -194,7 +194,7 @@ onMounted(() => {
 .enp-lang-bar i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #8a9a7a, #6b9fc4); }
 .enp-lang-count { width: 30px; text-align: right; font-size: 11px; color: rgba(232, 221, 208, 0.5); font-variant-numeric: tabular-nums; }
 
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .enp { padding: 14px 14px; }
 }
 </style>

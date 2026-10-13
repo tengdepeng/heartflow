@@ -589,7 +589,7 @@ async function restart(): Promise<void> {
   background: rgba(var(--accent-rgb), 0.08);
 }
 
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .cp-result {
     flex-direction: column;
   }

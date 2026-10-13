@@ -270,7 +270,7 @@ onMounted(() => {
 }
 .cgb-lineage-icon { font-size: 14px; }
 
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .cgb-gene { grid-template-columns: 44px 1fr; grid-template-areas: "vis info" "vis a" "vis b" "vis meta"; }
 }
 </style>

@@ -519,7 +519,7 @@ const actions = [
   .edge-panel { padding: 32px 20px 64px; }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .edge-panel { padding: 24px 14px 56px; }
 }
 </style>

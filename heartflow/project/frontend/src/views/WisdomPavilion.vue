@@ -940,7 +940,7 @@ section h3 {
   .wp-ask-box .wp-btn { align-self: auto; }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .wp { padding: 24px 14px 56px; }
   .wp-stats-section { flex-direction: column; gap: 8px; padding: 12px 0; }
   .wp-stat-item { flex-direction: row; justify-content: space-between; width: 100%; }

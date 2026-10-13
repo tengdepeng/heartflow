@@ -170,7 +170,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKey))
 }
 
 /* 窄屏：内边距与标题收敛一档 */
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .hf-modal {
     padding: var(--spacing-md);
   }

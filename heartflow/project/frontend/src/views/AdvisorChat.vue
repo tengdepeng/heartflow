@@ -494,7 +494,7 @@ function goBack() {
 }
 
 /* ---- Responsive ---- */
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .achat { padding: 24px 14px 0; }
   .achat-msg-bubble { max-width: 85%; }
   .achat-input-area { padding: 8px 0; }

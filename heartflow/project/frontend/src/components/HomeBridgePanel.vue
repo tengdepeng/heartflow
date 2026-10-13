@@ -224,7 +224,7 @@ function tlPct(count: number): string {
 .hbp-recs-reason { font-size: 0.74rem; opacity: 0.78; }
 .hbp-recs-act { font-size: 0.7rem; opacity: 0.6; }
 .hbp-empty { font-size: 0.8rem; opacity: 0.66; padding: 10px 0 4px; }
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .hbp-dims { grid-template-columns: repeat(2, 1fr); }
 }
 </style>

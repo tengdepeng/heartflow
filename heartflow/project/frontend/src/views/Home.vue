@@ -761,7 +761,7 @@ watch(() => timer.isCompleted, (done) => {
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .home-focus {
     padding: 48px 16px 140px;
     gap: 8px;

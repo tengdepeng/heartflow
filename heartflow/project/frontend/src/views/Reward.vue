@@ -1511,7 +1511,7 @@ function fmt(iso: string) {
 .rw-career-neg { color: #c08080; }
 
 /* ---- Responsive ---- */
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .rw-balance { gap: 10px; }
   .rw-balance-side { padding: 12px 16px; }
   .rw-stats { grid-template-columns: repeat(2, 1fr); }

@@ -464,7 +464,7 @@ const viewBox = '0 0 260 230'
 .tlr-focus-fill { display: block; height: 100%; background: var(--tlr-accent); border-radius: 3px; }
 .tlr-focus-v { color: var(--text-muted, rgba(232, 224, 216, 0.44)); white-space: nowrap; }
 
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .tlr-focus-groups { grid-template-columns: 1fr; }
   .tlr-tag-sub { width: auto; }
 }

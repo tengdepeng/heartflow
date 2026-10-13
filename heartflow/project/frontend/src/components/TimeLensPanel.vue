@@ -421,7 +421,7 @@ function categoryLabel(c: string): string {
 .tl-kw-cat { padding: 1px 7px; border-radius: 999px; font-size: 10px; background: rgba(255, 255, 255, 0.06); }
 .tl-kw-weight { color: #8ab4ff; font-weight: 600; }
 
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .tl-overview { grid-template-columns: repeat(5, 1fr); }
   .tl-grid { grid-template-columns: 1fr; }
 }

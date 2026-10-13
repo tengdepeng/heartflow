@@ -678,7 +678,7 @@ function fallbackCopy(text: string) {
   color: var(--text-low);
 }
 
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .fbk-stage.dual .fbk-spread {
     grid-template-columns: 1fr;
   }

@@ -116,7 +116,7 @@ onMounted(load)
 /* ---- Empty（已迁共享 EmptyState，原 .smv-empty 死 CSS 删除） ---- */
 
 /* 窄屏：详情列改为整行堆叠，避免 260px 固定列挤占星图场景 */
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .smv-body {
     flex-direction: column;
   }

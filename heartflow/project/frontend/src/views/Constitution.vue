@@ -2069,7 +2069,7 @@ function onThresholdChange(e: Event): void {
   border-color: rgba(var(--accent-rgb), 0.2);
 }
 
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .override-grid {
     grid-template-columns: 1fr;
   }
@@ -2112,7 +2112,7 @@ function onThresholdChange(e: Event): void {
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .constitution-page {
     padding: 0 0 60px;
   }
@@ -2358,7 +2358,7 @@ function onThresholdChange(e: Event): void {
 }
 
 /* 响应式：效果概览 */
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .effect-summary-detail {
     flex-direction: column;
   }
@@ -2532,7 +2532,7 @@ function onThresholdChange(e: Event): void {
   background: rgba(var(--accent-rgb), 0.18);
 }
 
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .neutral-ext-coverage {
     flex-direction: column;
     align-items: flex-start;

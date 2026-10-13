@@ -1407,7 +1407,7 @@ const collectionSeeds = computed<CollectionSeed[]>(() => {
   .item-grid { grid-template-columns: 1fr; }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .play { padding: 0 0 56px; }
   .header-cards { flex-direction: column; }
   .section-label { font-size: 12px; }

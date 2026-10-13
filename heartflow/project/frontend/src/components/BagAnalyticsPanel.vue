@@ -336,7 +336,7 @@ function snapGrowth() {
   line-height: 1.6;
 }
 
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .bap { margin: 16px 16px 0; padding: 14px; }
   .bap-health-grid { flex-direction: column; align-items: stretch; }
   .bap-health-ring { align-self: center; }

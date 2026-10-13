@@ -2673,7 +2673,7 @@ const astrolabeSearchStyles = ASTROLABE_SEARCH_STYLES
   color: rgba(255, 255, 255, 0.55);
 }
 
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .opmode-grid {
     grid-template-columns: 1fr;
   }

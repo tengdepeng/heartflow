@@ -2266,7 +2266,7 @@ const skillSummary = computed(() => {
 /* =============================================================
    Responsive — Mobile ( <= 640px )
    ============================================================= */
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .career {
     padding: 0 0 90px;
     gap: 24px;

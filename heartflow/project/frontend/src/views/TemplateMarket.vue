@@ -787,7 +787,7 @@ function handleImport(event: Event) {
   .tm-template-grid { grid-template-columns: 1fr; }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .tm { padding: 24px 14px 56px; }
   .tm-overview { flex-direction: column; }
   .tm-section-title { font-size: 12px; }

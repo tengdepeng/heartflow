@@ -434,7 +434,7 @@ function handleClear() {
 }
 
 /* ---- Responsive ---- */
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .awl { padding: 24px 14px 56px; }
   .awl-title { font-size: 22px; }
   .awl-filter-bar { gap: 4px; }

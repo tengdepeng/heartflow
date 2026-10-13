@@ -866,7 +866,7 @@ input[type="number"].duration-input::-webkit-outer-spin-button {
   .tg-type-chips { grid-template-columns: 1fr; }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .tg-stats-section { flex-direction: column; }
 }
 

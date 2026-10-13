@@ -621,7 +621,7 @@ function handleImport(event: Event) {
   .sm-title { font-size: 26px; }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .sm { padding: 24px 14px 56px; }
   .sm-pack-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
   .sm-pack-card { padding: 14px; }

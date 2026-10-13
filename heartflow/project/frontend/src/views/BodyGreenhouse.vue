@@ -1327,7 +1327,7 @@ const recentLogs = computed(() =>
 .log-time { margin-left: auto; font-size: 11px; opacity: 0.4; }
 
 /* ---- 响应式 ---- */
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .greenhouse {
     padding: 28px 16px 80px;
   }
@@ -1696,7 +1696,7 @@ const recentLogs = computed(() =>
   .plant-grid { grid-template-columns: 1fr; }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .greenhouse { padding: 24px 14px 56px; }
   .overview-grid { flex-direction: column; }
   .section-title { font-size: 12px; }
@@ -1753,7 +1753,7 @@ const recentLogs = computed(() =>
 .gh-dashboard-num small { font-size: 11px; font-weight: 400; opacity: 0.6; margin-left: 2px; }
 .gh-dashboard-label { font-size: 10px; color: rgba(var(--accent-rgb), 0.5); margin-top: 2px; display: block; }
 
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .gh-dashboard-grid { grid-template-columns: repeat(2, 1fr); }
 }
 

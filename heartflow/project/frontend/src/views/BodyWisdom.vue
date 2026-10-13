@@ -819,7 +819,7 @@ section h3 {
   .bw-mood-btns { grid-template-columns: 1fr; }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .bw { padding: 0; }
   .bw-overview { flex-direction: column; }
 }

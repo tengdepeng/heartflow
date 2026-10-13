@@ -874,7 +874,7 @@ function soundscapeLabel(soundscape: string): string {
 }
 
 /* ---- 响应式 ---- */
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .ritual-garden {
     grid-template-columns: repeat(2, 1fr);
   }

@@ -671,7 +671,7 @@ function syncReminders() {
   opacity: 0.5;
 }
 
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .mp-input-name { min-width: 100px; }
   .mp-bars { gap: 3px; }
 }

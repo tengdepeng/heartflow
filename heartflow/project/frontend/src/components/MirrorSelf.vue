@@ -1269,7 +1269,7 @@ onUnmounted(() => {
 /* 定音锤四幕入口已并入流星（专注/情绪/笔记/回响） */
 
 /* ---- 移动端：避让底部安全区与幕僚坞（移至左下，避免与右下浮坞碰撞） ---- */
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .mirror-self-wrapper:not(.mirror-self--embedded):not(.mirror-self--home-centered) {
     right: auto;
     left: calc(16px + env(safe-area-inset-left, 0px));

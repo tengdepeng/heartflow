@@ -1639,7 +1639,7 @@ const restTips: RestTip[] = [
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .rest-practices-grid {
     grid-template-columns: 1fr;
   }

@@ -923,7 +923,7 @@ function addMemory() {
 
 /* ---- 响应式 ---- */
 
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .wardrobe-outline {
     width: 200px;
     height: 260px;

@@ -470,7 +470,7 @@ function submit() {
   opacity: 0.6;
 }
 
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .sp-selected { white-space: normal; }
   .sp-bars { gap: 3px; }
 }
