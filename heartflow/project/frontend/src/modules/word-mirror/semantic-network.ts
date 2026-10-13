@@ -246,7 +246,7 @@ export function useSemanticNetwork() {
     await storage.setKV(WORD_MIRROR_STORAGE_KEYS.NETWORKS, networks.value)
   }
 
-  load()
+  load().catch((e) => console.error('[semantic-network] 加载失败：', e))
 
   return {
     networks,

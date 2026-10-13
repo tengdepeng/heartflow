@@ -640,7 +640,7 @@ export function useMirrorDialogue() {
         const target = (navigateStep.params.target as string) || ''
         const resolved = resolveRoomRoute(target)
         if (resolved.path) {
-          router.push(resolved.path)
+          void router.push(resolved.path)
         } else {
           // 解析失败：记录目标，步骤 7 用回退文案覆盖「正在跳转」回执
           navigateFailedTarget = target

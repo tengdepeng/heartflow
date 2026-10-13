@@ -387,7 +387,7 @@ export function useConstitutionAnalyzer() {
     return { daily, diet, activity }
   }
 
-  load()
+  load().catch((e) => console.error('[constitution] 加载失败：', e))
 
   return {
     analysis,

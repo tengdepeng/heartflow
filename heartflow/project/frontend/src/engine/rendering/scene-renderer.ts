@@ -161,7 +161,7 @@ export class SceneRenderer {
   private scheduleFrame(): void {
     if (!this.running) return
     this.rafId = requestAnimationFrame((timestamp) => {
-      this.renderFrame(timestamp)
+      this.renderFrame(timestamp).catch((e) => console.error('[scene-renderer] 渲染帧失败：', e))
       this.scheduleFrame()
     })
   }

@@ -90,7 +90,7 @@ export function useRewardBridge() {
 
   function refreshAll(records: RewardRecord[]): void {
     // 更新里程碑（checkMilestones 内部使用 milestones.records.value，无需传参）
-    milestones.checkMilestones()
+    milestones.checkMilestones().catch((e) => console.error('[reward-bridge] 里程碑检查失败：', e))
 
     // 预算优化
     const stats = computeStats(records)

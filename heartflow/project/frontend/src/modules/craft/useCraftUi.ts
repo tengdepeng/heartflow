@@ -388,7 +388,7 @@ function startRenaming(preset: ScenePreset) {
   nextTick(() => {
     renameInputRef.value?.focus()
     renameInputRef.value?.select()
-  })
+  }).catch((e) => console.error('[useCraftUi] 异步操作失败：', e))
 }
 
 /** 确认重命名 */

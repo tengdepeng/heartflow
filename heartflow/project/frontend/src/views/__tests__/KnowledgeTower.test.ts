@@ -3,6 +3,7 @@
 // ============================================================
 import { describe, expect, it, vi, beforeEach, afterEach } from 'vitest'
 import { mount } from '@vue/test-utils'
+import { getLocalDateKey } from '../../utils/time'
 
 const mockStore: Record<string, any> = {}
 const mockGetKV = vi.fn((_key: string, def: any) => mockStore[_key] ?? def)
@@ -847,8 +848,8 @@ describe('KnowledgeTower 间隔复习集成', () => {
   const K_NODES = 'hf:knowledge_nodes'
   const K_REVIEW = 'hf:knowledge:review_plans'
   // 引擎以 new Date().toISOString() 为锚（UTC 日）——测试种子日期须与之一致
-  const todayStr = new Date().toISOString().split('T')[0]
-  const tomorrowStr = new Date(Date.now() + 86400000).toISOString().split('T')[0]
+  const todayStr = getLocalDateKey()
+  const tomorrowStr = getLocalDateKey(new Date(Date.now() + 86400000))
 
   function node(id: string, title: string, cat = 'concept', tags: string[] = []) {
     return { id, title, desc: `${title}要点`, cat, links: [], tags }

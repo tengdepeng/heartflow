@@ -165,11 +165,11 @@ export function useRuntimeState() {
   const isSanctuaryActive = computed(() => bridge.isSanctuaryActive)
 
   function enterSanctuary() {
-    bridge.invoke({ operation: 'enterSanctuary' })
+    bridge.invoke({ operation: 'enterSanctuary' }).catch((e) => console.error('[runtime] 桥接调用失败：', e))
   }
 
   function exitSanctuary() {
-    bridge.invoke({ operation: 'exitSanctuary' })
+    bridge.invoke({ operation: 'exitSanctuary' }).catch((e) => console.error('[runtime] 桥接调用失败：', e))
   }
 
   return {

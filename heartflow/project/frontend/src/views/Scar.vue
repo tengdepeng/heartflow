@@ -461,6 +461,7 @@ import CausalChainPanel from '../components/CausalChainPanel.vue'
 import ScarArchivePanel from '../components/ScarArchivePanel.vue'
 import ScarNarrativeWorkshopPanel from '../components/ScarNarrativeWorkshopPanel.vue'
 import HealingPredictionPanel from '../components/HealingPredictionPanel.vue'
+import { getLocalMonthKey } from '../utils/time'
 const { entranceRef, entranceClass } = useViewEntrance()
 const healingJourney = useHealingJourney()
 const narrative = useNarrativeEnhancer()
@@ -574,7 +575,7 @@ const severeCount = computed(() => marks.value.filter(m => m.severity >= 4).leng
 const thisMonthCount = computed(() => {
   const now = new Date()
   const ym = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`
-  return marks.value.filter(m => m.at.startsWith(ym)).length
+  return marks.value.filter(m => getLocalMonthKey(new Date(m.at)) === ym).length
 })
 const bodyPartCount = computed(() => new Set(marks.value.map(m => m.bodyPart)).size)
 

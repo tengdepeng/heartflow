@@ -68,7 +68,7 @@ export function useViewEntrance(options: EntranceOptions = {}) {
         entranceClass.value = 'enter-to'
         entered.value = true
       })
-    })
+    }).catch((e) => console.error('[useViewEntrance] 异步操作失败：', e))
   }
 
   onMounted(() => {

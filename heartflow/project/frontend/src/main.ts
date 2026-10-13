@@ -32,7 +32,7 @@ async function bootstrap() {
   await safe('initPlatform', initPlatform)
 
   // 1.1 启动 P2 感知层采集器（纯前端，零后端依赖；采集到的状态在 App.vue 订阅写入感知 store）
-  safe('perception', () => getPerception().start())
+  void safe('perception', () => getPerception().start())
 
   // 2. 初始化存储引擎（Tauri FS 或 localStorage）
   await safe('initStorage', initStorage)
@@ -61,13 +61,13 @@ async function bootstrap() {
   app.config.warnHandler = (_msg) => { /* 静默 Vue 警告，避免噪音 */ }
 
   // 3. 初始化共鸣协议层
-  safe('resonance', () => {
+  void safe('resonance', () => {
     const resonance = useResonance()
     resonance.initialize()
   })
 
   // 4. 绑定 RuntimeState 桥接器到真实的 runtime store
-  safe('runtimeBridge', () => {
+  void safe('runtimeBridge', () => {
     const runtimeStore = useRuntimeStore()
     const bridge = getRuntimeStateBridge()
     bridge.bind(
@@ -78,13 +78,13 @@ async function bootstrap() {
   })
 
   // 初始化风格包（在挂载前应用 CSS 变量）
-  safe('styleStore', () => {
+  void safe('styleStore', () => {
     const styleStore = useStyleStore()
     styleStore.init()
   })
 
   // 应用已持久化的字体库选择（INCR-501，读存储后写入 CSS 变量；须在 initStorage 之后）
-  safe('fontLibrary', () => reloadFontLibrary())
+  void safe('fontLibrary', () => reloadFontLibrary())
 
   // 挂载（即使以上步骤有失败，也必须挂载，保证界面可见）
   app.mount('#app')

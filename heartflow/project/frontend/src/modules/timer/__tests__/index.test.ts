@@ -38,6 +38,7 @@ vi.mock('../../../engine/storage/core', async (importOriginal) => {
   }
 })
 
+import { getLocalDateKey } from '../../../utils/time'
 import {
   DEFAULT_TIMER_CONFIG,
   validateTimerConfig,
@@ -174,7 +175,7 @@ describe('getSessionsByDate', () => {
   })
 
   it('无日期参数时默认今天', () => {
-    const today = new Date().toISOString().slice(0, 10)
+    const today = getLocalDateKey()
     seedSessions([
       makeSession({ id: 'a', completedAt: `${today}T09:00:00.000Z` }),
       makeSession({ id: 'b', completedAt: '2026-01-01T00:00:00.000Z' }),
@@ -185,7 +186,7 @@ describe('getSessionsByDate', () => {
 
 describe('getTodaySessions', () => {
   it('仅返回今日会话', () => {
-    const today = new Date().toISOString().slice(0, 10)
+    const today = getLocalDateKey()
     seedSessions([
       makeSession({ id: 'a', completedAt: `${today}T09:00:00.000Z` }),
       makeSession({ id: 'b', completedAt: '2026-01-01T00:00:00.000Z' }),
@@ -291,7 +292,7 @@ describe('getTotalFocusTimeInRange', () => {
 
 describe('getTodayFocusTime', () => {
   it('仅计算今日完成会话时长', () => {
-    const today = new Date().toISOString().slice(0, 10)
+    const today = getLocalDateKey()
     seedSessions([
       makeSession({ id: 'a', status: 'completed', elapsed: 60000, completedAt: `${today}T09:00:00.000Z` }),
       makeSession({ id: 'b', status: 'completed', elapsed: 120000, completedAt: '2026-01-01T00:00:00.000Z' }),
@@ -302,7 +303,7 @@ describe('getTodayFocusTime', () => {
 
 describe('getTodayCompletedCount', () => {
   it('返回今日完成次数', () => {
-    const today = new Date().toISOString().slice(0, 10)
+    const today = getLocalDateKey()
     seedSessions([
       makeSession({ id: 'a', status: 'completed', completedAt: `${today}T09:00:00.000Z` }),
       makeSession({ id: 'b', status: 'completed', completedAt: `${today}T10:00:00.000Z` }),
@@ -319,7 +320,7 @@ describe('getStreakDays', () => {
   })
 
   it('连续天数为 1', () => {
-    const today = new Date().toISOString().slice(0, 10)
+    const today = getLocalDateKey()
     seedSessions([
       makeSession({ id: 'a', status: 'completed', completedAt: `${today}T09:00:00.000Z` }),
     ])
@@ -334,9 +335,9 @@ describe('getStreakDays', () => {
   })
 
   it('连续 3 天', () => {
-    const today = new Date().toISOString().slice(0, 10)
-    const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10)
-    const twoDaysAgo = new Date(Date.now() - 2 * 86400000).toISOString().slice(0, 10)
+    const today = getLocalDateKey()
+    const yesterday = getLocalDateKey(new Date(Date.now() - 86400000))
+    const twoDaysAgo = getLocalDateKey(new Date(Date.now() - 2 * 86400000))
     seedSessions([
       makeSession({ id: 'a', status: 'completed', completedAt: `${today}T09:00:00.000Z` }),
       makeSession({ id: 'b', status: 'completed', completedAt: `${yesterday}T09:00:00.000Z` }),
@@ -346,7 +347,7 @@ describe('getStreakDays', () => {
   })
 
   it('同一天多个会话只计一次', () => {
-    const today = new Date().toISOString().slice(0, 10)
+    const today = getLocalDateKey()
     seedSessions([
       makeSession({ id: 'a', status: 'completed', completedAt: `${today}T09:00:00.000Z` }),
       makeSession({ id: 'b', status: 'completed', completedAt: `${today}T10:00:00.000Z` }),
@@ -362,7 +363,7 @@ describe('isLongBreakDue', () => {
   })
 
   it('完成 4 次后需要长休息', () => {
-    const today = new Date().toISOString().slice(0, 10)
+    const today = getLocalDateKey()
     seedSessions([
       makeSession({ id: 'a', status: 'completed', completedAt: `${today}T09:00:00.000Z` }),
       makeSession({ id: 'b', status: 'completed', completedAt: `${today}T10:00:00.000Z` }),

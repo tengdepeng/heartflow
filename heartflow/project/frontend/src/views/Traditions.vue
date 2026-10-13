@@ -378,7 +378,13 @@ function removeMirrorAction(id: string): void {
 }
 
 onMounted(async () => {
-  await initialize()
+  // 必须兜底：initialize() 内 try/finally 不吞异常，reload() 抛错会在此变成
+  // unhandled rejection（全仓无 unhandledrejection 兜底）⇒ 页面静默显示空数据、零提示
+  try {
+    await initialize()
+  } catch (e) {
+    console.error('[Traditions] 初始化失败：', e)
+  }
 })
 </script>
 

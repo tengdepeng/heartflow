@@ -61,7 +61,7 @@ export function pushWidgetSnapshotNow(throttled = false): void {
       // 与安卓 HeartflowHeatmapWidgetProvider 读 widget_data.json.activityHeatmap 一致。
       activityHeatmap: heatmapCells(6, activityMarks()).map(c => c.count),
     }),
-  )
+  ).catch((e) => console.error('[sync] 异步操作失败：', e))
   // 写完快照立即触发 Android 原生 widget 即时刷新（桌面/web 端无对应命令，静默容错）
   void refreshAndroidWidgets(throttled)
 }

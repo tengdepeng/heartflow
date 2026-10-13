@@ -241,7 +241,7 @@ export function useScarHealing() {
     await storage.setKV(SCAR_STORAGE_KEYS.FORGING, forgingRecords.value)
   }
 
-  load()
+  load().catch((e) => console.error('[scarHealing] 加载失败：', e))
 
   return {
     marks,

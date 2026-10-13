@@ -479,7 +479,7 @@ const focusTimeline = computed(() => {
   const counts = buckets.map(() => 0)
   for (const s of storage.getSessions()) {
     if (s.status !== 'completed' || !s.completedAt) continue
-    if (!s.completedAt.startsWith(today)) continue
+    if (getLocalDateKey(new Date(s.completedAt)) !== today) continue
     const h = new Date(s.completedAt).getHours()
     const bi = buckets.findIndex((b) => b.test(h))
     if (bi >= 0) counts[bi]++
@@ -501,7 +501,8 @@ const roomNoteCount = computed<number | null>(() => {
     n.roomId === props.activeRoomId &&
     !n.archived &&
     !n.deletedAt &&
-    (n.createdAt.startsWith(today) || n.updatedAt.startsWith(today)),
+    (getLocalDateKey(new Date(n.createdAt)) === today ||
+     (n.updatedAt != null && getLocalDateKey(new Date(n.updatedAt)) === today)),
   ).length
 })
 

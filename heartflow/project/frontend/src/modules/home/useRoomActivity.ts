@@ -28,12 +28,11 @@ export function useRoomActivity() {
   })
 
   /** 今日专注次数（全局，专注会话不绑定房间） */
-  const todayFocusCount = computed<number>(() => {
-    const today = getLocalDateKey()
-    return (storage.getSessions() ?? []).filter(
-      (s) => s.status === 'completed' && s.completedAt?.startsWith(today),
-    ).length
-  })
+  const todayFocusCount = computed<number>(() =>
+    (storage.getSessions() ?? []).filter(
+      (s) => s.status === 'completed' && isToday(s.completedAt),
+    ).length,
+  )
 
   function roomNotesToday(roomId: string): number {
     return notesTodayByRoom.value[roomId] ?? 0

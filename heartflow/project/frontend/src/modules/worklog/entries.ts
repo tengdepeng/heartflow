@@ -119,7 +119,7 @@ export function useWorklog() {
       updatedAt: new Date().toISOString(),
     }
     entries.value.unshift(entry)
-    persist()
+    persist().catch((e) => console.error('[entries] 持久化失败（数据可能未保存）：', e))
     return entry
   }
 
@@ -131,7 +131,7 @@ export function useWorklog() {
       ...data,
       updatedAt: new Date().toISOString(),
     }
-    persist()
+    persist().catch((e) => console.error('[entries] 持久化失败（数据可能未保存）：', e))
     return entries.value[idx]
   }
 
@@ -139,7 +139,7 @@ export function useWorklog() {
     const idx = entries.value.findIndex(e => e.id === id)
     if (idx === -1) return false
     entries.value.splice(idx, 1)
-    persist()
+    persist().catch((e) => console.error('[entries] 持久化失败（数据可能未保存）：', e))
     return true
   }
 
@@ -385,7 +385,7 @@ export function useWorklog() {
     entries.value = saved ?? []
   }
 
-  load()
+  load().catch((e) => console.error('[entries] 加载失败：', e))
 
   return {
     // 状态

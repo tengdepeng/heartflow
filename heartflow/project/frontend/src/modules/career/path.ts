@@ -322,7 +322,7 @@ export function useCareerPath() {
     await storage.setKV(CAREER_STORAGE_KEYS.POSITIONS, positions.value)
   }
 
-  load()
+  load().catch((e) => console.error('[careerPath] 加载失败：', e))
 
   return {
     contacts,

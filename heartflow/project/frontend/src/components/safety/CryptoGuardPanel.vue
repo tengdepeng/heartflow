@@ -98,7 +98,13 @@ const activeKeys = cryptoApi.activeKeys
 const revokedKeys = cryptoApi.revokedKeys
 
 onMounted(async () => {
-  await cryptoApi.initialize()
+  // 必须兜底：cryptoApi.initialize() 内 await generateAESKey() 走 Web Crypto，
+  // 密钥生成可 reject；无 catch 会变成 unhandled rejection ⇒ 安全面板静默显示「无密钥」且零提示
+  try {
+    await cryptoApi.initialize()
+  } catch (e) {
+    console.error('[CryptoGuardPanel] 加密系统初始化失败：', e)
+  }
 })
 
 async function genAES() {

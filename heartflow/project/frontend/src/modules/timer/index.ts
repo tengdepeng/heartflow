@@ -77,7 +77,7 @@ export function getSessionsByDate(date?: string): FocusSession[] {
   const target = date ?? getDateStr()
   return storage.getSessions().filter(s => {
     const t = s.completedAt ?? s.startedAt
-    return t?.startsWith(target) ?? false
+    return t != null && getLocalDateKey(new Date(t)) === target
   })
 }
 
@@ -175,7 +175,7 @@ export function getTodayCompletedCount(): number {
 export function getStreakDays(): number {
   const sessions = storage.getSessions()
     .filter(s => s.status === 'completed' && s.completedAt)
-    .map(s => s.completedAt!.slice(0, 10))
+    .map(s => getLocalDateKey(new Date(s.completedAt!)))
     .filter((v, i, a) => a.indexOf(v) === i) // 去重
     .sort()
     .reverse()

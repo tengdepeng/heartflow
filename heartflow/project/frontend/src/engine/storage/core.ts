@@ -102,7 +102,7 @@ class PlaintextFileStorageBackend implements StorageBackend {
   load(): StorageSchema | null {
     // 有缓存返回缓存；否则触发异步加载（结果稍后落入 _cache），本次返回 null
     if (this._cache) return this._cache
-    this._loadFromDisk()
+    this._loadFromDisk().catch((e) => console.error('[storage] 加载失败：', e))
     return null
   }
 

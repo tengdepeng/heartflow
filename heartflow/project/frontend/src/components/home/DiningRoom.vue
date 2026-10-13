@@ -173,7 +173,7 @@ const newMeal = ref({ type: '晚餐', name: '' })
 const todayMeals = computed<MealEntry[]>(() => {
   const today = getLocalDateKey()
   return meals.value
-    .filter((m) => m.at.startsWith(today))
+    .filter((m) => getLocalDateKey(new Date(m.at)) === today)
     .sort((a, b) => new Date(b.at).getTime() - new Date(a.at).getTime())
 })
 

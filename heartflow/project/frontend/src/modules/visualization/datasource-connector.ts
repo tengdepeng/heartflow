@@ -641,7 +641,7 @@ export function useDataSourceConnector() {
     }
 
     if (source.autoConnect) {
-      connectSource(source.id)
+      connectSource(source.id).catch((e) => console.error('[datasource-connector] 连接失败：', e))
     }
 
     return source
@@ -782,7 +782,7 @@ export function useDataSourceConnector() {
     // 自动重连
     const source = sources.value.find(s => s.id === sourceId)
     if (source?.autoConnect) {
-      reconnectSource(sourceId)
+      reconnectSource(sourceId).catch((e) => console.error('[datasource-connector] 连接失败：', e))
     }
   }
 
@@ -799,7 +799,7 @@ export function useDataSourceConnector() {
 
     const interval = source.pollingInterval ?? DEFAULT_DATA_SOURCE_CONFIG.pollingInterval ?? 5000
     pollingTimers[sourceId] = setInterval(() => {
-      fetchData(sourceId)
+      fetchData(sourceId).catch((e) => console.error('[datasource-connector] 拉取失败：', e))
     }, interval)
   }
 

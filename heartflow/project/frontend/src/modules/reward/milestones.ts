@@ -310,7 +310,7 @@ export function useRewardMilestones() {
     await storage.setKV(REWARD_STORAGE_KEYS.BUDGETS, budgets.value)
   }
 
-  load()
+  load().catch((e) => console.error('[milestones] 加载失败：', e))
 
   return {
     records,

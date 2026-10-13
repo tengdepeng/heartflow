@@ -10,6 +10,7 @@ import {
   getSignals,
   ROOM_LABELS,
 } from '../../modules/room-resonance'
+import { getLocalDateKey } from '../../utils/time'
 
 // ---- 模拟 storage ----
 const mockStore: Record<string, any> = {}
@@ -370,7 +371,7 @@ describe('ReadingHall 跨房间共鸣', () => {
   // 模块级 books/sessions 快照吃到种子数据，此后本文件顶部的静态 import 绑定
   // 指向旧单例，故它之后不得再有依赖 store 的用例。
   it('有藏书 / 阅读会话时信号带藏书、在读与今日分钟', async () => {
-    const today = new Date().toISOString().split('T')[0]
+    const today = getLocalDateKey()
     mockStore['hf:reading:books'] = JSON.stringify([
       { id: 'b1', title: '活着', author: '余华', totalPages: 200, currentPage: 40, status: 'reading', tags: [], quotes: [], totalReadingTime: 25 },
       { id: 'b2', title: '平凡的世界', author: '路遥', totalPages: 300, currentPage: 300, status: 'finished', tags: [], quotes: [], totalReadingTime: 90 },

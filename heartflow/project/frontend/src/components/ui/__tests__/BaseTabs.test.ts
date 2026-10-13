@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { mount, flushPromises } from '@vue/test-utils'
 import BaseTabs from '../BaseTabs.vue'
 import type { TabOption } from '../BaseTabs.vue'
@@ -54,5 +54,24 @@ describe('BaseTabs', () => {
     await w.setProps({ modelValue: 'b' })
     await flushPromises()
     expect(w.findAll('.hf-tab')[1].classes()).toContain('is-active')
+  })
+
+  it('卸载早于 nextTick 恢复时不再注册 resize 监听（防永久泄漏）', async () => {
+    const addSpy = vi.spyOn(window, 'addEventListener')
+    const removeSpy = vi.spyOn(window, 'removeEventListener')
+    const resizeAdds = () => addSpy.mock.calls.filter((c) => c[0] === 'resize').length
+
+    const w = mount(BaseTabs, { props: { modelValue: 'a', options: opts } })
+    // 关键：不等 nextTick 恢复就卸载（模拟快速路由切换 / v-if 抖动）
+    w.unmount()
+    const beforeFlush = resizeAdds()
+    await flushPromises()
+    const afterFlush = resizeAdds()
+
+    // disposed 守卫生效：卸载后异步体不应再注册任何监听
+    expect(afterFlush).toBe(beforeFlush)
+
+    addSpy.mockRestore()
+    removeSpy.mockRestore()
   })
 })

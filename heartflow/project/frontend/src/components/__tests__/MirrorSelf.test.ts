@@ -186,16 +186,21 @@ describe('MirrorSelf', () => {
     // 添加用冒泡(false) 而移除误用捕获(true) 时 removeEventListener 删不掉 -> 监听泄漏。
     const addCalls: { listener: unknown; options: unknown }[] = []
     const removeCalls: { listener: unknown; options: unknown }[] = []
-    const origAdd = document.addEventListener.bind(document)
-    const origRemove = document.removeEventListener.bind(document)
-    document.addEventListener = vi.fn((type, listener, options) => {
+    // 原生 addEventListener 是重载签名，逐个重载强转会匹配不上 union key；
+    // 统一转成单一签名绕开重载解析
+    type PermissiveListener = (type: string, listener: unknown, options?: unknown) => void
+    const origAddRef = document.addEventListener
+    const origRemoveRef = document.removeEventListener
+    const origAdd = origAddRef.bind(document) as unknown as PermissiveListener
+    const origRemove = origRemoveRef.bind(document) as unknown as PermissiveListener
+    document.addEventListener = vi.fn((type: string, listener: unknown, options?: unknown) => {
       if (type === 'click') addCalls.push({ listener, options })
-      return origAdd(type as EventListenerOrEventListenerObject, listener as EventListenerOrEventListenerObject, options as boolean | AddEventListenerOptions)
-    }) as typeof document.addEventListener
-    document.removeEventListener = vi.fn((type, listener, options) => {
+      origAdd(type, listener, options)
+    }) as unknown as typeof document.addEventListener
+    document.removeEventListener = vi.fn((type: string, listener: unknown, options?: unknown) => {
       if (type === 'click') removeCalls.push({ listener, options })
-      return origRemove(type as EventListenerOrEventListenerObject, listener as EventListenerOrEventListenerObject, options as boolean | EventListenerOptions)
-    }) as typeof document.removeEventListener
+      origRemove(type, listener, options)
+    }) as unknown as typeof document.removeEventListener
 
     try {
       const wrapper = await getWrapper()
@@ -204,8 +209,8 @@ describe('MirrorSelf', () => {
       wrapper.unmount() // onUnmounted 走 removeEventListener
       await new Promise((r) => setTimeout(r, 0))
     } finally {
-      document.addEventListener = origAdd
-      document.removeEventListener = origRemove
+      document.addEventListener = origAddRef
+      document.removeEventListener = origRemoveRef
     }
 
     // 必须有「添加且随后移除」同一引用的 click 监听器

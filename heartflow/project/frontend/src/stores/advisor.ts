@@ -446,7 +446,9 @@ export const useAdvisorStore = defineStore('advisor', () => {
     const totalNotes = notes.length
 
     const localToday = getLocalDateKey()
-    const todaySessions = completedSessions.filter(s => s.completedAt?.startsWith(localToday))
+    const todaySessions = completedSessions.filter(
+      s => s.completedAt != null && getLocalDateKey(new Date(s.completedAt)) === localToday,
+    )
     const todayAnchors = anchors.filter(a => a.targetDate === localToday)
     const todayCompletedAnchors = todayAnchors.filter(a => a.done)
 

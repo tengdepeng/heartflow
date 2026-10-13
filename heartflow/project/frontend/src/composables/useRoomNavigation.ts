@@ -29,7 +29,7 @@ import { storage } from '../engine/storage'
 export function navigateToRoom(roomId: string): void {
   const room = getRoom(roomId)
   if (!room) return
-  useRouter().push(room.path)
+  void useRouter().push(room.path)
 }
 
 /** 导航方向类型 */
@@ -142,20 +142,20 @@ export function useRoomNavigation() {
   function goBack() {
     if (history.value.length === 0) {
       // 没有历史记录时回到心流
-      router.push('/')
+      void router.push('/')
       return
     }
     const prev = history.value.pop()!
     const room = getRoom(prev)
     if (room) {
-      router.push(room.path)
+      void router.push(room.path)
     }
   }
 
   /** 返回心流（家） */
   function goHome() {
     history.value = []
-    router.push('/')
+    void router.push('/')
   }
 
   /** 沿主链路前进到下一个房间 */

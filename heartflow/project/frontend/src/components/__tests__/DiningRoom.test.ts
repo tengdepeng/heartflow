@@ -4,6 +4,7 @@
 // ============================================================
 import { describe, expect, it, vi, beforeEach } from 'vitest'
 import { mount } from '@vue/test-utils'
+import { getLocalDateKey } from '../../utils/time'
 
 interface NoteRecord {
   id: string
@@ -81,7 +82,7 @@ describe('DiningRoom 餐厅组件', () => {
   })
 
   it('有今日笔记时显示笔记卡片', async () => {
-    const today = new Date().toISOString().slice(0, 10)
+    const today = getLocalDateKey()
     notesData = [
       { id: '1', title: '测试笔记', content: '这是一段测试内容用来验证笔记卡片渲染', createdAt: `${today}T10:30:00Z` },
       { id: '2', title: '第二篇', content: '另一段内容', createdAt: `${today}T14:20:00Z` },
@@ -95,7 +96,7 @@ describe('DiningRoom 餐厅组件', () => {
   })
 
   it('笔记内容过长时截断显示', async () => {
-    const today = new Date().toISOString().slice(0, 10)
+    const today = getLocalDateKey()
     notesData = [
       { id: '1', title: '长笔记', content: '这是一段非常长的测试内容用来验证超过六十个字符时的截断显示效果', createdAt: `${today}T10:30:00Z` },
     ]

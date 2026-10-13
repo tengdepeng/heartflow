@@ -245,7 +245,7 @@ export class AutomationEngine {
   startTimerFlow(flow: SavedFlow, intervalMs: number) {
     if (this.timers.has(flow.id)) return
     const timer = setInterval(() => {
-      this.execute(flow, 'timer')
+      this.execute(flow, 'timer').catch((e) => console.error('[automation] 执行失败：', e))
     }, intervalMs)
     this.timers.set(flow.id, timer)
   }

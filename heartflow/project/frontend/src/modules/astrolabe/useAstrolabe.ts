@@ -87,7 +87,7 @@ export function useAstrolabe(opts?: {
     nextTick(() => {
       const el = document.querySelector('.astrolabe-search-input') as HTMLInputElement | null
       el?.focus()
-    })
+    }).catch((e) => console.error('[useAstrolabe] 异步操作失败：', e))
   }
   function collapseSearch() {
     searchCollapsed.value = true
@@ -277,7 +277,7 @@ export function useAstrolabe(opts?: {
       close()
       // 使用 nextTick 等待关闭动画
       setTimeout(() => {
-        router.push(room.path)
+        void router.push(room.path)
       }, 50)
     }
   }

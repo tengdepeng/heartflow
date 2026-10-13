@@ -497,7 +497,7 @@ export function useParallelWorld() {
 
   // ---- 自动初始化 ----
 
-  load()
+  load().catch((e) => console.error('[worlds] 加载失败：', e))
 
   // ============================================================
   //  返回

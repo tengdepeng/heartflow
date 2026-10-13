@@ -567,7 +567,7 @@ export function useEtymologyNetwork() {
   }
 
   // 初始化
-  load()
+  load().catch((e) => console.error('[etymology] 加载失败：', e))
 
   return {
     etymologies,

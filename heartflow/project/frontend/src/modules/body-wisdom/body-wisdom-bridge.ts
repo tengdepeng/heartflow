@@ -289,7 +289,7 @@ export function useBodyWisdomBridge() {
   })
 
   // 初始化加载
-  loadAll()
+  loadAll().catch((e) => console.error('[bodyWisdom] 加载失败：', e))
 
   return {
     // 状态

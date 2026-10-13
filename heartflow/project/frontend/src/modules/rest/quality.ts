@@ -268,7 +268,7 @@ export function useRestQuality() {
     await storage.setKV(REST_STORAGE_KEYS.PRACTICES, practices.value)
   }
 
-  load()
+  load().catch((e) => console.error('[restQuality] 加载失败：', e))
 
   return {
     practices,

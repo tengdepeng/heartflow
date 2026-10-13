@@ -569,11 +569,11 @@ export function useDynamicRoutes(router?: Router) {
   function preloadOnIdle(): void {
     if (typeof requestIdleCallback !== 'undefined') {
       requestIdleCallback(() => {
-        preloadRoutes()
+        preloadRoutes().catch((e) => console.error('[dynamic-routes] 加载失败：', e))
       }, { timeout: 2000 })
     } else {
       setTimeout(() => {
-        preloadRoutes()
+        preloadRoutes().catch((e) => console.error('[dynamic-routes] 加载失败：', e))
       }, 100)
     }
   }

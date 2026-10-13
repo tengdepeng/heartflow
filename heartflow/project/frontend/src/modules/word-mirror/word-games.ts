@@ -262,7 +262,7 @@ export function useWordGames() {
     await storage.setKV(WORD_MIRROR_STORAGE_KEYS.GAMES, sessions.value)
   }
 
-  load()
+  load().catch((e) => console.error('[word-games] 加载失败：', e))
 
   return {
     sessions,

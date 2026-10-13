@@ -235,7 +235,7 @@ export function usePerception() {
         // Tauri 命令不可用 → 静默降级，不影响前端采集
       }
     }
-    poll()
+    poll().catch((e) => console.error('[usePerception] 轮询失败：', e))
     tauriPollTimer = setInterval(poll, 10_000)
   }
 

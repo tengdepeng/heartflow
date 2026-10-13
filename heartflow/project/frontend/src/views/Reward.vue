@@ -761,13 +761,13 @@ const careerStats = computed(() => {
 const thisMonthIncome = computed(() => {
   const now = new Date()
   const ym = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`
-  const sum = records.value.filter(r => r.type === 'income' && r.at.startsWith(ym)).reduce((a, r) => a + r.amount, 0)
+  const sum = records.value.filter(r => r.type === 'income' && getLocalMonthKey(new Date(r.at)) === ym).reduce((a, r) => a + r.amount, 0)
   return sum.toFixed(1)
 })
 const thisMonthExpense = computed(() => {
   const now = new Date()
   const ym = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`
-  const sum = records.value.filter(r => r.type === 'expense' && r.at.startsWith(ym)).reduce((a, r) => a + r.amount, 0)
+  const sum = records.value.filter(r => r.type === 'expense' && getLocalMonthKey(new Date(r.at)) === ym).reduce((a, r) => a + r.amount, 0)
   return sum.toFixed(1)
 })
 

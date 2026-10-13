@@ -141,7 +141,7 @@ export function useMeridianTracker() {
     await storage.setKV(BODY_WISDOM_STORAGE_KEYS.MERIDIANS, records.value)
   }
 
-  load()
+  load().catch((e) => console.error('[meridians] 加载失败：', e))
 
   return {
     records,

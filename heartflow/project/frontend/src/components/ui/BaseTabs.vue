@@ -61,16 +61,24 @@ function select(opt: TabOption) {
 }
 
 let ro: ResizeObserver | null = null
+let disposed = false
 onMounted(async () => {
   await nextTick()
-  measure()
-  if (typeof ResizeObserver !== 'undefined' && rootEl.value) {
-    ro = new ResizeObserver(() => measure())
-    ro.observe(rootEl.value)
+  // 卸载后再注册就来不及清理（onBeforeUnmount 已跑完）⇒ resize 监听永久泄漏
+  if (disposed) return
+  try {
+    measure()
+    if (typeof ResizeObserver !== 'undefined' && rootEl.value) {
+      ro = new ResizeObserver(() => measure())
+      ro.observe(rootEl.value)
+    }
+    window.addEventListener('resize', measure)
+  } catch (e) {
+    console.error('[BaseTabs] 初始化测量失败：', e)
   }
-  window.addEventListener('resize', measure)
 })
 onBeforeUnmount(() => {
+  disposed = true
   ro?.disconnect()
   window.removeEventListener('resize', measure)
 })

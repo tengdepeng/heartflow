@@ -197,7 +197,7 @@ export function useCraftMaterials() {
       obtainedAt: material.obtainedAt || now,
       updatedAt: now,
     })
-    persist()
+    persist().catch((e) => console.error('[craftMaterials] 持久化失败（数据可能未保存）：', e))
     return true
   }
 
@@ -205,7 +205,7 @@ export function useCraftMaterials() {
     const material = materials.value.find(m => m.id === id)
     if (!material) return false
     Object.assign(material, updates, { updatedAt: new Date().toISOString() })
-    persist()
+    persist().catch((e) => console.error('[craftMaterials] 持久化失败（数据可能未保存）：', e))
     return true
   }
 
@@ -213,7 +213,7 @@ export function useCraftMaterials() {
     const idx = materials.value.findIndex(m => m.id === id)
     if (idx === -1) return false
     materials.value.splice(idx, 1)
-    persist()
+    persist().catch((e) => console.error('[craftMaterials] 持久化失败（数据可能未保存）：', e))
     return true
   }
 
@@ -237,7 +237,7 @@ export function useCraftMaterials() {
       usedAt: new Date().toISOString(),
     })
 
-    persist()
+    persist().catch((e) => console.error('[craftMaterials] 持久化失败（数据可能未保存）：', e))
     return true
   }
 
@@ -292,7 +292,7 @@ export function useCraftMaterials() {
   }
 
   // ---- 初始化 ----
-  load()
+  load().catch((e) => console.error('[craftMaterials] 加载失败：', e))
 
   return {
     // state
