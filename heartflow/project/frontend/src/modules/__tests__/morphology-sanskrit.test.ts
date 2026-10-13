@@ -17,9 +17,9 @@ describe('古典语引 梵语动词引擎（波次② √as/√bhū/√kṛ/√v
     expect(SANSKRIT_VERB_SEED.map((p) => p.root)).toEqual(['as', 'bhū', 'kṛ', 'vid'])
   })
 
-  it('generateSanskritVerb 产出全部显式形态（58 形，含 √as/√vid 完成时）', () => {
+  it('generateSanskritVerb 产出全部显式形态（67 形，含双数 du + √as/√vid 完成时）', () => {
     const all: SanskritVerbForm[] = SANSKRIT_VERB_SEED.flatMap((p) => generateSanskritVerb(p))
-    expect(all).toHaveLength(58)
+    expect(all).toHaveLength(67)
     // 代表性：√as 现在直陈 3sg
     const as3 = all.find(
       (f) =>
@@ -36,6 +36,24 @@ describe('古典语引 梵语动词引擎（波次② √as/√bhū/√kṛ/√v
     // √vid 3sg
     const vid3 = all.find((f) => f.root === 'vid' && f.purusha === '3' && f.number === 'sg' && f.mood === 'ind')
     expect(vid3?.form).toBe('vetti')
+  })
+
+  it('双数 dual：as/bhū/kṛ 现在时直陈·他善补全 sg/du/pl（梵语独有数）', () => {
+    // √as（class 2 athematic）双数弱化形 svaḥ/sthaḥ/staḥ（Whitney）
+    expect(analyzeSanskritVerbs('svaḥ').map((a) => `${a.root}/${a.purusha}/${a.number}`)).toEqual(['as/1/du'])
+    expect(analyzeSanskritVerbs('sthaḥ').map((a) => `${a.root}/${a.purusha}/${a.number}`)).toEqual(['as/2/du'])
+    expect(analyzeSanskritVerbs('staḥ').map((a) => `${a.root}/${a.purusha}/${a.number}`)).toEqual(['as/3/du'])
+    // √bhū（class 1）双数规则形
+    expect(analyzeSanskritVerb('bhavāvaḥ')?.root).toBe('bhū')
+    expect(analyzeSanskritVerb('bhavāvaḥ')?.number).toBe('du')
+    expect(analyzeSanskritVerb('bhavāvaḥ')?.purusha).toBe('1')
+    // √kṛ（class 8）双数
+    expect(analyzeSanskritVerb('kurutaḥ')?.root).toBe('kṛ')
+    expect(analyzeSanskritVerb('kurutaḥ')?.number).toBe('du')
+    expect(analyzeSanskritVerb('kurutaḥ')?.purusha).toBe('3')
+    // features 标注含「双数」
+    const f = SANSKRIT_VERB_SEED.flatMap((p) => generateSanskritVerb(p)).find((x) => x.form === 'svaḥ')
+    expect(f?.features).toContain('双数')
   })
 
   it('analyzeSanskritVerb 反向还原（定位 root + 语法属性，不串味）', () => {

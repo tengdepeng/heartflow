@@ -3,12 +3,12 @@
 // 来源：古典语引规划文档 P0-1；建于波次① 拉丁不规则动词引擎（morphology-irregular.ts）同构模式之上。
 // 纯函数 + 数据驱动范式表；宪法红线：全本地静态数据，绝不联网、不硬编码密钥。
 // 范围（本文件）：定义梵语动词形态数据模型（Sanskrit* 类型）+ 形态显式存储（SanskritVerbFormSpec）+ generate/analyze 骨架 + 反向索引。
-//   权威词形数据按波次② 后续子切片增量填充；本刀落地 4 个最高频不规则根 √as / √bhū / √kṛ / √vid 的现在时系统（现直陈 + 未完成 + 分词 + 不定式，他善/主动 para），拼写依权威语法（Whitney/Pāṇini）IAST 罗马化，绝不编造。
+//   权威词形数据按波次② 后续子切片增量填充；已落地 4 个最高频不规则根 √as / √bhū / √kṛ / √vid 的现在时系统（现直陈 sg/du/pl + 未完成[√as] + 完成[√as·√vid] + 分词 + 不定式，他善/主动 para；双数 du 已补 as/bhū/kṛ，vid 双数不规则待权威核），拼写依权威语法（Whitney/Pāṇini）IAST 罗马化，绝不编造。
 // 设计差异（相对拉丁/希腊）：梵语独有双数（dual）→ SanskritNumber 含 sg/du/pl；
 //   语态按 parasmaipada（他善/主动）/ ātmanepada（自善/中动）/ passive（被动）；时态含 aorist（不定过去 luṅ）。
 //   连声(sandhi)子系统为独立后续项（不在本脚手架内）。
-//   已落地：ātmanepada 部分 / 完成时（√as·√vid）/ 天城体入口 / 与 morphology-langs 判别联动 / 与 sandhi 串联（连声索引）。
-// DEFER（波次② 后续子切片）：√as 等根的 ātmanepada 全量 / 10 动词类完整映射 / aorist(luṅ) / 双数形态。
+//   已落地：现在时直陈 sg/du/pl（du：as/bhū/kṛ）/ 完成时（√as·√vid）/ 未完成（√as）/ 天城体入口 / 与 morphology-langs 判别联动 / 与 sandhi 串联（连声索引）。注：ātmanepada（自善）尚未填任何形态。
+// DEFER（后续子切片）：√vid 双数（不规则待权威核）/ ātmanepada 全量 / opt·imp / aorist(luṅ) / 10 动词类完整映射。双数 du 已补 as/bhū/kṛ 现在时直陈。
 // ============================================================
 
 export type SanskritPurusha = '1' | '2' | '3' // 人称（puruṣa：1 我/我们、2 你/你们、3 他/他们）
@@ -115,6 +115,10 @@ export const SANSKRIT_VERB_SEED: SanskritVerbParadigm[] = [
       { mood: 'ind', voice: 'para', tense: 'pres', purusha: '1', number: 'sg', form: 'asmi' },
       { mood: 'ind', voice: 'para', tense: 'pres', purusha: '2', number: 'sg', form: 'asi' },
       { mood: 'ind', voice: 'para', tense: 'pres', purusha: '3', number: 'sg', form: 'asti' },
+      // 双数（du，梵语独有数）：class 2 athematic 双数 -vaḥ/-thaḥ/-taḥ，√as 弱化 svaḥ/sthaḥ/staḥ（Whitney）
+      { mood: 'ind', voice: 'para', tense: 'pres', purusha: '1', number: 'du', form: 'svaḥ' },
+      { mood: 'ind', voice: 'para', tense: 'pres', purusha: '2', number: 'du', form: 'sthaḥ' },
+      { mood: 'ind', voice: 'para', tense: 'pres', purusha: '3', number: 'du', form: 'staḥ' },
       { mood: 'ind', voice: 'para', tense: 'pres', purusha: '1', number: 'pl', form: 'smas' },
       { mood: 'ind', voice: 'para', tense: 'pres', purusha: '2', number: 'pl', form: 'stha' },
       { mood: 'ind', voice: 'para', tense: 'pres', purusha: '3', number: 'pl', form: 'santi' },
@@ -148,6 +152,10 @@ export const SANSKRIT_VERB_SEED: SanskritVerbParadigm[] = [
       { mood: 'ind', voice: 'para', tense: 'pres', purusha: '1', number: 'sg', form: 'bhavāmi' },
       { mood: 'ind', voice: 'para', tense: 'pres', purusha: '2', number: 'sg', form: 'bhavasi' },
       { mood: 'ind', voice: 'para', tense: 'pres', purusha: '3', number: 'sg', form: 'bhavati' },
+      // 双数：class 1 thematic 双数 -vaḥ/-thaḥ/-taḥ
+      { mood: 'ind', voice: 'para', tense: 'pres', purusha: '1', number: 'du', form: 'bhavāvaḥ' },
+      { mood: 'ind', voice: 'para', tense: 'pres', purusha: '2', number: 'du', form: 'bhavathaḥ' },
+      { mood: 'ind', voice: 'para', tense: 'pres', purusha: '3', number: 'du', form: 'bhavataḥ' },
       { mood: 'ind', voice: 'para', tense: 'pres', purusha: '1', number: 'pl', form: 'bhavāmas' },
       { mood: 'ind', voice: 'para', tense: 'pres', purusha: '2', number: 'pl', form: 'bhavatha' },
       { mood: 'ind', voice: 'para', tense: 'pres', purusha: '3', number: 'pl', form: 'bhavanti' },
@@ -167,6 +175,10 @@ export const SANSKRIT_VERB_SEED: SanskritVerbParadigm[] = [
       { mood: 'ind', voice: 'para', tense: 'pres', purusha: '1', number: 'sg', form: 'karomi' },
       { mood: 'ind', voice: 'para', tense: 'pres', purusha: '2', number: 'sg', form: 'karosi' },
       { mood: 'ind', voice: 'para', tense: 'pres', purusha: '3', number: 'sg', form: 'karoti' },
+      // 双数：class 8 kur-u- 干双数 kurvaḥ/kuruthaḥ/kurutaḥ
+      { mood: 'ind', voice: 'para', tense: 'pres', purusha: '1', number: 'du', form: 'kurvaḥ' },
+      { mood: 'ind', voice: 'para', tense: 'pres', purusha: '2', number: 'du', form: 'kuruthaḥ' },
+      { mood: 'ind', voice: 'para', tense: 'pres', purusha: '3', number: 'du', form: 'kurutaḥ' },
       { mood: 'ind', voice: 'para', tense: 'pres', purusha: '1', number: 'pl', form: 'kurmas' },
       { mood: 'ind', voice: 'para', tense: 'pres', purusha: '2', number: 'pl', form: 'kurutha' },
       { mood: 'ind', voice: 'para', tense: 'pres', purusha: '3', number: 'pl', form: 'kurvanti' },
