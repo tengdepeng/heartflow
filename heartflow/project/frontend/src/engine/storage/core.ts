@@ -66,7 +66,13 @@ class LocalStorageBackend implements StorageBackend {
   save(schema: StorageSchema): void {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(schema))
+      lastWriteError.value = null
     } catch (e) {
+      // 写入失败（含超配额）：置位可观测状态，业务层据此提示用户，
+      // 否则调用方无法区分「已保存」与「静默丢失」。
+      lastWriteError.value = isQuotaExceededError(e)
+        ? '存储空间不足，本次保存未生效（请导出备份并清理旧数据）'
+        : `存储写入失败：${e instanceof Error ? e.message : String(e)}`
       console.error('[Storage] localStorage 写入失败:', e)
     }
   }
@@ -141,7 +147,9 @@ class PlaintextFileStorageBackend implements StorageBackend {
     try {
       const { invoke } = await import('@tauri-apps/api/core')
       await invoke('cmd_save_storage', { data: JSON.stringify(schema) })
+      lastWriteError.value = null
     } catch (e) {
+      lastWriteError.value = `存储写入失败：${e instanceof Error ? e.message : String(e)}`
       console.error('[Storage] Tauri 明文写入失败:', e)
     }
   }
@@ -272,6 +280,32 @@ let _schemaCache: StorageSchema | null = null
 
 /** 每次存储写入后递增，供 Vue 页面订阅存储变更。 */
 export const storageVersion = ref(0)
+
+/**
+ * 最近一次写入失败的原因（null = 最近一次写入成功）。
+ *
+ * 动机：LocalStorageBackend.save 在超配额（QuotaExceededError）时只 catch +
+ * console.error，**不向上传播**，于是 `setKV` 的调用方无法区分「这次真的存进去了」
+ * 与「静默丢了」。业务层只能各自去猜——实证 `anchor/photo-diary.ts` 因此被迫
+ * 硬编码 `localStorage.getItem('heartflow:storage')`（绕过存储抽象、耦合底层键名）
+ * 另写一套 `hasRoomFor` 体积预估做写入前拦截，既重复又脆弱（漏一个调用方即静默丢数据）。
+ *
+ * 这里给出**只读可观测出口**：写入成功清空、失败置位，业务层可订阅它显示提示，
+ * 无需 try/catch 也不用自己算体积。不抛错、不改 save 签名，对既有调用方零破坏。
+ */
+export const lastWriteError = ref<string | null>(null)
+
+/** 判断一个异常是否为浏览器存储配额超限（各浏览器 name/码不同，需多路识别）。 */
+export function isQuotaExceededError(e: unknown): boolean {
+  if (!(e instanceof Error)) return false
+  // DOMException 规范名为 QuotaExceededError；历史/实现差异有 NS_ERROR_DOM_QUOTA_REACHED、
+  // 旧 Firefox 22 及更早用 NS_ERROR_DOM_QUOTA_REACHED(1014)。
+  const name = e.name
+  if (name === 'QuotaExceededError' || name === 'NS_ERROR_DOM_QUOTA_REACHED') return true
+  // 老 IE/Edge 用 code 22 / 1014 表示。
+  const code = (e as { code?: unknown }).code
+  return code === 22 || code === 1014
+}
 
 /** 默认星盘配置 */
 export const DEFAULT_ASTROLABE_CONFIG: AppConfig['astrolabe'] = {

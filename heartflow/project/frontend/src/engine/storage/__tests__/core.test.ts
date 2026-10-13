@@ -120,4 +120,48 @@ describe('storage core', () => {
     expect(schema.config.theme).toBe('light')
     expect(schema.config.timer.defaultDuration).toBe(30)
   })
+
+  // ---- 写入失败可观测（配额静默失败）----
+  // 缺陷版：save() 超配额只 catch + console.error，不向上传播也不留状态 ⇒
+  // 调用方无法区分「已保存」与「静默丢失」，lastWriteError 恒为 null。
+  // 判别力：让 setItem 抛 QuotaExceededError，断言 lastWriteError 被置位。
+
+  it('写入超配额时 lastWriteError 置位（配额静默失败可观测）', async () => {
+    const core = await fresh()
+    // 让 setItem 抛配额异常（DOMException 规范形态）
+    const quotaErr = new Error('quota')
+    quotaErr.name = 'QuotaExceededError'
+    ;(globalThis as any).localStorage.setItem = vi.fn(() => { throw quotaErr })
+
+    const schema = core.loadSchema()
+    core.saveSchema(schema)
+
+    expect(core.lastWriteError.value).toBeTruthy()
+    expect(core.lastWriteError.value).toContain('存储空间不足')
+  })
+
+  it('写入成功后 lastWriteError 清空', async () => {
+    const core = await fresh()
+    const schema = core.loadSchema()
+    core.saveSchema(schema)
+    expect(core.lastWriteError.value).toBeNull()
+  })
+
+  it('isQuotaExceededError 识别各浏览器配额异常形态', async () => {
+    const core = await fresh()
+    const domExc = new Error('exceeded') as any
+    domExc.name = 'QuotaExceededError'
+    expect(core.isQuotaExceededError(domExc)).toBe(true)
+    const legacy = new Error('quota') as any
+    legacy.name = 'NS_ERROR_DOM_QUOTA_REACHED'
+    expect(core.isQuotaExceededError(legacy)).toBe(true)
+    const byCode = new Error('quota') as any
+    byCode.name = 'NS_ERROR_DOM_QUOTA_REACHED'
+    byCode.code = 22
+    expect(core.isQuotaExceededError(byCode)).toBe(true)
+    // 非配额异常不应误判
+    const other = new Error('boom')
+    expect(core.isQuotaExceededError(other)).toBe(false)
+    expect(core.isQuotaExceededError(null)).toBe(false)
+  })
 })
