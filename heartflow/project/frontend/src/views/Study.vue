@@ -67,6 +67,9 @@
     <!-- 就地写作助手（study/ai-assist 引擎：本地续写/扩写/总结/改语气，INCR-366 补挂载孤儿引擎） -->
     <StudyAiAssistPanel />
 
+    <!-- 学科中枢（study/subjects 引擎：OCTA 对标候选 A+B——本地资料导入 + 学科文件夹分组，纯本地不联网） -->
+    <StudySubjectsPanel />
+
     <!-- 标签云（可隐藏） -->
     <section class="tag-cloud-section" v-if="tagCloudVisible">
       <div class="tag-cloud-head">
@@ -298,6 +301,7 @@ import VersionHistoryPanel from '../components/VersionHistoryPanel.vue'
 import MarkdownExportPanel from '../components/MarkdownExportPanel.vue'
 import NoteTemplatePanel from '../components/NoteTemplatePanel.vue'
 import StudyAiAssistPanel from '../components/StudyAiAssistPanel.vue'
+import StudySubjectsPanel from '../components/StudySubjectsPanel.vue'
 import type { Note } from '../types'
 import { useViewEntrance } from '../composables/useViewEntrance'
 import RoomLayout from '../components/RoomLayout.vue'
