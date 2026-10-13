@@ -138,3 +138,73 @@ describe('pushRgbaToWindow（RGBA → 窗口图标）', () => {
     expect(arg.rgba).toBe(rgba)
   })
 })
+
+describe('applyBrandIconToWindow（latest-wins 竞态守卫）', () => {
+  // 伪造 img.onload：含 'SLOW' 的 src 延迟 20ms（模拟解码更慢、后发先至），其余立即（microtask）。
+  beforeAll(() => {
+    const orig = document.createElement.bind(document)
+    vi.spyOn(document, 'createElement').mockImplementation(((tag: string) => {
+      if (tag === 'img') {
+        const el = orig('div') as unknown as HTMLImageElement & { width: number; height: number }
+        ;(el as unknown as { width: number }).width = 64
+        ;(el as unknown as { height: number }).height = 64
+        Object.defineProperty(el, 'src', {
+          set(v: string) {
+            if (v.includes('SLOW')) {
+              setTimeout(() => (el as unknown as { onload?: () => void }).onload?.(), 20)
+            } else {
+              queueMicrotask(() => (el as unknown as { onload?: () => void }).onload?.())
+            }
+          },
+          get() {
+            return ''
+          },
+        })
+        return el
+      }
+      if (tag === 'canvas') {
+        const c = orig('div') as unknown as HTMLCanvasElement
+        ;(c as unknown as { width: number }).width = 0
+        ;(c as unknown as { height: number }).height = 0
+        ;(c.getContext as unknown) = () => ({
+          drawImage() {},
+          getImageData: () => ({ data: new Uint8ClampedArray(256 * 256 * 4) }),
+        })
+        return c
+      }
+      return orig(tag)
+    }) as typeof document.createElement)
+  })
+
+  afterAll(() => {
+    vi.restoreAllMocks()
+  })
+
+  beforeEach(() => {
+    hoisted.setIcon.mockClear()
+    hoisted.getCurrentWindow.mockClear()
+    ;(window as unknown as { __TAURI_INTERNALS__?: unknown }).__TAURI_INTERNALS__ = {}
+  })
+
+  afterEach(() => {
+    delete (window as unknown as { __TAURI_INTERNALS__?: unknown }).__TAURI_INTERNALS__
+  })
+
+  it('rapid 切换品牌图：仅最后一次解码结果落到 setIcon（过期请求被丢弃）', async () => {
+    // 先发 SLOW（解码更慢，20ms 后在途），紧接 FAST（微任务立即解码）。
+    // 无守卫时两者都会 setIcon（共 2 次，且 SLOW 会覆盖成旧图）；有守卫时仅 FAST（最新）落盘。
+    const pSlow = applyBrandIconToWindow('data:image/png;base64,SLOW')
+    const pFast = applyBrandIconToWindow('data:image/png;base64,FAST')
+    await Promise.all([pSlow, pFast])
+    expect(hoisted.setIcon).toHaveBeenCalledTimes(1)
+    const arg = hoisted.setIcon.mock.calls[0][0] as { rgba: unknown }
+    expect(arg.rgba).toBeInstanceOf(Uint8Array)
+  })
+
+  it('顺序切换：每个请求都是当时最新，各自落地（守卫不误伤正常路径）', async () => {
+    await applyBrandIconToWindow('data:image/png;base64,AAA')
+    expect(hoisted.setIcon).toHaveBeenCalledTimes(1)
+    await applyBrandIconToWindow('data:image/png;base64,BBB')
+    expect(hoisted.setIcon).toHaveBeenCalledTimes(2)
+  })
+})

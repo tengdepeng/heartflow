@@ -44,12 +44,24 @@ export async function pushRgbaToWindow(rgba: Uint8Array, w: number, h: number): 
   await getCurrentWindow().setIcon(image)
 }
 
-/** 应用品牌图到窗口图标：非 Tauri / 空 / 字形 均 no-op；图片则热替换。 */
+/**
+ * 应用品牌图到窗口图标：非 Tauri / 空 / 字形 均 no-op；图片则热替换。
+ * 竞态守卫（latest-wins）：用户在「设置 → 应用图标」快速切换品牌图时，
+ * 多个 applyBrandIconToWindow 会同时在途（dataUriToRgba 的 img.onload 解码 +
+ * TauriImage.new/setIcon 均为真异步边界）。解码耗时与在途顺序不固定，较早发起、
+ * 解码更慢的请求可能后发先至，把窗口标题栏 / 任务栏图标覆盖成旧图。
+ * 用单调令牌确保「仅最后一次请求的已解码结果」落到 setIcon，丢弃过期请求。
+ */
+let latestBrandIconToken = 0
 export async function applyBrandIconToWindow(icon: string | null): Promise<void> {
   if (!isTauriRuntime()) return
   if (!icon || !isImageIcon(icon)) return
+  const myToken = ++latestBrandIconToken
   try {
     const { rgba, w, h } = await dataUriToRgba(icon, 256)
+    // 仅在仍是「最新一次请求」时才推送：过期（被更快抵达的后续请求取代）则丢弃，
+    // 避免窗口图标被旧品牌图覆盖。
+    if (myToken !== latestBrandIconToken) return
     await pushRgbaToWindow(rgba, w, h)
   } catch {
     /* 解码或设置失败静默忽略，保留默认图标，不影响主流程 */
