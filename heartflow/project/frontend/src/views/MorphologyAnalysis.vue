@@ -83,6 +83,13 @@
             >
               {{ vocabForms.has(form) ? '已收藏' : '加入生词本' }}
             </button>
+            <button
+              type="button"
+              class="mc-add mc-add--ghost"
+              @click="speakForm(form, combinedResolutions[0]?.language)"
+            >
+              听发音
+            </button>
           </div>
         </div>
       </div>
@@ -115,6 +122,21 @@
             <div class="mc-vocab-item-head">
               <button type="button" class="mc-vocab-form" @click="refillFromVocab(entry)">
                 {{ entry.form }}
+              </button>
+              <button
+                type="button"
+                class="mc-vocab-mini"
+                :disabled="pushedSet.has(entry.form)"
+                @click="pushEntryToReview(entry)"
+              >
+                {{ pushedSet.has(entry.form) ? '已复习' : '推入复习' }}
+              </button>
+              <button
+                type="button"
+                class="mc-vocab-mini"
+                @click="speakForm(entry.form, entry.resolutions[0]?.language ?? entry.hint)"
+              >
+                听发音
               </button>
               <button type="button" class="mc-vocab-del" @click="removeFromVocab(entry.id)">
                 删除
@@ -280,6 +302,11 @@ import {
   type MorphOverrideEntry,
   type MorphOverrideLanguage,
 } from '../modules/morphology-overrides'
+import {
+  pushVocabToReview,
+  getPushedForms,
+} from '../modules/morphology-srs'
+import { speakClassical } from '../modules/morphology-speech'
 
 const form = ref('')
 const hint = ref<ClassicalLanguage | ''>('')
@@ -438,6 +465,19 @@ function removeOverrideById(id: string) {
   removeOverride(id)
   overrides.value = getOverrides()
   overrideVersion.value++
+}
+
+// ---- 复习联动（DEFER：与三维 FSRS·磨耳朵联动）：生词本 → 经略阁 SM-2 ----
+const pushedSet = ref<Set<string>>(new Set(getPushedForms()))
+
+function pushEntryToReview(entry: MorphVocabEntry) {
+  const card = pushVocabToReview(entry)
+  if (card) pushedSet.value = new Set(getPushedForms())
+}
+
+// ---- 磨耳朵：本地 speechSynthesis 播报 ----
+function speakForm(f: string, lang?: ClassicalLanguage) {
+  speakClassical(f, lang)
 }
 
 function langLabel(lang: ClassicalLanguage): string {
@@ -704,6 +744,35 @@ function featureChips(res: ClassicalVerbResolution): Chip[] {
 }
 
 .mc-add:disabled {
+  opacity: 0.5;
+  cursor: default;
+  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  border-color: var(--border-color, rgba(212, 165, 116, 0.12));
+}
+
+.mc-add--ghost {
+  background: transparent;
+  border: 1px solid rgba(212, 165, 116, 0.2);
+  color: var(--text-secondary, rgba(232, 224, 216, 0.7));
+}
+
+.mc-add--ghost:hover:not(:disabled) {
+  background: rgba(212, 165, 116, 0.1);
+  color: var(--accent, #d4a574);
+}
+
+.mc-vocab-mini {
+  background: rgba(212, 165, 116, 0.08);
+  border: 1px solid rgba(212, 165, 116, 0.2);
+  border-radius: var(--radius-sm, 6px);
+  color: var(--accent, #d4a574);
+  padding: 4px 10px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.mc-vocab-mini:disabled {
   opacity: 0.5;
   cursor: default;
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
