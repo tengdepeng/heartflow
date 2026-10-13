@@ -465,12 +465,15 @@ describe('Constitution 心流宪法视图', () => {
   })
 
   // ------------------------------------------------------------------
-  // 13. 合规覆盖7个toggle存在（含第4条·只给原材料）
+  // 13. 合规覆盖 9 个 toggle 存在（含第4条·只给原材料 + 第1条·远程字体闸）
   // ------------------------------------------------------------------
-  it('合规覆盖7个toggle存在', async () => {
+  it('合规覆盖 9 个 toggle 存在', async () => {
     const wrapper = await createWrapper()
     const toggles = wrapper.findAll('.toggle-switch')
-    expect(toggles.length).toBe(8)
+    // ⚠️ 该数随「complianceOverride 字段接入宪法页开关卡」同步递增：commit 559812a4
+    // 接入 allowRemoteFonts（宪法第1条远程字体闸）后 8 → 9。今后增删宪法页开关卡，
+    // 这里是唯一会响的地方，改数时必须同步补/删下方对应标签断言，保持双判据。
+    expect(toggles.length).toBe(9)
 
     // 验证每个覆盖项的标签文本
     expect(wrapper.text()).toContain('文案中立性检测')
@@ -481,6 +484,8 @@ describe('Constitution 心流宪法视图', () => {
     expect(wrapper.text()).toContain('触觉反馈默认开启')
     expect(wrapper.text()).toContain('第4条·只给原材料')
     expect(wrapper.text()).toContain('允许远程 AI 端点')
+    // 第 9 个开关（559812a4 新增）：宪法第1条「本地私有」远程字体显式同意闸
+    expect(wrapper.text()).toContain('允许远程字体加载')
   })
 
   // ------------------------------------------------------------------

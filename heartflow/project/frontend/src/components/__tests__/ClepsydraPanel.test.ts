@@ -27,6 +27,27 @@ async function mountPanel(records: unknown[] = [], countdowns: unknown[] = [], b
 
 const now = new Date()
 const iso = (offsetMin: number) => new Date(now.getTime() + offsetMin * 60000).toISOString()
+
+/**
+ * ⚠️ 造「今日」记录不能用 `now - N 分钟` 回溯：本地时刻小于 N 分钟时（凌晨跑批）
+ * 会跨回昨日，而今日窗口 computeFocusGoalProgress(win='today') 只按
+ * localDateKey(startedAt) 过滤 ⇒ 命中不到、达成率恒 0%
+ * （实测 2026-10-14 00:05：expected '...' to contain '75%' 红）。
+ * 改为锚定**本地今日零点 + 偏移**，任意时刻跑都稳落在今日。
+ */
+const localMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0, 0)
+const isoToday = (offsetMin: number) => new Date(localMidnight.getTime() + offsetMin * 60000).toISOString()
+const mkRecToday = (id: string, offsetMin: number, durSec: number, cat: string) => ({
+  id,
+  startedAt: isoToday(offsetMin),
+  endedAt: isoToday(offsetMin + durSec / 60),
+  durationSeconds: durSec,
+  category: cat,
+  sourceType: 'manual',
+  intensity: 0.7,
+  note: cat,
+  createdAt: isoToday(offsetMin),
+})
 const todayKey = (() => {
   const d = new Date()
   const p = (n: number) => String(n).padStart(2, '0')
@@ -309,7 +330,8 @@ describe('ClepsydraPanel 目标达成率 / 连续天数 / 复盘（INCR-431/432/
   })
 
   it('设目标后 → 渲染达成率进度条 + 「还差 X 分达标」', async () => {
-    const wrapper = await mountPanel([mkRec('g1', -180, 2700, 'project')]) // 今日 45 分
+    // 今日 45 分（锚本地零点，凌晨跑不跨日）
+    const wrapper = await mountPanel([mkRecToday('g1', 30, 2700, 'project')])
     const input = wrapper.find('.clp-goal-set .clp-input--num')
     await input.setValue(60)
     const saveBtn = wrapper.findAll('button').find((b) => b.text() === '保存')
