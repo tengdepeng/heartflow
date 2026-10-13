@@ -48,7 +48,75 @@ function readKv() {
   return JSON.parse((globalThis as any).localStorage.getItem('heartflow:storage')).kvStore
 }
 
+/** 带 props 挂载（用于 initialDeck 判别力测试；不改上面 helper 以免影响既有用例） */
+async function mountPanelWithProps(props: Record<string, any>, kv: Record<string, any> = {}) {
+  vi.resetModules()
+  const storageMock = createMockStorage()
+  storageMock.setItem('heartflow:storage', JSON.stringify({
+    version: 10,
+    kvStore: kv,
+    sessions: [],
+    crystals: [],
+  }))
+  ;(globalThis as any).localStorage = storageMock
+  invalidateCache()
+  const mod = await import('../FlashcardsPanel.vue')
+  const wrapper = mount(mod.default, { props })
+  await wrapper.vm.$nextTick()
+  return wrapper
+}
+
 describe('FlashcardsPanel 间隔复习', () => {
+  it('initialDeck 缺省 = 全部牌组（向后兼容，改造前行为不变）', async () => {
+    const wrapper = await mountPanel({
+      [CARDS_KEY]: [
+        card({ deck: '古典语引', front: 'bhave' }),
+        card({ deck: '经略阁', front: '别的牌组' }),
+      ],
+    })
+    // 不传 prop 时两张卡都可见
+    expect(wrapper.text()).toContain('bhave')
+    expect(wrapper.text()).toContain('别的牌组')
+  })
+
+  it('initialDeck 传入牌组名 = 进房即锁定该牌组（只显该组卡片）', async () => {
+    const wrapper = await mountPanelWithProps(
+      { initialDeck: '古典语引' },
+      {
+        [CARDS_KEY]: [
+          card({ deck: '古典语引', front: 'bhave' }),
+          card({ deck: '经略阁', front: '别的牌组' }),
+        ],
+      },
+    )
+    // 断言落在「牌组与卡片」管理区（deckFilter 作用域）：
+    // 管理区只列古典语引那张卡，不列经略阁那张。
+    const manage = wrapper.find('.fc-manage-list')
+    expect(manage.exists()).toBe(true)
+    expect(manage.text()).toContain('bhave')
+    expect(manage.text()).not.toContain('别的牌组')
+  })
+
+  it('initialDeck 锁定后仍可点 chip 切到其它牌组（不把用户锁死）', async () => {
+    const wrapper = await mountPanelWithProps(
+      { initialDeck: '古典语引' },
+      {
+        [CARDS_KEY]: [
+          card({ deck: '古典语引', front: 'bhave' }),
+          card({ deck: '经略阁', front: '别的牌组' }),
+        ],
+      },
+    )
+    expect(wrapper.find('.fc-manage-list').text()).not.toContain('别的牌组')
+    // 点「经略阁」chip 切换
+    const chip = wrapper.findAll('.fc-deck-chip').find((c) => c.text().includes('经略阁'))
+    expect(chip).toBeTruthy()
+    await chip!.trigger('click')
+    const manage = wrapper.find('.fc-manage-list')
+    expect(manage.text()).toContain('别的牌组')
+    expect(manage.text()).not.toContain('bhave')
+  })
+
   it('空状态提示', async () => {
     const wrapper = await mountPanel({})
     expect(wrapper.text()).toContain('间隔复习')

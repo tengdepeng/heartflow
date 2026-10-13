@@ -84,11 +84,18 @@
 </template>
 
 <script setup lang="ts">
-import { computed, reactive, ref } from 'vue'
+import { computed, reactive, ref, withDefaults } from 'vue'
 import { useFlashcards } from '../modules/knowledge/spaced-repetition'
 import type { Flashcard, Sm2Quality } from '../modules/knowledge/spaced-repetition'
 
 const flashcards = useFlashcards()
+
+/**
+ * 初始牌组筛选（OCTA 对标候选 C：跨房间接线用）。
+ * 默认 '全部' = 改造前行为完全不变（向后兼容）；传牌组名则进房即锁定该牌组，
+ * 但用户仍可点击 chip 切到其它牌组。
+ */
+const props = withDefaults(defineProps<{ initialDeck?: string }>(), { initialDeck: '全部' })
 
 // 模块 API 每次从 storage 读取，非响应式；用版本号触发 computed 重算
 const version = ref(0)
@@ -109,7 +116,7 @@ const deckList = computed(() => {
   return ['全部', ...flashcards.decks()]
 })
 // 卡片管理（并入自 FlashcardPanel）：牌组筛选 + 卡片列表删除
-const deckFilter = ref('全部')
+const deckFilter = ref(props.initialDeck)
 const allCards = computed<Flashcard[]>(() => {
   void version.value
   return flashcards.load()

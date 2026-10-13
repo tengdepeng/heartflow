@@ -256,6 +256,9 @@
         </div>
       </div>
     </div>
+
+    <!-- 经略阁牌组接线（OCTA 对标候选 C：闪卡在本房间可见可复习，牌组锁定古典语引隔离其它牌组） -->
+    <FlashcardsPanel :initial-deck="MORPH_REVIEW_DECK" />
   </RoomLayout>
 </template>
 
@@ -305,7 +308,9 @@ import {
 import {
   pushVocabToReview,
   getPushedForms,
+  MORPH_REVIEW_DECK,
 } from '../modules/morphology-srs'
+import FlashcardsPanel from '../components/FlashcardsPanel.vue'
 import { speakClassical } from '../modules/morphology-speech'
 
 const form = ref('')
