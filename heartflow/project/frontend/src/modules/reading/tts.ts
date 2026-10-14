@@ -156,6 +156,25 @@ export function isTtsSupported(): boolean {
   return typeof window !== 'undefined' && 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined'
 }
 
+/**
+ * 朗读单句（不排队、不管理播放状态），用于听音辨义等单点朗读。
+ * 复用 isTtsSupported / resolveSystemVoice；会打断上一条 utterance，避免叠加。
+ * 环境不支持或文本为空返回 false（调用方据此优雅降级）。
+ */
+export function speakOnce(text: string, lang = 'zh-CN', opts?: TtsVoiceOptions): boolean {
+  if (!isTtsSupported() || !text.trim()) return false
+  const synth = window.speechSynthesis
+  synth.cancel()
+  const utter = new SpeechSynthesisUtterance(text)
+  utter.lang = lang
+  utter.rate = opts?.rateScale ?? 1
+  utter.pitch = opts?.pitch ?? 1
+  const voice = opts?.voiceURI ? resolveSystemVoice(opts.voiceURI) : null
+  if (voice) utter.voice = voice
+  synth.speak(utter)
+  return true
+}
+
 export function useReadingTts() {
   const state = ref<TtsState>('idle')
   const rate = ref(1)
