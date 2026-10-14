@@ -30,8 +30,17 @@
       </button>
     </div>
 
-    <!-- 笔画：快捷分桶 + 双端范围 -->
+    <!-- 笔画：分布直方图 + 快捷分桶 + 双端范围 -->
     <div v-if="mode === 'stroke'" class="hz-stroke">
+      <div class="hz-hist" role="img" aria-label="笔画分布与当前选区">
+        <span
+          v-for="b in hist"
+          :key="b.n"
+          :class="['hz-bar', { on: b.n >= strokeRange[0] && b.n <= strokeRange[1] }]"
+          :style="{ height: b.h + '%' }"
+          :title="`${b.n} 画 · ${b.count} 字`"
+        />
+      </div>
       <div class="hz-ox">
         <button v-for="b in buckets" :key="b.key" class="hz-o" @click="applyBucket(b.key)">
           {{ b.label }} <span class="hz-o-c">{{ b.count }}</span>
@@ -52,17 +61,24 @@
     <template v-if="mode === 'pinyin'">
       <div v-if="pinyinGroups.length" class="hz-groups">
         <div v-for="g in pinyinGroups" :key="g.pinyin" class="hz-group">
-          <p class="hz-group-head">{{ g.pinyin }}<span class="hz-group-c">{{ g.chars.length }} 字</span></p>
+          <p class="hz-group-head">
+            <span class="hz-group-py">{{ g.pinyin }}</span>
+            <span class="hz-group-c">{{ g.chars.length }} 字同音</span>
+          </p>
           <div class="hz-results">
-            <div v-for="e in g.chars" :key="e.char" class="hz-card" @click="toggle(e)">
+            <button
+              v-for="e in g.chars"
+              :key="e.char"
+              :class="['hz-card', 'hz-card-btn', { 'solo': g.chars.length === 1, on: openChar === e.char }]"
+              type="button"
+              @click="toggle(e)"
+            >
               <span class="hz-char">{{ e.char }}</span>
-              <div class="hz-info">
+              <span class="hz-info">
                 <span class="hz-pinyin">{{ e.pinyin }}</span>
                 <span class="hz-meta">{{ e.radical }} · {{ e.strokes }}画 · {{ e.structure }}</span>
-                <span class="hz-meaning">{{ e.meaning }}</span>
-              </div>
-              <span class="hz-expand">{{ openChar === e.char ? '▾' : '▸' }}</span>
-            </div>
+              </span>
+            </button>
           </div>
         </div>
       </div>
@@ -122,7 +138,21 @@ const strokeRange = computed<[number, number]>(() => [
 const radicals = computed(() => listRadicals(db))
 const buckets = computed(() => strokeBuckets(db))
 
-/** 拼音查字 → 同音字分组（第04类：拼音查字——同音字分组列表） */
+/** 笔画分布直方图：1..cap 每画一根柱，高度按该画数字数归一（%），选区内高亮 */
+const hist = computed(() => {
+  const counts = new Map<number, number>()
+  for (const e of db) counts.set(e.strokes, (counts.get(e.strokes) ?? 0) + 1)
+  const max = Math.max(1, ...counts.values())
+  const out: { n: number; count: number; h: number }[] = []
+  for (let n = 1; n <= cap.value; n++) {
+    const c = counts.get(n) ?? 0
+    out.push({ n, count: c, h: c === 0 ? 0 : Math.max(8, Math.round((c / max) * 100)) })
+  }
+  return out
+})
+
+/** 拼音查字 → 同音字分组（第04类：拼音查字——同音字分组列表）
+ *  组内按笔画升序：查字动线是「由简到难」找字；拼音头取带调首字，无则用去调 */
 const pinyinGroups = computed(() => {
   if (mode.value !== 'pinyin') return []
   const map = new Map<string, HanziEntry[]>()
@@ -132,7 +162,12 @@ const pinyinGroups = computed(() => {
     if (arr) arr.push(e)
     else map.set(key, [e])
   }
-  return [...map.entries()].map(([pinyin, chars]) => ({ pinyin, chars }))
+  return [...map.entries()]
+    .map(([key, chars]) => {
+      const sorted = [...chars].sort((a, b) => a.strokes - b.strokes || a.char.localeCompare(b.char, 'zh'))
+      return { pinyin: sorted[0]?.pinyin ?? key, chars: sorted }
+    })
+    .sort((a, b) => a.pinyin.localeCompare(b.pinyin, 'zh')) // 按拼音序，贴近「输入前缀→顺读」直觉
 })
 
 const results = computed<HanziEntry[]>(() => {
@@ -185,18 +220,30 @@ function toggle(e: HanziEntry) {
 .hz-o-c { font-size: 10px; opacity: 0.5; margin-left: 3px; }
 
 .hz-stroke { margin-bottom: 12px; }
+.hz-hist { display: flex; align-items: flex-end; gap: 2px; height: 44px; margin-bottom: 10px; padding: 0 2px; }
+.hz-bar { flex: 1; min-width: 2px; background: rgba(255,255,255,0.12); border-radius: 2px 2px 0 0; transition: background 0.15s ease; }
+.hz-bar.on { background: rgba(var(--accent-rgb), 0.55); }
 .hz-range { display: flex; align-items: center; gap: 10px; margin: 6px 0; }
 .hz-range-lab { font-size: 12px; opacity: 0.7; min-width: 56px; }
 .hz-slider { flex: 1; accent-color: var(--accent, #d4a574); }
 .hz-stroke-count { font-size: 11px; opacity: 0.5; margin: 4px 0 0; }
 
 .hz-groups { display: flex; flex-direction: column; gap: 12px; }
-.hz-group-head { margin: 0 0 6px; font-size: 13px; color: rgba(var(--accent-rgb), 0.9); letter-spacing: 1px; }
-.hz-group-c { font-size: 10px; opacity: 0.5; margin-left: 6px; letter-spacing: 0; }
+.hz-group-head { display: flex; align-items: baseline; gap: 8px; margin: 0 0 6px; }
+.hz-group-py { font-size: 15px; color: rgba(var(--accent-rgb), 0.95); letter-spacing: 1px; }
+.hz-group-c { font-size: 10px; opacity: 0.5; letter-spacing: 0; }
+/* 拼音组内卡片：按钮态、单行紧凑，聚焦/选中态明确 */
+.hz-card-btn { width: 100%; text-align: left; font: inherit; color: inherit; }
+.hz-card-btn .hz-info { display: flex; flex-direction: column; gap: 1px; }
+.hz-card-btn.on { border-color: rgba(var(--accent-rgb), 0.5); background: rgba(var(--accent-rgb), 0.1); }
+/* 单字组视觉减重，避免前缀查询时一堆单字组刷屏 */
+.hz-card-btn.solo { padding: 6px 10px; }
+.hz-card-btn.solo .hz-char { font-size: 22px; width: 34px; }
 
 .hz-results { display: flex; flex-direction: column; gap: 8px; max-height: 320px; overflow: auto; }
 .hz-card { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.07); background: rgba(255,255,255,0.03); cursor: pointer; }
 .hz-card:hover { background: rgba(var(--accent-rgb), 0.08); }
+.hz-card:active { transform: translateY(1px); }
 .hz-char { font-size: 28px; color: #e8dcc8; width: 44px; text-align: center; flex-shrink: 0; }
 .hz-info { flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .hz-pinyin { font-size: 13px; color: rgba(var(--accent-rgb), 0.85); }

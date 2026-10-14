@@ -120,20 +120,25 @@ describe('HanziLookupPanel 字源随手查面板', () => {
 
   // ---- 拼音专模式：同音字分组（第04类借鉴点：拼音查字→同音字分组列表）----
 
-  it('拼音模式输入全拼后按同音分组展示（shi 组含多字）', async () => {
+  it('拼音模式输入全拼后按同音分组展示（shi 组含多字且按笔画升序）', async () => {
     const wrapper = await mountPanel()
     await switchMode(wrapper, '拼音')
     const input = wrapper.find('input.hz-input')
     await input.setValue('shi')
     await wrapper.vm.$nextTick()
-    // 分组头显示去调拼音 + 字数
-    expect(wrapper.find('.hz-group-head').text()).toContain('shi')
-    // 同组多个字（十/时/是/石）
-    const cards = wrapper.findAll('div.hz-card')
+    // 分组头：带调拼音 + 「N 字同音」（体感修复：消除 'shi4字' 粘连，计数弱化）
+    const head = wrapper.find('.hz-group-head').text()
+    expect(head).toContain('shí')
+    expect(head).toContain('字同音')
+    // 同组多个字（十/时/是/石），且组内按笔画升序（查字由简到难）
+    const cards = wrapper.findAll('button.hz-card')
     expect(cards.length).toBeGreaterThanOrEqual(3)
+    const strokes = cards.map((c) => parseInt(c.find('.hz-meta').text().match(/(\d+)画/)![1], 10))
+    const sorted = [...strokes].sort((a, b) => a - b)
+    expect(strokes).toEqual(sorted)
   })
 
-  it('拼音模式首字母只返回该声母的字（判别力）', async () => {
+  it('笔画模式首字母只返回该声母的字（判别力）', async () => {
     const wrapper = await mountPanel()
     await switchMode(wrapper, '拼音')
     const input = wrapper.find('input.hz-input')
@@ -143,8 +148,38 @@ describe('HanziLookupPanel 字源随手查面板', () => {
     const groups = wrapper.findAll('.hz-group-head')
     expect(groups.length).toBeGreaterThan(0)
     for (const g of groups) {
-      expect(g.text().trim().startsWith('y')).toBe(true)
+      expect(g.find('.hz-group-py').text().trim().startsWith('y')).toBe(true)
     }
+  })
+
+  it('笔画模式显示分布直方图，选区随滑块高亮联动', async () => {
+    const wrapper = await mountPanel()
+    await switchMode(wrapper, '笔画')
+    // 直方图存在且每画一根柱
+    const bars = wrapper.findAll('.hz-bar')
+    expect(bars.length).toBeGreaterThan(5)
+    // 默认全选：所有有字的柱都高亮
+    const onCount = () => wrapper.findAll('.hz-bar.on').length
+    const allOn = onCount()
+    expect(allOn).toBeGreaterThan(0)
+    // 收窄上限到 5 画 → 高亮柱数减少
+    await wrapper.findAll('input.hz-slider')[1].setValue(5)
+    await wrapper.vm.$nextTick()
+    expect(onCount()).toBeLessThan(allOn)
+  })
+
+  it('拼音分组按拼音序排列、单字组视觉减重（体感修复）', async () => {
+    const wrapper = await mountPanel()
+    await switchMode(wrapper, '拼音')
+    await wrapper.find('input.hz-input').setValue('sh')
+    await wrapper.vm.$nextTick()
+    const pys = wrapper.findAll('.hz-group-py').map((p) => p.text().trim())
+    expect(pys.length).toBeGreaterThan(1)
+    // 组按拼音升序（顺读前缀结果）
+    const sorted = [...pys].sort((a, b) => a.localeCompare(b, 'zh'))
+    expect(pys).toEqual(sorted)
+    // 存在单字组且被标记为 solo（视觉减重）
+    expect(wrapper.findAll('button.hz-card-btn.solo').length).toBeGreaterThan(0)
   })
 
   it('拼音模式无匹配时给空态', async () => {
