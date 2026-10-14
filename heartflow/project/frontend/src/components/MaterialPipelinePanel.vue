@@ -18,6 +18,9 @@ import {
   practiceStats,
   buildListeningQuiz,
   reviewTerm,
+  getQuizzes,
+  quizStats,
+  reviewQuiz,
   addGlossaryTerm,
   updateGlossaryTerm,
   removeGlossaryTerm,
@@ -38,13 +41,17 @@ const expandedId = ref<string | null>(null)
 
 interface QuizState {
   materialId: string
+  /** 题型：listening=听音辨义（TTS 朗读，即时派生） / choice=书面选择题（落库题库） */
+  kind: 'listening' | 'choice'
   questions: ListeningQuestion[]
+  /** choice 题型：题目 id（判分回写 SM-2 用），与 questions 同序 */
+  quizIds: string[]
   idx: number
   chosen: number | null
   correctCount: number
 }
 
-/** 听音辨义会话（一次只测一份材料） */
+/** 测验会话（一次只测一份材料） */
 const quiz = ref<QuizState | null>(null)
 
 function kindLabel(kind: StudyMaterialKind): string {
@@ -83,6 +90,8 @@ const rows = computed(() => {
       digest,
       stage: pipelineStage(m.id),
       stats: practiceStats(m.id),
+      choiceCount: quizStats(m.id).total,
+      choiceDue: quizStats(m.id).due,
     }
   })
 })
@@ -100,13 +109,28 @@ function onPractice(id: string) {
 function startQuiz(id: string) {
   const questions = buildListeningQuiz(id)
   if (!questions) return
-  quiz.value = { materialId: id, questions, idx: 0, chosen: null, correctCount: 0 }
+  quiz.value = { materialId: id, kind: 'listening', questions, quizIds: [], idx: 0, chosen: null, correctCount: 0 }
   speakTerm()
+}
+
+/** 书面选择题：消费落库题库（题目经 SM-2 调度，判分回写） */
+function startChoiceQuiz(id: string) {
+  const qs = getQuizzes(id)
+  if (qs.length === 0) return
+  quiz.value = {
+    materialId: id,
+    kind: 'choice',
+    questions: qs.map((q) => ({ term: q.term, options: q.options, answerIndex: q.answerIndex })),
+    quizIds: qs.map((q) => q.id),
+    idx: 0,
+    chosen: null,
+    correctCount: 0,
+  }
 }
 
 function speakTerm() {
   const q = quiz.value
-  if (!q) return
+  if (!q || q.kind !== 'listening') return
   speakOnce(q.questions[q.idx].term)
 }
 
@@ -114,9 +138,12 @@ function choose(i: number) {
   const q = quiz.value
   if (!q || q.chosen !== null) return
   q.chosen = i
-  const correct = i === q.questions[q.idx].answerIndex
+  const cur = q.questions[q.idx]
+  const correct = i === cur.answerIndex
   if (correct) q.correctCount += 1
-  reviewTerm(q.materialId, q.questions[q.idx].term, correct)
+  // 判分回写 SM-2：听音辨义即时派生走 reviewTerm；选择题落库走 reviewQuiz
+  if (q.kind === 'choice') reviewQuiz(q.quizIds[q.idx], correct)
+  else reviewTerm(q.materialId, cur.term, correct)
 }
 
 function nextQuestion() {
@@ -129,7 +156,7 @@ function nextQuestion() {
   }
   q.idx += 1
   q.chosen = null
-  speakTerm()
+  if (q.kind === 'listening') speakTerm()
 }
 
 function exitQuiz() {
@@ -180,11 +207,15 @@ function addTerm(id: string) {
         <template v-if="quiz && quiz.materialId === row.m.id">
           <div class="quiz">
             <div class="quiz-hd">
-              <span>听音辨义 {{ quiz.idx + 1 }} / {{ quiz.questions.length }} · 对 {{ quiz.correctCount }}</span>
+              <span>{{
+                quiz.kind === 'choice' ? '选择题' : '听音辨义'
+              }} {{ quiz.idx + 1 }} / {{ quiz.questions.length }} · 对 {{ quiz.correctCount }}</span>
               <button type="button" class="op" @click="exitQuiz">退出</button>
             </div>
-            <p class="quiz-term">{{ quiz.questions[quiz.idx].term }}</p>
-            <button type="button" class="op primary" @click="speakTerm">朗读</button>
+            <p class="quiz-term">
+              {{ quiz.kind === 'choice' ? `「${quiz.questions[quiz.idx].term}」的释义是？` : quiz.questions[quiz.idx].term }}
+            </p>
+            <button v-if="quiz.kind === 'listening'" type="button" class="op primary" @click="speakTerm">朗读</button>
             <ul class="opts">
               <li v-for="(opt, i) in quiz.questions[quiz.idx].options" :key="i">
                 <button
@@ -257,6 +288,15 @@ function addTerm(id: string) {
             >
               听音辨义
             </button>
+            <button
+              v-if="row.stage === 'reviewing' && row.choiceCount > 0"
+              type="button"
+              class="op"
+              :title="row.choiceDue > 0 ? `${row.choiceDue} 题待复习` : '暂无待复习题目'"
+              @click="startChoiceQuiz(row.m.id)"
+            >
+              选择题{{ row.choiceDue > 0 ? `（${row.choiceDue}）` : '' }}
+            </button>
           </div>
 
           <div v-if="row.digest" class="pl-digest">
@@ -264,6 +304,9 @@ function addTerm(id: string) {
             <span class="badge">术语 {{ row.digest.terms.length }}</span>
             <span v-if="row.stage === 'reviewing'" class="badge">
               卡 {{ row.stats.total }} · 待复习 {{ row.stats.due }} · 已掌握 {{ row.stats.reviewed }}
+            </span>
+            <span v-if="row.stage === 'reviewing' && row.choiceCount > 0" class="badge">
+              选择题 {{ row.choiceCount }} · 待复习 {{ row.choiceDue }}
             </span>
           </div>
 

@@ -11,9 +11,16 @@ import { ref, type Ref } from 'vue'
 import { storage } from '../../engine/storage'
 import { keywords } from './ai-assist'
 import { materialContent } from './subjects'
-import { useFlashcards, createFlashcard, type Flashcard } from '../knowledge/spaced-repetition'
+import {
+  useFlashcards,
+  createFlashcard,
+  sm2Schedule,
+  type Flashcard,
+  type Sm2State,
+} from '../knowledge/spaced-repetition'
 
 const DIGESTS_KEY = 'hf:study_digests'
+const QUIZZES_KEY = 'hf:study_quizzes'
 
 /** 术语（对照 Anki 正/反向卡） */
 export interface MaterialTerm {
@@ -302,9 +309,8 @@ export function syncPracticeFromGlossary(
 
 /**
  * 生成练习：把理解结果写成 SM-2 闪卡（术语正/反向 + 要点卡），deck 由 UI 决定。
- * 选择题不落库——由面板从术语即时派生展示，避免重复存储。
+ * 选择题同步落库（syncQuizzesFromGlossary），可派生选择题数 = 术语数。
  * 内部走 syncPracticeFromGlossary：已生成的卡只更新、不重刷，保留复习进度。
- * 返回本材料练习卡与可派生选择题数（= 术语数）。
  */
 export function generatePractice(
   materialId: string,
@@ -313,7 +319,173 @@ export function generatePractice(
   const digest = getDigest(materialId)
   if (!digest) return null
   const cards = syncPracticeFromGlossary(materialId, deck) ?? []
+  syncQuizzesFromGlossary(materialId, deck)
   return { cards, quizCount: digest.terms.length }
+}
+
+// ------------------------------------------------------------
+// 选择题题库（OCTA 真缺口：选择题落库）
+// 书面题型：看题干「术语的释义是？」从候选中选正确项。与听音辨义（TTS 朗读即时派生）是两种题型。
+// 复用 SM-2 调度纯函数 sm2Schedule，不重造轮子；同步策略与 syncPracticeFromGlossary 同构：
+//   存活更新（保留复习进度）+ 新增 + 术语删/改名则丢弃或改名，保证幂等。
+// ------------------------------------------------------------
+
+/** 一道落库的选择题（sm2 复用 SM-2 调度状态） */
+export interface StudyQuiz {
+  id: string
+  materialId: string
+  /** 题干术语（问「这个术语的释义是？」） */
+  term: string
+  /** 候选释义（含正确项，已洗牌） */
+  options: string[]
+  /** 正确项下标 */
+  answerIndex: number
+  deck: string
+  tags: string[]
+  createdAt: string
+  sm2: Sm2State
+}
+
+const quizzes = ref<StudyQuiz[]>(loadQuizzes())
+
+function loadQuizzes(): StudyQuiz[] {
+  try {
+    return JSON.parse(storage.getKV<string>(QUIZZES_KEY, '[]')) as StudyQuiz[]
+  } catch {
+    return []
+  }
+}
+
+function saveQuizzes() {
+  storage.setKV(QUIZZES_KEY, JSON.stringify(quizzes.value))
+}
+
+/** 选择题题库（响应式 ref；UI 直接消费） */
+export function quizRef(): Ref<StudyQuiz[]> {
+  return quizzes
+}
+
+/** 本材料的选择题（按 tag 反查） */
+export function getQuizzes(materialId: string): StudyQuiz[] {
+  const tag = `${TAG_PREFIX}${materialId}`
+  return quizzes.value.filter((q) => q.tags.includes(tag))
+}
+
+function createQuiz(materialId: string, term: string, options: string[], answerIndex: number, deck: string): StudyQuiz {
+  const now = new Date().toISOString()
+  return {
+    id: `sq_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+    materialId,
+    term,
+    options,
+    answerIndex,
+    deck,
+    tags: [`${TAG_PREFIX}${materialId}`],
+    createdAt: now,
+    sm2: { repetitions: 0, easiness: 2.5, interval: 0, lastReviewedAt: null, nextReviewAt: now },
+  }
+}
+
+/** 为一个术语构造 4 选 1：正确项 + 至多 3 个来自其他术语释义的干扰项（同 buildListeningQuiz 的构造） */
+function buildOptionsFor(term: MaterialTerm, all: MaterialTerm[], optionCount = 4): string[] | null {
+  const others = shuffle(all.filter((x) => x.term !== term.term).map((x) => x.def))
+  const distractors = others.slice(0, Math.max(1, optionCount - 1))
+  if (distractors.length === 0) return null // 术语不足 2 个，无法构造干扰项
+  const options = shuffle([term.def, ...distractors])
+  return options
+}
+
+/**
+ * 选择题同步（与 syncPracticeFromGlossary 同构的幂等策略）：
+ * - 术语仍存在：保留原题（含 sm2 进度），仅在其释义变化时更新选项并重算 answerIndex
+ * - 术语被删/改名失效：丢弃对应题目
+ * - 新术语：构造题目入库
+ * 术语 < 2 时无法构造干扰项，该材料不生成选择题（UI 应禁用入口）。
+ */
+export function syncQuizzesFromGlossary(
+  materialId: string,
+  deck = '思绪书房',
+  rename?: { from: string; to: string },
+): StudyQuiz[] | null {
+  const digest = getDigest(materialId)
+  if (!digest) return null
+  const tag = `${TAG_PREFIX}${materialId}`
+  const all = quizzes.value
+  const existing = all.filter((q) => q.tags.includes(tag))
+  const useDeck = existing[0]?.deck ?? deck
+  const wanted = new Map(digest.terms.map((t) => [t.term, t.def]))
+  const mapTerm = (term: string) => (rename && rename.from === term ? rename.to : term)
+
+  const kept: StudyQuiz[] = []
+  const seen = new Set<string>()
+  for (const q of existing) {
+    const term = mapTerm(q.term)
+    const def = wanted.get(term)
+    if (def !== undefined) {
+      // 存活：term 可能改名；def 变化时重建选项（sm2 进度保留）
+      const needRebuild = q.term !== term || q.options[q.answerIndex] !== def
+      if (needRebuild) {
+        const options = buildOptionsFor({ term, def }, digest.terms)
+        if (options) {
+          kept.push({ ...q, term, options, answerIndex: options.indexOf(def) })
+          seen.add(term)
+        }
+        // 重建失败（术语不足 2）→ 丢弃
+      } else {
+        kept.push(q.term === term ? q : { ...q, term })
+        seen.add(term)
+      }
+    }
+    // 术语已删 → 丢弃
+  }
+
+  for (const [term, def] of wanted) {
+    if (seen.has(term)) continue
+    const options = buildOptionsFor({ term, def }, digest.terms)
+    if (!options) continue // 术语不足 2，跳过
+    kept.push(createQuiz(materialId, term, options, options.indexOf(def), useDeck))
+  }
+
+  quizzes.value = [...all.filter((q) => !q.tags.includes(tag)), ...kept]
+  saveQuizzes()
+  return kept
+}
+
+/** 选择题判分后回写 SM-2（对 = quality 5 / 错 = 1），返回是否成功 */
+export function reviewQuiz(quizId: string, correct: boolean): boolean {
+  const q = quizzes.value.find((x) => x.id === quizId)
+  if (!q) return false
+  q.sm2 = sm2Schedule(q.sm2, correct ? 5 : 1)
+  quizzes.value = [...quizzes.value] // 整数组替换，触发响应式
+  saveQuizzes()
+  return true
+}
+
+/** 待复习选择题（nextReviewAt 到期或未设） */
+export function dueQuizzes(materialId: string, now = new Date()): StudyQuiz[] {
+  return getQuizzes(materialId).filter(
+    (q) => !q.sm2.nextReviewAt || new Date(q.sm2.nextReviewAt).getTime() <= now.getTime(),
+  )
+}
+
+/** 某材料选择题概览 */
+export function quizStats(materialId: string, now = new Date()): {
+  total: number
+  due: number
+  reviewed: number
+} {
+  const qs = getQuizzes(materialId)
+  const due = qs.filter(
+    (q) => !q.sm2.nextReviewAt || new Date(q.sm2.nextReviewAt).getTime() <= now.getTime(),
+  )
+  const reviewed = qs.filter((q) => q.sm2.repetitions > 0)
+  return { total: qs.length, due: due.length, reviewed: reviewed.length }
+}
+
+/** 重置选择题题库（测试专用；与 resetStudyPipeline 同构） */
+export function resetStudyQuizzes(): void {
+  quizzes.value = []
+  storage.setKV(QUIZZES_KEY, '[]')
 }
 
 // ------------------------------------------------------------
@@ -341,6 +513,8 @@ function commitGlossary(
   )
   saveDigests()
   if (practiceCards(materialId).length > 0) syncPracticeFromGlossary(materialId, undefined, rename)
+  // 术语是唯一真源：已生成练习的材料，选择题题库须与闪卡同步刷新（增/删/改/改名）
+  if (getQuizzes(materialId).length > 0) syncQuizzesFromGlossary(materialId, undefined, rename)
   return getDigest(materialId) ?? null
 }
 

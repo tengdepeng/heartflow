@@ -23,6 +23,10 @@ import {
   addGlossaryTerm,
   updateGlossaryTerm,
   removeGlossaryTerm,
+  getQuizzes,
+  reviewQuiz,
+  quizStats,
+  resetStudyQuizzes,
 } from '../material-pipeline'
 
 beforeEach(() => {
@@ -31,6 +35,7 @@ beforeEach(() => {
   invalidateCache()
   resetStudySubjects()
   resetStudyPipeline()
+  resetStudyQuizzes()
 })
 
 /** 造一份带正文的文本资料，返回 material id */
@@ -317,5 +322,134 @@ describe('学习流水线 · Glossary 编辑驱动卡（保留 SM-2）', () => {
     expect(addGlossaryTerm(id, '压强', '力除以面积')).toBe(true)
     expect(getDigest(id)!.terms.some((t) => t.term === '压强')).toBe(true)
     expect(useFlashcards().load().filter((c) => c.tags.includes(`mat:${id}`)).length).toBe(0)
+  })
+})
+
+describe('学习流水线 · 选择题落库（OCTA 真缺口：题库持久化 + SM-2 调度）', () => {
+  /** 造含 N 个术语的资料并生成练习，返回 id */
+  function setup(terms: string[]): string {
+    const id = makeTextMaterial(terms.map((t) => `**${t}** ${t}的释义内容。`).join('\n'))
+    digestMaterial(id)
+    generatePractice(id, '测试')
+    return id
+  }
+
+  it('生成练习时选择题同步落库（每术语一题，4 选 1）', () => {
+    const id = setup(['力', '功', '能'])
+    const qs = getQuizzes(id)
+    expect(qs.length).toBe(3)
+    for (const q of qs) {
+      expect(q.options.length).toBeGreaterThanOrEqual(2)
+      expect(q.options[q.answerIndex]).toBeDefined()
+      expect(q.tags).toContain(`mat:${id}`)
+      expect(q.sm2.repetitions).toBe(0)
+    }
+  })
+
+  it('正确项确为该术语的释义（判别力：answerIndex 不指错）', () => {
+    const id = setup(['力', '功', '能'])
+    const d = getDigest(id)!
+    const defByTerm = Object.fromEntries(d.terms.map((t) => [t.term, t.def]))
+    for (const q of getQuizzes(id)) {
+      expect(q.options[q.answerIndex]).toBe(defByTerm[q.term])
+    }
+  })
+
+  it('干扰项来自其他术语的释义（不掺正确答案重复）', () => {
+    const id = setup(['力', '功', '能'])
+    for (const q of getQuizzes(id)) {
+      const correct = q.options[q.answerIndex]
+      const others = q.options.filter((o) => o !== correct)
+      // 全部候选去重
+      expect(new Set(q.options).size).toBe(q.options.length)
+      // 干扰项都是别的术语的释义
+      const otherDefs = getDigest(id)!.terms.filter((t) => t.term !== q.term).map((t) => t.def)
+      for (const o of others) expect(otherDefs).toContain(o)
+    }
+  })
+
+  it('术语 < 2 无法构造干扰项 ⇒ 不生成选择题', () => {
+    const id = makeTextMaterial('**酶** 生物催化剂。')
+    digestMaterial(id)
+    generatePractice(id, 'x')
+    expect(getQuizzes(id).length).toBe(0)
+  })
+
+  it('重复生成练习不翻倍（幂等）', () => {
+    const id = setup(['力', '功', '能'])
+    const first = getQuizzes(id).length
+    generatePractice(id, 'x')
+    generatePractice(id, 'x')
+    expect(getQuizzes(id).length).toBe(first)
+  })
+
+  it('判分写 SM-2 调度：答对 reviewed+1、答错不计 reviewed', () => {
+    const id = setup(['力', '功', '能'])
+    const qs = getQuizzes(id)
+    const before = quizStats(id)
+    expect(reviewQuiz(qs[0].id, true)).toBe(true)
+    const after = quizStats(id)
+    expect(after.reviewed).toBe(before.reviewed + 1)
+    expect(after.total).toBe(before.total)
+    // 答错：quality=1 ⇒ repetitions 归零 ⇒ reviewed 不增
+    expect(reviewQuiz(qs[1].id, false)).toBe(true)
+    expect(quizStats(id).reviewed).toBe(after.reviewed)
+  })
+
+  it('复习后调度真的推进（间隔 > 0、下次复习时间后移）', () => {
+    const id = setup(['力', '功', '能'])
+    const q = getQuizzes(id)[0]
+    expect(q.sm2.interval).toBe(0)
+    reviewQuiz(q.id, true)
+    const after = getQuizzes(id).find((x) => x.id === q.id)!
+    expect(after.sm2.repetitions).toBe(1)
+    expect(after.sm2.interval).toBeGreaterThan(0)
+    expect(after.sm2.nextReviewAt).not.toBeNull()
+  })
+
+  it('判分不存在的题目返回 false', () => {
+    expect(reviewQuiz('sq_nonexistent', true)).toBe(false)
+  })
+
+  it('改术语释义 ⇒ 选择题选项同步重建且保留 sm2 进度', () => {
+    const id = setup(['力', '功', '能'])
+    const q = getQuizzes(id).find((x) => x.term === '力')!
+    reviewQuiz(q.id, true) // 制造复习进度
+    const reviewedBefore = quizStats(id).reviewed
+
+    updateGlossaryTerm(id, '力', '力', '力是质量乘加速度（修订）')
+
+    const after = getQuizzes(id).find((x) => x.term === '力')!
+    expect(after.options[after.answerIndex]).toBe('力是质量乘加速度（修订）')
+    expect(after.sm2.repetitions).toBe(1) // 进度保留
+    expect(quizStats(id).reviewed).toBe(reviewedBefore)
+  })
+
+  it('删术语 ⇒ 对应选择题一并移除', () => {
+    const id = setup(['力', '功', '能'])
+    const before = getQuizzes(id).length
+    expect(before).toBe(3)
+    removeGlossaryTerm(id, '力')
+    const qs = getQuizzes(id)
+    expect(qs.length).toBe(before - 1)
+    expect(qs.some((q) => q.term === '力')).toBe(false)
+    expect(qs.some((q) => q.term === '功')).toBe(true)
+  })
+
+  it('加术语 ⇒ 新术语补一道选择题', () => {
+    const id = setup(['力', '功', '能'])
+    const before = getQuizzes(id).length
+    addGlossaryTerm(id, '压强', '力除以面积')
+    const qs = getQuizzes(id)
+    expect(qs.length).toBe(before + 1)
+    const added = qs.find((q) => q.term === '压强')!
+    expect(added.options[added.answerIndex]).toBe('力除以面积')
+  })
+
+  it('resetStudyQuizzes 清空题库', () => {
+    const id = setup(['力', '功', '能'])
+    expect(getQuizzes(id).length).toBe(3)
+    resetStudyQuizzes()
+    expect(getQuizzes(id).length).toBe(0)
   })
 })
