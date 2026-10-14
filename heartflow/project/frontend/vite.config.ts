@@ -2,8 +2,14 @@
 import { defineConfig } from "vite";
 import vue from "@vitejs/plugin-vue";
 import { resolve } from "path";
+import { cpus } from "os";
 
 const host = process.env.TAURI_DEV_HOST;
+// ⚠️ 实测：全量 vitest 在 `maxThreads:16`（= 本机 16 逻辑核满配）下，叠加并发进程抢 CPU
+// 会膨胀 5~7 倍 ⇒ 重型 view 用例偶发 timeout 假红（2026-10-14 全量 6 文件 7 条）。
+// 自适应预留 2 核给 OS + 并发进程，避免与其它进程抢满 CPU 造成超订抖动。
+// 若 CI/concurrent 负载更重，可改为 `Math.max(4, Math.floor(cpus().length / 2))` 用半核。
+const maxThreads = Math.max(4, cpus().length - 2);
 
 // https://vite.dev/config/
 export default defineConfig(async () => ({
@@ -50,7 +56,7 @@ export default defineConfig(async () => ({
     // 改用 threads 持久线程池（Vitest 4 起 pool 选项提升到顶层），消除每文件进程孵化开销，
     // 显著压缩全量墙钟时间。注意：Vitest 4 已移除 test.poolOptions，maxThreads/minThreads 须置于顶层。
     pool: "threads",
-    maxThreads: 16,
+    maxThreads,
     minThreads: 4,
     coverage: {
       provider: "v8",
