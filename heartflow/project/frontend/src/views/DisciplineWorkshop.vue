@@ -203,6 +203,7 @@
         <HabitFailurePanel :bridge="bridge" />
         <HabitSuggestionPanel :bridge="bridge" />
         <HabitBundlePanel :bridge="bridge" />
+        <GrowthSettingsPanel />
       </div>
 
       <!-- 习惯健康度预测（discipline/habit-predictor 引擎：健康度评分/连续/完成率/中断/趋势预测，INCR-215） -->
@@ -463,6 +464,7 @@ import HabitPredictArchivePanel from '../components/HabitPredictArchivePanel.vue
 import HabitFailurePanel from '../components/HabitFailurePanel.vue'
 import HabitSuggestionPanel from '../components/HabitSuggestionPanel.vue'
 import HabitBundlePanel from '../components/HabitBundlePanel.vue'
+import GrowthSettingsPanel from '../components/GrowthSettingsPanel.vue'
 import HabitPredictorPanel from '../components/HabitPredictorPanel.vue'
 import type { Habit, DisciplineChallenge, HabitDifficulty } from '../modules/discipline/types'
 import { STREAK_LEVELS, computeHabitStrength, strengthTrend, strengthLevel } from '../modules/discipline'

@@ -1,9 +1,13 @@
 <script setup lang="ts">
 import { useDisciplineBridge } from '@/modules/discipline/workshop-bridge'
+import { useGrowthToggles } from '@/modules/discipline/growth-toggles'
 
 const props = defineProps<{ bridge: ReturnType<typeof useDisciplineBridge> }>()
 
 const { bundles, BUNDLE_PRESETS, createBundleFromPreset } = props.bridge
+
+/** 第09类红线「拒绝积分加成」：倍率数值默认不展示，由用户在成长维度开关里开启 */
+const { toggles } = useGrowthToggles()
 
 function quickBuild(preset: (typeof BUNDLE_PRESETS)[number]) {
   createBundleFromPreset(preset, props.bridge.habits?.value ?? [])
@@ -31,7 +35,9 @@ function quickBuild(preset: (typeof BUNDLE_PRESETS)[number]) {
     <ul v-if="bundles.length" class="hbp-list">
       <li v-for="b in bundles" :key="b.id" class="hbp-item">
         <span class="hbp-item__name">{{ b.name }}</span>
-        <span class="hbp-item__meta">{{ b.habitIds.length }} 习惯 · x{{ b.bonusMultiplier }}</span>
+        <span class="hbp-item__meta">
+          {{ b.habitIds.length }} 习惯<span v-if="toggles.bonusMultiplier"> · x{{ b.bonusMultiplier }}</span>
+        </span>
       </li>
     </ul>
     <p v-else class="hbp-empty">还没有习惯组合</p>

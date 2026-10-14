@@ -147,3 +147,11 @@ export type {
   PhaseBucket,
   WillpowerCircadian,
 } from './willpower-perception'
+// ---- 成长维度开关（第09类反哺 · 宪法第2条超级自定义；贴近红线的项默认关）----
+export {
+  useGrowthToggles,
+  resetGrowthToggles,
+  DEFAULT_GROWTH_TOGGLES,
+  GROWTH_TOGGLE_KEY,
+} from './growth-toggles'
+export type { GrowthToggles } from './growth-toggles'
