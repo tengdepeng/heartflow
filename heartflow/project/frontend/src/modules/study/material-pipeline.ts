@@ -11,7 +11,7 @@ import { ref, type Ref } from 'vue'
 import { storage } from '../../engine/storage'
 import { keywords } from './ai-assist'
 import { materialContent } from './subjects'
-import { useFlashcards, type Flashcard } from '../knowledge/spaced-repetition'
+import { useFlashcards, createFlashcard, type Flashcard } from '../knowledge/spaced-repetition'
 
 const DIGESTS_KEY = 'hf:study_digests'
 
@@ -224,19 +224,87 @@ function practiceCards(materialId: string): Flashcard[] {
   return fc.load().filter((c) => c.tags.includes(tag))
 }
 
-/** 清空某材料的练习卡（保证 generatePractice 幂等），只用 useFlashcards 已暴露 API */
-function clearPractice(materialId: string) {
+/** 反向卡 front（朗读释义、反推术语）；要点卡 front */
+const REV_FRONT = (def: string) => `「${def}」出自哪个术语？`
+const POINT_FRONT = '回顾这一要点'
+
+/**
+ * Glossary → 卡 单向同步（保留已有 SM-2 进度）：
+ * - 术语增/改：正向卡(front=term)与反向卡(back=term)对齐到最新 term/def，沿用原 sm2；
+ * - 术语删：移除其正/反向卡；
+ * - 要点：仅新增、不删（要点为只读抽取，UI 不编辑），存活沿用 sm2。
+ * deck：已有卡取其 deck（不覆盖用户归类），否则用入参/默认。
+ * 返回本材料同步后的全部练习卡。
+ */
+export function syncPracticeFromGlossary(
+  materialId: string,
+  deck = '思绪书房',
+  rename?: { from: string; to: string },
+): Flashcard[] | null {
+  const digest = getDigest(materialId)
+  if (!digest) return null
   const tag = `${TAG_PREFIX}${materialId}`
-  for (const c of fc.load().filter((c) => c.tags.includes(tag))) {
-    fc.remove(c.id)
+  const all = fc.load()
+  const existing = all.filter((c) => c.tags.includes(tag))
+  const useDeck = existing[0]?.deck ?? deck
+
+  const wantedFwd = new Map(digest.terms.map((t) => [t.term, t.def]))
+  const wantedPoints = new Set(digest.points)
+  /** 术语经重命名映射后的归宿（无重命名则原样返回） */
+  const mapTerm = (term: string) => (rename && rename.from === term ? rename.to : term)
+
+  const kept: Flashcard[] = []
+  const seenFwd = new Set<string>()
+  const seenRev = new Set<string>()
+  const seenPoint = new Set<string>()
+
+  for (const c of existing) {
+    if (c.front.startsWith('「') && c.front.endsWith('」出自哪个术语？')) {
+      const term = mapTerm(c.back)
+      const def = wantedFwd.get(term)
+      if (def !== undefined) {
+        const np = REV_FRONT(def)
+        const nb = term
+        kept.push(c.front === np && c.back === nb ? c : { ...c, front: np, back: nb })
+        seenRev.add(term)
+      }
+      // 否则为已删术语的反向卡 → 丢弃
+    } else if (c.front === POINT_FRONT) {
+      if (wantedPoints.has(c.back)) {
+        kept.push(c)
+        seenPoint.add(c.back)
+      }
+      // 否则为已删要点卡 → 丢弃
+    } else {
+      const term = mapTerm(c.front)
+      const def = wantedFwd.get(term)
+      if (def !== undefined) {
+        const nf = term
+        kept.push(c.front === nf && c.back === def ? c : { ...c, front: nf, back: def })
+        seenFwd.add(nf)
+      }
+      // 否则为游离卡 → 丢弃
+    }
   }
+
+  for (const [term, def] of wantedFwd) {
+    if (!seenFwd.has(term)) kept.push(createFlashcard(term, def, useDeck, [tag]))
+    if (!seenRev.has(term)) kept.push(createFlashcard(REV_FRONT(def), term, useDeck, [tag]))
+  }
+  for (const p of wantedPoints) {
+    if (!seenPoint.has(p)) kept.push(createFlashcard(POINT_FRONT, p, useDeck, [tag]))
+  }
+
+  // 落盘：去掉本 tag 旧卡，写入 kept（存活更新 + 新增）
+  fc.save([...all.filter((c) => !c.tags.includes(tag)), ...kept])
+  return kept
 }
 
 /**
- * 生成练习：把理解结果写成 SM-2 闪卡（术语正/反向 + 要点卡），
- * 全部归入指定 deck（UI 决定：默认「思绪书房」，或资料所属学科名），tag 绑定 materialId。
+ * 生成练习：把理解结果写成 SM-2 闪卡（术语正/反向 + 要点卡），deck 由 UI 决定。
  * 选择题不落库——由面板从术语即时派生展示，避免重复存储。
- * 返回本次写入的卡与可派生选择题数（= 术语数）。
+ * 内部走 syncPracticeFromGlossary：已生成的卡只更新、不重刷，保留复习进度。
+ * 返回本材料练习卡与可派生选择题数（= 术语数）。
  */
 export function generatePractice(
   materialId: string,
@@ -244,20 +312,71 @@ export function generatePractice(
 ): { cards: Flashcard[]; quizCount: number } | null {
   const digest = getDigest(materialId)
   if (!digest) return null
+  const cards = syncPracticeFromGlossary(materialId, deck) ?? []
+  return { cards, quizCount: digest.terms.length }
+}
 
-  clearPractice(materialId)
-  const tag = `${TAG_PREFIX}${materialId}`
-  const written: Flashcard[] = []
+// ------------------------------------------------------------
+// Glossary 编辑（唯一真源；改完若已生成练习则立即同步卡）
+// ------------------------------------------------------------
 
-  for (const t of digest.terms) {
-    written.push(fc.add(t.term, t.def, deck, [tag]))
-    written.push(fc.add(`「${t.def}」出自哪个术语？`, t.term, deck, [tag]))
-  }
-  for (const p of digest.points) {
-    written.push(fc.add('回顾这一要点', p, deck, [tag]))
-  }
+/** 术语校验：非空、长度上限；重名检查（oldTerm 自身除外） */
+function validTerm(digest: MaterialDigest, term: string, oldTerm?: string): boolean {
+  const t = term.trim()
+  if (!t || t.length > 20) return false
+  if (oldTerm === undefined) return !digest.terms.some((x) => x.term === t)
+  return t === oldTerm || !digest.terms.some((x) => x.term === t)
+}
 
-  return { cards: written, quizCount: digest.terms.length }
+/** 改完若已生成练习，立即把 glossary 同步到卡（保留 SM-2 进度）；rename 透传以保重命名卡的进度 */
+function commitGlossary(
+  materialId: string,
+  terms: MaterialTerm[],
+  rename?: { from: string; to: string },
+): MaterialDigest | null {
+  const d = getDigest(materialId)
+  if (!d) return null
+  digests.value = digests.value.map((x) =>
+    x.materialId === materialId ? { ...x, terms, generatedAt: new Date().toISOString() } : x,
+  )
+  saveDigests()
+  if (practiceCards(materialId).length > 0) syncPracticeFromGlossary(materialId, undefined, rename)
+  return getDigest(materialId) ?? null
+}
+
+export function addGlossaryTerm(materialId: string, term: string, def: string): boolean {
+  const d = getDigest(materialId)
+  const t = term.trim()
+  const df = def.trim()
+  if (!d || !t || !df || !validTerm(d, t)) return false
+  return !!commitGlossary(materialId, [...d.terms, { term: t, def: df }])
+}
+
+export function updateGlossaryTerm(
+  materialId: string,
+  oldTerm: string,
+  newTerm: string,
+  newDef: string,
+): boolean {
+  const d = getDigest(materialId)
+  const nt = newTerm.trim()
+  const nd = newDef.trim()
+  if (!d || !nt || !nd || !validTerm(d, nt, oldTerm)) return false
+  if (!d.terms.some((x) => x.term === oldTerm)) return false
+  return !!commitGlossary(
+    materialId,
+    d.terms.map((x) => (x.term === oldTerm ? { term: nt, def: nd } : x)),
+    { from: oldTerm, to: nt },
+  )
+}
+
+export function removeGlossaryTerm(materialId: string, term: string): boolean {
+  const d = getDigest(materialId)
+  if (!d || !d.terms.some((x) => x.term === term)) return false
+  return !!commitGlossary(
+    materialId,
+    d.terms.filter((x) => x.term !== term),
+  )
 }
 
 /** 流水线阶段（派生：有卡即进入复习循环） */
@@ -285,4 +404,53 @@ export function practiceStats(materialId: string, now = new Date()): {
 export function resetStudyPipeline(): void {
   digests.value = []
   storage.setKV(DIGESTS_KEY, '[]')
+}
+
+// ------------------------------------------------------------
+// 听音辨义（口语模拟的本地等价：听发音 → 选释义，复用 SM-2 复习）
+// 与 OCTA Oral Exam 对齐，但以本地 TTS + 离线题库实现，绝不联网。
+// ------------------------------------------------------------
+
+/** 一道听音辨义题（朗读 term，从候选释义中选正确 def） */
+export interface ListeningQuestion {
+  /** 朗读的词/短语 */
+  term: string
+  /** 候选释义（含正确项，已洗牌） */
+  options: string[]
+  /** 正确项在 options 中的下标 */
+  answerIndex: number
+}
+
+function shuffle<T>(arr: T[]): T[] {
+  const a = arr.slice()
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1))
+    ;[a[i], a[j]] = [a[j], a[i]]
+  }
+  return a
+}
+
+/**
+ * 构建听音辨义题目：朗读术语，从同学科术语中抽干扰项构造候选释义。
+ * 术语数 < 2 时返回 null（无法构造干扰项，UI 应禁用入口）。
+ */
+export function buildListeningQuiz(materialId: string, optionCount = 4): ListeningQuestion[] | null {
+  const d = getDigest(materialId)
+  if (!d || d.terms.length < 2) return null
+  return d.terms.map((t) => {
+    const distractors = shuffle(
+      d.terms.filter((x) => x.term !== t.term).map((x) => x.def),
+    ).slice(0, Math.max(1, optionCount - 1))
+    const options = shuffle([t.def, ...distractors])
+    return { term: t.term, options, answerIndex: options.indexOf(t.def) }
+  })
+}
+
+/** 听音辨义判分后回写 SM-2：找到该术语的正向卡（front === term）并复习 */
+export function reviewTerm(materialId: string, term: string, correct: boolean): boolean {
+  const tag = `${TAG_PREFIX}${materialId}`
+  const card = fc.load().find((c) => c.tags.includes(tag) && c.front === term)
+  if (!card) return false
+  fc.review(card.id, correct ? 5 : 1)
+  return true
 }

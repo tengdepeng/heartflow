@@ -174,5 +174,5 @@ export function useFlashcards() {
     }
   }
 
-  return { load, add, remove, dueCards, review, decks, stats }
+  return { load, add, remove, save, dueCards, review, decks, stats }
 }

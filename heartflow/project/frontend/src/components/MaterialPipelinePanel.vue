@@ -1,7 +1,7 @@
 <script setup lang="ts">
 // ============================================================
 // 思绪书房 · 学习材料流水线闭环面板（OCTA 真缺口：Materials → Active Recall 主干）
-// 复用 subjects 资料库 + SM-2 闪卡引擎，本面板只负责「理解」抽取与「生成练习」编排。
+// 复用 subjects 资料库 + SM-2 闪卡引擎，本面板只负责「理解」抽取、「生成练习」编排与「听音辨义」。
 // 宪法红线：纯本地规则，绝不联网、不调用云端 AI。
 // ============================================================
 import { ref, computed } from 'vue'
@@ -16,7 +16,14 @@ import {
   pipelineRef,
   pipelineStage,
   practiceStats,
+  buildListeningQuiz,
+  reviewTerm,
+  addGlossaryTerm,
+  updateGlossaryTerm,
+  removeGlossaryTerm,
+  type ListeningQuestion,
 } from '../modules/study/material-pipeline'
+import { speakOnce } from '../modules/reading/tts'
 
 const materials = materialsRef()
 const digests = pipelineRef()
@@ -28,6 +35,17 @@ function bump() {
 }
 
 const expandedId = ref<string | null>(null)
+
+interface QuizState {
+  materialId: string
+  questions: ListeningQuestion[]
+  idx: number
+  chosen: number | null
+  correctCount: number
+}
+
+/** 听音辨义会话（一次只测一份材料） */
+const quiz = ref<QuizState | null>(null)
 
 function kindLabel(kind: StudyMaterialKind): string {
   return (
@@ -78,6 +96,72 @@ function onPractice(id: string) {
   const r = generatePractice(id, deckOf(id))
   if (r) bump()
 }
+
+function startQuiz(id: string) {
+  const questions = buildListeningQuiz(id)
+  if (!questions) return
+  quiz.value = { materialId: id, questions, idx: 0, chosen: null, correctCount: 0 }
+  speakTerm()
+}
+
+function speakTerm() {
+  const q = quiz.value
+  if (!q) return
+  speakOnce(q.questions[q.idx].term)
+}
+
+function choose(i: number) {
+  const q = quiz.value
+  if (!q || q.chosen !== null) return
+  q.chosen = i
+  const correct = i === q.questions[q.idx].answerIndex
+  if (correct) q.correctCount += 1
+  reviewTerm(q.materialId, q.questions[q.idx].term, correct)
+}
+
+function nextQuestion() {
+  const q = quiz.value
+  if (!q) return
+  if (q.idx + 1 >= q.questions.length) {
+    quiz.value = null
+    bump()
+    return
+  }
+  q.idx += 1
+  q.chosen = null
+  speakTerm()
+}
+
+function exitQuiz() {
+  quiz.value = null
+}
+
+// ---- Glossary 编辑（唯一真源，改完自动同步卡，保留 SM-2 进度）----
+function saveTerm(id: string, oldTerm: string, field: 'term' | 'def', value: string) {
+  const d = digests.value.find((x) => x.materialId === id)
+  if (!d) return
+  const t = d.terms.find((x) => x.term === oldTerm)
+  if (!t) return
+  if (field === 'term') updateGlossaryTerm(id, oldTerm, value, t.def)
+  else updateGlossaryTerm(id, oldTerm, t.term, value)
+  bump()
+}
+
+function delTerm(id: string, term: string) {
+  removeGlossaryTerm(id, term)
+  bump()
+}
+
+const newTerm = ref('')
+const newDef = ref('')
+function addTerm(id: string) {
+  if (!newTerm.value.trim() || !newDef.value.trim()) return
+  if (addGlossaryTerm(id, newTerm.value, newDef.value)) {
+    newTerm.value = ''
+    newDef.value = ''
+    bump()
+  }
+}
 </script>
 
 <template>
@@ -93,62 +177,137 @@ function onPractice(id: string) {
 
     <ul v-else class="pl-list">
       <li v-for="row in rows" :key="row.m.id" class="pl-item">
-        <div class="pl-top">
-          <div class="meta">
-            <span class="name" :title="row.m.name">{{ row.m.name }}</span>
-            <span class="kind">{{ kindLabel(row.m.kind) }}</span>
-            <span class="date">{{ row.m.importedOn }}</span>
-          </div>
-          <span class="stage" :data-stage="row.stage">{{ STAGE_LABEL[row.stage] }}</span>
-        </div>
-
-        <div class="pl-ops">
-          <button type="button" class="op" @click="onDigest(row.m.id)">
-            {{ row.digest ? '重抽' : '理解' }}
-          </button>
-          <button
-            type="button"
-            class="op primary"
-            :disabled="!row.digest"
-            :title="row.digest ? '' : '先点「理解」抽取要点与术语'"
-            @click="onPractice(row.m.id)"
-          >
-            生成练习
-          </button>
-          <button
-            v-if="row.stage === 'reviewing'"
-            type="button"
-            class="op"
-            @click="expandedId = expandedId === row.m.id ? null : row.m.id"
-          >
-            {{ expandedId === row.m.id ? '收起' : '卡面' }}
-          </button>
-        </div>
-
-        <div v-if="row.digest" class="pl-digest">
-          <span class="badge">要点 {{ row.digest.points.length }}</span>
-          <span class="badge">术语 {{ row.digest.terms.length }}</span>
-          <span v-if="row.stage === 'reviewing'" class="badge">
-            卡 {{ row.stats.total }} · 待复习 {{ row.stats.due }} · 已掌握 {{ row.stats.reviewed }}
-          </span>
-        </div>
-
-        <div v-if="expandedId === row.m.id && row.digest" class="pl-detail">
-          <div v-if="row.digest.terms.length > 0" class="block">
-            <h4>术语表</h4>
-            <ul>
-              <li v-for="t in row.digest.terms" :key="t.term">
-                <b>{{ t.term }}</b><span>{{ t.def }}</span>
+        <template v-if="quiz && quiz.materialId === row.m.id">
+          <div class="quiz">
+            <div class="quiz-hd">
+              <span>听音辨义 {{ quiz.idx + 1 }} / {{ quiz.questions.length }} · 对 {{ quiz.correctCount }}</span>
+              <button type="button" class="op" @click="exitQuiz">退出</button>
+            </div>
+            <p class="quiz-term">{{ quiz.questions[quiz.idx].term }}</p>
+            <button type="button" class="op primary" @click="speakTerm">朗读</button>
+            <ul class="opts">
+              <li v-for="(opt, i) in quiz.questions[quiz.idx].options" :key="i">
+                <button
+                  type="button"
+                  class="opt"
+                  :class="{
+                    right: quiz.chosen !== null && i === quiz.questions[quiz.idx].answerIndex,
+                    wrong: quiz.chosen === i && i !== quiz.questions[quiz.idx].answerIndex,
+                  }"
+                  :disabled="quiz.chosen !== null"
+                  @click="choose(i)"
+                >
+                  {{ opt }}
+                </button>
               </li>
             </ul>
+            <p
+              v-if="quiz.chosen !== null"
+              class="feedback"
+              :class="{ ok: quiz.chosen === quiz.questions[quiz.idx].answerIndex }"
+            >
+              {{
+                quiz.chosen === quiz.questions[quiz.idx].answerIndex
+                  ? '正确'
+                  : '正确释义：' + quiz.questions[quiz.idx].options[quiz.questions[quiz.idx].answerIndex]
+              }}
+            </p>
+            <button v-if="quiz.chosen !== null" type="button" class="op" @click="nextQuestion">
+              {{ quiz.idx + 1 >= quiz.questions.length ? '完成' : '下一题' }}
+            </button>
           </div>
-          <div v-if="row.digest.points.length > 0" class="block">
-            <h4>要点</h4>
-            <ul class="points">
-              <li v-for="(p, i) in row.digest.points" :key="i">{{ p }}</li>
-            </ul>
+        </template>
+
+        <template v-else>
+          <div class="pl-top">
+            <div class="meta">
+              <span class="name" :title="row.m.name">{{ row.m.name }}</span>
+              <span class="kind">{{ kindLabel(row.m.kind) }}</span>
+              <span class="date">{{ row.m.importedOn }}</span>
+            </div>
+            <span class="stage" :data-stage="row.stage">{{ STAGE_LABEL[row.stage] }}</span>
           </div>
-        </div>
+
+          <div class="pl-ops">
+            <button type="button" class="op" @click="onDigest(row.m.id)">
+              {{ row.digest ? '重抽' : '理解' }}
+            </button>
+            <button
+              type="button"
+              class="op primary"
+              :disabled="!row.digest"
+              :title="row.digest ? '' : '先点「理解」抽取要点与术语'"
+              @click="onPractice(row.m.id)"
+            >
+              生成练习
+            </button>
+            <button
+              v-if="row.stage === 'reviewing'"
+              type="button"
+              class="op"
+              @click="expandedId = expandedId === row.m.id ? null : row.m.id"
+            >
+              {{ expandedId === row.m.id ? '收起' : '卡面' }}
+            </button>
+            <button
+              v-if="row.stage === 'reviewing' && row.digest && row.digest.terms.length >= 2"
+              type="button"
+              class="op"
+              @click="startQuiz(row.m.id)"
+            >
+              听音辨义
+            </button>
+          </div>
+
+          <div v-if="row.digest" class="pl-digest">
+            <span class="badge">要点 {{ row.digest.points.length }}</span>
+            <span class="badge">术语 {{ row.digest.terms.length }}</span>
+            <span v-if="row.stage === 'reviewing'" class="badge">
+              卡 {{ row.stats.total }} · 待复习 {{ row.stats.due }} · 已掌握 {{ row.stats.reviewed }}
+            </span>
+          </div>
+
+          <div v-if="expandedId === row.m.id && row.digest" class="pl-detail">
+            <div class="block">
+              <h4>术语表 <span class="hint">（可增删改，卡自动同步）</span></h4>
+              <ul v-if="row.digest.terms.length > 0" class="glossary">
+                <li v-for="t in row.digest.terms" :key="t.term" class="g-item">
+                  <input
+                    class="g-term"
+                    :value="t.term"
+                    :title="t.term"
+                    @change="saveTerm(row.m.id, t.term, 'term', ($event.target as HTMLInputElement).value)"
+                  />
+                  <input
+                    class="g-def"
+                    :value="t.def"
+                    @change="saveTerm(row.m.id, t.term, 'def', ($event.target as HTMLInputElement).value)"
+                  />
+                  <button type="button" class="g-del" title="删除术语" @click="delTerm(row.m.id, t.term)">×</button>
+                </li>
+              </ul>
+              <p v-else class="empty-sm">还没有术语，用下面添加。</p>
+              <div class="g-add">
+                <input v-model="newTerm" class="g-term" placeholder="新术语" />
+                <input v-model="newDef" class="g-def" placeholder="释义" />
+                <button
+                  type="button"
+                  class="op"
+                  :disabled="!newTerm.trim() || !newDef.trim()"
+                  @click="addTerm(row.m.id)"
+                >
+                  添加
+                </button>
+              </div>
+            </div>
+            <div v-if="row.digest.points.length > 0" class="block">
+              <h4>要点</h4>
+              <ul class="points">
+                <li v-for="(p, i) in row.digest.points" :key="i">{{ p }}</li>
+              </ul>
+            </div>
+          </div>
+        </template>
       </li>
     </ul>
   </section>
@@ -257,6 +416,7 @@ function onPractice(id: string) {
 .pl-ops {
   display: flex;
   gap: 0.35rem;
+  flex-wrap: wrap;
 }
 
 .op {
@@ -337,5 +497,154 @@ function onPractice(id: string) {
 
 .pl-detail .points li {
   line-height: 1.5;
+}
+
+.pl-detail .hint {
+  font-size: 0.66rem;
+  font-weight: 400;
+  color: var(--text-secondary, rgba(232, 224, 216, 0.5));
+}
+
+.empty-sm {
+  margin: 0 0 0.3rem;
+  font-size: 0.7rem;
+  color: var(--text-secondary, rgba(232, 224, 216, 0.5));
+}
+
+.glossary {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.g-item {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.g-term,
+.g-def {
+  padding: 0.16rem 0.4rem;
+  font-size: 0.74rem;
+  color: var(--text-primary, #e8e0d8);
+  background: var(--bg-card, rgba(255, 255, 255, 0.05));
+  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.12));
+  border-radius: 6px;
+}
+
+.g-term {
+  flex: 0 0 34%;
+  color: var(--accent, #d4a574);
+  font-weight: 600;
+}
+
+.g-def {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.g-term:focus,
+.g-def:focus {
+  border-color: var(--accent, #d4a574);
+  outline: none;
+}
+
+.g-del {
+  flex-shrink: 0;
+  width: 1.3rem;
+  height: 1.3rem;
+  line-height: 1;
+  font-size: 0.9rem;
+  color: var(--text-secondary, rgba(232, 224, 216, 0.6));
+  cursor: pointer;
+  background: transparent;
+  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.12));
+  border-radius: 6px;
+}
+
+.g-del:hover {
+  color: #a32d2d;
+  border-color: rgba(163, 45, 45, 0.6);
+}
+
+.g-add {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-top: 0.35rem;
+  padding-top: 0.35rem;
+  border-top: 1px dashed var(--border-color, rgba(255, 255, 255, 0.08));
+}
+
+.quiz {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.quiz-hd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  color: var(--text-secondary, rgba(232, 224, 216, 0.7));
+}
+
+.quiz-term {
+  margin: 0;
+  font-size: 1.05rem;
+  color: var(--text-primary, #e8e0d8);
+}
+
+.opts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.opt {
+  width: 100%;
+  text-align: left;
+  padding: 0.4rem 0.55rem;
+  font-size: 0.78rem;
+  color: var(--text-primary, #e8e0d8);
+  cursor: pointer;
+  background: var(--bg-card, rgba(255, 255, 255, 0.05));
+  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.12));
+  border-radius: 6px;
+}
+
+.opt:hover:not(:disabled) {
+  border-color: var(--accent, #d4a574);
+}
+
+.opt:disabled {
+  cursor: default;
+}
+
+.opt.right {
+  color: #3b6d11;
+  border-color: rgba(99, 153, 34, 0.6);
+  background: rgba(234, 243, 222, 0.14);
+}
+
+.opt.wrong {
+  color: #a32d2d;
+  border-color: rgba(163, 45, 45, 0.6);
+  background: rgba(252, 235, 235, 0.14);
+}
+
+.feedback {
+  margin: 0;
+  font-size: 0.74rem;
+  color: var(--text-secondary, rgba(232, 224, 216, 0.75));
+}
+
+.feedback.ok {
+  color: #3b6d11;
 }
 </style>
