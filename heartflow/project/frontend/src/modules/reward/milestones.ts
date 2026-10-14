@@ -243,30 +243,30 @@ export function useRewardMilestones() {
     const now = new Date()
     const monthPrefix = getLocalMonthKey(now)
 
-    const totalIncome = records.value
-      .filter((r) => r.type === 'income')
-      .reduce((sum, r) => sum + r.amount, 0)
-    const totalExpense = records.value
-      .filter((r) => r.type === 'expense')
-      .reduce((sum, r) => sum + r.amount, 0)
+    const totalIncome = sumMoney(records.value.filter((r) => r.type === 'income').map((r) => r.amount))
+    const totalExpense = sumMoney(records.value.filter((r) => r.type === 'expense').map((r) => r.amount))
 
-    const monthIncome = records.value
-      .filter((r) => r.type === 'income' && getLocalMonthKey(r.recordedAt) === monthPrefix)
-      .reduce((sum, r) => sum + r.amount, 0)
-    const monthExpense = records.value
-      .filter((r) => r.type === 'expense' && getLocalMonthKey(r.recordedAt) === monthPrefix)
-      .reduce((sum, r) => sum + r.amount, 0)
+    const monthIncome = sumMoney(
+      records.value
+        .filter((r) => r.type === 'income' && getLocalMonthKey(r.recordedAt) === monthPrefix)
+        .map((r) => r.amount),
+    )
+    const monthExpense = sumMoney(
+      records.value
+        .filter((r) => r.type === 'expense' && getLocalMonthKey(r.recordedAt) === monthPrefix)
+        .map((r) => r.amount),
+    )
 
-    // 收入分布
+    // 收入分布（每步归整到分，避免浮点累积漂移）
     const incomeDistribution: Record<string, number> = {}
     for (const r of records.value.filter((r) => r.type === 'income')) {
-      incomeDistribution[r.category] = (incomeDistribution[r.category] || 0) + r.amount
+      incomeDistribution[r.category] = roundMoney((incomeDistribution[r.category] || 0) + r.amount)
     }
 
-    // 支出分布
+    // 支出分布（同上）
     const expenseDistribution: Record<string, number> = {}
     for (const r of records.value.filter((r) => r.type === 'expense')) {
-      expenseDistribution[r.category] = (expenseDistribution[r.category] || 0) + r.amount
+      expenseDistribution[r.category] = roundMoney((expenseDistribution[r.category] || 0) + r.amount)
     }
 
     // 月度趋势（最近12个月）
@@ -274,13 +274,17 @@ export function useRewardMilestones() {
     for (let i = 11; i >= 0; i--) {
       const d = new Date(now.getFullYear(), now.getMonth() - i, 1)
       const m = getLocalMonthKey(d)
-      const mi = records.value
-        .filter((r) => r.type === 'income' && getLocalMonthKey(r.recordedAt) === m)
-        .reduce((sum, r) => sum + r.amount, 0)
-      const me = records.value
-        .filter((r) => r.type === 'expense' && getLocalMonthKey(r.recordedAt) === m)
-        .reduce((sum, r) => sum + r.amount, 0)
-      monthlyTrend.push({ month: m, income: mi, expense: me, balance: mi - me })
+      const mi = sumMoney(
+        records.value
+          .filter((r) => r.type === 'income' && getLocalMonthKey(r.recordedAt) === m)
+          .map((r) => r.amount),
+      )
+      const me = sumMoney(
+        records.value
+          .filter((r) => r.type === 'expense' && getLocalMonthKey(r.recordedAt) === m)
+          .map((r) => r.amount),
+      )
+      monthlyTrend.push({ month: m, income: mi, expense: me, balance: roundMoney(mi - me) })
     }
 
     // 生涯统计
@@ -290,11 +294,11 @@ export function useRewardMilestones() {
     return {
       totalIncome,
       totalExpense,
-      netBalance: totalIncome - totalExpense,
+      netBalance: roundMoney(totalIncome - totalExpense),
       recordCount: records.value.length,
       monthIncome,
       monthExpense,
-      monthBalance: monthIncome - monthExpense,
+      monthBalance: roundMoney(monthIncome - monthExpense),
       savingsRate: monthIncome > 0 ? Math.round(((monthIncome - monthExpense) / monthIncome) * 100) : 0,
       incomeDistribution,
       expenseDistribution,
@@ -302,7 +306,7 @@ export function useRewardMilestones() {
       career: {
         totalIncome,
         totalExpense,
-        totalBalance: totalIncome - totalExpense,
+        totalBalance: roundMoney(totalIncome - totalExpense),
         workingDays: uniqueDays,
         avgDailyIncome: uniqueDays > 0 ? Math.round(totalIncome / uniqueDays) : 0,
         incomeExpenseRatio: totalExpense > 0 ? Math.round((totalIncome / totalExpense) * 100) / 100 : 0,
