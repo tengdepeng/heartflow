@@ -34,7 +34,6 @@ import {
   buildInvestmentPreview,
   recordTransfer,
   getTransferLogs,
-  getTransferLog,
   revokeTransfer,
   isTransferViewable,
   isSeedInheritEnabled,
@@ -147,11 +146,6 @@ describe('seed-transfer · 传递日志（第47条·守护室日志）', () => {
     expect(logs.find(l => l.id === first.id)?.seedIds).toEqual(['a'])
   })
 
-  it('getTransferLog — 按 ID 命中', () => {
-    const created = recordTransfer(['a'], defaultAuthorization())!
-    expect(getTransferLog(created.id)?.id).toBe(created.id)
-    expect(getTransferLog('nope')).toBeUndefined()
-  })
 })
 
 describe('seed-transfer · 收回（第48条·遗传的停止）', () => {
@@ -179,7 +173,7 @@ describe('seed-transfer · 收回（第48条·遗传的停止）', () => {
     const res = revokeTransfer(log.id)
     expect(res.ok).toBe(false)
     expect(res.reason).toBe('永久赠予的种子不可收回')
-    expect(isTransferViewable(getTransferLog(log.id)!)).toBe(true)
+    expect(isTransferViewable(getTransferLogs().find(l => l.id === log.id)!)).toBe(true)
   })
 
   it('revokeTransfer — 不存在的 ID 返回失败', () => {
@@ -251,6 +245,6 @@ describe('seed-transfer · 宪法第46/47/48条门控（真实运行时生效）
     const res = revokeTransfer(log.id)
     expect(res.ok).toBe(false)
     expect(res.reason).toContain('第48条')
-    expect(getTransferLog(log.id)?.revoked).toBe(false)
+    expect(getTransferLogs().find(l => l.id === log.id)?.revoked).toBe(false)
   })
 })

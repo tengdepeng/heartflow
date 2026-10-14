@@ -186,11 +186,6 @@ export function getTransferLogs(): TransferLog[] {
   return loadLogs()
 }
 
-/** 按 ID 查询单条日志 */
-export function getTransferLog(id: string): TransferLog | undefined {
-  return loadLogs().find(l => l.id === id)
-}
-
 // ---- 收回（第48条：遗传的停止） ----
 
 export interface RevokeResult {

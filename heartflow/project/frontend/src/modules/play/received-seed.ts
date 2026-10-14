@@ -101,11 +101,6 @@ export function getReceivedSeeds(): ReceivedSeed[] {
   return load()
 }
 
-/** 按 id 查询单枚 */
-export function getReceivedSeed(id: string): ReceivedSeed | undefined {
-  return load().find(r => r.id === id)
-}
-
 /** 切换状态（已收回的切片不可再操作） */
 function setState(id: string, state: ReceivedSeedState): boolean {
   const list = load()

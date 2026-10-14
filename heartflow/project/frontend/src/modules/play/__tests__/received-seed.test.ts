@@ -31,7 +31,6 @@ import {
   addReceivedSeedsFromGift,
   importSeedGift,
   getReceivedSeeds,
-  getReceivedSeed,
   plantSeed,
   admireSeed,
   rejectSeed,
@@ -92,11 +91,11 @@ describe('received-seed · 状态机（种下/观赏/拒绝）', () => {
   it('plant → admire → reject 切换状态', () => {
     const [s] = addReceivedSeedsFromGift(makeGift({ items: [makeItem()] }))
     expect(plantSeed(s.id)).toBe(true)
-    expect(getReceivedSeed(s.id)!.state).toBe('planted')
+    expect(getReceivedSeeds().find(r => r.id === s.id)!.state).toBe('planted')
     expect(admireSeed(s.id)).toBe(true)
-    expect(getReceivedSeed(s.id)!.state).toBe('admired')
+    expect(getReceivedSeeds().find(r => r.id === s.id)!.state).toBe('admired')
     expect(rejectSeed(s.id)).toBe(true)
-    expect(getReceivedSeed(s.id)!.state).toBe('rejected')
+    expect(getReceivedSeeds().find(r => r.id === s.id)!.state).toBe('rejected')
   })
 
   it('removeReceivedSeed — 移除并返回 true；未知 id 返回 false', () => {
@@ -116,8 +115,8 @@ describe('received-seed · 第48条反收回联动（变暗不可展开）', () 
     rejectSeed(added[0].id) // 先拒绝第一枚
     const n = markRevokedByGift(gift.giftId)
     expect(n).toBe(1) // 仅未拒绝的那枚变暗
-    expect(getReceivedSeed(added[0].id)!.state).toBe('rejected')
-    expect(getReceivedSeed(added[1].id)!.state).toBe('revoked')
+    expect(getReceivedSeeds().find(r => r.id === added[0].id)!.state).toBe('rejected')
+    expect(getReceivedSeeds().find(r => r.id === added[1].id)!.state).toBe('revoked')
   })
 
   it('revoked 切片不可再 setState', () => {
