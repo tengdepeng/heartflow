@@ -70,6 +70,9 @@
     <!-- 学科中枢（study/subjects 引擎：OCTA 对标候选 A+B——本地资料导入 + 学科文件夹分组，纯本地不联网） -->
     <StudySubjectsPanel />
 
+    <!-- 学习材料流水线闭环（study/material-pipeline 引擎：理解抽取 + 生成练习，写进 SM-2 牌组；OCTA 真缺口主干） -->
+    <MaterialPipelinePanel />
+
     <!-- 标签云（可隐藏） -->
     <section class="tag-cloud-section" v-if="tagCloudVisible">
       <div class="tag-cloud-head">
@@ -302,6 +305,7 @@ import MarkdownExportPanel from '../components/MarkdownExportPanel.vue'
 import NoteTemplatePanel from '../components/NoteTemplatePanel.vue'
 import StudyAiAssistPanel from '../components/StudyAiAssistPanel.vue'
 import StudySubjectsPanel from '../components/StudySubjectsPanel.vue'
+import MaterialPipelinePanel from '../components/MaterialPipelinePanel.vue'
 import type { Note } from '../types'
 import { useViewEntrance } from '../composables/useViewEntrance'
 import RoomLayout from '../components/RoomLayout.vue'

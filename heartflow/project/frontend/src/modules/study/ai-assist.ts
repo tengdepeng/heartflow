@@ -31,7 +31,7 @@ function lastSentence(text: string): string {
 }
 
 /** 轻量中文分词：以功能字为分隔符，切出 2 字以上的实词 */
-function tokenizeCJK(text: string): string[] {
+export function tokenizeCJK(text: string): string[] {
   const stop = new Set(['的', '了', '是', '在', '和', '与', '也', '都', '就', '而', '及', '或', '这', '那', '我', '你', '他', '她', '它', '们', '个', '一', '为', '着', '过', '把', '被', '从', '到', '对', '说', '讲', '里', '下', '上', '中', '有', '没', '不', '会', '能', '要', '让', '给', '以', '之', '于', '其', '所', '等', '再', '又', '很', '更', '最'])
   const words: string[] = []
   let cur = ''
@@ -51,7 +51,7 @@ function tokenizeCJK(text: string): string[] {
 }
 
 /** 提取文本中的关键词（去停用字后的高频实词） */
-function keywords(text: string, limit = 4): string[] {
+export function keywords(text: string, limit = 4): string[] {
   const freq = new Map<string, number>()
   for (const w of tokenizeCJK(text)) {
     freq.set(w, (freq.get(w) || 0) + 1)
