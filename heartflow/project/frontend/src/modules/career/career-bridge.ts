@@ -24,7 +24,7 @@ import type {
   LearningPath, InfluenceScore, NetworkHealth, SkillRadarData,
 } from './skill-path'
 import type { TransitionRecommendation, TransitionRecommendResult } from './transition-recommend'
-import type { SkillGapAnalysis, PrioritizedGap, LearningPlan } from './skill-gap-advisor'
+import type { SkillGapAnalysis, SkillGapProfile, PrioritizedGap, LearningPlan } from './skill-gap-advisor'
 import type { CareerScenario, SimulationResult, DecisionNode } from './career-simulator'
 import type { SkillGapHeatmap, GapMatrix, ImprovementRoadmap } from './skill-gap-visualization'
 
@@ -47,7 +47,8 @@ export interface CareerBridgeState {
   influenceScore: InfluenceScore | null
   networkHealth: NetworkHealth | null
   skillRadar: SkillRadarData[] | null
-  skillGapAnalysis: SkillGapAnalysis | null
+  /** 技能缺口档案（buildSkillGapProfile 的返回，无里程碑时为 null） */
+  skillGapAnalysis: SkillGapProfile | null
   simulationResult: SimulationResult | null
   gapHeatmap: SkillGapHeatmap | null
   improvementRoadmap: ImprovementRoadmap | null
@@ -62,6 +63,12 @@ export interface CareerQuickStats {
   careerMilestones: number
   achievedMilestones: number
   recentInteractions: number
+}
+
+/** 里程碑是否已达成：以「目标日期已过」为唯一数据依据（CareerMilestone 无 achieved 字段，不臆造） */
+export function isMilestoneAchieved(m: CareerMilestone, now = new Date()): boolean {
+  const t = new Date(m.date).getTime()
+  return Number.isFinite(t) && t <= now.getTime()
 }
 
 // ============================================================
@@ -85,16 +92,6 @@ export function useCareerBridge() {
 
   // ---- 状态 ----
   const isLoading = ref(false)
-
-  // ---- 初始化 ----
-
-  function initialize(): void {
-    refreshAll()
-  }
-
-  function refreshAll(): void {
-    // 各项数据由各模块内部管理，桥接层仅做聚合
-  }
 
   // ============================================================
   // 快捷统计
@@ -123,7 +120,8 @@ export function useCareerBridge() {
       totalSkills: skills.length,
       avgSkillLevel,
       careerMilestones: milestones.length,
-      achievedMilestones: milestones.length,
+      // 真实判定：目标日期已过的里程碑计为已达成（不再恒等于总数）
+      achievedMilestones: milestones.filter(m => isMilestoneAchieved(m)).length,
       recentInteractions,
     }
   })
@@ -154,6 +152,12 @@ export function useCareerBridge() {
       skillRadar = careerVisualization.skillRadar?.value ?? null
     }
 
+    // 技能缺口：接 skillGapAdvisor.buildSkillGapProfile（专为「无目标角色」场景设计，
+    // 从里程碑 relatedSkills 推导目标技能），不再硬写 null。
+    const skillGapProfile = milestones.length
+      ? skillGapAdvisor.buildSkillGapProfile(skills, milestones)
+      : null
+
     return {
       contacts,
       connections,
@@ -169,12 +173,41 @@ export function useCareerBridge() {
       influenceScore,
       networkHealth,
       skillRadar,
-      skillGapAnalysis: null,
+      skillGapAnalysis: skillGapProfile,
       simulationResult: careerSimulator.result?.value ?? null,
       gapHeatmap: gapVisualization.heatmap?.value ?? null,
       improvementRoadmap: gapVisualization.roadmap?.value ?? null,
     }
   })
+
+  // ---- 生命周期 ----
+
+  /**
+   * 加载各子模块数据源（子模块均为惰性 ref，不自动载入，须显式 load）。
+   * ⚠️ careerPath.load 是异步的，故 initialize 返回 Promise；await 后派生态才有真数据。
+   */
+  async function initialize(): Promise<void> {
+    isLoading.value = true
+    try {
+      skillMap.loadSkills()
+      careerMilestones.loadMilestones()
+      interactionTracker.loadInteractions()
+      learningPath.loadAll()
+      await careerPath.load()
+    } finally {
+      isLoading.value = false
+    }
+    refreshAll()
+  }
+
+  /**
+   * 重新聚合派生态（quickStats/bridgeState 为惰性 computed，触碰即重算）。
+   * 子模块各自管理数据源，故此处无独立 reload；供将来接入手动刷新按钮。
+   */
+  function refreshAll(): void {
+    void quickStats.value
+    void bridgeState.value
+  }
 
   return {
     // 状态
