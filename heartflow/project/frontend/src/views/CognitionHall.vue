@@ -338,6 +338,16 @@
 
     <!-- 感知采集合规（INCR-254 补挂载孤儿组件：宪法第52条沉默默认 · 可配置采集项授权开关） -->
     <PerceptionCompliancePanel />
+
+    <!-- 决策日志（Decision Journal 借鉴：只并置「当初预期」与「后来事实」，不评判） -->
+    <section data-enter class="cog-decision-journal">
+      <DecisionJournalPanel />
+    </section>
+
+    <!-- 10-10-10 决策标尺（三个时间尺度并置，不加权不打分） -->
+    <section data-enter class="cog-ten-ten-ten">
+      <TenTenTenPanel />
+    </section>
   </RoomLayout>
   </div>
 </template>
@@ -351,6 +361,8 @@ import LightRecordsPanel from '../components/LightRecordsPanel.vue'
 import ClarionStatsPanel from '../components/ClarionStatsPanel.vue'
 import PerceptionCompliancePanel from '../components/PerceptionCompliancePanel.vue'
 import CognitionHealthPanel from '../components/CognitionHealthPanel.vue'
+import DecisionJournalPanel from '../components/DecisionJournalPanel.vue'
+import TenTenTenPanel from '../components/TenTenTenPanel.vue'
 import RoomLayout from '../components/RoomLayout.vue'
 import EmptyState from '../components/EmptyState.vue'
 

@@ -41,3 +41,34 @@ export type { Reflection } from './reflections'
 // ---- 四束光 本地规则推理引擎（纯函数）----
 export { evaluateFourLights, LIGHT_META, LIGHT_ORDER } from './four-lights'
 export type { FourLightsInput, LightKey } from './four-lights'
+
+// ---- 决策日志（Decision Journal · 只并置当初预期与后来事实，不评判）----
+export {
+  useDecisionJournal,
+  resetDecisionJournal,
+  validateDecision,
+  summarizeDecisions,
+  parseOptions,
+  DECISION_JOURNAL_KEY,
+  OUTCOME_MATCH_LABEL,
+  OUTCOME_MATCH_ORDER,
+} from './decision-journal'
+export type {
+  DecisionEntry,
+  DecisionOutcome,
+  DecisionInput,
+  DecisionSummary,
+  DecisionCheck,
+  OutcomeMatch,
+} from './decision-journal'
+
+// ---- 10-10-10 决策标尺（把决定放到三个时间尺度上看，不加权不打分）----
+export {
+  useTenTenTen,
+  resetTenTenTen,
+  validateTenTenTen,
+  summarizeTenTenTen,
+  TEN_TEN_TEN_KEY,
+  TEN_SCALES,
+} from './ten-ten-ten'
+export type { TenTenTenEntry, TenTenTenInput, TenTenTenSummary } from './ten-ten-ten'
