@@ -57,34 +57,73 @@
       </div>
     </div>
 
-    <!-- 树视图 -->
+    <!-- 树视图 / 大纲视图（第02类反哺要点3：一键互转） -->
     <div class="mm-block" v-if="selectedMap">
       <div class="mm-tree-head">
         <span class="mm-block-label">{{ selectedMap.title }}</span>
-        <span class="mm-hint">{{ visibleNodes.length }} 节点</span>
-      </div>
-      <div class="mm-tree">
-        <div
-          v-for="node in visibleNodes"
-          :key="node.id"
-          class="mm-node"
-          :class="{ root: node.isRoot }"
-          :style="{ paddingLeft: (node.level * 18 + 8) + 'px' }"
-        >
+        <span class="mm-view-tabs">
           <button
-            class="mm-node-toggle"
-            :class="{ leaf: node.children.length === 0 }"
-            @click="toggleNode(node)"
-          >{{ node.children.length > 0 ? (node.expanded ? '▾' : '▸') : '·' }}</button>
-          <span class="mm-node-dot" :style="{ background: node.color }" />
-          <span class="mm-node-label" :title="node.label">{{ node.label }}</span>
-          <span v-if="node.tags.length" class="mm-node-tags">
-            <span v-for="t in node.tags.slice(0, 2)" :key="t" class="mm-node-tag">{{ t }}</span>
-          </span>
-          <button class="mm-node-add" title="添加子节点" @click="startAddChild(node)">＋</button>
-          <button v-if="!node.isRoot" class="mm-node-del" title="删除" @click="removeNode(node)">✕</button>
-        </div>
+            type="button"
+            class="mm-view-tab"
+            :class="{ active: nodeView === 'tree' }"
+            @click="nodeView = 'tree'"
+          >树</button>
+          <button
+            type="button"
+            class="mm-view-tab"
+            :class="{ active: nodeView === 'outline' }"
+            @click="nodeView = 'outline'"
+          >大纲</button>
+        </span>
       </div>
+
+      <!-- 大纲视图：编辑缩进文本，确认后按缩进建树回写 -->
+      <template v-if="nodeView === 'outline'">
+        <p class="mm-hint">每行一级，用两个空格缩进表示层级；确认后按缩进重建导图。</p>
+        <textarea
+          v-model="outlineDraft"
+          class="mm-outline-input"
+          rows="12"
+          spellcheck="false"
+          @input="outlineDirty = true"
+        ></textarea>
+        <div class="mm-row">
+          <button type="button" class="mm-btn mm-btn-primary" :disabled="!outlineDirty" @click="applyOutline">确认修改</button>
+          <button
+            type="button"
+            class="mm-btn"
+            :disabled="!outlineDirty"
+            @click="outlineDraft = selectedMap ? mapToOutline(selectedMap.rootNode) : ''; outlineDirty = false"
+          >还原</button>
+        </div>
+      </template>
+
+      <!-- 树视图 -->
+      <template v-else>
+        <span class="mm-hint">{{ visibleNodes.length }} 节点</span>
+        <div class="mm-tree">
+          <div
+            v-for="node in visibleNodes"
+            :key="node.id"
+            class="mm-node"
+            :class="{ root: node.isRoot }"
+            :style="{ paddingLeft: (node.level * 18 + 8) + 'px' }"
+          >
+            <button
+              class="mm-node-toggle"
+              :class="{ leaf: node.children.length === 0 }"
+              @click="toggleNode(node)"
+            >{{ node.children.length > 0 ? (node.expanded ? '▾' : '▸') : '·' }}</button>
+            <span class="mm-node-dot" :style="{ background: node.color }" />
+            <span class="mm-node-label" :title="node.label">{{ node.label }}</span>
+            <span v-if="node.tags.length" class="mm-node-tags">
+              <span v-for="t in node.tags.slice(0, 2)" :key="t" class="mm-node-tag">{{ t }}</span>
+            </span>
+            <button class="mm-node-add" title="添加子节点" @click="startAddChild(node)">＋</button>
+            <button v-if="!node.isRoot" class="mm-node-del" title="删除" @click="removeNode(node)">✕</button>
+          </div>
+        </div>
+      </template>
 
       <!-- 添加子节点 -->
       <div v-if="addingTo" class="mm-add-child">
@@ -101,7 +140,7 @@
 <script setup lang="ts">
 import { getLocalDateKey } from '../utils/time'
 import { computed, reactive, ref, watch } from 'vue'
-import { useMindMap } from '../modules/note'
+import { useMindMap, mapToOutline, outlineTextToNodes } from '../modules/note'
 import type { MindNode } from '../modules/note'
 import { useStudy } from '../modules/study'
 import type { StickyNote } from '../modules/note'
@@ -136,6 +175,32 @@ watch(maps, (list) => {
     selectedMapId.value = list[0]?.id ?? ''
   }
 }, { immediate: true })
+
+// ---- 树 ⇄ 大纲视图（第02类反哺要点3：一键互转）----
+const nodeView = ref<'tree' | 'outline'>('tree')
+/** 大纲编辑缓冲（切到大纲视图时从导图导出；确认后按缩进建树回写） */
+const outlineDraft = ref('')
+const outlineDirty = ref(false)
+
+watch([selectedMapId, nodeView], () => {
+  if (nodeView.value !== 'outline') return
+  const map = selectedMap.value
+  outlineDraft.value = map ? mapToOutline(map.rootNode) : ''
+  outlineDirty.value = false
+})
+
+/** 确认大纲编辑：按缩进建树，替换当前导图的根节点 */
+function applyOutline(): void {
+  const map = selectedMap.value
+  if (!map) return
+  const roots = outlineTextToNodes(outlineDraft.value)
+  if (roots.length === 0) return
+  // 首行作为根（与原根同位），其余首级节点并入根的 children
+  const newRoot: MindNode = { ...roots[0], isRoot: true, level: 0 }
+  for (const r of roots.slice(1)) newRoot.children.push({ ...r, level: newRoot.children.length + 1, isRoot: false })
+  mind.updateMapRoot(map.id, newRoot)
+  outlineDirty.value = false
+}
 
 const form = reactive({ title: '', rootLabel: '' })
 
@@ -321,6 +386,40 @@ function removeNode(node: MindNode) {
   display: flex;
   align-items: center;
   justify-content: space-between;
+}
+.mm-view-tabs {
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--hf-border);
+  border-radius: 999px;
+}
+.mm-view-tab {
+  padding: 2px 12px;
+  font-size: 11px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  opacity: 0.6;
+}
+.mm-view-tab.active {
+  background: var(--hf-surface);
+  opacity: 1;
+}
+.mm-outline-input {
+  width: 100%;
+  margin: 4px 0 8px;
+  padding: 8px 10px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  line-height: 1.7;
+  color: inherit;
+  background: var(--hf-bg);
+  border: 1px solid var(--hf-border);
+  border-radius: 8px;
+  resize: vertical;
 }
 .mm-tree {
   display: flex;

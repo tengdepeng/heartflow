@@ -98,6 +98,14 @@ export type {
 // ---- P19-5 思维导图 ----
 export { useMindMap, NODE_COLORS, MIND_MAP_STORAGE_KEYS } from './mind-map'
 export type { MindNode, MindMap, NodeConnection, MindMapStats } from './mind-map'
+// 大纲 ⇄ 导图互转（第02类反哺要点3）
+export {
+  parseOutline,
+  mapToOutline,
+  outlineToNodes,
+  outlineTextToNodes,
+} from './mind-map'
+export type { OutlineItem } from './mind-map'
 
 // ---- 存储键 ----
 const STICKY_KV_KEY = 'hf:note_sticky_state'

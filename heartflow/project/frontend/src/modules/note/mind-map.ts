@@ -198,6 +198,28 @@ export function useMindMap() {
     return true
   }
 
+  /**
+   * 替换整张导图的根节点（大纲 ⇄ 导图互转的回写入口）。
+   * 会清掉指向旧节点的连接（旧 id 全部失效），保留 noteIds。
+   */
+  function updateMapRoot(mapId: string, newRoot: MindNode): boolean {
+    const map = maps.value.find(m => m.id === mapId)
+    if (!map) return false
+
+    const oldIds = new Set<string>()
+    const collect = (n: MindNode) => { oldIds.add(n.id); n.children.forEach(collect) }
+    collect(map.rootNode)
+
+    map.rootNode = newRoot
+    map.updatedAt = new Date().toISOString()
+    connections.value = connections.value.filter(
+      c => !oldIds.has(c.sourceId) && !oldIds.has(c.targetId),
+    )
+    saveMaps()
+    saveConnections()
+    return true
+  }
+
   /** 删除节点及其子节点 */
   function removeNode(mapId: string, nodeId: string): boolean {
     const map = maps.value.find(m => m.id === mapId)
@@ -356,8 +378,91 @@ export function useMindMap() {
     countNodes,
     computeStats,
     flattenNodes,
+
+    // 大纲 ⇄ 导图互转（第02类反哺要点3）
+    mapToOutline,
+    outlineToNodes,
+    outlineTextToNodes,
+    parseOutline,
+    updateMapRoot,
   }
 }
+// ------------------------------------------------------------
+// 大纲 ⇄ 思维导图互转（第02类反哺要点3 · 幕布/XMind「一键互转」）
+// 全本地纯函数：导图转大纲 = 深度优先按 level 缩进；大纲转导图 = 按缩进建树。
+// 大纲格式：每行「缩进 + 文本」，缩进以 2 空格为一级（兼容 Tab 记 1 级）。
+// ------------------------------------------------------------
+
+/** 一行解析后的大纲条目 */
+export interface OutlineItem {
+  /** 层级（0 起） */
+  level: number
+  /** 去空白后的文本 */
+  text: string
+}
+
+/**
+ * 解析大纲文本为条目序列（纯函数）。
+ * 忽略空行；缩进宽度按「2 空格 = 1 级、Tab = 1 级」折算。
+ */
+export function parseOutline(text: string): OutlineItem[] {
+  const items: OutlineItem[] = []
+  for (const rawLine of text.split('\n')) {
+    if (!rawLine.trim()) continue
+    const withoutTab = rawLine.replace(/\t/g, '  ')
+    const indentMatch = withoutTab.match(/^( *)/)
+    const indent = indentMatch ? indentMatch[1].length : 0
+    items.push({ level: Math.floor(indent / 2), text: withoutTab.trim() })
+  }
+  return items
+}
+
+/** 把 MindNode 树渲染为大纲文本（深度优先，按 level 缩进 2 空格） */
+export function mapToOutline(root: MindNode): string {
+  const lines: string[] = []
+  const walk = (node: MindNode) => {
+    lines.push('  '.repeat(node.level) + node.label)
+    for (const c of node.children) walk(c)
+  }
+  walk(root)
+  return lines.join('\n')
+}
+
+/** 由大纲条目序列建 MindNode 树（栈式：遇到更浅层级即出栈挂到父） */
+export function outlineToNodes(items: OutlineItem[], genId: () => string = defaultGenId): MindNode[] {
+  const roots: MindNode[] = []
+  const stack: MindNode[] = []
+  for (const item of items) {
+    const node: MindNode = {
+      id: genId(),
+      label: item.text,
+      color: NODE_COLORS[0],
+      children: [],
+      expanded: true,
+      level: item.level,
+      tags: [],
+      isRoot: item.level === 0,
+      weight: 1,
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString(),
+    }
+    while (stack.length > item.level) stack.pop()
+    if (stack.length === 0) roots.push(node)
+    else stack[stack.length - 1].children.push(node)
+    stack.push(node)
+  }
+  return roots
+}
+
+/** 大纲文本 → MindNode 树（一步到位的便捷入口） */
+export function outlineTextToNodes(text: string): MindNode[] {
+  return outlineToNodes(parseOutline(text))
+}
+
+function defaultGenId(): string {
+  return 'mn_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6)
+}
+
 
 // ---- 辅助函数 ----
 
