@@ -193,3 +193,98 @@ export function useLifeEpoch() {
     removeMilestone,
   }
 }
+
+// ============================================================
+// 生命格子（Life in Weeks 借鉴 · 只呈现不评判）
+// 把人生按「周/月」铺成格子，已度过的点亮、当下高亮、里程碑落格；
+// 未来格留白——不展示剩余倒计时，守幕僚克制/感知边界。
+// 复用 LifeConfig（生辰/期望寿命/里程碑），不新增存储键。
+// ============================================================
+
+export type LifeGridGranularity = 'week' | 'month'
+
+export interface LifeGridCell {
+  index: number
+  start: Date
+  lived: boolean
+  isCurrent: boolean
+  milestone: string | null
+}
+
+export interface LifeGrid {
+  granularity: LifeGridGranularity
+  perRow: number
+  totalCells: number
+  livedCount: number
+  cells: LifeGridCell[]
+}
+
+/** 本地解析 YYYY-MM-DD 为本地零点（避免 new Date('YYYY-MM-DD') 的 UTC 午夜在 UTC+8 产生偏移） */
+function parseLocalDate(key: string): Date {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(key)
+  if (!m) return new Date(NaN)
+  return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]))
+}
+
+/** 加 N 个月（月末溢出自动归并，如 1/31 + 1 月 → 2/28） */
+function addMonths(d: Date, n: number): Date {
+  return new Date(d.getFullYear(), d.getMonth() + n, d.getDate())
+}
+
+/** 加 N 天（按本地日历日） */
+function addDays(d: Date, n: number): Date {
+  return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n)
+}
+
+/**
+ * 构建生命格子。只呈现已度/当下/里程碑，剩余格留白（不评判、不倒计时）。
+ * now 之后（含未出生）的格 lived=false；包含 now 的格 isCurrent=true。
+ */
+export function buildLifeGrid(
+  config: LifeConfig,
+  granularity: LifeGridGranularity = 'week',
+  now: Date = new Date(),
+): LifeGrid {
+  const perRow = granularity === 'week' ? 52 : 12
+  const years = Math.max(1, Math.min(150, Math.round(config.expectedLifespan)))
+  const totalCells = years * perRow
+  const birth = parseLocalDate(config.birthDate)
+
+  if (Number.isNaN(birth.getTime())) {
+    return { granularity, perRow, totalCells, livedCount: 0, cells: [] }
+  }
+
+  // 里程碑 → 本地日期（与 milestonesOn 同口径），按时间升序
+  const milestones = config.milestones
+    .map((m) => ({
+      name: m.name,
+      time: new Date(birth.getFullYear() + m.year, birth.getMonth(), birth.getDate()).getTime(),
+    }))
+    .sort((a, b) => a.time - b.time)
+
+  const nowMs = now.getTime()
+  const cells: LifeGridCell[] = []
+  let livedCount = 0
+  let mi = 0
+
+  for (let i = 0; i < totalCells; i++) {
+    const start = granularity === 'week' ? addDays(birth, i * 7) : addMonths(birth, i)
+    const end = granularity === 'week' ? addDays(birth, (i + 1) * 7) : addMonths(birth, i + 1)
+    const sMs = start.getTime()
+    const eMs = end.getTime()
+    const lived = sMs <= nowMs
+    const isCurrent = lived && nowMs < eMs
+    if (lived) livedCount++
+
+    // 落入本格 [sMs, eMs) 的里程碑（指针单调推进；同格取第一个）
+    let milestone: string | null = null
+    while (mi < milestones.length && milestones[mi].time < eMs) {
+      if (milestones[mi].time >= sMs && milestone === null) milestone = milestones[mi].name
+      mi++
+    }
+
+    cells.push({ index: i, start, lived, isCurrent, milestone })
+  }
+
+  return { granularity, perRow, totalCells, livedCount, cells }
+}

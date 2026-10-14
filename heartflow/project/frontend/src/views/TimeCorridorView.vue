@@ -195,6 +195,9 @@
     <!-- 生命刻度 · 生之时/死之时/里程碑（life-epoch 引擎，INCR-211） -->
     <div data-enter class="tcv-lifeepoch">
       <LifeEpochPanel />
+
+      <!-- 生命格子（Life in Weeks 借鉴 · 复用 life-epoch 配置，只呈现不评判） -->
+      <LifeGridPanel />
     </div>
 
     <!-- 时光胶囊 · 接入已存在的 modules/capsule（本地私有/沉默默认/允许未定义） -->
@@ -253,6 +256,7 @@ import StargazingSpotsPanel from '../components/StargazingSpotsPanel.vue'
 import MoonAtlasPanel from '../components/MoonAtlasPanel.vue'
 import OnThisDayPanel from '../components/OnThisDayPanel.vue'
 import LifeEpochPanel from '../components/LifeEpochPanel.vue'
+import LifeGridPanel from '../components/LifeGridPanel.vue'
 import ObservationPlanPanel from '../components/ObservationPlanPanel.vue'
 import type { FocusSession } from '../types'
 import { useTimeCapsule } from '../modules/capsule'
