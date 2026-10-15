@@ -112,6 +112,11 @@
       <TimeBlockPanel />
     </section>
 
+    <!-- ===== 时间去向账（柳比歇夫时间统计法：事后记账 + 类别占比，只呈现不评判，与更漏计时互补） ===== -->
+    <section data-enter class="wl-timelog-section">
+      <TimeLogPanel />
+    </section>
+
     <!-- 快速记录 -->
     <section data-enter class="wl-quick-section">
       <div class="wl-quick-record">
@@ -460,6 +465,7 @@ import TaskDecomposerPanel from '../components/TaskDecomposerPanel.vue'
 import WorklogBridgePanel from '../components/WorklogBridgePanel.vue'
 import ClepsydraPanel from '../components/ClepsydraPanel.vue'
 import TimeBlockPanel from '../components/TimeBlockPanel.vue'
+import TimeLogPanel from '../components/TimeLogPanel.vue'
 import EmptyState from '../components/EmptyState.vue'
 import { useClepsydra, workRhythmPerception } from '../modules/clepsydra'
 
