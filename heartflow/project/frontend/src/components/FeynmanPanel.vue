@@ -1,0 +1,429 @@
+<template>
+  <section class="fyn" aria-label="费曼技巧">
+    <div class="fyn-head">
+      <div class="fyn-titles">
+        <span class="fyn-title">◍ 费曼技巧</span>
+        <span class="fyn-sub">讲一遍 · 卡住的地方就是盲区</span>
+      </div>
+      <button type="button" class="fyn-toggle" :class="{ active: composing }" @click="composing = !composing">
+        {{ composing ? '收起' : '讲一个' }}
+      </button>
+    </div>
+
+    <form v-if="composing" class="fyn-form" @submit.prevent="submit">
+      <label class="fyn-field">
+        <span>概念</span>
+        <input v-model="concept" type="text" placeholder="你要弄懂的是什么" />
+      </label>
+      <label class="fyn-field">
+        <span>用自己的话讲一遍</span>
+        <textarea v-model="explanation" rows="4" placeholder="就像讲给一个完全不懂的人听"></textarea>
+      </label>
+      <p v-if="error" class="fyn-error">{{ error }}</p>
+      <div class="fyn-actions">
+        <button type="submit" class="fyn-primary">记下</button>
+        <button type="button" class="fyn-ghost" @click="cancel">取消</button>
+      </div>
+    </form>
+
+    <div v-if="items.length" class="fyn-list">
+      <article v-for="n in items" :key="n.id" class="fyn-item">
+        <div class="fyn-item-head">
+          <span class="fyn-concept">{{ n.concept }}</span>
+          <span class="fyn-time">{{ fmt(n.at) }}</span>
+          <button type="button" class="fyn-del" @click="onRemove(n.id)">
+            {{ pendingRemove === n.id ? '确认删除' : '删除' }}
+          </button>
+        </div>
+
+        <p class="fyn-expl">{{ n.explanation }}</p>
+
+        <div class="fyn-stuck">
+          <div class="fyn-stuck-head">
+            <span class="fyn-key">卡点</span>
+            <span v-if="n.stuck.length" class="fyn-count">
+              {{ n.stuck.filter((s) => s.resolved).length }} / {{ n.stuck.length }} 已回补
+            </span>
+          </div>
+          <ul v-if="n.stuck.length" class="fyn-stuck-list">
+            <li v-for="s in n.stuck" :key="s.id" :class="{ resolved: s.resolved }">
+              <button
+                type="button"
+                class="fyn-mark"
+                :aria-label="s.resolved ? '标为未回补' : '标为已回补'"
+                @click="toggleStuck(n.id, s.id)"
+              >{{ s.resolved ? '✓' : '○' }}</button>
+              <span class="fyn-stuck-text">{{ s.text }}</span>
+              <button type="button" class="fyn-x" :aria-label="`删除卡点：${s.text}`" @click="removeStuck(n.id, s.id)">×</button>
+            </li>
+          </ul>
+          <p v-else class="fyn-none">暂未标记卡点</p>
+
+          <div class="fyn-add-stuck">
+            <input
+              v-model="stuckText[n.id]"
+              type="text"
+              placeholder="讲不下去的地方…"
+              @keyup.enter="onAddStuck(n.id)"
+            />
+            <button type="button" class="fyn-ghost" @click="onAddStuck(n.id)">+</button>
+          </div>
+        </div>
+
+        <label class="fyn-field fyn-simplified">
+          <span>回补之后，再简单讲一遍</span>
+          <textarea
+            rows="2"
+            :value="n.simplified"
+            placeholder="比上面更短、更直白的那一版"
+            @change="onSimplified(n.id, $event)"
+          ></textarea>
+        </label>
+      </article>
+    </div>
+    <p v-else class="fyn-empty">还没有讲过。弄懂一样东西最快的方式，是试着把它讲明白。</p>
+
+    <details v-if="items.length" class="fyn-review">
+      <summary>回看（只计数，不评判）</summary>
+      <div class="fyn-review-body">
+        <p class="fyn-line">
+          共 {{ summary.notes }} 个概念 · 卡点 {{ summary.stuckTotal }} 个（已回补 {{ summary.stuckResolved }} 个）
+        </p>
+        <p class="fyn-line">其中 {{ summary.simplifiedCount }} 个概念写过更简版本</p>
+      </div>
+    </details>
+  </section>
+</template>
+
+<script setup lang="ts">
+import { onMounted, ref } from 'vue'
+import { useFeynman } from '../modules/study/feynman'
+
+const { items, summary, load, add, addStuck, toggleStuck, removeStuck, setSimplified, remove } = useFeynman()
+
+onMounted(load)
+
+const composing = ref(false)
+const concept = ref('')
+const explanation = ref('')
+const error = ref('')
+const stuckText = ref<Record<string, string>>({})
+const pendingRemove = ref('')
+
+function pad(n: number): string {
+  return String(n).padStart(2, '0')
+}
+
+/** 本地时刻呈现（不用 toISOString，避免 UTC 跨日错位） */
+function fmt(iso: string): string {
+  const d = new Date(iso)
+  if (Number.isNaN(d.getTime())) return '—'
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`
+}
+
+function submit(): void {
+  const res = add(concept.value, explanation.value)
+  if (!res.ok) {
+    error.value = res.error
+    return
+  }
+  error.value = ''
+  concept.value = ''
+  explanation.value = ''
+  composing.value = false
+}
+
+function cancel(): void {
+  composing.value = false
+  error.value = ''
+}
+
+function onAddStuck(id: string): void {
+  const res = addStuck(id, stuckText.value[id] ?? '')
+  if (!res.ok) {
+    error.value = res.error
+    return
+  }
+  error.value = ''
+  stuckText.value[id] = ''
+}
+
+function onSimplified(id: string, e: Event): void {
+  setSimplified(id, (e.target as HTMLTextAreaElement).value)
+}
+
+function onRemove(id: string): void {
+  if (pendingRemove.value !== id) {
+    pendingRemove.value = id
+    return
+  }
+  remove(id)
+  pendingRemove.value = ''
+}
+</script>
+
+<style scoped>
+.fyn {
+  position: relative;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--bg-card);
+  border: 1px solid rgba(var(--accent-rgb), 0.08);
+}
+
+.fyn-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.fyn-titles {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.fyn-title {
+  font-size: 14px;
+  color: rgba(var(--accent-rgb), 0.7);
+  letter-spacing: 2px;
+}
+
+.fyn-sub {
+  font-size: 11px;
+  color: rgba(var(--accent-rgb), 0.35);
+  letter-spacing: 1px;
+}
+
+.fyn-toggle,
+.fyn-ghost,
+.fyn-primary,
+.fyn-del,
+.fyn-x,
+.fyn-mark {
+  font-size: 12px;
+  padding: 4px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(var(--accent-rgb), 0.18);
+  background: transparent;
+  color: rgba(var(--accent-rgb), 0.55);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.fyn-toggle:hover,
+.fyn-ghost:hover,
+.fyn-del:hover,
+.fyn-x:hover,
+.fyn-mark:hover {
+  background: rgba(var(--accent-rgb), 0.1);
+  color: var(--accent);
+}
+
+.fyn-toggle.active {
+  background: rgba(var(--accent-rgb), 0.14);
+  color: var(--accent);
+}
+
+.fyn-primary {
+  background: rgba(var(--accent-rgb), 0.16);
+  color: var(--accent);
+}
+
+.fyn-x,
+.fyn-mark {
+  padding: 2px 7px;
+  line-height: 1;
+}
+
+.fyn-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.fyn-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.fyn-field > span {
+  font-size: 11px;
+  color: rgba(var(--accent-rgb), 0.5);
+  letter-spacing: 1px;
+}
+
+.fyn-field input,
+.fyn-field textarea,
+.fyn-add-stuck input {
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(var(--accent-rgb), 0.12);
+  border-radius: 6px;
+  padding: 6px 8px;
+  font-size: 12px;
+  color: var(--text, #e8e4dc);
+  font-family: inherit;
+  resize: vertical;
+}
+
+.fyn-error {
+  margin: 0;
+  font-size: 11px;
+  color: #d98a7a;
+}
+
+.fyn-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.fyn-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 12px;
+  max-height: 52vh;
+  overflow-y: auto;
+}
+
+.fyn-item {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.14);
+  border: 1px solid rgba(var(--accent-rgb), 0.06);
+}
+
+.fyn-item-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  color: rgba(var(--accent-rgb), 0.4);
+}
+
+.fyn-concept {
+  font-size: 13px;
+  color: var(--accent);
+}
+
+.fyn-del {
+  margin-left: auto;
+}
+
+.fyn-expl {
+  margin: 6px 0 8px;
+  font-size: 12px;
+  line-height: 1.7;
+  color: rgba(var(--text-rgb, 232, 228, 220), 0.78);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.fyn-stuck {
+  padding: 8px 0;
+  border-top: 1px dashed rgba(var(--accent-rgb), 0.12);
+}
+
+.fyn-stuck-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.fyn-key {
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: rgba(var(--accent-rgb), 0.5);
+}
+
+.fyn-count,
+.fyn-none {
+  font-size: 11px;
+  color: rgba(var(--accent-rgb), 0.35);
+}
+
+.fyn-stuck-list {
+  margin: 6px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fyn-stuck-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 4px 0;
+  font-size: 12px;
+  color: rgba(var(--text-rgb, 232, 228, 220), 0.75);
+}
+
+.fyn-stuck-list li.resolved .fyn-stuck-text {
+  color: rgba(var(--accent-rgb), 0.45);
+  text-decoration: line-through;
+  text-decoration-color: rgba(var(--accent-rgb), 0.3);
+}
+
+.fyn-stuck-text {
+  flex: 1 1 auto;
+  word-break: break-word;
+}
+
+.fyn-add-stuck {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.fyn-add-stuck input {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.fyn-simplified {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed rgba(var(--accent-rgb), 0.12);
+}
+
+.fyn-empty {
+  margin: 12px 0 0;
+  font-size: 11px;
+  color: rgba(var(--accent-rgb), 0.4);
+}
+
+.fyn-review {
+  margin-top: 12px;
+}
+
+.fyn-review summary {
+  font-size: 11px;
+  color: rgba(var(--accent-rgb), 0.5);
+  cursor: pointer;
+  letter-spacing: 1px;
+}
+
+.fyn-review-body {
+  margin-top: 8px;
+}
+
+.fyn-line {
+  margin: 2px 0;
+  font-size: 12px;
+  color: rgba(var(--text-rgb, 232, 228, 220), 0.75);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fyn-toggle,
+  .fyn-ghost,
+  .fyn-primary,
+  .fyn-del,
+  .fyn-x,
+  .fyn-mark {
+    transition: none;
+  }
+}
+</style>

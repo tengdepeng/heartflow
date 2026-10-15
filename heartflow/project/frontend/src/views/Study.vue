@@ -73,6 +73,9 @@
     <!-- 学习材料流水线闭环（study/material-pipeline 引擎：理解抽取 + 生成练习，写进 SM-2 牌组；OCTA 真缺口主干） -->
     <MaterialPipelinePanel />
 
+    <!-- 费曼技巧（study/feynman 引擎：讲一遍 → 卡点即盲区 → 回补后再讲简单；不评判对错） -->
+    <FeynmanPanel />
+
     <!-- 标签云（可隐藏） -->
     <section class="tag-cloud-section" v-if="tagCloudVisible">
       <div class="tag-cloud-head">
@@ -306,6 +309,7 @@ import NoteTemplatePanel from '../components/NoteTemplatePanel.vue'
 import StudyAiAssistPanel from '../components/StudyAiAssistPanel.vue'
 import StudySubjectsPanel from '../components/StudySubjectsPanel.vue'
 import MaterialPipelinePanel from '../components/MaterialPipelinePanel.vue'
+import FeynmanPanel from '../components/FeynmanPanel.vue'
 import type { Note } from '../types'
 import { useViewEntrance } from '../composables/useViewEntrance'
 import RoomLayout from '../components/RoomLayout.vue'
