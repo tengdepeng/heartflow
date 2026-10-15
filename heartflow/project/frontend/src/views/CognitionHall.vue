@@ -348,6 +348,11 @@
     <section data-enter class="cog-ten-ten-ten">
       <TenTenTenPanel />
     </section>
+
+    <!-- 生命之轮（维度可自定义，只呈现刻度与增减，不评判） -->
+    <section data-enter class="cog-wheel-of-life">
+      <WheelOfLifePanel />
+    </section>
   </RoomLayout>
   </div>
 </template>
@@ -363,6 +368,7 @@ import PerceptionCompliancePanel from '../components/PerceptionCompliancePanel.v
 import CognitionHealthPanel from '../components/CognitionHealthPanel.vue'
 import DecisionJournalPanel from '../components/DecisionJournalPanel.vue'
 import TenTenTenPanel from '../components/TenTenTenPanel.vue'
+import WheelOfLifePanel from '../components/WheelOfLifePanel.vue'
 import RoomLayout from '../components/RoomLayout.vue'
 import EmptyState from '../components/EmptyState.vue'
 
