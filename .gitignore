@@ -125,10 +125,13 @@ _temp_artifacts/
 
 # ---- 根级通配符兜底（防止新临时文件再次散落） ----
 *.out
+*.log
 .hf-*
 .git-commit-msg-*.txt
 .git.bak-*/
 probe_*
+--full-page
+各类文件/markdown-历史报告/*.png
 # 借鉴分析：仅入库第01–16类 md 摘要 + README + APK交互借鉴分析基线
 借鉴分析/*.md
 借鉴分析/*.txt
