@@ -9,7 +9,7 @@ import {
   selfCognitionValues,
   selfCognitionGrowth,
   selfCognitionInsights,
-} from '../self-cognition-analytics'
+} from '../personality-model'
 import type { DialogueEntry } from '../types'
 
 // Mock storage（引擎 import personality-model，但纯函数不触碰 storage）

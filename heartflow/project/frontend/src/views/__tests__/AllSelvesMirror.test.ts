@@ -189,9 +189,9 @@ describe('AllSelvesMirror 万镜之厅视图', () => {
     const wrapper = await createWrapper()
     expect(wrapper.text()).toContain('拥抱变化')
     expect(wrapper.text()).toContain('保持专注')
-    // 自我对话档案（INCR-08）随对话数据联动
-    expect(wrapper.find('.stalk-panel').exists()).toBe(true)
-    expect(wrapper.text()).toContain('自我对话档案')
+    // 统一人格建模面板（P5：原 SelfTalkArchivePanel 已并入）随对话数据联动
+    expect(wrapper.find('.pmp-panel').exists()).toBe(true)
+    expect(wrapper.text()).toContain('人格建模')
   })
 
   // ------- 点击镜面触发涟漪 -------
@@ -284,17 +284,17 @@ describe('AllSelvesMirror 万镜之厅视图', () => {
       expect(wrapper.text()).toContain('暂无人格画像')
     })
 
-    it('有对话时渲染徽章与五个标签导航', async () => {
-      seedTalks(2)
-      const wrapper = await createWrapper()
-      expect(wrapper.find('.pmp-badge').exists()).toBe(true)
-      expect(wrapper.text()).toContain('0 画像')
-      const tabs = wrapper.findAll('.pmp-tab')
-      expect(tabs.length).toBe(5)
-      expect(wrapper.text()).toContain('风格')
-      expect(wrapper.text()).toContain('价值观')
-      expect(wrapper.text()).toContain('预测')
-    })
+  it('有对话时渲染徽章与全部标签导航', async () => {
+    seedTalks(2)
+    const wrapper = await createWrapper()
+    expect(wrapper.find('.pmp-badge').exists()).toBe(true)
+    expect(wrapper.text()).toContain('0 画像')
+    // 不写死数量（源码增删 tab 会让数量断言静默失配），改为逐个校验应有入口
+    const labels = wrapper.findAll('.pmp-tab').map((t) => t.text())
+    for (const label of ['风格', '价值观', '轨迹', '报告', '预测', '用词', '演化', '洞察']) {
+      expect(labels.some((l) => l.includes(label))).toBe(true)
+    }
+  })
 
     it('积累 20 条对话后点击「分析风格」生成风格画像', async () => {
       seedTalks(20)

@@ -7,7 +7,7 @@ import {
   portraitTrajectory,
   portraitInsights,
   buildPersonalityPortrait,
-} from '../personality-portrait-analytics'
+} from '../personality-model'
 
 type Row = 'user' | 'mirror'
 function mk(text: string, ts: number, role: Row = 'user'): DialogueEntry {

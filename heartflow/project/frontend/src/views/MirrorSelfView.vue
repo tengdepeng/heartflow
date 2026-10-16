@@ -48,16 +48,12 @@
       <DialogueTemplatesPanel />
     </section>
 
-    <!-- 自我认知档案：人格风格/价值观取向/成长阶段/温和洞察（INCR-294 补挂载孤儿组件 PersonalityArchivePanel：消费 self-cognition-analytics 五纯函数，面板级应用库内唯一，薄委托化） -->
-    <section data-enter class="msr-portrait" aria-label="自我认知档案">
-      <h2 class="msr-section-title">自我认知档案</h2>
-      <PersonalityArchivePanel :dialogues="dialogues" />
-    </section>
+    <!-- 自我认知档案：P4 已并入下方「人格画像」统一面板（概览/风格/价值观/成长阶段/洞察同源，不再单列） -->
 
-    <!-- 人格画像：自我认知报告/常用词汇/演化趋势/成长轨迹/温和洞察（INCR-293 补挂载孤儿组件 PersonalityPortraitPanel：消费 buildPersonalityPortrait 纯函数，应用库内唯一，薄委托化） -->
+    <!-- 人格建模（P3 合并：统一 PersonalityModelPanel 覆盖原 PersonalityPortraitPanel 全部实时画像内容，并保留交互式分析/预测） -->
     <section data-enter class="msr-portrait" aria-label="人格画像">
       <h2 class="msr-section-title">人格画像</h2>
-      <PersonalityPortraitPanel :dialogues="dialogues" />
+      <PersonalityModelPanel :dialogues="dialogues" />
     </section>
 
     <!-- 自体镜像：四柱画像 / 自体镜像 / 十二宫格 / 自体星盘（原已实现但未挂载的 self-mirror 面板） -->
@@ -87,8 +83,7 @@ import FourPillarsPanel from '../components/FourPillarsPanel.vue'
 import SelfMirrorPanel from '../components/SelfMirrorPanel.vue'
 import TwelveHousesGrid from '../components/TwelveHousesGrid.vue'
 import SelfAstrolabeChart from '../components/SelfAstrolabeChart.vue'
-import PersonalityPortraitPanel from '../components/PersonalityPortraitPanel.vue'
-import PersonalityArchivePanel from '../components/PersonalityArchivePanel.vue'
+import PersonalityModelPanel from '../components/PersonalityModelPanel.vue'
 import DialogueTemplatesPanel from '../components/DialogueTemplatesPanel.vue'
 import MirrorDeepPanel from '../components/MirrorDeepPanel.vue'
 import { useViewEntrance } from '../composables/useViewEntrance'
@@ -142,7 +137,7 @@ function relTime(ts: number): string {
   return new Date(ts).toLocaleDateString()
 }
 
-// ---- 人格画像：全部镜面对话条目（喂给 PersonalityPortraitPanel） ----
+// ---- 人格画像：全部镜面对话条目（喂给 PersonalityModelPanel） ----
 const dialogues = computed(() => getDialogueSessions().flatMap((s) => s.entries))
 
 // 进入房间即向跨房间态势注入一道镜我信号（双向联动）

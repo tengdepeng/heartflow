@@ -32,33 +32,16 @@
         @pointercancel="onPointerCancel"
         @click="onBeadClick"
       >
-        <div class="ms-orb" :class="[orbState, `form-${form}`, { active: !!advisor.currentBubble || showDialogue, 'meteor-bloom': meteorOpen, 'meteor-flash': orbFlash }]" :style="orbStyle">
-          <div class="ms-aura" />
-          <img v-if="carrierImage" class="ms-img" :src="carrierImage" alt="" />
-          <svg v-else-if="form !== 'orb'" class="ms-shape" viewBox="0 0 100 100" aria-hidden="true" preserveAspectRatio="xMidYMid meet">
-            <g v-if="form === 'crystal'">
-              <path class="ms-shape-fill" d="M50 16 L76 40 L64 78 L36 78 L24 40 Z" />
-              <path class="ms-shape-line" d="M50 16 L50 78 M24 40 L76 40" />
-            </g>
-            <g v-else-if="form === 'flame'">
-              <path class="ms-shape-fill" d="M50 14 C68 40 84 56 50 88 C16 56 32 40 50 14 Z" />
-              <path class="ms-shape-line" d="M50 34 C58 48 64 56 50 74 C36 56 42 48 50 34 Z" />
-            </g>
-            <g v-else-if="form === 'seed'">
-              <path class="ms-shape-fill" d="M50 14 C74 36 74 66 50 88 C26 66 26 36 50 14 Z" />
-              <path class="ms-shape-line" d="M50 20 L50 82" />
-            </g>
-          </svg>
-          <!-- 净透琉璃层：触碰微光 → 下缘焦散 → 上缘高光 → 掠光 → 厚边环（自下而上叠） -->
-          <div class="ms-glow" />
-          <div class="ms-caustic" />
-          <div class="ms-spec" />
-          <div class="ms-orb-sheen" />
-          <div class="ms-rim" />
-        </div>
-
-        <!-- 名称 + 时段标签 -->
-        <span class="ms-name">{{ displayName }}</span>
+        <OrbShell
+          :form="form"
+          :orb-style="orbStyle"
+          :orb-state="orbState"
+          :active="!!advisor.currentBubble || showDialogue"
+          :meteor-open="meteorOpen"
+          :orb-flash="orbFlash"
+          :carrier-image="carrierImage"
+          :display-name="displayName"
+        />
       </button>
 
       <!-- 气泡文字 -->
@@ -210,6 +193,7 @@ import { HOME_ROOMS } from '../modules/home/rooms'
 import { carrierIsImage } from '../types/advisor'
 import type { AdvisorCarrierGeometry, AdvisorProfile } from '../types/advisor'
 import MirrorDialogue from './MirrorDialogue.vue'
+import OrbShell from './OrbShell.vue'
 import { navigateToRoom } from '../composables/useRoomNavigation'
 
 const router = useRouter()
@@ -807,255 +791,39 @@ onUnmounted(() => {
 }
 .is-dragging .mirror-self { cursor: grabbing; }
 
-/* ========== 载体光点（幕僚 · 净透琉璃 + 多形态） ==========
-   材质：近无色玻璃球 —— 上缘锐高光 + 侧壁冷调折射 + 下缘焦散亮弧 + 厚边环定义轮廓。
-   球心静默干净；被触（hover / 唤出对话）时才透出一团淡暖光（触碰微光）。
-   官方抽象几何形态：玉珠 orb / 晶簇 crystal / 焰 flame / 种 seed（蓝图16「载体几何」）。
-   珠子实时反映主陪伴幕僚在「幕僚设置」里设定的几何；用户导入图片则直接呈现 img。 */
-.ms-orb {
-  position: relative;
-  width: calc(54px * var(--orb-size, 1));
-  height: calc(54px * var(--orb-size, 1));
-  opacity: var(--orb-glass, 1);
-  border-radius: 50%;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-  background:
-    linear-gradient(178deg, rgba(255, 255, 255, 0.26) 0%, rgba(255, 255, 255, 0.07) 24%, rgba(255, 255, 255, 0) 44%),
-    radial-gradient(ellipse 80% 32% at 50% 97%, rgba(255, 255, 255, 0.26), rgba(255, 255, 255, 0) 74%),
-    radial-gradient(circle at 74% 66%, rgba(150, 176, 216, 0.15), rgba(150, 176, 216, 0) 58%),
-    radial-gradient(circle at 40% 34%, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.025) 56%, rgba(255, 255, 255, 0.008) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.4);
-  backdrop-filter: blur(3px) saturate(1.5) brightness(1.08);
-  -webkit-backdrop-filter: blur(3px) saturate(1.5) brightness(1.08);
-  box-shadow:
-    inset 0 1px 1.5px rgba(255, 255, 255, 0.78),
-    inset 2px 3px 7px rgba(255, 255, 255, 0.28),
-    inset -3px -4px 10px rgba(142, 172, 216, 0.2),
-    inset 0 -2px 5px rgba(255, 255, 255, 0.22),
-    0 4px 14px rgba(4, 8, 16, 0.3),
-    0 0 calc(6px + 22px * var(--orb-glow, 0.6)) var(--orb-state-glow, rgba(var(--accent-rgb), calc(0.1 + 0.32 * var(--orb-glow, 0.6))));
-}
-
-/* 色调叠加层：随载体 tint 着色（soft-light 混合，不破坏玉质高光） */
-.ms-orb::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background: var(--orb-tint, transparent);
-  mix-blend-mode: soft-light;
-  opacity: var(--orb-tint-opacity, 0);
-  pointer-events: none;
-}
+/* 球视觉（.ms-orb / .ms-aura / .ms-glow / .ms-caustic / .ms-spec / .ms-rim /
+   .ms-orb-sheen / .ms-img / .ms-shape / .ms-name 及时段态类 + 全部 keyframes）
+   已抽至 OrbShell.vue；以下仅保留父态穿透规则（父 .mirror-self 在 MirrorSelf 作用域）。 */
 
 /* 嵌入幕僚坞时稍收，避免挤压坞身（仍随 size 变量缩放） */
-.mirror-self--embedded .ms-orb {
+.mirror-self--embedded :deep(.ms-orb) {
   width: calc(46px * var(--orb-size, 1));
   height: calc(46px * var(--orb-size, 1));
 }
 
-/* 时段微差：净透琉璃本体无色，时段只改「外晕色相」。
-   外晕幅度仍受载体辉光 --orb-glow 驱动（宪法第二条超级自定义） */
-.orb-dawn {
-  --orb-aura: rgba(255, 214, 180, 0.3);
-  --orb-state-glow: rgba(255, 214, 180, calc(0.1 + 0.3 * var(--orb-glow, 0.6)));
-}
-.orb-day {
-  --orb-aura: rgba(206, 224, 255, 0.3);
-  --orb-state-glow: rgba(206, 224, 255, calc(0.12 + 0.34 * var(--orb-glow, 0.6)));
-}
-.orb-dusk {
-  --orb-aura: rgba(var(--accent-rgb), 0.32);
-  --orb-state-glow: rgba(var(--accent-rgb), calc(0.11 + 0.32 * var(--orb-glow, 0.6)));
-}
-.orb-night {
-  --orb-aura: rgba(150, 168, 215, 0.32);
-  --orb-state-glow: rgba(150, 168, 215, calc(0.1 + 0.3 * var(--orb-glow, 0.6)));
-}
-
-/* 悬停/激活：只做「珠体微放大 + 珠缘提亮」，不用 filter，避免与 backdrop-filter 打架 */
-.mirror-self:hover .ms-orb,
-.mirror-self--active .ms-orb {
+/* 悬停/激活：珠体微放大（穿透到 OrbShell） */
+.mirror-self:hover :deep(.ms-orb),
+.mirror-self--active :deep(.ms-orb) {
   transform: scale(1.06);
 }
-
-.mirror-self:active .ms-orb {
+.mirror-self:active :deep(.ms-orb) {
   transform: scale(0.96);
 }
-
-.mirror-self:hover .ms-rim,
-.mirror-self--active .ms-rim {
+.mirror-self:hover :deep(.ms-rim),
+.mirror-self--active :deep(.ms-rim) {
   box-shadow:
     inset 0 0 0 1.4px rgba(255, 255, 255, 0.38),
     inset 0 0 7px rgba(255, 255, 255, 0.24);
 }
-
-/* 用户导入图片形态 */
-.ms-img {
-  position: absolute;
-  inset: 8%;
-  width: 84%;
-  height: 84%;
-  border-radius: 50%;
-  object-fit: cover;
-  box-shadow: 0 0 16px rgba(190, 214, 245, 0.35);
-}
-
-/* 非玉珠几何形态：内嵌 SVG（晶簇 / 焰 / 种），统一玉光描边 */
-.ms-shape {
-  position: absolute;
-  inset: 14%;
-  width: 72%;
-  height: 72%;
-  filter: drop-shadow(0 0 6px rgba(190, 214, 245, 0.5));
-}
-.ms-shape-fill {
-  fill: var(--orb-tint, rgba(205, 224, 248, 0.85));
-  stroke: rgba(255, 255, 255, 0.55);
-  stroke-width: 1.6;
-  stroke-linejoin: round;
-}
-.ms-shape-line {
-  fill: none;
-  stroke: rgba(255, 255, 255, 0.45);
-  stroke-width: 1.2;
-  stroke-linecap: round;
-}
-
-/* 触碰微光：球心偏下一团淡暖光。静默不可见，hover / 唤出对话时透出并随呼吸明灭。
-   刻意偏下 + 大范围虚化，读作「玉中有光」，不构成瞳孔（幕僚无脸）。 */
-.ms-glow {
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  overflow: hidden;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.45s ease;
-}
-.ms-glow::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background: radial-gradient(
-    ellipse 46% 34% at 52% 63%,
-    rgba(255, 238, 212, 0.44) 0%,
-    rgba(255, 226, 190, 0.16) 44%,
-    rgba(255, 220, 180, 0) 74%
-  );
-  filter: blur(2px);
-  animation: ms-glow-pulse 5.4s ease-in-out infinite;
-}
-.mirror-self:hover .ms-glow,
-.mirror-self--active .ms-glow,
-.ms-orb.active .ms-glow {
+/* 触碰微光：静止由 OrbShell 控，hover / 唤出对话时透出（穿透） */
+.mirror-self:hover :deep(.ms-glow),
+.mirror-self--active :deep(.ms-glow) {
   opacity: 1;
 }
 
-/* 下缘焦散亮弧：光自玻璃底缘汇聚（screen 只加光不减光） */
-.ms-caustic {
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  pointer-events: none;
-  mix-blend-mode: screen;
-  filter: blur(0.6px);
-  background: radial-gradient(
-    ellipse 54% 22% at 50% 91%,
-    rgba(255, 255, 255, 0.62),
-    rgba(255, 255, 255, 0) 72%
-  );
-}
-
-/* 上缘锐高光 + 柔光斑：玻璃第一高光 */
-.ms-spec {
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  pointer-events: none;
-  background:
-    radial-gradient(ellipse 24% 15% at 30% 21%, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0) 72%),
-    radial-gradient(ellipse 38% 20% at 34% 29%, rgba(255, 255, 255, 0.32), rgba(255, 255, 255, 0) 76%);
-}
-
-/* 玻璃厚边环：利落珠缘，任何背景上都能定义轮廓（替代原 ::before 细 rim） */
-.ms-rim {
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  pointer-events: none;
-  box-shadow:
-    inset 0 0 0 1.4px rgba(255, 255, 255, 0.2),
-    inset 0 0 5px rgba(255, 255, 255, 0.13);
-}
-
-/* 外柔光晕：净透琉璃的外晕（色相随时段 --orb-aura，幅度随载体辉光 --orb-glow） */
-.ms-aura {
-  position: absolute;
-  inset: -40%;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle at 50% 50%,
-    var(--orb-aura, rgba(var(--accent-rgb), 0.26)),
-    transparent 68%
-  );
-  pointer-events: none;
-  animation: ms-aura-breathe 7s ease-in-out infinite;
-  will-change: transform, opacity;
-}
-
-/* 游走高光 sheen：玉珠水头（9s 缓扫一次，克制） */
-.ms-orb-sheen {
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  overflow: hidden;
-  pointer-events: none;
-}
-.ms-orb-sheen::after {
-  content: '';
-  position: absolute;
-  top: -60%;
-  left: -60%;
-  width: 220%;
-  height: 220%;
-  background: linear-gradient(
-    115deg,
-    transparent 38%,
-    rgba(255, 255, 255, 0.14) 50%,
-    transparent 62%
-  );
-  transform: translateX(-32%);
-  animation: ms-orb-sheen-sweep 9s ease-in-out infinite;
-  will-change: transform;
-}
-
-@keyframes ms-aura-breathe {
-  0%, 100% { opacity: 0.78; transform: scale(1); }
-  50% { opacity: 1; transform: scale(1.04); }
-}
-@keyframes ms-orb-sheen-sweep {
-  0% { transform: translateX(-32%); }
-  50% { transform: translateX(32%); }
-  100% { transform: translateX(-32%); }
-}
-@keyframes ms-glow-pulse {
-  0%, 100% { opacity: 0.62; }
-  50% { opacity: 1; }
-}
-
-/* ========== 名称（精简：去掉时段标签；静默不显形，hover / 唤出对话时淡入） ========== */
-.ms-name {
-  font-size: 10px;
-  letter-spacing: 2px;
-  color: rgba(255, 255, 255, 0.62);
-  opacity: 0;
-  transition: opacity 0.3s ease, color 0.3s ease;
-}
-.mirror-self:hover .ms-name,
-.mirror-self:focus-visible .ms-name,
-.mirror-self--active .ms-name {
+.mirror-self:hover :deep(.ms-name),
+.mirror-self:focus-visible :deep(.ms-name),
+.mirror-self--active :deep(.ms-name) {
   opacity: 1;
   color: rgba(255, 255, 255, 0.85);
 }
@@ -1261,7 +1029,7 @@ onUnmounted(() => {
   outline: none;
 }
 
-.mirror-self:focus-visible .ms-orb {
+.mirror-self:focus-visible :deep(.ms-orb) {
   outline: 2px solid rgba(var(--accent-rgb), 0.6);
   outline-offset: 3px;
 }
@@ -1284,7 +1052,7 @@ onUnmounted(() => {
   .mirror-self--home-centered {
     --column-offset: 150px;
   }
-  .mirror-self--home-centered .ms-orb {
+  .mirror-self--home-centered :deep(.ms-orb) {
     width: 48px;
     height: 48px;
   }
@@ -1517,19 +1285,7 @@ onUnmounted(() => {
   border-color: rgba(224, 184, 130, 0.5);
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.45), 0 0 18px rgba(212, 165, 116, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.16);
 }
-.meteor-bloom,
-.meteor-flash { animation: ms-bloom 0.6s ease-out; }
-@keyframes ms-bloom {
-  0% { transform: scale(1); filter: brightness(1); }
-  45% { transform: scale(1.12); filter: brightness(1.18) drop-shadow(0 0 14px rgba(212, 165, 116, 0.7)); }
-  100% { transform: scale(1); filter: brightness(1); }
-}
 
-/* 减弱动态：关闭 idle 动画，保留交互态（hover/active 由 transform 即时响应） */
-@media (prefers-reduced-motion: reduce) {
-  .ms-aura,
-  .ms-orb-sheen::after,
-  .ms-glow::after { animation: none; }
-  .ms-orb-sheen::after { transform: translateX(0); }
-}
+
+
 </style>

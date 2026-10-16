@@ -149,14 +149,11 @@
       </div>
     </section>
 
-    <!-- 自我对话档案（INCR-08·镜我：数据背书分析引擎，薄委托层） -->
-    <SelfTalkArchivePanel :talks="talks" />
-
     <!-- 对话主题洞察（INCR-234 补挂载孤儿组件 TopicClusteringPanel：纯 props 驱动，同源 talks 注入） -->
     <TopicClusteringPanel :talks="talks" />
 
     <!-- 人格建模（INCR-236 补挂载孤儿组件 PersonalityModelPanel：风格/价值观/轨迹/报告/预测，同源 talks 注入） -->
-    <PersonalityModelPanel :talks="talks" />
+    <PersonalityModelPanel :dialogues="talksAsDialogues" :talks="talks" />
 
     <!-- 意图反馈学习（INCR-244 补挂载孤儿组件 IntentFeedbackPanel：镜我对话意图学习——反馈总数/修正率/关键词权重/最近反馈，消费 modules/mirror 引擎 useIntentFeedbackLearning，零 props 直驱） -->
     <IntentFeedbackPanel />
@@ -174,7 +171,6 @@ import { useViewEntrance } from '../composables/useViewEntrance'
 import { useStatsStore } from '../stores'
 import { useSelfTalks } from '../modules/self'
 import MirrorSceneCards from '../components/MirrorSceneCards.vue'
-import SelfTalkArchivePanel from '../components/SelfTalkArchivePanel.vue'
 import TopicClusteringPanel from '../components/TopicClusteringPanel.vue'
 import PersonalityModelPanel from '../components/PersonalityModelPanel.vue'
 import IntentFeedbackPanel from '../components/IntentFeedbackPanel.vue'
@@ -184,6 +180,7 @@ import { getIntentRoute, isDirectAction } from '../modules/mirror/intent-launch'
 import { useMirrorToolCards, type MirrorToolCard } from '../modules/mirror'
 import { INTENT_INFO } from '../modules/mirror'
 import type { IntentCategory } from '../modules/mirror/types'
+import type { DialogueEntry } from '../modules/mirror'
 import { navigateToRoom } from '../composables/useRoomNavigation'
 
 const { entranceRef, entranceClass } = useViewEntrance()
@@ -191,6 +188,9 @@ const statsStore = useStatsStore()
 const router = useRouter()
 const { mirrorStats: stats, completedSessions: allSessions, totalFocusMinutes: totalMinutes, todayFocusMinutes: todayMinutes, streakDays, emotionByType, relations } = storeToRefs(statsStore)
 const { talks, loadTalks, addTalk } = useSelfTalks()
+const talksAsDialogues = computed<DialogueEntry[]>(() =>
+  talks.value.map((t) => ({ id: t.id, role: 'user' as const, text: t.text, timestamp: new Date(t.at).getTime() })),
+)
 const talkText = ref('')
 const activeRoom = ref<{ room: string; icon: string; desc: string; value: string; detail?: { label: string; value: string }[] } | null>(null)
 const isRippling = ref(false)
@@ -358,7 +358,7 @@ onMounted(() => { loadTalks() })
   margin: 0 auto;
   /* 左右/顶部内边距交给 RoomLayout 统一内容区，根仅保留底部浮层避让 */
   padding: 0 0 80px;
-  min-height: 100vh;
+  min-height: 100%;
   overflow-y: auto;
   background: transparent;
 }

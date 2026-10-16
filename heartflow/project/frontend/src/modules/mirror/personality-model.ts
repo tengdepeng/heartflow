@@ -883,6 +883,19 @@ export function usePersonalityModel(
   }
 }
 
+/**
+ * 统一人格引擎入口（P2 合并）：合并「状态化历史层」(usePersonalityModel) 与「纯画像分析」(buildPersonalityPortrait)。
+ * 单一人格面板只需调用本组合式，即可同时获得：
+ * - 历史/预测域：styleProfiles/valueProfiles/trajectories/reports/predictions + analyze / predict 动作（持久化 52 周滚动）
+ * - 实时画像域：portrait.computed → overview/styleRows/valueRows/growth/report/vocabulary/evolution/trajectory/insights
+ * 两域共享同一份 getDialogues 数据源，响应式随对话变化重算。
+ */
+export function usePersonality(getDialogues: () => DialogueEntry[]) {
+  const model = usePersonalityModel(getDialogues)
+  const portrait = computed(() => buildPersonalityPortrait(getDialogues()))
+  return { ...model, portrait }
+}
+
 // ============================================================
 // 风格维度计算函数
 // ============================================================
@@ -1552,4 +1565,941 @@ function generatePossiblePaths(
   }
 
   return paths.slice(0, 4)
+}
+// ============================================================
+// 自我认知档案分析（原 self-cognition-analytics.ts，已并入本模块作为统一引擎底层）
+// 纯函数、无存储；为 Portrait 与建模共用；维度枚举与 METAs 复用本模块定义
+// ============================================================
+
+// ============================================================
+// 类型
+// ============================================================
+
+/** 自我认知档案 · 概览 */
+export interface SelfCognitionOverview {
+  /** 全部对话条数（含镜我） */
+  total: number
+  /** 用户发言条数（可分析样本） */
+  userCount: number
+  /** 用户沉淀总字数 */
+  totalWords: number
+  /** 平均每条字数 */
+  avgLength: number
+  /** 覆盖天数 */
+  daySpan: number
+  /** 距最近一次对话天数 */
+  lastActiveDays: number
+  /** 近 7 天用户条数 */
+  recent7: number
+  /** 反思性表达占比 0-1 */
+  reflectRatio: number
+}
+
+/** 风格维度行 */
+export interface StyleDimensionRow {
+  dimension: StyleDimension
+  label: string
+  highLabel: string
+  lowLabel: string
+  score: number
+}
+
+/** 价值观维度行 */
+export interface ValueDimensionRow {
+  dimension: ValueDimension
+  label: string
+  description: string
+  score: number
+  evidence: string[]
+}
+
+/** 成长阶段 */
+export interface SelfCognitionGrowth {
+  phase: GrowthNode['phase']
+  label: string
+  icon: string
+  description: string
+  rationale: string
+}
+
+/** 温和洞察 */
+export interface SelfCognitionInsight {
+  title: string
+  detail: string
+  tone: 'positive' | 'gentle' | 'neutral'
+}
+
+// ============================================================
+// 关键词表（与 personality-model 语义对齐）
+// ============================================================
+
+const STYLE_KEYWORDS: Partial<Record<StyleDimension, string[]>> = {
+  formality: ['您', '请', '谢谢', '感谢', '抱歉', '能否', '是否', '应当', '建议', '烦请'],
+  emotionality: ['开心', '难过', '焦虑', '兴奋', '感动', '喜欢', '爱', '快乐', '幸福', '痛苦', '期待', '害怕', '担心', '棒', '赞'],
+  directness: ['我要', '我想', '我决定', '我不', '直接', '马上', '现在'],
+  reflectiveness: ['反思', '回顾', '为什么', '总结', '复盘', '思考', '觉得', '发现', '意识到', '成长', '收获', '学到'],
+  creativity: ['创造', '想象', '如果', '试试', '新', '有趣', '独特', '创意', '不同'],
+  analytical: ['因为', '所以', '如果', '那么', '首先', '总结', '因此', '分析', '数据', '逻辑', '原因', '结果'],
+  social_warmth: ['谢谢', '辛苦', '加油', '没关系', '一起', '我们', '帮忙', '支持', '陪伴', '关心'],
+}
+
+const VALUE_KEYWORDS: Record<ValueDimension, string[]> = {
+  autonomy: ['自己做', '独立', '自主', '自由', '选择', '决定', '我想', '我要', '不愿意被', '自己决定'],
+  growth: ['学习', '成长', '进步', '提升', '发展', '变得更好', '努力', '练习', '掌握', '理解'],
+  connection: ['朋友', '家人', '关系', '陪伴', '一起', '分享', '交流', '聊天', '理解我', '支持'],
+  contribution: ['帮助', '贡献', '给予', '分享', '支持', '鼓励', '指导', '传授', '影响', '改变'],
+  security: ['安全', '稳定', '保障', '确定', '安心', '放心', '可靠', '控制', '规划', '安排'],
+  pleasure: ['开心', '快乐', '享受', '喜欢', '好吃', '好玩', '有趣', '放松', '娱乐', '美好'],
+  achievement: ['完成', '达成', '目标', '成功', '突破', '超越', '优秀', '第一', '最好', '做到'],
+  authenticity: ['真实', '诚实', '真诚', '自己', '本来', '伪装', '假装', '真实感受', '坦率', '实话'],
+  balance: ['平衡', '休息', '放松', '工作', '生活', '节奏', '调整', '适度', '兼顾', '劳逸'],
+  curiosity: ['为什么', '好奇', '探索', '发现', '了解', '想知道', '试试', '新鲜', '未知', '有趣'],
+}
+
+function userTexts(dialogues: DialogueEntry[]): string[] {
+  return dialogues.filter((d) => d.role === 'user').map((d) => d.text)
+}
+
+function keywordHitCount(texts: string[], keywords: string[]): number {
+  let match = 0
+  for (const t of texts) {
+    for (const kw of keywords) {
+      if (t.includes(kw)) {
+        match++
+        break
+      }
+    }
+  }
+  return match
+}
+
+/** 与 personality-model 一致的评分：按命中比例适度放大并封顶 1 */
+function scoreFromHits(textsLen: number, hits: number): number {
+  if (textsLen === 0) return 0
+  return Math.min(1, hits / (textsLen * 0.3))
+}
+
+// ============================================================
+// 概览
+// ============================================================
+
+export function selfCognitionOverview(
+  dialogues: DialogueEntry[],
+  now: Date = new Date(),
+): SelfCognitionOverview {
+  const user = dialogues.filter((d) => d.role === 'user')
+  const totalWords = user.reduce((s, d) => s + d.text.length, 0)
+
+  let daySpan = 0
+  let lastActiveDays = 0
+  if (user.length > 0) {
+    const timestamps = user.map((d) => d.timestamp)
+    const minTs = Math.min(...timestamps)
+    const maxTs = Math.max(...timestamps)
+    daySpan = Math.max(1, Math.round((maxTs - minTs) / 86400000) + 1)
+    lastActiveDays = Math.max(0, Math.round((now.getTime() - maxTs) / 86400000))
+  }
+
+  const recent7 = user.filter((d) => now.getTime() - d.timestamp <= 7 * 86400000).length
+
+  const reflectWords = STYLE_KEYWORDS.reflectiveness ?? []
+  const reflectRatio = user.length
+    ? Math.min(1, keywordHitCount(user.map((d) => d.text), reflectWords) / user.length)
+    : 0
+
+  return {
+    total: dialogues.length,
+    userCount: user.length,
+    totalWords,
+    avgLength: user.length ? Math.round(totalWords / user.length) : 0,
+    daySpan,
+    lastActiveDays,
+    recent7,
+    reflectRatio,
+  }
+}
+
+// ============================================================
+// 人格风格
+// ============================================================
+
+export function selfCognitionStyle(dialogues: DialogueEntry[]): StyleDimensionRow[] {
+  const texts = userTexts(dialogues)
+  const n = texts.length
+
+  const rows: StyleDimensionRow[] = (Object.keys(STYLE_DIMENSION_META) as StyleDimension[]).map(
+    (dimension) => {
+      const meta = STYLE_DIMENSION_META[dimension]
+      let score: number
+      if (dimension === 'conciseness') {
+        score = n ? Math.min(1, texts.filter((t) => t.length < 30).length / n) : 0
+      } else {
+        score = scoreFromHits(n, keywordHitCount(texts, STYLE_KEYWORDS[dimension] ?? []))
+      }
+      return {
+        dimension,
+        label: meta.label,
+        highLabel: meta.highLabel,
+        lowLabel: meta.lowLabel,
+        score,
+      }
+    },
+  )
+
+  return rows.sort((a, b) => b.score - a.score)
+}
+
+// ============================================================
+// 价值观取向
+// ============================================================
+
+export function selfCognitionValues(dialogues: DialogueEntry[]): ValueDimensionRow[] {
+  const texts = userTexts(dialogues)
+  const n = texts.length
+
+  const rows: ValueDimensionRow[] = (Object.keys(VALUE_DIMENSION_META) as ValueDimension[]).map(
+    (dimension) => {
+      const meta = VALUE_DIMENSION_META[dimension]
+      const keywords = VALUE_KEYWORDS[dimension]
+
+      let hits = 0
+      const evidence: string[] = []
+      for (const t of texts) {
+        for (const kw of keywords) {
+          if (t.includes(kw)) {
+            hits++
+            if (evidence.length < 4 && t.length > 10) {
+              evidence.push(t.slice(0, 46) + (t.length > 46 ? '…' : ''))
+            }
+            break
+          }
+        }
+      }
+
+      return {
+        dimension,
+        label: meta.label,
+        description: meta.description,
+        score: scoreFromHits(n, hits),
+        evidence,
+      }
+    },
+  )
+
+  return rows
+    .filter((r) => r.score > 0)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 3)
+}
+
+// ============================================================
+// 成长阶段
+// ============================================================
+
+export function selfCognitionGrowth(
+  dialogues: DialogueEntry[],
+  overview?: SelfCognitionOverview,
+): SelfCognitionGrowth | null {
+  const user = dialogues.filter((d) => d.role === 'user')
+  if (user.length === 0) return null
+
+  const ov = overview ?? selfCognitionOverview(dialogues)
+  const reflect = ov.reflectRatio
+
+  let phase: GrowthNode['phase']
+  if (ov.daySpan < 7 || user.length < 8) {
+    phase = 'initial'
+  } else if (reflect >= 0.35 || ov.daySpan >= 90) {
+    phase = 'transformation'
+  } else if (ov.daySpan >= 30) {
+    phase = 'consolidation'
+  } else {
+    phase = 'exploration'
+  }
+
+  const meta = GROWTH_PHASE_META[phase]
+  const rationale = `基于 ${ov.daySpan} 天跨度 · ${user.length} 次留声 · 反思表达占比 ${Math.round(reflect * 100)}%`
+
+  return {
+    phase,
+    label: meta.label,
+    icon: meta.icon,
+    description: meta.description,
+    rationale,
+  }
+}
+
+// ============================================================
+// 温和洞察
+// ============================================================
+
+export function selfCognitionInsights(
+  dialogues: DialogueEntry[],
+  overview?: SelfCognitionOverview,
+  styleRows?: StyleDimensionRow[],
+): SelfCognitionInsight[] {
+  const ov = overview ?? selfCognitionOverview(dialogues)
+  const styles = styleRows ?? selfCognitionStyle(dialogues)
+  const insights: SelfCognitionInsight[] = []
+
+  const topStyle = styles[0]
+  if (topStyle && topStyle.score >= 0.35) {
+    insights.push({
+      title: `你倾向于「${topStyle.highLabel}」的沟通风格`,
+      detail: `在 ${ov.userCount} 次留声中，「${topStyle.label}」维度最为凸显，说明你习惯${topStyle.highLabel === '精简' ? '提炼要点、言简意赅' : '以这个方式组织自己的表达'}。`,
+      tone: 'positive',
+    })
+  }
+
+  if (ov.daySpan >= 14) {
+    insights.push({
+      title: '你拥有持续的自我对话习惯',
+      detail: `画像跨度覆盖 ${ov.daySpan} 天，这是一段可被回溯的自我认知积累，值得珍视。`,
+      tone: 'positive',
+    })
+  }
+
+  if (ov.reflectRatio >= 0.3) {
+    insights.push({
+      title: '你时常向内反思',
+      detail: `反思性表达占比达 ${Math.round(ov.reflectRatio * 100)}%，向内观照是你成长的重要养料。`,
+      tone: 'positive',
+    })
+  }
+
+  if (ov.userCount < 8 || topStyle.score < 0.35) {
+    insights.push({
+      title: '档案仍在生长',
+      detail: `目前仅有 ${ov.userCount} 次留声，更多对话会让你的人格画像更加鲜明立体。`,
+      tone: 'gentle',
+    })
+  }
+
+  if (insights.length === 0) {
+    insights.push({
+      title: '等待第一道倒影',
+      detail: '与镜我聊聊此刻的感受，第一抹自我认知便会开始显影。',
+      tone: 'neutral',
+    })
+  }
+
+  return insights.slice(0, 3)
+}
+// ============================================================
+// 人格画像深度分析（原 personality-portrait-analytics.ts，已并入本模块作为统一引擎聚合层）
+// 在自我认知档案之上产出：报告六维 · 词汇/句式 · 演化 · 轨迹 · 洞察；复用本模块维度 METAs 与基函数
+// ============================================================
+
+// ============================================================
+// 类型
+// ============================================================
+
+/** 自我认知报告 · 六维条目 */
+export interface PortraitReportDimension {
+  key: 'strengths' | 'growth_areas' | 'patterns' | 'blind_spots' | 'potentials' | 'needs'
+  label: string
+  content: string
+  confidence: number
+}
+
+/** 自我认知报告 */
+export interface PortraitReport {
+  summary: string
+  dimensions: PortraitReportDimension[]
+  recommendations: string[]
+}
+
+/** 高频词 */
+export interface PortraitWord {
+  word: string
+  count: number
+}
+
+/** 常用句式 */
+export interface PortraitPattern {
+  pattern: string
+  frequency: number
+}
+
+/** 常用词汇 / 句式 */
+export interface PortraitVocabulary {
+  words: PortraitWord[]
+  patterns: PortraitPattern[]
+}
+
+/** 单维演化方向 */
+export interface EvolutionDimensionChange {
+  dimension: StyleDimension
+  label: string
+  current: number
+  direction: 'increasing' | 'decreasing' | 'stable'
+}
+
+/** 可能的发展路径 */
+export interface PortraitPath {
+  label: string
+  description: string
+  probability: number
+}
+
+/** 演化趋势 */
+export interface PortraitEvolution {
+  styleChanges: EvolutionDimensionChange[]
+  possiblePaths: PortraitPath[]
+  overallConfidence: number
+  basis: string[]
+}
+
+/** 成长轨迹节点 */
+export interface PortraitTrajectoryNode {
+  date: string
+  phase: GrowthNode['phase']
+  phaseLabel: string
+  keyEvents: string[]
+}
+
+/** 成长轨迹 */
+export interface PortraitTrajectory {
+  nodes: PortraitTrajectoryNode[]
+  startDate: string
+  lastDate: string
+  totalChange: number
+  stabilityScore: number
+  turningPointCount: number
+  sampleSize: number
+}
+
+/** 温和洞察 */
+export interface PortraitInsight {
+  title: string
+  detail: string
+  tone: 'positive' | 'gentle' | 'neutral'
+}
+
+/** 完整人格画像 */
+export interface PersonalityPortrait {
+  overview: SelfCognitionOverview
+  styleRows: StyleDimensionRow[]
+  valueRows: ValueDimensionRow[]
+  growth: SelfCognitionGrowth | null
+  report: PortraitReport
+  vocabulary: PortraitVocabulary
+  evolution: PortraitEvolution
+  trajectory: PortraitTrajectory | null
+  insights: PortraitInsight[]
+}
+
+// ============================================================
+// 工具
+// ============================================================
+
+
+function userDialogues(dialogues: DialogueEntry[]): DialogueEntry[] {
+  return dialogues.filter((d) => d.role === 'user')
+}
+
+/** 前一分/后一分 字典：前半段 vs 后半段 */
+function splitHalf<T>(arr: T[]): [T[], T[]] {
+  const half = Math.floor(arr.length / 2)
+  return [arr.slice(0, half), arr.slice(half)]
+}
+
+/** 情感等面向的风格关键词（复用于方向趋势） */
+const DIRECT_STYLE_KEYWORDS: Partial<Record<StyleDimension, string[]>> = {
+  formality: ['您', '请', '谢谢', '感谢', '抱歉', '能否', '是否', '应当', '建议', '烦请'],
+  emotionality: ['开心', '难过', '焦虑', '兴奋', '感动', '喜欢', '爱', '快乐', '幸福', '期待', '担心', '棒', '赞'],
+  directness: ['我要', '我想', '我决定', '我不', '直接', '马上', '现在'],
+  reflectiveness: ['反思', '回顾', '为什么', '总结', '复盘', '思考', '觉得', '意识到', '成长', '收获'],
+  creativity: ['创造', '想象', '如果', '试试', '新', '有趣', '独特', '创意', '不同'],
+  analytical: ['因为', '所以', '那么', '首先', '总结', '因此', '分析', '数据', '逻辑', '原因', '结果'],
+  social_warmth: ['谢谢', '辛苦', '加油', '没关系', '一起', '我们', '帮忙', '支持', '陪伴', '关心'],
+}
+
+/** 停用词（2-gram 词汇提取） */
+const PORTRAIT_STOP_WORDS = new Set([
+  '的', '了', '是', '在', '我', '有', '和', '就', '不', '人', '都', '一',
+  '一个', '上', '也', '很', '到', '说', '要', '去', '你', '会', '着',
+  '没有', '看', '好', '自己', '这', '他', '她', '它', '们', '那', '些',
+  '什么', '怎么', '如何', '为什么', '因为', '所以', '但是', '虽然',
+  '可以', '这个', '那个', '如果', '还是', '已经', '而且', '不过',
+  '吗', '呢', '啊', '哦', '嗯', '嘛',
+])
+
+// ============================================================
+// 常用词汇 / 句式
+// ============================================================
+
+export function portraitVocabulary(
+  dialogues: DialogueEntry[],
+  options: { wordLimit?: number; patternLimit?: number } = {},
+): PortraitVocabulary {
+  const { wordLimit = 12, patternLimit = 6 } = options
+  const texts = userTexts(dialogues)
+  const freq = new Map<string, number>()
+  const cleaned = texts.map((t) =>
+    t.replace(/[，。！？；：、""''（）【】《》\s,.!?;:'"()[\]{}<>]/g, ' '),
+  )
+  for (const c of cleaned) {
+    const chars = c.split('')
+    for (let i = 0; i < chars.length - 1; i++) {
+      const bigram = chars[i] + chars[i + 1]
+      if (bigram.trim().length === 2 && !PORTRAIT_STOP_WORDS.has(bigram)) {
+        freq.set(bigram, (freq.get(bigram) || 0) + 1)
+      }
+    }
+  }
+  const words = Array.from(freq.entries())
+    .sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1))
+    .slice(0, wordLimit)
+    .map(([word, count]) => ({ word, count }))
+
+  const patternsMap: Record<string, number> = {}
+  for (const t of texts) {
+    if (t.includes('我觉得')) patternsMap['我觉得…'] = (patternsMap['我觉得…'] || 0) + 1
+    if (t.includes('为什么')) patternsMap['为什么…？'] = (patternsMap['为什么…？'] || 0) + 1
+    if (t.includes('我想')) patternsMap['我想…'] = (patternsMap['我想…'] || 0) + 1
+    if (t.includes('今天')) patternsMap['今天…'] = (patternsMap['今天…'] || 0) + 1
+    if (t.includes('最近')) patternsMap['最近…'] = (patternsMap['最近…'] || 0) + 1
+    if (t.includes('能不能')) patternsMap['能不能…？'] = (patternsMap['能不能…？'] || 0) + 1
+    if (t.includes('如何')) patternsMap['如何…？'] = (patternsMap['如何…？'] || 0) + 1
+    if (t.trim().endsWith('吗')) patternsMap['…吗？'] = (patternsMap['…吗？'] || 0) + 1
+    if (t.trim().endsWith('吧')) patternsMap['…吧'] = (patternsMap['…吧'] || 0) + 1
+  }
+  const n = Math.max(1, texts.length)
+  const patterns = Object.entries(patternsMap)
+    .map(([pattern, frequency]) => ({ pattern, frequency: frequency / n }))
+    .sort((a, b) => b.frequency - a.frequency)
+    .slice(0, patternLimit)
+
+  return { words, patterns }
+}
+
+// ============================================================
+// 自我认知报告（六维）
+// ============================================================
+
+export function portraitCognitiveReport(
+  dialogues: DialogueEntry[],
+  styleRows?: StyleDimensionRow[],
+  valueRows?: ValueDimensionRow[],
+  growth?: SelfCognitionGrowth | null,
+): PortraitReport {
+  const styles = styleRows ?? selfCognitionStyle(dialogues)
+  const valuesAll = selfCognitionValues(dialogues)
+  const values = valueRows && valueRows.length ? valueRows : valuesAll
+  const growthPhase = growth ?? selfCognitionGrowth(dialogues)
+  const user = userTexts(dialogues)
+
+  const topStyles = styles.slice(0, 2).map((s) => s.label)
+  const risingStyles = styles.slice(2, 4).map((s) => s.label)
+  const lowStyles = [...styles].reverse().slice(0, 2).map((s) => s.label)
+  const coreValues = values.slice(0, 2).map((v) => v.label)
+
+  const summary =
+    user.length > 0
+      ? `你是一个偏好「${topStyles.join('、') || '多元表达'}」的沟通者，核心价值观围绕「${coreValues.join('、') || '自我成长'}」。${growthPhase ? `当前处于${growthPhase.label}。` : '人格画像正在生长。'}`
+      : '等待第一道倒影，你的深度画像将在对话中逐渐显影。'
+
+  const dimensions: PortraitReportDimension[] = [
+    {
+      key: 'strengths',
+      label: '核心优势',
+      content:
+        topStyles.length > 0
+          ? `你在「${topStyles.join('、')}」等风格维度上表现突出，配合「${coreValues.join('、')}」的价值观，构筑起你独特的自我表达质感。`
+          : '正在积累足够的对话样本，特质优势将逐步显影。',
+      confidence: 0.82,
+    },
+    {
+      key: 'growth_areas',
+      label: '成长空间',
+      content:
+        lowStyles.length > 0
+          ? `「${lowStyles.join('、')}」等维度目前尚浅，是你未来可尝试拓展、丰富自我认知的方向。`
+          : '各维度仍在待样本沉淀，成长空间尚未定型。',
+      confidence: 0.72,
+    },
+    {
+      key: 'patterns',
+      label: '行为模式',
+      content: buildPatternsContent(user),
+      confidence: 0.8,
+    },
+    {
+      key: 'blind_spots',
+      label: '潜在盲点',
+      content: buildBlindSpotsContent(styles),
+      confidence: 0.6,
+    },
+    {
+      key: 'potentials',
+      label: '发展潜力',
+      content:
+        risingStyles.length > 0
+          ? `「${risingStyles.join('、')}」等维度展现出可观的进阶空间，持续投入将撬动更立体的自我认知。`
+          : '你的特质分布尚在发展，潜力将随对话增多逐步浮现。',
+      confidence: 0.7,
+    },
+    {
+      key: 'needs',
+      label: '核心需求',
+      content:
+        coreValues.length > 0
+          ? `你的表达深层指向「${coreValues.join('、')}」等价值需求，在生活中有意识地满足它们，会带来更踏实的内在满足。`
+          : '更多对话将帮助你厘清真正看重的东西。',
+      confidence: 0.78,
+    },
+  ]
+
+  const recommendations = buildRecommendations(styles, growthPhase)
+
+  return { summary, dimensions, recommendations }
+}
+
+function buildPatternsContent(texts: string[]): string {
+  if (texts.length === 0) return '尚无足够语料来识别你的惯用句式。'
+  const checks: [string, string][] = [
+    ['我觉得', '习惯先表达主观立场，「我觉得…」式的内省开场'],
+    ['为什么', '偏爱追问原因，带有「为什么…？」的探究惯性'],
+    ['最近', '常以「最近…」开启对近况的回望'],
+    ['我想', '惯用「我想…」来表达意向与计划'],
+  ]
+  const hits = checks.filter(([kw]) => texts.some((t) => t.includes(kw))).map(([, desc]) => desc)
+  return hits.length > 0
+    ? hits.slice(0, 2).join('；') + '。'
+    : '句式偏好尚在显影，更多对话会让你的惯用表达浮现。'
+}
+
+function buildBlindSpotsContent(styles: StyleDimensionRow[]): string {
+  const byDim = new Map(styles.map((s) => [s.dimension, s.score]))
+  const blind: string[] = []
+  const emotionality = byDim.get('emotionality') ?? 0.5
+  const directness = byDim.get('directness') ?? 0.5
+  const socialWarmth = byDim.get('social_warmth') ?? 0.5
+  if (emotionality < 0.3) blind.push('情感表达的克制，可能让他人不易感知你的真实感受')
+  if (directness < 0.3) blind.push('委婉的表达方式，有时可能让沟通节奏偏慢')
+  if (socialWarmth < 0.3) blind.push('偏冷静的社交温度，可能无意间拉远与人的距离')
+  return blind.length > 0 ? blind.slice(0, 2).join('；') + '。' : '暂未发现明显的表达盲点，保持这份自省便足够敏锐。'
+}
+
+function buildRecommendations(
+  styles: StyleDimensionRow[],
+  growth: SelfCognitionGrowth | null,
+): string[] {
+  const recs: string[] = []
+  const byDim = new Map(styles.map((s) => [s.dimension, s.score]))
+  if ((byDim.get('reflectiveness') ?? 0.5) < 0.4) recs.push('尝试定期复盘，把每日的思绪沉淀成可回溯的线索')
+  if ((byDim.get('emotionality') ?? 0.5) < 0.4) recs.push('练习更开放地表达情感，让周围人走近你的内心')
+  if ((byDim.get('social_warmth') ?? 0.5) < 0.4) recs.push('多给出温暖的回应与鼓励，让连接自然生长')
+  if (growth && growth.phase === 'initial') recs.push('保持轻松对话频率，样本越多，画像越立体')
+  if (recs.length === 0) recs.push('维持这份自我探索的节奏，你的成长轨迹很健康')
+  return recs.slice(0, 4)
+}
+
+// ============================================================
+// 演化趋势
+// ============================================================
+
+export function portraitEvolution(
+  dialogues: DialogueEntry[],
+  styleRows?: StyleDimensionRow[],
+): PortraitEvolution {
+  const users = userDialogues(dialogues)
+  const [earlier, later] = splitHalf(users)
+  const styles = styleRows ?? selfCognitionStyle(dialogues)
+  const byDim = new Map(styles.map((s) => [s.dimension, s.score]))
+
+  const styleChanges: EvolutionDimensionChange[] = (Object.keys(STYLE_DIMENSION_META) as StyleDimension[]).map(
+    (dimension) => {
+      const current = byDim.get(dimension) ?? 0
+      const kw = DIRECT_STYLE_KEYWORDS[dimension] ?? []
+      const earlyScore = ratioHits(earlier.map((d) => d.text), kw)
+      const laterScore = ratioHits(later.map((d) => d.text), kw)
+      const delta = later.length >= 2 && earlier.length >= 2 ? laterScore - earlyScore : 0
+      const direction: EvolutionDimensionChange['direction'] =
+        delta > 0.06 ? 'increasing' : delta < -0.06 ? 'decreasing' : 'stable'
+      return {
+        dimension,
+        label: STYLE_DIMENSION_META[dimension].label,
+        current: round2(current),
+        direction,
+      }
+    },
+  )
+
+  const possiblePaths = buildPossiblePaths(styleChanges)
+  const clearChanges = styleChanges.filter((c) => c.direction !== 'stable').length
+  const overallConfidence = Math.min(1, round2(0.35 + clearChanges * 0.06 + Math.min(0.2, users.length / 250)))
+  const basis: string[] = [
+    `基于 ${Math.max(users.length, 0)} 条用户留声`,
+    `横跨 ${styleChanges.length} 个风格维度`,
+  ]
+
+  return { styleChanges, possiblePaths, overallConfidence, basis }
+}
+
+function ratioHits(texts: string[], keywords: string[]): number {
+  if (texts.length === 0 || keywords.length === 0) return 0
+  let hits = 0
+  for (const t of texts) {
+    for (const kw of keywords) {
+      if (t.includes(kw)) {
+        hits++
+        break
+      }
+    }
+  }
+  return hits / texts.length
+}
+
+function buildPossiblePaths(changes: EvolutionDimensionChange[]): PortraitPath[] {
+  const inc = new Set(changes.filter((c) => c.direction === 'increasing').map((c) => c.dimension))
+  const paths: PortraitPath[] = []
+  if (inc.has('reflectiveness')) {
+    paths.push({ label: '深度内省之路', description: '反思倾向持续攀升，可能发展出更细腻的自我洞察，并乐于向他人输出沉淀。', probability: 0.6 })
+  }
+  if (inc.has('creativity')) {
+    paths.push({ label: '创意表达之路', description: '创造力水涨船高，你或将在创作与表达中找到更鲜明的个人风格。', probability: 0.5 })
+  }
+  if (inc.has('social_warmth')) {
+    paths.push({ label: '温暖连接之路', description: '社交温度渐暖，人际关系的深度与支持感将持续加厚。', probability: 0.55 })
+  }
+  if (inc.has('analytical')) {
+    paths.push({ label: '理性梳理之路', description: '分析性增强，你正逐步把纷杂的信息梳理成清晰的逻辑脉络。', probability: 0.5 })
+  }
+  if (paths.length === 0) {
+    paths.push({ label: '多元探索之路', description: '各维度均衡发展，保持开放心态，画像将在持续的对话中自适应生长。', probability: 0.6 })
+  }
+  return paths.slice(0, 4)
+}
+
+// ============================================================
+// 成长轨迹
+// ============================================================
+
+export function portraitTrajectory(
+  dialogues: DialogueEntry[],
+  options: { intervalDays?: number } = {},
+): PortraitTrajectory | null {
+  const { intervalDays = 7 } = options
+  const users = userDialogues(dialogues).slice().sort((a, b) => a.timestamp - b.timestamp)
+  if (users.length < 8) return null
+
+  const dates = Array.from(new Set(users.map((d) => dayKey(d.timestamp)))).sort()
+  if (dates.length < 2) return null
+
+  const nodes: PortraitTrajectoryNode[] = []
+  const sampled: { date: string; texts: string[] }[] = []
+
+  for (let i = 0; i < dates.length; i += intervalDays) {
+    const date = dates[i]
+    const slice = users.filter((d) => dayKey(d.timestamp) <= date)
+    const sliceTexts = slice.map((d) => d.text)
+    if (sliceTexts.length < 4) continue
+
+    const phase = trajectoryPhase(i, dates.length, sliceTexts)
+    const keyEvents = detectSliceEvents(sliceTexts, slice.length)
+    nodes.push({
+      date,
+      phase,
+      phaseLabel: GROWTH_PHASE_META[phase].label,
+      keyEvents,
+    })
+    sampled.push({ date, texts: sliceTexts })
+  }
+
+  if (nodes.length < 2) return null
+
+  const first = sampled[0]
+  const last = sampled[sampled.length - 1]
+  const firstScores = dimsFromTexts(first.texts)
+  const lastScores = dimsFromTexts(last.texts)
+  const dims = Object.keys(firstScores) as StyleDimension[]
+  const totalChange = dims.reduce((s, dim) => s + Math.abs(lastScores[dim] - firstScores[dim]), 0) / dims.length
+
+  const stabilityScore = sampledStability(sampled)
+
+  let turningPointCount = 0
+  for (let i = 1; i < sampled.length - 1; i++) {
+    const prevDiff = nodeDiff(sampled[i - 1], sampled[i])
+    const nextDiff = nodeDiff(sampled[i], sampled[i + 1])
+    if (prevDiff > 0.15 && nextDiff < 0.08) turningPointCount++
+  }
+
+  return {
+    nodes,
+    startDate: first.date,
+    lastDate: last.date,
+    totalChange: round2(totalChange),
+    stabilityScore: round2(stabilityScore),
+    turningPointCount,
+    sampleSize: users.length,
+  }
+}
+
+function dayKey(ts: number): string {
+  return getLocalDateKey(new Date(ts))
+}
+
+function trajectoryPhase(
+  index: number,
+  totalDates: number,
+  sliceTexts: string[],
+): GrowthNode['phase'] {
+  const ratio = index / Math.max(1, totalDates - 1)
+  if (ratio < 0.15) return 'initial'
+  if (ratio < 0.4) return 'exploration'
+  if (ratio < 0.7) return 'consolidation'
+  const transformed = sliceTexts.some((t) => t.includes('改变') || t.includes('突破') || t.includes('新的'))
+  return transformed ? 'transformation' : 'integration'
+}
+
+function detectSliceEvents(texts: string[], count: number): string[] {
+  const events: string[] = []
+  if (count > 10) events.push(`对话活跃期 (${count} 条)`)
+  if (texts.filter((t) => t.includes('反思') || t.includes('思考') || t.includes('总结')).length > 3) {
+    events.push('深度反思期')
+  }
+  return events.slice(0, 2)
+}
+
+function dimsFromTexts(texts: string[]): Record<StyleDimension, number> {
+  const rows = Object.keys(STYLE_DIMENSION_META) as StyleDimension[]
+  const out = {} as Record<StyleDimension, number>
+  for (const dim of rows) {
+    const kw = DIRECT_STYLE_KEYWORDS[dim] ?? []
+    out[dim] = round2(texts.length && kw.length ? ratioHits(texts, kw) * 1.2 : ratioHits(texts, kw))
+  }
+  if (texts.length) out.conciseness = round2(Math.min(1, texts.filter((t) => t.length < 30).length / texts.length))
+  return out
+}
+
+function nodeDiff(a: { texts: string[] }, b: { texts: string[] }): number {
+  const sa = dimsFromTexts(a.texts)
+  const sb = dimsFromTexts(b.texts)
+  const dims = Object.keys(sa) as StyleDimension[]
+  return dims.reduce((s, dim) => s + Math.abs(sb[dim] - sa[dim]), 0) / dims.length
+}
+
+function sampledStability(sampled: { texts: string[] }[]): number {
+  const dims = Object.keys(STYLE_DIMENSION_META) as StyleDimension[]
+  const dimVals = new Map<StyleDimension, number[]>()
+  for (const dim of dims) dimVals.set(dim, [])
+  for (const s of sampled) {
+    const scores = dimsFromTexts(s.texts)
+    for (const dim of dims) dimVals.get(dim)!.push(scores[dim])
+  }
+  const variances: number[] = []
+  for (const dim of dims) {
+    const arr = dimVals.get(dim)!
+    const mean = arr.reduce((a, b) => a + b, 0) / arr.length
+    variances.push(arr.reduce((a, b) => a + (b - mean) ** 2, 0) / arr.length)
+  }
+  const meanVariance = variances.reduce((a, b) => a + b, 0) / variances.length
+  return Math.max(0, Math.min(1, 1 - meanVariance * 2))
+}
+
+// ============================================================
+// 温和洞察
+// ============================================================
+
+export function portraitInsights(
+  dialogues: DialogueEntry[],
+  options: {
+    overview?: SelfCognitionOverview
+    styleRows?: StyleDimensionRow[]
+    trajectory?: PortraitTrajectory | null
+    report?: PortraitReport
+  } = {},
+): PortraitInsight[] {
+  const ov = options.overview ?? selfCognitionOverview(dialogues)
+  const styles = options.styleRows ?? selfCognitionStyle(dialogues)
+  const trajectory = options.trajectory ?? portraitTrajectory(dialogues)
+  const insights: PortraitInsight[] = []
+
+  const topStyle = styles[0]
+  if (topStyle && topStyle.score >= 0.3) {
+    insights.push({
+      title: `主导风格：「${topStyle.label}」`,
+      detail: `在 ${ov.userCount} 次留声中，「${topStyle.label}」维度最具辨识度，它正默默塑造你表达的气口。`,
+      tone: 'positive',
+    })
+  }
+
+  if (ov.daySpan >= 14) {
+    insights.push({
+      title: '一段被静置的自我积累',
+      detail: `画像覆盖 ${ov.daySpan} 天，足够让改变被看见、被比较。`,
+      tone: 'positive',
+    })
+  }
+
+  if (trajectory && trajectory.stabilityScore >= 0.7) {
+    insights.push({
+      title: '核心特质相对稳定',
+      detail: `成长稳定性 ${Math.round(trajectory.stabilityScore * 100)}%，你的主干特质清晰而可依靠。`,
+      tone: 'positive',
+    })
+  } else if (trajectory && trajectory.totalChange > 0.15) {
+    insights.push({
+      title: '正处在多变的生长期',
+      detail: `轨迹总变化量超 ${Math.round(trajectory.totalChange * 100)}%，允许自己在过渡中试探多种面貌。`,
+      tone: 'gentle',
+    })
+  }
+
+  if (ov.reflectRatio >= 0.3) {
+    insights.push({
+      title: '向内观照已成习惯',
+      detail: `反思性表达占比 ${Math.round(ov.reflectRatio * 100)}%，向内走的这段路，是你成长的沃土。`,
+      tone: 'positive',
+    })
+  }
+
+  if (ov.userCount < 8 || !topStyle || topStyle.score < 0.3) {
+    insights.push({
+      title: '画像仍在显影',
+      detail: `目前仅 ${ov.userCount} 次留声，不妨多与镜我聊聊，让人格画像逐渐鲜活立体。`,
+      tone: 'gentle',
+    })
+  }
+
+  if (insights.length === 0) {
+    insights.push({
+      title: '等待第一道倒影',
+      detail: '与镜我聊聊此刻的感受，第一抹人格画像便会开始显影。',
+      tone: 'neutral',
+    })
+  }
+
+  return insights.slice(0, 3)
+}
+
+// ============================================================
+// 聚合
+// ============================================================
+
+export function buildPersonalityPortrait(
+  dialogues: DialogueEntry[],
+  now: Date = new Date(),
+): PersonalityPortrait {
+  const overview = selfCognitionOverview(dialogues, now)
+  const styleRows = selfCognitionStyle(dialogues)
+  const valueRows = selfCognitionValues(dialogues)
+  const growth = selfCognitionGrowth(dialogues, overview)
+  const report = portraitCognitiveReport(dialogues, styleRows, valueRows, growth)
+  const vocabulary = portraitVocabulary(dialogues)
+  const evolution = portraitEvolution(dialogues, styleRows)
+  const trajectory = portraitTrajectory(dialogues)
+  const insights = portraitInsights(dialogues, { overview, styleRows, trajectory, report })
+
+  return { overview, styleRows, valueRows, growth, report, vocabulary, evolution, trajectory, insights }
+}
+
+// ============================================================
+// 数值工具
+// ============================================================
+
+function round2(n: number): number {
+  return Math.round(n * 100) / 100
 }

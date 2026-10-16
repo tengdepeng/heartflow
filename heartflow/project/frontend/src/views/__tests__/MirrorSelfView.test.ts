@@ -73,96 +73,78 @@ describe('MirrorSelfView 镜我独立路由', () => {
   })
 })
 
-describe('集成：人格画像面板', () => {
-  beforeEach(() => {
-    removeKV(SESSIONS_KEY)
-  })
-
-  it('无对话时渲染待显影空态', async () => {
-    const wrapper = await createWrapper()
-    const pcp = wrapper.find('.pcp-panel')
-    expect(pcp.exists()).toBe(true)
-    expect(pcp.find('.pcp-title').text()).toContain('人格画像')
-    expect(pcp.find('.pcp-badge-neutral').text()).toBe('待显影')
-    expect(pcp.text()).toContain('深度画像会在一次次对话中逐渐显影')
-  })
-
-  it('有对话时渲染自我认知报告与常用词汇', async () => {
-    seedSessions()
-    const wrapper = await createWrapper()
-    const pcp = wrapper.find('.pcp-panel')
-    expect(pcp.find('.pcp-badge-neutral').exists()).toBe(false)
-    expect(pcp.text()).toContain('自我认知报告')
-    expect(pcp.find('.pcp-summary').exists()).toBe(true)
-    expect(pcp.text()).toContain('常用词汇与句式')
-    expect(pcp.text()).toContain('演化趋势')
-    expect(pcp.findAll('.pcp-insight').length).toBeGreaterThan(0)
-  })
-
-  it('对话样本不足时成长轨迹显示沉淀引导', async () => {
-    seedSessions()
-    const wrapper = await createWrapper()
-    const pcp = wrapper.find('.pcp-panel')
-    expect(pcp.text()).toContain('成长轨迹')
-    expect(pcp.text()).toContain('沉淀足够的时间跨度后，这里将呈现你的成长轨迹')
-  })
-
-  it('清理后恢复待显影空态（无跨用例污染）', async () => {
-    // 上一个用例已清理；再次挂载应回到空态
-    const wrapper = await createWrapper()
-    const pcp = wrapper.find('.pcp-panel')
-    expect(pcp.find('.pcp-badge-neutral').text()).toBe('待显影')
-  })
-})
-
-describe('集成：自我认知档案面板', () => {
+// ============================================================
+// 集成：人格建模面板（P3+P4 合并后单一面板）
+// 原 PersonalityPortraitPanel（人格画像）与 PersonalityArchivePanel（自我认知档案）
+// 已并入统一 PersonalityModelPanel，镜我页仅挂一个面板；概览/风格/价值观/成长阶段/
+// 洞察等统一由 model.portrait 提供（实时），快照仅作补充。断言避开写死数量。
+// ============================================================
+describe('集成：人格建模面板（合并后单一面板）', () => {
   beforeEach(() => {
     removeKV(SESSIONS_KEY)
   })
 
   it('无对话时渲染空态引导', async () => {
     const wrapper = await createWrapper()
-    const pac = wrapper.find('.pac-panel')
-    expect(pac.exists()).toBe(true)
-    expect(pac.find('.pac-title').text()).toContain('自我认知档案')
-    expect(pac.find('.pac-empty').text()).toContain('与镜我深度对话')
+    const pmp = wrapper.find('.pmp-panel')
+    expect(pmp.exists()).toBe(true)
+    expect(pmp.text()).toContain('人格建模')
+    expect(pmp.text()).toContain('暂无人格画像')
   })
 
-  it('有对话时渲染概览四格与人格风格', async () => {
+  it('有对话时渲染概览四格（并入的原档案面板概览）', async () => {
     seedSessions()
     const wrapper = await createWrapper()
-    const pac = wrapper.find('.pac-panel')
-    expect(pac.find('.pac-empty').exists()).toBe(false)
-    expect(pac.findAll('.pac-ov-item').length).toBe(4)
-    expect(pac.text()).toContain('次留声')
-    expect(pac.text()).toContain('字沉淀')
-    expect(pac.text()).toContain('覆盖天数')
-    expect(pac.find('.pac-block-title').text()).toBe('人格风格')
+    const pmp = wrapper.find('.pmp-panel')
+    expect(pmp.findAll('.pmp-ov-item').length).toBe(4)
+    expect(pmp.text()).toContain('次留声')
+    expect(pmp.text()).toContain('字沉淀')
+    expect(pmp.text()).toContain('覆盖天数')
+    expect(pmp.text()).toContain('近7天')
   })
 
-  it('有对话时渲染价值观取向与成长阶段', async () => {
+  it('有对话时渲染全部标签导航（不写死数量，逐个校验入口）', async () => {
     seedSessions()
     const wrapper = await createWrapper()
-    const pac = wrapper.find('.pac-panel')
-    expect(pac.text()).toContain('价值观取向')
-    expect(pac.findAll('.pac-val-row').length).toBeGreaterThan(0)
-    expect(pac.text()).toContain('成长阶段')
-    expect(pac.find('.pac-growth-label').exists()).toBe(true)
-    expect(pac.text()).toContain('次留声')
+    const labels = wrapper.findAll('.pmp-tab').map((t) => t.text())
+    for (const label of ['风格', '价值观', '轨迹', '报告', '预测', '用词', '演化', '洞察']) {
+      expect(labels.some((l) => l.includes(label))).toBe(true)
+    }
   })
 
-  it('有对话时渲染温和洞察', async () => {
+  it('默认风格 tab 输出实时人格风格（并入的原档案高低标签）', async () => {
     seedSessions()
     const wrapper = await createWrapper()
-    const pac = wrapper.find('.pac-panel')
-    expect(pac.text()).toContain('温和洞察')
-    expect(pac.findAll('.pac-insight').length).toBeGreaterThan(0)
+    const pmp = wrapper.find('.pmp-panel')
+    expect(pmp.text()).toContain('人格风格')
+    expect(pmp.find('.pmp-body').exists()).toBe(true)
+  })
+
+  it('洞察 tab 同时呈现两套措辞（成长洞察 + 档案洞察）', async () => {
+    seedSessions()
+    const wrapper = await createWrapper()
+    const insTab = wrapper.findAll('.pmp-tab').find((t) => t.text().includes('洞察'))!
+    await insTab.trigger('click')
+    const pmp = wrapper.find('.pmp-panel')
+    expect(pmp.text()).toContain('成长洞察')
+    expect(pmp.text()).toContain('档案洞察')
+    // 两套洞察各自至少一条（两个引擎都带兜底文案）
+    expect(pmp.findAll('.pmp-body .pmp-item').length).toBeGreaterThanOrEqual(2)
+  })
+
+  it('切换各 tab 均能正常渲染（无崩溃、body 存在）', async () => {
+    seedSessions()
+    const wrapper = await createWrapper()
+    for (const label of ['价值观', '轨迹', '报告', '预测', '用词', '演化']) {
+      const tab = wrapper.findAll('.pmp-tab').find((t) => t.text().includes(label))!
+      await tab.trigger('click')
+      expect(wrapper.find('.pmp-body').exists()).toBe(true)
+    }
   })
 
   it('清理后恢复空态（无跨用例污染）', async () => {
     const wrapper = await createWrapper()
-    const pac = wrapper.find('.pac-panel')
-    expect(pac.find('.pac-empty').exists()).toBe(true)
+    expect(wrapper.find('.pmp-panel').text()).toContain('暂无人格画像')
   })
 })
 
