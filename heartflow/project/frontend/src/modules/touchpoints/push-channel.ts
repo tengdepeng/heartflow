@@ -14,7 +14,7 @@
 import { ref, computed } from 'vue'
 import { storage } from '../../engine/storage'
 import { emitOsNotification } from '../../engine/os-notification'
-import { isOsNotificationBlocked } from '../../engine/compliance-gate'
+import { isOsNotificationBlocked, isExternalLinkBlocked } from '../../engine/compliance-gate'
 import { getEffectMultiplier } from '../../engine/constitution-effect'
 import { isSabbathOn } from '../../composables/useDigitalSabbath'
 import { hasCapability } from '../../utils/platform'
@@ -24,7 +24,14 @@ import type { PushChannelType } from './notification-strategy'
 // ---- 外部链接打开（Tauri 感知，移动端安全）----
 // 在系统浏览器中打开外部链接：Tauri 环境（桌面/移动）调起系统浏览器，
 // 纯 Web 构建（无 Tauri 运行时）回退 window.open，保证降级可用。
+//
+// 宪法门控：默认阻断（allowExternalLinks 默认 false），
+// 用户须显式在宪法页面开启才能放外链，符合第1条"本地私有"红线。
 async function openExternal(url: string): Promise<void> {
+  if (isExternalLinkBlocked()) {
+    console.warn(`[openExternal] 宪法第1条阻断外链：${url}（allowExternalLinks 默认 false）`)
+    return
+  }
   try {
     const { openUrl } = await import('@tauri-apps/plugin-opener')
     await openUrl(url)

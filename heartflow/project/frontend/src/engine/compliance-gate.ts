@@ -30,3 +30,20 @@ export function isOsNotificationBlocked(): boolean {
     return false
   }
 }
+
+/**
+ * 宪法第1条硬门控：外部链接（openUrl / openExternal / system browser）
+ * 是否应被阻断。默认 true（fail-closed）——开箱零外链。
+ * 必须由用户在宪法页面显式开启 allowExternalLinks = true 才能放行。
+ *
+ * 纯本地 deep-link / Ctrl+Shift+H / 文件拖入 / 全局快捷键 不受此门控影响。
+ */
+export function isExternalLinkBlocked(): boolean {
+  try {
+    const override = useConfigStore().config?.complianceOverride
+    // 默认 false → 但 allowExternalLinks 也默认 false → 被阻断
+    return !override?.allowExternalLinks
+  } catch {
+    return true
+  }
+}

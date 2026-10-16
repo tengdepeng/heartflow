@@ -534,6 +534,14 @@ export interface AppConfig {
      * 与 `allowExternalAI` 同构但**互相独立**：允许远程 AI 不代表允许出网拉字体。
      */
     allowRemoteFonts: boolean
+    /**
+     * 第1条「本地私有·fail-closed」外部链接显式同意闸：true = 允许打开外部 URL
+     * （系统浏览器 / openUrl / openExternal）。默认 false（fail-closed）：
+     * 开箱零外链，任何 click 打开新窗口、Tauri opener.openUrl、桌面通知点击跳转 URL
+     * 都会被拦截，显示宪法提示。必须由用户在宪法页面主动开启。
+     * 纯本地 deep-link / Ctrl+Shift+H / 文件拖入 / 全局快捷键 不受此项影响。
+     */
+    allowExternalLinks: boolean
   }
   /** 世界壳（三层空间）配置单一真源 */
   worldShell: WorldShellConfig

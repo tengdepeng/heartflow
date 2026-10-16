@@ -212,6 +212,7 @@ import { ref, computed, onMounted } from 'vue'
 import { getLocalDateKey } from '../utils/time'
 import { useBookmarks } from '../modules/bookmarks'
 import { useViewEntrance } from '../composables/useViewEntrance'
+import { isExternalLinkBlocked } from '../engine/compliance-gate'
 import RoomLayout from '../components/RoomLayout.vue'
 import EmptyState from '../components/EmptyState.vue'
 import ClipPanel from '../components/ClipPanel.vue'
@@ -448,6 +449,11 @@ function saveBookmark() {
 }
 
 function openBookmark(b: Bookmark) {
+  // 宪法第1条：外部链接默认阻断，用户须显式开启 allowExternalLinks
+  if (isExternalLinkBlocked()) {
+    console.warn(`[openBookmark] 宪法第1条阻断外链：${b.url}`)
+    return
+  }
   // Update visit tracking
   const idx = bookmarks.value.findIndex(bm => bm.bookmark_id === b.bookmark_id)
   if (idx !== -1) {
