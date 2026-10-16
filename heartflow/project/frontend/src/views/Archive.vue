@@ -93,6 +93,7 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue'
 import { useDataPort } from '../composables/useDataPort'
+import { useDataBackup } from '../composables/useDataBackup'
 import { getImportCountEntries } from '../engine/data-port'
 import type { ImportCounts } from '../engine/data-port'
 import { useViewEntrance } from '../composables/useViewEntrance'
@@ -105,30 +106,28 @@ import RoomLayout from '../components/RoomLayout.vue'
 
 const { entranceRef, entranceClass } = useViewEntrance()
 const dataPort = useDataPort()
+const { backupFormat } = useDataBackup()
 const statsStore = useStatsStore()
 
 // 导出格式选择
 const exportFormat = ref('json')
 
-function handleExport() {
+/** H10: 第09类时光序全量数据导出 — 桌面端弹系统保存对话框让用户选路径，web 回落 Blob.download */
+async function handleExport() {
+  // 桌面端：走 dialog.save + fs.writeTextFile，用户自选保存路径
+  const saved = await backupFormat(exportFormat.value)
+  if (saved) {
+    // 成功落盘，守护室日志已由 data-port.ts 内部 useDataOutflow 记录
+    return
+  }
+  // 回落（web 或用户取消）：用 Blob.download 下载到浏览器默认目录
   switch (exportFormat.value) {
-    case 'json':
-      dataPort.downloadJSON()
-      break
-    case 'md':
-      dataPort.downloadData('md')
-      break
-    case 'csv':
-      dataPort.downloadData('csv')
-      break
-    case 'html':
-      dataPort.downloadData('html')
-      break
-    case 'txt':
-      dataPort.downloadData('txt')
-      break
-    default:
-      dataPort.downloadJSON()
+    case 'json': dataPort.downloadJSON(); break
+    case 'md':   dataPort.downloadData('md'); break
+    case 'csv':  dataPort.downloadData('csv'); break
+    case 'html': dataPort.downloadData('html'); break
+    case 'txt':  dataPort.downloadData('txt'); break
+    default:     dataPort.downloadJSON()
   }
 }
 

@@ -522,6 +522,11 @@ pub fn run() {
             Some(vec!["--guardian-mode"]),
         ));
 
+        // 第09类时光序：系统保存对话框 + 文件写入（让用户选备份路径再写 JSON/MD）
+        // dialog.save() → 用户选路径 → fs.writeTextFile() 落盘
+        builder = builder.plugin(tauri_plugin_dialog::init());
+        builder = builder.plugin(tauri_plugin_fs::init());
+
         // 单实例插件：桌面快捷方式二次点击须由既有进程接管 argv，
         // 否则会开出第二个窗口（且第二个窗口拿不到「跳哪个房间」的语义位置）。
         // 回调签名 (app, argv, cwd)：argv 含第二次启动的完整命令行。
