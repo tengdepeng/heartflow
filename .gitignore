@@ -119,3 +119,45 @@ hf-audit-*.txt
 # ---- 2026-09-19 收拢: 根级一次性审计/清理临时件（留盘不入库） ----
 _numstat_check.cjs
 deleted_files.txt
+
+# ---- 2026-10-16 调试/会话产物：截图目录、临时脚本、探针原始数据 ----
+# 调试截图目录
+.hf-shots-*/
+# 构建/推送调试临时目录（dbg5/dbg6、适配扫描等）
+hf-push-staging/
+heartflow/hf-push-staging/
+# 临时面板原型目录（非源码）
+jiejian-panel/
+
+# 根级会话临时文件
+.git-commit-msg-*.txt
+.hf-commit-msg-*.txt
+.hf-status.txt
+hf-commit-*.out
+hf-guzidian-patch.py
+askbook-panel.png
+fb-*.png
+flipbook-panel*.png
+*.orb-bak
+
+# 借鉴分析：仅入库第01–16类 md 摘要，其余全留盘
+借鉴分析/*.md
+借鉴分析/*.txt
+借鉴分析/_audit-*
+借鉴分析/_digest/
+借鉴分析/_groups/
+借鉴分析/_probe/
+# 已入库的基线清单（第01–16类 + README）
+!借鉴分析/README.md
+!借鉴分析/APK交互借鉴分析*.md
+!借鉴分析/第*.md
+
+# frontend 顶层一次性调试脚本
+heartflow/project/frontend/_audit-*.mjs
+heartflow/project/frontend/_recon_*.mjs
+
+# gates 目录下所有 _ 前缀会话脚本（正式 gate 脚本无前缀）
+heartflow/project/frontend/scripts/gates/_*
+
+# 模块目录下会话临时探针
+heartflow/project/frontend/src/modules/__tests__/.hf-*
