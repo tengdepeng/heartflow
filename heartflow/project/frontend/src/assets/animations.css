@@ -323,6 +323,15 @@
 .view-entrance.enter-to > [data-enter]:nth-child(7) { transition-delay: calc((var(--enter-delay) + 360ms) / var(--hf-animate-speed, 1)); }
 .view-entrance.enter-to > [data-enter]:nth-child(8) { transition-delay: calc((var(--enter-delay) + 420ms) / var(--hf-animate-speed, 1)); }
 
+/* 空闲 / 应用切后台时暂停常驻装饰动画：降低功耗，避免屏幕长期 120Hz 满帧重绘
+   引发系统省电策略介入、进而产生观感闪动。由 useChromeAutoHide 挂载 html.idle-anim。
+   仅停 animation，不动 transition（入场）与 JS 计时数字。 */
+html.idle-anim *,
+html.idle-anim *::before,
+html.idle-anim *::after {
+  animation-play-state: paused !important;
+}
+
 /* 平滑过渡后的微悬浮状态 */
 .view-entrance.enter-to > [data-enter].enter-float {
   animation: gentle-float 6s ease-in-out infinite 1s;

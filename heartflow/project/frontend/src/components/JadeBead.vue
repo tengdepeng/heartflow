@@ -5,6 +5,14 @@
 
     <!-- 玉珠本体：translucent 时由 OrbShell（暖玉白皮肤）接管玻璃层，与镜我球同源 -->
     <div class="bead-stage">
+      <!-- 涟漪：以玉珠为圆心的同心扩散（进度意象）。置于 bead-stage 内 = 珠体盒，
+           故天然同心；宽度用百分比随珠体尺寸（Home 媒体查询会改 bead-svg 尺寸）自适应。 -->
+      <div class="bead-ripples" aria-hidden="true">
+        <span class="bead-ripple"></span>
+        <span class="bead-ripple r2"></span>
+        <span class="bead-ripple r3"></span>
+      </div>
+
       <!-- 幕僚球同款玻璃壳（OrbShell · 暖玉白皮肤）：净透琉璃 + 焦散 + 高光 + 厚边环，与镜我球同源 -->
       <div v-if="translucent" class="bead-glass" aria-hidden="true">
         <OrbShell
@@ -405,6 +413,35 @@ function particleStyle(i: number) {
    内部渲染 OrbShell 充满该盒；SVG 各珠体层在 translucent 下隐藏，进度弧/计时不受影响。 */
 .bead-stage {
   position: relative;
+}
+
+/* ---- 涟漪：与珠体同心（bead-stage 即珠体盒，inset:0），直径按比例随珠体缩放 ---- */
+.bead-ripples {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.bead-ripple {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 190%;
+  height: 190%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 1px solid rgba(180, 205, 235, 0.22);
+  animation: bead-ripple 7s ease-out infinite;
+  /* scale(0.62→1.5) 大幅缩放：提升合成层，避免每帧重光栅化（移动端闪烁/掉帧） */
+  will-change: transform, opacity;
+}
+.bead-ripple.r2 { animation-delay: 2.33s; border-color: rgba(180, 205, 235, 0.16); }
+.bead-ripple.r3 { animation-delay: 4.66s; border-color: rgba(180, 205, 235, 0.12); }
+
+@keyframes bead-ripple {
+  0%   { transform: translate(-50%, -50%) scale(0.62); opacity: 0; }
+  18%  { opacity: 0.32; }
+  100% { transform: translate(-50%, -50%) scale(1.5); opacity: 0; }
 }
 
 .bead-glass {

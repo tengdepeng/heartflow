@@ -40,13 +40,6 @@
       <h1 class="focus-title">让今天先安静落下来。</h1>
 
       <div class="focus-orb">
-        <!-- 涟漪：以玉盘为中心的同心扩散（进度意象） -->
-        <div class="moon-ripples" aria-hidden="true">
-          <span class="moon-ripple"></span>
-          <span class="moon-ripple r2"></span>
-          <span class="moon-ripple r3"></span>
-        </div>
-
         <!-- 悬停舞台：玉珠与控件同处一个悬停区，鼠标从玉珠下移到控件时不会脱离 hover 区 -->
         <div class="orb-stage">
           <div ref="gestureSurface" class="gesture-surface">
@@ -485,41 +478,6 @@ watch(() => timer.isCompleted, (done) => {
   justify-content: center;
 }
 
-/* 涟漪：以玉盘为中心的同心扩散 */
-.moon-ripples {
-  position: absolute;
-  top: 42%;
-  left: 50%;
-  width: 0;
-  height: 0;
-  z-index: 0;
-  pointer-events: none;
-}
-
-.moon-ripple {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 300px;
-  height: 300px;
-  transform: translate(-50%, -50%);
-  border-radius: 50%;
-  border: 1px solid rgba(180, 205, 235, 0.22);
-  animation: moon-ripple 7s ease-out infinite;
-  /* scale(0.62→1.5) 属大幅缩放：不提升合成层会每帧重新光栅化（移动端表现为闪烁/掉帧）。
-     本元素有 3 个错相实例（r1/r2/r3），开销 ×3，故必须提升。 */
-  will-change: transform, opacity;
-}
-
-.moon-ripple.r2 { animation-delay: 2.33s; border-color: rgba(180, 205, 235, 0.16); }
-.moon-ripple.r3 { animation-delay: 4.66s; border-color: rgba(180, 205, 235, 0.12); }
-
-@keyframes moon-ripple {
-  0% { transform: translate(-50%, -50%) scale(0.62); opacity: 0; }
-  18% { opacity: 0.32; }
-  100% { transform: translate(-50%, -50%) scale(1.5); opacity: 0; }
-}
-
 /* 玉盘：280px 原生 SVG，冷调月光 */
 .focus-orb :deep(.bead-svg) {
   width: 280px;
@@ -699,25 +657,23 @@ watch(() => timer.isCompleted, (done) => {
   content: '';
   position: absolute;
   inset: 0;
-  opacity: 0.55;
   background:
     radial-gradient(circle at 50% 46%, rgba(var(--accent-rgb), 0.10) 0%, rgba(var(--accent-rgb), 0.04) 12%, transparent 36%),
     radial-gradient(circle at 50% 46%, rgba(var(--accent-rgb), 0.05) 0%, transparent 52%),
     radial-gradient(circle at 50% 46%, rgba(var(--accent-rgb), 0.018) 0%, transparent 80%);
   animation: gravity-pulse 8s ease-in-out infinite;
-  will-change: transform;
+  will-change: opacity;
 }
 
 .home-atmosphere::after {
   content: '';
   position: absolute;
   inset: 0;
-  opacity: 0.45;
   background:
     radial-gradient(ellipse at 50% 46%, transparent 26%, rgba(var(--accent-rgb), 0.02) 28%, transparent 34%),
     radial-gradient(ellipse at 50% 46%, transparent 44%, rgba(var(--accent-rgb), 0.012) 46%, transparent 56%);
   animation: lens-shimmer 12s ease-in-out infinite;
-  will-change: transform;
+  will-change: opacity;
 }
 
 .atmos-glow-gold {
@@ -754,14 +710,14 @@ watch(() => timer.isCompleted, (done) => {
 }
 
 @keyframes gravity-pulse {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.04); }
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 0.62; }
 }
 
 @keyframes lens-shimmer {
-  0%, 100% { transform: scale(1); }
-  33% { transform: scale(1.012); }
-  66% { transform: scale(0.992); }
+  0%, 100% { opacity: 0.35; }
+  33% { opacity: 0.52; }
+  66% { opacity: 0.42; }
 }
 
 @keyframes streamer-pulse {
@@ -874,10 +830,6 @@ watch(() => timer.isCompleted, (done) => {
   .focus-orb :deep(.bead-time) {
     font-size: 40px;
   }
-  .moon-ripple {
-    width: 240px;
-    height: 240px;
-  }
 }
 
 @media (max-width: 639px) {
@@ -897,11 +849,6 @@ watch(() => timer.isCompleted, (done) => {
 
   .focus-orb :deep(.bead-aura) {
     inset: -34px;
-  }
-
-  .moon-ripple {
-    width: 190px;
-    height: 190px;
   }
 
   .focus-title {
