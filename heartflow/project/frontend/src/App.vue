@@ -1,6 +1,6 @@
 <template>
   <UnlockGate v-if="showUnlock" />
-  <div v-else-if="!isAuraWindow && !isDesktopWidgetWindow" class="app-shell" :class="{
+  <div v-else-if="!isAuraWindow && !isDesktopWidgetWindow && !isARBubbleWindow" class="app-shell" :class="{
         'sidebar-collapsed': appearance === 'hidden',
         'sidebar-rail': appearance === 'rail',
         'rail-flyout': sidebarCollapseMode === 'rail-flyout',
@@ -270,6 +270,12 @@
   <!-- 系统桌面小组件窗内容：desktop-widget 透明窗（Tauri）下仅渲染此视图 -->
   <DesktopWidgetView v-if="isDesktopWidgetWindow" />
 
+  <!-- R5: AR 悬浮标注球 — ar-bubble 透明 80x80 窗下仅渲染小球（不加载完整 SPA 壳） -->
+  <div v-if="isARBubbleWindow" class="ar-bubble-overlay">
+    <div class="ar-bubble-core"></div>
+    <div class="ar-bubble-ring"></div>
+  </div>
+
   <!-- 桌面美化层 AuraLayer：透明常驻浮层 + 多元氛围主题。
        aura 窗（Tauri 透明窗）下主壳经 v-else-if 隐藏，仅渲染此层。 -->
   <AuraLayer />
@@ -364,6 +370,24 @@ const { isAuraWindow } = useAura()
 // 系统桌面小组件窗识别：命中时主壳隐藏，仅渲染 DesktopWidgetView
 const { isDesktopWidgetWindow, detectDesktopWidgetWindow } = useDesktopWidget()
 void detectDesktopWidgetWindow()
+
+// R5: AR 悬浮标注球窗识别 — label === 'ar-bubble' 时只渲染小球（和 aura/desktop-widget 同架构）
+const isARBubbleWindow = ref(false)
+async function detectARBubbleWindow(): Promise<void> {
+  try {
+    const mod = await import('@tauri-apps/api/window')
+    const w = mod.getCurrentWindow()
+    if (w.label === 'ar-bubble') {
+      isARBubbleWindow.value = true
+      if (typeof document !== 'undefined') {
+        document.documentElement.classList.add('ar-bubble-window')
+      }
+    }
+  } catch {
+    isARBubbleWindow.value = false
+  }
+}
+void detectARBubbleWindow()
 useLongDormancy()
 const styleStore = useStyleStore()
 const advisor = useAdvisorStore()
@@ -1723,13 +1747,13 @@ watch(() => nav.currentRoomId.value, () => {
   flex-direction: column;
   position: relative;
   z-index: var(--z-navbar);
-  /* 侧栏背景：实底模式用不透明渐变（等同现状）；毛玻璃模式由 --sidebar-bg-alpha 调透 + --sidebar-blur 模糊 */
+  /* 侧栏背景：实底模式用不透明渐变；毛玻璃模式由 --sidebar-bg-alpha 调透 + 净透琉璃分层渐变承担。
+     已移除实时 backdrop-filter 模糊（滑动时每帧重算导致卡顿/文字卡没）。--sidebar-blur 现已无消费者，为遗留死变量。 */
   background: linear-gradient(
     180deg,
     rgba(var(--bg-primary-rgb), var(--sidebar-bg-alpha, 1)) 0%,
     rgba(16, 14, 12, var(--sidebar-bg-alpha, 1)) 100%
   );
-  backdrop-filter: blur(var(--sidebar-blur, 0px));
   border-right: 1px solid var(--border-light);
   flex-shrink: 0;
   transition: transform var(--transition), width var(--transition), background var(--transition),
@@ -1739,7 +1763,7 @@ watch(() => nav.currentRoomId.value, () => {
 /* ---- 净透琉璃侧栏（sidebar-bg-mode: glass）----
    与镜我球同一套材质：露底透明 + 上缘环境反射 + 下缘焦散 + 厚边环。
    基底透明度 = 全局「琉璃通透度」主控(--glass-clear-alpha) × 侧栏叠加倍率(--glass-mul-sidebar)。
-   模糊强度仍由 --sidebar-blur（侧栏滑块派生）驱动，故旧滑块降级为「叠加倍率」后依然可微调质感。 */
+   侧栏不再使用实时 backdrop-filter 模糊（滑动卡顿根因已移除）；视觉质感由 --sidebar-bg-alpha / 净透琉璃分层渐变承担。--sidebar-blur 已无消费者。 */
 .app-shell.sidebar-glass .nav-bar {
   background:
     var(--glass-clear-sheen),
@@ -1750,8 +1774,6 @@ watch(() => nav.currentRoomId.value, () => {
     ),
     rgba(26, 24, 30, calc(var(--glass-clear-a-surface) * var(--glass-mul-sidebar, 1)));
   border-right: 1px solid var(--glass-clear-rim);
-  backdrop-filter: blur(var(--sidebar-blur, 0px)) saturate(1.4) brightness(1.05);
-  -webkit-backdrop-filter: blur(var(--sidebar-blur, 0px)) saturate(1.4) brightness(1.05);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, calc(var(--glass-clear-a-sheen) * 0.55)),
     inset -1px 0 10px rgba(0, 0, 0, var(--glass-clear-a-caustic));
@@ -2385,6 +2407,52 @@ watch(() => nav.currentRoomId.value, () => {
 :global(html.desktop-widget-window body) {
   background: transparent !important;
   overflow: hidden;
+}
+
+/* R5: AR 悬浮标注球窗 —— 去实底 + 绝对定位让小球居中（80x80 窗） */
+:global(html.ar-bubble-window),
+:global(html.ar-bubble-window body) {
+  background: transparent !important;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+}
+.ar-bubble-overlay {
+  width: 80px;
+  height: 80px;
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none; /* 二次保险：球本身也不拦截鼠标 */
+}
+.ar-bubble-core {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffd86b, #ff7a45 60%, #c0392b 100%);
+  box-shadow: 0 0 12px rgba(255, 122, 69, 0.9), 0 0 24px rgba(255, 122, 69, 0.5);
+  animation: ar-pulse 2.8s ease-in-out infinite;
+}
+.ar-bubble-ring {
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 216, 107, 0.6);
+  box-shadow: 0 0 12px rgba(255, 216, 107, 0.4) inset;
+  animation: ar-ring-rotate 6s linear infinite, ar-pulse 2.8s ease-in-out infinite 0.4s;
+}
+@keyframes ar-pulse {
+  0%, 100% { transform: scale(1); opacity: 0.95; }
+  50% { transform: scale(1.15); opacity: 1; }
+}
+@keyframes ar-ring-rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }
 
 /* ---- 3D 正厅态：侧栏悬浮窗自动降级（2026-08-26 补） ----

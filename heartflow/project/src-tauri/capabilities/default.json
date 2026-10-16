@@ -2,7 +2,7 @@
   "$schema": "../gen/schemas/desktop-schema.json",
   "identifier": "default",
   "description": "Heartflow 默认能力：核心配对命令、系统通知、文件/URL 打开、深链直达",
-  "windows": ["main"],
+  "windows": ["main", "ar-bubble"],
   "permissions": [
     "core:default",
     "shell:allow-open",
@@ -13,6 +13,10 @@
     "autostart:allow-disable",
     "autostart:allow-is-enabled",
     "core:window:allow-set-badge-count",
-    "core:window:allow-set-overlay-icon"
+    "core:window:allow-set-overlay-icon",
+    "core:window:allow-show",
+    "core:window:allow-hide",
+    "core:window:allow-is-visible",
+    "core:window:allow-set-ignore-cursor-events"
   ]
 }

@@ -580,7 +580,12 @@ pub fn run() {
                 // R5: AR 悬浮标注球（对标 AR星座 SYSTEM_ALERT_WINDOW）
                 // 纯桌面端：透明无边框 80x80 小球窗，悬浮在主窗之上
                 // 默认隐藏；地图室激活时前端 show() + setIgnoreCursorEvents(true)
-                if let Err(e) = tauri::WebviewWindowBuilder::new(app, "ar-bubble", tauri::WebviewUrl::App("index.html".into()))
+                // 前端 App.vue 通过 getCurrentWindow().label === 'ar-bubble' 检测并只渲染小球内容
+                if let Err(e) = tauri::WebviewWindowBuilder::new(
+                    app,
+                    "ar-bubble",
+                    tauri::WebviewUrl::App("index.html".into()),
+                )
                     .title("Heartflow AR Bubble")
                     .transparent(true)
                     .always_on_top(true)
