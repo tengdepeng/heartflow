@@ -194,6 +194,12 @@ export interface Soundscape {
   volume: number
   /** 是否启用 */
   enabled: boolean
+  /** 音景类型：环境(默认) / 冥想引导 / 呼吸引导（全部本地，无付费墙、无推送） */
+  kind?: 'ambient' | 'meditation' | 'breathing'
+  /** 冥想引导语（本地文案，纯文字陪伴，无音频依赖） */
+  guide?: string
+  /** 呼吸引导周期(ms)：吸气+呼气一个来回的总时长，复用宪法节奏基调 */
+  breathMs?: number
 }
 
 export const DEFAULT_SOUNDSCAPES: Omit<Soundscape, 'id'>[] = [
@@ -237,6 +243,37 @@ export const DEFAULT_SOUNDSCAPES: Omit<Soundscape, 'id'>[] = [
       autumn: 'rustling', winter: 'hush',
     },
     volume: 0.5,
+    enabled: true,
+  },
+  {
+    name: '冥想',
+    ambient: 'meditation-hum',
+    kind: 'meditation',
+    guide: '找一个舒服的姿势，让肩膀松下来。吸气时想象清流漫过心口，呼气时把今天的紧绷轻轻放下。不必追赶念头，只是看着它们来去。',
+    emotionMelodies: {
+      happy: 'soft-chime', calm: 'deep-drone', sad: 'low-flute',
+      angry: 'grounding-tone', anxious: 'slow-bell',
+    },
+    seasonalVariations: {
+      spring: 'renewal', summer: 'stillness', autumn: 'letting-go', winter: 'rest',
+    },
+    volume: 0.4,
+    enabled: true,
+  },
+  {
+    name: '呼吸',
+    ambient: 'breath-wave',
+    kind: 'breathing',
+    guide: '跟随光球：胀大时缓缓吸气，缩小时慢慢呼气。一个来回约八秒，让节奏替你稳住此刻。',
+    breathMs: 8000,
+    emotionMelodies: {
+      happy: 'light-pulse', calm: 'ocean-swell', sad: 'gentle-sigh',
+      angry: 'cool-draft', anxious: 'steady-tide',
+    },
+    seasonalVariations: {
+      spring: 'fresh-intake', summer: 'open-expansion', autumn: 'slow-release', winter: 'quiet-hold',
+    },
+    volume: 0.4,
     enabled: true,
   },
 ]

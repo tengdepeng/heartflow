@@ -375,3 +375,64 @@ describe('photo-diary 收藏册（相册）', () => {
     expect(d.getAlbum(a.id)!.coverDate).toBeNull()
   })
 })
+
+// ============================================================
+// G-C：语音记录（本地 MediaRecorder → dataURL 存本地，不上云）
+// ============================================================
+describe('photo-diary 语音（G-C）', () => {
+  it('为已有日期写入语音并记录', async () => {
+    setup()
+    const { usePhotoDiary } = await loadModule()
+    const d = usePhotoDiary()
+    d.load()
+    d.addImages('2026-09-26', [IMG], undefined, [THUMB])
+    expect(d.addAudio('2026-09-26', 'data:audio/webm;base64,VOICE')).toBe(true)
+    expect(d.getByDate('2026-09-26')!.audio).toBe('data:audio/webm;base64,VOICE')
+  })
+
+  it('无条目时写入纯语音日记条目', async () => {
+    setup()
+    const { usePhotoDiary } = await loadModule()
+    const d = usePhotoDiary()
+    d.load()
+    expect(d.addAudio('2026-09-27', 'data:audio/webm;base64,VOICE2')).toBe(true)
+    const e = d.getByDate('2026-09-27')!
+    expect(e.audio).toBe('data:audio/webm;base64,VOICE2')
+    expect(e.images.length).toBe(0)
+  })
+
+  it('空 dataURL 不写入且返回 false', async () => {
+    setup()
+    const { usePhotoDiary } = await loadModule()
+    const d = usePhotoDiary()
+    d.load()
+    expect(d.addAudio('2026-09-26', '')).toBe(false)
+  })
+
+  it('移除语音', async () => {
+    setup()
+    const { usePhotoDiary } = await loadModule()
+    const d = usePhotoDiary()
+    d.load()
+    d.addAudio('2026-09-26', 'data:audio/webm;base64,V')
+    expect(d.getByDate('2026-09-26')!.audio).toBeTruthy()
+    expect(d.removeAudio('2026-09-26')).toBe(true)
+    expect(d.getByDate('2026-09-26')!.audio).toBeUndefined()
+  })
+
+  it('导出 JSON 含语音、导入后保留', async () => {
+    setup()
+    const { usePhotoDiary } = await loadModule()
+    const d = usePhotoDiary()
+    d.load()
+    d.addAudio('2026-09-26', 'data:audio/webm;base64,VEXP')
+    const json = d.exportJson()
+    setup()
+    const m2 = await loadModule()
+    const d2 = m2.usePhotoDiary()
+    d2.load()
+    const r = d2.importJson(json)
+    expect(r.added).toBe(1)
+    expect(d2.getByDate('2026-09-26')!.audio).toBe('data:audio/webm;base64,VEXP')
+  })
+})

@@ -1749,7 +1749,9 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   margin: 0;
 }
 .garden-room-header :deep(.rh-subtitle) {
-  max-width: 600px;
+  /* 自适应：窄屏不超容器宽（600px 仅作桌面端上限），左右留呼吸并与概览卡片对齐 */
+  max-width: min(600px, 100%);
+  padding: 0 8px;
   text-align: center;
   font-size: 13px;
   line-height: 1.8;

@@ -24,6 +24,22 @@ export const HAPPY_BOX_KEY = 'hf:happy_box'
 /** 常用快乐标签 */
 export const HAPPY_TAGS = ['美食', '自然', '朋友', '成就', '小确幸', '健康', '灵感', '家人']
 
+/**
+ * 那年今日：取与指定日期「同月同日」但非今年的快乐记录（对标 Day One / 一本日记 On This Day）。
+ * 纯函数、本地计算、不触发任何推送；空数组安全返回 []。
+ * 注意用本地日历日（getLocalDateKey）而非 UTC 切日，避免凌晨记录错位。
+ */
+export function findOnThisDay(list: HappyItem[], today: Date = new Date()): HappyItem[] {
+  if (!Array.isArray(list) || !list.length) return []
+  const todayKey = getLocalDateKey(today)
+  const todayMd = todayKey.slice(5) // MM-DD
+  const todayYear = todayKey.slice(0, 4)
+  return list.filter((it) => {
+    const k = getLocalDateKey(new Date(it.createdAt))
+    return k.slice(5) === todayMd && k.slice(0, 4) !== todayYear
+  })
+}
+
 const items = ref<HappyItem[]>([])
 
 function load() {

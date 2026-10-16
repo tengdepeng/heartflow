@@ -10,9 +10,14 @@
         <span class="gnp-title">🌻 花园叙事</span>
         <span class="gnp-sub">花语故事 · 成长日记 · 季节相册 · 花园分享</span>
       </div>
-      <button v-if="records.length" class="gnp-refresh" @click="regenerate">重新生成</button>
+      <button v-if="records.length && mode === 'narrative'" class="gnp-refresh" @click="regenerate">重新生成</button>
+      <div class="gnp-tabs">
+        <button class="gnp-tab" :class="{ active: mode === 'narrative' }" @click="mode = 'narrative'">🌻 叙事</button>
+        <button class="gnp-tab" :class="{ active: mode === 'handbook' }" @click="mode = 'handbook'">📔 手帐画布</button>
+      </div>
     </header>
 
+    <template v-if="mode === 'narrative'">
     <div v-if="!records.length" class="gnp-empty-hero">
       记录第一份情绪，花园会为它长出一朵花，也为你写下一段花语故事。
     </div>
@@ -120,6 +125,50 @@
         </div>
       </div>
     </template>
+    </template>
+
+    <template v-else>
+      <div class="gnp-handbook">
+        <div class="gnp-hb-toolbar">
+          <button class="gnp-mini" @click="hb.addText()">＋ 文字</button>
+          <div class="gnp-hb-stickers">
+            <button
+              v-for="s in hb.HANDBOOK_STICKERS"
+              :key="s"
+              class="gnp-hb-sticker"
+              @click="hb.addSticker(s)"
+            >{{ s }}</button>
+          </div>
+          <button v-if="hb.elements.value.length" class="gnp-mini" @click="hb.clearAll()">清空画布</button>
+        </div>
+
+        <div ref="hbCanvas" class="gnp-hb-canvas">
+          <div
+            v-for="el in hb.elements.value"
+            :key="el.id"
+            class="gnp-hb-el"
+            :class="`gnp-hb-el--${el.type}`"
+            :style="elStyle(el)"
+            @pointerdown.stop="startDrag($event, el)"
+          >
+            <span v-if="el.type === 'sticker'" class="gnp-hb-sticker-el">{{ el.sticker }}</span>
+            <div
+              v-else
+              class="gnp-hb-text"
+              contenteditable="true"
+              :style="{ color: el.color, fontSize: `${el.fontSize ?? 15}px` }"
+              @blur="onTextBlur(el, $event)"
+              @pointerdown.stop="startDrag($event, el)"
+            >{{ el.text }}</div>
+            <button class="gnp-hb-del" @pointerdown.stop @click.stop="hb.remove(el.id)">×</button>
+          </div>
+          <p v-if="!hb.elements.value.length" class="gnp-hb-placeholder">
+            点「＋ 文字」落一句心情，或挑一枚贴纸摆进画布。每朵心事都值得被慢慢排布。
+          </p>
+        </div>
+        <p class="gnp-hb-hint">自由排版、独立图层、本地保存，不上云（宪法第1条·本地私有）。</p>
+      </div>
+    </template>
   </section>
 </template>
 
@@ -134,9 +183,16 @@ import {
 } from '../modules/emotion/garden-environment'
 import type { EmotionType } from '../modules/emotion/types'
 import type { ShareLink } from '../modules/emotion/garden-narrative'
+import { useGardenHandbook } from '../modules/emotion/garden-handbook'
+import type { HandbookElement } from '../modules/emotion/garden-handbook'
 
 const garden = useEmotionGarden()
 const narrative = useGardenNarrative()
+/** 手帐画布引擎（独立图层 + 本地存储） */
+const hb = useGardenHandbook()
+/** 面板子模式：叙事 / 手帐画布（反哺爱鸭手帐，不新建房间） */
+const mode = ref<'narrative' | 'handbook'>('narrative')
+const hbCanvas = ref<HTMLElement | null>(null)
 
 // 数据源：与宿主 EmotionGarden 同源(useEmotionGarden 共享模块级 records，宿主增删即响应)
 const records = computed(() => garden.records.value)
@@ -234,9 +290,48 @@ function seasonLabel(season: string): string {
   return SEASON_ICONS[season] ?? season
 }
 
+// ---- 手帐画布：拖拽 + 编辑 ----
+const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v))
+
+function elStyle(el: HandbookElement): Record<string, string> {
+  return { left: `${el.x}%`, top: `${el.y}%`, zIndex: String(el.z) }
+}
+
+/** 拖拽元素（百分比坐标，适配自适应画布；独立图层，拖起即置顶） */
+function startDrag(e: Event, el: HandbookElement) {
+  const pe = e as PointerEvent
+  const maxZ = hb.elements.value.reduce((m, x) => Math.max(m, x.z), 0) + 1
+  hb.update(el.id, { z: maxZ })
+  const state = { id: el.id, startX: pe.clientX, startY: pe.clientY, origX: el.x, origY: el.y }
+  function move(ev: PointerEvent) {
+    const canvas = hbCanvas.value
+    if (!canvas) return
+    const rect = canvas.getBoundingClientRect()
+    const dx = ((ev.clientX - state.startX) / rect.width) * 100
+    const dy = ((ev.clientY - state.startY) / rect.height) * 100
+    hb.update(state.id, {
+      x: clamp(state.origX + dx, 0, 100),
+      y: clamp(state.origY + dy, 0, 100),
+    })
+  }
+  function end() {
+    window.removeEventListener('pointermove', move)
+    window.removeEventListener('pointerup', end)
+  }
+  window.addEventListener('pointermove', move)
+  window.addEventListener('pointerup', end)
+}
+
+/** 文字元素失焦即存（本地） */
+function onTextBlur(el: HandbookElement, e: Event) {
+  const text = (e.target as HTMLElement).innerText.trim()
+  hb.update(el.id, { text: text || '轻触编辑…' })
+}
+
 onMounted(() => {
   garden.load()
   regenerate()
+  hb.load()
 })
 
 // 外部新增情绪记录时，重新纳入叙述（生成/更新当日日记，自动补快照与相册）
@@ -570,5 +665,125 @@ watch(() => records.value.length, () => regenerate())
   font-size: 12px;
   line-height: 1.5;
   color: var(--text-primary, #e8e0d8);
+}
+
+/* 子模式 Tab */
+.gnp-tabs {
+  display: flex;
+  gap: 6px;
+}
+.gnp-tab {
+  border: 1px solid rgba(var(--border-rgb, 255 255 255), 0.12);
+  background: transparent;
+  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  border-radius: 8px;
+  padding: 4px 12px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.gnp-tab.active {
+  border-color: #f0c040;
+  color: #f0c040;
+  background: rgba(240, 192, 64, 0.1);
+}
+
+/* 手帐画布 */
+.gnp-handbook {
+  display: flex;
+  flex-direction: column;
+}
+.gnp-hb-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.gnp-hb-stickers {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.gnp-hb-sticker {
+  border: 1px solid rgba(var(--border-rgb, 255 255 255), 0.12);
+  background: transparent;
+  border-radius: 8px;
+  padding: 4px 8px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.gnp-hb-sticker:hover {
+  background: rgba(var(--accent-rgb, 212, 165, 116), 0.12);
+}
+.gnp-hb-canvas {
+  position: relative;
+  min-height: 300px;
+  border: 1px dashed rgba(var(--border-rgb, 255 255 255), 0.14);
+  border-radius: 12px;
+  background: rgba(var(--panel-rgb, 18 18 18), 0.25);
+  overflow: hidden;
+  touch-action: none;
+}
+.gnp-hb-el {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  padding: 4px;
+  cursor: grab;
+  user-select: none;
+}
+.gnp-hb-el:active {
+  cursor: grabbing;
+}
+.gnp-hb-text {
+  outline: none;
+  min-width: 40px;
+  max-width: 240px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.gnp-hb-sticker-el {
+  font-size: 28px;
+  line-height: 1;
+  display: block;
+}
+.gnp-hb-del {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  width: 18px;
+  height: 18px;
+  line-height: 16px;
+  text-align: center;
+  border-radius: 50%;
+  border: none;
+  background: rgba(var(--danger-rgb, 196 106 90), 0.85);
+  color: #fff;
+  font-size: 12px;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.gnp-hb-el:hover .gnp-hb-del {
+  opacity: 1;
+}
+.gnp-hb-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+  color: var(--text-muted, rgba(232, 224, 216, 0.44));
+  font-size: 13px;
+  pointer-events: none;
+}
+.gnp-hb-hint {
+  margin: 10px 0 0;
+  font-size: 11px;
+  color: var(--text-muted, rgba(232, 224, 216, 0.44));
 }
 </style>

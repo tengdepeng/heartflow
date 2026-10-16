@@ -40,13 +40,27 @@
       </ul>
       <p v-else class="hb-empty">盒子还空着，去收集第一条快乐吧。</p>
     </div>
+
+    <div class="hb-block" v-if="onThisDayItems.length">
+      <span class="hb-block-label">📅 那年今日</span>
+      <ul class="hb-list hb-otd">
+        <li v-for="item in onThisDayItems" :key="item.id" class="hb-item">
+          <p class="hb-item-text">{{ item.text }}</p>
+          <div class="hb-item-foot">
+            <span class="hb-item-date">{{ dayOf(item.createdAt) }}</span>
+            <span class="hb-item-tags">{{ item.tags.join(' · ') }}</span>
+          </div>
+        </li>
+      </ul>
+      <p class="hb-otd-hint">往年的今天，你也曾收集过这些快乐。</p>
+    </div>
   </section>
 </template>
 
 <script setup lang="ts">
 import { getLocalDateKey } from '../utils/time'
-import { onMounted, ref } from 'vue'
-import { useHappyBox, HAPPY_TAGS } from '../modules/emotion/happy-box'
+import { onMounted, ref, computed } from 'vue'
+import { useHappyBox, HAPPY_TAGS, findOnThisDay } from '../modules/emotion/happy-box'
 import type { HappyItem } from '../modules/emotion/happy-box'
 
 /** 本地日历日（dayOf）：UTC 串切日会把凌晨记录归到前一天 */
@@ -61,6 +75,9 @@ onMounted(() => load())
 const text = ref('')
 const selectedTags = ref<string[]>([])
 const recalled = ref<HappyItem | null>(null)
+
+/** 那年今日：往年同月同日收集的快乐（纯本地、用户触发、不推送） */
+const onThisDayItems = computed<HappyItem[]>(() => findOnThisDay(items.value))
 
 function toggleTag(t: string) {
   selectedTags.value = selectedTags.value.includes(t)
@@ -257,6 +274,18 @@ function recallNow() {
 .hb-empty {
   margin: 0;
   font-size: 12px;
+  color: var(--text-dim);
+}
+.hb-otd {
+  gap: 6px;
+}
+.hb-otd .hb-item {
+  background: rgba(138, 154, 168, 0.06);
+  border-color: rgba(138, 154, 168, 0.18);
+}
+.hb-otd-hint {
+  margin: 8px 0 0;
+  font-size: 11px;
   color: var(--text-dim);
 }
 </style>

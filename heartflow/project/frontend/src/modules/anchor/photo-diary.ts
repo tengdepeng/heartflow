@@ -64,6 +64,8 @@ export interface PhotoEntry {
   caption?: string
   /** 可选归属相册（收藏册）。未分类照片无此字段，向后兼容按月/长廊/胶囊/手札/共鸣接线 */
   albumId?: string
+  /** 可选语音记录（dataURL，本地录制，不上云） */
+  audio?: string
   createdAt: string
 }
 
@@ -116,6 +118,7 @@ function alignEntry(raw: Partial<PhotoEntry> & { images?: unknown }): PhotoEntry
     captions: alignList(raw.captions as string[] | undefined, n),
     caption: typeof raw.caption === 'string' && raw.caption ? raw.caption : undefined,
     albumId: typeof raw.albumId === 'string' ? raw.albumId : undefined,
+    audio: typeof raw.audio === 'string' && raw.audio ? raw.audio : undefined,
     createdAt: typeof raw.createdAt === 'string' ? raw.createdAt : new Date().toISOString(),
   }
 }
@@ -311,6 +314,38 @@ export function usePhotoDiary() {
     save()
   }
 
+  /** 写入某日语音记录（dataURL）。若该日尚无条目则新建纯语音条目；已存在则覆盖 audio 字段。 */
+  function addAudio(date: string, dataUrl: string): boolean {
+    if (!dataUrl) return false
+    clearPhotoDiaryMessages()
+    const prevChars = JSON.stringify(entries.value).length
+    const existing = entries.value.find(e => e.date === date)
+    let next: PhotoEntry[]
+    if (existing) {
+      const merged = alignEntry({ ...existing, audio: dataUrl, createdAt: new Date().toISOString() })
+      next = entries.value.map(e => (e.date === date ? merged : e))
+    } else {
+      next = [alignEntry({ date, audio: dataUrl }), ...entries.value]
+    }
+    if (!hasRoomFor(prevChars, JSON.stringify(next).length)) {
+      photoDiaryError.value = '本地存储空间不足，未能保存语音。请先导出备份并删除部分旧记录。'
+      return false
+    }
+    entries.value = next
+    save()
+    return true
+  }
+
+  /** 移除某日语音记录 */
+  function removeAudio(date: string): boolean {
+    const e = entries.value.find(x => x.date === date)
+    if (!e || !e.audio) return false
+    e.audio = undefined
+    entries.value = [...entries.value]
+    save()
+    return true
+  }
+
   // ---- 收藏册（用户自定义相册）----
   function getAlbum(id: string): PhotoAlbum | undefined {
     return albums.value.find(a => a.id === id)
@@ -397,7 +432,7 @@ export function usePhotoDiary() {
       const valid = list
         .filter((e): e is Partial<PhotoEntry> => !!e && typeof e === 'object' && typeof e.date === 'string' && Array.isArray((e as { images?: unknown }).images))
         .map(e => alignEntry(e))
-        .filter(e => e.images.length > 0)
+        .filter(e => e.images.length > 0 || !!e.audio)
       const existingIds = new Set(entries.value.map(e => e.id))
       const existingDates = new Set(entries.value.map(e => e.date))
       const fresh = valid.filter(e => !existingIds.has(e.id) && !existingDates.has(e.date))
@@ -429,6 +464,8 @@ export function usePhotoDiary() {
     setImageCaption,
     setEntryCaption,
     removeEntry,
+    addAudio,
+    removeAudio,
     getAlbum,
     addAlbum,
     renameAlbum,

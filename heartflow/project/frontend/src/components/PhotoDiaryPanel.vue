@@ -17,6 +17,10 @@
           <span class="pd-stat-label">日期</span>
         </div>
         <div class="pd-stat">
+          <span class="pd-stat-num">{{ voiceCount }}</span>
+          <span class="pd-stat-label">语音</span>
+        </div>
+        <div class="pd-stat">
           <span class="pd-stat-num">{{ remaining }}</span>
           <span class="pd-stat-label">本日余量</span>
         </div>
@@ -33,6 +37,13 @@
         <button class="pd-btn pd-btn-primary" :disabled="!pendingFiles.length || uploading" @click="confirmUpload">
           {{ uploading ? '处理中…' : '上传' }}
         </button>
+      </div>
+
+      <!-- 录音：本地 MediaRecorder，dataURL 存本地，不上云（对标 Day One 语音日记） -->
+      <div class="pd-record-row">
+        <button v-if="!recording" class="pd-btn pd-btn-primary" :disabled="!audioSupported" data-test="pd-record" @click="startRecording">🎙 录音</button>
+        <button v-else class="pd-btn pd-rec-stop" data-test="pd-stop" @click="stopRecording">⏹ 停止 {{ recLabel }}</button>
+        <span v-if="!audioSupported" class="pd-hint">当前环境不支持录音</span>
       </div>
 
       <!-- 与逐日心锚的日期绑定：所选日期的心锚情况，以及可快速跳转的心锚日期 -->
@@ -263,6 +274,10 @@
               <button class="pd-btn pd-mini pd-danger" data-test="pd-del-day" @click="removeDay(entry)">删除本日</button>
             </span>
           </div>
+          <p v-if="entry.audio" class="pd-entry-audio-row" data-test="pd-audio">
+            <audio controls :src="entry.audio" class="pd-entry-audio" />
+            <button class="pd-btn pd-mini pd-danger" @click="removeAudioDay(entry.date)">移除语音</button>
+          </p>
           <p v-if="editingCaptionId === entry.id" class="pd-entry-cap-edit">
             <input v-model="editCaptionText" class="pd-input pd-caption" placeholder="整条日记说明" data-test="pd-cap-input" />
             <button class="pd-btn pd-mini" data-test="pd-cap-save" @click="saveCaption(entry)">保存</button>
@@ -361,7 +376,7 @@
 
 <script setup lang="ts">
 import { getLocalMonthKey } from '../utils/time'
-import { computed, reactive, ref } from 'vue'
+import { computed, reactive, ref, onUnmounted } from 'vue'
 import {
   usePhotoDiary,
   todayKey,
@@ -407,6 +422,12 @@ const pendingFiles = ref<File[]>([])
 const uploading = ref(false)
 const localError = ref<string | null>(null)
 
+const recording = ref(false)
+const recSeconds = ref(0)
+const recTimer = ref<number | null>(null)
+const mediaRecorder = ref<any>(null)
+const audioChunks = ref<BlobPart[]>([])
+
 const viewer = reactive({ open: false, date: '', index: 0 })
 const drag = reactive({ date: '', from: -1, over: -1 })
 
@@ -414,7 +435,16 @@ const errorMsg = computed(() => localError.value || photoDiaryError.value)
 const noticeMsg = computed(() => photoDiaryNotice.value)
 
 const photoCount = computed(() => diary.entries.value.reduce((s, e) => s + e.images.length, 0))
+const voiceCount = computed(() => diary.entries.value.filter(e => e.audio).length)
 const remaining = computed(() => PHOTO_MAX_PER_ENTRY - (diary.getByDate(date.value)?.images.length ?? 0))
+
+const audioSupported = computed(
+  () => typeof window !== 'undefined' && typeof (window as any).MediaRecorder !== 'undefined' && !!navigator.mediaDevices?.getUserMedia,
+)
+const recLabel = computed(() => {
+  const s = recSeconds.value
+  return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`
+})
 
 const sortedEntries = computed(() => [...diary.entries.value].sort((a, b) => b.date.localeCompare(a.date)))
 
@@ -614,6 +644,70 @@ async function confirmUpload() {
   caption.value = ''
   uploading.value = false
   if (fileInput.value) fileInput.value.value = ''
+}
+
+// ---- 录音（本地 MediaRecorder，dataURL 存本地，不上云；对标 Day One 语音日记）----
+function blobToDataUrl(blob: Blob): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const r = new FileReader()
+    r.onload = () => resolve(r.result as string)
+    r.onerror = () => reject(new Error('读取录音失败'))
+    r.readAsDataURL(blob)
+  })
+}
+function startRecTimer(): void {
+  stopRecTimer()
+  recTimer.value = window.setInterval(() => { recSeconds.value += 1 }, 1000)
+}
+function stopRecTimer(): void {
+  if (recTimer.value !== null) {
+    clearInterval(recTimer.value)
+    recTimer.value = null
+  }
+}
+// 卸载兜底：录音进行中离开组件时，计时器本会一直跑到页面关闭。
+// 录音函数自身在 stopRecTimer 之外（用户主动停止）已覆盖，此处只补组件级清理。
+onUnmounted(stopRecTimer)
+async function startRecording(): Promise<void> {
+  if (!audioSupported.value) {
+    localError.value = '当前环境不支持录音（需在 HTTPS 或桌面端）。'
+    return
+  }
+  try {
+    const stream = await navigator.mediaDevices!.getUserMedia({ audio: true })
+    const MR = (window as any).MediaRecorder
+    const mime = MR.isTypeSupported?.('audio/webm') ? 'audio/webm' : (MR.isTypeSupported?.('audio/mp4') ? 'audio/mp4' : '')
+    const rec: any = new MR(mime ? { mimeType: mime } : undefined)
+    audioChunks.value = []
+    rec.ondataavailable = (e: any) => { if (e.data && e.data.size > 0) audioChunks.value.push(e.data) }
+    rec.onstop = async () => {
+      const blob = new Blob(audioChunks.value as BlobPart[], { type: mime || 'audio/webm' })
+      try {
+        const url = await blobToDataUrl(blob)
+        diary.addAudio(date.value, url)
+      } catch {
+        localError.value = '录音保存失败'
+      }
+      stopRecTimer()
+      recording.value = false
+      mediaRecorder.value = null
+      stream.getTracks().forEach(t => t.stop())
+    }
+    rec.start()
+    mediaRecorder.value = rec
+    recording.value = true
+    recSeconds.value = 0
+    startRecTimer()
+  } catch (err: any) {
+    recording.value = false
+    localError.value = err?.name === 'NotAllowedError' ? '麦克风权限被拒绝，无法录音。' : '无法启动录音。'
+  }
+}
+function stopRecording(): void {
+  mediaRecorder.value?.stop()
+}
+function removeAudioDay(d: string): void {
+  diary.removeAudio(d)
 }
 
 // ---- 拖拽排序（桌面）；移动端可用全屏浮层的「前移 / 后移」 ----
@@ -869,6 +963,29 @@ async function onImport(e: Event) {
   font-size: 12px;
   color: #ff9b8a;
   margin: 6px 0 0;
+}
+.pd-record-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+.pd-rec-stop {
+  background: rgba(196, 106, 90, 0.18);
+  border-color: rgba(196, 106, 90, 0.5);
+  color: #e89a8a;
+}
+.pd-entry-audio-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 0 0;
+  flex-wrap: wrap;
+}
+.pd-entry-audio {
+  height: 34px;
+  max-width: 260px;
 }
 .pd-entry {
   background: rgba(255, 255, 255, 0.04);

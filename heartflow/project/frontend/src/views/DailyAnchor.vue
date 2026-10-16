@@ -944,7 +944,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
   margin: 0 auto;
   /* 左右/顶部内边距交给 RoomLayout 统一内容区，根仅保留底部浮层避让 */
   padding: 0 0 80px;
-  min-height: 100vh;
+  min-height: 100%;
   /* 桌面木质纹理模拟 — 微妙的暖褐色底 */
   background:
     radial-gradient(ellipse 80% 60% at 50% 40%, rgba(var(--accent-rgb), 0.03) 0%, transparent 70%),
