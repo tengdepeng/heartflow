@@ -74,7 +74,7 @@
               :pomodoro-phase="pomodoroPhase"
               :overflow="overflowEnabled"
               :isOverflowing="isOverflowing"
-              :force-reveal="true"
+              :force-reveal="noHover"
               @toggle="toggle"
               @reset="reset"
               @switchMode="switchMode"
@@ -233,6 +233,16 @@ const currentRoom = computed<HomeRoom>(() => {
 })
 
 const gestureSurface = ref<HTMLElement | null>(null)
+
+/** 无 hover 设备（手机/平板）：控件无法靠悬停浮现 → 强制常显；桌面（有 hover）→ 恢复悬停自动隐藏 */
+const noHover = ref(false)
+onMounted(() => {
+  const mq = window.matchMedia('(hover: none)')
+  noHover.value = mq.matches
+  const onChange = (e: MediaQueryListEvent) => { noHover.value = e.matches }
+  mq.addEventListener('change', onChange)
+  onUnmounted(() => mq.removeEventListener('change', onChange))
+})
 
 const dispatchGesture = createGestureDispatcher({
   getBindings: () => configRef.gestures.bindings,

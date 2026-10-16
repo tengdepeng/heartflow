@@ -297,14 +297,31 @@ const showFinish = computed(() =>
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 8px 12px;
-  margin-bottom: 12px;
+  padding: 0 12px;
+  margin-bottom: 0;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0);
   color: rgba(255, 255, 255, 0.78);
   backdrop-filter: blur(12px);
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+  opacity: 0;
+  max-height: 0;
+  overflow: hidden;
+  transform: translateY(-6px);
+  pointer-events: none;
+  transition: opacity 0.35s ease, transform 0.35s ease, max-height 0.35s ease,
+    margin-bottom 0.35s ease, padding 0.35s ease, border-color 0.35s ease;
+}
+/* 与 .timer-panel 同源：仅悬停/聚焦（或 forceReveal）时浮现，其余自动隐藏 */
+.timer-controls.reveal .timer-status {
+  opacity: 1;
+  max-height: 48px;
+  margin-bottom: 12px;
+  padding: 8px 12px;
+  border-color: rgba(255, 255, 255, 0.08);
+  transform: translateY(0);
+  pointer-events: auto;
 }
 
 .timer-status__dot {
