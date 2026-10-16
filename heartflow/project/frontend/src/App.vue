@@ -295,6 +295,7 @@ import type { BackgroundMediaConfig } from './types'
 // composable 静态导入（触发逻辑小），重组件懒加载，首屏不打包
 import { useAstrolabe } from './modules/astrolabe'
 import { useLayerSwitch } from './composables/useLayerSwitch'
+import { useGlobalFileDrop } from './composables/useGlobalFileDrop'
 import { safePush } from '@/utils/router-safe'
 import CommandPalette from './components/CommandPalette.vue'
 import RoomAppearancePopover from './components/RoomAppearancePopover.vue'
@@ -389,6 +390,8 @@ const cmdOpen = ref(false)
 const roomShellOpen = ref(false)
 const router = useRouter()
 const { open: openLayerSwitch } = useLayerSwitch()
+// 全局文件拖入监听：拖入 .md/.txt/.pdf/图片 → emit hf://files-dropped
+useGlobalFileDrop()
 
 const commandItems = computed<CommandItem[]>(() => {
   const roomPaths = new Set(getAllRooms().map((r) => r.path))

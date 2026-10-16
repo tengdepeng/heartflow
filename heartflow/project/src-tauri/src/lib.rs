@@ -11,6 +11,8 @@ use tauri::Manager;
 #[cfg(desktop)]
 use tauri_plugin_global_shortcut::{GlobalShortcutExt, Modifiers, Shortcut, Code};
 use tauri_plugin_shell;
+// deep-link 跨桌面+移动，不限 cfg
+use tauri_plugin_deep_link::DeepLinkExt;
 
 mod touchpoints;
 #[cfg(desktop)]
@@ -422,6 +424,75 @@ fn cmd_clear_storage(app: tauri::AppHandle) -> Result<(), String> {
     Ok(())
 }
 
+// ============================================================
+// 深链直达辅助（识典古籍 DeepLinkHandlerActivity 对标）
+// heartflow:///morphology → /morphology
+// heartflow://room/jingshi → /jingshi
+// heartflow://router?to=path/jingshi → /jingshi
+// 安全门控：只接受 path 段以 / 开头且仅含 a-z0-9_- 的路由，避免伪造任意参数。
+// ============================================================
+
+/// 从 heartflow:///xxx 形式的 URL 解析出 /xxx 路由段。
+/// 返回 None 表示不是合法的 heartflow 深链 URL 或路由不合法。
+fn parse_deep_link_room(url: &str) -> Option<String> {
+    let trimmed = url.trim();
+    if !trimmed.starts_with("heartflow://") {
+        return None;
+    }
+    // 去掉 scheme 前缀
+    let rest = &trimmed["heartflow://".len()..];
+    // 去掉 host（可选）+ path 部分
+    let path = if let Some(idx) = rest.find('/') {
+        &rest[idx..]
+    } else {
+        // heartflow://morphology 形式（无显式 /）
+        if rest.is_empty() {
+            return None;
+        }
+        // 整个 rest 当路由
+        let candidate = format!("/{}", rest.split('?').next().unwrap_or(""));
+        if is_valid_route(&candidate) {
+            return Some(candidate);
+        }
+        return None;
+    };
+    // 去掉查询参数
+    let path_clean = path.split('?').next().unwrap_or("");
+    if path_clean.is_empty() || path_clean == "/" {
+        return None;
+    }
+    if is_valid_route(path_clean) {
+        Some(path_clean.to_string())
+    } else {
+        None
+    }
+}
+
+/// 路由合法性检查：必须 / 开头 + 仅含小写字母数字下划线和连字符。
+/// 白名单而非黑名单，避免注入意外参数。
+fn is_valid_route(route: &str) -> bool {
+    if !route.starts_with('/') {
+        return false;
+    }
+    let trimmed = &route[1..]; // 去掉前导 /
+    if trimmed.is_empty() {
+        return false;
+    }
+    trimmed.chars().all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '_' || c == '-' || c == '/')
+}
+
+/// 唤起主窗 + emit_open_room 事件。供 single_instance callback 和 deep-link 复用。
+#[cfg(desktop)]
+fn focus_main_and_emit_room(app: &tauri::AppHandle, room: &str) {
+    // 唤起主窗（可能被隐藏）再推事件，避免「事件发了但窗没起」
+    if let Some(w) = app.get_webview_window("main") {
+        let _ = w.show();
+        let _ = w.unminimize();
+        let _ = w.set_focus();
+    }
+    shortcuts::emit_open_room(app, room);
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     let mut builder = tauri::Builder::default()
@@ -430,7 +501,10 @@ pub fn run() {
         // 系统通知：跨端（桌面+移动），镜我/守护室/思绪书房共用
         .plugin(tauri_plugin_notification::init())
         // opener：接收系统分享/文件拖入 + 打开外部 URL
-        .plugin(tauri_plugin_opener::init());
+        .plugin(tauri_plugin_opener::init())
+        // deep-link：识典古籍 DeepLinkHandlerActivity 对标
+        // heartflow:///morphology → /morphology 路由
+        .plugin(tauri_plugin_deep_link::init());
 
     // 全局热键插件：桌面专用（切换 AuraLayer 透明窗显隐），移动端不支持该 API
     #[cfg(desktop)]
@@ -440,15 +514,19 @@ pub fn run() {
         // 单实例插件：桌面快捷方式二次点击须由既有进程接管 argv，
         // 否则会开出第二个窗口（且第二个窗口拿不到「跳哪个房间」的语义位置）。
         // 回调签名 (app, argv, cwd)：argv 含第二次启动的完整命令行。
+        // deep-link feature 已启用，argv 里可能有 heartflow:///xxx URL。
         builder = builder.plugin(tauri_plugin_single_instance::init(|app, argv, _cwd| {
+            // 1. 优先 parse --hf-room= 参数（桌面快捷方式）
             if let Some(room) = shortcuts::parse_room_arg(&argv) {
-                // 唤起主窗（可能被隐藏）再推事件，避免「事件发了但窗没起」
-                if let Some(w) = app.get_webview_window("main") {
-                    let _ = w.show();
-                    let _ = w.unminimize();
-                    let _ = w.set_focus();
+                focus_main_and_emit_room(app, &room);
+                return;
+            }
+            // 2. 兜底：扫描 argv 找 heartflow:///xxx 深链 URL
+            for arg in &argv {
+                if let Some(room) = parse_deep_link_room(arg) {
+                    focus_main_and_emit_room(app, &room);
+                    return;
                 }
-                shortcuts::emit_open_room(app, &room);
             }
         }));
     }
@@ -529,6 +607,33 @@ pub fn run() {
                     },
                 );
             }
+
+            // —— Deep Link 初始化 ——
+            // heartflow:///morphology → /morphology 路由跳转
+            // 借鉴来源：识典古籍 DeepLinkHandlerActivity
+            // Windows/Linux 运行时注册 scheme（开发态也能用，不要求安装）
+            #[cfg(any(target_os = "windows", target_os = "linux"))]
+            {
+                let _ = app.deep_link().register_all();
+            }
+
+            // 运行时深链事件监听（全平台：desktop + mobile）
+            // on_open_url 在 app 已运行时收到 heartflow://xxx 触发；
+            // 冷启动时 deep-link 插件自动通过 single_instance argv 传递（已在上方处理）。
+            let handle = app.handle().clone();
+            let _ = app.deep_link().on_open_url(move |event| {
+                for url in event.urls() {
+                    let url_str = url.as_str();
+                    if let Some(room) = parse_deep_link_room(url_str) {
+                        #[cfg(desktop)]
+                        focus_main_and_emit_room(&handle, &room);
+                        #[cfg(not(desktop))]
+                        {
+                            let _ = handle.emit("hf://open-room", &room);
+                        }
+                    }
+                }
+            });
 
             Ok(())
         })
