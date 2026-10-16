@@ -576,6 +576,23 @@ pub fn run() {
                 {
                     eprintln!("failed to create aura window: {}", e);
                 }
+
+                // R5: AR 悬浮标注球（对标 AR星座 SYSTEM_ALERT_WINDOW）
+                // 纯桌面端：透明无边框 80x80 小球窗，悬浮在主窗之上
+                // 默认隐藏；地图室激活时前端 show() + setIgnoreCursorEvents(true)
+                if let Err(e) = tauri::WebviewWindowBuilder::new(app, "ar-bubble", tauri::WebviewUrl::App("index.html".into()))
+                    .title("Heartflow AR Bubble")
+                    .transparent(true)
+                    .always_on_top(true)
+                    .decorations(false)
+                    .inner_size(80.0, 80.0)
+                    .build()
+                {
+                    eprintln!("failed to create ar-bubble window: {}", e);
+                }
+                if let Some(bubble) = app.get_webview_window("ar-bubble") {
+                    let _ = bubble.hide();
+                }
             }
 
             // 启动即隐藏 aura 透明窗（避免一开机就盖一层）；由全局热键 / 退出保活唤起。

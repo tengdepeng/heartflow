@@ -165,8 +165,10 @@
 </template>
 
 <script setup lang="ts">
-import { ref, reactive, computed, onMounted } from 'vue'
+import { ref, reactive, computed, onMounted, onBeforeUnmount } from 'vue'
 import { useViewEntrance } from '../composables/useViewEntrance'
+// R5: AR 悬浮标注球 —— 地图室激活时显示透明 80x80 小球窗悬浮
+import { showARBubble, hideARBubble } from '../composables/useARBubble'
 import RoomLayout from '../components/RoomLayout.vue'
 import { useMap } from '../modules/map'
 import type { Place } from '../modules/map'
@@ -338,7 +340,16 @@ function fmt(iso: string) {
   return `${d.getMonth() + 1}/${d.getDate()}`
 }
 
-onMounted(() => { load(); loadNodes() })
+onMounted(() => {
+  load()
+  loadNodes()
+  // R5: 进入地图室时激活 AR 悬浮标注球（透明 80x80 小窗悬浮 + 点击穿透）
+  void showARBubble()
+})
+onBeforeUnmount(() => {
+  // R5: 离开地图室时收起标注球
+  void hideARBubble()
+})
 </script>
 
 <style scoped>
