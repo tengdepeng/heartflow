@@ -288,9 +288,11 @@
 
 <script setup lang="ts">
 import { ref, computed, onMounted, nextTick, watch } from 'vue'
-import { useStudy, tagFrequencies, pickRandom } from '../modules/study'
+import { useStudy, tagFrequencies, pickRandom, computeStudyStreak } from '../modules/study'
 // 文件拖入自动导入：hf://files-dropped → create() 入库（借鉴 OneNote SharingActivity）
 import { useDropImport } from '../modules/study/useDropImport'
+// R2: 桌面角标连续学习天数（对标多邻国 READ_APP_BADGE）
+import { refreshStreakBadge } from '../composables/useTrayBadge'
 import { getLocalDateKey } from '../utils/time'
 import { useNoteLinks } from '../modules/study/note-links'
 import { getSpineColor, formatNoteDate } from '../modules/study/types'
@@ -353,9 +355,17 @@ function emitStudySignal() {
 onMounted(() => {
   study.load()
   emitStudySignal()
+  // R2: 进入思绪书房时刷新桌面角标（连续学习天数）
+  void refreshStreakBadge(computeStudyStreak(study.notes.value))
 })
 // 笔记增减时刷新书房信号，让其他房间实时感知（守本地私有·不外发）
 watch(() => study.notes.value.length, emitStudySignal)
+// R2: 笔记增删改 → 实时刷新托盘角标
+watch(
+  () => study.notes.value,
+  (notes) => { void refreshStreakBadge(computeStudyStreak(notes)) },
+  { deep: true },
+)
 
 // 筛选
 const activeTag = ref('')

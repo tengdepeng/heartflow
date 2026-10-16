@@ -17,6 +17,32 @@ export type { Note }
 export { tagFrequencies, pickRandom }
 
 /**
+ * 计算连续活跃天数（对标多邻国 READ_APP_BADGE 桌面角标连续学习天数）。
+ * 从今天往回数：每天至少有 1 条 active 笔记（createdAt 或 updatedAt 在那天）就算入。
+ * 断了就停。今天没写但昨天有 → streak=1。
+ * 纯函数，不依赖 store，方便 useTrayBadge 直接调。
+ */
+export function computeStudyStreak(notes: Note[]): number {
+  // 收集所有 active 笔记的 YYYY-MM-DD 集合
+  const active = notes.filter(n => !n.archived)
+  const days = new Set<string>()
+  for (const n of active) {
+    if (n.createdAt) days.add(n.createdAt.slice(0, 10))
+    if (n.updatedAt) days.add(n.updatedAt.slice(0, 10))
+  }
+  if (days.size === 0) return 0
+
+  const streakDate = (d: Date): string => d.toISOString().slice(0, 10)
+  let d = new Date()
+  let streak = 0
+  while (days.has(streakDate(d))) {
+    streak++
+    d.setDate(d.getDate() - 1)
+  }
+  return streak
+}
+
+/**
  * 从文本中提取 #标签（支持中英文/数字/下划线，去重、去除 # 前缀）。
  * 对应蓝图17 九 · flomo 式「标签涌现」。
  */
