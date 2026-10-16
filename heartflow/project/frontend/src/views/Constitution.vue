@@ -477,6 +477,23 @@
             </span>
           </label>
         </div>
+
+        <div class="override-card override-card--gate">
+          <div class="override-info">
+            <span class="override-label">守护室·开机自启</span>
+            <span class="override-desc">对标夜间模式 RECEIVE_BOOT_COMPLETED / OpenWrite 开机自启恢复。开启后系统启动时自动拉起 Heartflow 并进入守护室模式（护眼层 + 白噪音，跳过主界面）。Windows 写注册表 HKCU\...\Run，macOS 写 launchd plist。默认关闭，零侵入。</span>
+          </div>
+          <label class="toggle-switch">
+            <input
+              type="checkbox"
+              :checked="configStore.config.complianceOverride.allowAutostartGuardian"
+              @change="onAutostartToggle(($event.target as HTMLInputElement).checked)"
+            />
+            <span class="toggle-track">
+              <span class="toggle-thumb"></span>
+            </span>
+          </label>
+        </div>
       </div>
     </section>
 
@@ -663,6 +680,8 @@ import type { MutableRule } from '@/types'
 import { useConstitutionEffect, useRuleEffectPreview } from '@/composables/useConstitutionEffect'
 import { ruleHasRuntimeEffect } from '@/engine/constitution-effects'
 import { useViewEntrance } from '../composables/useViewEntrance'
+// R1: 开机自启守护（对标夜间模式 RECEIVE_BOOT_COMPLETED）
+import { useAutostart } from '../composables/useAutostart'
 import ConstitutionStatusPanel from '@/components/ConstitutionStatusPanel.vue'
 import ConstitutionBridgePanel from '@/components/ConstitutionBridgePanel.vue'
 import OsNotificationAuditPanel from '@/components/OsNotificationAuditPanel.vue'
@@ -675,6 +694,13 @@ const { entranceRef, entranceClass } = useViewEntrance()
 const store = useConstitutionStore()
 const configStore = useConfigStore()
 const effectEngine = useConstitutionEffect()
+
+// R1: 开机自启守护 — 前端 toggle 变化时同步写系统启动项注册表
+const autostart = useAutostart()
+async function onAutostartToggle(v: boolean) {
+  await autostart.isEnabled() === v ? null : (v ? autostart.enable() : autostart.disable())
+  configStore.updateComplianceOverride('allowAutostartGuardian', v)
+}
 
 const romanNumerals = ['I', 'II', 'III', 'IV']
 

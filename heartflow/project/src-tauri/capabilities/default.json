@@ -8,6 +8,11 @@
     "shell:allow-open",
     "notification:default",
     "opener:default",
-    "deep-link:default"
+    "deep-link:default",
+    "autostart:allow-enable",
+    "autostart:allow-disable",
+    "autostart:allow-is-enabled",
+    "core:window:allow-set-badge-count",
+    "core:window:allow-set-overlay-icon"
   ]
 }

@@ -508,6 +508,7 @@ export const DEFAULT_CONFIG: AppConfig = {
     allowExternalAI: false,
     allowRemoteFonts: false,
     allowExternalLinks: false,
+    allowAutostartGuardian: false,
   },
   /** 用户显式操作过的合规覆盖字段（持久化，优先级高于引擎推导） */
   overrideUserTouched: [],

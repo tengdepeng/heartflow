@@ -542,6 +542,13 @@ export interface AppConfig {
      * 纯本地 deep-link / Ctrl+Shift+H / 文件拖入 / 全局快捷键 不受此项影响。
      */
     allowExternalLinks: boolean
+    /**
+     * 守护室·开机自启：true = 系统启动时自动拉起 Heartflow 并进入守护室模式
+     * （传递 --guardian-mode 参数，跳过主界面直接启动护眼层 + 白噪音）。
+     * 对标夜间模式 RECEIVE_BOOT_COMPLETED / OpenWrite 开机自启恢复。
+     * 默认 false：不写注册表，完全零侵入。
+     */
+    allowAutostartGuardian: boolean
   }
   /** 世界壳（三层空间）配置单一真源 */
   worldShell: WorldShellConfig
