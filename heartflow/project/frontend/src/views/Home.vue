@@ -74,6 +74,7 @@
               :pomodoro-phase="pomodoroPhase"
               :overflow="overflowEnabled"
               :isOverflowing="isOverflowing"
+              :force-reveal="true"
               @toggle="toggle"
               @reset="reset"
               @switchMode="switchMode"

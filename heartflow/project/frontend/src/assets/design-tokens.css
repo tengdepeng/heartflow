@@ -154,6 +154,25 @@
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+  /* 双保险：即便个别元素不继承 html 上的声明，* 也强制透明，
+     彻底消除 Android WebView 默认点按蓝闪（rgba(51,181,229,0.4)）。 */
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ---- 移动端触控优化（点击自适应关键）----
+   桌面点击即时、无延迟；手机 WebView 默认会因「等待判断是否双击缩放」引入
+   点按延迟，且单击易被误判成双击缩放的前半拍，体感比鼠标点击钝。
+   touch-action: manipulation 禁用双击缩放手势、同时保持纵向/横向平移与 pinch 缩放
+   （仍保留无障碍 pinch 缩放，不影响已有组件显式设的 touch-action:none 画布/拖拽）。
+   该属性不继承，仅作用于未显式声明 touch-action 的元素（普通按钮/内容），
+   与全仓已设 touch-action:none 的画布/抽屉/手柄互不冲突。
+
+   -webkit-tap-highlight-color：项目全程未声明该属性，Android WebView 默认点按高亮为
+   半透明蓝（实测 rgba(51,181,229,0.4)），每次点按都闪一下蓝——尤其浮岛/按钮密集处明显。
+   该属性可继承，在 html 上置 transparent 即全树消除蓝闪；桌面无此默认高亮，不受影响。 */
+html {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
@@ -197,8 +216,11 @@ button {
     height: auto !important;
     min-height: auto !important;
     max-height: calc(100dvh - var(--nav-safe-bottom, 120px) - env(safe-area-inset-bottom, 0px)) !important;
-    /* 右侧预留 mirror-self 浮窗安全区（仅 ≤639px 覆盖任何 scoped 基线右内边距） */
-    padding-right: var(--mirror-self-clear, 72px) !important;
+    /* 自适应修正（真机 411px 实测）：不再全页砍 padding-right 给镜我浮窗让位——
+       78px 会把内容区压到 333px，是移动端全页面布局变形（卡片挤压/统计条截断/双栏不换行）的
+       第一元凶。改为纵向预留：底部抬升涵盖镜我球高带（bottom:80px + 球高 ~73px ≈ 96px），
+       内容底沿自然落在浮窗上方，右下交互同样不被盖住/抢点，同时保住全屏宽度。 */
+    padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)) !important;
   }
   button,
   a,

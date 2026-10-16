@@ -72,3 +72,27 @@ export {
   TEN_SCALES,
 } from './ten-ten-ten'
 export type { TenTenTenEntry, TenTenTenInput, TenTenTenSummary } from './ten-ten-ten'
+
+// ---- 生命之轮（Wheel of Life · 维度可自定义，只呈现刻度与增减，不评判）----
+export {
+  useWheelOfLife,
+  resetWheelOfLife,
+  validateWheelLabel,
+  buildWheelGeometry,
+  summarizeWheel,
+  defaultWheelState,
+  WHEEL_KEY,
+  WHEEL_SNAPSHOTS_KEY,
+  WHEEL_MAX,
+  WHEEL_MIN,
+  DEFAULT_WHEEL_LABELS,
+} from './wheel-of-life'
+export type {
+  WheelDim,
+  WheelSnapshot,
+  WheelState,
+  WheelCheck,
+  WheelPoint,
+  WheelGeometry,
+  WheelSummary,
+} from './wheel-of-life'

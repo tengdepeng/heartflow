@@ -20,7 +20,6 @@
   .ms-restore-pill,
   .sidebar-overlay,
   .base-modal,
-  .advisor-dock,
   .pending-actions-tray {
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;

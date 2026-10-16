@@ -35,6 +35,20 @@
       <p v-else class="ca-empty">还没有主题，创建一个开始定制。</p>
     </div>
 
+    <!-- 内置主题预设 -->
+    <div class="ca-block">
+      <span class="ca-block-label">内置主题预设</span>
+      <div class="ca-chips">
+        <button
+          v-for="p in THEME_PRESETS"
+          :key="p.name"
+          class="ca-chip"
+          @click="applyPreset(p.name)"
+        >🖌 {{ p.name }}</button>
+      </div>
+      <p class="ca-empty ca-preset-hint">一键套用预设，之后仍可继续微调（宪法第2条·超级自定义）。</p>
+    </div>
+
     <!-- 材质 / 动画 -->
     <div class="ca-block">
       <span class="ca-block-label">材质预设</span>
@@ -86,6 +100,7 @@ import {
   MATERIAL_PRESETS,
   ANIMATION_PRESETS,
   MATERIAL_TYPE_META,
+  THEME_PRESETS,
 } from '../modules/customization/customization-advanced'
 
 /** 本地日历日（dayOf）：UTC 串切日会把凌晨记录归到前一天 */
@@ -112,6 +127,11 @@ function addTheme() {
   if (!themeName.value.trim()) return
   c.createTheme(themeName.value.trim(), themeDark.value)
   themeName.value = ''
+}
+/** 一键应用内置主题预设（如「水墨晕染」），创建后立即启用 */
+function applyPreset(name: string) {
+  const theme = c.createThemeFromPreset(name)
+  if (theme) c.activateTheme(theme.id)
 }
 function removeTheme(id: string) {
   c.deleteTheme(id)

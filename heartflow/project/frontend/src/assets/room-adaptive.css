@@ -173,3 +173,23 @@
 .main-content > * {
   min-height: 100% !important;
 }
+
+/* ---- 进房间交互 #3：移动端进房间位移收敛 30→16px ----
+   基值在 animations.css 的 .light-gate-*-enter-from（桌面 30px 不变）。
+   手机屏 30px 位移过冲，≤640px 收敛为 16px。
+   room-adaptive.css 晚于 animations.css 引入（main.ts:6 vs :9），
+   同特异性下后者胜，无需提特异性。 */
+@media (max-width: 640px) {
+  .light-gate-forward-enter-from {
+    transform: scale(0.92) translateX(16px);
+  }
+  .light-gate-backward-enter-from {
+    transform: scale(0.92) translateX(-16px);
+  }
+  .light-gate-branch-enter-from {
+    transform: scale(0.92) translateY(16px);
+  }
+  .light-gate-return-enter-from {
+    transform: scale(0.92) translateY(-16px);
+  }
+}

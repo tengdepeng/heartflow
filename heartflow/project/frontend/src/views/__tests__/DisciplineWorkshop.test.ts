@@ -592,3 +592,4 @@ describe('集成：打卡日历热力图（INCR-537）', () => {
     expect(wrapper.text()).toContain('🔥 3 天')
   })
 })
+

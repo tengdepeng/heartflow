@@ -26,6 +26,22 @@
         <span class="scp-detail-name">{{ active.name }} · {{ active.ambient }}</span>
       </div>
 
+      <!-- 冥想引导：本地引导语 + 静谧呼吸光球（无音频、无付费墙） -->
+      <div v-if="active?.kind === 'meditation'" class="scp-guide">
+        <span class="scp-guide-orb" aria-hidden="true"></span>
+        <p class="scp-guide-text">{{ active.guide }}</p>
+      </div>
+
+      <!-- 呼吸引导：跟随光球胀缩，周期 = breathMs（复用宪法节奏基调） -->
+      <div v-else-if="active?.kind === 'breathing'" class="scp-breath">
+        <span
+          class="scp-breath-orb"
+          :style="{ animationDuration: `${active.breathMs ?? 8000}ms` }"
+          aria-hidden="true"
+        ></span>
+        <p class="scp-breath-text">{{ breathHint }}</p>
+      </div>
+
       <div class="scp-section">
         <span class="scp-section-label">情绪旋律</span>
         <div class="scp-tags">
@@ -94,6 +110,9 @@ const EMOTION_LABELS: Record<EmotionType, string> = {
 const SEASON_LABELS: Record<Season, string> = {
   spring: '春', summer: '夏', autumn: '秋', winter: '冬',
 }
+
+/** 呼吸引导文案（与光球动画同步：胀大吸气、缩小呼气） */
+const breathHint = '跟随光球：胀大时缓缓吸气，缩小时慢慢呼气。'
 </script>
 
 <style scoped>
@@ -179,6 +198,71 @@ const SEASON_LABELS: Record<Season, string> = {
 .scp-section-label {
   font-size: 11px;
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+}
+
+/* 冥想引导 */
+.scp-guide {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 10px;
+  background: rgba(138, 154, 168, 0.07);
+  border: 1px solid rgba(138, 154, 168, 0.18);
+}
+.scp-guide-orb {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 40%, rgba(216, 230, 240, 0.55), rgba(138, 154, 168, 0.15));
+  box-shadow: 0 0 24px rgba(138, 154, 168, 0.35);
+  animation: scp-meditation 6s ease-in-out infinite;
+}
+@keyframes scp-meditation {
+  0%, 100% { transform: scale(1); opacity: 0.7; }
+  50% { transform: scale(1.18); opacity: 1; }
+}
+.scp-guide-text {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  text-align: center;
+}
+
+/* 呼吸引导 */
+.scp-breath {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 10px;
+  background: rgba(128, 184, 208, 0.07);
+  border: 1px solid rgba(128, 184, 208, 0.18);
+}
+.scp-breath-orb {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 40%, rgba(200, 230, 245, 0.6), rgba(128, 184, 208, 0.2));
+  box-shadow: 0 0 36px rgba(128, 184, 208, 0.4);
+  /* animationDuration 由 active.breathMs 注入（必带单位，避免裸数字退回 0s） */
+  animation-name: scp-breath;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+@keyframes scp-breath {
+  0%, 100% { transform: scale(0.78); opacity: 0.6; }
+  50% { transform: scale(1.25); opacity: 1; }
+}
+.scp-breath-text {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  text-align: center;
 }
 .scp-tags {
   display: flex;

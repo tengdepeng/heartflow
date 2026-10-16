@@ -2568,12 +2568,15 @@ const astrolabeSearchStyles = ASTROLABE_SEARCH_STYLES
   }
   .settings-nav__list {
     flex-direction: row;
+    flex-wrap: nowrap;
     gap: 6px;
+    flex-shrink: 0;
   }
   .settings-nav__item {
     white-space: nowrap;
+    flex-shrink: 0;
     /* !important：盖过同档 .settings * { min-width: 0 } 的重置 */
-    min-width: 36px !important;
+    min-width: max-content !important;
   }
   .settings-filter {
     position: static;
@@ -2592,7 +2595,7 @@ const astrolabeSearchStyles = ASTROLABE_SEARCH_STYLES
 
 @media (max-width: 600px) {
   .settings-nav {
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
   }
 }
 

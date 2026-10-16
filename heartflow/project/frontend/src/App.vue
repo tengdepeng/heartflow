@@ -542,6 +542,16 @@ const navBarFloatStyle = computed((): Record<string, string> => {
       transition: 'none',
     }
   }
+  // 平板/移动端：侧栏由 CSS 媒体查询实现为覆盖抽屉；内联 transform 必须留空，
+  // 否则桌面浮动居中/隐藏位移会覆盖掉抽屉的 translateX(0/-110%)。
+  if (isMobileOrTablet.value) {
+    const hidden = sidebarCollapsed.value || appearance.value === 'hidden'
+    return {
+      opacity: hidden ? '0' : '1',
+      pointerEvents: hidden ? 'none' : 'auto',
+      transition: 'transform 0.35s ease, opacity 0.35s ease',
+    }
+  }
   // 常态定位（先算好，隐藏时在其上叠加滑出，不重设 left/top 以免破坏吸附居中）
   let normal: Record<string, string>
   if (sidebarFloatPos.value) {
@@ -2308,6 +2318,10 @@ watch(() => nav.currentRoomId.value, () => {
   overflow-x: clip;
   position: relative;
   z-index: 1;
+  /* 沉浸式状态栏适配：内容区让出挖孔/状态栏（真机实测 inset-top=40px）。
+     背景层(.app-shell/CanvasRoom)不受影响仍全屏铺满；
+     fixed 浮层(FloatingNavBar/MirrorSelf)自带 env() 处理，不受此 padding 影响。 */
+  padding-top: env(safe-area-inset-top, 0px);
 }
 
 /* 侧边栏遮罩：z-index 必须高于 .main-content（1），低于 .nav-bar(--z-navbar=40)，
@@ -2635,7 +2649,7 @@ watch(() => nav.currentRoomId.value, () => {
   }
 
   .main-content {
-    padding-bottom: calc(var(--edge-bar-h, 56px) + 16px);
+    padding-bottom: calc(var(--edge-bar-h, 56px) + 16px + env(safe-area-inset-bottom, 0px));
   }
 
   /* 移动端：星盘浮动按钮上移避开底部悬浮窗 */

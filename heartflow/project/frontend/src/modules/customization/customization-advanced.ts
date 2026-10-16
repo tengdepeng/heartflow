@@ -199,6 +199,28 @@ const SNAPSHOT_STORAGE_KEY = 'hf:customization:snapshots'
 // 高级定制引擎
 // ============================================================
 
+/** 内置主题预设（宪法第2条·超级自定义：用户可在此基础上再改） */
+export type ThemePreset = Omit<ThemeConfig, 'id' | 'createdAt' | 'updatedAt'>
+
+export const THEME_PRESETS: ThemePreset[] = [
+  {
+    name: '水墨晕染',
+    primaryColor: '#8a98a6',
+    secondaryColor: '#b8a890',
+    backgroundColor: '#16191c',
+    surfaceColor: '#1d2125',
+    textColor: '#e6e2da',
+    textSecondaryColor: '#9a958c',
+    borderColor: 'rgba(200, 205, 210, 0.14)',
+    shadowColor: 'rgba(0, 0, 0, 0.35)',
+    materialPreset: MATERIAL_PRESETS.find(m => m.id === 'mat-washi') ?? MATERIAL_PRESETS[0],
+    animationPreset: ANIMATION_PRESETS[0],
+    fontFamily: 'Noto Sans SC',
+    fontSize: 15,
+    isDark: true,
+  },
+]
+
 export function useCustomizationAdvanced() {
   const themes = ref<ThemeConfig[]>(loadThemes())
   const snapshots = ref<SpaceSnapshot[]>(loadSnapshots())
@@ -254,6 +276,22 @@ export function useCustomizationAdvanced() {
       isDark,
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),
+    }
+    themes.value.push(theme)
+    saveThemes()
+    return theme
+  }
+
+  /** 从内置预设创建主题（如「水墨晕染」），创建后返回该主题 */
+  function createThemeFromPreset(presetId: string): ThemeConfig | null {
+    const preset = THEME_PRESETS.find(p => p.name === presetId)
+    if (!preset) return null
+    const now = new Date().toISOString()
+    const theme: ThemeConfig = {
+      ...preset,
+      id: `theme_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+      createdAt: now,
+      updatedAt: now,
     }
     themes.value.push(theme)
     saveThemes()
@@ -415,6 +453,8 @@ export function useCustomizationAdvanced() {
     deleteTheme,
     duplicateTheme,
     activateTheme,
+    createThemeFromPreset,
+    THEME_PRESETS,
 
     // 材质/动画
     applyMaterial,

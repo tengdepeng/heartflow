@@ -1311,7 +1311,7 @@ function navigateToRoom(key: string) {
 
 /* === Responsive === */
 @media (max-width: 860px) { .wl { padding: 32px 20px 64px; } .wl-stats-section { gap: 8px; } .wl-stat-card { padding: 12px 8px; } }
-@media (max-width: 640px) { .wl { padding: 24px 14px 56px; } .wl-stats-section { grid-template-columns: 1fr; } }
+@media (max-width: 639px) { .wl { padding: 24px 14px 56px; } .wl-stats-section { grid-template-columns: 1fr; } }
 @media (max-width: 480px) { .wl-stats-section { grid-template-columns: repeat(2, 1fr); gap: 6px; } .wl-stat-card { padding: 8px; } .wl-summary-header, .wl-summary-row { font-size: 10px; } }
 /* ===== 工作光仪（ClepsydraPanel） ===== */
 .wl-clepsydra-section { margin-bottom: 24px; position: relative; z-index: 1; }
@@ -1328,7 +1328,7 @@ function navigateToRoom(key: string) {
 .wl-analytics-num small { font-size: 11px; font-weight: 400; opacity: 0.6; margin-left: 2px; }
 .wl-analytics-label { font-size: 10px; color: rgba(var(--accent-rgb), 0.5); margin-top: 2px; display: block; }
 
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .wl-analytics-grid { grid-template-columns: repeat(2, 1fr); }
 }
 /* ===== 任务节律·呈现（INCR-567：#13 任务熵 / #19 任务切换损耗） ===== */
@@ -1349,7 +1349,7 @@ function navigateToRoom(key: string) {
 .wl-rhythm-stats { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 11px; color: rgba(var(--accent-rgb), 0.55); }
 .wl-rhythm-note { font-size: 11px; line-height: 1.6; color: rgba(var(--accent-rgb), 0.42); margin: 8px 0 0; }
 
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .wl-rhythm-meta { gap: 4px 10px; }
   .wl-rhythm-stats { gap: 4px 10px; }
 }

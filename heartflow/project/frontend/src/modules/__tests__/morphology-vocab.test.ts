@@ -9,6 +9,7 @@ import {
   removeVocabEntry,
   isInVocab,
 } from '../morphology-vocab'
+import { invalidateCache } from '../../engine/storage/core'
 import type { ClassicalVerbResolution } from '../morphology-langs'
 
 const fakeRes: ClassicalVerbResolution = {
@@ -30,6 +31,7 @@ const fakeRes: ClassicalVerbResolution = {
 
 beforeEach(() => {
   localStorage.clear()
+  invalidateCache()
 })
 
 describe('生词本存储', () => {
