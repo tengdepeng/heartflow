@@ -17,10 +17,12 @@ function isTauri(): boolean {
 
 /**
  * 不作为深链接放行的协议。
- * `file` 被禁止：深链语义是「交给应用自己的 URL handler」，
- * 若允许 file:// 等同于可打开任意本地文件，超出深链职责。
+ *   - `file`：深链语义是「交给应用自己的 URL handler」，若允许 file:// 等同可打开任意本地文件
+ *   - `http/https`：launcher 职责是拉起本地 App，不是开网页。
+ *     开外部网页应走 Bookmarks + openExternal + 宪法门控链路，
+ *     此处拦截避免 plugin-shell.open('http://x.com') 绕过 allowExternalLinks
  */
-const BLOCKED_DEEPLINK_SCHEMES = new Set(['file'])
+const BLOCKED_DEEPLINK_SCHEMES = new Set(['file', 'http', 'https'])
 
 /**
  * 深链接安全校验：必须是「协议 URL」形式（scheme:... / scheme://...）。
@@ -84,6 +86,12 @@ export async function launchApp(entry: ExternalAppEntry): Promise<LaunchResult> 
   // 且不回退到 launch（避免被诱导用不可信深链触发本地路径启动）。
   if (entry.useDeepLink && entry.deepLink && !isSafeDeepLink(entry.deepLink)) {
     return { ok: false, target: entry.deepLink }
+  }
+
+  // launch 字段也禁止 http/https（用户误把 URL 填成 App 路径会绕过门控）
+  const lowerLaunch = entry.launch?.toLowerCase() ?? ''
+  if (lowerLaunch.startsWith('http://') || lowerLaunch.startsWith('https://')) {
+    return { ok: false, target: entry.launch || entry.deepLink || '' }
   }
 
   // web 模式：无 Tauri，降级为浏览器打开（仅用于验证交互，真实拉起在桌面端）

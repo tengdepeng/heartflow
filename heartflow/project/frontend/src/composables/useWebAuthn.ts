@@ -42,20 +42,24 @@ export interface WebAuthnResult {
 
 const HF_WEBAUTHN_KEY = 'hf:webauthn_credential'
 
-/** 检测 WebAuthn 可用性（同步，不触发硬件弹窗） */
-export function checkWebAuthnSupport(): WebAuthnSupport {
+/** 检测 WebAuthn 可用性（返回 Promise，需 await） */
+export async function checkWebAuthnSupport(): Promise<WebAuthnSupport> {
   const hasCredentials = typeof navigator !== 'undefined' && !!navigator.credentials
   const platformAuthn = hasCredentials && !!window.PublicKeyCredential
-  // 更精确：platform authenticator（Windows Hello）
-  const isUserVerifyingPlatformAuthenticator = async () => {
-    // 异步检查，同步函数里先返回 true（假设 Windows Hello 存在）
-    // 真正检查在 register/authenticate 时由浏览器弹窗暴露
+
+  let platformAvailable = platformAuthn
+  if (platformAuthn && typeof window.PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable === 'function') {
+    try {
+      // 真正调用 API 检测 Windows Hello / FaceID / TouchID
+      platformAvailable = await window.PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable()
+    } catch {
+      platformAvailable = false
+    }
   }
-  void isUserVerifyingPlatformAuthenticator
 
   return {
     available: platformAuthn,
-    platformAvailable: platformAuthn,
+    platformAvailable,
     registered: !!loadCredentialId(),
   }
 }
