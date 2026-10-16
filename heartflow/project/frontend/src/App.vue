@@ -18,8 +18,8 @@
     <!-- 路由顶部加载条（接线孤儿 RouteProgress：跨路由常驻的细进度条） -->
     <RouteProgress ref="routeProgressRef" />
 
-    <!-- 夜静调暗遮罩（宪法第53条：22:00–05:00 自动调暗；pointer-events:none 不拦截交互） -->
-    <div class="night-dim-overlay" :class="{ active: isNight }" aria-hidden="true"></div>
+    <!-- 夜静调暗遮罩（宪法第53条：22:00–05:00 自动调暗；Ctrl+Shift+N 手动 override） -->
+    <div class="night-dim-overlay" :class="{ active: isNight || nightOverride }" aria-hidden="true"></div>
 
     <!-- 数字安息日叠层（宪法第54条：每周日全面断联；pointer-events:none 不拦截交互） -->
     <div class="sabbath-overlay" :class="{ active: isSabbath }" aria-hidden="true">
@@ -337,6 +337,7 @@ import { initConstitutionEffect } from './engine/constitution-effect'
 import { useNightDim } from './composables/useNightDim'
 import { useDigitalSabbath } from './composables/useDigitalSabbath'
 import { useLongDormancy } from './composables/useLongDormancy'
+import { useRustShortcutEvents } from './composables/useRustShortcutEvents'
 import { initAppearance } from './modules/customization/useAppearance'
 import { ROUTE_TRANSITION_DONE_KEY } from './composables/useViewEntrance'
 import { useConfig } from './resonance/bridges/config'
@@ -365,6 +366,18 @@ import { usePerceptionStore } from './stores/perception'
 
 useConstitutionStore()
 const { isNight } = useNightDim()
+// G2: 全局热键 Ctrl+Shift+N 手动护眼 override（不受时段限制）
+const nightOverride = ref(false)
+useRustShortcutEvents()
+// 监听 html.night-dim-override class 变化 → 同步到 Vue 响应式
+let _nightOverrideMo: MutationObserver | null = null
+if (typeof document !== 'undefined') {
+  _nightOverrideMo = new MutationObserver(() => {
+    nightOverride.value = document.documentElement.classList.contains('night-dim-override')
+  })
+  _nightOverrideMo.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] })
+}
+onUnmounted(() => { _nightOverrideMo?.disconnect() })
 const { isSabbath } = useDigitalSabbath()
 const { isAuraWindow } = useAura()
 // 系统桌面小组件窗识别：命中时主壳隐藏，仅渲染 DesktopWidgetView

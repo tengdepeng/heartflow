@@ -7,7 +7,7 @@
 
 use std::fs;
 use std::sync::atomic::{AtomicBool, Ordering};
-use tauri::Manager;
+use tauri::{Emitter, Manager};
 #[cfg(desktop)]
 use tauri_plugin_global_shortcut::{GlobalShortcutExt, Modifiers, Shortcut, Code};
 use tauri_plugin_shell;
@@ -637,6 +637,26 @@ pub fn run() {
                             let _ = main.unminimize();
                             let _ = main.set_focus();
                         }
+                    },
+                );
+
+                // G1: Ctrl/Cmd+Shift+W — 全局白噪音开关（借鉴第07类 情绪治愈 快捷伴睡）
+                // 前端 hf://toggle-white-noise → WhiteNoisePanel.toggleScene()
+                let shortcut_wn = Shortcut::new(Some(Modifiers::SUPER | Modifiers::SHIFT), Code::KeyW);
+                let _ = app.handle().global_shortcut().on_shortcut(
+                    shortcut_wn,
+                    |app_handle, _s: &Shortcut, _| {
+                        let _ = app_handle.emit("hf://toggle-white-noise", ());
+                    },
+                );
+
+                // G2: Ctrl/Cmd+Shift+N — 全局护眼切换（借鉴第10类 安全护眼 快捷开关）
+                // 前端 hf://toggle-night → useNightDim manual override
+                let shortcut_night = Shortcut::new(Some(Modifiers::SUPER | Modifiers::SHIFT), Code::KeyN);
+                let _ = app.handle().global_shortcut().on_shortcut(
+                    shortcut_night,
+                    |app_handle, _s: &Shortcut, _| {
+                        let _ = app_handle.emit("hf://toggle-night", ());
                     },
                 );
             }
