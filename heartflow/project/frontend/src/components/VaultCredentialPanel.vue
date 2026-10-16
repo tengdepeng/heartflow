@@ -51,7 +51,24 @@
       <div class="vcp-card-head">
         <span class="vcp-card-title">🔐 我的凭证</span>
         <input v-model.trim="query" class="vcp-input vcp-input--grow" data-test="vcp-query" placeholder="搜索标题 / 账号 / 网址" />
+        <button
+          v-if="webauthn.available && webauthn.platformAvailable"
+          class="vcp-btn vcp-btn--wh"
+          :data-test="'vcp-' + (webauthn.registered ? 'wh-unlock' : 'wh-register')"
+          @click="webauthn.registered ? handleAuthenticate() : handleRegister()"
+          :title="whMsg || (webauthn.registered ? '用 Windows Hello 验证身份' : '注册 Windows Hello 生物识别')"
+        >
+          🪪 {{ webauthn.registered ? '解锁' : '注册' }}
+        </button>
+        <button
+          v-if="webauthn.registered"
+          class="vcp-btn vcp-btn--danger"
+          data-test="vcp-wh-clear"
+          title="注销 Windows Hello"
+          @click="handleClearWebAuthn()"
+        >✕</button>
       </div>
+      <p v-if="whMsg" class="vcp-wh-msg">{{ whMsg }}</p>
 
       <p v-if="!credentials.length" class="vcp-empty">还没有密码条目，先在上面添加一条。</p>
 
@@ -116,6 +133,9 @@ import { createCredential, updateCredential, searchCredentials, credentialsByCat
 import type { Credential, CredentialInput, VaultCategory } from '../modules/vault/vault-entries'
 import { vaultOverview, weakPasswords, reusedPasswords, vaultInsights } from '../modules/vault/vault-analytics'
 import { evaluatePasswordStrength } from '../modules/vault/password-generator'
+// H8: WebAuthn Windows Hello 生物识别（纯本地，零联网）
+import { checkWebAuthnSupport, registerWebAuthn, authenticateWebAuthn, clearWebAuthn } from '../composables/useWebAuthn'
+import type { WebAuthnSupport } from '../composables/useWebAuthn'
 
 const CREDENTIALS_KEY = 'hf:vault_credentials'
 const CATEGORIES: VaultCategory[] = DEFAULT_VAULT_CATEGORIES
@@ -126,6 +146,14 @@ const revealId = ref('')
 /** INCR-449：正在编辑的凭证 id（空 = 新增态） */
 const editingId = ref('')
 const editingTitle = ref('')
+
+// H8: WebAuthn Windows Hello 状态
+const webauthn = ref<WebAuthnSupport>({ available: false, platformAvailable: false, registered: false })
+const whMsg = ref('')
+async function refreshWebAuthn() {
+  webauthn.value = await checkWebAuthnSupport()
+}
+onMounted(async () => { load(); await refreshWebAuthn() })
 
 const form = ref<CredentialInput>({
   title: '',
@@ -143,7 +171,7 @@ function load(): void {
 function persist(): void {
   storage.setKV(CREDENTIALS_KEY, credentials.value)
 }
-onMounted(load)
+// onMounted 已合并到上面的 async 版本，同时做 load + refreshWebAuthn
 
 const overview = computed(() => vaultOverview(credentials.value))
 const insights = computed(() => vaultInsights(credentials.value, [], []))
@@ -202,6 +230,32 @@ function removeCredential(id: string): void {
   credentials.value = credentials.value.filter(c => c.id !== id)
   if (editingId.value === id) resetForm()
   persist()
+}
+
+// H8: Windows Hello 生物识别处理
+async function handleRegister() {
+  whMsg.value = '准备注册 Windows Hello…'
+  const res = await registerWebAuthn('heartflow-vault')
+  if (res.success) {
+    whMsg.value = '✅ Windows Hello 注册成功'
+  } else {
+    whMsg.value = `❌ ${res.error ?? '注册失败'}`
+  }
+  await refreshWebAuthn()
+}
+async function handleAuthenticate() {
+  whMsg.value = '请用 Windows Hello 验证身份…'
+  const res = await authenticateWebAuthn()
+  if (res.success) {
+    whMsg.value = '✅ Windows Hello 验证通过'
+  } else {
+    whMsg.value = `❌ ${res.error ?? '验证失败'}`
+  }
+}
+function handleClearWebAuthn() {
+  clearWebAuthn()
+  whMsg.value = 'Windows Hello 凭证已注销'
+  refreshWebAuthn()
 }
 
 function toggleReveal(id: string): void {
