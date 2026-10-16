@@ -460,6 +460,23 @@
             </span>
           </label>
         </div>
+
+        <div class="override-card override-card--gate">
+          <div class="override-info">
+            <span class="override-label">允许打开外部链接</span>
+            <span class="override-desc">宪法第 I 条·本地私有（fail-closed）。开启后才可在系统浏览器打开外部 URL（Bookmarks / openExternal / 桌面通知点击跳转）；默认关闭，零外链。纯本地 deep-link、Ctrl+Shift+H 全局唤起、文件拖入、global-shortcut 不受此项影响。</span>
+          </div>
+          <label class="toggle-switch">
+            <input
+              type="checkbox"
+              :checked="configStore.config.complianceOverride.allowExternalLinks"
+              @change="configStore.updateComplianceOverride('allowExternalLinks', ($event.target as HTMLInputElement).checked)"
+            />
+            <span class="toggle-track">
+              <span class="toggle-thumb"></span>
+            </span>
+          </label>
+        </div>
       </div>
     </section>
 
