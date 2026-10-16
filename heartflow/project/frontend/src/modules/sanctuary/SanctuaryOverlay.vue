@@ -53,7 +53,7 @@
           <div
             v-for="i in maxTaps"
             :key="i"
-            :class="['tap-dot', { 'tap-dot--filled': i <= tapProgress }]"
+            :class="['tap-dot', { 'tap-dot--filled': i <= triggerProgress }]"
           ></div>
         </div>
       </Transition>
@@ -64,14 +64,13 @@
 <script setup lang="ts">
 import { ref, computed, watch, onMounted, onUnmounted } from 'vue'
 import { useRuntimeState } from '../../resonance/bridges/runtime'
+import { useSanctuaryTrigger } from './composables/useSanctuaryTrigger'
 
 const props = withDefaults(defineProps<{
   breathProgress?: number
-  tapProgress?: number
   maxTaps?: number
 }>(), {
   breathProgress: 0,
-  tapProgress: 0,
   maxTaps: 5,
 })
 
@@ -80,6 +79,7 @@ const emit = defineEmits<{
 }>()
 
 const { isSanctuaryActive, exitSanctuary } = useRuntimeState()
+const { triggerProgress } = useSanctuaryTrigger()
 
 const isActive = isSanctuaryActive
 
@@ -93,7 +93,7 @@ const dashOffset = computed(() => {
 })
 
 // 监听五击进度变化，显示反馈
-watch(() => props.tapProgress, (val) => {
+watch(triggerProgress, (val) => {
   if (val > 0) {
     showTriggerFeedback.value = true
     if (feedbackTimer) clearTimeout(feedbackTimer)
@@ -195,7 +195,7 @@ onUnmounted(() => {
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
   background-repeat: repeat;
   background-size: 256px 256px;
-  animation: grain-move 0.5s steps(6) infinite;
+  animation: grain-move 2.4s steps(6) infinite;
 }
 
 @keyframes grain-move {

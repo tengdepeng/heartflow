@@ -126,6 +126,11 @@ const barBreathSpeedCtrl = createSimple<number>('ui:bar-breath-speed', 1)
 // ---- 导航布局模式：floating（悬浮双浮岛，默认）/ docked（桌面端上下固定栏） ----
 const navModeCtrl = createSimple<string>('ui:nav-mode', 'floating')
 
+// ---- 时钟形态（沉浸模式可切换）：bead 玉珠内数字 / minimal 极简数字 / ring 环形进度 / analog 指针模拟钟 ----
+const clockModeCtrl = createSimple<string>('ui:clock-mode', 'bead')
+// ---- 常驻沉浸（专注模式）：常显隐藏全部壳层 chrome，计时器固定居中全屏（可持久化，与 autoHideChrome 独立） ----
+const immersiveTimerCtrl = createSimple<boolean>('ui:immersive-timer', false)
+
 // ---- 对话框形态（宪法第二条超级自定义 · 非方盒） ----
 // bubble 对话泡(带尾) / blob 有机斑团 / arc 弧顶卡 / capsule 极简胶囊
 const dialogueShapeCtrl = createSimple<string>('ui:dialogue-shape', 'bubble')
@@ -161,6 +166,8 @@ export function useAppearance() {
     barBreathEnabled: barBreathEnabledCtrl.state,
     barBreathSpeed: barBreathSpeedCtrl.state,
     navMode: navModeCtrl.state,
+    clockMode: clockModeCtrl.state,
+    immersiveTimer: immersiveTimerCtrl.state,
     dialogueShape: dialogueShapeCtrl.state,
     crystalStyle: crystalStyleCtrl.state,
     // ---- 设置器（写入 CSS 变量 + 持久化） ----
@@ -187,6 +194,8 @@ export function useAppearance() {
     setBarBreathEnabled: barBreathEnabledCtrl.set,
     setBarBreathSpeed: barBreathSpeedCtrl.set,
     setNavMode: navModeCtrl.set,
+    setClockMode: clockModeCtrl.set,
+    setImmersiveTimer: immersiveTimerCtrl.set,
     setDialogueShape: dialogueShapeCtrl.set,
     setCrystalStyle: crystalStyleCtrl.set,
   }

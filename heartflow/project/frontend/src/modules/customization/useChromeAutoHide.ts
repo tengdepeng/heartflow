@@ -29,10 +29,12 @@ let idleTimer: ReturnType<typeof setTimeout> | null = null
 let sidebarIdleTimer: ReturnType<typeof setTimeout> | null = null
 let initialized = false
 
-const { autoHideChrome, autoHideDelay } = useAppearance()
+const { autoHideChrome, autoHideDelay, immersiveTimer, setImmersiveTimer } = useAppearance()
 
-/** 派生：界面是否应处于隐藏态（开关开启 且 当前不可见） */
-const chromeHidden = computed(() => autoHideChrome.value && !chromeVisible.value)
+/** 派生：界面是否应处于隐藏态。
+ *  - 常驻沉浸开启 → 恒隐藏（不看空闲），用于「只留计时器」的专注全屏；
+ *  - 否则 autoHideChrome 开启且空闲超时 → 自动隐藏。 */
+const chromeHidden = computed(() => immersiveTimer.value || (autoHideChrome.value && !chromeVisible.value))
 
 /** 记录一次用户活动：立即显示界面并重启空闲计时（时长取设置项，实时生效） */
 function poke(): void {
@@ -89,6 +91,8 @@ export function useChromeAutoHide() {
     sidebarAutoHidden,
     sidebarPinned,
     autoHideChrome,
+    immersiveTimer,
+    setImmersiveTimer,
     poke,
     pokeSidebar,
     setSidebarPinned,

@@ -267,8 +267,8 @@ function particleStyle(i: number) {
 }
 
 @keyframes aura-breathe {
-  0%, 100% { transform: scale(0.92); opacity: 0.45; }
-  50% { transform: scale(1.14); opacity: 1; }
+  0%, 100% { transform: scale(0.92); opacity: 0.62; }
+  50% { transform: scale(1.14); opacity: 0.92; }
 }
 
 /* ---- SVG ---- */
@@ -303,17 +303,18 @@ function particleStyle(i: number) {
 }
 
 @keyframes bead-breathe {
-  0%, 100% { transform: scale(0.94); }
-  50% { transform: scale(1.06); }
+  0%, 100% { transform: scale(0.95); }
+  50% { transform: scale(1.04); }
 }
 
 .bead-ring {
+  transform-origin: 100px 100px;
   animation: ring-pulse 4s ease-in-out infinite;
 }
 
 @keyframes ring-pulse {
-  0%, 100% { r: 70px; opacity: 0.18; }
-  50% { r: 78px; opacity: 0.6; }
+  0%, 100% { transform: scale(1.03); opacity: 0.18; }
+  50% { transform: scale(1.15); opacity: 0.45; }
 }
 
 /* 进度弧 */
@@ -360,7 +361,7 @@ function particleStyle(i: number) {
   height: var(--particle-size, 4px);
   border-radius: 50%;
   background: rgba(180,150,100,0.5);
-  animation: particle-twinkle 2s ease-in-out infinite;
+  animation: particle-twinkle 3s ease-in-out infinite;
   animation-delay: var(--particle-delay, 0s);
 }
 
@@ -369,8 +370,8 @@ function particleStyle(i: number) {
 }
 
 @keyframes particle-twinkle {
-  0%, 100% { opacity: 0.3; }
-  50% { opacity: 0.8; }
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 0.55; }
 }
 
 /* ---- 完成脉冲环 ---- */

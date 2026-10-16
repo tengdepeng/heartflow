@@ -1,7 +1,7 @@
 <template>
   <div
     class="home view-entrance"
-    :class="entranceClass"
+    :class="[entranceClass, { 'immersive-timer': immersiveTimer }]"
     @pointerdown="onAstrolabeLongPressStart"
     @pointermove="onAstrolabeLongPressMove"
     @pointerup="onAstrolabeLongPressEnd"
@@ -51,6 +51,7 @@
         <div class="orb-stage">
           <div ref="gestureSurface" class="gesture-surface">
             <JadeBead
+              v-if="currentClock === 'bead'"
               :displayTime="beadTime"
               :isRunning="isRunning"
               :isPaused="isPaused"
@@ -59,6 +60,15 @@
               :progress="progress"
               :translucent="true"
               @toggle="toggle"
+            />
+            <ClockFace
+              v-else
+              :mode="currentClock"
+              :time="display"
+              :seconds="remainingSeconds"
+              :total-seconds="Math.floor(session.plannedDuration / 1000)"
+              :is-paused="isPaused"
+              @click="toggle"
             />
           </div>
 
@@ -82,6 +92,19 @@
               @finish="finishFocusSession"
             />
           </div>
+        </div>
+
+        <!-- 沉浸模式控制条：进入后全屏隐状态栏、只留计时器；可在多种时钟形态间切换 -->
+        <div class="immersive-bar">
+          <div v-if="immersiveTimer" class="immersive-bar__modes">
+            <button
+              v-for="m in CLOCK_MODES" :key="m" type="button" class="immersive-mode"
+              :class="{ active: currentClock === m }" @click="pickClock(m)"
+            >{{ CLOCK_LABELS[m] }}</button>
+          </div>
+          <button class="immersive-enter" type="button" @click="toggleImmersive">
+            {{ immersiveTimer ? '退出沉浸' : '沉浸' }}
+          </button>
         </div>
       </div>
 
@@ -135,6 +158,9 @@ import type { useAstrolabe } from '../modules/astrolabe'
 
 import JadeBead from '../components/JadeBead.vue'
 import TimerControls from '../components/TimerControls.vue'
+import ClockFace from '../components/ClockFace.vue'
+import { useChromeAutoHide } from '../modules/customization/useChromeAutoHide'
+import { useAppearance } from '../modules/customization/useAppearance'
 import FocusStats from '../components/FocusStats.vue'
 import DeskSpaces from '../components/DeskSpaces.vue'
 import { useAdvisor } from '../resonance/bridges/advisor'
@@ -233,6 +259,25 @@ const currentRoom = computed<HomeRoom>(() => {
 })
 
 const gestureSurface = ref<HTMLElement | null>(null)
+
+// ---- 常驻沉浸（专注全屏）+ 时钟形态 ----
+const { immersiveTimer, setImmersiveTimer } = useChromeAutoHide()
+const { clockMode, setClockMode } = useAppearance()
+
+type ClockMode = 'bead' | 'minimal' | 'ring' | 'analog'
+const CLOCK_MODES: ClockMode[] = ['bead', 'minimal', 'ring', 'analog']
+const CLOCK_LABELS: Record<ClockMode, string> = { bead: '玉珠', minimal: '极简', ring: '环形', analog: '指针' }
+const currentClock = computed<ClockMode>(() => {
+  const m = clockMode.value as ClockMode
+  return CLOCK_MODES.includes(m) ? m : 'bead'
+})
+function pickClock(m: ClockMode) { setClockMode(m) }
+function toggleImmersive() {
+  const next = !immersiveTimer.value
+  setImmersiveTimer(next)
+  if (next) document.documentElement.requestFullscreen?.().catch(() => {})
+  else if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {})
+}
 
 /** 无 hover 设备（手机/平板）：控件无法靠悬停浮现 → 强制常显；桌面（有 hover）→ 恢复悬停自动隐藏 */
 const noHover = ref(false)
@@ -471,7 +516,7 @@ watch(() => timer.isCompleted, (done) => {
 
 @keyframes moon-ripple {
   0% { transform: translate(-50%, -50%) scale(0.62); opacity: 0; }
-  18% { opacity: 0.5; }
+  18% { opacity: 0.32; }
   100% { transform: translate(-50%, -50%) scale(1.5); opacity: 0; }
 }
 
@@ -551,6 +596,67 @@ watch(() => timer.isCompleted, (done) => {
   display: none;
 }
 
+/* ---- 常驻沉浸（专注全屏）：固定居中 + 隐 Home 内容 chrome ---- */
+/* 进入沉浸：home-focus 内除 .focus-orb 外全隐（标题/统计/卡片），只留固定居中的时钟 */
+.immersive-timer .home-focus > *:not(.focus-orb) {
+  display: none;
+}
+.immersive-timer .focus-orb {
+  position: fixed;
+  top: 50dvh;
+  left: 50vw;
+  transform: translate(-50%, -50%);
+  z-index: 5;
+  margin: 0;
+  gap: 24px;
+}
+
+/* 沉浸控制条：非沉浸在流内（流内居中）；沉浸时吸到时钟下方居中 */
+.immersive-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+.immersive-timer .immersive-bar {
+  position: absolute;
+  bottom: -72px;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-top: 0;
+}
+.immersive-bar__modes { display: flex; gap: 6px; }
+.immersive-mode {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(255, 255, 255, 0.66);
+  font-size: 12px;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  transition: all var(--transition);
+}
+.immersive-mode.active {
+  background: rgba(226, 236, 252, 0.16);
+  border-color: rgba(226, 236, 252, 0.34);
+  color: rgba(255, 255, 255, 0.95);
+}
+.immersive-enter {
+  padding: 7px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 12px;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  transition: all var(--transition);
+}
+.immersive-enter:hover { background: rgba(255, 255, 255, 0.1); }
+
 /* TimerControls 紧凑化 */
 .orb-controls :deep(.timer-controls) {
   opacity: 1;
@@ -593,23 +699,25 @@ watch(() => timer.isCompleted, (done) => {
   content: '';
   position: absolute;
   inset: 0;
+  opacity: 0.55;
   background:
     radial-gradient(circle at 50% 46%, rgba(var(--accent-rgb), 0.10) 0%, rgba(var(--accent-rgb), 0.04) 12%, transparent 36%),
     radial-gradient(circle at 50% 46%, rgba(var(--accent-rgb), 0.05) 0%, transparent 52%),
     radial-gradient(circle at 50% 46%, rgba(var(--accent-rgb), 0.018) 0%, transparent 80%);
   animation: gravity-pulse 8s ease-in-out infinite;
-  will-change: transform, opacity;
+  will-change: transform;
 }
 
 .home-atmosphere::after {
   content: '';
   position: absolute;
   inset: 0;
+  opacity: 0.45;
   background:
     radial-gradient(ellipse at 50% 46%, transparent 26%, rgba(var(--accent-rgb), 0.02) 28%, transparent 34%),
     radial-gradient(ellipse at 50% 46%, transparent 44%, rgba(var(--accent-rgb), 0.012) 46%, transparent 56%);
   animation: lens-shimmer 12s ease-in-out infinite;
-  will-change: transform, opacity;
+  will-change: transform;
 }
 
 .atmos-glow-gold {
@@ -641,29 +749,29 @@ watch(() => timer.isCompleted, (done) => {
 }
 
 @keyframes breathe {
-  0%, 100% { opacity: 0.5; }
-  50% { opacity: 1; }
+  0%, 100% { opacity: 0.72; }
+  50% { opacity: 0.95; }
 }
 
 @keyframes gravity-pulse {
-  0%, 100% { transform: scale(1); opacity: 1; }
-  50% { transform: scale(1.07); opacity: 1.2; }
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.04); }
 }
 
 @keyframes lens-shimmer {
-  0%, 100% { opacity: 0.45; transform: scale(1); }
-  33% { opacity: 0.85; transform: scale(1.025); }
-  66% { opacity: 0.55; transform: scale(0.975); }
+  0%, 100% { transform: scale(1); }
+  33% { transform: scale(1.012); }
+  66% { transform: scale(0.992); }
 }
 
 @keyframes streamer-pulse {
-  0%, 100% { opacity: 0.25; }
-  50% { opacity: 0.85; }
+  0%, 100% { opacity: 0.12; }
+  50% { opacity: 0.28; }
 }
 
 @keyframes lens-ring-expand {
-  0%, 100% { transform: translate(-50%, -50%) scale(0.94); opacity: 0.35; }
-  50% { transform: translate(-50%, -50%) scale(1.06); opacity: 0.75; }
+  0%, 100% { transform: translate(-50%, -50%) scale(0.94); opacity: 0.28; }
+  50% { transform: translate(-50%, -50%) scale(1.06); opacity: 0.55; }
 }
 
 @keyframes glow-text {
@@ -689,10 +797,10 @@ watch(() => timer.isCompleted, (done) => {
   height: 120vmin;
   transform: translate(-50%, -50%);
   border-radius: 50%;
-  border: 1px solid rgba(var(--accent-rgb), 0.045);
+  border: 1px solid rgba(var(--accent-rgb), 0.032);
   animation: lens-ring-expand 8s ease-in-out infinite;
   /* 120vmin 的超大圆环 + scale 动画：不提升合成层会每帧重新光栅化近整屏区域 */
-  will-change: transform, opacity;
+  will-change: transform;
 }
 
 .gravity-lens-rings::after {
@@ -704,10 +812,10 @@ watch(() => timer.isCompleted, (done) => {
   height: 80vmin;
   transform: translate(-50%, -50%);
   border-radius: 50%;
-  border: 1px solid rgba(var(--accent-rgb), 0.025);
+  border: 1px solid rgba(var(--accent-rgb), 0.018);
   animation: lens-ring-expand 8s ease-in-out infinite 2s;
   /* 80vmin 超大圆环 + scale 动画：同上，提升合成层避免每帧重新光栅化 */
-  will-change: transform, opacity;
+  will-change: transform;
 }
 
 /* ---- 引力流光线 ---- */

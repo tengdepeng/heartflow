@@ -264,10 +264,7 @@
     <RoomAppearancePopover v-model:open="roomShellOpen" />
 
     <!-- 安全岛全局覆盖层（五击触发） -->
-    <SanctuaryOverlay
-      :breath-progress="sanctuaryBreathProgress"
-      :tap-progress="sanctuaryTrigger.triggerProgress.value"
-    />
+    <SanctuaryOverlay :breath-progress="sanctuaryBreathProgress" />
   </div>
 
   <!-- 系统桌面小组件窗内容：desktop-widget 透明窗（Tauri）下仅渲染此视图 -->
@@ -302,7 +299,6 @@ import { safePush } from '@/utils/router-safe'
 import CommandPalette from './components/CommandPalette.vue'
 import RoomAppearancePopover from './components/RoomAppearancePopover.vue'
 import type { CommandItem } from './modules/command-palette/types'
-import { useSanctuaryTrigger } from './modules/sanctuary'
 import { useAppearance } from './modules/customization/useAppearance'
 import { useChromeAutoHide } from './modules/customization/useChromeAutoHide'
 import { useRoomStyle } from './modules/customization/useRoomStyle'
@@ -810,8 +806,6 @@ const breathingRef = ref<InstanceType<typeof BreathingLayer> | null>(null)
 // 路由顶部加载条实例（接线孤儿 RouteProgress：组件已完工但此前从未挂载）
 const routeProgressRef = ref<InstanceType<typeof RouteProgress> | null>(null)
 
-// 安全岛五击触发器
-const sanctuaryTrigger = useSanctuaryTrigger()
 const sanctuaryBreathProgress = ref(0)
 // 对接呼吸层真实节律：安全岛激活时全局呼吸层被暂停，此处复用同一引擎暴露的
 // --br-cycle-ms（已含 ui:breathing-speed 软效果缩放）驱动余弦平滑呼吸相位。
