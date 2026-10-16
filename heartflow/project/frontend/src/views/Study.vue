@@ -289,6 +289,8 @@
 <script setup lang="ts">
 import { ref, computed, onMounted, nextTick, watch } from 'vue'
 import { useStudy, tagFrequencies, pickRandom } from '../modules/study'
+// 文件拖入自动导入：hf://files-dropped → create() 入库（借鉴 OneNote SharingActivity）
+import { useDropImport } from '../modules/study/useDropImport'
 import { getLocalDateKey } from '../utils/time'
 import { useNoteLinks } from '../modules/study/note-links'
 import { getSpineColor, formatNoteDate } from '../modules/study/types'
@@ -318,6 +320,8 @@ import { useRoomResonance, ROOM_LABELS } from '../modules/room-resonance'
 
 const { entranceRef, entranceClass } = useViewEntrance()
 const study = useStudy()
+// 全局文件拖入自动导入监听：进入思绪书房时激活，离开时自动解绑
+useDropImport()
 
 // ---- 跨房间共鸣联动：思绪书房发射「笔记」信号，并呈现其他房间的回声 ----
 const { crossRoomFeed, emitRoomSignal } = useRoomResonance()

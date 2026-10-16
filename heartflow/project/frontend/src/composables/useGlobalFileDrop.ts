@@ -31,6 +31,8 @@ export interface DroppedFile {
 /** 文件拖入事件 payload */
 export interface FilesDroppedPayload {
   files: DroppedFile[]
+  /** 原始 File 对象数组（与 files 一一对应，供 FileReader 读全文） */
+  fileObjects: File[]
   /** 是否全部是受支持的文本/笔记格式 */
   isAllSupported: boolean
 }
@@ -74,14 +76,16 @@ export function useGlobalFileDrop() {
     if (!e.dataTransfer) return
 
     const files: DroppedFile[] = []
+    const fileObjects: File[] = []
     for (const file of Array.from(e.dataTransfer.files)) {
       files.push(toDroppedFile(file))
+      fileObjects.push(file)
     }
 
     if (files.length === 0) return
 
     const isAllSupported = files.every(f => SUPPORTED_EXTS.has(f.ext))
-    const payload: FilesDroppedPayload = { files, isAllSupported }
+    const payload: FilesDroppedPayload = { files, fileObjects, isAllSupported }
 
     // emit 给所有监听组件（study 模块在 onMounted 时 listen 此事件）
     window.dispatchEvent(new CustomEvent('hf://files-dropped', { detail: payload }))
