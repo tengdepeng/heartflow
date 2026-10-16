@@ -161,3 +161,9 @@ heartflow/project/frontend/scripts/gates/_*
 
 # 模块目录下会话临时探针
 heartflow/project/frontend/src/modules/__tests__/.hf-*
+
+# 已从索引移除的临时截图/备份（留盘不入库）
+各类文件/shots/
+各类文件/markdown-历史报告/*.png
+heartflow/project/frontend/walkthrough-shots/
+heartflow/project/frontend/_nul_backup.txt
