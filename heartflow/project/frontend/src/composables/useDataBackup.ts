@@ -1,17 +1,21 @@
 // ============================================================
-// useDataBackup · 第09类时光序全量数据导出备份（纯本地）
+// useDataBackup · 第09类时光序全量数据导出备份 + 导入恢复（纯本地）
 //
-// 对标：时光序「全量数据导出备份」
-// 实现：dialog.save() 弹系统保存对话框 → 用户选路径 → fs.writeTextFile() 写文件
+// 对标：时光序「全量数据导出备份」+ 本地恢复
+// 实现：
+//   导出 → dialog.save() → 用户选路径 → fs.writeTextFile() 写文件
+//   导入 → dialog.open() → 用户选文件 → fs.readTextFile() 读 → importData() 合并
 // 宪法第1条「本地私有」：全程零联网，数据不离开用户本地设备
 //
-// 复用已有 data-port.ts 的 exportAllJSON / exportTimelineMarkdown / exportData
-// （浏览器 Blob.download 不弹系统对话框，此 composable 补上桌面端路径选择）
+// 复用已有 data-port.ts 的 exportAllJSON / exportData / importData
+// （浏览器 Blob.download + <input type=file> 不弹系统对话框，
+//  此 composable 补上桌面端路径选择 + 文件系统读写）
 // ============================================================
 
-import { save } from '@tauri-apps/plugin-dialog'
-import { writeTextFile } from '@tauri-apps/plugin-fs'
-import { exportAllJSON, exportTimelineMarkdown, exportData } from '../engine/data-port'
+import { save, open } from '@tauri-apps/plugin-dialog'
+import { writeTextFile, readTextFile } from '@tauri-apps/plugin-fs'
+import { exportAllJSON, exportTimelineMarkdown, exportData, importData, getImportCountEntries } from '../engine/data-port'
+import type { ImportCounts } from '../engine/data-port'
 import { getLocalDateKey } from '../utils/time'
 
 const EXT_MAP: Record<string, string> = {
@@ -72,6 +76,41 @@ export async function backupFormat(format: string): Promise<string | null> {
   return saveWithDialog(content, filename, [ext])
 }
 
+// ============================================================
+// H11: 导入恢复 — dialog.open() + fs.readTextFile()
+// ============================================================
+
+/**
+ * 让用户从文件系统选一个 Heartflow 备份文件，读取并合并恢复。
+ * 返回：{ counts, filePath } 成功；null 用户取消；throws 解析失败
+ */
+export async function restoreFromBackup(): Promise<{ counts: ImportCounts; filePath: string; fileName: string } | null> {
+  if (!isTauri()) return null
+  try {
+    const filePath = await open({
+      multiple: false,
+      filters: [{
+        name: 'Heartflow Backup',
+        extensions: ['json', 'md', 'csv', 'html', 'txt'],
+      }],
+    })
+    if (!filePath) return null
+    const content = await readTextFile(filePath)
+    // 按扩展名推断格式兜底 JSON
+    const ext = filePath.split('.').pop()?.toLowerCase() || 'json'
+    const format = (EXT_MAP[ext] || 'json') === 'json' ? 'json' : ext
+    const counts = importData(content, format)
+    const fileName = filePath.split(/[/\\]/).pop() || filePath
+    return { counts, filePath, fileName }
+  } catch (e) {
+    console.error('[useDataBackup] restore failed:', e)
+    throw e
+  }
+}
+
 export function useDataBackup() {
-  return { backupFullJSON, backupTimelineMarkdown, backupFormat, saveWithDialog }
+  return {
+    backupFullJSON, backupTimelineMarkdown, backupFormat, saveWithDialog,
+    restoreFromBackup, getImportCountEntries,
+  }
 }

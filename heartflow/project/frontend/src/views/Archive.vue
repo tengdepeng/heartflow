@@ -106,7 +106,7 @@ import RoomLayout from '../components/RoomLayout.vue'
 
 const { entranceRef, entranceClass } = useViewEntrance()
 const dataPort = useDataPort()
-const { backupFormat } = useDataBackup()
+const { backupFormat, restoreFromBackup } = useDataBackup()
 const statsStore = useStatsStore()
 
 // 导出格式选择
@@ -146,7 +146,21 @@ const importEntries = computed(() =>
   importFeedback.value?.kind === 'success' ? getImportCountEntries(importFeedback.value.counts) : []
 )
 
-function openImportFilePicker() {
+/** H11: 桌面端 dialog.open() + fs.readTextFile() 选文件恢复；web 回落 <input type=file> */
+async function openImportFilePicker() {
+  // 桌面端：走系统文件选择对话框
+  try {
+    const result = await restoreFromBackup()
+    if (result) {
+      selectedFileName.value = result.fileName
+      importFeedback.value = { kind: 'success', counts: result.counts }
+      return
+    }
+  } catch (e: unknown) {
+    importFeedback.value = { kind: 'error', message: e instanceof Error ? e.message : '导入失败，请确认文件格式正确。' }
+    return
+  }
+  // 回落（web 或用户取消 dialog）：浏览器 file input
   importFileInput.value?.click()
 }
 
