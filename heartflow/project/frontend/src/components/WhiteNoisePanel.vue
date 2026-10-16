@@ -49,7 +49,7 @@
 </template>
 
 <script setup lang="ts">
-import { onMounted } from 'vue'
+import { onMounted, onUnmounted } from 'vue'
 import { useWhiteNoise, NOISE_SCENES } from '../modules/guard/white-noise'
 
 const SLEEP_OPTIONS = [15, 30, 60]
@@ -66,7 +66,25 @@ const {
   setSleepTimer,
 } = useWhiteNoise()
 
-onMounted(() => load())
+onMounted(() => {
+  load()
+  // R3: 定时 ASMR/白噪音调度器 → 到点自动切换场景
+  // 对标天天静听 BIND_JOB_SERVICE
+  window.addEventListener('hf://sound-scheduler', onSchedulerTick)
+})
+onUnmounted(() => {
+  window.removeEventListener('hf://sound-scheduler', onSchedulerTick)
+})
+function onSchedulerTick(e: Event) {
+  const custom = e as CustomEvent
+  const soundId = (custom.detail as { soundId: string | null })?.soundId
+  if (!soundId) return
+  // 映射：scheduler soundId (white/pink/brown/rain...) → white-noise sceneId
+  const sceneId = NOISE_SCENES.find(s => s.id === soundId)?.id ?? 'pink'
+  // 如果已经在播这个场景，不要 toggle off
+  if (playing.value && currentSceneId.value === sceneId) return
+  toggleScene(sceneId)
+}
 
 function onVolume(e: Event) {
   setVolume(Number((e.target as HTMLInputElement).value))

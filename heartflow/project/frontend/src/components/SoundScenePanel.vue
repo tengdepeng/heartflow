@@ -89,6 +89,44 @@
         </label>
       </div>
     </div>
+    <!-- R3: 定时 ASMR/白噪音调度 -->
+    <div class="ssp-block">
+      <span class="ssp-block-label">定时白噪音</span>
+      <p class="ssp-desc">对标天天静听 BIND_JOB_SERVICE。到点自动弹桌面通知并切换到默认声场。纯本地 setInterval，宪法门控默认通知关闭时静默播放不弹窗。</p>
+      <div class="ssp-config">
+        <label class="ssp-config-row ssp-config-row--toggle">
+          <span class="ssp-config-name">启用定时</span>
+          <input
+            type="checkbox"
+            class="ssp-toggle"
+            :checked="scheduler.config.value.enabled"
+            @change="scheduler.update({ enabled: ($event.target as HTMLInputElement).checked })"
+          />
+        </label>
+        <label class="ssp-config-row">
+          <span class="ssp-config-name">间隔（分钟）</span>
+          <select
+            class="ssp-select"
+            :value="scheduler.config.value.intervalMin"
+            @change="scheduler.update({ intervalMin: Number(($event.target as HTMLSelectElement).value) })"
+          >
+            <option v-for="n in [25, 45, 55, 60, 90, 120]" :key="n" :value="n">{{ n }}</option>
+          </select>
+        </label>
+        <label class="ssp-config-row">
+          <span class="ssp-config-name">场景</span>
+          <select
+            class="ssp-select"
+            :value="scheduler.config.value.scene"
+            @change="scheduler.update({ scene: ($event.target as HTMLSelectElement).value as SoundScene })"
+          >
+            <option value="focus">专注</option>
+            <option value="rest">休息</option>
+            <option value="sleep">睡眠</option>
+          </select>
+        </label>
+      </div>
+    </div>
   </section>
 </template>
 
@@ -100,8 +138,11 @@ import {
   type SoundScene,
   type SoundCategory,
 } from '../modules/sound-scene'
+// R3: 定时 ASMR/白噪音调度器 toggle UI
+import { useSoundScheduler } from '../modules/sound-scene/useSoundScheduler'
 
 const store = useSoundScene()
+const scheduler = useSoundScheduler()
 
 const scene = ref<SoundScene>('focus')
 const category = ref<SoundCategory | 'all'>('all')
