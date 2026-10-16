@@ -14,7 +14,7 @@ crate-type = ["staticlib", "cdylib", "rlib"]
 tauri-build = { version = "2", features = [] }
 
 [dependencies]
-tauri = { version = "2", features = [] }
+tauri = { version = "2", features = ["tray-icon", "image-png"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "sync"] }
@@ -35,6 +35,9 @@ tauri-plugin-global-shortcut = "2"
 # 单实例同理：桌面快捷方式二次点击需既有进程接管 argv，移动端无此概念。
 # 加 deep-link feature：与 deep-link 插件集成，第二次启动时接收深链 URL
 tauri-plugin-single-instance = { version = "2", features = ["deep-link"] }
+# 开机自启守护：对标夜间模式 RECEIVE_BOOT_COMPLETED / OpenWrite 开机自启恢复
+# 桌面端写入系统启动项注册表（Windows）/ launchd（macOS）/ systemd（Linux）
+tauri-plugin-autostart = "2"
 
 # 修复 Android 构建 E0107：schemars 0.8.22 依赖的 indexmap 1.9.3 其 build.rs 在 `std` feature
 # 未显式启用时只 emit `cfg(std)` 而非 `cfg(has_std)`，导致源码 `#[cfg(has_std)]` 的

@@ -13,6 +13,9 @@ use tauri_plugin_global_shortcut::{GlobalShortcutExt, Modifiers, Shortcut, Code}
 use tauri_plugin_shell;
 // deep-link 跨桌面+移动，不限 cfg
 use tauri_plugin_deep_link::DeepLinkExt;
+// 开机自启守护：对标夜间模式 RECEIVE_BOOT_COMPLETED
+#[cfg(desktop)]
+use tauri_plugin_autostart::MacosLauncher;
 
 mod touchpoints;
 #[cfg(desktop)]
@@ -510,6 +513,14 @@ pub fn run() {
     #[cfg(desktop)]
     {
         builder = builder.plugin(tauri_plugin_global_shortcut::Builder::new().build());
+
+        // 开机自启守护：对标夜间模式 RECEIVE_BOOT_COMPLETED / OpenWrite 开机自启恢复
+        // Windows 写注册表 HKCU\Software\Microsoft\Windows\CurrentVersion\Run
+        // macOS 写 launchd plist，Linux 写 .desktop 文件
+        builder = builder.plugin(tauri_plugin_autostart::init(
+            MacosLauncher::LaunchAgent,
+            Some(vec!["--guardian-mode"]),
+        ));
 
         // 单实例插件：桌面快捷方式二次点击须由既有进程接管 argv，
         // 否则会开出第二个窗口（且第二个窗口拿不到「跳哪个房间」的语义位置）。
