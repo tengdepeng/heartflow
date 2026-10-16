@@ -35,6 +35,20 @@
     <div class="ajp-block">
       <div class="ajp-block-title">✍️ 新建手札</div>
       <div class="ajp-form">
+        <!-- 情绪优先输入：先选此刻心情，再写手札（对标 Day One / Apple Journal 的「此刻心情」） -->
+        <div class="ajp-mood">
+          <span class="ajp-form-label">此刻心情</span>
+          <div class="ajp-mood-chips">
+            <button
+              v-for="m in MOODS"
+              :key="m.emoji"
+              type="button"
+              :class="['ajp-mood-chip', { on: form.mood === m.emoji }]"
+              :title="m.label"
+              @click="toggleMood(m.emoji)"
+            >{{ m.emoji }}</button>
+          </div>
+        </div>
         <select v-model="form.anchorId" class="ajp-input ajp-select">
           <option value="">选择关联锚点</option>
           <option v-for="a in props.anchors" :key="a.id" :value="a.id">{{ a.text }}</option>
@@ -52,7 +66,7 @@
         </div>
         <textarea v-model="form.content" class="ajp-textarea" placeholder="写下与这个锚点相关的思绪…" rows="3"></textarea>
         <div class="ajp-row">
-          <input v-model="form.mood" type="text" class="ajp-input" placeholder="情绪标签（可选）" />
+          <input v-model="form.moodText" type="text" class="ajp-input" placeholder="或自定义情绪（可选）" @input="onMoodTextInput" />
           <button class="ajp-btn ajp-btn--primary" :disabled="!canCreate" @click="createJournal">
             保存手札
           </button>
@@ -145,14 +159,28 @@ const {
 
 const TYPE_ORDER: JournalType[] = ['diary', 'review', 'insight', 'gratitude']
 
+/** 情绪优先输入：先选此刻心情（emoji），再写手札；对标 Day One / Apple Journal 的「此刻心情」 */
+const MOODS: { emoji: string; label: string }[] = [
+  { emoji: '😊', label: '平静' },
+  { emoji: '😄', label: '开心' },
+  { emoji: '🥰', label: '温暖' },
+  { emoji: '😌', label: '释然' },
+  { emoji: '🤔', label: '思考' },
+  { emoji: '😢', label: '难过' },
+  { emoji: '😟', label: '焦虑' },
+  { emoji: '😴', label: '疲惫' },
+  { emoji: '😠', label: '烦躁' },
+]
+
 const currentYear = new Date().getFullYear()
 
-const form = ref<{ anchorId: string; title: string; content: string; type: JournalType; mood: string }>({
+const form = ref<{ anchorId: string; title: string; content: string; type: JournalType; mood: string; moodText: string }>({
   anchorId: '',
   title: '',
   content: '',
   type: 'diary',
   mood: '',
+  moodText: '',
 })
 
 const journalList = computed(() => getAll())
@@ -193,6 +221,18 @@ function strengthColor(s: number): string {
   return '#c46a5a'
 }
 
+function toggleMood(emoji: string): void {
+  if (form.value.mood === emoji) {
+    form.value.mood = ''
+  } else {
+    form.value.mood = emoji
+    form.value.moodText = ''
+  }
+}
+function onMoodTextInput(): void {
+  if (form.value.moodText.trim()) form.value.mood = ''
+}
+
 function createJournal() {
   if (!canCreate.value) return
   create({
@@ -200,9 +240,9 @@ function createJournal() {
     title: form.value.title.trim() || '手札',
     content: form.value.content.trim(),
     type: form.value.type,
-    mood: form.value.mood.trim() || undefined,
+    mood: form.value.mood || form.value.moodText.trim() || undefined,
   })
-  form.value = { anchorId: '', title: '', content: '', type: 'diary', mood: '' }
+  form.value = { anchorId: '', title: '', content: '', type: 'diary', mood: '', moodText: '' }
 }
 
 function removeJournal(j: { id: string }) {
@@ -314,6 +354,42 @@ function applySuggestion(payload: { prefill: string; type: JournalType }) {
 }
 .ajp-textarea::placeholder {
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+}
+.ajp-mood {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.ajp-form-label {
+  font-size: 12px;
+  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+}
+.ajp-mood-chips {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.ajp-mood-chip {
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.03);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.ajp-mood-chip:hover {
+  border-color: #f0c040;
+  transform: translateY(-1px);
+}
+.ajp-mood-chip.on {
+  border-color: #f0c040;
+  background: rgba(240, 192, 64, 0.12);
+  box-shadow: 0 0 8px rgba(240, 192, 64, 0.2);
 }
 .ajp-type-row {
   display: flex;

@@ -1,7 +1,7 @@
 <template>
   <div
     class="timer-controls"
-    :class="{ reveal: revealed }"
+    :class="{ reveal: effectiveRevealed }"
     @mouseenter="revealed = true"
     @mouseleave="revealed = false"
     @focusin="revealed = true"
@@ -136,6 +136,8 @@ const props = defineProps<{
   overflow?: boolean
   /** 当前会话是否已越过预设时长（溢出正计时越界态） */
   isOverflowing?: boolean
+  /** 强制展开控制面板（移动端无 hover 时直接显示） */
+  forceReveal?: boolean
 }>()
 
 const emit = defineEmits<{
@@ -162,6 +164,7 @@ const showMore = ref(false)
 
 /** 鼠标移到计时器上 → 控制面板浮现；移开 → 收起（按键默认隐藏、放大态常显） */
 const revealed = ref(false)
+const effectiveRevealed = computed(() => props.forceReveal || revealed.value)
 
 /** 当前选中的若是次要模式，自动展开「更多」行，避免选中态看不见 */
 const moreOpen = computed(() => showMore.value || moreModes.some(m => m.key === props.currentMode))

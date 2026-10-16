@@ -1,10 +1,10 @@
 <template>
-  <!-- 锁定遮罩：覆盖全屏隐藏敏感账务 -->
+  <!-- 锁定遮罩：覆盖全屏隐藏敏感内容 -->
   <div v-if="locked && store.isConfigured()" class="pl-lockmask" @click.self="nothing">
     <div class="pl-lockcard" role="dialog" aria-label="隐私锁已锁定">
       <div class="pl-lock-icon">🔒</div>
-      <h3 class="pl-lock-title">账本已锁定</h3>
-      <p class="pl-lock-sub">输入主密码以查看记账与资产明细</p>
+      <h3 class="pl-lock-title">{{ label }}已锁定</h3>
+      <p class="pl-lock-sub">输入主密码以查看{{ label }}明细</p>
       <form class="pl-lockform" @submit.prevent="doUnlock">
         <input v-model="unlockPwd" type="password" class="pl-input" placeholder="主密码" autocomplete="off" />
         <button class="pl-btn" :disabled="!unlockPwd">解锁</button>
@@ -67,6 +67,10 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { usePrivacyLock } from '../modules/reward/privacy-lock'
+
+const props = defineProps<{ moduleLabel?: string }>()
+/** 锁定的内容名称（默认「账本」，逐日心锚传「心锚日记」等）——向后兼容 Reward 现用法 */
+const label = props.moduleLabel ?? '账本'
 
 const store = usePrivacyLock()
 const locked = computed(() => store.locked.value)

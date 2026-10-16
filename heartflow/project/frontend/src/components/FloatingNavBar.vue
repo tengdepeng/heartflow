@@ -403,7 +403,8 @@ onUnmounted(() => document.removeEventListener('click', onDocClick, true))
   right: auto;
 }
 
-/* 拖拽手柄 */
+/* 拖拽手柄：与 .bar-btn 同源半透玻璃底（否则会继承全局 button 的浅色实心底，
+   在手机端左侧岛里显出一块刺眼的白块；点击默认 active 高亮更白 → 突兀） */
 .bar-grip {
   pointer-events: auto;
   align-self: center;
@@ -418,18 +419,23 @@ onUnmounted(() => document.removeEventListener('click', onDocClick, true))
   letter-spacing: -2px;
   user-select: none;
   touch-action: none;
+  background: rgba(255, 255, 255, calc(0.06 * var(--bar-a, 1)));
+  border: 1px solid rgba(255, 255, 255, calc(0.14 * var(--bar-a, 1) + 0.04));
+  border-radius: 12px;
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
 }
-.bar-grip:active { cursor: grabbing; color: #f0d6b8; }
+.bar-grip:active { cursor: grabbing; color: #f0d6b8; transform: scale(0.93); }
+.bar-grip:hover { color: #f0d6b8; border-color: rgba(212, 165, 116, 0.42); background: rgba(255, 255, 255, calc(0.12 * var(--bar-a, 1))); }
 .floating-nav__drag.is-floating .bar-grip { color: rgba(255, 255, 255, 0.7); }
 
-/* 自动收缩：空闲收成小条 */
+/* 自动收缩：空闲收成半透明小条（仅降 opacity，不做 transform: scale，
+   否则会把 44px 命中区连同视觉一起缩到 ~34px，违背移动端点击顺畅诉求） */
 .floating-nav__drag.bar-idle .bar-cluster {
-  transform: scale(0.78);
   opacity: 0.45;
-  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease;
+  transition: opacity 0.55s ease;
 }
 .floating-nav__drag.bar-idle .bar-cluster:hover {
-  transform: scale(1);
   opacity: 1;
 }
 
@@ -603,6 +609,7 @@ onUnmounted(() => document.removeEventListener('click', onDocClick, true))
   background: rgba(255, 255, 255, calc(0.10 * var(--bar-a, 1)));
   transform: translateY(-1px);
 }
+.bar-room:active { transform: scale(0.96); }
 .bar-room-icon { font-size: 15px; flex-shrink: 0; }
 .bar-room-name {
   font-size: 13px;
@@ -706,18 +713,24 @@ onUnmounted(() => document.removeEventListener('click', onDocClick, true))
 
 /* 窄屏（手机 <640）：统一 44px 触屏命中区 + safe-area 贴角，两浮岛贴边角避免相撞 */
 @media (max-width: 639px) {
-  .bar-btn { min-width: var(--tap-target, 44px); min-height: var(--tap-target, 44px); }
-  .bar-nav-cluster .bar-btn { min-width: var(--tap-target, 44px); min-height: var(--tap-target, 44px); }
+  /* !important：对抗 assets/design-tokens.css ≤639px 全局 button 强写的
+     min-width/min-height: 36px !important（令牌哲学用 44px，浮岛按钮必须 ≥44 命中区） */
+  .bar-btn { min-width: var(--tap-target, 44px) !important; min-height: var(--tap-target, 44px) !important; }
+  .bar-nav-cluster .bar-btn { min-width: var(--tap-target, 44px) !important; min-height: var(--tap-target, 44px) !important; }
   .bar-cluster { padding: 7px 8px; gap: 2px; }
   .bar-room { padding: 5px 6px; max-width: 72px; }
   /* P2 修复：拖拽手柄与房间钮在移动端也撑到 44px 触控区（原 16px/31px 偏小，低于 36 好标准）；
      与 P0 的 .bar-btn 44px 一致，靠 --tap-target 令牌驱动。 */
-  .bar-grip { min-width: var(--tap-target, 44px); min-height: var(--tap-target, 44px); }
-  .bar-room { min-width: var(--tap-target, 44px); min-height: var(--tap-target, 44px); }
-  /* P0 修复：窄屏下两浮岛各自限宽 ≤ 半屏并允许换行，避免左岛（≡/房间/前后/星盘）越过中线
-     撞上右岛（形态/返回/新建）造成按钮互压；房间名收起只留图标，进一步腾出空间。
-     内容多时左岛按钮换行成两行、仍固定在左下角，不丢任何功能。 */
-  .bar-cluster { max-width: calc(50vw - 18px); flex-wrap: wrap; justify-content: flex-start; }
+  .bar-grip { min-width: var(--tap-target, 44px) !important; min-height: var(--tap-target, 44px) !important; }
+  .bar-room { min-width: var(--tap-target, 44px) !important; min-height: var(--tap-target, 44px) !important; }
+  /* 移动端单行等高：隐藏左侧冗余的 ‹ › 前后键（返回已在右岛），左岛变
+     4 键（手柄/≡/房间/星盘）、右岛 3 键（形态/返回/新建），两岛都单行、
+     同高（约 60px），不再换行高低不齐。 */
+  .bar-nav-cluster { display: none; }
+  /* 左岛不换行，限宽放宽到放下 4 键单行（不越中线撞右岛） */
+  .bar-cluster { max-width: calc(52vw - 12px); flex-wrap: nowrap; justify-content: flex-start; }
   .bar-room-name { display: none; }
+  /* 右岛同样单行、按内容宽，与左岛等高 */
+  .bar-cluster--right { flex-wrap: nowrap; }
 }
 </style>

@@ -293,7 +293,7 @@ function savePlan(id: string): void {
 
 .ccd-form { border-top: 1px solid #2c312b; padding-top: 10px; }
 .ccd-form-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 6px; }
-@media (max-width: 640px) { .ccd-form-grid { grid-template-columns: 1fr; } }
+@media (max-width: 639px) { .ccd-form-grid { grid-template-columns: 1fr; } }
 .ccd-form-actions { display: flex; justify-content: flex-end; margin-top: 6px; }
 .ccd-input, .ccd-select {
   background: #161a15; border: 1px solid #374136; border-radius: 8px; color: #d9decf;

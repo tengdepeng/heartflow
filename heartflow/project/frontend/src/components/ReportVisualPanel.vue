@@ -316,7 +316,7 @@ const view = ref('compare')
 .rv-section-hint { font-size: 11px; color: #6b7563; margin: 0 0 8px; }
 
 .rv-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 10px; }
-@media (max-width: 640px) { .rv-metrics { grid-template-columns: 1fr; } }
+@media (max-width: 639px) { .rv-metrics { grid-template-columns: 1fr; } }
 .rv-metric { background: #161a15; border: 1px solid #2c312b; border-radius: 8px; padding: 10px; }
 .rv-metric-label { font-size: 11px; color: #8a9a7a; display: block; }
 .rv-metric-val { font-size: 20px; font-weight: 800; display: block; margin: 2px 0 6px; }

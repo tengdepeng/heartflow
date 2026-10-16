@@ -232,7 +232,7 @@ function cancelEdit(): void {
 
 .ccp-form { border-top: 1px solid #2c312b; padding-top: 10px; }
 .ccp-form-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-@media (max-width: 640px) { .ccp-form-grid { grid-template-columns: 1fr; } }
+@media (max-width: 639px) { .ccp-form-grid { grid-template-columns: 1fr; } }
 .ccp-input, .ccp-select {
   background: #161a15; border: 1px solid #374136; border-radius: 8px; color: #d9decf;
   padding: 6px 8px; font-size: 12px; min-width: 0;

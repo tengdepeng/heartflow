@@ -3,14 +3,18 @@
     <!-- 外层光晕 -->
     <div class="bead-aura" :class="{ 'aura--pulse': pulseActive }" />
 
-    <!-- 玉珠本体：translucent 时以 HTML 玻璃层呈现，材质与幕僚球（MirrorSelf .ms-orb）完全同源 -->
+    <!-- 玉珠本体：translucent 时由 OrbShell（暖玉白皮肤）接管玻璃层，与镜我球同源 -->
     <div class="bead-stage">
-      <!-- 幕僚球同款玻璃层（与 MirrorSelf .ms-orb 同一配方：净透琉璃 + 焦散 + 高光 + 厚边环） -->
+      <!-- 幕僚球同款玻璃壳（OrbShell · 暖玉白皮肤）：净透琉璃 + 焦散 + 高光 + 厚边环，与镜我球同源 -->
       <div v-if="translucent" class="bead-glass" aria-hidden="true">
-        <div class="bgl-caustic" />
-        <div class="bgl-spec" />
-        <div class="bgl-sheen" />
-        <div class="bgl-rim" />
+        <OrbShell
+          skin="moon"
+          form="orb"
+          :fill="true"
+          :active="props.isFocusing || props.isRunning"
+          :orb-style="{ '--orb-glow': '0.7', '--orb-glass': '0.95' }"
+          display-name=""
+        />
       </div>
       <svg
       class="bead-svg"
@@ -54,7 +58,7 @@
         </filter>
       </defs>
 
-      <!-- 主体圆（translucent 时由 .bead-glass 接管，此层经 CSS 隐藏） -->
+      <!-- 主体圆（translucent 时由 OrbShell 接管，此层经 CSS 隐藏） -->
       <circle
         cx="100" cy="100" r="62"
         :fill="`url(#${gradientId})`"
@@ -73,7 +77,7 @@
         fill="url(#moonCore)"
         class="bead-core"
       />
-      <!-- translucent 时珠体由 .bead-glass 接管，SVG 各珠体层经 CSS 隐藏（呼吸环/进度弧除外） -->
+      <!-- translucent 时珠体由 OrbShell 接管，SVG 各珠体层经 CSS 隐藏（呼吸环/进度弧除外） -->
       <!-- 呼吸环 -->
       <circle
         cx="100" cy="100" r="68"
@@ -124,6 +128,7 @@
 
 <script setup lang="ts">
 import { ref, computed, watch } from 'vue'
+import OrbShell from './OrbShell.vue'
 
 const props = defineProps<{
   displayTime: string
@@ -394,11 +399,9 @@ function particleStyle(i: number) {
 .pulse-leave-active { transition: opacity 0.5s; }
 .pulse-enter-from, .pulse-leave-to { opacity: 0; }
 
-/* ---- 通透玻璃模式（translucent prop）：与幕僚球（MirrorSelf .ms-orb）完全同源 ----
-   直接复刻 .ms-orb 的净透琉璃配方：层叠背景 + 1px 亮边 + backdrop-filter + 内阴影组，
-   外加焦散/高光/掠光/厚边环四层，保证两颗球同材质。
-   .bead-glass 绝对定位对齐 SVG 珠体圆（viewBox 200 / r62 → 19% 偏移 + 62% 直径），
-   SVG 各珠体层在 translucent 下隐藏，进度弧/计时不受影响。 */
+/* ---- 通透玻璃模式（translucent prop）：玻璃层由 OrbShell（暖玉白皮肤）接管，与镜我球同源 ----
+   .bead-glass 仅作定位盒（绝对对齐 SVG 珠体圆：viewBox 200 / r62 → 19% 偏移 + 62% 直径），
+   内部渲染 OrbShell 充满该盒；SVG 各珠体层在 translucent 下隐藏，进度弧/计时不受影响。 */
 .bead-stage {
   position: relative;
 }
@@ -411,76 +414,6 @@ function particleStyle(i: number) {
   height: 62%;
   border-radius: 50%;
   pointer-events: none;
-  background:
-    linear-gradient(178deg, rgba(255, 255, 255, 0.26) 0%, rgba(255, 255, 255, 0.07) 24%, rgba(255, 255, 255, 0) 44%),
-    radial-gradient(ellipse 80% 32% at 50% 97%, rgba(255, 255, 255, 0.26), rgba(255, 255, 255, 0) 74%),
-    radial-gradient(circle at 74% 66%, rgba(150, 176, 216, 0.15), rgba(150, 176, 216, 0) 58%),
-    radial-gradient(circle at 40% 34%, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.025) 56%, rgba(255, 255, 255, 0.008) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.4);
-  backdrop-filter: blur(3px) saturate(1.5) brightness(1.08);
-  -webkit-backdrop-filter: blur(3px) saturate(1.5) brightness(1.08);
-  box-shadow:
-    inset 0 1px 1.5px rgba(255, 255, 255, 0.78),
-    inset 2px 3px 7px rgba(255, 255, 255, 0.28),
-    inset -3px -4px 10px rgba(142, 172, 216, 0.2),
-    inset 0 -2px 5px rgba(255, 255, 255, 0.22),
-    0 4px 14px rgba(4, 8, 16, 0.3),
-    0 0 19px rgba(150, 168, 215, 0.28);
-}
-
-/* 下缘焦散亮弧：光自玻璃底缘汇聚（screen 只加光不减光） */
-.bgl-caustic {
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  mix-blend-mode: screen;
-  filter: blur(0.6px);
-  background: radial-gradient(ellipse 54% 22% at 50% 91%, rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0) 72%);
-}
-
-/* 上缘锐高光 + 柔光斑：玻璃第一高光 */
-.bgl-spec {
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background:
-    radial-gradient(ellipse 24% 15% at 30% 21%, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0) 72%),
-    radial-gradient(ellipse 38% 20% at 34% 29%, rgba(255, 255, 255, 0.32), rgba(255, 255, 255, 0) 76%);
-}
-
-/* 游走高光 sheen：玉珠水头（9s 缓扫一次，克制） */
-.bgl-sheen {
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  overflow: hidden;
-}
-.bgl-sheen::after {
-  content: '';
-  position: absolute;
-  top: -60%;
-  left: -60%;
-  width: 220%;
-  height: 220%;
-  background: linear-gradient(115deg, transparent 38%, rgba(255, 255, 255, 0.14) 50%, transparent 62%);
-  transform: translateX(-32%);
-  animation: bead-sheen-sweep 9s ease-in-out infinite;
-  will-change: transform;
-}
-@keyframes bead-sheen-sweep {
-  0% { transform: translateX(-32%); }
-  50% { transform: translateX(32%); }
-  100% { transform: translateX(-32%); }
-}
-
-/* 玻璃厚边环：利落珠缘 */
-.bgl-rim {
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  box-shadow:
-    inset 0 0 0 1.4px rgba(255, 255, 255, 0.2),
-    inset 0 0 5px rgba(255, 255, 255, 0.13);
 }
 
 /* translucent 下隐藏 SVG 珠体各层（玻璃层接管）；呼吸环一并隐去（幕僚球无环）。
@@ -497,9 +430,9 @@ function particleStyle(i: number) {
   filter: none;
 }
 .bead--translucent .bead-aura {
-  background: radial-gradient(circle at 50% 50%, rgba(150, 168, 215, 0.28) 0%, transparent 68%);
+  background: radial-gradient(circle at 50% 50%, rgba(255, 226, 178, 0.3) 0%, transparent 68%);
 }
 .bead--translucent .bead-particle {
-  background: rgba(172, 200, 235, 0.55);
+  background: rgba(255, 224, 170, 0.6);
 }
 </style>

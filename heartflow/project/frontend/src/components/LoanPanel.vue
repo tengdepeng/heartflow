@@ -256,7 +256,7 @@ function doSettle(id: string): void {
 
 .lnp-form { border-top: 1px solid #2c312b; padding-top: 10px; }
 .lnp-form-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 6px; }
-@media (max-width: 640px) { .lnp-form-grid { grid-template-columns: 1fr; } }
+@media (max-width: 639px) { .lnp-form-grid { grid-template-columns: 1fr; } }
 .lnp-form-actions { display: flex; gap: 6px; align-items: center; }
 .lnp-form-actions .lnp-input { flex: 1; }
 .lnp-input, .lnp-select {

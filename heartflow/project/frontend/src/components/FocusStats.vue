@@ -50,7 +50,11 @@ const progressPercent = computed(() => Math.round(Math.max(0, Math.min(1, props.
   display: flex;
   align-items: center;
   gap: 12px;
+  row-gap: 8px;
   padding: 12px;
+  max-width: 100%;
+  flex-wrap: wrap;
+  justify-content: center;
   background: rgba(255, 255, 255, 0.04);
   border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.08);
@@ -64,12 +68,13 @@ const progressPercent = computed(() => Math.round(Math.max(0, Math.min(1, props.
   gap: 10px;
   min-height: 52px;
   padding: 0 6px;
+  min-width: 0;
   font-size: 12px;
   color: rgba(255, 255, 255, 0.56);
 }
 
 .stat-item--progress {
-  min-width: 140px;
+  min-width: clamp(120px, 34vw, 140px);
 }
 
 .stat-icon {

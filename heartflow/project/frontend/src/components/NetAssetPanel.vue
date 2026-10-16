@@ -147,7 +147,7 @@ function barH(v: number): string {
 .na-alert-tag { font-size: 11px; color: #f0c040; border: 1px solid #7a6a2a; border-radius: 6px; padding: 1px 6px; }
 
 .na-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 12px; }
-@media (max-width: 640px) { .na-cols { grid-template-columns: 1fr; } }
+@media (max-width: 639px) { .na-cols { grid-template-columns: 1fr; } }
 .na-col { min-width: 0; }
 .na-col-title { margin: 0 0 6px; font-size: 12px; font-weight: 600; color: #b7c0a8; }
 .na-col-title--asset { color: #8a9a7a; }
