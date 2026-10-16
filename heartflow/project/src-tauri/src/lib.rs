@@ -426,7 +426,11 @@ fn cmd_clear_storage(app: tauri::AppHandle) -> Result<(), String> {
 pub fn run() {
     let mut builder = tauri::Builder::default()
         // shell 插件：Launcher 启动外部应用（open URI / 路径）
-        .plugin(tauri_plugin_shell::init());
+        .plugin(tauri_plugin_shell::init())
+        // 系统通知：跨端（桌面+移动），镜我/守护室/思绪书房共用
+        .plugin(tauri_plugin_notification::init())
+        // opener：接收系统分享/文件拖入 + 打开外部 URL
+        .plugin(tauri_plugin_opener::init());
 
     // 全局热键插件：桌面专用（切换 AuraLayer 透明窗显隐），移动端不支持该 API
     #[cfg(desktop)]
@@ -492,10 +496,10 @@ pub fn run() {
 
             #[cfg(desktop)]
             {
-                // 全局热键 Ctrl/Cmd+Shift+A 切换 aura 透明窗显隐
-                let shortcut = Shortcut::new(Some(Modifiers::SUPER | Modifiers::SHIFT), Code::KeyA);
+                // —— Ctrl/Cmd+Shift+A：切换 aura 透明窗（已有）——
+                let shortcut_aura = Shortcut::new(Some(Modifiers::SUPER | Modifiers::SHIFT), Code::KeyA);
                 let _ = app.handle().global_shortcut().on_shortcut(
-                    shortcut,
+                    shortcut_aura,
                     |app_handle, _s: &Shortcut, _| {
                         if let Some(aura) = app_handle.get_webview_window("aura") {
                             let visible = aura.is_visible().unwrap_or(false);
@@ -505,6 +509,22 @@ pub fn run() {
                                 let _ = aura.show();
                                 let _ = aura.set_focus();
                             }
+                        }
+                    },
+                );
+
+                // —— Ctrl/Cmd+Shift+H：一键唤起主窗（镜我 P0-1 桌面等价）——
+                // 跨房间复用的"首页 Tile"：无论当前在哪个房间/已最小化，
+                // 按下即唤起 main 主窗 + 聚焦。借鉴来源：DeepSeek Android Tile
+                // 一键打开 AI 助手；桌面端全局热键 = Android Tile 的等价实现。
+                let shortcut_home = Shortcut::new(Some(Modifiers::SUPER | Modifiers::SHIFT), Code::KeyH);
+                let _ = app.handle().global_shortcut().on_shortcut(
+                    shortcut_home,
+                    |app_handle, _s: &Shortcut, _| {
+                        if let Some(main) = app_handle.get_webview_window("main") {
+                            let _ = main.show();
+                            let _ = main.unminimize();
+                            let _ = main.set_focus();
                         }
                     },
                 );

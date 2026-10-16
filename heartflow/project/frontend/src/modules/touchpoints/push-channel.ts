@@ -480,75 +480,92 @@ export function usePushChannel() {
     })
   }
 
-  /** 通过桌面推送 (Tauri) */
-  function pushViaDesktop(request: PushRequest): Promise<PushResult> {
+  /** 通过桌面推送 (Tauri)
+   * 借鉴来源：识典古籍 READ_APP_BADGE / 多邻国系统通知
+   * 后端依赖：tauri-plugin-notification（已在 Cargo.toml + lib.rs 注册）
+   * 跨房间复用：镜我 P0-3 简化版 / 守护室睡眠提醒 / 思绪书房摘录推送
+   */
+  async function pushViaDesktop(request: PushRequest): Promise<PushResult> {
     const messageId = `desktop_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`
 
-    return new Promise((resolve) => {
-      // 宪法第5条门控：禁止 OS 级通知（含桌面与降级浏览器通知）
-      if (isOsNotificationBlocked()) {
-        resolve({
-          success: false,
-          channel: 'desktop',
-          error: '宪法禁止主动推送系统通知',
-          pushedAt: new Date().toISOString(),
-          messageId,
-        })
-        return
+    // 宪法第5条门控：禁止 OS 级通知（含桌面与降级浏览器通知）
+    if (isOsNotificationBlocked()) {
+      return {
+        success: false,
+        channel: 'desktop',
+        error: '宪法禁止主动推送系统通知',
+        pushedAt: new Date().toISOString(),
+        messageId,
+      }
+    }
+
+    if (!hasCapability('tauriApi')) {
+      // 非 Tauri 环境降级到浏览器通知（宪法门控在 emitOsNotification 内端到端执行）
+      emitOsNotification({
+        title: request.title,
+        options: {
+          body: request.message,
+          icon: request.icon,
+        },
+      })
+      return {
+        success: true,
+        channel: 'desktop',
+        pushedAt: new Date().toISOString(),
+        messageId,
+      }
+    }
+
+    try {
+      // 真实 Tauri notification 调用 —— 后端已注册 notification:default capability
+      const { isPermissionGranted, requestPermission, sendNotification } = await import('@tauri-apps/plugin-notification')
+
+      // 桌面端：Tauri notification 插件自带权限管理
+      let granted = await isPermissionGranted()
+      if (!granted) {
+        const res = await requestPermission()
+        granted = res === 'granted'
       }
 
-      if (!hasCapability('tauriApi')) {
-        resolve({
+      if (!granted) {
+        return {
           success: false,
           channel: 'desktop',
-          error: 'Tauri 环境不可用',
+          error: '用户拒绝了通知权限',
           pushedAt: new Date().toISOString(),
           messageId,
-        })
-        return
-      }
-
-      // 模拟 Tauri 通知
-      try {
-        // 在实际 Tauri 环境中调用 notification API
-        // await tauri.notification.sendNotification({
-        //   title: request.title,
-        //   body: request.message,
-        //   icon: request.icon,
-        // })
-
-        // 降级为浏览器通知（宪法门控与权限检查在统一入口 emitOsNotification 内执行）
-        emitOsNotification({
-          title: request.title,
-          options: {
-            body: request.message,
-            icon: request.icon,
-          },
-        })
-
-        const ch = getChannel('desktop')
-        if (ch) {
-          ch.todayPushCount++
-          ch.lastPushAt = new Date().toISOString()
         }
-        persist()
-
-        resolve({
-          success: true,
-          channel: 'desktop',
-          pushedAt: new Date().toISOString(),
-          messageId,
-        })
-      } catch (err: any) {
-        resolve({
-          success: false,
-          channel: 'desktop',
-          error: err?.message ?? '桌面推送失败',
-          pushedAt: new Date().toISOString(),
-          messageId,
-        })
       }
-    })
+
+      await sendNotification({
+        title: request.title,
+        body: request.message,
+        icon: request.icon,
+        silent: request.requireSound === false,
+      })
+
+      const ch = getChannel('desktop')
+      if (ch) {
+        ch.todayPushCount++
+        ch.lastPushAt = new Date().toISOString()
+      }
+      persist()
+
+      return {
+        success: true,
+        channel: 'desktop',
+        pushedAt: new Date().toISOString(),
+        messageId,
+      }
+    } catch (err: any) {
+      return {
+        success: false,
+        channel: 'desktop',
+        error: err?.message ?? '桌面推送失败',
+        pushedAt: new Date().toISOString(),
+        messageId,
+      }
+    }
   }
 
   /** 通过邮件推送（模拟通道） */
