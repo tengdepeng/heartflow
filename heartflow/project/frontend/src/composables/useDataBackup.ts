@@ -114,5 +114,62 @@ export function useDataBackup() {
   return {
     backupFullJSON, backupTimelineMarkdown, backupFormat, saveWithDialog,
     restoreFromBackup, getImportCountEntries,
+    exportConfig, importConfig,
+  }
+}
+
+// ============================================================
+// H17: 配置备份/恢复 — 独立于数据备份（exportAllJSON 不含 configStore）
+// 宪法第2条不造重复功能已验证通过：data-port.ts 导出 sessions/crystals/notes/... 共 10 域，
+// 完全不涉及 configStore（theme/timer/background/gestures/compliance 等用户偏好）
+// ============================================================
+
+export interface ConfigExportPayload {
+  exportedAt: string
+  version: number
+  config: unknown
+}
+
+/** 导出 configStore 完整配置为 JSON 文件 */
+export async function exportConfig(): Promise<string | null> {
+  try {
+    const { useConfigStore } = await import('../stores/config')
+    const store = useConfigStore()
+    const payload: ConfigExportPayload = {
+      exportedAt: new Date().toISOString(),
+      version: 1,
+      config: store.config,
+    }
+    const filename = `heartflow-config-${getLocalDateKey()}.json`
+    return saveWithDialog(JSON.stringify(payload, null, 2), filename, ['json'])
+  } catch (e) {
+    console.error('[useDataBackup] exportConfig failed:', e)
+    return null
+  }
+}
+
+/** 导入配置文件并写回 configStore */
+export async function importConfig(): Promise<{ filePath: string; fileName: string } | null> {
+  if (!isTauri()) return null
+  try {
+    const { open } = await import('@tauri-apps/plugin-dialog')
+    const { readTextFile } = await import('@tauri-apps/plugin-fs')
+    const filePath = await open({
+      multiple: false,
+      filters: [{ name: 'Heartflow Config', extensions: ['json'] }],
+    })
+    if (!filePath) return null
+    const raw = await readTextFile(filePath)
+    const payload: ConfigExportPayload = JSON.parse(raw)
+    if (!payload?.config || payload.version !== 1) throw new Error('无效的配置文件')
+    // 写入 configStore — watch(config) 会自动持久化到 storage
+    const { useConfigStore } = await import('../stores/config')
+    const store = useConfigStore()
+    store.config = payload.config as typeof store.config
+    const fileName = filePath.split(/[/\\]/).pop() || filePath
+    return { filePath, fileName }
+  } catch (e) {
+    console.error('[useDataBackup] importConfig failed:', e)
+    throw e
   }
 }

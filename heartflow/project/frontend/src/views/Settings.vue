@@ -889,6 +889,28 @@
 
       <!-- 语言设置（INCR-259 补挂载孤儿组件：界面语言 · 翻译状态） -->
       <LanguageSettingsPanel />
+
+      <!-- H17 配置备份/恢复（独立于数据备份，覆盖 theme/background/gestures/compliance 等用户偏好） -->
+      <div class="sub-group" :class="{ 'is-collapsed': !openSections.cfgbackup }">
+        <div class="sub-group__head" role="button" tabindex="0" @click="toggleSection('cfgbackup')" @keydown.enter="toggleSection('cfgbackup')" @keydown.space.prevent="toggleSection('cfgbackup')">
+          <span class="sub-group__chevron">{{ openSections.cfgbackup ? '▾' : '▸' }}</span>
+          <div class="sub-group__heading">
+            <h3 class="sub-title">⚙️ 配置备份与恢复</h3>
+            <p class="sub-desc">导出/导入用户偏好（主题/背景/手势/合规开关等），独立于数据备份。</p>
+          </div>
+        </div>
+        <div class="sub-group__body">
+          <div class="cfgbackup-actions">
+            <button class="btn btn--ghost" @click="cfgExport" :disabled="cfgLoading === 'export'">
+              {{ cfgLoading === 'export' ? '导出中…' : '📤 导出配置为 JSON' }}
+            </button>
+            <button class="btn btn--ghost" @click="cfgImport" :disabled="cfgLoading === 'import'">
+              {{ cfgLoading === 'import' ? '导入中…' : '📥 从 JSON 导入配置' }}
+            </button>
+          </div>
+          <span v-if="cfgMsg" class="cfgbackup-msg" :class="cfgMsgType">{{ cfgMsg }}</span>
+        </div>
+      </div>
     </div>
     </div>
     </div>
@@ -916,6 +938,7 @@ export const SETTINGS_NAV_ITEMS = [
   { key: 'astrolabe', label: '星图主题' },
   { key: 'appicon', label: '应用图标' },
   { key: 'widget', label: '桌面小组件' },
+  { key: 'cfgbackup', label: '配置备份' },
 ] as const
 </script>
 
@@ -946,6 +969,7 @@ import { useConfigStore } from '../stores/config'
 import { useRoomTaxonomy } from '../modules/room-taxonomy'
 import type { GestureAction } from '../modules/gesture/contracts'
 import type { GestureType } from '../modules/gesture/types'
+import { exportConfig, importConfig } from '../composables/useDataBackup'
 
 const { entranceRef, entranceClass } = useViewEntrance()
 const router = useRouter()
@@ -1015,9 +1039,33 @@ const openSections = reactive<Record<string, boolean>>({
   rooms: false,
   appicon: false,
   widget: false,
+  cfgbackup: false,
 })
 function toggleSection(key: string) {
   openSections[key] = !openSections[key]
+}
+
+// ---- H17 配置备份/恢复 ----
+const cfgLoading = ref<'export' | 'import' | null>(null)
+const cfgMsg = ref('')
+const cfgMsgType = ref<'ok' | 'err'>('ok')
+async function cfgExport() {
+  cfgLoading.value = 'export'; cfgMsg.value = ''
+  try {
+    const path = await exportConfig()
+    if (path) { cfgMsg.value = `已导出 → ${path.split(/[/\\]/).pop()}`; cfgMsgType.value = 'ok' }
+    else { cfgMsg.value = '未选择保存路径'; cfgMsgType.value = 'err' }
+  } catch (e: any) { cfgMsg.value = `导出失败: ${e?.message || e}`; cfgMsgType.value = 'err' }
+  finally { cfgLoading.value = null }
+}
+async function cfgImport() {
+  cfgLoading.value = 'import'; cfgMsg.value = ''
+  try {
+    const res = await importConfig()
+    if (res) { cfgMsg.value = `已导入 ${res.fileName}（刷新页面后配置生效）`; cfgMsgType.value = 'ok' }
+    else { cfgMsg.value = '未选择文件'; cfgMsgType.value = 'err' }
+  } catch (e: any) { cfgMsg.value = `导入失败: ${e?.message || e}`; cfgMsgType.value = 'err' }
+  finally { cfgLoading.value = null }
 }
 
 // ---- 设置分组导航锚点 + 搜索过滤（② 自适应：两栏导航 + 顶部过滤）----
