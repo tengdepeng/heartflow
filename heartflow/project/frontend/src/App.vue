@@ -66,7 +66,7 @@
       <!-- 移动/平板端抽屉关闭按钮：覆盖层抽屉无自带收回开关，需显式提供（汉堡在打开时被本栏盖住无法点击） -->
       <button
         v-if="isMobileOrTablet"
-        class="nav-drawer-close"
+        class="nav-drawer-close hf-touch-target"
         @click="setSidebarCollapsed(true); setSidebarPinned(false)"
         aria-label="收起导航"
         title="收起导航"
@@ -92,7 +92,7 @@
 
       <div class="style-row">
         <button v-for="p in styleStore.installedPacks" :key="p.id"
-          :class="['style-swatch', {active: styleStore.activeId === p.id}]"
+          :class="['style-swatch', 'hf-touch-target', {active: styleStore.activeId === p.id}]"
           :title="p.name" @click="styleStore.activate(p.id)" />
         <span class="style-name">{{ styleStore.activePack?.name }}</span>
       </div>
@@ -100,18 +100,18 @@
       <!-- 空间面包屑导航 -->
       <div class="spatial-breadcrumb" v-if="currentRoom && currentRoomId !== 'home'">
         <div class="breadcrumb-path">
-          <button class="breadcrumb-home" @click="nav.goHome" title="返回引力场">⊙</button>
+          <button class="breadcrumb-home hf-touch-target" @click="nav.goHome" title="返回引力场">⊙</button>
           <span class="breadcrumb-arrow">›</span>
           <span class="breadcrumb-current">{{ currentRoom.name }}</span>
         </div>
         <div class="breadcrumb-nav">
           <button v-if="nav.previousOnMainPath.value"
-            class="breadcrumb-btn" @click="nav.goPreviousOnMainPath()"
+            class="breadcrumb-btn hf-touch-target" @click="nav.goPreviousOnMainPath()"
             :title="'← ' + nav.previousOnMainPath.value.name">←</button>
           <button v-if="nav.nextOnMainPath.value"
-            class="breadcrumb-btn" @click="nav.goNextOnMainPath()"
+            class="breadcrumb-btn hf-touch-target" @click="nav.goNextOnMainPath()"
             :title="nav.nextOnMainPath.value.name + ' →'">→</button>
-          <button class="breadcrumb-btn" @click="nav.goBack()" title="返回上一间">↩</button>
+          <button class="breadcrumb-btn hf-touch-target" @click="nav.goBack()" title="返回上一间">↩</button>
         </div>
       </div>
 

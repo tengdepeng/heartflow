@@ -174,6 +174,34 @@
   min-height: 100% !important;
 }
 
+/* ---- 9. Touch Target 工具类：移动端交互元素 ≥44px（Apple HIG 标准）----
+   设计原则：纯加法、仅作用于移动端断点、仅作用于「显式标记」的交互元素。
+   用法：在组件模板上加 class="hf-touch-target"，桌面端完全不受影响。
+   覆盖范围：
+     · min-height/min-width: 44px（强制触摸区最小尺寸）
+     · touch-action: manipulation（禁用双击缩放延迟）
+     · display: inline-flex + 居中（确保内部图标/文字居中）
+   注意：纯装饰性元素（connector-dot 3x3、brand-emblem 22x22 等）不应加此类，
+   它们不接收触摸事件。                                         */
+@media (max-width: 640px) {
+  .hf-touch-target {
+    min-height: 44px !important;
+    min-width: 44px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    touch-action: manipulation !important;
+    cursor: pointer;
+  }
+  /* 移动端额外优化：禁用双击缩放 + 提升滚动流畅度 */
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+  html {
+    touch-action: manipulation;
+  }
+}
+
 /* ---- 进房间交互 #3：移动端进房间位移收敛 30→16px ----
    基值在 animations.css 的 .light-gate-*-enter-from（桌面 30px 不变）。
    手机屏 30px 位移过冲，≤640px 收敛为 16px。
