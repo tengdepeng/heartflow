@@ -40,6 +40,34 @@
       </div>
     </section>
 
+    <!-- H14 每日壁纸轮换 -->
+    <section data-enter class="sc-section">
+      <h3 class="sc-section-title">🖼️ 每日壁纸轮换</h3>
+      <p class="sc-section-desc">选择本地图片目录，每隔 N 分钟自动轮换桌面背景</p>
+      <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+        <button class="sc-btn" @click="wrPickDir" :disabled="wrScanning">
+          {{ wrScanning ? '扫描中…' : (wrConfig.dirPath ? '📁 更换目录' : '📁 选择图片目录') }}
+        </button>
+        <span v-if="wrImages.length" style="font-size:11px; color:var(--text-low);">{{ wrImages.length }} 张 · 当前 #{{ wrConfig.currentIndex + 1 }}</span>
+        <span v-if="!wrConfig.dirPath" style="font-size:11px; color:var(--text-low);">需桌面端（Tauri runtime）</span>
+      </div>
+      <div v-if="wrImages.length" style="display:flex; gap:10px; align-items:center; margin-top:10px;">
+        <label style="display:flex; align-items:center; gap:6px; font-size:12px; color:var(--text-medium); cursor:pointer;">
+          <input type="checkbox" :checked="wrConfig.enabled" @change="wrSetEnabled(($event.target as HTMLInputElement).checked)" />
+          开启自动轮换
+        </label>
+        <label style="display:flex; align-items:center; gap:6px; font-size:12px; color:var(--text-medium);">
+          每
+          <input type="number" v-model.number="wrInterval" min="1" style="width:56px; padding:3px 6px; border-radius:4px; background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08); color:var(--text-bright); font-size:12px; text-align:center;" />
+          分钟
+        </label>
+        <button class="sc-btn" @click="wrNext" :disabled="!wrImages.length" style="font-size:11px; padding:3px 10px;">下一张 →</button>
+      </div>
+      <div v-if="wrCurrentUrl" style="margin-top:10px; padding:6px; border-radius:6px; background:rgba(255,255,255,0.03);">
+        <img :src="wrCurrentUrl" style="max-width:100%; max-height:120px; object-fit:cover; border-radius:4px;" alt="壁纸预览" />
+      </div>
+    </section>
+
     <!-- ================================================================ -->
     <!-- 维度编辑器（NEW） -->
     <!-- ================================================================ -->
@@ -351,6 +379,17 @@ import CustomizationAdvancedPanel from '../components/CustomizationAdvancedPanel
 import WorkspaceAdvancedPanel from '../components/WorkspaceAdvancedPanel.vue'
 import PreviewEnginePanel from '../components/PreviewEnginePanel.vue'
 import RenovationArchivePanel from '../components/RenovationArchivePanel.vue'
+import { useWallpaperRotator } from '../composables/useWallpaperRotator'
+
+// H14 壁纸轮换
+const wrInterval = ref(60)
+const {
+  config: wrConfig, images: wrImages, currentUrl: wrCurrentUrl, scanning: wrScanning,
+  pickDirAndScan: wrPickDir, next: wrNext, setEnabled: wrSetEnabled,
+  setIntervalMinutes: wrSetInterval,
+} = useWallpaperRotator()
+// 双向同步 UI 间隔 → composable config
+function wrApplyInterval() { wrSetInterval(wrInterval.value) }
 
 const { entranceRef, entranceClass } = useViewEntrance()
 const { recordActivity } = useAppSpaceManager()
