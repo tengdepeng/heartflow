@@ -217,11 +217,13 @@ function toggleOverflow() {
 }
 
 // 玉珠上的时间：倒计时/番茄显示剩余，正计时/溢出显示已计（向上）
-const beadTime = computed(() =>
-  session.value.mode === 'countup' || isOverflowing.value
+// 兜底 '--:--'：防止任何时序/初始化空值导致珠内文字缺失（视觉层首帧问题，自动化测不出）
+const beadTime = computed(() => {
+  const t = session.value.mode === 'countup' || isOverflowing.value
     ? display.value
-    : formatTimerClock(remainingSeconds.value * 1000),
-)
+    : formatTimerClock(remainingSeconds.value * 1000)
+  return t || '--:--'
+})
 
 // 本轮已沉淀秒数（总时长 - 剩余）；溢出后改用实际已流动时长，避免"本轮流动"停在预设值
 const focusElapsedSeconds = computed(() =>
@@ -520,6 +522,7 @@ watch(() => timer.isCompleted, (done) => {
 .focus-orb :deep(.bead-time) {
   font-size: 48px;
   color: #26324a;
+  opacity: 1;
   text-shadow: 0 1px 3px rgba(255, 255, 255, 0.85), 0 0 22px rgba(200, 222, 252, 0.75);
 }
 

@@ -33,7 +33,7 @@ use axum::{
     http::{header, HeaderMap, StatusCode},
     middleware::{self, Next},
     response::Response,
-    routing::{get, put},
+    routing::get,
     Router,
 };
 use tauri::{AppHandle, Emitter};

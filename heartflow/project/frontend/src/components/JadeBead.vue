@@ -346,8 +346,12 @@ function particleStyle(i: number) {
   font-weight: 300;
   letter-spacing: 4px;
   font-variant-numeric: tabular-nums;
+  font-family: var(--font-body-zh, system-ui, -apple-system, sans-serif);
   color: var(--text-primary);
+  opacity: 1;
   transition: opacity 0.5s;
+  /* 独立合成层 + 显式可见：避免首帧被玉珠 filter/drop-shadow 合成层覆盖导致文字缺失 */
+  transform: translateZ(0);
 }
 
 .bead--paused .bead-time {

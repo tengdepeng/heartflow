@@ -498,6 +498,7 @@ fn focus_main_and_emit_room(app: &tauri::AppHandle, room: &str) {
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
+    #[allow(unused_mut)]  // mobile target 下 cfg(desktop) 块不存在，builder 无 reassignment
     let mut builder = tauri::Builder::default()
         // shell 插件：Launcher 启动外部应用（open URI / 路径）
         .plugin(tauri_plugin_shell::init())
