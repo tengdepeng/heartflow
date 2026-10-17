@@ -454,12 +454,12 @@ import EmptyState from '../components/EmptyState.vue'
 import { useNotificationScheduler } from '../composables/useNotificationScheduler'
 
 // ---- H12 定时桌面提醒 ----
-const { reminders: hfReminders, add: hfAddReminder, toggle: hfToggleReminder, remove: hfRemoveReminder } = useNotificationScheduler()
+const { reminders: hfReminders, add: _hfScheduleAdd, toggle: hfToggleReminder, remove: hfRemoveReminder } = useNotificationScheduler()
 const hfNewTitle = ref('')
 const hfNewMinute = ref(0)
 function hfAddReminder() {
   if (!hfNewTitle.value.trim()) return
-  hfAddReminder({
+  _hfScheduleAdd({
     title: hfNewTitle.value.trim(),
     message: hfNewTitle.value.trim(),
     minute: Math.max(0, Math.min(59, hfNewMinute.value)),
@@ -1828,5 +1828,65 @@ const restTips: RestTip[] = [
   border: 1px solid rgba(var(--accent-rgb), 0.12);
   letter-spacing: 1px;
   transition: all 0.5s ease;
+}
+
+/* ---- H12 定时桌面提醒 ---- */
+.reminder-list {
+  display: flex; flex-direction: column; gap: 8px;
+  margin-bottom: 14px;
+}
+.reminder-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 10px 14px; border-radius: 10px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.06);
+  transition: all 0.2s;
+}
+.reminder-item.disabled { opacity: 0.4; text-decoration: line-through; }
+.reminder-time {
+  font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums;
+  color: var(--accent, #d4a574);
+  min-width: 42px;
+}
+.reminder-title { flex: 1; font-size: 13px; color: var(--text-high, #e8e0d8); }
+.reminder-toggle, .reminder-del {
+  background: transparent; border: none; cursor: pointer;
+  font-size: 16px; padding: 2px 6px; border-radius: 6px;
+  transition: background 0.15s;
+}
+.reminder-toggle:hover, .reminder-del:hover { background: rgba(255,255,255,0.08); }
+.reminder-del:hover { color: #c46a5a; }
+.reminder-empty {
+  font-size: 12px; color: rgba(232, 221, 208, 0.45);
+  padding: 14px; text-align: center; font-style: italic;
+}
+.reminder-add {
+  display: flex; gap: 8px; align-items: center;
+}
+.hf-input-title {
+  flex: 1; padding: 8px 12px; border-radius: 8px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  color: var(--text-high, #e8e0d8); font-size: 13px;
+  font-family: inherit; outline: none;
+}
+.hf-input-title:focus { border-color: rgba(var(--accent-rgb), 0.4); }
+.hf-input-min {
+  width: 72px; padding: 8px 10px; border-radius: 8px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  color: var(--text-high, #e8e0d8); font-size: 13px;
+  font-family: inherit; outline: none; text-align: center;
+}
+.hf-btn-add {
+  padding: 8px 16px; border-radius: 8px;
+  background: rgba(var(--accent-rgb, 212,165,116), 0.15);
+  border: 1px solid rgba(var(--accent-rgb, 212,165,116), 0.3);
+  color: var(--accent, #d4a574); font-size: 12px; font-weight: 600;
+  font-family: inherit; cursor: pointer; transition: all 0.15s;
+}
+.hf-btn-add:hover {
+  background: rgba(var(--accent-rgb, 212,165,116), 0.25);
+  border-color: rgba(var(--accent-rgb, 212,165,116), 0.5);
 }
 </style>

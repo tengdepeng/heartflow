@@ -50,7 +50,7 @@ let _lastTriggerKey = ''
  * startScheduler / stopScheduler — 全局调度器的启停。
  * 依赖 usePushChannel()（Vue composable），所以在 Vue 组件的 onMounted 中调用。
  */
-function startScheduler(getPush: () => (req: PushRequest) => Promise<unknown>) {
+function startScheduler(push: (req: PushRequest) => Promise<unknown>) {
   if (_intervalId) return
   _intervalId = setInterval(() => {
     if (isOsNotificationBlocked()) return
@@ -67,7 +67,7 @@ function startScheduler(getPush: () => (req: PushRequest) => Promise<unknown>) {
     })
 
     for (const r of matched) {
-      getPush({ title: r.title, message: r.message, source: 'scheduler' }).catch(() => {/* 宪法/权限静默 */})
+      push({ title: r.title, message: r.message, source: 'scheduler' } as any).catch(() => {/* 宪法/权限静默 */})
     }
   }, 60_000)
 }
@@ -107,7 +107,6 @@ export function useNotificationScheduler() {
     const { push } = usePushChannel()
     startScheduler((req: PushRequest) => push(req as any))
   }
-
   onMounted(() => ensureStarted())
   onUnmounted(() => stopScheduler())
 
