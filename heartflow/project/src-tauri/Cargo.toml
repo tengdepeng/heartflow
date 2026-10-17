@@ -28,6 +28,11 @@ tauri-plugin-opener = "2"
 # 深链直达（跨桌面+移动）：识典古籍 DeepLinkHandlerActivity 对标
 # Windows/Linux 用 register_all 在运行时注册 heartflow:// scheme
 tauri-plugin-deep-link = "2.6.2"
+# 第09类时光序：全量数据导出备份（让用户选保存路径 + 写本地文件）
+# dialog = 系统保存对话框（选路径）；fs = writeTextFile 写文件
+# 两者均支持 Android（dialog 用 SAF，fs 用应用内部存储），不可放在桌面条件编译下
+tauri-plugin-dialog = "2"
+tauri-plugin-fs = "2"
 
 # 全局热键插件为桌面专用（移动端不支持该 API），仅非移动端拉取，避免 android/ios 编译失败
 [target.'cfg(not(any(target_os = "android", target_os = "ios")))'.dependencies]
@@ -37,10 +42,6 @@ tauri-plugin-single-instance = { version = "2", features = ["deep-link"] }
 # 开机自启守护：对标夜间模式 RECEIVE_BOOT_COMPLETED / OpenWrite 开机自启恢复
 # 桌面端写入系统启动项注册表（Windows）/ launchd（macOS）/ systemd（Linux）
 tauri-plugin-autostart = "2"
-# 第09类时光序：全量数据导出备份（让用户选保存路径 + 写本地文件）
-# dialog = 系统保存对话框（选路径）；fs = writeTextFile 写文件
-tauri-plugin-dialog = "2"
-tauri-plugin-fs = "2"
 
 # 修复 Android 构建 E0107：schemars 0.8.22 依赖的 indexmap 1.9.3 其 build.rs 在 `std` feature
 # 未显式启用时只 emit `cfg(std)` 而非 `cfg(has_std)`，导致源码 `#[cfg(has_std)]` 的
