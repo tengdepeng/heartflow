@@ -117,6 +117,37 @@
       </div>
     </section>
 
+    <!-- H13 备份文件磁盘占用 -->
+    <section data-enter class="da-section">
+      <div class="da-panel">
+        <h3 class="da-panel-title">📂 备份文件占用</h3>
+        <div class="da-storage">
+          <span class="da-storage-size">{{ biResult?.totalFormatted || '—' }}</span>
+          <span class="da-storage-meta" v-if="biResult">
+            {{ biResult.files.length }} 个文件 · 扫描于 {{ new Date(biResult.scannedAt).toLocaleTimeString() }}
+          </span>
+          <span class="da-storage-meta" v-else>桌面端可选目录扫描 .json / .md 备份</span>
+        </div>
+        <div v-if="biResult?.files?.length" class="bi-file-list">
+          <div v-for="f in biResult.files.slice(0, 5)" :key="f.path" class="bi-file-row">
+            <span class="bi-file-name" :title="f.path">{{ f.name }}</span>
+            <span class="bi-file-size">{{ f.sizeFormatted }}</span>
+            <span class="bi-file-time">{{ f.modifiedAt }}</span>
+          </div>
+          <div v-if="biResult.files.length > 5" class="bi-file-more">
+            … 还有 {{ biResult.files.length - 5 }} 个文件
+          </div>
+        </div>
+        <div class="da-export-ctrl" style="margin-top: 12px;">
+          <button class="da-btn da-btn--ghost" @click="biPickScan" :disabled="biScanning">
+            {{ biScanning ? '扫描中…' : '📁 选目录扫描' }}
+          </button>
+          <button v-if="biLastDir" class="da-btn da-btn--ghost" @click="biRescan" :disabled="biScanning">🔄 重扫</button>
+          <span v-if="biError" class="da-export-meta" style="color: #c46a5a;">{{ biError }}</span>
+        </div>
+      </div>
+    </section>
+
     <!-- 数据域健康度 -->
     <section data-enter class="da-section">
       <h3 class="da-panel-title">🩺 数据域健康度</h3>
@@ -189,6 +220,7 @@ import { computed, onMounted } from 'vue'
 import { getLocalDateKey } from '../utils/time'
 import { useViewEntrance } from '../composables/useViewEntrance'
 import { useRoomNavigation } from '../composables/useRoomNavigation'
+import { useBackupInspector } from '../composables/useBackupInspector'
 import { useDataAssetBridge } from '../modules/data-asset'
 import { getRoom } from '../engine/room-graph'
 import EmptyState from '../components/EmptyState.vue'
@@ -207,6 +239,9 @@ const integrity = computed(() => asset.dataIntegrity.value)
 const exportReady = computed(() => asset.exportReadiness.value)
 const growth = computed(() => asset.dataGrowth.value)
 const recommendations = computed(() => asset.recommendations.value)
+
+// H13 备份文件磁盘占用
+const { result: biResult, scanning: biScanning, error: biError, lastDir: biLastDir, pickAndScan: biPickScan, rescan: biRescan } = useBackupInspector()
 
 const TREND_LABELS: Record<string, string> = {
   growing: '📈 增长中',
@@ -319,6 +354,19 @@ onMounted(() => {
 .da-rec-body { display: flex; flex-direction: column; gap: 2px; }
 .da-rec-title { font-size: 12px; font-weight: 600; color: var(--text-high, rgba(232, 224, 216, 0.88)); }
 .da-rec-desc { font-size: 11px; color: rgba(232, 221, 208, 0.5); margin: 0; line-height: 1.5; }
+
+/* H13 备份文件磁盘占用 */
+.bi-file-list { display: flex; flex-direction: column; gap: 4px; margin-top: 10px; }
+.bi-file-row {
+  display: flex; align-items: center; gap: 10px;
+  padding: 6px 10px; border-radius: 6px;
+  background: rgba(255,255,255,0.025);
+  font-size: 11px;
+}
+.bi-file-name { flex: 1; color: var(--text-high, #e8e0d8); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bi-file-size { color: var(--accent, #d4a574); font-variant-numeric: tabular-nums; min-width: 56px; text-align: right; }
+.bi-file-time { color: rgba(232, 221, 208, 0.4); font-size: 10px; min-width: 120px; text-align: right; }
+.bi-file-more { font-size: 10px; color: rgba(232, 221, 208, 0.35); padding: 4px 10px; text-align: center; }
 
 @media (max-width: 639px) {
   .da-overview { grid-template-columns: repeat(3, 1fr); }
