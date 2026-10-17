@@ -212,45 +212,55 @@ export function downloadData(format: string) {
   useDataOutflow().recordOutflow('export', '本地文件', filename, `导出数据（${format}）`)
 }
 
+/** 可选择导入的数据域（传入时只导入指定域；不传则全量） */
+export type ImportDomains = Partial<Record<keyof DataPortPayload, boolean>>
+
 /** 导入指定格式的数据，通过转换器解析后合并到现有数据 */
-export function importData(data: string, format: string): ImportCounts {
+export function importData(data: string, format: string, domains?: ImportDomains): ImportCounts {
   // 尝试通过转换器解析
   const converters = findConverterForInput(format)
   for (const c of converters) {
     const payload = c.toPayload(data, format)
     if (payload) {
-      return importPayload(payload)
+      return importPayload(payload, domains)
     }
   }
   // 兜底：尝试当作 JSON 解析
   try {
-    return importJSON(data)
+    return importJSON(data, domains)
   } catch {
     throw new Error(`不支持从 ${format} 格式导入`)
   }
 }
 
 /** 将解析后的 payload 合并到现有存储 */
-function importPayload(payload: DataPortPayload): ImportCounts {
+function importPayload(payload: DataPortPayload, domains?: ImportDomains): ImportCounts {
+  const pick = (key: keyof DataPortPayload) => !domains || domains[key] !== false
   const counts: ImportCounts = { sessions: 0, crystals: 0, notes: 0, emotions: 0, anchors: 0, goals: 0, relations: 0, ledger: 0, carriers: 0, constitution: 0 }
 
-  const sessions = mergeById(storage.getSessions(), payload.sessions)
-  const crystals = mergeById(storage.getCrystals(), payload.crystals)
-  const notes = mergeById(storage.getNotes(), payload.notes)
-  const emotions = mergeById(storage.getEmotions(), payload.emotions)
-  const anchors = mergeById(storage.getAnchors(), payload.anchors)
-  const goals = mergeList(storage.getGoals(), payload.goals)
-  const relations = mergeList(storage.getRelations(), payload.relations)
+  if (pick('sessions')) {
+    const r = mergeById(storage.getSessions(), payload.sessions); if (r.added) { storage.setSessions(r.records); counts.sessions = r.added }
+  }
+  if (pick('crystals')) {
+    const r = mergeById(storage.getCrystals(), payload.crystals); if (r.added) { storage.setCrystals(r.records); counts.crystals = r.added }
+  }
+  if (pick('notes')) {
+    const r = mergeById(storage.getNotes(), payload.notes); if (r.added) { storage.setNotes(r.records); counts.notes = r.added }
+  }
+  if (pick('emotions')) {
+    const r = mergeById(storage.getEmotions(), payload.emotions); if (r.added) { storage.setEmotions(r.records); counts.emotions = r.added }
+  }
+  if (pick('anchors')) {
+    const r = mergeById(storage.getAnchors(), payload.anchors); if (r.added) { storage.setAnchors(r.records); counts.anchors = r.added }
+  }
+  if (pick('goals')) {
+    const r = mergeList(storage.getGoals(), payload.goals); if (r.added) { storage.setGoals(r.records); counts.goals = r.added }
+  }
+  if (pick('relations')) {
+    const r = mergeList(storage.getRelations(), payload.relations); if (r.added) { storage.setRelations(r.records); counts.relations = r.added }
+  }
 
-  if (sessions.added) { storage.setSessions(sessions.records); counts.sessions = sessions.added }
-  if (crystals.added) { storage.setCrystals(crystals.records); counts.crystals = crystals.added }
-  if (notes.added) { storage.setNotes(notes.records); counts.notes = notes.added }
-  if (emotions.added) { storage.setEmotions(emotions.records); counts.emotions = emotions.added }
-  if (anchors.added) { storage.setAnchors(anchors.records); counts.anchors = anchors.added }
-  if (goals.added) { storage.setGoals(goals.records); counts.goals = goals.added }
-  if (relations.added) { storage.setRelations(relations.records); counts.relations = relations.added }
-
-  if (Array.isArray(payload.ledger)) {
+  if (pick('ledger') && Array.isArray(payload.ledger)) {
     const existing = storage.getLedger()
     const ids = new Set(existing.map((r: LedgerRecord) => r.id))
     // 先内存收集，最后一次性 addLedgerRecords 落盘。
@@ -269,7 +279,7 @@ function importPayload(payload: DataPortPayload): ImportCounts {
     storage.addLedgerRecords(toAdd)
   }
 
-  if (Array.isArray(payload.carriers)) {
+  if (pick('carriers') && Array.isArray(payload.carriers)) {
     const existing = storage.getCarriers()
     const ids = new Set(existing.map((c: any) => c.id))
     for (const c of payload.carriers) {
@@ -278,7 +288,7 @@ function importPayload(payload: DataPortPayload): ImportCounts {
     if (counts.carriers > 0) storage.setCarriers(existing)
   }
 
-  if (payload.constitution && !storage.getConstitution()) {
+  if (pick('constitution') && payload.constitution && !storage.getConstitution()) {
     storage.setConstitution(payload.constitution)
     counts.constitution = 1
   }
@@ -291,9 +301,9 @@ function importPayload(payload: DataPortPayload): ImportCounts {
 // 逻辑统一收敛到 importPayload：这里曾经是 importPayload 的复制体，
 // 两份实现各自漂移（账本批量落盘的修复只落在这份，另一份漏掉，
 // 导致经 importData 转换器导入时仍是 O(N²)）。改为委托，杜绝再次漂移。
-export function importJSON(jsonStr: string): ImportCounts {
+export function importJSON(jsonStr: string, domains?: ImportDomains): ImportCounts {
   const data = JSON.parse(jsonStr) as DataPortPayload
-  return importPayload(data)
+  return importPayload(data, domains)
 }
 
 // ============================================================

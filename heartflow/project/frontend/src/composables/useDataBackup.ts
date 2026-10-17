@@ -12,7 +12,7 @@
 // ============================================================
 
 import { exportAllJSON, exportTimelineMarkdown, exportData, importData, getImportCountEntries } from '../engine/data-port'
-import type { ImportCounts } from '../engine/data-port'
+import type { ImportCounts, ImportDomains } from '../engine/data-port'
 import { getLocalDateKey } from '../utils/time'
 
 const EXT_MAP: Record<string, string> = {
@@ -82,9 +82,10 @@ export async function backupFormat(format: string): Promise<string | null> {
 
 /**
  * 让用户从文件系统选一个 Heartflow 备份文件，读取并合并恢复。
+ * @param domains 可选：只导入指定数据域（如 { notes: true } 仅导入笔记）；不传则全量
  * 返回：{ counts, filePath } 成功；null 用户取消；throws 解析失败
  */
-export async function restoreFromBackup(): Promise<{ counts: ImportCounts; filePath: string; fileName: string } | null> {
+export async function restoreFromBackup(domains?: ImportDomains): Promise<{ counts: ImportCounts; filePath: string; fileName: string } | null> {
   if (!isTauri()) return null
   try {
     const { open } = await import('@tauri-apps/plugin-dialog')
@@ -101,7 +102,7 @@ export async function restoreFromBackup(): Promise<{ counts: ImportCounts; fileP
     // 按扩展名推断格式兜底 JSON
     const ext = filePath.split('.').pop()?.toLowerCase() || 'json'
     const format = (EXT_MAP[ext] || 'json') === 'json' ? 'json' : ext
-    const counts = importData(content, format)
+    const counts = importData(content, format, domains)
     const fileName = filePath.split(/[/\\]/).pop() || filePath
     return { counts, filePath, fileName }
   } catch (e) {

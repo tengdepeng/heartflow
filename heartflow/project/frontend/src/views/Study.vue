@@ -58,6 +58,29 @@
     <!-- 笔记导出（note/markdown-export 引擎：单篇/批量 Markdown/HTML/PDF/复制/预览/下载，INCR-268 补挂载孤儿组件，薄委托化：宿主注入笔记） -->
     <MarkdownExportPanel :notes="study.notes.value" />
 
+    <!-- H18: 域选择批量导入 — 从备份文件导入指定数据域（借鉴 H11 restoreFromBackup + data-port domains 参数） -->
+    <section class="panel h18-import-panel">
+      <header class="panel-head">
+        <span class="panel-title">📥 从备份导入</span>
+        <button class="btn-ghost" @click="importOpen = !importOpen">{{ importOpen ? '收起' : '展开' }}</button>
+      </header>
+      <div v-if="importOpen" class="panel-body">
+        <p class="hint">选择要导入的数据域（默认全选，取消勾选跳过该域）：</p>
+        <div class="domain-toggles">
+          <button class="btn-mini" @click="toggleAllDomains(true)">全选</button>
+          <button class="btn-mini" @click="toggleAllDomains(false)">全不选</button>
+        </div>
+        <div class="domain-checkbox-grid">
+          <label v-for="(_v, k) in importDomains" :key="k" class="domain-item">
+            <input type="checkbox" v-model="importDomains[k]" />
+            <span>{{ k }}</span>
+          </label>
+        </div>
+        <button class="btn-primary" @click="runImport">选择备份文件导入</button>
+        <p v-if="importResult" class="import-result">{{ importResult }}</p>
+      </div>
+    </section>
+
     <!-- 笔记模板（note/note-templates 引擎：模板库/从模板创建/自定义模板，INCR-274 补挂载孤儿组件，薄委托化：宿主注入笔记、create-note 回写作废） -->
     <NoteTemplatePanel :notes="study.notes.value" @create-note="handleCreateNoteFromTemplate" />
 
@@ -297,6 +320,8 @@ import { getLocalDateKey } from '../utils/time'
 import { useNoteLinks } from '../modules/study/note-links'
 import { getSpineColor, formatNoteDate } from '../modules/study/types'
 import { storage } from '../engine/storage'
+import { restoreFromBackup } from '../composables/useDataBackup'
+import type { ImportDomains } from '../engine/data-port'
 import NoteEditor from '../components/NoteEditor.vue'
 import QuickCapture from '../components/QuickCapture.vue'
 import MindMapPanel from '../components/MindMapPanel.vue'
@@ -376,6 +401,35 @@ const filteredNotes = computed(() => {
   return base.filter(n => n.tags.includes(activeTag.value))
 })
 const archivedCount = computed(() => study.notes.value.filter(n => n.archived && !n.deletedAt).length)
+
+// H18: 域选择批量导入 — 从备份文件导入指定数据域（默认全选）
+const importDomains = ref<Record<string, boolean>>({
+  sessions: true, crystals: true, notes: true, emotions: true,
+  anchors: true, goals: true, relations: true, ledger: true,
+  carriers: true, constitution: true,
+})
+const importOpen = ref(false)
+const importResult = ref<string>('')
+const toggleAllDomains = (v: boolean) => { Object.keys(importDomains.value).forEach(k => importDomains.value[k] = v) }
+const runImport = async () => {
+  const domains: ImportDomains = {}
+  for (const [k, v] of Object.entries(importDomains.value)) {
+    if (!v) domains[k as keyof ImportDomains] = false
+  }
+  try {
+    const result = await restoreFromBackup(Object.keys(domains).length > 0 ? domains : undefined)
+    if (result) {
+      const e = result.counts
+      const parts = Object.entries(e).filter(([, v]) => v > 0).map(([k, v]) => `${k}=${v}`)
+      importResult.value = `✅ 导入成功：${result.fileName} (${parts.join(', ') || '0条'})`
+    } else {
+      importResult.value = '用户取消'
+    }
+  } catch (err: any) {
+    importResult.value = `❌ 导入失败：${err.message || err}`
+  }
+  importOpen.value = false
+}
 
 // ---- 标签云数据源：当前书架可见笔记（受"已归档"开关影响，但不按标签过滤） ----
 const cloudNotes = computed(() =>
