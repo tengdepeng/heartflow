@@ -58,7 +58,7 @@
         </label>
         <label style="display:flex; align-items:center; gap:6px; font-size:12px; color:var(--text-medium);">
           每
-          <input type="number" v-model.number="wrInterval" min="1" style="width:56px; padding:3px 6px; border-radius:4px; background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08); color:var(--text-bright); font-size:12px; text-align:center;" />
+          <input type="number" v-model.number="wrConfig.intervalMinutes" min="1" style="width:56px; padding:3px 6px; border-radius:4px; background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08); color:var(--text-bright); font-size:12px; text-align:center;" />
           分钟
         </label>
         <button class="sc-btn" @click="wrNext" :disabled="!wrImages.length" style="font-size:11px; padding:3px 10px;">下一张 →</button>
@@ -382,14 +382,10 @@ import RenovationArchivePanel from '../components/RenovationArchivePanel.vue'
 import { useWallpaperRotator } from '../composables/useWallpaperRotator'
 
 // H14 壁纸轮换
-const wrInterval = ref(60)
 const {
   config: wrConfig, images: wrImages, currentUrl: wrCurrentUrl, scanning: wrScanning,
   pickDirAndScan: wrPickDir, next: wrNext, setEnabled: wrSetEnabled,
-  setIntervalMinutes: wrSetInterval,
 } = useWallpaperRotator()
-// 双向同步 UI 间隔 → composable config
-function wrApplyInterval() { wrSetInterval(wrInterval.value) }
 
 const { entranceRef, entranceClass } = useViewEntrance()
 const { recordActivity } = useAppSpaceManager()

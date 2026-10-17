@@ -265,7 +265,7 @@ const growth = computed(() => asset.dataGrowth.value)
 const recommendations = computed(() => asset.recommendations.value)
 
 // H13 备份文件磁盘占用
-const { result: biResult, scanning: biScanning, error: biError, lastDir: biLastDir, cleaning: biCleaning, lastCleanSize: biLastCleanSize, preview: biPreview, previewing: biPreviewing, pickAndScan: biPickScan, rescan: biRescan, clean: biCleanExpired, showPreview: biShowPreview, closePreview: biClosePreview } = useBackupInspector()
+const { result: biResult, scanning: biScanning, error: biError, lastDir: biLastDir, cleaning: biCleaning, lastCleanSize: biLastCleanSize, preview: biPreview, pickAndScan: biPickScan, rescan: biRescan, clean: biCleanExpired, showPreview: biShowPreview, closePreview: biClosePreview } = useBackupInspector()
 const biCleanDays = ref(30) // 默认 30 天
 
 const TREND_LABELS: Record<string, string> = {
