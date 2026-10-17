@@ -102,13 +102,10 @@ export function useNotificationScheduler() {
   }
 
   // 全局调度器依赖 push-channel composable（需要 Vue 上下文）
-  let pushFn: ((req: PushRequest) => Promise<unknown>) | null = null
   function ensureStarted() {
     if (_intervalId) return
-    // 从 Vue 根注入 usePushChannel
     const { push } = usePushChannel()
-    pushFn = (req) => push(req as any)
-    startScheduler(() => pushFn!(req as PushRequest))
+    startScheduler((req: PushRequest) => push(req as any))
   }
 
   onMounted(() => ensureStarted())

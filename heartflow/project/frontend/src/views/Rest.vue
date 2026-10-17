@@ -355,6 +355,32 @@
       <RestRitualPanel />
     </template>
 
+    <!-- ===== H12 定时桌面提醒 ===== -->
+    <section data-enter class="rest-section">
+      <h3 class="section-label">🔔 定时提醒</h3>
+      <div class="reminder-list">
+        <div
+          v-for="r in hfReminders"
+          :key="r.id"
+          class="reminder-item"
+          :class="{ disabled: !r.enabled }"
+        >
+          <span class="reminder-time">{{ String(r.minute).padStart(2, '0') }}分</span>
+          <span class="reminder-title">{{ r.title }}</span>
+          <button class="reminder-toggle" @click="hfToggleReminder(r.id)">
+            {{ r.enabled ? '🟢' : '⚪' }}
+          </button>
+          <button class="reminder-del" @click="hfRemoveReminder(r.id)">✕</button>
+        </div>
+        <div v-if="hfReminders.length === 0" class="reminder-empty">暂无定时提醒 · 宪法门控默认静默</div>
+      </div>
+      <div class="reminder-add">
+        <input v-model="hfNewTitle" placeholder="提醒标题（如：护眼休息）" class="hf-input-title" />
+        <input v-model.number="hfNewMinute" type="number" min="0" max="59" placeholder="分钟" class="hf-input-min" />
+        <button class="hf-btn-add" @click="hfAddReminder">+ 添加</button>
+      </div>
+    </section>
+
     <!-- ===== 实践编辑弹窗 ===== -->
     <Teleport to="body">
       <div v-if="editingPractice" class="rest-modal-overlay" @click.self="editingPractice = null">
@@ -425,6 +451,24 @@ import RestAchievementTrendPanel from '../components/RestAchievementTrendPanel.v
 import MeritWoodenFishPanel from '../components/MeritWoodenFishPanel.vue'
 import RoomLayout from '../components/RoomLayout.vue'
 import EmptyState from '../components/EmptyState.vue'
+import { useNotificationScheduler } from '../composables/useNotificationScheduler'
+
+// ---- H12 定时桌面提醒 ----
+const { reminders: hfReminders, add: hfAddReminder, toggle: hfToggleReminder, remove: hfRemoveReminder } = useNotificationScheduler()
+const hfNewTitle = ref('')
+const hfNewMinute = ref(0)
+function hfAddReminder() {
+  if (!hfNewTitle.value.trim()) return
+  hfAddReminder({
+    title: hfNewTitle.value.trim(),
+    message: hfNewTitle.value.trim(),
+    minute: Math.max(0, Math.min(59, hfNewMinute.value)),
+    weekdays: [],
+    enabled: true,
+  })
+  hfNewTitle.value = ''
+  hfNewMinute.value = 0
+}
 
 // ---- 标签导航 ----
 const activeTab = ref<'rest' | 'sleep' | 'ritual'>('rest')
