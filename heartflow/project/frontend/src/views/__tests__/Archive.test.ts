@@ -56,6 +56,18 @@ vi.mock('../../composables/useDataPort', () => ({
   }),
 }))
 
+// ---- mock useDataBackup（H10 引入）—— 非 Tauri 环境 backupFormat 返回 null，走 fallback Blob.download ----
+vi.mock('../../composables/useDataBackup', () => ({
+  useDataBackup: () => ({
+    backupFullJSON: vi.fn().mockResolvedValue(null),
+    backupTimelineMarkdown: vi.fn().mockResolvedValue(null),
+    backupFormat: vi.fn().mockResolvedValue(null),
+    saveWithDialog: vi.fn().mockResolvedValue(null),
+    restoreFromBackup: vi.fn().mockResolvedValue(null),
+    getImportCountEntries: vi.fn(() => []),
+  }),
+}))
+
 // ---- mock data-port ----
 const mockGetImportCountEntries = vi.fn((counts: any) => [
   { key: 'sessions', label: '专注记录', count: counts.sessions ?? 0 },

@@ -7,13 +7,10 @@
 //   导入 → dialog.open() → 用户选文件 → fs.readTextFile() 读 → importData() 合并
 // 宪法第1条「本地私有」：全程零联网，数据不离开用户本地设备
 //
-// 复用已有 data-port.ts 的 exportAllJSON / exportData / importData
-// （浏览器 Blob.download + <input type=file> 不弹系统对话框，
-//  此 composable 补上桌面端路径选择 + 文件系统读写）
+// ⚠️ vitest 兼容：dialog + fs 插件 **不顶层 import**（happy-dom 没 Tauri runtime）
+//    改用函数内 dynamic import + isTauri() guard — 非 Tauri 环境永远不触发
 // ============================================================
 
-import { save, open } from '@tauri-apps/plugin-dialog'
-import { writeTextFile, readTextFile } from '@tauri-apps/plugin-fs'
 import { exportAllJSON, exportTimelineMarkdown, exportData, importData, getImportCountEntries } from '../engine/data-port'
 import type { ImportCounts } from '../engine/data-port'
 import { getLocalDateKey } from '../utils/time'
@@ -41,6 +38,9 @@ export async function saveWithDialog(
 ): Promise<string | null> {
   if (!isTauri()) return null
   try {
+    // 函数内 dynamic import — 顶层 import 会导致 vitest happy-dom 加载崩
+    const { save } = await import('@tauri-apps/plugin-dialog')
+    const { writeTextFile } = await import('@tauri-apps/plugin-fs')
     const filePath = await save({
       defaultPath: defaultName,
       filters: [{ name: 'Heartflow Backup', extensions }],
@@ -87,6 +87,8 @@ export async function backupFormat(format: string): Promise<string | null> {
 export async function restoreFromBackup(): Promise<{ counts: ImportCounts; filePath: string; fileName: string } | null> {
   if (!isTauri()) return null
   try {
+    const { open } = await import('@tauri-apps/plugin-dialog')
+    const { readTextFile } = await import('@tauri-apps/plugin-fs')
     const filePath = await open({
       multiple: false,
       filters: [{
