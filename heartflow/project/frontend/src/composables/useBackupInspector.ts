@@ -12,7 +12,7 @@
 // ============================================================
 
 import { ref } from 'vue'
-import { isTauri } from '../utils/runtime'
+import { isTauri } from '../utils/platform'
 
 export interface BackupFile {
   path: string
@@ -61,14 +61,18 @@ export async function scanBackupFiles(dirPath: string): Promise<BackupScanResult
       if (!entry.name) continue
       const isTarget = BACKUP_EXTENSIONS.some(ext => entry.name!.toLowerCase().endsWith(ext))
       if (!isTarget) continue
-      if (!entry.path) continue
+
+      // Tauri v2 DirEntry 没有 .path —— 自己拼接
+      const fullPath = dirPath.endsWith('/') || dirPath.endsWith('\\')
+        ? dirPath + entry.name
+        : dirPath + (dirPath.includes('\\') ? '\\' : '/') + entry.name
 
       try {
-        const info = await stat(entry.path)
+        const info = await stat(fullPath)
         if (!info.isFile) continue
         totalBytes += info.size ?? 0
         files.push({
-          path: entry.path,
+          path: fullPath,
           name: entry.name,
           size: info.size ?? 0,
           sizeFormatted: formatSize(info.size ?? 0),
@@ -108,15 +112,19 @@ export async function cleanExpired(dirPath: string, daysOld: number): Promise<Cl
     const cleaned: CleanedFiles[] = []
 
     for (const entry of entries) {
-      if (!entry.name || !entry.path) continue
+      if (!entry.name) continue
       const isTarget = BACKUP_EXTENSIONS.some(ext => entry.name!.toLowerCase().endsWith(ext))
       if (!isTarget) continue
+      // Tauri v2 DirEntry 没有 .path —— 自己拼接
+      const fullPath = dirPath.endsWith('/') || dirPath.endsWith('\\')
+        ? dirPath + entry.name
+        : dirPath + (dirPath.includes('\\') ? '\\' : '/') + entry.name
       try {
-        const info = await stat(entry.path)
+        const info = await stat(fullPath)
         if (!info.isFile || !info.mtime) continue
         if (now - new Date(info.mtime).getTime() < thresholdMs) continue
-        await remove(entry.path)
-        cleaned.push({ path: entry.path, name: entry.name, size: info.size ?? 0 })
+        await remove(fullPath)
+        cleaned.push({ path: fullPath, name: entry.name, size: info.size ?? 0 })
       } catch { /* 单个文件失败静默 */ }
     }
     return cleaned
