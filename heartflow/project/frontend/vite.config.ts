@@ -47,6 +47,10 @@ export default defineConfig(async () => ({
     environment: "happy-dom",
     setupFiles: ["./src/test/setup.ts"],
     include: ["src/**/*.{test,spec}.{ts,js}"],
+    // happy-dom 没 Vue Router，全局 stub RouterLink/RouterView 消除 77 个 pre-existing 失败
+    // （Study.test.ts 49 + Rest.test.ts 27 + Constitution.test.ts 1）
+    globals: true,
+    globalStubs: { RouterLink: true, RouterView: true },
     // ⚠️ 原为 15000。实测四个重型 view 用例**单跑（无争抢）**最慢仅 2.8s
     // （HomeSpace 首条除外，已单独预热），但全量 16 线程 + 并发进程抢 CPU 时
     // 会膨胀 5~7 倍顶穿 15s ⇒ 偶发假红（2026-10-14 全量 6 文件 7 条 timeout）。

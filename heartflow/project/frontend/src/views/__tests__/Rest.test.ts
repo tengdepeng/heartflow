@@ -203,6 +203,8 @@ vi.mock('pinia', async () => {
       for (const key of Object.keys(store)) out[key] = ref(store[key])
       return out
     },
+    // 最小 defineStore stub — Rest.vue 子组件可能 import constitution 等 store 模块
+    defineStore: (_id: string, setup: any) => typeof setup === 'function' ? setup() : setup,
   }
 })
 
