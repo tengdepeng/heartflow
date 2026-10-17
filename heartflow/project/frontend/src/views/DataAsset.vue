@@ -129,7 +129,7 @@
           <span class="da-storage-meta" v-else>桌面端可选目录扫描 .json / .md 备份</span>
         </div>
         <div v-if="biResult?.files?.length" class="bi-file-list">
-          <div v-for="f in biResult.files.slice(0, 5)" :key="f.path" class="bi-file-row">
+          <div v-for="f in biResult.files.slice(0, 5)" :key="f.path" class="bi-file-row bi-clickable" @click="biShowPreview(f)">
             <span class="bi-file-name" :title="f.path">{{ f.name }}</span>
             <span class="bi-file-size">{{ f.sizeFormatted }}</span>
             <span class="bi-file-time">{{ f.modifiedAt }}</span>
@@ -153,6 +153,21 @@
           </template>
           <span v-if="biLastCleanSize" class="da-export-meta" style="color:#8a9a7a;">{{ biLastCleanSize }}</span>
           <span v-if="biError" class="da-export-meta" style="color: #c46a5a;">{{ biError }}</span>
+        </div>
+        <!-- H16 文件预览面板 -->
+        <div v-if="biPreview" class="bi-preview" @click.self="biClosePreview">
+          <div class="bi-preview-card">
+            <div class="bi-preview-head">
+              <span class="bi-preview-title">{{ biPreview.name }}</span>
+              <span class="bi-preview-meta">{{ biPreview.kind }} · {{ biPreview.size }} bytes</span>
+              <button class="bi-preview-close" @click="biClosePreview">✕</button>
+            </div>
+            <div class="bi-preview-body">
+              <img v-if="biPreview.kind === 'image'" :src="biPreview.content" class="bi-preview-img" :alt="biPreview.name" />
+              <pre v-else-if="biPreview.kind === 'text'" class="bi-preview-pre">{{ biPreview.content }}</pre>
+              <span v-else class="bi-preview-binary">二进制文件 · 无法预览</span>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -250,7 +265,7 @@ const growth = computed(() => asset.dataGrowth.value)
 const recommendations = computed(() => asset.recommendations.value)
 
 // H13 备份文件磁盘占用
-const { result: biResult, scanning: biScanning, error: biError, lastDir: biLastDir, cleaning: biCleaning, lastCleanSize: biLastCleanSize, pickAndScan: biPickScan, rescan: biRescan, clean: biCleanExpired } = useBackupInspector()
+const { result: biResult, scanning: biScanning, error: biError, lastDir: biLastDir, cleaning: biCleaning, lastCleanSize: biLastCleanSize, preview: biPreview, previewing: biPreviewing, pickAndScan: biPickScan, rescan: biRescan, clean: biCleanExpired, showPreview: biShowPreview, closePreview: biClosePreview } = useBackupInspector()
 const biCleanDays = ref(30) // 默认 30 天
 
 const TREND_LABELS: Record<string, string> = {
@@ -377,6 +392,36 @@ onMounted(() => {
 .bi-file-size { color: var(--accent, #d4a574); font-variant-numeric: tabular-nums; min-width: 56px; text-align: right; }
 .bi-file-time { color: rgba(232, 221, 208, 0.4); font-size: 10px; min-width: 120px; text-align: right; }
 .bi-file-more { font-size: 10px; color: rgba(232, 221, 208, 0.35); padding: 4px 10px; text-align: center; }
+.bi-file-row.bi-clickable { cursor: pointer; transition: background 0.15s; }
+.bi-file-row.bi-clickable:hover { background: rgba(var(--accent-rgb), 0.08); }
+
+/* H16 文件预览 */
+.bi-preview {
+  position: fixed; inset: 0; z-index: 1000;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(0,0,0,0.6); backdrop-filter: blur(4px);
+}
+.bi-preview-card {
+  width: min(720px, 90vw); max-height: 80vh;
+  border-radius: 12px; overflow: hidden;
+  background: var(--card-bg, #1a1511);
+  border: 1px solid rgba(var(--accent-rgb), 0.2);
+  display: flex; flex-direction: column;
+}
+.bi-preview-head {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 14px;
+  background: rgba(var(--accent-rgb), 0.08);
+  border-bottom: 1px solid rgba(var(--accent-rgb), 0.12);
+}
+.bi-preview-title { flex: 1; font-size: 13px; font-weight: 600; color: var(--text-high, #e8e0d8); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bi-preview-meta { font-size: 10px; color: rgba(232,221,208,0.4); }
+.bi-preview-close { background: transparent; border: none; color: rgba(232,221,208,0.6); cursor: pointer; font-size: 14px; padding: 2px 6px; border-radius: 4px; }
+.bi-preview-close:hover { background: rgba(255,255,255,0.08); color: #c46a5a; }
+.bi-preview-body { flex: 1; overflow: auto; padding: 14px; }
+.bi-preview-img { max-width: 100%; max-height: 60vh; border-radius: 6px; display: block; margin: 0 auto; }
+.bi-preview-pre { font-size: 11px; line-height: 1.5; color: var(--text-high, #e8e0d8); white-space: pre-wrap; word-break: break-all; margin: 0; font-family: var(--font-mono, monospace); }
+.bi-preview-binary { font-size: 12px; color: rgba(232,221,208,0.4); text-align: center; padding: 40px; }
 
 @media (max-width: 639px) {
   .da-overview { grid-template-columns: repeat(3, 1fr); }

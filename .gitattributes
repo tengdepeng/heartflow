@@ -1,6 +1,9 @@
 # 统一行尾: 仓库内一律 LF。消除 Windows autocrlf=true 导致的"幽灵修改"误报
 *   text=auto eol=lf
 
+# JSON 强制 LF（capabilities/*.json 被外部回退风险高）
+*.json text eol=lf
+
 # 二进制始终按原样处理
 *.png      binary
 *.jpg      binary

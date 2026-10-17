@@ -133,7 +133,39 @@ export async function cleanExpired(dirPath: string, daysOld: number): Promise<Cl
   }
 }
 
-/** composable 封装：响应式状态 + 选目录 + 扫描 + 清理 */
+/**
+ * 预览文件内容 — 文本类走 fs.readTextFile，图片走 convertFileSrc。
+ * 返回 { kind, content } 供 Vue 渲染：text → <pre>，image → <img src>
+ */
+export interface PreviewResult {
+  kind: 'text' | 'image' | 'binary'
+  content: string
+  name: string
+  size: number
+}
+
+const TEXT_EXTS = ['.json', '.md', '.txt', '.csv', '.html', '.log']
+const IMAGE_EXTS = ['.png', '.jpg', '.jpeg', '.webp', '.gif', '.bmp']
+
+export async function previewFile(filePath: string, fileName: string, size: number): Promise<PreviewResult> {
+  if (!isTauri()) return { kind: 'binary', content: '', name: fileName, size }
+  const lower = fileName.toLowerCase()
+  if (IMAGE_EXTS.some(ext => lower.endsWith(ext))) {
+    try {
+      const { convertFileSrc } = await import('@tauri-apps/api/core')
+      return { kind: 'image', content: convertFileSrc(filePath), name: fileName, size }
+    } catch { return { kind: 'binary', content: '', name: fileName, size } }
+  }
+  if (TEXT_EXTS.some(ext => lower.endsWith(ext))) {
+    try {
+      const { readTextFile } = await import('@tauri-apps/plugin-fs')
+      return { kind: 'text', content: await readTextFile(filePath), name: fileName, size }
+    } catch { return { kind: 'binary', content: '', name: fileName, size } }
+  }
+  return { kind: 'binary', content: '', name: fileName, size }
+}
+
+/** composable 封装：响应式状态 + 选目录 + 扫描 + 清理 + 预览 */
 export function useBackupInspector() {
   const result = ref<BackupScanResult | null>(null)
   const scanning = ref(false)
@@ -142,6 +174,8 @@ export function useBackupInspector() {
   const cleaning = ref(false)
   const cleaned = ref<CleanedFiles[]>([])
   const lastCleanSize = ref('')
+  const preview = ref<PreviewResult | null>(null)
+  const previewing = ref(false)
 
   async function pickAndScan() {
     if (!isTauri()) { error.value = '仅桌面端支持'; return }
@@ -192,5 +226,22 @@ export function useBackupInspector() {
     }
   }
 
-  return { result, scanning, error, lastDir, cleaning, cleaned, lastCleanSize, pickAndScan, rescan, clean }
+  async function showPreview(file: BackupFile) {
+    previewing.value = true
+    error.value = null
+    try {
+      preview.value = await previewFile(file.path, file.name, file.size)
+    } catch (err: any) {
+      error.value = err?.message || '预览失败'
+    } finally {
+      previewing.value = false
+    }
+  }
+
+  function closePreview() { preview.value = null }
+
+  return {
+    result, scanning, error, lastDir, cleaning, cleaned, lastCleanSize,
+    preview, previewing, pickAndScan, rescan, clean, showPreview, closePreview,
+  }
 }
