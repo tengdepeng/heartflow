@@ -192,6 +192,17 @@ vi.mock('../../stores/config', () => ({
   useConfigStore: () => mockConfigStore,
 }))
 
+// constitution-effect.ts 无条件 import useConstitutionStore → 触发 storage.getConstitution()
+// 补整个 constitution mock，绕过 storage 方法缺失问题
+vi.mock('../../stores/constitution', () => ({
+  useConstitutionStore: () => ({
+    constitution: { elasticRules: [] },
+    resetToDefault: vi.fn(),
+    applyDerivedComplianceOverride: vi.fn(),
+  }),
+  DEFAULT_ELASTIC_RULES: [],
+}))
+
 // storeToRefs 在真实 Pinia 中会把 store 的 state 包成 ref；
 // 但本测试用普通对象 mock useConfigStore，storeToRefs(plain) 会返回空对象，
 // 导致 configBridge.config 为 undefined。此处补一个最小实现，使其行为贴合真实 Pinia。

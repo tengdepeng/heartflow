@@ -62,6 +62,10 @@ vi.mock('../../modules/study', () => ({
     return freq
   },
   pickRandom: <T>(arr: T[]): T | undefined => (arr.length ? arr[Math.floor(Math.random() * arr.length)] : undefined),
+  // 补齐 2026-10-17 新增/真实存在的 export（之前 mock 漏，导致 49 连锁失败）
+  computeStudyStreak: vi.fn(() => 3),
+  extractTags: vi.fn((raw: string) => raw.split(/[,，\s]+/).filter(Boolean)),
+  aiAssist: vi.fn(() => Promise.resolve({ action: 'rewrite', result: 'mock-rewrite', tone: 'polite' })),
 }))
 
 vi.mock('../../modules/study/types', () => ({
