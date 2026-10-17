@@ -308,6 +308,11 @@
     <!-- ===== 休憩档案（rest/rest-analytics 引擎：总览/活动分布/节律/恢复健康/洞察，INCR-199） ===== -->
     <RestArchivePanel :records="breakRecords" :practices="practicesData" />
 
+    <!-- Rest 深化：休憩记录独立导出（dialog.save + fs.writeTextFile，复用 H10 saveWithDialog） -->
+    <div class="rest-export-bar">
+      <button class="btn-primary" @click="handleExportRest">📤 导出休憩记录</button>
+    </div>
+
     <!-- ===== 休憩成就与趋势（rest/rest-advanced 引擎：趋势概览/30日柱状图/成就勋章/重置，INCR-200） ===== -->
     <RestAchievementTrendPanel :records="breakRecords" :practices="practicesData" />
 
@@ -439,6 +444,7 @@ import { ref, computed, onMounted } from 'vue'
 import { useConfig } from '../resonance/bridges/config'
 import { useViewEntrance } from '../composables/useViewEntrance'
 import { useRest } from '../modules/rest'
+import { saveWithDialog } from '../composables/useDataBackup'
 import { getLocalDateKey } from '../utils/time'
 import type { RestPractice, BreakRecord } from '../modules/rest'
 import RestSleepPanel from './RestSleepPanel.vue'
@@ -557,6 +563,12 @@ const seasonBackground = computed(() => {
 const rest = useRest()
 const { practicesData, breakRecords } = rest
 onMounted(rest.load)
+
+// Rest 深化：休憩记录独立导出（复用 H10 saveWithDialog）
+async function handleExportRest() {
+  const content = JSON.stringify(breakRecords.value ?? breakRecords, null, 2)
+  await saveWithDialog(content, `rest-records-${getLocalDateKey()}.json`, ['json'])
+}
 
 const configBridge = useConfig()
 const { config: configRef } = configBridge
