@@ -143,6 +143,15 @@
             {{ biScanning ? '扫描中…' : '📁 选目录扫描' }}
           </button>
           <button v-if="biLastDir" class="da-btn da-btn--ghost" @click="biRescan" :disabled="biScanning">🔄 重扫</button>
+          <template v-if="biLastDir">
+            <input v-model.number="biCleanDays" type="number" min="1" placeholder="保留天数"
+              style="width:96px;padding:6px 8px;border-radius:6px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);color:var(--text-high,#e8e0d8);font-size:11px;font-family:inherit;text-align:center;" />
+            <button class="da-btn" @click="biCleanExpired(biCleanDays)" :disabled="biCleaning || !biCleanDays"
+              style="border-color:rgba(196,106,90,0.4);background:rgba(196,106,90,0.12);color:#c46a5a;">
+              {{ biCleaning ? '清理中…' : '🧹 清理过期' }}
+            </button>
+          </template>
+          <span v-if="biLastCleanSize" class="da-export-meta" style="color:#8a9a7a;">{{ biLastCleanSize }}</span>
           <span v-if="biError" class="da-export-meta" style="color: #c46a5a;">{{ biError }}</span>
         </div>
       </div>
@@ -241,7 +250,8 @@ const growth = computed(() => asset.dataGrowth.value)
 const recommendations = computed(() => asset.recommendations.value)
 
 // H13 备份文件磁盘占用
-const { result: biResult, scanning: biScanning, error: biError, lastDir: biLastDir, pickAndScan: biPickScan, rescan: biRescan } = useBackupInspector()
+const { result: biResult, scanning: biScanning, error: biError, lastDir: biLastDir, cleaning: biCleaning, lastCleanSize: biLastCleanSize, pickAndScan: biPickScan, rescan: biRescan, clean: biCleanExpired } = useBackupInspector()
+const biCleanDays = ref(30) // 默认 30 天
 
 const TREND_LABELS: Record<string, string> = {
   growing: '📈 增长中',

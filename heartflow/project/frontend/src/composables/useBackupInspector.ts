@@ -92,12 +92,48 @@ export async function scanBackupFiles(dirPath: string): Promise<BackupScanResult
   }
 }
 
-/** composable 封装：响应式状态 + 选目录 + 扫描 */
+/**
+ * 清理指定目录下超过 daysOld 天的备份文件。
+ * 返回实际删除的文件列表。
+ */
+export interface CleanedFiles { path: string; name: string; size: number }
+
+export async function cleanExpired(dirPath: string, daysOld: number): Promise<CleanedFiles[]> {
+  if (!isTauri() || daysOld <= 0) return []
+  try {
+    const { readDir, stat, remove } = await import('@tauri-apps/plugin-fs')
+    const entries = await readDir(dirPath)
+    const now = Date.now()
+    const thresholdMs = daysOld * 24 * 60 * 60 * 1000
+    const cleaned: CleanedFiles[] = []
+
+    for (const entry of entries) {
+      if (!entry.name || !entry.path) continue
+      const isTarget = BACKUP_EXTENSIONS.some(ext => entry.name!.toLowerCase().endsWith(ext))
+      if (!isTarget) continue
+      try {
+        const info = await stat(entry.path)
+        if (!info.isFile || !info.mtime) continue
+        if (now - new Date(info.mtime).getTime() < thresholdMs) continue
+        await remove(entry.path)
+        cleaned.push({ path: entry.path, name: entry.name, size: info.size ?? 0 })
+      } catch { /* 单个文件失败静默 */ }
+    }
+    return cleaned
+  } catch {
+    return []
+  }
+}
+
+/** composable 封装：响应式状态 + 选目录 + 扫描 + 清理 */
 export function useBackupInspector() {
   const result = ref<BackupScanResult | null>(null)
   const scanning = ref(false)
   const error = ref<string | null>(null)
   const lastDir = ref<string>('')
+  const cleaning = ref(false)
+  const cleaned = ref<CleanedFiles[]>([])
+  const lastCleanSize = ref('')
 
   async function pickAndScan() {
     if (!isTauri()) { error.value = '仅桌面端支持'; return }
@@ -129,5 +165,24 @@ export function useBackupInspector() {
     }
   }
 
-  return { result, scanning, error, lastDir, pickAndScan, rescan }
+  async function clean(daysOld: number) {
+    if (!lastDir.value || cleaning.value) return
+    cleaning.value = true
+    error.value = null
+    try {
+      cleaned.value = await cleanExpired(lastDir.value, daysOld)
+      const total = cleaned.value.reduce((s, f) => s + f.size, 0)
+      lastCleanSize.value = cleaned.value.length ? `清理 ${cleaned.value.length} 个 · 释放 ${formatSize(total)}` : '无过期备份'
+      // 清理后自动重扫
+      if (cleaned.value.length) {
+        result.value = await scanBackupFiles(lastDir.value)
+      }
+    } catch (err: any) {
+      error.value = err?.message || '清理失败'
+    } finally {
+      cleaning.value = false
+    }
+  }
+
+  return { result, scanning, error, lastDir, cleaning, cleaned, lastCleanSize, pickAndScan, rescan, clean }
 }
