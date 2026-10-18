@@ -282,14 +282,25 @@
    单一策略：统一用 CSS 变量消费，禁止 JS 直接改 inline style 里的 transform。 */
 @media (max-width: 640px) {
   /* 弹窗/模态 overlay：键盘弹起时高度收缩避免输入框被挡
-     消费的是 composable 注入的 --keyboard-height，JS 侧已负责 iOS/Android 差异。 */
+     消费的是 composable 注入的 --keyboard-height，JS 侧已负责 iOS/Android 差异。
+     覆盖所有房间级 modal-overlay 变体（InteractionConfig/Bag/Career/Constitution
+     /LightPavilion/Dictionary/ComponentMarket + Rest/Confirm/Recall）。 */
+  .modal-overlay,
+  .bag-modal-overlay,
+  .career-modal-overlay,
+  .cm-modal-overlay,
   .rest-modal-overlay,
   .confirm-overlay,
   .recall-overlay {
     max-height: calc(100dvh - var(--keyboard-height, 0px));
   }
-  /* 弹窗内滚动容器：键盘弹起后仍能滚动到输入框
-     （键盘弹出 → overlay max-height 收缩 → 内部内容需要滚动容器承载） */
+  /* 弹窗内滚动容器：键盘弹起后仍能滚动到输入框。
+     覆盖通用 modal 内容类名前缀 + Rest/Confirm/Recall 特例。 */
+  .modal-overlay > .modal,
+  .modal-overlay > [class*="modal" i],
+  .bag-modal-overlay > .bag-modal,
+  .career-modal-overlay > .career-modal,
+  .cm-modal-overlay > .cm-modal,
   .rest-modal,
   .confirm-card,
   .recall-card {
