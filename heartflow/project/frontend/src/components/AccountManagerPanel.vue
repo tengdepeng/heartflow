@@ -15,7 +15,7 @@
         type="number" min="0" class="amp-input amp-input-num"
         placeholder="初始余额"
       />
-      <button class="amp-btn amp-btn-primary" :disabled="!form.name.trim()" @click="addAccount">新建</button>
+      <button class="amp-btn amp-btn-primary hf-touch-target" :disabled="!form.name.trim()" @click="addAccount">新建</button>
     </div>
 
     <ul v-if="summaries.length" class="amp-list">
@@ -25,7 +25,7 @@
         <span class="amp-row-bal" :class="s.balance < 0 ? 'neg' : 'pos'">
           ¥{{ s.balance.toLocaleString() }}
         </span>
-        <button class="amp-del" :title="'删除 ' + s.account.name" @click="removeAccount(s.account.id)">✕</button>
+        <button class="amp-del hf-touch-target" :title="'删除 ' + s.account.name" @click="removeAccount(s.account.id)">✕</button>
       </li>
     </ul>
     <p v-else class="amp-empty">
@@ -43,7 +43,7 @@
           <option v-for="a in accounts" :key="a.id" :value="a.id">{{ a.name }}</option>
         </select>
         <input v-model.number="tForm.amount" type="number" min="0" class="amp-input amp-input-num" placeholder="金额" />
-        <button class="amp-btn amp-btn-transfer" :disabled="!validTransfer" @click="doTransfer">转账</button>
+        <button class="amp-btn amp-btn-transfer hf-touch-target" :disabled="!validTransfer" @click="doTransfer">转账</button>
       </div>
       <p v-if="tForm.from === tForm.to" class="amp-warn">转出与转入不能是同一账户</p>
     </div>

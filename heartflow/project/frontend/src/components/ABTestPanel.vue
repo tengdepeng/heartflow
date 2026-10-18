@@ -70,11 +70,11 @@
           </div>
           <div v-if="exp.resultSummary" class="abp-exp-result">{{ exp.resultSummary }}</div>
           <div class="abp-exp-actions">
-            <button v-if="exp.status === 'draft'" class="abp-btn--small" @click="handleStart(exp.id)">开始</button>
-            <button v-if="exp.status === 'running'" class="abp-btn--small" @click="handleStop(exp.id)">停止</button>
-            <button v-if="exp.status === 'running' || exp.status === 'stopped'" class="abp-btn--small" @click="handleComplete(exp.id)">完成</button>
-            <button v-if="exp.status === 'completed'" class="abp-btn--small" @click="handleArchive(exp.id)">归档</button>
-            <button class="abp-btn--small" @click="handleDelete(exp.id)">删除</button>
+            <button v-if="exp.status === 'draft'" class="abp-btn--small hf-touch-target" @click="handleStart(exp.id)">开始</button>
+            <button v-if="exp.status === 'running'" class="abp-btn--small hf-touch-target" @click="handleStop(exp.id)">停止</button>
+            <button v-if="exp.status === 'running' || exp.status === 'stopped'" class="abp-btn--small hf-touch-target" @click="handleComplete(exp.id)">完成</button>
+            <button v-if="exp.status === 'completed'" class="abp-btn--small hf-touch-target" @click="handleArchive(exp.id)">归档</button>
+            <button class="abp-btn--small hf-touch-target" @click="handleDelete(exp.id)">删除</button>
           </div>
         </div>
       </div>

@@ -43,7 +43,7 @@
               v-for="m in MOODS"
               :key="m.emoji"
               type="button"
-              :class="['ajp-mood-chip', { on: form.mood === m.emoji }]"
+              :class="['ajp-mood-chip', 'hf-touch-target', { on: form.mood === m.emoji }]"
               :title="m.label"
               @click="toggleMood(m.emoji)"
             >{{ m.emoji }}</button>
@@ -58,7 +58,7 @@
           <button
             v-for="t in TYPE_ORDER"
             :key="t"
-            :class="['ajp-type-chip', { on: form.type === t }]"
+            :class="['ajp-type-chip', 'hf-touch-target', { on: form.type === t }]"
             @click="form.type = t"
           >
             {{ JOURNAL_TYPE_ICONS[t] }} {{ JOURNAL_TYPE_LABELS[t] }}
@@ -67,7 +67,7 @@
         <textarea v-model="form.content" class="ajp-textarea" placeholder="写下与这个锚点相关的思绪…" rows="3"></textarea>
         <div class="ajp-row">
           <input v-model="form.moodText" type="text" class="ajp-input" placeholder="或自定义情绪（可选）" @input="onMoodTextInput" />
-          <button class="ajp-btn ajp-btn--primary" :disabled="!canCreate" @click="createJournal">
+          <button class="ajp-btn ajp-btn--primary hf-touch-target" :disabled="!canCreate" @click="createJournal">
             保存手札
           </button>
         </div>
@@ -87,7 +87,7 @@
                 {{ JOURNAL_TYPE_LABELS[j.type] }} · {{ anchorText(j.anchorId) }} · {{ dateLabel(j.createdAt) }}{{ j.mood ? ' · ' + j.mood : '' }}
               </span>
             </div>
-            <button class="ajp-btn ajp-btn--danger" @click="removeJournal(j)">删除</button>
+            <button class="ajp-btn ajp-btn--danger hf-touch-target" @click="removeJournal(j)">删除</button>
           </div>
           <p class="ajp-item-content">{{ j.content }}</p>
         </div>
