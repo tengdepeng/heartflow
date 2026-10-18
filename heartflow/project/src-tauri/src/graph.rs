@@ -14,7 +14,7 @@ use std::collections::{HashMap, HashSet};
 
 use rusqlite::{params, Connection};
 use serde::Deserialize;
-use tauri::{AppHandle, Manager};
+use tauri::AppHandle;
 
 // ============================================================
 // Note 数据模型（与前端 Note 对齐，取图计算必需字段）

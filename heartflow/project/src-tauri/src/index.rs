@@ -15,8 +15,8 @@
 
 use std::collections::HashMap;
 
-use rusqlite::{params, Connection};
-use tauri::{AppHandle, Manager};
+use rusqlite::params;
+use tauri::AppHandle;
 
 const CREATE_INDEX_TABLE: &str = "
     CREATE TABLE IF NOT EXISTS inverted_index (

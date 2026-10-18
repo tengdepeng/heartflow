@@ -444,3 +444,21 @@ export async function indexStats(): Promise<CommandResult<Record<string, any>>> 
     return { success: false, error: message }
   }
 }
+
+// ============================================================
+// INCR-600：Rust 侧图算法引擎（Union-Find + 介数中心性 + 聚类系数）
+// ============================================================
+
+/** 计算指定域的图指标（Rust 侧直接从 kv_store 读 notes） */
+export async function computeGraphMetrics(domain: string): Promise<CommandResult<Record<string, any>>> {
+  const invoke = await getInvoke()
+  if (!invoke) return { success: false, error: 'Not running in Tauri environment' }
+  try {
+    const raw = await invoke<string>('cmd_compute_graph_metrics', { domain })
+    const parsed = JSON.parse(raw)
+    return { success: true, data: parsed as Record<string, any> }
+  } catch (e) {
+    const message = e instanceof Error ? e.message : String(e)
+    return { success: false, error: message }
+  }
+}
