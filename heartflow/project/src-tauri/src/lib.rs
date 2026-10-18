@@ -18,6 +18,7 @@ use tauri_plugin_deep_link::DeepLinkExt;
 use tauri_plugin_autostart::MacosLauncher;
 
 mod backup;
+mod crypto;
 mod graph;
 mod index;
 mod storage;
@@ -752,6 +753,13 @@ pub fn run() {
             // INCR-600：Rust 侧图算法引擎（纯手写 Union-Find + 邻接表，零新 crate）
             // ============================================================
             graph::cmd_compute_graph_metrics,
+            // ============================================================
+            // INCR-601：加密引擎（PBKDF2-SHA256 + AES-GCM-256，与前端 vault-cipher wire format 对齐）
+            // ============================================================
+            crypto::cmd_encrypt_with_passphrase,
+            crypto::cmd_decrypt_with_passphrase,
+            crypto::cmd_encrypt_with_key,
+            crypto::cmd_decrypt_with_key,
             // 桌面快捷方式（仅 Windows 桌面端可用，移动端命令不存在）
             // ⚠️ mod shortcuts 被 #[cfg(desktop)] 门控（lib.rs:17），移动端编译该模块不存在，
             //    故这四条命令必须同步门控，否则 Android 构建 E0433 use of unresolved module。

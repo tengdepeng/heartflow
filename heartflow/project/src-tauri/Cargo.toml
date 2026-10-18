@@ -26,6 +26,13 @@ rusqlite = { version = "0.31", features = ["bundled"] }
 # 本地备份压缩（INCR-599）：zip crate 把 SQLite db + 明文 JSON + 设备密钥打成 zip。
 # default-features=false 只开 deflate（标准 zip 压缩），避免 zstd/bzip2/xz 等可选依赖树膨胀。
 zip = { version = "2", default-features = false, features = ["deflate"] }
+# INCR-601 加密引擎：PBKDF2-SHA256 + AES-GCM-256（与前端 Web Crypto wire format 对齐）
+# 全 pure Rust crate，离线编译；与前端 vault-cipher.ts 的 VaultCipherPayload 完全兼容。
+# 注意：台账原写 argon2id，但前端实际用 PBKDF2（Web Crypto 无 argon2id 内置），此处对齐前端。
+pbkdf2 = "0.12"
+sha2 = "0.10"
+aes-gcm = "0.10"
+base64 = "0.22"
 tauri-plugin-shell = "2"
 # 系统通知（跨桌面+移动）：镜我 P0-3 简化版 / 守护室睡眠提醒 / 思绪书房摘录推送
 tauri-plugin-notification = "2"

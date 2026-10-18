@@ -462,3 +462,40 @@ export async function computeGraphMetrics(domain: string): Promise<CommandResult
     return { success: false, error: message }
   }
 }
+
+// ============================================================
+// INCR-601：加密引擎（PBKDF2-SHA256 + AES-GCM-256，与前端 vault-cipher wire format 对齐）
+// ============================================================
+
+/** 用口令加密明文，返回 VaultCipherPayload JSON（{v, salt, iv, data} base64 全同前端） */
+export async function encryptWithPassphraseRust(
+  plaintext: string,
+  passphrase: string,
+): Promise<CommandResult<{ v: number; salt: string; iv: string; data: string }>> {
+  const invoke = await getInvoke()
+  if (!invoke) return { success: false, error: 'Not running in Tauri environment' }
+  try {
+    const raw = await invoke<string>('cmd_encrypt_with_passphrase', { plaintext, passphrase })
+    const parsed = JSON.parse(raw)
+    return { success: true, data: parsed }
+  } catch (e) {
+    const message = e instanceof Error ? e.message : String(e)
+    return { success: false, error: message }
+  }
+}
+
+/** 用口令解密密文载荷，VAULT_DECRYPT_FAILED 时返回 {success:false, error:'VAULT_DECRYPT_FAILED'} */
+export async function decryptWithPassphraseRust(
+  payloadJson: string,
+  passphrase: string,
+): Promise<CommandResult<string>> {
+  const invoke = await getInvoke()
+  if (!invoke) return { success: false, error: 'Not running in Tauri environment' }
+  try {
+    const plaintext = await invoke<string>('cmd_decrypt_with_passphrase', { payloadJson, passphrase })
+    return { success: true, data: plaintext }
+  } catch (e) {
+    const message = e instanceof Error ? e.message : String(e)
+    return { success: false, error: message }
+  }
+}
