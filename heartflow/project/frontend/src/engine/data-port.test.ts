@@ -273,4 +273,61 @@ describe('data-port', () => {
     expect(importCommunityShare(JSON.stringify({ formatVersion: 1, meta: {}, payload: {} }))).toBeNull()
     expect(importCommunityShare('invalid')).toBeNull()
   })
+
+  // ========== H18 域过滤 / domains 排除测试 ==========
+
+  it('importData 通过 domains 排除指定域 — sessions=false 则不导入 session', async () => {
+    const { importData } = await import('./data-port')
+    // 清空初始
+    mockData.sessions = []; mockData.notes = []
+
+    const payload = JSON.stringify({
+      exportedAt: today,
+      sessions: [session],
+      notes: [note],
+    })
+    // domains: sessions=false 表示排除 sessions，其余域照常
+    const counts = importData(payload, 'json', { sessions: false })
+    expect(counts.sessions).toBe(0)  // 被排除
+    expect(counts.notes).toBe(1)     // 照常导入
+    expect(mockData.sessions).toHaveLength(0)
+    expect(mockData.notes).toHaveLength(1)
+  })
+
+  it('importData 默认导入全部域（domains 不提供时全部 pick）', async () => {
+    const { importData } = await import('./data-port')
+    mockData.sessions = []; mockData.crystals = []; mockData.notes = []; mockData.emotions = []
+
+    const payload = JSON.stringify({
+      exportedAt: today,
+      sessions: [session],
+      crystals: [crystal],
+      notes: [note],
+      emotions: [emotion],
+    })
+    const counts = importData(payload, 'json')  // 无 domains → 全部导入
+    expect(counts.sessions).toBe(1)
+    expect(counts.crystals).toBe(1)
+    expect(counts.notes).toBe(1)
+    expect(counts.emotions).toBe(1)
+  })
+
+  it('importData 排除多域 — notes=false + emotions=false 但 sessions 照常', async () => {
+    const { importData } = await import('./data-port')
+    mockData.sessions = []; mockData.notes = []; mockData.emotions = []
+
+    const payload = JSON.stringify({
+      exportedAt: today,
+      sessions: [session],
+      notes: [note],
+      emotions: [emotion],
+    })
+    const counts = importData(payload, 'json', { notes: false, emotions: false })
+    expect(counts.sessions).toBe(1)   // 照常
+    expect(counts.notes).toBe(0)      // 排除
+    expect(counts.emotions).toBe(0)   // 排除
+    expect(mockData.sessions).toHaveLength(1)
+    expect(mockData.notes).toHaveLength(0)
+    expect(mockData.emotions).toHaveLength(0)
+  })
 })

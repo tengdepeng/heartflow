@@ -21,6 +21,8 @@ import { useResonance } from './resonance'
 import { setRouteSource } from './modules/advisor/featureDictionary'
 import { reloadFontLibrary } from './modules/font-library/font-library'
 import { syncRemoteFonts } from './modules/guard/useRemoteFonts'
+// 移动端键盘弹起监听（模块级自动挂载：visualViewport + resize → --keyboard-height CSS 变量）
+import './composables/useKeyboardInset'
 
 async function bootstrap() {
   // 容错工具：单个初始化步骤失败只记日志，绝不阻断挂载

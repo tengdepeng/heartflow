@@ -275,6 +275,29 @@
   }
 }
 
+/* ---- 13. 键盘弹起适配：--keyboard-height 消费端 ----
+   useKeyboardInset composable (composables/) 负责监听 visualViewport/resize
+   并自动将 --keyboard-height (px 数值) 写入 :root。
+   本节是 CSS 消费端：给根滚动容器减去键盘高度，给底部操作栏加 padding。
+   单一策略：统一用 CSS 变量消费，禁止 JS 直接改 inline style 里的 transform。 */
+@media (max-width: 640px) {
+  /* 弹窗/模态 overlay：键盘弹起时高度收缩避免输入框被挡
+     消费的是 composable 注入的 --keyboard-height，JS 侧已负责 iOS/Android 差异。 */
+  .rest-modal-overlay,
+  .confirm-overlay,
+  .recall-overlay {
+    max-height: calc(100dvh - var(--keyboard-height, 0px));
+  }
+  /* 弹窗内滚动容器：键盘弹起后仍能滚动到输入框
+     （键盘弹出 → overlay max-height 收缩 → 内部内容需要滚动容器承载） */
+  .rest-modal,
+  .confirm-card,
+  .recall-card {
+    max-height: calc(100dvh - var(--keyboard-height, 0px) - 32px);
+    overflow-y: auto;
+  }
+}
+
 /* ---- 进房间交互 #3：移动端进房间位移收敛 30→16px ----
    基值在 animations.css 的 .light-gate-*-enter-from（桌面 30px 不变）。
    手机屏 30px 位移过冲，≤640px 收敛为 16px。
