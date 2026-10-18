@@ -383,7 +383,7 @@ onUnmounted(() => {
   gap: 20px;
   width: 100%;
   max-width: 920px;
-  height: calc(100vh - 140px);
+  height: calc(100dvh - 140px);
   min-height: 420px;
 }
 .hr-canvas {

@@ -641,7 +641,7 @@ onMounted(() => { reflectionsStore.load(); loadWordMirror(); loadWordHistory() }
   width: 100%;
   max-width: 600px;
   height: 100%;
-  max-height: 100vh;
+  max-height: 100dvh;
   opacity: 0.7;
 }
 

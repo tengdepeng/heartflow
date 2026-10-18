@@ -122,7 +122,7 @@ onUnmounted(() => {
 
 <style scoped>
 .dw-shell {
-  display: flex; flex-direction: column; height: 100vh;
+  display: flex; flex-direction: column; height: 100dvh;
   color: var(--text-primary, #e8ecf6);
   font-family: inherit;
   user-select: none;
