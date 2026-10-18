@@ -23,7 +23,7 @@ use rusqlite::{params, Connection};
 use tauri::{AppHandle, Manager};
 
 /// SQLite 单文件名（与 heartflow_storage.json 同目录）
-const DB_FILE_NAME: &str = "heartflow.db";
+pub const DB_FILE_NAME: &str = "heartflow.db";
 /// KV 表结构
 const CREATE_KV_TABLE: &str = "
     CREATE TABLE IF NOT EXISTS kv_store (
@@ -34,25 +34,55 @@ const CREATE_KV_TABLE: &str = "
     CREATE INDEX IF NOT EXISTS idx_kv_prefix ON kv_store(key);
 ";
 
-/// 全局 SQLite 连接（Mutex 保护并发）
-static DB: std::sync::OnceLock<Mutex<Connection>> = std::sync::OnceLock::new();
+/// 全局 SQLite 连接（Option 包装支持关闭重开，Mutex 保护并发）
+static DB: Mutex<Option<Connection>> = Mutex::new(None);
+
+/// 当前 app_data_dir（首次 get_conn 调用时注入）
+static APP_DATA_DIR: Mutex<Option<PathBuf>> = Mutex::new(None);
 
 /// 获取（或初始化）全局 DB 连接
-fn get_conn(app: &AppHandle) -> Result<std::sync::MutexGuard<'static, Connection>, String> {
-    let mutex = DB.get_or_init(|| {
+pub fn get_conn(app: &AppHandle) -> Result<std::sync::MutexGuard<'static, Option<Connection>>, String> {
+    // 注入 app_data_dir（供 db_path / close_connection / backup 用）
+    if let Ok(mut dir_guard) = APP_DATA_DIR.lock() {
+        if dir_guard.is_none() {
+            let dir = app.path().app_data_dir().map_err(|e| e.to_string())?;
+            *dir_guard = Some(dir.clone());
+        }
+    }
+
+    let mut guard = DB.lock().map_err(|e| e.to_string())?;
+    if guard.is_none() {
         let dir = app
             .path()
             .app_data_dir()
             .expect("app_data_dir 必须可用");
         let _ = std::fs::create_dir_all(&dir);
         let path = dir.join(DB_FILE_NAME);
-        let conn = Connection::open(&path).expect("SQLite 打开失败");
+        let conn = Connection::open(&path).map_err(|e| e.to_string())?;
         // 首次连接建表 + 开启 WAL 模式（并发读写性能）
-        conn.execute_batch(CREATE_KV_TABLE).expect("建表失败");
+        conn.execute_batch(CREATE_KV_TABLE).map_err(|e| e.to_string())?;
         let _ = conn.execute_batch("PRAGMA journal_mode=WAL;");
-        Mutex::new(conn)
-    });
-    mutex.lock().map_err(|e| e.to_string())
+        *guard = Some(conn);
+    }
+    Ok(guard)
+}
+
+/// SQLite 数据库文件完整路径（供 backup 模块使用）
+#[allow(dead_code)]
+pub fn db_path() -> Option<PathBuf> {
+    APP_DATA_DIR.lock().ok().and_then(|g| g.as_ref().map(|d| d.join(DB_FILE_NAME)))
+}
+
+/// 关闭 SQLite 连接（恢复前必须调，否则文件被锁无法原子替换）。
+/// 下次 get_conn() 自动重新建表 + WAL。
+pub fn close_connection() {
+    if let Some(mut guard) = DB.lock().ok() {
+        // WAL checkpoint：把 WAL 数据刷入主 DB，避免 .db-wal 残留
+        if let Some(ref conn) = *guard {
+            let _ = conn.execute_batch("PRAGMA wal_checkpoint(TRUNCATE);");
+        }
+        *guard = None;
+    }
 }
 
 /// app_data_dir 下的备份目录
@@ -79,7 +109,7 @@ pub fn cmd_sqlite_query(app: AppHandle, query: String) -> Result<String, String>
     {
         return Err("只读查询安全门控：仅允许 SELECT/PRAGMA/EXPLAIN".into());
     }
-    let conn = get_conn(&app)?;
+    let conn_guard = get_conn(&app)?; let conn = conn_guard.as_ref().unwrap();
     let mut stmt = conn.prepare(&query).map_err(|e| e.to_string())?;
     let col_count = stmt.column_count();
     let col_names: Vec<String> = stmt
@@ -126,7 +156,7 @@ pub fn cmd_sqlite_execute(app: AppHandle, statement: String) -> Result<String, S
             return Err(format!("安全门控：禁止 {}", kw.trim()));
         }
     }
-    let conn = get_conn(&app)?;
+    let conn_guard = get_conn(&app)?; let conn = conn_guard.as_ref().unwrap();
     // execute_batch 执行所有语句（支持 DDL + 多条），随后 conn.changes() 取最近一次的受影响行数
     conn.execute_batch(&statement).map_err(|e| e.to_string())?;
     let affected = conn.changes();
@@ -136,7 +166,7 @@ pub fn cmd_sqlite_execute(app: AppHandle, statement: String) -> Result<String, S
 /// 获取单个 KV
 #[tauri::command]
 pub fn cmd_sqlite_get_kv(app: AppHandle, key: String) -> Result<String, String> {
-    let conn = get_conn(&app)?;
+    let conn_guard = get_conn(&app)?; let conn = conn_guard.as_ref().unwrap();
     let result: Result<String, _> = conn.query_row(
         "SELECT value FROM kv_store WHERE key = ?1",
         params![key],
@@ -152,7 +182,7 @@ pub fn cmd_sqlite_get_kv(app: AppHandle, key: String) -> Result<String, String> 
 /// 设置 KV（upsert）
 #[tauri::command]
 pub fn cmd_sqlite_set_kv(app: AppHandle, key: String, value: String) -> Result<(), String> {
-    let conn = get_conn(&app)?;
+    let conn_guard = get_conn(&app)?; let conn = conn_guard.as_ref().unwrap();
     let now = std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)
         .unwrap_or_default()
@@ -169,7 +199,7 @@ pub fn cmd_sqlite_set_kv(app: AppHandle, key: String, value: String) -> Result<(
 /// 删除 KV
 #[tauri::command]
 pub fn cmd_sqlite_delete_kv(app: AppHandle, key: String) -> Result<(), String> {
-    let conn = get_conn(&app)?;
+    let conn_guard = get_conn(&app)?; let conn = conn_guard.as_ref().unwrap();
     conn.execute("DELETE FROM kv_store WHERE key = ?1", params![key])
         .map_err(|e| e.to_string())?;
     Ok(())
@@ -178,7 +208,7 @@ pub fn cmd_sqlite_delete_kv(app: AppHandle, key: String) -> Result<(), String> {
 /// 获取所有 KV（按 key 排序），返回 JSON { key: value, ... }
 #[tauri::command]
 pub fn cmd_sqlite_get_all_kv(app: AppHandle) -> Result<String, String> {
-    let conn = get_conn(&app)?;
+    let conn_guard = get_conn(&app)?; let conn = conn_guard.as_ref().unwrap();
     let mut stmt = conn
         .prepare("SELECT key, value FROM kv_store ORDER BY key")
         .map_err(|e| e.to_string())?;

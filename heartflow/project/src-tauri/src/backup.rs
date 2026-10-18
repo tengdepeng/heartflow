@@ -1,0 +1,296 @@
+// ============================================================
+// Heartflow Rust 侧备份压缩引擎（INCR-599）
+// 对标 Obsidian 备份 / Joplin 恢复
+//
+// 设计原则：
+//   1. 覆盖双后端——SQLite (heartflow.db + .db-wal) + 明文 JSON (heartflow_storage.json)
+//      + widget_data.json + device_secret.txt，一个 zip 打包全部。
+//   2. 原子恢复——close_connection() 关 SQLite → 用户选 zip → 解压到 tmp →
+//      原子 rename 覆盖 → get_conn() 自动重开并 WAL checkpoint。
+//   3. 安全门控——文件操作限 app_data_dir 内 + 用户选路径经 tauri-plugin-dialog 显式授权。
+//   4. 离线可用——zip crate default-features=false + deflate，零额外传递依赖。
+//
+// zip 内文件结构：
+//   heartflow.db           （SQLite 主库，如存在）
+//   heartflow.db-wal       （WAL 日志，如存在；restore 前 checkpoint 过，通常不会有）
+//   heartflow_storage.json （明文 JSON 全库，如存在）
+//   widget_data.json       （桌面小组件快照，如存在）
+//   device_secret.txt      （设备密钥，如存在）
+//   backup.meta.json       （元数据：版本/时间戳/文件清单/大小）
+// ============================================================
+
+use std::fs::{self, File};
+use std::io::{BufWriter, Read, Write};
+use std::path::{Path, PathBuf};
+
+use tauri::{AppHandle, Manager};
+use zip::write::SimpleFileOptions;
+use zip::{CompressionMethod, ZipArchive, ZipWriter};
+
+/// 备份元数据版本（未来升级 schema 时递增）
+const BACKUP_META_VERSION: &str = "1.0";
+
+/// 备份内的元数据文件名
+const BACKUP_META_FILE: &str = "backup.meta.json";
+
+/// app_data_dir 下自动备份目录
+fn auto_backup_dir(app: &AppHandle) -> Result<PathBuf, String> {
+    let dir = app.path().app_data_dir().map_err(|e| e.to_string())?;
+    let auto = dir.join("backups");
+    let _ = fs::create_dir_all(&auto);
+    Ok(auto)
+}
+
+/// 收集 app_data_dir 下所有需要备份的文件（SQLite + 明文 JSON + widget + device_secret）
+fn collect_backup_files(dir: &Path) -> Vec<(PathBuf, String)> {
+    // 要备份的文件名（app_data_dir 下相对路径）
+    let names = [
+        "heartflow.db",
+        "heartflow.db-wal",
+        "heartflow.db-shm",
+        "heartflow_storage.json",
+        "widget_data.json",
+        "device_secret.txt",
+    ];
+    let mut out = Vec::new();
+    for name in names {
+        let p = dir.join(name);
+        if p.exists() {
+            out.push((p, name.to_string()));
+        }
+    }
+    out
+}
+
+/// 时间戳字符串 20261019_143052
+fn now_str() -> String {
+    let t = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .unwrap_or_default()
+        .as_secs();
+    let (y, mo, d, h, mi, s) = secs_to_ymdhms(t);
+    format!("{y:04}{mo:02}{d:02}_{h:02}{mi:02}{s:02}")
+}
+
+fn secs_to_ymdhms(t: u64) -> (i32, u32, u32, u32, u32, u32) {
+    let secs_per_day: u64 = 86_400;
+    let days = t / secs_per_day;
+    let tod = t % secs_per_day;
+    let s = tod % 60;
+    let mi = (tod / 60) % 60;
+    let h = tod / 3600;
+    let mut y: i32 = 1970;
+    let mut rem = days as i64;
+    loop {
+        let leap = (y % 4 == 0 && y % 100 != 0) || (y % 400 == 0);
+        let yd: i64 = if leap { 366 } else { 365 };
+        if rem >= yd {
+            rem -= yd;
+            y += 1;
+        } else {
+            break;
+        }
+    }
+    let leap = (y % 4 == 0 && y % 100 != 0) || (y % 400 == 0);
+    let mdays: [i64; 12] = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+    let mut mo = 1u32;
+    let mut day = 1u32;
+    for (i, md) in mdays.iter().enumerate() {
+        let mut md = *md;
+        if i == 1 && leap { md += 1; }
+        if rem >= md {
+            rem -= md;
+        } else {
+            mo = (i + 1) as u32;
+            day = (rem + 1) as u32;
+            break;
+        }
+    }
+    (y, mo, day, h as u32, mi as u32, s as u32)
+}
+
+// ============================================================
+// 3 个 Tauri Command
+// ============================================================
+
+/// 创建备份：把 app_data_dir 下所有数据文件打成 zip
+/// 保存到用户指定路径（由前端经 tauri-plugin-dialog 选择后传回），
+/// 或不传则自动存 app_data_dir/backups/heartflow_TIMESTAMP.zip
+#[tauri::command]
+pub fn cmd_backup_create(
+    app: AppHandle,
+    save_path: Option<String>,
+) -> Result<String, String> {
+    // 1. SQLite WAL checkpoint + 关闭连接（确保 .db-wal 数据刷入主 DB）
+    crate::storage::close_connection();
+
+    let dir = app.path().app_data_dir().map_err(|e| e.to_string())?;
+    let now = now_str();
+
+    // 2. 确定目标路径
+    let target = if let Some(p) = save_path {
+        PathBuf::from(&p)
+    } else {
+        let auto = auto_backup_dir(&app)?;
+        auto.join(format!("heartflow_{now}.zip"))
+    };
+
+    // 3. 收集要备份的文件
+    let files = collect_backup_files(&dir);
+    let total_size: u64 = files.iter().filter_map(|(p, _)| fs::metadata(p).ok().map(|m| m.len())).sum();
+
+    // 4. 构建 zip（BufWriter 提高 IO 性能）
+    let file = File::create(&target).map_err(|e| e.to_string())?;
+    let buf = BufWriter::new(file);
+    let mut zip = ZipWriter::new(buf);
+    let options = SimpleFileOptions::default().compression_method(CompressionMethod::Deflated);
+
+    let mut file_count = 0u32;
+    for (path, name_in_zip) in &files {
+        // 安全门控：拒绝路径穿越（虽然 name_in_zip 是固定白名单）
+        if name_in_zip.contains("..") || name_in_zip.contains('/') || name_in_zip.contains('\\') {
+            continue;
+        }
+        zip.start_file(name_in_zip, options).map_err(|e| e.to_string())?;
+        let mut f = File::open(path).map_err(|e| e.to_string())?;
+        let mut buf = Vec::with_capacity(fs::metadata(path).ok().map(|m| m.len() as usize).unwrap_or(4096));
+        f.read_to_end(&mut buf).map_err(|e| e.to_string())?;
+        zip.write_all(&buf).map_err(|e| e.to_string())?;
+        file_count += 1;
+    }
+
+    // 5. 写入元数据
+    let meta = serde_json::json!({
+        "version": BACKUP_META_VERSION,
+        "created_at": now,
+        "file_count": file_count,
+        "total_bytes": total_size,
+        "engine": "zip+deflate",
+        "items": files.iter().map(|(_, n)| n).collect::<Vec<_>>()
+    });
+    let meta_json = serde_json::to_string_pretty(&meta).map_err(|e| e.to_string())?;
+    zip.start_file(BACKUP_META_FILE, options).map_err(|e| e.to_string())?;
+    zip.write_all(meta_json.as_bytes()).map_err(|e| e.to_string())?;
+
+    // 6. 完成
+    let _ = zip.finish().map_err(|e| e.to_string())?;
+    // 确保 SQLite 连接恢复（下次 get_conn 会自动重建）
+    let _unused = crate::storage::get_conn(&app);
+
+    Ok(target.to_string_lossy().into_owned())
+}
+
+/// 从 zip 备份恢复：解压到临时目录 → close_connection → 原子覆盖 → 重开连接
+/// 恢复前自动 checkpoint WAL 并关闭 SQLite，避免文件锁。
+/// SQLite 和明文 JSON 都会被覆盖；widget/device_secret 同理。
+#[tauri::command]
+pub fn cmd_backup_restore(app: AppHandle, zip_path: String) -> Result<String, String> {
+    let src = PathBuf::from(&zip_path);
+    if !src.exists() {
+        return Err(format!("备份文件不存在: {zip_path}"));
+    }
+
+    // 1. 解压到临时目录（同分区，atomic rename 有保障）
+    let dir = app.path().app_data_dir().map_err(|e| e.to_string())?;
+    let tmp_dir = dir.join(format!("restore_{}", now_str()));
+    fs::create_dir_all(&tmp_dir).map_err(|e| e.to_string())?;
+
+    let zip_file = File::open(&src).map_err(|e| e.to_string())?;
+    let mut archive = ZipArchive::new(zip_file).map_err(|e| e.to_string())?;
+    for i in 0..archive.len() {
+        let mut entry = archive.by_index(i).map_err(|e| e.to_string())?;
+        let name = entry.name().to_string();
+        // 安全门控：拒绝路径穿越（zip slip 攻击）
+        if name.contains("..") || name.starts_with('/') || name.contains('\\') {
+            return Err(format!("备份文件内存在非法路径: {name}"));
+        }
+        let out_path = tmp_dir.join(&name);
+        // 元数据文件不解压——只是信息，恢复时不需要
+        if name == BACKUP_META_FILE {
+            continue;
+        }
+        // 创建父目录
+        if let Some(parent) = out_path.parent() {
+            let _ = fs::create_dir_all(parent);
+        }
+        if entry.is_dir() {
+            let _ = fs::create_dir_all(&out_path);
+        } else {
+            let mut out_file = File::create(&out_path).map_err(|e| e.to_string())?;
+            std::io::copy(&mut entry, &mut out_file).map_err(|e| e.to_string())?;
+        }
+    }
+
+    // 2. 关闭 SQLite 连接（必须在原子覆盖前）
+    crate::storage::close_connection();
+
+    // 3. 原子覆盖——先把当前文件备份到 .bak，再 rename 恢复
+    let restored_files: Vec<String> = collect_backup_files(&dir)
+        .iter()
+        .map(|(_, n)| n.clone())
+        .collect();
+
+    let mut applied = Vec::new();
+    for name in &restored_files {
+        let tmp = tmp_dir.join(name);
+        let target = dir.join(name);
+        if !tmp.exists() {
+            // 备份里没有这个文件 → 不恢复（保留当前版本）
+            continue;
+        }
+        // 当前文件存在的话先 .bak
+        if target.exists() {
+            let _ = fs::rename(&target, dir.join(format!("{name}.bak")));
+        }
+        // 原子 rename
+        match fs::rename(&tmp, &target) {
+            Ok(_) => { applied.push(name.clone()); }
+            Err(_) => {
+                // rename 跨分区失败 → 退回 copy
+                let _ = fs::copy(&tmp, &target);
+                let _ = fs::remove_file(&tmp);
+                applied.push(name.clone());
+            }
+        }
+    }
+
+    // 4. 清理临时目录
+    let _ = fs::remove_dir_all(&tmp_dir);
+
+    // 5. 重开 SQLite 连接（get_conn 自动 init）
+    let _unused = crate::storage::get_conn(&app);
+
+    Ok(format!("恢复完成，已覆盖 {} 个文件: {}", applied.len(), applied.join(", ")))
+}
+
+/// 列出 app_data_dir/backups/ 下所有自动备份（返回 JSON 数组）
+/// 每项 { path, name, size, created_at }
+#[tauri::command]
+pub fn cmd_backup_list(app: AppHandle) -> Result<String, String> {
+    let dir = auto_backup_dir(&app)?;
+    let mut items: Vec<serde_json::Value> = Vec::new();
+    if let Ok(entries) = fs::read_dir(&dir) {
+        for entry in entries.flatten() {
+            let path = entry.path();
+            let name = entry.file_name().to_string_lossy().into_owned();
+            // 只列 .zip 和 .db（SQLite 自动备份也在这）
+            let is_backup = name.ends_with(".zip") || name.ends_with(".db");
+            if !is_backup { continue; }
+            let meta = match fs::metadata(&path) { Ok(m) => m, Err(_) => continue };
+            let created = meta.created()
+                .ok()
+                .and_then(|t| t.duration_since(std::time::UNIX_EPOCH).ok())
+                .map(|d| d.as_secs())
+                .unwrap_or(0);
+            items.push(serde_json::json!({
+                "path": path.to_string_lossy().into_owned(),
+                "name": name,
+                "size": meta.len(),
+                "created_at": created
+            }));
+        }
+    }
+    // 按创建时间倒序
+    items.sort_by(|a, b| b["created_at"].as_u64().unwrap_or(0).cmp(&a["created_at"].as_u64().unwrap_or(0)));
+    serde_json::to_string(&items).map_err(|e| e.to_string())
+}

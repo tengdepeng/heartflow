@@ -23,6 +23,9 @@ rand = "0.8"
 # SQLite 本地数据库（INCR-596）：bundled 特征自动编译 libsqlite3，
 # 避免离线 cargo 无法下载预编译二进制。Rust 侧替代前端单文件 JSON 主存储。
 rusqlite = { version = "0.31", features = ["bundled"] }
+# 本地备份压缩（INCR-599）：zip crate 把 SQLite db + 明文 JSON + 设备密钥打成 zip。
+# default-features=false 只开 deflate（标准 zip 压缩），避免 zstd/bzip2/xz 等可选依赖树膨胀。
+zip = { version = "2", default-features = false, features = ["deflate"] }
 tauri-plugin-shell = "2"
 # 系统通知（跨桌面+移动）：镜我 P0-3 简化版 / 守护室睡眠提醒 / 思绪书房摘录推送
 tauri-plugin-notification = "2"

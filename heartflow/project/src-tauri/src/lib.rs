@@ -17,6 +17,7 @@ use tauri_plugin_deep_link::DeepLinkExt;
 #[cfg(desktop)]
 use tauri_plugin_autostart::MacosLauncher;
 
+mod backup;
 mod storage;
 mod touchpoints;
 #[cfg(desktop)]
@@ -727,6 +728,14 @@ pub fn run() {
             storage::cmd_sqlite_get_all_kv,
             storage::cmd_sqlite_backup,
             storage::cmd_sqlite_restore,
+            // ============================================================
+            // INCR-599：本地备份压缩 3 条命令
+            // 覆盖 SQLite db + 明文 JSON + widget_data + device_secret
+            // zip + deflate + 原子恢复 + 安全门控（路径穿越）
+            // ============================================================
+            backup::cmd_backup_create,
+            backup::cmd_backup_restore,
+            backup::cmd_backup_list,
             // 桌面快捷方式（仅 Windows 桌面端可用，移动端命令不存在）
             // ⚠️ mod shortcuts 被 #[cfg(desktop)] 门控（lib.rs:17），移动端编译该模块不存在，
             //    故这四条命令必须同步门控，否则 Android 构建 E0433 use of unresolved module。
