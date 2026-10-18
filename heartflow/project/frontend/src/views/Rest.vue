@@ -1699,6 +1699,10 @@ const restTips: RestTip[] = [
   .rest-practices-grid {
     grid-template-columns: 1fr;
   }
+  /* rff-mood-btn 加了 hf-touch-target (min-width: 44px) 后，5 个按钮 + gap 换行 */
+  .rff-mood-row {
+    flex-wrap: wrap;
+  }
   .rest-tips {
     grid-template-columns: 1fr;
   }

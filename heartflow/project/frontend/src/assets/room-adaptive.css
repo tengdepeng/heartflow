@@ -202,6 +202,40 @@
   }
 }
 
+/* ---- 10. Safe Area + Overscroll 工具类：刘海屏/底部 Home Indicator 防遮挡 ----
+   借鉴 Touch Target 的设计模式：纯加法 + @media 断点 + 显式标记。
+   前置条件：index.html 已有 viewport-fit=cover（safe-area-inset 生效前提）。
+   用法：给根容器加 class="hf-safe-area"，自动处理：
+     · padding-top: env(safe-area-inset-top) — 避免刘海/状态栏遮挡
+     · padding-bottom: calc(...) — 避免 Home Indicator 遮挡底部内容
+     · overscroll-behavior: contain — 禁止 iOS 橡皮筋滚动穿透
+     · 横屏 landscape safe-area 零适配（刘海侧边很少出现在横屏边缘）
+   注意：桌面端 @media 外不触发，零影响。                                    */
+@media (max-width: 640px) {
+  /* 根容器：主安全区 + 防穿透滚动 */
+  .hf-safe-area {
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+    overscroll-behavior-y: contain;
+    overscroll-behavior-x: none;
+  }
+  /* 固定底部悬浮栏（如 astrolabe、edge-bar）：Home Indicator 之上 */
+  .hf-safe-area-bottom {
+    padding-bottom: calc(env(safe-area-inset-bottom) + 8px);
+  }
+  /* 固定顶部栏（如 nav-bar、header）：刘海之下 */
+  .hf-safe-area-top {
+    padding-top: calc(env(safe-area-inset-top) + 8px);
+  }
+  /* 全局禁止橡皮筋穿透（iOS 必加，Android 可选） */
+  html,
+  body,
+  #app {
+    overscroll-behavior-y: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
 /* ---- 进房间交互 #3：移动端进房间位移收敛 30→16px ----
    基值在 animations.css 的 .light-gate-*-enter-from（桌面 30px 不变）。
    手机屏 30px 位移过冲，≤640px 收敛为 16px。
