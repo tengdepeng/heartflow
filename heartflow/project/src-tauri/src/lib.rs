@@ -21,6 +21,7 @@ mod backup;
 mod crypto;
 mod graph;
 mod index;
+mod sense;
 mod storage;
 mod touchpoints;
 #[cfg(desktop)]
@@ -760,6 +761,10 @@ pub fn run() {
             crypto::cmd_decrypt_with_passphrase,
             crypto::cmd_encrypt_with_key,
             crypto::cmd_decrypt_with_key,
+            // ============================================================
+            // INCR-602：系统感知层（Win32 FFI / macOS CGEventSource / Linux stub）
+            // ============================================================
+            sense::cmd_get_system_state,
             // 桌面快捷方式（仅 Windows 桌面端可用，移动端命令不存在）
             // ⚠️ mod shortcuts 被 #[cfg(desktop)] 门控（lib.rs:17），移动端编译该模块不存在，
             //    故这四条命令必须同步门控，否则 Android 构建 E0433 use of unresolved module。
