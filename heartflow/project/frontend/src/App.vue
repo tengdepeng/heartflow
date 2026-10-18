@@ -2725,6 +2725,11 @@ watch(() => nav.currentRoomId.value, () => {
     --sidebar-w: 0px;
   }
 
+  /* style-swatch 升级到 44px touch-target 后，移动端多主题圆点需 flex-wrap */
+  .style-row {
+    flex-wrap: wrap;
+  }
+
   .sidebar-toggle {
     display: none;
   }

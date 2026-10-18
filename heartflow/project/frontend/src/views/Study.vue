@@ -67,8 +67,8 @@
       <div v-if="importOpen" class="panel-body">
         <p class="hint">选择要导入的数据域（默认全选，取消勾选跳过该域）：</p>
         <div class="domain-toggles">
-          <button class="btn-mini" @click="toggleAllDomains(true)">全选</button>
-          <button class="btn-mini" @click="toggleAllDomains(false)">全不选</button>
+          <button class="btn-mini hf-touch-target" @click="toggleAllDomains(true)">全选</button>
+          <button class="btn-mini hf-touch-target" @click="toggleAllDomains(false)">全不选</button>
         </div>
         <div class="domain-checkbox-grid">
           <label v-for="(_v, k) in importDomains" :key="k" class="domain-item">
@@ -103,7 +103,7 @@
     <section class="tag-cloud-section" v-if="tagCloudVisible">
       <div class="tag-cloud-head">
         <span class="tag-cloud-title">标签云</span>
-        <button class="tag-cloud-hide" @click="tagCloudVisible = false">隐藏</button>
+        <button class="tag-cloud-hide hf-touch-target" @click="tagCloudVisible = false">隐藏</button>
       </div>
       <div class="tag-cloud" v-if="cloudItems.length > 0">
         <button
@@ -127,7 +127,7 @@
       <div class="serendipity-head">
         <span class="serendipity-title">今日偶遇</span>
         <span class="serendipity-hint">每天随机遇到 3 条过去的思绪</span>
-        <button class="serendipity-refresh" @click="refreshSerendipity" title="换一批">↻</button>
+        <button class="serendipity-refresh hf-touch-target" @click="refreshSerendipity" title="换一批">↻</button>
       </div>
       <div class="serendipity-cards">
         <article

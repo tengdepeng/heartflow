@@ -170,7 +170,7 @@
               <button
                 v-for="m in 5"
                 :key="m"
-                class="rff-mood-btn"
+                class="rff-mood-btn hf-touch-target"
                 :class="{ 'rff-mood-btn--active': newBreak.mood === m }"
                 @click="newBreak.mood = m"
               >{{ m }}</button>
@@ -372,17 +372,17 @@
         >
           <span class="reminder-time">{{ String(r.minute).padStart(2, '0') }}分</span>
           <span class="reminder-title">{{ r.title }}</span>
-          <button class="reminder-toggle" @click="hfToggleReminder(r.id)">
+          <button class="reminder-toggle hf-touch-target" @click="hfToggleReminder(r.id)">
             {{ r.enabled ? '🟢' : '⚪' }}
           </button>
-          <button class="reminder-del" @click="hfRemoveReminder(r.id)">✕</button>
+          <button class="reminder-del hf-touch-target" @click="hfRemoveReminder(r.id)">✕</button>
         </div>
         <div v-if="hfReminders.length === 0" class="reminder-empty">暂无定时提醒 · 宪法门控默认静默</div>
       </div>
       <div class="reminder-add">
         <input v-model="hfNewTitle" placeholder="提醒标题（如：护眼休息）" class="hf-input-title" />
         <input v-model.number="hfNewMinute" type="number" min="0" max="59" placeholder="分钟" class="hf-input-min" />
-        <button class="hf-btn-add" @click="hfAddReminder">+ 添加</button>
+        <button class="hf-btn-add hf-touch-target" @click="hfAddReminder">+ 添加</button>
       </div>
     </section>
 
