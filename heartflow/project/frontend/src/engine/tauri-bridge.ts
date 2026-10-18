@@ -399,3 +399,48 @@ export async function sqliteDeleteKvBatch(keys: string[]): Promise<CommandResult
     return { success: false, error: message }
   }
 }
+
+// ============================================================
+// INCR-598：Rust 侧自建倒排索引 + CJK bigram 分词
+// ============================================================
+
+/** 全量重建倒排索引（扫描 kv_store 所有条目，单事务写入 inverted_index 表） */
+export async function indexRebuild(): Promise<CommandResult<string>> {
+  const invoke = await getInvoke()
+  if (!invoke) return { success: false, error: 'Not running in Tauri environment' }
+  try {
+    const raw = await invoke<string>('cmd_index_rebuild')
+    return { success: true, data: raw }
+  } catch (e) {
+    const message = e instanceof Error ? e.message : String(e)
+    return { success: false, error: message }
+  }
+}
+
+/** 搜索：输入查询字符串，Rust 侧 CJK bigram 分词 → SQL IN 交集 → 按 score 降序返回 */
+export async function indexSearch(query: string, limit?: number): Promise<CommandResult<any[]>> {
+  const invoke = await getInvoke()
+  if (!invoke) return { success: false, error: 'Not running in Tauri environment' }
+  try {
+    const raw = await invoke<string>('cmd_index_search', { query, limit })
+    const parsed = JSON.parse(raw)
+    return { success: true, data: parsed as any[] }
+  } catch (e) {
+    const message = e instanceof Error ? e.message : String(e)
+    return { success: false, error: message }
+  }
+}
+
+/** 索引统计：doc_count / term_count / row_count / last_rebuild_age_sec */
+export async function indexStats(): Promise<CommandResult<Record<string, any>>> {
+  const invoke = await getInvoke()
+  if (!invoke) return { success: false, error: 'Not running in Tauri environment' }
+  try {
+    const raw = await invoke<string>('cmd_index_stats')
+    const parsed = JSON.parse(raw)
+    return { success: true, data: parsed as Record<string, any> }
+  } catch (e) {
+    const message = e instanceof Error ? e.message : String(e)
+    return { success: false, error: message }
+  }
+}

@@ -18,6 +18,7 @@ use tauri_plugin_deep_link::DeepLinkExt;
 use tauri_plugin_autostart::MacosLauncher;
 
 mod backup;
+mod index;
 mod storage;
 mod touchpoints;
 #[cfg(desktop)]
@@ -740,6 +741,12 @@ pub fn run() {
             backup::cmd_backup_create,
             backup::cmd_backup_restore,
             backup::cmd_backup_list,
+            // ============================================================
+            // INCR-598：全文索引引擎 3 条命令（自建倒排索引 + CJK bigram 分词）
+            // ============================================================
+            index::cmd_index_rebuild,
+            index::cmd_index_search,
+            index::cmd_index_stats,
             // 桌面快捷方式（仅 Windows 桌面端可用，移动端命令不存在）
             // ⚠️ mod shortcuts 被 #[cfg(desktop)] 门控（lib.rs:17），移动端编译该模块不存在，
             //    故这四条命令必须同步门控，否则 Android 构建 E0433 use of unresolved module。
