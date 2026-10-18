@@ -358,46 +358,44 @@ export async function getSystemState(): Promise<CommandResult<SystemState>> {
   return safeInvoke<SystemState>('cmd_get_system_state')
 }
 
-// ---- 批量操作 ----
+// ---- 批量操作 (INCR-597) ----
 
-/** 批量设置多个键值对（用于 SQLite 存储后端的高效写入） */
+/** 批量设置多个键值对（单次 IPC + Rust 侧 SQLite 事务） */
 export async function sqliteSetKvBatch(entries: Array<{ key: string; value: string }>): Promise<CommandResult<void>> {
+  const invoke = await getInvoke()
+  if (!invoke) return { success: false, error: 'Not running in Tauri environment' }
   try {
-    const invoke = await getInvoke()
-    if (!invoke) {
-      return { success: false, error: 'Not running in Tauri environment' }
-    }
-    // 逐个写入（Rust 后端暂不支持批量，但 WAL 模式下性能足够）
-    for (const { key, value } of entries) {
-      await invoke('cmd_sqlite_set_kv', { key, value })
-    }
+    await invoke('cmd_sqlite_set_kv_batch', { entries })
     return { success: true }
   } catch (e) {
     const message = e instanceof Error ? e.message : String(e)
-    console.error('[TauriBridge] sqliteSetKvBatch 失败:', message)
     return { success: false, error: message }
   }
 }
 
-/** 获取多个键值 */
+/** 批量获取多个键值（单次 IPC + Rust 侧单次 Mutex 锁 + 共享连接读） */
 export async function sqliteGetKvBatch(keys: string[]): Promise<CommandResult<Record<string, string | null>>> {
+  const invoke = await getInvoke()
+  if (!invoke) return { success: false, error: 'Not running in Tauri environment' }
   try {
-    const invoke = await getInvoke()
-    if (!invoke) {
-      return { success: false, error: 'Not running in Tauri environment' }
-    }
-    const result: Record<string, string | null> = {}
-    for (const key of keys) {
-      try {
-        result[key] = await invoke<string>('cmd_sqlite_get_kv', { key })
-      } catch {
-        result[key] = null
-      }
-    }
-    return { success: true, data: result }
+    const raw = await invoke<string>('cmd_sqlite_get_kv_batch', { keys })
+    const parsed = JSON.parse(raw) as Record<string, string | null>
+    return { success: true, data: parsed }
   } catch (e) {
     const message = e instanceof Error ? e.message : String(e)
-    console.error('[TauriBridge] sqliteGetKvBatch 失败:', message)
+    return { success: false, error: message }
+  }
+}
+
+/** 批量删除多个键值（单次 IPC + Rust 侧 SQLite 事务） */
+export async function sqliteDeleteKvBatch(keys: string[]): Promise<CommandResult<void>> {
+  const invoke = await getInvoke()
+  if (!invoke) return { success: false, error: 'Not running in Tauri environment' }
+  try {
+    await invoke('cmd_sqlite_delete_kv_batch', { keys })
+    return { success: true }
+  } catch (e) {
+    const message = e instanceof Error ? e.message : String(e)
     return { success: false, error: message }
   }
 }

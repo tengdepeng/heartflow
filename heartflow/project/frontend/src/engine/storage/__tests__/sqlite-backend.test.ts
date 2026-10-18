@@ -26,6 +26,10 @@ vi.mock('../../tauri-bridge', () => ({
     delete mockKvStore[key]
     return { success: true }
   }),
+  sqliteDeleteKvBatch: vi.fn(async (keys: string[]) => {
+    for (const key of keys) { delete mockKvStore[key] }
+    return { success: true }
+  }),
 }))
 
 describe('SQLiteStorageBackend', () => {

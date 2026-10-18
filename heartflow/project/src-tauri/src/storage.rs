@@ -20,7 +20,15 @@ use std::path::PathBuf;
 use std::sync::Mutex;
 
 use rusqlite::{params, Connection};
+use serde::Deserialize;
 use tauri::{AppHandle, Manager};
+
+/// 批量 KV 写入条目（与前端 tauri-bridge.ts sqliteSetKvBatch 签名对齐）
+#[derive(Deserialize)]
+pub struct KvEntry {
+    pub key: String,
+    pub value: String,
+}
 
 /// SQLite 单文件名（与 heartflow_storage.json 同目录）
 pub const DB_FILE_NAME: &str = "heartflow.db";
@@ -202,6 +210,91 @@ pub fn cmd_sqlite_delete_kv(app: AppHandle, key: String) -> Result<(), String> {
     let conn_guard = get_conn(&app)?; let conn = conn_guard.as_ref().unwrap();
     conn.execute("DELETE FROM kv_store WHERE key = ?1", params![key])
         .map_err(|e| e.to_string())?;
+    Ok(())
+}
+
+// ============================================================
+// INCR-597：3 个真批量 KV command（替代前端伪批量 for 循环）
+// 性能优势：单次 Mutex 锁 + SQLite 事务包裹（BEGIN IMMEDIATE → COMMIT）
+// 避免每条 invoke 都 lock/unlock Mutex + 每条 SQL 自动提交
+// ============================================================
+
+/// 批量设置 KV（upsert）。一次 invoke 携带 N 条 {key, value}，事务写入。
+#[tauri::command]
+pub fn cmd_sqlite_set_kv_batch(
+    app: AppHandle,
+    entries: Vec<KvEntry>,
+) -> Result<(), String> {
+    if entries.is_empty() { return Ok(()) }
+    let conn_guard = get_conn(&app)?;
+    let conn = conn_guard.as_ref().unwrap();
+    // BEGIN IMMEDIATE：立即获取写锁，避免死锁
+    conn.execute_batch("BEGIN IMMEDIATE;").map_err(|e| e.to_string())?;
+    let now = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH).unwrap_or_default().as_millis() as i64;
+    for e in &entries {
+        let r = conn.execute(
+            "INSERT INTO kv_store(key, value, updated_at) VALUES(?1, ?2, ?3)
+             ON CONFLICT(key) DO UPDATE SET value=excluded.value, updated_at=excluded.updated_at",
+            params![e.key, e.value, now],
+        );
+        if let Err(err) = r {
+            let _ = conn.execute_batch("ROLLBACK;");
+            return Err(err.to_string());
+        }
+    }
+    conn.execute_batch("COMMIT;").map_err(|e| e.to_string())?;
+    Ok(())
+}
+
+/// 批量获取 KV。一次 invoke 携带 N 个 key，返回 JSON {key: value_or_null, ...}
+#[tauri::command]
+pub fn cmd_sqlite_get_kv_batch(
+    app: AppHandle,
+    keys: Vec<String>,
+) -> Result<String, String> {
+    let mut map = serde_json::Map::new();
+    if keys.is_empty() {
+        return serde_json::to_string(&serde_json::Value::Object(map)).map_err(|e| e.to_string());
+    }
+    let conn_guard = get_conn(&app)?;
+    let conn = conn_guard.as_ref().unwrap();
+    // 逐条 query_row 但共享同一个 MutexGuard（单次锁）
+    for key in &keys {
+        let result: Result<String, _> = conn.query_row(
+            "SELECT value FROM kv_store WHERE key = ?1",
+            params![key],
+            |row| row.get::<_, String>(0),
+        );
+        match result {
+            Ok(v) => { map.insert(key.clone(), serde_json::Value::String(v)); }
+            Err(rusqlite::Error::QueryReturnedNoRows) => {
+                map.insert(key.clone(), serde_json::Value::Null);
+            }
+            Err(e) => return Err(e.to_string()),
+        }
+    }
+    serde_json::to_string(&serde_json::Value::Object(map)).map_err(|e| e.to_string())
+}
+
+/// 批量删除 KV。一次 invoke 携带 N 个 key，事务删除。
+#[tauri::command]
+pub fn cmd_sqlite_delete_kv_batch(
+    app: AppHandle,
+    keys: Vec<String>,
+) -> Result<(), String> {
+    if keys.is_empty() { return Ok(()) }
+    let conn_guard = get_conn(&app)?;
+    let conn = conn_guard.as_ref().unwrap();
+    conn.execute_batch("BEGIN IMMEDIATE;").map_err(|e| e.to_string())?;
+    for key in &keys {
+        let r = conn.execute("DELETE FROM kv_store WHERE key = ?1", params![key]);
+        if let Err(e) = r {
+            let _ = conn.execute_batch("ROLLBACK;");
+            return Err(e.to_string());
+        }
+    }
+    conn.execute_batch("COMMIT;").map_err(|e| e.to_string())?;
     Ok(())
 }
 

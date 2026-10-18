@@ -15,7 +15,7 @@ import type { StorageBackend, StorageSchema } from './core'
 import {
   sqliteGetKvBatch,
   sqliteSetKvBatch,
-  sqliteDeleteKv,
+  sqliteDeleteKvBatch,
 } from '../tauri-bridge'
 
 // Schema 中各域字段对应的 KV 键名
@@ -164,14 +164,12 @@ export class SQLiteStorageBackend implements StorageBackend {
   }
 
   /**
-   * 从 SQLite 中删除所有 Schema 域数据
+   * 从 SQLite 中删除所有 Schema 域数据（批量一次 invoke）
    */
   private async _removeFromSqlite(): Promise<void> {
     try {
-      for (const domain of DOMAIN_KEYS) {
-        await sqliteDeleteKv(schemaKey(domain))
-      }
-      await sqliteDeleteKv(schemaKey('version'))
+      const keys = [...DOMAIN_KEYS, 'version'].map(k => schemaKey(k))
+      await sqliteDeleteKvBatch(keys)
     } catch {
       // 静默忽略清理失败
     }

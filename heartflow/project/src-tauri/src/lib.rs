@@ -726,6 +726,10 @@ pub fn run() {
             storage::cmd_sqlite_set_kv,
             storage::cmd_sqlite_delete_kv,
             storage::cmd_sqlite_get_all_kv,
+            // INCR-597：3 条真批量 KV command（单次 Mutex 锁 + SQLite 事务）
+            storage::cmd_sqlite_set_kv_batch,
+            storage::cmd_sqlite_get_kv_batch,
+            storage::cmd_sqlite_delete_kv_batch,
             storage::cmd_sqlite_backup,
             storage::cmd_sqlite_restore,
             // ============================================================
