@@ -24,6 +24,7 @@ mod index;
 mod sense;
 mod storage;
 mod touchpoints;
+mod window_sense;
 #[cfg(desktop)]
 mod shortcuts;
 
@@ -765,6 +766,17 @@ pub fn run() {
             // INCR-602：系统感知层（Win32 FFI / macOS CGEventSource / Linux stub）
             // ============================================================
             sense::cmd_get_system_state,
+            // ============================================================
+            // INCR-603：窗口感知 + 粘贴板 + 拖放（Tauri 2 内置 API）
+            // ============================================================
+            window_sense::cmd_list_windows,
+            window_sense::cmd_get_main_window_state,
+            window_sense::cmd_focus_window,
+            window_sense::cmd_hide_window,
+            window_sense::cmd_show_window,
+            window_sense::cmd_read_clipboard,
+            window_sense::cmd_write_clipboard,
+            window_sense::cmd_list_dropped_files,
             // 桌面快捷方式（仅 Windows 桌面端可用，移动端命令不存在）
             // ⚠️ mod shortcuts 被 #[cfg(desktop)] 门控（lib.rs:17），移动端编译该模块不存在，
             //    故这四条命令必须同步门控，否则 Android 构建 E0433 use of unresolved module。
