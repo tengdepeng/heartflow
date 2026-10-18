@@ -39,22 +39,25 @@ const CREATE_INDEX_META_TABLE: &str = "
 // CJK Bigram 分词器（核心中的核心，中文用户靠它吃饭）
 // ============================================================
 
-/// 判断一个 Unicode scalar value 是否 CJK 统一表意文字/扩展
+/// 判断一个 Unicode scalar value 是否 CJK 统一表意文字/扩展/全角字母数字（排除全角标点）
 #[inline]
 fn is_cjk(ch: char) -> bool {
     let c = ch as u32;
     (0x4E00..=0x9FFF).contains(&c)   // CJK Unified Ideographs
         || (0x3400..=0x4DBF).contains(&c)  // CJK Extension A
         || (0x20000..=0x2A6DF).contains(&c) // CJK Extension B
-        || (0x3000..=0x303F).contains(&c)   // CJK Symbols and Punctuation
-        || (0xFF00..=0xFFEF).contains(&c)   // Halfwidth & Fullwidth Forms (中日韩全角字母)
         || (0x2F800..=0x2FA1F).contains(&c) // CJK Extension C
         || (0x2A700..=0x2B73F).contains(&c) // CJK Extension D
         || (0x2B740..=0x2B81F).contains(&c) // CJK Extension E
+        // 全角字母数字（中日韩全角形态，等价半角字母/数字，按 CJK run 处理）
+        || (0xFF10..=0xFF19).contains(&c)   // 全角数字 ０-９
+        || (0xFF21..=0xFF3A).contains(&c)   // 全角大写 Ａ-Ｚ
+        || (0xFF41..=0xFF5A).contains(&c)   // 全角小写 ａ-ｚ
 }
 
 fn is_word_char(ch: char) -> bool {
-    ch.is_alphanumeric() || ch == '_' || ch == '-' || ch == '.'
+    // 只保留字母/数字/下划线；`.` `-` 不再算 word char（单独句号/破折号不应做索引词）
+    ch.is_alphanumeric() || ch == '_'
 }
 
 /// 分词器输入一段文本，输出 Vec<(token: String, position: usize)>
@@ -368,4 +371,84 @@ fn extract_searchable_text(raw: &str) -> String {
     }
     // 普通 JSON 字符串或解析失败
     if raw.chars().count() <= 5000 { raw.to_string() } else { raw.chars().take(5000).collect() }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn cjk_bigram_pure_chinese() {
+        let tokens = tokenize("今天天气真好");
+        let toks: Vec<String> = tokens.into_iter().map(|(t, _)| t).collect();
+        // 长度 5 → 4 个 bigram + 5 个单字 = 9 tokens
+        // 但注意每个 CJK run 会先生成所有 bigram，再单独加所有单字（包括重复）
+        // "今" "天" "天" "气" "真" "好" → 去重前 bigram: 今天/天天/天气/气真/真好 = 5
+        // 单字补充: 今/天/天/气/真/好 = 6，去重后 5+6=11（"天" 重复）
+        assert!(toks.contains(&"今天".to_string()));
+        assert!(toks.contains(&"天天".to_string()));
+        assert!(toks.contains(&"天气".to_string()));
+        assert!(toks.contains(&"气真".to_string()));
+        assert!(toks.contains(&"真好".to_string()));
+        assert!(toks.contains(&"今".to_string()));
+        assert!(toks.contains(&"好".to_string()));
+        // 去重后 unique token 数: 5 bigram(今天/天天/天气/气真/真好) + 5 唯一单字(今/天/气/真/好) = 10
+        use std::collections::HashSet;
+        let set: HashSet<&String> = toks.iter().collect();
+        assert_eq!(set.len(), 10);
+    }
+
+    #[test]
+    fn cjk_bigram_mixed_chinese_english() {
+        let tokens = tokenize("Heartflow 心流日记 v2.0");
+        let toks: Vec<String> = tokens.into_iter().map(|(t, _)| t).collect();
+        // "Heartflow" → 1 个英文词；"心流日记" → 3 bigram + 4 单字
+        // "v2.0" → v2 (alphanumeric run, `.` 非 word_char 分隔) + 0
+        assert!(toks.contains(&"heartflow".to_string()));
+        assert!(toks.contains(&"心流".to_string()));
+        assert!(toks.contains(&"流日".to_string()));
+        assert!(toks.contains(&"日记".to_string()));
+        assert!(toks.contains(&"心".to_string()));
+        assert!(toks.contains(&"v2".to_string()));
+        assert!(toks.contains(&"0".to_string()));
+    }
+
+    #[test]
+    fn cjk_bigram_single_cjk_char_is_still_indexable() {
+        let tokens = tokenize("A");
+        let toks: Vec<String> = tokens.into_iter().map(|(t, _)| t).collect();
+        assert_eq!(toks, vec!["a".to_string()]);
+
+        let tokens = tokenize("一");
+        let toks: Vec<String> = tokens.into_iter().map(|(t, _)| t).collect();
+        // 单字符 CJK run 没 bigram，但单字补进去了
+        assert_eq!(toks, vec!["一".to_string()]);
+    }
+
+    #[test]
+    fn cjk_bigram_empty_and_punct_only() {
+        assert!(tokenize("").is_empty());
+        assert!(tokenize("   ！？。").is_empty());
+        assert!(tokenize(".,!?;: ").is_empty());
+    }
+
+    #[test]
+    fn extract_text_from_nested_json() {
+        let raw = r#"{"title":"我的日记","content":"今天很开心","entries":[{"text":"第一条","tags":["正念","专注"]}]}"#;
+        let text = extract_searchable_text(raw);
+        assert!(text.contains("我的日记"));
+        assert!(text.contains("今天很开心"));
+        assert!(text.contains("第一条"));
+        assert!(text.contains("正念"));
+        assert!(text.contains("专注"));
+    }
+
+    #[test]
+    fn aggregate_dedupes_and_collects_positions() {
+        let tokens = tokenize("好天气好");
+        let agg = aggregate(tokens);
+        // "好" 出现两次（位置 0 和 4）
+        assert!(agg.contains_key("好"));
+        assert_eq!(agg.get("好").unwrap().len(), 2);
+    }
 }
