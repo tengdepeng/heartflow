@@ -18,6 +18,7 @@ use tauri_plugin_deep_link::DeepLinkExt;
 use tauri_plugin_autostart::MacosLauncher;
 
 mod backup;
+mod graph;
 mod index;
 mod storage;
 mod touchpoints;
@@ -747,6 +748,10 @@ pub fn run() {
             index::cmd_index_rebuild,
             index::cmd_index_search,
             index::cmd_index_stats,
+            // ============================================================
+            // INCR-600：Rust 侧图算法引擎（纯手写 Union-Find + 邻接表，零新 crate）
+            // ============================================================
+            graph::cmd_compute_graph_metrics,
             // 桌面快捷方式（仅 Windows 桌面端可用，移动端命令不存在）
             // ⚠️ mod shortcuts 被 #[cfg(desktop)] 门控（lib.rs:17），移动端编译该模块不存在，
             //    故这四条命令必须同步门控，否则 Android 构建 E0433 use of unresolved module。
