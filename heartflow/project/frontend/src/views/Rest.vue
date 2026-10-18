@@ -1703,6 +1703,21 @@ const restTips: RestTip[] = [
   .rff-mood-row {
     flex-wrap: wrap;
   }
+  /* reminder-toggle + reminder-del 各 44px，移动端换行 */
+  .reminder-item {
+    flex-wrap: wrap;
+  }
+  .reminder-title {
+    flex-basis: 100%;
+    order: 3;
+  }
+  /* reminder-add 三元素（两个 input + 按钮）移动端堆叠 */
+  .reminder-add {
+    flex-wrap: wrap;
+  }
+  .hf-input-title {
+    flex-basis: 100%;
+  }
   .rest-tips {
     grid-template-columns: 1fr;
   }
