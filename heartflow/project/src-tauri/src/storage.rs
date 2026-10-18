@@ -1,0 +1,285 @@
+// ============================================================
+// Heartflow Rust 侧 SQLite 存储引擎（INCR-596）
+// 对标 Obsidian / Joplin 本地 SQLite 架构
+//
+// 设计原则：
+//   1. 主存储引擎——Tauri 桌面端从此走 SQLite 而非单文件 JSON。
+//      前端 SQLiteStorageBackend 已实现 StorageBackend 接口（88KB），
+//      本模块补齐其调用的 8 个 Tauri command。
+//   2. KV 表结构极简——一张 kv_store(key/value/updated_at) 表承载所有域数据，
+//      每域独立 key（如 schema:sessions / schema:emotions / kv:heartflow:xyz），
+//      与前端 SQLiteStorageBackend.DOMAIN_KEYS 对齐。
+//   3. 单连接 Mutex 保护——Tauri command 多线程并发调用 SQLite 单连接，
+//      用 std::sync::Mutex<Connection> 串行化避免 "database is locked"。
+//   4. 路径在 app_data_dir 内——合规红线：fs 操作限制在 Rust app_data_dir，
+//      backup/restore 的源路径由用户显式授权（tauri-plugin-dialog），
+//      其余路径一律由本模块内部构造。
+// ============================================================
+
+use std::path::PathBuf;
+use std::sync::Mutex;
+
+use rusqlite::{params, Connection};
+use tauri::{AppHandle, Manager};
+
+/// SQLite 单文件名（与 heartflow_storage.json 同目录）
+const DB_FILE_NAME: &str = "heartflow.db";
+/// KV 表结构
+const CREATE_KV_TABLE: &str = "
+    CREATE TABLE IF NOT EXISTS kv_store (
+        key TEXT PRIMARY KEY,
+        value TEXT NOT NULL,
+        updated_at INTEGER NOT NULL
+    );
+    CREATE INDEX IF NOT EXISTS idx_kv_prefix ON kv_store(key);
+";
+
+/// 全局 SQLite 连接（Mutex 保护并发）
+static DB: std::sync::OnceLock<Mutex<Connection>> = std::sync::OnceLock::new();
+
+/// 获取（或初始化）全局 DB 连接
+fn get_conn(app: &AppHandle) -> Result<std::sync::MutexGuard<'static, Connection>, String> {
+    let mutex = DB.get_or_init(|| {
+        let dir = app
+            .path()
+            .app_data_dir()
+            .expect("app_data_dir 必须可用");
+        let _ = std::fs::create_dir_all(&dir);
+        let path = dir.join(DB_FILE_NAME);
+        let conn = Connection::open(&path).expect("SQLite 打开失败");
+        // 首次连接建表 + 开启 WAL 模式（并发读写性能）
+        conn.execute_batch(CREATE_KV_TABLE).expect("建表失败");
+        let _ = conn.execute_batch("PRAGMA journal_mode=WAL;");
+        Mutex::new(conn)
+    });
+    mutex.lock().map_err(|e| e.to_string())
+}
+
+/// app_data_dir 下的备份目录
+fn backup_dir(app: &AppHandle) -> Result<PathBuf, String> {
+    let dir = app.path().app_data_dir().map_err(|e| e.to_string())?;
+    let backup = dir.join("backups");
+    let _ = std::fs::create_dir_all(&backup);
+    Ok(backup)
+}
+
+// ============================================================
+// 8 个 Tauri Command（与前端 tauri-bridge.ts 对齐）
+// ============================================================
+
+/// 执行 SQL 查询（SELECT），返回 JSON 行数组字符串
+#[tauri::command]
+pub fn cmd_sqlite_query(app: AppHandle, query: String) -> Result<String, String> {
+    // 安全门控：只允许 SELECT / PRAGMA / EXPLAIN，禁止写操作
+    let trimmed = query.trim().to_uppercase();
+    if !trimmed.starts_with("SELECT")
+        && !trimmed.starts_with("PRAGMA")
+        && !trimmed.starts_with("EXPLAIN")
+        && !trimmed.starts_with("WITH")
+    {
+        return Err("只读查询安全门控：仅允许 SELECT/PRAGMA/EXPLAIN".into());
+    }
+    let conn = get_conn(&app)?;
+    let mut stmt = conn.prepare(&query).map_err(|e| e.to_string())?;
+    let col_count = stmt.column_count();
+    let col_names: Vec<String> = stmt
+        .column_names()
+        .iter()
+        .map(|s| s.to_string())
+        .collect();
+    let rows = stmt
+        .query_map([], |row| {
+            let mut map = serde_json::Map::new();
+            for i in 0..col_count {
+                let col = &col_names[i];
+                let val = match row.get_ref(i)? {
+                    rusqlite::types::ValueRef::Null => serde_json::Value::Null,
+                    rusqlite::types::ValueRef::Integer(n) => serde_json::Value::Number(n.into()),
+                    rusqlite::types::ValueRef::Real(f) => {
+                        serde_json::Number::from_f64(f).map_or(serde_json::Value::Null, serde_json::Value::Number)
+                    }
+                    rusqlite::types::ValueRef::Text(bytes) => {
+                        let s = std::str::from_utf8(bytes).unwrap_or("").to_string();
+                        serde_json::Value::String(s)
+                    }
+                    rusqlite::types::ValueRef::Blob(bytes) => {
+                        serde_json::Value::String(format!("<BLOB {} bytes>", bytes.len()))
+                    }
+                };
+                map.insert(col.clone(), val);
+            }
+            Ok(serde_json::Value::Object(map))
+        })
+        .map_err(|e| e.to_string())?;
+    let collected: Vec<serde_json::Value> = rows.collect::<Result<Vec<_>, _>>().map_err(|e| e.to_string())?;
+    serde_json::to_string(&collected).map_err(|e| e.to_string())
+}
+
+/// 执行 SQL 语句（INSERT/UPDATE/DELETE/DDL），返回影响行数（字符串）
+#[tauri::command]
+pub fn cmd_sqlite_execute(app: AppHandle, statement: String) -> Result<String, String> {
+    let trimmed = statement.trim().to_uppercase();
+    // 安全门控：禁止 DROP / ALTER / ATTACH / DETACH / CREATE TRIGGER
+    let forbidden = ["DROP ", "ALTER ", "ATTACH ", "DETACH ", "CREATE TRIGGER"];
+    for kw in &forbidden {
+        if trimmed.contains(kw) {
+            return Err(format!("安全门控：禁止 {}", kw.trim()));
+        }
+    }
+    let conn = get_conn(&app)?;
+    // execute_batch 执行所有语句（支持 DDL + 多条），随后 conn.changes() 取最近一次的受影响行数
+    conn.execute_batch(&statement).map_err(|e| e.to_string())?;
+    let affected = conn.changes();
+    Ok(affected.to_string())
+}
+
+/// 获取单个 KV
+#[tauri::command]
+pub fn cmd_sqlite_get_kv(app: AppHandle, key: String) -> Result<String, String> {
+    let conn = get_conn(&app)?;
+    let result: Result<String, _> = conn.query_row(
+        "SELECT value FROM kv_store WHERE key = ?1",
+        params![key],
+        |row| row.get::<_, String>(0),
+    );
+    match result {
+        Ok(v) => Ok(v),
+        Err(rusqlite::Error::QueryReturnedNoRows) => Ok(String::new()),
+        Err(e) => Err(e.to_string()),
+    }
+}
+
+/// 设置 KV（upsert）
+#[tauri::command]
+pub fn cmd_sqlite_set_kv(app: AppHandle, key: String, value: String) -> Result<(), String> {
+    let conn = get_conn(&app)?;
+    let now = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .unwrap_or_default()
+        .as_millis() as i64;
+    conn.execute(
+        "INSERT INTO kv_store(key, value, updated_at) VALUES(?1, ?2, ?3)
+         ON CONFLICT(key) DO UPDATE SET value=excluded.value, updated_at=excluded.updated_at",
+        params![key, value, now],
+    )
+    .map_err(|e| e.to_string())?;
+    Ok(())
+}
+
+/// 删除 KV
+#[tauri::command]
+pub fn cmd_sqlite_delete_kv(app: AppHandle, key: String) -> Result<(), String> {
+    let conn = get_conn(&app)?;
+    conn.execute("DELETE FROM kv_store WHERE key = ?1", params![key])
+        .map_err(|e| e.to_string())?;
+    Ok(())
+}
+
+/// 获取所有 KV（按 key 排序），返回 JSON { key: value, ... }
+#[tauri::command]
+pub fn cmd_sqlite_get_all_kv(app: AppHandle) -> Result<String, String> {
+    let conn = get_conn(&app)?;
+    let mut stmt = conn
+        .prepare("SELECT key, value FROM kv_store ORDER BY key")
+        .map_err(|e| e.to_string())?;
+    let rows = stmt
+        .query_map([], |row| {
+            let k: String = row.get(0)?;
+            let v: String = row.get(1)?;
+            Ok((k, v))
+        })
+        .map_err(|e| e.to_string())?;
+    let mut map = serde_json::Map::new();
+    for r in rows {
+        let (k, v) = r.map_err(|e| e.to_string())?;
+        map.insert(k, serde_json::Value::String(v));
+    }
+    serde_json::to_string(&serde_json::Value::Object(map)).map_err(|e| e.to_string())
+}
+
+/// 备份：复制当前 DB 文件到 app_data_dir/backups/heartflow_YYYYMMDD_HHMMSS.db
+#[tauri::command]
+pub fn cmd_sqlite_backup(app: AppHandle) -> Result<String, String> {
+    let dir = app.path().app_data_dir().map_err(|e| e.to_string())?;
+    let db_path = dir.join(DB_FILE_NAME);
+    if !db_path.exists() {
+        return Err("SQLite 数据库文件不存在".into());
+    }
+    let backup_dir = backup_dir(&app)?;
+    let now = chrono_now_str();
+    let backup_path = backup_dir.join(format!("heartflow_{now}.db"));
+    std::fs::copy(&db_path, &backup_path).map_err(|e| e.to_string())?;
+    Ok(backup_path.to_string_lossy().into_owned())
+}
+
+/// 从备份恢复：复制指定 .db 覆盖当前 DB（原子：先 copy 到 tmp 再 rename）
+#[tauri::command]
+pub fn cmd_sqlite_restore(app: AppHandle, backup_path: String) -> Result<(), String> {
+    let src = PathBuf::from(&backup_path);
+    if !src.exists() {
+        return Err(format!("备份文件不存在: {backup_path}"));
+    }
+    let dir = app.path().app_data_dir().map_err(|e| e.to_string())?;
+    let db_path = dir.join(DB_FILE_NAME);
+    let tmp_path = dir.join(format!("{DB_FILE_NAME}.restore_tmp"));
+    let bak_path = dir.join(format!("{DB_FILE_NAME}.bak"));
+
+    // 1. 当前 DB 备份一份（.bak）
+    if db_path.exists() {
+        std::fs::copy(&db_path, &bak_path).map_err(|e| e.to_string())?;
+    }
+    // 2. 复制备份文件到 tmp
+    std::fs::copy(&src, &tmp_path).map_err(|e| e.to_string())?;
+    // 3. 原子 rename
+    std::fs::rename(&tmp_path, &db_path).map_err(|e| e.to_string())?;
+    Ok(())
+}
+
+/// 当前时间戳字符串，20261019_143052 格式
+fn chrono_now_str() -> String {
+    let t = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .unwrap_or_default()
+        .as_secs();
+    // 用 strftime 风格直接格式化
+    let secs_per_day: u64 = 86_400;
+    let days_since_epoch = t / secs_per_day;
+    let time_of_day = t % secs_per_day;
+    let secs = time_of_day % 60;
+    let mins = (time_of_day / 60) % 60;
+    let hrs = time_of_day / 3600;
+    // 简化：从 1970-01-01 推算（只够近 50 年精度，够备份名用）
+    let (year, month, day) = days_to_ymd(days_since_epoch);
+    format!("{year:04}{month:02}{day:02}_{hrs:02}{mins:02}{secs:02}")
+}
+
+fn days_to_ymd(days: u64) -> (i32, u32, u32) {
+    let mut y: i32 = 1970;
+    let mut remaining = days as i64;
+    // 粗略推算（误差 ±1 天，备份文件名够用）
+    loop {
+        let is_leap = (y % 4 == 0 && y % 100 != 0) || (y % 400 == 0);
+        let year_days = if is_leap { 366 } else { 365 };
+        if remaining >= year_days {
+            remaining -= year_days;
+            y += 1;
+        } else {
+            break;
+        }
+    }
+    let months_days: [i64; 12] = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+    let is_leap = (y % 4 == 0 && y % 100 != 0) || (y % 400 == 0);
+    let mut month = 1u32;
+    for (i, md) in months_days.iter().enumerate() {
+        let mut md = *md;
+        if i == 1 && is_leap { md += 1; }
+        if remaining >= md {
+            remaining -= md;
+            month = (i + 2) as u32;
+        } else {
+            month = (i + 1) as u32;
+            break;
+        }
+    }
+    (y, month, (remaining + 1) as u32)
+}

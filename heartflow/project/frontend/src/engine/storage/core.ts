@@ -6,6 +6,7 @@
 import type { StorageSchema, AppConfig, WorldShellConfig } from '../../types'
 import { ref } from 'vue'
 import { isTauri } from '../../utils/platform'
+import { SQLiteStorageBackend } from './sqlite-backend'
 import { DEFAULT_GESTURE_BINDINGS } from '../../modules/gesture/defaultBindings'
 import {
   encryptEnvelope,
@@ -260,12 +261,39 @@ class EncryptedStorageBackend implements StorageBackend {
 let _inner: StorageBackend | null = null
 let _wrapped: StorageBackend | null = null
 
+/**
+ * Rust 侧 SQLite 后端可用性探测缓存（INCR-596）
+ * null = 未探测；true = Rust 侧 8 个 SQLite command 已注册；false = 不可用
+ */
+let _sqliteAvailable: boolean | null = null
+
+/** 启动时探测 Rust SQLite 后端是否可用（调一次轻量命令） */
+async function detectSqliteAvailable(): Promise<boolean> {
+  if (_sqliteAvailable !== null) return _sqliteAvailable
+  if (!isTauri()) { _sqliteAvailable = false; return false }
+  try {
+    // 动态导入避免循环依赖
+    const { sqliteGetAllKv } = await import('../tauri-bridge')
+    const r = await sqliteGetAllKv()
+    _sqliteAvailable = r.success
+  } catch {
+    _sqliteAvailable = false
+  }
+  return _sqliteAvailable
+}
+
 function getInner(): StorageBackend {
   if (!_inner) {
-    // 蓝图第一层要求：本地文件存储引擎为明文 JSON/Markdown，用户可直接查看编辑。
-    // Tauri 下使用明文 JSON 文件后端（cmd_save_storage / cmd_load_storage）；
-    // Web 环境无 Rust 文件命令，回退到 localStorage。
-    _inner = isTauri() ? new PlaintextFileStorageBackend() : new LocalStorageBackend()
+    // INCR-596：Tauri 端优先走 Rust SQLite（已注册 8 command），
+    // 不可用时回退明文 JSON（cmd_save_storage / cmd_load_storage）。
+    // Web 端无 Rust 命令，始终 localStorage。
+    if (isTauri() && _sqliteAvailable) {
+      _inner = new SQLiteStorageBackend()
+    } else if (isTauri()) {
+      _inner = new PlaintextFileStorageBackend()
+    } else {
+      _inner = new LocalStorageBackend()
+    }
   }
   return _inner
 }
@@ -738,6 +766,8 @@ export async function flushStorage(): Promise<void> {
 
 /** 初始化存储（应用启动时调用） */
 export async function initStorage(): Promise<void> {
+  // INCR-596：先探测 Rust SQLite 后端是否可用，让 getInner() 选对分支
+  await detectSqliteAvailable()
   const backend = getBackend()
   // 先预热底层，填 _rawCache（含原始磁盘字符串）
   await backend.init?.()

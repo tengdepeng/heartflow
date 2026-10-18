@@ -17,6 +17,7 @@ use tauri_plugin_deep_link::DeepLinkExt;
 #[cfg(desktop)]
 use tauri_plugin_autostart::MacosLauncher;
 
+mod storage;
 mod touchpoints;
 #[cfg(desktop)]
 mod shortcuts;
@@ -713,6 +714,19 @@ pub fn run() {
             cmd_load_storage,
             cmd_save_storage,
             cmd_clear_storage,
+            // ============================================================
+            // INCR-596：SQLite 存储引擎 8 条命令
+            // 前端 storage/sqlite-backend.ts 已实现 StorageBackend 接口，
+            // 本处为其补齐 Rust 侧真实实现。Tauri 桌面端接通后替代单文件 JSON。
+            // ============================================================
+            storage::cmd_sqlite_query,
+            storage::cmd_sqlite_execute,
+            storage::cmd_sqlite_get_kv,
+            storage::cmd_sqlite_set_kv,
+            storage::cmd_sqlite_delete_kv,
+            storage::cmd_sqlite_get_all_kv,
+            storage::cmd_sqlite_backup,
+            storage::cmd_sqlite_restore,
             // 桌面快捷方式（仅 Windows 桌面端可用，移动端命令不存在）
             // ⚠️ mod shortcuts 被 #[cfg(desktop)] 门控（lib.rs:17），移动端编译该模块不存在，
             //    故这四条命令必须同步门控，否则 Android 构建 E0433 use of unresolved module。

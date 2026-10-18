@@ -20,6 +20,9 @@ serde_json = "1"
 tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "sync"] }
 axum = { version = "0.7" }
 rand = "0.8"
+# SQLite 本地数据库（INCR-596）：bundled 特征自动编译 libsqlite3，
+# 避免离线 cargo 无法下载预编译二进制。Rust 侧替代前端单文件 JSON 主存储。
+rusqlite = { version = "0.31", features = ["bundled"] }
 tauri-plugin-shell = "2"
 # 系统通知（跨桌面+移动）：镜我 P0-3 简化版 / 守护室睡眠提醒 / 思绪书房摘录推送
 tauri-plugin-notification = "2"
