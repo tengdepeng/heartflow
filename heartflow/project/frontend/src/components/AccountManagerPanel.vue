@@ -159,6 +159,7 @@ function doTransfer(): void {
   .amp-input,
   .amp-select,
   .amp-btn { width: 100%; min-width: 0; box-sizing: border-box; }
+  .amp-row { flex-wrap: wrap; }
 }
 .amp-list { list-style: none; padding: 0; margin: 8px 0; }
 .amp-row {
