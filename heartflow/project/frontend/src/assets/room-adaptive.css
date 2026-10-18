@@ -236,6 +236,45 @@
   }
 }
 
+/* ---- 11. :active 触觉反馈 + iOS 长按菜单禁除 ----
+   借鉴第 9/10 节的「移动端全局 @media ≤640px」模式。
+   移动端没有 hover，但按钮被按住时应有视觉反馈（scale + opacity）。
+   -webkit-touch-callout 禁止 iOS 长按图片/链接弹出系统级菜单。
+   零逻辑改动、零文件依赖、全局生效。                                    */
+@media (max-width: 640px) {
+  /* 按钮按下反馈：scale 收缩 + 轻微透明 — 模拟实体按键触感 */
+  button:active:not(:disabled),
+  [role="button"]:active:not([aria-disabled="true"]),
+  a:active {
+    transform: scale(0.95);
+    opacity: 0.85;
+  }
+  /* iOS 禁止长按弹出拷贝/分享菜单（链接/图片） */
+  img {
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  a {
+    -webkit-touch-callout: none;
+  }
+}
+
+/* ---- 12. font-size ≥16px 工具类：iOS Auto-Zoom Bug 根治 ----
+   iOS Safari + Android Chrome 点击 input/select/textarea 时，
+   若 font-size < 16px，自动 zoom in 整个页面且无法恢复。
+   借鉴 .hf-touch-target 的显式标记模式：给容器加 class="hf-input-safe"，
+   其子输入元素自动 font-size: 16px。全局 html 级也强制兜底。
+   设计原则：只在移动端 @media ≤640px 生效，桌面端零影响。           */
+@media (max-width: 640px) {
+  /* 全局兜底：任何未被 .hf-input-safe 包裹的输入元素也强制 ≥16px */
+  input,
+  textarea,
+  select {
+    font-size: 16px !important;
+  }
+}
+
 /* ---- 进房间交互 #3：移动端进房间位移收敛 30→16px ----
    基值在 animations.css 的 .light-gate-*-enter-from（桌面 30px 不变）。
    手机屏 30px 位移过冲，≤640px 收敛为 16px。
