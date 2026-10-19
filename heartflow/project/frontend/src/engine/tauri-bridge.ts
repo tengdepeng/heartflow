@@ -550,3 +550,194 @@ export async function decryptWithPassphraseRust(
     return { success: false, error: message }
   }
 }
+
+// ============================================================
+// INCR-603：窗口感知 + 粘贴板 + 拖放辅助 bridge（前端消费补全）
+// ============================================================
+
+/** 窗口信息（字段名与 Rust cmd_list_windows JSON 对齐） */
+export interface WindowInfo {
+  label: string
+  title: string
+  visible: boolean
+  focused: boolean
+  width: number
+  height: number
+  x: number
+  y: number
+  is_decorated: boolean
+}
+
+/** 拖放文件信息 */
+export interface DroppedFileInfo {
+  name: string
+  path: string
+  size: number | null
+}
+
+/** 列出所有窗口 */
+export async function listWindows(): Promise<CommandResult<WindowInfo[]>> {
+  const invoke = await getInvoke()
+  if (!invoke) return { success: false, error: 'Not running in Tauri environment' }
+  try {
+    const raw = await invoke<string>('cmd_list_windows')
+    const parsed = JSON.parse(raw) as WindowInfo[]
+    return { success: true, data: parsed }
+  } catch (e) {
+    const message = e instanceof Error ? e.message : String(e)
+    return { success: false, error: message }
+  }
+}
+
+/** 获取主窗状态 */
+export async function getMainWindowState(): Promise<CommandResult<WindowInfo>> {
+  const invoke = await getInvoke()
+  if (!invoke) return { success: false, error: 'Not running in Tauri environment' }
+  try {
+    const raw = await invoke<string>('cmd_get_main_window_state')
+    return { success: true, data: JSON.parse(raw) }
+  } catch (e) {
+    const message = e instanceof Error ? e.message : String(e)
+    return { success: false, error: message }
+  }
+}
+
+/** 聚焦指定窗口 */
+export async function focusWindow(label: string): Promise<CommandResult<void>> {
+  return safeInvoke<void>('cmd_focus_window', { label })
+}
+
+/** 隐藏指定窗口 */
+export async function hideWindow(label: string): Promise<CommandResult<void>> {
+  return safeInvoke<void>('cmd_hide_window', { label })
+}
+
+/** 显示指定窗口 */
+export async function showWindow(label: string): Promise<CommandResult<void>> {
+  return safeInvoke<void>('cmd_show_window', { label })
+}
+
+/** 读取粘贴板（Tauri 2 Rust 侧无原生粘贴板 API，降级前端 navigator.clipboard） */
+export async function readClipboard(): Promise<CommandResult<string>> {
+  try {
+    const text = await navigator.clipboard.readText()
+    return { success: true, data: text }
+  } catch (e) {
+    const message = e instanceof Error ? e.message : String(e)
+    return { success: false, error: message }
+  }
+}
+
+/** 写入粘贴板 */
+export async function writeClipboard(text: string): Promise<CommandResult<void>> {
+  try {
+    await navigator.clipboard.writeText(text)
+    return { success: true }
+  } catch (e) {
+    const message = e instanceof Error ? e.message : String(e)
+    return { success: false, error: message }
+  }
+}
+
+/** 展开前端拖放事件传来的路径列表 → 带 size 的结构化 JSON */
+export async function listDroppedFiles(
+  paths: string[],
+): Promise<CommandResult<DroppedFileInfo[]>> {
+  const invoke = await getInvoke()
+  if (!invoke) return { success: false, error: 'Not running in Tauri environment' }
+  try {
+    const raw = await invoke<string>('cmd_list_dropped_files', { paths })
+    const parsed = JSON.parse(raw) as DroppedFileInfo[]
+    return { success: true, data: parsed }
+  } catch (e) {
+    const message = e instanceof Error ? e.message : String(e)
+    return { success: false, error: message }
+  }
+}
+
+// ============================================================
+// INCR-604：窗口焦点查询 + 焦点变化事件监听
+// ============================================================
+
+export interface WindowFocusState {
+  focused: boolean
+  focused_label: string | null
+}
+
+/** 查询当前哪个窗口在前台 */
+export async function getWindowFocusState(): Promise<CommandResult<WindowFocusState>> {
+  const invoke = await getInvoke()
+  if (!invoke) return { success: false, error: 'Not running in Tauri environment' }
+  try {
+    const raw = await invoke<string>('cmd_get_window_focus_state')
+    return { success: true, data: JSON.parse(raw) }
+  } catch (e) {
+    const message = e instanceof Error ? e.message : String(e)
+    return { success: false, error: message }
+  }
+}
+
+/** 注册 window-focus-change 事件监听（Rust 侧 Focused 事件 emit 来的）
+ *  返回取消订阅函数 */
+export async function onWindowFocusChange(
+  handler: (payload: { label: string; focused: boolean }) => void,
+): Promise<() => void> {
+  try {
+    const mod = await import('@tauri-apps/api/event')
+    const unlisten = await mod.listen<{ label: string; focused: boolean }>(
+      'window-focus-change',
+      (e) => handler(e.payload),
+    )
+    return unlisten
+  } catch {
+    // 非 Tauri 环境：返回空取消函数
+    return () => {}
+  }
+}
+
+// ============================================================
+// INCR-607：本地 API 网关控制
+// ============================================================
+
+export interface ApiGatewayStartResult {
+  port: number
+  token: string
+  endpoints: string[]
+}
+
+/** 启动本地 API 网关（默认 127.0.0.1:8765） */
+export async function startApiGateway(
+  token: string,
+  port?: number,
+): Promise<CommandResult<ApiGatewayStartResult>> {
+  const invoke = await getInvoke()
+  if (!invoke) return { success: false, error: 'Not running in Tauri environment' }
+  try {
+    const raw = await invoke<string>('cmd_start_api_gateway', { port, token })
+    // Rust 返回的 JSON 把 token 脱敏了（***），但前端调用者已有 token 原文
+    return { success: true, data: JSON.parse(raw) }
+  } catch (e) {
+    const message = e instanceof Error ? e.message : String(e)
+    return { success: false, error: message }
+  }
+}
+
+/** 停止 API 网关 */
+export async function stopApiGateway(): Promise<CommandResult<void>> {
+  return safeInvoke<void>('cmd_stop_api_gateway')
+}
+
+/** 查询 API 网关状态 */
+export async function getApiGatewayStatus(): Promise<
+  CommandResult<{ running: boolean; port?: number }>
+> {
+  const invoke = await getInvoke()
+  if (!invoke) return { success: false, error: 'Not running in Tauri environment' }
+  try {
+    const raw = await invoke<string>('cmd_api_gateway_status')
+    return { success: true, data: JSON.parse(raw) }
+  } catch (e) {
+    const message = e instanceof Error ? e.message : String(e)
+    return { success: false, error: message }
+  }
+}

@@ -9,14 +9,14 @@
     <!-- 记录表单 -->
     <div class="sp-form">
       <div class="sp-chips">
-        <button
+        <BaseBadge
           v-for="p in presets"
           :key="p"
-          class="sp-chip"
-          :class="{ 'is-on': selected.includes(p) }"
-          type="button"
+          variant="pill"
+          tone="accent"
+          :active="selected.includes(p)"
           @click="togglePreset(p)"
-        >{{ p }}</button>
+        >{{ p }}</BaseBadge>
       </div>
       <div class="sp-custom-row">
         <input
@@ -131,6 +131,7 @@
 
 <script setup lang="ts">
 import { computed, ref } from 'vue'
+import BaseBadge from './ui/BaseBadge.vue'
 import type { CycleSample } from '../modules/body'
 import {
   SYMPTOM_PRESETS,
@@ -240,23 +241,7 @@ function submit() {
   gap: 6px;
   margin-bottom: 10px;
 }
-.sp-chip {
-  padding: 4px 10px;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: transparent;
-  color: inherit;
-  font-size: 12px;
-  font-family: inherit;
-  cursor: pointer;
-  transition: background 0.2s, border-color 0.2s, color 0.2s;
-}
-.sp-chip:hover { border-color: rgba(200, 162, 74, 0.4); }
-.sp-chip.is-on {
-  border-color: rgba(200, 162, 74, 0.6);
-  background: rgba(200, 162, 74, 0.16);
-  color: #e6c878;
-}
+/* .sp-chip 旧手写样式已迁移到 BaseBadge 组件 */
 .sp-custom-row {
   display: flex;
   gap: 8px;

@@ -10,19 +10,22 @@
     <div class="mp-form">
       <div class="mp-form-row">
         <input v-model="nameInput" class="mp-input mp-input-name" placeholder="药品 / 补剂名称…" aria-label="名称" />
-        <select v-model="kind" class="mp-select" aria-label="类型">
-          <option value="medication">药品</option>
-          <option value="supplement">补剂</option>
-        </select>
+        <BaseSelect
+          v-model="kind"
+          class="mp-select-wrap"
+          :options="kindOptions"
+          aria-label="类型"
+        />
       </div>
       <div class="mp-form-row">
         <input v-model.number="amountInput" type="number" min="0" step="0.5" class="mp-input mp-input-num" placeholder="单次剂量" aria-label="剂量" />
         <input v-model="unitInput" class="mp-input mp-input-unit" placeholder="单位(片/粒/ml)" aria-label="单位" />
-        <select v-model="frequency" class="mp-select mp-select-freq" aria-label="频率">
-          <option value="daily">每日</option>
-          <option value="weekly">每周</option>
-          <option value="asNeeded">按需</option>
-        </select>
+        <BaseSelect
+          v-model="frequency"
+          class="mp-select-wrap"
+          :options="freqOptions"
+          aria-label="频率"
+        />
       </div>
       <div class="mp-form-row" v-if="frequency !== 'asNeeded'">
         <input v-model="timesText" class="mp-input mp-input-times" placeholder="服药时点，如 08:00, 20:00" aria-label="服药时点" />
@@ -151,10 +154,13 @@
             @click="seSeverity = s"
           >{{ SEV_META[s].label }}</button>
         </div>
-        <select v-model="seItemId" class="mp-select" aria-label="关联条目">
-          <option value="">不关联条目</option>
-          <option v-for="it in itemsList" :key="it.id" :value="it.id">{{ it.name }}</option>
-        </select>
+        <BaseSelect
+          v-model="seItemId"
+          class="mp-select-wrap"
+          :options="seItemOptions"
+          placeholder="不关联条目"
+          aria-label="关联条目"
+        />
         <button class="mp-submit" type="button" :disabled="!canSubmitSe" @click="submitSideEffect">记录</button>
       </div>
 
@@ -176,6 +182,7 @@
 
 <script setup lang="ts">
 import { computed, ref } from 'vue'
+import BaseSelect from './ui/BaseSelect.vue'
 import type { MedicationItem, MedicationDose, SideEffectLog, MedicationItemInput } from '../modules/body'
 import {
   MEDICATION_KIND_META,
@@ -235,6 +242,22 @@ const startDate = ref(getLocalDateKey())
 const endDate = ref('')
 
 const canAddItem = computed(() => nameInput.value.trim().length > 0)
+
+// BaseSelect options（从 MEDICATION_KIND_META / MEDICATION_FREQUENCY_META 取标签）
+const kindOptions = computed(() => [
+  { value: 'medication', label: '药品' },
+  { value: 'supplement', label: '补剂' },
+])
+const freqOptions = computed(() => [
+  { value: 'daily', label: '每日' },
+  { value: 'weekly', label: '每周' },
+  { value: 'asNeeded', label: '按需' },
+])
+// 副作用关联条目下拉：空选项 + itemsList 映射
+const seItemOptions = computed(() => [
+  { value: '', label: '不关联条目' },
+  ...itemsList.value.map((it) => ({ value: it.id, label: it.name })),
+])
 
 function toggleWeekday(i: number) {
   const idx = weekdays.value.indexOf(i)
@@ -392,16 +415,10 @@ function syncReminders() {
 .mp-input-unit { width: 96px; }
 .mp-input-times { flex: 1; min-width: 140px; }
 .mp-input-date { width: 130px; }
-.mp-select {
-  padding: 5px 8px;
-  border-radius: 8px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(255, 255, 255, 0.05);
-  color: inherit;
-  font-size: 12px;
-  font-family: inherit;
-  outline: none;
-  cursor: pointer;
+/* .mp-select 旧手写样式已迁移到 BaseSelect 组件；用 .mp-select-wrap 控制 flex 行为 */
+.mp-select-wrap {
+  flex: 0 0 auto;
+  min-width: 90px;
 }
 .mp-date-field {
   display: flex;
