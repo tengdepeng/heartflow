@@ -126,6 +126,14 @@ export { dominantType, dateKeyOf, buildYearPixels, pixelMonthLabels } from './em
 export type { YearPixel, YearPixelStats } from './emotion-year-pixels'
 export { EMOTION_VALENCE } from './types'
 
+// INCR-557：温和状态自评（非诊断、必挂安全岛）
+export {
+  SELF_CHECK_ITEMS,
+  scoreSelfCheck,
+  topConcernItem,
+} from './emotion-self-check'
+export type { SelfCheckItem, SelfCheckResult } from './emotion-self-check'
+
 // INCR-552：情绪粒度 / 心情格（对标 How We Feel Mood Meter，叠加维度，花朵体系零破坏）
 export {
   EMOTION_FINE_WORDS,
