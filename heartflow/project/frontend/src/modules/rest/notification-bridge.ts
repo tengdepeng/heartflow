@@ -8,6 +8,7 @@ import { storage } from '@/engine/storage'
 import { getLocalDateKey } from '../../utils/time'
 import { emitOsNotification } from '@/engine/os-notification'
 import type { RestReminder } from './rest-advanced'
+import { isNowSilent, DEFAULT_SILENT_EXEMPTION, type SilentHours } from '../touchpoints/touch-channels'
 
 // ---- 通知偏好类型 ----
 
@@ -189,23 +190,21 @@ export function useRestNotificationBridge() {
 
   // ---- 静默时段检查 ----
 
-  /** 检查当前是否在静默时段 */
+  /**
+   * 检查当前是否在静默时段 —— INCR-676 架构统一
+   * 委托给 isNowSilent（touch-channels.ts 单一事实来源），
+   * 消除重复的跨午夜/排他上界判断逻辑；rest 模块保留 HH:mm preference
+   * 只作为 SilentHours.startHour/endHour 的来源
+   */
   function isInQuietHours(): boolean {
-    const now = new Date()
-    const currentMinutes = now.getHours() * 60 + now.getMinutes()
-
-    const [startH, startM] = preference.value.quietHoursStart.split(':').map(Number)
-    const [endH, endM] = preference.value.quietHoursEnd.split(':').map(Number)
-    const startMinutes = startH * 60 + startM
-    const endMinutes = endH * 60 + endM
-
-    if (startMinutes <= endMinutes) {
-      // 同一天内（如 22:00-08:00 不适用）
-      return currentMinutes >= startMinutes && currentMinutes < endMinutes
-    } else {
-      // 跨天（如 22:00-08:00）
-      return currentMinutes >= startMinutes || currentMinutes < endMinutes
+    const [startH] = preference.value.quietHoursStart.split(':').map(Number)
+    const [endH] = preference.value.quietHoursEnd.split(':').map(Number)
+    const silentHours: SilentHours = {
+      enabled: true,
+      startHour: startH,
+      endHour: endH,
     }
+    return isNowSilent(silentHours, DEFAULT_SILENT_EXEMPTION)
   }
 
   // ---- 每日计数重置 ----

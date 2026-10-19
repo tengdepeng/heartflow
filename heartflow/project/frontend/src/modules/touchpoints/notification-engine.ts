@@ -1,10 +1,26 @@
 // ============================================================
 // 殿堂触角 · 通知引擎
 // 系统通知、定时提醒、智能推送、通知历史
+//
+// INCR-676 增量：
+//   1. mapNotifChannelToTouchChannel() —— NotificationChannel → TouchChannel 桥接
+//   2. canTriggerRule() 内部改为 checkTouchGuard（架构级硬闸门），消除 isInQuietHours 重复静默
+//   3. NotificationPreferences 加 silencedRules + silencedTypes 字段（永久沉默）
+//   4. dismiss() 加 permanent 参数 + dismissAll() / clearHistory()
+//   5. triggerRule() 触发前检查永久沉默
+//   6. canTriggerRule() / triggerRule() 内部静默逻辑委托给 isNowSilent（消除重复）
 // ============================================================
 
 import { ref, computed } from 'vue'
 import { storage } from '../../engine/storage'
+import {
+  checkTouchGuard,
+  isNowSilent,
+  loadAllChannelCaps,
+  DEFAULT_SILENT_HOURS,
+  DEFAULT_SILENT_EXEMPTION,
+  type TouchChannel,
+} from './touch-channels'
 
 // ============================================================
 // 类型定义
@@ -72,9 +88,9 @@ export interface NotificationRule {
 export interface NotificationPreferences {
   /** 是否启用通知 */
   enabled: boolean
-  /** 免打扰开始时间（HH:mm） */
+  /** 免打扰开始时间（HH:mm）——已废弃，统一使用架构层 DEFAULT_SILENT_HOURS */
   quietStart: string
-  /** 免打扰结束时间（HH:mm） */
+  /** 免打扰结束时间（HH:mm）——已废弃 */
   quietEnd: string
   /** 禁用的渠道 */
   disabledChannels: NotificationChannel[]
@@ -82,6 +98,10 @@ export interface NotificationPreferences {
   maxNotifications: number
   /** 通知保留天数 */
   retentionDays: number
+  /** INCR-676：永久沉默的规则 ID 列表（dismiss 时标记，triggerRule 时检查） */
+  silencedRules: string[]
+  /** INCR-676：永久沉默的通知类型 */
+  silencedTypes: NotificationType[]
 }
 
 /** 通知统计 */
@@ -114,11 +134,32 @@ export const NOTIFICATION_PRIORITY_META: Record<NotificationPriority, { label: s
 /** 默认通知偏好 */
 export const DEFAULT_NOTIFICATION_PREFERENCES: NotificationPreferences = {
   enabled: false,
-  quietStart: '22:00',
+  quietStart: '22:00',   // 已废弃，保留兼容旧数据
   quietEnd: '07:00',
   disabledChannels: [],
   maxNotifications: 100,
   retentionDays: 30,
+  silencedRules: [],
+  silencedTypes: [],
+}
+
+// ============================================================
+// INCR-676 · 架构级桥接
+// ============================================================
+
+/**
+ * NotificationChannel → TouchChannel 桥接
+ * notification-engine 历史上定义了 4 种渠道（widget/glow/floating/log），
+ * touch-channels 统一管道定义了 7 种——这里做 1:1 或降级映射
+ */
+export function mapNotifChannelToTouchChannel(ch: NotificationChannel): TouchChannel {
+  switch (ch) {
+    case 'widget': return 'widget'
+    case 'glow': return 'glow'
+    case 'floating': return 'in-app-floating'
+    case 'log': return 'in-app-banner'
+    default: return 'in-app-banner'
+  }
 }
 
 /** 预设通知规则 */
@@ -222,7 +263,14 @@ export function useNotificationEngine() {
     try {
       const raw = storage.getKV<string>(NOTIFICATION_PREFS_KEY, '')
       if (!raw) return { ...DEFAULT_NOTIFICATION_PREFERENCES }
-      return { ...DEFAULT_NOTIFICATION_PREFERENCES, ...JSON.parse(raw) }
+      const parsed = JSON.parse(raw)
+      // 补全新增字段（兼容旧数据）
+      return {
+        ...DEFAULT_NOTIFICATION_PREFERENCES,
+        ...parsed,
+        silencedRules: parsed.silencedRules ?? [],
+        silencedTypes: parsed.silencedTypes ?? [],
+      }
     } catch { return { ...DEFAULT_NOTIFICATION_PREFERENCES } }
   }
 
@@ -332,12 +380,79 @@ export function useNotificationEngine() {
   }
 
   /** 关闭通知 */
-  function dismiss(notificationId: string): boolean {
+  function dismiss(notificationId: string, options?: { permanent?: boolean; ruleId?: string; type?: NotificationType }): boolean {
     const notification = notifications.value.find(n => n.id === notificationId)
     if (!notification) return false
     notification.dismissed = true
+
+    // INCR-676：永久沉默选项
+    if (options?.permanent) {
+      // 优先使用调用方传入的 ruleId/type，否则从 notification.metadata 取
+      const ruleId = options.ruleId ?? (notification.metadata?.ruleId as string | undefined)
+      const type = options.type ?? notification.type
+      if (ruleId && !preferences.value.silencedRules.includes(ruleId)) {
+        preferences.value.silencedRules.push(ruleId)
+      }
+      if (type && !preferences.value.silencedTypes.includes(type)) {
+        preferences.value.silencedTypes.push(type)
+      }
+      savePreferences()
+    }
+
     saveNotifications()
     return true
+  }
+
+  /** INCR-676：永久沉默指定规则（不依赖 dismiss 动作） */
+  function silenceRule(ruleId: string): boolean {
+    if (preferences.value.silencedRules.includes(ruleId)) return false
+    preferences.value.silencedRules.push(ruleId)
+    savePreferences()
+    return true
+  }
+
+  /** INCR-676：取消规则永久沉默 */
+  function unsilenceRule(ruleId: string): boolean {
+    const idx = preferences.value.silencedRules.indexOf(ruleId)
+    if (idx === -1) return false
+    preferences.value.silencedRules.splice(idx, 1)
+    savePreferences()
+    return true
+  }
+
+  /** INCR-676：永久沉默指定通知类型 */
+  function silenceType(type: NotificationType): boolean {
+    if (preferences.value.silencedTypes.includes(type)) return false
+    preferences.value.silencedTypes.push(type)
+    savePreferences()
+    return true
+  }
+
+  /** INCR-676：取消类型永久沉默 */
+  function unsilenceType(type: NotificationType): boolean {
+    const idx = preferences.value.silencedTypes.indexOf(type)
+    if (idx === -1) return false
+    preferences.value.silencedTypes.splice(idx, 1)
+    savePreferences()
+    return true
+  }
+
+  /** INCR-676：关闭所有未关闭的通知 */
+  function dismissAll(): number {
+    let count = 0
+    for (const n of notifications.value) {
+      if (!n.dismissed) { n.dismissed = true; count++ }
+    }
+    if (count > 0) saveNotifications()
+    return count
+  }
+
+  /** INCR-676：清除全部历史通知 */
+  function clearHistory(): number {
+    const count = notifications.value.length
+    notifications.value = []
+    saveNotifications()
+    return count
   }
 
   /** 清理过期通知 */
@@ -378,23 +493,47 @@ export function useNotificationEngine() {
     return rule.enabled
   }
 
-  /** 检查规则是否可以触发 */
-  function canTriggerRule(rule: NotificationRule): boolean {
-    if (!rule.enabled) return false
-    if (!preferences.value.enabled) return false
+  /**
+   * 检查规则是否可以触发（INCR-676 改造）
+   * - 内部调用 checkTouchGuard 架构级硬闸门
+   * - 消除 isInQuietHours 重复静默实现（委托给 isNowSilent + DEFAULT_SILENT_HOURS）
+   * - 检查永久沉默（silencedRules / silencedTypes）
+   */
+  function canTriggerRule(rule: NotificationRule): { ok: boolean; reason?: string } {
+    // 1. 规则自身开关
+    if (!rule.enabled) return { ok: false, reason: 'rule_disabled' }
+    // 2. 引擎总开关
+    if (!preferences.value.enabled) return { ok: false, reason: 'engine_disabled' }
+    // 3. 冷却
     if (rule.lastTriggeredAt) {
       const cooldownMs = rule.cooldownMinutes * 60 * 1000
-      if (Date.now() - new Date(rule.lastTriggeredAt).getTime() < cooldownMs) return false
+      if (Date.now() - new Date(rule.lastTriggeredAt).getTime() < cooldownMs) return { ok: false, reason: 'cooldown' }
     }
-    // 检查免打扰
-    if (isInQuietHours()) return false
-    return true
+    // 4. INCR-676：永久沉默（规则级别）
+    if (preferences.value.silencedRules.includes(rule.id)) return { ok: false, reason: 'rule_permanently_silenced' }
+    // 5. INCR-676：永久沉默（类型级别）
+    if (preferences.value.silencedTypes.includes(rule.type)) return { ok: false, reason: 'type_permanently_silenced' }
+
+    // 6. 架构级硬闸门（静默 → 能力位 → 安息日 → 宪法）
+    const touchChannel = mapNotifChannelToTouchChannel(rule.template.channel)
+    const guard = checkTouchGuard({
+      channel: touchChannel,
+      capsSnapshot: loadAllChannelCaps(),
+      silentHours: DEFAULT_SILENT_HOURS,
+      silentExemption: DEFAULT_SILENT_EXEMPTION,
+    })
+    if (!guard.ok) return { ok: false, reason: guard.reason }
+
+    return { ok: true }
   }
 
   /** 触发规则 */
   function triggerRule(ruleId: string, context?: Record<string, string | number>): Notification | null {
     const rule = rules.value.find(r => r.id === ruleId)
-    if (!rule || !canTriggerRule(rule)) return null
+    if (!rule) return null
+
+    const check = canTriggerRule(rule)
+    if (!check.ok) return null
 
     let title = rule.template.title
     let message = rule.template.message
@@ -411,6 +550,7 @@ export function useNotificationEngine() {
     return send(rule.type, title, message, {
       icon: rule.template.icon,
       channel: rule.template.channel,
+      metadata: { ruleId }, // INCR-676：把 ruleId 存入 metadata，dismiss 时可读取
     })
   }
 
@@ -422,18 +562,13 @@ export function useNotificationEngine() {
     savePreferences()
   }
 
-  /** 检查是否在免打扰时段 */
+  /**
+   * 检查是否在免打扰时段 —— INCR-676 改造
+   * 内部委托给 isNowSilent（架构层单一事实来源），消除重复静默实现
+   * 保留此方法签名供旧调用方兼容
+   */
   function isInQuietHours(): boolean {
-    const now = new Date()
-    const currentMinutes = now.getHours() * 60 + now.getMinutes()
-    const [startH, startM] = preferences.value.quietStart.split(':').map(Number)
-    const [endH, endM] = preferences.value.quietEnd.split(':').map(Number)
-    const startMinutes = startH * 60 + startM
-    const endMinutes = endH * 60 + endM
-    if (startMinutes <= endMinutes) {
-      return currentMinutes >= startMinutes && currentMinutes < endMinutes
-    }
-    return currentMinutes >= startMinutes || currentMinutes < endMinutes
+    return isNowSilent(DEFAULT_SILENT_HOURS, DEFAULT_SILENT_EXEMPTION)
   }
 
   return {
@@ -453,6 +588,8 @@ export function useNotificationEngine() {
     markAsRead,
     markAllAsRead,
     dismiss,
+    dismissAll,
+    clearHistory,
     cleanupExpired,
     cleanupOld,
 
@@ -465,5 +602,11 @@ export function useNotificationEngine() {
     // 偏好管理
     updatePreferences,
     isInQuietHours,
+
+    // INCR-676 新增：永久沉默
+    silenceRule,
+    unsilenceRule,
+    silenceType,
+    unsilenceType,
   }
 }
