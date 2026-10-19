@@ -9,13 +9,25 @@
 //   - touch-analytics recordFeedback → computeRuleAcceptanceStats → generateGentleInsight
 // ============================================================
 
-import { describe, it, expect, beforeEach } from 'vitest'
+import { describe, it, expect, beforeEach, vi } from 'vitest'
 import { buildDynamicGreeting } from '../greeting-engine'
 import { mapNotifChannelToTouchChannel } from '../notification-engine'
 import type { NotificationChannel } from '../notification-engine'
 import type { TouchChannel } from '../touch-channels'
 import { useTouchAnalytics } from '../touch-analytics'
 import type { TouchFeedbackAction } from '../touch-analytics'
+import { useGlowEngine } from '../glow-engine'
+import { checkTouchGuard, isNowSilent, loadAllChannelCaps, saveChannelCap } from '../touch-channels'
+
+// 给需要 storage 的 composable mock storage
+vi.mock('../../engine/storage', () => ({
+  storage: {
+    getKV: vi.fn(() => null),
+    setKV: vi.fn(),
+    hasKV: vi.fn(() => false),
+    deleteKV: vi.fn(),
+  },
+}))
 
 // ============================================================
 // buildDynamicGreeting 纯函数测试（INCR-675）
@@ -194,5 +206,146 @@ describe('touch-analytics · 反馈追踪 + 温和洞察', () => {
     expect(ta.computeRuleAcceptanceStats().length).toBe(1)
     ta.clearFeedback()
     expect(ta.computeRuleAcceptanceStats().length).toBe(0)
+  })
+})
+
+// ============================================================
+// glow-engine · canShowNow 守卫全路径（INCR-674）
+// ============================================================
+
+describe('glow-engine · canShowNow 守卫全路径', () => {
+  let ge: ReturnType<typeof useGlowEngine>
+
+  beforeEach(() => {
+    vi.clearAllMocks()
+    saveChannelCap('glow', true)
+    ge = useGlowEngine()
+  })
+
+  it('canShowNow 引擎 disabled → reason=disabled', () => {
+    ge.updateConfig({ enabled: false })
+    const r = ge.canShowNow()
+    expect(r.ok).toBe(false)
+    expect(r.reason).toBe('disabled')
+  })
+
+  it('canShowNow 静默时段 → reason=silent_hours', () => {
+    ge.updateConfig({ enabled: true, scheduleStart: '00:00', scheduleEnd: '23:59' })
+    vi.useFakeTimers().setSystemTime(new Date(2026, 9, 20, 1, 0)) // 01:00 在静默
+    expect(ge.canShowNow().reason).toBe('silent_hours')
+    vi.useRealTimers()
+  })
+
+  it('canShowNow outside schedule → reason=outside_schedule', () => {
+    ge.updateConfig({ enabled: true, scheduleStart: '10:00', scheduleEnd: '11:00' })
+    vi.useFakeTimers().setSystemTime(new Date(2026, 9, 20, 15, 0))
+    const r = ge.canShowNow()
+    expect(r.ok).toBe(false)
+    expect(r.reason).toBe('outside_schedule')
+    vi.useRealTimers()
+  })
+
+  it('canShowNow 能力位关 → reason=channel_disabled', () => {
+    ge.updateConfig({ enabled: true, scheduleStart: '00:00', scheduleEnd: '23:59' })
+    saveChannelCap('glow', false)
+    vi.useFakeTimers().setSystemTime(new Date(2026, 9, 20, 15, 0))
+    const r = ge.canShowNow()
+    expect(r.ok).toBe(false)
+    expect(r.reason).toBe('channel_disabled')
+    vi.useRealTimers()
+  })
+
+  it('canShowNow 全过闸 → ok=true', () => {
+    ge.updateConfig({ enabled: true, scheduleStart: '00:00', scheduleEnd: '23:59' })
+    saveChannelCap('glow', true)
+    vi.useFakeTimers().setSystemTime(new Date(2026, 9, 20, 15, 0))
+    const r = ge.canShowNow()
+    expect(r.ok).toBe(true)
+    vi.useRealTimers()
+  })
+})
+
+// ============================================================
+// notification-engine · canTriggerRule 守卫全路径（INCR-676）
+// ============================================================
+
+describe('notification-engine · canTriggerRule 守卫全路径（架构级 checkTouchGuard）', () => {
+  beforeEach(() => {
+    vi.clearAllMocks()
+    vi.useFakeTimers().setSystemTime(new Date(2026, 9, 20, 15, 0)) // 15:00 非静默
+  })
+
+  afterEach(() => { vi.useRealTimers() })
+
+  it('架构级：静默时段 → reason=silent_hours', () => {
+    vi.useFakeTimers().setSystemTime(new Date(2026, 9, 20, 23, 30))
+    saveChannelCap('glow', true)
+    const guard = checkTouchGuard({
+      channel: 'glow',
+      capsSnapshot: loadAllChannelCaps(),
+      silentHours: { enabled: true, startHour: 23, endHour: 8 },
+      silentExemption: { weekendExempt: false, holidayExempt: false, customDays: [] },
+    })
+    expect(guard.ok).toBe(false)
+    expect(guard.reason).toBe('silent_hours')
+  })
+
+  it('架构级：能力位关 → reason=channel_disabled', () => {
+    saveChannelCap('glow', false)
+    const guard = checkTouchGuard({
+      channel: 'glow',
+      capsSnapshot: loadAllChannelCaps(),
+      silentHours: { enabled: true, startHour: 23, endHour: 8 },
+      silentExemption: { weekendExempt: false, holidayExempt: false, customDays: [] },
+    })
+    expect(guard.ok).toBe(false)
+    expect(guard.reason).toBe('channel_disabled')
+  })
+
+  it('架构级：能力位开 + 非静默 → ok=true', () => {
+    saveChannelCap('glow', true)
+    const guard = checkTouchGuard({
+      channel: 'glow',
+      capsSnapshot: loadAllChannelCaps(),
+      silentHours: { enabled: true, startHour: 23, endHour: 8 },
+      silentExemption: { weekendExempt: false, holidayExempt: false, customDays: [] },
+    })
+    expect(guard.ok).toBe(true)
+  })
+
+  it('isNowSilent 跨午夜：01:00 在 23-08 静默里', () => {
+    const r = isNowSilent(
+      { enabled: true, startHour: 23, endHour: 8 },
+      { weekendExempt: false, holidayExempt: false, customDays: [] },
+      new Date(2026, 9, 20, 1, 0),
+    )
+    expect(r).toBe(true)
+  })
+
+  it('isNowSilent 跨午夜：08:00 排他上界 → 不再静默', () => {
+    const r = isNowSilent(
+      { enabled: true, startHour: 23, endHour: 8 },
+      { weekendExempt: false, holidayExempt: false, customDays: [] },
+      new Date(2026, 9, 20, 8, 0),
+    )
+    expect(r).toBe(false)
+  })
+
+  it('isNowSilent 非跨午夜：14:00 在 13-15 静默里', () => {
+    const r = isNowSilent(
+      { enabled: true, startHour: 13, endHour: 15 },
+      { weekendExempt: false, holidayExempt: false, customDays: [] },
+      new Date(2026, 9, 20, 14, 0),
+    )
+    expect(r).toBe(true)
+  })
+
+  it('isNowSilent 静默禁用 → 永不静默', () => {
+    const r = isNowSilent(
+      { enabled: false, startHour: 23, endHour: 8 },
+      { weekendExempt: false, holidayExempt: false, customDays: [] },
+      new Date(2026, 9, 20, 23, 30),
+    )
+    expect(r).toBe(false)
   })
 })
