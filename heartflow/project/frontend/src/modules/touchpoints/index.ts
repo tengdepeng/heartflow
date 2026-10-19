@@ -20,6 +20,19 @@ export type {
   SilentExemption,
   TouchGuardContext,
 } from './touch-channels'
+export {
+  buildSnapshot,
+  generateSuggestions,
+  computeStreak,
+  daysBetween,
+  CONTEXT_RULES,
+  useContextSuggestion,
+} from './touch-context'
+export type {
+  ContextSnapshot,
+  EmotionAmbientContext,
+  TouchSuggestion,
+} from './touch-context'
 
 export { useWidgetManager } from './widget-manager'
 export { useGlowEngine } from './glow-engine'
