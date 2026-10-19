@@ -71,7 +71,7 @@ vi.mock('../../modules/touchpoints/notification-engine', () => ({
     cleanupOld: vi.fn(),
     updateRule: vi.fn(),
     toggleRule: mockToggleRule,
-    canTriggerRule: vi.fn(() => true),
+    canTriggerRule: vi.fn(() => ({ ok: true })),
     triggerRule: vi.fn(),
     updatePreferences: mockUpdatePreferences,
     isInQuietHours: mockIsInQuietHours,

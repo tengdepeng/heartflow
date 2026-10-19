@@ -36,10 +36,18 @@ export type {
 
 export { useWidgetManager } from './widget-manager'
 export { useGlowEngine } from './glow-engine'
-export { useGreetingEngine } from './greeting-engine'
+export { useGreetingEngine, buildDynamicGreeting } from './greeting-engine'
+export type { GreetingContext, DynamicGreeting } from './greeting-engine'
 
 // ---- 通知引擎 ----
-export { useNotificationEngine, DEFAULT_NOTIFICATION_PREFERENCES, DEFAULT_NOTIFICATION_RULES, NOTIFICATION_TYPE_META, NOTIFICATION_PRIORITY_META } from './notification-engine'
+export {
+  useNotificationEngine,
+  DEFAULT_NOTIFICATION_PREFERENCES,
+  DEFAULT_NOTIFICATION_RULES,
+  NOTIFICATION_TYPE_META,
+  NOTIFICATION_PRIORITY_META,
+  mapNotifChannelToTouchChannel,
+} from './notification-engine'
 export type {
   NotificationType,
   NotificationPriority,
@@ -126,6 +134,10 @@ export type {
   OptimizationSuggestion,
   TrendAnalysis,
   DeliveryReport,
+  TouchFeedbackAction,
+  TouchFeedbackRecord,
+  RuleAcceptanceStat,
+  GentleInsight,
 } from './touch-analytics'
 
 // ---- A/B 测试引擎（P20-6） ----
