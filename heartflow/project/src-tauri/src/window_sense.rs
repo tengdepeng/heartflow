@@ -1,18 +1,19 @@
 // ============================================================
 // Heartflow Rust 侧窗口感知 + 粘贴板 + 拖放（INCR-603）
-// 对标 VS Code 原生窗口事件
+// + 窗口生命周期统一管理（INCR-604 扩展）
+// 对标 VS Code 原生窗口事件 / Electron BrowserWindow 生命周期
 //
 // 设计原则：
-//   1. **用 Tauri 2 内置 API**——窗口列表用 webview_windows() /
-//      粘贴板需 tauri-plugin-clipboard-manager（零 crate）——Tauri 2 默认不含
-//      粘贴板，按需补 plugin
-//   2. **与 INCR-604 分拆**：INCR-603 只补「感知」（列窗 / 读剪贴板 / 原生拖放路径）
-//      INCR-604 负责统一生命周期（close / focus / blur 事件广播）
-//   3. 合规红线：不引入网络 crate / 零文件操作
+//   1. **用 Tauri 2 内置 API**——窗口列表 / 事件监听 / 窗口控制
+//   2. **close 统一转 hide 保活**——main 关闭才 destroy 全部辅助窗，
+//      aura / ar-bubble / desktop-widget 的 CloseRequested 一律 hide
+//   3. **Focused 事件广播**——emit("window-focus-change", {label, focused})
+//      让前端暂停动画 / 更新 UI 态（节省 GPU / 减少噪音）
+//   4. **合规红线**：不引入网络 crate / 零新依赖
 // ============================================================
 
 use serde::Serialize;
-use tauri::{AppHandle, Manager};
+use tauri::{AppHandle, Emitter, Manager, Window, WindowEvent};
 
 // ============================================================
 // 窗口列表（全部窗口，不管可见性）
@@ -149,6 +150,71 @@ pub fn cmd_list_dropped_files(paths: Vec<String>) -> Result<String, String> {
         result.push(DroppedFileInfo { name, path: p, size });
     }
     serde_json::to_string(&result).map_err(|e| e.to_string())
+}
+
+// ============================================================
+// INCR-604：窗口生命周期统一管理
+// ============================================================
+
+/// 辅助窗口 label 集合（close → hide 保活）
+const AUX_WINDOW_LABELS: [&str; 3] = ["aura", "ar-bubble", "desktop-widget"];
+
+/// on_window_event 统一处理入口（lib.rs builder.on_window_event 调此函数）
+///
+/// CloseRequested：
+///   - "main" → destroy 全部辅助窗（真正退出）
+///   - 辅助窗（aura / ar-bubble / desktop-widget）→ prevent_close + hide（保活免重建）
+/// Focused(bool)：
+///   - emit "window-focus-change" 事件给前端（label + focused）
+///   - 前端可据此暂停动画 / 降低刷新频率
+pub fn on_window_event_handler(window: &Window, event: &WindowEvent) {
+    match event {
+        WindowEvent::CloseRequested { api, .. } => {
+            let label = window.label();
+            if label == "main" {
+                // 主窗关闭 → 真正退出：销毁全部辅助窗
+                // （lib.rs 退出逻辑会跟着关闭进程）
+                let app = window.app_handle();
+                for aux in AUX_WINDOW_LABELS {
+                    if let Some(w) = app.get_webview_window(aux) {
+                        let _ = w.destroy();
+                    }
+                }
+            } else if AUX_WINDOW_LABELS.contains(&label) {
+                // 辅助窗关闭 → hide 保活
+                api.prevent_close();
+                let _ = window.hide();
+            }
+        }
+        WindowEvent::Focused(focused) => {
+            // 广播焦点变化（给前端暂停动画 / 更新 UI 态）
+            let app = window.app_handle();
+            let payload = serde_json::json!({
+                "label": window.label(),
+                "focused": focused,
+            });
+            let _ = app.emit("window-focus-change", payload);
+        }
+        _ => {}
+    }
+}
+
+/// 当前焦点窗口查询（cmd_get_window_focus_state 入口）
+#[tauri::command]
+pub fn cmd_get_window_focus_state(app: AppHandle) -> Result<String, String> {
+    // 找 focused 的主窗；辅助窗获得焦点也返回（但它们大多 always_on_top + transparent）
+    let mut focused_label: Option<String> = None;
+    for (_label, w) in app.webview_windows() {
+        if w.is_focused().unwrap_or(false) {
+            focused_label = Some(w.label().to_string());
+            break;
+        }
+    }
+    let payload = serde_json::json!({
+        "focused": focused_label.is_some(),
+        "focused_label": focused_label,
+    });
+    Ok(payload.to_string())
 }
 
 // ============================================================

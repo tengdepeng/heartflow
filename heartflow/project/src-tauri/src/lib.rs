@@ -555,24 +555,9 @@ pub fn run() {
             }
         }));
     }
-        // 主窗关闭即退出整个应用；aura 透明窗一并销毁，避免残留导致 app 不退出。
+    // INCR-604：窗口生命周期统一管理（close→hide 保活 + Focused 事件广播）
     builder.on_window_event(|window, event| {
-        if let tauri::WindowEvent::CloseRequested { api, .. } = event {
-            if window.label() == "main" {
-                // 主窗关闭即退出整个应用，避免「点关闭却关不掉」。
-                // aura 透明窗 / 桌面小组件窗一并销毁，否则会残留导致 app 不退出。
-                if let Some(aura) = window.app_handle().get_webview_window("aura") {
-                    let _ = aura.destroy();
-                }
-                if let Some(widget) = window.app_handle().get_webview_window(DESKTOP_WIDGET_LABEL) {
-                    let _ = widget.destroy();
-                }
-            } else if window.label() == DESKTOP_WIDGET_LABEL {
-                // 小组件窗「关闭」转为隐藏：保活免重建，状态与位置保留。
-                api.prevent_close();
-                let _ = window.hide();
-            }
-        }
+        window_sense::on_window_event_handler(window, event);
     })
         .setup(|app| {
             touchpoints::init();
@@ -779,6 +764,8 @@ pub fn run() {
             window_sense::cmd_read_clipboard,
             window_sense::cmd_write_clipboard,
             window_sense::cmd_list_dropped_files,
+            // INCR-604：窗口焦点查询
+            window_sense::cmd_get_window_focus_state,
             // 桌面快捷方式（仅 Windows 桌面端可用，移动端命令不存在）
             // ⚠️ mod shortcuts 被 #[cfg(desktop)] 门控（lib.rs:17），移动端编译该模块不存在，
             //    故这四条命令必须同步门控，否则 Android 构建 E0433 use of unresolved module。
