@@ -130,12 +130,15 @@ export function buildBudgetRemaining(
   totalMinutes: number,
   usedMinutes: number,
 ): BudgetRemainingData {
-  const remaining = Math.max(0, totalMinutes - usedMinutes)
+  const safeTotal = Math.max(0, totalMinutes)
+  const safeUsedRaw = Math.max(0, usedMinutes)
+  const safeUsed = Math.min(safeTotal, safeUsedRaw)
+  const remaining = Math.max(0, safeTotal - safeUsed)
   return {
-    totalBudgetMinutes: Math.max(0, totalMinutes),
-    usedMinutes: Math.min(totalMinutes, Math.max(0, usedMinutes)),
+    totalBudgetMinutes: safeTotal,
+    usedMinutes: safeUsed,
     remainingMinutes: remaining,
-    remainingRatio: totalMinutes > 0 ? remaining / totalMinutes : 0,
+    remainingRatio: safeTotal > 0 ? remaining / safeTotal : 0,
     refreshedAt: new Date().toISOString(),
   }
 }

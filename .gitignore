@@ -120,6 +120,12 @@ hf-audit-*.txt
 _numstat_check.cjs
 deleted_files.txt
 
+# ---- 2026-10-20 git add -A 事故收尾：探针脚本 + Cargo.lock ----
+hf-push-staging/
+storage.rs
+heartflow/hf-push-staging/
+heartflow/project/src-tauri/Cargo.lock
+
 # ---- 2026-10-16 统一临时产物目录：所有调试/截图/探针/会话脚本收拢于此 ----
 _temp_artifacts/
 
