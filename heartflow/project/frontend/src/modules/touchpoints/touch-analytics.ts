@@ -7,6 +7,10 @@
 //   用户参与度评分
 //   自适应优化建议
 //   趋势预测与异常检测
+//
+// INCR-678 增量：
+//   规则级接受/忽略/关闭追踪 + 温和洞察呈现
+//   宪法红线：只呈现数据，绝不自动优化推荐策略
 // ============================================================
 
 import { ref, computed } from 'vue'
@@ -14,6 +18,58 @@ import { storage } from '../../engine/storage'
 import type { PushChannelType } from './notification-strategy'
 import type { PushRecord } from './push-channel'
 import { getLocalDateKey } from '../../utils/time'
+
+// ============================================================
+// INCR-678 · 规则级反馈追踪
+// ============================================================
+
+/** 浮现反馈动作（INCR-678） */
+export type TouchFeedbackAction = 'accept' | 'dismiss' | 'ignore'
+
+/** 单条反馈记录 */
+export interface TouchFeedbackRecord {
+  /** 来源：ruleId（如 rule-daily-greeting）或 context rule key（如 afternoon-meditation-short） */
+  source: string
+  /** 来源类型：rule / context-suggestion / greeting / glow / widget */
+  sourceType: 'rule' | 'context' | 'greeting' | 'glow' | 'widget'
+  /** 用户动作 */
+  action: TouchFeedbackAction
+  /** 记录时间（ISO） */
+  timestamp: string
+  /** 可选：关联渠道 */
+  channel?: string
+}
+
+/** 规则级统计聚合 */
+export interface RuleAcceptanceStat {
+  source: string
+  sourceType: TouchFeedbackRecord['sourceType']
+  channel?: string
+  total: number
+  accepts: number
+  dismisses: number
+  ignores: number
+  acceptRate: number       // 0-1
+  dismissRate: number      // 0-1
+  ignoreRate: number       // 0-1
+}
+
+/** 温和洞察（INCR-678 呈现用） */
+export interface GentleInsight {
+  /** 简短标题 */
+  title: string
+  /** 温和正文（不命令式） */
+  subtitle: string
+  /** 统计数据（供 UI 渲染） */
+  stats: {
+    topAccept?: { source: string; rate: number; count: number }
+    topDismiss?: { source: string; rate: number; count: number }
+    totalTracked: number
+    periodDays: number
+  }
+  /** 生成时间 */
+  generatedAt: string
+}
 
 // ---- 类型定义 ----
 
@@ -122,6 +178,7 @@ const STORAGE_KEYS = {
   analytics: 'hf:touchpoints:analytics_data',
   reports: 'hf:touchpoints:delivery_reports',
   suggestions: 'hf:touchpoints:optimization_suggestions',
+  feedback: 'hf:touchpoints:feedback_records', // INCR-678
 }
 
 /** 时段标签 */
@@ -144,9 +201,15 @@ export function useTouchAnalytics() {
     storage.getKV<OptimizationSuggestion[]>(STORAGE_KEYS.suggestions, []),
   )
 
+  // INCR-678：反馈记录（独立于旧的 PushRecord，只读本地，零网络）
+  const feedbackRecords = ref<TouchFeedbackRecord[]>(
+    storage.getKV<TouchFeedbackRecord[]>(STORAGE_KEYS.feedback, []),
+  )
+
   function persist() {
     storage.setKV(STORAGE_KEYS.reports, reports.value)
     storage.setKV(STORAGE_KEYS.suggestions, suggestions.value)
+    storage.setKV(STORAGE_KEYS.feedback, feedbackRecords.value) // INCR-678
   }
 
   // ---- 漏斗分析 ----
@@ -636,6 +699,146 @@ export function useTouchAnalytics() {
     }),
   )
 
+  // ============================================================
+  // INCR-678 · 规则级反馈追踪 + 温和洞察
+  // ============================================================
+
+  /**
+   * 记录一条浮现反馈（用户对某条建议/通知做了什么）
+   * 所有浮现通道在用户交互时应调用此函数
+   * （greeting-engine.dismiss / notification-engine.dismiss / touch-context 建议被点击等）
+   */
+  function recordFeedback(
+    source: string,
+    sourceType: TouchFeedbackRecord['sourceType'],
+    action: TouchFeedbackAction,
+    channel?: string,
+  ): TouchFeedbackRecord {
+    const record: TouchFeedbackRecord = {
+      source,
+      sourceType,
+      action,
+      timestamp: new Date().toISOString(),
+      channel,
+    }
+    feedbackRecords.value.push(record)
+    // 限制记录量（最多保留 1000 条，防止无限增长）
+    if (feedbackRecords.value.length > 1000) {
+      feedbackRecords.value = feedbackRecords.value.slice(-1000)
+    }
+    persist()
+    return record
+  }
+
+  /**
+   * 计算规则级接受/关闭/忽略统计（INCR-678）
+   * @param days 统计时间窗口（默认 30 天）
+   */
+  function computeRuleAcceptanceStats(days: number = 30): RuleAcceptanceStat[] {
+    const cutoff = Date.now() - days * 86400000
+    const recent = feedbackRecords.value.filter(
+      r => new Date(r.timestamp).getTime() >= cutoff,
+    )
+    if (recent.length === 0) return []
+
+    const bucket = new Map<string, RuleAcceptanceStat>()
+    for (const r of recent) {
+      const key = `${r.source}::${r.channel ?? ''}`
+      let stat = bucket.get(key)
+      if (!stat) {
+        stat = {
+          source: r.source,
+          sourceType: r.sourceType,
+          channel: r.channel,
+          total: 0, accepts: 0, dismisses: 0, ignores: 0,
+          acceptRate: 0, dismissRate: 0, ignoreRate: 0,
+        }
+        bucket.set(key, stat)
+      }
+      stat.total++
+      if (r.action === 'accept') stat.accepts++
+      else if (r.action === 'dismiss') stat.dismisses++
+      else stat.ignores++
+    }
+
+    return Array.from(bucket.values())
+      .filter(s => s.total >= 2) // 至少 2 条记录才计算比率，避免噪声
+      .map(s => ({
+        ...s,
+        acceptRate: s.total > 0 ? s.accepts / s.total : 0,
+        dismissRate: s.total > 0 ? s.dismisses / s.total : 0,
+        ignoreRate: s.total > 0 ? s.ignores / s.total : 0,
+      }))
+      .sort((a, b) => b.acceptRate - a.acceptRate)
+  }
+
+  /**
+   * 生成温和洞察（INCR-678）
+   * 只呈现数据，绝不自动优化推荐策略（宪法红线）
+   */
+  function generateGentleInsight(days: number = 30): GentleInsight | null {
+    const stats = computeRuleAcceptanceStats(days)
+    if (stats.length === 0) return null
+
+    const topAccept = [...stats].sort((a, b) => b.acceptRate - a.acceptRate)[0]
+    const topDismiss = [...stats].sort((a, b) => b.dismissRate - a.dismissRate)[0]
+
+    // 把 source 转成更友好的中文标签
+    const LABEL_MAP: Record<string, string> = {
+      'morning-resume-meditation': '晨起冥想建议',
+      'noon-take-break': '午间休息提醒',
+      'afternoon-meditation-short': '下午 3 分钟冥想',
+      'evening-meditation-soft': '晚间静心',
+      'anchor-celebrate': '心锚庆祝',
+      'positive-clarity-greeting': '状态问候',
+      'rule-daily-greeting': '每日问候规则',
+      'rule-focus-streak': '专注连击规则',
+      'rule-weekly-review': '周回顾提醒',
+      'rule-crystal-milestone': '结晶里程碑',
+      'rule-insight-digest': '洞察摘要',
+    }
+    const friendly = (source: string) => LABEL_MAP[source] ?? source
+
+    // 构造温和文案
+    let title = '浮现洞察'
+    let subtitle = ''
+    if (topAccept && topAccept.acceptRate >= 0.5) {
+      subtitle = `${friendly(topAccept.source)} 被接受率最高（${Math.round(topAccept.acceptRate * 100)}%，共 ${topAccept.total} 次）`
+    } else if (topDismiss && topDismiss.dismissRate >= 0.5) {
+      subtitle = `${friendly(topDismiss.source)} 被关闭次数较多（关闭率 ${Math.round(topDismiss.dismissRate * 100)}%），也许可以减少这类提醒`
+    } else {
+      subtitle = '各类浮现的接受情况相对均衡'
+    }
+
+    return {
+      title,
+      subtitle,
+      stats: {
+        topAccept: topAccept ? {
+          source: topAccept.source,
+          rate: topAccept.acceptRate,
+          count: topAccept.total,
+        } : undefined,
+        topDismiss: topDismiss ? {
+          source: topDismiss.source,
+          rate: topDismiss.dismissRate,
+          count: topDismiss.total,
+        } : undefined,
+        totalTracked: stats.reduce((s, x) => s + x.total, 0),
+        periodDays: days,
+      },
+      generatedAt: new Date().toISOString(),
+    }
+  }
+
+  /** 清除所有反馈记录（用户重置） */
+  function clearFeedback(): number {
+    const count = feedbackRecords.value.length
+    feedbackRecords.value = []
+    persist()
+    return count
+  }
+
   return {
     reports,
     suggestions,
@@ -653,5 +856,11 @@ export function useTouchAnalytics() {
     predictDeliveries,
     detectAnomalies,
     persist,
+    // INCR-678 新增
+    feedbackRecords,
+    recordFeedback,
+    computeRuleAcceptanceStats,
+    generateGentleInsight,
+    clearFeedback,
   }
 }
