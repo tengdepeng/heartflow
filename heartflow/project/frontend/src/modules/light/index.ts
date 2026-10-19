@@ -9,12 +9,21 @@ export type { MeditationType, MeditationRecord, ReleaseEntry, ClarityLevel, Ligh
 export type { GuidedMeditation, MeditationStep, ReleaseRitual, ClarityStats } from './guided-meditation'
 
 // ---- 修习实践引擎 ----
-export { useLightPractice, MEDITATION_SEQUENCES, RELEASE_RITUALS } from './light-practice'
+export {
+  useLightPractice,
+  MEDITATION_SEQUENCES,
+  RELEASE_RITUALS,
+  // INCR-655：光行模板 + 时段推荐纯函数
+  LIGHT_PRACTICE_TEMPLATES,
+  recommendLightPractice,
+} from './light-practice'
 export type {
   MeditationSequence,
   MeditationSequenceStep,
   LightPoint,
   ClarityTracker,
+  // INCR-655
+  LightPracticeTemplate,
 } from './light-practice'
 
 // ---- 冥想序列播放器适配层（INCR-462）----

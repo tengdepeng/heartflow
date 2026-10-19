@@ -82,6 +82,94 @@ export interface ClarityTracker {
   trend: { date: string; score: number; level: ClarityLevel }[]
 }
 
+// ============================================================
+// INCR-655 · 光行实践模板（晨光/午光/暮光/夜光）
+// 区别于 MEDITATION_SEQUENCES：时间绑定的每日仪式模板
+// ============================================================
+
+/** 光行实践模板（INCR-655） */
+export interface LightPracticeTemplate {
+  /** 唯一 ID */
+  id: 'morning' | 'noon' | 'dusk' | 'night'
+  /** 中文标签 */
+  label: string
+  /** 时段描述 */
+  period: string
+  /** 时段小时范围 [startHour, endHour) */
+  timeWindow: [number, number]
+  /** 推荐的冥想类型（取 INCR-650 已扩展的 MEDITATION_TYPE_META） */
+  meditationType: MeditationType
+  /** 建议时长（分钟，默认 5） */
+  duration: number
+  /** 温和引导语（1-2 句） */
+  prompt: string
+  /** 简短描述 */
+  description: string
+}
+
+/**
+ * 4 种光行实践模板
+ * 时间窗口主动避开 touchpoints 的 23:00-08:00 静默段
+ * （night 结束于 23:00，morning 开始于 08:00）
+ */
+export const LIGHT_PRACTICE_TEMPLATES: LightPracticeTemplate[] = [
+  {
+    id: 'morning',
+    label: '晨光',
+    period: '08:00 - 11:00',
+    timeWindow: [8, 11],
+    meditationType: 'breath',
+    duration: 5,
+    prompt: '晨光里，用五声深长的呼吸，让身体知道新的一天来了。',
+    description: '迎接新一天的第一道光，轻轻唤醒身心',
+  },
+  {
+    id: 'noon',
+    label: '午光',
+    period: '11:00 - 14:00',
+    timeWindow: [11, 14],
+    meditationType: 'silent',
+    duration: 5,
+    prompt: '午光正盛，在静默里片刻休息，让思绪归于平静。',
+    description: '在忙碌的正午找回片刻静默',
+  },
+  {
+    id: 'dusk',
+    label: '暮光',
+    period: '14:00 - 19:00',
+    timeWindow: [14, 19],
+    meditationType: 'body_scan',
+    duration: 5,
+    prompt: '暮光渐深，扫过今天的身体，让紧张慢慢松开。',
+    description: '从身体扫描开始，温柔地放下一天的疲惫',
+  },
+  {
+    id: 'night',
+    label: '夜光',
+    period: '19:00 - 23:00',
+    timeWindow: [19, 23],
+    meditationType: 'visualization',
+    duration: 5,
+    prompt: '夜已深了，想象一个让你安心的地方，让它的宁静包围你。',
+    description: '在夜光里放下一切，让心回到安全的港湾',
+  },
+]
+
+/**
+ * 纯函数：根据当前时间推荐光行实践模板
+ * 时间窗口逻辑：h >= start && h < end（排他上界，避免重叠）
+ * 08:00 之前 / 23:00 之后 → 无推荐（避开静默段 + 晨前深夜）
+ */
+export function recommendLightPractice(now?: Date): LightPracticeTemplate | null {
+  const d = now ?? new Date()
+  const h = d.getHours()
+  for (const tpl of LIGHT_PRACTICE_TEMPLATES) {
+    const [start, end] = tpl.timeWindow
+    if (h >= start && h < end) return tpl
+  }
+  return null
+}
+
 /** 预设冥想序列 */
 export const MEDITATION_SEQUENCES: MeditationSequence[] = [
   {
@@ -188,6 +276,7 @@ export const RELEASE_RITUALS: ReleaseRitual[] = [
 const LIGHT_PRACTICE_KEY = 'hf:light:practice'
 const LIGHT_POINTS_KEY = 'hf:light:points'
 const CLARITY_TRACKER_KEY = 'hf:light:clarity'
+const LIGHT_PRACTICE_TODAY_KEY = 'hf:light:practice_today' // INCR-655 每日完成去重
 
 // ============================================================
 // 修习实践引擎
@@ -376,6 +465,43 @@ export function useLightPractice() {
     saveClarityTracker()
   }
 
+  // ---- INCR-655 · 光行实践 ----
+
+  /** 每日推荐（被动显示，不过 checkTouchGuard——同 widget 架构决策） */
+  const dailyLightPractice = computed(() => recommendLightPractice())
+
+  /** 今日是否已完成（避免重复推荐同一时段） */
+  function isLightPracticeCompleted(templateId: string): boolean {
+    try {
+      const today = getLocalDateKey()
+      const raw = storage.getKV<Record<string, string>>(LIGHT_PRACTICE_TODAY_KEY, {})
+      return raw[templateId] === today
+    } catch { return false }
+  }
+
+  /** 标记今日光行已完成 */
+  function markLightPracticeCompleted(templateId: string): void {
+    try {
+      const today = getLocalDateKey()
+      const raw = storage.getKV<Record<string, string>>(LIGHT_PRACTICE_TODAY_KEY, {})
+      raw[templateId] = today
+      storage.setKV(LIGHT_PRACTICE_TODAY_KEY, raw)
+    } catch { /* 忽略存储错误 */ }
+  }
+
+  /** 清除旧日期（保留近 7 天） */
+  function cleanupLightPracticeLog(): void {
+    try {
+      const raw = storage.getKV<Record<string, string>>(LIGHT_PRACTICE_TODAY_KEY, {})
+      const cutoff = Date.now() - 7 * 86400000
+      const filtered: Record<string, string> = {}
+      for (const [k, v] of Object.entries(raw)) {
+        if (new Date(v).getTime() >= cutoff) filtered[k] = v
+      }
+      storage.setKV(LIGHT_PRACTICE_TODAY_KEY, filtered)
+    } catch { /* 忽略 */ }
+  }
+
   return {
     // 状态
     sequences,
@@ -385,6 +511,7 @@ export function useLightPractice() {
     // 计算属性
     collectedLightPoints,
     totalBrightness,
+    dailyLightPractice,    // INCR-655
 
     // 冥想序列
     useSequence,
@@ -396,6 +523,11 @@ export function useLightPractice() {
 
     // 澄明
     updateStreak,
+
+    // INCR-655 · 光行
+    isLightPracticeCompleted,
+    markLightPracticeCompleted,
+    cleanupLightPracticeLog,
   }
 }
 
