@@ -18,6 +18,7 @@ use tauri_plugin_deep_link::DeepLinkExt;
 use tauri_plugin_autostart::MacosLauncher;
 
 mod backup;
+mod batch;
 mod crypto;
 mod gateway;
 mod graph;
@@ -781,6 +782,8 @@ pub fn run() {
             gateway::cmd_start_api_gateway,
             gateway::cmd_stop_api_gateway,
             gateway::cmd_api_gateway_status,
+            // INCR-605：IPC 批量通道（异构命令混合，一次 IPC round-trip）
+            batch::cmd_batch_invoke,
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");

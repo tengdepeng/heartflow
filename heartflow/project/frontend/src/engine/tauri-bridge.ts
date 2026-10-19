@@ -401,6 +401,57 @@ export async function sqliteDeleteKvBatch(keys: string[]): Promise<CommandResult
 }
 
 // ============================================================
+// INCR-605：IPC 批量通道（异构命令混合，一次 IPC round-trip）
+// 与 INCR-597 不重叠：597 是同操作多 key 一次事务；605 是异构命令混合
+//   例：20 条 KV 写 + 5 条搜索 + 3 条图查询 → 1 次 invoke
+// 支持的 allowlist 命令：
+//   cmd_sqlite_get_kv / set_kv / delete_kv / get_all_kv / query
+//   cmd_index_search / cmd_index_stats
+//   cmd_compute_graph_metrics
+// 不支持：AI / 备份 / 加密 / FFI 系统感知（副作用重 + 不适合批量）
+// ============================================================
+
+/** 单条批量命令规格 */
+export interface BatchCommandSpec {
+  command: string
+  args?: Record<string, unknown>
+}
+
+/** 单条批量命令执行结果（非 fail-fast） */
+export interface BatchCommandResult {
+  index: number
+  ok: boolean
+  result?: string
+  error?: string
+}
+
+/**
+ * 批量执行多条异构 Tauri 命令（一次 IPC round-trip）
+ *
+ * 每次调用最多 100 条（Rust 侧安全门控），单条失败不影响其他。
+ * 示例：
+ *   batchInvoke([
+ *     { command: 'cmd_sqlite_set_kv', args: { key: 'k1', value: 'v1' } },
+ *     { command: 'cmd_sqlite_set_kv', args: { key: 'k2', value: 'v2' } },
+ *     { command: 'cmd_index_search', args: { query: 'heartflow', limit: 10 } },
+ *   ])
+ */
+export async function batchInvoke(
+  commands: BatchCommandSpec[],
+): Promise<CommandResult<BatchCommandResult[]>> {
+  const invoke = await getInvoke()
+  if (!invoke) return { success: false, error: 'Not running in Tauri environment' }
+  try {
+    const raw = await invoke<string>('cmd_batch_invoke', { commands })
+    const results = JSON.parse(raw) as BatchCommandResult[]
+    return { success: true, data: results }
+  } catch (e) {
+    const message = e instanceof Error ? e.message : String(e)
+    return { success: false, error: message }
+  }
+}
+
+// ============================================================
 // INCR-598：Rust 侧自建倒排索引 + CJK bigram 分词
 // ============================================================
 
