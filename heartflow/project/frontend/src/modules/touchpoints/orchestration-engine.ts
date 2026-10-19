@@ -324,6 +324,12 @@ export const ADAPTIVE_LAYOUTS: Omit<AdaptiveLayout, 'id'>[] = [
       'water-drink': 'small',
       'ferris-wheel': 'medium',
       'crystal-ball': 'medium',
+      // INCR-673 新增 widget 默认尺寸
+      'emotion-intensity': 'medium',
+      'recovery-score': 'medium',
+      'meditation-timer': 'small',
+      'budget-remaining': 'small',
+      milestone: 'medium',
     },
   },
   {
@@ -350,6 +356,12 @@ export const ADAPTIVE_LAYOUTS: Omit<AdaptiveLayout, 'id'>[] = [
       'water-drink': 'small',
       'ferris-wheel': 'medium',
       'crystal-ball': 'medium',
+      // INCR-673 新增 widget 默认尺寸
+      'emotion-intensity': 'medium',
+      'recovery-score': 'medium',
+      'meditation-timer': 'small',
+      'budget-remaining': 'small',
+      milestone: 'medium',
     },
   },
   {
@@ -376,6 +388,12 @@ export const ADAPTIVE_LAYOUTS: Omit<AdaptiveLayout, 'id'>[] = [
       'water-drink': 'small',
       'ferris-wheel': 'medium',
       'crystal-ball': 'medium',
+      // INCR-673 新增 widget 默认尺寸
+      'emotion-intensity': 'medium',
+      'recovery-score': 'medium',
+      'meditation-timer': 'small',
+      'budget-remaining': 'small',
+      milestone: 'medium',
     },
   },
   {
@@ -402,6 +420,12 @@ export const ADAPTIVE_LAYOUTS: Omit<AdaptiveLayout, 'id'>[] = [
       'water-drink': 'small',
       'ferris-wheel': 'medium',
       'crystal-ball': 'medium',
+      // INCR-673 新增 widget 默认尺寸
+      'emotion-intensity': 'medium',
+      'recovery-score': 'medium',
+      'meditation-timer': 'small',
+      'budget-remaining': 'small',
+      milestone: 'medium',
     },
   },
 ]

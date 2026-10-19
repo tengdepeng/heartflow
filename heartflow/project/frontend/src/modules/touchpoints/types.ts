@@ -20,6 +20,12 @@ export type WidgetType =
   | 'water-drink'
   | 'ferris-wheel'
   | 'crystal-ball'
+  // INCR-673 新增（只读聚合，无写入，不过 checkTouchGuard）
+  | 'emotion-intensity'
+  | 'recovery-score'
+  | 'meditation-timer'
+  | 'budget-remaining'
+  | 'milestone'
 
 /** 小组件尺寸预设 */
 export type WidgetSize = 'small' | 'medium' | 'large'
@@ -229,6 +235,47 @@ export const WIDGET_META: Record<WidgetType, WidgetMeta> = {
     description: '灵光流转的水晶球动画组件',
     defaultSize: 'small',
     icon: '🔮',
+  },
+  // INCR-673 新增：只读聚合类 widget（不写入、不过 checkTouchGuard）
+  'emotion-intensity': {
+    type: 'emotion-intensity',
+    label: '情绪强度',
+    labelEn: 'Emotion Intensity',
+    description: '今日情绪 valence 分布 + 强度波形（只读聚合 emotion）',
+    defaultSize: 'medium',
+    icon: '🌡️',
+  },
+  'recovery-score': {
+    type: 'recovery-score',
+    label: '恢复分',
+    labelEn: 'Recovery Score',
+    description: '基于冥想/休息/情绪聚合的当日恢复评分（只读聚合 light + rest + emotion）',
+    defaultSize: 'medium',
+    icon: '📈',
+  },
+  'meditation-timer': {
+    type: 'meditation-timer',
+    label: '冥想计时',
+    labelEn: 'Meditation Timer',
+    description: '今日已冥想分钟 + 连续天数（只读聚合 light）',
+    defaultSize: 'small',
+    icon: '🧘',
+  },
+  'budget-remaining': {
+    type: 'budget-remaining',
+    label: '预算剩余',
+    labelEn: 'Budget Remaining',
+    description: '今日注意力预算剩余量（只读聚合 rest）',
+    defaultSize: 'small',
+    icon: '💰',
+  },
+  milestone: {
+    type: 'milestone',
+    label: '今日里程碑',
+    labelEn: "Today's Milestone",
+    description: '今日待达成的里程碑进度（只读聚合 anchor）',
+    defaultSize: 'medium',
+    icon: '🏁',
   },
 }
 

@@ -39,6 +39,25 @@ export { useGlowEngine } from './glow-engine'
 export { useGreetingEngine, buildDynamicGreeting } from './greeting-engine'
 export type { GreetingContext, DynamicGreeting } from './greeting-engine'
 
+// INCR-673：widget 只读数据聚合桥（纯函数、不写入、不过 checkTouchGuard）
+export {
+  buildEmotionIntensity,
+  buildMeditationTimer,
+  buildBudgetRemaining,
+  buildMilestone,
+  buildRecoveryScore,
+  buildAllWidgetSnapshots,
+} from './widget-data-bridge'
+export type {
+  EmotionIntensityData,
+  RecoveryScoreData,
+  MeditationTimerData,
+  BudgetRemainingData,
+  MilestoneData,
+  WidgetSnapshot,
+  WidgetBridgeInputs,
+} from './widget-data-bridge'
+
 // ---- 通知引擎 ----
 export {
   useNotificationEngine,

@@ -196,6 +196,8 @@ describe('P20-7 触角编排引擎', () => {
           calendar: 'medium', 'calendar-heatmap': 'medium',
           'flip-clock': 'small', 'life-scale': 'medium', aquarium: 'medium',
           'water-drink': 'small', 'ferris-wheel': 'medium', 'crystal-ball': 'medium',
+          'emotion-intensity': 'medium', 'recovery-score': 'medium',
+          'meditation-timer': 'small', 'budget-remaining': 'small', milestone: 'medium',
         },
       })
       const layout = engine.selectLayout(1440, 900)
@@ -223,6 +225,8 @@ describe('P20-7 触角编排引擎', () => {
           calendar: 'medium', 'calendar-heatmap': 'medium',
           'flip-clock': 'small', 'life-scale': 'small', aquarium: 'small',
           'water-drink': 'small', 'ferris-wheel': 'small', 'crystal-ball': 'small',
+          'emotion-intensity': 'medium', 'recovery-score': 'medium',
+          'meditation-timer': 'small', 'budget-remaining': 'small', milestone: 'medium',
         },
       })
       expect(layout.id).toBeTruthy()
