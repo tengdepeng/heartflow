@@ -334,6 +334,8 @@ import ToastContainer from './components/ToastContainer.vue'
 import PendingActionsTray from './components/PendingActionsTray.vue'
 import SkeletonLoader from './components/SkeletonLoader.vue'
 import { initConstitutionEffect } from './engine/constitution-effect'
+// INCR-604：监听 Rust 侧窗口焦点变化事件 → blur 时暂停呼吸动画 / focus 时恢复
+import { onWindowFocusChange } from './engine/tauri-bridge'
 import { useNightDim } from './composables/useNightDim'
 import { useDigitalSabbath } from './composables/useDigitalSabbath'
 import { useLongDormancy } from './composables/useLongDormancy'
@@ -897,6 +899,8 @@ watch(isSanctuaryActive, (active) => {
 })
 // P2 感知层订阅取消句柄
 let perceptionUnsub: (() => void) | null = null
+// INCR-604：Rust 侧窗口焦点变化事件订阅取消句柄
+let windowFocusUnsub: (() => void) | null = null
 
 // 引力场画布：按路由映射背景强度。
 // - 首页（'/'）全强度 1：粒子与连线全开；
@@ -1212,6 +1216,16 @@ onMounted(() => {
   navScrollRO = new ResizeObserver(() => measureNav())
   if (sc0) navScrollRO.observe(sc0)
   window.addEventListener('resize', measureNav)
+
+  // INCR-604：订阅 Rust 侧 window-focus-change 事件
+  // blur 时暂停呼吸动画（省 GPU）/ focus 时恢复——零成本优化
+  onWindowFocusChange(({ focused }) => {
+    if (focused) {
+      if (isSanctuaryActive.value) startBreathSim()
+    } else {
+      stopBreathSim()
+    }
+  }).then((unsub) => { windowFocusUnsub = unsub }).catch(() => {})
 })
 
 onUnmounted(() => {
@@ -1227,6 +1241,11 @@ onUnmounted(() => {
   if (perceptionUnsub) {
     perceptionUnsub()
     perceptionUnsub = null
+  }
+  // INCR-604：清理 Rust 窗口焦点事件订阅
+  if (windowFocusUnsub) {
+    windowFocusUnsub()
+    windowFocusUnsub = null
   }
 })
 
