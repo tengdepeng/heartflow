@@ -19,6 +19,7 @@ use tauri_plugin_autostart::MacosLauncher;
 
 mod backup;
 mod crypto;
+mod gateway;
 mod graph;
 mod index;
 mod sense;
@@ -575,6 +576,7 @@ pub fn run() {
     })
         .setup(|app| {
             touchpoints::init();
+            gateway::init();
 
             // aura 透明窗改由代码在桌面创建（conf 不再声明，避免移动端创建 transparent 窗报错）
             #[cfg(desktop)]
@@ -787,7 +789,11 @@ pub fn run() {
             #[cfg(desktop)]
             shortcuts::cmd_list_desktop_shortcuts,
             #[cfg(desktop)]
-            shortcuts::cmd_pending_open_room
+            shortcuts::cmd_pending_open_room,
+            // INCR-607：本地 API 网关（复用 axum/tokio 基础设施）
+            gateway::cmd_start_api_gateway,
+            gateway::cmd_stop_api_gateway,
+            gateway::cmd_api_gateway_status,
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");

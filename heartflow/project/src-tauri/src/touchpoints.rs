@@ -198,7 +198,7 @@ pub fn stop_server() -> Result<(), String> {
 // ---- 中间件 ----
 
 /// 常量时间字符串比较，降低时序侧信道风险
-fn constant_time_eq(a: &str, b: &str) -> bool {
+pub fn constant_time_eq(a: &str, b: &str) -> bool {
     let ab = a.as_bytes();
     let bb = b.as_bytes();
     if ab.len() != bb.len() {
@@ -212,7 +212,7 @@ fn constant_time_eq(a: &str, b: &str) -> bool {
 }
 
 /// 判断来源 IP 是否处于本地边界内（回环 / 私有网段 / 链路本地 / IPv6 ULA）
-fn is_local_boundary(ip: IpAddr) -> bool {
+pub fn is_local_boundary(ip: IpAddr) -> bool {
     match ip {
         IpAddr::V4(v4) => {
             if v4.is_loopback() {
