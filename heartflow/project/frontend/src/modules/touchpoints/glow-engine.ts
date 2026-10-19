@@ -1,12 +1,26 @@
 // ============================================================
 // 殿堂触角 · 锁屏光痕引擎
 // 管理锁屏光痕主题、动画参数、定时调度
+//
+// INCR-674 架构级改造：
+//   1. shouldActivate() 内部强制过 checkTouchGuard({ channel: 'glow' })
+//      —— 架构级硬闸门（静默→能力位→安息日→宪法）
+//   2. isInSchedule() 委托给 isNowSilent + DEFAULT_SILENT_EXEMPTION
+//      —— 消除第三处跨午夜重复逻辑
 // ============================================================
 
 import { ref, computed } from 'vue'
 import type { GlowConfig, GlowTheme } from './types'
 import { GLOW_THEME_META, DEFAULT_GLOW_CONFIG, TOUCHPOINTS_STORAGE_KEYS } from './types'
 import { storage } from '../../engine/storage'
+import {
+  checkTouchGuard,
+  isNowSilent,
+  loadAllChannelCaps,
+  DEFAULT_SILENT_HOURS,
+  DEFAULT_SILENT_EXEMPTION,
+  type SilentHours,
+} from './touch-channels'
 
 /** 从存储加载光痕配置 */
 function loadGlowConfig(): GlowConfig {
@@ -113,29 +127,50 @@ export function useGlowEngine() {
     saveGlowConfig(glowConfig.value)
   }
 
-  /** 检查当前时间是否在调度范围内 */
+  /**
+   * 检查当前时间是否在调度范围内 —— INCR-674 架构统一
+   * 委托给 isNowSilent（touch-channels.ts），复用跨午夜/排他上界逻辑，
+   * 消除第三处重复实现。glow 调度窗口 = SilentHours.silent 窗口，
+   * 语义上 isNowSilent(scheduleHours) 返回 true = 当前时间在调度范围内。
+   */
   function isInSchedule(): boolean {
     const { scheduleStart, scheduleEnd } = glowConfig.value
     if (!scheduleStart || !scheduleEnd) return true
-    const now = new Date()
-    const currentMinutes = now.getHours() * 60 + now.getMinutes()
-    const [sh, sm] = scheduleStart.split(':').map(Number)
-    const [eh, em] = scheduleEnd.split(':').map(Number)
-    const startMinutes = sh * 60 + sm
-    const endMinutes = eh * 60 + em
-    if (startMinutes <= endMinutes) {
-      return currentMinutes >= startMinutes && currentMinutes <= endMinutes
-    }
-    // 跨天调度（如 22:00 - 06:00）
-    return currentMinutes >= startMinutes || currentMinutes <= endMinutes
+    const [sh] = scheduleStart.split(':').map(Number)
+    const [eh] = scheduleEnd.split(':').map(Number)
+    const scheduleHours: SilentHours = { enabled: true, startHour: sh, endHour: eh }
+    return isNowSilent(scheduleHours, DEFAULT_SILENT_EXEMPTION)
   }
 
-  /** 判断光痕是否应该激活 */
+  /**
+   * 判断光痕是否应该激活 —— INCR-674 架构级改造
+   * 内部强制过 checkTouchGuard({ channel: 'glow' }) 架构级硬闸门
+   * （静默→能力位→安息日→宪法）
+   */
   function shouldActivate(isFocusMode = false): boolean {
     if (!glowConfig.value.enabled) return false
     if (!isInSchedule()) return false
     if (isFocusMode && !glowConfig.value.enhanceOnFocus) return false
-    return true
+    // INCR-674：架构级硬闸门强制过闸
+    const guard = checkTouchGuard({
+      channel: 'glow' as const,
+      capsSnapshot: loadAllChannelCaps(),
+      silentHours: DEFAULT_SILENT_HOURS,
+      silentExemption: DEFAULT_SILENT_EXEMPTION,
+    })
+    return guard.ok
+  }
+
+  /** INCR-674：对外暴露守卫结果，供外部查询当前 glow 是否可显示 */
+  function canShowNow(): { ok: boolean; reason?: string } {
+    if (!glowConfig.value.enabled) return { ok: false, reason: 'disabled' }
+    if (!isInSchedule()) return { ok: false, reason: 'outside_schedule' }
+    return checkTouchGuard({
+      channel: 'glow' as const,
+      capsSnapshot: loadAllChannelCaps(),
+      silentHours: DEFAULT_SILENT_HOURS,
+      silentExemption: DEFAULT_SILENT_EXEMPTION,
+    })
   }
 
   /** 重置为默认配置 */
@@ -162,5 +197,7 @@ export function useGlowEngine() {
     isInSchedule,
     shouldActivate,
     reset,
+    // INCR-674 新增
+    canShowNow,
   }
 }
