@@ -89,11 +89,12 @@ describe('sequence-adapter · 单位换算（分钟 → 秒）', () => {
 // ============================================================
 
 describe('sequence-adapter · type → phase 映射', () => {
-  it('③ MeditationType 全部 8 个取值都有映射（无一遗漏、无一为 undefined）', () => {
+  it('③ MeditationType 全部取值都有映射（无一遗漏、无一为 undefined）', () => {
     // 取值域以 types.ts 的 MEDITATION_TYPE_META 键为准（不手抄一份类型名清单，
     // 那样 types.ts 以后加类型时本用例会静默过期）
     const allTypes = Object.keys(MEDITATION_TYPE_META) as MeditationType[]
-    expect(allTypes.length).toBe(8)
+    // 从 8 种扩展到 10 种：新增 open_monitoring（开放监控）+ mindful_eating（正念进食）
+    expect(allTypes.length).toBe(10)
 
     for (const type of allTypes) {
       const phase = phaseForMeditationType(type)
@@ -119,10 +120,12 @@ describe('sequence-adapter · type → phase 映射', () => {
       walking: 'focus',
       mantra: 'focus',
       guided: 'focus',
+      mindful_eating: 'focus',
       body_scan: 'deepen',
       loving_kindness: 'deepen',
       silent: 'deepen',
       visualization: 'deepen',
+      open_monitoring: 'deepen',
     })
   })
 

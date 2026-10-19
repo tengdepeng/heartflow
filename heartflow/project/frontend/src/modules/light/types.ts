@@ -4,7 +4,7 @@
 // ============================================================
 
 /** 冥想类型 */
-export type MeditationType = 'breath' | 'body_scan' | 'loving_kindness' | 'walking' | 'guided' | 'silent' | 'visualization' | 'mantra'
+export type MeditationType = 'breath' | 'body_scan' | 'loving_kindness' | 'open_monitoring' | 'mindful_eating' | 'walking' | 'guided' | 'silent' | 'visualization' | 'mantra'
 
 /** 冥想记录 */
 export interface MeditationRecord {
@@ -98,6 +98,28 @@ export const MEDITATION_TYPE_META: Record<MeditationType, {
       '再送给一个你不太熟悉但心存善意的人。',
       '再送给一个让你有些摩擦的人——不必强求喜欢，只是送出去一份祝福。',
       '最后把这份慈心扩展到所有生命：「愿大家都平安喜乐。」',
+    ],
+  },
+  open_monitoring: {
+    label: '开放监控', icon: '👁️', description: '对当下体验保持不评判的觉察，开放接受一切所是',
+    durationSuggestion: 15,
+    prompts: [
+      '找一个安静的地方坐下，让身体自然放松，不用刻意调整什么。',
+      '把意识像一束光一样打开——允许一切感官体验自然而然地到来：声音、温度、气味、身体的触感。',
+      '念头来了就来了，情绪起了就起了——不用抓住，也不用推开，让它们像云一样飘过。',
+      '当你发现自己在评判时，温柔地注意到这个评判，然后轻轻回到开放的觉察上。',
+      '在这份开放里，没有什么需要被修正，没有什么需要被达成——你只需要在这里，就够了。',
+    ],
+  },
+  mindful_eating: {
+    label: '正念进食', icon: '🍃', description: '在吃东西的每一刻，全然觉察食物的色、香、味与触感',
+    durationSuggestion: 10,
+    prompts: [
+      '拿起食物，先观察它的样子——颜色、形状、纹理，像第一次见到它。',
+      '放到鼻子下面轻轻闻一闻，感受它的香气如何唤起身体的反应。',
+      '慢慢放进嘴里，先不咀嚼——让舌头去感受它的质地、温度、味道。',
+      '开始咀嚼时，觉察每一下咀嚼带来的滋味变化——甜、酸、苦、咸，都去细细品味。',
+      '吞咽之后，停顿一下，感受食物从喉咙滑到胃里的感觉，以及那份微妙的满足。',
     ],
   },
   walking: {

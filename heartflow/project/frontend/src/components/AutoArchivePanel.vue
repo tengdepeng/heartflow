@@ -80,8 +80,9 @@ const gate = computed(() => autoArchiveGateMeta(isTargetActive('data:auto-archiv
 const log = computed(() => getAutoArchiveLog())
 
 const MED_LABEL: Record<MeditationType, string> = {
-  breath: '呼吸', body_scan: '身体扫描', loving_kindness: '慈心', walking: '行禅',
-  guided: '引导', silent: '静默', visualization: '观想', mantra: '持咒',
+  breath: '呼吸', body_scan: '身体扫描', loving_kindness: '慈心',
+  open_monitoring: '开放监控', mindful_eating: '正念进食',
+  walking: '行禅', guided: '引导', silent: '静默', visualization: '观想', mantra: '持咒',
 }
 
 const archivedItems = computed<ArchivedItem[]>(() => {

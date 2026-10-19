@@ -42,6 +42,10 @@ export const SEQUENCE_TYPE_PHASE: Record<MeditationType, PlayerPhase> = {
   visualization: 'deepen',
   // guided（引导冥想）本身是「跟随引导语」的动作，与 breath 同属收拢注意力 → 专注
   guided: 'focus',
+  // open_monitoring（开放监控）扩展觉察到一切所是 → 深入
+  open_monitoring: 'deepen',
+  // mindful_eating（正念进食）收拢注意力到单一动作 → 专注
+  mindful_eating: 'focus',
 }
 
 /**
