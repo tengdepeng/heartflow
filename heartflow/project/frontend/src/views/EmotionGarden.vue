@@ -333,6 +333,54 @@
         </section>
       </transition>
 
+      <!-- INCR-557：温和状态自评（主动触发、非诊断、必挂安全岛） -->
+      <section class="self-check-wrap">
+        <button v-if="!selfCheckOpen" class="sc-entry" @click="openSelfCheck">
+          <span class="sc-entry-icon">🍃</span>
+          <span class="sc-entry-text">给自己做一个温和的状态留意</span>
+        </button>
+
+        <div v-else class="self-check" data-enter>
+          <header class="sc-head">
+            <strong>过去两周的感受</strong>
+            <button class="sc-close" @click="selfCheckOpen = false">×</button>
+          </header>
+
+          <!-- 表单 -->
+          <div v-if="!selfCheckResult" class="sc-form">
+            <div v-for="item in SELF_CHECK_ITEMS" :key="item.id" class="sc-q">
+              <p class="sc-q-text">{{ item.question }}</p>
+              <div class="sc-opts">
+                <button
+                  v-for="(opt, idx) in item.options"
+                  :key="idx"
+                  :class="['sc-opt', selfCheckAnswers[item.id] === idx ? 'is-sel' : '']"
+                  @click="selfCheckAnswers[item.id] = idx"
+                >{{ opt }}</button>
+              </div>
+            </div>
+            <div class="sc-actions">
+              <button class="sc-submit" @click="submitSelfCheck">看看结果</button>
+              <button class="sc-cancel" @click="selfCheckOpen = false">取消</button>
+            </div>
+          </div>
+
+          <!-- 结果卡 -->
+          <div v-else class="sc-result">
+            <div class="sc-band">
+              <span class="sc-band-label">{{ selfCheckResult.bandLabel }}</span>
+              <span class="sc-score">参考区间 {{ selfCheckResult.total }} / 15</span>
+            </div>
+            <p class="sc-advice">{{ selfCheckResult.advice }}</p>
+            <div v-if="selfCheckResult.sanctuaryEntry" class="sc-sanctuary">
+              <button class="sc-sanctuary-btn" @click="goSanctuary">去安全岛静静</button>
+            </div>
+            <p class="sc-disclaimer">{{ selfCheckResult.disclaimer }}</p>
+            <button class="sc-reset" @click="resetSelfCheck">重新做一次</button>
+          </div>
+        </div>
+      </section>
+
       <!-- 输入行 -->
       <div class="input-row">
         <input
@@ -836,6 +884,9 @@ import {
   BODY_SENSATION_PRESETS,
   emotionBodyMatrix,
   CORE_TYPES,
+  // INCR-557：温和状态自评（非诊断，必挂安全岛）
+  SELF_CHECK_ITEMS,
+  scoreSelfCheck,
 } from '../modules/emotion'
 // INCR-560：呈现式情绪动力学（规格情绪池 #9/#23/#30/#31/#32/#33，呈现式不评判）
 import {
@@ -846,7 +897,7 @@ import {
   emotionSwitching,
   emotionFatigue,
 } from '../modules/emotion'
-import type { FirstAid, ThinkingTrap } from '../modules/emotion'
+import type { FirstAid, ThinkingTrap, SelfCheckResult } from '../modules/emotion'
 import { useAdvisor } from '../resonance/bridges/advisor'
 import GardenFlower from '../components/GardenFlower.vue'
 import GardenHealthPanel from '../components/GardenHealthPanel.vue'
@@ -964,6 +1015,23 @@ const firstAidDeps = {
 const firstAid = computed<FirstAid | null>(() =>
   isLowMood(selectedType.value, selectedIntensity.value) ? buildFirstAid(selectedType.value, firstAidDeps) : null,
 )
+
+// INCR-557：温和状态自评（非诊断，必挂安全岛入口）
+const selfCheckOpen = ref(false)
+const selfCheckAnswers = ref<Record<string, number>>({})
+const selfCheckResult = ref<SelfCheckResult | null>(null)
+function openSelfCheck() {
+  selfCheckAnswers.value = {}
+  selfCheckResult.value = null
+  selfCheckOpen.value = true
+}
+function submitSelfCheck() {
+  selfCheckResult.value = scoreSelfCheck(selfCheckAnswers.value)
+}
+function resetSelfCheck() {
+  selfCheckAnswers.value = {}
+  selfCheckResult.value = null
+}
 
 // INCR-551：活动↔情绪关联（基于全部记录只读聚合）
 const activityStats = computed(() => activityMoodStats(garden.records.value))
@@ -3601,6 +3669,59 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   transition: all 0.2s;
 }
 .fa-btn:hover { background: rgba(212, 165, 116, 0.2); }
+
+/* ---- INCR-557：温和状态自评（非诊断） ---- */
+.self-check-wrap {
+  width: min(860px, 100%);
+  margin: 0 auto 14px;
+}
+.sc-entry {
+  display: flex; align-items: center; gap: 8px;
+  padding: 10px 16px; border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--fg-muted, #9a9a9a); font-size: 13px;
+  cursor: pointer; transition: all 0.2s;
+}
+.sc-entry:hover { background: rgba(255, 255, 255, 0.08); color: var(--fg, #c4c4c4); }
+.sc-entry-icon { font-size: 16px; }
+.self-check {
+  padding: 18px 20px; border-radius: 14px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(6px);
+}
+.sc-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+.sc-head strong { font-size: 14px; color: var(--fg, #c4c4c4); font-weight: 500; }
+.sc-close { background: none; border: none; color: var(--fg-muted, #7a7a7a); font-size: 18px; cursor: pointer; }
+.sc-close:hover { color: var(--fg, #c4c4c4); }
+.sc-q { margin-bottom: 14px; }
+.sc-q-text { font-size: 13px; color: var(--fg, #c4c4c4); margin-bottom: 8px; line-height: 1.5; }
+.sc-opts { display: flex; flex-wrap: wrap; gap: 6px; }
+.sc-opt {
+  padding: 5px 12px; border-radius: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--fg-muted, #8a8a8a); font-size: 12px;
+  cursor: pointer; transition: all 0.15s;
+}
+.sc-opt:hover { background: rgba(255, 255, 255, 0.08); color: var(--fg, #c4c4c4); }
+.sc-opt.is-sel { background: rgba(212, 165, 116, 0.18); border-color: rgba(212, 165, 116, 0.4); color: #e0c89a; }
+.sc-actions { display: flex; gap: 8px; margin-top: 18px; justify-content: flex-end; }
+.sc-submit { padding: 7px 18px; border-radius: 10px; background: rgba(212, 165, 116, 0.22); border: 1px solid rgba(212, 165, 116, 0.4); color: #e0c89a; font-size: 13px; cursor: pointer; }
+.sc-submit:hover { background: rgba(212, 165, 116, 0.32); }
+.sc-cancel { padding: 7px 14px; border-radius: 10px; background: transparent; border: 1px solid rgba(255, 255, 255, 0.1); color: var(--fg-muted, #8a8a8a); font-size: 13px; cursor: pointer; }
+.sc-cancel:hover { color: var(--fg, #c4c4c4); border-color: rgba(255, 255, 255, 0.2); }
+.sc-result { text-align: center; padding: 14px 8px; }
+.sc-band { margin-bottom: 12px; }
+.sc-band-label { font-size: 15px; font-weight: 500; color: #e0c89a; }
+.sc-score { display: block; font-size: 12px; color: var(--fg-muted, #7a7a7a); margin-top: 4px; }
+.sc-advice { font-size: 13.5px; color: var(--fg, #c4c4c4); line-height: 1.7; margin: 0 auto 14px; max-width: 380px; }
+.sc-sanctuary-btn { padding: 8px 20px; border-radius: 10px; background: rgba(170, 190, 200, 0.18); border: 1px solid rgba(170, 190, 200, 0.35); color: #b8c8d0; font-size: 13px; cursor: pointer; margin-bottom: 10px; }
+.sc-sanctuary-btn:hover { background: rgba(170, 190, 200, 0.28); }
+.sc-disclaimer { font-size: 11.5px; color: var(--fg-muted, #6a6a6a); line-height: 1.6; margin-bottom: 14px; font-style: italic; }
+.sc-reset { background: none; border: none; color: var(--fg-muted, #7a7a7a); font-size: 12px; cursor: pointer; }
+.sc-reset:hover { color: var(--fg, #c4c4c4); }
 
 /* ---- INCR-554：思维陷阱温和提示 ---- */
 .thinking-traps {
