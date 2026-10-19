@@ -3,6 +3,24 @@
 // 统一导出桌面小组件、锁屏光痕、幕僚问候浮窗
 // ============================================================
 
+export {
+  TOUCH_CHANNEL_META,
+  DEFAULT_SILENT_HOURS,
+  DEFAULT_SILENT_EXEMPTION,
+  CN_HOLIDAYS_2026,
+  isNowSilent,
+  checkTouchGuard,
+  loadAllChannelCaps,
+  saveChannelCap,
+  useTouchGuard,
+} from './touch-channels'
+export type {
+  TouchChannel,
+  SilentHours,
+  SilentExemption,
+  TouchGuardContext,
+} from './touch-channels'
+
 export { useWidgetManager } from './widget-manager'
 export { useGlowEngine } from './glow-engine'
 export { useGreetingEngine } from './greeting-engine'
