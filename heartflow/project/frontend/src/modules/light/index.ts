@@ -102,6 +102,23 @@ export type {
   LightSoundId,
 } from './light-audio'
 
+// ---- 光之庭生长引擎（INCR-656：冥想累计时长 → 5 级生长阶段）----
+export {
+  computeTotalMinutes,
+  computeTotalSessions,
+  computeGrowthLevel,
+  computeProgressToNext,
+  computeGrowthMetrics,
+  getNextStageMeta,
+  formatMinutes,
+  GROWTH_STAGES,
+} from './light-garden'
+export type {
+  GrowthStage,
+  GrowthStageMeta,
+  GrowthMetrics,
+} from './light-garden'
+
 // ---- 呈现式记忆节律引擎（INCR-561/565：市面借鉴反哺 · 规格记忆认知群）----
 export {
   forgettingCurve,
