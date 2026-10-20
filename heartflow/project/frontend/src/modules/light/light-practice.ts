@@ -277,6 +277,16 @@ const LIGHT_PRACTICE_KEY = 'hf:light:practice'
 const LIGHT_POINTS_KEY = 'hf:light:points'
 const CLARITY_TRACKER_KEY = 'hf:light:clarity'
 const LIGHT_PRACTICE_TODAY_KEY = 'hf:light:practice_today' // INCR-655 每日完成去重
+const LIGHT_PRACTICE_HISTORY_KEY = 'hf:light:practice_history' // INCR-659 二期：光行完成历史（append-only 数组）
+
+/** 单条光行历史记录 */
+export interface LightPracticeHistoryEntry {
+  /** YYYY-MM-DD */
+  date: string
+  templateId: string
+  /** ISO 时间戳（精确到分钟，避免同日多次无法区分先后） */
+  timestamp: string
+}
 
 // ============================================================
 // 修习实践引擎
@@ -479,26 +489,53 @@ export function useLightPractice() {
     } catch { return false }
   }
 
-  /** 标记今日光行已完成 */
+  /** 标记今日光行已完成 —— 同步写入去重标记 + 追加历史 */
   function markLightPracticeCompleted(templateId: string): void {
     try {
       const today = getLocalDateKey()
+      const nowIso = new Date().toISOString()
+
+      // ① 每日去重标记（原逻辑不变）
       const raw = storage.getKV<Record<string, string>>(LIGHT_PRACTICE_TODAY_KEY, {})
       raw[templateId] = today
       storage.setKV(LIGHT_PRACTICE_TODAY_KEY, raw)
+
+      // ② INCR-659 二期：历史 append（供 insight 面板 computePracticeCompletion 消费）
+      const history = storage.getKV<LightPracticeHistoryEntry[]>(LIGHT_PRACTICE_HISTORY_KEY, [])
+      history.push({ date: today, templateId, timestamp: nowIso })
+      // 裁剪到 90 天窗口（覆盖 insight 默认 30d + 未来扩展）
+      const cutoff = Date.now() - 90 * 86400000
+      const trimmed = history.filter(h => new Date(h.timestamp).getTime() >= cutoff)
+      storage.setKV(LIGHT_PRACTICE_HISTORY_KEY, trimmed)
     } catch { /* 忽略存储错误 */ }
   }
 
-  /** 清除旧日期（保留近 7 天） */
+  /** INCR-659 二期：读取光行历史（供 InsightPanel 传给 computePracticeCompletion） */
+  function getPracticeHistory(): LightPracticeHistoryEntry[] {
+    try {
+      const arr = storage.getKV<LightPracticeHistoryEntry[]>(LIGHT_PRACTICE_HISTORY_KEY, [])
+      return Array.isArray(arr) ? arr : []
+    } catch { return [] }
+  }
+
+  /** 清除旧日期（保留近 90 天，与历史裁剪窗口对齐） */
   function cleanupLightPracticeLog(): void {
     try {
+      const cutoff = Date.now() - 90 * 86400000
+
+      // ① 去重标记裁剪
       const raw = storage.getKV<Record<string, string>>(LIGHT_PRACTICE_TODAY_KEY, {})
-      const cutoff = Date.now() - 7 * 86400000
       const filtered: Record<string, string> = {}
       for (const [k, v] of Object.entries(raw)) {
         if (new Date(v).getTime() >= cutoff) filtered[k] = v
       }
       storage.setKV(LIGHT_PRACTICE_TODAY_KEY, filtered)
+
+      // ② 历史同步裁剪
+      const history = storage.getKV<LightPracticeHistoryEntry[]>(LIGHT_PRACTICE_HISTORY_KEY, [])
+      if (Array.isArray(history)) {
+        storage.setKV(LIGHT_PRACTICE_HISTORY_KEY, history.filter(h => new Date(h.timestamp).getTime() >= cutoff))
+      }
     } catch { /* 忽略 */ }
   }
 
@@ -528,6 +565,8 @@ export function useLightPractice() {
     isLightPracticeCompleted,
     markLightPracticeCompleted,
     cleanupLightPracticeLog,
+    // INCR-659 二期 · 光行历史
+    getPracticeHistory,
   }
 }
 
