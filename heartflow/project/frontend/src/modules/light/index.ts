@@ -144,6 +144,19 @@ export type {
   SleepStory,
 } from './light-sleep'
 
+// ---- 冥想洞察仪表盘（INCR-659：类型分布 / 时长趋势 / 聚合 summary / gentleFacts）----
+export {
+  computeTypeDistribution,
+  computeDurationTrend,
+  computeInsightSummary,
+  generateInsightFacts,
+} from './light-insight'
+export type {
+  TypeBucket,
+  DailyPoint,
+  InsightSummary,
+} from './light-insight'
+
 // ---- 呈现式记忆节律引擎（INCR-561/565：市面借鉴反哺 · 规格记忆认知群）----
 export {
   forgettingCurve,

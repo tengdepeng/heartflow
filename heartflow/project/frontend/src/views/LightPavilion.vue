@@ -134,6 +134,9 @@
     <!-- 目标截止日（OCTA 对标候选 E：goal-deadline 引擎，本地日期 + 温和呈现，不弹窗不推送） -->
     <GoalDeadlinePanel />
 
+    <!-- 冥想洞察仪表盘（INCR-659：类型分布 / 时长趋势 / 温和事实 / 身体信号，一次 computed 拿全量） -->
+    <InsightPanel :records="lp.meditations.value" />
+
     <!-- 穹顶星光（愿景） -->
     <section data-enter class="dome-section">
       <div class="tier-header vision-header"><span>✨ 愿景 · 穹顶星光</span><button class="btn-add-sm" @click="openCreate('vision')">+</button></div>
@@ -528,6 +531,7 @@ import LightStreakPanel from '../components/LightStreakPanel.vue'
 import LightGardenPanel from '../components/LightGardenPanel.vue'
 import BodySyncPanel from '../components/BodySyncPanel.vue'
 import SleepStoryPanel from '../components/SleepStoryPanel.vue'
+import InsightPanel from '../components/InsightPanel.vue'
 import { useRoomResonance } from '../modules/room-resonance'
 import { useLightPavilion, MEDITATION_TYPE_META } from '../modules/light'
 import {

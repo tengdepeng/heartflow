@@ -1,0 +1,402 @@
+<!--
+  INCR-659 · 冥想洞察仪表盘
+
+  温和呈现原则：
+    - 一次 computed 拿全量，纯呈现无状态
+    - 不评价好坏 · 只报数值 / 分布事实
+    - gentleFacts 宪法闸门（generateInsightFacts 内置 banned）
+    - 空数据温和降级（"还没有足够的冥想数据"）
+    - 被动显示，不过 checkTouchGuard（ADR-5）
+-->
+<script setup lang="ts">
+import { computed } from 'vue'
+import {
+  computeInsightSummary,
+  generateInsightFacts,
+  formatDiffArrow,
+} from '../modules/light'
+import type { MeditationRecord } from '../modules/light/types'
+import {
+  correlateBodySignals,
+} from '../modules/light/light-body-sync'
+import { useHealthStore } from '../stores/health'
+
+const props = defineProps<{
+  records: MeditationRecord[]
+}>()
+
+const healthStore = useHealthStore()
+
+// ---- 一次 computed 拿全量 ----
+const summary = computed(() => computeInsightSummary(props.records))
+const facts = computed(() => generateInsightFacts(summary.value))
+
+// ---- 身体信号（桥接 health store → BodySignalRecord[]）----
+const bodySignals = computed(() => {
+  const resting = (healthStore.restingHrRecords ?? []) as { date: string; bpm: number; hrv?: number }[]
+  return resting.map(r => ({ date: r.date, bpm: r.bpm, hrv: r.hrv }))
+})
+const bodyCorrelation = computed(() =>
+  correlateBodySignals(props.records, bodySignals.value),
+)
+
+// ---- 时长趋势 SVG 归一化 ----
+const maxMinutes7d = computed(() =>
+  Math.max(1, ...summary.value.trend7d.map(p => p.minutes)),
+)
+</script>
+
+<template>
+  <section data-enter class="panel insight-panel">
+    <header class="panel-header">
+      <h3 class="panel-title">📊 冥想洞察</h3>
+      <p class="panel-sub">这些数字记录了你的冥想轨迹</p>
+    </header>
+
+    <!-- 空数据温和降级 -->
+    <div v-if="summary.totalSessions === 0" class="empty-hint">
+      <p>还没有冥想记录。开始第一次，这里就会慢慢长起来。</p>
+    </div>
+
+    <template v-else>
+      <!-- ① 顶部统计卡 -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-num">{{ summary.totalMinutes }}</span>
+          <span class="stat-label">分钟</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num">{{ summary.totalSessions }}</span>
+          <span class="stat-label">次</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num">{{ summary.activeDays }}</span>
+          <span class="stat-label">天</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num">{{ summary.avgMinutes }}</span>
+          <span class="stat-label">分/次</span>
+        </div>
+      </div>
+
+      <!-- ② 类型分布（横向条形图） -->
+      <div class="section">
+        <h4 class="section-title">冥想类型分布</h4>
+        <div class="type-dist">
+          <div
+            v-for="b in summary.typeDistribution"
+            :key="b.type"
+            class="type-row"
+            :class="{ zero: b.count === 0 }"
+          >
+            <span class="type-icon">{{ b.icon }}</span>
+            <span class="type-label">{{ b.label }}</span>
+            <div class="type-bar-wrap">
+              <div
+                class="type-bar"
+                :style="{ width: (b.ratio * 100) + '%' }"
+              ></div>
+            </div>
+            <span class="type-count">{{ b.count }} 次</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ③ 时长趋势（7 天迷你条形图，纯 CSS） -->
+      <div class="section">
+        <h4 class="section-title">最近 7 天</h4>
+        <div class="trend-bars">
+          <div
+            v-for="p in summary.trend7d"
+            :key="p.date"
+            class="trend-col"
+          >
+            <div class="trend-bar-wrap">
+              <div
+                class="trend-bar"
+                :style="{ height: Math.max(2, (p.minutes / maxMinutes7d) * 100) + '%' }"
+                :title="p.date + '：' + p.minutes + ' 分钟'"
+              ></div>
+            </div>
+            <span class="trend-label">{{ p.date.slice(-2) }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ④ 连续 + 生长 -->
+      <div class="section two-col">
+        <div class="col-card">
+          <span class="col-num">{{ summary.streak.currentStreak }}</span>
+          <span class="col-label">当前连续（天）</span>
+          <span class="col-sub">最长 {{ summary.streak.longestStreak }} 天</span>
+        </div>
+        <div class="col-card">
+          <span class="col-num">{{ summary.growth.stageMeta.label }}</span>
+          <span class="col-label">光之庭</span>
+          <span class="col-sub">
+            {{ summary.growth.nextStageMeta
+              ? `距 ${summary.growth.nextStageMeta.label} 还需 ${Math.round(100 - summary.growth.progressToNext)}%`
+              : '✦ 已满'
+            }}
+          </span>
+        </div>
+      </div>
+
+      <!-- ⑤ 温和事实列表 -->
+      <div class="section">
+        <h4 class="section-title">温和的事实</h4>
+        <ul class="facts-list">
+          <li v-for="(f, i) in facts" :key="i" class="fact-item">
+            · {{ f }}
+          </li>
+        </ul>
+      </div>
+
+      <!-- ⑥ 身体信号关联（可选，有数据才显示） -->
+      <div
+        v-if="bodyCorrelation.bpm.withSamples >= 3 || bodyCorrelation.hrv.withSamples >= 3 || bodyCorrelation.deepSleep.withSamples >= 3"
+        class="section"
+      >
+        <h4 class="section-title">身体信号</h4>
+        <p class="section-note">
+          冥想日 vs 非冥想日的数值对比（不代表因果）
+        </p>
+        <div class="body-cards">
+          <div class="body-card" v-if="bodyCorrelation.bpm.withSamples > 0">
+            <span class="body-key">静息心率</span>
+            <span class="body-val">
+              {{ bodyCorrelation.bpm.withMeditation?.toFixed(1) ?? '—' }}
+              <span class="body-diff" :class="bodyCorrelation.bpm.diff !== null ? (bodyCorrelation.bpm.diff < 0 ? 'down' : 'up') : ''">
+                {{ formatDiffArrow(bodyCorrelation.bpm.diff, 'bpm') }}
+              </span>
+            </span>
+          </div>
+          <div class="body-card" v-if="bodyCorrelation.hrv.withSamples > 0">
+            <span class="body-key">HRV</span>
+            <span class="body-val">
+              {{ bodyCorrelation.hrv.withMeditation?.toFixed(1) ?? '—' }} ms
+              <span class="body-diff" :class="bodyCorrelation.hrv.diff !== null ? (bodyCorrelation.hrv.diff < 0 ? 'down' : 'up') : ''">
+                {{ formatDiffArrow(bodyCorrelation.hrv.diff, 'ms') }}
+              </span>
+            </span>
+          </div>
+          <div class="body-card" v-if="bodyCorrelation.deepSleep.withSamples > 0">
+            <span class="body-key">深睡时长</span>
+            <span class="body-val">
+              {{ bodyCorrelation.deepSleep.withMeditation?.toFixed(0) ?? '—' }} 分
+              <span class="body-diff" :class="bodyCorrelation.deepSleep.diff !== null ? (bodyCorrelation.deepSleep.diff < 0 ? 'down' : 'up') : ''">
+                {{ formatDiffArrow(bodyCorrelation.deepSleep.diff, '分') }}
+              </span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </template>
+  </section>
+</template>
+
+<style scoped>
+.insight-panel {
+  padding: 18px 16px;
+}
+
+.panel-header { margin-bottom: 14px; }
+.panel-title { font-size: 1.05rem; font-weight: 600; margin: 0 0 2px; }
+.panel-sub { font-size: 0.78rem; color: var(--text-muted); margin: 0; }
+
+.empty-hint {
+  padding: 16px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.stat-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  padding: 12px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+.stat-num {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1;
+}
+.stat-label {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.section {
+  margin-bottom: 16px;
+}
+.section-title {
+  font-size: 0.88rem;
+  font-weight: 600;
+  margin: 0 0 10px;
+  color: var(--text-secondary);
+}
+.section-note {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin: -6px 0 8px;
+}
+
+/* 类型分布 */
+.type-dist {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.type-row {
+  display: grid;
+  grid-template-columns: 20px 60px 1fr 50px;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+}
+.type-row.zero { opacity: 0.4; }
+.type-icon { text-align: center; }
+.type-label { color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.type-bar-wrap {
+  height: 6px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.type-bar {
+  height: 100%;
+  background: linear-gradient(90deg, rgba(180, 180, 255, 0.6), rgba(180, 180, 255, 0.9));
+  border-radius: 3px;
+  transition: width 0.3s;
+}
+.type-count {
+  text-align: right;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+}
+
+/* 时长趋势 */
+.trend-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  height: 80px;
+  padding-top: 4px;
+}
+.trend-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  height: 100%;
+}
+.trend-bar-wrap {
+  flex: 1;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 4px;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+.trend-bar {
+  width: 100%;
+  background: linear-gradient(to top, rgba(180, 180, 255, 0.5), rgba(180, 180, 255, 0.85));
+  border-radius: 4px 4px 0 0;
+  transition: height 0.3s;
+  min-height: 2px;
+}
+.trend-label {
+  font-size: 0.65rem;
+  color: var(--text-muted);
+}
+
+/* 两列卡 */
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.col-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.col-num {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+.col-label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+.col-sub {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* 事实 */
+.facts-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.fact-item {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* 身体信号 */
+.body-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.body-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 8px;
+  font-size: 0.82rem;
+}
+.body-key { color: var(--text-muted); }
+.body-val {
+  color: var(--text-primary);
+  font-weight: 500;
+}
+.body-diff {
+  font-size: 0.72rem;
+  margin-left: 4px;
+  color: var(--text-muted);
+}
+.body-diff.up { color: #f5a623; }
+.body-diff.down { color: #7ec8a0; }
+</style>
