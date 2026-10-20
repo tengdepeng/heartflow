@@ -88,6 +88,20 @@ export type {
   BodySensationTag,
 } from './light-checkin'
 
+// ---- 冥想音频库引擎（INCR-651：Web Audio 纯合成声场，零外部文件）----
+export {
+  createSoundChain,
+  isValidSoundId,
+  getSoundMeta,
+  useLightAudio,
+  recommendSoundForMeditation,
+} from './light-audio'
+export type {
+  SynthResult,
+  LightAudioState,
+  LightSoundId,
+} from './light-audio'
+
 // ---- 呈现式记忆节律引擎（INCR-561/565：市面借鉴反哺 · 规格记忆认知群）----
 export {
   forgettingCurve,

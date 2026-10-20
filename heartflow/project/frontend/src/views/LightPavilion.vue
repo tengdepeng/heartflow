@@ -113,6 +113,9 @@
     <!-- 冥想定时器（INCR-652：Web Audio 合成铃音 + 轻量状态机） -->
     <MeditationTimerPanel />
 
+    <!-- 冥想声场（INCR-651：Web Audio 纯合成 11 种声场，零外部音频文件） -->
+    <MeditationAudioPanel />
+
     <!-- 情绪快照（INCR-654：冥想前/后前后对照，只呈现事实不评价） -->
     <MeditationCheckinPanel />
 
@@ -510,6 +513,7 @@ import LightMilestoneTrail from '../components/LightMilestoneTrail.vue'
 import OldDreamPanel from '../components/OldDreamPanel.vue'
 import LightPracticePanel from '../components/LightPracticePanel.vue'
 import MeditationTimerPanel from '../components/MeditationTimerPanel.vue'
+import MeditationAudioPanel from '../components/MeditationAudioPanel.vue'
 import MeditationCheckinPanel from '../components/MeditationCheckinPanel.vue'
 import LightStreakPanel from '../components/LightStreakPanel.vue'
 import { useRoomResonance } from '../modules/room-resonance'
