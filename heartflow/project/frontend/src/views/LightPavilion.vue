@@ -107,6 +107,9 @@
     <!-- 光之脉络（INCR-442：复用 goal-visualization 引擎 buildRadialLayout/getDomainProgress/getTierStats，暖琥珀径向总览） -->
     <LightVeinPanel :goals="goal.goals.value" />
 
+    <!-- 光行实践（INCR-655 视图层补全：4 模板 + 时段推荐 + 今日完成标记） -->
+    <LightPracticePanel />
+
     <!-- 目标截止日（OCTA 对标候选 E：goal-deadline 引擎，本地日期 + 温和呈现，不弹窗不推送） -->
     <GoalDeadlinePanel />
 
@@ -496,6 +499,7 @@ import LightVeinPanel from '../components/LightVeinPanel.vue'
 import GoalDeadlinePanel from '../components/GoalDeadlinePanel.vue'
 import LightMilestoneTrail from '../components/LightMilestoneTrail.vue'
 import OldDreamPanel from '../components/OldDreamPanel.vue'
+import LightPracticePanel from '../components/LightPracticePanel.vue'
 import { useRoomResonance } from '../modules/room-resonance'
 import { useLightPavilion, MEDITATION_TYPE_META } from '../modules/light'
 import {
