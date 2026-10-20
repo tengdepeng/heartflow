@@ -1,0 +1,457 @@
+<!--
+  留光阁 · 冥想定时器面板（INCR-652 视图层）
+  引擎层 light-timer.ts 已落地：Web Audio 合成铃音 + 轻量状态机
+  被动呈现，不主动推送，不过 checkTouchGuard
+-->
+<template>
+  <section data-enter class="mt-section">
+    <div class="section-label-row">
+      <span class="section-label">🧘 冥想定时器</span>
+      <span class="section-note">选一种冥想，让自己安静一会儿</span>
+    </div>
+
+    <!-- 定时器主体卡片 -->
+    <div class="mt-card">
+      <!-- 顶部：冥想类型选择 -->
+      <div class="mt-type-picker">
+        <button
+          v-for="type in typeKeys"
+          :key="type"
+          :class="[
+            'mt-type-btn',
+            { active: timer.config.meditationType === type },
+          ]"
+          :title="MEDITATION_TYPE_META[type]?.description"
+          @click="onSelectType(type)"
+        >
+          <span class="mt-type-icon">{{ MEDITATION_TYPE_META[type]?.icon }}</span>
+          <span class="mt-type-name">{{ MEDITATION_TYPE_META[type]?.label }}</span>
+        </button>
+      </div>
+
+      <!-- 时长预设 -->
+      <div class="mt-duration-row">
+        <span class="mt-duration-label">时长</span>
+        <button
+          v-for="d in durationPresets"
+          :key="d"
+          :class="['mt-dur-btn', { active: timer.config.durationMinutes === d }]"
+          @click="timer.setDurationMinutes(d)"
+          :disabled="timer.state.value === 'running' || timer.state.value === 'paused'"
+        >{{ d }}分钟</button>
+        <!-- 类型建议时长徽章 -->
+        <span v-if="suggestedBadge" class="mt-suggest-badge">建议 {{ suggestedBadge }}min</span>
+      </div>
+
+      <!-- 进度环 + 时间显示 -->
+      <div class="mt-display-row">
+        <div class="mt-progress-wrap">
+          <svg class="mt-progress-ring" viewBox="0 0 120 120">
+            <circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="3" />
+            <circle
+              cx="60" cy="60" r="52" fill="none"
+              stroke="var(--accent, #c8b48c)" stroke-width="3" stroke-linecap="round"
+              :stroke-dasharray="circumference"
+              :stroke-dashoffset="dashOffset"
+              transform="rotate(-90, 60, 60)"
+              class="mt-progress-fill"
+            />
+          </svg>
+          <div class="mt-progress-center">
+            <span class="mt-time">{{ timer.displayTime }}</span>
+            <span class="mt-state-label">{{ stateLabel }}</span>
+          </div>
+        </div>
+
+        <!-- 控制按钮 -->
+        <div class="mt-controls">
+          <template v-if="timer.state.value === 'idle' || timer.state.value === 'completed'">
+            <button class="mt-btn mt-btn-primary" @click="timer.start()">
+              开始冥想
+            </button>
+          </template>
+          <template v-else-if="timer.state.value === 'running'">
+            <button class="mt-btn mt-btn-primary" @click="timer.pause()">暂停</button>
+            <button class="mt-btn mt-btn-ghost" @click="timer.stop()">停止</button>
+          </template>
+          <template v-else-if="timer.state.value === 'paused'">
+            <button class="mt-btn mt-btn-primary" @click="timer.resume()">继续</button>
+            <button class="mt-btn mt-btn-ghost" @click="timer.stop()">停止</button>
+          </template>
+          <button
+            v-if="timer.state.value !== 'idle' && timer.state.value !== 'completed'"
+            class="mt-btn mt-btn-skip"
+            @click="timer.skipToEnd()"
+          >结束</button>
+        </div>
+      </div>
+
+      <!-- 完成状态温和提示（不评价好坏） -->
+      <div v-if="timer.state.value === 'completed'" class="mt-complete-note">
+        你刚才安静了 {{ elapsedMinutesRounded }} 分钟。就够了。
+      </div>
+
+      <!-- 音效设置（折叠） -->
+      <details class="mt-audio-settings">
+        <summary class="mt-audio-toggle">音效设置</summary>
+        <div class="mt-audio-options">
+          <label class="mt-audio-row">
+            <input type="checkbox" v-model="timer.config.playStartBell" />
+            <span>开始铃（深沉 528Hz 渐强）</span>
+          </label>
+          <label class="mt-audio-row">
+            <input type="checkbox" v-model="timer.config.playEndBell" />
+            <span>结束铃（柔和 1046Hz 渐弱）</span>
+          </label>
+          <label class="mt-audio-row">
+            <input type="checkbox" v-model="timer.config.intervalBellEnabled" />
+            <span>节拍铃（冥想中每隔一段时间轻提示）</span>
+          </label>
+          <div v-if="timer.config.intervalBellEnabled" class="mt-interval-pick">
+            <span class="mt-interval-label">每</span>
+            <button
+              v-for="m in intervalOptions"
+              :key="m"
+              :class="['mt-interval-btn', { active: timer.config.intervalMinutes === m }]"
+              @click="timer.config.intervalMinutes = m"
+            >{{ m }}min</button>
+            <span class="mt-interval-label">响一声</span>
+          </div>
+        </div>
+      </details>
+    </div>
+  </section>
+</template>
+
+<script setup lang="ts">
+import { computed } from 'vue'
+import { useMeditationTimer } from '../modules/light/light-timer'
+import { MEDITATION_TYPE_META } from '../modules/light/types'
+import type { MeditationType } from '../modules/light/types'
+
+const timer = useMeditationTimer()
+
+// config / state 都是 reactive 对象（不是 ref），template 和 script 都直接访问属性
+const typeKeys: MeditationType[] = [
+  'breath', 'body_scan', 'loving_kindness',
+  'open_monitoring', 'mindful_eating',
+  'walking', 'guided', 'silent', 'visualization', 'mantra',
+]
+
+const durationPresets = [5, 10, 15, 20]
+const intervalOptions = [3, 5, 10]
+
+const circumference = 2 * Math.PI * 52
+
+const dashOffset = computed(() => circumference * (1 - timer.progress.value))
+
+const stateLabel = computed(() => {
+  switch (timer.state.value) {
+    case 'idle': return '等待开始'
+    case 'running': return '正在冥想'
+    case 'paused': return '已暂停'
+    case 'completed': return '已完成'
+  }
+})
+
+/** 类型建议时长徽章 */
+const suggestedBadge = computed(() => {
+  const t = timer.config.meditationType
+  if (!t) return null
+  const suggested = MEDITATION_TYPE_META[t]?.durationSuggestion
+  if (!suggested) return null
+  return suggested !== timer.config.durationMinutes ? suggested : null
+})
+
+const elapsedMinutesRounded = computed(() => Math.round(timer.totalSeconds.value / 60))
+
+function onSelectType(t: MeditationType) {
+  if (timer.state.value === 'running' || timer.state.value === 'paused') return
+  timer.setMeditationType(t)
+}
+</script>
+
+<style scoped>
+/* ---- 外层 section（复用 LightPracticePanel 风格） ---- */
+.mt-section {
+  margin-bottom: 20px;
+  padding: 14px;
+  border-radius: 12px;
+  background: rgba(var(--bg-card-rgb, 12, 10, 8), 0.5);
+  border: 1px solid rgba(var(--accent-rgb, 200, 180, 140), 0.08);
+  position: relative;
+  z-index: 1;
+}
+.section-label-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.section-label {
+  font-size: 13px;
+  color: var(--text-secondary, rgba(255, 255, 255, 0.55));
+  font-weight: 400;
+}
+.section-note {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.35);
+}
+
+/* ---- 主体卡片 ---- */
+.mt-card {
+  border-radius: 10px;
+  padding: 16px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* ============================================================
+   冥想类型选择器（10 种，横向滚动小按钮）
+   ============================================================ */
+.mt-type-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+.mt-type-btn {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 10px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.03);
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 11px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.mt-type-btn:hover {
+  background: rgba(var(--accent-rgb, 200, 180, 140), 0.08);
+  color: rgba(255, 255, 255, 0.85);
+  border-color: rgba(var(--accent-rgb, 200, 180, 140), 0.2);
+}
+.mt-type-btn.active {
+  background: rgba(var(--accent-rgb, 200, 180, 140), 0.15);
+  border-color: var(--accent, #c8b48c);
+  color: var(--accent, #c8b48c);
+}
+.mt-type-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.mt-type-icon { font-size: 13px; }
+.mt-type-name { font-weight: 400; }
+
+/* ============================================================
+   时长预设
+   ============================================================ */
+.mt-duration-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+.mt-duration-label {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.4);
+}
+.mt-dur-btn {
+  padding: 4px 10px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 11px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.mt-dur-btn:hover {
+  border-color: rgba(var(--accent-rgb, 200, 180, 140), 0.3);
+  color: rgba(255, 255, 255, 0.9);
+}
+.mt-dur-btn.active {
+  background: rgba(var(--accent-rgb, 200, 180, 140), 0.2);
+  border-color: var(--accent, #c8b48c);
+  color: var(--accent, #c8b48c);
+}
+.mt-dur-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.mt-suggest-badge {
+  font-size: 10px;
+  color: rgba(var(--accent-rgb, 200, 180, 140), 0.7);
+  padding: 2px 8px;
+  border-radius: 8px;
+  background: rgba(var(--accent-rgb, 200, 180, 140), 0.08);
+  border: 1px dashed rgba(var(--accent-rgb, 200, 180, 140), 0.25);
+}
+
+/* ============================================================
+   进度环 + 时间 + 控制按钮
+   ============================================================ */
+.mt-display-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+@media (max-width: 520px) {
+  .mt-display-row { flex-direction: column; }
+}
+
+.mt-progress-wrap {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  flex-shrink: 0;
+}
+.mt-progress-ring {
+  width: 100%;
+  height: 100%;
+}
+.mt-progress-fill {
+  transition: stroke-dashoffset 0.5s linear;
+  filter: drop-shadow(0 0 6px var(--accent, #c8b48c));
+  opacity: 0.8;
+}
+.mt-progress-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+.mt-time {
+  font-size: 26px;
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.92);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 1px;
+}
+.mt-state-label {
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.4);
+  letter-spacing: 0.1em;
+}
+
+/* ---- 控制按钮 ---- */
+.mt-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: stretch;
+  flex: 1;
+  min-width: 140px;
+}
+.mt-btn {
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.mt-btn-primary {
+  background: linear-gradient(180deg, rgba(var(--accent-rgb, 200, 180, 140), 0.2), rgba(var(--accent-rgb, 200, 180, 140), 0.12));
+  border-color: rgba(var(--accent-rgb, 200, 180, 140), 0.3);
+  color: var(--accent, #c8b48c);
+}
+.mt-btn-primary:hover {
+  background: linear-gradient(180deg, rgba(var(--accent-rgb, 200, 180, 140), 0.28), rgba(var(--accent-rgb, 200, 180, 140), 0.16));
+  transform: translateY(-1px);
+}
+.mt-btn-ghost {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.65);
+}
+.mt-btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+.mt-btn-skip {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 11px;
+  padding: 6px 12px;
+}
+.mt-btn-skip:hover {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* ============================================================
+   完成温和提示（不评价好坏）
+   ============================================================ */
+.mt-complete-note {
+  margin-top: 16px;
+  padding: 12px;
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.7;
+  color: rgba(var(--accent-rgb, 200, 180, 140), 0.8);
+  border-radius: 8px;
+  background: rgba(var(--accent-rgb, 200, 180, 140), 0.06);
+  border: 1px solid rgba(var(--accent-rgb, 200, 180, 140), 0.15);
+}
+
+/* ============================================================
+   音效设置（折叠面板）
+   ============================================================ */
+.mt-audio-settings {
+  margin-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  padding-top: 10px;
+}
+.mt-audio-toggle {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.4);
+  cursor: pointer;
+  user-select: none;
+}
+.mt-audio-toggle:hover { color: rgba(255, 255, 255, 0.6); }
+.mt-audio-options {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.mt-audio-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.6);
+  cursor: pointer;
+}
+.mt-audio-row input[type="checkbox"] {
+  accent-color: var(--accent, #c8b48c);
+}
+
+.mt-interval-pick {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-left: 22px;
+}
+.mt-interval-label {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.35);
+}
+.mt-interval-btn {
+  padding: 3px 8px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.03);
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 10px;
+  cursor: pointer;
+}
+.mt-interval-btn.active {
+  background: rgba(var(--accent-rgb, 200, 180, 140), 0.15);
+  border-color: var(--accent, #c8b48c);
+  color: var(--accent, #c8b48c);
+}
+</style>

@@ -45,6 +45,18 @@ export type { LightBridgeState } from './light-bridge'
 // ---- 视图数据层（LightPavilion.vue 下沉：财富目标 + 专项规划）----
 export { useLightPavilionData } from './pavilion-data'
 
+// ---- 冥想定时器引擎（INCR-652：Web Audio 合成引导音效 + 轻量状态机）----
+export {
+  useMeditationTimer,
+  playBell,
+  BELL_PRESETS,
+} from './light-timer'
+export type {
+  MeditationTimerState,
+  MeditationTimerConfig,
+  BellOptions,
+} from './light-timer'
+
 // ---- 呈现式记忆节律引擎（INCR-561/565：市面借鉴反哺 · 规格记忆认知群）----
 export {
   forgettingCurve,
