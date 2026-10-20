@@ -130,6 +130,20 @@ export type {
   MetricDiff,
 } from './light-body-sync'
 
+// ---- 睡前放松引导 + 睡眠故事（INCR-658：全本地文本库 + 复用 reading/tts 朗读）----
+export {
+  SLEEP_STORIES,
+  PRE_SLEEP_PROMPTS,
+  recommendStory,
+  getStory,
+  listAllStories,
+  isLocalTtsSupported,
+} from './light-sleep'
+export type {
+  SleepStoryId,
+  SleepStory,
+} from './light-sleep'
+
 // ---- 呈现式记忆节律引擎（INCR-561/565：市面借鉴反哺 · 规格记忆认知群）----
 export {
   forgettingCurve,
