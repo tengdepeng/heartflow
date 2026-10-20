@@ -119,6 +119,17 @@ export type {
   GrowthMetrics,
 } from './light-garden'
 
+// ---- 冥想 × 身体信号 关联引擎（INCR-657：跨模块 date-key 关联 → 温和数值事实）----
+export {
+  correlateBodySignals,
+  formatDiffArrow,
+} from './light-body-sync'
+export type {
+  BodySignalRecord,
+  BodyCorrelationResult,
+  MetricDiff,
+} from './light-body-sync'
+
 // ---- 呈现式记忆节律引擎（INCR-561/565：市面借鉴反哺 · 规格记忆认知群）----
 export {
   forgettingCurve,

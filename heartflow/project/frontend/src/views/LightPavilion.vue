@@ -125,6 +125,9 @@
     <!-- 光之庭（INCR-656：冥想累计时长 → 5 级生长动画 SVG 可视化） -->
     <LightGardenPanel :records="lp.meditations.value" />
 
+    <!-- 冥想 × 身体信号（INCR-657：跨模块 date-key 关联 → 温和数值事实，不评价因果） -->
+    <BodySyncPanel :records="lp.meditations.value" />
+
     <!-- 目标截止日（OCTA 对标候选 E：goal-deadline 引擎，本地日期 + 温和呈现，不弹窗不推送） -->
     <GoalDeadlinePanel />
 
@@ -520,6 +523,7 @@ import MeditationAudioPanel from '../components/MeditationAudioPanel.vue'
 import MeditationCheckinPanel from '../components/MeditationCheckinPanel.vue'
 import LightStreakPanel from '../components/LightStreakPanel.vue'
 import LightGardenPanel from '../components/LightGardenPanel.vue'
+import BodySyncPanel from '../components/BodySyncPanel.vue'
 import { useRoomResonance } from '../modules/room-resonance'
 import { useLightPavilion, MEDITATION_TYPE_META } from '../modules/light'
 import {
