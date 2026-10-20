@@ -113,6 +113,9 @@
     <!-- 冥想定时器（INCR-652：Web Audio 合成铃音 + 轻量状态机） -->
     <MeditationTimerPanel />
 
+    <!-- 情绪快照（INCR-654：冥想前/后前后对照，只呈现事实不评价） -->
+    <MeditationCheckinPanel />
+
     <!-- 冥想光痕（INCR-653：连续打卡 + 热力图 + 里程碑） -->
     <LightStreakPanel :records="lp.meditations.value" />
 
@@ -507,6 +510,7 @@ import LightMilestoneTrail from '../components/LightMilestoneTrail.vue'
 import OldDreamPanel from '../components/OldDreamPanel.vue'
 import LightPracticePanel from '../components/LightPracticePanel.vue'
 import MeditationTimerPanel from '../components/MeditationTimerPanel.vue'
+import MeditationCheckinPanel from '../components/MeditationCheckinPanel.vue'
 import LightStreakPanel from '../components/LightStreakPanel.vue'
 import { useRoomResonance } from '../modules/room-resonance'
 import { useLightPavilion, MEDITATION_TYPE_META } from '../modules/light'

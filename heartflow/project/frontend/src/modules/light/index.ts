@@ -74,6 +74,20 @@ export type {
   StreakSnapshot,
 } from './light-streak'
 
+// ---- 冥想前/后情绪快照引擎（INCR-654：复用 emotion 维度 → 纯函数 diff，只呈现事实不评价）----
+export {
+  makeSnapshot,
+  computeCheckinDiff,
+  BODY_SENSATION_OPTIONS,
+  emotionLabel,
+} from './light-checkin'
+export type {
+  MeditationSnapshot,
+  MeditationCheckinDiff,
+  CheckinPair,
+  BodySensationTag,
+} from './light-checkin'
+
 // ---- 呈现式记忆节律引擎（INCR-561/565：市面借鉴反哺 · 规格记忆认知群）----
 export {
   forgettingCurve,
