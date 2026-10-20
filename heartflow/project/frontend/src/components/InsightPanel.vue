@@ -14,18 +14,21 @@ import {
   computeInsightSummary,
   generateInsightFacts,
   formatDiffArrow,
+  computePracticeCompletion,
 } from '../modules/light'
 import type { MeditationRecord } from '../modules/light/types'
 import {
   correlateBodySignals,
 } from '../modules/light/light-body-sync'
 import { useHealthStore } from '../stores/health'
+import { useLightPractice } from '../modules/light/light-practice'
 
 const props = defineProps<{
   records: MeditationRecord[]
 }>()
 
 const healthStore = useHealthStore()
+const { getPracticeHistory } = useLightPractice()
 
 // ---- 一次 computed 拿全量 ----
 const summary = computed(() => computeInsightSummary(props.records))
@@ -38,6 +41,11 @@ const bodySignals = computed(() => {
 })
 const bodyCorrelation = computed(() =>
   correlateBodySignals(props.records, bodySignals.value),
+)
+
+// ---- INCR-659 二期 · 光行完成率（历史日志 → 引擎）----
+const practiceCompletion = computed(() =>
+  computePracticeCompletion(getPracticeHistory(), 30),
 )
 
 // ---- 时长趋势 SVG 归一化 ----
@@ -190,6 +198,39 @@ const maxMinutes7d = computed(() =>
             </span>
           </div>
         </div>
+      </div>
+
+      <!-- ⑦ 光行完成率（INCR-659 二期） -->
+      <div class="section">
+        <h4 class="section-title">光行完成率 · 近 {{ practiceCompletion.windowDays }} 天</h4>
+        <div class="practice-completion">
+          <div class="practice-ring-wrap">
+            <svg class="practice-ring" viewBox="0 0 36 36">
+              <circle cx="18" cy="18" r="15.915" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="3"/>
+              <circle
+                cx="18" cy="18" r="15.915" fill="none"
+                stroke="rgba(200,200,255,0.7)"
+                stroke-width="3"
+                stroke-linecap="round"
+                :stroke-dasharray="(practiceCompletion.completionRate * 100).toFixed(2) + ' 100'"
+                transform="rotate(-90 18 18)"
+              />
+            </svg>
+            <span class="practice-ring-text">{{ Math.round(practiceCompletion.completionRate * 100) }}%</span>
+          </div>
+          <div class="practice-meta">
+            <span class="practice-stat">
+              光行 <strong>{{ practiceCompletion.completedDays }}</strong> 天
+              / {{ practiceCompletion.eligibleDays }}
+            </span>
+            <span class="practice-stat sub">
+              共 {{ practiceCompletion.totalCompletions }} 次完成
+            </span>
+          </div>
+        </div>
+        <p v-if="practiceCompletion.completedDays === 0" class="section-note">
+          还没有光行记录。做一次晨光或暮光，这里就会亮起来。
+        </p>
       </div>
     </template>
   </section>
@@ -399,4 +440,53 @@ const maxMinutes7d = computed(() =>
 }
 .body-diff.up { color: #f5a623; }
 .body-diff.down { color: #7ec8a0; }
+
+/* 光行完成率（INCR-659 二期） */
+.practice-completion {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+.practice-ring-wrap {
+  position: relative;
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+}
+.practice-ring {
+  width: 100%;
+  height: 100%;
+  transform-origin: center;
+}
+.practice-ring-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+.practice-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.practice-stat {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+.practice-stat strong {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.practice-stat.sub {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
 </style>
