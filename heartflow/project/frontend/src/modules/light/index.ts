@@ -150,11 +150,18 @@ export {
   computeDurationTrend,
   computeInsightSummary,
   generateInsightFacts,
+  computePracticeCompletion,
+  collectMeditationDateSet,
+  computeMeditationEmotionCross,
 } from './light-insight'
 export type {
   TypeBucket,
   DailyPoint,
   InsightSummary,
+  PracticeCompletionRecord,
+  PracticeCompletionRate,
+  DailyCrossPoint,
+  EmotionLiteRecord,
 } from './light-insight'
 
 // ---- 呈现式记忆节律引擎（INCR-561/565：市面借鉴反哺 · 规格记忆认知群）----

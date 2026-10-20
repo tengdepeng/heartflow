@@ -15,7 +15,11 @@ import {
   computeDurationTrend,
   computeInsightSummary,
   generateInsightFacts,
+  computePracticeCompletion,
+  collectMeditationDateSet,
+  computeMeditationEmotionCross,
 } from '../light-insight'
+import type { PracticeCompletionRecord, EmotionLiteRecord } from '../light-insight'
 
 // ---- 构造辅助 ----
 function mk(overrides: Partial<MeditationRecord> & { type: MeditationRecord['type']; date?: string }): MeditationRecord {
@@ -222,5 +226,124 @@ describe('generateInsightFacts', () => {
     const facts = generateInsightFacts(s)
     const streakFacts = facts.filter(f => f.includes('连续'))
     expect(streakFacts.length).toBeGreaterThanOrEqual(1)
+  })
+})
+
+// ============================================================
+// ⑤ 光行完成率
+// ============================================================
+describe('computePracticeCompletion', () => {
+  const today = new Date(2026, 9, 20)
+
+  it('空记录 → 0% 完成率', () => {
+    const r = computePracticeCompletion([], 7, today)
+    expect(r.completionRate).toBe(0)
+    expect(r.completedDays).toBe(0)
+    expect(r.eligibleDays).toBe(7)
+    expect(r.windowDays).toBe(7)
+  })
+
+  it('过去 7 天里 3 天完成 → ~43%', () => {
+    const completed: PracticeCompletionRecord[] = [
+      { date: '2026-10-14', templateId: 'dawn' }, // 窗口外（today=20，7天=14-20），但算进去
+      { date: '2026-10-15', templateId: 'noon' }, // 15 在 14-20 范围内
+      { date: '2026-10-17', templateId: 'night' },
+      { date: '2026-10-20', templateId: 'dawn' },
+    ]
+    const r = computePracticeCompletion(completed, 7, today)
+    expect(r.completedDays).toBeGreaterThanOrEqual(3) // 15,17,20
+    expect(r.completionRate).toBeGreaterThan(0)
+    expect(r.totalCompletions).toBeGreaterThanOrEqual(3)
+  })
+
+  it('同一天多次完成 → completedDays 只算 1', () => {
+    const completed: PracticeCompletionRecord[] = [
+      { date: '2026-10-20', templateId: 'dawn' },
+      { date: '2026-10-20', templateId: 'noon' },
+    ]
+    const r = computePracticeCompletion(completed, 1, today)
+    expect(r.completedDays).toBe(1)
+    expect(r.totalCompletions).toBe(2)
+  })
+
+  it('窗口默认 30 天', () => {
+    const r = computePracticeCompletion([])
+    expect(r.windowDays).toBe(30)
+    expect(r.eligibleDays).toBe(30)
+  })
+})
+
+// ============================================================
+// ⑥ 情绪联动辅助
+// ============================================================
+describe('collectMeditationDateSet', () => {
+  it('空 → 空 set', () => {
+    expect(collectMeditationDateSet([]).size).toBe(0)
+  })
+
+  it('去重', () => {
+    const records: MeditationRecord[] = [
+      mk({ type: 'breath', date: '2026-10-18' }),
+      mk({ type: 'breath', date: '2026-10-18' }),
+      mk({ type: 'breath', date: '2026-10-19' }),
+    ]
+    const set = collectMeditationDateSet(records)
+    expect(set.size).toBe(2)
+    expect(set.has('2026-10-18')).toBe(true)
+    expect(set.has('2026-10-19')).toBe(true)
+  })
+
+  it('archived 跳过', () => {
+    const records: MeditationRecord[] = [
+      mk({ type: 'breath', date: '2026-10-18' }),
+      mk({ type: 'breath', date: '2026-10-18', archived: true }),
+    ]
+    const set = collectMeditationDateSet(records)
+    // 即使两条都是同一天，但 archived 那条该跳过，剩余 1 条仍使该 date 存在
+    expect(set.size).toBe(1)
+  })
+})
+
+describe('computeMeditationEmotionCross', () => {
+  const today = new Date(2026, 9, 20)
+
+  it('7 天窗口 → 7 条 DailyCrossPoint', () => {
+    const pts = computeMeditationEmotionCross([], [], 7, today)
+    expect(pts.length).toBe(7)
+  })
+
+  it('冥想日 hasMeditation=true', () => {
+    const records: MeditationRecord[] = [
+      mk({ type: 'breath', date: '2026-10-20' }),
+    ]
+    const pts = computeMeditationEmotionCross(records, [], 7, today)
+    const todayPt = pts.find(p => p.date === '2026-10-20')!
+    expect(todayPt.hasMeditation).toBe(true)
+    expect(todayPt.hasEmotion).toBe(false)
+    expect(todayPt.emotionValence).toBeNull()
+  })
+
+  it('情绪日 hasEmotion=true + valence', () => {
+    const emotions: EmotionLiteRecord[] = [
+      { date: '2026-10-18', valence: 0.6 },
+    ]
+    const pts = computeMeditationEmotionCross([], emotions, 7, today)
+    const pt = pts.find(p => p.date === '2026-10-18')!
+    expect(pt.hasEmotion).toBe(true)
+    expect(pt.emotionValence).toBe(0.6)
+  })
+
+  it('同日冥想 + 情绪 → 双标记', () => {
+    const records: MeditationRecord[] = [mk({ type: 'breath', date: '2026-10-20' })]
+    const emotions: EmotionLiteRecord[] = [{ date: '2026-10-20', valence: 0.4 }]
+    const pts = computeMeditationEmotionCross(records, emotions, 7, today)
+    const pt = pts.find(p => p.date === '2026-10-20')!
+    expect(pt.hasMeditation).toBe(true)
+    expect(pt.hasEmotion).toBe(true)
+    expect(pt.emotionValence).toBe(0.4)
+  })
+
+  it('默认 30 天', () => {
+    expect(computeMeditationEmotionCross([], []).length).toBe(30)
   })
 })

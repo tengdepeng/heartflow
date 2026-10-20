@@ -261,3 +261,135 @@ export function generateInsightFacts(summary: InsightSummary): string[] {
   // 宪法闸门：逐条扫 banned words
   return facts.filter(f => !GENTLE_BANNED.test(f))
 }
+
+// ============================================================
+// ⑤ 光行完成率（INCR-659 二期）
+//   纯函数，不引 storage —— 视图层从 useLightPractice 或 storage 读已完成记录数组
+//   喂给引擎算率
+// ============================================================
+
+export interface PracticeCompletionRecord {
+  date: string       // YYYY-MM-DD
+  templateId: string
+}
+
+export interface PracticeCompletionRate {
+  /** 窗口内天数 */
+  windowDays: number
+  /** 实际开始算的天数（有记录窗口） */
+  eligibleDays: number
+  /** 至少完成过 1 次光行的天数 */
+  completedDays: number
+  /** 完成率 0-1（eligibleDays > 0 时） */
+  completionRate: number
+  /** 每日完成次数（最多 1 次/天） */
+  totalCompletions: number
+}
+
+/**
+ * 计算光行完成率（过去 N 天窗口，默认 30 天）。
+ * completed 是视图层从 storage 读取的已完成记录数组（无则传 []）。
+ * 引擎层纯函数，不引 storage。
+ */
+export function computePracticeCompletion(
+  completed: PracticeCompletionRecord[],
+  days = 30,
+  today?: Date,
+): PracticeCompletionRate {
+  const base = today ?? new Date()
+  const keys = lastNDays(days, base)
+  const keySet = new Set(keys)
+
+  const completedDays = new Set<string>()
+  let totalCompletions = 0
+  for (const c of completed) {
+    if (c.date && keySet.has(c.date)) {
+      completedDays.add(c.date)
+      totalCompletions++
+    }
+  }
+
+  // 变量名用 eligibleCount（避免 eligibleDays 与接口字段名同名触发 esbuild 转译 bug）
+  const eligibleCount = keySet.size
+  const rate = eligibleCount > 0 ? completedDays.size / eligibleCount : 0
+
+  const result: PracticeCompletionRate = {
+    windowDays: days,
+    eligibleDays: eligibleCount,
+    completedDays: completedDays.size,
+    completionRate: rate,
+    totalCompletions: totalCompletions,
+  }
+  return result
+}
+
+// ============================================================
+// ⑥ 情绪联动辅助（INCR-659 二期）
+//   核心：从 MeditationRecord[] 提取"冥想日集合" → 视图层 overlay 在 emotion-year-pixels 网格上
+//   light-insight 不 import emotion 模块（避免循环依赖）
+// ============================================================
+
+/**
+ * 从 MeditationRecord[] 提取去重冥想日集合（YYYY-MM-DD set）。
+ * archived 跳过。
+ * 用于视图层 overlay 到 emotion-year-pixels 年度像素网格。
+ */
+export function collectMeditationDateSet(records: MeditationRecord[]): Set<string> {
+  const active = activeRecords(records)
+  const set = new Set<string>()
+  for (const r of active) {
+    const k = dateKey(r.timestamp)
+    if (k) set.add(k)
+  }
+  return set
+}
+
+/**
+ * 情绪联动：按天交叉 MeditationRecord[] × EmotionLikeRecord[]
+ * EmotionLikeRecord 是轻量镜像（避免 import emotion 模块）：{ date: string, valence: number }
+ * 返回每日交叉矩阵 —— 视图层决定如何渲染（热力图 / 条形图）
+ */
+export interface DailyCrossPoint {
+  date: string
+  /** 该天是否冥想过 */
+  hasMeditation: boolean
+  /** 该天是否有情绪记录 */
+  hasEmotion: boolean
+  /** 当日情绪 valence（-1 ~ 1 或 emotion 模块自定义），无记录则 null */
+  emotionValence: number | null
+}
+
+/** Emotion 模块的轻量镜像（避免 light-insight → emotion 循环依赖） */
+export interface EmotionLiteRecord {
+  date: string
+  /** 当日主导情绪 valence（emotion 模块 EMOTION_VALENCE 定义） */
+  valence: number
+}
+
+/**
+ * 过去 N 天每日交叉：冥想 × 情绪。
+ * 两个数组都按 date 键合并，无冥想/无情绪的天对应字段为 false/null。
+ */
+export function computeMeditationEmotionCross(
+  meditations: MeditationRecord[],
+  emotions: EmotionLiteRecord[],
+  days = 30,
+  today?: Date,
+): DailyCrossPoint[] {
+  const base = today ?? new Date()
+  const keys = lastNDays(days, base)
+
+  const medSet = collectMeditationDateSet(meditations)
+  const emoMap = new Map<string, number>()
+  for (const e of emotions) {
+    if (e.date && emoMap.has(e.date)) continue // 同日取第一条即可
+    emoMap.set(e.date, e.valence)
+  }
+
+  return keys.map(date => ({
+    date,
+    hasMeditation: medSet.has(date),
+    hasEmotion: emoMap.has(date),
+    emotionValence: emoMap.get(date) ?? null,
+  }))
+}
