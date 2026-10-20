@@ -57,6 +57,23 @@ export type {
   BellOptions,
 } from './light-timer'
 
+// ---- 冥想连续打卡 + 光痕引擎（INCR-653：纯函数聚合 → 连续天数/热力图/里程碑）----
+export {
+  aggregateDailyMeditations,
+  computeCurrentStreak,
+  computeLongestStreak,
+  buildMonthlyHeatmap,
+  checkMilestones,
+  computeStreakSnapshot,
+  MILESTONE_PRESETS,
+} from './light-streak'
+export type {
+  DailyMeditationStat,
+  HeatmapCell,
+  MeditationMilestone,
+  StreakSnapshot,
+} from './light-streak'
+
 // ---- 呈现式记忆节律引擎（INCR-561/565：市面借鉴反哺 · 规格记忆认知群）----
 export {
   forgettingCurve,

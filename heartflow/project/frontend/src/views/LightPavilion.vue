@@ -113,6 +113,9 @@
     <!-- 冥想定时器（INCR-652：Web Audio 合成铃音 + 轻量状态机） -->
     <MeditationTimerPanel />
 
+    <!-- 冥想光痕（INCR-653：连续打卡 + 热力图 + 里程碑） -->
+    <LightStreakPanel :records="lp.meditations.value" />
+
     <!-- 目标截止日（OCTA 对标候选 E：goal-deadline 引擎，本地日期 + 温和呈现，不弹窗不推送） -->
     <GoalDeadlinePanel />
 
@@ -504,6 +507,7 @@ import LightMilestoneTrail from '../components/LightMilestoneTrail.vue'
 import OldDreamPanel from '../components/OldDreamPanel.vue'
 import LightPracticePanel from '../components/LightPracticePanel.vue'
 import MeditationTimerPanel from '../components/MeditationTimerPanel.vue'
+import LightStreakPanel from '../components/LightStreakPanel.vue'
 import { useRoomResonance } from '../modules/room-resonance'
 import { useLightPavilion, MEDITATION_TYPE_META } from '../modules/light'
 import {

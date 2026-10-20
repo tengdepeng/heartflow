@@ -1,0 +1,317 @@
+<!--
+  留光阁 · 冥想打卡 + 光痕面板（INCR-653）
+  引擎层 light-streak.ts：纯函数聚合 → 连续天数 / 热力图 / 里程碑
+  对标 Habitica Streaks — 温和降级，不评价好坏
+-->
+<template>
+  <section data-enter class="ls-section">
+    <div class="section-label-row">
+      <span class="section-label">🌱 冥想光痕</span>
+      <span class="section-note">只呈现事实，不评价好坏</span>
+    </div>
+
+    <!-- 统计卡 -->
+    <div class="ls-stats">
+      <div class="ls-stat-card">
+        <span class="ls-stat-value">{{ streak.currentStreak }}</span>
+        <span class="ls-stat-label">当前连续天数</span>
+      </div>
+      <div class="ls-stat-card">
+        <span class="ls-stat-value">{{ streak.longestStreak }}</span>
+        <span class="ls-stat-label">历史最长连续</span>
+      </div>
+      <div class="ls-stat-card">
+        <span class="ls-stat-value">{{ streak.totalActiveDays }}</span>
+        <span class="ls-stat-label">活跃天数</span>
+      </div>
+    </div>
+
+    <!-- 月度热力图 -->
+    <div class="ls-heatmap-wrap" v-if="heatmapRows.length">
+      <div class="ls-heatmap-header">
+        <span class="ls-heatmap-title">{{ heatmapMonthLabel }} 热力图</span>
+      </div>
+      <div class="ls-heatmap">
+        <!-- 星期标题 -->
+        <div class="ls-weekday-row">
+          <span v-for="w in weekdayLabels" :key="w" class="ls-weekday">{{ w }}</span>
+        </div>
+        <!-- 日历矩阵 -->
+        <div v-for="(row, ri) in heatmapRows" :key="ri" class="ls-heatmap-row">
+          <div
+            v-for="(cell, ci) in row"
+            :key="ci"
+            :class="[
+              'ls-cell',
+              `ls-cell--${cell.intensity}`,
+              { 'ls-cell--empty': cell.dateKey === null },
+            ]"
+            :title="cell.dateKey ? `${cell.dateKey} · ${cell.minutes} 分钟` : ''"
+          ></div>
+        </div>
+      </div>
+      <div class="ls-heatmap-legend">
+        <span>少</span>
+        <div class="ls-legend-dots">
+          <span v-for="i in 5" :key="i" :class="`ls-cell ls-cell--${i - 1}`"></span>
+        </div>
+        <span>多</span>
+      </div>
+    </div>
+
+    <!-- 里程碑 -->
+    <div class="ls-milestones">
+      <div class="ls-milestones-title">里程碑</div>
+      <div class="ls-milestone-row">
+        <div
+          v-for="m in milestones"
+          :key="m.days"
+          :class="['ls-milestone', { achieved: m.achieved }]"
+          :title="m.achieved && m.achievedDate ? `达成于 ${m.achievedDate}` : `${m.days} 天连续`"
+        >
+          <span class="ls-milestone-icon">{{ m.icon }}</span>
+          <span class="ls-milestone-days">{{ m.days }}天</span>
+          <span class="ls-milestone-name">{{ m.label }}</span>
+          <span v-if="m.achieved" class="ls-milestone-check">✓</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 空数据温和提示 -->
+    <div v-if="records.length === 0" class="ls-empty-note">
+      还没有冥想记录。开始你的第一次吧——这里会慢慢长出你的光痕。
+    </div>
+  </section>
+</template>
+
+<script setup lang="ts">
+import { computed, ref } from 'vue'
+import {
+  aggregateDailyMeditations,
+  buildMonthlyHeatmap,
+  checkMilestones,
+  computeStreakSnapshot,
+} from '../modules/light/light-streak'
+import type { MeditationRecord } from '../modules/light/types'
+
+const props = defineProps<{
+  records: MeditationRecord[]
+}>()
+
+// 当前查看的年月（默认今天）
+const viewYear = ref(new Date().getFullYear())
+const viewMonth = ref(new Date().getMonth())
+
+const weekdayLabels = ['日', '一', '二', '三', '四', '五', '六']
+
+const records = computed(() => props.records ?? [])
+
+// ---- 纯函数聚合链 ----
+
+const dailyMap = computed(() => aggregateDailyMeditations(records.value))
+
+const streak = computed(() => computeStreakSnapshot(records.value))
+
+const heatmapRows = computed(() =>
+  buildMonthlyHeatmap(dailyMap.value, viewYear.value, viewMonth.value),
+)
+
+const milestones = computed(() => checkMilestones(dailyMap.value))
+
+const heatmapMonthLabel = computed(() => {
+  const d = new Date(viewYear.value, viewMonth.value, 1)
+  return `${d.getFullYear()}年${d.getMonth() + 1}月`
+})
+
+// 导出用于未来：也可以暴露上一月/下一月切换
+// const prevMonth = () => { ... }
+// const nextMonth = () => { ... }
+</script>
+
+<style scoped>
+.ls-section {
+  margin-bottom: 20px;
+  padding: 14px;
+  border-radius: 12px;
+  background: rgba(var(--bg-card-rgb, 12, 10, 8), 0.5);
+  border: 1px solid rgba(var(--accent-rgb, 200, 180, 140), 0.08);
+  position: relative;
+  z-index: 1;
+}
+
+.section-label-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.section-label {
+  font-size: 13px;
+  color: var(--text-secondary, rgba(255, 255, 255, 0.55));
+  font-weight: 400;
+}
+.section-note {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.35);
+}
+
+/* ---- 统计卡 ---- */
+.ls-stats {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.ls-stat-card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px 6px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+.ls-stat-value {
+  font-size: 22px;
+  font-weight: 300;
+  color: var(--accent, #c8b48c);
+  font-variant-numeric: tabular-nums;
+}
+.ls-stat-label {
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.4);
+  margin-top: 2px;
+}
+
+/* ---- 热力图 ---- */
+.ls-heatmap-wrap {
+  margin-bottom: 14px;
+}
+.ls-heatmap-header {
+  margin-bottom: 8px;
+}
+.ls-heatmap-title {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.45);
+  letter-spacing: 0.05em;
+}
+.ls-heatmap {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.ls-weekday-row {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+  margin-bottom: 2px;
+}
+.ls-weekday {
+  font-size: 9px;
+  color: rgba(255, 255, 255, 0.25);
+  text-align: center;
+}
+.ls-heatmap-row {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+}
+.ls-cell {
+  aspect-ratio: 1;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.04);
+  transition: background 0.2s;
+}
+.ls-cell--empty {
+  background: transparent;
+}
+.ls-cell--1 { background: rgba(var(--accent-rgb, 200, 180, 140), 0.15); }
+.ls-cell--2 { background: rgba(var(--accent-rgb, 200, 180, 140), 0.3); }
+.ls-cell--3 { background: rgba(var(--accent-rgb, 200, 180, 140), 0.45); }
+.ls-cell--4 { background: rgba(var(--accent-rgb, 200, 180, 140), 0.6); }
+
+.ls-heatmap-legend {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 6px;
+  font-size: 9px;
+  color: rgba(255, 255, 255, 0.3);
+}
+.ls-legend-dots {
+  display: flex;
+  gap: 2px;
+}
+.ls-legend-dots .ls-cell {
+  width: 10px;
+  height: 10px;
+}
+
+/* ---- 里程碑 ---- */
+.ls-milestones {
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  padding-top: 12px;
+}
+.ls-milestones-title {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.45);
+  margin-bottom: 8px;
+}
+.ls-milestone-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+@media (max-width: 480px) {
+  .ls-milestone-row { grid-template-columns: repeat(2, 1fr); }
+}
+.ls-milestone {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 4px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  opacity: 0.5;
+}
+.ls-milestone.achieved {
+  opacity: 1;
+  background: rgba(var(--accent-rgb, 200, 180, 140), 0.1);
+  border-color: rgba(var(--accent-rgb, 200, 180, 140), 0.25);
+}
+.ls-milestone-icon {
+  font-size: 14px;
+  margin-bottom: 2px;
+}
+.ls-milestone-days {
+  font-size: 11px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.7);
+}
+.ls-milestone-name {
+  font-size: 9px;
+  color: rgba(255, 255, 255, 0.35);
+  margin-top: 1px;
+}
+.ls-milestone.achieved .ls-milestone-name {
+  color: var(--accent, #c8b48c);
+}
+.ls-milestone-check {
+  position: absolute;
+  top: 3px;
+  right: 4px;
+  font-size: 10px;
+  color: rgba(100, 200, 140, 0.8);
+}
+
+/* ---- 空提示 ---- */
+.ls-empty-note {
+  text-align: center;
+  padding: 16px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.35);
+}
+</style>
