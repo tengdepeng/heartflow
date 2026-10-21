@@ -15,6 +15,7 @@ import {
   generateInsightFacts,
   formatDiffArrow,
   computePracticeCompletion,
+  computeMeditationEmotionCross,
 } from '../modules/light'
 import type { MeditationRecord } from '../modules/light/types'
 import {
@@ -22,6 +23,9 @@ import {
 } from '../modules/light/light-body-sync'
 import { useHealthStore } from '../stores/health'
 import { useLightPractice } from '../modules/light/light-practice'
+import { storage } from '../engine/storage'
+import { EMOTION_VALENCE } from '../modules/emotion/types'
+import type { EmotionRecord } from '../modules/emotion/types'
 
 const props = defineProps<{
   records: MeditationRecord[]
@@ -46,6 +50,38 @@ const bodyCorrelation = computed(() =>
 // ---- INCR-659 二期 · 光行完成率（历史日志 → 引擎）----
 const practiceCompletion = computed(() =>
   computePracticeCompletion(getPracticeHistory(), 30),
+)
+
+// ---- INCR-659 二期 · 情绪联动（storage.getEmotions → 引擎）----
+const emotionRecords = computed<EmotionRecord[]>(() => {
+  try { return storage.getEmotions() } catch { return [] }
+})
+/** 按日期去重 → EmotionLiteRecord（取同一天第一条的 valence） */
+const emotionLite = computed(() => {
+  const seen = new Set<string>()
+  const out: { date: string; valence: number }[] = []
+  for (const r of emotionRecords.value) {
+    const date = (() => {
+      const d = new Date(r.createdAt)
+      if (Number.isNaN(d.getTime())) return ''
+      const y = d.getFullYear()
+      const m = String(d.getMonth() + 1).padStart(2, '0')
+      const day = String(d.getDate()).padStart(2, '0')
+      return `${y}-${m}-${day}`
+    })()
+    if (!date || seen.has(date)) continue
+    seen.add(date)
+    out.push({ date, valence: EMOTION_VALENCE[r.type] ?? 0 })
+  }
+  return out
+})
+/** 7 天交叉矩阵：冥想 × 情绪 */
+const emotionCross7d = computed(() =>
+  computeMeditationEmotionCross(props.records, emotionLite.value, 7),
+)
+/** 是否有足够情绪数据（≥3 天有情绪记录） */
+const hasEnoughEmotion = computed(() =>
+  emotionCross7d.value.filter(p => p.hasEmotion).length >= 3,
 )
 
 // ---- 时长趋势 SVG 归一化 ----
@@ -231,6 +267,40 @@ const maxMinutes7d = computed(() =>
         <p v-if="practiceCompletion.completedDays === 0" class="section-note">
           还没有光行记录。做一次晨光或暮光，这里就会亮起来。
         </p>
+      </div>
+
+      <!-- ⑧ 情绪联动（INCR-659 二期 · 可选，有足够情绪数据才显示） -->
+      <div v-if="hasEnoughEmotion" class="section">
+        <h4 class="section-title">情绪联动 · 近 7 天</h4>
+        <p class="section-note">
+          冥想日 vs 情绪价态（蓝色=冥想过 · 暖色=正向情绪 · 冷色=负向情绪 · 空心=都无）
+        </p>
+        <div class="emotion-heatmap">
+          <div
+            v-for="p in emotionCross7d"
+            :key="p.date"
+            class="heat-col"
+          >
+            <div
+              class="heat-cell"
+              :class="{
+                'has-meditation': p.hasMeditation,
+                'has-emotion': p.hasEmotion,
+                'emotion-positive': p.emotionValence !== null && p.emotionValence >= 0.3,
+                'emotion-negative': p.emotionValence !== null && p.emotionValence <= -0.3,
+                'emotion-neutral': p.emotionValence !== null && p.emotionValence > -0.3 && p.emotionValence < 0.3,
+              }"
+              :title="(() => {
+                const bits: string[] = [p.date]
+                if (p.hasMeditation) bits.push('冥想过')
+                if (p.hasEmotion) bits.push('情绪价态 ' + (p.emotionValence ?? 0).toFixed(2))
+                if (!p.hasMeditation && !p.hasEmotion) bits.push('都无')
+                return bits.join(' · ')
+              })()"
+            ></div>
+            <span class="heat-label">{{ p.date.slice(-2) }}</span>
+          </div>
+        </div>
       </div>
     </template>
   </section>
@@ -487,6 +557,47 @@ const maxMinutes7d = computed(() =>
 }
 .practice-stat.sub {
   font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+/* 情绪联动热力图（INCR-659 二期） */
+.emotion-heatmap {
+  display: flex;
+  gap: 6px;
+  justify-content: space-between;
+}
+.heat-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.heat-cell {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  position: relative;
+  transition: background 0.2s, border-color 0.2s;
+}
+.heat-cell.has-meditation {
+  box-shadow: inset 0 0 0 2px rgba(180, 180, 255, 0.55);
+}
+.heat-cell.emotion-positive {
+  background: rgba(255, 200, 120, 0.35);
+  border-color: rgba(255, 200, 120, 0.55);
+}
+.heat-cell.emotion-negative {
+  background: rgba(140, 160, 230, 0.3);
+  border-color: rgba(140, 160, 230, 0.5);
+}
+.heat-cell.emotion-neutral {
+  background: rgba(200, 200, 200, 0.15);
+  border-color: rgba(200, 200, 200, 0.3);
+}
+.heat-label {
+  font-size: 0.6rem;
   color: var(--text-muted);
 }
 </style>
