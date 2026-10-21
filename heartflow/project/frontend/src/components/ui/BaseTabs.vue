@@ -144,7 +144,7 @@ const indicatorStyle = computed(() => ({
 
 .hf-tab {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   display: inline-flex;
   align-items: center;
   gap: var(--hf-s-xs);
@@ -187,7 +187,7 @@ const indicatorStyle = computed(() => ({
 /* 滑动指示器：transform + width 滑动，premium 缓动；opacity 防首帧在 (0,0) 闪现 */
 .hf-tabs__indicator {
   position: absolute;
-  z-index: 0;
+  z-index: var(--hf-z-base);
   top: 4px;
   left: 0;
   height: calc(100% - 8px);

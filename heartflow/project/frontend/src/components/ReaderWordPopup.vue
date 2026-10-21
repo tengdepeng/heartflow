@@ -121,7 +121,7 @@ function addToGuzidian(): void {
 <style scoped>
 .rwp {
   position: fixed;
-  z-index: 100;
+  z-index: var(--hf-z-panel);
   width: 260px;
   max-width: 78vw;
   max-height: 62vh;

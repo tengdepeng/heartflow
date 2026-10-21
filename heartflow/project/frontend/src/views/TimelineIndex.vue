@@ -320,7 +320,7 @@ function percentage(count: number, total: number): number {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  z-index: 0;
+  z-index: var(--hf-z-base);
 }
 
 .ti-glow {
@@ -347,7 +347,7 @@ function percentage(count: number, total: number): number {
 /* ---- 快速导航 ---- */
 .ti-nav {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   display: flex;
   justify-content: center;
   gap: var(--hf-s-md);
@@ -404,7 +404,7 @@ function percentage(count: number, total: number): number {
 /* ---- 统计卡片 ---- */
 .ti-stats {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   display: flex;
   justify-content: center;
   gap: var(--hf-s-lg);
@@ -439,7 +439,7 @@ function percentage(count: number, total: number): number {
 /* ---- 内容区 ---- */
 .ti-section {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   padding: var(--hf-s-xl) var(--hf-s-3xl) 0;
 }
 

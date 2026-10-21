@@ -291,7 +291,7 @@ onUnmounted(() => {
 .ritual-overlay {
   position: fixed;
   inset: 0;
-  z-index: 10000;
+  z-index: var(--hf-z-toast);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -307,7 +307,7 @@ onUnmounted(() => {
 
 .ritual-content {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   width: 400px;
   max-width: 90vw;
   display: flex;

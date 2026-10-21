@@ -308,7 +308,7 @@ async function onFile(e: Event): Promise<void> {
 
 .cs-notice {
   position: fixed; left: 50%; bottom: 64px; transform: translateX(-50%);
-  padding: var(--hf-s-sm) var(--hf-s-lg); border-radius: var(--hf-r-pill); font-size: var(--hf-f-sm); z-index: 210;
+  padding: var(--hf-s-sm) var(--hf-s-lg); border-radius: var(--hf-r-pill); font-size: var(--hf-f-sm); z-index: calc(var(--hf-z-panel) + 110);
   background: #211b15; border: 1px solid rgba(212, 165, 116, 0.35);
 }
 .cs-notice--ok { color: #7fd0bb; }

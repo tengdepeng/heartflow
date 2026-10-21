@@ -286,7 +286,7 @@ onMounted(() => {
   position: fixed;
   inset: 0;
   pointer-events: none;
-  z-index: 0;
+  z-index: var(--hf-z-base);
   overflow: hidden;
 }
 
@@ -329,7 +329,7 @@ onMounted(() => {
 .dining-header {
   text-align: center;
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 
 .header-ornament {
@@ -385,7 +385,7 @@ onMounted(() => {
 
 .spatial-section {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 
 /* ---- 餐桌意象 ---- */

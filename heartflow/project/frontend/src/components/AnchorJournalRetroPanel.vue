@@ -380,7 +380,7 @@ const searched = computed(() =>
 .ajr-photo-viewer {
   position: fixed;
   inset: 0;
-  z-index: 3000;
+  z-index: calc(var(--hf-z-overlay) + 1000);
   background: rgba(8, 10, 14, 0.92);
   display: flex;
   align-items: center;

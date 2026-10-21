@@ -143,7 +143,7 @@ refresh()
   border: 1px solid rgba(var(--accent-rgb), 0.12);
   background: var(--bg-card);
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 .bap-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--hf-s-md); }
 .bap-title { font-size: var(--hf-f-sm); font-weight: 600; color: var(--text-high); letter-spacing: 1px; }

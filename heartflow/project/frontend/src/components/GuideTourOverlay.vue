@@ -111,7 +111,7 @@ const spotStyle = computed<Record<string, string>>(() => {
 .gt-block {
   position: fixed;
   inset: 0;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 .gt-block--dim {
   background: rgba(6, 5, 4, 0.74);
@@ -120,7 +120,7 @@ const spotStyle = computed<Record<string, string>>(() => {
 /* 聚光挖洞：巨大外阴影把目标以外的区域压暗 */
 .gt-spot {
   position: fixed;
-  z-index: 2;
+  z-index: calc(var(--hf-z-local) - 8);
   pointer-events: none;
   border-radius: var(--hf-r-md);
   box-shadow:
@@ -131,7 +131,7 @@ const spotStyle = computed<Record<string, string>>(() => {
 
 .gt-bubble {
   position: fixed;
-  z-index: 3;
+  z-index: calc(var(--hf-z-local) - 7);
   width: min(300px, calc(100vw - 32px));
   padding: var(--hf-s-md) var(--hf-s-lg) var(--hf-s-lg);
   border-radius: var(--hf-r-md);

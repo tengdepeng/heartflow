@@ -935,10 +935,10 @@ function pct(n: number): number {
   min-height: 100%;
   overflow-y: auto;
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   background: transparent;
 }
-  .pavilion :deep(.room-layout){position:relative;z-index:1}
+  .pavilion :deep(.room-layout){position:relative;z-index: var(--hf-z-raised)}
 .pavilion::before,
 .pavilion::after {
   content: '';
@@ -947,7 +947,7 @@ function pct(n: number): number {
   width: 220px;
   height: 100dvh;
   pointer-events: none;
-  z-index: 0;
+  z-index: var(--hf-z-base);
 }
 .pavilion::before {
   left: 0;
@@ -965,7 +965,7 @@ function pct(n: number): number {
   position: fixed;
   inset: 0;
   pointer-events: none;
-  z-index: 0;
+  z-index: var(--hf-z-base);
   overflow: hidden;
 }
 .pav-glow {
@@ -1054,7 +1054,7 @@ function pct(n: number): number {
   text-align: center;
   padding: var(--hf-s-5xl) 0 var(--hf-s-2xl);
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 .header-ornament {
   display: flex;
@@ -1128,7 +1128,7 @@ function pct(n: number): number {
   gap: var(--hf-s-sm);
   margin-bottom: var(--hf-s-lg);
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 .search-row { width: 100%; }
 .search-input {
@@ -1208,7 +1208,7 @@ function pct(n: number): number {
 .dome-section {
   margin-bottom: var(--hf-s-xl);
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 .vision-header { margin-bottom: var(--hf-s-sm); }
 .dome-stars {
@@ -1226,7 +1226,7 @@ function pct(n: number): number {
   height: 100%;
   pointer-events: none;
 }
-.stars-canvas { position: relative; height: 100%; z-index: 1; }
+.stars-canvas { position: relative; height: 100%; z-index: var(--hf-z-raised); }
 .dome-star {
   position: absolute;
   color: var(--accent);
@@ -1248,7 +1248,7 @@ function pct(n: number): number {
 .goal-tier {
   margin-bottom: var(--hf-s-xl);
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 .tier-header {
   display: flex;
@@ -1426,7 +1426,7 @@ function pct(n: number): number {
 .goal-links {
   margin-bottom: var(--hf-s-xl);
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 .link-hint {
   font-size: var(--hf-f-xs);
@@ -1452,7 +1452,7 @@ function pct(n: number): number {
   background: rgba(var(--bg-card-rgb), 0.5);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 .career-zone h3,
 .wealth-zone h3 {
@@ -1533,7 +1533,7 @@ function pct(n: number): number {
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 1000;
+  z-index: var(--hf-z-dialog);
 }
 .modal-card {
   background: var(--bg-deep);
@@ -1653,7 +1653,7 @@ function pct(n: number): number {
   background: linear-gradient(180deg, rgba(var(--bg-card-rgb), 0.6), rgba(var(--bg-card-rgb), 0.3));
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   overflow: hidden;
 }
 .old-dreams::before {
@@ -1815,7 +1815,7 @@ function pct(n: number): number {
   background: rgba(var(--bg-card-rgb), 0.5);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 .section-label-row {
   display: flex;

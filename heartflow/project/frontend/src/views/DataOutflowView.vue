@@ -112,7 +112,7 @@ onMounted(() => {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  z-index: 0;
+  z-index: var(--hf-z-base);
 }
 .dov-warm-glow {
   position: absolute;
@@ -129,7 +129,7 @@ onMounted(() => {
 .dov-body,
 .dov-archive {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   width: 100%;
   max-width: 640px;
 }

@@ -592,7 +592,7 @@ onUnmounted(() => {
 
   position: fixed;
   inset: 0;
-  z-index: 2000;
+  z-index: var(--hf-z-overlay);
   background: transparent;
   display: flex;
   flex-direction: column;
@@ -610,7 +610,7 @@ onUnmounted(() => {
 .ambient-vignette {
   position: absolute;
   inset: 0;
-  z-index: 0;
+  z-index: var(--hf-z-base);
   pointer-events: none;
   background: radial-gradient(
     ellipse 80% 70% at 50% 50%,
@@ -626,7 +626,7 @@ onUnmounted(() => {
 .ambient-warm-light {
   position: absolute;
   inset: 0;
-  z-index: 0;
+  z-index: var(--hf-z-base);
   pointer-events: none;
   background: radial-gradient(
     ellipse 60% 55% at 50% 48%,
@@ -642,7 +642,7 @@ onUnmounted(() => {
 .ambient-wall-texture {
   position: absolute;
   inset: 0;
-  z-index: 0;
+  z-index: var(--hf-z-base);
   pointer-events: none;
   opacity: 0.25;
   background-image:
@@ -683,7 +683,7 @@ onUnmounted(() => {
   position: fixed;
   top: 28px;
   right: 28px;
-  z-index: 50;
+  z-index: calc(var(--hf-z-local) + 40);
   display: flex;
   align-items: center;
   gap: var(--hf-s-xs);
@@ -724,7 +724,7 @@ onUnmounted(() => {
   position: fixed;
   top: 28px;
   left: 28px;
-  z-index: 50;
+  z-index: calc(var(--hf-z-local) + 40);
   display: flex;
   flex-direction: column;
   gap: var(--hf-s-sm);
@@ -937,7 +937,7 @@ onUnmounted(() => {
   transform: translateX(-50%);
   display: flex;
   gap: var(--hf-s-3xl);
-  z-index: 10;
+  z-index: var(--hf-z-local);
 }
 
 .stat-item {
@@ -1019,7 +1019,7 @@ onUnmounted(() => {
   flex-direction: column;
   align-items: center;
   gap: var(--hf-s-3xl);
-  z-index: 5;
+  z-index: calc(var(--hf-z-local) - 5);
 }
 
 .breath-orb {
@@ -1155,7 +1155,7 @@ onUnmounted(() => {
   color: rgba(var(--accent-rgb), 0.6);
   text-shadow: 0 0 12px rgba(var(--accent-rgb), 0.2);
   animation: heart-beat 0.8s ease-in-out infinite;
-  z-index: 2;
+  z-index: calc(var(--hf-z-local) - 8);
 }
 
 /* ================================================================
@@ -1164,7 +1164,7 @@ onUnmounted(() => {
 .breath-stats {
   margin-top: var(--hf-s-2xl);
   text-align: center;
-  z-index: 5;
+  z-index: calc(var(--hf-z-local) - 5);
 }
 
 .breath-stats-text {
@@ -1181,7 +1181,7 @@ onUnmounted(() => {
   display: flex;
   gap: var(--hf-s-2xl);
   align-items: center;
-  z-index: 5;
+  z-index: calc(var(--hf-z-local) - 5);
 }
 
 .summary-item {
@@ -1215,7 +1215,7 @@ onUnmounted(() => {
   flex-direction: column;
   align-items: center;
   gap: var(--hf-s-sm);
-  z-index: 5;
+  z-index: calc(var(--hf-z-local) - 5);
 }
 
 .exit-bar {
@@ -1265,7 +1265,7 @@ onUnmounted(() => {
   justify-content: center;
   transition: all 0.4s ease;
   border-radius: 50%;
-  z-index: 5;
+  z-index: calc(var(--hf-z-local) - 5);
 }
 
 .note-trigger:hover {
@@ -1283,7 +1283,7 @@ onUnmounted(() => {
   display: flex;
   flex-direction: column;
   gap: var(--hf-s-sm);
-  z-index: 10;
+  z-index: var(--hf-z-local);
 }
 
 .release-textarea {
@@ -1365,7 +1365,7 @@ onUnmounted(() => {
   display: flex;
   flex-direction: column;
   gap: var(--hf-s-sm);
-  z-index: 5;
+  z-index: calc(var(--hf-z-local) - 5);
   pointer-events: none;
 }
 
@@ -1432,7 +1432,7 @@ onUnmounted(() => {
 
 .kept-note-text {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   font-size: var(--hf-f-sm);
   line-height: 1.7;
   color: var(--text-primary);
@@ -1446,7 +1446,7 @@ onUnmounted(() => {
   font-size: var(--hf-f-xs);
   color: var(--text-secondary);
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 
 /* ================================================================
@@ -1459,7 +1459,7 @@ onUnmounted(() => {
   display: flex;
   align-items: center;
   gap: var(--hf-s-md);
-  z-index: 6;
+  z-index: calc(var(--hf-z-local) - 4);
 }
 
 /* 移动端：固定浮层避让 56px 底栏，否则被底栏遮住形成割裂 */
@@ -1510,7 +1510,7 @@ onUnmounted(() => {
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 100;
+  z-index: var(--hf-z-panel);
   backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(4px);
 }
@@ -1595,7 +1595,7 @@ onUnmounted(() => {
   max-height: 40vh;
   display: flex;
   flex-direction: column;
-  z-index: 5;
+  z-index: calc(var(--hf-z-local) - 5);
   pointer-events: none;
 }
 

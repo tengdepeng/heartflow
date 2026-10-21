@@ -360,13 +360,13 @@ onBeforeUnmount(() => {
   max-width: 560px;
   margin: 0 auto;
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 .mr-ambient {
   position: fixed;
   inset: 0;
   pointer-events: none;
-  z-index: 0;
+  z-index: var(--hf-z-base);
 }
 .mr-glow-left {
   position: absolute;
@@ -423,7 +423,7 @@ onBeforeUnmount(() => {
    ============================================================ */
 .mr-section {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   margin-bottom: var(--hf-s-2xl);
 }
 .section-title {
@@ -703,5 +703,5 @@ onBeforeUnmount(() => {
   .mr-overview { grid-template-columns: repeat(2, 1fr); }
   .heatmap-grid { grid-template-columns: repeat(2, 1fr); }
 }
-:deep(.room-layout){position:relative;z-index:1}
+:deep(.room-layout){position:relative;z-index: var(--hf-z-raised)}
 </style>

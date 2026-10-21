@@ -496,7 +496,7 @@ function handleClear() {
 .modal-mask {
   position: fixed;
   inset: 0;
-  z-index: 200;
+  z-index: calc(var(--hf-z-panel) + 100);
   display: flex;
   align-items: center;
   justify-content: center;

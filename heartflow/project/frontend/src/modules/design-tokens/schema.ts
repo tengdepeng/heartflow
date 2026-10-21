@@ -16,7 +16,7 @@
 // 全部为静态本地数据，不联网、不上传（宪法第一条「本地私有」）。
 // ============================================================
 
-export type TokenGroup = 'radius' | 'space' | 'font' | 'control' | 'icon'
+export type TokenGroup = 'radius' | 'space' | 'font' | 'control' | 'icon' | 'zindex'
 
 export interface TokenDef {
   group: TokenGroup
@@ -26,8 +26,21 @@ export interface TokenDef {
   varName: string
   /** 中文标签（UI 展示） */
   label: string
-  /** 缺省值（px） */
+  /** 缺省值（默认单位 px；unit 为 '' 时为无单位数） */
   default: number
+  /**
+   * CSS 单位：默认 'px'。
+   * z-index / opacity 等**无单位**属性必须显式声明为 ''，
+   * 否则 toCssVars 会输出 "1000px" 这类无效值（浏览器会忽略整条声明）。
+   */
+  unit?: string
+  /**
+   * 是否为**结构固定档位**（不开放给用户调整）。
+   * 层级（z-index）属正确性约束而非审美偏好：层内次序用 calc(档位±偏移) 表达，
+   * 若允许改档位基值，偏移量可能跨档越界（如 local 改 20 后 +89 越过 panel 100），
+   * 造成遮挡回归。故层级档位固定，面板中只读展示。
+   */
+  fixed?: boolean
 }
 
 /** 统一刻度定义（顺序即 UI 展示顺序） */
@@ -94,6 +107,18 @@ export const TOKEN_DEFS: TokenDef[] = [
   { group: 'icon', key: 'lg', varName: '--hf-icon-lg', label: '图标 · 大', default: 24 },
   { group: 'icon', key: 'xl', varName: '--hf-icon-xl', label: '图标 · 特大', default: 28 },
   { group: 'icon', key: '2xl', varName: '--hf-icon-2xl', label: '图标 · 2xl', default: 32 },
+
+  // ---- 层级（z-index）· 无单位 ----
+  // 治理前全仓 748 处 z-index / 32 个唯一值，同一语义（遮罩）散落 1~10000 十个层级。
+  // 档位按「语义带」切分，映射**保序**（原值越大 → 档位越高），
+  // 任意两元素的相对前后关系在治理前后完全一致，不会引入遮挡回归。
+  { group: 'zindex', key: 'base', varName: '--hf-z-base', label: '层级 · 基础内容', default: 0, unit: '', fixed: true },
+  { group: 'zindex', key: 'raised', varName: '--hf-z-raised', label: '层级 · 浮起（卡内装饰）', default: 1, unit: '', fixed: true },
+  { group: 'zindex', key: 'local', varName: '--hf-z-local', label: '层级 · 局部叠层', default: 10, unit: '', fixed: true },
+  { group: 'zindex', key: 'panel', varName: '--hf-z-panel', label: '层级 · 面板/抽屉', default: 100, unit: '', fixed: true },
+  { group: 'zindex', key: 'dialog', varName: '--hf-z-dialog', label: '层级 · 弹层/下拉', default: 1000, unit: '', fixed: true },
+  { group: 'zindex', key: 'overlay', varName: '--hf-z-overlay', label: '层级 · 全屏遮罩', default: 2000, unit: '', fixed: true },
+  { group: 'zindex', key: 'toast', varName: '--hf-z-toast', label: '层级 · 通知/强制', default: 10000, unit: '', fixed: true },
 ]
 
 /** 令牌分组的中文名（UI 展示） */
@@ -103,6 +128,7 @@ export const TOKEN_GROUP_LABELS: Record<TokenGroup, string> = {
   font: '字号',
   control: '控件高度',
   icon: '图标尺寸',
+  zindex: '层级',
 }
 
 /** 以 CSS 变量名为键的覆盖表；值单位统一为 px */
@@ -140,7 +166,11 @@ export function defaultDesignTokenState(): DesignTokenState {
 export function toCssVars(overrides: TokenOverrides): Record<string, string> {
   const out: Record<string, string> = {}
   for (const [k, v] of Object.entries(overrides)) {
-    if (typeof v === 'number' && Number.isFinite(v)) out[k] = `${v}px`
+    if (typeof v !== 'number' || !Number.isFinite(v)) continue
+    // 单位由令牌定义决定：无单位令牌（如 z-index）输出裸数字，其余输出 px。
+    const def = TOKEN_DEFS.find((d) => d.varName === k)
+    const unit = def && def.unit !== undefined ? def.unit : 'px'
+    out[k] = unit === '' ? `${v}` : `${v}${unit}`
   }
   return out
 }

@@ -298,7 +298,7 @@ onMounted(() => { evaluate() })
 
 :deep(.room-layout) {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 
 /* 入场动画 */
@@ -308,7 +308,7 @@ onMounted(() => { evaluate() })
 .view-entrance .enter-to [data-enter]:nth-child(3) { transition-delay: 0.16s; }
 .view-entrance .enter-to [data-enter]:nth-child(4) { transition-delay: 0.24s; }
 
-.sr-ambient { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.sr-ambient { position: fixed; inset: 0; pointer-events: none; z-index: var(--hf-z-base); overflow: hidden; }
 .sr-glow { position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.18; }
 .sr-glow--top { top: -10%; left: 20%; width: 40vw; height: 40vw; background: radial-gradient(circle, #e0a96d, transparent 70%); }
 .sr-glow--bottom { bottom: -15%; right: 10%; width: 35vw; height: 35vw; background: radial-gradient(circle, #a07c8c, transparent 70%); }
@@ -318,11 +318,11 @@ onMounted(() => { evaluate() })
 .sr-spark-3 { top: 45%; left: 50%; animation-delay: 4s; }
 @keyframes sr-float { 0%,100%{transform:translateY(0);opacity:.4} 50%{transform:translateY(-20px);opacity:.15} }
 
-.sr-atmos { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+.sr-atmos { position: fixed; inset: 0; pointer-events: none; z-index: var(--hf-z-base); }
 .atmos-warm-glow { position: absolute; top: 0; left: 0; right: 0; height: 280px; background: linear-gradient(180deg, rgba(224,169,109,0.05), transparent); }
 .atmos-work-light { position: absolute; bottom: 0; left: 0; right: 0; height: 200px; background: linear-gradient(0deg, rgba(160,124,140,0.04), transparent); }
 
-.sr-new-entry, .sr-list-section, .sr-ledger { position: relative; z-index: 1; max-width: 820px; margin: 0 auto; }
+.sr-new-entry, .sr-list-section, .sr-ledger { position: relative; z-index: var(--hf-z-raised); max-width: 820px; margin: 0 auto; }
 
 .sr-ledger { margin-top: 2.5rem; }
 

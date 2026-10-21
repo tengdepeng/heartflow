@@ -264,7 +264,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
   position: fixed;
   top: clamp(16px, 2vw, 28px);
   right: clamp(16px, 2vw, 28px);
-  z-index: 200;
+  z-index: calc(var(--hf-z-panel) + 100);
   width: min(384px, calc(100vw - 32px));
   max-height: calc(100dvh - 48px);
   display: flex;

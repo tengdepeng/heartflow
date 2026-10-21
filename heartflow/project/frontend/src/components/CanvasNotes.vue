@@ -213,7 +213,7 @@ onUnmounted(() => {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  z-index: 5;
+  z-index: calc(var(--hf-z-raised) + 4);
 }
 
 .canvas-notes--ambient {

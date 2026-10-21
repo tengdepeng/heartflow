@@ -172,7 +172,7 @@ onUnmounted(() => {
 <style scoped>
 .ph-panel {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   padding: var(--hf-s-xl) var(--hf-s-xl);
   border-radius: var(--hf-r-lg);
   background: rgba(255, 252, 245, 0.06);

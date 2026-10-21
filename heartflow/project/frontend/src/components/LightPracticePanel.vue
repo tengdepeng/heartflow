@@ -126,7 +126,7 @@ onMounted(() => {
   background: rgba(var(--bg-card-rgb, 12, 10, 8), 0.5);
   border: 1px solid rgba(var(--accent-rgb, 200, 180, 140), 0.08);
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 
 /* ---- section 标题（复用 .section-label-row 模式，但 scoped 下需重写） ---- */

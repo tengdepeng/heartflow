@@ -349,7 +349,7 @@ onUnmounted(() => {
   position: fixed;
   inset: 0;
   pointer-events: none;
-  z-index: 0;
+  z-index: var(--hf-z-base);
   overflow: hidden;
 }
 
@@ -391,7 +391,7 @@ onUnmounted(() => {
 .entrance-header {
   text-align: center;
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 
 .header-ornament {
@@ -447,13 +447,13 @@ onUnmounted(() => {
 
 .spatial-section {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 
 /* ---- 时间信息 ---- */
 .time-section {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   text-align: center;
   padding: var(--hf-s-3xl) var(--hf-s-2xl);
   border-radius: var(--hf-r-lg);

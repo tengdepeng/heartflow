@@ -491,7 +491,7 @@ function handleImport(event: Event) {
 
 .tm :deep(.room-layout) {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 
 /* Ambient glow — top-center */
@@ -505,7 +505,7 @@ function handleImport(event: Event) {
   height: 500px;
   background: radial-gradient(ellipse, rgba(var(--accent-rgb), 0.07) 0%, transparent 70%);
   pointer-events: none;
-  z-index: 0;
+  z-index: var(--hf-z-base);
 }
 
 /* Ambient glow — bottom-right */
@@ -518,7 +518,7 @@ function handleImport(event: Event) {
   height: 500px;
   background: radial-gradient(circle, rgba(var(--accent-rgb), 0.05) 0%, transparent 70%);
   pointer-events: none;
-  z-index: 0;
+  z-index: var(--hf-z-base);
 }
 
 
@@ -530,7 +530,7 @@ function handleImport(event: Event) {
   gap: var(--hf-s-md);
   margin-bottom: var(--hf-s-4xl);
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 
 .tm-overview-card {
@@ -581,7 +581,7 @@ function handleImport(event: Event) {
 .tm-import-section {
   margin-bottom: var(--hf-s-3xl);
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 
 .tm-section-title {

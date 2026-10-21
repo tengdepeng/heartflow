@@ -33,7 +33,7 @@
   position: fixed;
   inset: 0;
   pointer-events: none;
-  z-index: 0;
+  z-index: var(--hf-z-base);
   overflow: hidden;
 }
 
@@ -127,7 +127,7 @@
   position: fixed;
   inset: 0;
   pointer-events: none;
-  z-index: 0;
+  z-index: var(--hf-z-base);
   overflow: hidden;
 }
 
@@ -168,7 +168,7 @@
 .craft-header {
   text-align: center;
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 
 /* Breadcrumb */
@@ -271,7 +271,7 @@
 /* ---- Section ---- */
 .craft-section {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 
 .section-label {
@@ -872,7 +872,7 @@
   font-size: var(--hf-f-3xl);
   line-height: 1;
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   transition: transform var(--transition, 0.25s cubic-bezier(0.4, 0, 0.2, 1));
 }
 
@@ -886,7 +886,7 @@
   color: var(--text-primary, #e8e0d8);
   letter-spacing: 1px;
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 
 .lf-desc {
@@ -895,14 +895,14 @@
   text-align: center;
   line-height: 1.4;
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 
 /* ---- Modal ---- */
 .modal-overlay {
   position: fixed;
   inset: 0;
-  z-index: 1000;
+  z-index: var(--hf-z-dialog);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1069,7 +1069,7 @@
 .craft-colophon {
   text-align: center;
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   margin-top: var(--hf-s-sm);
 }
 
@@ -1424,7 +1424,7 @@
   .breadcrumb-row {
     font-size: var(--hf-f-xs);
     /* 避让常驻顶左的 GlobalDropDrawer grip（position:fixed; left:12px; 约 104px 宽 → 右沿到 x≈116；
-       z-index:90）：原居中布局在窄屏下左端会压到 grip，改为左对齐并右移让位。 */
+       z-index: var(--hf-z-local)）：原居中布局在窄屏下左端会压到 grip，改为左对齐并右移让位。 */
     justify-content: flex-start;
     padding-left: calc(120px + env(safe-area-inset-left, 0px));
   }

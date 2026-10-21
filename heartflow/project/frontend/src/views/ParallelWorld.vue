@@ -626,7 +626,7 @@ onMounted(() => { pw.load(); loadCapsules(); loadDreams(); parallelWorld.load() 
     radial-gradient(ellipse 500px 500px at 80% 85%, rgba(var(--accent-rgb), 0.04) 0%, transparent 70%),
     radial-gradient(ellipse 300px 300px at 50% 50%, rgba(var(--accent-rgb), 0.02) 0%, transparent 100%);
   pointer-events: none;
-  z-index: 0;
+  z-index: var(--hf-z-base);
 }
 
 /* ---- Overview Cards ---- */
@@ -635,7 +635,7 @@ onMounted(() => { pw.load(); loadCapsules(); loadDreams(); parallelWorld.load() 
   gap: var(--hf-s-md);
   margin-bottom: var(--hf-s-4xl);
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 
 .pw-overview-card {
@@ -734,7 +734,7 @@ onMounted(() => { pw.load(); loadCapsules(); loadDreams(); parallelWorld.load() 
 section {
   margin-bottom: var(--hf-s-4xl);
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 
 .pw-section-title {
@@ -873,7 +873,7 @@ section {
   background: rgba(var(--accent-rgb), 0.5);
   box-shadow: 0 0 6px rgba(var(--accent-rgb), 0.2);
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 
 /* ---- 分支卡片 ---- */
@@ -1137,7 +1137,7 @@ section {
     transparent 50%,
     rgba(var(--accent-rgb), 0.06)
   );
-  z-index: -1;
+  z-index: calc(var(--hf-z-base) - 1);
   animation: capsule-glow-pulse 2s ease-in-out infinite;
 }
 
@@ -1173,7 +1173,7 @@ section {
 .pw-capsule-orb-icon {
   font-size: var(--hf-icon-sm);
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 
 /* 脉冲光效 — 可开启状态 */
@@ -1577,5 +1577,5 @@ section {
   .pw-fork-tree { padding-left: var(--hf-s-lg); }
   .pw-fork-branch-card { margin-left: var(--hf-s-lg); }
 }
-:deep(.room-layout){position:relative;z-index:1}
+:deep(.room-layout){position:relative;z-index: var(--hf-z-raised)}
 </style>

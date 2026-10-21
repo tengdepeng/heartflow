@@ -679,7 +679,7 @@ function onStickyPin(id: string) {
   height: 600px;
   background: radial-gradient(circle, rgba(var(--accent-rgb), 0.06) 0%, transparent 70%);
   pointer-events: none;
-  z-index: 0;
+  z-index: var(--hf-z-base);
 }
 
 /* ---- Header ---- */
@@ -687,7 +687,7 @@ function onStickyPin(id: string) {
   text-align: center;
   margin-bottom: var(--hf-s-3xl);
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 .header-ornament {
   display: flex;
@@ -728,7 +728,7 @@ function onStickyPin(id: string) {
   gap: var(--hf-s-sm);
   margin-bottom: var(--hf-s-2xl);
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 .ah-overview-card {
   flex: 1;
@@ -772,7 +772,7 @@ function onStickyPin(id: string) {
   gap: var(--hf-s-sm);
   margin-bottom: var(--hf-s-xl);
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 
 /* ---- Advisor card ---- */
@@ -921,7 +921,7 @@ function onStickyPin(id: string) {
   gap: var(--hf-s-sm);
   margin-bottom: var(--hf-s-xl);
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 
 /* ---- Buttons ---- */
@@ -979,7 +979,7 @@ function onStickyPin(id: string) {
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 1000;
+  z-index: var(--hf-z-dialog);
 }
 
 /* ---- Dialog card ---- */
@@ -1125,7 +1125,7 @@ function onStickyPin(id: string) {
 .ah-scheduler-section {
   margin-top: var(--hf-s-2xl);
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 .ah-scheduler-heading {
   font-size: var(--hf-f-base);
@@ -1138,7 +1138,7 @@ function onStickyPin(id: string) {
 .ah-aura-section {
   margin-top: var(--hf-s-2xl);
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 .ah-aura-desc {
   font-size: var(--hf-f-xs);
@@ -1151,7 +1151,7 @@ function onStickyPin(id: string) {
 .ah-notes-section {
   margin-top: var(--hf-s-2xl);
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 .ah-notes-bar {
   display: flex;
@@ -1267,7 +1267,7 @@ function onStickyPin(id: string) {
   position: fixed;
   inset: 0;
   pointer-events: none;
-  z-index: 60;
+  z-index: calc(var(--hf-z-panel) - 40);
 }
 .ah-sticky-layer > * {
   pointer-events: auto;
@@ -1277,7 +1277,7 @@ function onStickyPin(id: string) {
 .ah-command-section {
   margin-top: var(--hf-s-2xl);
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 .ah-command-bar {
   display: flex;

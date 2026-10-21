@@ -218,7 +218,7 @@ const displayBeads = computed<BeadPos[]>(() => {
   position: absolute;
   bottom: 24px;
   right: 24px;
-  z-index: 20;
+  z-index: calc(var(--hf-z-local) + 10);
   display: flex;
   flex-direction: column;
   align-items: center;

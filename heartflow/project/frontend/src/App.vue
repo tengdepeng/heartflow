@@ -1702,7 +1702,7 @@ watch(() => nav.currentRoomId.value, () => {
 .canvas-room {
   position: fixed;
   inset: 0;
-  z-index: 0;
+  z-index: var(--hf-z-base);
 }
 /* 全屏铺底态：去掉内嵌卡片的圆角与贴边内发光，否则屏幕四角被裁成“浮动卡片”割裂缝 */
 :deep(.canvas-room) {
@@ -1713,11 +1713,11 @@ watch(() => nav.currentRoomId.value, () => {
 /* ---- 全局自定义背景层（画布之下、壳层底色之上） ---- */
 /* 注意：z-index 必须为 0（而非 -1）。.app-shell 自身有实心底色 background:var(--bg-primary)，
    负 z-index 子元素会被父级自身背景盖死（CSS 经典陷阱），自定义背景永远透不出来。
-   取 0 且与 .canvas-room 同为 z-index:0，靠 DOM 顺序（本层在前）落在画布之下、视图之上。 */
+   取 0 且与 .canvas-room 同为 z-index: var(--hf-z-base)，靠 DOM 顺序（本层在前）落在画布之下、视图之上。 */
 .app-base-bg {
   position: fixed;
   inset: 0;
-  z-index: 0;
+  z-index: var(--hf-z-base);
   overflow: hidden;
   pointer-events: none;
 }
@@ -1727,7 +1727,7 @@ watch(() => nav.currentRoomId.value, () => {
   position: fixed;
   inset: 0;
   pointer-events: none;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   overflow: hidden;
 }
 
@@ -1867,7 +1867,7 @@ watch(() => nav.currentRoomId.value, () => {
   position: absolute;
   top: 14px;
   right: 14px;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   width: 30px;
   height: 30px;
   display: flex;
@@ -2113,7 +2113,7 @@ watch(() => nav.currentRoomId.value, () => {
   background: var(--accent);
   box-shadow: 0 0 8px rgba(var(--accent-rgb), 0.6);
   pointer-events: none;
-  z-index: 2;
+  z-index: calc(var(--hf-z-local) - 8);
   opacity: 0;
   transition: none;
 }
@@ -2379,7 +2379,7 @@ watch(() => nav.currentRoomId.value, () => {
   overflow-y: auto;
   overflow-x: clip;
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   /* 沉浸式状态栏适配：内容区让出挖孔/状态栏（真机实测 inset-top=40px）。
      背景层(.app-shell/CanvasRoom)不受影响仍全屏铺满；
      fixed 浮层(FloatingNavBar/MirrorSelf)自带 env() 处理，不受此 padding 影响。 */
@@ -2677,7 +2677,7 @@ watch(() => nav.currentRoomId.value, () => {
   .app-shell.rail-expand.sidebar-rail .nav-bar:hover,
   .app-shell.rail-three.sidebar-rail .nav-bar:hover {
     width: var(--sidebar-w, 220px);
-    z-index: 60;
+    z-index: calc(var(--hf-z-local) + 50);
   }
   .app-shell.rail-expand.sidebar-rail .nav-bar:hover .nav-label,
   .app-shell.rail-expand.sidebar-rail .nav-bar:hover .nav-pill,
@@ -2719,7 +2719,7 @@ watch(() => nav.currentRoomId.value, () => {
     font-size: var(--hf-f-xs);
     padding: var(--hf-s-xs) var(--hf-s-sm);
     border-radius: var(--hf-r-sm);
-    z-index: 200;
+    z-index: calc(var(--hf-z-panel) + 100);
     pointer-events: none;
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
   }

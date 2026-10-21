@@ -51,7 +51,7 @@ const orbColor = computed(() => currentPalette.value[0] ?? 'rgba(120,170,255,0.8
 .glow-overlay {
   position: fixed;
   inset: 0;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   pointer-events: none;
   mix-blend-mode: screen;
   filter: blur(48px) saturate(125%);

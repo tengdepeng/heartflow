@@ -73,7 +73,7 @@ defineExpose({ br })
 .breathing-layer {
   position: fixed;
   inset: 0;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   pointer-events: none;
   overflow: hidden;
   transition:

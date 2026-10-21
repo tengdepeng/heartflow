@@ -692,7 +692,7 @@ onMounted(() => {
   height: 80%;
   background: radial-gradient(ellipse at 50% 0%, rgba(var(--accent-rgb), 0.06) 0%, transparent 70%);
   pointer-events: none;
-  z-index: 0;
+  z-index: var(--hf-z-base);
 }
 
 .tp::after {
@@ -704,7 +704,7 @@ onMounted(() => {
   height: 60%;
   background: radial-gradient(ellipse at 50% 100%, rgba(var(--accent-rgb), 0.04) 0%, transparent 70%);
   pointer-events: none;
-  z-index: 0;
+  z-index: var(--hf-z-base);
 }
 
 /* ---- 概览卡片 ---- */
@@ -715,7 +715,7 @@ onMounted(() => {
   gap: var(--hf-s-sm);
   margin-bottom: var(--hf-s-3xl);
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 
 .overview-card {
@@ -766,7 +766,7 @@ onMounted(() => {
 .tp-section {
   margin-bottom: var(--hf-s-3xl);
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 
 .tp-section-title {
@@ -1023,7 +1023,7 @@ onMounted(() => {
   height: 24px;
   background: var(--bg-deepest);
   border-radius: 0 0 var(--hf-r-lg) var(--hf-r-lg);
-  z-index: 3;
+  z-index: calc(var(--hf-z-local) - 7);
 }
 
 .phone-screen {
@@ -1032,14 +1032,14 @@ onMounted(() => {
   height: 100%;
   display: flex;
   flex-direction: column;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 
 .phone-status-bar {
   display: flex;
   justify-content: center;
   padding: var(--hf-s-md) var(--hf-s-lg) 0;
-  z-index: 2;
+  z-index: calc(var(--hf-z-local) - 8);
   position: relative;
 }
 
@@ -1058,7 +1058,7 @@ onMounted(() => {
   justify-content: center;
   gap: var(--hf-s-sm);
   position: relative;
-  z-index: 2;
+  z-index: calc(var(--hf-z-local) - 8);
 }
 
 .lock-icon {
@@ -1088,7 +1088,7 @@ onMounted(() => {
   height: 4px;
   border-radius: var(--hf-r-hair);
   background: rgba(var(--accent-rgb), 0.15);
-  z-index: 3;
+  z-index: calc(var(--hf-z-local) - 7);
 }
 
 /* ---- 光痕效果 ---- */
@@ -1097,7 +1097,7 @@ onMounted(() => {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   background: radial-gradient(
     ellipse at 50% 80%,
     rgba(var(--glow-rgb, 212, 165, 116), 0.25) 0%,
@@ -1142,7 +1142,7 @@ onMounted(() => {
   color: rgba(var(--accent-rgb), 0.4);
   margin-top: var(--hf-s-sm);
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 
 /* 极简模式：小光点 */

@@ -289,7 +289,7 @@ function importDreams(e: Event) {
   bottom: 0;
   width: 240px;
   pointer-events: none;
-  z-index: 0;
+  z-index: var(--hf-z-base);
 }
 .dn::before {
   left: 0;
@@ -303,7 +303,7 @@ function importDreams(e: Event) {
 section {
   margin-bottom: var(--hf-s-2xl);
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 section h3 {
   font-size: var(--hf-f-base);
@@ -582,7 +582,7 @@ section h3 {
   left: 50%;
   bottom: 36px;
   transform: translateX(-50%);
-  z-index: 120;
+  z-index: calc(var(--hf-z-panel) + 20);
   padding: var(--hf-s-sm) var(--hf-s-lg);
   border-radius: var(--hf-r-pill);
   font-size: var(--hf-f-sm);
@@ -616,5 +616,5 @@ section h3 {
   .stat-item { padding: var(--hf-s-sm); }
   .dream-card { padding: var(--hf-s-sm); }
 }
-:deep(.room-layout){position:relative;z-index:1}
+:deep(.room-layout){position:relative;z-index: var(--hf-z-raised)}
 </style>

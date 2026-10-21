@@ -84,7 +84,7 @@ onUnmounted(() => {
 
 .arp {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 
 /* ---- 状态徽标 ---- */

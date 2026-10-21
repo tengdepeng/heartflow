@@ -215,7 +215,7 @@ onMounted(() => {
   height: 500px;
   background: radial-gradient(circle, rgba(140, 100, 200, 0.05) 0%, transparent 65%);
   pointer-events: none;
-  z-index: 0;
+  z-index: var(--hf-z-base);
 }
 .dfa-atmos::after {
   content: '';
@@ -256,7 +256,7 @@ onMounted(() => {
 /* ---- Summary progress ---- */
 .dingyin-summary-progress {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   margin-bottom: var(--hf-s-2xl);
   padding: var(--hf-s-lg) var(--hf-s-xl);
   border-radius: var(--hf-r-md);
@@ -336,7 +336,7 @@ onMounted(() => {
   flex-direction: column;
   gap: var(--hf-s-md);
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 
 /* ---- Act card ---- */
@@ -378,7 +378,7 @@ onMounted(() => {
   gap: var(--hf-s-md);
   padding: var(--hf-s-lg) var(--hf-s-lg);
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 
 /* ---- Ring area ---- */
@@ -401,7 +401,7 @@ onMounted(() => {
 }
 .dingyin-act-icon {
   font-size: var(--hf-icon-md);
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   line-height: 1;
 }
 
@@ -443,7 +443,7 @@ onMounted(() => {
   height: 3px;
   background: rgba(200, 180, 160, 0.04);
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 .dingyin-progress-fill {
   height: 100%;
@@ -454,7 +454,7 @@ onMounted(() => {
 /* ---- Detail area (expandable) ---- */
 .dingyin-detail-area {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 .dingyin-detail-inner {
   padding: var(--hf-s-xs) var(--hf-s-lg) var(--hf-s-lg) 88px;
@@ -552,7 +552,7 @@ onMounted(() => {
   align-items: center;
   padding: var(--hf-s-3xl) var(--hf-s-xl) var(--hf-s-xl);
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   animation: dfa-iron-law-enter 0.6s ease-out 0.3s both;
 }
 .dfa-iron-law-line {

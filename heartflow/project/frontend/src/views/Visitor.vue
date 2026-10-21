@@ -283,7 +283,7 @@ onMounted(() => {
 
 <style scoped>
 .vs { position: relative; max-width: 860px; margin: 0 auto; padding: var(--hf-s-2xl) var(--hf-s-xl) var(--hf-s-6xl); }
-.vs-ambient { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.vs-ambient { position: fixed; inset: 0; z-index: var(--hf-z-base); pointer-events: none; overflow: hidden; }
 .vs-glow { position: absolute; border-radius: 50%; filter: blur(90px); opacity: 0.14; }
 .vs-glow--top { width: 420px; height: 420px; top: -120px; right: -80px; background: #7a9ab8; }
 .vs-glow--bottom { width: 380px; height: 380px; bottom: -100px; left: -80px; background: #c9a063; }
@@ -292,12 +292,12 @@ onMounted(() => {
 .vs-node-1 { top: 30%; left: 12%; }
 .vs-node-2 { bottom: 22%; right: 14%; }
 
-.vs-header { position: relative; z-index: 1; text-align: center; margin-bottom: var(--hf-s-2xl); }
+.vs-header { position: relative; z-index: var(--hf-z-raised); text-align: center; margin-bottom: var(--hf-s-2xl); }
 .vs-title { font-size: var(--hf-f-2xl); letter-spacing: 4px; color: var(--text-high, rgba(232, 224, 216, 0.88)); margin: var(--hf-s-sm) 0 var(--hf-s-xs); }
 .vs-subtitle { font-size: var(--hf-f-sm); color: rgba(232, 221, 208, 0.6); margin: 0 0 var(--hf-s-xs); }
 .vs-kicker { font-size: var(--hf-f-xs); letter-spacing: 2px; color: rgba(var(--accent-rgb), 0.5); margin: 0; }
 
-.vs-section { position: relative; z-index: 1; margin-bottom: var(--hf-s-xl); padding: var(--hf-s-lg) var(--hf-s-xl); border-radius: var(--hf-r-lg); background: var(--card-bg, rgba(18, 14, 11, 0.6)); border: 1px solid var(--border, rgba(255, 255, 255, 0.08)); }
+.vs-section { position: relative; z-index: var(--hf-z-raised); margin-bottom: var(--hf-s-xl); padding: var(--hf-s-lg) var(--hf-s-xl); border-radius: var(--hf-r-lg); background: var(--card-bg, rgba(18, 14, 11, 0.6)); border: 1px solid var(--border, rgba(255, 255, 255, 0.08)); }
 .vs-section-title { font-size: var(--hf-f-sm); letter-spacing: 2px; color: var(--text-high, rgba(232, 224, 216, 0.88)); margin: 0 0 var(--hf-s-md); }
 
 .vs-overview { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--hf-s-sm); }

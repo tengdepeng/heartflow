@@ -168,7 +168,7 @@ onMounted(() => {
 /* 统一房间壳层置于氛围辉光之上，并居中内容列（维持原 520px 视觉列宽） */
 .mirror-self-room :deep(.room-layout) {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 .mirror-self-room :deep(.room-layout__body) {
   align-items: center;
@@ -179,7 +179,7 @@ onMounted(() => {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  z-index: 0;
+  z-index: var(--hf-z-base);
 }
 .msr-warm-glow {
   position: absolute;
@@ -200,7 +200,7 @@ onMounted(() => {
 .msr-selfmirror,
 .msr-deep {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   width: 100%;
   max-width: 520px;
 }

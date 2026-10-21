@@ -241,7 +241,7 @@ function onRemove(opt: WheelOption) {
   border-right: 11px solid transparent;
   border-top: 18px solid #d4a35a;
   filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.45));
-  z-index: 3;
+  z-index: calc(var(--hf-z-raised) + 2);
 }
 
 .dw-wheel-wrap {

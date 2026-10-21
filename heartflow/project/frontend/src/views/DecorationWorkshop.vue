@@ -318,7 +318,7 @@ function navTo(path: string) {
   width: 40%;
   height: 100%;
   pointer-events: none;
-  z-index: 0;
+  z-index: var(--hf-z-base);
 }
 
 .decoration-workshop::before {
@@ -336,7 +336,7 @@ function navTo(path: string) {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  z-index: 0;
+  z-index: var(--hf-z-base);
 }
 
 .dw-glow {
@@ -364,7 +364,7 @@ function navTo(path: string) {
 /* ---- 概览卡片 ---- */
 .overview-cards {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   display: flex;
   justify-content: center;
   gap: var(--hf-s-lg);
@@ -399,7 +399,7 @@ function navTo(path: string) {
 /* ---- 内容区 ---- */
 .dw-section {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   padding: var(--hf-s-xl) var(--hf-s-3xl) 0;
 }
 

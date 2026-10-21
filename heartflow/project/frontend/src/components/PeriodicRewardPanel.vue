@@ -118,7 +118,7 @@ function trendLabel(t: string): string {
   background: rgba(232, 192, 96, 0.03);
   box-sizing: border-box;
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 .prp-head {
   display: flex;

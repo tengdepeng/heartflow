@@ -674,7 +674,7 @@ function toggleArchive(note: Note) {
   width: 40%;
   height: 100%;
   pointer-events: none;
-  z-index: 0;
+  z-index: var(--hf-z-base);
 }
 
 .study-room::before {
@@ -690,7 +690,7 @@ function toggleArchive(note: Note) {
 /* ---- 概览卡片 ---- */
 .overview-cards {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   display: flex;
   justify-content: center;
   gap: var(--hf-s-lg);
@@ -725,7 +725,7 @@ function toggleArchive(note: Note) {
 /* ---- 顶栏 ---- */
 .study-header {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   padding: var(--hf-s-lg) var(--hf-s-3xl);
   flex-shrink: 0;
   display: flex;
@@ -796,7 +796,7 @@ function toggleArchive(note: Note) {
 /* ---- 书架 ---- */
 .bookshelf {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   flex: 1;
   overflow-y: auto;
   padding: var(--hf-s-sm) var(--hf-s-3xl) var(--hf-s-4xl);
@@ -956,7 +956,7 @@ function toggleArchive(note: Note) {
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 1000;
+  z-index: var(--hf-z-dialog);
 }
 
 .confirm-card {
@@ -1008,7 +1008,7 @@ function toggleArchive(note: Note) {
 /* ---- 标签云 ---- */
 .tag-cloud-section {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   margin: var(--hf-s-xs) var(--hf-s-3xl) 0;
   padding: var(--hf-s-md) var(--hf-s-lg);
   border-radius: var(--hf-r-md);
@@ -1088,7 +1088,7 @@ function toggleArchive(note: Note) {
 
 .tag-cloud-show {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   margin: var(--hf-s-xs) var(--hf-s-3xl) 0;
   align-self: flex-start;
   border: 1px dashed rgba(var(--accent-rgb), 0.15);
@@ -1134,7 +1134,7 @@ function toggleArchive(note: Note) {
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 1000;
+  z-index: var(--hf-z-dialog);
 }
 
 .recall-card {
@@ -1286,7 +1286,7 @@ function toggleArchive(note: Note) {
 /* ---- 每日随机回顾（flomo 式偶遇） ---- */
 .serendipity-section {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   margin: var(--hf-s-xl) var(--hf-s-3xl) 0;
   padding: var(--hf-s-lg) var(--hf-s-xl);
   border-radius: var(--hf-r-lg);
@@ -1425,7 +1425,7 @@ function toggleArchive(note: Note) {
 /* ---- 跨房间共鸣态势 ---- */
 .cross-room-climate {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   margin: var(--hf-s-2xl) var(--hf-s-3xl) 0;
   padding: var(--hf-s-lg) var(--hf-s-xl);
   border-radius: var(--hf-r-lg);
@@ -1436,7 +1436,7 @@ function toggleArchive(note: Note) {
 /* ---- 思维导图挂载 ---- */
 .mindmap-mount {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   margin: var(--hf-s-2xl) var(--hf-s-3xl) 0;
 }
 .climate-title {
@@ -1712,5 +1712,5 @@ function toggleArchive(note: Note) {
     min-height: 40px;
 }
 }
-:deep(.room-layout){position:relative;z-index:1}
+:deep(.room-layout){position:relative;z-index: var(--hf-z-raised)}
 </style>

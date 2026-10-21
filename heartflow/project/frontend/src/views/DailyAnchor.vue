@@ -955,7 +955,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
   position: fixed;
   inset: 0;
   pointer-events: none;
-  z-index: 0;
+  z-index: var(--hf-z-base);
   overflow: hidden;
 }
 
@@ -1033,7 +1033,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
    ============================================================ */
 .anchor-room-header {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   text-align: center;
   margin-bottom: var(--hf-s-2xl);
   display: flex;
@@ -1230,7 +1230,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
    ============================================================ */
 .anchor-pool {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   margin-bottom: var(--hf-s-lg);
   border-radius: var(--hf-r-lg);
   border: 1px dashed rgba(var(--accent-rgb), 0.08);
@@ -1287,7 +1287,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
   min-height: 32px;
   align-items: center;
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 
 .pool-hint {
@@ -1377,7 +1377,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
   margin-top: var(--hf-s-sm);
   justify-content: center;
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 
 .pool-btn {
@@ -1418,7 +1418,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
    ============================================================ */
 .anchor-input-row {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   display: flex;
   gap: var(--hf-s-xs);
   margin-bottom: var(--hf-s-md);
@@ -1473,7 +1473,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
    ============================================================ */
 .anchor-quickbar {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   display: flex;
   gap: var(--hf-s-sm);
   flex-wrap: wrap;
@@ -1503,7 +1503,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
    ============================================================ */
 .scale-tabs {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   display: flex;
   gap: var(--hf-s-xs);
   margin-bottom: var(--hf-s-xl);
@@ -1543,7 +1543,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
   inset: -1px;
   border-radius: var(--hf-r-pill);
   background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.08), transparent, rgba(var(--accent-rgb), 0.04));
-  z-index: -1;
+  z-index: calc(var(--hf-z-base) - 1);
 }
 
 /* ============================================================
@@ -1551,7 +1551,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
    ============================================================ */
 .anchor-section {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   margin-bottom: var(--hf-s-2xl);
 }
 
@@ -1938,7 +1938,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
    ============================================================ */
 .related-section {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   margin-bottom: var(--hf-s-2xl);
 }
 
@@ -1997,7 +1997,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
    ============================================================ */
 .cross-room-strip {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   margin: 0 0 var(--hf-s-xl);
   padding: var(--hf-s-lg) var(--hf-s-lg);
   border-radius: var(--hf-r-lg);
@@ -2105,7 +2105,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
    ============================================================ */
 .year-stats {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   margin-bottom: var(--hf-s-xl);
 }
 
@@ -2163,7 +2163,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
    ============================================================ */
 .journal-section {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   margin-bottom: var(--hf-s-2xl);
   padding: var(--hf-s-lg) var(--hf-s-xl);
   border-radius: var(--hf-r-lg);
@@ -2306,7 +2306,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
    ============================================================ */
 .review-panel {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   margin-bottom: var(--hf-s-2xl);
   padding: var(--hf-s-xl) var(--hf-s-xl);
   border-radius: var(--hf-r-lg);
@@ -2524,7 +2524,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
    ============================================================ */
 .batch-toolbar {
   position: relative;
-  z-index: 2;
+  z-index: calc(var(--hf-z-raised) + 1);
   margin-bottom: var(--hf-s-lg);
   padding: var(--hf-s-lg) var(--hf-s-lg);
   border-radius: var(--hf-r-md);

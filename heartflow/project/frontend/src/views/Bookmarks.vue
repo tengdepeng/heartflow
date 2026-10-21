@@ -571,7 +571,7 @@ function fmt(iso: string) {
 
 .bookmarks :deep(.room-layout) {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 
 .bookmarks::before {
@@ -584,7 +584,7 @@ function fmt(iso: string) {
   height: 700px;
   background: radial-gradient(ellipse, rgba(var(--accent-rgb), 0.04) 0%, transparent 65%);
   pointer-events: none;
-  z-index: 0;
+  z-index: var(--hf-z-base);
 }
 
 
@@ -626,7 +626,7 @@ function fmt(iso: string) {
   gap: var(--hf-s-xs);
   margin-bottom: var(--hf-s-lg);
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   justify-content: center;
 }
 .view-btn {
@@ -658,7 +658,7 @@ function fmt(iso: string) {
   flex-wrap: wrap;
   align-items: center;
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 .search-input {
   flex: 1;
@@ -742,7 +742,7 @@ function fmt(iso: string) {
   background: var(--bg-card);
   margin-bottom: var(--hf-s-lg);
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 .form-row {
   display: flex;
@@ -796,7 +796,7 @@ function fmt(iso: string) {
   font-size: var(--hf-f-xs);
   color: var(--text-secondary);
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 .folder-stat {
   display: flex;
@@ -827,7 +827,7 @@ function fmt(iso: string) {
 /* ===== 抽屉柜视图 ===== */
 .drawer-cabinet {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 .drawer-group {
   margin-bottom: var(--hf-s-xs);
@@ -1047,7 +1047,7 @@ function fmt(iso: string) {
   flex-direction: column;
   gap: var(--hf-s-xxs);
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 .entry-row {
   display: flex;
@@ -1115,7 +1115,7 @@ function fmt(iso: string) {
 /* ===== 标签云视图 ===== */
 .tag-cloud-view {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 .tag-cloud {
   display: flex;
@@ -1184,7 +1184,7 @@ function fmt(iso: string) {
 .archive-cabinet {
   margin-top: var(--hf-s-2xl);
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   opacity: 0.85;
 }
 .archive-header {
@@ -1238,13 +1238,13 @@ function fmt(iso: string) {
   margin-top: var(--hf-s-xl);
   text-align: center;
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 
 /* ===== 收藏气象（BookmarkArchivePanel 容器） ===== */
 .bm-archive {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   margin-top: var(--hf-s-2xl);
   max-width: 640px;
   margin-left: auto;

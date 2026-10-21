@@ -430,7 +430,7 @@ function remove(id: string) {
   height: 60%;
   background: radial-gradient(ellipse, rgba(var(--accent-rgb), 0.06) 0%, transparent 70%);
   pointer-events: none;
-  z-index: 0;
+  z-index: var(--hf-z-base);
 }
 .tg::after {
   content: '';
@@ -441,11 +441,11 @@ function remove(id: string) {
   height: 50%;
   background: radial-gradient(ellipse, rgba(var(--accent-rgb), 0.04) 0%, transparent 70%);
   pointer-events: none;
-  z-index: 0;
+  z-index: var(--hf-z-base);
 }
 .tg > * {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 
 .tg-btn-new {
@@ -624,7 +624,7 @@ function remove(id: string) {
   align-items: center;
   justify-content: center;
   transition: all 0.15s;
-  z-index: 2;
+  z-index: calc(var(--hf-z-raised) + 1);
 }
 .tg-record-card:hover .tg-del {
   opacity: 1;
@@ -635,7 +635,7 @@ function remove(id: string) {
 }
 .record-body {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 .record-desc {
   font-size: var(--hf-f-base);
@@ -676,7 +676,7 @@ function remove(id: string) {
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 1000;
+  z-index: var(--hf-z-dialog);
 }
 .tg-modal-card {
   background: #1a1510;
@@ -888,5 +888,5 @@ input[type="number"].duration-input::-webkit-outer-spin-button {
 .dist-bar-track { flex: 1; height: 8px; border-radius: var(--hf-r-xs); background: var(--bg-card); overflow: hidden; }
 .dist-bar-fill { height: 100%; border-radius: var(--hf-r-xs); transition: width 0.3s; }
 .dist-count { width: 24px; text-align: right; font-size: var(--hf-f-xs); font-weight: 600; color: rgba(232, 213, 192, 0.6); }
-:deep(.room-layout){position:relative;z-index:1}
+:deep(.room-layout){position:relative;z-index: var(--hf-z-raised)}
 </style>

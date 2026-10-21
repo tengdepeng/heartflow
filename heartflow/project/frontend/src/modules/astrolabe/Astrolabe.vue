@@ -278,7 +278,7 @@ watch(() => astrolabe.visibility.value.visible, (visible) => {
 .astrolabe-overlay {
   position: fixed;
   inset: 0;
-  z-index: 9999;
+  z-index: calc(var(--hf-z-toast) - 1);
   background: radial-gradient(ellipse at center, rgba(8, 6, 4, 0.92) 0%, rgba(4, 3, 2, 0.96) 100%);
   backdrop-filter: blur(20px);
   display: flex;
@@ -365,7 +365,7 @@ watch(() => astrolabe.visibility.value.visible, (visible) => {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  z-index: 0;
+  z-index: var(--hf-z-base);
 }
 
 .star {
@@ -389,7 +389,7 @@ watch(() => astrolabe.visibility.value.visible, (visible) => {
   height: 560px;
   transform: translate(-50%, -50%) scale(var(--stage-scale, 1));
   transform-origin: center center;
-  z-index: 2;
+  z-index: calc(var(--hf-z-local) - 8);
   /* 舞台本身不拦截点击：空白处点击穿透到遮罩关闭，只有节点/中心可点，杜绝「点不到后面」 */
   pointer-events: none;
   will-change: transform;
@@ -510,7 +510,7 @@ watch(() => astrolabe.visibility.value.visible, (visible) => {
   position: absolute;
   top: 20px;
   left: 20px;
-  z-index: 10;
+  z-index: var(--hf-z-local);
   display: flex;
   justify-content: flex-start;
 }
@@ -793,7 +793,7 @@ watch(() => astrolabe.visibility.value.visible, (visible) => {
   position: absolute;
   top: 20px;
   right: 20px;
-  z-index: 10;
+  z-index: var(--hf-z-local);
   width: 36px;
   height: 36px;
   border: 1px solid rgba(var(--accent-rgb), 0.15);
@@ -826,7 +826,7 @@ watch(() => astrolabe.visibility.value.visible, (visible) => {
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  z-index: 5;
+  z-index: calc(var(--hf-z-local) - 5);
   pointer-events: auto;
   cursor: pointer;
   display: flex;
@@ -929,14 +929,14 @@ watch(() => astrolabe.visibility.value.visible, (visible) => {
   animation: orbit 160s linear infinite;
   pointer-events: none;
   will-change: transform;
-  z-index: 3;
+  z-index: calc(var(--hf-z-local) - 7);
 }
 
 /* ---- 星盘节点 ---- */
 .astrolabe-node {
   position: absolute;
   transform: translate(-50%, -50%);
-  z-index: 3;
+  z-index: calc(var(--hf-z-local) - 7);
   pointer-events: auto;
   cursor: pointer;
   transition: transform 0.3s ease, opacity 0.3s ease;
@@ -957,7 +957,7 @@ watch(() => astrolabe.visibility.value.visible, (visible) => {
 /* 悬停/选中：放大 3 倍，缩小屏也能一眼看清图标与标签 */
 .astrolabe-node:hover {
   transform: translate(-50%, -50%) scale(3);
-  z-index: 6;
+  z-index: calc(var(--hf-z-local) - 4);
 }
 
 /* 键盘焦点：可见轮廓提示（与悬停放大同视觉语言） */
@@ -966,7 +966,7 @@ watch(() => astrolabe.visibility.value.visible, (visible) => {
   outline-offset: 4px;
   border-radius: var(--hf-r-md);
   transform: translate(-50%, -50%) scale(3);
-  z-index: 6;
+  z-index: calc(var(--hf-z-local) - 4);
 }
 
 .node-glow {
@@ -1083,7 +1083,7 @@ watch(() => astrolabe.visibility.value.visible, (visible) => {
    - 紧凑模式再缩一档；加玉珠底座提升精致度（用户审美偏好玉珠拟态） */
 .node-world:hover {
   transform: translate(-50%, -50%) scale(calc(2.2 * var(--world-node-scale, 1)));
-  z-index: 6;
+  z-index: calc(var(--hf-z-local) - 4);
 }
 
 .astrolabe-stage.compact .node-world .node-icon {
@@ -1102,7 +1102,7 @@ watch(() => astrolabe.visibility.value.visible, (visible) => {
   border: 1px solid rgba(var(--accent-rgb), 0.2);
   transform: translate(-50%, -50%);
   pointer-events: none;
-  z-index: -1;
+  z-index: calc(var(--hf-z-base) - 1);
   box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.3), 0 2px 6px rgba(0, 0, 0, 0.4);
 }
 
@@ -1140,7 +1140,7 @@ watch(() => astrolabe.visibility.value.visible, (visible) => {
   width: 100%;
   height: 100%;
   pointer-events: none;
-  z-index: 2;
+  z-index: calc(var(--hf-z-local) - 8);
   transform-origin: center center;
   /* 连线随节点一起公转，始终指向各房间节点 */
   animation: orbit 160s linear infinite;

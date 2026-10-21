@@ -264,7 +264,7 @@ function uninstall(id: string) {
   margin: 0 auto;
   padding: var(--hf-s-5xl) var(--hf-s-2xl) 80px;
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   background: transparent;
   min-height: 100%;
 }
@@ -280,7 +280,7 @@ function uninstall(id: string) {
   content: '';
   position: fixed;
   pointer-events: none;
-  z-index: 0;
+  z-index: var(--hf-z-base);
 }
 
 .pl::before {
@@ -307,7 +307,7 @@ function uninstall(id: string) {
   margin-top: var(--hf-s-3xl);
   margin-bottom: var(--hf-s-4xl);
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 
 .pl-overview-card {
@@ -346,7 +346,7 @@ function uninstall(id: string) {
 .pl-third-section {
   margin-bottom: var(--hf-s-3xl);
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 
 .pl-section-title {
@@ -412,14 +412,14 @@ function uninstall(id: string) {
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(var(--accent-rgb), 0.06);
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 
 .pl-plugin-info {
   flex: 1;
   min-width: 0;
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 
 .pl-plugin-name {
@@ -679,7 +679,7 @@ function uninstall(id: string) {
 .plugin-status {
   flex-shrink: 0;
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 
 .status-on {
@@ -698,7 +698,7 @@ function uninstall(id: string) {
   gap: var(--hf-s-xs);
   flex-shrink: 0;
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 
 .pl-btn-toggle {

@@ -102,7 +102,7 @@ function onClear(): void {
 .audit-section {
   margin-bottom: var(--hf-s-5xl);
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 
 .section-header {

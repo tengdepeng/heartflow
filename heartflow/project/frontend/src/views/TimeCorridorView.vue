@@ -434,7 +434,7 @@ function navTo(path: string) {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  z-index: 0;
+  z-index: var(--hf-z-base);
 }
 
 .tcv-glow {
@@ -461,7 +461,7 @@ function navTo(path: string) {
 /* ---- 装饰性顶部 ---- */
 .header-ornament {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -484,7 +484,7 @@ function navTo(path: string) {
 
 .header-kicker {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   text-align: center;
   font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.3);
@@ -495,7 +495,7 @@ function navTo(path: string) {
 
 .tcv-title {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   text-align: center;
   font-family: var(--font-heading-en);
   font-size: var(--hf-f-3xl);
@@ -509,7 +509,7 @@ function navTo(path: string) {
 /* ---- 导航栏 ---- */
 .tcv-nav {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   display: flex;
   justify-content: center;
   gap: var(--hf-s-sm);
@@ -543,7 +543,7 @@ function navTo(path: string) {
 /* ---- 统计卡片 ---- */
 .tcv-stats {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   display: flex;
   justify-content: center;
   gap: var(--hf-s-md);
@@ -579,7 +579,7 @@ function navTo(path: string) {
 /* ---- 专注节奏（INCR-436） ---- */
 .tcv-focus {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   margin: var(--hf-s-lg) var(--hf-s-2xl) 0;
   padding: var(--hf-s-md) var(--hf-s-lg);
   border-radius: var(--hf-r-md);
@@ -643,7 +643,7 @@ function navTo(path: string) {
 /* ---- 时间长廊容器 ---- */
 .tcv-corridor-container {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   flex: 1;
   margin: var(--hf-s-lg) var(--hf-s-2xl) var(--hf-s-lg);
   border-radius: var(--hf-r-md);
@@ -656,21 +656,21 @@ function navTo(path: string) {
 /* ---- 天文日历（INCR-05） ---- */
 .tcv-astro {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   margin: var(--hf-s-lg) var(--hf-s-2xl) 0;
 }
 
 /* ---- 生命刻度（INCR-211） ---- */
 .tcv-lifeepoch {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   margin: var(--hf-s-lg) var(--hf-s-2xl) 0;
 }
 
 /* ---- 时光胶囊面板 ---- */
 .tcv-capsule {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   margin: var(--hf-s-lg) var(--hf-s-2xl) 0;
   padding: var(--hf-s-md) var(--hf-s-lg);
   border-radius: var(--hf-r-md);
@@ -817,7 +817,7 @@ function navTo(path: string) {
 /* ---- 时间感知·呈现（INCR-562） ---- */
 .tcv-perception {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   margin: var(--hf-s-lg) var(--hf-s-2xl) 0;
   padding: var(--hf-s-md) var(--hf-s-lg);
   border-radius: var(--hf-r-md);

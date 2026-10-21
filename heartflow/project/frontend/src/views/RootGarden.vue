@@ -477,13 +477,13 @@ const decayReport = computed(() => {
   background: transparent;
   position: relative;
 }
-  .root :deep(.room-layout){position:relative;z-index:1}
+  .root :deep(.room-layout){position:relative;z-index: var(--hf-z-raised)}
 .root::before,
 .root::after {
   content: '';
   position: fixed;
   pointer-events: none;
-  z-index: 0;
+  z-index: var(--hf-z-base);
   border-radius: 50%;
 }
 .root::before {
@@ -511,7 +511,7 @@ header,
 .add-box,
 .rt-textarea {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 
 /* ---- header ---- */
@@ -771,7 +771,7 @@ header {
 /* ---- 溯源树 SVG ---- */
 .tree-viz {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   margin-bottom: var(--hf-s-xl);
   border-radius: var(--hf-r-md);
   background: rgba(30, 26, 22, 0.5);
@@ -837,7 +837,7 @@ header {
   border: 1px solid rgba(var(--accent-rgb), 0.15);
   border-radius: var(--hf-r-sm);
   padding: var(--hf-s-sm) var(--hf-s-md);
-  z-index: 10;
+  z-index: var(--hf-z-local);
   pointer-events: none;
   animation: fade-in 0.12s ease;
 }

@@ -379,7 +379,7 @@ onMounted(() => {
   height: 100dvh;
   background: radial-gradient(ellipse at left center, rgba(var(--accent-rgb), 0.04) 0%, transparent 70%);
   pointer-events: none;
-  z-index: 0;
+  z-index: var(--hf-z-base);
 }
 
 .vt::after {
@@ -391,7 +391,7 @@ onMounted(() => {
   height: 100dvh;
   background: radial-gradient(ellipse at right center, rgba(var(--accent-rgb), 0.04) 0%, transparent 70%);
   pointer-events: none;
-  z-index: 0;
+  z-index: var(--hf-z-base);
 }
 
 /* ============================================================
@@ -459,7 +459,7 @@ onMounted(() => {
    ============================================================ */
 .vt-section {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   margin-bottom: var(--hf-s-2xl);
   padding: var(--hf-s-xl);
   border-radius: var(--hf-r-md);

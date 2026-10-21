@@ -1079,7 +1079,7 @@ const skillSummary = computed(() => {
   position: fixed;
   inset: 0;
   pointer-events: none;
-  z-index: 0;
+  z-index: var(--hf-z-base);
   overflow: hidden;
 }
 
@@ -1151,7 +1151,7 @@ const skillSummary = computed(() => {
   position: fixed;
   inset: 0;
   pointer-events: none;
-  z-index: 0;
+  z-index: var(--hf-z-base);
   overflow: hidden;
 }
 
@@ -1192,7 +1192,7 @@ const skillSummary = computed(() => {
 .career-room-header {
   text-align: center;
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 .career-room-header :deep(.rh-main) {
   flex-direction: column;
@@ -1304,7 +1304,7 @@ const skillSummary = computed(() => {
 /* ---- Section ---- */
 .career-section {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 
 /* ---- Section label row ---- */
@@ -1824,7 +1824,7 @@ const skillSummary = computed(() => {
 .career-colophon {
   text-align: center;
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   margin-top: var(--hf-s-sm);
 }
 
@@ -1920,7 +1920,7 @@ const skillSummary = computed(() => {
 .career-modal-overlay {
   position: fixed;
   inset: 0;
-  z-index: 1000;
+  z-index: var(--hf-z-dialog);
   display: flex;
   align-items: center;
   justify-content: center;

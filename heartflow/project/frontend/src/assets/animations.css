@@ -80,7 +80,7 @@
   transition: opacity calc(var(--hf-page-td, 0.4s) * 0.2) ease, transform calc(var(--hf-page-td, 0.4s) * 0.2) ease;
   position: absolute;
   inset: 0;
-  z-index: 0;
+  z-index: var(--hf-z-base);
 }
 .page-fade-enter-from {
   opacity: 0;
@@ -103,7 +103,7 @@
   transition: opacity calc(var(--hf-page-td, 0.5s) * 0.16) ease, transform calc(var(--hf-page-td, 0.5s) * 0.16) ease;
   position: absolute;
   inset: 0;
-  z-index: 0;
+  z-index: var(--hf-z-base);
 }
 
 /* ---- 方向区分的离开位置 ---- */
@@ -183,7 +183,7 @@
   background-size: 300% 100%;
   animation: light-gate-sweep-right 0.55s ease-out forwards;
   pointer-events: none;
-  z-index: 10;
+  z-index: var(--hf-z-local);
 }
 
 /* 后退：光从右到左扫过（门向左开） */
@@ -202,7 +202,7 @@
   background-size: 300% 100%;
   animation: light-gate-sweep-left 0.55s ease-out forwards;
   pointer-events: none;
-  z-index: 10;
+  z-index: var(--hf-z-local);
 }
 
 /* 分支：光从底部向上展开 */
@@ -221,7 +221,7 @@
   background-size: 100% 300%;
   animation: light-gate-sweep-up 0.55s ease-out forwards;
   pointer-events: none;
-  z-index: 10;
+  z-index: var(--hf-z-local);
 }
 
 /* 回归：光从顶部向下收敛 */
@@ -240,7 +240,7 @@
   background-size: 100% 300%;
   animation: light-gate-sweep-down 0.55s ease-out forwards;
   pointer-events: none;
-  z-index: 10;
+  z-index: var(--hf-z-local);
 }
 
 @keyframes light-gate-sweep-right {
@@ -281,7 +281,7 @@
     transparent 60%);
   animation: light-gate-aura 0.7s ease-out forwards 0.15s;
   pointer-events: none;
-  z-index: 10;
+  z-index: var(--hf-z-local);
 }
 
 @keyframes light-gate-aura {

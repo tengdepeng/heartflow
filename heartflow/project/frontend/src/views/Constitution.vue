@@ -1048,7 +1048,7 @@ function onThresholdChange(e: Event): void {
   position: fixed;
   inset: 0;
   pointer-events: none;
-  z-index: 0;
+  z-index: var(--hf-z-base);
 }
 
 .atmos-glow {
@@ -1078,7 +1078,7 @@ function onThresholdChange(e: Event): void {
   text-align: center;
   margin-bottom: var(--hf-s-5xl);
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 .constitution-room-header :deep(.rh-main) {
   flex-direction: column;
@@ -1179,7 +1179,7 @@ function onThresholdChange(e: Event): void {
 /* ---- 羊皮卷序言 ---- */
 .parchment-section {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   margin-bottom: var(--hf-s-5xl);
 }
 
@@ -1230,7 +1230,7 @@ function onThresholdChange(e: Event): void {
   font-style: italic;
   letter-spacing: 0.5px;
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 
 .parchment-sigil {
@@ -1240,7 +1240,7 @@ function onThresholdChange(e: Event): void {
   gap: var(--hf-s-md);
   margin-top: var(--hf-s-xl);
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 
 .sigil-line {
@@ -1268,7 +1268,7 @@ function onThresholdChange(e: Event): void {
   gap: var(--hf-s-md);
   margin-bottom: var(--hf-s-2xl);
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 
 .section-header-icon {
@@ -1304,7 +1304,7 @@ function onThresholdChange(e: Event): void {
 .core-section {
   margin-bottom: var(--hf-s-5xl);
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 
 .pillars-grid {
@@ -1395,7 +1395,7 @@ function onThresholdChange(e: Event): void {
 
 .pillar-content {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 
 .pillar-title {
@@ -1450,7 +1450,7 @@ function onThresholdChange(e: Event): void {
 .mutable-section {
   margin-bottom: var(--hf-s-5xl);
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 
 .hidden-input {
@@ -1465,7 +1465,7 @@ function onThresholdChange(e: Event): void {
   margin-bottom: var(--hf-s-2xl);
   flex-wrap: wrap;
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 
 .filter-search-wrap {
@@ -1844,7 +1844,7 @@ function onThresholdChange(e: Event): void {
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 1000;
+  z-index: var(--hf-z-dialog);
   backdrop-filter: blur(6px);
 }
 
@@ -2004,7 +2004,7 @@ function onThresholdChange(e: Event): void {
 .override-section {
   margin-bottom: var(--hf-s-5xl);
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 
 .override-grid {

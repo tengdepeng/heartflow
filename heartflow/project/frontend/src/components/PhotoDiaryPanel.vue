@@ -1124,7 +1124,7 @@ async function onImport(e: Event) {
 .pd-viewer {
   position: fixed;
   inset: 0;
-  z-index: 3000;
+  z-index: calc(var(--hf-z-overlay) + 1000);
   background: rgba(8, 10, 14, 0.92);
   display: flex;
   flex-direction: column;
@@ -1350,7 +1350,7 @@ async function onImport(e: Event) {
   position: absolute;
   top: 2px;
   left: 4px;
-  z-index: 2;
+  z-index: calc(var(--hf-z-raised) + 1);
   font-size: var(--hf-f-micro);
   color: #c6d0e0;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
@@ -1363,7 +1363,7 @@ async function onImport(e: Event) {
   position: absolute;
   right: 3px;
   bottom: 3px;
-  z-index: 2;
+  z-index: calc(var(--hf-z-raised) + 1);
   min-width: 14px;
   padding: 0 var(--hf-s-xxs);
   border-radius: var(--hf-r-xs);

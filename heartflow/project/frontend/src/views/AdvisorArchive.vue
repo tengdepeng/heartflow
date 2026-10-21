@@ -202,7 +202,7 @@ function goBack() {
   height: 600px;
   background: radial-gradient(circle, rgba(var(--accent-rgb), 0.06) 0%, transparent 70%);
   pointer-events: none;
-  z-index: 0;
+  z-index: var(--hf-z-base);
 }
 
 /* ---- Header ---- */
@@ -210,7 +210,7 @@ function goBack() {
   text-align: center;
   margin-bottom: var(--hf-s-2xl);
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 .aar-back-row {
   text-align: left;
@@ -270,7 +270,7 @@ function goBack() {
   gap: var(--hf-s-md);
   margin-bottom: var(--hf-s-2xl);
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 .aar-overview-card {
   padding: var(--hf-s-lg) var(--hf-s-md);
@@ -304,7 +304,7 @@ function goBack() {
   gap: var(--hf-s-lg);
   margin-bottom: var(--hf-s-2xl);
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 
 /* ---- Card ---- */
@@ -435,7 +435,7 @@ function goBack() {
 /* ---- Active Advisors Section ---- */
 .aar-section {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 .aar-section-label {
   font-size: var(--hf-f-sm);

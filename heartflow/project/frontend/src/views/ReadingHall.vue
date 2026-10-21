@@ -735,7 +735,7 @@ watch(() => [hall.books.value.length, hall.sessions.value.length], emitReadingSi
   width: 220px;
   height: 100dvh;
   pointer-events: none;
-  z-index: 0;
+  z-index: var(--hf-z-base);
 }
 
 .rh::before {
@@ -751,7 +751,7 @@ watch(() => [hall.books.value.length, hall.sessions.value.length], emitReadingSi
 /* ---- 概览卡片 ---- */
 .overview-cards {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   display: flex;
   justify-content: center;
   gap: var(--hf-s-md);
@@ -788,7 +788,7 @@ watch(() => [hall.books.value.length, hall.sessions.value.length], emitReadingSi
 /* ---- 选项卡 ---- */
 .rh-tab-bar {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   display: flex;
   gap: var(--hf-s-xs);
   background: var(--card-bg);
@@ -825,7 +825,7 @@ watch(() => [hall.books.value.length, hall.sessions.value.length], emitReadingSi
 /* ---- 面板通用 ---- */
 .rh-panel {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 
 /* ---- 书卷：来源输入 ---- */
@@ -1195,7 +1195,7 @@ watch(() => [hall.books.value.length, hall.sessions.value.length], emitReadingSi
 /* ---- 跨房间共鸣态势（与思绪书房同源样式） ---- */
 .cross-room-climate {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   margin: var(--hf-s-xl) 0 0;
   padding: var(--hf-s-lg) var(--hf-s-xl);
   border-radius: var(--hf-r-lg);
@@ -1245,7 +1245,7 @@ watch(() => [hall.books.value.length, hall.sessions.value.length], emitReadingSi
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 100;
+  z-index: var(--hf-z-panel);
 }
 
 .rh-dialog-card {
@@ -1503,5 +1503,5 @@ watch(() => [hall.books.value.length, hall.sessions.value.length], emitReadingSi
     padding: var(--hf-s-sm);
   }
 }
-:deep(.room-layout){position:relative;z-index:1}
+:deep(.room-layout){position:relative;z-index: var(--hf-z-raised)}
 </style>

@@ -134,13 +134,13 @@ onUnmounted(() => {
 <style scoped>
 /* ============================================================
    安全岛全局覆盖层 — 温暖 · 静谧 · 包裹感
-   置于 z-index: 1999（低于 Sanctuary.vue 的 2000）
+   置于 z-index: var(--hf-z-dialog)（低于 Sanctuary.vue 的 2000）
    ============================================================ */
 
 .sanctuary-overlay {
   position: fixed;
   inset: 0;
-  z-index: 1999;
+  z-index: calc(var(--hf-z-overlay) - 1);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -214,7 +214,7 @@ onUnmounted(() => {
 /* ---- 状态指示器 ---- */
 .status-indicator {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -262,7 +262,7 @@ onUnmounted(() => {
 /* ---- 呼吸进度环 ---- */
 .breath-ring {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   width: 72px;
   height: 72px;
 }
@@ -291,7 +291,7 @@ onUnmounted(() => {
 /* ---- 五击进度反馈 ---- */
 .trigger-feedback {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   display: flex;
   gap: var(--hf-s-xs);
   padding: var(--hf-s-sm) var(--hf-s-lg);

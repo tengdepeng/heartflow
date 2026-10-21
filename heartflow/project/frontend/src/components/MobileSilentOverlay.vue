@@ -63,7 +63,7 @@ const overlayStyle = computed(() => {
 .mobile-silent-overlay {
   position: fixed;
   inset: 0;
-  z-index: 1500; /* 低于 Sanctuary 视图(2000)，高于常规内容；设置卡片可盖在其上以随时关闭 */
+  z-index: calc(var(--hf-z-dialog) + 500); /* 低于 Sanctuary 视图(2000)，高于常规内容；设置卡片可盖在其上以随时关闭 */
   pointer-events: none; /* 不拦截任何交互 */
   overflow: hidden;
   /* 半透明深色底（与桌面原生覆盖层 OVERLAY_COLOR 一致） */

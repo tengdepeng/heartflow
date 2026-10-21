@@ -290,7 +290,7 @@ function intentLabel(i: TaskIntent): string {
 <style scoped>
 .mirror-deep {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   width: 100%;
   max-width: 520px;
   background: rgba(12, 14, 22, 0.55);

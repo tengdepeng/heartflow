@@ -463,7 +463,7 @@ function confirmCleanup() {
 
 .unfinished {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   max-width: 500px;
   margin: 0 auto;
   min-height: 100%;
@@ -481,7 +481,7 @@ function confirmCleanup() {
   width: 320px;
   height: 100dvh;
   pointer-events: none;
-  z-index: -1;
+  z-index: calc(var(--hf-z-base) - 1);
 }
 .unfinished::before {
   left: 0;
@@ -898,5 +898,5 @@ section h3 { font-size: var(--hf-f-base); color: var(--amber-text-secondary); ma
   .stat-card .stat-num { font-size: var(--hf-f-md); }
   .stat-card .stat-label { font-size: var(--hf-f-xs); }
 }
-:deep(.room-layout){position:relative;z-index:1}
+:deep(.room-layout){position:relative;z-index: var(--hf-z-raised)}
 </style>

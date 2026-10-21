@@ -781,7 +781,7 @@ const restTips: RestTip[] = [
 
 :deep(.room-layout) {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 
 /* ---- 氛围背景层 ---- */
@@ -789,7 +789,7 @@ const restTips: RestTip[] = [
   position: fixed;
   inset: 0;
   pointer-events: none;
-  z-index: 0;
+  z-index: var(--hf-z-base);
   overflow: hidden;
 }
 
@@ -862,7 +862,7 @@ const restTips: RestTip[] = [
   position: fixed;
   inset: 0;
   pointer-events: none;
-  z-index: 0;
+  z-index: var(--hf-z-base);
   overflow: hidden;
 }
 
@@ -948,7 +948,7 @@ const restTips: RestTip[] = [
   background: var(--card-bg);
   border: 1px solid var(--card-border);
   border-radius: var(--hf-r-md);
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   position: relative;
 }
 
@@ -982,7 +982,7 @@ const restTips: RestTip[] = [
   position: relative;
   display: flex;
   align-items: center;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 
 .rest-search-icon {
@@ -1101,7 +1101,7 @@ const restTips: RestTip[] = [
   letter-spacing: 1px;
   cursor: pointer;
   transition: all var(--transition);
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   position: relative;
 }
 
@@ -1137,7 +1137,7 @@ const restTips: RestTip[] = [
   display: flex;
   flex-direction: column;
   gap: var(--hf-s-md);
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   position: relative;
   animation: rest-card-in 0.3s ease both;
 }
@@ -1495,7 +1495,7 @@ const restTips: RestTip[] = [
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 1000;
+  z-index: var(--hf-z-dialog);
   animation: modal-fade-in 0.2s ease;
 }
 
@@ -1664,7 +1664,7 @@ const restTips: RestTip[] = [
   text-align: center;
   margin-top: var(--hf-s-md);
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 
 .colophon-ornament {

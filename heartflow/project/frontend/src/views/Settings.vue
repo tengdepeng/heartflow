@@ -1667,7 +1667,7 @@ const astrolabeSearchStyles = ASTROLABE_SEARCH_STYLES
   position: absolute;
   inset: 0;
   pointer-events: none;
-  z-index: 0;
+  z-index: var(--hf-z-base);
 }
 
 .ambient-grid {
@@ -1699,7 +1699,7 @@ const astrolabeSearchStyles = ASTROLABE_SEARCH_STYLES
    ============================================= */
 .settings-room-header {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   margin-bottom: var(--hf-s-4xl);
   text-align: center;
 }
@@ -1770,7 +1770,7 @@ const astrolabeSearchStyles = ASTROLABE_SEARCH_STYLES
    ============================================= */
 .settings-section {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   margin-bottom: var(--hf-s-4xl);
   padding: var(--hf-s-xl);
   border: 1px solid rgba(138, 138, 138, 0.1);
@@ -1853,7 +1853,7 @@ const astrolabeSearchStyles = ASTROLABE_SEARCH_STYLES
 .settings-filter {
   position: sticky;
   top: 0;
-  z-index: 5;
+  z-index: calc(var(--hf-z-raised) + 4);
   margin-bottom: var(--hf-s-lg);
 }
 .settings-filter__input {

@@ -371,7 +371,7 @@ onMounted(() => { loadTalks() })
   width: 220px;
   height: 100dvh;
   pointer-events: none;
-  z-index: 0;
+  z-index: var(--hf-z-base);
 }
 
 .asm::before {
@@ -387,7 +387,7 @@ onMounted(() => { loadTalks() })
 /* ---- 时间范围切换 ---- */
 .asm-time-range {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   display: flex;
   justify-content: center;
   gap: var(--hf-s-xs);
@@ -423,7 +423,7 @@ onMounted(() => { loadTalks() })
 /* ---- 概览卡片 ---- */
 .asm-overview-cards {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   display: flex;
   justify-content: center;
   gap: var(--hf-s-md);
@@ -460,14 +460,14 @@ onMounted(() => { loadTalks() })
 /* ---- 意图场景卡 ---- */
 .asm-intent-section {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   margin-bottom: var(--hf-s-2xl);
 }
 
 /* ---- 工具卡 / 百宝袋 ---- */
 .asm-toolcards-section {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   margin-bottom: var(--hf-s-2xl);
 }
 
@@ -622,7 +622,7 @@ onMounted(() => { loadTalks() })
 /* ---- 镜面粒子 ---- */
 .asm-mirror-frame {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   display: flex;
   justify-content: center;
   margin-bottom: var(--hf-s-2xl);
@@ -675,13 +675,13 @@ onMounted(() => { loadTalks() })
 .asm-mirror-label {
   font-size: var(--hf-f-xs);
   opacity: 0.45;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 
 /* ---- 众生统计数据 ---- */
 .asm-stats-row {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: var(--hf-s-sm);
@@ -712,7 +712,7 @@ onMounted(() => { loadTalks() })
 
 section h3 {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   font-size: var(--hf-f-base);
   font-weight: 500;
   opacity: 0.7;
@@ -722,7 +722,7 @@ section h3 {
 /* ---- 不同房间的镜像 ---- */
 .asm-rooms {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   display: flex;
   flex-direction: column;
   gap: var(--hf-s-xs);
@@ -788,7 +788,7 @@ section h3 {
 /* ---- 镜像回响 (Insight Card) ---- */
 .asm-insight-card {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   padding: var(--hf-s-lg);
   border-radius: var(--hf-r-md);
   background: var(--card-bg);
@@ -863,7 +863,7 @@ section h3 {
 /* ---- 自我对话 ---- */
 .asm-talk-area {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   margin-bottom: var(--hf-s-2xl);
 }
 
@@ -952,7 +952,7 @@ section h3 {
 /* ---- 引用 ---- */
 .asm-quote {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   text-align: center;
   font-size: var(--hf-f-sm);
   font-style: italic;

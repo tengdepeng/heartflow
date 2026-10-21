@@ -89,7 +89,7 @@ function cellTitle(cell: MonthCell): string {
 <style scoped>
 .rcp-panel {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   display: flex;
   flex-direction: column;
   gap: var(--hf-s-md);
@@ -185,7 +185,7 @@ function cellTitle(cell: MonthCell): string {
 .rcp-cell:hover {
   transform: scale(1.08);
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
-  z-index: 2;
+  z-index: calc(var(--hf-z-raised) + 1);
 }
 
 .rcp-cell--out {

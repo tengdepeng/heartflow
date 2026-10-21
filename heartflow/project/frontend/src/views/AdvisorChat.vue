@@ -251,13 +251,13 @@ function goBack() {
   height: 600px;
   background: radial-gradient(circle, rgba(var(--accent-rgb), 0.06) 0%, transparent 70%);
   pointer-events: none;
-  z-index: 0;
+  z-index: var(--hf-z-base);
 }
 
 /* ---- Header ---- */
 .achat-header {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   margin-bottom: var(--hf-s-lg);
   flex-shrink: 0;
 }
@@ -331,7 +331,7 @@ function goBack() {
   gap: var(--hf-s-sm);
   padding: var(--hf-s-sm) 0;
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   scrollbar-width: thin;
   scrollbar-color: rgba(var(--accent-rgb), 0.1) transparent;
 }
@@ -434,7 +434,7 @@ function goBack() {
   gap: var(--hf-s-sm);
   padding: var(--hf-s-md) 0;
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   flex-shrink: 0;
   border-top: 1px solid rgba(var(--accent-rgb), 0.06);
 }
@@ -489,7 +489,7 @@ function goBack() {
   margin: 0 0 var(--hf-s-md);
   padding: 0;
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   flex-shrink: 0;
 }
 

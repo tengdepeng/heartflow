@@ -283,7 +283,7 @@ onMounted(() => {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  z-index: 0;
+  z-index: var(--hf-z-base);
 }
 
 .ambient-glow {
@@ -322,7 +322,7 @@ onMounted(() => {
 /* ---- 主内容区 ---- */
 .living-room__inner {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   display: flex;
   flex-direction: column;
   gap: var(--hf-s-2xl);

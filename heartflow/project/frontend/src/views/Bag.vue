@@ -429,7 +429,7 @@ const {
   position: fixed;
   inset: 0;
   pointer-events: none;
-  z-index: 0;
+  z-index: var(--hf-z-base);
   overflow: hidden;
 }
 
@@ -498,7 +498,7 @@ const {
   position: fixed;
   inset: 0;
   pointer-events: none;
-  z-index: 0;
+  z-index: var(--hf-z-base);
   overflow: hidden;
 }
 
@@ -565,7 +565,7 @@ const {
 
 .bag-section {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 
 /* ---- section 标题行（带添加按钮） ---- */
@@ -1015,7 +1015,7 @@ const {
 .bag-modal-overlay {
   position: fixed;
   inset: 0;
-  z-index: 1000;
+  z-index: var(--hf-z-dialog);
   display: flex;
   align-items: center;
   justify-content: center;

@@ -37,7 +37,7 @@ onUnmounted(() => {
   position: fixed;
   inset: 0;
   pointer-events: none;
-  z-index: 300;
+  z-index: calc(var(--hf-z-panel) + 200);
 }
 
 .note-layer > * {

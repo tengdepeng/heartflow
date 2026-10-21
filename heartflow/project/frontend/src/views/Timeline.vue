@@ -325,7 +325,7 @@ onUnmounted(stopReplay)
   bottom: 0;
   width: 200px;
   pointer-events: none;
-  z-index: 0;
+  z-index: var(--hf-z-base);
 }
 .timeline-view::before {
   left: 0;
@@ -343,7 +343,7 @@ onUnmounted(stopReplay)
 /* 装饰性头部 */
 .timeline-header {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   text-align: center;
   padding: var(--hf-s-3xl) var(--hf-s-xl) var(--hf-s-lg);
   flex-shrink: 0;
@@ -467,7 +467,7 @@ onUnmounted(stopReplay)
   padding: 0 var(--hf-s-xl);
   flex-shrink: 0;
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 
 .sub-tab {
@@ -523,7 +523,7 @@ onUnmounted(stopReplay)
   border-radius: var(--hf-r-md);
   border: 1px solid var(--border-color, rgba(var(--accent-rgb), 0.12));
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   box-shadow: inset 0 0 30px rgba(var(--accent-rgb), 0.02);
 }
 
@@ -683,7 +683,7 @@ onUnmounted(stopReplay)
   overflow-y: auto;
   padding-right: var(--hf-s-xs);
   position: relative;
-  z-index: 0;
+  z-index: var(--hf-z-base);
 }
 
 /* 光丝主轴 — 一条极淡的垂直光丝，从顶部贯穿到底部 */
@@ -707,7 +707,7 @@ onUnmounted(stopReplay)
   );
   animation: filamentPulse 4s ease-in-out infinite;
   pointer-events: none;
-  z-index: 0;
+  z-index: var(--hf-z-base);
 }
 
 /* 流动光点 — 光丝上流动的光点 */
@@ -732,7 +732,7 @@ onUnmounted(stopReplay)
   background-size: 3px 56px;
   animation: flowDown 2.5s linear infinite;
   pointer-events: none;
-  z-index: 0;
+  z-index: var(--hf-z-base);
   opacity: 0.5;
 }
 
@@ -761,7 +761,7 @@ onUnmounted(stopReplay)
   border-radius: 50%;
   background: var(--accent, #d4a574);
   box-shadow: 0 0 6px var(--accent, #d4a574), 0 0 14px rgba(var(--accent-rgb), 0.3);
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   animation: nodeGlow 3s ease-in-out infinite;
 }
 
@@ -778,7 +778,7 @@ onUnmounted(stopReplay)
   flex-shrink: 0;
   letter-spacing: 1.5px;
   opacity: 0.75;
-  z-index: 2;
+  z-index: calc(var(--hf-z-raised) + 1);
   position: relative;
   padding: 0 var(--hf-s-xl);
   font-weight: 400;
@@ -807,7 +807,7 @@ onUnmounted(stopReplay)
   box-shadow: 0 0 6px rgba(var(--accent-rgb), 0.04);
   animation: cardGlow 4s ease-in-out infinite;
   transition: box-shadow 0.4s ease, background 0.3s ease, transform 0.3s ease;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 
 /* 卡片边缘发光 — 用伪元素实现柔和光晕 */

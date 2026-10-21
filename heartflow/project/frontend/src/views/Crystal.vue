@@ -89,7 +89,7 @@ const { entranceRef, entranceClass } = useViewEntrance()
 .crystal-atmosphere {
   position: fixed;
   inset: 0;
-  z-index: 0;
+  z-index: var(--hf-z-base);
   pointer-events: none;
   overflow: hidden;
 }
@@ -152,7 +152,7 @@ const { entranceRef, entranceClass } = useViewEntrance()
 /* ---- 页脚 ---- */
 .crystal-colophon {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   display: flex;
   flex-direction: column;
   align-items: center;

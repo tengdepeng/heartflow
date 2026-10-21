@@ -53,7 +53,7 @@ function onLaunch(category: IntentCategory) {
 <style scoped>
 .mssc {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
   gap: var(--hf-s-sm);

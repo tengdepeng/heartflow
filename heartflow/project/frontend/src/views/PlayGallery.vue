@@ -747,7 +747,7 @@ const collectionSeeds = computed<CollectionSeed[]>(() => {
   position: fixed;
   inset: 0;
   pointer-events: none;
-  z-index: 0;
+  z-index: var(--hf-z-base);
   overflow: hidden;
 }
 
@@ -776,7 +776,7 @@ const collectionSeeds = computed<CollectionSeed[]>(() => {
 .pg-svg-decor {
   position: absolute;
   inset: 0;
-  z-index: 0;
+  z-index: var(--hf-z-base);
   overflow: hidden;
 }
 .pg-svg-decor svg {

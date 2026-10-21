@@ -372,7 +372,7 @@ function saveConfig() {
 
 .cm :deep(.room-layout) {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 
 /* Ambient glow */
@@ -386,7 +386,7 @@ function saveConfig() {
   height: 700px;
   background: radial-gradient(ellipse, rgba(var(--accent-rgb), 0.07) 0%, transparent 65%);
   pointer-events: none;
-  z-index: 0;
+  z-index: var(--hf-z-base);
 }
 .cm::after {
   content: '';
@@ -397,7 +397,7 @@ function saveConfig() {
   height: 500px;
   background: radial-gradient(ellipse, rgba(var(--accent-rgb), 0.04) 0%, transparent 70%);
   pointer-events: none;
-  z-index: 0;
+  z-index: var(--hf-z-base);
 }
 
 
@@ -407,7 +407,7 @@ function saveConfig() {
   gap: var(--hf-s-md);
   margin-bottom: var(--hf-s-2xl);
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 .cm-overview-card {
   flex: 1;
@@ -441,7 +441,7 @@ function saveConfig() {
   gap: var(--hf-s-sm);
   margin-bottom: var(--hf-s-2xl);
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   flex-wrap: wrap;
 }
 .cm-filter-btn {
@@ -471,7 +471,7 @@ function saveConfig() {
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   gap: var(--hf-s-md);
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 
 /* === Component Card === */
@@ -587,7 +587,7 @@ function saveConfig() {
 .cm-modal-overlay {
   position: fixed;
   inset: 0;
-  z-index: 1000;
+  z-index: var(--hf-z-dialog);
   background: rgba(0, 0, 0, 0.6);
   backdrop-filter: blur(4px);
   display: flex;

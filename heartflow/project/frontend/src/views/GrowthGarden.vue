@@ -382,7 +382,7 @@ function importAll(e: Event) {
   max-width: 600px;
   margin: 0 auto;
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   background: transparent;
 }
 .gw::before,
@@ -393,7 +393,7 @@ function importAll(e: Event) {
   width: 220px;
   height: 100dvh;
   pointer-events: none;
-  z-index: 0;
+  z-index: var(--hf-z-base);
 }
 .gw::before {
   left: 0;
@@ -412,7 +412,7 @@ function importAll(e: Event) {
   margin: -16px 0 var(--hf-s-2xl);
   letter-spacing: 0.5px;
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 
 /* ---- 统计概览卡片 ---- */
@@ -425,7 +425,7 @@ function importAll(e: Event) {
   border: 1px solid rgba(var(--accent-rgb), 0.12);
   margin-bottom: var(--hf-s-2xl);
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 .gw-io-row {
   display: flex;
@@ -433,7 +433,7 @@ function importAll(e: Event) {
   margin-bottom: var(--hf-s-xl);
   justify-content: flex-end;
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 .gw-ghost-btn {
   border-color: rgba(var(--accent-rgb), 0.12);
@@ -476,7 +476,7 @@ function importAll(e: Event) {
 .gw section {
   margin-bottom: var(--hf-s-3xl);
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 .gw section h3 {
   font-size: var(--hf-f-base);
@@ -704,5 +704,5 @@ function importAll(e: Event) {
   .gw-stat-item { min-width: unset; flex-direction: row; align-items: center; gap: var(--hf-s-sm); padding: var(--hf-s-sm) var(--hf-s-md); }
   .gw-stat-value { margin-left: auto; }
 }
-:deep(.room-layout){position:relative;z-index:1}
+:deep(.room-layout){position:relative;z-index: var(--hf-z-raised)}
 </style>

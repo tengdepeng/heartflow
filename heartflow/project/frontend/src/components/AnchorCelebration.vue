@@ -169,7 +169,7 @@ onUnmounted(() => {
   position: fixed;
   inset: 0;
   pointer-events: none;
-  z-index: 9999;
+  z-index: calc(var(--hf-z-toast) - 1);
   overflow: hidden;
 }
 

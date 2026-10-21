@@ -335,6 +335,7 @@ function roomGroups(roomId: string): string[] {
             </div>
             <div class="dt-token-control">
               <input
+                v-if="!d.fixed"
                 class="dt-number"
                 type="number"
                 :value="slots[d.varName]?.value ?? d.default"
@@ -342,7 +343,10 @@ function roomGroups(roomId: string): string[] {
                 :max="200"
                 @change="onTokenInput(d.varName, ($event.target as HTMLInputElement).value)"
               />
-              <span class="dt-unit">px</span>
+              <span v-else class="dt-number is-fixed" :title="'结构固定档位（层级顺序是正确性约束，不可调整）'">
+                {{ slots[d.varName]?.value ?? d.default }}
+              </span>
+              <span class="dt-unit">{{ d.unit === '' ? '' : 'px' }}</span>
               <button
                 v-if="slots[d.varName]?.overridden && scope !== 'global'"
                 class="dt-icon-btn"
@@ -566,6 +570,16 @@ function roomGroups(roomId: string): string[] {
   text-align: right;
 }
 .dt-number:focus { outline: none; border-color: var(--accent); }
+/* 结构固定档位（层级）：只读展示，不提供编辑 —— 层级顺序是正确性约束 */
+.dt-number.is-fixed {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  background: transparent;
+  border-style: dashed;
+  color: var(--text-faint);
+  cursor: default;
+}
 .dt-unit { font-size: var(--hf-f-xs, 12px); color: var(--text-faint); width: 18px; }
 
 .dt-empty {

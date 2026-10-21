@@ -230,7 +230,7 @@ function handleImport(event: Event) {
 
 .sm :deep(.room-layout) {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 
 /* Ambient glow — top-left aura */
@@ -248,7 +248,7 @@ function handleImport(event: Event) {
     transparent 65%
   );
   pointer-events: none;
-  z-index: 0;
+  z-index: var(--hf-z-base);
 }
 
 /* Ambient glow — bottom-right aura */
@@ -265,7 +265,7 @@ function handleImport(event: Event) {
     transparent 70%
   );
   pointer-events: none;
-  z-index: 0;
+  z-index: var(--hf-z-base);
 }
 
 
@@ -275,7 +275,7 @@ function handleImport(event: Event) {
   gap: var(--hf-s-md);
   margin-bottom: var(--hf-s-4xl);
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 
 .sm-overview-card {
@@ -311,7 +311,7 @@ function handleImport(event: Event) {
 .sm-section {
   margin-bottom: var(--hf-s-3xl);
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 
 .sm-section-title {

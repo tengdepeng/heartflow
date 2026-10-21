@@ -301,7 +301,7 @@ const snowParticles = computed(() =>
 .home-background-media {
   position: absolute;
   inset: 0;
-  z-index: 0;
+  z-index: var(--hf-z-base);
   overflow: hidden;
   pointer-events: none;
   /* 超级自定义：全局自定义背景强度，默认 1 与现状一致（0 时完全透出壳层底色） */

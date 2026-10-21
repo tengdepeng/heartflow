@@ -280,7 +280,7 @@ let shellRafId = 0
 const hitLayerEnabled = computed(() => false)
 
 // 命中层激活（home 引力场 + 全模式 + 宅院/星辰壳）时，整层画布容器抬到命中层(z:5)之上：
-//  - z-index:6 使结晶节点（容器内 z:2，交互态 pointer-events:auto）真实可点，不再被全屏命中层吞掉；
+//  - z-index: calc(var(--hf-z-local) - 4) 使结晶节点（容器内 z:2，交互态 pointer-events:auto）真实可点，不再被全屏命中层吞掉；
 // ---- 呼吸效果（纯 CSS 驱动） ----
 // useCanvasBreathing 不再跑 rAF：只在 intensity 变化时产出低频 CSS 变量
 // （--cb-cycle/--cb-amp/--cb-glow/--glow-color），呼吸与辉光由本组件样式块的
@@ -355,7 +355,7 @@ function onShellHoverLeave() {
 // 纯色/视频/自定义壳无此概念，按钮自动隐藏。
 
 // 注：画布控制簇（透明度循环 + 布局切换）已移至 App.vue 全局浮层，
-// 以脱离本背景画布层（z-index:0）的层叠上下文，避免被 main-content(z-index:1) 截获点击。
+// 以脱离本背景画布层（z-index: var(--hf-z-base)）的层叠上下文，避免被 main-content(z-index: var(--hf-z-raised)) 截获点击。
 
 const containerRef = ref<HTMLElement | null>(null)
 const particleCanvasRef = ref<HTMLCanvasElement | null>(null)
@@ -953,7 +953,7 @@ onUnmounted(() => {
      （CSS over-constrained），而 100vh 在移动端 > 100dvh（含可折叠地址栏/工具栏）
      → 底部实裁一段且无法滚动。删掉 vw/vh 即恢复整屏自适应。 */
   pointer-events: none;
-  z-index: 3;
+  z-index: calc(var(--hf-z-local) - 7);
 }
 
 /* 空间递进命中层 — 底层氛围壳已不渲染（hitLayerEnabled 恒为 false），此层不再启用；
@@ -966,7 +966,7 @@ onUnmounted(() => {
      （CSS over-constrained），而 100vh 在移动端 > 100dvh（含可折叠地址栏/工具栏）
      → 底部实裁一段且无法滚动。删掉 vw/vh 即恢复整屏自适应。 */
   pointer-events: auto;
-  z-index: 5;
+  z-index: calc(var(--hf-z-local) - 5);
   cursor: pointer;
 }
 
@@ -1012,7 +1012,7 @@ onUnmounted(() => {
   left: calc(16px + env(safe-area-inset-left, 0px));
   font-size: var(--hf-f-sm);
   opacity: 0.35;
-  z-index: 10;
+  z-index: var(--hf-z-local);
   user-select: none;
 }
 
@@ -1043,7 +1043,7 @@ onUnmounted(() => {
   width: 40px;
   height: 40px;
   cursor: pointer;
-  z-index: 2;
+  z-index: calc(var(--hf-z-local) - 8);
   /* 居中 + 缩放放外层，保留 0.6s 缓动（入场/模式切换原样）；浮动交由内层 .crystal-float */
   transform: translate(-50%, -50%) scale(var(--crystal-scale, 1));
   transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.6s ease;
@@ -1067,10 +1067,10 @@ onUnmounted(() => {
 }
 .crystal-node:hover {
   filter: brightness(1.3) drop-shadow(0 0 12px currentColor);
-  z-index: 5;
+  z-index: calc(var(--hf-z-local) - 5);
 }
 .crystal-node--selected {
-  z-index: 6;
+  z-index: calc(var(--hf-z-local) - 4);
   filter: brightness(1.5) drop-shadow(0 0 20px currentColor);
 }
 .crystal-node--selected .crystal-shape polygon {

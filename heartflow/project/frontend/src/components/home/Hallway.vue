@@ -102,7 +102,7 @@ const emit = defineEmits<{
   position: fixed;
   inset: 0;
   pointer-events: none;
-  z-index: 0;
+  z-index: var(--hf-z-base);
   overflow: hidden;
 }
 
@@ -158,7 +158,7 @@ const emit = defineEmits<{
 /* ---- 头部 ---- */
 .hallway-header {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   text-align: center;
   margin-bottom: var(--hf-s-4xl);
 }
@@ -216,7 +216,7 @@ const emit = defineEmits<{
 /* ---- 走廊网格 ---- */
 .hallway-corridor {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: var(--hf-s-2xl);
@@ -486,7 +486,7 @@ const emit = defineEmits<{
 /* ---- 底部 ---- */
 .hallway-footer {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   margin-top: var(--hf-s-5xl);
   display: flex;
   flex-direction: column;

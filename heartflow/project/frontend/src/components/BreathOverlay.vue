@@ -137,7 +137,7 @@ defineExpose({
   align-items: center;
   justify-content: center;
   pointer-events: none; /* 不拦截下层点击 */
-  z-index: 2;
+  z-index: calc(var(--hf-z-raised) + 1);
 }
 .breath-svg {
   width: 120px;

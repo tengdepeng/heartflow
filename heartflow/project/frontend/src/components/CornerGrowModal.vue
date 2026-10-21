@@ -83,7 +83,7 @@ watch(
 .cgm-mask {
   position: fixed;
   inset: 0;
-  z-index: 80;
+  z-index: calc(var(--hf-z-panel) - 20);
   display: flex;
   align-items: center;
   justify-content: center;

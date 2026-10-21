@@ -18,7 +18,7 @@
   position: fixed;
   inset: 0;
   pointer-events: none;
-  z-index: 0;
+  z-index: var(--hf-z-base);
   overflow: hidden;
 }
 
@@ -46,7 +46,7 @@
    ============================================================ */
 .guard-header {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   text-align: center;
   display: flex;
   flex-direction: column;
@@ -94,7 +94,7 @@
    ============================================================ */
 .guard-tabs {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   display: flex;
   gap: var(--hf-s-xs);
   background: var(--card-bg);
@@ -144,7 +144,7 @@
    ============================================================ */
 .guard-tab-content {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   display: flex;
   flex-direction: column;
   gap: var(--hf-s-3xl);
@@ -155,7 +155,7 @@
    ============================================================ */
 .guard-sub-tabs {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   display: flex;
   gap: var(--hf-s-xxs);
   background: rgba(var(--bg-card-rgb), 0.3);
@@ -206,7 +206,7 @@
    ============================================================ */
 .guard-sub-tab-content {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 
 /* ============================================================
@@ -280,7 +280,7 @@
    ============================================================ */
 .stats-overview {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: var(--hf-s-md);
@@ -320,7 +320,7 @@
    ============================================================ */
 .guard-section {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 
 .section-label {

@@ -220,7 +220,7 @@ async function handleImportFileChange(event: Event) {
   height: 100dvh;
   background: radial-gradient(ellipse at left center, rgba(var(--accent-rgb), 0.04) 0%, transparent 70%);
   pointer-events: none;
-  z-index: 0;
+  z-index: var(--hf-z-base);
 }
 
 .archive::after {
@@ -232,7 +232,7 @@ async function handleImportFileChange(event: Event) {
   height: 100dvh;
   background: radial-gradient(ellipse at right center, rgba(var(--accent-rgb), 0.04) 0%, transparent 70%);
   pointer-events: none;
-  z-index: 0;
+  z-index: var(--hf-z-base);
 }
 
 /* 头部概述卡片（通过 RoomLayout #meta 插槽注入统一头部） */
@@ -266,7 +266,7 @@ async function handleImportFileChange(event: Event) {
 /* 存档区段落 */
 .archive-section {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   margin-bottom: var(--hf-s-2xl);
   padding: var(--hf-s-xl);
   border-radius: var(--hf-r-md);

@@ -588,14 +588,14 @@ onMounted(() => { reflectionsStore.load(); loadWordMirror(); loadWordHistory() }
 
 :deep(.room-layout) {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 /* 氛围背景层 */
 .cog-ambient {
   position: fixed;
   inset: 0;
   pointer-events: none;
-  z-index: 0;
+  z-index: var(--hf-z-base);
   overflow: hidden;
 }
 .cog-glow {
@@ -635,7 +635,7 @@ onMounted(() => { reflectionsStore.load(); loadWordMirror(); loadWordHistory() }
   align-items: flex-start;
   justify-content: center;
   pointer-events: none;
-  z-index: 0;
+  z-index: var(--hf-z-base);
 }
 .cog-svg-decor svg {
   width: 100%;
@@ -677,7 +677,7 @@ onMounted(() => { reflectionsStore.load(); loadWordMirror(); loadWordHistory() }
 
 .cog > * {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 .cog-overview {
   display: flex;
@@ -1210,7 +1210,7 @@ section h3 {
   .cog-overview { flex-direction: column; gap: var(--hf-s-xs); }
 }
 /* ===== 冥想分析（模块集成） ===== */
-.cog-meditation-section { margin-bottom: var(--hf-s-2xl); position: relative; z-index: 1; }
+.cog-meditation-section { margin-bottom: var(--hf-s-2xl); position: relative; z-index: var(--hf-z-raised); }
 .cog-meditation-section h3 { font-size: var(--hf-f-base); font-weight: 400; color: rgba(var(--accent-rgb), 0.6); letter-spacing: 1px; margin-bottom: var(--hf-s-sm); }
 .cog-meditation-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--hf-s-sm); }
 .cog-med-stat { padding: var(--hf-s-md) var(--hf-s-sm); border-radius: var(--hf-r-md); background: var(--card-bg); border: 1px solid rgba(var(--accent-rgb), 0.08); text-align: center; }

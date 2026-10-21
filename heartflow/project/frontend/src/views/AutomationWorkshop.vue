@@ -259,7 +259,7 @@ function fmt(iso:string){const d=new Date(iso);return`${d.getMonth()+1}/${d.getD
 
 .aw :deep(.room-layout) {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 
 /* ambient glow */
@@ -273,7 +273,7 @@ function fmt(iso:string){const d=new Date(iso);return`${d.getMonth()+1}/${d.getD
   height: 600px;
   background: radial-gradient(ellipse, rgba(var(--accent-rgb), 0.07) 0%, transparent 70%);
   pointer-events: none;
-  z-index: 0;
+  z-index: var(--hf-z-base);
 }
 .aw::after {
   content: '';
@@ -284,10 +284,10 @@ function fmt(iso:string){const d=new Date(iso);return`${d.getMonth()+1}/${d.getD
   height: 400px;
   background: radial-gradient(ellipse, rgba(var(--accent-rgb), 0.04) 0%, transparent 60%);
   pointer-events: none;
-  z-index: 0;
+  z-index: var(--hf-z-base);
 }
 
-.aw > * { position: relative; z-index: 1; }
+.aw > * { position: relative; z-index: var(--hf-z-raised); }
 
 
 /* ===== Overview Cards ===== */

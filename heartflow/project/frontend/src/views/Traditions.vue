@@ -402,7 +402,7 @@ onMounted(async () => {
   inset: 0;
   pointer-events: none;
   background: radial-gradient(120% 80% at 15% 0%, rgba(196, 160, 96, 0.10), transparent 60%);
-  z-index: -1;
+  z-index: calc(var(--hf-z-base) - 1);
 }
 
 .trad-block {

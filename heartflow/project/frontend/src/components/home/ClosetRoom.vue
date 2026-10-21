@@ -441,7 +441,7 @@ function addMemory() {
   left: 50%;
   transform: translateX(-50%);
   text-align: center;
-  z-index: 2;
+  z-index: calc(var(--hf-z-local) - 8);
   pointer-events: none;
 }
 
@@ -467,7 +467,7 @@ function addMemory() {
   top: 64px;
   left: 50%;
   transform: translateX(-50%);
-  z-index: 2;
+  z-index: calc(var(--hf-z-local) - 8);
   display: flex;
   align-items: center;
   gap: var(--hf-s-sm);
@@ -493,7 +493,7 @@ function addMemory() {
 .memory-points-container {
   position: absolute;
   inset: 0;
-  z-index: 3;
+  z-index: calc(var(--hf-z-local) - 7);
 }
 
 /* ---- 记忆光点 ---- */
@@ -507,12 +507,12 @@ function addMemory() {
 
 .memory-point:hover {
   transform: translate(-50%, -50%) scale(1.4);
-  z-index: 10;
+  z-index: var(--hf-z-local);
 }
 
 .memory-point--active {
   transform: translate(-50%, -50%) scale(1.6);
-  z-index: 10;
+  z-index: var(--hf-z-local);
 }
 
 .point-core {
@@ -521,7 +521,7 @@ function addMemory() {
   border-radius: 50%;
   background: var(--point-color, #d4a574);
   position: relative;
-  z-index: 2;
+  z-index: calc(var(--hf-z-local) - 8);
   transition: box-shadow 0.3s ease;
 }
 
@@ -600,7 +600,7 @@ function addMemory() {
 .point-detail-overlay {
   position: absolute;
   inset: 0;
-  z-index: 20;
+  z-index: calc(var(--hf-z-local) + 10);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -732,7 +732,7 @@ function addMemory() {
   bottom: 24px;
   left: 50%;
   transform: translateX(-50%);
-  z-index: 5;
+  z-index: calc(var(--hf-z-local) - 5);
   display: flex;
   gap: var(--hf-s-sm);
 }
@@ -816,7 +816,7 @@ function addMemory() {
 .memory-form-overlay {
   position: absolute;
   inset: 0;
-  z-index: 30;
+  z-index: calc(var(--hf-z-local) + 20);
   display: flex;
   align-items: center;
   justify-content: center;

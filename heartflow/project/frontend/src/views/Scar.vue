@@ -840,11 +840,11 @@ function strikeAnvil() {
   background: transparent;
   position: relative; overflow: hidden;
 }
-  .sc :deep(.room-layout){position:relative;z-index:1}
+  .sc :deep(.room-layout){position:relative;z-index: var(--hf-z-raised)}
 
 /* ---- Ambient ---- */
 .sc-ambient {
-  position: absolute; inset: 0; pointer-events: none; z-index: 0; overflow: hidden;
+  position: absolute; inset: 0; pointer-events: none; z-index: var(--hf-z-base); overflow: hidden;
 }
 .sc-glow {
   position: absolute; border-radius: 50%; pointer-events: none;
@@ -870,7 +870,7 @@ function strikeAnvil() {
 .sc-anvil-wrap {
   position: absolute; top: 12%; right: 5%;
   width: 160px; height: 80px;
-  z-index: 2;
+  z-index: calc(var(--hf-z-local) - 8);
 }
 
 /* ---- Anvil SVG (interactive) ---- */
@@ -909,7 +909,7 @@ function strikeAnvil() {
 /* ---- Spark particles ---- */
 .sc-anvil-spark {
   position: absolute; inset: 0;
-  z-index: 3;
+  z-index: calc(var(--hf-z-local) - 7);
   pointer-events: none;
 }
 .sc-anvil-spark svg {
@@ -975,7 +975,7 @@ function strikeAnvil() {
 
 /* ---- Header ---- */
 .sc-header {
-  text-align: center; margin-bottom: var(--hf-s-2xl); position: relative; z-index: 1;
+  text-align: center; margin-bottom: var(--hf-s-2xl); position: relative; z-index: var(--hf-z-raised);
 }
 .header-ornament {
   display: flex; align-items: center; justify-content: center; gap: var(--hf-s-md); margin-bottom: var(--hf-s-lg);
@@ -993,7 +993,7 @@ function strikeAnvil() {
 /* ---- Stats ---- */
 .sc-stats {
   display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--hf-s-sm);
-  margin-bottom: var(--hf-s-2xl); position: relative; z-index: 1;
+  margin-bottom: var(--hf-s-2xl); position: relative; z-index: var(--hf-z-raised);
 }
 .sc-stat {
   text-align: center; padding: var(--hf-s-md) var(--hf-s-sm);
@@ -1012,7 +1012,7 @@ function strikeAnvil() {
 
 /* ---- Body part chart ---- */
 .sc-body-section {
-  margin-bottom: var(--hf-s-2xl); position: relative; z-index: 1;
+  margin-bottom: var(--hf-s-2xl); position: relative; z-index: var(--hf-z-raised);
 }
 .sc-body-chart {
   display: flex; flex-direction: column; gap: var(--hf-s-xs);
@@ -1036,7 +1036,7 @@ function strikeAnvil() {
 
 /* ---- Type distribution ---- */
 .sc-type-section {
-  margin-bottom: var(--hf-s-2xl); position: relative; z-index: 1;
+  margin-bottom: var(--hf-s-2xl); position: relative; z-index: var(--hf-z-raised);
 }
 .sc-type-distribution {
   display: flex; flex-direction: column; gap: var(--hf-s-xs);
@@ -1060,7 +1060,7 @@ function strikeAnvil() {
 
 /* ---- Form ---- */
 .sc-form-section {
-  margin-bottom: var(--hf-s-2xl); position: relative; z-index: 1;
+  margin-bottom: var(--hf-s-2xl); position: relative; z-index: var(--hf-z-raised);
 }
 .sc-form {
   background: rgba(196,138,106,0.03); border: 1px solid rgba(196,138,106,0.08);
@@ -1133,7 +1133,7 @@ function strikeAnvil() {
 
 /* ---- Timeline ---- */
 .sc-timeline-section {
-  margin-bottom: var(--hf-s-2xl); position: relative; z-index: 1;
+  margin-bottom: var(--hf-s-2xl); position: relative; z-index: var(--hf-z-raised);
 }
 .sc-timeline-count { font-size: var(--hf-f-xs); color: rgba(196, 138, 106, 0.5); font-weight: 400; }
 .sc-timeline {
@@ -1250,7 +1250,7 @@ function strikeAnvil() {
 
 /* ---- Filter bar ---- */
 .sc-filter-bar {
-  display: flex; gap: var(--hf-s-sm); align-items: center; margin-bottom: var(--hf-s-lg); position: relative; z-index: 1; flex-wrap: wrap;
+  display: flex; gap: var(--hf-s-sm); align-items: center; margin-bottom: var(--hf-s-lg); position: relative; z-index: var(--hf-z-raised); flex-wrap: wrap;
 }
 .sc-search-box { flex: 1; min-width: 140px;
 }
@@ -1292,7 +1292,7 @@ function strikeAnvil() {
 
 /* ---- Healing Journey ---- */
 .sc-journey-section {
-  margin-bottom: var(--hf-s-2xl); position: relative; z-index: 1;
+  margin-bottom: var(--hf-s-2xl); position: relative; z-index: var(--hf-z-raised);
 }
 .sc-journey-card {
   background: rgba(196,138,106,0.03); border: 1px solid rgba(196,138,106,0.08);
@@ -1349,12 +1349,12 @@ function strikeAnvil() {
 
 /* ---- Narrative Enhancement ---- */
 .sc-narrative-section {
-  margin-bottom: var(--hf-s-2xl); position: relative; z-index: 1;
+  margin-bottom: var(--hf-s-2xl); position: relative; z-index: var(--hf-z-raised);
 }
 
 /* ---- Scar Visualization (INCR-161) ---- */
 .sc-viz-section {
-  margin-bottom: var(--hf-s-2xl); position: relative; z-index: 1;
+  margin-bottom: var(--hf-s-2xl); position: relative; z-index: var(--hf-z-raised);
 }
 .sc-narrative-card {
   background: rgba(196,138,106,0.03); border: 1px solid rgba(196,138,106,0.08);

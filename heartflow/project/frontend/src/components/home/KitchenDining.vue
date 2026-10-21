@@ -522,7 +522,7 @@ onUnmounted(() => {
 
 .kitchen-dining__inner {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   display: flex;
   flex-direction: column;
   gap: var(--hf-s-xl);

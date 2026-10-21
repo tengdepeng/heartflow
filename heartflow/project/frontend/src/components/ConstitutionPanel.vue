@@ -241,7 +241,7 @@ async function restart(): Promise<void> {
 .cp {
   margin-bottom: var(--hf-s-5xl);
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 
 .cp-head {

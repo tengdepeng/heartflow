@@ -457,7 +457,7 @@ onMounted(() => {
   position: relative;
   overflow-y: auto;
 }
-  .wp :deep(.room-layout){position:relative;z-index:1}
+  .wp :deep(.room-layout){position:relative;z-index: var(--hf-z-raised)}
 .wp::before {
   content: '';
   position: fixed;
@@ -469,7 +469,7 @@ onMounted(() => {
   height: 240px;
   background: radial-gradient(ellipse at 50% 0%, rgba(var(--accent-rgb), 0.06) 0%, transparent 70%);
   pointer-events: none;
-  z-index: 0;
+  z-index: var(--hf-z-base);
 }
 .wp::after {
   content: '';
@@ -482,7 +482,7 @@ onMounted(() => {
   height: 180px;
   background: radial-gradient(ellipse at 50% 100%, rgba(var(--accent-rgb), 0.04) 0%, transparent 70%);
   pointer-events: none;
-  z-index: 0;
+  z-index: var(--hf-z-base);
 }
 
 /* ========== 头部装饰 ========== */
@@ -529,7 +529,7 @@ onMounted(() => {
   border-top: 1px solid rgba(var(--accent-rgb), 0.08);
   border-bottom: 1px solid rgba(var(--accent-rgb), 0.08);
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   flex-wrap: wrap;
   gap: var(--hf-s-sm);
 }
@@ -562,7 +562,7 @@ onMounted(() => {
   justify-content: center;
   margin-bottom: var(--hf-s-xl);
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 .wp-pearl {
   width: 40px;
@@ -601,7 +601,7 @@ onMounted(() => {
   gap: var(--hf-s-sm);
   margin-bottom: var(--hf-s-lg);
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 .wp-input {
   width: 100%;
@@ -662,7 +662,7 @@ onMounted(() => {
   gap: var(--hf-s-sm);
   margin-bottom: var(--hf-s-lg);
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 .wp-answer-card {
   padding: var(--hf-s-md) var(--hf-s-lg);
@@ -711,7 +711,7 @@ onMounted(() => {
 section {
   margin-bottom: var(--hf-s-2xl);
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 section h3 {
   font-size: var(--hf-f-base);

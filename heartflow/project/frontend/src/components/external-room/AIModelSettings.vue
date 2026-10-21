@@ -602,7 +602,7 @@ function patchMemory(patch: { maxRounds?: number; enableSummarization?: boolean 
 .ai-modal-mask {
   position: fixed;
   inset: 0;
-  z-index: 200;
+  z-index: calc(var(--hf-z-panel) + 100);
   display: grid;
   place-items: center;
   background: rgba(8, 6, 5, 0.6);
@@ -652,7 +652,7 @@ function patchMemory(patch: { maxRounds?: number; enableSummarization?: boolean 
   padding: var(--hf-s-sm) var(--hf-s-lg);
   border-radius: var(--hf-r-pill);
   font-size: var(--hf-f-sm);
-  z-index: 210;
+  z-index: calc(var(--hf-z-panel) + 110);
   background: #211b15;
   border: 1px solid rgba(212, 165, 116, 0.35);
 }

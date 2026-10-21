@@ -156,7 +156,7 @@ function getHeatColor(intensity: number, hasData: boolean): string {
 
 .heat-cell:hover {
   transform: scale(1.4);
-  z-index: 2;
+  z-index: calc(var(--hf-z-raised) + 1);
   outline: 1px solid rgba(255,255,255,0.2);
 }
 

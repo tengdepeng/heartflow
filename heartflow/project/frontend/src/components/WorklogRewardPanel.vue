@@ -154,7 +154,7 @@ watch(() => reward.records.value, () => {
 <style scoped>
 .wrp {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   width: 100%;
   background: rgba(10, 9, 6, 0.55);
   border: 1px solid rgba(232, 192, 96, 0.12);

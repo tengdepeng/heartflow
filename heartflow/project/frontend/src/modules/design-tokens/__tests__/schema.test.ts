@@ -24,18 +24,38 @@ function makeState(): DesignTokenState {
 }
 
 describe('设计令牌 · 刻度定义', () => {
-  it('刻度族齐全：圆角/间距/字号/控件/图标', () => {
+  it('刻度族齐全：圆角/间距/字号/控件/图标/层级', () => {
     const groups = new Set(TOKEN_DEFS.map((d) => d.group))
-    expect([...groups].sort()).toEqual(['control', 'font', 'icon', 'radius', 'space'])
+    expect([...groups].sort()).toEqual(['control', 'font', 'icon', 'radius', 'space', 'zindex'])
   })
 
   it('所有令牌默认值与变量名唯一', () => {
     const names = TOKEN_DEFS.map((d) => d.varName)
     expect(new Set(names).size).toBe(names.length)
     for (const d of TOKEN_DEFS) {
-      expect(d.default).toBeGreaterThan(0)
+      // 层级档位 base 合法为 0（内容层），其余为正数
+      if (d.group === 'zindex') expect(d.default).toBeGreaterThanOrEqual(0)
+      else expect(d.default).toBeGreaterThan(0)
       expect(d.varName.startsWith('--hf-')).toBe(true)
     }
+  })
+
+  it('层级档位为无单位且结构固定（层级顺序是正确性约束）', () => {
+    const z = TOKEN_DEFS.filter((d) => d.group === 'zindex')
+    expect(z.length).toBe(7)
+    for (const d of z) {
+      expect(d.unit).toBe('')      // 无单位：写成 "1000px" 会被浏览器忽略整条声明
+      expect(d.fixed).toBe(true)   // 不可开放调整，否则层内偏移会跨档越界
+    }
+    // 档位必须严格递增
+    const vals = z.map((d) => d.default)
+    for (let i = 1; i < vals.length; i++) expect(vals[i]).toBeGreaterThan(vals[i - 1])
+  })
+
+  it('无单位令牌输出裸数字（不追加 px）', () => {
+    const out = toCssVars({ '--hf-z-dialog': 1000, '--hf-r-md': 10 })
+    expect(out['--hf-z-dialog']).toBe('1000')
+    expect(out['--hf-r-md']).toBe('10px')
   })
 
   it('圆角含语义档：发丝/徽章/设备/药丸（不强行归位）', () => {

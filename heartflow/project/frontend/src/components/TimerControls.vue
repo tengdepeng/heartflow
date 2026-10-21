@@ -266,7 +266,7 @@ const showFinish = computed(() =>
   align-items: center;
   gap: 0;
   position: relative;
-  z-index: 10;
+  z-index: var(--hf-z-local);
   opacity: 0.92;
 }
 
@@ -427,7 +427,7 @@ const showFinish = computed(() =>
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  z-index: 2;
+  z-index: calc(var(--hf-z-local) - 8);
   text-align: center;
   display: flex;
   flex-direction: column;

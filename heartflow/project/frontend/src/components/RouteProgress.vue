@@ -70,7 +70,7 @@ defineExpose({ start, finish })
   left: 0;
   right: 0;
   height: 2px;
-  z-index: 10001;
+  z-index: calc(var(--hf-z-toast) + 1);
   pointer-events: none;
   opacity: 0;
   /* 出现/消失用更从容的淡入淡出，配合路由切换不突兀 */

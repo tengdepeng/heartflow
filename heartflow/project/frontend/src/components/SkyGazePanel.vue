@@ -213,7 +213,7 @@ function hoverSeasonLabel(c: Constellation): string {
 .sg-star-label { font-size: var(--hf-f-micro); fill: rgba(200, 214, 240, 0.75); pointer-events: none; }
 .sg-ladle { margin: var(--hf-s-md) 0 var(--hf-s-xs); font-size: var(--hf-f-xs); color: #8ab4ff; opacity: 0.9; }
 .sg-card {
-  position: absolute; transform: translateX(-14px); z-index: 5;
+  position: absolute; transform: translateX(-14px); z-index: calc(var(--hf-z-raised) + 4);
   display: flex; gap: var(--hf-s-sm); max-width: 300px; padding: var(--hf-s-sm) var(--hf-s-md);
   border: 1px solid rgba(138, 180, 255, 0.4); border-radius: var(--hf-r-md);
   background: rgba(14, 18, 34, 0.92); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);

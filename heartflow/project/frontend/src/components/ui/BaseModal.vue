@@ -62,7 +62,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKey))
   /* NOTE: 裸 z-index 待收敛（宪法要求消费 --z-*）。此处维持 1000 不变，
      因为改用 --z-modal(9999) 会抬到 Aura(1500)/安全岛(1999) 之上、并与
      Toast 同层，属于堆叠行为变更，需另行确认后再动。 */
-  z-index: 1000;
+  z-index: var(--hf-z-dialog);
 }
 .hf-modal {
   background: var(--bg-elevated);

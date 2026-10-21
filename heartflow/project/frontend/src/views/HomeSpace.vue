@@ -483,7 +483,7 @@ onUnmounted(() => disable3D())
 /* ---- 氛围签名（光 + 气味维度）---- */
 .ambiance-signature {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -614,7 +614,7 @@ onUnmounted(() => disable3D())
   position: fixed;
   inset: 0;
   pointer-events: none;
-  z-index: 0;
+  z-index: var(--hf-z-base);
   overflow: hidden;
 }
 
@@ -655,7 +655,7 @@ onUnmounted(() => disable3D())
 .home-header {
   text-align: center;
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   animation: home-header-enter 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
@@ -744,13 +744,13 @@ onUnmounted(() => disable3D())
 
 .spatial-section {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 
 /* ---- 场景切换栏 ---- */
 .scene-tabs {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 
 .scene-tabs-track {
@@ -772,7 +772,7 @@ onUnmounted(() => disable3D())
   transition: left 0.35s cubic-bezier(0.22, 1, 0.36, 1),
               width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
   pointer-events: none;
-  z-index: 0;
+  z-index: var(--hf-z-base);
 }
 
 .scene-tabs {
@@ -780,7 +780,7 @@ onUnmounted(() => disable3D())
   flex-wrap: wrap;
   gap: var(--hf-s-sm);
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 
 .scene-tab {
@@ -797,7 +797,7 @@ onUnmounted(() => disable3D())
   cursor: pointer;
   transition: color 0.25s ease, transform 0.2s ease;
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 
 .scene-tab:hover {
@@ -831,7 +831,7 @@ onUnmounted(() => disable3D())
 /* ---- 房间视口 ---- */
 .room-viewport {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   min-height: 40vh;
 }
 
@@ -862,13 +862,13 @@ onUnmounted(() => disable3D())
   inset: 0;
   width: 100%;
   height: 100%;
-  z-index: 0;
+  z-index: var(--hf-z-base);
   display: block;
   border-radius: var(--hf-r-lg);
 }
 .room-content {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 .room-viewport--3d {
   min-height: 52vh;
@@ -890,7 +890,7 @@ onUnmounted(() => disable3D())
   position: absolute;
   top: 12px;
   right: 12px;
-  z-index: 3;
+  z-index: calc(var(--hf-z-local) - 7);
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-pill);
   border: 1px solid rgba(180, 160, 130, 0.3);
@@ -915,7 +915,7 @@ onUnmounted(() => disable3D())
 /* ---- 走廊导航 ---- */
 .hallway-section {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   margin-top: var(--hf-s-sm);
 }
 
@@ -1058,7 +1058,7 @@ onUnmounted(() => disable3D())
   left: 0;
   right: 0;
   margin: 0 auto;
-  z-index: 10;
+  z-index: var(--hf-z-local);
   display: flex;
   align-items: center;
   gap: var(--hf-s-sm);

@@ -996,7 +996,7 @@ const recentLogs = computed(() =>
 
 .greenhouse :deep(.room-layout) {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 
 
@@ -1190,7 +1190,7 @@ const recentLogs = computed(() =>
 .bar-chart-body { flex: 1; position: relative; display: flex; align-items: flex-end; }
 .bar-chart-gridlines { position: absolute; inset: 0; bottom: 20px; }
 .grid-line { position: absolute; left: 0; right: 0; height: 0; border-top: 1px dashed rgba(var(--accent-rgb), 0.05); }
-.bar-group { display: flex; align-items: flex-end; gap: var(--hf-s-xs); height: 100%; width: 100%; padding-bottom: var(--hf-s-xl); position: relative; z-index: 2; }
+.bar-group { display: flex; align-items: flex-end; gap: var(--hf-s-xs); height: 100%; width: 100%; padding-bottom: var(--hf-s-xl); position: relative; z-index: calc(var(--hf-z-raised) + 1); }
 .bar-column { flex: 1; display: flex; flex-direction: column; align-items: center; height: 100%; }
 .bar-wrapper { flex: 1; width: 100%; display: flex; align-items: flex-end; justify-content: center; }
 .bar-fill {
@@ -1216,7 +1216,7 @@ const recentLogs = computed(() =>
 }
 .bar-value { position: absolute; top: -16px; font-size: var(--hf-f-micro); color: var(--amber-text-muted); white-space: nowrap; }
 .bar-label { font-size: var(--hf-f-micro); color: var(--amber-text-muted); margin-top: var(--hf-s-xs); }
-.bar-threshold-line { position: absolute; left: 0; right: 0; height: 0; border-top: 1px dashed rgba(240,192,64,0.4); z-index: 1; }
+.bar-threshold-line { position: absolute; left: 0; right: 0; height: 0; border-top: 1px dashed rgba(240,192,64,0.4); z-index: var(--hf-z-raised); }
 .bar-threshold-label { position: absolute; right: 0; top: -14px; font-size: var(--hf-f-micro); color: rgba(240,192,64,0.4); white-space: nowrap; }
 
 /* ===== 饮食记录 ===== */
@@ -1746,7 +1746,7 @@ const recentLogs = computed(() =>
 }
 
 /* ===== 健康仪表盘（模块集成） ===== */
-.gh-dashboard-section { margin-bottom: var(--hf-s-2xl); position: relative; z-index: 1; }
+.gh-dashboard-section { margin-bottom: var(--hf-s-2xl); position: relative; z-index: var(--hf-z-raised); }
 .gh-dashboard-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--hf-s-sm); }
 .gh-dashboard-card { padding: var(--hf-s-md) var(--hf-s-sm); border-radius: var(--hf-r-md); background: var(--card-bg); border: 1px solid rgba(var(--accent-rgb), 0.08); text-align: center; }
 .gh-dashboard-num { font-size: var(--hf-f-lg); font-weight: 500; color: var(--accent); display: block; }

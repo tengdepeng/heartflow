@@ -284,7 +284,7 @@ const actions = [
 .edge-panel {
   position: fixed;
   inset: 0;
-  z-index: 1500;
+  z-index: calc(var(--hf-z-dialog) + 500);
   background: rgba(8, 7, 6, 0.6);
   backdrop-filter: blur(6px);
   display: flex;

@@ -291,7 +291,7 @@ onMounted(() => {
   position: fixed;
   inset: 0;
   pointer-events: none;
-  z-index: 0;
+  z-index: var(--hf-z-base);
 }
 
 .atmos-ambient-glow {
@@ -332,7 +332,7 @@ onMounted(() => {
 /* ---- 主内容区 ---- */
 .bedroom-content {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   max-width: 640px;
   margin: 0 auto;
   padding: var(--hf-s-5xl) var(--hf-s-2xl) 100px;
@@ -761,7 +761,7 @@ onMounted(() => {
   background: transparent;
   cursor: pointer;
   margin: 0;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 
 .nightlight-slider::-webkit-slider-thumb {

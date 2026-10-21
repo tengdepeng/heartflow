@@ -770,7 +770,7 @@ onUnmounted(() => {
   top: calc(100% + 8px);
   left: 0;
   right: 0;
-  z-index: 2;
+  z-index: calc(var(--hf-z-local) - 8);
 }
 
 .mirror-self {
@@ -1160,7 +1160,7 @@ onUnmounted(() => {
   height: 68px;
   transform: translate(-50%, -50%);
   border-radius: 50%;
-  z-index: 3;
+  z-index: calc(var(--hf-z-local) - 7);
   cursor: pointer;
 }
 @keyframes ms-meteor-in {

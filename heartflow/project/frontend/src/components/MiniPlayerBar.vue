@@ -42,7 +42,7 @@ const { visible, playing, title, progress, progressPct, toggle, dismiss, close }
   left: 50%;
   bottom: 22px;
   transform: translateX(-50%);
-  z-index: 60;
+  z-index: calc(var(--hf-z-panel) - 40);
   display: flex;
   align-items: center;
   gap: var(--hf-s-sm);

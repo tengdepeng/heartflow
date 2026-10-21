@@ -949,7 +949,7 @@ onBeforeUnmount(() => {
 .ird-panel.is-fullscreen {
   position: fixed;
   inset: 0;
-  z-index: 90;
+  z-index: calc(var(--hf-z-panel) - 10);
   border-radius: 0;
   border: none;
 }

@@ -463,7 +463,7 @@ function formatTime(iso:string):string {
   background: transparent;
   overflow: hidden;
 }
-  .bw :deep(.room-layout){position:relative;z-index:1}
+  .bw :deep(.room-layout){position:relative;z-index: var(--hf-z-raised)}
 .bw::before {
   content: '';
   position: absolute;
@@ -759,7 +759,7 @@ section h3 {
   position: fixed; inset: 0;
   background: rgba(0, 0, 0, 0.5);
   backdrop-filter: blur(8px);
-  display: flex; align-items: center; justify-content: center; z-index: 100;
+  display: flex; align-items: center; justify-content: center; z-index: var(--hf-z-panel);
 }
 .bw-note-dialog {
   width: 360px; max-width: 90vw; padding: var(--hf-s-xl); border-radius: var(--hf-r-md);

@@ -389,7 +389,7 @@ function importDict(e: Event) {
   max-width: 600px;
   margin: 0 auto;
   position: relative;
-  z-index: 0;
+  z-index: var(--hf-z-base);
   color: var(--text-high);
 }
 /* 环境光晕 */
@@ -401,7 +401,7 @@ function importDict(e: Event) {
   height: 480px;
   border-radius: 50%;
   pointer-events: none;
-  z-index: -1;
+  z-index: calc(var(--hf-z-base) - 1);
 }
 .dictionary::before {
   top: -120px;
@@ -635,7 +635,7 @@ function importDict(e: Event) {
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 100;
+  z-index: var(--hf-z-panel);
 }
 .modal {
   width: 380px;

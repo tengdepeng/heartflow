@@ -496,7 +496,7 @@ const lifeCycle = lifeCyclePerception()
   position: fixed;
   inset: 0;
   pointer-events: none;
-  z-index: 0;
+  z-index: var(--hf-z-base);
   overflow: hidden;
 }
 .kt-glow {
@@ -528,7 +528,7 @@ const lifeCycle = lifeCyclePerception()
   align-items: flex-start;
   justify-content: center;
   pointer-events: none;
-  z-index: 0;
+  z-index: var(--hf-z-base);
 }
 .kt-svg-decor svg {
   width: 100%;
@@ -589,9 +589,9 @@ const lifeCycle = lifeCyclePerception()
 .kt-bg-circle {
   position: absolute;
   inset: 0;
-  z-index: 0;
+  z-index: var(--hf-z-base);
   pointer-events: none;
   opacity: 0.5;
 }
-:deep(.room-layout){position:relative;z-index:1}
+:deep(.room-layout){position:relative;z-index: var(--hf-z-raised)}
 </style>

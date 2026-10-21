@@ -70,7 +70,7 @@ const { entranceRef, entranceClass } = useViewEntrance()
   position: absolute;
   inset: 0;
   pointer-events: none;
-  z-index: 0;
+  z-index: var(--hf-z-base);
 }
 
 .rm-ambient-grid {

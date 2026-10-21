@@ -48,7 +48,7 @@
 .hf-room-sticky {
   position: sticky;
   top: 0;
-  z-index: 6;
+  z-index: calc(var(--hf-z-local) - 4);
 }
 
 /* ---- 3. 折叠分区（与 Settings .sub-group 同构，供他房复用）----

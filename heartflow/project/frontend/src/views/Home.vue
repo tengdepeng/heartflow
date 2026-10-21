@@ -385,7 +385,7 @@ watch(() => timer.isCompleted, (done) => {
 .home-canvas-bg {
   position: fixed;
   inset: 0;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   pointer-events: none;
   overflow: hidden;
 }
@@ -401,7 +401,7 @@ watch(() => timer.isCompleted, (done) => {
   left: 0;
   right: 0;
   bottom: 0;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   height: 38vh;
   min-height: 220px;
   pointer-events: none;
@@ -421,7 +421,7 @@ watch(() => timer.isCompleted, (done) => {
 .home-focus {
   flex: 1;
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -462,7 +462,7 @@ watch(() => timer.isCompleted, (done) => {
 /* ---- 专注核心：透明，玉盘为绝对主角 ---- */
 .focus-orb {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -516,7 +516,7 @@ watch(() => timer.isCompleted, (done) => {
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  z-index: 5;
+  z-index: calc(var(--hf-z-raised) + 4);
 }
 
 .focus-orb :deep(.bead-time) {
@@ -530,7 +530,7 @@ watch(() => timer.isCompleted, (done) => {
    鼠标从玉珠下移到按钮不会脱离 hover 区，故按钮始终可点 */
 .orb-stage {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -567,7 +567,7 @@ watch(() => timer.isCompleted, (done) => {
   top: 50dvh;
   left: 50vw;
   transform: translate(-50%, -50%);
-  z-index: 5;
+  z-index: calc(var(--hf-z-raised) + 4);
   margin: 0;
   gap: var(--hf-s-2xl);
 }
@@ -652,7 +652,7 @@ watch(() => timer.isCompleted, (done) => {
   position: fixed;
   inset: 0;
   pointer-events: none;
-  z-index: 0;
+  z-index: var(--hf-z-base);
   overflow: hidden;
 }
 
@@ -743,7 +743,7 @@ watch(() => timer.isCompleted, (done) => {
   position: fixed;
   inset: 0;
   pointer-events: none;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   overflow: hidden;
 }
 
@@ -782,7 +782,7 @@ watch(() => timer.isCompleted, (done) => {
   position: fixed;
   inset: 0;
   pointer-events: none;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   overflow: hidden;
 }
 

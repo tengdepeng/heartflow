@@ -340,7 +340,7 @@ function formatDate(iso: string | null): string {
   background: transparent;
   color: rgba(255, 255, 255, 0.85);
 }
-  .capsule-room :deep(.room-layout){position:relative;z-index:1}
+  .capsule-room :deep(.room-layout){position:relative;z-index: var(--hf-z-raised)}
 
 .header-ornament {
   display: flex;
@@ -567,7 +567,7 @@ function formatDate(iso: string | null): string {
 .cap-photo-viewer {
   position: fixed;
   inset: 0;
-  z-index: 1000;
+  z-index: var(--hf-z-dialog);
   display: flex;
   align-items: center;
   justify-content: center;

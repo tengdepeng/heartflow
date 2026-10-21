@@ -31,7 +31,7 @@ const surfaceState = computed(() => configStore.config.worldShell.surfaceState ?
 .surface-stage {
   position: fixed;
   inset: 0;
-  z-index: 5; /* 与命中层同层基座；表面组件/画布在其内各自抬升，顶层浮层(z:90)与导航(z:40)仍在其上 */
+  z-index: calc(var(--hf-z-raised) + 4); /* 与命中层同层基座；表面组件/画布在其内各自抬升，顶层浮层(z:90)与导航(z:40)仍在其上 */
   /* 尺寸交给 inset:0 铺满视口：fixed 定位下 top+height 并存会让 bottom 被忽略
      （CSS over-constrained），而 100vh 在移动端 > 100dvh（含可折叠地址栏/工具栏）
      → 底部实裁一段且无法滚动。删掉 vw/vh 即恢复整屏自适应。 */
@@ -40,7 +40,7 @@ const surfaceState = computed(() => configStore.config.worldShell.surfaceState ?
 .shell-hit-layer {
   position: fixed;
   inset: 0;
-  z-index: 5;
+  z-index: calc(var(--hf-z-raised) + 4);
   pointer-events: auto;
   background: transparent;
 }

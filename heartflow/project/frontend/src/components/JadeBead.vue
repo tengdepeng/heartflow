@@ -251,7 +251,7 @@ function particleStyle(i: number) {
   flex-direction: column;
   align-items: center;
   gap: var(--hf-s-lg);
-  z-index: 10;
+  z-index: var(--hf-z-local);
   user-select: none;
 }
 
@@ -423,7 +423,7 @@ function particleStyle(i: number) {
 .bead-ripples {
   position: absolute;
   inset: 0;
-  z-index: 0;
+  z-index: var(--hf-z-base);
   pointer-events: none;
 }
 .bead-ripple {

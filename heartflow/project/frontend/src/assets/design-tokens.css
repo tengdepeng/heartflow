@@ -134,6 +134,17 @@
   --hf-icon-xl: 28px;
   --hf-icon-2xl: 32px;
 
+  /* ---- 层级（z-index）· 无单位 ---- */
+  /* 治理前 748 处 z-index / 32 个唯一值；档位按语义带切分且保序，
+     治理前后任意两元素的相对前后关系不变。 */
+  --hf-z-base: 0;
+  --hf-z-raised: 1;
+  --hf-z-local: 10;
+  --hf-z-panel: 100;
+  --hf-z-dialog: 1000;
+  --hf-z-overlay: 2000;
+  --hf-z-toast: 10000;
+
   /* ---- 旧令牌别名（指向 --hf-*，保持既有引用零回归） ---- */
   /* 圆角 */
   --radius-sm: var(--hf-r-sm);

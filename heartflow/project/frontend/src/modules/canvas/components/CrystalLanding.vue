@@ -325,7 +325,7 @@ onMounted(() => {
   position: absolute;
   transform: translate(-50%, -50%);
   pointer-events: none;
-  z-index: 100;
+  z-index: var(--hf-z-panel);
   will-change: transform, opacity, filter;
 }
 

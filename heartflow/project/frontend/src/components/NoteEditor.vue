@@ -359,7 +359,7 @@ function chipStyle(tag: string) {
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 1000;
+  z-index: var(--hf-z-dialog);
 }
 
 .editor-card {
@@ -516,7 +516,7 @@ function chipStyle(tag: string) {
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 1100;
+  z-index: calc(var(--hf-z-dialog) + 100);
 }
 
 .link-picker {

@@ -1618,7 +1618,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   position: fixed;
   inset: 0;
   pointer-events: none;
-  z-index: 0;
+  z-index: var(--hf-z-base);
   background: transparent;
   transition: background 30s ease;
 }
@@ -1662,7 +1662,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
 .garden-svg-decor {
   position: absolute;
   inset: 0;
-  z-index: 0;
+  z-index: var(--hf-z-base);
   overflow: hidden;
 }
 .garden-svg-decor svg {
@@ -1798,7 +1798,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   padding: var(--hf-s-3xl) var(--hf-s-3xl) var(--hf-s-xl);
   flex-shrink: 0;
   position: relative;
-  z-index: 2;
+  z-index: calc(var(--hf-z-local) - 8);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -2569,7 +2569,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   justify-content: center;
   gap: var(--hf-s-xs);
   position: relative;
-  z-index: 2;
+  z-index: calc(var(--hf-z-local) - 8);
   border-radius: var(--hf-r-pill);
   background: rgba(var(--accent-rgb), 0.02);
   border: 1px solid rgba(var(--accent-rgb), 0.04);
@@ -2594,7 +2594,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   overflow-y: auto;
   padding: var(--hf-s-sm) var(--hf-s-3xl) var(--hf-s-6xl);
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 
 /* ============================================================
@@ -2639,7 +2639,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   height: 100px;
   background: radial-gradient(ellipse 80% 60% at 50% 100%, rgba(var(--accent-rgb), 0.02), transparent 70%);
   pointer-events: none;
-  z-index: 0;
+  z-index: var(--hf-z-base);
   transition: background 30s ease;
 }
 .ambient-warm .trend-chart::before {
@@ -2657,7 +2657,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   flex-shrink: 0;
   padding-bottom: var(--hf-s-2xl);
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 .trend-y-label {
   font-size: var(--hf-f-micro);
@@ -2672,7 +2672,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   height: 130px;
   padding-bottom: var(--hf-s-2xl);
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 .trend-bar-col {
   display: flex;
@@ -2921,7 +2921,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   border-radius: 50%;
   background: radial-gradient(circle, rgba(var(--accent-rgb), 0.06) 0%, transparent 65%);
   pointer-events: none;
-  z-index: 0;
+  z-index: var(--hf-z-base);
   transition: opacity 0.5s, transform 0.5s, background 0.5s;
 }
 .flower-item:hover::before {
@@ -2940,7 +2940,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   border-radius: 50%;
   background: radial-gradient(circle, rgba(245, 201, 74, 0.02), transparent 60%);
   pointer-events: none;
-  z-index: 0;
+  z-index: var(--hf-z-base);
   opacity: 0;
   transition: opacity 0.6s ease;
 }
@@ -2951,7 +2951,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   position: absolute;
   top: -6px;
   right: -6px;
-  z-index: 5;
+  z-index: calc(var(--hf-z-local) - 5);
   width: 20px;
   height: 20px;
   border-radius: 50%;
@@ -2988,7 +2988,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   justify-content: center;
   margin-bottom: var(--hf-s-lg);
   position: relative;
-  z-index: 2;
+  z-index: calc(var(--hf-z-local) - 8);
 }
 .toggle-btn {
   padding: var(--hf-s-xs) var(--hf-s-lg);
@@ -3015,7 +3015,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
 .layout-section {
   padding: 0 var(--hf-s-lg) var(--hf-s-4xl);
   position: relative;
-  z-index: 2;
+  z-index: calc(var(--hf-z-local) - 8);
 }
 .greenhouse-plan {
   display: flex;
@@ -3041,7 +3041,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
     radial-gradient(ellipse 80% 30% at 50% 0%, rgba(245, 201, 74, 0.04), transparent 60%),
     radial-gradient(ellipse 80% 30% at 50% 100%, rgba(107, 142, 155, 0.04), transparent 60%);
   pointer-events: none;
-  z-index: 0;
+  z-index: var(--hf-z-base);
 }
 
 /* 区域卡片 */
@@ -3050,7 +3050,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   position: relative;
   min-height: 100px;
   transition: background 0.5s ease;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 .gh-zone-sun {
   background: linear-gradient(135deg, rgba(245, 201, 74, 0.06), rgba(245, 201, 74, 0.02));
@@ -3140,7 +3140,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   left: var(--x);
   top: var(--y);
   cursor: pointer;
-  z-index: 2;
+  z-index: calc(var(--hf-z-local) - 8);
 }
 .zf-dot {
   display: block;
@@ -3246,7 +3246,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
 /* ========== 关怀提示面板 ========== */
 .emotion-care {
   position: relative;
-  z-index: 10;
+  z-index: var(--hf-z-local);
   display: flex;
   align-items: flex-start;
   gap: var(--hf-s-sm);

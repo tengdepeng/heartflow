@@ -580,7 +580,7 @@ function removeScene(id: string): void {
 .rtp-mask {
   position: fixed;
   inset: 0;
-  z-index: 200;
+  z-index: calc(var(--hf-z-panel) + 100);
   display: grid;
   place-items: center;
   background: rgba(0, 0, 0, 0.5);

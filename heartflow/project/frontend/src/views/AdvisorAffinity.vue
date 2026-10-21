@@ -343,7 +343,7 @@ function progressStyle(affinity: number): Record<string, string> {
     transparent 70%
   );
   pointer-events: none;
-  z-index: 0;
+  z-index: var(--hf-z-base);
 }
 
 /* Ambient glow — bottom */
@@ -361,7 +361,7 @@ function progressStyle(affinity: number): Record<string, string> {
     transparent 70%
   );
   pointer-events: none;
-  z-index: 0;
+  z-index: var(--hf-z-base);
 }
 
 /* ---- Header ---- */
@@ -369,7 +369,7 @@ function progressStyle(affinity: number): Record<string, string> {
   text-align: center;
   margin-bottom: var(--hf-s-3xl);
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 
 .header-ornament {
@@ -419,7 +419,7 @@ function progressStyle(affinity: number): Record<string, string> {
   gap: var(--hf-s-md);
   margin-bottom: var(--hf-s-3xl);
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 
 .af-overview-card {
@@ -457,7 +457,7 @@ function progressStyle(affinity: number): Record<string, string> {
   gap: var(--hf-s-lg);
   margin-bottom: var(--hf-s-2xl);
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 
 /* ---- Card ---- */
@@ -471,7 +471,7 @@ function progressStyle(affinity: number): Record<string, string> {
   flex-direction: column;
   gap: var(--hf-s-lg);
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 
 .af-card:hover {
@@ -609,7 +609,7 @@ function progressStyle(affinity: number): Record<string, string> {
   transition: all 0.2s;
   text-align: center;
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 
 .af-btn-back:hover {
@@ -623,7 +623,7 @@ function progressStyle(affinity: number): Record<string, string> {
   gap: var(--hf-s-xs);
   margin-bottom: var(--hf-s-2xl);
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 .af-dist-seg {
   flex: 1;
@@ -651,7 +651,7 @@ function progressStyle(affinity: number): Record<string, string> {
   flex-wrap: wrap;
   gap: var(--hf-s-sm);
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 .af-meta {
   font-size: var(--hf-f-xs);
@@ -666,7 +666,7 @@ function progressStyle(affinity: number): Record<string, string> {
 .af-section {
   margin-bottom: var(--hf-s-2xl);
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 .af-section-hd {
   display: flex;

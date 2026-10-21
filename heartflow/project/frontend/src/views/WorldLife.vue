@@ -252,13 +252,13 @@ onUnmounted(() => {
 
 <style scoped>
 .wl { position: relative; max-width: 860px; margin: 0 auto; padding: 0 0 var(--hf-s-6xl); }
-.wl-ambient { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.wl-ambient { position: fixed; inset: 0; z-index: var(--hf-z-base); pointer-events: none; overflow: hidden; }
 .wl-glow { position: absolute; border-radius: 50%; filter: blur(90px); opacity: 0.14; }
 .wl-glow--top { width: 420px; height: 420px; top: -120px; right: -80px; background: #6b9fc4; }
 .wl-glow--bottom { width: 380px; height: 380px; bottom: -100px; left: -80px; background: #f59e6c; }
 .wl-orb { position: absolute; left: 8%; top: 16%; opacity: 0.5; }
 
-.wl-section { position: relative; z-index: 1; margin-bottom: var(--hf-s-xl); padding: var(--hf-s-lg) var(--hf-s-xl); border-radius: var(--hf-r-lg); background: var(--card-bg, rgba(18, 14, 11, 0.6)); border: 1px solid var(--border, rgba(255, 255, 255, 0.08)); }
+.wl-section { position: relative; z-index: var(--hf-z-raised); margin-bottom: var(--hf-s-xl); padding: var(--hf-s-lg) var(--hf-s-xl); border-radius: var(--hf-r-lg); background: var(--card-bg, rgba(18, 14, 11, 0.6)); border: 1px solid var(--border, rgba(255, 255, 255, 0.08)); }
 .wl-section-title { font-size: var(--hf-f-sm); letter-spacing: 2px; color: var(--text-high, rgba(232, 224, 216, 0.88)); margin: 0 0 var(--hf-s-md); }
 
 .wl-now { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--hf-s-sm); }

@@ -465,7 +465,7 @@ function flash(kind: 'ok' | 'warn' | 'err', text: string): void {
 .app-actions .ln-btn { padding: var(--hf-s-xs) var(--hf-s-md); font-size: var(--hf-f-xs); }
 
 .ln-mask {
-  position: fixed; inset: 0; z-index: 200; display: grid; place-items: center;
+  position: fixed; inset: 0; z-index: calc(var(--hf-z-panel) + 100); display: grid; place-items: center;
   background: rgba(10, 8, 6, 0.55); backdrop-filter: blur(3px);
 }
 .ln-modal {
@@ -489,7 +489,7 @@ function flash(kind: 'ok' | 'warn' | 'err', text: string): void {
 
 .ln-toast {
   position: fixed; left: 50%; bottom: 64px; transform: translateX(-50%);
-  padding: var(--hf-s-sm) var(--hf-s-lg); border-radius: var(--hf-r-md); font-size: var(--hf-f-sm); z-index: 210;
+  padding: var(--hf-s-sm) var(--hf-s-lg); border-radius: var(--hf-r-md); font-size: var(--hf-f-sm); z-index: calc(var(--hf-z-panel) + 110);
   background: #211b15; border: 1px solid rgba(212, 165, 116, 0.3);
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
 }

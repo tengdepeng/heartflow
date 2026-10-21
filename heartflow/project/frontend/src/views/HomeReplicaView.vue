@@ -673,7 +673,7 @@ onUnmounted(() => {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  z-index: 5;
+  z-index: calc(var(--hf-z-raised) + 4);
 }
 .hr-crosshair {
   width: 8px;

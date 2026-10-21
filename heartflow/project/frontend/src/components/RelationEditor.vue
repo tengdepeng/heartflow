@@ -102,7 +102,7 @@ function removeRelation(id: string) {
   background: rgba(10, 8, 6, 0.75);
   backdrop-filter: blur(8px);
   display: flex; align-items: center; justify-content: center;
-  z-index: 1000;
+  z-index: var(--hf-z-dialog);
 }
 .re-card {
   background: var(--bg-deep);

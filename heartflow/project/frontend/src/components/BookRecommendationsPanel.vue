@@ -201,7 +201,7 @@ onMounted(() => {
 <style scoped>
 .brp {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   width: 100%;
   background: rgba(16, 14, 11, 0.55);
   border: 1px solid rgba(138, 122, 106, 0.15);

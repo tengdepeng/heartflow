@@ -243,7 +243,7 @@ async function handleSave() {
 
 :deep(.room-layout) {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 
 /* ---- 氛围背景 ---- */
@@ -251,7 +251,7 @@ async function handleSave() {
   position: fixed;
   inset: 0;
   pointer-events: none;
-  z-index: 0;
+  z-index: var(--hf-z-base);
 }
 
 .atmos-glow {
@@ -276,7 +276,7 @@ async function handleSave() {
   gap: var(--hf-s-md);
   margin-bottom: var(--hf-s-2xl);
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 
 .section-header-icon {
@@ -312,7 +312,7 @@ async function handleSave() {
 .ce-preamble-section {
   margin-bottom: var(--hf-s-5xl);
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 
 .locked-articles {
@@ -401,7 +401,7 @@ async function handleSave() {
 .ce-editable-section {
   margin-bottom: var(--hf-s-5xl);
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 
 .articles-list {
@@ -582,7 +582,7 @@ async function handleSave() {
 .ce-design-tokens {
   margin-bottom: var(--hf-s-5xl);
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   display: flex;
   flex-direction: column;
   gap: var(--hf-s-lg);
@@ -594,7 +594,7 @@ async function handleSave() {
   justify-content: center;
   padding: var(--hf-s-3xl) 0 0;
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 
 .stylus-btn-save {

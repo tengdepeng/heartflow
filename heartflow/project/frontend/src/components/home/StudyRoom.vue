@@ -428,7 +428,7 @@ onMounted(() => {
   position: fixed;
   inset: 0;
   pointer-events: none;
-  z-index: 0;
+  z-index: var(--hf-z-base);
 }
 
 .atmos-ambient-glow {
@@ -483,7 +483,7 @@ onMounted(() => {
 /* ---- 主内容区 ---- */
 .study-content {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   max-width: 640px;
   margin: 0 auto;
   padding: var(--hf-s-5xl) var(--hf-s-2xl) 100px;
@@ -873,7 +873,7 @@ onMounted(() => {
 
 .crystal-gem {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   font-size: var(--hf-f-2xl);
   line-height: 1;
   color: var(--crystal-color, #f0d5b0);
@@ -1154,7 +1154,7 @@ onMounted(() => {
 .detail-overlay {
   position: fixed;
   inset: 0;
-  z-index: 40;
+  z-index: calc(var(--hf-z-local) + 30);
   display: flex;
   align-items: center;
   justify-content: center;

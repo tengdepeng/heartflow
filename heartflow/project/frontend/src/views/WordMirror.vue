@@ -762,7 +762,7 @@ function analyzeWriting() {
   background: transparent;
   color: var(--text-primary);
 }
-  .wm :deep(.room-layout){position:relative;z-index:1}
+  .wm :deep(.room-layout){position:relative;z-index: var(--hf-z-raised)}
 
 /* 环境辉光 */
 .wm::before {
@@ -774,7 +774,7 @@ function analyzeWriting() {
   height: 60%;
   background: radial-gradient(ellipse, rgba(var(--accent-rgb), 0.06) 0%, transparent 70%);
   pointer-events: none;
-  z-index: 0;
+  z-index: var(--hf-z-base);
 }
 .wm::after {
   content: '';
@@ -785,13 +785,13 @@ function analyzeWriting() {
   height: 50%;
   background: radial-gradient(ellipse, rgba(var(--accent-rgb), 0.04) 0%, transparent 70%);
   pointer-events: none;
-  z-index: 0;
+  z-index: var(--hf-z-base);
 }
 
 /* 所有子元素置于辉光之上 */
 .wm > * {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 
 /* ============== Header 装饰 ============== */
@@ -904,7 +904,7 @@ section h3 {
 }
 .wm-star-word:hover {
   transform: scale(1.3);
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 
 /* ============== 墨色情绪 ============== */

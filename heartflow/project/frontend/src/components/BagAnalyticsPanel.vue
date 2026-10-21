@@ -154,7 +154,7 @@ function snapGrowth() {
 <style scoped>
 .bap {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   margin: var(--hf-s-xl) var(--hf-s-3xl) 0;
   padding: var(--hf-s-lg) var(--hf-s-xl);
   border-radius: var(--hf-r-lg);

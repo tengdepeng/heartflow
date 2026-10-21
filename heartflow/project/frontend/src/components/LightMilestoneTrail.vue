@@ -110,7 +110,7 @@ function shootSnapshot() {
   background: rgba(var(--bg-card-rgb), 0.5);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 .lmt-head {
   display: flex;

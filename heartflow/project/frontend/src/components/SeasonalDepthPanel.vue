@@ -189,7 +189,7 @@ function onRemove(id: string) { emit('remove', id) }
 <style scoped>
 .sdp {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   max-width: 760px;
   margin: var(--hf-s-2xl) auto 0;
   padding: var(--hf-s-xl);

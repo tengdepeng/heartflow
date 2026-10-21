@@ -422,7 +422,7 @@ onBeforeUnmount(() => {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   pointer-events: none;
 }
 .globe3d-empty-icon {
@@ -442,7 +442,7 @@ onBeforeUnmount(() => {
   top: 12px;
   left: 50%;
   transform: translateX(-50%);
-  z-index: 2;
+  z-index: calc(var(--hf-z-raised) + 1);
   display: flex;
   flex-direction: column;
   align-items: center;

@@ -344,7 +344,7 @@ watch(() => route.query.desk, (id) => {
 
 /* ---- 打开的空间 ---- */
 .ds-mask {
-  position: fixed; inset: 0; z-index: 120; display: grid; place-items: center;
+  position: fixed; inset: 0; z-index: calc(var(--hf-z-panel) + 20); display: grid; place-items: center;
   background: rgba(8, 10, 18, .55); backdrop-filter: blur(3px);
 }
 .ds-panel {

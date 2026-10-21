@@ -257,7 +257,7 @@ function duplicate(b: AIPromptTemplate): void {
 .pt-clone { align-self: flex-start; padding: var(--hf-s-xs) var(--hf-s-md); font-size: var(--hf-f-xs); }
 
 .pt-modal-mask {
-  position: fixed; inset: 0; z-index: 200; display: grid; place-items: center;
+  position: fixed; inset: 0; z-index: calc(var(--hf-z-panel) + 100); display: grid; place-items: center;
   background: rgba(8, 6, 5, 0.6);
 }
 .pt-modal {
@@ -288,7 +288,7 @@ function duplicate(b: AIPromptTemplate): void {
 
 .pt-notice {
   position: fixed; left: 50%; bottom: 64px; transform: translateX(-50%);
-  padding: var(--hf-s-sm) var(--hf-s-lg); border-radius: var(--hf-r-pill); font-size: var(--hf-f-sm); z-index: 210;
+  padding: var(--hf-s-sm) var(--hf-s-lg); border-radius: var(--hf-r-pill); font-size: var(--hf-f-sm); z-index: calc(var(--hf-z-panel) + 110);
   background: #211b15; border: 1px solid rgba(212, 165, 116, 0.35);
 }
 .pt-notice--ok { color: #7fd0bb; }

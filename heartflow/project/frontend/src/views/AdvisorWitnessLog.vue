@@ -194,7 +194,7 @@ function handleClear() {
   height: 600px;
   background: radial-gradient(circle, rgba(var(--accent-rgb), 0.06) 0%, transparent 70%);
   pointer-events: none;
-  z-index: 0;
+  z-index: var(--hf-z-base);
 }
 
 /* ---- Header ---- */
@@ -202,7 +202,7 @@ function handleClear() {
   text-align: center;
   margin-bottom: var(--hf-s-2xl);
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 .awl-back-row {
   text-align: left;
@@ -258,7 +258,7 @@ function handleClear() {
 /* ---- Section ---- */
 .awl-section {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   margin-bottom: var(--hf-s-2xl);
 }
 .section-label {
@@ -368,7 +368,7 @@ function handleClear() {
   align-items: center;
   justify-content: center;
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 .dot-focus { background: rgba(200,160,80,0.2); border: 2px solid rgba(200,160,80,0.35); }
 .dot-milestone { background: rgba(200,180,60,0.2); border: 2px solid rgba(200,180,60,0.35); }

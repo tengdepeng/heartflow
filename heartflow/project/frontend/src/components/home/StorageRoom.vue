@@ -212,7 +212,7 @@ onMounted(() => {
   position: fixed;
   inset: 0;
   pointer-events: none;
-  z-index: 0;
+  z-index: var(--hf-z-base);
 }
 
 .atmos-dust-glow {
@@ -241,7 +241,7 @@ onMounted(() => {
 /* ---- 主内容区 ---- */
 .storage-content {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   max-width: 640px;
   margin: 0 auto;
   padding: var(--hf-s-5xl) var(--hf-s-2xl) 100px;
@@ -558,7 +558,7 @@ onMounted(() => {
 .note-overlay {
   position: fixed;
   inset: 0;
-  z-index: 20;
+  z-index: calc(var(--hf-z-local) + 10);
   display: flex;
   align-items: center;
   justify-content: center;

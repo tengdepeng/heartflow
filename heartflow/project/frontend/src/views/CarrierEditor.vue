@@ -535,7 +535,7 @@ onMounted(() => {
   height: 120%;
   background: radial-gradient(ellipse at 50% 20%, rgba(var(--accent-rgb), 0.06) 0%, transparent 60%);
   pointer-events: none;
-  z-index: 0;
+  z-index: var(--hf-z-base);
 }
 
 .ce::after {
@@ -547,13 +547,13 @@ onMounted(() => {
   height: 100%;
   background: radial-gradient(ellipse at 50% 80%, rgba(var(--accent-rgb), 0.04) 0%, transparent 50%);
   pointer-events: none;
-  z-index: 0;
+  z-index: var(--hf-z-base);
 }
 
 /* ---- 概览卡片 ---- */
 .ce-overview {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: var(--hf-s-sm);
@@ -593,7 +593,7 @@ onMounted(() => {
 /* ---- 主体布局 ---- */
 .ce-body {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   display: flex;
   flex-direction: column;
   gap: var(--hf-s-2xl);
@@ -1189,7 +1189,7 @@ onMounted(() => {
 /* ---- 底部载体列表 ---- */
 .ce-carriers {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   margin-top: var(--hf-s-sm);
   padding-top: var(--hf-s-xl);
   border-top: 1px solid rgba(var(--accent-rgb), 0.06);

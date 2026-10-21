@@ -720,7 +720,7 @@ function tierLabel(t: PluginTier): string {
 
 .pm :deep(.room-layout) {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 
 /* Ambient glow pseudo-elements */
@@ -734,7 +734,7 @@ function tierLabel(t: PluginTier): string {
   height: 300px;
   background: radial-gradient(ellipse, rgba(var(--accent-rgb), 0.08) 0%, transparent 70%);
   pointer-events: none;
-  z-index: 0;
+  z-index: var(--hf-z-base);
 }
 
 .pm::after {
@@ -746,14 +746,14 @@ function tierLabel(t: PluginTier): string {
   height: 400px;
   background: radial-gradient(circle, rgba(var(--accent-rgb), 0.05) 0%, transparent 65%);
   pointer-events: none;
-  z-index: 0;
+  z-index: var(--hf-z-base);
 }
 
 
 /* ---- Overview Section ---- */
 .pm-overview-section {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   margin-bottom: var(--hf-s-3xl);
 }
 
@@ -803,7 +803,7 @@ function tierLabel(t: PluginTier): string {
 .pm-section {
   margin-bottom: var(--hf-s-3xl);
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 
 .pm-section-title {

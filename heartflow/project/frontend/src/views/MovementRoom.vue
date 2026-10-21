@@ -292,7 +292,7 @@ onMounted(() => { movement.load() })
   height: 50%;
   background: radial-gradient(ellipse at 30% 50%, rgba(var(--accent-rgb), 0.07) 0%, transparent 65%);
   pointer-events: none;
-  z-index: 0;
+  z-index: var(--hf-z-base);
 }
 .mv::after {
   content: '';
@@ -303,14 +303,14 @@ onMounted(() => { movement.load() })
   height: 40%;
   background: radial-gradient(ellipse at 70% 50%, rgba(var(--accent-rgb), 0.05) 0%, transparent 65%);
   pointer-events: none;
-  z-index: 0;
+  z-index: var(--hf-z-base);
 }
 
 
 /* General section */
 section {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   margin-bottom: var(--hf-s-2xl);
 }
 section h3 {
@@ -741,5 +741,5 @@ section h3 {
 .mv-weekly-bar-fill { width: 60%; max-width: 24px; border-radius: var(--hf-r-xs) var(--hf-r-xs) 0 0; background: linear-gradient(180deg, rgba(var(--accent-rgb), 0.7), rgba(var(--accent-rgb), 0.3)); transition: height 0.3s; min-height: 2px;
 }
 .mv-weekly-bar-label { font-size: var(--hf-f-micro); color: rgba(var(--accent-rgb), 0.35); margin-top: var(--hf-s-xs); }
-:deep(.room-layout){position:relative;z-index:1}
+:deep(.room-layout){position:relative;z-index: var(--hf-z-raised)}
 </style>

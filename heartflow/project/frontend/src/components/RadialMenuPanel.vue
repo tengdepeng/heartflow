@@ -196,7 +196,7 @@ function onAdd() {
   border: 1px solid rgba(212, 163, 90, 0.6);
   background: radial-gradient(circle at 40% 35%, rgba(212, 163, 90, 0.95), rgba(150, 106, 48, 0.95));
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
-  z-index: 2;
+  z-index: calc(var(--hf-z-raised) + 1);
 }
 
 .rdm-fab-glyph { font-size: var(--hf-icon-lg); color: #2a1d10; font-weight: 600; transition: transform 0.35s ease; }

@@ -111,7 +111,7 @@ function selectRoom(id: string) {
   position: fixed;
   bottom: calc(24px + env(safe-area-inset-bottom, 0px));
   right: calc(24px + env(safe-area-inset-right, 0px));
-  z-index: 50;
+  z-index: calc(var(--hf-z-local) + 40);
 }
 
 /* ---- 切换开关 ---- */

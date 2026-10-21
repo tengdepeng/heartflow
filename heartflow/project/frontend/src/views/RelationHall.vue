@@ -1167,7 +1167,7 @@ function savePerson() {
   position: fixed;
   inset: 0;
   pointer-events: none;
-  z-index: 0;
+  z-index: var(--hf-z-base);
   background: transparent;
 }
 
@@ -1238,7 +1238,7 @@ function savePerson() {
    ============================================================ */
 .rh-actions {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   display: flex;
   justify-content: center;
   margin-bottom: var(--hf-s-xl);
@@ -1266,7 +1266,7 @@ function savePerson() {
 /* ---- 联系节奏提醒（INCR-540） ---- */
 .rh-cadence-alert {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   display: flex;
   align-items: center;
   gap: var(--hf-s-sm);
@@ -1291,7 +1291,7 @@ function savePerson() {
 /* ---- 今日触达（INCR-541） ---- */
 .rh-reachout {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   margin-bottom: var(--hf-s-lg);
   padding: var(--hf-s-lg);
   border-radius: var(--hf-r-lg);
@@ -1437,7 +1437,7 @@ function savePerson() {
    ============================================================ */
 .rh-network {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   text-align: center;
   padding: var(--hf-s-xl);
   margin-bottom: var(--hf-s-2xl);
@@ -1487,7 +1487,7 @@ function savePerson() {
   border: 1px solid rgba(var(--accent-rgb), 0.2);
   border-radius: var(--hf-r-sm);
   pointer-events: none;
-  z-index: 10;
+  z-index: var(--hf-z-local);
 }
 
 .nt-name {
@@ -1546,7 +1546,7 @@ function savePerson() {
    ============================================================ */
 .person-grid {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   display: flex;
   flex-direction: column;
   gap: var(--hf-s-sm);
@@ -1879,7 +1879,7 @@ function savePerson() {
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 1000;
+  z-index: var(--hf-z-dialog);
 }
 
 .modal-card {
@@ -2194,7 +2194,7 @@ function savePerson() {
    ============================================================ */
 .rh-tabs {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   display: flex;
   justify-content: center;
   gap: var(--hf-s-xs);
@@ -2245,7 +2245,7 @@ function savePerson() {
    ============================================================ */
 .rh-family-tree {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -2303,7 +2303,7 @@ function savePerson() {
    ============================================================ */
 .rh-memorial {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   display: flex;
   flex-direction: column;
   gap: var(--hf-s-xl);
@@ -2557,7 +2557,7 @@ function savePerson() {
   }
 }
 
-.rh-controls { position: relative; z-index: 1; display: flex; flex-direction: column; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-lg); }
+.rh-controls { position: relative; z-index: var(--hf-z-raised); display: flex; flex-direction: column; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-lg); }
 .rh-control-row { display: flex; gap: var(--hf-s-sm); }
 .rh-search-input { flex: 1; padding: var(--hf-s-sm) var(--hf-s-md); border: 1px solid rgba(var(--accent-rgb), 0.1); border-radius: var(--hf-r-sm); background: var(--card-bg); color: rgba(var(--text-primary-rgb), 0.75); font-size: var(--hf-f-sm); font-family: inherit; outline: none; }
 .rh-search-input:focus { border-color: rgba(var(--accent-rgb), 0.25); }
@@ -2699,7 +2699,7 @@ function savePerson() {
     padding: var(--hf-s-md);
   }
 }
-:deep(.room-layout){position:relative;z-index:1}
+:deep(.room-layout){position:relative;z-index: var(--hf-z-raised)}
 
 /* ============================================================
    低摩擦速记（INCR-548）
@@ -2708,7 +2708,7 @@ function savePerson() {
   position: fixed;
   right: 24px;
   bottom: 24px;
-  z-index: 900;
+  z-index: calc(var(--hf-z-dialog) - 100);
   display: inline-flex;
   align-items: center;
   gap: var(--hf-s-xs);

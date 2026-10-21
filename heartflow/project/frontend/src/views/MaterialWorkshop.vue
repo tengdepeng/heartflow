@@ -827,7 +827,7 @@ function handleSelectMetaphor(type: MetaphorType) {
   position: fixed;
   inset: 0;
   pointer-events: none;
-  z-index: 0;
+  z-index: var(--hf-z-base);
   overflow: hidden;
 }
 
@@ -921,7 +921,7 @@ function handleSelectMetaphor(type: MetaphorType) {
   position: fixed;
   inset: 0;
   pointer-events: none;
-  z-index: 0;
+  z-index: var(--hf-z-base);
   overflow: hidden;
 }
 
@@ -1028,7 +1028,7 @@ function handleSelectMetaphor(type: MetaphorType) {
 /* ---- Section ---- */
 .mw-section {
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 
 .section-label {
@@ -1694,7 +1694,7 @@ function handleSelectMetaphor(type: MetaphorType) {
 .mw-colophon {
   text-align: center;
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   margin-top: var(--hf-s-sm);
 }
 

@@ -117,7 +117,7 @@ onUnmounted(() => {
   position: fixed;
   right: 18px;
   bottom: 18px;
-  z-index: 9000;
+  z-index: calc(var(--hf-z-overlay) + 7000);
   display: flex;
   flex-direction: column;
   gap: var(--hf-s-sm);

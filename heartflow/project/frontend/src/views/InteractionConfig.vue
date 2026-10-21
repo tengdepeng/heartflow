@@ -454,7 +454,7 @@ function saveRule() {
   width: 40%;
   height: 100%;
   pointer-events: none;
-  z-index: 0;
+  z-index: var(--hf-z-base);
 }
 
 .interaction-config::before {
@@ -472,7 +472,7 @@ function saveRule() {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  z-index: 0;
+  z-index: var(--hf-z-base);
 }
 
 .ic-glow {
@@ -489,7 +489,7 @@ function saveRule() {
 
 /* ---- 装饰性顶部 ---- */
 .header-ornament {
-  position: relative; z-index: 1;
+  position: relative; z-index: var(--hf-z-raised);
   display: flex; align-items: center; justify-content: center;
   gap: var(--hf-s-md); padding: var(--hf-s-4xl) var(--hf-s-3xl) 0;
 }
@@ -502,13 +502,13 @@ function saveRule() {
 .orn-diamond { font-size: var(--hf-f-micro); color: rgba(var(--accent-rgb), 0.4); }
 
 .header-kicker {
-  position: relative; z-index: 1;
+  position: relative; z-index: var(--hf-z-raised);
   text-align: center; font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.3); letter-spacing: 4px; margin-top: var(--hf-s-sm);
 }
 
 .ic-title {
-  position: relative; z-index: 1;
+  position: relative; z-index: var(--hf-z-raised);
   text-align: center; font-family: var(--font-heading-en);
   font-size: var(--hf-f-3xl); font-weight: 400;
   color: rgba(var(--accent-rgb), 0.75); letter-spacing: 6px; margin-top: var(--hf-s-xs);
@@ -516,7 +516,7 @@ function saveRule() {
 
 /* ---- 概览卡片 ---- */
 .overview-cards {
-  position: relative; z-index: 1;
+  position: relative; z-index: var(--hf-z-raised);
   display: flex; justify-content: center; gap: var(--hf-s-lg); padding: var(--hf-s-xl) var(--hf-s-3xl) 0;
 }
 
@@ -531,7 +531,7 @@ function saveRule() {
 
 /* ---- 顶栏 ---- */
 .ic-header {
-  position: relative; z-index: 1;
+  position: relative; z-index: var(--hf-z-raised);
   padding: var(--hf-s-lg) var(--hf-s-3xl); flex-shrink: 0;
 }
 
@@ -589,7 +589,7 @@ function saveRule() {
 
 /* ---- 配置列表 ---- */
 .config-list {
-  position: relative; z-index: 1;
+  position: relative; z-index: var(--hf-z-raised);
   flex: 1; overflow-y: auto; padding: 0 var(--hf-s-3xl) var(--hf-s-4xl);
   display: flex; flex-direction: column; gap: var(--hf-s-md);
 }
@@ -669,7 +669,7 @@ function saveRule() {
 
 /* ---- 弹窗 ---- */
 .modal-overlay {
-  position: fixed; inset: 0; z-index: 1000;
+  position: fixed; inset: 0; z-index: var(--hf-z-dialog);
   background: rgba(0,0,0,0.7); backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   display: flex; align-items: center; justify-content: center;
