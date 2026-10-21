@@ -336,7 +336,7 @@ function removeWish(id: string) {
   font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 
 .wlp-btn:hover:not(:disabled) {
@@ -452,7 +452,7 @@ function removeWish(id: string) {
   height: 100%;
   border-radius: var(--hf-r-hair);
   background: linear-gradient(90deg, rgba(var(--accent-rgb), 0.5), var(--accent));
-  transition: width 0.3s;
+  transition: width var(--hf-motion-xl);
 }
 
 .wlp-habit-progress {
@@ -497,7 +497,7 @@ function removeWish(id: string) {
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 
 .wlp-mini:hover {

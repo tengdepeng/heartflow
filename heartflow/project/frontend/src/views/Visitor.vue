@@ -312,7 +312,7 @@ onMounted(() => {
 .vs-num { max-width: 90px; }
 .vs-select { padding: var(--hf-s-sm) var(--hf-s-sm); border-radius: var(--hf-r-sm); border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.04); color: var(--text-high, rgba(232, 224, 216, 0.88)); font-size: var(--hf-f-xs); font-family: inherit; outline: none; }
 .vs-check { display: flex; align-items: center; gap: var(--hf-s-xs); font-size: var(--hf-f-xs); color: rgba(232, 221, 208, 0.6); }
-.vs-btn { padding: var(--hf-s-sm) var(--hf-s-lg); border-radius: var(--hf-r-sm); border: 1px solid rgba(var(--accent-rgb), 0.3); background: rgba(var(--accent-rgb), 0.1); color: var(--accent, #d4a574); font-size: var(--hf-f-xs); font-family: inherit; cursor: pointer; transition: all 0.2s; }
+.vs-btn { padding: var(--hf-s-sm) var(--hf-s-lg); border-radius: var(--hf-r-sm); border: 1px solid rgba(var(--accent-rgb), 0.3); background: rgba(var(--accent-rgb), 0.1); color: var(--accent, #d4a574); font-size: var(--hf-f-xs); font-family: inherit; cursor: pointer; transition: all var(--hf-motion-md); }
 .vs-btn:hover:not(:disabled) { background: rgba(var(--accent-rgb), 0.18); border-color: rgba(var(--accent-rgb), 0.5); }
 .vs-btn:disabled { opacity: 0.35; cursor: not-allowed; }
 .vs-btn--ghost { background: transparent; border-color: rgba(255,255,255,0.15); color: rgba(232, 221, 208, 0.6); }

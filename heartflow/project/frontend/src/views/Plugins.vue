@@ -318,7 +318,7 @@ function uninstall(id: string) {
   padding: var(--hf-s-lg) var(--hf-s-md);
   text-align: center;
   backdrop-filter: blur(4px);
-  transition: border-color 0.3s;
+  transition: border-color var(--hf-motion-xl);
 }
 
 .pl-overview-card:hover {
@@ -374,7 +374,7 @@ function uninstall(id: string) {
   background: var(--bg-surface);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   border-radius: var(--hf-r-md);
-  transition: all 0.3s;
+  transition: all var(--hf-motion-xl);
   position: relative;
   overflow: hidden;
 }
@@ -583,7 +583,7 @@ function uninstall(id: string) {
   color: rgba(239, 154, 154, 0.8);
   cursor: pointer;
   font-family: inherit;
-  transition: all 0.25s;
+  transition: all var(--hf-motion-lg);
 
   min-height: var(--hf-ctrl-mini);
 }
@@ -634,7 +634,7 @@ function uninstall(id: string) {
   cursor: pointer;
   padding: 0;
   flex-shrink: 0;
-  transition: all 0.25s;
+  transition: all var(--hf-motion-lg);
 
   min-height: var(--hf-ctrl-mini);
   min-width: 24px;
@@ -649,7 +649,7 @@ function uninstall(id: string) {
   height: 14px;
   border-radius: 50%;
   background: rgba(232, 221, 208, 0.55);
-  transition: all 0.25s;
+  transition: all var(--hf-motion-lg);
 }
 
 .perm-switch.on {
@@ -710,7 +710,7 @@ function uninstall(id: string) {
   color: rgba(232, 221, 208, 0.55);
   cursor: pointer;
   font-family: inherit;
-  transition: all 0.3s;
+  transition: all var(--hf-motion-xl);
 }
 
 .pl-btn-toggle:hover {
@@ -737,7 +737,7 @@ function uninstall(id: string) {
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.3s;
+  transition: all var(--hf-motion-xl);
 }
 
 .pl-btn-uninstall:hover {

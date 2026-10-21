@@ -497,7 +497,7 @@ onMounted(async () => {
   color: var(--text-primary, #e8e0d8);
   font-size: var(--hf-f-sm);
   cursor: pointer;
-  transition: background 0.15s ease, border-color 0.15s ease;
+  transition: background var(--hf-motion-sm) ease, border-color var(--hf-motion-sm) ease;
   white-space: nowrap;
 }
 

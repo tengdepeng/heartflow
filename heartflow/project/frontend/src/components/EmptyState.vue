@@ -109,10 +109,10 @@ function onCta() {
   font-size: var(--hf-f-base);
   cursor: pointer;
   transition:
-    background-color calc(0.18s / var(--hf-animate-speed, 1)) ease,
-    border-color calc(0.18s / var(--hf-animate-speed, 1)) ease,
-    box-shadow calc(0.18s / var(--hf-animate-speed, 1)) ease,
-    transform calc(0.18s / var(--hf-animate-speed, 1)) ease;
+    background-color calc(calc(var(--hf-motion-md) - 20ms) / var(--hf-animate-speed, 1)) ease,
+    border-color calc(calc(var(--hf-motion-md) - 20ms) / var(--hf-animate-speed, 1)) ease,
+    box-shadow calc(calc(var(--hf-motion-md) - 20ms) / var(--hf-animate-speed, 1)) ease,
+    transform calc(calc(var(--hf-motion-md) - 20ms) / var(--hf-animate-speed, 1)) ease;
 }
 @media (hover: hover) {
   .hf-empty__cta:hover:not(:disabled) {

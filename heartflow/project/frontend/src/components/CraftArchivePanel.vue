@@ -292,7 +292,7 @@ function pct(v: number): string {
 .cap-row-fill {
   height: 100%;
   border-radius: var(--hf-r-pill);
-  transition: width 0.3s ease;
+  transition: width var(--hf-motion-xl) ease;
 }
 .cap-row-num {
   font-size: var(--hf-f-xs);

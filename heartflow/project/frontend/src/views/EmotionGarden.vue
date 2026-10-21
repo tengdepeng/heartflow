@@ -1979,10 +1979,10 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .sp-btn:hover { background: rgba(43, 108, 176, 0.2); }
-.safety-fade-enter-active, .safety-fade-leave-active { transition: opacity 0.6s ease; }
+.safety-fade-enter-active, .safety-fade-leave-active { transition: opacity var(--hf-motion-3xl) ease; }
 .safety-fade-enter-from, .safety-fade-leave-to { opacity: 0; }
 
 .overview-card {
@@ -1993,7 +1993,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   display: flex;
   flex-direction: column;
   gap: var(--hf-s-xs);
-  transition: all 0.25s ease, box-shadow 30s ease;
+  transition: all var(--hf-motion-lg) ease, box-shadow 30s ease;
   position: relative;
   overflow: hidden;
 }
@@ -2055,7 +2055,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   border-radius: var(--hf-r-lg);
   background: rgba(var(--bg-card-rgb), 0.3);
   border: 1px solid rgba(var(--accent-rgb), 0.06);
-  transition: border-color 0.2s, background 0.2s, box-shadow 30s ease;
+  transition: border-color var(--hf-motion-md), background var(--hf-motion-md), box-shadow 30s ease;
 }
 .stat-box:hover {
   background: rgba(55, 48, 40, 0.4);
@@ -2098,7 +2098,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s, box-shadow 0.2s;
+  transition: all var(--hf-motion-md), box-shadow var(--hf-motion-md);
 }
 .filter-pill:hover {
   background: rgba(55, 48, 40, 0.5);
@@ -2135,7 +2135,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   color: var(--text-dim);
   cursor: pointer;
   font-family: inherit;
-  transition: all 0.25s, box-shadow 30s ease;
+  transition: all var(--hf-motion-lg), box-shadow 30s ease;
   position: relative;
   overflow: hidden;
 }
@@ -2146,7 +2146,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   border-radius: var(--hf-r-md);
   background: radial-gradient(ellipse at 50% 0%, rgba(245, 201, 74, 0.02), transparent 60%);
   opacity: 0;
-  transition: opacity 0.25s;
+  transition: opacity var(--hf-motion-lg);
   pointer-events: none;
 }
 .emo-btn:hover {
@@ -2197,7 +2197,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   cursor: pointer;
   padding: 0;
   font-family: inherit;
-  transition: all 0.2s, box-shadow 0.2s;
+  transition: all var(--hf-motion-md), box-shadow var(--hf-motion-md);
 }
 .intensity-btn:hover {
   background: rgba(55, 48, 40, 0.5);
@@ -2213,7 +2213,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
 .intensity-dot {
   border-radius: 50%;
   background: rgba(var(--text-primary-rgb), 0.25);
-  transition: background 0.2s, transform 0.2s;
+  transition: background var(--hf-motion-md), transform var(--hf-motion-md);
 }
 .intensity-btn.active .intensity-dot {
   background: var(--intensity-color, rgba(var(--accent-rgb), 0.7));
@@ -2255,7 +2255,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   cursor: pointer;
   padding: 0;
   font-family: inherit;
-  transition: all 0.2s, box-shadow 0.2s;
+  transition: all var(--hf-motion-md), box-shadow var(--hf-motion-md);
 }
 .weather-btn:hover {
   background: rgba(55, 48, 40, 0.5);
@@ -2287,7 +2287,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   font-size: var(--hf-f-sm);
   font-family: inherit;
   outline: none;
-  transition: border-color 0.2s, box-shadow 0.2s;
+  transition: border-color var(--hf-motion-md), box-shadow var(--hf-motion-md);
 }
 .note-input:focus {
   border-color: rgba(var(--accent-rgb), 0.25);
@@ -2306,7 +2306,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   font-weight: 500;
   font-family: inherit;
   cursor: pointer;
-  transition: opacity 0.25s, transform 0.15s, box-shadow 0.25s;
+  transition: opacity var(--hf-motion-lg), transform var(--hf-motion-sm), box-shadow var(--hf-motion-lg);
   box-shadow: 0 0 8px rgba(0,0,0,0.2);
 }
 .plant-btn:hover {
@@ -2338,7 +2338,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
 .preview-note {
   color: var(--text-secondary);
   font-style: italic;
-  transition: opacity 0.3s;
+  transition: opacity var(--hf-motion-xl);
 }
 .preview-weather {
   padding: var(--hf-s-xxs) var(--hf-s-sm);
@@ -2441,7 +2441,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   background: rgba(var(--bg-card-rgb), 0.35);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
   backdrop-filter: blur(6px);
-  transition: border-color 0.3s, box-shadow 0.3s;
+  transition: border-color var(--hf-motion-xl), box-shadow var(--hf-motion-xl);
 }
 .env-item:hover {
   border-color: rgba(var(--accent-rgb), 0.2);
@@ -2466,7 +2466,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   justify-content: center;
   cursor: pointer;
   font-family: inherit;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
   padding: 0;
 }
 .env-btn:hover {
@@ -2503,7 +2503,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
 .env-status-fill {
   height: 100%;
   border-radius: var(--hf-r-pill);
-  transition: width 0.5s ease, background 0.5s ease;
+  transition: width calc(var(--hf-motion-2xl) + 100ms) ease, background calc(var(--hf-motion-2xl) + 100ms) ease;
 }
 .env-status-text {
   font-size: var(--hf-f-xs);
@@ -2689,14 +2689,14 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   flex-direction: column;
   justify-content: flex-end;
   overflow: hidden;
-  transition: height 0.4s ease;
+  transition: height var(--hf-motion-2xl) ease;
   min-height: 2px;
   box-shadow: 0 0 6px rgba(var(--accent-rgb), 0.03);
 }
 .trend-bar-segment {
   width: 100%;
   border-radius: 0;
-  transition: height 0.3s ease, opacity 0.3s ease;
+  transition: height var(--hf-motion-xl) ease, opacity var(--hf-motion-xl) ease;
   opacity: 0.75;
 }
 .trend-bar-segment:first-child {
@@ -2757,7 +2757,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   font-size: var(--hf-f-md);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .cal-nav-btn:hover {
   background: rgba(55, 48, 40, 0.5);
@@ -2793,7 +2793,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   font-size: var(--hf-f-xs);
   color: var(--text-secondary);
   position: relative;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .cal-day-empty {
   visibility: hidden;
@@ -2843,7 +2843,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .export-btn:hover {
   background: rgba(55, 48, 40, 0.5);
@@ -2883,7 +2883,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .export-close-btn:hover {
   background: rgba(var(--bg-card-rgb), 0.5);
@@ -2922,7 +2922,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   background: radial-gradient(circle, rgba(var(--accent-rgb), 0.06) 0%, transparent 65%);
   pointer-events: none;
   z-index: var(--hf-z-base);
-  transition: opacity 0.5s, transform 0.5s, background 0.5s;
+  transition: opacity calc(var(--hf-motion-2xl) + 100ms), transform calc(var(--hf-motion-2xl) + 100ms), background calc(var(--hf-motion-2xl) + 100ms);
 }
 .flower-item:hover::before {
   opacity: 0.8;
@@ -2942,7 +2942,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   pointer-events: none;
   z-index: var(--hf-z-base);
   opacity: 0;
-  transition: opacity 0.6s ease;
+  transition: opacity var(--hf-motion-3xl) ease;
 }
 .flower-item:hover::after {
   opacity: 1;
@@ -2965,7 +2965,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   justify-content: center;
   cursor: pointer;
   opacity: 0;
-  transition: opacity 0.2s, background 0.2s;
+  transition: opacity var(--hf-motion-md), background var(--hf-motion-md);
   padding: 0;
   backdrop-filter: blur(4px);
 }
@@ -2998,7 +2998,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   color: var(--text-medium);
   font-size: var(--hf-f-xs);
   cursor: pointer;
-  transition: all 0.25s ease;
+  transition: all var(--hf-motion-lg) ease;
   font-family: var(--font-body-zh);
 }
 .toggle-btn:hover {
@@ -3049,7 +3049,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   padding: var(--hf-s-lg) var(--hf-s-xl);
   position: relative;
   min-height: 100px;
-  transition: background 0.5s ease;
+  transition: background calc(var(--hf-motion-2xl) + 100ms) ease;
   z-index: var(--hf-z-raised);
 }
 .gh-zone-sun {
@@ -3150,7 +3150,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   animation: zf-breathe 3s ease-in-out infinite;
   animation-delay: var(--delay);
   box-shadow: 0 0 6px var(--color);
-  transition: transform 0.2s ease;
+  transition: transform var(--hf-motion-md) ease;
 }
 .zf-item:hover .zf-dot {
   transform: scale(1.8);
@@ -3168,7 +3168,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
    ============================================================ */
 .export-fade-enter-active,
 .export-fade-leave-active {
-  transition: opacity 0.25s ease, transform 0.25s ease;
+  transition: opacity var(--hf-motion-lg) ease, transform var(--hf-motion-lg) ease;
 }
 .export-fade-enter-from,
 .export-fade-leave-to {
@@ -3271,10 +3271,10 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
 }
 
 .care-fade-enter-active {
-  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: all calc(var(--hf-motion-2xl) + 100ms) cubic-bezier(0.16, 1, 0.3, 1);
 }
 .care-fade-leave-active {
-  transition: all 0.4s ease-in;
+  transition: all var(--hf-motion-2xl) ease-in;
 }
 .care-fade-enter-from {
   opacity: 0;
@@ -3332,7 +3332,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
   margin-top: var(--hf-s-xxs);
 }
 
@@ -3384,7 +3384,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s, box-shadow 0.2s;
+  transition: all var(--hf-motion-md), box-shadow var(--hf-motion-md);
 }
 .activity-btn:hover {
   background: rgba(55, 48, 40, 0.5);
@@ -3452,7 +3452,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .fine-word-btn:hover {
   background: rgba(var(--accent-rgb), 0.12);
@@ -3488,7 +3488,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s, box-shadow 0.2s;
+  transition: all var(--hf-motion-md), box-shadow var(--hf-motion-md);
 }
 .body-btn:hover {
   background: rgba(55, 48, 40, 0.5);
@@ -3666,7 +3666,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .fa-btn:hover { background: rgba(212, 165, 116, 0.2); }
 
@@ -3681,7 +3681,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.08);
   color: var(--fg-muted, #9a9a9a); font-size: var(--hf-f-sm);
-  cursor: pointer; transition: all 0.2s;
+  cursor: pointer; transition: all var(--hf-motion-md);
 }
 .sc-entry:hover { background: rgba(255, 255, 255, 0.08); color: var(--fg, #c4c4c4); }
 .sc-entry-icon { font-size: var(--hf-icon-sm); }
@@ -3703,7 +3703,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.08);
   color: var(--fg-muted, #8a8a8a); font-size: var(--hf-f-xs);
-  cursor: pointer; transition: all 0.15s;
+  cursor: pointer; transition: all var(--hf-motion-sm);
 }
 .sc-opt:hover { background: rgba(255, 255, 255, 0.08); color: var(--fg, #c4c4c4); }
 .sc-opt.is-sel { background: rgba(212, 165, 116, 0.18); border-color: rgba(212, 165, 116, 0.4); color: #e0c89a; }
@@ -3908,7 +3908,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .yp-toggle:hover { background: rgba(55, 48, 40, 0.5); color: var(--text-bright); }
 .yp-summary {
@@ -3958,7 +3958,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
 .yp-pixel {
   aspect-ratio: 1;
   border-radius: var(--hf-r-hair);
-  transition: transform 0.15s ease;
+  transition: transform var(--hf-motion-sm) ease;
 }
 .yp-pixel:hover { transform: scale(1.3); }
 .yp-legend {

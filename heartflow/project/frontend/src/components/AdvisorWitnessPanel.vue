@@ -136,7 +136,7 @@ onMounted(() => {
 .awp-input { flex: 1; padding: var(--hf-s-sm) var(--hf-s-md); border-radius: var(--hf-r-sm); border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.04); color: var(--text-high, rgba(232, 224, 216, 0.88)); font-size: var(--hf-f-xs); font-family: inherit; outline: none; }
 .awp-input:focus { border-color: rgba(var(--accent-rgb), 0.4); }
 .awp-input::placeholder { color: rgba(232, 221, 208, 0.35); }
-.awp-add-btn { padding: var(--hf-s-sm) var(--hf-s-lg); border-radius: var(--hf-r-sm); border: 1px solid rgba(var(--accent-rgb), 0.3); background: rgba(var(--accent-rgb), 0.1); color: var(--accent, #d4a574); font-size: var(--hf-f-xs); font-family: inherit; cursor: pointer; transition: all 0.2s; }
+.awp-add-btn { padding: var(--hf-s-sm) var(--hf-s-lg); border-radius: var(--hf-r-sm); border: 1px solid rgba(var(--accent-rgb), 0.3); background: rgba(var(--accent-rgb), 0.1); color: var(--accent, #d4a574); font-size: var(--hf-f-xs); font-family: inherit; cursor: pointer; transition: all var(--hf-motion-md); }
 .awp-add-btn:hover:not(:disabled) { background: rgba(var(--accent-rgb), 0.18); border-color: rgba(var(--accent-rgb), 0.5); }
 .awp-add-btn:disabled { opacity: 0.35; cursor: not-allowed; }
 
@@ -146,7 +146,7 @@ onMounted(() => {
 .awp-stat span { font-size: var(--hf-f-micro); color: rgba(232, 221, 208, 0.4); }
 
 .awp-list { display: flex; flex-direction: column; gap: var(--hf-s-sm); }
-.awp-item { padding: var(--hf-s-md) var(--hf-s-md); border-radius: var(--hf-r-md); background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.05); cursor: pointer; transition: all 0.2s; }
+.awp-item { padding: var(--hf-s-md) var(--hf-s-md); border-radius: var(--hf-r-md); background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.05); cursor: pointer; transition: all var(--hf-motion-md); }
 .awp-item:hover { border-color: rgba(var(--accent-rgb), 0.25); }
 .awp-item.unviewed { border-left: 2px solid #f0c040; }
 .awp-item-head { display: flex; align-items: center; gap: var(--hf-s-sm); flex-wrap: wrap; margin-bottom: var(--hf-s-xs); }

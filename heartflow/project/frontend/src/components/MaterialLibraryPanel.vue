@@ -413,7 +413,7 @@ onMounted(() => {
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.25s ease;
+  transition: all var(--hf-motion-lg) ease;
 }
 
 .mlp-chip:hover {
@@ -478,7 +478,7 @@ onMounted(() => {
   font-size: var(--hf-f-sm);
   font-family: inherit;
   outline: none;
-  transition: all 0.25s ease;
+  transition: all var(--hf-motion-lg) ease;
 }
 
 .form-input::placeholder {
@@ -547,7 +547,7 @@ onMounted(() => {
   border-radius: var(--hf-r-md);
   background: var(--mw-surface);
   border: 1px solid var(--mw-border, rgba(var(--accent-rgb), 0.08));
-  transition: all 0.25s ease;
+  transition: all var(--hf-motion-lg) ease;
 }
 
 .mlp-card:hover {
@@ -615,7 +615,7 @@ onMounted(() => {
   background: transparent;
   color: var(--text-muted, rgba(232, 224, 216, 0.44));
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all var(--hf-motion-md) ease;
 }
 
 .mlp-icon-btn:hover {
@@ -671,7 +671,7 @@ onMounted(() => {
   font-family: inherit;
   cursor: pointer;
   white-space: nowrap;
-  transition: all 0.25s ease;
+  transition: all var(--hf-motion-lg) ease;
 }
 
 .mlp-btn:hover {

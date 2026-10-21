@@ -253,7 +253,7 @@ const ariaScores = computed(() => dims.value.map((d) => `${d.label} ${current.va
   background: transparent;
   color: rgba(var(--accent-rgb), 0.55);
   cursor: pointer;
-  transition: background 0.15s ease, color 0.15s ease;
+  transition: background var(--hf-motion-sm) ease, color var(--hf-motion-sm) ease;
 }
 
 .wol-ghost:hover,

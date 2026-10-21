@@ -109,9 +109,9 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKey))
   cursor: pointer;
   border-radius: var(--radius-md, 10px);
   transition:
-    background-color calc(0.18s / var(--hf-animate-speed, 1)) ease,
-    color calc(0.18s / var(--hf-animate-speed, 1)) ease,
-    transform calc(0.18s / var(--hf-animate-speed, 1)) ease;
+    background-color calc(calc(var(--hf-motion-md) - 20ms) / var(--hf-animate-speed, 1)) ease,
+    color calc(calc(var(--hf-motion-md) - 20ms) / var(--hf-animate-speed, 1)) ease,
+    transform calc(calc(var(--hf-motion-md) - 20ms) / var(--hf-animate-speed, 1)) ease;
 }
 @media (hover: hover) {
   .hf-modal__close:hover {
@@ -144,7 +144,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKey))
    内层面板用 modal-pop 弹入，终态 transform:none（不为后代创建 containing block） */
 .hf-modal-enter-active,
 .hf-modal-leave-active {
-  transition: opacity calc(0.26s / var(--hf-animate-speed, 1)) ease;
+  transition: opacity calc(calc(var(--hf-motion-lg) + 10ms) / var(--hf-animate-speed, 1)) ease;
 }
 .hf-modal-enter-from,
 .hf-modal-leave-to {
@@ -163,7 +163,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKey))
 /* 减少动态：仅淡入淡出，取消缩放 */
 @media (prefers-reduced-motion: reduce) {
   .hf-modal-enter-active,
-  .hf-modal-leave-active { transition: opacity 0.2s ease; }
+  .hf-modal-leave-active { transition: opacity var(--hf-motion-md) ease; }
   .hf-modal-enter-active .hf-modal,
   .hf-modal-leave-active .hf-modal { animation: none; }
 }

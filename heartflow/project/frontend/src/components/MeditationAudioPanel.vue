@@ -346,7 +346,7 @@ watch(recommendedId, (id) => {
   cursor: pointer;
   text-align: left;
   position: relative;
-  transition: all 0.15s;
+  transition: all var(--hf-motion-sm);
 }
 .sound-item:hover { background: rgba(99, 102, 241, 0.08); }
 .sound-item.active { background: rgba(99, 102, 241, 0.15); border-color: rgba(99,102,241,0.4); }
@@ -400,7 +400,7 @@ watch(recommendedId, (id) => {
   border: 1px dashed rgba(200, 200, 255, 0.25);
   border-radius: var(--hf-r-md);
   cursor: pointer;
-  transition: background 0.2s, border-color 0.2s;
+  transition: background var(--hf-motion-md), border-color var(--hf-motion-md);
   text-align: center;
 }
 .custom-upload-btn:hover {
@@ -443,7 +443,7 @@ watch(recommendedId, (id) => {
   background: rgba(255, 255, 255, 0.03);
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(255, 255, 255, 0.07);
-  transition: background 0.15s, border-color 0.15s;
+  transition: background var(--hf-motion-sm), border-color var(--hf-motion-sm);
 }
 .custom-item.playing {
   background: rgba(200, 200, 255, 0.08);
@@ -459,7 +459,7 @@ watch(recommendedId, (id) => {
   font-size: 0.72rem;
   cursor: pointer;
   flex-shrink: 0;
-  transition: background 0.15s;
+  transition: background var(--hf-motion-sm);
 }
 .custom-play-btn:hover { background: rgba(255, 255, 255, 0.15); }
 .custom-item-body { flex: 1; min-width: 0; }
@@ -486,7 +486,7 @@ watch(recommendedId, (id) => {
   font-size: 1rem;
   cursor: pointer;
   flex-shrink: 0;
-  transition: color 0.15s;
+  transition: color var(--hf-motion-sm);
 }
 .custom-del-btn:hover { color: #e88; }
 .custom-empty {

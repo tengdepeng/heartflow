@@ -495,7 +495,7 @@ async function toggleRoomShortcut(entry: { room: RoomNode; config: RoomConfig })
   border: 1px solid rgba(138, 138, 138, 0.1);
   background: rgba(255, 255, 255, 0.02);
   backdrop-filter: blur(2px);
-  transition: border-color 0.3s, box-shadow 0.3s;
+  transition: border-color var(--hf-motion-xl), box-shadow var(--hf-motion-xl);
 }
 
 .rm-overview-card:hover {
@@ -542,7 +542,7 @@ async function toggleRoomShortcut(entry: { room: RoomNode; config: RoomConfig })
   border: 1px solid rgba(138, 138, 138, 0.1);
   background: rgba(255, 255, 255, 0.02);
   backdrop-filter: blur(2px);
-  transition: border-color 0.3s;
+  transition: border-color var(--hf-motion-xl);
 }
 
 .rm-search:focus-within {
@@ -580,7 +580,7 @@ async function toggleRoomShortcut(entry: { room: RoomNode; config: RoomConfig })
   font-size: var(--hf-f-base);
   padding: var(--hf-s-xxs) var(--hf-s-xs);
   border-radius: var(--hf-r-xs);
-  transition: color 0.2s, background 0.2s;
+  transition: color var(--hf-motion-md), background var(--hf-motion-md);
 
   min-height: var(--hf-ctrl-mini);
 }
@@ -667,7 +667,7 @@ async function toggleRoomShortcut(entry: { room: RoomNode; config: RoomConfig })
   backdrop-filter: blur(2px);
   margin-bottom: var(--hf-s-sm);
   overflow: hidden;
-  transition: border-color 0.3s, box-shadow 0.3s;
+  transition: border-color var(--hf-motion-xl), box-shadow var(--hf-motion-xl);
 }
 
 .rm-room-card:hover {
@@ -686,7 +686,7 @@ async function toggleRoomShortcut(entry: { room: RoomNode; config: RoomConfig })
   padding: var(--hf-s-md) var(--hf-s-lg);
   cursor: pointer;
   user-select: none;
-  transition: background 0.2s;
+  transition: background var(--hf-motion-md);
 }
 
 .rm-room-header:hover {
@@ -782,7 +782,7 @@ async function toggleRoomShortcut(entry: { room: RoomNode; config: RoomConfig })
   font-size: var(--hf-f-xs);
   line-height: 1;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 
   min-height: 24px;
   min-width: 24px;
@@ -824,7 +824,7 @@ async function toggleRoomShortcut(entry: { room: RoomNode; config: RoomConfig })
   inset: 0;
   border-radius: var(--hf-r-pill);
   background: rgba(255, 255, 255, 0.1);
-  transition: background 0.25s;
+  transition: background var(--hf-motion-lg);
 }
 
 .rm-toggle-slider::before {
@@ -836,7 +836,7 @@ async function toggleRoomShortcut(entry: { room: RoomNode; config: RoomConfig })
   height: 18px;
   border-radius: 50%;
   background: var(--text-primary);
-  transition: transform 0.25s, background 0.25s;
+  transition: transform var(--hf-motion-lg), background var(--hf-motion-lg);
 }
 
 .rm-toggle input:checked + .rm-toggle-slider {
@@ -885,7 +885,7 @@ async function toggleRoomShortcut(entry: { room: RoomNode; config: RoomConfig })
   font-family: inherit;
   color: var(--text-primary, #e8e0d8);
   outline: none;
-  transition: border-color 0.2s;
+  transition: border-color var(--hf-motion-md);
   box-sizing: border-box;
 }
 
@@ -961,7 +961,7 @@ async function toggleRoomShortcut(entry: { room: RoomNode; config: RoomConfig })
   color: inherit;
   font-size: var(--hf-f-sm);
   cursor: pointer;
-  transition: background 0.14s ease, border-color 0.14s ease;
+  transition: background calc(var(--hf-motion-sm) - 10ms) ease, border-color calc(var(--hf-motion-sm) - 10ms) ease;
 }
 .rm-detail-pin-btn:hover {
   background: rgba(255, 255, 255, 0.12);
@@ -1036,7 +1036,7 @@ async function toggleRoomShortcut(entry: { room: RoomNode; config: RoomConfig })
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: background 0.2s, border-color 0.2s, opacity 0.2s;
+  transition: background var(--hf-motion-md), border-color var(--hf-motion-md), opacity var(--hf-motion-md);
 }
 
 .rm-lock-btn:hover:not(:disabled) {
@@ -1083,7 +1083,7 @@ async function toggleRoomShortcut(entry: { room: RoomNode; config: RoomConfig })
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: background 0.25s, border-color 0.25s, transform 0.2s;
+  transition: background var(--hf-motion-lg), border-color var(--hf-motion-lg), transform var(--hf-motion-md);
 }
 
 .rm-reset-btn:hover {

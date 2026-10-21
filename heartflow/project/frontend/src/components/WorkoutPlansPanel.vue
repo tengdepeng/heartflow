@@ -182,7 +182,7 @@ function difficultyLabel(d: string) {
 .wpp-btn {
   padding: var(--hf-s-xs) var(--hf-s-md); border-radius: var(--hf-r-sm); border: 1px solid rgba(var(--accent-rgb), 0.3);
   background: rgba(var(--accent-rgb), 0.12); color: #e3c08a; font-size: var(--hf-f-xs); font-family: inherit;
-  cursor: pointer; transition: all 0.2s;
+  cursor: pointer; transition: all var(--hf-motion-md);
 }
 .wpp-btn:hover { background: rgba(var(--accent-rgb), 0.2); }
 .wpp-btn:disabled { opacity: 0.35; cursor: not-allowed; }

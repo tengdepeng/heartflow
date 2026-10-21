@@ -200,7 +200,7 @@ onMounted(() => {
 .aip-input { flex: 1; padding: var(--hf-s-sm) var(--hf-s-md); border-radius: var(--hf-r-sm); border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.04); color: var(--text-high, rgba(232, 224, 216, 0.88)); font-size: var(--hf-f-xs); font-family: inherit; outline: none; }
 .aip-input:focus { border-color: rgba(var(--accent-rgb), 0.4); }
 .aip-input::placeholder { color: rgba(232, 221, 208, 0.35); }
-.aip-add-btn { padding: var(--hf-s-sm) var(--hf-s-lg); border-radius: var(--hf-r-sm); border: 1px solid rgba(var(--accent-rgb), 0.3); background: rgba(var(--accent-rgb), 0.1); color: var(--accent, #d4a574); font-size: var(--hf-f-xs); font-family: inherit; cursor: pointer; transition: all 0.2s; }
+.aip-add-btn { padding: var(--hf-s-sm) var(--hf-s-lg); border-radius: var(--hf-r-sm); border: 1px solid rgba(var(--accent-rgb), 0.3); background: rgba(var(--accent-rgb), 0.1); color: var(--accent, #d4a574); font-size: var(--hf-f-xs); font-family: inherit; cursor: pointer; transition: all var(--hf-motion-md); }
 .aip-add-btn:hover:not(:disabled) { background: rgba(var(--accent-rgb), 0.18); border-color: rgba(var(--accent-rgb), 0.5); }
 .aip-add-btn:disabled { opacity: 0.35; cursor: not-allowed; }
 
@@ -213,7 +213,7 @@ onMounted(() => {
 .aip-rel-body { display: flex; flex-direction: column; gap: var(--hf-s-xs); }
 .aip-closeness { display: flex; align-items: center; gap: var(--hf-s-sm); }
 .aip-closeness-bar { flex: 1; height: 6px; border-radius: var(--hf-r-pill); background: rgba(255,255,255,0.06); overflow: hidden; }
-.aip-closeness-bar i { display: block; height: 100%; border-radius: var(--hf-r-pill); transition: width 0.3s ease; }
+.aip-closeness-bar i { display: block; height: 100%; border-radius: var(--hf-r-pill); transition: width var(--hf-motion-xl) ease; }
 .aip-closeness-val { font-size: var(--hf-f-xs); color: rgba(232, 221, 208, 0.6); font-variant-numeric: tabular-nums; width: 28px; text-align: right; }
 .aip-rel-meta { font-size: var(--hf-f-micro); color: rgba(232, 221, 208, 0.45); }
 .aip-history { display: flex; flex-direction: column; gap: var(--hf-s-xs); margin-top: var(--hf-s-xs); padding-top: var(--hf-s-xs); border-top: 1px dashed rgba(var(--accent-rgb), 0.12); }

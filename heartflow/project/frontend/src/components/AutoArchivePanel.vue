@@ -159,7 +159,7 @@ onMounted(() => { refreshTick.value++ })
 .aap-run-btn {
   padding: var(--hf-s-sm) var(--hf-s-lg); border-radius: var(--hf-r-sm); cursor: pointer;
   background: rgba(var(--accent-rgb), 0.15); border: 1px solid rgba(var(--accent-rgb), 0.4); color: var(--accent);
-  font-size: var(--hf-f-sm); transition: background 0.15s;
+  font-size: var(--hf-f-sm); transition: background var(--hf-motion-sm);
 }
 .aap-run-btn:hover { background: rgba(var(--accent-rgb), 0.28); }
 .aap-result { font-size: var(--hf-f-xs); color: var(--accent-cyan, #5ab8a0); }

@@ -55,7 +55,7 @@ const { entranceRef, entranceClass } = useViewEntrance()
 .view-entrance.enter-to [data-enter] {
   opacity: 1;
   transform: translateY(0);
-  transition: opacity 0.5s ease, transform 0.5s ease;
+  transition: opacity calc(var(--hf-motion-2xl) + 100ms) ease, transform calc(var(--hf-motion-2xl) + 100ms) ease;
 }
 
 .view-entrance.enter-to [data-enter]:nth-child(1) { transition-delay: 0s; }

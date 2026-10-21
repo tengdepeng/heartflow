@@ -72,8 +72,8 @@ function toggle() {
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid var(--border-color);
   transition:
-    background-color calc(0.22s / var(--hf-animate-speed, 1)) ease,
-    border-color calc(0.22s / var(--hf-animate-speed, 1)) ease;
+    background-color calc(calc(var(--hf-motion-lg) - 30ms) / var(--hf-animate-speed, 1)) ease,
+    border-color calc(calc(var(--hf-motion-lg) - 30ms) / var(--hf-animate-speed, 1)) ease;
 }
 .hf-toggle.is-on .hf-toggle__track {
   background: var(--accent);
@@ -91,7 +91,7 @@ function toggle() {
   background: #f4ede2;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
   transform: translateY(-50%) translateX(0);
-  transition: transform calc(0.26s / var(--hf-animate-speed, 1)) cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition: transform calc(calc(var(--hf-motion-lg) + 10ms) / var(--hf-animate-speed, 1)) cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 .hf-toggle.is-on .hf-toggle__knob {
   transform: translateY(-50%) translateX(20px);

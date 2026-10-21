@@ -179,7 +179,7 @@ onUnmounted(() => {
 .dw-card-head { display: flex; align-items: center; gap: var(--hf-s-xs); }
 .dw-card-icon { font-size: var(--hf-icon-micro); }
 .dw-card-title { font-size: var(--hf-f-xs); font-weight: 600; color: #dbe3f7; }
-.dw-card-actions { margin-left: auto; display: flex; gap: var(--hf-s-xs); opacity: 0; transition: opacity .15s; }
+.dw-card-actions { margin-left: auto; display: flex; gap: var(--hf-s-xs); opacity: 0; transition: opacity var(--hf-motion-sm); }
 .dw-card:hover .dw-card-actions { opacity: 1; }
 .dw-card-btn {
   width: 20px; height: 20px; border-radius: var(--hf-r-xs); border: 1px solid rgba(150, 170, 210, .16);

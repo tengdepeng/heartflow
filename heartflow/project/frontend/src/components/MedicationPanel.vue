@@ -609,7 +609,7 @@ function syncReminders() {
   max-width: 18px;
   border-radius: var(--hf-r-hair) var(--hf-r-hair) 0 0;
   background: linear-gradient(180deg, rgba(200, 162, 74, 0.7), rgba(200, 162, 74, 0.3));
-  transition: height 0.4s;
+  transition: height var(--hf-motion-2xl);
 }
 .mp-bar-none {
   width: 62%;

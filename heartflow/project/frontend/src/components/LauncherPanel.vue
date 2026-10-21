@@ -289,7 +289,7 @@ function shortTime(iso: string): string {
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
   font-size: var(--hf-f-xs);
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .lcp-btn:hover {
   border-color: rgba(240, 192, 64, 0.4);

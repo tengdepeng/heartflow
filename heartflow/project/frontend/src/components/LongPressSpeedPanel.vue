@@ -200,7 +200,7 @@ function onReset() {
   cursor: pointer;
   user-select: none;
   touch-action: none;
-  transition: background 0.2s ease;
+  transition: background var(--hf-motion-md) ease;
 }
 
 .lps-target.holding { background: rgba(var(--accent-rgb), 0.14); }
@@ -216,7 +216,7 @@ function onReset() {
   border-radius: 50%;
   background: radial-gradient(circle, rgba(var(--accent-rgb), 0.5), transparent 70%);
   pointer-events: none;
-  transition: transform 0.12s linear, opacity 0.12s linear;
+  transition: transform calc(var(--hf-motion-sm) - 30ms) linear, opacity calc(var(--hf-motion-sm) - 30ms) linear;
 }
 
 .lps-badge {
@@ -229,7 +229,7 @@ function onReset() {
   color: rgba(var(--accent-rgb), 0.85);
   font-size: var(--hf-f-base);
   font-weight: 600;
-  transition: background 0.2s ease, transform 0.2s ease;
+  transition: background var(--hf-motion-md) ease, transform var(--hf-motion-md) ease;
 }
 
 .lps-badge.holding { background: var(--accent); color: var(--bg-primary); transform: scale(1.08); }
@@ -241,7 +241,7 @@ function onReset() {
   font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.7);
   opacity: 0;
-  transition: opacity 0.2s ease;
+  transition: opacity var(--hf-motion-md) ease;
 }
 
 .lps-hint.show { opacity: 1; }
@@ -259,7 +259,7 @@ function onReset() {
   height: 100%;
   border-radius: var(--hf-r-pill);
   background: var(--accent);
-  transition: width 0.12s linear;
+  transition: width calc(var(--hf-motion-sm) - 30ms) linear;
 }
 
 .lps-controls { display: flex; flex-wrap: wrap; gap: var(--hf-s-lg); margin-top: var(--hf-s-md); }

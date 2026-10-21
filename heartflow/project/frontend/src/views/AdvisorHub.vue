@@ -783,7 +783,7 @@ function onStickyPin(id: string) {
   background: rgba(var(--accent-rgb), 0.03);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   cursor: pointer;
-  transition: all 0.25s ease;
+  transition: all var(--hf-motion-lg) ease;
   display: flex;
   flex-direction: column;
   gap: var(--hf-s-sm);
@@ -797,7 +797,7 @@ function onStickyPin(id: string) {
   background: radial-gradient(ellipse at 50% 0%, rgba(var(--accent-rgb), 0.04) 0%, transparent 70%);
   pointer-events: none;
   opacity: 0;
-  transition: opacity 0.3s;
+  transition: opacity var(--hf-motion-xl);
 }
 .ah-advisor-card:hover::before {
   opacity: 1;
@@ -891,7 +891,7 @@ function onStickyPin(id: string) {
   display: flex;
   gap: var(--hf-s-xs);
   opacity: 0;
-  transition: opacity 0.2s;
+  transition: opacity var(--hf-motion-md);
 }
 .ah-advisor-card:hover .a-actions {
   opacity: 1;
@@ -908,7 +908,7 @@ function onStickyPin(id: string) {
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: background 0.2s, color 0.2s;
+  transition: background var(--hf-motion-md), color var(--hf-motion-md);
 }
 .a-actions button:hover {
   background: rgba(var(--accent-rgb), 0.15);
@@ -936,7 +936,7 @@ function onStickyPin(id: string) {
   font-size: var(--hf-f-base);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .ah-btn-new:hover {
   background: rgba(var(--accent-rgb), 0.09);
@@ -958,7 +958,7 @@ function onStickyPin(id: string) {
   font-size: var(--hf-f-base);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .ah-btn-affinity:hover {
   background: rgba(var(--accent-rgb), 0.10);
@@ -1027,7 +1027,7 @@ function onStickyPin(id: string) {
   font-family: inherit;
   font-size: var(--hf-f-base);
   outline: none;
-  transition: border-color 0.2s;
+  transition: border-color var(--hf-motion-md);
 }
 .ah-form-input::placeholder {
   color: rgba(var(--accent-rgb), 0.20);
@@ -1053,7 +1053,7 @@ function onStickyPin(id: string) {
   font-size: var(--hf-f-sm);
   font-family: inherit;
   outline: none;
-  transition: border-color 0.2s;
+  transition: border-color var(--hf-motion-md);
 }
 .ah-select:focus {
   border-color: rgba(var(--accent-rgb), 0.30);
@@ -1076,7 +1076,7 @@ function onStickyPin(id: string) {
   font-family: inherit;
   font-size: var(--hf-f-sm);
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .ah-btn-cancel:hover {
   background: rgba(var(--accent-rgb), 0.06);
@@ -1093,7 +1093,7 @@ function onStickyPin(id: string) {
   font-size: var(--hf-f-sm);
   font-weight: 500;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .ah-btn-save:hover {
   background: #debc8c;
@@ -1105,10 +1105,10 @@ function onStickyPin(id: string) {
 
 /* ---- Modal transition ---- */
 .modal-enter-active {
-  transition: all 0.2s ease-out;
+  transition: all var(--hf-motion-md) ease-out;
 }
 .modal-leave-active {
-  transition: all 0.15s ease-in;
+  transition: all var(--hf-motion-sm) ease-in;
 }
 .modal-enter-from,
 .modal-leave-to {
@@ -1173,7 +1173,7 @@ function onStickyPin(id: string) {
   border-radius: var(--hf-r-md);
   background: rgba(var(--accent-rgb), 0.03);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
-  transition: background 0.2s, border-color 0.2s;
+  transition: background var(--hf-motion-md), border-color var(--hf-motion-md);
 }
 .ah-note-item:hover {
   background: rgba(var(--accent-rgb), 0.06);
@@ -1229,7 +1229,7 @@ function onStickyPin(id: string) {
   gap: var(--hf-s-xs);
   margin-top: var(--hf-s-sm);
   opacity: 0;
-  transition: opacity 0.15s;
+  transition: opacity var(--hf-motion-sm);
 }
 .ah-note-item:hover .ah-note-actions {
   opacity: 1;
@@ -1245,7 +1245,7 @@ function onStickyPin(id: string) {
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: background 0.15s;
+  transition: background var(--hf-motion-sm);
 }
 .ah-note-actions button:hover {
   background: rgba(var(--accent-rgb), 0.14);
@@ -1294,7 +1294,7 @@ function onStickyPin(id: string) {
   font-size: var(--hf-f-sm);
   font-family: inherit;
   outline: none;
-  transition: border-color 0.2s;
+  transition: border-color var(--hf-motion-md);
 }
 .ah-command-input::placeholder {
   color: rgba(var(--accent-rgb), 0.28);
@@ -1313,7 +1313,7 @@ function onStickyPin(id: string) {
   font-size: var(--hf-f-sm);
   font-weight: 500;
   cursor: pointer;
-  transition: background 0.2s;
+  transition: background var(--hf-motion-md);
 }
 .ah-command-send:hover {
   background: #debc8c;
@@ -1334,7 +1334,7 @@ function onStickyPin(id: string) {
   border-radius: var(--hf-r-md);
   background: rgba(var(--accent-rgb), 0.03);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
-  transition: background 0.3s, border-color 0.3s;
+  transition: background var(--hf-motion-xl), border-color var(--hf-motion-xl);
 }
 .ah-command-item.done {
   background: rgba(var(--accent-rgb), 0.05);
@@ -1347,7 +1347,7 @@ function onStickyPin(id: string) {
   margin-top: var(--hf-s-xs);
   border-radius: 50%;
   background: rgba(var(--accent-rgb), 0.22);
-  transition: all 0.5s ease;
+  transition: all calc(var(--hf-motion-2xl) + 100ms) ease;
 }
 .ah-cmd-dot.light {
   background: var(--accent);

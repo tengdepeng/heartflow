@@ -162,7 +162,7 @@ function onReset(): void {
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: background 0.18s ease, transform 0.18s ease;
+  transition: background calc(var(--hf-motion-md) - 20ms) ease, transform calc(var(--hf-motion-md) - 20ms) ease;
 }
 .ctp-trigger:hover { background: rgba(var(--accent-rgb), 0.22); transform: scale(1.05); }
 .ctp-trigger.is-top-left { left: 14px; top: 14px; }

@@ -169,7 +169,7 @@ function onCanvasUp() {
   background: rgba(var(--accent-rgb), 0.14);
   color: var(--text-primary);
   cursor: grab;
-  transition: background 0.15s ease, border-color 0.15s ease;
+  transition: background var(--hf-motion-sm) ease, border-color var(--hf-motion-sm) ease;
 }
 
 .whz-zone.selected {

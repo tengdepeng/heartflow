@@ -462,7 +462,7 @@ function fmtDate(iso: string): string {
 .rsi-fill {
   display: block; height: 100%; border-radius: var(--hf-r-xs);
   background: linear-gradient(90deg, rgba(var(--accent-rgb), 0.5), var(--accent));
-  transition: width 0.4s;
+  transition: width var(--hf-motion-2xl);
 }
 .rsi-progress-label { margin: var(--hf-s-xxs) 0 0; font-size: var(--hf-f-xs); color: rgba(var(--text-primary-rgb), 0.45); }
 
@@ -493,7 +493,7 @@ function fmtDate(iso: string): string {
   border: 1px solid rgba(var(--accent-rgb), 0.15);
   background: rgba(var(--bg-card-rgb), 0.5);
   color: var(--text-high); font-size: var(--hf-f-sm); font-family: inherit;
-  box-sizing: border-box; transition: border-color 0.25s;
+  box-sizing: border-box; transition: border-color var(--hf-motion-lg);
 }
 .rsi-input:focus { outline: none; border-color: rgba(var(--accent-rgb), 0.35); }
 .rsi-form .rsi-btn { flex: 0 0 auto; }
@@ -505,7 +505,7 @@ function fmtDate(iso: string): string {
   padding: var(--hf-s-sm) var(--hf-s-xl); border: 1px solid rgba(var(--accent-rgb), 0.25);
   border-radius: var(--hf-r-sm); background: rgba(var(--accent-rgb), 0.1);
   color: var(--accent); font-size: var(--hf-f-sm); font-family: inherit; cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .rsi-btn:hover:not(:disabled) { background: rgba(var(--accent-rgb), 0.18); border-color: rgba(var(--accent-rgb), 0.4); }
 .rsi-btn:disabled { opacity: 0.35; cursor: not-allowed; }

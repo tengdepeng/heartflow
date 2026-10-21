@@ -121,7 +121,7 @@ function onSelectAll() {
   font-size: var(--hf-f-sm);
   color: rgba(255, 255, 255, 0.7);
   cursor: pointer;
-  transition: border-color 0.15s, background 0.15s;
+  transition: border-color var(--hf-motion-sm), background var(--hf-motion-sm);
 }
 .lip-item:hover { background: rgba(255, 255, 255, 0.06); }
 .lip-item.selected { border-color: #a07c8c; background: rgba(160, 124, 140, 0.14); }

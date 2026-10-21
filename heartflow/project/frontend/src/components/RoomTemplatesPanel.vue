@@ -369,7 +369,7 @@ function removeScene(id: string): void {
   color: rgba(var(--accent-rgb), 0.4);
   font-size: var(--hf-f-xs);
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 
 .rtp-tab:hover {

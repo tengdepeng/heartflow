@@ -232,7 +232,7 @@ function fmt(iso: string): string {
   font-size: var(--hf-f-xs);
   padding: var(--hf-s-xs) var(--hf-s-md);
   cursor: pointer;
-  transition: background 0.2s;
+  transition: background var(--hf-motion-md);
 }
 .rs-btn:hover:not(:disabled) {
   background: rgba(255, 255, 255, 0.1);
@@ -265,7 +265,7 @@ function fmt(iso: string): string {
   height: 100%;
   border-radius: var(--hf-r-hair);
   background: linear-gradient(90deg, rgba(138, 154, 122, 0.5), rgba(138, 154, 122, 0.9));
-  transition: width 0.3s ease;
+  transition: width var(--hf-motion-xl) ease;
 }
 .rs-card {
   text-align: center;

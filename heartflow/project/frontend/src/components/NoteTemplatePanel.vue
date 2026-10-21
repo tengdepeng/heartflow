@@ -294,7 +294,7 @@ function doDelete(id: string) {
   border-radius: var(--hf-r-xs);
   padding: var(--hf-s-xs) var(--hf-s-md);
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 
 .ntp-tab:hover {
@@ -332,7 +332,7 @@ function doDelete(id: string) {
   border-radius: var(--hf-r-badge);
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 
   min-height: var(--hf-ctrl-mini);
 }
@@ -355,7 +355,7 @@ function doDelete(id: string) {
   border-radius: var(--hf-r-xs);
   padding: var(--hf-s-xs) var(--hf-s-sm);
   outline: none;
-  transition: border-color 0.2s;
+  transition: border-color var(--hf-motion-md);
 }
 
 .ntp-search:focus {
@@ -379,7 +379,7 @@ function doDelete(id: string) {
   border-radius: var(--hf-r-sm);
   background: rgba(var(--accent-rgb), 0.04);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
-  transition: border-color 0.2s;
+  transition: border-color var(--hf-motion-md);
 }
 
 .ntp-card:hover {
@@ -461,7 +461,7 @@ function doDelete(id: string) {
   border-radius: var(--hf-r-xs);
   padding: var(--hf-s-xs) var(--hf-s-sm);
   outline: none;
-  transition: border-color 0.2s;
+  transition: border-color var(--hf-motion-md);
 }
 
 .ntp-input:focus {
@@ -493,7 +493,7 @@ function doDelete(id: string) {
   border-radius: var(--hf-r-xs);
   padding: var(--hf-s-xs) var(--hf-s-md);
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 
 .ntp-btn:hover:not(:disabled) {

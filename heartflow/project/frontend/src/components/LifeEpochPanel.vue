@@ -239,7 +239,7 @@ function handleAddMilestone(): void {
   height: 100%;
   border-radius: var(--hf-r-xs);
   background: linear-gradient(90deg, rgba(var(--accent-rgb), 0.5), var(--accent));
-  transition: width 0.4s ease;
+  transition: width var(--hf-motion-2xl) ease;
 }
 
 .lep-progress-value {

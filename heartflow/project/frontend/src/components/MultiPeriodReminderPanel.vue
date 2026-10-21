@@ -235,7 +235,7 @@ onUnmounted(() => {
   height: 100%;
   border-radius: var(--hf-r-pill);
   background: linear-gradient(90deg, rgba(212, 165, 116, 0.35), rgba(212, 165, 116, 0.7));
-  transition: width 0.6s ease;
+  transition: width var(--hf-motion-3xl) ease;
 }
 .mpr-track-now {
   position: absolute;
@@ -362,7 +362,7 @@ onUnmounted(() => {
   background: transparent;
   color: rgba(var(--text-primary-rgb, 232, 224, 216), 0.6);
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .mpr-toggle.is-on {
   border-color: rgba(212, 165, 116, 0.5);
@@ -378,7 +378,7 @@ onUnmounted(() => {
   font-size: var(--hf-f-xs);
   padding: var(--hf-s-xxs) var(--hf-s-xs);
   border-radius: var(--hf-r-xs);
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .mpr-del:hover {
   color: #c46a5a;
@@ -432,7 +432,7 @@ onUnmounted(() => {
   padding: var(--hf-s-xxs);
   cursor: pointer;
   opacity: 0.55;
-  transition: all 0.15s;
+  transition: all var(--hf-motion-sm);
 }
 .mpr-icon-btn.is-on {
   opacity: 1;
@@ -448,7 +448,7 @@ onUnmounted(() => {
   background: rgba(212, 165, 116, 0.14);
   color: var(--accent, #d4a574);
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .mpr-add-btn:hover {
   background: rgba(212, 165, 116, 0.24);

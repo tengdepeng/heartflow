@@ -507,7 +507,7 @@ onUnmounted(() => {
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   background: var(--bg-card);
   cursor: pointer;
-  transition: all 0.25s ease;
+  transition: all var(--hf-motion-lg) ease;
   min-width: 72px;
   font-family: inherit;
 }
@@ -582,7 +582,7 @@ onUnmounted(() => {
   min-height: 4px;
   border-radius: var(--hf-r-xs) var(--hf-r-xs) var(--hf-r-hair) var(--hf-r-hair);
   opacity: 0.85;
-  transition: height 0.4s ease;
+  transition: height var(--hf-motion-2xl) ease;
 }
 
 .trend-bar-label {
@@ -633,8 +633,8 @@ onUnmounted(() => {
   border-radius: var(--hf-r-lg);
   background: var(--bg-card);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
-  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
-              border-color 0.3s ease, background 0.3s ease;
+  transition: transform var(--hf-motion-xl) cubic-bezier(0.22, 1, 0.36, 1),
+              border-color var(--hf-motion-xl) ease, background var(--hf-motion-xl) ease;
 }
 
 .glimpse-card:hover {
@@ -681,7 +681,7 @@ onUnmounted(() => {
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   background: var(--bg-card);
   cursor: pointer;
-  transition: all 0.25s ease;
+  transition: all var(--hf-motion-lg) ease;
   font-family: inherit;
 }
 

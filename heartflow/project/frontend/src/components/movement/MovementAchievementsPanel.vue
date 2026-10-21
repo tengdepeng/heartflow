@@ -371,7 +371,7 @@ function createPlan() {
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: background 0.2s, border-color 0.2s;
+  transition: background var(--hf-motion-md), border-color var(--hf-motion-md);
   flex-shrink: 0;
 }
 .map2-btn:hover {

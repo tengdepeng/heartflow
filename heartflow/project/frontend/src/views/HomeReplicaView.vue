@@ -439,7 +439,7 @@ onUnmounted(() => {
   border-radius: var(--hf-r-hair);
   margin-bottom: var(--hf-s-md);
   opacity: 0.7;
-  transition: background 0.5s ease;
+  transition: background calc(var(--hf-motion-2xl) + 100ms) ease;
 }
 
 /* 导航按钮 */
@@ -457,7 +457,7 @@ onUnmounted(() => {
   padding: var(--hf-s-xs) var(--hf-s-md);
   cursor: pointer;
   font-size: var(--hf-f-sm);
-  transition: background 0.15s;
+  transition: background var(--hf-motion-sm);
 }
 .hr-nav__btn:hover:not(:disabled) {
   background: rgba(var(--accent-rgb), 0.24);
@@ -487,7 +487,7 @@ onUnmounted(() => {
   padding: var(--hf-s-sm) var(--hf-s-sm);
   border-radius: var(--hf-r-sm);
   cursor: pointer;
-  transition: background 0.12s;
+  transition: background calc(var(--hf-motion-sm) - 30ms);
   font-size: var(--hf-f-sm);
   color: var(--text-secondary);
 }

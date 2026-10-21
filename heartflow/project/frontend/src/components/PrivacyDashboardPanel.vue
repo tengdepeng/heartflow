@@ -629,7 +629,7 @@ function threatLabel(l: string): string {
   background: rgba(240, 192, 64, 0.14);
   color: #f0c040;
   cursor: pointer;
-  transition: opacity 0.2s;
+  transition: opacity var(--hf-motion-md);
 }
 
 .pdp-btn:hover {

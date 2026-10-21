@@ -179,7 +179,7 @@ function removeScene() {
 .se-section-title { font-size: var(--hf-f-base); font-weight: 500; color: rgba(var(--text-primary-rgb), 0.8); margin: 0; }
 /* 已迁共享 EmptyState */
 .se-scene-list { display: flex; flex-direction: column; gap: var(--hf-s-sm); }
-.se-scene-card { padding: var(--hf-s-md); border-radius: var(--hf-r-md); background: var(--card-bg); border: 1px solid rgba(var(--accent-rgb), 0.08); border-left: 3px solid rgba(var(--accent-rgb), 0.3); cursor: pointer; transition: all 0.2s; }
+.se-scene-card { padding: var(--hf-s-md); border-radius: var(--hf-r-md); background: var(--card-bg); border: 1px solid rgba(var(--accent-rgb), 0.08); border-left: 3px solid rgba(var(--accent-rgb), 0.3); cursor: pointer; transition: all var(--hf-motion-md); }
 .se-scene-card:hover { background: rgba(55,48,40,0.6); }
 .se-scene-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 .se-scene-card.active { background: rgba(var(--accent-rgb), 0.08); }
@@ -195,7 +195,7 @@ function removeScene() {
 .se-color-picker { width: 36px; height: 36px; border: none; border-radius: var(--hf-r-xs); cursor: pointer; background: transparent; }
 .se-color-value { font-size: var(--hf-f-xs); color: var(--text-dim); font-family: monospace; }
 .se-actions { display: flex; gap: var(--hf-s-sm); }
-.se-btn { padding: var(--hf-s-sm) var(--hf-s-lg); border-radius: var(--hf-r-sm); border: 1px solid rgba(var(--accent-rgb), 0.2); background: rgba(var(--accent-rgb), 0.08); color: var(--accent); font-family: inherit; font-size: var(--hf-f-sm); cursor: pointer; transition: all 0.2s; }
+.se-btn { padding: var(--hf-s-sm) var(--hf-s-lg); border-radius: var(--hf-r-sm); border: 1px solid rgba(var(--accent-rgb), 0.2); background: rgba(var(--accent-rgb), 0.08); color: var(--accent); font-family: inherit; font-size: var(--hf-f-sm); cursor: pointer; transition: all var(--hf-motion-md); }
 .se-btn:hover { background: rgba(var(--accent-rgb), 0.15); }
 .se-btn.primary { background: rgba(var(--accent-rgb), 0.12); }
 .se-btn.danger { color: rgba(224,112,80,0.7); border-color: rgba(224,112,80,0.2); }

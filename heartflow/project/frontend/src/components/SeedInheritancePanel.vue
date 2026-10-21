@@ -314,7 +314,7 @@ function toggleLog(id: string) {
   font-size: var(--hf-f-xs);
   cursor: pointer;
   font-family: inherit;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .type-chip:hover { color: var(--text-high); }
 .type-chip.active {
@@ -333,7 +333,7 @@ function toggleLog(id: string) {
   font-size: var(--hf-f-xs);
   cursor: pointer;
   font-family: inherit;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .gran-btn.active {
   background: rgba(var(--accent-rgb), 0.14);
@@ -413,7 +413,7 @@ function toggleLog(id: string) {
   font-family: inherit;
   cursor: pointer;
   margin-bottom: var(--hf-s-lg);
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .send-btn:hover:not(:disabled) { background: rgba(var(--accent-rgb), 0.2); }
 .send-btn:disabled { opacity: 0.4; cursor: not-allowed; }
@@ -426,7 +426,7 @@ function toggleLog(id: string) {
   border: 1px solid rgba(var(--accent-rgb), 0.12);
   padding: var(--hf-s-sm);
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .log-item:hover { background: rgba(55, 48, 40, 0.7); }
 .log-item.revoked {

@@ -422,8 +422,8 @@ onUnmounted(() => document.removeEventListener('click', onDocClick, true))
   background: rgba(255, 255, 255, calc(0.06 * var(--bar-a, 1)));
   border: 1px solid rgba(255, 255, 255, calc(0.14 * var(--bar-a, 1) + 0.04));
   border-radius: var(--hf-r-md);
-  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
-    background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+  transition: transform calc(var(--hf-motion-md) - 20ms) cubic-bezier(0.22, 1, 0.36, 1),
+    background calc(var(--hf-motion-md) - 20ms) ease, color calc(var(--hf-motion-md) - 20ms) ease, border-color calc(var(--hf-motion-md) - 20ms) ease;
 }
 .bar-grip:active { cursor: grabbing; color: #f0d6b8; transform: scale(0.93); }
 .bar-grip:hover { color: #f0d6b8; border-color: rgba(212, 165, 116, 0.42); background: rgba(255, 255, 255, calc(0.12 * var(--bar-a, 1))); }
@@ -433,7 +433,7 @@ onUnmounted(() => document.removeEventListener('click', onDocClick, true))
    否则会把 44px 命中区连同视觉一起缩到 ~34px，违背移动端点击顺畅诉求） */
 .floating-nav__drag.bar-idle .bar-cluster {
   opacity: 0.45;
-  transition: opacity 0.55s ease;
+  transition: opacity calc(var(--hf-motion-3xl) - 50ms) ease;
 }
 .floating-nav__drag.bar-idle .bar-cluster:hover {
   opacity: 1;
@@ -562,9 +562,9 @@ onUnmounted(() => document.removeEventListener('click', onDocClick, true))
   font-size: var(--hf-f-md);
   line-height: 1;
   cursor: pointer;
-  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
-    background 0.18s ease, color 0.18s ease, border-color 0.18s ease,
-    box-shadow 0.28s ease;
+  transition: transform calc(var(--hf-motion-md) - 20ms) cubic-bezier(0.22, 1, 0.36, 1),
+    background calc(var(--hf-motion-md) - 20ms) ease, color calc(var(--hf-motion-md) - 20ms) ease, border-color calc(var(--hf-motion-md) - 20ms) ease,
+    box-shadow calc(var(--hf-motion-xl) - 20ms) ease;
   padding: 0;
 }
 .bar-btn:hover:not(:disabled) {
@@ -585,7 +585,7 @@ onUnmounted(() => document.removeEventListener('click', onDocClick, true))
   height: 1.5px;
   border-radius: var(--hf-r-hair);
   background: currentColor;
-  transition: all 0.2s ease;
+  transition: all var(--hf-motion-md) ease;
 }
 .bar-menu:hover .bar-menu-line { background: #f0d6b8; }
 
@@ -603,7 +603,7 @@ onUnmounted(() => document.removeEventListener('click', onDocClick, true))
   color: rgba(255, 255, 255, 0.84);
   cursor: pointer;
   font-family: inherit;
-  transition: background 0.18s ease, transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: background calc(var(--hf-motion-md) - 20ms) ease, transform calc(var(--hf-motion-md) - 20ms) cubic-bezier(0.22, 1, 0.36, 1);
 }
 .bar-room:hover {
   background: rgba(255, 255, 255, calc(0.10 * var(--bar-a, 1)));
@@ -685,8 +685,8 @@ onUnmounted(() => document.removeEventListener('click', onDocClick, true))
   color: rgba(255, 255, 255, 0.70);
   cursor: pointer;
   font-family: inherit;
-  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
-    background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+  transition: transform calc(var(--hf-motion-md) - 20ms) cubic-bezier(0.22, 1, 0.36, 1),
+    background calc(var(--hf-motion-md) - 20ms) ease, color calc(var(--hf-motion-md) - 20ms) ease, border-color calc(var(--hf-motion-md) - 20ms) ease;
 }
 .add-item:hover {
   color: #f0d6b8;
@@ -697,7 +697,7 @@ onUnmounted(() => document.removeEventListener('click', onDocClick, true))
 .add-item-ic { font-size: var(--hf-f-lg); line-height: 1; }
 .add-item-label { font-size: var(--hf-f-micro); letter-spacing: 1px; }
 
-.add-pop-enter-active, .add-pop-leave-active { transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1); }
+.add-pop-enter-active, .add-pop-leave-active { transition: all calc(var(--hf-motion-lg) - 30ms) cubic-bezier(0.22, 1, 0.36, 1); }
 .add-pop-enter-from, .add-pop-leave-to { opacity: 0; transform: translateY(10px) scale(0.94); }
 
 /* ---- 心流页：极简，收窄房间名 ---- */

@@ -220,7 +220,7 @@ const heatmapMonthLabel = computed(() => {
   aspect-ratio: 1;
   border-radius: var(--hf-r-hair);
   background: rgba(255, 255, 255, 0.04);
-  transition: background 0.2s;
+  transition: background var(--hf-motion-md);
 }
 .ls-cell--empty {
   background: transparent;

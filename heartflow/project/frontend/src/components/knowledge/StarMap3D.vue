@@ -418,7 +418,7 @@ function handleNodeClick(nodeId: string): void {
 }
 
 .sm3d-link {
-  transition: opacity 0.3s ease;
+  transition: opacity var(--hf-motion-xl) ease;
 }
 
 .sm3d-link:hover {
@@ -437,7 +437,7 @@ function handleNodeClick(nodeId: string): void {
   cursor: pointer;
   transform-style: preserve-3d;
   opacity: var(--node-opacity, 0.8);
-  transition: opacity 0.3s ease;
+  transition: opacity var(--hf-motion-xl) ease;
 }
 
 .sm3d-node:hover {
@@ -456,7 +456,7 @@ function handleNodeClick(nodeId: string): void {
   background: var(--node-color, #d4a574);
   box-shadow: 0 0 8px var(--node-color, #d4a574);
   transform: scale(var(--node-scale, 1));
-  transition: transform 0.2s ease;
+  transition: transform var(--hf-motion-md) ease;
 }
 
 .sm3d-node:hover .sm3d-node-core {
@@ -481,7 +481,7 @@ function handleNodeClick(nodeId: string): void {
   color: rgba(var(--text-primary-rgb), 0.6);
   white-space: nowrap;
   opacity: 0;
-  transition: all 0.25s ease;
+  transition: all var(--hf-motion-lg) ease;
   pointer-events: none;
   text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
   font-family: var(--font-heading-en);
@@ -506,8 +506,8 @@ function handleNodeClick(nodeId: string): void {
 .view-entrance > [data-enter] {
   opacity: 0;
   transform: translateY(16px) scale(0.95);
-  transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
-              transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity calc(var(--hf-motion-2xl) + 100ms) cubic-bezier(0.22, 1, 0.36, 1),
+              transform calc(var(--hf-motion-2xl) + 100ms) cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .view-entrance.enter-to > [data-enter] {

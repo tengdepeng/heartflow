@@ -198,7 +198,7 @@ const hasSeeds = computed(() => seeds.value.length > 0)
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .import-btn:hover { background: rgba(var(--accent-rgb), 0.2); }
 .hidden-file { display: none; }
@@ -228,7 +228,7 @@ const hasSeeds = computed(() => seeds.value.length > 0)
   border: 1px solid rgba(var(--accent-rgb), 0.14);
   padding: var(--hf-s-md) var(--hf-s-md);
   cursor: pointer;
-  transition: all 0.25s;
+  transition: all var(--hf-motion-lg);
   overflow: hidden;
 }
 .seed-slice:hover { border-color: rgba(var(--accent-rgb), 0.32); }
@@ -240,7 +240,7 @@ const hasSeeds = computed(() => seeds.value.length > 0)
   border: 1px solid rgba(var(--accent-rgb), 0.25);
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.4s, transform 0.4s;
+  transition: opacity var(--hf-motion-2xl), transform var(--hf-motion-2xl);
 }
 .seed-slice .ring-outer {
   width: 120px; height: 120px;
@@ -341,7 +341,7 @@ const hasSeeds = computed(() => seeds.value.length > 0)
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .act:hover { background: rgba(var(--accent-rgb), 0.1); color: var(--text-high); }
 .act.plant {

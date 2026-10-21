@@ -217,7 +217,7 @@ const healthRing = computed(() =>
 .bap-hm-row { display: flex; align-items: center; gap: var(--hf-s-sm); font-size: var(--hf-f-xs); }
 .bap-hm-label { width: 36px; color: #b7c0a8; }
 .bap-hm-track { flex: 1; height: 6px; border-radius: var(--hf-r-hair); background: rgba(255,255,255,0.05); overflow: hidden; }
-.bap-hm-fill { height: 100%; border-radius: var(--hf-r-hair); transition: width 0.4s; }
+.bap-hm-fill { height: 100%; border-radius: var(--hf-r-hair); transition: width var(--hf-motion-2xl); }
 .bap-hm-val { width: 30px; text-align: right; color: #b7c0a8; font-variant-numeric: tabular-nums; }
 
 .bap-types { background: #161a15; border-radius: var(--hf-r-md); padding: var(--hf-s-sm); margin-bottom: var(--hf-s-sm); display: flex; flex-direction: column; gap: var(--hf-s-sm); }
@@ -225,7 +225,7 @@ const healthRing = computed(() =>
 .bap-type-row { display: flex; align-items: center; gap: var(--hf-s-sm); font-size: var(--hf-f-xs); }
 .bap-type-label { width: 44px; color: #d9decf; }
 .bap-type-track { flex: 1; height: 6px; border-radius: var(--hf-r-hair); background: rgba(255,255,255,0.05); overflow: hidden; }
-.bap-type-fill { height: 100%; border-radius: var(--hf-r-hair); transition: width 0.4s; }
+.bap-type-fill { height: 100%; border-radius: var(--hf-r-hair); transition: width var(--hf-motion-2xl); }
 .bap-type-val { width: 74px; text-align: right; color: #b7c0a8; font-variant-numeric: tabular-nums; white-space: nowrap; }
 
 .bap-rhythm { background: #161a15; border-radius: var(--hf-r-md); padding: var(--hf-s-sm); margin-bottom: var(--hf-s-sm); }

@@ -288,7 +288,7 @@ void props
 .wfmt-clock { font-size: var(--hf-f-3xl); font-weight: 600; color: #f4a88c; font-variant-numeric: tabular-nums; letter-spacing: 2px; }
 .wfmt-status { font-size: var(--hf-f-xs); color: #b6c0d8; }
 .wfmt-bar { height: 6px; border-radius: var(--hf-r-pill); background: rgba(120, 140, 200, 0.16); overflow: hidden; }
-.wfmt-fill { display: block; height: 100%; background: linear-gradient(90deg, #5b7bd8, #8a6cd8); border-radius: var(--hf-r-pill); transition: width .2s; }
+.wfmt-fill { display: block; height: 100%; background: linear-gradient(90deg, #5b7bd8, #8a6cd8); border-radius: var(--hf-r-pill); transition: width var(--hf-motion-md); }
 .wfmt-meta { font-size: var(--hf-f-xs); color: #7c86a0; }
 
 /* ---- 心锚 ---- */
@@ -303,7 +303,7 @@ void props
 /* ---- 情绪 ---- */
 .wemod-today { font-size: var(--hf-f-xs); color: #8a94ad; }
 .wemod-options { display: flex; flex-wrap: wrap; gap: var(--hf-s-xs); }
-.wemod-opt { padding: var(--hf-s-xs) var(--hf-s-sm); border-radius: var(--hf-r-pill); border: 1px solid rgba(140, 160, 200, 0.2); background: rgba(120, 140, 200, 0.08); color: #c6d0e8; font-size: var(--hf-f-xs); cursor: pointer; transition: all .15s; }
+.wemod-opt { padding: var(--hf-s-xs) var(--hf-s-sm); border-radius: var(--hf-r-pill); border: 1px solid rgba(140, 160, 200, 0.2); background: rgba(120, 140, 200, 0.08); color: #c6d0e8; font-size: var(--hf-f-xs); cursor: pointer; transition: all var(--hf-motion-sm); }
 .wemod-opt:hover { background: rgba(90, 120, 220, 0.2); border-color: #6b86d8; }
 
 /* ---- 便签 ---- */
@@ -335,7 +335,7 @@ void props
 .wls-pct { font-size: var(--hf-f-2xl); font-weight: 700; color: var(--ww-accent, #d4a15a); font-variant-numeric: tabular-nums; }
 .wls-years { font-size: var(--hf-f-xs); color: #8a94ad; }
 .wls-bar { height: 8px; border-radius: var(--hf-r-pill); background: rgba(120, 140, 200, 0.16); overflow: hidden; }
-.wls-fill { display: block; height: 100%; border-radius: var(--hf-r-pill); background: linear-gradient(90deg, var(--ww-accent, #d4a15a), #c46a5a); transition: width .3s ease; }
+.wls-fill { display: block; height: 100%; border-radius: var(--hf-r-pill); background: linear-gradient(90deg, var(--ww-accent, #d4a15a), #c46a5a); transition: width var(--hf-motion-xl) ease; }
 .wls-remain { font-size: var(--hf-f-xs); color: #7c86a0; }
 
 /* ---- 电子水族箱 ---- */
@@ -356,7 +356,7 @@ void props
 .wwd-num { font-size: var(--hf-f-2xl); font-weight: 700; color: #6bb8d8; font-variant-numeric: tabular-nums; }
 .wwd-target { font-size: var(--hf-f-xs); color: #8a94ad; }
 .wwd-bar { height: 8px; border-radius: var(--hf-r-pill); background: rgba(90, 150, 200, 0.16); overflow: hidden; }
-.wwd-fill { display: block; height: 100%; border-radius: var(--hf-r-pill); background: linear-gradient(90deg, #5ab8d8, #6b9fc4); transition: width .25s ease; }
+.wwd-fill { display: block; height: 100%; border-radius: var(--hf-r-pill); background: linear-gradient(90deg, #5ab8d8, #6b9fc4); transition: width var(--hf-motion-lg) ease; }
 .wwd-actions { display: flex; gap: var(--hf-s-sm); }
 .wwd-btn { padding: var(--hf-s-xs) var(--hf-s-md); border-radius: var(--hf-r-pill); border: 1px solid rgba(140, 160, 200, 0.24); background: rgba(90, 160, 200, 0.14); color: #c6d0e8; font-size: var(--hf-f-xs); font-family: inherit; cursor: pointer; }
 .wwd-btn:hover { background: rgba(90, 160, 200, 0.26); color: #fff; }

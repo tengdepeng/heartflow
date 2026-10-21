@@ -345,7 +345,7 @@ const recentRecords = computed(() =>
   fill: none;
   stroke-width: 7;
   stroke-linecap: round;
-  transition: stroke-dasharray 0.5s;
+  transition: stroke-dasharray calc(var(--hf-motion-2xl) + 100ms);
 }
 .rp-ring-center {
   position: absolute;
@@ -407,7 +407,7 @@ const recentRecords = computed(() =>
   height: 100%;
   border-radius: var(--hf-r-hair);
   background: #6b9fc4;
-  transition: width 0.4s;
+  transition: width var(--hf-motion-2xl);
 }
 .rp-comp-score { font-size: var(--hf-f-xs); text-align: right; opacity: 0.85; }
 .rp-comp-detail {
@@ -444,7 +444,7 @@ const recentRecords = computed(() =>
   width: 62%;
   max-width: 18px;
   border-radius: var(--hf-r-hair) var(--hf-r-hair) 0 0;
-  transition: height 0.4s;
+  transition: height var(--hf-motion-2xl);
 }
 .rp-bar-none {
   width: 62%;

@@ -258,7 +258,7 @@ onMounted(() => {
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .hwp-btn:hover:not(:disabled) {
   border-color: rgba(var(--accent-rgb), 0.35);
@@ -335,7 +335,7 @@ onMounted(() => {
   color: var(--text-high);
   cursor: pointer;
   font-family: inherit;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .hwp-char b {
   font-size: var(--hf-f-xl);
@@ -433,7 +433,7 @@ onMounted(() => {
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .hwp-collect:hover {
   background: rgba(var(--accent-rgb), 0.2);

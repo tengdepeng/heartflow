@@ -209,7 +209,7 @@ function diffColor(d: keyof typeof HABIT_DIFFICULTY_META): string {
   background: rgba(245, 158, 11, 0.1);
   color: var(--accent, #d4a574);
   font-size: var(--hf-f-xs); font-family: inherit; cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .cap-btn:hover { background: rgba(245, 158, 11, 0.18); border-color: rgba(245, 158, 11, 0.45); }
 

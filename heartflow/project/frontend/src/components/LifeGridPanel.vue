@@ -124,7 +124,7 @@ function cellTitle(c: { start: Date; milestone: string | null; isCurrent: boolea
   background: transparent;
   border: none;
   cursor: pointer;
-  transition: background 0.15s ease, color 0.15s ease;
+  transition: background var(--hf-motion-sm) ease, color var(--hf-motion-sm) ease;
 }
 
 .lgrid-gran button + button {

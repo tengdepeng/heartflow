@@ -153,7 +153,7 @@ const breathHint = '跟随光球：胀大时缓缓吸气，缩小时慢慢呼气
   border-radius: var(--hf-r-md);
   background: transparent;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
   text-align: left;
 }
 .scp-item.active {
@@ -310,7 +310,7 @@ const breathHint = '跟随光球：胀大时缓缓吸气，缩小时慢慢呼气
   height: 100%;
   border-radius: var(--hf-r-hair);
   background: #f0c040;
-  transition: width 0.2s;
+  transition: width var(--hf-motion-md);
 }
 .scp-volume-btns {
   display: flex;
@@ -324,7 +324,7 @@ const breathHint = '跟随光球：胀大时缓缓吸气，缩小时慢慢呼气
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
   font-size: var(--hf-f-xs);
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .scp-btn:hover {
   border-color: #f0c040;

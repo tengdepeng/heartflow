@@ -917,7 +917,7 @@ const restTips: RestTip[] = [
 .bc-link {
   color: var(--text-secondary);
   text-decoration: none;
-  transition: color var(--transition);
+  transition: color var(--hf-motion-lg) ease;
   letter-spacing: 0.5px;
 }
 
@@ -962,7 +962,7 @@ const restTips: RestTip[] = [
   font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
-  transition: all var(--transition);
+  transition: all var(--hf-motion-lg) ease;
   letter-spacing: 1px;
 }
 
@@ -1003,7 +1003,7 @@ const restTips: RestTip[] = [
   font-size: var(--hf-f-sm);
   letter-spacing: 0.5px;
   outline: none;
-  transition: all var(--transition);
+  transition: all var(--hf-motion-lg) ease;
 }
 
 .rest-search-input::placeholder {
@@ -1026,7 +1026,7 @@ const restTips: RestTip[] = [
   cursor: pointer;
   padding: var(--hf-s-xs) var(--hf-s-sm);
   opacity: 0.6;
-  transition: opacity var(--transition);
+  transition: opacity var(--hf-motion-lg) ease;
 }
 
 .rest-search-clear:hover {
@@ -1049,7 +1049,7 @@ const restTips: RestTip[] = [
   background: var(--card-bg);
   border: 1px solid var(--card-border);
   border-radius: var(--hf-r-sm);
-  transition: all var(--transition);
+  transition: all var(--hf-motion-lg) ease;
 }
 
 .rest-overview-stat:hover {
@@ -1100,7 +1100,7 @@ const restTips: RestTip[] = [
   font-size: var(--hf-f-sm);
   letter-spacing: 1px;
   cursor: pointer;
-  transition: all var(--transition);
+  transition: all var(--hf-motion-lg) ease;
   z-index: var(--hf-z-raised);
   position: relative;
 }
@@ -1172,7 +1172,7 @@ const restTips: RestTip[] = [
   color: var(--text-primary);
   font-size: var(--hf-f-sm);
   outline: none;
-  transition: all var(--transition);
+  transition: all var(--hf-motion-lg) ease;
 }
 
 .rff-input:focus {
@@ -1192,7 +1192,7 @@ const restTips: RestTip[] = [
   color: var(--text-primary);
   font-size: var(--hf-f-sm);
   outline: none;
-  transition: all var(--transition);
+  transition: all var(--hf-motion-lg) ease;
   cursor: pointer;
   appearance: none;
   -webkit-appearance: none;
@@ -1225,7 +1225,7 @@ const restTips: RestTip[] = [
   color: var(--text-secondary);
   font-size: var(--hf-f-sm);
   cursor: pointer;
-  transition: all var(--transition);
+  transition: all var(--hf-motion-lg) ease;
   text-align: center;
 }
 
@@ -1252,7 +1252,7 @@ const restTips: RestTip[] = [
   font-size: var(--hf-f-xs);
   letter-spacing: 0.5px;
   cursor: pointer;
-  transition: all var(--transition);
+  transition: all var(--hf-motion-lg) ease;
   border: 1px solid transparent;
 }
 
@@ -1298,7 +1298,7 @@ const restTips: RestTip[] = [
   background: var(--card-bg);
   border: 1px solid var(--card-border);
   border-radius: var(--hf-r-md);
-  transition: all var(--transition);
+  transition: all var(--hf-motion-lg) ease;
   cursor: pointer;
 }
 
@@ -1356,7 +1356,7 @@ const restTips: RestTip[] = [
   height: 100%;
   background: linear-gradient(90deg, rgba(122, 184, 122, 0.4), var(--accent));
   border-radius: var(--hf-r-hair);
-  transition: width 0.6s ease;
+  transition: width var(--hf-motion-3xl) ease;
 }
 
 .rpc-recovery-label {
@@ -1396,7 +1396,7 @@ const restTips: RestTip[] = [
   background: var(--card-bg);
   border: 1px solid var(--card-border);
   border-radius: var(--hf-r-sm);
-  transition: all var(--transition);
+  transition: all var(--hf-motion-lg) ease;
   animation: rest-card-in 0.4s ease both;
   animation-delay: var(--break-delay);
 }
@@ -1458,7 +1458,7 @@ const restTips: RestTip[] = [
   background: var(--card-bg);
   border: 1px solid var(--card-border);
   border-radius: var(--hf-r-sm);
-  transition: all var(--transition);
+  transition: all var(--hf-motion-lg) ease;
   animation: rest-card-in 0.4s ease both;
   animation-delay: var(--tip-delay);
 }
@@ -1556,7 +1556,7 @@ const restTips: RestTip[] = [
   color: var(--text-primary);
   font-size: var(--hf-f-sm);
   outline: none;
-  transition: all var(--transition);
+  transition: all var(--hf-motion-lg) ease;
 }
 
 .rmf-input:focus {
@@ -1580,7 +1580,7 @@ const restTips: RestTip[] = [
   height: 100%;
   background: linear-gradient(90deg, rgba(122, 184, 122, 0.4), var(--accent));
   border-radius: var(--hf-r-hair);
-  transition: width 0.3s ease;
+  transition: width var(--hf-motion-xl) ease;
 }
 
 .rest-modal-actions {
@@ -1596,7 +1596,7 @@ const restTips: RestTip[] = [
   font-size: var(--hf-f-xs);
   letter-spacing: 0.5px;
   cursor: pointer;
-  transition: all var(--transition);
+  transition: all var(--hf-motion-lg) ease;
   border: 1px solid transparent;
 }
 
@@ -1639,7 +1639,7 @@ const restTips: RestTip[] = [
   border: 1px solid var(--card-border);
   border-radius: var(--hf-r-sm);
   text-decoration: none;
-  transition: all var(--transition);
+  transition: all var(--hf-motion-lg) ease;
 }
 
 .rest-nav-link:hover {
@@ -1767,7 +1767,7 @@ const restTips: RestTip[] = [
   font-size: var(--hf-f-base);
   font-family: inherit;
   cursor: pointer;
-  transition: all var(--transition);
+  transition: all var(--hf-motion-lg) ease;
   letter-spacing: 1px;
 }
 
@@ -1858,7 +1858,7 @@ const restTips: RestTip[] = [
   background: rgba(var(--accent-rgb), 0.08);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
   letter-spacing: 1px;
-  transition: all 0.5s ease;
+  transition: all calc(var(--hf-motion-2xl) + var(--hf-motion-xs)) ease;
 }
 
 /* ---- H12 定时桌面提醒 ---- */
@@ -1871,7 +1871,7 @@ const restTips: RestTip[] = [
   padding: var(--hf-s-sm) var(--hf-s-md); border-radius: var(--hf-r-md);
   background: rgba(255,255,255,0.03);
   border: 1px solid rgba(255,255,255,0.06);
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .reminder-item.disabled { opacity: 0.4; text-decoration: line-through; }
 .reminder-time {
@@ -1883,7 +1883,7 @@ const restTips: RestTip[] = [
 .reminder-toggle, .reminder-del {
   background: transparent; border: none; cursor: pointer;
   font-size: var(--hf-f-md); padding: var(--hf-s-xxs) var(--hf-s-xs); border-radius: var(--hf-r-xs);
-  transition: background 0.15s;
+  transition: background var(--hf-motion-sm);
 }
 .reminder-toggle:hover, .reminder-del:hover { background: rgba(255,255,255,0.08); }
 .reminder-del:hover { color: #c46a5a; }
@@ -1914,7 +1914,7 @@ const restTips: RestTip[] = [
   background: rgba(var(--accent-rgb, 212,165,116), 0.15);
   border: 1px solid rgba(var(--accent-rgb, 212,165,116), 0.3);
   color: var(--accent, #d4a574); font-size: var(--hf-f-xs); font-weight: 600;
-  font-family: inherit; cursor: pointer; transition: all 0.15s;
+  font-family: inherit; cursor: pointer; transition: all var(--hf-motion-sm);
 }
 .hf-btn-add:hover {
   background: rgba(var(--accent-rgb, 212,165,116), 0.25);

@@ -73,7 +73,7 @@ function onLaunch(category: IntentCategory) {
   color: var(--text-high);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
   text-align: center;
 }
 

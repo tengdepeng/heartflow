@@ -86,7 +86,7 @@ const { merit, today, soundOn, isEmpty, knock, toggleSound } = useMeritWoodenFis
   background: rgba(0, 0, 0, 0.2);
   font-size: var(--hf-f-md);
   cursor: pointer;
-  transition: transform 0.15s ease, background 0.15s ease;
+  transition: transform var(--hf-motion-sm) ease, background var(--hf-motion-sm) ease;
 }
 
 .mwf-sound:hover {
@@ -125,7 +125,7 @@ const { merit, today, soundOn, isEmpty, knock, toggleSound } = useMeritWoodenFis
     inset 0 -6px 14px rgba(0, 0, 0, 0.4),
     inset 0 6px 12px rgba(255, 220, 170, 0.18),
     0 8px 20px rgba(0, 0, 0, 0.35);
-  transition: transform 0.12s ease;
+  transition: transform calc(var(--hf-motion-sm) - 30ms) ease;
 }
 
 .mwf-fish-body::before {

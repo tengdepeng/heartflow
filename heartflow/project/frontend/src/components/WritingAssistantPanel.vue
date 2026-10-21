@@ -281,7 +281,7 @@ function fmt(iso: string): string {
   font-size: var(--hf-f-xs);
   padding: var(--hf-s-xs) var(--hf-s-md);
   cursor: pointer;
-  transition: background 0.2s;
+  transition: background var(--hf-motion-md);
 }
 .wa-btn:hover:not(:disabled) {
   background: rgba(255, 255, 255, 0.1);

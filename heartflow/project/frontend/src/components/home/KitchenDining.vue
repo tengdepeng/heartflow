@@ -657,7 +657,7 @@ onUnmounted(() => {
   height: 100%;
   background: linear-gradient(90deg, var(--amber-600), var(--amber-300), var(--amber-100));
   border-radius: var(--hf-r-hair);
-  transition: width 0.6s ease;
+  transition: width var(--hf-motion-3xl) ease;
   position: relative;
 }
 
@@ -669,7 +669,7 @@ onUnmounted(() => {
   transform: translate(-50%, -50%);
   background: radial-gradient(circle, rgba(253, 232, 200, 0.6), transparent 70%);
   pointer-events: none;
-  transition: left 0.6s ease;
+  transition: left var(--hf-motion-3xl) ease;
 }
 
 /* ---- 烹饪状态 ---- */
@@ -716,7 +716,7 @@ onUnmounted(() => {
   background: rgba(82, 48, 16, 0.25);
   border-radius: var(--hf-r-md);
   border: 1px solid rgba(194, 129, 48, 0.12);
-  transition: background 0.2s;
+  transition: background var(--hf-motion-md);
 }
 
 .provision-item:hover {
@@ -788,7 +788,7 @@ onUnmounted(() => {
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.25s ease;
+  transition: all var(--hf-motion-lg) ease;
   white-space: nowrap;
 }
 
@@ -820,7 +820,7 @@ onUnmounted(() => {
   color: var(--text-primary);
   font-size: var(--hf-f-sm);
   font-family: inherit;
-  transition: border-color 0.2s ease, background 0.2s ease;
+  transition: border-color var(--hf-motion-md) ease, background var(--hf-motion-md) ease;
 }
 
 .provision-item__stock-input {
@@ -858,7 +858,7 @@ onUnmounted(() => {
   font-size: var(--hf-f-base);
   line-height: 1;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all var(--hf-motion-md) ease;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -940,7 +940,7 @@ onUnmounted(() => {
   font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all var(--hf-motion-md) ease;
 }
 
 .provision-add__btn:hover,
@@ -1020,7 +1020,7 @@ onUnmounted(() => {
   font-size: var(--hf-f-base);
   line-height: 1;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all var(--hf-motion-md) ease;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1098,7 +1098,7 @@ onUnmounted(() => {
   font-weight: 600;
   letter-spacing: 2px;
   cursor: pointer;
-  transition: all 0.25s ease;
+  transition: all var(--hf-motion-lg) ease;
   box-shadow: 0 2px 12px rgba(194, 129, 48, 0.2);
   font-family: inherit;
 }
@@ -1116,7 +1116,7 @@ onUnmounted(() => {
 
 .nav-btn__icon {
   font-size: var(--hf-f-lg);
-  transition: transform 0.2s;
+  transition: transform var(--hf-motion-md);
 }
 
 .nav-btn:hover .nav-btn__icon {

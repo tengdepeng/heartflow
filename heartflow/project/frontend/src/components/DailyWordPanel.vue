@@ -194,7 +194,7 @@ onMounted(() => {
 .dwp-title-wrap { display: flex; flex-direction: column; gap: var(--hf-s-xxs); }
 .dwp-title { font-size: var(--hf-f-sm); letter-spacing: 2px; color: var(--text-high, rgba(232, 224, 216, 0.88)); }
 .dwp-sub { font-size: var(--hf-f-xs); color: rgba(var(--accent-rgb), 0.45); }
-.dwp-refresh { font-size: var(--hf-f-xs); padding: var(--hf-s-xs) var(--hf-s-md); border-radius: var(--hf-r-sm); border: 1px solid rgba(var(--accent-rgb), 0.3); background: rgba(var(--accent-rgb), 0.08); color: var(--accent, #d4a574); font-family: inherit; cursor: pointer; transition: all 0.2s; }
+.dwp-refresh { font-size: var(--hf-f-xs); padding: var(--hf-s-xs) var(--hf-s-md); border-radius: var(--hf-r-sm); border: 1px solid rgba(var(--accent-rgb), 0.3); background: rgba(var(--accent-rgb), 0.08); color: var(--accent, #d4a574); font-family: inherit; cursor: pointer; transition: all var(--hf-motion-md); }
 .dwp-refresh:hover:not(:disabled) { background: rgba(var(--accent-rgb), 0.18); border-color: rgba(var(--accent-rgb), 0.5); }
 .dwp-refresh:disabled { opacity: 0.35; cursor: not-allowed; }
 
@@ -245,7 +245,7 @@ onMounted(() => {
 .dwp-empty { display: flex; flex-direction: column; align-items: center; gap: var(--hf-s-sm); padding: var(--hf-s-2xl) 0; text-align: center; }
 .dwp-empty-icon { font-size: var(--hf-icon-xl); opacity: 0.5; }
 .dwp-empty p { font-size: var(--hf-f-xs); color: rgba(232, 221, 208, 0.5); margin: 0; }
-.dwp-btn { font-size: var(--hf-f-xs); padding: var(--hf-s-sm) var(--hf-s-lg); border-radius: var(--hf-r-sm); border: 1px solid rgba(var(--accent-rgb), 0.3); background: rgba(var(--accent-rgb), 0.1); color: var(--accent, #d4a574); font-family: inherit; cursor: pointer; transition: all 0.2s; }
+.dwp-btn { font-size: var(--hf-f-xs); padding: var(--hf-s-sm) var(--hf-s-lg); border-radius: var(--hf-r-sm); border: 1px solid rgba(var(--accent-rgb), 0.3); background: rgba(var(--accent-rgb), 0.1); color: var(--accent, #d4a574); font-family: inherit; cursor: pointer; transition: all var(--hf-motion-md); }
 .dwp-btn:hover { background: rgba(var(--accent-rgb), 0.18); border-color: rgba(var(--accent-rgb), 0.5); }
 
 .dwp-history { margin-top: var(--hf-s-md); }

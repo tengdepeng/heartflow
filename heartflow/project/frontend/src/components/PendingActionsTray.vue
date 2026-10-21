@@ -189,7 +189,7 @@ onUnmounted(() => {
   background: transparent;
   color: rgba(255, 255, 255, 0.8);
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: all var(--hf-motion-sm) ease;
 }
 
 .pat-btn:hover {
@@ -210,7 +210,7 @@ onUnmounted(() => {
 
 .pat-enter-active,
 .pat-leave-active {
-  transition: all 0.25s ease;
+  transition: all var(--hf-motion-lg) ease;
 }
 
 .pat-enter-from,

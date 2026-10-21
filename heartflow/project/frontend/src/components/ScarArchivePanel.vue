@@ -327,7 +327,7 @@ const lastActiveLabel = computed(() => {
   height: 100%;
   border-radius: var(--hf-r-pill);
   background: linear-gradient(90deg, #c48a6a, #e8c060);
-  transition: width 0.4s ease;
+  transition: width var(--hf-motion-2xl) ease;
 }
 
 .scap-health-val {
@@ -390,7 +390,7 @@ const lastActiveLabel = computed(() => {
   height: 100%;
   border-radius: var(--hf-r-pill);
   background: linear-gradient(90deg, #c48a6a, #e8c060);
-  transition: width 0.4s ease;
+  transition: width var(--hf-motion-2xl) ease;
 }
 
 .scap-dist-num {

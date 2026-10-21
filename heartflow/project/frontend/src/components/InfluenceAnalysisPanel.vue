@@ -265,7 +265,7 @@ const healthRing = computed(() => {
 .iap-health-item span { font-size: var(--hf-f-micro); color: rgba(232, 221, 208, 0.45); }
 
 .iap-rank { display: flex; flex-direction: column; gap: var(--hf-s-sm); }
-.iap-rank-row { display: flex; align-items: center; gap: var(--hf-s-sm); padding: var(--hf-s-sm) var(--hf-s-md); border-radius: var(--hf-r-md); background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.05); cursor: pointer; transition: all 0.25s ease; }
+.iap-rank-row { display: flex; align-items: center; gap: var(--hf-s-sm); padding: var(--hf-s-sm) var(--hf-s-md); border-radius: var(--hf-r-md); background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.05); cursor: pointer; transition: all var(--hf-motion-lg) ease; }
 .iap-rank-row:hover { background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.14); }
 .iap-rank-row.selected { border-color: rgba(var(--accent-rgb), 0.35); background: rgba(var(--accent-rgb), 0.08); }
 .iap-rank-idx { width: 22px; height: 22px; border-radius: 50%; background: rgba(255,255,255,0.06); display: flex; align-items: center; justify-content: center; font-size: var(--hf-f-xs); color: rgba(232,221,208,0.6); flex-shrink: 0; }

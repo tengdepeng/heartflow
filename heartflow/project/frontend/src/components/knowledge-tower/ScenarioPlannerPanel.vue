@@ -458,7 +458,7 @@ onMounted(() => {
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .scp-btn--primary {
   background: rgba(240, 192, 64, 0.12);

@@ -352,7 +352,7 @@ onUnmounted(() => {
   padding: var(--hf-s-xs) var(--hf-s-sm);
   border-radius: var(--hf-r-md);
   background: rgba(var(--accent-rgb), 0.08);
-  transition: all 0.3s ease;
+  transition: all var(--hf-motion-xl) ease;
 }
 
 .ritual-phase.active {
@@ -368,7 +368,7 @@ onUnmounted(() => {
   height: 6px;
   border-radius: 50%;
   background: var(--text-secondary);
-  transition: all 0.3s ease;
+  transition: all var(--hf-motion-xl) ease;
 }
 
 .ritual-phase.active .phase-dot {
@@ -450,7 +450,7 @@ onUnmounted(() => {
   border: none;
   font-size: var(--hf-f-base);
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all var(--hf-motion-md) ease;
 }
 
 .ritual-btn--start {
@@ -482,11 +482,11 @@ onUnmounted(() => {
 
 /* 过渡动画 */
 .ritual-overlay-enter-active {
-  transition: opacity 0.3s ease;
+  transition: opacity var(--hf-motion-xl) ease;
 }
 
 .ritual-overlay-leave-active {
-  transition: opacity 0.2s ease;
+  transition: opacity var(--hf-motion-md) ease;
 }
 
 .ritual-overlay-enter-from,

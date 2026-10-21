@@ -283,7 +283,7 @@ const showFinish = computed(() =>
   overflow: hidden;
   transform: translateY(10px);
   pointer-events: none;
-  transition: opacity 0.45s ease, transform 0.45s ease, max-height 0.45s ease;
+  transition: opacity calc(var(--hf-motion-2xl) + 50ms) ease, transform calc(var(--hf-motion-2xl) + 50ms) ease, max-height calc(var(--hf-motion-2xl) + 50ms) ease;
 }
 .timer-controls.reveal .timer-panel {
   opacity: 1;
@@ -310,8 +310,8 @@ const showFinish = computed(() =>
   overflow: hidden;
   transform: translateY(-6px);
   pointer-events: none;
-  transition: opacity 0.35s ease, transform 0.35s ease, max-height 0.35s ease,
-    margin-bottom 0.35s ease, padding 0.35s ease, border-color 0.35s ease;
+  transition: opacity calc(var(--hf-motion-xl) + 50ms) ease, transform calc(var(--hf-motion-xl) + 50ms) ease, max-height calc(var(--hf-motion-xl) + 50ms) ease,
+    margin-bottom calc(var(--hf-motion-xl) + 50ms) ease, padding calc(var(--hf-motion-xl) + 50ms) ease, border-color calc(var(--hf-motion-xl) + 50ms) ease;
 }
 /* 与 .timer-panel 同源：仅悬停/聚焦（或 forceReveal）时浮现，其余自动隐藏 */
 .timer-controls.reveal .timer-status {
@@ -382,7 +382,7 @@ const showFinish = computed(() =>
   font-weight: 500;
   white-space: nowrap;
   cursor: pointer;
-  transition: all var(--transition);
+  transition: all var(--hf-motion-md) ease;
 }
 
 .mode-tab:hover {
@@ -462,7 +462,7 @@ const showFinish = computed(() =>
 }
 
 .progress-fill {
-  transition: stroke-dashoffset 0.3s ease;
+  transition: stroke-dashoffset var(--hf-motion-xl) ease;
   filter: drop-shadow(0 0 6px currentColor);
   opacity: 0.75;
 }
@@ -511,7 +511,7 @@ const showFinish = computed(() =>
   font-weight: 500;
   cursor: pointer;
   backdrop-filter: blur(12px);
-  transition: all var(--transition);
+  transition: all var(--hf-motion-md) ease;
 }
 
 .overflow-toggle:hover {
@@ -548,7 +548,7 @@ const showFinish = computed(() =>
   font-size: var(--hf-f-sm);
   font-weight: 600;
   cursor: pointer;
-  transition: all var(--transition);
+  transition: all var(--hf-motion-md) ease;
   backdrop-filter: blur(10px);
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14);
 }

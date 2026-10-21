@@ -384,7 +384,7 @@ function fmtDate(iso: string): string {
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
   max-width: 220px;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -433,7 +433,7 @@ function fmtDate(iso: string): string {
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 
 .kvp-btn:hover { background: rgba(240, 192, 96, 0.16); }

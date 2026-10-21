@@ -349,7 +349,7 @@ function shortDate(iso: string): string {
   background: rgba(138, 154, 122, 0.14);
   overflow: hidden;
 }
-.ggap-phase-fill { height: 100%; border-radius: var(--hf-r-pill); transition: width 0.3s; }
+.ggap-phase-fill { height: 100%; border-radius: var(--hf-r-pill); transition: width var(--hf-motion-xl); }
 .ggap-phase-count { font-size: var(--hf-f-xs); width: 22px; text-align: right; color: #e6d3ad; }
 
 /* 目标标签 */
@@ -391,7 +391,7 @@ function shortDate(iso: string): string {
   min-height: var(--hf-ctrl-mini);
 }
 .ggap-progress-track { height: 9px; border-radius: var(--hf-r-pill); background: rgba(148, 145, 138, 0.16); overflow: hidden; }
-.ggap-progress-fill { height: 100%; border-radius: var(--hf-r-pill); background: linear-gradient(90deg, #c3b06a, #8a9a7a); transition: width 0.3s; }
+.ggap-progress-fill { height: 100%; border-radius: var(--hf-r-pill); background: linear-gradient(90deg, #c3b06a, #8a9a7a); transition: width var(--hf-motion-xl); }
 .ggap-progress-text { font-size: var(--hf-f-xs); opacity: 0.72; }
 .ggap-snap-row { margin-top: var(--hf-s-sm); display: flex; gap: var(--hf-s-sm); font-size: var(--hf-f-xs); opacity: 0.85; }
 .ggap-trend.trend-up { color: #8a9a7a; }

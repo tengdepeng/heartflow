@@ -279,7 +279,7 @@ function onRemove(id: string): void {
 .sv-progress-row { display: flex; justify-content: space-between; font-size: var(--hf-f-xs); color: #8a9a7a; margin-bottom: var(--hf-s-xs); }
 .sv-progress-row b { color: #d9decf; }
 .sv-bar { height: 6px; background: #262b24; border-radius: var(--hf-r-hair); overflow: hidden; }
-.sv-bar-fill { height: 100%; transition: width 0.3s; }
+.sv-bar-fill { height: 100%; transition: width var(--hf-motion-xl); }
 .sv-remain { font-size: var(--hf-f-xs); color: #8a9a7a; margin-top: var(--hf-s-xs); display: block; }
 .sv-remain.clear { color: #8a9a7a; }
 

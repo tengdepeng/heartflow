@@ -460,7 +460,7 @@ onMounted(() => {
   height: 100%;
   border-radius: var(--hf-r-hair);
   background: rgba(var(--accent-rgb, 212, 165, 116), 0.8);
-  transition: width 0.4s ease;
+  transition: width var(--hf-motion-2xl) ease;
 }
 .pfp-fq-dim-bar.missing {
   background: rgba(148, 163, 184, 0.45);
@@ -522,7 +522,7 @@ onMounted(() => {
   height: 100%;
   border-radius: var(--hf-r-hair);
   background: linear-gradient(90deg, rgba(var(--accent-rgb, 212, 165, 116), 0.5), rgba(var(--accent-rgb, 212, 165, 116), 0.9));
-  transition: width 0.4s ease;
+  transition: width var(--hf-motion-2xl) ease;
 }
 .pfp-hotspot-count { flex: 0 0 auto; min-width: 26px; text-align: right; }
 .pfp-intr-hint {
@@ -572,7 +572,7 @@ onMounted(() => {
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: background 0.2s, border-color 0.2s;
+  transition: background var(--hf-motion-md), border-color var(--hf-motion-md);
 }
 .pfp-btn:hover {
   background: rgba(var(--accent-rgb, 212, 165, 116), 0.18);

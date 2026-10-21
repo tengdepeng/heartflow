@@ -187,7 +187,7 @@ onMounted(() => {
 .acp-input { flex: 1; padding: var(--hf-s-sm) var(--hf-s-md); border-radius: var(--hf-r-sm); border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.04); color: var(--text-high, rgba(232, 224, 216, 0.88)); font-size: var(--hf-f-xs); font-family: inherit; outline: none; }
 .acp-input:focus { border-color: rgba(var(--accent-rgb), 0.4); }
 .acp-input::placeholder { color: rgba(232, 221, 208, 0.35); }
-.acp-add-btn { padding: var(--hf-s-sm) var(--hf-s-lg); border-radius: var(--hf-r-sm); border: 1px solid rgba(var(--accent-rgb), 0.3); background: rgba(var(--accent-rgb), 0.1); color: var(--accent, #d4a574); font-size: var(--hf-f-xs); font-family: inherit; cursor: pointer; transition: all 0.2s; }
+.acp-add-btn { padding: var(--hf-s-sm) var(--hf-s-lg); border-radius: var(--hf-r-sm); border: 1px solid rgba(var(--accent-rgb), 0.3); background: rgba(var(--accent-rgb), 0.1); color: var(--accent, #d4a574); font-size: var(--hf-f-xs); font-family: inherit; cursor: pointer; transition: all var(--hf-motion-md); }
 .acp-add-btn:hover:not(:disabled) { background: rgba(var(--accent-rgb), 0.18); border-color: rgba(var(--accent-rgb), 0.5); }
 .acp-add-btn:disabled { opacity: 0.35; cursor: not-allowed; }
 
@@ -206,7 +206,7 @@ onMounted(() => {
 .acp-ritual-name { font-size: var(--hf-f-xs); color: #f0c040; }
 .acp-ritual-steps { margin: var(--hf-s-xs) 0 0; padding-left: var(--hf-s-lg); font-size: var(--hf-f-micro); color: rgba(232, 221, 208, 0.55); line-height: 1.7; }
 
-.acp-btn { padding: var(--hf-s-xs) var(--hf-s-md); border-radius: var(--hf-r-sm); border: 1px solid rgba(var(--accent-rgb), 0.3); background: rgba(var(--accent-rgb), 0.1); color: var(--accent, #d4a574); font-size: var(--hf-f-xs); font-family: inherit; cursor: pointer; transition: all 0.2s; }
+.acp-btn { padding: var(--hf-s-xs) var(--hf-s-md); border-radius: var(--hf-r-sm); border: 1px solid rgba(var(--accent-rgb), 0.3); background: rgba(var(--accent-rgb), 0.1); color: var(--accent, #d4a574); font-size: var(--hf-f-xs); font-family: inherit; cursor: pointer; transition: all var(--hf-motion-md); }
 .acp-btn:hover { background: rgba(var(--accent-rgb), 0.18); }
 .acp-btn--small {
   display: inline-flex;

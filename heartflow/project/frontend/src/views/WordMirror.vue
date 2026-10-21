@@ -848,7 +848,7 @@ function analyzeWriting() {
   line-height: 1.6;
   outline: none;
   resize: vertical;
-  transition: border-color 0.2s;
+  transition: border-color var(--hf-motion-md);
 }
 .wm-input:focus {
   border-color: rgba(var(--accent-rgb), 0.35);
@@ -864,7 +864,7 @@ function analyzeWriting() {
   cursor: pointer;
   white-space: nowrap;
   align-self: flex-end;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .wm-btn:hover:not(:disabled) {
   background: rgba(var(--accent-rgb), 0.18);
@@ -898,7 +898,7 @@ section h3 {
 }
 .wm-star-word {
   font-weight: 500;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
   cursor: default;
   color: var(--accent);
 }
@@ -914,7 +914,7 @@ section h3 {
   font-size: var(--hf-f-xs);
   color: #fff;
   min-width: 60px;
-  transition: width 0.6s;
+  transition: width var(--hf-motion-3xl);
 }
 
 /* ============== 字间关联 ============== */
@@ -1036,7 +1036,7 @@ section h3 {
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .wm-stale-toggle:hover {
   color: var(--accent);
@@ -1062,7 +1062,7 @@ section h3 {
   align-items: center;
   cursor: pointer;
   border-radius: var(--hf-r-sm);
-  transition: background-color 0.2s;
+  transition: background-color var(--hf-motion-md);
 }
 .wm-review-head:hover,
 .wm-review-head:focus-visible {
@@ -1119,7 +1119,7 @@ section h3 {
   color: var(--accent);
   font-family: inherit;
   cursor: pointer;
-  transition: background 0.2s, border-color 0.2s;
+  transition: background var(--hf-motion-md), border-color var(--hf-motion-md);
 }
 .wm-review-btn:hover {
   background: rgba(var(--accent-rgb), 0.12);
@@ -1175,7 +1175,7 @@ section h3 {
   font-size: var(--hf-f-sm);
   font-family: inherit;
   outline: none;
-  transition: border-color 0.2s;
+  transition: border-color var(--hf-motion-md);
 }
 .wm-form-input:focus {
   border-color: rgba(var(--accent-rgb), 0.4);
@@ -1204,7 +1204,7 @@ section h3 {
   font-size: var(--hf-f-sm);
   font-family: inherit;
   outline: none;
-  transition: border-color 0.2s;
+  transition: border-color var(--hf-motion-md);
 }
 .wm-search-input:focus {
   border-color: rgba(var(--accent-rgb), 0.4);
@@ -1222,7 +1222,7 @@ section h3 {
   font-family: inherit;
   outline: none;
   cursor: pointer;
-  transition: border-color 0.2s;
+  transition: border-color var(--hf-motion-md);
 }
 .wm-filter-select:focus {
   border-color: rgba(var(--accent-rgb), 0.4);
@@ -1244,7 +1244,7 @@ section h3 {
   background: var(--card-bg);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
   user-select: none;
 }
 .wm-group-header:hover {
@@ -1269,7 +1269,7 @@ section h3 {
 .group-toggle {
   font-size: var(--hf-f-xs);
   opacity: 0.4;
-  transition: transform 0.2s;
+  transition: transform var(--hf-motion-md);
   color: var(--accent);
 }
 .group-body {
@@ -1287,7 +1287,7 @@ section h3 {
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   background: var(--card-bg);
   border-left: 3px solid var(--accent);
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .wm-word-card:hover {
   border-color: rgba(var(--accent-rgb), 0.18);
@@ -1296,7 +1296,7 @@ section h3 {
 .wm-word-card--stale {
   opacity: 0.45;
   filter: grayscale(0.4);
-  transition: opacity 0.25s, filter 0.25s, border-color 0.2s, background 0.2s;
+  transition: opacity var(--hf-motion-lg), filter var(--hf-motion-lg), border-color var(--hf-motion-md), background var(--hf-motion-md);
 }
 .wm-word-card--stale:hover {
   opacity: 0.85;
@@ -1338,7 +1338,7 @@ section h3 {
 .star {
   font-size: var(--hf-f-sm);
   color: rgba(var(--accent-rgb), 0.15);
-  transition: color 0.15s;
+  transition: color var(--hf-motion-sm);
 }
 .star.filled {
   color: var(--accent);
@@ -1369,7 +1369,7 @@ section h3 {
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .wm-del-btn:hover {
   color: var(--danger);
@@ -1382,7 +1382,7 @@ section h3 {
   cursor: pointer;
   font-size: var(--hf-f-base);
   padding: var(--hf-s-xxs) var(--hf-s-xs);
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .wm-fav-btn:hover {
   color: var(--accent);
@@ -1438,7 +1438,7 @@ section h3 {
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
   white-space: nowrap;
 }
 .wm-tab:hover {
@@ -1579,7 +1579,7 @@ section h3 {
   background: var(--card-bg);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .wm-template-card:hover {
   border-color: rgba(var(--accent-rgb), 0.25);
@@ -1689,7 +1689,7 @@ section h3 {
   height: 100%;
   border-radius: var(--hf-r-hair);
   background: var(--accent);
-  transition: width 0.4s ease;
+  transition: width var(--hf-motion-2xl) ease;
 }
 .wm-suggestions {
   margin-top: var(--hf-s-md);

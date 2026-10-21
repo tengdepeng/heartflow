@@ -475,7 +475,7 @@ void openGoalEditor
 /* 工具条：视图切换 · 排序 · 显示私密（INCR-522） */
 .bsf-tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--hf-s-sm); }
 .bsf-view-switch { display: inline-flex; padding: var(--hf-s-xxs); border-radius: var(--hf-r-sm); background: rgba(var(--bg-card-rgb), 0.5); border: 1px solid rgba(var(--accent-rgb), 0.1); }
-.bsf-view-btn { border: none; background: transparent; color: var(--text-secondary); font-size: var(--hf-f-xs); font-family: inherit; padding: var(--hf-s-xs) var(--hf-s-md); border-radius: var(--hf-r-sm); cursor: pointer; transition: all 0.2s; }
+.bsf-view-btn { border: none; background: transparent; color: var(--text-secondary); font-size: var(--hf-f-xs); font-family: inherit; padding: var(--hf-s-xs) var(--hf-s-md); border-radius: var(--hf-r-sm); cursor: pointer; transition: all var(--hf-motion-md); }
 .bsf-view-btn:hover { color: rgba(var(--text-primary-rgb), 0.75); }
 .bsf-view-btn.active { background: rgba(var(--accent-rgb), 0.12); color: var(--accent); }
 .bsf-sort-field { display: inline-flex; align-items: center; gap: var(--hf-s-xs); font-size: var(--hf-f-xs); color: var(--text-secondary); }
@@ -486,7 +486,7 @@ void openGoalEditor
 
 .bsf-pin-flag { font-size: var(--hf-f-micro); margin-right: var(--hf-s-xxs); }
 .bsf-book.is-private { border-style: dashed; }
-.bsf-pin, .bsf-priv { border: none; background: transparent; cursor: pointer; font-size: var(--hf-f-xs); line-height: 1; padding: var(--hf-s-xs) var(--hf-s-xs); border-radius: var(--hf-r-xs); filter: grayscale(1) opacity(0.45); transition: filter 0.15s, background 0.15s; }
+.bsf-pin, .bsf-priv { border: none; background: transparent; cursor: pointer; font-size: var(--hf-f-xs); line-height: 1; padding: var(--hf-s-xs) var(--hf-s-xs); border-radius: var(--hf-r-xs); filter: grayscale(1) opacity(0.45); transition: filter var(--hf-motion-sm), background var(--hf-motion-sm); }
 .bsf-pin:hover, .bsf-priv:hover { background: rgba(var(--accent-rgb), 0.1); }
 .bsf-pin.on, .bsf-priv.on { filter: none; }
 .bsf-hidden-note { margin: 0; font-size: var(--hf-f-xs); color: rgba(var(--text-primary-rgb), 0.4); text-align: center; padding-top: var(--hf-s-xs); }
@@ -497,7 +497,7 @@ void openGoalEditor
 .bsf-goal-label { font-size: var(--hf-f-xs); color: var(--text-secondary); }
 .bsf-goal-val { font-size: var(--hf-f-sm); color: var(--accent); font-weight: 500; }
 .bsf-goal-bar { height: 6px; border-radius: var(--hf-r-hair); background: rgba(var(--accent-rgb), 0.1); overflow: hidden; }
-.bsf-goal-bar i { display: block; height: 100%; border-radius: var(--hf-r-hair); background: linear-gradient(90deg, #c49a5a, #8a9a7a); transition: width 0.3s; }
+.bsf-goal-bar i { display: block; height: 100%; border-radius: var(--hf-r-hair); background: linear-gradient(90deg, #c49a5a, #8a9a7a); transition: width var(--hf-motion-xl); }
 .bsf-goal-edit { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--hf-s-sm); }
 .bsf-field { display: inline-flex; flex-direction: column; gap: var(--hf-s-xxs); font-size: var(--hf-f-xs); color: var(--text-secondary); }
 .bsf-num { width: 84px; padding: var(--hf-s-xs) var(--hf-s-sm); border-radius: var(--hf-r-sm); border: 1px solid rgba(var(--accent-rgb), 0.15); background: rgba(0,0,0,0.25); color: var(--text-high); font-size: var(--hf-f-xs); font-family: inherit; }
@@ -527,7 +527,7 @@ void openGoalEditor
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-lg);
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
   white-space: nowrap;
 }
 .bsf-btn:hover:not(:disabled) { background: rgba(var(--accent-rgb), 0.18); border-color: rgba(var(--accent-rgb), 0.45); }
@@ -561,13 +561,13 @@ void openGoalEditor
 
 /* 标签筛选条 */
 .bsf-tagbar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--hf-s-xs); }
-.bsf-tagchip { display: inline-flex; align-items: center; gap: var(--hf-s-xs); padding: var(--hf-s-xs) var(--hf-s-md); border-radius: var(--hf-r-lg); border: 1px solid rgba(var(--accent-rgb), 0.14); background: transparent; color: rgba(var(--text-primary-rgb), 0.5); font-size: var(--hf-f-xs); font-family: inherit; cursor: pointer; transition: all 0.2s; }
+.bsf-tagchip { display: inline-flex; align-items: center; gap: var(--hf-s-xs); padding: var(--hf-s-xs) var(--hf-s-md); border-radius: var(--hf-r-lg); border: 1px solid rgba(var(--accent-rgb), 0.14); background: transparent; color: rgba(var(--text-primary-rgb), 0.5); font-size: var(--hf-f-xs); font-family: inherit; cursor: pointer; transition: all var(--hf-motion-md); }
 .bsf-tagchip:hover { background: rgba(var(--accent-rgb), 0.06); }
 .bsf-tagchip.active { border-color: rgba(var(--accent-rgb), 0.45); background: rgba(var(--accent-rgb), 0.12); color: var(--accent); }
 
 .bsf-book-side { display: flex; align-items: center; gap: var(--hf-s-sm); flex-wrap: wrap; }
 .bsf-stars { display: inline-flex; gap: var(--hf-s-xxs); }
-.bsf-star { border: none; background: transparent; cursor: pointer; font-size: var(--hf-f-base); line-height: 1; color: rgba(var(--accent-rgb), 0.25); padding: 0 var(--hf-s-xxs); transition: color 0.15s; }
+.bsf-star { border: none; background: transparent; cursor: pointer; font-size: var(--hf-f-base); line-height: 1; color: rgba(var(--accent-rgb), 0.25); padding: 0 var(--hf-s-xxs); transition: color var(--hf-motion-sm); }
 .bsf-star.on { color: #f0c040; }
 .bsf-select {
   background: rgba(0,0,0,0.25);
@@ -582,7 +582,7 @@ void openGoalEditor
 .bsf-select:focus { outline: none; border-color: rgba(var(--accent-rgb), 0.4); }
 .bsf-link { border: none; background: transparent; color: var(--accent); font-size: var(--hf-f-xs); font-family: inherit; cursor: pointer; padding: var(--hf-s-xs) var(--hf-s-xs); border-radius: var(--hf-r-xs); }
 .bsf-link:hover { background: rgba(var(--accent-rgb), 0.1); }
-.bsf-read { border: 1px solid rgba(var(--accent-rgb), 0.3); background: rgba(var(--accent-rgb), 0.12); color: var(--accent); font-size: var(--hf-f-xs); font-family: inherit; padding: var(--hf-s-xs) var(--hf-s-sm); border-radius: var(--hf-r-lg); cursor: pointer; transition: all 0.2s; white-space: nowrap; }
+.bsf-read { border: 1px solid rgba(var(--accent-rgb), 0.3); background: rgba(var(--accent-rgb), 0.12); color: var(--accent); font-size: var(--hf-f-xs); font-family: inherit; padding: var(--hf-s-xs) var(--hf-s-sm); border-radius: var(--hf-r-lg); cursor: pointer; transition: all var(--hf-motion-md); white-space: nowrap; }
 .bsf-read:hover { background: rgba(var(--accent-rgb), 0.2); border-color: rgba(var(--accent-rgb), 0.45); }
 .bsf-del { border: none; background: transparent; color: rgba(var(--text-primary-rgb), 0.35); cursor: pointer; font-size: var(--hf-f-xs); padding: var(--hf-s-xs) var(--hf-s-xs); }
 .bsf-del:hover { color: #c46a5a; }

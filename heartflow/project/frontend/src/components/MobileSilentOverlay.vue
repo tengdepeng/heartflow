@@ -82,7 +82,7 @@ const overlayStyle = computed(() => {
   justify-content: center;
   opacity: var(--glow-opacity, 1);
   filter: brightness(var(--glow-intensity, 1));
-  transition: opacity 0.6s ease, filter 0.6s ease;
+  transition: opacity var(--hf-motion-3xl) ease, filter var(--hf-motion-3xl) ease;
 }
 
 /* 环境柔光层：居中径向光晕，与安全岛氛围呼应 */
@@ -108,7 +108,7 @@ const overlayStyle = computed(() => {
   opacity: 0.18;
   filter: blur(2px);
   animation: mso-breathe 3.2s ease-in-out infinite;
-  transition: width 0.6s ease, height 0.6s ease, border-radius 0.6s ease;
+  transition: width var(--hf-motion-3xl) ease, height var(--hf-motion-3xl) ease, border-radius var(--hf-motion-3xl) ease;
 }
 
 .glow-ring::after {

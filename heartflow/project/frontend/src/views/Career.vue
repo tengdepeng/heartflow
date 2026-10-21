@@ -1227,7 +1227,7 @@ const skillSummary = computed(() => {
   cursor: pointer;
   font-family: inherit;
   font-size: var(--hf-f-xs);
-  transition: all 0.25s ease;
+  transition: all var(--hf-motion-lg) ease;
 }
 
 .breadcrumb-link:hover {
@@ -1350,7 +1350,7 @@ const skillSummary = computed(() => {
   font-size: var(--hf-f-md);
   line-height: 1;
   cursor: pointer;
-  transition: all 0.25s ease;
+  transition: all var(--hf-motion-lg) ease;
   font-family: inherit;
   padding: 0;
 }
@@ -1380,7 +1380,7 @@ const skillSummary = computed(() => {
   font-size: var(--hf-f-sm);
   font-family: inherit;
   outline: none;
-  transition: all 0.25s ease;
+  transition: all var(--hf-motion-lg) ease;
   box-sizing: border-box;
 }
 
@@ -1408,7 +1408,7 @@ const skillSummary = computed(() => {
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.25s ease;
+  transition: all var(--hf-motion-lg) ease;
   letter-spacing: 0.3px;
 }
 
@@ -1441,7 +1441,7 @@ const skillSummary = computed(() => {
   align-items: center;
   justify-content: center;
   gap: var(--hf-s-sm);
-  transition: all 0.25s ease;
+  transition: all var(--hf-motion-lg) ease;
 }
 
 .career-overview-stat:hover {
@@ -1478,7 +1478,7 @@ const skillSummary = computed(() => {
   overflow: hidden;
   background: rgba(8, 10, 9, 0.3);
   border: 1px solid var(--career-border);
-  transition: border-color 0.25s ease;
+  transition: border-color var(--hf-motion-lg) ease;
 }
 
 .career-network-canvas:hover {
@@ -1565,7 +1565,7 @@ const skillSummary = computed(() => {
   display: flex;
   flex-direction: column;
   gap: var(--hf-s-md);
-  transition: all 0.25s ease;
+  transition: all var(--hf-motion-lg) ease;
   position: relative;
   overflow: hidden;
 }
@@ -1579,7 +1579,7 @@ const skillSummary = computed(() => {
   height: 2px;
   background: linear-gradient(90deg, transparent, var(--tier-color, var(--career-accent)), transparent);
   opacity: 0.3;
-  transition: opacity 0.25s ease;
+  transition: opacity var(--hf-motion-lg) ease;
 }
 
 .tier-card:hover {
@@ -1642,7 +1642,7 @@ const skillSummary = computed(() => {
   background: rgba(138, 154, 122, 0.08);
   border: 1px solid rgba(138, 154, 122, 0.1);
   line-height: 1.4;
-  transition: all 0.25s ease;
+  transition: all var(--hf-motion-lg) ease;
   cursor: pointer;
 }
 
@@ -1715,7 +1715,7 @@ const skillSummary = computed(() => {
   border-radius: var(--hf-r-lg);
   background: var(--career-surface);
   border: 1px solid var(--career-border);
-  transition: all 0.25s ease;
+  transition: all var(--hf-motion-lg) ease;
   position: relative;
   overflow: hidden;
   cursor: pointer;
@@ -1750,7 +1750,7 @@ const skillSummary = computed(() => {
   font-size: var(--hf-icon-lg);
   line-height: 1;
   opacity: 0.7;
-  transition: opacity 0.25s ease;
+  transition: opacity var(--hf-motion-lg) ease;
 }
 
 .project-card:hover .project-icon {
@@ -1979,7 +1979,7 @@ const skillSummary = computed(() => {
   color: var(--text-muted, rgba(232, 224, 216, 0.44));
   font-size: var(--hf-f-sm);
   cursor: pointer;
-  transition: all 0.25s ease;
+  transition: all var(--hf-motion-lg) ease;
   font-family: inherit;
   padding: 0;
   line-height: 1;
@@ -2036,7 +2036,7 @@ const skillSummary = computed(() => {
   font-size: var(--hf-f-sm);
   font-family: inherit;
   outline: none;
-  transition: all 0.25s ease;
+  transition: all var(--hf-motion-lg) ease;
   box-sizing: border-box;
 }
 
@@ -2059,7 +2059,7 @@ const skillSummary = computed(() => {
   font-size: var(--hf-f-sm);
   font-family: inherit;
   outline: none;
-  transition: all 0.25s ease;
+  transition: all var(--hf-motion-lg) ease;
   resize: vertical;
   box-sizing: border-box;
   min-height: 60px;
@@ -2095,7 +2095,7 @@ const skillSummary = computed(() => {
   background: var(--career-accent);
   border: 2px solid rgba(8, 10, 9, 0.8);
   cursor: pointer;
-  transition: transform 0.15s ease;
+  transition: transform var(--hf-motion-sm) ease;
 }
 
 .form-slider::-webkit-slider-thumb:hover {
@@ -2138,7 +2138,7 @@ const skillSummary = computed(() => {
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.25s ease;
+  transition: all var(--hf-motion-lg) ease;
 }
 
 .form-tier-option:hover {
@@ -2168,7 +2168,7 @@ const skillSummary = computed(() => {
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.25s ease;
+  transition: all var(--hf-motion-lg) ease;
 }
 
 .form-status-option:hover {
@@ -2189,7 +2189,7 @@ const skillSummary = computed(() => {
   font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.25s ease;
+  transition: all var(--hf-motion-lg) ease;
   border: 1px solid var(--career-border);
   letter-spacing: 0.3px;
 }

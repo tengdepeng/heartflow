@@ -377,7 +377,7 @@ function remove(id: string) {
   height: 100%;
   border-radius: var(--hf-r-hair);
   background: var(--accent);
-  transition: width 0.3s;
+  transition: width var(--hf-motion-xl);
 }
 .ex-load-status { display: flex; align-items: center; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-xs); }
 .ex-band-chip {

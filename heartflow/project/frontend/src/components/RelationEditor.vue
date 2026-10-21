@@ -133,7 +133,7 @@ function removeRelation(id: string) {
 .re-rel-arrow { color: var(--text-secondary); margin: 0 var(--hf-s-xs); }
 .re-rel-target { flex: 1; }
 .re-rel-desc { font-size: var(--hf-f-xs); color: rgba(var(--accent-rgb), 0.35); }
-.re-del-btn { width: 20px; height: 20px; border-radius: 50%; border: none; background: transparent; color: rgba(var(--text-primary-rgb), 0.15); cursor: pointer; font-size: var(--hf-f-xs); display: flex; align-items: center; justify-content: center; transition: all 0.2s; 
+.re-del-btn { width: 20px; height: 20px; border-radius: 50%; border: none; background: transparent; color: rgba(var(--text-primary-rgb), 0.15); cursor: pointer; font-size: var(--hf-f-xs); display: flex; align-items: center; justify-content: center; transition: all var(--hf-motion-md); 
   min-height: 24px;
   min-width: 24px;
 }
@@ -148,7 +148,7 @@ function removeRelation(id: string) {
 .re-type-btn {
   display: flex; flex-direction: column; align-items: center; gap: var(--hf-s-xxs); padding: var(--hf-s-sm) var(--hf-s-xs);
   border-radius: var(--hf-r-sm); border: 1px solid rgba(var(--accent-rgb), 0.08);
-  background: var(--card-bg); cursor: pointer; font-family: inherit; transition: all 0.2s;
+  background: var(--card-bg); cursor: pointer; font-family: inherit; transition: all var(--hf-motion-md);
 }
 .re-type-btn:hover { background: rgba(55,48,40,0.6); }
 .re-type-btn.active { background: rgba(var(--accent-rgb), 0.1); border-color: rgba(var(--accent-rgb), 0.25); }
@@ -156,14 +156,14 @@ function removeRelation(id: string) {
 .re-type-label { font-size: var(--hf-f-micro); color: var(--text-medium); }
 .re-add-btn {
   padding: var(--hf-s-sm) var(--hf-s-lg); border-radius: var(--hf-r-sm); border: 1px solid rgba(var(--accent-rgb), 0.2);
-  background: rgba(var(--accent-rgb), 0.1); color: var(--accent); font-family: inherit; cursor: pointer; transition: all 0.2s;
+  background: rgba(var(--accent-rgb), 0.1); color: var(--accent); font-family: inherit; cursor: pointer; transition: all var(--hf-motion-md);
 }
 .re-add-btn:disabled { opacity: 0.35; cursor: not-allowed; }
 .re-add-btn:hover:not(:disabled) { background: rgba(var(--accent-rgb), 0.2); border-color: rgba(var(--accent-rgb), 0.3); }
 .re-actions { display: flex; justify-content: flex-end; }
 .re-btn-close {
   padding: var(--hf-s-sm) var(--hf-s-lg); border-radius: var(--hf-r-sm); border: 1px solid rgba(var(--accent-rgb), 0.12);
-  background: transparent; color: var(--text-medium); font-family: inherit; cursor: pointer; transition: all 0.2s;
+  background: transparent; color: var(--text-medium); font-family: inherit; cursor: pointer; transition: all var(--hf-motion-md);
 }
 .re-btn-close:hover { background: var(--card-bg); color: var(--text-bright); }
 </style>

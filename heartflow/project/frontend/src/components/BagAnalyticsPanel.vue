@@ -293,7 +293,7 @@ function snapGrowth() {
 .bap-radar-icon { flex: 0 0 18px; text-align: center; }
 .bap-radar-label { flex: 0 0 64px; }
 .bap-radar-bar { flex: 1; height: 7px; border-radius: var(--hf-r-xs); background: rgba(var(--accent-rgb), 0.08); overflow: hidden; }
-.bap-radar-bar i { display: block; height: 100%; border-radius: var(--hf-r-xs); transition: width 0.4s; }
+.bap-radar-bar i { display: block; height: 100%; border-radius: var(--hf-r-xs); transition: width var(--hf-motion-2xl); }
 .bap-radar-val { flex: 0 0 36px; text-align: right; }
 
 /* 趋势 */
@@ -325,7 +325,7 @@ function snapGrowth() {
 
 .bap-pred-label { flex: 0 0 64px; }
 .bap-pred-bars { flex: 1; display: flex; gap: var(--hf-s-xxs); height: 7px; border-radius: var(--hf-r-xs); background: rgba(var(--accent-rgb), 0.06); overflow: hidden; }
-.bap-pred-bar { display: block; height: 100%; border-radius: var(--hf-r-xs); transition: width 0.4s; }
+.bap-pred-bar { display: block; height: 100%; border-radius: var(--hf-r-xs); transition: width var(--hf-motion-2xl); }
 .bap-pred-bar--future { background: rgba(var(--accent-rgb), 0.25); }
 .bap-pred-val { flex: 0 0 84px; text-align: right; }
 

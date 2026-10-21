@@ -151,7 +151,7 @@ function getHeatColor(intensity: number, hasData: boolean): string {
 .heat-cell {
   border-radius: var(--hf-r-hair);
   aspect-ratio: 1;
-  transition: transform 0.1s;
+  transition: transform var(--hf-motion-xs);
 }
 
 .heat-cell:hover {

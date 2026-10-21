@@ -654,7 +654,7 @@ function sceneLabel(v: string): string {
 .sc-section-header .sc-section-title { margin: 0; }
 .sc-dim-actions { display: flex; gap: var(--hf-s-xs); align-items: center; }
 .sc-preset-grid { display: flex; gap: var(--hf-s-sm); flex-wrap: wrap; }
-.sc-preset-card { flex: 1; min-width: 140px; display: flex; flex-direction: column; align-items: center; gap: var(--hf-s-xs); padding: var(--hf-s-lg) var(--hf-s-md); border-radius: var(--hf-r-md); background: var(--card-bg); border: 1px solid rgba(var(--accent-rgb), 0.08); cursor: pointer; transition: all 0.2s; }
+.sc-preset-card { flex: 1; min-width: 140px; display: flex; flex-direction: column; align-items: center; gap: var(--hf-s-xs); padding: var(--hf-s-lg) var(--hf-s-md); border-radius: var(--hf-r-md); background: var(--card-bg); border: 1px solid rgba(var(--accent-rgb), 0.08); cursor: pointer; transition: all var(--hf-motion-md); }
 .sc-preset-card:hover { background: rgba(55,48,40,0.6); }
 .sc-preset-card.active { background: rgba(var(--accent-rgb), 0.1); border-color: rgba(var(--accent-rgb), 0.25); }
 .sc-preset-icon { font-size: var(--hf-icon-xl); }
@@ -662,18 +662,18 @@ function sceneLabel(v: string): string {
 .sc-preset-desc { font-size: var(--hf-f-xs); color: var(--text-low); text-align: center; line-height: 1.4; }
 .sc-empty { text-align: center; padding: var(--hf-s-4xl) 0; color: var(--text-faint); font-size: var(--hf-f-base); }
 .sc-config-list { display: flex; flex-direction: column; gap: var(--hf-s-sm); }
-.sc-config-card { padding: var(--hf-s-md); border-radius: var(--hf-r-md); background: var(--card-bg); border: 1px solid rgba(var(--accent-rgb), 0.08); transition: all 0.2s; }
+.sc-config-card { padding: var(--hf-s-md); border-radius: var(--hf-r-md); background: var(--card-bg); border: 1px solid rgba(var(--accent-rgb), 0.08); transition: all var(--hf-motion-md); }
 .sc-config-card.active { border-color: rgba(var(--accent-rgb), 0.25); }
 .sc-config-header { display: flex; justify-content: space-between; margin-bottom: var(--hf-s-xs); }
 .sc-config-name { font-size: var(--hf-f-base); font-weight: 500; color: rgba(var(--text-primary-rgb), 0.8); }
 .sc-config-date { font-size: var(--hf-f-xs); color: rgba(var(--text-primary-rgb), 0.25); }
 .sc-config-desc { font-size: var(--hf-f-xs); color: var(--text-low); margin: 0 0 var(--hf-s-sm); }
 .sc-config-actions { display: flex; gap: var(--hf-s-xs); flex-wrap: wrap; }
-.sc-config-btn { padding: var(--hf-s-xs) var(--hf-s-md); border-radius: var(--hf-r-xs); border: 1px solid rgba(var(--accent-rgb), 0.12); background: transparent; color: var(--text-medium); font-family: inherit; font-size: var(--hf-f-xs); cursor: pointer; transition: all 0.2s; }
+.sc-config-btn { padding: var(--hf-s-xs) var(--hf-s-md); border-radius: var(--hf-r-xs); border: 1px solid rgba(var(--accent-rgb), 0.12); background: transparent; color: var(--text-medium); font-family: inherit; font-size: var(--hf-f-xs); cursor: pointer; transition: all var(--hf-motion-md); }
 .sc-config-btn:hover { background: var(--card-bg); color: var(--text-bright); }
 .sc-config-btn:disabled { opacity: 0.3; cursor: not-allowed; }
 .sc-config-btn.danger:hover { color: rgba(224,112,80,0.7); }
-.sc-btn { padding: var(--hf-s-xs) var(--hf-s-md); border-radius: var(--hf-r-sm); border: 1px solid rgba(var(--accent-rgb), 0.2); background: rgba(var(--accent-rgb), 0.08); color: var(--accent); font-family: inherit; font-size: var(--hf-f-xs); cursor: pointer; transition: all 0.2s; }
+.sc-btn { padding: var(--hf-s-xs) var(--hf-s-md); border-radius: var(--hf-r-sm); border: 1px solid rgba(var(--accent-rgb), 0.2); background: rgba(var(--accent-rgb), 0.08); color: var(--accent); font-family: inherit; font-size: var(--hf-f-xs); cursor: pointer; transition: all var(--hf-motion-md); }
 .sc-btn:hover { background: rgba(var(--accent-rgb), 0.15); }
 
 /* ---- 维度编辑器 ---- */
@@ -693,7 +693,7 @@ function sceneLabel(v: string): string {
   border-radius: var(--hf-r-md);
   background: var(--card-bg);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
-  transition: border-color 0.2s;
+  transition: border-color var(--hf-motion-md);
 }
 .dim-card:hover {
   border-color: rgba(var(--accent-rgb), 0.15);
@@ -769,7 +769,7 @@ function sceneLabel(v: string): string {
   color: var(--text-low);
   font-size: var(--hf-f-xs);
   cursor: pointer;
-  transition: all 0.15s;
+  transition: all var(--hf-motion-sm);
   user-select: none;
 
   min-height: var(--hf-ctrl-mini);
@@ -815,7 +815,7 @@ function sceneLabel(v: string): string {
   font-family: inherit;
   font-size: var(--hf-f-xs);
   cursor: pointer;
-  transition: all 0.15s;
+  transition: all var(--hf-motion-sm);
 }
 .dim-theme-btn:hover {
   color: rgba(var(--text-primary-rgb), 0.6);

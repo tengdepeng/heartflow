@@ -209,7 +209,7 @@ function compare() {
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.15s;
+  transition: all var(--hf-motion-sm);
 }
 .wa-chip.active {
   background: rgba(107, 159, 196, 0.12);

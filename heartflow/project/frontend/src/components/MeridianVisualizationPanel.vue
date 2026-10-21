@@ -256,7 +256,7 @@ function trendArrow(t: string): string {
   font-size: var(--hf-f-xs);
   cursor: pointer;
   font-family: inherit;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .mvp-tab:hover {
   color: var(--text, #e8ece4);
@@ -536,7 +536,7 @@ function trendArrow(t: string): string {
   font-size: var(--hf-f-xs);
   cursor: pointer;
   font-family: inherit;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 
   min-height: var(--hf-ctrl-mini);
 }

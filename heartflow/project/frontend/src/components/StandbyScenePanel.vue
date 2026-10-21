@@ -277,7 +277,7 @@ const idleLabel = computed(() => `${idleSeconds.value}s`)
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: border-color 0.15s ease, color 0.15s ease;
+  transition: border-color var(--hf-motion-sm) ease, color var(--hf-motion-sm) ease;
 }
 
 .sbs-scene-btn.is-active { border-color: var(--accent); color: var(--text-primary); box-shadow: 0 0 0 1px var(--accent) inset; }

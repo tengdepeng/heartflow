@@ -461,7 +461,7 @@ function formatTime(ts: string): string {
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
   font-size: var(--hf-f-xs);
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 
   min-height: var(--hf-ctrl-mini);
 }

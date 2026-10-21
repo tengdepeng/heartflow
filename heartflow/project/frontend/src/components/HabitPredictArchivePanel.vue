@@ -346,7 +346,7 @@ function trendLabel(t: TrendDirection): string {
   height: 100%;
   border-radius: var(--hf-r-pill);
   background: #f0c040;
-  transition: width 0.3s ease;
+  transition: width var(--hf-motion-xl) ease;
 }
 .hpap-hbar-fill--sage {
   background: #8a9a7a;

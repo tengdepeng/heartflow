@@ -206,7 +206,7 @@ onMounted(() => {
 .cgb-create, .cgb-breed, .cgb-reset {
   font-size: var(--hf-f-xs); padding: var(--hf-s-sm) var(--hf-s-md); border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.15);
-  font-family: inherit; cursor: pointer; transition: all 0.2s;
+  font-family: inherit; cursor: pointer; transition: all var(--hf-motion-md);
 }
 .cgb-create { background: rgba(var(--accent-rgb), 0.14); color: var(--accent); }
 .cgb-create:hover { background: rgba(var(--accent-rgb), 0.22); }
@@ -232,7 +232,7 @@ onMounted(() => {
   border-radius: var(--hf-r-md);
   background: rgba(var(--bg-card-rgb), 0.3);
   border: 1px solid rgba(var(--accent-rgb), 0.06);
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .cgb-gene--selected { border-color: rgba(var(--accent-rgb), 0.35); background: rgba(var(--accent-rgb), 0.12); }
 
@@ -241,7 +241,7 @@ onMounted(() => {
   width: 44px; height: 44px;
   display: flex; align-items: center; justify-content: center;
   border: none; cursor: pointer; font-size: var(--hf-f-xl); color: rgba(255,255,255,0.9);
-  transition: transform 0.2s;
+  transition: transform var(--hf-motion-md);
 }
 .cgb-gene-vis:hover { transform: scale(1.08); }
 .cgb-gene-icon { line-height: 1; }

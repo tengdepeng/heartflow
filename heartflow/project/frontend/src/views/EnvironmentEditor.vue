@@ -147,13 +147,13 @@ function resetEnvironment() {
 .ee-color-picker { width: 40px; height: 40px; border: none; border-radius: var(--hf-r-xs); cursor: pointer; background: transparent; }
 .ee-color-value { font-size: var(--hf-f-xs); color: var(--text-dim); font-family: monospace; }
 .ee-density-row { display: flex; gap: var(--hf-s-sm); }
-.ee-density-btn { flex: 1; display: flex; flex-direction: column; align-items: center; gap: var(--hf-s-xs); padding: var(--hf-s-md) var(--hf-s-sm); border-radius: var(--hf-r-sm); border: 1px solid rgba(var(--accent-rgb), 0.08); background: var(--card-bg); cursor: pointer; font-family: inherit; transition: all 0.2s; }
+.ee-density-btn { flex: 1; display: flex; flex-direction: column; align-items: center; gap: var(--hf-s-xs); padding: var(--hf-s-md) var(--hf-s-sm); border-radius: var(--hf-r-sm); border: 1px solid rgba(var(--accent-rgb), 0.08); background: var(--card-bg); cursor: pointer; font-family: inherit; transition: all var(--hf-motion-md); }
 .ee-density-btn:hover { background: rgba(55,48,40,0.6); }
 .ee-density-btn.active { background: rgba(var(--accent-rgb), 0.1); border-color: rgba(var(--accent-rgb), 0.25); }
 .ee-density-icon { font-size: var(--hf-icon-md); }
 .ee-density-label { font-size: var(--hf-f-xs); color: var(--text-medium); }
 .ee-actions { display: flex; gap: var(--hf-s-sm); padding-top: var(--hf-s-sm); }
-.ee-btn { padding: var(--hf-s-sm) var(--hf-s-xl); border-radius: var(--hf-r-sm); border: 1px solid rgba(var(--accent-rgb), 0.2); background: rgba(var(--accent-rgb), 0.08); color: var(--accent); font-family: inherit; font-size: var(--hf-f-sm); cursor: pointer; transition: all 0.2s; }
+.ee-btn { padding: var(--hf-s-sm) var(--hf-s-xl); border-radius: var(--hf-r-sm); border: 1px solid rgba(var(--accent-rgb), 0.2); background: rgba(var(--accent-rgb), 0.08); color: var(--accent); font-family: inherit; font-size: var(--hf-f-sm); cursor: pointer; transition: all var(--hf-motion-md); }
 .ee-btn:hover { background: rgba(var(--accent-rgb), 0.15); }
 .ee-btn.primary { background: rgba(var(--accent-rgb), 0.12); }
 </style>

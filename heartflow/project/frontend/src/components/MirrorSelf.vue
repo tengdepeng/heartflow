@@ -851,7 +851,7 @@ onUnmounted(() => {
   font-family: inherit;
   cursor: pointer;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32), 0 0 16px rgba(170, 196, 230, 0.18);
-  transition: all 0.2s ease;
+  transition: all var(--hf-motion-md) ease;
 }
 .ms-restore-pill:hover {
   background: rgba(20, 24, 34, 0.92);
@@ -862,7 +862,7 @@ onUnmounted(() => {
 .ms-pill-dot { fill: currentColor; stroke: none; }
 
 /* 恢复药丸过渡 */
-.ms-pill-enter-active, .ms-pill-leave-active { transition: opacity 0.25s ease, transform 0.25s ease; }
+.ms-pill-enter-active, .ms-pill-leave-active { transition: opacity var(--hf-motion-lg) ease, transform var(--hf-motion-lg) ease; }
 .ms-pill-enter-from, .ms-pill-leave-to { opacity: 0; transform: translateY(8px) scale(0.92); }
 
 /* ========== 气泡 ========== */
@@ -953,7 +953,7 @@ onUnmounted(() => {
   height: 100%;
   border-radius: var(--hf-r-hair);
   background: linear-gradient(90deg, rgba(var(--accent-rgb), 0.4), rgba(var(--accent-rgb), 0.7));
-  transition: width 0.5s ease;
+  transition: width calc(var(--hf-motion-2xl) + 100ms) ease;
 }
 
 .ms-progress-text {
@@ -986,7 +986,7 @@ onUnmounted(() => {
   min-height: 6px;
   border-radius: var(--hf-r-hair) var(--hf-r-hair) 0 0;
   background: linear-gradient(180deg, rgba(var(--accent-rgb), 0.85), rgba(var(--accent-rgb), 0.25));
-  transition: height 0.4s ease;
+  transition: height var(--hf-motion-2xl) ease;
   display: flex;
   align-items: flex-start;
   justify-content: center;
@@ -1014,14 +1014,14 @@ onUnmounted(() => {
 }
 
 /* ========== 动画 ========== */
-.bubble-enter-active { transition: opacity 0.4s ease-out, transform 0.4s ease-out; }
-.bubble-leave-active { transition: opacity 0.6s ease-in, transform 0.6s ease-in; }
+.bubble-enter-active { transition: opacity var(--hf-motion-2xl) ease-out, transform var(--hf-motion-2xl) ease-out; }
+.bubble-leave-active { transition: opacity var(--hf-motion-3xl) ease-in, transform var(--hf-motion-3xl) ease-in; }
 .bubble-enter-from { opacity: 0; transform: translateY(8px); }
 .bubble-leave-to { opacity: 0; transform: translateY(-4px); }
 
 /* 仅过渡合成层属性，避免 animate backdrop-filter/box-shadow 触发主线程卡顿 */
-.tooltip-enter-active { transition: opacity 0.3s ease-out, transform 0.3s ease-out; }
-.tooltip-leave-active { transition: opacity 0.25s ease-in, transform 0.25s ease-in; }
+.tooltip-enter-active { transition: opacity var(--hf-motion-xl) ease-out, transform var(--hf-motion-xl) ease-out; }
+.tooltip-leave-active { transition: opacity var(--hf-motion-lg) ease-in, transform var(--hf-motion-lg) ease-in; }
 .tooltip-enter-from { opacity: 0; transform: translateY(6px) scale(0.96); }
 .tooltip-leave-to { opacity: 0; transform: translateY(-2px) scale(0.96); }
 
@@ -1077,7 +1077,7 @@ onUnmounted(() => {
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 
   min-height: 24px;
   min-width: 24px;
@@ -1171,7 +1171,7 @@ onUnmounted(() => {
 .ms-meteor.fired {
   opacity: 0;
   transform: translate(0px, 0px) scale(0.2);
-  transition: transform 0.55s cubic-bezier(0.45, 0, 0.55, 1), opacity 0.5s ease 0.08s;
+  transition: transform calc(var(--hf-motion-3xl) - 50ms) cubic-bezier(0.45, 0, 0.55, 1), opacity calc(var(--hf-motion-2xl) + 100ms) ease 0.08s;
 }
 .ms-comet {
   position: absolute;
@@ -1202,7 +1202,7 @@ onUnmounted(() => {
   top: -100px;
   overflow: visible;
   filter: drop-shadow(0 0 12px rgba(212, 165, 116, 0.85));
-  transition: transform 0.5s ease;
+  transition: transform calc(var(--hf-motion-2xl) + 100ms) ease;
   transform-origin: 100px 100px;
   pointer-events: none;
 }
@@ -1222,7 +1222,7 @@ onUnmounted(() => {
   background: radial-gradient(circle at 38% 34%, #fffdf8 0%, #f6e6cf 44%, #d4a574 100%);
   box-shadow: 0 0 11px rgba(255, 255, 255, 0.95), 0 0 26px rgba(212, 165, 116, 0.82), 0 0 50px rgba(180, 130, 80, 0.48);
   animation: ms-head-pulse 3.2s ease-in-out infinite;
-  transition: transform 0.25s, box-shadow 0.25s;
+  transition: transform var(--hf-motion-lg), box-shadow var(--hf-motion-lg);
 }
 .ms-head::after {
   content: '';
@@ -1232,7 +1232,7 @@ onUnmounted(() => {
   background: radial-gradient(circle, rgba(212, 165, 116, 0.35), transparent 70%);
   opacity: 0;
   transform: scale(1);
-  transition: opacity 0.3s ease, transform 0.3s ease;
+  transition: opacity var(--hf-motion-xl) ease, transform var(--hf-motion-xl) ease;
   pointer-events: none;
 }
 .ms-meteor:hover .ms-head::after {
@@ -1263,7 +1263,7 @@ onUnmounted(() => {
   backdrop-filter: blur(8px) saturate(1.5) brightness(1.06);
   -webkit-backdrop-filter: blur(8px) saturate(1.5) brightness(1.06);
   box-shadow: 0 4px 18px rgba(0, 0, 0, 0.4), 0 0 14px rgba(212, 165, 116, 0.16), inset 0 1px 0 rgba(255, 255, 255, calc(var(--glass-clear-a-sheen) * 0.6));
-  transition: color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  transition: color var(--hf-motion-lg) ease, border-color var(--hf-motion-lg) ease, box-shadow var(--hf-motion-lg) ease;
 }
 .ms-mlabel::before {
   content: "";

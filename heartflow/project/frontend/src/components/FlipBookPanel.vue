@@ -382,7 +382,7 @@ function fallbackCopy(text: string) {
 .fbk-prev-enter-active,
 .fbk-next-leave-active,
 .fbk-prev-leave-active {
-  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.5s ease;
+  transition: transform calc(var(--hf-motion-2xl) + 100ms) cubic-bezier(0.4, 0, 0.2, 1), opacity calc(var(--hf-motion-2xl) + 100ms) ease;
 }
 
 .fbk-next-leave-active,
@@ -572,7 +572,7 @@ function fallbackCopy(text: string) {
   background: transparent;
   cursor: pointer;
   opacity: 0;
-  transition: opacity 0.2s;
+  transition: opacity var(--hf-motion-md);
 }
 
 .fbk-zone:disabled {
@@ -642,7 +642,7 @@ function fallbackCopy(text: string) {
   border: none;
   background: rgba(var(--accent-rgb), 0.2);
   cursor: pointer;
-  transition: transform 0.2s, background 0.2s;
+  transition: transform var(--hf-motion-md), background var(--hf-motion-md);
 }
 
 .fbk-dot.active {

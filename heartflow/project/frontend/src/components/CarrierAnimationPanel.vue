@@ -398,7 +398,7 @@ function copyKeyframes() {
   justify-content: center;
   gap: var(--hf-s-xxs);
   animation: cva-breathe 3s ease-in-out infinite;
-  transition: box-shadow 0.4s, background 0.4s, border 0.4s;
+  transition: box-shadow var(--hf-motion-2xl), background var(--hf-motion-2xl), border var(--hf-motion-2xl);
 }
 .cva-preview--dim { filter: grayscale(0.6) opacity(0.6); animation: none; }
 .cva-preview-icon { font-size: var(--hf-f-6xl); line-height: 1; }
@@ -436,7 +436,7 @@ function copyKeyframes() {
   background: rgba(var(--bg-card-rgb), 0.3);
   color: rgba(var(--accent-rgb), 0.55);
   font-size: var(--hf-f-xs); font-family: inherit; cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .cva-chip:hover { background: rgba(var(--accent-rgb), 0.08); }
 .cva-chip--active { background: rgba(var(--accent-rgb), 0.14); border-color: rgba(var(--accent-rgb), 0.3); color: var(--accent); }
@@ -472,7 +472,7 @@ function copyKeyframes() {
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   background: rgba(var(--bg-card-rgb), 0.3);
   color: inherit; font-family: inherit; cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .cva-preset:hover { background: rgba(var(--accent-rgb), 0.08); }
 .cva-preset--active { border-color: rgba(var(--accent-rgb), 0.3); background: rgba(var(--accent-rgb), 0.12); }

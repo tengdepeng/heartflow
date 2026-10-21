@@ -203,7 +203,7 @@ refresh()
 .cap-row { display: flex; align-items: center; gap: var(--hf-s-sm); }
 .cap-row-label { width: 72px; font-size: var(--hf-f-xs); color: rgba(232, 221, 208, 0.65); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .cap-row-bar { flex: 1; height: 7px; border-radius: var(--hf-r-pill); background: var(--bg-card, rgba(255,255,255,0.05)); overflow: hidden; }
-.cap-row-bar i { display: block; height: 100%; border-radius: var(--hf-r-pill); transition: width 0.6s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.cap-row-bar i { display: block; height: 100%; border-radius: var(--hf-r-pill); transition: width var(--hf-motion-3xl) cubic-bezier(0.34, 1.56, 0.64, 1); }
 .cap-row-count { width: 26px; text-align: right; font-size: var(--hf-f-xs); color: rgba(232, 221, 208, 0.5); }
 
 .cap-insights { list-style: none; margin: 0; padding: var(--hf-s-md) 0 0; border-top: 1px dashed rgba(var(--accent-rgb), 0.14); display: flex; flex-direction: column; gap: var(--hf-s-sm); }

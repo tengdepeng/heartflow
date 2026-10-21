@@ -122,7 +122,7 @@ function handleImport() {
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   background: var(--card-bg);
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
   font-family: inherit;
 }
 
@@ -170,7 +170,7 @@ function handleImport() {
   font-family: inherit;
   font-size: var(--hf-f-sm);
   outline: none;
-  transition: border-color 0.25s;
+  transition: border-color var(--hf-motion-lg);
   box-sizing: border-box;
 }
 
@@ -204,7 +204,7 @@ function handleImport() {
   color: var(--text-medium);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 
 .ism-btn-cancel:hover {
@@ -220,7 +220,7 @@ function handleImport() {
   color: var(--accent);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 
 .ism-btn-import:hover:not(:disabled) {

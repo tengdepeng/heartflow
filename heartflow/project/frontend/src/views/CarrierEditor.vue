@@ -570,7 +570,7 @@ onMounted(() => {
   align-items: center;
   gap: var(--hf-s-xs);
   text-align: center;
-  transition: border-color 0.2s;
+  transition: border-color var(--hf-motion-md);
 }
 
 .ce-overview-card:hover {
@@ -628,7 +628,7 @@ onMounted(() => {
   border-radius: 50%;
   background: radial-gradient(circle at 50% 50%, var(--preview-color) 0%, transparent 65%);
   opacity: 0.04;
-  transition: opacity 0.3s;
+  transition: opacity var(--hf-motion-xl);
 }
 
 .ce-preview-aura.ce-preview-aura--glow {
@@ -644,7 +644,7 @@ onMounted(() => {
 .ce-preview-svg {
   width: 200px;
   height: 200px;
-  transition: transform 0.3s ease;
+  transition: transform var(--hf-motion-xl) ease;
   filter: drop-shadow(0 0 20px rgba(0,0,0,0.3));
 }
 
@@ -913,7 +913,7 @@ onMounted(() => {
   font-family: inherit;
   font-size: var(--hf-f-base);
   outline: none;
-  transition: border-color 0.2s;
+  transition: border-color var(--hf-motion-md);
 }
 
 .ce-field-input:focus {
@@ -934,7 +934,7 @@ onMounted(() => {
   font-size: var(--hf-f-base);
   outline: none;
   cursor: pointer;
-  transition: border-color 0.2s;
+  transition: border-color var(--hf-motion-md);
   appearance: none;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='rgba(var(--accent-rgb), 0.3)' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
@@ -969,7 +969,7 @@ onMounted(() => {
   background: var(--card-bg);
   color: rgba(var(--accent-rgb), 0.45);
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
   font-family: inherit;
 }
 
@@ -1007,7 +1007,7 @@ onMounted(() => {
   border-radius: 50%;
   border: 2px solid transparent;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
   outline: none;
 }
 
@@ -1047,7 +1047,7 @@ onMounted(() => {
   background: var(--accent);
   border: 2px solid rgba(var(--accent-rgb), 0.3);
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 
 .ce-size-slider::-webkit-slider-thumb:hover {
@@ -1074,7 +1074,7 @@ onMounted(() => {
   height: 8px;
   border-radius: 50%;
   background: rgba(var(--accent-rgb), 0.12);
-  transition: all 0.3s;
+  transition: all var(--hf-motion-xl);
 }
 
 .ce-size-dot.fill {
@@ -1107,7 +1107,7 @@ onMounted(() => {
   border: 1px solid rgba(var(--accent-rgb), 0.1);
   background: var(--card-bg);
   position: relative;
-  transition: all 0.25s;
+  transition: all var(--hf-motion-lg);
 }
 
 .ce-toggle-track.on {
@@ -1123,7 +1123,7 @@ onMounted(() => {
   height: 12px;
   border-radius: 50%;
   background: rgba(var(--accent-rgb), 0.3);
-  transition: all 0.25s;
+  transition: all var(--hf-motion-lg);
 }
 
 .ce-toggle-thumb.on {
@@ -1153,7 +1153,7 @@ onMounted(() => {
   font-size: var(--hf-f-base);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
   letter-spacing: 1px;
   font-weight: 500;
 }
@@ -1178,7 +1178,7 @@ onMounted(() => {
   font-size: var(--hf-f-base);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 
 .ce-btn-cancel:hover {
@@ -1227,7 +1227,7 @@ onMounted(() => {
   border: 1px solid rgba(var(--accent-rgb), 0.04);
   background: var(--card-bg);
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
   position: relative;
 }
 
@@ -1289,7 +1289,7 @@ onMounted(() => {
   align-items: center;
   justify-content: center;
   opacity: 0;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
   font-family: inherit;
   line-height: 1;
 }

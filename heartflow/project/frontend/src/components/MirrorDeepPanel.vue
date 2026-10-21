@@ -326,7 +326,7 @@ function intentLabel(i: TaskIntent): string {
   padding: var(--hf-s-xs) var(--hf-s-md);
   border-radius: var(--hf-r-badge);
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .mdp-tab:hover { color: rgba(255, 255, 255, 0.78); }
 .mdp-tab.is-active {
@@ -358,7 +358,7 @@ function intentLabel(i: TaskIntent): string {
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-lg);
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .mdp-btn:hover:not(:disabled) { background: rgba(var(--accent-rgb), 0.16); }
 .mdp-btn:disabled { opacity: 0.35; cursor: default; }
@@ -402,7 +402,7 @@ function intentLabel(i: TaskIntent): string {
   padding: var(--hf-s-xs) var(--hf-s-sm);
   border-radius: var(--hf-r-lg);
   cursor: pointer;
-  transition: all 0.15s;
+  transition: all var(--hf-motion-sm);
 
   min-height: var(--hf-ctrl-mini);
 }

@@ -187,7 +187,7 @@ function playPrompt() {
   border: 1px solid rgba(255, 255, 255, 0.08);
   color: var(--text-primary);
   cursor: pointer;
-  transition: transform 0.15s, border-color 0.15s, background 0.15s;
+  transition: transform var(--hf-motion-sm), border-color var(--hf-motion-sm), background var(--hf-motion-sm);
   font-family: inherit;
 }
 
@@ -257,7 +257,7 @@ function playPrompt() {
   border-radius: var(--hf-r-badge);
   border: 1px solid rgba(255, 255, 255, 0.15);
   cursor: pointer;
-  transition: background 0.15s, border-color 0.15s, transform 0.1s;
+  transition: background var(--hf-motion-sm), border-color var(--hf-motion-sm), transform var(--hf-motion-xs);
 }
 .ctrl-btn:disabled { opacity: 0.45; cursor: not-allowed; }
 

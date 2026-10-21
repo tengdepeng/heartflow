@@ -185,7 +185,7 @@ refresh()
 .caparch-type-icon { width: 20px; text-align: center; }
 .caparch-type-label { width: 64px; font-size: var(--hf-f-xs); color: rgba(226, 220, 240, 0.65); }
 .caparch-type-bar { flex: 1; height: 7px; border-radius: var(--hf-r-pill); background: var(--bg-card, rgba(255,255,255,0.05)); overflow: hidden; }
-.caparch-type-bar i { display: block; height: 100%; border-radius: var(--hf-r-pill); transition: width 0.6s cubic-bezier(0.34, 1.56, 0.64, 1); background: linear-gradient(90deg, hsl(272 46% 58%), hsl(252 46% 55%)); }
+.caparch-type-bar i { display: block; height: 100%; border-radius: var(--hf-r-pill); transition: width var(--hf-motion-3xl) cubic-bezier(0.34, 1.56, 0.64, 1); background: linear-gradient(90deg, hsl(272 46% 58%), hsl(252 46% 55%)); }
 .caparch-type-count { width: 44px; text-align: right; font-size: var(--hf-f-xs); color: rgba(226, 220, 240, 0.5); }
 
 .caparch-load { display: flex; flex-direction: column; gap: var(--hf-s-xs); margin-bottom: var(--hf-s-md); }

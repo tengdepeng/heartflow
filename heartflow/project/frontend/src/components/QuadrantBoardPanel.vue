@@ -352,7 +352,7 @@ function dueClass(t: Task): string {
   background: color-mix(in srgb, var(--bg-card, #241f18) 60%, transparent);
   border: 1px solid var(--border-light, #3a332a);
   cursor: pointer;
-  transition: background 0.15s;
+  transition: background var(--hf-motion-sm);
 }
 .qbp-task:hover {
   background: color-mix(in srgb, var(--bg-card, #241f18) 78%, transparent);
@@ -425,7 +425,7 @@ function dueClass(t: Task): string {
   background: transparent;
   color: var(--qbp-c, #f0c040);
   cursor: pointer;
-  transition: background 0.15s;
+  transition: background var(--hf-motion-sm);
 }
 .qbp-task-link:hover {
   background: color-mix(in srgb, var(--qbp-c, #f0c040) 14%, transparent);

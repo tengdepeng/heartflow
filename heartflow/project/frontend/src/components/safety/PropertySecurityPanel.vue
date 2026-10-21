@@ -155,7 +155,7 @@ function triggerCheckin() {
   border: 1px solid var(--border, rgba(var(--accent-rgb), 0.12));
   border-radius: var(--radius-lg, 16px);
   padding: var(--hf-s-xl);
-  transition: all var(--transition, 0.25s cubic-bezier(0.4, 0, 0.2, 1));
+  transition: all var(--hf-motion-md) ease;
 }
 
 .property-security-panel:hover {
@@ -228,7 +228,7 @@ function triggerCheckin() {
   font-family: inherit;
   outline: none;
   resize: vertical;
-  transition: border-color 0.2s;
+  transition: border-color var(--hf-motion-md);
   box-sizing: border-box;
 }
 
@@ -269,7 +269,7 @@ function triggerCheckin() {
   font-weight: 600;
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 
 .emer-btn.sos {
@@ -316,7 +316,7 @@ function triggerCheckin() {
   font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
   white-space: nowrap;
 }
 
@@ -356,7 +356,7 @@ function triggerCheckin() {
   inset: 0;
   background: rgba(255, 255, 255, 0.08);
   border-radius: var(--hf-r-md);
-  transition: 0.3s;
+  transition: var(--hf-motion-xl);
   cursor: pointer;
 }
 
@@ -373,7 +373,7 @@ function triggerCheckin() {
   bottom: 3px;
   background: #fff;
   border-radius: 50%;
-  transition: 0.3s;
+  transition: var(--hf-motion-xl);
 }
 
 .toggle input:checked + .toggle-slider::before {

@@ -157,7 +157,7 @@ function roomLabel(room: string): string {
   color: #aab6c9;
   font-size: var(--hf-f-xs);
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .el-tab:hover { border-color: rgba(140, 160, 190, 0.4); }
 .el-tab--active {

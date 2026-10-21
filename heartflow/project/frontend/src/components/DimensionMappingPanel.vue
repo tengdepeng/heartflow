@@ -268,7 +268,7 @@ const posResult = computed(() => result.value.value as { normalized: number; coo
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid transparent;
   cursor: pointer;
-  transition: border-color 0.2s, background 0.2s;
+  transition: border-color var(--hf-motion-md), background var(--hf-motion-md);
 }
 
 .dmp-item:hover {

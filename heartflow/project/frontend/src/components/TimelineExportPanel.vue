@@ -224,7 +224,7 @@ function clearHistory(): void {
   display: flex;
   flex-direction: column;
   gap: var(--hf-s-sm);
-  transition: border-color .2s, box-shadow .2s;
+  transition: border-color var(--hf-motion-md), box-shadow var(--hf-motion-md);
 }
 .tep-card--active { border-color: #8a9a7a; box-shadow: 0 2px 10px rgba(120, 140, 110, .12); }
 .tep-card-head { display: flex; gap: var(--hf-s-sm); align-items: flex-start; }
@@ -238,7 +238,7 @@ function clearHistory(): void {
 }
 .tep-btn {
   font-size: var(--hf-f-xs); color: #fff; background: #7c8c6c; border: none; border-radius: var(--hf-r-sm);
-  padding: var(--hf-s-xs) var(--hf-s-md); cursor: pointer; transition: background .2s;
+  padding: var(--hf-s-xs) var(--hf-s-md); cursor: pointer; transition: background var(--hf-motion-md);
 }
 .tep-btn:hover { background: #6b7b5b; }
 .tep-result {
@@ -274,6 +274,6 @@ function clearHistory(): void {
 .tep-h-dot--emotion_curve { background: #b890a8; }
 .tep-h-dot--radar { background: #8aa878; }
 .tep-h-dot--raw_data { background: #b0a080; }
-.tep-fade-enter-active, .tep-fade-leave-active { transition: opacity .2s; }
+.tep-fade-enter-active, .tep-fade-leave-active { transition: opacity var(--hf-motion-md); }
 .tep-fade-enter-from, .tep-fade-leave-to { opacity: 0; }
 </style>

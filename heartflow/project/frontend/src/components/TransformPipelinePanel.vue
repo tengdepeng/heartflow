@@ -363,7 +363,7 @@ const resultTableColumns: string[] = ['date', 'domain', 'duration', 'score']
 .tpp-chip {
   padding: var(--hf-s-xs) var(--hf-s-md); border-radius: var(--hf-r-pill); border: 1px solid var(--border, rgba(212, 165, 116, 0.3));
   background: rgba(212, 165, 116, 0.08); color: var(--text-primary, #e8e0d8); font-size: var(--hf-f-xs); cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all var(--hf-motion-md) ease;
 }
 .tpp-chip:hover { background: rgba(212, 165, 116, 0.2); }
 .tpp-chip--raw { border-style: dashed; }
@@ -405,7 +405,7 @@ const resultTableColumns: string[] = ['date', 'domain', 'duration', 'score']
 .tpp-btn {
   padding: var(--hf-s-xs) var(--hf-s-lg); border-radius: var(--hf-r-md); border: 1px solid var(--border, rgba(212, 165, 116, 0.3));
   background: rgba(212, 165, 116, 0.08); color: var(--text-primary, #e8e0d8); font-size: var(--hf-f-xs); cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all var(--hf-motion-md) ease;
 }
 .tpp-btn--primary { background: rgba(212, 165, 116, 0.22); border-color: rgba(212, 165, 116, 0.55); }
 .tpp-btn:hover { background: rgba(212, 165, 116, 0.3); }

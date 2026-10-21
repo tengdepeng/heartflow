@@ -982,7 +982,7 @@ function handleSelectMetaphor(type: MetaphorType) {
   cursor: pointer;
   font-family: inherit;
   font-size: var(--hf-f-xs);
-  transition: all 0.25s ease;
+  transition: all var(--hf-motion-lg) ease;
 }
 
 .breadcrumb-link:hover {
@@ -1075,7 +1075,7 @@ function handleSelectMetaphor(type: MetaphorType) {
   border: 1px solid var(--mw-border);
   overflow: hidden;
   cursor: pointer;
-  transition: all 0.25s ease;
+  transition: all var(--hf-motion-lg) ease;
 }
 
 .pack-card:hover {
@@ -1197,7 +1197,7 @@ function handleSelectMetaphor(type: MetaphorType) {
   font-size: var(--hf-f-sm);
   font-family: inherit;
   outline: none;
-  transition: all 0.25s ease;
+  transition: all var(--hf-motion-lg) ease;
 }
 
 .form-input::placeholder {
@@ -1267,7 +1267,7 @@ function handleSelectMetaphor(type: MetaphorType) {
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.25s ease;
+  transition: all var(--hf-motion-lg) ease;
   white-space: nowrap;
 }
 
@@ -1325,7 +1325,7 @@ function handleSelectMetaphor(type: MetaphorType) {
   font-family: inherit;
   cursor: pointer;
   white-space: nowrap;
-  transition: all 0.25s ease;
+  transition: all var(--hf-motion-lg) ease;
 }
 
 .mw-btn:hover:not(:disabled) {
@@ -1383,7 +1383,7 @@ function handleSelectMetaphor(type: MetaphorType) {
   background: var(--mw-surface);
   border: 1px solid var(--mw-border);
   cursor: pointer;
-  transition: all 0.25s ease;
+  transition: all var(--hf-motion-lg) ease;
 }
 
 .metaphor-card:hover {
@@ -1412,7 +1412,7 @@ function handleSelectMetaphor(type: MetaphorType) {
   border-radius: 50%;
   background: rgba(var(--bg-card-rgb), 0.5);
   border: 1px solid rgba(184, 160, 128, 0.08);
-  transition: all 0.25s ease;
+  transition: all var(--hf-motion-lg) ease;
 }
 
 .metaphor-card:hover .metaphor-visual {
@@ -1476,7 +1476,7 @@ function handleSelectMetaphor(type: MetaphorType) {
   gap: var(--hf-s-sm);
   padding: var(--hf-s-xs) var(--hf-s-sm);
   border-radius: var(--hf-r-sm);
-  transition: background 0.2s ease;
+  transition: background var(--hf-motion-md) ease;
 }
 
 .palette-row:hover {
@@ -1551,7 +1551,7 @@ function handleSelectMetaphor(type: MetaphorType) {
   border-radius: var(--hf-r-lg);
   background: var(--mw-surface);
   border: 1px solid var(--mw-border);
-  transition: all 0.25s ease;
+  transition: all var(--hf-motion-lg) ease;
 }
 
 .room-override-card--custom {
@@ -1599,7 +1599,7 @@ function handleSelectMetaphor(type: MetaphorType) {
   font-family: inherit;
   cursor: pointer;
   white-space: nowrap;
-  transition: all 0.25s ease;
+  transition: all var(--hf-motion-lg) ease;
 }
 
 .room-override-toggle:hover {

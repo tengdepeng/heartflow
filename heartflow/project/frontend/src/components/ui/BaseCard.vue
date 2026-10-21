@@ -45,10 +45,10 @@ withDefaults(
   overflow: hidden;
   /* 具名过渡 + 宪法调速：抬升/边框/阴影同步，避免属性各自为政的撕裂感 */
   transition:
-    transform calc(0.2s / var(--hf-animate-speed, 1)) cubic-bezier(0.22, 1, 0.36, 1),
-    border-color calc(0.2s / var(--hf-animate-speed, 1)) ease,
-    box-shadow calc(0.2s / var(--hf-animate-speed, 1)) ease,
-    background-color calc(0.2s / var(--hf-animate-speed, 1)) ease;
+    transform calc(var(--hf-motion-md) / var(--hf-animate-speed, 1)) cubic-bezier(0.22, 1, 0.36, 1),
+    border-color calc(var(--hf-motion-md) / var(--hf-animate-speed, 1)) ease,
+    box-shadow calc(var(--hf-motion-md) / var(--hf-animate-speed, 1)) ease,
+    background-color calc(var(--hf-motion-md) / var(--hf-animate-speed, 1)) ease;
 }
 .hf-card--elevated {
   background: var(--bg-elevated);

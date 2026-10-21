@@ -326,7 +326,7 @@ function soundscapeLabel(soundscape: string): string {
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: all var(--transition);
+  transition: all var(--hf-motion-md) ease;
   letter-spacing: 0.5px;
 }
 
@@ -365,7 +365,7 @@ function soundscapeLabel(soundscape: string): string {
   border: 1px solid var(--card-border);
   border-radius: var(--hf-r-sm);
   cursor: pointer;
-  transition: all var(--transition);
+  transition: all var(--hf-motion-md) ease;
 }
 
 .ritual-card:hover {
@@ -458,7 +458,7 @@ function soundscapeLabel(soundscape: string): string {
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: all var(--transition);
+  transition: all var(--hf-motion-md) ease;
   letter-spacing: 0.5px;
 
   min-height: var(--hf-ctrl-mini);
@@ -494,7 +494,7 @@ function soundscapeLabel(soundscape: string): string {
   border-radius: 50%;
   background: var(--card-border);
   border: 2px solid var(--card-border);
-  transition: all 0.3s ease;
+  transition: all var(--hf-motion-xl) ease;
   margin-top: var(--hf-s-xs);
 }
 
@@ -514,7 +514,7 @@ function soundscapeLabel(soundscape: string): string {
   width: 2px;
   min-height: 28px;
   background: var(--card-border);
-  transition: background 0.3s ease;
+  transition: background var(--hf-motion-xl) ease;
 }
 
 .ritual-step--done .rs-line {
@@ -586,7 +586,7 @@ function soundscapeLabel(soundscape: string): string {
   border: 1px solid var(--card-border);
   border-radius: var(--hf-r-sm);
   text-align: center;
-  transition: all var(--transition);
+  transition: all var(--hf-motion-md) ease;
 }
 
 .garden-plant:hover {
@@ -623,7 +623,7 @@ function soundscapeLabel(soundscape: string): string {
 .gp-progress-fill {
   height: 100%;
   border-radius: var(--hf-r-hair);
-  transition: width 0.5s ease;
+  transition: width calc(var(--hf-motion-2xl) + 100ms) ease;
 }
 
 .gp-info {
@@ -688,7 +688,7 @@ function soundscapeLabel(soundscape: string): string {
   border-radius: var(--hf-r-xs);
   font-size: var(--hf-f-xs);
   color: var(--text-secondary);
-  transition: all var(--transition);
+  transition: all var(--hf-motion-md) ease;
 }
 
 .cal-day--rest {
@@ -773,7 +773,7 @@ function soundscapeLabel(soundscape: string): string {
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: all var(--transition);
+  transition: all var(--hf-motion-md) ease;
 }
 
 .rf-level-btn:hover {

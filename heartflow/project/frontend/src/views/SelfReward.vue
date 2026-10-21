@@ -302,7 +302,7 @@ onMounted(() => { evaluate() })
 }
 
 /* 入场动画 */
-.view-entrance .enter-from [data-enter] { opacity: 0; transform: translateY(16px); transition: opacity 0.5s ease, transform 0.5s ease; }
+.view-entrance .enter-from [data-enter] { opacity: 0; transform: translateY(16px); transition: opacity calc(var(--hf-motion-2xl) + 100ms) ease, transform calc(var(--hf-motion-2xl) + 100ms) ease; }
 .view-entrance .enter-to [data-enter] { opacity: 1; transform: translateY(0); }
 .view-entrance .enter-to [data-enter]:nth-child(2) { transition-delay: 0.08s; }
 .view-entrance .enter-to [data-enter]:nth-child(3) { transition-delay: 0.16s; }
@@ -328,7 +328,7 @@ onMounted(() => { evaluate() })
 
 
 .sr-breadcrumb { display: flex; align-items: center; justify-content: center; gap: 0.4rem; font-size: 0.78rem; color: var(--text-muted, rgba(232, 224, 216, 0.44)); margin-bottom: 1.2rem; }
-.bc-link { color: var(--text-muted, rgba(232, 224, 216, 0.44)); text-decoration: none; transition: color 0.2s; }
+.bc-link { color: var(--text-muted, rgba(232, 224, 216, 0.44)); text-decoration: none; transition: color var(--hf-motion-md); }
 .bc-link:hover { color: var(--accent, #d4a574); }
 .bc-sep { opacity: 0.5; }
 .bc-current { color: var(--text-primary, #e8e0d8); }
@@ -343,7 +343,7 @@ onMounted(() => { evaluate() })
 .sr-stat-label { font-size: 0.72rem; color: var(--text-muted, rgba(232, 224, 216, 0.44)); letter-spacing: 0.08em; }
 
 .sr-new-entry { margin-bottom: 2rem; }
-.sr-toggle-btn { display: flex; align-items: center; gap: 0.5rem; margin: 0 auto; padding: 0.6rem 1.4rem; background: rgba(232,192,96,0.08); border: 1px solid rgba(232,192,96,0.25); border-radius: var(--hf-r-pill); color: var(--accent, #d4a574); font-size: 0.88rem; cursor: pointer; transition: all 0.2s; }
+.sr-toggle-btn { display: flex; align-items: center; gap: 0.5rem; margin: 0 auto; padding: 0.6rem 1.4rem; background: rgba(232,192,96,0.08); border: 1px solid rgba(232,192,96,0.25); border-radius: var(--hf-r-pill); color: var(--accent, #d4a574); font-size: 0.88rem; cursor: pointer; transition: all var(--hf-motion-md); }
 .sr-toggle-btn:hover { background: rgba(232,192,96,0.15); border-color: rgba(232,192,96,0.45); }
 .sr-toggle-icon { font-size: 1.1rem; line-height: 1; }
 
@@ -354,13 +354,13 @@ onMounted(() => { evaluate() })
 .sr-field--icon { flex: 0 0 80px; }
 .sr-field--days { flex: 0 0 110px; }
 .sr-field-label { font-size: 0.72rem; color: var(--text-muted, rgba(232, 224, 216, 0.44)); letter-spacing: 0.05em; }
-.sr-input, .sr-select { padding: 0.55rem 0.7rem; background: rgba(20,18,15,0.6); border: 1px solid rgba(255,255,255,0.08); border-radius: var(--hf-r-sm); color: var(--text-primary, #e8e0d8); font-size: 0.88rem; outline: none; transition: border-color 0.2s; }
+.sr-input, .sr-select { padding: 0.55rem 0.7rem; background: rgba(20,18,15,0.6); border: 1px solid rgba(255,255,255,0.08); border-radius: var(--hf-r-sm); color: var(--text-primary, #e8e0d8); font-size: 0.88rem; outline: none; transition: border-color var(--hf-motion-md); }
 .sr-input:focus, .sr-select:focus { border-color: rgba(232,192,96,0.5); }
 .sr-input--icon { text-align: center; font-size: 1.1rem; }
 .sr-select option { background: #1c1a17; }
 
 .sr-form-actions { display: flex; justify-content: flex-end; gap: 0.6rem; }
-.sr-btn { padding: 0.5rem 1.2rem; border-radius: var(--hf-r-sm); font-size: 0.85rem; cursor: pointer; transition: all 0.2s; border: 1px solid transparent; }
+.sr-btn { padding: 0.5rem 1.2rem; border-radius: var(--hf-r-sm); font-size: 0.85rem; cursor: pointer; transition: all var(--hf-motion-md); border: 1px solid transparent; }
 .sr-btn--ghost { background: transparent; border-color: rgba(255,255,255,0.12); color: var(--text-muted, rgba(232, 224, 216, 0.44)); }
 .sr-btn--ghost:hover { border-color: rgba(255,255,255,0.25); color: var(--text-primary, #e8e0d8); }
 .sr-btn--primary { background: rgba(232,192,96,0.18); border-color: rgba(232,192,96,0.45); color: var(--accent, #d4a574); }
@@ -376,7 +376,7 @@ onMounted(() => { evaluate() })
 .sr-group-dot--done { background: #8a9a7a; }
 
 .sr-cards { display: flex; flex-direction: column; gap: 0.7rem; }
-.sr-card { display: flex; align-items: center; gap: 1rem; padding: 1rem 1.2rem; background: rgba(30,28,24,0.45); border: 1px solid rgba(255,255,255,0.06); border-radius: var(--hf-r-md); transition: all 0.2s; }
+.sr-card { display: flex; align-items: center; gap: 1rem; padding: 1rem 1.2rem; background: rgba(30,28,24,0.45); border: 1px solid rgba(255,255,255,0.06); border-radius: var(--hf-r-md); transition: all var(--hf-motion-md); }
 .sr-card:hover { border-color: rgba(255,255,255,0.12); background: rgba(34,32,28,0.55); }
 .sr-card--ready { border-color: rgba(232,192,96,0.3); background: rgba(232,192,96,0.05); }
 .sr-card--ready:hover { border-color: rgba(232,192,96,0.5); background: rgba(232,192,96,0.09); }
@@ -387,7 +387,7 @@ onMounted(() => { evaluate() })
 .sr-card-desc { font-size: 0.8rem; color: var(--text-muted, rgba(232, 224, 216, 0.44)); margin: 0 0 0.25rem; line-height: 1.5; }
 .sr-card-meta { font-size: 0.73rem; color: var(--text-muted, rgba(232, 224, 216, 0.44)); margin: 0; opacity: 0.85; }
 .sr-card-actions { display: flex; gap: 0.4rem; flex-shrink: 0; }
-.sr-mini-btn { padding: 0.35rem 0.7rem; border-radius: var(--hf-r-xs); font-size: 0.76rem; cursor: pointer; border: 1px solid transparent; transition: all 0.2s; background: transparent; }
+.sr-mini-btn { padding: 0.35rem 0.7rem; border-radius: var(--hf-r-xs); font-size: 0.76rem; cursor: pointer; border: 1px solid transparent; transition: all var(--hf-motion-md); background: transparent; }
 .sr-mini-btn--redeem { background: rgba(232,192,96,0.15); border-color: rgba(232,192,96,0.35); color: var(--accent, #d4a574); }
 .sr-mini-btn--redeem:hover { background: rgba(232,192,96,0.25); }
 .sr-mini-btn--undo { background: rgba(138,154,122,0.12); border-color: rgba(138,154,122,0.3); color: #8a9a7a; }
@@ -397,7 +397,7 @@ onMounted(() => { evaluate() })
 
 /* 空态已迁共享 EmptyState（原 .sr-empty/.sr-empty-icon/.sr-empty-text/.sr-empty-sub 死 CSS 删除） */
 
-.sr-slide-enter-active, .sr-slide-leave-active { transition: all 0.25s ease; overflow: hidden; }
+.sr-slide-enter-active, .sr-slide-leave-active { transition: all var(--hf-motion-lg) ease; overflow: hidden; }
 .sr-slide-enter-from, .sr-slide-leave-to { opacity: 0; max-height: 0; margin-top: 0; }
 .sr-slide-enter-to, .sr-slide-leave-from { opacity: 1; max-height: 600px; margin-top: 1.2rem; }
 

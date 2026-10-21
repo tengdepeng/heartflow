@@ -310,7 +310,7 @@ watch(() => route.query.desk, (id) => {
   background: rgba(24, 30, 48, .6);
   backdrop-filter: blur(10px);
   color: inherit; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: var(--hf-s-xs);
-  transition: transform .14s ease, border-color .14s ease, background .14s ease;
+  transition: transform calc(var(--hf-motion-sm) - 10ms) ease, border-color calc(var(--hf-motion-sm) - 10ms) ease, background calc(var(--hf-motion-sm) - 10ms) ease;
 }
 .ds-folder:hover {
   transform: translateY(-2px);
@@ -387,7 +387,7 @@ watch(() => route.query.desk, (id) => {
   position: relative; padding: var(--hf-s-md) var(--hf-s-xs) var(--hf-s-sm); border-radius: var(--hf-r-lg);
   border: 1px solid rgba(150, 170, 210, .14); background: rgba(255, 255, 255, .035);
   color: inherit; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: var(--hf-s-xs);
-  transition: transform .12s ease, border-color .12s ease, background .12s ease;
+  transition: transform calc(var(--hf-motion-sm) - 30ms) ease, border-color calc(var(--hf-motion-sm) - 30ms) ease, background calc(var(--hf-motion-sm) - 30ms) ease;
 }
 .ds-item:hover {
   transform: translateY(-2px);

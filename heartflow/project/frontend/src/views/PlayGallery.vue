@@ -924,7 +924,7 @@ const collectionSeeds = computed<CollectionSeed[]>(() => {
   font-size: var(--hf-f-xs);
   cursor: pointer;
   font-family: inherit;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .tab:hover { color: var(--text-high); }
 .tab.active {
@@ -1030,7 +1030,7 @@ const collectionSeeds = computed<CollectionSeed[]>(() => {
   max-width: 28px;
   border-radius: var(--hf-r-xs) var(--hf-r-xs) 0 0;
   background: linear-gradient(180deg, #e8c8a8, var(--accent));
-  transition: height 0.4s;
+  transition: height var(--hf-motion-2xl);
   min-height: 2px;
 }
 .bar-label {
@@ -1118,7 +1118,7 @@ const collectionSeeds = computed<CollectionSeed[]>(() => {
   height: 100%;
   border-radius: var(--hf-r-hair);
   background: linear-gradient(90deg, var(--accent), #c4956a);
-  transition: width 0.5s;
+  transition: width calc(var(--hf-motion-2xl) + 100ms);
 }
 .game-hours {
   font-size: var(--hf-f-sm);
@@ -1157,7 +1157,7 @@ const collectionSeeds = computed<CollectionSeed[]>(() => {
   font-size: var(--hf-f-xs);
   cursor: pointer;
   font-family: inherit;
-  transition: all 0.15s;
+  transition: all var(--hf-motion-sm);
 
   min-height: var(--hf-ctrl-mini);
 }
@@ -1330,7 +1330,7 @@ const collectionSeeds = computed<CollectionSeed[]>(() => {
   font-size: var(--hf-f-xs);
   cursor: pointer;
   font-family: inherit;
-  transition: all 0.15s;
+  transition: all var(--hf-motion-sm);
 
   min-height: var(--hf-ctrl-mini);
 }
@@ -1377,7 +1377,7 @@ const collectionSeeds = computed<CollectionSeed[]>(() => {
   height: 100%;
   border-radius: var(--hf-r-hair);
   background: linear-gradient(90deg, var(--accent), #c4956a);
-  transition: width 0.4s;
+  transition: width var(--hf-motion-2xl);
 }
 .platform-count {
   font-size: var(--hf-f-micro);
@@ -1451,7 +1451,7 @@ const collectionSeeds = computed<CollectionSeed[]>(() => {
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .mood-btn:hover {
   border-color: rgba(var(--accent-rgb), 0.3);
@@ -1472,7 +1472,7 @@ const collectionSeeds = computed<CollectionSeed[]>(() => {
   background: var(--bg-card);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
   overflow: hidden;
-  transition: border-color 0.2s;
+  transition: border-color var(--hf-motion-md);
 }
 .seed-card:hover {
   background: rgba(55, 48, 40, 0.7);
@@ -1532,7 +1532,7 @@ const collectionSeeds = computed<CollectionSeed[]>(() => {
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  transition: all 0.25s;
+  transition: all var(--hf-motion-lg);
   padding: 0;
 }
 .seed-water-btn:hover:not(:disabled) {
@@ -1563,7 +1563,7 @@ const collectionSeeds = computed<CollectionSeed[]>(() => {
 .seed-progress-fill {
   height: 100%;
   border-radius: var(--hf-r-sm);
-  transition: width 0.6s ease-out;
+  transition: width var(--hf-motion-3xl) ease-out;
   min-width: 2px;
   position: relative;
 }

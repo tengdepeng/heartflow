@@ -189,7 +189,7 @@ watch(() => reward.records.value, () => {
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-lg);
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
   white-space: nowrap;
 }
 .wrp-btn:hover:not(:disabled) { background: rgba(232, 192, 96, 0.18); border-color: rgba(232, 192, 96, 0.45); }

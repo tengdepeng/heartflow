@@ -484,7 +484,7 @@ const donutSegments = computed(() => {
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: border-color 0.15s, color 0.15s;
+  transition: border-color var(--hf-motion-sm), color var(--hf-motion-sm);
 }
 .rip-tl-chip.active {
   border-color: var(--accent);

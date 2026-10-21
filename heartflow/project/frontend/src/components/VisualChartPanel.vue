@@ -439,7 +439,7 @@ const note = computed(() => {
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
   font-size: var(--hf-f-xs);
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all var(--hf-motion-md) ease;
 }
 
 .vcp-chip.is-active {

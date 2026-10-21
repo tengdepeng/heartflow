@@ -301,7 +301,7 @@ async function handleImportFileChange(event: Event) {
   font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 
 .ar-btn:hover {
@@ -351,7 +351,7 @@ async function handleImportFileChange(event: Event) {
   font-family: inherit;
   cursor: pointer;
   outline: none;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
   appearance: none;
   -webkit-appearance: none;
   -moz-appearance: none;
@@ -442,7 +442,7 @@ async function handleImportFileChange(event: Event) {
   border-radius: var(--hf-r-md);
   background: var(--bg-card);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 
 .stat-card:hover {

@@ -274,7 +274,7 @@ onUnmounted(stopCamera)
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .gcap-scene:hover { border-color: rgba(var(--accent-rgb), 0.24); color: rgba(255, 255, 255, 0.75); }
 .gcap-scene.is-active {
@@ -411,7 +411,7 @@ onUnmounted(stopCamera)
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .gcap-btn:hover { border-color: rgba(var(--accent-rgb), 0.3); }
 .gcap-btn--primary {

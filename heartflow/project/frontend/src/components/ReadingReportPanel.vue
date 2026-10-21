@@ -209,7 +209,7 @@ function barPct(minutes: number): number {
   border-radius: var(--hf-r-xs);
   background: linear-gradient(180deg, #c49a5a, #8a9a7a);
   opacity: 0.85;
-  transition: height 0.3s;
+  transition: height var(--hf-motion-xl);
 }
 
 .rrp-trend-label {

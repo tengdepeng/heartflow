@@ -446,7 +446,7 @@ onUnmounted(stopReplay)
   color: rgba(var(--accent-rgb), 0.55);
   font-size: var(--hf-f-xs);
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
   font-family: inherit;
 }
 
@@ -480,7 +480,7 @@ onUnmounted(stopReplay)
   font-weight: 500;
   color: var(--text-muted, rgba(232, 224, 216, 0.44));
   background: transparent;
-  transition: all 0.3s ease;
+  transition: all var(--hf-motion-xl) ease;
   position: relative;
   border: none;
   cursor: pointer;
@@ -558,7 +558,7 @@ onUnmounted(stopReplay)
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 
   min-height: var(--hf-ctrl-mini);
 }
@@ -674,7 +674,7 @@ onUnmounted(stopReplay)
 .replay-progress-fill {
   height: 100%;
   background: var(--accent, #d4a574);
-  transition: width 0.5s;
+  transition: width calc(var(--hf-motion-2xl) + 100ms);
 }
 
 /* 河流滚动区 — 光丝主轴容器 */
@@ -806,7 +806,7 @@ onUnmounted(stopReplay)
   border-radius: var(--hf-r-sm);
   box-shadow: 0 0 6px rgba(var(--accent-rgb), 0.04);
   animation: cardGlow 4s ease-in-out infinite;
-  transition: box-shadow 0.4s ease, background 0.3s ease, transform 0.3s ease;
+  transition: box-shadow var(--hf-motion-2xl) ease, background var(--hf-motion-xl) ease, transform var(--hf-motion-xl) ease;
   z-index: var(--hf-z-raised);
 }
 
@@ -824,7 +824,7 @@ onUnmounted(stopReplay)
   mask-composite: exclude;
   pointer-events: none;
   opacity: 0.6;
-  transition: opacity 0.4s ease;
+  transition: opacity var(--hf-motion-2xl) ease;
 }
 
 /* hover 卡片增强发光 */
@@ -891,7 +891,7 @@ onUnmounted(stopReplay)
 /* 过渡动画 */
 .slide-up-enter-active,
 .slide-up-leave-active {
-  transition: all 0.25s ease;
+  transition: all var(--hf-motion-lg) ease;
 }
 
 .slide-up-enter-from {

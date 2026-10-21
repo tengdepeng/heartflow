@@ -182,7 +182,7 @@ function typeIcon(t: string) { return TYPE_ICONS[t] ?? '💪' }
 .rop-dim { display: grid; grid-template-columns: 32px 1fr 24px; align-items: center; gap: var(--hf-s-sm); }
 .rop-dim-label { font-size: var(--hf-f-micro); color: rgba(240, 210, 150, 0.7); }
 .rop-dim-bar { height: 6px; border-radius: var(--hf-r-hair); background: rgba(232, 182, 76, 0.12); overflow: hidden; }
-.rop-dim-bar i { display: block; height: 100%; transition: width 0.4s; }
+.rop-dim-bar i { display: block; height: 100%; transition: width var(--hf-motion-2xl); }
 .rop-dim-bar .rop-m { background: #c46a5a; }
 .rop-dim-bar .rop-n { background: #6b9fc4; }
 .rop-dim-bar .rop-c { background: #e8b64c; }

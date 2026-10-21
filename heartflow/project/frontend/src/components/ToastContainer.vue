@@ -71,9 +71,9 @@ const iconMap: Record<string, string> = {
   color: var(--text-primary);
   /* 具名属性过渡，替代 all（all 会把 backdrop-filter 也拖进动画，代价高） */
   transition:
-    transform calc(0.18s / var(--hf-animate-speed, 1)) ease,
-    border-color calc(0.18s / var(--hf-animate-speed, 1)) ease,
-    background-color calc(0.18s / var(--hf-animate-speed, 1)) ease;
+    transform calc(calc(var(--hf-motion-md) - 20ms) / var(--hf-animate-speed, 1)) ease,
+    border-color calc(calc(var(--hf-motion-md) - 20ms) / var(--hf-animate-speed, 1)) ease,
+    background-color calc(calc(var(--hf-motion-md) - 20ms) / var(--hf-animate-speed, 1)) ease;
 }
 @media (hover: hover) {
   .toast-item:hover {
@@ -131,8 +131,8 @@ const iconMap: Record<string, string> = {
   justify-content: center;
   flex-shrink: 0;
   transition:
-    background-color calc(0.18s / var(--hf-animate-speed, 1)) ease,
-    color calc(0.18s / var(--hf-animate-speed, 1)) ease;
+    background-color calc(calc(var(--hf-motion-md) - 20ms) / var(--hf-animate-speed, 1)) ease,
+    color calc(calc(var(--hf-motion-md) - 20ms) / var(--hf-animate-speed, 1)) ease;
 
   min-height: 24px;
   min-width: 24px;

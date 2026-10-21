@@ -142,7 +142,7 @@ refresh()
 .shp-season-icon { width: 20px; text-align: center; }
 .shp-season-label { width: 18px; font-size: var(--hf-f-xs); color: rgba(232, 221, 208, 0.65); }
 .shp-season-bar { flex: 1; height: 7px; border-radius: var(--hf-r-pill); background: var(--bg-card, rgba(255,255,255,0.05)); overflow: hidden; }
-.shp-season-bar i { display: block; height: 100%; border-radius: var(--hf-r-pill); background: linear-gradient(90deg, hsl(150 50% 55%), hsl(168 55% 60%)); transition: width 0.6s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.shp-season-bar i { display: block; height: 100%; border-radius: var(--hf-r-pill); background: linear-gradient(90deg, hsl(150 50% 55%), hsl(168 55% 60%)); transition: width var(--hf-motion-3xl) cubic-bezier(0.34, 1.56, 0.64, 1); }
 .shp-season-count { width: 44px; text-align: right; font-size: var(--hf-f-xs); color: rgba(232, 221, 208, 0.5); }
 
 .shp-insights { list-style: none; margin: 0; padding: var(--hf-s-md) 0 0; border-top: 1px dashed rgba(var(--accent-rgb), 0.14); display: flex; flex-direction: column; gap: var(--hf-s-sm); }

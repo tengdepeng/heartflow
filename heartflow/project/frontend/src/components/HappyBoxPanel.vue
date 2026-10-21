@@ -171,7 +171,7 @@ function recallNow() {
   color: var(--text-dim);
   font-size: var(--hf-f-xs);
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .hb-tag.on {
   border-color: #f0c040;

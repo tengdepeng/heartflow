@@ -151,7 +151,7 @@ const currentRate = computed(() => rateScale.value.toFixed(2))
   font-family: inherit;
   text-align: left;
   cursor: pointer;
-  transition: border-color 0.2s, background 0.2s, transform 0.2s;
+  transition: border-color var(--hf-motion-md), background var(--hf-motion-md), transform var(--hf-motion-md);
 }
 .vlp-card:hover { border-color: rgba(var(--accent-rgb), 0.32); transform: translateY(-1px); }
 .vlp-card.is-active {
@@ -193,7 +193,7 @@ const currentRate = computed(() => rateScale.value.toFixed(2))
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .vlp-preview { background: rgba(var(--accent-rgb), 0.14); border-color: rgba(var(--accent-rgb), 0.3); color: var(--accent); }
 .vlp-preview:hover:not(:disabled),

@@ -135,9 +135,9 @@
   color: inherit;
   cursor: pointer;
   text-align: left;
-  transition: transform calc(0.2s / var(--hf-animate-speed, 1)),
-    border-color calc(0.2s / var(--hf-animate-speed, 1)),
-    background calc(0.2s / var(--hf-animate-speed, 1));
+  transition: transform calc(var(--hf-motion-md) / var(--hf-animate-speed, 1)),
+    border-color calc(var(--hf-motion-md) / var(--hf-animate-speed, 1)),
+    background calc(var(--hf-motion-md) / var(--hf-animate-speed, 1));
 }
 .kt-mathhall-entry:hover {
   transform: translateY(-2px);
@@ -200,7 +200,7 @@
   font-size: var(--hf-f-xs);
   cursor: pointer;
   font-family: inherit;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 
 .kt-tab:hover {
@@ -239,7 +239,7 @@
   font-size: var(--hf-f-sm);
   font-family: inherit;
   outline: none;
-  transition: border-color 0.25s;
+  transition: border-color var(--hf-motion-lg);
 }
 
 .kt-search-input::placeholder {
@@ -260,7 +260,7 @@
   font-size: var(--hf-f-xs);
   padding: var(--hf-s-xs) var(--hf-s-xs);
   border-radius: var(--hf-r-xs);
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 
 .kt-search-clear:hover {
@@ -292,7 +292,7 @@
   font-size: var(--hf-f-sm);
   font-family: inherit;
   outline: none;
-  transition: border-color 0.25s;
+  transition: border-color var(--hf-motion-lg);
 }
 
 .kt-input::placeholder {
@@ -324,7 +324,7 @@
   font-family: inherit;
   cursor: pointer;
   white-space: nowrap;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 
 .kt-btn:hover:not(:disabled) {
@@ -350,7 +350,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 
 .kt-list-item:hover .kt-del {
@@ -377,7 +377,7 @@
   background: var(--card-bg);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 
 .kt-list-item:hover {
@@ -468,11 +468,11 @@
 /* ---- 节点 ---- */
 .star-node-group {
   cursor: pointer;
-  transition: transform 0.15s ease;
+  transition: transform var(--hf-motion-sm) ease;
 }
 
 .star-node-group:hover .star-core {
-  transition: all 0.15s ease;
+  transition: all var(--hf-motion-sm) ease;
   r: 6;
   opacity: 1;
 }
@@ -488,23 +488,23 @@
 }
 
 .star-core {
-  transition: all 0.2s ease;
+  transition: all var(--hf-motion-md) ease;
 }
 
 .star-glow {
-  transition: all 0.3s ease;
+  transition: all var(--hf-motion-xl) ease;
 }
 
 .star-label {
   pointer-events: none;
   user-select: none;
-  transition: all 0.2s ease;
+  transition: all var(--hf-motion-md) ease;
   font-family: var(--font-heading-en);
 }
 
 /* ---- 连线 ---- */
 .star-link {
-  transition: opacity 0.2s ease;
+  transition: opacity var(--hf-motion-md) ease;
   pointer-events: stroke;
 }
 
@@ -561,7 +561,7 @@
   cursor: pointer;
   font-size: var(--hf-f-sm);
   color: rgba(var(--text-primary-rgb), 0.78);
-  transition: all 0.15s;
+  transition: all var(--hf-motion-sm);
 }
 
 .kt-outline-item:hover {
@@ -633,7 +633,7 @@
   cursor: pointer;
   font-size: var(--hf-f-sm);
   color: rgba(var(--text-primary-rgb), 0.78);
-  transition: all 0.15s;
+  transition: all var(--hf-motion-sm);
 }
 
 .kt-tl-item:hover {
@@ -675,7 +675,7 @@
 .kt-map-fill {
   height: 100%;
   border-radius: var(--hf-r-xs);
-  transition: width 0.5s;
+  transition: width calc(var(--hf-motion-2xl) + 100ms);
 }
 
 .kt-map-count {
@@ -710,7 +710,7 @@
 
 .kt-ring-dot {
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 
 .kt-ring-dot:hover {
@@ -746,7 +746,7 @@
   font-size: var(--hf-f-xs);
   cursor: pointer;
   font-family: inherit;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 
 .kt-socratic-btn:hover {
@@ -796,7 +796,7 @@
   background: var(--card-bg);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   position: relative;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 
 .kt-import-item:hover {
@@ -899,7 +899,7 @@
   font-family: inherit;
   font-size: var(--hf-f-base);
   outline: none;
-  transition: border-color 0.25s;
+  transition: border-color var(--hf-motion-lg);
 }
 
 .kt-form-input::placeholder,
@@ -930,7 +930,7 @@
   color: var(--text-medium);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 
 .kt-btn-cancel:hover {
@@ -946,7 +946,7 @@
   color: var(--accent);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 
 .kt-btn-save:hover:not(:disabled) {
@@ -967,7 +967,7 @@
   color: var(--text-medium);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 
 .kt-btn-relation:hover {
@@ -977,11 +977,11 @@
 
 /* ---- 过渡动画 ---- */
 .modal-enter-active {
-  transition: all 0.2s ease-out;
+  transition: all var(--hf-motion-md) ease-out;
 }
 
 .modal-leave-active {
-  transition: all 0.15s ease-in;
+  transition: all var(--hf-motion-sm) ease-in;
 }
 
 .modal-enter-from,
@@ -1139,7 +1139,7 @@
   height: 100%;
   border-radius: var(--hf-r-xs);
   background: rgba(var(--accent-rgb), 0.45);
-  transition: width 0.6s ease;
+  transition: width var(--hf-motion-3xl) ease;
 }
 
 .kt-lc-fill--trial {
@@ -1260,7 +1260,7 @@
   cursor: pointer;
   transform-style: preserve-3d;
   opacity: var(--node-opacity, 0.8);
-  transition: opacity 0.3s ease;
+  transition: opacity var(--hf-motion-xl) ease;
 }
 
 .kt-node-3d:hover {
@@ -1279,7 +1279,7 @@
   background: var(--node-color, #d4a574);
   box-shadow: 0 0 8px var(--node-color, #d4a574);
   transform: scale(var(--node-scale, 1));
-  transition: transform 0.2s ease;
+  transition: transform var(--hf-motion-md) ease;
 }
 
 .kt-node-3d:hover .kt-node-3d-core {
@@ -1304,7 +1304,7 @@
   color: rgba(var(--text-primary-rgb), 0.6);
   white-space: nowrap;
   opacity: 0;
-  transition: all 0.25s ease;
+  transition: all var(--hf-motion-lg) ease;
   pointer-events: none;
   text-shadow: 0 1px 4px rgba(0,0,0,0.8);
 }
@@ -1344,7 +1344,7 @@
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: all var(--hf-motion-xl) ease;
   box-shadow: var(--hf-shadow-sm);
 }
 
@@ -1405,7 +1405,7 @@
   padding: var(--hf-s-xxs) var(--hf-s-xs);
   font-size: var(--hf-f-base);
   border-radius: var(--hf-r-xs);
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 
 .steward-close:hover {
@@ -1435,7 +1435,7 @@
 }
 
 .steward-health-arc {
-  transition: stroke-dasharray 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: stroke-dasharray calc(var(--hf-motion-3xl) + 200ms) cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .steward-health-val {
@@ -1556,7 +1556,7 @@
 .steward-cat-bar {
   height: 100%;
   border-radius: var(--hf-r-hair);
-  transition: width 0.6s ease;
+  transition: width var(--hf-motion-3xl) ease;
 }
 
 .steward-cat-count {
@@ -1603,7 +1603,7 @@
   font-size: var(--hf-f-xs);
   font-family: inherit;
   outline: none;
-  transition: border-color 0.25s;
+  transition: border-color var(--hf-motion-lg);
 }
 
 .steward-select:focus {
@@ -1711,7 +1711,7 @@
 .steward-blind-bar {
   height: 100%;
   border-radius: var(--hf-r-hair);
-  transition: width 0.6s ease;
+  transition: width var(--hf-motion-3xl) ease;
 }
 
 .steward-blind-count {
@@ -1725,7 +1725,7 @@
 /* Steward slide transition */
 .steward-slide-enter-active,
 .steward-slide-leave-active {
-  transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: all calc(var(--hf-motion-xl) + 50ms) cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .steward-slide-enter-from,
@@ -1779,7 +1779,7 @@
   border: 1px solid rgba(var(--text-primary-rgb), 0.06);
   border-radius: var(--hf-r-md);
   padding: var(--hf-s-lg);
-  transition: border-color 0.3s, background 0.3s;
+  transition: border-color var(--hf-motion-xl), background var(--hf-motion-xl);
 }
 
 .kl-letter-card:hover {
@@ -1900,7 +1900,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
   opacity: 0;
 }
 
@@ -1931,7 +1931,7 @@
   border: 1px solid rgba(var(--text-primary-rgb), 0.06);
   border-radius: var(--hf-r-md);
   padding: var(--hf-s-lg);
-  transition: border-color 0.3s, background 0.3s;
+  transition: border-color var(--hf-motion-xl), background var(--hf-motion-xl);
 }
 
 .kt-tape-card:hover {
@@ -2168,7 +2168,7 @@
   padding: var(--hf-s-xs) var(--hf-s-xs);
   border-radius: var(--hf-r-xs);
   cursor: pointer;
-  transition: all 0.15s;
+  transition: all var(--hf-motion-sm);
   gap: var(--hf-s-xs);
 }
 
@@ -2232,7 +2232,7 @@
 
 .net-node-group {
   cursor: pointer;
-  transition: transform 0.15s ease;
+  transition: transform var(--hf-motion-sm) ease;
 }
 
 .net-node-group:hover .net-core {
@@ -2251,21 +2251,21 @@
 }
 
 .net-core {
-  transition: all 0.2s ease;
+  transition: all var(--hf-motion-md) ease;
 }
 
 .net-glow {
-  transition: all 0.3s ease;
+  transition: all var(--hf-motion-xl) ease;
 }
 
 .net-label {
   pointer-events: none;
   user-select: none;
-  transition: all 0.2s ease;
+  transition: all var(--hf-motion-md) ease;
 }
 
 .net-link {
-  transition: opacity 0.2s ease;
+  transition: opacity var(--hf-motion-md) ease;
   pointer-events: stroke;
 }
 
@@ -2325,7 +2325,7 @@
 
 .kt-gallery-card {
   cursor: pointer;
-  transition: all 0.25s ease;
+  transition: all var(--hf-motion-lg) ease;
 }
 
 .kt-gallery-card:hover {
@@ -2341,7 +2341,7 @@
   overflow: hidden;
   background: var(--card-bg);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
-  transition: all 0.25s ease;
+  transition: all var(--hf-motion-lg) ease;
 }
 
 .kt-gallery-canvas {
@@ -2495,7 +2495,7 @@
   align-items: flex-end;
   justify-content: center;
   padding-bottom: var(--hf-s-xs);
-  transition: all 0.25s ease;
+  transition: all var(--hf-motion-lg) ease;
   animation: bookSlideIn 0.4s ease-out var(--book-delay) both;
   border: 1px solid rgba(var(--accent-rgb), 0.1);
   border-bottom: none;

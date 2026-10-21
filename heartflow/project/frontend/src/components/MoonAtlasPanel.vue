@@ -179,7 +179,7 @@ function pick(f: LunarFeature): void {
 .mna-svg { width: 100%; height: auto; display: block; }
 .mna-feat {
   fill: rgba(214, 208, 190, 0.28); stroke: rgba(214, 208, 190, 0.55); stroke-width: 0.8;
-  cursor: pointer; transition: fill 0.16s, stroke 0.16s;
+  cursor: pointer; transition: fill calc(var(--hf-motion-sm) + 10ms), stroke calc(var(--hf-motion-sm) + 10ms);
 }
 .mna-feat.is-active { fill: rgba(138, 180, 255, 0.5); stroke: #8ab4ff; }
 .mna-feat.is-far { opacity: 0.35; stroke-dasharray: 2 2; }
@@ -208,13 +208,13 @@ function pick(f: LunarFeature): void {
 .mna-chips { display: flex; flex-wrap: wrap; gap: var(--hf-s-xs); margin-bottom: var(--hf-s-sm); }
 .mna-chip {
   padding: var(--hf-s-xxs) var(--hf-s-sm); font-size: var(--hf-f-xs); border: 1px solid rgba(148, 163, 184, 0.25);
-  border-radius: var(--hf-r-pill); background: transparent; color: inherit; cursor: pointer; transition: all 0.16s;
+  border-radius: var(--hf-r-pill); background: transparent; color: inherit; cursor: pointer; transition: all calc(var(--hf-motion-sm) + 10ms);
 }
 .mna-chip.is-active { border-color: #8ab4ff; color: #8ab4ff; background: rgba(138, 180, 255, 0.12); }
 .mna-list { list-style: none; margin: 0; padding: 0; max-height: 320px; overflow-y: auto; display: grid; gap: var(--hf-s-xs); }
 .mna-item {
   display: flex; align-items: center; gap: var(--hf-s-sm); padding: var(--hf-s-xs) var(--hf-s-sm); border-radius: var(--hf-r-sm);
-  font-size: var(--hf-f-xs); cursor: pointer; border: 1px solid transparent; transition: all 0.14s;
+  font-size: var(--hf-f-xs); cursor: pointer; border: 1px solid transparent; transition: all calc(var(--hf-motion-sm) - 10ms);
 }
 .mna-item:hover { background: rgba(255, 255, 255, 0.04); }
 .mna-item.is-active { border-color: rgba(138, 180, 255, 0.4); background: rgba(138, 180, 255, 0.1); }

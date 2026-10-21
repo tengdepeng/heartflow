@@ -217,7 +217,7 @@ function handleClear() {
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .awl-back-btn:hover {
   color: var(--accent);
@@ -283,7 +283,7 @@ function handleClear() {
   border-radius: var(--hf-r-md);
   background: rgba(var(--accent-rgb), 0.04);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .awl-summary-card:hover {
   background: rgba(var(--accent-rgb), 0.06);
@@ -318,7 +318,7 @@ function handleClear() {
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .awl-filter-btn:hover {
   background: rgba(var(--accent-rgb), 0.06);
@@ -421,7 +421,7 @@ function handleClear() {
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .awl-clear-btn:hover:not(:disabled) {
   background: rgba(212,106,106,0.08);

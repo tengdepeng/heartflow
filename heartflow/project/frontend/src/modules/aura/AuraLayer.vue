@@ -43,7 +43,7 @@ onMounted(() => {
 
 .aura-fade-enter-active,
 .aura-fade-leave-active {
-  transition: opacity 0.6s ease;
+  transition: opacity var(--hf-motion-3xl) ease;
 }
 .aura-fade-enter-from,
 .aura-fade-leave-to {

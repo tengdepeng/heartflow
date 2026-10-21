@@ -279,7 +279,7 @@ onMounted(() => {
   font-size: var(--hf-f-xs);
   font-family: inherit;
   outline: none;
-  transition: all 0.25s ease;
+  transition: all var(--hf-motion-lg) ease;
   box-sizing: border-box;
 }
 .lpp-input--sm { flex: 0 0 150px; }
@@ -306,7 +306,7 @@ onMounted(() => {
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.25s ease;
+  transition: all var(--hf-motion-lg) ease;
   white-space: nowrap;
 }
 .lpp-btn:hover:not(:disabled) { background: rgba(var(--accent-rgb), 0.18); }
@@ -366,7 +366,7 @@ onMounted(() => {
 .lpp-path-meta { font-size: var(--hf-f-micro); color: rgba(232, 221, 208, 0.45); }
 .lpp-path-pct { font-size: var(--hf-f-base); font-weight: 600; color: var(--path-accent, #8a9a7a); font-variant-numeric: tabular-nums; }
 .lpp-path-bar { height: 6px; border-radius: var(--hf-r-pill); background: rgba(255,255,255,0.05); overflow: hidden; }
-.lpp-path-bar i { display: block; height: 100%; border-radius: var(--hf-r-pill); background: var(--path-accent, #8a9a7a); transition: width 0.4s ease; }
+.lpp-path-bar i { display: block; height: 100%; border-radius: var(--hf-r-pill); background: var(--path-accent, #8a9a7a); transition: width var(--hf-motion-2xl) ease; }
 .lpp-path-foot { display: flex; align-items: center; justify-content: space-between; }
 .lpp-path-toggle {
   border: none;
@@ -388,7 +388,7 @@ onMounted(() => {
   padding: var(--hf-s-sm) var(--hf-s-sm);
   border-radius: var(--hf-r-sm);
   background: rgba(255,255,255,0.02);
-  transition: all 0.25s ease;
+  transition: all var(--hf-motion-lg) ease;
 }
 .lpp-node.done { opacity: 0.55; }
 .lpp-node-check {
@@ -405,7 +405,7 @@ onMounted(() => {
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.25s ease;
+  transition: all var(--hf-motion-lg) ease;
   padding: 0;
   font-family: inherit;
 

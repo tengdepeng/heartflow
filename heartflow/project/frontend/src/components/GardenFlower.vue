@@ -144,7 +144,7 @@ function petalPath(): string {
   flex-direction: column;
   align-items: center;
   gap: var(--hf-s-xxs);
-  transition: transform 0.3s;
+  transition: transform var(--hf-motion-xl);
 }
 
 .garden-flower:hover {
@@ -155,7 +155,7 @@ function petalPath(): string {
   width: 80px;
   height: 100px;
   filter: drop-shadow(0 2px 8px rgba(0,0,0,0.3));
-  transition: filter 0.5s ease, opacity 0.5s ease;
+  transition: filter calc(var(--hf-motion-2xl) + 100ms) ease, opacity calc(var(--hf-motion-2xl) + 100ms) ease;
 }
 
 .state-bloom .flower-svg {
@@ -228,7 +228,7 @@ function petalPath(): string {
   width: 4px;
   height: 4px;
   border-radius: 50%;
-  transition: background 0.3s;
+  transition: background var(--hf-motion-xl);
 }
 
 .flower-time {

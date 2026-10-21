@@ -647,7 +647,7 @@ onMounted(() => { pw.load(); loadCapsules(); loadDreams(); parallelWorld.load() 
   text-align: center;
   position: relative;
   overflow: hidden;
-  transition: border-color 0.2s, background 0.2s;
+  transition: border-color var(--hf-motion-md), background var(--hf-motion-md);
 }
 
 .pw-overview-card:hover {
@@ -884,7 +884,7 @@ section {
   border-radius: var(--hf-r-md);
   padding: var(--hf-s-md) var(--hf-s-md) var(--hf-s-sm);
   position: relative;
-  transition: border-color 0.2s, background 0.2s;
+  transition: border-color var(--hf-motion-md), background var(--hf-motion-md);
 }
 
 .pw-fork-branch-card:hover {
@@ -1041,7 +1041,7 @@ section {
   cursor: pointer;
   font-family: inherit;
   letter-spacing: 0.5px;
-  transition: all 0.2s ease;
+  transition: all var(--hf-motion-md) ease;
 
   min-height: var(--hf-ctrl-mini);
 }
@@ -1054,7 +1054,7 @@ section {
 
 .pw-fork-del {
   opacity: 0;
-  transition: opacity 0.2s;
+  transition: opacity var(--hf-motion-md);
 }
 
 .pw-fork-branch-card:hover .pw-fork-del {
@@ -1105,7 +1105,7 @@ section {
   background: var(--bg-card);
   border: 1px solid var(--border-faint);
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: all var(--hf-motion-xl) ease;
   position: relative;
   overflow: hidden;
 }
@@ -1167,7 +1167,7 @@ section {
   position: relative;
   background: rgba(var(--accent-rgb), 0.06);
   border: 1px solid rgba(var(--accent-rgb), 0.15);
-  transition: all 0.3s ease;
+  transition: all var(--hf-motion-xl) ease;
 }
 
 .pw-capsule-orb-icon {
@@ -1298,7 +1298,7 @@ section {
   border: 1px solid rgba(var(--accent-rgb), 0.12);
   background: var(--bg-card);
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all var(--hf-motion-md) ease;
   position: relative;
 }
 
@@ -1400,7 +1400,7 @@ section {
   border-radius: var(--hf-r-md);
   background: var(--bg-card);
   border: 1px solid rgba(var(--accent-rgb), 0.06);
-  transition: border-color 0.2s;
+  transition: border-color var(--hf-motion-md);
   cursor: pointer;
 }
 
@@ -1463,7 +1463,7 @@ section {
   font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all var(--hf-motion-md) ease;
   letter-spacing: 0.5px;
   white-space: nowrap;
 }
@@ -1493,7 +1493,7 @@ section {
   font-size: var(--hf-f-sm);
   font-family: inherit;
   outline: none;
-  transition: border-color 0.2s, background 0.2s;
+  transition: border-color var(--hf-motion-md), background var(--hf-motion-md);
 }
 
 .pw-input::placeholder {
@@ -1522,7 +1522,7 @@ section {
   opacity: 0;
   font-size: var(--hf-f-sm);
   line-height: 1;
-  transition: color 0.2s, opacity 0.2s;
+  transition: color var(--hf-motion-md), opacity var(--hf-motion-md);
   flex-shrink: 0;
   display: flex;
   align-items: center;

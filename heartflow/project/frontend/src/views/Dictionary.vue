@@ -466,7 +466,7 @@ function importDict(e: Event) {
   font-size: var(--hf-f-sm);
   font-family: inherit;
   outline: none;
-  transition: border-color 0.2s;
+  transition: border-color var(--hf-motion-md);
 }
 .search-input:focus {
   border-color: rgba(var(--accent-rgb), 0.25);
@@ -506,7 +506,7 @@ function importDict(e: Event) {
   font-size: var(--hf-f-xs);
   cursor: pointer;
   font-family: inherit;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 
   min-height: var(--hf-ctrl-mini);
 }
@@ -527,7 +527,7 @@ function importDict(e: Event) {
   font-family: inherit;
   cursor: pointer;
   white-space: nowrap;
-  transition: background 0.2s, border-color 0.2s;
+  transition: background var(--hf-motion-md), border-color var(--hf-motion-md);
 }
 .dc-btn:hover {
   background: rgba(var(--accent-rgb), 0.18);
@@ -560,7 +560,7 @@ function importDict(e: Event) {
   background: var(--bg-card);
   cursor: pointer;
   position: relative;
-  transition: all 0.25s;
+  transition: all var(--hf-motion-lg);
 }
 .entry-card:hover {
   background: rgba(55, 48, 40, 0.7);
@@ -611,7 +611,7 @@ function importDict(e: Event) {
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 
   min-height: var(--hf-ctrl-mini);
   min-width: 24px;
@@ -665,7 +665,7 @@ function importDict(e: Event) {
   outline: none;
   margin-bottom: var(--hf-s-sm);
   box-sizing: border-box;
-  transition: border-color 0.2s;
+  transition: border-color var(--hf-motion-md);
 }
 .modal-input:focus {
   border-color: rgba(var(--accent-rgb), 0.25);
@@ -686,7 +686,7 @@ function importDict(e: Event) {
   margin-bottom: var(--hf-s-sm);
   resize: vertical;
   box-sizing: border-box;
-  transition: border-color 0.2s;
+  transition: border-color var(--hf-motion-md);
 }
 .modal-textarea:focus {
   border-color: rgba(var(--accent-rgb), 0.25);
@@ -738,7 +738,7 @@ function importDict(e: Event) {
   align-items: center;
   justify-content: center;
   opacity: 0.5;
-  transition: opacity 0.15s;
+  transition: opacity var(--hf-motion-sm);
 }
 .tag-remove:hover { opacity: 1; }
 .tag-row {
@@ -799,7 +799,7 @@ function importDict(e: Event) {
   font-size: var(--hf-f-micro);
   cursor: pointer;
   font-family: inherit;
-  transition: all 0.15s;
+  transition: all var(--hf-motion-sm);
 
   min-height: var(--hf-ctrl-mini);
 }
@@ -841,7 +841,7 @@ function importDict(e: Event) {
   background: var(--bg-card);
   overflow: hidden;
   cursor: pointer;
-  transition: all 0.25s;
+  transition: all var(--hf-motion-lg);
 }
 .shelf-slot:hover {
   border-color: rgba(var(--accent-rgb), 0.15);
@@ -891,7 +891,7 @@ function importDict(e: Event) {
   border-radius: var(--hf-r-xs);
   background: rgba(0, 0, 0, 0.15);
   cursor: pointer;
-  transition: background 0.15s;
+  transition: background var(--hf-motion-sm);
 }
 .shelf-entry-card:hover {
   background: rgba(var(--accent-rgb), 0.08);

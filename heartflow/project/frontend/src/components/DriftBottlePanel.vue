@@ -253,7 +253,7 @@ function onPick() {
   color: #b9d8dc;
   font-size: var(--hf-f-xs);
   cursor: pointer;
-  transition: border-color 0.15s ease, color 0.15s ease;
+  transition: border-color var(--hf-motion-sm) ease, color var(--hf-motion-sm) ease;
 }
 
 .db-mood.is-active {
@@ -273,7 +273,7 @@ function onPick() {
   color: #dceef0;
   font-size: var(--hf-f-sm);
   cursor: pointer;
-  transition: background 0.15s ease, transform 0.12s ease;
+  transition: background var(--hf-motion-sm) ease, transform calc(var(--hf-motion-sm) - 30ms) ease;
 }
 
 .db-btn:hover:not(:disabled) { background: rgba(122, 168, 178, 0.2); }
@@ -296,7 +296,7 @@ function onPick() {
 .db-picked-text { margin: var(--hf-s-sm) 0; font-size: var(--hf-f-base); line-height: 1.6; color: #f3e9d6; white-space: pre-wrap; }
 .db-picked-from { font-size: var(--hf-f-xs); color: #b39a78; }
 
-.db-rise-enter-active { transition: opacity 0.4s ease, transform 0.4s ease; }
+.db-rise-enter-active { transition: opacity var(--hf-motion-2xl) ease, transform var(--hf-motion-2xl) ease; }
 .db-rise-enter-from { opacity: 0; transform: translateY(14px) scale(0.97); }
 
 .db-stats { display: flex; justify-content: center; gap: var(--hf-s-3xl); margin-top: var(--hf-s-lg); }

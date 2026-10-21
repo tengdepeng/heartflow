@@ -296,7 +296,7 @@ const leaves = computed(() => {
   stroke: #6366f1;
   stroke-width: 4;
   stroke-linecap: round;
-  transition: stroke-dashoffset 0.6s ease;
+  transition: stroke-dashoffset var(--hf-motion-3xl) ease;
 }
 .ring-text {
   position: absolute;
@@ -371,7 +371,7 @@ const leaves = computed(() => {
   border: 1px solid transparent;
   background: rgba(0, 0, 0, 0.02);
   cursor: default;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .ladder-step.done {
   background: rgba(16, 185, 129, 0.1);

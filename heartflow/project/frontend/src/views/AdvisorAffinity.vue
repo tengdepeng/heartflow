@@ -428,7 +428,7 @@ function progressStyle(affinity: number): Record<string, string> {
   border-radius: var(--hf-r-md);
   background: rgba(var(--accent-rgb), 0.04);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
-  transition: border-color 0.3s, background 0.3s;
+  transition: border-color var(--hf-motion-xl), background var(--hf-motion-xl);
 }
 
 .af-overview-card:hover {
@@ -466,7 +466,7 @@ function progressStyle(affinity: number): Record<string, string> {
   border-radius: var(--hf-r-lg);
   background: rgba(var(--accent-rgb), 0.03);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
-  transition: all 0.3s;
+  transition: all var(--hf-motion-xl);
   display: flex;
   flex-direction: column;
   gap: var(--hf-s-lg);
@@ -572,7 +572,7 @@ function progressStyle(affinity: number): Record<string, string> {
 .af-fill {
   height: 100%;
   border-radius: var(--hf-r-xs);
-  transition: width 0.5s ease, background 0.5s ease;
+  transition: width calc(var(--hf-motion-2xl) + 100ms) ease, background calc(var(--hf-motion-2xl) + 100ms) ease;
 }
 
 .af-card-stats {
@@ -606,7 +606,7 @@ function progressStyle(affinity: number): Record<string, string> {
   font-size: var(--hf-f-base);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
   text-align: center;
   position: relative;
   z-index: var(--hf-z-raised);
@@ -635,7 +635,7 @@ function progressStyle(affinity: number): Record<string, string> {
   justify-content: center;
   gap: var(--hf-s-xxs);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
-  transition: transform 0.2s, border-color 0.2s;
+  transition: transform var(--hf-motion-md), border-color var(--hf-motion-md);
 }
 .af-dist-seg:hover {
   transform: translateY(-2px);

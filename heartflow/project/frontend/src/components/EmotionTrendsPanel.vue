@@ -284,7 +284,7 @@ function pct(r: number): string {
 .etp-dist-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
 .etp-dist-label { flex: 0 0 44px; }
 .etp-dist-bar { flex: 1; height: 6px; border-radius: var(--hf-r-hair); background: rgba(255, 255, 255, 0.08); overflow: hidden; }
-.etp-dist-bar i { display: block; height: 100%; border-radius: var(--hf-r-hair); transition: width 0.4s; }
+.etp-dist-bar i { display: block; height: 100%; border-radius: var(--hf-r-hair); transition: width var(--hf-motion-2xl); }
 .etp-dist-count { flex: 0 0 24px; text-align: right; font-size: var(--hf-f-xs); color: rgba(255, 255, 255, 0.5); }
 
 .etp-block { margin-bottom: var(--hf-s-md); }

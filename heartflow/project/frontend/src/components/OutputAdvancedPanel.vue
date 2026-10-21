@@ -358,7 +358,7 @@ function sizeLabel(bytes: number): string {
   border: 1px solid rgba(139, 155, 122, 0.25);
   color: rgba(232, 228, 216, 0.7);
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .oa-chip.on {
   background: rgba(138, 154, 122, 0.25);
@@ -373,7 +373,7 @@ function sizeLabel(bytes: number): string {
   font-size: var(--hf-f-xs);
   padding: var(--hf-s-xs) var(--hf-s-md);
   cursor: pointer;
-  transition: background 0.2s;
+  transition: background var(--hf-motion-md);
 }
 .oa-btn:hover:not(:disabled) {
   background: rgba(255, 255, 255, 0.1);

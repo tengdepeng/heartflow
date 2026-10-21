@@ -161,7 +161,7 @@ function onPick(m: IslandMode) {
   color: #b8a8e0;
   font-size: var(--hf-f-xs);
   cursor: pointer;
-  transition: background 0.15s ease, color 0.15s ease;
+  transition: background var(--hf-motion-sm) ease, color var(--hf-motion-sm) ease;
 }
 
 .dyl-cycle.is-on { background: rgba(150, 130, 200, 0.22); color: #ece6ff; }
@@ -181,7 +181,7 @@ function onPick(m: IslandMode) {
   border-radius: var(--hf-r-badge);
   background: #0d0b14;
   box-shadow: 0 8px 26px rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(150, 130, 200, 0.25);
-  transition: min-width 0.5s cubic-bezier(0.22, 1, 0.36, 1), padding 0.5s ease, border-radius 0.5s ease;
+  transition: min-width calc(var(--hf-motion-2xl) + 100ms) cubic-bezier(0.22, 1, 0.36, 1), padding calc(var(--hf-motion-2xl) + 100ms) ease, border-radius calc(var(--hf-motion-2xl) + 100ms) ease;
 }
 
 .dyl-island.is-focus { min-width: 200px; border-radius: var(--hf-r-device); }
@@ -222,7 +222,7 @@ function onPick(m: IslandMode) {
   color: #b8a8e0;
   font-size: var(--hf-f-xs);
   cursor: pointer;
-  transition: border-color 0.15s ease, color 0.15s ease;
+  transition: border-color var(--hf-motion-sm) ease, color var(--hf-motion-sm) ease;
 }
 
 .dyl-mode.is-active { border-color: #a892d8; color: #f0ecfa; box-shadow: 0 0 0 1px #a892d8 inset; }

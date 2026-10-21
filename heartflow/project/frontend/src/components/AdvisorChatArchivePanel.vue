@@ -125,7 +125,7 @@ const tierColor = computed(() => {
   height: 100%;
   border-radius: var(--hf-r-hair);
   background: linear-gradient(90deg, rgba(var(--accent-rgb), 0.5), var(--accent));
-  transition: width 0.4s;
+  transition: width var(--hf-motion-2xl);
 }
 .dap-affinity-hint { font-size: var(--hf-f-micro); color: rgba(var(--accent-rgb), 0.3); margin: var(--hf-s-xs) 0 0; }
 

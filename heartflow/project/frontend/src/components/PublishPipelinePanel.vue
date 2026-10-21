@@ -497,7 +497,7 @@ function formatDuration(ms: number) {
   border-radius: var(--hf-r-md);
   padding: var(--hf-s-sm) var(--hf-s-md);
   cursor: pointer;
-  transition: border-color 0.15s, background 0.15s;
+  transition: border-color var(--hf-motion-sm), background var(--hf-motion-sm);
 }
 
 .ppl-item:hover {

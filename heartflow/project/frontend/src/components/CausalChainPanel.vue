@@ -191,7 +191,7 @@ function emLabel(em: string) {
 .ccp-growth-tag { font-size: var(--hf-f-xs); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-md); background: rgba(138, 154, 122, 0.12); color: #8a9a7a; }
 
 .ccp-picker { display: flex; gap: var(--hf-s-xs); flex-wrap: wrap; }
-.ccp-pick { display: flex; align-items: center; gap: var(--hf-s-xs); padding: var(--hf-s-xs) var(--hf-s-md); border-radius: var(--hf-r-md); border: 1px solid var(--border, rgba(255,255,255,0.08)); background: transparent; color: rgba(232, 221, 208, 0.6); font-size: var(--hf-f-xs); cursor: pointer; font-family: inherit; transition: all 0.3s; }
+.ccp-pick { display: flex; align-items: center; gap: var(--hf-s-xs); padding: var(--hf-s-xs) var(--hf-s-md); border-radius: var(--hf-r-md); border: 1px solid var(--border, rgba(255,255,255,0.08)); background: transparent; color: rgba(232, 221, 208, 0.6); font-size: var(--hf-f-xs); cursor: pointer; font-family: inherit; transition: all var(--hf-motion-xl); }
 .ccp-pick:hover { border-color: rgba(var(--accent-rgb), 0.25); color: #ecd6b5; }
 .ccp-pick.active { border-color: rgba(var(--accent-rgb), 0.4); background: rgba(var(--accent-rgb), 0.08); color: #ecd6b5; }
 .ccp-pick-part { font-size: var(--hf-f-xs); }

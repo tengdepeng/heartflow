@@ -940,7 +940,7 @@ onUnmounted(() => {
   height: 100%;
   pointer-events: none;
   z-index: var(--z-base, 0);
-  transition: opacity 0.5s ease;
+  transition: opacity calc(var(--hf-motion-2xl) + 100ms) ease;
 }
 
 /* 世界壳背景层 — 宅院/星辰/海天等场景策略绘制（里程碑B）。
@@ -984,10 +984,10 @@ onUnmounted(() => {
   background: radial-gradient(ellipse at 50% 48%, var(--bg-surface) 0%, transparent 70%);
 }
 .canvas-room--grid .crystal-node {
-  transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1),
-              opacity 0.6s ease,
-              left 0.8s ease,
-              top 0.8s ease;
+  transition: transform var(--hf-motion-3xl) cubic-bezier(0.34, 1.56, 0.64, 1),
+              opacity var(--hf-motion-3xl) ease,
+              left calc(var(--hf-motion-3xl) + 200ms) ease,
+              top calc(var(--hf-motion-3xl) + 200ms) ease;
 }
 .canvas-room--grid .empty-hint.layout-hint {
   opacity: 0.5;
@@ -1046,7 +1046,7 @@ onUnmounted(() => {
   z-index: calc(var(--hf-z-local) - 8);
   /* 居中 + 缩放放外层，保留 0.6s 缓动（入场/模式切换原样）；浮动交由内层 .crystal-float */
   transform: translate(-50%, -50%) scale(var(--crystal-scale, 1));
-  transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.6s ease;
+  transition: transform var(--hf-motion-3xl) cubic-bezier(0.34, 1.56, 0.64, 1), opacity var(--hf-motion-3xl) ease;
   will-change: transform;
 }
 .crystal-float {

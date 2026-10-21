@@ -591,7 +591,7 @@ const navBarFloatStyle = computed((): Record<string, string> => {
     return {
       opacity: hidden ? '0' : '1',
       pointerEvents: hidden ? 'none' : 'auto',
-      transition: 'transform 0.35s ease, opacity 0.35s ease',
+      transition: 'transform calc(var(--hf-motion-xl) + calc(var(--hf-motion-xs) - 50ms)) ease, opacity calc(var(--hf-motion-xl) + calc(var(--hf-motion-xs) - 50ms)) ease',
     }
   }
   // 常态定位（先算好，隐藏时在其上叠加滑出，不重设 left/top 以免破坏吸附居中）
@@ -647,7 +647,7 @@ const navBarFloatStyle = computed((): Record<string, string> => {
       transform: slideOut[edge] ?? 'translateX(-110%)',
       opacity: '0',
       pointerEvents: 'none',
-      transition: 'transform 0.4s ease, opacity 0.4s ease',
+      transition: 'transform var(--hf-motion-2xl) ease, opacity var(--hf-motion-2xl) ease',
     }
   }
   // 显示态【必须】携带与 CSS float-edge-* 一致的居中 transform + opacity/pe/transition 内联值。
@@ -659,7 +659,7 @@ const navBarFloatStyle = computed((): Record<string, string> => {
     transform: showAt[edge] ?? 'none',
     opacity: '1',
     pointerEvents: 'auto',
-    transition: 'transform 0.4s ease, opacity 0.4s ease',
+    transition: 'transform var(--hf-motion-2xl) ease, opacity var(--hf-motion-2xl) ease',
   }
 })
 
@@ -1746,7 +1746,7 @@ watch(() => nav.currentRoomId.value, () => {
   /* 超级自定义：环境辉光强度，默认 1 与现状一致 */
   opacity: var(--ambient-glow-alpha, 1);
   /* 强度滑块改动时平滑过渡，不再硬跳 */
-  transition: opacity 0.7s ease;
+  transition: opacity calc(var(--hf-motion-3xl) + var(--hf-motion-xs)) ease;
   will-change: opacity;
 }
 
@@ -1760,7 +1760,7 @@ watch(() => nav.currentRoomId.value, () => {
   animation: grain 7s linear infinite;
   /* 超级自定义：环境颗粒强度，默认 0.5 与现状一致 */
   opacity: var(--ambient-grain-alpha, 0.5);
-  transition: opacity 0.7s ease;
+  transition: opacity calc(var(--hf-motion-3xl) + var(--hf-motion-xs)) ease;
   will-change: opacity;
 }
 
@@ -1777,7 +1777,7 @@ watch(() => nav.currentRoomId.value, () => {
   background-repeat: no-repeat;
   animation: dust-drift 60s linear infinite;
   opacity: var(--ambient-dust-alpha, 0.3);
-  transition: opacity 0.7s ease;
+  transition: opacity calc(var(--hf-motion-3xl) + var(--hf-motion-xs)) ease;
   will-change: transform, opacity;
 }
 
@@ -1799,8 +1799,8 @@ watch(() => nav.currentRoomId.value, () => {
   );
   border-right: 1px solid var(--border-light);
   flex-shrink: 0;
-  transition: transform var(--transition), width var(--transition), background var(--transition),
-    opacity var(--transition), box-shadow var(--transition);
+  transition: transform var(--hf-motion-md) ease, width var(--hf-motion-md) ease, background var(--hf-motion-md) ease,
+    opacity var(--hf-motion-md) ease, box-shadow var(--hf-motion-md) ease;
 }
 
 /* ---- 净透琉璃侧栏（sidebar-bg-mode: glass）----
@@ -1881,7 +1881,7 @@ watch(() => nav.currentRoomId.value, () => {
   line-height: 1;
   cursor: pointer;
   flex-shrink: 0;
-  transition: all var(--transition);
+  transition: all var(--hf-motion-md) ease;
 }
 .nav-drawer-close:hover {
   color: var(--accent);
@@ -1970,7 +1970,7 @@ watch(() => nav.currentRoomId.value, () => {
   border-radius: 50%;
   border: 2px solid rgba(255, 255, 255, 0.08);
   cursor: pointer;
-  transition: all var(--transition);
+  transition: all var(--hf-motion-md) ease;
   position: relative;
 }
 
@@ -2028,7 +2028,7 @@ watch(() => nav.currentRoomId.value, () => {
   cursor: pointer;
   padding: var(--hf-s-xxs) var(--hf-s-xs);
   border-radius: var(--hf-r-xs);
-  transition: color var(--transition);
+  transition: color var(--hf-motion-md) ease;
 }
 .breadcrumb-home:hover {
   color: var(--accent);
@@ -2061,7 +2061,7 @@ watch(() => nav.currentRoomId.value, () => {
   cursor: pointer;
   padding: var(--hf-s-xxs) var(--hf-s-xs);
   border-radius: var(--hf-r-xs);
-  transition: all var(--transition);
+  transition: all var(--hf-motion-md) ease;
 }
 .breadcrumb-btn:hover {
   color: var(--accent);
@@ -2119,10 +2119,10 @@ watch(() => nav.currentRoomId.value, () => {
 }
 .nav-active-indicator.is-ready {
   transition:
-    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-    height 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-    left 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.2s ease;
+    transform calc(var(--hf-motion-xl) + 20ms) cubic-bezier(0.22, 1, 0.36, 1),
+    height calc(var(--hf-motion-xl) - 20ms) cubic-bezier(0.22, 1, 0.36, 1),
+    left calc(var(--hf-motion-xl) + 20ms) cubic-bezier(0.22, 1, 0.36, 1),
+    opacity var(--hf-motion-md) ease;
 }
 @media (prefers-reduced-motion: reduce) {
   .nav-active-indicator.is-ready { transition: none; }
@@ -2232,7 +2232,7 @@ watch(() => nav.currentRoomId.value, () => {
   border: 1px solid rgba(var(--accent-rgb), 0.12);
   cursor: pointer;
   flex-shrink: 0;
-  transition: background 0.2s ease;
+  transition: background var(--hf-motion-md) ease;
 }
 .nav-tasks:hover,
 .nav-tasks:focus-visible {
@@ -2410,7 +2410,7 @@ watch(() => nav.currentRoomId.value, () => {
   opacity: 0;
   pointer-events: none;
   transform: translateY(12px);
-  transition: opacity 0.4s ease, transform 0.4s ease;
+  transition: opacity var(--hf-motion-2xl) ease, transform var(--hf-motion-2xl) ease;
 }
 /* 侧栏同样随沉浸模式淡出（铁律清单要求；此前仅淡出浮栏/镜我，遗漏侧栏，
    导致 chrome-hidden 态侧栏仍杵着挡内容）。!important 确保沉浸态优先于 surface-3d 降级。 */
@@ -2426,7 +2426,7 @@ watch(() => nav.currentRoomId.value, () => {
   opacity: 0;
   pointer-events: none;
   transform: translateY(8px);
-  transition: opacity 0.4s ease, transform 0.4s ease;
+  transition: opacity var(--hf-motion-2xl) ease, transform var(--hf-motion-2xl) ease;
 }
 /* ---- 桌面美化层 AuraLayer 控制簇：随沉浸模式同步淡出（与底栏一块自动隐藏） ----
    aura-control 是 .aura-layer 的直接子节点、.app-shell 的兄弟节点，
@@ -2434,7 +2434,7 @@ watch(() => nav.currentRoomId.value, () => {
 .app-shell.chrome-hidden ~ .aura-layer .aura-control {
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.4s ease;
+  transition: opacity var(--hf-motion-2xl) ease;
 }
 
 /* ---- aura 透明窗：去除 html/body 实底背景，使透明窗真正透出桌面 ----
@@ -2511,7 +2511,7 @@ watch(() => nav.currentRoomId.value, () => {
 .app-shell.surface-3d .nav-bar {
   opacity: 0.32;
   pointer-events: auto;
-  transition: opacity 0.5s ease, transform 0.4s ease, background 0.4s ease;
+  transition: opacity calc(var(--hf-motion-2xl) + var(--hf-motion-xs)) ease, transform var(--hf-motion-2xl) ease, background var(--hf-motion-2xl) ease;
 }
 .app-shell.surface-3d .nav-bar:hover,
 .app-shell.surface-3d .nav-bar:focus-within {
@@ -2819,7 +2819,7 @@ watch(() => nav.currentRoomId.value, () => {
   font-size: var(--hf-f-base);
   line-height: 1;
   cursor: pointer;
-  transition: background var(--transition), color var(--transition), border-color var(--transition), transform var(--transition), box-shadow var(--transition);
+  transition: background var(--hf-motion-md) ease, color var(--hf-motion-md) ease, border-color var(--hf-motion-md) ease, transform var(--hf-motion-md) ease, box-shadow var(--hf-motion-md) ease;
 }
 
 .pos-btn:hover {

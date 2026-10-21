@@ -12,6 +12,8 @@
   --bg-card-hover: rgba(55, 48, 40, 0.7);
   --bg-surface: rgba(255, 255, 255, 0.03);
   --bg-elevated: rgba(35, 30, 24, 0.8);
+  /* 输入框底（内凹于卡片之上，与 AnchorJournalPanel 等输入框惯例同值） */
+  --bg-input: rgba(255, 255, 255, 0.03);
 
   /* 文字色 — 温暖白
      WCAG AA 对比度基线（卡片底 #1e1a16 上）：
@@ -23,6 +25,9 @@
   --text-muted: rgba(232, 224, 216, 0.44);
   --text-high: rgba(232, 224, 216, 0.88);
   --text-medium: rgba(232, 224, 216, 0.53);
+  /* text-medium 的 RGB 三元组（供 rgba(var(--text-medium-rgb), a) 消费）。
+     风格包派生值见 stores/style.ts deriveVars；浅底档见下方 [data-bg="light"]。 */
+  --text-medium-rgb: 232, 224, 216;
   --text-dim: rgba(232, 224, 216, 0.48);
   --text-bright: rgba(232, 224, 216, 0.7);
   --text-faint: rgba(232, 224, 216, 0.34);
@@ -38,6 +43,9 @@
   --accent-cyan: #5ab8a0;
   --accent-blue: #6b9fc4;
   --accent-purple: #a07c8c;
+  /* 次强调色（暖橙）：chip-action 等二级动作点。与 --accent 同属装饰性强调，
+     不随浅底翻转（与 --accent 的处理一致）。 */
+  --accent2: #f59e6c;
 
   /* 语义化状态色 */
   --success: #34d399;
@@ -145,6 +153,37 @@
   --hf-z-overlay: 2000;
   --hf-z-toast: 10000;
 
+  /* ---- 动效时长（--hf-duration-* 基名 / --hf-motion-* 派生名）---- */
+  /* 治理前 1903 条 transition 声明 / 33 个时长值（200ms 独占 873 处、
+     250ms 278 处、300ms 301 处…）。档位取最高频原值：100/150/200/250/300/400/600。
+
+     双层结构（消费端只用派生名，勿直接用基名）：
+       基名 --hf-duration-*  = 绝对时长。由设计令牌面板（schema.ts motion 组）
+                             按三层作用域调整；此处提供 JS 启动前的静态缺省。
+       派生名 --hf-motion-*  = calc(基名 ÷ --hf-animate-speed)。宪法「动画速度」
+                             条款的倍率经此注入——此前该倍率被
+                             constitution-effect 写入 :root 但仅 animations.css
+                             一处消费，条款基本形同虚设；现由派生层统一消费，
+                             宪法 set/reduce 动画速度即刻全局生效。
+     倍率方向与 animations.css 既有接线一致：animate-speed 是**速度**
+     （0.9 = 更从容），故用除法缩放时长（勿改乘法，方向会反）。
+     非档位值用 calc(派生名 ± 偏移) 表达，值守恒（如 180ms = md - 20ms）。 */
+  --hf-duration-xs: 100ms;
+  --hf-duration-sm: 150ms;
+  --hf-duration-md: 200ms;
+  --hf-duration-lg: 250ms;
+  --hf-duration-xl: 300ms;
+  --hf-duration-2xl: 400ms;
+  --hf-duration-3xl: 600ms;
+
+  --hf-motion-xs: calc(var(--hf-duration-xs, 100ms) / var(--hf-animate-speed, 1));
+  --hf-motion-sm: calc(var(--hf-duration-sm, 150ms) / var(--hf-animate-speed, 1));
+  --hf-motion-md: calc(var(--hf-duration-md, 200ms) / var(--hf-animate-speed, 1));
+  --hf-motion-lg: calc(var(--hf-duration-lg, 250ms) / var(--hf-animate-speed, 1));
+  --hf-motion-xl: calc(var(--hf-duration-xl, 300ms) / var(--hf-animate-speed, 1));
+  --hf-motion-2xl: calc(var(--hf-duration-2xl, 400ms) / var(--hf-animate-speed, 1));
+  --hf-motion-3xl: calc(var(--hf-duration-3xl, 600ms) / var(--hf-animate-speed, 1));
+
   /* ---- 旧令牌别名（指向 --hf-*，保持既有引用零回归） ---- */
   /* 圆角 */
   --radius-sm: var(--hf-r-sm);
@@ -242,7 +281,11 @@
   --amber-800: #6e4016;
   --amber-900: #523010;
 
-  /* 过渡 */
+  /* 过渡（legacy 别名，勿在新代码使用）——
+     历史上三处定义互相覆盖（此处 0.25s cubic-bezier / style.ts 内联 0.2s ease /
+     Bag·Rest 局部 0.25s ease），消费者实际取值取决于 cascade，属多源不一致。
+     动效治理后消费端已全量迁至 --hf-motion-* 刻度（基名 --hf-duration-* 可经面板调整），
+     此别名与 style.ts deriveVars / Bag·Rest 局部定义一并留档，不再有消费者。 */
   --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 
   /* 字体 — 中英文混合排版 */
@@ -374,6 +417,7 @@ button {
 [data-bg="light"] {
   --text-high: rgba(31, 27, 22, 0.92);
   --text-medium: rgba(31, 27, 22, 0.75);
+  --text-medium-rgb: 31, 27, 22;
   --text-dim: rgba(31, 27, 22, 0.7);
   --text-bright: rgba(31, 27, 22, 0.82);
   --text-faint: rgba(31, 27, 22, 0.55);
@@ -387,6 +431,7 @@ button {
   --border-light: rgba(31, 27, 22, 0.06);
 
   --bg-elevated: rgba(255, 255, 255, 0.85);
+  --bg-input: rgba(31, 27, 22, 0.04);
 
   --shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
 

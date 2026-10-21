@@ -212,7 +212,7 @@ onMounted(renderToCanvas)
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
   font-size: var(--hf-f-sm);
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all var(--hf-motion-md) ease;
 }
 
 .studio-tab.is-active {
@@ -270,7 +270,7 @@ onMounted(renderToCanvas)
   color: var(--text-primary, #e8e0d8);
   font-size: var(--hf-f-sm);
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all var(--hf-motion-md) ease;
 }
 
 .studio-btn--primary {

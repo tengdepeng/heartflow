@@ -161,7 +161,7 @@ function heatTitle(c?: { key: string; count: number; inFuture: boolean }): strin
 /* ---- 热力图 ---- */
 .wcal-heat { display: flex; gap: var(--hf-s-xxs); }
 .wcal-heat-week { display: flex; flex-direction: column; gap: var(--hf-s-xxs); flex: 1; }
-.wcal-heat-cell { aspect-ratio: 1; border-radius: var(--hf-r-hair); transition: transform 0.1s; }
+.wcal-heat-cell { aspect-ratio: 1; border-radius: var(--hf-r-hair); transition: transform var(--hf-motion-xs); }
 .wcal-heat-cell:hover { transform: scale(1.35); }
 .wcal-legend { display: flex; align-items: center; justify-content: flex-end; gap: var(--hf-s-xxs); }
 .wcal-legend-label { font-size: var(--hf-f-micro); color: #8a94ad; }

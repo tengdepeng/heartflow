@@ -197,7 +197,7 @@ function fmtTime(iso: string): string {
   color: #e7e2d6;
   font-size: var(--hf-f-sm);
   cursor: pointer;
-  transition: background 0.2s;
+  transition: background var(--hf-motion-md);
 }
 .cga-btn:hover:not(:disabled) {
   background: rgba(255, 255, 255, 0.1);

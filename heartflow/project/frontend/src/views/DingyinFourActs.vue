@@ -241,7 +241,7 @@ onMounted(() => {
   font-family: inherit;
   font-size: var(--hf-f-xs);
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
   flex-shrink: 0;
   margin-top: var(--hf-s-xs);
 }
@@ -291,7 +291,7 @@ onMounted(() => {
   height: 100%;
   border-radius: var(--hf-r-hair);
   background: linear-gradient(90deg, rgba(200, 180, 120, 0.4), rgba(200, 180, 120, 0.7));
-  transition: width 0.5s ease;
+  transition: width calc(var(--hf-motion-2xl) + 100ms) ease;
 }
 
 /* ---- Knock button ---- */
@@ -314,7 +314,7 @@ onMounted(() => {
   font-size: var(--hf-f-xs);
   letter-spacing: 1px;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .dfa-knock-btn:hover {
   background: rgba(200, 180, 120, 0.16);
@@ -346,7 +346,7 @@ onMounted(() => {
   border-radius: var(--hf-r-lg);
   overflow: hidden;
   cursor: pointer;
-  transition: all 0.25s ease;
+  transition: all var(--hf-motion-lg) ease;
   position: relative;
 }
 .dingyin-act-card::before {
@@ -357,7 +357,7 @@ onMounted(() => {
   background: radial-gradient(ellipse at 50% 0%, rgba(200, 180, 160, 0.04) 0%, transparent 70%);
   pointer-events: none;
   opacity: 0;
-  transition: opacity 0.3s;
+  transition: opacity var(--hf-motion-xl);
 }
 .dingyin-act-card:hover::before {
   opacity: 1;
@@ -397,7 +397,7 @@ onMounted(() => {
   left: 0;
 }
 .dingyin-ring-fill {
-  transition: stroke-dasharray 0.6s ease;
+  transition: stroke-dasharray var(--hf-motion-3xl) ease;
 }
 .dingyin-act-icon {
   font-size: var(--hf-icon-md);
@@ -430,7 +430,7 @@ onMounted(() => {
 /* ---- Chevron ---- */
 .dingyin-act-chevron {
   color: rgba(200, 180, 160, 0.25);
-  transition: transform 0.25s ease;
+  transition: transform var(--hf-motion-lg) ease;
   flex-shrink: 0;
 }
 .dingyin-act-chevron.open {
@@ -448,7 +448,7 @@ onMounted(() => {
 .dingyin-progress-fill {
   height: 100%;
   border-radius: 0 0 0 var(--hf-r-hair);
-  transition: width 0.5s ease;
+  transition: width calc(var(--hf-motion-2xl) + 100ms) ease;
 }
 
 /* ---- Detail area (expandable) ---- */
@@ -484,10 +484,10 @@ onMounted(() => {
 
 /* ---- Transition animation ---- */
 .dingyin-detail-expand-enter-active {
-  transition: all 0.3s ease-out;
+  transition: all var(--hf-motion-xl) ease-out;
 }
 .dingyin-detail-expand-leave-active {
-  transition: all 0.2s ease-in;
+  transition: all var(--hf-motion-md) ease-in;
 }
 .dingyin-detail-expand-enter-from {
   opacity: 0;

@@ -88,7 +88,7 @@ function variantOf(kindId: string) {
   height: 84px;
   border: 1px solid rgba(var(--accent-rgb), 0.28);
   background: rgba(var(--accent-rgb), 0.08);
-  transition: border-radius 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  transition: border-radius var(--hf-motion-md) ease, box-shadow var(--hf-motion-md) ease, background var(--hf-motion-md) ease;
 }
 
 .wsp-preview.is-shadow {
@@ -128,7 +128,7 @@ function variantOf(kindId: string) {
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: background 0.15s ease, color 0.15s ease;
+  transition: background var(--hf-motion-sm) ease, color var(--hf-motion-sm) ease;
 }
 
 .wsp-variants button.active { background: var(--accent); color: var(--bg-primary); font-weight: 600; }

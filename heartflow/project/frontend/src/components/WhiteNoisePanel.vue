@@ -158,7 +158,7 @@ function onVolume(e: Event) {
   background: transparent;
   color: var(--text-medium);
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .wn-scene:hover {
   border-color: var(--accent);

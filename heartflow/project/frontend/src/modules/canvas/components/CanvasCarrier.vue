@@ -275,7 +275,7 @@ const displayBeads = computed<BeadPos[]>(() => {
   width: 150px;
   height: 150px;
   filter: drop-shadow(0 0 20px var(--accent-glow, rgba(var(--accent-rgb), 0.12)));
-  transition: filter 0.5s ease;
+  transition: filter calc(var(--hf-motion-2xl) + 100ms) ease;
 }
 
 .carrier-beads-svg:hover {
@@ -299,7 +299,7 @@ const displayBeads = computed<BeadPos[]>(() => {
 
 /* 玉珠动画 */
 .carrier-bead {
-  transition: opacity 0.3s ease;
+  transition: opacity var(--hf-motion-xl) ease;
 }
 
 .carrier-bead.bead--filled {
@@ -308,11 +308,11 @@ const displayBeads = computed<BeadPos[]>(() => {
 }
 
 .carrier-bead.bead--filled circle {
-  transition: r 0.3s ease, fill 0.3s ease;
+  transition: r var(--hf-motion-xl) ease, fill var(--hf-motion-xl) ease;
 }
 
 .carrier-bead.bead--empty circle {
-  transition: r 0.3s ease, stroke 0.3s ease;
+  transition: r var(--hf-motion-xl) ease, stroke var(--hf-motion-xl) ease;
 }
 
 @keyframes bead-pulse {
@@ -366,6 +366,6 @@ const displayBeads = computed<BeadPos[]>(() => {
   background: var(--bg-elevated, rgba(35, 30, 24, 0.8));
   border: 1px solid var(--border-light, rgba(var(--accent-rgb), 0.06));
   letter-spacing: 0.5px;
-  transition: color 0.5s ease, background 0.5s ease;
+  transition: color calc(var(--hf-motion-2xl) + 100ms) ease, background calc(var(--hf-motion-2xl) + 100ms) ease;
 }
 </style>

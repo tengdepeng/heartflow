@@ -308,7 +308,7 @@ function review(cardId: string, q: Sm2Quality) {
   border: 1px solid transparent;
   cursor: pointer;
   font-family: inherit;
-  transition: all 0.15s;
+  transition: all var(--hf-motion-sm);
 }
 .fc-deck-chip:hover {
   background: rgba(139, 155, 122, 0.22);
@@ -388,7 +388,7 @@ function review(cardId: string, q: Sm2Quality) {
   font-size: var(--hf-f-base);
   line-height: 1;
   cursor: pointer;
-  transition: all 0.15s;
+  transition: all var(--hf-motion-sm);
 }
 .fc-del-btn:hover {
   background: rgba(196, 106, 90, 0.18);

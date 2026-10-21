@@ -239,7 +239,7 @@ onUnmounted(() => {
   cursor: default;
   user-select: none;
   overflow: hidden;
-  transition: box-shadow 0.2s, transform 0.2s;
+  transition: box-shadow var(--hf-motion-md), transform var(--hf-motion-md);
   transform: rotate(var(--cn-rot, -0.3deg));
 }
 
@@ -295,7 +295,7 @@ onUnmounted(() => {
   display: flex;
   gap: var(--hf-s-xxs);
   opacity: 0;
-  transition: opacity 0.2s;
+  transition: opacity var(--hf-motion-md);
 }
 
 .cn-header:hover .cn-actions {
@@ -314,7 +314,7 @@ onUnmounted(() => {
   justify-content: center;
   border-radius: var(--hf-r-hair);
   color: rgba(0, 0, 0, 0.4);
-  transition: background 0.15s, color 0.15s;
+  transition: background var(--hf-motion-sm), color var(--hf-motion-sm);
   line-height: 1;
   padding: 0;
 

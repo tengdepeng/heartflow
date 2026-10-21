@@ -323,7 +323,7 @@ function fmtTime(iso: string): string {
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
   white-space: nowrap;
 }
 
@@ -427,7 +427,7 @@ function fmtTime(iso: string): string {
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 
 .clp-mini:hover {

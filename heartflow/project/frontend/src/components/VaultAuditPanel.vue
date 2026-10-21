@@ -125,7 +125,7 @@ function money(n: number): string {
 .va-conc-row { display: flex; align-items: center; gap: var(--hf-s-sm); font-size: var(--hf-f-xs); }
 .va-conc-label { width: 96px; color: #b7c0a8; }
 .va-conc-track { flex: 1; height: 6px; border-radius: var(--hf-r-hair); background: rgba(255,255,255,0.05); overflow: hidden; }
-.va-conc-fill { height: 100%; border-radius: var(--hf-r-hair); transition: width 0.4s; }
+.va-conc-fill { height: 100%; border-radius: var(--hf-r-hair); transition: width var(--hf-motion-2xl); }
 .va-conc-val { width: 44px; text-align: right; color: #e8c060; font-variant-numeric: tabular-nums; }
 
 .va-cats { background: #161a15; border-radius: var(--hf-r-md); padding: var(--hf-s-sm); margin-bottom: var(--hf-s-sm); display: flex; flex-direction: column; gap: var(--hf-s-sm); }
@@ -133,7 +133,7 @@ function money(n: number): string {
 .va-cat-row { display: flex; align-items: center; gap: var(--hf-s-sm); font-size: var(--hf-f-xs); }
 .va-cat-label { width: 96px; color: #d9decf; }
 .va-cat-track { flex: 1; height: 6px; border-radius: var(--hf-r-hair); background: rgba(255,255,255,0.05); overflow: hidden; }
-.va-cat-fill { height: 100%; border-radius: var(--hf-r-hair); transition: width 0.4s; }
+.va-cat-fill { height: 100%; border-radius: var(--hf-r-hair); transition: width var(--hf-motion-2xl); }
 .va-cat-val { width: 88px; text-align: right; color: #b7c0a8; font-variant-numeric: tabular-nums; white-space: nowrap; }
 
 .va-insights { background: #161a15; border-radius: var(--hf-r-md); padding: var(--hf-s-sm); }

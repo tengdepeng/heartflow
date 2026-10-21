@@ -615,7 +615,7 @@ onMounted(() => {
   outline: none;
   resize: vertical;
   box-sizing: border-box;
-  transition: border-color 0.25s;
+  transition: border-color var(--hf-motion-lg);
 }
 .wp-input:focus {
   border-color: rgba(var(--accent-rgb), 0.3);
@@ -633,7 +633,7 @@ onMounted(() => {
   font-family: inherit;
   cursor: pointer;
   align-self: flex-end;
-  transition: background 0.2s, border-color 0.2s;
+  transition: background var(--hf-motion-md), border-color var(--hf-motion-md);
 }
 .wp-btn:hover:not(:disabled) {
   background: rgba(var(--accent-rgb), 0.15);
@@ -671,7 +671,7 @@ onMounted(() => {
   border: 1px solid rgba(var(--accent-rgb), 0.1);
   position: relative;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
   animation: cardFadeIn 0.4s ease-out both;
 }
 .wp-answer-card:hover {
@@ -738,7 +738,7 @@ section h3 {
   background: var(--card-bg);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   animation: fadeInUp 0.5s ease-out both;
-  transition: border-color 0.25s;
+  transition: border-color var(--hf-motion-lg);
   cursor: pointer;
 }
 .wp-hammer-act:hover {
@@ -842,7 +842,7 @@ section h3 {
   margin-bottom: var(--hf-s-sm);
   overflow: hidden;
   border-left: 2px solid rgba(var(--accent-rgb), 0.12);
-  transition: border-color 0.25s;
+  transition: border-color var(--hf-motion-lg);
 }
 .wp-record-card:hover {
   border-left-color: rgba(var(--accent-rgb), 0.3);
@@ -853,7 +853,7 @@ section h3 {
   gap: var(--hf-s-sm);
   padding: var(--hf-s-md) var(--hf-s-md);
   cursor: pointer;
-  transition: background 0.2s;
+  transition: background var(--hf-motion-md);
 }
 .wp-record-header:hover {
   background: rgba(var(--accent-rgb), 0.04);

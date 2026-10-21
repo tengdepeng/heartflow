@@ -285,7 +285,7 @@ function particleStyle(i: number) {
   height: 140px;
   cursor: pointer;
   filter: drop-shadow(0 0 16px rgba(180,150,100,0.25));
-  transition: transform 0.3s ease;
+  transition: transform var(--hf-motion-xl) ease;
 }
 
 .bead-svg:active {
@@ -327,7 +327,7 @@ function particleStyle(i: number) {
 
 /* 进度弧 */
 .bead-progress {
-  transition: stroke-dashoffset 0.3s ease;
+  transition: stroke-dashoffset var(--hf-motion-xl) ease;
 }
 
 /* 玉白核：柔和发光心（对调后：大珠 = 月华光晕 + 玉白核） */
@@ -349,7 +349,7 @@ function particleStyle(i: number) {
   font-family: var(--font-body-zh, system-ui, -apple-system, sans-serif);
   color: var(--text-primary);
   opacity: 1;
-  transition: opacity 0.5s;
+  transition: opacity calc(var(--hf-motion-2xl) + 100ms);
   /* 独立合成层 + 显式可见：避免首帧被玉珠 filter/drop-shadow 合成层覆盖导致文字缺失 */
   transform: translateZ(0);
 }
@@ -408,8 +408,8 @@ function particleStyle(i: number) {
   }
 }
 
-.pulse-enter-active { transition: opacity 0.1s; }
-.pulse-leave-active { transition: opacity 0.5s; }
+.pulse-enter-active { transition: opacity var(--hf-motion-xs); }
+.pulse-leave-active { transition: opacity calc(var(--hf-motion-2xl) + 100ms); }
 .pulse-enter-from, .pulse-leave-to { opacity: 0; }
 
 /* ---- 通透玻璃模式（translucent prop）：玻璃层由 OrbShell（暖玉白皮肤）接管，与镜我球同源 ----

@@ -224,7 +224,7 @@ onMounted(() => {
   padding: var(--hf-s-xs) var(--hf-s-md);
   border-radius: var(--hf-r-badge);
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .brp-tab:hover { color: rgba(255, 246, 230, 0.8); }
 .brp-tab.is-active {
@@ -244,7 +244,7 @@ onMounted(() => {
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-lg);
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
   white-space: nowrap;
 }
 .brp-btn:hover:not(:disabled) { background: rgba(138, 122, 106, 0.18); border-color: rgba(138, 122, 106, 0.45); }

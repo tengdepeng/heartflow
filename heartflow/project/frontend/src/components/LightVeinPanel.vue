@@ -178,7 +178,7 @@ function truncate(title: string): string {
 }
 .lvp-node circle {
   filter: drop-shadow(0 0 4px rgba(var(--accent-rgb), 0.25));
-  transition: transform 0.3s ease;
+  transition: transform var(--hf-motion-xl) ease;
   transform-box: fill-box;
   transform-origin: center;
   animation: lvp-pulse 3s ease-in-out infinite;
@@ -241,7 +241,7 @@ function truncate(title: string): string {
 .lvp-domain-fill {
   height: 100%;
   border-radius: var(--hf-r-xs);
-  transition: width 0.4s ease;
+  transition: width var(--hf-motion-2xl) ease;
 }
 .lvp-domain-num {
   width: 40px;

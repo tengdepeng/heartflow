@@ -320,7 +320,7 @@ function clear() {
   color: #e8e6f0;
   font-size: var(--hf-f-base);
   outline: none;
-  transition: border-color 0.18s ease;
+  transition: border-color calc(var(--hf-motion-md) - 20ms) ease;
 }
 
 .nl-create__input:focus {
@@ -343,7 +343,7 @@ function clear() {
   color: rgba(232, 230, 240, 0.7);
   font-size: var(--hf-f-base);
   cursor: pointer;
-  transition: border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+  transition: border-color calc(var(--hf-motion-md) - 20ms) ease, color calc(var(--hf-motion-md) - 20ms) ease, box-shadow calc(var(--hf-motion-md) - 20ms) ease;
 }
 
 .nl-create__mic:hover {
@@ -376,7 +376,7 @@ function clear() {
   font-size: var(--hf-f-base);
   font-weight: 600;
   cursor: pointer;
-  transition: opacity 0.18s ease, transform 0.12s ease;
+  transition: opacity calc(var(--hf-motion-md) - 20ms) ease, transform calc(var(--hf-motion-sm) - 30ms) ease;
 }
 
 .nl-create__btn:disabled {
@@ -407,7 +407,7 @@ function clear() {
   border-radius: 50%;
   background: rgba(232, 230, 240, 0.3);
   flex: 0 0 auto;
-  transition: all 0.18s ease;
+  transition: all calc(var(--hf-motion-md) - 20ms) ease;
 }
 
 .nl-create__preview-dot.on {
@@ -482,7 +482,7 @@ function clear() {
   font-size: var(--hf-f-xs);
   cursor: pointer;
   font-family: inherit;
-  transition: all 0.15s ease;
+  transition: all var(--hf-motion-sm) ease;
 
   min-height: var(--hf-ctrl-mini);
 }
@@ -558,7 +558,7 @@ function clear() {
 
 .nl-fade-enter-active,
 .nl-fade-leave-active {
-  transition: opacity 0.2s ease, transform 0.2s ease;
+  transition: opacity var(--hf-motion-md) ease, transform var(--hf-motion-md) ease;
 }
 
 .nl-fade-enter-from,

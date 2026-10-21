@@ -464,7 +464,7 @@ onMounted(() => {
   border: 1px solid rgba(var(--accent-rgb), 0.15);
   background: rgba(var(--bg-card-rgb), 0.5);
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: all var(--hf-motion-xl) ease;
   padding: 0;
   flex-shrink: 0;
 }
@@ -482,7 +482,7 @@ onMounted(() => {
   height: 18px;
   border-radius: 50%;
   background: var(--text-medium);
-  transition: all 0.3s ease;
+  transition: all var(--hf-motion-xl) ease;
 }
 
 .visitor-toggle__switch.active .switch-knob {
@@ -513,7 +513,7 @@ onMounted(() => {
   border-radius: var(--hf-r-md);
   background: rgba(0, 0, 0, 0.2);
   border: 1px solid rgba(var(--accent-rgb), 0.04);
-  transition: all 0.3s ease;
+  transition: all var(--hf-motion-xl) ease;
 }
 
 .activity-card:hover {
@@ -563,7 +563,7 @@ onMounted(() => {
   border-radius: var(--hf-r-md);
   background: rgba(0, 0, 0, 0.2);
   border: 1px solid rgba(var(--accent-rgb), 0.04);
-  transition: all 0.3s ease;
+  transition: all var(--hf-motion-xl) ease;
 }
 
 .recent-item:hover {
@@ -634,7 +634,7 @@ onMounted(() => {
   font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.25s ease;
+  transition: all var(--hf-motion-lg) ease;
 }
 
 .nav-btn:hover {

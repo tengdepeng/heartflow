@@ -142,7 +142,7 @@ function pickSurface(v: SurfaceState) {
   background: transparent;
   color: var(--text-secondary);
   cursor: pointer;
-  transition: background 0.16s ease, color 0.16s ease;
+  transition: background calc(var(--hf-motion-sm) + 10ms) ease, color calc(var(--hf-motion-sm) + 10ms) ease;
 }
 .sp-close:hover {
   background: rgba(var(--accent-rgb), 0.18);
@@ -176,8 +176,8 @@ function pickSurface(v: SurfaceState) {
   color: #d8cdb6;
   font-size: var(--hf-f-sm);
   cursor: pointer;
-  transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease,
-    transform 0.12s ease;
+  transition: background calc(var(--hf-motion-sm) + 10ms) ease, border-color calc(var(--hf-motion-sm) + 10ms) ease, color calc(var(--hf-motion-sm) + 10ms) ease,
+    transform calc(var(--hf-motion-sm) - 30ms) ease;
 }
 .sp-chip:hover {
   background: rgba(212, 175, 116, 0.16);
@@ -192,7 +192,7 @@ function pickSurface(v: SurfaceState) {
 
 .sp-fade-enter-active,
 .sp-fade-leave-active {
-  transition: opacity 0.18s ease;
+  transition: opacity calc(var(--hf-motion-md) - 20ms) ease;
 }
 .sp-fade-enter-from,
 .sp-fade-leave-to {

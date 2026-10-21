@@ -303,8 +303,8 @@
   opacity: 0;
   transform: translateY(16px);
   /* 宪法视觉接线：--hf-animate-speed（默认1，启用0.9更从容）以除法缩放全局入场时长 */
-  transition: opacity calc(0.5s / var(--hf-animate-speed, 1)) cubic-bezier(0.22, 1, 0.36, 1),
-              transform calc(0.5s / var(--hf-animate-speed, 1)) cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity calc(calc(var(--hf-motion-2xl) + 100ms) / var(--hf-animate-speed, 1)) cubic-bezier(0.22, 1, 0.36, 1),
+              transform calc(calc(var(--hf-motion-2xl) + 100ms) / var(--hf-animate-speed, 1)) cubic-bezier(0.22, 1, 0.36, 1);
   transition-delay: calc((var(--enter-delay) + 0ms) / var(--hf-animate-speed, 1));
 }
 
@@ -345,11 +345,11 @@ html.idle-anim *::after {
 /* 按压回弹：点下去轻微缩、松手弹回 */
 .hf-press {
   transition:
-    transform calc(0.16s / var(--hf-animate-speed, 1)) cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow calc(0.18s / var(--hf-animate-speed, 1)) ease,
-    background-color calc(0.18s / var(--hf-animate-speed, 1)) ease,
-    color calc(0.18s / var(--hf-animate-speed, 1)) ease,
-    border-color calc(0.18s / var(--hf-animate-speed, 1)) ease;
+    transform calc(calc(var(--hf-motion-sm) + 10ms) / var(--hf-animate-speed, 1)) cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow calc(calc(var(--hf-motion-md) - 20ms) / var(--hf-animate-speed, 1)) ease,
+    background-color calc(calc(var(--hf-motion-md) - 20ms) / var(--hf-animate-speed, 1)) ease,
+    color calc(calc(var(--hf-motion-md) - 20ms) / var(--hf-animate-speed, 1)) ease,
+    border-color calc(calc(var(--hf-motion-md) - 20ms) / var(--hf-animate-speed, 1)) ease;
 }
 .hf-press:active:not(:disabled) {
   transform: scale(0.96);
@@ -358,11 +358,11 @@ html.idle-anim *::after {
 /* 悬停抬升 + 琥珀辉光：卡片 / tile 可交互外观 */
 .hf-lift {
   transition:
-    transform calc(0.2s / var(--hf-animate-speed, 1)) cubic-bezier(0.22, 1, 0.36, 1),
-    border-color calc(0.2s / var(--hf-animate-speed, 1)) ease,
-    box-shadow calc(0.2s / var(--hf-animate-speed, 1)) ease,
-    background-color calc(0.2s / var(--hf-animate-speed, 1)) ease,
-    color calc(0.2s / var(--hf-animate-speed, 1)) ease;
+    transform calc(var(--hf-motion-md) / var(--hf-animate-speed, 1)) cubic-bezier(0.22, 1, 0.36, 1),
+    border-color calc(var(--hf-motion-md) / var(--hf-animate-speed, 1)) ease,
+    box-shadow calc(var(--hf-motion-md) / var(--hf-animate-speed, 1)) ease,
+    background-color calc(var(--hf-motion-md) / var(--hf-animate-speed, 1)) ease,
+    color calc(var(--hf-motion-md) / var(--hf-animate-speed, 1)) ease;
 }
 @media (hover: hover) {
   .hf-lift:hover {

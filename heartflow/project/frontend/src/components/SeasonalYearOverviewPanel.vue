@@ -189,7 +189,7 @@ function cmpWidth(value: number, all: number[]): string {
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .syo-year-chip.active {
   color: #f0c040;
@@ -255,7 +255,7 @@ function cmpWidth(value: number, all: number[]): string {
   max-width: 18px;
   border-radius: var(--hf-r-xs) var(--hf-r-xs) var(--hf-r-hair) var(--hf-r-hair);
   min-height: 3px;
-  transition: height 0.3s;
+  transition: height var(--hf-motion-xl);
 }
 .syo-heat-label {
   font-size: var(--hf-f-micro);
@@ -288,7 +288,7 @@ function cmpWidth(value: number, all: number[]): string {
   height: 100%;
   border-radius: var(--hf-r-pill);
   background: linear-gradient(90deg, #8a9a7a, #f0c040);
-  transition: width 0.3s;
+  transition: width var(--hf-motion-xl);
 }
 .syo-cmp-count {
   width: 28px;

@@ -168,7 +168,7 @@ function removeRule(ruleId: string) {
   margin-bottom: var(--hf-s-sm);
 }
 
-.panel-warn { color: var(--yellow); }
+.panel-warn { color: var(--warning); }
 
 .settings-grid {
   display: flex;
@@ -226,7 +226,7 @@ function removeRule(ruleId: string) {
   border-radius: var(--hf-r-sm);
   background: rgba(var(--accent-rgb), 0.03);
   border: 1px solid rgba(var(--accent-rgb), 0.04);
-  transition: border-color 0.2s;
+  transition: border-color var(--hf-motion-md);
 }
 
 .rule-item.disabled { opacity: 0.5; }
@@ -255,14 +255,14 @@ function removeRule(ruleId: string) {
   background: transparent;
   cursor: pointer;
   font-size: var(--hf-f-xs);
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
   display: flex;
   align-items: center;
   justify-content: center;
   color: rgba(var(--accent-rgb), 0.25);
 }
 
-.rule-toggle.on { color: var(--green); }
+.rule-toggle.on { color: var(--success); }
 .rule-toggle:hover { background: rgba(var(--accent-rgb), 0.08); }
 
 .rule-btn {
@@ -274,7 +274,7 @@ function removeRule(ruleId: string) {
   color: rgba(var(--accent-rgb), 0.2);
   font-size: var(--hf-f-xs);
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -347,7 +347,7 @@ function removeRule(ruleId: string) {
 
 .conflict-text {
   font-size: var(--hf-f-xs);
-  color: var(--yellow);
+  color: var(--warning);
   display: block;
   margin-bottom: var(--hf-s-xs);
 }

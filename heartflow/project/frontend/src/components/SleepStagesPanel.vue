@@ -249,7 +249,7 @@ function commitGoal() {
   overflow: hidden;
   background: rgba(255, 255, 255, 0.06);
 }
-.sp-stack-seg { height: 100%; transition: width 0.4s; }
+.sp-stack-seg { height: 100%; transition: width var(--hf-motion-2xl); }
 
 .sp-legend {
   list-style: none;
@@ -283,7 +283,7 @@ function commitGoal() {
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.15s;
+  transition: all var(--hf-motion-sm);
 }
 .sp-win-btn.on {
   background: rgba(107, 159, 196, 0.22);

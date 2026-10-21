@@ -287,7 +287,7 @@ function tagStyle(tag: string) {
   color: var(--text-secondary);
   background: var(--bg-secondary);
   border: 1px solid var(--border-color);
-  transition: all var(--transition);
+  transition: all var(--hf-motion-md) ease;
   cursor: pointer;
 }
 
@@ -306,7 +306,7 @@ function tagStyle(tag: string) {
   align-items: center;
   gap: var(--hf-s-sm);
   color: var(--text-primary);
-  transition: color var(--transition);
+  transition: color var(--hf-motion-md) ease;
 }
 
 .month-title:hover {
@@ -334,7 +334,7 @@ function tagStyle(tag: string) {
   background: var(--bg-secondary);
   border: 1px solid var(--border-color);
   cursor: pointer;
-  transition: all var(--transition);
+  transition: all var(--hf-motion-md) ease;
 }
 
 .prefs-toggle-btn:hover {
@@ -390,7 +390,7 @@ function tagStyle(tag: string) {
   gap: var(--hf-s-xxs);
   border-radius: var(--radius-sm);
   cursor: pointer;
-  transition: all var(--transition);
+  transition: all var(--hf-motion-md) ease;
   position: relative;
   padding: var(--hf-s-xxs);
   min-height: 44px;
@@ -447,7 +447,7 @@ function tagStyle(tag: string) {
   background: linear-gradient(90deg, var(--accent-cyan), var(--accent-blue));
   min-width: 4px;
   max-width: 100%;
-  transition: width 0.3s ease;
+  transition: width var(--hf-motion-xl) ease;
 }
 
 /* ── Day Detail ── */
@@ -494,7 +494,7 @@ function tagStyle(tag: string) {
   background: transparent;
   border: none;
   cursor: pointer;
-  transition: all var(--transition);
+  transition: all var(--hf-motion-md) ease;
 }
 
 .close-btn:hover {
@@ -559,7 +559,7 @@ function tagStyle(tag: string) {
 /* ── Transitions ── */
 .slide-up-enter-active,
 .slide-up-leave-active {
-  transition: all 0.25s ease;
+  transition: all var(--hf-motion-lg) ease;
 }
 
 .slide-up-enter-from {

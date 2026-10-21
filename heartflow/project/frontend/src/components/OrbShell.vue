@@ -68,7 +68,7 @@ defineProps<{
   height: calc(54px * var(--orb-size, 1));
   opacity: var(--orb-glass, 1);
   border-radius: 50%;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition: transform var(--hf-motion-xl) ease, box-shadow var(--hf-motion-xl) ease;
   background:
     linear-gradient(178deg, rgba(255, 255, 255, 0.26) 0%, rgba(255, 255, 255, 0.07) 24%, rgba(255, 255, 255, 0) 44%),
     radial-gradient(ellipse 80% 32% at 50% 97%, rgba(255, 255, 255, 0.26), rgba(255, 255, 255, 0) 74%),
@@ -186,7 +186,7 @@ defineProps<{
   overflow: hidden;
   pointer-events: none;
   opacity: 0;
-  transition: opacity 0.45s ease;
+  transition: opacity calc(var(--hf-motion-2xl) + 50ms) ease;
 }
 .ms-glow::after {
   content: '';
@@ -313,7 +313,7 @@ defineProps<{
   letter-spacing: 2px;
   color: rgba(255, 255, 255, 0.62);
   opacity: 0;
-  transition: opacity 0.3s ease, color 0.3s ease;
+  transition: opacity var(--hf-motion-xl) ease, color var(--hf-motion-xl) ease;
 }
 .ms-orb.active .ms-name {
   opacity: 1;

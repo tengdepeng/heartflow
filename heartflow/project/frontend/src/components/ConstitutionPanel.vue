@@ -328,7 +328,7 @@ async function restart(): Promise<void> {
   background: transparent;
   color: var(--text-secondary);
   cursor: pointer;
-  transition: all var(--transition);
+  transition: all var(--hf-motion-md) ease;
 }
 .cp-opt:hover {
   border-color: rgba(var(--accent-rgb), 0.3);
@@ -358,7 +358,7 @@ async function restart(): Promise<void> {
   height: 100%;
   border-radius: var(--hf-r-pill);
   background: linear-gradient(90deg, rgba(var(--accent-rgb), 0.4), var(--accent));
-  transition: width var(--transition);
+  transition: width var(--hf-motion-md) ease;
 }
 .cp-progress-text {
   font-size: var(--hf-f-xs);
@@ -378,7 +378,7 @@ async function restart(): Promise<void> {
   background: rgba(var(--accent-rgb), 0.12);
   color: var(--accent);
   cursor: pointer;
-  transition: all var(--transition);
+  transition: all var(--hf-motion-md) ease;
 }
 .cp-submit:hover:not(:disabled) {
   background: rgba(var(--accent-rgb), 0.2);
@@ -493,7 +493,7 @@ async function restart(): Promise<void> {
   height: 100%;
   border-radius: var(--hf-r-pill);
   background: linear-gradient(90deg, rgba(var(--accent-rgb), 0.35), rgba(var(--accent-rgb), 0.8));
-  transition: width var(--transition);
+  transition: width var(--hf-motion-md) ease;
 }
 .cp-tendency-score {
   width: 26px;
@@ -581,7 +581,7 @@ async function restart(): Promise<void> {
   background: transparent;
   color: var(--text-secondary);
   cursor: pointer;
-  transition: all var(--transition);
+  transition: all var(--hf-motion-md) ease;
 }
 .cp-restart:hover {
   border-color: rgba(var(--accent-rgb), 0.3);

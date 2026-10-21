@@ -193,7 +193,7 @@ onMounted(() => {
   border-radius: var(--hf-r-pill);
   padding: var(--hf-s-xs) var(--hf-s-lg);
   cursor: pointer;
-  transition: border-color 0.2s, color 0.2s, opacity 0.2s;
+  transition: border-color var(--hf-motion-md), color var(--hf-motion-md), opacity var(--hf-motion-md);
 }
 .dov-clear:hover:not(:disabled) {
   border-color: rgba(196, 160, 184, 0.5);

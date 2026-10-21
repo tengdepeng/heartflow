@@ -283,7 +283,7 @@ function evolve(p: EvolutionPath) {
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
   font-size: var(--hf-f-xs);
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .bep-btn:hover {
   border-color: #f0c040;
@@ -354,7 +354,7 @@ function evolve(p: EvolutionPath) {
 .bep-dist-fill {
   height: 100%;
   border-radius: var(--hf-r-hair);
-  transition: width 0.3s;
+  transition: width var(--hf-motion-xl);
 }
 .bep-dist-count {
   width: 18px;
@@ -443,7 +443,7 @@ function evolve(p: EvolutionPath) {
   padding: var(--hf-s-xs) var(--hf-s-xxs);
   border-radius: var(--hf-r-sm);
   opacity: 0.4;
-  transition: opacity 0.25s;
+  transition: opacity var(--hf-motion-lg);
 }
 .bep-stage-node.done {
   opacity: 1;
@@ -482,7 +482,7 @@ function evolve(p: EvolutionPath) {
   height: 100%;
   border-radius: var(--hf-r-hair);
   background: #8a9a7a;
-  transition: width 0.3s;
+  transition: width var(--hf-motion-xl);
 }
 .bep-req.unmet .bep-req-fill {
   background: #c46a5a;

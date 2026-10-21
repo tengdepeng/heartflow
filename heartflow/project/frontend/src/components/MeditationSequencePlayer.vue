@@ -177,7 +177,7 @@ onUnmounted(stopTimer)
 .msql-step-text { margin: 0; font-size: var(--hf-f-base); color: var(--text-bright); max-width: 440px; line-height: 1.7; }
 .msql-countdown { font-size: var(--hf-f-3xl); font-weight: 300; color: var(--text-primary); font-variant-numeric: tabular-nums; }
 .msql-progress { width: 100%; max-width: 340px; height: 6px; border-radius: var(--hf-r-pill); background: rgba(var(--accent-rgb), 0.14); overflow: hidden; }
-.msql-progress-fill { height: 100%; background: linear-gradient(90deg, rgba(var(--accent-rgb), 0.9), rgba(var(--accent-rgb), 0.55)); border-radius: var(--hf-r-pill); transition: width .4s linear; }
+.msql-progress-fill { height: 100%; background: linear-gradient(90deg, rgba(var(--accent-rgb), 0.9), rgba(var(--accent-rgb), 0.55)); border-radius: var(--hf-r-pill); transition: width var(--hf-motion-2xl) linear; }
 .msql-step-meta { display: flex; align-items: center; gap: var(--hf-s-sm); flex-wrap: wrap; justify-content: center; }
 .msql-step-type { font-size: var(--hf-f-xs); color: var(--text-secondary); }
 .msql-step-ambient { font-size: var(--hf-f-xs); color: var(--text-dim); }

@@ -268,7 +268,7 @@ function formatTime(iso: string): string {
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .rm-btn:disabled {
   opacity: 0.4;

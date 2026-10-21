@@ -546,7 +546,7 @@ function saveRule() {
   padding: var(--hf-s-sm) var(--hf-s-lg); border: none; border-radius: var(--hf-r-sm);
   background: rgba(var(--accent-rgb), 0.15); color: var(--accent);
   font-size: var(--hf-f-sm); font-family: inherit; cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 
 .ic-btn-primary:hover { background: rgba(var(--accent-rgb), 0.25); }
@@ -556,7 +556,7 @@ function saveRule() {
   padding: var(--hf-s-sm) var(--hf-s-md); border: 1px solid rgba(var(--accent-rgb), 0.1);
   border-radius: var(--hf-r-sm); background: transparent;
   color: rgba(var(--accent-rgb), 0.4); font-size: var(--hf-f-xs);
-  font-family: inherit; cursor: pointer; transition: all 0.2s;
+  font-family: inherit; cursor: pointer; transition: all var(--hf-motion-md);
 }
 
 .ic-btn-ghost:hover { background: rgba(var(--accent-rgb), 0.08); color: rgba(var(--accent-rgb), 0.6); }
@@ -565,7 +565,7 @@ function saveRule() {
   padding: var(--hf-s-xs) var(--hf-s-md); border: 1px solid rgba(var(--accent-rgb), 0.15);
   border-radius: var(--hf-r-xs); background: transparent;
   color: rgba(var(--accent-rgb), 0.4); font-size: var(--hf-f-xs);
-  font-family: inherit; cursor: pointer; transition: all 0.2s;
+  font-family: inherit; cursor: pointer; transition: all var(--hf-motion-md);
 }
 
 .ic-btn-sm:hover { background: rgba(var(--accent-rgb), 0.1); color: var(--accent); }
@@ -574,7 +574,7 @@ function saveRule() {
   padding: var(--hf-s-sm) var(--hf-s-xl); border: 1px solid rgba(var(--accent-rgb), 0.1);
   border-radius: var(--hf-r-sm); background: transparent;
   color: rgba(var(--accent-rgb), 0.4); font-size: var(--hf-f-sm);
-  font-family: inherit; cursor: pointer; transition: all 0.2s;
+  font-family: inherit; cursor: pointer; transition: all var(--hf-motion-md);
 }
 
 .ic-btn-cancel:hover { background: rgba(var(--accent-rgb), 0.06); }
@@ -582,7 +582,7 @@ function saveRule() {
 .ic-btn-danger {
   padding: var(--hf-s-sm) var(--hf-s-xl); border: none; border-radius: var(--hf-r-sm);
   background: rgba(239, 68, 68, 0.15); color: #ef4444;
-  font-size: var(--hf-f-sm); font-family: inherit; cursor: pointer; transition: all 0.2s;
+  font-size: var(--hf-f-sm); font-family: inherit; cursor: pointer; transition: all var(--hf-motion-md);
 }
 
 .ic-btn-danger:hover { background: rgba(239, 68, 68, 0.25); }
@@ -599,7 +599,7 @@ function saveRule() {
   background: var(--bg-card);
   border: 1px solid rgba(var(--accent-rgb), 0.06);
   overflow: hidden;
-  transition: border-color 0.2s;
+  transition: border-color var(--hf-motion-md);
 }
 
 .config-card.active {
@@ -609,7 +609,7 @@ function saveRule() {
 .config-header {
   display: flex; align-items: center; justify-content: space-between;
   padding: var(--hf-s-md) var(--hf-s-lg); cursor: pointer;
-  transition: background 0.2s;
+  transition: background var(--hf-motion-md);
 }
 
 .config-header:hover { background: rgba(var(--accent-rgb), 0.03); }
@@ -639,7 +639,7 @@ function saveRule() {
   background: rgba(var(--accent-rgb), 0.06); color: rgba(var(--accent-rgb), 0.35);
 }
 
-.badge-active { background: rgba(52, 211, 153, 0.1); color: var(--green); }
+.badge-active { background: rgba(52, 211, 153, 0.1); color: var(--success); }
 .badge-inactive { background: rgba(var(--accent-rgb), 0.04); color: rgba(var(--accent-rgb), 0.25); }
 
 .config-actions { display: flex; align-items: center; gap: var(--hf-s-xs); flex-shrink: 0; }
@@ -647,7 +647,7 @@ function saveRule() {
 .config-btn {
   width: 28px; height: 28px; border: none; border-radius: var(--hf-r-xs);
   background: transparent; color: rgba(var(--accent-rgb), 0.3);
-  font-size: var(--hf-f-base); cursor: pointer; transition: all 0.2s;
+  font-size: var(--hf-f-base); cursor: pointer; transition: all var(--hf-motion-md);
   display: flex; align-items: center; justify-content: center;
 }
 
@@ -706,7 +706,7 @@ function saveRule() {
   background: rgba(var(--accent-rgb), 0.04);
   color: rgba(var(--accent-rgb), 0.7);
   font-size: var(--hf-f-sm); font-family: inherit;
-  outline: none; transition: border-color 0.2s;
+  outline: none; transition: border-color var(--hf-motion-md);
 }
 
 .form-input:focus, .form-textarea:focus, .form-select:focus {
@@ -728,8 +728,8 @@ function saveRule() {
 }
 
 /* ---- 过渡动画 ---- */
-.modal-enter-active { transition: all 0.2s ease-out; }
-.modal-leave-active { transition: all 0.15s ease-in; }
+.modal-enter-active { transition: all var(--hf-motion-md) ease-out; }
+.modal-leave-active { transition: all var(--hf-motion-sm) ease-in; }
 .modal-enter-from, .modal-leave-to { opacity: 0; }
 
 /* ---- 响应式 ---- */

@@ -541,7 +541,7 @@ function handleImport(event: Event) {
   border-radius: var(--hf-r-md);
   background: rgba(var(--accent-rgb), 0.06);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
-  transition: background 0.25s ease, border-color 0.25s ease;
+  transition: background var(--hf-motion-lg) ease, border-color var(--hf-motion-lg) ease;
 }
 
 .tm-overview-card:hover {
@@ -609,7 +609,7 @@ function handleImport(event: Event) {
   display: flex;
   flex-direction: column;
   gap: var(--hf-s-sm);
-  transition: border-color 0.25s ease, background 0.25s ease;
+  transition: border-color var(--hf-motion-lg) ease, background var(--hf-motion-lg) ease;
 }
 
 .tm-template-card:hover {
@@ -692,7 +692,7 @@ function handleImport(event: Event) {
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.25s ease;
+  transition: all var(--hf-motion-lg) ease;
 }
 
 .tm-template-btn:hover {
@@ -736,7 +736,7 @@ function handleImport(event: Event) {
   font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.25s ease;
+  transition: all var(--hf-motion-lg) ease;
 }
 
 .tm-import-btn:hover {

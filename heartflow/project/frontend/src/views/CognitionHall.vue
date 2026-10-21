@@ -752,7 +752,7 @@ section h3 {
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .cog-light-btn:hover {
   color: var(--cog-accent);
@@ -772,7 +772,7 @@ section h3 {
   font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
-  transition: background 0.2s;
+  transition: background var(--hf-motion-md);
 }
 .cog-btn:hover {
   background: rgba(var(--accent-rgb), 0.18);
@@ -820,7 +820,7 @@ section h3 {
 .cog-mini-bar div {
   height: 100%;
   border-radius: var(--hf-r-xs);
-  transition: width 0.5s;
+  transition: width calc(var(--hf-motion-2xl) + 100ms);
 }
 .cog-chart-hint {
   font-size: var(--hf-f-xs);
@@ -864,7 +864,7 @@ section h3 {
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 
   min-height: var(--hf-ctrl-mini);
   min-width: 24px;
@@ -914,7 +914,7 @@ section h3 {
   font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.25s;
+  transition: all var(--hf-motion-lg);
   position: relative;
 }
 .cog-mirror-tab:first-child {
@@ -983,7 +983,7 @@ section h3 {
   height: 100%;
   border-radius: var(--hf-r-hair);
   background: linear-gradient(90deg, rgba(var(--accent-rgb), 0.5), var(--cog-accent));
-  transition: width 0.6s ease;
+  transition: width var(--hf-motion-3xl) ease;
   min-width: 4px;
 }
 .cog-word-freq-count {
@@ -1005,7 +1005,7 @@ section h3 {
   border-radius: var(--hf-r-md);
   background: var(--cog-bg-card);
   border: 1px solid var(--cog-border-card);
-  transition: border-color 0.25s, box-shadow 0.25s;
+  transition: border-color var(--hf-motion-lg), box-shadow var(--hf-motion-lg);
   position: relative;
 }
 .cog-word-card-connected {
@@ -1086,7 +1086,7 @@ section h3 {
   border-radius: var(--hf-r-sm);
   background: var(--cog-bg-card);
   border: 1px solid var(--cog-border-card);
-  transition: border-color 0.2s;
+  transition: border-color var(--hf-motion-md);
 }
 .cog-plain-card:hover {
   border-color: rgba(var(--accent-rgb), 0.12);
@@ -1143,7 +1143,7 @@ section h3 {
   color: rgba(var(--accent-rgb), 0.55);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 
   min-height: var(--hf-ctrl-mini);
 }
@@ -1185,7 +1185,7 @@ section h3 {
   align-items: center;
   justify-content: center;
 }
-.crc-fade-enter-active, .crc-fade-leave-active { transition: opacity 0.25s ease; }
+.crc-fade-enter-active, .crc-fade-leave-active { transition: opacity var(--hf-motion-lg) ease; }
 .crc-fade-enter-from, .crc-fade-leave-to { opacity: 0; }
 
 /* === Entrance Animation === */

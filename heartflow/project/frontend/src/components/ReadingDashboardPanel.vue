@@ -269,7 +269,7 @@ onMounted(() => {
   height: 100%;
   border-radius: var(--hf-r-xs);
   background: linear-gradient(90deg, #c49a5a, #8a9a7a);
-  transition: width 0.3s;
+  transition: width var(--hf-motion-xl);
 }
 
 .rdp-goal-meta {

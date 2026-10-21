@@ -345,7 +345,7 @@ function openReading(b: Book): void {
   border-radius: var(--hf-r-md);
   background: rgba(var(--bg-card-rgb), 0.45);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
-  transition: border-color 0.2s, transform 0.15s;
+  transition: border-color var(--hf-motion-md), transform var(--hf-motion-sm);
 }
 
 .sgp-card:hover {
@@ -410,7 +410,7 @@ function openReading(b: Book): void {
   stroke: #c49a5a;
   stroke-width: 3;
   stroke-linecap: round;
-  transition: stroke-dasharray 0.3s;
+  transition: stroke-dasharray var(--hf-motion-xl);
 }
 
 .sgp-ring-val {
@@ -555,7 +555,7 @@ function openReading(b: Book): void {
   padding: var(--hf-s-xxs) var(--hf-s-xs);
   border-radius: var(--hf-r-xs);
   filter: grayscale(1) opacity(0.5);
-  transition: filter 0.15s, background 0.15s;
+  transition: filter var(--hf-motion-sm), background var(--hf-motion-sm);
 }
 
 .sgp-act:hover {

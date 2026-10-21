@@ -775,7 +775,7 @@ onUnmounted(() => {
 .clp-bar-row { display: flex; align-items: center; gap: var(--hf-s-sm); font-size: var(--hf-f-xs); }
 .clp-bar-name { width: 64px; flex-shrink: 0; color: var(--text-secondary); }
 .clp-bar-track { flex: 1; height: 6px; border-radius: var(--hf-r-hair); background: rgba(255, 255, 255, 0.05); overflow: hidden; }
-.clp-bar-fill { display: block; height: 100%; border-radius: var(--hf-r-hair); transition: width 0.4s ease; }
+.clp-bar-fill { display: block; height: 100%; border-radius: var(--hf-r-hair); transition: width var(--hf-motion-2xl) ease; }
 .clp-bar-val { width: 52px; text-align: right; color: var(--text-primary); font-variant-numeric: tabular-nums; }
 
 .clp-countdown-add { display: flex; gap: var(--hf-s-xs); flex-wrap: wrap; }
@@ -880,7 +880,7 @@ onUnmounted(() => {
 }
 .clp-trend-actual {
   position: absolute; left: 0; right: 0; bottom: 0; border-radius: var(--hf-r-hair) var(--hf-r-hair) 0 0;
-  background: var(--accent); transition: height 0.3s ease;
+  background: var(--accent); transition: height var(--hf-motion-xl) ease;
 }
 .clp-trend-actual.clp-trend--over { background: rgb(143, 201, 154); }
 .clp-trend-actual.clp-trend--under { background: rgb(196, 132, 120); }
@@ -898,7 +898,7 @@ onUnmounted(() => {
   display: grid; grid-template-rows: repeat(7, 12px); grid-auto-flow: column;
   grid-auto-columns: 12px; gap: var(--hf-s-xxs); overflow-x: auto; padding-bottom: var(--hf-s-xxs); scrollbar-width: thin;
 }
-.clp-heat-cell { width: 12px; height: 12px; border-radius: var(--hf-r-hair); background: rgba(255, 255, 255, 0.05); transition: background 0.2s ease; }
+.clp-heat-cell { width: 12px; height: 12px; border-radius: var(--hf-r-hair); background: rgba(255, 255, 255, 0.05); transition: background var(--hf-motion-md) ease; }
 .clp-heat-cell.clp-heat--future { opacity: 0.4; }
 .clp-heat-cell.clp-heat--empty { background: rgba(255, 255, 255, 0.05); }
 .clp-heat-legend { display: flex; align-items: center; flex-wrap: wrap; gap: var(--hf-s-xs) var(--hf-s-sm); font-size: var(--hf-f-micro); color: var(--text-secondary); }
@@ -914,7 +914,7 @@ onUnmounted(() => {
 .clp-hour-bar {
   width: 7px; border-radius: var(--hf-r-hair) var(--hf-r-hair) 0 0;
   background: linear-gradient(to top, rgba(196, 106, 90, 0.55), rgba(196, 106, 90, 0.85));
-  transition: height 0.25s ease;
+  transition: height var(--hf-motion-lg) ease;
 }
 .clp-hour-bar.clp-hour--peak {
   background: linear-gradient(to top, rgba(143, 201, 154, 0.65), rgba(143, 201, 154, 0.95));
@@ -948,7 +948,7 @@ onUnmounted(() => {
 .clp-goal-set-label { font-size: var(--hf-f-xs); color: var(--text-secondary); flex: 0 0 auto; }
 .clp-goal-body { margin-top: var(--hf-s-sm); }
 .clp-goal-track { height: 8px; border-radius: var(--hf-r-xs); background: rgba(255,255,255,0.08); overflow: hidden; }
-.clp-goal-fill { height: 100%; border-radius: var(--hf-r-xs); background: linear-gradient(90deg, rgba(240,185,90,0.85), rgba(196,106,90,0.85)); transition: width 0.3s ease; }
+.clp-goal-fill { height: 100%; border-radius: var(--hf-r-xs); background: linear-gradient(90deg, rgba(240,185,90,0.85), rgba(196,106,90,0.85)); transition: width var(--hf-motion-xl) ease; }
 .clp-goal-fill.clp-goal--done { background: linear-gradient(90deg, rgba(143,201,154,0.85), rgba(143,201,154,0.6)); }
 .clp-goal-summary { display: flex; flex-wrap: wrap; gap: var(--hf-s-xs) var(--hf-s-md); font-size: var(--hf-f-xs); color: var(--text-secondary); margin-top: var(--hf-s-xs); }
 .clp-goal-summary b { color: var(--text-primary); font-weight: 600; }

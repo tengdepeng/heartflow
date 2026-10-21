@@ -114,14 +114,14 @@ function particleStyle(_i: number) {
   pointer-events: none;
   z-index: var(--hf-z-base);
   overflow: hidden;
-  transition: background 0.8s ease;
+  transition: background calc(var(--hf-motion-3xl) + 200ms) ease;
 }
 
 /* ---- 基础光晕 ---- */
 .atmosphere-base {
   position: absolute;
   inset: 0;
-  transition: all 0.8s ease;
+  transition: all calc(var(--hf-motion-3xl) + 200ms) ease;
   animation: atmos-pulse 8s ease-in-out infinite;
 }
 
@@ -135,7 +135,7 @@ function particleStyle(_i: number) {
   position: absolute;
   inset: 0;
   opacity: 0.03;
-  transition: opacity 0.8s ease;
+  transition: opacity calc(var(--hf-motion-3xl) + 200ms) ease;
 }
 
 /* 墙面纹理 */
@@ -285,7 +285,7 @@ function particleStyle(_i: number) {
   position: absolute;
   inset: 0;
   opacity: 0.02;
-  transition: opacity 0.8s ease;
+  transition: opacity calc(var(--hf-motion-3xl) + 200ms) ease;
 }
 
 /* 各房间壁纸图案 */

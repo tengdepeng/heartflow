@@ -412,7 +412,7 @@ function chipStyle(tag: string) {
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 
 .close-btn:hover {
@@ -494,7 +494,7 @@ function chipStyle(tag: string) {
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.15s;
+  transition: all var(--hf-motion-sm);
 }
 
 .tool-btn:hover {
@@ -554,7 +554,7 @@ function chipStyle(tag: string) {
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.15s;
+  transition: all var(--hf-motion-sm);
 }
 
 .lp-close:hover {
@@ -596,7 +596,7 @@ function chipStyle(tag: string) {
   padding: var(--hf-s-sm) var(--hf-s-sm);
   border-radius: var(--hf-r-sm);
   cursor: pointer;
-  transition: background 0.15s;
+  transition: background var(--hf-motion-sm);
 }
 
 .lp-item:hover {
@@ -639,7 +639,7 @@ function chipStyle(tag: string) {
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.15s;
+  transition: all var(--hf-motion-sm);
 }
 
 .tab-btn:first-child {
@@ -756,7 +756,7 @@ function chipStyle(tag: string) {
   cursor: pointer;
   border-bottom: 1px dashed rgba(212, 165, 116, 0.5);
   text-decoration: none;
-  transition: background 0.15s, border-color 0.15s;
+  transition: background var(--hf-motion-sm), border-color var(--hf-motion-sm);
 }
 
 .preview-area :deep(.wikilink:hover) {
@@ -816,7 +816,7 @@ function chipStyle(tag: string) {
   font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 
 .btn-cancel:hover {
@@ -834,7 +834,7 @@ function chipStyle(tag: string) {
   font-weight: 500;
   font-family: inherit;
   cursor: pointer;
-  transition: opacity 0.2s;
+  transition: opacity var(--hf-motion-md);
   display: flex;
   align-items: center;
   gap: var(--hf-s-xs);
@@ -850,8 +850,8 @@ function chipStyle(tag: string) {
 }
 
 /* 动画 */
-.modal-enter-active { transition: all 0.25s ease-out; }
-.modal-leave-active { transition: all 0.2s ease-in; }
+.modal-enter-active { transition: all var(--hf-motion-lg) ease-out; }
+.modal-leave-active { transition: all var(--hf-motion-md) ease-in; }
 .modal-enter-from { opacity: 0; }
 .modal-enter-from .editor-card { transform: scale(0.95) translateY(16px); }
 .modal-leave-to { opacity: 0; }

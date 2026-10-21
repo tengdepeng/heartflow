@@ -91,7 +91,7 @@ function fmtDate(iso: string): string {
   border-radius: var(--hf-r-sm);
   background: var(--bg-card);
   border: 1px solid rgba(var(--accent-rgb), 0.06);
-  transition: border-color 0.2s;
+  transition: border-color var(--hf-motion-md);
 }
 .dsl-item:hover { border-color: rgba(var(--accent-rgb), 0.14); }
 .dsl-item-archived { opacity: 0.6; }
@@ -134,7 +134,7 @@ function fmtDate(iso: string): string {
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.15s;
+  transition: all var(--hf-motion-sm);
 
   min-height: var(--hf-ctrl-mini);
 }

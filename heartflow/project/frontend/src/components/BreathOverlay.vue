@@ -143,13 +143,13 @@ defineExpose({
   width: 120px;
   height: 120px;
   overflow: visible;
-  transition: stroke 0.6s ease, fill 0.6s ease;
+  transition: stroke var(--hf-motion-3xl) ease, fill var(--hf-motion-3xl) ease;
 }
 .breath-ring {
-  transition: transform 4s cubic-bezier(0.4, 0, 0.6, 1), stroke-opacity 0.6s ease;
+  transition: transform 4s cubic-bezier(0.4, 0, 0.6, 1), stroke-opacity var(--hf-motion-3xl) ease;
 }
 .breath-glow {
-  transition: transform 2s ease-out, fill 0.8s ease;
+  transition: transform 2s ease-out, fill calc(var(--hf-motion-3xl) + 200ms) ease;
 }
 .breath-phase-label {
   position: absolute;

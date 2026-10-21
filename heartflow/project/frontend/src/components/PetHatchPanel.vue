@@ -226,7 +226,7 @@ onUnmounted(() => {
   border: 1px solid rgba(255, 255, 255, 0.16);
   display: grid;
   place-items: center;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition: transform var(--hf-motion-xl) ease, box-shadow var(--hf-motion-xl) ease;
 }
 .ph-egg-emoji {
   font-size: var(--hf-icon-lg);
@@ -280,7 +280,7 @@ onUnmounted(() => {
   height: 100%;
   border-radius: var(--hf-r-hair);
   background: linear-gradient(90deg, #c9a227, #e8c766);
-  transition: width 0.4s ease;
+  transition: width var(--hf-motion-2xl) ease;
 }
 .ph-progress {
   display: flex;
@@ -309,7 +309,7 @@ onUnmounted(() => {
   border: 1px solid rgba(180, 160, 130, 0.18);
   background: rgba(255, 255, 255, 0.03);
   cursor: pointer;
-  transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+  transition: border-color var(--hf-motion-md) ease, background var(--hf-motion-md) ease, transform var(--hf-motion-md) ease;
 }
 .ph-egg-btn:hover {
   transform: translateY(-1px);
@@ -339,7 +339,7 @@ onUnmounted(() => {
   color: rgba(240, 233, 224, 0.86);
   font-size: var(--hf-f-xs);
   cursor: pointer;
-  transition: background 0.2s ease, transform 0.15s ease, opacity 0.2s ease;
+  transition: background var(--hf-motion-md) ease, transform var(--hf-motion-sm) ease, opacity var(--hf-motion-md) ease;
 }
 .ph-act:hover:not(:disabled) {
   background: rgba(255, 255, 255, 0.09);

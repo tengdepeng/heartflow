@@ -274,7 +274,7 @@ onUnmounted(() => {
 }
 
 .progress-arc {
-  transition: stroke-dashoffset 0.3s ease;
+  transition: stroke-dashoffset var(--hf-motion-xl) ease;
 }
 
 .ring-label {
@@ -305,7 +305,7 @@ onUnmounted(() => {
   height: 6px;
   border-radius: 50%;
   background: rgba(var(--accent-rgb), 0.08);
-  transition: all 0.15s ease;
+  transition: all var(--hf-motion-sm) ease;
 }
 
 .tap-dot--filled {
@@ -315,10 +315,10 @@ onUnmounted(() => {
 
 /* ---- 过渡动画 ---- */
 .sanctuary-overlay-fade-enter-active {
-  transition: all 0.5s ease-out;
+  transition: all calc(var(--hf-motion-2xl) + 100ms) ease-out;
 }
 .sanctuary-overlay-fade-leave-active {
-  transition: all 0.4s ease-in;
+  transition: all var(--hf-motion-2xl) ease-in;
 }
 .sanctuary-overlay-fade-enter-from {
   opacity: 0;
@@ -332,10 +332,10 @@ onUnmounted(() => {
 }
 
 .progress-fade-enter-active {
-  transition: all 0.3s ease-out;
+  transition: all var(--hf-motion-xl) ease-out;
 }
 .progress-fade-leave-active {
-  transition: all 0.4s ease-in;
+  transition: all var(--hf-motion-2xl) ease-in;
 }
 .progress-fade-enter-from,
 .progress-fade-leave-to {

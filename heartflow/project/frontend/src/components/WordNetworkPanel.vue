@@ -326,7 +326,7 @@ function relationLabel(r: SemanticRelation): string {
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
   font-size: var(--hf-f-xs);
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .wnp-btn:hover:not(:disabled) {
   border-color: #f0c040;

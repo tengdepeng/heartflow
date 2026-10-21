@@ -279,7 +279,7 @@ function bucketMeta(k: BucketKey) {
 .ufw-dist-fill {
   height: 100%;
   border-radius: var(--hf-r-xs);
-  transition: width 0.4s;
+  transition: width var(--hf-motion-2xl);
 }
 .ufw-dist-count {
   font-size: var(--hf-f-micro);

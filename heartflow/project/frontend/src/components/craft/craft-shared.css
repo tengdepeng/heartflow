@@ -194,7 +194,7 @@
   cursor: pointer;
   font-family: inherit;
   font-size: var(--hf-f-xs);
-  transition: all var(--transition, 0.25s cubic-bezier(0.4, 0, 0.2, 1));
+  transition: all var(--hf-motion-md) ease;
 }
 
 .breadcrumb-link:hover {
@@ -318,7 +318,7 @@
   border-radius: var(--hf-r-lg);
   background: var(--craft-surface);
   border: 1px solid var(--craft-border);
-  transition: all var(--transition, 0.25s cubic-bezier(0.4, 0, 0.2, 1));
+  transition: all var(--hf-motion-md) ease;
 }
 
 .stat-card:hover {
@@ -373,7 +373,7 @@
   font-size: var(--hf-f-sm);
   font-family: inherit;
   outline: none;
-  transition: all var(--transition, 0.25s cubic-bezier(0.4, 0, 0.2, 1));
+  transition: all var(--hf-motion-md) ease;
 }
 
 .craft-search-input::placeholder {
@@ -395,7 +395,7 @@
   font-family: inherit;
   cursor: pointer;
   white-space: nowrap;
-  transition: all var(--transition, 0.25s cubic-bezier(0.4, 0, 0.2, 1));
+  transition: all var(--hf-motion-md) ease;
 }
 
 .craft-btn:hover:not(:disabled) {
@@ -440,7 +440,7 @@
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: all var(--transition, 0.25s cubic-bezier(0.4, 0, 0.2, 1));
+  transition: all var(--hf-motion-md) ease;
 }
 
 .filter-chip:hover {
@@ -478,7 +478,7 @@
   border-radius: var(--hf-r-lg);
   background: var(--craft-surface);
   border: 1px solid var(--craft-border);
-  transition: all var(--transition, 0.25s cubic-bezier(0.4, 0, 0.2, 1));
+  transition: all var(--hf-motion-md) ease;
   position: relative;
   overflow: hidden;
 }
@@ -512,7 +512,7 @@
   font-size: var(--hf-f-2xl);
   line-height: 1;
   opacity: 0.7;
-  transition: opacity var(--transition, 0.25s cubic-bezier(0.4, 0, 0.2, 1));
+  transition: opacity var(--hf-motion-md) ease;
 }
 
 .work-card:hover .work-icon {
@@ -639,7 +639,7 @@
     rgba(184, 160, 128, 0.4) 0%,
     var(--work-accent, #b8a080) 100%
   );
-  transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: width calc(var(--hf-motion-3xl) + var(--hf-motion-md)) cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .evolution-glow {
@@ -652,7 +652,7 @@
   transform: translate(-50%, -50%);
   box-shadow: 0 0 8px var(--work-accent, #b8a080);
   opacity: 0.4;
-  transition: left 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: left calc(var(--hf-motion-3xl) + var(--hf-motion-md)) cubic-bezier(0.4, 0, 0.2, 1);
   animation: evolution-pulse 2s ease-in-out infinite;
 }
 
@@ -673,7 +673,7 @@
   border-radius: 50%;
   background: rgba(184, 160, 128, 0.12);
   border: 1px solid rgba(184, 160, 128, 0.08);
-  transition: all var(--transition, 0.25s cubic-bezier(0.4, 0, 0.2, 1));
+  transition: all var(--hf-motion-md) ease;
   cursor: default;
 }
 
@@ -699,7 +699,7 @@
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: all var(--transition, 0.25s cubic-bezier(0.4, 0, 0.2, 1));
+  transition: all var(--hf-motion-md) ease;
 }
 
 .work-btn--edit {
@@ -763,7 +763,7 @@
   background: rgba(var(--craft-accent-rgb), 0.05);
   border: 1px solid rgba(184, 160, 128, 0.1);
   width: fit-content;
-  transition: all var(--transition, 0.25s cubic-bezier(0.4, 0, 0.2, 1));
+  transition: all var(--hf-motion-md) ease;
 }
 
 .work-light-form:hover {
@@ -822,7 +822,7 @@
   border-radius: var(--hf-r-lg);
   background: var(--craft-surface);
   border: 1px solid var(--craft-border);
-  transition: all var(--transition, 0.25s cubic-bezier(0.4, 0, 0.2, 1));
+  transition: all var(--hf-motion-md) ease;
   position: relative;
   overflow: hidden;
   cursor: default;
@@ -838,7 +838,7 @@
     transparent 70%
   );
   opacity: 0;
-  transition: opacity var(--transition, 0.25s cubic-bezier(0.4, 0, 0.2, 1));
+  transition: opacity var(--hf-motion-md) ease;
   pointer-events: none;
 }
 
@@ -859,7 +859,7 @@
   border-radius: 50%;
   border: 1px solid var(--lf-accent, #b8a080);
   opacity: 0;
-  transition: all var(--transition, 0.25s cubic-bezier(0.4, 0, 0.2, 1));
+  transition: all var(--hf-motion-md) ease;
   pointer-events: none;
 }
 
@@ -873,7 +873,7 @@
   line-height: 1;
   position: relative;
   z-index: var(--hf-z-raised);
-  transition: transform var(--transition, 0.25s cubic-bezier(0.4, 0, 0.2, 1));
+  transition: transform var(--hf-motion-md) ease;
 }
 
 .light-form-badge:hover .lf-icon {
@@ -959,7 +959,7 @@
   color: var(--text-muted, rgba(232, 224, 216, 0.44));
   font-size: var(--hf-f-base);
   cursor: pointer;
-  transition: all var(--transition, 0.25s cubic-bezier(0.4, 0, 0.2, 1));
+  transition: all var(--hf-motion-md) ease;
 }
 
 .modal-close:hover {
@@ -1005,7 +1005,7 @@
   font-size: var(--hf-f-sm);
   font-family: inherit;
   outline: none;
-  transition: all var(--transition, 0.25s cubic-bezier(0.4, 0, 0.2, 1));
+  transition: all var(--hf-motion-md) ease;
 }
 
 .form-input::placeholder,
@@ -1110,7 +1110,7 @@
   font-size: var(--hf-f-sm);
   font-family: inherit;
   outline: none;
-  transition: all var(--transition, 0.25s cubic-bezier(0.4, 0, 0.2, 1));
+  transition: all var(--hf-motion-md) ease;
 }
 
 .deco-input::placeholder {
@@ -1140,7 +1140,7 @@
   font-family: inherit;
   cursor: pointer;
   white-space: nowrap;
-  transition: all var(--transition, 0.25s cubic-bezier(0.4, 0, 0.2, 1));
+  transition: all var(--hf-motion-md) ease;
 }
 
 .deco-btn:hover:not(:disabled) {
@@ -1221,7 +1221,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--hf-s-md);
-  transition: all var(--transition, 0.25s cubic-bezier(0.4, 0, 0.2, 1));
+  transition: all var(--hf-motion-md) ease;
   position: relative;
   overflow: hidden;
 }
@@ -1588,7 +1588,7 @@
   border-radius: var(--hf-r-lg);
   background: var(--craft-surface);
   border: 1.5px dashed rgba(184, 160, 128, 0.2);
-  transition: all var(--transition, 0.25s cubic-bezier(0.4, 0, 0.2, 1));
+  transition: all var(--hf-motion-md) ease;
 }
 
 .wip-card:hover {
@@ -1670,7 +1670,7 @@
   height: 100%;
   border-radius: var(--hf-r-hair);
   background: linear-gradient(90deg, rgba(184, 160, 128, 0.3), var(--work-accent, #b8a080));
-  transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: width calc(var(--hf-motion-3xl) + var(--hf-motion-md)) cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .wip-evolution-label {
@@ -1745,7 +1745,7 @@
   border: 2px solid rgba(184, 160, 128, 0.2);
   background: var(--craft-surface, rgba(42, 36, 30, 0.4));
   flex-shrink: 0;
-  transition: all var(--transition, 0.25s cubic-bezier(0.4, 0, 0.2, 1));
+  transition: all var(--hf-motion-md) ease;
 }
 
 .et-marker-dot--seed {
@@ -1849,7 +1849,7 @@
     rgba(184, 160, 128, 0.3),
     var(--evo-color, #b8a080)
   );
-  transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: width calc(var(--hf-motion-3xl) + var(--hf-motion-md)) cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .et-evolution-value {
@@ -1874,7 +1874,7 @@
   background: rgba(184, 160, 128, 0.15);
   border: 1px solid rgba(184, 160, 128, 0.1);
   cursor: default;
-  transition: all var(--transition, 0.25s cubic-bezier(0.4, 0, 0.2, 1));
+  transition: all var(--hf-motion-md) ease;
 }
 
 .et-history-dot:hover {

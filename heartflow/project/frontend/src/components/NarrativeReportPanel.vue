@@ -306,7 +306,7 @@ onMounted(() => {
   border-radius: var(--hf-r-xs);
   padding: var(--hf-s-xs) var(--hf-s-md);
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 
 .nrp-btn:hover {
@@ -354,7 +354,7 @@ onMounted(() => {
   font-size: var(--hf-f-xs);
   cursor: pointer;
   text-align: left;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 
 .nrp-item:hover {

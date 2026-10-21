@@ -269,7 +269,7 @@ function radarPoints(radar: SeverityRadarData[], scale: number): string {
 .svp-type-label { font-size: var(--hf-f-xs); font-weight: 600; }
 .svp-type-meta { font-size: var(--hf-f-micro); color: rgba(196, 106, 90, 0.5); }
 .svp-type-track { height: 6px; border-radius: var(--hf-r-hair); background: rgba(196, 106, 90, 0.1); overflow: hidden; }
-.svp-type-track i { display: block; height: 100%; transition: width 0.4s; }
+.svp-type-track i { display: block; height: 100%; transition: width var(--hf-motion-2xl); }
 
 /* 时间线 */
 .svp-timeline { display: flex; flex-direction: column; gap: var(--hf-s-xs); }

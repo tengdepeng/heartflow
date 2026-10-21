@@ -170,7 +170,7 @@ const TOGGLES: ToggleItem[] = [
   background: transparent;
   color: rgba(var(--text-primary-rgb), 0.6);
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .calp-seg-btn.is-active {
   background: rgba(var(--accent-rgb), 0.18);
@@ -188,7 +188,7 @@ const TOGGLES: ToggleItem[] = [
   background: rgba(0, 0, 0, 0.12);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   cursor: pointer;
-  transition: border-color 0.2s, background 0.2s;
+  transition: border-color var(--hf-motion-md), background var(--hf-motion-md);
 }
 .calp-toggle:hover { border-color: rgba(var(--accent-rgb), 0.28); }
 .calp-toggle:focus-visible { outline: 2px solid rgba(var(--accent-rgb), 0.4); outline-offset: 1px; }
@@ -204,7 +204,7 @@ const TOGGLES: ToggleItem[] = [
   border-radius: var(--hf-r-sm);
   background: rgba(var(--text-primary-rgb), 0.16);
   position: relative;
-  transition: background 0.2s;
+  transition: background var(--hf-motion-md);
 }
 .calp-switch i {
   position: absolute;
@@ -214,7 +214,7 @@ const TOGGLES: ToggleItem[] = [
   height: 14px;
   border-radius: 50%;
   background: #fff;
-  transition: transform 0.2s;
+  transition: transform var(--hf-motion-md);
 }
 .calp-switch.is-on { background: rgba(var(--accent-rgb), 0.7); }
 .calp-switch.is-on i { transform: translateX(16px); }
@@ -290,7 +290,7 @@ const TOGGLES: ToggleItem[] = [
   background: rgba(var(--accent-rgb), 0.06);
   color: rgba(var(--text-primary-rgb), 0.8);
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .calp-reset:hover { border-color: rgba(var(--accent-rgb), 0.34); }
 

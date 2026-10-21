@@ -204,7 +204,7 @@ function shortTime(iso: string): string {
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
   font-size: var(--hf-f-xs);
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .cbp-chip.on {
   border-color: #f0c040;
@@ -325,7 +325,7 @@ function shortTime(iso: string): string {
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
   font-size: var(--hf-f-xs);
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
   flex-shrink: 0;
 }
 .cbp-btn:hover {

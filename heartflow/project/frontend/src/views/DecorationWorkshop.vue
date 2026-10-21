@@ -434,7 +434,7 @@ function navTo(path: string) {
   background: var(--bg-card);
   border: 1px solid rgba(var(--accent-rgb), 0.06);
   cursor: pointer;
-  transition: all 0.25s;
+  transition: all var(--hf-motion-lg);
 }
 
 .tool-card:hover {
@@ -493,8 +493,8 @@ function navTo(path: string) {
   border-radius: 50%;
 }
 
-.dot-green { background: var(--green); }
-.dot-yellow { background: var(--yellow); }
+.dot-green { background: var(--success); }
+.dot-yellow { background: var(--warning); }
 
 .status-text {
   font-size: var(--hf-f-micro);
@@ -578,7 +578,7 @@ function navTo(path: string) {
   font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 
 .quick-btn:hover {

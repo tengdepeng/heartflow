@@ -364,7 +364,7 @@ onMounted(() => {
 .da-export { display: flex; align-items: center; justify-content: space-between; gap: var(--hf-s-md); flex-wrap: wrap; }
 .da-export-meta { font-size: var(--hf-f-xs); color: rgba(232, 221, 208, 0.5); }
 .da-export-ctrl { display: flex; gap: var(--hf-s-sm); }
-.da-btn { padding: var(--hf-s-sm) var(--hf-s-lg); border-radius: var(--hf-r-sm); border: 1px solid rgba(var(--accent-rgb), 0.3); background: rgba(var(--accent-rgb), 0.1); color: var(--accent, #d4a574); font-size: var(--hf-f-xs); font-family: inherit; cursor: pointer; transition: all 0.2s; }
+.da-btn { padding: var(--hf-s-sm) var(--hf-s-lg); border-radius: var(--hf-r-sm); border: 1px solid rgba(var(--accent-rgb), 0.3); background: rgba(var(--accent-rgb), 0.1); color: var(--accent, #d4a574); font-size: var(--hf-f-xs); font-family: inherit; cursor: pointer; transition: all var(--hf-motion-md); }
 .da-btn:hover:not(:disabled) { background: rgba(var(--accent-rgb), 0.18); border-color: rgba(var(--accent-rgb), 0.5); }
 .da-btn:disabled { opacity: 0.35; cursor: not-allowed; }
 .da-btn--ghost { background: transparent; border-color: rgba(255,255,255,0.15); color: rgba(232, 221, 208, 0.6); }
@@ -392,7 +392,7 @@ onMounted(() => {
 .bi-file-size { color: var(--accent, #d4a574); font-variant-numeric: tabular-nums; min-width: 56px; text-align: right; }
 .bi-file-time { color: rgba(232, 221, 208, 0.4); font-size: var(--hf-f-micro); min-width: 120px; text-align: right; }
 .bi-file-more { font-size: var(--hf-f-micro); color: rgba(232, 221, 208, 0.35); padding: var(--hf-s-xs) var(--hf-s-sm); text-align: center; }
-.bi-file-row.bi-clickable { cursor: pointer; transition: background 0.15s; }
+.bi-file-row.bi-clickable { cursor: pointer; transition: background var(--hf-motion-sm); }
 .bi-file-row.bi-clickable:hover { background: rgba(var(--accent-rgb), 0.08); }
 
 /* H16 文件预览 */

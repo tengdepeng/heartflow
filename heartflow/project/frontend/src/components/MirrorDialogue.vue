@@ -624,7 +624,7 @@ function getActionLabel(action: ExecutionAction): string {
   background: transparent;
   color: var(--text-secondary);
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .md-close-btn:hover {
   background: rgba(var(--accent-rgb), 0.06);
@@ -720,7 +720,7 @@ function getActionLabel(action: ExecutionAction): string {
   text-align: left;
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.25s;
+  transition: all var(--hf-motion-lg);
   width: 100%;
 }
 
@@ -846,7 +846,7 @@ function getActionLabel(action: ExecutionAction): string {
   gap: var(--hf-s-xs);
   align-self: flex-end;
   opacity: 0;
-  transition: opacity 0.18s;
+  transition: opacity calc(var(--hf-motion-md) - 20ms);
   margin-bottom: var(--hf-s-xxs);
 }
 .md-message--mirror .md-msg-tools {
@@ -864,7 +864,7 @@ function getActionLabel(action: ExecutionAction): string {
   color: var(--text-secondary);
   cursor: pointer;
   font-family: inherit;
-  transition: color 0.2s, border-color 0.2s;
+  transition: color var(--hf-motion-md), border-color var(--hf-motion-md);
 }
 .md-msg-tool:hover {
   color: var(--text-bright);
@@ -960,7 +960,7 @@ function getActionLabel(action: ExecutionAction): string {
   background: transparent;
   border: none;
   cursor: pointer;
-  transition: opacity 0.2s;
+  transition: opacity var(--hf-motion-md);
 }
 .md-expand-btn:hover {
   opacity: 0.75;
@@ -993,7 +993,7 @@ function getActionLabel(action: ExecutionAction): string {
   border: none;
   border-radius: var(--hf-r-pill);
   cursor: pointer;
-  transition: background 0.2s, opacity 0.2s;
+  transition: background var(--hf-motion-md), opacity var(--hf-motion-md);
 }
 .md-branch-btn:hover:not(:disabled) {
   background: rgba(var(--accent-rgb), 0.14);
@@ -1149,7 +1149,7 @@ function getActionLabel(action: ExecutionAction): string {
   font-size: var(--hf-f-micro);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .md-ambiguous-chip:hover {
   background: rgba(255, 200, 100, 0.1);
@@ -1181,7 +1181,7 @@ function getActionLabel(action: ExecutionAction): string {
   font-size: var(--hf-f-xs);
   font-family: inherit;
   outline: none;
-  transition: border-color 0.2s;
+  transition: border-color var(--hf-motion-md);
 }
 
 /* 语音按钮（M1，复用语丝样式语义） */
@@ -1197,7 +1197,7 @@ function getActionLabel(action: ExecutionAction): string {
   background: var(--glass-surface);
   color: var(--text-secondary);
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .md-mic-btn:hover {
   border-color: var(--glass-border);
@@ -1278,7 +1278,7 @@ function getActionLabel(action: ExecutionAction): string {
   background: linear-gradient(160deg, rgba(var(--accent-rgb), 0.16), rgba(var(--accent-rgb), 0.06));
   color: var(--accent);
   cursor: pointer;
-  transition: transform 0.15s, background 0.2s, border-color 0.2s, color 0.2s, box-shadow 0.2s;
+  transition: transform var(--hf-motion-sm), background var(--hf-motion-md), border-color var(--hf-motion-md), color var(--hf-motion-md), box-shadow var(--hf-motion-md);
   flex-shrink: 0;
 }
 .md-send-btn:hover:not(:disabled) {
@@ -1307,10 +1307,10 @@ function getActionLabel(action: ExecutionAction): string {
 
 /* ========== 面板动画 ========== */
 .dialogue-panel-enter-active {
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: all var(--hf-motion-xl) cubic-bezier(0.16, 1, 0.3, 1);
 }
 .dialogue-panel-leave-active {
-  transition: all 0.2s ease-in;
+  transition: all var(--hf-motion-md) ease-in;
 }
 .dialogue-panel-enter-from {
   opacity: 0;

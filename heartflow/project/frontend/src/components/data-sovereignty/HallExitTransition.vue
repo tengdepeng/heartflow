@@ -282,16 +282,16 @@ onUnmounted(() => {
 .exit-progress-bar {
   height: 100%;
   border-radius: var(--hf-r-hair);
-  transition: width 0.05s linear;
+  transition: width calc(var(--hf-motion-xs) - 50ms) linear;
 }
 
 /* 过渡动画 */
 .exit-overlay-enter-active {
-  transition: opacity 0.4s ease;
+  transition: opacity var(--hf-motion-2xl) ease;
 }
 
 .exit-overlay-leave-active {
-  transition: opacity 0.3s ease;
+  transition: opacity var(--hf-motion-xl) ease;
 }
 
 .exit-overlay-enter-from,

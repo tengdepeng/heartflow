@@ -108,7 +108,7 @@ const displayList = computed<typeof CURATED_SPOTS>(() =>
 }
 .sgs-item {
   padding: var(--hf-s-md) var(--hf-s-md); border: 1px solid rgba(148, 163, 184, 0.22); border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.03); transition: border-color 0.16s, background 0.16s;
+  background: rgba(255, 255, 255, 0.03); transition: border-color calc(var(--hf-motion-sm) + 10ms), background calc(var(--hf-motion-sm) + 10ms);
 }
 .sgs-item.active { border-color: #8ab4ff; background: rgba(138, 180, 255, 0.12); }
 .sgs-row { display: flex; align-items: center; gap: var(--hf-s-sm); }
@@ -127,7 +127,7 @@ const displayList = computed<typeof CURATED_SPOTS>(() =>
 .sgs-pick {
   padding: var(--hf-s-xs) var(--hf-s-md); font-size: var(--hf-f-xs); border: 1px solid rgba(138, 180, 255, 0.45);
   border-radius: var(--hf-r-pill); background: rgba(138, 180, 255, 0.12); color: #8ab4ff; cursor: pointer;
-  transition: all 0.16s;
+  transition: all calc(var(--hf-motion-sm) + 10ms);
 }
 .sgs-pick:hover:not(:disabled) { background: rgba(138, 180, 255, 0.22); }
 .sgs-pick:disabled { opacity: 0.55; cursor: default; }

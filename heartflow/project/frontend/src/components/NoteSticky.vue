@@ -170,7 +170,7 @@ const timeAgo = computed(() => {
   cursor: default;
   user-select: none;
   overflow: hidden;
-  transition: box-shadow 0.2s, transform 0.2s;
+  transition: box-shadow var(--hf-motion-md), transform var(--hf-motion-md);
   transform: rotate(var(--rot, -0.5deg));
   --rot: -0.5deg;
 }
@@ -230,7 +230,7 @@ const timeAgo = computed(() => {
   display: flex;
   gap: var(--hf-s-xxs);
   opacity: 0;
-  transition: opacity 0.2s;
+  transition: opacity var(--hf-motion-md);
 }
 
 .sticky-header:hover .sticky-actions {
@@ -249,7 +249,7 @@ const timeAgo = computed(() => {
   justify-content: center;
   border-radius: var(--hf-r-hair);
   color: rgba(0, 0, 0, 0.4);
-  transition: background 0.15s, color 0.15s;
+  transition: background var(--hf-motion-sm), color var(--hf-motion-sm);
   line-height: 1;
   padding: 0;
 

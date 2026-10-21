@@ -232,7 +232,7 @@ async function onImport(e: Event) {
   font-size: var(--hf-f-xs);
   letter-spacing: 1px;
   cursor: pointer;
-  transition: all 0.18s;
+  transition: all calc(var(--hf-motion-md) - 20ms);
 }
 .ce-btn:hover {
   border-color: var(--accent, #d4a574);

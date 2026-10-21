@@ -324,7 +324,7 @@ function resetWidgets() {
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
   font-size: var(--hf-f-xs);
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 
   min-height: var(--hf-ctrl-mini);
 }
@@ -363,7 +363,7 @@ function resetWidgets() {
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
   font-size: var(--hf-f-xs);
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .gwp-btn:hover {
   border-color: #f0c040;
@@ -471,7 +471,7 @@ function resetWidgets() {
   inset: 0;
   border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.08);
-  transition: background 0.25s ease;
+  transition: background var(--hf-motion-lg) ease;
 }
 .gwp-toggle-thumb {
   position: absolute;
@@ -481,7 +481,7 @@ function resetWidgets() {
   height: 16px;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.5);
-  transition: transform 0.25s ease, background 0.25s ease;
+  transition: transform var(--hf-motion-lg) ease, background var(--hf-motion-lg) ease;
 }
 .gwp-toggle input:checked + .gwp-toggle-track {
   background: #8a9a7a;

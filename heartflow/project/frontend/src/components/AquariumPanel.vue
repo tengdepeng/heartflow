@@ -241,7 +241,7 @@ function onAdd() {
   color: #bcdbe8;
   font-size: var(--hf-f-xs);
   cursor: pointer;
-  transition: border-color 0.15s ease, color 0.15s ease;
+  transition: border-color var(--hf-motion-sm) ease, color var(--hf-motion-sm) ease;
 }
 
 .aq-species-btn::before {
@@ -271,7 +271,7 @@ function onAdd() {
   color: #dcecf5;
   font-size: var(--hf-f-sm);
   cursor: pointer;
-  transition: background 0.15s ease, transform 0.12s ease;
+  transition: background var(--hf-motion-sm) ease, transform calc(var(--hf-motion-sm) - 30ms) ease;
 }
 
 .aq-btn:hover:not(:disabled) { background: rgba(90, 169, 201, 0.2); }

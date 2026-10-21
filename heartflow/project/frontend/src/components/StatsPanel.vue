@@ -196,7 +196,7 @@ function barHeight(minutes: number): string {
   background: var(--bg-secondary);
   border-radius: var(--radius-md);
   border: 1px solid var(--border-color);
-  transition: all var(--transition);
+  transition: all var(--hf-motion-md) ease;
 }
 
 .stat-card:hover {
@@ -283,7 +283,7 @@ function barHeight(minutes: number): string {
   max-width: 32px;
   border-radius: var(--hf-r-xs) var(--hf-r-xs) 0 0;
   background: linear-gradient(180deg, var(--accent-cyan), var(--accent-blue));
-  transition: height 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: height calc(var(--hf-motion-2xl) + 100ms) cubic-bezier(0.4, 0, 0.2, 1);
   min-height: 0;
 }
 
@@ -315,7 +315,7 @@ function barHeight(minutes: number): string {
   height: 100%;
   border-radius: var(--hf-r-xs);
   background: linear-gradient(90deg, var(--accent, #d4a574), var(--success));
-  transition: width 0.5s ease;
+  transition: width calc(var(--hf-motion-2xl) + 100ms) ease;
 }
 .goal-progress-label {
   font-size: var(--hf-f-xs);

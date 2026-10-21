@@ -135,7 +135,7 @@ function onRemove(layer: FloatingLayerState) {
   color: #cbbfa9;
   font-size: var(--hf-f-sm);
   cursor: pointer;
-  transition: background 0.16s ease, color 0.16s ease;
+  transition: background calc(var(--hf-motion-sm) + 10ms) ease, color calc(var(--hf-motion-sm) + 10ms) ease;
 }
 .fl-btn:hover {
   background: rgba(212, 175, 116, 0.16);

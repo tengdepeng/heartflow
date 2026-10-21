@@ -150,7 +150,7 @@ function shootSnapshot() {
   gap: var(--hf-s-sm);
   padding: var(--hf-s-xs) var(--hf-s-sm);
   border-radius: var(--hf-r-sm);
-  transition: background 0.15s;
+  transition: background var(--hf-motion-sm);
 }
 .lmt-node:hover {
   background: rgba(var(--accent-rgb), 0.05);
@@ -217,7 +217,7 @@ function shootSnapshot() {
   width: 70%;
   border-radius: var(--hf-r-hair) var(--hf-r-hair) 0 0;
   background: linear-gradient(180deg, rgba(var(--accent-rgb), 0.9), rgba(var(--accent-rgb), 0.35));
-  transition: height 0.4s ease;
+  transition: height var(--hf-motion-2xl) ease;
 }
 .lmt-trend-label {
   font-size: var(--hf-f-micro);
@@ -242,7 +242,7 @@ function shootSnapshot() {
   font-family: inherit;
   cursor: pointer;
   white-space: nowrap;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .lmt-btn:hover {
   background: rgba(var(--accent-rgb), 0.18);

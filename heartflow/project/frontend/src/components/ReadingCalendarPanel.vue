@@ -136,7 +136,7 @@ function cellTitle(cell: MonthCell): string {
   font-size: var(--hf-f-lg);
   line-height: 1;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 
 .rcp-nav-btn:hover {
@@ -178,7 +178,7 @@ function cellTitle(cell: MonthCell): string {
   background: rgba(var(--accent-rgb), 0.04);
   border: 1px solid rgba(var(--accent-rgb), 0.06);
   cursor: default;
-  transition: transform 0.15s, box-shadow 0.15s;
+  transition: transform var(--hf-motion-sm), box-shadow var(--hf-motion-sm);
   min-height: var(--hf-ctrl-mini);
 }
 

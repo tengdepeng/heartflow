@@ -115,7 +115,7 @@ function onChip(entry: { route: string }) {
   border: 1px solid var(--hf-border);
   border-radius: var(--hf-r-pill);
   cursor: pointer;
-  transition: border-color 0.15s ease;
+  transition: border-color var(--hf-motion-sm) ease;
 }
 .fs-chip:hover {
   border-color: var(--hf-primary);

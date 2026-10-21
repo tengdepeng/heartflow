@@ -188,7 +188,7 @@ onMounted(() => companion.tickDaily())
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
   cursor: pointer;
   font-family: inherit;
-  transition: all 0.25s ease;
+  transition: all var(--hf-motion-lg) ease;
 }
 .dcp-form.active {
   border-color: var(--accent, #d4a574);
@@ -230,7 +230,7 @@ onMounted(() => companion.tickDaily())
   font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.25s ease;
+  transition: all var(--hf-motion-lg) ease;
 }
 .dcp-adopt-btn:disabled {
   opacity: 0.4;
@@ -289,7 +289,7 @@ onMounted(() => companion.tickDaily())
   height: 100%;
   border-radius: var(--hf-r-pill);
   background: linear-gradient(90deg, rgba(212, 165, 116, 0.7), var(--accent, #d4a574));
-  transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: width var(--hf-motion-2xl) cubic-bezier(0.22, 1, 0.36, 1);
 }
 .dcp-bar--xp > i {
   background: linear-gradient(90deg, rgba(143, 154, 122, 0.7), #8a9a7a);
@@ -326,7 +326,7 @@ onMounted(() => companion.tickDaily())
   font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.25s ease;
+  transition: all var(--hf-motion-lg) ease;
 }
 .dcp-act:hover {
   border-color: rgba(212, 165, 116, 0.4);

@@ -16,7 +16,7 @@
 // 全部为静态本地数据，不联网、不上传（宪法第一条「本地私有」）。
 // ============================================================
 
-export type TokenGroup = 'radius' | 'space' | 'font' | 'control' | 'icon' | 'zindex'
+export type TokenGroup = 'radius' | 'space' | 'font' | 'control' | 'icon' | 'zindex' | 'motion'
 
 export interface TokenDef {
   group: TokenGroup
@@ -41,6 +41,8 @@ export interface TokenDef {
    * 造成遮挡回归。故层级档位固定，面板中只读展示。
    */
   fixed?: boolean
+  /** 面板输入框上限（缺省 200）。动效时长 3xl 为 600ms，需放宽。 */
+  max?: number
 }
 
 /** 统一刻度定义（顺序即 UI 展示顺序） */
@@ -119,6 +121,21 @@ export const TOKEN_DEFS: TokenDef[] = [
   { group: 'zindex', key: 'dialog', varName: '--hf-z-dialog', label: '层级 · 弹层/下拉', default: 1000, unit: '', fixed: true },
   { group: 'zindex', key: 'overlay', varName: '--hf-z-overlay', label: '层级 · 全屏遮罩', default: 2000, unit: '', fixed: true },
   { group: 'zindex', key: 'toast', varName: '--hf-z-toast', label: '层级 · 通知/强制', default: 10000, unit: '', fixed: true },
+
+  // ---- 动效时长（transition-duration 基名）· 单位 ms ----
+  // 治理前全仓 1903 条 transition 声明 / 33 个时长值（200ms 独占 873 处）。
+  // 档位取最高频原值：100/150/200/250/300/400/600。
+  // 注意：消费端用的是**派生名** --hf-motion-*（见 design-tokens.css）——
+  // 派生层把基名与宪法倍率 --hf-animate-speed 合成（calc(基名 ÷ 倍率)，
+  // 倍率是速度语义：0.9 = 更从容），使「动画速度」宪法条款真正生效。
+  // 基名由本面板调整（三层作用域），派生名供 CSS 消费，二者不可混用。
+  { group: 'motion', key: 'xs', varName: '--hf-duration-xs', label: '动效 · 微反馈', default: 100, unit: 'ms' },
+  { group: 'motion', key: 'sm', varName: '--hf-duration-sm', label: '动效 · 快速', default: 150, unit: 'ms' },
+  { group: 'motion', key: 'md', varName: '--hf-duration-md', label: '动效 · 常规', default: 200, unit: 'ms' },
+  { group: 'motion', key: 'lg', varName: '--hf-duration-lg', label: '动效 · 舒缓', default: 250, unit: 'ms' },
+  { group: 'motion', key: 'xl', varName: '--hf-duration-xl', label: '动效 · 慢', default: 300, unit: 'ms' },
+  { group: 'motion', key: '2xl', varName: '--hf-duration-2xl', label: '动效 · 2xl', default: 400, unit: 'ms' },
+  { group: 'motion', key: '3xl', varName: '--hf-duration-3xl', label: '动效 · 3xl', default: 600, unit: 'ms', max: 5000 },
 ]
 
 /** 令牌分组的中文名（UI 展示） */
@@ -129,6 +146,7 @@ export const TOKEN_GROUP_LABELS: Record<TokenGroup, string> = {
   control: '控件高度',
   icon: '图标尺寸',
   zindex: '层级',
+  motion: '动效时长',
 }
 
 /** 以 CSS 变量名为键的覆盖表；值单位统一为 px */

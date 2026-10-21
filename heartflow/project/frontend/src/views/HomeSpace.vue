@@ -512,7 +512,7 @@ onUnmounted(() => disable3D())
   cursor: pointer;
   border-color: color-mix(in srgb, var(--scent-color, #c8e8d2) 55%, transparent);
   background: color-mix(in srgb, var(--scent-color, #c8e8d2) 22%, rgba(255, 252, 245, 0.55));
-  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  transition: transform calc(var(--hf-motion-md) - 20ms) ease, box-shadow calc(var(--hf-motion-md) - 20ms) ease;
 }
 
 .amb-sig-scent:hover {
@@ -566,7 +566,7 @@ onUnmounted(() => disable3D())
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: all var(--hf-motion-lg) cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .preset-chip:hover {
@@ -600,7 +600,7 @@ onUnmounted(() => disable3D())
 
 .scent-fade-enter-active,
 .scent-fade-leave-active {
-  transition: opacity 0.3s ease, transform 0.3s ease;
+  transition: opacity var(--hf-motion-xl) ease, transform var(--hf-motion-xl) ease;
 }
 
 .scent-fade-enter-from,
@@ -769,8 +769,8 @@ onUnmounted(() => disable3D())
   border-radius: var(--hf-r-pill);
   background: var(--bg-card);
   border: 1px solid var(--atmos-color, #d4a574);
-  transition: left 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-              width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: left calc(var(--hf-motion-xl) + 50ms) cubic-bezier(0.22, 1, 0.36, 1),
+              width calc(var(--hf-motion-xl) + 50ms) cubic-bezier(0.22, 1, 0.36, 1);
   pointer-events: none;
   z-index: var(--hf-z-base);
 }
@@ -795,7 +795,7 @@ onUnmounted(() => disable3D())
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: color 0.25s ease, transform 0.2s ease;
+  transition: color var(--hf-motion-lg) ease, transform var(--hf-motion-md) ease;
   position: relative;
   z-index: var(--hf-z-raised);
 }
@@ -816,7 +816,7 @@ onUnmounted(() => disable3D())
 .scene-tab-icon {
   font-size: var(--hf-icon-sm);
   line-height: 1;
-  transition: transform 0.3s ease;
+  transition: transform var(--hf-motion-xl) ease;
 }
 
 .scene-tab.active .scene-tab-icon {
@@ -838,12 +838,12 @@ onUnmounted(() => disable3D())
 /* 房间过渡动画 — 光门扩散效果 */
 .room-fade-enter-active {
   position: relative;
-  transition: opacity calc(0.45s * var(--hf-scene-transition, 1)) cubic-bezier(0.22, 1, 0.36, 1),
-              transform calc(0.45s * var(--hf-scene-transition, 1)) cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity calc(calc(var(--hf-motion-2xl) + 50ms) * var(--hf-scene-transition, 1)) cubic-bezier(0.22, 1, 0.36, 1),
+              transform calc(calc(var(--hf-motion-2xl) + 50ms) * var(--hf-scene-transition, 1)) cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .room-fade-leave-active {
-  transition: opacity calc(0.25s * var(--hf-scene-transition, 1)) ease, transform calc(0.25s * var(--hf-scene-transition, 1)) ease;
+  transition: opacity calc(var(--hf-motion-lg) * var(--hf-scene-transition, 1)) ease, transform calc(var(--hf-motion-lg) * var(--hf-scene-transition, 1)) ease;
 }
 
 .room-fade-enter-from {
@@ -901,7 +901,7 @@ onUnmounted(() => disable3D())
   cursor: pointer;
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  transition: all 0.25s ease;
+  transition: all var(--hf-motion-lg) ease;
 }
 .view-mode-toggle:hover {
   color: var(--text-primary, #e8e0d8);
@@ -935,10 +935,10 @@ onUnmounted(() => disable3D())
   display: flex;
   flex-direction: column;
   gap: var(--hf-s-sm);
-  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
-              background 0.3s ease,
-              border-color 0.3s ease,
-              box-shadow 0.3s ease;
+  transition: transform var(--hf-motion-xl) cubic-bezier(0.22, 1, 0.36, 1),
+              background var(--hf-motion-xl) ease,
+              border-color var(--hf-motion-xl) ease,
+              box-shadow var(--hf-motion-xl) ease;
   cursor: default;
 }
 
@@ -959,7 +959,7 @@ onUnmounted(() => disable3D())
   font-weight: 500;
   color: var(--text-primary, #e8e0d8);
   font-variant-numeric: tabular-nums;
-  transition: color 0.3s ease;
+  transition: color var(--hf-motion-xl) ease;
 }
 
 .status-card:hover .status-value {
@@ -969,7 +969,7 @@ onUnmounted(() => disable3D())
 .status-label {
   font-size: var(--hf-f-xs);
   color: var(--text-muted, rgba(232, 224, 216, 0.44));
-  transition: color 0.3s ease;
+  transition: color var(--hf-motion-xl) ease;
 }
 
 .status-card:hover .status-label {
@@ -980,7 +980,7 @@ onUnmounted(() => disable3D())
   font-size: var(--hf-f-xs);
   line-height: 1.4;
   color: var(--text-muted, rgba(232, 224, 216, 0.44));
-  transition: color 0.3s ease;
+  transition: color var(--hf-motion-xl) ease;
 }
 
 .status-card:hover .status-sub {
@@ -1004,7 +1004,7 @@ onUnmounted(() => disable3D())
   font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: all var(--hf-motion-xl) cubic-bezier(0.22, 1, 0.36, 1);
   position: relative;
   overflow: hidden;
 }
@@ -1018,7 +1018,7 @@ onUnmounted(() => disable3D())
     rgba(var(--accent-rgb), 0.15) 0%,
     transparent 60%);
   opacity: 0;
-  transition: opacity 0.3s ease;
+  transition: opacity var(--hf-motion-xl) ease;
   pointer-events: none;
 }
 
@@ -1067,7 +1067,7 @@ onUnmounted(() => disable3D())
   background: rgba(26, 22, 18, 0.6);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   cursor: pointer;
-  transition: all 0.4s ease;
+  transition: all var(--hf-motion-2xl) ease;
   max-width: 600px;
   backdrop-filter: blur(8px);
   user-select: none;

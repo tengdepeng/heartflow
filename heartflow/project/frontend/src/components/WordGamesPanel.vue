@@ -266,7 +266,7 @@ const resultRing = computed(() => {
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
   font-size: var(--hf-f-xs);
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 
   min-height: var(--hf-ctrl-mini);
 }
@@ -283,7 +283,7 @@ const resultRing = computed(() => {
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
   font-size: var(--hf-f-xs);
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .wgp-btn:hover:not(:disabled) {
   border-color: #f0c040;
@@ -344,7 +344,7 @@ const resultRing = computed(() => {
   font-size: var(--hf-f-xs);
   text-align: left;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .wgp-option:hover:not(:disabled) {
   border-color: #f0c040;

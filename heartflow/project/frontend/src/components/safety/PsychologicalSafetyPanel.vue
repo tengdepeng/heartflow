@@ -165,7 +165,7 @@ function onMoodInput() {
   border: 1px solid var(--border, rgba(var(--accent-rgb), 0.12));
   border-radius: var(--radius-lg, 16px);
   padding: var(--hf-s-xl);
-  transition: all var(--transition, 0.25s cubic-bezier(0.4, 0, 0.2, 1));
+  transition: all var(--hf-motion-md) ease;
 }
 
 .psychological-safety-panel:hover {
@@ -247,7 +247,7 @@ function onMoodInput() {
   line-height: 1.6;
   outline: none;
   resize: vertical;
-  transition: border-color 0.2s;
+  transition: border-color var(--hf-motion-md);
   box-sizing: border-box;
 }
 
@@ -338,7 +338,7 @@ function onMoodInput() {
   background: rgba(var(--bg-card-rgb), 0.3);
   border: 1px solid rgba(var(--accent-rgb), 0.04);
   font-size: var(--hf-f-xs);
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 
 .hotline-row:hover {
@@ -426,7 +426,7 @@ function onMoodInput() {
   height: 100%;
   background: var(--success);
   border-radius: var(--hf-r-hair);
-  transition: width 0.5s ease;
+  transition: width calc(var(--hf-motion-2xl) + 100ms) ease;
 }
 
 /* Toggle 开关 */
@@ -449,7 +449,7 @@ function onMoodInput() {
   inset: 0;
   background: rgba(255, 255, 255, 0.08);
   border-radius: var(--hf-r-md);
-  transition: 0.3s;
+  transition: var(--hf-motion-xl);
   cursor: pointer;
 }
 
@@ -466,7 +466,7 @@ function onMoodInput() {
   bottom: 3px;
   background: #fff;
   border-radius: 50%;
-  transition: 0.3s;
+  transition: var(--hf-motion-xl);
 }
 
 .toggle input:checked + .toggle-slider::before {

@@ -285,7 +285,7 @@ function handleImport(event: Event) {
   background: rgba(255, 255, 255, 0.025);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
   text-align: center;
-  transition: border-color 0.25s ease, background 0.25s ease;
+  transition: border-color var(--hf-motion-lg) ease, background var(--hf-motion-lg) ease;
 }
 
 .sm-overview-card:hover {
@@ -365,7 +365,7 @@ function handleImport(event: Event) {
   display: flex;
   flex-direction: column;
   gap: var(--hf-s-md);
-  transition: border-color 0.25s ease, background 0.25s ease, transform calc(0.16s / var(--hf-animate-speed, 1)) cubic-bezier(0.22, 1, 0.36, 1);
+  transition: border-color var(--hf-motion-lg) ease, background var(--hf-motion-lg) ease, transform calc(calc(var(--hf-motion-sm) + 10ms) / var(--hf-animate-speed, 1)) cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .sm-pack-card:hover {
@@ -426,7 +426,7 @@ function handleImport(event: Event) {
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all var(--hf-motion-md) ease;
 }
 
 .sm-pack-btn:hover:not(:disabled) {
@@ -472,7 +472,7 @@ function handleImport(event: Event) {
   font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all var(--hf-motion-md) ease;
   text-align: center;
 }
 
@@ -509,7 +509,7 @@ function handleImport(event: Event) {
   font-size: var(--hf-f-sm);
   font-family: inherit;
   outline: none;
-  transition: border-color 0.2s ease;
+  transition: border-color var(--hf-motion-md) ease;
 }
 
 .sm-form-input:focus {
@@ -533,7 +533,7 @@ function handleImport(event: Event) {
   border-radius: var(--hf-r-sm);
   border: 2px solid transparent;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all var(--hf-motion-md) ease;
   padding: 0;
 }
 
@@ -557,7 +557,7 @@ function handleImport(event: Event) {
   font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all var(--hf-motion-md) ease;
 }
 
 .sm-form-btn:hover:not(:disabled) {
@@ -588,7 +588,7 @@ function handleImport(event: Event) {
   font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all var(--hf-motion-md) ease;
 }
 
 .sm-import-btn:hover {

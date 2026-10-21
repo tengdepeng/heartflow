@@ -229,7 +229,7 @@ function handleDispatch(taskType: string) {
   border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.02);
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
   font-family: inherit;
   color: inherit;
 }
@@ -321,7 +321,7 @@ function handleDispatch(taskType: string) {
 .as-progress-fill {
   height: 100%;
   border-radius: var(--hf-r-hair);
-  transition: width 0.5s ease;
+  transition: width calc(var(--hf-motion-2xl) + 100ms) ease;
 }
 
 .as-progress-focus {

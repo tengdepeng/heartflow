@@ -212,7 +212,7 @@ defineExpose({ open: () => setOpen(true, 'left'), close: () => close() })
   z-index: var(--z-floating);
   touch-action: none; /* 拖把手时不带动页面滚动 */
   -webkit-tap-highlight-color: transparent;
-  transition: opacity 0.24s ease, transform 0.24s ease;
+  transition: opacity calc(var(--hf-motion-md) + 40ms) ease, transform calc(var(--hf-motion-md) + 40ms) ease;
 }
 .gdd-grip:active { cursor: grabbing; }
 .gdd-grip--left { left: 12px; }
@@ -231,7 +231,7 @@ defineExpose({ open: () => setOpen(true, 'left'), close: () => close() })
     color-mix(in srgb, var(--accent) 34%, transparent) 100%
   );
   box-shadow: 0 0 12px rgba(var(--accent-rgb), 0.28);
-  transition: width 0.24s cubic-bezier(0.22, 1, 0.36, 1), background 0.24s, box-shadow 0.24s, transform 0.24s;
+  transition: width calc(var(--hf-motion-md) + 40ms) cubic-bezier(0.22, 1, 0.36, 1), background calc(var(--hf-motion-md) + 40ms), box-shadow calc(var(--hf-motion-md) + 40ms), transform calc(var(--hf-motion-md) + 40ms);
 }
 .gdd-grip:hover .gdd-grip-bar,
 .gdd-grip:focus-visible .gdd-grip-bar {
@@ -314,7 +314,7 @@ defineExpose({ open: () => setOpen(true, 'left'), close: () => close() })
   background: transparent;
   color: var(--text-secondary);
   cursor: pointer;
-  transition: color 0.2s, border-color 0.2s, background 0.2s, transform 0.2s;
+  transition: color var(--hf-motion-md), border-color var(--hf-motion-md), background var(--hf-motion-md), transform var(--hf-motion-md);
 }
 .gdd-close:hover {
   color: var(--text-primary);

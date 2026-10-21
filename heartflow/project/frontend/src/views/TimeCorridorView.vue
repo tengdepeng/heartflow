@@ -528,7 +528,7 @@ function navTo(path: string) {
   color: rgba(var(--accent-rgb), 0.5);
   font-size: var(--hf-f-xs);
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 
 .tcv-nav-btn:hover {
@@ -710,7 +710,7 @@ function navTo(path: string) {
   border-radius: var(--hf-r-xs);
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 
   min-height: var(--hf-ctrl-mini);
 }

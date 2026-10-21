@@ -506,7 +506,7 @@ onMounted(() => {
 .vt-dist-fill {
   height: 100%;
   border-radius: var(--hf-r-hair);
-  transition: width 0.4s;
+  transition: width var(--hf-motion-2xl);
 }
 
 .vt-dist-value {
@@ -544,7 +544,7 @@ onMounted(() => {
   width: 100%;
   border-radius: var(--hf-r-hair) var(--hf-r-hair) 0 0;
   min-height: 2px;
-  transition: height 0.4s;
+  transition: height var(--hf-motion-2xl);
   background: var(--accent);
 }
 
@@ -579,7 +579,7 @@ onMounted(() => {
   font-size: var(--hf-f-sm);
   font-family: inherit;
   outline: none;
-  transition: border-color 0.2s;
+  transition: border-color var(--hf-motion-md);
 }
 
 .vt-input:focus {
@@ -599,7 +599,7 @@ onMounted(() => {
   font-size: var(--hf-f-xs);
   font-family: inherit;
   outline: none;
-  transition: border-color 0.2s;
+  transition: border-color var(--hf-motion-md);
 }
 
 .vt-select:focus {
@@ -615,7 +615,7 @@ onMounted(() => {
   font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 
 .vt-btn:hover {
@@ -637,7 +637,7 @@ onMounted(() => {
   cursor: pointer;
   font-size: var(--hf-f-xs);
   opacity: 0;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -667,7 +667,7 @@ onMounted(() => {
   border-radius: var(--hf-r-sm);
   background: rgba(var(--bg-card-rgb), 0.35);
   border: 1px solid rgba(var(--accent-rgb), 0.06);
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 
 .vt-archive-card:hover {
@@ -717,7 +717,7 @@ onMounted(() => {
   border: 1px solid rgba(var(--accent-rgb), 0.06);
   border-left: 3px solid;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 
 .vt-asset-card:hover {

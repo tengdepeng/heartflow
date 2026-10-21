@@ -149,7 +149,7 @@ function submit(): void {
   font-size: var(--hf-f-base);
   font-family: inherit;
   outline: none;
-  transition: border-color 0.2s;
+  transition: border-color var(--hf-motion-md);
 }
 
 .rlg-input:focus {
@@ -169,7 +169,7 @@ function submit(): void {
   font-size: var(--hf-f-base);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 
 .rlg-btn:hover:not(:disabled) {
@@ -195,7 +195,7 @@ function submit(): void {
 
 .rlg-fade-enter-active,
 .rlg-fade-leave-active {
-  transition: opacity 0.25s ease;
+  transition: opacity var(--hf-motion-lg) ease;
 }
 
 .rlg-fade-enter-from,

@@ -273,7 +273,7 @@ function goBack() {
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .achat-back-btn:hover {
   color: var(--accent);
@@ -371,7 +371,7 @@ function goBack() {
   font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .achat-invalid-back:hover {
   background: rgba(var(--accent-rgb), 0.22);
@@ -449,7 +449,7 @@ function goBack() {
   font-family: inherit;
   outline: none;
   resize: none;
-  transition: border-color 0.2s;
+  transition: border-color var(--hf-motion-md);
 }
 .achat-input::placeholder {
   color: rgba(var(--accent-rgb), 0.2);
@@ -470,7 +470,7 @@ function goBack() {
   font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
   white-space: nowrap;
 }
 .achat-send-btn:hover:not(:disabled) {

@@ -210,7 +210,7 @@ onMounted(() => {
   background: rgba(var(--accent-rgb, 200, 180, 140), 0.08);
   color: var(--accent, #c8b48c);
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .lp-mark-done:hover {
   background: rgba(var(--accent-rgb, 200, 180, 140), 0.18);
@@ -258,7 +258,7 @@ onMounted(() => {
   padding: var(--hf-s-sm);
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.06);
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
   position: relative;
 }
 .lp-card--active {

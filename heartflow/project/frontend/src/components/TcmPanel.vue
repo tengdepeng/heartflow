@@ -391,7 +391,7 @@ function fmtHour(h: number): string {
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 
 .tcp-btn:hover:not(:disabled) {
@@ -447,7 +447,7 @@ function fmtHour(h: number): string {
   font-family: inherit;
   text-align: left;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 
 .tcp-result:hover {
@@ -527,7 +527,7 @@ function fmtHour(h: number): string {
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 
 .tcp-fav:hover {

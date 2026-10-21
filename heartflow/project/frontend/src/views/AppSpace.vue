@@ -434,7 +434,7 @@ function navigateToEntry(entry: AppSpaceEntry): void {
   background: var(--bg-card);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   cursor: pointer;
-  transition: all 0.25s;
+  transition: all var(--hf-motion-lg);
 }
 
 .as-quick-card:hover {
@@ -489,7 +489,7 @@ function navigateToEntry(entry: AppSpaceEntry): void {
   background: var(--bg-card);
   border: 1px solid rgba(var(--accent-rgb), 0.06);
   cursor: pointer;
-  transition: all 0.25s;
+  transition: all var(--hf-motion-lg);
 }
 
 .as-entry-card:hover {
@@ -522,7 +522,7 @@ function navigateToEntry(entry: AppSpaceEntry): void {
 
 .status--active {
   background: rgba(52, 211, 153, 0.12);
-  color: var(--green);
+  color: var(--success);
 }
 
 .status--ready {
@@ -532,7 +532,7 @@ function navigateToEntry(entry: AppSpaceEntry): void {
 
 .status--wip {
   background: rgba(240, 192, 64, 0.12);
-  color: var(--yellow);
+  color: var(--warning);
 }
 
 .as-entry-name {
@@ -750,7 +750,7 @@ function navigateToEntry(entry: AppSpaceEntry): void {
   color: rgba(var(--accent-rgb), 0.7);
   font-size: var(--hf-f-xs);
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 
 .as-attn-toggle:hover {

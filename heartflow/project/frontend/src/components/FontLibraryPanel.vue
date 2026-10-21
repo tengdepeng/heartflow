@@ -112,7 +112,7 @@ const SAMPLE_EN = 'Mind in flow'
   color: rgba(var(--text-primary-rgb), 0.7);
   text-align: left;
   cursor: pointer;
-  transition: border-color 0.2s, background 0.2s, transform 0.2s;
+  transition: border-color var(--hf-motion-md), background var(--hf-motion-md), transform var(--hf-motion-md);
 }
 .flp-card:hover { border-color: rgba(var(--accent-rgb), 0.32); transform: translateY(-1px); }
 .flp-card.is-active {
@@ -184,7 +184,7 @@ const SAMPLE_EN = 'Mind in flow'
   background: rgba(var(--accent-rgb), 0.06);
   color: rgba(var(--text-primary-rgb), 0.8);
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .flp-reset:hover { border-color: rgba(var(--accent-rgb), 0.34); }
 </style>

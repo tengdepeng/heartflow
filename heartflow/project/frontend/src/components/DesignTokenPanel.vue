@@ -340,13 +340,13 @@ function roomGroups(roomId: string): string[] {
                 type="number"
                 :value="slots[d.varName]?.value ?? d.default"
                 :min="0"
-                :max="200"
+                :max="d.max ?? 200"
                 @change="onTokenInput(d.varName, ($event.target as HTMLInputElement).value)"
               />
               <span v-else class="dt-number is-fixed" :title="'结构固定档位（层级顺序是正确性约束，不可调整）'">
                 {{ slots[d.varName]?.value ?? d.default }}
               </span>
-              <span class="dt-unit">{{ d.unit === '' ? '' : 'px' }}</span>
+              <span class="dt-unit">{{ d.unit ?? 'px' }}</span>
               <button
                 v-if="slots[d.varName]?.overridden && scope !== 'global'"
                 class="dt-icon-btn"
@@ -391,7 +391,7 @@ function roomGroups(roomId: string): string[] {
   border-radius: var(--hf-r-md, 10px);
   color: var(--text-medium);
   cursor: pointer;
-  transition: border-color 0.18s ease, color 0.18s ease, background-color 0.18s ease;
+  transition: border-color calc(var(--hf-motion-md) - 20ms) ease, color calc(var(--hf-motion-md) - 20ms) ease, background-color calc(var(--hf-motion-md) - 20ms) ease;
 }
 .dt-scope-tab.is-active {
   border-color: var(--accent-dim);
@@ -440,7 +440,7 @@ function roomGroups(roomId: string): string[] {
   color: var(--text-primary);
   font-size: var(--hf-f-sm, 13px);
   cursor: pointer;
-  transition: border-color 0.18s ease, background-color 0.18s ease;
+  transition: border-color calc(var(--hf-motion-md) - 20ms) ease, background-color calc(var(--hf-motion-md) - 20ms) ease;
 }
 .dt-btn:hover:not(:disabled) { border-color: var(--accent-dim); }
 .dt-btn:disabled { opacity: 0.45; cursor: not-allowed; }

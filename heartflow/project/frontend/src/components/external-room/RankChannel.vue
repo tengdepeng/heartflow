@@ -203,7 +203,7 @@ function del(id: string): void {
 .rc-btn {
   padding: var(--hf-s-sm) var(--hf-s-lg); border-radius: var(--hf-r-sm); font-size: var(--hf-f-sm); cursor: pointer;
   background: rgba(255, 255, 255, 0.05); color: var(--text-primary, #e8e0d8);
-  border: 1px solid rgba(255, 255, 255, 0.1); transition: border-color 0.2s ease, background 0.2s ease;
+  border: 1px solid rgba(255, 255, 255, 0.1); transition: border-color var(--hf-motion-md) ease, background var(--hf-motion-md) ease;
   white-space: nowrap;
 }
 .rc-btn:hover:not(:disabled) { border-color: rgba(212, 165, 116, 0.35); }
@@ -215,12 +215,12 @@ function del(id: string): void {
 .rc-switch {
   position: relative; width: 46px; height: 26px; border-radius: var(--hf-r-md); cursor: pointer;
   border: 1px solid rgba(255, 255, 255, 0.14); background: rgba(255, 255, 255, 0.1);
-  transition: background 0.2s ease, border-color 0.2s ease; flex: none;
+  transition: background var(--hf-motion-md) ease, border-color var(--hf-motion-md) ease; flex: none;
 }
 .rc-switch.is-on { background: rgba(212, 165, 116, 0.35); border-color: rgba(212, 165, 116, 0.5); }
 .rc-knob {
   position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%;
-  background: #b4b2a9; transition: transform 0.2s ease, background 0.2s ease;
+  background: #b4b2a9; transition: transform var(--hf-motion-md) ease, background var(--hf-motion-md) ease;
 }
 .rc-switch.is-on .rc-knob { transform: translateX(20px); background: var(--accent, #d4a574); }
 
@@ -245,6 +245,6 @@ function del(id: string): void {
 .rc-notice--warn { color: #e0a06a; }
 .rc-notice--err { color: #e08a7a; }
 
-.rc-fade-enter-active, .rc-fade-leave-active { transition: opacity 0.2s ease; }
+.rc-fade-enter-active, .rc-fade-leave-active { transition: opacity var(--hf-motion-md) ease; }
 .rc-fade-enter-from, .rc-fade-leave-to { opacity: 0; }
 </style>

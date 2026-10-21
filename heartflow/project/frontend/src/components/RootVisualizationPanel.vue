@@ -173,7 +173,7 @@ function nodeY(id: string): number {
 .rvp-layer-bar { display: grid; grid-template-columns: 36px 1fr 22px; align-items: center; gap: var(--hf-s-sm); }
 .rvp-layer-name { font-size: var(--hf-f-micro); color: rgba(200,220,210,0.7); }
 .rvp-layer-track { height: 6px; border-radius: var(--hf-r-hair); background: rgba(138,154,122,0.12); overflow: hidden; }
-.rvp-layer-track i { display: block; height: 100%; transition: width 0.4s; }
+.rvp-layer-track i { display: block; height: 100%; transition: width var(--hf-motion-2xl); }
 .rvp-layer-track .lb-soil { background: #8a9a7a; }
 .rvp-layer-track .lb-era { background: #6b9fc4; }
 .rvp-layer-track .lb-branch { background: #cf8b6b; }

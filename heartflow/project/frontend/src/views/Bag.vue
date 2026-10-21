@@ -534,7 +534,7 @@ const {
 .bc-link {
   color: var(--text-secondary);
   text-decoration: none;
-  transition: color var(--transition);
+  transition: color var(--hf-motion-lg) ease;
   letter-spacing: 0.5px;
 }
 
@@ -598,7 +598,7 @@ const {
   align-items: center;
   justify-content: center;
   gap: var(--hf-s-sm);
-  transition: all var(--transition);
+  transition: all var(--hf-motion-lg) ease;
 }
 
 .bag-overview-stat:hover {
@@ -634,7 +634,7 @@ const {
   border-radius: var(--hf-r-md);
   background: var(--card-bg);
   border: 1px solid var(--card-border);
-  transition: all var(--transition);
+  transition: all var(--hf-motion-lg) ease;
 }
 
 .bag-search:focus-within {
@@ -677,7 +677,7 @@ const {
   cursor: pointer;
   padding: var(--hf-s-xxs) var(--hf-s-xs);
   border-radius: var(--hf-r-xs);
-  transition: all var(--transition);
+  transition: all var(--hf-motion-lg) ease;
 
   min-height: var(--hf-ctrl-mini);
 }
@@ -702,7 +702,7 @@ const {
   display: flex;
   flex-direction: column;
   gap: var(--hf-s-md);
-  transition: all var(--transition);
+  transition: all var(--hf-motion-lg) ease;
   position: relative;
   overflow: hidden;
 }
@@ -716,7 +716,7 @@ const {
   height: 2px;
   background: linear-gradient(90deg, transparent, var(--cat-color, var(--accent)), transparent);
   opacity: 0.3;
-  transition: opacity var(--transition);
+  transition: opacity var(--hf-motion-lg) ease;
 }
 
 .bag-category-card:hover {
@@ -779,7 +779,7 @@ const {
   height: 100%;
   border-radius: var(--hf-r-hair);
   background: linear-gradient(90deg, rgba(160, 124, 140, 0.4), var(--accent));
-  transition: width 0.6s ease;
+  transition: width var(--hf-motion-3xl) ease;
   pointer-events: none;
 }
 
@@ -811,7 +811,7 @@ const {
   background: rgba(160, 124, 140, 0.08);
   border: 1px solid rgba(160, 124, 140, 0.1);
   line-height: 1.4;
-  transition: all var(--transition);
+  transition: all var(--hf-motion-lg) ease;
   cursor: pointer;
 
   min-height: var(--hf-ctrl-mini);
@@ -849,7 +849,7 @@ const {
   border-radius: var(--hf-r-md);
   background: var(--card-bg);
   border: 1px solid var(--card-border);
-  transition: all var(--transition);
+  transition: all var(--hf-motion-lg) ease;
   animation: evo-fade-in 0.5s ease both;
   animation-delay: var(--evo-delay, 0s);
 }
@@ -945,7 +945,7 @@ const {
   background: rgba(160, 124, 140, 0.1);
   border: 1px solid rgba(160, 124, 140, 0.15);
   cursor: pointer;
-  transition: all var(--transition);
+  transition: all var(--hf-motion-lg) ease;
   font-family: inherit;
   letter-spacing: 0.3px;
 }
@@ -974,7 +974,7 @@ const {
   background: var(--card-bg);
   border: 1px solid var(--card-border);
   text-decoration: none;
-  transition: all var(--transition);
+  transition: all var(--hf-motion-lg) ease;
   cursor: pointer;
 }
 
@@ -988,7 +988,7 @@ const {
   font-size: var(--hf-icon-md);
   line-height: 1;
   opacity: 0.7;
-  transition: opacity var(--transition);
+  transition: opacity var(--hf-motion-lg) ease;
 }
 
 .bag-nav-link:hover .bnl-icon {
@@ -1000,7 +1000,7 @@ const {
   font-weight: 500;
   color: var(--text-secondary);
   letter-spacing: 0.3px;
-  transition: color var(--transition);
+  transition: color var(--hf-motion-lg) ease;
 }
 
 .bag-nav-link:hover .bnl-text {
@@ -1081,7 +1081,7 @@ const {
   color: var(--text-secondary);
   font-size: var(--hf-f-xs);
   cursor: pointer;
-  transition: all var(--transition);
+  transition: all var(--hf-motion-lg) ease;
 }
 
 .bag-modal-close:hover {
@@ -1137,7 +1137,7 @@ const {
   font-size: var(--hf-f-sm);
   font-family: inherit;
   outline: none;
-  transition: border-color var(--transition);
+  transition: border-color var(--hf-motion-lg) ease;
   box-sizing: border-box;
 }
 
@@ -1161,7 +1161,7 @@ const {
   font-size: var(--hf-f-md);
   color: rgba(var(--text-primary-rgb), 0.12);
   cursor: pointer;
-  transition: all var(--transition);
+  transition: all var(--hf-motion-lg) ease;
   line-height: 1;
 }
 
@@ -1197,7 +1197,7 @@ const {
   font-size: var(--hf-f-xs);
   font-family: inherit;
   outline: none;
-  transition: border-color var(--transition);
+  transition: border-color var(--hf-motion-lg) ease;
   box-sizing: border-box;
 }
 
@@ -1224,7 +1224,7 @@ const {
   color: rgba(var(--text-primary-rgb), 0.25);
   font-size: var(--hf-f-xs);
   cursor: pointer;
-  transition: all var(--transition);
+  transition: all var(--hf-motion-lg) ease;
   margin-top: var(--hf-s-xxs);
 }
 
@@ -1245,7 +1245,7 @@ const {
   font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
-  transition: all var(--transition);
+  transition: all var(--hf-motion-lg) ease;
   letter-spacing: 0.3px;
 }
 
@@ -1265,7 +1265,7 @@ const {
   font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
-  transition: all var(--transition);
+  transition: all var(--hf-motion-lg) ease;
   letter-spacing: 0.3px;
 }
 
@@ -1284,7 +1284,7 @@ const {
   font-weight: 500;
   font-family: inherit;
   cursor: pointer;
-  transition: all var(--transition);
+  transition: all var(--hf-motion-lg) ease;
   letter-spacing: 0.3px;
 }
 
@@ -1327,7 +1327,7 @@ const {
   font-size: var(--hf-f-sm);
   font-family: inherit;
   outline: none;
-  transition: border-color var(--transition);
+  transition: border-color var(--hf-motion-lg) ease;
   box-sizing: border-box;
 }
 
@@ -1535,7 +1535,7 @@ select.bef-input {
   display: flex;
   flex-direction: column;
   gap: var(--hf-s-sm);
-  transition: all var(--transition);
+  transition: all var(--hf-motion-lg) ease;
   position: relative;
   overflow: hidden;
 }
@@ -1549,7 +1549,7 @@ select.bef-input {
   height: 2px;
   background: linear-gradient(90deg, transparent, var(--bcm-color, var(--accent)), transparent);
   opacity: 0.3;
-  transition: opacity var(--transition);
+  transition: opacity var(--hf-motion-lg) ease;
 }
 
 .bcm-card:hover {
@@ -1609,7 +1609,7 @@ select.bef-input {
 .bcm-bar-fill {
   height: 100%;
   border-radius: var(--hf-r-hair);
-  transition: width 0.6s ease;
+  transition: width var(--hf-motion-3xl) ease;
 }
 
 .bcm-growth {

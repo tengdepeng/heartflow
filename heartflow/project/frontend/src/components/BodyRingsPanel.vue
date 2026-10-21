@@ -163,7 +163,7 @@ function trendHeight(tier: number): string {
   height: 14px;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.1);
-  transition: background 0.2s, transform 0.2s;
+  transition: background var(--hf-motion-md), transform var(--hf-motion-md);
 }
 .ring-dot.on {
   background: linear-gradient(135deg, #6b9fc4, #5ab8a0);
@@ -230,7 +230,7 @@ function trendHeight(tier: number): string {
   color: inherit;
   font-size: var(--hf-f-xs);
   cursor: pointer;
-  transition: all 0.15s;
+  transition: all var(--hf-motion-sm);
 }
 .feeling-btn.active {
   background: linear-gradient(135deg, #6b9fc4, #5ab8a0);

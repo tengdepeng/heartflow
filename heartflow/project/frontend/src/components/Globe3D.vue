@@ -406,7 +406,7 @@ onBeforeUnmount(() => {
   overflow: hidden;
   background: radial-gradient(ellipse at center, rgba(15, 25, 50, 0.6), rgba(5, 10, 20, 0.8));
   border: 1px solid rgba(100, 180, 255, 0.08);
-  transition: border-color 0.3s;
+  transition: border-color var(--hf-motion-xl);
 }
 .globe3d-container:hover {
   border-color: rgba(100, 180, 255, 0.15);

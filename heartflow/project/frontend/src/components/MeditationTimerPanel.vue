@@ -260,7 +260,7 @@ function onSelectType(t: MeditationType) {
   color: rgba(255, 255, 255, 0.65);
   font-size: var(--hf-f-xs);
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .mt-type-btn:hover {
   background: rgba(var(--accent-rgb, 200, 180, 140), 0.08);
@@ -299,7 +299,7 @@ function onSelectType(t: MeditationType) {
   color: rgba(255, 255, 255, 0.7);
   font-size: var(--hf-f-xs);
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .mt-dur-btn:hover {
   border-color: rgba(var(--accent-rgb, 200, 180, 140), 0.3);
@@ -345,7 +345,7 @@ function onSelectType(t: MeditationType) {
   height: 100%;
 }
 .mt-progress-fill {
-  transition: stroke-dashoffset 0.5s linear;
+  transition: stroke-dashoffset calc(var(--hf-motion-2xl) + 100ms) linear;
   filter: drop-shadow(0 0 6px var(--accent, #c8b48c));
   opacity: 0.8;
 }
@@ -386,7 +386,7 @@ function onSelectType(t: MeditationType) {
   border: 1px solid transparent;
   font-size: var(--hf-f-sm);
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .mt-btn-primary {
   background: linear-gradient(180deg, rgba(var(--accent-rgb, 200, 180, 140), 0.2), rgba(var(--accent-rgb, 200, 180, 140), 0.12));

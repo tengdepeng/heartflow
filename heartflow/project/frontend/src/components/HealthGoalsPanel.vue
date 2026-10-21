@@ -315,7 +315,7 @@ function fmt(iso: string): string {
   color: var(--text-secondary);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 
   min-height: var(--hf-ctrl-mini);
 }
@@ -339,7 +339,7 @@ function fmt(iso: string): string {
   font-size: var(--hf-f-xs);
   font-family: inherit;
   outline: none;
-  transition: border-color 0.2s;
+  transition: border-color var(--hf-motion-md);
 }
 .hgp-input:focus {
   border-color: rgba(var(--accent-rgb), 0.4);
@@ -376,7 +376,7 @@ function fmt(iso: string): string {
   font-family: inherit;
   cursor: pointer;
   white-space: nowrap;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .hgp-btn:hover:not(:disabled) {
   background: rgba(var(--accent-rgb), 0.18);
@@ -414,7 +414,7 @@ function fmt(iso: string): string {
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .hgp-tab:hover {
   color: var(--text-primary);
@@ -481,7 +481,7 @@ function fmt(iso: string): string {
   height: 100%;
   border-radius: var(--hf-r-hair);
   background: var(--accent);
-  transition: width 0.4s ease;
+  transition: width var(--hf-motion-2xl) ease;
 }
 .hgp-goal-foot {
   display: flex;

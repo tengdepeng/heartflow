@@ -250,7 +250,7 @@ function distPct(count: number): string {
   height: 100%;
   background: linear-gradient(90deg, rgba(var(--accent-rgb), 0.4), var(--accent));
   border-radius: var(--hf-r-hair);
-  transition: width 0.3s;
+  transition: width var(--hf-motion-xl);
 }
 .mdp-meta {
   display: flex;

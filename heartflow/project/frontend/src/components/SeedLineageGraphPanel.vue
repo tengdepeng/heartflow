@@ -185,13 +185,13 @@ function toggleSelect(id: string) {
 .slg-rarity-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
 .slg-rarity-label { font-size: var(--hf-f-xs); color: var(--text-secondary); width: 42px; flex-shrink: 0; }
 .slg-rarity-bar { flex: 1; height: 6px; border-radius: var(--hf-r-hair); background: var(--bg-card); overflow: hidden; }
-.slg-rarity-fill { display: block; height: 100%; border-radius: var(--hf-r-hair); transition: width 0.4s; }
+.slg-rarity-fill { display: block; height: 100%; border-radius: var(--hf-r-hair); transition: width var(--hf-motion-2xl); }
 .slg-rarity-num { font-size: var(--hf-f-xs); font-weight: 600; color: var(--text-bright); min-width: 18px; text-align: right; }
 
 .slg-nodes { margin-top: var(--hf-s-xs); }
 .slg-hint { font-size: var(--hf-f-xs); color: var(--text-low); margin: 0 0 var(--hf-s-sm); }
 .slg-node-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: var(--hf-s-xs); }
-.slg-node { display: flex; align-items: center; gap: var(--hf-s-xs); padding: var(--hf-s-sm) var(--hf-s-sm); border-radius: var(--hf-r-sm); background: var(--bg-card); border: 1px solid rgba(var(--accent-rgb), 0.1); cursor: pointer; font-family: inherit; text-align: left; transition: all 0.15s; }
+.slg-node { display: flex; align-items: center; gap: var(--hf-s-xs); padding: var(--hf-s-sm) var(--hf-s-sm); border-radius: var(--hf-r-sm); background: var(--bg-card); border: 1px solid rgba(var(--accent-rgb), 0.1); cursor: pointer; font-family: inherit; text-align: left; transition: all var(--hf-motion-sm); }
 .slg-node:hover { border-color: rgba(var(--accent-rgb), 0.3); }
 .slg-node--selected { border-color: var(--node-color, var(--accent)); background: color-mix(in srgb, var(--node-color, var(--accent)) 12%, transparent); }
 .slg-node--root { box-shadow: inset 0 0 0 1px var(--node-color); }

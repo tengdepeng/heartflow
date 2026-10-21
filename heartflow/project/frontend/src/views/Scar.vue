@@ -879,7 +879,7 @@ function strikeAnvil() {
   width: 100%; height: 100%;
   color: var(--sc-accent); opacity: 0.6;
   cursor: pointer;
-  transition: transform 0.15s ease, opacity 0.3s ease;
+  transition: transform var(--hf-motion-sm) ease, opacity var(--hf-motion-xl) ease;
 }
 .sc-anvil-svg:hover {
   opacity: 0.9;
@@ -951,7 +951,7 @@ function strikeAnvil() {
   position: absolute; top: -20px; left: 50%; transform: translateX(-50%);
   font-size: var(--hf-f-micro); color: rgba(196, 138, 106, 0.55);
   white-space: nowrap; letter-spacing: 1px;
-  transition: opacity 0.5s ease;
+  transition: opacity calc(var(--hf-motion-2xl) + 100ms) ease;
 }
 .sc-hint--hidden { opacity: 0; }
 
@@ -1030,7 +1030,7 @@ function strikeAnvil() {
 .sc-body-bar {
   height: 100%; border-radius: var(--hf-r-xs);
   background: linear-gradient(90deg, rgba(196,138,106,0.3), var(--sc-accent));
-  transition: width 0.4s ease;
+  transition: width var(--hf-motion-2xl) ease;
 }
 .sc-body-count { font-size: var(--hf-f-xs); color: rgba(196,138,106,0.55); width: 20px; text-align: right; }
 
@@ -1054,7 +1054,7 @@ function strikeAnvil() {
 }
 .sc-type-bar-fill {
   height: 100%; border-radius: var(--hf-r-xs);
-  transition: width 0.5s ease;
+  transition: width calc(var(--hf-motion-2xl) + 100ms) ease;
 }
 .sc-type-row-count { font-size: var(--hf-f-xs); color: rgba(196, 138, 106, 0.55); width: 20px; text-align: right; }
 
@@ -1087,7 +1087,7 @@ function strikeAnvil() {
 .sc-severity-btn {
   width: 28px; height: 28px; border-radius: var(--hf-r-xs); border: 1px solid rgba(196,138,106,0.1);
   background: transparent; color: rgba(196,138,106,0.3); font-size: var(--hf-f-xs); cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .sc-severity-btn.active {
   background: rgba(196,138,106,0.15); color: var(--sc-accent); border-color: rgba(196,138,106,0.3);
@@ -1104,7 +1104,7 @@ function strikeAnvil() {
 .sc-type-btn {
   width: 32px; height: 32px; border-radius: var(--hf-r-sm); border: 1px solid rgba(196,138,106,0.1);
   background: transparent; font-size: var(--hf-f-md); cursor: pointer;
-  transition: all 0.2s; display: flex; align-items: center; justify-content: center;
+  transition: all var(--hf-motion-md); display: flex; align-items: center; justify-content: center;
 }
 .sc-type-btn:hover {
   border-color: var(--type-color, #c48a6a);
@@ -1119,7 +1119,7 @@ function strikeAnvil() {
 .sc-form-actions { justify-content: flex-end; gap: var(--hf-s-sm); }
 .sc-btn {
   padding: var(--hf-s-sm) var(--hf-s-lg); border-radius: var(--hf-r-sm); font-size: var(--hf-f-sm); cursor: pointer;
-  border: 1px solid transparent; font-family: inherit; transition: all 0.2s;
+  border: 1px solid transparent; font-family: inherit; transition: all var(--hf-motion-md);
 }
 .sc-btn--primary {
   background: rgba(196,138,106,0.15); color: var(--sc-accent); border-color: rgba(196,138,106,0.25);
@@ -1150,12 +1150,12 @@ function strikeAnvil() {
   width: 15px; height: 15px; border-radius: 50%; flex-shrink: 0;
   margin-top: var(--hf-s-xs); border: 2px solid rgba(10,8,7,0.8);
   box-shadow: 0 0 6px rgba(196,138,106,0.15);
-  transition: box-shadow 0.5s ease;
+  transition: box-shadow calc(var(--hf-motion-2xl) + 100ms) ease;
 }
 .sc-timeline-card {
   flex: 1; background: rgba(196,138,106,0.03); border: 1px solid rgba(196,138,106,0.06);
   border-radius: var(--hf-r-md); padding: var(--hf-s-md) var(--hf-s-md);
-  transition: border-color 0.5s ease, box-shadow 0.5s ease;
+  transition: border-color calc(var(--hf-motion-2xl) + 100ms) ease, box-shadow calc(var(--hf-motion-2xl) + 100ms) ease;
 }
 .sc-timeline-header {
   display: flex; align-items: center; gap: var(--hf-s-sm); flex-wrap: wrap; margin-bottom: var(--hf-s-xs);
@@ -1243,7 +1243,7 @@ function strikeAnvil() {
 .sc-timeline-btn {
   width: 24px; height: 24px; border-radius: var(--hf-r-xs); border: 1px solid rgba(196,138,106,0.08);
   background: transparent; color: rgba(196, 138, 106, 0.5); font-size: var(--hf-f-xs); cursor: pointer;
-  display: flex; align-items: center; justify-content: center; transition: all 0.2s;
+  display: flex; align-items: center; justify-content: center; transition: all var(--hf-motion-md);
 }
 .sc-timeline-btn:hover { border-color: rgba(196,138,106,0.25); color: var(--sc-accent); }
 .sc-timeline-btn--del:hover { border-color: rgba(200,80,60,0.3); color: #c8503c; }
@@ -1279,7 +1279,7 @@ function strikeAnvil() {
   
   padding: var(--hf-s-xs) var(--hf-s-sm); border-radius: var(--hf-r-xs); border: 1px solid rgba(196,138,106,0.1);
   background: transparent; color: rgba(196,138,106,0.3); font-size: var(--hf-f-xs); cursor: pointer;
-  transition: all 0.2s; font-family: inherit;
+  transition: all var(--hf-motion-md); font-family: inherit;
 
   min-height: var(--hf-ctrl-mini);
 }
@@ -1314,7 +1314,7 @@ function strikeAnvil() {
 .sc-journey-progress-fill {
   height: 100%; border-radius: var(--hf-r-hair);
   background: linear-gradient(90deg, #c48a6a, #d4a070);
-  transition: width 0.6s ease;
+  transition: width var(--hf-motion-3xl) ease;
 }
 .sc-journey-meta {
   display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--hf-s-sm);

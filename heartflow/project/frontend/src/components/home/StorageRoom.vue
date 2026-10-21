@@ -339,7 +339,7 @@ onMounted(() => {
   background: rgba(255, 255, 255, 0.02);
   border: 1px solid rgba(184, 168, 144, 0.08);
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: all var(--hf-motion-xl) ease;
 }
 
 .archive-item:hover {
@@ -379,7 +379,7 @@ onMounted(() => {
 .archive-arrow {
   font-size: var(--hf-f-lg);
   color: var(--text-faint);
-  transition: transform 0.3s ease;
+  transition: transform var(--hf-motion-xl) ease;
 }
 
 .archive-item:hover .archive-arrow {
@@ -411,7 +411,7 @@ onMounted(() => {
   color: var(--text-primary);
   font-family: inherit;
   font-size: var(--hf-f-sm);
-  transition: border-color 0.3s ease;
+  transition: border-color var(--hf-motion-xl) ease;
 }
 
 .unsorted-input:focus {
@@ -434,7 +434,7 @@ onMounted(() => {
   font-size: var(--hf-f-sm);
   letter-spacing: 1px;
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: all var(--hf-motion-xl) ease;
 }
 
 .unsorted-add:hover:not(:disabled) {
@@ -486,7 +486,7 @@ onMounted(() => {
   font-size: var(--hf-f-md);
   line-height: 1;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all var(--hf-motion-md) ease;
 
   min-height: 24px;
   min-width: 24px;
@@ -522,7 +522,7 @@ onMounted(() => {
   background: rgba(0, 0, 0, 0.2);
   color: var(--text-primary);
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: all var(--hf-motion-xl) ease;
   font-family: inherit;
   font-size: var(--hf-f-base);
 }
@@ -547,7 +547,7 @@ onMounted(() => {
   font-size: var(--hf-f-sm);
   color: var(--text-secondary);
   letter-spacing: 0.5px;
-  transition: color 0.3s ease;
+  transition: color var(--hf-motion-xl) ease;
 }
 
 .nav-btn:hover .nav-btn-label {
@@ -604,7 +604,7 @@ onMounted(() => {
   font-size: var(--hf-f-lg);
   line-height: 1;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all var(--hf-motion-md) ease;
 }
 
 .detail-close:hover {
@@ -653,7 +653,7 @@ onMounted(() => {
 
 .detail-fade-enter-active,
 .detail-fade-leave-active {
-  transition: opacity 0.25s ease;
+  transition: opacity var(--hf-motion-lg) ease;
 }
 
 .detail-fade-enter-from,

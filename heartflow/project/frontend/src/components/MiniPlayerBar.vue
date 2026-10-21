@@ -87,7 +87,7 @@ const { visible, playing, title, progress, progressPct, toggle, dismiss, close }
   height: 100%;
   border-radius: var(--hf-r-hair);
   background: linear-gradient(90deg, rgba(var(--accent-rgb), 0.5), var(--accent));
-  transition: width 0.3s;
+  transition: width var(--hf-motion-xl);
 }
 
 .mpb-count {
@@ -109,13 +109,13 @@ const { visible, playing, title, progress, progressPct, toggle, dismiss, close }
   font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .mpb-btn:hover { background: rgba(var(--accent-rgb), 0.14); border-color: rgba(var(--accent-rgb), 0.3); }
 .mpb-toggle { background: rgba(var(--accent-rgb), 0.16); color: var(--accent); }
 
 .mpb-enter-active,
-.mpb-leave-active { transition: opacity 0.22s ease, transform 0.22s ease; }
+.mpb-leave-active { transition: opacity calc(var(--hf-motion-lg) - 30ms) ease, transform calc(var(--hf-motion-lg) - 30ms) ease; }
 .mpb-enter-from,
 .mpb-leave-to { opacity: 0; transform: translateX(-50%) translateY(14px); }
 </style>

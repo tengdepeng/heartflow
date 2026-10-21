@@ -393,7 +393,7 @@ const maxMinutes7d = computed(() =>
   height: 100%;
   background: linear-gradient(90deg, rgba(180, 180, 255, 0.6), rgba(180, 180, 255, 0.9));
   border-radius: var(--hf-r-hair);
-  transition: width 0.3s;
+  transition: width var(--hf-motion-xl);
 }
 .type-count {
   text-align: right;
@@ -430,7 +430,7 @@ const maxMinutes7d = computed(() =>
   width: 100%;
   background: linear-gradient(to top, rgba(180, 180, 255, 0.5), rgba(180, 180, 255, 0.85));
   border-radius: var(--hf-r-xs) var(--hf-r-xs) 0 0;
-  transition: height 0.3s;
+  transition: height var(--hf-motion-xl);
   min-height: 2px;
 }
 .trend-label {
@@ -579,7 +579,7 @@ const maxMinutes7d = computed(() =>
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.08);
   position: relative;
-  transition: background 0.2s, border-color 0.2s;
+  transition: background var(--hf-motion-md), border-color var(--hf-motion-md);
 }
 .heat-cell.has-meditation {
   box-shadow: inset 0 0 0 2px rgba(180, 180, 255, 0.55);

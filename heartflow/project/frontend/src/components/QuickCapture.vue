@@ -124,7 +124,7 @@ function commit() {
   font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 
 .qc-btn:hover:not(:disabled) {
@@ -154,7 +154,7 @@ function commit() {
 
 .qc-toast-enter-active,
 .qc-toast-leave-active {
-  transition: opacity 0.3s;
+  transition: opacity var(--hf-motion-xl);
 }
 
 .qc-toast-enter-from,

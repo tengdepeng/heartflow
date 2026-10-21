@@ -565,7 +565,7 @@ function formatTime(iso:string):string {
   font-size: var(--hf-f-sm);
   cursor: pointer;
   font-family: inherit;
-  transition: all 0.25s;
+  transition: all var(--hf-motion-lg);
 }
 .bw-tab:hover {
   color: rgba(255, 255, 255, 0.6);
@@ -593,7 +593,7 @@ section h3 {
   padding: var(--hf-s-xs) var(--hf-s-sm);
   border-radius: var(--hf-r-xs);
   align-items: center;
-  transition: background 0.2s;
+  transition: background var(--hf-motion-md);
 }
 .bw-mer-row.active {
   background: rgba(var(--accent-rgb), 0.08);
@@ -609,7 +609,7 @@ section h3 {
   color: rgba(255, 255, 255, 0.2);
   font-size: var(--hf-f-micro); cursor: pointer;
   display: flex; align-items: center; justify-content: center;
-  transition: all 0.2s; font-family: inherit; padding: 0; line-height: 1;
+  transition: all var(--hf-motion-md); font-family: inherit; padding: 0; line-height: 1;
 
   min-height: var(--hf-ctrl-mini);
   min-width: 24px;
@@ -646,7 +646,7 @@ section h3 {
   background: rgba(255, 255, 255, 0.02);
   color: rgba(255, 255, 255, 0.45);
   font-size: var(--hf-f-xl); cursor: pointer;
-  transition: all 0.2s; font-family: inherit; min-width: 56px;
+  transition: all var(--hf-motion-md); font-family: inherit; min-width: 56px;
 }
 .bw-mood-btn:hover { background: rgba(255, 255, 255, 0.05); color: rgba(255, 255, 255, 0.65); }
 .bw-mood-btn.selected {
@@ -663,7 +663,7 @@ section h3 {
   background: rgba(255, 255, 255, 0.02);
   color: var(--text-primary);
   font-size: var(--hf-f-sm); font-family: inherit; resize: vertical;
-  box-sizing: border-box; transition: border-color 0.2s; line-height: 1.6;
+  box-sizing: border-box; transition: border-color var(--hf-motion-md); line-height: 1.6;
 }
 .bw-text-input:focus { outline: none; border-color: rgba(var(--accent-rgb), 0.3); }
 .bw-text-input::placeholder { color: rgba(255, 255, 255, 0.15); }
@@ -675,7 +675,7 @@ section h3 {
   background: rgba(var(--accent-rgb), 0.12);
   color: var(--accent);
   font-size: var(--hf-f-xs); cursor: pointer; font-family: inherit;
-  transition: all 0.2s; margin-top: var(--hf-s-xs);
+  transition: all var(--hf-motion-md); margin-top: var(--hf-s-xs);
 }
 .bw-save-btn:hover { background: rgba(var(--accent-rgb), 0.2); }
 
@@ -686,7 +686,7 @@ section h3 {
   background: transparent;
   color: rgba(255, 255, 255, 0.35);
   font-size: var(--hf-f-xs); cursor: pointer; font-family: inherit;
-  transition: all 0.2s; margin-top: var(--hf-s-xs);
+  transition: all var(--hf-motion-md); margin-top: var(--hf-s-xs);
 }
 .bw-cancel-btn:hover { color: rgba(255, 255, 255, 0.55); }
 
@@ -712,7 +712,7 @@ section h3 {
   border: 1px solid var(--card-border);
   border-left: 3px solid transparent;
   cursor: pointer; font-size: var(--hf-f-sm);
-  transition: all 0.2s; color: var(--text-primary);
+  transition: all var(--hf-motion-md); color: var(--text-primary);
 }
 .bw-sutra-card:hover {
   background: var(--bg-card);
@@ -743,7 +743,7 @@ section h3 {
   background: transparent;
   color: rgba(255, 255, 255, 0.4);
   font-size: var(--hf-f-xs); cursor: pointer; font-family: inherit;
-  transition: all 0.2s; margin-top: var(--hf-s-xs);
+  transition: all var(--hf-motion-md); margin-top: var(--hf-s-xs);
 }
 .bw-note-btn:hover { color: rgba(255, 255, 255, 0.4); border-color: rgba(var(--accent-rgb), 0.15); }
 
@@ -780,7 +780,7 @@ section h3 {
   border: 1px solid rgba(255, 255, 255, 0.08);
   background: rgba(255, 255, 255, 0.02);
   color: var(--text-secondary);
-  font-size: var(--hf-f-sm); cursor: pointer; font-family: inherit; transition: all 0.2s;
+  font-size: var(--hf-f-sm); cursor: pointer; font-family: inherit; transition: all var(--hf-motion-md);
 }
 .bw-divine-btn:hover { background: rgba(var(--accent-rgb), 0.06); color: var(--accent); }
 .bw-answer-card {
@@ -804,7 +804,7 @@ section h3 {
 .bw-imagery-val { font-size: var(--hf-f-xs); color: rgba(255, 255, 255, 0.4); font-variant-numeric: tabular-nums; }
 .bw-imagery-summary { font-size: var(--hf-f-xs); color: rgba(255, 255, 255, 0.5); line-height: 1.6; margin: 0 0 var(--hf-s-sm); }
 .bw-imagery-bar { height: 4px; border-radius: var(--hf-r-hair); background: rgba(255, 255, 255, 0.06); overflow: hidden; }
-.bw-imagery-fill { display: block; height: 100%; border-radius: var(--hf-r-hair); background: rgba(var(--accent-rgb), 0.5); transition: width 0.4s ease; }
+.bw-imagery-fill { display: block; height: 100%; border-radius: var(--hf-r-hair); background: rgba(var(--accent-rgb), 0.5); transition: width var(--hf-motion-2xl) ease; }
 
 /* === Entrance Animation === */
 @keyframes fade-slide-up {

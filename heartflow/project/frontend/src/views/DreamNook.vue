@@ -325,7 +325,7 @@ section h3 {
   border-radius: var(--hf-r-md);
   background: var(--bg-card);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
-  transition: background 0.2s;
+  transition: background var(--hf-motion-md);
 }
 .stat-item:hover {
   background: rgba(55, 48, 40, 0.7);
@@ -355,7 +355,7 @@ section h3 {
   font-size: var(--hf-f-base);
   outline: none;
   box-sizing: border-box;
-  transition: border-color 0.2s;
+  transition: border-color var(--hf-motion-md);
 }
 .dn-input:focus {
   border-color: rgba(var(--accent-rgb), 0.25);
@@ -378,7 +378,7 @@ section h3 {
   font-family: inherit;
   font-size: var(--hf-f-sm);
   outline: none;
-  transition: border-color 0.2s;
+  transition: border-color var(--hf-motion-md);
 }
 .dn-select:focus {
   border-color: rgba(var(--accent-rgb), 0.25);
@@ -402,7 +402,7 @@ section h3 {
   color: var(--accent);
   cursor: pointer;
   font-size: var(--hf-f-base);
-  transition: background 0.2s;
+  transition: background var(--hf-motion-md);
 }
 .tag-btn:hover {
   background: rgba(var(--accent-rgb), 0.08);
@@ -436,7 +436,7 @@ section h3 {
   align-items: center;
   justify-content: center;
   opacity: 0.5;
-  transition: opacity 0.15s;
+  transition: opacity var(--hf-motion-sm);
 }
 .tag-remove:hover {
   opacity: 1;
@@ -451,7 +451,7 @@ section h3 {
   font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
-  transition: background 0.2s;
+  transition: background var(--hf-motion-md);
 }
 .dn-btn:hover {
   background: rgba(var(--accent-rgb), 0.18);
@@ -479,7 +479,7 @@ section h3 {
   background: var(--bg-card);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .dream-card:hover {
   background: rgba(55, 48, 40, 0.7);
@@ -541,7 +541,7 @@ section h3 {
   color: #f87171;
   font-size: var(--hf-f-xs);
   cursor: pointer;
-  transition: background 0.15s;
+  transition: background var(--hf-motion-sm);
 
   min-height: var(--hf-ctrl-mini);
 }
@@ -592,7 +592,7 @@ section h3 {
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
   backdrop-filter: blur(6px);
 }
-.dn-flash-enter-active, .dn-flash-leave-active { transition: opacity 0.3s ease, transform 0.3s ease; }
+.dn-flash-enter-active, .dn-flash-leave-active { transition: opacity var(--hf-motion-xl) ease, transform var(--hf-motion-xl) ease; }
 .dn-flash-enter-from, .dn-flash-leave-to { opacity: 0; transform: translateX(-50%) translateY(8px); }
 
 /* === Entrance Animation === */

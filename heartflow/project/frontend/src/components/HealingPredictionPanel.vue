@@ -178,7 +178,7 @@ function dirLabel(d: string) {
 .hpp-none-text { font-size: var(--hf-f-xs); color: rgba(232, 221, 208, 0.45); }
 
 .hpp-list { display: flex; flex-direction: column; gap: var(--hf-s-sm); }
-.hpp-card { padding: var(--hf-s-md) var(--hf-s-md); border-radius: var(--hf-r-md); background: var(--bg-card, rgba(255,255,255,0.03)); border: 1px solid transparent; cursor: pointer; transition: border-color 0.3s, background 0.3s; }
+.hpp-card { padding: var(--hf-s-md) var(--hf-s-md); border-radius: var(--hf-r-md); background: var(--bg-card, rgba(255,255,255,0.03)); border: 1px solid transparent; cursor: pointer; transition: border-color var(--hf-motion-xl), background var(--hf-motion-xl); }
 .hpp-card:hover { border-color: rgba(var(--accent-rgb), 0.18); }
 .hpp-card.selected { border-color: rgba(var(--accent-rgb), 0.35); background: rgba(var(--accent-rgb), 0.06); }
 .hpp-card-head { display: flex; align-items: center; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-sm); }

@@ -116,7 +116,7 @@ const { tours, isCompleted, start, reset } = useGuideTour()
   background: rgba(var(--accent-rgb), 0.06);
   color: rgba(var(--text-primary-rgb), 0.8);
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .gtp-btn:hover { border-color: rgba(var(--accent-rgb), 0.34); }
 

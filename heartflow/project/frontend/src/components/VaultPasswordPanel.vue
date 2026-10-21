@@ -190,7 +190,7 @@ onMounted(() => generate())
   font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .vpp-mode-btn.active { background: rgba(var(--accent-rgb), 0.12); color: var(--accent); border-color: rgba(var(--accent-rgb), 0.35); }
 
@@ -206,7 +206,7 @@ onMounted(() => generate())
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .vpp-chip.active { background: rgba(var(--accent-rgb), 0.1); color: var(--accent); }
 
@@ -239,7 +239,7 @@ onMounted(() => generate())
   font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
-  transition: background 0.2s;
+  transition: background var(--hf-motion-md);
 }
 .vpp-gen:hover { background: rgba(var(--accent-rgb), 0.16); }
 
@@ -265,13 +265,13 @@ onMounted(() => generate())
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .vpp-copy:hover { background: rgba(var(--accent-rgb), 0.14); }
 
 .vpp-strength { display: flex; align-items: center; gap: var(--hf-s-sm); }
 .vpp-meter { flex: 1; height: 6px; border-radius: var(--hf-r-hair); background: rgba(255, 255, 255, 0.04); overflow: hidden; }
-.vpp-meter-fill { height: 100%; border-radius: var(--hf-r-hair); transition: width 0.3s, background 0.3s; }
+.vpp-meter-fill { height: 100%; border-radius: var(--hf-r-hair); transition: width var(--hf-motion-xl), background var(--hf-motion-xl); }
 .vpp-strength-label { font-size: var(--hf-f-xs); white-space: nowrap; }
 
 @media (max-width: 639px) {

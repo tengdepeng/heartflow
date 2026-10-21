@@ -147,7 +147,7 @@ function onTint(e: Event) {
   color: var(--text-primary, #e8e0d8);
   cursor: pointer;
   font-family: inherit;
-  transition: all 0.18s;
+  transition: all calc(var(--hf-motion-md) - 20ms);
 }
 .cp-geom:hover {
   border-color: rgba(var(--accent-rgb), 0.4);

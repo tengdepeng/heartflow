@@ -380,19 +380,19 @@ function weekday(d: string) { return ['日', '一', '二', '三', '四', '五', 
 .ms-clarity-label { font-weight: 600; }
 
 .ms-tabs { display: flex; gap: var(--hf-s-sm); flex-wrap: wrap; }
-.ms-tab { padding: var(--hf-s-sm) var(--hf-s-lg); border-radius: var(--hf-r-pill); border: 1px solid rgba(140, 160, 200, 0.18); background: transparent; color: #aab4cd; font-size: var(--hf-f-sm); cursor: pointer; transition: all .18s; }
+.ms-tab { padding: var(--hf-s-sm) var(--hf-s-lg); border-radius: var(--hf-r-pill); border: 1px solid rgba(140, 160, 200, 0.18); background: transparent; color: #aab4cd; font-size: var(--hf-f-sm); cursor: pointer; transition: all calc(var(--hf-motion-md) - 20ms); }
 .ms-tab:hover { background: rgba(120, 140, 200, 0.12); }
 .ms-tab.active { background: linear-gradient(135deg, #5b7bd8, #7c5cd8); color: #fff; border-color: transparent; }
 
 .ms-filters { display: flex; flex-direction: column; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-lg); }
 .ms-fgroup { display: flex; align-items: center; gap: var(--hf-s-sm); flex-wrap: wrap; }
 .ms-fglabel { font-size: var(--hf-f-xs); color: #7c86a0; width: 34px; flex: none; }
-.ms-chip { padding: var(--hf-s-xs) var(--hf-s-md); border-radius: var(--hf-r-pill); border: 1px solid rgba(140, 160, 200, 0.18); background: transparent; color: #aab4cd; font-size: var(--hf-f-xs); cursor: pointer; transition: all .15s; }
+.ms-chip { padding: var(--hf-s-xs) var(--hf-s-md); border-radius: var(--hf-r-pill); border: 1px solid rgba(140, 160, 200, 0.18); background: transparent; color: #aab4cd; font-size: var(--hf-f-xs); cursor: pointer; transition: all var(--hf-motion-sm); }
 .ms-chip:hover { background: rgba(120, 140, 200, 0.1); }
 .ms-chip.active { background: rgba(90, 120, 220, 0.22); border-color: #6b86d8; color: #dbe3f7; }
 
 .ms-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: var(--hf-s-md); }
-.ms-item { background: rgba(30, 38, 58, 0.55); border: 1px solid rgba(150, 170, 210, 0.1); border-radius: var(--hf-r-md); padding: var(--hf-s-md); cursor: pointer; transition: all .18s; display: flex; flex-direction: column; gap: var(--hf-s-xs); }
+.ms-item { background: rgba(30, 38, 58, 0.55); border: 1px solid rgba(150, 170, 210, 0.1); border-radius: var(--hf-r-md); padding: var(--hf-s-md); cursor: pointer; transition: all calc(var(--hf-motion-md) - 20ms); display: flex; flex-direction: column; gap: var(--hf-s-xs); }
 .ms-item:hover { border-color: rgba(120, 150, 230, 0.45); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25); }
 .ms-item-top { display: flex; align-items: center; justify-content: space-between; }
 .ms-item-icon { font-size: var(--hf-icon-md); }
@@ -421,7 +421,7 @@ function weekday(d: string) { return ['日', '一', '二', '三', '四', '五', 
 .ms-step-text { font-size: var(--hf-f-md); color: #eef1fa; max-width: 480px; line-height: 1.7; }
 .ms-countdown { font-size: var(--hf-f-3xl); font-weight: 300; color: #cfd8ef; font-variant-numeric: tabular-nums; }
 .ms-progress { width: 100%; max-width: 380px; height: 6px; border-radius: var(--hf-r-pill); background: rgba(120, 140, 200, 0.16); overflow: hidden; }
-.ms-progress-fill { height: 100%; background: linear-gradient(90deg, #5b7bd8, #8a6cd8); border-radius: var(--hf-r-pill); transition: width .4s linear; }
+.ms-progress-fill { height: 100%; background: linear-gradient(90deg, #5b7bd8, #8a6cd8); border-radius: var(--hf-r-pill); transition: width var(--hf-motion-2xl) linear; }
 .ms-pfoot { display: flex; justify-content: space-between; }
 
 /* release */
@@ -432,7 +432,7 @@ function weekday(d: string) { return ['日', '一', '二', '三', '四', '五', 
 .ms-prep-tags { display: flex; gap: var(--hf-s-xs); flex-wrap: wrap; }
 .ms-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--hf-s-sm); }
 .ms-step-item { display: flex; align-items: flex-start; gap: var(--hf-s-md); }
-.ms-check { flex: none; width: 26px; height: 26px; border-radius: 50%; border: 1px solid rgba(140, 160, 200, 0.3); background: transparent; color: #9fb0d4; font-size: var(--hf-f-sm); cursor: pointer; transition: all .15s; }
+.ms-check { flex: none; width: 26px; height: 26px; border-radius: 50%; border: 1px solid rgba(140, 160, 200, 0.3); background: transparent; color: #9fb0d4; font-size: var(--hf-f-sm); cursor: pointer; transition: all var(--hf-motion-sm); }
 .ms-check.done { background: #5b7bd8; border-color: #5b7bd8; color: #fff; }
 .ms-step-item .ms-step-text { font-size: var(--hf-f-base); text-align: left; color: #cdd6ec; line-height: 1.6; max-width: none; }
 .ms-step-item .ms-step-text.done { color: #7c86a0; text-decoration: line-through; }
@@ -453,11 +453,11 @@ function weekday(d: string) { return ['日', '一', '二', '三', '四', '五', 
 .ms-bar-row { display: flex; align-items: center; gap: var(--hf-s-sm); font-size: var(--hf-f-xs); color: #aab4cd; }
 .ms-bar-label { flex: none; width: 110px; }
 .ms-bar-track { flex: 1; height: 8px; border-radius: var(--hf-r-pill); background: rgba(120, 140, 200, 0.14); overflow: hidden; }
-.ms-bar-fill { display: block; height: 100%; background: linear-gradient(90deg, #5b7bd8, #8a6cd8); border-radius: var(--hf-r-pill); transition: width .3s; }
+.ms-bar-fill { display: block; height: 100%; background: linear-gradient(90deg, #5b7bd8, #8a6cd8); border-radius: var(--hf-r-pill); transition: width var(--hf-motion-xl); }
 .ms-bar-val { flex: none; width: 92px; text-align: right; color: #7fa8d8; }
 .ms-trend { display: flex; align-items: flex-end; gap: var(--hf-s-xs); height: 100px; }
 .ms-trend-day { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: var(--hf-s-xs); height: 100%; }
-.ms-trend-bar { width: 100%; max-width: 26px; border-radius: var(--hf-r-xs) var(--hf-r-xs) var(--hf-r-hair) var(--hf-r-hair); transition: height .3s; }
+.ms-trend-bar { width: 100%; max-width: 26px; border-radius: var(--hf-r-xs) var(--hf-r-xs) var(--hf-r-hair) var(--hf-r-hair); transition: height var(--hf-motion-xl); }
 .ms-trend-wd { font-size: var(--hf-f-xs); color: #7c86a0; }
 .ms-dash-foot { font-size: var(--hf-f-xs); color: #7fa8d8; border-top: 1px solid rgba(120, 140, 200, 0.14); padding-top: var(--hf-s-md); }
 </style>

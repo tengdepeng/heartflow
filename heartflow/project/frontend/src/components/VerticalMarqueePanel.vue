@@ -177,7 +177,7 @@ function onReset() {
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: background 0.15s ease, color 0.15s ease;
+  transition: background var(--hf-motion-sm) ease, color var(--hf-motion-sm) ease;
 }
 
 .vmq-pause.is-paused { background: rgba(var(--accent-rgb), 0.22); color: var(--text-primary); }
@@ -192,7 +192,7 @@ function onReset() {
 }
 
 .vmq-track {
-  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform calc(var(--hf-motion-2xl) + 100ms) cubic-bezier(0.22, 1, 0.36, 1);
   will-change: transform;
 }
 
@@ -203,7 +203,7 @@ function onReset() {
   height: 44px;
   padding: 0 var(--hf-s-lg);
   opacity: 0.42;
-  transition: opacity 0.4s ease, color 0.4s ease;
+  transition: opacity var(--hf-motion-2xl) ease, color var(--hf-motion-2xl) ease;
 }
 
 .vmq-row.is-active { opacity: 1; }

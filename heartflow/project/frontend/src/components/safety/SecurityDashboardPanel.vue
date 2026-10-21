@@ -271,7 +271,7 @@ function fmtTime(iso: string) {
   display: block;
   height: 100%;
   border-radius: var(--hf-r-xs);
-  transition: width 0.3s ease;
+  transition: width var(--hf-motion-xl) ease;
 }
 .sdp-dist-num {
   flex: 0 0 24px;

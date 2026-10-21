@@ -229,7 +229,7 @@ function priLabel(p: SeasonalRecommendation['priority']): string {
   height: 100%;
   border-radius: var(--hf-r-pill);
   background: linear-gradient(90deg, #8a9a7a, #f0c040);
-  transition: width 0.4s ease;
+  transition: width var(--hf-motion-2xl) ease;
 }
 .sbp-term {
   display: flex;

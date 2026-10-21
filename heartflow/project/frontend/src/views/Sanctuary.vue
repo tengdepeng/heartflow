@@ -697,7 +697,7 @@ onUnmounted(() => {
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.4s ease;
+  transition: all var(--hf-motion-2xl) ease;
   box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
 }
 
@@ -710,7 +710,7 @@ onUnmounted(() => {
 
 .exit-btn-icon {
   font-size: var(--hf-icon-micro);
-  transition: transform 0.3s ease;
+  transition: transform var(--hf-motion-xl) ease;
 }
 
 .exit-btn:hover .exit-btn-icon {
@@ -736,7 +736,7 @@ onUnmounted(() => {
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
-  transition: border-color 0.4s ease, box-shadow 0.4s ease;
+  transition: border-color var(--hf-motion-2xl) ease, box-shadow var(--hf-motion-2xl) ease;
 }
 
 .desktop-overlay-card:hover {
@@ -830,7 +830,7 @@ onUnmounted(() => {
   border: 1px solid var(--border-subtle);
   border-radius: var(--hf-r-sm);
   cursor: pointer;
-  transition: border-color 0.3s ease, background 0.3s ease, color 0.3s ease, transform calc(0.16s / var(--hf-animate-speed, 1)) cubic-bezier(0.22, 1, 0.36, 1);
+  transition: border-color var(--hf-motion-xl) ease, background var(--hf-motion-xl) ease, color var(--hf-motion-xl) ease, transform calc(calc(var(--hf-motion-sm) + 10ms) / var(--hf-animate-speed, 1)) cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .form-seg__item:hover:not(:disabled) {
@@ -890,7 +890,7 @@ onUnmounted(() => {
   background: rgba(var(--accent-rgb), 0.06);
   cursor: pointer;
   padding: 0;
-  transition: all 0.3s ease;
+  transition: all var(--hf-motion-xl) ease;
 }
 
 .doc-toggle--disabled {
@@ -912,7 +912,7 @@ onUnmounted(() => {
   height: 18px;
   border-radius: 50%;
   background: var(--text-secondary);
-  transition: all 0.3s ease;
+  transition: all var(--hf-motion-xl) ease;
 }
 
 .doc-toggle--on .doc-knob {
@@ -951,7 +951,7 @@ onUnmounted(() => {
   background: rgba(13, 10, 8, 0.4);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
-  transition: all 0.4s ease;
+  transition: all var(--hf-motion-2xl) ease;
   cursor: default;
   position: relative;
   overflow: hidden;
@@ -972,7 +972,7 @@ onUnmounted(() => {
     transparent
   );
   opacity: 0;
-  transition: opacity 0.6s ease;
+  transition: opacity var(--hf-motion-3xl) ease;
 }
 
 .stat-item:hover {
@@ -991,7 +991,7 @@ onUnmounted(() => {
   font-weight: 300;
   color: var(--text-secondary);
   letter-spacing: 1px;
-  transition: color 0.4s ease, text-shadow 0.4s ease;
+  transition: color var(--hf-motion-2xl) ease, text-shadow var(--hf-motion-2xl) ease;
 }
 
 .stat-item:hover .stat-value {
@@ -1004,7 +1004,7 @@ onUnmounted(() => {
   color: var(--text-secondary);
   letter-spacing: 1px;
   text-transform: uppercase;
-  transition: color 0.4s ease;
+  transition: color var(--hf-motion-2xl) ease;
 }
 
 .stat-item:hover .stat-label {
@@ -1045,7 +1045,7 @@ onUnmounted(() => {
   box-shadow:
     0 0 15px rgba(var(--accent-rgb), 0.08),
     inset 0 0 20px rgba(var(--accent-rgb), 0.04);
-  transition: transform 0.3s, background 0.6s, box-shadow 0.6s;
+  transition: transform var(--hf-motion-xl), background var(--hf-motion-3xl), box-shadow var(--hf-motion-3xl);
   animation: sanctuary-core 6s ease-in-out infinite;
 }
 
@@ -1263,7 +1263,7 @@ onUnmounted(() => {
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.4s ease;
+  transition: all var(--hf-motion-2xl) ease;
   border-radius: 50%;
   z-index: calc(var(--hf-z-local) - 5);
 }
@@ -1301,7 +1301,7 @@ onUnmounted(() => {
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
-  transition: border-color 0.4s ease, box-shadow 0.4s ease;
+  transition: border-color var(--hf-motion-2xl) ease, box-shadow var(--hf-motion-2xl) ease;
 }
 
 .release-textarea:focus {
@@ -1326,7 +1326,7 @@ onUnmounted(() => {
   cursor: pointer;
   border: 1px solid;
   font-family: inherit;
-  transition: all 0.3s ease;
+  transition: all var(--hf-motion-xl) ease;
 }
 
 .dissolve-btn {
@@ -1490,7 +1490,7 @@ onUnmounted(() => {
   color: var(--text-secondary);
   font-size: var(--hf-f-micro);
   cursor: pointer;
-  transition: all 0.3s;
+  transition: all var(--hf-motion-xl);
   letter-spacing: 1px;
   font-family: inherit;
 
@@ -1557,7 +1557,7 @@ onUnmounted(() => {
   font-size: var(--hf-f-xs);
   cursor: pointer;
   border: 1px solid;
-  transition: all 0.3s;
+  transition: all var(--hf-motion-xl);
   font-family: inherit;
 }
 
@@ -1637,7 +1637,7 @@ onUnmounted(() => {
   padding: var(--hf-s-xs) var(--hf-s-sm);
   border-radius: var(--hf-r-sm);
   background: rgba(10, 8, 6, 0.3);
-  transition: background 0.3s, border-color 0.3s, transform calc(0.16s / var(--hf-animate-speed, 1)) cubic-bezier(0.22, 1, 0.36, 1);
+  transition: background var(--hf-motion-xl), border-color var(--hf-motion-xl), transform calc(calc(var(--hf-motion-sm) + 10ms) / var(--hf-animate-speed, 1)) cubic-bezier(0.22, 1, 0.36, 1);
   border: 0.5px solid transparent;
 }
 
@@ -1675,7 +1675,7 @@ onUnmounted(() => {
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: color 0.3s;
+  transition: color var(--hf-motion-xl);
   padding: 0;
   flex-shrink: 0;
 
@@ -1696,7 +1696,7 @@ onUnmounted(() => {
    过渡动画（原有）
    ================================================================ */
 .note-fade-enter-active {
-  transition: all 0.4s ease-out;
+  transition: all var(--hf-motion-2xl) ease-out;
 }
 
 .note-fade-leave-active {
@@ -1716,7 +1716,7 @@ onUnmounted(() => {
 
 .kept-note-fade-enter-active,
 .kept-note-fade-leave-active {
-  transition: all 0.4s ease;
+  transition: all var(--hf-motion-2xl) ease;
 }
 
 .kept-note-fade-enter-from,
@@ -1727,7 +1727,7 @@ onUnmounted(() => {
 
 .confirm-fade-enter-active,
 .confirm-fade-leave-active {
-  transition: all 0.25s ease;
+  transition: all var(--hf-motion-lg) ease;
 }
 
 .confirm-fade-enter-from,

@@ -379,7 +379,7 @@ function formatDate(iso: string | null): string {
   color: rgba(255, 255, 255, 0.8);
   cursor: pointer;
   font-size: var(--hf-f-base);
-  transition: background 0.2s;
+  transition: background var(--hf-motion-md);
 }
 .cap-btn-new:hover { background: rgba(124, 108, 240, 0.14); }
 
@@ -554,7 +554,7 @@ function formatDate(iso: string | null): string {
   cursor: pointer;
   overflow: hidden;
   aspect-ratio: 1 / 1;
-  transition: border-color 0.15s;
+  transition: border-color var(--hf-motion-sm);
 }
 .cap-photo-chip.selected { border-color: #a07c8c; }
 .cap-photo-chip:hover { border-color: rgba(160, 124, 140, 0.5); }

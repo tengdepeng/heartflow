@@ -256,7 +256,7 @@ onMounted(() => {
 /* 时间带点 */
 .band-dot {
   cursor: pointer;
-  transition: transform 0.15s ease;
+  transition: transform var(--hf-motion-sm) ease;
 }
 
 .band-dot:hover {
@@ -282,7 +282,7 @@ onMounted(() => {
 .corridor-tooltip {
   pointer-events: none;
   opacity: 0;
-  transition: opacity 0.15s ease;
+  transition: opacity var(--hf-motion-sm) ease;
 }
 
 .corridor-tooltip-visible {

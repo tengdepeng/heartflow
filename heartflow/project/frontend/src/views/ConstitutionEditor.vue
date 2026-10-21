@@ -415,7 +415,7 @@ async function handleSave() {
   border-radius: var(--hf-r-md);
   background: rgba(var(--bg-card-rgb), 0.3);
   border: 1px solid var(--border-color);
-  transition: all var(--transition);
+  transition: all var(--hf-motion-md) ease;
 }
 
 .article-card:hover {
@@ -520,7 +520,7 @@ async function handleSave() {
   resize: vertical;
   min-height: 80px;
   line-height: 1.7;
-  transition: border-color var(--transition);
+  transition: border-color var(--hf-motion-md) ease;
   box-sizing: border-box;
 }
 
@@ -541,7 +541,7 @@ async function handleSave() {
   border: 1px solid var(--border-color);
   border-radius: var(--hf-r-md);
   cursor: pointer;
-  transition: all var(--transition);
+  transition: all var(--hf-motion-md) ease;
   font-family: inherit;
   display: inline-flex;
   align-items: center;
@@ -603,7 +603,7 @@ async function handleSave() {
   border: 1px solid rgba(var(--accent-rgb), 0.25);
   border-radius: var(--hf-r-md);
   cursor: pointer;
-  transition: all var(--transition);
+  transition: all var(--hf-motion-md) ease;
   font-family: inherit;
   display: inline-flex;
   align-items: center;
@@ -661,6 +661,6 @@ async function handleSave() {
 .view-entrance .enter-to {
   opacity: 1;
   transform: translateY(0);
-  transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+  transition: opacity calc(var(--hf-motion-2xl) + 100ms) ease-out, transform calc(var(--hf-motion-2xl) + 100ms) ease-out;
 }
 </style>

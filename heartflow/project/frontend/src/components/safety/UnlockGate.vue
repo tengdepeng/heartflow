@@ -168,7 +168,7 @@ async function useDevice() {
   font-size: var(--hf-f-base);
   font-family: inherit;
   outline: none;
-  transition: border-color 0.2s;
+  transition: border-color var(--hf-motion-md);
 }
 
 .unlock-input:focus {
@@ -188,7 +188,7 @@ async function useDevice() {
   font-size: var(--hf-f-base);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 
 .unlock-btn:hover:not(:disabled) {

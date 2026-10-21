@@ -233,7 +233,7 @@ function scoreLevel(level: SafetyScore['level']) {
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: transform 0.12s ease, background 0.2s ease;
+  transition: transform calc(var(--hf-motion-sm) - 30ms) ease, background var(--hf-motion-md) ease;
 }
 .br-btn:hover {
   background: rgba(255, 255, 255, 0.09);

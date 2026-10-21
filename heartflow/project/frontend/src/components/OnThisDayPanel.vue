@@ -181,7 +181,7 @@ function rollRandom(): void {
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .otd-btn:hover { border-color: rgba(var(--accent-rgb), 0.35); }
 .otd-btn.is-active { background: rgba(var(--accent-rgb), 0.14); border-color: var(--accent); }
@@ -196,7 +196,7 @@ function rollRandom(): void {
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .otd-chip:hover { border-color: rgba(var(--accent-rgb), 0.3); }
 .otd-chip.is-active { background: rgba(var(--accent-rgb), 0.12); border-color: var(--accent); color: var(--accent); }
@@ -273,7 +273,7 @@ function rollRandom(): void {
   cursor: pointer;
   line-height: 1;
   padding: 0 var(--hf-s-xxs);
-  transition: color 0.2s;
+  transition: color var(--hf-motion-md);
 }
 .otd-star:hover { color: rgba(var(--accent-rgb), 0.6); }
 .otd-star.is-on { color: #d4b872; }

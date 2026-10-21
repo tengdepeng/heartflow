@@ -193,7 +193,7 @@ function onFinished(payload: { sequenceId: string; minutes: number }) {
   background: var(--card-bg);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   overflow: hidden;
-  transition: border-color 0.25s;
+  transition: border-color var(--hf-motion-lg);
 }
 .msq-item:hover { border-color: rgba(var(--accent-rgb), 0.18); }
 
@@ -261,7 +261,7 @@ function onFinished(payload: { sequenceId: string; minutes: number }) {
   font-family: inherit;
   font-size: var(--hf-f-xs);
   cursor: pointer;
-  transition: background 0.2s, border-color 0.2s;
+  transition: background var(--hf-motion-md), border-color var(--hf-motion-md);
 }
 .msq-start:hover:not(:disabled) { background: rgba(var(--accent-rgb), 0.2); border-color: rgba(var(--accent-rgb), 0.35); }
 .msq-start:disabled { opacity: .4; cursor: not-allowed; }

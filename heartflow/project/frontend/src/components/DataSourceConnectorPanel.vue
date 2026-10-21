@@ -527,7 +527,7 @@ function clearErrors(): void {
   color: inherit;
   font-size: var(--hf-f-xs);
   cursor: pointer;
-  transition: background 0.2s, opacity 0.2s;
+  transition: background var(--hf-motion-md), opacity var(--hf-motion-md);
 }
 
 .dscp-btn:hover:not(:disabled) {

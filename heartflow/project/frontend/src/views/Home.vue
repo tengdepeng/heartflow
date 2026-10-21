@@ -547,7 +547,7 @@ watch(() => timer.isCompleted, (done) => {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
-  transition: opacity 0.4s ease;
+  transition: opacity var(--hf-motion-2xl) ease;
 }
 
 /* 隐藏冗余的进度环与时间大字（时间已由玉珠承载，避免双重显示）；
@@ -598,7 +598,7 @@ watch(() => timer.isCompleted, (done) => {
   font-size: var(--hf-f-xs);
   cursor: pointer;
   backdrop-filter: blur(10px);
-  transition: all var(--transition);
+  transition: all var(--hf-motion-md) ease;
 }
 .immersive-mode.active {
   background: rgba(226, 236, 252, 0.16);
@@ -614,7 +614,7 @@ watch(() => timer.isCompleted, (done) => {
   font-size: var(--hf-f-xs);
   cursor: pointer;
   backdrop-filter: blur(10px);
-  transition: all var(--transition);
+  transition: all var(--hf-motion-md) ease;
 }
 .immersive-enter:hover { background: rgba(255, 255, 255, 0.1); }
 

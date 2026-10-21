@@ -406,7 +406,7 @@ onMounted(() => { loadTalks() })
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 
   min-height: var(--hf-ctrl-mini);
 }
@@ -491,7 +491,7 @@ onMounted(() => { loadTalks() })
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 
   min-height: var(--hf-ctrl-mini);
 }
@@ -523,7 +523,7 @@ onMounted(() => { loadTalks() })
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   cursor: pointer;
   font-family: inherit;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .asm-toolcard:hover {
   background: var(--bg-card);
@@ -562,7 +562,7 @@ onMounted(() => { loadTalks() })
   color: var(--text-medium);
   font-size: var(--hf-f-micro);
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 
   min-height: var(--hf-ctrl-mini);
   min-width: 24px;
@@ -607,7 +607,7 @@ onMounted(() => { loadTalks() })
   font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
   white-space: nowrap;
 }
 .asm-toolcard-add-btn:hover:not(:disabled) {
@@ -640,7 +640,7 @@ onMounted(() => { loadTalks() })
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.3s;
+  transition: all var(--hf-motion-xl);
 }
 
 .asm-mirror-surface:hover {
@@ -739,7 +739,7 @@ section h3 {
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   border-left: 2px solid rgba(var(--accent-rgb), 0.15);
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 
 .asm-room-card:hover {
@@ -847,7 +847,7 @@ section h3 {
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .asm-link-btn:hover {
   background: rgba(var(--accent-rgb), 0.12);
@@ -879,7 +879,7 @@ section h3 {
   outline: none;
   resize: vertical;
   margin-bottom: var(--hf-s-sm);
-  transition: border-color 0.25s;
+  transition: border-color var(--hf-motion-lg);
 }
 
 .asm-talk-input::placeholder {
@@ -899,7 +899,7 @@ section h3 {
   font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 
 .asm-talk-btn:hover:not(:disabled) {

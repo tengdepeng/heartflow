@@ -283,7 +283,7 @@ function pct(r: number): string {
   height: 100%;
   border-radius: var(--hf-r-hair);
   background: rgba(var(--accent-rgb), 0.35);
-  transition: width 0.4s;
+  transition: width var(--hf-motion-2xl);
 }
 
 .nap-bar-count { flex: 0 0 24px; text-align: right; }
@@ -334,7 +334,7 @@ function pct(r: number): string {
 .nap-grade-dot { width: 8px; height: 8px; border-radius: 50%; }
 .nap-grade-name { flex: 0 0 32px; }
 .nap-grade-bar { flex: 1; height: 6px; border-radius: var(--hf-r-hair); background: rgba(var(--accent-rgb), 0.08); overflow: hidden; }
-.nap-grade-bar i { display: block; height: 100%; border-radius: var(--hf-r-hair); background: rgba(var(--accent-rgb), 0.3); transition: width 0.4s; }
+.nap-grade-bar i { display: block; height: 100%; border-radius: var(--hf-r-hair); background: rgba(var(--accent-rgb), 0.3); transition: width var(--hf-motion-2xl); }
 .nap-grade-count { flex: 0 0 20px; text-align: right; }
 
 /* 需要关注 */
@@ -373,7 +373,7 @@ function pct(r: number): string {
 .nap-health-item-score { font-size: var(--hf-f-sm); font-weight: 600; }
 
 .nap-health-item-bar { height: 5px; border-radius: var(--hf-r-hair); background: rgba(var(--accent-rgb), 0.08); overflow: hidden; }
-.nap-health-item-bar i { display: block; height: 100%; border-radius: var(--hf-r-hair); transition: width 0.4s; }
+.nap-health-item-bar i { display: block; height: 100%; border-radius: var(--hf-r-hair); transition: width var(--hf-motion-2xl); }
 
 .nap-health-suggest {
   display: flex;

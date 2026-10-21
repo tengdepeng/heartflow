@@ -550,7 +550,7 @@ section h3 { font-size: var(--hf-f-base); color: var(--amber-text-secondary); ma
   background: var(--amber-card-bg);
   border: 1px solid var(--amber-border);
   cursor: default;
-  transition: all 0.25s;
+  transition: all var(--hf-motion-lg);
 }
 .item-card:hover {
   background: var(--amber-card-hover);
@@ -600,7 +600,7 @@ section h3 { font-size: var(--hf-f-base); color: var(--amber-text-secondary); ma
   font-family: inherit;
   cursor: pointer;
   white-space: nowrap;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 
   min-height: var(--hf-ctrl-mini);
 }
@@ -618,7 +618,7 @@ section h3 { font-size: var(--hf-f-base); color: var(--amber-text-secondary); ma
   border-radius: var(--hf-r-xs);
   cursor: pointer;
   white-space: nowrap;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
   user-select: none;
 
   min-height: var(--hf-ctrl-mini);
@@ -675,7 +675,7 @@ section h3 { font-size: var(--hf-f-base); color: var(--amber-text-secondary); ma
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
   flex-shrink: 0;
 
   min-height: var(--hf-ctrl-mini);
@@ -710,7 +710,7 @@ section h3 { font-size: var(--hf-f-base); color: var(--amber-text-secondary); ma
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .item-card:hover .uf-del { opacity: 1; }
 .uf-del:hover { color: #ff785a; }
@@ -728,7 +728,7 @@ section h3 { font-size: var(--hf-f-base); color: var(--amber-text-secondary); ma
   font-size: var(--hf-f-sm);
   font-family: inherit;
   outline: none;
-  transition: border-color 0.2s;
+  transition: border-color var(--hf-motion-md);
 }
 .uf-input:focus {
   border-color: rgba(var(--accent-rgb), 0.3);
@@ -747,7 +747,7 @@ section h3 { font-size: var(--hf-f-base); color: var(--amber-text-secondary); ma
   font-family: inherit;
   cursor: pointer;
   white-space: nowrap;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .uf-btn:hover {
   background: rgba(var(--accent-rgb), 0.18);
@@ -780,7 +780,7 @@ section h3 { font-size: var(--hf-f-base); color: var(--amber-text-secondary); ma
   box-shadow: inset 0 0 18px rgba(232, 211, 162, 0.06);
   opacity: 0.62;
   transform: rotate(-0.4deg);
-  transition: all 0.3s;
+  transition: all var(--hf-motion-xl);
 }
 .light-dot:nth-child(even) { transform: rotate(0.5deg); }
 .light-dot:hover {
@@ -815,7 +815,7 @@ section h3 { font-size: var(--hf-f-base); color: var(--amber-text-secondary); ma
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 
   min-height: var(--hf-ctrl-mini);
   min-height: var(--hf-ctrl-mini);
@@ -860,7 +860,7 @@ section h3 { font-size: var(--hf-f-base); color: var(--amber-text-secondary); ma
   font-family: inherit;
   outline: none;
   min-width: 0;
-  transition: border-color 0.2s;
+  transition: border-color var(--hf-motion-md);
 }
 .uf-place-input:focus {
   border-color: rgba(var(--accent-rgb), 0.3);
@@ -877,7 +877,7 @@ section h3 { font-size: var(--hf-f-base); color: var(--amber-text-secondary); ma
   font-family: inherit;
   cursor: pointer;
   white-space: nowrap;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .uf-place-btn:hover { background: rgba(var(--accent-rgb), 0.18); border-color: rgba(var(--accent-rgb), 0.35); }
 

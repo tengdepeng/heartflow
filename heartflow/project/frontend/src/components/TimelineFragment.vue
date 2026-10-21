@@ -274,7 +274,7 @@ function formatTimeShort(iso?: string | null): string {
   gap: var(--hf-s-md);
   padding: var(--hf-s-sm) 0;
   cursor: pointer;
-  transition: background 0.2s;
+  transition: background var(--hf-motion-md);
   border-radius: var(--hf-r-sm);
   margin: 0 -8px;
   padding-left: var(--hf-s-sm);

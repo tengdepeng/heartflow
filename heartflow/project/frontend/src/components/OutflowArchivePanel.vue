@@ -258,7 +258,7 @@ function shortDate(iso: string): string {
 .oap-channel-fill {
   height: 100%;
   border-radius: var(--hf-r-hair);
-  transition: width 0.5s ease;
+  transition: width calc(var(--hf-motion-2xl) + 100ms) ease;
 }
 
 .oap-channel-val {
@@ -303,7 +303,7 @@ function shortDate(iso: string): string {
   border-radius: var(--hf-r-hair) var(--hf-r-hair) 0 0;
   background: linear-gradient(180deg, #c4a0b8, #8a7a6a);
   opacity: 0.85;
-  transition: height 0.4s ease;
+  transition: height var(--hf-motion-2xl) ease;
 }
 
 .oap-rhythm-label {

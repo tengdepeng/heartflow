@@ -440,7 +440,7 @@ function fmtDate(iso: string) {
   height: 100%;
   border-radius: var(--hf-r-hair);
   background: linear-gradient(90deg, #8a9a7a, #e0a96d);
-  transition: width 0.3s;
+  transition: width var(--hf-motion-xl);
 }
 
 .btl-shared {

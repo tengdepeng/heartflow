@@ -761,7 +761,7 @@ function toggleArchive(note: Note) {
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 
   min-height: var(--hf-ctrl-mini);
 }
@@ -786,7 +786,7 @@ function toggleArchive(note: Note) {
   font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 
 .st-btn-new:hover {
@@ -817,7 +817,7 @@ function toggleArchive(note: Note) {
   border-left: 4px solid var(--spine-color, #8b7355);
   padding: var(--hf-s-lg);
   cursor: pointer;
-  transition: all 0.25s;
+  transition: all var(--hf-motion-lg);
   display: flex;
   flex-direction: column;
   gap: var(--hf-s-sm);
@@ -893,7 +893,7 @@ function toggleArchive(note: Note) {
   align-items: center;
   justify-content: center;
   opacity: 0;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 
 .book-card:hover .book-delete,
@@ -926,7 +926,7 @@ function toggleArchive(note: Note) {
   align-items: center;
   justify-content: center;
   opacity: 0;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 
 .book-card:hover .book-archive,
@@ -988,7 +988,7 @@ function toggleArchive(note: Note) {
   font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 
 .st-btn-cancel {
@@ -1042,7 +1042,7 @@ function toggleArchive(note: Note) {
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-md);
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 
   min-height: var(--hf-ctrl-mini);
 }
@@ -1067,7 +1067,7 @@ function toggleArchive(note: Note) {
   font-family: inherit;
   cursor: pointer;
   padding: 0;
-  transition: color 0.2s, transform 0.2s;
+  transition: color var(--hf-motion-md), transform var(--hf-motion-md);
 }
 
 .cloud-tag:hover {
@@ -1099,7 +1099,7 @@ function toggleArchive(note: Note) {
   padding: var(--hf-s-xs) var(--hf-s-md);
   border-radius: var(--hf-r-md);
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 
 .tag-cloud-show:hover {
@@ -1117,7 +1117,7 @@ function toggleArchive(note: Note) {
   font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 
 .st-btn-random:hover {
@@ -1173,7 +1173,7 @@ function toggleArchive(note: Note) {
   font-size: var(--hf-f-md);
   cursor: pointer;
   border-radius: 50%;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 
 .recall-close:hover {
@@ -1258,7 +1258,7 @@ function toggleArchive(note: Note) {
   font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
   background: transparent;
   color: rgba(var(--accent-rgb), 0.45);
@@ -1279,8 +1279,8 @@ function toggleArchive(note: Note) {
   background: rgba(var(--accent-rgb), 0.18);
 }
 
-.modal-enter-active { transition: all 0.2s ease-out; }
-.modal-leave-active { transition: all 0.15s ease-in; }
+.modal-enter-active { transition: all var(--hf-motion-md) ease-out; }
+.modal-leave-active { transition: all var(--hf-motion-sm) ease-in; }
 .modal-enter-from, .modal-leave-to { opacity: 0; }
 
 /* ---- 每日随机回顾（flomo 式偶遇） ---- */
@@ -1327,7 +1327,7 @@ function toggleArchive(note: Note) {
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.25s;
+  transition: all var(--hf-motion-lg);
 }
 
 .serendipity-refresh:hover {
@@ -1350,7 +1350,7 @@ function toggleArchive(note: Note) {
   background: rgba(var(--accent-rgb), 0.03);
   border: 1px solid rgba(var(--accent-rgb), 0.06);
   cursor: pointer;
-  transition: all 0.25s;
+  transition: all var(--hf-motion-lg);
   overflow: hidden;
 }
 

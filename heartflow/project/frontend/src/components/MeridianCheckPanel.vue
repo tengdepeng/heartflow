@@ -142,7 +142,7 @@ function fmtTime(iso: string): string {
   border: 1px solid rgba(196, 106, 90, 0.4);
   background: rgba(196, 106, 90, 0.14); color: #dfa093;
   font-size: var(--hf-f-xs); font-family: inherit; cursor: pointer;
-  transition: background 0.25s, border-color 0.25s;
+  transition: background var(--hf-motion-lg), border-color var(--hf-motion-lg);
 }
 .mc-btn:hover:not(:disabled) { background: rgba(196, 106, 90, 0.24); }
 .mc-btn:disabled { opacity: 0.4; cursor: not-allowed; }

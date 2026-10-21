@@ -200,7 +200,7 @@ function doDownload(): void {
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   font-size: var(--hf-f-xs);
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 
 .mdx-item:hover {
@@ -251,7 +251,7 @@ function doDownload(): void {
   border-radius: var(--hf-r-xs);
   padding: var(--hf-s-xs) var(--hf-s-md);
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 
 .mdx-fmt:hover {
@@ -300,7 +300,7 @@ function doDownload(): void {
   border-radius: var(--hf-r-xs);
   padding: var(--hf-s-xs) var(--hf-s-md);
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 
 .mdx-btn:hover:not(:disabled) {

@@ -112,7 +112,7 @@ function open(id: string) {
   padding: var(--hf-s-xs) var(--hf-s-sm);
   border-radius: var(--hf-r-xs);
   cursor: pointer;
-  transition: background 0.15s, color 0.15s;
+  transition: background var(--hf-motion-sm), color var(--hf-motion-sm);
 }
 
 .bl-item:hover {

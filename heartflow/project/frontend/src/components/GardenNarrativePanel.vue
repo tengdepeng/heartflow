@@ -680,7 +680,7 @@ watch(() => records.value.length, () => regenerate())
   padding: var(--hf-s-xs) var(--hf-s-md);
   font-size: var(--hf-f-xs);
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .gnp-tab.active {
   border-color: #f0c040;
@@ -712,7 +712,7 @@ watch(() => records.value.length, () => regenerate())
   padding: var(--hf-s-xs) var(--hf-s-sm);
   font-size: var(--hf-f-md);
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .gnp-hb-sticker:hover {
   background: rgba(var(--accent-rgb, 212, 165, 116), 0.12);
@@ -764,7 +764,7 @@ watch(() => records.value.length, () => regenerate())
   font-size: var(--hf-f-xs);
   cursor: pointer;
   opacity: 0;
-  transition: opacity 0.15s;
+  transition: opacity var(--hf-motion-sm);
 }
 .gnp-hb-el:hover .gnp-hb-del {
   opacity: 1;

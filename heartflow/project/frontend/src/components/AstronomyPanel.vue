@@ -86,7 +86,7 @@ const eclipses = computed(() => getUpcomingEclipses(now, 3))
 .astro-moon-body { flex: 1; display: flex; flex-direction: column; gap: var(--hf-s-xs); min-width: 0; }
 .astro-moon-label { font-size: var(--hf-f-sm); color: #e8dcc8; }
 .astro-moon-bar { height: 5px; border-radius: var(--hf-r-pill); background: rgba(255, 255, 255, 0.1); overflow: hidden; }
-.astro-moon-fill { display: block; height: 100%; border-radius: var(--hf-r-pill); transition: width 0.4s; }
+.astro-moon-fill { display: block; height: 100%; border-radius: var(--hf-r-pill); transition: width var(--hf-motion-2xl); }
 .astro-moon-sub { font-size: var(--hf-f-xs); opacity: 0.55; }
 
 .astro-block { margin-top: var(--hf-s-md); }

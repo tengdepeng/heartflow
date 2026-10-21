@@ -1018,7 +1018,7 @@ const recentLogs = computed(() =>
   flex-direction: column;
   gap: var(--hf-s-xs);
   text-align: center;
-  transition: background 0.3s, border-color 0.3s;
+  transition: background var(--hf-motion-xl), border-color var(--hf-motion-xl);
 }
 .overview-card:hover {
   background: var(--amber-card-hover);
@@ -1062,7 +1062,7 @@ const recentLogs = computed(() =>
   font-size: var(--hf-f-xs);
   font-family: inherit;
   outline: none;
-  transition: border-color 0.25s;
+  transition: border-color var(--hf-motion-lg);
 }
 .bh-input:focus {
   border-color: rgba(var(--accent-rgb), 0.35);
@@ -1076,7 +1076,7 @@ const recentLogs = computed(() =>
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: background 0.25s, border-color 0.25s;
+  transition: background var(--hf-motion-lg), border-color var(--hf-motion-lg);
 }
 .bh-btn:hover {
   background: rgba(var(--accent-rgb), 0.18);
@@ -1134,7 +1134,7 @@ const recentLogs = computed(() =>
   border-radius: var(--hf-r-lg);
   background: var(--amber-card-bg);
   border: 1px solid var(--amber-border);
-  transition: all 0.3s;
+  transition: all var(--hf-motion-xl);
   display: flex;
   flex-direction: column;
   gap: var(--hf-s-xs);
@@ -1199,7 +1199,7 @@ const recentLogs = computed(() =>
   min-height: 2px;
   border-radius: var(--hf-r-xs) var(--hf-r-xs) 0 0;
   background: linear-gradient(180deg, rgba(var(--accent-rgb), 0.7), rgba(var(--accent-rgb), 0.3));
-  transition: height 0.4s;
+  transition: height var(--hf-motion-2xl);
   position: relative;
   display: flex;
   align-items: flex-start;
@@ -1615,7 +1615,7 @@ const recentLogs = computed(() =>
   color: rgba(var(--accent-rgb), 0.5);
   font-family: inherit;
   cursor: pointer;
-  transition: color 0.2s, border-color 0.2s;
+  transition: color var(--hf-motion-md), border-color var(--hf-motion-md);
 
   min-height: var(--hf-ctrl-mini);
 }
@@ -1764,7 +1764,7 @@ const recentLogs = computed(() =>
   border-radius: var(--hf-r-md);
   background: rgba(var(--accent-rgb), 0.04);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
-  transition: all 0.3s ease;
+  transition: all var(--hf-motion-xl) ease;
 }
 
 .perception-context:hover {
@@ -1800,10 +1800,10 @@ const recentLogs = computed(() =>
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .bel-btn:hover { background: rgba(52, 211, 153, 0.2); }
-.bh-link-fade-enter-active, .bh-link-fade-leave-active { transition: opacity 0.6s ease; }
+.bh-link-fade-enter-active, .bh-link-fade-leave-active { transition: opacity var(--hf-motion-3xl) ease; }
 .bh-link-fade-enter-from, .bh-link-fade-leave-to { opacity: 0; }
 
 .pc-header {

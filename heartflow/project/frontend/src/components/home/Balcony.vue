@@ -374,7 +374,7 @@ onUnmounted(() => {
   font-family: inherit;
   font-size: var(--hf-f-sm);
   line-height: 1.5;
-  transition: border-color 0.3s ease;
+  transition: border-color var(--hf-motion-xl) ease;
 }
 
 .moment-input:focus {
@@ -397,7 +397,7 @@ onUnmounted(() => {
   font-size: var(--hf-f-sm);
   letter-spacing: 1px;
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: all var(--hf-motion-xl) ease;
 }
 
 .moment-add:hover:not(:disabled) {
@@ -421,7 +421,7 @@ onUnmounted(() => {
   border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.02);
   border: 1px solid rgba(184, 208, 232, 0.06);
-  transition: border-color 0.3s ease;
+  transition: border-color var(--hf-motion-xl) ease;
 }
 
 .moment-item:hover {
@@ -463,7 +463,7 @@ onUnmounted(() => {
   font-size: var(--hf-f-md);
   line-height: 1;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all var(--hf-motion-md) ease;
 
   min-height: 24px;
   min-width: 24px;
@@ -530,7 +530,7 @@ onUnmounted(() => {
   background: rgba(0, 0, 0, 0.2);
   color: var(--text-primary);
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: all var(--hf-motion-xl) ease;
   font-family: inherit;
   font-size: var(--hf-f-base);
 }
@@ -555,7 +555,7 @@ onUnmounted(() => {
   font-size: var(--hf-f-sm);
   color: var(--text-secondary);
   letter-spacing: 0.5px;
-  transition: color 0.3s ease;
+  transition: color var(--hf-motion-xl) ease;
 }
 
 .nav-btn:hover .nav-btn-label {

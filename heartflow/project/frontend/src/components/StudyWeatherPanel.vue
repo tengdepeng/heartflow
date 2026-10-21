@@ -283,7 +283,7 @@ function pct(v: number): string {
   height: 100%;
   border-radius: var(--hf-r-pill);
   background: #f0c040;
-  transition: width 0.3s ease;
+  transition: width var(--hf-motion-xl) ease;
 }
 .swp-hbar-fill--breadth {
   background: #8a9a7a;

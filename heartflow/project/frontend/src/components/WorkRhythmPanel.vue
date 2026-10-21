@@ -216,7 +216,7 @@ onMounted(() => worklog.load())
 .wrh-slot-score { font-size: var(--hf-f-sm); font-weight: 600; color: #e8b64c; }
 .wrh-slot-score small { font-size: var(--hf-f-micro); font-weight: 400; opacity: 0.6; margin-left: var(--hf-s-xxs); }
 .wrh-slot-bar { height: 5px; border-radius: var(--hf-r-hair); background: rgba(232, 182, 76, 0.12); overflow: hidden; }
-.wrh-slot-bar i { display: block; height: 100%; background: linear-gradient(90deg, rgba(232, 182, 76, 0.5), #e8b64c); transition: width 0.4s; }
+.wrh-slot-bar i { display: block; height: 100%; background: linear-gradient(90deg, rgba(232, 182, 76, 0.5), #e8b64c); transition: width var(--hf-motion-2xl); }
 .wrh-slot-meta { display: flex; justify-content: space-between; align-items: center; margin-top: var(--hf-s-xs); }
 .wrh-slot-entry { font-size: var(--hf-f-micro); color: rgba(232, 182, 76, 0.4); }
 .wrh-slot-peak { font-size: var(--hf-f-micro); padding: var(--hf-s-xxs) var(--hf-s-xs); border-radius: var(--hf-r-xs); background: rgba(240, 192, 64, 0.2); color: #f0c040; }

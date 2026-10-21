@@ -287,7 +287,7 @@ function submit() {
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: border-color 0.2s, color 0.2s;
+  transition: border-color var(--hf-motion-md), color var(--hf-motion-md);
 }
 .sp-sev.is-on { background: rgba(255, 255, 255, 0.06); font-weight: 600; }
 .sp-submit-row {
@@ -381,7 +381,7 @@ function submit() {
   width: 62%;
   max-width: 18px;
   border-radius: var(--hf-r-hair) var(--hf-r-hair) 0 0;
-  transition: height 0.4s;
+  transition: height var(--hf-motion-2xl);
 }
 .sp-bar-none {
   width: 62%;

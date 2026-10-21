@@ -458,7 +458,7 @@ function remove(id: string) {
   font-family: inherit;
   cursor: pointer;
   white-space: nowrap;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .tg-btn-new:hover {
   background: rgba(var(--accent-rgb), 0.18);
@@ -487,7 +487,7 @@ function remove(id: string) {
   display: flex;
   flex-direction: column;
   gap: var(--hf-s-xs);
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .tg-stat-card:hover {
   border-color: rgba(var(--accent-rgb), 0.15);
@@ -534,7 +534,7 @@ function remove(id: string) {
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   background: rgba(var(--bg-card-rgb), 0.3);
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
   user-select: none;
 }
 .tg-type-chip:hover {
@@ -602,7 +602,7 @@ function remove(id: string) {
   border: 1px solid;
   border-left: 3px solid var(--card-accent, #d4a574);
   background: var(--card-bg);
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .tg-record-card:hover {
   background: rgba(var(--bg-card-rgb), 0.55);
@@ -623,7 +623,7 @@ function remove(id: string) {
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.15s;
+  transition: all var(--hf-motion-sm);
   z-index: calc(var(--hf-z-raised) + 1);
 }
 .tg-record-card:hover .tg-del {
@@ -719,7 +719,7 @@ function remove(id: string) {
   font-family: inherit;
   font-size: var(--hf-f-base);
   outline: none;
-  transition: border-color 0.2s;
+  transition: border-color var(--hf-motion-md);
 }
 .form-input:focus {
   border-color: rgba(var(--accent-rgb), 0.35);
@@ -764,7 +764,7 @@ input[type="number"].duration-input::-webkit-outer-spin-button {
   font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .type-btn:hover {
   color: rgba(232, 213, 192, 0.8);
@@ -794,7 +794,7 @@ input[type="number"].duration-input::-webkit-outer-spin-button {
   color: rgba(var(--accent-rgb), 0.5);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .tg-btn-cancel:hover {
   background: var(--card-bg);
@@ -809,7 +809,7 @@ input[type="number"].duration-input::-webkit-outer-spin-button {
   font-family: inherit;
   font-weight: 500;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .tg-btn-save:hover {
   background: #dcb48a;
@@ -821,10 +821,10 @@ input[type="number"].duration-input::-webkit-outer-spin-button {
 
 /* ===== 弹窗动画 ===== */
 .modal-enter-active {
-  transition: all 0.2s ease-out;
+  transition: all var(--hf-motion-md) ease-out;
 }
 .modal-leave-active {
-  transition: all 0.15s ease-in;
+  transition: all var(--hf-motion-sm) ease-in;
 }
 .modal-enter-from,
 .modal-leave-to {
@@ -840,7 +840,7 @@ input[type="number"].duration-input::-webkit-outer-spin-button {
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   border-left: 3px solid var(--accent);
   background: var(--card-bg);
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .cocoon-card:hover { background: rgba(var(--bg-card-rgb), 0.55); }
 .cocoon-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--hf-s-sm); }
@@ -886,7 +886,7 @@ input[type="number"].duration-input::-webkit-outer-spin-button {
 .dist-icon { font-size: var(--hf-icon-sm); width: 24px; text-align: center; }
 .dist-label { width: 40px; color: rgba(232, 213, 192, 0.7); }
 .dist-bar-track { flex: 1; height: 8px; border-radius: var(--hf-r-xs); background: var(--bg-card); overflow: hidden; }
-.dist-bar-fill { height: 100%; border-radius: var(--hf-r-xs); transition: width 0.3s; }
+.dist-bar-fill { height: 100%; border-radius: var(--hf-r-xs); transition: width var(--hf-motion-xl); }
 .dist-count { width: 24px; text-align: right; font-size: var(--hf-f-xs); font-weight: 600; color: rgba(232, 213, 192, 0.6); }
 :deep(.room-layout){position:relative;z-index: var(--hf-z-raised)}
 </style>

@@ -94,7 +94,7 @@ function toggleEmotion(snap: MeditationSnapshot, t: EmotionType) {
   color: #9ca3af;
   cursor: pointer;
   display: flex; align-items: center; justify-content: center;
-  transition: all 0.15s;
+  transition: all var(--hf-motion-sm);
 }
 .slider-dot.active { background: rgba(99, 102, 241, 0.25); color: #6366f1; border-color: rgba(99,102,241,0.3); }
 .slider-dot.current { background: #6366f1; color: white; border-color: #6366f1; }

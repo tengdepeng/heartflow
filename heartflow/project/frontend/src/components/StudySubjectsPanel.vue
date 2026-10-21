@@ -331,7 +331,7 @@ function onRemoveMaterial(id: string, name: string) {
   gap: 0.15rem;
   opacity: 0.35;
   transform: translateY(-50%);
-  transition: opacity 0.15s ease;
+  transition: opacity var(--hf-motion-sm) ease;
 }
 
 .subj-item-wrap:hover .subj-actions,

@@ -1125,7 +1125,7 @@ function fmt(iso: string) {
 .rw-cat-bar {
   height: 4px; border-radius: var(--hf-r-hair); background: rgba(232,192,96,0.06); overflow: hidden;
 }
-.rw-cat-bar-fill { height: 100%; border-radius: var(--hf-r-hair); transition: width 0.4s ease; }
+.rw-cat-bar-fill { height: 100%; border-radius: var(--hf-r-hair); transition: width var(--hf-motion-2xl) ease; }
 .rw-cat-count { font-size: var(--hf-f-micro); color: rgba(232, 192, 96, 0.5); }
 
 /* ---- Form ---- */
@@ -1159,7 +1159,7 @@ function fmt(iso: string) {
 .rw-type-btn {
   padding: var(--hf-s-xs) var(--hf-s-md); border-radius: var(--hf-r-sm); border: 1px solid rgba(232,192,96,0.1);
   background: transparent; color: rgba(232,192,96,0.3); font-size: var(--hf-f-xs); cursor: pointer;
-  transition: all 0.2s; font-family: inherit;
+  transition: all var(--hf-motion-md); font-family: inherit;
 }
 .rw-type-btn.active {
   background: rgba(232,192,96,0.12); color: var(--rw-accent); border-color: rgba(232,192,96,0.25);
@@ -1169,7 +1169,7 @@ function fmt(iso: string) {
 .rw-form-actions { justify-content: flex-end; gap: var(--hf-s-sm); }
 .rw-btn {
   padding: var(--hf-s-sm) var(--hf-s-lg); border-radius: var(--hf-r-sm); font-size: var(--hf-f-sm); cursor: pointer;
-  border: 1px solid transparent; font-family: inherit; transition: all 0.2s;
+  border: 1px solid transparent; font-family: inherit; transition: all var(--hf-motion-md);
 }
 .rw-btn--primary {
   background: rgba(232,192,96,0.15); color: var(--rw-accent); border-color: rgba(232,192,96,0.25);
@@ -1221,7 +1221,7 @@ function fmt(iso: string) {
 .rw-timeline-btn {
   width: 24px; height: 24px; border-radius: var(--hf-r-xs); border: 1px solid rgba(232,192,96,0.08);
   background: transparent; color: rgba(232, 192, 96, 0.5); font-size: var(--hf-f-xs); cursor: pointer;
-  display: flex; align-items: center; justify-content: center; transition: all 0.2s;
+  display: flex; align-items: center; justify-content: center; transition: all var(--hf-motion-md);
 }
 .rw-timeline-btn:hover { border-color: rgba(232,192,96,0.25); color: var(--rw-accent); }
 .rw-timeline-btn--del:hover { border-color: rgba(200,80,60,0.3); color: #c8503c; }
@@ -1236,7 +1236,7 @@ function fmt(iso: string) {
 .rw-trend-tab {
   padding: var(--hf-s-xs) var(--hf-s-md); border-radius: var(--hf-r-sm); border: 1px solid rgba(232,192,96,0.1);
   background: transparent; color: rgba(232,192,96,0.3); font-size: var(--hf-f-xs); cursor: pointer;
-  transition: all 0.2s; font-family: inherit;
+  transition: all var(--hf-motion-md); font-family: inherit;
 }
 .rw-trend-tab.active {
   background: rgba(232,192,96,0.12); color: var(--rw-accent); border-color: rgba(232,192,96,0.25);
@@ -1253,7 +1253,7 @@ function fmt(iso: string) {
   flex: 1; display: flex; flex-direction: column; align-items: center; gap: var(--hf-s-xs); height: 100%; justify-content: flex-end;
 }
 .rw-trend-bar {
-  width: 100%; max-width: 40px; border-radius: var(--hf-r-xs) var(--hf-r-xs) 0 0; transition: height 0.4s ease; min-height: 4px;
+  width: 100%; max-width: 40px; border-radius: var(--hf-r-xs) var(--hf-r-xs) 0 0; transition: height var(--hf-motion-2xl) ease; min-height: 4px;
 }
 .rw-trend-label { font-size: var(--hf-f-micro); color: rgba(232, 192, 96, 0.5); }
 .rw-trend-value { font-size: var(--hf-f-micro); color: rgba(232,192,96,0.5); }

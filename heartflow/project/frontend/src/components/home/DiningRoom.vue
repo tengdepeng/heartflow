@@ -574,7 +574,7 @@ onMounted(() => {
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.25s ease;
+  transition: all var(--hf-motion-lg) ease;
 }
 
 .today-go-btn:hover {
@@ -598,7 +598,7 @@ onMounted(() => {
   border-radius: var(--hf-r-md);
   background: var(--card-bg);
   border: 1px solid rgba(var(--accent-rgb), 0.06);
-  transition: all 0.25s ease;
+  transition: all var(--hf-motion-lg) ease;
 }
 
 .note-card:hover {
@@ -725,7 +725,7 @@ onMounted(() => {
   font-size: var(--hf-f-base);
   line-height: 1;
   cursor: pointer;
-  transition: color 0.2s ease;
+  transition: color var(--hf-motion-md) ease;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -786,7 +786,7 @@ onMounted(() => {
   font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all var(--hf-motion-md) ease;
 }
 
 .meal-add-row__btn:hover {
@@ -854,7 +854,7 @@ onMounted(() => {
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   background: var(--bg-card);
   cursor: pointer;
-  transition: all 0.25s ease;
+  transition: all var(--hf-motion-lg) ease;
   font-family: inherit;
 }
 

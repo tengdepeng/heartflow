@@ -56,7 +56,7 @@ function clear() {
   border: 1px solid var(--border-color);
   border-radius: var(--radius-md);
   background: var(--bg-surface);
-  transition: border-color calc(0.3s / var(--hf-animate-speed, 1)) ease;
+  transition: border-color calc(var(--hf-motion-xl) / var(--hf-animate-speed, 1)) ease;
 }
 .hf-search:focus-within {
   border-color: var(--accent-dim);

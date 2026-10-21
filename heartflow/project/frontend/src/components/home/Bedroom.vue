@@ -313,7 +313,7 @@ onMounted(() => {
       rgba(240, 213, 176, 0.06) 0%,
       transparent 60%
     );
-  transition: opacity 0.6s ease;
+  transition: opacity var(--hf-motion-3xl) ease;
 }
 
 .atmos-ceiling-gradient {
@@ -441,7 +441,7 @@ onMounted(() => {
   border-radius: var(--hf-r-md);
   background: rgba(0, 0, 0, 0.2);
   border: 1px solid rgba(240, 213, 176, 0.04);
-  transition: all 0.3s ease;
+  transition: all var(--hf-motion-xl) ease;
 }
 
 .sleep-card:hover {
@@ -497,7 +497,7 @@ onMounted(() => {
   letter-spacing: 0.5px;
   cursor: pointer;
   font-family: inherit;
-  transition: all 0.25s ease;
+  transition: all var(--hf-motion-lg) ease;
 }
 
 .sleep-record-btn:hover {
@@ -563,7 +563,7 @@ onMounted(() => {
   letter-spacing: 0.5px;
   cursor: pointer;
   font-family: inherit;
-  transition: all 0.25s ease;
+  transition: all var(--hf-motion-lg) ease;
 }
 
 .sleep-submit:hover {
@@ -635,7 +635,7 @@ onMounted(() => {
   );
   color: var(--text-primary);
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: all var(--hf-motion-xl) ease;
   font-family: inherit;
   text-align: left;
 }
@@ -684,7 +684,7 @@ onMounted(() => {
 .action-arrow {
   font-size: var(--hf-f-lg);
   color: rgba(240, 213, 176, 0.3);
-  transition: all 0.3s ease;
+  transition: all var(--hf-motion-xl) ease;
   flex-shrink: 0;
 }
 
@@ -748,7 +748,7 @@ onMounted(() => {
     var(--amber-100) 100%
   );
   pointer-events: none;
-  transition: width 0.05s ease;
+  transition: width calc(var(--hf-motion-xs) - 50ms) ease;
 }
 
 .nightlight-slider {
@@ -774,7 +774,7 @@ onMounted(() => {
   border: 2px solid rgba(240, 213, 176, 0.3);
   box-shadow: 0 0 12px rgba(240, 213, 176, 0.2), 0 0 24px rgba(240, 213, 176, 0.1);
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all var(--hf-motion-md) ease;
 }
 
 .nightlight-slider::-webkit-slider-thumb:hover {
@@ -837,7 +837,7 @@ onMounted(() => {
   background: rgba(0, 0, 0, 0.15);
   color: var(--text-primary);
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: all var(--hf-motion-xl) ease;
   font-family: inherit;
 }
 
@@ -861,7 +861,7 @@ onMounted(() => {
   font-size: var(--hf-f-xs);
   color: var(--text-medium);
   letter-spacing: 0.5px;
-  transition: color 0.3s ease;
+  transition: color var(--hf-motion-xl) ease;
 }
 
 .nav-btn:hover .nav-btn-label {

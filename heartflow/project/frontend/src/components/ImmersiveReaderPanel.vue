@@ -943,7 +943,7 @@ onBeforeUnmount(() => {
   background: var(--ird-bg, #f7f5ef);
   color: var(--ird-text, #2f2a24);
   overflow: hidden;
-  transition: background 0.25s, color 0.25s;
+  transition: background var(--hf-motion-lg), color var(--hf-motion-lg);
 }
 
 .ird-panel.is-fullscreen {
@@ -1028,7 +1028,7 @@ onBeforeUnmount(() => {
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 
 .ird-mode.active {
@@ -1046,7 +1046,7 @@ onBeforeUnmount(() => {
   font-size: var(--hf-icon-micro);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 
 .ird-icon-btn:hover {
@@ -1085,7 +1085,7 @@ onBeforeUnmount(() => {
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: transform 0.15s;
+  transition: transform var(--hf-motion-sm);
 }
 
 .ird-theme-swatch:hover {
@@ -1124,7 +1124,7 @@ onBeforeUnmount(() => {
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 
 .ird-step:hover {
@@ -1300,7 +1300,7 @@ onBeforeUnmount(() => {
   color: var(--ird-muted, #8a8375);
   cursor: pointer;
   opacity: 0;
-  transition: opacity 0.2s, background 0.2s, color 0.2s;
+  transition: opacity var(--hf-motion-md), background var(--hf-motion-md), color var(--hf-motion-md);
 }
 
 .ird-hotzone-prev {
@@ -1347,7 +1347,7 @@ onBeforeUnmount(() => {
   padding: var(--hf-s-xs) var(--hf-s-sm);
   border-radius: var(--hf-r-xs);
   cursor: pointer;
-  transition: background 0.2s;
+  transition: background var(--hf-motion-md);
 }
 
 .ird-paragraph:hover {
@@ -1383,7 +1383,7 @@ onBeforeUnmount(() => {
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 
 .ird-annot-badge:hover,
@@ -1408,7 +1408,7 @@ onBeforeUnmount(() => {
   overflow: hidden;
   text-overflow: ellipsis;
   cursor: pointer;
-  transition: background 0.2s;
+  transition: background var(--hf-motion-md);
 }
 
 .ird-thought-bubble:hover {
@@ -1464,7 +1464,7 @@ onBeforeUnmount(() => {
 .ird-progress-fill {
   height: 100%;
   background: var(--ird-accent, #c46a5a);
-  transition: width 0.25s;
+  transition: width var(--hf-motion-lg);
 }
 
 .ird-footer-row {
@@ -1484,7 +1484,7 @@ onBeforeUnmount(() => {
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 
 .ird-nav:hover:not(:disabled) {

@@ -153,7 +153,7 @@ function copy(text: string) {
   font-family: inherit;
   font-size: var(--hf-f-sm);
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .saa-act:hover:not(:disabled) {
   box-shadow: 0 0 12px rgba(var(--accent-rgb), 0.12);
@@ -182,7 +182,7 @@ function copy(text: string) {
   font-family: inherit;
   font-size: var(--hf-f-xs);
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .saa-tone.active {
   background: var(--accent-dim, rgba(var(--accent-rgb), 0.2));

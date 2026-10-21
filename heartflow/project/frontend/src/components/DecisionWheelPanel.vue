@@ -289,7 +289,7 @@ function onRemove(opt: WheelOption) {
   font-weight: 600;
   letter-spacing: 0.08em;
   cursor: pointer;
-  transition: transform 0.12s ease, box-shadow 0.15s ease;
+  transition: transform calc(var(--hf-motion-sm) - 30ms) ease, box-shadow var(--hf-motion-sm) ease;
 }
 
 .dw-spin:hover:not(:disabled) { box-shadow: 0 0 16px rgba(212, 163, 90, 0.45); }
@@ -308,7 +308,7 @@ function onRemove(opt: WheelOption) {
   font-size: var(--hf-f-md);
 }
 
-.dw-pop-enter-active { transition: opacity 0.35s ease, transform 0.35s ease; }
+.dw-pop-enter-active { transition: opacity calc(var(--hf-motion-xl) + 50ms) ease, transform calc(var(--hf-motion-xl) + 50ms) ease; }
 .dw-pop-enter-from { opacity: 0; transform: translateY(6px); }
 
 .dw-manage { margin-top: var(--hf-s-lg); }

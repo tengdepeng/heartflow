@@ -273,7 +273,7 @@ onMounted(() => {
   font-family: inherit;
   letter-spacing: 0.5px;
   cursor: pointer;
-  transition: all 0.25s ease;
+  transition: all var(--hf-motion-lg) ease;
 }
 
 .rrp-btn:hover {
@@ -331,7 +331,7 @@ onMounted(() => {
   background: rgba(0, 0, 0, 0.15);
   border: 1px solid rgba(122, 184, 122, 0.08);
   border-radius: var(--hf-r-sm);
-  transition: all 0.25s ease;
+  transition: all var(--hf-motion-lg) ease;
 }
 
 .rrp-card--off {
@@ -376,7 +376,7 @@ onMounted(() => {
   background: transparent;
   border: 1px solid rgba(216, 232, 216, 0.15);
   color: rgba(216, 232, 216, 0.5);
-  transition: all 0.25s ease;
+  transition: all var(--hf-motion-lg) ease;
 
   min-height: var(--hf-ctrl-mini);
 }

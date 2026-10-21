@@ -260,7 +260,7 @@ onMounted(() => {
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .srp-btn--primary {
   background: rgba(240, 192, 64, 0.12);
@@ -307,7 +307,7 @@ onMounted(() => {
 }
 .srp-mastery-seg {
   height: 100%;
-  transition: width 0.3s;
+  transition: width var(--hf-motion-xl);
 }
 .srp-mastery--low {
   background: #c46a5a;
@@ -360,7 +360,7 @@ onMounted(() => {
   background: rgba(0, 0, 0, 0.25);
   cursor: pointer;
   position: relative;
-  transition: transform 0.3s;
+  transition: transform var(--hf-motion-xl);
 }
 .srp-card.flipped {
   transform: rotateY(180deg);

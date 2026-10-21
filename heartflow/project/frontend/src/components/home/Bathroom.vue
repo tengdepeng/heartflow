@@ -468,7 +468,7 @@ onMounted(() => {
   position: absolute;
   inset: 0;
   z-index: calc(var(--hf-z-raised) + 1);
-  transition: opacity 0.8s ease;
+  transition: opacity calc(var(--hf-motion-3xl) + 200ms) ease;
 }
 
 .mirror-fog--clear {
@@ -522,7 +522,7 @@ onMounted(() => {
   gap: var(--hf-s-sm);
   padding: var(--hf-s-xl);
   opacity: 0;
-  transition: opacity 0.8s ease;
+  transition: opacity calc(var(--hf-motion-3xl) + 200ms) ease;
 }
 
 .mirror-notes--visible {
@@ -575,7 +575,7 @@ onMounted(() => {
   border-radius: var(--hf-r-md);
   background: rgba(0, 0, 0, 0.2);
   border: 1px solid rgba(200, 232, 240, 0.04);
-  transition: all 0.3s ease;
+  transition: all var(--hf-motion-xl) ease;
 }
 
 .relax-item:hover {
@@ -635,7 +635,7 @@ onMounted(() => {
   font-size: var(--hf-f-base);
   line-height: 1;
   cursor: pointer;
-  transition: all 0.25s ease;
+  transition: all var(--hf-motion-lg) ease;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -675,7 +675,7 @@ onMounted(() => {
   font-size: var(--hf-f-xs);
   letter-spacing: 0.5px;
   cursor: pointer;
-  transition: all 0.25s ease;
+  transition: all var(--hf-motion-lg) ease;
   font-family: inherit;
 }
 
@@ -741,7 +741,7 @@ onMounted(() => {
   font-size: var(--hf-f-sm);
   letter-spacing: 0.5px;
   cursor: pointer;
-  transition: all 0.25s ease;
+  transition: all var(--hf-motion-lg) ease;
   font-family: inherit;
 }
 
@@ -795,7 +795,7 @@ onMounted(() => {
   background: rgba(0, 0, 0, 0.2);
   border: 1px solid rgba(200, 232, 240, 0.04);
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: all var(--hf-motion-xl) ease;
   font-family: inherit;
   color: var(--text-disabled);
 }
@@ -830,7 +830,7 @@ onMounted(() => {
 .care-check {
   font-size: var(--hf-f-base);
   color: rgba(200, 232, 240, 0.15);
-  transition: color 0.3s ease;
+  transition: color var(--hf-motion-xl) ease;
 }
 
 .care-card--done .care-check {
@@ -860,7 +860,7 @@ onMounted(() => {
     rgba(200, 232, 240, 0.3) 0%,
     #c8e8f0 100%
   );
-  transition: width 0.4s ease;
+  transition: width var(--hf-motion-2xl) ease;
 }
 
 .care-progress-text {
@@ -887,7 +887,7 @@ onMounted(() => {
   background: rgba(0, 0, 0, 0.2);
   color: var(--text-disabled);
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: all var(--hf-motion-xl) ease;
   font-family: inherit;
   backdrop-filter: blur(8px);
 }
@@ -912,7 +912,7 @@ onMounted(() => {
   font-size: var(--hf-f-base);
   letter-spacing: 1px;
   color: rgba(224, 224, 224, 0.6);
-  transition: color 0.3s ease;
+  transition: color var(--hf-motion-xl) ease;
 }
 
 .nav-btn:hover .nav-btn-label {

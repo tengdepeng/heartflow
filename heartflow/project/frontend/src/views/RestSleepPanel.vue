@@ -373,7 +373,7 @@ onMounted(() => {
   background: var(--card-bg);
   border: 1px solid var(--card-border);
   border-radius: var(--hf-r-sm);
-  transition: all var(--transition);
+  transition: all var(--hf-motion-md) ease;
 }
 
 .sleep-stat-card:hover {
@@ -425,7 +425,7 @@ onMounted(() => {
   color: var(--accent);
   font-size: var(--hf-f-xs);
   cursor: pointer;
-  transition: all var(--transition);
+  transition: all var(--hf-motion-md) ease;
   font-family: inherit;
   letter-spacing: 0.5px;
 }
@@ -467,7 +467,7 @@ onMounted(() => {
   min-height: 4px;
   background: linear-gradient(180deg, var(--accent), rgba(122, 184, 122, 0.3));
   border-radius: var(--hf-r-xs) var(--hf-r-xs) 0 0;
-  transition: height 0.5s ease;
+  transition: height calc(var(--hf-motion-2xl) + 100ms) ease;
 }
 
 .stb-label {
@@ -496,7 +496,7 @@ onMounted(() => {
   background: var(--card-bg);
   border: 1px solid var(--card-border);
   border-radius: var(--hf-r-sm);
-  transition: all var(--transition);
+  transition: all var(--hf-motion-md) ease;
 }
 
 .sleep-suggestion-card:hover {
@@ -531,7 +531,7 @@ onMounted(() => {
   background: var(--card-bg);
   border: 1px solid var(--card-border);
   border-radius: var(--hf-r-sm);
-  transition: all var(--transition);
+  transition: all var(--hf-motion-md) ease;
   animation: rest-card-in 0.4s ease both;
 }
 
@@ -582,7 +582,7 @@ onMounted(() => {
   cursor: pointer;
   padding: var(--hf-s-xxs) var(--hf-s-xs);
   opacity: 0.4;
-  transition: opacity var(--transition);
+  transition: opacity var(--hf-motion-md) ease;
 }
 
 .src-delete:hover {
@@ -602,7 +602,7 @@ onMounted(() => {
   background: var(--card-bg);
   border: 1px solid var(--card-border);
   border-radius: var(--hf-r-sm);
-  transition: all var(--transition);
+  transition: all var(--hf-motion-md) ease;
 }
 
 .sleep-alarm-card--disabled {
@@ -646,7 +646,7 @@ onMounted(() => {
   background: rgba(0, 0, 0, 0.2);
   border: 1px solid var(--card-border);
   color: var(--text-secondary);
-  transition: all var(--transition);
+  transition: all var(--hf-motion-md) ease;
 
   min-height: var(--hf-ctrl-mini);
 }
@@ -751,7 +751,7 @@ onMounted(() => {
   border: 1px solid var(--card-border);
   border-radius: var(--hf-r-xs);
   cursor: pointer;
-  transition: all var(--transition);
+  transition: all var(--hf-motion-md) ease;
 }
 
 .shy-item:hover {

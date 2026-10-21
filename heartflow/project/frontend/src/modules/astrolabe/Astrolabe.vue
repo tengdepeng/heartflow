@@ -394,7 +394,7 @@ watch(() => astrolabe.visibility.value.visible, (visible) => {
   pointer-events: none;
   will-change: transform;
   /* 尺寸连续缩放时轻微缓动，快速拖拽窗口更顺滑（避免突兀跳变） */
-  transition: transform 0.12s ease-out;
+  transition: transform calc(var(--hf-motion-sm) - 30ms) ease-out;
   /* 反缩放：舞台缩小时，文字/图标保持恒定可读（封顶 1.9 避免小屏元素过大） */
   --inv-scale: clamp(1, calc(1 / var(--stage-scale, 1)), 1.9);
   /* 光晕反向放大封顶更低(1.2)，避免小屏世界节点光晕相撞 */
@@ -536,7 +536,7 @@ watch(() => astrolabe.visibility.value.visible, (visible) => {
   justify-content: center;
   backdrop-filter: blur(8px);
   box-shadow: 0 0 18px rgba(var(--accent-rgb), 0.12);
-  transition: all 0.3s ease;
+  transition: all var(--hf-motion-xl) ease;
   animation: fade-in 0.4s ease-out backwards;
 }
 
@@ -574,7 +574,7 @@ watch(() => astrolabe.visibility.value.visible, (visible) => {
   font-family: inherit;
   outline: none;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-  transition: border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+  transition: border-color var(--hf-motion-xl) ease, box-shadow var(--hf-motion-xl) ease, background var(--hf-motion-xl) ease;
 }
 
 .search-input:focus {
@@ -656,7 +656,7 @@ watch(() => astrolabe.visibility.value.visible, (visible) => {
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.3s ease;
+  transition: all var(--hf-motion-xl) ease;
 }
 
 .search-collapse-btn:hover {
@@ -688,7 +688,7 @@ watch(() => astrolabe.visibility.value.visible, (visible) => {
   gap: var(--hf-s-sm);
   padding: var(--hf-s-sm) var(--hf-s-md);
   cursor: pointer;
-  transition: background 0.2s ease;
+  transition: background var(--hf-motion-md) ease;
 }
 
 .search-result-item:hover,
@@ -772,7 +772,7 @@ watch(() => astrolabe.visibility.value.visible, (visible) => {
 .recent-caret {
   font-size: var(--hf-f-micro);
   opacity: 0.5;
-  transition: transform 0.2s ease;
+  transition: transform var(--hf-motion-md) ease;
 }
 
 .recent-caret.collapsed {
@@ -804,7 +804,7 @@ watch(() => astrolabe.visibility.value.visible, (visible) => {
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.3s ease;
+  transition: all var(--hf-motion-xl) ease;
   animation: fade-in 0.5s ease-out backwards;
   animation-delay: 0.18s;
 }
@@ -832,7 +832,7 @@ watch(() => astrolabe.visibility.value.visible, (visible) => {
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: transform 0.3s ease;
+  transition: transform var(--hf-motion-xl) ease;
   animation: fade-in 0.5s ease-out backwards;
   animation-delay: 0.05s;
 }
@@ -939,7 +939,7 @@ watch(() => astrolabe.visibility.value.visible, (visible) => {
   z-index: calc(var(--hf-z-local) - 7);
   pointer-events: auto;
   cursor: pointer;
-  transition: transform 0.3s ease, opacity 0.3s ease;
+  transition: transform var(--hf-motion-xl) ease, opacity var(--hf-motion-xl) ease;
   animation: node-appear 0.5s ease-out backwards;
   animation-delay: var(--node-delay, 0s);
 }
@@ -982,7 +982,7 @@ watch(() => astrolabe.visibility.value.visible, (visible) => {
   /* 错峰呼吸光晕，让星盘在静止时也有生命力 */
   animation: node-breathe 4.2s ease-in-out infinite;
   animation-delay: var(--node-delay, 0s);
-  transition: opacity 0.3s ease;
+  transition: opacity var(--hf-motion-xl) ease;
 }
 
 @keyframes node-breathe {
@@ -1002,7 +1002,7 @@ watch(() => astrolabe.visibility.value.visible, (visible) => {
   font-size: calc(18px * var(--inv-scale, 1));
   filter: drop-shadow(0 0 4px rgba(var(--accent-rgb), 0.15));
   opacity: 0.7;
-  transition: opacity 0.3s ease, filter 0.3s ease;
+  transition: opacity var(--hf-motion-xl) ease, filter var(--hf-motion-xl) ease;
 }
 
 .astrolabe-node:hover .node-icon {
@@ -1021,7 +1021,7 @@ watch(() => astrolabe.visibility.value.visible, (visible) => {
   white-space: nowrap;
   letter-spacing: 0.5px;
   text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
-  transition: color 0.3s ease;
+  transition: color var(--hf-motion-xl) ease;
 }
 
 .astrolabe-node:hover .node-label {
@@ -1058,7 +1058,7 @@ watch(() => astrolabe.visibility.value.visible, (visible) => {
 .node-world .node-label {
   font-size: calc(8px * var(--inv-scale, 1));
   opacity: 0;
-  transition: opacity 0.25s ease;
+  transition: opacity var(--hf-motion-lg) ease;
 }
 
 .astrolabe-node:hover .node-label,
@@ -1170,7 +1170,7 @@ watch(() => astrolabe.visibility.value.visible, (visible) => {
 /* ---- 过渡动画 ---- */
 .astrolabe-fade-enter-active,
 .astrolabe-fade-leave-active {
-  transition: opacity 0.3s ease, backdrop-filter 0.3s ease;
+  transition: opacity var(--hf-motion-xl) ease, backdrop-filter var(--hf-motion-xl) ease;
 }
 
 .astrolabe-fade-enter-from,

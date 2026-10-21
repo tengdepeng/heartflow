@@ -466,7 +466,7 @@ function fmtTime(iso: string) {
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid transparent;
   cursor: pointer;
-  transition: border-color 0.2s, background 0.2s;
+  transition: border-color var(--hf-motion-md), background var(--hf-motion-md);
 }
 
 .brp-item:hover {
@@ -586,7 +586,7 @@ function fmtTime(iso: string) {
   height: 100%;
   border-radius: var(--hf-r-hair);
   background: linear-gradient(90deg, #8a9a7a, #e0a96d);
-  transition: width 0.3s;
+  transition: width var(--hf-motion-xl);
 }
 
 .brp-progress-num {

@@ -629,7 +629,7 @@ header {
   background: var(--bg-card);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
   cursor: pointer;
-  transition: all 0.15s;
+  transition: all var(--hf-motion-sm);
   overflow: hidden;
 }
 .root-card:hover {
@@ -796,7 +796,7 @@ header {
 }
 .tree-node {
   cursor: pointer;
-  transition: r 0.15s, opacity 0.15s;
+  transition: r var(--hf-motion-sm), opacity var(--hf-motion-sm);
 }
 .tree-node:hover {
   r: 8;

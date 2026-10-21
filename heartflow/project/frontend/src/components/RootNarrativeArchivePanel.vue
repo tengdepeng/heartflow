@@ -297,7 +297,7 @@ onMounted(() => {
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.15s;
+  transition: all var(--hf-motion-sm);
 }
 
 .rna-mode--active {
@@ -491,7 +491,7 @@ onMounted(() => {
   min-width: 8px;
   border-radius: var(--hf-r-xs) var(--hf-r-xs) 0 0;
   opacity: 0.75;
-  transition: opacity 0.15s;
+  transition: opacity var(--hf-motion-sm);
 }
 
 .rna-curve-dot:hover {

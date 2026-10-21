@@ -648,7 +648,7 @@ function removeBreak(id: string) {
   border-radius: var(--hf-r-md);
   background: var(--bg-card);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
-  transition: all 0.25s;
+  transition: all var(--hf-motion-lg);
 }
 .overview-card:hover {
   background: rgba(55, 48, 40, 0.7);
@@ -709,7 +709,7 @@ function removeBreak(id: string) {
   font-size: var(--hf-f-xs);
   cursor: pointer;
   font-family: inherit;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .tab:hover {
   color: var(--text-bright);
@@ -750,7 +750,7 @@ section h3 {
   font-size: var(--hf-f-xs);
   cursor: pointer;
   font-family: inherit;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 
   min-height: var(--hf-ctrl-mini);
 }
@@ -797,7 +797,7 @@ section h3 {
   font-size: var(--hf-f-sm);
   font-family: inherit;
   outline: none;
-  transition: border-color 0.2s;
+  transition: border-color var(--hf-motion-md);
 }
 .wh-input:focus { border-color: rgba(var(--accent-rgb), 0.35); }
 .wh-input::placeholder { color: rgba(var(--text-primary-rgb), 0.25); }
@@ -811,7 +811,7 @@ section h3 {
   font-size: var(--hf-f-sm);
   font-family: inherit;
   outline: none;
-  transition: border-color 0.2s;
+  transition: border-color var(--hf-motion-md);
 }
 .wh-select:focus { border-color: rgba(var(--accent-rgb), 0.35); }
 
@@ -825,7 +825,7 @@ section h3 {
   font-family: inherit;
   cursor: pointer;
   white-space: nowrap;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .wh-btn:hover {
   background: rgba(var(--accent-rgb), 0.15);
@@ -845,7 +845,7 @@ section h3 {
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 *:hover > .wh-del { opacity: 1; }
 .wh-del:hover { color: #e06c6c; }
@@ -866,7 +866,7 @@ section h3 {
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   margin-bottom: var(--hf-s-xs);
   font-size: var(--hf-f-sm);
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .mark-card:hover,
 .val-card:hover,

@@ -249,7 +249,7 @@ const scoreRing = computed(() => {
 .csp-tag { font-size: var(--hf-f-xs); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-md); background: rgba(var(--accent-rgb), 0.12); color: #e0b88a; white-space: nowrap; }
 
 .csp-scenarios { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--hf-s-sm); }
-.csp-scenario { display: flex; align-items: flex-start; gap: var(--hf-s-sm); padding: var(--hf-s-md); border-radius: var(--hf-r-md); border: 1px solid var(--border, rgba(255,255,255,0.08)); background: rgba(255,255,255,0.02); color: inherit; text-align: left; cursor: pointer; transition: all 0.25s ease; font-family: inherit; }
+.csp-scenario { display: flex; align-items: flex-start; gap: var(--hf-s-sm); padding: var(--hf-s-md); border-radius: var(--hf-r-md); border: 1px solid var(--border, rgba(255,255,255,0.08)); background: rgba(255,255,255,0.02); color: inherit; text-align: left; cursor: pointer; transition: all var(--hf-motion-lg) ease; font-family: inherit; }
 .csp-scenario:hover { background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.16); transform: translateY(-2px); }
 .csp-scenario.active { border-color: var(--scn-color, #8a9a7a); background: rgba(var(--accent-rgb), 0.1); }
 .csp-scn-icon { font-size: var(--hf-icon-md); flex-shrink: 0; }

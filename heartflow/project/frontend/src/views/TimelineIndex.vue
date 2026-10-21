@@ -364,7 +364,7 @@ function percentage(count: number, total: number): number {
   background: var(--bg-card);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   cursor: pointer;
-  transition: all 0.25s;
+  transition: all var(--hf-motion-lg);
   min-width: 120px;
 }
 
@@ -524,9 +524,9 @@ function percentage(count: number, total: number): number {
   color: rgba(var(--accent-rgb), 0.35);
 }
 
-.gov-active .ti-gov-num { color: var(--green); }
+.gov-active .ti-gov-num { color: var(--success); }
 .gov-archived .ti-gov-num { color: var(--accent); }
-.gov-released .ti-gov-num { color: var(--yellow); }
+.gov-released .ti-gov-num { color: var(--warning); }
 .gov-deleted .ti-gov-num { color: rgba(var(--accent-rgb), 0.3); }
 
 /* ---- 缓存信息 ---- */
@@ -565,7 +565,7 @@ function percentage(count: number, total: number): number {
   color: rgba(var(--accent-rgb), 0.6);
   font-size: var(--hf-f-xs);
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 
 .ti-query-btn:hover {
@@ -642,7 +642,7 @@ function percentage(count: number, total: number): number {
   color: rgba(var(--accent-rgb), 0.5);
   font-size: var(--hf-f-xs);
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 
 .ti-maintain-btn:hover:not(:disabled) {
@@ -664,11 +664,11 @@ function percentage(count: number, total: number): number {
 
 .ti-maintain-msg.success {
   background: rgba(52, 211, 153, 0.08);
-  color: var(--green);
+  color: var(--success);
 }
 
 .ti-maintain-msg.error {
   background: rgba(239, 68, 68, 0.08);
-  color: var(--red);
+  color: var(--error);
 }
 </style>

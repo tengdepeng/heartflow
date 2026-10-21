@@ -171,7 +171,7 @@ function addToGuzidian(): void {
   font-size: var(--hf-f-md);
   line-height: 1;
   cursor: pointer;
-  transition: all 0.15s;
+  transition: all var(--hf-motion-sm);
 }
 
 .rwp-close:hover {
@@ -289,7 +289,7 @@ function addToGuzidian(): void {
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 
 .rwp-add:hover:not(:disabled) {

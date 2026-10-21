@@ -497,7 +497,7 @@ function importAll(e: Event) {
   font-size: var(--hf-f-sm);
   font-family: inherit;
   outline: none;
-  transition: border-color 0.25s;
+  transition: border-color var(--hf-motion-lg);
   box-sizing: border-box;
 }
 .gw-input:focus { border-color: rgba(var(--accent-rgb), 0.25); }
@@ -514,7 +514,7 @@ function importAll(e: Event) {
   font-family: inherit;
   cursor: pointer;
   white-space: nowrap;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .gw-btn:hover {
   background: rgba(var(--accent-rgb), 0.18);
@@ -535,7 +535,7 @@ function importAll(e: Event) {
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.15s;
+  transition: all var(--hf-motion-sm);
   flex-shrink: 0;
 }
 .gw-seed-card:hover .gw-del,
@@ -569,7 +569,7 @@ function importAll(e: Event) {
   background: var(--bg-card);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
   border-left: 3px solid rgba(var(--accent-rgb), 0.35);
-  transition: all 0.25s;
+  transition: all var(--hf-motion-lg);
 }
 .gw-plant.stage-bloom { border-left-color: #f9a8d4; box-shadow: 0 0 14px rgba(249, 168, 212, 0.1); }
 .gw-plant.stage-dormant { border-left-color: var(--text-secondary); opacity: 0.7; }
@@ -600,7 +600,7 @@ function importAll(e: Event) {
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 
   min-height: var(--hf-ctrl-mini);
 }
@@ -640,7 +640,7 @@ function importAll(e: Event) {
   cursor: pointer;
   font-size: var(--hf-f-sm);
   color: var(--text-high);
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .gw-seed-card:hover {
   background: rgba(55, 48, 40, 0.6);
@@ -667,7 +667,7 @@ function importAll(e: Event) {
   cursor: pointer;
   overflow: hidden;
 }
-.gw-habit-bar { height: 100%; border-radius: var(--hf-r-xs); background: var(--accent); transition: width 0.3s; }
+.gw-habit-bar { height: 100%; border-radius: var(--hf-r-xs); background: var(--accent); transition: width var(--hf-motion-xl); }
 .gw-habit-name { font-size: var(--hf-f-sm); color: var(--text-high); min-width: 80px;
 }
 .gw-habit-streak { font-size: var(--hf-f-xs); font-weight: 600; color: var(--accent); min-width: 30px;
@@ -683,7 +683,7 @@ function importAll(e: Event) {
   font-size: var(--hf-f-xs);
   color: var(--text-secondary);
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .gw-compass-chip:hover {
   color: var(--accent);

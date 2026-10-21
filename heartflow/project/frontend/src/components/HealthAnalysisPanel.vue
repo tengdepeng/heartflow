@@ -281,7 +281,7 @@ function priorityLabel(p: string): string { return PRIORITY_LABEL[p] ?? p }
   border: 1px solid rgba(138, 154, 122, 0.4);
   background: rgba(138, 154, 122, 0.14); color: #c9d8c4;
   font-size: var(--hf-f-xs); font-family: inherit; cursor: pointer;
-  transition: background 0.25s, border-color 0.25s;
+  transition: background var(--hf-motion-lg), border-color var(--hf-motion-lg);
 }
 .ha-btn:hover:not(:disabled) { background: rgba(138, 154, 122, 0.24); }
 .ha-btn:disabled { opacity: 0.4; cursor: not-allowed; }
@@ -312,7 +312,7 @@ function priorityLabel(p: string): string { return PRIORITY_LABEL[p] ?? p }
 .ha-score-label { font-size: var(--hf-f-xs); opacity: 0.7; }
 .ha-score-num { font-size: var(--hf-f-2xl); font-weight: 600; }
 .ha-bar { height: 6px; border-radius: var(--hf-r-hair); background: rgba(255, 255, 255, 0.07); overflow: hidden; }
-.ha-bar-fill { height: 100%; border-radius: var(--hf-r-hair); transition: width 0.5s; }
+.ha-bar-fill { height: 100%; border-radius: var(--hf-r-hair); transition: width calc(var(--hf-motion-2xl) + 100ms); }
 .ha-bar-sm { height: 5px; }
 
 .ha-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: var(--hf-s-md); }

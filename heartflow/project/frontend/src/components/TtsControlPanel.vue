@@ -237,7 +237,7 @@ onBeforeUnmount(() => {
   font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 
 .ttp-btn:hover:not(:disabled) {
@@ -292,7 +292,7 @@ onBeforeUnmount(() => {
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 
   min-height: var(--hf-ctrl-mini);
 }
@@ -332,7 +332,7 @@ onBeforeUnmount(() => {
   height: 100%;
   border-radius: var(--hf-r-hair);
   background: linear-gradient(90deg, rgba(var(--accent-rgb), 0.5), var(--accent));
-  transition: width 0.3s;
+  transition: width var(--hf-motion-xl);
 }
 
 .ttp-sentences {
@@ -351,7 +351,7 @@ onBeforeUnmount(() => {
   font-size: var(--hf-f-sm);
   line-height: 1.6;
   color: rgba(var(--text-primary-rgb), 0.42);
-  transition: color 0.25s, background 0.25s, transform 0.25s;
+  transition: color var(--hf-motion-lg), background var(--hf-motion-lg), transform var(--hf-motion-lg);
 }
 
 .ttp-sentence.is-read {

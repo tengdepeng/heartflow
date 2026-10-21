@@ -132,7 +132,7 @@ const ringDashOffset = computed(() =>
   height: 100%;
   border-radius: var(--hf-r-pill);
   /* 线性进度用 flex 填充（非 transform）避免含其子元素；宽度过渡挂全局调速 */
-  transition: width calc(0.4s / var(--hf-animate-speed, 1)) cubic-bezier(0.22, 1, 0.36, 1);
+  transition: width calc(var(--hf-motion-2xl) / var(--hf-animate-speed, 1)) cubic-bezier(0.22, 1, 0.36, 1);
   will-change: width;
 }
 /* indeterminate：左右平移动画 */
@@ -169,7 +169,7 @@ const ringDashOffset = computed(() =>
 .hf-ring__fill {
   fill: none;
   /* dashoffset 过渡驱动环形进度；indeterminate 时取消过渡用动画 */
-  transition: stroke-dashoffset calc(0.4s / var(--hf-animate-speed, 1)) cubic-bezier(0.22, 1, 0.36, 1);
+  transition: stroke-dashoffset calc(var(--hf-motion-2xl) / var(--hf-animate-speed, 1)) cubic-bezier(0.22, 1, 0.36, 1);
   will-change: stroke-dashoffset;
 }
 .hf-ring__fill.is-indeterminate {

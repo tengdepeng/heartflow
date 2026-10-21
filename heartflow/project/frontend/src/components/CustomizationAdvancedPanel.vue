@@ -341,7 +341,7 @@ function restoreSnapshot(id: string) {
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.15s;
+  transition: all var(--hf-motion-sm);
 
   min-height: var(--hf-ctrl-mini);
 }

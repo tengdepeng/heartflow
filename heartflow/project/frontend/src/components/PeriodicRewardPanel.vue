@@ -159,7 +159,7 @@ function trendLabel(t: string): string {
   color: rgba(232, 192, 96, 0.35);
   font-size: var(--hf-f-xs);
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
   font-family: inherit;
 }
 .prp-tab.active {

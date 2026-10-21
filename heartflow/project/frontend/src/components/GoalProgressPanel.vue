@@ -345,7 +345,7 @@ const PHASE_META: Record<GoalStatus, { icon: string; label: string; color: strin
   color: #aab6c9;
   font-size: var(--hf-f-xs);
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .gp-tab:hover { border-color: rgba(140, 160, 190, 0.4); }
 .gp-tab--active {
@@ -406,7 +406,7 @@ const PHASE_META: Record<GoalStatus, { icon: string; label: string; color: strin
 .gp-bar-fill {
   height: 100%;
   border-radius: var(--hf-r-xs);
-  transition: width 0.3s;
+  transition: width var(--hf-motion-xl);
 }
 .gp-bar-num {
   width: 24px;
@@ -559,7 +559,7 @@ const PHASE_META: Record<GoalStatus, { icon: string; label: string; color: strin
   color: #aab6c9;
   font-size: var(--hf-f-xs);
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .gp-chip:hover { border-color: rgba(140, 160, 190, 0.4); }
 .gp-chip--on {

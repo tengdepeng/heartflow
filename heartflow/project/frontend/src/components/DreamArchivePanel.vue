@@ -123,7 +123,7 @@ const insights = computed(() => dreamInsights(props.dreams, new Date()))
   height: 100%;
   border-radius: var(--hf-r-hair);
   background: linear-gradient(90deg, rgba(var(--accent-rgb), 0.5), var(--accent));
-  transition: width 0.4s;
+  transition: width var(--hf-motion-2xl);
 }
 .drm-mood-count { width: 64px; text-align: right; color: rgba(232, 221, 208, 0.55); flex: none; }
 

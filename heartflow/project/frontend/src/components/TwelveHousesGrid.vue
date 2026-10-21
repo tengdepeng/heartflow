@@ -133,7 +133,7 @@ function rate(id: string, n: number) {
   font-size: var(--hf-f-sm);
   color: rgba(255, 255, 255, 0.15);
   cursor: pointer;
-  transition: color 0.15s;
+  transition: color var(--hf-motion-sm);
 }
 
 .sm-star.on {

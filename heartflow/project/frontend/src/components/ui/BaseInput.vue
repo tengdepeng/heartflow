@@ -64,9 +64,9 @@ function onInput(e: Event) {
   font-family: var(--font-body-zh);
   font-size: var(--hf-f-base, 14px);
   transition:
-    border-color calc(0.18s / var(--hf-animate-speed, 1)) ease,
-    box-shadow calc(0.18s / var(--hf-animate-speed, 1)) ease,
-    background-color calc(0.18s / var(--hf-animate-speed, 1)) ease;
+    border-color calc(calc(var(--hf-motion-md) - 20ms) / var(--hf-animate-speed, 1)) ease,
+    box-shadow calc(calc(var(--hf-motion-md) - 20ms) / var(--hf-animate-speed, 1)) ease,
+    background-color calc(calc(var(--hf-motion-md) - 20ms) / var(--hf-animate-speed, 1)) ease;
 }
 .hf-input::placeholder {
   color: var(--text-dim);

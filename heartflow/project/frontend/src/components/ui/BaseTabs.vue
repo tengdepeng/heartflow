@@ -158,8 +158,8 @@ const indicatorStyle = computed(() => ({
   cursor: pointer;
   white-space: nowrap;
   transition:
-    color calc(0.2s / var(--hf-animate-speed, 1)) ease,
-    background-color calc(0.2s / var(--hf-animate-speed, 1)) ease;
+    color calc(var(--hf-motion-md) / var(--hf-animate-speed, 1)) ease,
+    background-color calc(var(--hf-motion-md) / var(--hf-animate-speed, 1)) ease;
 }
 .hf-tab.is-active {
   color: var(--text-primary);
@@ -197,9 +197,9 @@ const indicatorStyle = computed(() => ({
   transform: translateX(0);
   opacity: 0;
   transition:
-    transform calc(0.32s / var(--hf-animate-speed, 1)) cubic-bezier(0.22, 1, 0.36, 1),
-    width calc(0.32s / var(--hf-animate-speed, 1)) cubic-bezier(0.22, 1, 0.36, 1),
-    opacity calc(0.2s / var(--hf-animate-speed, 1)) ease;
+    transform calc(calc(var(--hf-motion-xl) + 20ms) / var(--hf-animate-speed, 1)) cubic-bezier(0.22, 1, 0.36, 1),
+    width calc(calc(var(--hf-motion-xl) + 20ms) / var(--hf-animate-speed, 1)) cubic-bezier(0.22, 1, 0.36, 1),
+    opacity calc(var(--hf-motion-md) / var(--hf-animate-speed, 1)) ease;
   pointer-events: none;
 }
 .hf-tabs__indicator.is-ready {
@@ -242,10 +242,10 @@ const indicatorStyle = computed(() => ({
 /* 减少动态：指示器瞬跳；颜色过渡保留 */
 @media (prefers-reduced-motion: reduce) {
   .hf-tabs__indicator {
-    transition: opacity 0.15s ease;
+    transition: opacity var(--hf-motion-sm) ease;
   }
   .hf-tab {
-    transition: color 0.15s ease;
+    transition: color var(--hf-motion-sm) ease;
   }
 }
 </style>

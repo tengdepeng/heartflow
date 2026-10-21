@@ -808,7 +808,7 @@ watch(() => [hall.books.value.length, hall.sessions.value.length], emitReadingSi
   font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
   letter-spacing: 0.3px;
 }
 
@@ -848,7 +848,7 @@ watch(() => [hall.books.value.length, hall.sessions.value.length], emitReadingSi
   line-height: 1.6;
   resize: vertical;
   box-sizing: border-box;
-  transition: border-color 0.25s;
+  transition: border-color var(--hf-motion-lg);
 }
 
 .rh-textarea::placeholder {
@@ -876,7 +876,7 @@ watch(() => [hall.books.value.length, hall.sessions.value.length], emitReadingSi
   font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 
 .rh-btn:hover:not(:disabled) {
@@ -898,7 +898,7 @@ watch(() => [hall.books.value.length, hall.sessions.value.length], emitReadingSi
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 
 .text-btn:hover {
@@ -1024,7 +1024,7 @@ watch(() => [hall.books.value.length, hall.sessions.value.length], emitReadingSi
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   background: var(--card-bg);
   border-left: 3px solid var(--ex-mark, rgba(var(--accent-rgb), 0.2));
-  transition: background 0.2s;
+  transition: background var(--hf-motion-md);
 }
 
 .rh-excerpt-card:hover {
@@ -1087,7 +1087,7 @@ watch(() => [hall.books.value.length, hall.sessions.value.length], emitReadingSi
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 
 .rh-mark-chip:hover {
@@ -1121,7 +1121,7 @@ watch(() => [hall.books.value.length, hall.sessions.value.length], emitReadingSi
   border: 2px solid transparent;
   cursor: pointer;
   box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.2);
-  transition: transform 0.15s, border-color 0.15s;
+  transition: transform var(--hf-motion-sm), border-color var(--hf-motion-sm);
 }
 
 .excerpt-mark-swatch:hover {
@@ -1286,7 +1286,7 @@ watch(() => [hall.books.value.length, hall.sessions.value.length], emitReadingSi
   resize: vertical;
   box-sizing: border-box;
   margin-bottom: var(--hf-s-lg);
-  transition: border-color 0.25s;
+  transition: border-color var(--hf-motion-lg);
 }
 
 .dialog-input::placeholder {

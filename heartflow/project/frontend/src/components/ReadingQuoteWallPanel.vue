@@ -110,7 +110,7 @@ function formatTime(iso: string): string {
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   background: rgba(var(--bg-card-rgb), 0.5);
   border-left: 3px solid rgba(var(--accent-rgb), 0.3);
-  transition: background 0.2s, transform 0.15s;
+  transition: background var(--hf-motion-md), transform var(--hf-motion-sm);
 }
 
 .rqw-card:hover {
@@ -160,7 +160,7 @@ function formatTime(iso: string): string {
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 
 .rqw-del:hover {

@@ -155,7 +155,7 @@ refresh()
 .aap-type-icon { width: 20px; text-align: center; }
 .aap-type-label { width: 64px; font-size: var(--hf-f-xs); color: rgba(226, 220, 240, 0.65); }
 .aap-type-bar { flex: 1; height: 7px; border-radius: var(--hf-r-pill); background: var(--bg-card, rgba(255,255,255,0.05)); overflow: hidden; }
-.aap-type-bar i { display: block; height: 100%; border-radius: var(--hf-r-pill); transition: width 0.6s cubic-bezier(0.34, 1.56, 0.64, 1); background: linear-gradient(90deg, hsl(218 48% 58%), hsl(252 48% 55%)); }
+.aap-type-bar i { display: block; height: 100%; border-radius: var(--hf-r-pill); transition: width var(--hf-motion-3xl) cubic-bezier(0.34, 1.56, 0.64, 1); background: linear-gradient(90deg, hsl(218 48% 58%), hsl(252 48% 55%)); }
 .aap-type-count { width: 44px; text-align: right; font-size: var(--hf-f-xs); color: rgba(226, 220, 240, 0.5); }
 
 .aap-pairs { display: flex; flex-direction: column; gap: var(--hf-s-xs); margin-bottom: var(--hf-s-md); }

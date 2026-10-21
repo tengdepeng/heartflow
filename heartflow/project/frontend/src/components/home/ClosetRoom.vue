@@ -502,7 +502,7 @@ function addMemory() {
   position: absolute;
   cursor: pointer;
   transform: translate(-50%, -50%);
-  transition: transform 0.3s ease, opacity 0.3s ease;
+  transition: transform var(--hf-motion-xl) ease, opacity var(--hf-motion-xl) ease;
 }
 
 .memory-point:hover {
@@ -522,7 +522,7 @@ function addMemory() {
   background: var(--point-color, #d4a574);
   position: relative;
   z-index: calc(var(--hf-z-local) - 8);
-  transition: box-shadow 0.3s ease;
+  transition: box-shadow var(--hf-motion-xl) ease;
 }
 
 .memory-point--note .point-core {
@@ -635,7 +635,7 @@ function addMemory() {
   cursor: pointer;
   line-height: 1;
   padding: var(--hf-s-xs);
-  transition: color 0.2s ease;
+  transition: color var(--hf-motion-md) ease;
   font-family: inherit;
 }
 
@@ -703,10 +703,10 @@ function addMemory() {
 /* ---- 弹窗动画 ---- */
 
 .point-expand-enter-active {
-  transition: all 0.3s ease-out;
+  transition: all var(--hf-motion-xl) ease-out;
 }
 .point-expand-leave-active {
-  transition: all 0.2s ease-in;
+  transition: all var(--hf-motion-md) ease-in;
 }
 .point-expand-enter-from {
   opacity: 0;
@@ -722,7 +722,7 @@ function addMemory() {
 }
 
 .point-detail {
-  transition: transform 0.3s ease-out;
+  transition: transform var(--hf-motion-xl) ease-out;
 }
 
 /* ---- 底部导航 ---- */
@@ -751,7 +751,7 @@ function addMemory() {
   font-size: var(--hf-f-xs);
   letter-spacing: 2px;
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: all var(--hf-motion-xl) ease;
   font-family: inherit;
   box-shadow: 0 2px 12px rgba(0, 0, 0, 0.2);
 }
@@ -766,7 +766,7 @@ function addMemory() {
 .add-btn-icon {
   font-size: var(--hf-icon-micro);
   opacity: 0.7;
-  transition: transform 0.3s ease;
+  transition: transform var(--hf-motion-xl) ease;
 }
 
 .add-btn:hover .add-btn-icon {
@@ -788,7 +788,7 @@ function addMemory() {
   font-size: var(--hf-f-xs);
   letter-spacing: 2px;
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: all var(--hf-motion-xl) ease;
   font-family: inherit;
   box-shadow: 0 2px 12px rgba(0, 0, 0, 0.2);
 }
@@ -803,7 +803,7 @@ function addMemory() {
 .nav-btn-icon {
   font-size: var(--hf-icon-micro);
   opacity: 0.5;
-  transition: transform 0.3s ease;
+  transition: transform var(--hf-motion-xl) ease;
 }
 
 .nav-btn:hover .nav-btn-icon {
@@ -884,7 +884,7 @@ function addMemory() {
   font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all var(--hf-motion-md) ease;
 }
 
 .form-cancel {

@@ -380,7 +380,7 @@ function applySuggestion(payload: { prefill: string; type: JournalType }) {
   border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.03);
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .ajp-mood-chip:hover {
   border-color: #f0c040;
@@ -408,7 +408,7 @@ function applySuggestion(payload: { prefill: string; type: JournalType }) {
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
   font-size: var(--hf-f-xs);
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 
   min-height: var(--hf-ctrl-mini);
 }
@@ -430,7 +430,7 @@ function applySuggestion(payload: { prefill: string; type: JournalType }) {
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
   font-size: var(--hf-f-xs);
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
   white-space: nowrap;
 }
 .ajp-btn:hover {

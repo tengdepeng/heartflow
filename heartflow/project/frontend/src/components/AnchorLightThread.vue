@@ -101,7 +101,7 @@ const gradients = computed(() =>
   height: auto;
 }
 .thread-path {
-  transition: stroke-width 0.3s;
+  transition: stroke-width var(--hf-motion-xl);
 }
 .thread-path:hover {
   stroke-width: 3;

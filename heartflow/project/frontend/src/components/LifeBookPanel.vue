@@ -243,7 +243,7 @@ function pct(p: LifeBookPoint, list: LifeBookPoint[]): string {
 .lb-bar-row { display: grid; grid-template-columns: 36px 1fr 28px; align-items: center; gap: var(--hf-s-xs); }
 .lb-bar-label { font-size: var(--hf-f-xs); color: rgba(var(--text-primary-rgb), 0.6); white-space: nowrap; }
 .lb-bar-track { height: 8px; border-radius: var(--hf-r-xs); background: rgba(var(--accent-rgb), 0.1); overflow: hidden; }
-.lb-bar-fill { display: block; height: 100%; border-radius: var(--hf-r-xs); background: linear-gradient(90deg, rgba(var(--accent-rgb), 0.5), var(--accent)); transition: width 0.4s; }
+.lb-bar-fill { display: block; height: 100%; border-radius: var(--hf-r-xs); background: linear-gradient(90deg, rgba(var(--accent-rgb), 0.5), var(--accent)); transition: width var(--hf-motion-2xl); }
 .lb-bar-val { font-size: var(--hf-f-micro); color: rgba(var(--text-primary-rgb), 0.5); text-align: right; }
 .lb-empty { margin: var(--hf-s-xs) 0; font-size: var(--hf-f-xs); color: rgba(var(--text-primary-rgb), 0.35); }
 

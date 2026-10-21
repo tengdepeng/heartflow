@@ -240,7 +240,7 @@ function isFav(id: string): boolean {
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 
 .pcp-fav:hover {
@@ -290,7 +290,7 @@ function isFav(id: string): boolean {
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 
 .pcp-btn:hover:not(:disabled) {
@@ -401,7 +401,7 @@ function isFav(id: string): boolean {
   font-family: inherit;
   text-align: left;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 
 .pcp-result:hover {

@@ -1142,7 +1142,7 @@ function pct(n: number): number {
   font-family: inherit;
   outline: none;
   box-sizing: border-box;
-  transition: border-color 0.25s;
+  transition: border-color var(--hf-motion-lg);
 }
 .search-input:focus { border-color: rgba(var(--accent-rgb), 0.25); }
 .search-input::placeholder { color: var(--text-dim); }
@@ -1166,7 +1166,7 @@ function pct(n: number): number {
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
   letter-spacing: 0.3px;
 }
 .tab-btn:hover {
@@ -1197,7 +1197,7 @@ function pct(n: number): number {
   font-size: var(--hf-f-micro);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.15s;
+  transition: all var(--hf-motion-sm);
 
   min-height: var(--hf-ctrl-mini);
 }
@@ -1232,7 +1232,7 @@ function pct(n: number): number {
   color: var(--accent);
   animation: star-twinkle 3s ease-in-out infinite;
   cursor: pointer;
-  transition: text-shadow 0.3s, transform 0.3s;
+  transition: text-shadow var(--hf-motion-xl), transform var(--hf-motion-xl);
   filter: drop-shadow(0 0 3px rgba(var(--accent-rgb), 0.3));
 }
 .dome-star:hover {
@@ -1271,7 +1271,7 @@ function pct(n: number): number {
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .btn-add-sm:hover {
   background: rgba(55, 48, 40, 0.7);
@@ -1293,7 +1293,7 @@ function pct(n: number): number {
   border-radius: var(--hf-r-md);
   background: var(--bg-card);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
-  transition: all 0.3s ease;
+  transition: all var(--hf-motion-xl) ease;
   position: relative;
   overflow: hidden;
 }
@@ -1304,7 +1304,7 @@ function pct(n: number): number {
   border-radius: var(--hf-r-md);
   background: radial-gradient(ellipse at 30% 50%, rgba(var(--accent-rgb), 0.04), transparent 70%);
   opacity: 0;
-  transition: opacity 0.3s;
+  transition: opacity var(--hf-motion-xl);
 }
 .goal-card:hover {
   background: rgba(55, 48, 40, 0.7);
@@ -1361,7 +1361,7 @@ function pct(n: number): number {
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.15s;
+  transition: all var(--hf-motion-sm);
 }
 .act-btn:hover { opacity: 0.8; background: rgba(var(--accent-rgb), 0.08); }
 .act-btn.del:hover { color: #e07050; }
@@ -1384,7 +1384,7 @@ function pct(n: number): number {
   height: 100%;
   border-radius: var(--hf-r-hair);
   background: var(--accent);
-  transition: width 0.4s ease;
+  transition: width var(--hf-motion-2xl) ease;
 }
 .progress-text {
   font-size: var(--hf-f-micro);
@@ -1417,7 +1417,7 @@ function pct(n: number): number {
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.15s;
+  transition: all var(--hf-motion-sm);
 }
 .goal-card:hover .lp-del { opacity: 1; }
 .lp-del:hover { color: #e07050; }
@@ -1486,7 +1486,7 @@ function pct(n: number): number {
   font-size: var(--hf-f-sm);
   font-family: inherit;
   outline: none;
-  transition: border-color 0.25s;
+  transition: border-color var(--hf-motion-lg);
 }
 .lp-input:focus { border-color: rgba(var(--accent-rgb), 0.25); }
 .lp-btn {
@@ -1499,7 +1499,7 @@ function pct(n: number): number {
   font-family: inherit;
   cursor: pointer;
   white-space: nowrap;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .lp-btn:hover {
   background: rgba(var(--accent-rgb), 0.18);
@@ -1517,7 +1517,7 @@ function pct(n: number): number {
   height: 100%;
   border-radius: var(--hf-r-hair);
   background: linear-gradient(90deg, #c49560, var(--accent));
-  transition: width 0.5s;
+  transition: width calc(var(--hf-motion-2xl) + 100ms);
 }
 .wealth-bar-wrap span {
   font-size: var(--hf-f-xs);
@@ -1563,7 +1563,7 @@ function pct(n: number): number {
   font-family: inherit;
   font-size: var(--hf-f-base);
   outline: none;
-  transition: border-color 0.25s;
+  transition: border-color var(--hf-motion-lg);
 }
 .form-input:focus { border-color: rgba(var(--accent-rgb), 0.25); }
 .form-input::placeholder { color: var(--text-dim); }
@@ -1581,7 +1581,7 @@ function pct(n: number): number {
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.15s;
+  transition: all var(--hf-motion-sm);
 }
 .domain-btn:hover { color: rgba(var(--text-primary-rgb), 0.75); }
 .modal-actions {
@@ -1597,7 +1597,7 @@ function pct(n: number): number {
   color: rgba(var(--text-primary-rgb), 0.45);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.15s;
+  transition: all var(--hf-motion-sm);
 }
 .btn-cancel:hover {
   color: rgba(var(--text-primary-rgb), 0.75);
@@ -1612,7 +1612,7 @@ function pct(n: number): number {
   font-family: inherit;
   cursor: pointer;
   font-weight: 500;
-  transition: background 0.2s;
+  transition: background var(--hf-motion-md);
 }
 .btn-save:hover { background: #c49560; }
 .btn-save:disabled { opacity: 0.35; cursor: not-allowed; }
@@ -1624,7 +1624,7 @@ function pct(n: number): number {
   color: #fff;
   font-family: inherit;
   cursor: pointer;
-  transition: background 0.2s;
+  transition: background var(--hf-motion-md);
 }
 .btn-danger:hover { background: #e07050; }
 
@@ -1640,8 +1640,8 @@ function pct(n: number): number {
 }
 
 /* ---- 弹窗过渡动画 ---- */
-.modal-enter-active { transition: all 0.2s ease-out; }
-.modal-leave-active { transition: all 0.15s ease-in; }
+.modal-enter-active { transition: all var(--hf-motion-md) ease-out; }
+.modal-leave-active { transition: all var(--hf-motion-sm) ease-in; }
 .modal-enter-from,
 .modal-leave-to { opacity: 0; }
 
@@ -1740,7 +1740,7 @@ function pct(n: number): number {
   background: var(--card-bg);
   border: 1px solid rgba(var(--accent-rgb), 0.06);
   margin-bottom: var(--hf-s-xs);
-  transition: all 0.3s ease;
+  transition: all var(--hf-motion-xl) ease;
   position: relative;
   overflow: hidden;
 }
@@ -1751,7 +1751,7 @@ function pct(n: number): number {
   border-radius: var(--hf-r-sm);
   background: radial-gradient(ellipse at 80% 50%, rgba(var(--accent-rgb), 0.03), transparent 60%);
   opacity: 0;
-  transition: opacity 0.3s;
+  transition: opacity var(--hf-motion-xl);
   pointer-events: none;
 }
 .old-dream-card:hover {
@@ -1797,7 +1797,7 @@ function pct(n: number): number {
   cursor: pointer;
   white-space: nowrap;
   flex-shrink: 0;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 
   min-height: var(--hf-ctrl-mini);
 }
@@ -1846,7 +1846,7 @@ function pct(n: number): number {
   font-family: inherit;
   cursor: pointer;
   white-space: nowrap;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .section-add-btn:hover {
   background: rgba(var(--accent-rgb), 0.18);
@@ -1862,7 +1862,7 @@ function pct(n: number): number {
   background: var(--card-bg);
   border: 1px solid rgba(var(--accent-rgb), 0.06);
   overflow: hidden;
-  transition: all 0.3s ease;
+  transition: all var(--hf-motion-xl) ease;
   position: relative;
 }
 .special-plan-card::before {
@@ -1872,7 +1872,7 @@ function pct(n: number): number {
   border-radius: var(--hf-r-md);
   background: radial-gradient(ellipse at 20% 0%, rgba(var(--accent-rgb), 0.04), transparent 60%);
   opacity: 0;
-  transition: opacity 0.3s;
+  transition: opacity var(--hf-motion-xl);
   pointer-events: none;
 }
 .special-plan-card:hover {
@@ -1924,7 +1924,7 @@ function pct(n: number): number {
   height: 100%;
   border-radius: var(--hf-r-hair);
   background: linear-gradient(90deg, var(--accent), #c49560);
-  transition: width 0.4s ease;
+  transition: width var(--hf-motion-2xl) ease;
 }
 .plan-goal-tags {
   display: flex;
@@ -1955,7 +1955,7 @@ function pct(n: number): number {
   gap: var(--hf-s-sm);
   padding: var(--hf-s-xs) var(--hf-s-xs);
   border-radius: var(--hf-r-xs);
-  transition: background 0.15s;
+  transition: background var(--hf-motion-sm);
 }
 .milestone-row:hover {
   background: var(--card-bg);
@@ -1971,7 +1971,7 @@ function pct(n: number): number {
   cursor: pointer;
   flex-shrink: 0;
   color: var(--text-dim);
-  transition: color 0.15s;
+  transition: color var(--hf-motion-sm);
 }
 .ms-check:hover {
   color: var(--accent);
@@ -2004,7 +2004,7 @@ function pct(n: number): number {
   font-size: var(--hf-f-xs);
   font-family: inherit;
   outline: none;
-  transition: border-color 0.2s;
+  transition: border-color var(--hf-motion-md);
 }
 .ms-input:focus {
   border-color: rgba(var(--accent-rgb), 0.2);
@@ -2024,7 +2024,7 @@ function pct(n: number): number {
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.15s;
+  transition: all var(--hf-motion-sm);
 }
 .ms-add-btn:hover {
   background: rgba(var(--accent-rgb), 0.15);
@@ -2050,7 +2050,7 @@ function pct(n: number): number {
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.15s;
+  transition: all var(--hf-motion-sm);
 }
 .plan-delete-btn:hover {
   color: #e07050;
@@ -2083,7 +2083,7 @@ function pct(n: number): number {
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.15s;
+  transition: all var(--hf-motion-sm);
 }
 .goal-pick-btn:hover {
   color: rgba(var(--text-primary-rgb), 0.75);
@@ -2198,7 +2198,7 @@ function pct(n: number): number {
   height: 100%;
   background: var(--accent);
   border-radius: var(--hf-r-hair);
-  transition: width 0.4s ease;
+  transition: width var(--hf-motion-2xl) ease;
 }
 .salience-score {
   flex: 0 0 28px;

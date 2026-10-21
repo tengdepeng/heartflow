@@ -221,7 +221,7 @@ function edgeLabel(from: GoalStatus, to: GoalStatus): string {
 .gsm-pick { margin-bottom: var(--hf-s-md); }
 .gsm-pick-label { font-size: var(--hf-f-xs); color: rgba(232, 221, 208, 0.6); }
 .gsm-pick-list { display: flex; flex-wrap: wrap; gap: var(--hf-s-sm); margin-top: var(--hf-s-sm); }
-.gsm-pick-btn { display: inline-flex; align-items: center; gap: var(--hf-s-sm); padding: var(--hf-s-sm) var(--hf-s-md); border-radius: var(--hf-r-md); border: 1px solid rgba(255, 255, 255, 0.08); background: rgba(255, 255, 255, 0.02); color: rgba(232, 221, 208, 0.85); font-size: var(--hf-f-xs); cursor: pointer; transition: all 0.2s; }
+.gsm-pick-btn { display: inline-flex; align-items: center; gap: var(--hf-s-sm); padding: var(--hf-s-sm) var(--hf-s-md); border-radius: var(--hf-r-md); border: 1px solid rgba(255, 255, 255, 0.08); background: rgba(255, 255, 255, 0.02); color: rgba(232, 221, 208, 0.85); font-size: var(--hf-f-xs); cursor: pointer; transition: all var(--hf-motion-md); }
 .gsm-pick-btn:hover { border-color: var(--gsm-accent); }
 .gsm-pick-btn--active { border-color: var(--gsm-accent); }
 .gsm-pick-dot { width: 7px; height: 7px; border-radius: 50%; }
@@ -268,7 +268,7 @@ function edgeLabel(from: GoalStatus, to: GoalStatus): string {
 .gsm-focus-title { font-size: var(--hf-f-xs); font-weight: 600; color: rgba(232, 221, 208, 0.85); margin-bottom: var(--hf-s-sm); display: flex; align-items: center; gap: var(--hf-s-sm); }
 .gsm-focus-hint { font-weight: 400; color: rgba(232, 221, 208, 0.45); font-size: var(--hf-f-xs); }
 .gsm-focus-list { display: flex; flex-direction: column; gap: var(--hf-s-xs); }
-.gsm-focus-item { display: flex; align-items: center; gap: var(--hf-s-sm); padding: var(--hf-s-sm) var(--hf-s-md); border-radius: var(--hf-r-md); border: 1px solid rgba(255, 255, 255, 0.07); background: rgba(255, 255, 255, 0.02); cursor: pointer; text-align: left; transition: border-color 0.2s; }
+.gsm-focus-item { display: flex; align-items: center; gap: var(--hf-s-sm); padding: var(--hf-s-sm) var(--hf-s-md); border-radius: var(--hf-r-md); border: 1px solid rgba(255, 255, 255, 0.07); background: rgba(255, 255, 255, 0.02); cursor: pointer; text-align: left; transition: border-color var(--hf-motion-md); }
 .gsm-focus-item:hover { border-color: var(--gsm-accent); }
 .gsm-focus-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
 .gsm-focus-text { display: flex; flex-direction: column; min-width: 0; flex: 1; }

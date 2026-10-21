@@ -258,7 +258,7 @@ function levelLabel(level: string): string {
 .tmp-heat-fill {
   height: 100%;
   border-radius: var(--hf-r-xs);
-  transition: width 0.3s;
+  transition: width var(--hf-motion-xl);
 }
 .tmp-heat-count {
   width: 60px;

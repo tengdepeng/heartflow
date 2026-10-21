@@ -1207,7 +1207,7 @@ function savePerson() {
   flex-direction: column;
   gap: var(--hf-s-xs);
   text-align: left;
-  transition: all 0.25s ease;
+  transition: all var(--hf-motion-lg) ease;
 }
 
 .overview-card:hover {
@@ -1254,7 +1254,7 @@ function savePerson() {
   font-weight: 500;
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
   letter-spacing: 1px;
 }
 
@@ -1367,7 +1367,7 @@ function savePerson() {
   font-family: inherit;
   text-align: left;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all var(--hf-motion-md) ease;
 }
 
 .ro-item:hover {
@@ -1515,7 +1515,7 @@ function savePerson() {
   border: 1px solid var(--conn-color, rgba(var(--accent-rgb), 0.2));
   background: var(--card-bg);
   cursor: pointer;
-  transition: all 0.25s ease;
+  transition: all var(--hf-motion-lg) ease;
 }
 
 .net-node:hover {
@@ -1559,7 +1559,7 @@ function savePerson() {
   border: 1px solid;
   background: rgba(var(--bg-card-rgb), 0.35);
   cursor: pointer;
-  transition: all 0.25s ease;
+  transition: all var(--hf-motion-lg) ease;
 }
 
 .person-card:hover {
@@ -1714,7 +1714,7 @@ function savePerson() {
   color: var(--text-dim);
   font-size: var(--hf-f-micro);
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 
 .card-prompt-toggle:hover {
@@ -1805,7 +1805,7 @@ function savePerson() {
   color: rgba(var(--text-primary-rgb), 0.15);
   cursor: pointer;
   opacity: 0;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
   font-size: var(--hf-f-base);
   display: flex;
   align-items: center;
@@ -1916,7 +1916,7 @@ function savePerson() {
   font-family: inherit;
   font-size: var(--hf-f-base);
   outline: none;
-  transition: border-color 0.2s;
+  transition: border-color var(--hf-motion-md);
 }
 
 .form-input:focus,
@@ -1948,7 +1948,7 @@ function savePerson() {
   font-size: var(--hf-f-xs);
   cursor: pointer;
   font-family: inherit;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 
 .rel-btn:hover {
@@ -2010,7 +2010,7 @@ function savePerson() {
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 
 .cadence-btn:hover {
@@ -2067,7 +2067,7 @@ function savePerson() {
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 
 .circle-preset:hover {
@@ -2099,7 +2099,7 @@ function savePerson() {
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 
 .circle-add:hover {
@@ -2143,7 +2143,7 @@ function savePerson() {
   font-family: inherit;
   font-size: var(--hf-f-sm);
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 
 .btn-cancel:hover {
@@ -2161,7 +2161,7 @@ function savePerson() {
   font-size: var(--hf-f-sm);
   font-weight: 500;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 
 .btn-save:hover {
@@ -2177,11 +2177,11 @@ function savePerson() {
    过渡动画
    ============================================================ */
 .modal-enter-active {
-  transition: all 0.2s ease-out;
+  transition: all var(--hf-motion-md) ease-out;
 }
 
 .modal-leave-active {
-  transition: all 0.15s ease-in;
+  transition: all var(--hf-motion-sm) ease-in;
 }
 
 .modal-enter-from,
@@ -2217,7 +2217,7 @@ function savePerson() {
   font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.25s ease;
+  transition: all var(--hf-motion-lg) ease;
   letter-spacing: 0.5px;
 }
 
@@ -2321,7 +2321,7 @@ function savePerson() {
   border-radius: var(--hf-r-lg);
   background: rgba(var(--bg-card-rgb), 0.35);
   border: 1px solid;
-  transition: all 0.25s ease;
+  transition: all var(--hf-motion-lg) ease;
 }
 
 .ms-card:hover {
@@ -2459,7 +2459,7 @@ function savePerson() {
   font-family: inherit;
   font-size: var(--hf-f-sm);
   outline: none;
-  transition: border-color 0.2s;
+  transition: border-color var(--hf-motion-md);
 }
 
 .ms-input:focus,
@@ -2491,7 +2491,7 @@ function savePerson() {
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 
 .ms-reason-btn:hover {
@@ -2515,7 +2515,7 @@ function savePerson() {
   font-size: var(--hf-f-base);
   font-weight: 500;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
   letter-spacing: 1px;
 }
 
@@ -2568,7 +2568,7 @@ function savePerson() {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-   padding: var(--hf-s-xs) var(--hf-s-sm); border-radius: var(--hf-r-xs); border: 1px solid rgba(var(--accent-rgb), 0.08); background: transparent; color: var(--text-dim); font-size: var(--hf-f-xs); font-family: inherit; cursor: pointer; transition: all 0.2s; 
+   padding: var(--hf-s-xs) var(--hf-s-sm); border-radius: var(--hf-r-xs); border: 1px solid rgba(var(--accent-rgb), 0.08); background: transparent; color: var(--text-dim); font-size: var(--hf-f-xs); font-family: inherit; cursor: pointer; transition: all var(--hf-motion-md); 
   min-height: var(--hf-ctrl-mini);
 }
 .rh-rel-filter:hover { border-color: rgba(var(--accent-rgb), 0.2); color: rgba(var(--text-primary-rgb), 0.6); }
@@ -2588,7 +2588,7 @@ function savePerson() {
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
   min-height: var(--hf-ctrl-mini);
 }
 .rh-circle-filter:hover { border-color: rgba(var(--accent-rgb), 0.2); color: rgba(var(--text-primary-rgb), 0.6); }
@@ -2646,7 +2646,7 @@ function savePerson() {
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
   min-height: var(--hf-ctrl-mini);
 }
 .rd-merge:hover { background: rgba(var(--accent-rgb), 0.12); }
@@ -2722,7 +2722,7 @@ function savePerson() {
   letter-spacing: 1px;
   cursor: pointer;
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
-  transition: transform 0.2s, box-shadow 0.2s;
+  transition: transform var(--hf-motion-md), box-shadow var(--hf-motion-md);
 }
 
 .ql-fab:hover {
@@ -2776,7 +2776,7 @@ function savePerson() {
   font-family: inherit;
   font-size: var(--hf-f-xs);
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 
 .ql-person:hover {
@@ -2832,7 +2832,7 @@ function savePerson() {
   font-family: inherit;
   font-size: var(--hf-f-xs);
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 
 .ql-kind:hover {
@@ -2855,7 +2855,7 @@ function savePerson() {
   font-size: var(--hf-f-sm);
   outline: none;
   resize: vertical;
-  transition: border-color 0.2s;
+  transition: border-color var(--hf-motion-md);
 }
 
 .ql-summary:focus {

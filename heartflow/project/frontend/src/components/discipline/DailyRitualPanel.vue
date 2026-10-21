@@ -217,7 +217,7 @@ function formatDate(dateStr: string): string {
   font-size: 0.75rem;
   font-weight: 600;
   cursor: pointer;
-  transition: background 0.2s;
+  transition: background var(--hf-motion-md);
   white-space: nowrap;
 }
 .drp-plan-btn:hover { background: rgba(var(--accent-rgb, 212, 165, 116), 0.14); }
@@ -257,7 +257,7 @@ function formatDate(dateStr: string): string {
   padding: 0.35rem 0.85rem; border-radius: var(--hf-r-sm); cursor: pointer;
   border: 1px solid var(--accent, #d4a574); background: transparent;
   color: var(--accent, #d4a574); font-size: 0.8rem; font-weight: 600;
-  transition: all 0.2s; white-space: nowrap;
+  transition: all var(--hf-motion-md); white-space: nowrap;
 }
 .drp-add-btn:hover { background: rgba(var(--accent-rgb, 212, 165, 116), 0.16); }
 
@@ -274,7 +274,7 @@ function formatDate(dateStr: string): string {
   padding: 0.95rem; border-radius: var(--hf-r-md);
   background: var(--bg-surface, rgba(255, 255, 255, 0.03));
   border: 1px solid var(--border, #334155);
-  transition: all 0.25s;
+  transition: all var(--hf-motion-lg);
 }
 .drp-ritual-card.done-today {
   border-color: rgba(16, 185, 129, 0.35);
@@ -310,7 +310,7 @@ function formatDate(dateStr: string): string {
   padding: 0.4rem 0.9rem; border-radius: var(--hf-r-sm); cursor: pointer;
   border: 1px solid var(--accent, #d4a574); background: transparent;
   color: var(--accent, #d4a574); font-size: 0.82rem; font-weight: 600;
-  transition: all 0.2s; white-space: nowrap;
+  transition: all var(--hf-motion-md); white-space: nowrap;
 }
 .drp-done-btn:hover:not(:disabled) { background: rgba(var(--accent-rgb, 212, 165, 116), 0.16); }
 .drp-done-btn.done {

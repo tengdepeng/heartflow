@@ -554,7 +554,7 @@ function truncateContent(text: string, maxLen: number): string {
 .stat-fill {
   height: 100%;
   border-radius: var(--hf-r-hair);
-  transition: width 0.4s ease;
+  transition: width var(--hf-motion-2xl) ease;
 }
 
 .fill-note { background: #6b9fc4; }
@@ -643,7 +643,7 @@ function truncateContent(text: string, maxLen: number): string {
   font-size: 0.8rem;
   padding: var(--hf-s-xs) var(--hf-s-sm);
   cursor: pointer;
-  transition: background 0.2s;
+  transition: background var(--hf-motion-md);
 }
 
 .st-btn-export:hover {
@@ -688,7 +688,7 @@ function truncateContent(text: string, maxLen: number): string {
   border-radius: var(--hf-r-sm);
   padding: var(--hf-s-md) var(--hf-s-md);
   cursor: pointer;
-  transition: border-color 0.2s, background 0.2s;
+  transition: border-color var(--hf-motion-md), background var(--hf-motion-md);
 }
 
 .record-card:hover {
@@ -716,7 +716,7 @@ function truncateContent(text: string, maxLen: number): string {
   height: 16px;
   border: 2px solid var(--rule, #2a2d37);
   border-radius: var(--hf-r-hair);
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 
 .check-box.checked {
@@ -816,7 +816,7 @@ function truncateContent(text: string, maxLen: number): string {
   cursor: pointer;
   padding: var(--hf-s-xxs) var(--hf-s-xs);
   border-radius: var(--hf-r-xs);
-  transition: background 0.2s;
+  transition: background var(--hf-motion-md);
   opacity: 0.5;
 }
 
@@ -847,7 +847,7 @@ function truncateContent(text: string, maxLen: number): string {
   font-size: 0.85rem;
   padding: var(--hf-s-xs) var(--hf-s-md);
   cursor: pointer;
-  transition: background 0.2s;
+  transition: background var(--hf-motion-md);
 }
 
 .page-btn:hover:not(:disabled) {

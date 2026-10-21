@@ -74,7 +74,7 @@ defineExpose({ start, finish })
   pointer-events: none;
   opacity: 0;
   /* 出现/消失用更从容的淡入淡出，配合路由切换不突兀 */
-  transition: opacity 0.3s ease;
+  transition: opacity var(--hf-motion-xl) ease;
 }
 
 .rp--active {

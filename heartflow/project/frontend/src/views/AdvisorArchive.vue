@@ -225,7 +225,7 @@ function goBack() {
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .aar-back-btn:hover {
   color: var(--accent);
@@ -278,7 +278,7 @@ function goBack() {
   border-radius: var(--hf-r-md);
   background: rgba(var(--accent-rgb), 0.04);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
-  transition: border-color 0.3s, background 0.3s;
+  transition: border-color var(--hf-motion-xl), background var(--hf-motion-xl);
 }
 .aar-overview-card:hover {
   border-color: rgba(var(--accent-rgb), 0.2);
@@ -313,7 +313,7 @@ function goBack() {
   border-radius: var(--hf-r-lg);
   background: rgba(var(--accent-rgb), 0.03);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
-  transition: all 0.3s;
+  transition: all var(--hf-motion-xl);
   display: flex;
   flex-direction: column;
   gap: var(--hf-s-lg);
@@ -406,7 +406,7 @@ function goBack() {
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .aar-btn-witness:hover {
   background: rgba(var(--accent-rgb), 0.08);
@@ -423,7 +423,7 @@ function goBack() {
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .aar-btn-unretire:hover {
   background: rgba(120,200,160,0.08);

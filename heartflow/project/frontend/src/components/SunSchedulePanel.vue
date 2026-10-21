@@ -176,7 +176,7 @@ function onPresetChange(e: Event) {
   color: var(--text-medium);
   font-size: var(--hf-f-sm);
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .ss-btn:hover {
   border-color: var(--accent);

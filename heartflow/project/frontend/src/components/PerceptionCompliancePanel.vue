@@ -313,7 +313,7 @@ function alwaysOnLabel(item: string): string {
   background: rgba(154, 143, 128, 0.12);
   cursor: pointer;
   position: relative;
-  transition: background 0.2s;
+  transition: background var(--hf-motion-md);
   padding: 0;
 
   min-height: 24px;
@@ -333,7 +333,7 @@ function alwaysOnLabel(item: string): string {
   height: 14px;
   border-radius: 50%;
   background: #9a8f80;
-  transition: transform 0.2s, background 0.2s;
+  transition: transform var(--hf-motion-md), background var(--hf-motion-md);
 }
 
 .pcm-switch.is-on .pcm-switch-knob {
@@ -372,7 +372,7 @@ function alwaysOnLabel(item: string): string {
   background: rgba(240, 192, 64, 0.14);
   color: #f0c040;
   cursor: pointer;
-  transition: opacity 0.2s;
+  transition: opacity var(--hf-motion-md);
 }
 
 .pcm-btn:hover {

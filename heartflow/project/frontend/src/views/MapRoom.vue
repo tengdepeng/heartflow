@@ -401,7 +401,7 @@ onBeforeUnmount(() => {
   flex-direction: column;
   gap: var(--hf-s-xs);
   text-align: center;
-  transition: all 0.25s ease;
+  transition: all var(--hf-motion-lg) ease;
 }
 .ov-card:hover {
   background: rgba(55, 48, 40, 0.5);
@@ -454,7 +454,7 @@ onBeforeUnmount(() => {
   stroke: rgba(0, 0, 0, 0.3);
   stroke-width: 0.3;
   cursor: pointer;
-  transition: r 0.2s ease;
+  transition: r var(--hf-motion-md) ease;
 }
 .map-point circle.focused { stroke: #fff; stroke-width: 0.9; }
 .map-hint {
@@ -478,7 +478,7 @@ onBeforeUnmount(() => {
   display: flex;
   flex-direction: column;
   gap: var(--hf-s-xs);
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .heat-cell:hover {
   transform: scale(1.05);
@@ -511,7 +511,7 @@ onBeforeUnmount(() => {
   font-family: inherit;
   outline: none;
   min-width: 60px;
-  transition: border-color 0.2s;
+  transition: border-color var(--hf-motion-md);
 }
 .mr-input.mr-coord { flex: 0 0 72px; min-width: 72px; }
 .mr-input:focus {
@@ -529,7 +529,7 @@ onBeforeUnmount(() => {
   font-size: var(--hf-f-xs);
   font-family: inherit;
   outline: none;
-  transition: border-color 0.2s;
+  transition: border-color var(--hf-motion-md);
 }
 .mr-select:focus {
   border-color: rgba(var(--accent-rgb), 0.25);
@@ -543,7 +543,7 @@ onBeforeUnmount(() => {
   font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .mr-btn:hover {
   background: rgba(var(--accent-rgb), 0.14);
@@ -572,7 +572,7 @@ onBeforeUnmount(() => {
   background: rgba(var(--bg-card-rgb), 0.35);
   border: 1px solid rgba(var(--accent-rgb), 0.06);
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .place-card:hover {
   background: rgba(55, 48, 40, 0.45);
@@ -629,7 +629,7 @@ onBeforeUnmount(() => {
   cursor: pointer;
   font-size: var(--hf-f-xs);
   opacity: 0;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -658,7 +658,7 @@ onBeforeUnmount(() => {
   background: rgba(var(--bg-card-rgb), 0.35);
   border: 1px solid rgba(var(--accent-rgb), 0.06);
   border-left: 3px solid;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .node-card:hover {
   background: rgba(55, 48, 40, 0.45);

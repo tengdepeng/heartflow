@@ -228,7 +228,7 @@ function linkSuggestion(targetId: string) {
   height: 100%;
   background: #f0c040;
   border-radius: var(--hf-r-pill);
-  transition: width 0.3s;
+  transition: width var(--hf-motion-xl);
 }
 .ksp-suggest-reason {
   font-size: var(--hf-f-micro);
@@ -245,7 +245,7 @@ function linkSuggestion(targetId: string) {
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .ksp-link-btn:hover {
   background: rgba(240, 192, 64, 0.2);

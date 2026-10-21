@@ -153,7 +153,7 @@
   font: inherit;
   font-size: var(--hf-f-xs);
   cursor: pointer;
-  transition: background var(--transition), color var(--transition);
+  transition: background var(--hf-motion-md) ease, color var(--hf-motion-md) ease;
 }
 .hf-state__action:where(:hover) {
   background: var(--state-color);

@@ -124,7 +124,7 @@ function fmtTime(iso: string): string {
   border: 1px solid rgba(255, 255, 255, 0.08);
   background: rgba(255, 255, 255, 0.03);
   font-family: inherit; color: var(--text-high, rgba(232, 224, 216, 0.88));
-  cursor: pointer; transition: all 0.25s; display: flex; flex-direction: column; gap: var(--hf-s-xxs);
+  cursor: pointer; transition: all var(--hf-motion-lg); display: flex; flex-direction: column; gap: var(--hf-s-xxs);
 }
 .wp-chip:hover { border-color: rgba(138, 154, 122, 0.4); }
 .wp-chip-on { border-color: rgba(138, 154, 122, 0.7); background: rgba(138, 154, 122, 0.14); }

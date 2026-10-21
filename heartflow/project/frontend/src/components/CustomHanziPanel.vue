@@ -144,7 +144,7 @@ onMounted(() => {
 .chp-feedback { font-size: var(--hf-f-xs); }
 .chp-feedback.is-ok { color: #8ab87a; }
 .chp-feedback.is-bad { color: #c46a5a; }
-.chp-add-btn { padding: var(--hf-s-sm) var(--hf-s-lg); border-radius: var(--hf-r-sm); border: 1px solid rgba(var(--accent-rgb), 0.3); background: rgba(var(--accent-rgb), 0.1); color: var(--accent, #d4a574); font-size: var(--hf-f-xs); font-family: inherit; cursor: pointer; transition: all 0.2s; }
+.chp-add-btn { padding: var(--hf-s-sm) var(--hf-s-lg); border-radius: var(--hf-r-sm); border: 1px solid rgba(var(--accent-rgb), 0.3); background: rgba(var(--accent-rgb), 0.1); color: var(--accent, #d4a574); font-size: var(--hf-f-xs); font-family: inherit; cursor: pointer; transition: all var(--hf-motion-md); }
 .chp-add-btn:hover:not(:disabled) { background: rgba(var(--accent-rgb), 0.18); border-color: rgba(var(--accent-rgb), 0.5); }
 .chp-add-btn:disabled { opacity: 0.35; cursor: not-allowed; }
 
@@ -158,7 +158,7 @@ onMounted(() => {
 .chp-meaning-text { font-size: var(--hf-f-xs); color: rgba(232, 221, 208, 0.7); margin: var(--hf-s-xs) 0; line-height: 1.5; }
 .chp-words { display: flex; flex-wrap: wrap; gap: var(--hf-s-xs); }
 .chp-word { font-size: var(--hf-f-micro); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-xs); background: rgba(var(--accent-rgb), 0.12); color: rgba(var(--accent-rgb), 0.75); }
-.chp-del { width: 24px; height: 24px; border-radius: 50%; border: 1px solid transparent; background: transparent; color: rgba(232, 221, 208, 0.35); font-size: var(--hf-f-base); font-family: inherit; cursor: pointer; transition: all 0.2s; flex-shrink: 0; }
+.chp-del { width: 24px; height: 24px; border-radius: 50%; border: 1px solid transparent; background: transparent; color: rgba(232, 221, 208, 0.35); font-size: var(--hf-f-base); font-family: inherit; cursor: pointer; transition: all var(--hf-motion-md); flex-shrink: 0; }
 .chp-del:hover { color: #c46a5a; border-color: rgba(196,106,90,0.4); background: rgba(196,106,90,0.1); }
 
 .chp-none { font-size: var(--hf-f-xs); color: rgba(232, 221, 208, 0.45); text-align: center; padding: var(--hf-s-lg) 0; margin: 0; }

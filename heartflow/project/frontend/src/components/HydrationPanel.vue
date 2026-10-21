@@ -199,7 +199,7 @@ function resetToAuto() {
   stroke: #5ab8c4;
   stroke-width: 7;
   stroke-linecap: round;
-  transition: stroke-dasharray 0.5s;
+  transition: stroke-dasharray calc(var(--hf-motion-2xl) + 100ms);
 }
 .hp-ring-fill.is-near { stroke: #6b9fc4; }
 .hp-ring-fill.is-reached { stroke: #5ab8a0; }
@@ -286,7 +286,7 @@ function resetToAuto() {
   max-width: 22px;
   border-radius: var(--hf-r-xs) var(--hf-r-xs) 0 0;
   background: linear-gradient(180deg, rgba(90, 184, 196, 0.75), rgba(90, 184, 196, 0.3));
-  transition: height 0.4s;
+  transition: height var(--hf-motion-2xl);
 }
 .hp-bar-none {
   width: 60%;

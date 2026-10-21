@@ -413,7 +413,7 @@ const hitRows = computed(() =>
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+  transition: background-color calc(var(--hf-motion-md) - 20ms) ease, border-color calc(var(--hf-motion-md) - 20ms) ease, color calc(var(--hf-motion-md) - 20ms) ease;
 }
 .tls-chip:hover {
   border-color: rgba(139, 155, 122, 0.5);
@@ -442,7 +442,7 @@ const hitRows = computed(() =>
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: background-color 0.18s ease, border-color 0.18s ease;
+  transition: background-color calc(var(--hf-motion-md) - 20ms) ease, border-color calc(var(--hf-motion-md) - 20ms) ease;
 }
 .tls-btn:hover {
   border-color: #c4a060;

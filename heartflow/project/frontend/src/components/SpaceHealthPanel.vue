@@ -344,7 +344,7 @@ function handleResolveAlert(id: string): void {
 .shp-level-fill {
   height: 100%;
   border-radius: var(--hf-r-xs);
-  transition: width 0.3s ease;
+  transition: width var(--hf-motion-xl) ease;
 }
 .shp-level-count {
   width: 16px;

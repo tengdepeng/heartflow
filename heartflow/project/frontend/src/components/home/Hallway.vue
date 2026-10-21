@@ -250,7 +250,7 @@ const emit = defineEmits<{
   align-items: center;
   gap: var(--hf-s-sm);
   cursor: pointer;
-  transition: all 0.35s ease;
+  transition: all calc(var(--hf-motion-xl) + 50ms) ease;
   padding: var(--hf-s-xl) var(--hf-s-md) var(--hf-s-lg);
   border-radius: var(--hf-r-lg);
   background: var(--card-bg);
@@ -319,7 +319,7 @@ const emit = defineEmits<{
   );
   border: 1px solid rgba(var(--accent-rgb), 0.12);
   position: relative;
-  transition: all 0.35s ease;
+  transition: all calc(var(--hf-motion-xl) + 50ms) ease;
 }
 
 .room-door:hover .door-panel {
@@ -361,7 +361,7 @@ const emit = defineEmits<{
   height: 14px;
   border-radius: var(--hf-r-hair);
   background: rgba(var(--accent-rgb), 0.25);
-  transition: background 0.3s ease;
+  transition: background var(--hf-motion-xl) ease;
 }
 
 .room-door:hover .door-handle {
@@ -374,7 +374,7 @@ const emit = defineEmits<{
   inset: -1px;
   border-radius: var(--hf-r-sm);
   opacity: 0;
-  transition: opacity 0.5s ease;
+  transition: opacity calc(var(--hf-motion-2xl) + 100ms) ease;
   background: rgba(252, 228, 179, 0.04);
   box-shadow: 0 0 12px rgba(252, 228, 179, 0.04);
   pointer-events: none;
@@ -402,7 +402,7 @@ const emit = defineEmits<{
   border-radius: 50%;
   background: rgba(0, 0, 0, 0.2);
   border: 1px solid rgba(var(--accent-rgb), 0.06);
-  transition: all 0.35s ease;
+  transition: all calc(var(--hf-motion-xl) + 50ms) ease;
 }
 
 .room-door:hover .door-icon-wrapper {
@@ -419,7 +419,7 @@ const emit = defineEmits<{
 .door-icon {
   font-size: var(--hf-icon-md);
   line-height: 1;
-  transition: transform 0.3s ease;
+  transition: transform var(--hf-motion-xl) ease;
 }
 
 .room-door:hover .door-icon {
@@ -432,7 +432,7 @@ const emit = defineEmits<{
   font-weight: 500;
   color: var(--text-secondary);
   letter-spacing: 0.5px;
-  transition: color 0.3s ease;
+  transition: color var(--hf-motion-xl) ease;
 }
 
 .room-door:hover .door-label {

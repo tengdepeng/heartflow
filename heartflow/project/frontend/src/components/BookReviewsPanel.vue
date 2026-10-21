@@ -318,7 +318,7 @@ onMounted(() => {
   padding: var(--hf-s-xs) var(--hf-s-md);
   border-radius: var(--hf-r-badge);
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .brv-tab:hover { color: rgba(255, 246, 230, 0.8); }
 .brv-tab.is-active {
@@ -409,7 +409,7 @@ onMounted(() => {
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-lg);
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
   align-self: flex-start;
   white-space: nowrap;
 }

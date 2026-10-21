@@ -630,7 +630,7 @@ onMounted(() => {
     rgba(216, 232, 200, 0.02) 100%
   );
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: all var(--hf-motion-xl) ease;
 }
 
 .origin-tree-card:hover {
@@ -660,7 +660,7 @@ onMounted(() => {
 }
 
 .tree-canopy {
-  transition: opacity 0.4s ease;
+  transition: opacity var(--hf-motion-2xl) ease;
 }
 
 .origin-tree-card:hover .tree-canopy {
@@ -711,7 +711,7 @@ onMounted(() => {
 .origin-tree-arrow {
   font-size: var(--hf-f-lg);
   color: rgba(216, 232, 200, 0.3);
-  transition: all 0.3s ease;
+  transition: all var(--hf-motion-xl) ease;
   flex-shrink: 0;
 }
 
@@ -734,7 +734,7 @@ onMounted(() => {
   background: rgba(255, 255, 255, 0.02);
   border: 1px solid rgba(240, 213, 176, 0.06);
   overflow: hidden;
-  transition: all 0.3s ease;
+  transition: all var(--hf-motion-xl) ease;
 }
 
 .feature-card:hover {
@@ -748,7 +748,7 @@ onMounted(() => {
   gap: var(--hf-s-md);
   padding: var(--hf-s-lg) var(--hf-s-xl);
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: all var(--hf-motion-xl) ease;
 }
 
 .feature-card-header:hover {
@@ -795,7 +795,7 @@ onMounted(() => {
 .feature-arrow {
   font-size: var(--hf-f-md);
   color: rgba(240, 213, 176, 0.25);
-  transition: all 0.3s ease;
+  transition: all var(--hf-motion-xl) ease;
   flex-shrink: 0;
 }
 
@@ -851,7 +851,7 @@ onMounted(() => {
     rgba(240, 213, 176, 0.3) 0%,
     var(--amber-100) 100%
   );
-  transition: width 0.6s ease;
+  transition: width var(--hf-motion-3xl) ease;
 }
 
 .preview-percent {
@@ -873,7 +873,7 @@ onMounted(() => {
   height: 8px;
   border-radius: 50%;
   border: 1px solid rgba(255, 255, 255, 0.06);
-  transition: transform 0.2s ease;
+  transition: transform var(--hf-motion-md) ease;
 }
 
 .emotion-dot:hover {
@@ -939,7 +939,7 @@ onMounted(() => {
   background: rgba(0, 0, 0, 0.2);
   color: var(--text-primary);
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: all var(--hf-motion-xl) ease;
   font-family: inherit;
   font-size: var(--hf-f-base);
 }
@@ -964,7 +964,7 @@ onMounted(() => {
   font-size: var(--hf-f-sm);
   color: rgba(var(--text-primary-rgb), 0.6);
   letter-spacing: 0.5px;
-  transition: color 0.3s ease;
+  transition: color var(--hf-motion-xl) ease;
 }
 
 .nav-btn:hover .nav-btn-label {

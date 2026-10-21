@@ -605,7 +605,7 @@ function fmt(iso: string) {
   display: flex;
   flex-direction: column;
   gap: var(--hf-s-xxs);
-  transition: border-color 0.2s;
+  transition: border-color var(--hf-motion-md);
 }
 .overview-card:hover {
   border-color: rgba(var(--accent-rgb), 0.2);
@@ -638,7 +638,7 @@ function fmt(iso: string) {
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .view-btn:hover {
   border-color: rgba(var(--accent-rgb), 0.2);
@@ -671,7 +671,7 @@ function fmt(iso: string) {
   font-size: var(--hf-f-sm);
   font-family: inherit;
   outline: none;
-  transition: border-color 0.2s;
+  transition: border-color var(--hf-motion-md);
 }
 .search-input:focus {
   border-color: rgba(var(--accent-rgb), 0.25);
@@ -699,7 +699,7 @@ function fmt(iso: string) {
   font-family: inherit;
   cursor: pointer;
   white-space: nowrap;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .bm-btn:hover {
   background: rgba(var(--accent-rgb), 0.18);
@@ -760,7 +760,7 @@ function fmt(iso: string) {
   font-size: var(--hf-f-sm);
   font-family: inherit;
   outline: none;
-  transition: border-color 0.2s;
+  transition: border-color var(--hf-motion-md);
 }
 .form-input:focus {
   border-color: rgba(var(--accent-rgb), 0.25);
@@ -776,7 +776,7 @@ function fmt(iso: string) {
   font-family: inherit;
   outline: none;
   resize: vertical;
-  transition: border-color 0.2s;
+  transition: border-color var(--hf-motion-md);
 }
 .form-textarea:focus {
   border-color: rgba(var(--accent-rgb), 0.25);
@@ -805,7 +805,7 @@ function fmt(iso: string) {
   cursor: pointer;
   padding: var(--hf-s-xxs) var(--hf-s-xs);
   border-radius: var(--hf-r-xs);
-  transition: background 0.2s;
+  transition: background var(--hf-motion-md);
 
   min-height: var(--hf-ctrl-mini);
 }
@@ -841,7 +841,7 @@ function fmt(iso: string) {
   border-left: 3px solid rgba(var(--accent-rgb), 0.2);
   background: var(--bg-card);
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .drawer-header:hover {
   background: rgba(var(--accent-rgb), 0.04);
@@ -873,7 +873,7 @@ function fmt(iso: string) {
 .drawer-arrow {
   font-size: var(--hf-f-micro);
   color: var(--text-secondary);
-  transition: transform 0.3s;
+  transition: transform var(--hf-motion-xl);
 }
 .drawer-arrow.open {
   transform: rotate(180deg);
@@ -902,7 +902,7 @@ function fmt(iso: string) {
 }
 .card-inner {
   position: relative;
-  transition: transform 0.4s ease;
+  transition: transform var(--hf-motion-2xl) ease;
   transform-style: preserve-3d;
 }
 .card-inner.flipped {
@@ -916,7 +916,7 @@ function fmt(iso: string) {
   border-radius: var(--hf-r-md);
   border: 1px solid rgba(var(--accent-rgb), 0.06);
   background: var(--bg-card);
-  transition: all 0.25s;
+  transition: all var(--hf-motion-lg);
   backface-visibility: hidden;
 }
 .card-front {
@@ -1056,7 +1056,7 @@ function fmt(iso: string) {
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-xs);
   cursor: pointer;
-  transition: background 0.15s, transform calc(0.16s / var(--hf-animate-speed, 1)) cubic-bezier(0.22, 1, 0.36, 1);
+  transition: background var(--hf-motion-sm), transform calc(calc(var(--hf-motion-sm) + 10ms) / var(--hf-animate-speed, 1)) cubic-bezier(0.22, 1, 0.36, 1);
 }
 .entry-row:hover {
   background: rgba(var(--accent-rgb), 0.04);
@@ -1133,7 +1133,7 @@ function fmt(iso: string) {
   
   cursor: pointer;
   color: var(--accent);
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
   user-select: none;
   padding: var(--hf-s-xxs) var(--hf-s-xs);
   border-radius: var(--hf-r-xs);
@@ -1196,7 +1196,7 @@ function fmt(iso: string) {
   background: rgba(var(--accent-rgb), 0.03);
   border: 1px solid rgba(var(--accent-rgb), 0.06);
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .archive-header:hover {
   background: rgba(var(--accent-rgb), 0.06);

@@ -204,7 +204,7 @@ onUnmounted(() => {
   height: 100%;
   border-radius: var(--hf-r-pill);
   background: linear-gradient(90deg, rgba(var(--accent-rgb), 0.5), var(--accent));
-  transition: width 0.4s ease;
+  transition: width var(--hf-motion-2xl) ease;
 }
 
 .slk-controls {
@@ -222,7 +222,7 @@ onUnmounted(() => {
   font-family: inherit;
   cursor: pointer;
   white-space: nowrap;
-  transition: all 0.2s;
+  transition: all var(--hf-motion-md);
 }
 .slk-btn:hover {
   background: rgba(var(--accent-rgb), 0.16);
@@ -274,7 +274,7 @@ onUnmounted(() => {
   font-size: var(--hf-f-sm);
   font-family: inherit;
   outline: none;
-  transition: border-color 0.2s;
+  transition: border-color var(--hf-motion-md);
 }
 .slk-input:focus {
   border-color: rgba(var(--accent-rgb), 0.35);
