@@ -2554,7 +2554,7 @@ watch(() => nav.currentRoomId.value, () => {
     right: 0; top: 50%; bottom: auto; left: auto;
     transform: translateY(-50%);
     border-radius: var(--hf-r-lg) 0 0 var(--hf-r-lg);
-    box-shadow: -4px 0 28px rgba(0, 0, 0, 0.38);
+    box-shadow: var(--hf-shadow-drawer);
   }
   .nav-bar.float-edge-top {
     top: 0; left: 50%; right: auto; bottom: auto;
@@ -2578,7 +2578,7 @@ watch(() => nav.currentRoomId.value, () => {
     right: 0; top: 0; left: auto; bottom: auto;
     transform: none;
     border-radius: 0 0 0 var(--hf-r-lg);
-    box-shadow: -4px 0 28px rgba(0, 0, 0, 0.38);
+    box-shadow: var(--hf-shadow-drawer);
   }
   .nav-bar.float-edge-bl {
     left: 0; bottom: 0; right: auto; top: auto;
@@ -2589,7 +2589,7 @@ watch(() => nav.currentRoomId.value, () => {
     right: 0; bottom: 0; left: auto; top: auto;
     transform: none;
     border-radius: var(--hf-r-lg) 0 0 0;
-    box-shadow: -4px 0 28px rgba(0, 0, 0, 0.38);
+    box-shadow: var(--hf-shadow-drawer);
   }
   /* 自由放置：内联 left/top 由 JS 设，此处仅确保不残留吸附类定位 */
   .nav-bar.float-edge-free {

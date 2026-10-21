@@ -440,7 +440,7 @@ function navTo(path: string) {
 .tool-card:hover {
   transform: translateY(-2px);
   border-color: rgba(var(--accent-rgb), 0.15);
-  box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+  box-shadow: var(--hf-shadow-sm);
 }
 
 .tool-icon-wrap {

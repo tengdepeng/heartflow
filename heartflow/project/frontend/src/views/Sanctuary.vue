@@ -979,7 +979,7 @@ onUnmounted(() => {
   border-color: var(--border-visible);
   background: rgba(20, 15, 12, 0.5);
   transform: translateY(-2px);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3), var(--glow-soft);
+  box-shadow: var(--hf-shadow-lg), var(--glow-soft);
 }
 
 .stat-item:hover::before {

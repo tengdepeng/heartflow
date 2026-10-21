@@ -129,7 +129,7 @@ function selectRoom(id: string) {
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
   cursor: pointer;
   transition: all 0.3s ease;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+  box-shadow: var(--hf-shadow-sm);
   font-family: inherit;
   font-size: var(--hf-f-sm);
 }

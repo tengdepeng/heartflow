@@ -1040,7 +1040,7 @@ const {
   border-radius: var(--hf-r-badge);
   background: rgba(26, 22, 18, 0.95);
   border: 1px solid rgba(160, 124, 140, 0.15);
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  box-shadow: var(--hf-shadow-2xl);
   animation: modal-slide-up 0.25s ease;
 }
 

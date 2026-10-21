@@ -137,7 +137,7 @@ function onPick(m: IslandMode) {
   border: 1px solid rgba(150, 130, 200, 0.28);
   border-radius: var(--hf-r-lg);
   background: linear-gradient(160deg, rgba(38, 32, 54, 0.55), rgba(26, 22, 38, 0.5));
-  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.2);
+  box-shadow: var(--hf-shadow-md);
   color: #e6e0f4;
 }
 

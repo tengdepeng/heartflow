@@ -358,7 +358,7 @@ onMounted(() => {
   max-width: 92vw;
   max-height: 80vh;
   border-radius: var(--hf-r-md);
-  box-shadow: 0 12px 48px rgba(0, 0, 0, 0.5);
+  box-shadow: var(--hf-shadow-xl);
 }
 
 .rcl-viewer-cap {

@@ -107,7 +107,7 @@ function onAdd() {
   border: 1px solid rgba(90, 169, 201, 0.28);
   border-radius: var(--hf-r-lg);
   background: linear-gradient(160deg, rgba(24, 44, 58, 0.55), rgba(18, 32, 44, 0.5));
-  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.2);
+  box-shadow: var(--hf-shadow-md);
   color: #dcecf5;
 }
 

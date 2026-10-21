@@ -176,8 +176,7 @@ const indicatorStyle = computed(() => ({
 .hf-tab:focus-visible {
   outline: none;
   box-shadow:
-    0 0 0 2px var(--bg-primary),
-    0 0 0 4px rgba(var(--accent-rgb), 0.6);
+    var(--hf-ring-focus);
 }
 .hf-tab__icon {
   font-size: var(--hf-f-base);

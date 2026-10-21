@@ -1943,7 +1943,7 @@ const skillSummary = computed(() => {
   background: #0e110e;
   border: 1px solid rgba(138, 154, 122, 0.15);
   border-radius: var(--hf-r-badge);
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  box-shadow: var(--hf-shadow-2xl);
   animation: modal-slide-up 0.25s ease;
 }
 

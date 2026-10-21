@@ -102,8 +102,7 @@ function toggle() {
   outline: none;
   border-radius: var(--hf-r-pill);
   box-shadow:
-    0 0 0 2px var(--bg-primary),
-    0 0 0 4px rgba(var(--accent-rgb), 0.6);
+    var(--hf-ring-focus);
 }
 
 .hf-toggle__label {

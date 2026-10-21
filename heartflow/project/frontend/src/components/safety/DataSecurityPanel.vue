@@ -513,7 +513,7 @@ function handleClear() {
   background: rgba(42, 36, 30, 0.96);
   border: 1px solid rgba(212, 165, 116, 0.22);
   border-radius: var(--hf-r-lg);
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  box-shadow: var(--hf-shadow-2xl);
 }
 
 .modal-title {

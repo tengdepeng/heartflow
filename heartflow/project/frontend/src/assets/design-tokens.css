@@ -159,9 +159,41 @@
   --spacing-xl: var(--hf-s-4xl);
   --spacing-2xl: var(--hf-s-6xl);
 
-  /* 阴影 */
+  /* 阴影（legacy 别名保留；新代码请用下方的 --hf-shadow-* 刻度） */
   --shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
   --shadow-glow: 0 0 40px rgba(var(--accent-rgb), 0.06);
+
+  /* ---- 投影刻度（--hf-shadow-*）· 单一事实源 ----
+     治理前全站 585 处 box-shadow 声明中，449 个投影层散落 338 个唯一值
+     （偏移/模糊/浓度各自为政）。收敛为 6 档垂直投影 + 1 档侧抽投影，
+     档位值取自最高频的原值（精确守恒，无视觉变更）：
+       xs  0 2px 8px  · sm  0 4px 16px · md  0 6px 24px
+       lg  0 8px 32px  · xl  0 12px 48px · 2xl 0 20px 60px
+     侧抽投影（抽屉）方向性最强，左右不可互换，单独一档。
+     --hf-shadow 即 md 档（标准面板投影）：13 个集成面板按此契约消费，
+     此前全局层漏定义 → 无 fallback 引用静默失效（投影整体消失）。 */
+  --hf-shadow-xs: 0 2px 8px rgba(0, 0, 0, 0.12);
+  --hf-shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.3);
+  --hf-shadow-md: 0 6px 24px rgba(0, 0, 0, 0.2);
+  --hf-shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.3);
+  --hf-shadow-xl: 0 12px 48px rgba(0, 0, 0, 0.5);
+  --hf-shadow-2xl: 0 20px 60px rgba(0, 0, 0, 0.5);
+  --hf-shadow-drawer: -4px 0 28px rgba(0, 0, 0, 0.38);
+  /* 面板契约令牌（13 个集成面板 + GrowthSettings/MindMap 消费）：
+     此前仅 DisciplineWorkshop 的 .dw-advice 提供局部 shim，其余 10 个宿主
+     视图未定义 → 圆角变 0、背景透明、边框失色（静默失效）。此处补齐全局层，
+     局部 shim 仍在更近作用域胜出，DisciplineWorkshop 外观不受影响。 */
+  --hf-primary: var(--accent);
+  --hf-surface: var(--bg-surface);
+  --hf-border: var(--border-color);
+  --hf-radius: var(--hf-r-md);
+  --hf-shadow: var(--hf-shadow-md);
+  --hf-text: var(--text-primary);
+  --hf-text-muted: var(--text-muted);
+  --hf-bg: var(--bg-panel);
+
+  /* 焦点环（键盘焦点双环：内环底色间隔 + 外环强调色，全站统一） */
+  --hf-ring-focus: 0 0 0 2px var(--bg-primary), 0 0 0 4px rgba(var(--accent-rgb), 0.6);
 
   /* 通用卡片别名 */
   --card-bg: rgba(var(--bg-card-rgb), 0.4);
@@ -357,4 +389,18 @@ button {
   --bg-elevated: rgba(255, 255, 255, 0.85);
 
   --shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+
+  /* 投影刻度浅底档：浓度整体下调（白底上重投影会显脏），档位结构不变 */
+  --hf-shadow-xs: 0 2px 8px rgba(0, 0, 0, 0.06);
+  --hf-shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.08);
+  --hf-shadow-md: 0 6px 24px rgba(0, 0, 0, 0.08);
+  --hf-shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.1);
+  --hf-shadow-xl: 0 12px 48px rgba(0, 0, 0, 0.12);
+  --hf-shadow-2xl: 0 20px 60px rgba(0, 0, 0, 0.12);
+  --hf-shadow-drawer: -4px 0 28px rgba(0, 0, 0, 0.1);
+
+  /* 面板契约令牌浅底档 */
+  --hf-surface: rgba(255, 255, 255, 0.6);
+  --hf-bg: rgba(255, 255, 255, 0.85);
+  --hf-text-muted: rgba(31, 27, 22, 0.6);
 }

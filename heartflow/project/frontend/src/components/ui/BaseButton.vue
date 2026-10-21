@@ -160,8 +160,7 @@ defineEmits<{ (e: 'click', ev: MouseEvent): void }>()
 .hf-btn:focus-visible {
   outline: none;
   box-shadow:
-    0 0 0 2px var(--bg-primary),
-    0 0 0 4px rgba(var(--accent-rgb), 0.6);
+    var(--hf-ring-focus);
 }
 
 /* 窄屏：略收尺寸与内边距，避免长文案按钮在 360px 屏溢出 */

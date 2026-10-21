@@ -173,7 +173,7 @@ const tickMarks = computed(() =>
   border: 1px solid rgba(122, 168, 178, 0.28);
   border-radius: var(--hf-r-lg);
   background: linear-gradient(160deg, rgba(28, 44, 52, 0.55), rgba(20, 34, 42, 0.5));
-  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.2);
+  box-shadow: var(--hf-shadow-md);
   color: #dceef0;
 }
 

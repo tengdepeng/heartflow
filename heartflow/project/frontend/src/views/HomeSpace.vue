@@ -946,7 +946,7 @@ onUnmounted(() => disable3D())
   background: rgba(55, 48, 40, 0.5);
   border-color: rgba(var(--accent-rgb), 0.18);
   transform: translateY(-2px);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3),
+  box-shadow: var(--hf-shadow-lg),
               0 0 24px rgba(var(--accent-rgb), 0.04);
 }
 

@@ -185,7 +185,7 @@ function onRemove(opt: WheelOption) {
   border: 1px solid rgba(212, 163, 90, 0.28);
   border-radius: var(--hf-r-lg);
   background: linear-gradient(160deg, rgba(52, 40, 30, 0.55), rgba(36, 28, 22, 0.5));
-  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.2);
+  box-shadow: var(--hf-shadow-md);
   color: #f2e7d6;
 }
 

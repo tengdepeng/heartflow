@@ -574,5 +574,5 @@ function formatDate(iso: string | null): string {
   background: rgba(0, 0, 0, 0.82);
   cursor: zoom-out;
 }
-.cap-photo-viewer-img { max-width: 90vw; max-height: 90vh; border-radius: var(--hf-r-md); box-shadow: 0 12px 48px rgba(0, 0, 0, 0.5); }
+.cap-photo-viewer-img { max-width: 90vw; max-height: 90vh; border-radius: var(--hf-r-md); box-shadow: var(--hf-shadow-xl); }
 </style>

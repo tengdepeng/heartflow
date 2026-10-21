@@ -136,7 +136,7 @@ function doDisable(): void {
 .pl-lockcard {
   width: 100%; max-width: 360px; background: #20241f; border: 1px solid #4a5243;
   border-radius: var(--hf-r-lg); padding: var(--hf-s-2xl) var(--hf-s-2xl); text-align: center; color: #d9decf;
-  box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+  box-shadow: var(--hf-shadow-2xl);
 }
 .pl-lock-icon { font-size: var(--hf-f-6xl); }
 .pl-lock-title { font-size: var(--hf-f-lg); margin: var(--hf-s-sm) 0 var(--hf-s-xs); color: #e8c060; }

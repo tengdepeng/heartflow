@@ -1345,7 +1345,7 @@
   font-family: inherit;
   cursor: pointer;
   transition: all 0.3s ease;
-  box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+  box-shadow: var(--hf-shadow-sm);
 }
 
 .kt-steward-btn:hover {

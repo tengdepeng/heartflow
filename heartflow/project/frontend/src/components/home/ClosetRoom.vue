@@ -619,7 +619,7 @@ function addMemory() {
   border-radius: var(--hf-r-lg);
   padding: var(--hf-s-2xl) var(--hf-s-xl) var(--hf-s-xl);
   box-shadow:
-    0 12px 48px rgba(0, 0, 0, 0.5),
+    var(--hf-shadow-xl),
     0 0 24px rgba(var(--accent-rgb), 0.03);
   position: relative;
 }
@@ -832,7 +832,7 @@ function addMemory() {
   border: 1px solid rgba(var(--accent-rgb), 0.14);
   border-radius: var(--hf-r-lg);
   padding: var(--hf-s-2xl) var(--hf-s-xl) var(--hf-s-xl);
-  box-shadow: 0 12px 48px rgba(0, 0, 0, 0.5);
+  box-shadow: var(--hf-shadow-xl);
   position: relative;
 }
 

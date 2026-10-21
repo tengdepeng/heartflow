@@ -233,7 +233,7 @@ onUnmounted(() => {
   background: var(--cn-color, #f4d03f);
   border-radius: var(--hf-r-xs) var(--hf-r-xs) var(--hf-r-sm) var(--hf-r-sm);
   box-shadow:
-    0 4px 16px rgba(0, 0, 0, 0.3),
+    var(--hf-shadow-sm),
     0 1px 3px rgba(0, 0, 0, 0.15),
     inset 0 1px 0 rgba(255, 255, 255, 0.3);
   cursor: default;

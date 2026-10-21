@@ -1358,7 +1358,7 @@ function toggleArchive(note: Note) {
   background: rgba(var(--accent-rgb), 0.06);
   border-color: rgba(var(--accent-rgb), 0.14);
   transform: translateY(-2px);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+  box-shadow: var(--hf-shadow-sm);
 }
 
 .serendipity-spine {

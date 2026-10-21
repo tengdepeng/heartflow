@@ -51,7 +51,7 @@ const { merit, today, soundOn, isEmpty, knock, toggleSound } = useMeritWoodenFis
   border: 1px solid rgba(212, 163, 90, 0.28);
   border-radius: var(--hf-r-lg);
   background: linear-gradient(160deg, rgba(58, 42, 28, 0.55), rgba(40, 30, 22, 0.5));
-  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.2);
+  box-shadow: var(--hf-shadow-md);
   color: #f3e6d2;
 }
 

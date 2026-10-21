@@ -275,7 +275,7 @@ const emit = defineEmits<{
   background: rgba(55, 48, 40, 0.5);
   border-color: rgba(var(--accent-rgb), 0.15);
   transform: translateY(-4px);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3), 0 0 20px rgba(252, 228, 179, 0.03);
+  box-shadow: var(--hf-shadow-lg), 0 0 20px rgba(252, 228, 179, 0.03);
 }
 
 .room-door:active {
@@ -295,7 +295,7 @@ const emit = defineEmits<{
 .room-door--active:hover {
   border-color: rgba(252, 228, 179, 0.25);
   box-shadow:
-    0 8px 32px rgba(0, 0, 0, 0.3),
+    var(--hf-shadow-lg),
     0 0 24px rgba(252, 228, 179, 0.08),
     0 0 48px rgba(252, 228, 179, 0.04);
 }

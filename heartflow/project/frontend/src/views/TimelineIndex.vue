@@ -371,7 +371,7 @@ function percentage(count: number, total: number): number {
 .ti-nav-card:hover {
   transform: translateY(-2px);
   border-color: rgba(var(--accent-rgb), 0.2);
-  box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+  box-shadow: var(--hf-shadow-sm);
 }
 
 .ti-nav-icon {

@@ -415,7 +415,7 @@ onMounted(() => {
   );
   border: 1px solid rgba(var(--accent-rgb), 0.12);
   box-shadow:
-    0 8px 32px rgba(0, 0, 0, 0.3),
+    var(--hf-shadow-lg),
     inset 0 1px 0 rgba(var(--accent-rgb), 0.08);
 }
 

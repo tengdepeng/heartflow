@@ -127,8 +127,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKey))
   background: var(--bg-surface);
   color: var(--text-primary);
   box-shadow:
-    0 0 0 2px var(--bg-primary),
-    0 0 0 4px rgba(var(--accent-rgb), 0.6);
+    var(--hf-ring-focus);
 }
 .hf-modal__body {
   /* 正文对比度：原 --text-medium（α0.5）偏弱，提到 --text-bright（α0.7） */

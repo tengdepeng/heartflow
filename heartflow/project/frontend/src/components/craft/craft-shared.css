@@ -924,7 +924,7 @@
   border-radius: var(--hf-r-lg);
   background: #12100e;
   border: 1px solid rgba(184, 160, 128, 0.12);
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  box-shadow: var(--hf-shadow-2xl);
   animation: modal-slide-in 0.25s ease;
 }
 

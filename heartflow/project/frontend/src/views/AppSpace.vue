@@ -440,7 +440,7 @@ function navigateToEntry(entry: AppSpaceEntry): void {
 .as-quick-card:hover {
   transform: translateY(-2px);
   border-color: rgba(var(--accent-rgb), 0.2);
-  box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+  box-shadow: var(--hf-shadow-sm);
 }
 
 .as-quick-icon {
@@ -495,7 +495,7 @@ function navigateToEntry(entry: AppSpaceEntry): void {
 .as-entry-card:hover {
   transform: translateY(-2px);
   border-color: rgba(var(--accent-rgb), 0.15);
-  box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+  box-shadow: var(--hf-shadow-sm);
 }
 
 .as-entry--wip {
