@@ -1117,7 +1117,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
 
 .anchor-room-header :deep(.rh-title) {
   font-size: var(--hf-f-4xl);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   letter-spacing: 6px;
   color: rgba(240, 232, 224, 0.9);
   font-family: var(--font-heading-zh);
@@ -1211,7 +1211,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
 
 .ov-value {
   font-size: var(--hf-f-xl);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: rgba(240, 232, 224, 0.88);
   letter-spacing: 0.5px;
 }
@@ -1455,7 +1455,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
   background: rgba(var(--accent-rgb), 0.08);
   color: var(--accent, #d4a574);
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   font-family: inherit;
   cursor: pointer;
   transition: all var(--hf-motion-lg);
@@ -1557,7 +1557,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
 
 .section-label {
   font-size: var(--hf-f-xs);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   letter-spacing: 0.5px;
   color: var(--text-medium);
   margin-bottom: var(--hf-s-md);
@@ -1676,7 +1676,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
 
 .anchor-text {
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   line-height: 1.5;
   color: rgba(240, 232, 224, 0.92);
 }
@@ -1865,7 +1865,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
 
 .done-text {
   font-size: var(--hf-f-base);
-  font-weight: 400;
+  font-weight: var(--hf-fw-regular);
   line-height: 1.45;
   text-decoration: line-through;
   color: rgba(var(--text-primary-rgb), 0.45);
@@ -2021,7 +2021,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
 
 .crs-title {
   font-size: var(--hf-f-xs);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   letter-spacing: 0.5px;
   color: var(--text-medium);
 }
@@ -2153,7 +2153,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
 
 .year-stat-value {
   font-size: var(--hf-f-xl);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: rgba(240, 232, 224, 0.88);
   letter-spacing: 0.5px;
 }
@@ -2187,7 +2187,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
 
 .journal-label {
   font-size: var(--hf-f-xs);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   letter-spacing: 0.5px;
   color: rgba(var(--accent-rgb), 0.6);
 }
@@ -2390,7 +2390,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
 
 .rs-value {
   font-size: var(--hf-f-xl);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: rgba(240, 232, 224, 0.88);
 }
 
@@ -2544,7 +2544,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
 
 .batch-title {
   font-size: var(--hf-f-sm);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-bright);
   letter-spacing: 0.5px;
 }
@@ -2772,7 +2772,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
 .batch-checkbox-mark {
   font-size: var(--hf-f-xs);
   color: var(--accent);
-  font-weight: 700;
+  font-weight: var(--hf-fw-bold);
   line-height: 1;
 }
 
@@ -2966,7 +2966,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
 
 .heat-count {
   font-size: var(--hf-f-sm);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
 }
 
 .heat-label {

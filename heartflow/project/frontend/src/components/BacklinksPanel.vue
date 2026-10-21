@@ -91,7 +91,7 @@ function open(id: string) {
   font-size: var(--hf-f-xs);
   letter-spacing: 1px;
   color: rgba(255, 255, 255, 0.35);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
 }
 
 .bl-list {
@@ -122,7 +122,7 @@ function open(id: string) {
 
 .bl-dir {
   color: var(--accent, #d4a574);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
 }
 
 .bl-block {

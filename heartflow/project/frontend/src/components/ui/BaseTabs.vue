@@ -153,7 +153,7 @@ const indicatorStyle = computed(() => ({
   background: transparent;
   border-radius: calc(var(--radius-md, 10px) - 3px);
   font-size: var(--hf-f-sm);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-muted);
   cursor: pointer;
   white-space: nowrap;

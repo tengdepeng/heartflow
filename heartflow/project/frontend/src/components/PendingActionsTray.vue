@@ -149,7 +149,7 @@ onUnmounted(() => {
 
 .pat-badge {
   font-size: var(--hf-f-xs);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
   color: #1a1c22;
@@ -200,7 +200,7 @@ onUnmounted(() => {
   background: var(--accent, #d4a574);
   border-color: var(--accent, #d4a574);
   color: #1a1c22;
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
 }
 
 .pat-btn--primary:hover {

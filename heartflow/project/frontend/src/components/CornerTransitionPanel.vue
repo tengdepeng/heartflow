@@ -141,7 +141,7 @@ function onReset(): void {
 
 .ctp-head { margin-bottom: var(--hf-s-md); }
 .ctp-kicker { font-size: var(--hf-f-xs); letter-spacing: 0.12em; color: rgba(var(--accent-rgb), 0.7); }
-.ctp-title { margin: var(--hf-s-xxs) 0 0; font-size: var(--hf-f-md); font-weight: 600; }
+.ctp-title { margin: var(--hf-s-xxs) 0 0; font-size: var(--hf-f-md); font-weight: var(--hf-fw-semibold); }
 .ctp-sub { margin: var(--hf-s-xs) 0 0; font-size: var(--hf-f-xs); color: rgba(var(--accent-rgb), 0.55); }
 
 .ctp-canvas {
@@ -209,6 +209,6 @@ function onReset(): void {
 }
 .ctp-reset:hover { color: var(--text-primary); }
 
-.ctp-modal-title { margin: 0 0 var(--hf-s-sm); font-size: var(--hf-f-base); font-weight: 600; }
+.ctp-modal-title { margin: 0 0 var(--hf-s-sm); font-size: var(--hf-f-base); font-weight: var(--hf-fw-semibold); }
 .ctp-modal-text { margin: 0; font-size: var(--hf-f-xs); line-height: 1.7; color: rgba(var(--accent-rgb), 0.7); }
 </style>

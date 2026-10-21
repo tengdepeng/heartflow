@@ -328,7 +328,7 @@ onUnmounted(() => {
 
 .ritual-title {
   font-size: var(--hf-f-xl);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-primary);
   margin: 0;
 }
@@ -428,7 +428,7 @@ onUnmounted(() => {
 
 .complete-text {
   font-size: var(--hf-f-lg);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-primary);
   margin: 0;
 }

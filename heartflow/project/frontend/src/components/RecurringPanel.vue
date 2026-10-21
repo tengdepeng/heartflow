@@ -175,10 +175,10 @@ function accountName(id: string): string {
   color: #d9decf;
 }
 .rcp-head { display: flex; gap: var(--hf-s-sm); align-items: baseline; margin-bottom: var(--hf-s-sm); flex-wrap: wrap; }
-.rcp-title { font-weight: 600; }
+.rcp-title { font-weight: var(--hf-fw-semibold); }
 .rcp-sub { font-size: var(--hf-f-xs); color: #8a9a7a; flex: 1; }
 
-.rcp-sec-h { font-size: var(--hf-f-xs); color: #f0c040; font-weight: 600; margin-bottom: var(--hf-s-xs); }
+.rcp-sec-h { font-size: var(--hf-f-xs); color: #f0c040; font-weight: var(--hf-fw-semibold); margin-bottom: var(--hf-s-xs); }
 
 .rcp-due { background: #1a1e18; border: 1px solid #3a443a; border-radius: var(--hf-r-md); padding: var(--hf-s-sm) var(--hf-s-sm); margin-bottom: var(--hf-s-sm); }
 .rcp-due-row { display: flex; align-items: center; gap: var(--hf-s-sm); padding: var(--hf-s-xs) 0; border-bottom: 1px dashed #2c312b; }
@@ -200,7 +200,7 @@ function accountName(id: string): string {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-   background: #8a9a7a; color: #171a15; border: none; border-radius: var(--hf-r-sm); padding: var(--hf-s-xs) var(--hf-s-sm); cursor: pointer; font-weight: 600; font-size: var(--hf-f-xs); 
+   background: #8a9a7a; color: #171a15; border: none; border-radius: var(--hf-r-sm); padding: var(--hf-s-xs) var(--hf-s-sm); cursor: pointer; font-weight: var(--hf-fw-semibold); font-size: var(--hf-f-xs); 
   min-height: var(--hf-ctrl-mini);
 }
 .rcp-btn--ghost { background: transparent; border: 1px solid #374136; color: #b7c0a8; }

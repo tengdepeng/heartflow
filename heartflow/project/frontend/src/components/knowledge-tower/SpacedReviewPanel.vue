@@ -191,7 +191,7 @@ onMounted(() => {
 }
 .srp-title {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   letter-spacing: 1px;
   color: var(--text-high, rgba(232, 224, 216, 0.88));
 }
@@ -216,7 +216,7 @@ onMounted(() => {
 }
 .srp-stat b {
   font-size: var(--hf-f-lg);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-high, rgba(232, 224, 216, 0.88));
 }
 .srp-stat span {

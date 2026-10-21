@@ -193,7 +193,7 @@ function intensityLabel(i: MovementIntensity) { return MOVEMENT_INTENSITY_META[i
 }
 .ma-panel-title {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   letter-spacing: 1px;
   color: rgba(240, 242, 255, 0.92);
 }
@@ -219,7 +219,7 @@ function intensityLabel(i: MovementIntensity) { return MOVEMENT_INTENSITY_META[i
 }
 .ma-block-label {
   font-size: var(--hf-f-xs);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   letter-spacing: 1px;
   color: var(--text-medium);
 }
@@ -238,7 +238,7 @@ function intensityLabel(i: MovementIntensity) { return MOVEMENT_INTENSITY_META[i
   background: rgba(255, 255, 255, 0.025);
   border: 1px solid rgba(255, 255, 255, 0.04);
 }
-.ma-ov-num { font-size: var(--hf-f-lg); font-weight: 700; color: rgba(240, 242, 255, 0.92); }
+.ma-ov-num { font-size: var(--hf-f-lg); font-weight: var(--hf-fw-bold); color: rgba(240, 242, 255, 0.92); }
 .ma-ov-label { font-size: var(--hf-f-micro); color: var(--text-low); }
 .ma-hint { margin: 0; font-size: var(--hf-f-xs); color: var(--text-low); line-height: 1.5; }
 .ma-fitness {
@@ -253,7 +253,7 @@ function intensityLabel(i: MovementIntensity) { return MOVEMENT_INTENSITY_META[i
   gap: var(--hf-s-xxs);
   min-width: 80px;
 }
-.ma-fitness-num { font-size: var(--hf-f-3xl); font-weight: 700; color: #b8c4a0; }
+.ma-fitness-num { font-size: var(--hf-f-3xl); font-weight: var(--hf-fw-bold); color: #b8c4a0; }
 .ma-fitness-label { font-size: var(--hf-f-xs); color: var(--text-medium); }
 .ma-fitness-bars {
   flex: 1;
@@ -292,7 +292,7 @@ function intensityLabel(i: MovementIntensity) { return MOVEMENT_INTENSITY_META[i
   justify-content: space-between;
   font-size: var(--hf-f-sm);
 }
-.ma-recovery-score { font-weight: 600; color: rgba(240, 242, 255, 0.9); }
+.ma-recovery-score { font-weight: var(--hf-fw-semibold); color: rgba(240, 242, 255, 0.9); }
 .ma-rest-warn { font-size: var(--hf-f-xs); color: #f0c040; }
 .ma-rest-ok { font-size: var(--hf-f-xs); color: #8a9a7a; }
 .ma-btn {

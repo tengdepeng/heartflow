@@ -188,7 +188,7 @@ function del(id: string): void {
 .rc-row { display: flex; gap: var(--hf-s-sm); flex-wrap: wrap; align-items: center; }
 .rc-title { font-size: var(--hf-f-xs); letter-spacing: 1px; opacity: 0.55; }
 .rc-hint { margin: 0; font-size: var(--hf-f-xs); opacity: 0.5; line-height: 1.6; }
-.rc-hint strong { color: var(--accent, #d4a574); opacity: 0.9; font-weight: 500; }
+.rc-hint strong { color: var(--accent, #d4a574); opacity: 0.9; font-weight: var(--hf-fw-medium); }
 
 .rc-input {
   flex: 1 1 220px; min-width: 0;
@@ -232,7 +232,7 @@ function del(id: string): void {
   background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08);
 }
 .rc-card-main { display: flex; flex-direction: column; gap: var(--hf-s-xxs); min-width: 0; }
-.rc-name { font-size: var(--hf-f-sm); font-weight: 500; }
+.rc-name { font-size: var(--hf-f-sm); font-weight: var(--hf-fw-medium); }
 .rc-url { font-size: var(--hf-f-xs); opacity: 0.45; word-break: break-all; }
 .rc-count { margin: 0; font-size: var(--hf-f-xs); opacity: 0.45; }
 

@@ -220,14 +220,14 @@ function barHeight(minutes: number): string {
 
 .stat-value {
   font-size: var(--hf-f-xl);
-  font-weight: 700;
+  font-weight: var(--hf-fw-bold);
   color: var(--text-primary);
   line-height: 1.2;
 }
 
 .stat-unit {
   font-size: var(--hf-f-base);
-  font-weight: 400;
+  font-weight: var(--hf-fw-regular);
   color: var(--text-secondary);
 }
 
@@ -245,7 +245,7 @@ function barHeight(minutes: number): string {
 
 .trend-title {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   margin-bottom: var(--hf-s-lg);
   color: var(--text-primary);
 }

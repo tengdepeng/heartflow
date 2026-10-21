@@ -315,7 +315,7 @@ section {
 }
 section h3 {
   font-size: var(--hf-f-sm);
-  font-weight: 400;
+  font-weight: var(--hf-fw-regular);
   color: rgba(var(--accent-rgb), 0.55);
   letter-spacing: 2px;
   margin-bottom: var(--hf-s-sm);
@@ -508,7 +508,7 @@ section h3 {
 .mv-stat-num {
   display: block;
   font-size: var(--hf-f-xl);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--accent);
 }
 .mv-stat-label {
@@ -598,7 +598,7 @@ section h3 {
 }
 .mv-move-type {
   font-size: var(--hf-f-sm);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   display: block;
   color: rgba(var(--accent-rgb), 0.8);
 }

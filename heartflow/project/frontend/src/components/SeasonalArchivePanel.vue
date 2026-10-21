@@ -115,7 +115,7 @@ function formatDate(iso: string | null): string {
 }
 .sap-title {
   font-size: var(--hf-f-md);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   letter-spacing: 2px;
   color: var(--accent);
 }
@@ -154,7 +154,7 @@ function formatDate(iso: string | null): string {
 }
 .sap-card-t {
   font-size: var(--hf-f-xs);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: rgba(var(--accent-rgb), 0.6);
   letter-spacing: 1px;
 }
@@ -178,7 +178,7 @@ function formatDate(iso: string | null): string {
 }
 .sap-ov-cell b {
   font-size: var(--hf-f-xl);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--accent);
   line-height: 1.1;
 }
@@ -233,7 +233,7 @@ function formatDate(iso: string | null): string {
 }
 .sap-health-score {
   font-size: var(--hf-f-4xl);
-  font-weight: 700;
+  font-weight: var(--hf-fw-bold);
   color: var(--accent);
   line-height: 1;
 }

@@ -375,7 +375,7 @@ function syncReminders() {
   justify-content: space-between;
   margin-bottom: var(--hf-s-xs);
 }
-.mp-title { font-size: var(--hf-f-base); font-weight: 600; }
+.mp-title { font-size: var(--hf-f-base); font-weight: var(--hf-fw-semibold); }
 .mp-hint { font-size: var(--hf-f-xs); color: #c8a24a; }
 .mp-note {
   margin: 0 0 var(--hf-s-md);
@@ -470,7 +470,7 @@ function syncReminders() {
   justify-content: space-between;
   margin-bottom: var(--hf-s-sm);
 }
-.mp-block-title { font-size: var(--hf-f-sm); font-weight: 600; }
+.mp-block-title { font-size: var(--hf-f-sm); font-weight: var(--hf-fw-semibold); }
 .mp-block-sub { font-size: var(--hf-f-xs); opacity: 0.55; }
 
 /* 今日时点 */
@@ -666,7 +666,7 @@ function syncReminders() {
   font-family: inherit;
   cursor: pointer;
 }
-.mp-sev.is-on { background: rgba(255, 255, 255, 0.06); font-weight: 600; }
+.mp-sev.is-on { background: rgba(255, 255, 255, 0.06); font-weight: var(--hf-fw-semibold); }
 .mp-se-stats { display: flex; flex-direction: column; gap: var(--hf-s-xs); margin-top: var(--hf-s-sm); }
 .mp-se-stat { display: flex; align-items: center; gap: var(--hf-s-sm); font-size: var(--hf-f-xs); }
 .mp-stat-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }

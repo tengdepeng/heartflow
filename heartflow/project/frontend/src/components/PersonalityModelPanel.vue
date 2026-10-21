@@ -536,7 +536,7 @@ function runPredict() {
 }
 .pmp-title {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   letter-spacing: 1px;
   color: var(--text-high);
 }
@@ -593,7 +593,7 @@ function runPredict() {
 }
 .pmp-ov-item b {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-high);
 }
 .pmp-ov-item span {
@@ -722,7 +722,7 @@ function runPredict() {
 }
 .pmp-block-label {
   font-size: var(--hf-f-sm);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-high);
 }
 .pmp-bar-list {
@@ -841,7 +841,7 @@ function runPredict() {
   gap: var(--hf-s-xxs);
 }
 .pmp-item-title {
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-high);
 }
 .pmp-item-desc {

@@ -237,7 +237,7 @@ const posResult = computed(() => result.value.value as { normalized: number; coo
 .dmp-title {
   margin: 0;
   font-size: var(--hf-f-md);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   letter-spacing: 0.02em;
 }
 
@@ -294,7 +294,7 @@ const posResult = computed(() => result.value.value as { normalized: number; coo
 
 .dmp-item-name {
   font-size: var(--hf-f-sm);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
 }
 
 .dmp-item-desc {
@@ -332,7 +332,7 @@ const posResult = computed(() => result.value.value as { normalized: number; coo
 
 .dmp-demo-dim {
   font-size: var(--hf-f-sm);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: #f0c040;
 }
 

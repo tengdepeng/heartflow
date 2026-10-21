@@ -1280,7 +1280,7 @@ const skillSummary = computed(() => {
 
 .career-room-header :deep(.rh-title) {
   font-size: var(--hf-f-3xl);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   font-family: var(--font-heading-zh);
   letter-spacing: 3px;
   color: var(--text-primary, #e8e0d8);
@@ -1324,7 +1324,7 @@ const skillSummary = computed(() => {
   align-items: center;
   gap: var(--hf-s-sm);
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
   margin: 0 0 var(--hf-s-lg);
   letter-spacing: 0.5px;
@@ -1451,14 +1451,14 @@ const skillSummary = computed(() => {
 
 .cos-value {
   font-size: var(--hf-f-3xl);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-primary, #e8e0d8);
   line-height: 1;
 }
 
 .cos-unit {
   font-size: var(--hf-f-md);
-  font-weight: 400;
+  font-weight: var(--hf-fw-regular);
   color: var(--text-muted, rgba(232, 224, 216, 0.44));
 }
 
@@ -1513,7 +1513,7 @@ const skillSummary = computed(() => {
 
 .career-legend-title {
   font-size: var(--hf-f-xs);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
   letter-spacing: 0.5px;
 }
@@ -1606,7 +1606,7 @@ const skillSummary = computed(() => {
 
 .tier-name {
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-primary, #e8e0d8);
   letter-spacing: 0.5px;
   flex: 1;
@@ -1614,7 +1614,7 @@ const skillSummary = computed(() => {
 
 .tier-count {
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-muted, rgba(232, 224, 216, 0.44));
   font-variant-numeric: tabular-nums;
 }
@@ -1695,7 +1695,7 @@ const skillSummary = computed(() => {
 
 .tier-affinity-val {
   font-size: var(--hf-f-xs);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
   font-variant-numeric: tabular-nums;
 }
@@ -1762,7 +1762,7 @@ const skillSummary = computed(() => {
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
   letter-spacing: 0.5px;
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   flex-shrink: 0;
 }
 
@@ -1788,7 +1788,7 @@ const skillSummary = computed(() => {
 
 .project-name {
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-primary, #e8e0d8);
   margin: 0;
   letter-spacing: 0.3px;
@@ -1880,7 +1880,7 @@ const skillSummary = computed(() => {
 
 .career-milestone-title {
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-primary, #e8e0d8);
 }
 
@@ -1961,7 +1961,7 @@ const skillSummary = computed(() => {
 
 .career-modal-title {
   font-size: var(--hf-f-md);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-primary, #e8e0d8);
   margin: 0;
   letter-spacing: 0.5px;
@@ -2015,13 +2015,13 @@ const skillSummary = computed(() => {
 
 .form-label {
   font-size: var(--hf-f-xs);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
   letter-spacing: 0.3px;
 }
 
 .form-label-hint {
-  font-weight: 400;
+  font-weight: var(--hf-fw-regular);
   color: var(--text-muted, rgba(232, 224, 216, 0.44));
   font-size: var(--hf-f-xs);
 }

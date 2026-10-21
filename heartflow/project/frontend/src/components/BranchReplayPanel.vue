@@ -317,7 +317,7 @@ function fmtTime(iso: string) {
 
 .brp-title {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   letter-spacing: 0.03em;
 }
 
@@ -343,7 +343,7 @@ function fmtTime(iso: string) {
 
 .brp-stat b {
   font-size: var(--hf-f-lg);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
 }
 
 .brp-stat span {
@@ -363,7 +363,7 @@ function fmtTime(iso: string) {
 
 .brp-block-label {
   font-size: var(--hf-f-xs);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   opacity: 0.75;
   letter-spacing: 0.04em;
 }
@@ -493,7 +493,7 @@ function fmtTime(iso: string) {
 
 .brp-item-name {
   font-size: var(--hf-f-sm);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -564,7 +564,7 @@ function fmtTime(iso: string) {
 
 .brp-detail-name {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
 }
 
 .brp-progress {
@@ -591,7 +591,7 @@ function fmtTime(iso: string) {
 
 .brp-progress-num {
   font-size: var(--hf-f-xs);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: #e0a96d;
   flex-shrink: 0;
 }
@@ -633,7 +633,7 @@ function fmtTime(iso: string) {
 
 .brp-event-label {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
 }
 
 .brp-event-desc {

@@ -180,7 +180,7 @@ function emLabel(em: string) {
 
 .ccp-metrics { display: flex; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-md); }
 .ccp-metric { flex: 1; display: flex; flex-direction: column; align-items: center; gap: var(--hf-s-xxs); padding: var(--hf-s-sm) var(--hf-s-xs); border-radius: var(--hf-r-md); background: var(--bg-card, rgba(255,255,255,0.03)); }
-.ccp-metric b { font-size: var(--hf-f-base); font-weight: 500; color: #ecd6b5; }
+.ccp-metric b { font-size: var(--hf-f-base); font-weight: var(--hf-fw-medium); color: #ecd6b5; }
 .ccp-metric span { font-size: var(--hf-f-micro); color: rgba(232, 221, 208, 0.4); }
 
 .ccp-roots, .ccp-growth { display: flex; align-items: center; gap: var(--hf-s-sm); flex-wrap: wrap; margin-bottom: var(--hf-s-sm); }

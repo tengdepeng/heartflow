@@ -131,7 +131,7 @@ function distPct(count: number): string {
 }
 .mdp-title {
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--accent);
 }
 .mdp-sub {
@@ -201,7 +201,7 @@ function distPct(count: number): string {
 }
 .mdp-conf {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--accent);
 }
 .mdp-state {
@@ -272,7 +272,7 @@ function distPct(count: number): string {
 .mdp-archive h4 {
   margin: 0 0 var(--hf-s-sm);
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--accent);
 }
 .mdp-metrics {

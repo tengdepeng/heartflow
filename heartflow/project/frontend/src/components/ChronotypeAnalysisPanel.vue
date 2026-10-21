@@ -118,7 +118,7 @@ const chronoDesc = computed(() => CHRONO_META[analysis.value.chronotype].desc)
 }
 .cap-title {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-primary);
   letter-spacing: 0.5px;
 }
@@ -143,7 +143,7 @@ const chronoDesc = computed(() => CHRONO_META[analysis.value.chronotype].desc)
 }
 .cap-block-label {
   font-size: var(--hf-f-xs);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-secondary);
   letter-spacing: 1px;
 }
@@ -172,7 +172,7 @@ const chronoDesc = computed(() => CHRONO_META[analysis.value.chronotype].desc)
 }
 .cap-chrono-name {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--accent);
 }
 .cap-chrono-conf {
@@ -212,12 +212,12 @@ const chronoDesc = computed(() => CHRONO_META[analysis.value.chronotype].desc)
 }
 .cap-metric-value {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-primary);
 }
 .cap-metric-value small {
   font-size: var(--hf-f-micro);
-  font-weight: 400;
+  font-weight: var(--hf-fw-regular);
   opacity: 0.6;
 }
 
@@ -238,7 +238,7 @@ const chronoDesc = computed(() => CHRONO_META[analysis.value.chronotype].desc)
 .cap-rec-pri {
   flex-shrink: 0;
   font-size: var(--hf-f-micro);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-sm);
   height: fit-content;

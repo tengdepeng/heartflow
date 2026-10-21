@@ -340,7 +340,7 @@ const hitRows = computed(() =>
 }
 .tls-title {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
 }
 .tls-sub {
   font-size: var(--hf-f-xs);
@@ -481,7 +481,7 @@ const hitRows = computed(() =>
 }
 .tls-hit-type {
   font-size: var(--hf-f-xs);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: #e8e4d8;
 }
 .tls-hit-score {

@@ -81,7 +81,7 @@ const SAMPLE_EN = 'Mind in flow'
 
 .flp-head { margin-bottom: var(--hf-s-md); }
 .flp-kicker { font-size: var(--hf-f-xs); letter-spacing: 0.14em; color: rgba(var(--accent-rgb), 0.6); }
-.flp-title { margin: var(--hf-s-xxs) 0 0; font-size: var(--hf-f-base); font-weight: 500; color: var(--accent); letter-spacing: 1px; }
+.flp-title { margin: var(--hf-s-xxs) 0 0; font-size: var(--hf-f-base); font-weight: var(--hf-fw-medium); color: var(--accent); letter-spacing: 1px; }
 .flp-sub { margin: var(--hf-s-xs) 0 0; font-size: var(--hf-f-xs); color: rgba(var(--text-primary-rgb), 0.42); }
 
 .flp-group { margin-bottom: var(--hf-s-md); }
@@ -92,7 +92,7 @@ const SAMPLE_EN = 'Mind in flow'
   justify-content: space-between;
   margin-bottom: var(--hf-s-sm);
 }
-.flp-group-label { font-size: var(--hf-f-xs); font-weight: 600; color: var(--text-primary); letter-spacing: 0.5px; }
+.flp-group-label { font-size: var(--hf-f-xs); font-weight: var(--hf-fw-semibold); color: var(--text-primary); letter-spacing: 0.5px; }
 .flp-group-current { font-size: var(--hf-f-xs); color: rgba(var(--accent-rgb), 0.7); }
 
 .flp-grid {
@@ -129,7 +129,7 @@ const SAMPLE_EN = 'Mind in flow'
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.flp-sample--head { font-size: var(--hf-f-md); font-weight: 600; }
+.flp-sample--head { font-size: var(--hf-f-md); font-weight: var(--hf-fw-semibold); }
 
 .flp-sample-en {
   font-size: var(--hf-f-xs);
@@ -145,13 +145,13 @@ const SAMPLE_EN = 'Mind in flow'
   align-items: baseline;
   gap: var(--hf-s-xs);
   font-size: var(--hf-f-xs);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: rgba(var(--text-primary-rgb), 0.85);
 }
 .flp-name em {
   font-style: normal;
   font-size: var(--hf-f-micro);
-  font-weight: 400;
+  font-weight: var(--hf-fw-regular);
   color: rgba(var(--accent-rgb), 0.55);
 }
 

@@ -307,7 +307,7 @@ function goBack() {
 }
 .achat-advisor-name {
   font-size: var(--hf-f-md);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: rgba(255,240,224,0.92);
 }
 .achat-advisor-role {
@@ -318,7 +318,7 @@ function goBack() {
   padding: var(--hf-s-xs) var(--hf-s-md);
   border-radius: var(--hf-r-pill);
   font-size: var(--hf-f-xs);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   flex-shrink: 0;
 }
 
@@ -352,7 +352,7 @@ function goBack() {
 }
 .achat-invalid-title {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: rgba(240, 232, 224, 0.85);
   margin: 0;
 }

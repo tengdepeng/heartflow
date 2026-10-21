@@ -152,7 +152,7 @@ function resetNow(): void {
 }
 .ifp-title {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   letter-spacing: 1px;
   color: rgba(240, 242, 255, 0.92);
 }
@@ -179,7 +179,7 @@ function resetNow(): void {
 }
 .ifp-stat-value {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: rgba(196, 160, 184, 0.95);
 }
 .ifp-stat-label {
@@ -194,7 +194,7 @@ function resetNow(): void {
 }
 .ifp-block-title {
   font-size: var(--hf-f-xs);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   letter-spacing: 2px;
   color: var(--text-medium);
   text-align: center;
@@ -226,7 +226,7 @@ function resetNow(): void {
 .ifp-weight-name {
   flex: 1;
   font-size: var(--hf-f-xs);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: rgba(240, 242, 255, 0.85);
 }
 .ifp-weight-count {
@@ -246,7 +246,7 @@ function resetNow(): void {
   background: rgba(var(--accent-rgb), 0.1);
 }
 .ifp-kw b {
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   opacity: 0.8;
 }
 

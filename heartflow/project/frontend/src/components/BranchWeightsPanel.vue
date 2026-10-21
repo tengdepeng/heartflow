@@ -117,7 +117,7 @@ function branchName(id: string): string {
 }
 .bwp-head { display: flex; align-items: center; justify-content: space-between; gap: var(--hf-s-md); flex-wrap: wrap; margin-bottom: var(--hf-s-md); }
 .bwp-head-left { display: flex; flex-direction: column; gap: var(--hf-s-xxs); }
-.bwp-title { font-size: var(--hf-f-md); font-weight: 700; color: var(--text, #f0d9a8); }
+.bwp-title { font-size: var(--hf-f-md); font-weight: var(--hf-fw-bold); color: var(--text, #f0d9a8); }
 .bwp-sub { font-size: var(--hf-f-xs); opacity: 0.72; }
 .bwp-badge {
   padding: var(--hf-s-xxs) var(--hf-s-md); border-radius: var(--hf-r-pill);
@@ -127,7 +127,7 @@ function branchName(id: string): string {
 .bwp-empty { font-size: var(--hf-f-sm); color: #a6a096; line-height: 1.7; }
 
 .bwp-block { border: 1px solid rgba(195, 159, 106, 0.22); border-radius: var(--hf-r-md); padding: var(--hf-s-sm) var(--hf-s-md); background: rgba(195, 159, 106, 0.06); margin-bottom: var(--hf-s-sm); }
-.bwp-block-title { font-size: var(--hf-f-xs); font-weight: 700; color: #d9c390; margin-bottom: var(--hf-s-xs); }
+.bwp-block-title { font-size: var(--hf-f-xs); font-weight: var(--hf-fw-bold); color: #d9c390; margin-bottom: var(--hf-s-xs); }
 
 .bwp-attention { display: flex; align-items: center; gap: var(--hf-s-sm); padding: var(--hf-s-xxs) 0; font-size: var(--hf-f-xs); border-bottom: 1px dashed rgba(195, 159, 106, 0.12); }
 .bwp-attention-name { flex: 1; color: #e8ddc8; }
@@ -137,7 +137,7 @@ function branchName(id: string): string {
 .bwp-row { padding: var(--hf-s-xs) 0; border-bottom: 1px dashed rgba(195, 159, 106, 0.12); }
 .bwp-row:last-child { border-bottom: none; }
 .bwp-row-head { display: flex; align-items: center; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-xs); }
-.bwp-row-name { font-size: var(--hf-f-sm); font-weight: 600; flex: 1; }
+.bwp-row-name { font-size: var(--hf-f-sm); font-weight: var(--hf-fw-semibold); flex: 1; }
 .bwp-row-priority { padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-pill); font-size: var(--hf-f-xs); white-space: nowrap; }
 .bwp-row-priority.pri-critical { background: rgba(196, 106, 90, 0.2); color: #e0a08a; }
 .bwp-row-priority.pri-high { background: rgba(196, 106, 90, 0.14); color: #e0b08a; }

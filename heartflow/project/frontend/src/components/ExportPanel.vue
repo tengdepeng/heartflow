@@ -102,7 +102,7 @@ function doExport(): void {
   color: #d9decf;
 }
 .ex-head { display: flex; gap: var(--hf-s-sm); align-items: baseline; margin-bottom: var(--hf-s-sm); flex-wrap: wrap; }
-.ex-title { font-weight: 600; }
+.ex-title { font-weight: var(--hf-fw-semibold); }
 .ex-sub { font-size: var(--hf-f-xs); color: #8a9a7a; flex: 1; min-width: 120px; }
 
 .ex-toolbar { display: flex; gap: var(--hf-s-sm); align-items: center; flex-wrap: wrap; }
@@ -113,7 +113,7 @@ function doExport(): void {
 .ex-to { font-size: var(--hf-f-xs); color: #8a9a7a; }
 .ex-btn {
   margin-left: auto; background: #8a9a7a; color: #171a15; border: none; border-radius: var(--hf-r-sm);
-  padding: var(--hf-s-xs) var(--hf-s-md); font-weight: 600; cursor: pointer; font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xs) var(--hf-s-md); font-weight: var(--hf-fw-semibold); cursor: pointer; font-size: var(--hf-f-xs);
 }
 .ex-btn:disabled { opacity: 0.4; cursor: not-allowed; }
 </style>

@@ -174,7 +174,7 @@ onMounted(refresh)
 .cleanup-panel__title {
   margin: 0 0 var(--hf-s-xs);
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-primary, #e8e0d8);
 }
 .cleanup-panel__desc {
@@ -266,7 +266,7 @@ onMounted(refresh)
   border-radius: var(--hf-r-md);
   padding: var(--hf-s-sm) var(--hf-s-lg);
   font-size: var(--hf-f-sm);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   cursor: pointer;
   color: #fff;
   background: linear-gradient(135deg, #5b7cfa, #8a5bfa);
@@ -287,7 +287,7 @@ onMounted(refresh)
 .cleanup-panel__restore-title {
   margin: 0 0 var(--hf-s-sm);
   font-size: var(--hf-f-sm);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
 }
 .cleanup-panel__restore-btn {

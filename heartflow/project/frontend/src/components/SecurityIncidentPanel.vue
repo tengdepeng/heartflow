@@ -285,7 +285,7 @@ function fmtTime(iso: string): string {
 }
 .sip-title {
   font-size: var(--hf-f-md);
-  font-weight: 700;
+  font-weight: var(--hf-fw-bold);
   color: #f0c040;
 }
 .sip-sub {
@@ -405,7 +405,7 @@ function fmtTime(iso: string): string {
 }
 .sip-score-num {
   font-size: var(--hf-f-4xl);
-  font-weight: 800;
+  font-weight: var(--hf-fw-extrabold);
   color: #f0c040;
 }
 .sip-score-label {
@@ -491,7 +491,7 @@ function fmtTime(iso: string): string {
 }
 .sip-item-type {
   color: #e6e6dc;
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
 }
 .sip-item-desc {
   color: rgba(230, 230, 220, 0.8);

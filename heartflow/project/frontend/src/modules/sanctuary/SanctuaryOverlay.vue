@@ -247,7 +247,7 @@ onUnmounted(() => {
 
 .indicator-text {
   font-size: var(--hf-f-lg);
-  font-weight: 300;
+  font-weight: var(--hf-fw-light);
   color: rgba(var(--text-primary-rgb), 0.6);
   letter-spacing: 4px;
 }

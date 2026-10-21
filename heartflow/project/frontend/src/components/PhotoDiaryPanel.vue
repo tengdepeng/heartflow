@@ -840,7 +840,7 @@ async function onImport(e: Event) {
 }
 .pd-panel-title {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: #dce4f0;
 }
 .pd-panel-sub {
@@ -875,7 +875,7 @@ async function onImport(e: Event) {
 .pd-stat-num {
   display: block;
   font-size: var(--hf-f-lg);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: #dce4f0;
 }
 .pd-stat-label {
@@ -998,7 +998,7 @@ async function onImport(e: Event) {
 }
 .pd-month {
   font-size: var(--hf-f-xs);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: #9fc4e8;
   margin: var(--hf-s-md) 0 var(--hf-s-xs);
   padding-bottom: var(--hf-s-xs);
@@ -1035,7 +1035,7 @@ async function onImport(e: Event) {
 .pd-entry-cap-edit .pd-caption { margin-bottom: 0; }
 .pd-entry-date {
   font-size: var(--hf-f-sm);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: #9fc4e8;
 }
 .pd-entry-count {
@@ -1244,7 +1244,7 @@ async function onImport(e: Event) {
 }
 .pd-album-name {
   font-size: var(--hf-f-sm);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: #dce4f0;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1264,7 +1264,7 @@ async function onImport(e: Event) {
 }
 .pd-album-title {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: #dce4f0;
 }
 .pd-album-rename-input {
@@ -1299,7 +1299,7 @@ async function onImport(e: Event) {
 .pd-streak-num {
   display: block;
   font-size: var(--hf-f-lg);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: #9fc4e8;
 }
 .pd-streak-label {
@@ -1316,7 +1316,7 @@ async function onImport(e: Event) {
 }
 .pd-cal-title {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: #dce4f0;
   min-width: 96px;
   text-align: center;
@@ -1466,7 +1466,7 @@ async function onImport(e: Event) {
 }
 .pd-map-detail-name {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: #dce4f0;
 }
 .pd-map-detail-meta {

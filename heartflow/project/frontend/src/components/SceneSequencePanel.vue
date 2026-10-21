@@ -34,7 +34,7 @@ const { sequences, totalSteps } = useSceneSequences()
 .ssp-title {
   margin: 0 0 var(--hf-s-xxs);
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--hf-primary);
 }
 .ssp-sub {
@@ -45,7 +45,7 @@ const { sequences, totalSteps } = useSceneSequences()
 .ssp-section__title {
   margin: 0 0 var(--hf-s-sm);
   font-size: var(--hf-f-sm);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--hf-text);
 }
 .ssp-list {

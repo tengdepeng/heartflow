@@ -172,13 +172,13 @@ async function onImport(e: Event) {
 .ce-title {
   margin: 0;
   font-size: var(--hf-f-sm);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   letter-spacing: 2px;
   color: var(--text-primary, #e8e0d8);
 }
 .ce-opt {
   font-size: var(--hf-f-xs);
-  font-weight: 400;
+  font-weight: var(--hf-fw-regular);
   color: rgba(var(--accent-rgb), 0.5);
   letter-spacing: 1px;
 }

@@ -124,7 +124,7 @@ function doTransfer(): void {
   color: #d9decf;
 }
 .amp-head { display: flex; gap: var(--hf-s-sm); align-items: baseline; margin-bottom: var(--hf-s-sm); }
-.amp-title { font-weight: 600; }
+.amp-title { font-weight: var(--hf-fw-semibold); }
 .amp-sub { font-size: var(--hf-f-xs); color: #8a9a7a; }
 .amp-form {
   display: grid;
@@ -149,7 +149,7 @@ function doTransfer(): void {
   border-radius: var(--hf-r-sm);
   padding: var(--hf-s-xs) var(--hf-s-sm);
   cursor: pointer;
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
 }
 .amp-btn:disabled { opacity: 0.4; cursor: not-allowed; }
 .amp-btn-transfer { background: #6b9fc4; }
@@ -171,7 +171,7 @@ function doTransfer(): void {
 }
 .amp-row-name { flex: 1; }
 .amp-row-type { font-size: var(--hf-f-xs); color: #8a9a7a; width: 64px; }
-.amp-row-bal { font-weight: 600; }
+.amp-row-bal { font-weight: var(--hf-fw-semibold); }
 .amp-row-bal.neg { color: #c46a5a; }
 .amp-row-bal.pos { color: #8a9a7a; }
 .amp-del { background: none; border: none; color: #8a9a7a; cursor: pointer; }

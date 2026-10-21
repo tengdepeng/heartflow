@@ -176,7 +176,7 @@ onMounted(() => generate())
   border: 1px solid rgba(var(--accent-rgb), 0.08);
 }
 
-.vpp-title { font-size: var(--hf-f-base); font-weight: 500; margin: 0 0 var(--hf-s-xs); color: var(--text-high); }
+.vpp-title { font-size: var(--hf-f-base); font-weight: var(--hf-fw-medium); margin: 0 0 var(--hf-s-xs); color: var(--text-high); }
 .vpp-kicker { font-size: var(--hf-f-xs); color: var(--text-secondary); margin: 0 0 var(--hf-s-md); }
 
 .vpp-mode { display: flex; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-md); }

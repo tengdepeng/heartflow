@@ -229,7 +229,7 @@ function shortTime(iso: string): string {
 }
 .lcp-title {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-primary, #e8e0d8);
 }
 .lcp-sub {
@@ -350,7 +350,7 @@ function shortTime(iso: string): string {
 }
 .lcp-group-cat {
   font-size: var(--hf-f-sm);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: #f0c040;
 }
 .lcp-group-count {
@@ -383,7 +383,7 @@ function shortTime(iso: string): string {
 .lcp-item-name {
   display: block;
   font-size: var(--hf-f-sm);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-primary, #e8e0d8);
 }
 .lcp-item-meta {

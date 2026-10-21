@@ -151,7 +151,7 @@ function dateLabel(iso: string): string {
   color: #d9decf;
 }
 .rmp-head { display: flex; gap: var(--hf-s-sm); align-items: baseline; margin-bottom: var(--hf-s-sm); flex-wrap: wrap; }
-.rmp-title { font-weight: 600; }
+.rmp-title { font-weight: var(--hf-fw-semibold); }
 .rmp-sub { font-size: var(--hf-f-xs); color: #8a9a7a; flex: 1; }
 .rmp-count { font-size: var(--hf-f-xs); color: #8a9a7a; }
 
@@ -223,7 +223,7 @@ function dateLabel(iso: string): string {
 .rmp-type--income { background: rgba(138, 154, 122, 0.2); color: #8a9a7a; }
 .rmp-type--expense { background: rgba(196, 106, 90, 0.2); color: #c46a5a; }
 .rmp-main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
-.rmp-cat { color: #d9decf; font-weight: 500; }
+.rmp-cat { color: #d9decf; font-weight: var(--hf-fw-medium); }
 .rmp-desc {
   color: #8a9a7a;
   font-size: var(--hf-f-xs);
@@ -241,7 +241,7 @@ function dateLabel(iso: string): string {
   font-size: var(--hf-f-micro);
 }
 .rmp-account { color: #8a9a7a; font-size: var(--hf-f-xs); white-space: nowrap; }
-.rmp-amount { font-weight: 600; white-space: nowrap; }
+.rmp-amount { font-weight: var(--hf-fw-semibold); white-space: nowrap; }
 .rmp-amount.income { color: #8a9a7a; }
 .rmp-amount.expense { color: #c46a5a; }
 .rmp-date { color: #6b7563; font-size: var(--hf-f-xs); white-space: nowrap; }

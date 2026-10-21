@@ -310,7 +310,7 @@ function intentLabel(i: TaskIntent): string {
   font-size: var(--hf-f-base);
   color: rgba(240, 242, 255, 0.92);
   letter-spacing: 2px;
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
 }
 .mdp-tabs {
   display: flex;
@@ -380,7 +380,7 @@ function intentLabel(i: TaskIntent): string {
 .mdp-letter-empty { text-align: center; padding: var(--hf-s-lg) 0; color: rgba(255, 255, 255, 0.4); }
 .mdp-letter-months { margin: var(--hf-s-md) 0; }
 .mdp-letter-month { margin-bottom: var(--hf-s-md); }
-.mdp-letter-month-label { font-size: var(--hf-f-xs); font-weight: 600; color: var(--accent); display: block; margin-bottom: var(--hf-s-xs); }
+.mdp-letter-month-label { font-size: var(--hf-f-xs); font-weight: var(--hf-fw-semibold); color: var(--accent); display: block; margin-bottom: var(--hf-s-xs); }
 .mdp-letter-notes { margin: 0; padding-left: var(--hf-s-xs); list-style: none; }
 .mdp-letter-notes li { font-size: var(--hf-f-xs); padding: var(--hf-s-xxs) 0; border-left: 2px solid rgba(var(--accent-rgb), 0.2); padding-left: var(--hf-s-sm); }
 .mdp-letter-milestones { display: flex; flex-wrap: wrap; gap: var(--hf-s-xs); margin: var(--hf-s-sm) 0; }

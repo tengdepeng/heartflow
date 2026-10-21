@@ -695,7 +695,7 @@ onMounted(() => { reflectionsStore.load(); loadWordMirror(); loadWordHistory() }
 .cog-overview-num {
   display: block;
   font-size: var(--hf-f-2xl);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--cog-accent);
   line-height: 1.2;
 }
@@ -710,7 +710,7 @@ section {
 }
 section h3 {
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--cog-text-secondary);
   margin-bottom: var(--hf-s-sm);
   opacity: 0.85;
@@ -929,7 +929,7 @@ section h3 {
 }
 .cog-mirror-tab-icon {
   font-size: var(--hf-icon-micro);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
 }
 .cog-mirror-tab-label {
   font-size: var(--hf-f-xs);
@@ -1023,7 +1023,7 @@ section h3 {
 }
 .cog-word-word {
   font-size: var(--hf-f-md);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--cog-accent);
   letter-spacing: 1px;
 }
@@ -1168,7 +1168,7 @@ section h3 {
   text-align: left;
 }
 .crc-icon { font-size: var(--hf-icon-micro); }
-.crc-label { flex: 1; font-size: var(--hf-f-sm); color: var(--cog-text); font-weight: 500; }
+.crc-label { flex: 1; font-size: var(--hf-f-sm); color: var(--cog-text); font-weight: var(--hf-fw-medium); }
 .crc-level { font-size: var(--hf-f-xs); opacity: 0.85; }
 .crc-caret { font-size: var(--hf-f-xs); opacity: 0.4; color: var(--cog-text-muted); }
 .crc-steps { list-style: none; margin: 0; padding: var(--hf-s-xs) var(--hf-s-md) var(--hf-s-md); display: flex; flex-direction: column; gap: var(--hf-s-sm); }
@@ -1211,15 +1211,15 @@ section h3 {
 }
 /* ===== 冥想分析（模块集成） ===== */
 .cog-meditation-section { margin-bottom: var(--hf-s-2xl); position: relative; z-index: var(--hf-z-raised); }
-.cog-meditation-section h3 { font-size: var(--hf-f-base); font-weight: 400; color: rgba(var(--accent-rgb), 0.6); letter-spacing: 1px; margin-bottom: var(--hf-s-sm); }
+.cog-meditation-section h3 { font-size: var(--hf-f-base); font-weight: var(--hf-fw-regular); color: rgba(var(--accent-rgb), 0.6); letter-spacing: 1px; margin-bottom: var(--hf-s-sm); }
 .cog-meditation-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--hf-s-sm); }
 .cog-med-stat { padding: var(--hf-s-md) var(--hf-s-sm); border-radius: var(--hf-r-md); background: var(--card-bg); border: 1px solid rgba(var(--accent-rgb), 0.08); text-align: center; }
-.cog-med-num { font-size: var(--hf-f-lg); font-weight: 500; color: var(--accent); display: block; }
-.cog-med-num small { font-size: var(--hf-f-xs); font-weight: 400; opacity: 0.6; margin-left: var(--hf-s-xxs); }
+.cog-med-num { font-size: var(--hf-f-lg); font-weight: var(--hf-fw-medium); color: var(--accent); display: block; }
+.cog-med-num small { font-size: var(--hf-f-xs); font-weight: var(--hf-fw-regular); opacity: 0.6; margin-left: var(--hf-s-xxs); }
 .cog-med-label { font-size: var(--hf-f-micro); color: rgba(var(--accent-rgb), 0.5); margin-top: var(--hf-s-xxs); display: block; }
 .cog-med-mood { margin-top: var(--hf-s-sm); padding: var(--hf-s-sm) var(--hf-s-md); border-radius: var(--hf-r-sm); background: rgba(var(--accent-rgb), 0.04); display: flex; justify-content: space-between; align-items: center; }
 .cog-med-mood-label { font-size: var(--hf-f-xs); color: rgba(var(--accent-rgb), 0.5); }
-.cog-med-mood-value { font-size: var(--hf-f-base); font-weight: 500; }
+.cog-med-mood-value { font-size: var(--hf-f-base); font-weight: var(--hf-fw-medium); }
 .cog-med-mood-value.positive { color: #34d399; }
 .cog-med-mood-value.negative { color: #ef4444; }
 

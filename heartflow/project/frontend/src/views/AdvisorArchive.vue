@@ -257,7 +257,7 @@ function goBack() {
 }
 .aar-title {
   font-size: var(--hf-f-2xl);
-  font-weight: 400;
+  font-weight: var(--hf-fw-regular);
   letter-spacing: 6px;
   color: var(--accent);
   margin: 0;
@@ -286,7 +286,7 @@ function goBack() {
 }
 .aar-overview-value {
   font-size: var(--hf-f-xl);
-  font-weight: 700;
+  font-weight: var(--hf-fw-bold);
   color: var(--accent);
   line-height: 1.2;
 }
@@ -351,7 +351,7 @@ function goBack() {
 }
 .aar-name {
   font-size: var(--hf-f-md);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-primary);
 }
 .aar-role {
@@ -362,7 +362,7 @@ function goBack() {
   padding: var(--hf-s-xs) var(--hf-s-md);
   border-radius: var(--hf-r-badge);
   font-size: var(--hf-f-xs);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   background: rgba(160,160,160,0.2);
   color: rgba(255,255,255,0.45);
   white-space: nowrap;
@@ -388,7 +388,7 @@ function goBack() {
 }
 .aar-info-value {
   color: rgba(232,221,208,0.7);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
 }
 
 /* ---- Card Actions ---- */
@@ -439,7 +439,7 @@ function goBack() {
 }
 .aar-section-label {
   font-size: var(--hf-f-sm);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: rgba(var(--accent-rgb), 0.45);
   margin: 0 0 var(--hf-s-sm);
   letter-spacing: 0.5px;

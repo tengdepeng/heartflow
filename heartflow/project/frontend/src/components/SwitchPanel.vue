@@ -127,7 +127,7 @@ function pickSurface(v: SurfaceState) {
 
 .sp-title {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   letter-spacing: 0.04em;
   color: var(--accent, #d4a574);
 }
@@ -156,7 +156,7 @@ function pickSurface(v: SurfaceState) {
 .sp-group-title {
   margin: 0 0 var(--hf-s-sm);
   font-size: var(--hf-f-xs);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   letter-spacing: 0.08em;
   color: #9b9079;
   text-transform: none;

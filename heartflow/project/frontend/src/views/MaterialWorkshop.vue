@@ -1036,7 +1036,7 @@ function handleSelectMetaphor(type: MetaphorType) {
   align-items: center;
   gap: var(--hf-s-sm);
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
   margin: 0 0 var(--hf-s-xs);
   letter-spacing: 0.5px;
@@ -1124,7 +1124,7 @@ function handleSelectMetaphor(type: MetaphorType) {
 
 .pack-card-name {
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-primary, #e8e0d8);
   margin: 0;
   letter-spacing: 0.5px;
@@ -1301,7 +1301,7 @@ function handleSelectMetaphor(type: MetaphorType) {
 .preview-label {
   font-size: var(--hf-f-sm);
   color: var(--text-primary, #e8e0d8);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
 }
 
 .preview-mode {
@@ -1429,7 +1429,7 @@ function handleSelectMetaphor(type: MetaphorType) {
 
 .metaphor-name {
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-primary, #e8e0d8);
   margin: 0;
   letter-spacing: 1px;
@@ -1581,7 +1581,7 @@ function handleSelectMetaphor(type: MetaphorType) {
 
 .room-override-name {
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-primary, #e8e0d8);
   letter-spacing: 0.5px;
 }

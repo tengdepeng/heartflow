@@ -132,7 +132,7 @@ function heatTitle(c?: { key: string; count: number; inFuture: boolean }): strin
 
 /* ---- 头部 ---- */
 .wcal-head { display: flex; align-items: center; gap: var(--hf-s-xs); }
-.wcal-title { font-size: var(--hf-f-sm); font-weight: 600; color: var(--text-primary, #dbe3f7); }
+.wcal-title { font-size: var(--hf-f-sm); font-weight: var(--hf-fw-semibold); color: var(--text-primary, #dbe3f7); }
 .wcal-sub { margin-left: auto; font-size: var(--hf-f-micro); color: var(--text-secondary, #8a94ad); }
 .wcal-nav {
   width: 20px; height: 20px; border-radius: var(--hf-r-xs); flex: none;
@@ -154,7 +154,7 @@ function heatTitle(c?: { key: string; count: number; inFuture: boolean }): strin
 .wcal-cell.is-empty { color: transparent; }
 .wcal-cell.has-mark { background: rgba(120, 140, 200, 0.09); }
 .wcal-cell.is-today {
-  background: var(--ww-accent, #d4a15a); color: #1a1206; font-weight: 700;
+  background: var(--ww-accent, #d4a15a); color: #1a1206; font-weight: var(--hf-fw-bold);
 }
 .wcal-day { line-height: 1; }
 

@@ -750,7 +750,7 @@ onMounted(() => {
 
 .overview-value {
   font-size: var(--hf-f-sm);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-primary);
   letter-spacing: 0.5px;
 }
@@ -771,7 +771,7 @@ onMounted(() => {
 
 .tp-section-title {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--accent);
   margin-bottom: var(--hf-s-md);
   letter-spacing: 1px;
@@ -807,7 +807,7 @@ onMounted(() => {
 
 .tp-toggle-label {
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-primary);
 }
 
@@ -930,7 +930,7 @@ onMounted(() => {
 .tp-seg-option.active {
   background: var(--accent);
   color: var(--bg-primary);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
 }
 
 /* ---- 颜色选择器 ---- */
@@ -1045,7 +1045,7 @@ onMounted(() => {
 
 .status-time {
   font-size: var(--hf-f-sm);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: rgba(232, 221, 208, 0.7);
   letter-spacing: 0.5px;
 }
@@ -1069,7 +1069,7 @@ onMounted(() => {
 .lock-date {
   font-size: var(--hf-f-base);
   color: rgba(232, 221, 208, 0.6);
-  font-weight: 400;
+  font-weight: var(--hf-fw-regular);
 }
 
 .lock-hint {

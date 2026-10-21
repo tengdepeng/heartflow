@@ -139,7 +139,7 @@ onMounted(() => {
 .section-label {
   font-size: var(--hf-f-sm);
   color: var(--text-secondary, rgba(255, 255, 255, 0.55));
-  font-weight: 400;
+  font-weight: var(--hf-fw-regular);
 }
 .section-note {
   font-size: var(--hf-f-xs);
@@ -279,7 +279,7 @@ onMounted(() => {
 }
 .lp-card-label {
   font-size: var(--hf-f-xs);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-primary, rgba(255, 255, 255, 0.85));
 }
 .lp-card-check {

@@ -101,7 +101,7 @@ const polygonPoints = computed(() =>
 
 .sm-panel-title {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   letter-spacing: 1px;
   color: rgba(240, 242, 255, 0.92);
 }

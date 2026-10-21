@@ -116,7 +116,7 @@ onUnmounted(() => {
 }
 .pp-title {
   font-size: var(--hf-f-md);
-  font-weight: 700;
+  font-weight: var(--hf-fw-bold);
 }
 .pp-sub {
   font-size: var(--hf-f-xs);
@@ -159,7 +159,7 @@ onUnmounted(() => {
 }
 .pp-block-label {
   font-size: var(--hf-f-xs);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   opacity: 0.7;
 }
 .pp-input-row {

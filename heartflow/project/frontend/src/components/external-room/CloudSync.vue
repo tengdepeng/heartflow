@@ -301,7 +301,7 @@ async function onFile(e: Event): Promise<void> {
 }
 .cs-stat { display: flex; flex-direction: column; gap: var(--hf-s-xxs); font-size: var(--hf-f-xs); }
 .cs-stat > span { opacity: 0.5; }
-.cs-stat > b { font-weight: 500; font-size: var(--hf-f-sm); }
+.cs-stat > b { font-weight: var(--hf-fw-medium); font-size: var(--hf-f-sm); }
 .cs-stat--err > b { color: #e08a7a; opacity: 0.9; }
 
 .cs-fallback { display: flex; flex-direction: column; gap: var(--hf-s-sm); padding: var(--hf-s-md); border-radius: var(--hf-r-md); background: rgba(212, 165, 116, 0.05); border: 1px solid rgba(212, 165, 116, 0.22); }

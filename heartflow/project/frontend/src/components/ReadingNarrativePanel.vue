@@ -145,7 +145,7 @@ function fallbackCopy(text: string) {
 
 .rdn-title {
   font-size: var(--hf-f-md);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: rgba(var(--text-primary-rgb), 0.85);
   letter-spacing: 1px;
 }
@@ -211,7 +211,7 @@ function fallbackCopy(text: string) {
   top: -12px;
   right: 6px;
   font-size: 64px;
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: rgba(var(--accent-rgb), 0.07);
   line-height: 1;
   pointer-events: none;
@@ -220,7 +220,7 @@ function fallbackCopy(text: string) {
 .rdn-cover-headline {
   margin: 0;
   font-size: var(--hf-f-lg);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--accent);
   letter-spacing: 1px;
 }
@@ -243,7 +243,7 @@ function fallbackCopy(text: string) {
 .rdn-block-title {
   margin: 0;
   font-size: var(--hf-f-sm);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--accent);
   letter-spacing: 1px;
 }
@@ -266,7 +266,7 @@ function fallbackCopy(text: string) {
 
 .rdn-persona-chip b {
   font-size: var(--hf-f-xs);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--accent);
   letter-spacing: 0.5px;
 }
@@ -297,7 +297,7 @@ function fallbackCopy(text: string) {
 
 .rdn-era-season {
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--accent);
 }
 

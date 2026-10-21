@@ -259,7 +259,7 @@ onMounted(() => {
 
 .lpp-metrics { display: flex; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-lg); }
 .lpp-metric { flex: 1; display: flex; flex-direction: column; align-items: center; gap: var(--hf-s-xxs); padding: var(--hf-s-sm) var(--hf-s-xs); border-radius: var(--hf-r-md); background: rgba(255,255,255,0.03); }
-.lpp-metric b { font-size: var(--hf-f-lg); font-weight: 600; color: var(--text-high, rgba(232, 224, 216, 0.88)); font-variant-numeric: tabular-nums; }
+.lpp-metric b { font-size: var(--hf-f-lg); font-weight: var(--hf-fw-semibold); color: var(--text-high, rgba(232, 224, 216, 0.88)); font-variant-numeric: tabular-nums; }
 .lpp-metric span { font-size: var(--hf-f-micro); color: rgba(232, 221, 208, 0.4); }
 
 .lpp-block { display: flex; flex-direction: column; gap: var(--hf-s-sm); padding-top: var(--hf-s-md); border-top: 1px solid rgba(var(--accent-rgb), 0.1); }
@@ -362,9 +362,9 @@ onMounted(() => {
 .lpp-path-head { display: flex; align-items: center; gap: var(--hf-s-sm); }
 .lpp-path-icon { font-size: var(--hf-icon-md); flex-shrink: 0; }
 .lpp-path-title-wrap { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--hf-s-xxs); }
-.lpp-path-name { font-size: var(--hf-f-sm); color: var(--text-high, rgba(232, 224, 216, 0.88)); font-weight: 500; }
+.lpp-path-name { font-size: var(--hf-f-sm); color: var(--text-high, rgba(232, 224, 216, 0.88)); font-weight: var(--hf-fw-medium); }
 .lpp-path-meta { font-size: var(--hf-f-micro); color: rgba(232, 221, 208, 0.45); }
-.lpp-path-pct { font-size: var(--hf-f-base); font-weight: 600; color: var(--path-accent, #8a9a7a); font-variant-numeric: tabular-nums; }
+.lpp-path-pct { font-size: var(--hf-f-base); font-weight: var(--hf-fw-semibold); color: var(--path-accent, #8a9a7a); font-variant-numeric: tabular-nums; }
 .lpp-path-bar { height: 6px; border-radius: var(--hf-r-pill); background: rgba(255,255,255,0.05); overflow: hidden; }
 .lpp-path-bar i { display: block; height: 100%; border-radius: var(--hf-r-pill); background: var(--path-accent, #8a9a7a); transition: width var(--hf-motion-2xl) ease; }
 .lpp-path-foot { display: flex; align-items: center; justify-content: space-between; }

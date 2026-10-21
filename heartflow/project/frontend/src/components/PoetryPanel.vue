@@ -284,7 +284,7 @@ function toggleFav(id: string) {
 
 /* ---- 收藏 ---- */
 .poetry-favs { margin-bottom: var(--hf-s-md); }
-.poetry-subtitle { margin: 0 0 var(--hf-s-sm); font-size: var(--hf-f-xs); color: var(--text-high); font-weight: 500; }
+.poetry-subtitle { margin: 0 0 var(--hf-s-sm); font-size: var(--hf-f-xs); color: var(--text-high); font-weight: var(--hf-fw-medium); }
 .poetry-fav-chips { display: flex; flex-wrap: wrap; gap: var(--hf-s-xs); }
 .poetry-fav-chip {
   display: inline-flex;

@@ -195,7 +195,7 @@ function pct(r: number): string {
 
 .nap-title {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   letter-spacing: 2px;
   color: rgba(var(--accent-rgb), 0.75);
 }
@@ -243,7 +243,7 @@ function pct(r: number): string {
 
 .nap-metric b {
   font-size: var(--hf-f-md);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--accent);
 }
 
@@ -318,7 +318,7 @@ function pct(r: number): string {
   gap: var(--hf-s-xxs);
 }
 
-.nap-ring-inner b { font-size: var(--hf-f-xl); font-weight: 600; color: var(--accent); }
+.nap-ring-inner b { font-size: var(--hf-f-xl); font-weight: var(--hf-fw-semibold); color: var(--accent); }
 .nap-ring-inner span { font-size: var(--hf-f-micro); color: rgba(var(--accent-rgb), 0.4); }
 
 .nap-grade-list { flex: 1; display: flex; flex-direction: column; gap: var(--hf-s-xs); }
@@ -370,7 +370,7 @@ function pct(r: number): string {
   white-space: nowrap;
 }
 
-.nap-health-item-score { font-size: var(--hf-f-sm); font-weight: 600; }
+.nap-health-item-score { font-size: var(--hf-f-sm); font-weight: var(--hf-fw-semibold); }
 
 .nap-health-item-bar { height: 5px; border-radius: var(--hf-r-hair); background: rgba(var(--accent-rgb), 0.08); overflow: hidden; }
 .nap-health-item-bar i { display: block; height: 100%; border-radius: var(--hf-r-hair); transition: width var(--hf-motion-2xl); }

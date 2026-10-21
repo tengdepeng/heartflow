@@ -213,7 +213,7 @@ function fmtTime(iso: string): string {
 .clp-title {
   margin: 0;
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--accent);
   letter-spacing: 1px;
 }
@@ -244,7 +244,7 @@ function fmtTime(iso: string): string {
 
 .clp-stat-num {
   font-size: var(--hf-f-md);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: rgba(var(--text-primary-rgb), 0.9);
 }
 
@@ -479,7 +479,7 @@ function fmtTime(iso: string): string {
 
 .clp-snip-title {
   font-size: var(--hf-f-sm);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: rgba(var(--text-primary-rgb), 0.9);
 }
 

@@ -524,7 +524,7 @@ async function toggleRoomShortcut(entry: { room: RoomNode; config: RoomConfig })
 
 .rm-overview-value {
   font-size: var(--hf-f-3xl);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-primary, #e8e0d8);
   font-variant-numeric: tabular-nums;
 }
@@ -607,7 +607,7 @@ async function toggleRoomShortcut(entry: { room: RoomNode; config: RoomConfig })
   gap: var(--hf-s-md);
   margin: 0 0 var(--hf-s-md);
   font-size: var(--hf-f-base);
-  font-weight: 400;
+  font-weight: var(--hf-fw-regular);
 }
 
 .rm-group-badge {
@@ -617,7 +617,7 @@ async function toggleRoomShortcut(entry: { room: RoomNode; config: RoomConfig })
   border-radius: var(--hf-r-pill);
   font-size: var(--hf-f-xs);
   letter-spacing: 0.05em;
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
 }
 
 .rm-group-badge--gravity {
@@ -710,7 +710,7 @@ async function toggleRoomShortcut(entry: { room: RoomNode; config: RoomConfig })
 
 .rm-room-name {
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-primary, #e8e0d8);
   white-space: nowrap;
   overflow: hidden;

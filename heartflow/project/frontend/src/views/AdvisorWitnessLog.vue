@@ -249,7 +249,7 @@ function handleClear() {
 }
 .awl-title {
   font-size: var(--hf-f-2xl);
-  font-weight: 400;
+  font-weight: var(--hf-fw-regular);
   letter-spacing: 6px;
   color: var(--accent);
   margin: 0;
@@ -263,7 +263,7 @@ function handleClear() {
 }
 .section-label {
   font-size: var(--hf-f-sm);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: rgba(var(--accent-rgb), 0.55);
   margin: 0 0 var(--hf-s-md);
   letter-spacing: 0.5px;
@@ -299,7 +299,7 @@ function handleClear() {
 }
 .awl-summary-value {
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--accent);
 }
 
@@ -393,7 +393,7 @@ function handleClear() {
 }
 .awl-timeline-type {
   font-size: var(--hf-f-xs);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: rgba(var(--accent-rgb), 0.5);
   letter-spacing: 0.3px;
 }

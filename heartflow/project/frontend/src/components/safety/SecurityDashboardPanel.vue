@@ -201,7 +201,7 @@ function fmtTime(iso: string) {
 }
 .sdp-title {
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: rgba(var(--text-primary-rgb), 0.75);
 }
 .sdp-sub {
@@ -226,7 +226,7 @@ function fmtTime(iso: string) {
 }
 .sdp-stat b {
   font-size: var(--hf-f-lg);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: rgba(var(--text-primary-rgb), 0.8);
 }
 .sdp-stat span {

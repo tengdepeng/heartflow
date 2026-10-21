@@ -241,7 +241,7 @@ onUnmounted(() => {
   top: 42%;
   transform: translate(-50%, -50%);
   font-size: var(--hf-f-xl);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   letter-spacing: 4px;
   font-family: var(--font-heading-zh, 'Noto Serif SC', 'Noto Sans SC', 'Source Han Serif SC', serif);
   text-shadow: 0 0 20px currentColor, 0 2px 6px rgba(0, 0, 0, 0.4);

@@ -119,7 +119,7 @@ function barHeight(count: number): string {
 }
 .srs-num {
   font-size: var(--hf-f-lg);
-  font-weight: 700;
+  font-weight: var(--hf-fw-bold);
   color: #6b9fc4;
 }
 .srs-label {
@@ -184,7 +184,7 @@ function barHeight(count: number): string {
 }
 .srs-item-title {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
 }
 .srs-badge {
   font-size: var(--hf-f-micro);

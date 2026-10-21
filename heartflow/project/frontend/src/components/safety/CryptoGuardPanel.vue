@@ -178,7 +178,7 @@ function fmtTime(iso: string) {
 }
 .cgp-title {
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: rgba(var(--text-primary-rgb), 0.75);
 }
 .cgp-sub {
@@ -203,7 +203,7 @@ function fmtTime(iso: string) {
 }
 .cgp-stat b {
   font-size: var(--hf-f-md);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: rgba(var(--text-primary-rgb), 0.8);
 }
 .cgp-stat span {

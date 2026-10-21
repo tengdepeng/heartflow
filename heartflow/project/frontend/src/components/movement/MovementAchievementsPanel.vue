@@ -215,7 +215,7 @@ function createPlan() {
 }
 .map2-title {
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--accent, #d4a574);
 }
 .map2-sub {
@@ -399,7 +399,7 @@ function createPlan() {
 .map2-ach-num {
   display: block;
   font-size: var(--hf-f-lg);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--accent, #d4a574);
 }
 .map2-ach-label {
@@ -483,7 +483,7 @@ function createPlan() {
 .map2-score-num {
   display: block;
   font-size: var(--hf-f-lg);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--accent, #d4a574);
 }
 .map2-score-label {

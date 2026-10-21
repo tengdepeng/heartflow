@@ -264,13 +264,13 @@ function formatTime(ts: number): string {
   gap: var(--hf-s-sm);
   margin-bottom: var(--hf-s-sm);
   font-size: var(--hf-f-sm);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-primary, #e8e0d8);
 }
 
 .psp-disabled-hint {
   font-size: var(--hf-f-xs);
-  font-weight: 400;
+  font-weight: var(--hf-fw-regular);
   color: var(--text-dim, rgba(232, 224, 216, 0.48));
 }
 
@@ -317,13 +317,13 @@ function formatTime(ts: number): string {
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
   font-size: var(--hf-f-xs);
-  font-weight: 700;
+  font-weight: var(--hf-fw-bold);
   color: #2a241e;
 }
 
 .psp-risk-type {
   font-size: var(--hf-f-sm);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
 }
 
 .psp-risk-confidence {
@@ -500,7 +500,7 @@ function formatTime(ts: number): string {
 .psp-call-ringing {
   margin: 0;
   font-size: var(--hf-f-sm);
-  font-weight: 700;
+  font-weight: var(--hf-fw-bold);
   color: #c46a5a;
   animation: psp-ring 1.1s ease-in-out infinite;
 }

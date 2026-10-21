@@ -126,7 +126,7 @@ function trendLabel(t: string): string {
   justify-content: space-between;
   margin-bottom: var(--hf-s-md);
 }
-.prp-title { font-size: var(--hf-f-sm); font-weight: 600; color: rgba(232, 192, 96, 0.85); }
+.prp-title { font-size: var(--hf-f-sm); font-weight: var(--hf-fw-semibold); color: rgba(232, 192, 96, 0.85); }
 .prp-sub { font-size: var(--hf-f-xs); color: rgba(232, 192, 96, 0.4); }
 
 .prp-compare {
@@ -145,7 +145,7 @@ function trendLabel(t: string): string {
   background: rgba(0, 0, 0, 0.18);
 }
 .prp-comp-label { font-size: var(--hf-f-micro); color: rgba(232, 192, 96, 0.45); }
-.prp-comp-val { font-size: var(--hf-f-base); font-weight: 600; }
+.prp-comp-val { font-size: var(--hf-f-base); font-weight: var(--hf-fw-semibold); }
 .prp-inc { color: #80c080; }
 .prp-exp { color: #c08080; }
 
@@ -180,7 +180,7 @@ function trendLabel(t: string): string {
   font-size: var(--hf-f-xs);
   color: rgba(232, 192, 96, 0.5);
 }
-.prp-total-item b { color: rgba(232, 192, 96, 0.9); font-weight: 600; }
+.prp-total-item b { color: rgba(232, 192, 96, 0.9); font-weight: var(--hf-fw-semibold); }
 .prp-total-item.pos b { color: #80c080; }
 .prp-total-item.neg b { color: #c08080; }
 .prp-trend--up { color: #80c080; }
@@ -199,7 +199,7 @@ function trendLabel(t: string): string {
   color: rgba(232, 192, 96, 0.5);
   line-height: 1.7;
 }
-.prp-extreme-item b { color: #e8c060; font-weight: 600; }
+.prp-extreme-item b { color: #e8c060; font-weight: var(--hf-fw-semibold); }
 
 .prp-list {
   display: flex;
@@ -218,11 +218,11 @@ function trendLabel(t: string): string {
   font-size: var(--hf-f-xs);
 }
 .prp-row:nth-child(odd) { background: rgba(255, 255, 255, 0.015); }
-.prp-row-per { font-weight: 500; color: rgba(232, 192, 96, 0.85); }
+.prp-row-per { font-weight: var(--hf-fw-medium); color: rgba(232, 192, 96, 0.85); }
 .prp-row-count { color: rgba(232, 192, 96, 0.3); }
 .prp-row-inc { color: #80c080; }
 .prp-row-exp { color: #c08080; }
-.prp-row-bal { font-weight: 600; color: rgba(232, 192, 96, 0.85); }
+.prp-row-bal { font-weight: var(--hf-fw-semibold); color: rgba(232, 192, 96, 0.85); }
 .prp-row-bal.pos { color: #80c080; }
 .prp-row-bal.neg { color: #c08080; }
 

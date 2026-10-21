@@ -140,7 +140,7 @@ function onCanvasUp() {
 
 .whz-head { margin-bottom: var(--hf-s-md); }
 .whz-kicker { font-size: var(--hf-f-xs); letter-spacing: 0.12em; color: rgba(var(--accent-rgb), 0.7); }
-.whz-title { margin: var(--hf-s-xxs) 0 0; font-size: var(--hf-f-md); font-weight: 600; }
+.whz-title { margin: var(--hf-s-xxs) 0 0; font-size: var(--hf-f-md); font-weight: var(--hf-fw-semibold); }
 .whz-sub { margin: var(--hf-s-xs) 0 0; font-size: var(--hf-f-xs); color: rgba(var(--accent-rgb), 0.55); }
 
 .whz-canvas {
@@ -178,7 +178,7 @@ function onCanvasUp() {
   box-shadow: 0 0 0 2px rgba(var(--accent-rgb), 0.4);
 }
 
-.whz-zone-label { font-size: var(--hf-f-xs); font-weight: 600; }
+.whz-zone-label { font-size: var(--hf-f-xs); font-weight: var(--hf-fw-semibold); }
 .whz-zone-action { font-size: var(--hf-f-micro); color: rgba(var(--accent-rgb), 0.7); }
 
 .whz-empty {

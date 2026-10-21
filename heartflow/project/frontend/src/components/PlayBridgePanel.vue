@@ -157,7 +157,7 @@ function priLabel(p: PlayRecommendation['priority']): string {
 }
 .pbp-title {
   font-size: var(--hf-f-base);
-  font-weight: 700;
+  font-weight: var(--hf-fw-bold);
   letter-spacing: 0.04em;
   color: var(--text-strong, #e8e6e1);
 }
@@ -180,7 +180,7 @@ function priLabel(p: PlayRecommendation['priority']): string {
 }
 .pbp-card-t {
   font-size: var(--hf-f-xs);
-  font-weight: 700;
+  font-weight: var(--hf-fw-bold);
   letter-spacing: 0.06em;
   opacity: 0.75;
 }
@@ -346,7 +346,7 @@ function priLabel(p: PlayRecommendation['priority']): string {
   font-size: var(--hf-f-xs);
 }
 .pbp-rec-cat {
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
 }
 .pbp-rec-suggest {
   opacity: 0.7;

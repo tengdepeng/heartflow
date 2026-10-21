@@ -171,7 +171,7 @@ function snapGrowth() {
 
 .bap-title {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   letter-spacing: 2px;
   color: rgba(var(--accent-rgb), 0.75);
 }
@@ -252,7 +252,7 @@ function snapGrowth() {
   gap: var(--hf-s-xxs);
 }
 
-.bap-ring-inner b { font-size: var(--hf-f-xl); font-weight: 600; color: var(--accent); }
+.bap-ring-inner b { font-size: var(--hf-f-xl); font-weight: var(--hf-fw-semibold); color: var(--accent); }
 .bap-ring-inner span { font-size: var(--hf-f-micro); color: rgba(var(--accent-rgb), 0.4); }
 
 .bap-health-metrics {
@@ -272,7 +272,7 @@ function snapGrowth() {
   background: rgba(var(--accent-rgb), 0.05);
 }
 
-.bap-metric b { font-size: var(--hf-f-base); font-weight: 600; color: var(--accent); }
+.bap-metric b { font-size: var(--hf-f-base); font-weight: var(--hf-fw-semibold); color: var(--accent); }
 .bap-metric span { font-size: var(--hf-f-micro); color: rgba(var(--accent-rgb), 0.4); }
 
 /* 雷达 */

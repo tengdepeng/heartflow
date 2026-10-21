@@ -786,7 +786,7 @@ function tierLabel(t: PluginTier): string {
 
 .pm-overview-number {
   font-size: var(--hf-f-3xl);
-  font-weight: 700;
+  font-weight: var(--hf-fw-bold);
   color: var(--accent);
   line-height: 1.1;
   position: relative;
@@ -795,7 +795,7 @@ function tierLabel(t: PluginTier): string {
 .pm-overview-label {
   font-size: var(--hf-f-xs);
   color: rgba(237,224,212,0.68);
-  font-weight: 400;
+  font-weight: var(--hf-fw-regular);
   position: relative;
 }
 
@@ -808,7 +808,7 @@ function tierLabel(t: PluginTier): string {
 
 .pm-section-title {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: #ede0d4;
   margin-bottom: var(--hf-s-md);
   padding-bottom: var(--hf-s-sm);
@@ -820,7 +820,7 @@ function tierLabel(t: PluginTier): string {
 
 .pm-section-count {
   font-size: var(--hf-f-micro);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: rgba(237,224,212,0.68);
   background: rgba(var(--accent-rgb), 0.08);
   padding: var(--hf-s-xxs) var(--hf-s-sm);
@@ -981,7 +981,7 @@ function tierLabel(t: PluginTier): string {
 
 .pm-plugin-name {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: #ede0d4;
   margin-bottom: var(--hf-s-xxs);
   display: flex;
@@ -992,14 +992,14 @@ function tierLabel(t: PluginTier): string {
 .pm-plugin-version {
   font-size: var(--hf-f-xs);
   color: rgba(237,224,212,0.6);
-  font-weight: 400;
+  font-weight: var(--hf-fw-regular);
 }
 
 .pm-tier-badge {
   font-size: var(--hf-f-micro);
   padding: var(--hf-s-xxs) var(--hf-s-xs);
   border-radius: var(--hf-r-xs);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
 }
 
 .pm-tier-badge.pm-tier-community {
@@ -1119,7 +1119,7 @@ function tierLabel(t: PluginTier): string {
 .pm-update-version {
   font-size: var(--hf-f-xs);
   color: var(--accent);
-  font-weight: 400;
+  font-weight: var(--hf-fw-regular);
   font-family: var(--font-mono, 'SF Mono', 'Fira Code', monospace);
 }
 
@@ -1134,7 +1134,7 @@ function tierLabel(t: PluginTier): string {
   border-radius: var(--hf-r-xs);
   background: rgba(232,115,115,0.14);
   color: #e87373;
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
 }
 
 /* ---- Actions ---- */
@@ -1258,14 +1258,14 @@ function tierLabel(t: PluginTier): string {
 
 .pm-sandbox-stat-num {
   font-size: var(--hf-f-xl);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: #ede0d4;
   line-height: 1.1;
 }
 
 .pm-sandbox-stat-num em {
   font-size: var(--hf-f-xs);
-  font-weight: 400;
+  font-weight: var(--hf-fw-regular);
   color: rgba(237,224,212,0.5);
   font-style: normal;
 }
@@ -1402,14 +1402,14 @@ function tierLabel(t: PluginTier): string {
   gap: var(--hf-s-xs);
   font-size: var(--hf-f-sm);
   color: #ede0d4;
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
 }
 
 .pm-sandbox-tier-badge {
   font-size: var(--hf-f-micro);
   padding: var(--hf-s-xxs) var(--hf-s-xs);
   border-radius: var(--hf-r-xs);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   letter-spacing: 0.5px;
 }
 
@@ -1701,7 +1701,7 @@ function tierLabel(t: PluginTier): string {
 .pm-doc-subtitle {
   margin: 0 0 var(--hf-s-sm);
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: rgba(237, 224, 212, 0.92);
   letter-spacing: 0.03em;
 }
@@ -1734,7 +1734,7 @@ function tierLabel(t: PluginTier): string {
 
 .pm-doc-row.pm-doc-head {
   font-size: var(--hf-f-xs);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: rgba(200, 180, 150, 0.55);
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -1762,7 +1762,7 @@ function tierLabel(t: PluginTier): string {
 .pm-doc-tier {
   font-style: normal;
   color: var(--accent, #d4a574);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
 }
 
 /* 沙箱三级卡片 */
@@ -1796,7 +1796,7 @@ function tierLabel(t: PluginTier): string {
 
 .pm-doc-tier-title {
   font-size: var(--hf-f-sm);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: rgba(237, 224, 212, 0.92);
   display: flex;
   align-items: center;
@@ -1892,7 +1892,7 @@ function tierLabel(t: PluginTier): string {
   background: rgba(216, 185, 138, 0.16);
   color: var(--accent, #d4a574);
   font-size: var(--hf-f-xs);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1944,7 +1944,7 @@ function tierLabel(t: PluginTier): string {
 
 .pm-doc-live-name {
   font-size: var(--hf-f-sm);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: rgba(237, 224, 212, 0.92);
   display: flex;
   align-items: center;

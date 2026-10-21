@@ -209,7 +209,7 @@ function handleAddMilestone(): void {
 
 .lep-elapsed-value {
   font-size: var(--hf-f-lg);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--accent);
   line-height: 1.2;
 }

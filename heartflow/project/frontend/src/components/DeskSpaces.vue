@@ -368,7 +368,7 @@ watch(() => route.query.desk, (id) => {
 .ds-head { display: flex; align-items: center; gap: var(--hf-s-sm); flex: none; }
 .ds-head-icon { font-size: var(--hf-icon-md); }
 .ds-name {
-  flex: 1; min-width: 0; padding: var(--hf-s-xs) var(--hf-s-sm); border-radius: var(--hf-r-sm); font-size: var(--hf-f-base); font-weight: 600;
+  flex: 1; min-width: 0; padding: var(--hf-s-xs) var(--hf-s-sm); border-radius: var(--hf-r-sm); font-size: var(--hf-f-base); font-weight: var(--hf-fw-semibold);
   background: rgba(255, 255, 255, .05); border: 1px solid transparent; color: inherit;
 }
 .ds-name:hover, .ds-name:focus { border-color: color-mix(in srgb, var(--ds-accent, #c49a6a) 45%, transparent); outline: none; }

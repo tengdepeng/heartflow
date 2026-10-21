@@ -266,7 +266,7 @@ onUnmounted(() => {
 .wl-now-icon { font-size: var(--hf-icon-lg); }
 .wl-now-body { display: flex; flex-direction: column; gap: var(--hf-s-xxs); }
 .wl-now-label { font-size: var(--hf-f-micro); color: rgba(232, 221, 208, 0.4); }
-.wl-now-value { font-size: var(--hf-f-base); font-weight: 600; color: var(--text-high, rgba(232, 224, 216, 0.88)); }
+.wl-now-value { font-size: var(--hf-f-base); font-weight: var(--hf-fw-semibold); color: var(--text-high, rgba(232, 224, 216, 0.88)); }
 .wl-now-sub { font-size: var(--hf-f-micro); color: rgba(232, 221, 208, 0.45); }
 
 .wl-ctrl-row { display: flex; align-items: center; gap: var(--hf-s-sm); flex-wrap: wrap; margin-bottom: var(--hf-s-md); }
@@ -310,14 +310,14 @@ onUnmounted(() => {
 
 .wl-legacy-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--hf-s-sm); margin-bottom: var(--hf-s-md); }
 .wl-legacy-stat { display: flex; flex-direction: column; align-items: center; gap: var(--hf-s-xxs); padding: var(--hf-s-sm) var(--hf-s-xs); border-radius: var(--hf-r-md); background: rgba(255,255,255,0.03); }
-.wl-legacy-stat b { font-size: var(--hf-f-lg); font-weight: 600; color: var(--text-high, rgba(232, 224, 216, 0.88)); }
+.wl-legacy-stat b { font-size: var(--hf-f-lg); font-weight: var(--hf-fw-semibold); color: var(--text-high, rgba(232, 224, 216, 0.88)); }
 .wl-legacy-stat span { font-size: var(--hf-f-micro); color: rgba(232, 221, 208, 0.4); }
 
 .wl-gen-current, .wl-gen-item { display: flex; align-items: center; gap: var(--hf-s-sm); padding: var(--hf-s-sm) var(--hf-s-md); border-radius: var(--hf-r-md); background: rgba(255,255,255,0.03); margin-bottom: var(--hf-s-xs); }
 .wl-gen-current { border: 1px solid rgba(138,154,122,0.25); }
 .wl-gen-icon { font-size: var(--hf-icon-sm); }
 .wl-gen-body { display: flex; flex-direction: column; gap: var(--hf-s-xxs); }
-.wl-gen-name { font-size: var(--hf-f-xs); font-weight: 600; color: var(--text-high, rgba(232, 224, 216, 0.88)); }
+.wl-gen-name { font-size: var(--hf-f-xs); font-weight: var(--hf-fw-semibold); color: var(--text-high, rgba(232, 224, 216, 0.88)); }
 .wl-gen-meta { font-size: var(--hf-f-micro); color: rgba(232, 221, 208, 0.45); }
 
 .wl-narrative { margin-top: var(--hf-s-sm); padding: var(--hf-s-sm) var(--hf-s-md); border-radius: var(--hf-r-md); background: rgba(240,192,64,0.05); border: 1px dashed rgba(240,192,64,0.2); }

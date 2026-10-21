@@ -346,7 +346,7 @@ onMounted(() => {
 }
 .scp-title {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   letter-spacing: 1px;
   color: var(--text-high, rgba(232, 224, 216, 0.88));
 }
@@ -371,7 +371,7 @@ onMounted(() => {
 }
 .scp-stat b {
   font-size: var(--hf-f-md);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-high, rgba(232, 224, 216, 0.88));
 }
 .scp-stat span {
@@ -505,7 +505,7 @@ onMounted(() => {
 }
 .scp-scenario-name {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-high, rgba(232, 224, 216, 0.88));
 }
 .scp-scenario-actions {
@@ -615,7 +615,7 @@ onMounted(() => {
 }
 .scp-impact-score {
   font-size: var(--hf-f-2xl);
-  font-weight: 700;
+  font-weight: var(--hf-fw-bold);
   color: #f0c040;
 }
 .scp-impact-score small {
@@ -647,7 +647,7 @@ onMounted(() => {
 }
 .scp-impact-dim b {
   font-size: var(--hf-f-md);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
 }
 .scp-narrative {
   margin-top: var(--hf-s-md);
@@ -658,7 +658,7 @@ onMounted(() => {
 .scp-narrative-label {
   display: block;
   font-size: var(--hf-f-xs);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: #8a9a7a;
   margin-bottom: var(--hf-s-xs);
 }

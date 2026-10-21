@@ -148,7 +148,7 @@ function trendHeight(tier: number): string {
 }
 .ring-name {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
 }
 .ring-label {
   font-size: var(--hf-f-sm);
@@ -236,6 +236,6 @@ function trendHeight(tier: number): string {
   background: linear-gradient(135deg, #6b9fc4, #5ab8a0);
   border-color: transparent;
   color: #fff;
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
 }
 </style>

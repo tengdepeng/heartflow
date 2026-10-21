@@ -59,7 +59,7 @@ function variantOf(kindId: string) {
 
 .wsp-head { margin-bottom: var(--hf-s-md); }
 .wsp-kicker { font-size: var(--hf-f-xs); letter-spacing: 0.12em; color: rgba(var(--accent-rgb), 0.7); }
-.wsp-title { margin: var(--hf-s-xxs) 0 0; font-size: var(--hf-f-md); font-weight: 600; }
+.wsp-title { margin: var(--hf-s-xxs) 0 0; font-size: var(--hf-f-md); font-weight: var(--hf-fw-semibold); }
 .wsp-sub { margin: var(--hf-s-xs) 0 0; font-size: var(--hf-f-xs); color: rgba(var(--accent-rgb), 0.55); }
 
 .wsp-grid {
@@ -131,7 +131,7 @@ function variantOf(kindId: string) {
   transition: background var(--hf-motion-sm) ease, color var(--hf-motion-sm) ease;
 }
 
-.wsp-variants button.active { background: var(--accent); color: var(--bg-primary); font-weight: 600; }
+.wsp-variants button.active { background: var(--accent); color: var(--bg-primary); font-weight: var(--hf-fw-semibold); }
 
 .wsp-kind-reset {
   align-self: flex-end;

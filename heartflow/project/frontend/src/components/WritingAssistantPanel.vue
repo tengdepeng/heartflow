@@ -160,7 +160,7 @@ function fmt(iso: string): string {
 }
 .wa-panel-title {
   font-size: var(--hf-f-md);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: #e8e4d8;
 }
 .wa-panel-sub {
@@ -193,7 +193,7 @@ function fmt(iso: string): string {
 }
 .wa-stat-num {
   font-size: var(--hf-f-xl);
-  font-weight: 700;
+  font-weight: var(--hf-fw-bold);
   color: #c9d6b8;
 }
 .wa-stat-label {
@@ -211,7 +211,7 @@ function fmt(iso: string): string {
 }
 .wa-prompt-title {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: #e8e4d8;
 }
 .wa-prompt-desc {

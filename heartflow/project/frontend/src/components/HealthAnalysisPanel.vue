@@ -294,7 +294,7 @@ function priorityLabel(p: string): string { return PRIORITY_LABEL[p] ?? p }
   background: rgba(255, 255, 255, 0.03); margin-bottom: var(--hf-s-md);
 }
 .ha-verdict-score {
-  font-size: var(--hf-f-6xl); font-weight: 600; line-height: 1; min-width: 84px; text-align: center;
+  font-size: var(--hf-f-6xl); font-weight: var(--hf-fw-semibold); line-height: 1; min-width: 84px; text-align: center;
 }
 .ha-verdict-meta { display: flex; flex-direction: column; gap: var(--hf-s-xs); }
 .ha-verdict-title { font-size: var(--hf-f-base); color: var(--text-high, rgba(232, 224, 216, 0.88)); letter-spacing: 1px; }
@@ -310,7 +310,7 @@ function priorityLabel(p: string): string { return PRIORITY_LABEL[p] ?? p }
   background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.06);
 }
 .ha-score-label { font-size: var(--hf-f-xs); opacity: 0.7; }
-.ha-score-num { font-size: var(--hf-f-2xl); font-weight: 600; }
+.ha-score-num { font-size: var(--hf-f-2xl); font-weight: var(--hf-fw-semibold); }
 .ha-bar { height: 6px; border-radius: var(--hf-r-hair); background: rgba(255, 255, 255, 0.07); overflow: hidden; }
 .ha-bar-fill { height: 100%; border-radius: var(--hf-r-hair); transition: width calc(var(--hf-motion-2xl) + 100ms); }
 .ha-bar-sm { height: 5px; }
@@ -329,7 +329,7 @@ function priorityLabel(p: string): string { return PRIORITY_LABEL[p] ?? p }
 .ha-merid-head { display: flex; align-items: center; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-xs); }
 .ha-merid-name { font-size: var(--hf-f-sm); color: var(--text-high, rgba(232, 224, 216, 0.88)); min-width: 56px; }
 .ha-merid-trend { font-size: var(--hf-f-xs); }
-.ha-merid-rate { margin-left: auto; font-size: var(--hf-f-sm); font-weight: 600; }
+.ha-merid-rate { margin-left: auto; font-size: var(--hf-f-sm); font-weight: var(--hf-fw-semibold); }
 .trend-up { color: #8a9a7a; }
 .trend-down { color: #c46a5a; }
 .trend-mid { color: #f0c040; }
@@ -363,7 +363,7 @@ function priorityLabel(p: string): string { return PRIORITY_LABEL[p] ?? p }
 .ha-rec-cat {
   margin-left: var(--hf-s-xs); font-size: var(--hf-f-micro); color: rgba(240, 192, 64, 0.7);
   border: 1px solid rgba(240, 192, 64, 0.25); border-radius: var(--hf-r-xs); padding: var(--hf-s-xxs) var(--hf-s-xs);
-  font-weight: 400;
+  font-weight: var(--hf-fw-regular);
 }
 .ha-rec-desc { margin: var(--hf-s-xs) 0 0; font-size: var(--hf-f-xs); opacity: 0.6; line-height: 1.7; }
 

@@ -147,7 +147,7 @@ function fmtSigned(n: number): string {
   color: #d9decf;
 }
 .ba2-head { display: flex; gap: var(--hf-s-sm); align-items: center; margin-bottom: var(--hf-s-md); flex-wrap: wrap; }
-.ba2-title { font-weight: 600; }
+.ba2-title { font-weight: var(--hf-fw-semibold); }
 .ba2-sub { font-size: var(--hf-f-xs); color: #8a9a7a; flex: 1; }
 .ba2-mode select {
   background: #161a15; border: 1px solid #374136; border-radius: var(--hf-r-sm);
@@ -156,7 +156,7 @@ function fmtSigned(n: number): string {
 .ba2-card { background: #161a15; border-radius: var(--hf-r-md); padding: var(--hf-s-md); margin-bottom: var(--hf-s-md); }
 .ba2-card:last-child { margin-bottom: 0; }
 .ba2-card-head { display: flex; align-items: center; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-sm); }
-.ba2-card-title { font-size: var(--hf-f-sm); color: #b7c0a8; font-weight: 600; }
+.ba2-card-title { font-size: var(--hf-f-sm); color: #b7c0a8; font-weight: var(--hf-fw-semibold); }
 .ba2-rule { font-size: var(--hf-f-xs); padding: var(--hf-s-xxs) var(--hf-s-xs); border-radius: var(--hf-r-xs); }
 .ba2-rule.ok { background: #8a9a7a; color: #171a15; }
 .ba2-rule.warn { background: #f0c040; color: #171a15; }
@@ -164,7 +164,7 @@ function fmtSigned(n: number): string {
 .ba2-toggle { margin-left: auto; font-size: var(--hf-f-xs); color: #8a9a7a; display: flex; align-items: center; gap: var(--hf-s-xs); }
 .ba2-toggle input { accent-color: #8a9a7a; }
 .ba2-big { display: flex; align-items: baseline; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-xs); }
-.ba2-big-val { font-size: var(--hf-f-3xl); font-weight: 700; color: #8a9a7a; }
+.ba2-big-val { font-size: var(--hf-f-3xl); font-weight: var(--hf-fw-bold); color: #8a9a7a; }
 .ba2-big-val.neg { color: #c46a5a; }
 .ba2-big-label { font-size: var(--hf-f-xs); color: #8a9a7a; }
 .ba2-row { display: flex; justify-content: space-between; font-size: var(--hf-f-xs); color: #8a9a7a; margin-bottom: var(--hf-s-xs); }
@@ -180,7 +180,7 @@ function fmtSigned(n: number): string {
 .ba2-daily { display: flex; gap: var(--hf-s-md); margin-bottom: var(--hf-s-sm); }
 .ba2-daily-item { flex: 1; background: #11140f; border-radius: var(--hf-r-sm); padding: var(--hf-s-sm) var(--hf-s-sm); }
 .ba2-daily-label { display: block; font-size: var(--hf-f-xs); color: #8a9a7a; }
-.ba2-daily-val { display: block; font-size: var(--hf-f-lg); font-weight: 700; color: #d9decf; }
+.ba2-daily-val { display: block; font-size: var(--hf-f-lg); font-weight: var(--hf-fw-bold); color: #d9decf; }
 .ba2-daily-sub { font-size: var(--hf-f-micro); color: #6b7563; }
 .ba2-form { display: flex; gap: var(--hf-s-xs); align-items: center; }
 .ba2-input {
@@ -189,7 +189,7 @@ function fmtSigned(n: number): string {
 }
 .ba2-btn {
   background: #8a9a7a; color: #171a15; border: none; border-radius: var(--hf-r-sm);
-  padding: var(--hf-s-xs) var(--hf-s-md); cursor: pointer; font-weight: 600; flex-shrink: 0;
+  padding: var(--hf-s-xs) var(--hf-s-md); cursor: pointer; font-weight: var(--hf-fw-semibold); flex-shrink: 0;
 }
 .ba2-btn:disabled { opacity: 0.4; cursor: not-allowed; }
 </style>

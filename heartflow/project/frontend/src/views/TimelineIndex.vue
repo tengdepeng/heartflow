@@ -380,7 +380,7 @@ function percentage(count: number, total: number): number {
 
 .ti-nav-label {
   font-size: var(--hf-f-sm);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: rgba(var(--accent-rgb), 0.8);
 }
 
@@ -425,7 +425,7 @@ function percentage(count: number, total: number): number {
 
 .ti-stat-value {
   font-size: var(--hf-f-lg);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--accent);
   line-height: 1.2;
 }
@@ -451,7 +451,7 @@ function percentage(count: number, total: number): number {
   color: rgba(var(--accent-rgb), 0.5);
   letter-spacing: 2px;
   margin-bottom: var(--hf-s-md);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
 }
 
 .section-label-icon {
@@ -487,7 +487,7 @@ function percentage(count: number, total: number): number {
 
 .ti-type-count {
   font-size: var(--hf-f-md);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--accent);
   margin-left: auto;
 }
@@ -516,7 +516,7 @@ function percentage(count: number, total: number): number {
 
 .ti-gov-num {
   font-size: var(--hf-f-xl);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
 }
 
 .ti-gov-label {

@@ -280,7 +280,7 @@ const viewBox = '0 0 260 230'
 }
 .tlr-title {
   font-size: var(--hf-f-md);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   letter-spacing: 1px;
   color: var(--tlr-accent);
 }
@@ -329,7 +329,7 @@ const viewBox = '0 0 260 230'
 }
 .tlr-ov-cell b {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--tlr-accent);
 }
 
@@ -344,7 +344,7 @@ const viewBox = '0 0 260 230'
 .tlr-card-t {
   display: block;
   font-size: var(--hf-f-sm);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   margin-bottom: var(--hf-s-sm);
   color: var(--text-primary, #e8e0d8));
 }

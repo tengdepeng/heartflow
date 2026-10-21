@@ -457,7 +457,7 @@ function toggle() {
   color: var(--accent);
   opacity: 0.3;
   margin-left: var(--hf-s-xxs);
-  font-weight: 400;
+  font-weight: var(--hf-fw-regular);
   white-space: nowrap;
 }
 

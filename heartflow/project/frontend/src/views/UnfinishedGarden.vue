@@ -525,12 +525,12 @@ function confirmCleanup() {
 }
 .stat-num {
   font-size: var(--hf-f-xl);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   letter-spacing: 0.5px;
   color: var(--amber-text);
 }
 .stat-card.accent .stat-num { color: var(--amber-accent); }
-.stat-unit { font-size: var(--hf-f-xs); font-weight: 400; opacity: 0.5; margin-left: var(--hf-s-xxs); }
+.stat-unit { font-size: var(--hf-f-xs); font-weight: var(--hf-fw-regular); opacity: 0.5; margin-left: var(--hf-s-xxs); }
 .stat-label { font-size: var(--hf-f-micro); color: var(--amber-text-secondary); white-space: nowrap; }
 
 /* ========== 通用 section ========== */

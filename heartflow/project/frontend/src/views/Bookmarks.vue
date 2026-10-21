@@ -612,7 +612,7 @@ function fmt(iso: string) {
 }
 .overview-num {
   font-size: var(--hf-f-md);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--accent);
 }
 .overview-label {
@@ -860,7 +860,7 @@ function fmt(iso: string) {
 .drawer-name {
   flex: 1;
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-high);
 }
 .drawer-count {
@@ -1018,7 +1018,7 @@ function fmt(iso: string) {
 }
 .bm-title {
   font-size: var(--hf-f-sm);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;

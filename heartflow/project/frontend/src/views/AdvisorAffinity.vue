@@ -407,7 +407,7 @@ function progressStyle(affinity: number): Record<string, string> {
 
 .af-title {
   font-size: var(--hf-f-2xl);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   letter-spacing: 4px;
   color: var(--accent);
 }
@@ -438,7 +438,7 @@ function progressStyle(affinity: number): Record<string, string> {
 
 .af-stat-value {
   font-size: var(--hf-f-xl);
-  font-weight: 700;
+  font-weight: var(--hf-fw-bold);
   color: var(--accent);
   line-height: 1.2;
 }
@@ -515,7 +515,7 @@ function progressStyle(affinity: number): Record<string, string> {
 
 .af-name {
   font-size: var(--hf-f-md);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-primary);
 }
 
@@ -533,7 +533,7 @@ function progressStyle(affinity: number): Record<string, string> {
   padding: var(--hf-s-xs) var(--hf-s-md);
   border-radius: var(--hf-r-badge);
   font-size: var(--hf-f-xs);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   white-space: nowrap;
 }
 
@@ -553,7 +553,7 @@ function progressStyle(affinity: number): Record<string, string> {
 
 .af-card-tier-cur {
   color: rgba(var(--accent-rgb), 0.7);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
 }
 
 .af-card-tier-nxt {
@@ -587,7 +587,7 @@ function progressStyle(affinity: number): Record<string, string> {
   text-align: center;
   padding: var(--hf-s-xs) 0;
   font-size: var(--hf-f-sm);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--accent);
   border-top: 1px solid rgba(var(--accent-rgb), 0.15);
   letter-spacing: 1px;
@@ -642,7 +642,7 @@ function progressStyle(affinity: number): Record<string, string> {
   border-color: rgba(var(--accent-rgb), 0.25);
 }
 .af-dist-seg.af-dist-empty { opacity: 0.4; }
-.af-dist-n { font-size: var(--hf-f-lg); font-weight: 700; }
+.af-dist-n { font-size: var(--hf-f-lg); font-weight: var(--hf-fw-bold); }
 .af-dist-label { font-size: var(--hf-f-micro); letter-spacing: 1px; opacity: 0.85; }
 
 /* ---- INCR-443：每卡旅程元数据 ---- */
@@ -676,7 +676,7 @@ function progressStyle(affinity: number): Record<string, string> {
 }
 .af-section-title {
   font-size: var(--hf-f-lg);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   letter-spacing: 2px;
   color: var(--accent);
 }
@@ -703,7 +703,7 @@ function progressStyle(affinity: number): Record<string, string> {
 }
 .af-witness-who {
   font-size: var(--hf-f-sm);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-primary);
   flex-shrink: 0;
 }
@@ -743,7 +743,7 @@ function progressStyle(affinity: number): Record<string, string> {
   flex-shrink: 0;
   box-shadow: 0 0 8px currentColor;
 }
-.af-tl-who { font-size:var(--hf-f-sm); font-weight: 600; color: var(--text-primary); flex-shrink: 0; }
+.af-tl-who { font-size:var(--hf-f-sm); font-weight: var(--hf-fw-semibold); color: var(--text-primary); flex-shrink: 0; }
 .af-tl-tier { font-size: var(--hf-f-sm); color: var(--accent); flex-shrink: 0; }
 .af-tl-time { font-size: var(--hf-f-xs); color: rgba(var(--accent-rgb), 0.4); margin-left: auto; flex-shrink: 0; }
 

@@ -1749,12 +1749,12 @@ const astrolabeSearchStyles = ASTROLABE_SEARCH_STYLES
   text-transform: uppercase;
   color: rgba(138, 138, 138, 0.5);
   margin: 0 0 var(--hf-s-sm);
-  font-weight: 400;
+  font-weight: var(--hf-fw-regular);
 }
 
 .settings-room-header :deep(.rh-title) {
   font-size: var(--hf-f-xl);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-primary, #e8e0d8);
   margin: 0;
 }
@@ -1787,7 +1787,7 @@ const astrolabeSearchStyles = ASTROLABE_SEARCH_STYLES
 
 .section-title {
   font-size: var(--hf-f-md);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-primary, #e8e0d8);
   margin: 0 0 var(--hf-s-xs);
 }
@@ -2006,7 +2006,7 @@ const astrolabeSearchStyles = ASTROLABE_SEARCH_STYLES
 
 .sub-title {
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-primary, #e8e0d8);
   margin: 0 0 var(--hf-s-xs);
 }
@@ -2281,7 +2281,7 @@ const astrolabeSearchStyles = ASTROLABE_SEARCH_STYLES
 
 .preset-title {
   font-size: var(--hf-f-sm);
-  font-weight: 400;
+  font-weight: var(--hf-fw-regular);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
   margin: 0 0 var(--hf-s-sm);
 }
@@ -2714,7 +2714,7 @@ const astrolabeSearchStyles = ASTROLABE_SEARCH_STYLES
 
 .opmode-option__label {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   letter-spacing: 0.02em;
 }
 

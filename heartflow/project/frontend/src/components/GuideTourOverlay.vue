@@ -169,7 +169,7 @@ const spotStyle = computed<Record<string, string>>(() => {
 .gt-title {
   margin: 0 0 var(--hf-s-xs);
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--accent);
   letter-spacing: 0.5px;
 }
@@ -213,6 +213,6 @@ const spotStyle = computed<Record<string, string>>(() => {
   border-color: rgba(var(--accent-rgb), 0.4);
   background: rgba(var(--accent-rgb), 0.16);
   color: var(--accent);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
 }
 </style>

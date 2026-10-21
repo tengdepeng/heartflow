@@ -248,7 +248,7 @@ function removeWish(id: string) {
 .wlp-title {
   margin: 0;
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--accent);
   letter-spacing: 1px;
 }
@@ -279,7 +279,7 @@ function removeWish(id: string) {
 .wlp-stat-num {
   display: block;
   font-size: var(--hf-f-md);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: rgba(var(--text-primary-rgb), 0.85);
 }
 
@@ -427,7 +427,7 @@ function removeWish(id: string) {
 .wlp-wish-title {
   flex: 1;
   font-size: var(--hf-f-sm);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: rgba(var(--text-primary-rgb), 0.85);
 }
 

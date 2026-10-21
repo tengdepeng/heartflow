@@ -181,7 +181,7 @@ function fmtDate(iso: string): string {
 }
 .bop-title {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text, #e8ece4);
 }
 .bop-sub {
@@ -198,7 +198,7 @@ function fmtDate(iso: string): string {
 }
 .bop-block-label {
   font-size: var(--hf-f-xs);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--accent, #d4a574);
 }
 .bop-stats {
@@ -217,7 +217,7 @@ function fmtDate(iso: string): string {
 }
 .bop-stat-num {
   font-size: var(--hf-f-lg);
-  font-weight: 700;
+  font-weight: var(--hf-fw-bold);
   color: var(--text, #e8ece4);
 }
 .bop-stat-label {

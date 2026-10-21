@@ -299,7 +299,7 @@ function tagStyle(tag: string) {
 
 .month-title {
   font-size: var(--hf-f-lg);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   cursor: pointer;
   user-select: none;
   display: flex;
@@ -319,7 +319,7 @@ function tagStyle(tag: string) {
   border-radius: var(--hf-r-md);
   background: rgba(54, 214, 231, 0.15);
   color: var(--accent-cyan);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
 }
 
 .prefs-toggle-btn {
@@ -366,7 +366,7 @@ function tagStyle(tag: string) {
   font-size: var(--hf-f-xs);
   color: var(--text-secondary);
   padding: var(--hf-s-xs) 0;
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
 }
 
 /* ── Day Grid ── */
@@ -406,7 +406,7 @@ function tagStyle(tag: string) {
 
 .day-cell.today .day-number {
   color: var(--accent-cyan);
-  font-weight: 700;
+  font-weight: var(--hf-fw-bold);
 }
 
 .day-cell.today {
@@ -421,7 +421,7 @@ function tagStyle(tag: string) {
 
 .day-number {
   font-size: var(--hf-f-sm);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-secondary);
   line-height: 1;
   width: 20px;
@@ -433,7 +433,7 @@ function tagStyle(tag: string) {
 }
 
 .day-number.is-bold {
-  font-weight: 700;
+  font-weight: var(--hf-fw-bold);
 }
 
 .day-number.is-bg {
@@ -469,7 +469,7 @@ function tagStyle(tag: string) {
 
 .day-detail-title {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-primary);
   display: flex;
   align-items: center;
@@ -478,7 +478,7 @@ function tagStyle(tag: string) {
 
 .day-total {
   font-size: var(--hf-f-xs);
-  font-weight: 400;
+  font-weight: var(--hf-fw-regular);
   color: var(--text-secondary);
 }
 
@@ -528,7 +528,7 @@ function tagStyle(tag: string) {
 
 .record-duration {
   color: var(--accent-cyan);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   min-width: 50px;
 }
 
@@ -537,7 +537,7 @@ function tagStyle(tag: string) {
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-md);
   border: 1px solid;
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
 }
 
 .record-note {

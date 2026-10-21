@@ -148,7 +148,7 @@ function layerLabel(layer: string): string {
 }
 .vt-panel-title {
   font-size: var(--hf-f-md);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: #e8e4d8;
 }
 .vt-panel-sub {
@@ -229,7 +229,7 @@ function layerLabel(layer: string): string {
 }
 .vt-gen-name {
   color: #e8e4d8;
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
 }
 .vt-gen-count,
 .vt-gen-strength,

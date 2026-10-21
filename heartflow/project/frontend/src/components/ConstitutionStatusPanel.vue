@@ -313,7 +313,7 @@ function onAckAll(): void {
 
 .summary-num {
   font-size: var(--hf-f-4xl);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   line-height: 1;
   font-family: var(--font-heading-zh);
 }
@@ -324,7 +324,7 @@ function onAckAll(): void {
 
 .summary-label {
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-primary);
 }
 
@@ -374,7 +374,7 @@ function onAckAll(): void {
   border-radius: var(--hf-r-pill);
   background: rgba(var(--accent-rgb), 0.1);
   color: var(--accent);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
 }
 
 /* ---- 分组 ---- */
@@ -399,7 +399,7 @@ function onAckAll(): void {
 
 .status-group-title {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-primary);
   font-family: var(--font-heading-zh);
   letter-spacing: 0.5px;
@@ -498,7 +498,7 @@ function onAckAll(): void {
 
 .status-card-label {
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-primary);
 }
 
@@ -506,7 +506,7 @@ function onAckAll(): void {
   font-size: var(--hf-f-micro);
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   white-space: nowrap;
   flex-shrink: 0;
 }
@@ -589,7 +589,7 @@ function onAckAll(): void {
 .backlog-title {
   display: block;
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-primary);
   font-family: var(--font-heading-zh);
 }

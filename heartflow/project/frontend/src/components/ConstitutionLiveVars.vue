@@ -104,7 +104,7 @@ watch(
 .lv-title {
   margin: 0;
   font-size: var(--hf-f-md);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--accent, #d4a574);
   letter-spacing: 0.04em;
 }
@@ -141,7 +141,7 @@ watch(
 .lv-label {
   font-size: var(--hf-f-sm);
   color: var(--text, #e8e0d4);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
 }
 .lv-var {
   font-size: var(--hf-f-xs);
@@ -150,7 +150,7 @@ watch(
 }
 .lv-value {
   font-size: var(--hf-f-2xl);
-  font-weight: 700;
+  font-weight: var(--hf-fw-bold);
   color: var(--accent, #d4a574);
   line-height: 1.1;
   font-variant-numeric: tabular-nums;

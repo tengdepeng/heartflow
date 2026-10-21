@@ -162,7 +162,7 @@ function statusIcon(s: GoalStatus): string {
 
 .odp-title {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-strong, #d8d3c8);
 }
 
@@ -173,7 +173,7 @@ function statusIcon(s: GoalStatus): string {
 
 .odp-count {
   font-size: var(--hf-f-xl);
-  font-weight: 700;
+  font-weight: var(--hf-fw-bold);
   color: var(--accent, #d4a574);
 }
 
@@ -280,7 +280,7 @@ function statusIcon(s: GoalStatus): string {
 
 .odp-month-label {
   font-size: var(--hf-f-xs);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-dim, rgba(232, 224, 216, 0.48));
   letter-spacing: 0.5px;
 }
@@ -309,7 +309,7 @@ function statusIcon(s: GoalStatus): string {
 
 .odp-card-title {
   font-size: var(--hf-f-sm);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-strong, #d8d3c8);
   white-space: nowrap;
   overflow: hidden;

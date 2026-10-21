@@ -336,7 +336,7 @@ onMounted(() => { evaluate() })
 
 .sr-stats { display: flex; justify-content: center; gap: 2.2rem; margin-top: 1.6rem; }
 .sr-stat { display: flex; flex-direction: column; align-items: center; gap: 0.2rem; }
-.sr-stat-num { font-size: 1.5rem; font-weight: 600; color: var(--text-primary, #e8e0d8); font-variant-numeric: tabular-nums; }
+.sr-stat-num { font-size: 1.5rem; font-weight: var(--hf-fw-semibold); color: var(--text-primary, #e8e0d8); font-variant-numeric: tabular-nums; }
 .sr-stat-num--pending { color: #8a857a; }
 .sr-stat-num--ready { color: #e8c060; }
 .sr-stat-num--done { color: #8a9a7a; }
@@ -369,7 +369,7 @@ onMounted(() => { evaluate() })
 .sr-form-hint { font-size: 0.74rem; color: var(--text-muted, rgba(232, 224, 216, 0.44)); margin: 0; opacity: 0.8; }
 
 .sr-list-section { display: flex; flex-direction: column; gap: 2rem; }
-.sr-group-title { display: flex; align-items: center; gap: 0.6rem; font-size: 0.95rem; font-weight: 500; color: var(--text-muted, rgba(232, 224, 216, 0.44)); margin: 0 0 1rem; letter-spacing: 0.04em; }
+.sr-group-title { display: flex; align-items: center; gap: 0.6rem; font-size: 0.95rem; font-weight: var(--hf-fw-medium); color: var(--text-muted, rgba(232, 224, 216, 0.44)); margin: 0 0 1rem; letter-spacing: 0.04em; }
 .sr-group-dot { width: 8px; height: 8px; border-radius: 50%; }
 .sr-group-dot--pending { background: #8a857a; }
 .sr-group-dot--ready { background: #e8c060; box-shadow: 0 0 8px rgba(232,192,96,0.5); }
@@ -383,7 +383,7 @@ onMounted(() => { evaluate() })
 .sr-card--done { opacity: 0.6; }
 .sr-card-icon { font-size: 1.6rem; flex-shrink: 0; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.04); border-radius: var(--hf-r-md); }
 .sr-card-body { flex: 1; min-width: 0; }
-.sr-card-title { font-size: 0.98rem; font-weight: 500; margin: 0 0 0.2rem; color: var(--text-primary, #e8e0d8); }
+.sr-card-title { font-size: 0.98rem; font-weight: var(--hf-fw-medium); margin: 0 0 0.2rem; color: var(--text-primary, #e8e0d8); }
 .sr-card-desc { font-size: 0.8rem; color: var(--text-muted, rgba(232, 224, 216, 0.44)); margin: 0 0 0.25rem; line-height: 1.5; }
 .sr-card-meta { font-size: 0.73rem; color: var(--text-muted, rgba(232, 224, 216, 0.44)); margin: 0; opacity: 0.85; }
 .sr-card-actions { display: flex; gap: 0.4rem; flex-shrink: 0; }

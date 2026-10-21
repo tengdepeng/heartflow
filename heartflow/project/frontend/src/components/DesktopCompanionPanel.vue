@@ -149,7 +149,7 @@ onMounted(() => companion.tickDaily())
 .dcp-title {
   margin: 0;
   font-size: var(--hf-f-md);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-primary, #e8e0d8);
   font-family: var(--font-heading-zh);
 }
@@ -254,7 +254,7 @@ onMounted(() => companion.tickDaily())
 }
 .dcp-pet-name {
   font-size: var(--hf-f-md);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-primary, #e8e0d8);
 }
 .dcp-pet-sub {

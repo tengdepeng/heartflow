@@ -421,7 +421,7 @@ onMounted(() => {
 .vt-title {
   font-family: var(--font-heading-zh);
   font-size: var(--hf-f-2xl);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   letter-spacing: 4px;
   color: var(--text-high);
   margin-bottom: var(--hf-s-2xl);
@@ -443,7 +443,7 @@ onMounted(() => {
 
 .vt-ov-value {
   font-size: var(--hf-f-xl);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--accent);
   font-variant-numeric: tabular-nums;
 }
@@ -469,7 +469,7 @@ onMounted(() => {
 
 .vt-section-title {
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   margin-bottom: var(--hf-s-md);
   color: var(--text-high);
 }
@@ -751,7 +751,7 @@ onMounted(() => {
 
 .vt-asset-value {
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--accent);
   font-variant-numeric: tabular-nums;
 }

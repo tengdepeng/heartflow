@@ -211,7 +211,7 @@ onMounted(() => {
 }
 .brp-head { margin-bottom: var(--hf-s-md); }
 .brp-title-wrap { display: flex; flex-direction: column; gap: var(--hf-s-xxs); }
-.brp-title { font-size: var(--hf-f-base); color: rgba(255, 246, 230, 0.92); letter-spacing: 2px; font-weight: 600; }
+.brp-title { font-size: var(--hf-f-base); color: rgba(255, 246, 230, 0.92); letter-spacing: 2px; font-weight: var(--hf-fw-semibold); }
 .brp-sub { font-size: var(--hf-f-xs); color: rgba(138, 122, 106, 0.6); letter-spacing: 0.5px; }
 
 .brp-tabs { display: flex; gap: var(--hf-s-xs); flex-wrap: wrap; margin-bottom: var(--hf-s-md); }
@@ -255,7 +255,7 @@ onMounted(() => {
 
 .brp-summary { display: flex; gap: var(--hf-s-sm); }
 .brp-summary-metric { flex: 1; display: flex; flex-direction: column; align-items: center; gap: var(--hf-s-xxs); padding: var(--hf-s-sm) var(--hf-s-xs); border-radius: var(--hf-r-md); background: rgba(138, 122, 106, 0.05); }
-.brp-summary-metric b { font-size: var(--hf-f-base); font-weight: 600; color: #b8a088; font-variant-numeric: tabular-nums; }
+.brp-summary-metric b { font-size: var(--hf-f-base); font-weight: var(--hf-fw-semibold); color: #b8a088; font-variant-numeric: tabular-nums; }
 .brp-summary-metric span { font-size: var(--hf-f-micro); color: rgba(255, 246, 230, 0.4); }
 
 .brp-recs { display: flex; flex-direction: column; gap: var(--hf-s-sm); }
@@ -264,7 +264,7 @@ onMounted(() => {
 .brp-rec-title-wrap { flex: 1; display: flex; flex-direction: column; gap: var(--hf-s-xxs); min-width: 0; }
 .brp-rec-title { font-size: var(--hf-f-sm); color: rgba(255, 246, 230, 0.9); }
 .brp-rec-author { font-size: var(--hf-f-micro); color: rgba(255, 246, 230, 0.4); }
-.brp-rec-score { font-size: var(--hf-f-md); font-weight: 600; color: #b8a088; font-variant-numeric: tabular-nums; }
+.brp-rec-score { font-size: var(--hf-f-md); font-weight: var(--hf-fw-semibold); color: #b8a088; font-variant-numeric: tabular-nums; }
 .brp-rec-reason { display: flex; flex-direction: column; gap: var(--hf-s-xxs); }
 .brp-rec-reason-primary { font-size: var(--hf-f-xs); color: #b8a088; }
 .brp-rec-reason-detail { font-size: var(--hf-f-micro); color: rgba(255, 246, 230, 0.5); line-height: 1.5; }

@@ -148,7 +148,7 @@ function fmt(iso: string): string {
 }
 .rs-panel-title {
   font-size: var(--hf-f-md);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: #e8e4d8;
 }
 .rs-panel-sub {
@@ -181,7 +181,7 @@ function fmt(iso: string): string {
 }
 .rs-stat-num {
   font-size: var(--hf-f-xl);
-  font-weight: 700;
+  font-weight: var(--hf-fw-bold);
   color: #c9d6b8;
 }
 .rs-stat-label {
@@ -205,7 +205,7 @@ function fmt(iso: string): string {
 .rs-due-word {
   flex-shrink: 0;
   color: #e8e4d8;
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
 }
 .rs-due-def {
   flex: 1;
@@ -277,7 +277,7 @@ function fmt(iso: string): string {
 .rs-card-word {
   display: block;
   font-size: var(--hf-f-xl);
-  font-weight: 700;
+  font-weight: var(--hf-fw-bold);
   color: #e8e4d8;
 }
 .rs-card-def {

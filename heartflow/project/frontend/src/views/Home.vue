@@ -448,7 +448,7 @@ watch(() => timer.isCompleted, (done) => {
 
 .focus-title {
   font-size: clamp(18px, 2vw, 24px);
-  font-weight: 400;
+  font-weight: var(--hf-fw-regular);
   line-height: 1.2;
   color: #dfe6f2;
   /* 让出幕僚珠列的纵向空间（珠列由 App.vue 绝对定位在视口中线偏上，

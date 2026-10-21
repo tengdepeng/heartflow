@@ -87,7 +87,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKey))
 .hf-modal__title {
   font-family: var(--font-heading-zh);
   font-size: var(--hf-f-xl);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-primary);
   margin: 0;
 }

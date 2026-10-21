@@ -192,7 +192,7 @@ function formatDate(iso: string | null | undefined): string {
 }
 .trp-title {
   font-size: var(--hf-f-md);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   letter-spacing: 2px;
   color: #e8d8b8;
 }
@@ -213,7 +213,7 @@ function formatDate(iso: string | null | undefined): string {
 }
 .trp-card-t {
   font-size: var(--hf-f-xs);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: rgba(196, 160, 96, 0.6);
   letter-spacing: 1px;
 }
@@ -242,7 +242,7 @@ function formatDate(iso: string | null | undefined): string {
 }
 .trp-ov-cell b {
   font-size: var(--hf-f-xl);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: #e8d8b8;
   line-height: 1.1;
 }
@@ -339,7 +339,7 @@ function formatDate(iso: string | null | undefined): string {
 }
 .trp-health-score {
   font-size: var(--hf-f-4xl);
-  font-weight: 700;
+  font-weight: var(--hf-fw-bold);
   color: #e8d8b8;
   line-height: 1;
 }

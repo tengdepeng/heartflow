@@ -302,7 +302,7 @@ onMounted(() => {
 
 .vs-overview { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--hf-s-sm); }
 .vs-ov-card { display: flex; flex-direction: column; align-items: center; gap: var(--hf-s-xs); padding: var(--hf-s-md) var(--hf-s-sm); border-radius: var(--hf-r-md); background: rgba(255,255,255,0.03); }
-.vs-ov-value { font-size: var(--hf-f-xl); font-weight: 600; color: var(--text-high, rgba(232, 224, 216, 0.88)); }
+.vs-ov-value { font-size: var(--hf-f-xl); font-weight: var(--hf-fw-semibold); color: var(--text-high, rgba(232, 224, 216, 0.88)); }
 .vs-ov-label { font-size: var(--hf-f-xs); color: rgba(232, 221, 208, 0.45); }
 
 .vs-add { display: flex; gap: var(--hf-s-sm); align-items: center; margin-bottom: var(--hf-s-md); flex-wrap: wrap; }
@@ -325,10 +325,10 @@ onMounted(() => {
 .vs-item.inactive { opacity: 0.55; }
 .vs-item-head { display: flex; align-items: center; gap: var(--hf-s-sm); flex-wrap: wrap; margin-bottom: var(--hf-s-xs); }
 .vs-item-avatar { font-size: var(--hf-f-base); }
-.vs-item-name { font-size: var(--hf-f-sm); font-weight: 600; color: var(--text-high, rgba(232, 224, 216, 0.88)); }
+.vs-item-name { font-size: var(--hf-f-sm); font-weight: var(--hf-fw-semibold); color: var(--text-high, rgba(232, 224, 216, 0.88)); }
 .vs-item-role { font-size: var(--hf-f-micro); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-sm); background: rgba(var(--accent-rgb), 0.12); color: rgba(var(--accent-rgb), 0.75); }
 .vs-item-key { font-size: var(--hf-f-micro); color: rgba(232, 221, 208, 0.4); font-family: monospace; }
-.vs-item-code { font-size: var(--hf-f-xs); font-weight: 600; color: #f0c040; font-family: monospace; letter-spacing: 0.5px; }
+.vs-item-code { font-size: var(--hf-f-xs); font-weight: var(--hf-fw-semibold); color: #f0c040; font-family: monospace; letter-spacing: 0.5px; }
 .vs-item-state { font-size: var(--hf-f-micro); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-sm); background: rgba(138,154,122,0.15); color: #8a9a7a; }
 .vs-item-state.off { background: rgba(148,163,184,0.12); color: #94a3b8; }
 .vs-item-meta { font-size: var(--hf-f-micro); color: rgba(232, 221, 208, 0.45); margin-bottom: var(--hf-s-sm); }
@@ -337,7 +337,7 @@ onMounted(() => {
 .vs-footprints { display: flex; flex-direction: column; gap: var(--hf-s-xs); }
 .vs-fp { display: flex; align-items: center; gap: var(--hf-s-sm); padding: var(--hf-s-sm) var(--hf-s-sm); border-radius: var(--hf-r-sm); background: rgba(255,255,255,0.03); font-size: var(--hf-f-xs); }
 .vs-fp-icon { font-size: var(--hf-icon-micro); }
-.vs-fp-name { font-weight: 600; color: var(--text-high, rgba(232, 224, 216, 0.88)); }
+.vs-fp-name { font-weight: var(--hf-fw-semibold); color: var(--text-high, rgba(232, 224, 216, 0.88)); }
 .vs-fp-room { color: rgba(var(--accent-rgb), 0.7); }
 .vs-fp-action { color: rgba(232, 221, 208, 0.5); }
 .vs-fp-time { margin-left: auto; font-size: var(--hf-f-micro); color: rgba(232, 221, 208, 0.35); }

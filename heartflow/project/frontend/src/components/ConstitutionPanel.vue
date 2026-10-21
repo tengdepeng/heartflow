@@ -253,7 +253,7 @@ async function restart(): Promise<void> {
 }
 .cp-title {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-primary);
   font-family: var(--font-heading-zh);
   letter-spacing: 0.5px;
@@ -293,7 +293,7 @@ async function restart(): Promise<void> {
 .cp-group-icon { font-size: var(--hf-icon-micro); }
 .cp-group-label {
   font-size: var(--hf-f-sm);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-primary);
 }
 .cp-group-count {
@@ -338,7 +338,7 @@ async function restart(): Promise<void> {
   background: rgba(var(--accent-rgb), 0.14);
   border-color: rgba(var(--accent-rgb), 0.35);
   color: var(--accent);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
 }
 
 .cp-progress {
@@ -372,7 +372,7 @@ async function restart(): Promise<void> {
   padding: var(--hf-s-md);
   font-size: var(--hf-f-sm);
   font-family: inherit;
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   border: 1px solid rgba(var(--accent-rgb), 0.3);
   border-radius: var(--hf-r-md);
   background: rgba(var(--accent-rgb), 0.12);
@@ -414,7 +414,7 @@ async function restart(): Promise<void> {
 }
 .cp-radar-label.primary {
   fill: var(--accent);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
 }
 
 .cp-primary {
@@ -437,19 +437,19 @@ async function restart(): Promise<void> {
 }
 .cp-primary-name {
   font-size: var(--hf-f-xl);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--accent);
   font-family: var(--font-heading-zh);
 }
 .cp-primary-score {
   font-size: var(--hf-f-2xl);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-primary);
   font-variant-numeric: tabular-nums;
 }
 .cp-primary-score small {
   font-size: var(--hf-f-xs);
-  font-weight: 400;
+  font-weight: var(--hf-fw-regular);
   opacity: 0.6;
 }
 .cp-balance {
@@ -513,7 +513,7 @@ async function restart(): Promise<void> {
 .cp-subtitle {
   margin: 0 0 var(--hf-s-sm);
   font-size: var(--hf-f-sm);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-primary);
 }
 .cp-summary {

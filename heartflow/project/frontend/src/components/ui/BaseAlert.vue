@@ -93,7 +93,7 @@ function onClose() {
   align-items: center;
   justify-content: center;
   font-size: var(--hf-f-xs);
-  font-weight: 700;
+  font-weight: var(--hf-fw-bold);
   border-radius: 50%;
   line-height: 1;
 }

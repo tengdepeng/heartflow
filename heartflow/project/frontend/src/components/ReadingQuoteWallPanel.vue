@@ -68,7 +68,7 @@ function formatTime(iso: string): string {
 
 .rqw-title {
   font-size: var(--hf-f-md);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: rgba(var(--text-primary-rgb), 0.85);
   letter-spacing: 1px;
 }

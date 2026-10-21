@@ -92,7 +92,7 @@ function formatTime(iso: string) {
 }
 .fts-panel-title {
   font-size: var(--hf-f-md);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: #e8e4d8;
 }
 .fts-panel-sub {
@@ -161,7 +161,7 @@ function formatTime(iso: string) {
 }
 .fts-result-type {
   font-size: var(--hf-f-sm);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: #e8e4d8;
 }
 .fts-result-score {

@@ -353,7 +353,7 @@ const resultTableColumns: string[] = ['date', 'domain', 'duration', 'score']
   background: rgba(26, 22, 18, 0.45);
 }
 .tpp-head { margin-bottom: var(--hf-s-md); }
-.tpp-title { font-size: var(--hf-f-base); font-weight: 600; color: var(--text-primary, #e8e0d8); margin: 0 0 var(--hf-s-xs); }
+.tpp-title { font-size: var(--hf-f-base); font-weight: var(--hf-fw-semibold); color: var(--text-primary, #e8e0d8); margin: 0 0 var(--hf-s-xs); }
 .tpp-sub { margin: 0; font-size: var(--hf-f-xs); color: var(--text-secondary, rgba(232, 224, 216, 0.55)); line-height: 1.6; }
 
 .tpp-stats { display: flex; gap: var(--hf-s-lg); margin-bottom: var(--hf-s-md); font-size: var(--hf-f-xs); color: var(--text-secondary, rgba(232, 224, 216, 0.55)); }
@@ -391,7 +391,7 @@ const resultTableColumns: string[] = ['date', 'domain', 'duration', 'score']
   width: 20px; height: 20px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
   background: rgba(212, 165, 116, 0.2); color: var(--text-primary, #e8e0d8); font-size: var(--hf-f-xs); flex: none;
 }
-.tpp-step-op { font-weight: 600; color: var(--text-primary, #e8e0d8); flex: none; }
+.tpp-step-op { font-weight: var(--hf-fw-semibold); color: var(--text-primary, #e8e0d8); flex: none; }
 .tpp-step-summary { flex: 1; color: var(--text-secondary, rgba(232, 224, 216, 0.55)); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .tpp-step-toggle { border: none; background: transparent; color: var(--accent, #d4a574); cursor: pointer; font-size: var(--hf-f-xs); }
 .tpp-step-remove { border: none; background: transparent; color: #c46a5a; cursor: pointer; font-size: var(--hf-f-base); line-height: 1; }
@@ -414,7 +414,7 @@ const resultTableColumns: string[] = ['date', 'domain', 'duration', 'score']
 .tpp-result { border-radius: var(--hf-r-md); border: 1px solid var(--border, rgba(212, 165, 116, 0.15)); overflow: hidden; }
 .tpp-table { width: 100%; border-collapse: collapse; font-size: var(--hf-f-xs); }
 .tpp-table th, .tpp-table td { padding: var(--hf-s-xs) var(--hf-s-sm); text-align: left; border-bottom: 1px solid var(--border, rgba(212, 165, 116, 0.12)); }
-.tpp-table th { color: var(--text-secondary, rgba(232, 224, 216, 0.55)); font-weight: 500; background: rgba(212, 165, 116, 0.05); }
+.tpp-table th { color: var(--text-secondary, rgba(232, 224, 216, 0.55)); font-weight: var(--hf-fw-medium); background: rgba(212, 165, 116, 0.05); }
 .tpp-table td { color: var(--text-primary, #e8e0d8); }
 .tpp-more { padding: var(--hf-s-xs) var(--hf-s-sm); font-size: var(--hf-f-xs); color: var(--text-secondary, rgba(232, 224, 216, 0.55)); }
 .tpp-empty { margin: var(--hf-s-sm) 0 0; font-size: var(--hf-f-xs); color: var(--text-secondary, rgba(232, 224, 216, 0.55)); }

@@ -283,7 +283,7 @@ onMounted(() => {
 
 .storage-title {
   font-size: var(--hf-f-2xl);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   font-family: var(--font-heading-zh);
   letter-spacing: 3px;
   color: var(--text-primary);
@@ -614,7 +614,7 @@ onMounted(() => {
 
 .detail-title {
   font-size: var(--hf-f-md);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-primary);
   margin: 0 0 var(--hf-s-xs);
   letter-spacing: 0.5px;

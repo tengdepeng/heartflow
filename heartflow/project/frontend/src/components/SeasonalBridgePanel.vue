@@ -179,7 +179,7 @@ function priLabel(p: SeasonalRecommendation['priority']): string {
 }
 .sbp-title {
   font-size: var(--hf-f-base);
-  font-weight: 700;
+  font-weight: var(--hf-fw-bold);
   letter-spacing: 0.04em;
   color: var(--text-strong, #e8e6e1);
 }
@@ -205,7 +205,7 @@ function priLabel(p: SeasonalRecommendation['priority']): string {
 }
 .sbp-card-t {
   font-size: var(--hf-f-xs);
-  font-weight: 700;
+  font-weight: var(--hf-fw-bold);
   letter-spacing: 0.06em;
   opacity: 0.75;
 }
@@ -216,7 +216,7 @@ function priLabel(p: SeasonalRecommendation['priority']): string {
   font-size: var(--hf-f-sm);
 }
 .sbp-season-progress {
-  font-weight: 700;
+  font-weight: var(--hf-fw-bold);
   font-size: var(--hf-f-base);
 }
 .sbp-track {
@@ -238,7 +238,7 @@ function priLabel(p: SeasonalRecommendation['priority']): string {
   font-size: var(--hf-f-xs);
 }
 .sbp-term-name {
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
 }
 .sbp-term-desc {
   opacity: 0.65;
@@ -338,7 +338,7 @@ function priLabel(p: SeasonalRecommendation['priority']): string {
   font-size: var(--hf-f-xs);
 }
 .sbp-t2-label {
-  font-weight: 700;
+  font-weight: var(--hf-fw-bold);
   opacity: 0.7;
 }
 .sbp-rec-row {
@@ -372,14 +372,14 @@ function priLabel(p: SeasonalRecommendation['priority']): string {
   font-size: var(--hf-f-xs);
 }
 .sbp-rec-title {
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
 }
 .sbp-rec-desc {
   opacity: 0.7;
 }
 .sbp-review-theme {
   font-size: var(--hf-f-sm);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
 }
 .sbp-review-line {
   font-size: var(--hf-f-xs);

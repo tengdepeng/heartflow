@@ -108,7 +108,7 @@ function onVolume(e: Event) {
 }
 .wn-panel-title {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   letter-spacing: 1px;
   color: var(--text-high);
 }
@@ -175,7 +175,7 @@ function onVolume(e: Event) {
 }
 .wn-scene-label {
   font-size: var(--hf-f-sm);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-high);
 }
 .wn-scene-desc {

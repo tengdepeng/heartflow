@@ -36,7 +36,7 @@ const failures = computed(() => props.bridge.failures?.value ?? [])
 .hfa-title {
   margin: 0 0 var(--hf-s-xxs);
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--hf-primary);
 }
 .hfa-sub {
@@ -47,7 +47,7 @@ const failures = computed(() => props.bridge.failures?.value ?? [])
 .hfa-rec-title {
   margin: 0 0 var(--hf-s-sm);
   font-size: var(--hf-f-sm);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--hf-text);
 }
 .hfa-list {

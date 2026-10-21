@@ -563,7 +563,7 @@ onUnmounted(() => {
 .header__title {
   margin: 0;
   font-size: var(--hf-f-3xl);
-  font-weight: 700;
+  font-weight: var(--hf-fw-bold);
   color: var(--amber-50);
   letter-spacing: 6px;
   text-shadow: 0 0 20px rgba(253, 232, 200, 0.3), 0 2px 4px rgba(0, 0, 0, 0.5);
@@ -585,7 +585,7 @@ onUnmounted(() => {
   align-items: center;
   gap: var(--hf-s-sm);
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--amber-300);
   margin-bottom: var(--hf-s-md);
 }
@@ -640,7 +640,7 @@ onUnmounted(() => {
 
 .lingxi-progress__value {
   font-size: var(--hf-f-lg);
-  font-weight: 700;
+  font-weight: var(--hf-fw-bold);
   color: var(--amber-200);
   font-variant-numeric: tabular-nums;
 }
@@ -736,7 +736,7 @@ onUnmounted(() => {
 
 .provision-item__stock {
   font-size: var(--hf-f-xs);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-xs);
   background: rgba(82, 48, 16, 0.4);
@@ -825,7 +825,7 @@ onUnmounted(() => {
 
 .provision-item__stock-input {
   font-size: var(--hf-f-xs);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
 }
 
 .provision-item__name-input:focus,
@@ -970,7 +970,7 @@ onUnmounted(() => {
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-xs);
   font-size: var(--hf-f-xs);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--amber-50);
   background: rgba(194, 129, 48, 0.25);
 }
@@ -1095,7 +1095,7 @@ onUnmounted(() => {
   border-radius: var(--hf-r-md);
   color: var(--amber-50);
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   letter-spacing: 2px;
   cursor: pointer;
   transition: all var(--hf-motion-lg) ease;
@@ -1134,7 +1134,7 @@ onUnmounted(() => {
 
 .kitchen-today-meals b {
   color: var(--amber-200);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   font-variant-numeric: tabular-nums;
 }
 

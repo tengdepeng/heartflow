@@ -329,13 +329,13 @@ onMounted(() => {
 .da-overview { display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--hf-s-sm); }
 .da-ov-card { display: flex; flex-direction: column; align-items: center; gap: var(--hf-s-xxs); padding: var(--hf-s-md) var(--hf-s-xs); border-radius: var(--hf-r-md); background: rgba(255,255,255,0.03); }
 .da-ov-card--main { background: rgba(var(--accent-rgb), 0.08); border: 1px solid rgba(var(--accent-rgb), 0.15); }
-.da-ov-value { font-size: var(--hf-f-lg); font-weight: 600; color: var(--text-high, rgba(232, 224, 216, 0.88)); font-variant-numeric: tabular-nums; }
+.da-ov-value { font-size: var(--hf-f-lg); font-weight: var(--hf-fw-semibold); color: var(--text-high, rgba(232, 224, 216, 0.88)); font-variant-numeric: tabular-nums; }
 .da-ov-label { font-size: var(--hf-f-micro); color: rgba(232, 221, 208, 0.45); }
 
 .da-two-col { display: grid; grid-template-columns: 1fr 1fr; gap: var(--hf-s-md); }
 .da-panel { padding: var(--hf-s-md) var(--hf-s-md); border-radius: var(--hf-r-md); background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); }
 .da-storage { display: flex; flex-direction: column; gap: var(--hf-s-xs); }
-.da-storage-size { font-size: var(--hf-f-xl); font-weight: 600; color: var(--text-high, rgba(232, 224, 216, 0.88)); }
+.da-storage-size { font-size: var(--hf-f-xl); font-weight: var(--hf-fw-semibold); color: var(--text-high, rgba(232, 224, 216, 0.88)); }
 .da-storage-meta { font-size: var(--hf-f-micro); color: rgba(232, 221, 208, 0.45); }
 .da-trend { display: flex; flex-direction: column; gap: var(--hf-s-sm); }
 .da-trend-badge { align-self: flex-start; font-size: var(--hf-f-xs); padding: var(--hf-s-xxs) var(--hf-s-md); border-radius: var(--hf-r-sm); background: rgba(148,163,184,0.12); color: #94a3b8; }
@@ -347,8 +347,8 @@ onMounted(() => {
 
 .da-health { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--hf-s-sm); }
 .da-health-item { display: flex; align-items: center; gap: var(--hf-s-sm); padding: var(--hf-s-sm) var(--hf-s-md); border-radius: var(--hf-r-md); background: rgba(255,255,255,0.03); }
-.da-health-name { font-size: var(--hf-f-xs); font-weight: 600; color: var(--text-high, rgba(232, 224, 216, 0.88)); }
-.da-health-count { margin-left: auto; font-size: var(--hf-f-sm); font-weight: 600; color: var(--text-high, rgba(232, 224, 216, 0.88)); font-variant-numeric: tabular-nums; }
+.da-health-name { font-size: var(--hf-f-xs); font-weight: var(--hf-fw-semibold); color: var(--text-high, rgba(232, 224, 216, 0.88)); }
+.da-health-count { margin-left: auto; font-size: var(--hf-f-sm); font-weight: var(--hf-fw-semibold); color: var(--text-high, rgba(232, 224, 216, 0.88)); font-variant-numeric: tabular-nums; }
 .da-health-state { font-size: var(--hf-f-micro); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-sm); }
 .da-health--healthy .da-health-state { background: rgba(138,154,122,0.15); color: #8a9a7a; }
 .da-health--warning .da-health-state { background: rgba(240,192,64,0.12); color: #f0c040; }
@@ -358,7 +358,7 @@ onMounted(() => {
 .da-ok-icon { font-size: var(--hf-icon-sm); }
 .da-issues { display: flex; flex-direction: column; gap: var(--hf-s-xs); }
 .da-issue { display: flex; align-items: center; gap: var(--hf-s-sm); padding: var(--hf-s-sm) var(--hf-s-md); border-radius: var(--hf-r-sm); background: rgba(240,192,64,0.06); font-size: var(--hf-f-xs); }
-.da-issue-name { font-weight: 600; color: #f0c040; }
+.da-issue-name { font-weight: var(--hf-fw-semibold); color: #f0c040; }
 .da-issue-detail { color: rgba(232, 221, 208, 0.55); }
 
 .da-export { display: flex; align-items: center; justify-content: space-between; gap: var(--hf-s-md); flex-wrap: wrap; }
@@ -377,7 +377,7 @@ onMounted(() => {
 .da-rec--medium .da-rec-pri { background: rgba(240,192,64,0.12); color: #f0c040; }
 .da-rec--low .da-rec-pri { background: rgba(148,163,184,0.12); color: #94a3b8; }
 .da-rec-body { display: flex; flex-direction: column; gap: var(--hf-s-xxs); }
-.da-rec-title { font-size: var(--hf-f-xs); font-weight: 600; color: var(--text-high, rgba(232, 224, 216, 0.88)); }
+.da-rec-title { font-size: var(--hf-f-xs); font-weight: var(--hf-fw-semibold); color: var(--text-high, rgba(232, 224, 216, 0.88)); }
 .da-rec-desc { font-size: var(--hf-f-xs); color: rgba(232, 221, 208, 0.5); margin: 0; line-height: 1.5; }
 
 /* H13 备份文件磁盘占用 */
@@ -414,7 +414,7 @@ onMounted(() => {
   background: rgba(var(--accent-rgb), 0.08);
   border-bottom: 1px solid rgba(var(--accent-rgb), 0.12);
 }
-.bi-preview-title { flex: 1; font-size: var(--hf-f-sm); font-weight: 600; color: var(--text-high, #e8e0d8); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bi-preview-title { flex: 1; font-size: var(--hf-f-sm); font-weight: var(--hf-fw-semibold); color: var(--text-high, #e8e0d8); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .bi-preview-meta { font-size: var(--hf-f-micro); color: rgba(232,221,208,0.4); }
 .bi-preview-close { background: transparent; border: none; color: rgba(232,221,208,0.6); cursor: pointer; font-size: var(--hf-f-base); padding: var(--hf-s-xxs) var(--hf-s-xs); border-radius: var(--hf-r-xs); }
 .bi-preview-close:hover { background: rgba(255,255,255,0.08); color: #c46a5a; }

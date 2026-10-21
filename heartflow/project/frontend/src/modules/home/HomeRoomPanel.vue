@@ -196,7 +196,7 @@ function selectRoom(id: string) {
 
 .selector-title {
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-primary, #e8e0d8);
   letter-spacing: 2px;
 }
@@ -372,7 +372,7 @@ function selectRoom(id: string) {
 }
 .preview-name {
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-primary, #e8e0d8);
   letter-spacing: 1px;
 }
@@ -398,7 +398,7 @@ function selectRoom(id: string) {
 }
 .today-stat b {
   color: var(--room-color, var(--accent, #d4a574));
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
 }
 
 /* ---- R6：房间卡今日活跃度徽标 ---- */
@@ -413,7 +413,7 @@ function selectRoom(id: string) {
   background: var(--room-color, rgba(var(--accent-rgb), 0.6));
   color: #1a120a;
   font-size: var(--hf-f-micro);
-  font-weight: 700;
+  font-weight: var(--hf-fw-bold);
   line-height: 16px;
   text-align: center;
   box-shadow: 0 0 8px color-mix(in srgb, var(--room-color, #d4a574) 40%, transparent);

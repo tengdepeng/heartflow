@@ -103,7 +103,7 @@ function toggleEnabled(): void {
 }
 .atp-enable__label {
   font-size: var(--hf-f-sm);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: rgba(255, 240, 224, 0.9);
 }
 .atp-enable__desc {
@@ -154,7 +154,7 @@ function toggleEnabled(): void {
 }
 .atp-card__name {
   font-size: var(--hf-f-sm);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: rgba(255, 240, 224, 0.9);
   letter-spacing: 0.5px;
 }

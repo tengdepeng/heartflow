@@ -16,7 +16,7 @@
 // 全部为静态本地数据，不联网、不上传（宪法第一条「本地私有」）。
 // ============================================================
 
-export type TokenGroup = 'radius' | 'space' | 'font' | 'control' | 'icon' | 'zindex' | 'motion'
+export type TokenGroup = 'radius' | 'space' | 'font' | 'control' | 'icon' | 'zindex' | 'motion' | 'weight'
 
 export interface TokenDef {
   group: TokenGroup
@@ -136,6 +136,21 @@ export const TOKEN_DEFS: TokenDef[] = [
   { group: 'motion', key: 'xl', varName: '--hf-duration-xl', label: '动效 · 慢', default: 300, unit: 'ms' },
   { group: 'motion', key: '2xl', varName: '--hf-duration-2xl', label: '动效 · 2xl', default: 400, unit: 'ms' },
   { group: 'motion', key: '3xl', varName: '--hf-duration-3xl', label: '动效 · 3xl', default: 600, unit: 'ms', max: 5000 },
+
+  // ---- 字重（font-weight）· 无单位 ----
+  // 治理前全仓约 2290 处数值字重（600 独占约 1165 处、500 约 636、700 约 241）。
+  // 档位取 CSS 标准关键字数值 200-800；命名用 CSS 关键字（thin/light/regular/
+  // medium/semibold/bold/extrabold）而非 xs/sm——字重是语义刻度，关键字即自文档。
+  // 离群值（450/650 各 2 处，RelationHall/GardenNarrativePanel 可变字体微调）
+  // 保留字面量：映射会改渲染值，违背值守恒。
+  // unit 必须显式 ''（无单位），否则 toCssVars 输出 "600px" 无效值。
+  { group: 'weight', key: 'thin', varName: '--hf-fw-thin', label: '字重 · 极细', default: 200, unit: '', max: 1000 },
+  { group: 'weight', key: 'light', varName: '--hf-fw-light', label: '字重 · 细', default: 300, unit: '', max: 1000 },
+  { group: 'weight', key: 'regular', varName: '--hf-fw-regular', label: '字重 · 常规', default: 400, unit: '', max: 1000 },
+  { group: 'weight', key: 'medium', varName: '--hf-fw-medium', label: '字重 · 中等', default: 500, unit: '', max: 1000 },
+  { group: 'weight', key: 'semibold', varName: '--hf-fw-semibold', label: '字重 · 半粗', default: 600, unit: '', max: 1000 },
+  { group: 'weight', key: 'bold', varName: '--hf-fw-bold', label: '字重 · 粗', default: 700, unit: '', max: 1000 },
+  { group: 'weight', key: 'extrabold', varName: '--hf-fw-extrabold', label: '字重 · 特粗', default: 800, unit: '', max: 1000 },
 ]
 
 /** 令牌分组的中文名（UI 展示） */
@@ -147,6 +162,7 @@ export const TOKEN_GROUP_LABELS: Record<TokenGroup, string> = {
   icon: '图标尺寸',
   zindex: '层级',
   motion: '动效时长',
+  weight: '字重',
 }
 
 /** 以 CSS 变量名为键的覆盖表；值单位统一为 px */

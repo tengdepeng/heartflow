@@ -468,7 +468,7 @@ void openGoalEditor
 
 .bsf-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--hf-s-sm); }
 .bsf-title-wrap { display: flex; flex-direction: column; gap: var(--hf-s-xxs); }
-.bsf-title { font-size: var(--hf-f-md); font-weight: 500; color: rgba(var(--text-primary-rgb), 0.85); letter-spacing: 1px; }
+.bsf-title { font-size: var(--hf-f-md); font-weight: var(--hf-fw-medium); color: rgba(var(--text-primary-rgb), 0.85); letter-spacing: 1px; }
 .bsf-sub { font-size: var(--hf-f-xs); color: rgba(var(--accent-rgb), 0.4); letter-spacing: 0.5px; }
 .bsf-count { font-size: var(--hf-f-xs); color: rgba(var(--accent-rgb), 0.5); white-space: nowrap; padding-top: var(--hf-s-xxs); }
 
@@ -495,7 +495,7 @@ void openGoalEditor
 .bsf-goal { display: flex; flex-direction: column; gap: var(--hf-s-sm); padding: var(--hf-s-md); border-radius: var(--hf-r-md); background: rgba(var(--bg-card-rgb), 0.5); border: 1px solid rgba(var(--accent-rgb), 0.06); }
 .bsf-goal-row { display: flex; align-items: center; gap: var(--hf-s-sm); }
 .bsf-goal-label { font-size: var(--hf-f-xs); color: var(--text-secondary); }
-.bsf-goal-val { font-size: var(--hf-f-sm); color: var(--accent); font-weight: 500; }
+.bsf-goal-val { font-size: var(--hf-f-sm); color: var(--accent); font-weight: var(--hf-fw-medium); }
 .bsf-goal-bar { height: 6px; border-radius: var(--hf-r-hair); background: rgba(var(--accent-rgb), 0.1); overflow: hidden; }
 .bsf-goal-bar i { display: block; height: 100%; border-radius: var(--hf-r-hair); background: linear-gradient(90deg, #c49a5a, #8a9a7a); transition: width var(--hf-motion-xl); }
 .bsf-goal-edit { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--hf-s-sm); }
@@ -537,7 +537,7 @@ void openGoalEditor
 .bsf-shelf { display: flex; flex-direction: column; gap: var(--hf-s-sm); padding-top: var(--hf-s-md); border-top: 1px solid rgba(var(--accent-rgb), 0.06); }
 .bsf-shelf-head { display: flex; align-items: center; gap: var(--hf-s-sm); }
 .bsf-shelf-icon { font-size: var(--hf-icon-micro); }
-.bsf-shelf-name { font-size: var(--hf-f-sm); font-weight: 500; color: var(--accent); letter-spacing: 1px; }
+.bsf-shelf-name { font-size: var(--hf-f-sm); font-weight: var(--hf-fw-medium); color: var(--accent); letter-spacing: 1px; }
 .bsf-shelf-count { font-size: var(--hf-f-xs); color: rgba(var(--accent-rgb), 0.5); }
 .bsf-shelf-empty { margin: 0; font-size: var(--hf-f-xs); color: var(--text-low); padding-left: var(--hf-s-xs); }
 

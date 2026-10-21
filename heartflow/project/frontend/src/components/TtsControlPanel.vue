@@ -208,7 +208,7 @@ onBeforeUnmount(() => {
 .ttp-title {
   margin: 0 0 var(--hf-s-xs);
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--accent);
   letter-spacing: 1px;
 }
@@ -361,7 +361,7 @@ onBeforeUnmount(() => {
 .ttp-sentence.is-active {
   color: var(--accent);
   background: rgba(var(--accent-rgb), 0.1);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   transform: scale(1.015);
   transform-origin: left center;
 }

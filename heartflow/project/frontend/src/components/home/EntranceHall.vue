@@ -422,7 +422,7 @@ onUnmounted(() => {
 
 .entrance-title {
   font-size: var(--hf-f-3xl);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   font-family: var(--font-heading-zh);
   letter-spacing: 3px;
   color: var(--text-high);
@@ -439,7 +439,7 @@ onUnmounted(() => {
 /* ---- 通用 section ---- */
 .section-label {
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-secondary);
   margin: 0 0 var(--hf-s-lg);
   letter-spacing: 0.5px;
@@ -463,7 +463,7 @@ onUnmounted(() => {
 
 .time-display {
   font-size: var(--hf-f-7xl);
-  font-weight: 300;
+  font-weight: var(--hf-fw-light);
   font-family: 'Noto Sans Mono', 'Courier New', monospace;
   color: var(--amber-50);
   letter-spacing: 4px;
@@ -645,7 +645,7 @@ onUnmounted(() => {
 
 .glimpse-value {
   font-size: var(--hf-f-2xl);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-primary, #e8e0d8);
   font-variant-numeric: tabular-nums;
   line-height: 1.1;
@@ -698,7 +698,7 @@ onUnmounted(() => {
 
 .nav-label {
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--accent);
   letter-spacing: 0.5px;
 }

@@ -176,7 +176,7 @@ function onFinished(payload: { sequenceId: string; minutes: number }) {
 
 .msq-head { margin-bottom: var(--hf-s-md); }
 .msq-head-row { display: flex; align-items: center; gap: var(--hf-s-sm); }
-.msq-title { font-size: var(--hf-f-base); font-weight: 500; color: var(--text-high); }
+.msq-title { font-size: var(--hf-f-base); font-weight: var(--hf-fw-medium); color: var(--text-high); }
 .msq-count {
   font-size: var(--hf-f-xs);
   color: var(--text-secondary);
@@ -200,7 +200,7 @@ function onFinished(payload: { sequenceId: string; minutes: number }) {
 .msq-item-head { padding: var(--hf-s-sm) var(--hf-s-md); cursor: pointer; }
 .msq-item-head:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: var(--hf-r-md); }
 .msq-item-title-row { display: flex; align-items: center; justify-content: space-between; gap: var(--hf-s-sm); }
-.msq-name { font-size: var(--hf-f-sm); font-weight: 500; color: var(--text-bright); }
+.msq-name { font-size: var(--hf-f-sm); font-weight: var(--hf-fw-medium); color: var(--text-bright); }
 .msq-dur {
   flex: none;
   font-size: var(--hf-f-micro);

@@ -195,13 +195,13 @@ function doSettle(id: string): void {
   color: #d9decf;
 }
 .lnp-head { display: flex; gap: var(--hf-s-sm); align-items: baseline; margin-bottom: var(--hf-s-sm); flex-wrap: wrap; }
-.lnp-title { font-weight: 600; }
+.lnp-title { font-weight: var(--hf-fw-semibold); }
 .lnp-sub { font-size: var(--hf-f-xs); color: #8a9a7a; flex: 1; }
 
 .lnp-summary { display: flex; gap: var(--hf-s-md); align-items: center; flex-wrap: wrap; margin-bottom: var(--hf-s-sm); }
 .lnp-sum-item { display: flex; align-items: baseline; gap: var(--hf-s-xs); }
 .lnp-sum-label { font-size: var(--hf-f-xs); color: #8a9a7a; }
-.lnp-sum-val { font-weight: 700; font-size: var(--hf-f-base); }
+.lnp-sum-val { font-weight: var(--hf-fw-bold); font-size: var(--hf-f-base); }
 .lnp-sum-val--lend { color: #f0c040; }
 .lnp-sum-val--borrow { color: #6b9fc4; }
 .lnp-sum-overdue { display: flex; gap: var(--hf-s-xs); margin-left: auto; }
@@ -214,7 +214,7 @@ function doSettle(id: string): void {
   background: transparent; border: 1px solid #374136; color: #b7c0a8;
   border-radius: var(--hf-r-sm); padding: var(--hf-s-xs) var(--hf-s-md); cursor: pointer; font-size: var(--hf-f-xs);
 }
-.lnp-tab.active { background: #8a9a7a; color: #171a15; border-color: #8a9a7a; font-weight: 600; }
+.lnp-tab.active { background: #8a9a7a; color: #171a15; border-color: #8a9a7a; font-weight: var(--hf-fw-semibold); }
 
 .lnp-list { display: flex; flex-direction: column; gap: var(--hf-s-xs); margin-bottom: var(--hf-s-md); }
 .lnp-row {
@@ -223,12 +223,12 @@ function doSettle(id: string): void {
 }
 .lnp-row.settled { opacity: 0.55; }
 .lnp-row-main { display: flex; align-items: center; gap: var(--hf-s-sm); flex: 1; min-width: 0; flex-wrap: wrap; }
-.lnp-cp { font-weight: 600; }
-.lnp-amt { color: #f0c040; font-weight: 600; }
+.lnp-cp { font-weight: var(--hf-fw-semibold); }
+.lnp-amt { color: #f0c040; font-weight: var(--hf-fw-semibold); }
 .lnp-rem { color: #b7c0a8; }
 .lnp-rem.zero { color: #8a9a7a; text-decoration: line-through; }
 .lnp-due { color: #8a9a7a; font-size: var(--hf-f-xs); }
-.lnp-due.overdue { color: #c46a5a; font-weight: 600; }
+.lnp-due.overdue { color: #c46a5a; font-weight: var(--hf-fw-semibold); }
 .lnp-note { color: #6b7563; font-size: var(--hf-f-xs); }
 .lnp-badge { font-size: var(--hf-f-micro); border-radius: var(--hf-r-xs); padding: 0 var(--hf-s-xs); }
 .lnp-badge--outstanding { color: #f0c040; border: 1px solid #7a6a2a; }
@@ -239,7 +239,7 @@ function doSettle(id: string): void {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-   background: #8a9a7a; color: #171a15; border: none; border-radius: var(--hf-r-sm); padding: var(--hf-s-xs) var(--hf-s-sm); cursor: pointer; font-weight: 600; font-size: var(--hf-f-xs); 
+   background: #8a9a7a; color: #171a15; border: none; border-radius: var(--hf-r-sm); padding: var(--hf-s-xs) var(--hf-s-sm); cursor: pointer; font-weight: var(--hf-fw-semibold); font-size: var(--hf-f-xs); 
   min-height: var(--hf-ctrl-mini);
 }
 .lnp-btn--ghost { background: transparent; border: 1px solid #374136; color: #b7c0a8; }

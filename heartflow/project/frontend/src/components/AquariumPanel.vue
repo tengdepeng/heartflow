@@ -129,7 +129,7 @@ function onAdd() {
 .aq-title {
   margin: var(--hf-s-xxs) 0 0;
   font-size: var(--hf-f-md);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: #eaf5fb;
 }
 
@@ -296,7 +296,7 @@ function onAdd() {
 
 .aq-stat-num {
   font-size: var(--hf-f-2xl);
-  font-weight: 700;
+  font-weight: var(--hf-fw-bold);
   color: #eaf5fb;
   font-variant-numeric: tabular-nums;
 }

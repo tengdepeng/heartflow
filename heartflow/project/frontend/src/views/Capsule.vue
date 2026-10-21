@@ -358,7 +358,7 @@ function formatDate(iso: string | null): string {
 .capsule-title {
   text-align: center;
   font-size: var(--hf-f-3xl);
-  font-weight: 400;
+  font-weight: var(--hf-fw-regular);
   margin: var(--hf-s-md) 0 var(--hf-s-xs);
 }
 .header-kicker {
@@ -447,7 +447,7 @@ function formatDate(iso: string | null): string {
 .capsule-section { max-width: 640px; margin: 0 auto var(--hf-s-2xl); }
 .cap-section-title {
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: rgba(255, 255, 255, 0.5);
   letter-spacing: 1px;
   margin: 0 0 var(--hf-s-md);
@@ -471,7 +471,7 @@ function formatDate(iso: string | null): string {
   justify-content: space-between;
   gap: var(--hf-s-sm);
 }
-.cap-card-title { font-size: var(--hf-f-base); font-weight: 500; color: rgba(255, 255, 255, 0.9); }
+.cap-card-title { font-size: var(--hf-f-base); font-weight: var(--hf-fw-medium); color: rgba(255, 255, 255, 0.9); }
 .cap-card-head-actions { display: flex; gap: var(--hf-s-sm); }
 .cap-card-note { font-size: var(--hf-f-sm); color: rgba(255, 255, 255, 0.5); margin: var(--hf-s-sm) 0 0; }
 

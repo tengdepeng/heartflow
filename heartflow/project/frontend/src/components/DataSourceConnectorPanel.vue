@@ -303,7 +303,7 @@ function clearErrors(): void {
 .dscp-title {
   margin: 0;
   font-size: var(--hf-f-md);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   letter-spacing: 0.02em;
 }
 
@@ -373,7 +373,7 @@ function clearErrors(): void {
 
 .dscp-src-name {
   font-size: var(--hf-f-sm);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
 }
 
 .dscp-badge {

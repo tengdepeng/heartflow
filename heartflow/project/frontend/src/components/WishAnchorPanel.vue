@@ -107,7 +107,7 @@ function fmtDate(d: string): string {
 }
 .wa-panel-title {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   letter-spacing: 1px;
   color: rgba(240, 242, 255, 0.92);
 }
@@ -127,7 +127,7 @@ function fmtDate(d: string): string {
 }
 .wa-block-label {
   font-size: var(--hf-f-xs);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   letter-spacing: 1px;
   color: var(--text-medium);
 }
@@ -147,7 +147,7 @@ function fmtDate(d: string): string {
 }
 .wa-stat-num {
   font-size: var(--hf-f-lg);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: rgba(240, 242, 255, 0.92);
 }
 .wa-stat-label {

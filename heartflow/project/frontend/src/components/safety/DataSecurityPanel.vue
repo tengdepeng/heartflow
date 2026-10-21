@@ -305,7 +305,7 @@ function handleClear() {
 
 .panel-title {
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: rgba(var(--text-primary-rgb), 0.75);
   margin: 0 0 var(--hf-s-xs);
 }
@@ -373,7 +373,7 @@ function handleClear() {
 
 .stat-num {
   font-size: var(--hf-f-lg);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: rgba(var(--text-primary-rgb), 0.8);
 }
 
@@ -519,7 +519,7 @@ function handleClear() {
 .modal-title {
   margin: 0;
   font-size: var(--hf-f-md);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: rgba(245, 232, 210, 0.9);
 }
 

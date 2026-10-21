@@ -493,7 +493,7 @@ function truncateContent(text: string, maxLen: number): string {
 .overview-num {
   display: block;
   font-size: 1.6rem;
-  font-weight: 700;
+  font-weight: var(--hf-fw-bold);
   color: var(--accent, #d4a574);
 }
 

@@ -184,7 +184,7 @@ onUnmounted(() => {
 }
 .slk-num {
   font-size: var(--hf-f-lg);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--accent);
   font-variant-numeric: tabular-nums;
 }

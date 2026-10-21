@@ -81,7 +81,7 @@ const insights = computed(() => dreamInsights(props.dreams, new Date()))
   justify-content: space-between;
   margin-bottom: var(--hf-s-sm);
 }
-.drm-title { font-size: var(--hf-f-sm); font-weight: 600; color: rgba(240, 232, 224, 0.9); }
+.drm-title { font-size: var(--hf-f-sm); font-weight: var(--hf-fw-semibold); color: rgba(240, 232, 224, 0.9); }
 .drm-total { font-size: var(--hf-f-xs); color: rgba(var(--accent-rgb), 0.55); }
 
 .drm-stats {
@@ -99,7 +99,7 @@ const insights = computed(() => dreamInsights(props.dreams, new Date()))
   border-radius: var(--hf-r-sm);
   background: rgba(0, 0, 0, 0.18);
 }
-.drm-stat-n { font-size: var(--hf-f-md); font-weight: 600; color: var(--accent); }
+.drm-stat-n { font-size: var(--hf-f-md); font-weight: var(--hf-fw-semibold); color: var(--accent); }
 .drm-stat-l { font-size: var(--hf-f-micro); color: rgba(var(--accent-rgb), 0.5); }
 
 .drm-block { margin-bottom: var(--hf-s-sm); }
@@ -138,7 +138,7 @@ const insights = computed(() => dreamInsights(props.dreams, new Date()))
   color: rgba(232, 221, 208, 0.8);
   font-size: var(--hf-f-xs);
 }
-.drm-theme-chip b { color: var(--accent); font-weight: 600; }
+.drm-theme-chip b { color: var(--accent); font-weight: var(--hf-fw-semibold); }
 
 .drm-insights {
   margin: 0;

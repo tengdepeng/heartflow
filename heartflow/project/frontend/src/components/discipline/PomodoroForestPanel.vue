@@ -275,7 +275,7 @@ onMounted(() => {
 }
 .pfp-title {
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--accent, #d4a574);
 }
 .pfp-sub {
@@ -309,7 +309,7 @@ onMounted(() => {
 .pfp-stat-num {
   display: block;
   font-size: var(--hf-f-lg);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--accent, #d4a574);
 }
 .pfp-stat-label {
@@ -423,7 +423,7 @@ onMounted(() => {
 }
 .pfp-fq-score {
   font-size: 1.6rem;
-  font-weight: 700;
+  font-weight: var(--hf-fw-bold);
   line-height: 1.1;
   color: var(--accent, #d4a574);
 }

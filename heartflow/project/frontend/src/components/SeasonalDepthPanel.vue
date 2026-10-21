@@ -203,7 +203,7 @@ function onRemove(id: string) { emit('remove', id) }
   gap: var(--hf-s-sm);
   margin-bottom: var(--hf-s-md);
 }
-.sdp-title { font-size: var(--hf-f-base); font-weight: 500; color: var(--accent); }
+.sdp-title { font-size: var(--hf-f-base); font-weight: var(--hf-fw-medium); color: var(--accent); }
 .sdp-sub { font-size: var(--hf-f-xs); color: var(--text-faint); }
 .sdp-stats { display: flex; gap: var(--hf-s-sm); flex-wrap: wrap; margin-bottom: var(--hf-s-md); }
 .sdp-stat { flex: 1 1 80px; padding: var(--hf-s-sm); border-radius: var(--hf-r-sm); background: rgba(var(--accent-rgb), 0.03); border: 1px solid rgba(var(--accent-rgb), 0.06); display: flex; flex-direction: column; align-items: center; gap: var(--hf-s-xxs); }

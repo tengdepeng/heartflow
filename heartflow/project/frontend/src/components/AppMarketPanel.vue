@@ -275,7 +275,7 @@ function formatTime(ts: string): string {
 }
 .amp-title {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-primary, #e8e0d8);
 }
 .amp-sub {
@@ -319,7 +319,7 @@ function formatTime(ts: string): string {
 }
 .amp-stat-value {
   font-size: var(--hf-f-lg);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: #f0c040;
 }
 .amp-stat-label {
@@ -410,7 +410,7 @@ function formatTime(ts: string): string {
 .amp-item-name {
   display: block;
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-primary, #e8e0d8);
 }
 .amp-item-meta {

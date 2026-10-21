@@ -988,7 +988,7 @@ onUnmounted(() => {
 
 .stat-value {
   font-size: var(--hf-f-lg);
-  font-weight: 300;
+  font-weight: var(--hf-fw-light);
   color: var(--text-secondary);
   letter-spacing: 1px;
   transition: color var(--hf-motion-2xl) ease, text-shadow var(--hf-motion-2xl) ease;
@@ -1200,7 +1200,7 @@ onUnmounted(() => {
 .summary-value {
   font-size: var(--hf-f-sm);
   color: var(--text-secondary);
-  font-weight: 300;
+  font-weight: var(--hf-fw-light);
 }
 
 /* ================================================================
@@ -1605,7 +1605,7 @@ onUnmounted(() => {
   letter-spacing: 2px;
   text-transform: uppercase;
   margin: 0 0 var(--hf-s-sm);
-  font-weight: 400;
+  font-weight: var(--hf-fw-regular);
 }
 
 .visit-records-list {

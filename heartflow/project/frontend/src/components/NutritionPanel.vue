@@ -178,7 +178,7 @@ watch([gender, age, weight, height, activityLevel, goal], recalc, { immediate: t
 }
 .np-title {
   font-size: var(--hf-f-md);
-  font-weight: 700;
+  font-weight: var(--hf-fw-bold);
 }
 .np-sub {
   font-size: var(--hf-f-xs);
@@ -195,7 +195,7 @@ watch([gender, age, weight, height, activityLevel, goal], recalc, { immediate: t
 }
 .np-block-label {
   font-size: var(--hf-f-xs);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   opacity: 0.7;
 }
 .np-grid {
@@ -271,7 +271,7 @@ watch([gender, age, weight, height, activityLevel, goal], recalc, { immediate: t
   font-size: var(--hf-f-xs);
 }
 .np-macro-name {
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
 }
 .np-macro-val {
   opacity: 0.8;

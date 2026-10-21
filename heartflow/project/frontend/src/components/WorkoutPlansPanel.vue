@@ -174,7 +174,7 @@ function difficultyLabel(d: string) {
 .wpp-plan-head { display: flex; align-items: flex-start; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-sm); }
 .wpp-plan-icon { font-size: var(--hf-icon-sm); flex-shrink: 0; }
 .wpp-plan-info { flex: 1; display: flex; flex-direction: column; gap: var(--hf-s-xxs); }
-.wpp-plan-name { font-size: var(--hf-f-sm); font-weight: 500; color: var(--text-high, rgba(232, 224, 216, 0.88)); }
+.wpp-plan-name { font-size: var(--hf-f-sm); font-weight: var(--hf-fw-medium); color: var(--text-high, rgba(232, 224, 216, 0.88)); }
 .wpp-plan-desc { font-size: var(--hf-f-xs); color: rgba(232, 221, 208, 0.4); line-height: 1.5; }
 .wpp-plan-badge { font-size: var(--hf-f-micro); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-md); background: rgba(var(--accent-rgb), 0.16); color: #e3c08a; white-space: nowrap; flex-shrink: 0; }
 .wpp-plan-meta { display: flex; flex-wrap: wrap; gap: var(--hf-s-xs) var(--hf-s-md); font-size: var(--hf-f-xs); color: rgba(232, 221, 208, 0.45); margin-bottom: var(--hf-s-sm); }

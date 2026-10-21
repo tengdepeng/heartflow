@@ -565,7 +565,7 @@ function getActionLabel(action: ExecutionAction): string {
 }
 .md-avatar-glyph {
   font-size: var(--hf-icon-micro);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: #fff7ec;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
 }
@@ -590,7 +590,7 @@ function getActionLabel(action: ExecutionAction): string {
 }
 .md-header-title {
   font-size: var(--hf-f-sm);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-bright);
   letter-spacing: 0.5px;
 }
@@ -681,7 +681,7 @@ function getActionLabel(action: ExecutionAction): string {
 
 .md-empty-title {
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-secondary);
   margin: 0;
 }
@@ -759,7 +759,7 @@ function getActionLabel(action: ExecutionAction): string {
 
 .md-scene-label {
   font-size: var(--hf-f-xs);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-bright);
   letter-spacing: 0.3px;
 }
@@ -810,7 +810,7 @@ function getActionLabel(action: ExecutionAction): string {
 }
 .md-msg-avatar-glyph {
   font-size: var(--hf-icon-micro);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: #fff7ec;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
 }

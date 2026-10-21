@@ -125,7 +125,7 @@ onMounted(() => {
 
 .abk-title {
   font-size: var(--hf-f-sm);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
 }
 
 .abk-sub {

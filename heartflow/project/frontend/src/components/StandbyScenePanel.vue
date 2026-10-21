@@ -152,7 +152,7 @@ const idleLabel = computed(() => `${idleSeconds.value}s`)
 }
 
 .sbs-kicker { font-size: var(--hf-f-xs); letter-spacing: 0.12em; color: rgba(var(--accent-rgb), 0.7); }
-.sbs-title { margin: var(--hf-s-xxs) 0 0; font-size: var(--hf-f-md); font-weight: 600; }
+.sbs-title { margin: var(--hf-s-xxs) 0 0; font-size: var(--hf-f-md); font-weight: var(--hf-fw-semibold); }
 
 .sbs-enable {
   flex: none;

@@ -120,7 +120,7 @@ function shootSnapshot() {
 }
 .lmt-title {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-high);
 }
 .lmt-sub {

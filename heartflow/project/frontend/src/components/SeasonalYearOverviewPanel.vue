@@ -149,7 +149,7 @@ function cmpWidth(value: number, all: number[]): string {
 }
 .syo-title {
   font-size: var(--hf-f-md);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-primary, #e8e0d8);
   letter-spacing: 0.02em;
 }
@@ -218,7 +218,7 @@ function cmpWidth(value: number, all: number[]): string {
 }
 .syo-ov-cell b {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: #f0c040;
 }
 .syo-card {
@@ -231,7 +231,7 @@ function cmpWidth(value: number, all: number[]): string {
 .syo-card-t {
   display: block;
   font-size: var(--hf-f-xs);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-primary, #e8e0d8);
   margin-bottom: var(--hf-s-sm);
 }

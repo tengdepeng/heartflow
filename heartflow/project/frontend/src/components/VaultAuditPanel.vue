@@ -107,7 +107,7 @@ function money(n: number): string {
 <style scoped>
 .va-panel { background: #20241f; border: 1px solid #333a33; border-radius: var(--hf-r-md); padding: var(--hf-s-md); margin-bottom: var(--hf-s-md); color: #d9decf; }
 .va-head { display: flex; gap: var(--hf-s-sm); align-items: baseline; margin-bottom: var(--hf-s-sm); flex-wrap: wrap; }
-.va-title { font-weight: 600; }
+.va-title { font-weight: var(--hf-fw-semibold); }
 .va-sub { font-size: var(--hf-f-xs); color: #8a9a7a; flex: 1; min-width: 120px; }
 
 .va-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--hf-s-sm); margin-bottom: var(--hf-s-sm); }

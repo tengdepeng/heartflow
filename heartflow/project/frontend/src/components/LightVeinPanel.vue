@@ -150,7 +150,7 @@ function truncate(title: string): string {
 }
 .lvp-title {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-high);
 }
 .lvp-sub {
@@ -198,7 +198,7 @@ function truncate(title: string): string {
 }
 .lvp-center-num {
   font-size: var(--hf-f-xl);
-  font-weight: 700;
+  font-weight: var(--hf-fw-bold);
   fill: var(--text-high);
   text-anchor: middle;
 }
@@ -272,7 +272,7 @@ function truncate(title: string): string {
 }
 .lvp-tier-num {
   font-size: var(--hf-f-md);
-  font-weight: 700;
+  font-weight: var(--hf-fw-bold);
   color: var(--text-high);
 }
 .lvp-tier-pct {

@@ -131,7 +131,7 @@ onUnmounted(() => {
   display: flex; align-items: center; justify-content: space-between;
   padding: var(--hf-s-sm) var(--hf-s-md) var(--hf-s-xs); cursor: move; flex: none;
 }
-.dw-brand { font-size: var(--hf-f-xs); font-weight: 600; letter-spacing: 1px; opacity: .75; }
+.dw-brand { font-size: var(--hf-f-xs); font-weight: var(--hf-fw-semibold); letter-spacing: 1px; opacity: .75; }
 .dw-stamp { font-size: var(--hf-f-micro); color: #6f7a94; margin-left: var(--hf-s-xs); opacity: .9; }
 .dw-actions { margin-left: auto; display: flex; align-items: center; gap: var(--hf-s-xs); }
 .dw-act {
@@ -178,7 +178,7 @@ onUnmounted(() => {
 /* 卡片内容样式由 WidgetCard（wcard-compact）承担，此处只留窗口外壳样式 */
 .dw-card-head { display: flex; align-items: center; gap: var(--hf-s-xs); }
 .dw-card-icon { font-size: var(--hf-icon-micro); }
-.dw-card-title { font-size: var(--hf-f-xs); font-weight: 600; color: #dbe3f7; }
+.dw-card-title { font-size: var(--hf-f-xs); font-weight: var(--hf-fw-semibold); color: #dbe3f7; }
 .dw-card-actions { margin-left: auto; display: flex; gap: var(--hf-s-xs); opacity: 0; transition: opacity var(--hf-motion-sm); }
 .dw-card:hover .dw-card-actions { opacity: 1; }
 .dw-card-btn {

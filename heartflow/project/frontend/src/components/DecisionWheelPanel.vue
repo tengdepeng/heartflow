@@ -207,7 +207,7 @@ function onRemove(opt: WheelOption) {
 .dw-title {
   margin: var(--hf-s-xxs) 0 0;
   font-size: var(--hf-f-md);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: #f7eddb;
 }
 
@@ -286,7 +286,7 @@ function onRemove(opt: WheelOption) {
   background: linear-gradient(160deg, rgba(212, 163, 90, 0.9), rgba(176, 126, 60, 0.9));
   color: #2a1d10;
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   letter-spacing: 0.08em;
   cursor: pointer;
   transition: transform calc(var(--hf-motion-sm) - 30ms) ease, box-shadow var(--hf-motion-sm) ease;

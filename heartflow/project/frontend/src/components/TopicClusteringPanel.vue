@@ -173,7 +173,7 @@ function changeRateText(rate: number): string {
 
 .tcl-title {
   font-size: var(--hf-f-md);
-  font-weight: 700;
+  font-weight: var(--hf-fw-bold);
 }
 
 .tcl-sub {
@@ -183,7 +183,7 @@ function changeRateText(rate: number): string {
 
 .tcl-badge {
   font-size: var(--hf-f-xs);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   padding: var(--hf-s-xs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
   background: rgba(138, 154, 122, 0.22);
@@ -208,7 +208,7 @@ function changeRateText(rate: number): string {
 .tcl-stat-value {
   display: block;
   font-size: var(--hf-f-xl);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: #8a9a7a;
 }
 
@@ -227,7 +227,7 @@ function changeRateText(rate: number): string {
 
 .tcl-block-title {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   margin-bottom: var(--hf-s-sm);
 }
 
@@ -273,7 +273,7 @@ function changeRateText(rate: number): string {
 }
 
 .tcl-card-name {
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   font-size: var(--hf-f-sm);
   flex: 1;
 }
@@ -357,7 +357,7 @@ function changeRateText(rate: number): string {
 
 .tcl-trend-name {
   flex: 1;
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
 }
 
 .tcl-trend-rate {
@@ -396,7 +396,7 @@ function changeRateText(rate: number): string {
 }
 
 .tcl-result-name {
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
 }
 
 .tcl-result-score {

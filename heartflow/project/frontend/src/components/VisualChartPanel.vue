@@ -363,7 +363,7 @@ const note = computed(() => {
 .vcp-title {
   margin: 0 0 var(--hf-s-xs);
   font-size: var(--hf-f-md);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-primary, #e8e0d8);
 }
 

@@ -656,7 +656,7 @@ function removeBreak(id: string) {
 }
 .overview-num {
   font-size: var(--hf-f-xl);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--accent);
 }
 .overview-label {
@@ -684,7 +684,7 @@ function removeBreak(id: string) {
 }
 .stat-num {
   font-size: var(--hf-f-xl);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--accent);
 }
 .stat-label {
@@ -727,7 +727,7 @@ section h3 {
   font-size: var(--hf-f-base);
   color: rgba(var(--text-primary-rgb), 0.6);
   margin-bottom: var(--hf-s-sm);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
 }
 
 /* ---- 筛选按钮行 ---- */
@@ -768,7 +768,7 @@ section h3 {
 .group-section { margin-bottom: var(--hf-s-md); }
 .group-title {
   font-size: var(--hf-f-xs);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-secondary);
   margin-bottom: var(--hf-s-xs);
   padding-left: var(--hf-s-xxs);
@@ -906,7 +906,7 @@ section h3 {
 }
 .value-stat-num {
   font-size: var(--hf-f-lg);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
 }
 .value-stat-label {
   font-size: var(--hf-f-xs);
@@ -934,7 +934,7 @@ section h3 {
 .net-summary-label { color: var(--text-secondary); }
 .net-summary-count {
   font-size: var(--hf-f-xs);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--accent);
 }
 

@@ -259,7 +259,7 @@ function polyPoints(kind: 'current' | 'target') {
 .cvp-path-node.pivot .cvp-path-dot-core { background: #f0c040; }
 .cvp-path-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--hf-s-xxs); }
 .cvp-path-head { display: flex; align-items: center; gap: var(--hf-s-sm); }
-.cvp-path-head b { font-size: var(--hf-f-sm); color: var(--text-high, rgba(232, 224, 216, 0.88)); font-weight: 500; }
+.cvp-path-head b { font-size: var(--hf-f-sm); color: var(--text-high, rgba(232, 224, 216, 0.88)); font-weight: var(--hf-fw-medium); }
 .cvp-path-pivot { font-size: var(--hf-f-micro); padding: var(--hf-s-xxs) var(--hf-s-xs); border-radius: var(--hf-r-xs); background: rgba(240,192,64,0.16); color: #f0c040; }
 .cvp-path-org { font-size: var(--hf-f-xs); color: rgba(232, 221, 208, 0.5); }
 .cvp-path-duration { font-size: var(--hf-f-micro); color: rgba(232, 221, 208, 0.35); }

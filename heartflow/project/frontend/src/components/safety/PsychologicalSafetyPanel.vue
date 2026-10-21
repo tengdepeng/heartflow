@@ -190,7 +190,7 @@ function onMoodInput() {
 
 .panel-title {
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: rgba(var(--text-primary-rgb), 0.75);
   margin: 0 0 var(--hf-s-xs);
 }
@@ -223,7 +223,7 @@ function onMoodInput() {
 
 .section-title {
   font-size: var(--hf-f-xs);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-medium);
   margin: 0 0 var(--hf-s-sm);
   letter-spacing: 0.3px;
@@ -274,7 +274,7 @@ function onMoodInput() {
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-xs);
   font-size: var(--hf-f-xs);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
 }
 
 .mood-tag.low-energy {
@@ -352,7 +352,7 @@ function onMoodInput() {
 
 .hotline-phone {
   color: var(--accent, #d4a574);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   font-variant-numeric: tabular-nums;
 }
 
@@ -389,7 +389,7 @@ function onMoodInput() {
 
 .score-value {
   font-size: var(--hf-f-4xl);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   font-variant-numeric: tabular-nums;
   line-height: 1;
 }

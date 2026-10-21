@@ -252,7 +252,7 @@ async function handleImportFileChange(event: Event) {
 
 .overview-count {
   font-size: var(--hf-f-xl);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--accent);
   font-variant-numeric: tabular-nums;
 }
@@ -276,7 +276,7 @@ async function handleImportFileChange(event: Event) {
 
 .archive-section h2 {
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   margin-bottom: var(--hf-s-xs);
   color: var(--text-high);
 }
@@ -331,7 +331,7 @@ async function handleImportFileChange(event: Event) {
 
 .btn-icon {
   font-size: var(--hf-icon-sm);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
 }
 
 /* 导出格式选择行 */
@@ -452,7 +452,7 @@ async function handleImportFileChange(event: Event) {
 
 .stat-count {
   font-size: var(--hf-f-xl);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--accent);
   font-variant-numeric: tabular-nums;
 }

@@ -421,7 +421,7 @@ const resultGroups = computed<{ name: string; items: ModelResult[] }[]>(() => {
 }
 .mh-title {
   font-size: var(--hf-f-lg);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-high);
   letter-spacing: 0.5px;
 }
@@ -483,7 +483,7 @@ const resultGroups = computed<{ name: string; items: ModelResult[] }[]>(() => {
 }
 .mh-group-name {
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-high);
   letter-spacing: 0.5px;
 }
@@ -511,7 +511,7 @@ const resultGroups = computed<{ name: string; items: ModelResult[] }[]>(() => {
 .mh-id {
   flex: 0 0 auto;
   font-size: var(--hf-f-xs);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-secondary);
   background: rgba(var(--accent-rgb), 0.08);
   border-radius: var(--hf-r-xs);
@@ -520,7 +520,7 @@ const resultGroups = computed<{ name: string; items: ModelResult[] }[]>(() => {
 .mh-name {
   flex: 1;
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-high);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -694,7 +694,7 @@ const resultGroups = computed<{ name: string; items: ModelResult[] }[]>(() => {
 }
 .mh-composite-num {
   font-size: var(--hf-f-3xl);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--accent);
 }
 .mh-composite-label {

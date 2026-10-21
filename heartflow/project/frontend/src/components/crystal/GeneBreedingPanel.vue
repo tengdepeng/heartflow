@@ -198,7 +198,7 @@ onMounted(() => {
   border: 1px solid rgba(var(--accent-rgb), 0.08);
 }
 .cgb-header { display: flex; flex-direction: column; gap: var(--hf-s-xs); }
-.cgb-title { display: flex; align-items: center; gap: var(--hf-s-sm); font-size: var(--hf-f-base); font-weight: 500; color: rgba(var(--accent-rgb), 0.85); margin: 0; }
+.cgb-title { display: flex; align-items: center; gap: var(--hf-s-sm); font-size: var(--hf-f-base); font-weight: var(--hf-fw-medium); color: rgba(var(--accent-rgb), 0.85); margin: 0; }
 .cgb-title-icon { opacity: 0.7; }
 .cgb-sub { font-size: var(--hf-f-xs); color: rgba(var(--accent-rgb), 0.35); margin: 0; }
 
@@ -247,7 +247,7 @@ onMounted(() => {
 .cgb-gene-icon { line-height: 1; }
 
 .cgb-gene-info { grid-area: info; display: flex; align-items: center; gap: var(--hf-s-sm); }
-.cgb-gene-name { font-size: var(--hf-f-sm); font-weight: 500; color: rgba(var(--accent-rgb), 0.8); }
+.cgb-gene-name { font-size: var(--hf-f-sm); font-weight: var(--hf-fw-medium); color: rgba(var(--accent-rgb), 0.8); }
 .cgb-chip {
   font-size: var(--hf-f-micro); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-badge);
   background: rgba(var(--accent-rgb), 0.1); color: rgba(var(--accent-rgb), 0.55);

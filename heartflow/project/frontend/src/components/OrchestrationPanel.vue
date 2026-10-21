@@ -374,7 +374,7 @@ function formatTime(ts: string): string {
 }
 .ocp-title {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-primary, #e8e0d8);
 }
 .ocp-sub {
@@ -402,7 +402,7 @@ function formatTime(ts: string): string {
 }
 .ocp-subtitle {
   font-size: var(--hf-f-xs);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
   margin-top: var(--hf-s-xs);
 }
@@ -419,7 +419,7 @@ function formatTime(ts: string): string {
 }
 .ocp-scene-type {
   font-size: var(--hf-f-md);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: #f0c040;
 }
 .ocp-scene-name {
@@ -464,7 +464,7 @@ function formatTime(ts: string): string {
 .ocp-layout-name {
   flex: 1;
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-primary, #e8e0d8);
 }
 .ocp-preset-type,
@@ -613,7 +613,7 @@ function formatTime(ts: string): string {
 }
 .ocp-stat-value {
   font-size: var(--hf-f-lg);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: #f0c040;
 }
 .ocp-stat-label {

@@ -186,7 +186,7 @@ const tickMarks = computed(() =>
 }
 
 .rot-kicker { font-size: var(--hf-f-xs); letter-spacing: 0.12em; color: #7ab0ba; opacity: 0.9; }
-.rot-title { margin: var(--hf-s-xxs) 0 0; font-size: var(--hf-f-md); font-weight: 600; color: #eaf6f7; }
+.rot-title { margin: var(--hf-s-xxs) 0 0; font-size: var(--hf-f-md); font-weight: var(--hf-fw-semibold); color: #eaf6f7; }
 
 .rot-range {
   flex: none;
@@ -229,7 +229,7 @@ const tickMarks = computed(() =>
   pointer-events: none;
 }
 
-.rot-value { font-size: var(--hf-f-6xl); font-weight: 700; color: #eaf6f7; font-variant-numeric: tabular-nums; line-height: 1; }
+.rot-value { font-size: var(--hf-f-6xl); font-weight: var(--hf-fw-bold); color: #eaf6f7; font-variant-numeric: tabular-nums; line-height: 1; }
 .rot-unit { margin-top: var(--hf-s-xs); font-size: var(--hf-f-xs); letter-spacing: 0.1em; color: #8fb4ba; }
 
 .rot-hint { margin: 0 0 var(--hf-s-md); text-align: center; font-size: var(--hf-f-xs); color: #8fb4ba; }

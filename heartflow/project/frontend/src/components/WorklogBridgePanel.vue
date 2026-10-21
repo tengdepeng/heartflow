@@ -118,7 +118,7 @@ function typeLabel(t: string): string {
 .wbp-title {
   margin: 0;
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   letter-spacing: 0.02em;
 }
 .wbp-sub {
@@ -170,7 +170,7 @@ function typeLabel(t: string): string {
 }
 .wbp-cell-value {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
 }
 .wbp-cell-value i { font-size: var(--hf-f-micro); font-style: normal; opacity: 0.6; margin-left: var(--hf-s-xxs); }
 .wbp-cell-value.is-hot { color: #d0b269; }

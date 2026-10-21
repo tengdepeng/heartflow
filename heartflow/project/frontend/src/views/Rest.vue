@@ -974,7 +974,7 @@ const restTips: RestTip[] = [
 .rest-tab-btn--active {
   background: rgba(122, 184, 122, 0.1);
   color: var(--accent);
-  font-weight: 400;
+  font-weight: var(--hf-fw-regular);
 }
 
 /* ---- 搜索栏 ---- */
@@ -1059,7 +1059,7 @@ const restTips: RestTip[] = [
 
 .ros-value {
   font-size: var(--hf-f-4xl);
-  font-weight: 300;
+  font-weight: var(--hf-fw-light);
   color: var(--text-primary);
   letter-spacing: 1px;
   line-height: 1;
@@ -1081,7 +1081,7 @@ const restTips: RestTip[] = [
 .section-label {
   margin: 0 0 var(--hf-s-lg);
   font-size: var(--hf-f-base);
-  font-weight: 400;
+  font-weight: var(--hf-fw-regular);
   color: var(--text-secondary);
   letter-spacing: 2px;
 }
@@ -1119,7 +1119,7 @@ const restTips: RestTip[] = [
 
 .rft-icon {
   font-size: var(--hf-icon-sm);
-  font-weight: 300;
+  font-weight: var(--hf-fw-light);
   width: 20px;
   text-align: center;
 }
@@ -1524,7 +1524,7 @@ const restTips: RestTip[] = [
 .rest-modal-title {
   margin: 0 0 var(--hf-s-xl);
   font-size: var(--hf-f-md);
-  font-weight: 400;
+  font-weight: var(--hf-fw-regular);
   color: var(--text-primary);
   letter-spacing: 2px;
   text-align: center;
@@ -1811,7 +1811,7 @@ const restTips: RestTip[] = [
 
 .rest-stroll-result-name {
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-primary);
 }
 
@@ -1875,7 +1875,7 @@ const restTips: RestTip[] = [
 }
 .reminder-item.disabled { opacity: 0.4; text-decoration: line-through; }
 .reminder-time {
-  font-size: var(--hf-f-base); font-weight: 600; font-variant-numeric: tabular-nums;
+  font-size: var(--hf-f-base); font-weight: var(--hf-fw-semibold); font-variant-numeric: tabular-nums;
   color: var(--accent, #d4a574);
   min-width: 42px;
 }
@@ -1913,7 +1913,7 @@ const restTips: RestTip[] = [
   padding: var(--hf-s-sm) var(--hf-s-lg); border-radius: var(--hf-r-sm);
   background: rgba(var(--accent-rgb, 212,165,116), 0.15);
   border: 1px solid rgba(var(--accent-rgb, 212,165,116), 0.3);
-  color: var(--accent, #d4a574); font-size: var(--hf-f-xs); font-weight: 600;
+  color: var(--accent, #d4a574); font-size: var(--hf-f-xs); font-weight: var(--hf-fw-semibold);
   font-family: inherit; cursor: pointer; transition: all var(--hf-motion-sm);
 }
 .hf-btn-add:hover {

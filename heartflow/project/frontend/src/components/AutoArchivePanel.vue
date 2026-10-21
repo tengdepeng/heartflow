@@ -147,7 +147,7 @@ onMounted(() => { refreshTick.value++ })
 }
 .aap-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--hf-s-sm); }
 .aap-title-wrap { display: flex; flex-direction: column; gap: var(--hf-s-xxs); }
-.aap-title { font-size: var(--hf-f-base); font-weight: 500; }
+.aap-title { font-size: var(--hf-f-base); font-weight: var(--hf-fw-medium); }
 .aap-sub { font-size: var(--hf-f-xs); color: var(--text-secondary); }
 .aap-gate { font-size: var(--hf-f-xs); padding: var(--hf-s-xs) var(--hf-s-sm); border-radius: var(--hf-r-pill); }
 .aap-gate.is-on { background: rgba(90, 184, 160, 0.12); border: 1px solid rgba(90, 184, 160, 0.4); color: var(--accent-cyan, #5ab8a0); }

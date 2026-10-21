@@ -70,7 +70,7 @@ function rate(id: string, n: number) {
 
 .sm-panel-title {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   letter-spacing: 1px;
   color: rgba(240, 242, 255, 0.92);
 }
@@ -110,7 +110,7 @@ function rate(id: string, n: number) {
 
 .sm-house-label {
   font-size: var(--hf-f-xs);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: rgba(240, 242, 255, 0.9);
 }
 

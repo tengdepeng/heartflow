@@ -510,7 +510,7 @@ function saveRule() {
 .ic-title {
   position: relative; z-index: var(--hf-z-raised);
   text-align: center; font-family: var(--font-heading-en);
-  font-size: var(--hf-f-3xl); font-weight: 400;
+  font-size: var(--hf-f-3xl); font-weight: var(--hf-fw-regular);
   color: rgba(var(--accent-rgb), 0.75); letter-spacing: 6px; margin-top: var(--hf-s-xs);
 }
 
@@ -526,7 +526,7 @@ function saveRule() {
   border: 1px solid rgba(var(--accent-rgb), 0.08); min-width: 80px;
 }
 
-.overview-num { font-size: var(--hf-f-lg); font-weight: 500; color: var(--accent); line-height: 1.2; }
+.overview-num { font-size: var(--hf-f-lg); font-weight: var(--hf-fw-medium); color: var(--accent); line-height: 1.2; }
 .overview-label { font-size: var(--hf-f-xs); color: rgba(var(--accent-rgb), 0.35); letter-spacing: 1px; }
 
 /* ---- 顶栏 ---- */
@@ -623,7 +623,7 @@ function saveRule() {
 .config-info { flex: 1; min-width: 0; }
 
 .config-name {
-  font-size: var(--hf-f-base); font-weight: 500; color: rgba(var(--accent-rgb), 0.8);
+  font-size: var(--hf-f-base); font-weight: var(--hf-fw-medium); color: rgba(var(--accent-rgb), 0.8);
   margin-bottom: var(--hf-s-xxs);
 }
 
@@ -688,7 +688,7 @@ function saveRule() {
 .modal-sm { width: min(340px, 92vw); }
 
 .modal-title {
-  font-size: var(--hf-f-md); font-weight: 500;
+  font-size: var(--hf-f-md); font-weight: var(--hf-fw-medium);
   color: rgba(var(--accent-rgb), 0.7); margin-bottom: var(--hf-s-lg);
 }
 

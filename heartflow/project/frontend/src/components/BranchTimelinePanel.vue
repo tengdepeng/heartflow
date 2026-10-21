@@ -221,7 +221,7 @@ function fmtDate(iso: string) {
 
 .btl-title {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   letter-spacing: 0.03em;
 }
 
@@ -247,7 +247,7 @@ function fmtDate(iso: string) {
 
 .btl-stat b {
   font-size: var(--hf-f-lg);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
 }
 
 .btl-stat span {
@@ -267,7 +267,7 @@ function fmtDate(iso: string) {
 
 .btl-block-label {
   font-size: var(--hf-f-xs);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   opacity: 0.75;
   letter-spacing: 0.04em;
 }
@@ -299,7 +299,7 @@ function fmtDate(iso: string) {
 
 .btl-branch-name {
   font-size: var(--hf-f-xs);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   width: 64px;
   flex-shrink: 0;
   white-space: nowrap;
@@ -374,7 +374,7 @@ function fmtDate(iso: string) {
 
 .btl-compare-vs {
   font-size: var(--hf-f-xs);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   opacity: 0.5;
   flex-shrink: 0;
 }
@@ -419,12 +419,12 @@ function fmtDate(iso: string) {
 
 .btl-compare-names {
   font-size: var(--hf-f-sm);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
 }
 
 .btl-compare-sim {
   font-size: var(--hf-f-xs);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: #e0a96d;
 }
 
@@ -526,7 +526,7 @@ function fmtDate(iso: string) {
 
 .btl-suggest-names {
   font-size: var(--hf-f-sm);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
 }
 
 .btl-suggest-reason {
@@ -567,7 +567,7 @@ function fmtDate(iso: string) {
 
 .btl-evo-level-label {
   font-size: var(--hf-f-xs);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: #e0a96d;
   width: 24px;
   flex-shrink: 0;
@@ -600,7 +600,7 @@ function fmtDate(iso: string) {
 }
 
 .btl-evo-name {
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
 }
 
 .btl-evo-meta {

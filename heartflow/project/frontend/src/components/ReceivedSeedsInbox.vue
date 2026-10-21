@@ -171,7 +171,7 @@ const hasSeeds = computed(() => seeds.value.length > 0)
 }
 .section-label {
   font-size: var(--hf-f-sm);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-high);
   letter-spacing: 1px;
   margin-bottom: var(--hf-s-sm);
@@ -182,7 +182,7 @@ const hasSeeds = computed(() => seeds.value.length > 0)
   line-height: 1.6;
   margin-bottom: var(--hf-s-md);
 }
-.inbox-desc strong { color: var(--accent); font-weight: 600; }
+.inbox-desc strong { color: var(--accent); font-weight: var(--hf-fw-semibold); }
 .inbox-toolbar {
   display: flex;
   align-items: center;
@@ -291,7 +291,7 @@ const hasSeeds = computed(() => seeds.value.length > 0)
 }
 .slice-name {
   font-size: var(--hf-f-sm);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-high);
 }
 .slice-source {

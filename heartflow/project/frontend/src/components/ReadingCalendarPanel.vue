@@ -108,7 +108,7 @@ function cellTitle(cell: MonthCell): string {
 
 .rcp-title {
   font-size: var(--hf-f-md);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: rgba(var(--text-primary-rgb), 0.85);
   letter-spacing: 1px;
 }
@@ -255,7 +255,7 @@ function cellTitle(cell: MonthCell): string {
 
 .rcp-stat b {
   font-size: var(--hf-f-lg);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--accent);
   line-height: 1.2;
 }

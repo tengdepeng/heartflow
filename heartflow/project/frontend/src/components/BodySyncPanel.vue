@@ -120,7 +120,7 @@ const correlation = computed(() =>
 }
 
 .panel-header { margin-bottom: var(--hf-s-md); }
-.panel-title { font-size: var(--hf-f-md); font-weight: 500; margin: 0 0 var(--hf-s-xs); }
+.panel-title { font-size: var(--hf-f-md); font-weight: var(--hf-fw-medium); margin: 0 0 var(--hf-s-xs); }
 .panel-subtitle { font-size: var(--hf-f-xs); color: #6b7280; margin: 0; }
 
 .empty-hint {
@@ -161,7 +161,7 @@ const correlation = computed(() =>
 .metric-label {
   display: block;
   font-size: var(--hf-f-xs);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: #4b5563;
   margin: var(--hf-s-xxs) 0 var(--hf-s-sm);
 }
@@ -178,14 +178,14 @@ const correlation = computed(() =>
 .metric-sub { font-size: var(--hf-f-micro); color: #9ca3af; }
 .metric-val {
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: #1f2937;
   font-variant-numeric: tabular-nums;
 }
 .metric-val small {
   font-size: var(--hf-f-micro);
   color: #9ca3af;
-  font-weight: 400;
+  font-weight: var(--hf-fw-regular);
   margin-left: var(--hf-s-xxs);
 }
 .metric-val.diff {

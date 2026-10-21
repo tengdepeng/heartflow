@@ -66,7 +66,7 @@ function opacityHex(density: number): string {
 }
 .solar__term-name {
   font-size: clamp(22px, 5vmin, 40px);
-  font-weight: 200;
+  font-weight: var(--hf-fw-thin);
   letter-spacing: 8px;
   text-shadow: 0 0 30px rgba(0, 0, 0, 0.4);
 }

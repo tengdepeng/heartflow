@@ -45,7 +45,7 @@ onMounted(() => { props.bridge.load() })
 .rmp-title {
   margin: 0 0 var(--hf-s-xxs);
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--hf-primary);
 }
 .rmp-sub {
@@ -76,7 +76,7 @@ onMounted(() => { props.bridge.load() })
 }
 .rmp-item__name {
   font-size: var(--hf-f-sm);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--hf-text);
 }
 .rmp-item__state {

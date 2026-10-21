@@ -270,7 +270,7 @@ function fallbackCopy(text: string) {
 
 .fbk-title {
   font-size: var(--hf-f-md);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: rgba(var(--text-primary-rgb), 0.85);
   letter-spacing: 1px;
 }
@@ -414,7 +414,7 @@ function fallbackCopy(text: string) {
 /* 页面内容 */
 .fbk-cover-year {
   font-size: var(--hf-f-7xl);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   line-height: 1;
   color: rgba(var(--accent-rgb), 0.22);
   letter-spacing: 2px;
@@ -423,7 +423,7 @@ function fallbackCopy(text: string) {
 .fbk-cover-title {
   margin: 0;
   font-size: var(--hf-f-xl);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--accent);
   letter-spacing: 2px;
 }
@@ -445,7 +445,7 @@ function fallbackCopy(text: string) {
 .fbk-page-title {
   margin: 0;
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--accent);
   letter-spacing: 1px;
 }
@@ -490,7 +490,7 @@ function fallbackCopy(text: string) {
 
 .fbk-chip b {
   font-size: var(--hf-f-xs);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--accent);
 }
 
@@ -540,7 +540,7 @@ function fallbackCopy(text: string) {
 
 .fbk-stat-val {
   font-size: var(--hf-f-md);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--accent);
 }
 

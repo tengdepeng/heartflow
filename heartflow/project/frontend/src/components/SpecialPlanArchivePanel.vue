@@ -188,7 +188,7 @@ function buildInsights(plans: SpecialPlan[], now: number): string[] {
 
 .spp-title {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: #e6d8c4;
 }
 
@@ -223,7 +223,7 @@ function buildInsights(plans: SpecialPlan[], now: number): string[] {
 .spp-block-title {
   margin: 0;
   font-size: var(--hf-f-sm);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: #d8c8a8;
 }
 

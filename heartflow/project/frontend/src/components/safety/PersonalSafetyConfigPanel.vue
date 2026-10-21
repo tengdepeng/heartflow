@@ -96,7 +96,7 @@ function doReload() {
 }
 
 .panel-icon { font-size: var(--hf-icon-lg); line-height: 1; flex-shrink: 0; }
-.panel-title { font-size: var(--hf-f-base); font-weight: 500; color: rgba(var(--text-primary-rgb), 0.75); margin: 0 0 var(--hf-s-xs); }
+.panel-title { font-size: var(--hf-f-base); font-weight: var(--hf-fw-medium); color: rgba(var(--text-primary-rgb), 0.75); margin: 0 0 var(--hf-s-xs); }
 .panel-desc { font-size: var(--hf-f-xs); color: var(--text-low); margin: 0; }
 
 .panel-body { display: flex; flex-direction: column; gap: var(--hf-s-xxs); }

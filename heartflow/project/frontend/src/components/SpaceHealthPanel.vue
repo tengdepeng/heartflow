@@ -252,7 +252,7 @@ function handleResolveAlert(id: string): void {
 }
 .shp-title {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-primary, #e8e0d8);
 }
 .shp-sub {
@@ -285,7 +285,7 @@ function handleResolveAlert(id: string): void {
 }
 .shp-block-label {
   font-size: var(--hf-f-xs);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
 }
 .shp-overview-top {
@@ -305,7 +305,7 @@ function handleResolveAlert(id: string): void {
 }
 .shp-score-value {
   font-size: var(--hf-f-xl);
-  font-weight: 700;
+  font-weight: var(--hf-fw-bold);
   color: #f0c040;
 }
 .shp-score-label {
@@ -360,7 +360,7 @@ function handleResolveAlert(id: string): void {
 }
 .shp-extreme-item b {
   color: var(--text-primary, #e8e0d8);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
 }
 .shp-empty {
   font-size: var(--hf-f-xs);
@@ -375,7 +375,7 @@ function handleResolveAlert(id: string): void {
   background: #f0c040;
   color: #1a1a1a;
   font-size: var(--hf-f-sm);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   cursor: pointer;
 }
 .shp-btn--small {
@@ -403,12 +403,12 @@ function handleResolveAlert(id: string): void {
 }
 .shp-report-name {
   font-size: var(--hf-f-sm);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-primary, #e8e0d8);
 }
 .shp-report-level {
   font-size: var(--hf-f-xs);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
 }
 .shp-report-score {
   margin-left: auto;
@@ -442,12 +442,12 @@ function handleResolveAlert(id: string): void {
 }
 .shp-issue-type {
   font-size: var(--hf-f-xs);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-primary, #e8e0d8);
 }
 .shp-issue-sev {
   font-size: var(--hf-f-xs);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   padding: var(--hf-s-xxs) var(--hf-s-xs);
   border-radius: var(--hf-r-xs);
 }
@@ -492,7 +492,7 @@ function handleResolveAlert(id: string): void {
 }
 .shp-alert-level {
   font-size: var(--hf-f-xs);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   padding: var(--hf-s-xxs) var(--hf-s-xs);
   border-radius: var(--hf-r-xs);
 }
@@ -514,7 +514,7 @@ function handleResolveAlert(id: string): void {
 }
 .shp-alert-title {
   font-size: var(--hf-f-sm);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-primary, #e8e0d8);
 }
 .shp-alert-desc {

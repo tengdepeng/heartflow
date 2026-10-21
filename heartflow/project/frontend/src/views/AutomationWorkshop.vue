@@ -308,12 +308,12 @@ function fmt(iso:string){const d=new Date(iso);return`${d.getMonth()+1}/${d.getD
   pointer-events: none;
 }
 .ov-icon { font-size: var(--hf-icon-md); }
-.ov-value { font-size: var(--hf-f-2xl); font-weight: 500; color: var(--accent); line-height: 1; }
+.ov-value { font-size: var(--hf-f-2xl); font-weight: var(--hf-fw-medium); color: var(--accent); line-height: 1; }
 .ov-label { font-size: var(--hf-f-xs); opacity: 0.5; }
 
 /* ===== Sections ===== */
 section { margin-bottom: var(--hf-s-2xl); }
-section h3 { font-size: var(--hf-f-base); opacity: 0.7; margin-bottom: var(--hf-s-sm); font-weight: 500; letter-spacing: 1px; }
+section h3 { font-size: var(--hf-f-base); opacity: 0.7; margin-bottom: var(--hf-s-sm); font-weight: var(--hf-fw-medium); letter-spacing: 1px; }
 
 /* ===== Canvas Area ===== */
 .aw-canvas-area { border-radius: var(--hf-r-lg); border: 1px solid rgba(var(--accent-rgb), 0.08); overflow: hidden; margin-bottom: var(--hf-s-md); background: rgba(0,0,0,0.15); }

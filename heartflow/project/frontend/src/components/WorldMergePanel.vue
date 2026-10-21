@@ -201,7 +201,7 @@ function strategyLabel(s: MergeStrategy): string {
 }
 .wmp-head { display: flex; align-items: center; justify-content: space-between; gap: var(--hf-s-md); flex-wrap: wrap; margin-bottom: var(--hf-s-md); }
 .wmp-head-left { display: flex; flex-direction: column; gap: var(--hf-s-xxs); }
-.wmp-title { font-size: var(--hf-f-md); font-weight: 700; color: var(--text, #f0d9a8); }
+.wmp-title { font-size: var(--hf-f-md); font-weight: var(--hf-fw-bold); color: var(--text, #f0d9a8); }
 .wmp-sub { font-size: var(--hf-f-xs); opacity: 0.72; }
 .wmp-badge {
   padding: var(--hf-s-xxs) var(--hf-s-md); border-radius: var(--hf-r-pill);
@@ -239,11 +239,11 @@ function strategyLabel(s: MergeStrategy): string {
 .wmp-reco-text { color: #e0d4ba; }
 
 .wmp-block { border: 1px solid rgba(195, 159, 106, 0.22); border-radius: var(--hf-r-md); padding: var(--hf-s-sm) var(--hf-s-md); background: rgba(195, 159, 106, 0.06); margin-bottom: var(--hf-s-sm); }
-.wmp-block-title { font-size: var(--hf-f-xs); font-weight: 700; color: #d9c390; margin-bottom: var(--hf-s-xs); }
+.wmp-block-title { font-size: var(--hf-f-xs); font-weight: var(--hf-fw-bold); color: #d9c390; margin-bottom: var(--hf-s-xs); }
 
 .wmp-preview-grid { display: flex; gap: var(--hf-s-sm); }
 .wmp-preview-stat { flex: 1; display: flex; flex-direction: column; align-items: center; gap: var(--hf-s-xxs); padding: var(--hf-s-sm); border-radius: var(--hf-r-sm); background: rgba(195, 159, 106, 0.05); }
-.wmp-preview-num { font-size: var(--hf-f-lg); font-weight: 700; color: #f0d9a8; }
+.wmp-preview-num { font-size: var(--hf-f-lg); font-weight: var(--hf-fw-bold); color: #f0d9a8; }
 .wmp-preview-label { font-size: var(--hf-f-xs); color: #8a9a7a; }
 
 .wmp-conflicts { display: flex; flex-direction: column; gap: var(--hf-s-xs); margin-top: var(--hf-s-xs); }
@@ -258,7 +258,7 @@ function strategyLabel(s: MergeStrategy): string {
 
 .wmp-result { border-color: rgba(138, 154, 122, 0.3); }
 .wmp-result-head { display: flex; align-items: center; gap: var(--hf-s-sm); flex-wrap: wrap; }
-.wmp-result-status { font-weight: 700; font-size: var(--hf-f-sm); white-space: nowrap; }
+.wmp-result-status { font-weight: var(--hf-fw-bold); font-size: var(--hf-f-sm); white-space: nowrap; }
 .wmp-result-status.ok { color: #a9c08a; }
 .wmp-result-status.fail { color: #e0a08a; }
 .wmp-result-summary { font-size: var(--hf-f-xs); color: #e0d4ba; line-height: 1.6; }

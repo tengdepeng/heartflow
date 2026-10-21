@@ -87,7 +87,7 @@ function commit(): void {
   color: #d9decf;
 }
 .qep-head { display: flex; gap: var(--hf-s-sm); align-items: baseline; margin-bottom: var(--hf-s-sm); flex-wrap: wrap; }
-.qep-title { font-weight: 600; }
+.qep-title { font-weight: var(--hf-fw-semibold); }
 .qep-sub { font-size: var(--hf-f-xs); color: #8a9a7a; flex: 1; }
 
 .qep-input {
@@ -118,23 +118,23 @@ function commit(): void {
 }
 .qep-row { display: flex; align-items: center; gap: var(--hf-s-sm); flex-wrap: wrap; }
 .qep-chip {
-  font-size: var(--hf-f-xs); font-weight: 600;
+  font-size: var(--hf-f-xs); font-weight: var(--hf-fw-semibold);
   border-radius: var(--hf-r-xs); padding: var(--hf-s-xxs) var(--hf-s-sm);
 }
 .qep-chip--income { background: rgba(128, 192, 128, 0.12); color: #80c080; }
 .qep-chip--expense { background: rgba(192, 128, 128, 0.12); color: #c46a5a; }
-.qep-amount { font-size: var(--hf-f-md); font-weight: 700; }
+.qep-amount { font-size: var(--hf-f-md); font-weight: var(--hf-fw-bold); }
 .qep-amount--income { color: #80c080; }
 .qep-amount--expense { color: #c46a5a; }
 .qep-meta { display: flex; align-items: center; gap: var(--hf-s-sm); font-size: var(--hf-f-xs); color: #b7c0a8; flex: 1; flex-wrap: wrap; }
-.qep-cat { font-weight: 600; }
+.qep-cat { font-weight: var(--hf-fw-semibold); }
 .qep-acc, .qep-date { color: #6b7563; }
 .qep-row--desc { justify-content: space-between; }
 .qep-desc { font-size: var(--hf-f-xs); color: #b7c0a8; }
 .qep-conf { font-size: var(--hf-f-xs); color: #f0c040; }
 .qep-row--issues { gap: var(--hf-s-sm); }
 .qep-issue { font-size: var(--hf-f-xs); color: #f0c040; background: rgba(240, 192, 64, 0.08); border-radius: var(--hf-r-xs); padding: var(--hf-s-xxs) var(--hf-s-sm); }
-.qep-btn { border: none; border-radius: var(--hf-r-sm); cursor: pointer; font-family: inherit; font-weight: 600; }
+.qep-btn { border: none; border-radius: var(--hf-r-sm); cursor: pointer; font-family: inherit; font-weight: var(--hf-fw-semibold); }
 .qep-btn--primary {
   align-self: flex-start;
   background: #8a9a7a; color: #171a15;

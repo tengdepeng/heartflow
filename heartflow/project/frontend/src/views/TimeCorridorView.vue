@@ -499,7 +499,7 @@ function navTo(path: string) {
   text-align: center;
   font-family: var(--font-heading-en);
   font-size: var(--hf-f-3xl);
-  font-weight: 400;
+  font-weight: var(--hf-fw-regular);
   color: rgba(var(--accent-rgb), 0.75);
   letter-spacing: 6px;
   margin-top: var(--hf-s-xs);
@@ -565,7 +565,7 @@ function navTo(path: string) {
 
 .tcv-stat-value {
   font-size: var(--hf-f-md);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--accent);
   line-height: 1.2;
 }
@@ -616,7 +616,7 @@ function navTo(path: string) {
 
 .tcv-focus-value {
   font-size: var(--hf-f-md);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--accent);
   line-height: 1.2;
 }

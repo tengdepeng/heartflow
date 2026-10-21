@@ -128,7 +128,7 @@ function remove(id: string) {
 }
 .tp-panel-title {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: #dce4f0;
 }
 .tp-panel-sub {
@@ -157,7 +157,7 @@ function remove(id: string) {
 .tp-stat-num {
   display: block;
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: #dce4f0;
 }
 .tp-stat-label {
@@ -237,7 +237,7 @@ function remove(id: string) {
 .tp-tape-title {
   flex: 1;
   font-size: var(--hf-f-sm);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: #9fc4e8;
 }
 .tp-tape-duration {

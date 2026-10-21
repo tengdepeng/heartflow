@@ -227,12 +227,12 @@ function gapTitle(g: SkillGapDetail): string {
 .trp-rank {
   width: 30px; height: 30px; border-radius: var(--hf-r-sm); flex-shrink: 0;
   display: flex; align-items: center; justify-content: center;
-  background: rgba(138, 154, 122, 0.15); color: #8a9a7a; font-size: var(--hf-f-sm); font-weight: 600;
+  background: rgba(138, 154, 122, 0.15); color: #8a9a7a; font-size: var(--hf-f-sm); font-weight: var(--hf-fw-semibold);
 }
 .trp-role-box { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--hf-s-xxs); }
 .trp-role { font-size: var(--hf-f-base); color: #e8e0d8; letter-spacing: 0.5px; }
 .trp-industry { font-size: var(--hf-f-xs); opacity: 0.5; }
-.trp-match { font-size: var(--hf-f-xl); font-weight: 600; color: #8a9a7a; }
+.trp-match { font-size: var(--hf-f-xl); font-weight: var(--hf-fw-semibold); color: #8a9a7a; }
 .trp-match em { font-style: normal; font-size: var(--hf-f-xs); color: rgba(232, 228, 216, 0.5); margin-left: var(--hf-s-xxs); }
 
 .trp-bars { display: flex; flex-direction: column; gap: var(--hf-s-xs); }

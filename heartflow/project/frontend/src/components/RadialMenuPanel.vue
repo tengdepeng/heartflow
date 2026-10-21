@@ -139,7 +139,7 @@ function onAdd() {
 }
 
 .rdm-kicker { font-size: var(--hf-f-xs); letter-spacing: 0.12em; color: #d4a35a; opacity: 0.9; }
-.rdm-title { margin: var(--hf-s-xxs) 0 0; font-size: var(--hf-f-md); font-weight: 600; color: #f7eddb; }
+.rdm-title { margin: var(--hf-s-xxs) 0 0; font-size: var(--hf-f-md); font-weight: var(--hf-fw-semibold); color: #f7eddb; }
 
 .rdm-count {
   flex: none;
@@ -199,7 +199,7 @@ function onAdd() {
   z-index: calc(var(--hf-z-raised) + 1);
 }
 
-.rdm-fab-glyph { font-size: var(--hf-icon-lg); color: #2a1d10; font-weight: 600; transition: transform calc(var(--hf-motion-xl) + 50ms) ease; }
+.rdm-fab-glyph { font-size: var(--hf-icon-lg); color: #2a1d10; font-weight: var(--hf-fw-semibold); transition: transform calc(var(--hf-motion-xl) + 50ms) ease; }
 .rdm-fab.is-open .rdm-fab-glyph { transform: rotate(90deg); }
 .rdm-fab:active { transform: translate(-50%, -50%) scale(0.94); }
 

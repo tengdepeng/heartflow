@@ -193,7 +193,7 @@ function onCreateRitual() {
 .snw-tab--active { background: var(--hf-primary); color: #fff; border-color: var(--hf-primary); }
 .snw-stats { display: flex; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-md); }
 .snw-stat { flex: 1; background: var(--hf-bg); border: 1px solid var(--hf-border); border-radius: var(--hf-radius); padding: var(--hf-s-sm); text-align: center; }
-.snw-stat-n { display: block; font-size: var(--hf-f-lg); font-weight: 600; color: var(--hf-primary); }
+.snw-stat-n { display: block; font-size: var(--hf-f-lg); font-weight: var(--hf-fw-semibold); color: var(--hf-primary); }
 .snw-stat-l { font-size: var(--hf-f-xs); color: var(--hf-text-muted); }
 .snw-row { display: flex; gap: var(--hf-s-xs); align-items: center; margin-bottom: var(--hf-s-sm); }
 .snw-row--end { justify-content: flex-end; }

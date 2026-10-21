@@ -283,7 +283,7 @@ onUnmounted(() => {
 .cn-title {
   flex: 1;
   font-size: var(--hf-f-xs);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: rgba(0, 0, 0, 0.75);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -357,7 +357,7 @@ onUnmounted(() => {
 
 .cn-text :deep(strong) {
   color: rgba(0, 0, 0, 0.85);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
 }
 
 .cn-text :deep(code) {

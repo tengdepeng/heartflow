@@ -223,7 +223,7 @@ onMounted(() => {
 }
 .adp-title {
   font-size: var(--hf-f-md);
-  font-weight: 700;
+  font-weight: var(--hf-fw-bold);
   color: #f0c040;
 }
 .adp-sub {
@@ -391,7 +391,7 @@ onMounted(() => {
 }
 .adp-item-type {
   color: #e6e6dc;
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
 }
 .adp-item-desc {
   color: rgba(230, 230, 220, 0.8);
@@ -429,7 +429,7 @@ onMounted(() => {
 }
 .adp-baseline-title {
   font-size: var(--hf-f-sm);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: #f0c040;
 }
 .adp-baseline-meta {

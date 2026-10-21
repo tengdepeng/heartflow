@@ -90,7 +90,7 @@ function onLaunch(category: IntentCategory) {
 
 .mssc-label {
   font-size: var(--hf-f-sm);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--accent);
 }
 

@@ -292,7 +292,7 @@ function clearBackground(): void {
 }
 .sp-layout-name {
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
 }
 .sp-layout-desc {
   font-size: var(--hf-f-xs);

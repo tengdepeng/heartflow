@@ -132,7 +132,7 @@ const avgStreak = computed(() => {
   gap: var(--hf-s-sm);
   margin-bottom: var(--hf-s-md);
 }
-.hr-title { font-size: var(--hf-f-base); font-weight: 600; }
+.hr-title { font-size: var(--hf-f-base); font-weight: var(--hf-fw-semibold); }
 .hr-hint { font-size: var(--hf-f-xs); color: var(--text-secondary); }
 
 .hr-stats {
@@ -150,7 +150,7 @@ const avgStreak = computed(() => {
   border-radius: var(--hf-r-sm);
   background: rgba(0, 0, 0, 0.16);
 }
-.hr-stat-n { font-size: var(--hf-f-md); font-weight: 600; color: var(--accent); }
+.hr-stat-n { font-size: var(--hf-f-md); font-weight: var(--hf-fw-semibold); color: var(--accent); }
 .hr-stat-l { font-size: var(--hf-f-micro); color: var(--text-secondary); }
 
 .hr-heat { margin-bottom: var(--hf-s-md); }
@@ -206,7 +206,7 @@ const avgStreak = computed(() => {
   margin-bottom: var(--hf-s-sm);
   font-size: var(--hf-f-xs);
 }
-.hr-momentum-label { font-weight: 600; white-space: nowrap; }
+.hr-momentum-label { font-weight: var(--hf-fw-semibold); white-space: nowrap; }
 .hr-momentum-bar {
   flex: 1;
   height: 6px;

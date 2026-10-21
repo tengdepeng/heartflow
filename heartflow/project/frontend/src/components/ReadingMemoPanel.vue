@@ -141,7 +141,7 @@ function formatTime(iso: string): string {
 }
 .rm-title {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-high, rgba(232, 224, 216, 0.88));
 }
 .rm-sub {

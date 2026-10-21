@@ -225,7 +225,7 @@ function resetAll(): void {
   padding: var(--hf-s-md) var(--hf-s-md); border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(138, 154, 122, 0.08);
 }
-.spr-stat-num { font-size: var(--hf-f-xl); font-weight: 600; color: #8a9a7a; line-height: 1.1; }
+.spr-stat-num { font-size: var(--hf-f-xl); font-weight: var(--hf-fw-semibold); color: #8a9a7a; line-height: 1.1; }
 .spr-stat-num i { font-style: normal; font-size: var(--hf-f-xs); opacity: 0.6; margin-left: var(--hf-s-xxs); }
 .spr-stat-label { font-size: var(--hf-f-xs); opacity: 0.55; }
 

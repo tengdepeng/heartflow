@@ -198,7 +198,7 @@ const searched = computed(() =>
 }
 .ajr-title {
   font-size: var(--hf-f-base);
-  font-weight: 700;
+  font-weight: var(--hf-fw-bold);
   letter-spacing: 0.04em;
   color: var(--text-strong, #e8e6e1);
 }
@@ -221,7 +221,7 @@ const searched = computed(() =>
 }
 .ajr-card-t {
   font-size: var(--hf-f-xs);
-  font-weight: 700;
+  font-weight: var(--hf-fw-bold);
   letter-spacing: 0.06em;
   opacity: 0.75;
 }

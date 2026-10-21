@@ -83,7 +83,7 @@ const handAngle = computed(() => frac.value * 360)
 .cf--minimal { min-height: 200px; }
 .cf-time {
   font-size: clamp(56px, 14vw, 132px);
-  font-weight: 200;
+  font-weight: var(--hf-fw-thin);
   letter-spacing: 0.06em;
   font-variant-numeric: tabular-nums;
   color: #eef3fb;
@@ -98,7 +98,7 @@ const handAngle = computed(() => frac.value * 360)
 .cf-ring-fill { stroke: rgba(226, 236, 252, 0.85); filter: drop-shadow(0 0 8px rgba(180, 205, 245, 0.5)); }
 .cf-ring-time {
   position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
-  font-size: clamp(40px, 10vw, 72px); font-weight: 300; letter-spacing: 0.04em;
+  font-size: clamp(40px, 10vw, 72px); font-weight: var(--hf-fw-light); letter-spacing: 0.04em;
   font-variant-numeric: tabular-nums; color: #eef3fb;
 }
 
@@ -112,7 +112,7 @@ const handAngle = computed(() => frac.value * 360)
 .cf-cap { fill: #f2f6fd; }
 .cf-analog-time {
   position: absolute; left: 0; right: 0; bottom: 22%;
-  text-align: center; font-size: clamp(22px, 5vw, 34px); font-weight: 300;
+  text-align: center; font-size: clamp(22px, 5vw, 34px); font-weight: var(--hf-fw-light);
   letter-spacing: 0.05em; font-variant-numeric: tabular-nums; color: #dfe6f2;
 }
 </style>

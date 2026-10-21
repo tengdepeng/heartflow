@@ -155,7 +155,7 @@ function toggleExpand(id: string) {
 }
 .mdp-title {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text, #e8ece4);
 }
 .mdp-sub {
@@ -172,7 +172,7 @@ function toggleExpand(id: string) {
 }
 .mdp-block-label {
   font-size: var(--hf-f-xs);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--accent, #d4a574);
 }
 .mdp-today {
@@ -340,6 +340,6 @@ function toggleExpand(id: string) {
 }
 .mdp-stat-count {
   color: var(--accent, #d4a574);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
 }
 </style>

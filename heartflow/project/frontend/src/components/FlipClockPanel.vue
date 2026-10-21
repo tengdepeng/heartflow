@@ -110,7 +110,7 @@ onBeforeUnmount(() => {
 }
 
 .fcl-kicker { font-size: var(--hf-f-xs); letter-spacing: 0.12em; color: rgba(var(--accent-rgb), 0.7); }
-.fcl-title { margin: var(--hf-s-xxs) 0 0; font-size: var(--hf-f-md); font-weight: 600; }
+.fcl-title { margin: var(--hf-s-xxs) 0 0; font-size: var(--hf-f-md); font-weight: var(--hf-fw-semibold); }
 
 .fcl-meridiem {
   flex: none;
@@ -119,7 +119,7 @@ onBeforeUnmount(() => {
   background: rgba(var(--accent-rgb), 0.14);
   color: rgba(var(--accent-rgb), 0.9);
   font-size: var(--hf-f-xs);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
 }
 
 .fcl-stage { display: flex; flex-direction: column; align-items: center; gap: var(--hf-s-md); padding: var(--hf-s-md) 0 var(--hf-s-xs); }
@@ -154,14 +154,14 @@ onBeforeUnmount(() => {
 
 .fcl-digits {
   font-size: var(--hf-f-7xl);
-  font-weight: 700;
+  font-weight: var(--hf-fw-bold);
   line-height: 1;
   color: var(--accent);
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.02em;
 }
 
-.fcl-colon { font-size: var(--hf-f-6xl); font-weight: 700; color: rgba(var(--accent-rgb), 0.5); }
+.fcl-colon { font-size: var(--hf-f-6xl); font-weight: var(--hf-fw-bold); color: rgba(var(--accent-rgb), 0.5); }
 
 .fcl-flip-enter-active { animation: fcl-flip-in 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
 .fcl-flip-leave-active { animation: fcl-flip-out 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
@@ -205,7 +205,7 @@ onBeforeUnmount(() => {
   cursor: pointer;
 }
 
-.fcl-seg button.active { background: var(--accent); color: var(--bg-primary); font-weight: 600; }
+.fcl-seg button.active { background: var(--accent); color: var(--bg-primary); font-weight: var(--hf-fw-semibold); }
 
 .fcl-check { display: inline-flex; align-items: center; gap: var(--hf-s-xs); font-size: var(--hf-f-xs); cursor: pointer; }
 .fcl-check input { accent-color: var(--accent); }

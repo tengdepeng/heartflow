@@ -132,7 +132,7 @@ const TREND_LABELS: Record<string, string> = {
 }
 .mn-panel-title {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   letter-spacing: 1px;
   color: var(--text-high);
 }
@@ -175,7 +175,7 @@ const TREND_LABELS: Record<string, string> = {
 }
 .mn-score-num {
   font-size: var(--hf-f-3xl);
-  font-weight: 700;
+  font-weight: var(--hf-fw-bold);
   color: var(--text-high);
   font-variant-numeric: tabular-nums;
 }
@@ -200,7 +200,7 @@ const TREND_LABELS: Record<string, string> = {
 }
 .mn-cell-val {
   font-size: var(--hf-f-lg);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-high);
   font-variant-numeric: tabular-nums;
 }
@@ -310,7 +310,7 @@ const TREND_LABELS: Record<string, string> = {
   color: #34d399;
 }
 .mn-rec-title {
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-high);
 }
 .mn-rec-desc {

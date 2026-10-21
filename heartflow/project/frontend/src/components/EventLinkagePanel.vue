@@ -137,7 +137,7 @@ function roomLabel(room: string): string {
 }
 .el-panel-title {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: #dce4f0;
 }
 .el-panel-sub {
@@ -187,7 +187,7 @@ function roomLabel(room: string): string {
 }
 .el-chain-type, .el-cluster-type {
   font-size: var(--hf-f-xs);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: #9fc4e8;
 }
 .el-chain-strength, .el-cluster-score {

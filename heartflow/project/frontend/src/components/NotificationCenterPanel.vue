@@ -229,7 +229,7 @@ function handleMaxNotifications(e: Event): void {
 }
 .ncp-title {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-primary, #e8e0d8);
 }
 .ncp-sub {
@@ -287,7 +287,7 @@ function handleMaxNotifications(e: Event): void {
 .ncp-rule-name {
   display: block;
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-primary, #e8e0d8);
 }
 .ncp-item-meta,
@@ -428,7 +428,7 @@ function handleMaxNotifications(e: Event): void {
 }
 .ncp-stat-value {
   font-size: var(--hf-f-lg);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: #f0c040;
 }
 .ncp-stat-label {

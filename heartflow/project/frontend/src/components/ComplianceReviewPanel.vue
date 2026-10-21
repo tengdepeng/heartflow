@@ -123,7 +123,7 @@ function mark(item: ChecklistItem, passed: boolean) {
 .crv-title {
   margin: 0;
   font-size: var(--hf-f-md);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-primary);
 }
 .crv-sub {
@@ -180,7 +180,7 @@ function mark(item: ChecklistItem, passed: boolean) {
   gap: var(--hf-s-xs);
   margin: 0 0 var(--hf-s-xs);
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-primary);
 }
 .crv-cat-icon {
@@ -217,7 +217,7 @@ function mark(item: ChecklistItem, passed: boolean) {
 }
 .crv-item-title {
   font-size: var(--hf-f-sm);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-primary);
 }
 .crv-method {

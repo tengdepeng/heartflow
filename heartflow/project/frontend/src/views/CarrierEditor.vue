@@ -585,7 +585,7 @@ onMounted(() => {
 
 .ce-ov-value {
   font-size: var(--hf-f-xl);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--accent);
   line-height: 1.2;
 }
@@ -1155,7 +1155,7 @@ onMounted(() => {
   cursor: pointer;
   transition: all var(--hf-motion-md);
   letter-spacing: 1px;
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
 }
 
 .ce-btn-save:hover {
@@ -1197,7 +1197,7 @@ onMounted(() => {
 
 .ce-carriers-title {
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: rgba(var(--accent-rgb), 0.55);
   margin-bottom: var(--hf-s-md);
   display: flex;
@@ -1208,7 +1208,7 @@ onMounted(() => {
 .ce-carriers-count {
   font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.35);
-  font-weight: 400;
+  font-weight: var(--hf-fw-regular);
 }
 
 
@@ -1262,7 +1262,7 @@ onMounted(() => {
 .ce-cc-name {
   font-size: var(--hf-f-sm);
   color: var(--text-primary);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;

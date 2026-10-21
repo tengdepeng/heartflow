@@ -157,7 +157,7 @@ function barPct(p: number): string {
 }
 .cbp-title {
   font-size: var(--hf-f-md);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-primary);
   font-family: var(--font-heading-zh);
   letter-spacing: 0.5px;
@@ -193,7 +193,7 @@ function barPct(p: number): string {
 }
 .cbp-stat-num {
   font-size: var(--hf-f-xl);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-primary);
   font-variant-numeric: tabular-nums;
 }
@@ -220,7 +220,7 @@ function barPct(p: number): string {
 }
 .cbp-block-label {
   font-size: var(--hf-f-xs);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-secondary);
   letter-spacing: 0.5px;
 }

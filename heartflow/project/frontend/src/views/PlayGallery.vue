@@ -856,7 +856,7 @@ const collectionSeeds = computed<CollectionSeed[]>(() => {
 }
 .header-card-num {
   font-size: var(--hf-f-xl);
-  font-weight: 700;
+  font-weight: var(--hf-fw-bold);
   color: var(--accent);
   line-height: 1.2;
 }
@@ -886,13 +886,13 @@ const collectionSeeds = computed<CollectionSeed[]>(() => {
 }
 .ov-num {
   font-size: var(--hf-f-xl);
-  font-weight: 700;
+  font-weight: var(--hf-fw-bold);
   color: var(--accent);
   line-height: 1.2;
 }
 .ov-num--sm {
   font-size: var(--hf-f-sm);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -995,7 +995,7 @@ const collectionSeeds = computed<CollectionSeed[]>(() => {
 /* ===== Section labels ===== */
 .section-label {
   font-size: var(--hf-f-xs);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-secondary);
   margin-bottom: var(--hf-s-sm);
   letter-spacing: 1px;
@@ -1040,7 +1040,7 @@ const collectionSeeds = computed<CollectionSeed[]>(() => {
 .bar-val {
   font-size: var(--hf-f-micro);
   color: var(--text-secondary);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
 }
 
 /* ===== 时长分布 ===== */
@@ -1064,7 +1064,7 @@ const collectionSeeds = computed<CollectionSeed[]>(() => {
   font-size: var(--hf-f-micro);
   padding: var(--hf-s-xxs) var(--hf-s-xs);
   border-radius: var(--hf-r-xs);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
 }
 .dist-badge--lt10 { background: rgba(52, 211, 153, 0.15); color: var(--success); }
 .dist-badge--10to50 { background: rgba(107, 159, 196, 0.15); color: #6b9fc4; }
@@ -1072,7 +1072,7 @@ const collectionSeeds = computed<CollectionSeed[]>(() => {
 .dist-badge--100p { background: rgba(239, 68, 68, 0.15); color: var(--error); }
 .dist-count {
   font-size: var(--hf-f-md);
-  font-weight: 700;
+  font-weight: var(--hf-fw-bold);
   color: var(--text-bright);
 }
 
@@ -1099,7 +1099,7 @@ const collectionSeeds = computed<CollectionSeed[]>(() => {
 .game-info { flex: 1; }
 .game-name {
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   display: block;
 }
 .game-platform {
@@ -1122,7 +1122,7 @@ const collectionSeeds = computed<CollectionSeed[]>(() => {
 }
 .game-hours {
   font-size: var(--hf-f-sm);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: #c4956a;
 }
 .game-date {
@@ -1194,7 +1194,7 @@ const collectionSeeds = computed<CollectionSeed[]>(() => {
 .item-info { flex: 1; }
 .item-name {
   font-size: var(--hf-f-sm);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
 }
 .item-meta {
   font-size: var(--hf-f-xs);
@@ -1210,7 +1210,7 @@ const collectionSeeds = computed<CollectionSeed[]>(() => {
   font-size: var(--hf-f-micro);
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-xs);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   white-space: nowrap;
 }
 .value-tag--mint { background: rgba(52, 211, 153, 0.15); color: var(--success); }
@@ -1223,7 +1223,7 @@ const collectionSeeds = computed<CollectionSeed[]>(() => {
   font-size: var(--hf-f-micro);
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-xs);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   white-space: nowrap;
 }
 .status-badge--sealed { background: rgba(52, 211, 153, 0.15); color: var(--success); }
@@ -1237,7 +1237,7 @@ const collectionSeeds = computed<CollectionSeed[]>(() => {
   border-radius: var(--hf-r-xs);
   background: var(--bg-card);
   color: var(--text-secondary);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   white-space: nowrap;
 }
 
@@ -1255,7 +1255,7 @@ const collectionSeeds = computed<CollectionSeed[]>(() => {
 }
 .series-title {
   font-size: var(--hf-f-sm);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   margin-bottom: var(--hf-s-sm);
   color: rgba(var(--text-primary-rgb), 0.6);
   display: flex;
@@ -1264,7 +1264,7 @@ const collectionSeeds = computed<CollectionSeed[]>(() => {
 }
 .series-count {
   font-size: var(--hf-f-micro);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-secondary);
 }
 
@@ -1294,7 +1294,7 @@ const collectionSeeds = computed<CollectionSeed[]>(() => {
 .recent-name {
   flex: 1;
   font-size: var(--hf-f-sm);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
 }
 .recent-cat {
   font-size: var(--hf-f-micro);
@@ -1362,7 +1362,7 @@ const collectionSeeds = computed<CollectionSeed[]>(() => {
 }
 .platform-name {
   font-size: var(--hf-f-xs);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   min-width: 50px;
   color: var(--text-bright);
 }
@@ -1387,7 +1387,7 @@ const collectionSeeds = computed<CollectionSeed[]>(() => {
 }
 .platform-hours {
   font-size: var(--hf-f-xs);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: #c4956a;
   min-width: 40px;
   text-align: right;
@@ -1510,7 +1510,7 @@ const collectionSeeds = computed<CollectionSeed[]>(() => {
 }
 .seed-stage-label {
   font-size: var(--hf-f-micro);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   line-height: 1.2;
   letter-spacing: 0.5px;
 }
@@ -1601,7 +1601,7 @@ const collectionSeeds = computed<CollectionSeed[]>(() => {
 }
 .sgm-value {
   font-size: var(--hf-f-xs);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
 }
 .seed-body {
   padding: 0 var(--hf-s-sm) var(--hf-s-sm) var(--hf-s-4xl);

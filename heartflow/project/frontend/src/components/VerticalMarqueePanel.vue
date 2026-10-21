@@ -165,7 +165,7 @@ function onReset() {
 }
 
 .vmq-kicker { font-size: var(--hf-f-xs); letter-spacing: 0.12em; color: rgba(var(--accent-rgb), 0.7); }
-.vmq-title { margin: var(--hf-s-xxs) 0 0; font-size: var(--hf-f-md); font-weight: 600; }
+.vmq-title { margin: var(--hf-s-xxs) 0 0; font-size: var(--hf-f-md); font-weight: var(--hf-fw-semibold); }
 
 .vmq-pause {
   flex: none;
@@ -259,7 +259,7 @@ function onReset() {
   cursor: pointer;
 }
 
-.vmq-seg button.active { background: var(--accent); color: var(--bg-primary); font-weight: 600; }
+.vmq-seg button.active { background: var(--accent); color: var(--bg-primary); font-weight: var(--hf-fw-semibold); }
 
 .vmq-range { width: 100%; accent-color: var(--accent); }
 

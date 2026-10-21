@@ -166,7 +166,7 @@ defineEmits<{ (e: 'navigate', item: BreadcrumbItem): void }>()
 .rh-title {
   margin: 0;
   font-size: clamp(20px, 3vw, 30px);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   line-height: 1.15;
   color: var(--text-primary);
 }

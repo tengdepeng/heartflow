@@ -408,7 +408,7 @@ function formatDuration(ms: number) {
 
 .ppl-panel .panel-title {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-primary, #e8e0d8);
   margin: 0;
 }
@@ -476,13 +476,13 @@ function formatDuration(ms: number) {
   gap: var(--hf-s-sm);
   margin: var(--hf-s-md) 0 var(--hf-s-sm);
   font-size: var(--hf-f-sm);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-primary, #e8e0d8);
 }
 
 .ppl-block-sub {
   font-size: var(--hf-f-xs);
-  font-weight: 400;
+  font-weight: var(--hf-fw-regular);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
 }
 
@@ -608,7 +608,7 @@ function formatDuration(ms: number) {
 }
 
 .ppl-history-stage {
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   min-width: 52px;
 }
 
@@ -685,12 +685,12 @@ function formatDuration(ms: number) {
   gap: var(--hf-s-sm);
   margin-bottom: var(--hf-s-sm);
   font-size: var(--hf-f-xs);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
 }
 
 .ppl-diff-meta {
   font-size: var(--hf-f-xs);
-  font-weight: 400;
+  font-weight: var(--hf-fw-regular);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
 }
 
@@ -717,7 +717,7 @@ function formatDuration(ms: number) {
 
 .ppl-diff-tag {
   flex-shrink: 0;
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
 }
 
 .ppl-diff-text {
@@ -741,7 +741,7 @@ function formatDuration(ms: number) {
 
 .ppl-stat-label {
   font-size: var(--hf-f-xs);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-primary, #e8e0d8);
 }
 

@@ -160,7 +160,7 @@ function handleDispatch(taskType: string) {
 
 .as-title {
   font-size: var(--hf-f-sm);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: rgba(255, 255, 255, 0.75);
   margin: 0 0 var(--hf-s-md);
   letter-spacing: 0.5px;
@@ -192,7 +192,7 @@ function handleDispatch(taskType: string) {
 
 .as-card-value {
   font-size: var(--hf-f-lg);
-  font-weight: 700;
+  font-weight: var(--hf-fw-bold);
   color: rgba(255, 255, 255, 0.85);
   line-height: 1.2;
 }
@@ -206,7 +206,7 @@ function handleDispatch(taskType: string) {
 /* ========== 分身调度 ========== */
 .as-section-title {
   font-size: var(--hf-f-xs);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: rgba(255, 255, 255, 0.45);
   margin: 0 0 var(--hf-s-sm);
   letter-spacing: 0.5px;
@@ -251,7 +251,7 @@ function handleDispatch(taskType: string) {
 
 .as-dispatch-label {
   font-size: var(--hf-f-xs);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: rgba(255, 255, 255, 0.6);
 }
 
@@ -265,7 +265,7 @@ function handleDispatch(taskType: string) {
 
 .as-result-name {
   font-size: var(--hf-f-micro);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: rgba(var(--accent-rgb), 0.8);
 }
 
@@ -307,7 +307,7 @@ function handleDispatch(taskType: string) {
 .as-progress-count {
   font-size: var(--hf-f-micro);
   color: rgba(255, 255, 255, 0.5);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
 }
 
 .as-progress-track {

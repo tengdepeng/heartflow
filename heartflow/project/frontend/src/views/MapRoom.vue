@@ -414,7 +414,7 @@ onBeforeUnmount(() => {
 }
 .ov-value {
   font-size: var(--hf-f-xl);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: rgba(var(--text-primary-rgb), 0.85);
 }
 
@@ -428,7 +428,7 @@ onBeforeUnmount(() => {
 }
 .section-title {
   font-size: var(--hf-f-sm);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-dim);
   margin: 0 0 var(--hf-s-md);
   letter-spacing: 0.5px;
@@ -485,7 +485,7 @@ onBeforeUnmount(() => {
 }
 .heat-city {
   font-size: var(--hf-f-xs);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: rgba(var(--text-primary-rgb), 0.85);
 }
 .heat-count {
@@ -594,7 +594,7 @@ onBeforeUnmount(() => {
 }
 .place-name {
   font-size: var(--hf-f-sm);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   display: block;
   color: rgba(var(--text-primary-rgb), 0.85);
 }
@@ -675,7 +675,7 @@ onBeforeUnmount(() => {
 .node-body strong {
   font-size: var(--hf-f-sm);
   color: rgba(var(--text-primary-rgb), 0.8);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
 }
 .node-body p {
   font-size: var(--hf-f-xs);

@@ -199,7 +199,7 @@ function shortDate(iso: string | null): string {
   margin-bottom: var(--hf-s-md);
 }
 .hcp-head-left { display: flex; flex-direction: column; gap: var(--hf-s-xxs); }
-.hcp-title { font-size: var(--hf-f-md); font-weight: 700; color: var(--text, #f0d9a8); }
+.hcp-title { font-size: var(--hf-f-md); font-weight: var(--hf-fw-bold); color: var(--text, #f0d9a8); }
 .hcp-sub { font-size: var(--hf-f-xs); opacity: 0.72; }
 .hcp-badge {
   padding: var(--hf-s-xxs) var(--hf-s-md);
@@ -212,7 +212,7 @@ function shortDate(iso: string | null): string {
 .hcp-badge-neutral { background: rgba(148, 145, 138, 0.12); border-color: rgba(148, 145, 138, 0.4); color: #a09b91; }
 .hcp-empty { font-size: var(--hf-f-sm); color: #a6a096; line-height: 1.7; }
 .hcp-block { margin-top: var(--hf-s-md); }
-.hcp-block-title { font-size: var(--hf-f-sm); font-weight: 700; color: #d9c390; margin-bottom: var(--hf-s-sm); }
+.hcp-block-title { font-size: var(--hf-f-sm); font-weight: var(--hf-fw-bold); color: #d9c390; margin-bottom: var(--hf-s-sm); }
 .hcp-sub-empty { font-size: var(--hf-f-xs); opacity: 0.6; }
 
 /* 概览 */

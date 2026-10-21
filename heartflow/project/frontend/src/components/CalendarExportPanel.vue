@@ -113,7 +113,7 @@ function downloadResult() {
 }
 .ce-panel-title {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: #dce4f0;
 }
 .ce-panel-sub {

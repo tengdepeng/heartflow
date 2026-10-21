@@ -545,7 +545,7 @@ header {
 .title {
   font-family: var(--font-heading-zh);
   font-size: var(--hf-f-2xl);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-high);
   letter-spacing: 4px;
   margin: 0;
@@ -568,7 +568,7 @@ header {
 .overview-num {
   display: block;
   font-size: var(--hf-f-xl);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--accent);
 }
 .overview-label {
@@ -595,7 +595,7 @@ header {
 .stat-num {
   display: block;
   font-size: var(--hf-f-lg);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--accent);
 }
 .stat-label {
@@ -844,7 +844,7 @@ header {
 .tt-header {
   font-size: var(--hf-f-sm);
   color: var(--text-high);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
 }
 .tt-era {
   font-size: var(--hf-f-xs);
@@ -882,7 +882,7 @@ header {
 .health-num {
   display: block;
   font-size: var(--hf-f-xl);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--accent);
   line-height: 1.2;
 }
@@ -927,7 +927,7 @@ header {
 
 .decay-value {
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--accent);
 }
 

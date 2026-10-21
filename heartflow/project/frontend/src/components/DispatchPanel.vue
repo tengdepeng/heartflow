@@ -213,7 +213,7 @@ function removeRecord(id: string) {
 
 .dsp-title {
   font-size: var(--hf-f-md);
-  font-weight: 700;
+  font-weight: var(--hf-fw-bold);
 }
 
 .dsp-sub {
@@ -223,7 +223,7 @@ function removeRecord(id: string) {
 
 .dsp-badge {
   font-size: var(--hf-f-xs);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   padding: var(--hf-s-xs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
   background: rgba(138, 154, 122, 0.22);
@@ -238,7 +238,7 @@ function removeRecord(id: string) {
 
 .dsp-block-title {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   margin-bottom: var(--hf-s-xs);
 }
 
@@ -337,7 +337,7 @@ function removeRecord(id: string) {
 }
 
 .dsp-card-order {
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   font-size: var(--hf-f-sm);
   flex: 1;
 }
@@ -407,7 +407,7 @@ function removeRecord(id: string) {
 }
 
 .dsp-step-adv {
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   min-width: 48px;
 }
 

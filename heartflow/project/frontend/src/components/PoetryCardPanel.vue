@@ -173,7 +173,7 @@ function isFav(id: string): boolean {
 .pcp-title {
   margin: 0;
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--accent);
   letter-spacing: 1px;
 }
@@ -221,7 +221,7 @@ function isFav(id: string): boolean {
 
 .pcp-poem-title {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: rgba(var(--text-primary-rgb), 0.9);
 }
 

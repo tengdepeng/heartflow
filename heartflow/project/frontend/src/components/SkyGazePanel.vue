@@ -220,7 +220,7 @@ function hoverSeasonLabel(c: Constellation): string {
 }
 .sg-card-icon { font-size: var(--hf-icon-md); }
 .sg-card b { font-size: var(--hf-f-sm); }
-.sg-card b i { font-style: normal; font-weight: 400; opacity: 0.6; font-size: var(--hf-f-xs); margin-left: var(--hf-s-xs); }
+.sg-card b i { font-style: normal; font-weight: var(--hf-fw-regular); opacity: 0.6; font-size: var(--hf-f-xs); margin-left: var(--hf-s-xs); }
 .sg-card p { margin: var(--hf-s-xs) 0; font-size: var(--hf-f-xs); line-height: 1.5; opacity: 0.85; }
 .sg-card small { font-size: var(--hf-f-xs); opacity: 0.6; }
 </style>

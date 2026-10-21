@@ -299,7 +299,7 @@ onMounted(() => {
 }
 .dtp-title {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   letter-spacing: 1px;
   color: var(--text-high, rgba(232, 224, 216, 0.88));
 }
@@ -324,7 +324,7 @@ onMounted(() => {
 }
 .dtp-stat b {
   font-size: var(--hf-f-md);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-high, rgba(232, 224, 216, 0.88));
 }
 .dtp-stat span {
@@ -454,7 +454,7 @@ onMounted(() => {
 }
 .dtp-tree-name {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-high, rgba(232, 224, 216, 0.88));
 }
 .dtp-tree-actions {
@@ -534,7 +534,7 @@ onMounted(() => {
 }
 .dtp-stat-cell b {
   font-size: var(--hf-f-md);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-high, rgba(232, 224, 216, 0.88));
 }
 .dtp-stat-cell span {
@@ -556,7 +556,7 @@ onMounted(() => {
 .dtp-path-label {
   display: block;
   font-size: var(--hf-f-xs);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: #8a9a7a;
   margin-bottom: var(--hf-s-xs);
 }
@@ -583,7 +583,7 @@ onMounted(() => {
 .dtp-report-rec-label {
   display: block;
   font-size: var(--hf-f-xs);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: #f0c040;
   margin-bottom: var(--hf-s-xs);
 }
@@ -596,7 +596,7 @@ onMounted(() => {
 .dtp-report-label {
   display: block;
   font-size: var(--hf-f-xs);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   margin-bottom: var(--hf-s-xs);
 }
 .dtp-report--risk {

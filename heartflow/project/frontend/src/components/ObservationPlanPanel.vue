@@ -124,7 +124,7 @@ onMounted(refresh)
   padding: var(--hf-s-sm) var(--hf-s-xs); border-radius: var(--hf-r-md); background: var(--bg-card, rgba(255,255,255,0.03));
 }
 .opp-cell-icon { font-size: var(--hf-icon-micro); }
-.opp-cell b { font-size: var(--hf-f-base); font-weight: 500; color: #f0c040; }
+.opp-cell b { font-size: var(--hf-f-base); font-weight: var(--hf-fw-medium); color: #f0c040; }
 .opp-cell span:last-child { font-size: var(--hf-f-micro); color: rgba(232, 221, 200, 0.4); }
 
 .opp-block { display: flex; flex-direction: column; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-md); }

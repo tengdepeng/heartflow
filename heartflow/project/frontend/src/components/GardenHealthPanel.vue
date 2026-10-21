@@ -113,7 +113,7 @@ function sizeLabel(variety: FlowerVariety | null): string {
 .ghp-title {
   margin: 0;
   font-size: var(--hf-f-md);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   letter-spacing: 0.04em;
   color: rgba(255, 255, 255, 0.92);
 }
@@ -149,7 +149,7 @@ function sizeLabel(variety: FlowerVariety | null): string {
 }
 .ghp-metric-num {
   font-size: var(--hf-f-2xl);
-  font-weight: 700;
+  font-weight: var(--hf-fw-bold);
   color: rgba(255, 255, 255, 0.95);
   line-height: 1.1;
 }

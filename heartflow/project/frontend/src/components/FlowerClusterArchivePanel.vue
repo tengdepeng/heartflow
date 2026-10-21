@@ -66,7 +66,7 @@ onMounted(() => garden.load())
 .gcp-title {
   margin: 0 0 var(--hf-s-sm);
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--hf-primary);
 }
 .gcp-empty {
@@ -114,7 +114,7 @@ onMounted(() => garden.load())
 }
 .gcp-health-score {
   font-size: var(--hf-f-xl);
-  font-weight: 700;
+  font-weight: var(--hf-fw-bold);
   color: var(--hf-primary);
 }
 .gcp-lod-tag {

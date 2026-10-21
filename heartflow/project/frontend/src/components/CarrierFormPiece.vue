@@ -246,7 +246,7 @@ function onTint(e: Event) {
   font-style: normal;
   font-variant-numeric: tabular-nums;
   color: var(--accent, #d4a574);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
 }
 .cp-range input[type='range'] {
   width: 100%;

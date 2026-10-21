@@ -402,7 +402,7 @@ onMounted(() => {
 
 .bathroom-title {
   font-size: var(--hf-f-2xl);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   font-family: var(--font-heading-zh);
   letter-spacing: 3px;
   color: var(--text-disabled);
@@ -419,7 +419,7 @@ onMounted(() => {
 /* ---- 通用面板标题 ---- */
 .panel-title {
   font-size: var(--hf-f-xs);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: rgba(224, 224, 224, 0.55);
   margin: 0 0 var(--hf-s-md);
   letter-spacing: 1.5px;
@@ -610,7 +610,7 @@ onMounted(() => {
 
 .relax-duration {
   font-size: var(--hf-f-sm);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: rgba(200, 232, 240, 0.5);
   font-variant-numeric: tabular-nums;
   flex-shrink: 0;
@@ -765,7 +765,7 @@ onMounted(() => {
 
 .relax-total b {
   color: #c8e8f0;
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   font-variant-numeric: tabular-nums;
 }
 

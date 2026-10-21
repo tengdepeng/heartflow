@@ -437,7 +437,7 @@ onMounted(() => {
 
 .nrp-stat-value {
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--accent);
   line-height: 1.2;
   max-width: 100%;

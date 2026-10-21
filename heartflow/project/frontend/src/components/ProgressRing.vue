@@ -98,7 +98,7 @@ const displayValue = computed(() => (props.showRaw ? `${props.value}` : `${perce
   align-items: center;
   justify-content: center;
   font-size: 0.9rem;
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-primary, #e8e0d8);
 }
 </style>

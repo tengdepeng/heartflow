@@ -312,7 +312,7 @@ const maxMinutes7d = computed(() =>
 }
 
 .panel-header { margin-bottom: var(--hf-s-md); }
-.panel-title { font-size: 1.05rem; font-weight: 600; margin: 0 0 var(--hf-s-xxs); }
+.panel-title { font-size: 1.05rem; font-weight: var(--hf-fw-semibold); margin: 0 0 var(--hf-s-xxs); }
 .panel-sub { font-size: 0.78rem; color: var(--text-muted); margin: 0; }
 
 .empty-hint {
@@ -343,7 +343,7 @@ const maxMinutes7d = computed(() =>
 }
 .stat-num {
   font-size: 1.3rem;
-  font-weight: 700;
+  font-weight: var(--hf-fw-bold);
   color: var(--text-primary);
   line-height: 1;
 }
@@ -357,7 +357,7 @@ const maxMinutes7d = computed(() =>
 }
 .section-title {
   font-size: 0.88rem;
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   margin: 0 0 var(--hf-s-sm);
   color: var(--text-secondary);
 }
@@ -455,7 +455,7 @@ const maxMinutes7d = computed(() =>
 }
 .col-num {
   font-size: 1.15rem;
-  font-weight: 700;
+  font-weight: var(--hf-fw-bold);
   color: var(--text-primary);
 }
 .col-label {
@@ -501,7 +501,7 @@ const maxMinutes7d = computed(() =>
 .body-key { color: var(--text-muted); }
 .body-val {
   color: var(--text-primary);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
 }
 .body-diff {
   font-size: 0.72rem;
@@ -539,7 +539,7 @@ const maxMinutes7d = computed(() =>
   align-items: center;
   justify-content: center;
   font-size: 0.82rem;
-  font-weight: 700;
+  font-weight: var(--hf-fw-bold);
   color: var(--text-primary);
 }
 .practice-meta {
@@ -552,7 +552,7 @@ const maxMinutes7d = computed(() =>
   color: var(--text-secondary);
 }
 .practice-stat strong {
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-primary);
 }
 .practice-stat.sub {

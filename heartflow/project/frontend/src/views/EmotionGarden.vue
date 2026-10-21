@@ -1902,7 +1902,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
 
 .garden-title {
   font-size: var(--hf-f-3xl);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-high);
   text-align: center;
   margin-bottom: var(--hf-s-sm);
@@ -2027,7 +2027,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
 }
 .ov-value {
   font-size: var(--hf-f-xl);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: rgba(var(--text-primary-rgb), 0.85);
 }
 .ov-note {
@@ -2066,7 +2066,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
 }
 .stat-num {
   font-size: var(--hf-f-lg);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: rgba(var(--text-primary-rgb), 0.8);
 }
 .stat-desc {
@@ -2303,7 +2303,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   border-radius: var(--hf-r-md);
   color: #fff;
   font-size: var(--hf-f-sm);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   font-family: inherit;
   cursor: pointer;
   transition: opacity var(--hf-motion-lg), transform var(--hf-motion-sm), box-shadow var(--hf-motion-lg);
@@ -2392,7 +2392,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
   font-size: var(--hf-f-micro);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   letter-spacing: 0.5px;
 }
 .lod-badge-full {
@@ -2476,7 +2476,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
 }
 .env-value {
   font-size: var(--hf-f-xs);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-secondary);
   min-width: 32px;
   text-align: center;
@@ -2606,7 +2606,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
 }
 .section-title {
   font-size: var(--hf-f-sm);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-dim);
   margin: 0 0 var(--hf-s-lg);
   text-align: center;
@@ -2765,7 +2765,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
 }
 .cal-nav-title {
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: rgba(var(--text-primary-rgb), 0.45);
   min-width: 120px;
   text-align: center;
@@ -3109,7 +3109,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
 }
 .zone-name {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: rgba(var(--text-primary-rgb), 0.8);
   letter-spacing: 2px;
 }
@@ -3527,11 +3527,11 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
 }
 .body-table th {
   color: rgba(var(--text-primary-rgb), 0.5);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
 }
 .body-table .bt-name { text-align: left; color: var(--text-dim); }
 .body-table .bt-total { color: rgba(var(--text-primary-rgb), 0.7); }
-.body-table .cell-on { color: rgba(var(--accent-rgb), 0.95); font-weight: 600; }
+.body-table .cell-on { color: rgba(var(--accent-rgb), 0.95); font-weight: var(--hf-fw-semibold); }
 .body-table .cell-off { color: var(--text-low); opacity: 0.5; }
 .body-icon { margin-right: var(--hf-s-xs); }
 
@@ -3568,7 +3568,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
 }
 .dyn-value {
   font-size: var(--hf-f-md);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: rgba(var(--text-primary-rgb), 0.86);
   font-family: inherit;
 }
@@ -3692,7 +3692,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   backdrop-filter: blur(6px);
 }
 .sc-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--hf-s-md); }
-.sc-head strong { font-size: var(--hf-f-base); color: var(--fg, #c4c4c4); font-weight: 500; }
+.sc-head strong { font-size: var(--hf-f-base); color: var(--fg, #c4c4c4); font-weight: var(--hf-fw-medium); }
 .sc-close { background: none; border: none; color: var(--fg-muted, #7a7a7a); font-size: var(--hf-f-lg); cursor: pointer; }
 .sc-close:hover { color: var(--fg, #c4c4c4); }
 .sc-q { margin-bottom: var(--hf-s-md); }
@@ -3714,7 +3714,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
 .sc-cancel:hover { color: var(--fg, #c4c4c4); border-color: rgba(255, 255, 255, 0.2); }
 .sc-result { text-align: center; padding: var(--hf-s-md) var(--hf-s-sm); }
 .sc-band { margin-bottom: var(--hf-s-md); }
-.sc-band-label { font-size: var(--hf-f-base); font-weight: 500; color: #e0c89a; }
+.sc-band-label { font-size: var(--hf-f-base); font-weight: var(--hf-fw-medium); color: #e0c89a; }
 .sc-score { display: block; font-size: var(--hf-f-xs); color: var(--fg-muted, #7a7a7a); margin-top: var(--hf-s-xs); }
 .sc-advice { font-size: var(--hf-f-sm); color: var(--fg, #c4c4c4); line-height: 1.7; margin: 0 auto var(--hf-s-md); max-width: 380px; }
 .sc-sanctuary-btn { padding: var(--hf-s-sm) var(--hf-s-xl); border-radius: var(--hf-r-md); background: rgba(170, 190, 200, 0.18); border: 1px solid rgba(170, 190, 200, 0.35); color: #b8c8d0; font-size: var(--hf-f-sm); cursor: pointer; margin-bottom: var(--hf-s-sm); }
@@ -3775,7 +3775,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
 }
 .tt-name {
   font-size: var(--hf-f-xs);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: rgba(var(--text-primary-rgb), 0.75);
 }
 .tt-prompt {
@@ -3816,7 +3816,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
 }
 .assoc-col-title {
   font-size: var(--hf-f-xs);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: rgba(var(--text-primary-rgb), 0.6);
   margin: 0 0 var(--hf-s-sm);
 }
@@ -3843,7 +3843,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
 }
 .assoc-val {
   font-size: var(--hf-f-xs);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   min-width: 34px;
   text-align: right;
 }
@@ -3871,7 +3871,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
 }
 .factor-label {
   font-size: var(--hf-f-xs);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: rgba(var(--text-primary-rgb), 0.7);
   min-width: 36px;
 }
@@ -3884,7 +3884,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
 }
 .factor-delta {
   font-size: var(--hf-f-xs);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
 }
 .factor-days {
   font-size: var(--hf-f-micro);

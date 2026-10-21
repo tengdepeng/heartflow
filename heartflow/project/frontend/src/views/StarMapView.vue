@@ -97,7 +97,7 @@ onMounted(load)
 .smv-detail-title {
   margin: 0 0 var(--hf-s-xs);
   font-size: var(--hf-f-md);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
 }
 
 .smv-detail-cat {

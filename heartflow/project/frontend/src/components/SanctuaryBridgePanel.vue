@@ -163,7 +163,7 @@ function priLabel(p: string): string {
 .snb-title {
   margin: 0;
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   letter-spacing: 0.02em;
 }
 .snb-sub {
@@ -219,7 +219,7 @@ function priLabel(p: string): string {
 }
 .snb-cell-value {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
 }
 .snb-cell-label {
   font-size: var(--hf-f-micro);
@@ -251,7 +251,7 @@ function priLabel(p: string): string {
 .snb-rec-pri.pri--high { background: rgba(196, 106, 90, 0.22); color: #d08a7a; }
 .snb-rec-pri.pri--medium { background: rgba(208, 178, 105, 0.18); color: #d0b269; }
 .snb-rec-pri.pri--low { background: rgba(138, 154, 122, 0.18); color: #8a9a7a; }
-.snb-rec-title { font-size: var(--hf-f-xs); font-weight: 600; }
+.snb-rec-title { font-size: var(--hf-f-xs); font-weight: var(--hf-fw-semibold); }
 .snb-rec-desc { font-size: var(--hf-f-xs); opacity: 0.7; line-height: 1.5; }
 .snb-rec-action { font-size: var(--hf-f-micro); opacity: 0.55; }
 .snb-history-item {

@@ -82,7 +82,7 @@ function onBlurChange(e: Event) {
 }
 .val-panel-title {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   letter-spacing: 1px;
   color: rgba(240, 242, 255, 0.92);
 }
@@ -102,7 +102,7 @@ function onBlurChange(e: Event) {
 }
 .val-block-label {
   font-size: var(--hf-f-xs);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   letter-spacing: 1px;
   color: var(--text-medium);
 }

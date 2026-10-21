@@ -393,7 +393,7 @@ onMounted(() => {
 
 .bedroom-title {
   font-size: var(--hf-f-2xl);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   font-family: var(--font-heading-zh);
   letter-spacing: 3px;
   color: var(--text-primary);
@@ -410,7 +410,7 @@ onMounted(() => {
 /* ---- 通用面板标题 ---- */
 .panel-title {
   font-size: var(--hf-f-xs);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-dim);
   margin: 0 0 var(--hf-s-md);
   letter-spacing: 1.5px;
@@ -451,7 +451,7 @@ onMounted(() => {
 
 .sleep-value {
   font-size: var(--hf-f-2xl);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--amber-100);
   line-height: 1.2;
 }
@@ -559,7 +559,7 @@ onMounted(() => {
   background: linear-gradient(135deg, var(--amber-100), #d8b486);
   color: #1a140d;
   font-size: var(--hf-f-sm);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   letter-spacing: 0.5px;
   cursor: pointer;
   font-family: inherit;
@@ -670,7 +670,7 @@ onMounted(() => {
 
 .action-label {
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--amber-100);
   letter-spacing: 0.5px;
 }
@@ -722,7 +722,7 @@ onMounted(() => {
 
 .nightlight-value {
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--amber-100);
   font-variant-numeric: tabular-nums;
 }

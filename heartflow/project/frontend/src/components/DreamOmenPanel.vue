@@ -123,7 +123,7 @@ function moodLabel(mood: string): string {
 }
 .dmo-title {
   font-size: var(--hf-f-md);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-primary, #e8e0d8);
   letter-spacing: 0.02em;
 }
@@ -155,7 +155,7 @@ function moodLabel(mood: string): string {
 }
 .dmo-block-title {
   font-size: var(--hf-f-sm);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
   margin-bottom: var(--hf-s-sm);
   letter-spacing: 0.06em;
@@ -178,7 +178,7 @@ function moodLabel(mood: string): string {
 }
 .dmo-omen-chip b {
   color: #f0c040;
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
 }
 .dmo-echo {
   padding: var(--hf-s-sm) var(--hf-s-md);
@@ -195,7 +195,7 @@ function moodLabel(mood: string): string {
 }
 .dmo-echo-title {
   font-size: var(--hf-f-sm);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-primary, #e8e0d8);
 }
 .dmo-echo-mood {

@@ -128,7 +128,7 @@ function fmt(n: number): string {
   color: #d9decf;
 }
 .ba-head { display: flex; gap: var(--hf-s-sm); align-items: center; margin-bottom: var(--hf-s-sm); flex-wrap: wrap; }
-.ba-title { font-weight: 600; }
+.ba-title { font-weight: var(--hf-fw-semibold); }
 .ba-sub { font-size: var(--hf-f-xs); color: #8a9a7a; flex: 1; }
 .ba-mode select {
   background: #161a15;
@@ -187,7 +187,7 @@ function fmt(n: number): string {
   border-radius: var(--hf-r-sm);
   padding: var(--hf-s-xs) var(--hf-s-md);
   cursor: pointer;
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
 }
 .ba-btn:disabled { opacity: 0.4; cursor: not-allowed; }
 </style>

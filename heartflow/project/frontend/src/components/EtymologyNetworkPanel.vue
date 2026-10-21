@@ -169,7 +169,7 @@ onMounted(() => {
 
 .enp-detail { padding: var(--hf-s-lg); border-radius: var(--hf-r-md); background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06); }
 .enp-detail-head { display: flex; align-items: center; gap: var(--hf-s-md); margin-bottom: var(--hf-s-sm); }
-.enp-word { font-size: var(--hf-f-3xl); font-weight: 600; color: var(--text-high, rgba(232, 224, 216, 0.88)); letter-spacing: 6px; }
+.enp-word { font-size: var(--hf-f-3xl); font-weight: var(--hf-fw-semibold); color: var(--text-high, rgba(232, 224, 216, 0.88)); letter-spacing: 6px; }
 .enp-lang { font-size: var(--hf-f-xs); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-md); background: rgba(var(--accent-rgb), 0.14); color: rgba(var(--accent-rgb), 0.8); }
 .enp-origin { font-size: var(--hf-f-sm); color: rgba(232, 221, 208, 0.7); line-height: 1.7; margin: 0 0 var(--hf-s-md); }
 

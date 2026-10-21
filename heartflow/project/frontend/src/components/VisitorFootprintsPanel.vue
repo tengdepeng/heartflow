@@ -168,7 +168,7 @@ function shortTime(iso: string): string {
 }
 .vfp-title {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-primary, #e8e0d8);
 }
 .vfp-sub {
@@ -192,7 +192,7 @@ function shortTime(iso: string): string {
 }
 .vfp-stat-value {
   font-size: var(--hf-f-md);
-  font-weight: 700;
+  font-weight: var(--hf-fw-bold);
   color: #f0c040;
 }
 .vfp-stat-label {
@@ -293,7 +293,7 @@ function shortTime(iso: string): string {
 }
 .vfp-item-name {
   font-size: var(--hf-f-sm);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-primary, #e8e0d8);
 }
 .vfp-tag {

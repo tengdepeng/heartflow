@@ -166,7 +166,7 @@ function alwaysOnLabel(item: string): string {
 .pcm-title {
   font-family: var(--font-serif, Georgia, 'Songti SC', serif);
   font-size: var(--hf-f-md);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-primary, #e8e0d8);
 }
 
@@ -204,7 +204,7 @@ function alwaysOnLabel(item: string): string {
 
 .pcm-block-title {
   font-size: var(--hf-f-sm);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
   margin-bottom: var(--hf-s-sm);
 }
@@ -290,7 +290,7 @@ function alwaysOnLabel(item: string): string {
 
 .pcm-item-name {
   font-size: var(--hf-f-sm);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-primary, #e8e0d8);
 }
 

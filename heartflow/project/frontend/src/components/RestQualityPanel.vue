@@ -201,7 +201,7 @@ async function onRecord(): Promise<void> {
 
 .rqp-title {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: #d8dcd0;
 }
 
@@ -223,7 +223,7 @@ async function onRecord(): Promise<void> {
 .rqp-block-title {
   margin: 0;
   font-size: var(--hf-f-sm);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: #c8ccb8;
 }
 
@@ -428,7 +428,7 @@ async function onRecord(): Promise<void> {
 
 .rqp-plant-name {
   font-size: var(--hf-f-sm);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: #d8dcd0;
 }
 

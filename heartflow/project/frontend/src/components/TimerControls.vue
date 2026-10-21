@@ -334,7 +334,7 @@ const showFinish = computed(() =>
 
 .timer-status__label {
   font-size: var(--hf-f-xs);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: rgba(255, 255, 255, 0.92);
 }
 
@@ -379,7 +379,7 @@ const showFinish = computed(() =>
   background: transparent;
   color: rgba(255, 255, 255, 0.55);
   font-size: var(--hf-f-xs);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   white-space: nowrap;
   cursor: pointer;
   transition: all var(--hf-motion-md) ease;
@@ -444,7 +444,7 @@ const showFinish = computed(() =>
 
 .time {
   font-size: 88px;
-  font-weight: 300;
+  font-weight: var(--hf-fw-light);
   letter-spacing: 3px;
   font-variant-numeric: tabular-nums;
   color: rgba(255, 255, 255, 0.92);
@@ -486,7 +486,7 @@ const showFinish = computed(() =>
   background: transparent;
   color: rgba(255, 255, 255, 0.92);
   font-size: var(--hf-f-md);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   text-align: center;
   font-variant-numeric: tabular-nums;
   outline: none;
@@ -508,7 +508,7 @@ const showFinish = computed(() =>
   background: rgba(255, 255, 255, 0.045);
   color: rgba(255, 255, 255, 0.62);
   font-size: var(--hf-f-xs);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   cursor: pointer;
   backdrop-filter: blur(12px);
   transition: all var(--hf-motion-md) ease;
@@ -546,7 +546,7 @@ const showFinish = computed(() =>
   border: 1px solid transparent;
   border-radius: var(--hf-r-device);
   font-size: var(--hf-f-sm);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   cursor: pointer;
   transition: all var(--hf-motion-md) ease;
   backdrop-filter: blur(10px);

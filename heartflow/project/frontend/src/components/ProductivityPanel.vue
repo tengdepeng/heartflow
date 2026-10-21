@@ -184,7 +184,7 @@ onMounted(() => worklog.load())
 }
 .pp-title {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: #e8b64c;
   letter-spacing: 1px;
 }
@@ -233,14 +233,14 @@ onMounted(() => worklog.load())
 .pp-dims { display: grid; grid-template-columns: 1fr 1fr; gap: var(--hf-s-xs) var(--hf-s-md); }
 .pp-dim-head { display: flex; justify-content: space-between; font-size: var(--hf-f-micro); margin-bottom: var(--hf-s-xxs); }
 .pp-dim-label { color: rgba(232, 182, 76, 0.55); }
-.pp-dim-score { color: #e8b64c; font-weight: 600; }
+.pp-dim-score { color: #e8b64c; font-weight: var(--hf-fw-semibold); }
 .pp-dim-bar { height: 4px; border-radius: var(--hf-r-hair); background: rgba(232, 182, 76, 0.12); overflow: hidden; }
 .pp-dim-bar i { display: block; height: 100%; background: linear-gradient(90deg, rgba(232, 182, 76, 0.6), #e8b64c); border-radius: var(--hf-r-hair); }
 
 /* ---- 趋势 ---- */
 .pp-block { display: flex; flex-direction: column; gap: var(--hf-s-sm); }
 .pp-block-head { display: flex; align-items: center; justify-content: space-between; }
-.pp-block-label { font-size: var(--hf-f-xs); font-weight: 600; color: rgba(232, 182, 76, 0.7); letter-spacing: 1px; }
+.pp-block-label { font-size: var(--hf-f-xs); font-weight: var(--hf-fw-semibold); color: rgba(232, 182, 76, 0.7); letter-spacing: 1px; }
 .pp-dir { font-size: var(--hf-f-micro); color: #8a9a7a; }
 .pp-dir.dir-down { color: #c46a5a; }
 .pp-dir small { opacity: 0.6; }
@@ -302,7 +302,7 @@ onMounted(() => worklog.load())
 .pp-sug.pr-low { border-left-color: rgba(232, 182, 76, 0.25); }
 .pp-sug-head { display: flex; align-items: center; gap: var(--hf-s-sm); }
 .pp-sug-cat { font-size: var(--hf-f-micro); padding: var(--hf-s-xxs) var(--hf-s-xs); border-radius: var(--hf-r-xs); background: rgba(232, 182, 76, 0.12); color: #e8b64c; }
-.pp-sug-title { font-size: var(--hf-f-xs); font-weight: 600; color: rgba(240, 210, 150, 0.9); flex: 1; }
+.pp-sug-title { font-size: var(--hf-f-xs); font-weight: var(--hf-fw-semibold); color: rgba(240, 210, 150, 0.9); flex: 1; }
 .pp-sug-impact { font-size: var(--hf-f-micro); color: #8a9a7a; }
 .pp-sug-desc { font-size: var(--hf-f-xs); color: rgba(232, 182, 76, 0.6); margin: var(--hf-s-xs) 0; }
 .pp-sug-actions { margin: 0; padding-left: var(--hf-s-lg); display: flex; flex-direction: column; gap: var(--hf-s-xxs); }

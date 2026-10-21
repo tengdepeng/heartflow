@@ -147,7 +147,7 @@ refresh()
   position: relative; flex-shrink: 0;
 }
 .guardarch-ring::before { content: ''; position: absolute; inset: 8px; border-radius: 50%; background: rgba(15, 13, 20, 0.92); }
-.guardarch-ring-num { position: relative; font-size: var(--hf-f-xl); font-weight: 400; color: #e0d9f5; letter-spacing: 0.5px; }
+.guardarch-ring-num { position: relative; font-size: var(--hf-f-xl); font-weight: var(--hf-fw-regular); color: #e0d9f5; letter-spacing: 0.5px; }
 .guardarch-ring-num i { font-style: normal; font-size: var(--hf-f-micro); opacity: 0.5; }
 
 .guardarch-axes { flex: 1; display: flex; flex-direction: column; gap: var(--hf-s-sm); }
@@ -155,11 +155,11 @@ refresh()
 .guardarch-axis-label { width: 62px; font-size: var(--hf-f-xs); color: rgba(226, 220, 240, 0.55); flex-shrink: 0; }
 .guardarch-bar { flex: 1; height: 6px; border-radius: var(--hf-r-pill); background: var(--bg-card, rgba(255,255,255,0.05)); overflow: hidden; }
 .guardarch-bar i { display: block; height: 100%; border-radius: var(--hf-r-pill); background: linear-gradient(90deg, hsl(224 46% 58%), hsl(252 46% 55%)); }
-.guardarch-axis b { width: 26px; text-align: right; font-size: var(--hf-f-xs); font-weight: 500; color: rgba(226, 220, 240, 0.7); }
+.guardarch-axis b { width: 26px; text-align: right; font-size: var(--hf-f-xs); font-weight: var(--hf-fw-medium); color: rgba(226, 220, 240, 0.7); }
 
 .guardarch-metrics { display: flex; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-md); }
 .guardarch-metric { flex: 1; display: flex; flex-direction: column; align-items: center; gap: var(--hf-s-xxs); padding: var(--hf-s-sm) var(--hf-s-xs); border-radius: var(--hf-r-md); background: var(--bg-card, rgba(255,255,255,0.03)); }
-.guardarch-metric b { font-size: var(--hf-f-base); font-weight: 500; color: var(--text-high, rgba(232, 224, 216, 0.88)); }
+.guardarch-metric b { font-size: var(--hf-f-base); font-weight: var(--hf-fw-medium); color: var(--text-high, rgba(232, 224, 216, 0.88)); }
 .guardarch-metric span { font-size: var(--hf-f-micro); color: rgba(226, 220, 240, 0.4); }
 
 .guardarch-summary { display: flex; flex-wrap: wrap; gap: var(--hf-s-xs); font-size: var(--hf-f-xs); color: rgba(226, 220, 240, 0.45); margin-bottom: var(--hf-s-sm); }

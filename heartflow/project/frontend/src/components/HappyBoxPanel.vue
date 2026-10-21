@@ -115,7 +115,7 @@ function recallNow() {
 }
 .hb-panel-title {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   letter-spacing: 1px;
   color: var(--text-high);
 }
@@ -199,7 +199,7 @@ function recallNow() {
   background: var(--accent);
   border-color: var(--accent);
   color: var(--bg);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
 }
 .hb-btn-primary:hover {
   color: var(--bg);

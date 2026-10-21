@@ -216,7 +216,7 @@ onMounted(() => {
 .rrp-block-title {
   margin: 0;
   font-size: var(--hf-f-xs);
-  font-weight: 400;
+  font-weight: var(--hf-fw-regular);
   color: rgba(216, 232, 216, 0.55);
   letter-spacing: 2px;
 }

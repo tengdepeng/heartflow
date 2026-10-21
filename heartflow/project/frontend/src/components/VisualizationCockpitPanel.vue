@@ -160,7 +160,7 @@ const statusLabel = computed(() => {
 .vzp-title {
   margin: 0;
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   letter-spacing: 0.02em;
 }
 .vzp-sub {
@@ -213,7 +213,7 @@ const statusLabel = computed(() => {
 }
 .vzp-cell-value {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
 }
 .vzp-cell-value.vzp-warn { color: #d08a7a; }
 .vzp-cell-label { font-size: var(--hf-f-xs); opacity: 0.6; }

@@ -199,7 +199,7 @@ const emit = defineEmits<{
 
 .hallway-title {
   font-size: var(--hf-f-3xl);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   font-family: var(--font-heading-zh);
   letter-spacing: 4px;
   color: var(--text-high);
@@ -429,7 +429,7 @@ const emit = defineEmits<{
 /* ---- 房间名称 ---- */
 .door-label {
   font-size: var(--hf-f-sm);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-secondary);
   letter-spacing: 0.5px;
   transition: color var(--hf-motion-xl) ease;
@@ -449,7 +449,7 @@ const emit = defineEmits<{
   top: 8px;
   right: 8px;
   font-size: var(--hf-f-micro);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--amber-50);
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-sm);
@@ -477,7 +477,7 @@ const emit = defineEmits<{
   border: 1px solid rgba(252, 228, 179, 0.22);
   color: var(--amber-50);
   font-size: var(--hf-f-micro);
-  font-weight: 700;
+  font-weight: var(--hf-fw-bold);
   line-height: 16px;
   text-align: center;
   box-shadow: 0 0 10px rgba(252, 228, 179, 0.18);

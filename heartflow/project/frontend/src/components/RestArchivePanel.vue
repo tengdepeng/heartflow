@@ -174,7 +174,7 @@ function shortDate(iso: string): string {
 
 .rap-title {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: #d8dcd0;
 }
 
@@ -203,7 +203,7 @@ function shortDate(iso: string): string {
 .rap-block-title {
   margin: 0;
   font-size: var(--hf-f-sm);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: #c8ccb8;
 }
 

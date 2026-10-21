@@ -51,7 +51,7 @@ function toggle() {
   background: transparent;
   font-family: var(--font-body-zh);
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-medium);
   cursor: pointer;
   user-select: none;

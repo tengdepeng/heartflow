@@ -220,7 +220,7 @@ onMounted(() => {
 }
 .hwp-title {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-high);
 }
 .hwp-sub {
@@ -310,7 +310,7 @@ onMounted(() => {
 }
 .hwp-stroke-num {
   font-size: var(--hf-f-md);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--accent);
 }
 .hwp-dirs {
@@ -339,7 +339,7 @@ onMounted(() => {
 }
 .hwp-char b {
   font-size: var(--hf-f-xl);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
 }
 .hwp-char span {
   font-size: var(--hf-f-micro);

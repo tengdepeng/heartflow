@@ -598,7 +598,7 @@ onMounted(() => {
 
 .courtyard-title {
   font-size: var(--hf-f-2xl);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   font-family: var(--font-heading-zh);
   letter-spacing: 3px;
   color: var(--text-primary);
@@ -685,7 +685,7 @@ onMounted(() => {
 
 .origin-tree-label {
   font-size: var(--hf-f-md);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: #d8e8c8;
   letter-spacing: 0.5px;
 }
@@ -704,7 +704,7 @@ onMounted(() => {
 
 .origin-tree-counts b {
   color: #d8e8c8;
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   font-variant-numeric: tabular-nums;
 }
 
@@ -781,7 +781,7 @@ onMounted(() => {
 
 .feature-label {
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--amber-100);
   letter-spacing: 0.5px;
 }
@@ -826,7 +826,7 @@ onMounted(() => {
 
 .preview-value {
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--amber-100);
   font-variant-numeric: tabular-nums;
 }
@@ -906,7 +906,7 @@ onMounted(() => {
 
 .compass-value {
   font-size: var(--hf-f-md);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   font-variant-numeric: tabular-nums;
 }
 

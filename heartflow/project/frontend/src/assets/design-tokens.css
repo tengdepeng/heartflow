@@ -184,6 +184,20 @@
   --hf-motion-2xl: calc(var(--hf-duration-2xl, 400ms) / var(--hf-animate-speed, 1));
   --hf-motion-3xl: calc(var(--hf-duration-3xl, 600ms) / var(--hf-animate-speed, 1));
 
+  /* ---- 字重（font-weight）· 无单位 ---- */
+  /* 治理前约 2290 处数值字重（600 独占约 1165 处）。档位取 CSS 标准关键字
+     数值 200-800，命名即 CSS 关键字（thin→extrabold）。由设计令牌面板
+     （schema.ts weight 组）按三层作用域调整；此处提供 JS 启动前静态缺省。
+     离群值 450/650（RelationHall/GardenNarrativePanel 可变字体微调）保留
+     字面量——映射会改渲染值，违背值守恒。 */
+  --hf-fw-thin: 200;
+  --hf-fw-light: 300;
+  --hf-fw-regular: 400;
+  --hf-fw-medium: 500;
+  --hf-fw-semibold: 600;
+  --hf-fw-bold: 700;
+  --hf-fw-extrabold: 800;
+
   /* ---- 旧令牌别名（指向 --hf-*，保持既有引用零回归） ---- */
   /* 圆角 */
   --radius-sm: var(--hf-r-sm);

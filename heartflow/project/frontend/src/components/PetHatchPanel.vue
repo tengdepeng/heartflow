@@ -195,7 +195,7 @@ onUnmounted(() => {
 .ph-title {
   margin: 0;
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: rgba(240, 233, 224, 0.92);
 }
 .ph-house-lv {

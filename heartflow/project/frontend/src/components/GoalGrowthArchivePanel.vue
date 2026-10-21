@@ -304,7 +304,7 @@ function shortDate(iso: string): string {
   margin-bottom: var(--hf-s-md);
 }
 .ggap-head-left { display: flex; flex-direction: column; gap: var(--hf-s-xxs); }
-.ggap-title { font-size: var(--hf-f-md); font-weight: 700; color: var(--text, #f0d9a8); }
+.ggap-title { font-size: var(--hf-f-md); font-weight: var(--hf-fw-bold); color: var(--text, #f0d9a8); }
 .ggap-sub { font-size: var(--hf-f-xs); opacity: 0.72; }
 .ggap-badge {
   padding: var(--hf-s-xxs) var(--hf-s-md);
@@ -317,7 +317,7 @@ function shortDate(iso: string): string {
 .ggap-badge-neutral { background: rgba(148, 145, 138, 0.12); border-color: rgba(148, 145, 138, 0.4); color: #a09b91; }
 .ggap-empty { font-size: var(--hf-f-sm); color: #a6a096; line-height: 1.7; }
 .ggap-block { margin-top: var(--hf-s-md); }
-.ggap-block-title { font-size: var(--hf-f-sm); font-weight: 700; color: #d9c390; margin-bottom: var(--hf-s-sm); }
+.ggap-block-title { font-size: var(--hf-f-sm); font-weight: var(--hf-fw-bold); color: #d9c390; margin-bottom: var(--hf-s-sm); }
 .ggap-hint { font-size: var(--hf-f-xs); opacity: 0.68; margin-bottom: var(--hf-s-sm); }
 .ggap-sub-empty { font-size: var(--hf-f-xs); opacity: 0.6; }
 

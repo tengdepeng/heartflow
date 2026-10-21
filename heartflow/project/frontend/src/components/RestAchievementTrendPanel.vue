@@ -186,7 +186,7 @@ function handleReset(): void {
 
 .ratp-title {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: #c46a5a;
 }
 
@@ -220,7 +220,7 @@ function handleReset(): void {
 .ratp-block-title {
   margin: 0;
   font-size: var(--hf-f-sm);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: #c8ccb8;
 }
 

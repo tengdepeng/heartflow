@@ -975,7 +975,7 @@ onBeforeUnmount(() => {
 
 .ird-title {
   font-size: var(--hf-f-sm);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--ird-text, #2f2a24);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1207,7 +1207,7 @@ onBeforeUnmount(() => {
 }
 .ird-gesture-pop-title {
   font-size: var(--hf-f-xs);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--ird-text, #2f2a24);
 }
 .ird-gesture-row {

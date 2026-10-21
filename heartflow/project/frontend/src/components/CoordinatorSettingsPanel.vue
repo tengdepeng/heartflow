@@ -102,7 +102,7 @@ function applyCustom() {
 .csp-sub { margin: var(--hf-s-xxs) 0 0; font-size: var(--hf-f-xs); color: var(--hf-text-muted); }
 .csp-current { display: flex; align-items: center; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-md); font-size: var(--hf-f-sm); }
 .csp-current-label { color: var(--hf-text-muted); }
-.csp-current-value { font-weight: 600; color: var(--hf-primary); }
+.csp-current-value { font-weight: var(--hf-fw-semibold); color: var(--hf-primary); }
 .csp-current-role { font-size: var(--hf-f-xs); color: var(--hf-text-muted); margin-left: var(--hf-s-xs); }
 .csp-current-value--none { color: var(--hf-text-muted); font-style: italic; }
 .csp-modes { display: flex; flex-direction: column; gap: var(--hf-s-sm); }
@@ -112,7 +112,7 @@ function applyCustom() {
   padding: var(--hf-s-sm); cursor: pointer; color: var(--hf-text);
 }
 .csp-mode.on { border-color: var(--hf-primary); box-shadow: 0 0 0 1px var(--hf-primary); }
-.csp-mode-label { font-size: var(--hf-f-base); font-weight: 600; }
+.csp-mode-label { font-size: var(--hf-f-base); font-weight: var(--hf-fw-semibold); }
 .csp-mode-desc { font-size: var(--hf-f-xs); color: var(--hf-text-muted); }
 .csp-custom { margin-top: var(--hf-s-sm); }
 .csp-field { display: flex; flex-direction: column; gap: var(--hf-s-xxs); font-size: var(--hf-f-xs); color: var(--hf-text-muted); }

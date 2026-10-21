@@ -371,7 +371,7 @@ function categoryLabel(c: string): string {
 .tl-card-title { margin: 0 0 var(--hf-s-sm); font-size: var(--hf-f-base); letter-spacing: 1px; color: var(--text-high, rgba(232, 224, 216, 0.88)); }
 .tl-sub { margin-top: var(--hf-s-md); font-size: var(--hf-f-xs); opacity: 0.7; }
 .tl-kpi { margin: var(--hf-s-sm) 0 0; font-size: var(--hf-f-xs); opacity: 0.75; line-height: 1.7; }
-.tl-kpi b { color: var(--text-high, rgba(232, 224, 216, 0.88)); font-weight: 600; }
+.tl-kpi b { color: var(--text-high, rgba(232, 224, 216, 0.88)); font-weight: var(--hf-fw-semibold); }
 .tl-kpi-row { display: flex; flex-wrap: wrap; gap: var(--hf-s-sm) var(--hf-s-md); margin-top: var(--hf-s-sm); font-size: var(--hf-f-xs); opacity: 0.75; }
 
 .tl-radar { width: 100%; max-height: 240px; }
@@ -419,7 +419,7 @@ function categoryLabel(c: string): string {
 .tl-keyword { display: flex; align-items: center; gap: var(--hf-s-sm); font-size: var(--hf-f-xs); }
 .tl-kw-text { flex: 1; }
 .tl-kw-cat { padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-pill); font-size: var(--hf-f-micro); background: rgba(255, 255, 255, 0.06); }
-.tl-kw-weight { color: #8ab4ff; font-weight: 600; }
+.tl-kw-weight { color: #8ab4ff; font-weight: var(--hf-fw-semibold); }
 
 @media (max-width: 639px) {
   .tl-overview { grid-template-columns: repeat(5, 1fr); }

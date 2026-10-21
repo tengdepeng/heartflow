@@ -280,7 +280,7 @@ function fmtDate(iso: string): string {
 
 .kvp-title {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   letter-spacing: 1px;
   color: var(--text-high, rgba(232, 224, 216, 0.88));
 }
@@ -309,7 +309,7 @@ function fmtDate(iso: string): string {
 
 .kvp-stat b {
   font-size: var(--hf-f-lg);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-high, rgba(232, 224, 216, 0.88));
 }
 
@@ -420,7 +420,7 @@ function fmtDate(iso: string): string {
 
 .kvp-node-title {
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-high, rgba(232, 224, 216, 0.88));
 }
 
@@ -473,7 +473,7 @@ function fmtDate(iso: string): string {
 
 .kvp-version-num {
   font-size: var(--hf-f-xs);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: #f0c060;
   flex: 0 0 auto;
 }
@@ -521,7 +521,7 @@ function fmtDate(iso: string): string {
 
 .kvp-snapshot-title {
   font-size: var(--hf-f-xs);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: rgba(232, 221, 208, 0.75);
   margin-bottom: var(--hf-s-xs);
 }

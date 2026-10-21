@@ -144,7 +144,7 @@ function playPrompt() {
 .panel-header { margin-bottom: var(--hf-s-md); }
 .panel-title {
   font-size: 1.05rem;
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   margin: 0 0 var(--hf-s-xxs);
   display: flex;
   align-items: center;
@@ -204,7 +204,7 @@ function playPrompt() {
 }
 
 .story-icon { font-size: 1.4rem; }
-.story-title { font-size: 0.85rem; font-weight: 500; }
+.story-title { font-size: 0.85rem; font-weight: var(--hf-fw-medium); }
 .story-blurb {
   font-size: 0.7rem;
   color: var(--text-muted);
@@ -222,7 +222,7 @@ function playPrompt() {
 
 .preview-title {
   font-size: 0.92rem;
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   margin: 0 0 var(--hf-s-xs);
 }
 

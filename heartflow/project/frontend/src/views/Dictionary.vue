@@ -440,7 +440,7 @@ function importDict(e: Event) {
 }
 .ov-value {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--accent);
   max-width: 100%;
   overflow: hidden;
@@ -573,7 +573,7 @@ function importDict(e: Event) {
 }
 .entry-word {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-high);
 }
 .entry-cat-dot {
@@ -866,7 +866,7 @@ function importDict(e: Event) {
 .shelf-cat-name {
   flex: 1;
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-high);
 }
 .shelf-cat-count {
@@ -898,7 +898,7 @@ function importDict(e: Event) {
 }
 .shelf-entry-card .entry-word {
   font-size: var(--hf-f-sm);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-high);
   flex-shrink: 0;
 }

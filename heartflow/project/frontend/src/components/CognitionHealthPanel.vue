@@ -200,7 +200,7 @@ function barPct(p: number): string {
   align-items: center;
 }
 .chp-health-score { text-align: left; }
-.chp-health-num { font-size: var(--hf-f-6xl); line-height: 1; font-weight: 700; }
+.chp-health-num { font-size: var(--hf-f-6xl); line-height: 1; font-weight: var(--hf-fw-bold); }
 .chp-health-max { font-size: var(--hf-f-xs); opacity: 0.55; }
 .chp-bar {
   margin-top: var(--hf-s-sm);
@@ -266,7 +266,7 @@ function barPct(p: number): string {
   background: rgba(255, 255, 255, 0.05);
   font-size: var(--hf-f-xs);
 }
-.chp-insight-title { display: block; font-weight: 600; }
+.chp-insight-title { display: block; font-weight: var(--hf-fw-semibold); }
 .chp-insight-desc { display: block; opacity: 0.72; margin-top: var(--hf-s-xxs); }
 .chp-mood-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--hf-s-sm); }
 .chp-mood-card {
@@ -277,7 +277,7 @@ function barPct(p: number): string {
   flex-direction: column;
   gap: var(--hf-s-xs);
 }
-.chp-mood-name { font-weight: 600; font-size: var(--hf-f-sm); }
+.chp-mood-name { font-weight: var(--hf-fw-semibold); font-size: var(--hf-f-sm); }
 .chp-mood-effective { font-size: var(--hf-f-xs); opacity: 0.9; }
 .chp-mood-count { font-size: var(--hf-f-xs); opacity: 0.6; }
 @media (max-width: 639px) {

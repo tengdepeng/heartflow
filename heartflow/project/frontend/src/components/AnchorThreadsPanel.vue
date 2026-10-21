@@ -246,7 +246,7 @@ function threadTypeLabel(type: AnchorThread['type']): string {
   background: rgba(var(--accent-rgb), 0.06); border: 1px solid rgba(var(--accent-rgb), 0.1);
   display: flex; flex-direction: column; gap: var(--hf-s-xxs);
 }
-.atl-kpi-num { font-size: var(--hf-f-xl); color: var(--text-high, rgba(232, 224, 216, 0.88)); font-weight: 600; }
+.atl-kpi-num { font-size: var(--hf-f-xl); color: var(--text-high, rgba(232, 224, 216, 0.88)); font-weight: var(--hf-fw-semibold); }
 .atl-kpi-label { font-size: var(--hf-f-xs); color: rgba(var(--accent-rgb), 0.55); }
 
 .atl-block { margin-top: var(--hf-s-md); }

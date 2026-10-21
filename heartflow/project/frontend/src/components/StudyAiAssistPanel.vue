@@ -99,7 +99,7 @@ function copy(text: string) {
 }
 .saa-title {
   font-size: var(--hf-f-md);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   letter-spacing: 1px;
   color: var(--accent, #d4a574);
 }

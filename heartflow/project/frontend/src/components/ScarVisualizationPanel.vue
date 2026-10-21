@@ -227,7 +227,7 @@ function radarPoints(radar: SeverityRadarData[], scale: number): string {
   display: flex; flex-direction: column; gap: var(--hf-s-lg);
 }
 .svp-head { display: flex; flex-direction: column; gap: var(--hf-s-xxs); }
-.svp-title { font-size: var(--hf-f-base); font-weight: 600; color: #c46a5a; letter-spacing: 1px; }
+.svp-title { font-size: var(--hf-f-base); font-weight: var(--hf-fw-semibold); color: #c46a5a; letter-spacing: 1px; }
 .svp-sub { font-size: var(--hf-f-xs); color: rgba(196, 106, 90, 0.5); }
 .svp-empty { text-align: center; padding: var(--hf-s-3xl) var(--hf-s-lg); color: rgba(196, 106, 90, 0.35); }
 .svp-empty span { font-size: var(--hf-f-3xl); display: block; margin-bottom: var(--hf-s-sm); }
@@ -236,7 +236,7 @@ function radarPoints(radar: SeverityRadarData[], scale: number): string {
 /* 区块 */
 .svp-block { display: flex; flex-direction: column; gap: var(--hf-s-sm); }
 .svp-block-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--hf-s-sm); }
-.svp-block-label { font-size: var(--hf-f-xs); font-weight: 600; color: rgba(196, 106, 90, 0.75); letter-spacing: 1px; }
+.svp-block-label { font-size: var(--hf-f-xs); font-weight: var(--hf-fw-semibold); color: rgba(196, 106, 90, 0.75); letter-spacing: 1px; }
 .svp-block-note { font-size: var(--hf-f-micro); color: rgba(196, 106, 90, 0.45); }
 
 /* 身体分布 */
@@ -266,7 +266,7 @@ function radarPoints(radar: SeverityRadarData[], scale: number): string {
 .svp-types { display: flex; flex-direction: column; gap: var(--hf-s-sm); }
 .svp-type { display: flex; flex-direction: column; gap: var(--hf-s-xs); }
 .svp-type-head { display: flex; justify-content: space-between; align-items: baseline; }
-.svp-type-label { font-size: var(--hf-f-xs); font-weight: 600; }
+.svp-type-label { font-size: var(--hf-f-xs); font-weight: var(--hf-fw-semibold); }
 .svp-type-meta { font-size: var(--hf-f-micro); color: rgba(196, 106, 90, 0.5); }
 .svp-type-track { height: 6px; border-radius: var(--hf-r-hair); background: rgba(196, 106, 90, 0.1); overflow: hidden; }
 .svp-type-track i { display: block; height: 100%; transition: width var(--hf-motion-2xl); }

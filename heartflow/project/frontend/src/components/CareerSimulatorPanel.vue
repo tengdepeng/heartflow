@@ -267,11 +267,11 @@ const scoreRing = computed(() => {
 .csp-result-head { display: flex; align-items: center; gap: var(--hf-s-xl); padding: var(--hf-s-md); border-radius: var(--hf-r-md); background: rgba(255,255,255,0.03); margin-bottom: var(--hf-s-md); }
 .csp-score { width: 84px; height: 84px; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; flex-shrink: 0; }
 .csp-score::before { content: ''; position: absolute; inset: 7px; border-radius: 50%; background: rgba(18,14,11,0.9); }
-.csp-score b { position: relative; font-size: var(--hf-f-xl); font-weight: 500; color: #ecd6b5; }
+.csp-score b { position: relative; font-size: var(--hf-f-xl); font-weight: var(--hf-fw-medium); color: #ecd6b5; }
 .csp-score span { position: relative; font-size: var(--hf-f-micro); color: rgba(232,221,208,0.5); }
 .csp-ev { display: flex; flex-direction: column; align-items: flex-start; gap: var(--hf-s-xxs); }
 .csp-ev-label { font-size: var(--hf-f-micro); color: rgba(232, 221, 208, 0.45); }
-.csp-ev b { font-size: var(--hf-f-xl); font-weight: 500; color: var(--text-high, rgba(232, 224, 216, 0.88)); }
+.csp-ev b { font-size: var(--hf-f-xl); font-weight: var(--hf-fw-medium); color: var(--text-high, rgba(232, 224, 216, 0.88)); }
 .csp-ev-type { font-size: var(--hf-f-xs); color: rgba(232, 221, 208, 0.6); }
 
 .csp-reco { padding: var(--hf-s-md) var(--hf-s-md); border-radius: var(--hf-r-md); background: rgba(var(--accent-rgb), 0.08); margin-bottom: var(--hf-s-md); }
@@ -285,7 +285,7 @@ const scoreRing = computed(() => {
 .csp-path-step { padding: var(--hf-s-sm) var(--hf-s-md); border-radius: var(--hf-r-md); background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.05); }
 .csp-path-head { display: flex; align-items: center; gap: var(--hf-s-sm); }
 .csp-path-idx { width: 20px; height: 20px; border-radius: 50%; background: rgba(var(--accent-rgb), 0.14); display: flex; align-items: center; justify-content: center; font-size: var(--hf-f-xs); color: var(--text-high); flex-shrink: 0; }
-.csp-path-head b { font-size: var(--hf-f-xs); color: var(--text-high, rgba(232, 224, 216, 0.88)); font-weight: 500; }
+.csp-path-head b { font-size: var(--hf-f-xs); color: var(--text-high, rgba(232, 224, 216, 0.88)); font-weight: var(--hf-fw-medium); }
 .csp-cum { margin-left: auto; font-size: var(--hf-f-micro); color: rgba(var(--accent-rgb), 0.75); }
 .csp-path-outcome { font-size: var(--hf-f-xs); color: rgba(232, 221, 208, 0.65); margin: var(--hf-s-xs) 0 var(--hf-s-xs); }
 .csp-badge-is-best { font-size: var(--hf-f-micro); padding: var(--hf-s-xxs) var(--hf-s-xs); border-radius: var(--hf-r-xs); background: rgba(138,154,122,0.18); color: #8a9a7a; margin-left: var(--hf-s-xs); }
@@ -307,7 +307,7 @@ const scoreRing = computed(() => {
 
 .csp-risk-head { margin-bottom: var(--hf-s-xs); }
 .csp-risk-overall { font-size: var(--hf-f-xs); color: rgba(232, 221, 208, 0.6); display: flex; align-items: baseline; gap: var(--hf-s-sm); }
-.csp-risk-overall b { font-size: var(--hf-f-base); font-weight: 600; }
+.csp-risk-overall b { font-size: var(--hf-f-base); font-weight: var(--hf-fw-semibold); }
 .csp-risks { display: flex; flex-direction: column; gap: var(--hf-s-xs); margin-bottom: var(--hf-s-sm); }
 .csp-risk-row { display: flex; align-items: center; gap: var(--hf-s-sm); }
 .csp-risk-row span { width: 34px; font-size: var(--hf-f-micro); color: rgba(232, 221, 208, 0.55); flex-shrink: 0; }
@@ -315,7 +315,7 @@ const scoreRing = computed(() => {
 .csp-factor { padding: var(--hf-s-sm) var(--hf-s-md); border-radius: var(--hf-r-md); background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.05); }
 .csp-factor + .csp-factor { margin-top: var(--hf-s-sm); }
 .csp-factor-head { display: flex; align-items: center; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-xs); }
-.csp-factor-head b { font-size: var(--hf-f-xs); color: var(--text-high, rgba(232, 224, 216, 0.88)); font-weight: 500; }
+.csp-factor-head b { font-size: var(--hf-f-xs); color: var(--text-high, rgba(232, 224, 216, 0.88)); font-weight: var(--hf-fw-medium); }
 .csp-factor-sev { font-size: var(--hf-f-micro); letter-spacing: 2px; }
 .csp-factor-mit { margin: 0; padding-left: var(--hf-s-lg); display: flex; flex-direction: column; gap: var(--hf-s-xs); }
 .csp-factor-mit li { font-size: var(--hf-f-xs); color: rgba(232, 221, 208, 0.55); }
@@ -323,7 +323,7 @@ const scoreRing = computed(() => {
 .csp-alts { display: flex; flex-direction: column; gap: var(--hf-s-sm); }
 .csp-alt { padding: var(--hf-s-sm) var(--hf-s-md); border-radius: var(--hf-r-md); background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.05); }
 .csp-alt-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--hf-s-xs); }
-.csp-alt-head b { font-size: var(--hf-f-xs); color: var(--text-high, rgba(232, 224, 216, 0.88)); font-weight: 500; }
+.csp-alt-head b { font-size: var(--hf-f-xs); color: var(--text-high, rgba(232, 224, 216, 0.88)); font-weight: var(--hf-fw-medium); }
 .csp-alt-ev { font-size: var(--hf-f-micro); color: rgba(var(--accent-rgb), 0.75); }
 .csp-alt p { font-size: var(--hf-f-xs); color: rgba(232, 221, 208, 0.55); margin: 0; line-height: 1.5; }
 

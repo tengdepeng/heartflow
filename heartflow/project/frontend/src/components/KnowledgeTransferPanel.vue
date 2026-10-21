@@ -138,7 +138,7 @@ function branchName(id: string): string {
 }
 .ktp-head { display: flex; align-items: center; justify-content: space-between; gap: var(--hf-s-md); flex-wrap: wrap; margin-bottom: var(--hf-s-md); }
 .ktp-head-left { display: flex; flex-direction: column; gap: var(--hf-s-xxs); }
-.ktp-title { font-size: var(--hf-f-md); font-weight: 700; color: var(--text, #f0d9a8); }
+.ktp-title { font-size: var(--hf-f-md); font-weight: var(--hf-fw-bold); color: var(--text, #f0d9a8); }
 .ktp-sub { font-size: var(--hf-f-xs); opacity: 0.72; }
 .ktp-badge {
   padding: var(--hf-s-xxs) var(--hf-s-md); border-radius: var(--hf-r-pill);

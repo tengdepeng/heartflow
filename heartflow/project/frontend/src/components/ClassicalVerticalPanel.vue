@@ -185,7 +185,7 @@ function removeAnnotation(id: string) {
 }
 .cv-panel-title {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: #dce4f0;
 }
 .cv-panel-sub {
@@ -221,7 +221,7 @@ function removeAnnotation(id: string) {
 .cv-book-title {
   flex: 1;
   font-size: var(--hf-f-sm);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: #dce4f0;
 }
 .cv-book-meta {
@@ -300,7 +300,7 @@ function removeAnnotation(id: string) {
 }
 .cv-read-title {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: #e8d9a8;
 }
 .cv-read-controls {
@@ -415,7 +415,7 @@ function removeAnnotation(id: string) {
 }
 .cv-ann-annotator {
   font-size: var(--hf-f-xs);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: #e0a96d;
   white-space: nowrap;
 }

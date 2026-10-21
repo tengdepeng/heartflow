@@ -288,7 +288,7 @@ async function handleSave() {
 
 .section-title {
   font-size: var(--hf-f-xl);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-primary);
   font-family: var(--font-heading-zh);
   letter-spacing: 1px;
@@ -384,7 +384,7 @@ async function handleSave() {
 
 .locked-article-title {
   font-size: var(--hf-f-lg);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--accent);
   margin-bottom: var(--hf-s-sm);
   font-family: var(--font-heading-zh);
@@ -432,7 +432,7 @@ async function handleSave() {
 
 .article-number {
   font-size: var(--hf-f-sm);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--accent);
   white-space: nowrap;
   font-family: var(--font-heading-zh);
@@ -441,7 +441,7 @@ async function handleSave() {
 
 .article-title-label {
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-primary);
   cursor: default;
 }
@@ -575,7 +575,7 @@ async function handleSave() {
 
 .stylus-icon {
   font-size: var(--hf-icon-sm);
-  font-weight: 300;
+  font-weight: var(--hf-fw-light);
 }
 
 /* ---- 外观定制 · 设计令牌 ---- */

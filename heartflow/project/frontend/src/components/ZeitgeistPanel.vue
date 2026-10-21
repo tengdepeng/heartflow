@@ -128,7 +128,7 @@ function toggleAutoCollect(e: Event): void {
 }
 .zgp-title {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-primary, #e8e0d8);
 }
 .zgp-sub {
@@ -142,7 +142,7 @@ function toggleAutoCollect(e: Event): void {
 }
 .zgp-block-label {
   font-size: var(--hf-f-xs);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
 }
 .zgp-now {
@@ -162,7 +162,7 @@ function toggleAutoCollect(e: Event): void {
 }
 .zgp-now-big {
   font-size: var(--hf-f-md);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-primary, #e8e0d8);
 }
 .zgp-now-meta {
@@ -198,7 +198,7 @@ function toggleAutoCollect(e: Event): void {
 }
 .zgp-ring-branch {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
 }
 .zgp-ring-alias {
   font-size: var(--hf-f-xs);
@@ -239,7 +239,7 @@ function toggleAutoCollect(e: Event): void {
   background: #f0c040;
   color: #1a1a1a;
   font-size: var(--hf-f-sm);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   cursor: pointer;
 }
 .zgp-last {
@@ -252,7 +252,7 @@ function toggleAutoCollect(e: Event): void {
 }
 .zgp-last-date {
   font-size: var(--hf-f-sm);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-primary, #e8e0d8);
 }
 .zgp-last-meta {

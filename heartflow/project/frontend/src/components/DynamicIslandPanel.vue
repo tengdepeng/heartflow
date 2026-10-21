@@ -150,7 +150,7 @@ function onPick(m: IslandMode) {
 }
 
 .dyl-kicker { font-size: var(--hf-f-xs); letter-spacing: 0.12em; color: #a892d8; opacity: 0.9; }
-.dyl-title { margin: var(--hf-s-xxs) 0 0; font-size: var(--hf-f-md); font-weight: 600; color: #f0ecfa; }
+.dyl-title { margin: var(--hf-s-xxs) 0 0; font-size: var(--hf-f-md); font-weight: var(--hf-fw-semibold); color: #f0ecfa; }
 
 .dyl-cycle {
   flex: none;
@@ -194,7 +194,7 @@ function onPick(m: IslandMode) {
 
 .dyl-island-main {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: #f0ecfa;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;

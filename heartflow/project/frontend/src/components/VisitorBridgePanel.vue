@@ -128,7 +128,7 @@ const emptyAll = computed(() =>
 .vbp-title {
   margin: 0;
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   letter-spacing: 0.02em;
 }
 .vbp-sub {
@@ -180,7 +180,7 @@ const emptyAll = computed(() =>
 }
 .vbp-cell-value {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
 }
 .vbp-cell-label { font-size: var(--hf-f-xs); opacity: 0.6; }
 .vbp-lastvisit {
@@ -210,7 +210,7 @@ const emptyAll = computed(() =>
   background: rgba(200, 214, 224, 0.12);
   font-size: var(--hf-f-sm);
 }
-.vbp-item-name { font-weight: 600; }
+.vbp-item-name { font-weight: var(--hf-fw-semibold); }
 .vbp-item-role { font-size: var(--hf-f-xs); opacity: 0.6; }
 .vbp-item-state {
   margin-left: auto;

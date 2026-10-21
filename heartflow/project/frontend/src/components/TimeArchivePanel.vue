@@ -199,7 +199,7 @@ function fmtHm(min: number): string {
 <style scoped>
 .tap-panel { background: #20241f; border: 1px solid #333a33; border-radius: var(--hf-r-md); padding: var(--hf-s-md); color: #d9decf; }
 .tap-head { display: flex; gap: var(--hf-s-sm); align-items: baseline; flex-wrap: wrap; margin-bottom: var(--hf-s-md); }
-.tap-title { font-weight: 600; }
+.tap-title { font-weight: var(--hf-fw-semibold); }
 .tap-sub { font-size: var(--hf-f-xs); color: #8a9a7a; }
 
 .tap-empty { display: flex; flex-direction: column; align-items: center; gap: var(--hf-s-sm); padding: var(--hf-s-2xl) var(--hf-s-sm); text-align: center; }
@@ -219,7 +219,7 @@ function fmtHm(min: number): string {
 .tap-chip { font-size: var(--hf-f-xs); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-md); background: rgba(232, 192, 96, 0.12); color: #e8c060; }
 
 .tap-emoct { display: flex; align-items: center; gap: var(--hf-s-sm); flex-wrap: wrap; }
-.tap-emo-badge { font-size: var(--hf-f-xs); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-md); font-weight: 600; }
+.tap-emo-badge { font-size: var(--hf-f-xs); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-md); font-weight: var(--hf-fw-semibold); }
 .tap-emo-badge.is-improving { background: rgba(138, 202, 112, 0.18); color: #8aca70; }
 .tap-emo-badge.is-declining { background: rgba(196, 106, 90, 0.18); color: #dc9b8a; }
 .tap-emo-badge.is-volatile { background: rgba(224, 160, 109, 0.18); color: #e0a96d; }
@@ -233,7 +233,7 @@ function fmtHm(min: number): string {
 .tap-pat-row { display: flex; gap: var(--hf-s-lg); flex-wrap: wrap; }
 .tap-pat-item { display: flex; align-items: baseline; gap: var(--hf-s-sm); font-size: var(--hf-f-xs); color: #b7c0a8; }
 .tap-pat-label { color: #8a9a7a; }
-.tap-pat-item b { color: #e8c060; font-weight: 600; }
+.tap-pat-item b { color: #e8c060; font-weight: var(--hf-fw-semibold); }
 .tap-pat-insight { font-size: var(--hf-f-xs); color: #b7c0a8; margin-top: var(--hf-s-sm); line-height: 1.5; }
 .tap-seasonal { display: flex; flex-direction: column; gap: var(--hf-s-xs); margin-top: var(--hf-s-sm); }
 .tap-season-row { display: flex; align-items: center; gap: var(--hf-s-sm); font-size: var(--hf-f-xs); }
@@ -248,7 +248,7 @@ function fmtHm(min: number): string {
 .tap-annual-meta { display: flex; gap: var(--hf-s-lg); flex-wrap: wrap; margin-top: var(--hf-s-sm); }
 .tap-amo-item { display: flex; align-items: baseline; gap: var(--hf-s-xs); font-size: var(--hf-f-xs); color: #8a9a7a; }
 .tap-amo-item span { color: #d9decf; }
-.tap-level { color: #e8c060 !important; font-weight: 600; }
+.tap-level { color: #e8c060 !important; font-weight: var(--hf-fw-semibold); }
 .tap-summary { font-size: var(--hf-f-xs); color: #b7c0a8; line-height: 1.6; margin: var(--hf-s-sm) 0 0; }
 .tap-miles { margin-top: var(--hf-s-sm); }
 .tap-miles-t { font-size: var(--hf-f-xs); color: #8a9a7a; }

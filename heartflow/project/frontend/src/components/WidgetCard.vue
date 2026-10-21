@@ -285,7 +285,7 @@ void props
 .wcard { display: flex; flex-direction: column; gap: var(--hf-s-sm); }
 
 /* ---- 番茄钟 ---- */
-.wfmt-clock { font-size: var(--hf-f-3xl); font-weight: 600; color: #f4a88c; font-variant-numeric: tabular-nums; letter-spacing: 2px; }
+.wfmt-clock { font-size: var(--hf-f-3xl); font-weight: var(--hf-fw-semibold); color: #f4a88c; font-variant-numeric: tabular-nums; letter-spacing: 2px; }
 .wfmt-status { font-size: var(--hf-f-xs); color: #b6c0d8; }
 .wfmt-bar { height: 6px; border-radius: var(--hf-r-pill); background: rgba(120, 140, 200, 0.16); overflow: hidden; }
 .wfmt-fill { display: block; height: 100%; background: linear-gradient(90deg, #5b7bd8, #8a6cd8); border-radius: var(--hf-r-pill); transition: width var(--hf-motion-md); }
@@ -310,14 +310,14 @@ void props
 .wqn-input { width: 100%; box-sizing: border-box; background: rgba(10, 16, 28, 0.5); border: 1px solid rgba(140, 160, 200, 0.18); border-radius: var(--hf-r-sm); color: #dbe3f7; font-size: var(--hf-f-sm); font-family: inherit; padding: var(--hf-s-sm); resize: none; }
 .wqn-input:focus { outline: none; border-color: #6b86d8; }
 .wqn-actions { display: flex; align-items: center; gap: var(--hf-s-sm); }
-.wqn-btn { padding: var(--hf-s-xs) var(--hf-s-md); border-radius: var(--hf-r-pill); border: none; background: linear-gradient(135deg, #5b7bd8, #7c5cd8); color: #fff; font-size: var(--hf-f-xs); cursor: pointer; font-weight: 600; }
+.wqn-btn { padding: var(--hf-s-xs) var(--hf-s-md); border-radius: var(--hf-r-pill); border: none; background: linear-gradient(135deg, #5b7bd8, #7c5cd8); color: #fff; font-size: var(--hf-f-xs); cursor: pointer; font-weight: var(--hf-fw-semibold); }
 .wqn-saved { font-size: var(--hf-f-xs); color: #6fd39a; }
 .wqn-readonly { white-space: pre-wrap; line-height: 1.6; font-size: var(--hf-f-xs); }
 
 /* ---- 气象 ---- */
 .wwea-main { text-align: center; }
 .wwea-icon { font-size: var(--hf-f-5xl); }
-.wwea-season { font-size: var(--hf-f-base); font-weight: 600; color: #e3e8f6; text-align: center; }
+.wwea-season { font-size: var(--hf-f-base); font-weight: var(--hf-fw-semibold); color: #e3e8f6; text-align: center; }
 .wwea-tip { font-size: var(--hf-f-xs); color: #7c86a0; text-align: center; }
 
 /* ---- 一言 ---- */
@@ -328,11 +328,11 @@ void props
 .wqd-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--hf-s-xs); }
 .wqd-cell { display: flex; align-items: baseline; justify-content: space-between; gap: var(--hf-s-xs); padding: var(--hf-s-xs) var(--hf-s-sm); border-radius: var(--hf-r-sm); background: rgba(120, 140, 200, 0.1); border-left: 2px solid var(--wqd-c, #7fa8d8); font-size: var(--hf-f-xs); color: #c6d0e8; }
 .wqd-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.wqd-count { font-weight: 600; color: var(--wqd-c, #7fa8d8); flex: none; }
+.wqd-count { font-weight: var(--hf-fw-semibold); color: var(--wqd-c, #7fa8d8); flex: none; }
 
 /* ---- 人生刻度 ---- */
 .wls-row { display: flex; align-items: baseline; justify-content: space-between; gap: var(--hf-s-sm); }
-.wls-pct { font-size: var(--hf-f-2xl); font-weight: 700; color: var(--ww-accent, #d4a15a); font-variant-numeric: tabular-nums; }
+.wls-pct { font-size: var(--hf-f-2xl); font-weight: var(--hf-fw-bold); color: var(--ww-accent, #d4a15a); font-variant-numeric: tabular-nums; }
 .wls-years { font-size: var(--hf-f-xs); color: #8a94ad; }
 .wls-bar { height: 8px; border-radius: var(--hf-r-pill); background: rgba(120, 140, 200, 0.16); overflow: hidden; }
 .wls-fill { display: block; height: 100%; border-radius: var(--hf-r-pill); background: linear-gradient(90deg, var(--ww-accent, #d4a15a), #c46a5a); transition: width var(--hf-motion-xl) ease; }
@@ -353,7 +353,7 @@ void props
 
 /* ---- 喝水打卡 ---- */
 .wwd-row { display: flex; align-items: baseline; gap: var(--hf-s-xs); }
-.wwd-num { font-size: var(--hf-f-2xl); font-weight: 700; color: #6bb8d8; font-variant-numeric: tabular-nums; }
+.wwd-num { font-size: var(--hf-f-2xl); font-weight: var(--hf-fw-bold); color: #6bb8d8; font-variant-numeric: tabular-nums; }
 .wwd-target { font-size: var(--hf-f-xs); color: #8a94ad; }
 .wwd-bar { height: 8px; border-radius: var(--hf-r-pill); background: rgba(90, 150, 200, 0.16); overflow: hidden; }
 .wwd-fill { display: block; height: 100%; border-radius: var(--hf-r-pill); background: linear-gradient(90deg, #5ab8d8, #6b9fc4); transition: width var(--hf-motion-lg) ease; }

@@ -230,7 +230,7 @@ function fmtHour(h: number): string {
 .tcp-title {
   margin: 0;
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--accent);
   letter-spacing: 1px;
 }
@@ -265,7 +265,7 @@ function fmtHour(h: number): string {
 
 .tcp-clock-period {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: #8a9a7a;
 }
 
@@ -299,7 +299,7 @@ function fmtHour(h: number): string {
   border-color: rgba(138, 154, 122, 0.45);
   background: rgba(138, 154, 122, 0.16);
   color: #8a9a7a;
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
 }
 
 .tcp-insights {
@@ -508,7 +508,7 @@ function fmtHour(h: number): string {
 
 .tcp-detail-name {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: rgba(var(--text-primary-rgb), 0.9);
 }
 
@@ -577,7 +577,7 @@ function fmtHour(h: number): string {
 .tcp-excerpt-head {
   margin: 0 0 var(--hf-s-xs);
   font-size: var(--hf-f-xs);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: #d9a441;
 }
 
@@ -610,7 +610,7 @@ function fmtHour(h: number): string {
 .tcp-song-title {
   margin: 0 0 var(--hf-s-xs);
   font-size: var(--hf-f-xs);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: #8a9a7a;
 }
 

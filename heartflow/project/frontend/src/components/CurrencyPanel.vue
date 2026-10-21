@@ -97,7 +97,7 @@ function fmt(n: number): string {
 <style scoped>
 .cu-panel { background: #20241f; border: 1px solid #333a33; border-radius: var(--hf-r-md); padding: var(--hf-s-md); margin-top: var(--hf-s-md); color: #d9decf; }
 .cu-head { display: flex; gap: var(--hf-s-sm); align-items: baseline; margin-bottom: var(--hf-s-sm); flex-wrap: wrap; }
-.cu-title { font-weight: 600; }
+.cu-title { font-weight: var(--hf-fw-semibold); }
 .cu-sub { font-size: var(--hf-f-xs); color: #8a9a7a; flex: 1; min-width: 120px; }
 
 .cu-label { font-size: var(--hf-f-xs); color: #8a9a7a; }

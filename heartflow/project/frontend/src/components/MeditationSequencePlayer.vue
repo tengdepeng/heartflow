@@ -168,14 +168,14 @@ onUnmounted(stopTimer)
 .msql-btn-ghost { padding: var(--hf-s-xs) var(--hf-s-md); border-radius: var(--hf-r-pill); border: 1px solid rgba(var(--accent-rgb), 0.22); background: transparent; color: var(--text-secondary); font-family: inherit; font-size: var(--hf-f-xs); cursor: pointer; }
 .msql-btn-ghost:hover:not(:disabled) { background: rgba(var(--accent-rgb), 0.12); }
 .msql-btn-ghost:disabled { opacity: .4; cursor: not-allowed; }
-.msql-btn-primary { padding: var(--hf-s-xs) var(--hf-s-lg); border-radius: var(--hf-r-pill); border: 1px solid transparent; background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.85), rgba(var(--accent-rgb), 0.6)); color: #fff; font-family: inherit; font-size: var(--hf-f-xs); font-weight: 600; cursor: pointer; }
+.msql-btn-primary { padding: var(--hf-s-xs) var(--hf-s-lg); border-radius: var(--hf-r-pill); border: 1px solid transparent; background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.85), rgba(var(--accent-rgb), 0.6)); color: #fff; font-family: inherit; font-size: var(--hf-f-xs); font-weight: var(--hf-fw-semibold); cursor: pointer; }
 .msql-btn-primary:hover { filter: brightness(1.1); }
 
 .msql-step { text-align: center; padding: var(--hf-s-xl) var(--hf-s-md); background: rgba(var(--bg-card-rgb), 0.4); border: 1px solid rgba(var(--accent-rgb), 0.1); border-radius: var(--hf-r-lg); display: flex; flex-direction: column; align-items: center; gap: var(--hf-s-sm); }
 .msql-step-icon { font-size: var(--hf-icon-xl); }
 .msql-step-phase { font-size: var(--hf-f-xs); color: var(--accent); letter-spacing: 2px; }
 .msql-step-text { margin: 0; font-size: var(--hf-f-base); color: var(--text-bright); max-width: 440px; line-height: 1.7; }
-.msql-countdown { font-size: var(--hf-f-3xl); font-weight: 300; color: var(--text-primary); font-variant-numeric: tabular-nums; }
+.msql-countdown { font-size: var(--hf-f-3xl); font-weight: var(--hf-fw-light); color: var(--text-primary); font-variant-numeric: tabular-nums; }
 .msql-progress { width: 100%; max-width: 340px; height: 6px; border-radius: var(--hf-r-pill); background: rgba(var(--accent-rgb), 0.14); overflow: hidden; }
 .msql-progress-fill { height: 100%; background: linear-gradient(90deg, rgba(var(--accent-rgb), 0.9), rgba(var(--accent-rgb), 0.55)); border-radius: var(--hf-r-pill); transition: width var(--hf-motion-2xl) linear; }
 .msql-step-meta { display: flex; align-items: center; gap: var(--hf-s-sm); flex-wrap: wrap; justify-content: center; }

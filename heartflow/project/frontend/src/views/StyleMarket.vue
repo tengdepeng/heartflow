@@ -295,7 +295,7 @@ function handleImport(event: Event) {
 
 .sm-overview-value {
   font-size: var(--hf-f-2xl);
-  font-weight: 300;
+  font-weight: var(--hf-fw-light);
   color: var(--accent);
   line-height: 1.2;
   margin-bottom: var(--hf-s-xs);
@@ -316,7 +316,7 @@ function handleImport(event: Event) {
 
 .sm-section-title {
   font-size: var(--hf-f-sm);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--accent);
   margin: 0 0 var(--hf-s-lg);
   letter-spacing: 2px;
@@ -400,7 +400,7 @@ function handleImport(event: Event) {
 
 .sm-pack-name {
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-primary);
   margin: 0;
 }

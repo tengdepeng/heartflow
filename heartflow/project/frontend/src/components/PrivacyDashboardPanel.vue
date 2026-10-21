@@ -289,7 +289,7 @@ function threatLabel(l: string): string {
 .pdp-title {
   font-family: var(--font-serif, Georgia, 'Songti SC', serif);
   font-size: var(--hf-f-md);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-primary, #e8e0d8);
 }
 
@@ -339,7 +339,7 @@ function threatLabel(l: string): string {
 
 .pdp-block-title {
   font-size: var(--hf-f-sm);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
   margin-bottom: var(--hf-s-sm);
 }
@@ -366,14 +366,14 @@ function threatLabel(l: string): string {
 
 .pdp-score-num {
   font-size: var(--hf-f-6xl);
-  font-weight: 700;
+  font-weight: var(--hf-fw-bold);
   color: #f0c040;
   line-height: 1;
 }
 
 .pdp-score-grade {
   font-size: var(--hf-f-lg);
-  font-weight: 700;
+  font-weight: var(--hf-fw-bold);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
 }
 
@@ -432,7 +432,7 @@ function threatLabel(l: string): string {
 
 .pdp-stat-num {
   font-size: var(--hf-f-xl);
-  font-weight: 700;
+  font-weight: var(--hf-fw-bold);
   color: var(--text-primary, #e8e0d8);
 }
 
@@ -588,13 +588,13 @@ function threatLabel(l: string): string {
 
 .pdp-warning-level {
   font-size: var(--hf-f-xs);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: #c46a5a;
 }
 
 .pdp-warning-title {
   font-size: var(--hf-f-sm);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-primary, #e8e0d8);
 }
 
@@ -674,6 +674,6 @@ function threatLabel(l: string): string {
 
 .pdp-insight-text b {
   color: var(--text-primary, #e8e0d8);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
 }
 </style>

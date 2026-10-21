@@ -172,7 +172,7 @@ onUnmounted(() => {
 }
 .space-tip-name {
   font-size: var(--hf-f-sm);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-primary, #e8e0d8);
 }
 .space-tip-meta {

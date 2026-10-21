@@ -122,7 +122,7 @@ refresh()
   position: relative; flex-shrink: 0;
 }
 .shp-ring::before { content: ''; position: absolute; inset: 8px; border-radius: 50%; background: rgba(18, 14, 11, 0.92); }
-.shp-ring-num { position: relative; font-size: var(--hf-f-xl); font-weight: 400; color: #ecd6b5; letter-spacing: 0.5px; }
+.shp-ring-num { position: relative; font-size: var(--hf-f-xl); font-weight: var(--hf-fw-regular); color: #ecd6b5; letter-spacing: 0.5px; }
 .shp-ring-num i { font-style: normal; font-size: var(--hf-f-micro); opacity: 0.5; }
 
 .shp-axes { flex: 1; display: flex; flex-direction: column; gap: var(--hf-s-sm); }
@@ -130,11 +130,11 @@ refresh()
 .shp-axis-label { width: 84px; font-size: var(--hf-f-xs); color: rgba(232, 221, 208, 0.55); flex-shrink: 0; }
 .shp-bar { flex: 1; height: 6px; border-radius: var(--hf-r-pill); background: var(--bg-card, rgba(255,255,255,0.05)); overflow: hidden; }
 .shp-bar i { display: block; height: 100%; border-radius: var(--hf-r-pill); background: linear-gradient(90deg, hsl(168 55% 55%), hsl(150 50% 60%)); }
-.shp-axis b { width: 26px; text-align: right; font-size: var(--hf-f-xs); font-weight: 500; color: rgba(232, 221, 208, 0.7); }
+.shp-axis b { width: 26px; text-align: right; font-size: var(--hf-f-xs); font-weight: var(--hf-fw-medium); color: rgba(232, 221, 208, 0.7); }
 
 .shp-metrics { display: flex; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-lg); }
 .shp-metric { flex: 1; display: flex; flex-direction: column; align-items: center; gap: var(--hf-s-xxs); padding: var(--hf-s-sm) var(--hf-s-xs); border-radius: var(--hf-r-md); background: var(--bg-card, rgba(255,255,255,0.03)); }
-.shp-metric b { font-size: var(--hf-f-md); font-weight: 500; color: var(--text-high, rgba(232, 224, 216, 0.88)); }
+.shp-metric b { font-size: var(--hf-f-md); font-weight: var(--hf-fw-medium); color: var(--text-high, rgba(232, 224, 216, 0.88)); }
 .shp-metric span { font-size: var(--hf-f-micro); color: rgba(232, 221, 208, 0.4); }
 
 .shp-seasons { display: flex; flex-direction: column; gap: var(--hf-s-xs); margin-bottom: var(--hf-s-md); }

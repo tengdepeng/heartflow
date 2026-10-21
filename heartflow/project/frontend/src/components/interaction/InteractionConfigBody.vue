@@ -162,7 +162,7 @@ function removeRule(ruleId: string) {
 /* 全局设置面板：外壳交 BaseCard，仅保留内部排版 */
 .panel-title {
   font-size: var(--hf-f-xs);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: rgba(var(--accent-rgb), 0.5);
   letter-spacing: 1px;
   margin-bottom: var(--hf-s-sm);
@@ -240,7 +240,7 @@ function removeRule(ruleId: string) {
 
 .rule-name {
   font-size: var(--hf-f-sm);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: rgba(var(--accent-rgb), 0.6);
 }
 

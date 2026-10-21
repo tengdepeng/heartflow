@@ -923,7 +923,7 @@ onUnmounted(() => {
 .ms-tooltip-value {
   font-size: var(--hf-f-xs);
   color: rgba(255, 255, 255, 0.75);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
 }
 
 .ms-tooltip-divider {
@@ -998,7 +998,7 @@ onUnmounted(() => {
   font-size: var(--hf-f-micro);
   color: rgba(255, 255, 255, 0.85);
   transform: translateY(-12px);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
 }
 .ms-timeline-axis {
   display: flex;
@@ -1251,7 +1251,7 @@ onUnmounted(() => {
   border-radius: var(--hf-r-pill);
   white-space: nowrap;
   font-size: var(--hf-f-xs);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   letter-spacing: 0.06em;
   color: var(--text-primary, #e8e0d8);
   /* 净透琉璃小件：近无色 chip 底 + 上缘反射 + 厚边环（全局「琉璃通透度」主控驱动），

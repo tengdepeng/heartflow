@@ -184,7 +184,7 @@ function onReset() {
 
 .lps-head { margin-bottom: var(--hf-s-md); }
 .lps-kicker { font-size: var(--hf-f-xs); letter-spacing: 0.12em; color: rgba(var(--accent-rgb), 0.7); }
-.lps-title { margin: var(--hf-s-xxs) 0 0; font-size: var(--hf-f-md); font-weight: 600; }
+.lps-title { margin: var(--hf-s-xxs) 0 0; font-size: var(--hf-f-md); font-weight: var(--hf-fw-semibold); }
 .lps-sub { margin: var(--hf-s-xs) 0 0; font-size: var(--hf-f-xs); color: rgba(var(--accent-rgb), 0.55); }
 
 .lps-target {
@@ -228,7 +228,7 @@ function onReset() {
   background: rgba(0, 0, 0, 0.3);
   color: rgba(var(--accent-rgb), 0.85);
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   transition: background var(--hf-motion-md) ease, transform var(--hf-motion-md) ease;
 }
 

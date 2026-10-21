@@ -117,9 +117,9 @@ function removeRelation(id: string) {
   max-height: 80vh;
   overflow-y: auto;
 }
-.re-title { font-size: var(--hf-f-md); font-weight: 500; color: var(--text-high); margin: 0; }
+.re-title { font-size: var(--hf-f-md); font-weight: var(--hf-fw-medium); color: var(--text-high); margin: 0; }
 .re-subtitle { font-size: var(--hf-f-xs); color: var(--text-dim); margin: -8px 0 0; }
-.re-section-title { font-size: var(--hf-f-sm); font-weight: 500; color: var(--text-bright); margin: 0 0 var(--hf-s-sm); }
+.re-section-title { font-size: var(--hf-f-sm); font-weight: var(--hf-fw-medium); color: var(--text-bright); margin: 0 0 var(--hf-s-sm); }
 .re-empty { font-size: var(--hf-f-xs); color: var(--text-secondary); padding: var(--hf-s-sm) 0; text-align: center; }
 .re-rel-item {
   display: flex; align-items: center; gap: var(--hf-s-xs);

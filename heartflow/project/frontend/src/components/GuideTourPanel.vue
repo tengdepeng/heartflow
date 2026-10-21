@@ -51,7 +51,7 @@ const { tours, isCompleted, start, reset } = useGuideTour()
 
 .gtp-head { margin-bottom: var(--hf-s-sm); }
 .gtp-kicker { font-size: var(--hf-f-xs); letter-spacing: 0.14em; color: rgba(var(--accent-rgb), 0.6); }
-.gtp-title { margin: var(--hf-s-xxs) 0 0; font-size: var(--hf-f-base); font-weight: 500; color: var(--accent); letter-spacing: 1px; }
+.gtp-title { margin: var(--hf-s-xxs) 0 0; font-size: var(--hf-f-base); font-weight: var(--hf-fw-medium); color: var(--accent); letter-spacing: 1px; }
 .gtp-sub { margin: var(--hf-s-xs) 0 0; font-size: var(--hf-f-xs); color: rgba(var(--text-primary-rgb), 0.42); }
 
 .gtp-list {
@@ -84,7 +84,7 @@ const { tours, isCompleted, start, reset } = useGuideTour()
   align-items: center;
   gap: var(--hf-s-xs);
   font-size: var(--hf-f-sm);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-primary);
 }
 

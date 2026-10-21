@@ -200,7 +200,7 @@ function pct(r: number): string {
 
 .etp-title {
   font-size: var(--hf-f-md);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   letter-spacing: 0.04em;
   color: rgba(255, 255, 255, 0.92);
 }
@@ -238,7 +238,7 @@ function pct(r: number): string {
 
 .etp-metric b {
   font-size: var(--hf-f-lg);
-  font-weight: 700;
+  font-weight: var(--hf-fw-bold);
   color: rgba(255, 255, 255, 0.95);
   line-height: 1.2;
 }
@@ -308,7 +308,7 @@ function pct(r: number): string {
   flex-wrap: wrap;
 }
 
-.etp-pattern-name { font-size: var(--hf-f-sm); color: rgba(255, 255, 255, 0.9); font-weight: 500; }
+.etp-pattern-name { font-size: var(--hf-f-sm); color: rgba(255, 255, 255, 0.9); font-weight: var(--hf-fw-medium); }
 .etp-pattern-conf { font-size: var(--hf-f-xs); color: #f0c040; }
 .etp-pattern-desc { flex: 1 1 100%; font-size: var(--hf-f-xs); color: rgba(255, 255, 255, 0.5); line-height: 1.5; }
 

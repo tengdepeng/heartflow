@@ -335,7 +335,7 @@ const displayBeads = computed<BeadPos[]>(() => {
 
 .carrier-name {
   font-size: var(--hf-f-sm);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-primary, #e8e0d8);
   letter-spacing: 0.5px;
   opacity: 0.85;
@@ -360,7 +360,7 @@ const displayBeads = computed<BeadPos[]>(() => {
 
 .carrier-stage {
   font-size: var(--hf-f-micro);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-md);
   background: var(--bg-elevated, rgba(35, 30, 24, 0.8));

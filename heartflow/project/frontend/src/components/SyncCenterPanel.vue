@@ -259,7 +259,7 @@ function formatBytes(n: number) {
   flex: 1; background: var(--hf-bg); border: 1px solid var(--hf-border);
   border-radius: var(--hf-radius); padding: var(--hf-s-sm); text-align: center;
 }
-.syc-stat-n { display: block; font-size: var(--hf-f-lg); font-weight: 600; color: var(--hf-primary); }
+.syc-stat-n { display: block; font-size: var(--hf-f-lg); font-weight: var(--hf-fw-semibold); color: var(--hf-primary); }
 .syc-stat-l { font-size: var(--hf-f-xs); color: var(--hf-text-muted); }
 .syc-card { background: var(--hf-bg); border: 1px solid var(--hf-border); border-radius: var(--hf-radius); padding: var(--hf-s-sm); margin-bottom: var(--hf-s-sm); }
 .syc-card-h { margin: 0 0 var(--hf-s-sm); font-size: var(--hf-f-sm); }

@@ -143,7 +143,7 @@ function fmtTime(iso: string): string {
 }
 .cga-title {
   font-size: var(--hf-f-md);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   letter-spacing: 0.5px;
 }
 .cga-sub {
@@ -159,7 +159,7 @@ function fmtTime(iso: string): string {
 .cga-block-title {
   margin: 0;
   font-size: var(--hf-f-sm);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: #c8aa5a;
   letter-spacing: 0.5px;
 }
@@ -240,7 +240,7 @@ function fmtTime(iso: string): string {
   flex: none;
 }
 .cga-row-name {
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: #e7e2d6;
 }
 .cga-badge {

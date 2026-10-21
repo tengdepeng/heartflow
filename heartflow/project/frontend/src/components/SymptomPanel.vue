@@ -218,7 +218,7 @@ function submit() {
   justify-content: space-between;
   margin-bottom: var(--hf-s-xs);
 }
-.sp-title { font-size: var(--hf-f-base); font-weight: 600; }
+.sp-title { font-size: var(--hf-f-base); font-weight: var(--hf-fw-semibold); }
 .sp-hint { font-size: var(--hf-f-xs); color: #c8a24a; }
 .sp-note {
   margin: 0 0 var(--hf-s-md);
@@ -289,7 +289,7 @@ function submit() {
   cursor: pointer;
   transition: border-color var(--hf-motion-md), color var(--hf-motion-md);
 }
-.sp-sev.is-on { background: rgba(255, 255, 255, 0.06); font-weight: 600; }
+.sp-sev.is-on { background: rgba(255, 255, 255, 0.06); font-weight: var(--hf-fw-semibold); }
 .sp-submit-row {
   display: flex;
   align-items: center;
@@ -327,7 +327,7 @@ function submit() {
   justify-content: space-between;
   margin-bottom: var(--hf-s-sm);
 }
-.sp-block-title { font-size: var(--hf-f-sm); font-weight: 600; }
+.sp-block-title { font-size: var(--hf-f-sm); font-weight: var(--hf-fw-semibold); }
 .sp-block-sub { font-size: var(--hf-f-xs); opacity: 0.55; }
 
 /* 频次统计 */

@@ -276,7 +276,7 @@ function applySuggestion(payload: { prefill: string; type: JournalType }) {
 }
 .ajp-title {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-primary, #e8e0d8);
 }
 .ajp-sub {
@@ -294,7 +294,7 @@ function applySuggestion(payload: { prefill: string; type: JournalType }) {
 }
 .ajp-block-title {
   font-size: var(--hf-f-xs);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-primary, #e8e0d8);
 }
 .ajp-stats {
@@ -314,7 +314,7 @@ function applySuggestion(payload: { prefill: string; type: JournalType }) {
 }
 .ajp-stat-value {
   font-size: var(--hf-f-md);
-  font-weight: 700;
+  font-weight: var(--hf-fw-bold);
   color: #f0c040;
 }
 .ajp-stat-label {
@@ -483,7 +483,7 @@ function applySuggestion(payload: { prefill: string; type: JournalType }) {
 }
 .ajp-item-title {
   font-size: var(--hf-f-sm);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-primary, #e8e0d8);
 }
 .ajp-item-meta {
@@ -528,7 +528,7 @@ function applySuggestion(payload: { prefill: string; type: JournalType }) {
   justify-content: center;
   border-radius: 50%;
   font-size: var(--hf-f-xs);
-  font-weight: 700;
+  font-weight: var(--hf-fw-bold);
   color: #1a1a1a;
 }
 .ajp-thread-info {
@@ -539,7 +539,7 @@ function applySuggestion(payload: { prefill: string; type: JournalType }) {
 }
 .ajp-thread-pair {
   font-size: var(--hf-f-xs);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-primary, #e8e0d8);
 }
 .ajp-thread-reason {

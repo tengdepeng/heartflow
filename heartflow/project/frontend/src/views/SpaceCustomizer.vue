@@ -642,13 +642,13 @@ function sceneLabel(v: string): string {
 .orn-line { display: block; width: 60px; height: 1px; background: linear-gradient(90deg, transparent, rgba(var(--accent-rgb), 0.25), transparent); }
 .orn-diamond { font-size: var(--hf-f-micro); color: rgba(var(--accent-rgb), 0.4); }
 .header-kicker { text-align: center; font-size: var(--hf-f-xs); color: rgba(var(--accent-rgb), 0.3); letter-spacing: 4px; margin: 0 0 var(--hf-s-xs); }
-.sc-title { text-align: center; font-family: var(--font-heading-en); font-size: var(--hf-f-3xl); font-weight: 400; color: rgba(var(--accent-rgb), 0.75); letter-spacing: 6px; margin: 0 0 var(--hf-s-xl); }
+.sc-title { text-align: center; font-family: var(--font-heading-en); font-size: var(--hf-f-3xl); font-weight: var(--hf-fw-regular); color: rgba(var(--accent-rgb), 0.75); letter-spacing: 6px; margin: 0 0 var(--hf-s-xl); }
 .sc-active { display: flex; align-items: center; gap: var(--hf-s-sm); padding: var(--hf-s-sm) var(--hf-s-md); border-radius: var(--hf-r-md); background: rgba(var(--accent-rgb), 0.08); border: 1px solid rgba(var(--accent-rgb), 0.15); margin-bottom: var(--hf-s-xl); }
 .sc-active-label { font-size: var(--hf-f-xs); color: rgba(var(--accent-rgb), 0.4); }
-.sc-active-name { font-size: var(--hf-f-base); font-weight: 500; color: var(--accent); flex: 1; }
+.sc-active-name { font-size: var(--hf-f-base); font-weight: var(--hf-fw-medium); color: var(--accent); flex: 1; }
 .sc-active-badge { font-size: var(--hf-f-micro); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-xs); background: rgba(var(--accent-rgb), 0.1); color: rgba(var(--accent-rgb), 0.5); }
 .sc-section { margin-bottom: var(--hf-s-2xl); }
-.sc-section-title { font-size: var(--hf-f-base); font-weight: 500; color: rgba(var(--text-primary-rgb), 0.8); margin: 0 0 var(--hf-s-xs); }
+.sc-section-title { font-size: var(--hf-f-base); font-weight: var(--hf-fw-medium); color: rgba(var(--text-primary-rgb), 0.8); margin: 0 0 var(--hf-s-xs); }
 .sc-section-desc { font-size: var(--hf-f-xs); color: var(--text-low); margin: 0 0 var(--hf-s-md); }
 .sc-section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--hf-s-sm); flex-wrap: wrap; gap: var(--hf-s-sm); }
 .sc-section-header .sc-section-title { margin: 0; }
@@ -658,14 +658,14 @@ function sceneLabel(v: string): string {
 .sc-preset-card:hover { background: rgba(55,48,40,0.6); }
 .sc-preset-card.active { background: rgba(var(--accent-rgb), 0.1); border-color: rgba(var(--accent-rgb), 0.25); }
 .sc-preset-icon { font-size: var(--hf-icon-xl); }
-.sc-preset-name { font-size: var(--hf-f-base); font-weight: 500; color: rgba(var(--text-primary-rgb), 0.8); }
+.sc-preset-name { font-size: var(--hf-f-base); font-weight: var(--hf-fw-medium); color: rgba(var(--text-primary-rgb), 0.8); }
 .sc-preset-desc { font-size: var(--hf-f-xs); color: var(--text-low); text-align: center; line-height: 1.4; }
 .sc-empty { text-align: center; padding: var(--hf-s-4xl) 0; color: var(--text-faint); font-size: var(--hf-f-base); }
 .sc-config-list { display: flex; flex-direction: column; gap: var(--hf-s-sm); }
 .sc-config-card { padding: var(--hf-s-md); border-radius: var(--hf-r-md); background: var(--card-bg); border: 1px solid rgba(var(--accent-rgb), 0.08); transition: all var(--hf-motion-md); }
 .sc-config-card.active { border-color: rgba(var(--accent-rgb), 0.25); }
 .sc-config-header { display: flex; justify-content: space-between; margin-bottom: var(--hf-s-xs); }
-.sc-config-name { font-size: var(--hf-f-base); font-weight: 500; color: rgba(var(--text-primary-rgb), 0.8); }
+.sc-config-name { font-size: var(--hf-f-base); font-weight: var(--hf-fw-medium); color: rgba(var(--text-primary-rgb), 0.8); }
 .sc-config-date { font-size: var(--hf-f-xs); color: rgba(var(--text-primary-rgb), 0.25); }
 .sc-config-desc { font-size: var(--hf-f-xs); color: var(--text-low); margin: 0 0 var(--hf-s-sm); }
 .sc-config-actions { display: flex; gap: var(--hf-s-xs); flex-wrap: wrap; }
@@ -711,7 +711,7 @@ function sceneLabel(v: string): string {
 }
 .dim-label {
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: rgba(var(--text-primary-rgb), 0.8);
   flex: 1;
 }

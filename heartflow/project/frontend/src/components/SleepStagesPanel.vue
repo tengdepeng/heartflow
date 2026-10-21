@@ -216,7 +216,7 @@ function commitGoal() {
   justify-content: space-between;
   margin-bottom: var(--hf-s-xs);
 }
-.sp-title { font-size: var(--hf-f-base); font-weight: 600; }
+.sp-title { font-size: var(--hf-f-base); font-weight: var(--hf-fw-semibold); }
 .sp-hint { font-size: var(--hf-f-xs); color: #6b9fc4; }
 .sp-note {
   margin: 0 0 var(--hf-s-md);
@@ -238,7 +238,7 @@ function commitGoal() {
   justify-content: space-between;
   margin-bottom: var(--hf-s-sm);
 }
-.sp-block-title { font-size: var(--hf-f-sm); font-weight: 600; }
+.sp-block-title { font-size: var(--hf-f-sm); font-weight: var(--hf-fw-semibold); }
 .sp-block-sub { font-size: var(--hf-f-xs); opacity: 0.55; }
 
 /* 堆叠条 */
@@ -311,7 +311,7 @@ function commitGoal() {
 .sp-goal-unit { opacity: 0.55; }
 
 .sp-debt-summary { display: flex; flex-direction: column; gap: var(--hf-s-xxs); margin-bottom: var(--hf-s-sm); }
-.sp-debt-num { font-size: var(--hf-f-md); font-weight: 600; }
+.sp-debt-num { font-size: var(--hf-f-md); font-weight: var(--hf-fw-semibold); }
 .sp-debt-num.is-debt { color: #d9a441; }
 .sp-debt-num.is-surplus { color: #5ab8a0; }
 .sp-debt-num.is-even { opacity: 0.75; }
@@ -369,7 +369,7 @@ function commitGoal() {
 }
 .sp-reg-item { display: flex; flex-direction: column; gap: var(--hf-s-xxs); }
 .sp-reg-label { font-size: var(--hf-f-xs); opacity: 0.55; }
-.sp-reg-val { font-size: var(--hf-f-base); font-weight: 600; }
+.sp-reg-val { font-size: var(--hf-f-base); font-weight: var(--hf-fw-semibold); }
 .sp-reg-sub { font-size: var(--hf-f-micro); opacity: 0.5; }
 
 @media (max-width: 639px) {

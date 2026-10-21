@@ -504,7 +504,7 @@ onUnmounted(() => disable3D())
 }
 
 .amb-sig-light b {
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: #5a4a36;
 }
 
@@ -525,7 +525,7 @@ onUnmounted(() => disable3D())
 }
 
 .amb-sig-name {
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
 }
 
 .amb-sig-mood {
@@ -719,7 +719,7 @@ onUnmounted(() => disable3D())
 
 .home-title {
   font-size: var(--hf-f-3xl);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   font-family: var(--font-heading-zh);
   letter-spacing: 3px;
   color: var(--text-primary, #e8e0d8);
@@ -736,7 +736,7 @@ onUnmounted(() => disable3D())
 /* ---- 通用 section ---- */
 .section-label {
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
   margin: 0 0 var(--hf-s-lg);
   letter-spacing: 0.5px;
@@ -825,7 +825,7 @@ onUnmounted(() => disable3D())
 
 .scene-tab-name {
   font-size: var(--hf-f-xs);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
 }
 
 /* ---- 房间视口 ---- */
@@ -956,7 +956,7 @@ onUnmounted(() => disable3D())
 
 .status-value {
   font-size: var(--hf-f-3xl);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-primary, #e8e0d8);
   font-variant-numeric: tabular-nums;
   transition: color var(--hf-motion-xl) ease;

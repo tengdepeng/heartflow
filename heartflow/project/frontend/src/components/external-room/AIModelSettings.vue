@@ -466,7 +466,7 @@ function patchMemory(patch: { maxRounds?: number; enableSummarization?: boolean 
 }
 .ai-card-name {
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
 }
 .ai-tag {
   font-size: var(--hf-f-micro);
@@ -621,7 +621,7 @@ function patchMemory(patch: { maxRounds?: number; enableSummarization?: boolean 
   align-items: center;
   justify-content: space-between;
   font-size: var(--hf-f-md);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   margin-bottom: var(--hf-s-md);
 }
 .ai-x {

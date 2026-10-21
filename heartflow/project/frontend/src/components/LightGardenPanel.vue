@@ -236,7 +236,7 @@ const leaves = computed(() => {
 }
 
 .panel-header { margin-bottom: var(--hf-s-md); }
-.panel-title { font-size: var(--hf-f-md); font-weight: 500; margin: 0 0 var(--hf-s-xs); }
+.panel-title { font-size: var(--hf-f-md); font-weight: var(--hf-fw-medium); margin: 0 0 var(--hf-s-xs); }
 .panel-subtitle { font-size: var(--hf-f-xs); color: #6b7280; margin: 0; }
 
 .garden-stats {
@@ -254,7 +254,7 @@ const leaves = computed(() => {
 .gs-value {
   display: block;
   font-size: var(--hf-f-md);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: #1f2937;
   font-variant-numeric: tabular-nums;
 }
@@ -306,7 +306,7 @@ const leaves = computed(() => {
   justify-content: center;
   font-size: var(--hf-f-micro);
   color: #6366f1;
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
 }
 
 .canopy-badge {
@@ -344,7 +344,7 @@ const leaves = computed(() => {
 }
 .stage-icon { font-size: var(--hf-icon-md); }
 .stage-text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
-.stage-label { font-size: var(--hf-f-sm); font-weight: 500; color: #1f2937; }
+.stage-label { font-size: var(--hf-f-sm); font-weight: var(--hf-fw-medium); color: #1f2937; }
 .stage-hint { font-size: var(--hf-f-xs); color: #6b7280; margin-top: var(--hf-s-xxs); }
 .stage-arrow { color: #9ca3af; font-size: var(--hf-f-base); }
 .stage-next { font-size: var(--hf-f-xs); color: #6b7280; }

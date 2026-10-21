@@ -96,7 +96,7 @@ const progressPercent = computed(() => Math.round(Math.max(0, Math.min(1, props.
 }
 
 .stat-value {
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: rgba(255, 255, 255, 0.9);
   font-variant-numeric: tabular-nums;
 }

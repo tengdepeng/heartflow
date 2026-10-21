@@ -344,7 +344,7 @@ function formatTimeShort(iso?: string | null): string {
 
 .frag-title {
   font-size: var(--hf-f-sm);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: rgba(255,255,255,0.8);
 }
 

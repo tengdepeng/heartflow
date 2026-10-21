@@ -314,7 +314,7 @@ function openReading(b: Book): void {
 
 .sgp-sec-name {
   font-size: var(--hf-f-sm);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--accent);
   letter-spacing: 1px;
 }
@@ -384,7 +384,7 @@ function openReading(b: Book): void {
   width: 100%;
   height: 100%;
   font-size: var(--hf-f-xl);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: rgba(255, 255, 255, 0.82);
   letter-spacing: 2px;
 }

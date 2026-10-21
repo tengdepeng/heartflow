@@ -239,7 +239,7 @@ function fmt(iso: string): string {
 }
 .hgp-title {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-primary);
   letter-spacing: 0.5px;
 }
@@ -271,7 +271,7 @@ function fmt(iso: string): string {
 .hgp-stat b {
   display: block;
   font-size: var(--hf-f-lg);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--accent);
   line-height: 1.3;
 }
@@ -298,7 +298,7 @@ function fmt(iso: string): string {
 }
 .hgp-block-label {
   font-size: var(--hf-f-xs);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-secondary);
   letter-spacing: 0.5px;
 }
@@ -422,7 +422,7 @@ function fmt(iso: string): string {
 .hgp-tab.is-active {
   background: rgba(var(--accent-rgb), 0.12);
   color: var(--accent);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
 }
 
 .hgp-empty {

@@ -200,7 +200,7 @@ const statsText = computed(() => `累计 ${stats.value.totalHours}h · 最长 ${
   justify-content: space-between;
   margin-bottom: var(--hf-s-xs);
 }
-.fast-title { font-size: var(--hf-f-base); font-weight: 600; }
+.fast-title { font-size: var(--hf-f-base); font-weight: var(--hf-fw-semibold); }
 .fast-hint { font-size: var(--hf-f-xs); color: #c8a24a; }
 .fast-note {
   margin: 0 0 var(--hf-s-md);
@@ -218,7 +218,7 @@ const statsText = computed(() => `累计 ${stats.value.totalHours}h · 最长 ${
 }
 .fast-clock {
   font-size: var(--hf-f-2xl);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   letter-spacing: 0.5px;
 }
 .fast-zone {
@@ -325,7 +325,7 @@ const statsText = computed(() => `累计 ${stats.value.totalHours}h · 最长 ${
   justify-content: space-between;
   margin-bottom: var(--hf-s-sm);
 }
-.fast-block-title { font-size: var(--hf-f-sm); font-weight: 600; }
+.fast-block-title { font-size: var(--hf-f-sm); font-weight: var(--hf-fw-semibold); }
 .fast-block-sub { font-size: var(--hf-f-xs); opacity: 0.55; }
 
 .fast-entry {
@@ -340,7 +340,7 @@ const statsText = computed(() => `累计 ${stats.value.totalHours}h · 最长 ${
   gap: var(--hf-s-sm);
   font-size: var(--hf-f-xs);
 }
-.fast-entry-preset { font-weight: 600; opacity: 0.9; }
+.fast-entry-preset { font-weight: var(--hf-fw-semibold); opacity: 0.9; }
 .fast-entry-date { opacity: 0.6; font-size: var(--hf-f-xs); }
 .fast-entry-hours { opacity: 0.7; font-size: var(--hf-f-xs); white-space: nowrap; }
 .fast-entry-del {

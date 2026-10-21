@@ -132,7 +132,7 @@ const breathHint = '跟随光球：胀大时缓缓吸气，缩小时慢慢呼气
 }
 .scp-title {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-primary, #e8e0d8);
 }
 .scp-sub {
@@ -162,7 +162,7 @@ const breathHint = '跟随光球：胀大时缓缓吸气，缩小时慢慢呼气
 }
 .scp-item-name {
   font-size: var(--hf-f-sm);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-primary, #e8e0d8);
 }
 .scp-item.active .scp-item-name {
@@ -187,7 +187,7 @@ const breathHint = '跟随光球：胀大时缓缓吸气，缩小时慢慢呼气
 }
 .scp-detail-head {
   font-size: var(--hf-f-sm);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-primary, #e8e0d8);
 }
 .scp-section {
@@ -297,7 +297,7 @@ const breathHint = '跟随光球：胀大时缓缓吸气，缩小时慢慢呼气
 }
 .scp-volume-value {
   font-size: var(--hf-f-sm);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: #f0c040;
 }
 .scp-volume-bar {

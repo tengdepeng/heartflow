@@ -229,7 +229,7 @@ function runPredict() {
 
 .bvp-title {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   letter-spacing: 0.03em;
 }
 
@@ -256,7 +256,7 @@ function runPredict() {
 
 .bvp-stat b {
   font-size: var(--hf-f-lg);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
 }
 
 .bvp-stat span {
@@ -283,7 +283,7 @@ function runPredict() {
 
 .bvp-block-label {
   font-size: var(--hf-f-xs);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   opacity: 0.75;
   letter-spacing: 0.04em;
 }
@@ -394,7 +394,7 @@ function runPredict() {
 
 .bvp-prediction-name {
   font-size: var(--hf-f-sm);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
 }
 
 .bvp-prediction-conf {
@@ -438,7 +438,7 @@ function runPredict() {
 
 .bvp-prob-num {
   font-size: var(--hf-f-xs);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   flex-shrink: 0;
   width: 34px;
   text-align: right;
@@ -470,7 +470,7 @@ function runPredict() {
 
 .bvp-state-label {
   font-size: var(--hf-f-xs);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
 }
 
 .bvp-state-prob {
@@ -500,7 +500,7 @@ function runPredict() {
 }
 
 .bvp-factor-name {
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   flex-shrink: 0;
   width: 64px;
 }

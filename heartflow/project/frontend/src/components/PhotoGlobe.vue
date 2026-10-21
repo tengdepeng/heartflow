@@ -237,7 +237,7 @@ function recenter(): void {
 
 .pgb-pin-count {
   font-size: var(--hf-f-micro);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   text-anchor: middle;
   fill: #3a3018;
   pointer-events: none;

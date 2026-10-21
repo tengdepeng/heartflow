@@ -255,7 +255,7 @@ function pct(v: number): string {
 }
 .nhap-empty-title {
   margin: var(--hf-s-sm) 0 var(--hf-s-xs);
-  font-weight: 700;
+  font-weight: var(--hf-fw-bold);
   color: #6b6353;
 }
 .nhap-empty-desc {
@@ -273,7 +273,7 @@ function pct(v: number): string {
 }
 .nhap-badge {
   font-size: var(--hf-f-xs);
-  font-weight: 700;
+  font-weight: var(--hf-fw-bold);
   padding: var(--hf-s-xxs) var(--hf-s-md);
   border-radius: var(--hf-r-md);
 }
@@ -284,7 +284,7 @@ function pct(v: number): string {
 .nhap-badge-critical { background: #c46a5a; color: #fff; }
 .nhap-badge-neutral { background: #e6ddca; color: #6b6353; }
 .nhap-head-title {
-  font-weight: 700;
+  font-weight: var(--hf-fw-bold);
   color: #4a4234;
 }
 .nhap-head-sub {
@@ -315,7 +315,7 @@ function pct(v: number): string {
 }
 .nhap-health-num {
   font-size: var(--hf-f-4xl);
-  font-weight: 800;
+  font-weight: var(--hf-fw-extrabold);
   color: #c49a3a;
 }
 .nhap-health-unit {
@@ -377,7 +377,7 @@ function pct(v: number): string {
 }
 .nhap-block-label {
   font-size: var(--hf-f-xs);
-  font-weight: 700;
+  font-weight: var(--hf-fw-bold);
   color: #8a8170;
   letter-spacing: 0.5px;
 }
@@ -403,7 +403,7 @@ function pct(v: number): string {
 }
 .nhap-stat-num {
   font-size: var(--hf-f-lg);
-  font-weight: 800;
+  font-weight: var(--hf-fw-extrabold);
   color: #4a4234;
 }
 .nhap-stat-label {
@@ -484,13 +484,13 @@ function pct(v: number): string {
 .nhap-attention-title {
   flex: 1;
   color: #4a4234;
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 .nhap-attention-score {
-  font-weight: 800;
+  font-weight: var(--hf-fw-extrabold);
   min-width: 26px;
   text-align: center;
 }

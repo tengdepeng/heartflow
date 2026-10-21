@@ -158,7 +158,7 @@ onMounted(() => {
 .dov-title {
   margin: 0;
   font-size: var(--hf-f-2xl);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   letter-spacing: 4px;
   color: rgba(240, 242, 255, 0.92);
 }
@@ -247,7 +247,7 @@ onMounted(() => {
 }
 .dov-channel {
   font-size: var(--hf-f-sm);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: rgba(240, 242, 255, 0.85);
 }
 .dov-time {

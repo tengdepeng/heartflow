@@ -127,7 +127,7 @@ const termHits = computed(() => {
 }
 .rvt-title {
   font-size: var(--hf-f-base);
-  font-weight: 700;
+  font-weight: var(--hf-fw-bold);
   letter-spacing: 0.04em;
   color: var(--text-strong, #e8e6e1);
 }
@@ -153,7 +153,7 @@ const termHits = computed(() => {
 }
 .rvt-card-t {
   font-size: var(--hf-f-xs);
-  font-weight: 700;
+  font-weight: var(--hf-fw-bold);
   letter-spacing: 0.06em;
   opacity: 0.75;
 }
@@ -173,7 +173,7 @@ const termHits = computed(() => {
 }
 .rvt-stage-count {
   font-size: var(--hf-f-md);
-  font-weight: 700;
+  font-weight: var(--hf-fw-bold);
 }
 .rvt-stage-label {
   font-size: var(--hf-f-xs);
@@ -219,7 +219,7 @@ const termHits = computed(() => {
   color: #d08a7a;
 }
 .rvt-row-vitality {
-  font-weight: 700;
+  font-weight: var(--hf-fw-bold);
   color: #a8b898;
 }
 .rvt-row-vitality--low {

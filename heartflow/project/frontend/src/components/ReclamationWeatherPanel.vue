@@ -165,7 +165,7 @@ function bucketMeta(k: BucketKey) {
 }
 .ufw-title {
   font-size: var(--hf-f-md);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   letter-spacing: 2px;
   color: var(--text-high);
 }
@@ -220,7 +220,7 @@ function bucketMeta(k: BucketKey) {
 .ufw-gauge-num {
   position: relative;
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-high);
 }
 .ufw-gauge-num i {
@@ -322,7 +322,7 @@ function bucketMeta(k: BucketKey) {
 }
 .ufw-pick-rank {
   font-size: var(--hf-f-xs);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-muted);
   width: 16px;
   text-align: center;

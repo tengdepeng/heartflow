@@ -375,7 +375,7 @@ onUnmounted(stopReplay)
 .header-title {
   font-family: var(--font-heading-zh);
   font-size: var(--hf-f-2xl);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-primary, #e8e0d8));
   letter-spacing: 4px;
   margin: 0 0 var(--hf-s-sm);
@@ -415,7 +415,7 @@ onUnmounted(stopReplay)
 
 .stat-value {
   font-size: var(--hf-f-xl);
-  font-weight: 700;
+  font-weight: var(--hf-fw-bold);
   color: var(--accent, #d4a574);
   line-height: 1.2;
   font-variant-numeric: tabular-nums;
@@ -477,7 +477,7 @@ onUnmounted(stopReplay)
   padding: var(--hf-s-sm) var(--hf-s-lg);
   border-radius: var(--hf-r-sm) var(--hf-r-sm) 0 0;
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-muted, rgba(232, 224, 216, 0.44));
   background: transparent;
   transition: all var(--hf-motion-xl) ease;
@@ -617,7 +617,7 @@ onUnmounted(stopReplay)
 
 .import-count-item {
   color: var(--accent, #d4a574);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
 }
 
 /* 回看栏 */
@@ -781,7 +781,7 @@ onUnmounted(stopReplay)
   z-index: calc(var(--hf-z-raised) + 1);
   position: relative;
   padding: 0 var(--hf-s-xl);
-  font-weight: 400;
+  font-weight: var(--hf-fw-regular);
   text-shadow: 0 0 8px rgba(var(--accent-rgb), 0.15);
 }
 

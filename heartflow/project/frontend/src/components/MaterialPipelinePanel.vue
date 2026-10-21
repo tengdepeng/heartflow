@@ -544,7 +544,7 @@ function addTerm(id: string) {
 
 .pl-detail .hint {
   font-size: 0.66rem;
-  font-weight: 400;
+  font-weight: var(--hf-fw-regular);
   color: var(--text-secondary, rgba(232, 224, 216, 0.5));
 }
 
@@ -579,7 +579,7 @@ function addTerm(id: string) {
 .g-term {
   flex: 0 0 34%;
   color: var(--accent, #d4a574);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
 }
 
 .g-def {

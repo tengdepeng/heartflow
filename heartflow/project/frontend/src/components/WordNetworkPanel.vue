@@ -253,7 +253,7 @@ function relationLabel(r: SemanticRelation): string {
 }
 .wnp-title {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-primary, #e8e0d8);
 }
 .wnp-sub {
@@ -277,7 +277,7 @@ function relationLabel(r: SemanticRelation): string {
 }
 .wnp-stat-value {
   font-size: var(--hf-f-md);
-  font-weight: 700;
+  font-weight: var(--hf-fw-bold);
   color: #f0c040;
 }
 .wnp-stat-label {
@@ -295,7 +295,7 @@ function relationLabel(r: SemanticRelation): string {
 }
 .wnp-block-title {
   font-size: var(--hf-f-xs);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-primary, #e8e0d8);
 }
 .wnp-row {
@@ -351,7 +351,7 @@ function relationLabel(r: SemanticRelation): string {
 }
 .wnp-etymology-word {
   font-size: var(--hf-f-lg);
-  font-weight: 700;
+  font-weight: var(--hf-fw-bold);
   color: #f0c040;
 }
 .wnp-etymology-origin {
@@ -418,7 +418,7 @@ function relationLabel(r: SemanticRelation): string {
 .wnp-suggestion-word,
 .wnp-suggest-word {
   font-size: var(--hf-f-sm);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-primary, #e8e0d8);
 }
 .wnp-search-origin,
@@ -475,7 +475,7 @@ function relationLabel(r: SemanticRelation): string {
 }
 .wnp-saved-center {
   font-size: var(--hf-f-sm);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-primary, #e8e0d8);
 }
 .wnp-saved-meta {

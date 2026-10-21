@@ -148,7 +148,7 @@ const heatmapMonthLabel = computed(() => {
 .section-label {
   font-size: var(--hf-f-sm);
   color: var(--text-secondary, rgba(255, 255, 255, 0.55));
-  font-weight: 400;
+  font-weight: var(--hf-fw-regular);
 }
 .section-note {
   font-size: var(--hf-f-xs);
@@ -173,7 +173,7 @@ const heatmapMonthLabel = computed(() => {
 }
 .ls-stat-value {
   font-size: var(--hf-f-xl);
-  font-weight: 300;
+  font-weight: var(--hf-fw-light);
   color: var(--accent, #c8b48c);
   font-variant-numeric: tabular-nums;
 }
@@ -288,7 +288,7 @@ const heatmapMonthLabel = computed(() => {
 }
 .ls-milestone-days {
   font-size: var(--hf-f-xs);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: rgba(255, 255, 255, 0.7);
 }
 .ls-milestone-name {

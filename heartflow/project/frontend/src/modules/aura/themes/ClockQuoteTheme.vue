@@ -53,7 +53,7 @@ const quote = quoteForDate()
   display: flex;
   align-items: baseline;
   gap: var(--hf-s-xs);
-  font-weight: 200;
+  font-weight: var(--hf-fw-thin);
   letter-spacing: 4px;
   text-shadow: 0 0 24px rgba(0, 0, 0, 0.5);
 }
@@ -68,7 +68,7 @@ const quote = quoteForDate()
 }
 .cq__quote {
   font-size: clamp(13px, 2.2vmin, 18px);
-  font-weight: 300;
+  font-weight: var(--hf-fw-light);
   letter-spacing: 3px;
   color: rgba(232, 224, 216, 0.55);
   max-width: 70vw;

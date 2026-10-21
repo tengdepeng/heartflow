@@ -72,7 +72,7 @@ function onClose(e: MouseEvent) {
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   font-family: var(--font-body-zh);
   font-size: var(--hf-f-xs);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   line-height: 1.4;
   cursor: pointer;
   user-select: none;

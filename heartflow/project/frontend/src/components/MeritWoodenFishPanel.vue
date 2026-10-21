@@ -73,7 +73,7 @@ const { merit, today, soundOn, isEmpty, knock, toggleSound } = useMeritWoodenFis
 .mwf-title {
   margin: var(--hf-s-xxs) 0 0;
   font-size: var(--hf-f-md);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: #f6ecd9;
 }
 
@@ -176,7 +176,7 @@ const { merit, today, soundOn, isEmpty, knock, toggleSound } = useMeritWoodenFis
 
 .mwf-stat-num {
   font-size: var(--hf-f-2xl);
-  font-weight: 700;
+  font-weight: var(--hf-fw-bold);
   color: #f6ecd9;
   font-variant-numeric: tabular-nums;
 }

@@ -247,7 +247,7 @@
 
 .craft-title {
   font-size: var(--hf-f-3xl);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   font-family: var(--font-heading-zh);
   letter-spacing: 3px;
   color: var(--text-primary, #e8e0d8);
@@ -279,7 +279,7 @@
   align-items: center;
   gap: var(--hf-s-sm);
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
   margin: 0 0 var(--hf-s-xs);
   letter-spacing: 0.5px;
@@ -328,7 +328,7 @@
 
 .stat-value {
   font-size: var(--hf-f-2xl);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--craft-accent, #b8a080);
   font-variant-numeric: tabular-nums;
   line-height: 1.2;
@@ -524,7 +524,7 @@
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
   letter-spacing: 0.5px;
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   flex-shrink: 0;
 }
 
@@ -550,7 +550,7 @@
 
 .work-name {
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-primary, #e8e0d8);
   margin: 0;
   letter-spacing: 0.3px;
@@ -619,7 +619,7 @@
 
 .evolution-label-value {
   color: var(--craft-accent, #b8a080);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   font-variant-numeric: tabular-nums;
 }
 
@@ -779,7 +779,7 @@
 .wlf-name {
   font-size: var(--hf-f-micro);
   color: var(--lf-color, var(--craft-accent, #b8a080));
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   letter-spacing: 0.5px;
 }
 
@@ -882,7 +882,7 @@
 
 .lf-name {
   font-size: var(--hf-f-sm);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-primary, #e8e0d8);
   letter-spacing: 1px;
   position: relative;
@@ -942,7 +942,7 @@
 
 .modal-title {
   font-size: var(--hf-f-md);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-primary, #e8e0d8);
   margin: 0;
 }
@@ -1289,7 +1289,7 @@
 
 .deco-preset-name {
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-primary, #e8e0d8);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1614,7 +1614,7 @@
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
   letter-spacing: 0.5px;
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   flex-shrink: 0;
 }
 
@@ -1635,7 +1635,7 @@
 
 .wip-name {
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-primary, #e8e0d8);
   margin: 0;
 }
@@ -1675,7 +1675,7 @@
 
 .wip-evolution-label {
   font-size: var(--hf-f-xs);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--craft-accent, #b8a080);
   font-variant-numeric: tabular-nums;
   min-width: 32px;
@@ -1811,7 +1811,7 @@
 
 .et-name {
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-primary, #e8e0d8);
   flex: 1;
   min-width: 0;
@@ -1854,7 +1854,7 @@
 
 .et-evolution-value {
   font-size: var(--hf-f-xs);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   font-variant-numeric: tabular-nums;
   min-width: 32px;
   text-align: right;

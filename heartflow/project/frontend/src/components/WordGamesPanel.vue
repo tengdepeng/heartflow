@@ -202,7 +202,7 @@ const resultRing = computed(() => {
 }
 .wgp-title {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-primary, #e8e0d8);
 }
 .wgp-sub {
@@ -226,7 +226,7 @@ const resultRing = computed(() => {
 }
 .wgp-stat-value {
   font-size: var(--hf-f-md);
-  font-weight: 700;
+  font-weight: var(--hf-fw-bold);
   color: #f0c040;
 }
 .wgp-stat-label {
@@ -316,7 +316,7 @@ const resultRing = computed(() => {
 .wgp-play-type,
 .wgp-done-title {
   font-size: var(--hf-f-sm);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-primary, #e8e0d8);
 }
 .wgp-play-progress,
@@ -327,7 +327,7 @@ const resultRing = computed(() => {
 }
 .wgp-play-question {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-primary, #e8e0d8);
 }
 .wgp-play-options {
@@ -368,7 +368,7 @@ const resultRing = computed(() => {
   align-items: center;
   gap: var(--hf-s-sm);
   font-size: var(--hf-f-xs);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
 }
 .wgp-play-feedback.ok {
   color: #8a9a7a;
@@ -404,7 +404,7 @@ const resultRing = computed(() => {
 .wgp-result-pct {
   position: relative;
   font-size: var(--hf-f-base);
-  font-weight: 700;
+  font-weight: var(--hf-fw-bold);
   color: #f0c040;
   font-variant-numeric: tabular-nums;
 }
@@ -435,7 +435,7 @@ const resultRing = computed(() => {
 }
 .wgp-item-type {
   font-size: var(--hf-f-sm);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-primary, #e8e0d8);
 }
 .wgp-item-score {

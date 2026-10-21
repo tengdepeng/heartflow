@@ -399,7 +399,7 @@ function roomGroups(roomId: string): string[] {
   color: var(--text-primary);
 }
 .dt-scope-icon { font-size: var(--hf-icon-sm); }
-.dt-scope-label { font-size: var(--hf-f-sm, 13px); font-weight: 600; }
+.dt-scope-label { font-size: var(--hf-f-sm, 13px); font-weight: var(--hf-fw-semibold); }
 .dt-scope-hint { font-size: var(--hf-f-xs, 12px); color: var(--text-faint); }
 
 /* ---- 区块 ---- */
@@ -420,7 +420,7 @@ function roomGroups(roomId: string): string[] {
 }
 .dt-block-title {
   font-size: var(--hf-f-md, 16px);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-primary);
   margin: 0;
 }
@@ -448,7 +448,7 @@ function roomGroups(roomId: string): string[] {
   background: var(--accent);
   color: #1a1208;
   border-color: transparent;
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
 }
 .dt-btn-ghost { background: transparent; color: var(--text-medium); }
 
@@ -539,7 +539,7 @@ function roomGroups(roomId: string): string[] {
 .dt-family-title {
   margin: 0;
   font-size: var(--hf-f-xs, 12px);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   letter-spacing: 0.06em;
   color: var(--text-faint);
   text-transform: uppercase;

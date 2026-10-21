@@ -71,7 +71,7 @@ function fmtDate(iso: string): string {
 .dsl-title {
   font-size: var(--hf-f-sm);
   color: var(--text-secondary);
-  font-weight: 400;
+  font-weight: var(--hf-fw-regular);
 }
 .dsl-count {
   font-size: var(--hf-f-micro);

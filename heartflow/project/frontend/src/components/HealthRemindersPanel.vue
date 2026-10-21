@@ -129,7 +129,7 @@ function shortTime(iso: string): string {
   flex: 1; padding: var(--hf-s-sm); text-align: center; background: rgba(255, 255, 255, 0.7);
   border: 1px solid rgba(240, 192, 64, 0.2); border-radius: var(--hf-r-md);
 }
-.hmr-stat-num { display: block; font-size: var(--hf-f-xl); font-weight: 700; color: #b08a2a; }
+.hmr-stat-num { display: block; font-size: var(--hf-f-xl); font-weight: var(--hf-fw-bold); color: #b08a2a; }
 .hmr-stat-label { font-size: var(--hf-f-xs); color: #8a9a7a; }
 .hmr-toolbar { margin: var(--hf-s-sm) 0; }
 .hmr-reset {
@@ -148,7 +148,7 @@ function shortTime(iso: string): string {
 .hmr-item-head { display: flex; align-items: center; gap: var(--hf-s-sm); }
 .hmr-item-icon { font-size: var(--hf-icon-sm); }
 .hmr-item-main { display: flex; align-items: center; gap: var(--hf-s-sm); flex: 1; }
-.hmr-item-title { font-size: var(--hf-f-sm); font-weight: 600; color: #1a1a2e; }
+.hmr-item-title { font-size: var(--hf-f-sm); font-weight: var(--hf-fw-semibold); color: #1a1a2e; }
 .hmr-item-type {
   font-size: var(--hf-f-xs); color: #b08a2a; background: rgba(240, 192, 64, 0.12);
   padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-pill);

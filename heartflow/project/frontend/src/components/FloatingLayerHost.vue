@@ -110,7 +110,7 @@ function onRemove(layer: FloatingLayerState) {
 
 .fl-title {
   font-size: var(--hf-f-sm);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   letter-spacing: 0.02em;
   color: var(--accent, #d4a574);
   white-space: nowrap;

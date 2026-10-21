@@ -137,7 +137,7 @@ function saveClip() {
 }
 .cl-panel-title {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   letter-spacing: 1px;
   color: rgba(240, 242, 255, 0.92);
 }
@@ -234,7 +234,7 @@ function saveClip() {
 }
 .cl-preview-title {
   font-size: var(--hf-f-sm);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: rgba(240, 242, 255, 0.92);
   overflow: hidden;
   text-overflow: ellipsis;

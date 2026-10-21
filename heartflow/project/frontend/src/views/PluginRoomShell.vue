@@ -144,7 +144,7 @@ function go(path: string): void {
 }
 .prs-title {
   font-size: var(--hf-f-3xl);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   letter-spacing: 0.06em;
   color: var(--text-primary, #e8e0d8);
   margin: 0;

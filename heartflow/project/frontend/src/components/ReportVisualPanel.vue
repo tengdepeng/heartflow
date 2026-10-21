@@ -297,7 +297,7 @@ const view = ref('compare')
   color: #d9decf;
 }
 .rv-head { display: flex; gap: var(--hf-s-sm); align-items: baseline; margin-bottom: var(--hf-s-sm); flex-wrap: wrap; }
-.rv-title { font-weight: 600; }
+.rv-title { font-weight: var(--hf-fw-semibold); }
 .rv-sub { font-size: var(--hf-f-xs); color: #8a9a7a; flex: 1; }
 
 .rv-tabs { display: flex; gap: var(--hf-s-xs); margin-bottom: var(--hf-s-md); flex-wrap: wrap; }
@@ -311,7 +311,7 @@ const view = ref('compare')
 
   min-height: var(--hf-ctrl-mini);
 }
-.rv-tab.on { background: #8a9a7a; color: #161a15; border-color: #8a9a7a; font-weight: 600; }
+.rv-tab.on { background: #8a9a7a; color: #161a15; border-color: #8a9a7a; font-weight: var(--hf-fw-semibold); }
 
 .rv-section-hint { font-size: var(--hf-f-xs); color: #6b7563; margin: 0 0 var(--hf-s-sm); }
 
@@ -319,7 +319,7 @@ const view = ref('compare')
 @media (max-width: 639px) { .rv-metrics { grid-template-columns: 1fr; } }
 .rv-metric { background: #161a15; border: 1px solid #2c312b; border-radius: var(--hf-r-sm); padding: var(--hf-s-sm); }
 .rv-metric-label { font-size: var(--hf-f-xs); color: #8a9a7a; display: block; }
-.rv-metric-val { font-size: var(--hf-f-xl); font-weight: 800; display: block; margin: var(--hf-s-xxs) 0 var(--hf-s-xs); }
+.rv-metric-val { font-size: var(--hf-f-xl); font-weight: var(--hf-fw-extrabold); display: block; margin: var(--hf-s-xxs) 0 var(--hf-s-xs); }
 .rv-metric-val.neg { color: #c46a5a; }
 .rv-metric-deltas { display: flex; gap: var(--hf-s-md); font-size: var(--hf-f-xs); }
 .rv-delta.na { color: #6b7563; }
@@ -339,7 +339,7 @@ const view = ref('compare')
 
   min-height: var(--hf-ctrl-mini);
 }
-.rv-kind-btn.on { background: #8a9a7a; color: #161a15; border-color: #8a9a7a; font-weight: 600; }
+.rv-kind-btn.on { background: #8a9a7a; color: #161a15; border-color: #8a9a7a; font-weight: var(--hf-fw-semibold); }
 .rv-kind-total { margin-left: auto; font-size: var(--hf-f-xs); color: #8a9a7a; }
 
 .rv-share-bar { display: flex; height: 14px; border-radius: var(--hf-r-xs); overflow: hidden; margin-bottom: var(--hf-s-md); background: #161a15; }
@@ -350,7 +350,7 @@ const view = ref('compare')
 .rv-share-name { width: 72px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .rv-share-barline { flex: 1; height: 6px; background: #161a15; border-radius: var(--hf-r-hair); overflow: hidden; }
 .rv-share-barline-fill { display: block; height: 100%; }
-.rv-share-amt { width: 84px; text-align: right; font-weight: 600; }
+.rv-share-amt { width: 84px; text-align: right; font-weight: var(--hf-fw-semibold); }
 .rv-share-pct { width: 42px; text-align: right; color: #8a9a7a; }
 
 .rv-line { width: 100%; max-height: 120px; background: #161a15; border-radius: var(--hf-r-sm); }
@@ -365,10 +365,10 @@ const view = ref('compare')
 .rv-rank { display: flex; flex-direction: column; gap: var(--hf-s-xs); }
 .rv-rank-row { display: flex; align-items: center; gap: var(--hf-s-sm); font-size: var(--hf-f-xs); padding: var(--hf-s-xs) var(--hf-s-xs); border-bottom: 1px dashed #2c312b; }
 .rv-rank-no { width: 16px; color: #6b7563; }
-.rv-rank-name { width: 76px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 600; }
+.rv-rank-name { width: 76px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: var(--hf-fw-semibold); }
 .rv-rank-line { flex: 1; height: 7px; background: #161a15; border-radius: var(--hf-r-hair); overflow: hidden; }
 .rv-rank-line-fill { display: block; height: 100%; }
-.rv-rank-amt { width: 92px; text-align: right; font-weight: 600; }
+.rv-rank-amt { width: 92px; text-align: right; font-weight: var(--hf-fw-semibold); }
 .rv-rank-count { width: 52px; text-align: right; color: #8a9a7a; }
 
 .rv-heat-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-sm); }
@@ -381,7 +381,7 @@ const view = ref('compare')
   min-height: var(--hf-ctrl-mini);
 }
 .rv-year-btn:disabled { opacity: 0.4; cursor: not-allowed; }
-.rv-year-val { font-size: var(--hf-f-sm); font-weight: 600; min-width: 64px; text-align: center; }
+.rv-year-val { font-size: var(--hf-f-sm); font-weight: var(--hf-fw-semibold); min-width: 64px; text-align: center; }
 .rv-heat { display: flex; gap: var(--hf-s-sm); }
 .rv-heat-months { display: flex; flex-direction: column-reverse; justify-content: space-around; font-size: var(--hf-f-micro); color: #6b7563; width: 22px; }
 .rv-heat-grid { flex: 1; display: flex; gap: var(--hf-s-xxs); overflow-x: auto; padding-bottom: var(--hf-s-xs); }

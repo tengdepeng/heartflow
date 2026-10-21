@@ -508,7 +508,7 @@ onMounted(() => { /* 图数据在 setup 已计算；如需实时刷新可在此�
 }
 .ag-ov-num {
   font-size: var(--hf-f-xl);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--accent);
 }
 .ag-ov-label {
@@ -691,7 +691,7 @@ onMounted(() => { /* 图数据在 setup 已计算；如需实时刷新可在此�
 .ag-detail-title {
   margin: 0 0 var(--hf-s-xs);
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
 }
 .ag-detail-domain {
   font-size: var(--hf-f-xs);
@@ -740,7 +740,7 @@ onMounted(() => { /* 图数据在 setup 已计算；如需实时刷新可在此�
 }
 .ag-detail-link-type {
   font-size: var(--hf-f-xs);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
 }
 .ag-detail-link-reason {
   font-size: var(--hf-f-xs);

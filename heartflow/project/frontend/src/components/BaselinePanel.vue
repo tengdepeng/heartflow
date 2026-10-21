@@ -160,7 +160,7 @@ const deviations = computed(() =>
   justify-content: space-between;
   margin-bottom: var(--hf-s-xs);
 }
-.bln-title { font-size: var(--hf-f-base); font-weight: 600; }
+.bln-title { font-size: var(--hf-f-base); font-weight: var(--hf-fw-semibold); }
 .bln-hint { font-size: var(--hf-f-xs); color: #c8a24a; }
 .bln-note {
   margin: 0 0 var(--hf-s-md);
@@ -182,7 +182,7 @@ const deviations = computed(() =>
   justify-content: space-between;
   margin-bottom: var(--hf-s-sm);
 }
-.bln-block-title { font-size: var(--hf-f-sm); font-weight: 600; }
+.bln-block-title { font-size: var(--hf-f-sm); font-weight: var(--hf-fw-semibold); }
 .bln-block-sub { font-size: var(--hf-f-xs); opacity: 0.55; }
 
 .bln-row {

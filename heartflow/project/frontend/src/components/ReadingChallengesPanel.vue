@@ -193,7 +193,7 @@ function onRemove(id: string): void {
 
 .rcp-title {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: #e8e0d4;
 }
 
@@ -211,7 +211,7 @@ function onRemove(id: string): void {
 .rcp-block-title {
   margin: 0;
   font-size: var(--hf-f-sm);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: #d8ccb8;
 }
 
@@ -356,7 +356,7 @@ function onRemove(id: string): void {
 
 .rcp-challenge-name {
   font-size: var(--hf-f-sm);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: #e8e0d4;
 }
 

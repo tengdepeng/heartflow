@@ -133,7 +133,7 @@ function healthLabel(level: string): string {
 }
 .gbp-title {
   font-size: var(--hf-f-md);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: #e8e4d8;
 }
 .gbp-badge {

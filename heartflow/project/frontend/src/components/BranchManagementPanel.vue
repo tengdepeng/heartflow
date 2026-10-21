@@ -201,7 +201,7 @@ function fmtDate(iso: string) {
 
 .bmp-title {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   letter-spacing: 0.03em;
 }
 
@@ -228,7 +228,7 @@ function fmtDate(iso: string) {
 
 .bmp-stat b {
   font-size: var(--hf-f-lg);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
 }
 
 .bmp-stat span {
@@ -255,7 +255,7 @@ function fmtDate(iso: string) {
 
 .bmp-block-label {
   font-size: var(--hf-f-xs);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   opacity: 0.75;
   letter-spacing: 0.04em;
 }
@@ -374,7 +374,7 @@ function fmtDate(iso: string) {
 .bmp-cp-label,
 .bmp-snap-label {
   font-size: var(--hf-f-sm);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
 }
 
 .bmp-branch-meta,

@@ -1079,12 +1079,12 @@ function pct(n: number): number {
   color: var(--text-secondary);
   letter-spacing: 1.5px;
   margin: 0 0 var(--hf-s-md);
-  font-weight: 300;
+  font-weight: var(--hf-fw-light);
 }
 .header-title {
   font-family: var(--font-heading-zh);
   font-size: var(--hf-f-3xl);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   letter-spacing: 4px;
   color: var(--text-high);
   margin: 0 0 var(--hf-s-2xl);
@@ -1110,7 +1110,7 @@ function pct(n: number): number {
 .stat-item:last-child { border-right: none; }
 .stat-value {
   font-size: var(--hf-f-xl);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-high);
   line-height: 1.2;
 }
@@ -1256,7 +1256,7 @@ function pct(n: number): number {
   justify-content: space-between;
   margin-bottom: var(--hf-s-sm);
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-secondary);
 }
 .btn-add-sm {
@@ -1459,7 +1459,7 @@ function pct(n: number): number {
   font-size: var(--hf-f-sm);
   color: var(--text-secondary);
   margin-bottom: var(--hf-s-sm);
-  font-weight: 400;
+  font-weight: var(--hf-fw-regular);
 }
 .career-steps { display: flex; gap: var(--hf-s-xs); flex-wrap: wrap; }
 .career-step {
@@ -1552,7 +1552,7 @@ function pct(n: number): number {
 .modal-card h3 {
   font-size: var(--hf-f-md);
   color: var(--text-high);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
 }
 .form-input {
   padding: var(--hf-s-sm);
@@ -1611,7 +1611,7 @@ function pct(n: number): number {
   color: var(--bg-primary);
   font-family: inherit;
   cursor: pointer;
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   transition: background var(--hf-motion-md);
 }
 .btn-save:hover { background: #c49560; }
@@ -1699,7 +1699,7 @@ function pct(n: number): number {
 .old-dreams-title {
   font-size: var(--hf-f-sm);
   color: var(--text-secondary);
-  font-weight: 400;
+  font-weight: var(--hf-fw-regular);
 }
 .old-dreams-count {
   font-size: var(--hf-f-xs);
@@ -1826,7 +1826,7 @@ function pct(n: number): number {
 .section-label {
   font-size: var(--hf-f-sm);
   color: var(--text-secondary);
-  font-weight: 400;
+  font-weight: var(--hf-fw-regular);
 }
 .section-count {
   font-size: var(--hf-f-xs);
@@ -1901,7 +1901,7 @@ function pct(n: number): number {
 .plan-card-title {
   font-size: var(--hf-f-base);
   color: var(--text-high);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
 }
 .plan-card-progress {
   font-size: var(--hf-f-xs);
@@ -2141,7 +2141,7 @@ function pct(n: number): number {
 }
 .mr-label {
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-high);
   letter-spacing: 0.5px;
 }

@@ -85,7 +85,7 @@ withDefaults(
 .hf-card__header {
   padding: var(--spacing-md) var(--spacing-lg) 0;
   font-family: var(--font-heading-zh);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-primary);
 }
 .hf-card__body {

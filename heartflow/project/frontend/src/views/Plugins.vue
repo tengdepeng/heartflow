@@ -328,7 +328,7 @@ function uninstall(id: string) {
 .pl-overview-num {
   display: block;
   font-size: var(--hf-f-3xl);
-  font-weight: 700;
+  font-weight: var(--hf-fw-bold);
   color: var(--accent);
   line-height: 1.2;
 }
@@ -351,7 +351,7 @@ function uninstall(id: string) {
 
 .pl-section-title {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-primary);
   margin: 0 0 var(--hf-s-md) 0;
   padding-bottom: var(--hf-s-sm);
@@ -424,7 +424,7 @@ function uninstall(id: string) {
 
 .pl-plugin-name {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-primary);
   margin-bottom: var(--hf-s-xxs);
   display: flex;
@@ -435,14 +435,14 @@ function uninstall(id: string) {
 .pl-plugin-version {
   font-size: var(--hf-f-xs);
   color: rgba(232, 221, 208, 0.35);
-  font-weight: 400;
+  font-weight: var(--hf-fw-regular);
 }
 
 .tier-badge {
   font-size: var(--hf-f-micro);
   padding: var(--hf-s-xxs) var(--hf-s-xs);
   border-radius: var(--hf-r-xs);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
 }
 
 .tier-badge.tier-community {

@@ -147,7 +147,7 @@ function removePlan(planId: string) {
 
 .tdp-title {
   font-size: var(--hf-f-md);
-  font-weight: 700;
+  font-weight: var(--hf-fw-bold);
 }
 
 .tdp-sub {
@@ -157,7 +157,7 @@ function removePlan(planId: string) {
 
 .tdp-badge {
   font-size: var(--hf-f-xs);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   padding: var(--hf-s-xs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
   background: rgba(138, 154, 122, 0.22);
@@ -172,7 +172,7 @@ function removePlan(planId: string) {
 
 .tdp-block-title {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   margin-bottom: var(--hf-s-xs);
 }
 
@@ -234,7 +234,7 @@ function removePlan(planId: string) {
 
 .tdp-intent-chip {
   font-size: var(--hf-f-xs);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
   background: rgba(138, 154, 122, 0.22);
@@ -325,7 +325,7 @@ function removePlan(planId: string) {
 }
 
 .tdp-card-task {
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   font-size: var(--hf-f-sm);
   flex: 1;
 }

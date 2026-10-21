@@ -272,7 +272,7 @@ function bestOf(analysisId: string) {
 }
 .ssp-head { display: flex; align-items: center; justify-content: space-between; gap: var(--hf-s-md); flex-wrap: wrap; margin-bottom: var(--hf-s-md); }
 .ssp-head-left { display: flex; flex-direction: column; gap: var(--hf-s-xxs); }
-.ssp-title { font-size: var(--hf-f-md); font-weight: 700; color: var(--text, #f0d9a8); }
+.ssp-title { font-size: var(--hf-f-md); font-weight: var(--hf-fw-bold); color: var(--text, #f0d9a8); }
 .ssp-sub { font-size: var(--hf-f-xs); opacity: 0.72; }
 .ssp-badge {
   padding: var(--hf-s-xxs) var(--hf-s-md); border-radius: var(--hf-r-pill);
@@ -323,7 +323,7 @@ function bestOf(analysisId: string) {
 }
 .ssp-card-head { display: flex; align-items: center; justify-content: space-between; gap: var(--hf-s-sm); }
 .ssp-card-main { display: flex; flex-direction: column; gap: var(--hf-s-xxs); min-width: 0; }
-.ssp-card-title { font-size: var(--hf-f-sm); font-weight: 600; color: #f0d9a8; }
+.ssp-card-title { font-size: var(--hf-f-sm); font-weight: var(--hf-fw-semibold); color: #f0d9a8; }
 .ssp-card-branch { font-size: var(--hf-f-xs); color: #8a9a7a; }
 .ssp-card-desc { font-size: var(--hf-f-xs); color: #e0d4ba; line-height: 1.6; margin: var(--hf-s-xs) 0 0; }
 
@@ -357,10 +357,10 @@ function bestOf(analysisId: string) {
   padding: var(--hf-s-sm) var(--hf-s-xs); border-radius: var(--hf-r-md);
   border: 1px solid rgba(195, 159, 106, 0.22); background: rgba(195, 159, 106, 0.06);
 }
-.ssp-stat-num { font-size: var(--hf-f-xl); font-weight: 700; color: #f0d9a8; }
+.ssp-stat-num { font-size: var(--hf-f-xl); font-weight: var(--hf-fw-bold); color: #f0d9a8; }
 .ssp-stat-label { font-size: var(--hf-f-xs); color: #8a9a7a; }
 .ssp-block { border: 1px solid rgba(195, 159, 106, 0.22); border-radius: var(--hf-r-md); padding: var(--hf-s-sm) var(--hf-s-md); background: rgba(195, 159, 106, 0.06); }
-.ssp-block-title { font-size: var(--hf-f-xs); font-weight: 700; color: #d9c390; margin-bottom: var(--hf-s-xs); }
+.ssp-block-title { font-size: var(--hf-f-xs); font-weight: var(--hf-fw-bold); color: #d9c390; margin-bottom: var(--hf-s-xs); }
 .ssp-row { display: flex; align-items: center; justify-content: space-between; padding: var(--hf-s-xxs) 0; font-size: var(--hf-f-xs); border-bottom: 1px dashed rgba(195, 159, 106, 0.12); }
 .ssp-row-label { color: #e8ddc8; }
 .ssp-row-count { color: #8a8a80; }

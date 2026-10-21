@@ -649,7 +649,7 @@ onUnmounted(() => document.removeEventListener('click', onDocClick, true))
 
 /* 添加 */
 .bar-add-wrap { position: relative; }
-.bar-add .bar-add-icon { font-size: var(--hf-icon-md); font-weight: 300; }
+.bar-add .bar-add-icon { font-size: var(--hf-icon-md); font-weight: var(--hf-fw-light); }
 .bar-add.is-on {
   color: #f0d6b8;
   border-color: rgba(212, 165, 116, 0.45);

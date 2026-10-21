@@ -119,7 +119,7 @@ const emptyText = computed(() =>
   justify-content: space-between;
   margin-bottom: var(--hf-s-xs);
 }
-.bf-title { font-size: var(--hf-f-base); font-weight: 600; }
+.bf-title { font-size: var(--hf-f-base); font-weight: var(--hf-fw-semibold); }
 .bf-hint { font-size: var(--hf-f-xs); color: #c8a24a; }
 .bf-note {
   margin: 0 0 var(--hf-s-md);
@@ -140,7 +140,7 @@ const emptyText = computed(() =>
   justify-content: space-between;
   margin-bottom: var(--hf-s-sm);
 }
-.bf-block-title { font-size: var(--hf-f-sm); font-weight: 600; }
+.bf-block-title { font-size: var(--hf-f-sm); font-weight: var(--hf-fw-semibold); }
 .bf-block-sub { font-size: var(--hf-f-xs); opacity: 0.55; }
 
 .bf-row {

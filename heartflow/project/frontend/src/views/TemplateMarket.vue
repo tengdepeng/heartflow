@@ -563,7 +563,7 @@ function handleImport(event: Event) {
 
 .tm-overview-number {
   font-size: var(--hf-f-lg);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--accent);
   line-height: 1.2;
 }
@@ -586,7 +586,7 @@ function handleImport(event: Event) {
 
 .tm-section-title {
   font-size: var(--hf-f-md);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-primary);
   margin: 0 0 var(--hf-s-lg);
   padding-bottom: var(--hf-s-sm);
@@ -628,7 +628,7 @@ function handleImport(event: Event) {
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-xs);
   font-size: var(--hf-f-xs);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
 }
 
 .tm-type-badge--room {
@@ -648,7 +648,7 @@ function handleImport(event: Event) {
 
 .tm-template-name {
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: #f0e8de;
   margin: 0;
 }

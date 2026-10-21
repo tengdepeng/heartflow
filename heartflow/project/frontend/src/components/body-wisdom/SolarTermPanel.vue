@@ -152,7 +152,7 @@ function fmtDate(iso: string): string {
 }
 .stp-title {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text, #e8ece4);
 }
 .stp-sub {
@@ -169,7 +169,7 @@ function fmtDate(iso: string): string {
 }
 .stp-block-label {
   font-size: var(--hf-f-xs);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--accent, #d4a574);
 }
 .stp-current {

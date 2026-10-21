@@ -176,7 +176,7 @@ function removeScene() {
 }
 .se-section { margin-bottom: var(--hf-s-2xl); }
 .se-section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--hf-s-sm); }
-.se-section-title { font-size: var(--hf-f-base); font-weight: 500; color: rgba(var(--text-primary-rgb), 0.8); margin: 0; }
+.se-section-title { font-size: var(--hf-f-base); font-weight: var(--hf-fw-medium); color: rgba(var(--text-primary-rgb), 0.8); margin: 0; }
 /* 已迁共享 EmptyState */
 .se-scene-list { display: flex; flex-direction: column; gap: var(--hf-s-sm); }
 .se-scene-card { padding: var(--hf-s-md); border-radius: var(--hf-r-md); background: var(--card-bg); border: 1px solid rgba(var(--accent-rgb), 0.08); border-left: 3px solid rgba(var(--accent-rgb), 0.3); cursor: pointer; transition: all var(--hf-motion-md); }
@@ -184,7 +184,7 @@ function removeScene() {
 .se-scene-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 .se-scene-card.active { background: rgba(var(--accent-rgb), 0.08); }
 .se-scene-header { display: flex; align-items: center; gap: var(--hf-s-sm); }
-.se-scene-name { font-size: var(--hf-f-base); font-weight: 500; color: rgba(var(--text-primary-rgb), 0.8); flex: 1; }
+.se-scene-name { font-size: var(--hf-f-base); font-weight: var(--hf-fw-medium); color: rgba(var(--text-primary-rgb), 0.8); flex: 1; }
 .se-scene-color { width: 14px; height: 14px; border-radius: 50%; flex-shrink: 0; }
 .se-scene-desc { font-size: var(--hf-f-xs); color: var(--text-low); margin: var(--hf-s-xs) 0 0; }
 .se-edit-form { display: flex; flex-direction: column; gap: var(--hf-s-md); }

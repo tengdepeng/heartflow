@@ -343,7 +343,7 @@ function particleStyle(i: number) {
 
 .bead-time {
   font-size: var(--hf-f-6xl);
-  font-weight: 300;
+  font-weight: var(--hf-fw-light);
   letter-spacing: 4px;
   font-variant-numeric: tabular-nums;
   font-family: var(--font-body-zh, system-ui, -apple-system, sans-serif);

@@ -278,7 +278,7 @@ function formatTime(ts: string): string {
 }
 .sop-title {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text, #e8ece4);
 }
 .sop-sub {
@@ -321,7 +321,7 @@ function formatTime(ts: string): string {
 }
 .sop-stat-value {
   font-size: var(--hf-f-lg);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--accent, #d4a574);
 }
 .sop-stat-label {
@@ -330,7 +330,7 @@ function formatTime(ts: string): string {
 }
 .sop-subtitle {
   font-size: var(--hf-f-xs);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--accent, #d4a574);
   margin: var(--hf-s-xs) 0 0;
 }

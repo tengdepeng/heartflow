@@ -823,7 +823,7 @@ function analyzeWriting() {
 .wm-title {
   text-align: center;
   font-size: var(--hf-f-2xl);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   letter-spacing: 6px;
   color: var(--accent);
   margin-bottom: var(--hf-s-2xl);
@@ -897,7 +897,7 @@ section h3 {
   border: 1px solid rgba(var(--accent-rgb), 0.08);
 }
 .wm-star-word {
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   transition: all var(--hf-motion-md);
   cursor: default;
   color: var(--accent);
@@ -1020,7 +1020,7 @@ section h3 {
 }
 .wm-divider h2 {
   font-size: var(--hf-f-lg);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   opacity: 0.8;
   letter-spacing: 1px;
   color: var(--accent);
@@ -1098,7 +1098,7 @@ section h3 {
 .rr-word {
   font-size: var(--hf-f-sm);
   color: var(--text);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   min-width: 56px;
 }
 .rr-def {
@@ -1144,7 +1144,7 @@ section h3 {
 .wm-stat-value {
   display: block;
   font-size: var(--hf-f-xl);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--accent);
   line-height: 1.3;
 }
@@ -1253,7 +1253,7 @@ section h3 {
 }
 .group-label {
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   flex: 1;
   color: var(--text-primary);
 }
@@ -1310,7 +1310,7 @@ section h3 {
 }
 .card-word {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-primary);
 }
 .fav-badge {
@@ -1447,7 +1447,7 @@ section h3 {
 .wm-tab.active {
   background: rgba(var(--accent-rgb), 0.12);
   color: var(--accent);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
 }
 
 /* 细屏下 Tab 允许换行，避免文字挤压溢出 */
@@ -1480,7 +1480,7 @@ section h3 {
   background: var(--card-bg);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
   font-size: var(--hf-f-sm);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--accent);
 }
 .wm-assoc-node.node-seed {
@@ -1493,7 +1493,7 @@ section h3 {
 .node-type {
   font-size: var(--hf-f-micro);
   opacity: 0.5;
-  font-weight: 400;
+  font-weight: var(--hf-fw-regular);
 }
 .wm-assoc-edges {
   display: flex;
@@ -1513,7 +1513,7 @@ section h3 {
 }
 .edge-source, .edge-target {
   color: var(--accent);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
 }
 .edge-arrow {
   opacity: 0.3;
@@ -1543,7 +1543,7 @@ section h3 {
 }
 .cluster-center {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--accent);
   display: block;
   margin-bottom: var(--hf-s-xxs);
@@ -1588,7 +1588,7 @@ section h3 {
 .tpl-name {
   display: block;
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--accent);
   margin-bottom: var(--hf-s-xs);
 }
@@ -1656,7 +1656,7 @@ section h3 {
 }
 .score-number {
   font-size: var(--hf-f-xl);
-  font-weight: 700;
+  font-weight: var(--hf-fw-bold);
   color: var(--accent);
   line-height: 1;
 }
@@ -1721,7 +1721,7 @@ section h3 {
   border-left: 2px solid #64b4ff;
 }
 .sug-type {
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--accent);
   white-space: nowrap;
 }
@@ -1756,7 +1756,7 @@ section h3 {
 .profile-value {
   display: block;
   font-size: var(--hf-f-md);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--accent);
 }
 .wm-profile-tags {

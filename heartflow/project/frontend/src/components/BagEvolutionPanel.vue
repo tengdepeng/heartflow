@@ -236,7 +236,7 @@ function evolve(p: EvolutionPath) {
 }
 .bep-title {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-primary, #e8e0d8);
 }
 .bep-sub {
@@ -254,7 +254,7 @@ function evolve(p: EvolutionPath) {
 }
 .bep-block-title {
   font-size: var(--hf-f-xs);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-primary, #e8e0d8);
 }
 .bep-row {
@@ -322,7 +322,7 @@ function evolve(p: EvolutionPath) {
 }
 .bep-stat-value {
   font-size: var(--hf-f-md);
-  font-weight: 700;
+  font-weight: var(--hf-fw-bold);
   color: #f0c040;
 }
 .bep-stat-label {
@@ -381,7 +381,7 @@ function evolve(p: EvolutionPath) {
 }
 .bep-avail-name {
   font-size: var(--hf-f-sm);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-primary, #e8e0d8);
 }
 .bep-avail-stage {
@@ -419,7 +419,7 @@ function evolve(p: EvolutionPath) {
 }
 .bep-path-name {
   font-size: var(--hf-f-sm);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-primary, #e8e0d8);
 }
 .bep-path-meta {
@@ -504,7 +504,7 @@ function evolve(p: EvolutionPath) {
 }
 .bep-can-evolve-badge {
   font-size: var(--hf-f-xs);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: #8a9a7a;
 }
 .bep-cannot-evolve {

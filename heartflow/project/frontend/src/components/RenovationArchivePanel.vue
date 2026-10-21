@@ -176,7 +176,7 @@ function formatTime(ts: string): string {
 
 .rnp-title {
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-high);
   letter-spacing: 0.02em;
 }
@@ -223,7 +223,7 @@ function formatTime(ts: string): string {
 .rnp-block-title {
   margin: 0;
   font-size: var(--hf-f-xs);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-secondary);
   letter-spacing: 0.03em;
 }
@@ -254,7 +254,7 @@ function formatTime(ts: string): string {
 
 .rnp-health-score b {
   font-size: var(--hf-f-2xl);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: #f0c040;
   line-height: 1;
 }
@@ -425,7 +425,7 @@ function formatTime(ts: string): string {
 
 .rnp-insight-text b {
   font-size: var(--hf-f-xs);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-high);
 }
 

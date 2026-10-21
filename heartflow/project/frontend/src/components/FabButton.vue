@@ -45,7 +45,7 @@ const emit = defineEmits<{ (e: 'click'): void }>()
   background: linear-gradient(135deg, var(--accent), var(--amber-600));
   color: #1a1208;
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   cursor: pointer;
   box-shadow: var(--shadow-glow), 0 6px 20px rgba(0, 0, 0, 0.35);
   transition:

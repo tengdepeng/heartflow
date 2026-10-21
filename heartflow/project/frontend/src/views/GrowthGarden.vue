@@ -458,7 +458,7 @@ function importAll(e: Event) {
 .gw-stat-item:last-child { border-right: none; }
 .gw-stat-value {
   font-size: var(--hf-f-xl);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-high);
   line-height: 1.2;
 }
@@ -480,7 +480,7 @@ function importAll(e: Event) {
 }
 .gw section h3 {
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--accent);
   margin-bottom: var(--hf-s-md);
   letter-spacing: 0.5px;
@@ -576,7 +576,7 @@ function importAll(e: Event) {
 .gw-plant.stage-growing { border-left-color: #34d399; }
 .gw-plant-head { display: flex; align-items: center; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-sm); }
 .gw-plant-emoji { font-size: var(--hf-icon-sm); }
-.gw-plant-name { font-size: var(--hf-f-base); font-weight: 500; color: var(--text-high); }
+.gw-plant-name { font-size: var(--hf-f-base); font-weight: var(--hf-fw-medium); color: var(--text-high); }
 .gw-plant-domain { font-size: var(--hf-f-xs); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-xs); background: rgba(var(--accent-rgb), 0.08); }
 .gw-plant-status { margin-left: auto; font-size: var(--hf-f-xs); color: var(--text-secondary); }
 
@@ -670,7 +670,7 @@ function importAll(e: Event) {
 .gw-habit-bar { height: 100%; border-radius: var(--hf-r-xs); background: var(--accent); transition: width var(--hf-motion-xl); }
 .gw-habit-name { font-size: var(--hf-f-sm); color: var(--text-high); min-width: 80px;
 }
-.gw-habit-streak { font-size: var(--hf-f-xs); font-weight: 600; color: var(--accent); min-width: 30px;
+.gw-habit-streak { font-size: var(--hf-f-xs); font-weight: var(--hf-fw-semibold); color: var(--accent); min-width: 30px;
 }
 
 /* ---- 罗盘 ---- */

@@ -258,7 +258,7 @@ function typeLabel(t: string): string {
 }
 .kgp-title {
   font-size: var(--hf-f-md);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-primary, #e8e0d8);
   letter-spacing: 0.02em;
 }
@@ -301,7 +301,7 @@ function typeLabel(t: string): string {
 }
 .kgp-stat-num {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: #f0c040;
 }
 .kgp-stat-label {
@@ -318,7 +318,7 @@ function typeLabel(t: string): string {
 .kgp-card-t {
   display: block;
   font-size: var(--hf-f-xs);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-primary, #e8e0d8);
   margin-bottom: var(--hf-s-sm);
 }

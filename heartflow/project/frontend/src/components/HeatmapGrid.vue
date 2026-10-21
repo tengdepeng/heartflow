@@ -110,7 +110,7 @@ function getHeatColor(intensity: number, hasData: boolean): string {
 
 .heatmap-title {
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-primary);
 }
 

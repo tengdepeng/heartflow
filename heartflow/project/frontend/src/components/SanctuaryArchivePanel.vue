@@ -130,7 +130,7 @@ function fmtDate(iso: string): string {
 }
 .sanp-title {
   font-size: var(--hf-f-md);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   letter-spacing: 2px;
   color: #ecd5c2;
 }
@@ -170,7 +170,7 @@ function fmtDate(iso: string): string {
 }
 .sanp-card-t {
   font-size: var(--hf-f-xs);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: rgba(196, 138, 90, 0.7);
   letter-spacing: 1px;
 }
@@ -199,7 +199,7 @@ function fmtDate(iso: string): string {
 }
 .sanp-ov-cell b {
   font-size: var(--hf-f-lg);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: #ecd5c2;
   line-height: 1.1;
 }
@@ -228,7 +228,7 @@ function fmtDate(iso: string): string {
 }
 .sanp-rit-cell b {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: #ecd5c2;
   line-height: 1.1;
   text-align: center;
@@ -248,7 +248,7 @@ function fmtDate(iso: string): string {
 }
 .sanp-score {
   font-size: var(--hf-f-4xl);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: #ecd5c2;
   line-height: 1;
 }

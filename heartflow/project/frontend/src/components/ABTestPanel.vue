@@ -368,7 +368,7 @@ function formatTime(ts: string): string {
 }
 .abp-title {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-primary, #e8e0d8);
 }
 .abp-sub {
@@ -412,7 +412,7 @@ function formatTime(ts: string): string {
 }
 .abp-stat-value {
   font-size: var(--hf-f-lg);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: #f0c040;
 }
 .abp-stat-label {
@@ -470,7 +470,7 @@ function formatTime(ts: string): string {
 .abp-report-name {
   flex: 1;
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-primary, #e8e0d8);
 }
 .abp-exp-status,
@@ -592,7 +592,7 @@ function formatTime(ts: string): string {
 .abp-variant-name {
   flex: 1;
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-primary, #e8e0d8);
 }
 .abp-winner {

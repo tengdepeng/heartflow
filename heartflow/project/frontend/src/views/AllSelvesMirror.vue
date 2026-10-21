@@ -445,7 +445,7 @@ onMounted(() => { loadTalks() })
 
 .asm-overview-num {
   font-size: var(--hf-f-lg);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--accent);
   line-height: 1.2;
 }
@@ -699,7 +699,7 @@ onMounted(() => { loadTalks() })
 .asm-stat-value {
   display: block;
   font-size: var(--hf-f-xl);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--accent);
 }
 
@@ -714,7 +714,7 @@ section h3 {
   position: relative;
   z-index: var(--hf-z-raised);
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   opacity: 0.7;
   margin-bottom: var(--hf-s-sm);
 }

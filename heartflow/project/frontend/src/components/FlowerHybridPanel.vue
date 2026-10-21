@@ -171,7 +171,7 @@ function shortTime(iso: string): string {
 }
 .cbp-title {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-primary, #e8e0d8);
 }
 .cbp-sub {
@@ -229,7 +229,7 @@ function shortTime(iso: string): string {
 }
 .cbp-stat-value {
   font-size: var(--hf-f-md);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: #f0c040;
 }
 .cbp-stat-label {
@@ -259,7 +259,7 @@ function shortTime(iso: string): string {
 .cbp-result-line {
   display: block;
   font-size: var(--hf-f-sm);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-primary, #e8e0d8);
 }
 .cbp-result-meta {
@@ -293,7 +293,7 @@ function shortTime(iso: string): string {
 .cbp-recipe-name {
   display: block;
   font-size: var(--hf-f-sm);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-primary, #e8e0d8);
 }
 .cbp-recipe-desc {

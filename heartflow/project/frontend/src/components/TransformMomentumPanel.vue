@@ -139,7 +139,7 @@ function levelLabel(level: string): string {
 }
 .tmp-title {
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   letter-spacing: 1px;
   color: rgba(232, 213, 192, 0.85);
 }
@@ -172,7 +172,7 @@ function levelLabel(level: string): string {
 .tmp-card-t {
   display: block;
   font-size: var(--hf-f-xs);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   letter-spacing: 1px;
   color: rgba(var(--accent-rgb), 0.45);
   margin-bottom: var(--hf-s-sm);
@@ -187,7 +187,7 @@ function levelLabel(level: string): string {
 }
 .tmp-score {
   font-size: var(--hf-f-6xl);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   line-height: 1;
   color: var(--accent);
 }
@@ -223,7 +223,7 @@ function levelLabel(level: string): string {
 }
 .tmp-cad-cell b {
   font-size: var(--hf-f-lg);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-primary);
 }
 
@@ -264,7 +264,7 @@ function levelLabel(level: string): string {
   width: 60px;
   text-align: right;
   font-size: var(--hf-f-xs);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: rgba(232, 213, 192, 0.6);
 }
 

@@ -130,7 +130,7 @@ function formatTime(iso: string): string {
 }
 
 .rin-head { display: flex; align-items: flex-start; gap: var(--hf-s-sm); flex-wrap: wrap; }
-.rin-title { font-size: var(--hf-f-md); font-weight: 500; color: rgba(var(--text-primary-rgb), 0.85); letter-spacing: 1px; }
+.rin-title { font-size: var(--hf-f-md); font-weight: var(--hf-fw-medium); color: rgba(var(--text-primary-rgb), 0.85); letter-spacing: 1px; }
 .rin-sub { font-size: var(--hf-f-xs); color: rgba(var(--accent-rgb), 0.4); letter-spacing: 0.5px; }
 
 /* 录入 */

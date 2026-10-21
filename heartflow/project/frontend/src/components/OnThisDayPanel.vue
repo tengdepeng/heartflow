@@ -159,7 +159,7 @@ function rollRandom(): void {
 
 .otd-head { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-md); }
 .otd-kicker { font-size: var(--hf-f-xs); letter-spacing: 0.14em; color: rgba(var(--accent-rgb), 0.5); }
-.otd-title { margin: var(--hf-s-xxs) 0 0; font-size: var(--hf-f-base); font-weight: 500; color: var(--accent); letter-spacing: 1px; }
+.otd-title { margin: var(--hf-s-xxs) 0 0; font-size: var(--hf-f-base); font-weight: var(--hf-fw-medium); color: var(--accent); letter-spacing: 1px; }
 .otd-date { font-size: var(--hf-f-xs); color: rgba(var(--accent-rgb), 0.55); font-variant-numeric: tabular-nums; }
 
 .otd-controls { display: flex; flex-wrap: wrap; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-sm); }

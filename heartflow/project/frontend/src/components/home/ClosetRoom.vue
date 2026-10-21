@@ -450,7 +450,7 @@ function addMemory() {
   font-size: var(--hf-f-base);
   letter-spacing: 4px;
   color: var(--text-primary, #e8e0d8);
-  font-weight: 400;
+  font-weight: var(--hf-fw-regular);
 }
 
 .title-sub {
@@ -480,7 +480,7 @@ function addMemory() {
 
 .summary-item b {
   color: var(--accent, #d4a574);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   font-variant-numeric: tabular-nums;
 }
 
@@ -668,7 +668,7 @@ function addMemory() {
 
 .detail-title {
   font-size: var(--hf-f-base);
-  font-weight: 400;
+  font-weight: var(--hf-fw-regular);
   color: var(--text-primary, #e8e0d8);
   margin: 0 0 var(--hf-s-sm);
   line-height: 1.4;
@@ -838,7 +838,7 @@ function addMemory() {
 
 .form-title {
   font-size: var(--hf-f-base);
-  font-weight: 400;
+  font-weight: var(--hf-fw-regular);
   color: var(--text-primary, #e8e0d8);
   margin: 0 0 var(--hf-s-lg);
   letter-spacing: 1px;

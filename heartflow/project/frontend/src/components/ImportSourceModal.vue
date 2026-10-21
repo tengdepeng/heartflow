@@ -99,7 +99,7 @@ function handleImport() {
 
 .ism-title {
   font-size: var(--hf-f-lg);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-high);
   margin: 0;
   letter-spacing: 2px;
@@ -143,7 +143,7 @@ function handleImport() {
 .ism-type-label {
   font-size: var(--hf-f-sm);
   color: var(--text-bright);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
 }
 
 .ism-type-desc {

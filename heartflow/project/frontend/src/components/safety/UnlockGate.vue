@@ -139,7 +139,7 @@ async function useDevice() {
 .unlock-title {
   margin: 0;
   font-size: var(--hf-f-lg);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: rgba(245, 232, 210, 0.9);
 }
 

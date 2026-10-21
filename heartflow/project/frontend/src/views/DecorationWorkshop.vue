@@ -385,7 +385,7 @@ function navTo(path: string) {
 
 .overview-num {
   font-size: var(--hf-f-lg);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--accent);
   line-height: 1.2;
 }
@@ -411,7 +411,7 @@ function navTo(path: string) {
   color: rgba(var(--accent-rgb), 0.5);
   letter-spacing: 2px;
   margin-bottom: var(--hf-s-md);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
 }
 
 .section-label-icon {
@@ -465,7 +465,7 @@ function navTo(path: string) {
 
 .tool-name {
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: rgba(var(--accent-rgb), 0.8);
   margin-bottom: var(--hf-s-xxs);
 }

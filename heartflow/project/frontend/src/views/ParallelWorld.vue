@@ -682,7 +682,7 @@ onMounted(() => { pw.load(); loadCapsules(); loadDreams(); parallelWorld.load() 
 .pw-branch-stat-num {
   display: block;
   font-size: var(--hf-f-xl);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--accent);
   line-height: 1.2;
 }
@@ -690,7 +690,7 @@ onMounted(() => { pw.load(); loadCapsules(); loadDreams(); parallelWorld.load() 
 .pw-branch-stat-name {
   display: block;
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--accent);
   line-height: 1.3;
 }
@@ -717,7 +717,7 @@ onMounted(() => { pw.load(); loadCapsules(); loadDreams(); parallelWorld.load() 
 .pw-overview-num {
   display: block;
   font-size: var(--hf-f-3xl);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--accent);
   line-height: 1.15;
 }
@@ -739,7 +739,7 @@ section {
 
 .pw-section-title {
   font-size: var(--hf-f-md);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--accent);
   margin: 0 0 var(--hf-s-xs);
   letter-spacing: 2px;
@@ -989,7 +989,7 @@ section {
 
 .pw-fork-path-text {
   color: var(--text-primary);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
 }
 
 .pw-fork-path.unchosen .pw-fork-path-text {
@@ -1226,7 +1226,7 @@ section {
 
 .pw-capsule-title {
   font-size: var(--hf-f-sm);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-primary);
   display: block;
   line-height: 1.4;
@@ -1326,7 +1326,7 @@ section {
 
 .pw-self-name {
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-primary);
   display: block;
   margin-bottom: var(--hf-s-xxs);
@@ -1426,7 +1426,7 @@ section {
 
 .pw-dream-title {
   font-size: var(--hf-f-sm);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-primary);
   display: block;
   margin-bottom: var(--hf-s-xxs);

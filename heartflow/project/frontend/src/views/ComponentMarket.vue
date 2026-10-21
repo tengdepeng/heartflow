@@ -424,7 +424,7 @@ function saveConfig() {
 }
 .cm-overview-value {
   font-size: var(--hf-f-2xl);
-  font-weight: 300;
+  font-weight: var(--hf-fw-light);
   color: var(--accent, #d4a574);
   line-height: 1.2;
   margin-bottom: var(--hf-s-xs);
@@ -518,7 +518,7 @@ function saveConfig() {
 }
 .cm-card-name {
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-primary);
   margin: 0;
 }
@@ -608,7 +608,7 @@ function saveConfig() {
 }
 .cm-modal-title {
   font-size: var(--hf-f-lg);
-  font-weight: 400;
+  font-weight: var(--hf-fw-regular);
   color: var(--text-primary);
   margin: 0 0 var(--hf-s-2xl);
   letter-spacing: 1px;

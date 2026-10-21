@@ -231,7 +231,7 @@ function pct(v: number): string {
   flex: 1;
 }
 .hpp-name {
-  font-weight: 700;
+  font-weight: var(--hf-fw-bold);
   color: #4a4234;
 }
 .hpp-sub {
@@ -245,11 +245,11 @@ function pct(v: number): string {
 }
 .hpp-score-num {
   font-size: var(--hf-f-3xl);
-  font-weight: 800;
+  font-weight: var(--hf-fw-extrabold);
 }
 .hpp-score-grade {
   font-size: var(--hf-f-xs);
-  font-weight: 700;
+  font-weight: var(--hf-fw-bold);
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-sm);
 }
@@ -282,7 +282,7 @@ function pct(v: number): string {
   color: #6b6353;
 }
 .hpp-dim-value {
-  font-weight: 700;
+  font-weight: var(--hf-fw-bold);
   color: #4a4234;
 }
 .hpp-dim-bar {
@@ -341,7 +341,7 @@ function pct(v: number): string {
   flex: 1;
 }
 .hpp-card-title {
-  font-weight: 700;
+  font-weight: var(--hf-fw-bold);
   color: #4a4234;
 }
 .hpp-card-diff {
@@ -349,7 +349,7 @@ function pct(v: number): string {
 }
 .hpp-risk {
   font-size: var(--hf-f-xs);
-  font-weight: 700;
+  font-weight: var(--hf-fw-bold);
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-md);
 }
@@ -365,7 +365,7 @@ function pct(v: number): string {
 }
 .hpp-block-label {
   font-size: var(--hf-f-xs);
-  font-weight: 700;
+  font-weight: var(--hf-fw-bold);
   color: #8a8170;
   letter-spacing: 0.5px;
 }
@@ -379,13 +379,13 @@ function pct(v: number): string {
 .hpp-streak-cur,
 .hpp-rate-cur {
   font-size: var(--hf-f-xl);
-  font-weight: 800;
+  font-weight: var(--hf-fw-extrabold);
   color: #4a4234;
 }
 .hpp-streak-pred,
 .hpp-rate-pred {
   font-size: var(--hf-f-md);
-  font-weight: 700;
+  font-weight: var(--hf-fw-bold);
   color: #6b9fc4;
 }
 .hpp-arrow {
@@ -393,7 +393,7 @@ function pct(v: number): string {
 }
 small {
   font-size: var(--hf-f-micro);
-  font-weight: 400;
+  font-weight: var(--hf-fw-regular);
   color: #8a8170;
 }
 .hpp-streak-meta,
@@ -426,12 +426,12 @@ small {
   font-size: var(--hf-f-xs);
 }
 .hpp-warn-score {
-  font-weight: 700;
+  font-weight: var(--hf-fw-bold);
   color: #c46a5a;
 }
 .hpp-warn-urgency {
   font-size: var(--hf-f-xs);
-  font-weight: 700;
+  font-weight: var(--hf-fw-bold);
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-sm);
 }
@@ -496,7 +496,7 @@ small {
 }
 .hpp-trend-dir {
   width: 64px;
-  font-weight: 700;
+  font-weight: var(--hf-fw-bold);
 }
 .dir-improving { color: #4c8a5a; }
 .dir-declining { color: #c46a5a; }
@@ -521,7 +521,7 @@ small {
   background: #f7f4ec;
 }
 .hpp-turning-type {
-  font-weight: 700;
+  font-weight: var(--hf-fw-bold);
   color: #4a4234;
 }
 .hpp-turning-desc {
@@ -529,7 +529,7 @@ small {
   color: #6b6353;
 }
 .hpp-turning-prob {
-  font-weight: 700;
+  font-weight: var(--hf-fw-bold);
   color: #6b9fc4;
 }
 </style>

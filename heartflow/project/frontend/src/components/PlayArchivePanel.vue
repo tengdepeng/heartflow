@@ -182,7 +182,7 @@ function pctOf(part: number, full: number): number {
 .pap-title {
   font-family: var(--font-serif, Georgia, 'Songti SC', serif);
   font-size: var(--hf-f-md);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-primary, #e8e0d8);
 }
 
@@ -220,7 +220,7 @@ function pctOf(part: number, full: number): number {
 
 .pap-block-title {
   font-size: var(--hf-f-sm);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
   margin-bottom: var(--hf-s-sm);
 }
@@ -256,13 +256,13 @@ function pctOf(part: number, full: number): number {
 
 .pap-cell-num {
   font-size: var(--hf-f-lg);
-  font-weight: 700;
+  font-weight: var(--hf-fw-bold);
   color: var(--text-primary, #e8e0d8);
 }
 
 .pap-cell-num small {
   font-size: var(--hf-f-xs);
-  font-weight: 400;
+  font-weight: var(--hf-fw-regular);
   opacity: 0.65;
   margin-left: var(--hf-s-xxs);
 }
@@ -382,7 +382,7 @@ function pctOf(part: number, full: number): number {
 
 .pap-health-num {
   font-size: var(--hf-f-4xl);
-  font-weight: 700;
+  font-weight: var(--hf-fw-bold);
   color: #f0c040;
   line-height: 1;
 }

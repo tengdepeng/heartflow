@@ -180,7 +180,7 @@ function triggerCheckin() {
 
 .panel-title {
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: rgba(var(--text-primary-rgb), 0.75);
   margin: 0 0 var(--hf-s-xs);
 }
@@ -266,7 +266,7 @@ function triggerCheckin() {
   border-radius: var(--hf-r-md);
   border: 1px solid;
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   font-family: inherit;
   cursor: pointer;
   transition: all var(--hf-motion-md);

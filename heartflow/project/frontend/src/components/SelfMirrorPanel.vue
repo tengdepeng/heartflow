@@ -97,7 +97,7 @@ function distPct(count: number): number {
 
 .sm-panel-title {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   letter-spacing: 1px;
   color: rgba(240, 242, 255, 0.92);
 }
@@ -120,7 +120,7 @@ function distPct(count: number): number {
 
 .sm-block-label {
   font-size: var(--hf-f-xs);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   letter-spacing: 1px;
   color: var(--text-medium);
 }
@@ -150,7 +150,7 @@ function distPct(count: number): number {
   align-items: center;
   justify-content: center;
   font-size: var(--hf-f-lg);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: rgba(240, 242, 255, 0.92);
 }
 
@@ -163,7 +163,7 @@ function distPct(count: number): number {
 
 .sm-balance-label {
   font-size: var(--hf-f-sm);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
 }
 
 .sm-balance-suggest {

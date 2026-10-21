@@ -89,7 +89,7 @@ const isDirty = computed(() => unref(layout.isDirty) ?? false)
 .vip-title {
   margin: 0;
   font-size: var(--hf-f-md);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--hf-text);
 }
 .vip-sub {
@@ -114,7 +114,7 @@ const isDirty = computed(() => unref(layout.isDirty) ?? false)
 .vip-section-title {
   margin: 0;
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--hf-text);
 }
 .vip-stats {

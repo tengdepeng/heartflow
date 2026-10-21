@@ -425,7 +425,7 @@ watch(() => records.value.length, () => regenerate())
   align-items: center;
   gap: var(--hf-s-xs);
   font-size: var(--hf-f-sm);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
   margin: 0 0 var(--hf-s-sm);
 }
@@ -433,7 +433,7 @@ watch(() => records.value.length, () => regenerate())
   font-style: normal;
   color: var(--text-muted, rgba(232, 224, 216, 0.44));
   font-size: var(--hf-f-xs);
-  font-weight: 400;
+  font-weight: var(--hf-fw-regular);
 }
 .gnp-block-title--sm {
   margin-top: var(--hf-s-md);
@@ -475,7 +475,7 @@ watch(() => records.value.length, () => regenerate())
   align-self: flex-start;
   color: #1b1712;
   font-size: var(--hf-f-xs);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-badge);
   white-space: nowrap;
@@ -507,7 +507,7 @@ watch(() => records.value.length, () => regenerate())
 .gnp-milestone {
   color: #f0c040;
   font-size: var(--hf-f-xs);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
 }
 
 .gnp-diary-item {

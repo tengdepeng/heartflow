@@ -296,7 +296,7 @@ function clear() {
 
 .nl-create__title {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: #e8e6f0;
 }
 
@@ -374,7 +374,7 @@ function clear() {
   background: linear-gradient(135deg, #6b9fc4, #a07c8c);
   color: #fff;
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   cursor: pointer;
   transition: opacity calc(var(--hf-motion-md) - 20ms) ease, transform calc(var(--hf-motion-sm) - 30ms) ease;
 }

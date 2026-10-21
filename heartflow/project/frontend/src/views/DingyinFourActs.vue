@@ -276,7 +276,7 @@ onMounted(() => {
 }
 .dfa-summary-value {
   font-size: var(--hf-f-md);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: rgba(220, 200, 180, 0.8);
   letter-spacing: 1px;
 }
@@ -412,7 +412,7 @@ onMounted(() => {
 }
 .dingyin-act-title {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: rgba(220, 200, 180, 0.88);
   margin: 0 0 var(--hf-s-xs);
   letter-spacing: 1px;

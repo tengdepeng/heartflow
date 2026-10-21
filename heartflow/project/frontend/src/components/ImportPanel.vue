@@ -108,7 +108,7 @@ function confirm(): void {
   color: #d9decf;
 }
 .imp-head { display: flex; gap: var(--hf-s-sm); align-items: baseline; margin-bottom: var(--hf-s-sm); flex-wrap: wrap; }
-.imp-title { font-weight: 600; }
+.imp-title { font-weight: var(--hf-fw-semibold); }
 .imp-sub { font-size: var(--hf-f-xs); color: #8a9a7a; flex: 1; }
 
 .imp-controls { display: flex; align-items: center; gap: var(--hf-s-sm); flex-wrap: wrap; margin-bottom: var(--hf-s-sm); }
@@ -118,7 +118,7 @@ function confirm(): void {
   border-radius: var(--hf-r-sm);
   padding: var(--hf-s-sm) var(--hf-s-md);
   cursor: pointer;
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   font-size: var(--hf-f-sm);
 }
 .imp-file input { display: none; }
@@ -139,6 +139,6 @@ function confirm(): void {
 .imp-meta { color: #6b7563; font-size: var(--hf-f-xs); }
 
 .imp-actions { display: flex; gap: var(--hf-s-sm); }
-.imp-btn { background: #8a9a7a; color: #171a15; border: none; border-radius: var(--hf-r-sm); padding: var(--hf-s-xs) var(--hf-s-md); cursor: pointer; font-weight: 600; font-size: var(--hf-f-xs); }
+.imp-btn { background: #8a9a7a; color: #171a15; border: none; border-radius: var(--hf-r-sm); padding: var(--hf-s-xs) var(--hf-s-md); cursor: pointer; font-weight: var(--hf-fw-semibold); font-size: var(--hf-f-xs); }
 .imp-btn--ghost { background: transparent; border: 1px solid #374136; color: #b7c0a8; }
 </style>

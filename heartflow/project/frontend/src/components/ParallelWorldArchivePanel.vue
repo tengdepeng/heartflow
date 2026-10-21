@@ -170,14 +170,14 @@ const healthDims: { key: 'breadth' | 'depth' | 'continuity'; label: string }[] =
 }
 .pwap-head { display: flex; align-items: center; justify-content: space-between; gap: var(--hf-s-md); flex-wrap: wrap; margin-bottom: var(--hf-s-md); }
 .pwap-head-left { display: flex; flex-direction: column; gap: var(--hf-s-xxs); }
-.pwap-title { font-size: var(--hf-f-md); font-weight: 700; color: var(--text, #f0d9a8); }
+.pwap-title { font-size: var(--hf-f-md); font-weight: var(--hf-fw-bold); color: var(--text, #f0d9a8); }
 .pwap-sub { font-size: var(--hf-f-xs); opacity: 0.72; }
 .pwap-health {
   display: flex; align-items: center; gap: var(--hf-s-sm);
   padding: var(--hf-s-xs) var(--hf-s-md); border-radius: var(--hf-r-pill);
   background: rgba(138, 154, 122, 0.16); border: 1px solid rgba(138, 154, 122, 0.4);
 }
-.pwap-health-num { font-size: var(--hf-f-lg); font-weight: 700; color: #cfe0b0; }
+.pwap-health-num { font-size: var(--hf-f-lg); font-weight: var(--hf-fw-bold); color: #cfe0b0; }
 .pwap-health-label { font-size: var(--hf-f-xs); color: #a9c08a; white-space: nowrap; }
 .pwap-empty { font-size: var(--hf-f-sm); color: #a6a096; line-height: 1.7; }
 
@@ -187,7 +187,7 @@ const healthDims: { key: 'breadth' | 'depth' | 'continuity'; label: string }[] =
   padding: var(--hf-s-sm) var(--hf-s-xs); border-radius: var(--hf-r-md);
   border: 1px solid rgba(195, 159, 106, 0.22); background: rgba(195, 159, 106, 0.06);
 }
-.pwap-stat-num { font-size: var(--hf-f-xl); font-weight: 700; color: #f0d9a8; }
+.pwap-stat-num { font-size: var(--hf-f-xl); font-weight: var(--hf-fw-bold); color: #f0d9a8; }
 .pwap-stat-label { font-size: var(--hf-f-xs); color: #8a9a7a; }
 
 .pwap-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-sm); }
@@ -195,7 +195,7 @@ const healthDims: { key: 'breadth' | 'depth' | 'continuity'; label: string }[] =
   border: 1px solid rgba(195, 159, 106, 0.22); border-radius: var(--hf-r-md); padding: var(--hf-s-sm) var(--hf-s-md);
   background: rgba(195, 159, 106, 0.06);
 }
-.pwap-block-title { font-size: var(--hf-f-xs); font-weight: 700; color: #d9c390; margin-bottom: var(--hf-s-xs); }
+.pwap-block-title { font-size: var(--hf-f-xs); font-weight: var(--hf-fw-bold); color: #d9c390; margin-bottom: var(--hf-s-xs); }
 .pwap-row { display: flex; align-items: center; gap: var(--hf-s-sm); padding: var(--hf-s-xxs) 0; font-size: var(--hf-f-xs); }
 .pwap-row-label { color: #e8ddc8; white-space: nowrap; width: 64px; }
 .pwap-row-bar { flex: 1; height: 6px; border-radius: var(--hf-r-pill); background: rgba(195, 159, 106, 0.12); overflow: hidden; }
@@ -204,7 +204,7 @@ const healthDims: { key: 'breadth' | 'depth' | 'continuity'; label: string }[] =
 
 .pwap-rhythm { display: grid; grid-template-columns: 1fr 1fr; gap: var(--hf-s-xs); }
 .pwap-rhythm-item { display: flex; flex-direction: column; align-items: center; gap: var(--hf-s-xxs); padding: var(--hf-s-xs); border-radius: var(--hf-r-sm); background: rgba(195, 159, 106, 0.05); }
-.pwap-rhythm-num { font-size: var(--hf-f-md); font-weight: 700; color: #f0d9a8; }
+.pwap-rhythm-num { font-size: var(--hf-f-md); font-weight: var(--hf-fw-bold); color: #f0d9a8; }
 .pwap-rhythm-label { font-size: var(--hf-f-micro); color: #8a8a80; text-align: center; }
 
 .pwap-depth { display: flex; align-items: center; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-sm); }
@@ -214,7 +214,7 @@ const healthDims: { key: 'breadth' | 'depth' | 'continuity'; label: string }[] =
 .pwap-dims { display: flex; flex-direction: column; gap: var(--hf-s-xs); }
 .pwap-dim-head { display: flex; justify-content: space-between; font-size: var(--hf-f-xs); margin-bottom: var(--hf-s-xxs); }
 .pwap-dim-label { color: #e8ddc8; }
-.pwap-dim-value { color: #f0d9a8; font-weight: 600; }
+.pwap-dim-value { color: #f0d9a8; font-weight: var(--hf-fw-semibold); }
 .pwap-dim-bar { height: 6px; border-radius: var(--hf-r-pill); background: rgba(195, 159, 106, 0.12); overflow: hidden; }
 .pwap-dim-fill { height: 100%; border-radius: var(--hf-r-pill); background: linear-gradient(90deg, #c4956a, #8a9a7a); }
 

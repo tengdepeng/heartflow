@@ -158,7 +158,7 @@ defineExpose({
   color: var(--text-muted, rgba(255, 255, 255, 0.45));
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   white-space: nowrap;
 }
 .breath-phase-label.idle-label {

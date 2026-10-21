@@ -224,7 +224,7 @@ onMounted(() => {
 .msr-section-title {
   margin: 0 0 var(--hf-s-md);
   font-size: var(--hf-f-sm);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   letter-spacing: 2px;
   color: var(--text-medium);
   text-align: center;
@@ -258,7 +258,7 @@ onMounted(() => {
 }
 .msr-climate-room {
   font-size: var(--hf-f-xs);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: rgba(var(--accent-rgb), 0.7);
   flex-shrink: 0;
 }

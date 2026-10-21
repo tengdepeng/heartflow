@@ -422,7 +422,7 @@ onMounted(async () => {
 .trad-title {
   margin: 0;
   font-size: var(--hf-f-xl);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   letter-spacing: 0.04em;
 }
 
@@ -449,7 +449,7 @@ onMounted(async () => {
 
 .trad-stat b {
   font-size: var(--hf-f-md);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   opacity: 1;
 }
 
@@ -593,7 +593,7 @@ onMounted(async () => {
 .trad-card-title {
   margin: 0;
   font-size: var(--hf-f-md);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
 }
 
 .trad-badge {

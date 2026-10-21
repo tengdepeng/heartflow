@@ -330,7 +330,7 @@ function tagStyle(tag: string) {
 
 .record-duration {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--accent-cyan);
   min-width: 60px;
 }
@@ -340,7 +340,7 @@ function tagStyle(tag: string) {
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-md);
   border: 1px solid;
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
 }
 
 .record-note {

@@ -156,7 +156,7 @@ function priorityLabel(p: string) {
 }
 .rhp-panel-title {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   letter-spacing: 1px;
   color: rgba(240, 242, 255, 0.92);
 }
@@ -182,7 +182,7 @@ function priorityLabel(p: string) {
 }
 .rhp-block-label {
   font-size: var(--hf-f-xs);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   letter-spacing: 1px;
   color: var(--text-medium);
 }
@@ -322,7 +322,7 @@ function priorityLabel(p: string) {
   justify-content: space-between;
   gap: var(--hf-s-sm);
 }
-.rhp-insight-title { font-size: var(--hf-f-xs); font-weight: 600; color: rgba(240, 242, 255, 0.9); }
+.rhp-insight-title { font-size: var(--hf-f-xs); font-weight: var(--hf-fw-semibold); color: rgba(240, 242, 255, 0.9); }
 .rhp-insight-pri {
   font-size: var(--hf-f-micro);
   padding: var(--hf-s-xxs) var(--hf-s-sm);

@@ -186,7 +186,7 @@ function pct(v: number): string {
 }
 .cap-title {
   font-size: var(--hf-f-md);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-primary, #e8e0d8);
   letter-spacing: 0.02em;
 }
@@ -213,7 +213,7 @@ function pct(v: number): string {
 }
 .cap-block-title {
   font-size: var(--hf-f-sm);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
   margin-bottom: var(--hf-s-sm);
   letter-spacing: 0.06em;
@@ -239,12 +239,12 @@ function pct(v: number): string {
 }
 .cap-cell-num {
   font-size: var(--hf-f-lg);
-  font-weight: 700;
+  font-weight: var(--hf-fw-bold);
   color: var(--text-primary, #e8e0d8);
 }
 .cap-cell-num small {
   font-size: var(--hf-f-xs);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
 }
 .cap-cell-label {
@@ -314,7 +314,7 @@ function pct(v: number): string {
 }
 .cap-health-num {
   font-size: var(--hf-f-4xl);
-  font-weight: 700;
+  font-weight: var(--hf-fw-bold);
   color: var(--accent-warm, #f0c040);
   line-height: 1;
 }

@@ -235,7 +235,7 @@ onMounted(() => {
 
 .ahp-title {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: #e8e0d4;
 }
 
@@ -253,7 +253,7 @@ onMounted(() => {
 .ahp-block-title {
   margin: 0;
   font-size: var(--hf-f-sm);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: #d8ccb8;
 }
 
@@ -392,7 +392,7 @@ onMounted(() => {
 
 .ahp-ann-title {
   font-size: var(--hf-f-sm);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: #e8e0d4;
 }
 
@@ -468,13 +468,13 @@ onMounted(() => {
 
 .ahp-health-name {
   font-size: var(--hf-f-sm);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: #e8e0d4;
 }
 
 .ahp-health-score {
   font-size: var(--hf-f-md);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
 }
 
 .ahp-health-level {

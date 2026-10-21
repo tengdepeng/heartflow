@@ -307,7 +307,7 @@ section {
 }
 section h3 {
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-secondary);
   margin-bottom: var(--hf-s-sm);
 }
@@ -333,7 +333,7 @@ section h3 {
 .stat-num {
   display: block;
   font-size: var(--hf-f-xl);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--accent);
 }
 .stat-label {
@@ -492,7 +492,7 @@ section h3 {
 }
 .dream-header strong {
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-high);
 }
 .dream-mood {

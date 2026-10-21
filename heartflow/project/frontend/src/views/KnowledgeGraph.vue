@@ -134,7 +134,7 @@ const viewBox = computed(() => {
 .kg-title {
   font-size: var(--hf-f-base);
   margin: 0;
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
 }
 .kg-actions {
   display: flex;

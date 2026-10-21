@@ -79,7 +79,7 @@ function onChip(entry: { route: string }) {
 .fs-title {
   margin: 0 0 var(--hf-s-xs);
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--hf-primary);
 }
 .fs-hint {
@@ -134,7 +134,7 @@ function onChip(entry: { route: string }) {
 }
 .fs-direct-text {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--hf-primary);
 }
 .fs-btn--direct {

@@ -773,7 +773,7 @@ watch(() => [hall.books.value.length, hall.sessions.value.length], emitReadingSi
 
 .overview-num {
   font-size: var(--hf-f-lg);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--accent);
   line-height: 1.2;
 }
@@ -1167,7 +1167,7 @@ watch(() => [hall.books.value.length, hall.sessions.value.length], emitReadingSi
 .review-num {
   display: block;
   font-size: var(--hf-f-2xl);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--accent);
   margin-bottom: var(--hf-s-xs);
   line-height: 1.2;
@@ -1186,7 +1186,7 @@ watch(() => [hall.books.value.length, hall.sessions.value.length], emitReadingSi
 
 .rh-insights-title {
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--accent);
   margin: 0 0 var(--hf-s-sm);
   letter-spacing: 1px;

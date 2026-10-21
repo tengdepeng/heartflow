@@ -131,7 +131,7 @@ function bundleRange(b: { messages: { ts: string }[] }): string {
 }
 .lt-panel-title {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: #dce4f0;
 }
 .lt-panel-sub {
@@ -160,7 +160,7 @@ function bundleRange(b: { messages: { ts: string }[] }): string {
 .lt-stat-num {
   display: block;
   font-size: var(--hf-f-lg);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: #dce4f0;
 }
 .lt-stat-label {
@@ -235,7 +235,7 @@ function bundleRange(b: { messages: { ts: string }[] }): string {
 }
 .lt-bundle-name {
   font-size: var(--hf-f-sm);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: #9fc4e8;
 }
 .lt-bundle-meta {

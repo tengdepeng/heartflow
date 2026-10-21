@@ -299,7 +299,7 @@ function toggleLog(id: string) {
 .auth-block { margin-bottom: var(--hf-s-md); }
 .auth-block-title {
   font-size: var(--hf-f-xs);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-secondary);
   margin-bottom: var(--hf-s-sm);
   letter-spacing: 1px;
@@ -378,8 +378,8 @@ function toggleLog(id: string) {
   background: rgba(var(--bg-card-rgb), 0.5);
   font-size: var(--hf-f-xs);
 }
-.pi-rarity { font-size: var(--hf-f-micro); font-weight: 600; flex-shrink: 0; }
-.pi-name { font-weight: 500; flex-shrink: 0; }
+.pi-rarity { font-size: var(--hf-f-micro); font-weight: var(--hf-fw-semibold); flex-shrink: 0; }
+.pi-name { font-weight: var(--hf-fw-medium); flex-shrink: 0; }
 .pi-content { color: var(--text-secondary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .preview-empty, .log-empty {
   text-align: center;

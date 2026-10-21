@@ -172,7 +172,7 @@ function review(cardId: string, q: Sm2Quality) {
 }
 .fc-panel-title {
   font-size: var(--hf-f-md);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: #e8e4d8;
 }
 .fc-panel-sub {
@@ -204,7 +204,7 @@ function review(cardId: string, q: Sm2Quality) {
 }
 .fc-stat-num {
   font-size: var(--hf-f-xl);
-  font-weight: 700;
+  font-weight: var(--hf-fw-bold);
   color: #c9d6b8;
 }
 .fc-stat-label {
@@ -268,7 +268,7 @@ function review(cardId: string, q: Sm2Quality) {
 }
 .fc-card-front {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: #e8e4d8;
 }
 .fc-card-back {

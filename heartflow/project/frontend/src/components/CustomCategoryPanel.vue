@@ -187,7 +187,7 @@ function cancelEdit(): void {
   color: #d9decf;
 }
 .ccp-head { display: flex; gap: var(--hf-s-sm); align-items: baseline; margin-bottom: var(--hf-s-sm); flex-wrap: wrap; }
-.ccp-title { font-weight: 600; }
+.ccp-title { font-weight: var(--hf-fw-semibold); }
 .ccp-sub { font-size: var(--hf-f-xs); color: #8a9a7a; flex: 1; }
 
 .ccp-tabs { display: flex; gap: var(--hf-s-xs); margin-bottom: var(--hf-s-sm); }
@@ -195,7 +195,7 @@ function cancelEdit(): void {
   background: transparent; border: 1px solid #374136; color: #b7c0a8;
   border-radius: var(--hf-r-sm); padding: var(--hf-s-xs) var(--hf-s-md); cursor: pointer; font-size: var(--hf-f-xs);
 }
-.ccp-tab.active { background: #8a9a7a; color: #171a15; border-color: #8a9a7a; font-weight: 600; }
+.ccp-tab.active { background: #8a9a7a; color: #171a15; border-color: #8a9a7a; font-weight: var(--hf-fw-semibold); }
 
 .ccp-list { display: flex; flex-direction: column; gap: var(--hf-s-xs); margin-bottom: var(--hf-s-md); }
 .ccp-row {
@@ -204,7 +204,7 @@ function cancelEdit(): void {
 }
 .ccp-swatch { width: 10px; height: 10px; border-radius: var(--hf-r-hair); flex-shrink: 0; }
 .ccp-icon { flex-shrink: 0; }
-.ccp-name { font-weight: 600; }
+.ccp-name { font-weight: var(--hf-fw-semibold); }
 .ccp-parent { color: #6b7563; font-size: var(--hf-f-xs); }
 .ccp-badge {
   font-size: var(--hf-f-micro); color: #8a9a7a; border: 1px solid #374136;
@@ -216,7 +216,7 @@ function cancelEdit(): void {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-   background: #8a9a7a; color: #171a15; border: none; border-radius: var(--hf-r-sm); padding: var(--hf-s-xs) var(--hf-s-sm); cursor: pointer; font-weight: 600; font-size: var(--hf-f-xs); 
+   background: #8a9a7a; color: #171a15; border: none; border-radius: var(--hf-r-sm); padding: var(--hf-s-xs) var(--hf-s-sm); cursor: pointer; font-weight: var(--hf-fw-semibold); font-size: var(--hf-f-xs); 
   min-height: var(--hf-ctrl-mini);
 }
 .ccp-btn--ghost { background: transparent; border: 1px solid #374136; color: #b7c0a8; margin-left: auto; }
@@ -227,7 +227,7 @@ function cancelEdit(): void {
 .ccp-del:disabled { opacity: 0.3; cursor: not-allowed; }
 
 .ccp-edit { background: #1a1e18; border: 1px solid #3a443a; border-radius: var(--hf-r-md); padding: var(--hf-s-sm); margin-bottom: var(--hf-s-md); }
-.ccp-edit-h { font-size: var(--hf-f-xs); color: #f0c040; font-weight: 600; margin-bottom: var(--hf-s-sm); }
+.ccp-edit-h { font-size: var(--hf-f-xs); color: #f0c040; font-weight: var(--hf-fw-semibold); margin-bottom: var(--hf-s-sm); }
 .ccp-edit-actions { display: flex; justify-content: flex-end; gap: var(--hf-s-sm); margin-top: var(--hf-s-sm); }
 
 .ccp-form { border-top: 1px solid #2c312b; padding-top: var(--hf-s-sm); }

@@ -106,7 +106,7 @@ function fmtDate(iso: string): string {
 <style scoped>
 .en-panel { background: #20241f; border: 1px solid #333a33; border-radius: var(--hf-r-md); padding: var(--hf-s-md); margin-top: var(--hf-s-md); color: #d9decf; }
 .en-head { display: flex; gap: var(--hf-s-sm); align-items: baseline; margin-bottom: var(--hf-s-sm); flex-wrap: wrap; }
-.en-title { font-weight: 600; }
+.en-title { font-weight: var(--hf-fw-semibold); }
 .en-sub { font-size: var(--hf-f-xs); color: #8a9a7a; flex: 1; min-width: 120px; }
 
 .en-desc { font-size: var(--hf-f-xs); color: #b7c0a8; line-height: 1.6; margin: 0 0 var(--hf-s-sm); }
@@ -115,13 +115,13 @@ function fmtDate(iso: string): string {
 .en-row { display: flex; gap: var(--hf-s-sm); align-items: center; flex-wrap: wrap; }
 .en-input { flex: 1; min-width: 100px; background: #101310; border: 1px solid #374136; border-radius: var(--hf-r-sm); color: #d9decf; padding: var(--hf-s-xs) var(--hf-s-sm); font-size: var(--hf-f-xs); font-family: inherit; }
 .en-label { flex: 0 1 180px; }
-.en-btn { background: #8a9a7a; color: #171a15; border: none; border-radius: var(--hf-r-sm); padding: var(--hf-s-xs) var(--hf-s-md); font-weight: 600; font-size: var(--hf-f-xs); cursor: pointer; white-space: nowrap; font-family: inherit; }
+.en-btn { background: #8a9a7a; color: #171a15; border: none; border-radius: var(--hf-r-sm); padding: var(--hf-s-xs) var(--hf-s-md); font-weight: var(--hf-fw-semibold); font-size: var(--hf-f-xs); cursor: pointer; white-space: nowrap; font-family: inherit; }
 .en-btn:disabled { opacity: 0.4; cursor: not-allowed; }
 .en-err { font-size: var(--hf-f-xs); color: #c46a5a; margin: 0; }
 .en-ok { font-size: var(--hf-f-xs); color: #8aca70; margin: 0; }
 
 .en-status { background: #161a15; border-radius: var(--hf-r-md); padding: var(--hf-s-sm); margin-bottom: var(--hf-s-sm); display: flex; flex-direction: column; gap: var(--hf-s-xxs); }
-.en-status-t { font-size: var(--hf-f-xs); font-weight: 600; color: #e8c060; }
+.en-status-t { font-size: var(--hf-f-xs); font-weight: var(--hf-fw-semibold); color: #e8c060; }
 .en-status-meta { font-size: var(--hf-f-xs); color: #b7c0a8; }
 .en-status-enc { font-size: var(--hf-f-xs); color: #6b7563; }
 

@@ -283,7 +283,7 @@ function diffText(d: VersionDiff): string {
 .vhp-title {
   margin: 0;
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--accent);
   letter-spacing: 1px;
 }
@@ -319,7 +319,7 @@ function diffText(d: VersionDiff): string {
 .vhp-stat-num {
   display: block;
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: #8a9a7a;
 }
 
@@ -409,7 +409,7 @@ function diffText(d: VersionDiff): string {
 
 .vhp-version-num {
   font-size: var(--hf-f-sm);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: #d9a441;
 }
 
@@ -496,7 +496,7 @@ function diffText(d: VersionDiff): string {
   flex-shrink: 0;
   width: 12px;
   text-align: center;
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
 }
 
 .vhp-diff--added .vhp-diff-marker { color: #8a9a7a; }

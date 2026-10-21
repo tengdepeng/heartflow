@@ -172,7 +172,7 @@ function scoreLevel(level: SafetyScore['level']) {
 }
 .br-panel-title {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   letter-spacing: 1px;
   color: rgba(240, 242, 255, 0.92);
 }
@@ -192,7 +192,7 @@ function scoreLevel(level: SafetyScore['level']) {
 }
 .br-block-label {
   font-size: var(--hf-f-xs);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   letter-spacing: 1px;
   color: var(--text-medium);
 }
@@ -335,7 +335,7 @@ function scoreLevel(level: SafetyScore['level']) {
 }
 .br-score-num {
   font-size: var(--hf-f-xl);
-  font-weight: 700;
+  font-weight: var(--hf-fw-bold);
   color: #b8c4a0;
 }
 .br-score-label {

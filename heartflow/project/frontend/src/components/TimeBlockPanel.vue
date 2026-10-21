@@ -977,7 +977,7 @@ function blockTimeLabel(b: { startMin: number; durationMin: number }): string {
   backdrop-filter: blur(10px);
 }
 .tbp-head { display: flex; flex-direction: column; gap: var(--hf-s-xxs); }
-.tbp-title { font-size: var(--hf-f-md); font-weight: 600; letter-spacing: 1px; color: var(--text-primary); }
+.tbp-title { font-size: var(--hf-f-md); font-weight: var(--hf-fw-semibold); letter-spacing: 1px; color: var(--text-primary); }
 .tbp-sub { font-size: var(--hf-f-xs); color: var(--text-secondary); }
 
 .tbp-datebar { display: flex; align-items: center; justify-content: center; gap: var(--hf-s-sm); }
@@ -1039,7 +1039,7 @@ function blockTimeLabel(b: { startMin: number; durationMin: number }): string {
 .tbp-timeline-wrap { display: flex; flex-direction: column; gap: var(--hf-s-sm); }
 .tbp-timeline-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--hf-s-xs); font-size: var(--hf-f-xs); color: var(--text-secondary); letter-spacing: 1px; }
 .tbp-coverage { color: var(--accent); font-variant-numeric: tabular-nums; }
-.tbp-overlap-note { color: #c46a5a; font-size: var(--hf-f-xs); font-weight: 500; font-variant-numeric: tabular-nums; }
+.tbp-overlap-note { color: #c46a5a; font-size: var(--hf-f-xs); font-weight: var(--hf-fw-medium); font-variant-numeric: tabular-nums; }
 
 .tbp-timeline {
   position: relative; width: 100%;
@@ -1097,8 +1097,8 @@ function blockTimeLabel(b: { startMin: number; durationMin: number }): string {
 .tbp-block-focus--under { color: #c46a5a; background: rgba(196, 106, 90, 0.16); }
 .tbp-block-focus--even { color: var(--accent); background: rgba(var(--accent-rgb), 0.16); }
 .tbp-block-focus-icon { font-size: var(--hf-f-micro); line-height: 1; }
-.tbp-block-focus-val { font-weight: 600; }
-.tbp-block-focus-delta { font-weight: 600; }
+.tbp-block-focus-val { font-weight: var(--hf-fw-semibold); }
+.tbp-block-focus-delta { font-weight: var(--hf-fw-semibold); }
 
 /* 块顶专注进度条（INCR-426）：实际/计划占比，偏差着色；绝对定位不挤占块内布局 */
 .tbp-block-progress {
@@ -1128,7 +1128,7 @@ function blockTimeLabel(b: { startMin: number; durationMin: number }): string {
 /* INCR-530 · 未完成回查 */
 .tbp-replan { display: flex; flex-direction: column; gap: var(--hf-s-sm); padding: var(--hf-s-md); border-radius: var(--hf-r-md); background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(var(--accent-rgb), 0.12); }
 .tbp-replan-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--hf-s-sm); }
-.tbp-replan-title { font-size: var(--hf-f-sm); font-weight: 600; color: var(--text-primary); }
+.tbp-replan-title { font-size: var(--hf-f-sm); font-weight: var(--hf-fw-semibold); color: var(--text-primary); }
 .tbp-replan-sub { font-size: var(--hf-f-xs); color: var(--text-secondary); }
 .tbp-replan-msg { margin: 0; font-size: var(--hf-f-xs); color: var(--accent); }
 .tbp-replan-list { display: flex; flex-direction: column; gap: var(--hf-s-xs); }
@@ -1145,7 +1145,7 @@ function blockTimeLabel(b: { startMin: number; durationMin: number }): string {
 .tbp-report-scope { font-size: var(--hf-f-xs); color: var(--text-secondary); }
 .tbp-report-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--hf-s-sm); }
 .tbp-report-card { display: flex; flex-direction: column; align-items: center; gap: var(--hf-s-xxs); padding: var(--hf-s-sm) var(--hf-s-xs); border-radius: var(--hf-r-sm); background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.05); }
-.tbp-report-card-val { font-size: var(--hf-f-md); font-weight: 600; color: var(--text-primary); font-variant-numeric: tabular-nums; }
+.tbp-report-card-val { font-size: var(--hf-f-md); font-weight: var(--hf-fw-semibold); color: var(--text-primary); font-variant-numeric: tabular-nums; }
 .tbp-report-card-label { font-size: var(--hf-f-micro); color: var(--text-secondary); letter-spacing: 1px; }
 .tbp-report-val--over { color: #8fc99a; }
 .tbp-report-val--under { color: #c46a5a; }
@@ -1155,7 +1155,7 @@ function blockTimeLabel(b: { startMin: number; durationMin: number }): string {
 .tbp-report-cat-name { font-size: var(--hf-f-xs); color: var(--text-primary); }
 .tbp-report-cat-planned { font-size: var(--hf-f-xs); color: var(--text-secondary); font-variant-numeric: tabular-nums; }
 .tbp-report-cat-actual { font-size: var(--hf-f-xs); color: var(--text-primary); font-variant-numeric: tabular-nums; }
-.tbp-report-cat-delta { font-size: var(--hf-f-xs); font-weight: 500; font-variant-numeric: tabular-nums; }
+.tbp-report-cat-delta { font-size: var(--hf-f-xs); font-weight: var(--hf-fw-medium); font-variant-numeric: tabular-nums; }
 .tbp-report-cat-delta--over { color: #8fc99a; }
 .tbp-report-cat-delta--under { color: #c46a5a; }
 .tbp-report-cat-delta--even { color: var(--text-secondary); }
@@ -1202,7 +1202,7 @@ function blockTimeLabel(b: { startMin: number; durationMin: number }): string {
 .tbp-week-colhead:last-child { border-right: 1px solid rgba(255, 255, 255, 0.05); }
 .tbp-week-colhead--today { color: var(--accent); }
 .tbp-week-colhead--active { background: rgba(var(--accent-rgb), 0.14); color: var(--text-primary); }
-.tbp-week-colhead-dow { font-weight: 600; }
+.tbp-week-colhead-dow { font-weight: var(--hf-fw-semibold); }
 .tbp-week-colhead-date { font-size: var(--hf-f-micro); font-variant-numeric: tabular-nums; opacity: 0.8; }
 
 .tbp-week-grid {
@@ -1268,13 +1268,13 @@ function blockTimeLabel(b: { startMin: number; durationMin: number }): string {
   50% { box-shadow: 0 0 0 6px rgba(var(--accent-rgb), 0); }
 }
 .tbp-focus-info { display: flex; flex-direction: column; gap: var(--hf-s-xxs); min-width: 0; flex: 1; }
-.tbp-focus-kicker { font-size: var(--hf-f-micro); letter-spacing: 2px; color: var(--accent); font-weight: 600; }
+.tbp-focus-kicker { font-size: var(--hf-f-micro); letter-spacing: 2px; color: var(--accent); font-weight: var(--hf-fw-semibold); }
 .tbp-focus-title {
-  font-size: var(--hf-f-base); font-weight: 600; color: var(--text-primary);
+  font-size: var(--hf-f-base); font-weight: var(--hf-fw-semibold); color: var(--text-primary);
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
 .tbp-focus-timer {
-  font-size: var(--hf-f-xl); font-weight: 700; color: var(--accent);
+  font-size: var(--hf-f-xl); font-weight: var(--hf-fw-bold); color: var(--accent);
   font-variant-numeric: tabular-nums; letter-spacing: 1px; flex-shrink: 0;
 }
 .tbp-btn--focus-end {

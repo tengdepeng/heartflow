@@ -383,7 +383,7 @@ onMounted(() => {
 
 .ssc-value {
   font-size: var(--hf-f-2xl);
-  font-weight: 300;
+  font-weight: var(--hf-fw-light);
   color: var(--text-primary);
   letter-spacing: 1px;
   line-height: 1;
@@ -665,7 +665,7 @@ onMounted(() => {
 
 .sac-time {
   font-size: var(--hf-f-xl);
-  font-weight: 300;
+  font-weight: var(--hf-fw-light);
   color: var(--text-primary);
   letter-spacing: 1px;
 }
@@ -733,7 +733,7 @@ onMounted(() => {
   font-size: var(--hf-f-xs);
   color: var(--accent);
   margin-left: var(--hf-s-sm);
-  font-weight: 300;
+  font-weight: var(--hf-fw-light);
 }
 
 .sleep-hygiene {

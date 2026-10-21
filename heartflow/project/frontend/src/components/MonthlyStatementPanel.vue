@@ -92,7 +92,7 @@ function exportCsv(): void {
   color: #d9decf;
 }
 .msp-head { display: flex; gap: var(--hf-s-sm); align-items: baseline; margin-bottom: var(--hf-s-sm); flex-wrap: wrap; }
-.msp-title { font-weight: 600; }
+.msp-title { font-weight: var(--hf-fw-semibold); }
 .msp-sub { font-size: var(--hf-f-xs); color: #8a9a7a; flex: 1; }
 
 .msp-toolbar {
@@ -123,7 +123,7 @@ function exportCsv(): void {
   padding: var(--hf-s-sm) var(--hf-s-md);
 }
 .msp-k { font-size: var(--hf-f-xs); color: #8a9a7a; }
-.msp-v { font-size: var(--hf-f-md); font-weight: 600; }
+.msp-v { font-size: var(--hf-f-md); font-weight: var(--hf-fw-semibold); }
 .msp-v.pos { color: #8a9a7a; }
 .msp-v.neg { color: #c46a5a; }
 
@@ -143,7 +143,7 @@ function exportCsv(): void {
   border-radius: var(--hf-r-sm);
   padding: var(--hf-s-xs) var(--hf-s-md);
   cursor: pointer;
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   font-size: var(--hf-f-xs);
 }
 .msp-btn--alt { background: #6b9fc4; }

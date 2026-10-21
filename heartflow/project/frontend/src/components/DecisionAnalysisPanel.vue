@@ -255,7 +255,7 @@ onMounted(() => {
 }
 .da-panel-title {
   font-size: var(--hf-f-md);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: #e8e4d8;
 }
 .da-panel-sub {
@@ -287,7 +287,7 @@ onMounted(() => {
 }
 .da-stat-num {
   font-size: var(--hf-f-xl);
-  font-weight: 700;
+  font-weight: var(--hf-fw-bold);
   color: #c9d6b8;
 }
 .da-stat-label {
@@ -363,7 +363,7 @@ onMounted(() => {
 }
 .da-strategy-name {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: #e8e4d8;
 }
 .da-grade {
@@ -432,7 +432,7 @@ onMounted(() => {
 }
 .da-swot-title {
   font-size: var(--hf-f-xs);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: rgba(232, 228, 216, 0.7);
 }
 .da-swot-item {
@@ -491,7 +491,7 @@ onMounted(() => {
 }
 .da-rec-score {
   font-size: var(--hf-f-sm);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: #c9d6b8;
 }
 .da-node-pick {
@@ -550,7 +550,7 @@ onMounted(() => {
   align-items: center;
   justify-content: center;
   font-size: var(--hf-f-xs);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   background: rgba(240, 192, 64, 0.15);
   color: #f0c040;
 }
@@ -561,7 +561,7 @@ onMounted(() => {
 }
 .da-rank-score {
   font-size: var(--hf-f-xs);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: #c9d6b8;
 }
 .da-adv {
@@ -585,7 +585,7 @@ onMounted(() => {
 }
 .da-adv-name {
   font-size: var(--hf-f-sm);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: #e8e4d8;
   min-width: 90px;
 }

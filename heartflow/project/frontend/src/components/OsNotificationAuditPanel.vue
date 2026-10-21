@@ -119,7 +119,7 @@ function onClear(): void {
 .section-title {
   margin: 0;
   font-size: var(--hf-f-lg);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   font-family: var(--font-heading-zh);
   color: var(--text-primary);
   letter-spacing: 0.5px;
@@ -170,7 +170,7 @@ function onClear(): void {
   gap: var(--hf-s-xs);
   text-align: center;
 }
-.audit-num { font-size: var(--hf-f-2xl); font-weight: 600; font-family: var(--font-heading-zh); color: var(--text-primary); }
+.audit-num { font-size: var(--hf-f-2xl); font-weight: var(--hf-fw-semibold); font-family: var(--font-heading-zh); color: var(--text-primary); }
 .audit-label { font-size: var(--hf-f-xs); color: var(--text-secondary); letter-spacing: 0.3px; }
 .audit-card--blocked .audit-num { color: #d4b464; }
 .audit-card--delivered .audit-num { color: #5fd99a; }

@@ -282,7 +282,7 @@ function typeIcon(t: MeditationType): string {
 .cstp-title {
   font-family: var(--font-serif, Georgia, 'Songti SC', serif);
   font-size: var(--hf-f-md);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-primary, #e8e0d8);
 }
 
@@ -326,7 +326,7 @@ function typeIcon(t: MeditationType): string {
 
 .cstp-block-title {
   font-size: var(--hf-f-sm);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
   margin-bottom: var(--hf-s-sm);
 }
@@ -351,7 +351,7 @@ function typeIcon(t: MeditationType): string {
 
 .cstp-clarity-label {
   font-size: var(--hf-f-md);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-primary, #e8e0d8);
 }
 
@@ -379,13 +379,13 @@ function typeIcon(t: MeditationType): string {
 
 .cstp-stat-num {
   font-size: var(--hf-f-xl);
-  font-weight: 700;
+  font-weight: var(--hf-fw-bold);
   color: var(--text-primary, #e8e0d8);
 }
 
 .cstp-stat-num small {
   font-size: var(--hf-f-xs);
-  font-weight: 400;
+  font-weight: var(--hf-fw-regular);
   opacity: 0.65;
   margin-left: var(--hf-s-xxs);
 }
@@ -410,13 +410,13 @@ function typeIcon(t: MeditationType): string {
 
 .cstp-release-num {
   font-size: var(--hf-f-2xl);
-  font-weight: 700;
+  font-weight: var(--hf-fw-bold);
   color: #f0c040;
 }
 
 .cstp-release-num small {
   font-size: var(--hf-f-sm);
-  font-weight: 400;
+  font-weight: var(--hf-fw-regular);
 }
 
 .cstp-release-label {
@@ -563,7 +563,7 @@ function typeIcon(t: MeditationType): string {
 
 .cstp-insight-text b {
   color: var(--text-primary, #e8e0d8);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
 }
 
 @media (max-width: 480px) {

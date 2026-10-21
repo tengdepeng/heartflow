@@ -93,7 +93,7 @@ onMounted(() => {
   background: rgba(255, 255, 255, 0.04);
 }
 .zim-chip-btn { border: none; background: transparent; color: inherit; cursor: pointer; font-size: var(--hf-f-sm); }
-.zim-branch { font-weight: 700; font-size: var(--hf-f-base); }
+.zim-branch { font-weight: var(--hf-fw-bold); font-size: var(--hf-f-base); }
 .zim-sub { font-size: var(--hf-f-xs); opacity: 0.7; }
 .zim-element { font-style: normal; font-size: var(--hf-f-xs); color: #a7e3c9; }
 .zim-season { color: #f0c040; }

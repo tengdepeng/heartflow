@@ -241,11 +241,11 @@ function formatRange(range: { start: string; end: string }): string {
 .hrp-card.open { border-color: #6b9fc4; }
 .hrp-card-head { display: flex; justify-content: space-between; align-items: center; gap: var(--hf-s-sm); }
 .hrp-card-main { display: flex; align-items: center; gap: var(--hf-s-sm); flex-wrap: wrap; }
-.hrp-card-title { font-size: var(--hf-f-sm); font-weight: 600; color: #1a1a2e; }
+.hrp-card-title { font-size: var(--hf-f-sm); font-weight: var(--hf-fw-semibold); color: #1a1a2e; }
 .hrp-card-period { font-size: var(--hf-f-xs); color: #6b9fc4; background: rgba(107, 159, 196, 0.12); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-pill); }
 .hrp-card-range { font-size: var(--hf-f-xs); color: #8a9a7a; }
 .hrp-card-meta { display: flex; align-items: center; gap: var(--hf-s-xs); }
-.hrp-score { font-size: var(--hf-f-md); font-weight: 700; }
+.hrp-score { font-size: var(--hf-f-md); font-weight: var(--hf-fw-bold); }
 .hrp-grade { font-size: var(--hf-f-xs); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-pill); }
 .hrp-grade-excellent { color: #2e8b6a; background: rgba(90, 184, 160, 0.15); }
 .hrp-grade-good { color: #3d7ea6; background: rgba(107, 159, 196, 0.15); }
@@ -275,7 +275,7 @@ function formatRange(range: { start: string; end: string }): string {
 .hrp-rec-priority.p-high { color: #b04a3a; }
 .hrp-rec-priority.p-medium { color: #b08a2a; }
 .hrp-rec-priority.p-low { color: #3d7ea6; }
-.hrp-rec-title { font-size: var(--hf-f-xs); font-weight: 600; color: #1a1a2e; }
+.hrp-rec-title { font-size: var(--hf-f-xs); font-weight: var(--hf-fw-semibold); color: #1a1a2e; }
 .hrp-rec-desc { margin: var(--hf-s-xs) 0 0; font-size: var(--hf-f-xs); color: #4a5a6a; }
 .hrp-rec-outcome { margin: var(--hf-s-xxs) 0 0; font-size: var(--hf-f-xs); color: #8a9a7a; }
 .hrp-actions { display: flex; gap: var(--hf-s-sm); margin-top: var(--hf-s-sm); flex-wrap: wrap; }

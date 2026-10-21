@@ -557,7 +557,7 @@ const {
 /* ---- 通用 section ---- */
 .section-label {
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-secondary);
   margin: 0 0 var(--hf-s-lg);
   letter-spacing: 0.5px;
@@ -608,14 +608,14 @@ const {
 
 .bos-value {
   font-size: var(--hf-f-3xl);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-primary);
   line-height: 1;
 }
 
 .bos-unit {
   font-size: var(--hf-f-md);
-  font-weight: 400;
+  font-weight: var(--hf-fw-regular);
   color: var(--text-secondary);
 }
 
@@ -743,7 +743,7 @@ const {
 
 .bcc-name {
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-primary);
   letter-spacing: 0.5px;
 }
@@ -785,7 +785,7 @@ const {
 
 .bcc-progress-label {
   font-size: var(--hf-f-xs);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--accent);
   flex-shrink: 0;
   min-width: 32px;
@@ -888,7 +888,7 @@ const {
 
 .be-title {
   font-size: var(--hf-f-sm);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-primary);
   letter-spacing: 0.3px;
   white-space: nowrap;
@@ -906,7 +906,7 @@ const {
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
   font-size: var(--hf-f-xs);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   letter-spacing: 0.3px;
 }
 
@@ -940,7 +940,7 @@ const {
   padding: var(--hf-s-xs) var(--hf-s-md);
   border-radius: var(--hf-r-sm);
   font-size: var(--hf-f-xs);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--accent);
   background: rgba(160, 124, 140, 0.1);
   border: 1px solid rgba(160, 124, 140, 0.15);
@@ -997,7 +997,7 @@ const {
 
 .bnl-text {
   font-size: var(--hf-f-xs);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-secondary);
   letter-spacing: 0.3px;
   transition: color var(--hf-motion-lg) ease;
@@ -1063,7 +1063,7 @@ const {
 
 .bag-modal-title {
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-primary);
   letter-spacing: 0.5px;
 }
@@ -1281,7 +1281,7 @@ const {
   background: rgba(160, 124, 140, 0.15);
   color: var(--text-primary);
   font-size: var(--hf-f-sm);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   font-family: inherit;
   cursor: pointer;
   transition: all var(--hf-motion-lg) ease;
@@ -1576,7 +1576,7 @@ select.bef-input {
 
 .bcm-label {
   font-size: var(--hf-f-sm);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-primary);
   letter-spacing: 0.5px;
 }
@@ -1595,7 +1595,7 @@ select.bef-input {
 
 .bcm-proficiency {
   color: var(--bcm-color, var(--accent));
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   opacity: 0.8;
 }
 

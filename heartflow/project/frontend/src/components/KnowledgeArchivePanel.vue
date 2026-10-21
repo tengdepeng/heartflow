@@ -110,7 +110,7 @@ const empty = computed(() => props.nodes.length === 0)
 }
 .kap-title {
   font-size: var(--hf-f-md);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   letter-spacing: 2px;
   color: #d8dcff;
 }
@@ -150,7 +150,7 @@ const empty = computed(() => props.nodes.length === 0)
 }
 .kap-card-t {
   font-size: var(--hf-f-xs);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: rgba(122, 138, 184, 0.6);
   letter-spacing: 1px;
 }
@@ -179,7 +179,7 @@ const empty = computed(() => props.nodes.length === 0)
 }
 .kap-ov-cell b {
   font-size: var(--hf-f-xl);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: #d8dcff;
   line-height: 1.1;
 }
@@ -220,7 +220,7 @@ const empty = computed(() => props.nodes.length === 0)
 }
 .kap-shape-cell b {
   font-size: var(--hf-f-xl);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: #d8dcff;
   line-height: 1.1;
 }
@@ -261,7 +261,7 @@ const empty = computed(() => props.nodes.length === 0)
 }
 .kap-imp-cell b {
   font-size: var(--hf-f-lg);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: #d8dcff;
   line-height: 1.1;
 }

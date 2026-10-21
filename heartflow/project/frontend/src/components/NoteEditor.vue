@@ -385,7 +385,7 @@ function chipStyle(tag: string) {
 .title-input {
   flex: 1;
   font-size: var(--hf-f-xl);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   padding: var(--hf-s-sm) 0;
   border: none;
   border-bottom: 1px solid var(--glass-border-faint);
@@ -703,7 +703,7 @@ function chipStyle(tag: string) {
 .preview-area :deep(h6) {
   margin: 0.5em 0 0.25em;
   color: var(--text-disabled);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
 }
 
 .preview-area :deep(h1) { font-size: 1.4em; }
@@ -716,7 +716,7 @@ function chipStyle(tag: string) {
 
 .preview-area :deep(strong) {
   color: var(--text-disabled);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
 }
 
 .preview-area :deep(code) {
@@ -831,7 +831,7 @@ function chipStyle(tag: string) {
   background: var(--accent, #d4a574);
   color: #fff;
   font-size: var(--hf-f-sm);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   font-family: inherit;
   cursor: pointer;
   transition: opacity var(--hf-motion-md);
@@ -846,7 +846,7 @@ function chipStyle(tag: string) {
 .shortcut-hint {
   font-size: var(--hf-f-micro);
   opacity: 0.6;
-  font-weight: 400;
+  font-weight: var(--hf-fw-regular);
 }
 
 /* 动画 */

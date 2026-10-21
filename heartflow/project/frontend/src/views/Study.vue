@@ -711,7 +711,7 @@ function toggleArchive(note: Note) {
 
 .overview-num {
   font-size: var(--hf-f-lg);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--accent);
   line-height: 1.2;
 }
@@ -836,7 +836,7 @@ function toggleArchive(note: Note) {
 
 .book-title {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-high);
   line-height: 1.3;
 }
@@ -1183,7 +1183,7 @@ function toggleArchive(note: Note) {
 
 .recall-title {
   font-size: var(--hf-f-md);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-high);
   margin: 0 0 var(--hf-s-sm);
   padding-right: var(--hf-s-xl);
@@ -1242,7 +1242,7 @@ function toggleArchive(note: Note) {
 .recall-links-title {
   margin: 0 0 var(--hf-s-xs);
   font-size: var(--hf-f-xs);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   letter-spacing: 0.5px;
   color: rgba(var(--accent-rgb), 0.6);
 }
@@ -1303,7 +1303,7 @@ function toggleArchive(note: Note) {
 
 .serendipity-title {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   letter-spacing: 2px;
   color: rgba(var(--accent-rgb), 0.7);
 }
@@ -1381,7 +1381,7 @@ function toggleArchive(note: Note) {
 .serendipity-note-title {
   margin: 0;
   font-size: var(--hf-f-sm);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: rgba(var(--accent-rgb), 0.75);
   line-height: 1.3;
   display: -webkit-box;

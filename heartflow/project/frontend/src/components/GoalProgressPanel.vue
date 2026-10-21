@@ -325,7 +325,7 @@ const PHASE_META: Record<GoalStatus, { icon: string; label: string; color: strin
 }
 .gp-panel-title {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: #dce4f0;
 }
 .gp-panel-sub {
@@ -376,7 +376,7 @@ const PHASE_META: Record<GoalStatus, { icon: string; label: string; color: strin
 .gp-stat-num {
   display: block;
   font-size: var(--hf-f-lg);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: #dce4f0;
 }
 .gp-stat-label {
@@ -429,7 +429,7 @@ const PHASE_META: Record<GoalStatus, { icon: string; label: string; color: strin
 }
 .gp-log-event {
   font-size: var(--hf-f-xs);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: #9fc4e8;
 }
 .gp-log-time {
@@ -519,7 +519,7 @@ const PHASE_META: Record<GoalStatus, { icon: string; label: string; color: strin
   font-size: var(--hf-f-xs);
 }
 .gp-snap-progress {
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: #9fc4e8;
   width: 44px;
 }

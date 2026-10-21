@@ -649,7 +649,7 @@ function soundscapeLabel(soundscape: string): string {
   font-size: var(--hf-f-xs);
   color: var(--text-secondary);
   margin-left: var(--hf-s-sm);
-  font-weight: 300;
+  font-weight: var(--hf-fw-light);
 }
 
 .ritual-calendar {
@@ -702,7 +702,7 @@ function soundscapeLabel(soundscape: string): string {
 
 .cal-day--today {
   color: var(--accent);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
 }
 
 .cal-day-num {

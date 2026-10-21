@@ -129,7 +129,7 @@ watch(() => props.records.length, () => {
 }
 .ost-panel-title {
   font-size: var(--hf-f-md);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: #e8e4d8;
 }
 .ost-panel-sub {
@@ -162,7 +162,7 @@ watch(() => props.records.length, () => {
 }
 .ost-stat-num {
   font-size: var(--hf-f-xl);
-  font-weight: 700;
+  font-weight: var(--hf-fw-bold);
   color: #c9d6b8;
 }
 .ost-stat-label {

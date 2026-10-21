@@ -130,7 +130,7 @@ const TOGGLES: ToggleItem[] = [
 
 .calp-head { margin-bottom: var(--hf-s-md); }
 .calp-kicker { font-size: var(--hf-f-xs); letter-spacing: 0.14em; color: rgba(var(--accent-rgb), 0.6); }
-.calp-title { margin: var(--hf-s-xxs) 0 0; font-size: var(--hf-f-base); font-weight: 500; color: var(--accent); letter-spacing: 1px; }
+.calp-title { margin: var(--hf-s-xxs) 0 0; font-size: var(--hf-f-base); font-weight: var(--hf-fw-medium); color: var(--accent); letter-spacing: 1px; }
 .calp-sub { margin: var(--hf-s-xs) 0 0; font-size: var(--hf-f-xs); color: rgba(var(--text-primary-rgb), 0.42); }
 
 .calp-body {
@@ -152,7 +152,7 @@ const TOGGLES: ToggleItem[] = [
   background: rgba(0, 0, 0, 0.12);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
 }
-.calp-field-label { font-size: var(--hf-f-xs); font-weight: 600; color: var(--text-primary); }
+.calp-field-label { font-size: var(--hf-f-xs); font-weight: var(--hf-fw-semibold); color: var(--text-primary); }
 
 .calp-seg {
   display: flex;
@@ -175,7 +175,7 @@ const TOGGLES: ToggleItem[] = [
 .calp-seg-btn.is-active {
   background: rgba(var(--accent-rgb), 0.18);
   color: var(--accent);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
 }
 
 .calp-toggle {
@@ -194,7 +194,7 @@ const TOGGLES: ToggleItem[] = [
 .calp-toggle:focus-visible { outline: 2px solid rgba(var(--accent-rgb), 0.4); outline-offset: 1px; }
 
 .calp-toggle-text { display: flex; flex-direction: column; gap: var(--hf-s-xxs); }
-.calp-toggle-label { font-size: var(--hf-f-xs); font-weight: 600; color: var(--text-primary); }
+.calp-toggle-label { font-size: var(--hf-f-xs); font-weight: var(--hf-fw-semibold); color: var(--text-primary); }
 .calp-toggle-desc { font-size: var(--hf-f-xs); color: rgba(var(--text-primary-rgb), 0.42); }
 
 .calp-switch {
@@ -262,9 +262,9 @@ const TOGGLES: ToggleItem[] = [
   justify-content: center;
   border-radius: 50%;
 }
-.calp-preview-num.is-bold { font-weight: 700; }
+.calp-preview-num.is-bold { font-weight: var(--hf-fw-bold); }
 .calp-preview-num.is-bg { background: rgba(var(--accent-rgb), 0.16); }
-.calp-preview-cell.is-today .calp-preview-num { color: var(--accent); font-weight: 700; }
+.calp-preview-cell.is-today .calp-preview-num { color: var(--accent); font-weight: var(--hf-fw-bold); }
 
 .calp-preview-bar {
   width: 60%;

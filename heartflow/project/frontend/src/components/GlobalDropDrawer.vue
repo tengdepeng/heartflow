@@ -298,7 +298,7 @@ defineExpose({ open: () => setOpen(true, 'left'), close: () => close() })
 }
 .gdd-title {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-primary);
   letter-spacing: 0.6px;
   line-height: 1.4;

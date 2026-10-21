@@ -128,7 +128,7 @@ function fmtDate(iso: string): string {
 }
 .ctp-title {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text, #e8ece4);
 }
 .ctp-sub {
@@ -145,7 +145,7 @@ function fmtDate(iso: string): string {
 }
 .ctp-block-label {
   font-size: var(--hf-f-xs);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--accent, #d4a574);
 }
 .ctp-stability-row,
@@ -238,7 +238,7 @@ function fmtDate(iso: string): string {
 }
 .ctp-score-overall {
   font-size: var(--hf-f-3xl);
-  font-weight: 700;
+  font-weight: var(--hf-fw-bold);
   color: var(--text, #e8ece4);
 }
 .ctp-score-trend {

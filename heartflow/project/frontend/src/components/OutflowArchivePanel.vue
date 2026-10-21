@@ -149,7 +149,7 @@ function shortDate(iso: string): string {
 
 .oap-title {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   letter-spacing: 1px;
   color: rgba(240, 242, 255, 0.88);
 }
@@ -187,7 +187,7 @@ function shortDate(iso: string): string {
 .oap-block-title {
   margin: 0;
   font-size: var(--hf-f-xs);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   letter-spacing: 1px;
   color: rgba(240, 242, 255, 0.6);
 }
@@ -211,7 +211,7 @@ function shortDate(iso: string): string {
 
 .oap-cell b {
   font-size: var(--hf-f-md);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: rgba(240, 242, 255, 0.88);
   font-variant-numeric: tabular-nums;
   max-width: 100%;

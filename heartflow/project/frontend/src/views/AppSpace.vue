@@ -376,7 +376,7 @@ function navigateToEntry(entry: AppSpaceEntry): void {
 
 .as-stat-value {
   font-size: var(--hf-f-lg);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--accent);
   line-height: 1.2;
 }
@@ -402,7 +402,7 @@ function navigateToEntry(entry: AppSpaceEntry): void {
   color: rgba(var(--accent-rgb), 0.5);
   letter-spacing: 2px;
   margin-bottom: var(--hf-s-md);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
 }
 
 .section-label-icon {
@@ -456,7 +456,7 @@ function navigateToEntry(entry: AppSpaceEntry): void {
 .as-quick-name {
   display: block;
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: rgba(var(--accent-rgb), 0.8);
 }
 
@@ -537,7 +537,7 @@ function navigateToEntry(entry: AppSpaceEntry): void {
 
 .as-entry-name {
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: rgba(var(--accent-rgb), 0.8);
   margin-bottom: var(--hf-s-xs);
 }
@@ -626,7 +626,7 @@ function navigateToEntry(entry: AppSpaceEntry): void {
 
 .as-compare-name {
   font-size: var(--hf-f-sm);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: rgba(var(--accent-rgb), 0.7);
   margin-bottom: var(--hf-s-xs);
 }
@@ -674,7 +674,7 @@ function navigateToEntry(entry: AppSpaceEntry): void {
 
 .as-attn-value {
   font-size: var(--hf-f-4xl);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--accent);
   line-height: 1;
 }

@@ -188,7 +188,7 @@ function pct(p: LifeBookPoint, list: LifeBookPoint[]): string {
 }
 
 .lb-head { display: flex; align-items: baseline; gap: var(--hf-s-sm); flex-wrap: wrap; }
-.lb-title { font-size: var(--hf-f-md); font-weight: 500; color: rgba(var(--text-primary-rgb), 0.85); letter-spacing: 1px; }
+.lb-title { font-size: var(--hf-f-md); font-weight: var(--hf-fw-medium); color: rgba(var(--text-primary-rgb), 0.85); letter-spacing: 1px; }
 .lb-sub { font-size: var(--hf-f-xs); color: rgba(var(--accent-rgb), 0.4); letter-spacing: 0.5px; }
 
 .lb-body { display: flex; gap: var(--hf-s-xl); align-items: center; flex-wrap: wrap; }
@@ -223,13 +223,13 @@ function pct(p: LifeBookPoint, list: LifeBookPoint[]): string {
   50% { transform: scale(calc(1 + var(--breath-depth, 0.04))); }
 }
 .lb-vitality { display: flex; align-items: baseline; gap: var(--hf-s-xs); }
-.lb-vit-num { font-size: var(--hf-f-xl); font-weight: 500; color: var(--accent); }
+.lb-vit-num { font-size: var(--hf-f-xl); font-weight: var(--hf-fw-medium); color: var(--accent); }
 .lb-vit-unit { font-size: var(--hf-f-xs); color: rgba(var(--accent-rgb), 0.5); }
 .lb-caption { margin: 0; font-size: var(--hf-f-xs); color: rgba(var(--text-primary-rgb), 0.4); text-align: center; line-height: 1.5; max-width: 160px; }
 
 /* 雷达 */
 .lb-radar-wrap { flex: 1 1 200px; min-width: 200px; }
-.lb-h { margin: 0 0 var(--hf-s-sm); font-size: var(--hf-f-sm); font-weight: 500; color: var(--accent); letter-spacing: 1px; }
+.lb-h { margin: 0 0 var(--hf-s-sm); font-size: var(--hf-f-sm); font-weight: var(--hf-fw-medium); color: var(--accent); letter-spacing: 1px; }
 .lb-radar { width: 100%; max-width: 240px; display: block; margin: 0 auto; }
 .lb-ring { fill: none; stroke: rgba(var(--accent-rgb), 0.12); stroke-width: 1; }
 .lb-axis { stroke: rgba(var(--accent-rgb), 0.18); stroke-width: 1; }
@@ -250,7 +250,7 @@ function pct(p: LifeBookPoint, list: LifeBookPoint[]): string {
 /* 概览 */
 .lb-summary { display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--hf-s-sm); }
 .lb-sum { display: flex; flex-direction: column; align-items: center; gap: var(--hf-s-xxs); padding: var(--hf-s-sm) var(--hf-s-xs); border-radius: var(--hf-r-md); background: rgba(var(--bg-card-rgb), 0.5); border: 1px solid rgba(var(--accent-rgb), 0.06); }
-.lb-sum-num { font-size: var(--hf-f-base); font-weight: 500; color: var(--accent); }
+.lb-sum-num { font-size: var(--hf-f-base); font-weight: var(--hf-fw-medium); color: var(--accent); }
 .lb-sum-label { font-size: var(--hf-f-micro); color: rgba(var(--accent-rgb), 0.45); }
 
 @media (max-width: 639px) {

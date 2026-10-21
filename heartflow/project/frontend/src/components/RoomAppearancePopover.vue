@@ -335,7 +335,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
 .rap-head__title {
   margin: 0;
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   letter-spacing: 1px;
 }
 .rap-head__sub {
@@ -442,7 +442,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
 }
 .rap-field__label > span:first-child {
   font-size: var(--hf-f-xs);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   letter-spacing: 0.4px;
   color: var(--text-primary, #e8e0d8);
 }

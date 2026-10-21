@@ -124,7 +124,7 @@ onUnmounted(() => {
   50% { opacity: 1; box-shadow: 0 0 10px 2px currentColor; }
 }
 .arp-status-text {
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
 }
 
 /* ---- 受限动作清单 ---- */
@@ -148,7 +148,7 @@ onUnmounted(() => {
 .arp-action-tag {
   flex: 0 0 auto;
   font-size: var(--hf-f-xs);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
   background: rgba(var(--accent-rgb), 0.10);
@@ -164,7 +164,7 @@ onUnmounted(() => {
 .arp-action-state {
   flex: 0 0 auto;
   font-size: var(--hf-f-xs);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-sm);
 }

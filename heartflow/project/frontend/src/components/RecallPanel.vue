@@ -163,7 +163,7 @@ onMounted(() => {
 
 .rcl-title {
   font-size: var(--hf-f-md);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: rgba(var(--text-primary-rgb), 0.85);
   letter-spacing: 1px;
 }
@@ -206,7 +206,7 @@ onMounted(() => {
 
 .rcl-stat b {
   color: var(--accent);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   margin-right: var(--hf-s-xxs);
 }
 
@@ -267,7 +267,7 @@ onMounted(() => {
 .rcl-card-title {
   margin: 0;
   font-size: var(--hf-f-sm);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: rgba(var(--text-primary-rgb), 0.82);
   line-height: 1.4;
 }

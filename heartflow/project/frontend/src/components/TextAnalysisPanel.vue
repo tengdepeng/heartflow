@@ -123,7 +123,7 @@ function analyze() {
 }
 .ta-panel-title {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: #dce4f0;
 }
 .ta-panel-sub {
@@ -217,7 +217,7 @@ function analyze() {
 .ta-style-num {
   display: block;
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: #dce4f0;
 }
 .ta-style-label {

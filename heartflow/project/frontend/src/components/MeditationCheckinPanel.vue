@@ -118,7 +118,7 @@ function resetAll() {
 }
 
 .panel-header { margin-bottom: var(--hf-s-lg); }
-.panel-title { font-size: var(--hf-f-md); font-weight: 500; margin: 0 0 var(--hf-s-xs); }
+.panel-title { font-size: var(--hf-f-md); font-weight: var(--hf-fw-medium); margin: 0 0 var(--hf-s-xs); }
 .panel-subtitle { font-size: var(--hf-f-xs); color: #6b7280; margin: 0; }
 
 .checkin-pair {
@@ -140,7 +140,7 @@ function resetAll() {
 
 .snapshot-title {
   font-size: var(--hf-f-sm);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: #4b5563;
   margin-bottom: var(--hf-s-md);
   padding-bottom: var(--hf-s-sm);

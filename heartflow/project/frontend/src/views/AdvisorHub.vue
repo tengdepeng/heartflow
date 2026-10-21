@@ -716,7 +716,7 @@ function onStickyPin(id: string) {
 }
 .ah-title {
   font-size: var(--hf-f-2xl);
-  font-weight: 400;
+  font-weight: var(--hf-fw-regular);
   letter-spacing: 6px;
   color: var(--accent);
   margin: 0;
@@ -755,7 +755,7 @@ function onStickyPin(id: string) {
 }
 .ah-overview-value {
   font-size: var(--hf-f-xl);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--accent);
   line-height: 1.1;
 }
@@ -859,7 +859,7 @@ function onStickyPin(id: string) {
 }
 .a-name {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: rgba(255,240,224,0.92);
 }
 .a-role {
@@ -879,7 +879,7 @@ function onStickyPin(id: string) {
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-md);
   font-size: var(--hf-f-micro);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   pointer-events: none;
 }
 
@@ -1011,7 +1011,7 @@ function onStickyPin(id: string) {
 }
 .ah-dialog-title {
   font-size: var(--hf-f-md);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--accent);
   letter-spacing: 2px;
   margin: 0;
@@ -1091,7 +1091,7 @@ function onStickyPin(id: string) {
   color: var(--bg-primary);
   font-family: inherit;
   font-size: var(--hf-f-sm);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   cursor: pointer;
   transition: all var(--hf-motion-md);
 }
@@ -1197,7 +1197,7 @@ function onStickyPin(id: string) {
 .ah-note-title {
   flex: 1;
   font-size: var(--hf-f-sm);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: rgba(255, 240, 224, 0.85);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1311,7 +1311,7 @@ function onStickyPin(id: string) {
   color: var(--bg-primary);
   font-family: inherit;
   font-size: var(--hf-f-sm);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   cursor: pointer;
   transition: background var(--hf-motion-md);
 }
@@ -1370,7 +1370,7 @@ function onStickyPin(id: string) {
 }
 .ah-cmd-intent {
   font-size: var(--hf-f-sm);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: rgba(255, 240, 224, 0.9);
 }
 .ah-cmd-advisor {
@@ -1420,7 +1420,7 @@ function onStickyPin(id: string) {
 }
 .ah-cmd-strategy-chip {
   font-size: var(--hf-f-xs);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
   background: rgba(138, 154, 122, 0.18);

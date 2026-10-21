@@ -371,7 +371,7 @@ const donutSegments = computed(() => {
 }
 .rip-title {
   font-size: var(--hf-f-md);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-high);
   letter-spacing: 1px;
 }
@@ -389,7 +389,7 @@ const donutSegments = computed(() => {
 .rip-btitle {
   margin: 0 0 var(--hf-s-xs);
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-high);
 }
 .rip-hint {
@@ -412,7 +412,7 @@ const donutSegments = computed(() => {
 .rip-self-label {
   fill: var(--bg-primary);
   font-size: var(--hf-f-xs);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   dominant-baseline: middle;
 }
 .rip-node-group {
@@ -420,7 +420,7 @@ const donutSegments = computed(() => {
 }
 .rip-node-label {
   font-size: var(--hf-f-micro);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   fill: rgba(var(--text-primary-rgb), 0.6);
 }
 /* 热力 */
@@ -573,12 +573,12 @@ const donutSegments = computed(() => {
 .rip-radar-score strong {
   font-size: var(--hf-f-xl);
   color: var(--accent);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
 }
 .rip-radar-score em {
   font-style: normal;
   font-size: var(--hf-f-xs);
-  font-weight: 400;
+  font-weight: var(--hf-fw-regular);
   color: var(--text-faint);
 }
 .rip-radar-svg {
@@ -666,7 +666,7 @@ const donutSegments = computed(() => {
 .rip-tier-center-num {
   fill: var(--text-high);
   font-size: var(--hf-f-2xl);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
 }
 .rip-tier-center-label {
   fill: var(--text-faint);
@@ -696,7 +696,7 @@ const donutSegments = computed(() => {
 }
 .rip-tier-name {
   color: var(--text-high);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
 }
 .rip-tier-en {
   color: var(--text-faint);

@@ -360,7 +360,7 @@ onMounted(() => {
 
 .dining-title {
   font-size: var(--hf-f-3xl);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   font-family: var(--font-heading-zh);
   letter-spacing: 3px;
   color: var(--text-high);
@@ -377,7 +377,7 @@ onMounted(() => {
 /* ---- 通用 section ---- */
 .section-label {
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-secondary);
   margin: 0 0 var(--hf-s-lg);
   letter-spacing: 0.5px;
@@ -554,7 +554,7 @@ onMounted(() => {
 
 .today-title {
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: rgba(var(--text-primary-rgb), 0.85);
 }
 
@@ -616,7 +616,7 @@ onMounted(() => {
 
 .note-title {
   font-size: var(--hf-f-sm);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: rgba(var(--text-primary-rgb), 0.75);
   flex-shrink: 0;
   max-width: 120px;
@@ -666,13 +666,13 @@ onMounted(() => {
 
 .meals-label {
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: rgba(var(--text-primary-rgb), 0.85);
 }
 
 .meals-count {
   font-size: var(--hf-f-xs);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--accent);
   background: rgba(var(--accent-rgb), 0.1);
   border-radius: var(--hf-r-pill);
@@ -699,7 +699,7 @@ onMounted(() => {
 
 .meal-chip__type {
   font-size: var(--hf-f-xs);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-xs);
   color: var(--accent);
@@ -804,7 +804,7 @@ onMounted(() => {
 
 .dining-week-meals b {
   color: var(--accent);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   font-variant-numeric: tabular-nums;
 }
 
@@ -871,7 +871,7 @@ onMounted(() => {
 
 .nav-label {
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--accent);
   letter-spacing: 0.5px;
 }

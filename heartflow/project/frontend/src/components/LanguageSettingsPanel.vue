@@ -106,7 +106,7 @@ function onSwitch(code: SupportedLocale) {
   padding: var(--hf-s-sm); cursor: pointer; color: var(--hf-text); text-align: left;
 }
 .lsp-card--active { border-color: var(--hf-primary); box-shadow: 0 0 0 1px var(--hf-primary); }
-.lsp-card-name { font-size: var(--hf-f-base); font-weight: 600; }
+.lsp-card-name { font-size: var(--hf-f-base); font-weight: var(--hf-fw-semibold); }
 .lsp-card-native { font-size: var(--hf-f-xs); color: var(--hf-text-muted); }
 .lsp-card-on { position: absolute; top: 6px; right: 8px; font-size: var(--hf-f-micro); color: #fff; background: var(--hf-primary); border-radius: var(--hf-r-xs); padding: var(--hf-s-xxs) var(--hf-s-xs); }
 .lsp-h { margin: 0 0 var(--hf-s-sm); font-size: var(--hf-f-sm); color: var(--hf-text-muted); }

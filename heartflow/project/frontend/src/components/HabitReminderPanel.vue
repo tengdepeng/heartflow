@@ -133,7 +133,7 @@ function scrollToForm(): void {
   color: #d9decf;
 }
 .hr-head { display: flex; gap: var(--hf-s-sm); align-items: baseline; margin-bottom: var(--hf-s-sm); flex-wrap: wrap; }
-.hr-title { font-weight: 600; }
+.hr-title { font-weight: var(--hf-fw-semibold); }
 .hr-sub { font-size: var(--hf-f-xs); color: #8a9a7a; flex: 1; min-width: 120px; }
 
 .hr-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--hf-s-sm); margin-bottom: var(--hf-s-sm); }
@@ -141,7 +141,7 @@ function scrollToForm(): void {
 .hr-today.miss { border: 1px solid rgba(196, 106, 90, 0.4); }
 .hr-k { font-size: var(--hf-f-xs); color: #8a9a7a; }
 .hr-emoji { font-size: var(--hf-icon-md); }
-.hr-big { font-size: var(--hf-f-md); font-weight: 600; color: #e8c060; }
+.hr-big { font-size: var(--hf-f-md); font-weight: var(--hf-fw-semibold); color: #e8c060; }
 .hr-tip { font-size: var(--hf-f-micro); color: #6b7563; }
 
 .hr-remind { display: flex; align-items: center; gap: var(--hf-s-sm); flex-wrap: wrap; margin-top: var(--hf-s-xs); }
@@ -151,7 +151,7 @@ function scrollToForm(): void {
   background: #101310; border: 1px solid #374136; border-radius: var(--hf-r-sm); color: #d9decf;
   padding: var(--hf-s-xs) var(--hf-s-sm); font-size: var(--hf-f-xs); color-scheme: dark;
 }
-.hr-now { background: #e8c060; color: #171a15; border: none; border-radius: var(--hf-r-sm); padding: var(--hf-s-xs) var(--hf-s-md); font-weight: 600; cursor: pointer; font-size: var(--hf-f-xs); }
+.hr-now { background: #e8c060; color: #171a15; border: none; border-radius: var(--hf-r-sm); padding: var(--hf-s-xs) var(--hf-s-md); font-weight: var(--hf-fw-semibold); cursor: pointer; font-size: var(--hf-f-xs); }
 
 .hr-week { display: flex; gap: var(--hf-s-sm); margin-top: var(--hf-s-md); flex-wrap: wrap; }
 .hr-day { display: flex; flex-direction: column; align-items: center; gap: var(--hf-s-xxs); }

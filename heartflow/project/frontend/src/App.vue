@@ -1942,7 +1942,7 @@ watch(() => nav.currentRoomId.value, () => {
 
 .brand-text strong {
   font-size: clamp(14px, 1.3vw, 16px);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   letter-spacing: 2px;
   color: var(--text-primary);
   font-family: var(--font-heading-zh);
@@ -2134,7 +2134,7 @@ watch(() => nav.currentRoomId.value, () => {
   letter-spacing: 1.5px;
   text-transform: uppercase;
   color: var(--text-secondary);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
 }
 
 .nav-empty-hint {
@@ -2219,7 +2219,7 @@ watch(() => nav.currentRoomId.value, () => {
   color: var(--accent);
   opacity: 0.3;
   margin-left: var(--hf-s-xxs);
-  font-weight: 400;
+  font-weight: var(--hf-fw-regular);
   white-space: nowrap;
 }
 
@@ -2250,7 +2250,7 @@ watch(() => nav.currentRoomId.value, () => {
 }
 .nav-tasks-title {
   font-size: var(--hf-f-xs);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   letter-spacing: 0.04em;
   color: rgba(255, 255, 255, 0.72);
 }

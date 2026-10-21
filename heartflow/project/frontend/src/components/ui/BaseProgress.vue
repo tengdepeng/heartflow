@@ -183,7 +183,7 @@ const ringDashOffset = computed(() =>
 .hf-ring__center {
   font-family: var(--font-body-zh);
   font-size: var(--hf-f-sm);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-bright);
   text-align: center;
   font-variant-numeric: tabular-nums;

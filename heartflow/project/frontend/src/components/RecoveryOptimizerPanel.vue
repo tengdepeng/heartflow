@@ -166,7 +166,7 @@ function typeIcon(t: string) { return TYPE_ICONS[t] ?? '💪' }
   display: flex; flex-direction: column; gap: var(--hf-s-lg);
 }
 .rop-head { display: flex; flex-direction: column; gap: var(--hf-s-xxs); }
-.rop-title { font-size: var(--hf-f-base); font-weight: 600; color: #e8b64c; letter-spacing: 1px; }
+.rop-title { font-size: var(--hf-f-base); font-weight: var(--hf-fw-semibold); color: #e8b64c; letter-spacing: 1px; }
 .rop-sub { font-size: var(--hf-f-xs); color: rgba(232, 182, 76, 0.5); }
 .rop-empty { text-align: center; padding: var(--hf-s-3xl) var(--hf-s-lg); color: rgba(232, 182, 76, 0.35); }
 .rop-empty span { font-size: var(--hf-f-3xl); display: block; margin-bottom: var(--hf-s-sm); }
@@ -176,7 +176,7 @@ function typeIcon(t: string) { return TYPE_ICONS[t] ?? '💪' }
 .rop-score { display: flex; align-items: center; gap: var(--hf-s-lg); padding: var(--hf-s-md); border-radius: var(--hf-r-md); background: rgba(232, 182, 76, 0.05); border: 1px solid rgba(232, 182, 76, 0.09); }
 .rop-ring { width: 92px; height: 92px; border-radius: 50%; flex: 0 0 92px; display: flex; align-items: center; justify-content: center; }
 .rop-ring-inner { width: 70px; height: 70px; border-radius: 50%; background: var(--card-bg); display: flex; flex-direction: column; align-items: center; justify-content: center; }
-.rop-ring-num { font-size: var(--hf-f-2xl); color: #e8b64c; font-weight: 700; }
+.rop-ring-num { font-size: var(--hf-f-2xl); color: #e8b64c; font-weight: var(--hf-fw-bold); }
 .rop-ring-label { font-size: var(--hf-f-micro); color: rgba(232, 182, 76, 0.5); }
 .rop-dims { flex: 1; display: flex; flex-direction: column; gap: var(--hf-s-sm); min-width: 0; }
 .rop-dim { display: grid; grid-template-columns: 32px 1fr 24px; align-items: center; gap: var(--hf-s-sm); }
@@ -201,7 +201,7 @@ function typeIcon(t: string) { return TYPE_ICONS[t] ?? '💪' }
 /* 区块 */
 .rop-block { display: flex; flex-direction: column; gap: var(--hf-s-sm); }
 .rop-block-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--hf-s-sm); }
-.rop-block-label { font-size: var(--hf-f-xs); font-weight: 600; color: rgba(232, 182, 76, 0.7); letter-spacing: 1px; }
+.rop-block-label { font-size: var(--hf-f-xs); font-weight: var(--hf-fw-semibold); color: rgba(232, 182, 76, 0.7); letter-spacing: 1px; }
 .rop-count { font-style: normal; font-size: var(--hf-f-micro); padding: var(--hf-s-xxs) var(--hf-s-xs); border-radius: var(--hf-r-xs); background: rgba(196,106,90,0.2); color: #c46a5a; margin-left: var(--hf-s-xs); }
 .rop-phase-goal { font-size: var(--hf-f-xs); color: rgba(232, 182, 76, 0.6); text-align: right; }
 
@@ -210,7 +210,7 @@ function typeIcon(t: string) { return TYPE_ICONS[t] ?? '💪' }
 .rop-signal { padding: var(--hf-s-sm) var(--hf-s-md); border-radius: var(--hf-r-md); background: rgba(196,106,90,0.05); border: 1px solid rgba(196,106,90,0.14); display: flex; flex-direction: column; gap: var(--hf-s-xs); }
 .rop-sig-head { display: flex; justify-content: space-between; align-items: center; }
 .rop-sig-type { font-size: var(--hf-f-xs); color: #c46a5a; }
-.rop-sig-sev { font-size: var(--hf-f-xs); font-weight: 600; color: rgba(196,106,90,0.7); }
+.rop-sig-sev { font-size: var(--hf-f-xs); font-weight: var(--hf-fw-semibold); color: rgba(196,106,90,0.7); }
 .rop-sig-sev-bar { height: 5px; border-radius: var(--hf-r-hair); background: rgba(196,106,90,0.12); overflow: hidden; }
 .rop-sig-sev-bar i { display: block; height: 100%; }
 .rop-sig-sev-bar .sev-high { background: #c46a5a; }
@@ -226,7 +226,7 @@ function typeIcon(t: string) { return TYPE_ICONS[t] ?? '💪' }
 .rop-rec-main { flex: 1; display: flex; flex-direction: column; gap: var(--hf-s-xxs); min-width: 0; }
 .rop-rec-name { font-size: var(--hf-f-xs); color: rgba(240,210,150,0.85); }
 .rop-rec-benefit { font-size: var(--hf-f-micro); color: rgba(107,159,196,0.7); }
-.rop-rec-dur { font-size: var(--hf-f-xs); color: rgba(107,159,196,0.9); font-weight: 600; }
+.rop-rec-dur { font-size: var(--hf-f-xs); color: rgba(107,159,196,0.9); font-weight: var(--hf-fw-semibold); }
 
 /* 周期化 */
 .rop-week { display: grid; grid-template-columns: repeat(7, 1fr); gap: var(--hf-s-xs); }

@@ -156,7 +156,7 @@ function onPick() {
 }
 
 .db-kicker { font-size: var(--hf-f-xs); letter-spacing: 0.12em; color: #7ab0ba; opacity: 0.9; }
-.db-title { margin: var(--hf-s-xxs) 0 0; font-size: var(--hf-f-md); font-weight: 600; color: #eaf6f7; }
+.db-title { margin: var(--hf-s-xxs) 0 0; font-size: var(--hf-f-md); font-weight: var(--hf-fw-semibold); color: #eaf6f7; }
 
 .db-count {
   flex: none;
@@ -304,7 +304,7 @@ function onPick() {
 
 .db-stat-num {
   font-size: var(--hf-f-2xl);
-  font-weight: 700;
+  font-weight: var(--hf-fw-bold);
   color: #eaf6f7;
   font-variant-numeric: tabular-nums;
 }

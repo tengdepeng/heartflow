@@ -1142,7 +1142,7 @@ function onThresholdChange(e: Event): void {
 
 .scroll-title {
   font-size: var(--hf-f-4xl);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   letter-spacing: 4px;
   color: var(--text-primary);
   font-family: var(--font-heading-zh);
@@ -1280,7 +1280,7 @@ function onThresholdChange(e: Event): void {
 
 .section-title {
   font-size: var(--hf-f-xl);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-primary);
   font-family: var(--font-heading-zh);
   letter-spacing: 1px;
@@ -1400,7 +1400,7 @@ function onThresholdChange(e: Event): void {
 
 .pillar-title {
   font-size: var(--hf-f-lg);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--accent);
   margin-bottom: var(--hf-s-sm);
   font-family: var(--font-heading-zh);
@@ -1575,7 +1575,7 @@ function onThresholdChange(e: Event): void {
 
 .scroll-item-number {
   font-size: var(--hf-f-sm);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--accent);
   white-space: nowrap;
   min-width: 65px;
@@ -1586,7 +1586,7 @@ function onThresholdChange(e: Event): void {
   font-size: var(--hf-f-xs);
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   flex-shrink: 0;
   letter-spacing: 0.5px;
 }
@@ -1615,7 +1615,7 @@ function onThresholdChange(e: Event): void {
 
 .scroll-item-title {
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-primary);
   margin-bottom: var(--hf-s-xxs);
 }
@@ -1634,7 +1634,7 @@ function onThresholdChange(e: Event): void {
   border-radius: var(--hf-r-pill);
   background: rgba(var(--accent-rgb), 0.1);
   color: var(--accent);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   margin-left: var(--hf-s-xs);
   vertical-align: middle;
   border: 1px solid rgba(var(--accent-rgb), 0.15);
@@ -1646,7 +1646,7 @@ function onThresholdChange(e: Event): void {
   border-radius: var(--hf-r-pill);
   background: rgba(64, 192, 128, 0.14);
   color: #5fd99a;
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   margin-left: var(--hf-s-xs);
   vertical-align: middle;
   border: 1px solid rgba(64, 192, 128, 0.28);
@@ -1658,7 +1658,7 @@ function onThresholdChange(e: Event): void {
   border-radius: var(--hf-r-pill);
   background: rgba(180, 180, 190, 0.12);
   color: #9a9aa6;
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   margin-left: var(--hf-s-xs);
   vertical-align: middle;
   border: 1px solid rgba(180, 180, 190, 0.22);
@@ -1686,7 +1686,7 @@ function onThresholdChange(e: Event): void {
 }
 
 .tracking-count {
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--accent-cyan);
 }
 
@@ -1773,7 +1773,7 @@ function onThresholdChange(e: Event): void {
 
 .stylus-icon {
   font-size: var(--hf-icon-sm);
-  font-weight: 300;
+  font-weight: var(--hf-fw-light);
 }
 
 .scroll-item-btn {
@@ -1875,7 +1875,7 @@ function onThresholdChange(e: Event): void {
 
 .modal-title {
   font-size: var(--hf-f-lg);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-primary);
   margin-bottom: var(--hf-s-2xl);
   text-align: center;
@@ -1909,7 +1909,7 @@ function onThresholdChange(e: Event): void {
 
 .form-label {
   font-size: var(--hf-f-xs);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-secondary);
   letter-spacing: 0.5px;
 }
@@ -2048,7 +2048,7 @@ function onThresholdChange(e: Event): void {
 .override-label {
   display: block;
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-primary);
   margin-bottom: var(--hf-s-xs);
 }
@@ -2263,7 +2263,7 @@ function onThresholdChange(e: Event): void {
 }
 
 .effect-summary-text {
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
 }
 
 .effect-summary-detail {
@@ -2288,7 +2288,7 @@ function onThresholdChange(e: Event): void {
 
 .effect-target-label {
   color: var(--accent-cyan, #5ab8a0);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
 }
 
 .effect-target-sources {
@@ -2356,7 +2356,7 @@ function onThresholdChange(e: Event): void {
   font-size: var(--hf-f-micro);
   padding: var(--hf-s-xxs) var(--hf-s-xs);
   border-radius: var(--hf-r-xs);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   flex-shrink: 0;
   letter-spacing: 0.3px;
 }
@@ -2378,7 +2378,7 @@ function onThresholdChange(e: Event): void {
 
 .effect-preview-target {
   color: var(--text-secondary);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   flex-shrink: 0;
 }
 
@@ -2475,7 +2475,7 @@ function onThresholdChange(e: Event): void {
 
 .neutral-ext-card-label {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-primary);
 }
 
@@ -2562,7 +2562,7 @@ function onThresholdChange(e: Event): void {
   flex: none;
   font-family: inherit;
   font-size: var(--hf-f-sm);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   padding: var(--hf-s-sm) var(--hf-s-md);
   border: 1px solid rgba(var(--accent-rgb), 0.3);
   border-radius: var(--hf-r-sm);

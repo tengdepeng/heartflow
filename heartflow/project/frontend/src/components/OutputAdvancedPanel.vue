@@ -286,7 +286,7 @@ function sizeLabel(bytes: number): string {
 }
 .oa-panel-title {
   font-size: var(--hf-f-md);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: #e8e4d8;
 }
 .oa-panel-sub {

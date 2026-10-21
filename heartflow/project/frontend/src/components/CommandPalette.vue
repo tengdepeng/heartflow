@@ -300,7 +300,7 @@ function onSelect(item: CommandItem) {
 .cp-label :deep(mark) {
   background: transparent;
   color: var(--accent, #d4a574);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
 }
 
 .cp-hint {

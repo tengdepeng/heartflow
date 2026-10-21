@@ -234,7 +234,7 @@ function generate() {
   display: flex; flex-direction: column; align-items: center; justify-content: center; flex-shrink: 0;
 }
 .hcarch-overall::before { content: ''; position: absolute; inset: 7px; border-radius: 50%; background: rgba(15, 13, 20, 0.92); }
-.hcarch-overall-num { position: relative; font-size: var(--hf-f-lg); font-weight: 400; color: #dce8d8; }
+.hcarch-overall-num { position: relative; font-size: var(--hf-f-lg); font-weight: var(--hf-fw-regular); color: #dce8d8; }
 .hcarch-overall-num i { font-style: normal; font-size: var(--hf-f-micro); opacity: 0.5; }
 .hcarch-overall-label { position: relative; font-size: var(--hf-f-micro); color: rgba(226, 232, 240, 0.5); margin-top: var(--hf-s-xxs); }
 .hcarch-dims { flex: 1; display: flex; flex-direction: column; gap: var(--hf-s-sm); }
@@ -242,7 +242,7 @@ function generate() {
 .hcarch-dim-label { width: 68px; font-size: var(--hf-f-xs); color: rgba(226, 232, 240, 0.55); flex-shrink: 0; }
 .hcarch-dim-bar { flex: 1; height: 6px; border-radius: var(--hf-r-pill); background: var(--bg-card, rgba(255,255,255,0.05)); overflow: hidden; }
 .hcarch-dim-bar i { display: block; height: 100%; border-radius: var(--hf-r-pill); background: linear-gradient(90deg, hsl(150 40% 50%), hsl(160 40% 45%)); }
-.hcarch-dim b { width: 26px; text-align: right; font-size: var(--hf-f-xs); font-weight: 500; color: rgba(226, 232, 240, 0.7); }
+.hcarch-dim b { width: 26px; text-align: right; font-size: var(--hf-f-xs); font-weight: var(--hf-fw-medium); color: rgba(226, 232, 240, 0.7); }
 .hcarch-date { margin: var(--hf-s-sm) 0 0; font-size: var(--hf-f-micro); color: rgba(226, 232, 240, 0.35); }
 
 .hcarch-empty { font-size: var(--hf-f-xs); line-height: 1.7; color: rgba(226, 232, 240, 0.5); }
@@ -262,7 +262,7 @@ function generate() {
 
 .hcarch-advice { list-style: none; margin: 0 0 var(--hf-s-md); padding: var(--hf-s-md) 0 0; border-top: 1px dashed rgba(var(--accent-rgb), 0.14); display: flex; flex-direction: column; gap: var(--hf-s-sm); }
 .hcarch-advice li { font-size: var(--hf-f-xs); line-height: 1.6; color: rgba(226, 232, 240, 0.6); display: flex; gap: var(--hf-s-sm); }
-.hcarch-advice li b { color: rgba(226, 232, 240, 0.8); font-weight: 500; flex-shrink: 0; }
+.hcarch-advice li b { color: rgba(226, 232, 240, 0.8); font-weight: var(--hf-fw-medium); flex-shrink: 0; }
 .hcarch-advice li.high b { color: #d8b89a; }
 
 .hcarch-history { border-top: 1px dashed rgba(var(--accent-rgb), 0.14); padding-top: var(--hf-s-sm); }

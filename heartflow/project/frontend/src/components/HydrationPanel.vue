@@ -166,7 +166,7 @@ function resetToAuto() {
   justify-content: space-between;
   margin-bottom: var(--hf-s-xs);
 }
-.hp-title { font-size: var(--hf-f-base); font-weight: 600; }
+.hp-title { font-size: var(--hf-f-base); font-weight: var(--hf-fw-semibold); }
 .hp-hint { font-size: var(--hf-f-xs); color: #6b9fc4; }
 .hp-note {
   margin: 0 0 var(--hf-s-md);
@@ -212,10 +212,10 @@ function resetToAuto() {
   align-items: center;
   justify-content: center;
 }
-.hp-ring-pct { font-size: var(--hf-f-md); font-weight: 600; }
+.hp-ring-pct { font-size: var(--hf-f-md); font-weight: var(--hf-fw-semibold); }
 .hp-ring-sub { font-size: var(--hf-f-micro); opacity: 0.55; }
 .hp-ring-info { display: flex; flex-direction: column; gap: var(--hf-s-xs); min-width: 0; }
-.hp-intake { font-size: var(--hf-f-lg); font-weight: 600; }
+.hp-intake { font-size: var(--hf-f-lg); font-weight: var(--hf-fw-semibold); }
 .hp-goal { font-size: var(--hf-f-xs); opacity: 0.7; }
 .hp-advice { font-size: var(--hf-f-xs); line-height: 1.6; opacity: 0.62; }
 
@@ -265,7 +265,7 @@ function resetToAuto() {
   justify-content: space-between;
   margin-bottom: var(--hf-s-sm);
 }
-.hp-days-title { font-size: var(--hf-f-sm); font-weight: 600; }
+.hp-days-title { font-size: var(--hf-f-sm); font-weight: var(--hf-fw-semibold); }
 .hp-days-sub { font-size: var(--hf-f-xs); opacity: 0.55; }
 .hp-bars {
   display: flex;

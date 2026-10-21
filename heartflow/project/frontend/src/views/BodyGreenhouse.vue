@@ -1025,8 +1025,8 @@ const recentLogs = computed(() =>
   border-color: rgba(var(--accent-rgb), 0.2);
 }
 .ov-label { font-size: var(--hf-f-micro); color: var(--amber-text-muted); }
-.ov-value { font-size: var(--hf-f-xl); font-weight: 500; color: var(--amber-text); }
-.ov-value small { font-size: var(--hf-f-xs); font-weight: 400; opacity: 0.6; }
+.ov-value { font-size: var(--hf-f-xl); font-weight: var(--hf-fw-medium); color: var(--amber-text); }
+.ov-value small { font-size: var(--hf-f-xs); font-weight: var(--hf-fw-regular); opacity: 0.6; }
 .ov-note { font-size: var(--hf-f-micro); color: var(--amber-text-muted); }
 .ov-note-good { color: var(--success); }
 .ov-note-mid { color: var(--warning); }
@@ -1151,7 +1151,7 @@ const recentLogs = computed(() =>
   background: var(--amber-card-hover);
 }
 .plant-visual { font-size: var(--hf-f-4xl); }
-.plant-name { font-size: var(--hf-f-sm); font-weight: 500; color: var(--amber-text); }
+.plant-name { font-size: var(--hf-f-sm); font-weight: var(--hf-fw-medium); color: var(--amber-text); }
 .plant-stat { font-size: var(--hf-f-xs); color: var(--amber-text-muted); }
 .plant-effect { font-size: var(--hf-f-micro); margin-top: var(--hf-s-xxs); }
 
@@ -1290,7 +1290,7 @@ const recentLogs = computed(() =>
   border-radius: var(--hf-r-pill);
   border: 1px solid currentColor;
   font-size: var(--hf-f-xs);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
 }
 .cycle-phase-day { font-size: var(--hf-f-xs); color: var(--amber-text-muted); }
 .cycle-predict-grid {
@@ -1308,7 +1308,7 @@ const recentLogs = computed(() =>
   border: 1px solid rgba(var(--accent-rgb), 0.08);
 }
 .cp-label { font-size: var(--hf-f-xs); color: var(--amber-text-muted); }
-.cp-value { font-size: var(--hf-f-base); font-weight: 600; color: var(--amber-text-secondary); }
+.cp-value { font-size: var(--hf-f-base); font-weight: var(--hf-fw-semibold); color: var(--amber-text-secondary); }
 .cp-sub { font-size: var(--hf-f-xs); color: var(--amber-text-muted); opacity: 0.8; }
 
 /* ===== 近期记录 ===== */
@@ -1749,8 +1749,8 @@ const recentLogs = computed(() =>
 .gh-dashboard-section { margin-bottom: var(--hf-s-2xl); position: relative; z-index: var(--hf-z-raised); }
 .gh-dashboard-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--hf-s-sm); }
 .gh-dashboard-card { padding: var(--hf-s-md) var(--hf-s-sm); border-radius: var(--hf-r-md); background: var(--card-bg); border: 1px solid rgba(var(--accent-rgb), 0.08); text-align: center; }
-.gh-dashboard-num { font-size: var(--hf-f-lg); font-weight: 500; color: var(--accent); display: block; }
-.gh-dashboard-num small { font-size: var(--hf-f-xs); font-weight: 400; opacity: 0.6; margin-left: var(--hf-s-xxs); }
+.gh-dashboard-num { font-size: var(--hf-f-lg); font-weight: var(--hf-fw-medium); color: var(--accent); display: block; }
+.gh-dashboard-num small { font-size: var(--hf-f-xs); font-weight: var(--hf-fw-regular); opacity: 0.6; margin-left: var(--hf-s-xxs); }
 .gh-dashboard-label { font-size: var(--hf-f-micro); color: rgba(var(--accent-rgb), 0.5); margin-top: var(--hf-s-xxs); display: block; }
 
 @media (max-width: 639px) {

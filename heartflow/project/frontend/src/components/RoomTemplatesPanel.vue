@@ -406,7 +406,7 @@ function removeScene(id: string): void {
 
 .rtp-stat-value {
   font-size: var(--hf-f-lg);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--accent);
   line-height: 1.2;
 }
@@ -525,7 +525,7 @@ function removeScene(id: string): void {
 .rtp-tpl-name,
 .rtp-layout-name,
 .rtp-scene-name {
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: rgba(var(--accent-rgb), 0.8);
 }
 
@@ -600,7 +600,7 @@ function removeScene(id: string): void {
   align-items: center;
   justify-content: space-between;
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: rgba(var(--accent-rgb), 0.8);
   margin-bottom: var(--hf-s-md);
 }

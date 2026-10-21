@@ -217,7 +217,7 @@ onMounted(() => {
 
 .sap-title {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: #d8dcd0;
 }
 
@@ -235,7 +235,7 @@ onMounted(() => {
 .sap-block-title {
   margin: 0;
   font-size: var(--hf-f-sm);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: #c8ccb8;
 }
 
@@ -379,7 +379,7 @@ onMounted(() => {
 
 .sap-ann-type {
   font-size: var(--hf-f-xs);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
 }
 
 .sap-ann-meta {
@@ -482,7 +482,7 @@ onMounted(() => {
 
 .sap-guide-title {
   font-size: var(--hf-f-sm);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: #d8dcd0;
 }
 

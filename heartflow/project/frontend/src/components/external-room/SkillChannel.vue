@@ -193,11 +193,11 @@ function del(id: string): void {
   background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.1);
   display: flex; flex-direction: column; gap: var(--hf-s-xxs);
 }
-.sc-stat .num { font-size: var(--hf-f-xl); font-weight: 500; color: var(--accent, #d4a574); }
+.sc-stat .num { font-size: var(--hf-f-xl); font-weight: var(--hf-fw-medium); color: var(--accent, #d4a574); }
 .sc-stat .lbl { font-size: var(--hf-f-xs); opacity: 0.5; }
 
 .sc-group { display: flex; flex-direction: column; gap: var(--hf-s-sm); }
-.sc-title { margin: 0; font-size: var(--hf-f-xs); letter-spacing: 1px; opacity: 0.55; font-weight: 500; }
+.sc-title { margin: 0; font-size: var(--hf-f-xs); letter-spacing: 1px; opacity: 0.55; font-weight: var(--hf-fw-medium); }
 
 .sc-row {
   display: flex; align-items: center; gap: var(--hf-s-md);
@@ -207,7 +207,7 @@ function del(id: string): void {
 .sc-row.off { opacity: 0.5; }
 .sc-ic { font-size: var(--hf-f-lg); flex: none; }
 .sc-meta { flex: 1; min-width: 0; }
-.sc-name { font-size: var(--hf-f-sm); font-weight: 500; }
+.sc-name { font-size: var(--hf-f-sm); font-weight: var(--hf-fw-medium); }
 .sc-desc { font-size: var(--hf-f-xs); opacity: 0.5; }
 .sc-src { font-size: var(--hf-f-micro); opacity: 0.4; flex: none; }
 .sc-src--warn { color: #e0a06a; opacity: 0.85; }

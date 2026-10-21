@@ -153,7 +153,7 @@ function addToGuzidian(): void {
 
 .rwp-query {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--ird-accent, #c46a5a);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -205,7 +205,7 @@ function addToGuzidian(): void {
 
 .rwp-hanzi-char {
   font-size: var(--hf-f-xl);
-  font-weight: 700;
+  font-weight: var(--hf-fw-bold);
   color: var(--ird-text, #2f2a24);
 }
 
@@ -249,7 +249,7 @@ function addToGuzidian(): void {
 }
 
 .rwp-personal-word {
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--ird-accent, #c46a5a);
 }
 

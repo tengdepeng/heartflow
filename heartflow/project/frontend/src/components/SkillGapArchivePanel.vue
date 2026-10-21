@@ -176,7 +176,7 @@ function gapWidth(g: { gapSize: number }): string {
 
 .sgp-title {
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-high);
   letter-spacing: 0.02em;
 }
@@ -223,7 +223,7 @@ function gapWidth(g: { gapSize: number }): string {
 .sgp-block-title {
   margin: 0;
   font-size: var(--hf-f-xs);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-secondary);
   letter-spacing: 0.03em;
 }
@@ -246,7 +246,7 @@ function gapWidth(g: { gapSize: number }): string {
 
 .sgp-cell b {
   font-size: var(--hf-f-md);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-high);
   line-height: 1.2;
 }
@@ -288,7 +288,7 @@ function gapWidth(g: { gapSize: number }): string {
 
 .sgp-gap-name {
   font-size: var(--hf-f-sm);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-high);
 }
 
@@ -348,7 +348,7 @@ function gapWidth(g: { gapSize: number }): string {
   height: 22px;
   border-radius: 50%;
   font-size: var(--hf-f-xs);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--bg-card);
   background: linear-gradient(135deg, #6b9fc4, #8a9a7a);
 }
@@ -362,7 +362,7 @@ function gapWidth(g: { gapSize: number }): string {
 
 .sgp-stage-name {
   font-size: var(--hf-f-sm);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-high);
 }
 
@@ -404,14 +404,14 @@ function gapWidth(g: { gapSize: number }): string {
 
 .sgp-milestone-title {
   font-size: var(--hf-f-sm);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-high);
 }
 
 .sgp-milestone-readiness {
   flex-shrink: 0;
   font-size: var(--hf-f-xs);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: #8a9a7a;
 }
 
@@ -454,7 +454,7 @@ function gapWidth(g: { gapSize: number }): string {
 
 .sgp-insight-text b {
   font-size: var(--hf-f-xs);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-high);
 }
 

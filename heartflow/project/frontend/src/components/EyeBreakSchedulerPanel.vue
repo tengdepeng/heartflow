@@ -98,7 +98,7 @@ onMounted(() => {
 }
 .gsp-panel-title {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   letter-spacing: 1px;
   color: rgba(240, 242, 255, 0.92);
 }
@@ -135,7 +135,7 @@ onMounted(() => {
 }
 .gsp-count-value {
   font-size: var(--hf-f-6xl);
-  font-weight: 700;
+  font-weight: var(--hf-fw-bold);
   font-variant-numeric: tabular-nums;
   color: rgba(240, 242, 255, 0.94);
   line-height: 1;
@@ -197,7 +197,7 @@ onMounted(() => {
 }
 .gsp-stat em {
   font-style: normal;
-  font-weight: 700;
+  font-weight: var(--hf-fw-bold);
   color: #f0c040;
 }
 </style>

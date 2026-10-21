@@ -207,7 +207,7 @@ function domainLabel(domain: string): string {
 }
 .gv-panel-title {
   font-size: var(--hf-f-md);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: #e8e4d8;
 }
 .gv-panel-sub {
@@ -265,7 +265,7 @@ function domainLabel(domain: string): string {
 }
 .gv-node-title {
   font-size: var(--hf-f-sm);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: #e8e4d8;
 }
 .gv-node-status {
@@ -337,7 +337,7 @@ function domainLabel(domain: string): string {
 }
 .gv-tier-num {
   font-size: var(--hf-f-xl);
-  font-weight: 700;
+  font-weight: var(--hf-fw-bold);
   color: #c9d6b8;
 }
 .gv-tier-pct {

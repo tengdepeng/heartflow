@@ -208,7 +208,7 @@ onUnmounted(() => {
 }
 .mpr-clock-time {
   font-size: var(--hf-f-lg);
-  font-weight: 700;
+  font-weight: var(--hf-fw-bold);
   font-variant-numeric: tabular-nums;
   color: var(--text-primary, #e8e0d8);
 }
@@ -321,7 +321,7 @@ onUnmounted(() => {
 }
 .mpr-item-label {
   font-size: var(--hf-f-sm);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-primary, #e8e0d8);
 }
 .mpr-badge {
@@ -442,7 +442,7 @@ onUnmounted(() => {
 .mpr-add-btn {
   padding: var(--hf-s-xs) var(--hf-s-md);
   font-size: var(--hf-f-xs);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(212, 165, 116, 0.5);
   background: rgba(212, 165, 116, 0.14);

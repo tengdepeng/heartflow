@@ -235,11 +235,11 @@ function edgeLabel(from: GoalStatus, to: GoalStatus): string {
 .gsm-detail-lum { margin-left: auto; width: 14px; height: 14px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.15); }
 
 .gsm-block { padding: var(--hf-s-md); border-radius: var(--hf-r-md); background: rgba(255, 255, 255, 0.03); margin-top: var(--hf-s-sm); }
-.gsm-block-title { font-size: var(--hf-f-xs); font-weight: 600; color: rgba(232, 221, 208, 0.85); margin-bottom: var(--hf-s-sm); }
+.gsm-block-title { font-size: var(--hf-f-xs); font-weight: var(--hf-fw-semibold); color: rgba(232, 221, 208, 0.85); margin-bottom: var(--hf-s-sm); }
 .gsm-block-title--row { display: flex; align-items: center; gap: var(--hf-s-sm); }
 .gsm-transitions { display: flex; flex-wrap: wrap; gap: var(--hf-s-sm); }
 .gsm-transition { display: flex; align-items: baseline; gap: var(--hf-s-sm); padding: var(--hf-s-sm) var(--hf-s-sm); border-radius: var(--hf-r-sm); background: rgba(255, 255, 255, 0.04); font-size: var(--hf-f-xs); }
-.gsm-transition-path { color: rgba(232, 221, 208, 0.85); font-weight: 600; }
+.gsm-transition-path { color: rgba(232, 221, 208, 0.85); font-weight: var(--hf-fw-semibold); }
 .gsm-transition-label { color: var(--gsm-accent); }
 .gsm-transition-desc { color: rgba(232, 221, 208, 0.5); font-size: var(--hf-f-xs); }
 .gsm-auto { margin-top: var(--hf-s-sm); display: flex; align-items: center; gap: var(--hf-s-sm); font-size: var(--hf-f-xs); color: rgba(240, 192, 64, 0.85); }
@@ -249,7 +249,7 @@ function edgeLabel(from: GoalStatus, to: GoalStatus): string {
 .gsm-health-level--healthy { color: #8a9a7a; background: rgba(138, 154, 122, 0.16); }
 .gsm-health-level--warning { color: #f0c040; background: rgba(240, 192, 64, 0.16); }
 .gsm-health-level--critical { color: #c46a5a; background: rgba(196, 106, 90, 0.16); }
-.gsm-health-score { font-size: var(--hf-f-xs); font-weight: 700; color: rgba(232, 221, 208, 0.9); }
+.gsm-health-score { font-size: var(--hf-f-xs); font-weight: var(--hf-fw-bold); color: rgba(232, 221, 208, 0.9); }
 .gsm-bar { height: 6px; border-radius: var(--hf-r-pill); background: rgba(255, 255, 255, 0.08); overflow: hidden; }
 .gsm-bar-fill { display: block; height: 100%; border-radius: var(--hf-r-pill); }
 .gsm-bar-fill--healthy { background: linear-gradient(90deg, #8a9a7a, #a8b68f); }
@@ -265,8 +265,8 @@ function edgeLabel(from: GoalStatus, to: GoalStatus): string {
 
 /* ③ 需要关注 */
 .gsm-focus { margin-top: var(--hf-s-lg); }
-.gsm-focus-title { font-size: var(--hf-f-xs); font-weight: 600; color: rgba(232, 221, 208, 0.85); margin-bottom: var(--hf-s-sm); display: flex; align-items: center; gap: var(--hf-s-sm); }
-.gsm-focus-hint { font-weight: 400; color: rgba(232, 221, 208, 0.45); font-size: var(--hf-f-xs); }
+.gsm-focus-title { font-size: var(--hf-f-xs); font-weight: var(--hf-fw-semibold); color: rgba(232, 221, 208, 0.85); margin-bottom: var(--hf-s-sm); display: flex; align-items: center; gap: var(--hf-s-sm); }
+.gsm-focus-hint { font-weight: var(--hf-fw-regular); color: rgba(232, 221, 208, 0.45); font-size: var(--hf-f-xs); }
 .gsm-focus-list { display: flex; flex-direction: column; gap: var(--hf-s-xs); }
 .gsm-focus-item { display: flex; align-items: center; gap: var(--hf-s-sm); padding: var(--hf-s-sm) var(--hf-s-md); border-radius: var(--hf-r-md); border: 1px solid rgba(255, 255, 255, 0.07); background: rgba(255, 255, 255, 0.02); cursor: pointer; text-align: left; transition: border-color var(--hf-motion-md); }
 .gsm-focus-item:hover { border-color: var(--gsm-accent); }
@@ -274,5 +274,5 @@ function edgeLabel(from: GoalStatus, to: GoalStatus): string {
 .gsm-focus-text { display: flex; flex-direction: column; min-width: 0; flex: 1; }
 .gsm-focus-name { font-size: var(--hf-f-sm); color: rgba(232, 221, 208, 0.9); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .gsm-focus-sub { font-size: var(--hf-f-xs); color: rgba(232, 221, 208, 0.5); }
-.gsm-focus-score { font-size: var(--hf-f-xs); font-weight: 700; }
+.gsm-focus-score { font-size: var(--hf-f-xs); font-weight: var(--hf-fw-bold); }
 </style>

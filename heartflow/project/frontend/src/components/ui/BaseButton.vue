@@ -41,7 +41,7 @@ defineEmits<{ (e: 'click', ev: MouseEvent): void }>()
   border-radius: var(--hf-r-md, 10px);
   font-family: var(--font-body-zh);
   font-size: var(--hf-f-base, 14px);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   line-height: 1.2;
   cursor: pointer;
   user-select: none;

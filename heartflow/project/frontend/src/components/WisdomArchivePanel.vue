@@ -174,7 +174,7 @@ function formatDate(iso: string | null): string {
 }
 .wap-title {
   font-size: var(--hf-f-md);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   letter-spacing: 2px;
   color: #e8dcc0;
 }
@@ -214,7 +214,7 @@ function formatDate(iso: string | null): string {
 }
 .wap-card-t {
   font-size: var(--hf-f-xs);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: rgba(168, 160, 104, 0.6);
   letter-spacing: 1px;
 }
@@ -243,7 +243,7 @@ function formatDate(iso: string | null): string {
 }
 .wap-ov-cell b {
   font-size: var(--hf-f-xl);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: #e8dcc0;
   line-height: 1.1;
 }
@@ -323,7 +323,7 @@ function formatDate(iso: string | null): string {
 }
 .wap-rhy-cell b {
   font-size: var(--hf-f-lg);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: #e8dcc0;
   line-height: 1.1;
 }
@@ -334,7 +334,7 @@ function formatDate(iso: string | null): string {
 }
 .wap-health-score {
   font-size: var(--hf-f-4xl);
-  font-weight: 700;
+  font-weight: var(--hf-fw-bold);
   color: #e8dcc0;
   line-height: 1;
 }

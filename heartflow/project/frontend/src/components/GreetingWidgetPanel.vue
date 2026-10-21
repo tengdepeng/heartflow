@@ -270,7 +270,7 @@ function resetWidgets() {
 }
 .gwp-title {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-primary, #e8e0d8);
 }
 .gwp-sub {
@@ -288,7 +288,7 @@ function resetWidgets() {
 }
 .gwp-block-title {
   font-size: var(--hf-f-xs);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-primary, #e8e0d8);
 }
 .gwp-row {
@@ -348,7 +348,7 @@ function resetWidgets() {
 }
 .gwp-preview-msg {
   font-size: var(--hf-f-sm);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-primary, #e8e0d8);
 }
 .gwp-preview-sub {
@@ -398,7 +398,7 @@ function resetWidgets() {
 }
 .gwp-stat-value {
   font-size: var(--hf-f-md);
-  font-weight: 700;
+  font-weight: var(--hf-fw-bold);
   color: #f0c040;
 }
 .gwp-stat-label {
@@ -430,7 +430,7 @@ function resetWidgets() {
 }
 .gwp-widget-title {
   font-size: var(--hf-f-sm);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-primary, #e8e0d8);
 }
 .gwp-widget-meta {

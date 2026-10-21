@@ -283,7 +283,7 @@ function doExport() {
 }
 .atp-title {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   letter-spacing: 1px;
   color: var(--text-high);
 }
@@ -385,7 +385,7 @@ function doExport() {
 }
 .atp-seg-label {
   font-size: var(--hf-f-sm);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-high);
 }
 .atp-seg-meta {
@@ -460,7 +460,7 @@ function doExport() {
 }
 .atp-block-label {
   font-size: var(--hf-f-sm);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-high);
 }
 .atp-agg-list {

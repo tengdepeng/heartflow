@@ -207,7 +207,7 @@ function dueClass(t: Task): string {
 }
 .qbp-title {
   font-size: var(--hf-f-md);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-primary, #e8e0d8);
   letter-spacing: 0.02em;
 }
@@ -302,7 +302,7 @@ function dueClass(t: Task): string {
 }
 .qbp-sum-item b {
   color: var(--qbp-c, #f0c040);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
 }
 .qbp-board {
   display: grid;
@@ -325,7 +325,7 @@ function dueClass(t: Task): string {
 }
 .qbp-col-label {
   font-size: var(--hf-f-sm);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--qbp-c, #f0c040);
 }
 .qbp-col-count {
@@ -360,7 +360,7 @@ function dueClass(t: Task): string {
 .qbp-task-title {
   display: block;
   font-size: var(--hf-f-xs);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-primary, #e8e0d8);
   margin-bottom: var(--hf-s-xs);
   word-break: break-all;

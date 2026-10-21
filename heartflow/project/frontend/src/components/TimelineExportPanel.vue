@@ -208,7 +208,7 @@ function clearHistory(): void {
   justify-content: space-between;
 }
 .tep-head-titles { display: flex; flex-direction: column; gap: var(--hf-s-xxs); }
-.tep-title { font-size: var(--hf-f-lg); font-weight: 700; color: #3a4a3a; }
+.tep-title { font-size: var(--hf-f-lg); font-weight: var(--hf-fw-bold); color: #3a4a3a; }
 .tep-sub { font-size: var(--hf-f-xs); color: #8a9a8a; }
 .tep-year-chip {
   font-size: var(--hf-f-xs); color: #6b7a6b; background: #eef3ee; border: 1px solid #dce6dc;

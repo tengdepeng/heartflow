@@ -107,7 +107,7 @@ const ringStyle = computed(() => ({
 }
 .ta-panel-title {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   letter-spacing: 1px;
   color: rgba(240, 242, 255, 0.92);
 }
@@ -127,7 +127,7 @@ const ringStyle = computed(() => ({
 }
 .ta-block-label {
   font-size: var(--hf-f-xs);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   letter-spacing: 1px;
   color: var(--text-medium);
 }
@@ -156,11 +156,11 @@ const ringStyle = computed(() => ({
 .ta-score-num {
   position: relative;
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
 }
 .ta-score-label {
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
 }
 .ta-stats {
   display: grid;
@@ -178,7 +178,7 @@ const ringStyle = computed(() => ({
 }
 .ta-stat-num {
   font-size: var(--hf-f-md);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: rgba(240, 242, 255, 0.92);
 }
 .ta-stat-label {

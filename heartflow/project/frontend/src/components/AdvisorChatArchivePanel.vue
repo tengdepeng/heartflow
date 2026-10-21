@@ -84,8 +84,8 @@ const tierColor = computed(() => {
   justify-content: space-between;
   margin-bottom: var(--hf-s-sm);
 }
-.dap-title { font-size: var(--hf-f-sm); font-weight: 600; color: rgba(240, 232, 224, 0.9); }
-.dap-tier { font-size: var(--hf-f-xs); font-weight: 600; }
+.dap-title { font-size: var(--hf-f-sm); font-weight: var(--hf-fw-semibold); color: rgba(240, 232, 224, 0.9); }
+.dap-tier { font-size: var(--hf-f-xs); font-weight: var(--hf-fw-semibold); }
 
 .dap-stats {
   display: grid;
@@ -102,7 +102,7 @@ const tierColor = computed(() => {
   border-radius: var(--hf-r-sm);
   background: rgba(0, 0, 0, 0.18);
 }
-.dap-stat-n { font-size: var(--hf-f-md); font-weight: 600; color: var(--accent); }
+.dap-stat-n { font-size: var(--hf-f-md); font-weight: var(--hf-fw-semibold); color: var(--accent); }
 .dap-stat-l { font-size: var(--hf-f-micro); color: rgba(var(--accent-rgb), 0.5); }
 
 .dap-affinity { margin-bottom: var(--hf-s-sm); }
@@ -113,7 +113,7 @@ const tierColor = computed(() => {
   color: rgba(232, 221, 208, 0.6);
   margin-bottom: var(--hf-s-xs);
 }
-.dap-affinity-val { color: var(--accent); font-weight: 600; }
+.dap-affinity-val { color: var(--accent); font-weight: var(--hf-fw-semibold); }
 .dap-affinity-bar {
   height: 6px;
   border-radius: var(--hf-r-hair);

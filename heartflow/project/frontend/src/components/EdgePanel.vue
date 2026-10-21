@@ -314,7 +314,7 @@ const actions = [
 
 .panel-title {
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
 }
 
@@ -387,7 +387,7 @@ const actions = [
 
 .adjacent-name {
   font-size: var(--hf-f-sm);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
 }
 
 .adjacent-desc {
@@ -452,7 +452,7 @@ const actions = [
 
 .action-label {
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
 }
 
 .action-desc {

@@ -1223,7 +1223,7 @@ function savePerson() {
 
 .ov-value {
   font-size: var(--hf-f-xl);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: rgba(var(--text-primary-rgb), 0.85);
 }
 
@@ -1251,7 +1251,7 @@ function savePerson() {
   background: rgba(var(--accent-rgb), 0.08);
   color: var(--accent);
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   font-family: inherit;
   cursor: pointer;
   transition: all var(--hf-motion-md);
@@ -1307,7 +1307,7 @@ function savePerson() {
 
 .ro-title {
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: rgba(var(--text-primary-rgb), 0.85);
 }
 
@@ -1326,7 +1326,7 @@ function savePerson() {
   align-items: center;
   justify-content: center;
   font-size: var(--hf-f-xs);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   font-variant-numeric: tabular-nums;
   color: var(--accent);
   background: rgba(var(--accent-rgb), 0.12);
@@ -1389,7 +1389,7 @@ function savePerson() {
   align-items: center;
   justify-content: center;
   font-size: var(--hf-f-sm);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   flex-shrink: 0;
 }
 
@@ -1403,7 +1403,7 @@ function savePerson() {
 
 .ro-name {
   font-size: var(--hf-f-sm);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: rgba(var(--text-primary-rgb), 0.85);
 }
 
@@ -1466,7 +1466,7 @@ function savePerson() {
 
 .net-node-label {
   font-size: var(--hf-f-xs);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
 }
 
 .net-rel-label {
@@ -1492,7 +1492,7 @@ function savePerson() {
 
 .nt-name {
   font-size: var(--hf-f-sm);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-primary);
 }
 
@@ -1588,7 +1588,7 @@ function savePerson() {
   align-items: center;
   justify-content: center;
   font-size: var(--hf-f-md);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   flex-shrink: 0;
 }
 
@@ -1599,7 +1599,7 @@ function savePerson() {
 
 .card-name {
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   display: block;
   color: var(--text-high);
 }
@@ -1612,7 +1612,7 @@ function savePerson() {
 .closeness {
   font-size: var(--hf-f-xs);
   color: var(--accent);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   font-variant-numeric: tabular-nums;
 }
 
@@ -1842,7 +1842,7 @@ function savePerson() {
 }
 
 .cc-text {
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
 }
 
 .cc-cycle {
@@ -1899,7 +1899,7 @@ function savePerson() {
 
 .modal-card h3 {
   font-size: var(--hf-f-md);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-high);
   margin: 0;
   text-align: center;
@@ -2159,7 +2159,7 @@ function savePerson() {
   color: var(--bg-primary);
   font-family: inherit;
   font-size: var(--hf-f-sm);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   cursor: pointer;
   transition: all var(--hf-motion-md);
 }
@@ -2269,7 +2269,7 @@ function savePerson() {
 .ft-root-text {
   fill: var(--bg-primary);
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   dominant-baseline: central;
 }
 
@@ -2288,7 +2288,7 @@ function savePerson() {
 .ft-member-initial {
   fill: rgba(var(--text-primary-rgb), 0.75);
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   dominant-baseline: central;
 }
 
@@ -2378,7 +2378,7 @@ function savePerson() {
 
 .ms-card-name {
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: rgba(var(--text-primary-rgb), 0.85);
 }
 
@@ -2442,7 +2442,7 @@ function savePerson() {
 
 .ms-form-title {
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: rgba(var(--text-primary-rgb), 0.8);
   margin: 0;
   text-align: center;
@@ -2513,7 +2513,7 @@ function savePerson() {
   color: var(--bg-primary);
   font-family: inherit;
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   cursor: pointer;
   transition: all var(--hf-motion-md);
   letter-spacing: 1px;

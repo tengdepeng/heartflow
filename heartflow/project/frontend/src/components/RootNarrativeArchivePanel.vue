@@ -249,7 +249,7 @@ onMounted(() => {
 
 .rna-title {
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-high);
   letter-spacing: 0.02em;
 }
@@ -316,7 +316,7 @@ onMounted(() => {
 .rna-block-title {
   margin: 0;
   font-size: var(--hf-f-sm);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-high);
 }
 
@@ -376,7 +376,7 @@ onMounted(() => {
 
 .rna-paragraph-era {
   font-size: var(--hf-f-xs);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-secondary);
 }
 
@@ -445,7 +445,7 @@ onMounted(() => {
 .rna-mini-title {
   margin: 0;
   font-size: var(--hf-f-xs);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-secondary);
 }
 
@@ -461,7 +461,7 @@ onMounted(() => {
   flex-shrink: 0;
   min-width: 72px;
   font-size: var(--hf-f-xs);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: #c4956a;
 }
 
@@ -539,7 +539,7 @@ onMounted(() => {
 
 .rna-insight-text b {
   font-size: var(--hf-f-xs);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-high);
 }
 

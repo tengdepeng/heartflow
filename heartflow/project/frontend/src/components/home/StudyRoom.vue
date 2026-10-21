@@ -545,7 +545,7 @@ onMounted(() => {
 
 .study-title {
   font-size: var(--hf-f-2xl);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   font-family: var(--font-heading-zh);
   letter-spacing: 3px;
   color: var(--text-primary);
@@ -572,7 +572,7 @@ onMounted(() => {
 
 .summary-item b {
   color: var(--amber-100);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   font-variant-numeric: tabular-nums;
 }
 
@@ -583,7 +583,7 @@ onMounted(() => {
 /* ---- 通用面板标题 ---- */
 .section-title {
   font-size: var(--hf-f-xs);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-dim);
   margin: 0;
   letter-spacing: 1.5px;
@@ -755,7 +755,7 @@ onMounted(() => {
 
 .category-name {
   font-size: var(--hf-f-xs);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: rgba(240, 213, 176, 0.5);
   margin: 0;
   letter-spacing: 0.5px;
@@ -811,7 +811,7 @@ onMounted(() => {
 
 .book-title {
   font-size: var(--hf-f-xs);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-primary);
   line-height: 1.4;
   display: -webkit-box;
@@ -917,7 +917,7 @@ onMounted(() => {
 
 .crystal-inten {
   font-size: var(--hf-f-sm);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--crystal-color, #f0d5b0);
   font-variant-numeric: tabular-nums;
 }
@@ -999,7 +999,7 @@ onMounted(() => {
 
 .action-label {
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--amber-100);
   letter-spacing: 0.5px;
 }
@@ -1248,7 +1248,7 @@ onMounted(() => {
 
 .detail-inten {
   font-size: var(--hf-f-base);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--amber-100);
   font-variant-numeric: tabular-nums;
 }
@@ -1261,7 +1261,7 @@ onMounted(() => {
 
 .detail-title {
   font-size: var(--hf-f-md);
-  font-weight: 400;
+  font-weight: var(--hf-fw-regular);
   color: var(--text-primary);
   margin: 0 0 var(--hf-s-md);
   line-height: 1.4;

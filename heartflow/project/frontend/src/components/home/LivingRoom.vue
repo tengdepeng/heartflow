@@ -388,7 +388,7 @@ onMounted(() => {
 
 .header__title {
   font-size: var(--hf-f-2xl);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   font-family: var(--font-heading-zh);
   letter-spacing: 3px;
   color: var(--text-primary);
@@ -405,7 +405,7 @@ onMounted(() => {
 /* ---- 通用标题 ---- */
 .section-title {
   font-size: var(--hf-f-xs);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-dim);
   margin: 0 0 var(--hf-s-md);
   letter-spacing: 1.5px;
@@ -447,7 +447,7 @@ onMounted(() => {
 
 .visitor-toggle__label {
   font-size: var(--hf-f-sm);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--text-primary);
 }
 
@@ -523,7 +523,7 @@ onMounted(() => {
 
 .activity-card__value {
   font-size: var(--hf-f-3xl);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--amber-50);
   font-variant-numeric: tabular-nums;
   line-height: 1;
@@ -654,7 +654,7 @@ onMounted(() => {
 }
 
 .nav-btn__label {
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   letter-spacing: 0.5px;
 }
 

@@ -156,7 +156,7 @@ onMounted(() => {
 
 .rfl-title {
   font-size: var(--hf-f-md);
-  font-weight: 700;
+  font-weight: var(--hf-fw-bold);
 }
 
 .rfl-sub {
@@ -166,7 +166,7 @@ onMounted(() => {
 
 .rfl-badge {
   font-size: var(--hf-f-xs);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   padding: var(--hf-s-xs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
   background: rgba(138, 154, 122, 0.22);
@@ -186,7 +186,7 @@ onMounted(() => {
 
 .rfl-block-title {
   font-size: var(--hf-f-base);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   margin-bottom: var(--hf-s-xs);
 }
 
@@ -291,7 +291,7 @@ onMounted(() => {
 }
 
 .rfl-card-id {
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   font-size: var(--hf-f-sm);
 }
 

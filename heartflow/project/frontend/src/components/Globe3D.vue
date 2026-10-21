@@ -456,7 +456,7 @@ onBeforeUnmount(() => {
 }
 .globe3d-tooltip-name {
   font-size: var(--hf-f-sm);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: rgba(180, 220, 255, 0.9);
 }
 .globe3d-tooltip-city {

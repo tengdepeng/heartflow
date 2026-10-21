@@ -514,7 +514,7 @@ onMounted(() => {
 .wp-title {
   text-align: center;
   font-size: var(--hf-f-xl);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   letter-spacing: 6px;
   color: var(--accent);
   margin: 0 0 var(--hf-s-2xl) 0;
@@ -542,13 +542,13 @@ onMounted(() => {
 }
 .wp-stat-num {
   font-size: var(--hf-f-xl);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: var(--accent);
   letter-spacing: 1px;
 }
 .domain-label {
   font-size: var(--hf-f-md);
-  font-weight: 400;
+  font-weight: var(--hf-fw-regular);
   color: rgba(var(--accent-rgb), 0.7);
 }
 .wp-stat-label {
@@ -717,7 +717,7 @@ section h3 {
   font-size: var(--hf-f-base);
   color: rgba(var(--accent-rgb), 0.6);
   margin-bottom: var(--hf-s-sm);
-  font-weight: 400;
+  font-weight: var(--hf-fw-regular);
 }
 .hint {
   font-size: var(--hf-f-xs);
@@ -756,7 +756,7 @@ section h3 {
   font-size: var(--hf-f-sm);
   color: var(--accent);
   margin-bottom: var(--hf-s-xs);
-  font-weight: 400;
+  font-weight: var(--hf-fw-regular);
 }
 .wp-hammer-act p {
   font-size: var(--hf-f-xs);
@@ -832,7 +832,7 @@ section h3 {
 }
 .record-count {
   font-size: var(--hf-f-xs);
-  font-weight: 400;
+  font-weight: var(--hf-fw-regular);
   color: rgba(var(--accent-rgb), 0.35);
 }
 .wp-record-card {

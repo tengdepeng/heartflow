@@ -163,7 +163,7 @@ function pathTargetLabel(t: string): string {
 
 .bbp-title {
   font-size: var(--hf-f-md);
-  font-weight: 700;
+  font-weight: var(--hf-fw-bold);
   letter-spacing: 0.02em;
 }
 
@@ -187,7 +187,7 @@ function pathTargetLabel(t: string): string {
 
 .bbp-card-t {
   font-size: var(--hf-f-sm);
-  font-weight: 700;
+  font-weight: var(--hf-fw-bold);
   opacity: 0.9;
 }
 

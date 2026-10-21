@@ -691,7 +691,7 @@ function featureChips(res: ClassicalVerbResolution): Chip[] {
 
 .mc-cite {
   font-size: var(--hf-f-xl);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-primary, #e8e0d8);
 }
 
@@ -805,7 +805,7 @@ function featureChips(res: ClassicalVerbResolution): Chip[] {
 
 .mc-vocab-title {
   font-size: var(--hf-f-md);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-primary, #e8e0d8);
 }
 
@@ -849,7 +849,7 @@ function featureChips(res: ClassicalVerbResolution): Chip[] {
   border: none;
   color: var(--text-bright, #e8e0d8);
   font-size: var(--hf-f-lg);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   cursor: pointer;
   padding: 0;
 }
@@ -923,7 +923,7 @@ function featureChips(res: ClassicalVerbResolution): Chip[] {
 .mc-vocab-static {
   flex: 1 1 auto;
   font-size: var(--hf-f-lg);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-primary, #e8e0d8);
 }
 </style>

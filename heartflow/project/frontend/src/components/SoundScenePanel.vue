@@ -216,7 +216,7 @@ watch(scene, () => {
 }
 .ssp-title {
   font-size: var(--hf-f-md);
-  font-weight: 700;
+  font-weight: var(--hf-fw-bold);
 }
 .ssp-sub {
   font-size: var(--hf-f-xs);
@@ -251,7 +251,7 @@ watch(scene, () => {
 }
 .ssp-block-label {
   font-size: var(--hf-f-xs);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   opacity: 0.7;
 }
 .ssp-active {

@@ -226,7 +226,7 @@ function save() {
 .snp-graph-wrap { padding: var(--hf-s-sm); border-radius: var(--hf-r-md); background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); margin-bottom: var(--hf-s-sm); }
 .snp-graph { width: 100%; height: auto; display: block; }
 .snp-node-text { font-size: var(--hf-f-xs); fill: #e8ddd0; font-family: inherit; }
-.snp-node-center { font-size: var(--hf-f-base); font-weight: 600; fill: #f0c040; }
+.snp-node-center { font-size: var(--hf-f-base); font-weight: var(--hf-fw-semibold); fill: #f0c040; }
 .snp-edge-label { font-size: var(--hf-f-micro); text-anchor: middle; }
 
 .snp-legend { display: flex; flex-wrap: wrap; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-md); }

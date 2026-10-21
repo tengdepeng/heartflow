@@ -292,7 +292,7 @@ onUnmounted(() => {
 
 .balcony-title {
   font-size: var(--hf-f-2xl);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   font-family: var(--font-heading-zh);
   letter-spacing: 3px;
   color: var(--text-primary);
@@ -328,7 +328,7 @@ onUnmounted(() => {
 
 .clock-time {
   font-size: var(--hf-f-6xl);
-  font-weight: 300;
+  font-weight: var(--hf-fw-light);
   letter-spacing: 4px;
   color: #b8d0e8;
   font-variant-numeric: tabular-nums;
@@ -502,7 +502,7 @@ onUnmounted(() => {
 
 .stat-value {
   font-size: var(--hf-f-2xl);
-  font-weight: 500;
+  font-weight: var(--hf-fw-medium);
   color: #b8d0e8;
   font-variant-numeric: tabular-nums;
 }
