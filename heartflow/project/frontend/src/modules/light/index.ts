@@ -196,6 +196,17 @@ export {
 } from './light-audio-custom'
 export type { CustomAudio } from './light-audio-custom'
 
+// ---- INCR-663 · 21 天光行旅程引擎 ----
+export {
+  JOURNEY_DAYS,
+  JOURNEY_BANNED,
+  computeJourneyDay,
+  computeJourneySnapshot,
+  getJourneyDayMeta,
+  checkJourneyCompliance,
+} from './light-journey'
+export type { JourneyDay, JourneySnapshot } from './light-journey'
+
 // ---- 呈现式记忆节律引擎（INCR-561/565：市面借鉴反哺 · 规格记忆认知群）----
 export {
   forgettingCurve,
