@@ -93,6 +93,18 @@
         </div>
       </div>
 
+      <!-- INCR-661 · 心率显示（冥想进行中才显示） -->
+      <div
+        v-if="(timer.state.value === 'running' || timer.state.value === 'paused') && hrDisplay.bpm !== null"
+        class="mt-hr-strip"
+      >
+        <span class="mt-hr-icon">♥</span>
+        <span class="mt-hr-value">{{ hrDisplay.bpm }}</span>
+        <span class="mt-hr-unit">BPM</span>
+        <span v-if="hrDisplay.source === 'baseline'" class="mt-hr-badge">基线</span>
+        <span class="mt-hr-hint">{{ hrDisplay.hint }}</span>
+      </div>
+
       <!-- 完成状态温和提示（不评价好坏） -->
       <div v-if="timer.state.value === 'completed'" class="mt-complete-note">
         你刚才安静了 {{ elapsedMinutesRounded }} 分钟。就够了。
@@ -136,8 +148,22 @@ import { useMeditationTimer } from '../modules/light/light-timer'
 import { MEDITATION_TYPE_META } from '../modules/light/types'
 import type { MeditationType } from '../modules/light/types'
 import BreathOverlay from './BreathOverlay.vue'
+import { useHealthStore } from '../stores/health'
+import { probeBluetooth, getLatestBaselineBpm, resolveHeartRateDisplay } from '../modules/light/light-heart-realtime'
 
 const timer = useMeditationTimer()
+const healthStore = useHealthStore()
+
+// ---- INCR-661 · 心率显示桥接 ----
+const hrProbe = probeBluetooth()
+const baselineBpm = computed(() =>
+  getLatestBaselineBpm(
+    (healthStore.restingHrRecords ?? [] as { bpm: number }[]).map((r: { bpm: number }) => r.bpm),
+  ),
+)
+const hrDisplay = computed(() =>
+  resolveHeartRateDisplay(null, baselineBpm.value, hrProbe),
+)
 
 // config / state 都是 reactive 对象（不是 ref），template 和 script 都直接访问属性
 const typeKeys: MeditationType[] = [
@@ -388,6 +414,49 @@ function onSelectType(t: MeditationType) {
 }
 .mt-btn-skip:hover {
   color: rgba(255, 255, 255, 0.6);
+}
+
+/* ============================================================
+   INCR-661 · 心率显示 strip
+   ============================================================ */
+.mt-hr-strip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  padding: 6px 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  font-size: 0.78rem;
+}
+.mt-hr-icon {
+  color: #e88;
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
+.mt-hr-value {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+.mt-hr-unit {
+  color: var(--text-muted, rgba(255, 255, 255, 0.45));
+  font-size: 0.68rem;
+}
+.mt-hr-badge {
+  margin-left: 2px;
+  padding: 1px 6px;
+  font-size: 0.6rem;
+  color: rgba(200, 200, 255, 0.8);
+  background: rgba(200, 200, 255, 0.08);
+  border-radius: 4px;
+}
+.mt-hr-hint {
+  margin-left: auto;
+  color: var(--text-muted, rgba(255, 255, 255, 0.38));
+  font-size: 0.68rem;
 }
 
 /* ============================================================

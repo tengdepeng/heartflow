@@ -174,6 +174,14 @@ export {
 } from './light-breath'
 export type { BreathPhase, BreathPattern, BreathPhaseResult } from './light-breath'
 
+// ---- INCR-661 · 冥想心率显示引擎 ----
+export {
+  probeBluetooth,
+  getLatestBaselineBpm,
+  resolveHeartRateDisplay,
+} from './light-heart-realtime'
+export type { BluetoothProbe, HeartRateDisplay } from './light-heart-realtime'
+
 // ---- 呈现式记忆节律引擎（INCR-561/565：市面借鉴反哺 · 规格记忆认知群）----
 export {
   forgettingCurve,
