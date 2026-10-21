@@ -7,10 +7,21 @@
   - 单例 useLightAudio：isLoading 互斥防连点 + AudioContext.resume 后再 start
 -->
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useLightAudio, recommendSoundForMeditation } from '../modules/light/light-audio'
 import { SOURCE_LIBRARY, SOUND_CATEGORY_META } from '../modules/sound-scene/sound-scene'
+import {
+  CUSTOM_AUDIO_MAX_BYTES,
+  formatFileSize,
+  getCustomAudioBlob,
+  getCustomAudios,
+  isIndexedDBAvailable,
+  removeCustomAudio,
+  saveCustomAudio,
+  validateCustomAudio,
+} from '../modules/light/light-audio-custom'
 import type { MeditationType } from '../modules/light/types'
+import type { CustomAudio } from '../modules/light/light-audio-custom'
 
 // ---- Props：当前冥想类型（TimerPanel 选了哪个类型 → 自动推荐对应声场）----
 const props = defineProps<{
@@ -31,15 +42,98 @@ const recommendedMeta = computed(() =>
     : null,
 )
 
-// ---- 分类 tab ----
-type CategoryTab = 'all' | 'white' | 'rain' | 'nature' | 'ambient' | 'tone'
+// ---- 分类 tab（INCR-662 扩展 custom）----
+type CategoryTab = 'all' | 'white' | 'rain' | 'nature' | 'ambient' | 'tone' | 'custom'
 const category = ref<CategoryTab>('all')
 
 const filtered = computed(() =>
-  category.value === 'all'
+  category.value === 'all' || category.value === 'custom'
     ? SOURCE_LIBRARY
     : SOURCE_LIBRARY.filter(s => s.category === category.value),
 )
+
+// ---- INCR-662 · 自定义音频 ----
+const customList = ref<CustomAudio[]>([])
+const isDB = isIndexedDBAvailable()
+const uploadError = ref<string>('')
+const uploading = ref(false)
+let currentCustomAudio: HTMLAudioElement | null = null
+let currentCustomUrl: string | null = null
+const playingCustomId = ref<string | null>(null)
+
+async function loadCustomList() {
+  if (!isDB) return
+  try { customList.value = await getCustomAudios() } catch { /* 忽略 */ }
+}
+
+onMounted(loadCustomList)
+
+onBeforeUnmount(() => {
+  stopCustomAudio()
+})
+
+function stopCustomAudio() {
+  if (currentCustomAudio) {
+    currentCustomAudio.pause()
+    currentCustomAudio.src = ''
+    currentCustomAudio = null
+  }
+  if (currentCustomUrl) {
+    URL.revokeObjectURL(currentCustomUrl)
+    currentCustomUrl = null
+  }
+  playingCustomId.value = null
+}
+
+async function toggleCustom(id: string) {
+  // 已经在播放 → 停止
+  if (playingCustomId.value === id) {
+    stopCustomAudio()
+    return
+  }
+  // 先停掉正在播的
+  stopCustomAudio()
+  try {
+    const blob = await getCustomAudioBlob(id)
+    if (!blob) return
+    const url = URL.createObjectURL(blob)
+    currentCustomUrl = url
+    const el = new Audio(url)
+    el.onended = stopCustomAudio
+    await el.play()
+    currentCustomAudio = el
+    playingCustomId.value = id
+  } catch {
+    stopCustomAudio()
+  }
+}
+
+async function uploadFile(e: Event) {
+  uploadError.value = ''
+  const input = e.target as HTMLInputElement
+  const file = input.files?.[0]
+  if (!file) return
+  const v = validateCustomAudio(file)
+  if (!v.ok) { uploadError.value = v.reason ?? '上传失败'; input.value = ''; return }
+  uploading.value = true
+  try {
+    await saveCustomAudio(file)
+    await loadCustomList()
+    input.value = ''
+  } catch (err) {
+    uploadError.value = err instanceof Error ? err.message : '上传失败'
+  } finally {
+    uploading.value = false
+  }
+}
+
+async function deleteCustom(id: string) {
+  stopCustomAudio()
+  try {
+    await removeCustomAudio(id)
+    customList.value = customList.value.filter(c => c.id !== id)
+  } catch { /* 忽略 */ }
+}
 
 // ---- 播放控制 ----
 async function toggle(soundId: string) {
@@ -78,16 +172,16 @@ watch(recommendedId, (id) => {
     <!-- 分类 tab -->
     <div class="cat-tabs">
       <button
-        v-for="c in (['all', 'white', 'rain', 'nature', 'ambient', 'tone'] as const)"
+        v-for="c in (['all', 'white', 'rain', 'nature', 'ambient', 'tone', 'custom'] as const)"
         :key="c"
         class="cat-tab"
         :class="{ active: category === c }"
         @click="category = c"
-      >{{ c === 'all' ? '全部' : SOUND_CATEGORY_META[c].icon + ' ' + SOUND_CATEGORY_META[c].label }}</button>
+      >{{ c === 'all' ? '全部' : c === 'custom' ? '🎵 我的音频' : SOUND_CATEGORY_META[c].icon + ' ' + SOUND_CATEGORY_META[c].label }}</button>
     </div>
 
-    <!-- 声场列表 -->
-    <div class="sound-grid">
+    <!-- 声场列表（INCR-651） -->
+    <div v-if="category !== 'custom'" class="sound-grid">
       <button
         v-for="s in filtered"
         :key="s.id"
@@ -109,6 +203,48 @@ watch(recommendedId, (id) => {
         <span v-if="audio.state.value.isLoading" class="sound-load">加载中…</span>
         <span v-else-if="audio.state.value.isPlaying && audio.state.value.currentSoundId === s.id" class="sound-playing">● 播放中</span>
       </button>
+    </div>
+
+    <!-- INCR-662 · 自定义音频面板 -->
+    <div v-if="category === 'custom'" class="custom-audio-section">
+      <!-- 环境探测降级 -->
+      <p v-if="!isDB" class="custom-hint">当前环境不支持本地音频存储（IndexedDB）。</p>
+
+      <!-- 上传按钮 -->
+      <label v-else class="custom-upload-btn" :class="{ disabled: uploading }">
+        <input
+          type="file"
+          accept="audio/*"
+          class="custom-file-input"
+          @change="uploadFile"
+          :disabled="uploading"
+        />
+        <span class="custom-upload-text">
+          {{ uploading ? '上传中…' : '＋ 添加音频' }}
+        </span>
+        <span class="custom-upload-meta">支持 audio/* · ≤ {{ Math.round(CUSTOM_AUDIO_MAX_BYTES / 1024 / 1024) }}MB</span>
+      </label>
+      <p v-if="uploadError" class="custom-error">{{ uploadError }}</p>
+
+      <!-- 列表 -->
+      <div v-if="customList.length > 0" class="custom-list">
+        <div
+          v-for="item in customList"
+          :key="item.id"
+          class="custom-item"
+          :class="{ playing: playingCustomId === item.id }"
+        >
+          <button class="custom-play-btn" @click="toggleCustom(item.id)">
+            {{ playingCustomId === item.id ? '⏸' : '▶' }}
+          </button>
+          <div class="custom-item-body">
+            <span class="custom-item-name">{{ item.name }}</span>
+            <span class="custom-item-meta">{{ formatFileSize(item.size) }} · {{ new Date(item.createdAt).toLocaleDateString() }}</span>
+          </div>
+          <button class="custom-del-btn" @click="deleteCustom(item.id)" title="删除">×</button>
+        </div>
+      </div>
+      <p v-else-if="isDB" class="custom-empty">还没有音频。点上面的按钮添加一个吧。</p>
     </div>
 
     <!-- 音量控制（仅播放时显示） -->
@@ -241,6 +377,124 @@ watch(recommendedId, (id) => {
   font-size: 10px;
   color: #9ca3af;
   flex-shrink: 0;
+}
+
+/* ============================================================
+   INCR-662 · 自定义音频面板
+   ============================================================ */
+.custom-audio-section {
+  padding: 8px 0;
+}
+.custom-hint {
+  padding: 12px;
+  background: rgba(255, 200, 100, 0.08);
+  border-radius: 8px;
+  font-size: 0.78rem;
+  color: rgba(255, 200, 100, 0.75);
+  text-align: center;
+}
+.custom-upload-btn {
+  display: block;
+  padding: 14px 16px;
+  background: rgba(200, 200, 255, 0.06);
+  border: 1px dashed rgba(200, 200, 255, 0.25);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+  text-align: center;
+}
+.custom-upload-btn:hover {
+  background: rgba(200, 200, 255, 0.1);
+  border-color: rgba(200, 200, 255, 0.45);
+}
+.custom-upload-btn.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.custom-file-input { display: none; }
+.custom-upload-text {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.custom-upload-meta {
+  display: block;
+  font-size: 0.68rem;
+  color: var(--text-muted, rgba(255, 255, 255, 0.4));
+  margin-top: 4px;
+}
+.custom-error {
+  margin-top: 6px;
+  font-size: 0.75rem;
+  color: #e88;
+}
+.custom-list {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.custom-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  transition: background 0.15s, border-color 0.15s;
+}
+.custom-item.playing {
+  background: rgba(200, 200, 255, 0.08);
+  border-color: rgba(200, 200, 255, 0.35);
+}
+.custom-play-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-primary);
+  font-size: 0.72rem;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.15s;
+}
+.custom-play-btn:hover { background: rgba(255, 255, 255, 0.15); }
+.custom-item-body { flex: 1; min-width: 0; }
+.custom-item-name {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.custom-item-meta {
+  display: block;
+  font-size: 0.66rem;
+  color: var(--text-muted, rgba(255, 255, 255, 0.38));
+}
+.custom-del-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: var(--text-muted, rgba(255, 255, 255, 0.4));
+  font-size: 1rem;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: color 0.15s;
+}
+.custom-del-btn:hover { color: #e88; }
+.custom-empty {
+  margin-top: 12px;
+  padding: 16px;
+  text-align: center;
+  font-size: 0.78rem;
+  color: var(--text-muted, rgba(255, 255, 255, 0.4));
 }
 
 .volume-row {

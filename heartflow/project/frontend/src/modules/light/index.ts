@@ -182,6 +182,20 @@ export {
 } from './light-heart-realtime'
 export type { BluetoothProbe, HeartRateDisplay } from './light-heart-realtime'
 
+// ---- INCR-662 · 自定义音频存储引擎 ----
+export {
+  CUSTOM_AUDIO_MAX_BYTES,
+  CUSTOM_AUDIO_ACCEPTED,
+  validateCustomAudio,
+  saveCustomAudio,
+  getCustomAudios,
+  getCustomAudioBlob,
+  removeCustomAudio,
+  formatFileSize,
+  isIndexedDBAvailable,
+} from './light-audio-custom'
+export type { CustomAudio } from './light-audio-custom'
+
 // ---- 呈现式记忆节律引擎（INCR-561/565：市面借鉴反哺 · 规格记忆认知群）----
 export {
   forgettingCurve,
