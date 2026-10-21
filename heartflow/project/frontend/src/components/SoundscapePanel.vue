@@ -119,38 +119,38 @@ const breathHint = '跟随光球：胀大时缓缓吸气，缩小时慢慢呼气
 .scp {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  padding: 14px;
+  gap: var(--hf-s-md);
+  padding: var(--hf-s-md);
   border: 1px solid var(--border-color, rgba(255, 255, 255, 0.08));
-  border-radius: 12px;
+  border-radius: var(--hf-r-md);
   background: var(--bg-panel, #1a1612);
 }
 .scp-head {
   display: flex;
   align-items: baseline;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .scp-title {
-  font-size: 15px;
+  font-size: var(--hf-f-base);
   font-weight: 600;
   color: var(--text-primary, #e8e0d8);
 }
 .scp-sub {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
 }
 .scp-list {
   display: flex;
-  gap: 8px;
+  gap: var(--hf-s-sm);
   flex-wrap: wrap;
 }
 .scp-item {
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  padding: 8px 14px;
+  gap: var(--hf-s-xxs);
+  padding: var(--hf-s-sm) var(--hf-s-md);
   border: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
-  border-radius: 10px;
+  border-radius: var(--hf-r-md);
   background: transparent;
   cursor: pointer;
   transition: all 0.2s;
@@ -161,7 +161,7 @@ const breathHint = '跟随光球：胀大时缓缓吸气，缩小时慢慢呼气
   background: rgba(240, 192, 64, 0.08);
 }
 .scp-item-name {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-weight: 600;
   color: var(--text-primary, #e8e0d8);
 }
@@ -169,34 +169,34 @@ const breathHint = '跟随光球：胀大时缓缓吸气，缩小时慢慢呼气
   color: #f0c040;
 }
 .scp-item-ambient {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
 }
 .scp-empty {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
 }
 .scp-detail {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 10px 12px;
-  border-radius: 10px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(138, 154, 122, 0.08);
   border: 1px solid rgba(138, 154, 122, 0.2);
 }
 .scp-detail-head {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-weight: 600;
   color: var(--text-primary, #e8e0d8);
 }
 .scp-section {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 .scp-section-label {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
 }
 
@@ -205,9 +205,9 @@ const breathHint = '跟随光球：胀大时缓缓吸气，缩小时慢慢呼气
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
-  padding: 12px;
-  border-radius: 10px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(138, 154, 168, 0.07);
   border: 1px solid rgba(138, 154, 168, 0.18);
 }
@@ -225,7 +225,7 @@ const breathHint = '跟随光球：胀大时缓缓吸气，缩小时慢慢呼气
 }
 .scp-guide-text {
   margin: 0;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   line-height: 1.7;
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
   text-align: center;
@@ -236,9 +236,9 @@ const breathHint = '跟随光球：胀大时缓缓吸气，缩小时慢慢呼气
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 12px;
-  padding: 14px;
-  border-radius: 10px;
+  gap: var(--hf-s-md);
+  padding: var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(128, 184, 208, 0.07);
   border: 1px solid rgba(128, 184, 208, 0.18);
 }
@@ -259,20 +259,20 @@ const breathHint = '跟随光球：胀大时缓缓吸气，缩小时慢慢呼气
 }
 .scp-breath-text {
   margin: 0;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   line-height: 1.7;
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
   text-align: center;
 }
 .scp-tags {
   display: flex;
-  gap: 6px;
+  gap: var(--hf-s-xs);
   flex-wrap: wrap;
 }
 .scp-tag {
-  padding: 3px 9px;
-  border-radius: 12px;
-  font-size: 11px;
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-md);
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid var(--border-color, rgba(255, 255, 255, 0.07));
@@ -280,9 +280,9 @@ const breathHint = '跟随光球：胀大时缓缓吸气，缩小时慢慢呼气
 .scp-volume {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 10px;
-  border-radius: 10px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-sm);
+  border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.02);
   border: 1px solid var(--border-color, rgba(255, 255, 255, 0.06));
 }
@@ -292,37 +292,37 @@ const breathHint = '跟随光球：胀大时缓缓吸气，缩小时慢慢呼气
   align-items: center;
 }
 .scp-volume-label {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
 }
 .scp-volume-value {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-weight: 600;
   color: #f0c040;
 }
 .scp-volume-bar {
   height: 6px;
-  border-radius: 3px;
+  border-radius: var(--hf-r-hair);
   background: rgba(255, 255, 255, 0.08);
   overflow: hidden;
 }
 .scp-volume-fill {
   height: 100%;
-  border-radius: 3px;
+  border-radius: var(--hf-r-hair);
   background: #f0c040;
   transition: width 0.2s;
 }
 .scp-volume-btns {
   display: flex;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 .scp-btn {
-  padding: 4px 12px;
+  padding: var(--hf-s-xs) var(--hf-s-md);
   border: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
-  border-radius: 12px;
+  border-radius: var(--hf-r-md);
   background: transparent;
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   cursor: pointer;
   transition: all 0.2s;
 }

@@ -271,56 +271,56 @@ function fmtTime(iso: string): string {
 
 <style scoped>
 .sip-panel {
-  margin-top: 18px;
-  padding: 16px;
+  margin-top: var(--hf-s-lg);
+  padding: var(--hf-s-lg);
   border: 1px solid rgba(240, 192, 64, 0.22);
-  border-radius: 14px;
+  border-radius: var(--hf-r-lg);
   background: linear-gradient(160deg, rgba(240, 192, 64, 0.06), rgba(138, 154, 122, 0.05));
 }
 .sip-head {
   display: flex;
   align-items: baseline;
-  gap: 10px;
+  gap: var(--hf-s-sm);
   flex-wrap: wrap;
 }
 .sip-title {
-  font-size: 17px;
+  font-size: var(--hf-f-md);
   font-weight: 700;
   color: #f0c040;
 }
 .sip-sub {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(230, 230, 220, 0.55);
 }
 .sip-badge {
   display: flex;
-  gap: 8px;
-  margin: 10px 0;
+  gap: var(--hf-s-sm);
+  margin: var(--hf-s-sm) 0;
   flex-wrap: wrap;
 }
 .sip-badge span {
-  padding: 2px 10px;
-  border-radius: 999px;
-  font-size: 12px;
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
+  font-size: var(--hf-f-xs);
   background: rgba(240, 192, 64, 0.12);
   color: #e8d9a0;
 }
 .sip-tabs {
   display: flex;
-  gap: 6px;
+  gap: var(--hf-s-xs);
   flex-wrap: wrap;
-  margin-bottom: 12px;
+  margin-bottom: var(--hf-s-md);
 }
 .sip-tab {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 5px 12px;
+  gap: var(--hf-s-xs);
+  padding: var(--hf-s-xs) var(--hf-s-md);
   border: 1px solid rgba(230, 230, 220, 0.14);
-  border-radius: 999px;
+  border-radius: var(--hf-r-pill);
   background: transparent;
   color: rgba(230, 230, 220, 0.6);
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   cursor: pointer;
 }
 .sip-tab.active {
@@ -331,20 +331,20 @@ function fmtTime(iso: string): string {
 .sip-body {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--hf-s-md);
 }
 .sip-actions {
   display: flex;
-  gap: 8px;
+  gap: var(--hf-s-sm);
   flex-wrap: wrap;
 }
 .sip-btn {
-  padding: 5px 12px;
+  padding: var(--hf-s-xs) var(--hf-s-md);
   border: 1px solid rgba(138, 154, 122, 0.5);
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   background: rgba(138, 154, 122, 0.12);
   color: #cfe0c0;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   cursor: pointer;
 }
 .sip-btn:hover {
@@ -360,90 +360,90 @@ function fmtTime(iso: string): string {
   align-items: center;
   justify-content: center;
   
-  padding: 2px 8px;
-  font-size: 11px;
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
 
-  min-height: 26px;
+  min-height: var(--hf-ctrl-mini);
 }
 .sip-input {
-  padding: 5px 8px;
+  padding: var(--hf-s-xs) var(--hf-s-sm);
   border: 1px solid rgba(230, 230, 220, 0.16);
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   background: rgba(0, 0, 0, 0.25);
   color: #e6e6dc;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
 }
 .sip-form {
   display: flex;
-  gap: 8px;
+  gap: var(--hf-s-sm);
   flex-wrap: wrap;
   align-items: center;
 }
 .sip-filter {
   display: flex;
-  gap: 12px;
+  gap: var(--hf-s-md);
   align-items: center;
   flex-wrap: wrap;
 }
 .sip-check {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  font-size: 12px;
+  gap: var(--hf-s-xs);
+  font-size: var(--hf-f-xs);
   color: rgba(230, 230, 220, 0.7);
   cursor: pointer;
 }
 .sip-dashboard {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--hf-s-md);
 }
 .sip-score {
   display: flex;
   align-items: baseline;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .sip-score-num {
-  font-size: 34px;
+  font-size: var(--hf-f-4xl);
   font-weight: 800;
   color: #f0c040;
 }
 .sip-score-label {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(230, 230, 220, 0.55);
 }
 .sip-dash-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .sip-dash-cell {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 8px;
-  border-radius: 10px;
+  padding: var(--hf-s-sm);
+  border-radius: var(--hf-r-md);
   background: rgba(230, 230, 220, 0.05);
 }
 .sip-dash-cell b {
-  font-size: 18px;
+  font-size: var(--hf-f-lg);
   color: #e6e6dc;
 }
 .sip-dash-cell span {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(230, 230, 220, 0.5);
 }
 .sip-dist {
   display: flex;
-  gap: 10px;
+  gap: var(--hf-s-sm);
   flex-wrap: wrap;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(230, 230, 220, 0.7);
 }
 .sip-dist-item {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: var(--hf-s-xs);
 }
 .sip-dist-dot {
   width: 8px;
@@ -453,18 +453,18 @@ function fmtTime(iso: string): string {
 .sip-threats {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--hf-s-xs);
   flex-wrap: wrap;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
 }
 .sip-threats-label {
   color: rgba(230, 230, 220, 0.55);
 }
 .sip-chip {
   display: inline-block;
-  padding: 1px 8px;
-  border-radius: 999px;
-  font-size: 11px;
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
+  font-size: var(--hf-f-xs);
   background: rgba(230, 230, 220, 0.08);
   color: rgba(230, 230, 220, 0.75);
 }
@@ -474,17 +474,17 @@ function fmtTime(iso: string): string {
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 .sip-item {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--hf-s-sm);
   flex-wrap: wrap;
-  padding: 7px 10px;
-  border-radius: 10px;
+  padding: var(--hf-s-sm) var(--hf-s-sm);
+  border-radius: var(--hf-r-md);
   background: rgba(230, 230, 220, 0.04);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
 }
 .sip-item.resolved {
   opacity: 0.55;
@@ -503,35 +503,35 @@ function fmtTime(iso: string): string {
 }
 .sip-item-time {
   color: rgba(230, 230, 220, 0.4);
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
 }
 .sip-item-res {
   color: #8a9a7a;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
 }
 .sip-empty-hint {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(230, 230, 220, 0.45);
 }
 .sip-detect-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .sip-field {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  font-size: 12px;
+  gap: var(--hf-s-xs);
+  font-size: var(--hf-f-xs);
   color: rgba(230, 230, 220, 0.65);
 }
 .sip-detect-result {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .sip-detect-title {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: #e6e6dc;
   margin: 0;
 }

@@ -91,11 +91,11 @@ onUnmounted(() => {
 .arp-status {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin: 12px 0 14px;
-  padding: 12px 14px;
-  border-radius: 12px;
-  font-size: 13px;
+  gap: var(--hf-s-sm);
+  margin: var(--hf-s-md) 0 var(--hf-s-md);
+  padding: var(--hf-s-md) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
+  font-size: var(--hf-f-sm);
   line-height: 1.5;
 }
 .arp-status.is-active {
@@ -130,43 +130,43 @@ onUnmounted(() => {
 /* ---- 受限动作清单 ---- */
 .arp-actions {
   list-style: none;
-  margin: 0 0 14px;
+  margin: 0 0 var(--hf-s-md);
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .arp-action {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 10px 12px;
-  border-radius: 10px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(var(--accent-rgb), 0.03);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
 }
 .arp-action-tag {
   flex: 0 0 auto;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-weight: 600;
-  padding: 3px 10px;
-  border-radius: 999px;
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
   background: rgba(var(--accent-rgb), 0.10);
   color: var(--accent);
   white-space: nowrap;
 }
 .arp-action-desc {
   flex: 1 1 auto;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   line-height: 1.4;
   color: rgba(var(--accent-rgb), 0.45);
 }
 .arp-action-state {
   flex: 0 0 auto;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   font-weight: 600;
-  padding: 2px 8px;
-  border-radius: 8px;
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
 }
 .arp-action-state {
   color: var(--success, #5ab8a0);
@@ -181,7 +181,7 @@ onUnmounted(() => {
 /* ---- 宪法说明 ---- */
 .arp-note {
   margin: 0;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   line-height: 1.7;
   color: rgba(var(--accent-rgb), 0.38);
 }

@@ -133,9 +133,9 @@ function shortDate(iso: string): string {
 .oap-panel {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding: 18px;
-  border-radius: 16px;
+  gap: var(--hf-s-md);
+  padding: var(--hf-s-lg);
+  border-radius: var(--hf-r-lg);
   background: rgba(48, 42, 35, 0.32);
   border: 1px solid rgba(138, 122, 106, 0.14);
 }
@@ -144,21 +144,21 @@ function shortDate(iso: string): string {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 
 .oap-title {
-  font-size: 15px;
+  font-size: var(--hf-f-base);
   font-weight: 600;
   letter-spacing: 1px;
   color: rgba(240, 242, 255, 0.88);
 }
 
 .oap-badge {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   letter-spacing: 1px;
-  padding: 3px 12px;
-  border-radius: 999px;
+  padding: var(--hf-s-xxs) var(--hf-s-md);
+  border-radius: var(--hf-r-pill);
   background: rgba(196, 160, 184, 0.12);
   color: #c4a0b8;
   border: 1px solid rgba(196, 160, 184, 0.22);
@@ -173,7 +173,7 @@ function shortDate(iso: string): string {
 
 .oap-empty {
   margin: 0;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   line-height: 1.8;
   color: rgba(240, 242, 255, 0.55);
 }
@@ -181,12 +181,12 @@ function shortDate(iso: string): string {
 .oap-block {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 
 .oap-block-title {
   margin: 0;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-weight: 500;
   letter-spacing: 1px;
   color: rgba(240, 242, 255, 0.6);
@@ -195,22 +195,22 @@ function shortDate(iso: string): string {
 .oap-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .oap-cell {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 3px;
-  padding: 10px 6px;
-  border-radius: 12px;
+  gap: var(--hf-s-xxs);
+  padding: var(--hf-s-sm) var(--hf-s-xs);
+  border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(138, 122, 106, 0.1);
 }
 
 .oap-cell b {
-  font-size: 17px;
+  font-size: var(--hf-f-md);
   font-weight: 600;
   color: rgba(240, 242, 255, 0.88);
   font-variant-numeric: tabular-nums;
@@ -221,7 +221,7 @@ function shortDate(iso: string): string {
 }
 
 .oap-cell span {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   letter-spacing: 0.5px;
   color: rgba(240, 242, 255, 0.4);
 }
@@ -229,18 +229,18 @@ function shortDate(iso: string): string {
 .oap-channels {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .oap-channel-row {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 
 .oap-channel-label {
   flex: 0 0 92px;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(240, 242, 255, 0.7);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -250,20 +250,20 @@ function shortDate(iso: string): string {
 .oap-channel-bar {
   flex: 1 1 auto;
   height: 6px;
-  border-radius: 3px;
+  border-radius: var(--hf-r-hair);
   background: rgba(255, 255, 255, 0.06);
   overflow: hidden;
 }
 
 .oap-channel-fill {
   height: 100%;
-  border-radius: 3px;
+  border-radius: var(--hf-r-hair);
   transition: width 0.5s ease;
 }
 
 .oap-channel-val {
   flex: 0 0 auto;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(240, 242, 255, 0.5);
   font-variant-numeric: tabular-nums;
   min-width: 78px;
@@ -273,9 +273,9 @@ function shortDate(iso: string): string {
 .oap-rhythm {
   display: flex;
   align-items: flex-end;
-  gap: 6px;
+  gap: var(--hf-s-xs);
   height: 72px;
-  padding: 4px 2px 0;
+  padding: var(--hf-s-xs) var(--hf-s-xxs) 0;
 }
 
 .oap-rhythm-day {
@@ -284,7 +284,7 @@ function shortDate(iso: string): string {
   flex-direction: column;
   align-items: center;
   justify-content: flex-end;
-  gap: 5px;
+  gap: var(--hf-s-xs);
   min-width: 0;
 }
 
@@ -300,14 +300,14 @@ function shortDate(iso: string): string {
   width: 60%;
   max-width: 18px;
   min-height: 3px;
-  border-radius: 3px 3px 0 0;
+  border-radius: var(--hf-r-hair) var(--hf-r-hair) 0 0;
   background: linear-gradient(180deg, #c4a0b8, #8a7a6a);
   opacity: 0.85;
   transition: height 0.4s ease;
 }
 
 .oap-rhythm-label {
-  font-size: 9px;
+  font-size: var(--hf-f-micro);
   color: rgba(240, 242, 255, 0.4);
   white-space: nowrap;
   overflow: hidden;
@@ -321,14 +321,14 @@ function shortDate(iso: string): string {
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: var(--hf-s-sm);
 }
 
 .oap-insight {
   display: flex;
-  gap: 8px;
+  gap: var(--hf-s-sm);
   align-items: flex-start;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   line-height: 1.7;
   color: rgba(240, 242, 255, 0.62);
 }
@@ -336,7 +336,7 @@ function shortDate(iso: string): string {
 .oap-insight-mark {
   color: #c4a0b8;
   flex-shrink: 0;
-  margin-top: 2px;
+  margin-top: var(--hf-s-xxs);
 }
 
 @media (max-width: 480px) {

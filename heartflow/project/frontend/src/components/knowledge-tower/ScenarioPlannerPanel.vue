@@ -336,94 +336,94 @@ onMounted(() => {
 .scp {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--hf-s-md);
   width: 100%;
 }
 .scp-head {
   display: flex;
   align-items: baseline;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 .scp-title {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-weight: 600;
   letter-spacing: 1px;
   color: var(--text-high, rgba(232, 224, 216, 0.88));
 }
 .scp-sub {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: rgba(232, 221, 208, 0.4);
 }
 .scp-stats {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .scp-stat {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2px;
-  padding: 10px 4px;
-  border-radius: 10px;
+  gap: var(--hf-s-xxs);
+  padding: var(--hf-s-sm) var(--hf-s-xs);
+  border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.06);
 }
 .scp-stat b {
-  font-size: 16px;
+  font-size: var(--hf-f-md);
   font-weight: 600;
   color: var(--text-high, rgba(232, 224, 216, 0.88));
 }
 .scp-stat span {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: rgba(232, 221, 208, 0.4);
 }
 .scp-stat--hot b {
   color: #f0c040;
 }
 .scp-block {
-  padding: 14px 16px;
-  border-radius: 12px;
+  padding: var(--hf-s-md) var(--hf-s-lg);
+  border-radius: var(--hf-r-md);
   background: rgba(18, 14, 11, 0.5);
   border: 1px solid rgba(255, 255, 255, 0.07);
 }
 .scp-block-label {
   display: block;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   letter-spacing: 2px;
   color: rgba(232, 221, 208, 0.5);
-  margin-bottom: 10px;
+  margin-bottom: var(--hf-s-sm);
 }
 .scp-empty {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
-  padding: 30px 16px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-3xl) var(--hf-s-lg);
   text-align: center;
 }
 .scp-empty span {
-  font-size: 28px;
+  font-size: var(--hf-f-3xl);
 }
 .scp-empty p {
   margin: 0;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(232, 221, 208, 0.45);
 }
 .scp-create {
   display: flex;
-  gap: 8px;
+  gap: var(--hf-s-sm);
   flex-wrap: wrap;
 }
 .scp-input {
   flex: 1;
   min-width: 140px;
-  padding: 8px 10px;
-  border-radius: 8px;
+  padding: var(--hf-s-sm) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(255, 255, 255, 0.12);
   background: rgba(0, 0, 0, 0.25);
   color: var(--text-high, rgba(232, 224, 216, 0.88));
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   outline: none;
 }
@@ -433,29 +433,29 @@ onMounted(() => {
 .scp-input--sm {
   flex: 0 1 auto;
   min-width: 120px;
-  padding: 6px 8px;
+  padding: var(--hf-s-xs) var(--hf-s-sm);
 }
 .scp-select {
-  padding: 8px 10px;
-  border-radius: 8px;
+  padding: var(--hf-s-sm) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(255, 255, 255, 0.12);
   background: rgba(0, 0, 0, 0.25);
   color: var(--text-high, rgba(232, 224, 216, 0.88));
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   outline: none;
 }
 .scp-select--sm {
-  padding: 4px 6px;
-  font-size: 11px;
+  padding: var(--hf-s-xs) var(--hf-s-xs);
+  font-size: var(--hf-f-xs);
 }
 .scp-btn {
-  padding: 8px 14px;
-  border-radius: 8px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(240, 192, 64, 0.25);
   background: transparent;
   color: var(--accent, #d4a574);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
   transition: all 0.2s;
@@ -474,15 +474,15 @@ onMounted(() => {
 .scp-scenario-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 .scp-scenario-chip {
-  padding: 6px 12px;
-  border-radius: 999px;
+  padding: var(--hf-s-xs) var(--hf-s-md);
+  border-radius: var(--hf-r-pill);
   border: 1px solid rgba(255, 255, 255, 0.12);
   background: transparent;
   color: rgba(232, 221, 208, 0.6);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
 }
@@ -492,71 +492,71 @@ onMounted(() => {
   background: rgba(240, 192, 64, 0.1);
 }
 .scp-scenario-score {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   opacity: 0.7;
-  margin-left: 4px;
+  margin-left: var(--hf-s-xs);
 }
 .scp-scenario-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: var(--hf-s-sm);
   flex-wrap: wrap;
 }
 .scp-scenario-name {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-weight: 600;
   color: var(--text-high, rgba(232, 224, 216, 0.88));
 }
 .scp-scenario-actions {
   display: flex;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 .scp-scenario-desc {
-  margin: 6px 0 0;
-  font-size: 11px;
+  margin: var(--hf-s-xs) 0 0;
+  font-size: var(--hf-f-xs);
   color: rgba(232, 221, 208, 0.45);
 }
 .scp-sub-block {
-  margin-top: 12px;
+  margin-top: var(--hf-s-md);
 }
 .scp-sub-label {
   display: block;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   letter-spacing: 1px;
   color: rgba(232, 221, 208, 0.45);
-  margin-bottom: 8px;
+  margin-bottom: var(--hf-s-sm);
 }
 .scp-drivers,
 .scp-factors {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 .scp-driver {
-  padding: 8px 10px;
-  border-radius: 8px;
+  padding: var(--hf-s-sm) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
   background: rgba(255, 255, 255, 0.03);
 }
 .scp-driver-head {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .scp-driver-name {
   flex: 1;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-high, rgba(232, 224, 216, 0.88));
 }
 .scp-driver-unc {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
 }
 .scp-driver-del,
 .scp-factor-del {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   cursor: pointer;
   color: rgba(232, 221, 208, 0.35);
-  padding: 0 4px;
+  padding: 0 var(--hf-s-xs);
 }
 .scp-driver-del:hover,
 .scp-factor-del:hover {
@@ -564,15 +564,15 @@ onMounted(() => {
 }
 .scp-driver-controls {
   display: flex;
-  gap: 16px;
-  margin-top: 6px;
+  gap: var(--hf-s-lg);
+  margin-top: var(--hf-s-xs);
   flex-wrap: wrap;
 }
 .scp-driver-control {
   display: flex;
   align-items: center;
-  gap: 6px;
-  font-size: 10px;
+  gap: var(--hf-s-xs);
+  font-size: var(--hf-f-micro);
   color: rgba(232, 221, 208, 0.4);
 }
 .scp-range {
@@ -582,98 +582,98 @@ onMounted(() => {
 .scp-factor {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 6px 10px;
-  border-radius: 8px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
   background: rgba(255, 255, 255, 0.03);
 }
 .scp-factor-name {
   flex: 1;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-high, rgba(232, 224, 216, 0.88));
 }
 .scp-factor-prob {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: rgba(232, 221, 208, 0.45);
 }
 .scp-add-row {
   display: flex;
-  gap: 6px;
-  margin-top: 8px;
+  gap: var(--hf-s-xs);
+  margin-top: var(--hf-s-sm);
 }
 .scp-impact {
-  margin-top: 12px;
-  padding: 12px;
-  border-radius: 10px;
+  margin-top: var(--hf-s-md);
+  padding: var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(240, 192, 64, 0.05);
   border: 1px solid rgba(240, 192, 64, 0.15);
 }
 .scp-impact-head {
   display: flex;
   align-items: baseline;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .scp-impact-score {
-  font-size: 26px;
+  font-size: var(--hf-f-2xl);
   font-weight: 700;
   color: #f0c040;
 }
 .scp-impact-score small {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(232, 221, 208, 0.4);
 }
 .scp-impact-label {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(232, 221, 208, 0.5);
 }
 .scp-impact-dims {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
-  margin-top: 10px;
+  gap: var(--hf-s-sm);
+  margin-top: var(--hf-s-sm);
 }
 .scp-impact-dim {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2px;
-  padding: 8px 4px;
-  border-radius: 8px;
+  gap: var(--hf-s-xxs);
+  padding: var(--hf-s-sm) var(--hf-s-xs);
+  border-radius: var(--hf-r-sm);
   background: rgba(255, 255, 255, 0.03);
 }
 .scp-impact-dim span {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: rgba(232, 221, 208, 0.4);
 }
 .scp-impact-dim b {
-  font-size: 16px;
+  font-size: var(--hf-f-md);
   font-weight: 600;
 }
 .scp-narrative {
-  margin-top: 12px;
-  padding: 12px;
-  border-radius: 10px;
+  margin-top: var(--hf-s-md);
+  padding: var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(138, 154, 122, 0.08);
 }
 .scp-narrative-label {
   display: block;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   font-weight: 600;
   color: #8a9a7a;
-  margin-bottom: 6px;
+  margin-bottom: var(--hf-s-xs);
 }
 .scp-narrative-text {
   margin: 0;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(232, 221, 208, 0.7);
   line-height: 1.7;
 }
 .scp-matrix {
-  margin-top: 10px;
+  margin-top: var(--hf-s-sm);
 }
 .scp-matrix-rec {
-  margin: 0 0 10px;
-  font-size: 12px;
+  margin: 0 0 var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
   color: #f0c040;
 }
 .scp-matrix-table {
@@ -682,18 +682,18 @@ onMounted(() => {
 .scp-matrix-row {
   display: grid;
   grid-template-columns: 1.4fr repeat(5, 1fr);
-  gap: 4px;
-  margin-bottom: 4px;
+  gap: var(--hf-s-xs);
+  margin-bottom: var(--hf-s-xs);
 }
 .scp-matrix-row--head .scp-matrix-cell {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: rgba(232, 221, 208, 0.4);
 }
 .scp-matrix-cell {
-  padding: 6px 8px;
-  border-radius: 6px;
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  border-radius: var(--hf-r-xs);
   background: rgba(255, 255, 255, 0.03);
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(232, 221, 208, 0.7);
   text-align: center;
 }

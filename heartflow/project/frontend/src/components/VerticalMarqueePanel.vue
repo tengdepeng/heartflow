@@ -147,10 +147,10 @@ function onReset() {
 
 <style scoped>
 .vmq-panel {
-  margin: 18px 0;
-  padding: 18px 20px 20px;
+  margin: var(--hf-s-lg) 0;
+  padding: var(--hf-s-lg) var(--hf-s-xl) var(--hf-s-xl);
   border: 1px solid rgba(var(--accent-rgb), 0.18);
-  border-radius: 18px;
+  border-radius: var(--hf-r-lg);
   background: linear-gradient(160deg, rgba(var(--bg-card-rgb), 0.55), rgba(var(--bg-card-rgb), 0.4));
   box-shadow: 0 6px 24px rgba(0, 0, 0, 0.18);
   color: var(--text-primary);
@@ -160,21 +160,21 @@ function onReset() {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 14px;
+  gap: var(--hf-s-md);
+  margin-bottom: var(--hf-s-md);
 }
 
-.vmq-kicker { font-size: 12px; letter-spacing: 0.12em; color: rgba(var(--accent-rgb), 0.7); }
-.vmq-title { margin: 2px 0 0; font-size: 17px; font-weight: 600; }
+.vmq-kicker { font-size: var(--hf-f-xs); letter-spacing: 0.12em; color: rgba(var(--accent-rgb), 0.7); }
+.vmq-title { margin: var(--hf-s-xxs) 0 0; font-size: var(--hf-f-md); font-weight: 600; }
 
 .vmq-pause {
   flex: none;
-  padding: 5px 12px;
+  padding: var(--hf-s-xs) var(--hf-s-md);
   border: 1px solid rgba(var(--accent-rgb), 0.3);
-  border-radius: 999px;
+  border-radius: var(--hf-r-pill);
   background: rgba(var(--accent-rgb), 0.08);
   color: rgba(var(--accent-rgb), 0.85);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
   transition: background 0.15s ease, color 0.15s ease;
@@ -186,7 +186,7 @@ function onReset() {
   position: relative;
   height: 132px;
   overflow: hidden;
-  border-radius: 12px;
+  border-radius: var(--hf-r-md);
   background: rgba(0, 0, 0, 0.18);
   box-shadow: inset 0 0 0 1px rgba(var(--accent-rgb), 0.1);
 }
@@ -199,19 +199,19 @@ function onReset() {
 .vmq-row {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--hf-s-sm);
   height: 44px;
-  padding: 0 16px;
+  padding: 0 var(--hf-s-lg);
   opacity: 0.42;
   transition: opacity 0.4s ease, color 0.4s ease;
 }
 
 .vmq-row.is-active { opacity: 1; }
 
-.vmq-bullet { font-size: 9px; color: var(--accent); opacity: 0.7; }
+.vmq-bullet { font-size: var(--hf-f-micro); color: var(--accent); opacity: 0.7; }
 
 .vmq-text {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   line-height: 1.3;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -224,37 +224,37 @@ function onReset() {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.4);
 }
 
 .vmq-controls {
   display: flex;
   flex-wrap: wrap;
-  gap: 16px;
-  margin-top: 14px;
+  gap: var(--hf-s-lg);
+  margin-top: var(--hf-s-md);
 }
 
-.vmq-field { display: flex; flex-direction: column; gap: 6px; }
+.vmq-field { display: flex; flex-direction: column; gap: var(--hf-s-xs); }
 .vmq-field-range { flex: 1; min-width: 160px; }
 
-.vmq-label { font-size: 11px; color: rgba(var(--accent-rgb), 0.6); }
+.vmq-label { font-size: var(--hf-f-xs); color: rgba(var(--accent-rgb), 0.6); }
 
 .vmq-seg {
   display: inline-flex;
-  gap: 2px;
-  padding: 2px;
-  border-radius: 8px;
+  gap: var(--hf-s-xxs);
+  padding: var(--hf-s-xxs);
+  border-radius: var(--hf-r-sm);
   background: rgba(0, 0, 0, 0.2);
 }
 
 .vmq-seg button {
-  padding: 4px 14px;
+  padding: var(--hf-s-xs) var(--hf-s-md);
   border: none;
-  border-radius: 6px;
+  border-radius: var(--hf-r-xs);
   background: transparent;
   color: rgba(var(--accent-rgb), 0.5);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
 }
@@ -263,17 +263,17 @@ function onReset() {
 
 .vmq-range { width: 100%; accent-color: var(--accent); }
 
-.vmq-add { display: flex; gap: 8px; margin-top: 14px; }
+.vmq-add { display: flex; gap: var(--hf-s-sm); margin-top: var(--hf-s-md); }
 
 .vmq-input {
   flex: 1;
   min-width: 0;
-  padding: 7px 12px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
   border: 1px solid rgba(var(--accent-rgb), 0.2);
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   background: rgba(0, 0, 0, 0.2);
   color: var(--text-primary);
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-family: inherit;
 }
 
@@ -281,38 +281,38 @@ function onReset() {
 
 .vmq-add-btn {
   flex: none;
-  padding: 7px 16px;
+  padding: var(--hf-s-sm) var(--hf-s-lg);
   border: 1px solid rgba(var(--accent-rgb), 0.3);
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   background: rgba(var(--accent-rgb), 0.14);
   color: var(--text-primary);
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
 }
 
 .vmq-add-btn:disabled { opacity: 0.4; cursor: not-allowed; }
 
-.vmq-list { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.vmq-list { list-style: none; margin: var(--hf-s-md) 0 0; padding: 0; display: flex; flex-direction: column; gap: var(--hf-s-xs); }
 
 .vmq-list-item {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  padding: 7px 12px;
-  border-radius: 8px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
   background: rgba(0, 0, 0, 0.14);
 }
 
-.vmq-list-text { font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vmq-list-text { font-size: var(--hf-f-xs); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 .vmq-del {
   flex: none;
   border: none;
   background: none;
   color: rgba(var(--accent-rgb), 0.55);
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
 }
@@ -321,13 +321,13 @@ function onReset() {
 
 .vmq-reset {
   display: block;
-  margin: 14px auto 0;
-  padding: 5px 12px;
+  margin: var(--hf-s-md) auto 0;
+  padding: var(--hf-s-xs) var(--hf-s-md);
   border: 1px solid rgba(var(--accent-rgb), 0.24);
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   background: none;
   color: rgba(var(--accent-rgb), 0.7);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
 }

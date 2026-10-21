@@ -365,8 +365,8 @@ onUnmounted(() => {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 20px;
-  padding: 32px 20px 64px;
+  gap: var(--hf-s-xl);
+  padding: var(--hf-s-3xl) var(--hf-s-xl) var(--hf-s-6xl);
 }
 .hr-edit {
   width: 100%;
@@ -374,13 +374,13 @@ onUnmounted(() => {
   box-sizing: border-box;
   background: rgba(var(--accent-rgb), 0.03);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
-  border-radius: 16px;
-  padding: 20px 22px;
+  border-radius: var(--hf-r-lg);
+  padding: var(--hf-s-xl) var(--hf-s-xl);
   text-align: left;
 }
 .hr-stage {
   display: flex;
-  gap: 20px;
+  gap: var(--hf-s-xl);
   width: 100%;
   max-width: 920px;
   height: calc(100dvh - 140px);
@@ -390,7 +390,7 @@ onUnmounted(() => {
   flex: 1;
   width: 100%;
   height: 100%;
-  border-radius: 16px;
+  border-radius: var(--hf-r-lg);
   background: radial-gradient(120% 120% at 50% 20%, rgba(var(--accent-rgb), 0.06), transparent);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
 }
@@ -401,8 +401,8 @@ onUnmounted(() => {
   flex: none;
   background: rgba(var(--accent-rgb), 0.03);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
-  border-radius: 16px;
-  padding: 18px 16px;
+  border-radius: var(--hf-r-lg);
+  padding: var(--hf-s-lg) var(--hf-s-lg);
   display: flex;
   flex-direction: column;
   overflow-y: auto;
@@ -410,11 +410,11 @@ onUnmounted(() => {
 .hr-rooms__current {
   display: flex;
   align-items: flex-start;
-  gap: 12px;
-  margin-bottom: 12px;
+  gap: var(--hf-s-md);
+  margin-bottom: var(--hf-s-md);
 }
 .hr-rooms__current-icon {
-  font-size: 28px;
+  font-size: var(--hf-icon-xl);
   line-height: 1;
   flex: none;
 }
@@ -422,12 +422,12 @@ onUnmounted(() => {
   min-width: 0;
 }
 .hr-rooms__title {
-  font-size: 15px;
-  margin: 0 0 4px;
+  font-size: var(--hf-f-base);
+  margin: 0 0 var(--hf-s-xs);
   color: var(--text-primary);
 }
 .hr-rooms__desc {
-  font-size: 11.5px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
   line-height: 1.5;
   margin: 0;
@@ -436,8 +436,8 @@ onUnmounted(() => {
 /* 氛围色条 */
 .hr-atmos-bar {
   height: 3px;
-  border-radius: 2px;
-  margin-bottom: 14px;
+  border-radius: var(--hf-r-hair);
+  margin-bottom: var(--hf-s-md);
   opacity: 0.7;
   transition: background 0.5s ease;
 }
@@ -447,16 +447,16 @@ onUnmounted(() => {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 14px;
+  margin-bottom: var(--hf-s-md);
 }
 .hr-nav__btn {
   background: rgba(var(--accent-rgb), 0.12);
   border: 1px solid rgba(var(--accent-rgb), 0.2);
   color: var(--text-primary);
-  border-radius: 8px;
-  padding: 6px 12px;
+  border-radius: var(--hf-r-sm);
+  padding: var(--hf-s-xs) var(--hf-s-md);
   cursor: pointer;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   transition: background 0.15s;
 }
 .hr-nav__btn:hover:not(:disabled) {
@@ -467,7 +467,7 @@ onUnmounted(() => {
   cursor: default;
 }
 .hr-nav__count {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
   font-variant-numeric: tabular-nums;
 }
@@ -476,19 +476,19 @@ onUnmounted(() => {
 .hr-rooms__list {
   list-style: none;
   padding: 0;
-  margin: 0 0 14px;
+  margin: 0 0 var(--hf-s-md);
   flex: 1;
   overflow-y: auto;
 }
 .hr-rooms__item {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 7px 10px;
-  border-radius: 8px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-sm) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
   cursor: pointer;
   transition: background 0.12s;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: var(--text-secondary);
 }
 .hr-rooms__item:hover {
@@ -499,7 +499,7 @@ onUnmounted(() => {
   color: var(--text-primary);
 }
 .hr-rooms__item-icon {
-  font-size: 14px;
+  font-size: var(--hf-icon-micro);
   flex: none;
 }
 .hr-rooms__item-name {
@@ -522,11 +522,11 @@ onUnmounted(() => {
   background: rgba(var(--accent-rgb), 0.1);
   border: 1px solid rgba(var(--accent-rgb), 0.18);
   color: var(--text-secondary);
-  border-radius: 8px;
-  padding: 7px 12px;
+  border-radius: var(--hf-r-sm);
+  padding: var(--hf-s-sm) var(--hf-s-md);
   cursor: pointer;
-  font-size: 12px;
-  margin-bottom: 6px;
+  font-size: var(--hf-f-xs);
+  margin-bottom: var(--hf-s-xs);
 }
 .hr-clear:hover {
   background: rgba(var(--accent-rgb), 0.18);
@@ -536,10 +536,10 @@ onUnmounted(() => {
   background: rgba(var(--accent-rgb), 0.12);
   border: 1px solid rgba(var(--accent-rgb), 0.2);
   color: var(--text-primary);
-  border-radius: 8px;
-  padding: 8px 12px;
+  border-radius: var(--hf-r-sm);
+  padding: var(--hf-s-sm) var(--hf-s-md);
   cursor: pointer;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
 }
 .hr-export:hover {
   background: rgba(var(--accent-rgb), 0.2);
@@ -551,47 +551,47 @@ onUnmounted(() => {
   text-align: center;
   background: rgba(var(--accent-rgb), 0.03);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
-  border-radius: 16px;
-  padding: 36px 32px;
+  border-radius: var(--hf-r-lg);
+  padding: var(--hf-s-3xl) var(--hf-s-3xl);
 }
 .hr-glyph {
-  font-size: 40px;
+  font-size: var(--hf-f-6xl);
 }
 .hr-title {
-  font-size: 22px;
-  margin: 12px 0 4px;
+  font-size: var(--hf-f-xl);
+  margin: var(--hf-s-md) 0 var(--hf-s-xs);
   color: var(--text-primary);
 }
 .hr-sub {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: var(--text-secondary);
-  margin: 0 0 16px;
+  margin: 0 0 var(--hf-s-lg);
   letter-spacing: 1px;
 }
 .hr-note {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   line-height: 1.7;
   color: var(--text-secondary);
 }
 .hr-empty {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-muted);
-  margin-top: 16px;
+  margin-top: var(--hf-s-lg);
 }
 
 /* ---- 清单编辑 ---- */
 .hr-sample {
-  margin-top: 18px;
+  margin-top: var(--hf-s-lg);
   text-align: center;
 }
 .hr-sample__btn {
   background: rgba(var(--accent-rgb), 0.18);
   border: 1px solid rgba(var(--accent-rgb), 0.3);
   color: var(--text-primary);
-  border-radius: 10px;
-  padding: 10px 18px;
+  border-radius: var(--hf-r-md);
+  padding: var(--hf-s-sm) var(--hf-s-lg);
   cursor: pointer;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
 }
 .hr-sample__btn:hover:not(:disabled) {
   background: rgba(var(--accent-rgb), 0.28);
@@ -601,31 +601,31 @@ onUnmounted(() => {
   cursor: default;
 }
 .hr-sample__hint {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   line-height: 1.6;
   color: var(--text-secondary);
-  margin: 10px auto 0;
+  margin: var(--hf-s-sm) auto 0;
   max-width: 420px;
 }
 .hr-import {
-  margin-top: 18px;
+  margin-top: var(--hf-s-lg);
   text-align: left;
 }
 .hr-import__label {
   display: block;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
-  margin-bottom: 6px;
+  margin-bottom: var(--hf-s-xs);
 }
 .hr-import__text {
   width: 100%;
   box-sizing: border-box;
   background: rgba(0, 0, 0, 0.3);
   border: 1px solid var(--border-light);
-  border-radius: 10px;
-  padding: 10px 12px;
+  border-radius: var(--hf-r-md);
+  padding: var(--hf-s-sm) var(--hf-s-md);
   color: var(--text-primary);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   line-height: 1.5;
   resize: vertical;
@@ -636,32 +636,32 @@ onUnmounted(() => {
 }
 .hr-import__actions {
   display: flex;
-  gap: 10px;
+  gap: var(--hf-s-sm);
   align-items: center;
-  margin-top: 10px;
+  margin-top: var(--hf-s-sm);
 }
 .hr-import__btn,
 .hr-import__file {
   background: rgba(var(--accent-rgb), 0.14);
   border: 1px solid rgba(var(--accent-rgb), 0.24);
   color: var(--text-primary);
-  border-radius: 8px;
-  padding: 8px 14px;
+  border-radius: var(--hf-r-sm);
+  padding: var(--hf-s-sm) var(--hf-s-md);
   cursor: pointer;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
 }
 .hr-import__btn:hover,
 .hr-import__file:hover {
   background: rgba(var(--accent-rgb), 0.24);
 }
 .hr-import__input {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
 }
 .hr-import__error {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: #ff8a8a;
-  margin: 8px 0 0;
+  margin: var(--hf-s-sm) 0 0;
 }
 
 /* ---- 第一人称漫游 ---- */
@@ -687,11 +687,11 @@ onUnmounted(() => {
   top: 18px;
   left: 50%;
   transform: translateX(-50%);
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   color: var(--text-primary);
   background: rgba(0, 0, 0, 0.4);
-  padding: 6px 14px;
-  border-radius: 999px;
+  padding: var(--hf-s-xs) var(--hf-s-md);
+  border-radius: var(--hf-r-pill);
   letter-spacing: 1px;
 }
 .hr-walk__hint {
@@ -699,11 +699,11 @@ onUnmounted(() => {
   bottom: 18px;
   left: 50%;
   transform: translateX(-50%);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
   background: rgba(0, 0, 0, 0.4);
-  padding: 8px 16px;
-  border-radius: 10px;
+  padding: var(--hf-s-sm) var(--hf-s-lg);
+  border-radius: var(--hf-r-md);
   white-space: nowrap;
 }
 .hr-walk__exit {
@@ -714,10 +714,10 @@ onUnmounted(() => {
   background: rgba(var(--accent-rgb), 0.2);
   border: 1px solid rgba(var(--accent-rgb), 0.4);
   color: var(--text-primary);
-  border-radius: 10px;
-  padding: 8px 14px;
+  border-radius: var(--hf-r-md);
+  padding: var(--hf-s-sm) var(--hf-s-md);
   cursor: pointer;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
 }
 .hr-walk__exit:hover {
   background: rgba(var(--accent-rgb), 0.32);
@@ -726,11 +726,11 @@ onUnmounted(() => {
   background: rgba(var(--accent-rgb), 0.18);
   border: 1px solid rgba(var(--accent-rgb), 0.32);
   color: var(--text-primary);
-  border-radius: 8px;
-  padding: 8px 12px;
+  border-radius: var(--hf-r-sm);
+  padding: var(--hf-s-sm) var(--hf-s-md);
   cursor: pointer;
-  font-size: 13px;
-  margin-top: 6px;
+  font-size: var(--hf-f-sm);
+  margin-top: var(--hf-s-xs);
   width: 100%;
 }
 .hr-enter-walk:hover {
@@ -740,15 +740,15 @@ onUnmounted(() => {
 /* 480px 及以下 */
 @media (max-width: 480px) {
   .hr {
-    padding: 24px 14px 56px;
-    gap: 16px;
+    padding: var(--hf-s-2xl) var(--hf-s-md) var(--hf-s-5xl);
+    gap: var(--hf-s-lg);
   }
 
   .hr-stage {
     flex-direction: column;
     height: auto;
     min-height: 0;
-    gap: 12px;
+    gap: var(--hf-s-md);
   }
 
   .hr-canvas {
@@ -764,11 +764,11 @@ onUnmounted(() => {
   }
 
   .hr-edit {
-    padding: 16px 14px;
+    padding: var(--hf-s-lg) var(--hf-s-md);
   }
 
   .hr-placeholder {
-    padding: 28px 20px;
+    padding: var(--hf-s-2xl) var(--hf-s-xl);
   }
 }
 </style>

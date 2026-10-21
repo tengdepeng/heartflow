@@ -268,68 +268,68 @@ function fmtDate(iso: string): string {
 .kvp {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--hf-s-md);
   width: 100%;
 }
 
 .kvp-head {
   display: flex;
   align-items: baseline;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 
 .kvp-title {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-weight: 600;
   letter-spacing: 1px;
   color: var(--text-high, rgba(232, 224, 216, 0.88));
 }
 
 .kvp-sub {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: rgba(232, 221, 208, 0.55);
 }
 
 .kvp-stats {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .kvp-stat {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2px;
-  padding: 10px 4px;
-  border-radius: 10px;
+  gap: var(--hf-s-xxs);
+  padding: var(--hf-s-sm) var(--hf-s-xs);
+  border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.06);
 }
 
 .kvp-stat b {
-  font-size: 18px;
+  font-size: var(--hf-f-lg);
   font-weight: 600;
   color: var(--text-high, rgba(232, 224, 216, 0.88));
 }
 
 .kvp-stat span {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: rgba(232, 221, 208, 0.55);
 }
 
 .kvp-block {
-  padding: 12px;
-  border-radius: 10px;
+  padding: var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.02);
   border: 1px solid rgba(255, 255, 255, 0.06);
 }
 
 .kvp-block-label {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   letter-spacing: 2px;
   color: rgba(232, 221, 208, 0.45);
-  margin-bottom: 10px;
+  margin-bottom: var(--hf-s-sm);
   display: block;
 }
 
@@ -338,15 +338,15 @@ function fmtDate(iso: string): string {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
-  padding: 24px 0;
+  gap: var(--hf-s-xs);
+  padding: var(--hf-s-2xl) 0;
   text-align: center;
 }
 
-.kvp-empty span { font-size: 28px; }
+.kvp-empty span { font-size: var(--hf-f-3xl); }
 .kvp-empty p,
 .kvp-sub-empty {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(232, 221, 208, 0.55);
   margin: 0;
   line-height: 1.6;
@@ -355,13 +355,13 @@ function fmtDate(iso: string): string {
 .kvp-groups {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 
-.kvp-group { display: flex; flex-direction: column; gap: 6px; }
+.kvp-group { display: flex; flex-direction: column; gap: var(--hf-s-xs); }
 
 .kvp-group-label {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   letter-spacing: 1px;
   color: rgba(232, 221, 208, 0.52);
 }
@@ -369,19 +369,19 @@ function fmtDate(iso: string): string {
 .kvp-chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 
 .kvp-chip {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 5px 12px;
-  border-radius: 14px;
+  gap: var(--hf-s-xs);
+  padding: var(--hf-s-xs) var(--hf-s-md);
+  border-radius: var(--hf-r-lg);
   border: 1px solid rgba(255, 255, 255, 0.1);
   background: transparent;
   color: rgba(232, 221, 208, 0.55);
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
   transition: all 0.2s;
@@ -403,9 +403,9 @@ function fmtDate(iso: string): string {
 }
 
 .kvp-chip-count {
-  font-size: 9px;
-  padding: 0 6px;
-  border-radius: 8px;
+  font-size: var(--hf-f-micro);
+  padding: 0 var(--hf-s-xs);
+  border-radius: var(--hf-r-sm);
   background: rgba(255, 255, 255, 0.08);
   color: rgba(232, 221, 208, 0.6);
 }
@@ -414,23 +414,23 @@ function fmtDate(iso: string): string {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 8px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-sm);
 }
 
 .kvp-node-title {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-weight: 500;
   color: var(--text-high, rgba(232, 224, 216, 0.88));
 }
 
 .kvp-btn {
-  padding: 6px 14px;
+  padding: var(--hf-s-xs) var(--hf-s-md);
   border: 1px solid rgba(240, 192, 96, 0.3);
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   background: rgba(240, 192, 96, 0.08);
   color: #f0c060;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
   transition: all 0.2s;
@@ -442,21 +442,21 @@ function fmtDate(iso: string): string {
 .kvp-btn--rollback:hover { background: rgba(196, 106, 90, 0.14); }
 
 .kvp-hint {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(232, 221, 208, 0.45);
-  margin: 0 0 8px;
+  margin: 0 0 var(--hf-s-sm);
 }
 
 .kvp-versions {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  margin-top: 10px;
+  gap: var(--hf-s-xs);
+  margin-top: var(--hf-s-sm);
 }
 
 .kvp-version {
   border: 1px solid rgba(255, 255, 255, 0.07);
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   background: rgba(255, 255, 255, 0.02);
   overflow: hidden;
 }
@@ -466,26 +466,26 @@ function fmtDate(iso: string): string {
 .kvp-version-head {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px 10px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-sm) var(--hf-s-sm);
   cursor: pointer;
 }
 
 .kvp-version-num {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   font-weight: 600;
   color: #f0c060;
   flex: 0 0 auto;
 }
 
 .kvp-version-type {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   flex: 0 0 auto;
 }
 
 .kvp-version-desc {
   flex: 1;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(232, 221, 208, 0.6);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -493,76 +493,76 @@ function fmtDate(iso: string): string {
 }
 
 .kvp-version-date {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: rgba(232, 221, 208, 0.52);
   flex: 0 0 auto;
 }
 
 .kvp-version-caret {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: rgba(232, 221, 208, 0.4);
   flex: 0 0 auto;
 }
 
 .kvp-version-detail {
-  padding: 10px;
+  padding: var(--hf-s-sm);
   border-top: 1px solid rgba(255, 255, 255, 0.05);
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 
 .kvp-snapshot {
-  padding: 10px;
-  border-radius: 8px;
+  padding: var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
   background: rgba(255, 255, 255, 0.03);
   border: 1px dashed rgba(240, 192, 96, 0.2);
 }
 
 .kvp-snapshot-title {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-weight: 600;
   color: rgba(232, 221, 208, 0.75);
-  margin-bottom: 4px;
+  margin-bottom: var(--hf-s-xs);
 }
 
 .kvp-snapshot-desc {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   line-height: 1.6;
   color: rgba(232, 221, 208, 0.5);
   white-space: pre-wrap;
   word-break: break-word;
-  margin: 0 0 6px;
+  margin: 0 0 var(--hf-s-xs);
 }
 
-.kvp-snapshot-tags { display: flex; gap: 4px; flex-wrap: wrap; }
+.kvp-snapshot-tags { display: flex; gap: var(--hf-s-xs); flex-wrap: wrap; }
 
 .kvp-snapshot-tag {
-  font-size: 10px;
-  padding: 1px 6px;
-  border-radius: 4px;
+  font-size: var(--hf-f-micro);
+  padding: var(--hf-s-xxs) var(--hf-s-xs);
+  border-radius: var(--hf-r-xs);
   background: rgba(255, 255, 255, 0.06);
   color: rgba(232, 221, 208, 0.55);
 }
 
-.kvp-diff { display: flex; flex-direction: column; gap: 6px; }
+.kvp-diff { display: flex; flex-direction: column; gap: var(--hf-s-xs); }
 
 .kvp-diff-label {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   letter-spacing: 1px;
   color: rgba(232, 221, 208, 0.55);
 }
 
 .kvp-diff-fields {
   display: flex;
-  gap: 6px;
+  gap: var(--hf-s-xs);
   flex-wrap: wrap;
 }
 
 .kvp-diff-field {
-  font-size: 10px;
-  padding: 2px 8px;
-  border-radius: 6px;
+  font-size: var(--hf-f-micro);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-xs);
   background: rgba(255, 255, 255, 0.04);
   color: rgba(232, 221, 208, 0.4);
 }
@@ -573,15 +573,15 @@ function fmtDate(iso: string): string {
 }
 
 .kvp-diff-summary {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(232, 221, 208, 0.55);
   margin: 0;
 }
 
-.kvp-rollback { display: flex; flex-direction: column; gap: 6px; }
+.kvp-rollback { display: flex; flex-direction: column; gap: var(--hf-s-xs); }
 
 .kvp-rollback-preview {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(196, 106, 90, 0.8);
   margin: 0;
   line-height: 1.5;

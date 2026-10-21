@@ -115,36 +115,36 @@ function fmtDate(iso: string): string {
 .ctp {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding: 16px;
+  gap: var(--hf-s-md);
+  padding: var(--hf-s-lg);
   border: 1px solid var(--border, rgba(120, 140, 120, 0.25));
-  border-radius: 12px;
+  border-radius: var(--hf-r-md);
   background: var(--bg-surface, rgba(255, 255, 255, 0.03));
 }
 .ctp-head {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--hf-s-xxs);
 }
 .ctp-title {
-  font-size: 15px;
+  font-size: var(--hf-f-base);
   font-weight: 600;
   color: var(--text, #e8ece4);
 }
 .ctp-sub {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-dim, rgba(232, 224, 216, 0.48));
 }
 .ctp-block {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 12px;
-  border-radius: 10px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.03);
 }
 .ctp-block-label {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-weight: 600;
   color: var(--accent, #d4a574);
 }
@@ -152,14 +152,14 @@ function fmtDate(iso: string): string {
 .ctp-trend-row {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .ctp-stability-badge,
 .ctp-trend-badge,
 .ctp-change-badge {
-  font-size: 11px;
-  padding: 2px 8px;
-  border-radius: 999px;
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
   white-space: nowrap;
 }
 .ctp-stability-badge.stable,
@@ -181,18 +181,18 @@ function fmtDate(iso: string): string {
 }
 .ctp-stability-text,
 .ctp-trend-change {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text, #e8ece4);
 }
 .ctp-stability-meta {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-dim, rgba(232, 224, 216, 0.48));
 }
 .ctp-bar,
 .ctp-trend-bar,
 .ctp-score-dim-bar {
   height: 6px;
-  border-radius: 999px;
+  border-radius: var(--hf-r-pill);
   background: rgba(255, 255, 255, 0.06);
   overflow: hidden;
 }
@@ -201,19 +201,19 @@ function fmtDate(iso: string): string {
 .ctp-score-dim-fill {
   display: block;
   height: 100%;
-  border-radius: 999px;
+  border-radius: var(--hf-r-pill);
   background: var(--accent, #d4a574);
 }
 .ctp-trend-list {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--hf-s-xs);
 }
 .ctp-trend-point {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 12px;
+  gap: var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
 }
 .ctp-trend-date {
   color: var(--text-dim, rgba(232, 224, 216, 0.48));
@@ -234,15 +234,15 @@ function fmtDate(iso: string): string {
 .ctp-score-head {
   display: flex;
   align-items: baseline;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .ctp-score-overall {
-  font-size: 28px;
+  font-size: var(--hf-f-3xl);
   font-weight: 700;
   color: var(--text, #e8ece4);
 }
 .ctp-score-trend {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
 }
 .ctp-score-trend.improving {
   color: #8a9a7a;
@@ -256,13 +256,13 @@ function fmtDate(iso: string): string {
 .ctp-score-dims {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--hf-s-xs);
 }
 .ctp-score-dim {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 12px;
+  gap: var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
 }
 .ctp-score-dim-label {
   color: var(--text-dim, rgba(232, 224, 216, 0.48));
@@ -279,22 +279,22 @@ function fmtDate(iso: string): string {
 .ctp-changelog {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--hf-s-xs);
 }
 .ctp-change {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 12px;
+  gap: var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
 }
 .ctp-change-text {
   color: var(--text, #e8ece4);
   flex: 1;
 }
 .ctp-change-tag {
-  font-size: 10px;
-  padding: 1px 6px;
-  border-radius: 999px;
+  font-size: var(--hf-f-micro);
+  padding: var(--hf-s-xxs) var(--hf-s-xs);
+  border-radius: var(--hf-r-pill);
   background: rgba(196, 106, 90, 0.2);
   color: #c46a5a;
 }
@@ -302,7 +302,7 @@ function fmtDate(iso: string): string {
   color: var(--text-dim, rgba(232, 224, 216, 0.48));
 }
 .ctp-empty {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-dim, rgba(232, 224, 216, 0.48));
   margin: 0;
 }

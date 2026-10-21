@@ -86,22 +86,22 @@ async function onFile(e: Event) {
 .icon-picker {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 .ip-current {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--hf-s-md);
 }
 .ip-preview {
   width: 44px;
   height: 44px;
   display: grid;
   place-items: center;
-  border-radius: 10px;
+  border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.12);
-  font-size: 22px;
+  font-size: var(--hf-f-xl);
   overflow: hidden;
   flex: 0 0 auto;
 }
@@ -112,16 +112,16 @@ async function onFile(e: Event) {
 }
 .ip-actions {
   display: flex;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .ip-btn {
-  padding: 6px 12px;
-  border-radius: 8px;
+  padding: var(--hf-s-xs) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(255, 255, 255, 0.16);
   background: rgba(255, 255, 255, 0.08);
   color: inherit;
   cursor: pointer;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
 }
 .ip-btn:hover {
   background: rgba(255, 255, 255, 0.14);
@@ -135,15 +135,15 @@ async function onFile(e: Event) {
 .ip-grid {
   display: grid;
   grid-template-columns: repeat(8, 1fr);
-  gap: 6px;
+  gap: var(--hf-s-xs);
   max-width: 360px;
 }
 .ip-glyph {
   aspect-ratio: 1;
   display: grid;
   place-items: center;
-  font-size: 18px;
-  border-radius: 8px;
+  font-size: var(--hf-icon-sm);
+  border-radius: var(--hf-r-sm);
   border: 1px solid transparent;
   background: rgba(255, 255, 255, 0.05);
   cursor: pointer;
@@ -157,7 +157,7 @@ async function onFile(e: Event) {
 }
 .ip-hint {
   margin: 0;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   opacity: 0.55;
   line-height: 1.5;
 }

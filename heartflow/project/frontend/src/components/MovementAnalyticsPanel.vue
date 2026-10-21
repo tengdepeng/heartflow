@@ -178,9 +178,9 @@ function intensityLabel(i: MovementIntensity) { return MOVEMENT_INTENSITY_META[i
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding: 18px;
-  border-radius: 18px;
+  gap: var(--hf-s-md);
+  padding: var(--hf-s-lg);
+  border-radius: var(--hf-r-lg);
   background: rgba(14, 16, 24, 0.42);
   border: 1px solid rgba(255, 255, 255, 0.06);
   backdrop-filter: blur(10px);
@@ -189,25 +189,25 @@ function intensityLabel(i: MovementIntensity) { return MOVEMENT_INTENSITY_META[i
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 .ma-panel-title {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-weight: 600;
   letter-spacing: 1px;
   color: rgba(240, 242, 255, 0.92);
 }
 .ma-panel-sub {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   letter-spacing: 1px;
   color: var(--text-low);
 }
 .ma-block {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 12px;
-  border-radius: 12px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.05);
 }
@@ -215,10 +215,10 @@ function intensityLabel(i: MovementIntensity) { return MOVEMENT_INTENSITY_META[i
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .ma-block-label {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   font-weight: 600;
   letter-spacing: 1px;
   color: var(--text-medium);
@@ -226,82 +226,82 @@ function intensityLabel(i: MovementIntensity) { return MOVEMENT_INTENSITY_META[i
 .ma-ov-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .ma-ov {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2px;
-  padding: 8px;
-  border-radius: 10px;
+  gap: var(--hf-s-xxs);
+  padding: var(--hf-s-sm);
+  border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.025);
   border: 1px solid rgba(255, 255, 255, 0.04);
 }
-.ma-ov-num { font-size: 18px; font-weight: 700; color: rgba(240, 242, 255, 0.92); }
-.ma-ov-label { font-size: 10px; color: var(--text-low); }
-.ma-hint { margin: 0; font-size: 11px; color: var(--text-low); line-height: 1.5; }
+.ma-ov-num { font-size: var(--hf-f-lg); font-weight: 700; color: rgba(240, 242, 255, 0.92); }
+.ma-ov-label { font-size: var(--hf-f-micro); color: var(--text-low); }
+.ma-hint { margin: 0; font-size: var(--hf-f-xs); color: var(--text-low); line-height: 1.5; }
 .ma-fitness {
   display: flex;
-  gap: 16px;
+  gap: var(--hf-s-lg);
   align-items: center;
 }
 .ma-fitness-score {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2px;
+  gap: var(--hf-s-xxs);
   min-width: 80px;
 }
-.ma-fitness-num { font-size: 30px; font-weight: 700; color: #b8c4a0; }
-.ma-fitness-label { font-size: 11px; color: var(--text-medium); }
+.ma-fitness-num { font-size: var(--hf-f-3xl); font-weight: 700; color: #b8c4a0; }
+.ma-fitness-label { font-size: var(--hf-f-xs); color: var(--text-medium); }
 .ma-fitness-bars {
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 .ma-fbar {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 11px;
+  gap: var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
 }
 .ma-fbar-label { width: 30px; flex: none; color: var(--text-medium); }
 .ma-fbar-track {
   flex: 1;
   height: 5px;
-  border-radius: 3px;
+  border-radius: var(--hf-r-hair);
   background: rgba(255, 255, 255, 0.06);
   overflow: hidden;
 }
 .ma-fbar-fill {
   height: 100%;
-  border-radius: 3px;
+  border-radius: var(--hf-r-hair);
   background: linear-gradient(90deg, rgba(138, 154, 122, 0.5), #b8c4a0);
 }
 .ma-fbar-val { width: 24px; text-align: right; color: var(--text-low); }
 .ma-recovery {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--hf-s-xs);
 }
 .ma-recovery-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
 }
 .ma-recovery-score { font-weight: 600; color: rgba(240, 242, 255, 0.9); }
-.ma-rest-warn { font-size: 12px; color: #f0c040; }
-.ma-rest-ok { font-size: 12px; color: #8a9a7a; }
+.ma-rest-warn { font-size: var(--hf-f-xs); color: #f0c040; }
+.ma-rest-ok { font-size: var(--hf-f-xs); color: #8a9a7a; }
 .ma-btn {
-  padding: 7px 14px;
-  border-radius: 9px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(255, 255, 255, 0.08);
   background: rgba(255, 255, 255, 0.05);
   color: rgba(240, 242, 255, 0.85);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
   transition: background 0.2s ease;
@@ -311,8 +311,8 @@ function intensityLabel(i: MovementIntensity) { return MOVEMENT_INTENSITY_META[i
   display: inline-flex;
   align-items: center;
   justify-content: center;
-   padding: 4px 10px; font-size: 11px; 
-  min-height: 26px;
+   padding: var(--hf-s-xs) var(--hf-s-sm); font-size: var(--hf-f-xs); 
+  min-height: var(--hf-ctrl-mini);
 }
 .ma-list {
   list-style: none;
@@ -320,25 +320,25 @@ function intensityLabel(i: MovementIntensity) { return MOVEMENT_INTENSITY_META[i
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 .ma-rec {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 8px 10px;
-  border-radius: 9px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-sm) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
   background: rgba(255, 255, 255, 0.025);
   border: 1px solid rgba(255, 255, 255, 0.04);
   border-left: 3px solid rgba(138, 154, 122, 0.6);
 }
 .ma-pri-high { border-left-color: #f0c040; }
 .ma-rec-icon { flex: none; }
-.ma-rec-reason { flex: 1; font-size: 12px; color: rgba(240, 242, 255, 0.85); }
-.ma-rec-detail { font-size: 11px; color: var(--text-low); }
+.ma-rec-reason { flex: 1; font-size: var(--hf-f-xs); color: rgba(240, 242, 255, 0.85); }
+.ma-rec-detail { font-size: var(--hf-f-xs); color: var(--text-low); }
 .ma-empty {
   margin: 0;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-low);
 }
 </style>

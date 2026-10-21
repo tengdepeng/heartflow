@@ -306,7 +306,7 @@ function percentage(count: number, total: number): number {
   display: flex;
   flex-direction: column;
   overflow: hidden auto;
-  padding: 0 0 48px;
+  padding: 0 0 var(--hf-s-5xl);
   background: transparent;
 }
 
@@ -350,17 +350,17 @@ function percentage(count: number, total: number): number {
   z-index: 1;
   display: flex;
   justify-content: center;
-  gap: 12px;
-  padding: 20px 32px 0;
+  gap: var(--hf-s-md);
+  padding: var(--hf-s-xl) var(--hf-s-3xl) 0;
 }
 
 .ti-nav-card {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
-  padding: 14px 20px;
-  border-radius: 10px;
+  gap: var(--hf-s-xs);
+  padding: var(--hf-s-md) var(--hf-s-xl);
+  border-radius: var(--hf-r-md);
   background: var(--bg-card);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   cursor: pointer;
@@ -375,25 +375,25 @@ function percentage(count: number, total: number): number {
 }
 
 .ti-nav-icon {
-  font-size: 24px;
+  font-size: var(--hf-icon-lg);
 }
 
 .ti-nav-label {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-weight: 500;
   color: rgba(var(--accent-rgb), 0.8);
 }
 
 .ti-nav-desc {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: rgba(var(--accent-rgb), 0.3);
 }
 /* 窄屏：导航卡换行并弹性平分，避免四卡 min-width 把整行撑出视口（+63px） */
 @media (max-width: 639px) {
   .ti-nav {
     flex-wrap: wrap;
-    padding: 16px 12px 0;
-    gap: 8px;
+    padding: var(--hf-s-lg) var(--hf-s-md) 0;
+    gap: var(--hf-s-sm);
   }
   .ti-nav-card {
     flex: 1 1 calc(50% - 4px);
@@ -407,31 +407,31 @@ function percentage(count: number, total: number): number {
   z-index: 1;
   display: flex;
   justify-content: center;
-  gap: 16px;
-  padding: 20px 32px 0;
+  gap: var(--hf-s-lg);
+  padding: var(--hf-s-xl) var(--hf-s-3xl) 0;
 }
 
 .ti-stat-card {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2px;
-  padding: 10px 20px;
-  border-radius: 8px;
+  gap: var(--hf-s-xxs);
+  padding: var(--hf-s-sm) var(--hf-s-xl);
+  border-radius: var(--hf-r-sm);
   background: var(--card-bg);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   min-width: 80px;
 }
 
 .ti-stat-value {
-  font-size: 18px;
+  font-size: var(--hf-f-lg);
   font-weight: 500;
   color: var(--accent);
   line-height: 1.2;
 }
 
 .ti-stat-label {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.35);
   letter-spacing: 1px;
 }
@@ -440,53 +440,53 @@ function percentage(count: number, total: number): number {
 .ti-section {
   position: relative;
   z-index: 1;
-  padding: 20px 32px 0;
+  padding: var(--hf-s-xl) var(--hf-s-3xl) 0;
 }
 
 .section-label {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 13px;
+  gap: var(--hf-s-sm);
+  font-size: var(--hf-f-sm);
   color: rgba(var(--accent-rgb), 0.5);
   letter-spacing: 2px;
-  margin-bottom: 12px;
+  margin-bottom: var(--hf-s-md);
   font-weight: 500;
 }
 
 .section-label-icon {
-  font-size: 16px;
+  font-size: var(--hf-icon-sm);
 }
 
 /* ---- 类型分布 ---- */
 .ti-type-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 
 .ti-type-card {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 10px 14px;
-  border-radius: 8px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
   background: var(--bg-card);
   border: 1px solid rgba(var(--accent-rgb), 0.06);
 }
 
 .ti-type-icon {
-  font-size: 18px;
+  font-size: var(--hf-icon-sm);
 }
 
 .ti-type-name {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.6);
   min-width: 32px;
 }
 
 .ti-type-count {
-  font-size: 16px;
+  font-size: var(--hf-f-md);
   font-weight: 500;
   color: var(--accent);
   margin-left: auto;
@@ -500,27 +500,27 @@ function percentage(count: number, total: number): number {
 .ti-gov-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 
 .ti-gov-card {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
-  padding: 12px;
-  border-radius: 8px;
+  gap: var(--hf-s-xs);
+  padding: var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
   background: var(--bg-card);
   border: 1px solid rgba(var(--accent-rgb), 0.06);
 }
 
 .ti-gov-num {
-  font-size: 20px;
+  font-size: var(--hf-f-xl);
   font-weight: 500;
 }
 
 .ti-gov-label {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.35);
 }
 
@@ -533,9 +533,9 @@ function percentage(count: number, total: number): number {
 .ti-cache-info {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  padding: 10px 14px;
-  border-radius: 8px;
+  gap: var(--hf-s-xs);
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
   background: var(--bg-card);
   border: 1px solid rgba(var(--accent-rgb), 0.06);
 }
@@ -543,7 +543,7 @@ function percentage(count: number, total: number): number {
 .ti-cache-row {
   display: flex;
   justify-content: space-between;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.5);
 }
 
@@ -554,16 +554,16 @@ function percentage(count: number, total: number): number {
 /* ---- 快捷查询 ---- */
 .ti-query-buttons {
   display: flex;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .ti-query-btn {
-  padding: 6px 14px;
-  border-radius: 6px;
+  padding: var(--hf-s-xs) var(--hf-s-md);
+  border-radius: var(--hf-r-xs);
   background: var(--bg-card);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
   color: rgba(var(--accent-rgb), 0.6);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   cursor: pointer;
   transition: all 0.2s;
 }
@@ -574,11 +574,11 @@ function percentage(count: number, total: number): number {
 }
 
 .ti-query-result {
-  margin-top: 10px;
+  margin-top: var(--hf-s-sm);
 }
 
 .ti-query-meta {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.35);
 }
 
@@ -587,29 +587,29 @@ function percentage(count: number, total: number): number {
 }
 
 .ti-query-list {
-  margin-top: 8px;
+  margin-top: var(--hf-s-sm);
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--hf-s-xs);
 }
 
 .ti-query-item {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 6px 10px;
-  border-radius: 6px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  border-radius: var(--hf-r-xs);
   background: rgba(var(--accent-rgb), 0.03);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
 }
 
 .ti-qi-type {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
 }
 
 .ti-qi-date {
   color: rgba(var(--accent-rgb), 0.35);
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   min-width: 80px;
 }
 
@@ -622,7 +622,7 @@ function percentage(count: number, total: number): number {
 }
 
 .ti-qi-weight {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: rgba(var(--accent-rgb), 0.25);
   min-width: 36px;
   text-align: right;
@@ -631,16 +631,16 @@ function percentage(count: number, total: number): number {
 /* ---- 索引维护 ---- */
 .ti-maintain {
   display: flex;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .ti-maintain-btn {
-  padding: 6px 14px;
-  border-radius: 6px;
+  padding: var(--hf-s-xs) var(--hf-s-md);
+  border-radius: var(--hf-r-xs);
   background: var(--bg-card);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
   color: rgba(var(--accent-rgb), 0.5);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   cursor: pointer;
   transition: all 0.2s;
 }
@@ -656,10 +656,10 @@ function percentage(count: number, total: number): number {
 }
 
 .ti-maintain-msg {
-  margin-top: 8px;
-  font-size: 11px;
-  padding: 4px 10px;
-  border-radius: 4px;
+  margin-top: var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  border-radius: var(--hf-r-xs);
 }
 
 .ti-maintain-msg.success {

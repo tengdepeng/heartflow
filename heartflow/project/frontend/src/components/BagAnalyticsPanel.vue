@@ -155,9 +155,9 @@ function snapGrowth() {
 .bap {
   position: relative;
   z-index: 1;
-  margin: 20px 32px 0;
-  padding: 18px 20px;
-  border-radius: 14px;
+  margin: var(--hf-s-xl) var(--hf-s-3xl) 0;
+  padding: var(--hf-s-lg) var(--hf-s-xl);
+  border-radius: var(--hf-r-lg);
   background: var(--card-bg);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
 }
@@ -166,30 +166,30 @@ function snapGrowth() {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 14px;
+  margin-bottom: var(--hf-s-md);
 }
 
 .bap-title {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-weight: 600;
   letter-spacing: 2px;
   color: rgba(var(--accent-rgb), 0.75);
 }
 
 .bap-tag {
-  font-size: 11px;
-  padding: 3px 12px;
-  border-radius: 12px;
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xxs) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(var(--accent-rgb), 0.08);
   color: var(--accent);
 }
 
 .bap-block {
-  padding: 14px;
-  border-radius: 10px;
+  padding: var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(var(--accent-rgb), 0.03);
   border: 1px solid rgba(var(--accent-rgb), 0.07);
-  margin-bottom: 12px;
+  margin-bottom: var(--hf-s-md);
 }
 
 .bap-block:last-child { margin-bottom: 0; }
@@ -198,10 +198,10 @@ function snapGrowth() {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   letter-spacing: 2px;
   color: rgba(var(--accent-rgb), 0.45);
-  margin-bottom: 10px;
+  margin-bottom: var(--hf-s-sm);
 }
 
 .bap-snap-btn {
@@ -209,15 +209,15 @@ function snapGrowth() {
   align-items: center;
   justify-content: center;
   
-  font-size: 10px;
-  padding: 2px 10px;
-  border-radius: 10px;
+  font-size: var(--hf-f-micro);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-md);
   border: 1px solid rgba(var(--accent-rgb), 0.15);
   background: rgba(var(--accent-rgb), 0.06);
   color: rgba(var(--accent-rgb), 0.6);
   cursor: pointer;
 
-  min-height: 26px;
+  min-height: var(--hf-ctrl-mini);
 }
 
 .bap-snap-btn:hover { background: rgba(var(--accent-rgb), 0.12); }
@@ -226,7 +226,7 @@ function snapGrowth() {
 .bap-health-grid {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: var(--hf-s-xl);
 }
 
 .bap-health-ring {
@@ -249,51 +249,51 @@ function snapGrowth() {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 2px;
+  gap: var(--hf-s-xxs);
 }
 
-.bap-ring-inner b { font-size: 20px; font-weight: 600; color: var(--accent); }
-.bap-ring-inner span { font-size: 10px; color: rgba(var(--accent-rgb), 0.4); }
+.bap-ring-inner b { font-size: var(--hf-f-xl); font-weight: 600; color: var(--accent); }
+.bap-ring-inner span { font-size: var(--hf-f-micro); color: rgba(var(--accent-rgb), 0.4); }
 
 .bap-health-metrics {
   flex: 1;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(64px, 1fr));
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .bap-metric {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2px;
-  padding: 8px 4px;
-  border-radius: 8px;
+  gap: var(--hf-s-xxs);
+  padding: var(--hf-s-sm) var(--hf-s-xs);
+  border-radius: var(--hf-r-sm);
   background: rgba(var(--accent-rgb), 0.05);
 }
 
-.bap-metric b { font-size: 15px; font-weight: 600; color: var(--accent); }
-.bap-metric span { font-size: 10px; color: rgba(var(--accent-rgb), 0.4); }
+.bap-metric b { font-size: var(--hf-f-base); font-weight: 600; color: var(--accent); }
+.bap-metric span { font-size: var(--hf-f-micro); color: rgba(var(--accent-rgb), 0.4); }
 
 /* 雷达 */
 .bap-radar {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 
 .bap-radar-row {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 11px;
+  gap: var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.55);
 }
 
 .bap-radar-icon { flex: 0 0 18px; text-align: center; }
 .bap-radar-label { flex: 0 0 64px; }
-.bap-radar-bar { flex: 1; height: 7px; border-radius: 4px; background: rgba(var(--accent-rgb), 0.08); overflow: hidden; }
-.bap-radar-bar i { display: block; height: 100%; border-radius: 4px; transition: width 0.4s; }
+.bap-radar-bar { flex: 1; height: 7px; border-radius: var(--hf-r-xs); background: rgba(var(--accent-rgb), 0.08); overflow: hidden; }
+.bap-radar-bar i { display: block; height: 100%; border-radius: var(--hf-r-xs); transition: width 0.4s; }
 .bap-radar-val { flex: 0 0 36px; text-align: right; }
 
 /* 趋势 */
@@ -303,8 +303,8 @@ function snapGrowth() {
 .bap-chart-meta {
   display: flex;
   justify-content: space-between;
-  margin-top: 6px;
-  font-size: 11px;
+  margin-top: var(--hf-s-xs);
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.45);
 }
 
@@ -312,32 +312,32 @@ function snapGrowth() {
 .bap-predictions {
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: var(--hf-s-sm);
 }
 
 .bap-pred-row {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 11px;
+  gap: var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.55);
 }
 
 .bap-pred-label { flex: 0 0 64px; }
-.bap-pred-bars { flex: 1; display: flex; gap: 2px; height: 7px; border-radius: 4px; background: rgba(var(--accent-rgb), 0.06); overflow: hidden; }
-.bap-pred-bar { display: block; height: 100%; border-radius: 4px; transition: width 0.4s; }
+.bap-pred-bars { flex: 1; display: flex; gap: var(--hf-s-xxs); height: 7px; border-radius: var(--hf-r-xs); background: rgba(var(--accent-rgb), 0.06); overflow: hidden; }
+.bap-pred-bar { display: block; height: 100%; border-radius: var(--hf-r-xs); transition: width 0.4s; }
 .bap-pred-bar--future { background: rgba(var(--accent-rgb), 0.25); }
 .bap-pred-val { flex: 0 0 84px; text-align: right; }
 
 .bap-empty {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.35);
   margin: 0;
   line-height: 1.6;
 }
 
 @media (max-width: 639px) {
-  .bap { margin: 16px 16px 0; padding: 14px; }
+  .bap { margin: var(--hf-s-lg) var(--hf-s-lg) 0; padding: var(--hf-s-md); }
   .bap-health-grid { flex-direction: column; align-items: stretch; }
   .bap-health-ring { align-self: center; }
 }

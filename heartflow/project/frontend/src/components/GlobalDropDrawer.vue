@@ -202,7 +202,7 @@ defineExpose({ open: () => setOpen(true, 'left'), close: () => close() })
   top: 0;
   width: 104px;
   height: 28px;
-  padding: 8px 0 0;
+  padding: var(--hf-s-sm) 0 0;
   border: 0;
   background: transparent;
   cursor: grab;
@@ -223,7 +223,7 @@ defineExpose({ open: () => setOpen(true, 'left'), close: () => close() })
 .gdd-grip-bar {
   width: 44px;
   height: 4px;
-  border-radius: 999px;
+  border-radius: var(--hf-r-pill);
   /* 细而不扁：垂直渐变给一点厚度感，全部走 accent 令牌（外观仍由主题决定） */
   background: linear-gradient(
     180deg,
@@ -240,7 +240,7 @@ defineExpose({ open: () => setOpen(true, 'left'), close: () => close() })
   box-shadow: 0 0 16px rgba(var(--accent-rgb), 0.42);
 }
 .gdd-grip:active .gdd-grip-bar { transform: scaleX(0.88); } /* 按压反馈：只动 transform */
-.gdd-grip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 10px; }
+.gdd-grip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: var(--hf-r-md); }
 
 /* ---------- 遮罩：自上而下分层渐变，暗示面板从顶部降下（不做全屏 blur，省一层重绘） ---------- */
 .gdd-mask {
@@ -291,13 +291,13 @@ defineExpose({ open: () => setOpen(true, 'left'), close: () => close() })
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: var(--hf-s-lg);
   /* 8px 基线；顶部额外让出刘海安全区，避免内容被挖孔遮住 */
-  padding: max(16px, env(safe-area-inset-top, 0px)) 16px 12px;
+  padding: max(var(--hf-s-lg), env(safe-area-inset-top, 0px)) var(--hf-s-lg) var(--hf-s-md);
   border-bottom: 1px solid var(--glass-border-faint);
 }
 .gdd-title {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-weight: 600;
   color: var(--text-primary);
   letter-spacing: 0.6px;
@@ -326,14 +326,14 @@ defineExpose({ open: () => setOpen(true, 'left'), close: () => close() })
 .gdd-close svg { width: 14px; height: 14px; stroke: currentColor; stroke-width: 2; fill: none; }
 
 .gdd-body {
-  padding: 16px;
+  padding: var(--hf-s-lg);
   overflow-y: auto;
   overscroll-behavior: contain; /* 滚到底不把页面一起带着滚 */
 }
 /* 占位文案用 --text-secondary（≈4.9:1 达标），不用 --text-muted（≈2.5:1 不合格） */
 .gdd-empty {
   margin: 0;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   line-height: 1.6;
   color: var(--text-secondary);
 }
@@ -341,7 +341,7 @@ defineExpose({ open: () => setOpen(true, 'left'), close: () => close() })
 /* 细滚动条：与玻璃面板同调，不抢视觉 */
 .gdd-body::-webkit-scrollbar { width: 6px; }
 .gdd-body::-webkit-scrollbar-track { background: transparent; }
-.gdd-body::-webkit-scrollbar-thumb { background: var(--glass-border); border-radius: 999px; }
+.gdd-body::-webkit-scrollbar-thumb { background: var(--glass-border); border-radius: var(--hf-r-pill); }
 .gdd-body::-webkit-scrollbar-thumb:hover { background: var(--glass-border-strong); }
 
 /* ---------- 入场/退场：sheet 风格缓动，末段明显减速，落地更稳 ---------- */
@@ -361,6 +361,6 @@ defineExpose({ open: () => setOpen(true, 'left'), close: () => close() })
 /* P2 修复：移动端下拉抽屉把手触控区撑到 36px（原 28px，低于「好」标准 36；仍满足 WCAG AA ≥24）。
    仅放宽把手高度，细胶囊视觉(4px)与主题不变。 */
 @media (max-width: 639px) {
-  .gdd-grip { height: 36px; padding-top: 16px; }
+  .gdd-grip { height: 36px; padding-top: var(--hf-s-lg); }
 }
 </style>

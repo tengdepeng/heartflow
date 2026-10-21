@@ -168,10 +168,10 @@ const tickMarks = computed(() =>
 
 <style scoped>
 .rot-panel {
-  margin: 18px 0;
-  padding: 18px 20px 20px;
+  margin: var(--hf-s-lg) 0;
+  padding: var(--hf-s-lg) var(--hf-s-xl) var(--hf-s-xl);
   border: 1px solid rgba(122, 168, 178, 0.28);
-  border-radius: 18px;
+  border-radius: var(--hf-r-lg);
   background: linear-gradient(160deg, rgba(28, 44, 52, 0.55), rgba(20, 34, 42, 0.5));
   box-shadow: 0 6px 24px rgba(0, 0, 0, 0.2);
   color: #dceef0;
@@ -181,19 +181,19 @@ const tickMarks = computed(() =>
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 12px;
+  gap: var(--hf-s-md);
+  margin-bottom: var(--hf-s-md);
 }
 
-.rot-kicker { font-size: 12px; letter-spacing: 0.12em; color: #7ab0ba; opacity: 0.9; }
-.rot-title { margin: 2px 0 0; font-size: 17px; font-weight: 600; color: #eaf6f7; }
+.rot-kicker { font-size: var(--hf-f-xs); letter-spacing: 0.12em; color: #7ab0ba; opacity: 0.9; }
+.rot-title { margin: var(--hf-s-xxs) 0 0; font-size: var(--hf-f-md); font-weight: 600; color: #eaf6f7; }
 
 .rot-range {
   flex: none;
-  padding: 4px 10px;
-  border-radius: 999px;
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
   background: rgba(122, 168, 178, 0.16);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: #a9d2d8;
 }
 
@@ -201,7 +201,7 @@ const tickMarks = computed(() =>
   position: relative;
   width: 220px;
   height: 220px;
-  margin: 4px auto 6px;
+  margin: var(--hf-s-xs) auto var(--hf-s-xs);
   cursor: grab;
   touch-action: none;
   user-select: none;
@@ -229,65 +229,65 @@ const tickMarks = computed(() =>
   pointer-events: none;
 }
 
-.rot-value { font-size: 40px; font-weight: 700; color: #eaf6f7; font-variant-numeric: tabular-nums; line-height: 1; }
-.rot-unit { margin-top: 4px; font-size: 12px; letter-spacing: 0.1em; color: #8fb4ba; }
+.rot-value { font-size: var(--hf-f-6xl); font-weight: 700; color: #eaf6f7; font-variant-numeric: tabular-nums; line-height: 1; }
+.rot-unit { margin-top: var(--hf-s-xs); font-size: var(--hf-f-xs); letter-spacing: 0.1em; color: #8fb4ba; }
 
-.rot-hint { margin: 0 0 12px; text-align: center; font-size: 12px; color: #8fb4ba; }
+.rot-hint { margin: 0 0 var(--hf-s-md); text-align: center; font-size: var(--hf-f-xs); color: #8fb4ba; }
 
-.rot-presets { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.rot-presets { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--hf-s-sm); }
 .rot-preset-wrap { display: inline-flex; align-items: center; }
 
 .rot-preset {
   display: inline-flex;
   align-items: baseline;
-  gap: 6px;
-  padding: 5px 12px;
+  gap: var(--hf-s-xs);
+  padding: var(--hf-s-xs) var(--hf-s-md);
   border: 1px solid rgba(122, 168, 178, 0.3);
   border-right: none;
-  border-radius: 999px 0 0 999px;
+  border-radius: var(--hf-r-pill) 0 0 var(--hf-r-pill);
   background: rgba(0, 0, 0, 0.18);
   color: #b9d8dc;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   cursor: pointer;
 }
 
-.rot-preset small { color: #7ab0ba; font-size: 11px; }
+.rot-preset small { color: #7ab0ba; font-size: var(--hf-f-xs); }
 .rot-preset.is-active { border-color: #7ab0ba; color: #eaf6f7; box-shadow: 0 0 0 1px #7ab0ba inset; }
 
 .rot-preset-del {
-  padding: 5px 8px;
+  padding: var(--hf-s-xs) var(--hf-s-sm);
   border: 1px solid rgba(122, 168, 178, 0.3);
-  border-radius: 0 999px 999px 0;
+  border-radius: 0 var(--hf-r-pill) var(--hf-r-pill) 0;
   background: rgba(0, 0, 0, 0.18);
   color: #7f9ea4;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   cursor: pointer;
 }
 
 .rot-preset-del:hover { color: #f0c6bb; }
 
-.rot-actions { display: flex; gap: 8px; margin-top: 14px; }
+.rot-actions { display: flex; gap: var(--hf-s-sm); margin-top: var(--hf-s-md); }
 
 .rot-input {
   flex: 1;
-  padding: 8px 12px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
   border: 1px solid rgba(122, 168, 178, 0.3);
-  border-radius: 10px;
+  border-radius: var(--hf-r-md);
   background: rgba(0, 0, 0, 0.22);
   color: #dceef0;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
 }
 
 .rot-input::placeholder { color: #7f9ea4; }
 
 .rot-btn {
   flex: none;
-  padding: 8px 14px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
   border: 1px solid rgba(122, 168, 178, 0.4);
-  border-radius: 10px;
+  border-radius: var(--hf-r-md);
   background: rgba(0, 0, 0, 0.2);
   color: #dceef0;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   cursor: pointer;
 }
 

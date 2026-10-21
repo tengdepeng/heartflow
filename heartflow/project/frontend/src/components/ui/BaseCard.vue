@@ -40,7 +40,7 @@ withDefaults(
   position: relative;
   background: var(--bg-card);
   border: 1px solid var(--border-light);
-  border-radius: var(--radius-lg, 16px);
+  border-radius: var(--hf-r-lg, 16px);
   box-shadow: var(--shadow);
   overflow: hidden;
   /* 具名过渡 + 宪法调速：抬升/边框/阴影同步，避免属性各自为政的撕裂感 */
@@ -94,7 +94,7 @@ withDefaults(
 .hf-card__footer {
   padding: 0 var(--spacing-lg) var(--spacing-md);
   color: var(--text-dim);
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
 }
 
 /* 窄屏收一档内边距，给内容让出横向空间 */

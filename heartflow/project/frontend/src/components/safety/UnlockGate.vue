@@ -89,14 +89,14 @@ async function useDevice() {
 
 .unlock-card {
   width: min(380px, 88vw);
-  padding: 36px 32px 28px;
+  padding: var(--hf-s-3xl) var(--hf-s-3xl) var(--hf-s-2xl);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 14px;
+  gap: var(--hf-s-md);
   background: rgba(42, 36, 30, 0.62);
   border: 1px solid rgba(212, 165, 116, 0.18);
-  border-radius: 22px;
+  border-radius: var(--hf-r-badge);
   box-shadow: 0 24px 70px rgba(0, 0, 0, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.06);
 }
 
@@ -107,7 +107,7 @@ async function useDevice() {
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 4px;
+  margin-bottom: var(--hf-s-xs);
 }
 
 .unlock-orb-core {
@@ -138,14 +138,14 @@ async function useDevice() {
 
 .unlock-title {
   margin: 0;
-  font-size: 19px;
+  font-size: var(--hf-f-lg);
   font-weight: 500;
   color: rgba(245, 232, 210, 0.9);
 }
 
 .unlock-desc {
   margin: 0;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: rgba(245, 232, 210, 0.5);
   text-align: center;
   line-height: 1.6;
@@ -153,19 +153,19 @@ async function useDevice() {
 
 .unlock-form {
   display: flex;
-  gap: 10px;
+  gap: var(--hf-s-sm);
   width: 100%;
-  margin-top: 6px;
+  margin-top: var(--hf-s-xs);
 }
 
 .unlock-input {
   flex: 1;
-  padding: 11px 14px;
-  border-radius: 11px;
+  padding: var(--hf-s-md) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   border: 1px solid rgba(212, 165, 116, 0.22);
   background: rgba(20, 16, 14, 0.5);
   color: rgba(245, 232, 210, 0.9);
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-family: inherit;
   outline: none;
   transition: border-color 0.2s;
@@ -180,12 +180,12 @@ async function useDevice() {
 }
 
 .unlock-btn {
-  padding: 0 22px;
-  border-radius: 11px;
+  padding: 0 var(--hf-s-xl);
+  border-radius: var(--hf-r-md);
   border: 1px solid rgba(212, 165, 116, 0.4);
   background: rgba(212, 165, 116, 0.14);
   color: #e8c97a;
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-family: inherit;
   cursor: pointer;
   transition: all 0.2s;
@@ -202,16 +202,16 @@ async function useDevice() {
 
 .unlock-error {
   margin: 0;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: #ef8a8a;
 }
 
 .unlock-device {
-  margin-top: 4px;
+  margin-top: var(--hf-s-xs);
   background: none;
   border: none;
   color: rgba(212, 165, 116, 0.8);
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
   text-decoration: underline;
@@ -229,7 +229,7 @@ async function useDevice() {
 
 .unlock-hint {
   margin: 0;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(245, 232, 210, 0.32);
   text-align: center;
   line-height: 1.5;

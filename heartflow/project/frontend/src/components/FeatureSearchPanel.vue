@@ -77,21 +77,21 @@ function onChip(entry: { route: string }) {
   color: var(--hf-text);
 }
 .fs-title {
-  margin: 0 0 4px;
-  font-size: 15px;
+  margin: 0 0 var(--hf-s-xs);
+  font-size: var(--hf-f-base);
   font-weight: 600;
   color: var(--hf-primary);
 }
 .fs-hint {
-  margin: 0 0 10px;
-  font-size: 12px;
+  margin: 0 0 var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
   color: var(--hf-text-muted);
 }
 .fs-input {
   width: 100%;
   box-sizing: border-box;
-  padding: 8px 12px;
-  font-size: 14px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  font-size: var(--hf-f-base);
   color: var(--hf-text);
   background: var(--hf-bg);
   border: 1px solid var(--hf-border);
@@ -104,16 +104,16 @@ function onChip(entry: { route: string }) {
 .fs-chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 10px;
+  gap: var(--hf-s-xs);
+  margin-top: var(--hf-s-sm);
 }
 .fs-chip {
-  padding: 5px 12px;
-  font-size: 12px;
+  padding: var(--hf-s-xs) var(--hf-s-md);
+  font-size: var(--hf-f-xs);
   color: var(--hf-text);
   background: var(--hf-bg);
   border: 1px solid var(--hf-border);
-  border-radius: 999px;
+  border-radius: var(--hf-r-pill);
   cursor: pointer;
   transition: border-color 0.15s ease;
 }
@@ -125,21 +125,21 @@ function onChip(entry: { route: string }) {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  margin-top: 12px;
-  padding: 10px 12px;
+  gap: var(--hf-s-md);
+  margin-top: var(--hf-s-md);
+  padding: var(--hf-s-sm) var(--hf-s-md);
   background: var(--hf-bg);
   border: 1px solid var(--hf-primary);
   border-radius: calc(var(--hf-radius) * 0.6);
 }
 .fs-direct-text {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-weight: 600;
   color: var(--hf-primary);
 }
 .fs-btn--direct {
-  padding: 6px 16px;
-  font-size: 13px;
+  padding: var(--hf-s-xs) var(--hf-s-lg);
+  font-size: var(--hf-f-sm);
   color: #fff;
   background: var(--hf-primary);
   border: none;
@@ -147,13 +147,13 @@ function onChip(entry: { route: string }) {
   cursor: pointer;
 }
 .fs-suggest {
-  margin: 12px 0 0;
+  margin: var(--hf-s-md) 0 0;
   padding: 0;
   list-style: none;
 }
 .fs-suggest__item {
-  padding: 6px 10px;
-  font-size: 13px;
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  font-size: var(--hf-f-sm);
   color: var(--hf-text-muted);
 }
 </style>

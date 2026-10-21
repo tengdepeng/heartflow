@@ -765,7 +765,7 @@ const restTips: RestTip[] = [
   min-height: 100%;
   display: flex;
   flex-direction: column;
-  gap: 36px;
+  gap: var(--hf-s-3xl);
   --accent: v-bind(seasonAccentColor);
   --accent-rgb: v-bind(seasonAccentRgb);
   --text-primary: #d8e8d8;
@@ -899,7 +899,7 @@ const restTips: RestTip[] = [
 }
 
 .orn-diamond {
-  font-size: 9px;
+  font-size: var(--hf-f-micro);
   color: var(--accent);
   opacity: 0.4;
 }
@@ -909,9 +909,9 @@ const restTips: RestTip[] = [
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  margin-bottom: 16px;
-  font-size: 12px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-lg);
+  font-size: var(--hf-f-xs);
 }
 
 .bc-link {
@@ -928,7 +928,7 @@ const restTips: RestTip[] = [
 .bc-sep {
   color: var(--text-secondary);
   opacity: 0.3;
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
 }
 
 .bc-current {
@@ -943,23 +943,23 @@ const restTips: RestTip[] = [
 /* ---- 标签导航 ---- */
 .rest-tabs {
   display: flex;
-  gap: 4px;
-  padding: 4px;
+  gap: var(--hf-s-xs);
+  padding: var(--hf-s-xs);
   background: var(--card-bg);
   border: 1px solid var(--card-border);
-  border-radius: 10px;
+  border-radius: var(--hf-r-md);
   z-index: 1;
   position: relative;
 }
 
 .rest-tab-btn {
   flex: 1;
-  padding: 10px 16px;
+  padding: var(--hf-s-sm) var(--hf-s-lg);
   background: transparent;
   border: none;
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   color: var(--text-secondary);
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
   transition: all var(--transition);
@@ -988,19 +988,19 @@ const restTips: RestTip[] = [
 .rest-search-icon {
   position: absolute;
   left: 14px;
-  font-size: 14px;
+  font-size: var(--hf-icon-micro);
   opacity: 0.4;
   pointer-events: none;
 }
 
 .rest-search-input {
   width: 100%;
-  padding: 12px 40px 12px 40px;
+  padding: var(--hf-s-md) var(--hf-s-4xl) var(--hf-s-md) var(--hf-s-4xl);
   background: var(--card-bg);
   border: 1px solid var(--card-border);
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   color: var(--text-primary);
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   letter-spacing: 0.5px;
   outline: none;
   transition: all var(--transition);
@@ -1022,9 +1022,9 @@ const restTips: RestTip[] = [
   background: none;
   border: none;
   color: var(--text-secondary);
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   cursor: pointer;
-  padding: 4px 8px;
+  padding: var(--hf-s-xs) var(--hf-s-sm);
   opacity: 0.6;
   transition: opacity var(--transition);
 }
@@ -1037,18 +1037,18 @@ const restTips: RestTip[] = [
 .rest-overview {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
+  gap: var(--hf-s-md);
 }
 
 .rest-overview-stat {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
-  padding: 20px 12px;
+  gap: var(--hf-s-xs);
+  padding: var(--hf-s-xl) var(--hf-s-md);
   background: var(--card-bg);
   border: 1px solid var(--card-border);
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   transition: all var(--transition);
 }
 
@@ -1058,7 +1058,7 @@ const restTips: RestTip[] = [
 }
 
 .ros-value {
-  font-size: 32px;
+  font-size: var(--hf-f-4xl);
   font-weight: 300;
   color: var(--text-primary);
   letter-spacing: 1px;
@@ -1066,21 +1066,21 @@ const restTips: RestTip[] = [
 }
 
 .ros-unit {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   opacity: 0.5;
-  margin-left: 2px;
+  margin-left: var(--hf-s-xxs);
 }
 
 .ros-label {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
   letter-spacing: 1px;
 }
 
 /* ---- 区域标题 ---- */
 .section-label {
-  margin: 0 0 16px;
-  font-size: 14px;
+  margin: 0 0 var(--hf-s-lg);
+  font-size: var(--hf-f-base);
   font-weight: 400;
   color: var(--text-secondary);
   letter-spacing: 2px;
@@ -1090,14 +1090,14 @@ const restTips: RestTip[] = [
 .rest-form-toggle {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--hf-s-sm);
   width: 100%;
-  padding: 14px 16px;
+  padding: var(--hf-s-md) var(--hf-s-lg);
   background: var(--card-bg);
   border: 1px dashed var(--card-border);
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   color: var(--text-secondary);
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   letter-spacing: 1px;
   cursor: pointer;
   transition: all var(--transition);
@@ -1118,25 +1118,25 @@ const restTips: RestTip[] = [
 }
 
 .rft-icon {
-  font-size: 18px;
+  font-size: var(--hf-icon-sm);
   font-weight: 300;
   width: 20px;
   text-align: center;
 }
 
 .rft-text {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
 }
 
 .rest-form {
-  margin-top: 10px;
-  padding: 20px;
+  margin-top: var(--hf-s-sm);
+  padding: var(--hf-s-xl);
   background: var(--card-bg);
   border: 1px solid var(--card-border);
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: var(--hf-s-md);
   z-index: 1;
   position: relative;
   animation: rest-card-in 0.3s ease both;
@@ -1144,13 +1144,13 @@ const restTips: RestTip[] = [
 
 .rest-form-row {
   display: flex;
-  gap: 12px;
+  gap: var(--hf-s-md);
 }
 
 .rest-form-field {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 
 .rest-form-field--half {
@@ -1159,18 +1159,18 @@ const restTips: RestTip[] = [
 }
 
 .rff-label {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
   letter-spacing: 0.5px;
 }
 
 .rff-input {
-  padding: 10px 12px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
   background: rgba(0, 0, 0, 0.2);
   border: 1px solid var(--card-border);
-  border-radius: 6px;
+  border-radius: var(--hf-r-xs);
   color: var(--text-primary);
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   outline: none;
   transition: all var(--transition);
 }
@@ -1185,12 +1185,12 @@ const restTips: RestTip[] = [
 }
 
 .rff-select {
-  padding: 10px 12px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
   background: rgba(0, 0, 0, 0.2);
   border: 1px solid var(--card-border);
-  border-radius: 6px;
+  border-radius: var(--hf-r-xs);
   color: var(--text-primary);
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   outline: none;
   transition: all var(--transition);
   cursor: pointer;
@@ -1199,7 +1199,7 @@ const restTips: RestTip[] = [
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0,0 L5,6 L10,0' fill='none' stroke='%23d8e8d8' stroke-width='1' opacity='0.4'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 12px center;
-  padding-right: 32px;
+  padding-right: var(--hf-s-3xl);
 }
 
 .rff-select:focus {
@@ -1213,17 +1213,17 @@ const restTips: RestTip[] = [
 
 .rff-mood-row {
   display: flex;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 
 .rff-mood-btn {
   flex: 1;
-  padding: 8px 0;
+  padding: var(--hf-s-sm) 0;
   background: rgba(0, 0, 0, 0.2);
   border: 1px solid var(--card-border);
-  border-radius: 6px;
+  border-radius: var(--hf-r-xs);
   color: var(--text-secondary);
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   cursor: pointer;
   transition: all var(--transition);
   text-align: center;
@@ -1242,14 +1242,14 @@ const restTips: RestTip[] = [
 
 .rest-form-actions {
   display: flex;
-  gap: 10px;
+  gap: var(--hf-s-sm);
   justify-content: flex-end;
 }
 
 .rfa-btn {
-  padding: 8px 20px;
-  border-radius: 6px;
-  font-size: 12px;
+  padding: var(--hf-s-sm) var(--hf-s-xl);
+  border-radius: var(--hf-r-xs);
+  font-size: var(--hf-f-xs);
   letter-spacing: 0.5px;
   cursor: pointer;
   transition: all var(--transition);
@@ -1287,17 +1287,17 @@ const restTips: RestTip[] = [
 .rest-practices-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 
 .rest-practice-card {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding: 16px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-lg);
   background: var(--card-bg);
   border: 1px solid var(--card-border);
-  border-radius: 10px;
+  border-radius: var(--hf-r-md);
   transition: all var(--transition);
   cursor: pointer;
 }
@@ -1317,23 +1317,23 @@ const restTips: RestTip[] = [
 .rpc-header {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .rpc-icon {
-  font-size: 20px;
+  font-size: var(--hf-icon-md);
   opacity: 0.8;
 }
 
 .rpc-name {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: var(--text-primary);
   letter-spacing: 1px;
 }
 
 .rpc-desc {
   margin: 0;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
   line-height: 1.4;
 }
@@ -1341,26 +1341,26 @@ const restTips: RestTip[] = [
 .rpc-recovery {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .rpc-recovery-track {
   flex: 1;
   height: 4px;
   background: rgba(122, 184, 122, 0.1);
-  border-radius: 2px;
+  border-radius: var(--hf-r-hair);
   overflow: hidden;
 }
 
 .rpc-recovery-fill {
   height: 100%;
   background: linear-gradient(90deg, rgba(122, 184, 122, 0.4), var(--accent));
-  border-radius: 2px;
+  border-radius: var(--hf-r-hair);
   transition: width 0.6s ease;
 }
 
 .rpc-recovery-label {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: var(--text-secondary);
   white-space: nowrap;
 }
@@ -1368,16 +1368,16 @@ const restTips: RestTip[] = [
 .rpc-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px;
+  gap: var(--hf-s-xs);
 }
 
 .rpc-tag {
-  padding: 2px 6px;
-  font-size: 9px;
+  padding: var(--hf-s-xxs) var(--hf-s-xs);
+  font-size: var(--hf-f-micro);
   color: var(--text-secondary);
   background: rgba(122, 184, 122, 0.06);
   border: 1px solid rgba(122, 184, 122, 0.1);
-  border-radius: 3px;
+  border-radius: var(--hf-r-hair);
   letter-spacing: 0.5px;
 }
 
@@ -1385,17 +1385,17 @@ const restTips: RestTip[] = [
 .rest-recent {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .rest-recent-card {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 14px 16px;
+  gap: var(--hf-s-md);
+  padding: var(--hf-s-md) var(--hf-s-lg);
   background: var(--card-bg);
   border: 1px solid var(--card-border);
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   transition: all var(--transition);
   animation: rest-card-in 0.4s ease both;
   animation-delay: var(--break-delay);
@@ -1412,7 +1412,7 @@ const restTips: RestTip[] = [
 }
 
 .rrc-icon {
-  font-size: 22px;
+  font-size: var(--hf-icon-md);
   opacity: 0.7;
   flex-shrink: 0;
 }
@@ -1421,22 +1421,22 @@ const restTips: RestTip[] = [
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--hf-s-xxs);
 }
 
 .rrc-title {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: var(--text-primary);
   letter-spacing: 0.5px;
 }
 
 .rrc-meta {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
 }
 
 .rrc-mood {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
   flex-shrink: 0;
 }
@@ -1447,17 +1447,17 @@ const restTips: RestTip[] = [
 .rest-tips {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 
 .rest-tip-card {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 16px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-lg);
   background: var(--card-bg);
   border: 1px solid var(--card-border);
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   transition: all var(--transition);
   animation: rest-card-in 0.4s ease both;
   animation-delay: var(--tip-delay);
@@ -1470,19 +1470,19 @@ const restTips: RestTip[] = [
 }
 
 .rtc-icon {
-  font-size: 24px;
+  font-size: var(--hf-icon-lg);
   opacity: 0.7;
 }
 
 .rtc-title {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-primary);
   letter-spacing: 1px;
 }
 
 .rtc-desc {
   margin: 0;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
   line-height: 1.5;
 }
@@ -1509,8 +1509,8 @@ const restTips: RestTip[] = [
   max-width: 420px;
   background: linear-gradient(170deg, #0a0e0a 0%, #0c100c 50%, #0a0e0a 100%);
   border: 1px solid rgba(122, 184, 122, 0.15);
-  border-radius: 12px;
-  padding: 28px 24px;
+  border-radius: var(--hf-r-md);
+  padding: var(--hf-s-2xl) var(--hf-s-2xl);
   max-height: 86vh;
   overflow-y: auto;
   animation: modal-scale-in 0.25s ease;
@@ -1522,8 +1522,8 @@ const restTips: RestTip[] = [
 }
 
 .rest-modal-title {
-  margin: 0 0 20px;
-  font-size: 16px;
+  margin: 0 0 var(--hf-s-xl);
+  font-size: var(--hf-f-md);
   font-weight: 400;
   color: var(--text-primary);
   letter-spacing: 2px;
@@ -1533,28 +1533,28 @@ const restTips: RestTip[] = [
 .rest-modal-body {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: var(--hf-s-lg);
 }
 
 .rest-modal-field {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 
 .rmf-label {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
   letter-spacing: 0.5px;
 }
 
 .rmf-input {
-  padding: 10px 12px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
   background: rgba(0, 0, 0, 0.3);
   border: 1px solid var(--card-border);
-  border-radius: 6px;
+  border-radius: var(--hf-r-xs);
   color: var(--text-primary);
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   outline: none;
   transition: all var(--transition);
 }
@@ -1571,29 +1571,29 @@ const restTips: RestTip[] = [
 .rmf-range-track {
   height: 4px;
   background: rgba(122, 184, 122, 0.1);
-  border-radius: 2px;
+  border-radius: var(--hf-r-hair);
   overflow: hidden;
-  margin-top: 2px;
+  margin-top: var(--hf-s-xxs);
 }
 
 .rmf-range-fill {
   height: 100%;
   background: linear-gradient(90deg, rgba(122, 184, 122, 0.4), var(--accent));
-  border-radius: 2px;
+  border-radius: var(--hf-r-hair);
   transition: width 0.3s ease;
 }
 
 .rest-modal-actions {
   display: flex;
-  gap: 10px;
+  gap: var(--hf-s-sm);
   justify-content: flex-end;
-  margin-top: 24px;
+  margin-top: var(--hf-s-2xl);
 }
 
 .rma-btn {
-  padding: 10px 24px;
-  border-radius: 6px;
-  font-size: 12px;
+  padding: var(--hf-s-sm) var(--hf-s-2xl);
+  border-radius: var(--hf-r-xs);
+  font-size: var(--hf-f-xs);
   letter-spacing: 0.5px;
   cursor: pointer;
   transition: all var(--transition);
@@ -1626,18 +1626,18 @@ const restTips: RestTip[] = [
 .rest-footer-nav {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--hf-s-sm);
   justify-content: center;
 }
 
 .rest-nav-link {
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 10px 18px;
+  gap: var(--hf-s-xs);
+  padding: var(--hf-s-sm) var(--hf-s-lg);
   background: var(--card-bg);
   border: 1px solid var(--card-border);
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   text-decoration: none;
   transition: all var(--transition);
 }
@@ -1649,12 +1649,12 @@ const restTips: RestTip[] = [
 }
 
 .rnl-icon {
-  font-size: 16px;
+  font-size: var(--hf-icon-sm);
   opacity: 0.7;
 }
 
 .rnl-text {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
   letter-spacing: 0.5px;
 }
@@ -1662,7 +1662,7 @@ const restTips: RestTip[] = [
 /* ---- 底部铭文 ---- */
 .rest-colophon {
   text-align: center;
-  margin-top: 12px;
+  margin-top: var(--hf-s-md);
   position: relative;
   z-index: 1;
 }
@@ -1671,13 +1671,13 @@ const restTips: RestTip[] = [
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  margin-bottom: 10px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-sm);
 }
 
 .colophon-text {
   margin: 0;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
   letter-spacing: 3px;
   opacity: 0.6;
@@ -1723,10 +1723,10 @@ const restTips: RestTip[] = [
   }
   .rest-overview {
     grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
+    gap: var(--hf-s-sm);
   }
   .ros-value {
-    font-size: 24px;
+    font-size: var(--hf-f-2xl);
   }
   .rest-form-row {
     flex-direction: column;
@@ -1736,10 +1736,10 @@ const restTips: RestTip[] = [
 @media (max-width: 480px) {
   .rest-overview {
     grid-template-columns: 1fr;
-    gap: 6px;
+    gap: var(--hf-s-xs);
   }
   .rest-overview-stat {
-    padding: 14px;
+    padding: var(--hf-s-md);
     flex-direction: row;
     justify-content: space-between;
   }
@@ -1752,19 +1752,19 @@ const restTips: RestTip[] = [
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 12px;
+  gap: var(--hf-s-md);
 }
 
 .rest-stroll-btn {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 14px 32px;
-  border-radius: 999px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-md) var(--hf-s-3xl);
+  border-radius: var(--hf-r-pill);
   background: rgba(122, 184, 122, 0.1);
   border: 1px solid rgba(122, 184, 122, 0.15);
   color: var(--text-secondary);
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-family: inherit;
   cursor: pointer;
   transition: all var(--transition);
@@ -1784,16 +1784,16 @@ const restTips: RestTip[] = [
 }
 
 .rest-stroll-icon {
-  font-size: 20px;
+  font-size: var(--hf-icon-md);
   line-height: 1;
 }
 
 .rest-stroll-result {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 12px 20px;
-  border-radius: 12px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-md) var(--hf-s-xl);
+  border-radius: var(--hf-r-md);
   background: var(--card-bg);
   border: 1px solid var(--card-border);
   animation: stroll-fade-in 0.3s ease;
@@ -1805,18 +1805,18 @@ const restTips: RestTip[] = [
 }
 
 .rest-stroll-result-icon {
-  font-size: 24px;
+  font-size: var(--hf-icon-lg);
   line-height: 1;
 }
 
 .rest-stroll-result-name {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-weight: 500;
   color: var(--text-primary);
 }
 
 .rest-stroll-result-desc {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
 }
 
@@ -1824,18 +1824,18 @@ const restTips: RestTip[] = [
 .rpc-vegetation {
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 3px 8px;
-  border-radius: 4px;
+  gap: var(--hf-s-xs);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-xs);
   background: rgba(122, 184, 122, 0.06);
   border: 1px solid rgba(122, 184, 122, 0.08);
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
   align-self: flex-start;
 }
 
 .rpc-veg-icon {
-  font-size: 14px;
+  font-size: var(--hf-icon-micro);
   line-height: 1;
 }
 
@@ -1847,13 +1847,13 @@ const restTips: RestTip[] = [
 .rest-season-indicator {
   display: flex;
   justify-content: center;
-  margin-top: 8px;
+  margin-top: var(--hf-s-sm);
 }
 
 .rest-season-badge {
-  padding: 2px 12px;
-  border-radius: 999px;
-  font-size: 10px;
+  padding: var(--hf-s-xxs) var(--hf-s-md);
+  border-radius: var(--hf-r-pill);
+  font-size: var(--hf-f-micro);
   color: var(--accent);
   background: rgba(var(--accent-rgb), 0.08);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
@@ -1863,57 +1863,57 @@ const restTips: RestTip[] = [
 
 /* ---- H12 定时桌面提醒 ---- */
 .reminder-list {
-  display: flex; flex-direction: column; gap: 8px;
-  margin-bottom: 14px;
+  display: flex; flex-direction: column; gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-md);
 }
 .reminder-item {
-  display: flex; align-items: center; gap: 12px;
-  padding: 10px 14px; border-radius: 10px;
+  display: flex; align-items: center; gap: var(--hf-s-md);
+  padding: var(--hf-s-sm) var(--hf-s-md); border-radius: var(--hf-r-md);
   background: rgba(255,255,255,0.03);
   border: 1px solid rgba(255,255,255,0.06);
   transition: all 0.2s;
 }
 .reminder-item.disabled { opacity: 0.4; text-decoration: line-through; }
 .reminder-time {
-  font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums;
+  font-size: var(--hf-f-base); font-weight: 600; font-variant-numeric: tabular-nums;
   color: var(--accent, #d4a574);
   min-width: 42px;
 }
-.reminder-title { flex: 1; font-size: 13px; color: var(--text-high, #e8e0d8); }
+.reminder-title { flex: 1; font-size: var(--hf-f-sm); color: var(--text-high, #e8e0d8); }
 .reminder-toggle, .reminder-del {
   background: transparent; border: none; cursor: pointer;
-  font-size: 16px; padding: 2px 6px; border-radius: 6px;
+  font-size: var(--hf-f-md); padding: var(--hf-s-xxs) var(--hf-s-xs); border-radius: var(--hf-r-xs);
   transition: background 0.15s;
 }
 .reminder-toggle:hover, .reminder-del:hover { background: rgba(255,255,255,0.08); }
 .reminder-del:hover { color: #c46a5a; }
 .reminder-empty {
-  font-size: 12px; color: rgba(232, 221, 208, 0.45);
-  padding: 14px; text-align: center; font-style: italic;
+  font-size: var(--hf-f-xs); color: rgba(232, 221, 208, 0.45);
+  padding: var(--hf-s-md); text-align: center; font-style: italic;
 }
 .reminder-add {
-  display: flex; gap: 8px; align-items: center;
+  display: flex; gap: var(--hf-s-sm); align-items: center;
 }
 .hf-input-title {
-  flex: 1; padding: 8px 12px; border-radius: 8px;
+  flex: 1; padding: var(--hf-s-sm) var(--hf-s-md); border-radius: var(--hf-r-sm);
   background: rgba(255,255,255,0.04);
   border: 1px solid rgba(255,255,255,0.08);
-  color: var(--text-high, #e8e0d8); font-size: 13px;
+  color: var(--text-high, #e8e0d8); font-size: var(--hf-f-sm);
   font-family: inherit; outline: none;
 }
 .hf-input-title:focus { border-color: rgba(var(--accent-rgb), 0.4); }
 .hf-input-min {
-  width: 72px; padding: 8px 10px; border-radius: 8px;
+  width: 72px; padding: var(--hf-s-sm) var(--hf-s-sm); border-radius: var(--hf-r-sm);
   background: rgba(255,255,255,0.04);
   border: 1px solid rgba(255,255,255,0.08);
-  color: var(--text-high, #e8e0d8); font-size: 13px;
+  color: var(--text-high, #e8e0d8); font-size: var(--hf-f-sm);
   font-family: inherit; outline: none; text-align: center;
 }
 .hf-btn-add {
-  padding: 8px 16px; border-radius: 8px;
+  padding: var(--hf-s-sm) var(--hf-s-lg); border-radius: var(--hf-r-sm);
   background: rgba(var(--accent-rgb, 212,165,116), 0.15);
   border: 1px solid rgba(var(--accent-rgb, 212,165,116), 0.3);
-  color: var(--accent, #d4a574); font-size: 12px; font-weight: 600;
+  color: var(--accent, #d4a574); font-size: var(--hf-f-xs); font-weight: 600;
   font-family: inherit; cursor: pointer; transition: all 0.15s;
 }
 .hf-btn-add:hover {

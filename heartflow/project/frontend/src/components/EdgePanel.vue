@@ -298,10 +298,10 @@ const actions = [
   height: 100%;
   background: linear-gradient(180deg, rgba(20, 17, 14, 0.98), rgba(13, 11, 9, 0.98));
   border-left: 1px solid rgba(var(--accent-rgb), 0.1);
-  padding: 24px;
+  padding: var(--hf-s-2xl);
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: var(--hf-s-xl);
   overflow-y: auto;
   box-shadow: -8px 0 40px rgba(0, 0, 0, 0.4);
 }
@@ -313,7 +313,7 @@ const actions = [
 }
 
 .panel-title {
-  font-size: 15px;
+  font-size: var(--hf-f-base);
   font-weight: 500;
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
 }
@@ -326,7 +326,7 @@ const actions = [
   background: var(--card-bg);
   color: var(--text-muted, rgba(232, 224, 216, 0.44));
   cursor: pointer;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -342,16 +342,16 @@ const actions = [
 .adjacent-list {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--hf-s-xs);
 }
 
 .adjacent-room-btn {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 10px 12px;
+  gap: var(--hf-s-md);
+  padding: var(--hf-s-sm) var(--hf-s-md);
   border: 1px solid rgba(var(--accent-rgb), 0.06);
-  border-radius: 10px;
+  border-radius: var(--hf-r-md);
   background: rgba(var(--bg-card-rgb), 0.3);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
   cursor: pointer;
@@ -367,13 +367,13 @@ const actions = [
 }
 
 .adjacent-icon {
-  font-size: 20px;
+  font-size: var(--hf-icon-md);
   width: 36px;
   height: 36px;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   background: rgba(var(--accent-rgb), 0.06);
   flex-shrink: 0;
 }
@@ -381,17 +381,17 @@ const actions = [
 .adjacent-info {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--hf-s-xxs);
   min-width: 0;
 }
 
 .adjacent-name {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-weight: 500;
 }
 
 .adjacent-desc {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   opacity: 0.5;
   white-space: nowrap;
   overflow: hidden;
@@ -399,8 +399,8 @@ const actions = [
 }
 
 .adjacent-more {
-  padding: 8px 12px 4px;
-  font-size: 11px;
+  padding: var(--hf-s-sm) var(--hf-s-md) var(--hf-s-xs);
+  font-size: var(--hf-f-xs);
   color: var(--text-muted, rgba(232, 224, 216, 0.44));
   text-align: center;
 }
@@ -408,16 +408,16 @@ const actions = [
 .panel-actions {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--hf-s-xs);
 }
 
 .panel-action {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 12px;
+  gap: var(--hf-s-md);
+  padding: var(--hf-s-md);
   border: 1px solid transparent;
-  border-radius: 10px;
+  border-radius: var(--hf-r-md);
   background: rgba(var(--bg-card-rgb), 0.3);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
   cursor: pointer;
@@ -433,13 +433,13 @@ const actions = [
 }
 
 .action-icon {
-  font-size: 22px;
+  font-size: var(--hf-icon-md);
   width: 36px;
   height: 36px;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   background: rgba(var(--accent-rgb), 0.06);
   flex-shrink: 0;
 }
@@ -447,44 +447,44 @@ const actions = [
 .action-info {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--hf-s-xxs);
 }
 
 .action-label {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-weight: 500;
 }
 
 .action-desc {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   opacity: 0.5;
 }
 
 .panel-section {
   border-top: 1px solid rgba(var(--accent-rgb), 0.06);
-  padding-top: 16px;
+  padding-top: var(--hf-s-lg);
 }
 
 .section-label {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-muted, rgba(232, 224, 216, 0.44));
   display: block;
-  margin-bottom: 10px;
+  margin-bottom: var(--hf-s-sm);
 }
 
 .style-list {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--hf-s-xs);
 }
 
 .style-chip {
-  padding: 8px 12px;
-  border-radius: 8px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.06);
   background: transparent;
   color: var(--text-muted, rgba(232, 224, 216, 0.44));
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
   text-align: left;
@@ -516,10 +516,10 @@ const actions = [
 }
 
 @media (max-width: 860px) {
-  .edge-panel { padding: 32px 20px 64px; }
+  .edge-panel { padding: var(--hf-s-3xl) var(--hf-s-xl) var(--hf-s-6xl); }
 }
 
 @media (max-width: 639px) {
-  .edge-panel { padding: 24px 14px 56px; }
+  .edge-panel { padding: var(--hf-s-2xl) var(--hf-s-md) var(--hf-s-5xl); }
 }
 </style>

@@ -137,7 +137,7 @@ const { entranceRef, entranceClass } = useViewEntrance()
 .crystal-header-ornament {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--hf-s-sm);
   color: rgba(var(--accent-rgb), 0.5);
 }
 
@@ -147,7 +147,7 @@ const { entranceRef, entranceClass } = useViewEntrance()
   background: linear-gradient(90deg, transparent, rgba(var(--accent-rgb), 0.4), transparent);
 }
 
-.crystal-orn-diamond { font-size: 10px; }
+.crystal-orn-diamond { font-size: var(--hf-f-micro); }
 
 /* ---- 页脚 ---- */
 .crystal-colophon {
@@ -156,13 +156,13 @@ const { entranceRef, entranceClass } = useViewEntrance()
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
-  padding: 28px 24px 48px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-2xl) var(--hf-s-2xl) var(--hf-s-5xl);
   text-align: center;
 }
 
 .crystal-colophon-text {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   letter-spacing: 4px;
   color: rgba(var(--accent-rgb), 0.4);
   margin: 0;

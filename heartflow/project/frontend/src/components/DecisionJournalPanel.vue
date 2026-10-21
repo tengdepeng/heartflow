@@ -220,8 +220,8 @@ function onRemove(id: string): void {
 <style scoped>
 .djl {
   position: relative;
-  padding: 14px 16px;
-  border-radius: 12px;
+  padding: var(--hf-s-md) var(--hf-s-lg);
+  border-radius: var(--hf-r-md);
   background: var(--bg-card);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
 }
@@ -230,24 +230,24 @@ function onRemove(id: string): void {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 10px;
+  gap: var(--hf-s-sm);
   flex-wrap: wrap;
 }
 
 .djl-titles {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--hf-s-xxs);
 }
 
 .djl-title {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   color: rgba(var(--accent-rgb), 0.7);
   letter-spacing: 2px;
 }
 
 .djl-sub {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.35);
   letter-spacing: 1px;
 }
@@ -256,9 +256,9 @@ function onRemove(id: string): void {
 .djl-ghost,
 .djl-primary,
 .djl-del {
-  font-size: 12px;
-  padding: 4px 12px;
-  border-radius: 8px;
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xs) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.18);
   background: transparent;
   color: rgba(var(--accent-rgb), 0.55);
@@ -286,18 +286,18 @@ function onRemove(id: string): void {
 .djl-form {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  margin-top: 12px;
+  gap: var(--hf-s-sm);
+  margin-top: var(--hf-s-md);
 }
 
 .djl-field {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--hf-s-xs);
 }
 
 .djl-field > span {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.5);
   letter-spacing: 1px;
 }
@@ -307,9 +307,9 @@ function onRemove(id: string): void {
 .djl-settle-form textarea {
   background: rgba(0, 0, 0, 0.2);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
-  border-radius: 6px;
-  padding: 6px 8px;
-  font-size: 12px;
+  border-radius: var(--hf-r-xs);
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
   color: var(--text, #e8e4dc);
   font-family: inherit;
   resize: vertical;
@@ -317,16 +317,16 @@ function onRemove(id: string): void {
 
 .djl-stars {
   display: flex;
-  gap: 4px;
+  gap: var(--hf-s-xs);
 }
 
 .djl-stars button {
   background: transparent;
   border: none;
   cursor: pointer;
-  font-size: 15px;
+  font-size: var(--hf-f-base);
   color: rgba(var(--accent-rgb), 0.3);
-  padding: 0 2px;
+  padding: 0 var(--hf-s-xxs);
 }
 
 .djl-stars button.on {
@@ -335,27 +335,27 @@ function onRemove(id: string): void {
 
 .djl-error {
   margin: 0;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: #d98a7a;
 }
 
 .djl-actions {
   display: flex;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .djl-list {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  margin-top: 12px;
+  gap: var(--hf-s-sm);
+  margin-top: var(--hf-s-md);
   max-height: 46vh;
   overflow-y: auto;
 }
 
 .djl-item {
-  padding: 10px 12px;
-  border-radius: 10px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(0, 0, 0, 0.14);
   border: 1px solid rgba(var(--accent-rgb), 0.06);
 }
@@ -363,8 +363,8 @@ function onRemove(id: string): void {
 .djl-item-head {
   display: flex;
   align-items: center;
-  gap: 10px;
-  font-size: 11px;
+  gap: var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.4);
 }
 
@@ -378,19 +378,19 @@ function onRemove(id: string): void {
 }
 
 .djl-situation {
-  margin: 6px 0 4px;
-  font-size: 13px;
+  margin: var(--hf-s-xs) 0 var(--hf-s-xs);
+  font-size: var(--hf-f-sm);
   color: var(--text, #e8e4dc);
 }
 
 .djl-options {
-  margin: 0 0 4px;
+  margin: 0 0 var(--hf-s-xs);
   padding: 0;
   list-style: none;
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  font-size: 11px;
+  gap: var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.45);
 }
 
@@ -400,31 +400,31 @@ function onRemove(id: string): void {
 
 .djl-chosen,
 .djl-line {
-  margin: 2px 0;
-  font-size: 12px;
+  margin: var(--hf-s-xxs) 0;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--text-rgb, 232, 228, 220), 0.75);
 }
 
 .djl-key {
   display: inline-block;
-  margin-right: 6px;
-  font-size: 10px;
+  margin-right: var(--hf-s-xs);
+  font-size: var(--hf-f-micro);
   letter-spacing: 1px;
   color: rgba(var(--accent-rgb), 0.45);
 }
 
 .djl-outcome {
-  margin-top: 6px;
-  padding-top: 6px;
+  margin-top: var(--hf-s-xs);
+  padding-top: var(--hf-s-xs);
   border-top: 1px dashed rgba(var(--accent-rgb), 0.12);
 }
 
 .djl-tag {
   display: inline-block;
-  margin-right: 8px;
-  padding: 1px 8px;
-  border-radius: 999px;
-  font-size: 10px;
+  margin-right: var(--hf-s-sm);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
+  font-size: var(--hf-f-micro);
   border: 1px solid rgba(var(--accent-rgb), 0.2);
   color: rgba(var(--accent-rgb), 0.6);
 }
@@ -445,24 +445,24 @@ function onRemove(id: string): void {
 }
 
 .djl-settle {
-  margin-top: 8px;
+  margin-top: var(--hf-s-sm);
 }
 
 .djl-settle-form {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .djl-matches {
   display: flex;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 
 .djl-matches button {
-  font-size: 11px;
-  padding: 3px 10px;
-  border-radius: 999px;
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
   border: 1px solid rgba(var(--accent-rgb), 0.16);
   background: transparent;
   color: rgba(var(--accent-rgb), 0.5);
@@ -475,39 +475,39 @@ function onRemove(id: string): void {
 }
 
 .djl-empty {
-  margin: 12px 0 0;
-  font-size: 11px;
+  margin: var(--hf-s-md) 0 0;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.4);
 }
 
 .djl-review {
-  margin-top: 12px;
+  margin-top: var(--hf-s-md);
 }
 
 .djl-review summary {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.5);
   cursor: pointer;
   letter-spacing: 1px;
 }
 
 .djl-review-body {
-  margin-top: 8px;
+  margin-top: var(--hf-s-sm);
 }
 
 .djl-tags {
-  margin: 4px 0;
+  margin: var(--hf-s-xs) 0;
 }
 
 .djl-conf-list {
-  margin: 6px 0 0;
-  padding-left: 16px;
-  font-size: 11px;
+  margin: var(--hf-s-xs) 0 0;
+  padding-left: var(--hf-s-lg);
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.5);
 }
 
 .djl-conf-list li {
-  margin: 2px 0;
+  margin: var(--hf-s-xxs) 0;
 }
 
 @media (prefers-reduced-motion: reduce) {

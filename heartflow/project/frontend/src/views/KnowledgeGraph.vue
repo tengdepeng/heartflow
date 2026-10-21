@@ -127,26 +127,26 @@ const viewBox = computed(() => {
 .kg-bar {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 8px 14px;
+  gap: var(--hf-s-md);
+  padding: var(--hf-s-sm) var(--hf-s-md);
   flex-wrap: wrap;
 }
 .kg-title {
-  font-size: 15px;
+  font-size: var(--hf-f-base);
   margin: 0;
   font-weight: 600;
 }
 .kg-actions {
   display: flex;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .kg-actions button {
   border: 1px solid var(--glass-border, rgba(255, 255, 255, 0.18));
   background: var(--glass-fill, rgba(255, 255, 255, 0.06));
   color: var(--text, #e8e3da);
-  border-radius: 8px;
-  padding: 5px 12px;
-  font-size: 12px;
+  border-radius: var(--hf-r-sm);
+  padding: var(--hf-s-xs) var(--hf-s-md);
+  font-size: var(--hf-f-xs);
   cursor: pointer;
 }
 .kg-actions button:hover {
@@ -155,7 +155,7 @@ const viewBox = computed(() => {
 .kg-meta {
   margin: 0;
   opacity: 0.6;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
 }
 /* ---- Empty（已迁共享 EmptyState，原 .kg-empty 死 CSS 删除） ---- */
 .kg-canvas {
@@ -175,7 +175,7 @@ const viewBox = computed(() => {
   opacity: 0.22;
 }
 .kg-label {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   fill: var(--text, #e8e3da);
   paint-order: stroke;
   stroke: rgba(0, 0, 0, 0.45);

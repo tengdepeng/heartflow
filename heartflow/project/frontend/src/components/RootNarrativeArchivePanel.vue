@@ -233,9 +233,9 @@ onMounted(() => {
 .rna-panel {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding: 16px;
-  border-radius: 14px;
+  gap: var(--hf-s-md);
+  padding: var(--hf-s-lg);
+  border-radius: var(--hf-r-lg);
   background: rgba(var(--bg-card-rgb), 0.5);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
 }
@@ -244,11 +244,11 @@ onMounted(() => {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .rna-title {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-weight: 500;
   color: var(--text-high);
   letter-spacing: 0.02em;
@@ -256,9 +256,9 @@ onMounted(() => {
 
 .rna-badge {
   flex-shrink: 0;
-  padding: 3px 10px;
-  border-radius: 999px;
-  font-size: 10px;
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
+  font-size: var(--hf-f-micro);
   border: 1px solid;
 }
 
@@ -276,7 +276,7 @@ onMounted(() => {
 
 .rna-empty {
   margin: 0;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   line-height: 1.7;
   color: var(--text-secondary);
 }
@@ -284,17 +284,17 @@ onMounted(() => {
 /* ---- 模式切换 ---- */
 .rna-modes {
   display: flex;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 
 .rna-mode {
   flex: 1;
-  padding: 7px 4px;
-  border-radius: 999px;
+  padding: var(--hf-s-sm) var(--hf-s-xs);
+  border-radius: var(--hf-r-pill);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
   background: transparent;
   color: var(--text-secondary);
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
   transition: all 0.15s;
@@ -310,36 +310,36 @@ onMounted(() => {
 .rna-block {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 
 .rna-block-title {
   margin: 0;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-weight: 500;
   color: var(--text-high);
 }
 
 .rna-subtitle {
   margin: 0;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-low);
 }
 
 .rna-branch-select {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .rna-select {
   flex: 1;
-  padding: 7px 10px;
+  padding: var(--hf-s-sm) var(--hf-s-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   background: var(--bg-card);
   color: var(--text-high);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   outline: none;
 }
@@ -353,15 +353,15 @@ onMounted(() => {
 .rna-paragraphs {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .rna-paragraph {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  padding: 10px 12px;
-  border-radius: 10px;
+  gap: var(--hf-s-xs);
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: var(--bg-card);
   border: 1px solid rgba(var(--accent-rgb), 0.06);
   border-left: 3px solid var(--text-dim);
@@ -371,37 +371,37 @@ onMounted(() => {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .rna-paragraph-era {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   font-weight: 500;
   color: var(--text-secondary);
 }
 
 .rna-paragraph-tone {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: var(--text-dim);
 }
 
 .rna-paragraph-text {
   margin: 0;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   line-height: 1.7;
   color: var(--text-high);
 }
 
 .rna-paragraph-bar {
   height: 4px;
-  border-radius: 999px;
+  border-radius: var(--hf-r-pill);
   background: rgba(var(--accent-rgb), 0.08);
   overflow: hidden;
 }
 
 .rna-paragraph-fill {
   height: 100%;
-  border-radius: 999px;
+  border-radius: var(--hf-r-pill);
   background: linear-gradient(90deg, #8B6F47, #f0c040);
 }
 
@@ -417,19 +417,19 @@ onMounted(() => {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 
 .rna-chars-label {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-low);
-  margin-right: 2px;
+  margin-right: var(--hf-s-xxs);
 }
 
 .rna-char {
-  padding: 3px 10px;
-  border-radius: 999px;
-  font-size: 11px;
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
+  font-size: var(--hf-f-xs);
   color: #c4956a;
   border: 1px solid rgba(196, 149, 106, 0.3);
   background: rgba(196, 149, 106, 0.08);
@@ -439,12 +439,12 @@ onMounted(() => {
 .rna-timeline {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 
 .rna-mini-title {
   margin: 0;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   font-weight: 500;
   color: var(--text-secondary);
 }
@@ -452,21 +452,21 @@ onMounted(() => {
 .rna-timeline-item {
   display: flex;
   align-items: flex-start;
-  gap: 10px;
-  padding: 6px 0;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-xs) 0;
   border-bottom: 1px solid rgba(var(--accent-rgb), 0.05);
 }
 
 .rna-timeline-era {
   flex-shrink: 0;
   min-width: 72px;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   font-weight: 500;
   color: #c4956a;
 }
 
 .rna-timeline-summary {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   line-height: 1.6;
   color: var(--text-low);
 }
@@ -475,21 +475,21 @@ onMounted(() => {
 .rna-curve {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .rna-curve-bars {
   display: flex;
   align-items: flex-end;
-  gap: 6px;
+  gap: var(--hf-s-xs);
   height: 60px;
-  padding: 0 2px;
+  padding: 0 var(--hf-s-xxs);
 }
 
 .rna-curve-dot {
   flex: 1;
   min-width: 8px;
-  border-radius: 4px 4px 0 0;
+  border-radius: var(--hf-r-xs) var(--hf-r-xs) 0 0;
   opacity: 0.75;
   transition: opacity 0.15s;
 }
@@ -511,15 +511,15 @@ onMounted(() => {
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .rna-insight {
   display: flex;
   align-items: flex-start;
-  gap: 8px;
-  padding: 10px 12px;
-  border-radius: 10px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(var(--accent-rgb), 0.05);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
 }
@@ -527,24 +527,24 @@ onMounted(() => {
 .rna-insight-mark {
   flex-shrink: 0;
   color: #f0c040;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   line-height: 1.6;
 }
 
 .rna-insight-text {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--hf-s-xxs);
 }
 
 .rna-insight-text b {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-weight: 500;
   color: var(--text-high);
 }
 
 .rna-insight-text span {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   line-height: 1.6;
   color: var(--text-low);
 }

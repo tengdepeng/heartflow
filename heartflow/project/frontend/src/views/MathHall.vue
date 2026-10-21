@@ -408,44 +408,44 @@ const resultGroups = computed<{ name: string; items: ModelResult[] }[]>(() => {
 .math-hall {
   max-width: 560px;
   margin: 0 auto;
-  padding: 16px 16px 32px;
+  padding: var(--hf-s-lg) var(--hf-s-lg) var(--hf-s-3xl);
 }
 
 .mh-header {
-  margin-bottom: 14px;
+  margin-bottom: var(--hf-s-md);
 }
 .mh-title-row {
   display: flex;
   align-items: baseline;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 .mh-title {
-  font-size: 18px;
+  font-size: var(--hf-f-lg);
   font-weight: 500;
   color: var(--text-high);
   letter-spacing: 0.5px;
 }
 .mh-subtitle {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-low);
 }
 .mh-intro {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   line-height: 1.6;
   color: var(--text-low);
-  margin: 6px 0 0;
+  margin: var(--hf-s-xs) 0 0;
 }
 
 .mh-filters {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  margin-bottom: 16px;
+  gap: var(--hf-s-xs);
+  margin-bottom: var(--hf-s-lg);
 }
 .mh-chip {
-  font-size: 12px;
-  padding: 4px 10px;
-  border-radius: 999px;
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
   border: 0.5px solid rgba(var(--accent-rgb), 0.25);
   background: transparent;
   color: var(--text-secondary);
@@ -473,31 +473,31 @@ const resultGroups = computed<{ name: string; items: ModelResult[] }[]>(() => {
 }
 
 .mh-group {
-  margin-bottom: 18px;
+  margin-bottom: var(--hf-s-lg);
 }
 .mh-group-head {
   display: flex;
   align-items: baseline;
-  gap: 8px;
-  margin-bottom: 10px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-sm);
 }
 .mh-group-name {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-weight: 500;
   color: var(--text-high);
   letter-spacing: 0.5px;
 }
 .mh-group-count {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-low);
 }
 
 .mh-card {
   background: var(--bg-card);
   border: 0.5px solid rgba(var(--accent-rgb), 0.12);
-  border-radius: 12px;
-  padding: 13px 15px;
-  margin-bottom: 9px;
+  border-radius: var(--hf-r-md);
+  padding: var(--hf-s-md) var(--hf-s-lg);
+  margin-bottom: var(--hf-s-sm);
 }
 .mh-card--implemented {
   cursor: default;
@@ -505,21 +505,21 @@ const resultGroups = computed<{ name: string; items: ModelResult[] }[]>(() => {
 .mh-card-top {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin-bottom: 8px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-sm);
 }
 .mh-id {
   flex: 0 0 auto;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-weight: 500;
   color: var(--text-secondary);
   background: rgba(var(--accent-rgb), 0.08);
-  border-radius: 6px;
-  padding: 1px 7px;
+  border-radius: var(--hf-r-xs);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
 }
 .mh-name {
   flex: 1;
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-weight: 500;
   color: var(--text-high);
   overflow: hidden;
@@ -528,9 +528,9 @@ const resultGroups = computed<{ name: string; items: ModelResult[] }[]>(() => {
 }
 .mh-badge {
   flex: 0 0 auto;
-  font-size: 11px;
-  border-radius: 6px;
-  padding: 2px 8px;
+  font-size: var(--hf-f-xs);
+  border-radius: var(--hf-r-xs);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
   white-space: nowrap;
 }
 .mh-badge--ok {
@@ -554,56 +554,56 @@ const resultGroups = computed<{ name: string; items: ModelResult[] }[]>(() => {
 
 .mh-formula {
   font-family: var(--font-mono, ui-monospace, monospace);
-  font-size: 12.5px;
+  font-size: var(--hf-f-xs);
   line-height: 1.5;
   color: var(--text-secondary);
   background: rgba(var(--accent-rgb), 0.06);
-  border-radius: 6px;
-  padding: 7px 9px;
+  border-radius: var(--hf-r-xs);
+  padding: var(--hf-s-sm) var(--hf-s-sm);
   word-break: break-word;
 }
 .mh-note {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   line-height: 1.6;
   color: var(--text-low);
-  margin: 7px 0 0;
+  margin: var(--hf-s-sm) 0 0;
 }
 .mh-intro--clause {
-  margin-top: 4px;
+  margin-top: var(--hf-s-xs);
   color: rgba(var(--accent-rgb), 0.5);
 }
 .mh-clause {
   display: flex;
   align-items: center;
-  gap: 6px;
-  margin-top: 8px;
-  font-size: 11px;
+  gap: var(--hf-s-xs);
+  margin-top: var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.62);
 }
 .mh-clause-tag {
   flex: 0 0 auto;
-  font-size: 10px;
-  padding: 1px 6px;
-  border-radius: 4px;
+  font-size: var(--hf-f-micro);
+  padding: var(--hf-s-xxs) var(--hf-s-xs);
+  border-radius: var(--hf-r-xs);
   color: var(--accent);
   background: rgba(var(--accent-rgb), 0.10);
   border: 0.5px solid rgba(var(--accent-rgb), 0.28);
 }
 .mh-present {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   line-height: 1.6;
   color: rgba(var(--accent-rgb), 0.5);
-  margin: 5px 0 0;
+  margin: var(--hf-s-xs) 0 0;
 }
 
 /* ---- INCR-570：本应用模型库 ---- */
 .mh-inv {
-  margin-top: 26px;
-  padding-top: 18px;
+  margin-top: var(--hf-s-2xl);
+  padding-top: var(--hf-s-lg);
   border-top: 0.5px solid rgba(var(--accent-rgb), 0.18);
 }
 .mh-inv-head {
-  margin-bottom: 12px;
+  margin-bottom: var(--hf-s-md);
 }
 .mh-card--app {
   border-color: rgba(var(--accent-rgb), 0.2);
@@ -615,29 +615,29 @@ const resultGroups = computed<{ name: string; items: ModelResult[] }[]>(() => {
 }
 .mh-origin {
   font-family: var(--font-mono, ui-monospace, monospace);
-  font-size: 10.5px;
+  font-size: var(--hf-f-xs);
   line-height: 1.5;
   color: var(--text-low);
-  margin: 6px 0 0;
+  margin: var(--hf-s-xs) 0 0;
   word-break: break-all;
 }
 
 /* ---- INCR-571：综合分析 ---- */
 .mh-analyze {
-  margin-bottom: 26px;
-  padding-bottom: 18px;
+  margin-bottom: var(--hf-s-2xl);
+  padding-bottom: var(--hf-s-lg);
   border-bottom: 0.5px solid rgba(var(--accent-rgb), 0.18);
 }
 .mh-query-row {
   display: flex;
-  gap: 8px;
-  margin-top: 10px;
+  gap: var(--hf-s-sm);
+  margin-top: var(--hf-s-sm);
 }
 .mh-query-input {
   flex: 1;
-  font-size: 13px;
-  padding: 9px 12px;
-  border-radius: 10px;
+  font-size: var(--hf-f-sm);
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   border: 0.5px solid rgba(var(--accent-rgb), 0.25);
   background: rgba(var(--accent-rgb), 0.06);
   color: var(--text-high);
@@ -647,9 +647,9 @@ const resultGroups = computed<{ name: string; items: ModelResult[] }[]>(() => {
   border-color: rgba(var(--accent-rgb), 0.5);
 }
 .mh-analyze-btn {
-  font-size: 13px;
-  padding: 9px 18px;
-  border-radius: 10px;
+  font-size: var(--hf-f-sm);
+  padding: var(--hf-s-sm) var(--hf-s-lg);
+  border-radius: var(--hf-r-md);
   border: 0.5px solid rgba(var(--accent-rgb), 0.4);
   background: rgba(var(--accent-rgb), 0.14);
   color: var(--accent);
@@ -660,23 +660,23 @@ const resultGroups = computed<{ name: string; items: ModelResult[] }[]>(() => {
   cursor: default;
 }
 .mh-report {
-  margin-top: 16px;
+  margin-top: var(--hf-s-lg);
 }
 .mh-report-head {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--hf-s-sm);
   flex-wrap: wrap;
-  margin-bottom: 10px;
+  margin-bottom: var(--hf-s-sm);
 }
 .mh-report-query {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: var(--text-high);
 }
 .mh-report-flag {
-  font-size: 10.5px;
-  padding: 1px 7px;
-  border-radius: 5px;
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-xs);
   color: var(--accent);
   background: rgba(var(--accent-rgb), 0.1);
   border: 0.5px solid rgba(var(--accent-rgb), 0.28);
@@ -689,38 +689,38 @@ const resultGroups = computed<{ name: string; items: ModelResult[] }[]>(() => {
 .mh-composite {
   display: flex;
   align-items: baseline;
-  gap: 8px;
-  margin-bottom: 6px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-xs);
 }
 .mh-composite-num {
-  font-size: 30px;
+  font-size: var(--hf-f-3xl);
   font-weight: 600;
   color: var(--accent);
 }
 .mh-composite-label {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-low);
 }
 .mh-composite-note {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   line-height: 1.6;
   color: rgba(var(--accent-rgb), 0.55);
-  margin: 0 0 10px;
+  margin: 0 0 var(--hf-s-sm);
 }
 .mh-result-group {
-  margin-top: 6px;
+  margin-top: var(--hf-s-xs);
 }
 .mh-result-card {
-  margin-bottom: 8px;
+  margin-bottom: var(--hf-s-sm);
 }
 .mh-result--none {
   opacity: 0.7;
 }
 .mh-enable {
   flex: 0 0 auto;
-  font-size: 11px;
-  padding: 2px 9px;
-  border-radius: 6px;
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-xs);
   border: 0.5px solid rgba(var(--accent-rgb), 0.25);
   background: transparent;
   color: var(--text-secondary);

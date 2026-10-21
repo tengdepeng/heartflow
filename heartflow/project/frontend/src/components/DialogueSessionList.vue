@@ -61,7 +61,7 @@ function fmtDate(iso: string): string {
 .dialogue-session-list {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .dsl-head {
   display: flex;
@@ -69,26 +69,26 @@ function fmtDate(iso: string): string {
   justify-content: space-between;
 }
 .dsl-title {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: var(--text-secondary);
   font-weight: 400;
 }
 .dsl-count {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: var(--text-secondary);
 }
 .dsl-group {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
-.dsl-archived { opacity: 0.7; margin-top: 4px; }
+.dsl-archived { opacity: 0.7; margin-top: var(--hf-s-xs); }
 .dsl-item {
   display: flex;
   align-items: flex-start;
-  gap: 10px;
-  padding: 8px 12px;
-  border-radius: 8px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
   background: var(--bg-card);
   border: 1px solid rgba(var(--accent-rgb), 0.06);
   transition: border-color 0.2s;
@@ -96,28 +96,28 @@ function fmtDate(iso: string): string {
 .dsl-item:hover { border-color: rgba(var(--accent-rgb), 0.14); }
 .dsl-item-archived { opacity: 0.6; }
 .dsl-body { flex: 1; min-width: 0; }
-.dsl-line { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
-.dsl-name { font-size: 13px; color: var(--text-high); }
-.dsl-meta { font-size: 10px; color: var(--text-dim); flex-shrink: 0; }
-.dsl-intents { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 3px; }
+.dsl-line { display: flex; align-items: baseline; justify-content: space-between; gap: var(--hf-s-sm); }
+.dsl-name { font-size: var(--hf-f-sm); color: var(--text-high); }
+.dsl-meta { font-size: var(--hf-f-micro); color: var(--text-dim); flex-shrink: 0; }
+.dsl-intents { display: flex; flex-wrap: wrap; gap: var(--hf-s-xs); margin-top: var(--hf-s-xxs); }
 .dsl-intent {
-  font-size: 10px;
-  padding: 1px 6px;
-  border-radius: 4px;
+  font-size: var(--hf-f-micro);
+  padding: var(--hf-s-xxs) var(--hf-s-xs);
+  border-radius: var(--hf-r-xs);
   background: rgba(var(--accent-rgb), 0.08);
   color: var(--text-low);
 }
 .dsl-summary {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-low);
-  margin-top: 2px;
+  margin-top: var(--hf-s-xxs);
   opacity: 0.85;
 }
 .dsl-empty {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
   font-style: italic;
-  margin: 4px 0 0;
+  margin: var(--hf-s-xs) 0 0;
 }
 .dsl-btn {
   display: inline-flex;
@@ -126,17 +126,17 @@ function fmtDate(iso: string): string {
   
   flex-shrink: 0;
   align-self: center;
-  padding: 4px 12px;
-  border-radius: 6px;
+  padding: var(--hf-s-xs) var(--hf-s-md);
+  border-radius: var(--hf-r-xs);
   border: 1px solid rgba(var(--accent-rgb), 0.2);
   background: rgba(var(--accent-rgb), 0.08);
   color: var(--accent);
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
   transition: all 0.15s;
 
-  min-height: 26px;
+  min-height: var(--hf-ctrl-mini);
 }
 .dsl-btn:hover { background: rgba(var(--accent-rgb), 0.18); }
 .dsl-btn-restore {

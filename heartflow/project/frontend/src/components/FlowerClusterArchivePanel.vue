@@ -64,39 +64,39 @@ onMounted(() => garden.load())
   color: var(--hf-text);
 }
 .gcp-title {
-  margin: 0 0 10px;
-  font-size: 15px;
+  margin: 0 0 var(--hf-s-sm);
+  font-size: var(--hf-f-base);
   font-weight: 600;
   color: var(--hf-primary);
 }
 .gcp-empty {
   margin: 0;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: var(--hf-text-muted);
 }
 .gcp-metrics {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 10px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-sm);
 }
 .gcp-metric {
-  padding: 4px 10px;
-  font-size: 12px;
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
   color: var(--hf-text);
   background: var(--hf-bg);
   border: 1px solid var(--hf-border);
-  border-radius: 999px;
+  border-radius: var(--hf-r-pill);
 }
 .gcp-clusters {
-  margin: 0 0 10px;
+  margin: 0 0 var(--hf-s-sm);
   padding: 0;
   list-style: none;
 }
 .gcp-cluster {
-  padding: 6px 10px;
-  margin-bottom: 6px;
-  font-size: 13px;
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  margin-bottom: var(--hf-s-xs);
+  font-size: var(--hf-f-sm);
   color: var(--hf-text);
   background: var(--hf-bg);
   border-left: 3px solid var(--hf-primary);
@@ -105,25 +105,25 @@ onMounted(() => garden.load())
 .gcp-health {
   display: flex;
   align-items: baseline;
-  gap: 8px;
-  margin-bottom: 8px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-sm);
 }
 .gcp-health-label {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--hf-text-muted);
 }
 .gcp-health-score {
-  font-size: 22px;
+  font-size: var(--hf-f-xl);
   font-weight: 700;
   color: var(--hf-primary);
 }
 .gcp-lod-tag {
   display: inline-block;
-  padding: 2px 10px;
-  font-size: 11px;
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
   color: var(--hf-text-muted);
   background: var(--hf-bg);
   border: 1px solid var(--hf-border);
-  border-radius: 999px;
+  border-radius: var(--hf-r-pill);
 }
 </style>

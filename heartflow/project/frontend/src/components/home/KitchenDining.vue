@@ -525,8 +525,8 @@ onUnmounted(() => {
   z-index: 1;
   display: flex;
   flex-direction: column;
-  gap: 20px;
-  padding: 24px 18px 32px;
+  gap: var(--hf-s-xl);
+  padding: var(--hf-s-2xl) var(--hf-s-lg) var(--hf-s-3xl);
   max-width: 480px;
   margin: 0 auto;
 }
@@ -556,13 +556,13 @@ onUnmounted(() => {
 
 .header {
   text-align: center;
-  padding-bottom: 8px;
+  padding-bottom: var(--hf-s-sm);
   border-bottom: 1px solid rgba(194, 129, 48, 0.25);
 }
 
 .header__title {
   margin: 0;
-  font-size: 28px;
+  font-size: var(--hf-f-3xl);
   font-weight: 700;
   color: var(--amber-50);
   letter-spacing: 6px;
@@ -570,8 +570,8 @@ onUnmounted(() => {
 }
 
 .header__subtitle {
-  margin: 6px 0 0;
-  font-size: 13px;
+  margin: var(--hf-s-xs) 0 0;
+  font-size: var(--hf-f-sm);
   color: var(--text-secondary);
   letter-spacing: 3px;
 }
@@ -583,15 +583,15 @@ onUnmounted(() => {
 .panel-label {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 14px;
+  gap: var(--hf-s-sm);
+  font-size: var(--hf-f-base);
   font-weight: 600;
   color: var(--amber-300);
-  margin-bottom: 12px;
+  margin-bottom: var(--hf-s-md);
 }
 
 .panel-label__icon {
-  font-size: 18px;
+  font-size: var(--hf-f-lg);
 }
 
 /* ============================================================
@@ -601,8 +601,8 @@ onUnmounted(() => {
 .cooking-section__panel {
   background: var(--bg-panel);
   border: 1px solid rgba(194, 129, 48, 0.2);
-  border-radius: 16px;
-  padding: 20px 16px;
+  border-radius: var(--hf-r-lg);
+  padding: var(--hf-s-xl) var(--hf-s-lg);
   box-shadow:
     inset 0 1px 0 rgba(253, 232, 200, 0.05),
     0 4px 20px rgba(0, 0, 0, 0.4);
@@ -612,7 +612,7 @@ onUnmounted(() => {
 .pot-wrapper {
   display: flex;
   justify-content: center;
-  margin: 8px 0 18px;
+  margin: var(--hf-s-sm) 0 var(--hf-s-lg);
 }
 
 .pot-svg {
@@ -623,23 +623,23 @@ onUnmounted(() => {
 
 /* ---- 灵犀进度条 ---- */
 .lingxi-progress {
-  margin-top: 4px;
+  margin-top: var(--hf-s-xs);
 }
 
 .lingxi-progress__header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 6px;
+  margin-bottom: var(--hf-s-xs);
 }
 
 .lingxi-progress__label {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
 }
 
 .lingxi-progress__value {
-  font-size: 18px;
+  font-size: var(--hf-f-lg);
   font-weight: 700;
   color: var(--amber-200);
   font-variant-numeric: tabular-nums;
@@ -649,14 +649,14 @@ onUnmounted(() => {
   position: relative;
   height: 6px;
   background: rgba(82, 48, 16, 0.6);
-  border-radius: 3px;
+  border-radius: var(--hf-r-hair);
   overflow: visible;
 }
 
 .lingxi-progress__fill {
   height: 100%;
   background: linear-gradient(90deg, var(--amber-600), var(--amber-300), var(--amber-100));
-  border-radius: 3px;
+  border-radius: var(--hf-r-hair);
   transition: width 0.6s ease;
   position: relative;
 }
@@ -674,9 +674,9 @@ onUnmounted(() => {
 
 /* ---- 烹饪状态 ---- */
 .cooking-status {
-  margin: 14px 0 0;
+  margin: var(--hf-s-md) 0 0;
   text-align: center;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: var(--amber-300);
   font-style: italic;
   letter-spacing: 1px;
@@ -695,8 +695,8 @@ onUnmounted(() => {
 .provision-section {
   background: var(--bg-panel);
   border: 1px solid rgba(194, 129, 48, 0.2);
-  border-radius: 16px;
-  padding: 20px 16px;
+  border-radius: var(--hf-r-lg);
+  padding: var(--hf-s-xl) var(--hf-s-lg);
   box-shadow:
     inset 0 1px 0 rgba(253, 232, 200, 0.05),
     0 4px 20px rgba(0, 0, 0, 0.4);
@@ -705,16 +705,16 @@ onUnmounted(() => {
 .provision-list {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 
 .provision-item {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px 10px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-sm) var(--hf-s-sm);
   background: rgba(82, 48, 16, 0.25);
-  border-radius: 10px;
+  border-radius: var(--hf-r-md);
   border: 1px solid rgba(194, 129, 48, 0.12);
   transition: background 0.2s;
 }
@@ -724,21 +724,21 @@ onUnmounted(() => {
 }
 
 .provision-item__emoji {
-  font-size: 18px;
+  font-size: var(--hf-f-lg);
   flex-shrink: 0;
 }
 
 .provision-item__name {
   flex: 1;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: var(--text-primary);
 }
 
 .provision-item__stock {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-weight: 600;
-  padding: 1px 8px;
-  border-radius: 6px;
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-xs);
   background: rgba(82, 48, 16, 0.4);
 }
 
@@ -762,8 +762,8 @@ onUnmounted(() => {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 14px;
+  gap: var(--hf-s-md);
+  margin-bottom: var(--hf-s-md);
 }
 
 .provision-head .panel-label {
@@ -772,20 +772,20 @@ onUnmounted(() => {
 
 .provision-tabs {
   display: flex;
-  gap: 4px;
-  padding: 3px;
-  border-radius: 999px;
+  gap: var(--hf-s-xs);
+  padding: var(--hf-s-xxs);
+  border-radius: var(--hf-r-pill);
   background: rgba(82, 48, 16, 0.4);
   border: 1px solid rgba(194, 129, 48, 0.15);
 }
 
 .provision-tab {
-  padding: 5px 12px;
+  padding: var(--hf-s-xs) var(--hf-s-md);
   border: none;
-  border-radius: 999px;
+  border-radius: var(--hf-r-pill);
   background: transparent;
   color: var(--text-secondary);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
   transition: all 0.25s ease;
@@ -806,25 +806,25 @@ onUnmounted(() => {
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: var(--hf-s-xxs);
   min-width: 0;
 }
 
 .provision-item__name-input,
 .provision-item__stock-input {
   width: 100%;
-  padding: 2px 4px;
+  padding: var(--hf-s-xxs) var(--hf-s-xs);
   border: 1px solid transparent;
-  border-radius: 6px;
+  border-radius: var(--hf-r-xs);
   background: transparent;
   color: var(--text-primary);
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-family: inherit;
   transition: border-color 0.2s ease, background 0.2s ease;
 }
 
 .provision-item__stock-input {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-weight: 600;
 }
 
@@ -855,7 +855,7 @@ onUnmounted(() => {
   border: 1px solid rgba(194, 129, 48, 0.18);
   background: rgba(82, 48, 16, 0.35);
   color: rgba(245, 230, 208, 0.5);
-  font-size: 15px;
+  font-size: var(--hf-f-base);
   line-height: 1;
   cursor: pointer;
   transition: all 0.2s ease;
@@ -874,9 +874,9 @@ onUnmounted(() => {
 }
 
 .provision-empty {
-  padding: 18px 0;
+  padding: var(--hf-s-lg) 0;
   text-align: center;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(196, 176, 144, 0.4);
   letter-spacing: 0.5px;
 }
@@ -884,20 +884,20 @@ onUnmounted(() => {
 /* ---- 新增食材 ---- */
 .provision-add {
   display: flex;
-  gap: 6px;
-  margin-top: 12px;
-  padding-top: 12px;
+  gap: var(--hf-s-xs);
+  margin-top: var(--hf-s-md);
+  padding-top: var(--hf-s-md);
   border-top: 1px solid rgba(194, 129, 48, 0.12);
 }
 
 .provision-add__emoji {
   width: 42px;
-  padding: 8px 4px;
-  border-radius: 8px;
+  padding: var(--hf-s-sm) var(--hf-s-xs);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(194, 129, 48, 0.15);
   background: rgba(82, 48, 16, 0.3);
   color: var(--text-primary);
-  font-size: 16px;
+  font-size: var(--hf-f-md);
   font-family: inherit;
   text-align: center;
 }
@@ -913,12 +913,12 @@ onUnmounted(() => {
 
 .provision-add__name,
 .provision-add__stock {
-  padding: 8px 10px;
-  border-radius: 8px;
+  padding: var(--hf-s-sm) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(194, 129, 48, 0.15);
   background: rgba(82, 48, 16, 0.3);
   color: var(--text-primary);
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-family: inherit;
 }
 
@@ -932,12 +932,12 @@ onUnmounted(() => {
 .provision-add__btn,
 .meal-add__btn {
   flex-shrink: 0;
-  padding: 8px 16px;
-  border-radius: 8px;
+  padding: var(--hf-s-sm) var(--hf-s-lg);
+  border-radius: var(--hf-r-sm);
   border: 1px solid var(--amber-500);
   background: linear-gradient(135deg, var(--amber-700), var(--amber-600));
   color: var(--amber-50);
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
   transition: all 0.2s ease;
@@ -952,24 +952,24 @@ onUnmounted(() => {
 .meal-list {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .meal-item {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 10px 12px;
-  border-radius: 10px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(82, 48, 16, 0.25);
   border: 1px solid rgba(194, 129, 48, 0.12);
 }
 
 .meal-item__type {
   flex-shrink: 0;
-  padding: 2px 8px;
-  border-radius: 6px;
-  font-size: 11px;
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-xs);
+  font-size: var(--hf-f-xs);
   font-weight: 600;
   color: var(--amber-50);
   background: rgba(194, 129, 48, 0.25);
@@ -985,17 +985,17 @@ onUnmounted(() => {
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--hf-s-xxs);
   min-width: 0;
 }
 
 .meal-item__name {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: var(--text-primary);
 }
 
 .meal-item__note {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1004,7 +1004,7 @@ onUnmounted(() => {
 
 .meal-item__time {
   flex-shrink: 0;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(194, 129, 48, 0.4);
   font-variant-numeric: tabular-nums;
 }
@@ -1017,7 +1017,7 @@ onUnmounted(() => {
   border: 1px solid rgba(194, 129, 48, 0.18);
   background: rgba(82, 48, 16, 0.35);
   color: rgba(245, 230, 208, 0.5);
-  font-size: 15px;
+  font-size: var(--hf-f-base);
   line-height: 1;
   cursor: pointer;
   transition: all 0.2s ease;
@@ -1035,20 +1035,20 @@ onUnmounted(() => {
 /* ---- 新增饮食 ---- */
 .meal-add {
   display: flex;
-  gap: 6px;
-  margin-top: 12px;
-  padding-top: 12px;
+  gap: var(--hf-s-xs);
+  margin-top: var(--hf-s-md);
+  padding-top: var(--hf-s-md);
   border-top: 1px solid rgba(194, 129, 48, 0.12);
 }
 
 .meal-add__type {
   flex-shrink: 0;
-  padding: 8px 6px;
-  border-radius: 8px;
+  padding: var(--hf-s-sm) var(--hf-s-xs);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(194, 129, 48, 0.15);
   background: rgba(82, 48, 16, 0.3);
   color: var(--text-primary);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
 }
 
@@ -1063,12 +1063,12 @@ onUnmounted(() => {
 
 .meal-add__name,
 .meal-add__note {
-  padding: 8px 10px;
-  border-radius: 8px;
+  padding: var(--hf-s-sm) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(194, 129, 48, 0.15);
   background: rgba(82, 48, 16, 0.3);
   color: var(--text-primary);
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-family: inherit;
 }
 
@@ -1087,14 +1087,14 @@ onUnmounted(() => {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: var(--hf-s-sm);
   width: 100%;
-  padding: 14px 0;
+  padding: var(--hf-s-md) 0;
   background: linear-gradient(135deg, var(--amber-700), var(--amber-600));
   border: 1px solid var(--amber-500);
-  border-radius: 12px;
+  border-radius: var(--hf-r-md);
   color: var(--amber-50);
-  font-size: 15px;
+  font-size: var(--hf-f-base);
   font-weight: 600;
   letter-spacing: 2px;
   cursor: pointer;
@@ -1115,7 +1115,7 @@ onUnmounted(() => {
 }
 
 .nav-btn__icon {
-  font-size: 18px;
+  font-size: var(--hf-f-lg);
   transition: transform 0.2s;
 }
 
@@ -1127,7 +1127,7 @@ onUnmounted(() => {
 .kitchen-today-meals {
   margin: 0;
   text-align: center;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   letter-spacing: 0.5px;
   color: rgba(194, 129, 48, 0.5);
 }
@@ -1144,11 +1144,11 @@ onUnmounted(() => {
 
 @media (min-width: 600px) {
   .kitchen-dining__inner {
-    padding: 32px 24px 40px;
+    padding: var(--hf-s-3xl) var(--hf-s-2xl) var(--hf-s-4xl);
   }
 
   .header__title {
-    font-size: 34px;
+    font-size: var(--hf-f-4xl);
   }
 
   .provision-list {

@@ -46,10 +46,10 @@ const { merit, today, soundOn, isEmpty, knock, toggleSound } = useMeritWoodenFis
 
 <style scoped>
 .mwf-panel {
-  margin: 18px 0;
-  padding: 18px 20px 22px;
+  margin: var(--hf-s-lg) 0;
+  padding: var(--hf-s-lg) var(--hf-s-xl) var(--hf-s-xl);
   border: 1px solid rgba(212, 163, 90, 0.28);
-  border-radius: 18px;
+  border-radius: var(--hf-r-lg);
   background: linear-gradient(160deg, rgba(58, 42, 28, 0.55), rgba(40, 30, 22, 0.5));
   box-shadow: 0 6px 24px rgba(0, 0, 0, 0.2);
   color: #f3e6d2;
@@ -59,20 +59,20 @@ const { merit, today, soundOn, isEmpty, knock, toggleSound } = useMeritWoodenFis
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 14px;
+  gap: var(--hf-s-md);
+  margin-bottom: var(--hf-s-md);
 }
 
 .mwf-kicker {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   letter-spacing: 0.12em;
   color: #d4a35a;
   opacity: 0.85;
 }
 
 .mwf-title {
-  margin: 2px 0 0;
-  font-size: 17px;
+  margin: var(--hf-s-xxs) 0 0;
+  font-size: var(--hf-f-md);
   font-weight: 600;
   color: #f6ecd9;
 }
@@ -82,9 +82,9 @@ const { merit, today, soundOn, isEmpty, knock, toggleSound } = useMeritWoodenFis
   width: 36px;
   height: 36px;
   border: 1px solid rgba(212, 163, 90, 0.4);
-  border-radius: 10px;
+  border-radius: var(--hf-r-md);
   background: rgba(0, 0, 0, 0.2);
-  font-size: 17px;
+  font-size: var(--hf-f-md);
   cursor: pointer;
   transition: transform 0.15s ease, background 0.15s ease;
 }
@@ -105,9 +105,9 @@ const { merit, today, soundOn, isEmpty, knock, toggleSound } = useMeritWoodenFis
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
+  gap: var(--hf-s-sm);
   width: 100%;
-  padding: 6px 0 4px;
+  padding: var(--hf-s-xs) 0 var(--hf-s-xs);
   background: none;
   border: none;
   cursor: pointer;
@@ -156,7 +156,7 @@ const { merit, today, soundOn, isEmpty, knock, toggleSound } = useMeritWoodenFis
 }
 
 .mwf-fish-caption {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: #d9c4a4;
   letter-spacing: 0.05em;
 }
@@ -164,8 +164,8 @@ const { merit, today, soundOn, isEmpty, knock, toggleSound } = useMeritWoodenFis
 .mwf-stats {
   display: flex;
   justify-content: center;
-  gap: 28px;
-  margin-top: 14px;
+  gap: var(--hf-s-2xl);
+  margin-top: var(--hf-s-md);
 }
 
 .mwf-stat {
@@ -175,23 +175,23 @@ const { merit, today, soundOn, isEmpty, knock, toggleSound } = useMeritWoodenFis
 }
 
 .mwf-stat-num {
-  font-size: 26px;
+  font-size: var(--hf-f-2xl);
   font-weight: 700;
   color: #f6ecd9;
   font-variant-numeric: tabular-nums;
 }
 
 .mwf-stat-label {
-  margin-top: 2px;
-  font-size: 12px;
+  margin-top: var(--hf-s-xxs);
+  font-size: var(--hf-f-xs);
   color: #c9b48f;
   letter-spacing: 0.06em;
 }
 
 .mwf-guide {
-  margin: 14px 0 0;
+  margin: var(--hf-s-md) 0 0;
   text-align: center;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: #cdbb96;
 }
 </style>

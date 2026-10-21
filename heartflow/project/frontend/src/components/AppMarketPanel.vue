@@ -262,38 +262,38 @@ function formatTime(ts: string): string {
 .amp {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  padding: 14px;
+  gap: var(--hf-s-md);
+  padding: var(--hf-s-md);
   border: 1px solid var(--border-color, rgba(255, 255, 255, 0.08));
-  border-radius: 12px;
+  border-radius: var(--hf-r-md);
   background: var(--bg-panel, #1a1612);
 }
 .amp-head {
   display: flex;
   align-items: baseline;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .amp-title {
-  font-size: 15px;
+  font-size: var(--hf-f-base);
   font-weight: 600;
   color: var(--text-primary, #e8e0d8);
 }
 .amp-sub {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
 }
 .amp-tabs {
   display: flex;
-  gap: 6px;
+  gap: var(--hf-s-xs);
   flex-wrap: wrap;
 }
 .amp-tab {
-  padding: 5px 12px;
+  padding: var(--hf-s-xs) var(--hf-s-md);
   border: 1px solid var(--border-color, rgba(255, 255, 255, 0.08));
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   background: transparent;
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   cursor: pointer;
 }
 .amp-tab.on {
@@ -303,38 +303,38 @@ function formatTime(ts: string): string {
 }
 .amp-stats {
   display: flex;
-  gap: 10px;
+  gap: var(--hf-s-sm);
   flex-wrap: wrap;
 }
 .amp-stat {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2px;
-  padding: 8px 16px;
-  border-radius: 8px;
+  gap: var(--hf-s-xxs);
+  padding: var(--hf-s-sm) var(--hf-s-lg);
+  border-radius: var(--hf-r-sm);
   background: rgba(240, 192, 64, 0.05);
   border: 1px solid rgba(240, 192, 64, 0.12);
   min-width: 72px;
 }
 .amp-stat-value {
-  font-size: 18px;
+  font-size: var(--hf-f-lg);
   font-weight: 600;
   color: #f0c040;
 }
 .amp-stat-label {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
 }
 .amp-filters {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--hf-s-sm);
   align-items: center;
 }
 .amp-type-chips {
   display: flex;
-  gap: 4px;
+  gap: var(--hf-s-xs);
   flex-wrap: wrap;
 }
 .amp-chip {
@@ -342,15 +342,15 @@ function formatTime(ts: string): string {
   align-items: center;
   justify-content: center;
   
-  padding: 3px 10px;
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
   border: 1px solid var(--border-color, rgba(255, 255, 255, 0.08));
-  border-radius: 12px;
+  border-radius: var(--hf-r-md);
   background: transparent;
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   cursor: pointer;
 
-  min-height: 26px;
+  min-height: var(--hf-ctrl-mini);
 }
 .amp-chip.on {
   border-color: #f0c040;
@@ -360,47 +360,47 @@ function formatTime(ts: string): string {
 .amp-search {
   flex: 1;
   min-width: 140px;
-  padding: 6px 10px;
+  padding: var(--hf-s-xs) var(--hf-s-sm);
   border: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   background: rgba(255, 255, 255, 0.04);
   color: var(--text-primary, #e8e0d8);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
 }
 .amp-sort {
-  padding: 6px 8px;
+  padding: var(--hf-s-xs) var(--hf-s-sm);
   border: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   background: rgba(255, 255, 255, 0.04);
   color: var(--text-primary, #e8e0d8);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
 }
 .amp-check {
   display: flex;
   align-items: center;
-  gap: 4px;
-  font-size: 11px;
+  gap: var(--hf-s-xs);
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
   cursor: pointer;
 }
 .amp-list {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .amp-item {
-  padding: 12px 14px;
-  border-radius: 10px;
+  padding: var(--hf-s-md) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid var(--border-color, rgba(255, 255, 255, 0.06));
 }
 .amp-item-head {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 .amp-item-icon {
-  font-size: 22px;
+  font-size: var(--hf-icon-md);
   flex-shrink: 0;
 }
 .amp-item-info {
@@ -409,43 +409,43 @@ function formatTime(ts: string): string {
 }
 .amp-item-name {
   display: block;
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-weight: 500;
   color: var(--text-primary, #e8e0d8);
 }
 .amp-item-meta {
   display: block;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
-  margin-top: 2px;
+  margin-top: var(--hf-s-xxs);
 }
 .amp-item-desc {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
   line-height: 1.5;
-  margin: 8px 0;
+  margin: var(--hf-s-sm) 0;
 }
 .amp-item-tags {
   display: flex;
-  gap: 4px;
+  gap: var(--hf-s-xs);
   flex-wrap: wrap;
-  margin-bottom: 8px;
+  margin-bottom: var(--hf-s-sm);
 }
 .amp-tag {
-  font-size: 10px;
-  padding: 1px 6px;
-  border-radius: 4px;
+  font-size: var(--hf-f-micro);
+  padding: var(--hf-s-xxs) var(--hf-s-xs);
+  border-radius: var(--hf-r-xs);
   background: rgba(240, 192, 64, 0.08);
   color: rgba(240, 192, 64, 0.6);
 }
 .amp-item-actions {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--hf-s-sm);
   flex-wrap: wrap;
 }
 .amp-item-installs {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
   margin-right: auto;
 }
@@ -454,16 +454,16 @@ function formatTime(ts: string): string {
   align-items: center;
   justify-content: center;
   
-  padding: 4px 12px;
+  padding: var(--hf-s-xs) var(--hf-s-md);
   border: 1px solid var(--border-color, rgba(255, 255, 255, 0.12));
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   background: transparent;
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   cursor: pointer;
   transition: all 0.2s;
 
-  min-height: 26px;
+  min-height: var(--hf-ctrl-mini);
 }
 .amp-btn--small:hover {
   border-color: rgba(240, 192, 64, 0.4);
@@ -475,29 +475,29 @@ function formatTime(ts: string): string {
   background: rgba(240, 192, 64, 0.08);
 }
 .amp-empty {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
-  padding: 16px 0;
+  padding: var(--hf-s-lg) 0;
   text-align: center;
 }
 .amp-history {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 .amp-history-item {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 8px 12px;
-  border-radius: 8px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
   background: rgba(255, 255, 255, 0.03);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
 }
 .amp-history-action {
-  padding: 1px 8px;
-  border-radius: 6px;
-  font-size: 10px;
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-xs);
+  font-size: var(--hf-f-micro);
   flex-shrink: 0;
 }
 .act-install {
@@ -517,11 +517,11 @@ function formatTime(ts: string): string {
   color: var(--text-primary, #e8e0d8);
 }
 .amp-history-version {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
 }
 .amp-history-time {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
   flex-shrink: 0;
 }

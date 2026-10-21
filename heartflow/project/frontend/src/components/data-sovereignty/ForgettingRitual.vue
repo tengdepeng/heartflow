@@ -313,7 +313,7 @@ onUnmounted(() => {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 24px;
+  gap: var(--hf-s-2xl);
 }
 
 .ritual-header {
@@ -321,36 +321,36 @@ onUnmounted(() => {
 }
 
 .ritual-icon {
-  font-size: 48px;
+  font-size: var(--hf-f-7xl);
   display: block;
-  margin-bottom: 12px;
+  margin-bottom: var(--hf-s-md);
 }
 
 .ritual-title {
-  font-size: 20px;
+  font-size: var(--hf-f-xl);
   font-weight: 600;
   color: var(--text-primary);
   margin: 0;
 }
 
 .ritual-desc {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: var(--text-secondary);
-  margin: 6px 0 0;
+  margin: var(--hf-s-xs) 0 0;
 }
 
 .ritual-phases {
   display: flex;
-  gap: 8px;
+  gap: var(--hf-s-sm);
   align-items: center;
 }
 
 .ritual-phase {
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 4px 10px;
-  border-radius: 12px;
+  gap: var(--hf-s-xs);
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  border-radius: var(--hf-r-md);
   background: rgba(var(--accent-rgb), 0.08);
   transition: all 0.3s ease;
 }
@@ -381,7 +381,7 @@ onUnmounted(() => {
 }
 
 .phase-label {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
 }
 
@@ -397,7 +397,7 @@ onUnmounted(() => {
   position: relative;
   width: min(300px, 80vw);
   height: 200px;
-  border-radius: 12px;
+  border-radius: var(--hf-r-md);
   background: rgba(var(--accent-rgb), 0.04);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
   overflow: hidden;
@@ -417,38 +417,38 @@ onUnmounted(() => {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: var(--hf-s-sm);
   animation: ritualCompleteFadeIn 0.5s ease;
 }
 
 .complete-icon {
-  font-size: 36px;
+  font-size: var(--hf-f-5xl);
   color: var(--accent);
 }
 
 .complete-text {
-  font-size: 18px;
+  font-size: var(--hf-f-lg);
   font-weight: 600;
   color: var(--text-primary);
   margin: 0;
 }
 
 .complete-detail {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
   margin: 0;
 }
 
 .ritual-actions {
   display: flex;
-  gap: 12px;
+  gap: var(--hf-s-md);
 }
 
 .ritual-btn {
-  padding: 10px 24px;
-  border-radius: 8px;
+  padding: var(--hf-s-sm) var(--hf-s-2xl);
+  border-radius: var(--hf-r-sm);
   border: none;
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   cursor: pointer;
   transition: all 0.2s ease;
 }

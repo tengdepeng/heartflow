@@ -163,9 +163,9 @@ function handleReset(): void {
 .ratp-panel {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding: 16px;
-  border-radius: 14px;
+  gap: var(--hf-s-md);
+  padding: var(--hf-s-lg);
+  border-radius: var(--hf-r-lg);
   background: linear-gradient(160deg, rgba(138, 154, 122, 0.08), rgba(232, 192, 96, 0.04));
   border: 1px solid rgba(138, 154, 122, 0.22);
 }
@@ -174,31 +174,31 @@ function handleReset(): void {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: var(--hf-s-sm);
   flex-wrap: wrap;
 }
 
 .ratp-head-left {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--hf-s-xxs);
 }
 
 .ratp-title {
-  font-size: 15px;
+  font-size: var(--hf-f-base);
   font-weight: 600;
   color: #c46a5a;
 }
 
 .ratp-sub {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: #9aa090;
 }
 
 .ratp-badge {
-  font-size: 12px;
-  padding: 3px 10px;
-  border-radius: 999px;
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
   background: rgba(232, 192, 96, 0.16);
   color: #e8c060;
   border: 1px solid rgba(232, 192, 96, 0.3);
@@ -214,12 +214,12 @@ function handleReset(): void {
 .ratp-block {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 
 .ratp-block-title {
   margin: 0;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-weight: 600;
   color: #c8ccb8;
 }
@@ -227,26 +227,26 @@ function handleReset(): void {
 .ratp-grid {
   display: grid;
   grid-template-columns: repeat(6, 1fr);
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .ratp-cell {
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  padding: 8px 6px;
-  border-radius: 10px;
+  gap: var(--hf-s-xxs);
+  padding: var(--hf-s-sm) var(--hf-s-xs);
+  border-radius: var(--hf-r-md);
   background: rgba(138, 154, 122, 0.07);
   text-align: center;
 }
 
 .ratp-cell b {
-  font-size: 16px;
+  font-size: var(--hf-f-md);
   color: #e8c060;
 }
 
 .ratp-cell span {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: #9aa090;
 }
 
@@ -254,10 +254,10 @@ function handleReset(): void {
 .ratp-chart {
   display: flex;
   align-items: flex-end;
-  gap: 3px;
+  gap: var(--hf-s-xxs);
   height: 120px;
-  padding: 8px 4px 0;
-  border-radius: 10px;
+  padding: var(--hf-s-sm) var(--hf-s-xs) 0;
+  border-radius: var(--hf-r-md);
   background: rgba(138, 154, 122, 0.05);
   border: 1px solid rgba(138, 154, 122, 0.12);
   overflow-x: auto;
@@ -269,7 +269,7 @@ function handleReset(): void {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
+  gap: var(--hf-s-xs);
 }
 
 .ratp-bar-track {
@@ -283,7 +283,7 @@ function handleReset(): void {
 .ratp-bar-fill {
   width: 60%;
   min-height: 2px;
-  border-radius: 4px 4px 0 0;
+  border-radius: var(--hf-r-xs) var(--hf-r-xs) 0 0;
   background: linear-gradient(180deg, #e8c060, #c46a5a);
   transition: height 0.4s ease;
 }
@@ -293,7 +293,7 @@ function handleReset(): void {
 }
 
 .ratp-bar-label {
-  font-size: 9px;
+  font-size: var(--hf-f-micro);
   color: #9aa090;
 }
 
@@ -301,15 +301,15 @@ function handleReset(): void {
 .ratp-ach-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .ratp-ach-card {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 12px;
-  border-radius: 10px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(232, 192, 96, 0.06);
   border: 1px solid rgba(232, 192, 96, 0.18);
 }
@@ -323,29 +323,29 @@ function handleReset(): void {
 .ratp-ach-top {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 
 .ratp-ach-icon {
-  font-size: 18px;
+  font-size: var(--hf-icon-sm);
   line-height: 1;
 }
 
 .ratp-ach-name {
   flex: 1;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: #c8ccb8;
   letter-spacing: 0.3px;
 }
 
 .ratp-ach-check {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: #e8c060;
 }
 
 .ratp-ach-desc {
   margin: 0;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   line-height: 1.5;
   color: #9aa090;
 }
@@ -353,38 +353,38 @@ function handleReset(): void {
 .ratp-ach-progress {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .ratp-ach-track {
   flex: 1;
   height: 5px;
-  border-radius: 999px;
+  border-radius: var(--hf-r-pill);
   background: rgba(138, 154, 122, 0.16);
   overflow: hidden;
 }
 
 .ratp-ach-fill {
   height: 100%;
-  border-radius: 999px;
+  border-radius: var(--hf-r-pill);
   background: linear-gradient(90deg, #c46a5a, #e8c060);
   transition: width 0.4s ease;
 }
 
 .ratp-ach-label {
   flex: 0 0 auto;
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: #9aa090;
 }
 
 .ratp-reset {
   align-self: flex-start;
-  padding: 6px 14px;
-  border-radius: 6px;
+  padding: var(--hf-s-xs) var(--hf-s-md);
+  border-radius: var(--hf-r-xs);
   border: 1px solid rgba(196, 106, 90, 0.3);
   background: rgba(196, 106, 90, 0.08);
   color: #c46a5a;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   letter-spacing: 0.5px;
   cursor: pointer;

@@ -270,38 +270,38 @@ function formatTime(ts: string): string {
 .cop {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  padding: 14px;
+  gap: var(--hf-s-md);
+  padding: var(--hf-s-md);
   border: 1px solid var(--border-color, rgba(255, 255, 255, 0.08));
-  border-radius: 12px;
+  border-radius: var(--hf-r-md);
   background: var(--bg-panel, #1a1612);
 }
 .cop-head {
   display: flex;
   align-items: baseline;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .cop-title {
-  font-size: 15px;
+  font-size: var(--hf-f-base);
   font-weight: 600;
   color: var(--text-primary, #e8e0d8);
 }
 .cop-sub {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
 }
 .cop-tabs {
   display: flex;
-  gap: 6px;
+  gap: var(--hf-s-xs);
   flex-wrap: wrap;
 }
 .cop-tab {
-  padding: 5px 12px;
+  padding: var(--hf-s-xs) var(--hf-s-md);
   border: 1px solid var(--border-color, rgba(255, 255, 255, 0.08));
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   background: transparent;
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   cursor: pointer;
 }
 .cop-tab.on {
@@ -311,36 +311,36 @@ function formatTime(ts: string): string {
 }
 .cop-stats {
   display: flex;
-  gap: 10px;
+  gap: var(--hf-s-sm);
   flex-wrap: wrap;
 }
 .cop-stat {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2px;
-  padding: 8px 16px;
-  border-radius: 8px;
+  gap: var(--hf-s-xxs);
+  padding: var(--hf-s-sm) var(--hf-s-lg);
+  border-radius: var(--hf-r-sm);
   background: rgba(240, 192, 64, 0.05);
   border: 1px solid rgba(240, 192, 64, 0.12);
   min-width: 72px;
 }
 .cop-stat-value {
-  font-size: 18px;
+  font-size: var(--hf-f-lg);
   font-weight: 600;
   color: #f0c040;
 }
 .cop-stat-label {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
 }
 .cop-state-row {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 .cop-state-label {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: var(--text-primary, #e8e0d8);
 }
 .cop-toggle {
@@ -348,15 +348,15 @@ function formatTime(ts: string): string {
   align-items: center;
   justify-content: center;
   
-  padding: 3px 10px;
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
   border: 1px solid var(--border-color, rgba(255, 255, 255, 0.12));
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   background: transparent;
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   cursor: pointer;
 
-  min-height: 26px;
+  min-height: var(--hf-ctrl-mini);
 }
 .cop-toggle.on {
   border-color: #8a9a7a;
@@ -364,26 +364,26 @@ function formatTime(ts: string): string {
   background: rgba(138, 154, 122, 0.1);
 }
 .cop-badge {
-  padding: 2px 8px;
-  border-radius: 6px;
-  font-size: 10px;
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-xs);
+  font-size: var(--hf-f-micro);
   background: rgba(196, 106, 90, 0.14);
   color: #c46a5a;
 }
 .cop-last {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
 }
 .cop-list {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .cop-sug,
 .cop-combo,
 .cop-hist {
-  padding: 12px 14px;
-  border-radius: 10px;
+  padding: var(--hf-s-md) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid var(--border-color, rgba(255, 255, 255, 0.06));
 }
@@ -392,12 +392,12 @@ function formatTime(ts: string): string {
 .cop-hist-head {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .cop-sug-sev {
-  font-size: 10px;
-  padding: 1px 8px;
-  border-radius: 6px;
+  font-size: var(--hf-f-micro);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-xs);
   flex-shrink: 0;
 }
 .sev-critical .cop-sug-sev {
@@ -419,24 +419,24 @@ function formatTime(ts: string): string {
 .cop-sug-title,
 .cop-combo-name {
   flex: 1;
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-weight: 500;
   color: var(--text-primary, #e8e0d8);
 }
 .cop-sug-desc,
 .cop-combo-desc {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
   line-height: 1.5;
-  margin: 8px 0;
+  margin: var(--hf-s-sm) 0;
 }
 .cop-sug-metric {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 12px;
+  gap: var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
   color: var(--text-primary, #e8e0d8);
-  margin-bottom: 8px;
+  margin-bottom: var(--hf-s-sm);
 }
 .cop-sug-arrow {
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
@@ -447,65 +447,65 @@ function formatTime(ts: string): string {
 .cop-sug-actions {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .cop-sug-conf {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
   margin-right: auto;
 }
 .cop-btn--small {
-  padding: 4px 12px;
+  padding: var(--hf-s-xs) var(--hf-s-md);
   border: 1px solid #f0c040;
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   background: rgba(240, 192, 64, 0.08);
   color: #f0c040;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   cursor: pointer;
 }
 .cop-combo-score {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: #f0c040;
   flex-shrink: 0;
 }
 .cop-combo-channels {
   display: flex;
-  gap: 4px;
+  gap: var(--hf-s-xs);
   flex-wrap: wrap;
-  margin-bottom: 8px;
+  margin-bottom: var(--hf-s-sm);
 }
 .cop-combo-channel {
-  font-size: 10px;
-  padding: 1px 6px;
-  border-radius: 4px;
+  font-size: var(--hf-f-micro);
+  padding: var(--hf-s-xxs) var(--hf-s-xs);
+  border-radius: var(--hf-r-xs);
   background: rgba(240, 192, 64, 0.08);
   color: rgba(240, 192, 64, 0.6);
 }
 .cop-combo-meta {
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  font-size: 11px;
+  gap: var(--hf-s-xxs);
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
 }
 .cop-block {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 .cop-block-label {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
 }
 .cop-hours {
   display: flex;
-  gap: 6px;
+  gap: var(--hf-s-xs);
   flex-wrap: wrap;
 }
 .cop-hour {
-  padding: 4px 10px;
-  border-radius: 8px;
-  font-size: 12px;
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
+  font-size: var(--hf-f-xs);
 }
 .cop-hour--best {
   background: rgba(138, 154, 122, 0.14);
@@ -516,10 +516,10 @@ function formatTime(ts: string): string {
   color: #c46a5a;
 }
 .cop-window {
-  padding: 6px 12px;
-  border-radius: 8px;
-  font-size: 12px;
-  margin-bottom: 4px;
+  padding: var(--hf-s-xs) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
+  font-size: var(--hf-f-xs);
+  margin-bottom: var(--hf-s-xs);
 }
 .cop-window--rec {
   background: rgba(138, 154, 122, 0.1);
@@ -532,22 +532,22 @@ function formatTime(ts: string): string {
 .cop-mini-history {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--hf-s-xs);
 }
 .cop-mini-item {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 11px;
-  padding: 4px 8px;
-  border-radius: 6px;
+  gap: var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  border-radius: var(--hf-r-xs);
   background: rgba(255, 255, 255, 0.02);
 }
 .cop-mini-action,
 .cop-hist-action {
-  font-size: 10px;
-  padding: 1px 6px;
-  border-radius: 4px;
+  font-size: var(--hf-f-micro);
+  padding: var(--hf-s-xxs) var(--hf-s-xs);
+  border-radius: var(--hf-r-xs);
   background: rgba(240, 192, 64, 0.12);
   color: #f0c040;
 }
@@ -558,7 +558,7 @@ function formatTime(ts: string): string {
 }
 .cop-mini-effect,
 .cop-hist-effect {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
 }
 .eff-improved {
   color: #8a9a7a;
@@ -572,15 +572,15 @@ function formatTime(ts: string): string {
 .cop-hist-meta {
   display: flex;
   justify-content: space-between;
-  gap: 8px;
-  font-size: 11px;
+  gap: var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
-  margin-top: 6px;
+  margin-top: var(--hf-s-xs);
 }
 .cop-empty {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
-  padding: 16px 0;
+  padding: var(--hf-s-lg) 0;
   text-align: center;
 }
 </style>

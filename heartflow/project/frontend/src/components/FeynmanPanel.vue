@@ -165,8 +165,8 @@ function onRemove(id: string): void {
 <style scoped>
 .fyn {
   position: relative;
-  padding: 14px 16px;
-  border-radius: 12px;
+  padding: var(--hf-s-md) var(--hf-s-lg);
+  border-radius: var(--hf-r-md);
   background: var(--bg-card);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
 }
@@ -175,24 +175,24 @@ function onRemove(id: string): void {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 10px;
+  gap: var(--hf-s-sm);
   flex-wrap: wrap;
 }
 
 .fyn-titles {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--hf-s-xxs);
 }
 
 .fyn-title {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   color: rgba(var(--accent-rgb), 0.7);
   letter-spacing: 2px;
 }
 
 .fyn-sub {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.35);
   letter-spacing: 1px;
 }
@@ -203,9 +203,9 @@ function onRemove(id: string): void {
 .fyn-del,
 .fyn-x,
 .fyn-mark {
-  font-size: 12px;
-  padding: 4px 12px;
-  border-radius: 8px;
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xs) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.18);
   background: transparent;
   color: rgba(var(--accent-rgb), 0.55);
@@ -234,25 +234,25 @@ function onRemove(id: string): void {
 
 .fyn-x,
 .fyn-mark {
-  padding: 2px 7px;
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
   line-height: 1;
 }
 
 .fyn-form {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  margin-top: 12px;
+  gap: var(--hf-s-sm);
+  margin-top: var(--hf-s-md);
 }
 
 .fyn-field {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--hf-s-xs);
 }
 
 .fyn-field > span {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.5);
   letter-spacing: 1px;
 }
@@ -262,9 +262,9 @@ function onRemove(id: string): void {
 .fyn-add-stuck input {
   background: rgba(0, 0, 0, 0.2);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
-  border-radius: 6px;
-  padding: 6px 8px;
-  font-size: 12px;
+  border-radius: var(--hf-r-xs);
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
   color: var(--text, #e8e4dc);
   font-family: inherit;
   resize: vertical;
@@ -272,27 +272,27 @@ function onRemove(id: string): void {
 
 .fyn-error {
   margin: 0;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: #d98a7a;
 }
 
 .fyn-actions {
   display: flex;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .fyn-list {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  margin-top: 12px;
+  gap: var(--hf-s-sm);
+  margin-top: var(--hf-s-md);
   max-height: 52vh;
   overflow-y: auto;
 }
 
 .fyn-item {
-  padding: 10px 12px;
-  border-radius: 10px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(0, 0, 0, 0.14);
   border: 1px solid rgba(var(--accent-rgb), 0.06);
 }
@@ -300,13 +300,13 @@ function onRemove(id: string): void {
 .fyn-item-head {
   display: flex;
   align-items: center;
-  gap: 10px;
-  font-size: 11px;
+  gap: var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.4);
 }
 
 .fyn-concept {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: var(--accent);
 }
 
@@ -315,8 +315,8 @@ function onRemove(id: string): void {
 }
 
 .fyn-expl {
-  margin: 6px 0 8px;
-  font-size: 12px;
+  margin: var(--hf-s-xs) 0 var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
   line-height: 1.7;
   color: rgba(var(--text-rgb, 232, 228, 220), 0.78);
   white-space: pre-wrap;
@@ -324,30 +324,30 @@ function onRemove(id: string): void {
 }
 
 .fyn-stuck {
-  padding: 8px 0;
+  padding: var(--hf-s-sm) 0;
   border-top: 1px dashed rgba(var(--accent-rgb), 0.12);
 }
 
 .fyn-stuck-head {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .fyn-key {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   letter-spacing: 1px;
   color: rgba(var(--accent-rgb), 0.5);
 }
 
 .fyn-count,
 .fyn-none {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.35);
 }
 
 .fyn-stuck-list {
-  margin: 6px 0;
+  margin: var(--hf-s-xs) 0;
   padding: 0;
   list-style: none;
 }
@@ -355,9 +355,9 @@ function onRemove(id: string): void {
 .fyn-stuck-list li {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin: 4px 0;
-  font-size: 12px;
+  gap: var(--hf-s-sm);
+  margin: var(--hf-s-xs) 0;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--text-rgb, 232, 228, 220), 0.75);
 }
 
@@ -374,8 +374,8 @@ function onRemove(id: string): void {
 
 .fyn-add-stuck {
   display: flex;
-  gap: 8px;
-  margin-top: 4px;
+  gap: var(--hf-s-sm);
+  margin-top: var(--hf-s-xs);
 }
 
 .fyn-add-stuck input {
@@ -384,35 +384,35 @@ function onRemove(id: string): void {
 }
 
 .fyn-simplified {
-  margin-top: 8px;
-  padding-top: 8px;
+  margin-top: var(--hf-s-sm);
+  padding-top: var(--hf-s-sm);
   border-top: 1px dashed rgba(var(--accent-rgb), 0.12);
 }
 
 .fyn-empty {
-  margin: 12px 0 0;
-  font-size: 11px;
+  margin: var(--hf-s-md) 0 0;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.4);
 }
 
 .fyn-review {
-  margin-top: 12px;
+  margin-top: var(--hf-s-md);
 }
 
 .fyn-review summary {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.5);
   cursor: pointer;
   letter-spacing: 1px;
 }
 
 .fyn-review-body {
-  margin-top: 8px;
+  margin-top: var(--hf-s-sm);
 }
 
 .fyn-line {
-  margin: 2px 0;
-  font-size: 12px;
+  margin: var(--hf-s-xxs) 0;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--text-rgb, 232, 228, 220), 0.75);
 }
 

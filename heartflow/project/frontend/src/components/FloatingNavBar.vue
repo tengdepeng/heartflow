@@ -392,7 +392,7 @@ onUnmounted(() => document.removeEventListener('click', onDocClick, true))
   position: fixed;
   display: flex;
   align-items: flex-end;
-  gap: 10px;
+  gap: var(--hf-s-sm);
   transform: translate(-50%, -50%);
   z-index: var(--z-floating, 90);
 }
@@ -412,16 +412,16 @@ onUnmounted(() => document.removeEventListener('click', onDocClick, true))
   align-items: center;
   justify-content: center;
   width: 16px;
-  margin: 0 2px;
+  margin: 0 var(--hf-s-xxs);
   color: rgba(255, 255, 255, 0.45);
   cursor: grab;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   letter-spacing: -2px;
   user-select: none;
   touch-action: none;
   background: rgba(255, 255, 255, calc(0.06 * var(--bar-a, 1)));
   border: 1px solid rgba(255, 255, 255, calc(0.14 * var(--bar-a, 1) + 0.04));
-  border-radius: 12px;
+  border-radius: var(--hf-r-md);
   transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
     background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
 }
@@ -445,9 +445,9 @@ onUnmounted(() => document.removeEventListener('click', onDocClick, true))
   z-index: var(--z-floating, 90);
   display: flex;
   align-items: center;
-  gap: 4px;
-  padding: 7px 9px;
-  border-radius: 20px;
+  gap: var(--hf-s-xs);
+  padding: var(--hf-s-sm) var(--hf-s-sm);
+  border-radius: var(--hf-r-badge);
   /* 净透琉璃：近白露底 + 上缘环境反射（由全局「琉璃通透度」主控 + 本岛 --bar-a 叠加倍率驱动）
      + 背景模糊 + 厚边环亮描边。发亮、半透，不挡内容，与镜我球同源材质。 */
   background:
@@ -556,10 +556,10 @@ onUnmounted(() => document.removeEventListener('click', onDocClick, true))
   align-items: center;
   justify-content: center;
   border: 1px solid rgba(255, 255, 255, calc(0.14 * var(--bar-a, 1) + 0.04));
-  border-radius: 12px;
+  border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, calc(0.06 * var(--bar-a, 1)));
   color: rgba(255, 255, 255, 0.70);
-  font-size: 17px;
+  font-size: var(--hf-f-md);
   line-height: 1;
   cursor: pointer;
   transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
@@ -579,11 +579,11 @@ onUnmounted(() => document.removeEventListener('click', onDocClick, true))
 .bar-btn:disabled { opacity: 0.28; cursor: default; }
 
 /* 汉堡 */
-.bar-menu { flex-direction: column; gap: 3px; }
+.bar-menu { flex-direction: column; gap: var(--hf-s-xxs); }
 .bar-menu-line {
   width: 15px;
   height: 1.5px;
-  border-radius: 2px;
+  border-radius: var(--hf-r-hair);
   background: currentColor;
   transition: all 0.2s ease;
 }
@@ -593,12 +593,12 @@ onUnmounted(() => document.removeEventListener('click', onDocClick, true))
 .bar-room {
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: var(--hf-s-sm);
   min-width: 0;
   max-width: 168px;
-  padding: 6px 10px;
+  padding: var(--hf-s-xs) var(--hf-s-sm);
   border: none;
-  border-radius: 12px;
+  border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, calc(0.04 * var(--bar-a, 1)));
   color: rgba(255, 255, 255, 0.84);
   cursor: pointer;
@@ -610,9 +610,9 @@ onUnmounted(() => document.removeEventListener('click', onDocClick, true))
   transform: translateY(-1px);
 }
 .bar-room:active { transform: scale(0.96); }
-.bar-room-icon { font-size: 15px; flex-shrink: 0; }
+.bar-room-icon { font-size: var(--hf-icon-micro); flex-shrink: 0; }
 .bar-room-name {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   letter-spacing: 1px;
   white-space: nowrap;
   overflow: hidden;
@@ -620,24 +620,24 @@ onUnmounted(() => document.removeEventListener('click', onDocClick, true))
 }
 
 /* 主链路前后簇 */
-.bar-nav-cluster { display: flex; gap: 2px; }
-.bar-nav-cluster .bar-btn { width: 32px; height: 38px; font-size: 20px; border-radius: 10px; }
+.bar-nav-cluster { display: flex; gap: var(--hf-s-xxs); }
+.bar-nav-cluster .bar-btn { width: 32px; height: 38px; font-size: var(--hf-f-xl); border-radius: var(--hf-r-md); }
 
 /* 星盘 */
-.bar-astro-icon { font-size: 16px; animation: bar-astro-glow 3s ease-in-out infinite; }
+.bar-astro-icon { font-size: var(--hf-icon-sm); animation: bar-astro-glow 3s ease-in-out infinite; }
 @keyframes bar-astro-glow {
   0%, 100% { filter: drop-shadow(0 0 3px rgba(212, 165, 116, 0.25)); }
   50% { filter: drop-shadow(0 0 10px rgba(212, 165, 116, 0.5)); }
 }
 
 /* 画布控制（桌面专属，<1024 隐藏） */
-.bar-canvas-controls { display: flex; gap: 2px; }
-.bar-glyph { font-size: 15px; line-height: 1; }
+.bar-canvas-controls { display: flex; gap: var(--hf-s-xxs); }
+.bar-glyph { font-size: var(--hf-icon-micro); line-height: 1; }
 .bar-layout svg { width: 16px; height: 16px; }
 .bar-layout.is-pending { opacity: 0.4; }
 
 /* 返回 */
-.bar-back-icon { font-size: 17px; }
+.bar-back-icon { font-size: var(--hf-icon-sm); }
 
 /* 2D/3D 形态切换：3D 激活时描金提示（与栏悬停同色系，区分当前态） */
 .bar-mode.is-3d {
@@ -649,7 +649,7 @@ onUnmounted(() => document.removeEventListener('click', onDocClick, true))
 
 /* 添加 */
 .bar-add-wrap { position: relative; }
-.bar-add .bar-add-icon { font-size: 20px; font-weight: 300; }
+.bar-add .bar-add-icon { font-size: var(--hf-icon-md); font-weight: 300; }
 .bar-add.is-on {
   color: #f0d6b8;
   border-color: rgba(212, 165, 116, 0.45);
@@ -662,9 +662,9 @@ onUnmounted(() => document.removeEventListener('click', onDocClick, true))
   bottom: calc(100% + 12px);
   right: 0;
   display: flex;
-  gap: 6px;
-  padding: 10px;
-  border-radius: 18px;
+  gap: var(--hf-s-xs);
+  padding: var(--hf-s-sm);
+  border-radius: var(--hf-r-lg);
   background: rgba(255, 255, 255, calc(0.10 * var(--bar-a, 1)));
   backdrop-filter: blur(var(--bar-blur, 20px)) saturate(170%);
   -webkit-backdrop-filter: blur(var(--bar-blur, 20px)) saturate(170%);
@@ -676,11 +676,11 @@ onUnmounted(() => document.removeEventListener('click', onDocClick, true))
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
+  gap: var(--hf-s-xs);
   width: 56px;
-  padding: 8px 4px;
+  padding: var(--hf-s-sm) var(--hf-s-xs);
   border: 1px solid rgba(255, 255, 255, calc(0.08 * var(--bar-a, 1) + 0.03));
-  border-radius: 12px;
+  border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, calc(0.05 * var(--bar-a, 1)));
   color: rgba(255, 255, 255, 0.70);
   cursor: pointer;
@@ -694,21 +694,21 @@ onUnmounted(() => document.removeEventListener('click', onDocClick, true))
   background: rgba(255, 255, 255, calc(0.12 * var(--bar-a, 1)));
   transform: translateY(-2px);
 }
-.add-item-ic { font-size: 18px; line-height: 1; }
-.add-item-label { font-size: 10px; letter-spacing: 1px; }
+.add-item-ic { font-size: var(--hf-f-lg); line-height: 1; }
+.add-item-label { font-size: var(--hf-f-micro); letter-spacing: 1px; }
 
 .add-pop-enter-active, .add-pop-leave-active { transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1); }
 .add-pop-enter-from, .add-pop-leave-to { opacity: 0; transform: translateY(10px) scale(0.94); }
 
 /* ---- 心流页：极简，收窄房间名 ---- */
-.bar--focus .bar-room { padding: 6px 8px; max-width: 120px; }
-.bar--focus .bar-room-name { font-size: 12px; }
+.bar--focus .bar-room { padding: var(--hf-s-xs) var(--hf-s-sm); max-width: 120px; }
+.bar--focus .bar-room-name { font-size: var(--hf-f-xs); }
 
 /* ---- 平板/移动：隐藏画布控制，房间名收窄 ---- */
 @media (max-width: 1023px) {
   .bar-canvas-controls { display: none; }
   .bar-room { max-width: 96px; }
-  .bar-room-name { font-size: 12px; }
+  .bar-room-name { font-size: var(--hf-f-xs); }
 }
 
 /* 窄屏（手机 <640）：统一 44px 触屏命中区 + safe-area 贴角，两浮岛贴边角避免相撞 */
@@ -717,8 +717,8 @@ onUnmounted(() => document.removeEventListener('click', onDocClick, true))
      min-width/min-height: 36px !important（令牌哲学用 44px，浮岛按钮必须 ≥44 命中区） */
   .bar-btn { min-width: var(--tap-target, 44px) !important; min-height: var(--tap-target, 44px) !important; }
   .bar-nav-cluster .bar-btn { min-width: var(--tap-target, 44px) !important; min-height: var(--tap-target, 44px) !important; }
-  .bar-cluster { padding: 7px 8px; gap: 2px; }
-  .bar-room { padding: 5px 6px; max-width: 72px; }
+  .bar-cluster { padding: var(--hf-s-sm) var(--hf-s-sm); gap: var(--hf-s-xxs); }
+  .bar-room { padding: var(--hf-s-xs) var(--hf-s-xs); max-width: 72px; }
   /* P2 修复：拖拽手柄与房间钮在移动端也撑到 44px 触控区（原 16px/31px 偏小，低于 36 好标准）；
      与 P0 的 .bar-btn 44px 一致，靠 --tap-target 令牌驱动。 */
   .bar-grip { min-width: var(--tap-target, 44px) !important; min-height: var(--tap-target, 44px) !important; }

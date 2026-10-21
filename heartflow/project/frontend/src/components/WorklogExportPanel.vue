@@ -219,9 +219,9 @@ async function doReportCopy() {
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding: 18px;
-  border-radius: 18px;
+  gap: var(--hf-s-md);
+  padding: var(--hf-s-lg);
+  border-radius: var(--hf-r-lg);
   background: rgba(14, 16, 24, 0.42);
   border: 1px solid rgba(255, 255, 255, 0.06);
   backdrop-filter: blur(10px);
@@ -230,30 +230,30 @@ async function doReportCopy() {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 .we-panel-title {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-weight: 600;
   letter-spacing: 1px;
   color: rgba(240, 242, 255, 0.92);
 }
 .we-panel-sub {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   letter-spacing: 1px;
   color: var(--text-low);
 }
 .we-block {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 12px;
-  border-radius: 12px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.05);
 }
 .we-block-label {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   font-weight: 600;
   letter-spacing: 1px;
   color: var(--text-medium);
@@ -261,51 +261,51 @@ async function doReportCopy() {
 .we-stats {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .we-stat {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2px;
-  padding: 8px 4px;
-  border-radius: 10px;
+  gap: var(--hf-s-xxs);
+  padding: var(--hf-s-sm) var(--hf-s-xs);
+  border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.03);
 }
 .we-stat-num {
-  font-size: 18px;
+  font-size: var(--hf-f-lg);
   font-weight: 600;
   color: rgba(240, 242, 255, 0.92);
 }
 .we-stat-label {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: var(--text-low);
 }
 .we-row {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--hf-s-xs);
   flex-wrap: wrap;
 }
 .we-select {
-  padding: 6px 8px;
+  padding: var(--hf-s-xs) var(--hf-s-sm);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   background: rgba(255, 255, 255, 0.04);
   color: rgba(240, 242, 255, 0.85);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   outline: none;
 }
 .we-input {
   flex: 1;
   min-width: 0;
-  padding: 6px 8px;
+  padding: var(--hf-s-xs) var(--hf-s-sm);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   background: rgba(255, 255, 255, 0.04);
   color: rgba(240, 242, 255, 0.85);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   outline: none;
 }
@@ -313,23 +313,23 @@ async function doReportCopy() {
   flex: 0 0 130px;
 }
 .we-sep {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-low);
 }
 .we-check {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  font-size: 11px;
+  gap: var(--hf-s-xs);
+  font-size: var(--hf-f-xs);
   color: var(--text-medium);
 }
 .we-btn {
-  padding: 7px 12px;
-  border-radius: 8px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(255, 255, 255, 0.1);
   background: rgba(255, 255, 255, 0.05);
   color: rgba(240, 242, 255, 0.8);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
 }
@@ -340,17 +340,17 @@ async function doReportCopy() {
 }
 .we-result {
   margin: 0;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-medium);
 }
 .we-preview {
   margin: 0;
   max-height: 220px;
   overflow: auto;
-  padding: 10px;
-  border-radius: 8px;
+  padding: var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
   background: rgba(0, 0, 0, 0.25);
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   line-height: 1.5;
   color: rgba(240, 242, 255, 0.6);
   white-space: pre-wrap;

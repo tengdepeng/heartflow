@@ -63,9 +63,9 @@ function commit() {
 <style scoped>
 .qc {
   position: relative;
-  margin-bottom: 16px;
-  padding: 12px;
-  border-radius: 12px;
+  margin-bottom: var(--hf-s-lg);
+  padding: var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: var(--card-bg);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
 }
@@ -78,7 +78,7 @@ function commit() {
   background: transparent;
   color: var(--text-high);
   font-family: inherit;
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   line-height: 1.6;
 }
 
@@ -90,38 +90,38 @@ function commit() {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  margin-top: 8px;
+  gap: var(--hf-s-sm);
+  margin-top: var(--hf-s-sm);
 }
 
 .qc-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px;
+  gap: var(--hf-s-xs);
   flex: 1;
   min-height: 20px;
 }
 
 .qc-tag {
-  font-size: 11px;
-  padding: 1px 8px;
-  border-radius: 10px;
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-md);
   background: rgba(var(--accent-rgb), 0.12);
   color: var(--accent);
 }
 
 .qc-hint {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-faint);
 }
 
 .qc-btn {
-  padding: 5px 16px;
-  border-radius: 8px;
+  padding: var(--hf-s-xs) var(--hf-s-lg);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.2);
   background: rgba(var(--accent-rgb), 0.1);
   color: var(--accent);
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
   transition: all 0.2s;
@@ -144,11 +144,11 @@ function commit() {
   position: absolute;
   right: 12px;
   bottom: -8px;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--accent);
   background: var(--card-bg);
-  padding: 1px 8px;
-  border-radius: 8px;
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.2);
 }
 

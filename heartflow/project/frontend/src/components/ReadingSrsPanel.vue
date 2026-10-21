@@ -89,56 +89,56 @@ function barHeight(count: number): string {
 
 <style scoped>
 .srs-panel {
-  margin-top: 18px;
-  padding-top: 14px;
+  margin-top: var(--hf-s-lg);
+  padding-top: var(--hf-s-md);
   border-top: 1px dashed rgba(255, 255, 255, 0.12);
 }
 .srs-hint {
-  margin: 4px 0 12px;
-  font-size: 12px;
+  margin: var(--hf-s-xs) 0 var(--hf-s-md);
+  font-size: var(--hf-f-xs);
   opacity: 0.62;
   line-height: 1.5;
 }
 .srs-stats {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
-  margin-bottom: 16px;
+  gap: var(--hf-s-md);
+  margin-bottom: var(--hf-s-lg);
 }
 .srs-stat {
   flex: 1;
   min-width: 64px;
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 12px;
-  padding: 10px;
+  border-radius: var(--hf-r-md);
+  padding: var(--hf-s-sm);
   text-align: center;
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--hf-s-xxs);
 }
 .srs-num {
-  font-size: 18px;
+  font-size: var(--hf-f-lg);
   font-weight: 700;
   color: #6b9fc4;
 }
 .srs-label {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   opacity: 0.6;
 }
 .srs-curve {
-  margin-bottom: 16px;
+  margin-bottom: var(--hf-s-lg);
 }
 .srs-curve-label {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   opacity: 0.6;
 }
 .srs-curve-bars {
   display: flex;
   align-items: flex-end;
-  gap: 6px;
+  gap: var(--hf-s-xs);
   height: 70px;
-  margin-top: 6px;
+  margin-top: var(--hf-s-xs);
 }
 .srs-curve-col {
   flex: 1;
@@ -147,67 +147,67 @@ function barHeight(count: number): string {
   align-items: center;
   height: 100%;
   justify-content: flex-end;
-  gap: 4px;
+  gap: var(--hf-s-xs);
 }
 .srs-curve-bar {
   width: 70%;
   min-height: 3px;
-  border-radius: 4px 4px 0 0;
+  border-radius: var(--hf-r-xs) var(--hf-r-xs) 0 0;
   background: linear-gradient(180deg, #5ab8a0, #6b9fc4);
 }
 .srs-curve-x {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   opacity: 0.5;
 }
 .srs-queue {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  margin-bottom: 16px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-lg);
 }
 .srs-item {
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 12px;
-  padding: 12px 14px;
+  border-radius: var(--hf-r-md);
+  padding: var(--hf-s-md) var(--hf-s-md);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: var(--hf-s-md);
   flex-wrap: wrap;
 }
 .srs-item-main {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--hf-s-sm);
   flex-wrap: wrap;
 }
 .srs-item-title {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-weight: 600;
 }
 .srs-badge {
-  font-size: 10px;
-  padding: 1px 7px;
-  border-radius: 999px;
+  font-size: var(--hf-f-micro);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
 }
 .srs-badge-forget {
   background: rgba(239, 68, 68, 0.18);
   color: #ff9a9a;
 }
 .srs-item-meta {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   opacity: 0.6;
 }
 .srs-item-actions {
   display: flex;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 .srs-grade-btn {
-  padding: 5px 12px;
-  border-radius: 8px;
+  padding: var(--hf-s-xs) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
   border: none;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   cursor: pointer;
   color: #fff;
 }
@@ -216,33 +216,33 @@ function barHeight(count: number): string {
 .srs-grade-btn.g-forget { background: rgba(239, 68, 68, 0.28); }
 .srs-grade-btn:hover { filter: brightness(1.2); }
 .srs-empty {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   opacity: 0.55;
-  padding: 14px;
+  padding: var(--hf-s-md);
   text-align: center;
   border: 1px dashed rgba(255, 255, 255, 0.12);
-  border-radius: 12px;
+  border-radius: var(--hf-r-md);
 }
 .srs-enroll {
   display: flex;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .srs-input {
   flex: 1;
-  padding: 8px 10px;
-  border-radius: 8px;
+  padding: var(--hf-s-sm) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(255, 255, 255, 0.12);
   background: rgba(255, 255, 255, 0.05);
   color: inherit;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
 }
 .srs-btn {
-  padding: 8px 14px;
-  border-radius: 8px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
   border: none;
   background: rgba(107, 159, 196, 0.2);
   color: #cfe0ff;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   cursor: pointer;
 }
 .srs-btn:hover { background: rgba(107, 159, 196, 0.32); }

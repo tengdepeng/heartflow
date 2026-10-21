@@ -147,10 +147,10 @@ function pathTargetLabel(t: string): string {
   --bbp-acc: #c4a0b8;
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding: 18px;
+  gap: var(--hf-s-md);
+  padding: var(--hf-s-lg);
   border: 1px solid var(--bbp-line);
-  border-radius: 16px;
+  border-radius: var(--hf-r-lg);
   background: linear-gradient(160deg, rgba(196, 160, 184, 0.09), rgba(255, 255, 255, 0.02));
 }
 
@@ -158,19 +158,19 @@ function pathTargetLabel(t: string): string {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 
 .bbp-title {
-  font-size: 16px;
+  font-size: var(--hf-f-md);
   font-weight: 700;
   letter-spacing: 0.02em;
 }
 
 .bbp-badge {
-  padding: 3px 10px;
-  border-radius: 999px;
-  font-size: 12px;
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
+  font-size: var(--hf-f-xs);
   background: rgba(196, 160, 184, 0.18);
   color: var(--bbp-acc);
 }
@@ -178,15 +178,15 @@ function pathTargetLabel(t: string): string {
 .bbp-card {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 12px 14px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-md) var(--hf-s-md);
   border: 1px solid var(--bbp-line);
-  border-radius: 12px;
+  border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.03);
 }
 
 .bbp-card-t {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-weight: 700;
   opacity: 0.9;
 }
@@ -194,40 +194,40 @@ function pathTargetLabel(t: string): string {
 .bbp-health-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .bbp-hstat {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2px;
-  padding: 8px 4px;
-  border-radius: 10px;
+  gap: var(--hf-s-xxs);
+  padding: var(--hf-s-sm) var(--hf-s-xs);
+  border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.04);
 }
 
 .bbp-hstat b {
-  font-size: 18px;
+  font-size: var(--hf-f-lg);
 }
 
 .bbp-hstat span {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--bbp-mut);
 }
 
 .bbp-hline {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--bbp-mut);
 }
 
 .bbp-hsug {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--hf-s-xs);
   margin: 0;
-  padding-left: 16px;
-  font-size: 12px;
+  padding-left: var(--hf-s-lg);
+  font-size: var(--hf-f-xs);
   color: var(--bbp-mut);
 }
 
@@ -235,12 +235,12 @@ function pathTargetLabel(t: string): string {
 .bbp-radar-row {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 
 .bbp-skill-icon {
   flex: none;
-  font-size: 16px;
+  font-size: var(--hf-icon-sm);
 }
 
 .bbp-skill-body {
@@ -248,30 +248,30 @@ function pathTargetLabel(t: string): string {
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  padding-right: 34px;
+  gap: var(--hf-s-xs);
+  padding-right: var(--hf-s-3xl);
 }
 
 .bbp-skill-top {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .bbp-skill-top strong {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
 }
 
 .bbp-skill-meta {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--bbp-mut);
 }
 
 .bbp-skill-bar,
 .bbp-radar-bar {
   height: 6px;
-  border-radius: 3px;
+  border-radius: var(--hf-r-hair);
   background: rgba(255, 255, 255, 0.08);
   overflow: hidden;
 }
@@ -279,7 +279,7 @@ function pathTargetLabel(t: string): string {
 .bbp-skill-seg,
 .bbp-radar-seg {
   height: 100%;
-  border-radius: 3px;
+  border-radius: var(--hf-r-hair);
   background: linear-gradient(90deg, #c4a0b8, #e8c060);
 }
 
@@ -289,7 +289,7 @@ function pathTargetLabel(t: string): string {
   right: 0;
   top: 50%;
   transform: translateY(-50%);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--bbp-mut);
 }
 
@@ -300,7 +300,7 @@ function pathTargetLabel(t: string): string {
 .bbp-radar-row .bbp-radar-label {
   flex: none;
   width: 56px;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
 }
 
 .bbp-radar-row .bbp-radar-bar {
@@ -320,8 +320,8 @@ function pathTargetLabel(t: string): string {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  font-size: 12px;
+  gap: var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
 }
 
 .bbp-trend-date,
@@ -367,23 +367,23 @@ function pathTargetLabel(t: string): string {
 }
 
 .bbp-path-progress {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--bbp-acc);
 }
 
 .bbp-rec {
   display: flex;
-  gap: 10px;
-  padding: 8px 0;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-sm) 0;
   border-top: 1px solid var(--bbp-line);
 }
 
 .bbp-rec-prio {
   flex: none;
   align-self: flex-start;
-  padding: 2px 8px;
-  border-radius: 999px;
-  font-size: 11px;
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
+  font-size: var(--hf-f-xs);
 }
 
 .bbp-rec-prio--high { background: rgba(196, 106, 90, 0.2); color: #c46a5a; }
@@ -393,16 +393,16 @@ function pathTargetLabel(t: string): string {
 .bbp-rec-body {
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: var(--hf-s-xxs);
 }
 
 .bbp-rec-body strong {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
 }
 
 .bbp-rec-desc,
 .bbp-rec-benefit {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--bbp-mut);
 }
 </style>

@@ -68,10 +68,10 @@ function onClose(e: MouseEvent) {
 .hf-badge {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  padding: 3px 10px;
+  gap: var(--hf-s-xs);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
   font-family: var(--font-body-zh);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-weight: 500;
   line-height: 1.4;
   cursor: pointer;
@@ -86,11 +86,11 @@ function onClose(e: MouseEvent) {
 }
 
 /* 变体形状 */
-.hf-badge--pill { border-radius: 999px; }
-.hf-badge--square { border-radius: var(--radius-md, 10px); padding: 4px 10px; }
+.hf-badge--pill { border-radius: var(--hf-r-pill); }
+.hf-badge--square { border-radius: var(--radius-md, 10px); padding: var(--hf-s-xs) var(--hf-s-sm); }
 .hf-badge--dot {
-  padding: 3px 10px 3px 6px;
-  gap: 6px;
+  padding: var(--hf-s-xxs) var(--hf-s-sm) var(--hf-s-xxs) var(--hf-s-xs);
+  gap: var(--hf-s-xs);
 }
 .hf-badge--dot::before {
   content: '';
@@ -209,12 +209,12 @@ function onClose(e: MouseEvent) {
   width: 14px;
   height: 14px;
   padding: 0;
-  margin-left: 2px;
+  margin-left: var(--hf-s-xxs);
   border: none;
   border-radius: 50%;
   background: transparent;
   color: inherit;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   line-height: 1;
   cursor: pointer;
   opacity: 0.6;

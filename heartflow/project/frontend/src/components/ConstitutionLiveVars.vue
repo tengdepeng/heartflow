@@ -78,9 +78,9 @@ watch(
 
 <style scoped>
 .live-vars-panel {
-  margin: 28px 0;
-  padding: 22px 24px;
-  border-radius: 14px;
+  margin: var(--hf-s-2xl) 0;
+  padding: var(--hf-s-xl) var(--hf-s-2xl);
+  border-radius: var(--hf-r-lg);
   background: linear-gradient(
     180deg,
     rgba(var(--accent-rgb, 212, 165, 116), 0.06),
@@ -94,34 +94,34 @@ watch(
 .lv-header {
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin-bottom: 18px;
+  gap: var(--hf-s-md);
+  margin-bottom: var(--hf-s-lg);
 }
 .lv-icon {
-  font-size: 20px;
+  font-size: var(--hf-icon-md);
   filter: drop-shadow(0 0 8px rgba(var(--accent-rgb, 212, 165, 116), 0.5));
 }
 .lv-title {
   margin: 0;
-  font-size: 17px;
+  font-size: var(--hf-f-md);
   font-weight: 600;
   color: var(--accent, #d4a574);
   letter-spacing: 0.04em;
 }
 .lv-sub {
   display: block;
-  margin-top: 2px;
-  font-size: 12px;
+  margin-top: var(--hf-s-xxs);
+  font-size: var(--hf-f-xs);
   color: var(--text-muted-alt, #8a8a8a);
 }
 .lv-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-  gap: 12px;
+  gap: var(--hf-s-md);
 }
 .lv-item {
-  padding: 14px 14px 12px;
-  border-radius: 10px;
+  padding: var(--hf-s-md) var(--hf-s-md) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(var(--accent-rgb, 212, 165, 116), 0.04);
   border: 1px solid rgba(var(--accent-rgb, 212, 165, 116), 0.16);
   transition:
@@ -135,21 +135,21 @@ watch(
 .lv-item-head {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  margin-bottom: 8px;
+  gap: var(--hf-s-xs);
+  margin-bottom: var(--hf-s-sm);
 }
 .lv-label {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: var(--text, #e8e0d4);
   font-weight: 500;
 }
 .lv-var {
-  font-size: 10.5px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb, 212, 165, 116), 0.7);
   font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
 }
 .lv-value {
-  font-size: 26px;
+  font-size: var(--hf-f-2xl);
   font-weight: 700;
   color: var(--accent, #d4a574);
   line-height: 1.1;
@@ -157,8 +157,8 @@ watch(
   text-shadow: 0 0 14px rgba(var(--accent-rgb, 212, 165, 116), 0.35);
 }
 .lv-desc {
-  margin-top: 6px;
-  font-size: 11px;
+  margin-top: var(--hf-s-xs);
+  font-size: var(--hf-f-xs);
   color: var(--text-muted-alt, #8a8a8a);
   line-height: 1.4;
 }

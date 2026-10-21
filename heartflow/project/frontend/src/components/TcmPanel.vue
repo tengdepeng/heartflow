@@ -216,82 +216,82 @@ function fmtHour(h: number): string {
 
 <style scoped>
 .tcp-panel {
-  margin-top: 18px;
-  padding: 14px 16px;
-  border-radius: 12px;
+  margin-top: var(--hf-s-lg);
+  padding: var(--hf-s-md) var(--hf-s-lg);
+  border-radius: var(--hf-r-md);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
   background: rgba(var(--bg-card-rgb), 0.45);
 }
 
 .tcp-header {
-  margin-bottom: 10px;
+  margin-bottom: var(--hf-s-sm);
 }
 
 .tcp-title {
   margin: 0;
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-weight: 500;
   color: var(--accent);
   letter-spacing: 1px;
 }
 
 .tcp-subtitle {
-  margin: 2px 0 0;
-  font-size: 11px;
+  margin: var(--hf-s-xxs) 0 0;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--text-primary-rgb), 0.45);
 }
 
 .tcp-block-label {
   display: block;
-  margin-bottom: 6px;
-  font-size: 12px;
+  margin-bottom: var(--hf-s-xs);
+  font-size: var(--hf-f-xs);
   color: rgba(var(--text-primary-rgb), 0.5);
 }
 
 .tcp-clock {
-  margin-bottom: 12px;
+  margin-bottom: var(--hf-s-md);
 }
 
 .tcp-clock-active {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px 12px;
-  border-radius: 8px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
   background: rgba(138, 154, 122, 0.12);
   border: 1px solid rgba(138, 154, 122, 0.25);
-  margin-bottom: 8px;
+  margin-bottom: var(--hf-s-sm);
 }
 
 .tcp-clock-period {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-weight: 600;
   color: #8a9a7a;
 }
 
 .tcp-clock-meridian {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: rgba(var(--text-primary-rgb), 0.85);
 }
 
 .tcp-clock-hours {
   margin-left: auto;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--text-primary-rgb), 0.45);
 }
 
 .tcp-clock-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px;
+  gap: var(--hf-s-xs);
 }
 
 .tcp-clock-slot {
-  padding: 3px 8px;
-  border-radius: 6px;
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-xs);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
   background: rgba(var(--bg-card-rgb), 0.4);
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--text-primary-rgb), 0.55);
 }
 
@@ -303,16 +303,16 @@ function fmtHour(h: number): string {
 }
 
 .tcp-insights {
-  margin-bottom: 12px;
-  padding: 10px 12px;
-  border-radius: 8px;
+  margin-bottom: var(--hf-s-md);
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
   background: rgba(217, 164, 65, 0.06);
   border: 1px solid rgba(217, 164, 65, 0.18);
 }
 
 .tcp-insight-line {
-  margin: 0 0 4px;
-  font-size: 12px;
+  margin: 0 0 var(--hf-s-xs);
+  font-size: var(--hf-f-xs);
   line-height: 1.7;
   color: rgba(var(--text-primary-rgb), 0.65);
 }
@@ -322,73 +322,73 @@ function fmtHour(h: number): string {
 }
 
 .tcp-meridians {
-  margin-bottom: 12px;
+  margin-bottom: var(--hf-s-md);
 }
 
 .tcp-meridian-list {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--hf-s-xs);
 }
 
 .tcp-meridian {
   border: 1px solid rgba(var(--accent-rgb), 0.12);
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   background: rgba(var(--bg-card-rgb), 0.4);
 }
 
 .tcp-meridian-head {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 7px 10px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-sm) var(--hf-s-sm);
   cursor: pointer;
 }
 
 .tcp-meridian-name {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: rgba(var(--text-primary-rgb), 0.85);
 }
 
 .tcp-meridian-meta {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--text-primary-rgb), 0.4);
 }
 
 .tcp-meridian-toggle {
   margin-left: auto;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--text-primary-rgb), 0.4);
 }
 
 .tcp-meridian-detail {
-  padding: 0 10px 10px;
+  padding: 0 var(--hf-s-sm) var(--hf-s-sm);
   border-top: 1px dashed rgba(var(--accent-rgb), 0.12);
 }
 
 .tcp-meridian-path,
 .tcp-meridian-ind {
-  margin: 8px 0 0;
-  font-size: 12px;
+  margin: var(--hf-s-sm) 0 0;
+  font-size: var(--hf-f-xs);
   line-height: 1.7;
   color: rgba(var(--text-primary-rgb), 0.65);
 }
 
 .tcp-detail-label {
   display: inline-block;
-  margin-right: 6px;
-  font-size: 11px;
+  margin-right: var(--hf-s-xs);
+  font-size: var(--hf-f-xs);
   color: #d9a441;
   letter-spacing: 1px;
 }
 
 .tcp-btn {
-  padding: 6px 12px;
+  padding: var(--hf-s-xs) var(--hf-s-md);
   border: 1px solid rgba(var(--accent-rgb), 0.3);
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   background: rgba(var(--accent-rgb), 0.14);
   color: var(--accent);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
   transition: all 0.2s;
@@ -399,26 +399,26 @@ function fmtHour(h: number): string {
 }
 
 .tcp-btn-mini {
-  padding: 4px 10px;
-  font-size: 11px;
-  margin-top: 8px;
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
+  margin-top: var(--hf-s-sm);
 }
 
 .tcp-search {
-  margin-bottom: 12px;
+  margin-bottom: var(--hf-s-md);
 }
 
 .tcp-input {
   width: 100%;
   box-sizing: border-box;
-  padding: 7px 10px;
+  padding: var(--hf-s-sm) var(--hf-s-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.16);
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   background: rgba(var(--bg-card-rgb), 0.6);
   color: rgba(var(--text-primary-rgb), 0.85);
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-family: inherit;
-  margin-bottom: 8px;
+  margin-bottom: var(--hf-s-sm);
 }
 
 .tcp-input:focus {
@@ -429,7 +429,7 @@ function fmtHour(h: number): string {
 .tcp-results {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--hf-s-xs);
   max-height: 220px;
   overflow-y: auto;
 }
@@ -437,13 +437,13 @@ function fmtHour(h: number): string {
 .tcp-result {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 7px 10px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-sm) var(--hf-s-sm);
   border: 1px solid transparent;
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   background: transparent;
   color: rgba(var(--text-primary-rgb), 0.7);
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-family: inherit;
   text-align: left;
   cursor: pointer;
@@ -464,13 +464,13 @@ function fmtHour(h: number): string {
 }
 
 .tcp-result-meta {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--text-primary-rgb), 0.4);
 }
 
 .tcp-result-fav {
   margin-left: auto;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--text-primary-rgb), 0.35);
 }
 
@@ -479,15 +479,15 @@ function fmtHour(h: number): string {
 }
 
 .tcp-hint {
-  margin: 6px 0 0;
-  font-size: 12px;
+  margin: var(--hf-s-xs) 0 0;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--text-primary-rgb), 0.4);
 }
 
 .tcp-detail {
-  margin-bottom: 12px;
-  padding: 12px 14px;
-  border-radius: 10px;
+  margin-bottom: var(--hf-s-md);
+  padding: var(--hf-s-md) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(var(--accent-rgb), 0.05);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
 }
@@ -496,35 +496,35 @@ function fmtHour(h: number): string {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 8px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-sm);
 }
 
 .tcp-detail-id {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--hf-s-xxs);
 }
 
 .tcp-detail-name {
-  font-size: 15px;
+  font-size: var(--hf-f-base);
   font-weight: 600;
   color: rgba(var(--text-primary-rgb), 0.9);
 }
 
 .tcp-detail-meta {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--text-primary-rgb), 0.45);
 }
 
 .tcp-fav {
   flex-shrink: 0;
-  padding: 4px 10px;
+  padding: var(--hf-s-xs) var(--hf-s-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.18);
-  border-radius: 999px;
+  border-radius: var(--hf-r-pill);
   background: transparent;
   color: rgba(var(--text-primary-rgb), 0.6);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
   transition: all 0.2s;
@@ -542,8 +542,8 @@ function fmtHour(h: number): string {
 }
 
 .tcp-detail-item {
-  margin: 0 0 8px;
-  font-size: 12px;
+  margin: 0 0 var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
   line-height: 1.7;
   color: rgba(var(--text-primary-rgb), 0.65);
 }
@@ -553,77 +553,77 @@ function fmtHour(h: number): string {
 }
 
 .tcp-favs {
-  margin-bottom: 12px;
+  margin-bottom: var(--hf-s-md);
 }
 
 .tcp-fav-list {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--hf-s-xs);
 }
 
 .tcp-excerpts {
-  margin-bottom: 12px;
+  margin-bottom: var(--hf-s-md);
 }
 
 .tcp-excerpt {
-  padding: 10px 12px;
-  border-radius: 8px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
   background: rgba(var(--bg-card-rgb), 0.4);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
-  margin-bottom: 6px;
+  margin-bottom: var(--hf-s-xs);
 }
 
 .tcp-excerpt-head {
-  margin: 0 0 6px;
-  font-size: 12px;
+  margin: 0 0 var(--hf-s-xs);
+  font-size: var(--hf-f-xs);
   font-weight: 600;
   color: #d9a441;
 }
 
 .tcp-excerpt-original {
-  margin: 0 0 4px;
-  font-size: 12px;
+  margin: 0 0 var(--hf-s-xs);
+  font-size: var(--hf-f-xs);
   line-height: 1.7;
   color: rgba(var(--text-primary-rgb), 0.75);
 }
 
 .tcp-excerpt-vernacular {
   margin: 0;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   line-height: 1.7;
   color: rgba(var(--text-primary-rgb), 0.5);
 }
 
 .tcp-songs {
-  margin-bottom: 4px;
+  margin-bottom: var(--hf-s-xs);
 }
 
 .tcp-song {
-  padding: 10px 12px;
-  border-radius: 8px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
   background: rgba(138, 154, 122, 0.08);
   border: 1px solid rgba(138, 154, 122, 0.18);
-  margin-bottom: 6px;
+  margin-bottom: var(--hf-s-xs);
 }
 
 .tcp-song-title {
-  margin: 0 0 4px;
-  font-size: 12px;
+  margin: 0 0 var(--hf-s-xs);
+  font-size: var(--hf-f-xs);
   font-weight: 600;
   color: #8a9a7a;
 }
 
 .tcp-song-content {
-  margin: 0 0 4px;
-  font-size: 13px;
+  margin: 0 0 var(--hf-s-xs);
+  font-size: var(--hf-f-sm);
   line-height: 1.7;
   color: rgba(var(--text-primary-rgb), 0.8);
 }
 
 .tcp-song-note {
   margin: 0;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   line-height: 1.6;
   color: rgba(var(--text-primary-rgb), 0.45);
 }

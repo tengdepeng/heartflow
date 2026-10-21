@@ -410,7 +410,7 @@ const {
   min-height: 100%;
   display: flex;
   flex-direction: column;
-  gap: 36px;
+  gap: var(--hf-s-3xl);
   --accent: #a07c8c;
   --accent-rgb: 160, 124, 140;
   --text-primary: var(--text-primary);
@@ -526,9 +526,9 @@ const {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  margin-bottom: 16px;
-  font-size: 12px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-lg);
+  font-size: var(--hf-f-xs);
 }
 
 .bc-link {
@@ -545,7 +545,7 @@ const {
 .bc-sep {
   color: var(--text-secondary);
   opacity: 0.3;
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
 }
 
 .bc-current {
@@ -556,10 +556,10 @@ const {
 
 /* ---- 通用 section ---- */
 .section-label {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-weight: 500;
   color: var(--text-secondary);
-  margin: 0 0 16px;
+  margin: 0 0 var(--hf-s-lg);
   letter-spacing: 0.5px;
 }
 
@@ -573,7 +573,7 @@ const {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 16px;
+  margin-bottom: var(--hf-s-lg);
 }
 
 .bag-section-header .section-label {
@@ -584,20 +584,20 @@ const {
 .bag-overview {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
+  gap: var(--hf-s-md);
 }
 
 .bag-overview-stat {
   min-height: 90px;
-  padding: 18px;
-  border-radius: 16px;
+  padding: var(--hf-s-lg);
+  border-radius: var(--hf-r-lg);
   background: var(--card-bg);
   border: 1px solid var(--card-border);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: var(--hf-s-sm);
   transition: all var(--transition);
 }
 
@@ -607,20 +607,20 @@ const {
 }
 
 .bos-value {
-  font-size: 28px;
+  font-size: var(--hf-f-3xl);
   font-weight: 500;
   color: var(--text-primary);
   line-height: 1;
 }
 
 .bos-unit {
-  font-size: 16px;
+  font-size: var(--hf-f-md);
   font-weight: 400;
   color: var(--text-secondary);
 }
 
 .bos-label {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
   letter-spacing: 0.5px;
 }
@@ -629,9 +629,9 @@ const {
 .bag-search {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 10px 14px;
-  border-radius: 12px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: var(--card-bg);
   border: 1px solid var(--card-border);
   transition: all var(--transition);
@@ -643,7 +643,7 @@ const {
 }
 
 .bag-search-icon {
-  font-size: 14px;
+  font-size: var(--hf-icon-micro);
   opacity: 0.4;
   flex-shrink: 0;
 }
@@ -653,7 +653,7 @@ const {
   background: none;
   border: none;
   outline: none;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: var(--text-primary);
   font-family: inherit;
   letter-spacing: 0.3px;
@@ -673,13 +673,13 @@ const {
   background: none;
   border: none;
   color: var(--text-secondary);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   cursor: pointer;
-  padding: 2px 6px;
-  border-radius: 4px;
+  padding: var(--hf-s-xxs) var(--hf-s-xs);
+  border-radius: var(--hf-r-xs);
   transition: all var(--transition);
 
-  min-height: 26px;
+  min-height: var(--hf-ctrl-mini);
 }
 
 .bag-search-clear:hover {
@@ -691,17 +691,17 @@ const {
 .bag-categories-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
+  gap: var(--hf-s-md);
 }
 
 .bag-category-card {
-  padding: 20px 16px;
-  border-radius: 16px;
+  padding: var(--hf-s-xl) var(--hf-s-lg);
+  border-radius: var(--hf-r-lg);
   background: var(--card-bg);
   border: 1px solid var(--card-border);
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--hf-s-md);
   transition: all var(--transition);
   position: relative;
   overflow: hidden;
@@ -732,17 +732,17 @@ const {
 .bcc-header {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 
 .bcc-icon {
-  font-size: 24px;
+  font-size: var(--hf-icon-lg);
   line-height: 1;
   flex-shrink: 0;
 }
 
 .bcc-name {
-  font-size: 15px;
+  font-size: var(--hf-f-base);
   font-weight: 500;
   color: var(--text-primary);
   letter-spacing: 0.5px;
@@ -752,20 +752,20 @@ const {
 .bcc-proficiency {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--hf-s-sm);
   cursor: pointer;
 }
 
 .bcc-proficiency:focus-visible {
   outline: 2px solid rgba(160, 124, 140, 0.6);
   outline-offset: 2px;
-  border-radius: 4px;
+  border-radius: var(--hf-r-xs);
 }
 
 .bcc-progress-track {
   flex: 1;
   height: 6px;
-  border-radius: 3px;
+  border-radius: var(--hf-r-hair);
   background: rgba(var(--text-primary-rgb), 0.08);
   overflow: hidden;
   position: relative;
@@ -777,14 +777,14 @@ const {
 
 .bcc-progress-fill {
   height: 100%;
-  border-radius: 3px;
+  border-radius: var(--hf-r-hair);
   background: linear-gradient(90deg, rgba(160, 124, 140, 0.4), var(--accent));
   transition: width 0.6s ease;
   pointer-events: none;
 }
 
 .bcc-progress-label {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-weight: 500;
   color: var(--accent);
   flex-shrink: 0;
@@ -797,16 +797,16 @@ const {
 .bcc-items {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 
 .bcc-tag {
   display: inline-flex;
   align-items: center;
-  gap: 2px;
-  padding: 3px 8px;
-  border-radius: 4px;
-  font-size: 11px;
+  gap: var(--hf-s-xxs);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-xs);
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
   background: rgba(160, 124, 140, 0.08);
   border: 1px solid rgba(160, 124, 140, 0.1);
@@ -814,7 +814,7 @@ const {
   transition: all var(--transition);
   cursor: pointer;
 
-  min-height: 26px;
+  min-height: var(--hf-ctrl-mini);
 }
 
 .bcc-tag:hover {
@@ -828,7 +828,7 @@ const {
 }
 
 .bcc-tag-proficiency {
-  font-size: 9px;
+  font-size: var(--hf-f-micro);
   opacity: 0.5;
   color: var(--accent);
 }
@@ -838,15 +838,15 @@ const {
 .bag-evolution {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .bag-evo-item {
   display: flex;
   align-items: center;
-  gap: 14px;
-  padding: 14px 18px;
-  border-radius: 12px;
+  gap: var(--hf-s-md);
+  padding: var(--hf-s-md) var(--hf-s-lg);
+  border-radius: var(--hf-r-md);
   background: var(--card-bg);
   border: 1px solid var(--card-border);
   transition: all var(--transition);
@@ -872,7 +872,7 @@ const {
 }
 
 .be-icon {
-  font-size: 20px;
+  font-size: var(--hf-icon-md);
   line-height: 1;
   flex-shrink: 0;
   opacity: 0.7;
@@ -882,12 +882,12 @@ const {
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--hf-s-xxs);
   min-width: 0;
 }
 
 .be-title {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-weight: 500;
   color: var(--text-primary);
   letter-spacing: 0.3px;
@@ -897,15 +897,15 @@ const {
 }
 
 .be-date {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
 }
 
 .be-level {
   flex-shrink: 0;
-  padding: 3px 10px;
-  border-radius: 999px;
-  font-size: 11px;
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
+  font-size: var(--hf-f-xs);
   font-weight: 500;
   letter-spacing: 0.3px;
 }
@@ -937,9 +937,9 @@ const {
 /* ---- 添加成长轨迹按钮 ---- */
 .bag-evo-add-btn {
   flex-shrink: 0;
-  padding: 5px 14px;
-  border-radius: 8px;
-  font-size: 12px;
+  padding: var(--hf-s-xs) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
+  font-size: var(--hf-f-xs);
   font-weight: 500;
   color: var(--accent);
   background: rgba(160, 124, 140, 0.1);
@@ -961,16 +961,16 @@ const {
 .bag-footer-nav {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 
 .bag-nav-link {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
-  padding: 16px 12px;
-  border-radius: 14px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-lg) var(--hf-s-md);
+  border-radius: var(--hf-r-lg);
   background: var(--card-bg);
   border: 1px solid var(--card-border);
   text-decoration: none;
@@ -985,7 +985,7 @@ const {
 }
 
 .bnl-icon {
-  font-size: 22px;
+  font-size: var(--hf-icon-md);
   line-height: 1;
   opacity: 0.7;
   transition: opacity var(--transition);
@@ -996,7 +996,7 @@ const {
 }
 
 .bnl-text {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-weight: 500;
   color: var(--text-secondary);
   letter-spacing: 0.3px;
@@ -1037,7 +1037,7 @@ const {
   max-height: 80vh;
   display: flex;
   flex-direction: column;
-  border-radius: 20px;
+  border-radius: var(--hf-r-badge);
   background: rgba(26, 22, 18, 0.95);
   border: 1px solid rgba(160, 124, 140, 0.15);
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
@@ -1057,12 +1057,12 @@ const {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 18px 22px 14px;
+  padding: var(--hf-s-lg) var(--hf-s-xl) var(--hf-s-md);
   border-bottom: 1px solid rgba(160, 124, 140, 0.08);
 }
 
 .bag-modal-title {
-  font-size: 15px;
+  font-size: var(--hf-f-base);
   font-weight: 500;
   color: var(--text-primary);
   letter-spacing: 0.5px;
@@ -1077,9 +1077,9 @@ const {
   justify-content: center;
   background: none;
   border: 1px solid rgba(160, 124, 140, 0.1);
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   color: var(--text-secondary);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   cursor: pointer;
   transition: all var(--transition);
 }
@@ -1093,18 +1093,18 @@ const {
 .bag-modal-body {
   flex: 1;
   overflow-y: auto;
-  padding: 16px 22px;
+  padding: var(--hf-s-lg) var(--hf-s-xl);
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 
 .bag-modal-footer {
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 10px;
-  padding: 14px 22px 18px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-md) var(--hf-s-xl) var(--hf-s-lg);
   border-top: 1px solid rgba(160, 124, 140, 0.08);
 }
 
@@ -1112,9 +1112,9 @@ const {
 .bag-modal-item-row {
   display: flex;
   align-items: flex-start;
-  gap: 8px;
-  padding: 10px 12px;
-  border-radius: 10px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: var(--card-bg);
   border: 1px solid rgba(160, 124, 140, 0.08);
 }
@@ -1123,18 +1123,18 @@ const {
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--hf-s-xs);
   min-width: 0;
 }
 
 .bmir-input {
   width: 100%;
-  padding: 6px 10px;
-  border-radius: 6px;
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  border-radius: var(--hf-r-xs);
   border: 1px solid rgba(160, 124, 140, 0.1);
   background: rgba(6, 4, 5, 0.4);
   color: var(--text-primary);
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-family: inherit;
   outline: none;
   transition: border-color var(--transition);
@@ -1154,11 +1154,11 @@ const {
 .bmir-proficiency {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: var(--hf-s-xs);
 }
 
 .bmir-star {
-  font-size: 16px;
+  font-size: var(--hf-f-md);
   color: rgba(var(--text-primary-rgb), 0.12);
   cursor: pointer;
   transition: all var(--transition);
@@ -1172,7 +1172,7 @@ const {
 .bmir-star:focus-visible {
   outline: 2px solid rgba(160, 124, 140, 0.6);
   outline-offset: 1px;
-  border-radius: 2px;
+  border-radius: var(--hf-r-hair);
 }
 
 .bmir-star--active {
@@ -1181,20 +1181,20 @@ const {
 }
 
 .bmir-star-label {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: var(--text-secondary);
-  margin-left: 4px;
+  margin-left: var(--hf-s-xs);
 }
 
 /* ---- 备注输入 ---- */
 .bmir-note {
   width: 100%;
-  padding: 5px 10px;
-  border-radius: 6px;
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  border-radius: var(--hf-r-xs);
   border: 1px solid rgba(160, 124, 140, 0.08);
   background: rgba(6, 4, 5, 0.3);
   color: var(--text-secondary);
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   outline: none;
   transition: border-color var(--transition);
@@ -1220,12 +1220,12 @@ const {
   justify-content: center;
   background: none;
   border: 1px solid rgba(160, 124, 140, 0.1);
-  border-radius: 6px;
+  border-radius: var(--hf-r-xs);
   color: rgba(var(--text-primary-rgb), 0.25);
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   cursor: pointer;
   transition: all var(--transition);
-  margin-top: 2px;
+  margin-top: var(--hf-s-xxs);
 }
 
 .bmir-remove:hover {
@@ -1237,12 +1237,12 @@ const {
 /* ---- 添加物品按钮 ---- */
 .bag-modal-add-item {
   width: 100%;
-  padding: 10px;
-  border-radius: 10px;
+  padding: var(--hf-s-sm);
+  border-radius: var(--hf-r-md);
   border: 1px dashed rgba(160, 124, 140, 0.15);
   background: rgba(160, 124, 140, 0.04);
   color: var(--text-secondary);
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
   transition: all var(--transition);
@@ -1257,12 +1257,12 @@ const {
 
 /* ---- 模态框按钮 ---- */
 .bag-modal-cancel {
-  padding: 8px 20px;
-  border-radius: 8px;
+  padding: var(--hf-s-sm) var(--hf-s-xl);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(160, 124, 140, 0.1);
   background: rgba(160, 124, 140, 0.06);
   color: var(--text-secondary);
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
   transition: all var(--transition);
@@ -1275,12 +1275,12 @@ const {
 }
 
 .bag-modal-save {
-  padding: 8px 24px;
-  border-radius: 8px;
+  padding: var(--hf-s-sm) var(--hf-s-2xl);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(160, 124, 140, 0.2);
   background: rgba(160, 124, 140, 0.15);
   color: var(--text-primary);
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-weight: 500;
   font-family: inherit;
   cursor: pointer;
@@ -1302,29 +1302,29 @@ const {
 .bag-evo-form {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: var(--hf-s-md);
 }
 
 .bef-field {
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: var(--hf-s-xs);
 }
 
 .bef-label {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
   letter-spacing: 0.3px;
 }
 
 .bef-input {
   width: 100%;
-  padding: 8px 12px;
-  border-radius: 8px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(160, 124, 140, 0.1);
   background: rgba(6, 4, 5, 0.4);
   color: var(--text-primary);
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-family: inherit;
   outline: none;
   transition: border-color var(--transition);
@@ -1353,7 +1353,7 @@ select.bef-input {
 @media (max-width: 860px) {
   .bag-view {
     padding: 0 0 100px;
-    gap: 28px;
+    gap: var(--hf-s-2xl);
   }
 
   /* 分类网格：2列 */
@@ -1364,16 +1364,16 @@ select.bef-input {
   /* 概览：3列保持 */
   .bag-overview {
     grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
+    gap: var(--hf-s-sm);
   }
 
   .bag-overview-stat {
     min-height: 80px;
-    padding: 14px;
+    padding: var(--hf-s-md);
   }
 
   .bos-value {
-    font-size: 22px;
+    font-size: var(--hf-f-xl);
   }
 
   /* 底部导航：2列 */
@@ -1391,12 +1391,12 @@ select.bef-input {
 @media (max-width: 639px) {
   .bag-view {
     padding: 0 0 90px;
-    gap: 24px;
+    gap: var(--hf-s-2xl);
   }
 
   .bag-breadcrumb {
-    font-size: 11px;
-    gap: 6px;
+    font-size: var(--hf-f-xs);
+    gap: var(--hf-s-xs);
     flex-wrap: wrap;
   }
 
@@ -1406,47 +1406,47 @@ select.bef-input {
   }
 
   .bag-category-card {
-    padding: 16px 14px;
+    padding: var(--hf-s-lg) var(--hf-s-md);
   }
 
   .bcc-icon {
-    font-size: 20px;
+    font-size: var(--hf-icon-md);
   }
 
   .bcc-name {
-    font-size: 14px;
+    font-size: var(--hf-f-base);
   }
 
   /* 概览：3列紧凑 */
   .bag-overview {
     grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
+    gap: var(--hf-s-sm);
   }
 
   .bag-overview-stat {
     min-height: 64px;
-    padding: 10px 12px;
-    border-radius: 12px;
-    gap: 4px;
+    padding: var(--hf-s-sm) var(--hf-s-md);
+    border-radius: var(--hf-r-md);
+    gap: var(--hf-s-xs);
   }
 
   .bos-value {
-    font-size: 18px;
+    font-size: var(--hf-f-lg);
   }
 
   .bos-unit {
-    font-size: 13px;
+    font-size: var(--hf-f-sm);
   }
 
   .bos-label {
-    font-size: 10px;
+    font-size: var(--hf-f-micro);
   }
 
   /* 成长轨迹紧凑 */
   .bag-evo-item {
-    padding: 10px 14px;
-    border-radius: 10px;
-    gap: 10px;
+    padding: var(--hf-s-sm) var(--hf-s-md);
+    border-radius: var(--hf-r-md);
+    gap: var(--hf-s-sm);
   }
 
   .bag-evo-item:hover {
@@ -1454,31 +1454,31 @@ select.bef-input {
   }
 
   .be-icon {
-    font-size: 16px;
+    font-size: var(--hf-icon-sm);
   }
 
   .be-title {
-    font-size: 12px;
+    font-size: var(--hf-f-xs);
   }
 
   .be-date {
-    font-size: 10px;
+    font-size: var(--hf-f-micro);
   }
 
   .be-level {
-    font-size: 10px;
-    padding: 2px 8px;
+    font-size: var(--hf-f-micro);
+    padding: var(--hf-s-xxs) var(--hf-s-sm);
   }
 
   /* 底部导航：2列紧凑 */
   .bag-footer-nav {
     grid-template-columns: repeat(2, 1fr);
-    gap: 8px;
+    gap: var(--hf-s-sm);
   }
 
   .bag-nav-link {
-    padding: 12px 10px;
-    border-radius: 12px;
+    padding: var(--hf-s-md) var(--hf-s-sm);
+    border-radius: var(--hf-r-md);
   }
 
   .bag-nav-link:hover {
@@ -1486,11 +1486,11 @@ select.bef-input {
   }
 
   .bnl-icon {
-    font-size: 18px;
+    font-size: var(--hf-icon-sm);
   }
 
   .bnl-text {
-    font-size: 11px;
+    font-size: var(--hf-f-xs);
   }
 
   /* 模态框适应移动端 */
@@ -1498,23 +1498,23 @@ select.bef-input {
     max-width: 100%;
     width: 94%;
     max-height: 85vh;
-    border-radius: 16px;
+    border-radius: var(--hf-r-lg);
   }
 
   .bag-modal-header {
-    padding: 14px 16px 10px;
+    padding: var(--hf-s-md) var(--hf-s-lg) var(--hf-s-sm);
   }
 
   .bag-modal-body {
-    padding: 12px 16px;
+    padding: var(--hf-s-md) var(--hf-s-lg);
   }
 
   .bag-modal-footer {
-    padding: 10px 16px 14px;
+    padding: var(--hf-s-sm) var(--hf-s-lg) var(--hf-s-md);
   }
 
   .bag-modal-item-row {
-    padding: 8px 10px;
+    padding: var(--hf-s-sm) var(--hf-s-sm);
   }
 }
 
@@ -1524,17 +1524,17 @@ select.bef-input {
 .bag-cat-map {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
+  gap: var(--hf-s-md);
 }
 
 .bcm-card {
-  padding: 18px 14px;
-  border-radius: 14px;
+  padding: var(--hf-s-lg) var(--hf-s-md);
+  border-radius: var(--hf-r-lg);
   background: var(--card-bg);
   border: 1px solid var(--card-border);
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--hf-s-sm);
   transition: all var(--transition);
   position: relative;
   overflow: hidden;
@@ -1565,17 +1565,17 @@ select.bef-input {
 .bcm-header {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .bcm-icon {
-  font-size: 20px;
+  font-size: var(--hf-icon-md);
   line-height: 1;
   flex-shrink: 0;
 }
 
 .bcm-label {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-weight: 500;
   color: var(--text-primary);
   letter-spacing: 0.5px;
@@ -1585,7 +1585,7 @@ select.bef-input {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
 }
 
@@ -1601,27 +1601,27 @@ select.bef-input {
 
 .bcm-bar {
   height: 4px;
-  border-radius: 2px;
+  border-radius: var(--hf-r-hair);
   background: rgba(var(--text-primary-rgb), 0.06);
   overflow: hidden;
 }
 
 .bcm-bar-fill {
   height: 100%;
-  border-radius: 2px;
+  border-radius: var(--hf-r-hair);
   transition: width 0.6s ease;
 }
 
 .bcm-growth {
   display: flex;
   align-items: center;
-  gap: 6px;
-  font-size: 11px;
+  gap: var(--hf-s-xs);
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
 }
 
 .bcm-growth-icon {
-  font-size: 14px;
+  font-size: var(--hf-icon-micro);
   line-height: 1;
 }
 

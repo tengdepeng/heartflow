@@ -190,7 +190,7 @@ function recenter(): void {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 
 .pgb-svg {
@@ -236,7 +236,7 @@ function recenter(): void {
 }
 
 .pgb-pin-count {
-  font-size: 7px;
+  font-size: var(--hf-f-micro);
   font-weight: 600;
   text-anchor: middle;
   fill: #3a3018;
@@ -244,7 +244,7 @@ function recenter(): void {
 }
 
 .pgb-pin-name {
-  font-size: 8px;
+  font-size: var(--hf-f-micro);
   text-anchor: middle;
   fill: rgba(220, 228, 240, 0.85);
   pointer-events: none;
@@ -253,21 +253,21 @@ function recenter(): void {
 .pgb-controls {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 
 .pgb-btn {
   border: 1px solid rgba(255, 255, 255, 0.12);
   background: rgba(255, 255, 255, 0.06);
   color: #c7d3e4;
-  border-radius: 8px;
-  padding: 4px 10px;
-  font-size: 12px;
+  border-radius: var(--hf-r-sm);
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
   cursor: pointer;
 }
 
 .pgb-btn--wide {
-  padding: 4px 14px;
+  padding: var(--hf-s-xs) var(--hf-s-md);
 }
 
 .pgb-btn:hover {

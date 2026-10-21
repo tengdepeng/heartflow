@@ -178,7 +178,7 @@ function handleClear() {
 .awl {
   max-width: 640px;
   margin: 0 auto;
-  padding: 40px 32px 80px;
+  padding: var(--hf-s-4xl) var(--hf-s-3xl) 80px;
   min-height: 100%;
   background: transparent;
   position: relative;
@@ -200,21 +200,21 @@ function handleClear() {
 /* ---- Header ---- */
 .awl-header {
   text-align: center;
-  margin-bottom: 28px;
+  margin-bottom: var(--hf-s-2xl);
   position: relative;
   z-index: 1;
 }
 .awl-back-row {
   text-align: left;
-  margin-bottom: 8px;
+  margin-bottom: var(--hf-s-sm);
 }
 .awl-back-btn {
   background: none;
   border: 1px solid rgba(var(--accent-rgb), 0.12);
-  border-radius: 8px;
-  padding: 6px 14px;
+  border-radius: var(--hf-r-sm);
+  padding: var(--hf-s-xs) var(--hf-s-md);
   color: rgba(var(--accent-rgb), 0.55);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
   transition: all 0.2s;
@@ -227,8 +227,8 @@ function handleClear() {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
-  margin-bottom: 12px;
+  gap: var(--hf-s-md);
+  margin-bottom: var(--hf-s-md);
 }
 .orn-line {
   display: inline-block;
@@ -237,18 +237,18 @@ function handleClear() {
   background: linear-gradient(90deg, transparent, var(--accent), transparent);
 }
 .orn-diamond {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   color: var(--accent);
   opacity: 0.7;
 }
 .header-kicker {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   letter-spacing: 3px;
   color: rgba(var(--accent-rgb), 0.5);
-  margin-bottom: 6px;
+  margin-bottom: var(--hf-s-xs);
 }
 .awl-title {
-  font-size: 26px;
+  font-size: var(--hf-f-2xl);
   font-weight: 400;
   letter-spacing: 6px;
   color: var(--accent);
@@ -259,13 +259,13 @@ function handleClear() {
 .awl-section {
   position: relative;
   z-index: 1;
-  margin-bottom: 24px;
+  margin-bottom: var(--hf-s-2xl);
 }
 .section-label {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-weight: 500;
   color: rgba(var(--accent-rgb), 0.55);
-  margin: 0 0 12px;
+  margin: 0 0 var(--hf-s-md);
   letter-spacing: 0.5px;
 }
 
@@ -273,14 +273,14 @@ function handleClear() {
 .awl-summary {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .awl-summary-card {
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 8px 14px;
-  border-radius: 10px;
+  gap: var(--hf-s-xs);
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(var(--accent-rgb), 0.04);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   transition: all 0.2s;
@@ -290,15 +290,15 @@ function handleClear() {
   border-color: rgba(var(--accent-rgb), 0.15);
 }
 .awl-summary-icon {
-  font-size: 16px;
+  font-size: var(--hf-icon-sm);
   line-height: 1;
 }
 .awl-summary-label {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.45);
 }
 .awl-summary-value {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-weight: 500;
   color: var(--accent);
 }
@@ -307,15 +307,15 @@ function handleClear() {
 .awl-filter-bar {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 .awl-filter-btn {
-  padding: 5px 12px;
-  border-radius: 8px;
+  padding: var(--hf-s-xs) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   background: rgba(var(--accent-rgb), 0.03);
   color: rgba(var(--accent-rgb), 0.45);
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
   transition: all 0.2s;
@@ -349,8 +349,8 @@ function handleClear() {
 }
 .awl-timeline-item {
   display: flex;
-  gap: 16px;
-  padding: 10px 0;
+  gap: var(--hf-s-lg);
+  padding: var(--hf-s-sm) 0;
   animation: tl-fade-in 0.4s ease both;
   animation-delay: var(--tl-delay, 0s);
   position: relative;
@@ -388,21 +388,21 @@ function handleClear() {
 .awl-timeline-meta {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin-bottom: 4px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-xs);
 }
 .awl-timeline-type {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   font-weight: 500;
   color: rgba(var(--accent-rgb), 0.5);
   letter-spacing: 0.3px;
 }
 .awl-timeline-time {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: rgba(var(--accent-rgb), 0.25);
 }
 .awl-timeline-detail {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: rgba(240,232,224,0.8);
   line-height: 1.5;
   margin: 0;
@@ -413,12 +413,12 @@ function handleClear() {
 .awl-clear-btn {
   display: block;
   width: 100%;
-  padding: 10px;
-  border-radius: 10px;
+  padding: var(--hf-s-sm);
+  border-radius: var(--hf-r-md);
   border: 1px solid rgba(212,106,106,0.15);
   background: rgba(212,106,106,0.04);
   color: rgba(212,106,106,0.55);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
   transition: all 0.2s;
@@ -435,10 +435,10 @@ function handleClear() {
 
 /* ---- Responsive ---- */
 @media (max-width: 639px) {
-  .awl { padding: 24px 14px 56px; }
-  .awl-title { font-size: 22px; }
-  .awl-filter-bar { gap: 4px; }
-  .awl-filter-btn { font-size: 10px; padding: 4px 10px; }
-  .awl-summary-card { padding: 6px 10px; }
+  .awl { padding: var(--hf-s-2xl) var(--hf-s-md) var(--hf-s-5xl); }
+  .awl-title { font-size: var(--hf-f-xl); }
+  .awl-filter-bar { gap: var(--hf-s-xs); }
+  .awl-filter-btn { font-size: var(--hf-f-micro); padding: var(--hf-s-xs) var(--hf-s-sm); }
+  .awl-summary-card { padding: var(--hf-s-xs) var(--hf-s-sm); }
 }
 </style>

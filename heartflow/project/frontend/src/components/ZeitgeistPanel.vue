@@ -115,39 +115,39 @@ function toggleAutoCollect(e: Event): void {
 .zgp {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  padding: 14px;
+  gap: var(--hf-s-md);
+  padding: var(--hf-s-md);
   border: 1px solid var(--border-color, rgba(255, 255, 255, 0.08));
-  border-radius: 12px;
+  border-radius: var(--hf-r-md);
   background: var(--bg-panel, #1a1612);
 }
 .zgp-head {
   display: flex;
   align-items: baseline;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .zgp-title {
-  font-size: 15px;
+  font-size: var(--hf-f-base);
   font-weight: 600;
   color: var(--text-primary, #e8e0d8);
 }
 .zgp-sub {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
 }
 .zgp-block {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .zgp-block-label {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-weight: 600;
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
 }
 .zgp-now {
   display: flex;
-  gap: 12px;
+  gap: var(--hf-s-md);
   flex-wrap: wrap;
 }
 .zgp-now-item {
@@ -155,38 +155,38 @@ function toggleAutoCollect(e: Event): void {
   min-width: 120px;
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  padding: 10px;
-  border-radius: 8px;
+  gap: var(--hf-s-xxs);
+  padding: var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
   background: var(--bg-panel, #1a1612);
 }
 .zgp-now-big {
-  font-size: 16px;
+  font-size: var(--hf-f-md);
   font-weight: 600;
   color: var(--text-primary, #e8e0d8);
 }
 .zgp-now-meta {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
 }
 .zgp-hint {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
   margin: 0;
 }
 .zgp-ring {
   display: grid;
   grid-template-columns: repeat(6, 1fr);
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 .zgp-ring-item {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2px;
-  padding: 6px 4px;
+  gap: var(--hf-s-xxs);
+  padding: var(--hf-s-xs) var(--hf-s-xs);
   border: 1px solid var(--border-color, rgba(255, 255, 255, 0.08));
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   background: transparent;
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
   cursor: default;
@@ -197,25 +197,25 @@ function toggleAutoCollect(e: Event): void {
   background: rgba(240, 192, 64, 0.08);
 }
 .zgp-ring-branch {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-weight: 600;
 }
 .zgp-ring-alias {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
 }
 .zgp-weather {
   display: flex;
-  gap: 6px;
+  gap: var(--hf-s-xs);
   flex-wrap: wrap;
 }
 .zgp-weather-item {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2px;
-  padding: 6px 8px;
+  gap: var(--hf-s-xxs);
+  padding: var(--hf-s-xs) var(--hf-s-sm);
   border: 1px solid var(--border-color, rgba(255, 255, 255, 0.08));
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   background: transparent;
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
   cursor: pointer;
@@ -226,49 +226,49 @@ function toggleAutoCollect(e: Event): void {
   background: rgba(240, 192, 64, 0.08);
 }
 .zgp-weather-icon {
-  font-size: 16px;
+  font-size: var(--hf-icon-sm);
 }
 .zgp-weather-label {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
 }
 .zgp-collect {
   align-self: flex-start;
-  padding: 6px 14px;
+  padding: var(--hf-s-xs) var(--hf-s-md);
   border: none;
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   background: #f0c040;
   color: #1a1a1a;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-weight: 600;
   cursor: pointer;
 }
 .zgp-last {
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  padding: 8px 10px;
-  border-radius: 8px;
+  gap: var(--hf-s-xxs);
+  padding: var(--hf-s-sm) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
   background: var(--bg-panel, #1a1612);
 }
 .zgp-last-date {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-weight: 600;
   color: var(--text-primary, #e8e0d8);
 }
 .zgp-last-meta {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
 }
 .zgp-empty {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
   margin: 0;
 }
 .zgp-pref {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 13px;
+  gap: var(--hf-s-sm);
+  font-size: var(--hf-f-sm);
   color: var(--text-primary, #e8e0d8);
   cursor: pointer;
 }

@@ -196,64 +196,64 @@ function toggle(e: HanziEntry) {
 </script>
 
 <style scoped>
-.hz-panel { padding: 16px; border-radius: 12px; background: var(--bg-card); border: 1px solid rgba(var(--accent-rgb), 0.08); }
-.hz-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
-.hz-title { font-size: 14px; letter-spacing: 2px; color: rgba(var(--accent-rgb), 0.75); }
-.hz-count { font-size: 11px; opacity: 0.45; }
+.hz-panel { padding: var(--hf-s-lg); border-radius: var(--hf-r-md); background: var(--bg-card); border: 1px solid rgba(var(--accent-rgb), 0.08); }
+.hz-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--hf-s-md); }
+.hz-title { font-size: var(--hf-f-base); letter-spacing: 2px; color: rgba(var(--accent-rgb), 0.75); }
+.hz-count { font-size: var(--hf-f-xs); opacity: 0.45; }
 
-.hz-modes { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
+.hz-modes { display: flex; gap: var(--hf-s-xs); margin-bottom: var(--hf-s-md); flex-wrap: wrap; }
 .hz-mode {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-   padding: 2px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.14); background: transparent; color: inherit; font-size: 12px; cursor: pointer; 
-  min-height: 26px;
+   padding: var(--hf-s-xxs) var(--hf-s-md); border-radius: var(--hf-r-pill); border: 1px solid rgba(255,255,255,0.14); background: transparent; color: inherit; font-size: var(--hf-f-xs); cursor: pointer; 
+  min-height: var(--hf-ctrl-mini);
 }
 .hz-mode.on { background: rgba(var(--accent-rgb), 0.22); border-color: rgba(var(--accent-rgb), 0.5); }
 
-.hz-inputbox { margin-bottom: 12px; }
-.hz-input { width: 100%; padding: 9px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.04); color: inherit; font-size: 13px; }
+.hz-inputbox { margin-bottom: var(--hf-s-md); }
+.hz-input { width: 100%; padding: var(--hf-s-sm) var(--hf-s-md); border-radius: var(--hf-r-md); border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.04); color: inherit; font-size: var(--hf-f-sm); }
 
-.hz-ox { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
-.hz-o { padding: 4px 10px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.1); background: transparent; color: inherit; font-size: 13px; cursor: pointer; }
+.hz-ox { display: flex; flex-wrap: wrap; gap: var(--hf-s-xs); margin-bottom: var(--hf-s-md); }
+.hz-o { padding: var(--hf-s-xs) var(--hf-s-sm); border-radius: var(--hf-r-pill); border: 1px solid rgba(255,255,255,0.1); background: transparent; color: inherit; font-size: var(--hf-f-sm); cursor: pointer; }
 .hz-o.on { background: rgba(var(--accent-rgb), 0.2); border-color: rgba(var(--accent-rgb), 0.5); }
-.hz-o-c { font-size: 10px; opacity: 0.5; margin-left: 3px; }
+.hz-o-c { font-size: var(--hf-f-micro); opacity: 0.5; margin-left: var(--hf-s-xxs); }
 
-.hz-stroke { margin-bottom: 12px; }
-.hz-hist { display: flex; align-items: flex-end; gap: 2px; height: 44px; margin-bottom: 10px; padding: 0 2px; }
-.hz-bar { flex: 1; min-width: 2px; background: rgba(255,255,255,0.12); border-radius: 2px 2px 0 0; transition: background 0.15s ease; }
+.hz-stroke { margin-bottom: var(--hf-s-md); }
+.hz-hist { display: flex; align-items: flex-end; gap: var(--hf-s-xxs); height: 44px; margin-bottom: var(--hf-s-sm); padding: 0 var(--hf-s-xxs); }
+.hz-bar { flex: 1; min-width: 2px; background: rgba(255,255,255,0.12); border-radius: var(--hf-r-hair) var(--hf-r-hair) 0 0; transition: background 0.15s ease; }
 .hz-bar.on { background: rgba(var(--accent-rgb), 0.55); }
-.hz-range { display: flex; align-items: center; gap: 10px; margin: 6px 0; }
-.hz-range-lab { font-size: 12px; opacity: 0.7; min-width: 56px; }
+.hz-range { display: flex; align-items: center; gap: var(--hf-s-sm); margin: var(--hf-s-xs) 0; }
+.hz-range-lab { font-size: var(--hf-f-xs); opacity: 0.7; min-width: 56px; }
 .hz-slider { flex: 1; accent-color: var(--accent, #d4a574); }
-.hz-stroke-count { font-size: 11px; opacity: 0.5; margin: 4px 0 0; }
+.hz-stroke-count { font-size: var(--hf-f-xs); opacity: 0.5; margin: var(--hf-s-xs) 0 0; }
 
-.hz-groups { display: flex; flex-direction: column; gap: 12px; }
-.hz-group-head { display: flex; align-items: baseline; gap: 8px; margin: 0 0 6px; }
-.hz-group-py { font-size: 15px; color: rgba(var(--accent-rgb), 0.95); letter-spacing: 1px; }
-.hz-group-c { font-size: 10px; opacity: 0.5; letter-spacing: 0; }
+.hz-groups { display: flex; flex-direction: column; gap: var(--hf-s-md); }
+.hz-group-head { display: flex; align-items: baseline; gap: var(--hf-s-sm); margin: 0 0 var(--hf-s-xs); }
+.hz-group-py { font-size: var(--hf-f-base); color: rgba(var(--accent-rgb), 0.95); letter-spacing: 1px; }
+.hz-group-c { font-size: var(--hf-f-micro); opacity: 0.5; letter-spacing: 0; }
 /* 拼音组内卡片：按钮态、单行紧凑，聚焦/选中态明确 */
 .hz-card-btn { width: 100%; text-align: left; font: inherit; color: inherit; }
-.hz-card-btn .hz-info { display: flex; flex-direction: column; gap: 1px; }
+.hz-card-btn .hz-info { display: flex; flex-direction: column; gap: var(--hf-s-xxs); }
 .hz-card-btn.on { border-color: rgba(var(--accent-rgb), 0.5); background: rgba(var(--accent-rgb), 0.1); }
 /* 单字组视觉减重，避免前缀查询时一堆单字组刷屏 */
-.hz-card-btn.solo { padding: 6px 10px; }
-.hz-card-btn.solo .hz-char { font-size: 22px; width: 34px; }
+.hz-card-btn.solo { padding: var(--hf-s-xs) var(--hf-s-sm); }
+.hz-card-btn.solo .hz-char { font-size: var(--hf-f-xl); width: 34px; }
 
-.hz-results { display: flex; flex-direction: column; gap: 8px; max-height: 320px; overflow: auto; }
-.hz-card { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.07); background: rgba(255,255,255,0.03); cursor: pointer; }
+.hz-results { display: flex; flex-direction: column; gap: var(--hf-s-sm); max-height: 320px; overflow: auto; }
+.hz-card { display: flex; align-items: center; gap: var(--hf-s-md); padding: var(--hf-s-sm) var(--hf-s-md); border-radius: var(--hf-r-md); border: 1px solid rgba(255,255,255,0.07); background: rgba(255,255,255,0.03); cursor: pointer; }
 .hz-card:hover { background: rgba(var(--accent-rgb), 0.08); }
 .hz-card:active { transform: translateY(1px); }
-.hz-char { font-size: 28px; color: #e8dcc8; width: 44px; text-align: center; flex-shrink: 0; }
-.hz-info { flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.hz-pinyin { font-size: 13px; color: rgba(var(--accent-rgb), 0.85); }
-.hz-meta { font-size: 11px; opacity: 0.5; }
-.hz-meaning { font-size: 12px; opacity: 0.7; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hz-char { font-size: var(--hf-f-3xl); color: #e8dcc8; width: 44px; text-align: center; flex-shrink: 0; }
+.hz-info { flex: 1; display: flex; flex-direction: column; gap: var(--hf-s-xxs); min-width: 0; }
+.hz-pinyin { font-size: var(--hf-f-sm); color: rgba(var(--accent-rgb), 0.85); }
+.hz-meta { font-size: var(--hf-f-xs); opacity: 0.5; }
+.hz-meaning { font-size: var(--hf-f-xs); opacity: 0.7; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .hz-expand { opacity: 0.4; }
-.hz-empty { font-size: 12px; opacity: 0.5; padding: 8px 0; }
+.hz-empty { font-size: var(--hf-f-xs); opacity: 0.5; padding: var(--hf-s-sm) 0; }
 
-.hz-detail { margin-top: 12px; padding: 12px; border-radius: 10px; border: 1px solid rgba(var(--accent-rgb), 0.15); background: rgba(var(--accent-rgb), 0.05); }
-.hz-detail-char { font-size: 34px; color: #e8dcc8; }
-.hz-detail-py { font-size: 14px; color: rgba(var(--accent-rgb), 0.8); margin-left: 8px; }
-.hz-detail-line { margin: 4px 0; font-size: 13px; line-height: 1.8; opacity: 0.8; }
+.hz-detail { margin-top: var(--hf-s-md); padding: var(--hf-s-md); border-radius: var(--hf-r-md); border: 1px solid rgba(var(--accent-rgb), 0.15); background: rgba(var(--accent-rgb), 0.05); }
+.hz-detail-char { font-size: var(--hf-f-4xl); color: #e8dcc8; }
+.hz-detail-py { font-size: var(--hf-f-base); color: rgba(var(--accent-rgb), 0.8); margin-left: var(--hf-s-sm); }
+.hz-detail-line { margin: var(--hf-s-xs) 0; font-size: var(--hf-f-sm); line-height: 1.8; opacity: 0.8; }
 </style>

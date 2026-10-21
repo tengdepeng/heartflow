@@ -154,7 +154,7 @@ function triggerCheckin() {
   background: var(--bg-card, rgba(42, 36, 30, 0.6));
   border: 1px solid var(--border, rgba(var(--accent-rgb), 0.12));
   border-radius: var(--radius-lg, 16px);
-  padding: 20px;
+  padding: var(--hf-s-xl);
   transition: all var(--transition, 0.25s cubic-bezier(0.4, 0, 0.2, 1));
 }
 
@@ -166,27 +166,27 @@ function triggerCheckin() {
 .panel-header {
   display: flex;
   align-items: flex-start;
-  gap: 12px;
-  margin-bottom: 18px;
-  padding-bottom: 14px;
+  gap: var(--hf-s-md);
+  margin-bottom: var(--hf-s-lg);
+  padding-bottom: var(--hf-s-md);
   border-bottom: 1px solid rgba(var(--accent-rgb), 0.06);
 }
 
 .panel-icon {
-  font-size: 24px;
+  font-size: var(--hf-icon-lg);
   line-height: 1;
   flex-shrink: 0;
 }
 
 .panel-title {
-  font-size: 15px;
+  font-size: var(--hf-f-base);
   font-weight: 500;
   color: rgba(var(--text-primary-rgb), 0.75);
-  margin: 0 0 4px;
+  margin: 0 0 var(--hf-s-xs);
 }
 
 .panel-desc {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-low);
   margin: 0;
 }
@@ -194,16 +194,16 @@ function triggerCheckin() {
 .panel-body {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--hf-s-xxs);
 }
 
 .setting-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 12px 0;
+  padding: var(--hf-s-md) 0;
   border-bottom: 1px solid rgba(var(--accent-rgb), 0.06);
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: rgba(var(--text-primary-rgb), 0.65);
 }
 
@@ -213,18 +213,18 @@ function triggerCheckin() {
 
 /* 反诈骗核验输入区 */
 .verify-section {
-  padding: 12px 0;
+  padding: var(--hf-s-md) 0;
   border-bottom: 1px solid rgba(var(--accent-rgb), 0.06);
 }
 
 .verify-input {
   width: 100%;
-  padding: 10px 12px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
-  border-radius: 10px;
+  border-radius: var(--hf-r-md);
   background: var(--card-bg);
   color: rgba(var(--text-primary-rgb), 0.65);
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-family: inherit;
   outline: none;
   resize: vertical;
@@ -243,12 +243,12 @@ function triggerCheckin() {
 .verify-actions {
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin-top: 8px;
+  gap: var(--hf-s-md);
+  margin-top: var(--hf-s-sm);
 }
 
 .verify-result {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--success);
 }
 
@@ -256,16 +256,16 @@ function triggerCheckin() {
 .emer-grid {
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
-  gap: 8px;
-  margin-top: 16px;
-  margin-bottom: 8px;
+  gap: var(--hf-s-sm);
+  margin-top: var(--hf-s-lg);
+  margin-bottom: var(--hf-s-sm);
 }
 
 .emer-btn {
-  padding: 16px;
-  border-radius: 12px;
+  padding: var(--hf-s-lg);
+  border-radius: var(--hf-r-md);
   border: 1px solid;
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-weight: 600;
   font-family: inherit;
   cursor: pointer;
@@ -303,17 +303,17 @@ function triggerCheckin() {
 }
 
 .emer-hint {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-low);
   margin: 0;
 }
 
 /* 按钮 */
 .panel-btn {
-  padding: 8px 14px;
-  border-radius: 10px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   border: 1px solid;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
   transition: all 0.2s;
@@ -355,7 +355,7 @@ function triggerCheckin() {
   position: absolute;
   inset: 0;
   background: rgba(255, 255, 255, 0.08);
-  border-radius: 11px;
+  border-radius: var(--hf-r-md);
   transition: 0.3s;
   cursor: pointer;
 }

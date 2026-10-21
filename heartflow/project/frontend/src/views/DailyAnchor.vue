@@ -1035,18 +1035,18 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
   position: relative;
   z-index: 1;
   text-align: center;
-  margin-bottom: 24px;
+  margin-bottom: var(--hf-s-2xl);
   display: flex;
   flex-direction: column;
   /* 移动端关键：列方向下必须 stretch，否则 room-layout__body 不被拉伸、按子项 min-content 撑爆整房（手机端 +69.5px 溢出） */
   align-items: stretch;
-  gap: 10px;
+  gap: var(--hf-s-sm);
   /* 标题背后的柔和光晕 */
 }
 .anchor-room-header :deep(.rh-main) {
   flex-direction: column;
   align-items: center;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 
 .anchor-room-header::before {
@@ -1068,8 +1068,8 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
-  margin-bottom: 8px;
+  gap: var(--hf-s-md);
+  margin-bottom: var(--hf-s-sm);
   position: relative;
 }
 
@@ -1094,7 +1094,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
 }
 
 .orn-diamond {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: var(--accent, #d4a574);
   opacity: 0.45;
   text-shadow: 0 0 6px rgba(var(--accent-rgb), 0.2);
@@ -1107,7 +1107,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
 }
 
 .anchor-room-header :deep(.rh-kicker) {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   letter-spacing: 3px;
   text-transform: uppercase;
   color: var(--text-low);
@@ -1116,7 +1116,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
 }
 
 .anchor-room-header :deep(.rh-title) {
-  font-size: 32px;
+  font-size: var(--hf-f-4xl);
   font-weight: 500;
   letter-spacing: 6px;
   color: rgba(240, 232, 224, 0.9);
@@ -1138,14 +1138,14 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
 }
 
 .anchor-room-header :deep(.rh-subtitle) {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-low);
   letter-spacing: 0.5px;
 }
 
 .anchor-desc {
   max-width: 560px;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   line-height: 1.8;
   color: rgba(var(--text-primary-rgb), 0.45);
   text-shadow: 0 0 6px rgba(var(--accent-rgb), 0.04);
@@ -1156,18 +1156,18 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
   width: 100%;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-  margin-top: 10px;
+  gap: var(--hf-s-md);
+  margin-top: var(--hf-s-sm);
 }
 
 .overview-card {
-  padding: 18px 16px;
-  border-radius: 16px;
+  padding: var(--hf-s-lg) var(--hf-s-lg);
+  border-radius: var(--hf-r-lg);
   background: var(--card-bg);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--hf-s-xs);
   text-align: left;
   transition: all 0.3s ease;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
@@ -1179,7 +1179,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
   content: '';
   position: absolute;
   inset: 0;
-  border-radius: 16px;
+  border-radius: var(--hf-r-lg);
   background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.03) 0%, transparent 50%);
   pointer-events: none;
 }
@@ -1203,21 +1203,21 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
 }
 
 .ov-label {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--text-primary-rgb), 0.38);
   letter-spacing: 0.5px;
   text-transform: uppercase;
 }
 
 .ov-value {
-  font-size: 22px;
+  font-size: var(--hf-f-xl);
   font-weight: 500;
   color: rgba(240, 232, 224, 0.88);
   letter-spacing: 0.5px;
 }
 
 .ov-note {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   line-height: 1.5;
   color: rgba(var(--text-primary-rgb), 0.28);
   overflow: hidden;
@@ -1231,10 +1231,10 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
 .anchor-pool {
   position: relative;
   z-index: 1;
-  margin-bottom: 16px;
-  border-radius: 16px;
+  margin-bottom: var(--hf-s-lg);
+  border-radius: var(--hf-r-lg);
   border: 1px dashed rgba(var(--accent-rgb), 0.08);
-  padding: 18px;
+  padding: var(--hf-s-lg);
   background: rgba(var(--bg-card-rgb), 0.25);
   transition: all 0.4s ease;
   overflow: hidden;
@@ -1245,7 +1245,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
   content: '';
   position: absolute;
   inset: 0;
-  border-radius: 16px;
+  border-radius: var(--hf-r-lg);
   background:
     repeating-linear-gradient(
       90deg,
@@ -1264,7 +1264,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
   content: '';
   position: absolute;
   inset: 0;
-  border-radius: 16px;
+  border-radius: var(--hf-r-lg);
   background: radial-gradient(ellipse 60% 40% at 30% 50%, rgba(var(--accent-rgb), 0.03) 0%, transparent 60%);
   pointer-events: none;
 }
@@ -1283,7 +1283,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
 .pool-surface {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--hf-s-sm);
   min-height: 32px;
   align-items: center;
   position: relative;
@@ -1291,7 +1291,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
 }
 
 .pool-hint {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.18);
   font-style: italic;
   text-shadow: 0 0 8px rgba(var(--accent-rgb), 0.04);
@@ -1300,11 +1300,11 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
 .pool-item {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px 10px;
-  border-radius: 10px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-sm) var(--hf-s-sm);
+  border-radius: var(--hf-r-md);
   background: rgba(var(--bg-card-rgb), 0.55);
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: var(--text-bright);
   animation: poolFloat 3s ease-in-out infinite;
   flex-wrap: wrap;
@@ -1339,18 +1339,18 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
 
 .pool-item-actions {
   display: flex;
-  gap: 6px;
+  gap: var(--hf-s-xs);
   flex-wrap: wrap;
   margin-left: auto;
 }
 
 .pool-item-btn {
-  padding: 4px 8px;
-  border-radius: 999px;
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   background: rgba(var(--bg-card-rgb), 0.3);
   color: rgba(var(--text-primary-rgb), 0.45);
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
   transition: all 0.2s;
@@ -1373,17 +1373,17 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
 
 .pool-actions {
   display: flex;
-  gap: 6px;
-  margin-top: 10px;
+  gap: var(--hf-s-xs);
+  margin-top: var(--hf-s-sm);
   justify-content: center;
   position: relative;
   z-index: 1;
 }
 
 .pool-btn {
-  padding: 5px 12px;
-  border-radius: 8px;
-  font-size: 11px;
+  padding: var(--hf-s-xs) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
+  font-size: var(--hf-f-xs);
   cursor: pointer;
   border: 1px solid;
   font-family: inherit;
@@ -1420,18 +1420,18 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
   position: relative;
   z-index: 1;
   display: flex;
-  gap: 6px;
-  margin-bottom: 12px;
+  gap: var(--hf-s-xs);
+  margin-bottom: var(--hf-s-md);
 }
 
 .anchor-input {
   flex: 1;
-  padding: 12px 16px;
+  padding: var(--hf-s-md) var(--hf-s-lg);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
-  border-radius: 12px;
+  border-radius: var(--hf-r-md);
   background: var(--card-bg);
   color: rgba(var(--text-primary-rgb), 0.65);
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-family: inherit;
   outline: none;
   transition: all 0.25s;
@@ -1449,12 +1449,12 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
 }
 
 .btn-add {
-  padding: 10px 18px;
-  border-radius: 10px;
+  padding: var(--hf-s-sm) var(--hf-s-lg);
+  border-radius: var(--hf-r-md);
   border: 1px solid rgba(var(--accent-rgb), 0.2);
   background: rgba(var(--accent-rgb), 0.08);
   color: var(--accent, #d4a574);
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-weight: 500;
   font-family: inherit;
   cursor: pointer;
@@ -1475,18 +1475,18 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
   position: relative;
   z-index: 1;
   display: flex;
-  gap: 8px;
+  gap: var(--hf-s-sm);
   flex-wrap: wrap;
-  margin-bottom: 18px;
+  margin-bottom: var(--hf-s-lg);
 }
 
 .quick-pill {
-  padding: 7px 12px;
-  border-radius: 999px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-pill);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   background: rgba(var(--bg-card-rgb), 0.3);
   color: rgba(var(--text-primary-rgb), 0.45);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
   transition: all 0.25s;
@@ -1505,18 +1505,18 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
   position: relative;
   z-index: 1;
   display: flex;
-  gap: 4px;
-  margin-bottom: 20px;
+  gap: var(--hf-s-xs);
+  margin-bottom: var(--hf-s-xl);
   justify-content: center;
 }
 
 .scale-tab {
-  padding: 5px 18px;
-  border-radius: 999px;
+  padding: var(--hf-s-xs) var(--hf-s-lg);
+  border-radius: var(--hf-r-pill);
   border: 1px solid rgba(var(--accent-rgb), 0.06);
   background: transparent;
   color: rgba(var(--text-primary-rgb), 0.25);
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   letter-spacing: 0.5px;
   font-family: inherit;
   cursor: pointer;
@@ -1541,7 +1541,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
   content: '';
   position: absolute;
   inset: -1px;
-  border-radius: 999px;
+  border-radius: var(--hf-r-pill);
   background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.08), transparent, rgba(var(--accent-rgb), 0.04));
   z-index: -1;
 }
@@ -1552,39 +1552,39 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
 .anchor-section {
   position: relative;
   z-index: 1;
-  margin-bottom: 28px;
+  margin-bottom: var(--hf-s-2xl);
 }
 
 .section-label {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-weight: 500;
   letter-spacing: 0.5px;
   color: var(--text-medium);
-  margin-bottom: 14px;
-  padding-left: 4px;
+  margin-bottom: var(--hf-s-md);
+  padding-left: var(--hf-s-xs);
 }
 
 .anchor-list {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--hf-s-xs);
 }
 
 .anchor-group {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--hf-s-xs);
 }
 .anchor-group + .anchor-group {
-  margin-top: 10px;
+  margin-top: var(--hf-s-sm);
 }
 
 .anchor-group-title {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 4px 6px 2px;
-  font-size: 11px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-xs) var(--hf-s-xs) var(--hf-s-xxs);
+  font-size: var(--hf-f-xs);
   color: var(--text-low);
   letter-spacing: 0.2px;
 }
@@ -1600,9 +1600,9 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
 .anchor-card {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 16px 18px;
-  border-radius: 14px;
+  gap: var(--hf-s-md);
+  padding: var(--hf-s-lg) var(--hf-s-lg);
+  border-radius: var(--hf-r-lg);
   background: rgba(var(--bg-card-rgb), 0.35);
   border: 1px solid rgba(var(--accent-rgb), 0.06);
   transition: all 0.25s ease;
@@ -1665,17 +1665,17 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--hf-s-xs);
   min-width: 0;
 }
 .anchor-main:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
-  border-radius: 6px;
+  border-radius: var(--hf-r-xs);
 }
 
 .anchor-text {
-  font-size: 15px;
+  font-size: var(--hf-f-base);
   font-weight: 500;
   line-height: 1.5;
   color: rgba(240, 232, 224, 0.92);
@@ -1684,24 +1684,24 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
 .anchor-meta-row {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--hf-s-md);
   flex-wrap: wrap;
   min-height: 16px;
 }
 
 .anchor-priority-label {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: rgba(var(--text-primary-rgb), 0.42);
   letter-spacing: 0.24px;
 }
 
 .anchor-target-time {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: rgba(var(--text-primary-rgb), 0.32);
 }
 
 .anchor-drift-badge {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: rgba(var(--text-primary-rgb), 0.25);
   font-style: italic;
 }
@@ -1709,7 +1709,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
 /* ---- 动作按钮 ---- */
 .anchor-actions {
   display: flex;
-  gap: 6px;
+  gap: var(--hf-s-xs);
   flex-wrap: wrap;
   align-items: center;
   justify-content: flex-end;
@@ -1719,12 +1719,12 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
 }
 
 .anchor-action {
-  padding: 4px 9px;
-  border-radius: 999px;
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
   border: 1px solid rgba(var(--accent-rgb), 0.06);
   background: rgba(var(--bg-card-rgb), 0.3);
   color: rgba(var(--text-primary-rgb), 0.38);
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
   transition: all 0.2s;
@@ -1773,7 +1773,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
   background: transparent;
   color: rgba(var(--text-primary-rgb), 0.15);
   cursor: pointer;
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   opacity: 0;
   transition: all 0.2s;
   display: flex;
@@ -1800,8 +1800,8 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
 }
 
 .done-card {
-  padding-top: 14px;
-  padding-bottom: 14px;
+  padding-top: var(--hf-s-md);
+  padding-bottom: var(--hf-s-md);
   background: rgba(var(--bg-card-rgb), 0.15);
   border-color: rgba(var(--accent-rgb), 0.03);
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
@@ -1825,7 +1825,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
   content: '';
   position: absolute;
   inset: 0;
-  border-radius: 14px;
+  border-radius: var(--hf-r-lg);
   background: radial-gradient(ellipse 40% 50% at 50% 50%, rgba(90, 184, 160, 0.02) 0%, transparent 60%);
   animation: doneGlow 4s ease-in-out infinite;
   pointer-events: none;
@@ -1842,8 +1842,8 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
   box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
 }
 
-.done-card .anchor-main { gap: 6px; }
-.done-card .anchor-meta-row { gap: 10px; }
+.done-card .anchor-main { gap: var(--hf-s-xs); }
+.done-card .anchor-meta-row { gap: var(--hf-s-sm); }
 
 .done-card .anchor-action {
   color: rgba(var(--text-primary-rgb), 0.25);
@@ -1857,29 +1857,29 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
 }
 
 .anchor-done-mark {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   flex-shrink: 0;
   opacity: 0.45;
   filter: grayscale(0.2);
 }
 
 .done-text {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-weight: 400;
   line-height: 1.45;
   text-decoration: line-through;
   color: rgba(var(--text-primary-rgb), 0.45);
 }
 
-.done-meta-row { gap: 10px; }
+.done-meta-row { gap: var(--hf-s-sm); }
 
 .anchor-done-time {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: rgba(var(--text-primary-rgb), 0.25);
 }
 
 .anchor-done-due {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: var(--text-faint);
 }
 
@@ -1939,21 +1939,21 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
 .related-section {
   position: relative;
   z-index: 1;
-  margin-bottom: 28px;
+  margin-bottom: var(--hf-s-2xl);
 }
 
 .related-list {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 
 .related-card {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 12px 16px;
-  border-radius: 12px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-md) var(--hf-s-lg);
+  border-radius: var(--hf-r-md);
   background: rgba(var(--bg-card-rgb), 0.3);
   border: 1px solid rgba(var(--accent-rgb), 0.07);
   border-left: 3px solid rgba(var(--accent-rgb), 0.3);
@@ -1972,7 +1972,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
 
 .related-text {
   flex: 1;
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   color: rgba(240, 232, 224, 0.88);
   min-width: 0;
   overflow: hidden;
@@ -1981,7 +1981,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
 }
 
 .related-reason {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: rgba(var(--text-primary-rgb), 0.4);
   letter-spacing: 0.2px;
   flex-shrink: 0;
@@ -1998,9 +1998,9 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
 .cross-room-strip {
   position: relative;
   z-index: 1;
-  margin: 0 0 20px;
-  padding: 16px 18px;
-  border-radius: 16px;
+  margin: 0 0 var(--hf-s-xl);
+  padding: var(--hf-s-lg) var(--hf-s-lg);
+  border-radius: var(--hf-r-lg);
   background: rgba(var(--bg-card-rgb), 0.3);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06), inset 0 0 18px rgba(var(--accent-rgb), 0.02);
@@ -2009,18 +2009,18 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
 .crs-head {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin-bottom: 12px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-md);
 }
 
 .crs-icon {
-  font-size: 14px;
+  font-size: var(--hf-icon-micro);
   opacity: 0.7;
   filter: drop-shadow(0 0 6px rgba(var(--accent-rgb), 0.3));
 }
 
 .crs-title {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-weight: 500;
   letter-spacing: 0.5px;
   color: var(--text-medium);
@@ -2028,11 +2028,11 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
 
 .crs-count {
   margin-left: auto;
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: rgba(var(--text-primary-rgb), 0.35);
   background: rgba(var(--accent-rgb), 0.08);
-  border-radius: 999px;
-  padding: 1px 8px;
+  border-radius: var(--hf-r-pill);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
 }
 
 .crs-list {
@@ -2041,16 +2041,16 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 
 .crs-item {
   display: flex;
   align-items: baseline;
-  gap: 10px;
-  font-size: 13px;
-  padding: 8px 12px;
-  border-radius: 10px;
+  gap: var(--hf-s-sm);
+  font-size: var(--hf-f-sm);
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(var(--bg-card-rgb), 0.4);
   border-left: 2px solid rgba(var(--accent-rgb), 0.3);
   animation: crsFadeIn 0.3s ease-out;
@@ -2065,7 +2065,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
 
 .crs-room {
   flex-shrink: 0;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--accent, #d4a574);
   letter-spacing: 0.3px;
   text-shadow: 0 0 6px rgba(var(--accent-rgb), 0.12);
@@ -2077,7 +2077,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
 
 .crs-detail {
   margin-left: auto;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--text-primary-rgb), 0.35);
   white-space: nowrap;
   overflow: hidden;
@@ -2086,10 +2086,10 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
 }
 
 .crs-summary {
-  margin: 12px 0 0;
-  padding-top: 10px;
+  margin: var(--hf-s-md) 0 0;
+  padding-top: var(--hf-s-sm);
   border-top: 1px solid rgba(var(--accent-rgb), 0.08);
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   line-height: 1.6;
   color: rgba(var(--text-primary-rgb), 0.4);
   letter-spacing: 0.2px;
@@ -2106,23 +2106,23 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
 .year-stats {
   position: relative;
   z-index: 1;
-  margin-bottom: 20px;
+  margin-bottom: var(--hf-s-xl);
 }
 
 .year-stats-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
+  gap: var(--hf-s-md);
 }
 
 .year-stat-card {
-  padding: 18px 16px;
-  border-radius: 14px;
+  padding: var(--hf-s-lg) var(--hf-s-lg);
+  border-radius: var(--hf-r-lg);
   background: var(--card-bg);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--hf-s-xs);
   text-align: center;
   transition: all 0.3s ease;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
@@ -2134,7 +2134,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
   content: '';
   position: absolute;
   inset: 0;
-  border-radius: 14px;
+  border-radius: var(--hf-r-lg);
   background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.03) 0%, transparent 50%);
   pointer-events: none;
 }
@@ -2146,13 +2146,13 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
 }
 
 .year-stat-label {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--text-primary-rgb), 0.38);
   letter-spacing: 0.5px;
 }
 
 .year-stat-value {
-  font-size: 22px;
+  font-size: var(--hf-f-xl);
   font-weight: 500;
   color: rgba(240, 232, 224, 0.88);
   letter-spacing: 0.5px;
@@ -2164,9 +2164,9 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
 .journal-section {
   position: relative;
   z-index: 1;
-  margin-bottom: 28px;
-  padding: 18px 20px;
-  border-radius: 14px;
+  margin-bottom: var(--hf-s-2xl);
+  padding: var(--hf-s-lg) var(--hf-s-xl);
+  border-radius: var(--hf-r-lg);
   background: rgba(var(--bg-card-rgb), 0.45);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
   box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08), inset 0 0 16px rgba(var(--accent-rgb), 0.02);
@@ -2181,12 +2181,12 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
 .journal-header {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin-bottom: 12px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-md);
 }
 
 .journal-label {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-weight: 500;
   letter-spacing: 0.5px;
   color: rgba(var(--accent-rgb), 0.6);
@@ -2194,7 +2194,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
 
 .journal-anchor-text {
   flex: 1;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: var(--text-secondary);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -2208,7 +2208,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
   border: none;
   background: transparent;
   color: rgba(var(--text-primary-rgb), 0.25);
-  font-size: 16px;
+  font-size: var(--hf-f-md);
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -2224,12 +2224,12 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
 .journal-textarea {
   width: 100%;
   box-sizing: border-box;
-  padding: 12px 14px;
-  border-radius: 10px;
+  padding: var(--hf-s-md) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   background: rgba(32, 28, 24, 0.5);
   color: var(--text-bright);
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-family: inherit;
   line-height: 1.7;
   outline: none;
@@ -2251,17 +2251,17 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
 .journal-actions {
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin-top: 12px;
+  gap: var(--hf-s-md);
+  margin-top: var(--hf-s-md);
 }
 
 .journal-save-btn {
-  padding: 7px 16px;
-  border-radius: 8px;
+  padding: var(--hf-s-sm) var(--hf-s-lg);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.2);
   background: rgba(var(--accent-rgb), 0.1);
   color: rgba(var(--accent-rgb), 0.8);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
   transition: all 0.25s;
@@ -2274,7 +2274,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
 }
 
 .journal-saved-hint {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(90, 184, 160, 0.6);
   animation: journalHintFade 0.3s ease-out;
 }
@@ -2307,9 +2307,9 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
 .review-panel {
   position: relative;
   z-index: 1;
-  margin-bottom: 24px;
-  padding: 20px 22px;
-  border-radius: 14px;
+  margin-bottom: var(--hf-s-2xl);
+  padding: var(--hf-s-xl) var(--hf-s-xl);
+  border-radius: var(--hf-r-lg);
   background: rgba(var(--bg-card-rgb), 0.35);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
@@ -2325,23 +2325,23 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 16px;
+  margin-bottom: var(--hf-s-lg);
   flex-wrap: wrap;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 
 .review-period-tabs {
   display: flex;
-  gap: 4px;
+  gap: var(--hf-s-xs);
 }
 
 .review-period-btn {
-  padding: 4px 12px;
-  border-radius: 999px;
+  padding: var(--hf-s-xs) var(--hf-s-md);
+  border-radius: var(--hf-r-pill);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   background: transparent;
   color: rgba(var(--text-primary-rgb), 0.35);
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
   transition: all 0.25s;
@@ -2361,35 +2361,35 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
 .review-body {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: var(--hf-s-md);
 }
 
 .review-stats {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 
 .review-stat-card {
-  padding: 14px 16px;
-  border-radius: 10px;
+  padding: var(--hf-s-md) var(--hf-s-lg);
+  border-radius: var(--hf-r-md);
   background: rgba(var(--bg-card-rgb), 0.5);
   border: 1px solid rgba(var(--accent-rgb), 0.06);
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--hf-s-xs);
   text-align: center;
 }
 
 .rs-label {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: var(--text-low);
   letter-spacing: 0.5px;
   text-transform: uppercase;
 }
 
 .rs-value {
-  font-size: 20px;
+  font-size: var(--hf-f-xl);
   font-weight: 500;
   color: rgba(240, 232, 224, 0.88);
 }
@@ -2402,13 +2402,13 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
 .review-priority-rates {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .rpr-item {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 
 .rpr-dot {
@@ -2419,7 +2419,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
 }
 
 .rpr-label {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
   width: 36px;
   flex-shrink: 0;
@@ -2429,18 +2429,18 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
   flex: 1;
   height: 6px;
   background: rgba(var(--accent-rgb), 0.06);
-  border-radius: 3px;
+  border-radius: var(--hf-r-hair);
   overflow: hidden;
 }
 
 .rpr-bar-fill {
   height: 100%;
-  border-radius: 3px;
+  border-radius: var(--hf-r-hair);
   transition: width 0.6s ease;
 }
 
 .rpr-value {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-low);
   width: 36px;
   text-align: right;
@@ -2451,69 +2451,69 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
 .review-subgrid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 
 .review-subcard {
-  padding: 14px 16px;
-  border-radius: 10px;
+  padding: var(--hf-s-md) var(--hf-s-lg);
+  border-radius: var(--hf-r-md);
   background: rgba(var(--bg-card-rgb), 0.5);
   border: 1px solid rgba(var(--accent-rgb), 0.06);
 }
 
 .rsc-label {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: var(--text-low);
   letter-spacing: 0.5px;
-  margin-bottom: 8px;
+  margin-bottom: var(--hf-s-sm);
   display: block;
 }
 
 .rsc-donut {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--hf-s-xs);
 }
 
 .rsc-donut-item {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
 }
 
 .rsc-highlight {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--hf-s-xs);
 }
 
 .rsc-highlight-date {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   color: rgba(240, 232, 224, 0.88);
 }
 
 .rsc-highlight-count {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-low);
 }
 
 /* 改进建议 */
 .review-suggestions {
-  padding: 14px 16px;
-  border-radius: 10px;
+  padding: var(--hf-s-md) var(--hf-s-lg);
+  border-radius: var(--hf-r-md);
   background: rgba(var(--accent-rgb), 0.04);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
 }
 
 .rs-list {
-  margin: 8px 0 0;
-  padding-left: 18px;
+  margin: var(--hf-s-sm) 0 0;
+  padding-left: var(--hf-s-lg);
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--hf-s-xs);
 }
 
 .rs-list li {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
   line-height: 1.6;
 }
@@ -2525,9 +2525,9 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
 .batch-toolbar {
   position: relative;
   z-index: 2;
-  margin-bottom: 16px;
-  padding: 16px 18px;
-  border-radius: 12px;
+  margin-bottom: var(--hf-s-lg);
+  padding: var(--hf-s-lg) var(--hf-s-lg);
+  border-radius: var(--hf-r-md);
   background: rgba(var(--bg-card-rgb), 0.45);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
   box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
@@ -2537,24 +2537,24 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
 .batch-header {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin-bottom: 12px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-md);
   flex-wrap: wrap;
 }
 
 .batch-title {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-weight: 500;
   color: var(--text-bright);
   letter-spacing: 0.5px;
 }
 
 .batch-count {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--accent);
   background: rgba(var(--accent-rgb), 0.08);
-  padding: 2px 10px;
-  border-radius: 999px;
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
 }
 
 .batch-count--empty {
@@ -2564,12 +2564,12 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
 
 .batch-select-all {
   margin-left: auto;
-  padding: 3px 10px;
-  border-radius: 6px;
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-xs);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
   background: transparent;
   color: var(--text-secondary);
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
   transition: all 0.2s;
@@ -2587,7 +2587,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
   border: none;
   background: transparent;
   color: rgba(var(--text-primary-rgb), 0.3);
-  font-size: 18px;
+  font-size: var(--hf-f-lg);
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -2602,21 +2602,21 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
 
 .batch-actions {
   display: flex;
-  gap: 6px;
+  gap: var(--hf-s-xs);
   flex-wrap: wrap;
-  margin-bottom: 10px;
+  margin-bottom: var(--hf-s-sm);
 }
 
 .batch-action-btn {
   display: flex;
   align-items: center;
-  gap: 4px;
-  padding: 5px 12px;
-  border-radius: 6px;
+  gap: var(--hf-s-xs);
+  padding: var(--hf-s-xs) var(--hf-s-md);
+  border-radius: var(--hf-r-xs);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
   background: rgba(var(--bg-card-rgb), 0.4);
   color: var(--text-secondary);
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
   transition: all 0.2s;
@@ -2640,24 +2640,24 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
 }
 
 .ba-icon {
-  font-size: 13px;
+  font-size: var(--hf-icon-micro);
   line-height: 1;
 }
 
 .batch-inputs {
   display: flex;
-  gap: 8px;
-  margin-bottom: 10px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-sm);
 }
 
 .batch-input {
   flex: 1;
-  padding: 7px 12px;
-  border-radius: 6px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-xs);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
   background: rgba(32, 28, 24, 0.5);
   color: var(--text-bright);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   outline: none;
   transition: all 0.25s;
@@ -2675,26 +2675,26 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
 .batch-confirm {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 10px 14px;
-  border-radius: 8px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
   background: rgba(255, 107, 107, 0.06);
   border: 1px solid rgba(255, 107, 107, 0.15);
   flex-wrap: wrap;
 }
 
 .batch-confirm-text {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(255, 107, 107, 0.7);
 }
 
 .batch-confirm-btn {
-  padding: 4px 12px;
-  border-radius: 6px;
+  padding: var(--hf-s-xs) var(--hf-s-md);
+  border-radius: var(--hf-r-xs);
   border: 1px solid rgba(255, 107, 107, 0.3);
   background: rgba(255, 107, 107, 0.1);
   color: rgba(255, 107, 107, 0.8);
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
   transition: all 0.2s;
@@ -2706,12 +2706,12 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
 }
 
 .batch-cancel-btn {
-  padding: 4px 12px;
-  border-radius: 6px;
+  padding: var(--hf-s-xs) var(--hf-s-md);
+  border-radius: var(--hf-r-xs);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
   background: transparent;
   color: var(--text-secondary);
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
   transition: all 0.2s;
@@ -2722,11 +2722,11 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
 }
 
 .batch-result {
-  padding: 10px 14px;
-  border-radius: 8px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
   background: rgba(90, 184, 160, 0.06);
   border: 1px solid rgba(90, 184, 160, 0.15);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(90, 184, 160, 0.8);
 }
 
@@ -2737,15 +2737,15 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
 }
 
 .batch-result-errors {
-  margin: 6px 0 0;
-  padding-left: 16px;
+  margin: var(--hf-s-xs) 0 0;
+  padding-left: var(--hf-s-lg);
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--hf-s-xxs);
 }
 
 .batch-result-errors li {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-low);
 }
 
@@ -2753,7 +2753,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
 .batch-checkbox {
   width: 20px;
   height: 20px;
-  border-radius: 4px;
+  border-radius: var(--hf-r-xs);
   border: 2px solid rgba(var(--accent-rgb), 0.25);
   display: flex;
   align-items: center;
@@ -2770,7 +2770,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
 }
 
 .batch-checkbox-mark {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--accent);
   font-weight: 700;
   line-height: 1;
@@ -2782,25 +2782,25 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
 @media (max-width: 860px) {
   .anchor-page { padding: 0 0 72px; }
   .anchor-overview { grid-template-columns: 1fr; }
-  .anchor-room-header :deep(.rh-title) { font-size: 26px; letter-spacing: 4px; }
+  .anchor-room-header :deep(.rh-title) { font-size: var(--hf-f-2xl); letter-spacing: 4px; }
 }
 
 @media (max-width: 680px) {
   .anchor-card {
     align-items: flex-start;
     flex-wrap: wrap;
-    padding: 14px 16px 15px;
+    padding: var(--hf-s-md) var(--hf-s-lg) var(--hf-s-lg);
   }
   .anchor-main { min-width: min(100%, 0); }
   .anchor-actions {
     width: 100%;
-    padding-left: 18px;
+    padding-left: var(--hf-s-lg);
     justify-content: flex-start;
-    gap: 5px;
+    gap: var(--hf-s-xs);
     margin-left: 0;
     opacity: 0.72;
   }
-  .anchor-action { padding: 3px 8px; font-size: 10px; }
+  .anchor-action { padding: var(--hf-s-xxs) var(--hf-s-sm); font-size: var(--hf-f-micro); }
   .anchor-action--done { padding-inline: 10px; }
   .anchor-action--secondary { max-width: 72px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
   .anchor-del { margin-left: auto; opacity: 0.88; }
@@ -2808,39 +2808,39 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
 
 @media (max-width: 480px) {
   .anchor-page { padding: 0 0 72px; }
-  .anchor-room-header :deep(.rh-title) { font-size: 22px; letter-spacing: 3px; }
-  .anchor-room-header :deep(.rh-kicker) { font-size: 10px; letter-spacing: 2px; }
+  .anchor-room-header :deep(.rh-title) { font-size: var(--hf-f-xl); letter-spacing: 3px; }
+  .anchor-room-header :deep(.rh-kicker) { font-size: var(--hf-f-micro); letter-spacing: 2px; }
 
-  .header-ornament { gap: 6px; margin-bottom: 8px; }
+  .header-ornament { gap: var(--hf-s-xs); margin-bottom: var(--hf-s-sm); }
   .orn-line { width: 28px; }
 
-  .anchor-desc { font-size: 12px; }
+  .anchor-desc { font-size: var(--hf-f-xs); }
 
-  .anchor-overview { gap: 6px; }
-  .anchor-stat-card { padding: 10px; min-height: 56px; }
-  .anchor-stat-value { font-size: 18px; }
-  .anchor-stat-label { font-size: 9px; }
+  .anchor-overview { gap: var(--hf-s-xs); }
+  .anchor-stat-card { padding: var(--hf-s-sm); min-height: 56px; }
+  .anchor-stat-value { font-size: var(--hf-f-lg); }
+  .anchor-stat-label { font-size: var(--hf-f-micro); }
   .anchor-stat-note { display: none; }
 
-  .anchor-main { gap: 10px; }
+  .anchor-main { gap: var(--hf-s-sm); }
 
-  .anchor-input-row { flex-wrap: wrap; gap: 6px; }
+  .anchor-input-row { flex-wrap: wrap; gap: var(--hf-s-xs); }
   .anchor-input {
     width: 100%;
-    padding: 8px 10px;
-    font-size: 13px;
+    padding: var(--hf-s-sm) var(--hf-s-sm);
+    font-size: var(--hf-f-sm);
     box-sizing: border-box;
   }
   .anchor-add-btn {
     width: 100%;
     text-align: center;
-    padding: 7px 0;
-    font-size: 12px;
+    padding: var(--hf-s-sm) 0;
+    font-size: var(--hf-f-xs);
   }
 
   .anchor-card {
-    padding: 10px 12px;
-    gap: 6px;
+    padding: var(--hf-s-sm) var(--hf-s-md);
+    gap: var(--hf-s-xs);
   }
 
   .anchor-checkbox {
@@ -2849,41 +2849,41 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
   }
 
   .anchor-text {
-    font-size: 13px;
+    font-size: var(--hf-f-sm);
   }
 
   .anchor-actions {
-    gap: 4px;
+    gap: var(--hf-s-xs);
     padding-left: 0;
   }
 
   .anchor-action {
-    font-size: 9px;
-    padding: 2px 6px;
+    font-size: var(--hf-f-micro);
+    padding: var(--hf-s-xxs) var(--hf-s-xs);
   }
 
   .anchor-action--done { padding-inline: 8px; }
   .anchor-action--secondary { max-width: 56px; }
 
-  .pool-surface { gap: 6px; }
+  .pool-surface { gap: var(--hf-s-xs); }
 
   .pool-item {
-    padding: 8px 10px;
+    padding: var(--hf-s-sm) var(--hf-s-sm);
     min-height: 36px;
   }
-  .pool-item-text { font-size: 12px; }
-  .pool-item-actions { gap: 3px; }
-  .pool-item-btn { font-size: 9px; padding: 2px 6px; }
+  .pool-item-text { font-size: var(--hf-f-xs); }
+  .pool-item-actions { gap: var(--hf-s-xxs); }
+  .pool-item-btn { font-size: var(--hf-f-micro); padding: var(--hf-s-xxs) var(--hf-s-xs); }
 
-  .hint-text { font-size: 11px; }
+  .hint-text { font-size: var(--hf-f-xs); }
 }
 
 /* ============================================================
    深度可视化收口 · 标签趋势 + 时间热力图
    ============================================================ */
 .review-visual {
-  padding: 14px 16px;
-  border-radius: 10px;
+  padding: var(--hf-s-md) var(--hf-s-lg);
+  border-radius: var(--hf-r-md);
   background: rgba(var(--bg-card-rgb), 0.5);
   border: 1px solid rgba(var(--accent-rgb), 0.06);
   animation: reviewFadeIn 0.3s ease-out;
@@ -2893,18 +2893,18 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
 .tt-list {
   display: flex;
   flex-direction: column;
-  gap: 7px;
-  margin-top: 6px;
+  gap: var(--hf-s-sm);
+  margin-top: var(--hf-s-xs);
 }
 
 .tt-row {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 
 .tt-tag {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--accent, #d4a574);
   width: 88px;
   flex-shrink: 0;
@@ -2918,20 +2918,20 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
   flex: 1;
   height: 7px;
   background: rgba(var(--accent-rgb), 0.06);
-  border-radius: 4px;
+  border-radius: var(--hf-r-xs);
   overflow: hidden;
 }
 
 .tt-fill {
   height: 100%;
-  border-radius: 4px;
+  border-radius: var(--hf-r-xs);
   background: linear-gradient(90deg, rgba(var(--accent-rgb), 0.45), var(--accent, #d4a574));
   transition: width 0.6s ease;
   box-shadow: 0 0 6px rgba(var(--accent-rgb), 0.12);
 }
 
 .tt-count {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-low);
   width: 24px;
   text-align: right;
@@ -2942,19 +2942,19 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
 .heat-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(46px, 1fr));
-  gap: 6px;
-  margin-top: 8px;
+  gap: var(--hf-s-xs);
+  margin-top: var(--hf-s-sm);
 }
 
 .heat-cell {
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   min-height: 48px;
-  padding: 6px 4px;
+  padding: var(--hf-s-xs) var(--hf-s-xs);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 2px;
+  gap: var(--hf-s-xxs);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   transition: transform 0.2s ease, border-color 0.2s ease;
 }
@@ -2965,19 +2965,19 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
 }
 
 .heat-count {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-weight: 600;
 }
 
 .heat-label {
-  font-size: 9px;
+  font-size: var(--hf-f-micro);
   opacity: 0.72;
   letter-spacing: 0.2px;
 }
 
 @media (max-width: 480px) {
   .tt-tag { width: 64px; }
-  .heat-grid { grid-template-columns: repeat(auto-fit, minmax(38px, 1fr)); gap: 4px; }
+  .heat-grid { grid-template-columns: repeat(auto-fit, minmax(38px, 1fr)); gap: var(--hf-s-xs); }
   .heat-cell { min-height: 42px; }
 }
 

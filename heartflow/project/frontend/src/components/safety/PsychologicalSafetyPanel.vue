@@ -164,7 +164,7 @@ function onMoodInput() {
   background: var(--bg-card, rgba(42, 36, 30, 0.6));
   border: 1px solid var(--border, rgba(var(--accent-rgb), 0.12));
   border-radius: var(--radius-lg, 16px);
-  padding: 20px;
+  padding: var(--hf-s-xl);
   transition: all var(--transition, 0.25s cubic-bezier(0.4, 0, 0.2, 1));
 }
 
@@ -176,27 +176,27 @@ function onMoodInput() {
 .panel-header {
   display: flex;
   align-items: flex-start;
-  gap: 12px;
-  margin-bottom: 18px;
-  padding-bottom: 14px;
+  gap: var(--hf-s-md);
+  margin-bottom: var(--hf-s-lg);
+  padding-bottom: var(--hf-s-md);
   border-bottom: 1px solid rgba(var(--accent-rgb), 0.06);
 }
 
 .panel-icon {
-  font-size: 24px;
+  font-size: var(--hf-icon-lg);
   line-height: 1;
   flex-shrink: 0;
 }
 
 .panel-title {
-  font-size: 15px;
+  font-size: var(--hf-f-base);
   font-weight: 500;
   color: rgba(var(--text-primary-rgb), 0.75);
-  margin: 0 0 4px;
+  margin: 0 0 var(--hf-s-xs);
 }
 
 .panel-desc {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-low);
   margin: 0;
 }
@@ -204,16 +204,16 @@ function onMoodInput() {
 .panel-body {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--hf-s-xxs);
 }
 
 .setting-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 12px 0;
+  padding: var(--hf-s-md) 0;
   border-bottom: 1px solid rgba(var(--accent-rgb), 0.06);
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: rgba(var(--text-primary-rgb), 0.65);
 }
 
@@ -222,27 +222,27 @@ function onMoodInput() {
 }
 
 .section-title {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-weight: 500;
   color: var(--text-medium);
-  margin: 0 0 10px;
+  margin: 0 0 var(--hf-s-sm);
   letter-spacing: 0.3px;
 }
 
 /* 情绪检测输入 */
 .mood-section {
-  padding: 12px 0;
+  padding: var(--hf-s-md) 0;
   border-bottom: 1px solid rgba(var(--accent-rgb), 0.06);
 }
 
 .mood-input {
   width: 100%;
-  padding: 12px;
+  padding: var(--hf-s-md);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
-  border-radius: 12px;
+  border-radius: var(--hf-r-md);
   background: rgba(20, 18, 16, 0.6);
   color: rgba(var(--text-primary-rgb), 0.65);
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-family: inherit;
   line-height: 1.6;
   outline: none;
@@ -260,20 +260,20 @@ function onMoodInput() {
 }
 
 .mood-result {
-  margin-top: 12px;
+  margin-top: var(--hf-s-md);
 }
 
 .mood-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  margin-bottom: 10px;
+  gap: var(--hf-s-xs);
+  margin-bottom: var(--hf-s-sm);
 }
 
 .mood-tag {
-  padding: 3px 10px;
-  border-radius: 6px;
-  font-size: 11px;
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-xs);
+  font-size: var(--hf-f-xs);
   font-weight: 500;
 }
 
@@ -303,14 +303,14 @@ function onMoodInput() {
 }
 
 .light-note {
-  padding: 16px;
-  border-radius: 12px;
+  padding: var(--hf-s-lg);
+  border-radius: var(--hf-r-md);
   background: rgba(20, 18, 16, 0.8);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
 }
 
 .note-text {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   line-height: 1.8;
   color: rgba(200, 180, 150, 0.7);
   margin: 0;
@@ -319,25 +319,25 @@ function onMoodInput() {
 
 /* 危机热线 */
 .hotline-section {
-  padding: 12px 0;
+  padding: var(--hf-s-md) 0;
   border-bottom: 1px solid rgba(var(--accent-rgb), 0.06);
 }
 
 .hotline-list {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--hf-s-xs);
 }
 
 .hotline-row {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px 12px;
-  border-radius: 8px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
   background: rgba(var(--bg-card-rgb), 0.3);
   border: 1px solid rgba(var(--accent-rgb), 0.04);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   transition: all 0.2s;
 }
 
@@ -357,25 +357,25 @@ function onMoodInput() {
 }
 
 .hotline-hours {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-low);
 }
 
 .hotline-hint {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-low);
-  margin: 8px 0 0;
+  margin: var(--hf-s-sm) 0 0;
   line-height: 1.5;
 }
 
 /* 评分区域 */
 .score-section {
-  padding: 12px 0;
+  padding: var(--hf-s-md) 0;
 }
 
 .score-display {
   display: flex;
-  gap: 16px;
+  gap: var(--hf-s-lg);
   align-items: center;
 }
 
@@ -383,19 +383,19 @@ function onMoodInput() {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2px;
+  gap: var(--hf-s-xxs);
   flex-shrink: 0;
 }
 
 .score-value {
-  font-size: 32px;
+  font-size: var(--hf-f-4xl);
   font-weight: 500;
   font-variant-numeric: tabular-nums;
   line-height: 1;
 }
 
 .score-label {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-low);
 }
 
@@ -403,21 +403,21 @@ function onMoodInput() {
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .score-detail-item {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  font-size: 11px;
+  gap: var(--hf-s-xs);
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
 }
 
 .score-bar {
   height: 4px;
   background: rgba(255, 255, 255, 0.06);
-  border-radius: 2px;
+  border-radius: var(--hf-r-hair);
   overflow: hidden;
 }
 
@@ -425,7 +425,7 @@ function onMoodInput() {
   display: block;
   height: 100%;
   background: var(--success);
-  border-radius: 2px;
+  border-radius: var(--hf-r-hair);
   transition: width 0.5s ease;
 }
 
@@ -448,7 +448,7 @@ function onMoodInput() {
   position: absolute;
   inset: 0;
   background: rgba(255, 255, 255, 0.08);
-  border-radius: 11px;
+  border-radius: var(--hf-r-md);
   transition: 0.3s;
   cursor: pointer;
 }

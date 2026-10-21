@@ -135,43 +135,43 @@ function fmt(iso: string): string {
 <style scoped>
 .rs-panel {
   border: 1px solid rgba(139, 155, 122, 0.25);
-  border-radius: 14px;
-  padding: 18px 20px;
+  border-radius: var(--hf-r-lg);
+  padding: var(--hf-s-lg) var(--hf-s-xl);
   background: rgba(20, 24, 20, 0.35);
-  margin-top: 16px;
+  margin-top: var(--hf-s-lg);
 }
 .rs-panel-head {
   display: flex;
   align-items: baseline;
-  gap: 10px;
-  margin-bottom: 14px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-md);
 }
 .rs-panel-title {
-  font-size: 16px;
+  font-size: var(--hf-f-md);
   font-weight: 600;
   color: #e8e4d8;
 }
 .rs-panel-sub {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(232, 228, 216, 0.55);
 }
 .rs-block {
-  margin-bottom: 14px;
-  padding: 12px 14px;
-  border-radius: 10px;
+  margin-bottom: var(--hf-s-md);
+  padding: var(--hf-s-md) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(139, 155, 122, 0.14);
 }
 .rs-block-label {
   display: block;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(232, 228, 216, 0.6);
-  margin-bottom: 10px;
+  margin-bottom: var(--hf-s-sm);
   letter-spacing: 0.05em;
 }
 .rs-stats {
   display: flex;
-  gap: 20px;
+  gap: var(--hf-s-xl);
   flex-wrap: wrap;
 }
 .rs-stat {
@@ -180,24 +180,24 @@ function fmt(iso: string): string {
   align-items: center;
 }
 .rs-stat-num {
-  font-size: 20px;
+  font-size: var(--hf-f-xl);
   font-weight: 700;
   color: #c9d6b8;
 }
 .rs-stat-label {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(232, 228, 216, 0.5);
 }
 .rs-due-list {
-  margin-bottom: 8px;
+  margin-bottom: var(--hf-s-sm);
 }
 .rs-due-row {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 5px 0;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-xs) 0;
   border-bottom: 1px dashed rgba(139, 155, 122, 0.1);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
 }
 .rs-due-row:last-child {
   border-bottom: none;
@@ -216,21 +216,21 @@ function fmt(iso: string): string {
 }
 .rs-due-urgency {
   flex-shrink: 0;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(240, 192, 64, 0.9);
 }
 .rs-hint {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(232, 228, 216, 0.5);
-  margin: 0 0 8px;
+  margin: 0 0 var(--hf-s-sm);
 }
 .rs-btn {
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(139, 155, 122, 0.25);
-  border-radius: 6px;
+  border-radius: var(--hf-r-xs);
   color: rgba(232, 228, 216, 0.85);
-  font-size: 12px;
-  padding: 6px 14px;
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xs) var(--hf-s-md);
   cursor: pointer;
   transition: background 0.2s;
 }
@@ -256,57 +256,57 @@ function fmt(iso: string): string {
 }
 .rs-progress {
   height: 6px;
-  border-radius: 3px;
+  border-radius: var(--hf-r-hair);
   background: rgba(255, 255, 255, 0.06);
   overflow: hidden;
-  margin-bottom: 10px;
+  margin-bottom: var(--hf-s-sm);
 }
 .rs-progress-fill {
   height: 100%;
-  border-radius: 3px;
+  border-radius: var(--hf-r-hair);
   background: linear-gradient(90deg, rgba(138, 154, 122, 0.5), rgba(138, 154, 122, 0.9));
   transition: width 0.3s ease;
 }
 .rs-card {
   text-align: center;
-  padding: 14px;
-  border-radius: 10px;
+  padding: var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.04);
-  margin-bottom: 10px;
+  margin-bottom: var(--hf-s-sm);
 }
 .rs-card-word {
   display: block;
-  font-size: 22px;
+  font-size: var(--hf-f-xl);
   font-weight: 700;
   color: #e8e4d8;
 }
 .rs-card-def {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   color: rgba(232, 228, 216, 0.75);
-  margin: 6px 0;
+  margin: var(--hf-s-xs) 0;
 }
 .rs-card-meta {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(232, 228, 216, 0.45);
 }
 .rs-row {
   display: flex;
-  gap: 8px;
+  gap: var(--hf-s-sm);
   justify-content: center;
 }
 .rs-session-meta {
   text-align: center;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(232, 228, 216, 0.5);
-  margin: 8px 0 0;
+  margin: var(--hf-s-sm) 0 0;
 }
 .rs-history-row {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 5px 0;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-xs) 0;
   border-bottom: 1px dashed rgba(139, 155, 122, 0.1);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
 }
 .rs-history-row:last-child {
   border-bottom: none;

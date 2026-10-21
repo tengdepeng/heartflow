@@ -92,9 +92,9 @@ const ringStyle = computed(() => ({
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding: 18px;
-  border-radius: 18px;
+  gap: var(--hf-s-md);
+  padding: var(--hf-s-lg);
+  border-radius: var(--hf-r-lg);
   background: rgba(14, 16, 24, 0.42);
   border: 1px solid rgba(255, 255, 255, 0.06);
   backdrop-filter: blur(10px);
@@ -103,30 +103,30 @@ const ringStyle = computed(() => ({
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 .ta-panel-title {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-weight: 600;
   letter-spacing: 1px;
   color: rgba(240, 242, 255, 0.92);
 }
 .ta-panel-sub {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   letter-spacing: 1px;
   color: var(--text-low);
 }
 .ta-block {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 12px;
-  border-radius: 12px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.05);
 }
 .ta-block-label {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   font-weight: 600;
   letter-spacing: 1px;
   color: var(--text-medium);
@@ -134,7 +134,7 @@ const ringStyle = computed(() => ({
 .ta-momentum {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: var(--hf-s-md);
 }
 .ta-score-ring {
   width: 52px;
@@ -155,48 +155,48 @@ const ringStyle = computed(() => ({
 }
 .ta-score-num {
   position: relative;
-  font-size: 15px;
+  font-size: var(--hf-f-base);
   font-weight: 600;
 }
 .ta-score-label {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-weight: 500;
 }
 .ta-stats {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .ta-stat {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2px;
-  padding: 8px 4px;
-  border-radius: 10px;
+  gap: var(--hf-s-xxs);
+  padding: var(--hf-s-sm) var(--hf-s-xs);
+  border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.03);
 }
 .ta-stat-num {
-  font-size: 16px;
+  font-size: var(--hf-f-md);
   font-weight: 600;
   color: rgba(240, 242, 255, 0.92);
 }
 .ta-stat-label {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: var(--text-low);
 }
 .ta-span {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-low);
 }
 .ta-type {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 11px;
+  gap: var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
 }
 .ta-type-icon {
-  font-size: 14px;
+  font-size: var(--hf-icon-micro);
 }
 .ta-type-label {
   color: rgba(240, 242, 255, 0.8);
@@ -205,13 +205,13 @@ const ringStyle = computed(() => ({
 .ta-type-bar {
   flex: 1;
   height: 5px;
-  border-radius: 3px;
+  border-radius: var(--hf-r-hair);
   background: rgba(255, 255, 255, 0.06);
   overflow: hidden;
 }
 .ta-type-fill {
   height: 100%;
-  border-radius: 3px;
+  border-radius: var(--hf-r-hair);
 }
 .ta-type-count {
   color: var(--text-low);
@@ -221,11 +221,11 @@ const ringStyle = computed(() => ({
 .ta-city {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 6px 8px;
-  border-radius: 8px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
   background: rgba(255, 255, 255, 0.03);
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
 }
 .ta-city-rank {
   color: var(--text-low);
@@ -244,10 +244,10 @@ const ringStyle = computed(() => ({
 }
 .ta-insight {
   margin: 0;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   line-height: 1.7;
   color: rgba(240, 242, 255, 0.7);
-  padding-left: 10px;
+  padding-left: var(--hf-s-sm);
   border-left: 2px solid rgba(107, 159, 196, 0.4);
 }
 </style>

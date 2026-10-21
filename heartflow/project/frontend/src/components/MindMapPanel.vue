@@ -252,9 +252,9 @@ function removeNode(node: MindNode) {
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding: 18px;
-  border-radius: 18px;
+  gap: var(--hf-s-md);
+  padding: var(--hf-s-lg);
+  border-radius: var(--hf-r-lg);
   background: rgba(14, 16, 24, 0.42);
   border: 1px solid rgba(255, 255, 255, 0.06);
   backdrop-filter: blur(10px);
@@ -263,30 +263,30 @@ function removeNode(node: MindNode) {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 .mm-panel-title {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-weight: 600;
   letter-spacing: 1px;
   color: rgba(240, 242, 255, 0.92);
 }
 .mm-panel-sub {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   letter-spacing: 1px;
   color: var(--text-low);
 }
 .mm-block {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 12px;
-  border-radius: 12px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.05);
 }
 .mm-block-label {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   font-weight: 600;
   letter-spacing: 1px;
   color: var(--text-medium);
@@ -294,51 +294,51 @@ function removeNode(node: MindNode) {
 .mm-stats {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .mm-stat {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2px;
-  padding: 8px 4px;
-  border-radius: 10px;
+  gap: var(--hf-s-xxs);
+  padding: var(--hf-s-sm) var(--hf-s-xs);
+  border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.03);
 }
 .mm-stat-num {
-  font-size: 18px;
+  font-size: var(--hf-f-lg);
   font-weight: 600;
   color: rgba(240, 242, 255, 0.92);
 }
 .mm-stat-label {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: var(--text-low);
 }
 .mm-row {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--hf-s-xs);
   flex-wrap: wrap;
 }
 .mm-input {
   flex: 1;
   min-width: 0;
-  padding: 6px 8px;
+  padding: var(--hf-s-xs) var(--hf-s-sm);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   background: rgba(255, 255, 255, 0.04);
   color: rgba(240, 242, 255, 0.85);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   outline: none;
 }
 .mm-btn {
-  padding: 7px 12px;
-  border-radius: 8px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(255, 255, 255, 0.1);
   background: rgba(255, 255, 255, 0.05);
   color: rgba(240, 242, 255, 0.8);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
 }
@@ -352,30 +352,30 @@ function removeNode(node: MindNode) {
   color: #f0c040;
 }
 .mm-hint {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-low);
 }
 .mm-map-chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 .mm-chip {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   
-  padding: 4px 10px;
-  border-radius: 12px;
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  border-radius: var(--hf-r-md);
   border: 1px solid rgba(255, 255, 255, 0.08);
   background: transparent;
   color: rgba(240, 242, 255, 0.6);
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
   transition: all 0.2s;
 
-  min-height: 26px;
+  min-height: var(--hf-ctrl-mini);
 }
 .mm-chip.active {
   background: rgba(240, 192, 64, 0.12);
@@ -389,16 +389,16 @@ function removeNode(node: MindNode) {
 }
 .mm-view-tabs {
   display: inline-flex;
-  gap: 2px;
-  padding: 2px;
+  gap: var(--hf-s-xxs);
+  padding: var(--hf-s-xxs);
   border: 1px solid var(--hf-border);
-  border-radius: 999px;
+  border-radius: var(--hf-r-pill);
 }
 .mm-view-tab {
-  padding: 2px 12px;
-  font-size: 11px;
+  padding: var(--hf-s-xxs) var(--hf-s-md);
+  font-size: var(--hf-f-xs);
   border: none;
-  border-radius: 999px;
+  border-radius: var(--hf-r-pill);
   background: transparent;
   color: inherit;
   cursor: pointer;
@@ -410,32 +410,32 @@ function removeNode(node: MindNode) {
 }
 .mm-outline-input {
   width: 100%;
-  margin: 4px 0 8px;
-  padding: 8px 10px;
+  margin: var(--hf-s-xs) 0 var(--hf-s-sm);
+  padding: var(--hf-s-sm) var(--hf-s-sm);
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   line-height: 1.7;
   color: inherit;
   background: var(--hf-bg);
   border: 1px solid var(--hf-border);
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   resize: vertical;
 }
 .mm-tree {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--hf-s-xxs);
   max-height: 300px;
   overflow: auto;
 }
 .mm-node {
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 4px 6px;
-  border-radius: 6px;
+  gap: var(--hf-s-xs);
+  padding: var(--hf-s-xs) var(--hf-s-xs);
+  border-radius: var(--hf-r-xs);
   background: rgba(255, 255, 255, 0.02);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
 }
 .mm-node.root {
   background: rgba(240, 192, 64, 0.08);
@@ -446,7 +446,7 @@ function removeNode(node: MindNode) {
   border: none;
   background: transparent;
   color: rgba(240, 242, 255, 0.5);
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   cursor: pointer;
   flex-shrink: 0;
   display: flex;
@@ -476,13 +476,13 @@ function removeNode(node: MindNode) {
 }
 .mm-node-tags {
   display: flex;
-  gap: 3px;
+  gap: var(--hf-s-xxs);
 }
 .mm-node-tag {
-  padding: 0 5px;
-  border-radius: 3px;
+  padding: 0 var(--hf-s-xs);
+  border-radius: var(--hf-r-hair);
   background: rgba(255, 255, 255, 0.06);
-  font-size: 9px;
+  font-size: var(--hf-f-micro);
   color: rgba(240, 242, 255, 0.4);
 }
 .mm-node-add,
@@ -490,10 +490,10 @@ function removeNode(node: MindNode) {
   width: 18px;
   height: 18px;
   border: none;
-  border-radius: 4px;
+  border-radius: var(--hf-r-xs);
   background: transparent;
   color: rgba(240, 242, 255, 0.3);
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   cursor: pointer;
   flex-shrink: 0;
   display: flex;
@@ -516,14 +516,14 @@ function removeNode(node: MindNode) {
 .mm-add-child {
   display: flex;
   align-items: center;
-  gap: 6px;
-  margin-top: 8px;
+  gap: var(--hf-s-xs);
+  margin-top: var(--hf-s-sm);
 }
 .mm-empty {
   margin: 0;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-low);
   text-align: center;
-  padding: 12px 0;
+  padding: var(--hf-s-md) 0;
 }
 </style>

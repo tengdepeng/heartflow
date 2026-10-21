@@ -76,26 +76,26 @@ function onSelectAll() {
 .lip {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  padding: 8px;
+  gap: var(--hf-s-xs);
+  padding: var(--hf-s-sm);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   background: rgba(0, 0, 0, 0.2);
 }
 .lip-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
-.lip-head-title { font-size: 12px; color: rgba(255, 255, 255, 0.5); }
+.lip-head-title { font-size: var(--hf-f-xs); color: rgba(255, 255, 255, 0.5); }
 .lip-select-all {
-  padding: 4px 10px;
+  padding: var(--hf-s-xs) var(--hf-s-sm);
   border: 1px solid rgba(160, 124, 140, 0.4);
-  border-radius: 6px;
+  border-radius: var(--hf-r-xs);
   background: rgba(160, 124, 140, 0.1);
   color: rgba(255, 255, 255, 0.75);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   cursor: pointer;
 }
 .lip-select-all:hover { background: rgba(160, 124, 140, 0.2); }
@@ -106,19 +106,19 @@ function onSelectAll() {
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--hf-s-xs);
   max-height: 180px;
   overflow-y: auto;
 }
 .lip-item {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 4px 8px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-xs) var(--hf-s-sm);
   border: 1px solid transparent;
-  border-radius: 6px;
+  border-radius: var(--hf-r-xs);
   background: rgba(255, 255, 255, 0.03);
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: rgba(255, 255, 255, 0.7);
   cursor: pointer;
   transition: border-color 0.15s, background 0.15s;
@@ -128,9 +128,9 @@ function onSelectAll() {
 
 .lip-badge {
   flex-shrink: 0;
-  padding: 1px 6px;
-  border-radius: 4px;
-  font-size: 11px;
+  padding: var(--hf-s-xxs) var(--hf-s-xs);
+  border-radius: var(--hf-r-xs);
+  font-size: var(--hf-f-xs);
   color: rgba(255, 255, 255, 0.6);
   background: rgba(124, 108, 240, 0.16);
 }
@@ -140,7 +140,7 @@ function onSelectAll() {
 .lip-title { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .lip-archived {
   flex-shrink: 0;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(255, 255, 255, 0.35);
 }
 </style>

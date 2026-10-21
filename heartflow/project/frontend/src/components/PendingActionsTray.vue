@@ -120,7 +120,7 @@ onUnmounted(() => {
   z-index: 9000;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--hf-s-sm);
   max-width: 320px;
   pointer-events: none;
 }
@@ -130,8 +130,8 @@ onUnmounted(() => {
   background: rgba(22, 24, 30, 0.94);
   border: 1px solid var(--glass-border-faint);
   border-left: 3px solid var(--accent, #d4a574);
-  border-radius: 12px;
-  padding: 12px 14px;
+  border-radius: var(--hf-r-md);
+  padding: var(--hf-s-md) var(--hf-s-md);
   box-shadow: 0 8px 28px rgba(0, 0, 0, 0.4);
   backdrop-filter: blur(8px);
 }
@@ -143,15 +143,15 @@ onUnmounted(() => {
 .pat-card__head {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin-bottom: 6px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-xs);
 }
 
 .pat-badge {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   font-weight: 600;
-  padding: 2px 8px;
-  border-radius: 999px;
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
   color: #1a1c22;
 }
 
@@ -164,27 +164,27 @@ onUnmounted(() => {
 }
 
 .pat-kind {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(255, 255, 255, 0.5);
 }
 
 .pat-msg {
-  margin: 0 0 10px;
-  font-size: 13px;
+  margin: 0 0 var(--hf-s-sm);
+  font-size: var(--hf-f-sm);
   line-height: 1.5;
   color: rgba(255, 255, 255, 0.92);
 }
 
 .pat-actions {
   display: flex;
-  gap: 8px;
+  gap: var(--hf-s-sm);
   justify-content: flex-end;
 }
 
 .pat-btn {
-  font-size: 12px;
-  padding: 5px 14px;
-  border-radius: 8px;
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xs) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
   border: 1px solid var(--glass-border);
   background: transparent;
   color: rgba(255, 255, 255, 0.8);

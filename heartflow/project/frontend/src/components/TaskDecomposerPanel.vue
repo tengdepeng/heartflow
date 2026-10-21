@@ -126,9 +126,9 @@ function removePlan(planId: string) {
 .tdp-panel {
   background: linear-gradient(160deg, rgba(138, 154, 122, 0.10), rgba(138, 154, 122, 0.03));
   border: 1px solid rgba(138, 154, 122, 0.28);
-  border-radius: 16px;
-  padding: 18px 20px;
-  margin-top: 16px;
+  border-radius: var(--hf-r-lg);
+  padding: var(--hf-s-lg) var(--hf-s-xl);
+  margin-top: var(--hf-s-lg);
   color: var(--text-primary, #e8e0d8);
 }
 
@@ -136,74 +136,74 @@ function removePlan(planId: string) {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 14px;
+  margin-bottom: var(--hf-s-md);
 }
 
 .tdp-head-left {
   display: flex;
   align-items: baseline;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 
 .tdp-title {
-  font-size: 16px;
+  font-size: var(--hf-f-md);
   font-weight: 700;
 }
 
 .tdp-sub {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   opacity: 0.65;
 }
 
 .tdp-badge {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-weight: 600;
-  padding: 4px 10px;
-  border-radius: 999px;
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
   background: rgba(138, 154, 122, 0.22);
   color: #8a9a7a;
 }
 
 .tdp-block {
-  margin-top: 14px;
-  padding-top: 14px;
+  margin-top: var(--hf-s-md);
+  padding-top: var(--hf-s-md);
   border-top: 1px dashed rgba(138, 154, 122, 0.2);
 }
 
 .tdp-block-title {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-weight: 600;
-  margin-bottom: 6px;
+  margin-bottom: var(--hf-s-xs);
 }
 
 .tdp-hint {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   opacity: 0.6;
-  margin-bottom: 10px;
+  margin-bottom: var(--hf-s-sm);
 }
 
 .tdp-input-row {
   display: flex;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 
 .tdp-input {
   flex: 1;
   background: rgba(0, 0, 0, 0.25);
   border: 1px solid rgba(138, 154, 122, 0.3);
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   color: inherit;
-  padding: 8px 12px;
-  font-size: 13px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  font-size: var(--hf-f-sm);
 }
 
 .tdp-btn {
   background: rgba(138, 154, 122, 0.18);
   border: 1px solid rgba(138, 154, 122, 0.4);
   color: inherit;
-  border-radius: 8px;
-  padding: 8px 16px;
-  font-size: 13px;
+  border-radius: var(--hf-r-sm);
+  padding: var(--hf-s-sm) var(--hf-s-lg);
+  font-size: var(--hf-f-sm);
   cursor: pointer;
   white-space: nowrap;
 }
@@ -218,48 +218,48 @@ function removePlan(planId: string) {
 }
 
 .tdp-preview {
-  margin-top: 12px;
+  margin-top: var(--hf-s-md);
   background: rgba(0, 0, 0, 0.2);
   border: 1px solid rgba(138, 154, 122, 0.2);
-  border-radius: 10px;
-  padding: 12px;
+  border-radius: var(--hf-r-md);
+  padding: var(--hf-s-md);
 }
 
 .tdp-preview-head {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin-bottom: 10px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-sm);
 }
 
 .tdp-intent-chip {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-weight: 600;
-  padding: 2px 8px;
-  border-radius: 999px;
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
   background: rgba(138, 154, 122, 0.22);
   color: #8a9a7a;
 }
 
 .tdp-preview-task {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   opacity: 0.85;
 }
 
 .tdp-steps {
   list-style: none;
   padding: 0;
-  margin: 0 0 10px;
+  margin: 0 0 var(--hf-s-sm);
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 
 .tdp-step {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 13px;
+  gap: var(--hf-s-sm);
+  font-size: var(--hf-f-sm);
 }
 
 .tdp-step-idx {
@@ -270,7 +270,7 @@ function removePlan(planId: string) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   flex-shrink: 0;
 }
 
@@ -279,9 +279,9 @@ function removePlan(planId: string) {
 }
 
 .tdp-step-pri {
-  font-size: 11px;
-  padding: 1px 6px;
-  border-radius: 6px;
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xxs) var(--hf-s-xs);
+  border-radius: var(--hf-r-xs);
 }
 
 .tdp-pri--high {
@@ -300,40 +300,40 @@ function removePlan(planId: string) {
 }
 
 .tdp-step-est {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   opacity: 0.55;
 }
 
 .tdp-list {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 
 .tdp-card {
   background: rgba(0, 0, 0, 0.2);
   border: 1px solid rgba(138, 154, 122, 0.2);
-  border-radius: 10px;
-  padding: 12px;
+  border-radius: var(--hf-r-md);
+  padding: var(--hf-s-md);
 }
 
 .tdp-card-head {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin-bottom: 6px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-xs);
 }
 
 .tdp-card-task {
   font-weight: 600;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   flex: 1;
 }
 
 .tdp-card-intent {
-  font-size: 11px;
-  padding: 2px 8px;
-  border-radius: 999px;
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
   background: rgba(138, 154, 122, 0.18);
   color: #8a9a7a;
 }
@@ -346,32 +346,32 @@ function removePlan(planId: string) {
   background: none;
   border: none;
   color: #c46a5a;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   cursor: pointer;
-  padding: 2px 4px;
+  padding: var(--hf-s-xxs) var(--hf-s-xs);
 
-  min-height: 26px;
+  min-height: var(--hf-ctrl-mini);
 }
 
 .tdp-card-progress {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   opacity: 0.65;
-  margin-bottom: 8px;
+  margin-bottom: var(--hf-s-sm);
 }
 
 .tdp-card-steps {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 
 .tdp-step-chip {
   background: rgba(138, 154, 122, 0.12);
   border: 1px solid rgba(138, 154, 122, 0.25);
   color: inherit;
-  border-radius: 999px;
-  padding: 4px 10px;
-  font-size: 12px;
+  border-radius: var(--hf-r-pill);
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
   cursor: pointer;
 }
 
@@ -387,8 +387,8 @@ function removePlan(planId: string) {
 }
 
 .tdp-empty {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   opacity: 0.6;
-  padding: 10px 0;
+  padding: var(--hf-s-sm) 0;
 }
 </style>

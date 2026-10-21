@@ -41,7 +41,7 @@ const iconMap: Record<string, string> = {
   z-index: var(--z-modal);
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
   pointer-events: none;
   --toast-offset-top: 20px;
   --toast-offset-right: 20px;
@@ -52,11 +52,11 @@ const iconMap: Record<string, string> = {
 .toast-item {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--hf-s-sm);
   /* 12px = --spacing-sm + --spacing-xs，用 token 表达离网值但仍在 8px 基准上 */
   padding: calc(var(--spacing-sm) + var(--spacing-xs)) var(--spacing-md);
   border-radius: var(--glass-radius-sm, 10px);
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   line-height: 1.4;
   background-color: rgba(26, 24, 30, var(--glass-clear-a-chip));
   background-image: var(--glass-clear-sheen);
@@ -102,7 +102,7 @@ const iconMap: Record<string, string> = {
 }
 
 .toast-icon {
-  font-size: 16px;
+  font-size: var(--hf-icon-sm);
   flex-shrink: 0;
   width: 20px;
   text-align: center;
@@ -123,7 +123,7 @@ const iconMap: Record<string, string> = {
   border: none;
   background: rgba(255, 255, 255, 0.06);
   color: var(--text-secondary);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   line-height: 1;
   cursor: pointer;
   display: flex;

@@ -277,23 +277,23 @@ function openReading(b: Book): void {
 .sgp {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: var(--hf-s-md);
 }
 
 .sgp-tools {
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 12px;
+  gap: var(--hf-s-md);
 }
 
 .sgp-stats {
   display: flex;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 
 .sgp-stat {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.5);
   white-space: nowrap;
 }
@@ -301,48 +301,48 @@ function openReading(b: Book): void {
 .sgp-section {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding-top: 10px;
+  gap: var(--hf-s-sm);
+  padding-top: var(--hf-s-sm);
   border-top: 1px solid rgba(var(--accent-rgb), 0.06);
 }
 
 .sgp-sec-head {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .sgp-sec-name {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-weight: 500;
   color: var(--accent);
   letter-spacing: 1px;
 }
 
 .sgp-sec-count {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.5);
 }
 
 .sgp-empty {
   margin: 0;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
-  padding: 12px 0;
+  padding: var(--hf-s-md) 0;
 }
 
 .sgp-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
-  gap: 14px;
+  gap: var(--hf-s-md);
 }
 
 .sgp-card {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  padding: 8px;
-  border-radius: 12px;
+  gap: var(--hf-s-xs);
+  padding: var(--hf-s-sm);
+  border-radius: var(--hf-r-md);
   background: rgba(var(--bg-card-rgb), 0.45);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   transition: border-color 0.2s, transform 0.15s;
@@ -364,7 +364,7 @@ function openReading(b: Book): void {
   aspect-ratio: 3 / 4;
   padding: 0;
   border: none;
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   overflow: hidden;
   cursor: pointer;
   background: rgba(0, 0, 0, 0.25);
@@ -383,7 +383,7 @@ function openReading(b: Book): void {
   justify-content: center;
   width: 100%;
   height: 100%;
-  font-size: 22px;
+  font-size: var(--hf-f-xl);
   font-weight: 500;
   color: rgba(255, 255, 255, 0.82);
   letter-spacing: 2px;
@@ -422,7 +422,7 @@ function openReading(b: Book): void {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 9px;
+  font-size: var(--hf-f-micro);
   font-variant-numeric: tabular-nums;
   color: rgba(255, 255, 255, 0.9);
   pointer-events: none;
@@ -431,12 +431,12 @@ function openReading(b: Book): void {
 .sgp-meta {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--hf-s-xxs);
   min-width: 0;
 }
 
 .sgp-name {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--text-primary-rgb), 0.9);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -444,7 +444,7 @@ function openReading(b: Book): void {
 }
 
 .sgp-author {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: rgba(var(--text-primary-rgb), 0.4);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -454,23 +454,23 @@ function openReading(b: Book): void {
 .sgp-actions {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: var(--hf-s-xs);
 }
 
 .sgp-tags {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 4px;
+  gap: var(--hf-s-xs);
 }
 
 .sgp-tag {
   display: inline-flex;
   align-items: center;
-  gap: 2px;
-  font-size: 9px;
-  padding: 2px 7px;
-  border-radius: 6px;
+  gap: var(--hf-s-xxs);
+  font-size: var(--hf-f-micro);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-xs);
   background: rgba(var(--accent-rgb), 0.1);
   color: rgba(var(--text-primary-rgb), 0.6);
   white-space: nowrap;
@@ -481,9 +481,9 @@ function openReading(b: Book): void {
   background: transparent;
   color: inherit;
   cursor: pointer;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   line-height: 1;
-  padding: 0 0 0 2px;
+  padding: 0 0 0 var(--hf-s-xxs);
   opacity: 0.55;
 }
 
@@ -494,9 +494,9 @@ function openReading(b: Book): void {
 
 .sgp-tag-input {
   width: 64px;
-  font-size: 9px;
-  padding: 1px 5px;
-  border-radius: 6px;
+  font-size: var(--hf-f-micro);
+  padding: var(--hf-s-xxs) var(--hf-s-xs);
+  border-radius: var(--hf-r-xs);
   border: 1px solid rgba(var(--accent-rgb), 0.25);
   background: rgba(0, 0, 0, 0.2);
   color: var(--text-high);
@@ -513,10 +513,10 @@ function openReading(b: Book): void {
   background: transparent;
   color: rgba(var(--accent-rgb), 0.6);
   cursor: pointer;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   line-height: 1;
-  padding: 1px 6px;
-  border-radius: 6px;
+  padding: var(--hf-s-xxs) var(--hf-s-xs);
+  border-radius: var(--hf-r-xs);
 }
 
 .sgp-tag-add:hover {
@@ -529,10 +529,10 @@ function openReading(b: Book): void {
   background: rgba(var(--accent-rgb), 0.08);
   color: var(--accent);
   cursor: pointer;
-  font-size: 9px;
+  font-size: var(--hf-f-micro);
   line-height: 1;
-  padding: 2px 7px;
-  border-radius: 6px;
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-xs);
   font-family: inherit;
 }
 
@@ -550,10 +550,10 @@ function openReading(b: Book): void {
   border: none;
   background: transparent;
   cursor: pointer;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   line-height: 1;
-  padding: 3px 4px;
-  border-radius: 6px;
+  padding: var(--hf-s-xxs) var(--hf-s-xs);
+  border-radius: var(--hf-r-xs);
   filter: grayscale(1) opacity(0.5);
   transition: filter 0.15s, background 0.15s;
 }
@@ -571,10 +571,10 @@ function openReading(b: Book): void {
   border: 1px solid rgba(var(--accent-rgb), 0.3);
   background: rgba(var(--accent-rgb), 0.12);
   color: var(--accent);
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   font-family: inherit;
-  padding: 3px 10px;
-  border-radius: 12px;
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-md);
   cursor: pointer;
   white-space: nowrap;
 }
@@ -586,7 +586,7 @@ function openReading(b: Book): void {
 
 .sgp-hidden-note {
   margin: 0;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--text-primary-rgb), 0.4);
   text-align: center;
 }
@@ -594,7 +594,7 @@ function openReading(b: Book): void {
 @media (max-width: 480px) {
   .sgp-grid {
     grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
-    gap: 10px;
+    gap: var(--hf-s-sm);
   }
 }
 </style>

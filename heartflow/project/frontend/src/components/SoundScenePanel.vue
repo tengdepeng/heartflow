@@ -206,34 +206,34 @@ watch(scene, () => {
 .ssp {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: var(--hf-s-md);
 }
 .ssp-head {
   display: flex;
   align-items: baseline;
-  gap: 10px;
+  gap: var(--hf-s-sm);
   flex-wrap: wrap;
 }
 .ssp-title {
-  font-size: 16px;
+  font-size: var(--hf-f-md);
   font-weight: 700;
 }
 .ssp-sub {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   opacity: 0.6;
 }
 .ssp-scenes {
   display: flex;
-  gap: 8px;
+  gap: var(--hf-s-sm);
   flex-wrap: wrap;
 }
 .ssp-scene {
-  padding: 6px 14px;
-  border-radius: 999px;
+  padding: var(--hf-s-xs) var(--hf-s-md);
+  border-radius: var(--hf-r-pill);
   border: 1px solid rgba(var(--accent-rgb), 0.35);
   background: transparent;
   color: inherit;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   cursor: pointer;
 }
 .ssp-scene.active {
@@ -243,24 +243,24 @@ watch(scene, () => {
 .ssp-block {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding: 12px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-md);
   border: 1px solid rgba(var(--accent-rgb), 0.18);
-  border-radius: 10px;
+  border-radius: var(--hf-r-md);
   background: rgba(var(--accent-rgb), 0.05);
 }
 .ssp-block-label {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-weight: 600;
   opacity: 0.7;
 }
 .ssp-active {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 .ssp-active-icon {
-  font-size: 26px;
+  font-size: var(--hf-icon-lg);
 }
 .ssp-active-body {
   display: flex;
@@ -268,18 +268,18 @@ watch(scene, () => {
   flex: 1;
 }
 .ssp-active-name {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
 }
 .ssp-active-note {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   opacity: 0.6;
 }
 .ssp-active-gain {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   opacity: 0.7;
 }
 .ssp-empty {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   opacity: 0.55;
   margin: 0;
 }
@@ -287,29 +287,29 @@ watch(scene, () => {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 .ssp-input {
   flex: 0 1 180px;
-  padding: 6px 10px;
-  border-radius: 8px;
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.3);
   background: transparent;
   color: inherit;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
 }
 .ssp-cats {
   display: flex;
-  gap: 6px;
+  gap: var(--hf-s-xs);
   flex-wrap: wrap;
 }
 .ssp-cat {
-  padding: 4px 10px;
-  border-radius: 8px;
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.25);
   background: transparent;
   color: inherit;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   cursor: pointer;
 }
 .ssp-cat.active {
@@ -318,14 +318,14 @@ watch(scene, () => {
 .ssp-list {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 .ssp-item {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 8px 10px;
-  border-radius: 8px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-sm) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.15);
   background: transparent;
   color: inherit;
@@ -337,7 +337,7 @@ watch(scene, () => {
   background: rgba(var(--accent-rgb), 0.12);
 }
 .ssp-item-icon {
-  font-size: 20px;
+  font-size: var(--hf-icon-md);
 }
 .ssp-item-body {
   display: flex;
@@ -346,35 +346,35 @@ watch(scene, () => {
   min-width: 0;
 }
 .ssp-item-name {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
 }
 .ssp-item-note {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   opacity: 0.6;
 }
 .ssp-item-scenes {
   display: flex;
-  gap: 4px;
+  gap: var(--hf-s-xs);
 }
 .ssp-item-scene {
-  font-size: 10px;
-  padding: 2px 6px;
-  border-radius: 999px;
+  font-size: var(--hf-f-micro);
+  padding: var(--hf-s-xxs) var(--hf-s-xs);
+  border-radius: var(--hf-r-pill);
   background: rgba(var(--accent-rgb), 0.12);
 }
 .ssp-config {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .ssp-config-row {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 .ssp-config-name {
   flex: 0 0 72px;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
 }
 .ssp-range {
   flex: 1;
@@ -382,7 +382,7 @@ watch(scene, () => {
 }
 .ssp-config-val {
   flex: 0 0 44px;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   text-align: right;
   opacity: 0.8;
 }

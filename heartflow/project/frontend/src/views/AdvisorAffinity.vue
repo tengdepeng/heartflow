@@ -321,7 +321,7 @@ function progressStyle(affinity: number): Record<string, string> {
 .af {
   max-width: 600px;
   margin: 0 auto;
-  padding: 40px 32px 80px;
+  padding: var(--hf-s-4xl) var(--hf-s-3xl) 80px;
   min-height: 100%;
   background: transparent;
   position: relative;
@@ -367,7 +367,7 @@ function progressStyle(affinity: number): Record<string, string> {
 /* ---- Header ---- */
 .af-header {
   text-align: center;
-  margin-bottom: 36px;
+  margin-bottom: var(--hf-s-3xl);
   position: relative;
   z-index: 1;
 }
@@ -376,8 +376,8 @@ function progressStyle(affinity: number): Record<string, string> {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
-  margin-bottom: 16px;
+  gap: var(--hf-s-md);
+  margin-bottom: var(--hf-s-lg);
 }
 
 .orn-line {
@@ -393,20 +393,20 @@ function progressStyle(affinity: number): Record<string, string> {
 
 .orn-diamond {
   color: var(--accent);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   opacity: 0.7;
 }
 
 .header-kicker {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.5);
   letter-spacing: 3px;
-  margin-bottom: 8px;
+  margin-bottom: var(--hf-s-sm);
   text-transform: uppercase;
 }
 
 .af-title {
-  font-size: 24px;
+  font-size: var(--hf-f-2xl);
   font-weight: 600;
   letter-spacing: 4px;
   color: var(--accent);
@@ -416,16 +416,16 @@ function progressStyle(affinity: number): Record<string, string> {
 .af-overview {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-  margin-bottom: 32px;
+  gap: var(--hf-s-md);
+  margin-bottom: var(--hf-s-3xl);
   position: relative;
   z-index: 1;
 }
 
 .af-overview-card {
-  padding: 16px 12px;
+  padding: var(--hf-s-lg) var(--hf-s-md);
   text-align: center;
-  border-radius: 12px;
+  border-radius: var(--hf-r-md);
   background: rgba(var(--accent-rgb), 0.04);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
   transition: border-color 0.3s, background 0.3s;
@@ -437,16 +437,16 @@ function progressStyle(affinity: number): Record<string, string> {
 }
 
 .af-stat-value {
-  font-size: 22px;
+  font-size: var(--hf-f-xl);
   font-weight: 700;
   color: var(--accent);
   line-height: 1.2;
 }
 
 .af-stat-label {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.5);
-  margin-top: 4px;
+  margin-top: var(--hf-s-xs);
   letter-spacing: 1px;
 }
 
@@ -454,22 +454,22 @@ function progressStyle(affinity: number): Record<string, string> {
 .af-grid {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  margin-bottom: 24px;
+  gap: var(--hf-s-lg);
+  margin-bottom: var(--hf-s-2xl);
   position: relative;
   z-index: 1;
 }
 
 /* ---- Card ---- */
 .af-card {
-  padding: 20px;
-  border-radius: 16px;
+  padding: var(--hf-s-xl);
+  border-radius: var(--hf-r-lg);
   background: rgba(var(--accent-rgb), 0.03);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   transition: all 0.3s;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: var(--hf-s-lg);
   position: relative;
   z-index: 1;
 }
@@ -488,7 +488,7 @@ function progressStyle(affinity: number): Record<string, string> {
 .af-card-hd {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: var(--hf-s-md);
 }
 
 .af-avatar {
@@ -503,36 +503,36 @@ function progressStyle(affinity: number): Record<string, string> {
 }
 
 .af-card-icon {
-  font-size: 22px;
+  font-size: var(--hf-icon-md);
 }
 
 .af-card-meta {
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--hf-s-xxs);
 }
 
 .af-name {
-  font-size: 16px;
+  font-size: var(--hf-f-md);
   font-weight: 600;
   color: var(--text-primary);
 }
 
 .af-role {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.5);
 }
 
 .af-card-pers {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.3);
 }
 
 .af-card-tier {
-  padding: 4px 12px;
-  border-radius: 20px;
-  font-size: 12px;
+  padding: var(--hf-s-xs) var(--hf-s-md);
+  border-radius: var(--hf-r-badge);
+  font-size: var(--hf-f-xs);
   font-weight: 500;
   white-space: nowrap;
 }
@@ -541,14 +541,14 @@ function progressStyle(affinity: number): Record<string, string> {
 .af-card-progress {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .af-card-tier-label {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 12px;
+  gap: var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
 }
 
 .af-card-tier-cur {
@@ -558,35 +558,35 @@ function progressStyle(affinity: number): Record<string, string> {
 
 .af-card-tier-nxt {
   color: rgba(var(--accent-rgb), 0.25);
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
 }
 
 .af-bar {
   width: 100%;
   height: 8px;
-  border-radius: 4px;
+  border-radius: var(--hf-r-xs);
   background: rgba(var(--accent-rgb), 0.08);
   overflow: hidden;
 }
 
 .af-fill {
   height: 100%;
-  border-radius: 4px;
+  border-radius: var(--hf-r-xs);
   transition: width 0.5s ease, background 0.5s ease;
 }
 
 .af-card-stats {
   display: flex;
   justify-content: space-between;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.35);
 }
 
 /* ---- Bonded badge ---- */
 .af-card-bonded {
   text-align: center;
-  padding: 6px 0;
-  font-size: 13px;
+  padding: var(--hf-s-xs) 0;
+  font-size: var(--hf-f-sm);
   font-weight: 500;
   color: var(--accent);
   border-top: 1px solid rgba(var(--accent-rgb), 0.15);
@@ -598,12 +598,12 @@ function progressStyle(affinity: number): Record<string, string> {
 .af-btn-back {
   display: block;
   width: 100%;
-  padding: 12px;
-  border-radius: 12px;
+  padding: var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
   background: rgba(var(--accent-rgb), 0.03);
   color: rgba(var(--accent-rgb), 0.5);
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-family: inherit;
   cursor: pointer;
   transition: all 0.2s;
@@ -620,20 +620,20 @@ function progressStyle(affinity: number): Record<string, string> {
 /* ---- INCR-443：层级分布条 ---- */
 .af-dist {
   display: flex;
-  gap: 6px;
-  margin-bottom: 24px;
+  gap: var(--hf-s-xs);
+  margin-bottom: var(--hf-s-2xl);
   position: relative;
   z-index: 1;
 }
 .af-dist-seg {
   flex: 1;
   min-height: 56px;
-  border-radius: 12px;
+  border-radius: var(--hf-r-md);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 2px;
+  gap: var(--hf-s-xxs);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   transition: transform 0.2s, border-color 0.2s;
 }
@@ -642,46 +642,46 @@ function progressStyle(affinity: number): Record<string, string> {
   border-color: rgba(var(--accent-rgb), 0.25);
 }
 .af-dist-seg.af-dist-empty { opacity: 0.4; }
-.af-dist-n { font-size: 18px; font-weight: 700; }
-.af-dist-label { font-size: 10px; letter-spacing: 1px; opacity: 0.85; }
+.af-dist-n { font-size: var(--hf-f-lg); font-weight: 700; }
+.af-dist-label { font-size: var(--hf-f-micro); letter-spacing: 1px; opacity: 0.85; }
 
 /* ---- INCR-443：每卡旅程元数据 ---- */
 .af-card-meta-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--hf-s-sm);
   position: relative;
   z-index: 1;
 }
 .af-meta {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.45);
   background: rgba(var(--accent-rgb), 0.04);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
-  border-radius: 20px;
-  padding: 3px 10px;
+  border-radius: var(--hf-r-badge);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
 }
 
 /* ---- INCR-443：区块通用 ---- */
 .af-section {
-  margin-bottom: 24px;
+  margin-bottom: var(--hf-s-2xl);
   position: relative;
   z-index: 1;
 }
 .af-section-hd {
   display: flex;
   align-items: baseline;
-  gap: 10px;
-  margin-bottom: 16px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-lg);
 }
 .af-section-title {
-  font-size: 18px;
+  font-size: var(--hf-f-lg);
   font-weight: 600;
   letter-spacing: 2px;
   color: var(--accent);
 }
 .af-section-sub {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.4);
   letter-spacing: 1px;
 }
@@ -690,33 +690,33 @@ function progressStyle(affinity: number): Record<string, string> {
 .af-witness-list {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .af-witness-item {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 10px 14px;
-  border-radius: 12px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(var(--accent-rgb), 0.03);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
 }
 .af-witness-who {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-weight: 600;
   color: var(--text-primary);
   flex-shrink: 0;
 }
 .af-witness-tag {
   flex: 1;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.65);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 .af-witness-time {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.35);
   flex-shrink: 0;
 }
@@ -725,14 +725,14 @@ function progressStyle(affinity: number): Record<string, string> {
 .af-timeline {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 .af-tl-item {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 8px 14px;
-  border-radius: 12px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(var(--accent-rgb), 0.03);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
 }
@@ -743,9 +743,9 @@ function progressStyle(affinity: number): Record<string, string> {
   flex-shrink: 0;
   box-shadow: 0 0 8px currentColor;
 }
-.af-tl-who { font-size:13px; font-weight: 600; color: var(--text-primary); flex-shrink: 0; }
-.af-tl-tier { font-size: 13px; color: var(--accent); flex-shrink: 0; }
-.af-tl-time { font-size: 11px; color: rgba(var(--accent-rgb), 0.4); margin-left: auto; flex-shrink: 0; }
+.af-tl-who { font-size:var(--hf-f-sm); font-weight: 600; color: var(--text-primary); flex-shrink: 0; }
+.af-tl-tier { font-size: var(--hf-f-sm); color: var(--accent); flex-shrink: 0; }
+.af-tl-time { font-size: var(--hf-f-xs); color: rgba(var(--accent-rgb), 0.4); margin-left: auto; flex-shrink: 0; }
 
 /* === Entrance Animation === */
 @keyframes fade-slide-up {
@@ -754,15 +754,15 @@ function progressStyle(affinity: number): Record<string, string> {
 }
 
 @media (max-width: 860px) {
-  .af { padding: 32px 20px 64px; }
-  .af-overview { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .af { padding: var(--hf-s-3xl) var(--hf-s-xl) var(--hf-s-6xl); }
+  .af-overview { grid-template-columns: repeat(2, 1fr); gap: var(--hf-s-sm); }
 }
 
 @media (max-width: 639px) {
-  .af { padding: 24px 14px 56px; }
-  .af-overview { grid-template-columns: 1fr; gap: 8px; }
+  .af { padding: var(--hf-s-2xl) var(--hf-s-md) var(--hf-s-5xl); }
+  .af-overview { grid-template-columns: 1fr; gap: var(--hf-s-sm); }
   .af-btn-back { width: 100%; }
-  .af-card-progress { gap: 6px; }
-  .af-card-stats { flex-direction: column; gap: 2px; }
+  .af-card-progress { gap: var(--hf-s-xs); }
+  .af-card-stats { flex-direction: column; gap: var(--hf-s-xxs); }
 }
 </style>

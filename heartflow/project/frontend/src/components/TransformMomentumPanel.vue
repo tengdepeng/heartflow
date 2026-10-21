@@ -123,86 +123,86 @@ function levelLabel(level: string): string {
 .tmp-panel {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  margin-bottom: 28px;
-  padding: 16px;
-  border-radius: 12px;
+  gap: var(--hf-s-md);
+  margin-bottom: var(--hf-s-2xl);
+  padding: var(--hf-s-lg);
+  border-radius: var(--hf-r-md);
   background: rgba(var(--bg-card-rgb), 0.35);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
 }
 .tmp-head {
   display: flex;
   align-items: baseline;
-  gap: 10px;
-  margin-bottom: 4px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-xs);
   flex-wrap: wrap;
 }
 .tmp-title {
-  font-size: 15px;
+  font-size: var(--hf-f-base);
   font-weight: 500;
   letter-spacing: 1px;
   color: rgba(232, 213, 192, 0.85);
 }
 .tmp-sub {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   letter-spacing: 0.5px;
   color: rgba(var(--accent-rgb), 0.35);
 }
 
 .tmp-empty {
   text-align: center;
-  padding: 28px 0 18px;
+  padding: var(--hf-s-2xl) 0 var(--hf-s-lg);
 }
 .tmp-empty-icon {
-  font-size: 34px;
+  font-size: var(--hf-icon-2xl);
   display: block;
-  margin-bottom: 8px;
+  margin-bottom: var(--hf-s-sm);
 }
 .tmp-empty p {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: rgba(232, 213, 192, 0.35);
 }
 
 .tmp-card {
-  padding: 14px;
-  border-radius: 10px;
+  padding: var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: var(--card-bg);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
 }
 .tmp-card-t {
   display: block;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-weight: 500;
   letter-spacing: 1px;
   color: rgba(var(--accent-rgb), 0.45);
-  margin-bottom: 10px;
+  margin-bottom: var(--hf-s-sm);
 }
 
 /* 势能 */
 .tmp-momentum-head {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--hf-s-md);
   flex-wrap: wrap;
 }
 .tmp-score {
-  font-size: 40px;
+  font-size: var(--hf-f-6xl);
   font-weight: 600;
   line-height: 1;
   color: var(--accent);
 }
 .tmp-level {
-  font-size: 14px;
-  padding: 3px 10px;
-  border-radius: 8px;
+  font-size: var(--hf-f-base);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
   background: rgba(var(--accent-rgb), 0.14);
   color: var(--accent);
 }
 .tmp-momentum-facts {
   display: flex;
   flex-direction: column;
-  gap: 3px;
-  font-size: 12px;
+  gap: var(--hf-s-xxs);
+  font-size: var(--hf-f-xs);
   color: rgba(232, 213, 192, 0.55);
 }
 
@@ -210,19 +210,19 @@ function levelLabel(level: string): string {
 .tmp-cad-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 .tmp-cad-cell {
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: var(--hf-s-xxs);
 }
 .tmp-cad-cell span {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.4);
 }
 .tmp-cad-cell b {
-  font-size: 18px;
+  font-size: var(--hf-f-lg);
   font-weight: 600;
   color: var(--text-primary);
 }
@@ -231,16 +231,16 @@ function levelLabel(level: string): string {
 .tmp-heat-rows {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .tmp-heat-row {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 13px;
+  gap: var(--hf-s-sm);
+  font-size: var(--hf-f-sm);
 }
 .tmp-heat-icon {
-  font-size: 16px;
+  font-size: var(--hf-icon-sm);
   width: 22px;
   text-align: center;
 }
@@ -251,19 +251,19 @@ function levelLabel(level: string): string {
 .tmp-heat-track {
   flex: 1;
   height: 8px;
-  border-radius: 4px;
+  border-radius: var(--hf-r-xs);
   background: var(--bg-card);
   overflow: hidden;
 }
 .tmp-heat-fill {
   height: 100%;
-  border-radius: 4px;
+  border-radius: var(--hf-r-xs);
   transition: width 0.3s;
 }
 .tmp-heat-count {
   width: 60px;
   text-align: right;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-weight: 600;
   color: rgba(232, 213, 192, 0.6);
 }
@@ -275,10 +275,10 @@ function levelLabel(level: string): string {
   margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 .tmp-insights li {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   line-height: 1.6;
   color: rgba(232, 213, 192, 0.75);
 }

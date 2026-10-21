@@ -93,34 +93,34 @@ function onVolume(e: Event) {
 
 <style scoped>
 .wn-panel {
-  margin: 22px auto 0;
+  margin: var(--hf-s-xl) auto 0;
   max-width: 720px;
-  padding: 18px 20px;
-  border-radius: 14px;
+  padding: var(--hf-s-lg) var(--hf-s-xl);
+  border-radius: var(--hf-r-lg);
   background: var(--card-bg);
   border: 1px solid var(--border);
 }
 .wn-panel-head {
   display: flex;
   align-items: baseline;
-  gap: 10px;
-  margin-bottom: 14px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-md);
 }
 .wn-panel-title {
-  font-size: 15px;
+  font-size: var(--hf-f-base);
   font-weight: 600;
   letter-spacing: 1px;
   color: var(--text-high);
 }
 .wn-panel-sub {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-dim);
 }
 .wn-status {
   margin-left: auto;
-  font-size: 12px;
-  padding: 2px 10px;
-  border-radius: 999px;
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
   background: rgba(232, 224, 216, 0.08);
   color: var(--text-dim);
 }
@@ -129,7 +129,7 @@ function onVolume(e: Event) {
   color: #a5b4fc;
 }
 .wn-block {
-  padding: 12px 0;
+  padding: var(--hf-s-md) 0;
   border-top: 1px dashed var(--border);
 }
 .wn-block:first-of-type {
@@ -137,23 +137,23 @@ function onVolume(e: Event) {
 }
 .wn-block-label {
   display: block;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   letter-spacing: 1px;
   color: var(--text-medium);
-  margin-bottom: 10px;
+  margin-bottom: var(--hf-s-sm);
 }
 .wn-scenes {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .wn-scene {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 3px;
-  padding: 12px 8px;
-  border-radius: 10px;
+  gap: var(--hf-s-xxs);
+  padding: var(--hf-s-md) var(--hf-s-sm);
+  border-radius: var(--hf-r-md);
   border: 1px solid var(--border);
   background: transparent;
   color: var(--text-medium);
@@ -171,36 +171,36 @@ function onVolume(e: Event) {
   box-shadow: 0 0 12px rgba(165, 180, 252, 0.25);
 }
 .wn-scene-icon {
-  font-size: 22px;
+  font-size: var(--hf-icon-md);
 }
 .wn-scene-label {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-weight: 600;
   color: var(--text-high);
 }
 .wn-scene-desc {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-dim);
 }
 .wn-now-playing {
-  margin-top: 2px;
-  font-size: 11px;
+  margin-top: var(--hf-s-xxs);
+  font-size: var(--hf-f-xs);
   color: #a5b4fc;
 }
 .wn-row {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin-top: 10px;
+  gap: var(--hf-s-sm);
+  margin-top: var(--hf-s-sm);
   flex-wrap: wrap;
 }
 .wn-btn {
-  padding: 7px 16px;
-  border-radius: 8px;
+  padding: var(--hf-s-sm) var(--hf-s-lg);
+  border-radius: var(--hf-r-sm);
   border: 1px solid var(--border);
   background: transparent;
   color: var(--text-medium);
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   cursor: pointer;
 }
 .wn-btn:hover {
@@ -214,17 +214,17 @@ function onVolume(e: Event) {
 .wn-vol {
   flex: 0 0 44px;
   text-align: right;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: var(--text-high);
   font-variant-numeric: tabular-nums;
 }
 .wn-chip {
-  padding: 6px 12px;
-  border-radius: 999px;
+  padding: var(--hf-s-xs) var(--hf-s-md);
+  border-radius: var(--hf-r-pill);
   border: 1px solid var(--border);
   background: transparent;
   color: var(--text-medium);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   cursor: pointer;
 }
 .wn-chip.on {
@@ -233,8 +233,8 @@ function onVolume(e: Event) {
   background: rgba(165, 180, 252, 0.1);
 }
 .wn-hint {
-  margin: 10px 0 0;
-  font-size: 12px;
+  margin: var(--hf-s-sm) 0 0;
+  font-size: var(--hf-f-xs);
   color: var(--text-dim);
 }
 </style>

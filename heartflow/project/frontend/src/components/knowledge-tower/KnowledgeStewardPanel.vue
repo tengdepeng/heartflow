@@ -113,77 +113,77 @@ function linkSuggestion(targetId: string) {
 .ksp {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--hf-s-md);
   width: 100%;
 }
 .ksp-head {
   display: flex;
   align-items: baseline;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 .ksp-title {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-weight: 600;
   letter-spacing: 1px;
   color: var(--text-high, rgba(232, 224, 216, 0.88));
 }
 .ksp-sub {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: rgba(232, 221, 208, 0.4);
 }
 .ksp-empty {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
-  padding: 30px 16px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-3xl) var(--hf-s-lg);
   text-align: center;
 }
 .ksp-empty span {
-  font-size: 28px;
+  font-size: var(--hf-f-3xl);
 }
 .ksp-empty p {
   margin: 0;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(232, 221, 208, 0.45);
 }
 .ksp-pick {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 .ksp-pick-label {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   letter-spacing: 2px;
   color: rgba(232, 221, 208, 0.5);
   white-space: nowrap;
 }
 .ksp-select {
   flex: 1;
-  padding: 8px 12px;
-  border-radius: 8px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(255, 255, 255, 0.12);
   background: rgba(18, 14, 11, 0.5);
   color: var(--text-high, rgba(232, 224, 216, 0.88));
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
 }
 .ksp-block {
-  padding: 14px 16px;
-  border-radius: 12px;
+  padding: var(--hf-s-md) var(--hf-s-lg);
+  border-radius: var(--hf-r-md);
   background: rgba(18, 14, 11, 0.5);
   border: 1px solid rgba(255, 255, 255, 0.07);
 }
 .ksp-block-label {
   display: block;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   letter-spacing: 2px;
   color: rgba(232, 221, 208, 0.5);
-  margin-bottom: 10px;
+  margin-bottom: var(--hf-s-sm);
 }
 .ksp-note {
   margin: 0;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(232, 221, 208, 0.45);
   line-height: 1.6;
 }
@@ -194,14 +194,14 @@ function linkSuggestion(targetId: string) {
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .ksp-suggest {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 10px 12px;
-  border-radius: 10px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.06);
 }
@@ -209,17 +209,17 @@ function linkSuggestion(targetId: string) {
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--hf-s-xs);
   min-width: 0;
 }
 .ksp-suggest-title {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: var(--text-high, rgba(232, 224, 216, 0.88));
   word-break: break-word;
 }
 .ksp-suggest-score {
   height: 4px;
-  border-radius: 999px;
+  border-radius: var(--hf-r-pill);
   background: rgba(255, 255, 255, 0.08);
   overflow: hidden;
 }
@@ -227,22 +227,22 @@ function linkSuggestion(targetId: string) {
   display: block;
   height: 100%;
   background: #f0c040;
-  border-radius: 999px;
+  border-radius: var(--hf-r-pill);
   transition: width 0.3s;
 }
 .ksp-suggest-reason {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: rgba(232, 221, 208, 0.45);
   word-break: break-word;
 }
 .ksp-link-btn {
   flex-shrink: 0;
-  padding: 6px 12px;
-  border-radius: 8px;
+  padding: var(--hf-s-xs) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(240, 192, 64, 0.3);
   background: rgba(240, 192, 64, 0.1);
   color: var(--accent, #d4a574);
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
   transition: all 0.2s;
@@ -252,9 +252,9 @@ function linkSuggestion(targetId: string) {
 }
 .ksp-question {
   display: flex;
-  gap: 10px;
-  padding: 10px 12px;
-  border-radius: 10px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.06);
 }
@@ -266,12 +266,12 @@ function linkSuggestion(targetId: string) {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: #f0c040;
   border: 1px solid rgba(240, 192, 64, 0.3);
 }
 .ksp-q-text {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(232, 221, 208, 0.75);
   line-height: 1.6;
   word-break: break-word;

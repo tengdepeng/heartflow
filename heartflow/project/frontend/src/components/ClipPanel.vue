@@ -122,9 +122,9 @@ function saveClip() {
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding: 18px;
-  border-radius: 18px;
+  gap: var(--hf-s-md);
+  padding: var(--hf-s-lg);
+  border-radius: var(--hf-r-lg);
   background: rgba(14, 16, 24, 0.42);
   border: 1px solid rgba(255, 255, 255, 0.06);
   backdrop-filter: blur(10px);
@@ -133,53 +133,53 @@ function saveClip() {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 .cl-panel-title {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-weight: 600;
   letter-spacing: 1px;
   color: rgba(240, 242, 255, 0.92);
 }
 .cl-panel-sub {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   letter-spacing: 1px;
   color: var(--text-low);
 }
 .cl-block {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 12px;
-  border-radius: 12px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.05);
 }
 .cl-row {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--hf-s-sm);
   flex-wrap: wrap;
 }
 .cl-input {
   flex: 1;
   min-width: 180px;
-  padding: 8px 10px;
+  padding: var(--hf-s-sm) var(--hf-s-sm);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   background: rgba(255, 255, 255, 0.04);
   color: rgba(240, 242, 255, 0.85);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   outline: none;
 }
 .cl-btn {
-  padding: 8px 14px;
-  border-radius: 9px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(255, 255, 255, 0.08);
   background: rgba(255, 255, 255, 0.05);
   color: rgba(240, 242, 255, 0.85);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
   transition: transform 0.12s ease, background 0.2s ease;
@@ -198,23 +198,23 @@ function saveClip() {
 }
 .cl-msg {
   margin: 0;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: #b8c4a0;
 }
 .cl-note {
   margin: 0;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-low);
 }
 .cl-preview-head {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 .cl-favicon {
   width: 30px;
   height: 30px;
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   background-size: cover;
   background-position: center;
   background-color: rgba(255, 255, 255, 0.06);
@@ -223,17 +223,17 @@ function saveClip() {
 .cl-favicon-fallback {
   display: grid;
   place-items: center;
-  font-size: 16px;
+  font-size: var(--hf-f-md);
 }
 .cl-preview-info {
   flex: 1;
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--hf-s-xxs);
 }
 .cl-preview-title {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-weight: 600;
   color: rgba(240, 242, 255, 0.92);
   overflow: hidden;
@@ -241,28 +241,28 @@ function saveClip() {
   white-space: nowrap;
 }
 .cl-preview-url {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-low);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 .cl-badge {
-  font-size: 10px;
-  padding: 2px 9px;
-  border-radius: 8px;
+  font-size: var(--hf-f-micro);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
   background: rgba(138, 154, 122, 0.16);
   color: #b8c4a0;
   flex: none;
 }
 .cl-desc {
   margin: 0;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-medium);
 }
 .cl-excerpt {
   margin: 0;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   line-height: 1.6;
   color: var(--text-low);
 }
@@ -270,7 +270,7 @@ function saveClip() {
   justify-content: space-between;
 }
 .cl-hint {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-low);
 }
 </style>

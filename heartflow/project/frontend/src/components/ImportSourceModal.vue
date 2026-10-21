@@ -87,18 +87,18 @@ function handleImport() {
 .ism-card {
   background: var(--bg-deep);
   border: 1px solid rgba(var(--accent-rgb), 0.15);
-  border-radius: 14px;
-  padding: 24px;
+  border-radius: var(--hf-r-lg);
+  padding: var(--hf-s-2xl);
   width: 420px;
   max-width: 90vw;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: var(--hf-s-lg);
   box-shadow: 0 8px 40px rgba(0, 0, 0, 0.5);
 }
 
 .ism-title {
-  font-size: 18px;
+  font-size: var(--hf-f-lg);
   font-weight: 500;
   color: var(--text-high);
   margin: 0;
@@ -109,16 +109,16 @@ function handleImport() {
 .ism-type-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .ism-type-btn {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
-  padding: 10px 8px;
-  border-radius: 10px;
+  gap: var(--hf-s-xs);
+  padding: var(--hf-s-sm) var(--hf-s-sm);
+  border-radius: var(--hf-r-md);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   background: var(--card-bg);
   cursor: pointer;
@@ -137,17 +137,17 @@ function handleImport() {
 }
 
 .ism-type-icon {
-  font-size: 24px;
+  font-size: var(--hf-icon-lg);
 }
 
 .ism-type-label {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: var(--text-bright);
   font-weight: 500;
 }
 
 .ism-type-desc {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: var(--text-secondary);
   text-align: center;
   line-height: 1.3;
@@ -157,18 +157,18 @@ function handleImport() {
 .ism-form {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 
 .ism-input,
 .ism-textarea {
-  padding: 10px;
+  padding: var(--hf-s-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   background: rgba(var(--bg-card-rgb), 0.5);
   color: var(--text-high);
   font-family: inherit;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   outline: none;
   transition: border-color 0.25s;
   box-sizing: border-box;
@@ -193,12 +193,12 @@ function handleImport() {
 .ism-actions {
   display: flex;
   justify-content: flex-end;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .ism-btn-cancel {
-  padding: 8px 16px;
-  border-radius: 8px;
+  padding: var(--hf-s-sm) var(--hf-s-lg);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
   background: transparent;
   color: var(--text-medium);
@@ -213,8 +213,8 @@ function handleImport() {
 }
 
 .ism-btn-import {
-  padding: 8px 16px;
-  border-radius: 8px;
+  padding: var(--hf-s-sm) var(--hf-s-lg);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.2);
   background: rgba(var(--accent-rgb), 0.1);
   color: var(--accent);

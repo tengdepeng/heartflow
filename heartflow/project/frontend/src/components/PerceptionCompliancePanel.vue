@@ -150,8 +150,8 @@ function alwaysOnLabel(item: string): string {
   background: var(--bg-card, rgba(22, 19, 16, 0.72));
   border: 1px solid var(--border-light, rgba(212, 165, 116, 0.08));
   border-radius: var(--radius-lg, 16px);
-  padding: 18px 20px;
-  margin-bottom: 16px;
+  padding: var(--hf-s-lg) var(--hf-s-xl);
+  margin-bottom: var(--hf-s-lg);
   box-shadow: var(--shadow, 0 4px 24px rgba(0, 0, 0, 0.4));
 }
 
@@ -159,21 +159,21 @@ function alwaysOnLabel(item: string): string {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 14px;
+  gap: var(--hf-s-md);
+  margin-bottom: var(--hf-s-md);
 }
 
 .pcm-title {
   font-family: var(--font-serif, Georgia, 'Songti SC', serif);
-  font-size: 17px;
+  font-size: var(--hf-f-md);
   font-weight: 600;
   color: var(--text-primary, #e8e0d8);
 }
 
 .pcm-badge {
-  font-size: 12px;
-  padding: 3px 10px;
-  border-radius: 999px;
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
   border: 1px solid transparent;
   white-space: nowrap;
 }
@@ -197,23 +197,23 @@ function alwaysOnLabel(item: string): string {
 }
 
 .pcm-block {
-  margin-top: 14px;
-  padding-top: 12px;
+  margin-top: var(--hf-s-md);
+  padding-top: var(--hf-s-md);
   border-top: 1px solid var(--border-light, rgba(212, 165, 116, 0.08));
 }
 
 .pcm-block-title {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-weight: 600;
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
-  margin-bottom: 10px;
+  margin-bottom: var(--hf-s-sm);
 }
 
 .pcm-block-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 10px;
+  margin-bottom: var(--hf-s-sm);
 }
 
 .pcm-block-head .pcm-block-title {
@@ -221,15 +221,15 @@ function alwaysOnLabel(item: string): string {
 }
 
 .pcm-stat {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
 }
 
 .pcm-hint {
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   line-height: 1.6;
-  margin-bottom: 10px;
+  margin-bottom: var(--hf-s-sm);
 }
 
 /* 宪法约束 */
@@ -239,13 +239,13 @@ function alwaysOnLabel(item: string): string {
   margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 
 .pcm-rule {
   display: flex;
-  gap: 8px;
-  font-size: 12px;
+  gap: var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
   line-height: 1.6;
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
 }
@@ -259,15 +259,15 @@ function alwaysOnLabel(item: string): string {
 .pcm-items {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .pcm-item {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 9px 10px;
-  border-radius: 10px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-sm) var(--hf-s-sm);
+  border-radius: var(--hf-r-md);
   background: rgba(154, 143, 128, 0.06);
 }
 
@@ -276,7 +276,7 @@ function alwaysOnLabel(item: string): string {
 }
 
 .pcm-item-icon {
-  font-size: 16px;
+  font-size: var(--hf-icon-sm);
   flex-shrink: 0;
 }
 
@@ -284,18 +284,18 @@ function alwaysOnLabel(item: string): string {
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--hf-s-xxs);
   min-width: 0;
 }
 
 .pcm-item-name {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-weight: 600;
   color: var(--text-primary, #e8e0d8);
 }
 
 .pcm-item-desc {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
 }
 
@@ -308,7 +308,7 @@ function alwaysOnLabel(item: string): string {
   flex-shrink: 0;
   width: 36px;
   height: 20px;
-  border-radius: 999px;
+  border-radius: var(--hf-r-pill);
   border: 1px solid rgba(154, 143, 128, 0.3);
   background: rgba(154, 143, 128, 0.12);
   cursor: pointer;
@@ -345,13 +345,13 @@ function alwaysOnLabel(item: string): string {
 .pcm-alwayson {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .pcm-alwayson-chip {
-  font-size: 12px;
-  padding: 4px 12px;
-  border-radius: 999px;
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xs) var(--hf-s-md);
+  border-radius: var(--hf-r-pill);
   border: 1px solid rgba(154, 143, 128, 0.25);
   background: rgba(154, 143, 128, 0.08);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
@@ -359,15 +359,15 @@ function alwaysOnLabel(item: string): string {
 
 /* 操作区 */
 .pcm-actions {
-  margin-top: 14px;
+  margin-top: var(--hf-s-md);
   display: flex;
   justify-content: flex-end;
 }
 
 .pcm-btn {
-  font-size: 12px;
-  padding: 6px 14px;
-  border-radius: 999px;
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xs) var(--hf-s-md);
+  border-radius: var(--hf-r-pill);
   border: 1px solid rgba(240, 192, 64, 0.4);
   background: rgba(240, 192, 64, 0.14);
   color: #f0c040;

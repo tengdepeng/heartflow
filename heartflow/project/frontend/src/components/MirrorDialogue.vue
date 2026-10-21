@@ -499,7 +499,7 @@ function getActionLabel(action: ExecutionAction): string {
 /* ========== 对话框形态（宪法第二条超级自定义 · 非方盒，设置可切换） ========== */
 /* bubble 对话泡：右下收尖 + 自右下升起的偏光，似从幕僚珠浮起 */
 .mirror-dialogue-panel.shape-bubble {
-  border-radius: 24px 24px 8px 24px;
+  border-radius: var(--hf-r-badge) var(--hf-r-badge) var(--hf-r-sm) var(--hf-r-badge);
   box-shadow:
     var(--glass-shadow),
     0 0 0 1px rgba(var(--accent-rgb), 0.08),
@@ -508,7 +508,7 @@ function getActionLabel(action: ExecutionAction): string {
 }
 /* blob 有机斑团：非对称柔润轮廓 + 柔和内透 */
 .mirror-dialogue-panel.shape-blob {
-  border-radius: 42px 38px 30px 34px / 36px 32px 42px 38px;
+  border-radius: var(--hf-r-device) var(--hf-r-device) var(--hf-r-device) var(--hf-r-device) / var(--hf-r-device) var(--hf-r-device) var(--hf-r-device) var(--hf-r-device);
   box-shadow:
     var(--glass-shadow),
     0 0 0 1px rgba(var(--accent-rgb), 0.06),
@@ -517,7 +517,7 @@ function getActionLabel(action: ExecutionAction): string {
 }
 /* arc 弧顶卡：顶部大拱 + 顶部 accent 亮边 */
 .mirror-dialogue-panel.shape-arc {
-  border-radius: 34px 34px 14px 14px;
+  border-radius: var(--hf-r-device) var(--hf-r-device) var(--hf-r-lg) var(--hf-r-lg);
   border-top: 1px solid rgba(var(--accent-rgb), 0.22);
   box-shadow:
     var(--glass-shadow),
@@ -527,7 +527,7 @@ function getActionLabel(action: ExecutionAction): string {
 }
 /* capsule 极简胶囊：统一大圆角 + 全柔光环 */
 .mirror-dialogue-panel.shape-capsule {
-  border-radius: 28px;
+  border-radius: var(--hf-r-device);
   box-shadow:
     var(--glass-shadow),
     0 0 0 1px rgba(var(--accent-rgb), 0.1),
@@ -540,7 +540,7 @@ function getActionLabel(action: ExecutionAction): string {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 11px 12px 11px 14px;
+  padding: var(--hf-s-md) var(--hf-s-md) var(--hf-s-md) var(--hf-s-md);
   border-bottom: 1px solid var(--glass-border-faint);
   flex-shrink: 0;
   background: linear-gradient(180deg, rgba(var(--accent-rgb), 0.07), transparent 72%);
@@ -549,7 +549,7 @@ function getActionLabel(action: ExecutionAction): string {
 .md-header-left {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 
 /* 伴侣头像（时段渐变） */
@@ -564,7 +564,7 @@ function getActionLabel(action: ExecutionAction): string {
   box-shadow: 0 0 0 1px rgba(var(--accent-rgb), 0.25), 0 0 12px rgba(var(--accent-rgb), 0.2);
 }
 .md-avatar-glyph {
-  font-size: 13px;
+  font-size: var(--hf-icon-micro);
   font-weight: 600;
   color: #fff7ec;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
@@ -585,17 +585,17 @@ function getActionLabel(action: ExecutionAction): string {
 .md-header-meta {
   display: flex;
   flex-direction: column;
-  gap: 1px;
+  gap: var(--hf-s-xxs);
   line-height: 1.2;
 }
 .md-header-title {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-weight: 600;
   color: var(--text-bright);
   letter-spacing: 0.5px;
 }
 .md-header-sub {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: var(--text-muted);
   letter-spacing: 0.3px;
 }
@@ -619,7 +619,7 @@ function getActionLabel(action: ExecutionAction): string {
   justify-content: center;
   width: 24px;
   height: 24px;
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   border: none;
   background: transparent;
   color: var(--text-secondary);
@@ -635,10 +635,10 @@ function getActionLabel(action: ExecutionAction): string {
 .md-messages {
   flex: 1;
   overflow-y: auto;
-  padding: 10px 12px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
   scroll-behavior: smooth;
 }
 
@@ -650,7 +650,7 @@ function getActionLabel(action: ExecutionAction): string {
 }
 .md-messages::-webkit-scrollbar-thumb {
   background: rgba(var(--accent-rgb), 0.08);
-  border-radius: 2px;
+  border-radius: var(--hf-r-hair);
 }
 
 /* ========== 空状态 ========== */
@@ -660,8 +660,8 @@ function getActionLabel(action: ExecutionAction): string {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 20px 0;
-  gap: 6px;
+  padding: var(--hf-s-xl) 0;
+  gap: var(--hf-s-xs);
 }
 
 .md-empty-orb {
@@ -670,7 +670,7 @@ function getActionLabel(action: ExecutionAction): string {
   border-radius: 50%;
   background: radial-gradient(circle at 45% 40%, rgba(212, 165, 116, 0.55), rgba(120, 80, 45, 0.32));
   box-shadow: 0 0 18px rgba(212, 165, 116, 0.18), inset 0 0 8px rgba(255, 240, 220, 0.25);
-  margin-bottom: 6px;
+  margin-bottom: var(--hf-s-xs);
   animation: core-breathe 5s ease-in-out infinite;
 }
 
@@ -680,41 +680,41 @@ function getActionLabel(action: ExecutionAction): string {
 }
 
 .md-empty-title {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-weight: 500;
   color: var(--text-secondary);
   margin: 0;
 }
 
 .md-empty-hint {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-muted);
-  margin: 0 0 12px;
+  margin: 0 0 var(--hf-s-md);
 }
 
 .md-empty-scenes {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 6px 8px;
-  row-gap: 8px;
+  gap: var(--hf-s-xs) var(--hf-s-sm);
+  row-gap: var(--hf-s-sm);
   width: 100%;
   max-width: 320px;
 }
 
 .md-scene-group-label {
   grid-column: 1 / -1;
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   letter-spacing: 1px;
   color: var(--text-muted);
-  padding: 2px 2px 0;
+  padding: var(--hf-s-xxs) var(--hf-s-xxs) 0;
 }
 
 .md-scene-card {
   display: flex;
   align-items: center;
-  gap: 9px;
-  padding: 9px 10px;
-  border-radius: 11px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-sm) var(--hf-s-sm);
+  border-radius: var(--hf-r-md);
   border: 1px solid var(--glass-border-faint);
   background: var(--glass-surface);
   text-align: left;
@@ -736,7 +736,7 @@ function getActionLabel(action: ExecutionAction): string {
 }
 
 .md-scene-icon {
-  font-size: 16px;
+  font-size: var(--hf-icon-sm);
   line-height: 1;
   flex-shrink: 0;
   width: 30px;
@@ -744,7 +744,7 @@ function getActionLabel(action: ExecutionAction): string {
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 9px;
+  border-radius: var(--hf-r-sm);
   background: rgba(var(--accent-rgb), 0.12);
   box-shadow: inset 0 0 0 1px rgba(var(--accent-rgb), 0.18), 0 0 10px rgba(var(--accent-rgb), 0.08);
 }
@@ -754,18 +754,18 @@ function getActionLabel(action: ExecutionAction): string {
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--hf-s-xxs);
 }
 
 .md-scene-label {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-weight: 500;
   color: var(--text-bright);
   letter-spacing: 0.3px;
 }
 
 .md-scene-desc {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: var(--text-secondary);
   line-height: 1.4;
 }
@@ -779,7 +779,7 @@ function getActionLabel(action: ExecutionAction): string {
 /* ========== 消息气泡 ========== */
 .md-message {
   display: flex;
-  gap: 7px;
+  gap: var(--hf-s-sm);
   max-width: 92%;
   animation: md-msg-in 0.34s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
@@ -802,14 +802,14 @@ function getActionLabel(action: ExecutionAction): string {
   height: 22px;
   border-radius: 50%;
   flex-shrink: 0;
-  margin-top: 2px;
+  margin-top: var(--hf-s-xxs);
   display: flex;
   align-items: center;
   justify-content: center;
   box-shadow: 0 0 0 1px rgba(var(--accent-rgb), 0.22), 0 0 9px rgba(var(--accent-rgb), 0.16);
 }
 .md-msg-avatar-glyph {
-  font-size: 11px;
+  font-size: var(--hf-icon-micro);
   font-weight: 600;
   color: #fff7ec;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
@@ -830,7 +830,7 @@ function getActionLabel(action: ExecutionAction): string {
 .md-msg-body {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--hf-s-xs);
   min-width: 0;
   position: relative;
 }
@@ -843,11 +843,11 @@ function getActionLabel(action: ExecutionAction): string {
 /* 消息 hover 工具条 */
 .md-msg-tools {
   display: flex;
-  gap: 4px;
+  gap: var(--hf-s-xs);
   align-self: flex-end;
   opacity: 0;
   transition: opacity 0.18s;
-  margin-bottom: 2px;
+  margin-bottom: var(--hf-s-xxs);
 }
 .md-message--mirror .md-msg-tools {
   align-self: flex-start;
@@ -856,9 +856,9 @@ function getActionLabel(action: ExecutionAction): string {
   opacity: 1;
 }
 .md-msg-tool {
-  font-size: 10px;
-  padding: 2px 8px;
-  border-radius: 8px;
+  font-size: var(--hf-f-micro);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
   border: 1px solid var(--glass-border-faint);
   background: var(--glass-surface);
   color: var(--text-secondary);
@@ -881,17 +881,17 @@ function getActionLabel(action: ExecutionAction): string {
 .md-intent-tag {
   display: flex;
   align-items: center;
-  gap: 4px;
-  padding: 2px 8px;
-  border-radius: 10px;
+  gap: var(--hf-s-xs);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-md);
   background: var(--glass-surface);
   border: 1px solid var(--glass-border-faint);
   align-self: flex-end;
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
 }
 
 .md-intent-icon {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   line-height: 1;
 }
 
@@ -901,13 +901,13 @@ function getActionLabel(action: ExecutionAction): string {
 
 .md-intent-confidence {
   color: var(--text-muted);
-  font-size: 9px;
+  font-size: var(--hf-f-micro);
 }
 
 /* 气泡 */
 .md-bubble {
-  padding: 7px 11px;
-  border-radius: 13px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   line-height: 1.5;
   letter-spacing: 0.2px;
 }
@@ -915,18 +915,18 @@ function getActionLabel(action: ExecutionAction): string {
 .md-message--user .md-bubble {
   background: rgba(var(--accent-rgb), 0.2);
   border: 1px solid var(--glass-border);
-  border-bottom-right-radius: 4px;
+  border-bottom-right-radius: var(--hf-r-xs);
 }
 
 .md-message--mirror .md-bubble {
   background: var(--glass-surface);
   border: 1px solid var(--glass-border-faint);
-  border-bottom-left-radius: 4px;
+  border-bottom-left-radius: var(--hf-r-xs);
   box-shadow: inset 2px 0 0 rgba(var(--accent-rgb), 0.4);
 }
 
 .md-bubble-text {
-  font-size: 12.5px;
+  font-size: var(--hf-f-xs);
   color: var(--text-high);
   margin: 0;
   white-space: pre-wrap;
@@ -935,9 +935,9 @@ function getActionLabel(action: ExecutionAction): string {
 
 .md-bubble-time {
   display: block;
-  font-size: 9px;
+  font-size: var(--hf-f-micro);
   color: var(--text-muted);
-  margin-top: 4px;
+  margin-top: var(--hf-s-xs);
   text-align: right;
 }
 .md-message--mirror .md-bubble-time {
@@ -952,9 +952,9 @@ function getActionLabel(action: ExecutionAction): string {
 }
 .md-expand-btn {
   display: inline-block;
-  margin-top: 4px;
-  padding: 1px 0;
-  font-size: 10px;
+  margin-top: var(--hf-s-xs);
+  padding: var(--hf-s-xxs) 0;
+  font-size: var(--hf-f-micro);
   font-family: inherit;
   color: var(--accent);
   background: transparent;
@@ -971,11 +971,11 @@ function getActionLabel(action: ExecutionAction): string {
 .md-branch-nav {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--hf-s-xs);
   align-self: flex-start;
-  margin-top: 2px;
-  padding: 1px 4px;
-  border-radius: 999px;
+  margin-top: var(--hf-s-xxs);
+  padding: var(--hf-s-xxs) var(--hf-s-xs);
+  border-radius: var(--hf-r-pill);
   background: rgba(var(--accent-rgb), 0.06);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
 }
@@ -985,13 +985,13 @@ function getActionLabel(action: ExecutionAction): string {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   line-height: 1;
   font-family: inherit;
   color: var(--accent);
   background: transparent;
   border: none;
-  border-radius: 999px;
+  border-radius: var(--hf-r-pill);
   cursor: pointer;
   transition: background 0.2s, opacity 0.2s;
 }
@@ -1003,7 +1003,7 @@ function getActionLabel(action: ExecutionAction): string {
   cursor: default;
 }
 .md-branch-label {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   letter-spacing: 0.3px;
   color: var(--text-muted);
   min-width: 64px;
@@ -1015,17 +1015,17 @@ function getActionLabel(action: ExecutionAction): string {
 .md-sources {
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: var(--hf-s-xxs);
   align-self: flex-start;
   max-width: 94%;
-  padding: 5px 8px 5px 9px;
-  border-radius: 10px;
+  padding: var(--hf-s-xs) var(--hf-s-sm) var(--hf-s-xs) var(--hf-s-sm);
+  border-radius: var(--hf-r-md);
   background: rgba(var(--accent-rgb), 0.05);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
 }
 
 .md-sources-head {
-  font-size: 9.5px;
+  font-size: var(--hf-f-micro);
   letter-spacing: 0.5px;
   color: var(--text-muted);
 }
@@ -1033,15 +1033,15 @@ function getActionLabel(action: ExecutionAction): string {
 .md-source-item {
   display: flex;
   align-items: baseline;
-  gap: 6px;
+  gap: var(--hf-s-xs);
   min-width: 0;
 }
 
 .md-source-domain {
   flex-shrink: 0;
-  font-size: 9px;
-  padding: 1px 6px;
-  border-radius: 999px;
+  font-size: var(--hf-f-micro);
+  padding: var(--hf-s-xxs) var(--hf-s-xs);
+  border-radius: var(--hf-r-pill);
   background: rgba(var(--accent-rgb), 0.14);
   color: var(--accent);
 }
@@ -1049,7 +1049,7 @@ function getActionLabel(action: ExecutionAction): string {
 .md-source-label {
   flex: 1;
   min-width: 0;
-  font-size: 10.5px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1058,7 +1058,7 @@ function getActionLabel(action: ExecutionAction): string {
 
 .md-source-date {
   flex-shrink: 0;
-  font-size: 9px;
+  font-size: var(--hf-f-micro);
   color: var(--text-muted);
 }
 
@@ -1066,19 +1066,19 @@ function getActionLabel(action: ExecutionAction): string {
 .md-exec-result {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px;
-  padding-left: 4px;
+  gap: var(--hf-s-xs);
+  padding-left: var(--hf-s-xs);
 }
 
 .md-exec-step {
   display: flex;
   align-items: center;
-  gap: 3px;
-  padding: 2px 7px;
-  border-radius: 8px;
+  gap: var(--hf-s-xxs);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
   background: rgba(100, 200, 130, 0.08);
   border: 1px solid rgba(100, 200, 130, 0.1);
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
 }
 
 .md-exec-step--fail {
@@ -1087,7 +1087,7 @@ function getActionLabel(action: ExecutionAction): string {
 }
 
 .md-exec-step-icon {
-  font-size: 9px;
+  font-size: var(--hf-f-micro);
   color: rgba(100, 200, 130, 0.7);
 }
 
@@ -1103,8 +1103,8 @@ function getActionLabel(action: ExecutionAction): string {
 .md-typing {
   display: flex;
   align-items: center;
-  gap: 4px;
-  padding: 8px 12px;
+  gap: var(--hf-s-xs);
+  padding: var(--hf-s-sm) var(--hf-s-md);
   align-self: flex-start;
 }
 
@@ -1128,25 +1128,25 @@ function getActionLabel(action: ExecutionAction): string {
 .md-ambiguous {
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 8px 14px;
+  gap: var(--hf-s-xs);
+  padding: var(--hf-s-sm) var(--hf-s-md);
   border-top: 1px solid var(--glass-border-faint);
   flex-shrink: 0;
 }
 
 .md-ambiguous-hint {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: var(--text-muted);
   flex-shrink: 0;
 }
 
 .md-ambiguous-chip {
-  padding: 3px 8px;
-  border-radius: 10px;
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-md);
   border: 1px solid rgba(255, 200, 100, 0.15);
   background: rgba(255, 200, 100, 0.05);
   color: rgba(255, 200, 100, 0.6);
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   font-family: inherit;
   cursor: pointer;
   transition: all 0.2s;
@@ -1159,7 +1159,7 @@ function getActionLabel(action: ExecutionAction): string {
 
 /* ========== 输入区 ========== */
 .md-input-area {
-  padding: 9px 12px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
   border-top: 1px solid var(--glass-border-faint);
   flex-shrink: 0;
 }
@@ -1167,18 +1167,18 @@ function getActionLabel(action: ExecutionAction): string {
 .md-input-row {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .md-input {
   flex: 1;
   min-width: 0;
-  padding: 7px 11px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--glass-radius-sm);
   border: 1px solid var(--border-color);
   background: var(--glass-surface);
   color: var(--text-high);
-  font-size: 12.5px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   outline: none;
   transition: border-color 0.2s;
@@ -1193,7 +1193,7 @@ function getActionLabel(action: ExecutionAction): string {
   align-items: center;
   justify-content: center;
   border: 1px solid var(--border-color);
-  border-radius: 10px;
+  border-radius: var(--hf-r-md);
   background: var(--glass-surface);
   color: var(--text-secondary);
   cursor: pointer;
@@ -1210,7 +1210,7 @@ function getActionLabel(action: ExecutionAction): string {
   animation: md-mic-pulse 1.1s ease-in-out infinite;
 }
 .md-mic-glyph {
-  font-size: 14px;
+  font-size: var(--hf-icon-micro);
   line-height: 1;
 }
 @keyframes md-mic-pulse {
@@ -1222,14 +1222,14 @@ function getActionLabel(action: ExecutionAction): string {
 .md-struct-chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px;
+  gap: var(--hf-s-xs);
   align-self: flex-end;
   max-width: 85%;
 }
 .md-struct-chip {
-  font-size: 10px;
-  padding: 2px 8px;
-  border-radius: 999px;
+  font-size: var(--hf-f-micro);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
   color: var(--text-bright);
   background: var(--glass-surface);
   border: 1px solid var(--border-color);
@@ -1273,7 +1273,7 @@ function getActionLabel(action: ExecutionAction): string {
   justify-content: center;
   width: 32px;
   height: 32px;
-  border-radius: 10px;
+  border-radius: var(--hf-r-md);
   border: 1px solid var(--glass-border-faint);
   background: linear-gradient(160deg, rgba(var(--accent-rgb), 0.16), rgba(var(--accent-rgb), 0.06));
   color: var(--accent);
@@ -1333,37 +1333,37 @@ function getActionLabel(action: ExecutionAction): string {
   }
 
   /* 顶部栏收紧 */
-  .md-header { padding: 8px 10px 8px 12px; }
-  .md-header-left { gap: 8px; }
+  .md-header { padding: var(--hf-s-sm) var(--hf-s-sm) var(--hf-s-sm) var(--hf-s-md); }
+  .md-header-left { gap: var(--hf-s-sm); }
   .md-avatar { width: 22px; height: 22px; }
-  .md-avatar-glyph { font-size: 11px; }
-  .md-header-title { font-size: 13px; }
-  .md-header-sub { font-size: 10px; }
+  .md-avatar-glyph { font-size: var(--hf-icon-micro); }
+  .md-header-title { font-size: var(--hf-f-sm); }
+  .md-header-sub { font-size: var(--hf-f-micro); }
 
   /* 空状态收紧 */
-  .md-empty { padding: 12px 0; gap: 4px; }
+  .md-empty { padding: var(--hf-s-md) 0; gap: var(--hf-s-xs); }
   .md-empty-orb { width: 28px; height: 28px; }
-  .md-empty-title { font-size: 13px; }
-  .md-empty-hint { font-size: 10px; margin: 0 0 8px; }
-  .md-empty-scenes { gap: 5px 6px; row-gap: 6px; max-width: 300px; }
-  .md-scene-card { padding: 7px 9px; gap: 7px; border-radius: 10px; }
-  .md-scene-icon { width: 26px; height: 26px; font-size: 14px; }
-  .md-scene-label { font-size: 12px; }
-  .md-scene-desc { font-size: 9.5px; }
+  .md-empty-title { font-size: var(--hf-f-sm); }
+  .md-empty-hint { font-size: var(--hf-f-micro); margin: 0 0 var(--hf-s-sm); }
+  .md-empty-scenes { gap: var(--hf-s-xs) var(--hf-s-xs); row-gap: var(--hf-s-xs); max-width: 300px; }
+  .md-scene-card { padding: var(--hf-s-sm) var(--hf-s-sm); gap: var(--hf-s-sm); border-radius: var(--hf-r-md); }
+  .md-scene-icon { width: 26px; height: 26px; font-size: var(--hf-icon-micro); }
+  .md-scene-label { font-size: var(--hf-f-xs); }
+  .md-scene-desc { font-size: var(--hf-f-micro); }
 
   /* 气泡与消息收紧 */
-  .md-message { gap: 6px; max-width: 94%; }
+  .md-message { gap: var(--hf-s-xs); max-width: 94%; }
   .md-msg-avatar { width: 20px; height: 20px; }
-  .md-msg-avatar-glyph { font-size: 10px; }
-  .md-bubble { padding: 6px 10px; border-radius: 12px; }
-  .md-bubble-text { font-size: 12px; }
-  .md-bubble-time { font-size: 8.5px; margin-top: 3px; }
-  .md-msg-tool { font-size: 9px; padding: 2px 7px; }
+  .md-msg-avatar-glyph { font-size: var(--hf-f-micro); }
+  .md-bubble { padding: var(--hf-s-xs) var(--hf-s-sm); border-radius: var(--hf-r-md); }
+  .md-bubble-text { font-size: var(--hf-f-xs); }
+  .md-bubble-time { font-size: var(--hf-f-micro); margin-top: var(--hf-s-xxs); }
+  .md-msg-tool { font-size: var(--hf-f-micro); padding: var(--hf-s-xxs) var(--hf-s-sm); }
 
   /* 输入区收紧 */
-  .md-input-area { padding: 7px 10px; }
-  .md-input-row { gap: 6px; }
-  .md-input { padding: 7px 10px; font-size: 12.5px; }
+  .md-input-area { padding: var(--hf-s-sm) var(--hf-s-sm); }
+  .md-input-row { gap: var(--hf-s-xs); }
+  .md-input { padding: var(--hf-s-sm) var(--hf-s-sm); font-size: var(--hf-f-xs); }
 
   /* 触控目标保持可用，仅略收 */
   .md-mic-btn,

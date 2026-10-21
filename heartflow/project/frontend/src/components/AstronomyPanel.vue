@@ -67,39 +67,39 @@ const eclipses = computed(() => getUpcomingEclipses(now, 3))
 
 <style scoped>
 .astro-panel {
-  padding: 16px;
-  border-radius: 12px;
+  padding: var(--hf-s-lg);
+  border-radius: var(--hf-r-md);
   background: var(--bg-card);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
 }
-.astro-head { margin-bottom: 12px; }
-.astro-title { margin: 0; font-size: 14px; letter-spacing: 2px; color: rgba(var(--accent-rgb), 0.75); }
-.astro-hint { margin: 4px 0 0; font-size: 11px; opacity: 0.5; }
+.astro-head { margin-bottom: var(--hf-s-md); }
+.astro-title { margin: 0; font-size: var(--hf-f-base); letter-spacing: 2px; color: rgba(var(--accent-rgb), 0.75); }
+.astro-hint { margin: var(--hf-s-xs) 0 0; font-size: var(--hf-f-xs); opacity: 0.5; }
 
 .astro-moon {
-  display: flex; align-items: center; gap: 14px;
-  padding: 12px 14px; border-radius: 10px;
+  display: flex; align-items: center; gap: var(--hf-s-md);
+  padding: var(--hf-s-md) var(--hf-s-md); border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.07);
-  margin-bottom: 12px;
+  margin-bottom: var(--hf-s-md);
 }
-.astro-moon-icon { font-size: 34px; line-height: 1; }
-.astro-moon-body { flex: 1; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-.astro-moon-label { font-size: 13px; color: #e8dcc8; }
-.astro-moon-bar { height: 5px; border-radius: 999px; background: rgba(255, 255, 255, 0.1); overflow: hidden; }
-.astro-moon-fill { display: block; height: 100%; border-radius: 999px; transition: width 0.4s; }
-.astro-moon-sub { font-size: 11px; opacity: 0.55; }
+.astro-moon-icon { font-size: var(--hf-icon-2xl); line-height: 1; }
+.astro-moon-body { flex: 1; display: flex; flex-direction: column; gap: var(--hf-s-xs); min-width: 0; }
+.astro-moon-label { font-size: var(--hf-f-sm); color: #e8dcc8; }
+.astro-moon-bar { height: 5px; border-radius: var(--hf-r-pill); background: rgba(255, 255, 255, 0.1); overflow: hidden; }
+.astro-moon-fill { display: block; height: 100%; border-radius: var(--hf-r-pill); transition: width 0.4s; }
+.astro-moon-sub { font-size: var(--hf-f-xs); opacity: 0.55; }
 
-.astro-block { margin-top: 12px; }
-.astro-block-title { margin: 0 0 8px; font-size: 12px; letter-spacing: 1px; color: rgba(var(--accent-rgb), 0.6); }
-.astro-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.astro-block { margin-top: var(--hf-s-md); }
+.astro-block-title { margin: 0 0 var(--hf-s-sm); font-size: var(--hf-f-xs); letter-spacing: 1px; color: rgba(var(--accent-rgb), 0.6); }
+.astro-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--hf-s-xs); }
 .astro-item {
-  display: flex; align-items: center; gap: 10px; padding: 8px 12px;
-  border-radius: 8px; background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.06);
+  display: flex; align-items: center; gap: var(--hf-s-sm); padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-sm); background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.06);
 }
-.astro-item-icon { font-size: 16px; }
-.astro-item-main { flex: 1; display: flex; flex-direction: column; gap: 1px; min-width: 0; }
-.astro-item-name { font-size: 12px; color: #e8dcc8; }
-.astro-item-sub { font-size: 11px; opacity: 0.5; }
-.astro-item-note { font-size: 11px; opacity: 0.4; max-width: 40%; text-align: right; }
-.astro-empty { margin: 0; font-size: 12px; opacity: 0.5; }
+.astro-item-icon { font-size: var(--hf-icon-sm); }
+.astro-item-main { flex: 1; display: flex; flex-direction: column; gap: var(--hf-s-xxs); min-width: 0; }
+.astro-item-name { font-size: var(--hf-f-xs); color: #e8dcc8; }
+.astro-item-sub { font-size: var(--hf-f-xs); opacity: 0.5; }
+.astro-item-note { font-size: var(--hf-f-xs); opacity: 0.4; max-width: 40%; text-align: right; }
+.astro-empty { margin: 0; font-size: var(--hf-f-xs); opacity: 0.5; }
 </style>

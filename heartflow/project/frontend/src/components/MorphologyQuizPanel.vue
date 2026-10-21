@@ -136,7 +136,7 @@ function switchKind(k: MorphQuizKind) {
   cursor: pointer;
   background: transparent;
   border: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
-  border-radius: 6px;
+  border-radius: var(--hf-r-xs);
 }
 
 .mq-kinds button.active {
@@ -187,7 +187,7 @@ function switchKind(k: MorphQuizKind) {
   cursor: pointer;
   background: var(--bg-card, rgba(255, 255, 255, 0.03));
   border: 1px solid var(--border-color, rgba(255, 255, 255, 0.09));
-  border-radius: 6px;
+  border-radius: var(--hf-r-xs);
 }
 
 .mq-opt:disabled {
@@ -234,7 +234,7 @@ function switchKind(k: MorphQuizKind) {
   cursor: pointer;
   background: var(--accent-soft, rgba(212, 165, 116, 0.12));
   border: 1px solid var(--accent, #d4a574);
-  border-radius: 6px;
+  border-radius: var(--hf-r-xs);
 }
 
 .mq-empty {

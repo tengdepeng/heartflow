@@ -275,7 +275,7 @@ const showFinish = computed(() =>
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 20px;
+  gap: var(--hf-s-xl);
   width: 100%;
   margin: 0;
   opacity: 0;
@@ -290,16 +290,16 @@ const showFinish = computed(() =>
   max-height: 360px;
   transform: translateY(0);
   pointer-events: auto;
-  margin: 12px 0;
+  margin: var(--hf-s-md) 0;
 }
 
 .timer-status {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 0 12px;
+  gap: var(--hf-s-sm);
+  padding: 0 var(--hf-s-md);
   margin-bottom: 0;
-  border-radius: 999px;
+  border-radius: var(--hf-r-pill);
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0);
   color: rgba(255, 255, 255, 0.78);
@@ -317,8 +317,8 @@ const showFinish = computed(() =>
 .timer-controls.reveal .timer-status {
   opacity: 1;
   max-height: 48px;
-  margin-bottom: 12px;
-  padding: 8px 12px;
+  margin-bottom: var(--hf-s-md);
+  padding: var(--hf-s-sm) var(--hf-s-md);
   border-color: rgba(255, 255, 255, 0.08);
   transform: translateY(0);
   pointer-events: auto;
@@ -333,13 +333,13 @@ const showFinish = computed(() =>
 }
 
 .timer-status__label {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-weight: 600;
   color: rgba(255, 255, 255, 0.92);
 }
 
 .timer-status__meta {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(255, 255, 255, 0.52);
 }
 
@@ -357,10 +357,10 @@ const showFinish = computed(() =>
 .mode-tabs {
   display: flex;
   width: 100%;
-  gap: 6px;
+  gap: var(--hf-s-xs);
   background: rgba(255, 255, 255, 0.045);
-  border-radius: 999px;
-  padding: 6px;
+  border-radius: var(--hf-r-pill);
+  padding: var(--hf-s-xs);
   border: 1px solid rgba(255, 255, 255, 0.08);
   backdrop-filter: blur(12px);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
@@ -373,12 +373,12 @@ const showFinish = computed(() =>
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 8px 10px;
-  border-radius: 999px;
+  padding: var(--hf-s-sm) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
   border: none;
   background: transparent;
   color: rgba(255, 255, 255, 0.55);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-weight: 500;
   white-space: nowrap;
   cursor: pointer;
@@ -432,11 +432,11 @@ const showFinish = computed(() =>
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 
 .time-caption {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: rgba(255, 255, 255, 0.5);
@@ -451,7 +451,7 @@ const showFinish = computed(() =>
 }
 
 .time-progress {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(255, 255, 255, 0.56);
 }
 
@@ -471,9 +471,9 @@ const showFinish = computed(() =>
 .countdown-input {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px 14px;
-  border-radius: 999px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-pill);
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.1);
   backdrop-filter: blur(12px);
@@ -485,7 +485,7 @@ const showFinish = computed(() =>
   border: none;
   background: transparent;
   color: rgba(255, 255, 255, 0.92);
-  font-size: 16px;
+  font-size: var(--hf-f-md);
   font-weight: 600;
   text-align: center;
   font-variant-numeric: tabular-nums;
@@ -493,7 +493,7 @@ const showFinish = computed(() =>
 }
 
 .countdown-input__unit {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(255, 255, 255, 0.6);
 }
 
@@ -501,13 +501,13 @@ const showFinish = computed(() =>
 .overflow-toggle {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 6px 14px;
-  border-radius: 999px;
+  gap: var(--hf-s-xs);
+  padding: var(--hf-s-xs) var(--hf-s-md);
+  border-radius: var(--hf-r-pill);
   border: 1px solid rgba(255, 255, 255, 0.1);
   background: rgba(255, 255, 255, 0.045);
   color: rgba(255, 255, 255, 0.62);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-weight: 500;
   cursor: pointer;
   backdrop-filter: blur(12px);
@@ -528,7 +528,7 @@ const showFinish = computed(() =>
 }
 
 .overflow-toggle__icon {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   line-height: 1;
 }
 
@@ -536,16 +536,16 @@ const showFinish = computed(() =>
 .action-row {
   display: flex;
   justify-content: center;
-  gap: 12px;
+  gap: var(--hf-s-md);
   width: 100%;
 }
 
 .btn {
   min-width: 120px;
-  padding: 10px 20px;
+  padding: var(--hf-s-sm) var(--hf-s-xl);
   border: 1px solid transparent;
-  border-radius: 40px;
-  font-size: 13px;
+  border-radius: var(--hf-r-device);
+  font-size: var(--hf-f-sm);
   font-weight: 600;
   cursor: pointer;
   transition: all var(--transition);

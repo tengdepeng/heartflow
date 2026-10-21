@@ -591,62 +591,62 @@ onUnmounted(() => {
 .cd-room-row,
 .cd-pair-row {
   display: flex;
-  gap: 12px;
-  margin-bottom: 10px;
+  gap: var(--hf-s-md);
+  margin-bottom: var(--hf-s-sm);
   flex-wrap: wrap;
 }
 .cd-field {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--hf-s-xs);
   flex: 1;
   min-width: 140px;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
 }
 .guard-input {
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 10px;
-  padding: 8px 10px;
+  border-radius: var(--hf-r-md);
+  padding: var(--hf-s-sm) var(--hf-s-sm);
   color: inherit;
-  font-size: 14px;
+  font-size: var(--hf-f-base);
 }
 .cd-active {
-  margin-top: 12px;
-  padding: 12px;
+  margin-top: var(--hf-s-md);
+  padding: var(--hf-s-md);
   border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 12px;
+  border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.03);
 }
 .cd-token-box {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 .cd-token-label {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
 }
 .cd-token {
   font-family: ui-monospace, monospace;
-  font-size: 20px;
+  font-size: var(--hf-f-xl);
   letter-spacing: 2px;
   font-weight: 600;
   color: var(--accent, #d4a574);
 }
 .cd-qr-data {
-  margin-top: 10px;
+  margin-top: var(--hf-s-sm);
 }
 .lqs-addr-note {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-muted, rgba(232, 224, 216, 0.44));
   margin-top: -2px;
 }
 .cd-progress {
-  margin-top: 12px;
+  margin-top: var(--hf-s-md);
   height: 6px;
-  border-radius: 3px;
+  border-radius: var(--hf-r-hair);
   background: rgba(255, 255, 255, 0.08);
   overflow: hidden;
 }
@@ -656,43 +656,43 @@ onUnmounted(() => {
   transition: width 0.2s ease;
 }
 .cd-status {
-  margin-top: 8px;
-  font-size: 13px;
+  margin-top: var(--hf-s-sm);
+  font-size: var(--hf-f-sm);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
 }
 .cd-remaining {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: #e0a96d;
 }
 .cd-error {
-  margin-top: 8px;
-  font-size: 13px;
+  margin-top: var(--hf-s-sm);
+  font-size: var(--hf-f-sm);
   color: #e88;
 }
 .cd-device-list,
 .cd-history-list {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  margin-top: 8px;
+  gap: var(--hf-s-sm);
+  margin-top: var(--hf-s-sm);
 }
 .cd-device-row,
 .cd-history-row {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 8px 10px;
-  border-radius: 10px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-sm) var(--hf-s-sm);
+  border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.03);
 }
 .cd-device-name,
 .cd-history-room {
   flex: 1;
-  font-size: 14px;
+  font-size: var(--hf-f-base);
 }
 .cd-device-os,
 .cd-history-time {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
 }
 .cd-history-info {
@@ -701,11 +701,11 @@ onUnmounted(() => {
   flex: 1;
 }
 .cd-recover-btn {
-  padding: 4px 10px;
-  font-size: 13px;
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  font-size: var(--hf-f-sm);
 }
 .cd-history-status {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
 }
 .guard-btn--file {

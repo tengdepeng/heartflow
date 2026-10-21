@@ -175,7 +175,7 @@ onUnmounted(() => {
 
 .celeb-particle {
   position: absolute;
-  border-radius: 2px;
+  border-radius: var(--hf-r-hair);
   opacity: 0.9;
   /* 位置由 JS 驱动；此处仅做淡出收尾 */
   animation: celebFade 1.4s ease-out forwards;
@@ -240,7 +240,7 @@ onUnmounted(() => {
   left: 50%;
   top: 42%;
   transform: translate(-50%, -50%);
-  font-size: 22px;
+  font-size: var(--hf-f-xl);
   font-weight: 600;
   letter-spacing: 4px;
   font-family: var(--font-heading-zh, 'Noto Serif SC', 'Noto Sans SC', 'Source Han Serif SC', serif);

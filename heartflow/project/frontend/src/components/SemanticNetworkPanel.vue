@@ -199,60 +199,60 @@ function save() {
 
 <style scoped>
 .snp {
-  margin: 8px 0 0;
-  padding: 18px 20px;
-  border-radius: 14px;
+  margin: var(--hf-s-sm) 0 0;
+  padding: var(--hf-s-lg) var(--hf-s-xl);
+  border-radius: var(--hf-r-lg);
   background: var(--card-bg, rgba(18, 14, 11, 0.6));
   border: 1px solid var(--border, rgba(255, 255, 255, 0.08));
 }
-.snp-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
-.snp-title-wrap { display: flex; flex-direction: column; gap: 3px; }
-.snp-title { font-size: 13px; letter-spacing: 2px; color: var(--text-high, rgba(232, 224, 216, 0.88)); }
-.snp-sub { font-size: 11px; color: rgba(var(--accent-rgb), 0.45); }
-.snp-saved { font-size: 11px; padding: 2px 10px; border-radius: 12px; background: rgba(var(--accent-rgb), 0.12); color: rgba(var(--accent-rgb), 0.75); white-space: nowrap; }
+.snp-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--hf-s-md); margin-bottom: var(--hf-s-md); }
+.snp-title-wrap { display: flex; flex-direction: column; gap: var(--hf-s-xxs); }
+.snp-title { font-size: var(--hf-f-sm); letter-spacing: 2px; color: var(--text-high, rgba(232, 224, 216, 0.88)); }
+.snp-sub { font-size: var(--hf-f-xs); color: rgba(var(--accent-rgb), 0.45); }
+.snp-saved { font-size: var(--hf-f-xs); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-md); background: rgba(var(--accent-rgb), 0.12); color: rgba(var(--accent-rgb), 0.75); white-space: nowrap; }
 
-.snp-search { display: flex; gap: 8px; margin-bottom: 12px; }
-.snp-input { flex: 1; padding: 9px 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.04); color: var(--text-high, rgba(232, 224, 216, 0.88)); font-size: 13px; font-family: inherit; outline: none; transition: border-color 0.2s; }
+.snp-search { display: flex; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-md); }
+.snp-input { flex: 1; padding: var(--hf-s-sm) var(--hf-s-md); border-radius: var(--hf-r-md); border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.04); color: var(--text-high, rgba(232, 224, 216, 0.88)); font-size: var(--hf-f-sm); font-family: inherit; outline: none; transition: border-color 0.2s; }
 .snp-input:focus { border-color: rgba(var(--accent-rgb), 0.4); }
 .snp-input::placeholder { color: rgba(232, 221, 208, 0.35); }
-.snp-go { padding: 9px 18px; border-radius: 10px; border: 1px solid rgba(var(--accent-rgb), 0.3); background: rgba(var(--accent-rgb), 0.1); color: var(--accent, #d4a574); font-size: 12px; font-family: inherit; cursor: pointer; transition: all 0.2s; }
+.snp-go { padding: var(--hf-s-sm) var(--hf-s-lg); border-radius: var(--hf-r-md); border: 1px solid rgba(var(--accent-rgb), 0.3); background: rgba(var(--accent-rgb), 0.1); color: var(--accent, #d4a574); font-size: var(--hf-f-xs); font-family: inherit; cursor: pointer; transition: all 0.2s; }
 .snp-go:hover:not(:disabled) { background: rgba(var(--accent-rgb), 0.18); border-color: rgba(var(--accent-rgb), 0.5); }
 .snp-go:disabled { opacity: 0.35; cursor: not-allowed; }
 
-.snp-empty { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 28px 0; text-align: center; }
-.snp-empty-icon { font-size: 30px; opacity: 0.5; }
-.snp-empty p { font-size: 12px; color: rgba(232, 221, 208, 0.5); margin: 0; }
+.snp-empty { display: flex; flex-direction: column; align-items: center; gap: var(--hf-s-sm); padding: var(--hf-s-2xl) 0; text-align: center; }
+.snp-empty-icon { font-size: var(--hf-icon-xl); opacity: 0.5; }
+.snp-empty p { font-size: var(--hf-f-xs); color: rgba(232, 221, 208, 0.5); margin: 0; }
 
-.snp-graph-wrap { padding: 10px; border-radius: 12px; background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); margin-bottom: 10px; }
+.snp-graph-wrap { padding: var(--hf-s-sm); border-radius: var(--hf-r-md); background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); margin-bottom: var(--hf-s-sm); }
 .snp-graph { width: 100%; height: auto; display: block; }
-.snp-node-text { font-size: 11px; fill: #e8ddd0; font-family: inherit; }
-.snp-node-center { font-size: 14px; font-weight: 600; fill: #f0c040; }
-.snp-edge-label { font-size: 10px; text-anchor: middle; }
+.snp-node-text { font-size: var(--hf-f-xs); fill: #e8ddd0; font-family: inherit; }
+.snp-node-center { font-size: var(--hf-f-base); font-weight: 600; fill: #f0c040; }
+.snp-edge-label { font-size: var(--hf-f-micro); text-anchor: middle; }
 
-.snp-legend { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
-.snp-legend-item { display: inline-flex; align-items: center; gap: 4px; font-size: 10px; color: rgba(232, 221, 208, 0.5); }
-.snp-legend-item i { width: 8px; height: 8px; border-radius: 2px; }
+.snp-legend { display: flex; flex-wrap: wrap; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-md); }
+.snp-legend-item { display: inline-flex; align-items: center; gap: var(--hf-s-xs); font-size: var(--hf-f-micro); color: rgba(232, 221, 208, 0.5); }
+.snp-legend-item i { width: 8px; height: 8px; border-radius: var(--hf-r-hair); }
 
-.snp-block { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; padding-top: 12px; border-top: 1px dashed rgba(var(--accent-rgb), 0.14); }
-.snp-block-label { font-size: 10px; letter-spacing: 1px; color: rgba(var(--accent-rgb), 0.5); }
+.snp-block { display: flex; flex-direction: column; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-md); padding-top: var(--hf-s-md); border-top: 1px dashed rgba(var(--accent-rgb), 0.14); }
+.snp-block-label { font-size: var(--hf-f-micro); letter-spacing: 1px; color: rgba(var(--accent-rgb), 0.5); }
 
-.snp-edges { display: flex; flex-direction: column; gap: 5px; }
-.snp-edge { display: flex; align-items: center; gap: 8px; padding: 7px 10px; border-radius: 8px; background: rgba(255,255,255,0.02); font-size: 12px; }
+.snp-edges { display: flex; flex-direction: column; gap: var(--hf-s-xs); }
+.snp-edge { display: flex; align-items: center; gap: var(--hf-s-sm); padding: var(--hf-s-sm) var(--hf-s-sm); border-radius: var(--hf-r-sm); background: rgba(255,255,255,0.02); font-size: var(--hf-f-xs); }
 .snp-edge-src { color: var(--text-high, rgba(232, 224, 216, 0.88)); flex-shrink: 0; }
-.snp-edge-rel { font-size: 11px; flex-shrink: 0; }
+.snp-edge-rel { font-size: var(--hf-f-xs); flex-shrink: 0; }
 .snp-edge-tgt { color: rgba(232, 221, 208, 0.75); flex-shrink: 0; }
-.snp-edge-strength { margin-left: auto; font-size: 10px; color: rgba(232, 221, 208, 0.4); font-variant-numeric: tabular-nums; }
+.snp-edge-strength { margin-left: auto; font-size: var(--hf-f-micro); color: rgba(232, 221, 208, 0.4); font-variant-numeric: tabular-nums; }
 
-.snp-sugg { display: flex; flex-direction: column; gap: 6px; }
-.snp-sugg-item { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 8px; background: rgba(255,255,255,0.02); }
-.snp-sugg-item b { font-size: 13px; color: var(--text-high, rgba(232, 224, 216, 0.88)); flex-shrink: 0; }
-.snp-sugg-rel { font-size: 11px; flex-shrink: 0; }
-.snp-sugg-reason { font-size: 11px; color: rgba(232, 221, 208, 0.5); }
+.snp-sugg { display: flex; flex-direction: column; gap: var(--hf-s-xs); }
+.snp-sugg-item { display: flex; align-items: center; gap: var(--hf-s-sm); padding: var(--hf-s-sm) var(--hf-s-md); border-radius: var(--hf-r-sm); background: rgba(255,255,255,0.02); }
+.snp-sugg-item b { font-size: var(--hf-f-sm); color: var(--text-high, rgba(232, 224, 216, 0.88)); flex-shrink: 0; }
+.snp-sugg-rel { font-size: var(--hf-f-xs); flex-shrink: 0; }
+.snp-sugg-reason { font-size: var(--hf-f-xs); color: rgba(232, 221, 208, 0.5); }
 
-.snp-save { width: 100%; padding: 9px; border-radius: 10px; border: 1px solid rgba(var(--accent-rgb), 0.3); background: rgba(var(--accent-rgb), 0.1); color: var(--accent, #d4a574); font-size: 12px; font-family: inherit; cursor: pointer; transition: all 0.2s; }
+.snp-save { width: 100%; padding: var(--hf-s-sm); border-radius: var(--hf-r-md); border: 1px solid rgba(var(--accent-rgb), 0.3); background: rgba(var(--accent-rgb), 0.1); color: var(--accent, #d4a574); font-size: var(--hf-f-xs); font-family: inherit; cursor: pointer; transition: all 0.2s; }
 .snp-save:hover { background: rgba(var(--accent-rgb), 0.18); border-color: rgba(var(--accent-rgb), 0.5); }
 
 @media (max-width: 639px) {
-  .snp { padding: 14px 14px; }
+  .snp { padding: var(--hf-s-md) var(--hf-s-md); }
 }
 </style>

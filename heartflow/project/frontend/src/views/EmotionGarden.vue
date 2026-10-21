@@ -1795,7 +1795,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
    头部 - 自然花房氛围
    ============================================================ */
 .garden-room-header {
-  padding: 36px 32px 20px;
+  padding: var(--hf-s-3xl) var(--hf-s-3xl) var(--hf-s-xl);
   flex-shrink: 0;
   position: relative;
   z-index: 2;
@@ -1819,12 +1819,12 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
 .garden-room-header :deep(.rh-subtitle) {
   /* 自适应：窄屏不超容器宽（600px 仅作桌面端上限），左右留呼吸并与概览卡片对齐 */
   max-width: min(600px, 100%);
-  padding: 0 8px;
+  padding: 0 var(--hf-s-sm);
   text-align: center;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   line-height: 1.8;
   color: rgba(var(--text-primary-rgb), 0.45);
-  margin-bottom: 20px;
+  margin-bottom: var(--hf-s-xl);
 }
 
 /* 装饰横条 - 仿藤蔓枝叶 */
@@ -1832,8 +1832,8 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  margin-bottom: 14px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-md);
   position: relative;
 }
 .orn-line {
@@ -1872,7 +1872,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   right: 15%;
 }
 .orn-diamond {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: var(--accent);
   opacity: 0.3;
   animation: orn-breathe 4s ease-in-out infinite;
@@ -1884,28 +1884,28 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
 }
 
 .garden-kicker {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   letter-spacing: 2px;
   text-transform: uppercase;
   color: var(--text-low);
-  margin-bottom: 8px;
+  margin-bottom: var(--hf-s-sm);
   position: relative;
 }
 .garden-kicker::before,
 .garden-kicker::after {
   content: '~';
   display: inline-block;
-  margin: 0 6px;
+  margin: 0 var(--hf-s-xs);
   opacity: 0.2;
-  font-size: 9px;
+  font-size: var(--hf-f-micro);
 }
 
 .garden-title {
-  font-size: 30px;
+  font-size: var(--hf-f-3xl);
   font-weight: 500;
   color: var(--text-high);
   text-align: center;
-  margin-bottom: 10px;
+  margin-bottom: var(--hf-s-sm);
   letter-spacing: 6px;
   font-family: var(--font-heading-zh);
   position: relative;
@@ -1925,10 +1925,10 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
 .garden-desc {
   max-width: 600px;
   text-align: center;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   line-height: 1.8;
   color: rgba(var(--text-primary-rgb), 0.45);
-  margin-bottom: 20px;
+  margin-bottom: var(--hf-s-xl);
 }
 
 /* ---- 概览卡片 ---- */
@@ -1936,47 +1936,47 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   width: min(860px, 100%);
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-  margin-bottom: 18px;
+  gap: var(--hf-s-md);
+  margin-bottom: var(--hf-s-lg);
 }
 
 /* ---- 安全岛光路（蓝图心理安全机制，不弹窗不推送） ---- */
 .safety-path {
   width: min(860px, 100%);
-  margin: 0 auto 18px;
-  padding: 16px 18px;
-  border-radius: 16px;
+  margin: 0 auto var(--hf-s-lg);
+  padding: var(--hf-s-lg) var(--hf-s-lg);
+  border-radius: var(--hf-r-lg);
   background: linear-gradient(180deg, rgba(43, 108, 176, 0.08), rgba(43, 108, 176, 0.03));
   border: 1px solid rgba(43, 108, 176, 0.18);
   display: flex;
-  gap: 14px;
+  gap: var(--hf-s-md);
   align-items: flex-start;
 }
 .sp-icon {
-  font-size: 22px;
+  font-size: var(--hf-icon-md);
   color: rgba(43, 108, 176, 0.6);
   line-height: 1.4;
 }
 .sp-body { flex: 1; }
 .sp-line {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   line-height: 1.7;
   color: rgba(var(--text-primary-rgb), 0.72);
-  margin: 0 0 6px;
+  margin: 0 0 var(--hf-s-xs);
 }
 .sp-scroll {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   line-height: 1.7;
   color: rgba(var(--text-primary-rgb), 0.5);
-  margin: 0 0 10px;
+  margin: 0 0 var(--hf-s-sm);
 }
 .sp-btn {
-  padding: 7px 16px;
-  border-radius: 8px;
+  padding: var(--hf-s-sm) var(--hf-s-lg);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(43, 108, 176, 0.3);
   background: rgba(43, 108, 176, 0.12);
   color: rgba(43, 108, 176, 0.9);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
   transition: all 0.2s;
@@ -1986,13 +1986,13 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
 .safety-fade-enter-from, .safety-fade-leave-to { opacity: 0; }
 
 .overview-card {
-  padding: 18px 16px;
-  border-radius: 16px;
+  padding: var(--hf-s-lg) var(--hf-s-lg);
+  border-radius: var(--hf-r-lg);
   background: var(--card-bg);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--hf-s-xs);
   transition: all 0.25s ease, box-shadow 30s ease;
   position: relative;
   overflow: hidden;
@@ -2001,7 +2001,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   content: '';
   position: absolute;
   inset: 0;
-  border-radius: 16px;
+  border-radius: var(--hf-r-lg);
   background: radial-gradient(ellipse at 30% 0%, rgba(245, 201, 74, 0.02), transparent 60%);
   pointer-events: none;
   transition: opacity 30s ease;
@@ -2021,17 +2021,17 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
 }
 
 .ov-label {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-low);
   letter-spacing: 0.5px;
 }
 .ov-value {
-  font-size: 22px;
+  font-size: var(--hf-f-xl);
   font-weight: 500;
   color: rgba(var(--text-primary-rgb), 0.85);
 }
 .ov-note {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   line-height: 1.5;
   color: var(--text-secondary);
 }
@@ -2039,20 +2039,20 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
 /* ---- 统计概览 ---- */
 .stats-section {
   width: min(860px, 100%);
-  margin-bottom: 16px;
+  margin-bottom: var(--hf-s-lg);
 }
 .stats-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 .stat-box {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
-  padding: 14px 8px;
-  border-radius: 14px;
+  gap: var(--hf-s-xs);
+  padding: var(--hf-s-md) var(--hf-s-sm);
+  border-radius: var(--hf-r-lg);
   background: rgba(var(--bg-card-rgb), 0.3);
   border: 1px solid rgba(var(--accent-rgb), 0.06);
   transition: border-color 0.2s, background 0.2s, box-shadow 30s ease;
@@ -2065,12 +2065,12 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   box-shadow: 0 0 12px rgba(var(--accent-rgb), 0.02);
 }
 .stat-num {
-  font-size: 18px;
+  font-size: var(--hf-f-lg);
   font-weight: 500;
   color: rgba(var(--text-primary-rgb), 0.8);
 }
 .stat-desc {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: var(--text-low);
   letter-spacing: 0.5px;
 }
@@ -2078,24 +2078,24 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
 /* ---- 筛选 ---- */
 .filter-section {
   width: min(860px, 100%);
-  margin-bottom: 16px;
+  margin-bottom: var(--hf-s-lg);
 }
 .filter-group {
   display: flex;
   justify-content: center;
-  gap: 6px;
+  gap: var(--hf-s-xs);
   flex-wrap: wrap;
 }
 .filter-pill {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  padding: 5px 12px;
-  border-radius: 999px;
+  gap: var(--hf-s-xs);
+  padding: var(--hf-s-xs) var(--hf-s-md);
+  border-radius: var(--hf-r-pill);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   background: rgba(var(--bg-card-rgb), 0.3);
   color: var(--text-dim);
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
   transition: all 0.2s, box-shadow 0.2s;
@@ -2112,24 +2112,24 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   box-shadow: 0 0 8px rgba(var(--accent-rgb), 0.03);
 }
 .filter-icon {
-  font-size: 13px;
+  font-size: var(--hf-icon-micro);
 }
 
 /* ---- 情绪选择器 ---- */
 .emotion-picker {
   display: flex;
   justify-content: center;
-  gap: 6px;
-  margin-bottom: 14px;
+  gap: var(--hf-s-xs);
+  margin-bottom: var(--hf-s-md);
   flex-wrap: wrap;
 }
 .emo-btn {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 3px;
-  padding: 8px 14px;
-  border-radius: 12px;
+  gap: var(--hf-s-xxs);
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   background: rgba(var(--bg-card-rgb), 0.3);
   color: var(--text-dim);
@@ -2143,7 +2143,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   content: '';
   position: absolute;
   inset: 0;
-  border-radius: 12px;
+  border-radius: var(--hf-r-md);
   background: radial-gradient(ellipse at 50% 0%, rgba(245, 201, 74, 0.02), transparent 60%);
   opacity: 0;
   transition: opacity 0.25s;
@@ -2162,10 +2162,10 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   box-shadow: 0 0 12px rgba(var(--accent-rgb), 0.03);
 }
 .emo-icon {
-  font-size: 18px;
+  font-size: var(--hf-icon-sm);
 }
 .emo-label {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   letter-spacing: 0.5px;
 }
 
@@ -2174,15 +2174,15 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  margin-bottom: 12px;
+  gap: var(--hf-s-xs);
+  margin-bottom: var(--hf-s-md);
   flex-wrap: wrap;
 }
 .intensity-hint {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: var(--text-low);
   letter-spacing: 0.5px;
-  margin-right: 2px;
+  margin-right: var(--hf-s-xxs);
   opacity: 0.6;
 }
 .intensity-btn {
@@ -2191,7 +2191,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   justify-content: center;
   width: 28px;
   height: 28px;
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   background: rgba(var(--bg-card-rgb), 0.3);
   cursor: pointer;
@@ -2219,7 +2219,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   background: var(--intensity-color, rgba(var(--accent-rgb), 0.7));
 }
 .intensity-label {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--text-primary-rgb), 0.6);
   min-width: 26px;
   text-align: left;
@@ -2230,15 +2230,15 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  margin-bottom: 12px;
+  gap: var(--hf-s-xs);
+  margin-bottom: var(--hf-s-md);
   flex-wrap: wrap;
 }
 .weather-hint {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: var(--text-low);
   letter-spacing: 0.5px;
-  margin-right: 2px;
+  margin-right: var(--hf-s-xxs);
   opacity: 0.6;
 }
 .weather-btn {
@@ -2250,7 +2250,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   border-radius: 50%;
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   background: rgba(var(--bg-card-rgb), 0.3);
-  font-size: 15px;
+  font-size: var(--hf-f-base);
   line-height: 1;
   cursor: pointer;
   padding: 0;
@@ -2272,19 +2272,19 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
 /* ---- 输入行 ---- */
 .input-row {
   display: flex;
-  gap: 10px;
+  gap: var(--hf-s-sm);
   max-width: 400px;
-  margin: 0 auto 14px;
+  margin: 0 auto var(--hf-s-md);
   position: relative;
 }
 .note-input {
   flex: 1;
-  padding: 10px 14px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
-  border-radius: 10px;
+  border-radius: var(--hf-r-md);
   background: var(--card-bg);
   color: rgba(var(--text-primary-rgb), 0.65);
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-family: inherit;
   outline: none;
   transition: border-color 0.2s, box-shadow 0.2s;
@@ -2298,11 +2298,11 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
 }
 
 .plant-btn {
-  padding: 10px 20px;
+  padding: var(--hf-s-sm) var(--hf-s-xl);
   border: none;
-  border-radius: 10px;
+  border-radius: var(--hf-r-md);
   color: #fff;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-weight: 500;
   font-family: inherit;
   cursor: pointer;
@@ -2323,10 +2323,10 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: var(--hf-s-sm);
   flex-wrap: wrap;
-  margin-bottom: 12px;
-  font-size: 12px;
+  margin-bottom: var(--hf-s-md);
+  font-size: var(--hf-f-xs);
   color: rgba(var(--text-primary-rgb), 0.45);
 }
 .preview-dot {
@@ -2341,15 +2341,15 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   transition: opacity 0.3s;
 }
 .preview-weather {
-  padding: 1px 8px;
-  border-radius: 999px;
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
   background: rgba(var(--accent-rgb), 0.06);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
   color: rgba(var(--text-primary-rgb), 0.6);
 }
 .preview-intensity {
-  padding: 1px 8px;
-  border-radius: 999px;
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
   background: rgba(var(--accent-rgb), 0.06);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
   color: rgba(var(--text-primary-rgb), 0.6);
@@ -2359,10 +2359,10 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
 .garden-summary {
   display: flex;
   justify-content: center;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 .summary-chip {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   opacity: 0.4;
 }
 
@@ -2371,13 +2371,13 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  margin-top: 12px;
-  margin-bottom: 12px;
-  font-size: 11px;
+  gap: var(--hf-s-sm);
+  margin-top: var(--hf-s-md);
+  margin-bottom: var(--hf-s-md);
+  font-size: var(--hf-f-xs);
   color: var(--text-low);
-  padding: 6px 16px;
-  border-radius: 999px;
+  padding: var(--hf-s-xs) var(--hf-s-lg);
+  border-radius: var(--hf-r-pill);
   background: rgba(var(--bg-card-rgb), 0.2);
   border: 1px solid rgba(var(--accent-rgb), 0.06);
   width: fit-content;
@@ -2389,9 +2389,9 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   opacity: 0.5;
 }
 .lod-level {
-  padding: 2px 10px;
-  border-radius: 999px;
-  font-size: 10px;
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
+  font-size: var(--hf-f-micro);
   font-weight: 500;
   letter-spacing: 0.5px;
 }
@@ -2420,24 +2420,24 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
 }
 .lod-count {
   opacity: 0.45;
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
 }
 
 /* ---- 温室环境控制 ---- */
 .env-controls {
   display: flex;
   justify-content: center;
-  gap: 16px;
-  margin-top: 8px;
-  margin-bottom: 4px;
+  gap: var(--hf-s-lg);
+  margin-top: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-xs);
   flex-wrap: wrap;
 }
 .env-item {
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 8px 14px;
-  border-radius: 999px;
+  gap: var(--hf-s-xs);
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-pill);
   background: rgba(var(--bg-card-rgb), 0.35);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
   backdrop-filter: blur(6px);
@@ -2448,7 +2448,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   box-shadow: 0 0 16px rgba(var(--accent-rgb), 0.04);
 }
 .env-label {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-low);
   min-width: 42px;
 }
@@ -2459,7 +2459,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   border: 1px solid rgba(var(--accent-rgb), 0.1);
   background: rgba(var(--bg-card-rgb), 0.3);
   color: var(--text-dim);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   line-height: 1;
   display: flex;
   align-items: center;
@@ -2475,7 +2475,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   border-color: rgba(var(--accent-rgb), 0.2);
 }
 .env-value {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-weight: 500;
   color: var(--text-secondary);
   min-width: 32px;
@@ -2487,26 +2487,26 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  margin-top: 8px;
-  margin-bottom: 4px;
+  gap: var(--hf-s-sm);
+  margin-top: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-xs);
   flex-wrap: wrap;
 }
 .env-status-bar {
   width: 120px;
   height: 6px;
-  border-radius: 999px;
+  border-radius: var(--hf-r-pill);
   background: var(--card-bg);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   overflow: hidden;
 }
 .env-status-fill {
   height: 100%;
-  border-radius: 999px;
+  border-radius: var(--hf-r-pill);
   transition: width 0.5s ease, background 0.5s ease;
 }
 .env-status-text {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-dim);
   letter-spacing: 0.5px;
 }
@@ -2560,17 +2560,17 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
 /* ---- 灵犀标记 ---- */
 .lingxi-mark {
   text-align: center;
-  padding: 6px 16px;
-  font-size: 11px;
+  padding: var(--hf-s-xs) var(--hf-s-lg);
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.5);
-  margin-bottom: 6px;
+  margin-bottom: var(--hf-s-xs);
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: var(--hf-s-xs);
   position: relative;
   z-index: 2;
-  border-radius: 999px;
+  border-radius: var(--hf-r-pill);
   background: rgba(var(--accent-rgb), 0.02);
   border: 1px solid rgba(var(--accent-rgb), 0.04);
   width: fit-content;
@@ -2592,7 +2592,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
 .garden-floor {
   flex: 1;
   overflow-y: auto;
-  padding: 10px 32px 60px;
+  padding: var(--hf-s-sm) var(--hf-s-3xl) var(--hf-s-6xl);
   position: relative;
   z-index: 1;
 }
@@ -2601,14 +2601,14 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
    趋势图 - 微光背景 & 醒目柱子
    ============================================================ */
 .trend-section {
-  padding: 20px 0 12px;
+  padding: var(--hf-s-xl) 0 var(--hf-s-md);
   position: relative;
 }
 .section-title {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-weight: 500;
   color: var(--text-dim);
-  margin: 0 0 16px;
+  margin: 0 0 var(--hf-s-lg);
   text-align: center;
   letter-spacing: 1px;
   position: relative;
@@ -2618,15 +2618,15 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   display: block;
   width: 40px;
   height: 1px;
-  margin: 8px auto 0;
+  margin: var(--hf-s-sm) auto 0;
   background: linear-gradient(90deg, transparent, rgba(var(--accent-rgb), 0.15), transparent);
 }
 .trend-chart {
   display: flex;
   align-items: flex-end;
-  gap: 4px;
+  gap: var(--hf-s-xs);
   height: 150px;
-  padding: 0 10px;
+  padding: 0 var(--hf-s-sm);
   position: relative;
 }
 /* 柱子区域微光背景 */
@@ -2655,12 +2655,12 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   height: 130px;
   width: 20px;
   flex-shrink: 0;
-  padding-bottom: 24px;
+  padding-bottom: var(--hf-s-2xl);
   position: relative;
   z-index: 1;
 }
 .trend-y-label {
-  font-size: 9px;
+  font-size: var(--hf-f-micro);
   color: rgba(var(--text-primary-rgb), 0.15);
   text-align: right;
 }
@@ -2670,7 +2670,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   align-items: flex-end;
   justify-content: space-around;
   height: 130px;
-  padding-bottom: 24px;
+  padding-bottom: var(--hf-s-2xl);
   position: relative;
   z-index: 1;
 }
@@ -2678,12 +2678,12 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
+  gap: var(--hf-s-xs);
   flex: 1;
 }
 .trend-bar-stack {
   width: 24px;
-  border-radius: 4px 4px 0 0;
+  border-radius: var(--hf-r-xs) var(--hf-r-xs) 0 0;
   background: rgba(var(--accent-rgb), 0.04);
   display: flex;
   flex-direction: column;
@@ -2700,32 +2700,32 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   opacity: 0.75;
 }
 .trend-bar-segment:first-child {
-  border-radius: 4px 4px 0 0;
+  border-radius: var(--hf-r-xs) var(--hf-r-xs) 0 0;
 }
 .trend-bar-segment:hover {
   opacity: 1;
   filter: brightness(1.15);
 }
 .trend-bar-label {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: rgba(var(--text-primary-rgb), 0.25);
 }
 .trend-bar-date {
-  font-size: 9px;
+  font-size: var(--hf-f-micro);
   color: rgba(var(--text-primary-rgb), 0.15);
 }
 .trend-legend {
   display: flex;
   justify-content: center;
-  gap: 12px;
-  margin-top: 12px;
+  gap: var(--hf-s-md);
+  margin-top: var(--hf-s-md);
   flex-wrap: wrap;
 }
 .trend-legend-item {
   display: flex;
   align-items: center;
-  gap: 4px;
-  font-size: 10px;
+  gap: var(--hf-s-xs);
+  font-size: var(--hf-f-micro);
   color: var(--text-low);
 }
 .trend-legend-dot {
@@ -2739,22 +2739,22 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
    情绪日历 - 柔和标记
    ============================================================ */
 .calendar-section {
-  padding: 16px 0 20px;
+  padding: var(--hf-s-lg) 0 var(--hf-s-xl);
 }
 .calendar-nav {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 16px;
-  margin-bottom: 14px;
+  gap: var(--hf-s-lg);
+  margin-bottom: var(--hf-s-md);
 }
 .cal-nav-btn {
-  padding: 4px 12px;
-  border-radius: 999px;
+  padding: var(--hf-s-xs) var(--hf-s-md);
+  border-radius: var(--hf-r-pill);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   background: rgba(var(--bg-card-rgb), 0.3);
   color: var(--text-dim);
-  font-size: 16px;
+  font-size: var(--hf-f-md);
   font-family: inherit;
   cursor: pointer;
   transition: all 0.2s;
@@ -2764,7 +2764,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   color: var(--text-bright);
 }
 .cal-nav-title {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-weight: 500;
   color: rgba(var(--text-primary-rgb), 0.45);
   min-width: 120px;
@@ -2773,15 +2773,15 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
 .calendar-grid {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
-  gap: 4px;
+  gap: var(--hf-s-xs);
   max-width: 400px;
   margin: 0 auto;
 }
 .cal-weekday {
   text-align: center;
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: var(--text-faint);
-  padding: 6px 0;
+  padding: var(--hf-s-xs) 0;
 }
 .cal-day {
   aspect-ratio: 1;
@@ -2789,8 +2789,8 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  border-radius: 8px;
-  font-size: 12px;
+  border-radius: var(--hf-r-sm);
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
   position: relative;
   transition: all 0.2s;
@@ -2813,11 +2813,11 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   line-height: 1;
 }
 .cal-day-dot {
-  font-size: 6px;
+  font-size: var(--hf-f-micro);
   line-height: 1;
   color: var(--accent);
   opacity: 0.5;
-  margin-top: 2px;
+  margin-top: var(--hf-s-xxs);
 }
 
 /* ============================================================
@@ -2825,22 +2825,22 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
    ============================================================ */
 .export-section {
   width: 100%;
-  margin-bottom: 16px;
+  margin-bottom: var(--hf-s-lg);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .export-btn {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 7px 18px;
-  border-radius: 999px;
+  gap: var(--hf-s-xs);
+  padding: var(--hf-s-sm) var(--hf-s-lg);
+  border-radius: var(--hf-r-pill);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
   background: rgba(var(--bg-card-rgb), 0.3);
   color: rgba(var(--text-primary-rgb), 0.45);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
   transition: all 0.2s;
@@ -2851,19 +2851,19 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   border-color: rgba(var(--accent-rgb), 0.2);
 }
 .export-icon {
-  font-size: 13px;
+  font-size: var(--hf-icon-micro);
 }
 .export-panel {
   width: 100%;
   max-width: 540px;
   background: rgba(26, 22, 18, 0.7);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
-  border-radius: 12px;
-  padding: 16px;
+  border-radius: var(--hf-r-md);
+  padding: var(--hf-s-lg);
   backdrop-filter: blur(8px);
 }
 .export-text {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   line-height: 1.8;
   color: var(--text-secondary);
   white-space: pre-wrap;
@@ -2874,13 +2874,13 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   font-family: inherit;
 }
 .export-close-btn {
-  margin-top: 10px;
-  padding: 4px 16px;
-  border-radius: 999px;
+  margin-top: var(--hf-s-sm);
+  padding: var(--hf-s-xs) var(--hf-s-lg);
+  border-radius: var(--hf-r-pill);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
   background: transparent;
   color: var(--text-low);
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
   transition: all 0.2s;
@@ -2894,14 +2894,14 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
    花海 - 花朵光晕增强
    ============================================================ */
 .flower-section {
-  padding: 8px 0;
+  padding: var(--hf-s-sm) 0;
 }
 .flower-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
-  gap: 20px;
+  gap: var(--hf-s-xl);
   justify-items: center;
-  padding: 20px 0;
+  padding: var(--hf-s-xl) 0;
 }
 .flower-item {
   position: relative;
@@ -2958,7 +2958,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   border: 1px solid rgba(var(--accent-rgb), 0.12);
   background: rgba(13, 11, 9, 0.7);
   color: var(--del-color, var(--text-dim));
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   line-height: 1;
   display: flex;
   align-items: center;
@@ -2984,19 +2984,19 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
 /* 视图切换按钮 */
 .view-toggle {
   display: flex;
-  gap: 8px;
+  gap: var(--hf-s-sm);
   justify-content: center;
-  margin-bottom: 16px;
+  margin-bottom: var(--hf-s-lg);
   position: relative;
   z-index: 2;
 }
 .toggle-btn {
-  padding: 6px 18px;
-  border-radius: 20px;
+  padding: var(--hf-s-xs) var(--hf-s-lg);
+  border-radius: var(--hf-r-badge);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
   background: rgba(var(--bg-card-rgb), 0.3);
   color: var(--text-medium);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   cursor: pointer;
   transition: all 0.25s ease;
   font-family: var(--font-body-zh);
@@ -3013,17 +3013,17 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
 
 /* 温室平面布局 */
 .layout-section {
-  padding: 0 16px 40px;
+  padding: 0 var(--hf-s-lg) var(--hf-s-4xl);
   position: relative;
   z-index: 2;
 }
 .greenhouse-plan {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--hf-s-xxs);
   max-width: 700px;
   margin: 0 auto;
-  border-radius: 16px;
+  border-radius: var(--hf-r-lg);
   overflow: hidden;
   border: 1px solid rgba(var(--accent-rgb), 0.1);
   background: rgba(10, 8, 6, 0.5);
@@ -3036,7 +3036,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   content: '';
   position: absolute;
   inset: 0;
-  border-radius: 16px;
+  border-radius: var(--hf-r-lg);
   background:
     radial-gradient(ellipse 80% 30% at 50% 0%, rgba(245, 201, 74, 0.04), transparent 60%),
     radial-gradient(ellipse 80% 30% at 50% 100%, rgba(107, 142, 155, 0.04), transparent 60%);
@@ -3046,7 +3046,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
 
 /* 区域卡片 */
 .gh-zone {
-  padding: 16px 20px;
+  padding: var(--hf-s-lg) var(--hf-s-xl);
   position: relative;
   min-height: 100px;
   transition: background 0.5s ease;
@@ -3101,27 +3101,27 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
 .zone-label {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin-bottom: 4px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-xs);
 }
 .zone-icon {
-  font-size: 16px;
+  font-size: var(--hf-icon-sm);
 }
 .zone-name {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-weight: 600;
   color: rgba(var(--text-primary-rgb), 0.8);
   letter-spacing: 2px;
 }
 .zone-count {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-low);
   margin-left: auto;
 }
 .zone-desc {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
-  margin-bottom: 12px;
+  margin-bottom: var(--hf-s-md);
   letter-spacing: 1px;
 }
 
@@ -3130,7 +3130,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   position: relative;
   height: 60px;
   background: rgba(0, 0, 0, 0.15);
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   overflow: hidden;
 }
 
@@ -3180,67 +3180,67 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
    响应式
    ============================================================ */
 @media (max-width: 860px) {
-  .garden-room-header { padding: 24px 16px 16px; }
+  .garden-room-header { padding: var(--hf-s-2xl) var(--hf-s-lg) var(--hf-s-lg); }
   .garden-overview { grid-template-columns: 1fr; }
-  .garden-title { font-size: 26px; }
+  .garden-title { font-size: var(--hf-f-2xl); }
   .selected-preview { align-items: flex-start; }
   .stats-grid { grid-template-columns: repeat(2, 1fr); }
-  .trend-section { padding: 16px 0 8px; }
-  .calendar-section { padding: 12px 0 16px; }
-  .garden-floor { padding: 8px 16px 40px; }
+  .trend-section { padding: var(--hf-s-lg) 0 var(--hf-s-sm); }
+  .calendar-section { padding: var(--hf-s-md) 0 var(--hf-s-lg); }
+  .garden-floor { padding: var(--hf-s-sm) var(--hf-s-lg) var(--hf-s-4xl); }
 }
 
 @media (max-width: 480px) {
-  .garden-room-header { padding: 48px 12px 12px; }
-  .garden-title { font-size: 22px; letter-spacing: 3px; }
-  .garden-kicker { font-size: 10px; letter-spacing: 2px; }
+  .garden-room-header { padding: var(--hf-s-5xl) var(--hf-s-md) var(--hf-s-md); }
+  .garden-title { font-size: var(--hf-f-xl); letter-spacing: 3px; }
+  .garden-kicker { font-size: var(--hf-f-micro); letter-spacing: 2px; }
 
-  .garden-overview { gap: 6px; }
+  .garden-overview { gap: var(--hf-s-xs); }
 
   .garden-stat {
-    padding: 10px 12px;
+    padding: var(--hf-s-sm) var(--hf-s-md);
     min-height: 56px;
   }
-  .garden-stat-value { font-size: 18px; }
-  .garden-stat-label { font-size: 9px; }
+  .garden-stat-value { font-size: var(--hf-f-lg); }
+  .garden-stat-label { font-size: var(--hf-f-micro); }
 
-  .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 6px; }
-  .stat-card { padding: 8px; min-height: 56px; }
-  .stat-value { font-size: 16px; }
-  .stat-label { font-size: 9px; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); gap: var(--hf-s-xs); }
+  .stat-card { padding: var(--hf-s-sm); min-height: 56px; }
+  .stat-value { font-size: var(--hf-f-md); }
+  .stat-label { font-size: var(--hf-f-micro); }
 
-  .calendar-grid { gap: 2px; }
+  .calendar-grid { gap: var(--hf-s-xxs); }
   .cal-day {
-    font-size: 9px;
+    font-size: var(--hf-f-micro);
     height: 28px;
     width: 28px;
   }
-  .cal-day-header { font-size: 8px; height: 20px; }
-  .cal-month-label { font-size: 12px; }
+  .cal-day-header { font-size: var(--hf-f-micro); height: 20px; }
+  .cal-month-label { font-size: var(--hf-f-xs); }
 
-  .trend-section { padding: 12px 0 6px; }
-  .trend-chart { gap: 4px; }
-  .trend-bar { width: 16px; border-radius: 3px 3px 0 0; }
-  .trend-label { font-size: 8px; }
+  .trend-section { padding: var(--hf-s-md) 0 var(--hf-s-xs); }
+  .trend-chart { gap: var(--hf-s-xs); }
+  .trend-bar { width: 16px; border-radius: var(--hf-r-hair) var(--hf-r-hair) 0 0; }
+  .trend-label { font-size: var(--hf-f-micro); }
 
-  .flower-grid { grid-template-columns: repeat(auto-fill, minmax(80px, 1fr)); gap: 6px; }
-  .flower-card { padding: 10px; }
-  .flower-mood { font-size: 22px; }
-  .flower-label { font-size: 10px; }
-  .flower-date { font-size: 8px; }
+  .flower-grid { grid-template-columns: repeat(auto-fill, minmax(80px, 1fr)); gap: var(--hf-s-xs); }
+  .flower-card { padding: var(--hf-s-sm); }
+  .flower-mood { font-size: var(--hf-f-xl); }
+  .flower-label { font-size: var(--hf-f-micro); }
+  .flower-date { font-size: var(--hf-f-micro); }
 
-  .emotion-picker { gap: 6px; }
-  .emotion-btn { font-size: 20px; padding: 6px; }
-  .emotion-label { font-size: 9px; }
-  .emotion-note-input { padding: 8px 10px; font-size: 12px; }
-  .emotion-save-btn { font-size: 11px; padding: 6px 14px; }
+  .emotion-picker { gap: var(--hf-s-xs); }
+  .emotion-btn { font-size: var(--hf-f-xl); padding: var(--hf-s-xs); }
+  .emotion-label { font-size: var(--hf-f-micro); }
+  .emotion-note-input { padding: var(--hf-s-sm) var(--hf-s-sm); font-size: var(--hf-f-xs); }
+  .emotion-save-btn { font-size: var(--hf-f-xs); padding: var(--hf-s-xs) var(--hf-s-md); }
 
-  .filter-group { gap: 4px; }
-  .filter-btn { font-size: 9px; padding: 3px 8px; }
+  .filter-group { gap: var(--hf-s-xs); }
+  .filter-btn { font-size: var(--hf-f-micro); padding: var(--hf-s-xxs) var(--hf-s-sm); }
 
-  .garden-floor { padding: 6px 12px 40px; }
+  .garden-floor { padding: var(--hf-s-xs) var(--hf-s-md) var(--hf-s-4xl); }
 
-  .export-btn { font-size: 10px; padding: 4px 10px; }
+  .export-btn { font-size: var(--hf-f-micro); padding: var(--hf-s-xs) var(--hf-s-sm); }
 }
 
 /* ========== 关怀提示面板 ========== */
@@ -3249,10 +3249,10 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   z-index: 10;
   display: flex;
   align-items: flex-start;
-  gap: 10px;
-  padding: 14px 16px;
-  margin: 0 16px;
-  border-radius: 14px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-md) var(--hf-s-lg);
+  margin: 0 var(--hf-s-lg);
+  border-radius: var(--hf-r-lg);
   background: rgba(24, 20, 18, 0.88);
   border: 1px solid rgba(212, 165, 116, 0.18);
   backdrop-filter: blur(12px);
@@ -3286,10 +3286,10 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
 }
 
 .care-icon {
-  font-size: 20px;
+  font-size: var(--hf-icon-md);
   line-height: 1;
   flex-shrink: 0;
-  margin-top: 2px;
+  margin-top: var(--hf-s-xxs);
   animation: care-icon-float 3s ease-in-out infinite;
 }
 
@@ -3305,15 +3305,15 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
 
 .care-message {
   margin: 0;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   line-height: 1.6;
   color: rgba(232, 224, 216, 0.85);
   letter-spacing: 0.3px;
 }
 
 .care-sub {
-  margin: 6px 0 0;
-  font-size: 11px;
+  margin: var(--hf-s-xs) 0 0;
+  font-size: var(--hf-f-xs);
   color: rgba(232, 224, 216, 0.35);
   letter-spacing: 0.5px;
 }
@@ -3326,14 +3326,14 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   border: 1px solid rgba(232, 224, 216, 0.1);
   background: rgba(232, 224, 216, 0.04);
   color: rgba(232, 224, 216, 0.35);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   line-height: 1;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
   transition: all 0.2s;
-  margin-top: 1px;
+  margin-top: var(--hf-s-xxs);
 }
 
 .care-close:hover {
@@ -3344,12 +3344,12 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
 
 @media (max-width: 639px) {
   .emotion-care {
-    margin: 0 8px;
-    padding: 12px 14px;
-    gap: 8px;
+    margin: 0 var(--hf-s-sm);
+    padding: var(--hf-s-md) var(--hf-s-md);
+    gap: var(--hf-s-sm);
   }
-  .care-message { font-size: 12px; }
-  .care-icon { font-size: 18px; }
+  .care-message { font-size: var(--hf-f-xs); }
+  .care-icon { font-size: var(--hf-icon-sm); }
 }
 
 /* ============================================================
@@ -3361,27 +3361,27 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  margin-bottom: 12px;
+  gap: var(--hf-s-xs);
+  margin-bottom: var(--hf-s-md);
   flex-wrap: wrap;
 }
 .activity-hint {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: var(--text-low);
   letter-spacing: 0.5px;
-  margin-right: 2px;
+  margin-right: var(--hf-s-xxs);
   opacity: 0.6;
 }
 .activity-btn {
   display: inline-flex;
   align-items: center;
-  gap: 3px;
-  padding: 5px 10px;
-  border-radius: 999px;
+  gap: var(--hf-s-xxs);
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   background: rgba(var(--bg-card-rgb), 0.3);
   color: var(--text-dim);
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
   transition: all 0.2s, box-shadow 0.2s;
@@ -3402,21 +3402,21 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
 /* ---- INCR-552：心情格 ---- */
 .mood-meter {
   width: min(680px, 100%);
-  margin: 0 auto 12px;
+  margin: 0 auto var(--hf-s-md);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 .mm-row {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--hf-s-sm);
   width: 100%;
   max-width: 360px;
 }
 .mm-label {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-dim);
   width: 32px;
   text-align: right;
@@ -3426,30 +3426,30 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   accent-color: rgb(var(--accent-rgb));
 }
 .mm-val {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--text-primary-rgb), 0.7);
   width: 14px;
   text-align: center;
 }
 .mm-quadrant {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.9);
-  margin: 2px 0 0;
+  margin: var(--hf-s-xxs) 0 0;
 }
 .fine-words {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 6px;
-  margin-top: 2px;
+  gap: var(--hf-s-xs);
+  margin-top: var(--hf-s-xxs);
 }
 .fine-word-btn {
-  padding: 4px 10px;
-  border-radius: 999px;
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   background: rgba(var(--bg-card-rgb), 0.3);
   color: var(--text-dim);
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
   transition: all 0.2s;
@@ -3460,10 +3460,10 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   transform: translateY(-1px);
 }
 .mm-hint {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: var(--text-low);
   opacity: 0.6;
-  margin: 2px 0 0;
+  margin: var(--hf-s-xxs) 0 0;
   text-align: center;
 }
 
@@ -3472,20 +3472,20 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  margin-bottom: 12px;
+  gap: var(--hf-s-xs);
+  margin-bottom: var(--hf-s-md);
   flex-wrap: wrap;
 }
 .body-btn {
   display: inline-flex;
   align-items: center;
-  gap: 3px;
-  padding: 5px 10px;
-  border-radius: 999px;
+  gap: var(--hf-s-xxs);
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   background: rgba(var(--bg-card-rgb), 0.3);
   color: var(--text-dim);
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
   transition: all 0.2s, box-shadow 0.2s;
@@ -3506,8 +3506,8 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
 /* ---- INCR-553：情绪 × 身体共现地图 ---- */
 .body-section {
   width: min(680px, 100%);
-  margin: 18px auto;
-  padding: 14px 16px;
+  margin: var(--hf-s-lg) auto;
+  padding: var(--hf-s-md) var(--hf-s-lg);
   border-radius: var(--radius, 16px);
   background: rgba(var(--bg-card-rgb), 0.28);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
@@ -3517,11 +3517,11 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
 .body-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 11px;
-  margin-top: 8px;
+  font-size: var(--hf-f-xs);
+  margin-top: var(--hf-s-sm);
 }
 .body-table th, .body-table td {
-  padding: 5px 6px;
+  padding: var(--hf-s-xs) var(--hf-s-xs);
   text-align: center;
   border-bottom: 1px solid rgba(var(--accent-rgb), 0.06);
 }
@@ -3533,13 +3533,13 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
 .body-table .bt-total { color: rgba(var(--text-primary-rgb), 0.7); }
 .body-table .cell-on { color: rgba(var(--accent-rgb), 0.95); font-weight: 600; }
 .body-table .cell-off { color: var(--text-low); opacity: 0.5; }
-.body-icon { margin-right: 4px; }
+.body-icon { margin-right: var(--hf-s-xs); }
 
 /* ---- INCR-560：情绪节律 · 呈现（规格情绪池，中性呈现） ---- */
 .dynamics-section {
   width: min(680px, 100%);
-  margin: 18px auto;
-  padding: 14px 16px;
+  margin: var(--hf-s-lg) auto;
+  padding: var(--hf-s-md) var(--hf-s-lg);
   border-radius: var(--radius, 16px);
   background: rgba(var(--bg-card-rgb), 0.28);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
@@ -3549,52 +3549,52 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
 .dyn-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
-  gap: 10px;
-  margin-top: 10px;
+  gap: var(--hf-s-sm);
+  margin-top: var(--hf-s-sm);
 }
 .dyn-card {
   display: flex;
   flex-direction: column;
-  gap: 3px;
-  padding: 10px 12px;
-  border-radius: 12px;
+  gap: var(--hf-s-xxs);
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(var(--bg-card-rgb), 0.32);
   border: 1px solid rgba(var(--accent-rgb), 0.07);
 }
 .dyn-label {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--text-primary-rgb), 0.5);
   letter-spacing: 0.5px;
 }
 .dyn-value {
-  font-size: 17px;
+  font-size: var(--hf-f-md);
   font-weight: 600;
   color: rgba(var(--text-primary-rgb), 0.86);
   font-family: inherit;
 }
 .dyn-note {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: var(--text-dim);
   line-height: 1.4;
 }
 .dyn-spark {
   width: 100%;
   height: 28px;
-  margin-top: 4px;
+  margin-top: var(--hf-s-xs);
   opacity: 0.7;
 }
 
 /* ---- INCR-555：舒缓策略卡 ---- */
 .coping-cards {
   width: min(680px, 100%);
-  margin: 0 auto 14px;
+  margin: 0 auto var(--hf-s-md);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .coping-hint {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--text-primary-rgb), 0.45);
   letter-spacing: 0.5px;
 }
@@ -3602,68 +3602,68 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 .coping-chip {
-  padding: 5px 12px;
-  border-radius: 999px;
+  padding: var(--hf-s-xs) var(--hf-s-md);
+  border-radius: var(--hf-r-pill);
   background: rgba(var(--accent-rgb), 0.06);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
   color: rgba(var(--text-primary-rgb), 0.6);
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   line-height: 1.4;
 }
 
 /* ---- INCR-556：低情绪急救包 ---- */
 .first-aid {
   width: min(860px, 100%);
-  margin: 0 auto 18px;
-  padding: 16px 18px;
-  border-radius: 16px;
+  margin: 0 auto var(--hf-s-lg);
+  padding: var(--hf-s-lg) var(--hf-s-lg);
+  border-radius: var(--hf-r-lg);
   background: linear-gradient(180deg, rgba(212, 165, 116, 0.08), rgba(212, 165, 116, 0.03));
   border: 1px solid rgba(212, 165, 116, 0.18);
   display: flex;
-  gap: 14px;
+  gap: var(--hf-s-md);
   align-items: flex-start;
 }
 .fa-icon {
-  font-size: 22px;
+  font-size: var(--hf-icon-md);
   color: rgba(212, 165, 116, 0.6);
   line-height: 1.4;
 }
 .fa-body { flex: 1; }
 .fa-line {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   line-height: 1.7;
   color: rgba(var(--text-primary-rgb), 0.72);
-  margin: 0 0 8px;
+  margin: 0 0 var(--hf-s-sm);
 }
 .fa-list {
-  margin: 0 0 8px;
-  padding-left: 18px;
+  margin: 0 0 var(--hf-s-sm);
+  padding-left: var(--hf-s-lg);
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--hf-s-xs);
 }
 .fa-list li {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   line-height: 1.6;
   color: rgba(var(--text-primary-rgb), 0.62);
 }
 .fa-sub {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   line-height: 1.6;
   color: rgba(var(--text-primary-rgb), 0.45);
-  margin: 4px 0 0;
+  margin: var(--hf-s-xs) 0 0;
 }
 .fa-btn {
-  margin-top: 10px;
-  padding: 7px 16px;
-  border-radius: 8px;
+  margin-top: var(--hf-s-sm);
+  padding: var(--hf-s-sm) var(--hf-s-lg);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(212, 165, 116, 0.3);
   background: rgba(212, 165, 116, 0.12);
   color: rgba(212, 165, 116, 0.9);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
   transition: all 0.2s;
@@ -3673,75 +3673,75 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
 /* ---- INCR-557：温和状态自评（非诊断） ---- */
 .self-check-wrap {
   width: min(860px, 100%);
-  margin: 0 auto 14px;
+  margin: 0 auto var(--hf-s-md);
 }
 .sc-entry {
-  display: flex; align-items: center; gap: 8px;
-  padding: 10px 16px; border-radius: 12px;
+  display: flex; align-items: center; gap: var(--hf-s-sm);
+  padding: var(--hf-s-sm) var(--hf-s-lg); border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  color: var(--fg-muted, #9a9a9a); font-size: 13px;
+  color: var(--fg-muted, #9a9a9a); font-size: var(--hf-f-sm);
   cursor: pointer; transition: all 0.2s;
 }
 .sc-entry:hover { background: rgba(255, 255, 255, 0.08); color: var(--fg, #c4c4c4); }
-.sc-entry-icon { font-size: 16px; }
+.sc-entry-icon { font-size: var(--hf-icon-sm); }
 .self-check {
-  padding: 18px 20px; border-radius: 14px;
+  padding: var(--hf-s-lg) var(--hf-s-xl); border-radius: var(--hf-r-lg);
   background: rgba(255, 255, 255, 0.035);
   border: 1px solid rgba(255, 255, 255, 0.08);
   backdrop-filter: blur(6px);
 }
-.sc-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
-.sc-head strong { font-size: 14px; color: var(--fg, #c4c4c4); font-weight: 500; }
-.sc-close { background: none; border: none; color: var(--fg-muted, #7a7a7a); font-size: 18px; cursor: pointer; }
+.sc-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--hf-s-md); }
+.sc-head strong { font-size: var(--hf-f-base); color: var(--fg, #c4c4c4); font-weight: 500; }
+.sc-close { background: none; border: none; color: var(--fg-muted, #7a7a7a); font-size: var(--hf-f-lg); cursor: pointer; }
 .sc-close:hover { color: var(--fg, #c4c4c4); }
-.sc-q { margin-bottom: 14px; }
-.sc-q-text { font-size: 13px; color: var(--fg, #c4c4c4); margin-bottom: 8px; line-height: 1.5; }
-.sc-opts { display: flex; flex-wrap: wrap; gap: 6px; }
+.sc-q { margin-bottom: var(--hf-s-md); }
+.sc-q-text { font-size: var(--hf-f-sm); color: var(--fg, #c4c4c4); margin-bottom: var(--hf-s-sm); line-height: 1.5; }
+.sc-opts { display: flex; flex-wrap: wrap; gap: var(--hf-s-xs); }
 .sc-opt {
-  padding: 5px 12px; border-radius: 8px;
+  padding: var(--hf-s-xs) var(--hf-s-md); border-radius: var(--hf-r-sm);
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  color: var(--fg-muted, #8a8a8a); font-size: 12px;
+  color: var(--fg-muted, #8a8a8a); font-size: var(--hf-f-xs);
   cursor: pointer; transition: all 0.15s;
 }
 .sc-opt:hover { background: rgba(255, 255, 255, 0.08); color: var(--fg, #c4c4c4); }
 .sc-opt.is-sel { background: rgba(212, 165, 116, 0.18); border-color: rgba(212, 165, 116, 0.4); color: #e0c89a; }
-.sc-actions { display: flex; gap: 8px; margin-top: 18px; justify-content: flex-end; }
-.sc-submit { padding: 7px 18px; border-radius: 10px; background: rgba(212, 165, 116, 0.22); border: 1px solid rgba(212, 165, 116, 0.4); color: #e0c89a; font-size: 13px; cursor: pointer; }
+.sc-actions { display: flex; gap: var(--hf-s-sm); margin-top: var(--hf-s-lg); justify-content: flex-end; }
+.sc-submit { padding: var(--hf-s-sm) var(--hf-s-lg); border-radius: var(--hf-r-md); background: rgba(212, 165, 116, 0.22); border: 1px solid rgba(212, 165, 116, 0.4); color: #e0c89a; font-size: var(--hf-f-sm); cursor: pointer; }
 .sc-submit:hover { background: rgba(212, 165, 116, 0.32); }
-.sc-cancel { padding: 7px 14px; border-radius: 10px; background: transparent; border: 1px solid rgba(255, 255, 255, 0.1); color: var(--fg-muted, #8a8a8a); font-size: 13px; cursor: pointer; }
+.sc-cancel { padding: var(--hf-s-sm) var(--hf-s-md); border-radius: var(--hf-r-md); background: transparent; border: 1px solid rgba(255, 255, 255, 0.1); color: var(--fg-muted, #8a8a8a); font-size: var(--hf-f-sm); cursor: pointer; }
 .sc-cancel:hover { color: var(--fg, #c4c4c4); border-color: rgba(255, 255, 255, 0.2); }
-.sc-result { text-align: center; padding: 14px 8px; }
-.sc-band { margin-bottom: 12px; }
-.sc-band-label { font-size: 15px; font-weight: 500; color: #e0c89a; }
-.sc-score { display: block; font-size: 12px; color: var(--fg-muted, #7a7a7a); margin-top: 4px; }
-.sc-advice { font-size: 13.5px; color: var(--fg, #c4c4c4); line-height: 1.7; margin: 0 auto 14px; max-width: 380px; }
-.sc-sanctuary-btn { padding: 8px 20px; border-radius: 10px; background: rgba(170, 190, 200, 0.18); border: 1px solid rgba(170, 190, 200, 0.35); color: #b8c8d0; font-size: 13px; cursor: pointer; margin-bottom: 10px; }
+.sc-result { text-align: center; padding: var(--hf-s-md) var(--hf-s-sm); }
+.sc-band { margin-bottom: var(--hf-s-md); }
+.sc-band-label { font-size: var(--hf-f-base); font-weight: 500; color: #e0c89a; }
+.sc-score { display: block; font-size: var(--hf-f-xs); color: var(--fg-muted, #7a7a7a); margin-top: var(--hf-s-xs); }
+.sc-advice { font-size: var(--hf-f-sm); color: var(--fg, #c4c4c4); line-height: 1.7; margin: 0 auto var(--hf-s-md); max-width: 380px; }
+.sc-sanctuary-btn { padding: var(--hf-s-sm) var(--hf-s-xl); border-radius: var(--hf-r-md); background: rgba(170, 190, 200, 0.18); border: 1px solid rgba(170, 190, 200, 0.35); color: #b8c8d0; font-size: var(--hf-f-sm); cursor: pointer; margin-bottom: var(--hf-s-sm); }
 .sc-sanctuary-btn:hover { background: rgba(170, 190, 200, 0.28); }
-.sc-disclaimer { font-size: 11.5px; color: var(--fg-muted, #6a6a6a); line-height: 1.6; margin-bottom: 14px; font-style: italic; }
-.sc-reset { background: none; border: none; color: var(--fg-muted, #7a7a7a); font-size: 12px; cursor: pointer; }
+.sc-disclaimer { font-size: var(--hf-f-xs); color: var(--fg-muted, #6a6a6a); line-height: 1.6; margin-bottom: var(--hf-s-md); font-style: italic; }
+.sc-reset { background: none; border: none; color: var(--fg-muted, #7a7a7a); font-size: var(--hf-f-xs); cursor: pointer; }
 .sc-reset:hover { color: var(--fg, #c4c4c4); }
 
 /* ---- INCR-554：思维陷阱温和提示 ---- */
 .thinking-traps {
   width: min(860px, 100%);
-  margin: 0 auto 18px;
-  padding: 14px 18px;
-  border-radius: 16px;
+  margin: 0 auto var(--hf-s-lg);
+  padding: var(--hf-s-md) var(--hf-s-lg);
+  border-radius: var(--hf-r-lg);
   background: rgba(43, 108, 176, 0.06);
   border: 1px solid rgba(43, 108, 176, 0.16);
 }
 .tt-head {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin-bottom: 8px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-sm);
 }
-.tt-icon { font-size: 18px; opacity: 0.6; }
+.tt-icon { font-size: var(--hf-icon-sm); opacity: 0.6; }
 .tt-title {
   flex: 1;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--text-primary-rgb), 0.7);
 }
 .tt-close {
@@ -3751,7 +3751,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   border: 1px solid rgba(var(--text-primary-rgb), 0.1);
   background: rgba(var(--text-primary-rgb), 0.04);
   color: rgba(var(--text-primary-rgb), 0.4);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -3763,29 +3763,29 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .tt-item {
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  padding: 8px 10px;
-  border-radius: 10px;
+  gap: var(--hf-s-xxs);
+  padding: var(--hf-s-sm) var(--hf-s-sm);
+  border-radius: var(--hf-r-md);
   background: rgba(var(--bg-card-rgb), 0.3);
 }
 .tt-name {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-weight: 500;
   color: rgba(var(--text-primary-rgb), 0.75);
 }
 .tt-prompt {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   line-height: 1.6;
   color: rgba(var(--text-primary-rgb), 0.5);
 }
 .tt-note {
-  margin: 8px 0 0;
-  font-size: 10px;
+  margin: var(--hf-s-sm) 0 0;
+  font-size: var(--hf-f-micro);
   color: rgba(var(--text-primary-rgb), 0.4);
   text-align: right;
 }
@@ -3795,30 +3795,30 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
 .factor-section,
 .year-pixels-section {
   width: min(860px, 100%);
-  margin: 0 auto 20px;
+  margin: 0 auto var(--hf-s-xl);
 }
 .assoc-hint {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--text-primary-rgb), 0.4);
   text-align: center;
-  margin: 0 0 14px;
+  margin: 0 0 var(--hf-s-md);
 }
 .assoc-cols {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 16px;
+  gap: var(--hf-s-lg);
 }
 .assoc-col {
   background: rgba(var(--bg-card-rgb), 0.25);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
-  border-radius: 14px;
-  padding: 12px 14px;
+  border-radius: var(--hf-r-lg);
+  padding: var(--hf-s-md) var(--hf-s-md);
 }
 .assoc-col-title {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-weight: 500;
   color: rgba(var(--text-primary-rgb), 0.6);
-  margin: 0 0 10px;
+  margin: 0 0 var(--hf-s-sm);
 }
 .assoc-list {
   list-style: none;
@@ -3826,23 +3826,23 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .assoc-item {
   display: flex;
   align-items: center;
-  gap:8px;
-  font-size: 12px;
+  gap:var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
   color: rgba(var(--text-primary-rgb), 0.65);
 }
-.assoc-icon { font-size: 14px; }
+.assoc-icon { font-size: var(--hf-icon-micro); }
 .assoc-label { flex: 1; }
 .assoc-count {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: rgba(var(--text-primary-rgb), 0.4);
 }
 .assoc-val {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   font-weight: 500;
   min-width: 34px;
   text-align: right;
@@ -3857,37 +3857,37 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 .factor-item {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
-  padding: 10px 14px;
-  border-radius: 12px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(var(--bg-card-rgb), 0.25);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
 }
 .factor-label {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-weight: 500;
   color: rgba(var(--text-primary-rgb), 0.7);
   min-width: 36px;
 }
 .factor-detail {
   flex: 1;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   line-height: 1.5;
   color: rgba(var(--text-primary-rgb), 0.5);
   min-width: 200px;
 }
 .factor-delta {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   font-weight: 500;
 }
 .factor-days {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: rgba(var(--text-primary-rgb), 0.4);
 }
 
@@ -3896,16 +3896,16 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
-  margin-bottom: 10px;
+  gap: var(--hf-s-md);
+  margin-bottom: var(--hf-s-sm);
 }
 .yp-toggle {
-  padding: 4px 14px;
-  border-radius: 999px;
+  padding: var(--hf-s-xs) var(--hf-s-md);
+  border-radius: var(--hf-r-pill);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
   background: rgba(var(--bg-card-rgb), 0.3);
   color: rgba(var(--text-primary-rgb), 0.5);
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
   transition: all 0.2s;
@@ -3913,72 +3913,72 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
 .yp-toggle:hover { background: rgba(55, 48, 40, 0.5); color: var(--text-bright); }
 .yp-summary {
   text-align: center;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--text-primary-rgb), 0.55);
-  margin-bottom: 12px;
+  margin-bottom: var(--hf-s-md);
 }
 .yp-summary strong { color: rgba(var(--text-primary-rgb), 0.8); }
 .yp-copy {
-  margin-left: 10px;
-  padding: 3px 10px;
-  border-radius: 999px;
+  margin-left: var(--hf-s-sm);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
   background: transparent;
   color: var(--text-low);
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   font-family: inherit;
   cursor: pointer;
 }
 .yp-copy:hover { background: rgba(var(--bg-card-rgb), 0.5); }
 .yp-empty {
   text-align: center;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--text-primary-rgb), 0.35);
-  margin-bottom: 12px;
+  margin-bottom: var(--hf-s-md);
 }
 .yp-grid-wrap {
   overflow-x: auto;
-  padding: 4px 0 8px;
+  padding: var(--hf-s-xs) 0 var(--hf-s-sm);
 }
 .yp-months {
   display: grid;
-  gap: 2px;
-  margin-bottom: 4px;
+  gap: var(--hf-s-xxs);
+  margin-bottom: var(--hf-s-xs);
 }
 .yp-month {
-  font-size: 9px;
+  font-size: var(--hf-f-micro);
   color: rgba(var(--text-primary-rgb), 0.4);
   text-align: center;
 }
 .yp-grid {
   display: grid;
-  gap: 2px;
+  gap: var(--hf-s-xxs);
   min-width: 520px;
 }
 .yp-pixel {
   aspect-ratio: 1;
-  border-radius: 2px;
+  border-radius: var(--hf-r-hair);
   transition: transform 0.15s ease;
 }
 .yp-pixel:hover { transform: scale(1.3); }
 .yp-legend {
   display: flex;
   justify-content: center;
-  gap: 12px;
-  margin-top: 10px;
+  gap: var(--hf-s-md);
+  margin-top: var(--hf-s-sm);
   flex-wrap: wrap;
 }
 .yp-legend-item {
   display: flex;
   align-items: center;
-  gap: 4px;
-  font-size: 10px;
+  gap: var(--hf-s-xs);
+  font-size: var(--hf-f-micro);
   color: var(--text-low);
 }
 .yp-legend-dot {
   width: 8px;
   height: 8px;
-  border-radius: 2px;
+  border-radius: var(--hf-r-hair);
 }
 
 @media (max-width: 639px) {

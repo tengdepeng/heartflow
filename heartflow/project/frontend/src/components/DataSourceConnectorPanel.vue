@@ -291,71 +291,71 @@ function clearErrors(): void {
 .dscp {
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 14px;
-  padding: 18px 20px;
-  margin-top: 16px;
+  border-radius: var(--hf-r-lg);
+  padding: var(--hf-s-lg) var(--hf-s-xl);
+  margin-top: var(--hf-s-lg);
 }
 
 .dscp-header {
-  margin-bottom: 12px;
+  margin-bottom: var(--hf-s-md);
 }
 
 .dscp-title {
   margin: 0;
-  font-size: 16px;
+  font-size: var(--hf-f-md);
   font-weight: 600;
   letter-spacing: 0.02em;
 }
 
 .dscp-sub {
-  margin: 4px 0 0;
-  font-size: 12px;
+  margin: var(--hf-s-xs) 0 0;
+  font-size: var(--hf-f-xs);
   opacity: 0.55;
 }
 
 .dscp-stats {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 18px;
-  padding: 10px 12px;
-  margin-bottom: 14px;
-  border-radius: 10px;
+  gap: var(--hf-s-sm) var(--hf-s-lg);
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  margin-bottom: var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(0, 0, 0, 0.18);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   opacity: 0.8;
 }
 
 .dscp-stat b {
   color: #f0c040;
   font-variant-numeric: tabular-nums;
-  margin-right: 4px;
+  margin-right: var(--hf-s-xs);
 }
 
 .dscp-body {
   display: grid;
   grid-template-columns: 1.5fr 1fr;
-  gap: 18px;
+  gap: var(--hf-s-lg);
 }
 
 .dscp-col {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: var(--hf-s-md);
   min-width: 0;
 }
 
 .dscp-list {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .dscp-src {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  padding: 10px 12px;
-  border-radius: 10px;
+  gap: var(--hf-s-xs);
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid transparent;
 }
@@ -368,18 +368,18 @@ function clearErrors(): void {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .dscp-src-name {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-weight: 600;
 }
 
 .dscp-badge {
-  font-size: 11px;
-  padding: 2px 8px;
-  border-radius: 999px;
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
   white-space: nowrap;
 }
 
@@ -408,20 +408,20 @@ function clearErrors(): void {
 .dscp-src-meta {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--hf-s-xs);
   min-width: 0;
 }
 
 .dscp-chip {
-  font-size: 11px;
-  padding: 1px 6px;
-  border-radius: 6px;
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xxs) var(--hf-s-xs);
+  border-radius: var(--hf-r-xs);
   background: rgba(255, 255, 255, 0.06);
   white-space: nowrap;
 }
 
 .dscp-src-url {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   opacity: 0.55;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -431,59 +431,59 @@ function clearErrors(): void {
 }
 
 .dscp-src-sub {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   opacity: 0.5;
   font-variant-numeric: tabular-nums;
 }
 
 .dscp-src-actions {
   display: flex;
-  gap: 6px;
+  gap: var(--hf-s-xs);
   flex-wrap: wrap;
 }
 
 .dscp-empty {
-  margin: 6px 0;
-  font-size: 12px;
+  margin: var(--hf-s-xs) 0;
+  font-size: var(--hf-f-xs);
   opacity: 0.5;
   text-align: center;
-  padding: 10px 0;
+  padding: var(--hf-s-sm) 0;
 }
 
 .dscp-form {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 12px;
-  border-radius: 12px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(0, 0, 0, 0.18);
 }
 
 .dscp-form-label {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   opacity: 0.6;
 }
 
 .dscp-form-row {
   display: flex;
-  gap: 8px;
+  gap: var(--hf-s-sm);
   align-items: center;
 }
 
 .dscp-form-row--options {
   flex-wrap: wrap;
-  gap: 6px 14px;
+  gap: var(--hf-s-xs) var(--hf-s-md);
 }
 
 .dscp-input {
   flex: 1;
   min-width: 0;
-  padding: 6px 8px;
-  border-radius: 8px;
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(255, 255, 255, 0.12);
   background: rgba(255, 255, 255, 0.05);
   color: inherit;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
 }
 
 .dscp-input:focus {
@@ -497,35 +497,35 @@ function clearErrors(): void {
 
 .dscp-num {
   width: 80px;
-  padding: 4px 6px;
-  border-radius: 6px;
+  padding: var(--hf-s-xs) var(--hf-s-xs);
+  border-radius: var(--hf-r-xs);
   border: 1px solid rgba(255, 255, 255, 0.12);
   background: rgba(255, 255, 255, 0.05);
   color: inherit;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
 }
 
 .dscp-opt {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  font-size: 12px;
+  gap: var(--hf-s-xs);
+  font-size: var(--hf-f-xs);
   opacity: 0.8;
 }
 
 .dscp-form-actions {
   display: flex;
-  gap: 6px;
+  gap: var(--hf-s-xs);
   flex-wrap: wrap;
 }
 
 .dscp-btn {
-  padding: 5px 12px;
-  border-radius: 8px;
+  padding: var(--hf-s-xs) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(255, 255, 255, 0.14);
   background: rgba(255, 255, 255, 0.06);
   color: inherit;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   cursor: pointer;
   transition: background 0.2s, opacity 0.2s;
 }
@@ -556,34 +556,34 @@ function clearErrors(): void {
 }
 
 .dscp-btn--sm {
-  padding: 3px 8px;
-  font-size: 11px;
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
 }
 
 .dscp-block {
-  padding: 12px;
-  border-radius: 12px;
+  padding: var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(0, 0, 0, 0.18);
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .dscp-block-head {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 
 .dscp-block-label {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   opacity: 0.6;
   flex: 1;
 }
 
 .dscp-block-body {
   margin: 0;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   opacity: 0.75;
   font-variant-numeric: tabular-nums;
 }
@@ -598,16 +598,16 @@ function clearErrors(): void {
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 
 .dscp-error {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 11px;
-  padding: 6px 8px;
-  border-radius: 8px;
+  gap: var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
   background: rgba(196, 106, 90, 0.1);
 }
 

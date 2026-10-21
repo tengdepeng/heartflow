@@ -736,7 +736,7 @@ onUnmounted(() => {
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  gap: 8px;
+  gap: var(--hf-s-sm);
   /* 心流页珠列纵向偏移量：幕僚珠中心相对计时珠中心上移的距离（D5，响应式覆盖见移动端媒体） */
   --column-offset: 220px;
 }
@@ -754,7 +754,7 @@ onUnmounted(() => {
   inset: auto;
   align-items: center;
   flex-direction: row;
-  gap: 12px;
+  gap: var(--hf-s-md);
 }
 
 /* 门厅态（屏风契约）：玉珠光球锚定到屏侧，固定屏位不随背景转动 */
@@ -779,7 +779,7 @@ onUnmounted(() => {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
+  gap: var(--hf-s-xs);
   padding: 0;
   border: none;
   background: transparent;
@@ -838,15 +838,15 @@ onUnmounted(() => {
   z-index: var(--z-jade, 20);
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--hf-s-xs);
   height: 34px;
-  padding: 0 14px 0 10px;
-  border-radius: 18px;
+  padding: 0 var(--hf-s-md) 0 var(--hf-s-sm);
+  border-radius: var(--hf-r-lg);
   border: 1px solid rgba(205, 220, 245, 0.22);
   background: rgba(14, 16, 24, 0.82);
   backdrop-filter: blur(12px);
   color: rgba(225, 232, 248, 0.85);
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   letter-spacing: 1px;
   font-family: inherit;
   cursor: pointer;
@@ -869,15 +869,15 @@ onUnmounted(() => {
 .ms-bubble {
   background: rgba(14, 16, 24, 0.88);
   border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 16px;
-  padding: 12px 14px;
+  border-radius: var(--hf-r-lg);
+  padding: var(--hf-s-md) var(--hf-s-md);
   max-width: 220px;
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.3);
   backdrop-filter: blur(12px);
 }
 
 .ms-text {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: rgba(240, 242, 255, 0.9);
   line-height: 1.5;
   margin: 0;
@@ -885,8 +885,8 @@ onUnmounted(() => {
 
 /* ========== 工具提示面板 ========== */
 .ms-tooltip {
-  padding: 12px 14px;
-  border-radius: 14px;
+  padding: var(--hf-s-md) var(--hf-s-md);
+  border-radius: var(--hf-r-lg);
   /* 净透琉璃面板：露底透明 + 上缘反射 + 厚边环（全局「琉璃通透度」主控驱动），
      与镜我对话框 / 幕僚球同源材质，取代原先 0.92 冷黑实底。 */
   background:
@@ -910,18 +910,18 @@ onUnmounted(() => {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 4px 0;
-  gap: 12px;
+  padding: var(--hf-s-xs) 0;
+  gap: var(--hf-s-md);
 }
 
 .ms-tooltip-label {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(255, 255, 255, 0.45);
   flex-shrink: 0;
 }
 
 .ms-tooltip-value {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(255, 255, 255, 0.75);
   font-weight: 500;
 }
@@ -929,13 +929,13 @@ onUnmounted(() => {
 .ms-tooltip-divider {
   height: 1px;
   background: rgba(255, 255, 255, 0.06);
-  margin: 6px 0;
+  margin: var(--hf-s-xs) 0;
 }
 
 .ms-tooltip-progress {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--hf-s-xs);
   flex: 1;
   justify-content: flex-end;
 }
@@ -943,7 +943,7 @@ onUnmounted(() => {
 .ms-progress-bar {
   width: 48px;
   height: 3px;
-  border-radius: 2px;
+  border-radius: var(--hf-r-hair);
   background: rgba(255, 255, 255, 0.08);
   overflow: hidden;
 }
@@ -951,13 +951,13 @@ onUnmounted(() => {
 .ms-progress-fill {
   display: block;
   height: 100%;
-  border-radius: 2px;
+  border-radius: var(--hf-r-hair);
   background: linear-gradient(90deg, rgba(var(--accent-rgb), 0.4), rgba(var(--accent-rgb), 0.7));
   transition: width 0.5s ease;
 }
 
 .ms-progress-text {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: rgba(255, 255, 255, 0.52);
   min-width: 32px;
   text-align: right;
@@ -965,26 +965,26 @@ onUnmounted(() => {
 
 /* ========== M6：今日专注时段迷你时间轴 ========== */
 .ms-timeline {
-  margin-top: 8px;
+  margin-top: var(--hf-s-sm);
 }
 .ms-timeline-title {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: rgba(255, 255, 255, 0.55);
   letter-spacing: 1px;
-  margin-bottom: 6px;
+  margin-bottom: var(--hf-s-xs);
 }
 .ms-timeline-bar {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 4px;
+  gap: var(--hf-s-xs);
   height: 56px;
 }
 .ms-timeline-seg {
   position: relative;
   flex: 1;
   min-height: 6px;
-  border-radius: 3px 3px 0 0;
+  border-radius: var(--hf-r-hair) var(--hf-r-hair) 0 0;
   background: linear-gradient(180deg, rgba(var(--accent-rgb), 0.85), rgba(var(--accent-rgb), 0.25));
   transition: height 0.4s ease;
   display: flex;
@@ -995,7 +995,7 @@ onUnmounted(() => {
   background: rgba(255, 255, 255, 0.06);
 }
 .ms-timeline-count {
-  font-size: 9px;
+  font-size: var(--hf-f-micro);
   color: rgba(255, 255, 255, 0.85);
   transform: translateY(-12px);
   font-weight: 500;
@@ -1003,12 +1003,12 @@ onUnmounted(() => {
 .ms-timeline-axis {
   display: flex;
   justify-content: space-between;
-  margin-top: 4px;
+  margin-top: var(--hf-s-xs);
 }
 .ms-timeline-axis span {
   flex: 1;
   text-align: center;
-  font-size: 8px;
+  font-size: var(--hf-f-micro);
   color: rgba(255, 255, 255, 0.5);
   letter-spacing: 0.5px;
 }
@@ -1062,7 +1062,7 @@ onUnmounted(() => {
 .ms-room-switch {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 .ms-room-switch-btn {
   width: 20px;
@@ -1071,7 +1071,7 @@ onUnmounted(() => {
   border: 1px solid rgba(255, 255, 255, 0.14);
   background: rgba(255, 255, 255, 0.05);
   color: rgba(255, 255, 255, 0.7);
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   line-height: 1;
   cursor: pointer;
   display: flex;
@@ -1095,8 +1095,8 @@ onUnmounted(() => {
 
 /* ========== M6：手势提示 ========== */
 .ms-swipe-hint {
-  margin: 8px 0 0;
-  font-size: 9px;
+  margin: var(--hf-s-sm) 0 0;
+  font-size: var(--hf-f-micro);
   color: rgba(255, 255, 255, 0.5);
   text-align: center;
   letter-spacing: 0.5px;
@@ -1247,10 +1247,10 @@ onUnmounted(() => {
   position: absolute;
   top: -12px;
   pointer-events: auto;
-  padding: 3px 12px 3px 11px;
-  border-radius: 999px;
+  padding: var(--hf-s-xxs) var(--hf-s-md) var(--hf-s-xxs) var(--hf-s-md);
+  border-radius: var(--hf-r-pill);
   white-space: nowrap;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-weight: 500;
   letter-spacing: 0.06em;
   color: var(--text-primary, #e8e0d8);
@@ -1271,7 +1271,7 @@ onUnmounted(() => {
   width: 4px;
   height: 4px;
   border-radius: 50%;
-  margin-right: 8px;
+  margin-right: var(--hf-s-sm);
   vertical-align: middle;
   background: #f6e6cf;
   box-shadow: 0 0 7px rgba(212, 165, 116, 0.85);

@@ -82,24 +82,24 @@ onMounted(() => {
 </script>
 
 <style scoped>
-.zim { margin-top: 14px; font-size: 13px; }
-.zim-toggle { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.zim { margin-top: var(--hf-s-md); font-size: var(--hf-f-sm); }
+.zim-toggle { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--hf-s-sm); }
 .zim-date { opacity: 0.7; }
-.zim-on { display: inline-flex; align-items: center; gap: 5px; opacity: 0.8; font-size: 12px; cursor: pointer; }
-.zim-bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.zim-on { display: inline-flex; align-items: center; gap: var(--hf-s-xs); opacity: 0.8; font-size: var(--hf-f-xs); cursor: pointer; }
+.zim-bar { display: flex; gap: var(--hf-s-sm); flex-wrap: wrap; align-items: center; }
 .zim-chip {
-  display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px;
-  border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 999px;
+  display: inline-flex; align-items: center; gap: var(--hf-s-xs); padding: var(--hf-s-xs) var(--hf-s-sm);
+  border: 1px solid rgba(255, 255, 255, 0.14); border-radius: var(--hf-r-pill);
   background: rgba(255, 255, 255, 0.04);
 }
-.zim-chip-btn { border: none; background: transparent; color: inherit; cursor: pointer; font-size: 13px; }
-.zim-branch { font-weight: 700; font-size: 15px; }
-.zim-sub { font-size: 11px; opacity: 0.7; }
-.zim-element { font-style: normal; font-size: 11px; color: #a7e3c9; }
+.zim-chip-btn { border: none; background: transparent; color: inherit; cursor: pointer; font-size: var(--hf-f-sm); }
+.zim-branch { font-weight: 700; font-size: var(--hf-f-base); }
+.zim-sub { font-size: var(--hf-f-xs); opacity: 0.7; }
+.zim-element { font-style: normal; font-size: var(--hf-f-xs); color: #a7e3c9; }
 .zim-season { color: #f0c040; }
-.zim-picker { display: inline-flex; gap: 4px; }
-.zim-w { border: none; background: transparent; cursor: pointer; font-size: 15px; opacity: 0.6; }
+.zim-picker { display: inline-flex; gap: var(--hf-s-xs); }
+.zim-w { border: none; background: transparent; cursor: pointer; font-size: var(--hf-f-base); opacity: 0.6; }
 .zim-w.active { opacity: 1; transform: scale(1.15); }
-.zim-refresh { margin-top: 8px; padding: 5px 12px; border-radius: 8px; border: 1px dashed rgba(255,255,255,0.18); background: transparent; color: inherit; cursor: pointer; font-size: 12px; }
+.zim-refresh { margin-top: var(--hf-s-sm); padding: var(--hf-s-xs) var(--hf-s-md); border-radius: var(--hf-r-sm); border: 1px dashed rgba(255,255,255,0.18); background: transparent; color: inherit; cursor: pointer; font-size: var(--hf-f-xs); }
 .zim-refresh:hover { background: rgba(255,255,255,0.06); }
 </style>

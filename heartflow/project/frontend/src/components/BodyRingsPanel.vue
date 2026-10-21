@@ -119,27 +119,27 @@ function trendHeight(tier: number): string {
 
 <style scoped>
 .rings-panel {
-  margin-top: 8px;
+  margin-top: var(--hf-s-sm);
 }
 .rings-hint {
-  margin: 4px 0 14px;
-  font-size: 12px;
+  margin: var(--hf-s-xs) 0 var(--hf-s-md);
+  font-size: var(--hf-f-xs);
   opacity: 0.62;
   line-height: 1.5;
 }
 .rings-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 16px;
+  gap: var(--hf-s-lg);
 }
 .ring-card {
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 16px;
-  padding: 16px 18px;
+  border-radius: var(--hf-r-lg);
+  padding: var(--hf-s-lg) var(--hf-s-lg);
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--hf-s-md);
 }
 .ring-head {
   display: flex;
@@ -147,16 +147,16 @@ function trendHeight(tier: number): string {
   justify-content: space-between;
 }
 .ring-name {
-  font-size: 15px;
+  font-size: var(--hf-f-base);
   font-weight: 600;
 }
 .ring-label {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: #6b9fc4;
 }
 .ring-dots {
   display: flex;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .ring-dot {
   width: 14px;
@@ -170,19 +170,19 @@ function trendHeight(tier: number): string {
   transform: scale(1.05);
 }
 .ring-value {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   opacity: 0.78;
 }
 .ring-trend {
   display: flex;
   align-items: flex-end;
-  gap: 4px;
+  gap: var(--hf-s-xs);
   height: 42px;
-  padding: 4px 0;
+  padding: var(--hf-s-xs) 0;
 }
 .trend-bar {
   flex: 1;
-  border-radius: 3px 3px 0 0;
+  border-radius: var(--hf-r-hair) var(--hf-r-hair) 0 0;
   background: rgba(107, 159, 196, 0.25);
   min-height: 4px;
 }
@@ -193,25 +193,25 @@ function trendHeight(tier: number): string {
 .trend-bar.lv4 { background: linear-gradient(180deg, #5ab8a0, #6b9fc4); }
 .ring-control {
   display: flex;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .ring-input {
   width: 72px;
-  padding: 6px 8px;
-  border-radius: 8px;
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(255, 255, 255, 0.12);
   background: rgba(255, 255, 255, 0.05);
   color: inherit;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
 }
 .ring-btn {
   flex: 1;
-  padding: 6px 10px;
-  border-radius: 8px;
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
   border: none;
   background: rgba(107, 159, 196, 0.18);
   color: #cfe0ff;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   cursor: pointer;
 }
 .ring-btn:hover {
@@ -220,15 +220,15 @@ function trendHeight(tier: number): string {
 .ring-feeling {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 .feeling-btn {
-  padding: 6px 10px;
-  border-radius: 999px;
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
   border: 1px solid rgba(255, 255, 255, 0.12);
   background: rgba(255, 255, 255, 0.04);
   color: inherit;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   cursor: pointer;
   transition: all 0.15s;
 }

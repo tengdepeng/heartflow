@@ -264,7 +264,7 @@ const activeMarker = computed<{ cx: number; cy: number }>(() => {
   justify-content: center;
   pointer-events: none;
   overflow: hidden;
-  border-radius: 12px;
+  border-radius: var(--hf-r-md);
   background: radial-gradient(
     ellipse at 50% 50%,
     rgba(var(--accent-rgb), 0.03) 0%,

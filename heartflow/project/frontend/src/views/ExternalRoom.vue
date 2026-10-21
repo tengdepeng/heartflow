@@ -107,11 +107,11 @@ const { entranceRef, entranceClass } = useViewEntrance()
 .gate-banner {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  margin-top: 12px;
-  padding: 6px 16px;
-  border-radius: 999px;
-  font-size: 12px;
+  gap: var(--hf-s-sm);
+  margin-top: var(--hf-s-md);
+  padding: var(--hf-s-xs) var(--hf-s-lg);
+  border-radius: var(--hf-r-pill);
+  font-size: var(--hf-f-xs);
   border: 1px solid rgba(255, 255, 255, 0.1);
   background: rgba(255, 255, 255, 0.04);
 }
@@ -133,15 +133,15 @@ const { entranceRef, entranceClass } = useViewEntrance()
 
 .tab-row {
   display: flex;
-  gap: 8px;
+  gap: var(--hf-s-sm);
   flex-wrap: wrap;
-  margin: 26px 0 18px;
+  margin: var(--hf-s-2xl) 0 var(--hf-s-lg);
 }
 .tab {
   position: relative;
-  padding: 8px 16px;
-  border-radius: 10px;
-  font-size: 13px;
+  padding: var(--hf-s-sm) var(--hf-s-lg);
+  border-radius: var(--hf-r-md);
+  font-size: var(--hf-f-sm);
   cursor: pointer;
   color: var(--text-primary, #e8e0d8);
   background: rgba(255, 255, 255, 0.04);
@@ -159,15 +159,15 @@ const { entranceRef, entranceClass } = useViewEntrance()
   display: inline-block;
   width: 5px;
   height: 5px;
-  margin-left: 6px;
+  margin-left: var(--hf-s-xs);
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.35);
   vertical-align: middle;
 }
 
 .panel {
-  padding: 20px;
-  border-radius: 16px;
+  padding: var(--hf-s-xl);
+  border-radius: var(--hf-r-lg);
   background: rgba(255, 255, 255, 0.02);
   border: 1px solid rgba(255, 255, 255, 0.06);
 }

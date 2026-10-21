@@ -253,10 +253,10 @@ onUnmounted(() => {
   z-index: 1;
   max-width: 640px;
   margin: 0 auto;
-  padding: 48px 24px 100px;
+  padding: var(--hf-s-5xl) var(--hf-s-2xl) 100px;
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  gap: var(--hf-s-2xl);
 }
 
 /* ---- 头部 ---- */
@@ -268,8 +268,8 @@ onUnmounted(() => {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  margin-bottom: 16px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-lg);
 }
 
 .orn-line {
@@ -285,22 +285,22 @@ onUnmounted(() => {
 }
 
 .orn-sun {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   color: rgba(184, 208, 232, 0.55);
   letter-spacing: 2px;
 }
 
 .balcony-title {
-  font-size: 26px;
+  font-size: var(--hf-f-2xl);
   font-weight: 600;
   font-family: var(--font-heading-zh);
   letter-spacing: 3px;
   color: var(--text-primary);
-  margin: 0 0 8px;
+  margin: 0 0 var(--hf-s-sm);
 }
 
 .balcony-subtitle {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: var(--text-low);
   margin: 0;
   letter-spacing: 1px;
@@ -315,9 +315,9 @@ onUnmounted(() => {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
-  padding: 24px;
-  border-radius: 16px;
+  gap: var(--hf-s-xs);
+  padding: var(--hf-s-2xl);
+  border-radius: var(--hf-r-lg);
   background: linear-gradient(
     135deg,
     rgba(184, 208, 232, 0.07) 0%,
@@ -327,7 +327,7 @@ onUnmounted(() => {
 }
 
 .clock-time {
-  font-size: 40px;
+  font-size: var(--hf-f-6xl);
   font-weight: 300;
   letter-spacing: 4px;
   color: #b8d0e8;
@@ -335,7 +335,7 @@ onUnmounted(() => {
 }
 
 .clock-greeting {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
   letter-spacing: 1px;
 }
@@ -344,35 +344,35 @@ onUnmounted(() => {
 .panel-label {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin-bottom: 14px;
-  font-size: 13px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-md);
+  font-size: var(--hf-f-sm);
   letter-spacing: 1px;
   color: var(--text-secondary);
 }
 
 .panel-label__icon {
-  font-size: 15px;
+  font-size: var(--hf-f-base);
   opacity: 0.6;
 }
 
 /* ---- 驻足片刻 ---- */
 .moment-form {
   display: flex;
-  gap: 10px;
-  margin-bottom: 16px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-lg);
 }
 
 .moment-input {
   flex: 1;
   resize: none;
-  padding: 12px 14px;
-  border-radius: 12px;
+  padding: var(--hf-s-md) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(184, 208, 232, 0.12);
   color: var(--text-primary);
   font-family: inherit;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   line-height: 1.5;
   transition: border-color 0.3s ease;
 }
@@ -388,13 +388,13 @@ onUnmounted(() => {
 
 .moment-add {
   flex-shrink: 0;
-  padding: 0 20px;
+  padding: 0 var(--hf-s-xl);
   border: 1px solid rgba(184, 208, 232, 0.18);
-  border-radius: 12px;
+  border-radius: var(--hf-r-md);
   background: rgba(184, 208, 232, 0.08);
   color: #b8d0e8;
   font-family: inherit;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   letter-spacing: 1px;
   cursor: pointer;
   transition: all 0.3s ease;
@@ -413,12 +413,12 @@ onUnmounted(() => {
 .moment-list {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 
 .moment-item {
-  padding: 12px 14px;
-  border-radius: 12px;
+  padding: var(--hf-s-md) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.02);
   border: 1px solid rgba(184, 208, 232, 0.06);
   transition: border-color 0.3s ease;
@@ -429,8 +429,8 @@ onUnmounted(() => {
 }
 
 .moment-text {
-  margin: 0 0 8px;
-  font-size: 13px;
+  margin: 0 0 var(--hf-s-sm);
+  font-size: var(--hf-f-sm);
   line-height: 1.6;
   color: var(--text-secondary);
   white-space: pre-wrap;
@@ -444,7 +444,7 @@ onUnmounted(() => {
 }
 
 .moment-time {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-faint);
   font-variant-numeric: tabular-nums;
 }
@@ -460,7 +460,7 @@ onUnmounted(() => {
   border-radius: 50%;
   background: transparent;
   color: var(--text-faint);
-  font-size: 16px;
+  font-size: var(--hf-f-md);
   line-height: 1;
   cursor: pointer;
   transition: all 0.2s ease;
@@ -475,9 +475,9 @@ onUnmounted(() => {
 }
 
 .moment-empty {
-  padding: 20px 0;
+  padding: var(--hf-s-xl) 0;
   text-align: center;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-faint);
   letter-spacing: 0.5px;
 }
@@ -486,29 +486,29 @@ onUnmounted(() => {
 .stat-section {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
+  gap: var(--hf-s-md);
 }
 
 .stat-card {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
-  padding: 18px 12px;
-  border-radius: 14px;
+  gap: var(--hf-s-xs);
+  padding: var(--hf-s-lg) var(--hf-s-md);
+  border-radius: var(--hf-r-lg);
   background: rgba(255, 255, 255, 0.02);
   border: 1px solid rgba(184, 208, 232, 0.08);
 }
 
 .stat-value {
-  font-size: 26px;
+  font-size: var(--hf-f-2xl);
   font-weight: 500;
   color: #b8d0e8;
   font-variant-numeric: tabular-nums;
 }
 
 .stat-label {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
   letter-spacing: 0.5px;
 }
@@ -517,22 +517,22 @@ onUnmounted(() => {
 .navigation-panel {
   display: flex;
   justify-content: center;
-  padding-top: 8px;
+  padding-top: var(--hf-s-sm);
 }
 
 .nav-btn {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 14px 32px;
-  border-radius: 14px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-md) var(--hf-s-3xl);
+  border-radius: var(--hf-r-lg);
   border: 1px solid rgba(184, 208, 232, 0.12);
   background: rgba(0, 0, 0, 0.2);
   color: var(--text-primary);
   cursor: pointer;
   transition: all 0.3s ease;
   font-family: inherit;
-  font-size: 14px;
+  font-size: var(--hf-f-base);
 }
 
 .nav-btn:hover {
@@ -547,12 +547,12 @@ onUnmounted(() => {
 }
 
 .nav-btn-icon {
-  font-size: 20px;
+  font-size: var(--hf-icon-md);
   line-height: 1;
 }
 
 .nav-btn-label {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: var(--text-secondary);
   letter-spacing: 0.5px;
   transition: color 0.3s ease;
@@ -565,20 +565,20 @@ onUnmounted(() => {
 /* ---- 响应式 ---- */
 @media (max-width: 639px) {
   .balcony-content {
-    padding: 32px 16px 80px;
-    gap: 24px;
+    padding: var(--hf-s-3xl) var(--hf-s-lg) 80px;
+    gap: var(--hf-s-2xl);
   }
 
   .balcony-title {
-    font-size: 22px;
+    font-size: var(--hf-f-xl);
   }
 
   .clock-time {
-    font-size: 34px;
+    font-size: var(--hf-f-4xl);
   }
 
   .stat-value {
-    font-size: 22px;
+    font-size: var(--hf-f-xl);
   }
 }
 </style>

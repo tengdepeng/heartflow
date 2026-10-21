@@ -92,10 +92,10 @@ function cellTitle(cell: MonthCell): string {
   z-index: 1;
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding: 18px 20px;
-  margin-bottom: 18px;
-  border-radius: 14px;
+  gap: var(--hf-s-md);
+  padding: var(--hf-s-lg) var(--hf-s-xl);
+  margin-bottom: var(--hf-s-lg);
+  border-radius: var(--hf-r-lg);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   background: var(--card-bg);
 }
@@ -103,18 +103,18 @@ function cellTitle(cell: MonthCell): string {
 .rcp-head {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--hf-s-xxs);
 }
 
 .rcp-title {
-  font-size: 16px;
+  font-size: var(--hf-f-md);
   font-weight: 500;
   color: rgba(var(--text-primary-rgb), 0.85);
   letter-spacing: 1px;
 }
 
 .rcp-sub {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.4);
   letter-spacing: 1px;
 }
@@ -123,17 +123,17 @@ function cellTitle(cell: MonthCell): string {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 16px;
+  gap: var(--hf-s-lg);
 }
 
 .rcp-nav-btn {
   width: 30px;
   height: 30px;
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
   background: rgba(var(--accent-rgb), 0.06);
   color: var(--accent);
-  font-size: 18px;
+  font-size: var(--hf-f-lg);
   line-height: 1;
   cursor: pointer;
   transition: all 0.2s;
@@ -145,7 +145,7 @@ function cellTitle(cell: MonthCell): string {
 }
 
 .rcp-nav-label {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   color: rgba(var(--text-primary-rgb), 0.78);
   letter-spacing: 1px;
   min-width: 120px;
@@ -155,12 +155,12 @@ function cellTitle(cell: MonthCell): string {
 .rcp-weekdays {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
-  gap: 4px;
+  gap: var(--hf-s-xs);
 }
 
 .rcp-wd {
   text-align: center;
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: var(--text-low);
   letter-spacing: 0.5px;
 }
@@ -168,18 +168,18 @@ function cellTitle(cell: MonthCell): string {
 .rcp-grid {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
-  gap: 4px;
+  gap: var(--hf-s-xs);
 }
 
 .rcp-cell {
   position: relative;
   aspect-ratio: 1 / 1;
-  border-radius: 6px;
+  border-radius: var(--hf-r-xs);
   background: rgba(var(--accent-rgb), 0.04);
   border: 1px solid rgba(var(--accent-rgb), 0.06);
   cursor: default;
   transition: transform 0.15s, box-shadow 0.15s;
-  min-height: 26px;
+  min-height: var(--hf-ctrl-mini);
 }
 
 .rcp-cell:hover {
@@ -198,7 +198,7 @@ function cellTitle(cell: MonthCell): string {
   position: absolute;
   top: 2px;
   left: 4px;
-  font-size: 9px;
+  font-size: var(--hf-f-micro);
   color: rgba(20, 16, 11, 0.7);
   line-height: 1;
 }
@@ -215,15 +215,15 @@ function cellTitle(cell: MonthCell): string {
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 4px;
-  font-size: 10px;
+  gap: var(--hf-s-xs);
+  font-size: var(--hf-f-micro);
   color: var(--text-low);
 }
 
 .rcp-legend-cell {
   width: 12px;
   height: 12px;
-  border-radius: 3px;
+  border-radius: var(--hf-r-hair);
   border: 1px solid rgba(var(--accent-rgb), 0.06);
 }
 
@@ -236,8 +236,8 @@ function cellTitle(cell: MonthCell): string {
 .rcp-stats {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
-  padding-top: 10px;
+  gap: var(--hf-s-sm);
+  padding-top: var(--hf-s-sm);
   border-top: 1px solid rgba(var(--accent-rgb), 0.06);
 }
 
@@ -245,30 +245,30 @@ function cellTitle(cell: MonthCell): string {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2px;
-  padding: 10px 6px;
-  border-radius: 8px;
+  gap: var(--hf-s-xxs);
+  padding: var(--hf-s-sm) var(--hf-s-xs);
+  border-radius: var(--hf-r-sm);
   background: rgba(var(--bg-card-rgb), 0.5);
   border: 1px solid rgba(var(--accent-rgb), 0.06);
   text-align: center;
 }
 
 .rcp-stat b {
-  font-size: 18px;
+  font-size: var(--hf-f-lg);
   font-weight: 500;
   color: var(--accent);
   line-height: 1.2;
 }
 
 .rcp-stat span {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: var(--text-secondary);
   letter-spacing: 0.5px;
 }
 
 .rcp-best {
   margin: 0;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.65);
   text-align: center;
   letter-spacing: 0.5px;
@@ -280,20 +280,20 @@ function cellTitle(cell: MonthCell): string {
 
 @media (max-width: 480px) {
   .rcp-panel {
-    padding: 14px 14px;
+    padding: var(--hf-s-md) var(--hf-s-md);
   }
 
   .rcp-cell {
     min-height: 22px;
-    border-radius: 5px;
+    border-radius: var(--hf-r-xs);
   }
 
   .rcp-stat b {
-    font-size: 15px;
+    font-size: var(--hf-f-base);
   }
 
   .rcp-stat span {
-    font-size: 9px;
+    font-size: var(--hf-f-micro);
   }
 }
 </style>

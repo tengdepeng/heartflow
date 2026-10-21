@@ -98,9 +98,9 @@ const chronoDesc = computed(() => CHRONO_META[analysis.value.chronotype].desc)
 .cap {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding: 16px;
-  border-radius: 14px;
+  gap: var(--hf-s-md);
+  padding: var(--hf-s-lg);
+  border-radius: var(--hf-r-lg);
   background: var(--card-bg);
   border: 1px solid var(--card-border);
 }
@@ -109,40 +109,40 @@ const chronoDesc = computed(() => CHRONO_META[analysis.value.chronotype].desc)
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 12px;
+  gap: var(--hf-s-md);
 }
 .cap-title-wrap {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--hf-s-xxs);
 }
 .cap-title {
-  font-size: 15px;
+  font-size: var(--hf-f-base);
   font-weight: 600;
   color: var(--text-primary);
   letter-spacing: 0.5px;
 }
 .cap-sub {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
 }
 .cap-count {
   flex-shrink: 0;
-  font-size: 11px;
-  padding: 3px 10px;
-  border-radius: 12px;
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-md);
   background: rgba(var(--accent-rgb), 0.12);
   color: var(--accent);
 }
 
 .cap-empty {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-muted);
   text-align: center;
-  padding: 24px 0;
+  padding: var(--hf-s-2xl) 0;
 }
 .cap-block-label {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   font-weight: 600;
   color: var(--text-secondary);
   letter-spacing: 1px;
@@ -152,9 +152,9 @@ const chronoDesc = computed(() => CHRONO_META[analysis.value.chronotype].desc)
 .cap-hero {
   display: flex;
   align-items: center;
-  gap: 14px;
-  padding: 14px;
-  border-radius: 12px;
+  gap: var(--hf-s-md);
+  padding: var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: var(--bg-surface);
   border: 1px solid var(--border-light);
 }
@@ -163,20 +163,20 @@ const chronoDesc = computed(() => CHRONO_META[analysis.value.chronotype].desc)
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2px;
+  gap: var(--hf-s-xxs);
   min-width: 84px;
 }
 .cap-chrono-icon {
-  font-size: 30px;
+  font-size: var(--hf-icon-xl);
   line-height: 1.2;
 }
 .cap-chrono-name {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-weight: 600;
   color: var(--accent);
 }
 .cap-chrono-conf {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: var(--text-muted);
 }
 .cap-hero-main {
@@ -184,39 +184,39 @@ const chronoDesc = computed(() => CHRONO_META[analysis.value.chronotype].desc)
   min-width: 0;
 }
 .cap-hero-desc {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
   line-height: 1.7;
-  margin: 4px 0 0;
+  margin: var(--hf-s-xs) 0 0;
 }
 
 /* ---- 指标 ---- */
 .cap-metrics {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .cap-metric {
-  padding: 10px 8px;
-  border-radius: 10px;
+  padding: var(--hf-s-sm) var(--hf-s-sm);
+  border-radius: var(--hf-r-md);
   background: var(--bg-surface);
   border: 1px solid var(--border-light);
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--hf-s-xs);
   text-align: center;
 }
 .cap-metric-label {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: var(--text-muted);
 }
 .cap-metric-value {
-  font-size: 15px;
+  font-size: var(--hf-f-base);
   font-weight: 600;
   color: var(--text-primary);
 }
 .cap-metric-value small {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   font-weight: 400;
   opacity: 0.6;
 }
@@ -225,22 +225,22 @@ const chronoDesc = computed(() => CHRONO_META[analysis.value.chronotype].desc)
 .cap-rec {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .cap-rec-item {
   display: flex;
-  gap: 8px;
-  padding: 10px 12px;
-  border-radius: 10px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: var(--bg-surface);
   border: 1px solid var(--border-light);
 }
 .cap-rec-pri {
   flex-shrink: 0;
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   font-weight: 600;
-  padding: 1px 8px;
-  border-radius: 8px;
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
   height: fit-content;
 }
 .cap-rec-pri.pri-high {
@@ -261,14 +261,14 @@ const chronoDesc = computed(() => CHRONO_META[analysis.value.chronotype].desc)
 }
 .cap-rec-title {
   display: block;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: var(--text-primary);
 }
 .cap-rec-desc {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
   line-height: 1.5;
-  margin: 2px 0 0;
+  margin: var(--hf-s-xxs) 0 0;
 }
 
 @media (max-width: 480px) {

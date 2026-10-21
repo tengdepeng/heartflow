@@ -259,8 +259,8 @@ onMounted(() => {
 
 .nrp {
   position: relative;
-  padding: 14px 16px;
-  border-radius: 12px;
+  padding: var(--hf-s-md) var(--hf-s-lg);
+  border-radius: var(--hf-r-md);
   background: var(--bg-card);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
 }
@@ -268,25 +268,25 @@ onMounted(() => {
 .nrp-head {
   display: flex;
   align-items: baseline;
-  gap: 10px;
+  gap: var(--hf-s-sm);
   flex-wrap: wrap;
 }
 
 .nrp-title {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   color: rgba(var(--accent-rgb), 0.7);
   letter-spacing: 2px;
 }
 
 .nrp-sub {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.35);
   letter-spacing: 1px;
 }
 
 .nrp-subtitle {
-  margin: 14px 0 8px;
-  font-size: 11px;
+  margin: var(--hf-s-md) 0 var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.45);
   letter-spacing: 2px;
 }
@@ -294,17 +294,17 @@ onMounted(() => {
 /* ---- 生成区 ---- */
 .nrp-generate {
   display: flex;
-  gap: 8px;
+  gap: var(--hf-s-sm);
   flex-wrap: wrap;
 }
 
 .nrp-btn {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--accent);
   background: rgba(var(--accent-rgb), 0.1);
   border: 1px solid rgba(var(--accent-rgb), 0.3);
-  border-radius: 6px;
-  padding: 5px 14px;
+  border-radius: var(--hf-r-xs);
+  padding: var(--hf-s-xs) var(--hf-s-md);
   cursor: pointer;
   transition: all 0.2s;
 }
@@ -318,15 +318,15 @@ onMounted(() => {
   align-items: center;
   justify-content: center;
   
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.6);
   background: transparent;
   border: 1px solid rgba(var(--accent-rgb), 0.15);
-  border-radius: 6px;
-  padding: 2px 8px;
+  border-radius: var(--hf-r-xs);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
   cursor: pointer;
 
-  min-height: 26px;
+  min-height: var(--hf-ctrl-mini);
 }
 
 .nrp-btn--small:hover {
@@ -338,7 +338,7 @@ onMounted(() => {
 .nrp-list {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--hf-s-xs);
   max-height: 180px;
   overflow-y: auto;
 }
@@ -346,12 +346,12 @@ onMounted(() => {
 .nrp-item {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 6px 10px;
-  border-radius: 8px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
   background: rgba(var(--accent-rgb), 0.04);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   cursor: pointer;
   text-align: left;
   transition: all 0.2s;
@@ -375,14 +375,14 @@ onMounted(() => {
 }
 
 .nrp-item-type {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: rgba(var(--accent-rgb), 0.4);
   flex-shrink: 0;
 }
 
 .nrp-empty {
   margin: 0;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.35);
 }
 
@@ -390,29 +390,29 @@ onMounted(() => {
 .nrp-detail {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--hf-s-md);
 }
 
 .nrp-detail-head {
   display: flex;
   align-items: baseline;
-  gap: 10px;
+  gap: var(--hf-s-sm);
   flex-wrap: wrap;
 }
 
 .nrp-detail-title {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: rgba(var(--accent-rgb), 0.8);
 }
 
 .nrp-detail-range {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.4);
 }
 
 .nrp-summary {
   margin: 0;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   line-height: 1.7;
   color: rgba(var(--accent-rgb), 0.65);
 }
@@ -421,22 +421,22 @@ onMounted(() => {
 .nrp-stats {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .nrp-stat {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2px;
-  padding: 8px 6px;
-  border-radius: 8px;
+  gap: var(--hf-s-xxs);
+  padding: var(--hf-s-sm) var(--hf-s-xs);
+  border-radius: var(--hf-r-sm);
   background: rgba(var(--accent-rgb), 0.06);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
 }
 
 .nrp-stat-value {
-  font-size: 15px;
+  font-size: var(--hf-f-base);
   font-weight: 500;
   color: var(--accent);
   line-height: 1.2;
@@ -447,7 +447,7 @@ onMounted(() => {
 }
 
 .nrp-stat-label {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: rgba(var(--accent-rgb), 0.4);
 }
 
@@ -455,12 +455,12 @@ onMounted(() => {
 .nrp-segments {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .nrp-segment {
-  padding: 8px 10px;
-  border-radius: 8px;
+  padding: var(--hf-s-sm) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
   background: rgba(var(--accent-rgb), 0.04);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
 }
@@ -468,52 +468,52 @@ onMounted(() => {
 .nrp-segment-head {
   display: flex;
   align-items: baseline;
-  gap: 8px;
+  gap: var(--hf-s-sm);
   flex-wrap: wrap;
 }
 
 .nrp-segment-label {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.8);
 }
 
 .nrp-segment-highlight {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.5);
 }
 
 .nrp-segment-emotion,
 .nrp-segment-insight {
-  margin: 4px 0 0;
-  font-size: 11px;
+  margin: var(--hf-s-xs) 0 0;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.5);
 }
 
 .nrp-segment-items {
-  margin: 6px 0 0;
+  margin: var(--hf-s-xs) 0 0;
   padding: 0;
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--hf-s-xxs);
 }
 
 .nrp-segment-item {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.55);
 }
 
 /* ---- 通用块 ---- */
 .nrp-block-title {
-  margin: 0 0 8px;
-  font-size: 11px;
+  margin: 0 0 var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.45);
   letter-spacing: 2px;
 }
 
 .nrp-trend {
   display: flex;
-  gap: 6px;
+  gap: var(--hf-s-xs);
   flex-wrap: wrap;
 }
 
@@ -521,42 +521,42 @@ onMounted(() => {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2px;
-  padding: 6px 8px;
-  border-radius: 8px;
+  gap: var(--hf-s-xxs);
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
   background: rgba(var(--accent-rgb), 0.04);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
 }
 
 .nrp-trend-date {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: rgba(var(--accent-rgb), 0.4);
 }
 
 .nrp-trend-dominant {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.7);
 }
 
 .nrp-milestones {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 
 .nrp-milestone {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 6px 10px;
-  border-radius: 8px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
   background: rgba(var(--accent-rgb), 0.04);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
 }
 
 .nrp-milestone-icon {
-  font-size: 14px;
+  font-size: var(--hf-icon-micro);
 }
 
 .nrp-milestone-title {
@@ -565,28 +565,28 @@ onMounted(() => {
 }
 
 .nrp-milestone-desc {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.45);
 }
 
 .nrp-suggestions {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 
 .nrp-suggestion {
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  padding: 6px 10px;
-  border-radius: 8px;
+  gap: var(--hf-s-xxs);
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
   background: rgba(var(--accent-rgb), 0.04);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
 }
 
 .nrp-suggestion-title {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.8);
 }
 
@@ -595,14 +595,14 @@ onMounted(() => {
 }
 
 .nrp-suggestion-desc {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.5);
 }
 
 .nrp-cloud {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--hf-s-sm);
   align-items: center;
 }
 
@@ -613,19 +613,19 @@ onMounted(() => {
 /* ---- 导出 ---- */
 .nrp-export {
   display: flex;
-  gap: 8px;
+  gap: var(--hf-s-sm);
   flex-wrap: wrap;
 }
 
 .nrp-export-result {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--hf-s-sm);
   flex-wrap: wrap;
 }
 
 .nrp-export-name {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.5);
 }
 </style>

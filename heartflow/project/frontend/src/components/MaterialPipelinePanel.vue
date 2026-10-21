@@ -401,7 +401,7 @@ function addTerm(id: string) {
   flex-direction: column;
   gap: 0.35rem;
   padding: 0.5rem 0.55rem;
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   background: var(--bg-card, rgba(255, 255, 255, 0.03));
   border: 1px solid var(--border-color, rgba(255, 255, 255, 0.06));
 }
@@ -439,7 +439,7 @@ function addTerm(id: string) {
   flex-shrink: 0;
   padding: 0.05rem 0.4rem;
   font-size: 0.68rem;
-  border-radius: 999px;
+  border-radius: var(--hf-r-pill);
   border: 1px solid var(--border-color, rgba(255, 255, 255, 0.12));
   color: var(--text-secondary, rgba(232, 224, 216, 0.7));
 }
@@ -469,7 +469,7 @@ function addTerm(id: string) {
   cursor: pointer;
   background: var(--bg-card, rgba(255, 255, 255, 0.05));
   border: 1px solid var(--border-color, rgba(255, 255, 255, 0.12));
-  border-radius: 6px;
+  border-radius: var(--hf-r-xs);
 }
 
 .op:hover:not(:disabled) {
@@ -498,7 +498,7 @@ function addTerm(id: string) {
   font-size: 0.66rem;
   color: var(--text-secondary, rgba(232, 224, 216, 0.6));
   border: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
-  border-radius: 4px;
+  border-radius: var(--hf-r-xs);
 }
 
 .pl-detail {
@@ -573,7 +573,7 @@ function addTerm(id: string) {
   color: var(--text-primary, #e8e0d8);
   background: var(--bg-card, rgba(255, 255, 255, 0.05));
   border: 1px solid var(--border-color, rgba(255, 255, 255, 0.12));
-  border-radius: 6px;
+  border-radius: var(--hf-r-xs);
 }
 
 .g-term {
@@ -603,7 +603,7 @@ function addTerm(id: string) {
   cursor: pointer;
   background: transparent;
   border: 1px solid var(--border-color, rgba(255, 255, 255, 0.12));
-  border-radius: 6px;
+  border-radius: var(--hf-r-xs);
 }
 
 .g-del:hover {
@@ -658,7 +658,7 @@ function addTerm(id: string) {
   cursor: pointer;
   background: var(--bg-card, rgba(255, 255, 255, 0.05));
   border: 1px solid var(--border-color, rgba(255, 255, 255, 0.12));
-  border-radius: 6px;
+  border-radius: var(--hf-r-xs);
 }
 
 .opt:hover:not(:disabled) {

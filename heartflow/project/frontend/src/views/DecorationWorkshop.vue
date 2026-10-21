@@ -301,7 +301,7 @@ function navTo(path: string) {
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  padding: 0 0 48px;
+  padding: 0 0 var(--hf-s-5xl);
   background: transparent;
 }
 
@@ -367,31 +367,31 @@ function navTo(path: string) {
   z-index: 1;
   display: flex;
   justify-content: center;
-  gap: 16px;
-  padding: 20px 32px 0;
+  gap: var(--hf-s-lg);
+  padding: var(--hf-s-xl) var(--hf-s-3xl) 0;
 }
 
 .overview-card {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2px;
-  padding: 10px 20px;
-  border-radius: 8px;
+  gap: var(--hf-s-xxs);
+  padding: var(--hf-s-sm) var(--hf-s-xl);
+  border-radius: var(--hf-r-sm);
   background: var(--card-bg);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   min-width: 80px;
 }
 
 .overview-num {
-  font-size: 18px;
+  font-size: var(--hf-f-lg);
   font-weight: 500;
   color: var(--accent);
   line-height: 1.2;
 }
 
 .overview-label {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.35);
   letter-spacing: 1px;
 }
@@ -400,37 +400,37 @@ function navTo(path: string) {
 .dw-section {
   position: relative;
   z-index: 1;
-  padding: 20px 32px 0;
+  padding: var(--hf-s-xl) var(--hf-s-3xl) 0;
 }
 
 .section-label {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 13px;
+  gap: var(--hf-s-sm);
+  font-size: var(--hf-f-sm);
   color: rgba(var(--accent-rgb), 0.5);
   letter-spacing: 2px;
-  margin-bottom: 12px;
+  margin-bottom: var(--hf-s-md);
   font-weight: 500;
 }
 
 .section-label-icon {
-  font-size: 16px;
+  font-size: var(--hf-icon-sm);
 }
 
 /* ---- 工具网格 ---- */
 .tool-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 12px;
+  gap: var(--hf-s-md);
 }
 
 .tool-card {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 14px 16px;
-  border-radius: 10px;
+  gap: var(--hf-s-md);
+  padding: var(--hf-s-md) var(--hf-s-lg);
+  border-radius: var(--hf-r-md);
   background: var(--bg-card);
   border: 1px solid rgba(var(--accent-rgb), 0.06);
   cursor: pointer;
@@ -446,7 +446,7 @@ function navTo(path: string) {
 .tool-icon-wrap {
   width: 40px;
   height: 40px;
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   background: rgba(var(--accent-rgb), 0.08);
   display: flex;
   align-items: center;
@@ -455,7 +455,7 @@ function navTo(path: string) {
 }
 
 .tool-icon {
-  font-size: 20px;
+  font-size: var(--hf-icon-md);
 }
 
 .tool-info {
@@ -464,14 +464,14 @@ function navTo(path: string) {
 }
 
 .tool-name {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-weight: 500;
   color: rgba(var(--accent-rgb), 0.8);
-  margin-bottom: 2px;
+  margin-bottom: var(--hf-s-xxs);
 }
 
 .tool-desc {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.3);
   line-height: 1.4;
   display: -webkit-box;
@@ -483,7 +483,7 @@ function navTo(path: string) {
 .tool-status {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: var(--hf-s-xs);
   flex-shrink: 0;
 }
 
@@ -497,12 +497,12 @@ function navTo(path: string) {
 .dot-yellow { background: var(--yellow); }
 
 .status-text {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: rgba(var(--accent-rgb), 0.3);
 }
 
 .tool-arrow {
-  font-size: 16px;
+  font-size: var(--hf-f-md);
   color: rgba(var(--accent-rgb), 0.2);
   flex-shrink: 0;
 }
@@ -511,28 +511,28 @@ function navTo(path: string) {
 .dw-orchestration-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 12px;
+  gap: var(--hf-s-md);
 }
 
 /* ---- 装修历史 ---- */
 .history-list {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 
 .history-item {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 8px 12px;
-  border-radius: 6px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-xs);
   background: rgba(var(--accent-rgb), 0.03);
   border: 1px solid rgba(var(--accent-rgb), 0.04);
 }
 
 .history-icon {
-  font-size: 16px;
+  font-size: var(--hf-icon-sm);
   flex-shrink: 0;
 }
 
@@ -540,21 +540,21 @@ function navTo(path: string) {
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 1px;
+  gap: var(--hf-s-xxs);
 }
 
 .history-action {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.5);
 }
 
 .history-detail {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.25);
 }
 
 .history-time {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: rgba(var(--accent-rgb), 0.2);
   flex-shrink: 0;
 }
@@ -563,19 +563,19 @@ function navTo(path: string) {
 .quick-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 
 .quick-btn {
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 10px 18px;
-  border-radius: 8px;
+  gap: var(--hf-s-xs);
+  padding: var(--hf-s-sm) var(--hf-s-lg);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
   background: rgba(var(--accent-rgb), 0.05);
   color: rgba(var(--accent-rgb), 0.55);
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
   transition: all 0.2s;
@@ -588,11 +588,11 @@ function navTo(path: string) {
 }
 
 .quick-icon {
-  font-size: 16px;
+  font-size: var(--hf-icon-sm);
 }
 
 .quick-label {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
 }
 
 /* ---- 响应式 ---- */

@@ -268,7 +268,7 @@ function onAckAll(): void {
    ============================================================ */
 
 .status-section {
-  margin-bottom: 56px;
+  margin-bottom: var(--hf-s-5xl);
   position: relative;
   z-index: 1;
 }
@@ -277,12 +277,12 @@ function onAckAll(): void {
 .status-summary {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 14px;
-  margin-bottom: 24px;
+  gap: var(--hf-s-md);
+  margin-bottom: var(--hf-s-2xl);
 }
 
 .summary-card {
-  padding: 20px 22px;
+  padding: var(--hf-s-xl) var(--hf-s-xl);
   border-radius: var(--radius-lg);
   background: linear-gradient(
     160deg,
@@ -294,7 +294,7 @@ function onAckAll(): void {
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--hf-s-xs);
 }
 
 .summary-card::before {
@@ -312,7 +312,7 @@ function onAckAll(): void {
 .summary-card--decl::before { background: linear-gradient(90deg, transparent, #9a9aa6, transparent); }
 
 .summary-num {
-  font-size: 34px;
+  font-size: var(--hf-f-4xl);
   font-weight: 600;
   line-height: 1;
   font-family: var(--font-heading-zh);
@@ -323,13 +323,13 @@ function onAckAll(): void {
 .summary-card--decl .summary-num { color: #9a9aa6; }
 
 .summary-label {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-weight: 500;
   color: var(--text-primary);
 }
 
 .summary-sub {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
   letter-spacing: 0.3px;
 }
@@ -337,24 +337,24 @@ function onAckAll(): void {
 /* ---- 过滤器 ---- */
 .status-filter {
   display: flex;
-  gap: 6px;
+  gap: var(--hf-s-xs);
   flex-wrap: wrap;
-  margin-bottom: 22px;
+  margin-bottom: var(--hf-s-xl);
 }
 
 .filter-chip {
-  padding: 7px 14px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
   border: 1px solid var(--border-color);
-  border-radius: 999px;
+  border-radius: var(--hf-r-pill);
   background: transparent;
   color: var(--text-secondary);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
   transition: all var(--transition);
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 
 .filter-chip:hover {
@@ -369,9 +369,9 @@ function onAckAll(): void {
 }
 
 .filter-chip-count {
-  font-size: 10px;
-  padding: 1px 7px;
-  border-radius: 999px;
+  font-size: var(--hf-f-micro);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
   background: rgba(var(--accent-rgb), 0.1);
   color: var(--accent);
   font-weight: 600;
@@ -379,26 +379,26 @@ function onAckAll(): void {
 
 /* ---- 分组 ---- */
 .status-group {
-  margin-bottom: 28px;
+  margin-bottom: var(--hf-s-2xl);
 }
 
 .status-group-head {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin-bottom: 14px;
-  padding-bottom: 8px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-md);
+  padding-bottom: var(--hf-s-sm);
   border-bottom: 1px solid var(--border-color);
 }
 
 .status-group-icon {
-  font-size: 16px;
+  font-size: var(--hf-icon-sm);
   color: var(--accent);
   opacity: 0.6;
 }
 
 .status-group-title {
-  font-size: 15px;
+  font-size: var(--hf-f-base);
   font-weight: 600;
   color: var(--text-primary);
   font-family: var(--font-heading-zh);
@@ -406,9 +406,9 @@ function onAckAll(): void {
 }
 
 .status-group-count {
-  font-size: 11px;
-  padding: 2px 9px;
-  border-radius: 999px;
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
   background: rgba(var(--accent-rgb), 0.08);
   color: var(--accent);
 }
@@ -417,19 +417,19 @@ function onAckAll(): void {
 .status-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 12px;
+  gap: var(--hf-s-md);
 }
 
 .status-card {
-  padding: 16px 18px;
-  border-radius: 12px;
+  padding: var(--hf-s-lg) var(--hf-s-lg);
+  border-radius: var(--hf-r-md);
   background: rgba(var(--bg-card-rgb), 0.3);
   border: 1px solid var(--border-color);
   border-left: 3px solid var(--border-color);
   transition: all var(--transition);
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
   cursor: pointer;
 }
 
@@ -452,12 +452,12 @@ function onAckAll(): void {
 .status-card-badge-group {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--hf-s-xs);
   flex-shrink: 0;
 }
 
 .status-card-caret {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   line-height: 1;
   color: var(--text-secondary);
   opacity: 0.5;
@@ -470,12 +470,12 @@ function onAckAll(): void {
 }
 
 .status-card-details {
-  padding-top: 10px;
-  margin-top: 2px;
+  padding-top: var(--hf-s-sm);
+  margin-top: var(--hf-s-xxs);
   border-top: 1px dashed var(--border-color);
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 /* 次级按钮（展开全部）：覆盖全局 .stylus-btn 主色，降为低调描边 */
@@ -493,19 +493,19 @@ function onAckAll(): void {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .status-card-label {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-weight: 500;
   color: var(--text-primary);
 }
 
 .status-badge {
-  font-size: 10px;
-  padding: 2px 8px;
-  border-radius: 999px;
+  font-size: var(--hf-f-micro);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
   font-weight: 500;
   white-space: nowrap;
   flex-shrink: 0;
@@ -530,7 +530,7 @@ function onAckAll(): void {
 }
 
 .status-card-target {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace;
   color: var(--accent);
   opacity: 0.7;
@@ -539,8 +539,8 @@ function onAckAll(): void {
 
 .status-card-consumer {
   display: flex;
-  gap: 8px;
-  font-size: 11px;
+  gap: var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
   line-height: 1.5;
 }
 
@@ -556,26 +556,26 @@ function onAckAll(): void {
 }
 
 .status-card-note {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   line-height: 1.6;
   color: var(--text-secondary);
   opacity: 0.85;
-  padding-top: 8px;
+  padding-top: var(--hf-s-sm);
   border-top: 1px dashed var(--border-color);
 }
 
 .status-empty {
   text-align: center;
-  padding: 40px 20px;
-  font-size: 13px;
+  padding: var(--hf-s-4xl) var(--hf-s-xl);
+  font-size: var(--hf-f-sm);
   color: var(--text-secondary);
 }
 
 /* ---- A2-EXT-4 · 诚实声明式 backlog 批量知悉 ---- */
 .declared-backlog {
-  margin-bottom: 24px;
-  padding: 16px 18px;
-  border-radius: 12px;
+  margin-bottom: var(--hf-s-2xl);
+  padding: var(--hf-s-lg) var(--hf-s-lg);
+  border-radius: var(--hf-r-md);
   background: rgba(var(--bg-card-rgb), 0.3);
   border: 1px solid var(--border-color);
 }
@@ -583,55 +583,55 @@ function onAckAll(): void {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: var(--hf-s-md);
   flex-wrap: wrap;
 }
 .backlog-title {
   display: block;
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-weight: 600;
   color: var(--text-primary);
   font-family: var(--font-heading-zh);
 }
 .backlog-sub {
   display: block;
-  margin-top: 3px;
-  font-size: 11px;
+  margin-top: var(--hf-s-xxs);
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
 }
 .backlog-actions {
   display: flex;
-  gap: 8px;
+  gap: var(--hf-s-sm);
   flex-shrink: 0;
 }
 .backlog-progress {
-  margin-top: 14px;
+  margin-top: var(--hf-s-md);
   height: 6px;
-  border-radius: 999px;
+  border-radius: var(--hf-r-pill);
   background: rgba(var(--accent-rgb), 0.08);
   overflow: hidden;
 }
 .backlog-progress-fill {
   height: 100%;
-  border-radius: 999px;
+  border-radius: var(--hf-r-pill);
   background: linear-gradient(90deg, rgba(var(--accent-rgb), 0.4), var(--accent));
   transition: width var(--transition);
 }
 .backlog-list {
   list-style: none;
-  margin: 14px 0 0;
+  margin: var(--hf-s-md) 0 0;
   padding: 0;
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .backlog-item {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  padding: 9px 12px;
-  border-radius: 9px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
   border: 1px solid var(--border-color);
   background: rgba(var(--bg-card-rgb), 0.2);
   cursor: pointer;
@@ -640,7 +640,7 @@ function onAckAll(): void {
 .backlog-item:hover { border-color: rgba(var(--accent-rgb), 0.2); }
 .backlog-item.acked { opacity: 0.55; }
 .backlog-item-target {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   font-family: ui-monospace, monospace;
   color: var(--accent);
   overflow: hidden;
@@ -649,7 +649,7 @@ function onAckAll(): void {
 }
 .backlog-item-state {
   flex: 0 0 auto;
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: var(--text-secondary);
 }
 .backlog-item.acked .backlog-item-state { color: #5fd99a; }

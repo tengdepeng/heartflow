@@ -115,37 +115,37 @@ const currentRate = computed(() => rateScale.value.toFixed(2))
 
 <style scoped>
 .vlp-panel {
-  margin-top: 18px;
-  padding: 14px 16px 16px;
-  border-radius: 12px;
+  margin-top: var(--hf-s-lg);
+  padding: var(--hf-s-md) var(--hf-s-lg) var(--hf-s-lg);
+  border-radius: var(--hf-r-md);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
   background: rgba(var(--bg-card-rgb), 0.45);
 }
 
-.vlp-head { margin-bottom: 10px; }
-.vlp-kicker { font-size: 11px; letter-spacing: 0.14em; color: rgba(var(--accent-rgb), 0.6); }
-.vlp-title { margin: 2px 0 0; font-size: 14px; font-weight: 500; color: var(--accent); letter-spacing: 1px; }
-.vlp-sub { margin: 4px 0 0; font-size: 12px; color: rgba(var(--text-primary-rgb), 0.42); }
+.vlp-head { margin-bottom: var(--hf-s-sm); }
+.vlp-kicker { font-size: var(--hf-f-xs); letter-spacing: 0.14em; color: rgba(var(--accent-rgb), 0.6); }
+.vlp-title { margin: var(--hf-s-xxs) 0 0; font-size: var(--hf-f-base); font-weight: 500; color: var(--accent); letter-spacing: 1px; }
+.vlp-sub { margin: var(--hf-s-xs) 0 0; font-size: var(--hf-f-xs); color: rgba(var(--text-primary-rgb), 0.42); }
 
 .vlp-unsupported {
-  margin: 6px 0 10px;
-  font-size: 12px;
+  margin: var(--hf-s-xs) 0 var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
   color: rgba(var(--text-primary-rgb), 0.45);
 }
 
 .vlp-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .vlp-card {
   display: flex;
   flex-direction: column;
-  gap: 3px;
-  padding: 9px 10px;
+  gap: var(--hf-s-xxs);
+  padding: var(--hf-s-sm) var(--hf-s-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
-  border-radius: 10px;
+  border-radius: var(--hf-r-md);
   background: rgba(0, 0, 0, 0.12);
   color: rgba(var(--text-primary-rgb), 0.7);
   font-family: inherit;
@@ -160,15 +160,15 @@ const currentRate = computed(() => rateScale.value.toFixed(2))
   box-shadow: 0 0 0 1px rgba(var(--accent-rgb), 0.25);
 }
 
-.vlp-name { font-size: 13px; font-weight: 600; color: var(--text-primary); }
-.vlp-en { font-size: 10px; letter-spacing: 0.06em; color: rgba(var(--accent-rgb), 0.55); }
-.vlp-desc { font-size: 11px; line-height: 1.4; color: rgba(var(--text-primary-rgb), 0.42); }
-.vlp-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 2px; }
+.vlp-name { font-size: var(--hf-f-sm); font-weight: 600; color: var(--text-primary); }
+.vlp-en { font-size: var(--hf-f-micro); letter-spacing: 0.06em; color: rgba(var(--accent-rgb), 0.55); }
+.vlp-desc { font-size: var(--hf-f-xs); line-height: 1.4; color: rgba(var(--text-primary-rgb), 0.42); }
+.vlp-tags { display: flex; flex-wrap: wrap; gap: var(--hf-s-xs); margin-top: var(--hf-s-xxs); }
 .vlp-tags em {
   font-style: normal;
-  font-size: 10px;
-  padding: 1px 5px;
-  border-radius: 5px;
+  font-size: var(--hf-f-micro);
+  padding: var(--hf-s-xxs) var(--hf-s-xs);
+  border-radius: var(--hf-r-xs);
   background: rgba(var(--accent-rgb), 0.1);
   color: rgba(var(--accent-rgb), 0.7);
 }
@@ -176,21 +176,21 @@ const currentRate = computed(() => rateScale.value.toFixed(2))
 .vlp-foot {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--hf-s-sm);
   flex-wrap: wrap;
-  margin-top: 12px;
+  margin-top: var(--hf-s-md);
 }
 
 .vlp-preview,
 .vlp-stop,
 .vlp-refresh,
 .vlp-reset {
-  padding: 6px 12px;
+  padding: var(--hf-s-xs) var(--hf-s-md);
   border: 1px solid rgba(var(--accent-rgb), 0.18);
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   background: rgba(var(--accent-rgb), 0.06);
   color: rgba(var(--text-primary-rgb), 0.8);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
   transition: all 0.2s;
@@ -203,11 +203,11 @@ const currentRate = computed(() => rateScale.value.toFixed(2))
 .vlp-preview:disabled,
 .vlp-stop:disabled { opacity: 0.35; cursor: not-allowed; }
 
-.vlp-sys { margin-left: auto; font-size: 11px; color: rgba(var(--text-primary-rgb), 0.4); }
+.vlp-sys { margin-left: auto; font-size: var(--hf-f-xs); color: rgba(var(--text-primary-rgb), 0.4); }
 
 .vlp-current {
-  margin: 10px 0 0;
-  font-size: 12px;
+  margin: var(--hf-s-sm) 0 0;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.7);
 }
 </style>

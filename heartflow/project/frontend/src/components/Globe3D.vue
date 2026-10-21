@@ -402,7 +402,7 @@ onBeforeUnmount(() => {
   position: relative;
   width: 100%;
   height: 400px;
-  border-radius: 12px;
+  border-radius: var(--hf-r-md);
   overflow: hidden;
   background: radial-gradient(ellipse at center, rgba(15, 25, 50, 0.6), rgba(5, 10, 20, 0.8));
   border: 1px solid rgba(100, 180, 255, 0.08);
@@ -426,12 +426,12 @@ onBeforeUnmount(() => {
   pointer-events: none;
 }
 .globe3d-empty-icon {
-  font-size: 40px;
+  font-size: var(--hf-f-6xl);
   opacity: 0.3;
-  margin-bottom: 8px;
+  margin-bottom: var(--hf-s-sm);
 }
 .globe3d-empty-text {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(100, 180, 255, 0.3);
   text-align: center;
   max-width: 240px;
@@ -446,21 +446,21 @@ onBeforeUnmount(() => {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2px;
-  padding: 8px 16px;
-  border-radius: 8px;
+  gap: var(--hf-s-xxs);
+  padding: var(--hf-s-sm) var(--hf-s-lg);
+  border-radius: var(--hf-r-sm);
   background: rgba(10, 18, 40, 0.85);
   border: 1px solid rgba(100, 180, 255, 0.15);
   pointer-events: none;
   animation: fade-in 0.3s ease;
 }
 .globe3d-tooltip-name {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-weight: 500;
   color: rgba(180, 220, 255, 0.9);
 }
 .globe3d-tooltip-city {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(100, 180, 255, 0.5);
 }
 

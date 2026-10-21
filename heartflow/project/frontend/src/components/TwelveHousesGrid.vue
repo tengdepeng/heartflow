@@ -53,9 +53,9 @@ function rate(id: string, n: number) {
   width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding: 18px;
-  border-radius: 18px;
+  gap: var(--hf-s-md);
+  padding: var(--hf-s-lg);
+  border-radius: var(--hf-r-lg);
   background: rgba(14, 16, 24, 0.42);
   border: 1px solid rgba(255, 255, 255, 0.06);
   backdrop-filter: blur(10px);
@@ -65,18 +65,18 @@ function rate(id: string, n: number) {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 
 .sm-panel-title {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-weight: 600;
   letter-spacing: 1px;
   color: rgba(240, 242, 255, 0.92);
 }
 
 .sm-panel-sub {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   letter-spacing: 1px;
   color: var(--text-low);
 }
@@ -84,16 +84,16 @@ function rate(id: string, n: number) {
 .sm-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 
 .sm-house {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
-  padding: 12px 10px;
-  border-radius: 12px;
+  gap: var(--hf-s-xs);
+  padding: var(--hf-s-md) var(--hf-s-sm);
+  border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.05);
   text-align: center;
@@ -105,32 +105,32 @@ function rate(id: string, n: number) {
 }
 
 .sm-house-icon {
-  font-size: 18px;
+  font-size: var(--hf-icon-sm);
 }
 
 .sm-house-label {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   font-weight: 600;
   color: rgba(240, 242, 255, 0.9);
 }
 
 .sm-house-desc {
-  font-size: 9px;
+  font-size: var(--hf-f-micro);
   line-height: 1.4;
   color: var(--text-low);
-  min-height: 26px;
+  min-height: var(--hf-ctrl-mini);
 }
 
 .sm-stars {
   display: flex;
-  gap: 2px;
+  gap: var(--hf-s-xxs);
 }
 
 .sm-star {
   background: none;
   border: none;
   padding: 0;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: rgba(255, 255, 255, 0.15);
   cursor: pointer;
   transition: color 0.15s;
@@ -143,14 +143,14 @@ function rate(id: string, n: number) {
 .sm-row {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--hf-s-sm);
   flex-wrap: wrap;
 }
 
 .sm-chip {
-  font-size: 10px;
-  padding: 2px 8px;
-  border-radius: 10px;
+  font-size: var(--hf-f-micro);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.05);
   color: var(--text-medium);
 }

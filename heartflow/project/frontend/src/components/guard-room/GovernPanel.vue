@@ -41,7 +41,7 @@
             <span>数据回流总开关</span>
             <label class="toggle"><input type="checkbox" v-model="dataReflux" /><span class="toggle-slider" /></label>
           </div>
-          <div style="margin-top:12px">
+          <div style="margin-top:var(--hf-s-md)">
             <button class="guard-btn" @click="exportBackup">导出备份</button>
           </div>
         </div>
@@ -124,7 +124,7 @@
         </div>
       </div>
       <!-- 访问记录 -->
-      <section class="guard-section" style="margin-top:24px">
+      <section class="guard-section" style="margin-top:var(--hf-s-2xl)">
         <h3 class="section-label">访问记录</h3>
         <div class="visit-list" v-if="visitLogs.length">
           <div v-for="log in visitLogs.slice(0, 10)" :key="log.id" class="visit-row">
@@ -134,7 +134,7 @@
           </div>
         </div>
         <p v-else class="setting-hint">还没有访问记录</p>
-        <button class="guard-btn" @click="addVisitLog" style="margin-top:6px">记录本次访问</button>
+        <button class="guard-btn" @click="addVisitLog" style="margin-top:var(--hf-s-xs)">记录本次访问</button>
       </section>
     </div>
 
@@ -178,7 +178,7 @@
                 <span>{{ item.icon }} {{ item.name }}</span>
               </label>
             </div>
-            <button class="guard-btn" @click="exportSelected" :disabled="!selectedExportKeys.length" style="margin-top:8px">
+            <button class="guard-btn" @click="exportSelected" :disabled="!selectedExportKeys.length" style="margin-top:var(--hf-s-sm)">
               导出选中 ({{ selectedExportKeys.length }})
             </button>
           </div>
@@ -294,7 +294,7 @@
                   <span class="toggle-slider" />
                 </label>
               </label>
-              <button class="guard-btn" @click="previewExitTransition" style="margin-top:8px">
+              <button class="guard-btn" @click="previewExitTransition" style="margin-top:var(--hf-s-sm)">
                 预览退出过渡
               </button>
             </div>

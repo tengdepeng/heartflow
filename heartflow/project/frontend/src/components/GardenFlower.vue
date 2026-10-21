@@ -143,7 +143,7 @@ function petalPath(): string {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2px;
+  gap: var(--hf-s-xxs);
   transition: transform 0.3s;
 }
 
@@ -201,13 +201,13 @@ function petalPath(): string {
 }
 
 .flower-label {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   font-weight: 500;
   opacity: 0.7;
 }
 
 .flower-note {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   opacity: 0.5;
   max-width: 90px;
   overflow: hidden;
@@ -220,8 +220,8 @@ function petalPath(): string {
 .flower-intensity {
   display: inline-flex;
   align-items: center;
-  gap: 2px;
-  margin: 1px 0;
+  gap: var(--hf-s-xxs);
+  margin: var(--hf-s-xxs) 0;
 }
 
 .fi-dot {
@@ -232,7 +232,7 @@ function petalPath(): string {
 }
 
 .flower-time {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   opacity: 0.35;
 }
 </style>

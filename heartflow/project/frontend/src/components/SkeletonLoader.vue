@@ -171,12 +171,12 @@ const DETAIL_LINE_WIDTHS = [96, 88, 92, 70, 84, 94, 64, 90]
 
 /* ---- Header ---- */
 .sk-header {
-  margin-bottom: 28px;
+  margin-bottom: var(--hf-s-2xl);
 }
 .sk-title {
   width: 45%;
   height: 22px;
-  margin-bottom: 10px;
+  margin-bottom: var(--hf-s-sm);
   border-radius: var(--radius-sm, 6px);
 }
 .sk-subtitle {
@@ -187,11 +187,11 @@ const DETAIL_LINE_WIDTHS = [96, 88, 92, 70, 84, 94, 64, 90]
 
 /* ---- Hero（首页变体） ---- */
 .sk-hero {
-  margin-bottom: 32px;
+  margin-bottom: var(--hf-s-3xl);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 .sk-hero-title {
   width: 55%;
@@ -210,22 +210,22 @@ const DETAIL_LINE_WIDTHS = [96, 88, 92, 70, 84, 94, 64, 90]
 /* ---- Cards row ---- */
 .sk-cards-row {
   display: flex;
-  gap: 10px;
-  margin-bottom: 28px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-2xl);
 }
 .sk-cards-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-  gap: 12px;
-  margin-bottom: 28px;
+  gap: var(--hf-s-md);
+  margin-bottom: var(--hf-s-2xl);
 }
 .sk-card {
   flex: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
-  padding: 20px 12px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-xl) var(--hf-s-md);
   border-radius: var(--radius-md, 10px);
   background: var(--card-bg);
   border: 1px solid rgba(var(--accent-rgb), 0.06);
@@ -261,7 +261,7 @@ const DETAIL_LINE_WIDTHS = [96, 88, 92, 70, 84, 94, 64, 90]
 .sk-stat-value {
   width: 40px;
   height: 24px;
-  margin-bottom: 4px;
+  margin-bottom: var(--hf-s-xs);
   border-radius: var(--radius-sm, 6px);
 }
 .sk-stat-label {
@@ -274,13 +274,13 @@ const DETAIL_LINE_WIDTHS = [96, 88, 92, 70, 84, 94, 64, 90]
 .sk-list {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .sk-list-item {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  padding: 12px 14px;
+  gap: var(--hf-s-xs);
+  padding: var(--hf-s-md) var(--hf-s-md);
   border-radius: var(--radius-md, 10px);
   background: rgba(var(--bg-card-rgb), 0.3);
   border: 1px solid rgba(var(--accent-rgb), 0.04);
@@ -298,8 +298,8 @@ const DETAIL_LINE_WIDTHS = [96, 88, 92, 70, 84, 94, 64, 90]
 .sk-content {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  margin-bottom: 28px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-2xl);
 }
 .sk-text-line {
   height: 10px;

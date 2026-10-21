@@ -157,9 +157,9 @@ function scoreLevel(level: SafetyScore['level']) {
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding: 18px;
-  border-radius: 18px;
+  gap: var(--hf-s-md);
+  padding: var(--hf-s-lg);
+  border-radius: var(--hf-r-lg);
   background: rgba(14, 16, 24, 0.42);
   border: 1px solid rgba(255, 255, 255, 0.06);
   backdrop-filter: blur(10px);
@@ -168,30 +168,30 @@ function scoreLevel(level: SafetyScore['level']) {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 .br-panel-title {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-weight: 600;
   letter-spacing: 1px;
   color: rgba(240, 242, 255, 0.92);
 }
 .br-panel-sub {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   letter-spacing: 1px;
   color: var(--text-low);
 }
 .br-block {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 12px;
-  border-radius: 12px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.05);
 }
 .br-block-label {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   font-weight: 600;
   letter-spacing: 1px;
   color: var(--text-medium);
@@ -199,24 +199,24 @@ function scoreLevel(level: SafetyScore['level']) {
 .br-row {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--hf-s-sm);
   flex-wrap: wrap;
 }
 .br-stat {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(240, 242, 255, 0.75);
   background: rgba(255, 255, 255, 0.04);
-  border-radius: 8px;
-  padding: 3px 9px;
+  border-radius: var(--hf-r-sm);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
 }
 .br-select,
 .br-input {
-  padding: 7px 9px;
+  padding: var(--hf-s-sm) var(--hf-s-sm);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   background: rgba(255, 255, 255, 0.04);
   color: rgba(240, 242, 255, 0.85);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   outline: none;
 }
@@ -225,12 +225,12 @@ function scoreLevel(level: SafetyScore['level']) {
   min-width: 140px;
 }
 .br-btn {
-  padding: 7px 14px;
-  border-radius: 9px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(255, 255, 255, 0.08);
   background: rgba(255, 255, 255, 0.05);
   color: rgba(240, 242, 255, 0.85);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
   transition: transform 0.12s ease, background 0.2s ease;
@@ -252,22 +252,22 @@ function scoreLevel(level: SafetyScore['level']) {
   align-items: center;
   justify-content: center;
   
-  padding: 4px 10px;
-  font-size: 11px;
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
 
-  min-height: 26px;
+  min-height: var(--hf-ctrl-mini);
 }
 .br-danger {
   color: #e07a6a;
 }
 .br-hint {
   margin: 0;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-low);
 }
 .br-msg {
   margin: 0;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: #b8c4a0;
 }
 .br-list {
@@ -276,14 +276,14 @@ function scoreLevel(level: SafetyScore['level']) {
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .br-item {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 9px 11px;
-  border-radius: 10px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.025);
   border: 1px solid rgba(255, 255, 255, 0.04);
   flex-wrap: wrap;
@@ -291,63 +291,63 @@ function scoreLevel(level: SafetyScore['level']) {
 .br-item-head {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--hf-s-sm);
   flex: 1;
   min-width: 120px;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: rgba(240, 242, 255, 0.9);
 }
 .br-type {
-  font-size: 10px;
-  padding: 1px 8px;
-  border-radius: 7px;
+  font-size: var(--hf-f-micro);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
   background: rgba(138, 154, 122, 0.16);
   color: #b8c4a0;
 }
 .br-item-meta {
   display: flex;
-  gap: 10px;
-  font-size: 10px;
+  gap: var(--hf-s-sm);
+  font-size: var(--hf-f-micro);
   color: var(--text-low);
 }
 .br-item-actions {
   display: flex;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 .br-empty {
   margin: 0;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-low);
 }
 .br-report {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 10px 12px;
-  border-radius: 10px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.025);
   border: 1px solid rgba(255, 255, 255, 0.05);
 }
 .br-report-score {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 .br-score-num {
-  font-size: 22px;
+  font-size: var(--hf-f-xl);
   font-weight: 700;
   color: #b8c4a0;
 }
 .br-score-label {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-medium);
 }
 .br-recs {
   margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  font-size: 11px;
+  gap: var(--hf-s-xs);
+  font-size: var(--hf-f-xs);
   color: var(--text-medium);
 }
 </style>

@@ -186,41 +186,41 @@ function hoverSeasonLabel(c: Constellation): string {
 
 <style scoped>
 .sg-panel {
-  margin-top: 20px; padding-top: 16px; border-top: 1px dashed rgba(255, 255, 255, 0.14);
+  margin-top: var(--hf-s-xl); padding-top: var(--hf-s-lg); border-top: 1px dashed rgba(255, 255, 255, 0.14);
 }
-.sg-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.sg-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--hf-s-sm); }
 .sg-title { margin: 0; }
-.sg-spot { margin: 4px 0 0; font-size: 12px; color: #8ab4ff; opacity: 0.9; }
-.sg-hint { margin: 4px 0 12px; font-size: 12px; opacity: 0.62; }
-.sg-meta { font-size: 12px; color: #8ab4ff; opacity: 0.9; white-space: nowrap; }
-.sg-toolbar { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 12px; }
-.sg-seasons { display: flex; gap: 8px; }
+.sg-spot { margin: var(--hf-s-xs) 0 0; font-size: var(--hf-f-xs); color: #8ab4ff; opacity: 0.9; }
+.sg-hint { margin: var(--hf-s-xs) 0 var(--hf-s-md); font-size: var(--hf-f-xs); opacity: 0.62; }
+.sg-meta { font-size: var(--hf-f-xs); color: #8ab4ff; opacity: 0.9; white-space: nowrap; }
+.sg-toolbar { display: flex; align-items: center; gap: var(--hf-s-md); flex-wrap: wrap; margin-bottom: var(--hf-s-md); }
+.sg-seasons { display: flex; gap: var(--hf-s-sm); }
 .sg-season {
-  display: inline-flex; align-items: center; gap: 3px; padding: 4px 9px; font-size: 12px;
-  border: 1px solid rgba(148, 163, 184, 0.25); border-radius: 999px; background: rgba(255, 255, 255, 0.03);
+  display: inline-flex; align-items: center; gap: var(--hf-s-xxs); padding: var(--hf-s-xs) var(--hf-s-sm); font-size: var(--hf-f-xs);
+  border: 1px solid rgba(148, 163, 184, 0.25); border-radius: var(--hf-r-pill); background: rgba(255, 255, 255, 0.03);
   color: inherit; cursor: pointer; transition: all 0.16s;
 }
 .sg-season.active { border-color: #8ab4ff; color: #8ab4ff; background: rgba(138, 180, 255, 0.12); }
-.sg-time { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; }
+.sg-time { display: inline-flex; align-items: center; gap: var(--hf-s-sm); font-size: var(--hf-f-xs); }
 .sg-range { width: 130px; accent-color: #8ab4ff; }
-.sg-clock { font-size: 13px; color: #8ab4ff; letter-spacing: 0.5px; }
+.sg-clock { font-size: var(--hf-f-sm); color: #8ab4ff; letter-spacing: 0.5px; }
 .sg-stage { position: relative; max-width: 430px; }
 .sg-svg { width: 100%; height: auto; display: block; }
-.sg-cardinal { font-size: 12px; fill: rgba(226, 232, 240, 0.5); }
+.sg-cardinal { font-size: var(--hf-f-xs); fill: rgba(226, 232, 240, 0.5); }
 .sg-link { fill: none; stroke: rgba(138, 180, 255, 0.5); stroke-width: 1; }
 .sg-star { fill: #eaf0ff; stroke: rgba(255, 255, 255, 0.25); stroke-width: 0.4; filter: drop-shadow(0 0 2px rgba(160, 190, 255, 0.5)); cursor: pointer; }
 .sg-star.dim { opacity: 0.62; }
-.sg-star-label { font-size: 8.5px; fill: rgba(200, 214, 240, 0.75); pointer-events: none; }
-.sg-ladle { margin: 14px 0 4px; font-size: 12px; color: #8ab4ff; opacity: 0.9; }
+.sg-star-label { font-size: var(--hf-f-micro); fill: rgba(200, 214, 240, 0.75); pointer-events: none; }
+.sg-ladle { margin: var(--hf-s-md) 0 var(--hf-s-xs); font-size: var(--hf-f-xs); color: #8ab4ff; opacity: 0.9; }
 .sg-card {
   position: absolute; transform: translateX(-14px); z-index: 5;
-  display: flex; gap: 10px; max-width: 300px; padding: 10px 12px;
-  border: 1px solid rgba(138, 180, 255, 0.4); border-radius: 10px;
+  display: flex; gap: var(--hf-s-sm); max-width: 300px; padding: var(--hf-s-sm) var(--hf-s-md);
+  border: 1px solid rgba(138, 180, 255, 0.4); border-radius: var(--hf-r-md);
   background: rgba(14, 18, 34, 0.92); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
 }
-.sg-card-icon { font-size: 20px; }
-.sg-card b { font-size: 13px; }
-.sg-card b i { font-style: normal; font-weight: 400; opacity: 0.6; font-size: 11px; margin-left: 4px; }
-.sg-card p { margin: 4px 0; font-size: 12px; line-height: 1.5; opacity: 0.85; }
-.sg-card small { font-size: 11px; opacity: 0.6; }
+.sg-card-icon { font-size: var(--hf-icon-md); }
+.sg-card b { font-size: var(--hf-f-sm); }
+.sg-card b i { font-style: normal; font-weight: 400; opacity: 0.6; font-size: var(--hf-f-xs); margin-left: var(--hf-s-xs); }
+.sg-card p { margin: var(--hf-s-xs) 0; font-size: var(--hf-f-xs); line-height: 1.5; opacity: 0.85; }
+.sg-card small { font-size: var(--hf-f-xs); opacity: 0.6; }
 </style>

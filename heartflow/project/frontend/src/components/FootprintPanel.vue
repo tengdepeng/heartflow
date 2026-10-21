@@ -121,9 +121,9 @@ function typeColor(t: VisitType): string {
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding: 18px;
-  border-radius: 18px;
+  gap: var(--hf-s-md);
+  padding: var(--hf-s-lg);
+  border-radius: var(--hf-r-lg);
   background: rgba(14, 16, 24, 0.42);
   border: 1px solid rgba(255, 255, 255, 0.06);
   backdrop-filter: blur(10px);
@@ -132,30 +132,30 @@ function typeColor(t: VisitType): string {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 .fp-panel-title {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-weight: 600;
   letter-spacing: 1px;
   color: rgba(240, 242, 255, 0.92);
 }
 .fp-panel-sub {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   letter-spacing: 1px;
   color: var(--text-low);
 }
 .fp-block {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 12px;
-  border-radius: 12px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.05);
 }
 .fp-block-label {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   font-weight: 600;
   letter-spacing: 1px;
   color: var(--text-medium);
@@ -163,55 +163,55 @@ function typeColor(t: VisitType): string {
 .fp-stats {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .fp-stat {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2px;
-  padding: 8px 4px;
-  border-radius: 10px;
+  gap: var(--hf-s-xxs);
+  padding: var(--hf-s-sm) var(--hf-s-xs);
+  border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.03);
 }
 .fp-stat-num {
-  font-size: 18px;
+  font-size: var(--hf-f-lg);
   font-weight: 600;
   color: rgba(240, 242, 255, 0.92);
 }
 .fp-stat-label {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: var(--text-low);
 }
 .fp-types {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 .fp-type {
   display: flex;
   align-items: center;
-  gap: 5px;
-  padding: 3px 10px;
-  border-radius: 12px;
+  gap: var(--hf-s-xs);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.04);
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
 }
 .fp-type-count {
   color: var(--text-low);
 }
 .fp-row {
   display: flex;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 .fp-input {
   flex: 1;
-  padding: 8px 10px;
+  padding: var(--hf-s-sm) var(--hf-s-sm);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   background: rgba(255, 255, 255, 0.04);
   color: rgba(240, 242, 255, 0.85);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   outline: none;
   min-width: 0;
@@ -220,21 +220,21 @@ function typeColor(t: VisitType): string {
   flex: 0 0 140px;
 }
 .fp-select {
-  padding: 8px 10px;
+  padding: var(--hf-s-sm) var(--hf-s-sm);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   background: rgba(255, 255, 255, 0.04);
   color: rgba(240, 242, 255, 0.85);
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
 }
 .fp-btn {
-  padding: 8px 12px;
-  border-radius: 8px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(255, 255, 255, 0.1);
   background: rgba(255, 255, 255, 0.05);
   color: rgba(240, 242, 255, 0.8);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
 }
@@ -253,33 +253,33 @@ function typeColor(t: VisitType): string {
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 .fp-item {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 9px 10px;
-  border-radius: 10px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-sm) var(--hf-s-sm);
+  border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.05);
 }
 .fp-item-icon {
-  font-size: 15px;
+  font-size: var(--hf-icon-micro);
 }
 .fp-item-body {
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--hf-s-xxs);
   min-width: 0;
 }
 .fp-item-name {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(240, 242, 255, 0.9);
 }
 .fp-item-meta {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: var(--text-low);
 }
 .fp-del {
@@ -290,7 +290,7 @@ function typeColor(t: VisitType): string {
   background: transparent;
   color: rgba(255, 255, 255, 0.25);
   cursor: pointer;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   flex-shrink: 0;
 }
 .fp-del:hover {
@@ -298,7 +298,7 @@ function typeColor(t: VisitType): string {
 }
 .fp-empty {
   margin: 0;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   line-height: 1.6;
   color: var(--text-low);
   text-align: center;

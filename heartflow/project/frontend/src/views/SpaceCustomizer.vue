@@ -44,27 +44,27 @@
     <section data-enter class="sc-section">
       <h3 class="sc-section-title">🖼️ 每日壁纸轮换</h3>
       <p class="sc-section-desc">选择本地图片目录，每隔 N 分钟自动轮换桌面背景</p>
-      <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+      <div style="display:flex; flex-wrap:wrap; gap:var(--hf-s-sm); align-items:center;">
         <button class="sc-btn" @click="wrPickDir" :disabled="wrScanning">
           {{ wrScanning ? '扫描中…' : (wrConfig.dirPath ? '📁 更换目录' : '📁 选择图片目录') }}
         </button>
-        <span v-if="wrImages.length" style="font-size:11px; color:var(--text-low);">{{ wrImages.length }} 张 · 当前 #{{ wrConfig.currentIndex + 1 }}</span>
-        <span v-if="!wrConfig.dirPath" style="font-size:11px; color:var(--text-low);">需桌面端（Tauri runtime）</span>
+        <span v-if="wrImages.length" style="font-size:var(--hf-f-xs); color:var(--text-low);">{{ wrImages.length }} 张 · 当前 #{{ wrConfig.currentIndex + 1 }}</span>
+        <span v-if="!wrConfig.dirPath" style="font-size:var(--hf-f-xs); color:var(--text-low);">需桌面端（Tauri runtime）</span>
       </div>
-      <div v-if="wrImages.length" style="display:flex; gap:10px; align-items:center; margin-top:10px;">
-        <label style="display:flex; align-items:center; gap:6px; font-size:12px; color:var(--text-medium); cursor:pointer;">
+      <div v-if="wrImages.length" style="display:flex; gap:var(--hf-s-sm); align-items:center; margin-top:var(--hf-s-sm);">
+        <label style="display:flex; align-items:center; gap:var(--hf-s-xs); font-size:var(--hf-f-xs); color:var(--text-medium); cursor:pointer;">
           <input type="checkbox" :checked="wrConfig.enabled" @change="wrSetEnabled(($event.target as HTMLInputElement).checked)" />
           开启自动轮换
         </label>
-        <label style="display:flex; align-items:center; gap:6px; font-size:12px; color:var(--text-medium);">
+        <label style="display:flex; align-items:center; gap:var(--hf-s-xs); font-size:var(--hf-f-xs); color:var(--text-medium);">
           每
-          <input type="number" v-model.number="wrConfig.intervalMinutes" min="1" style="width:56px; padding:3px 6px; border-radius:4px; background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08); color:var(--text-bright); font-size:12px; text-align:center;" />
+          <input type="number" v-model.number="wrConfig.intervalMinutes" min="1" style="width:56px; padding:var(--hf-s-xxs) var(--hf-s-xs); border-radius:var(--hf-r-xs); background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08); color:var(--text-bright); font-size:var(--hf-f-xs); text-align:center;" />
           分钟
         </label>
-        <button class="sc-btn" @click="wrNext" :disabled="!wrImages.length" style="font-size:11px; padding:3px 10px;">下一张 →</button>
+        <button class="sc-btn" @click="wrNext" :disabled="!wrImages.length" style="font-size:var(--hf-f-xs); padding:var(--hf-s-xxs) var(--hf-s-sm);">下一张 →</button>
       </div>
-      <div v-if="wrCurrentUrl" style="margin-top:10px; padding:6px; border-radius:6px; background:rgba(255,255,255,0.03);">
-        <img :src="wrCurrentUrl" style="max-width:100%; max-height:120px; object-fit:cover; border-radius:4px;" alt="壁纸预览" />
+      <div v-if="wrCurrentUrl" style="margin-top:var(--hf-s-sm); padding:var(--hf-s-xs); border-radius:var(--hf-r-xs); background:rgba(255,255,255,0.03);">
+        <img :src="wrCurrentUrl" style="max-width:100%; max-height:120px; object-fit:cover; border-radius:var(--hf-r-xs);" alt="壁纸预览" />
       </div>
     </section>
 
@@ -633,64 +633,64 @@ function sceneLabel(v: string): string {
   position: relative;
   max-width: 680px;
   margin: 0 auto;
-  padding: 40px 32px 80px;
+  padding: var(--hf-s-4xl) var(--hf-s-3xl) 80px;
   min-height: 100%;
   overflow-y: auto;
   background: transparent;
 }
-.header-ornament { display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 10px; }
+.header-ornament { display: flex; align-items: center; justify-content: center; gap: var(--hf-s-md); margin-bottom: var(--hf-s-sm); }
 .orn-line { display: block; width: 60px; height: 1px; background: linear-gradient(90deg, transparent, rgba(var(--accent-rgb), 0.25), transparent); }
-.orn-diamond { font-size: 10px; color: rgba(var(--accent-rgb), 0.4); }
-.header-kicker { text-align: center; font-size: 12px; color: rgba(var(--accent-rgb), 0.3); letter-spacing: 4px; margin: 0 0 6px; }
-.sc-title { text-align: center; font-family: var(--font-heading-en); font-size: 28px; font-weight: 400; color: rgba(var(--accent-rgb), 0.75); letter-spacing: 6px; margin: 0 0 20px; }
-.sc-active { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 10px; background: rgba(var(--accent-rgb), 0.08); border: 1px solid rgba(var(--accent-rgb), 0.15); margin-bottom: 20px; }
-.sc-active-label { font-size: 11px; color: rgba(var(--accent-rgb), 0.4); }
-.sc-active-name { font-size: 14px; font-weight: 500; color: var(--accent); flex: 1; }
-.sc-active-badge { font-size: 10px; padding: 2px 8px; border-radius: 6px; background: rgba(var(--accent-rgb), 0.1); color: rgba(var(--accent-rgb), 0.5); }
-.sc-section { margin-bottom: 24px; }
-.sc-section-title { font-size: 15px; font-weight: 500; color: rgba(var(--text-primary-rgb), 0.8); margin: 0 0 4px; }
-.sc-section-desc { font-size: 12px; color: var(--text-low); margin: 0 0 12px; }
-.sc-section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; flex-wrap: wrap; gap: 8px; }
+.orn-diamond { font-size: var(--hf-f-micro); color: rgba(var(--accent-rgb), 0.4); }
+.header-kicker { text-align: center; font-size: var(--hf-f-xs); color: rgba(var(--accent-rgb), 0.3); letter-spacing: 4px; margin: 0 0 var(--hf-s-xs); }
+.sc-title { text-align: center; font-family: var(--font-heading-en); font-size: var(--hf-f-3xl); font-weight: 400; color: rgba(var(--accent-rgb), 0.75); letter-spacing: 6px; margin: 0 0 var(--hf-s-xl); }
+.sc-active { display: flex; align-items: center; gap: var(--hf-s-sm); padding: var(--hf-s-sm) var(--hf-s-md); border-radius: var(--hf-r-md); background: rgba(var(--accent-rgb), 0.08); border: 1px solid rgba(var(--accent-rgb), 0.15); margin-bottom: var(--hf-s-xl); }
+.sc-active-label { font-size: var(--hf-f-xs); color: rgba(var(--accent-rgb), 0.4); }
+.sc-active-name { font-size: var(--hf-f-base); font-weight: 500; color: var(--accent); flex: 1; }
+.sc-active-badge { font-size: var(--hf-f-micro); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-xs); background: rgba(var(--accent-rgb), 0.1); color: rgba(var(--accent-rgb), 0.5); }
+.sc-section { margin-bottom: var(--hf-s-2xl); }
+.sc-section-title { font-size: var(--hf-f-base); font-weight: 500; color: rgba(var(--text-primary-rgb), 0.8); margin: 0 0 var(--hf-s-xs); }
+.sc-section-desc { font-size: var(--hf-f-xs); color: var(--text-low); margin: 0 0 var(--hf-s-md); }
+.sc-section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--hf-s-sm); flex-wrap: wrap; gap: var(--hf-s-sm); }
 .sc-section-header .sc-section-title { margin: 0; }
-.sc-dim-actions { display: flex; gap: 6px; align-items: center; }
-.sc-preset-grid { display: flex; gap: 10px; flex-wrap: wrap; }
-.sc-preset-card { flex: 1; min-width: 140px; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 16px 12px; border-radius: 12px; background: var(--card-bg); border: 1px solid rgba(var(--accent-rgb), 0.08); cursor: pointer; transition: all 0.2s; }
+.sc-dim-actions { display: flex; gap: var(--hf-s-xs); align-items: center; }
+.sc-preset-grid { display: flex; gap: var(--hf-s-sm); flex-wrap: wrap; }
+.sc-preset-card { flex: 1; min-width: 140px; display: flex; flex-direction: column; align-items: center; gap: var(--hf-s-xs); padding: var(--hf-s-lg) var(--hf-s-md); border-radius: var(--hf-r-md); background: var(--card-bg); border: 1px solid rgba(var(--accent-rgb), 0.08); cursor: pointer; transition: all 0.2s; }
 .sc-preset-card:hover { background: rgba(55,48,40,0.6); }
 .sc-preset-card.active { background: rgba(var(--accent-rgb), 0.1); border-color: rgba(var(--accent-rgb), 0.25); }
-.sc-preset-icon { font-size: 28px; }
-.sc-preset-name { font-size: 14px; font-weight: 500; color: rgba(var(--text-primary-rgb), 0.8); }
-.sc-preset-desc { font-size: 11px; color: var(--text-low); text-align: center; line-height: 1.4; }
-.sc-empty { text-align: center; padding: 40px 0; color: var(--text-faint); font-size: 14px; }
-.sc-config-list { display: flex; flex-direction: column; gap: 8px; }
-.sc-config-card { padding: 14px; border-radius: 10px; background: var(--card-bg); border: 1px solid rgba(var(--accent-rgb), 0.08); transition: all 0.2s; }
+.sc-preset-icon { font-size: var(--hf-icon-xl); }
+.sc-preset-name { font-size: var(--hf-f-base); font-weight: 500; color: rgba(var(--text-primary-rgb), 0.8); }
+.sc-preset-desc { font-size: var(--hf-f-xs); color: var(--text-low); text-align: center; line-height: 1.4; }
+.sc-empty { text-align: center; padding: var(--hf-s-4xl) 0; color: var(--text-faint); font-size: var(--hf-f-base); }
+.sc-config-list { display: flex; flex-direction: column; gap: var(--hf-s-sm); }
+.sc-config-card { padding: var(--hf-s-md); border-radius: var(--hf-r-md); background: var(--card-bg); border: 1px solid rgba(var(--accent-rgb), 0.08); transition: all 0.2s; }
 .sc-config-card.active { border-color: rgba(var(--accent-rgb), 0.25); }
-.sc-config-header { display: flex; justify-content: space-between; margin-bottom: 4px; }
-.sc-config-name { font-size: 14px; font-weight: 500; color: rgba(var(--text-primary-rgb), 0.8); }
-.sc-config-date { font-size: 11px; color: rgba(var(--text-primary-rgb), 0.25); }
-.sc-config-desc { font-size: 12px; color: var(--text-low); margin: 0 0 8px; }
-.sc-config-actions { display: flex; gap: 6px; flex-wrap: wrap; }
-.sc-config-btn { padding: 4px 12px; border-radius: 6px; border: 1px solid rgba(var(--accent-rgb), 0.12); background: transparent; color: var(--text-medium); font-family: inherit; font-size: 12px; cursor: pointer; transition: all 0.2s; }
+.sc-config-header { display: flex; justify-content: space-between; margin-bottom: var(--hf-s-xs); }
+.sc-config-name { font-size: var(--hf-f-base); font-weight: 500; color: rgba(var(--text-primary-rgb), 0.8); }
+.sc-config-date { font-size: var(--hf-f-xs); color: rgba(var(--text-primary-rgb), 0.25); }
+.sc-config-desc { font-size: var(--hf-f-xs); color: var(--text-low); margin: 0 0 var(--hf-s-sm); }
+.sc-config-actions { display: flex; gap: var(--hf-s-xs); flex-wrap: wrap; }
+.sc-config-btn { padding: var(--hf-s-xs) var(--hf-s-md); border-radius: var(--hf-r-xs); border: 1px solid rgba(var(--accent-rgb), 0.12); background: transparent; color: var(--text-medium); font-family: inherit; font-size: var(--hf-f-xs); cursor: pointer; transition: all 0.2s; }
 .sc-config-btn:hover { background: var(--card-bg); color: var(--text-bright); }
 .sc-config-btn:disabled { opacity: 0.3; cursor: not-allowed; }
 .sc-config-btn.danger:hover { color: rgba(224,112,80,0.7); }
-.sc-btn { padding: 6px 14px; border-radius: 8px; border: 1px solid rgba(var(--accent-rgb), 0.2); background: rgba(var(--accent-rgb), 0.08); color: var(--accent); font-family: inherit; font-size: 12px; cursor: pointer; transition: all 0.2s; }
+.sc-btn { padding: var(--hf-s-xs) var(--hf-s-md); border-radius: var(--hf-r-sm); border: 1px solid rgba(var(--accent-rgb), 0.2); background: rgba(var(--accent-rgb), 0.08); color: var(--accent); font-family: inherit; font-size: var(--hf-f-xs); cursor: pointer; transition: all 0.2s; }
 .sc-btn:hover { background: rgba(var(--accent-rgb), 0.15); }
 
 /* ---- 维度编辑器 ---- */
 .sc-dim-editor {
-  padding: 20px;
-  border-radius: 14px;
+  padding: var(--hf-s-xl);
+  border-radius: var(--hf-r-lg);
   background: rgba(var(--bg-card-rgb), 0.3);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
 }
 .dim-grid {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--hf-s-md);
 }
 .dim-card {
-  padding: 16px;
-  border-radius: 10px;
+  padding: var(--hf-s-lg);
+  border-radius: var(--hf-r-md);
   background: var(--card-bg);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   transition: border-color 0.2s;
@@ -701,51 +701,51 @@ function sceneLabel(v: string): string {
 .dim-card-header {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin-bottom: 12px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-md);
 }
 .dim-icon {
-  font-size: 16px;
+  font-size: var(--hf-icon-sm);
   color: var(--accent);
   opacity: 0.6;
 }
 .dim-label {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-weight: 500;
   color: rgba(var(--text-primary-rgb), 0.8);
   flex: 1;
 }
 .dim-badge {
-  font-size: 10px;
-  padding: 2px 8px;
-  border-radius: 6px;
+  font-size: var(--hf-f-micro);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-xs);
   background: rgba(var(--accent-rgb), 0.1);
   color: rgba(var(--accent-rgb), 0.5);
 }
 .dim-body {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 .dim-row {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--hf-s-sm);
   flex-wrap: wrap;
 }
 .dim-opt-label {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-dim);
   min-width: 56px;
 }
 .dim-select {
-  padding: 4px 10px;
-  border-radius: 6px;
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  border-radius: var(--hf-r-xs);
   border: 1px solid rgba(var(--accent-rgb), 0.15);
   background: rgba(var(--bg-card-rgb), 0.5);
   color: var(--text-bright);
   font-family: inherit;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   outline: none;
   cursor: pointer;
 }
@@ -755,24 +755,24 @@ function sceneLabel(v: string): string {
 .dim-chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 .dim-chip {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   
-  padding: 3px 10px;
-  border-radius: 6px;
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-xs);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
   background: var(--card-bg);
   color: var(--text-low);
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   cursor: pointer;
   transition: all 0.15s;
   user-select: none;
 
-  min-height: 26px;
+  min-height: var(--hf-ctrl-mini);
 }
 .dim-chip:hover {
   border-color: rgba(var(--accent-rgb), 0.2);
@@ -786,14 +786,14 @@ function sceneLabel(v: string): string {
 .dim-toggles {
   display: flex;
   flex-wrap: wrap;
-  gap: 16px;
+  gap: var(--hf-s-lg);
 }
 .dim-toggle {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--hf-s-xs);
   cursor: pointer;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-medium);
 }
 .dim-toggle input[type="checkbox"] {
@@ -804,16 +804,16 @@ function sceneLabel(v: string): string {
 }
 .dim-theme-toggle {
   display: flex;
-  gap: 4px;
+  gap: var(--hf-s-xs);
 }
 .dim-theme-btn {
-  padding: 4px 14px;
-  border-radius: 6px;
+  padding: var(--hf-s-xs) var(--hf-s-md);
+  border-radius: var(--hf-r-xs);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
   background: transparent;
   color: var(--text-dim);
   font-family: inherit;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   cursor: pointer;
   transition: all 0.15s;
 }
@@ -832,7 +832,7 @@ function sceneLabel(v: string): string {
   height: 4px;
 }
 .dim-slider-val {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-dim);
   min-width: 40px;
   text-align: right;

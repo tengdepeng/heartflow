@@ -41,10 +41,10 @@ const emit = defineEmits<{ (e: 'click'): void }>()
   gap: var(--spacing-sm);
   padding: var(--spacing-sm) var(--spacing-lg);
   border: none;
-  border-radius: 999px;
+  border-radius: var(--hf-r-pill);
   background: linear-gradient(135deg, var(--accent), var(--amber-600));
   color: #1a1208;
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-weight: 600;
   cursor: pointer;
   box-shadow: var(--shadow-glow), 0 6px 20px rgba(0, 0, 0, 0.35);
@@ -59,7 +59,7 @@ const emit = defineEmits<{ (e: 'click'): void }>()
   box-shadow: 0 0 40px var(--accent-glow), 0 10px 28px rgba(0, 0, 0, 0.4);
 }
 .hf-fab__icon {
-  font-size: 18px;
+  font-size: var(--hf-f-lg);
   line-height: 1;
 }
 </style>

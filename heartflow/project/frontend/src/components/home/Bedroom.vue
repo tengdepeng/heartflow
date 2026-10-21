@@ -335,10 +335,10 @@ onMounted(() => {
   z-index: 1;
   max-width: 640px;
   margin: 0 auto;
-  padding: 48px 24px 100px;
+  padding: var(--hf-s-5xl) var(--hf-s-2xl) 100px;
   display: flex;
   flex-direction: column;
-  gap: 32px;
+  gap: var(--hf-s-3xl);
 }
 
 /* ---- 内部区块入场错位动画 ---- */
@@ -369,8 +369,8 @@ onMounted(() => {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  margin-bottom: 16px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-lg);
 }
 
 .orn-line {
@@ -386,22 +386,22 @@ onMounted(() => {
 }
 
 .orn-moon {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   color: rgba(240, 213, 176, 0.5);
   letter-spacing: 2px;
 }
 
 .bedroom-title {
-  font-size: 26px;
+  font-size: var(--hf-f-2xl);
   font-weight: 600;
   font-family: var(--font-heading-zh);
   letter-spacing: 3px;
   color: var(--text-primary);
-  margin: 0 0 8px;
+  margin: 0 0 var(--hf-s-sm);
 }
 
 .bedroom-subtitle {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: var(--text-low);
   margin: 0;
   letter-spacing: 1px;
@@ -409,18 +409,18 @@ onMounted(() => {
 
 /* ---- 通用面板标题 ---- */
 .panel-title {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-weight: 500;
   color: var(--text-dim);
-  margin: 0 0 14px;
+  margin: 0 0 var(--hf-s-md);
   letter-spacing: 1.5px;
   text-transform: uppercase;
 }
 
 /* ---- 睡眠数据面板 ---- */
 .sleep-panel {
-  padding: 20px;
-  border-radius: 16px;
+  padding: var(--hf-s-xl);
+  border-radius: var(--hf-r-lg);
   background: rgba(255, 255, 255, 0.02);
   border: 1px solid rgba(240, 213, 176, 0.06);
   backdrop-filter: blur(8px);
@@ -429,16 +429,16 @@ onMounted(() => {
 .sleep-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 
 .sleep-card {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2px;
-  padding: 16px 8px;
-  border-radius: 12px;
+  gap: var(--hf-s-xxs);
+  padding: var(--hf-s-lg) var(--hf-s-sm);
+  border-radius: var(--hf-r-md);
   background: rgba(0, 0, 0, 0.2);
   border: 1px solid rgba(240, 213, 176, 0.04);
   transition: all 0.3s ease;
@@ -450,50 +450,50 @@ onMounted(() => {
 }
 
 .sleep-value {
-  font-size: 24px;
+  font-size: var(--hf-f-2xl);
   font-weight: 500;
   color: var(--amber-100);
   line-height: 1.2;
 }
 
 .sleep-unit {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(240, 213, 176, 0.4);
   letter-spacing: 0.5px;
 }
 
 .sleep-label {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: var(--text-secondary);
-  margin-top: 4px;
+  margin-top: var(--hf-s-xs);
   letter-spacing: 0.5px;
 }
 
 /* 空态 */
 .sleep-empty {
-  padding: 20px 16px;
-  border-radius: 12px;
+  padding: var(--hf-s-xl) var(--hf-s-lg);
+  border-radius: var(--hf-r-md);
   background: rgba(0, 0, 0, 0.15);
   border: 1px dashed rgba(240, 213, 176, 0.12);
 }
 
 .sleep-empty p {
   margin: 0;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   line-height: 1.7;
   color: var(--text-secondary);
   letter-spacing: 0.3px;
 }
 
 .sleep-record-btn {
-  margin-top: 14px;
+  margin-top: var(--hf-s-md);
   width: 100%;
-  padding: 11px;
-  border-radius: 12px;
+  padding: var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   border: 1px solid rgba(240, 213, 176, 0.14);
   background: rgba(240, 213, 176, 0.04);
   color: var(--amber-100);
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   letter-spacing: 0.5px;
   cursor: pointer;
   font-family: inherit;
@@ -507,37 +507,37 @@ onMounted(() => {
 
 /* 记录表单 */
 .sleep-form {
-  margin-top: 14px;
-  padding: 16px;
-  border-radius: 12px;
+  margin-top: var(--hf-s-md);
+  padding: var(--hf-s-lg);
+  border-radius: var(--hf-r-md);
   background: rgba(0, 0, 0, 0.18);
   border: 1px solid rgba(240, 213, 176, 0.08);
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--hf-s-md);
 }
 
 .form-row {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--hf-s-md);
 }
 
 .form-label {
   flex: 0 0 84px;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-medium);
   letter-spacing: 0.3px;
 }
 
 .form-input {
   flex: 1;
-  padding: 8px 10px;
-  border-radius: 8px;
+  padding: var(--hf-s-sm) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(240, 213, 176, 0.12);
   background: rgba(0, 0, 0, 0.25);
   color: var(--text-primary);
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-family: inherit;
 }
 
@@ -552,13 +552,13 @@ onMounted(() => {
 }
 
 .sleep-submit {
-  margin-top: 4px;
-  padding: 10px;
-  border-radius: 10px;
+  margin-top: var(--hf-s-xs);
+  padding: var(--hf-s-sm);
+  border-radius: var(--hf-r-md);
   border: none;
   background: linear-gradient(135deg, var(--amber-100), #d8b486);
   color: #1a140d;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-weight: 600;
   letter-spacing: 0.5px;
   cursor: pointer;
@@ -577,8 +577,8 @@ onMounted(() => {
 
 .dream-card {
   position: relative;
-  padding: 20px 22px 16px;
-  border-radius: 16px;
+  padding: var(--hf-s-xl) var(--hf-s-xl) var(--hf-s-lg);
+  border-radius: var(--hf-r-lg);
   background: rgba(240, 213, 176, 0.03);
   border: 1px solid rgba(240, 213, 176, 0.08);
 }
@@ -587,16 +587,16 @@ onMounted(() => {
   position: absolute;
   top: 4px;
   left: 14px;
-  font-size: 28px;
+  font-size: var(--hf-f-3xl);
   line-height: 1;
   color: rgba(240, 213, 176, 0.45);
   font-family: var(--font-heading-zh);
 }
 
 .dream-text {
-  margin: 6px 0 8px;
-  padding-left: 22px;
-  font-size: 14px;
+  margin: var(--hf-s-xs) 0 var(--hf-s-sm);
+  padding-left: var(--hf-s-xl);
+  font-size: var(--hf-f-base);
   line-height: 1.8;
   color: rgba(240, 213, 176, 0.75);
   font-style: italic;
@@ -607,7 +607,7 @@ onMounted(() => {
 .dream-foot {
   display: block;
   text-align: right;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(240, 213, 176, 0.3);
   letter-spacing: 0.5px;
 }
@@ -616,18 +616,18 @@ onMounted(() => {
 .action-panel {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: var(--hf-s-lg);
 }
 
 /* 梦乡小筑入口 */
 .action-btn {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: var(--hf-s-md);
   width: 100%;
-  padding: 18px 20px;
+  padding: var(--hf-s-lg) var(--hf-s-xl);
   border: 1px solid rgba(240, 213, 176, 0.1);
-  border-radius: 16px;
+  border-radius: var(--hf-r-lg);
   background: linear-gradient(
     135deg,
     rgba(240, 213, 176, 0.06) 0%,
@@ -656,7 +656,7 @@ onMounted(() => {
 }
 
 .action-icon {
-  font-size: 28px;
+  font-size: var(--hf-icon-xl);
   line-height: 1;
   flex-shrink: 0;
 }
@@ -664,25 +664,25 @@ onMounted(() => {
 .action-info {
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: var(--hf-s-xxs);
   flex: 1;
 }
 
 .action-label {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-weight: 500;
   color: var(--amber-100);
   letter-spacing: 0.5px;
 }
 
 .action-desc {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
   letter-spacing: 0.3px;
 }
 
 .action-arrow {
-  font-size: 18px;
+  font-size: var(--hf-f-lg);
   color: rgba(240, 213, 176, 0.3);
   transition: all 0.3s ease;
   flex-shrink: 0;
@@ -695,8 +695,8 @@ onMounted(() => {
 
 /* 夜灯控制 */
 .nightlight-control {
-  padding: 18px 20px;
-  border-radius: 16px;
+  padding: var(--hf-s-lg) var(--hf-s-xl);
+  border-radius: var(--hf-r-lg);
   background: rgba(255, 255, 255, 0.02);
   border: 1px solid rgba(240, 213, 176, 0.06);
 }
@@ -704,24 +704,24 @@ onMounted(() => {
 .nightlight-header {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin-bottom: 14px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-md);
 }
 
 .nightlight-icon {
-  font-size: 20px;
+  font-size: var(--hf-icon-md);
   line-height: 1;
 }
 
 .nightlight-label {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: var(--text-primary);
   letter-spacing: 0.5px;
   flex: 1;
 }
 
 .nightlight-value {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-weight: 500;
   color: var(--amber-100);
   font-variant-numeric: tabular-nums;
@@ -731,9 +731,9 @@ onMounted(() => {
 .nightlight-slider-track {
   position: relative;
   height: 6px;
-  border-radius: 3px;
+  border-radius: var(--hf-r-hair);
   background: rgba(240, 213, 176, 0.08);
-  margin-bottom: 12px;
+  margin-bottom: var(--hf-s-md);
 }
 
 .slider-fill {
@@ -741,7 +741,7 @@ onMounted(() => {
   top: 0;
   left: 0;
   height: 100%;
-  border-radius: 3px;
+  border-radius: var(--hf-r-hair);
   background: linear-gradient(
     90deg,
     rgba(240, 213, 176, 0.3) 0%,
@@ -799,7 +799,7 @@ onMounted(() => {
 }
 
 .nightlight-temp {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--text-primary-rgb), 0.25);
   letter-spacing: 0.3px;
 }
@@ -814,8 +814,8 @@ onMounted(() => {
 
 /* ---- 导航面板 ---- */
 .navigation-panel {
-  padding: 20px;
-  border-radius: 16px;
+  padding: var(--hf-s-xl);
+  border-radius: var(--hf-r-lg);
   background: rgba(255, 255, 255, 0.02);
   border: 1px solid rgba(240, 213, 176, 0.06);
 }
@@ -823,16 +823,16 @@ onMounted(() => {
 .nav-buttons {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 
 .nav-btn {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
-  padding: 18px 12px;
-  border-radius: 14px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-lg) var(--hf-s-md);
+  border-radius: var(--hf-r-lg);
   border: 1px solid rgba(240, 213, 176, 0.08);
   background: rgba(0, 0, 0, 0.15);
   color: var(--text-primary);
@@ -853,12 +853,12 @@ onMounted(() => {
 }
 
 .nav-btn-icon {
-  font-size: 24px;
+  font-size: var(--hf-icon-lg);
   line-height: 1;
 }
 
 .nav-btn-label {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-medium);
   letter-spacing: 0.5px;
   transition: color 0.3s ease;
@@ -871,37 +871,37 @@ onMounted(() => {
 /* ---- 响应式 ---- */
 @media (max-width: 639px) {
   .bedroom-content {
-    padding: 32px 16px 80px;
-    gap: 24px;
+    padding: var(--hf-s-3xl) var(--hf-s-lg) 80px;
+    gap: var(--hf-s-2xl);
   }
 
   .bedroom-title {
-    font-size: 22px;
+    font-size: var(--hf-f-xl);
   }
 
   .sleep-grid {
     grid-template-columns: repeat(2, 1fr);
-    gap: 8px;
+    gap: var(--hf-s-sm);
   }
 
   .sleep-card {
-    padding: 14px 8px;
+    padding: var(--hf-s-md) var(--hf-s-sm);
   }
 
   .sleep-value {
-    font-size: 20px;
+    font-size: var(--hf-f-xl);
   }
 
   .action-btn {
-    padding: 14px 16px;
+    padding: var(--hf-s-md) var(--hf-s-lg);
   }
 
   .action-icon {
-    font-size: 24px;
+    font-size: var(--hf-icon-lg);
   }
 
   .nightlight-control {
-    padding: 14px 16px;
+    padding: var(--hf-s-md) var(--hf-s-lg);
   }
 
   .nav-buttons {
@@ -911,11 +911,11 @@ onMounted(() => {
   .nav-btn {
     flex-direction: row;
     justify-content: center;
-    padding: 14px 16px;
+    padding: var(--hf-s-md) var(--hf-s-lg);
   }
 
   .navigation-panel {
-    padding: 16px;
+    padding: var(--hf-s-lg);
   }
 }
 

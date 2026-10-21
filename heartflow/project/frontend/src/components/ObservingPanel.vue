@@ -114,9 +114,9 @@ onMounted(scoreToday)
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding: 18px;
-  border-radius: 18px;
+  gap: var(--hf-s-md);
+  padding: var(--hf-s-lg);
+  border-radius: var(--hf-r-lg);
   background: rgba(14, 16, 24, 0.42);
   border: 1px solid rgba(255, 255, 255, 0.06);
   backdrop-filter: blur(10px);
@@ -125,30 +125,30 @@ onMounted(scoreToday)
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 .ob-panel-title {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-weight: 600;
   letter-spacing: 1px;
   color: rgba(240, 242, 255, 0.92);
 }
 .ob-panel-sub {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   letter-spacing: 1px;
   color: var(--text-low);
 }
 .ob-block {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 12px;
-  border-radius: 12px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.05);
 }
 .ob-block-label {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   font-weight: 600;
   letter-spacing: 1px;
   color: var(--text-medium);
@@ -156,7 +156,7 @@ onMounted(scoreToday)
 .ob-score-row {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: var(--hf-s-md);
 }
 .ob-score-ring {
   width: 84px;
@@ -174,7 +174,7 @@ onMounted(scoreToday)
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 20px;
+  font-size: var(--hf-f-xl);
   font-weight: 600;
   color: rgba(240, 242, 255, 0.92);
 }
@@ -182,25 +182,25 @@ onMounted(scoreToday)
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--hf-s-xs);
 }
 .ob-rating {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-weight: 600;
 }
 .ob-tip {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   line-height: 1.5;
   color: var(--text-low);
 }
 .ob-btn {
   align-self: flex-start;
-  padding: 6px 12px;
-  border-radius: 8px;
+  padding: var(--hf-s-xs) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(255, 255, 255, 0.1);
   background: rgba(255, 255, 255, 0.05);
   color: rgba(240, 242, 255, 0.8);
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
 }
@@ -212,33 +212,33 @@ onMounted(scoreToday)
 .ob-factors {
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: var(--hf-s-xs);
 }
 .ob-factor {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .ob-factor-label {
   width: 36px;
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: var(--text-low);
   flex-shrink: 0;
 }
 .ob-factor-bar-wrap {
   flex: 1;
   height: 7px;
-  border-radius: 4px;
+  border-radius: var(--hf-r-xs);
   background: rgba(255, 255, 255, 0.05);
   overflow: hidden;
 }
 .ob-factor-bar {
   height: 100%;
-  border-radius: 4px;
+  border-radius: var(--hf-r-xs);
 }
 .ob-factor-val {
   width: 28px;
-  font-size: 9px;
+  font-size: var(--hf-f-micro);
   color: var(--text-medium);
   text-align: right;
 }
@@ -247,8 +247,8 @@ onMounted(scoreToday)
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  font-size: 12px;
+  gap: var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
   color: rgba(240, 242, 255, 0.8);
 }
 .ob-slider-row em {
@@ -266,10 +266,10 @@ onMounted(scoreToday)
 .ob-trend {
   display: flex;
   align-items: flex-end;
-  gap: 6px;
+  gap: var(--hf-s-xs);
   height: 72px;
-  padding: 6px;
-  border-radius: 8px;
+  padding: var(--hf-s-xs);
+  border-radius: var(--hf-r-sm);
   background: rgba(255, 255, 255, 0.03);
 }
 .ob-trend-col {
@@ -279,20 +279,20 @@ onMounted(scoreToday)
   flex-direction: column;
   align-items: center;
   justify-content: flex-end;
-  gap: 3px;
+  gap: var(--hf-s-xxs);
 }
 .ob-trend-bar {
   width: 100%;
-  border-radius: 3px 3px 0 0;
+  border-radius: var(--hf-r-hair) var(--hf-r-hair) 0 0;
   opacity: 0.8;
 }
 .ob-trend-day {
-  font-size: 8px;
+  font-size: var(--hf-f-micro);
   color: var(--text-low);
 }
 .ob-empty {
   margin: 0;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   line-height: 1.6;
   color: var(--text-low);
   text-align: center;

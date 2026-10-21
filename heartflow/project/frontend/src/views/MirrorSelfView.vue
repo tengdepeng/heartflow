@@ -160,7 +160,7 @@ onMounted(() => {
   flex-direction: column;
   align-items: center;
   justify-content: flex-start;
-  gap: 28px;
+  gap: var(--hf-s-2xl);
   position: relative;
   overflow: hidden;
 }
@@ -209,12 +209,12 @@ onMounted(() => {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 18px;
-  margin-top: 12px;
+  gap: var(--hf-s-lg);
+  margin-top: var(--hf-s-md);
 }
 .msr-hint {
   margin: 0;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   letter-spacing: 0.5px;
   color: var(--text-low);
   text-align: center;
@@ -222,8 +222,8 @@ onMounted(() => {
 
 /* 通用小节标题 */
 .msr-section-title {
-  margin: 0 0 14px;
-  font-size: 13px;
+  margin: 0 0 var(--hf-s-md);
+  font-size: var(--hf-f-sm);
   font-weight: 600;
   letter-spacing: 2px;
   color: var(--text-medium);
@@ -232,8 +232,8 @@ onMounted(() => {
 
 /* ========== 跨房间共鸣态势 ========== */
 .msr-climate {
-  padding: 18px 18px 20px;
-  border-radius: 18px;
+  padding: var(--hf-s-lg) var(--hf-s-lg) var(--hf-s-xl);
+  border-radius: var(--hf-r-lg);
   background: rgba(14, 16, 24, 0.42);
   border: 1px solid rgba(255, 255, 255, 0.06);
   backdrop-filter: blur(10px);
@@ -244,34 +244,34 @@ onMounted(() => {
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .msr-climate-item {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding: 8px 12px;
-  border-radius: 12px;
+  gap: var(--hf-s-md);
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.05);
 }
 .msr-climate-room {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-weight: 500;
   color: rgba(var(--accent-rgb), 0.7);
   flex-shrink: 0;
 }
 .msr-climate-signal {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(240, 242, 255, 0.7);
   text-align: right;
 }
 
 /* ========== 近期反思 ========== */
 .msr-reflections {
-  padding: 18px 18px 20px;
-  border-radius: 18px;
+  padding: var(--hf-s-lg) var(--hf-s-lg) var(--hf-s-xl);
+  border-radius: var(--hf-r-lg);
   background: rgba(14, 16, 24, 0.42);
   border: 1px solid rgba(255, 255, 255, 0.06);
   backdrop-filter: blur(10px);
@@ -282,21 +282,21 @@ onMounted(() => {
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 .msr-reflect-item {
-  padding: 10px 12px;
-  border-radius: 12px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.05);
 }
 .msr-reflect-role {
   display: inline-block;
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   letter-spacing: 1px;
-  padding: 2px 8px;
-  border-radius: 10px;
-  margin-bottom: 6px;
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-md);
+  margin-bottom: var(--hf-s-xs);
 }
 .msr-reflect-role.mirror {
   color: rgba(196, 160, 184, 0.85);
@@ -308,7 +308,7 @@ onMounted(() => {
 }
 .msr-reflect-text {
   margin: 0;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   line-height: 1.6;
   color: rgba(240, 242, 255, 0.82);
   word-break: break-word;
@@ -319,8 +319,8 @@ onMounted(() => {
 }
 .msr-reflect-time {
   display: block;
-  margin-top: 6px;
-  font-size: 10px;
+  margin-top: var(--hf-s-xs);
+  font-size: var(--hf-f-micro);
   color: var(--text-low);
   text-align: right;
 }
@@ -328,11 +328,11 @@ onMounted(() => {
 /* 移动端：收窄 padding，避免溢出 */
 @media (max-width: 640px) {
   .mirror-self-room {
-    gap: 20px;
+    gap: var(--hf-s-xl);
   }
   .msr-climate,
   .msr-reflections {
-    padding: 16px 14px 18px;
+    padding: var(--hf-s-lg) var(--hf-s-md) var(--hf-s-lg);
   }
 }
 </style>

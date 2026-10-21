@@ -158,9 +158,9 @@ function shortDate(iso: string): string {
 .rap-panel {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding: 16px;
-  border-radius: 14px;
+  gap: var(--hf-s-md);
+  padding: var(--hf-s-lg);
+  border-radius: var(--hf-r-lg);
   background: linear-gradient(160deg, rgba(138, 154, 122, 0.08), rgba(232, 192, 96, 0.04));
   border: 1px solid rgba(138, 154, 122, 0.22);
 }
@@ -169,19 +169,19 @@ function shortDate(iso: string): string {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 
 .rap-title {
-  font-size: 15px;
+  font-size: var(--hf-f-base);
   font-weight: 600;
   color: #d8dcd0;
 }
 
 .rap-badge {
-  font-size: 12px;
-  padding: 3px 10px;
-  border-radius: 999px;
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
   background: rgba(232, 192, 96, 0.16);
   color: #e8c060;
   border: 1px solid rgba(232, 192, 96, 0.3);
@@ -197,12 +197,12 @@ function shortDate(iso: string): string {
 .rap-block {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 
 .rap-block-title {
   margin: 0;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-weight: 600;
   color: #c8ccb8;
 }
@@ -210,44 +210,44 @@ function shortDate(iso: string): string {
 .rap-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .rap-cell {
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  padding: 8px 6px;
-  border-radius: 10px;
+  gap: var(--hf-s-xxs);
+  padding: var(--hf-s-sm) var(--hf-s-xs);
+  border-radius: var(--hf-r-md);
   background: rgba(138, 154, 122, 0.07);
   text-align: center;
 }
 
 .rap-cell b {
-  font-size: 16px;
+  font-size: var(--hf-f-md);
   color: #e8c060;
 }
 
 .rap-cell span {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: #9aa090;
 }
 
 .rap-activities {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .rap-activity-row {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .rap-activity-label {
   flex: 0 0 96px;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: #c8ccb8;
   white-space: nowrap;
   overflow: hidden;
@@ -257,27 +257,27 @@ function shortDate(iso: string): string {
 .rap-activity-bar {
   flex: 1;
   height: 6px;
-  border-radius: 999px;
+  border-radius: var(--hf-r-pill);
   background: rgba(138, 154, 122, 0.14);
   overflow: hidden;
 }
 
 .rap-activity-fill {
   height: 100%;
-  border-radius: 999px;
+  border-radius: var(--hf-r-pill);
   background: linear-gradient(90deg, #8a9a7a, #e8c060);
 }
 
 .rap-activity-val {
   flex: 0 0 74px;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: #9aa090;
   text-align: right;
 }
 
 .rap-health {
   display: flex;
-  gap: 14px;
+  gap: var(--hf-s-md);
   align-items: center;
 }
 
@@ -286,19 +286,19 @@ function shortDate(iso: string): string {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2px;
-  padding: 10px 6px;
-  border-radius: 12px;
+  gap: var(--hf-s-xxs);
+  padding: var(--hf-s-sm) var(--hf-s-xs);
+  border-radius: var(--hf-r-md);
   background: rgba(232, 192, 96, 0.1);
 }
 
 .rap-health-score b {
-  font-size: 24px;
+  font-size: var(--hf-f-2xl);
   color: #e8c060;
 }
 
 .rap-health-score span {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: #9aa090;
 }
 
@@ -306,25 +306,25 @@ function shortDate(iso: string): string {
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .rap-health-row {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .rap-health-label {
   flex: 0 0 28px;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: #9aa090;
 }
 
 .rap-health-bar {
   flex: 1;
   height: 6px;
-  border-radius: 999px;
+  border-radius: var(--hf-r-pill);
   background: rgba(138, 154, 122, 0.14);
   overflow: hidden;
 }
@@ -332,13 +332,13 @@ function shortDate(iso: string): string {
 .rap-health-bar i {
   display: block;
   height: 100%;
-  border-radius: 999px;
+  border-radius: var(--hf-r-pill);
   background: linear-gradient(90deg, #8a9a7a, #e8c060);
 }
 
 .rap-health-val {
   flex: 0 0 28px;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: #c8ccb8;
   text-align: right;
 }
@@ -349,14 +349,14 @@ function shortDate(iso: string): string {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .rap-insight {
   display: flex;
-  gap: 8px;
+  gap: var(--hf-s-sm);
   align-items: flex-start;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   line-height: 1.6;
   color: #b8bca8;
 }

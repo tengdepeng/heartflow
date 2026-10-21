@@ -78,7 +78,7 @@ function onRemove(layer: FloatingLayerState) {
   backdrop-filter: blur(18px) saturate(140%);
   -webkit-backdrop-filter: blur(18px) saturate(140%);
   border: 1px solid rgba(212, 175, 116, 0.4);
-  border-radius: 16px;
+  border-radius: var(--hf-r-lg);
   box-shadow:
     0 14px 44px rgba(0, 0, 0, 0.38),
     0 0 0 1px rgba(212, 175, 116, 0.12) inset;
@@ -102,14 +102,14 @@ function onRemove(layer: FloatingLayerState) {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  padding: 10px 12px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-sm) var(--hf-s-md);
   border-bottom: 1px solid rgba(212, 175, 116, 0.18);
   background: linear-gradient(180deg, rgba(212, 175, 116, 0.1), transparent);
 }
 
 .fl-title {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-weight: 600;
   letter-spacing: 0.02em;
   color: var(--accent, #d4a574);
@@ -120,7 +120,7 @@ function onRemove(layer: FloatingLayerState) {
 
 .fl-actions {
   display: flex;
-  gap: 4px;
+  gap: var(--hf-s-xs);
   flex: none;
 }
 
@@ -130,10 +130,10 @@ function onRemove(layer: FloatingLayerState) {
   display: grid;
   place-items: center;
   border: 1px solid transparent;
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   background: transparent;
   color: #cbbfa9;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   cursor: pointer;
   transition: background 0.16s ease, color 0.16s ease;
 }
@@ -147,8 +147,8 @@ function onRemove(layer: FloatingLayerState) {
 }
 
 .fl-body {
-  padding: 14px 16px;
-  font-size: 13px;
+  padding: var(--hf-s-md) var(--hf-s-lg);
+  font-size: var(--hf-f-sm);
   line-height: 1.6;
   min-height: 48px;
 }

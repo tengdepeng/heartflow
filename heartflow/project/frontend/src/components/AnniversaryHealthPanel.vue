@@ -219,9 +219,9 @@ onMounted(() => {
 .ahp-panel {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding: 16px;
-  border-radius: 14px;
+  gap: var(--hf-s-md);
+  padding: var(--hf-s-lg);
+  border-radius: var(--hf-r-lg);
   background: linear-gradient(160deg, rgba(240, 192, 64, 0.07), rgba(138, 154, 122, 0.04));
   border: 1px solid rgba(240, 192, 64, 0.18);
 }
@@ -230,29 +230,29 @@ onMounted(() => {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 
 .ahp-title {
-  font-size: 15px;
+  font-size: var(--hf-f-base);
   font-weight: 600;
   color: #e8e0d4;
 }
 
 .ahp-sub {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: #a89e90;
 }
 
 .ahp-block {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 
 .ahp-block-title {
   margin: 0;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-weight: 600;
   color: #d8ccb8;
 }
@@ -260,43 +260,43 @@ onMounted(() => {
 .ahp-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .ahp-cell {
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  padding: 8px 6px;
-  border-radius: 10px;
+  gap: var(--hf-s-xxs);
+  padding: var(--hf-s-sm) var(--hf-s-xs);
+  border-radius: var(--hf-r-md);
   background: rgba(240, 192, 64, 0.07);
   text-align: center;
 }
 
 .ahp-cell b {
-  font-size: 16px;
+  font-size: var(--hf-f-md);
   color: #e8c060;
 }
 
 .ahp-cell span {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: #a89e90;
 }
 
 .ahp-form {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .ahp-select,
 .ahp-input {
-  padding: 6px 10px;
-  border-radius: 8px;
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(240, 192, 64, 0.25);
   background: rgba(240, 192, 64, 0.08);
   color: #e8e0d4;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   outline: none;
   width: 100%;
 }
@@ -309,13 +309,13 @@ onMounted(() => {
 .ahp-type-picker {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 
 .ahp-type-btn {
-  font-size: 12px;
-  padding: 4px 10px;
-  border-radius: 999px;
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
   border: 1px solid rgba(240, 192, 64, 0.25);
   background: rgba(240, 192, 64, 0.08);
   color: #a89e90;
@@ -331,43 +331,43 @@ onMounted(() => {
 .ahp-form-row {
   display: flex;
   align-items: center;
-  gap: 16px;
-  font-size: 12px;
+  gap: var(--hf-s-lg);
+  font-size: var(--hf-f-xs);
   color: #a89e90;
 }
 
 .ahp-check {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--hf-s-xs);
   cursor: pointer;
 }
 
 .ahp-remind {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: var(--hf-s-xs);
 }
 
 .ahp-num {
   width: 48px;
-  padding: 3px 6px;
-  border-radius: 6px;
+  padding: var(--hf-s-xxs) var(--hf-s-xs);
+  border-radius: var(--hf-r-xs);
   border: 1px solid rgba(240, 192, 64, 0.25);
   background: rgba(240, 192, 64, 0.08);
   color: #e8e0d4;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   outline: none;
 }
 
 .ahp-save {
   align-self: flex-start;
-  padding: 6px 14px;
-  border-radius: 8px;
+  padding: var(--hf-s-xs) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(232, 192, 96, 0.4);
   background: rgba(232, 192, 96, 0.16);
   color: #e8c060;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   cursor: pointer;
 }
 
@@ -379,48 +379,48 @@ onMounted(() => {
 .ahp-ann {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px 10px;
-  border-radius: 10px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-sm) var(--hf-s-sm);
+  border-radius: var(--hf-r-md);
   background: rgba(240, 192, 64, 0.06);
   flex-wrap: wrap;
 }
 
 .ahp-ann-icon {
-  font-size: 14px;
+  font-size: var(--hf-icon-micro);
 }
 
 .ahp-ann-title {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-weight: 500;
   color: #e8e0d4;
 }
 
 .ahp-ann-person {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: #a89e90;
 }
 
 .ahp-ann-date {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: #a89e90;
   margin-left: auto;
 }
 
 .ahp-ann-days {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: #e8c060;
 }
 
 .ahp-ann-remind {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: #c46a5a;
 }
 
 .ahp-ann-recur {
-  font-size: 10px;
-  padding: 2px 8px;
-  border-radius: 999px;
+  font-size: var(--hf-f-micro);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
   border: 1px solid rgba(138, 154, 122, 0.3);
   background: rgba(138, 154, 122, 0.1);
   color: #8a9a7a;
@@ -433,11 +433,11 @@ onMounted(() => {
   
   width: 22px;
   height: 22px;
-  border-radius: 6px;
+  border-radius: var(--hf-r-xs);
   border: 1px solid rgba(196, 106, 90, 0.3);
   background: rgba(196, 106, 90, 0.1);
   color: #c46a5a;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   cursor: pointer;
 
   min-height: 24px;
@@ -446,7 +446,7 @@ onMounted(() => {
 
 .ahp-empty {
   margin: 0;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   line-height: 1.6;
   color: #a89e90;
 }
@@ -454,47 +454,47 @@ onMounted(() => {
 .ahp-health {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  padding: 10px;
-  border-radius: 10px;
+  gap: var(--hf-s-xs);
+  padding: var(--hf-s-sm);
+  border-radius: var(--hf-r-md);
   background: rgba(240, 192, 64, 0.06);
 }
 
 .ahp-health-head {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .ahp-health-name {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-weight: 600;
   color: #e8e0d4;
 }
 
 .ahp-health-score {
-  font-size: 16px;
+  font-size: var(--hf-f-md);
   font-weight: 600;
 }
 
 .ahp-health-level {
-  font-size: 11px;
-  padding: 2px 8px;
-  border-radius: 999px;
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
   border: 1px solid transparent;
 }
 
 .ahp-health-meta {
   display: flex;
-  gap: 12px;
-  font-size: 11px;
+  gap: var(--hf-s-md);
+  font-size: var(--hf-f-xs);
   color: #a89e90;
 }
 
 .ahp-health-sug {
   margin: 0;
-  padding-left: 16px;
-  font-size: 12px;
+  padding-left: var(--hf-s-lg);
+  font-size: var(--hf-f-xs);
   line-height: 1.7;
   color: #c8bca8;
 }

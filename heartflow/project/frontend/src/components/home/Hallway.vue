@@ -87,7 +87,7 @@ const emit = defineEmits<{
   position: relative;
   min-height: 100%;
   min-height: 100dvh;
-  padding: 48px 32px 60px;
+  padding: var(--hf-s-5xl) var(--hf-s-3xl) var(--hf-s-6xl);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -160,15 +160,15 @@ const emit = defineEmits<{
   position: relative;
   z-index: 1;
   text-align: center;
-  margin-bottom: 40px;
+  margin-bottom: var(--hf-s-4xl);
 }
 
 .header-ornament {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  margin-bottom: 16px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-lg);
 }
 
 .orn-line {
@@ -184,7 +184,7 @@ const emit = defineEmits<{
 }
 
 .orn-lamp {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--amber-50);
   opacity: 0.5;
   animation: lamp-flicker 3s ease-in-out infinite;
@@ -198,16 +198,16 @@ const emit = defineEmits<{
 }
 
 .hallway-title {
-  font-size: 28px;
+  font-size: var(--hf-f-3xl);
   font-weight: 600;
   font-family: var(--font-heading-zh);
   letter-spacing: 4px;
   color: var(--text-high);
-  margin: 0 0 8px;
+  margin: 0 0 var(--hf-s-sm);
 }
 
 .hallway-subtitle {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: var(--text-secondary);
   margin: 0;
   letter-spacing: 1.5px;
@@ -219,10 +219,10 @@ const emit = defineEmits<{
   z-index: 1;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
+  gap: var(--hf-s-2xl);
   max-width: 720px;
   width: 100%;
-  padding: 0 12px;
+  padding: 0 var(--hf-s-md);
 }
 
 .corridor-runner {
@@ -248,11 +248,11 @@ const emit = defineEmits<{
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
+  gap: var(--hf-s-sm);
   cursor: pointer;
   transition: all 0.35s ease;
-  padding: 20px 12px 16px;
-  border-radius: 18px;
+  padding: var(--hf-s-xl) var(--hf-s-md) var(--hf-s-lg);
+  border-radius: var(--hf-r-lg);
   background: var(--card-bg);
   border: 1px solid rgba(var(--accent-rgb), 0.06);
   position: relative;
@@ -305,13 +305,13 @@ const emit = defineEmits<{
   position: relative;
   width: 48px;
   height: 64px;
-  margin-bottom: 4px;
+  margin-bottom: var(--hf-s-xs);
 }
 
 .door-panel {
   width: 100%;
   height: 100%;
-  border-radius: 6px;
+  border-radius: var(--hf-r-xs);
   background: linear-gradient(
     180deg,
     rgba(60, 52, 44, 0.8) 0%,
@@ -359,7 +359,7 @@ const emit = defineEmits<{
   transform: translateY(-50%);
   width: 4px;
   height: 14px;
-  border-radius: 2px;
+  border-radius: var(--hf-r-hair);
   background: rgba(var(--accent-rgb), 0.25);
   transition: background 0.3s ease;
 }
@@ -372,7 +372,7 @@ const emit = defineEmits<{
 .door-glow {
   position: absolute;
   inset: -1px;
-  border-radius: 7px;
+  border-radius: var(--hf-r-sm);
   opacity: 0;
   transition: opacity 0.5s ease;
   background: rgba(252, 228, 179, 0.04);
@@ -417,7 +417,7 @@ const emit = defineEmits<{
 }
 
 .door-icon {
-  font-size: 22px;
+  font-size: var(--hf-icon-md);
   line-height: 1;
   transition: transform 0.3s ease;
 }
@@ -428,7 +428,7 @@ const emit = defineEmits<{
 
 /* ---- 房间名称 ---- */
 .door-label {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-weight: 500;
   color: var(--text-secondary);
   letter-spacing: 0.5px;
@@ -448,11 +448,11 @@ const emit = defineEmits<{
   position: absolute;
   top: 8px;
   right: 8px;
-  font-size: 9px;
+  font-size: var(--hf-f-micro);
   font-weight: 500;
   color: var(--amber-50);
-  padding: 2px 8px;
-  border-radius: 8px;
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
   background: rgba(252, 228, 179, 0.1);
   border: 1px solid rgba(252, 228, 179, 0.12);
   letter-spacing: 0.5px;
@@ -471,12 +471,12 @@ const emit = defineEmits<{
   right: 6px;
   min-width: 18px;
   height: 18px;
-  padding: 0 5px;
-  border-radius: 999px;
+  padding: 0 var(--hf-s-xs);
+  border-radius: var(--hf-r-pill);
   background: rgba(252, 228, 179, 0.16);
   border: 1px solid rgba(252, 228, 179, 0.22);
   color: var(--amber-50);
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   font-weight: 700;
   line-height: 16px;
   text-align: center;
@@ -487,15 +487,15 @@ const emit = defineEmits<{
 .hallway-footer {
   position: relative;
   z-index: 1;
-  margin-top: 48px;
+  margin-top: var(--hf-s-5xl);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 14px;
+  gap: var(--hf-s-md);
 }
 
 .footer-hint {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-faint);
   letter-spacing: 2px;
 }
@@ -514,18 +514,18 @@ const emit = defineEmits<{
 /* ---- 响应式 ---- */
 @media (max-width: 768px) {
   .hallway {
-    padding: 36px 20px 100px;
+    padding: var(--hf-s-3xl) var(--hf-s-xl) 100px;
   }
 
   .hallway-corridor {
     grid-template-columns: repeat(3, 1fr);
-    gap: 16px;
+    gap: var(--hf-s-lg);
     max-width: 540px;
   }
 
   .room-door {
-    padding: 16px 8px 12px;
-    border-radius: 14px;
+    padding: var(--hf-s-lg) var(--hf-s-sm) var(--hf-s-md);
+    border-radius: var(--hf-r-lg);
   }
 
   .door-frame {
@@ -551,40 +551,40 @@ const emit = defineEmits<{
   }
 
   .door-icon {
-    font-size: 18px;
+    font-size: var(--hf-icon-sm);
   }
 
   .door-label {
-    font-size: 12px;
+    font-size: var(--hf-f-xs);
   }
 
   .hallway-title {
-    font-size: 24px;
+    font-size: var(--hf-f-2xl);
   }
 
   .hallway-header {
-    margin-bottom: 32px;
+    margin-bottom: var(--hf-s-3xl);
   }
 
   .hallway-footer {
-    margin-top: 36px;
+    margin-top: var(--hf-s-3xl);
   }
 }
 
 @media (max-width: 480px) {
   .hallway {
-    padding: 24px 12px 96px;
+    padding: var(--hf-s-2xl) var(--hf-s-md) 96px;
   }
 
   .hallway-corridor {
     grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
+    gap: var(--hf-s-sm);
   }
 
   .room-door {
-    padding: 12px 6px 10px;
-    border-radius: 12px;
-    gap: 8px;
+    padding: var(--hf-s-md) var(--hf-s-xs) var(--hf-s-sm);
+    border-radius: var(--hf-r-md);
+    gap: var(--hf-s-sm);
   }
 
   .door-frame {
@@ -610,27 +610,27 @@ const emit = defineEmits<{
   }
 
   .door-icon {
-    font-size: 16px;
+    font-size: var(--hf-icon-sm);
   }
 
   .door-label {
-    font-size: 10px;
+    font-size: var(--hf-f-micro);
   }
 
   .door-current-badge {
-    font-size: 8px;
-    padding: 1px 6px;
+    font-size: var(--hf-f-micro);
+    padding: var(--hf-s-xxs) var(--hf-s-xs);
     top: 4px;
     right: 4px;
   }
 
   .hallway-title {
-    font-size: 20px;
+    font-size: var(--hf-f-xl);
     letter-spacing: 3px;
   }
 
   .hallway-subtitle {
-    font-size: 11px;
+    font-size: var(--hf-f-xs);
   }
 
   .orn-line {
@@ -638,15 +638,15 @@ const emit = defineEmits<{
   }
 
   .hallway-header {
-    margin-bottom: 24px;
+    margin-bottom: var(--hf-s-2xl);
   }
 
   .hallway-footer {
-    margin-top: 28px;
+    margin-top: var(--hf-s-2xl);
   }
 
   .footer-hint {
-    font-size: 11px;
+    font-size: var(--hf-f-xs);
   }
 }
 </style>

@@ -232,9 +232,9 @@ function toggle() {
 .nav-item {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--hf-s-sm);
   padding: var(--nav-item-py, 9px) clamp(10px, 1vw, 14px);
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   font-size: var(--nav-item-font, 13px);
   color: var(--text-secondary);
   /* 触感过渡：背景/颜色柔、阴影缓、位移用 premium 缓动 */
@@ -253,7 +253,7 @@ function toggle() {
   transform: translateY(-50%);
   width: 3px;
   height: 0;
-  border-radius: 0 2px 2px 0;
+  border-radius: 0 var(--hf-r-hair) var(--hf-r-hair) 0;
   background: var(--accent);
   transition: height 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
   opacity: 0;
@@ -304,15 +304,15 @@ function toggle() {
   display: flex;
   align-items: center;
   justify-content: center;
-  margin: 0 2px 0 -2px;
+  margin: 0 var(--hf-s-xxs) 0 -2px;
   padding: 0;
   border: none;
   background: transparent;
   color: var(--text-secondary);
   opacity: 0.4;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   line-height: 1;
-  border-radius: 6px;
+  border-radius: var(--hf-r-xs);
   cursor: grab;
   touch-action: none;
   transition: opacity var(--transition), color var(--transition), background var(--transition);
@@ -348,7 +348,7 @@ function toggle() {
    若不给最小高度/虚线提示，用户会以为是渲染故障；若不给高度，则落点不可命中。 */
 .nav-item.is-empty-group {
   min-height: 34px;
-  margin: 2px 0;
+  margin: var(--hf-s-xxs) 0;
   border: 1px dashed rgba(var(--accent-rgb), 0.18);
   background: transparent;
   opacity: 0.6;
@@ -361,13 +361,13 @@ function toggle() {
 .nav-empty-hint {
   margin-left: auto;
   flex: 0 0 auto;
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   letter-spacing: 0.4px;
   color: var(--text-secondary);
   opacity: 0.65;
   white-space: nowrap;
-  padding: 1px 6px;
-  border-radius: 999px;
+  padding: var(--hf-s-xxs) var(--hf-s-xs);
+  border-radius: var(--hf-r-pill);
   border: 1px dashed rgba(var(--accent-rgb), 0.25);
 }
 /* 空分组被拖拽悬停时，明确给出「可放下」的落点反馈 */
@@ -406,7 +406,7 @@ function toggle() {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  border-radius: 4px;
+  border-radius: var(--hf-r-xs);
 }
 
 .nav-item.active .nav-icon {
@@ -426,10 +426,10 @@ function toggle() {
 
 .nav-pill {
   margin-left: auto;
-  padding: 2px 7px;
-  border-radius: 999px;
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
   border: 1px solid rgba(255, 255, 255, 0.06);
-  font-size: 9px;
+  font-size: var(--hf-f-micro);
   color: rgba(255, 255, 255, 0.5);
   letter-spacing: 0.5px;
   white-space: nowrap;
@@ -452,11 +452,11 @@ function toggle() {
 }
 
 .constitution-foundation-seal {
-  font-size: 9px;
+  font-size: var(--hf-f-micro);
   letter-spacing: 1px;
   color: var(--accent);
   opacity: 0.3;
-  margin-left: 2px;
+  margin-left: var(--hf-s-xxs);
   font-weight: 400;
   white-space: nowrap;
 }
@@ -470,7 +470,7 @@ function toggle() {
   border: none;
   background: transparent;
   color: var(--text-secondary);
-  font-size: 9px;
+  font-size: var(--hf-f-micro);
   line-height: 1;
   cursor: pointer;
   opacity: 0.5;
@@ -500,7 +500,7 @@ function toggle() {
   flex: 1 1 auto;
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--hf-s-sm);
   min-width: 0;
   color: inherit;
   text-decoration: none;
@@ -508,11 +508,11 @@ function toggle() {
 
 .nav-child-count {
   margin-left: auto;
-  font-size: 9px;
+  font-size: var(--hf-f-micro);
   opacity: 0.6;
   color: var(--text-secondary);
-  padding: 1px 6px;
-  border-radius: 999px;
+  padding: var(--hf-s-xxs) var(--hf-s-xs);
+  border-radius: var(--hf-r-pill);
   border: 1px solid rgba(255, 255, 255, 0.06);
   flex-shrink: 0;
 }

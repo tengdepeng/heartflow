@@ -45,12 +45,12 @@ function toggle() {
 .hf-toggle {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--hf-s-sm);
   padding: 0;
   border: none;
   background: transparent;
   font-family: var(--font-body-zh);
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-weight: 600;
   color: var(--text-medium);
   cursor: pointer;
@@ -68,7 +68,7 @@ function toggle() {
   flex: none;
   width: 44px;
   height: 24px;
-  border-radius: 999px;
+  border-radius: var(--hf-r-pill);
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid var(--border-color);
   transition:
@@ -100,7 +100,7 @@ function toggle() {
 
 .hf-toggle:focus-visible {
   outline: none;
-  border-radius: 999px;
+  border-radius: var(--hf-r-pill);
   box-shadow:
     0 0 0 2px var(--bg-primary),
     0 0 0 4px rgba(var(--accent-rgb), 0.6);

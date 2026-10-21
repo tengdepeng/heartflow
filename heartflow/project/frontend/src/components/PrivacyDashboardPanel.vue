@@ -273,8 +273,8 @@ function threatLabel(l: string): string {
   background: var(--bg-card, rgba(22, 19, 16, 0.72));
   border: 1px solid var(--border-light, rgba(212, 165, 116, 0.08));
   border-radius: var(--radius-lg, 16px);
-  padding: 18px 20px;
-  margin-bottom: 16px;
+  padding: var(--hf-s-lg) var(--hf-s-xl);
+  margin-bottom: var(--hf-s-lg);
   box-shadow: var(--shadow, 0 4px 24px rgba(0, 0, 0, 0.4));
 }
 
@@ -282,21 +282,21 @@ function threatLabel(l: string): string {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 14px;
+  gap: var(--hf-s-md);
+  margin-bottom: var(--hf-s-md);
 }
 
 .pdp-title {
   font-family: var(--font-serif, Georgia, 'Songti SC', serif);
-  font-size: 17px;
+  font-size: var(--hf-f-md);
   font-weight: 600;
   color: var(--text-primary, #e8e0d8);
 }
 
 .pdp-badge {
-  font-size: 12px;
-  padding: 3px 10px;
-  border-radius: 999px;
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
   border: 1px solid transparent;
   white-space: nowrap;
 }
@@ -327,26 +327,26 @@ function threatLabel(l: string): string {
 
 .pdp-empty {
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   line-height: 1.7;
 }
 
 .pdp-block {
-  margin-top: 16px;
-  padding-top: 14px;
+  margin-top: var(--hf-s-lg);
+  padding-top: var(--hf-s-md);
   border-top: 1px solid var(--border-light, rgba(212, 165, 116, 0.08));
 }
 
 .pdp-block-title {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-weight: 600;
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
-  margin-bottom: 10px;
+  margin-bottom: var(--hf-s-sm);
 }
 
 .pdp-hint {
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   line-height: 1.6;
 }
 
@@ -354,25 +354,25 @@ function threatLabel(l: string): string {
 .pdp-score-row {
   display: flex;
   align-items: center;
-  gap: 16px;
-  margin-bottom: 12px;
+  gap: var(--hf-s-lg);
+  margin-bottom: var(--hf-s-md);
 }
 
 .pdp-score-big {
   display: flex;
   align-items: baseline;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 
 .pdp-score-num {
-  font-size: 40px;
+  font-size: var(--hf-f-6xl);
   font-weight: 700;
   color: #f0c040;
   line-height: 1;
 }
 
 .pdp-score-grade {
-  font-size: 18px;
+  font-size: var(--hf-f-lg);
   font-weight: 700;
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
 }
@@ -380,35 +380,35 @@ function threatLabel(l: string): string {
 .pdp-score-meta {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  font-size: 12px;
+  gap: var(--hf-s-xs);
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
 }
 
 .pdp-dims {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .pdp-dim-head {
   display: flex;
   justify-content: space-between;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
-  margin-bottom: 3px;
+  margin-bottom: var(--hf-s-xxs);
 }
 
 .pdp-dim-bar {
   height: 6px;
-  border-radius: 3px;
+  border-radius: var(--hf-r-hair);
   background: rgba(154, 143, 128, 0.15);
   overflow: hidden;
 }
 
 .pdp-dim-fill {
   height: 100%;
-  border-radius: 3px;
+  border-radius: var(--hf-r-hair);
   background: linear-gradient(90deg, #8a9a7a, #f0c040);
 }
 
@@ -416,28 +416,28 @@ function threatLabel(l: string): string {
 .pdp-stats {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
-  margin-bottom: 12px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-md);
 }
 
 .pdp-stat {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2px;
-  padding: 10px 4px;
-  border-radius: 10px;
+  gap: var(--hf-s-xxs);
+  padding: var(--hf-s-sm) var(--hf-s-xs);
+  border-radius: var(--hf-r-md);
   background: rgba(154, 143, 128, 0.08);
 }
 
 .pdp-stat-num {
-  font-size: 20px;
+  font-size: var(--hf-f-xl);
   font-weight: 700;
   color: var(--text-primary, #e8e0d8);
 }
 
 .pdp-stat-label {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
 }
 
@@ -445,22 +445,22 @@ function threatLabel(l: string): string {
 .pdp-exposures {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 
 .pdp-exposure {
   display: grid;
   grid-template-columns: 22px 1fr auto auto 72px 26px;
   align-items: center;
-  gap: 8px;
-  padding: 7px 8px;
-  border-radius: 8px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-sm) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
   background: rgba(154, 143, 128, 0.06);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
 }
 
 .pdp-exposure-icon {
-  font-size: 14px;
+  font-size: var(--hf-icon-micro);
 }
 
 .pdp-exposure-label {
@@ -472,13 +472,13 @@ function threatLabel(l: string): string {
 
 .pdp-exposure-sens {
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
 }
 
 .pdp-exposure-status {
-  font-size: 11px;
-  padding: 1px 6px;
-  border-radius: 999px;
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xxs) var(--hf-s-xs);
+  border-radius: var(--hf-r-pill);
 }
 
 .pdp-status--safe {
@@ -504,20 +504,20 @@ function threatLabel(l: string): string {
 
 .pdp-exposure-risk {
   height: 5px;
-  border-radius: 3px;
+  border-radius: var(--hf-r-hair);
   background: rgba(154, 143, 128, 0.15);
   overflow: hidden;
 }
 
 .pdp-risk-fill {
   height: 100%;
-  border-radius: 3px;
+  border-radius: var(--hf-r-hair);
   background: linear-gradient(90deg, #8a9a7a, #f0c040, #c46a5a);
 }
 
 .pdp-exposure-score {
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   text-align: right;
 }
 
@@ -526,16 +526,16 @@ function threatLabel(l: string): string {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--hf-s-xs);
   padding: 0;
   margin: 0;
 }
 
 .pdp-rec {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
   line-height: 1.6;
-  padding-left: 14px;
+  padding-left: var(--hf-s-md);
   position: relative;
 }
 
@@ -550,12 +550,12 @@ function threatLabel(l: string): string {
 .pdp-warnings {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .pdp-warning {
-  padding: 10px 12px;
-  border-radius: 10px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   border: 1px solid;
 }
 
@@ -582,24 +582,24 @@ function threatLabel(l: string): string {
 .pdp-warning-head {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin-bottom: 4px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-xs);
 }
 
 .pdp-warning-level {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   font-weight: 600;
   color: #c46a5a;
 }
 
 .pdp-warning-title {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-weight: 600;
   color: var(--text-primary, #e8e0d8);
 }
 
 .pdp-warning-desc {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
   line-height: 1.6;
   margin: 0;
@@ -609,11 +609,11 @@ function threatLabel(l: string): string {
 .pdp-lock {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--hf-s-md);
 }
 
 .pdp-lock-status {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
 }
 
@@ -622,9 +622,9 @@ function threatLabel(l: string): string {
 }
 
 .pdp-btn {
-  font-size: 12px;
-  padding: 6px 14px;
-  border-radius: 999px;
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xs) var(--hf-s-md);
+  border-radius: var(--hf-r-pill);
   border: 1px solid rgba(240, 192, 64, 0.4);
   background: rgba(240, 192, 64, 0.14);
   color: #f0c040;
@@ -647,17 +647,17 @@ function threatLabel(l: string): string {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
   padding: 0;
-  margin: 16px 0 0;
+  margin: var(--hf-s-lg) 0 0;
   border-top: 1px solid var(--border-light, rgba(212, 165, 116, 0.08));
-  padding-top: 14px;
+  padding-top: var(--hf-s-md);
 }
 
 .pdp-insight {
   display: flex;
-  gap: 8px;
-  font-size: 12px;
+  gap: var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
   line-height: 1.6;
 }
 

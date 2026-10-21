@@ -127,7 +127,7 @@ function addToGuzidian(): void {
   max-height: 62vh;
   display: flex;
   flex-direction: column;
-  border-radius: 12px;
+  border-radius: var(--hf-r-md);
   border: 1px solid color-mix(in srgb, var(--ird-accent, #c46a5a) 36%, transparent);
   background: var(--ird-bg, #f7f5ef);
   color: var(--ird-text, #2f2a24);
@@ -146,13 +146,13 @@ function addToGuzidian(): void {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  padding: 8px 10px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-sm) var(--hf-s-sm);
   border-bottom: 1px solid color-mix(in srgb, var(--ird-text, #2f2a24) 12%, transparent);
 }
 
 .rwp-query {
-  font-size: 15px;
+  font-size: var(--hf-f-base);
   font-weight: 600;
   color: var(--ird-accent, #c46a5a);
   overflow: hidden;
@@ -165,10 +165,10 @@ function addToGuzidian(): void {
   width: 22px;
   height: 22px;
   border: none;
-  border-radius: 6px;
+  border-radius: var(--hf-r-xs);
   background: transparent;
   color: var(--ird-muted, #8a8375);
-  font-size: 16px;
+  font-size: var(--hf-f-md);
   line-height: 1;
   cursor: pointer;
   transition: all 0.15s;
@@ -180,31 +180,31 @@ function addToGuzidian(): void {
 }
 
 .rwp-body {
-  padding: 8px 10px;
+  padding: var(--hf-s-sm) var(--hf-s-sm);
   overflow-y: auto;
 }
 
 .rwp-sec + .rwp-sec {
-  margin-top: 10px;
-  padding-top: 10px;
+  margin-top: var(--hf-s-sm);
+  padding-top: var(--hf-s-sm);
   border-top: 1px dashed color-mix(in srgb, var(--ird-text, #2f2a24) 14%, transparent);
 }
 
 .rwp-sec-title {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--ird-muted, #8a8375);
-  margin-bottom: 4px;
+  margin-bottom: var(--hf-s-xs);
   letter-spacing: 0.3px;
 }
 
 .rwp-hanzi {
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: var(--hf-s-xxs);
 }
 
 .rwp-hanzi-char {
-  font-size: 22px;
+  font-size: var(--hf-f-xl);
   font-weight: 700;
   color: var(--ird-text, #2f2a24);
 }
@@ -212,8 +212,8 @@ function addToGuzidian(): void {
 .rwp-hanzi-meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  font-size: 11px;
+  gap: var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
   color: var(--ird-muted, #8a8375);
 }
 
@@ -222,20 +222,20 @@ function addToGuzidian(): void {
 }
 
 .rwp-meaning {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   line-height: 1.5;
   color: var(--ird-text, #2f2a24);
 }
 
 .rwp-words {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--ird-muted, #8a8375);
 }
 
 .rwp-roots {
   margin: 0;
-  padding-left: 16px;
-  font-size: 12px;
+  padding-left: var(--hf-s-lg);
+  font-size: var(--hf-f-xs);
   line-height: 1.6;
   color: var(--ird-text, #2f2a24);
 }
@@ -244,8 +244,8 @@ function addToGuzidian(): void {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 6px;
-  font-size: 12px;
+  gap: var(--hf-s-xs);
+  font-size: var(--hf-f-xs);
 }
 
 .rwp-personal-word {
@@ -258,15 +258,15 @@ function addToGuzidian(): void {
 }
 
 .rwp-personal-cat {
-  font-size: 10px;
-  padding: 1px 6px;
-  border-radius: 999px;
+  font-size: var(--hf-f-micro);
+  padding: var(--hf-s-xxs) var(--hf-s-xs);
+  border-radius: var(--hf-r-pill);
   background: color-mix(in srgb, var(--ird-accent, #c46a5a) 12%, transparent);
   color: var(--ird-accent, #c46a5a);
 }
 
 .rwp-empty-msg {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--ird-muted, #8a8375);
   line-height: 1.6;
 }
@@ -275,18 +275,18 @@ function addToGuzidian(): void {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  padding: 8px 10px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-sm) var(--hf-s-sm);
   border-top: 1px solid color-mix(in srgb, var(--ird-text, #2f2a24) 12%, transparent);
 }
 
 .rwp-add {
-  padding: 4px 12px;
+  padding: var(--hf-s-xs) var(--hf-s-md);
   border: 1px solid color-mix(in srgb, var(--ird-accent, #c46a5a) 44%, transparent);
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   background: transparent;
   color: var(--ird-accent, #c46a5a);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
   transition: all 0.2s;
@@ -302,7 +302,7 @@ function addToGuzidian(): void {
 }
 
 .rwp-source {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: var(--ird-muted, #8a8375);
   white-space: nowrap;
 }

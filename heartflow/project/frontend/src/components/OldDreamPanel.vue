@@ -145,7 +145,7 @@ function statusIcon(s: GoalStatus): string {
 .odp {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 
 .odp-head {
@@ -157,22 +157,22 @@ function statusIcon(s: GoalStatus): string {
 .odp-head-titles {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--hf-s-xxs);
 }
 
 .odp-title {
-  font-size: 15px;
+  font-size: var(--hf-f-base);
   font-weight: 600;
   color: var(--text-strong, #d8d3c8);
 }
 
 .odp-sub {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-dim, rgba(232, 224, 216, 0.48));
 }
 
 .odp-count {
-  font-size: 20px;
+  font-size: var(--hf-f-xl);
   font-weight: 700;
   color: var(--accent, #d4a574);
 }
@@ -180,18 +180,18 @@ function statusIcon(s: GoalStatus): string {
 .odp-toolbar {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .odp-search {
   width: 100%;
   box-sizing: border-box;
-  padding: 6px 10px;
+  padding: var(--hf-s-xs) var(--hf-s-sm);
   border: 1px solid color-mix(in srgb, var(--line, #4a463d) 60%, transparent);
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   background: color-mix(in srgb, var(--bg-soft, #26241e) 80%, transparent);
   color: var(--text-strong, #d8d3c8);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   outline: none;
 }
 
@@ -202,16 +202,16 @@ function statusIcon(s: GoalStatus): string {
 .odp-domains {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 
 .odp-chip {
-  padding: 3px 10px;
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
   border: 1px solid var(--line, #4a463d);
-  border-radius: 999px;
+  border-radius: var(--hf-r-pill);
   background: transparent;
   color: var(--text-dim, rgba(232, 224, 216, 0.48));
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   cursor: pointer;
 }
 
@@ -223,51 +223,51 @@ function statusIcon(s: GoalStatus): string {
 .odp-stats {
   display: flex;
   flex-wrap: wrap;
-  gap: 14px;
-  padding: 8px 10px;
-  border-radius: 8px;
+  gap: var(--hf-s-md);
+  padding: var(--hf-s-sm) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
   background: color-mix(in srgb, var(--bg-soft, #26241e) 60%, transparent);
 }
 
 .odp-stat {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-dim, rgba(232, 224, 216, 0.48));
 }
 
 .odp-domain-bars {
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: var(--hf-s-xs);
 }
 
 .odp-domain-bar {
   display: grid;
   grid-template-columns: 44px 1fr 24px;
   align-items: center;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .odp-domain-label {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-dim, rgba(232, 224, 216, 0.48));
 }
 
 .odp-domain-track {
   height: 6px;
-  border-radius: 3px;
+  border-radius: var(--hf-r-hair);
   background: color-mix(in srgb, var(--line, #4a463d) 40%, transparent);
   overflow: hidden;
 }
 
 .odp-domain-fill {
   height: 100%;
-  border-radius: 3px;
+  border-radius: var(--hf-r-hair);
   background: var(--accent, #d4a574);
   opacity: 0.85;
 }
 
 .odp-domain-count {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   text-align: right;
   color: var(--text-dim, rgba(232, 224, 216, 0.48));
 }
@@ -275,11 +275,11 @@ function statusIcon(s: GoalStatus): string {
 .odp-month-group {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 
 .odp-month-label {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   font-weight: 600;
   color: var(--text-dim, rgba(232, 224, 216, 0.48));
   letter-spacing: 0.5px;
@@ -288,27 +288,27 @@ function statusIcon(s: GoalStatus): string {
 .odp-card {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 8px 10px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-sm) var(--hf-s-sm);
   border: 1px solid var(--line, #4a463d);
-  border-radius: 10px;
+  border-radius: var(--hf-r-md);
   background: color-mix(in srgb, var(--bg-soft, #26241e) 70%, transparent);
 }
 
 .odp-card-icon {
-  font-size: 16px;
+  font-size: var(--hf-icon-sm);
 }
 
 .odp-card-info {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--hf-s-xxs);
   flex: 1;
   min-width: 0;
 }
 
 .odp-card-title {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-weight: 500;
   color: var(--text-strong, #d8d3c8);
   white-space: nowrap;
@@ -317,25 +317,25 @@ function statusIcon(s: GoalStatus): string {
 }
 
 .odp-card-meta {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-dim, rgba(232, 224, 216, 0.48));
 }
 
 .odp-sunken {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: var(--accent, #d4a574);
   border: 1px solid color-mix(in srgb, var(--accent, #d4a574) 50%, transparent);
-  border-radius: 999px;
-  padding: 1px 7px;
+  border-radius: var(--hf-r-pill);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
 }
 
 .odp-revive {
-  padding: 4px 10px;
+  padding: var(--hf-s-xs) var(--hf-s-sm);
   border: 1px solid var(--accent, #d4a574);
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   background: transparent;
   color: var(--accent, #d4a574);
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   cursor: pointer;
 }
 
@@ -344,9 +344,9 @@ function statusIcon(s: GoalStatus): string {
 }
 
 .odp-empty {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-dim, rgba(232, 224, 216, 0.48));
   text-align: center;
-  padding: 14px 0;
+  padding: var(--hf-s-md) 0;
 }
 </style>

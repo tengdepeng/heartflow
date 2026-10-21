@@ -94,28 +94,28 @@ const empty = computed(() => props.nodes.length === 0)
   z-index: 1;
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  margin: 0 auto 24px;
+  gap: var(--hf-s-md);
+  margin: 0 auto var(--hf-s-2xl);
   max-width: 880px;
   width: 100%;
-  padding: 18px 18px 20px;
-  border-radius: 16px;
+  padding: var(--hf-s-lg) var(--hf-s-lg) var(--hf-s-xl);
+  border-radius: var(--hf-r-lg);
   background: rgba(122, 138, 184, 0.05);
   border: 1px solid rgba(122, 138, 184, 0.12);
 }
 .kap-head {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--hf-s-xxs);
 }
 .kap-title {
-  font-size: 16px;
+  font-size: var(--hf-f-md);
   font-weight: 500;
   letter-spacing: 2px;
   color: #d8dcff;
 }
 .kap-sub {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(122, 138, 184, 0.55);
   letter-spacing: 1px;
 }
@@ -123,33 +123,33 @@ const empty = computed(() => props.nodes.length === 0)
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
-  padding: 16px 0;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-lg) 0;
   color: rgba(236, 238, 252, 0.3);
 }
 .kap-empty-icon {
-  font-size: 26px;
+  font-size: var(--hf-icon-lg);
   opacity: 0.5;
 }
 .kap-empty p {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   line-height: 1.7;
   text-align: center;
   margin: 0;
   max-width: 440px;
 }
 .kap-card {
-  padding: 14px;
-  border-radius: 12px;
+  padding: var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: var(--card-bg);
   border: 1px solid rgba(122, 138, 184, 0.1);
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--hf-s-sm);
   flex: 1;
 }
 .kap-card-t {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-weight: 500;
   color: rgba(122, 138, 184, 0.6);
   letter-spacing: 1px;
@@ -157,7 +157,7 @@ const empty = computed(() => props.nodes.length === 0)
 .kap-ov-grid {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 @media (max-width: 600px) {
   .kap-ov-grid {
@@ -168,17 +168,17 @@ const empty = computed(() => props.nodes.length === 0)
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
-  padding: 10px 6px;
-  border-radius: 10px;
+  gap: var(--hf-s-xs);
+  padding: var(--hf-s-sm) var(--hf-s-xs);
+  border-radius: var(--hf-r-md);
   background: rgba(122, 138, 184, 0.06);
 }
 .kap-ov-cell span {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: rgba(236, 238, 252, 0.45);
 }
 .kap-ov-cell b {
-  font-size: 20px;
+  font-size: var(--hf-f-xl);
   font-weight: 600;
   color: #d8dcff;
   line-height: 1.1;
@@ -186,19 +186,19 @@ const empty = computed(() => props.nodes.length === 0)
 .kap-cats {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 .kap-cat {
-  font-size: 11px;
-  padding: 2px 9px;
-  border-radius: 999px;
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
   background: rgba(122, 138, 184, 0.12);
   color: rgba(216, 220, 255, 0.75);
 }
 .kap-shape-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 @media (max-width: 600px) {
   .kap-shape-grid {
@@ -209,17 +209,17 @@ const empty = computed(() => props.nodes.length === 0)
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
-  padding: 10px 6px;
-  border-radius: 10px;
+  gap: var(--hf-s-xs);
+  padding: var(--hf-s-sm) var(--hf-s-xs);
+  border-radius: var(--hf-r-md);
   background: rgba(122, 138, 184, 0.06);
 }
 .kap-shape-cell span {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: rgba(236, 238, 252, 0.45);
 }
 .kap-shape-cell b {
-  font-size: 20px;
+  font-size: var(--hf-f-xl);
   font-weight: 600;
   color: #d8dcff;
   line-height: 1.1;
@@ -228,39 +228,39 @@ const empty = computed(() => props.nodes.length === 0)
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 .kap-hub-label {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(122, 138, 184, 0.55);
 }
 .kap-hub {
-  font-size: 11px;
-  padding: 2px 9px;
-  border-radius: 999px;
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
   background: rgba(122, 138, 184, 0.12);
   color: rgba(216, 220, 255, 0.75);
 }
 .kap-imp-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .kap-imp-cell {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
-  padding: 10px 6px;
-  border-radius: 10px;
+  gap: var(--hf-s-xs);
+  padding: var(--hf-s-sm) var(--hf-s-xs);
+  border-radius: var(--hf-r-md);
   background: rgba(122, 138, 184, 0.06);
 }
 .kap-imp-cell span {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: rgba(236, 238, 252, 0.45);
 }
 .kap-imp-cell b {
-  font-size: 18px;
+  font-size: var(--hf-f-lg);
   font-weight: 600;
   color: #d8dcff;
   line-height: 1.1;
@@ -268,17 +268,17 @@ const empty = computed(() => props.nodes.length === 0)
 .kap-row-list {
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: var(--hf-s-sm);
 }
 .kap-row {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 .kap-row-label {
   width: 90px;
   flex-shrink: 0;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(236, 238, 252, 0.65);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -287,13 +287,13 @@ const empty = computed(() => props.nodes.length === 0)
 .kap-row-track {
   flex: 1;
   height: 8px;
-  border-radius: 999px;
+  border-radius: var(--hf-r-pill);
   background: var(--bg-card);
   overflow: hidden;
 }
 .kap-row-fill {
   height: 100%;
-  border-radius: 999px;
+  border-radius: var(--hf-r-pill);
   min-width: 4px;
   background: rgba(122, 138, 184, 0.55);
 }
@@ -301,7 +301,7 @@ const empty = computed(() => props.nodes.length === 0)
   width: 40px;
   text-align: right;
   flex-shrink: 0;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(236, 238, 252, 0.4);
 }
 .kap-insights {
@@ -310,10 +310,10 @@ const empty = computed(() => props.nodes.length === 0)
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 .kap-insights li {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   line-height: 1.7;
   color: rgba(236, 238, 252, 0.55);
 }

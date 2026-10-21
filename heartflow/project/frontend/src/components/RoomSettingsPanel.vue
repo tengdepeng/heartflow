@@ -481,17 +481,17 @@ async function toggleRoomShortcut(entry: { room: RoomNode; config: RoomConfig })
 .rm-overview {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-  margin-bottom: 24px;
+  gap: var(--hf-s-md);
+  margin-bottom: var(--hf-s-2xl);
 }
 
 .rm-overview-card {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
-  padding: 18px 12px;
-  border-radius: 16px;
+  gap: var(--hf-s-xs);
+  padding: var(--hf-s-lg) var(--hf-s-md);
+  border-radius: var(--hf-r-lg);
   border: 1px solid rgba(138, 138, 138, 0.1);
   background: rgba(255, 255, 255, 0.02);
   backdrop-filter: blur(2px);
@@ -512,18 +512,18 @@ async function toggleRoomShortcut(entry: { room: RoomNode; config: RoomConfig })
 }
 
 .rm-overview-icon {
-  font-size: 18px;
+  font-size: var(--hf-icon-sm);
   opacity: 0.7;
 }
 
 .rm-overview-label {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
   letter-spacing: 0.05em;
 }
 
 .rm-overview-value {
-  font-size: 28px;
+  font-size: var(--hf-f-3xl);
   font-weight: 500;
   color: var(--text-primary, #e8e0d8);
   font-variant-numeric: tabular-nums;
@@ -535,10 +535,10 @@ async function toggleRoomShortcut(entry: { room: RoomNode; config: RoomConfig })
 .rm-search {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin-bottom: 28px;
-  padding: 10px 16px;
-  border-radius: 14px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-2xl);
+  padding: var(--hf-s-sm) var(--hf-s-lg);
+  border-radius: var(--hf-r-lg);
   border: 1px solid rgba(138, 138, 138, 0.1);
   background: rgba(255, 255, 255, 0.02);
   backdrop-filter: blur(2px);
@@ -550,7 +550,7 @@ async function toggleRoomShortcut(entry: { room: RoomNode; config: RoomConfig })
 }
 
 .rm-search-icon {
-  font-size: 14px;
+  font-size: var(--hf-icon-micro);
   opacity: 0.5;
 }
 
@@ -559,7 +559,7 @@ async function toggleRoomShortcut(entry: { room: RoomNode; config: RoomConfig })
   background: none;
   border: none;
   outline: none;
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-family: inherit;
   color: var(--text-primary, #e8e0d8);
 }
@@ -577,12 +577,12 @@ async function toggleRoomShortcut(entry: { room: RoomNode; config: RoomConfig })
   border: none;
   color: var(--text-dim);
   cursor: pointer;
-  font-size: 14px;
-  padding: 2px 6px;
-  border-radius: 6px;
+  font-size: var(--hf-f-base);
+  padding: var(--hf-s-xxs) var(--hf-s-xs);
+  border-radius: var(--hf-r-xs);
   transition: color 0.2s, background 0.2s;
 
-  min-height: 26px;
+  min-height: var(--hf-ctrl-mini);
 }
 
 .rm-search-clear:hover {
@@ -598,24 +598,24 @@ async function toggleRoomShortcut(entry: { room: RoomNode; config: RoomConfig })
 }
 
 .rm-group {
-  margin-bottom: 32px;
+  margin-bottom: var(--hf-s-3xl);
 }
 
 .rm-group-title {
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin: 0 0 12px;
-  font-size: 14px;
+  gap: var(--hf-s-md);
+  margin: 0 0 var(--hf-s-md);
+  font-size: var(--hf-f-base);
   font-weight: 400;
 }
 
 .rm-group-badge {
   display: inline-flex;
   align-items: center;
-  padding: 3px 12px;
-  border-radius: 999px;
-  font-size: 11px;
+  padding: var(--hf-s-xxs) var(--hf-s-md);
+  border-radius: var(--hf-r-pill);
+  font-size: var(--hf-f-xs);
   letter-spacing: 0.05em;
   font-weight: 500;
 }
@@ -646,14 +646,14 @@ async function toggleRoomShortcut(entry: { room: RoomNode; config: RoomConfig })
 }
 
 .rm-group-count {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
 }
 
 .rm-group-empty {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
-  padding: 16px 0;
+  padding: var(--hf-s-lg) 0;
   text-align: center;
 }
 
@@ -662,10 +662,10 @@ async function toggleRoomShortcut(entry: { room: RoomNode; config: RoomConfig })
    ============================================= */
 .rm-room-card {
   border: 1px solid rgba(138, 138, 138, 0.08);
-  border-radius: 16px;
+  border-radius: var(--hf-r-lg);
   background: rgba(255, 255, 255, 0.02);
   backdrop-filter: blur(2px);
-  margin-bottom: 8px;
+  margin-bottom: var(--hf-s-sm);
   overflow: hidden;
   transition: border-color 0.3s, box-shadow 0.3s;
 }
@@ -682,8 +682,8 @@ async function toggleRoomShortcut(entry: { room: RoomNode; config: RoomConfig })
 .rm-room-header {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 14px 16px;
+  gap: var(--hf-s-md);
+  padding: var(--hf-s-md) var(--hf-s-lg);
   cursor: pointer;
   user-select: none;
   transition: background 0.2s;
@@ -694,7 +694,7 @@ async function toggleRoomShortcut(entry: { room: RoomNode; config: RoomConfig })
 }
 
 .rm-room-icon {
-  font-size: 20px;
+  font-size: var(--hf-icon-md);
   width: 28px;
   text-align: center;
   flex-shrink: 0;
@@ -704,12 +704,12 @@ async function toggleRoomShortcut(entry: { room: RoomNode; config: RoomConfig })
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--hf-s-xxs);
   min-width: 0;
 }
 
 .rm-room-name {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-weight: 500;
   color: var(--text-primary, #e8e0d8);
   white-space: nowrap;
@@ -718,7 +718,7 @@ async function toggleRoomShortcut(entry: { room: RoomNode; config: RoomConfig })
 }
 
 .rm-room-path {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
   font-family: monospace;
 }
@@ -726,9 +726,9 @@ async function toggleRoomShortcut(entry: { room: RoomNode; config: RoomConfig })
 .rm-room-group-tag {
   display: inline-flex;
   align-items: center;
-  padding: 2px 8px;
-  border-radius: 6px;
-  font-size: 10px;
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-xs);
+  font-size: var(--hf-f-micro);
   letter-spacing: 0.03em;
   white-space: nowrap;
 }
@@ -765,7 +765,7 @@ async function toggleRoomShortcut(entry: { room: RoomNode; config: RoomConfig })
 .rm-room-order {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--hf-s-xxs);
   flex-shrink: 0;
 }
 
@@ -776,10 +776,10 @@ async function toggleRoomShortcut(entry: { room: RoomNode; config: RoomConfig })
   align-items: center;
   justify-content: center;
   border: 1px solid rgba(138, 138, 138, 0.12);
-  border-radius: 5px;
+  border-radius: var(--hf-r-xs);
   background: rgba(255, 255, 255, 0.02);
   color: var(--text-secondary);
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   line-height: 1;
   cursor: pointer;
   transition: all 0.2s;
@@ -822,7 +822,7 @@ async function toggleRoomShortcut(entry: { room: RoomNode; config: RoomConfig })
 .rm-toggle-slider {
   position: absolute;
   inset: 0;
-  border-radius: 999px;
+  border-radius: var(--hf-r-pill);
   background: rgba(255, 255, 255, 0.1);
   transition: background 0.25s;
 }
@@ -852,7 +852,7 @@ async function toggleRoomShortcut(entry: { room: RoomNode; config: RoomConfig })
    Room Detail (Expanded)
    ============================================= */
 .rm-room-detail {
-  padding: 0 16px 16px;
+  padding: 0 var(--hf-s-lg) var(--hf-s-lg);
   border-top: 1px solid rgba(138, 138, 138, 0.08);
   animation: rm-detail-fade-in 0.2s ease-out;
 }
@@ -863,25 +863,25 @@ async function toggleRoomShortcut(entry: { room: RoomNode; config: RoomConfig })
 }
 
 .rm-detail-field {
-  margin-top: 12px;
+  margin-top: var(--hf-s-md);
 }
 
 .rm-detail-label {
   display: block;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-medium);
-  margin-bottom: 6px;
+  margin-bottom: var(--hf-s-xs);
   letter-spacing: 0.03em;
 }
 
 .rm-detail-input,
 .rm-detail-select {
   width: 100%;
-  padding: 8px 12px;
-  border-radius: 10px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   border: 1px solid rgba(138, 138, 138, 0.1);
   background: rgba(0, 0, 0, 0.3);
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-family: inherit;
   color: var(--text-primary, #e8e0d8);
   outline: none;
@@ -905,13 +905,13 @@ async function toggleRoomShortcut(entry: { room: RoomNode; config: RoomConfig })
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2 4l4 4 4-4' stroke='%238a8a8a' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 12px center;
-  padding-right: 32px;
+  padding-right: var(--hf-s-3xl);
 }
 
 .rm-detail-color-row {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--hf-s-md);
 }
 
 .rm-detail-color-picker {
@@ -920,10 +920,10 @@ async function toggleRoomShortcut(entry: { room: RoomNode; config: RoomConfig })
   width: 40px;
   height: 40px;
   border: 1px solid rgba(138, 138, 138, 0.15);
-  border-radius: 10px;
+  border-radius: var(--hf-r-md);
   cursor: pointer;
   background: none;
-  padding: 2px;
+  padding: var(--hf-s-xxs);
 }
 
 .rm-detail-color-picker::-webkit-color-swatch-wrapper {
@@ -932,16 +932,16 @@ async function toggleRoomShortcut(entry: { room: RoomNode; config: RoomConfig })
 
 .rm-detail-color-picker::-webkit-color-swatch {
   border: none;
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
 }
 
 .rm-detail-color-picker::-moz-color-swatch {
   border: none;
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
 }
 
 .rm-detail-color-value {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-family: monospace;
   color: var(--text-medium);
 }
@@ -950,16 +950,16 @@ async function toggleRoomShortcut(entry: { room: RoomNode; config: RoomConfig })
 .rm-detail-pin-row {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--hf-s-sm);
   flex-wrap: wrap;
 }
 .rm-detail-pin-btn {
-  padding: 6px 14px;
-  border-radius: 8px;
+  padding: var(--hf-s-xs) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(150, 170, 210, 0.28);
   background: rgba(255, 255, 255, 0.06);
   color: inherit;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   cursor: pointer;
   transition: background 0.14s ease, border-color 0.14s ease;
 }
@@ -972,14 +972,14 @@ async function toggleRoomShortcut(entry: { room: RoomNode; config: RoomConfig })
   background: rgba(212, 165, 116, 0.16);
 }
 .rm-detail-pin-msg {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: #d8a0a0;
   opacity: 0.85;
 }
 
 /* ---- 房间锁（INCR-469） ---- */
 .rm-room-lock {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   line-height: 1;
   flex-shrink: 0;
   opacity: 0.65;
@@ -991,17 +991,17 @@ async function toggleRoomShortcut(entry: { room: RoomNode; config: RoomConfig })
 }
 
 .rm-lock-desc {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
-  margin: 0 0 8px;
+  margin: 0 0 var(--hf-s-sm);
   line-height: 1.5;
 }
 
 .rm-lock-row {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin-top: 8px;
+  gap: var(--hf-s-sm);
+  margin-top: var(--hf-s-sm);
 }
 
 .rm-lock-row .rm-detail-input {
@@ -1011,29 +1011,29 @@ async function toggleRoomShortcut(entry: { room: RoomNode; config: RoomConfig })
 }
 
 .rm-lock-hintinput {
-  margin-top: 8px;
+  margin-top: var(--hf-s-sm);
 }
 
 .rm-lock-status {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin-bottom: 4px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-xs);
 }
 
 .rm-lock-state {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-medium);
 }
 
 .rm-lock-btn {
   flex-shrink: 0;
-  padding: 8px 14px;
-  border-radius: 10px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   border: 1px solid rgba(138, 154, 122, 0.3);
   background: rgba(138, 154, 122, 0.1);
   color: #8a9a7a;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
   transition: background 0.2s, border-color 0.2s, opacity 0.2s;
@@ -1049,8 +1049,8 @@ async function toggleRoomShortcut(entry: { room: RoomNode; config: RoomConfig })
 }
 
 .rm-lock-btn--mini {
-  padding: 4px 10px;
-  font-size: 11px;
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
 }
 
 .rm-lock-btn--danger {
@@ -1064,8 +1064,8 @@ async function toggleRoomShortcut(entry: { room: RoomNode; config: RoomConfig })
 }
 
 .rm-lock-msg {
-  margin: 10px 0 0;
-  font-size: 11px;
+  margin: var(--hf-s-sm) 0 0;
+  font-size: var(--hf-f-xs);
   color: #8a9a7a;
 }
 
@@ -1074,13 +1074,13 @@ async function toggleRoomShortcut(entry: { room: RoomNode; config: RoomConfig })
 }
 
 .rm-reset-btn {
-  margin-top: 14px;
-  padding: 7px 16px;
-  border-radius: 10px;
+  margin-top: var(--hf-s-md);
+  padding: var(--hf-s-sm) var(--hf-s-lg);
+  border-radius: var(--hf-r-md);
   border: 1px solid rgba(196, 122, 106, 0.2);
   background: rgba(196, 122, 106, 0.08);
   color: #c47a6a;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
   transition: background 0.25s, border-color 0.25s, transform 0.2s;
@@ -1099,18 +1099,18 @@ async function toggleRoomShortcut(entry: { room: RoomNode; config: RoomConfig })
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 12px;
-  padding: 60px 24px;
+  gap: var(--hf-s-md);
+  padding: var(--hf-s-6xl) var(--hf-s-2xl);
   text-align: center;
 }
 
 .rm-empty-icon {
-  font-size: 40px;
+  font-size: var(--hf-f-6xl);
   opacity: 0.3;
 }
 
 .rm-empty-text {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   color: var(--text-secondary);
   margin: 0;
 }
@@ -1137,24 +1137,24 @@ async function toggleRoomShortcut(entry: { room: RoomNode; config: RoomConfig })
    ============================================= */
 @media (max-width: 480px) {
   .rm-overview {
-    gap: 8px;
+    gap: var(--hf-s-sm);
   }
 
   .rm-overview-card {
-    padding: 14px 8px;
+    padding: var(--hf-s-md) var(--hf-s-sm);
   }
 
   .rm-overview-value {
-    font-size: 24px;
+    font-size: var(--hf-f-2xl);
   }
 
   .rm-room-header {
-    padding: 12px 12px;
-    gap: 8px;
+    padding: var(--hf-s-md) var(--hf-s-md);
+    gap: var(--hf-s-sm);
   }
 
   .rm-room-detail {
-    padding: 0 12px 12px;
+    padding: 0 var(--hf-s-md) var(--hf-s-md);
   }
 }
 </style>

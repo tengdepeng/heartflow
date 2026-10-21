@@ -125,37 +125,37 @@ function roomLabel(room: string): string {
 .el-panel {
   background: linear-gradient(135deg, rgba(60, 70, 90, 0.35), rgba(40, 48, 64, 0.25));
   border: 1px solid rgba(140, 160, 190, 0.18);
-  border-radius: 14px;
-  padding: 16px;
-  margin: 12px 0;
+  border-radius: var(--hf-r-lg);
+  padding: var(--hf-s-lg);
+  margin: var(--hf-s-md) 0;
 }
 .el-panel-head {
   display: flex;
   align-items: baseline;
-  gap: 10px;
-  margin-bottom: 12px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-md);
 }
 .el-panel-title {
-  font-size: 15px;
+  font-size: var(--hf-f-base);
   font-weight: 600;
   color: #dce4f0;
 }
 .el-panel-sub {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: #8a97ad;
 }
 .el-tabs {
   display: flex;
-  gap: 8px;
-  margin-bottom: 12px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-md);
 }
 .el-tab {
-  padding: 5px 14px;
-  border-radius: 999px;
+  padding: var(--hf-s-xs) var(--hf-s-md);
+  border-radius: var(--hf-r-pill);
   border: 1px solid rgba(140, 160, 190, 0.2);
   background: transparent;
   color: #aab6c9;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   cursor: pointer;
   transition: all 0.2s;
 }
@@ -165,79 +165,79 @@ function roomLabel(room: string): string {
   border-color: rgba(140, 170, 220, 0.5);
   color: #dce4f0;
 }
-.el-block { margin-bottom: 10px; }
+.el-block { margin-bottom: var(--hf-s-sm); }
 .el-block-label {
   display: block;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: #8a97ad;
-  margin-bottom: 8px;
+  margin-bottom: var(--hf-s-sm);
 }
 .el-chain, .el-cluster {
   background: rgba(20, 26, 38, 0.45);
   border: 1px solid rgba(140, 160, 190, 0.12);
-  border-radius: 10px;
-  padding: 10px 12px;
-  margin-bottom: 8px;
+  border-radius: var(--hf-r-md);
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  margin-bottom: var(--hf-s-sm);
 }
 .el-chain-head, .el-cluster-head {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 6px;
+  margin-bottom: var(--hf-s-xs);
 }
 .el-chain-type, .el-cluster-type {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-weight: 600;
   color: #9fc4e8;
 }
 .el-chain-strength, .el-cluster-score {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: #8a97ad;
 }
 .el-chain-desc, .el-cluster-center {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: #c6d0e0;
-  margin: 0 0 6px;
+  margin: 0 0 var(--hf-s-xs);
   line-height: 1.5;
 }
 .el-chain-track {
   height: 4px;
-  border-radius: 2px;
+  border-radius: var(--hf-r-hair);
   background: rgba(140, 160, 190, 0.15);
   overflow: hidden;
-  margin-bottom: 6px;
+  margin-bottom: var(--hf-s-xs);
 }
 .el-chain-fill {
   height: 100%;
-  border-radius: 2px;
+  border-radius: var(--hf-r-hair);
   background: linear-gradient(90deg, #6b9fc4, #9fc4e8);
 }
 .el-chain-meta, .el-cluster-meta {
   display: flex;
-  gap: 12px;
-  font-size: 11px;
+  gap: var(--hf-s-md);
+  font-size: var(--hf-f-xs);
   color: #7a879c;
 }
 .el-cluster-related {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  margin-bottom: 6px;
+  gap: var(--hf-s-xs);
+  margin-bottom: var(--hf-s-xs);
 }
 .el-cluster-chip {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: #aab6c9;
   background: rgba(140, 160, 190, 0.1);
-  border-radius: 6px;
-  padding: 2px 8px;
+  border-radius: var(--hf-r-xs);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
   max-width: 180px;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 .el-hint {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: #7a879c;
-  margin: 8px 0 0;
+  margin: var(--hf-s-sm) 0 0;
 }
 </style>

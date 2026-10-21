@@ -90,50 +90,50 @@ function spanColor(j: Journey): string {
 
 <style scoped>
 .jap {
-  margin: 8px auto 0;
+  margin: var(--hf-s-sm) auto 0;
   max-width: 560px;
-  padding: 18px 20px;
-  border-radius: 14px;
+  padding: var(--hf-s-lg) var(--hf-s-xl);
+  border-radius: var(--hf-r-lg);
   background: var(--card-bg, rgba(15, 13, 20, 0.6));
   border: 1px solid var(--border, rgba(255, 255, 255, 0.08));
 }
-.jap-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
-.jap-title-wrap { display: flex; flex-direction: column; gap: 3px; }
-.jap-title { font-size: 13px; letter-spacing: 2px; color: var(--text-high, rgba(232, 224, 216, 0.88)); }
-.jap-sub { font-size: 11px; color: rgba(var(--accent-rgb), 0.45); }
-.jap-tag { font-size: 11px; padding: 2px 10px; border-radius: 12px; white-space: nowrap; }
+.jap-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--hf-s-md); margin-bottom: var(--hf-s-md); }
+.jap-title-wrap { display: flex; flex-direction: column; gap: var(--hf-s-xxs); }
+.jap-title { font-size: var(--hf-f-sm); letter-spacing: 2px; color: var(--text-high, rgba(232, 224, 216, 0.88)); }
+.jap-sub { font-size: var(--hf-f-xs); color: rgba(var(--accent-rgb), 0.45); }
+.jap-tag { font-size: var(--hf-f-xs); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-md); white-space: nowrap; }
 
-.jap-config { display: flex; align-items: center; gap: 10px; font-size: 11px; color: rgba(232, 221, 200, 0.5); margin: 0 4px 4px; }
+.jap-config { display: flex; align-items: center; gap: var(--hf-s-sm); font-size: var(--hf-f-xs); color: rgba(232, 221, 200, 0.5); margin: 0 var(--hf-s-xs) var(--hf-s-xs); }
 .jap-config-range { flex: 1; accent-color: #f0c040; }
 .jap-config-val { color: rgba(232, 221, 200, 0.7); white-space: nowrap; }
 .jap-config-val b { color: #f0c040; font-weight: 500; }
-.jap-config-hint { margin: 0 4px 12px; font-size: 10px; color: rgba(232, 221, 200, 0.35); }
+.jap-config-hint { margin: 0 var(--hf-s-xs) var(--hf-s-md); font-size: var(--hf-f-micro); color: rgba(232, 221, 200, 0.35); }
 
-.jap-empty { padding: 10px 0 4px; }
-.jap-empty-title { font-size: 13px; color: rgba(232, 221, 200, 0.7); margin: 0 0 6px; }
-.jap-empty-desc { font-size: 12px; line-height: 1.7; color: rgba(232, 221, 200, 0.45); margin: 0; }
+.jap-empty { padding: var(--hf-s-sm) 0 var(--hf-s-xs); }
+.jap-empty-title { font-size: var(--hf-f-sm); color: rgba(232, 221, 200, 0.7); margin: 0 0 var(--hf-s-xs); }
+.jap-empty-desc { font-size: var(--hf-f-xs); line-height: 1.7; color: rgba(232, 221, 200, 0.45); margin: 0; }
 
-.jap-stats { display: flex; gap: 8px; margin-bottom: 14px; }
+.jap-stats { display: flex; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-md); }
 .jap-stat {
-  flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px;
-  padding: 8px 4px; border-radius: 10px; background: var(--bg-card, rgba(255,255,255,0.03));
+  flex: 1; display: flex; flex-direction: column; align-items: center; gap: var(--hf-s-xxs);
+  padding: var(--hf-s-sm) var(--hf-s-xs); border-radius: var(--hf-r-md); background: var(--bg-card, rgba(255,255,255,0.03));
 }
-.jap-stat b { font-size: 15px; font-weight: 500; color: #f0c040; }
-.jap-stat span { font-size: 10px; color: rgba(232, 221, 200, 0.4); }
+.jap-stat b { font-size: var(--hf-f-base); font-weight: 500; color: #f0c040; }
+.jap-stat span { font-size: var(--hf-f-micro); color: rgba(232, 221, 200, 0.4); }
 
-.jap-block { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
-.jap-block-title { font-size: 11px; color: rgba(232, 221, 200, 0.5); margin-bottom: 2px; }
+.jap-block { display: flex; flex-direction: column; gap: var(--hf-s-xs); margin-bottom: var(--hf-s-md); }
+.jap-block-title { font-size: var(--hf-f-xs); color: rgba(232, 221, 200, 0.5); margin-bottom: var(--hf-s-xxs); }
 .jap-row {
-  display: flex; flex-direction: column; gap: 3px;
-  padding: 8px 10px; border-radius: 8px; background: var(--bg-card, rgba(255,255,255,0.03));
+  display: flex; flex-direction: column; gap: var(--hf-s-xxs);
+  padding: var(--hf-s-sm) var(--hf-s-sm); border-radius: var(--hf-r-sm); background: var(--bg-card, rgba(255,255,255,0.03));
 }
-.jap-row-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.jap-row-regions { font-size: 12px; color: rgba(232, 221, 200, 0.8); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.jap-row-days { font-size: 11px; color: #f0c040; flex-shrink: 0; }
-.jap-row-meta { font-size: 11px; color: rgba(232, 221, 200, 0.45); }
-.jap-span { font-size: 11px; }
+.jap-row-head { display: flex; align-items: center; justify-content: space-between; gap: var(--hf-s-sm); }
+.jap-row-regions { font-size: var(--hf-f-xs); color: rgba(232, 221, 200, 0.8); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.jap-row-days { font-size: var(--hf-f-xs); color: #f0c040; flex-shrink: 0; }
+.jap-row-meta { font-size: var(--hf-f-xs); color: rgba(232, 221, 200, 0.45); }
+.jap-span { font-size: var(--hf-f-xs); }
 
-.jap-insights { list-style: none; margin: 0; padding: 12px 0 0; border-top: 1px dashed rgba(var(--accent-rgb), 0.14); display: flex; flex-direction: column; gap: 8px; }
-.jap-insights li { font-size: 12px; line-height: 1.65; color: rgba(232, 221, 200, 0.6); }
+.jap-insights { list-style: none; margin: 0; padding: var(--hf-s-md) 0 0; border-top: 1px dashed rgba(var(--accent-rgb), 0.14); display: flex; flex-direction: column; gap: var(--hf-s-sm); }
+.jap-insights li { font-size: var(--hf-f-xs); line-height: 1.65; color: rgba(232, 221, 200, 0.6); }
 .jap-insights li::before { content: '· '; color: rgba(var(--accent-rgb), 0.5); }
 </style>

@@ -147,43 +147,43 @@ function fmt(iso: string): string {
 <style scoped>
 .wa-panel {
   border: 1px solid rgba(139, 155, 122, 0.25);
-  border-radius: 14px;
-  padding: 18px 20px;
+  border-radius: var(--hf-r-lg);
+  padding: var(--hf-s-lg) var(--hf-s-xl);
   background: rgba(20, 24, 20, 0.35);
-  margin-top: 16px;
+  margin-top: var(--hf-s-lg);
 }
 .wa-panel-head {
   display: flex;
   align-items: baseline;
-  gap: 10px;
-  margin-bottom: 14px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-md);
 }
 .wa-panel-title {
-  font-size: 16px;
+  font-size: var(--hf-f-md);
   font-weight: 600;
   color: #e8e4d8;
 }
 .wa-panel-sub {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(232, 228, 216, 0.55);
 }
 .wa-block {
-  margin-bottom: 14px;
-  padding: 12px 14px;
-  border-radius: 10px;
+  margin-bottom: var(--hf-s-md);
+  padding: var(--hf-s-md) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(139, 155, 122, 0.14);
 }
 .wa-block-label {
   display: block;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(232, 228, 216, 0.6);
-  margin-bottom: 10px;
+  margin-bottom: var(--hf-s-sm);
   letter-spacing: 0.05em;
 }
 .wa-stats {
   display: flex;
-  gap: 24px;
+  gap: var(--hf-s-2xl);
   flex-wrap: wrap;
 }
 .wa-stat {
@@ -192,35 +192,35 @@ function fmt(iso: string): string {
   align-items: center;
 }
 .wa-stat-num {
-  font-size: 22px;
+  font-size: var(--hf-f-xl);
   font-weight: 700;
   color: #c9d6b8;
 }
 .wa-stat-label {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(232, 228, 216, 0.5);
 }
 .wa-hint {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(232, 228, 216, 0.55);
-  margin: 8px 0 0;
+  margin: var(--hf-s-sm) 0 0;
 }
 .wa-prompt {
   border-left: 3px solid rgba(138, 154, 122, 0.6);
-  padding: 4px 12px;
+  padding: var(--hf-s-xs) var(--hf-s-md);
 }
 .wa-prompt-title {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-weight: 600;
   color: #e8e4d8;
 }
 .wa-prompt-desc {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(232, 228, 216, 0.7);
-  margin: 4px 0;
+  margin: var(--hf-s-xs) 0;
 }
 .wa-prompt-meta {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(232, 228, 216, 0.45);
 }
 .wa-textarea {
@@ -228,10 +228,10 @@ function fmt(iso: string): string {
   box-sizing: border-box;
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(139, 155, 122, 0.2);
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   color: #e8e4d8;
-  font-size: 13px;
-  padding: 10px;
+  font-size: var(--hf-f-sm);
+  padding: var(--hf-s-sm);
   outline: none;
   resize: vertical;
   font-family: inherit;
@@ -242,8 +242,8 @@ function fmt(iso: string): string {
 .wa-row {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin-top: 8px;
+  gap: var(--hf-s-sm);
+  margin-top: var(--hf-s-sm);
 }
 .wa-grow {
   flex: 1;
@@ -252,10 +252,10 @@ function fmt(iso: string): string {
 .wa-input {
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(139, 155, 122, 0.2);
-  border-radius: 6px;
+  border-radius: var(--hf-r-xs);
   color: #e8e4d8;
-  font-size: 12px;
-  padding: 6px 10px;
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xs) var(--hf-s-sm);
   outline: none;
 }
 .wa-input::placeholder {
@@ -267,19 +267,19 @@ function fmt(iso: string): string {
 .wa-select {
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(139, 155, 122, 0.2);
-  border-radius: 6px;
+  border-radius: var(--hf-r-xs);
   color: #e8e4d8;
-  font-size: 12px;
-  padding: 6px 8px;
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xs) var(--hf-s-sm);
   outline: none;
 }
 .wa-btn {
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(139, 155, 122, 0.25);
-  border-radius: 6px;
+  border-radius: var(--hf-r-xs);
   color: rgba(232, 228, 216, 0.85);
-  font-size: 12px;
-  padding: 6px 14px;
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xs) var(--hf-s-md);
   cursor: pointer;
   transition: background 0.2s;
 }
@@ -296,22 +296,22 @@ function fmt(iso: string): string {
   color: #e8e4d8;
 }
 .wa-record {
-  padding: 8px 0;
+  padding: var(--hf-s-sm) 0;
   border-bottom: 1px dashed rgba(139, 155, 122, 0.12);
 }
 .wa-record:last-child {
   border-bottom: none;
 }
 .wa-record-content {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: rgba(232, 228, 216, 0.85);
-  margin: 0 0 4px;
+  margin: 0 0 var(--hf-s-xs);
 }
 .wa-record-meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  font-size: 11px;
+  gap: var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
 }
 .wa-record-num {
   color: rgba(232, 228, 216, 0.5);

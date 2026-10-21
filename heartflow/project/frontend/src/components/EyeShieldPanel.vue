@@ -88,9 +88,9 @@ function warmthColor(w: number): string {
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding: 18px;
-  border-radius: 18px;
+  gap: var(--hf-s-md);
+  padding: var(--hf-s-lg);
+  border-radius: var(--hf-r-lg);
   background: rgba(14, 16, 24, 0.42);
   border: 1px solid rgba(255, 255, 255, 0.06);
   backdrop-filter: blur(10px);
@@ -99,30 +99,30 @@ function warmthColor(w: number): string {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 .es-panel-title {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-weight: 600;
   letter-spacing: 1px;
   color: rgba(240, 242, 255, 0.92);
 }
 .es-panel-sub {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   letter-spacing: 1px;
   color: var(--text-low);
 }
 .es-block {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 12px;
-  border-radius: 12px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.05);
 }
 .es-block-label {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   font-weight: 600;
   letter-spacing: 1px;
   color: var(--text-medium);
@@ -130,28 +130,28 @@ function warmthColor(w: number): string {
 .es-state {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--hf-s-xs);
   flex-wrap: wrap;
 }
 .es-phase {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-weight: 600;
   color: rgba(240, 242, 255, 0.9);
 }
 .es-chip {
-  font-size: 9px;
-  padding: 2px 8px;
-  border-radius: 10px;
+  font-size: var(--hf-f-micro);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.05);
   color: var(--text-medium);
 }
 .es-curve {
   display: flex;
   align-items: flex-end;
-  gap: 2px;
+  gap: var(--hf-s-xxs);
   height: 64px;
-  padding: 6px;
-  border-radius: 8px;
+  padding: var(--hf-s-xs);
+  border-radius: var(--hf-r-sm);
   background: rgba(255, 255, 255, 0.03);
 }
 .es-curve-col {
@@ -162,12 +162,12 @@ function warmthColor(w: number): string {
 }
 .es-curve-bar {
   width: 100%;
-  border-radius: 2px 2px 0 0;
+  border-radius: var(--hf-r-hair) var(--hf-r-hair) 0 0;
   opacity: 0.75;
 }
 .es-hint {
   margin: 0;
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: var(--text-low);
   text-align: center;
 }
@@ -177,8 +177,8 @@ function warmthColor(w: number): string {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  font-size: 12px;
+  gap: var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
   color: rgba(240, 242, 255, 0.8);
 }
 .es-slider-row em {
@@ -194,12 +194,12 @@ function warmthColor(w: number): string {
   accent-color: #e0a96d;
 }
 .es-select-row select {
-  padding: 5px 8px;
-  border-radius: 8px;
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(255, 255, 255, 0.1);
   background: rgba(255, 255, 255, 0.04);
   color: rgba(240, 242, 255, 0.85);
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
 }
 </style>

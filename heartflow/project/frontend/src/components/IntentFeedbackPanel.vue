@@ -134,9 +134,9 @@ function resetNow(): void {
 .ifp {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding: 18px 18px 20px;
-  border-radius: 18px;
+  gap: var(--hf-s-md);
+  padding: var(--hf-s-lg) var(--hf-s-lg) var(--hf-s-xl);
+  border-radius: var(--hf-r-lg);
   background: rgba(14, 16, 24, 0.42);
   border: 1px solid rgba(255, 255, 255, 0.06);
   backdrop-filter: blur(10px);
@@ -148,16 +148,16 @@ function resetNow(): void {
   display: flex;
   align-items: baseline;
   justify-content: center;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 .ifp-title {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-weight: 600;
   letter-spacing: 1px;
   color: rgba(240, 242, 255, 0.92);
 }
 .ifp-sub {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   letter-spacing: 1px;
   color: var(--text-low);
 }
@@ -165,35 +165,35 @@ function resetNow(): void {
 .ifp-stats {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .ifp-stat {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
-  padding: 10px 6px;
-  border-radius: 12px;
+  gap: var(--hf-s-xs);
+  padding: var(--hf-s-sm) var(--hf-s-xs);
+  border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.05);
 }
 .ifp-stat-value {
-  font-size: 15px;
+  font-size: var(--hf-f-base);
   font-weight: 600;
   color: rgba(196, 160, 184, 0.95);
 }
 .ifp-stat-label {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: var(--text-low);
 }
 
 .ifp-block {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 .ifp-block-title {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   font-weight: 600;
   letter-spacing: 2px;
   color: var(--text-medium);
@@ -204,44 +204,44 @@ function resetNow(): void {
 .ifp-weight-list {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .ifp-weight {
-  padding: 10px 12px;
-  border-radius: 12px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.05);
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .ifp-weight-head {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .ifp-weight-icon {
-  font-size: 14px;
+  font-size: var(--hf-icon-micro);
 }
 .ifp-weight-name {
   flex: 1;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-weight: 600;
   color: rgba(240, 242, 255, 0.85);
 }
 .ifp-weight-count {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: var(--text-low);
 }
 .ifp-weight-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 .ifp-kw {
-  font-size: 10px;
-  padding: 2px 8px;
-  border-radius: 10px;
+  font-size: var(--hf-f-micro);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-md);
   color: rgba(var(--accent-rgb), 0.75);
   background: rgba(var(--accent-rgb), 0.1);
 }
@@ -254,34 +254,34 @@ function resetNow(): void {
 .ifp-fb-list {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .ifp-fb {
-  padding: 10px 12px;
-  border-radius: 12px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.05);
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 .ifp-fb-head {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .ifp-fb-input {
   flex: 1;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(240, 242, 255, 0.85);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 .ifp-fb-badge {
-  font-size: 10px;
-  padding: 2px 8px;
-  border-radius: 10px;
+  font-size: var(--hf-f-micro);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-md);
 }
 .ifp-fb-badge--ok {
   color: rgba(138, 154, 122, 0.9);
@@ -294,8 +294,8 @@ function resetNow(): void {
 .ifp-fb-meta {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 10px;
+  gap: var(--hf-s-sm);
+  font-size: var(--hf-f-micro);
   color: var(--text-low);
 }
 .ifp-fb-time {
@@ -304,7 +304,7 @@ function resetNow(): void {
 
 .ifp-empty {
   margin: 0;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-low);
   text-align: center;
   line-height: 1.6;
@@ -315,9 +315,9 @@ function resetNow(): void {
   justify-content: flex-end;
 }
 .ifp-btn {
-  font-size: 11px;
-  padding: 6px 14px;
-  border-radius: 10px;
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xs) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   border: 1px solid rgba(196, 106, 90, 0.25);
   background: rgba(196, 106, 90, 0.12);
   color: rgba(240, 242, 255, 0.85);

@@ -139,122 +139,122 @@ function fmtDate(iso: string): string {
 .stp {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding: 16px;
+  gap: var(--hf-s-md);
+  padding: var(--hf-s-lg);
   border: 1px solid var(--border, rgba(120, 140, 120, 0.25));
-  border-radius: 12px;
+  border-radius: var(--hf-r-md);
   background: var(--bg-surface, rgba(255, 255, 255, 0.03));
 }
 .stp-head {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--hf-s-xxs);
 }
 .stp-title {
-  font-size: 15px;
+  font-size: var(--hf-f-base);
   font-weight: 600;
   color: var(--text, #e8ece4);
 }
 .stp-sub {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-dim, rgba(232, 224, 216, 0.48));
 }
 .stp-block {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 12px;
-  border-radius: 10px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.03);
 }
 .stp-block-label {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-weight: 600;
   color: var(--accent, #d4a574);
 }
 .stp-current {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 .stp-season-icon {
-  font-size: 28px;
+  font-size: var(--hf-icon-xl);
 }
 .stp-current-body {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--hf-s-xxs);
   flex: 1;
 }
 .stp-current-name {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   color: var(--text, #e8ece4);
 }
 .stp-current-theme,
 .stp-current-meta {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-dim, rgba(232, 224, 216, 0.48));
 }
 .stp-days {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--accent, #d4a574);
   white-space: nowrap;
 }
 .stp-transition {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: #c46a5a;
 }
 .stp-highlights {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 .stp-highlight {
-  font-size: 11px;
-  padding: 2px 8px;
-  border-radius: 999px;
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
   background: rgba(138, 154, 122, 0.15);
   color: var(--text-dim, rgba(232, 224, 216, 0.48));
 }
 .stp-advice {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .stp-advice-item {
   display: flex;
-  gap: 8px;
+  gap: var(--hf-s-sm);
   align-items: flex-start;
 }
 .stp-advice-icon {
-  font-size: 16px;
+  font-size: var(--hf-icon-sm);
 }
 .stp-advice-body {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--hf-s-xxs);
 }
 .stp-advice-title {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text, #e8ece4);
 }
 .stp-advice-line {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-dim, rgba(232, 224, 216, 0.48));
   margin: 0;
 }
 .stp-checkin-row {
   display: flex;
-  gap: 8px;
+  gap: var(--hf-s-sm);
   align-items: center;
 }
 .stp-checkin-btn {
-  padding: 6px 12px;
+  padding: var(--hf-s-xs) var(--hf-s-md);
   border: 1px solid rgba(138, 154, 122, 0.4);
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   background: transparent;
   color: var(--accent, #d4a574);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   cursor: pointer;
 }
 .stp-checkin-btn.done {
@@ -263,23 +263,23 @@ function fmtDate(iso: string): string {
 }
 .stp-input {
   flex: 1;
-  padding: 6px 10px;
+  padding: var(--hf-s-xs) var(--hf-s-sm);
   border: 1px solid rgba(120, 140, 120, 0.25);
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   background: rgba(0, 0, 0, 0.2);
   color: var(--text, #e8ece4);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
 }
 .stp-checkin-list {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--hf-s-xs);
 }
 .stp-checkin {
   display: flex;
-  gap: 8px;
+  gap: var(--hf-s-sm);
   align-items: center;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
 }
 .stp-checkin-term {
   color: var(--accent, #d4a574);
@@ -293,7 +293,7 @@ function fmtDate(iso: string): string {
   color: var(--text-dim, rgba(232, 224, 216, 0.48));
 }
 .stp-empty {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-dim, rgba(232, 224, 216, 0.48));
   margin: 0;
 }

@@ -152,17 +152,17 @@ function handleDispatch(taskType: string) {
 .advisor-scheduler {
   background: rgba(14, 16, 24, 0.92);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 16px;
-  padding: 16px;
+  border-radius: var(--hf-r-lg);
+  padding: var(--hf-s-lg);
   backdrop-filter: blur(14px);
   min-width: 280px;
 }
 
 .as-title {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-weight: 600;
   color: rgba(255, 255, 255, 0.75);
-  margin: 0 0 12px;
+  margin: 0 0 var(--hf-s-md);
   letter-spacing: 0.5px;
 }
 
@@ -170,63 +170,63 @@ function handleDispatch(taskType: string) {
 .as-awareness-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
-  margin-bottom: 16px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-lg);
 }
 
 .as-awareness-card {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2px;
-  padding: 10px 4px;
+  gap: var(--hf-s-xxs);
+  padding: var(--hf-s-sm) var(--hf-s-xs);
   background: var(--bg-surface);
-  border-radius: 10px;
+  border-radius: var(--hf-r-md);
   border: 1px solid rgba(255, 255, 255, 0.05);
 }
 
 .as-card-icon {
-  font-size: 16px;
+  font-size: var(--hf-icon-sm);
   line-height: 1;
 }
 
 .as-card-value {
-  font-size: 18px;
+  font-size: var(--hf-f-lg);
   font-weight: 700;
   color: rgba(255, 255, 255, 0.85);
   line-height: 1.2;
 }
 
 .as-card-label {
-  font-size: 9px;
+  font-size: var(--hf-f-micro);
   color: rgba(255, 255, 255, 0.35);
   letter-spacing: 0.3px;
 }
 
 /* ========== 分身调度 ========== */
 .as-section-title {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   font-weight: 500;
   color: rgba(255, 255, 255, 0.45);
-  margin: 0 0 8px;
+  margin: 0 0 var(--hf-s-sm);
   letter-spacing: 0.5px;
 }
 
 .as-dispatch-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 8px;
-  margin-bottom: 16px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-lg);
 }
 
 .as-dispatch-card {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
-  padding: 12px 8px;
+  gap: var(--hf-s-xs);
+  padding: var(--hf-s-md) var(--hf-s-sm);
   border: 1px solid rgba(255, 255, 255, 0.06);
-  border-radius: 12px;
+  border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.02);
   cursor: pointer;
   transition: all 0.2s;
@@ -245,12 +245,12 @@ function handleDispatch(taskType: string) {
 }
 
 .as-dispatch-icon {
-  font-size: 20px;
+  font-size: var(--hf-icon-md);
   line-height: 1;
 }
 
 .as-dispatch-label {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   font-weight: 500;
   color: rgba(255, 255, 255, 0.6);
 }
@@ -259,38 +259,38 @@ function handleDispatch(taskType: string) {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1px;
-  margin-top: 2px;
+  gap: var(--hf-s-xxs);
+  margin-top: var(--hf-s-xxs);
 }
 
 .as-result-name {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   font-weight: 600;
   color: rgba(var(--accent-rgb), 0.8);
 }
 
 .as-result-affinity {
-  font-size: 9px;
+  font-size: var(--hf-f-micro);
   color: rgba(var(--accent-rgb), 0.5);
 }
 
 .as-dispatch-hint {
-  font-size: 9px;
+  font-size: var(--hf-f-micro);
   color: rgba(255, 255, 255, 0.4);
-  margin-top: 2px;
+  margin-top: var(--hf-s-xxs);
 }
 
 /* ========== 进度展示 ========== */
 .as-progress-list {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 
 .as-progress-item {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--hf-s-xs);
 }
 
 .as-progress-header {
@@ -300,12 +300,12 @@ function handleDispatch(taskType: string) {
 }
 
 .as-progress-label {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: rgba(255, 255, 255, 0.5);
 }
 
 .as-progress-count {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: rgba(255, 255, 255, 0.5);
   font-weight: 500;
 }
@@ -313,14 +313,14 @@ function handleDispatch(taskType: string) {
 .as-progress-track {
   width: 100%;
   height: 4px;
-  border-radius: 2px;
+  border-radius: var(--hf-r-hair);
   background: rgba(255, 255, 255, 0.06);
   overflow: hidden;
 }
 
 .as-progress-fill {
   height: 100%;
-  border-radius: 2px;
+  border-radius: var(--hf-r-hair);
   transition: width 0.5s ease;
 }
 

@@ -310,20 +310,20 @@ function soundscapeLabel(soundscape: string): string {
 /* ---- 仪式分类 ---- */
 .ritual-categories {
   display: flex;
-  gap: 6px;
+  gap: var(--hf-s-xs);
   flex-wrap: wrap;
 }
 
 .ritual-cat-btn {
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 8px 14px;
+  gap: var(--hf-s-xs);
+  padding: var(--hf-s-sm) var(--hf-s-md);
   background: var(--card-bg);
   border: 1px solid var(--card-border);
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   color: var(--text-secondary);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
   transition: all var(--transition);
@@ -343,12 +343,12 @@ function soundscapeLabel(soundscape: string): string {
 }
 
 .rcb-icon {
-  font-size: 16px;
+  font-size: var(--hf-icon-sm);
   line-height: 1;
 }
 
 .rcb-label {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   letter-spacing: 0.5px;
 }
 
@@ -356,14 +356,14 @@ function soundscapeLabel(soundscape: string): string {
 .ritual-list {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .ritual-card {
-  padding: 14px 16px;
+  padding: var(--hf-s-md) var(--hf-s-lg);
   background: var(--card-bg);
   border: 1px solid var(--card-border);
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   cursor: pointer;
   transition: all var(--transition);
 }
@@ -388,58 +388,58 @@ function soundscapeLabel(soundscape: string): string {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 6px;
+  margin-bottom: var(--hf-s-xs);
 }
 
 .rc-name {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   color: var(--text-primary);
   letter-spacing: 0.5px;
 }
 
 .rc-count {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
   background: rgba(122, 184, 122, 0.08);
-  padding: 2px 8px;
-  border-radius: 4px;
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-xs);
 }
 
 .rc-desc {
-  margin: 0 0 8px;
-  font-size: 11px;
+  margin: 0 0 var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
   line-height: 1.4;
 }
 
 .rc-meta {
   display: flex;
-  gap: 12px;
-  margin-bottom: 6px;
+  gap: var(--hf-s-md);
+  margin-bottom: var(--hf-s-xs);
 }
 
 .rc-duration {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
 }
 
 .rc-recovery {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--accent);
 }
 
 .rc-tags {
   display: flex;
-  gap: 4px;
+  gap: var(--hf-s-xs);
   flex-wrap: wrap;
 }
 
 .rc-tag {
-  font-size: 9px;
-  padding: 2px 6px;
+  font-size: var(--hf-f-micro);
+  padding: var(--hf-s-xxs) var(--hf-s-xs);
   background: rgba(122, 184, 122, 0.06);
   border: 1px solid rgba(122, 184, 122, 0.1);
-  border-radius: 3px;
+  border-radius: var(--hf-r-hair);
   color: var(--text-secondary);
 }
 
@@ -449,19 +449,19 @@ function soundscapeLabel(soundscape: string): string {
   align-items: center;
   justify-content: center;
   
-  margin-left: 12px;
-  padding: 4px 14px;
+  margin-left: var(--hf-s-md);
+  padding: var(--hf-s-xs) var(--hf-s-md);
   background: rgba(122, 184, 122, 0.15);
   border: 1px solid rgba(122, 184, 122, 0.25);
-  border-radius: 6px;
+  border-radius: var(--hf-r-xs);
   color: var(--accent);
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
   transition: all var(--transition);
   letter-spacing: 0.5px;
 
-  min-height: 26px;
+  min-height: var(--hf-ctrl-mini);
 }
 
 .ritual-execute-btn:hover {
@@ -476,8 +476,8 @@ function soundscapeLabel(soundscape: string): string {
 
 .ritual-step {
   display: flex;
-  gap: 14px;
-  padding: 4px 0;
+  gap: var(--hf-s-md);
+  padding: var(--hf-s-xs) 0;
 }
 
 .rs-connector {
@@ -495,7 +495,7 @@ function soundscapeLabel(soundscape: string): string {
   background: var(--card-border);
   border: 2px solid var(--card-border);
   transition: all 0.3s ease;
-  margin-top: 6px;
+  margin-top: var(--hf-s-xs);
 }
 
 .ritual-step--active .rs-dot {
@@ -523,35 +523,35 @@ function soundscapeLabel(soundscape: string): string {
 
 .rs-content {
   flex: 1;
-  padding: 6px 0 12px;
+  padding: var(--hf-s-xs) 0 var(--hf-s-md);
 }
 
 .rs-header {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin-bottom: 4px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-xs);
 }
 
 .rs-order {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: var(--text-secondary);
   background: var(--card-bg);
-  padding: 1px 6px;
-  border-radius: 3px;
+  padding: var(--hf-s-xxs) var(--hf-s-xs);
+  border-radius: var(--hf-r-hair);
 }
 
 .rs-duration {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: var(--text-secondary);
 }
 
 .rs-action {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: var(--text-primary);
   letter-spacing: 0.5px;
   display: block;
-  margin-bottom: 2px;
+  margin-bottom: var(--hf-s-xxs);
 }
 
 .ritual-step--active .rs-action {
@@ -560,15 +560,15 @@ function soundscapeLabel(soundscape: string): string {
 
 .rs-desc {
   margin: 0;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
   line-height: 1.4;
 }
 
 .rs-soundscape {
   display: inline-block;
-  margin-top: 4px;
-  font-size: 10px;
+  margin-top: var(--hf-s-xs);
+  font-size: var(--hf-f-micro);
   color: var(--text-secondary);
   opacity: 0.7;
 }
@@ -577,14 +577,14 @@ function soundscapeLabel(soundscape: string): string {
 .ritual-garden {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 
 .garden-plant {
-  padding: 16px 12px;
+  padding: var(--hf-s-lg) var(--hf-s-md);
   background: var(--card-bg);
   border: 1px solid var(--card-border);
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   text-align: center;
   transition: all var(--transition);
 }
@@ -603,12 +603,12 @@ function soundscapeLabel(soundscape: string): string {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
-  margin-bottom: 8px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-sm);
 }
 
 .gp-emoji {
-  font-size: 28px;
+  font-size: var(--hf-icon-xl);
   line-height: 1;
 }
 
@@ -616,66 +616,66 @@ function soundscapeLabel(soundscape: string): string {
   width: 100%;
   height: 4px;
   background: rgba(122, 184, 122, 0.1);
-  border-radius: 2px;
+  border-radius: var(--hf-r-hair);
   overflow: hidden;
 }
 
 .gp-progress-fill {
   height: 100%;
-  border-radius: 2px;
+  border-radius: var(--hf-r-hair);
   transition: width 0.5s ease;
 }
 
 .gp-info {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--hf-s-xxs);
 }
 
 .gp-name {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-primary);
   letter-spacing: 0.5px;
 }
 
 .gp-phase {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: var(--text-secondary);
 }
 
 
 /* ---- 日历 ---- */
 .cal-month {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
-  margin-left: 8px;
+  margin-left: var(--hf-s-sm);
   font-weight: 300;
 }
 
 .ritual-calendar {
   background: var(--card-bg);
   border: 1px solid var(--card-border);
-  border-radius: 8px;
-  padding: 16px;
+  border-radius: var(--hf-r-sm);
+  padding: var(--hf-s-lg);
 }
 
 .cal-weekdays {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
-  margin-bottom: 8px;
+  margin-bottom: var(--hf-s-sm);
 }
 
 .cal-weekday {
   text-align: center;
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: var(--text-secondary);
-  padding: 4px 0;
+  padding: var(--hf-s-xs) 0;
 }
 
 .cal-grid {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
-  gap: 2px;
+  gap: var(--hf-s-xxs);
 }
 
 .cal-day {
@@ -684,9 +684,9 @@ function soundscapeLabel(soundscape: string): string {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 2px;
-  border-radius: 4px;
-  font-size: 12px;
+  gap: var(--hf-s-xxs);
+  border-radius: var(--hf-r-xs);
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
   transition: all var(--transition);
 }
@@ -706,7 +706,7 @@ function soundscapeLabel(soundscape: string): string {
 }
 
 .cal-day-num {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
 }
 
 .cal-day-dot {
@@ -718,23 +718,23 @@ function soundscapeLabel(soundscape: string): string {
 
 .cal-legend {
   display: flex;
-  gap: 16px;
-  margin-top: 12px;
+  gap: var(--hf-s-lg);
+  margin-top: var(--hf-s-md);
   justify-content: center;
 }
 
 .cal-legend-item {
   display: flex;
   align-items: center;
-  gap: 4px;
-  font-size: 10px;
+  gap: var(--hf-s-xs);
+  font-size: var(--hf-f-micro);
   color: var(--text-secondary);
 }
 
 .cal-legend-dot {
   width: 8px;
   height: 8px;
-  border-radius: 2px;
+  border-radius: var(--hf-r-hair);
 }
 
 .cal-legend-dot--rest {
@@ -751,12 +751,12 @@ function soundscapeLabel(soundscape: string): string {
 .ritual-fatigue {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: var(--hf-s-lg);
 }
 
 .rf-levels {
   display: flex;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 
 .rf-level-btn {
@@ -764,13 +764,13 @@ function soundscapeLabel(soundscape: string): string {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
-  padding: 10px 6px;
+  gap: var(--hf-s-xs);
+  padding: var(--hf-s-sm) var(--hf-s-xs);
   background: var(--card-bg);
   border: 1px solid var(--card-border);
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   color: var(--text-secondary);
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
   transition: all var(--transition);
@@ -788,35 +788,35 @@ function soundscapeLabel(soundscape: string): string {
 }
 
 .rfl-icon {
-  font-size: 18px;
+  font-size: var(--hf-icon-sm);
   line-height: 1;
 }
 
 .rfl-label {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   letter-spacing: 0.5px;
 }
 
 .rf-prescription {
   background: var(--card-bg);
   border: 1px solid var(--card-border);
-  border-radius: 8px;
-  padding: 16px;
+  border-radius: var(--hf-r-sm);
+  padding: var(--hf-s-lg);
 }
 
 .rfp-header {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin-bottom: 12px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-md);
 }
 
 .rfp-icon {
-  font-size: 18px;
+  font-size: var(--hf-icon-sm);
 }
 
 .rfp-title {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   color: var(--text-primary);
   letter-spacing: 0.5px;
 }
@@ -824,14 +824,14 @@ function soundscapeLabel(soundscape: string): string {
 .rfp-body {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .rfp-item {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 6px 0;
+  padding: var(--hf-s-xs) 0;
   border-bottom: 1px solid var(--card-border);
 }
 
@@ -840,35 +840,35 @@ function soundscapeLabel(soundscape: string): string {
 }
 
 .rfp-item-label {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
 }
 
 .rfp-item-value {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-primary);
   letter-spacing: 0.5px;
 }
 
 .rfp-cautions {
-  margin-top: 8px;
-  padding: 10px;
+  margin-top: var(--hf-s-sm);
+  padding: var(--hf-s-sm);
   background: rgba(232, 160, 64, 0.06);
   border: 1px solid rgba(232, 160, 64, 0.12);
-  border-radius: 6px;
+  border-radius: var(--hf-r-xs);
 }
 
 .rfp-cautions-label {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: #e8a040;
   display: block;
-  margin-bottom: 4px;
+  margin-bottom: var(--hf-s-xs);
 }
 
 .rfp-cautions-list {
   margin: 0;
-  padding-left: 16px;
-  font-size: 11px;
+  padding-left: var(--hf-s-lg);
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
   line-height: 1.5;
 }

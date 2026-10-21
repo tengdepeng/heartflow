@@ -817,7 +817,7 @@ function handleSelectMetaphor(type: MetaphorType) {
   min-height: 100%;
   display: flex;
   flex-direction: column;
-  gap: 40px;
+  gap: var(--hf-s-4xl);
   background: transparent;
   overflow: hidden;
 }
@@ -964,24 +964,24 @@ function handleSelectMetaphor(type: MetaphorType) {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  margin-bottom: 16px;
-  font-size: 12px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-lg);
+  font-size: var(--hf-f-xs);
 }
 
 .breadcrumb-link {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: var(--hf-s-xs);
   color: var(--text-muted, rgba(232, 224, 216, 0.44));
   text-decoration: none;
   background: none;
   border: none;
-  padding: 4px 8px;
-  border-radius: 6px;
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  border-radius: var(--hf-r-xs);
   cursor: pointer;
   font-family: inherit;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   transition: all 0.25s ease;
 }
 
@@ -1004,7 +1004,7 @@ function handleSelectMetaphor(type: MetaphorType) {
 
 .breadcrumb-sep {
   color: var(--text-muted, rgba(232, 224, 216, 0.44));
-  font-size: 14px;
+  font-size: var(--hf-f-base);
 }
 
 .orn-line {
@@ -1020,7 +1020,7 @@ function handleSelectMetaphor(type: MetaphorType) {
 }
 
 .orn-diamond {
-  font-size: 9px;
+  font-size: var(--hf-f-micro);
   color: var(--mw-accent, #b8a080);
   opacity: 0.4;
 }
@@ -1034,11 +1034,11 @@ function handleSelectMetaphor(type: MetaphorType) {
 .section-label {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 14px;
+  gap: var(--hf-s-sm);
+  font-size: var(--hf-f-base);
   font-weight: 500;
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
-  margin: 0 0 6px;
+  margin: 0 0 var(--hf-s-xs);
   letter-spacing: 0.5px;
 }
 
@@ -1048,12 +1048,12 @@ function handleSelectMetaphor(type: MetaphorType) {
 }
 
 .section-desc {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   line-height: 1.6;
   color: var(--text-muted, rgba(232, 224, 216, 0.44));
-  margin: 0 0 16px;
+  margin: 0 0 var(--hf-s-lg);
   font-style: italic;
-  padding-left: 24px;
+  padding-left: var(--hf-s-2xl);
   border-left: 2px solid rgba(184, 160, 128, 0.15);
 }
 
@@ -1063,14 +1063,14 @@ function handleSelectMetaphor(type: MetaphorType) {
 .pack-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
+  gap: var(--hf-s-md);
 }
 
 .pack-card {
   position: relative;
   display: flex;
   flex-direction: column;
-  border-radius: 14px;
+  border-radius: var(--hf-r-lg);
   background: var(--mw-surface);
   border: 1px solid var(--mw-border);
   overflow: hidden;
@@ -1102,15 +1102,15 @@ function handleSelectMetaphor(type: MetaphorType) {
 }
 
 .pack-card-body {
-  padding: 14px 16px 16px;
+  padding: var(--hf-s-md) var(--hf-s-lg) var(--hf-s-lg);
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .pack-card-color-swatch {
   display: flex;
-  gap: 5px;
+  gap: var(--hf-s-xs);
   align-items: center;
 }
 
@@ -1123,7 +1123,7 @@ function handleSelectMetaphor(type: MetaphorType) {
 }
 
 .pack-card-name {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-weight: 500;
   color: var(--text-primary, #e8e0d8);
   margin: 0;
@@ -1131,7 +1131,7 @@ function handleSelectMetaphor(type: MetaphorType) {
 }
 
 .pack-card-mode {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: var(--text-muted, rgba(232, 224, 216, 0.44));
   letter-spacing: 0.5px;
 }
@@ -1157,23 +1157,23 @@ function handleSelectMetaphor(type: MetaphorType) {
 .create-pack-form {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding: 20px;
-  border-radius: 14px;
+  gap: var(--hf-s-md);
+  padding: var(--hf-s-xl);
+  border-radius: var(--hf-r-lg);
   background: var(--mw-surface);
   border: 1px solid var(--mw-border);
 }
 
 .create-pack-row {
   display: flex;
-  gap: 12px;
+  gap: var(--hf-s-md);
   align-items: flex-end;
 }
 
 .form-group {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--hf-s-xs);
   flex: 1;
 }
 
@@ -1183,18 +1183,18 @@ function handleSelectMetaphor(type: MetaphorType) {
 }
 
 .form-label {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-muted, rgba(232, 224, 216, 0.44));
   letter-spacing: 0.5px;
 }
 
 .form-input {
-  padding: 9px 12px;
-  border-radius: 8px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
   border: 1px solid var(--mw-border, rgba(var(--accent-rgb), 0.08));
   background: var(--card-bg);
   color: var(--text-primary, #e8e0d8);
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-family: inherit;
   outline: none;
   transition: all 0.25s ease;
@@ -1210,61 +1210,61 @@ function handleSelectMetaphor(type: MetaphorType) {
 }
 
 .form-input--sm {
-  padding: 6px 8px;
-  font-size: 12px;
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
 }
 
 .form-input--color-text {
   flex: 1;
   min-width: 0;
   font-family: 'JetBrains Mono', 'Consolas', monospace;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   letter-spacing: 0.5px;
 }
 
 .form-input--color-picker {
   width: 34px;
   height: 34px;
-  padding: 2px;
-  border-radius: 6px;
+  padding: var(--hf-s-xxs);
+  border-radius: var(--hf-r-xs);
   cursor: pointer;
   flex-shrink: 0;
 }
 
 .form-input--color-picker::-webkit-color-swatch-wrapper {
-  padding: 2px;
+  padding: var(--hf-s-xxs);
 }
 
 .form-input--color-picker::-webkit-color-swatch {
   border: none;
-  border-radius: 4px;
+  border-radius: var(--hf-r-xs);
 }
 
 .color-input-wrap {
   display: flex;
-  gap: 6px;
+  gap: var(--hf-s-xs);
   align-items: center;
 }
 
 .mode-toggle {
   display: flex;
-  gap: 4px;
+  gap: var(--hf-s-xs);
   background: var(--card-bg);
-  border-radius: 8px;
-  padding: 3px;
+  border-radius: var(--hf-r-sm);
+  padding: var(--hf-s-xxs);
   border: 1px solid var(--mw-border);
 }
 
 .mode-btn {
   display: flex;
   align-items: center;
-  gap: 4px;
-  padding: 6px 12px;
-  border-radius: 6px;
+  gap: var(--hf-s-xs);
+  padding: var(--hf-s-xs) var(--hf-s-md);
+  border-radius: var(--hf-r-xs);
   border: none;
   background: transparent;
   color: var(--text-muted, rgba(232, 224, 216, 0.44));
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
   transition: all 0.25s ease;
@@ -1283,9 +1283,9 @@ function handleSelectMetaphor(type: MetaphorType) {
 .create-pack-preview {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 10px 14px;
-  border-radius: 8px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
   background: rgba(var(--bg-card-rgb), 0.3);
   border: 1px solid rgba(184, 160, 128, 0.08);
 }
@@ -1293,19 +1293,19 @@ function handleSelectMetaphor(type: MetaphorType) {
 .preview-swatch {
   width: 28px;
   height: 28px;
-  border-radius: 6px;
+  border-radius: var(--hf-r-xs);
   border: 1px solid rgba(255, 255, 255, 0.08);
   flex-shrink: 0;
 }
 
 .preview-label {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: var(--text-primary, #e8e0d8);
   font-weight: 500;
 }
 
 .preview-mode {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: var(--text-muted, rgba(232, 224, 216, 0.44));
   margin-left: auto;
   letter-spacing: 0.5px;
@@ -1315,13 +1315,13 @@ function handleSelectMetaphor(type: MetaphorType) {
 .mw-btn {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 10px 18px;
-  border-radius: 10px;
+  gap: var(--hf-s-xs);
+  padding: var(--hf-s-sm) var(--hf-s-lg);
+  border-radius: var(--hf-r-md);
   border: 1px solid var(--mw-border, rgba(var(--accent-rgb), 0.08));
   background: var(--mw-surface, rgba(42, 36, 30, 0.4));
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
   white-space: nowrap;
@@ -1369,7 +1369,7 @@ function handleSelectMetaphor(type: MetaphorType) {
 .metaphor-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
+  gap: var(--hf-s-md);
 }
 
 .metaphor-card {
@@ -1377,9 +1377,9 @@ function handleSelectMetaphor(type: MetaphorType) {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
-  padding: 20px 16px;
-  border-radius: 14px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-xl) var(--hf-s-lg);
+  border-radius: var(--hf-r-lg);
   background: var(--mw-surface);
   border: 1px solid var(--mw-border);
   cursor: pointer;
@@ -1423,12 +1423,12 @@ function handleSelectMetaphor(type: MetaphorType) {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
+  gap: var(--hf-s-xs);
   text-align: center;
 }
 
 .metaphor-name {
-  font-size: 15px;
+  font-size: var(--hf-f-base);
   font-weight: 500;
   color: var(--text-primary, #e8e0d8);
   margin: 0;
@@ -1436,7 +1436,7 @@ function handleSelectMetaphor(type: MetaphorType) {
 }
 
 .metaphor-desc {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   line-height: 1.4;
   color: var(--text-muted, rgba(232, 224, 216, 0.44));
   margin: 0;
@@ -1463,9 +1463,9 @@ function handleSelectMetaphor(type: MetaphorType) {
 .palette-editor {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 16px;
-  border-radius: 14px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-lg);
+  border-radius: var(--hf-r-lg);
   background: var(--mw-surface);
   border: 1px solid var(--mw-border);
 }
@@ -1473,9 +1473,9 @@ function handleSelectMetaphor(type: MetaphorType) {
 .palette-row {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 6px 8px;
-  border-radius: 8px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
   transition: background 0.2s ease;
 }
 
@@ -1486,7 +1486,7 @@ function handleSelectMetaphor(type: MetaphorType) {
 .palette-color-preview {
   width: 28px;
   height: 28px;
-  border-radius: 6px;
+  border-radius: var(--hf-r-xs);
   border: 1px solid rgba(255, 255, 255, 0.06);
   flex-shrink: 0;
 }
@@ -1494,18 +1494,18 @@ function handleSelectMetaphor(type: MetaphorType) {
 .palette-color-info {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--hf-s-xxs);
   min-width: 64px;
 }
 
 .palette-color-key {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
   letter-spacing: 0.5px;
 }
 
 .palette-color-hex {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   font-family: 'JetBrains Mono', 'Consolas', monospace;
   color: var(--text-muted, rgba(232, 224, 216, 0.44));
 }
@@ -1513,7 +1513,7 @@ function handleSelectMetaphor(type: MetaphorType) {
 .palette-color-edit {
   margin-left: auto;
   display: flex;
-  gap: 6px;
+  gap: var(--hf-s-xs);
   align-items: center;
 }
 
@@ -1528,9 +1528,9 @@ function handleSelectMetaphor(type: MetaphorType) {
 
 .palette-actions {
   display: flex;
-  gap: 10px;
-  margin-top: 8px;
-  padding-top: 12px;
+  gap: var(--hf-s-sm);
+  margin-top: var(--hf-s-sm);
+  padding-top: var(--hf-s-md);
   border-top: 1px solid var(--mw-border);
 }
 
@@ -1540,15 +1540,15 @@ function handleSelectMetaphor(type: MetaphorType) {
 .room-override-list {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 
 .room-override-card {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  padding: 14px 16px;
-  border-radius: 14px;
+  gap: var(--hf-s-md);
+  padding: var(--hf-s-md) var(--hf-s-lg);
+  border-radius: var(--hf-r-lg);
   background: var(--mw-surface);
   border: 1px solid var(--mw-border);
   transition: all 0.25s ease;
@@ -1563,24 +1563,24 @@ function handleSelectMetaphor(type: MetaphorType) {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: var(--hf-s-md);
 }
 
 .room-override-id {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--hf-s-sm);
   min-width: 0;
 }
 
 .room-override-icon {
-  font-size: 16px;
+  font-size: var(--hf-icon-sm);
   opacity: 0.7;
   flex-shrink: 0;
 }
 
 .room-override-name {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-weight: 500;
   color: var(--text-primary, #e8e0d8);
   letter-spacing: 0.5px;
@@ -1590,12 +1590,12 @@ function handleSelectMetaphor(type: MetaphorType) {
   flex-shrink: 0;
   display: inline-flex;
   align-items: center;
-  padding: 6px 14px;
-  border-radius: 999px;
+  padding: var(--hf-s-xs) var(--hf-s-md);
+  border-radius: var(--hf-r-pill);
   border: 1px solid var(--mw-border);
   background: transparent;
   color: var(--text-muted, rgba(232, 224, 216, 0.44));
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
   white-space: nowrap;
@@ -1616,27 +1616,27 @@ function handleSelectMetaphor(type: MetaphorType) {
 .room-override-controls {
   display: flex;
   flex-wrap: wrap;
-  gap: 14px;
+  gap: var(--hf-s-md);
   align-items: flex-end;
-  padding-top: 12px;
+  padding-top: var(--hf-s-md);
   border-top: 1px solid var(--mw-border);
 }
 
 .ro-control {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 
 .ro-control .form-label {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-muted, rgba(232, 224, 216, 0.44));
   letter-spacing: 0.5px;
 }
 
 .ro-control .color-input-wrap {
   display: flex;
-  gap: 6px;
+  gap: var(--hf-s-xs);
   align-items: center;
 }
 
@@ -1659,16 +1659,16 @@ function handleSelectMetaphor(type: MetaphorType) {
    ============================================================= */
 .import-export-row {
   display: flex;
-  gap: 10px;
+  gap: var(--hf-s-sm);
   align-items: center;
 }
 
 /* ---- Message ---- */
 .mw-message {
-  font-size: 12px;
-  margin: 8px 0 0;
-  padding: 8px 14px;
-  border-radius: 8px;
+  font-size: var(--hf-f-xs);
+  margin: var(--hf-s-sm) 0 0;
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
   animation: mw-fade-in 0.3s ease;
 }
 
@@ -1695,19 +1695,19 @@ function handleSelectMetaphor(type: MetaphorType) {
   text-align: center;
   position: relative;
   z-index: 1;
-  margin-top: 8px;
+  margin-top: var(--hf-s-sm);
 }
 
 .colophon-ornament {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  margin: 12px 0;
+  gap: var(--hf-s-sm);
+  margin: var(--hf-s-md) 0;
 }
 
 .colophon-text {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-muted, rgba(232, 224, 216, 0.44));
   letter-spacing: 2px;
   font-style: italic;
@@ -1720,7 +1720,7 @@ function handleSelectMetaphor(type: MetaphorType) {
 @media (max-width: 860px) {
   .material-workshop {
     padding: 0 0 100px;
-    gap: 32px;
+    gap: var(--hf-s-3xl);
   }
 
   .pack-grid {
@@ -1728,12 +1728,12 @@ function handleSelectMetaphor(type: MetaphorType) {
   }
 
   .metaphor-grid {
-    gap: 10px;
+    gap: var(--hf-s-sm);
   }
 
   .create-pack-row {
     flex-direction: column;
-    gap: 10px;
+    gap: var(--hf-s-sm);
   }
 
   .form-group--compact {
@@ -1751,7 +1751,7 @@ function handleSelectMetaphor(type: MetaphorType) {
 @media (max-width: 639px) {
   .material-workshop {
     padding: 0 0 90px;
-    gap: 24px;
+    gap: var(--hf-s-2xl);
   }
 
   .orn-line {
@@ -1759,27 +1759,27 @@ function handleSelectMetaphor(type: MetaphorType) {
   }
 
   .orn-diamond {
-    font-size: 7px;
+    font-size: var(--hf-f-micro);
   }
 
   .breadcrumb-row {
-    font-size: 11px;
+    font-size: var(--hf-f-xs);
   }
 
   .breadcrumb-link {
-    font-size: 11px;
-    padding: 3px 6px;
+    font-size: var(--hf-f-xs);
+    padding: var(--hf-s-xxs) var(--hf-s-xs);
   }
 
   .section-desc {
-    font-size: 11px;
-    padding-left: 12px;
+    font-size: var(--hf-f-xs);
+    padding-left: var(--hf-s-md);
   }
 
   /* Style packs: single column */
   .pack-grid {
     grid-template-columns: 1fr;
-    gap: 10px;
+    gap: var(--hf-s-sm);
   }
 
   .pack-card:hover {
@@ -1789,12 +1789,12 @@ function handleSelectMetaphor(type: MetaphorType) {
   /* Metaphor: single column */
   .metaphor-grid {
     grid-template-columns: 1fr;
-    gap: 10px;
+    gap: var(--hf-s-sm);
   }
 
   .metaphor-card {
     flex-direction: row;
-    padding: 14px 16px;
+    padding: var(--hf-s-md) var(--hf-s-lg);
   }
 
   .metaphor-card:hover {
@@ -1807,22 +1807,22 @@ function handleSelectMetaphor(type: MetaphorType) {
   }
 
   .metaphor-name {
-    font-size: 14px;
+    font-size: var(--hf-f-base);
   }
 
   .metaphor-desc {
-    font-size: 10px;
+    font-size: var(--hf-f-micro);
   }
 
   /* Palette editor */
   .palette-row {
     flex-wrap: wrap;
-    gap: 8px;
+    gap: var(--hf-s-sm);
   }
 
   .palette-color-edit {
     width: 100%;
-    margin-left: 38px;
+    margin-left: var(--hf-s-4xl);
   }
 
   .palette-color-edit .form-input--color-text {
@@ -1851,11 +1851,11 @@ function handleSelectMetaphor(type: MetaphorType) {
   /* Create pack */
   .create-pack-row {
     flex-direction: column;
-    gap: 10px;
+    gap: var(--hf-s-sm);
   }
 
   .create-pack-form {
-    padding: 16px;
+    padding: var(--hf-s-lg);
   }
 
   .create-pack-form .mw-btn {
@@ -1874,11 +1874,11 @@ function handleSelectMetaphor(type: MetaphorType) {
 
   /* Colophon */
   .mw-colophon {
-    margin-top: 4px;
+    margin-top: var(--hf-s-xs);
   }
 
   .colophon-text {
-    font-size: 11px;
+    font-size: var(--hf-f-xs);
   }
 }
 </style>

@@ -195,7 +195,7 @@ function formatDate(dateStr: string): string {
 
 .drp-block {
   padding: 1.25rem 1.4rem;
-  border-radius: 14px;
+  border-radius: var(--hf-r-lg);
   background: var(--bg-surface, rgba(255, 255, 255, 0.03));
   border: 1px solid var(--border, #334155);
   --accent: #d4a574;
@@ -210,7 +210,7 @@ function formatDate(dateStr: string): string {
 /* INCR-536 · 铺入时间轴按钮 + 提示 */
 .drp-plan-btn {
   padding: 0.35rem 0.7rem;
-  border-radius: 6px;
+  border-radius: var(--hf-r-xs);
   border: 1px solid rgba(var(--accent-rgb, 212, 165, 116), 0.4);
   background: transparent;
   color: var(--accent, #d4a574);
@@ -241,7 +241,7 @@ function formatDate(dateStr: string): string {
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
 }
 .drp-tpl-card {
-  padding: 0.85rem 0.95rem; border-radius: 10px;
+  padding: 0.85rem 0.95rem; border-radius: var(--hf-r-md);
   background: rgba(var(--accent-rgb, 212, 165, 116), 0.06);
   border: 1px solid rgba(var(--accent-rgb, 212, 165, 116), 0.18);
 }
@@ -254,7 +254,7 @@ function formatDate(dateStr: string): string {
 .drp-tpl-dur { font-size: 0.72rem; color: var(--text-secondary, #9a9088); }
 
 .drp-add-btn {
-  padding: 0.35rem 0.85rem; border-radius: 8px; cursor: pointer;
+  padding: 0.35rem 0.85rem; border-radius: var(--hf-r-sm); cursor: pointer;
   border: 1px solid var(--accent, #d4a574); background: transparent;
   color: var(--accent, #d4a574); font-size: 0.8rem; font-weight: 600;
   transition: all 0.2s; white-space: nowrap;
@@ -271,7 +271,7 @@ function formatDate(dateStr: string): string {
   grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
 }
 .drp-ritual-card {
-  padding: 0.95rem; border-radius: 12px;
+  padding: 0.95rem; border-radius: var(--hf-r-md);
   background: var(--bg-surface, rgba(255, 255, 255, 0.03));
   border: 1px solid var(--border, #334155);
   transition: all 0.25s;
@@ -286,7 +286,7 @@ function formatDate(dateStr: string): string {
 .drp-ritual-name { font-size: 0.95rem; font-weight: 600; color: var(--text-primary, #e8e0d8); }
 .drp-ritual-desc { font-size: 0.74rem; color: var(--text-muted, rgba(232, 224, 216, 0.44)); margin-top: 0.1rem; }
 .drp-done-badge {
-  flex: 0 0 auto; font-size: 0.68rem; padding: 0.15rem 0.5rem; border-radius: 999px;
+  flex: 0 0 auto; font-size: 0.68rem; padding: 0.15rem 0.5rem; border-radius: var(--hf-r-pill);
   background: rgba(16, 185, 129, 0.18); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.4);
 }
 
@@ -307,7 +307,7 @@ function formatDate(dateStr: string): string {
 .drp-last { color: var(--text-secondary, #9a9088); }
 
 .drp-done-btn {
-  padding: 0.4rem 0.9rem; border-radius: 8px; cursor: pointer;
+  padding: 0.4rem 0.9rem; border-radius: var(--hf-r-sm); cursor: pointer;
   border: 1px solid var(--accent, #d4a574); background: transparent;
   color: var(--accent, #d4a574); font-size: 0.82rem; font-weight: 600;
   transition: all 0.2s; white-space: nowrap;

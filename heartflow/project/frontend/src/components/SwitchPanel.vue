@@ -122,11 +122,11 @@ function pickSurface(v: SurfaceState) {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 14px;
+  margin-bottom: var(--hf-s-md);
 }
 
 .sp-title {
-  font-size: 15px;
+  font-size: var(--hf-f-base);
   font-weight: 600;
   letter-spacing: 0.04em;
   color: var(--accent, #d4a574);
@@ -138,7 +138,7 @@ function pickSurface(v: SurfaceState) {
   display: grid;
   place-items: center;
   border: 1px solid transparent;
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   background: transparent;
   color: var(--text-secondary);
   cursor: pointer;
@@ -150,12 +150,12 @@ function pickSurface(v: SurfaceState) {
 }
 
 .sp-group + .sp-group {
-  margin-top: 16px;
+  margin-top: var(--hf-s-lg);
 }
 
 .sp-group-title {
-  margin: 0 0 10px;
-  font-size: 12px;
+  margin: 0 0 var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
   font-weight: 500;
   letter-spacing: 0.08em;
   color: #9b9079;
@@ -165,16 +165,16 @@ function pickSurface(v: SurfaceState) {
 .sp-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(92px, 1fr));
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .sp-chip {
-  padding: 10px 8px;
+  padding: var(--hf-s-sm) var(--hf-s-sm);
   border: 1px solid rgba(212, 175, 116, 0.22);
-  border-radius: 12px;
+  border-radius: var(--hf-r-md);
   background: rgba(212, 175, 116, 0.06);
   color: #d8cdb6;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   cursor: pointer;
   transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease,
     transform 0.12s ease;

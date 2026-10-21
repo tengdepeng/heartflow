@@ -130,32 +130,32 @@ function formatTime(iso: string): string {
 .rm-panel {
   background: var(--card-bg, rgba(255, 255, 255, 0.03));
   border: 1px solid rgba(var(--accent-rgb, 212, 165, 116), 0.08);
-  border-radius: 14px;
-  padding: 16px;
+  border-radius: var(--hf-r-lg);
+  padding: var(--hf-s-lg);
 }
 .rm-head {
   display: flex;
   align-items: baseline;
-  gap: 10px;
-  margin-bottom: 12px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-md);
 }
 .rm-title {
-  font-size: 15px;
+  font-size: var(--hf-f-base);
   font-weight: 600;
   color: var(--text-high, rgba(232, 224, 216, 0.88));
 }
 .rm-sub {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb, 212, 165, 116), 0.5);
 }
 .rm-export {
   margin-left: auto;
   display: flex;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 .rm-export .rm-btn {
-  padding: 4px 10px;
-  font-size: 11px;
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
 }
 @media (max-width: 480px) {
   .rm-head {
@@ -170,16 +170,16 @@ function formatTime(iso: string): string {
   }
 }
 .rm-compose {
-  margin-bottom: 12px;
+  margin-bottom: var(--hf-s-md);
 }
 .rm-input {
   width: 100%;
-  padding: 12px;
-  border-radius: 10px;
+  padding: var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   border: 1px solid rgba(var(--accent-rgb, 212, 165, 116), 0.14);
   background: rgba(var(--bg-card-rgb, 42, 36, 30), 0.5);
   color: var(--text-high, rgba(232, 224, 216, 0.88));
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-family: inherit;
   line-height: 1.5;
   resize: vertical;
@@ -193,41 +193,41 @@ function formatTime(iso: string): string {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  margin-top: 8px;
+  gap: var(--hf-s-sm);
+  margin-top: var(--hf-s-sm);
 }
 .rm-linked {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb, 212, 165, 116), 0.6);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 .rm-filter {
-  margin-bottom: 10px;
+  margin-bottom: var(--hf-s-sm);
 }
 .rm-filter-opt {
   display: flex;
   align-items: center;
-  gap: 6px;
-  font-size: 12px;
+  gap: var(--hf-s-xs);
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb, 212, 165, 116), 0.7);
   cursor: pointer;
 }
 .rm-list {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 .rm-item {
-  padding: 12px 14px;
-  border-radius: 10px;
+  padding: var(--hf-s-md) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   border: 1px solid rgba(var(--accent-rgb, 212, 165, 116), 0.08);
   background: rgba(var(--accent-rgb, 212, 165, 116), 0.04);
 }
 .rm-text {
-  margin: 0 0 8px;
-  font-size: 13px;
+  margin: 0 0 var(--hf-s-sm);
+  font-size: var(--hf-f-sm);
   line-height: 1.6;
   color: var(--text-high, rgba(232, 224, 216, 0.88));
   white-space: pre-wrap;
@@ -236,14 +236,14 @@ function formatTime(iso: string): string {
 .rm-item-meta {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 11px;
+  gap: var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb, 212, 165, 116), 0.45);
   flex-wrap: wrap;
 }
 .rm-book-chip {
-  padding: 1px 8px;
-  border-radius: 999px;
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
   border: 1px solid rgba(var(--accent-rgb, 212, 165, 116), 0.3);
   color: rgba(var(--accent-rgb, 212, 165, 116), 0.85);
   max-width: 180px;
@@ -257,15 +257,15 @@ function formatTime(iso: string): string {
 .rm-item-actions {
   margin-left: auto;
   display: flex;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 .rm-btn {
-  padding: 5px 14px;
-  border-radius: 8px;
+  padding: var(--hf-s-xs) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb, 212, 165, 116), 0.22);
   background: rgba(var(--accent-rgb, 212, 165, 116), 0.1);
   color: var(--accent, #d4a574);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
   transition: all 0.2s;
@@ -289,8 +289,8 @@ function formatTime(iso: string): string {
   background: rgba(255, 155, 138, 0.12);
 }
 .rm-empty {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb, 212, 165, 116), 0.5);
-  margin: 8px 0 0;
+  margin: var(--hf-s-sm) 0 0;
 }
 </style>

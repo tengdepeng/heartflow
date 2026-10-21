@@ -273,45 +273,45 @@ function sizeLabel(bytes: number): string {
 <style scoped>
 .oa-panel {
   border: 1px solid rgba(139, 155, 122, 0.25);
-  border-radius: 14px;
-  padding: 18px 20px;
+  border-radius: var(--hf-r-lg);
+  padding: var(--hf-s-lg) var(--hf-s-xl);
   background: rgba(20, 24, 20, 0.35);
-  margin-top: 16px;
+  margin-top: var(--hf-s-lg);
 }
 .oa-panel-head {
   display: flex;
   align-items: baseline;
-  gap: 10px;
-  margin-bottom: 14px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-md);
 }
 .oa-panel-title {
-  font-size: 16px;
+  font-size: var(--hf-f-md);
   font-weight: 600;
   color: #e8e4d8;
 }
 .oa-panel-sub {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(232, 228, 216, 0.55);
 }
 .oa-block {
-  margin-bottom: 14px;
-  padding: 12px 14px;
-  border-radius: 10px;
+  margin-bottom: var(--hf-s-md);
+  padding: var(--hf-s-md) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(139, 155, 122, 0.14);
 }
 .oa-block-label {
   display: block;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(232, 228, 216, 0.6);
-  margin-bottom: 10px;
+  margin-bottom: var(--hf-s-sm);
   letter-spacing: 0.05em;
 }
 .oa-row {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin-bottom: 8px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-sm);
 }
 .oa-row:last-child {
   margin-bottom: 0;
@@ -326,10 +326,10 @@ function sizeLabel(bytes: number): string {
 .oa-input {
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(139, 155, 122, 0.2);
-  border-radius: 6px;
+  border-radius: var(--hf-r-xs);
   color: #e8e4d8;
-  font-size: 12px;
-  padding: 6px 10px;
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xs) var(--hf-s-sm);
   outline: none;
 }
 .oa-input::placeholder {
@@ -341,20 +341,20 @@ function sizeLabel(bytes: number): string {
 .oa-select {
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(139, 155, 122, 0.2);
-  border-radius: 6px;
+  border-radius: var(--hf-r-xs);
   color: #e8e4d8;
-  font-size: 12px;
-  padding: 6px 8px;
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xs) var(--hf-s-sm);
   outline: none;
 }
 .oa-sep {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(232, 228, 216, 0.45);
 }
 .oa-chip {
-  font-size: 12px;
-  padding: 4px 10px;
-  border-radius: 999px;
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
   border: 1px solid rgba(139, 155, 122, 0.25);
   color: rgba(232, 228, 216, 0.7);
   cursor: pointer;
@@ -368,10 +368,10 @@ function sizeLabel(bytes: number): string {
 .oa-btn {
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(139, 155, 122, 0.25);
-  border-radius: 6px;
+  border-radius: var(--hf-r-xs);
   color: rgba(232, 228, 216, 0.85);
-  font-size: 12px;
-  padding: 6px 12px;
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xs) var(--hf-s-md);
   cursor: pointer;
   transition: background 0.2s;
 }
@@ -392,29 +392,29 @@ function sizeLabel(bytes: number): string {
   align-items: center;
   justify-content: center;
   
-  padding: 2px 8px;
-  font-size: 11px;
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
 
-  min-height: 26px;
+  min-height: var(--hf-ctrl-mini);
 }
 .oa-presets {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 6px;
+  gap: var(--hf-s-xs);
+  margin-top: var(--hf-s-xs);
 }
 .oa-preset {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  font-size: 11px;
-  padding: 3px 10px;
-  border-radius: 999px;
+  gap: var(--hf-s-xs);
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
   border: 1px solid rgba(139, 155, 122, 0.2);
   color: rgba(232, 228, 216, 0.7);
   cursor: pointer;
 
-  min-height: 26px;
+  min-height: var(--hf-ctrl-mini);
 }
 .oa-preset.active {
   background: rgba(138, 154, 122, 0.25);
@@ -425,37 +425,37 @@ function sizeLabel(bytes: number): string {
   border: none;
   color: rgba(232, 228, 216, 0.5);
   cursor: pointer;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   padding: 0;
 }
 .oa-hint {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(232, 228, 216, 0.45);
-  margin: 6px 0 0;
+  margin: var(--hf-s-xs) 0 0;
 }
 .oa-check {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  font-size: 12px;
+  gap: var(--hf-s-xs);
+  font-size: var(--hf-f-xs);
   color: rgba(232, 228, 216, 0.75);
   cursor: pointer;
 }
 .oa-select-list {
   max-height: 220px;
   overflow-y: auto;
-  margin-top: 8px;
+  margin-top: var(--hf-s-sm);
   border: 1px solid rgba(139, 155, 122, 0.12);
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
 }
 .oa-select-row {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 6px 10px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-xs) var(--hf-s-sm);
   border-bottom: 1px dashed rgba(139, 155, 122, 0.1);
   cursor: pointer;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
 }
 .oa-select-row:last-child {
   border-bottom: none;
@@ -465,7 +465,7 @@ function sizeLabel(bytes: number): string {
 }
 .oa-sr-type {
   flex-shrink: 0;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(232, 228, 216, 0.6);
 }
 .oa-sr-content {
@@ -477,19 +477,19 @@ function sizeLabel(bytes: number): string {
 }
 .oa-sr-room {
   flex-shrink: 0;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(232, 228, 216, 0.45);
 }
 .oa-history {
-  margin-top: 10px;
+  margin-top: var(--hf-s-sm);
 }
 .oa-history-row {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 5px 0;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-xs) 0;
   border-bottom: 1px dashed rgba(139, 155, 122, 0.1);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
 }
 .oa-history-row:last-child {
   border-bottom: none;
@@ -503,9 +503,9 @@ function sizeLabel(bytes: number): string {
   color: rgba(232, 228, 216, 0.5);
 }
 .oa-history-status {
-  font-size: 11px;
-  padding: 1px 8px;
-  border-radius: 999px;
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
 }
 .oa-history-status.completed {
   background: rgba(138, 154, 122, 0.2);

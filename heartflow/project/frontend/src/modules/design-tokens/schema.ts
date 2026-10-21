@@ -1,0 +1,233 @@
+// ============================================================
+// 设计令牌 · Schema（统一刻度的单一事实源）
+// ------------------------------------------------------------
+// 宪法第二条「超级自定义」：规则 / 界面 / 交互均可由用户自定义。
+// 本模块把「界面尺寸」从各房间的硬编码抽出来，收敛为一套可编辑的令牌刻度，
+// 并支持三层作用域：
+//   1) 全局 global  —— 所有房间共用（写入 :root）
+//   2) 分组 groups   —— 「这几个房间用这套、那几个房间用那套」
+//   3) 房间 rooms    —— 每间房间各自不同
+// 合并优先级：global → group → room（后者覆盖前者）。
+//
+// 刻度取自《房间页 UI 尺寸一致性审查报告》的推荐统一规范：
+//   圆角 8/10/16 · 间距 4/8/12/16/20/24/32/40/48/64
+//   字号 12/13/14/16/18/20/24/28/32/36/40/48
+//   控件高 40 · 图标 16/20/24/28/32
+// 全部为静态本地数据，不联网、不上传（宪法第一条「本地私有」）。
+// ============================================================
+
+export type TokenGroup = 'radius' | 'space' | 'font' | 'control' | 'icon'
+
+export interface TokenDef {
+  group: TokenGroup
+  /** 刻度键，如 sm / md / lg */
+  key: string
+  /** CSS 变量名 */
+  varName: string
+  /** 中文标签（UI 展示） */
+  label: string
+  /** 缺省值（px） */
+  default: number
+}
+
+/** 统一刻度定义（顺序即 UI 展示顺序） */
+export const TOKEN_DEFS: TokenDef[] = [
+  // ---- 圆角 8 / 10 / 16（主刻度）+ 语义档（发丝 / 微小 / 徽章 / 设备 / 药丸） ----
+  // 语义档不是「不一致」，而是不同形态语义的合法取值：4px 高的进度条若归到
+  // 8px 会被 CSS 钳制成药丸；徽章胶囊(20px)、设备外框(32px)、浮层药丸(40px)
+  // 归到 16px 会分别变成方角、直角、方块。故单列层级承接，不强行归位，
+  // 但仍纳入令牌体系 —— 用户改档位即可全局统一。
+  { group: 'radius', key: 'hair', varName: '--hf-r-hair', label: '圆角 · 发丝', default: 2 },
+  { group: 'radius', key: 'xs', varName: '--hf-r-xs', label: '圆角 · 微小', default: 4 },
+  { group: 'radius', key: 'sm', varName: '--hf-r-sm', label: '圆角 · 小', default: 8 },
+  { group: 'radius', key: 'md', varName: '--hf-r-md', label: '圆角 · 中', default: 10 },
+  { group: 'radius', key: 'lg', varName: '--hf-r-lg', label: '圆角 · 大', default: 16 },
+  { group: 'radius', key: 'badge', varName: '--hf-r-badge', label: '圆角 · 徽章胶囊', default: 20 },
+  { group: 'radius', key: 'device', varName: '--hf-r-device', label: '圆角 · 设备外框', default: 32 },
+  { group: 'radius', key: 'pill', varName: '--hf-r-pill', label: '圆角 · 药丸', default: 999 },
+
+  // ---- 间距 4 / 8 / 12 / 16 / 20 / 24 / 32 / 40 / 48 / 64 + 发丝层 ----
+  { group: 'space', key: 'xxs', varName: '--hf-s-xxs', label: '间距 · 发丝', default: 2 },
+  { group: 'space', key: 'xs', varName: '--hf-s-xs', label: '间距 · 极小', default: 4 },
+  { group: 'space', key: 'sm', varName: '--hf-s-sm', label: '间距 · 小', default: 8 },
+  { group: 'space', key: 'md', varName: '--hf-s-md', label: '间距 · 中', default: 12 },
+  { group: 'space', key: 'lg', varName: '--hf-s-lg', label: '间距 · 大', default: 16 },
+  { group: 'space', key: 'xl', varName: '--hf-s-xl', label: '间距 · 特大', default: 20 },
+  { group: 'space', key: '2xl', varName: '--hf-s-2xl', label: '间距 · 2xl', default: 24 },
+  { group: 'space', key: '3xl', varName: '--hf-s-3xl', label: '间距 · 3xl', default: 32 },
+  { group: 'space', key: '4xl', varName: '--hf-s-4xl', label: '间距 · 4xl', default: 40 },
+  { group: 'space', key: '5xl', varName: '--hf-s-5xl', label: '间距 · 5xl', default: 48 },
+  { group: 'space', key: '6xl', varName: '--hf-s-6xl', label: '间距 · 6xl', default: 64 },
+
+  // ---- 字号 12 / 13 / 14 / 16 / 18 / 20 / 24 / 28 / 32 / 36 / 40 / 48 ----
+  // 微标档（6/7/8px）用于图表轴标签、微标注：这类元素嵌在密集布局里
+  // （如 .cal-day-header / .trend-label），直接放大到 12px 会撑破布局，
+  // 故单列一档保留现值，同时仍纳入令牌体系（用户可在模块统一调整）。
+  { group: 'font', key: 'micro', varName: '--hf-f-micro', label: '字号 · 微标', default: 8 },
+  { group: 'font', key: 'xs', varName: '--hf-f-xs', label: '字号 · 极小', default: 12 },
+  { group: 'font', key: 'sm', varName: '--hf-f-sm', label: '字号 · 小', default: 13 },
+  { group: 'font', key: 'base', varName: '--hf-f-base', label: '字号 · 基准', default: 14 },
+  { group: 'font', key: 'md', varName: '--hf-f-md', label: '字号 · 中', default: 16 },
+  { group: 'font', key: 'lg', varName: '--hf-f-lg', label: '字号 · 大', default: 18 },
+  { group: 'font', key: 'xl', varName: '--hf-f-xl', label: '字号 · 特大', default: 20 },
+  { group: 'font', key: '2xl', varName: '--hf-f-2xl', label: '字号 · 2xl', default: 24 },
+  { group: 'font', key: '3xl', varName: '--hf-f-3xl', label: '字号 · 3xl', default: 28 },
+  { group: 'font', key: '4xl', varName: '--hf-f-4xl', label: '字号 · 4xl', default: 32 },
+  { group: 'font', key: '5xl', varName: '--hf-f-5xl', label: '字号 · 5xl', default: 36 },
+  { group: 'font', key: '6xl', varName: '--hf-f-6xl', label: '字号 · 6xl', default: 40 },
+  { group: 'font', key: '7xl', varName: '--hf-f-7xl', label: '字号 · 7xl', default: 48 },
+
+  // ---- 控件高（按钮 / 输入框统一触控目标） ----
+  { group: 'control', key: 'button', varName: '--hf-ctrl-btn', label: '按钮高度', default: 40 },
+  { group: 'control', key: 'input', varName: '--hf-ctrl-input', label: '输入框高度', default: 40 },
+  // 小控件档 26px：密集布局里的图标钮 / chip 标签。一律抬到 40px 会撑破
+  // 紧凑排布（如 16×16 的删除钮），故单列一档，用户仍可在模块统一调整。
+  { group: 'control', key: 'mini', varName: '--hf-ctrl-mini', label: '小控件高度（图标钮/chip）', default: 26 },
+
+  // ---- 图标刻度（字形） ----
+  // 微标档 14px 承接行内小图标（展开箭头、chip 图标等，紧贴 12–14px 正文）。
+  // 这类图标一律抬到 16px 会撑破紧凑行内布局，故单列一档，与主刻度并存，
+  // 用户仍可在设计管理面板统一调整。
+  { group: 'icon', key: 'micro', varName: '--hf-icon-micro', label: '图标 · 行内微标', default: 14 },
+  { group: 'icon', key: 'sm', varName: '--hf-icon-sm', label: '图标 · 小', default: 16 },
+  { group: 'icon', key: 'md', varName: '--hf-icon-md', label: '图标 · 中', default: 20 },
+  { group: 'icon', key: 'lg', varName: '--hf-icon-lg', label: '图标 · 大', default: 24 },
+  { group: 'icon', key: 'xl', varName: '--hf-icon-xl', label: '图标 · 特大', default: 28 },
+  { group: 'icon', key: '2xl', varName: '--hf-icon-2xl', label: '图标 · 2xl', default: 32 },
+]
+
+/** 令牌分组的中文名（UI 展示） */
+export const TOKEN_GROUP_LABELS: Record<TokenGroup, string> = {
+  radius: '圆角',
+  space: '间距',
+  font: '字号',
+  control: '控件高度',
+  icon: '图标尺寸',
+}
+
+/** 以 CSS 变量名为键的覆盖表；值单位统一为 px */
+export type TokenOverrides = Record<string, number>
+
+export interface DesignTokenGroup {
+  id: string
+  name: string
+  /** 归入本组的房间 id 列表 */
+  rooms: string[]
+  /** 本组的令牌覆盖（只存与默认值不同的项） */
+  overrides: TokenOverrides
+}
+
+export interface DesignTokenState {
+  /** 全局默认层：所有房间共用 */
+  global: TokenOverrides
+  /** 分组层 */
+  groups: DesignTokenGroup[]
+  /** 房间层：每间房间各自不同 */
+  rooms: Record<string, TokenOverrides>
+}
+
+export function defaultGlobalTokens(): TokenOverrides {
+  const out: TokenOverrides = {}
+  for (const d of TOKEN_DEFS) out[d.varName] = d.default
+  return out
+}
+
+export function defaultDesignTokenState(): DesignTokenState {
+  return { global: defaultGlobalTokens(), groups: [], rooms: {} }
+}
+
+/** 覆盖表 → CSS 变量值表（px） */
+export function toCssVars(overrides: TokenOverrides): Record<string, string> {
+  const out: Record<string, string> = {}
+  for (const [k, v] of Object.entries(overrides)) {
+    if (typeof v === 'number' && Number.isFinite(v)) out[k] = `${v}px`
+  }
+  return out
+}
+
+/**
+ * 三层合并：global → group（可多组，后者在先）→ room。
+ * 返回最终 CSS 变量集。
+ */
+export function effectiveVars(
+  state: DesignTokenState,
+  opts: { groupIds?: string[]; roomId?: string } = {},
+): Record<string, string> {
+  const merged: TokenOverrides = { ...defaultGlobalTokens(), ...(state.global || {}) }
+  for (const gid of opts.groupIds ?? []) {
+    const g = state.groups.find((x) => x.id === gid)
+    if (g?.overrides) Object.assign(merged, g.overrides)
+  }
+  if (opts.roomId && state.rooms?.[opts.roomId]) {
+    Object.assign(merged, state.rooms[opts.roomId])
+  }
+  return toCssVars(merged)
+}
+
+// ---- 离群值 → 令牌的映射（供房间页批量改写脚本复用） ----
+
+export type SizeFamily = 'radius' | 'fontsize' | 'spacing'
+
+const FAMILY_TO_GROUP: Record<SizeFamily, TokenGroup> = {
+  radius: 'radius',
+  fontsize: 'font',
+  spacing: 'space',
+}
+
+/**
+ * 各家族的合法刻度值集合。
+ * 直接由 TOKEN_DEFS 派生 —— 单一事实源：刻度只定义一次，
+ * 避免「定义表改了、映射表忘了改」导致语义档被强行归位。
+ * 键为 SizeFamily（radius / fontsize / spacing），与对外 API 口径一致。
+ */
+export const FAMILY_SCALES: Record<SizeFamily, number[]> = (() => {
+  const out = {} as Record<SizeFamily, number[]>
+  for (const [family, group] of Object.entries(FAMILY_TO_GROUP) as [SizeFamily, TokenGroup][]) {
+    out[family] = TOKEN_DEFS.filter((d) => d.group === group).map((d) => d.default)
+  }
+  return out
+})()
+
+/** 该家族的可映射区间（超出则属布局级尺寸，不应被令牌吞掉） */
+export const FAMILY_RANGE: Record<SizeFamily, [number, number]> = {
+  radius: [1, 999],
+  fontsize: [6, 48],
+  spacing: [1, 64],
+}
+
+export function isOnScale(family: SizeFamily, value: number): boolean {
+  return FAMILY_SCALES[family].includes(value)
+}
+
+export function inFamilyRange(family: SizeFamily, value: number): boolean {
+  const [lo, hi] = FAMILY_RANGE[family]
+  return value >= lo && value <= hi
+}
+
+/** 找到与给定数值最接近的令牌刻度，返回 CSS 变量名与刻度值 */
+export function nearestTokenVar(
+  family: SizeFamily,
+  value: number,
+): { varName: string; value: number } {
+  const defs = TOKEN_DEFS.filter((d) => d.group === FAMILY_TO_GROUP[family])
+  let best = defs[0]
+  let bestDiff = Number.POSITIVE_INFINITY
+  for (const d of defs) {
+    const diff = Math.abs(d.default - value)
+    if (diff < bestDiff) {
+      bestDiff = diff
+      best = d
+    }
+  }
+  return { varName: best.varName, value: best.default }
+}
+
+/** 离群值 → 令牌变量；不可映射时返回 null */
+export function mapOffScaleToToken(
+  family: SizeFamily,
+  value: number,
+): { varName: string; value: number } | null {
+  if (!inFamilyRange(family, value)) return null
+  if (isOnScale(family, value)) return null
+  return nearestTokenVar(family, value)
+}

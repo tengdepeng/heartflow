@@ -330,8 +330,8 @@ function removeScene(id: string): void {
 
 .rtp {
   position: relative;
-  padding: 14px 16px;
-  border-radius: 12px;
+  padding: var(--hf-s-md) var(--hf-s-lg);
+  border-radius: var(--hf-r-md);
   background: var(--bg-card);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
 }
@@ -339,35 +339,35 @@ function removeScene(id: string): void {
 .rtp-head {
   display: flex;
   align-items: baseline;
-  gap: 10px;
+  gap: var(--hf-s-sm);
   flex-wrap: wrap;
 }
 
 .rtp-title {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   color: rgba(var(--accent-rgb), 0.7);
   letter-spacing: 2px;
 }
 
 .rtp-sub {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.35);
   letter-spacing: 1px;
 }
 
 .rtp-tabs {
   display: flex;
-  gap: 4px;
-  margin: 12px 0;
+  gap: var(--hf-s-xs);
+  margin: var(--hf-s-md) 0;
 }
 
 .rtp-tab {
-  padding: 5px 14px;
-  border-radius: 8px;
+  padding: var(--hf-s-xs) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
   background: transparent;
   color: rgba(var(--accent-rgb), 0.4);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   cursor: pointer;
   transition: all 0.2s;
 }
@@ -386,9 +386,9 @@ function removeScene(id: string): void {
 /* ---- 统计 ---- */
 .rtp-stats {
   display: flex;
-  gap: 8px;
+  gap: var(--hf-s-sm);
   flex-wrap: wrap;
-  margin-bottom: 12px;
+  margin-bottom: var(--hf-s-md);
 }
 
 .rtp-stat {
@@ -397,39 +397,39 @@ function removeScene(id: string): void {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2px;
-  padding: 8px 6px;
-  border-radius: 8px;
+  gap: var(--hf-s-xxs);
+  padding: var(--hf-s-sm) var(--hf-s-xs);
+  border-radius: var(--hf-r-sm);
   background: rgba(var(--accent-rgb), 0.06);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
 }
 
 .rtp-stat-value {
-  font-size: 18px;
+  font-size: var(--hf-f-lg);
   font-weight: 500;
   color: var(--accent);
   line-height: 1.2;
 }
 
 .rtp-stat-label {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: rgba(var(--accent-rgb), 0.4);
 }
 
 /* ---- 操作区 ---- */
 .rtp-actions {
   display: flex;
-  gap: 8px;
-  margin-bottom: 12px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-md);
   flex-wrap: wrap;
 }
 
 .rtp-input {
   background: rgba(0, 0, 0, 0.2);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
-  border-radius: 6px;
-  padding: 5px 8px;
-  font-size: 12px;
+  border-radius: var(--hf-r-xs);
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
   color: var(--text, #e8e4dc);
 }
 
@@ -439,12 +439,12 @@ function removeScene(id: string): void {
 }
 
 .rtp-btn {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--accent);
   background: rgba(var(--accent-rgb), 0.1);
   border: 1px solid rgba(var(--accent-rgb), 0.3);
-  border-radius: 6px;
-  padding: 5px 14px;
+  border-radius: var(--hf-r-xs);
+  padding: var(--hf-s-xs) var(--hf-s-md);
   cursor: pointer;
 }
 
@@ -463,15 +463,15 @@ function removeScene(id: string): void {
   align-items: center;
   justify-content: center;
   
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.6);
   background: transparent;
   border: 1px solid rgba(var(--accent-rgb), 0.15);
-  border-radius: 6px;
-  padding: 2px 8px;
+  border-radius: var(--hf-r-xs);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
   cursor: pointer;
 
-  min-height: 26px;
+  min-height: var(--hf-ctrl-mini);
 }
 
 .rtp-btn--small:hover {
@@ -493,17 +493,17 @@ function removeScene(id: string): void {
 .rtp-list {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 
 .rtp-tpl,
 .rtp-layout,
 .rtp-scene {
-  padding: 8px 10px;
-  border-radius: 8px;
+  padding: var(--hf-s-sm) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
   background: rgba(var(--accent-rgb), 0.04);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
 }
 
 .rtp-tpl.active {
@@ -515,11 +515,11 @@ function removeScene(id: string): void {
 .rtp-scene-head {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .rtp-tpl-icon {
-  font-size: 16px;
+  font-size: var(--hf-icon-sm);
 }
 
 .rtp-tpl-name,
@@ -530,9 +530,9 @@ function removeScene(id: string): void {
 }
 
 .rtp-badge {
-  font-size: 10px;
-  padding: 1px 7px;
-  border-radius: 7px;
+  font-size: var(--hf-f-micro);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
   background: rgba(var(--accent-rgb), 0.08);
   color: rgba(var(--accent-rgb), 0.5);
 }
@@ -550,15 +550,15 @@ function removeScene(id: string): void {
 .rtp-tpl-meta,
 .rtp-layout-meta {
   display: flex;
-  gap: 10px;
-  margin: 4px 0;
-  font-size: 11px;
+  gap: var(--hf-s-sm);
+  margin: var(--hf-s-xs) 0;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.4);
 }
 
 .rtp-scene-desc {
-  margin: 4px 0 0;
-  font-size: 11px;
+  margin: var(--hf-s-xs) 0 0;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.4);
 }
 
@@ -566,13 +566,13 @@ function removeScene(id: string): void {
 .rtp-layout-actions,
 .rtp-scene-actions {
   display: flex;
-  gap: 6px;
-  margin-top: 6px;
+  gap: var(--hf-s-xs);
+  margin-top: var(--hf-s-xs);
 }
 
 .rtp-empty {
   margin: 0;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.35);
 }
 
@@ -589,8 +589,8 @@ function removeScene(id: string): void {
 
 .rtp-modal {
   width: min(380px, 92vw);
-  border-radius: 12px;
-  padding: 16px 18px;
+  border-radius: var(--hf-r-md);
+  padding: var(--hf-s-lg) var(--hf-s-lg);
   background: var(--bg-deep, #14100b);
   border: 1px solid rgba(var(--accent-rgb), 0.2);
 }
@@ -599,10 +599,10 @@ function removeScene(id: string): void {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-weight: 500;
   color: rgba(var(--accent-rgb), 0.8);
-  margin-bottom: 12px;
+  margin-bottom: var(--hf-s-md);
 }
 
 .rtp-x {
@@ -610,27 +610,27 @@ function removeScene(id: string): void {
   border: none;
   color: rgba(var(--accent-rgb), 0.5);
   cursor: pointer;
-  font-size: 14px;
+  font-size: var(--hf-f-base);
 }
 
 .rtp-form {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 
 .rtp-field {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  font-size: 12px;
+  gap: var(--hf-s-xs);
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.55);
 }
 
 .rtp-modal-foot {
   display: flex;
   justify-content: flex-end;
-  gap: 8px;
-  margin-top: 14px;
+  gap: var(--hf-s-sm);
+  margin-top: var(--hf-s-md);
 }
 </style>

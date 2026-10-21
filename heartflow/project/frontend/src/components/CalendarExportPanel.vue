@@ -101,59 +101,59 @@ function downloadResult() {
 .ce-panel {
   background: linear-gradient(135deg, rgba(60, 70, 90, 0.35), rgba(40, 48, 64, 0.25));
   border: 1px solid rgba(140, 160, 190, 0.18);
-  border-radius: 14px;
-  padding: 16px;
-  margin: 12px 0;
+  border-radius: var(--hf-r-lg);
+  padding: var(--hf-s-lg);
+  margin: var(--hf-s-md) 0;
 }
 .ce-panel-head {
   display: flex;
   align-items: baseline;
-  gap: 10px;
-  margin-bottom: 12px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-md);
 }
 .ce-panel-title {
-  font-size: 15px;
+  font-size: var(--hf-f-base);
   font-weight: 600;
   color: #dce4f0;
 }
 .ce-panel-sub {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: #8a97ad;
 }
-.ce-block { margin-bottom: 12px; }
+.ce-block { margin-bottom: var(--hf-s-md); }
 .ce-block-label {
   display: block;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: #8a97ad;
-  margin-bottom: 8px;
+  margin-bottom: var(--hf-s-sm);
 }
 .ce-row {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin-bottom: 8px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-sm);
   flex-wrap: wrap;
 }
 .ce-select,
 .ce-input {
-  padding: 6px 10px;
-  border-radius: 8px;
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(140, 160, 190, 0.2);
   background: rgba(20, 26, 38, 0.6);
   color: #c6d0e0;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
 }
 .ce-sep {
   color: #7a879c;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
 }
 .ce-btn {
-  padding: 6px 14px;
-  border-radius: 8px;
+  padding: var(--hf-s-xs) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(140, 160, 190, 0.25);
   background: transparent;
   color: #aab6c9;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   cursor: pointer;
 }
 .ce-btn-primary {
@@ -166,30 +166,30 @@ function downloadResult() {
   cursor: not-allowed;
 }
 .ce-hint {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: #7a879c;
 }
 .ce-result-meta {
   display: flex;
-  gap: 12px;
-  margin-bottom: 8px;
+  gap: var(--hf-s-md);
+  margin-bottom: var(--hf-s-sm);
 }
 .ce-meta-item {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: #9fc4e8;
 }
 .ce-preview {
   background: rgba(20, 26, 38, 0.6);
   border: 1px solid rgba(140, 160, 190, 0.12);
-  border-radius: 8px;
-  padding: 10px;
-  font-size: 11px;
+  border-radius: var(--hf-r-sm);
+  padding: var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
   line-height: 1.5;
   color: #aab6c9;
   max-height: 180px;
   overflow: auto;
   white-space: pre-wrap;
   word-break: break-all;
-  margin: 0 0 8px;
+  margin: 0 0 var(--hf-s-sm);
 }
 </style>

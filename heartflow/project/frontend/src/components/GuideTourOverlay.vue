@@ -122,7 +122,7 @@ const spotStyle = computed<Record<string, string>>(() => {
   position: fixed;
   z-index: 2;
   pointer-events: none;
-  border-radius: 12px;
+  border-radius: var(--hf-r-md);
   box-shadow:
     0 0 0 9999px rgba(6, 5, 4, 0.74),
     inset 0 0 0 1px rgba(var(--accent-rgb), 0.55);
@@ -133,8 +133,8 @@ const spotStyle = computed<Record<string, string>>(() => {
   position: fixed;
   z-index: 3;
   width: min(300px, calc(100vw - 32px));
-  padding: 14px 16px 16px;
-  border-radius: 12px;
+  padding: var(--hf-s-md) var(--hf-s-lg) var(--hf-s-lg);
+  border-radius: var(--hf-r-md);
   border: 1px solid rgba(var(--accent-rgb), 0.3);
   background: var(--bg-panel, #1a1612);
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.55);
@@ -145,11 +145,11 @@ const spotStyle = computed<Record<string, string>>(() => {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 6px;
+  margin-bottom: var(--hf-s-xs);
 }
 
 .gt-count {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   letter-spacing: 0.1em;
   color: rgba(var(--accent-rgb), 0.75);
 }
@@ -158,25 +158,25 @@ const spotStyle = computed<Record<string, string>>(() => {
   border: none;
   background: transparent;
   color: rgba(var(--text-primary-rgb), 0.5);
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   line-height: 1;
   cursor: pointer;
-  padding: 2px 4px;
-  border-radius: 6px;
+  padding: var(--hf-s-xxs) var(--hf-s-xs);
+  border-radius: var(--hf-r-xs);
 }
 .gt-close:hover { color: var(--text-primary); background: rgba(var(--accent-rgb), 0.12); }
 
 .gt-title {
-  margin: 0 0 4px;
-  font-size: 15px;
+  margin: 0 0 var(--hf-s-xs);
+  font-size: var(--hf-f-base);
   font-weight: 600;
   color: var(--accent);
   letter-spacing: 0.5px;
 }
 
 .gt-content {
-  margin: 0 0 12px;
-  font-size: 13px;
+  margin: 0 0 var(--hf-s-md);
+  font-size: var(--hf-f-sm);
   line-height: 1.6;
   color: rgba(var(--text-primary-rgb), 0.8);
 }
@@ -185,15 +185,15 @@ const spotStyle = computed<Record<string, string>>(() => {
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .gt-btn {
-  padding: 6px 12px;
-  font-size: 12px;
+  padding: var(--hf-s-xs) var(--hf-s-md);
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   border: 1px solid rgba(var(--accent-rgb), 0.2);
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   background: rgba(var(--accent-rgb), 0.06);
   color: rgba(var(--text-primary-rgb), 0.82);
   cursor: pointer;

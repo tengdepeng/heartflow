@@ -127,9 +127,9 @@ onUnmounted(() => {
 
 <style scoped>
 .slk-panel {
-  margin: 0 0 16px;
-  padding: 14px 16px;
-  border-radius: 14px;
+  margin: 0 0 var(--hf-s-lg);
+  padding: var(--hf-s-md) var(--hf-s-lg);
+  border-radius: var(--hf-r-lg);
   background: rgba(var(--bg-card-rgb), 0.5);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
 }
@@ -137,24 +137,24 @@ onUnmounted(() => {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 12px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-md);
 }
 .slk-title {
   margin: 0;
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   color: var(--accent);
 }
 .slk-hint {
-  margin: 3px 0 0;
-  font-size: 11px;
+  margin: var(--hf-s-xxs) 0 0;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--text-primary-rgb), 0.45);
 }
 .slk-phase {
   flex-shrink: 0;
-  font-size: 11px;
-  padding: 3px 9px;
-  border-radius: 999px;
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
   white-space: nowrap;
 }
 .slk-phase-on {
@@ -168,57 +168,57 @@ onUnmounted(() => {
 
 .slk-grid {
   display: flex;
-  gap: 8px;
-  margin-bottom: 12px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-md);
 }
 .slk-cell {
   flex: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 3px;
-  padding: 10px 6px;
-  border-radius: 10px;
+  gap: var(--hf-s-xxs);
+  padding: var(--hf-s-sm) var(--hf-s-xs);
+  border-radius: var(--hf-r-md);
   background: rgba(var(--bg-card-rgb), 0.6);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
 }
 .slk-num {
-  font-size: 19px;
+  font-size: var(--hf-f-lg);
   font-weight: 600;
   color: var(--accent);
   font-variant-numeric: tabular-nums;
 }
 .slk-label {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--text-primary-rgb), 0.45);
 }
 
 .slk-progress {
   height: 6px;
-  border-radius: 999px;
+  border-radius: var(--hf-r-pill);
   background: rgba(var(--accent-rgb), 0.1);
   overflow: hidden;
-  margin-bottom: 12px;
+  margin-bottom: var(--hf-s-md);
 }
 .slk-progress-fill {
   height: 100%;
-  border-radius: 999px;
+  border-radius: var(--hf-r-pill);
   background: linear-gradient(90deg, rgba(var(--accent-rgb), 0.5), var(--accent));
   transition: width 0.4s ease;
 }
 
 .slk-controls {
   display: flex;
-  gap: 8px;
-  margin-bottom: 8px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-sm);
 }
 .slk-btn {
-  padding: 8px 16px;
-  border-radius: 8px;
+  padding: var(--hf-s-sm) var(--hf-s-lg);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.25);
   background: rgba(var(--accent-rgb), 0.1);
   color: var(--accent);
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
   white-space: nowrap;
@@ -243,35 +243,35 @@ onUnmounted(() => {
 }
 
 .slk-settings {
-  margin-top: 4px;
+  margin-top: var(--hf-s-xs);
 }
 .slk-settings > summary {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--text-primary-rgb), 0.55);
   cursor: pointer;
   user-select: none;
 }
 .slk-form {
   display: flex;
-  gap: 8px;
-  margin-top: 10px;
+  gap: var(--hf-s-sm);
+  margin-top: var(--hf-s-sm);
   flex-wrap: wrap;
 }
 .slk-field {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  font-size: 11px;
+  gap: var(--hf-s-xs);
+  font-size: var(--hf-f-xs);
   color: rgba(var(--text-primary-rgb), 0.55);
 }
 .slk-input {
   width: 84px;
-  padding: 7px 9px;
+  padding: var(--hf-s-sm) var(--hf-s-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   background: rgba(var(--bg-card-rgb), 0.6);
   color: rgba(var(--text-primary-rgb), 0.85);
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-family: inherit;
   outline: none;
   transition: border-color 0.2s;
@@ -280,8 +280,8 @@ onUnmounted(() => {
   border-color: rgba(var(--accent-rgb), 0.35);
 }
 .slk-tip {
-  margin: 8px 0 0;
-  font-size: 11px;
+  margin: var(--hf-s-sm) 0 0;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--text-primary-rgb), 0.35);
 }
 </style>

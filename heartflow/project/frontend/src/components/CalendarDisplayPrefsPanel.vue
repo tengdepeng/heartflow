@@ -122,51 +122,51 @@ const TOGGLES: ToggleItem[] = [
 
 <style scoped>
 .calp-panel {
-  padding: 14px 16px 16px;
-  border-radius: 12px;
+  padding: var(--hf-s-md) var(--hf-s-lg) var(--hf-s-lg);
+  border-radius: var(--hf-r-md);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
   background: rgba(var(--bg-card-rgb), 0.45);
 }
 
-.calp-head { margin-bottom: 12px; }
-.calp-kicker { font-size: 11px; letter-spacing: 0.14em; color: rgba(var(--accent-rgb), 0.6); }
-.calp-title { margin: 2px 0 0; font-size: 14px; font-weight: 500; color: var(--accent); letter-spacing: 1px; }
-.calp-sub { margin: 4px 0 0; font-size: 12px; color: rgba(var(--text-primary-rgb), 0.42); }
+.calp-head { margin-bottom: var(--hf-s-md); }
+.calp-kicker { font-size: var(--hf-f-xs); letter-spacing: 0.14em; color: rgba(var(--accent-rgb), 0.6); }
+.calp-title { margin: var(--hf-s-xxs) 0 0; font-size: var(--hf-f-base); font-weight: 500; color: var(--accent); letter-spacing: 1px; }
+.calp-sub { margin: var(--hf-s-xs) 0 0; font-size: var(--hf-f-xs); color: rgba(var(--text-primary-rgb), 0.42); }
 
 .calp-body {
   display: grid;
   grid-template-columns: 1fr minmax(180px, 220px);
-  gap: 16px;
+  gap: var(--hf-s-lg);
   align-items: start;
 }
 
-.calp-controls { display: flex; flex-direction: column; gap: 8px; }
+.calp-controls { display: flex; flex-direction: column; gap: var(--hf-s-sm); }
 
 .calp-field {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  padding: 8px 10px;
-  border-radius: 9px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-sm) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
   background: rgba(0, 0, 0, 0.12);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
 }
-.calp-field-label { font-size: 12px; font-weight: 600; color: var(--text-primary); }
+.calp-field-label { font-size: var(--hf-f-xs); font-weight: 600; color: var(--text-primary); }
 
 .calp-seg {
   display: flex;
-  gap: 2px;
-  padding: 2px;
-  border-radius: 8px;
+  gap: var(--hf-s-xxs);
+  padding: var(--hf-s-xxs);
+  border-radius: var(--hf-r-sm);
   background: rgba(0, 0, 0, 0.2);
 }
 .calp-seg-btn {
-  padding: 4px 10px;
-  font-size: 12px;
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   border: none;
-  border-radius: 6px;
+  border-radius: var(--hf-r-xs);
   background: transparent;
   color: rgba(var(--text-primary-rgb), 0.6);
   cursor: pointer;
@@ -182,9 +182,9 @@ const TOGGLES: ToggleItem[] = [
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  padding: 8px 10px;
-  border-radius: 9px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-sm) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
   background: rgba(0, 0, 0, 0.12);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   cursor: pointer;
@@ -193,15 +193,15 @@ const TOGGLES: ToggleItem[] = [
 .calp-toggle:hover { border-color: rgba(var(--accent-rgb), 0.28); }
 .calp-toggle:focus-visible { outline: 2px solid rgba(var(--accent-rgb), 0.4); outline-offset: 1px; }
 
-.calp-toggle-text { display: flex; flex-direction: column; gap: 2px; }
-.calp-toggle-label { font-size: 12px; font-weight: 600; color: var(--text-primary); }
-.calp-toggle-desc { font-size: 11px; color: rgba(var(--text-primary-rgb), 0.42); }
+.calp-toggle-text { display: flex; flex-direction: column; gap: var(--hf-s-xxs); }
+.calp-toggle-label { font-size: var(--hf-f-xs); font-weight: 600; color: var(--text-primary); }
+.calp-toggle-desc { font-size: var(--hf-f-xs); color: rgba(var(--text-primary-rgb), 0.42); }
 
 .calp-switch {
   flex-shrink: 0;
   width: 34px;
   height: 18px;
-  border-radius: 9px;
+  border-radius: var(--hf-r-sm);
   background: rgba(var(--text-primary-rgb), 0.16);
   position: relative;
   transition: background 0.2s;
@@ -220,8 +220,8 @@ const TOGGLES: ToggleItem[] = [
 .calp-switch.is-on i { transform: translateX(16px); }
 
 .calp-preview {
-  padding: 10px;
-  border-radius: 10px;
+  padding: var(--hf-s-sm);
+  border-radius: var(--hf-r-md);
   background: rgba(0, 0, 0, 0.14);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
 }
@@ -229,14 +229,14 @@ const TOGGLES: ToggleItem[] = [
 .calp-preview-head {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
-  margin-bottom: 4px;
+  margin-bottom: var(--hf-s-xs);
 }
-.calp-preview-wd { text-align: center; font-size: 10px; color: rgba(var(--text-primary-rgb), 0.4); }
+.calp-preview-wd { text-align: center; font-size: var(--hf-f-micro); color: rgba(var(--text-primary-rgb), 0.4); }
 
 .calp-preview-grid {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
-  gap: 1px;
+  gap: var(--hf-s-xxs);
 }
 .calp-preview-cell {
   aspect-ratio: 1;
@@ -244,15 +244,15 @@ const TOGGLES: ToggleItem[] = [
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 1px;
-  border-radius: 4px;
+  gap: var(--hf-s-xxs);
+  border-radius: var(--hf-r-xs);
 }
 .calp-preview.is-compact .calp-preview-cell { aspect-ratio: 1.6; }
 .calp-preview-cell.is-other { opacity: 0.22; }
 .calp-preview-cell.is-today { background: rgba(var(--accent-rgb), 0.1); }
 
 .calp-preview-num {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   line-height: 1;
   color: rgba(var(--text-primary-rgb), 0.7);
   width: 14px;
@@ -269,7 +269,7 @@ const TOGGLES: ToggleItem[] = [
 .calp-preview-bar {
   width: 60%;
   height: 2px;
-  border-radius: 1px;
+  border-radius: var(--hf-r-hair);
   background: linear-gradient(90deg, var(--accent), rgba(var(--accent-rgb), 0.4));
 }
 
@@ -277,16 +277,16 @@ const TOGGLES: ToggleItem[] = [
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  margin-top: 12px;
+  gap: var(--hf-s-sm);
+  margin-top: var(--hf-s-md);
 }
-.calp-hint { font-size: 11px; color: rgba(var(--text-primary-rgb), 0.4); }
+.calp-hint { font-size: var(--hf-f-xs); color: rgba(var(--text-primary-rgb), 0.4); }
 .calp-reset {
-  padding: 6px 12px;
-  font-size: 12px;
+  padding: var(--hf-s-xs) var(--hf-s-md);
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   border: 1px solid rgba(var(--accent-rgb), 0.18);
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   background: rgba(var(--accent-rgb), 0.06);
   color: rgba(var(--text-primary-rgb), 0.8);
   cursor: pointer;

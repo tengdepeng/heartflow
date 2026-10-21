@@ -111,9 +111,9 @@ function trendLabel(t: string): string {
 <style scoped>
 .prp-panel {
   width: 100%;
-  padding: 14px 16px;
-  margin-bottom: 24px;
-  border-radius: 14px;
+  padding: var(--hf-s-md) var(--hf-s-lg);
+  margin-bottom: var(--hf-s-2xl);
+  border-radius: var(--hf-r-lg);
   border: 1px solid rgba(232, 192, 96, 0.08);
   background: rgba(232, 192, 96, 0.03);
   box-sizing: border-box;
@@ -124,40 +124,40 @@ function trendLabel(t: string): string {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  margin-bottom: 12px;
+  margin-bottom: var(--hf-s-md);
 }
-.prp-title { font-size: 13px; font-weight: 600; color: rgba(232, 192, 96, 0.85); }
-.prp-sub { font-size: 11px; color: rgba(232, 192, 96, 0.4); }
+.prp-title { font-size: var(--hf-f-sm); font-weight: 600; color: rgba(232, 192, 96, 0.85); }
+.prp-sub { font-size: var(--hf-f-xs); color: rgba(232, 192, 96, 0.4); }
 
 .prp-compare {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
-  margin-bottom: 12px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-md);
 }
 .prp-comp-card {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2px;
-  padding: 8px 4px;
-  border-radius: 8px;
+  gap: var(--hf-s-xxs);
+  padding: var(--hf-s-sm) var(--hf-s-xs);
+  border-radius: var(--hf-r-sm);
   background: rgba(0, 0, 0, 0.18);
 }
-.prp-comp-label { font-size: 10px; color: rgba(232, 192, 96, 0.45); }
-.prp-comp-val { font-size: 14px; font-weight: 600; }
+.prp-comp-label { font-size: var(--hf-f-micro); color: rgba(232, 192, 96, 0.45); }
+.prp-comp-val { font-size: var(--hf-f-base); font-weight: 600; }
 .prp-inc { color: #80c080; }
 .prp-exp { color: #c08080; }
 
-.prp-tabs { display: flex; gap: 4px; margin-bottom: 12px; }
+.prp-tabs { display: flex; gap: var(--hf-s-xs); margin-bottom: var(--hf-s-md); }
 .prp-tab {
   flex: 1;
-  padding: 5px 0;
-  border-radius: 8px;
+  padding: var(--hf-s-xs) 0;
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(232, 192, 96, 0.1);
   background: transparent;
   color: rgba(232, 192, 96, 0.35);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   cursor: pointer;
   transition: all 0.2s;
   font-family: inherit;
@@ -171,13 +171,13 @@ function trendLabel(t: string): string {
 
 .prp-total {
   display: flex;
-  gap: 14px;
+  gap: var(--hf-s-md);
   flex-wrap: wrap;
-  padding: 8px 12px;
-  border-radius: 8px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
   background: rgba(0, 0, 0, 0.18);
-  margin-bottom: 12px;
-  font-size: 11px;
+  margin-bottom: var(--hf-s-md);
+  font-size: var(--hf-f-xs);
   color: rgba(232, 192, 96, 0.5);
 }
 .prp-total-item b { color: rgba(232, 192, 96, 0.9); font-weight: 600; }
@@ -188,14 +188,14 @@ function trendLabel(t: string): string {
 .prp-trend--stable { color: rgba(232, 192, 96, 0.8); }
 
 .prp-extreme {
-  margin-bottom: 12px;
-  padding: 8px 12px;
-  border-radius: 8px;
+  margin-bottom: var(--hf-s-md);
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
   background: rgba(232, 192, 96, 0.04);
 }
 .prp-extreme-item {
   margin: 0;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(232, 192, 96, 0.5);
   line-height: 1.7;
 }
@@ -204,18 +204,18 @@ function trendLabel(t: string): string {
 .prp-list {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--hf-s-xs);
   max-height: 220px;
   overflow-y: auto;
 }
 .prp-row {
   display: grid;
   grid-template-columns: 1fr auto auto auto auto;
-  gap: 8px;
+  gap: var(--hf-s-sm);
   align-items: center;
-  padding: 5px 8px;
-  border-radius: 6px;
-  font-size: 11px;
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  border-radius: var(--hf-r-xs);
+  font-size: var(--hf-f-xs);
 }
 .prp-row:nth-child(odd) { background: rgba(255, 255, 255, 0.015); }
 .prp-row-per { font-weight: 500; color: rgba(232, 192, 96, 0.85); }

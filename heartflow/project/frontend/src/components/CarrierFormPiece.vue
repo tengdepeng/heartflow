@@ -127,22 +127,22 @@ function onTint(e: Event) {
 .carrier-piece {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 .cp-geoms {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .cp-geom {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
+  gap: var(--hf-s-xs);
   width: 56px;
-  padding: 8px 4px;
+  padding: var(--hf-s-sm) var(--hf-s-xs);
   border: 1px solid rgba(var(--accent-rgb), 0.18);
-  border-radius: 10px;
+  border-radius: var(--hf-r-md);
   background: transparent;
   color: var(--text-primary, #e8e0d8);
   cursor: pointer;
@@ -159,11 +159,11 @@ function onTint(e: Event) {
   box-shadow: 0 0 12px rgba(var(--accent-rgb), 0.18);
 }
 .cp-glyph {
-  font-size: 18px;
+  font-size: var(--hf-icon-sm);
   line-height: 1;
 }
 .cp-label {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   letter-spacing: 1px;
   color: rgba(var(--accent-rgb), 0.75);
 }
@@ -182,7 +182,7 @@ function onTint(e: Event) {
   overflow: hidden;
 }
 .cp-preview.is-image {
-  border-radius: 14px;
+  border-radius: var(--hf-r-lg);
 }
 .cp-preview img {
   width: 100%;
@@ -190,31 +190,31 @@ function onTint(e: Event) {
   object-fit: cover;
 }
 .cp-preview-glyph {
-  font-size: 28px;
+  font-size: var(--hf-icon-xl);
   color: var(--accent, #d4a574);
 }
 .cp-label-input {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  font-size: 12px;
+  gap: var(--hf-s-xs);
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.7);
 }
 .cp-label-input input {
-  padding: 7px 10px;
-  border-radius: 8px;
+  padding: var(--hf-s-sm) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.18);
   background: rgba(0, 0, 0, 0.2);
   color: var(--text-primary, #e8e0d8);
   font-family: inherit;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
 }
 .cp-label-input input:focus {
   outline: none;
   border-color: var(--accent, #d4a574);
 }
 .cp-hint {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.5);
   line-height: 1.5;
 }
@@ -223,17 +223,17 @@ function onTint(e: Event) {
 .cp-controls {
   display: flex;
   flex-direction: column;
-  gap: 9px;
-  padding: 10px 12px;
-  border-radius: 10px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(var(--accent-rgb), 0.05);
   border: 1px dashed rgba(var(--accent-rgb), 0.16);
 }
 .cp-range {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  font-size: 12px;
+  gap: var(--hf-s-xs);
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.75);
 }
 .cp-range-label {
@@ -257,8 +257,8 @@ function onTint(e: Event) {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  font-size: 12px;
+  gap: var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.75);
 }
 .cp-color input[type='color'] {
@@ -266,12 +266,12 @@ function onTint(e: Event) {
   height: 26px;
   padding: 0;
   border: 1px solid rgba(var(--accent-rgb), 0.3);
-  border-radius: 6px;
+  border-radius: var(--hf-r-xs);
   background: transparent;
   cursor: pointer;
 }
 .cp-error {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: #f0a0a0;
 }
 </style>

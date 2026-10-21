@@ -67,10 +67,10 @@ function barPct(minutes: number): number {
   z-index: 1;
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  padding: 18px 20px;
-  margin-bottom: 18px;
-  border-radius: 14px;
+  gap: var(--hf-s-lg);
+  padding: var(--hf-s-lg) var(--hf-s-xl);
+  margin-bottom: var(--hf-s-lg);
+  border-radius: var(--hf-r-lg);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   background: var(--card-bg);
 }
@@ -78,18 +78,18 @@ function barPct(minutes: number): number {
 .rrp-head {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--hf-s-xxs);
 }
 
 .rrp-title {
-  font-size: 16px;
+  font-size: var(--hf-f-md);
   font-weight: 500;
   color: rgba(var(--text-primary-rgb), 0.85);
   letter-spacing: 1px;
 }
 
 .rrp-sub {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.4);
   letter-spacing: 1px;
 }
@@ -97,37 +97,37 @@ function barPct(minutes: number): number {
 .rrp-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .rrp-cell {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2px;
-  padding: 12px 8px;
-  border-radius: 8px;
+  gap: var(--hf-s-xxs);
+  padding: var(--hf-s-md) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
   background: rgba(var(--bg-card-rgb), 0.5);
   border: 1px solid rgba(var(--accent-rgb), 0.06);
   text-align: center;
 }
 
 .rrp-cell b {
-  font-size: 20px;
+  font-size: var(--hf-f-xl);
   font-weight: 500;
   color: var(--accent);
   line-height: 1.2;
 }
 
 .rrp-cell span {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: var(--text-secondary);
   letter-spacing: 0.5px;
 }
 
 .rrp-best {
   margin: 0;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.65);
   text-align: center;
   letter-spacing: 0.5px;
@@ -140,14 +140,14 @@ function barPct(minutes: number): number {
 .rrp-block {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding-top: 12px;
+  gap: var(--hf-s-sm);
+  padding-top: var(--hf-s-md);
   border-top: 1px solid rgba(var(--accent-rgb), 0.06);
 }
 
 .rrp-block-title {
   margin: 0;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-weight: 500;
   color: var(--accent);
   letter-spacing: 1px;
@@ -156,30 +156,30 @@ function barPct(minutes: number): number {
 .rrp-chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 
 .rrp-chip {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
-  padding: 3px 10px;
-  border-radius: 12px;
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-md);
   background: rgba(var(--accent-rgb), 0.06);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
 }
 
 .rrp-empty-hint {
   margin: 0;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-low);
 }
 
 .rrp-trend {
   display: flex;
   align-items: flex-end;
-  gap: 6px;
+  gap: var(--hf-s-xs);
   height: 96px;
-  padding: 4px 2px 0;
+  padding: var(--hf-s-xs) var(--hf-s-xxs) 0;
 }
 
 .rrp-trend-col {
@@ -187,7 +187,7 @@ function barPct(minutes: number): number {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
+  gap: var(--hf-s-xs);
   height: 100%;
   justify-content: flex-end;
 }
@@ -199,35 +199,35 @@ function barPct(minutes: number): number {
   display: flex;
   align-items: flex-end;
   background: rgba(var(--accent-rgb), 0.05);
-  border-radius: 4px;
+  border-radius: var(--hf-r-xs);
   overflow: hidden;
 }
 
 .rrp-trend-fill {
   display: block;
   width: 100%;
-  border-radius: 4px;
+  border-radius: var(--hf-r-xs);
   background: linear-gradient(180deg, #c49a5a, #8a9a7a);
   opacity: 0.85;
   transition: height 0.3s;
 }
 
 .rrp-trend-label {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: var(--text-low);
 }
 
 @media (max-width: 480px) {
   .rrp-grid {
-    gap: 6px;
+    gap: var(--hf-s-xs);
   }
 
   .rrp-cell b {
-    font-size: 17px;
+    font-size: var(--hf-f-md);
   }
 
   .rrp-panel {
-    padding: 14px 14px;
+    padding: var(--hf-s-md) var(--hf-s-md);
   }
 }
 </style>

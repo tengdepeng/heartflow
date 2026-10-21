@@ -194,39 +194,39 @@ function domainLabel(domain: string): string {
 <style scoped>
 .gv-panel {
   border: 1px solid rgba(139, 155, 122, 0.25);
-  border-radius: 14px;
-  padding: 18px 20px;
+  border-radius: var(--hf-r-lg);
+  padding: var(--hf-s-lg) var(--hf-s-xl);
   background: rgba(20, 24, 20, 0.35);
-  margin-top: 16px;
+  margin-top: var(--hf-s-lg);
 }
 .gv-panel-head {
   display: flex;
   align-items: baseline;
-  gap: 10px;
-  margin-bottom: 14px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-md);
 }
 .gv-panel-title {
-  font-size: 16px;
+  font-size: var(--hf-f-md);
   font-weight: 600;
   color: #e8e4d8;
 }
 .gv-panel-sub {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(232, 228, 216, 0.55);
 }
 .gv-tabs {
   display: flex;
-  gap: 6px;
-  margin-bottom: 14px;
+  gap: var(--hf-s-xs);
+  margin-bottom: var(--hf-s-md);
   flex-wrap: wrap;
 }
 .gv-tab {
-  padding: 5px 12px;
-  border-radius: 8px;
+  padding: var(--hf-s-xs) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(139, 155, 122, 0.25);
   background: rgba(10, 12, 10, 0.5);
   color: rgba(232, 228, 216, 0.65);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   cursor: pointer;
 }
 .gv-tab--active {
@@ -235,126 +235,126 @@ function domainLabel(domain: string): string {
   border-color: rgba(138, 154, 122, 0.6);
 }
 .gv-block {
-  padding: 12px 14px;
-  border-radius: 10px;
+  padding: var(--hf-s-md) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(139, 155, 122, 0.14);
 }
 .gv-block-label {
   display: block;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(232, 228, 216, 0.6);
-  margin-bottom: 10px;
+  margin-bottom: var(--hf-s-sm);
   letter-spacing: 0.05em;
 }
 .gv-node {
-  margin-bottom: 10px;
+  margin-bottom: var(--hf-s-sm);
 }
 .gv-node--child {
-  margin-left: 22px;
-  margin-top: 8px;
+  margin-left: var(--hf-s-xl);
+  margin-top: var(--hf-s-sm);
 }
 .gv-node-head {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin-bottom: 4px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-xs);
 }
 .gv-node-icon {
-  font-size: 14px;
+  font-size: var(--hf-icon-micro);
 }
 .gv-node-title {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-weight: 600;
   color: #e8e4d8;
 }
 .gv-node-status {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(232, 228, 216, 0.45);
 }
 .gv-node-progress {
   margin-left: auto;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(138, 154, 122, 0.9);
 }
 .gv-node-track {
   height: 6px;
-  border-radius: 3px;
+  border-radius: var(--hf-r-hair);
   background: rgba(255, 255, 255, 0.05);
   overflow: hidden;
 }
 .gv-node-fill {
   height: 100%;
-  border-radius: 3px;
+  border-radius: var(--hf-r-hair);
   background: linear-gradient(90deg, rgba(138, 154, 122, 0.5), rgba(138, 154, 122, 0.9));
 }
 .gv-bar-row {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin-bottom: 8px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-sm);
 }
 .gv-bar-label {
   width: 70px;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(232, 228, 216, 0.75);
   flex-shrink: 0;
 }
 .gv-bar-track {
   flex: 1;
   height: 8px;
-  border-radius: 4px;
+  border-radius: var(--hf-r-xs);
   background: rgba(255, 255, 255, 0.06);
   overflow: hidden;
 }
 .gv-bar-fill {
   height: 100%;
-  border-radius: 4px;
+  border-radius: var(--hf-r-xs);
 }
 .gv-bar-num {
   width: 44px;
   text-align: right;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(232, 228, 216, 0.6);
 }
 .gv-tier-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 .gv-tier-card {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 12px;
-  border-radius: 10px;
+  padding: var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(139, 155, 122, 0.14);
 }
 .gv-tier-name {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(232, 228, 216, 0.55);
 }
 .gv-tier-num {
-  font-size: 20px;
+  font-size: var(--hf-f-xl);
   font-weight: 700;
   color: #c9d6b8;
 }
 .gv-tier-pct {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(138, 154, 122, 0.85);
 }
 .gv-history-head {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 10px;
+  margin-bottom: var(--hf-s-sm);
 }
 .gv-btn {
-  padding: 6px 12px;
-  border-radius: 8px;
+  padding: var(--hf-s-xs) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
   border: 1px solid transparent;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   cursor: pointer;
   color: #e8e4d8;
   background: rgba(139, 155, 122, 0.2);
@@ -365,7 +365,7 @@ function domainLabel(domain: string): string {
 .gv-trend {
   display: flex;
   align-items: flex-end;
-  gap: 4px;
+  gap: var(--hf-s-xs);
   height: 80px;
 }
 .gv-trend-col {
@@ -375,54 +375,54 @@ function domainLabel(domain: string): string {
   align-items: center;
   justify-content: flex-end;
   height: 100%;
-  gap: 3px;
+  gap: var(--hf-s-xxs);
 }
 .gv-trend-bar {
   width: 70%;
-  border-radius: 3px 3px 0 0;
+  border-radius: var(--hf-r-hair) var(--hf-r-hair) 0 0;
   background: linear-gradient(180deg, rgba(138, 154, 122, 0.9), rgba(138, 154, 122, 0.35));
 }
 .gv-trend-label {
-  font-size: 9px;
+  font-size: var(--hf-f-micro);
   color: rgba(232, 228, 216, 0.4);
 }
 .gv-ms-group {
-  margin-bottom: 12px;
+  margin-bottom: var(--hf-s-md);
 }
 .gv-ms-group-label {
   display: block;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(232, 228, 216, 0.55);
-  margin-bottom: 6px;
+  margin-bottom: var(--hf-s-xs);
 }
 .gv-ms-row {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 6px 0;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-xs) 0;
   border-bottom: 1px dashed rgba(139, 155, 122, 0.12);
 }
 .gv-ms-row:last-child {
   border-bottom: none;
 }
 .gv-ms-icon {
-  font-size: 13px;
+  font-size: var(--hf-icon-micro);
 }
 .gv-ms-title {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: #e8e4d8;
 }
 .gv-ms-goal {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(232, 228, 216, 0.4);
 }
 .gv-ms-progress {
   margin-left: auto;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(138, 154, 122, 0.85);
 }
 .gv-hint {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(232, 228, 216, 0.5);
 }
 </style>

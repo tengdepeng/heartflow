@@ -247,31 +247,31 @@ onUnmounted(stopCamera)
 
 <style scoped>
 .gcap-panel {
-  margin-top: 12px;
-  padding: 14px 16px 16px;
-  border-radius: 12px;
+  margin-top: var(--hf-s-md);
+  padding: var(--hf-s-md) var(--hf-s-lg) var(--hf-s-lg);
+  border-radius: var(--hf-r-md);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
   background: rgba(255, 255, 255, 0.015);
 }
 
-.gcap-head { margin-bottom: 12px; }
-.gcap-kicker { font-size: 11px; letter-spacing: 0.14em; color: rgba(var(--accent-rgb), 0.6); }
-.gcap-title { margin: 2px 0 0; font-size: 14px; font-weight: 500; color: var(--accent); letter-spacing: 1px; }
-.gcap-sub { margin: 4px 0 0; font-size: 12px; color: rgba(255, 255, 255, 0.42); }
+.gcap-head { margin-bottom: var(--hf-s-md); }
+.gcap-kicker { font-size: var(--hf-f-xs); letter-spacing: 0.14em; color: rgba(var(--accent-rgb), 0.6); }
+.gcap-title { margin: var(--hf-s-xxs) 0 0; font-size: var(--hf-f-base); font-weight: 500; color: var(--accent); letter-spacing: 1px; }
+.gcap-sub { margin: var(--hf-s-xs) 0 0; font-size: var(--hf-f-xs); color: rgba(255, 255, 255, 0.42); }
 
-.gcap-scenes { display: flex; gap: 8px; margin-bottom: 12px; }
+.gcap-scenes { display: flex; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-md); }
 .gcap-scene {
   flex: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 3px;
-  padding: 8px 6px;
-  border-radius: 9px;
+  gap: var(--hf-s-xxs);
+  padding: var(--hf-s-sm) var(--hf-s-xs);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(255, 255, 255, 0.06);
   background: rgba(255, 255, 255, 0.02);
   color: rgba(255, 255, 255, 0.5);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
   transition: all 0.2s;
@@ -282,7 +282,7 @@ onUnmounted(stopCamera)
   background: rgba(var(--accent-rgb), 0.1);
   color: var(--accent);
 }
-.gcap-scene-icon { font-size: 18px; }
+.gcap-scene-icon { font-size: var(--hf-icon-sm); }
 
 .gcap-stage {
   position: relative;
@@ -290,7 +290,7 @@ onUnmounted(stopCamera)
   max-width: 320px;
   margin: 0 auto;
   background: #000;
-  border-radius: 10px;
+  border-radius: var(--hf-r-md);
   overflow: hidden;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
 }
@@ -301,7 +301,7 @@ onUnmounted(stopCamera)
 .gcap-reticle { position: absolute; inset: 12%; }
 .gcap-reticle--oval { border-radius: 50%; }
 .gcap-reticle--circle { inset: 18%; border-radius: 50%; }
-.gcap-reticle--rect { border-radius: 10px; }
+.gcap-reticle--rect { border-radius: var(--hf-r-md); }
 .gcap-corner {
   position: absolute;
   width: 24px;
@@ -347,14 +347,14 @@ onUnmounted(stopCamera)
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  padding: 16px;
+  gap: var(--hf-s-xs);
+  padding: var(--hf-s-lg);
   text-align: center;
   background: rgba(0, 0, 0, 0.5);
 }
-.gcap-idle-icon { font-size: 30px; }
-.gcap-idle-title { margin: 0; font-size: 13px; color: rgba(255, 255, 255, 0.85); }
-.gcap-idle-sub { margin: 0; font-size: 11px; color: rgba(255, 255, 255, 0.45); }
+.gcap-idle-icon { font-size: var(--hf-icon-xl); }
+.gcap-idle-title { margin: 0; font-size: var(--hf-f-sm); color: rgba(255, 255, 255, 0.85); }
+.gcap-idle-sub { margin: 0; font-size: var(--hf-f-xs); color: rgba(255, 255, 255, 0.45); }
 
 .gcap-result-overlay {
   position: absolute;
@@ -363,28 +363,28 @@ onUnmounted(stopCamera)
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 4px;
+  gap: var(--hf-s-xs);
   background: rgba(0, 0, 0, 0.55);
 }
-.gcap-result-score { font-size: 46px; font-weight: 700; line-height: 1; }
+.gcap-result-score { font-size: var(--hf-f-7xl); font-weight: 700; line-height: 1; }
 .gcap-result-score.is-good { color: #8ac48a; }
 .gcap-result-score.is-fair { color: #d4b872; }
 .gcap-result-score.is-poor { color: #cf7e7e; }
-.gcap-result-level { font-size: 13px; }
+.gcap-result-level { font-size: var(--hf-f-sm); }
 .gcap-result-level.is-good { color: #8ac48a; }
 .gcap-result-level.is-fair { color: #d4b872; }
 .gcap-result-level.is-poor { color: #cf7e7e; }
 
 .gcap-error {
-  margin: 10px 0 0;
-  font-size: 12px;
+  margin: var(--hf-s-sm) 0 0;
+  font-size: var(--hf-f-xs);
   color: #cf7e7e;
   text-align: center;
   line-height: 1.5;
 }
 
-.gcap-steps { margin: 12px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
-.gcap-step { display: flex; align-items: flex-start; gap: 8px; font-size: 12px; color: rgba(255, 255, 255, 0.6); line-height: 1.5; }
+.gcap-steps { margin: var(--hf-s-md) 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: var(--hf-s-xs); }
+.gcap-step { display: flex; align-items: flex-start; gap: var(--hf-s-sm); font-size: var(--hf-f-xs); color: rgba(255, 255, 255, 0.6); line-height: 1.5; }
 .gcap-step-no {
   flex-shrink: 0;
   width: 18px;
@@ -393,22 +393,22 @@ onUnmounted(stopCamera)
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   background: rgba(var(--accent-rgb), 0.14);
   color: var(--accent);
 }
 
-.gcap-tips { margin: 8px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 3px; }
-.gcap-tips li { font-size: 11px; color: rgba(255, 255, 255, 0.38); line-height: 1.5; }
+.gcap-tips { margin: var(--hf-s-sm) 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: var(--hf-s-xxs); }
+.gcap-tips li { font-size: var(--hf-f-xs); color: rgba(255, 255, 255, 0.38); line-height: 1.5; }
 
-.gcap-actions { display: flex; justify-content: center; margin-top: 12px; }
+.gcap-actions { display: flex; justify-content: center; margin-top: var(--hf-s-md); }
 .gcap-btn {
-  padding: 7px 18px;
-  border-radius: 8px;
+  padding: var(--hf-s-sm) var(--hf-s-lg);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(255, 255, 255, 0.1);
   background: rgba(255, 255, 255, 0.03);
   color: rgba(255, 255, 255, 0.7);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
   transition: all 0.2s;
@@ -421,42 +421,42 @@ onUnmounted(stopCamera)
 }
 
 .gcap-eval {
-  margin-top: 12px;
-  padding: 10px 12px;
-  border-radius: 10px;
+  margin-top: var(--hf-s-md);
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   border: 1px solid rgba(255, 255, 255, 0.06);
   background: rgba(255, 255, 255, 0.02);
 }
 .gcap-eval.is-good { border-color: rgba(138, 196, 138, 0.3); }
 .gcap-eval.is-fair { border-color: rgba(212, 184, 114, 0.3); }
 .gcap-eval.is-poor { border-color: rgba(207, 126, 126, 0.3); }
-.gcap-eval-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 6px; }
-.gcap-eval-title { font-size: 12px; font-weight: 600; color: rgba(255, 255, 255, 0.8); }
-.gcap-eval-score { font-size: 12px; color: var(--accent); font-variant-numeric: tabular-nums; }
-.gcap-eval-row { display: flex; gap: 6px; font-size: 12px; color: rgba(255, 255, 255, 0.55); line-height: 1.5; margin-bottom: 3px; }
+.gcap-eval-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: var(--hf-s-xs); }
+.gcap-eval-title { font-size: var(--hf-f-xs); font-weight: 600; color: rgba(255, 255, 255, 0.8); }
+.gcap-eval-score { font-size: var(--hf-f-xs); color: var(--accent); font-variant-numeric: tabular-nums; }
+.gcap-eval-row { display: flex; gap: var(--hf-s-xs); font-size: var(--hf-f-xs); color: rgba(255, 255, 255, 0.55); line-height: 1.5; margin-bottom: var(--hf-s-xxs); }
 .gcap-eval-tag {
   flex-shrink: 0;
-  font-size: 10px;
-  padding: 1px 6px;
-  border-radius: 5px;
+  font-size: var(--hf-f-micro);
+  padding: var(--hf-s-xxs) var(--hf-s-xs);
+  border-radius: var(--hf-r-xs);
   background: rgba(var(--accent-rgb), 0.12);
   color: rgba(var(--accent-rgb), 0.8);
   align-self: center;
 }
 .gcap-eval-tag.is-issue { background: rgba(207, 126, 126, 0.14); color: #cf7e7e; }
-.gcap-eval-note { margin: 6px 0 0; font-size: 10px; color: rgba(255, 255, 255, 0.3); line-height: 1.5; }
+.gcap-eval-note { margin: var(--hf-s-xs) 0 0; font-size: var(--hf-f-micro); color: rgba(255, 255, 255, 0.3); line-height: 1.5; }
 
-.gcap-history { margin-top: 14px; }
+.gcap-history { margin-top: var(--hf-s-md); }
 .gcap-history-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(255, 255, 255, 0.55);
-  margin-bottom: 6px;
+  margin-bottom: var(--hf-s-xs);
 }
 .gcap-clear {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   border: none;
   background: transparent;
@@ -467,17 +467,17 @@ onUnmounted(stopCamera)
 .gcap-history-item {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 6px 8px;
-  border-radius: 7px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
   background: rgba(255, 255, 255, 0.02);
-  margin-bottom: 4px;
-  font-size: 12px;
+  margin-bottom: var(--hf-s-xs);
+  font-size: var(--hf-f-xs);
 }
 .gcap-history-scene { color: rgba(255, 255, 255, 0.6); }
 .gcap-history-score { font-weight: 600; font-variant-numeric: tabular-nums; }
 .gcap-history-score.is-good { color: #8ac48a; }
 .gcap-history-score.is-fair { color: #d4b872; }
 .gcap-history-score.is-poor { color: #cf7e7e; }
-.gcap-history-time { margin-left: auto; font-size: 11px; color: rgba(255, 255, 255, 0.32); }
+.gcap-history-time { margin-left: auto; font-size: var(--hf-f-xs); color: rgba(255, 255, 255, 0.32); }
 </style>

@@ -216,47 +216,47 @@ function shortTime(iso: string): string {
 .lcp {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  padding: 14px;
+  gap: var(--hf-s-md);
+  padding: var(--hf-s-md);
   border: 1px solid var(--border-color, rgba(255, 255, 255, 0.08));
-  border-radius: 12px;
+  border-radius: var(--hf-r-md);
   background: var(--bg-panel, #1a1612);
 }
 .lcp-head {
   display: flex;
   align-items: baseline;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .lcp-title {
-  font-size: 15px;
+  font-size: var(--hf-f-base);
   font-weight: 600;
   color: var(--text-primary, #e8e0d8);
 }
 .lcp-sub {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
 }
 .lcp-form {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 10px;
-  border-radius: 10px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-sm);
+  border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.02);
   border: 1px solid var(--border-color, rgba(255, 255, 255, 0.06));
 }
 .lcp-form-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .lcp-input {
-  padding: 6px 10px;
+  padding: var(--hf-s-xs) var(--hf-s-sm);
   border: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   background: rgba(255, 255, 255, 0.04);
   color: var(--text-primary, #e8e0d8);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
 }
 .lcp-input--name { flex: 2; min-width: 140px;
 }
@@ -272,22 +272,22 @@ function shortTime(iso: string): string {
 .lcp-check {
   display: flex;
   align-items: center;
-  gap: 4px;
-  font-size: 11px;
+  gap: var(--hf-s-xs);
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
   cursor: pointer;
 }
 .lcp-form-actions {
   display: flex;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .lcp-btn {
-  padding: 5px 12px;
+  padding: var(--hf-s-xs) var(--hf-s-md);
   border: 1px solid var(--border-color, rgba(255, 255, 255, 0.12));
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   background: transparent;
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   cursor: pointer;
   transition: all 0.2s;
 }
@@ -317,18 +317,18 @@ function shortTime(iso: string): string {
   align-items: center;
   justify-content: center;
   
-  padding: 3px 8px;
-  font-size: 11px;
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
 
-  min-height: 26px;
+  min-height: var(--hf-ctrl-mini);
 }
 .lcp-btn--ghost {
   border-color: transparent;
 }
 .lcp-msg {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-primary, #e8e0d8);
-  padding: 0 2px;
+  padding: 0 var(--hf-s-xxs);
 }
 .lcp-msg.err {
   color: #c46a5a;
@@ -336,44 +336,44 @@ function shortTime(iso: string): string {
 .lcp-groups {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--hf-s-md);
 }
 .lcp-group {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 .lcp-group-head {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .lcp-group-cat {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-weight: 600;
   color: #f0c040;
 }
 .lcp-group-count {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
   flex: 1;
 }
 .lcp-list {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 .lcp-item {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px 10px;
-  border-radius: 8px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-sm) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid var(--border-color, rgba(255, 255, 255, 0.05));
 }
 .lcp-item-icon {
-  font-size: 20px;
+  font-size: var(--hf-icon-md);
   flex-shrink: 0;
 }
 .lcp-item-info {
@@ -382,20 +382,20 @@ function shortTime(iso: string): string {
 }
 .lcp-item-name {
   display: block;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-weight: 500;
   color: var(--text-primary, #e8e0d8);
 }
 .lcp-item-meta {
   display: block;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
-  margin-top: 1px;
+  margin-top: var(--hf-s-xxs);
 }
 .lcp-empty {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
-  padding: 16px 0;
+  padding: var(--hf-s-lg) 0;
   text-align: center;
 }
 </style>

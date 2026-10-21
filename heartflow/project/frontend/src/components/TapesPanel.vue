@@ -116,68 +116,68 @@ function remove(id: string) {
 .tp-panel {
   background: linear-gradient(135deg, rgba(60, 70, 90, 0.35), rgba(40, 48, 64, 0.25));
   border: 1px solid rgba(140, 160, 190, 0.18);
-  border-radius: 14px;
-  padding: 16px;
-  margin: 12px 0;
+  border-radius: var(--hf-r-lg);
+  padding: var(--hf-s-lg);
+  margin: var(--hf-s-md) 0;
 }
 .tp-panel-head {
   display: flex;
   align-items: baseline;
-  gap: 10px;
-  margin-bottom: 12px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-md);
 }
 .tp-panel-title {
-  font-size: 15px;
+  font-size: var(--hf-f-base);
   font-weight: 600;
   color: #dce4f0;
 }
 .tp-panel-sub {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: #8a97ad;
 }
-.tp-block { margin-bottom: 12px; }
+.tp-block { margin-bottom: var(--hf-s-md); }
 .tp-block-label {
   display: block;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: #8a97ad;
-  margin-bottom: 8px;
+  margin-bottom: var(--hf-s-sm);
 }
 .tp-stats {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .tp-stat {
   background: rgba(20, 26, 38, 0.45);
   border: 1px solid rgba(140, 160, 190, 0.12);
-  border-radius: 10px;
-  padding: 10px;
+  border-radius: var(--hf-r-md);
+  padding: var(--hf-s-sm);
   text-align: center;
 }
 .tp-stat-num {
   display: block;
-  font-size: 15px;
+  font-size: var(--hf-f-base);
   font-weight: 600;
   color: #dce4f0;
 }
 .tp-stat-label {
   display: block;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: #8a97ad;
-  margin-top: 2px;
+  margin-top: var(--hf-s-xxs);
 }
 .tp-import-row {
   display: flex;
-  gap: 8px;
-  margin-bottom: 8px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-sm);
 }
 .tp-input {
-  padding: 6px 10px;
-  border-radius: 8px;
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(140, 160, 190, 0.2);
   background: rgba(20, 26, 38, 0.6);
   color: #c6d0e0;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   min-width: 0;
   max-width: 100%;
 }
@@ -188,17 +188,17 @@ function remove(id: string) {
   width: 100%;
   min-height: 56px;
   resize: vertical;
-  margin-bottom: 8px;
+  margin-bottom: var(--hf-s-sm);
   font-family: inherit;
 }
 .tp-search { width: 180px; }
 .tp-btn {
-  padding: 6px 14px;
-  border-radius: 8px;
+  padding: var(--hf-s-xs) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(140, 160, 190, 0.25);
   background: transparent;
   color: #aab6c9;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   cursor: pointer;
 }
 .tp-btn-primary {
@@ -218,60 +218,60 @@ function remove(id: string) {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 8px;
+  margin-bottom: var(--hf-s-sm);
 }
 .tp-list-head .tp-block-label { margin-bottom: 0; }
 .tp-tape {
   background: rgba(20, 26, 38, 0.45);
   border: 1px solid rgba(140, 160, 190, 0.12);
-  border-radius: 10px;
-  padding: 10px 12px;
-  margin-bottom: 8px;
+  border-radius: var(--hf-r-md);
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  margin-bottom: var(--hf-s-sm);
 }
 .tp-tape-head {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 .tp-tape-title {
   flex: 1;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-weight: 600;
   color: #9fc4e8;
 }
 .tp-tape-duration {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: #8a97ad;
 }
 .tp-tape-meta {
   display: flex;
-  gap: 12px;
-  font-size: 11px;
+  gap: var(--hf-s-md);
+  font-size: var(--hf-f-xs);
   color: #7a879c;
-  margin-top: 4px;
+  margin-top: var(--hf-s-xs);
 }
 .tp-expand {
-  margin-top: 6px;
+  margin-top: var(--hf-s-xs);
   background: none;
   border: none;
   color: #8a97ad;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   cursor: pointer;
 }
 .tp-expand:hover { color: #aab6c9; }
 .tp-transcript {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: #c6d0e0;
   line-height: 1.6;
-  margin: 6px 0 0;
+  margin: var(--hf-s-xs) 0 0;
   border-top: 1px solid rgba(140, 160, 190, 0.1);
-  padding-top: 6px;
+  padding-top: var(--hf-s-xs);
 }
 .tp-hint {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: #7a879c;
-  margin: 8px 0 0;
+  margin: var(--hf-s-sm) 0 0;
 }
 @media (max-width: 639px) {
   .tp-import-row {

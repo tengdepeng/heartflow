@@ -127,62 +127,62 @@ onMounted(() => companion.tickDaily())
 .dcp-panel {
   position: relative;
   z-index: 1;
-  padding: 20px 22px;
-  border-radius: 18px;
+  padding: var(--hf-s-xl) var(--hf-s-xl);
+  border-radius: var(--hf-r-lg);
   background: rgba(255, 252, 245, 0.06);
   border: 1px solid rgba(180, 160, 130, 0.16);
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: var(--hf-s-lg);
 }
 
 .dcp-head {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 .dcp-kicker {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   letter-spacing: 2px;
   color: rgba(232, 224, 216, 0.42);
 }
 .dcp-title {
   margin: 0;
-  font-size: 16px;
+  font-size: var(--hf-f-md);
   font-weight: 600;
   color: var(--text-primary, #e8e0d8);
   font-family: var(--font-heading-zh);
 }
 .dcp-level {
   margin-left: auto;
-  font-size: 12px;
-  padding: 2px 10px;
-  border-radius: 999px;
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
   background: rgba(212, 165, 116, 0.16);
   color: var(--accent, #d4a574);
   font-variant-numeric: tabular-nums;
 }
 
 .dcp-guide {
-  margin: 0 0 12px;
-  font-size: 13px;
+  margin: 0 0 var(--hf-s-md);
+  font-size: var(--hf-f-sm);
   line-height: 1.6;
   color: var(--text-muted, rgba(232, 224, 216, 0.44));
 }
 
 .dcp-forms {
   display: flex;
-  gap: 10px;
-  margin-bottom: 14px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-md);
 }
 .dcp-form {
   flex: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
-  padding: 12px 8px;
-  border-radius: 14px;
+  gap: var(--hf-s-xs);
+  padding: var(--hf-s-md) var(--hf-s-sm);
+  border-radius: var(--hf-r-lg);
   border: 1px solid rgba(180, 160, 130, 0.2);
   background: rgba(255, 252, 245, 0.04);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
@@ -197,37 +197,37 @@ onMounted(() => companion.tickDaily())
   transform: translateY(-1px);
 }
 .dcp-form-emoji {
-  font-size: 26px;
+  font-size: var(--hf-icon-lg);
   line-height: 1;
 }
 .dcp-form-name {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
 }
 
 .dcp-name-row {
   display: flex;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 .dcp-name-input {
   flex: 1;
-  padding: 10px 14px;
-  border-radius: 12px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   border: 1px solid rgba(180, 160, 130, 0.22);
   background: rgba(13, 11, 9, 0.4);
   color: var(--text-primary, #e8e0d8);
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-family: inherit;
 }
 .dcp-name-input::placeholder {
   color: rgba(232, 224, 216, 0.34);
 }
 .dcp-adopt-btn {
-  padding: 10px 20px;
-  border-radius: 12px;
+  padding: var(--hf-s-sm) var(--hf-s-xl);
+  border-radius: var(--hf-r-md);
   border: 1px solid var(--accent, #d4a574);
   background: rgba(212, 165, 116, 0.16);
   color: var(--accent, #d4a574);
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
   transition: all 0.25s ease;
@@ -240,54 +240,54 @@ onMounted(() => companion.tickDaily())
 .dcp-pet {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: var(--hf-s-md);
 }
 .dcp-pet-emoji {
-  font-size: 44px;
+  font-size: var(--hf-f-6xl);
   line-height: 1;
   filter: drop-shadow(0 4px 12px rgba(212, 165, 116, 0.3));
 }
 .dcp-pet-info {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--hf-s-xs);
 }
 .dcp-pet-name {
-  font-size: 16px;
+  font-size: var(--hf-f-md);
   font-weight: 600;
   color: var(--text-primary, #e8e0d8);
 }
 .dcp-pet-sub {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-muted, rgba(232, 224, 216, 0.44));
 }
 
 .dcp-stats {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .dcp-stat {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 .dcp-stat-label {
   width: 28px;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
 }
 .dcp-bar {
   flex: 1;
   height: 8px;
-  border-radius: 999px;
+  border-radius: var(--hf-r-pill);
   background: rgba(180, 160, 130, 0.14);
   overflow: hidden;
 }
 .dcp-bar > i {
   display: block;
   height: 100%;
-  border-radius: 999px;
+  border-radius: var(--hf-r-pill);
   background: linear-gradient(90deg, rgba(212, 165, 116, 0.7), var(--accent, #d4a574));
   transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -298,14 +298,14 @@ onMounted(() => companion.tickDaily())
 .dcp-progress {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 .dcp-progress-label {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
 }
 .dcp-progress-num {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-muted, rgba(232, 224, 216, 0.44));
   font-variant-numeric: tabular-nums;
 }
@@ -313,17 +313,17 @@ onMounted(() => companion.tickDaily())
 .dcp-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .dcp-act {
   flex: 1;
   min-width: 64px;
-  padding: 10px 8px;
-  border-radius: 12px;
+  padding: var(--hf-s-sm) var(--hf-s-sm);
+  border-radius: var(--hf-r-md);
   border: 1px solid rgba(180, 160, 130, 0.2);
   background: rgba(255, 252, 245, 0.05);
   color: var(--text-secondary, rgba(232, 224, 216, 0.6));
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
   transition: all 0.25s ease;

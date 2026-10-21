@@ -45,10 +45,10 @@ const { visible, playing, title, progress, progressPct, toggle, dismiss, close }
   z-index: 60;
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--hf-s-sm);
   width: min(560px, calc(100vw - 32px));
-  padding: 8px 12px;
-  border-radius: 14px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-lg);
   border: 1px solid rgba(var(--accent-rgb), 0.22);
   background: rgba(18, 22, 32, 0.92);
   backdrop-filter: blur(10px);
@@ -57,7 +57,7 @@ const { visible, playing, title, progress, progressPct, toggle, dismiss, close }
 }
 
 .mpb-icon {
-  font-size: 16px;
+  font-size: var(--hf-icon-sm);
   filter: grayscale(0.3);
 }
 .mpb-icon.is-playing {
@@ -68,9 +68,9 @@ const { visible, playing, title, progress, progressPct, toggle, dismiss, close }
   50% { transform: scale(1.14); opacity: 1; }
 }
 
-.mpb-meta { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+.mpb-meta { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--hf-s-xs); }
 .mpb-title {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -78,20 +78,20 @@ const { visible, playing, title, progress, progressPct, toggle, dismiss, close }
 }
 .mpb-progress {
   height: 3px;
-  border-radius: 2px;
+  border-radius: var(--hf-r-hair);
   background: rgba(var(--accent-rgb), 0.14);
   overflow: hidden;
 }
 .mpb-fill {
   display: block;
   height: 100%;
-  border-radius: 2px;
+  border-radius: var(--hf-r-hair);
   background: linear-gradient(90deg, rgba(var(--accent-rgb), 0.5), var(--accent));
   transition: width 0.3s;
 }
 
 .mpb-count {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--text-primary-rgb), 0.5);
   font-variant-numeric: tabular-nums;
 }
@@ -103,10 +103,10 @@ const { visible, playing, title, progress, progressPct, toggle, dismiss, close }
   width: 30px;
   height: 30px;
   border: 1px solid rgba(var(--accent-rgb), 0.16);
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   background: rgba(var(--accent-rgb), 0.06);
   color: rgba(var(--text-primary-rgb), 0.8);
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
   transition: all 0.2s;

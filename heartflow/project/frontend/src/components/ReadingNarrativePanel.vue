@@ -122,10 +122,10 @@ function fallbackCopy(text: string) {
   z-index: 1;
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  padding: 18px 20px;
-  margin-bottom: 18px;
-  border-radius: 14px;
+  gap: var(--hf-s-lg);
+  padding: var(--hf-s-lg) var(--hf-s-xl);
+  margin-bottom: var(--hf-s-lg);
+  border-radius: var(--hf-r-lg);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   background: var(--card-bg);
 }
@@ -134,24 +134,24 @@ function fallbackCopy(text: string) {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 12px;
+  gap: var(--hf-s-md);
 }
 
 .rdn-head-main {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--hf-s-xxs);
 }
 
 .rdn-title {
-  font-size: 16px;
+  font-size: var(--hf-f-md);
   font-weight: 500;
   color: rgba(var(--text-primary-rgb), 0.85);
   letter-spacing: 1px;
 }
 
 .rdn-sub {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.4);
   letter-spacing: 1px;
 }
@@ -159,7 +159,7 @@ function fallbackCopy(text: string) {
 .rdn-year {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .rdn-year-btn {
@@ -169,7 +169,7 @@ function fallbackCopy(text: string) {
   border: 1px solid rgba(var(--accent-rgb), 0.15);
   background: rgba(var(--accent-rgb), 0.05);
   color: var(--accent);
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   line-height: 1;
   cursor: pointer;
 }
@@ -180,7 +180,7 @@ function fallbackCopy(text: string) {
 }
 
 .rdn-year-val {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: var(--accent);
   letter-spacing: 1px;
   min-width: 34px;
@@ -189,7 +189,7 @@ function fallbackCopy(text: string) {
 
 .rdn-empty {
   margin: 0;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-low);
   letter-spacing: 0.5px;
 }
@@ -198,9 +198,9 @@ function fallbackCopy(text: string) {
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 20px 18px;
-  border-radius: 12px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-xl) var(--hf-s-lg);
+  border-radius: var(--hf-r-md);
   background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.1), rgba(var(--accent-rgb), 0.02));
   border: 1px solid rgba(var(--accent-rgb), 0.12);
   overflow: hidden;
@@ -219,7 +219,7 @@ function fallbackCopy(text: string) {
 
 .rdn-cover-headline {
   margin: 0;
-  font-size: 18px;
+  font-size: var(--hf-f-lg);
   font-weight: 500;
   color: var(--accent);
   letter-spacing: 1px;
@@ -227,7 +227,7 @@ function fallbackCopy(text: string) {
 
 .rdn-cover-overview {
   margin: 0;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
   line-height: 1.7;
 }
@@ -235,14 +235,14 @@ function fallbackCopy(text: string) {
 .rdn-block {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding-top: 12px;
+  gap: var(--hf-s-sm);
+  padding-top: var(--hf-s-md);
   border-top: 1px solid rgba(var(--accent-rgb), 0.06);
 }
 
 .rdn-block-title {
   margin: 0;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-weight: 500;
   color: var(--accent);
   letter-spacing: 1px;
@@ -251,95 +251,95 @@ function fallbackCopy(text: string) {
 .rdn-persona {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .rdn-persona-chip {
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  padding: 8px 12px;
-  border-radius: 10px;
+  gap: var(--hf-s-xxs);
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(var(--accent-rgb), 0.06);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
 }
 
 .rdn-persona-chip b {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-weight: 500;
   color: var(--accent);
   letter-spacing: 0.5px;
 }
 
 .rdn-persona-chip i {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   font-style: normal;
   color: var(--text-low);
 }
 
 .rdn-eras {
   display: flex;
-  gap: 10px;
+  gap: var(--hf-s-sm);
   overflow-x: auto;
-  padding-bottom: 4px;
+  padding-bottom: var(--hf-s-xs);
 }
 
 .rdn-era {
   flex: 0 0 150px;
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  padding: 12px;
-  border-radius: 10px;
+  gap: var(--hf-s-xs);
+  padding: var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(var(--bg-card-rgb), 0.5);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
 }
 
 .rdn-era-season {
-  font-size: 15px;
+  font-size: var(--hf-f-base);
   font-weight: 500;
   color: var(--accent);
 }
 
 .rdn-era-months {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: var(--text-low);
   letter-spacing: 0.5px;
 }
 
 .rdn-era-highlight {
   margin: 0;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
   line-height: 1.6;
 }
 
 .rdn-era-stats {
   display: flex;
-  gap: 10px;
-  font-size: 10px;
+  gap: var(--hf-s-sm);
+  font-size: var(--hf-f-micro);
   color: rgba(var(--accent-rgb), 0.6);
 }
 
 .rdn-highlights {
   margin: 0;
-  padding-left: 16px;
+  padding-left: var(--hf-s-lg);
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 
 .rdn-highlights li {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
   line-height: 1.6;
 }
 
 .rdn-discovery {
   margin: 0;
-  padding: 10px 12px;
-  border-radius: 8px;
-  font-size: 12px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.85);
   background: rgba(var(--accent-rgb), 0.06);
   border-left: 2px solid rgba(var(--accent-rgb), 0.4);
@@ -348,39 +348,39 @@ function fallbackCopy(text: string) {
 
 .rdn-empty-hint {
   margin: 0;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-low);
 }
 
 .rdn-foot {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 
 .rdn-btn {
-  padding: 6px 16px;
-  border-radius: 14px;
+  padding: var(--hf-s-xs) var(--hf-s-lg);
+  border-radius: var(--hf-r-lg);
   border: 1px solid rgba(var(--accent-rgb), 0.2);
   background: rgba(var(--accent-rgb), 0.08);
   color: var(--accent);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   letter-spacing: 0.5px;
   cursor: pointer;
 }
 
 .rdn-copied {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.6);
 }
 
 @media (max-width: 480px) {
   .rdn-panel {
-    padding: 14px 14px;
+    padding: var(--hf-s-md) var(--hf-s-md);
   }
 
   .rdn-cover-headline {
-    font-size: 16px;
+    font-size: var(--hf-f-md);
   }
 }
 </style>

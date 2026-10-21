@@ -165,37 +165,37 @@ const hasSeeds = computed(() => seeds.value.length > 0)
 
 <style scoped>
 .inbox {
-  margin-top: 24px;
-  padding-top: 16px;
+  margin-top: var(--hf-s-2xl);
+  padding-top: var(--hf-s-lg);
   border-top: 1px solid rgba(var(--accent-rgb), 0.12);
 }
 .section-label {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-weight: 600;
   color: var(--text-high);
   letter-spacing: 1px;
-  margin-bottom: 8px;
+  margin-bottom: var(--hf-s-sm);
 }
 .inbox-desc {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-dim);
   line-height: 1.6;
-  margin-bottom: 14px;
+  margin-bottom: var(--hf-s-md);
 }
 .inbox-desc strong { color: var(--accent); font-weight: 600; }
 .inbox-toolbar {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin-bottom: 14px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-md);
 }
 .import-btn {
-  padding: 8px 14px;
-  border-radius: 8px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.3);
   background: rgba(var(--accent-rgb), 0.12);
   color: var(--accent);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
   transition: all 0.2s;
@@ -203,30 +203,30 @@ const hasSeeds = computed(() => seeds.value.length > 0)
 .import-btn:hover { background: rgba(var(--accent-rgb), 0.2); }
 .hidden-file { display: none; }
 .inbox-msg {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
 }
 .inbox-empty {
   text-align: center;
-  padding: 20px 0;
-  font-size: 12px;
+  padding: var(--hf-s-xl) 0;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
   background: var(--bg-card);
   border: 1px dashed rgba(var(--accent-rgb), 0.2);
-  border-radius: 10px;
+  border-radius: var(--hf-r-md);
 }
 
 .seed-list {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 .seed-slice {
   position: relative;
-  border-radius: 12px;
+  border-radius: var(--hf-r-md);
   background: var(--bg-card);
   border: 1px solid rgba(var(--accent-rgb), 0.14);
-  padding: 12px 14px;
+  padding: var(--hf-s-md) var(--hf-s-md);
   cursor: pointer;
   transition: all 0.25s;
   overflow: hidden;
@@ -275,70 +275,70 @@ const hasSeeds = computed(() => seeds.value.length > 0)
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 8px;
-  margin-bottom: 4px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-xs);
 }
 .slice-cat {
-  font-size: 10px;
-  padding: 1px 7px;
-  border-radius: 4px;
+  font-size: var(--hf-f-micro);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-xs);
   background: rgba(var(--accent-rgb), 0.14);
   color: var(--accent);
 }
 .slice-state {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: var(--text-secondary);
 }
 .slice-name {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-weight: 500;
   color: var(--text-high);
 }
 .slice-source {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
-  margin-top: 2px;
+  margin-top: var(--hf-s-xxs);
 }
 .slice-detail {
-  margin-top: 8px;
-  padding-top: 8px;
+  margin-top: var(--hf-s-sm);
+  padding-top: var(--hf-s-sm);
   border-top: 1px dashed rgba(var(--accent-rgb), 0.15);
 }
 .slice-desc {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-dim);
   line-height: 1.6;
 }
 .slice-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px;
-  margin-top: 6px;
+  gap: var(--hf-s-xs);
+  margin-top: var(--hf-s-xs);
 }
 .slice-tag {
-  font-size: 10px;
-  padding: 1px 6px;
-  border-radius: 4px;
+  font-size: var(--hf-f-micro);
+  padding: var(--hf-s-xxs) var(--hf-s-xs);
+  border-radius: var(--hf-r-xs);
   background: rgba(var(--bg-card-rgb), 0.6);
   color: var(--text-low);
 }
 .slice-when {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: var(--text-secondary);
-  margin-top: 6px;
+  margin-top: var(--hf-s-xs);
 }
 .slice-actions {
   display: flex;
-  gap: 6px;
-  margin-top: 10px;
+  gap: var(--hf-s-xs);
+  margin-top: var(--hf-s-sm);
 }
 .act {
-  padding: 4px 12px;
-  border-radius: 6px;
+  padding: var(--hf-s-xs) var(--hf-s-md);
+  border-radius: var(--hf-r-xs);
   border: 1px solid rgba(var(--accent-rgb), 0.2);
   background: transparent;
   color: var(--text-secondary);
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
   transition: all 0.2s;

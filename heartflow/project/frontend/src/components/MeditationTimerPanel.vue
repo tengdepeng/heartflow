@@ -208,9 +208,9 @@ function onSelectType(t: MeditationType) {
 <style scoped>
 /* ---- 外层 section（复用 LightPracticePanel 风格） ---- */
 .mt-section {
-  margin-bottom: 20px;
-  padding: 14px;
-  border-radius: 12px;
+  margin-bottom: var(--hf-s-xl);
+  padding: var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(var(--bg-card-rgb, 12, 10, 8), 0.5);
   border: 1px solid rgba(var(--accent-rgb, 200, 180, 140), 0.08);
   position: relative;
@@ -219,23 +219,23 @@ function onSelectType(t: MeditationType) {
 .section-label-row {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin-bottom: 12px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-md);
 }
 .section-label {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: var(--text-secondary, rgba(255, 255, 255, 0.55));
   font-weight: 400;
 }
 .section-note {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(255, 255, 255, 0.35);
 }
 
 /* ---- 主体卡片 ---- */
 .mt-card {
-  border-radius: 10px;
-  padding: 16px;
+  border-radius: var(--hf-r-md);
+  padding: var(--hf-s-lg);
   background: rgba(255, 255, 255, 0.02);
   border: 1px solid rgba(255, 255, 255, 0.06);
 }
@@ -246,19 +246,19 @@ function onSelectType(t: MeditationType) {
 .mt-type-picker {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  margin-bottom: 14px;
+  gap: var(--hf-s-xs);
+  margin-bottom: var(--hf-s-md);
 }
 .mt-type-btn {
   display: flex;
   align-items: center;
-  gap: 4px;
-  padding: 5px 10px;
-  border-radius: 14px;
+  gap: var(--hf-s-xs);
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  border-radius: var(--hf-r-lg);
   border: 1px solid rgba(255, 255, 255, 0.08);
   background: rgba(255, 255, 255, 0.03);
   color: rgba(255, 255, 255, 0.65);
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   cursor: pointer;
   transition: all 0.2s;
 }
@@ -274,7 +274,7 @@ function onSelectType(t: MeditationType) {
 }
 .mt-type-btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
-.mt-type-icon { font-size: 13px; }
+.mt-type-icon { font-size: var(--hf-icon-micro); }
 .mt-type-name { font-weight: 400; }
 
 /* ============================================================
@@ -283,21 +283,21 @@ function onSelectType(t: MeditationType) {
 .mt-duration-row {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin-bottom: 18px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-lg);
   flex-wrap: wrap;
 }
 .mt-duration-label {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(255, 255, 255, 0.4);
 }
 .mt-dur-btn {
-  padding: 4px 10px;
-  border-radius: 12px;
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  border-radius: var(--hf-r-md);
   border: 1px solid rgba(255, 255, 255, 0.1);
   background: rgba(255, 255, 255, 0.04);
   color: rgba(255, 255, 255, 0.7);
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   cursor: pointer;
   transition: all 0.2s;
 }
@@ -313,10 +313,10 @@ function onSelectType(t: MeditationType) {
 .mt-dur-btn:disabled { opacity: 0.4; cursor: not-allowed; }
 
 .mt-suggest-badge {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: rgba(var(--accent-rgb, 200, 180, 140), 0.7);
-  padding: 2px 8px;
-  border-radius: 8px;
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
   background: rgba(var(--accent-rgb, 200, 180, 140), 0.08);
   border: 1px dashed rgba(var(--accent-rgb, 200, 180, 140), 0.25);
 }
@@ -328,7 +328,7 @@ function onSelectType(t: MeditationType) {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: var(--hf-s-lg);
 }
 @media (max-width: 520px) {
   .mt-display-row { flex-direction: column; }
@@ -356,17 +356,17 @@ function onSelectType(t: MeditationType) {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 2px;
+  gap: var(--hf-s-xxs);
 }
 .mt-time {
-  font-size: 26px;
+  font-size: var(--hf-f-2xl);
   font-weight: 300;
   color: rgba(255, 255, 255, 0.92);
   font-variant-numeric: tabular-nums;
   letter-spacing: 1px;
 }
 .mt-state-label {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: rgba(255, 255, 255, 0.4);
   letter-spacing: 0.1em;
 }
@@ -375,16 +375,16 @@ function onSelectType(t: MeditationType) {
 .mt-controls {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
   align-items: stretch;
   flex: 1;
   min-width: 140px;
 }
 .mt-btn {
-  padding: 10px 18px;
-  border-radius: 999px;
+  padding: var(--hf-s-sm) var(--hf-s-lg);
+  border-radius: var(--hf-r-pill);
   border: 1px solid transparent;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   cursor: pointer;
   transition: all 0.2s;
 }
@@ -409,8 +409,8 @@ function onSelectType(t: MeditationType) {
   background: rgba(255, 255, 255, 0.02);
   border: 1px solid rgba(255, 255, 255, 0.06);
   color: rgba(255, 255, 255, 0.4);
-  font-size: 11px;
-  padding: 6px 12px;
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xs) var(--hf-s-md);
 }
 .mt-btn-skip:hover {
   color: rgba(255, 255, 255, 0.6);
@@ -422,11 +422,11 @@ function onSelectType(t: MeditationType) {
 .mt-hr-strip {
   display: flex;
   align-items: center;
-  gap: 6px;
-  margin-top: 12px;
-  padding: 6px 12px;
+  gap: var(--hf-s-xs);
+  margin-top: var(--hf-s-md);
+  padding: var(--hf-s-xs) var(--hf-s-md);
   background: rgba(255, 255, 255, 0.03);
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(255, 255, 255, 0.07);
   font-size: 0.78rem;
 }
@@ -446,12 +446,12 @@ function onSelectType(t: MeditationType) {
   font-size: 0.68rem;
 }
 .mt-hr-badge {
-  margin-left: 2px;
-  padding: 1px 6px;
+  margin-left: var(--hf-s-xxs);
+  padding: var(--hf-s-xxs) var(--hf-s-xs);
   font-size: 0.6rem;
   color: rgba(200, 200, 255, 0.8);
   background: rgba(200, 200, 255, 0.08);
-  border-radius: 4px;
+  border-radius: var(--hf-r-xs);
 }
 .mt-hr-hint {
   margin-left: auto;
@@ -463,13 +463,13 @@ function onSelectType(t: MeditationType) {
    完成温和提示（不评价好坏）
    ============================================================ */
 .mt-complete-note {
-  margin-top: 16px;
-  padding: 12px;
+  margin-top: var(--hf-s-lg);
+  padding: var(--hf-s-md);
   text-align: center;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   line-height: 1.7;
   color: rgba(var(--accent-rgb, 200, 180, 140), 0.8);
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   background: rgba(var(--accent-rgb, 200, 180, 140), 0.06);
   border: 1px solid rgba(var(--accent-rgb, 200, 180, 140), 0.15);
 }
@@ -478,28 +478,28 @@ function onSelectType(t: MeditationType) {
    音效设置（折叠面板）
    ============================================================ */
 .mt-audio-settings {
-  margin-top: 16px;
+  margin-top: var(--hf-s-lg);
   border-top: 1px solid rgba(255, 255, 255, 0.06);
-  padding-top: 10px;
+  padding-top: var(--hf-s-sm);
 }
 .mt-audio-toggle {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(255, 255, 255, 0.4);
   cursor: pointer;
   user-select: none;
 }
 .mt-audio-toggle:hover { color: rgba(255, 255, 255, 0.6); }
 .mt-audio-options {
-  margin-top: 10px;
+  margin-top: var(--hf-s-sm);
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .mt-audio-row {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 12px;
+  gap: var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
   color: rgba(255, 255, 255, 0.6);
   cursor: pointer;
 }
@@ -510,20 +510,20 @@ function onSelectType(t: MeditationType) {
 .mt-interval-pick {
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding-left: 22px;
+  gap: var(--hf-s-xs);
+  padding-left: var(--hf-s-xl);
 }
 .mt-interval-label {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(255, 255, 255, 0.35);
 }
 .mt-interval-btn {
-  padding: 3px 8px;
-  border-radius: 8px;
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(255, 255, 255, 0.08);
   background: rgba(255, 255, 255, 0.03);
   color: rgba(255, 255, 255, 0.55);
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   cursor: pointer;
 }
 .mt-interval-btn.active {

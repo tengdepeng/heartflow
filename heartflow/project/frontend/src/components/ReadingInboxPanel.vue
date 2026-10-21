@@ -122,57 +122,57 @@ function formatTime(iso: string): string {
   z-index: 1;
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding: 18px 20px;
-  border-radius: 14px;
+  gap: var(--hf-s-md);
+  padding: var(--hf-s-lg) var(--hf-s-xl);
+  border-radius: var(--hf-r-lg);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   background: var(--card-bg);
 }
 
-.rin-head { display: flex; align-items: flex-start; gap: 10px; flex-wrap: wrap; }
-.rin-title { font-size: 16px; font-weight: 500; color: rgba(var(--text-primary-rgb), 0.85); letter-spacing: 1px; }
-.rin-sub { font-size: 11px; color: rgba(var(--accent-rgb), 0.4); letter-spacing: 0.5px; }
+.rin-head { display: flex; align-items: flex-start; gap: var(--hf-s-sm); flex-wrap: wrap; }
+.rin-title { font-size: var(--hf-f-md); font-weight: 500; color: rgba(var(--text-primary-rgb), 0.85); letter-spacing: 1px; }
+.rin-sub { font-size: var(--hf-f-xs); color: rgba(var(--accent-rgb), 0.4); letter-spacing: 0.5px; }
 
 /* 录入 */
-.rin-add { display: flex; flex-direction: column; gap: 8px; }
+.rin-add { display: flex; flex-direction: column; gap: var(--hf-s-sm); }
 .rin-input {
   width: 100%;
-  padding: 8px 10px;
-  border-radius: 8px;
+  padding: var(--hf-s-sm) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.15);
   background: rgba(0, 0, 0, 0.22);
   color: var(--text-high);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   box-sizing: border-box;
 }
 .rin-input:focus { outline: none; border-color: rgba(var(--accent-rgb), 0.4); }
 .rin-textarea {
   width: 100%;
-  padding: 10px;
-  border-radius: 8px;
+  padding: var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.15);
   background: rgba(0, 0, 0, 0.22);
   color: var(--text-high);
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-family: inherit;
   line-height: 1.6;
   resize: vertical;
   box-sizing: border-box;
 }
 .rin-textarea:focus { outline: none; border-color: rgba(var(--accent-rgb), 0.4); }
-.rin-add-row { display: flex; gap: 8px; }
+.rin-add-row { display: flex; gap: var(--hf-s-sm); }
 .rin-input--sm { flex: 1; min-width: 0; }
-.rin-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.rin-actions { display: flex; gap: var(--hf-s-sm); flex-wrap: wrap; }
 
 .rin-btn {
   border: 1px solid rgba(var(--accent-rgb), 0.3);
   background: rgba(var(--accent-rgb), 0.1);
   color: var(--accent);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
-  padding: 7px 14px;
-  border-radius: 18px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-lg);
   cursor: pointer;
   transition: all 0.2s;
   white-space: nowrap;
@@ -181,41 +181,41 @@ function formatTime(iso: string): string {
 .rin-btn:disabled { opacity: 0.35; cursor: not-allowed; }
 
 /* 列表 */
-.rin-empty { margin: 0; font-size: 12px; color: var(--text-secondary); text-align: center; padding: 18px 0; }
-.rin-list { display: flex; flex-direction: column; gap: 10px; }
+.rin-empty { margin: 0; font-size: var(--hf-f-xs); color: var(--text-secondary); text-align: center; padding: var(--hf-s-lg) 0; }
+.rin-list { display: flex; flex-direction: column; gap: var(--hf-s-sm); }
 .rin-item {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 12px;
-  border-radius: 12px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(var(--bg-card-rgb), 0.45);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
 }
 .rin-item.read { opacity: 0.62; }
-.rin-item-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
-.rin-item-title { font-size: 14px; color: rgba(var(--text-primary-rgb), 0.9); }
+.rin-item-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--hf-s-xxs); }
+.rin-item-title { font-size: var(--hf-f-base); color: rgba(var(--text-primary-rgb), 0.9); }
 .rin-item-snippet {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--text-primary-rgb), 0.4);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.rin-item-meta { display: flex; align-items: center; gap: 8px; font-size: 10px; color: rgba(var(--text-primary-rgb), 0.35); flex-wrap: wrap; }
-.rin-badge { padding: 1px 7px; border-radius: 6px; font-size: 10px; }
+.rin-item-meta { display: flex; align-items: center; gap: var(--hf-s-sm); font-size: var(--hf-f-micro); color: rgba(var(--text-primary-rgb), 0.35); flex-wrap: wrap; }
+.rin-badge { padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-xs); font-size: var(--hf-f-micro); }
 .rin-badge.pending { background: rgba(var(--accent-rgb), 0.14); color: var(--accent); }
 .rin-badge.read { background: rgba(var(--text-primary-rgb), 0.12); color: rgba(var(--text-primary-rgb), 0.5); }
 .rin-tags { color: rgba(var(--accent-rgb), 0.55); }
 
-.rin-item-side { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.rin-link { border: none; background: transparent; color: var(--accent); font-size: 11px; font-family: inherit; cursor: pointer; padding: 4px 6px; border-radius: 6px; white-space: nowrap; }
+.rin-item-side { display: flex; align-items: center; gap: var(--hf-s-sm); flex-wrap: wrap; }
+.rin-link { border: none; background: transparent; color: var(--accent); font-size: var(--hf-f-xs); font-family: inherit; cursor: pointer; padding: var(--hf-s-xs) var(--hf-s-xs); border-radius: var(--hf-r-xs); white-space: nowrap; }
 .rin-link:hover { background: rgba(var(--accent-rgb), 0.1); }
-.rin-del { border: none; background: transparent; color: rgba(var(--text-primary-rgb), 0.35); cursor: pointer; font-size: 12px; padding: 4px 6px; }
+.rin-del { border: none; background: transparent; color: rgba(var(--text-primary-rgb), 0.35); cursor: pointer; font-size: var(--hf-f-xs); padding: var(--hf-s-xs) var(--hf-s-xs); }
 .rin-del:hover { color: #c46a5a; }
 
 @media (max-width: 480px) {
-  .rin { padding: 14px 14px; }
+  .rin { padding: var(--hf-s-md) var(--hf-s-md); }
   .rin-add-row { flex-wrap: wrap; }
   .rin-input--sm { flex: 1 1 100%; }
   .rin-item { flex-wrap: wrap; }

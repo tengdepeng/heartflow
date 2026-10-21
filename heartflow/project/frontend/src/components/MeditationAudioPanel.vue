@@ -268,37 +268,37 @@ watch(recommendedId, (id) => {
   background: var(--glass-bg, rgba(255, 255, 255, 0.65));
   backdrop-filter: blur(12px);
   border: 1px solid var(--glass-border, rgba(255, 255, 255, 0.4));
-  border-radius: 16px;
-  padding: 18px;
+  border-radius: var(--hf-r-lg);
+  padding: var(--hf-s-lg);
 }
 
-.panel-header { margin-bottom: 14px; }
-.panel-title { font-size: 16px; font-weight: 500; margin: 0 0 4px; }
-.panel-subtitle { font-size: 12px; color: #6b7280; margin: 0; }
+.panel-header { margin-bottom: var(--hf-s-md); }
+.panel-title { font-size: var(--hf-f-md); font-weight: 500; margin: 0 0 var(--hf-s-xs); }
+.panel-subtitle { font-size: var(--hf-f-xs); color: #6b7280; margin: 0; }
 
 .recommend-bar {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 10px 12px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-sm) var(--hf-s-md);
   background: rgba(16, 185, 129, 0.1);
-  border-radius: 10px;
-  margin-bottom: 12px;
+  border-radius: var(--hf-r-md);
+  margin-bottom: var(--hf-s-md);
 }
-.recommend-label { font-size: 11px; color: #047857; font-weight: 500; }
+.recommend-label { font-size: var(--hf-f-xs); color: #047857; font-weight: 500; }
 .recommend-chip {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 4px 12px;
-  border-radius: 16px;
+  gap: var(--hf-s-xs);
+  padding: var(--hf-s-xs) var(--hf-s-md);
+  border-radius: var(--hf-r-lg);
   background: rgba(16, 185, 129, 0.15);
   border: 1px solid rgba(16, 185, 129, 0.3);
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: #065f46;
   cursor: pointer;
 }
-.recommend-icon { font-size: 14px; }
+.recommend-icon { font-size: var(--hf-icon-micro); }
 .playing-dot { color: #10b981; animation: pulse 1.5s infinite; }
 @keyframes pulse {
   0%, 100% { opacity: 1; }
@@ -307,14 +307,14 @@ watch(recommendedId, (id) => {
 
 .cat-tabs {
   display: flex;
-  gap: 6px;
+  gap: var(--hf-s-xs);
   flex-wrap: wrap;
-  margin-bottom: 12px;
+  margin-bottom: var(--hf-s-md);
 }
 .cat-tab {
-  padding: 4px 12px;
-  border-radius: 14px;
-  font-size: 11px;
+  padding: var(--hf-s-xs) var(--hf-s-md);
+  border-radius: var(--hf-r-lg);
+  font-size: var(--hf-f-xs);
   border: 1px solid rgba(0,0,0,0.06);
   background: rgba(255,255,255,0.6);
   color: #6b7280;
@@ -329,7 +329,7 @@ watch(recommendedId, (id) => {
 .sound-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 @media (max-width: 640px) {
   .sound-grid { grid-template-columns: 1fr; }
@@ -338,9 +338,9 @@ watch(recommendedId, (id) => {
 .sound-item {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 10px 12px;
-  border-radius: 10px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   border: 1px solid rgba(0,0,0,0.06);
   background: rgba(255,255,255,0.7);
   cursor: pointer;
@@ -354,27 +354,27 @@ watch(recommendedId, (id) => {
 .sound-item.recommended { border-left: 3px solid #10b981; }
 .sound-item:disabled { opacity: 0.5; cursor: not-allowed; }
 
-.sound-icon { font-size: 18px; width: 24px; text-align: center; }
+.sound-icon { font-size: var(--hf-icon-sm); width: 24px; text-align: center; }
 .sound-body { flex: 1; min-width: 0; }
-.sound-name { font-size: 13px; color: #1f2937; display: block; }
-.sound-note { font-size: 10px; color: #9ca3af; display: block; margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sound-name { font-size: var(--hf-f-sm); color: #1f2937; display: block; }
+.sound-note { font-size: var(--hf-f-micro); color: #9ca3af; display: block; margin-top: var(--hf-s-xxs); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 .sound-rec-badge {
-  font-size: 9px;
-  padding: 2px 6px;
-  border-radius: 8px;
+  font-size: var(--hf-f-micro);
+  padding: var(--hf-s-xxs) var(--hf-s-xs);
+  border-radius: var(--hf-r-sm);
   background: #10b981;
   color: white;
   font-weight: 500;
   flex-shrink: 0;
 }
 .sound-playing {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: #6366f1;
   flex-shrink: 0;
 }
 .sound-load {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: #9ca3af;
   flex-shrink: 0;
 }
@@ -383,22 +383,22 @@ watch(recommendedId, (id) => {
    INCR-662 · 自定义音频面板
    ============================================================ */
 .custom-audio-section {
-  padding: 8px 0;
+  padding: var(--hf-s-sm) 0;
 }
 .custom-hint {
-  padding: 12px;
+  padding: var(--hf-s-md);
   background: rgba(255, 200, 100, 0.08);
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   font-size: 0.78rem;
   color: rgba(255, 200, 100, 0.75);
   text-align: center;
 }
 .custom-upload-btn {
   display: block;
-  padding: 14px 16px;
+  padding: var(--hf-s-md) var(--hf-s-lg);
   background: rgba(200, 200, 255, 0.06);
   border: 1px dashed rgba(200, 200, 255, 0.25);
-  border-radius: 10px;
+  border-radius: var(--hf-r-md);
   cursor: pointer;
   transition: background 0.2s, border-color 0.2s;
   text-align: center;
@@ -422,26 +422,26 @@ watch(recommendedId, (id) => {
   display: block;
   font-size: 0.68rem;
   color: var(--text-muted, rgba(255, 255, 255, 0.4));
-  margin-top: 4px;
+  margin-top: var(--hf-s-xs);
 }
 .custom-error {
-  margin-top: 6px;
+  margin-top: var(--hf-s-xs);
   font-size: 0.75rem;
   color: #e88;
 }
 .custom-list {
-  margin-top: 12px;
+  margin-top: var(--hf-s-md);
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 .custom-item {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 8px 12px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-sm) var(--hf-s-md);
   background: rgba(255, 255, 255, 0.03);
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(255, 255, 255, 0.07);
   transition: background 0.15s, border-color 0.15s;
 }
@@ -490,8 +490,8 @@ watch(recommendedId, (id) => {
 }
 .custom-del-btn:hover { color: #e88; }
 .custom-empty {
-  margin-top: 12px;
-  padding: 16px;
+  margin-top: var(--hf-s-md);
+  padding: var(--hf-s-lg);
   text-align: center;
   font-size: 0.78rem;
   color: var(--text-muted, rgba(255, 255, 255, 0.4));
@@ -500,12 +500,12 @@ watch(recommendedId, (id) => {
 .volume-row {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin-top: 14px;
-  padding-top: 12px;
+  gap: var(--hf-s-sm);
+  margin-top: var(--hf-s-md);
+  padding-top: var(--hf-s-md);
   border-top: 1px solid rgba(0,0,0,0.06);
 }
-.vol-label { font-size: 12px; color: #6b7280; width: 32px; }
+.vol-label { font-size: var(--hf-f-xs); color: #6b7280; width: 32px; }
 .vol-range { flex: 1; accent-color: #6366f1; }
-.vol-val { font-size: 11px; color: #6b7280; width: 36px; text-align: right; }
+.vol-val { font-size: var(--hf-f-xs); color: #6b7280; width: 36px; text-align: right; }
 </style>

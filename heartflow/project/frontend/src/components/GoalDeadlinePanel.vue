@@ -174,7 +174,7 @@ function onPrune() {
   align-items: center;
   padding: 0.28rem 0.4rem;
   font-size: 0.78rem;
-  border-radius: 5px;
+  border-radius: var(--hf-r-xs);
 }
 
 .gd-item {
@@ -218,7 +218,7 @@ function onPrune() {
   cursor: pointer;
   background: var(--bg-card, rgba(255, 255, 255, 0.05));
   border: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
-  border-radius: 4px;
+  border-radius: var(--hf-r-xs);
 }
 
 .gd-btn.primary {
@@ -233,7 +233,7 @@ function onPrune() {
   color: var(--text-primary, #e8e0d8);
   background: var(--bg-input, rgba(255, 255, 255, 0.05));
   border: 1px solid var(--accent, #d4a574);
-  border-radius: 4px;
+  border-radius: var(--hf-r-xs);
 }
 
 .gd-prune {
@@ -245,7 +245,7 @@ function onPrune() {
   cursor: pointer;
   background: transparent;
   border: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
-  border-radius: 5px;
+  border-radius: var(--hf-r-xs);
 }
 
 .gd-empty {

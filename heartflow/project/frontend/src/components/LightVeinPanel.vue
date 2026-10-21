@@ -134,9 +134,9 @@ function truncate(title: string): string {
 
 <style scoped>
 .lvp-panel {
-  margin-bottom: 20px;
-  padding: 16px;
-  border-radius: 14px;
+  margin-bottom: var(--hf-s-xl);
+  padding: var(--hf-s-lg);
+  border-radius: var(--hf-r-lg);
   background: rgba(var(--bg-card-rgb), 0.5);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
   position: relative;
@@ -145,16 +145,16 @@ function truncate(title: string): string {
 .lvp-head {
   display: flex;
   align-items: baseline;
-  gap: 10px;
-  margin-bottom: 12px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-md);
 }
 .lvp-title {
-  font-size: 15px;
+  font-size: var(--hf-f-base);
   font-weight: 600;
   color: var(--text-high);
 }
 .lvp-sub {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
 }
 .lvp-radial-wrap {
@@ -191,98 +191,98 @@ function truncate(title: string): string {
   50% { opacity: 1; }
 }
 .lvp-node-label {
-  font-size: 8px;
+  font-size: var(--hf-f-micro);
   fill: var(--text-secondary);
   text-anchor: middle;
   pointer-events: none;
 }
 .lvp-center-num {
-  font-size: 20px;
+  font-size: var(--hf-f-xl);
   font-weight: 700;
   fill: var(--text-high);
   text-anchor: middle;
 }
 .lvp-pct {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   fill: var(--text-secondary);
 }
 .lvp-center-label {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   fill: var(--text-secondary);
   text-anchor: middle;
   letter-spacing: 2px;
 }
 .lvp-block-label {
   display: block;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
-  margin: 14px 0 8px;
+  margin: var(--hf-s-md) 0 var(--hf-s-sm);
   letter-spacing: 0.5px;
 }
 .lvp-domain-row {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin-bottom: 6px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-xs);
 }
 .lvp-domain-label {
   width: 40px;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
   flex-shrink: 0;
 }
 .lvp-domain-track {
   flex: 1;
   height: 7px;
-  border-radius: 4px;
+  border-radius: var(--hf-r-xs);
   background: rgba(var(--accent-rgb), 0.1);
   overflow: hidden;
 }
 .lvp-domain-fill {
   height: 100%;
-  border-radius: 4px;
+  border-radius: var(--hf-r-xs);
   transition: width 0.4s ease;
 }
 .lvp-domain-num {
   width: 40px;
   text-align: right;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-low);
   flex-shrink: 0;
 }
 .lvp-tiers {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-  margin-top: 12px;
+  gap: var(--hf-s-sm);
+  margin-top: var(--hf-s-md);
 }
 .lvp-tier-chip {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2px;
-  padding: 10px 6px;
-  border-radius: 10px;
+  gap: var(--hf-s-xxs);
+  padding: var(--hf-s-sm) var(--hf-s-xs);
+  border-radius: var(--hf-r-md);
   background: rgba(var(--accent-rgb), 0.05);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
 }
 .lvp-tier-name {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
 }
 .lvp-tier-num {
-  font-size: 17px;
+  font-size: var(--hf-f-md);
   font-weight: 700;
   color: var(--text-high);
 }
 .lvp-tier-pct {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: var(--accent);
 }
 .lvp-empty {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-dim);
-  margin-top: 8px;
+  margin-top: var(--hf-s-sm);
   text-align: center;
 }
 </style>

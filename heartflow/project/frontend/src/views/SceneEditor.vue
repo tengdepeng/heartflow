@@ -174,28 +174,28 @@ function removeScene() {
   overflow-y: auto;
   background: transparent;
 }
-.se-section { margin-bottom: 24px; }
-.se-section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
-.se-section-title { font-size: 15px; font-weight: 500; color: rgba(var(--text-primary-rgb), 0.8); margin: 0; }
+.se-section { margin-bottom: var(--hf-s-2xl); }
+.se-section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--hf-s-sm); }
+.se-section-title { font-size: var(--hf-f-base); font-weight: 500; color: rgba(var(--text-primary-rgb), 0.8); margin: 0; }
 /* 已迁共享 EmptyState */
-.se-scene-list { display: flex; flex-direction: column; gap: 8px; }
-.se-scene-card { padding: 12px; border-radius: 10px; background: var(--card-bg); border: 1px solid rgba(var(--accent-rgb), 0.08); border-left: 3px solid rgba(var(--accent-rgb), 0.3); cursor: pointer; transition: all 0.2s; }
+.se-scene-list { display: flex; flex-direction: column; gap: var(--hf-s-sm); }
+.se-scene-card { padding: var(--hf-s-md); border-radius: var(--hf-r-md); background: var(--card-bg); border: 1px solid rgba(var(--accent-rgb), 0.08); border-left: 3px solid rgba(var(--accent-rgb), 0.3); cursor: pointer; transition: all 0.2s; }
 .se-scene-card:hover { background: rgba(55,48,40,0.6); }
 .se-scene-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 .se-scene-card.active { background: rgba(var(--accent-rgb), 0.08); }
-.se-scene-header { display: flex; align-items: center; gap: 8px; }
-.se-scene-name { font-size: 14px; font-weight: 500; color: rgba(var(--text-primary-rgb), 0.8); flex: 1; }
+.se-scene-header { display: flex; align-items: center; gap: var(--hf-s-sm); }
+.se-scene-name { font-size: var(--hf-f-base); font-weight: 500; color: rgba(var(--text-primary-rgb), 0.8); flex: 1; }
 .se-scene-color { width: 14px; height: 14px; border-radius: 50%; flex-shrink: 0; }
-.se-scene-desc { font-size: 12px; color: var(--text-low); margin: 4px 0 0; }
-.se-edit-form { display: flex; flex-direction: column; gap: 12px; }
-.se-field { display: flex; flex-direction: column; gap: 4px; }
-.se-label { font-size: 12px; color: var(--text-medium); }
-.se-input, .se-textarea, .se-select { padding: 8px 10px; border: 1px solid rgba(var(--accent-rgb), 0.12); border-radius: 8px; background: rgba(var(--bg-card-rgb), 0.5); color: var(--text-high); font-family: inherit; font-size: 13px; outline: none; }
-.se-color-row { display: flex; align-items: center; gap: 8px; }
-.se-color-picker { width: 36px; height: 36px; border: none; border-radius: 6px; cursor: pointer; background: transparent; }
-.se-color-value { font-size: 12px; color: var(--text-dim); font-family: monospace; }
-.se-actions { display: flex; gap: 8px; }
-.se-btn { padding: 8px 16px; border-radius: 8px; border: 1px solid rgba(var(--accent-rgb), 0.2); background: rgba(var(--accent-rgb), 0.08); color: var(--accent); font-family: inherit; font-size: 13px; cursor: pointer; transition: all 0.2s; }
+.se-scene-desc { font-size: var(--hf-f-xs); color: var(--text-low); margin: var(--hf-s-xs) 0 0; }
+.se-edit-form { display: flex; flex-direction: column; gap: var(--hf-s-md); }
+.se-field { display: flex; flex-direction: column; gap: var(--hf-s-xs); }
+.se-label { font-size: var(--hf-f-xs); color: var(--text-medium); }
+.se-input, .se-textarea, .se-select { padding: var(--hf-s-sm) var(--hf-s-sm); border: 1px solid rgba(var(--accent-rgb), 0.12); border-radius: var(--hf-r-sm); background: rgba(var(--bg-card-rgb), 0.5); color: var(--text-high); font-family: inherit; font-size: var(--hf-f-sm); outline: none; }
+.se-color-row { display: flex; align-items: center; gap: var(--hf-s-sm); }
+.se-color-picker { width: 36px; height: 36px; border: none; border-radius: var(--hf-r-xs); cursor: pointer; background: transparent; }
+.se-color-value { font-size: var(--hf-f-xs); color: var(--text-dim); font-family: monospace; }
+.se-actions { display: flex; gap: var(--hf-s-sm); }
+.se-btn { padding: var(--hf-s-sm) var(--hf-s-lg); border-radius: var(--hf-r-sm); border: 1px solid rgba(var(--accent-rgb), 0.2); background: rgba(var(--accent-rgb), 0.08); color: var(--accent); font-family: inherit; font-size: var(--hf-f-sm); cursor: pointer; transition: all 0.2s; }
 .se-btn:hover { background: rgba(var(--accent-rgb), 0.15); }
 .se-btn.primary { background: rgba(var(--accent-rgb), 0.12); }
 .se-btn.danger { color: rgba(224,112,80,0.7); border-color: rgba(224,112,80,0.2); }

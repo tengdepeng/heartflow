@@ -286,32 +286,32 @@ function toggleLog(id: string) {
 
 <style scoped>
 .inherit-panel {
-  margin-top: 24px;
-  padding-top: 16px;
+  margin-top: var(--hf-s-2xl);
+  padding-top: var(--hf-s-lg);
   border-top: 1px solid rgba(var(--accent-rgb), 0.12);
 }
 .inherit-desc {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-dim);
-  margin-bottom: 14px;
+  margin-bottom: var(--hf-s-md);
   line-height: 1.6;
 }
-.auth-block { margin-bottom: 14px; }
+.auth-block { margin-bottom: var(--hf-s-md); }
 .auth-block-title {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-weight: 500;
   color: var(--text-secondary);
-  margin-bottom: 8px;
+  margin-bottom: var(--hf-s-sm);
   letter-spacing: 1px;
 }
-.type-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.type-chips { display: flex; gap: var(--hf-s-xs); flex-wrap: wrap; }
 .type-chip {
-  padding: 5px 12px;
-  border-radius: 8px;
+  padding: var(--hf-s-xs) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
   background: var(--bg-card);
   color: var(--text-low);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   cursor: pointer;
   font-family: inherit;
   transition: all 0.2s;
@@ -322,15 +322,15 @@ function toggleLog(id: string) {
   border-color: rgba(var(--accent-rgb), 0.3);
   color: var(--accent);
 }
-.granularity-row { display: flex; gap: 6px; }
+.granularity-row { display: flex; gap: var(--hf-s-xs); }
 .gran-btn {
   flex: 1;
-  padding: 8px;
-  border-radius: 8px;
+  padding: var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
   background: var(--bg-card);
   color: var(--text-low);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   cursor: pointer;
   font-family: inherit;
   transition: all 0.2s;
@@ -343,8 +343,8 @@ function toggleLog(id: string) {
 .permanent-toggle {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 12px;
+  gap: var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
   cursor: pointer;
 }
@@ -352,79 +352,79 @@ function toggleLog(id: string) {
 .preview-block {
   background: var(--bg-card);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
-  border-radius: 10px;
-  padding: 10px;
-  margin-bottom: 12px;
+  border-radius: var(--hf-r-md);
+  padding: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-md);
 }
 .preview-head {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  gap: 8px;
-  margin-bottom: 8px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-sm);
 }
 .preview-meta {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
   text-align: right;
 }
-.preview-list { display: flex; flex-direction: column; gap: 4px; }
+.preview-list { display: flex; flex-direction: column; gap: var(--hf-s-xs); }
 .preview-item {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 6px 8px;
-  border-radius: 6px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  border-radius: var(--hf-r-xs);
   background: rgba(var(--bg-card-rgb), 0.5);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
 }
-.pi-rarity { font-size: 10px; font-weight: 600; flex-shrink: 0; }
+.pi-rarity { font-size: var(--hf-f-micro); font-weight: 600; flex-shrink: 0; }
 .pi-name { font-weight: 500; flex-shrink: 0; }
 .pi-content { color: var(--text-secondary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .preview-empty, .log-empty {
   text-align: center;
-  padding: 16px 0;
-  font-size: 12px;
+  padding: var(--hf-s-lg) 0;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
 }
 .inherit-error {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--error);
-  margin: 0 0 10px;
+  margin: 0 0 var(--hf-s-sm);
 }
 .inherit-notice {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   line-height: 1.6;
   color: var(--text-secondary);
   background: rgba(var(--accent-rgb), 0.08);
   border: 1px dashed rgba(var(--accent-rgb), 0.2);
-  border-radius: 8px;
-  padding: 8px 10px;
-  margin: 0 0 12px;
+  border-radius: var(--hf-r-sm);
+  padding: var(--hf-s-sm) var(--hf-s-sm);
+  margin: 0 0 var(--hf-s-md);
 }
 .send-btn {
   width: 100%;
-  padding: 10px;
-  border-radius: 10px;
+  padding: var(--hf-s-sm);
+  border-radius: var(--hf-r-md);
   border: 1px solid rgba(var(--accent-rgb), 0.3);
   background: rgba(var(--accent-rgb), 0.12);
   color: var(--accent);
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
-  margin-bottom: 16px;
+  margin-bottom: var(--hf-s-lg);
   transition: all 0.2s;
 }
 .send-btn:hover:not(:disabled) { background: rgba(var(--accent-rgb), 0.2); }
 .send-btn:disabled { opacity: 0.4; cursor: not-allowed; }
-.logs-block { margin-top: 4px; }
-.log-list { display: flex; flex-direction: column; gap: 6px; }
+.logs-block { margin-top: var(--hf-s-xs); }
+.log-list { display: flex; flex-direction: column; gap: var(--hf-s-xs); }
 .log-item {
   position: relative;
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   background: var(--bg-card);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
-  padding: 10px;
+  padding: var(--hf-s-sm);
   cursor: pointer;
   transition: all 0.2s;
 }
@@ -436,39 +436,39 @@ function toggleLog(id: string) {
 .log-row {
   display: flex;
   justify-content: space-between;
-  gap: 8px;
-  font-size: 12px;
+  gap: var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
 }
-.log-row--sub { color: var(--text-secondary); font-size: 11px; margin-top: 2px; }
+.log-row--sub { color: var(--text-secondary); font-size: var(--hf-f-xs); margin-top: var(--hf-s-xxs); }
 .log-revoked-tag {
   display: inline-block;
-  margin-top: 4px;
-  font-size: 10px;
-  padding: 1px 6px;
-  border-radius: 4px;
+  margin-top: var(--hf-s-xs);
+  font-size: var(--hf-f-micro);
+  padding: var(--hf-s-xxs) var(--hf-s-xs);
+  border-radius: var(--hf-r-xs);
   background: rgba(239, 68, 68, 0.15);
   color: var(--error);
 }
 .log-detail {
-  margin-top: 6px;
-  padding-top: 6px;
+  margin-top: var(--hf-s-xs);
+  padding-top: var(--hf-s-xs);
   border-top: 1px dashed rgba(var(--accent-rgb), 0.15);
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  font-size: 11px;
+  gap: var(--hf-s-xxs);
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
 }
 .log-revoke-btn {
   position: absolute;
   top: 10px;
   right: 10px;
-  padding: 3px 10px;
-  border-radius: 6px;
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-xs);
   border: 1px solid rgba(239, 68, 68, 0.3);
   background: transparent;
   color: var(--error);
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
 }

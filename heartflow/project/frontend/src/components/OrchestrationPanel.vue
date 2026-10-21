@@ -361,38 +361,38 @@ function formatTime(ts: string): string {
 .ocp {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  padding: 14px;
+  gap: var(--hf-s-md);
+  padding: var(--hf-s-md);
   border: 1px solid var(--border-color, rgba(255, 255, 255, 0.08));
-  border-radius: 12px;
+  border-radius: var(--hf-r-md);
   background: var(--bg-panel, #1a1612);
 }
 .ocp-head {
   display: flex;
   align-items: baseline;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .ocp-title {
-  font-size: 15px;
+  font-size: var(--hf-f-base);
   font-weight: 600;
   color: var(--text-primary, #e8e0d8);
 }
 .ocp-sub {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
 }
 .ocp-tabs {
   display: flex;
-  gap: 6px;
+  gap: var(--hf-s-xs);
   flex-wrap: wrap;
 }
 .ocp-tab {
-  padding: 5px 12px;
+  padding: var(--hf-s-xs) var(--hf-s-md);
   border: 1px solid var(--border-color, rgba(255, 255, 255, 0.08));
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   background: transparent;
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   cursor: pointer;
 }
 .ocp-tab.on {
@@ -401,50 +401,50 @@ function formatTime(ts: string): string {
   background: rgba(240, 192, 64, 0.08);
 }
 .ocp-subtitle {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-weight: 500;
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
-  margin-top: 4px;
+  margin-top: var(--hf-s-xs);
 }
 .ocp-scene-card {
-  padding: 12px 14px;
-  border-radius: 10px;
+  padding: var(--hf-s-md) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(240, 192, 64, 0.05);
   border: 1px solid rgba(240, 192, 64, 0.12);
 }
 .ocp-scene-head {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .ocp-scene-type {
-  font-size: 16px;
+  font-size: var(--hf-f-md);
   font-weight: 600;
   color: #f0c040;
 }
 .ocp-scene-name {
   flex: 1;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
 }
 .ocp-scene-meta {
   display: flex;
-  gap: 12px;
+  gap: var(--hf-s-md);
   flex-wrap: wrap;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
-  margin-top: 8px;
+  margin-top: var(--hf-s-sm);
 }
 .ocp-list {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .ocp-preset,
 .ocp-rule,
 .ocp-layout {
-  padding: 12px 14px;
-  border-radius: 10px;
+  padding: var(--hf-s-md) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid var(--border-color, rgba(255, 255, 255, 0.06));
 }
@@ -457,22 +457,22 @@ function formatTime(ts: string): string {
 .ocp-layout-head {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .ocp-preset-name,
 .ocp-rule-name,
 .ocp-layout-name {
   flex: 1;
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-weight: 500;
   color: var(--text-primary, #e8e0d8);
 }
 .ocp-preset-type,
 .ocp-rule-source,
 .ocp-rule-trigger {
-  font-size: 10px;
-  padding: 1px 8px;
-  border-radius: 6px;
+  font-size: var(--hf-f-micro);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-xs);
   background: rgba(107, 159, 196, 0.14);
   color: #6b9fc4;
   flex-shrink: 0;
@@ -482,63 +482,63 @@ function formatTime(ts: string): string {
   color: #8a9a7a;
 }
 .ocp-current {
-  font-size: 10px;
-  padding: 1px 8px;
-  border-radius: 6px;
+  font-size: var(--hf-f-micro);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-xs);
   background: rgba(240, 192, 64, 0.14);
   color: #f0c040;
   flex-shrink: 0;
 }
 .ocp-preset-desc {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
   line-height: 1.5;
-  margin: 8px 0;
+  margin: var(--hf-s-sm) 0;
 }
 .ocp-preset-meta,
 .ocp-rule-meta,
 .ocp-layout-meta {
   display: flex;
-  gap: 12px;
+  gap: var(--hf-s-md);
   flex-wrap: wrap;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
 }
 .ocp-preset-actions,
 .ocp-rule-actions {
   display: flex;
-  gap: 6px;
-  margin-top: 8px;
+  gap: var(--hf-s-xs);
+  margin-top: var(--hf-s-sm);
   flex-wrap: wrap;
 }
 .ocp-actions {
   display: flex;
-  gap: 8px;
+  gap: var(--hf-s-sm);
   flex-wrap: wrap;
   align-items: center;
 }
 .ocp-size-row {
   display: flex;
-  gap: 8px;
+  gap: var(--hf-s-sm);
   flex-wrap: wrap;
   align-items: center;
 }
 .ocp-input {
-  padding: 6px 10px;
+  padding: var(--hf-s-xs) var(--hf-s-sm);
   border: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   background: rgba(255, 255, 255, 0.04);
   color: var(--text-primary, #e8e0d8);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   width: 110px;
 }
 .ocp-btn {
-  padding: 6px 14px;
+  padding: var(--hf-s-xs) var(--hf-s-md);
   border: 1px solid #f0c040;
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   background: rgba(240, 192, 64, 0.08);
   color: #f0c040;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   cursor: pointer;
 }
 .ocp-btn--small {
@@ -546,15 +546,15 @@ function formatTime(ts: string): string {
   align-items: center;
   justify-content: center;
   
-  padding: 4px 12px;
+  padding: var(--hf-s-xs) var(--hf-s-md);
   border: 1px solid var(--border-color, rgba(255, 255, 255, 0.12));
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   background: transparent;
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   cursor: pointer;
 
-  min-height: 26px;
+  min-height: var(--hf-ctrl-mini);
 }
 .ocp-btn--small:hover {
   border-color: rgba(240, 192, 64, 0.4);
@@ -574,7 +574,7 @@ function formatTime(ts: string): string {
 .ocp-toggle-track {
   width: 34px;
   height: 18px;
-  border-radius: 10px;
+  border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.12);
   position: relative;
   transition: background 0.2s;
@@ -597,87 +597,87 @@ function formatTime(ts: string): string {
 }
 .ocp-stats {
   display: flex;
-  gap: 10px;
+  gap: var(--hf-s-sm);
   flex-wrap: wrap;
 }
 .ocp-stat {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2px;
-  padding: 8px 16px;
-  border-radius: 8px;
+  gap: var(--hf-s-xxs);
+  padding: var(--hf-s-sm) var(--hf-s-lg);
+  border-radius: var(--hf-r-sm);
   background: rgba(240, 192, 64, 0.05);
   border: 1px solid rgba(240, 192, 64, 0.12);
   min-width: 72px;
 }
 .ocp-stat-value {
-  font-size: 18px;
+  font-size: var(--hf-f-lg);
   font-weight: 600;
   color: #f0c040;
 }
 .ocp-stat-label {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
 }
 .ocp-type-row {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 8px 12px;
-  border-radius: 8px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
   background: rgba(255, 255, 255, 0.03);
 }
 .ocp-type-name {
   width: 64px;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-primary, #e8e0d8);
 }
 .ocp-type-bar {
   flex: 1;
   height: 8px;
-  border-radius: 4px;
+  border-radius: var(--hf-r-xs);
   background: rgba(255, 255, 255, 0.08);
   overflow: hidden;
 }
 .ocp-type-fill {
   height: 100%;
-  border-radius: 4px;
+  border-radius: var(--hf-r-xs);
   background: linear-gradient(90deg, #f0c040, #8a9a7a);
 }
 .ocp-type-num {
   width: 110px;
   text-align: right;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
 }
 .ocp-perf {
-  padding: 12px 14px;
-  border-radius: 10px;
+  padding: var(--hf-s-md) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid var(--border-color, rgba(255, 255, 255, 0.06));
 }
 .ocp-perf-meta {
   display: flex;
-  gap: 12px;
+  gap: var(--hf-s-md);
   flex-wrap: wrap;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
 }
 .ocp-perf-suggestions {
-  margin-top: 8px;
+  margin-top: var(--hf-s-sm);
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--hf-s-xs);
 }
 .ocp-perf-suggestion {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: #c46a5a;
 }
 .ocp-empty {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
-  padding: 16px 0;
+  padding: var(--hf-s-lg) 0;
   text-align: center;
 }
 </style>

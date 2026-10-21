@@ -34,19 +34,19 @@ const failures = computed(() => props.bridge.failures?.value ?? [])
   color: var(--hf-text);
 }
 .hfa-title {
-  margin: 0 0 2px;
-  font-size: 15px;
+  margin: 0 0 var(--hf-s-xxs);
+  font-size: var(--hf-f-base);
   font-weight: 600;
   color: var(--hf-primary);
 }
 .hfa-sub {
-  margin: 0 0 10px;
-  font-size: 12px;
+  margin: 0 0 var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
   color: var(--hf-text-muted);
 }
 .hfa-rec-title {
-  margin: 0 0 8px;
-  font-size: 13px;
+  margin: 0 0 var(--hf-s-sm);
+  font-size: var(--hf-f-sm);
   font-weight: 600;
   color: var(--hf-text);
 }
@@ -58,24 +58,24 @@ const failures = computed(() => props.bridge.failures?.value ?? [])
 .hfa-item {
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  padding: 8px 10px;
-  margin-bottom: 6px;
+  gap: var(--hf-s-xxs);
+  padding: var(--hf-s-sm) var(--hf-s-sm);
+  margin-bottom: var(--hf-s-xs);
   background: var(--hf-bg);
   border: 1px solid var(--hf-border);
   border-radius: calc(var(--hf-radius) * 0.5);
 }
 .hfa-item__name {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: var(--hf-text);
 }
 .hfa-item__meta {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--hf-text-muted);
 }
 .hfa-empty {
   margin: 0;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--hf-text-muted);
 }
 </style>

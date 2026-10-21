@@ -87,7 +87,7 @@ defineExpose({ start, finish })
   width: 0;
   background: linear-gradient(90deg, #b89a6a, #d4b080, #b89a6a);
   background-size: 200% 100%;
-  border-radius: 1px;
+  border-radius: var(--hf-r-hair);
   /* 仅裁切内部彗星高光（不让其溢出条体左侧），外发光 box-shadow 不受 overflow 影响 */
   overflow: hidden;
   box-shadow:
@@ -105,7 +105,7 @@ defineExpose({ start, finish })
   bottom: 0;
   width: 72px;
   background: linear-gradient(90deg, transparent, rgba(255, 240, 220, 0.7));
-  border-radius: 1px;
+  border-radius: var(--hf-r-hair);
   pointer-events: none;
 }
 

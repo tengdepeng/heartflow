@@ -206,9 +206,9 @@ function submit() {
 
 <style scoped>
 .symptom-panel {
-  margin-bottom: 24px;
-  padding: 16px;
-  border-radius: 14px;
+  margin-bottom: var(--hf-s-2xl);
+  padding: var(--hf-s-lg);
+  border-radius: var(--hf-r-lg);
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.08);
 }
@@ -216,75 +216,75 @@ function submit() {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  margin-bottom: 6px;
+  margin-bottom: var(--hf-s-xs);
 }
-.sp-title { font-size: 15px; font-weight: 600; }
-.sp-hint { font-size: 12px; color: #c8a24a; }
+.sp-title { font-size: var(--hf-f-base); font-weight: 600; }
+.sp-hint { font-size: var(--hf-f-xs); color: #c8a24a; }
 .sp-note {
-  margin: 0 0 14px;
-  font-size: 12px;
+  margin: 0 0 var(--hf-s-md);
+  font-size: var(--hf-f-xs);
   line-height: 1.6;
   opacity: 0.62;
 }
 
 /* 记录表单 */
 .sp-form {
-  padding: 12px 14px;
-  border-radius: 12px;
+  padding: var(--hf-s-md) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.06);
-  margin-bottom: 14px;
+  margin-bottom: var(--hf-s-md);
 }
 .sp-chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  margin-bottom: 10px;
+  gap: var(--hf-s-xs);
+  margin-bottom: var(--hf-s-sm);
 }
 /* .sp-chip 旧手写样式已迁移到 BaseBadge 组件 */
 .sp-custom-row {
   display: flex;
-  gap: 8px;
-  margin-bottom: 10px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-sm);
 }
 .sp-input {
   flex: 1;
   min-width: 0;
-  padding: 5px 8px;
-  border-radius: 8px;
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(255, 255, 255, 0.12);
   background: rgba(255, 255, 255, 0.05);
   color: inherit;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   outline: none;
 }
 .sp-input:focus { border-color: rgba(200, 162, 74, 0.45); }
 .sp-add-btn {
-  padding: 5px 12px;
-  border-radius: 8px;
+  padding: var(--hf-s-xs) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(255, 255, 255, 0.14);
   background: transparent;
   color: inherit;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
 }
 .sp-sev-row {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin-bottom: 10px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-sm);
 }
-.sp-sev-label { font-size: 12px; opacity: 0.7; }
-.sp-sev-group { display: flex; gap: 6px; }
+.sp-sev-label { font-size: var(--hf-f-xs); opacity: 0.7; }
+.sp-sev-group { display: flex; gap: var(--hf-s-xs); }
 .sp-sev {
-  padding: 4px 12px;
-  border-radius: 8px;
+  padding: var(--hf-s-xs) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(255, 255, 255, 0.14);
   background: transparent;
   color: inherit;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
   transition: border-color 0.2s, color 0.2s;
@@ -293,12 +293,12 @@ function submit() {
 .sp-submit-row {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 .sp-selected {
   flex: 1;
   min-width: 0;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   opacity: 0.72;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -306,12 +306,12 @@ function submit() {
 }
 .sp-selected-empty { opacity: 0.42; }
 .sp-submit {
-  padding: 6px 18px;
-  border-radius: 8px;
+  padding: var(--hf-s-xs) var(--hf-s-lg);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(200, 162, 74, 0.45);
   background: rgba(200, 162, 74, 0.16);
   color: #e6c878;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
 }
@@ -325,25 +325,25 @@ function submit() {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  margin-bottom: 10px;
+  margin-bottom: var(--hf-s-sm);
 }
-.sp-block-title { font-size: 13px; font-weight: 600; }
-.sp-block-sub { font-size: 11px; opacity: 0.55; }
+.sp-block-title { font-size: var(--hf-f-sm); font-weight: 600; }
+.sp-block-sub { font-size: var(--hf-f-xs); opacity: 0.55; }
 
 /* 频次统计 */
 .sp-stats {
-  padding: 12px 14px;
-  border-radius: 12px;
+  padding: var(--hf-s-md) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.06);
-  margin-bottom: 14px;
+  margin-bottom: var(--hf-s-md);
 }
-.sp-stat-list { display: flex; flex-direction: column; gap: 6px; }
+.sp-stat-list { display: flex; flex-direction: column; gap: var(--hf-s-xs); }
 .sp-stat-item {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 12px;
+  gap: var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
 }
 .sp-stat-dot {
   width: 8px;
@@ -353,20 +353,20 @@ function submit() {
 }
 .sp-stat-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .sp-stat-count { opacity: 0.7; }
-.sp-stat-avg { opacity: 0.5; font-size: 11px; }
+.sp-stat-avg { opacity: 0.5; font-size: var(--hf-f-xs); }
 
 /* 逐日分布 */
 .sp-days {
-  padding: 12px 14px;
-  border-radius: 12px;
+  padding: var(--hf-s-md) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.06);
-  margin-bottom: 14px;
+  margin-bottom: var(--hf-s-md);
 }
 .sp-bars {
   display: flex;
   align-items: flex-end;
-  gap: 4px;
+  gap: var(--hf-s-xs);
   height: 56px;
 }
 .sp-bar-col {
@@ -380,83 +380,83 @@ function submit() {
 .sp-bar {
   width: 62%;
   max-width: 18px;
-  border-radius: 3px 3px 0 0;
+  border-radius: var(--hf-r-hair) var(--hf-r-hair) 0 0;
   transition: height 0.4s;
 }
 .sp-bar-none {
   width: 62%;
   max-width: 18px;
   height: 2px;
-  border-radius: 2px;
+  border-radius: var(--hf-r-hair);
   background: rgba(255, 255, 255, 0.14);
 }
 .sp-empty {
   margin: 0;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   line-height: 1.6;
   opacity: 0.55;
 }
 
 /* 关联对照 */
 .sp-corr {
-  padding: 12px 14px;
-  border-radius: 12px;
+  padding: var(--hf-s-md) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.06);
-  margin-bottom: 14px;
+  margin-bottom: var(--hf-s-md);
 }
-.sp-corr-list { display: flex; flex-direction: column; gap: 8px; }
+.sp-corr-list { display: flex; flex-direction: column; gap: var(--hf-s-sm); }
 .sp-corr-item {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--hf-s-sm);
   flex-wrap: wrap;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
 }
 .sp-corr-label { min-width: 40px; opacity: 0.75; }
 .sp-corr-val { opacity: 0.85; }
-.sp-corr-vs { opacity: 0.4; font-size: 11px; }
-.sp-corr-delta { font-size: 11px; opacity: 0.7; }
+.sp-corr-vs { opacity: 0.4; font-size: var(--hf-f-xs); }
+.sp-corr-delta { font-size: var(--hf-f-xs); opacity: 0.7; }
 .sp-corr-delta.is-up { color: #e06c8a; }
 .sp-corr-delta.is-down { color: #6b9fc4; }
-.sp-corr-insufficient { opacity: 0.45; font-size: 11px; }
+.sp-corr-insufficient { opacity: 0.45; font-size: var(--hf-f-xs); }
 .sp-corr-hint {
-  margin: 10px 0 0;
-  font-size: 11px;
+  margin: var(--hf-s-sm) 0 0;
+  font-size: var(--hf-f-xs);
   line-height: 1.6;
   opacity: 0.5;
 }
 
 /* 周期阶段分布 */
 .sp-phase {
-  padding: 12px 14px;
-  border-radius: 12px;
+  padding: var(--hf-s-md) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.06);
 }
-.sp-phase-list { display: flex; flex-direction: column; gap: 6px; }
+.sp-phase-list { display: flex; flex-direction: column; gap: var(--hf-s-xs); }
 .sp-phase-item {
   display: flex;
   align-items: center;
-  gap: 10px;
-  font-size: 12px;
+  gap: var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
 }
 .sp-phase-tag {
-  padding: 2px 10px;
-  border-radius: 999px;
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
   border: 1px solid currentColor;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
 }
 .sp-phase-count { opacity: 0.6; }
 .sp-phase-insight {
-  margin: 10px 0 0;
-  font-size: 11px;
+  margin: var(--hf-s-sm) 0 0;
+  font-size: var(--hf-f-xs);
   line-height: 1.6;
   opacity: 0.6;
 }
 
 @media (max-width: 639px) {
   .sp-selected { white-space: normal; }
-  .sp-bars { gap: 3px; }
+  .sp-bars { gap: var(--hf-s-xxs); }
 }
 </style>

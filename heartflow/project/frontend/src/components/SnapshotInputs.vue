@@ -74,23 +74,23 @@ function toggleEmotion(snap: MeditationSnapshot, t: EmotionType) {
 </template>
 
 <style scoped>
-.snapshot-form .field { margin-top: 12px; }
-.field-label { font-size: 11px; color: #9ca3af; display: block; margin-bottom: 6px; }
+.snapshot-form .field { margin-top: var(--hf-s-md); }
+.field-label { font-size: var(--hf-f-xs); color: #9ca3af; display: block; margin-bottom: var(--hf-s-xs); }
 
 .slider-row {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin-bottom: 8px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-sm);
 }
-.slider-label { font-size: 12px; color: #4b5563; width: 32px; flex-shrink: 0; }
-.slider-track { display: flex; gap: 4px; flex: 1; }
+.slider-label { font-size: var(--hf-f-xs); color: #4b5563; width: 32px; flex-shrink: 0; }
+.slider-track { display: flex; gap: var(--hf-s-xs); flex: 1; }
 .slider-dot {
   width: 24px; height: 24px;
   border-radius: 50%;
   border: 1px solid rgba(0,0,0,0.1);
   background: rgba(255,255,255,0.6);
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: #9ca3af;
   cursor: pointer;
   display: flex; align-items: center; justify-content: center;
@@ -99,11 +99,11 @@ function toggleEmotion(snap: MeditationSnapshot, t: EmotionType) {
 .slider-dot.active { background: rgba(99, 102, 241, 0.25); color: #6366f1; border-color: rgba(99,102,241,0.3); }
 .slider-dot.current { background: #6366f1; color: white; border-color: #6366f1; }
 
-.emotion-picker { display: flex; flex-wrap: wrap; gap: 6px; }
+.emotion-picker { display: flex; flex-wrap: wrap; gap: var(--hf-s-xs); }
 .emo-chip {
-  padding: 4px 10px;
-  border-radius: 12px;
-  font-size: 12px;
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  border-radius: var(--hf-r-md);
+  font-size: var(--hf-f-xs);
   border: 1px solid rgba(0,0,0,0.08);
   background: rgba(255,255,255,0.7);
   color: #4b5563;
@@ -115,11 +115,11 @@ function toggleEmotion(snap: MeditationSnapshot, t: EmotionType) {
   color: #4f46e5;
 }
 
-.body-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.body-tags { display: flex; flex-wrap: wrap; gap: var(--hf-s-xs); }
 .body-chip {
-  padding: 3px 9px;
-  border-radius: 10px;
-  font-size: 11px;
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-md);
+  font-size: var(--hf-f-xs);
   border: 1px solid rgba(0,0,0,0.06);
   background: rgba(255,255,255,0.6);
   color: #6b7280;

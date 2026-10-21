@@ -51,40 +51,40 @@ const { entranceRef, entranceClass } = useViewEntrance()
 .pdr-meta {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 12px;
-  margin-bottom: 24px;
+  gap: var(--hf-s-md);
+  margin-bottom: var(--hf-s-2xl);
 }
 .pdr-meta-card {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
-  padding: 16px 12px;
-  border-radius: 12px;
+  gap: var(--hf-s-xs);
+  padding: var(--hf-s-lg) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.07);
 }
 .pdr-meta-icon {
-  font-size: 22px;
+  font-size: var(--hf-icon-md);
 }
 .pdr-meta-label {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   letter-spacing: 0.14em;
   color: rgba(232, 224, 208, 0.5);
 }
 .pdr-meta-value {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: rgba(232, 224, 208, 0.85);
   text-align: center;
 }
 
 .pdr-note {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   line-height: 1.7;
   color: rgba(232, 224, 208, 0.55);
   text-align: center;
-  padding: 14px 16px;
-  border-radius: 10px;
+  padding: var(--hf-s-md) var(--hf-s-lg);
+  border-radius: var(--hf-r-md);
   background: rgba(212, 165, 116, 0.06);
   border: 1px dashed rgba(212, 165, 116, 0.25);
 }

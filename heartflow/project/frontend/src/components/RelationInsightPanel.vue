@@ -357,44 +357,44 @@ const donutSegments = computed(() => {
   z-index: 1;
   display: flex;
   flex-direction: column;
-  gap: 18px;
-  margin-bottom: 28px;
-  padding: 22px;
-  border-radius: 18px;
+  gap: var(--hf-s-lg);
+  margin-bottom: var(--hf-s-2xl);
+  padding: var(--hf-s-xl);
+  border-radius: var(--hf-r-lg);
   background: rgba(var(--bg-card-rgb), 0.35);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
 }
 .rip-head {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--hf-s-xs);
 }
 .rip-title {
-  font-size: 16px;
+  font-size: var(--hf-f-md);
   font-weight: 600;
   color: var(--text-high);
   letter-spacing: 1px;
 }
 .rip-sub {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-low);
   letter-spacing: 0.5px;
 }
 .rip-block {
-  padding: 16px;
-  border-radius: 14px;
+  padding: var(--hf-s-lg);
+  border-radius: var(--hf-r-lg);
   background: rgba(var(--bg-card-rgb), 0.3);
   border: 1px solid rgba(var(--accent-rgb), 0.06);
 }
 .rip-btitle {
-  margin: 0 0 4px;
-  font-size: 14px;
+  margin: 0 0 var(--hf-s-xs);
+  font-size: var(--hf-f-base);
   font-weight: 600;
   color: var(--text-high);
 }
 .rip-hint {
-  margin: 0 0 14px;
-  font-size: 11px;
+  margin: 0 0 var(--hf-s-md);
+  font-size: var(--hf-f-xs);
   color: var(--text-faint);
 }
 .rip-force-svg {
@@ -411,7 +411,7 @@ const donutSegments = computed(() => {
 }
 .rip-self-label {
   fill: var(--bg-primary);
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   font-weight: 600;
   dominant-baseline: middle;
 }
@@ -419,7 +419,7 @@ const donutSegments = computed(() => {
   cursor: default;
 }
 .rip-node-label {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   font-weight: 500;
   fill: rgba(var(--text-primary-rgb), 0.6);
 }
@@ -427,18 +427,18 @@ const donutSegments = computed(() => {
 .rip-heat-grid {
   display: grid;
   grid-template-columns: 44px repeat(24, 1fr);
-  gap: 2px;
+  gap: var(--hf-s-xxs);
   align-items: center;
 }
 .rip-heat-day {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: var(--text-faint);
   text-align: right;
-  padding-right: 6px;
+  padding-right: var(--hf-s-xs);
   line-height: 1;
 }
 .rip-heat-h {
-  font-size: 9px;
+  font-size: var(--hf-f-micro);
   color: var(--text-faint);
   text-align: center;
   line-height: 1;
@@ -446,42 +446,42 @@ const donutSegments = computed(() => {
 .rip-heat-h.minor { opacity: 0.5; }
 .rip-heat-cell {
   height: 14px;
-  border-radius: 2px;
+  border-radius: var(--hf-r-hair);
   background: rgba(var(--accent-rgb), 0.05);
 }
 .rip-heat-meta {
-  margin-top: 12px;
+  margin-top: var(--hf-s-md);
   display: flex;
-  gap: 14px;
+  gap: var(--hf-s-md);
   flex-wrap: wrap;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
 }
 /* 时间线 */
 .rip-tl-meta {
   display: flex;
-  gap: 14px;
+  gap: var(--hf-s-md);
   flex-wrap: wrap;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
-  margin-bottom: 12px;
+  margin-bottom: var(--hf-s-md);
 }
 .rip-tl-filter {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  margin-bottom: 12px;
+  gap: var(--hf-s-xs);
+  margin-bottom: var(--hf-s-md);
 }
 .rip-tl-chip {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  padding: 3px 10px;
-  border-radius: 999px;
+  gap: var(--hf-s-xs);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
   border: 1px solid rgba(var(--accent-rgb), 0.18);
   background: transparent;
   color: var(--text-secondary);
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
   transition: border-color 0.15s, color 0.15s;
@@ -500,30 +500,30 @@ const donutSegments = computed(() => {
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
   max-height: 260px;
   overflow-y: auto;
 }
 .rip-tl-item {
   display: flex;
   align-items: flex-start;
-  gap: 8px;
-  font-size: 12px;
-  padding: 8px 10px;
-  border-radius: 8px;
+  gap: var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-sm) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
   background: rgba(var(--bg-card-rgb), 0.25);
 }
 .rip-tl-date {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: var(--text-dim);
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
-  padding-top: 1px;
+  padding-top: var(--hf-s-xxs);
 }
 .rip-tl-badge {
-  font-size: 9px;
-  padding: 2px 8px;
-  border-radius: 999px;
+  font-size: var(--hf-f-micro);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
   white-space: nowrap;
   border: 1px solid rgba(var(--accent-rgb), 0.2);
   color: var(--text-secondary);
@@ -534,7 +534,7 @@ const donutSegments = computed(() => {
 .rip-tl-body {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--hf-s-xxs);
   min-width: 0;
 }
 .rip-tl-body em {
@@ -542,7 +542,7 @@ const donutSegments = computed(() => {
   color: var(--text-medium);
 }
 .rip-tl-desc {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-faint);
 }
 /* 雷达 */
@@ -550,34 +550,34 @@ const donutSegments = computed(() => {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 12px;
+  gap: var(--hf-s-md);
+  margin-bottom: var(--hf-s-md);
 }
 .rip-radar-select {
-  padding: 6px 12px;
+  padding: var(--hf-s-xs) var(--hf-s-md);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   background: var(--card-bg);
   color: var(--text-secondary);
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-family: inherit;
   outline: none;
 }
 .rip-radar-score {
   display: flex;
   align-items: baseline;
-  gap: 8px;
-  font-size: 12px;
+  gap: var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
   color: var(--text-low);
 }
 .rip-radar-score strong {
-  font-size: 22px;
+  font-size: var(--hf-f-xl);
   color: var(--accent);
   font-weight: 600;
 }
 .rip-radar-score em {
   font-style: normal;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-weight: 400;
   color: var(--text-faint);
 }
@@ -608,20 +608,20 @@ const donutSegments = computed(() => {
   fill: var(--accent);
 }
 .rip-radar-dim {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   fill: var(--text-secondary);
 }
 .rip-radar-verdict {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 10px;
+  gap: var(--hf-s-xs);
+  margin-top: var(--hf-s-sm);
   justify-content: center;
 }
 .rip-tag {
-  font-size: 11px;
-  padding: 3px 10px;
-  border-radius: 999px;
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
 }
 .rip-tag-s {
   color: #8a9a7a;
@@ -634,9 +634,9 @@ const donutSegments = computed(() => {
   background: rgba(196, 106, 90, 0.08);
 }
 .rip-suggest {
-  margin: 12px 0 0;
-  padding-left: 18px;
-  font-size: 12px;
+  margin: var(--hf-s-md) 0 0;
+  padding-left: var(--hf-s-lg);
+  font-size: var(--hf-f-xs);
   color: var(--text-medium);
   line-height: 1.8;
 }
@@ -644,7 +644,7 @@ const donutSegments = computed(() => {
 .rip-tier {
   display: flex;
   align-items: center;
-  gap: 18px;
+  gap: var(--hf-s-lg);
   flex-wrap: wrap;
 }
 .rip-tier-svg {
@@ -665,12 +665,12 @@ const donutSegments = computed(() => {
 }
 .rip-tier-center-num {
   fill: var(--text-high);
-  font-size: 26px;
+  font-size: var(--hf-f-2xl);
   font-weight: 600;
 }
 .rip-tier-center-label {
   fill: var(--text-faint);
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
 }
 .rip-tier-legend {
   list-style: none;
@@ -678,15 +678,15 @@ const donutSegments = computed(() => {
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
   flex: 1;
   min-width: 180px;
 }
 .rip-tier-li {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 12px;
+  gap: var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
 }
 .rip-tier-dot {
   width: 8px;
@@ -700,7 +700,7 @@ const donutSegments = computed(() => {
 }
 .rip-tier-en {
   color: var(--text-faint);
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
 }
 .rip-tier-count {
   margin-left: auto;
@@ -709,9 +709,9 @@ const donutSegments = computed(() => {
 }
 .rip-empty {
   margin: 0;
-  padding: 16px 0;
+  padding: var(--hf-s-lg) 0;
   text-align: center;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-faint);
 }
 </style>

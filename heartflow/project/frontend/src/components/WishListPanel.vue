@@ -234,43 +234,43 @@ function removeWish(id: string) {
 
 <style scoped>
 .wlp-panel {
-  margin-top: 18px;
-  padding: 14px 16px;
-  border-radius: 12px;
+  margin-top: var(--hf-s-lg);
+  padding: var(--hf-s-md) var(--hf-s-lg);
+  border-radius: var(--hf-r-md);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
   background: rgba(var(--bg-card-rgb), 0.45);
 }
 
 .wlp-header {
-  margin-bottom: 10px;
+  margin-bottom: var(--hf-s-sm);
 }
 
 .wlp-title {
   margin: 0;
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-weight: 500;
   color: var(--accent);
   letter-spacing: 1px;
 }
 
 .wlp-subtitle {
-  margin: 2px 0 0;
-  font-size: 11px;
+  margin: var(--hf-s-xxs) 0 0;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--text-primary-rgb), 0.45);
 }
 
 .wlp-stats {
   display: flex;
-  gap: 10px;
+  gap: var(--hf-s-sm);
   flex-wrap: wrap;
-  margin-bottom: 12px;
+  margin-bottom: var(--hf-s-md);
 }
 
 .wlp-stat {
   flex: 1;
   min-width: 70px;
-  padding: 8px 6px;
-  border-radius: 8px;
+  padding: var(--hf-s-sm) var(--hf-s-xs);
+  border-radius: var(--hf-r-sm);
   background: rgba(var(--accent-rgb), 0.05);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   text-align: center;
@@ -278,7 +278,7 @@ function removeWish(id: string) {
 
 .wlp-stat-num {
   display: block;
-  font-size: 16px;
+  font-size: var(--hf-f-md);
   font-weight: 600;
   color: rgba(var(--text-primary-rgb), 0.85);
 }
@@ -289,30 +289,30 @@ function removeWish(id: string) {
 
 .wlp-stat-label {
   display: block;
-  margin-top: 2px;
-  font-size: 11px;
+  margin-top: var(--hf-s-xxs);
+  font-size: var(--hf-f-xs);
   color: rgba(var(--text-primary-rgb), 0.45);
 }
 
 .wlp-add-form {
-  margin-bottom: 12px;
+  margin-bottom: var(--hf-s-md);
 }
 
 .wlp-add-row {
   display: flex;
-  gap: 8px;
+  gap: var(--hf-s-sm);
   flex-wrap: wrap;
 }
 
 .wlp-input {
   flex: 1;
   min-width: 120px;
-  padding: 7px 10px;
+  padding: var(--hf-s-sm) var(--hf-s-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.16);
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   background: rgba(var(--bg-card-rgb), 0.6);
   color: rgba(var(--text-primary-rgb), 0.85);
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-family: inherit;
 }
 
@@ -328,12 +328,12 @@ function removeWish(id: string) {
 }
 
 .wlp-btn {
-  padding: 7px 14px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
   border: 1px solid rgba(var(--accent-rgb), 0.3);
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   background: rgba(var(--accent-rgb), 0.14);
   color: var(--accent);
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
   transition: all 0.2s;
@@ -349,61 +349,61 @@ function removeWish(id: string) {
 }
 
 .wlp-habit-picker {
-  margin-top: 10px;
-  padding: 10px 12px;
-  border-radius: 8px;
+  margin-top: var(--hf-s-sm);
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
   background: rgba(var(--accent-rgb), 0.04);
   border: 1px dashed rgba(var(--accent-rgb), 0.14);
 }
 
 .wlp-picker-label {
-  margin: 0 0 6px;
-  font-size: 12px;
+  margin: 0 0 var(--hf-s-xs);
+  font-size: var(--hf-f-xs);
   color: rgba(var(--text-primary-rgb), 0.5);
 }
 
 .wlp-picker-hint {
-  margin: 8px 0 0;
-  font-size: 12px;
+  margin: var(--hf-s-sm) 0 0;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--text-primary-rgb), 0.4);
 }
 
 .wlp-habit-option {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 3px 0;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-xxs) 0;
 }
 
 .wlp-habit-check {
   display: flex;
   align-items: center;
-  gap: 6px;
-  font-size: 13px;
+  gap: var(--hf-s-xs);
+  font-size: var(--hf-f-sm);
   color: rgba(var(--text-primary-rgb), 0.75);
   cursor: pointer;
 }
 
 .wlp-count-input {
   width: 64px;
-  padding: 3px 6px;
+  padding: var(--hf-s-xxs) var(--hf-s-xs);
   border: 1px solid rgba(var(--accent-rgb), 0.16);
-  border-radius: 6px;
+  border-radius: var(--hf-r-xs);
   background: rgba(var(--bg-card-rgb), 0.6);
   color: rgba(var(--text-primary-rgb), 0.85);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
 }
 
 .wlp-list {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .wlp-wish {
-  padding: 10px 12px;
-  border-radius: 10px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
   background: rgba(var(--bg-card-rgb), 0.35);
 }
@@ -416,23 +416,23 @@ function removeWish(id: string) {
 .wlp-wish-head {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin-bottom: 6px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-xs);
 }
 
 .wlp-wish-icon {
-  font-size: 16px;
+  font-size: var(--hf-icon-sm);
 }
 
 .wlp-wish-title {
   flex: 1;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-weight: 500;
   color: rgba(var(--text-primary-rgb), 0.85);
 }
 
 .wlp-wish-status {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--text-primary-rgb), 0.5);
 }
 
@@ -442,59 +442,59 @@ function removeWish(id: string) {
 
 .wlp-progress-bar {
   height: 4px;
-  border-radius: 2px;
+  border-radius: var(--hf-r-hair);
   background: rgba(var(--accent-rgb), 0.1);
   overflow: hidden;
-  margin-bottom: 6px;
+  margin-bottom: var(--hf-s-xs);
 }
 
 .wlp-progress-fill {
   height: 100%;
-  border-radius: 2px;
+  border-radius: var(--hf-r-hair);
   background: linear-gradient(90deg, rgba(var(--accent-rgb), 0.5), var(--accent));
   transition: width 0.3s;
 }
 
 .wlp-habit-progress {
   display: flex;
-  gap: 6px;
+  gap: var(--hf-s-xs);
   flex-wrap: wrap;
-  margin-bottom: 6px;
+  margin-bottom: var(--hf-s-xs);
 }
 
 .wlp-habit-chip {
-  padding: 2px 8px;
-  border-radius: 999px;
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
   background: rgba(var(--accent-rgb), 0.08);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--text-primary-rgb), 0.6);
 }
 
 .wlp-next-hint {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--text-primary-rgb), 0.5);
-  margin-bottom: 6px;
+  margin-bottom: var(--hf-s-xs);
 }
 
 .wlp-unlocked-at {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--accent);
-  margin-bottom: 6px;
+  margin-bottom: var(--hf-s-xs);
 }
 
 .wlp-wish-actions {
   display: flex;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .wlp-mini {
-  padding: 4px 10px;
+  padding: var(--hf-s-xs) var(--hf-s-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.14);
-  border-radius: 6px;
+  border-radius: var(--hf-r-xs);
   background: transparent;
   color: rgba(var(--text-primary-rgb), 0.6);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
   transition: all 0.2s;
@@ -518,31 +518,31 @@ function removeWish(id: string) {
 .wlp-edit-form {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .wlp-edit-actions {
   display: flex;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .wlp-empty {
-  margin: 10px 0 0;
-  font-size: 13px;
+  margin: var(--hf-s-sm) 0 0;
+  font-size: var(--hf-f-sm);
   color: rgba(var(--text-primary-rgb), 0.4);
 }
 
 .wlp-insights {
-  margin-top: 12px;
-  padding: 10px 12px;
-  border-radius: 8px;
+  margin-top: var(--hf-s-md);
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
   background: rgba(var(--accent-rgb), 0.05);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
 }
 
 .wlp-insight {
   margin: 0;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   line-height: 1.6;
   color: rgba(var(--text-primary-rgb), 0.55);
 }

@@ -73,13 +73,13 @@ onMounted(load)
   flex: 1 1 auto;
   min-height: 420px;
   display: flex;
-  gap: 20px;
+  gap: var(--hf-s-xl);
 }
 
 .smv-scene {
   flex: 1 1 auto;
   min-width: 0;
-  border-radius: 16px;
+  border-radius: var(--hf-r-lg);
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.06);
   overflow: hidden;
@@ -88,27 +88,27 @@ onMounted(load)
 .smv-detail {
   flex: 0 0 260px;
   align-self: flex-start;
-  padding: 16px 18px;
-  border-radius: 14px;
+  padding: var(--hf-s-lg) var(--hf-s-lg);
+  border-radius: var(--hf-r-lg);
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .smv-detail-title {
-  margin: 0 0 6px;
-  font-size: 16px;
+  margin: 0 0 var(--hf-s-xs);
+  font-size: var(--hf-f-md);
   font-weight: 600;
 }
 
 .smv-detail-cat {
-  margin: 0 0 10px;
-  font-size: 12px;
+  margin: 0 0 var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
   opacity: 0.6;
 }
 
 .smv-detail-desc {
   margin: 0;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   line-height: 1.6;
   opacity: 0.82;
 }

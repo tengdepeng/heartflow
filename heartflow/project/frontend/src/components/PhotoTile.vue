@@ -62,8 +62,8 @@ withDefaults(
     inset 0 -2px 5px rgba(255, 255, 255, 0.22),
     0 4px 14px rgba(4, 8, 16, 0.3);
 }
-.hf-photo--sm { border-radius: 8px; }
-.hf-photo--md { border-radius: 12px; }
+.hf-photo--sm { border-radius: var(--hf-r-sm); }
+.hf-photo--md { border-radius: var(--hf-r-md); }
 
 .hf-photo__img {
   width: 100%;

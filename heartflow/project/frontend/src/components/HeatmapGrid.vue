@@ -98,43 +98,43 @@ function getHeatColor(intensity: number, hasData: boolean): string {
 
 <style scoped>
 .heatmap-wrap {
-  padding: 16px 0;
+  padding: var(--hf-s-lg) 0;
 }
 
 .heatmap-header {
   display: flex;
   align-items: baseline;
-  gap: 8px;
-  margin-bottom: 10px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-sm);
 }
 
 .heatmap-title {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-weight: 500;
   color: var(--text-primary);
 }
 
 .heatmap-subtitle {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
 }
 
 .heatmap-grid {
   display: flex;
-  gap: 4px;
+  gap: var(--hf-s-xs);
 }
 
 .hour-labels {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 0 4px 0 0;
+  padding: 0 var(--hf-s-xs) 0 0;
   gap: 0;
   width: 16px;
 }
 
 .hour-label {
-  font-size: 9px;
+  font-size: var(--hf-f-micro);
   color: rgba(255, 255, 255, 0.4);
   line-height: 1;
 }
@@ -143,13 +143,13 @@ function getHeatColor(intensity: number, hasData: boolean): string {
   display: grid;
   grid-template-columns: repeat(24, 1fr);
   grid-template-rows: repeat(v-bind('props.days'), 1fr);
-  gap: 2px;
+  gap: var(--hf-s-xxs);
   flex: 1;
   aspect-ratio: 6;
 }
 
 .heat-cell {
-  border-radius: 2px;
+  border-radius: var(--hf-r-hair);
   aspect-ratio: 1;
   transition: transform 0.1s;
 }
@@ -164,18 +164,18 @@ function getHeatColor(intensity: number, hasData: boolean): string {
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 3px;
-  margin-top: 8px;
+  gap: var(--hf-s-xxs);
+  margin-top: var(--hf-s-sm);
 }
 
 .legend-label {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: rgba(255, 255, 255, 0.45);
 }
 
 .legend-swatch {
   width: 12px;
   height: 12px;
-  border-radius: 2px;
+  border-radius: var(--hf-r-hair);
 }
 </style>

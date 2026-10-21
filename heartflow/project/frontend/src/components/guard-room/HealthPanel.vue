@@ -89,7 +89,7 @@
           </div>
         </div>
       </div>
-      <p class="setting-hint" style="margin-top:16px">数据来自身体温室，在此处汇聚总览。心率可手动追踪。</p>
+      <p class="setting-hint" style="margin-top:var(--hf-s-lg)">数据来自身体温室，在此处汇聚总览。心率可手动追踪。</p>
     </section>
 
     <!-- ====== 健康台：存储空间监视 ====== -->

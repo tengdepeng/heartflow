@@ -101,43 +101,43 @@ function formatTime(iso: string) {
 <style scoped>
 .os-panel {
   border: 1px solid rgba(139, 155, 122, 0.25);
-  border-radius: 14px;
-  padding: 18px 20px;
+  border-radius: var(--hf-r-lg);
+  padding: var(--hf-s-lg) var(--hf-s-xl);
   background: rgba(20, 24, 20, 0.35);
-  margin-top: 16px;
+  margin-top: var(--hf-s-lg);
 }
 .os-panel-head {
   display: flex;
   align-items: baseline;
-  gap: 10px;
-  margin-bottom: 14px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-md);
 }
 .os-panel-title {
-  font-size: 16px;
+  font-size: var(--hf-f-md);
   font-weight: 600;
   color: #e8e4d8;
 }
 .os-panel-sub {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(232, 228, 216, 0.55);
 }
 .os-block {
-  margin-bottom: 14px;
-  padding: 12px 14px;
-  border-radius: 10px;
+  margin-bottom: var(--hf-s-md);
+  padding: var(--hf-s-md) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(139, 155, 122, 0.14);
 }
 .os-block-label {
   display: block;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(232, 228, 216, 0.6);
-  margin-bottom: 10px;
+  margin-bottom: var(--hf-s-sm);
   letter-spacing: 0.05em;
 }
 .os-stats {
   display: flex;
-  gap: 20px;
+  gap: var(--hf-s-xl);
 }
 .os-stat {
   display: flex;
@@ -145,32 +145,32 @@ function formatTime(iso: string) {
   align-items: center;
 }
 .os-stat-num {
-  font-size: 22px;
+  font-size: var(--hf-f-xl);
   font-weight: 700;
   color: #c9d6b8;
 }
 .os-stat-label {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(232, 228, 216, 0.5);
 }
 .os-row {
   display: flex;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .os-input {
   flex: 1;
-  padding: 7px 10px;
-  border-radius: 8px;
+  padding: var(--hf-s-sm) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(139, 155, 122, 0.3);
   background: rgba(10, 12, 10, 0.5);
   color: #e8e4d8;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
 }
 .os-btn {
-  padding: 7px 14px;
-  border-radius: 8px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
   border: 1px solid transparent;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   cursor: pointer;
   color: #e8e4d8;
   background: rgba(139, 155, 122, 0.2);
@@ -186,16 +186,16 @@ function formatTime(iso: string) {
   background: rgba(196, 106, 90, 0.3);
 }
 .os-btn-sm {
-  padding: 4px 10px;
-  font-size: 12px;
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
 }
 .os-hint {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(232, 228, 216, 0.5);
-  margin-top: 8px;
+  margin-top: var(--hf-s-sm);
 }
 .os-snap {
-  padding: 10px 0;
+  padding: var(--hf-s-sm) 0;
   border-bottom: 1px dashed rgba(139, 155, 122, 0.15);
 }
 .os-snap:last-child {
@@ -204,15 +204,15 @@ function formatTime(iso: string) {
 .os-snap-head {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .os-snap-label {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-weight: 600;
   color: #e8e4d8;
 }
 .os-snap-count {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(232, 228, 216, 0.45);
 }
 .os-snap-del {
@@ -220,14 +220,14 @@ function formatTime(iso: string) {
   background: none;
   border: none;
   color: rgba(232, 228, 216, 0.4);
-  font-size: 16px;
+  font-size: var(--hf-f-md);
   cursor: pointer;
 }
 .os-snap-time {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(232, 228, 216, 0.35);
 }
 .os-snap-actions {
-  margin-top: 6px;
+  margin-top: var(--hf-s-xs);
 }
 </style>

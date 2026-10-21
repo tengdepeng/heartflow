@@ -153,19 +153,19 @@ function removeRule(ruleId: string) {
 /* 卡片外壳由 <BaseCard> 提供；以下为 config-body 内部 BEM 样式 */
 .config-body {
   border-top: 1px solid rgba(var(--accent-rgb), 0.06);
-  padding: 16px 18px;
+  padding: var(--hf-s-lg) var(--hf-s-lg);
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: var(--hf-s-lg);
 }
 
 /* 全局设置面板：外壳交 BaseCard，仅保留内部排版 */
 .panel-title {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-weight: 500;
   color: rgba(var(--accent-rgb), 0.5);
   letter-spacing: 1px;
-  margin-bottom: 10px;
+  margin-bottom: var(--hf-s-sm);
 }
 
 .panel-warn { color: var(--yellow); }
@@ -173,14 +173,14 @@ function removeRule(ruleId: string) {
 .settings-grid {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: var(--hf-s-md);
 }
 
 .setting-item {
   display: flex;
   align-items: center;
-  gap: 6px;
-  font-size: 12px;
+  gap: var(--hf-s-xs);
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.4);
 }
 
@@ -196,7 +196,7 @@ function removeRule(ruleId: string) {
 }
 
 .setting-val {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.3);
   min-width: 40px;
 }
@@ -205,7 +205,7 @@ function removeRule(ruleId: string) {
 .rules-panel {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .rules-header {
@@ -215,15 +215,15 @@ function removeRule(ruleId: string) {
 }
 
 .rules-empty {
-  padding: 20px;
+  padding: var(--hf-s-xl);
   text-align: center;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.25);
 }
 
 .rule-item {
-  padding: 10px 12px;
-  border-radius: 8px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
   background: rgba(var(--accent-rgb), 0.03);
   border: 1px solid rgba(var(--accent-rgb), 0.04);
   transition: border-color 0.2s;
@@ -235,16 +235,16 @@ function removeRule(ruleId: string) {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 6px;
+  margin-bottom: var(--hf-s-xs);
 }
 
 .rule-name {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-weight: 500;
   color: rgba(var(--accent-rgb), 0.6);
 }
 
-.rule-actions { display: flex; align-items: center; gap: 2px; }
+.rule-actions { display: flex; align-items: center; gap: var(--hf-s-xxs); }
 
 /* 图标按钮（启用/编辑/删除）保留自定义样式：BaseButton 不覆盖图标按钮，属诚实边界 */
 .rule-toggle {
@@ -254,7 +254,7 @@ function removeRule(ruleId: string) {
   border-radius: 50%;
   background: transparent;
   cursor: pointer;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   transition: all 0.2s;
   display: flex;
   align-items: center;
@@ -269,10 +269,10 @@ function removeRule(ruleId: string) {
   width: 24px;
   height: 24px;
   border: none;
-  border-radius: 4px;
+  border-radius: var(--hf-r-xs);
   background: transparent;
   color: rgba(var(--accent-rgb), 0.2);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   cursor: pointer;
   transition: all 0.2s;
   display: flex;
@@ -286,95 +286,95 @@ function removeRule(ruleId: string) {
 .rule-detail {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--hf-s-xs);
   flex-wrap: wrap;
 }
 
 .rule-chip {
-  font-size: 10px;
-  padding: 2px 8px;
-  border-radius: 4px;
+  font-size: var(--hf-f-micro);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-xs);
 }
 
 .chip-type { background: rgba(108, 156, 245, 0.1); color: var(--accent); }
 .chip-action { background: rgba(245, 158, 108, 0.1); color: var(--accent2); }
 
 .rule-arrow {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.2);
 }
 
 .rule-target {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.35);
   font-family: monospace;
 }
 
 .rule-priority {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: rgba(var(--accent-rgb), 0.25);
   margin-left: auto;
 }
 
 .rule-scenes {
   display: flex;
-  gap: 4px;
-  margin-top: 4px;
+  gap: var(--hf-s-xs);
+  margin-top: var(--hf-s-xs);
 }
 
 .scene-tag {
-  font-size: 10px;
-  padding: 1px 6px;
-  border-radius: 3px;
+  font-size: var(--hf-f-micro);
+  padding: var(--hf-s-xxs) var(--hf-s-xs);
+  border-radius: var(--hf-r-hair);
   background: rgba(var(--accent-rgb), 0.05);
   color: rgba(var(--accent-rgb), 0.3);
 }
 
 /* 冲突面板：在 BaseCard 外壳上叠加警告色调 */
 .conflicts-panel {
-  padding: 12px;
-  border-radius: 8px;
+  padding: var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
   background: rgba(240, 192, 64, 0.05);
   border: 1px solid rgba(240, 192, 64, 0.1);
 }
 
 .conflict-item {
-  padding: 8px 0;
+  padding: var(--hf-s-sm) 0;
   border-bottom: 1px solid rgba(240, 192, 64, 0.06);
 }
 
 .conflict-item:last-child { border-bottom: none; }
 
 .conflict-text {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--yellow);
   display: block;
-  margin-bottom: 4px;
+  margin-bottom: var(--hf-s-xs);
 }
 
 .conflict-rules {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 
 .conflict-rule-name {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.4);
-  padding: 2px 8px;
-  border-radius: 4px;
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-xs);
   background: rgba(var(--accent-rgb), 0.04);
 }
 
 .conflict-vs {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: rgba(var(--accent-rgb), 0.2);
 }
 
 /* 适配紧凑面板：微调 BaseButton 尺寸，消费共享基类同时保持克制 */
 .config-body :deep(.hf-btn) {
-  font-size: 11px;
-  padding: 4px 12px;
-  border-radius: 6px;
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xs) var(--hf-s-md);
+  border-radius: var(--hf-r-xs);
 }
 </style>

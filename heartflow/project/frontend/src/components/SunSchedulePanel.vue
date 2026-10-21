@@ -113,34 +113,34 @@ function onPresetChange(e: Event) {
 
 <style scoped>
 .ss-panel {
-  margin: 22px auto 0;
+  margin: var(--hf-s-xl) auto 0;
   max-width: 720px;
-  padding: 18px 20px;
-  border-radius: 14px;
+  padding: var(--hf-s-lg) var(--hf-s-xl);
+  border-radius: var(--hf-r-lg);
   background: var(--card-bg);
   border: 1px solid var(--border);
 }
 .ss-panel-head {
   display: flex;
   align-items: baseline;
-  gap: 10px;
-  margin-bottom: 14px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-md);
 }
 .ss-panel-title {
-  font-size: 15px;
+  font-size: var(--hf-f-base);
   font-weight: 600;
   letter-spacing: 1px;
   color: var(--text-high);
 }
 .ss-panel-sub {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-dim);
 }
 .ss-status {
   margin-left: auto;
-  font-size: 12px;
-  padding: 2px 10px;
-  border-radius: 999px;
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
   background: rgba(232, 224, 216, 0.08);
   color: var(--text-dim);
 }
@@ -149,7 +149,7 @@ function onPresetChange(e: Event) {
   color: #f0c040;
 }
 .ss-block {
-  padding: 12px 0;
+  padding: var(--hf-s-md) 0;
   border-top: 1px dashed var(--border);
 }
 .ss-block:first-of-type {
@@ -157,24 +157,24 @@ function onPresetChange(e: Event) {
 }
 .ss-block-label {
   display: inline-block;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   letter-spacing: 1px;
   color: var(--text-medium);
-  margin-bottom: 10px;
+  margin-bottom: var(--hf-s-sm);
 }
 .ss-row {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--hf-s-sm);
   flex-wrap: wrap;
 }
 .ss-btn {
-  padding: 7px 16px;
-  border-radius: 8px;
+  padding: var(--hf-s-sm) var(--hf-s-lg);
+  border-radius: var(--hf-r-sm);
   border: 1px solid var(--border);
   background: transparent;
   color: var(--text-medium);
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   cursor: pointer;
   transition: all 0.2s;
 }
@@ -197,41 +197,41 @@ function onPresetChange(e: Event) {
   opacity: 0.9;
 }
 .ss-input {
-  padding: 7px 10px;
-  border-radius: 8px;
+  padding: var(--hf-s-sm) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
   border: 1px solid var(--border);
   background: transparent;
   color: var(--text-high);
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
 }
 .ss-num {
   width: 90px;
 }
 .ss-select {
-  padding: 7px 10px;
-  border-radius: 8px;
+  padding: var(--hf-s-sm) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
   border: 1px solid var(--border);
   background: transparent;
   color: var(--text-high);
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
 }
 .ss-sep {
   color: var(--text-dim);
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
 }
 .ss-hint {
   margin: 0;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-dim);
 }
 .ss-times {
   display: flex;
-  gap: 14px;
-  margin-top: 10px;
+  gap: var(--hf-s-md);
+  margin-top: var(--hf-s-sm);
   flex-wrap: wrap;
 }
 .ss-time {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: var(--text-high);
   font-variant-numeric: tabular-nums;
 }

@@ -490,8 +490,8 @@ onMounted(() => {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
-  margin-bottom: 8px;
+  gap: var(--hf-s-md);
+  margin-bottom: var(--hf-s-sm);
 }
 .orn-line {
   display: block;
@@ -500,59 +500,59 @@ onMounted(() => {
   background: linear-gradient(90deg, transparent, rgba(var(--accent-rgb), 0.4), transparent);
 }
 .orn-diamond {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: var(--accent);
   opacity: 0.6;
 }
 .header-kicker {
   text-align: center;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--accent);
   letter-spacing: 4px;
-  margin: 0 0 4px 0;
+  margin: 0 0 var(--hf-s-xs) 0;
 }
 .wp-title {
   text-align: center;
-  font-size: 22px;
+  font-size: var(--hf-f-xl);
   font-weight: 500;
   letter-spacing: 6px;
   color: var(--accent);
-  margin: 0 0 28px 0;
+  margin: 0 0 var(--hf-s-2xl) 0;
 }
 
 /* ========== 统计概览行 ========== */
 .wp-stats-section {
   display: flex;
   justify-content: space-around;
-  margin-bottom: 24px;
-  padding: 16px 0;
+  margin-bottom: var(--hf-s-2xl);
+  padding: var(--hf-s-lg) 0;
   border-top: 1px solid rgba(var(--accent-rgb), 0.08);
   border-bottom: 1px solid rgba(var(--accent-rgb), 0.08);
   position: relative;
   z-index: 1;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .wp-stat-item {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
+  gap: var(--hf-s-xs);
   min-width: 80px;
 }
 .wp-stat-num {
-  font-size: 20px;
+  font-size: var(--hf-f-xl);
   font-weight: 500;
   color: var(--accent);
   letter-spacing: 1px;
 }
 .domain-label {
-  font-size: 16px;
+  font-size: var(--hf-f-md);
   font-weight: 400;
   color: rgba(var(--accent-rgb), 0.7);
 }
 .wp-stat-label {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.5);
 }
 
@@ -560,7 +560,7 @@ onMounted(() => {
 .wp-pearl-container {
   display: flex;
   justify-content: center;
-  margin-bottom: 20px;
+  margin-bottom: var(--hf-s-xl);
   position: relative;
   z-index: 1;
 }
@@ -598,20 +598,20 @@ onMounted(() => {
 .wp-ask-box {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  margin-bottom: 16px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-lg);
   position: relative;
   z-index: 1;
 }
 .wp-input {
   width: 100%;
-  padding: 12px;
+  padding: var(--hf-s-md);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
-  border-radius: 10px;
+  border-radius: var(--hf-r-md);
   background: var(--card-bg);
   color: rgba(255, 255, 255, 0.85);
   font-family: inherit;
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   outline: none;
   resize: vertical;
   box-sizing: border-box;
@@ -624,12 +624,12 @@ onMounted(() => {
   color: rgba(var(--accent-rgb), 0.45);
 }
 .wp-btn {
-  padding: 8px 18px;
-  border-radius: 8px;
+  padding: var(--hf-s-sm) var(--hf-s-lg);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.25);
   background: rgba(var(--accent-rgb), 0.08);
   color: var(--accent);
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
   align-self: flex-end;
@@ -648,25 +648,25 @@ onMounted(() => {
   align-items: center;
   justify-content: center;
   
-  padding: 4px 10px;
-  font-size: 11px;
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
   align-self: auto;
 
-  min-height: 26px;
+  min-height: var(--hf-ctrl-mini);
 }
 
 /* ========== 回答区域：光点卡片并置 ========== */
 .wp-answer-area {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  margin-bottom: 16px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-lg);
   position: relative;
   z-index: 1;
 }
 .wp-answer-card {
-  padding: 14px 16px;
-  border-radius: 12px;
+  padding: var(--hf-s-md) var(--hf-s-lg);
+  border-radius: var(--hf-r-md);
   background: var(--card-bg);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
   position: relative;
@@ -687,54 +687,54 @@ onMounted(() => {
   to { opacity: 1; transform: translateY(0); }
 }
 .answer-domain {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: rgba(var(--accent-rgb), 0.5);
   letter-spacing: 2px;
   display: block;
-  margin-bottom: 4px;
+  margin-bottom: var(--hf-s-xs);
 }
 .answer-text {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   line-height: 1.7;
   color: rgba(255, 255, 255, 0.75);
   white-space: pre-line;
   margin: 0;
 }
 .answer-nav-hint {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: rgba(var(--accent-rgb), 0.35);
   display: block;
-  margin-top: 6px;
+  margin-top: var(--hf-s-xs);
 }
 
 /* ========== 通用区块 ========== */
 section {
-  margin-bottom: 24px;
+  margin-bottom: var(--hf-s-2xl);
   position: relative;
   z-index: 1;
 }
 section h3 {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   color: rgba(var(--accent-rgb), 0.6);
-  margin-bottom: 8px;
+  margin-bottom: var(--hf-s-sm);
   font-weight: 400;
 }
 .hint {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.35);
-  margin-bottom: 8px;
+  margin-bottom: var(--hf-s-sm);
 }
 
 /* ========== 定音锤 ========== */
 .wp-hammer-acts {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  margin-top: 12px;
+  gap: var(--hf-s-sm);
+  margin-top: var(--hf-s-md);
 }
 .wp-hammer-act {
-  padding: 14px;
-  border-radius: 10px;
+  padding: var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: var(--card-bg);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   animation: fadeInUp 0.5s ease-out both;
@@ -753,13 +753,13 @@ section h3 {
   to { opacity: 1; transform: translateY(0); }
 }
 .wp-hammer-act h4 {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: var(--accent);
-  margin-bottom: 4px;
+  margin-bottom: var(--hf-s-xs);
   font-weight: 400;
 }
 .wp-hammer-act p {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(255, 255, 255, 0.5);
   line-height: 1.6;
   margin: 0;
@@ -767,11 +767,11 @@ section h3 {
 
 /* ========== 年度信 ========== */
 .wp-letter-card {
-  padding: 20px;
-  border-radius: 12px;
+  padding: var(--hf-s-xl);
+  border-radius: var(--hf-r-md);
   background: var(--card-bg);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
-  margin-top: 10px;
+  margin-top: var(--hf-s-sm);
   position: relative;
 }
 .wp-letter-card::before {
@@ -782,10 +782,10 @@ section h3 {
   right: 0;
   height: 1px;
   background: linear-gradient(90deg, transparent, rgba(var(--accent-rgb), 0.15), transparent);
-  border-radius: 12px 12px 0 0;
+  border-radius: var(--hf-r-md) var(--hf-r-md) 0 0;
 }
 .wp-letter-card .letter-text {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   line-height: 1.9;
   color: rgba(255, 255, 255, 0.75);
   white-space: pre-line;
@@ -794,52 +794,52 @@ section h3 {
 
 /* ========== 添加记录表单 ========== */
 .wp-add-section {
-  padding: 16px;
-  border-radius: 12px;
+  padding: var(--hf-s-lg);
+  border-radius: var(--hf-r-md);
   background: var(--card-bg);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
 }
 .wp-record-form {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 .record-input {
-  font-size: 13px;
-  padding: 10px 12px;
+  font-size: var(--hf-f-sm);
+  padding: var(--hf-s-sm) var(--hf-s-md);
 }
 .record-textarea {
-  font-size: 13px;
-  padding: 10px 12px;
+  font-size: var(--hf-f-sm);
+  padding: var(--hf-s-sm) var(--hf-s-md);
   min-height: 64px;
 }
 
 /* ========== 搜索记录 ========== */
 .wp-search-section {
-  margin-top: 4px;
+  margin-top: var(--hf-s-xs);
 }
 .search-box {
-  margin-top: 4px;
+  margin-top: var(--hf-s-xs);
 }
 .search-input {
-  font-size: 13px;
-  padding: 10px 12px;
+  font-size: var(--hf-f-sm);
+  padding: var(--hf-s-sm) var(--hf-s-md);
 }
 
 /* ========== 记录列表 ========== */
 .wp-records-section {
-  margin-top: 4px;
+  margin-top: var(--hf-s-xs);
 }
 .record-count {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-weight: 400;
   color: rgba(var(--accent-rgb), 0.35);
 }
 .wp-record-card {
-  border-radius: 10px;
+  border-radius: var(--hf-r-md);
   background: var(--card-bg);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
-  margin-bottom: 8px;
+  margin-bottom: var(--hf-s-sm);
   overflow: hidden;
   border-left: 2px solid rgba(var(--accent-rgb), 0.12);
   transition: border-color 0.25s;
@@ -850,8 +850,8 @@ section h3 {
 .wp-record-header {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 12px 14px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-md) var(--hf-s-md);
   cursor: pointer;
   transition: background 0.2s;
 }
@@ -864,59 +864,59 @@ section h3 {
 }
 .record-q {
   flex: 1;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: rgba(255, 255, 255, 0.8);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 .record-time {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.4);
   white-space: nowrap;
 }
 .expand-icon {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: rgba(var(--accent-rgb), 0.3);
 }
 .record-card-body {
-  padding: 0 14px 14px;
+  padding: 0 var(--hf-s-md) var(--hf-s-md);
   border-top: 1px solid rgba(var(--accent-rgb), 0.06);
 }
 .record-a {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   line-height: 1.7;
   color: rgba(255, 255, 255, 0.6);
   white-space: pre-line;
-  margin: 12px 0 10px;
+  margin: var(--hf-s-md) 0 var(--hf-s-sm);
 }
 .record-tags {
   display: flex;
-  gap: 4px;
+  gap: var(--hf-s-xs);
   flex-wrap: wrap;
-  margin-bottom: 8px;
+  margin-bottom: var(--hf-s-sm);
 }
 .record-tag {
-  font-size: 10px;
-  padding: 2px 8px;
-  border-radius: 4px;
+  font-size: var(--hf-f-micro);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-xs);
   background: rgba(var(--accent-rgb), 0.1);
   color: var(--accent);
 }
 .record-actions {
   display: flex;
   justify-content: flex-end;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 /* ========== 对话历史 ========== */
 .wp-hist-item {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  padding: 8px 0;
+  gap: var(--hf-s-xs);
+  padding: var(--hf-s-sm) 0;
   border-bottom: 1px solid rgba(var(--accent-rgb), 0.06);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
 }
 .wp-hist-question {
   color: rgba(var(--accent-rgb), 0.4);
@@ -932,17 +932,17 @@ section h3 {
 }
 
 @media (max-width: 860px) {
-  .wp { padding: 32px 20px 64px; }
-  .wp-stat-item { gap: 2px; }
-  .wp-stat-num { font-size: 16px; }
+  .wp { padding: var(--hf-s-3xl) var(--hf-s-xl) var(--hf-s-6xl); }
+  .wp-stat-item { gap: var(--hf-s-xxs); }
+  .wp-stat-num { font-size: var(--hf-f-md); }
   .wp-ask-box { flex-direction: row; align-items: flex-end; }
   .wp-ask-box .wp-input { flex: 1; }
   .wp-ask-box .wp-btn { align-self: auto; }
 }
 
 @media (max-width: 639px) {
-  .wp { padding: 24px 14px 56px; }
-  .wp-stats-section { flex-direction: column; gap: 8px; padding: 12px 0; }
+  .wp { padding: var(--hf-s-2xl) var(--hf-s-md) var(--hf-s-5xl); }
+  .wp-stats-section { flex-direction: column; gap: var(--hf-s-sm); padding: var(--hf-s-md) 0; }
   .wp-stat-item { flex-direction: row; justify-content: space-between; width: 100%; }
   .wp-ask-box { flex-wrap: wrap; }
   .wp-ask-box .wp-input { width: 100%; }

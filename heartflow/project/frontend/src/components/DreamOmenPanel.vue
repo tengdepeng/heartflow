@@ -118,19 +118,19 @@ function moodLabel(mood: string): string {
 .dmo-head {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin-bottom: 10px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-sm);
 }
 .dmo-title {
-  font-size: 16px;
+  font-size: var(--hf-f-md);
   font-weight: 600;
   color: var(--text-primary, #e8e0d8);
   letter-spacing: 0.02em;
 }
 .dmo-badge {
-  padding: 2px 10px;
-  border-radius: 999px;
-  font-size: 12px;
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
+  font-size: var(--hf-f-xs);
   border: 1px solid;
 }
 .dmo-badge-gold {
@@ -144,34 +144,34 @@ function moodLabel(mood: string): string {
   background: transparent;
 }
 .dmo-empty {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   line-height: 1.7;
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
 }
 .dmo-block {
-  margin-top: 18px;
-  padding-top: 14px;
+  margin-top: var(--hf-s-lg);
+  padding-top: var(--hf-s-md);
   border-top: 1px solid var(--border-light, #3a332a);
 }
 .dmo-block-title {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-weight: 600;
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
-  margin-bottom: 10px;
+  margin-bottom: var(--hf-s-sm);
   letter-spacing: 0.06em;
 }
 .dmo-omen-chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 .dmo-omen-chip {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 3px 10px;
-  border-radius: 999px;
-  font-size: 12px;
+  gap: var(--hf-s-xs);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
+  font-size: var(--hf-f-xs);
   color: var(--text-primary, #e8e0d8);
   background: color-mix(in srgb, var(--bg-card, #241f18) 55%, transparent);
   border: 1px solid var(--border-light, #3a332a);
@@ -181,73 +181,73 @@ function moodLabel(mood: string): string {
   font-weight: 600;
 }
 .dmo-echo {
-  padding: 10px 12px;
-  border-radius: 12px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: color-mix(in srgb, var(--bg-card, #241f18) 45%, transparent);
   border: 1px solid var(--border-light, #3a332a);
-  margin-bottom: 10px;
+  margin-bottom: var(--hf-s-sm);
 }
 .dmo-echo-head {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 6px;
+  margin-bottom: var(--hf-s-xs);
 }
 .dmo-echo-title {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-weight: 600;
   color: var(--text-primary, #e8e0d8);
 }
 .dmo-echo-mood {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
 }
 .dmo-echo-prefix {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   line-height: 1.6;
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
-  margin: 0 0 6px;
+  margin: 0 0 var(--hf-s-xs);
 }
 .dmo-echo-omens {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  margin-bottom: 6px;
+  gap: var(--hf-s-xs);
+  margin-bottom: var(--hf-s-xs);
 }
 .dmo-echo-omen {
-  padding: 2px 8px;
-  border-radius: 999px;
-  font-size: 11px;
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
+  font-size: var(--hf-f-xs);
   color: #8a9a7a;
   background: color-mix(in srgb, #8a9a7a 10%, transparent);
   border: 1px solid color-mix(in srgb, #8a9a7a 35%, transparent);
 }
 .dmo-echo-line {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   line-height: 1.7;
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
-  margin: 4px 0 0;
+  margin: var(--hf-s-xs) 0 0;
 }
 .dmo-echo-prompt {
   display: block;
-  margin-top: 2px;
+  margin-top: var(--hf-s-xxs);
   color: #c46a5a;
   font-style: normal;
 }
 .dmo-insights {
-  margin-top: 18px;
-  padding: 12px 14px;
-  border-radius: 12px;
+  margin-top: var(--hf-s-lg);
+  padding: var(--hf-s-md) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: color-mix(in srgb, var(--bg-card, #241f18) 40%, transparent);
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
   list-style: none;
 }
 .dmo-insight {
   display: flex;
-  gap: 8px;
+  gap: var(--hf-s-sm);
   align-items: flex-start;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   line-height: 1.6;
   color: var(--text-primary, #e8e0d8);
 }

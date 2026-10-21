@@ -145,7 +145,7 @@ onUnmounted(stop)
 .lan-qr-scanner {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--hf-s-md);
 }
 
 /* 取景舞台：居中、限定宽度，避免桌面端铺满 */
@@ -247,22 +247,22 @@ onUnmounted(stop)
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  padding: 16px;
+  gap: var(--hf-s-xs);
+  padding: var(--hf-s-lg);
   text-align: center;
   background: rgba(0, 0, 0, 0.55);
 }
 .lqs-idle-icon {
-  font-size: 30px;
+  font-size: var(--hf-icon-xl);
   color: var(--accent, #d4a574);
   opacity: 0.85;
 }
 .lqs-idle-title {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   color: var(--text-primary, #e8e0d8);
 }
 .lqs-idle-sub {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
   line-height: 1.5;
 }
@@ -275,18 +275,18 @@ onUnmounted(stop)
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: var(--hf-s-sm);
   background: rgba(0, 0, 0, 0.62);
   animation: lqs-pop 0.25s ease-out;
 }
 .lqs-check {
-  font-size: 42px;
+  font-size: var(--hf-f-6xl);
   line-height: 1;
   color: var(--success, #34d399);
   filter: drop-shadow(0 0 10px rgba(52, 211, 153, 0.5));
 }
 .lqs-success p {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   color: var(--success, #34d399);
 }
 @keyframes lqs-pop {
@@ -302,19 +302,19 @@ onUnmounted(stop)
 
 /* ---- 文案 ---- */
 .lqs-hint {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
   text-align: center;
 }
 .lqs-error {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: var(--error, #ef4444);
   text-align: center;
   line-height: 1.5;
 }
 .lqs-actions {
   display: flex;
-  gap: 10px;
+  gap: var(--hf-s-sm);
   flex-wrap: wrap;
   justify-content: center;
 }

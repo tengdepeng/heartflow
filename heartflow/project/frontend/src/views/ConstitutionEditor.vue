@@ -105,6 +105,20 @@
     <!-- 立法厅 · 用户条款（INCR-258 补挂载孤儿组件：条款增删改 · 修订工作流 · 冲突检测） -->
     <ClauseEditorPanel />
 
+    <!-- 外观定制 · 设计令牌（宪法第二条超级自定义：全局 / 分组 / 房间 三层刻度） -->
+    <section data-enter class="ce-design-tokens">
+      <div class="section-header">
+        <div class="section-header-icon">&#9635;</div>
+        <div>
+          <h2 class="section-title">外观定制</h2>
+          <span class="section-subtitle">
+            统一刻度 · 全局 / 分组 / 房间 三层自定义 · 即时生效
+          </span>
+        </div>
+      </div>
+      <DesignTokenPanel />
+    </section>
+
     <!-- 底部保存栏 -->
     <footer data-enter class="ce-footer">
       <button
@@ -128,6 +142,7 @@ import { useViewEntrance } from '../composables/useViewEntrance'
 import { useConstitutionStore } from '../stores/constitution'
 import { ruleHasRuntimeEffect } from '../engine/constitution-effects'
 import ClauseEditorPanel from '../components/ClauseEditorPanel.vue'
+import DesignTokenPanel from '../components/DesignTokenPanel.vue'
 import RoomLayout from '../components/RoomLayout.vue'
 import EmptyState from '../components/EmptyState.vue'
 
@@ -258,21 +273,21 @@ async function handleSave() {
 .section-header {
   display: flex;
   align-items: flex-start;
-  gap: 14px;
-  margin-bottom: 24px;
+  gap: var(--hf-s-md);
+  margin-bottom: var(--hf-s-2xl);
   position: relative;
   z-index: 1;
 }
 
 .section-header-icon {
-  font-size: 20px;
+  font-size: var(--hf-icon-md);
   color: var(--accent);
   opacity: 0.5;
-  margin-top: 2px;
+  margin-top: var(--hf-s-xxs);
 }
 
 .section-title {
-  font-size: 20px;
+  font-size: var(--hf-f-xl);
   font-weight: 600;
   color: var(--text-primary);
   font-family: var(--font-heading-zh);
@@ -280,22 +295,22 @@ async function handleSave() {
 }
 
 .section-subtitle {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
   display: block;
-  margin-top: 4px;
+  margin-top: var(--hf-s-xs);
 }
 
 .section-header-actions {
   display: flex;
-  gap: 6px;
+  gap: var(--hf-s-xs);
   align-items: center;
   margin-left: auto;
 }
 
 /* ---- 锁定条款（第1-2条） ---- */
 .ce-preamble-section {
-  margin-bottom: 56px;
+  margin-bottom: var(--hf-s-5xl);
   position: relative;
   z-index: 1;
 }
@@ -303,12 +318,12 @@ async function handleSave() {
 .locked-articles {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 20px;
+  gap: var(--hf-s-xl);
 }
 
 .locked-article-card {
   position: relative;
-  padding: 28px 24px 24px;
+  padding: var(--hf-s-2xl) var(--hf-s-2xl) var(--hf-s-2xl);
   border-radius: var(--radius-lg);
   background: linear-gradient(
     160deg,
@@ -339,11 +354,11 @@ async function handleSave() {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 12px;
+  margin-bottom: var(--hf-s-md);
 }
 
 .locked-article-number {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--accent);
   opacity: 0.5;
   letter-spacing: 2px;
@@ -353,10 +368,10 @@ async function handleSave() {
 .locked-badge {
   display: flex;
   align-items: center;
-  gap: 4px;
-  font-size: 10px;
-  padding: 3px 10px;
-  border-radius: 4px;
+  gap: var(--hf-s-xs);
+  font-size: var(--hf-f-micro);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-xs);
   background: rgba(180, 160, 140, 0.08);
   color: var(--text-secondary);
   letter-spacing: 1px;
@@ -364,19 +379,19 @@ async function handleSave() {
 }
 
 .lock-icon {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
 }
 
 .locked-article-title {
-  font-size: 18px;
+  font-size: var(--hf-f-lg);
   font-weight: 600;
   color: var(--accent);
-  margin-bottom: 8px;
+  margin-bottom: var(--hf-s-sm);
   font-family: var(--font-heading-zh);
 }
 
 .locked-article-content {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   line-height: 1.7;
   color: var(--text-secondary);
   opacity: 0.7;
@@ -384,7 +399,7 @@ async function handleSave() {
 
 /* ---- 可编辑条款 ---- */
 .ce-editable-section {
-  margin-bottom: 48px;
+  margin-bottom: var(--hf-s-5xl);
   position: relative;
   z-index: 1;
 }
@@ -392,12 +407,12 @@ async function handleSave() {
 .articles-list {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: var(--hf-s-lg);
 }
 
 .article-card {
-  padding: 20px 24px;
-  border-radius: 12px;
+  padding: var(--hf-s-xl) var(--hf-s-2xl);
+  border-radius: var(--hf-r-md);
   background: rgba(var(--bg-card-rgb), 0.3);
   border: 1px solid var(--border-color);
   transition: all var(--transition);
@@ -411,12 +426,12 @@ async function handleSave() {
 .article-header {
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin-bottom: 12px;
+  gap: var(--hf-s-md);
+  margin-bottom: var(--hf-s-md);
 }
 
 .article-number {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-weight: 600;
   color: var(--accent);
   white-space: nowrap;
@@ -425,7 +440,7 @@ async function handleSave() {
 }
 
 .article-title-label {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-weight: 500;
   color: var(--text-primary);
   cursor: default;
@@ -435,10 +450,10 @@ async function handleSave() {
 .runtime-badge {
   margin-left: auto;
   flex-shrink: 0;
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   line-height: 1;
-  padding: 4px 10px;
-  border-radius: 4px;
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  border-radius: var(--hf-r-xs);
   letter-spacing: 0.5px;
   white-space: nowrap;
   border: 1px solid transparent;
@@ -462,9 +477,9 @@ async function handleSave() {
 .runtime-legend {
   display: flex;
   flex-wrap: wrap;
-  gap: 18px;
-  margin: -8px 0 24px;
-  font-size: 11px;
+  gap: var(--hf-s-lg);
+  margin: -8px 0 var(--hf-s-2xl);
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
   letter-spacing: 0.5px;
 }
@@ -472,7 +487,7 @@ async function handleSave() {
 .legend-item {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 
 .legend-dot {
@@ -494,11 +509,11 @@ async function handleSave() {
 
 .article-textarea {
   font-family: inherit;
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   width: 100%;
-  padding: 12px 14px;
+  padding: var(--hf-s-md) var(--hf-s-md);
   border: 1px solid rgba(var(--accent-rgb), 0.15);
-  border-radius: 10px;
+  border-radius: var(--hf-r-md);
   background: var(--card-bg);
   color: var(--text-primary);
   outline: none;
@@ -521,16 +536,16 @@ async function handleSave() {
 
 /* ---- 按钮样式 ---- */
 .stylus-btn {
-  font-size: 13px;
-  padding: 8px 16px;
+  font-size: var(--hf-f-sm);
+  padding: var(--hf-s-sm) var(--hf-s-lg);
   border: 1px solid var(--border-color);
-  border-radius: 10px;
+  border-radius: var(--hf-r-md);
   cursor: pointer;
   transition: all var(--transition);
   font-family: inherit;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--hf-s-xs);
   background: transparent;
   color: var(--text-secondary);
 }
@@ -559,30 +574,40 @@ async function handleSave() {
 }
 
 .stylus-icon {
-  font-size: 16px;
+  font-size: var(--hf-icon-sm);
   font-weight: 300;
+}
+
+/* ---- 外观定制 · 设计令牌 ---- */
+.ce-design-tokens {
+  margin-bottom: var(--hf-s-5xl);
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--hf-s-lg);
 }
 
 /* ---- 底部保存栏 ---- */
 .ce-footer {
   display: flex;
   justify-content: center;
-  padding: 32px 0 0;
+  padding: var(--hf-s-3xl) 0 0;
   position: relative;
   z-index: 1;
 }
 
 .stylus-btn-save {
-  font-size: 15px;
-  padding: 14px 48px;
+  font-size: var(--hf-f-base);
+  padding: var(--hf-s-md) var(--hf-s-5xl);
   border: 1px solid rgba(var(--accent-rgb), 0.25);
-  border-radius: 12px;
+  border-radius: var(--hf-r-md);
   cursor: pointer;
   transition: all var(--transition);
   font-family: inherit;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--hf-s-sm);
   background: rgba(var(--accent-rgb), 0.12);
   color: var(--accent);
 }
@@ -613,7 +638,7 @@ async function handleSave() {
 
   .section-header {
     flex-direction: column;
-    gap: 12px;
+    gap: var(--hf-s-md);
   }
 
   .section-header-actions {

@@ -222,36 +222,36 @@ function radarPoints(radar: SeverityRadarData[], scale: number): string {
 
 <style scoped>
 .svp {
-  padding: 16px; border-radius: 14px;
+  padding: var(--hf-s-lg); border-radius: var(--hf-r-lg);
   background: var(--card-bg); border: 1px solid rgba(196, 106, 90, 0.18);
-  display: flex; flex-direction: column; gap: 16px;
+  display: flex; flex-direction: column; gap: var(--hf-s-lg);
 }
-.svp-head { display: flex; flex-direction: column; gap: 2px; }
-.svp-title { font-size: 14px; font-weight: 600; color: #c46a5a; letter-spacing: 1px; }
-.svp-sub { font-size: 11px; color: rgba(196, 106, 90, 0.5); }
-.svp-empty { text-align: center; padding: 36px 16px; color: rgba(196, 106, 90, 0.35); }
-.svp-empty span { font-size: 30px; display: block; margin-bottom: 8px; }
-.svp-empty p { font-size: 12px; }
+.svp-head { display: flex; flex-direction: column; gap: var(--hf-s-xxs); }
+.svp-title { font-size: var(--hf-f-base); font-weight: 600; color: #c46a5a; letter-spacing: 1px; }
+.svp-sub { font-size: var(--hf-f-xs); color: rgba(196, 106, 90, 0.5); }
+.svp-empty { text-align: center; padding: var(--hf-s-3xl) var(--hf-s-lg); color: rgba(196, 106, 90, 0.35); }
+.svp-empty span { font-size: var(--hf-f-3xl); display: block; margin-bottom: var(--hf-s-sm); }
+.svp-empty p { font-size: var(--hf-f-xs); }
 
 /* 区块 */
-.svp-block { display: flex; flex-direction: column; gap: 10px; }
-.svp-block-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
-.svp-block-label { font-size: 12px; font-weight: 600; color: rgba(196, 106, 90, 0.75); letter-spacing: 1px; }
-.svp-block-note { font-size: 9px; color: rgba(196, 106, 90, 0.45); }
+.svp-block { display: flex; flex-direction: column; gap: var(--hf-s-sm); }
+.svp-block-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--hf-s-sm); }
+.svp-block-label { font-size: var(--hf-f-xs); font-weight: 600; color: rgba(196, 106, 90, 0.75); letter-spacing: 1px; }
+.svp-block-note { font-size: var(--hf-f-micro); color: rgba(196, 106, 90, 0.45); }
 
 /* 身体分布 */
-.svp-body { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+.svp-body { display: flex; gap: var(--hf-s-md); align-items: center; flex-wrap: wrap; }
 .svp-body-svg { width: 180px; height: 180px; flex: 0 0 180px; }
 .svp-body-silhouette { fill: rgba(196, 106, 90, 0.05); stroke: rgba(196, 106, 90, 0.25); stroke-width: 0.6; }
 .svp-body-node { cursor: pointer; }
 .svp-body-text { font-size: 3.4px; }
-.svp-body-side { flex: 1; display: flex; flex-direction: column; gap: 3px; min-width: 150px; }
-.svp-body-row { display: grid; grid-template-columns: 22px 1fr 34px 34px; align-items: center; gap: 6px; padding: 4px 8px; border-radius: 7px; cursor: pointer; }
+.svp-body-side { flex: 1; display: flex; flex-direction: column; gap: var(--hf-s-xxs); min-width: 150px; }
+.svp-body-row { display: grid; grid-template-columns: 22px 1fr 34px 34px; align-items: center; gap: var(--hf-s-xs); padding: var(--hf-s-xs) var(--hf-s-sm); border-radius: var(--hf-r-sm); cursor: pointer; }
 .svp-body-row:hover, .svp-body-row--sel { background: rgba(196, 106, 90, 0.08); }
-.svp-body-icon { font-size: 13px; }
-.svp-body-name { font-size: 11px; color: rgba(240, 210, 210, 0.8); }
-.svp-body-count { font-size: 10px; color: rgba(196, 106, 90, 0.8); text-align: right; }
-.svp-body-heal { font-size: 10px; color: rgba(138, 154, 122, 0.8); text-align: right; }
+.svp-body-icon { font-size: var(--hf-icon-micro); }
+.svp-body-name { font-size: var(--hf-f-xs); color: rgba(240, 210, 210, 0.8); }
+.svp-body-count { font-size: var(--hf-f-micro); color: rgba(196, 106, 90, 0.8); text-align: right; }
+.svp-body-heal { font-size: var(--hf-f-micro); color: rgba(138, 154, 122, 0.8); text-align: right; }
 
 /* 雷达 */
 .svp-radar { display: flex; justify-content: center; }
@@ -260,39 +260,39 @@ function radarPoints(radar: SeverityRadarData[], scale: number): string {
 .svp-radar-axis { stroke: rgba(196, 106, 90, 0.15); stroke-width: 0.6; }
 .svp-radar-fill { fill: rgba(196, 106, 90, 0.18); stroke: #c46a5a; stroke-width: 1.2; }
 .svp-radar-dot { fill: #c46a5a; }
-.svp-radar-label { font-size: 8px; fill: rgba(240, 210, 210, 0.7); }
+.svp-radar-label { font-size: var(--hf-f-micro); fill: rgba(240, 210, 210, 0.7); }
 
 /* 类型 */
-.svp-types { display: flex; flex-direction: column; gap: 7px; }
-.svp-type { display: flex; flex-direction: column; gap: 4px; }
+.svp-types { display: flex; flex-direction: column; gap: var(--hf-s-sm); }
+.svp-type { display: flex; flex-direction: column; gap: var(--hf-s-xs); }
 .svp-type-head { display: flex; justify-content: space-between; align-items: baseline; }
-.svp-type-label { font-size: 11px; font-weight: 600; }
-.svp-type-meta { font-size: 9px; color: rgba(196, 106, 90, 0.5); }
-.svp-type-track { height: 6px; border-radius: 3px; background: rgba(196, 106, 90, 0.1); overflow: hidden; }
+.svp-type-label { font-size: var(--hf-f-xs); font-weight: 600; }
+.svp-type-meta { font-size: var(--hf-f-micro); color: rgba(196, 106, 90, 0.5); }
+.svp-type-track { height: 6px; border-radius: var(--hf-r-hair); background: rgba(196, 106, 90, 0.1); overflow: hidden; }
 .svp-type-track i { display: block; height: 100%; transition: width 0.4s; }
 
 /* 时间线 */
-.svp-timeline { display: flex; flex-direction: column; gap: 6px; }
-.svp-tl-item { display: grid; grid-template-columns: 78px 1fr 34px; align-items: center; gap: 8px; }
-.svp-tl-date { font-size: 9px; color: rgba(196, 106, 90, 0.55); }
-.svp-tl-track { height: 7px; border-radius: 4px; background: rgba(196, 106, 90, 0.1); overflow: hidden; }
+.svp-timeline { display: flex; flex-direction: column; gap: var(--hf-s-xs); }
+.svp-tl-item { display: grid; grid-template-columns: 78px 1fr 34px; align-items: center; gap: var(--hf-s-sm); }
+.svp-tl-date { font-size: var(--hf-f-micro); color: rgba(196, 106, 90, 0.55); }
+.svp-tl-track { height: 7px; border-radius: var(--hf-r-xs); background: rgba(196, 106, 90, 0.1); overflow: hidden; }
 .svp-tl-track i { display: block; height: 100%; }
 .svp-tl-track .heal-fresh { background: #c46a5a; }
 .svp-tl-track .heal-mid { background: #e8b64c; }
 .svp-tl-track .heal-done { background: #8a9a7a; }
-.svp-tl-val { font-size: 10px; color: rgba(196, 106, 90, 0.75); text-align: right; }
-.svp-tl-label { grid-column: 1 / -1; font-size: 9px; color: rgba(240, 210, 210, 0.5); padding-left: 86px; margin-top: -4px; }
+.svp-tl-val { font-size: var(--hf-f-micro); color: rgba(196, 106, 90, 0.75); text-align: right; }
+.svp-tl-label { grid-column: 1 / -1; font-size: var(--hf-f-micro); color: rgba(240, 210, 210, 0.5); padding-left: 86px; margin-top: -4px; }
 
 /* 成长曲线 */
-.svp-curve { display: flex; gap: 8px; align-items: flex-end; height: 110px; padding: 4px 0; }
-.svp-curve-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; height: 100%; }
-.svp-curve-bars { flex: 1; display: flex; align-items: flex-end; gap: 3px; width: 100%; }
-.svp-curve-bar { width: 30%; border-radius: 3px 3px 0 0; min-height: 2px; }
+.svp-curve { display: flex; gap: var(--hf-s-sm); align-items: flex-end; height: 110px; padding: var(--hf-s-xs) 0; }
+.svp-curve-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: var(--hf-s-xs); height: 100%; }
+.svp-curve-bars { flex: 1; display: flex; align-items: flex-end; gap: var(--hf-s-xxs); width: 100%; }
+.svp-curve-bar { width: 30%; border-radius: var(--hf-r-hair) var(--hf-r-hair) 0 0; min-height: 2px; }
 .svp-curve-bar--adv { background: #c46a5a; }
 .svp-curve-bar--ins { background: #e8b64c; }
 .svp-curve-bar--tra { background: #8a9a7a; }
-.svp-curve-date { font-size: 8px; color: rgba(196, 106, 90, 0.5); }
-.svp-curve-legend { display: flex; gap: 14px; }
-.svp-curve-leg { display: flex; align-items: center; gap: 5px; font-size: 9px; color: rgba(196, 106, 90, 0.6); }
-.svp-curve-leg i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+.svp-curve-date { font-size: var(--hf-f-micro); color: rgba(196, 106, 90, 0.5); }
+.svp-curve-legend { display: flex; gap: var(--hf-s-md); }
+.svp-curve-leg { display: flex; align-items: center; gap: var(--hf-s-xs); font-size: var(--hf-f-micro); color: rgba(196, 106, 90, 0.6); }
+.svp-curve-leg i { width: 10px; height: 10px; border-radius: var(--hf-r-hair); display: inline-block; }
 </style>

@@ -173,45 +173,45 @@ function removeAnnotation(id: string) {
 .cv-panel {
   background: linear-gradient(135deg, rgba(60, 70, 90, 0.35), rgba(40, 48, 64, 0.25));
   border: 1px solid rgba(140, 160, 190, 0.18);
-  border-radius: 14px;
-  padding: 16px;
-  margin: 12px 0;
+  border-radius: var(--hf-r-lg);
+  padding: var(--hf-s-lg);
+  margin: var(--hf-s-md) 0;
 }
 .cv-panel-head {
   display: flex;
   align-items: baseline;
-  gap: 10px;
-  margin-bottom: 12px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-md);
 }
 .cv-panel-title {
-  font-size: 15px;
+  font-size: var(--hf-f-base);
   font-weight: 600;
   color: #dce4f0;
 }
 .cv-panel-sub {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: #8a97ad;
 }
-.cv-block { margin-bottom: 12px; }
+.cv-block { margin-bottom: var(--hf-s-md); }
 .cv-block-label {
   display: block;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: #8a97ad;
-  margin-bottom: 8px;
+  margin-bottom: var(--hf-s-sm);
 }
 .cv-book-list {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 .cv-book {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--hf-s-sm);
   background: rgba(20, 26, 38, 0.45);
   border: 1px solid rgba(140, 160, 190, 0.12);
-  border-radius: 8px;
-  padding: 8px 10px;
+  border-radius: var(--hf-r-sm);
+  padding: var(--hf-s-sm) var(--hf-s-sm);
   cursor: pointer;
 }
 .cv-book.active {
@@ -220,12 +220,12 @@ function removeAnnotation(id: string) {
 }
 .cv-book-title {
   flex: 1;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-weight: 600;
   color: #dce4f0;
 }
 .cv-book-meta {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: #8a97ad;
 }
 .cv-book-del {
@@ -239,7 +239,7 @@ function removeAnnotation(id: string) {
   border: none;
   background: rgba(0, 0, 0, 0.4);
   color: #c46a5a;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   cursor: pointer;
 
   min-height: 24px;
@@ -247,38 +247,38 @@ function removeAnnotation(id: string) {
 }
 .cv-add-row {
   display: flex;
-  gap: 8px;
-  margin-bottom: 8px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-sm);
 }
 .cv-input {
-  padding: 6px 10px;
-  border-radius: 8px;
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(140, 160, 190, 0.2);
   background: rgba(20, 26, 38, 0.6);
   color: #c6d0e0;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
 }
 .cv-title { flex: 2; }
 .cv-dynasty { width: 90px; }
 .cv-textarea {
   width: 100%;
   box-sizing: border-box;
-  padding: 8px 10px;
-  border-radius: 8px;
+  padding: var(--hf-s-sm) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(140, 160, 190, 0.2);
   background: rgba(20, 26, 38, 0.6);
   color: #c6d0e0;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   resize: vertical;
-  margin-bottom: 8px;
+  margin-bottom: var(--hf-s-sm);
 }
 .cv-btn {
-  padding: 6px 14px;
-  border-radius: 8px;
+  padding: var(--hf-s-xs) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(140, 160, 190, 0.25);
   background: transparent;
   color: #aab6c9;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   cursor: pointer;
 }
 .cv-btn-primary {
@@ -294,39 +294,39 @@ function removeAnnotation(id: string) {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: var(--hf-s-sm);
   flex-wrap: wrap;
-  margin-bottom: 6px;
+  margin-bottom: var(--hf-s-xs);
 }
 .cv-read-title {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-weight: 600;
   color: #e8d9a8;
 }
 .cv-read-controls {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--hf-s-sm);
   flex-wrap: wrap;
 }
 .cv-view-tabs {
   display: flex;
-  gap: 4px;
+  gap: var(--hf-s-xs);
   border-left: 1px solid rgba(140, 160, 190, 0.25);
-  padding-left: 8px;
+  padding-left: var(--hf-s-sm);
 }
 .cv-view-tab {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 4px 10px;
-  border-radius: 6px;
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  border-radius: var(--hf-r-xs);
   border: 1px solid rgba(140, 160, 190, 0.2);
   background: transparent;
   color: #8a97ad;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   cursor: pointer;
-  min-height: 26px;
+  min-height: var(--hf-ctrl-mini);
 }
 .cv-view-tab.active {
   background: rgba(224, 169, 109, 0.2);
@@ -335,22 +335,22 @@ function removeAnnotation(id: string) {
 }
 .cv-mode-tabs {
   display: flex;
-  gap: 4px;
+  gap: var(--hf-s-xs);
 }
 .cv-mode-tab {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   
-  padding: 4px 10px;
-  border-radius: 6px;
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  border-radius: var(--hf-r-xs);
   border: 1px solid rgba(140, 160, 190, 0.2);
   background: transparent;
   color: #8a97ad;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   cursor: pointer;
 
-  min-height: 26px;
+  min-height: var(--hf-ctrl-mini);
 }
 .cv-mode-tab.active {
   background: rgba(120, 150, 200, 0.2);
@@ -358,30 +358,30 @@ function removeAnnotation(id: string) {
   color: #dce4f0;
 }
 .cv-mode-hint {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: #7a879c;
-  margin: 0 0 10px;
+  margin: 0 0 var(--hf-s-sm);
 }
 .cv-vertical {
   display: flex;
   flex-direction: row-reverse;
-  gap: 12px;
+  gap: var(--hf-s-md);
   background: rgba(20, 26, 38, 0.5);
   border: 1px solid rgba(140, 160, 190, 0.15);
-  border-radius: 10px;
-  padding: 14px;
+  border-radius: var(--hf-r-md);
+  padding: var(--hf-s-md);
   overflow-x: auto;
-  margin-bottom: 12px;
+  margin-bottom: var(--hf-s-md);
 }
 .cv-column {
   display: flex;
   flex-direction: column;
   border-right: 1px solid rgba(140, 160, 190, 0.25);
-  padding-right: 8px;
+  padding-right: var(--hf-s-sm);
 }
 .cv-line {
   writing-mode: vertical-rl;
-  font-size: 18px;
+  font-size: var(--hf-f-lg);
   line-height: 1.6;
   color: #e8d9a8;
   min-height: 18px;
@@ -392,36 +392,36 @@ function removeAnnotation(id: string) {
 .cv-annotations {
   background: rgba(20, 26, 38, 0.4);
   border: 1px solid rgba(140, 160, 190, 0.12);
-  border-radius: 10px;
-  padding: 12px;
+  border-radius: var(--hf-r-md);
+  padding: var(--hf-s-md);
 }
 .cv-ann-group {
-  margin-bottom: 8px;
+  margin-bottom: var(--hf-s-sm);
 }
 .cv-ann-dynasty {
   display: inline-block;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: #9fc4e8;
   background: rgba(120, 150, 200, 0.12);
-  border-radius: 6px;
-  padding: 2px 8px;
-  margin-bottom: 6px;
+  border-radius: var(--hf-r-xs);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  margin-bottom: var(--hf-s-xs);
 }
 .cv-ann-item {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 4px 0;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-xs) 0;
 }
 .cv-ann-annotator {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-weight: 600;
   color: #e0a96d;
   white-space: nowrap;
 }
 .cv-ann-content {
   flex: 1;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: #aab6c9;
 }
 .cv-ann-del {
@@ -435,7 +435,7 @@ function removeAnnotation(id: string) {
   border: none;
   background: rgba(0, 0, 0, 0.4);
   color: #c46a5a;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   cursor: pointer;
 
   min-height: 24px;
@@ -443,8 +443,8 @@ function removeAnnotation(id: string) {
 }
 .cv-ann-add {
   display: flex;
-  gap: 8px;
-  margin-top: 8px;
+  gap: var(--hf-s-sm);
+  margin-top: var(--hf-s-sm);
   flex-wrap: wrap;
 }
 .cv-ann-content-input {
@@ -452,8 +452,8 @@ function removeAnnotation(id: string) {
   min-width: 120px;
 }
 .cv-hint {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: #7a879c;
-  margin: 8px 0 0;
+  margin: var(--hf-s-sm) 0 0;
 }
 </style>

@@ -149,8 +149,8 @@ function doDownload(): void {
 
 .mdx {
   position: relative;
-  padding: 14px 16px;
-  border-radius: 12px;
+  padding: var(--hf-s-md) var(--hf-s-lg);
+  border-radius: var(--hf-r-md);
   background: var(--bg-card);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
 }
@@ -158,25 +158,25 @@ function doDownload(): void {
 .mdx-head {
   display: flex;
   align-items: baseline;
-  gap: 10px;
+  gap: var(--hf-s-sm);
   flex-wrap: wrap;
 }
 
 .mdx-title {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   color: rgba(var(--accent-rgb), 0.7);
   letter-spacing: 2px;
 }
 
 .mdx-sub {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.35);
   letter-spacing: 1px;
 }
 
 .mdx-subtitle {
-  margin: 14px 0 8px;
-  font-size: 11px;
+  margin: var(--hf-s-md) 0 var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.45);
   letter-spacing: 2px;
 }
@@ -185,7 +185,7 @@ function doDownload(): void {
 .mdx-list {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--hf-s-xs);
   max-height: 200px;
   overflow-y: auto;
 }
@@ -193,12 +193,12 @@ function doDownload(): void {
 .mdx-item {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 6px 10px;
-  border-radius: 8px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
   background: rgba(var(--accent-rgb), 0.04);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   cursor: pointer;
   transition: all 0.2s;
 }
@@ -225,31 +225,31 @@ function doDownload(): void {
 }
 
 .mdx-item-tags {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: rgba(var(--accent-rgb), 0.4);
   flex-shrink: 0;
 }
 
 .mdx-empty {
   margin: 0;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.35);
 }
 
 /* ---- 格式与选项 ---- */
 .mdx-format {
   display: flex;
-  gap: 8px;
+  gap: var(--hf-s-sm);
   flex-wrap: wrap;
 }
 
 .mdx-fmt {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.6);
   background: transparent;
   border: 1px solid rgba(var(--accent-rgb), 0.15);
-  border-radius: 6px;
-  padding: 4px 12px;
+  border-radius: var(--hf-r-xs);
+  padding: var(--hf-s-xs) var(--hf-s-md);
   cursor: pointer;
   transition: all 0.2s;
 }
@@ -266,16 +266,16 @@ function doDownload(): void {
 
 .mdx-opts {
   display: flex;
-  gap: 12px;
+  gap: var(--hf-s-md);
   flex-wrap: wrap;
-  margin-top: 8px;
+  margin-top: var(--hf-s-sm);
 }
 
 .mdx-opt {
   display: flex;
   align-items: center;
-  gap: 4px;
-  font-size: 11px;
+  gap: var(--hf-s-xs);
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.55);
   cursor: pointer;
 }
@@ -287,18 +287,18 @@ function doDownload(): void {
 /* ---- 操作 ---- */
 .mdx-actions {
   display: flex;
-  gap: 8px;
+  gap: var(--hf-s-sm);
   flex-wrap: wrap;
-  margin-top: 12px;
+  margin-top: var(--hf-s-md);
 }
 
 .mdx-btn {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--accent);
   background: rgba(var(--accent-rgb), 0.1);
   border: 1px solid rgba(var(--accent-rgb), 0.3);
-  border-radius: 6px;
-  padding: 5px 14px;
+  border-radius: var(--hf-r-xs);
+  padding: var(--hf-s-xs) var(--hf-s-md);
   cursor: pointer;
   transition: all 0.2s;
 }
@@ -317,21 +317,21 @@ function doDownload(): void {
   align-items: center;
   justify-content: center;
   
-  font-size: 11px;
-  padding: 2px 10px;
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
 
-  min-height: 26px;
+  min-height: var(--hf-ctrl-mini);
 }
 
 /* ---- 结果 ---- */
 .mdx-result {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--hf-s-md);
   flex-wrap: wrap;
-  margin-top: 12px;
-  padding: 8px 10px;
-  border-radius: 8px;
+  margin-top: var(--hf-s-md);
+  padding: var(--hf-s-sm) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
   background: rgba(var(--accent-rgb), 0.06);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
 }
@@ -339,13 +339,13 @@ function doDownload(): void {
 .mdx-result-head {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--hf-s-xxs);
   flex: 1;
   min-width: 0;
 }
 
 .mdx-result-name {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.8);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -353,18 +353,18 @@ function doDownload(): void {
 }
 
 .mdx-result-meta {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: rgba(var(--accent-rgb), 0.4);
 }
 
 /* ---- 预览 ---- */
 .mdx-preview {
-  margin: 12px 0 0;
-  padding: 10px 12px;
-  border-radius: 8px;
+  margin: var(--hf-s-md) 0 0;
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
   background: rgba(var(--accent-rgb), 0.04);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   line-height: 1.6;
   color: rgba(var(--accent-rgb), 0.6);
   white-space: pre-wrap;

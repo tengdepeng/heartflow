@@ -176,7 +176,7 @@ function barHeight(minutes: number): string {
   height: 100%;
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: var(--hf-s-xl);
   overflow-y: auto;
 }
 
@@ -184,15 +184,15 @@ function barHeight(minutes: number): string {
 .stats-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
+  gap: var(--hf-s-md);
   flex-shrink: 0;
 }
 
 .stat-card {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 16px;
+  gap: var(--hf-s-md);
+  padding: var(--hf-s-lg);
   background: var(--bg-secondary);
   border-radius: var(--radius-md);
   border: 1px solid var(--border-color);
@@ -206,7 +206,7 @@ function barHeight(minutes: number): string {
 }
 
 .stat-icon {
-  font-size: 28px;
+  font-size: var(--hf-icon-xl);
   line-height: 1;
   flex-shrink: 0;
 }
@@ -214,25 +214,25 @@ function barHeight(minutes: number): string {
 .stat-body {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--hf-s-xxs);
   min-width: 0;
 }
 
 .stat-value {
-  font-size: 22px;
+  font-size: var(--hf-f-xl);
   font-weight: 700;
   color: var(--text-primary);
   line-height: 1.2;
 }
 
 .stat-unit {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-weight: 400;
   color: var(--text-secondary);
 }
 
 .stat-label {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
 }
 
@@ -244,9 +244,9 @@ function barHeight(minutes: number): string {
 }
 
 .trend-title {
-  font-size: 15px;
+  font-size: var(--hf-f-base);
   font-weight: 600;
-  margin-bottom: 16px;
+  margin-bottom: var(--hf-s-lg);
   color: var(--text-primary);
 }
 
@@ -254,17 +254,17 @@ function barHeight(minutes: number): string {
   display: flex;
   align-items: flex-end;
   justify-content: space-around;
-  gap: 8px;
+  gap: var(--hf-s-sm);
   flex: 1;
   min-height: 120px;
-  padding: 8px 0;
+  padding: var(--hf-s-sm) 0;
 }
 
 .trend-bar-wrap {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
+  gap: var(--hf-s-xs);
   flex: 1;
   height: 100%;
 }
@@ -281,7 +281,7 @@ function barHeight(minutes: number): string {
 .trend-bar {
   width: 60%;
   max-width: 32px;
-  border-radius: 4px 4px 0 0;
+  border-radius: var(--hf-r-xs) var(--hf-r-xs) 0 0;
   background: linear-gradient(180deg, var(--accent-cyan), var(--accent-blue));
   transition: height 0.5s cubic-bezier(0.4, 0, 0.2, 1);
   min-height: 0;
@@ -292,7 +292,7 @@ function barHeight(minutes: number): string {
 }
 
 .trend-label {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
   text-align: center;
 }
@@ -300,27 +300,27 @@ function barHeight(minutes: number): string {
 .trend-empty {
   text-align: center;
   color: var(--text-secondary);
-  font-size: 14px;
-  padding: 40px 0;
+  font-size: var(--hf-f-base);
+  padding: var(--hf-s-4xl) 0;
 }
 
 /* Goal Progress Bar */
 .goal-progress-bar {
   height: 8px;
-  border-radius: 4px;
+  border-radius: var(--hf-r-xs);
   background: rgba(255,255,255,0.06);
   overflow: hidden;
 }
 .goal-progress-fill {
   height: 100%;
-  border-radius: 4px;
+  border-radius: var(--hf-r-xs);
   background: linear-gradient(90deg, var(--accent, #d4a574), var(--success));
   transition: width 0.5s ease;
 }
 .goal-progress-label {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   opacity: 0.5;
-  margin-top: 4px;
+  margin-top: var(--hf-s-xs);
   display: flex;
   justify-content: space-between;
 }

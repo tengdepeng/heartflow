@@ -166,8 +166,8 @@ function onRemove(id: string): void {
 <style scoped>
 .ttt {
   position: relative;
-  padding: 14px 16px;
-  border-radius: 12px;
+  padding: var(--hf-s-md) var(--hf-s-lg);
+  border-radius: var(--hf-r-md);
   background: var(--bg-card);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
 }
@@ -176,24 +176,24 @@ function onRemove(id: string): void {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 10px;
+  gap: var(--hf-s-sm);
   flex-wrap: wrap;
 }
 
 .ttt-titles {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--hf-s-xxs);
 }
 
 .ttt-title {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   color: rgba(var(--accent-rgb), 0.7);
   letter-spacing: 2px;
 }
 
 .ttt-sub {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.35);
   letter-spacing: 1px;
 }
@@ -202,9 +202,9 @@ function onRemove(id: string): void {
 .ttt-ghost,
 .ttt-primary,
 .ttt-del {
-  font-size: 12px;
-  padding: 4px 12px;
-  border-radius: 8px;
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xs) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.18);
   background: transparent;
   color: rgba(var(--accent-rgb), 0.55);
@@ -233,18 +233,18 @@ function onRemove(id: string): void {
 .ttt-edit {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  margin-top: 12px;
+  gap: var(--hf-s-sm);
+  margin-top: var(--hf-s-md);
 }
 
 .ttt-field {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--hf-s-xs);
 }
 
 .ttt-field > span {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.5);
   letter-spacing: 1px;
 }
@@ -253,9 +253,9 @@ function onRemove(id: string): void {
 .ttt-field textarea {
   background: rgba(0, 0, 0, 0.2);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
-  border-radius: 6px;
-  padding: 6px 8px;
-  font-size: 12px;
+  border-radius: var(--hf-r-xs);
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
   color: var(--text, #e8e4dc);
   font-family: inherit;
   resize: vertical;
@@ -263,33 +263,33 @@ function onRemove(id: string): void {
 
 .ttt-hint {
   margin: 0;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.4);
 }
 
 .ttt-error {
   margin: 0;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: #d98a7a;
 }
 
 .ttt-actions {
   display: flex;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .ttt-list {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  margin-top: 12px;
+  gap: var(--hf-s-sm);
+  margin-top: var(--hf-s-md);
   max-height: 46vh;
   overflow-y: auto;
 }
 
 .ttt-item {
-  padding: 10px 12px;
-  border-radius: 10px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(0, 0, 0, 0.14);
   border: 1px solid rgba(var(--accent-rgb), 0.06);
 }
@@ -297,8 +297,8 @@ function onRemove(id: string): void {
 .ttt-item-head {
   display: flex;
   align-items: center;
-  gap: 10px;
-  font-size: 11px;
+  gap: var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.4);
 }
 
@@ -307,15 +307,15 @@ function onRemove(id: string): void {
 }
 
 .ttt-decision {
-  margin: 6px 0 8px;
-  font-size: 13px;
+  margin: var(--hf-s-xs) 0 var(--hf-s-sm);
+  font-size: var(--hf-f-sm);
   color: var(--text, #e8e4dc);
 }
 
 .ttt-scales {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 @media (max-width: 640px) {
@@ -327,20 +327,20 @@ function onRemove(id: string): void {
 .ttt-scale {
   display: flex;
   flex-direction: column;
-  gap: 3px;
-  padding: 6px 8px;
-  border-radius: 8px;
+  gap: var(--hf-s-xxs);
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
   background: rgba(255, 255, 255, 0.03);
 }
 
 .ttt-scale-key {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   letter-spacing: 1px;
   color: rgba(var(--accent-rgb), 0.5);
 }
 
 .ttt-scale-val {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--text-rgb, 232, 228, 220), 0.75);
   word-break: break-word;
 }
@@ -355,41 +355,41 @@ function onRemove(id: string): void {
 }
 
 .ttt-empty {
-  margin: 12px 0 0;
-  font-size: 11px;
+  margin: var(--hf-s-md) 0 0;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.4);
 }
 
 .ttt-review {
-  margin-top: 12px;
+  margin-top: var(--hf-s-md);
 }
 
 .ttt-review summary {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.5);
   cursor: pointer;
   letter-spacing: 1px;
 }
 
 .ttt-review-body {
-  margin-top: 8px;
+  margin-top: var(--hf-s-sm);
 }
 
 .ttt-line {
   margin: 0;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--text-rgb, 232, 228, 220), 0.75);
 }
 
 .ttt-scale-list {
-  margin: 6px 0 0;
-  padding-left: 16px;
-  font-size: 11px;
+  margin: var(--hf-s-xs) 0 0;
+  padding-left: var(--hf-s-lg);
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.5);
 }
 
 .ttt-scale-list li {
-  margin: 2px 0;
+  margin: var(--hf-s-xxs) 0;
 }
 
 @media (prefers-reduced-motion: reduce) {

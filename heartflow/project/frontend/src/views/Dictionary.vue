@@ -34,7 +34,7 @@
         <button class="sort-btn" :class="{ active: sortMode === 'name' }" @click="sortMode = 'name'" title="按名称排序">A-Z</button>
         <button class="sort-btn" :class="{ active: sortMode === 'time' }" @click="sortMode = 'time'" title="按时间排序">时</button>
       </div>
-      <div class="sort-toggle" style="margin-left:4px">
+      <div class="sort-toggle" style="margin-left:var(--hf-s-xs)">
         <button class="sort-btn" :class="{ active: viewMode === 'list' }" @click="viewMode = 'list'" title="词典视图">☰</button>
         <button class="sort-btn" :class="{ active: viewMode === 'shelf' }" @click="viewMode = 'shelf'" title="书架视图">▦</button>
       </div>
@@ -417,7 +417,7 @@ function importDict(e: Event) {
 /* ============ 概览卡片（头部已迁移至 RoomLayout，以下样式仍被 #meta 插槽复用） ============ */
 .overview-cards {
   display: flex;
-  gap: 10px;
+  gap: var(--hf-s-sm);
   justify-content: center;
 }
 .overview-card {
@@ -426,20 +426,20 @@ function importDict(e: Event) {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
-  padding: 12px 8px;
-  border-radius: 10px;
+  gap: var(--hf-s-xs);
+  padding: var(--hf-s-md) var(--hf-s-sm);
+  border-radius: var(--hf-r-md);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
   background: var(--bg-card);
   backdrop-filter: blur(4px);
 }
 .ov-label {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: var(--text-secondary);
   letter-spacing: 1px;
 }
 .ov-value {
-  font-size: 15px;
+  font-size: var(--hf-f-base);
   font-weight: 600;
   color: var(--accent);
   max-width: 100%;
@@ -451,19 +451,19 @@ function importDict(e: Event) {
 /* ============ 工具栏 ============ */
 .toolbar {
   display: flex;
-  gap: 8px;
-  margin-bottom: 20px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-xl);
   flex-wrap: wrap;
 }
 .search-input {
   flex: 1;
   min-width: 140px;
-  padding: 8px 12px;
-  border-radius: 8px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
   background: var(--bg-card);
   color: var(--text-high);
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-family: inherit;
   outline: none;
   transition: border-color 0.2s;
@@ -475,12 +475,12 @@ function importDict(e: Event) {
   color: var(--text-secondary);
 }
 .cat-select {
-  padding: 6px 10px;
-  border-radius: 8px;
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
   background: var(--bg-card);
   color: var(--text-high);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   outline: none;
 }
@@ -490,7 +490,7 @@ function importDict(e: Event) {
 /* 排序切换 */
 .sort-toggle {
   display: flex;
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
   overflow: hidden;
 }
@@ -499,16 +499,16 @@ function importDict(e: Event) {
   align-items: center;
   justify-content: center;
   
-  padding: 3px 8px;
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
   border: none;
   background: transparent;
   color: var(--text-secondary);
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   cursor: pointer;
   font-family: inherit;
   transition: all 0.2s;
 
-  min-height: 26px;
+  min-height: var(--hf-ctrl-mini);
 }
 .sort-btn.active {
   background: rgba(var(--accent-rgb), 0.12);
@@ -518,12 +518,12 @@ function importDict(e: Event) {
   border-left: 1px solid rgba(var(--accent-rgb), 0.12);
 }
 .dc-btn {
-  padding: 7px 14px;
-  border-radius: 8px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.2);
   background: rgba(var(--accent-rgb), 0.1);
   color: var(--accent);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
   white-space: nowrap;
@@ -548,14 +548,14 @@ function importDict(e: Event) {
 .entry-list {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 .entry-card {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  padding: 12px 14px;
-  border-radius: 10px;
+  gap: var(--hf-s-xs);
+  padding: var(--hf-s-md) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   background: var(--bg-card);
   cursor: pointer;
@@ -569,10 +569,10 @@ function importDict(e: Event) {
 .entry-head {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .entry-word {
-  font-size: 15px;
+  font-size: var(--hf-f-base);
   font-weight: 600;
   color: var(--text-high);
 }
@@ -585,14 +585,14 @@ function importDict(e: Event) {
   opacity: 0.7;
 }
 .entry-cat {
-  font-size: 10px;
-  padding: 1px 6px;
-  border-radius: 4px;
+  font-size: var(--hf-f-micro);
+  padding: var(--hf-s-xxs) var(--hf-s-xs);
+  border-radius: var(--hf-r-xs);
   background: rgba(var(--accent-rgb), 0.12);
   color: var(--accent);
 }
 .entry-def {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
   line-height: 1.5;
 }
@@ -607,13 +607,13 @@ function importDict(e: Event) {
   background: rgba(var(--text-primary-rgb), 0.04);
   color: var(--text-faint);
   cursor: pointer;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   display: flex;
   align-items: center;
   justify-content: center;
   transition: all 0.2s;
 
-  min-height: 24px;
+  min-height: var(--hf-ctrl-mini);
   min-width: 24px;
 }
 .del-btn:hover {
@@ -621,9 +621,9 @@ function importDict(e: Event) {
   background: rgba(255, 107, 107, 0.1);
 }
 .stats {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
-  margin-top: 16px;
+  margin-top: var(--hf-s-lg);
   text-align: center;
 }
 
@@ -640,30 +640,30 @@ function importDict(e: Event) {
 .modal {
   width: 380px;
   max-width: 90vw;
-  padding: 24px;
+  padding: var(--hf-s-2xl);
   max-height: 86vh;
   overflow-y: auto;
-  border-radius: 14px;
+  border-radius: var(--hf-r-lg);
   background: rgba(26, 22, 18, 0.95);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
   backdrop-filter: blur(12px);
 }
 .modal h3 {
-  font-size: 16px;
-  margin-bottom: 16px;
+  font-size: var(--hf-f-md);
+  margin-bottom: var(--hf-s-lg);
   color: var(--text-high);
 }
 .modal-input {
   width: 100%;
-  padding: 8px 12px;
-  border-radius: 8px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
   background: var(--bg-card);
   color: var(--text-high);
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-family: inherit;
   outline: none;
-  margin-bottom: 10px;
+  margin-bottom: var(--hf-s-sm);
   box-sizing: border-box;
   transition: border-color 0.2s;
 }
@@ -675,15 +675,15 @@ function importDict(e: Event) {
 }
 .modal-textarea {
   width: 100%;
-  padding: 8px 12px;
-  border-radius: 8px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
   background: var(--bg-card);
   color: var(--text-high);
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-family: inherit;
   outline: none;
-  margin-bottom: 10px;
+  margin-bottom: var(--hf-s-sm);
   resize: vertical;
   box-sizing: border-box;
   transition: border-color 0.2s;
@@ -696,8 +696,8 @@ function importDict(e: Event) {
 }
 .modal-row {
   display: flex;
-  gap: 8px;
-  margin-bottom: 12px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-md);
 }
 .modal-row .modal-input {
   flex: 1;
@@ -705,7 +705,7 @@ function importDict(e: Event) {
 }
 .modal-actions {
   display: flex;
-  gap: 8px;
+  gap: var(--hf-s-sm);
   justify-content: flex-end;
 }
 
@@ -713,18 +713,18 @@ function importDict(e: Event) {
 .tag-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px;
-  margin-bottom: 8px;
+  gap: var(--hf-s-xs);
+  margin-bottom: var(--hf-s-sm);
 }
 .tag-pill {
-  padding: 3px 10px;
-  border-radius: 12px;
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-md);
   background: rgba(var(--accent-rgb), 0.12);
   color: var(--accent);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: var(--hf-s-xs);
 }
 .tag-remove {
   width: 14px;
@@ -733,7 +733,7 @@ function importDict(e: Event) {
   background: transparent;
   color: inherit;
   cursor: pointer;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -742,7 +742,7 @@ function importDict(e: Event) {
 }
 .tag-remove:hover { opacity: 1; }
 .tag-row {
-  margin-bottom: 4px;
+  margin-bottom: var(--hf-s-xs);
 }
 .tag-row .modal-input {
   margin-bottom: 0;
@@ -762,28 +762,28 @@ function importDict(e: Event) {
 
 /* 新词条/归档徽章 */
 .entry-badge-new {
-  font-size: 10px;
-  padding: 0px 5px;
-  border-radius: 4px;
+  font-size: var(--hf-f-micro);
+  padding: 0px var(--hf-s-xs);
+  border-radius: var(--hf-r-xs);
   background: rgba(var(--accent-rgb), 0.2);
   color: var(--accent);
-  margin-left: 4px;
+  margin-left: var(--hf-s-xs);
 }
 .entry-badge-archived {
-  font-size: 10px;
-  padding: 0px 5px;
-  border-radius: 4px;
+  font-size: var(--hf-f-micro);
+  padding: 0px var(--hf-s-xs);
+  border-radius: var(--hf-r-xs);
   background: rgba(var(--text-primary-rgb), 0.08);
   color: var(--text-secondary);
-  margin-left: 4px;
+  margin-left: var(--hf-s-xs);
 }
 
 /* 归档/恢复按钮 */
 .entry-actions {
   display: flex;
   align-items: center;
-  gap: 6px;
-  margin-top: 6px;
+  gap: var(--hf-s-xs);
+  margin-top: var(--hf-s-xs);
   justify-content: flex-end;
 }
 .archive-btn {
@@ -791,17 +791,17 @@ function importDict(e: Event) {
   align-items: center;
   justify-content: center;
   
-  padding: 2px 8px;
-  border-radius: 4px;
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-xs);
   border: 1px solid rgba(var(--text-primary-rgb), 0.08);
   background: transparent;
   color: var(--text-secondary);
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   cursor: pointer;
   font-family: inherit;
   transition: all 0.15s;
 
-  min-height: 26px;
+  min-height: var(--hf-ctrl-mini);
 }
 .archive-btn:hover {
   border-color: rgba(var(--accent-rgb), 0.2);
@@ -814,14 +814,14 @@ function importDict(e: Event) {
 
 /* 归档切换行 */
 .archive-toggle-row {
-  margin-top: 12px;
+  margin-top: var(--hf-s-md);
   text-align: center;
 }
 .archive-toggle-label {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  font-size: 12px;
+  gap: var(--hf-s-xs);
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
   cursor: pointer;
 }
@@ -833,10 +833,10 @@ function importDict(e: Event) {
 .shelf-view {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .shelf-slot {
-  border-radius: 10px;
+  border-radius: var(--hf-r-md);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   background: var(--bg-card);
   overflow: hidden;
@@ -853,8 +853,8 @@ function importDict(e: Event) {
 .shelf-slot-header {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 14px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-md);
 }
 .shelf-cat-dot {
   width: 10px;
@@ -865,30 +865,30 @@ function importDict(e: Event) {
 }
 .shelf-cat-name {
   flex: 1;
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-weight: 500;
   color: var(--text-high);
 }
 .shelf-cat-count {
-  font-size: 11px;
-  padding: 2px 8px;
-  border-radius: 8px;
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
   background: rgba(var(--accent-rgb), 0.12);
   color: var(--accent);
 }
 .shelf-entries {
   border-top: 1px solid rgba(var(--accent-rgb), 0.06);
-  padding: 8px 14px 14px;
+  padding: var(--hf-s-sm) var(--hf-s-md) var(--hf-s-md);
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 .shelf-entry-card {
   display: flex;
   align-items: baseline;
-  gap: 10px;
-  padding: 8px 10px;
-  border-radius: 6px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-sm) var(--hf-s-sm);
+  border-radius: var(--hf-r-xs);
   background: rgba(0, 0, 0, 0.15);
   cursor: pointer;
   transition: background 0.15s;
@@ -897,13 +897,13 @@ function importDict(e: Event) {
   background: rgba(var(--accent-rgb), 0.08);
 }
 .shelf-entry-card .entry-word {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-weight: 600;
   color: var(--text-high);
   flex-shrink: 0;
 }
 .shelf-entry-card .entry-def-preview {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
   line-height: 1.4;
 }
@@ -922,8 +922,8 @@ function importDict(e: Event) {
 
 /* === Responsive === */
 @media (max-width: 860px) {
-  .overview-cards { gap: 8px; }
-  .overview-card { padding: 12px 8px; }
+  .overview-cards { gap: var(--hf-s-sm); }
+  .overview-card { padding: var(--hf-s-md) var(--hf-s-sm); }
   .entry-list { grid-template-columns: 1fr; }
 }
 
@@ -932,7 +932,7 @@ function importDict(e: Event) {
 }
 
 @media (max-width: 480px) {
-  .overview-cards { flex-direction: column; gap: 6px; }
+  .overview-cards { flex-direction: column; gap: var(--hf-s-xs); }
   .search-input { width: 100%; }
 }
 </style>

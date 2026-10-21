@@ -248,7 +248,7 @@ function onRemoveMaterial(id: string, name: string) {
   color: var(--text-primary, #e8e0d8);
   background: var(--bg-input, rgba(255, 255, 255, 0.05));
   border: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
-  border-radius: 6px;
+  border-radius: var(--hf-r-xs);
 }
 
 .new-subject button,
@@ -284,7 +284,7 @@ function onRemoveMaterial(id: string, name: string) {
   cursor: pointer;
   background: transparent;
   border: none;
-  border-radius: 6px;
+  border-radius: var(--hf-r-xs);
 }
 
 .subj-item:hover {
@@ -347,7 +347,7 @@ function onRemoveMaterial(id: string, name: string) {
   cursor: pointer;
   background: var(--bg-card, rgba(255, 255, 255, 0.05));
   border: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
-  border-radius: 4px;
+  border-radius: var(--hf-r-xs);
 }
 
 .subj-actions button:hover,
@@ -363,7 +363,7 @@ function onRemoveMaterial(id: string, name: string) {
   color: var(--text-primary, #e8e0d8);
   background: var(--bg-input, rgba(255, 255, 255, 0.08));
   border: 1px solid var(--accent, #d4a574);
-  border-radius: 4px;
+  border-radius: var(--hf-r-xs);
 }
 
 .materials {
@@ -393,7 +393,7 @@ function onRemoveMaterial(id: string, name: string) {
   color: var(--text-primary, #e8e0d8);
   cursor: pointer;
   border: 1px solid var(--border-color, rgba(255, 255, 255, 0.14));
-  border-radius: 6px;
+  border-radius: var(--hf-r-xs);
 }
 
 .btn-like:hover {
@@ -415,7 +415,7 @@ function onRemoveMaterial(id: string, name: string) {
   justify-content: space-between;
   gap: 0.5rem;
   padding: 0.35rem 0.45rem;
-  border-radius: 6px;
+  border-radius: var(--hf-r-xs);
   background: var(--bg-card, rgba(255, 255, 255, 0.03));
   border: 1px solid var(--border-color, rgba(255, 255, 255, 0.06));
 }
@@ -457,7 +457,7 @@ function onRemoveMaterial(id: string, name: string) {
   cursor: pointer;
   background: var(--bg-input, rgba(255, 255, 255, 0.05));
   border: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
-  border-radius: 4px;
+  border-radius: var(--hf-r-xs);
 }
 
 .empty {

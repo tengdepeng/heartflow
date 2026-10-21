@@ -159,41 +159,41 @@ onMounted(() => {
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding: 20px;
+  gap: var(--hf-s-md);
+  padding: var(--hf-s-xl);
   background: rgba(30, 42, 30, 0.4);
   border: 1px solid rgba(122, 184, 122, 0.08);
-  border-radius: 12px;
+  border-radius: var(--hf-r-md);
 }
 
 .rrp-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: var(--hf-s-md);
 }
 
 .rrp-head-left {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--hf-s-xxs);
 }
 
 .rrp-title {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   color: #d8e8d8;
   letter-spacing: 1px;
 }
 
 .rrp-sub {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(216, 232, 216, 0.55);
 }
 
 .rrp-badge {
-  padding: 3px 10px;
-  border-radius: 999px;
-  font-size: 10px;
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
+  font-size: var(--hf-f-micro);
   color: #8a9a7a;
   background: rgba(138, 154, 122, 0.12);
   border: 1px solid rgba(138, 154, 122, 0.2);
@@ -210,12 +210,12 @@ onMounted(() => {
 .rrp-block {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 
 .rrp-block-title {
   margin: 0;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-weight: 400;
   color: rgba(216, 232, 216, 0.55);
   letter-spacing: 2px;
@@ -223,7 +223,7 @@ onMounted(() => {
 
 .rrp-hint {
   margin: 0;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(216, 232, 216, 0.4);
   line-height: 1.5;
 }
@@ -231,30 +231,30 @@ onMounted(() => {
 .rrp-sim {
   display: flex;
   align-items: flex-end;
-  gap: 10px;
+  gap: var(--hf-s-sm);
   flex-wrap: wrap;
 }
 
 .rrp-field {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--hf-s-xs);
 }
 
 .rrp-field-label {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: rgba(216, 232, 216, 0.5);
   letter-spacing: 0.5px;
 }
 
 .rrp-input {
   width: 110px;
-  padding: 8px 10px;
+  padding: var(--hf-s-sm) var(--hf-s-sm);
   background: rgba(0, 0, 0, 0.2);
   border: 1px solid rgba(122, 184, 122, 0.08);
-  border-radius: 6px;
+  border-radius: var(--hf-r-xs);
   color: #d8e8d8;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   outline: none;
 }
@@ -264,12 +264,12 @@ onMounted(() => {
 }
 
 .rrp-btn {
-  padding: 8px 18px;
+  padding: var(--hf-s-sm) var(--hf-s-lg);
   background: rgba(122, 184, 122, 0.15);
   border: 1px solid rgba(122, 184, 122, 0.25);
-  border-radius: 6px;
+  border-radius: var(--hf-r-xs);
   color: #7ab87a;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   letter-spacing: 0.5px;
   cursor: pointer;
@@ -284,53 +284,53 @@ onMounted(() => {
 .rrp-sim-result {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 
 .rrp-sim-item {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px 12px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-sm) var(--hf-s-md);
   background: rgba(122, 184, 122, 0.06);
   border: 1px solid rgba(122, 184, 122, 0.1);
-  border-radius: 6px;
+  border-radius: var(--hf-r-xs);
 }
 
 .rrp-sim-icon {
-  font-size: 16px;
+  font-size: var(--hf-icon-sm);
 }
 
 .rrp-sim-name {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: #d8e8d8;
 }
 
 .rrp-sim-desc {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(216, 232, 216, 0.5);
 }
 
 .rrp-sim-none {
   margin: 0;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(216, 232, 216, 0.4);
 }
 
 .rrp-list {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .rrp-card {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 12px 14px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-md) var(--hf-s-md);
   background: rgba(0, 0, 0, 0.15);
   border: 1px solid rgba(122, 184, 122, 0.08);
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   transition: all 0.25s ease;
 }
 
@@ -341,13 +341,13 @@ onMounted(() => {
 .rrp-card-top {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .rrp-type-chip {
-  padding: 2px 8px;
-  border-radius: 4px;
-  font-size: 10px;
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-xs);
+  font-size: var(--hf-f-micro);
   color: var(--chip-color);
   background: color-mix(in srgb, var(--chip-color) 12%, transparent);
   border: 1px solid color-mix(in srgb, var(--chip-color) 25%, transparent);
@@ -357,7 +357,7 @@ onMounted(() => {
 
 .rrp-card-title {
   flex: 1;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: #d8e8d8;
   letter-spacing: 0.5px;
 }
@@ -367,9 +367,9 @@ onMounted(() => {
   align-items: center;
   justify-content: center;
   
-  padding: 4px 10px;
-  border-radius: 999px;
-  font-size: 10px;
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
+  font-size: var(--hf-f-micro);
   font-family: inherit;
   letter-spacing: 0.5px;
   cursor: pointer;
@@ -378,7 +378,7 @@ onMounted(() => {
   color: rgba(216, 232, 216, 0.5);
   transition: all 0.25s ease;
 
-  min-height: 26px;
+  min-height: var(--hf-ctrl-mini);
 }
 
 .rrp-toggle--on {
@@ -389,7 +389,7 @@ onMounted(() => {
 
 .rrp-card-desc {
   margin: 0;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(216, 232, 216, 0.5);
   line-height: 1.5;
 }
@@ -397,16 +397,16 @@ onMounted(() => {
 .rrp-card-meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 
 .rrp-meta-item {
-  padding: 2px 8px;
-  font-size: 10px;
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  font-size: var(--hf-f-micro);
   color: rgba(216, 232, 216, 0.5);
   background: rgba(216, 232, 216, 0.04);
   border: 1px solid rgba(216, 232, 216, 0.06);
-  border-radius: 4px;
+  border-radius: var(--hf-r-xs);
 }
 
 .rrp-card-actions {
@@ -418,7 +418,7 @@ onMounted(() => {
   padding: 0;
   background: none;
   border: none;
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   font-family: inherit;
   color: #7ab87a;
   cursor: pointer;
@@ -427,7 +427,7 @@ onMounted(() => {
 }
 
 .rrp-idle {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: rgba(216, 232, 216, 0.3);
 }
 </style>

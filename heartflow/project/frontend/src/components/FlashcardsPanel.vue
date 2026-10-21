@@ -159,43 +159,43 @@ function review(cardId: string, q: Sm2Quality) {
 <style scoped>
 .fc-panel {
   border: 1px solid rgba(139, 155, 122, 0.25);
-  border-radius: 14px;
-  padding: 18px 20px;
+  border-radius: var(--hf-r-lg);
+  padding: var(--hf-s-lg) var(--hf-s-xl);
   background: rgba(20, 24, 20, 0.35);
-  margin-top: 16px;
+  margin-top: var(--hf-s-lg);
 }
 .fc-panel-head {
   display: flex;
   align-items: baseline;
-  gap: 10px;
-  margin-bottom: 14px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-md);
 }
 .fc-panel-title {
-  font-size: 16px;
+  font-size: var(--hf-f-md);
   font-weight: 600;
   color: #e8e4d8;
 }
 .fc-panel-sub {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(232, 228, 216, 0.55);
 }
 .fc-block {
-  margin-bottom: 14px;
-  padding: 12px 14px;
-  border-radius: 10px;
+  margin-bottom: var(--hf-s-md);
+  padding: var(--hf-s-md) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(139, 155, 122, 0.14);
 }
 .fc-block-label {
   display: block;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(232, 228, 216, 0.6);
-  margin-bottom: 10px;
+  margin-bottom: var(--hf-s-sm);
   letter-spacing: 0.05em;
 }
 .fc-stats {
   display: flex;
-  gap: 20px;
+  gap: var(--hf-s-xl);
 }
 .fc-stat {
   display: flex;
@@ -203,39 +203,39 @@ function review(cardId: string, q: Sm2Quality) {
   align-items: center;
 }
 .fc-stat-num {
-  font-size: 22px;
+  font-size: var(--hf-f-xl);
   font-weight: 700;
   color: #c9d6b8;
 }
 .fc-stat-label {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(232, 228, 216, 0.5);
 }
 .fc-easiness {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(232, 228, 216, 0.6);
-  margin-top: 8px;
+  margin-top: var(--hf-s-sm);
 }
 .fc-input {
   width: 100%;
   box-sizing: border-box;
-  padding: 7px 10px;
-  border-radius: 8px;
+  padding: var(--hf-s-sm) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(139, 155, 122, 0.3);
   background: rgba(10, 12, 10, 0.5);
   color: #e8e4d8;
-  font-size: 13px;
-  margin-bottom: 8px;
+  font-size: var(--hf-f-sm);
+  margin-bottom: var(--hf-s-sm);
 }
 .fc-row {
   display: flex;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .fc-btn {
-  padding: 7px 14px;
-  border-radius: 8px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
   border: 1px solid transparent;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   cursor: pointer;
   color: #e8e4d8;
   background: rgba(139, 155, 122, 0.2);
@@ -260,49 +260,49 @@ function review(cardId: string, q: Sm2Quality) {
   background: rgba(107, 159, 196, 0.3);
 }
 .fc-card {
-  padding: 10px 0;
+  padding: var(--hf-s-sm) 0;
   border-bottom: 1px dashed rgba(139, 155, 122, 0.15);
 }
 .fc-card:last-child {
   border-bottom: none;
 }
 .fc-card-front {
-  font-size: 15px;
+  font-size: var(--hf-f-base);
   font-weight: 600;
   color: #e8e4d8;
 }
 .fc-card-back {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: #c9d6b8;
-  margin-top: 4px;
+  margin-top: var(--hf-s-xs);
 }
 .fc-card-hint {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(232, 228, 216, 0.35);
-  margin-top: 4px;
+  margin-top: var(--hf-s-xs);
 }
 .fc-card-actions {
   display: flex;
-  gap: 8px;
-  margin-top: 8px;
+  gap: var(--hf-s-sm);
+  margin-top: var(--hf-s-sm);
 }
 .fc-empty {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: rgba(232, 228, 216, 0.6);
 }
 .fc-decks {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  margin-bottom: 10px;
+  gap: var(--hf-s-xs);
+  margin-bottom: var(--hf-s-sm);
 }
 .fc-deck-chip {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  font-size: 12px;
-  padding: 3px 10px;
-  border-radius: 10px;
+  gap: var(--hf-s-xs);
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-md);
   background: rgba(139, 155, 122, 0.15);
   color: rgba(232, 228, 216, 0.7);
   border: 1px solid transparent;
@@ -319,20 +319,20 @@ function review(cardId: string, q: Sm2Quality) {
   border-color: rgba(139, 155, 122, 0.5);
 }
 .fc-deck-count {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   opacity: 0.6;
 }
 .fc-manage-list {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 .fc-manage-item {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 8px 10px;
-  border-radius: 8px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-sm) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(139, 155, 122, 0.14);
   background: rgba(10, 12, 10, 0.35);
 }
@@ -341,17 +341,17 @@ function review(cardId: string, q: Sm2Quality) {
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--hf-s-xxs);
 }
 .fc-manage-front {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: #e8e4d8;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 .fc-manage-back {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(232, 228, 216, 0.5);
   white-space: nowrap;
   overflow: hidden;
@@ -360,18 +360,18 @@ function review(cardId: string, q: Sm2Quality) {
 .fc-manage-meta {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--hf-s-xs);
   flex-shrink: 0;
 }
 .fc-manage-deck {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: rgba(232, 228, 216, 0.55);
-  padding: 2px 6px;
-  border-radius: 999px;
+  padding: var(--hf-s-xxs) var(--hf-s-xs);
+  border-radius: var(--hf-r-pill);
   background: rgba(139, 155, 122, 0.15);
 }
 .fc-manage-interval {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: rgba(232, 228, 216, 0.4);
 }
 .fc-del-btn {
@@ -385,7 +385,7 @@ function review(cardId: string, q: Sm2Quality) {
   border: none;
   background: transparent;
   color: rgba(232, 228, 216, 0.4);
-  font-size: 15px;
+  font-size: var(--hf-f-base);
   line-height: 1;
   cursor: pointer;
   transition: all 0.15s;

@@ -271,14 +271,14 @@ function formatTimeShort(iso?: string | null): string {
 <style scoped>
 .fragment {
   display: flex;
-  gap: 12px;
-  padding: 8px 0;
+  gap: var(--hf-s-md);
+  padding: var(--hf-s-sm) 0;
   cursor: pointer;
   transition: background 0.2s;
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   margin: 0 -8px;
-  padding-left: 8px;
-  padding-right: 8px;
+  padding-left: var(--hf-s-sm);
+  padding-right: var(--hf-s-sm);
 }
 
 .fragment:hover {
@@ -306,7 +306,7 @@ function formatTimeShort(iso?: string | null): string {
   width: 1px;
   background: rgba(255,255,255,0.06);
   min-height: 100%;
-  margin-top: 4px;
+  margin-top: var(--hf-s-xs);
 }
 
 .fragment:last-child .frag-connector {
@@ -317,7 +317,7 @@ function formatTimeShort(iso?: string | null): string {
 .frag-body {
   flex: 1;
   display: flex;
-  gap: 10px;
+  gap: var(--hf-s-sm);
   align-items: flex-start;
   min-width: 0;
 }
@@ -325,11 +325,11 @@ function formatTimeShort(iso?: string | null): string {
 .frag-icon-wrap {
   width: 28px;
   height: 28px;
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 14px;
+  font-size: var(--hf-icon-micro);
   flex-shrink: 0;
   background: rgba(255,255,255,0.04);
 }
@@ -338,12 +338,12 @@ function formatTimeShort(iso?: string | null): string {
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--hf-s-xxs);
   min-width: 0;
 }
 
 .frag-title {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-weight: 500;
   color: rgba(255,255,255,0.8);
 }
@@ -354,65 +354,65 @@ function formatTimeShort(iso?: string | null): string {
 }
 
 .frag-meta {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-muted, rgba(232, 224, 216, 0.44));
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--hf-s-xs);
   flex-wrap: wrap;
 }
 
 .frag-category {
-  font-size: 10px;
-  padding: 1px 5px;
-  border-radius: 3px;
+  font-size: var(--hf-f-micro);
+  padding: var(--hf-s-xxs) var(--hf-s-xs);
+  border-radius: var(--hf-r-hair);
   background: rgba(160, 124, 140, 0.08);
   color: rgba(160, 124, 140, 0.5);
 }
 
 .frag-tags {
   display: flex;
-  gap: 3px;
+  gap: var(--hf-s-xxs);
 }
 
 .frag-tag {
-  padding: 1px 5px;
-  border-radius: 3px;
+  padding: var(--hf-s-xxs) var(--hf-s-xs);
+  border-radius: var(--hf-r-hair);
   background: rgba(255,255,255,0.06);
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
 }
 
 .frag-excerpt {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(255,255,255,0.4);
   line-height: 1.4;
-  margin-top: 2px;
+  margin-top: var(--hf-s-xxs);
 }
 
 .body-icon { color: #7ab87a; }
 .frag-body-stats { color: rgba(122, 184, 122, 0.75); }
 
 .habit-icon { color: #f59e0b; }
-.frag-difficulty { font-size: 10px; padding: 1px 5px; border-radius: 3px; background: rgba(255,255,255,0.06); }
+.frag-difficulty { font-size: var(--hf-f-micro); padding: var(--hf-s-xxs) var(--hf-s-xs); border-radius: var(--hf-r-hair); background: rgba(255,255,255,0.06); }
 .frag-streak { color: rgba(255,255,255,0.3); }
 
 .movement-icon { color: #5ab8a0; }
-.frag-intensity { font-size: 10px; padding: 1px 5px; border-radius: 3px; background: rgba(255,255,255,0.06); }
+.frag-intensity { font-size: var(--hf-f-micro); padding: var(--hf-s-xxs) var(--hf-s-xs); border-radius: var(--hf-r-hair); background: rgba(255,255,255,0.06); }
 .rest-icon { color: #b5707a; }
 .dialogue-icon { color: #22d3ee; }
 .photo-icon { color: #c49a5a; }
 
 .frag-thumbs {
   display: flex;
-  gap: 4px;
-  margin-top: 4px;
+  gap: var(--hf-s-xs);
+  margin-top: var(--hf-s-xs);
   flex-wrap: wrap;
 }
 .frag-thumb {
   width: 36px;
   height: 36px;
   object-fit: cover;
-  border-radius: 6px;
+  border-radius: var(--hf-r-xs);
   background: rgba(255,255,255,0.04);
   border: 1px solid rgba(255,255,255,0.08);
 }

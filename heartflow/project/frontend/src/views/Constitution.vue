@@ -1076,7 +1076,7 @@ function onThresholdChange(e: Event): void {
 /* ---- 卷轴头部（统一页头组件接管） ---- */
 .constitution-room-header {
   text-align: center;
-  margin-bottom: 48px;
+  margin-bottom: var(--hf-s-5xl);
   position: relative;
   z-index: 1;
 }
@@ -1093,25 +1093,25 @@ function onThresholdChange(e: Event): void {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .constitution-room-header :deep(.rh-subtitle) {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   letter-spacing: 1px;
-  margin: 12px 0 8px;
+  margin: var(--hf-s-md) 0 var(--hf-s-sm);
 }
 
 .header-ornament {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
-  margin-bottom: 16px;
+  gap: var(--hf-s-md);
+  margin-bottom: var(--hf-s-lg);
 }
 
 .header-ornament:last-child {
   margin-bottom: 0;
-  margin-top: 16px;
+  margin-top: var(--hf-s-lg);
 }
 
 .orn-line {
@@ -1127,32 +1127,32 @@ function onThresholdChange(e: Event): void {
 }
 
 .orn-diamond {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: var(--accent);
   opacity: 0.5;
 }
 
 .header-seal {
-  font-size: 36px;
+  font-size: var(--hf-f-5xl);
   color: var(--accent);
   opacity: 0.3;
-  margin-bottom: 12px;
+  margin-bottom: var(--hf-s-md);
   animation: float 5s ease-in-out infinite;
 }
 
 .scroll-title {
-  font-size: 32px;
+  font-size: var(--hf-f-4xl);
   font-weight: 600;
   letter-spacing: 4px;
   color: var(--text-primary);
   font-family: var(--font-heading-zh);
-  margin-bottom: 8px;
+  margin-bottom: var(--hf-s-sm);
 }
 
 .scroll-version {
-  font-size: 12px;
-  padding: 3px 12px;
-  border-radius: 999px;
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xxs) var(--hf-s-md);
+  border-radius: var(--hf-r-pill);
   background: rgba(var(--accent-rgb), 0.1);
   color: var(--accent);
   border: 1px solid rgba(var(--accent-rgb), 0.15);
@@ -1160,19 +1160,19 @@ function onThresholdChange(e: Event): void {
 }
 
 .scroll-subtitle {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   color: var(--text-secondary);
-  margin: 12px 0 8px;
+  margin: var(--hf-s-md) 0 var(--hf-s-sm);
   letter-spacing: 1px;
 }
 
 .scroll-meta {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
 }
 
 .meta-dot {
-  margin: 0 10px;
+  margin: 0 var(--hf-s-sm);
   opacity: 0.3;
 }
 
@@ -1180,12 +1180,12 @@ function onThresholdChange(e: Event): void {
 .parchment-section {
   position: relative;
   z-index: 1;
-  margin-bottom: 56px;
+  margin-bottom: var(--hf-s-5xl);
 }
 
 .parchment-inner {
   position: relative;
-  padding: 40px 36px;
+  padding: var(--hf-s-4xl) var(--hf-s-3xl);
   border-radius: var(--radius-lg);
   background: linear-gradient(
     135deg,
@@ -1217,13 +1217,13 @@ function onThresholdChange(e: Event): void {
   border-color: rgba(var(--accent-rgb), 0.2);
   border-style: solid;
 }
-.parchment-corner.tl { top: 8px; left: 8px; border-width: 1px 0 0 1px; border-radius: 4px 0 0 0; }
-.parchment-corner.tr { top: 8px; right: 8px; border-width: 1px 1px 0 0; border-radius: 0 4px 0 0; }
-.parchment-corner.bl { bottom: 8px; left: 8px; border-width: 0 0 1px 1px; border-radius: 0 0 0 4px; }
-.parchment-corner.br { bottom: 8px; right: 8px; border-width: 0 1px 1px 0; border-radius: 0 0 4px 0; }
+.parchment-corner.tl { top: 8px; left: 8px; border-width: 1px 0 0 1px; border-radius: var(--hf-r-xs) 0 0 0; }
+.parchment-corner.tr { top: 8px; right: 8px; border-width: 1px 1px 0 0; border-radius: 0 var(--hf-r-xs) 0 0; }
+.parchment-corner.bl { bottom: 8px; left: 8px; border-width: 0 0 1px 1px; border-radius: 0 0 0 var(--hf-r-xs); }
+.parchment-corner.br { bottom: 8px; right: 8px; border-width: 0 1px 1px 0; border-radius: 0 0 var(--hf-r-xs) 0; }
 
 .parchment-text {
-  font-size: 15px;
+  font-size: var(--hf-f-base);
   line-height: 2;
   color: var(--text-secondary);
   text-align: center;
@@ -1237,8 +1237,8 @@ function onThresholdChange(e: Event): void {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
-  margin-top: 20px;
+  gap: var(--hf-s-md);
+  margin-top: var(--hf-s-xl);
   position: relative;
   z-index: 1;
 }
@@ -1256,7 +1256,7 @@ function onThresholdChange(e: Event): void {
 }
 
 .sigil-mark {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--accent);
   opacity: 0.4;
 }
@@ -1265,21 +1265,21 @@ function onThresholdChange(e: Event): void {
 .section-header {
   display: flex;
   align-items: flex-start;
-  gap: 14px;
-  margin-bottom: 24px;
+  gap: var(--hf-s-md);
+  margin-bottom: var(--hf-s-2xl);
   position: relative;
   z-index: 1;
 }
 
 .section-header-icon {
-  font-size: 20px;
+  font-size: var(--hf-icon-md);
   color: var(--accent);
   opacity: 0.5;
-  margin-top: 2px;
+  margin-top: var(--hf-s-xxs);
 }
 
 .section-title {
-  font-size: 20px;
+  font-size: var(--hf-f-xl);
   font-weight: 600;
   color: var(--text-primary);
   font-family: var(--font-heading-zh);
@@ -1287,22 +1287,22 @@ function onThresholdChange(e: Event): void {
 }
 
 .section-subtitle {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
   display: block;
-  margin-top: 4px;
+  margin-top: var(--hf-s-xs);
 }
 
 .section-header-actions {
   display: flex;
-  gap: 6px;
+  gap: var(--hf-s-xs);
   align-items: center;
   margin-left: auto;
 }
 
 /* ---- 核心条款 · 基石四柱 ---- */
 .core-section {
-  margin-bottom: 56px;
+  margin-bottom: var(--hf-s-5xl);
   position: relative;
   z-index: 1;
 }
@@ -1310,12 +1310,12 @@ function onThresholdChange(e: Event): void {
 .pillars-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 20px;
+  gap: var(--hf-s-xl);
 }
 
 .pillar-card {
   position: relative;
-  padding: 28px 24px 24px;
+  padding: var(--hf-s-2xl) var(--hf-s-2xl) var(--hf-s-2xl);
   border-radius: var(--radius-lg);
   background: linear-gradient(
     160deg,
@@ -1379,17 +1379,17 @@ function onThresholdChange(e: Event): void {
 }
 
 .pillar-number {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--accent);
   opacity: 0.5;
   letter-spacing: 2px;
-  margin-bottom: 12px;
+  margin-bottom: var(--hf-s-md);
   font-family: var(--font-heading-zh);
 }
 
 .pillar-icon {
-  font-size: 32px;
-  margin-bottom: 14px;
+  font-size: var(--hf-icon-2xl);
+  margin-bottom: var(--hf-s-md);
   opacity: 0.7;
 }
 
@@ -1399,15 +1399,15 @@ function onThresholdChange(e: Event): void {
 }
 
 .pillar-title {
-  font-size: 18px;
+  font-size: var(--hf-f-lg);
   font-weight: 600;
   color: var(--accent);
-  margin-bottom: 8px;
+  margin-bottom: var(--hf-s-sm);
   font-family: var(--font-heading-zh);
 }
 
 .pillar-desc {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   line-height: 1.7;
   color: var(--text-secondary);
 }
@@ -1418,10 +1418,10 @@ function onThresholdChange(e: Event): void {
   right: 12px;
   display: flex;
   align-items: center;
-  gap: 4px;
-  font-size: 10px;
-  padding: 3px 10px;
-  border-radius: 4px;
+  gap: var(--hf-s-xs);
+  font-size: var(--hf-f-micro);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-xs);
   background: rgba(var(--accent-rgb), 0.08);
   color: var(--accent);
   letter-spacing: 1px;
@@ -1429,7 +1429,7 @@ function onThresholdChange(e: Event): void {
 }
 
 .seal-icon {
-  font-size: 9px;
+  font-size: var(--hf-f-micro);
 }
 
 .pillar-base {
@@ -1448,7 +1448,7 @@ function onThresholdChange(e: Event): void {
 
 /* ---- 可变规则区 ---- */
 .mutable-section {
-  margin-bottom: 48px;
+  margin-bottom: var(--hf-s-5xl);
   position: relative;
   z-index: 1;
 }
@@ -1460,9 +1460,9 @@ function onThresholdChange(e: Event): void {
 /* ---- 搜索与过滤 ---- */
 .filter-bar {
   display: flex;
-  gap: 12px;
+  gap: var(--hf-s-md);
   align-items: center;
-  margin-bottom: 24px;
+  margin-bottom: var(--hf-s-2xl);
   flex-wrap: wrap;
   position: relative;
   z-index: 1;
@@ -1479,19 +1479,19 @@ function onThresholdChange(e: Event): void {
   left: 12px;
   top: 50%;
   transform: translateY(-50%);
-  font-size: 12px;
+  font-size: var(--hf-icon-micro);
   opacity: 0.3;
   pointer-events: none;
 }
 
 .filter-search {
   width: 100%;
-  padding: 10px 12px 10px 34px;
+  padding: var(--hf-s-sm) var(--hf-s-md) var(--hf-s-sm) var(--hf-s-3xl);
   border: 1px solid var(--border-color);
-  border-radius: 10px;
+  border-radius: var(--hf-r-md);
   background: var(--card-bg);
   color: var(--text-primary);
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-family: inherit;
   outline: none;
   transition: border-color var(--transition);
@@ -1508,17 +1508,17 @@ function onThresholdChange(e: Event): void {
 
 .filter-type-group {
   display: flex;
-  gap: 4px;
+  gap: var(--hf-s-xs);
   flex-wrap: wrap;
 }
 
 .filter-chip {
-  padding: 7px 16px;
+  padding: var(--hf-s-sm) var(--hf-s-lg);
   border: 1px solid var(--border-color);
-  border-radius: 999px;
+  border-radius: var(--hf-r-pill);
   background: transparent;
   color: var(--text-secondary);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
   transition: all var(--transition);
@@ -1539,16 +1539,16 @@ function onThresholdChange(e: Event): void {
 .scroll-list {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .scroll-item {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding: 16px 20px;
-  border-radius: 12px;
+  gap: var(--hf-s-md);
+  padding: var(--hf-s-lg) var(--hf-s-xl);
+  border-radius: var(--hf-r-md);
   background: rgba(var(--bg-card-rgb), 0.3);
   border: 1px solid var(--border-color);
   transition: all var(--transition);
@@ -1568,13 +1568,13 @@ function onThresholdChange(e: Event): void {
 .scroll-item-left {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: var(--hf-s-md);
   flex: 1;
   min-width: 0;
 }
 
 .scroll-item-number {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-weight: 600;
   color: var(--accent);
   white-space: nowrap;
@@ -1583,9 +1583,9 @@ function onThresholdChange(e: Event): void {
 }
 
 .scroll-item-type {
-  font-size: 11px;
-  padding: 3px 10px;
-  border-radius: 999px;
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
   font-weight: 500;
   flex-shrink: 0;
   letter-spacing: 0.5px;
@@ -1614,14 +1614,14 @@ function onThresholdChange(e: Event): void {
 }
 
 .scroll-item-title {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-weight: 500;
   color: var(--text-primary);
-  margin-bottom: 3px;
+  margin-bottom: var(--hf-s-xxs);
 }
 
 .scroll-item-desc {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
   white-space: nowrap;
   overflow: hidden;
@@ -1629,37 +1629,37 @@ function onThresholdChange(e: Event): void {
 }
 
 .badge-official {
-  font-size: 10px;
-  padding: 1px 7px;
-  border-radius: 999px;
+  font-size: var(--hf-f-micro);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
   background: rgba(var(--accent-rgb), 0.1);
   color: var(--accent);
   font-weight: 500;
-  margin-left: 6px;
+  margin-left: var(--hf-s-xs);
   vertical-align: middle;
   border: 1px solid rgba(var(--accent-rgb), 0.15);
 }
 
 .badge-runtime-active {
-  font-size: 10px;
-  padding: 1px 7px;
-  border-radius: 999px;
+  font-size: var(--hf-f-micro);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
   background: rgba(64, 192, 128, 0.14);
   color: #5fd99a;
   font-weight: 500;
-  margin-left: 6px;
+  margin-left: var(--hf-s-xs);
   vertical-align: middle;
   border: 1px solid rgba(64, 192, 128, 0.28);
 }
 
 .badge-runtime-declarative {
-  font-size: 10px;
-  padding: 1px 7px;
-  border-radius: 999px;
+  font-size: var(--hf-f-micro);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
   background: rgba(180, 180, 190, 0.12);
   color: #9a9aa6;
   font-weight: 500;
-  margin-left: 6px;
+  margin-left: var(--hf-s-xs);
   vertical-align: middle;
   border: 1px solid rgba(180, 180, 190, 0.22);
 }
@@ -1667,7 +1667,7 @@ function onThresholdChange(e: Event): void {
 .scroll-item-right {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--hf-s-xs);
   flex-shrink: 0;
 }
 
@@ -1675,10 +1675,10 @@ function onThresholdChange(e: Event): void {
 .tracking-indicator {
   display: flex;
   align-items: center;
-  gap: 3px;
-  font-size: 12px;
-  padding: 4px 10px;
-  border-radius: 999px;
+  gap: var(--hf-s-xxs);
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
   background: rgba(90, 184, 160, 0.06);
   border: 1px solid rgba(90, 184, 160, 0.1);
   color: var(--text-secondary);
@@ -1699,9 +1699,9 @@ function onThresholdChange(e: Event): void {
 }
 
 .tracking-period {
-  margin-left: 2px;
+  margin-left: var(--hf-s-xxs);
   opacity: 0.5;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
 }
 
 .track-btn {
@@ -1711,12 +1711,12 @@ function onThresholdChange(e: Event): void {
   border: 1px solid rgba(90, 184, 160, 0.2);
   background: transparent;
   color: var(--accent-cyan);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-left: 4px;
+  margin-left: var(--hf-s-xs);
   transition: all var(--transition);
   font-family: inherit;
 }
@@ -1728,16 +1728,16 @@ function onThresholdChange(e: Event): void {
 
 /* ---- 按钮样式 ---- */
 .stylus-btn {
-  font-size: 13px;
-  padding: 8px 16px;
+  font-size: var(--hf-f-sm);
+  padding: var(--hf-s-sm) var(--hf-s-lg);
   border: 1px solid var(--border-color);
-  border-radius: 10px;
+  border-radius: var(--hf-r-md);
   cursor: pointer;
   transition: all var(--transition);
   font-family: inherit;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--hf-s-xs);
   background: transparent;
   color: var(--text-secondary);
   text-decoration: none;
@@ -1772,7 +1772,7 @@ function onThresholdChange(e: Event): void {
 }
 
 .stylus-icon {
-  font-size: 16px;
+  font-size: var(--hf-icon-sm);
   font-weight: 300;
 }
 
@@ -1783,8 +1783,8 @@ function onThresholdChange(e: Event): void {
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 8px;
-  font-size: 14px;
+  border-radius: var(--hf-r-sm);
+  font-size: var(--hf-f-base);
   background: transparent;
   color: var(--text-secondary);
   border: 1px solid transparent;
@@ -1806,7 +1806,7 @@ function onThresholdChange(e: Event): void {
 .btn-glow {
   position: absolute;
   inset: -2px;
-  border-radius: 10px;
+  border-radius: var(--hf-r-md);
   border: 1px solid rgba(var(--accent-rgb), 0.15);
   animation: pulse-glow 2s ease-in-out infinite;
 }
@@ -1822,12 +1822,12 @@ function onThresholdChange(e: Event): void {
 
 .drag-handle {
   cursor: grab;
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   color: var(--text-secondary);
   opacity: 0.25;
   user-select: none;
   transition: opacity var(--transition);
-  padding: 2px;
+  padding: var(--hf-s-xxs);
   line-height: 1;
 }
 
@@ -1851,8 +1851,8 @@ function onThresholdChange(e: Event): void {
 .modal-panel {
   background: linear-gradient(160deg, rgba(26, 22, 18, 0.98), rgba(20, 17, 14, 0.98));
   border: 1px solid rgba(var(--accent-rgb), 0.15);
-  border-radius: 18px;
-  padding: 32px;
+  border-radius: var(--hf-r-lg);
+  padding: var(--hf-s-3xl);
   width: 460px;
   max-width: 90vw;
   max-height: 85vh;
@@ -1865,8 +1865,8 @@ function onThresholdChange(e: Event): void {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  margin-bottom: 20px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-xl);
 }
 
 .modal-confirm {
@@ -1874,18 +1874,18 @@ function onThresholdChange(e: Event): void {
 }
 
 .modal-title {
-  font-size: 18px;
+  font-size: var(--hf-f-lg);
   font-weight: 600;
   color: var(--text-primary);
-  margin-bottom: 24px;
+  margin-bottom: var(--hf-s-2xl);
   text-align: center;
   font-family: var(--font-heading-zh);
 }
 
 .confirm-text {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   color: var(--text-secondary);
-  margin-bottom: 24px;
+  margin-bottom: var(--hf-s-2xl);
   line-height: 1.7;
   text-align: center;
 }
@@ -1898,17 +1898,17 @@ function onThresholdChange(e: Event): void {
 .modal-form {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: var(--hf-s-lg);
 }
 
 .form-group {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 
 .form-label {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-weight: 500;
   color: var(--text-secondary);
   letter-spacing: 0.5px;
@@ -1918,10 +1918,10 @@ function onThresholdChange(e: Event): void {
 .form-textarea,
 .form-select {
   font-family: inherit;
-  font-size: 14px;
-  padding: 11px 14px;
+  font-size: var(--hf-f-base);
+  padding: var(--hf-s-md) var(--hf-s-md);
   border: 1px solid rgba(var(--accent-rgb), 0.15);
-  border-radius: 10px;
+  border-radius: var(--hf-r-md);
   background: var(--card-bg);
   color: var(--text-primary);
   outline: none;
@@ -1946,27 +1946,27 @@ function onThresholdChange(e: Event): void {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23d4a574' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 12px center;
-  padding-right: 36px;
+  padding-right: var(--hf-s-3xl);
 }
 
 .form-row {
   display: flex;
-  gap: 12px;
+  gap: var(--hf-s-md);
 }
 
 .flex-1 { flex: 1; }
 
 .type-selector {
   display: flex;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .type-option {
   flex: 1;
-  font-size: 12px;
-  padding: 9px 4px;
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-sm) var(--hf-s-xs);
   border: 1px solid var(--border-color);
-  border-radius: 10px;
+  border-radius: var(--hf-r-md);
   background: transparent;
   color: var(--text-secondary);
   cursor: pointer;
@@ -1987,8 +1987,8 @@ function onThresholdChange(e: Event): void {
 }
 
 .tracking-config {
-  padding: 18px;
-  border-radius: 12px;
+  padding: var(--hf-s-lg);
+  border-radius: var(--hf-r-md);
   background: rgba(90, 184, 160, 0.04);
   border: 1px solid rgba(90, 184, 160, 0.1);
 }
@@ -1996,13 +1996,13 @@ function onThresholdChange(e: Event): void {
 .modal-actions {
   display: flex;
   justify-content: flex-end;
-  gap: 8px;
-  margin-top: 8px;
+  gap: var(--hf-s-sm);
+  margin-top: var(--hf-s-sm);
 }
 
 /* ---- 超级自定义 · 合规覆盖 ---- */
 .override-section {
-  margin-bottom: 48px;
+  margin-bottom: var(--hf-s-5xl);
   position: relative;
   z-index: 1;
 }
@@ -2010,16 +2010,16 @@ function onThresholdChange(e: Event): void {
 .override-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 12px;
+  gap: var(--hf-s-md);
 }
 
 .override-card {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  padding: 18px 20px;
-  border-radius: 12px;
+  gap: var(--hf-s-lg);
+  padding: var(--hf-s-lg) var(--hf-s-xl);
+  border-radius: var(--hf-r-md);
   background: rgba(var(--bg-card-rgb), 0.3);
   border: 1px solid var(--border-color);
   transition: all var(--transition);
@@ -2047,15 +2047,15 @@ function onThresholdChange(e: Event): void {
 
 .override-label {
   display: block;
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-weight: 500;
   color: var(--text-primary);
-  margin-bottom: 4px;
+  margin-bottom: var(--hf-s-xs);
 }
 
 .override-desc {
   display: block;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
   line-height: 1.4;
 }
@@ -2080,7 +2080,7 @@ function onThresholdChange(e: Event): void {
 .toggle-track {
   position: absolute;
   inset: 0;
-  border-radius: 12px;
+  border-radius: var(--hf-r-md);
   background: var(--bg-card);
   border: 1px solid var(--border-color);
   transition: all var(--transition);
@@ -2143,21 +2143,21 @@ function onThresholdChange(e: Event): void {
   }
 
   .scroll-title {
-    font-size: 28px;
+    font-size: var(--hf-f-3xl);
   }
 
   .scroll-item {
-    padding: 14px 16px;
+    padding: var(--hf-s-md) var(--hf-s-lg);
   }
 
   .parchment-inner {
-    padding: 28px 24px;
+    padding: var(--hf-s-2xl) var(--hf-s-2xl);
   }
 }
 
 @media (max-width: 639px) {
   .constitution-page {
-    padding: 0 0 60px;
+    padding: 0 0 var(--hf-s-6xl);
   }
 
   .pillars-grid {
@@ -2165,13 +2165,13 @@ function onThresholdChange(e: Event): void {
   }
 
   .scroll-title {
-    font-size: 26px;
+    font-size: var(--hf-f-2xl);
   }
 
   .scroll-item {
     flex-direction: column;
     align-items: flex-start;
-    gap: 10px;
+    gap: var(--hf-s-sm);
   }
 
   .scroll-item-right {
@@ -2181,7 +2181,7 @@ function onThresholdChange(e: Event): void {
 
   .section-header {
     flex-direction: column;
-    gap: 12px;
+    gap: var(--hf-s-md);
   }
 
   .section-header-actions {
@@ -2193,14 +2193,14 @@ function onThresholdChange(e: Event): void {
   }
 
   .parchment-inner {
-    padding: 28px 20px;
+    padding: var(--hf-s-2xl) var(--hf-s-xl);
   }
 }
 
 /* 480px: 极紧凑 — 窄屏 */
 @media (max-width: 480px) {
   .scroll-title {
-    font-size: 22px;
+    font-size: var(--hf-f-xl);
   }
 
   .pillars-grid {
@@ -2210,8 +2210,8 @@ function onThresholdChange(e: Event): void {
   .scroll-item {
     flex-direction: row;
     align-items: center;
-    gap: 8px;
-    padding: 12px 14px;
+    gap: var(--hf-s-sm);
+    padding: var(--hf-s-md) var(--hf-s-md);
   }
 
   .scroll-item-left {
@@ -2225,13 +2225,13 @@ function onThresholdChange(e: Event): void {
   }
 
   .parchment-inner {
-    padding: 16px;
+    padding: var(--hf-s-lg);
   }
 
   .section-header {
     flex-direction: row;
     align-items: center;
-    gap: 10px;
+    gap: var(--hf-s-sm);
   }
 
   .section-header-actions {
@@ -2241,9 +2241,9 @@ function onThresholdChange(e: Event): void {
 
 /* ---- 宪法效果概览 ---- */
 .constitution-effect-summary {
-  margin-bottom: 20px;
-  padding: 16px 20px;
-  border-radius: 12px;
+  margin-bottom: var(--hf-s-xl);
+  padding: var(--hf-s-lg) var(--hf-s-xl);
+  border-radius: var(--hf-r-md);
   background: rgba(160, 200, 180, 0.06);
   border: 1px solid rgba(160, 200, 180, 0.12);
   transition: all var(--transition);
@@ -2252,13 +2252,13 @@ function onThresholdChange(e: Event): void {
 .effect-summary-header {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 13px;
+  gap: var(--hf-s-sm);
+  font-size: var(--hf-f-sm);
   color: var(--accent-cyan, #5ab8a0);
 }
 
 .effect-summary-icon {
-  font-size: 14px;
+  font-size: var(--hf-icon-micro);
   opacity: 0.7;
 }
 
@@ -2269,19 +2269,19 @@ function onThresholdChange(e: Event): void {
 .effect-summary-detail {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 10px;
-  padding-top: 10px;
+  gap: var(--hf-s-xs);
+  margin-top: var(--hf-s-sm);
+  padding-top: var(--hf-s-sm);
   border-top: 1px solid rgba(160, 200, 180, 0.08);
 }
 
 .effect-summary-item {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  font-size: 11px;
-  padding: 4px 10px;
-  border-radius: 999px;
+  gap: var(--hf-s-xs);
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
   background: rgba(160, 200, 180, 0.08);
   border: 1px solid rgba(160, 200, 180, 0.1);
 }
@@ -2293,22 +2293,22 @@ function onThresholdChange(e: Event): void {
 
 .effect-target-sources {
   color: var(--text-secondary);
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
 }
 
 /* ---- 效果预览 ---- */
 .scroll-item-effects {
-  margin-top: 6px;
+  margin-top: var(--hf-s-xs);
 }
 
 .effect-toggle {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  font-size: 11px;
-  padding: 2px 8px;
+  gap: var(--hf-s-xs);
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
-  border-radius: 6px;
+  border-radius: var(--hf-r-xs);
   background: transparent;
   color: var(--text-secondary);
   cursor: pointer;
@@ -2323,22 +2323,22 @@ function onThresholdChange(e: Event): void {
 }
 
 .effect-toggle-icon {
-  font-size: 8px;
+  font-size: var(--hf-f-micro);
   transition: transform var(--transition);
 }
 
 .effect-toggle-label {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   letter-spacing: 0.3px;
 }
 
 .effect-preview-list {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  margin-top: 6px;
-  padding: 8px 10px;
-  border-radius: 8px;
+  gap: var(--hf-s-xs);
+  margin-top: var(--hf-s-xs);
+  padding: var(--hf-s-sm) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
   background: var(--card-bg);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
 }
@@ -2346,16 +2346,16 @@ function onThresholdChange(e: Event): void {
 .effect-preview-item {
   display: flex;
   align-items: center;
-  gap: 6px;
-  font-size: 11px;
+  gap: var(--hf-s-xs);
+  font-size: var(--hf-f-xs);
   line-height: 1.5;
-  padding: 3px 0;
+  padding: var(--hf-s-xxs) 0;
 }
 
 .effect-preview-badge {
-  font-size: 9px;
-  padding: 1px 6px;
-  border-radius: 4px;
+  font-size: var(--hf-f-micro);
+  padding: var(--hf-s-xxs) var(--hf-s-xs);
+  border-radius: var(--hf-r-xs);
   font-weight: 500;
   flex-shrink: 0;
   letter-spacing: 0.3px;
@@ -2384,7 +2384,7 @@ function onThresholdChange(e: Event): void {
 
 .effect-preview-desc {
   color: var(--text-secondary);
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
 }
 
 /* 效果预览展开/收起动画 */
@@ -2409,26 +2409,26 @@ function onThresholdChange(e: Event): void {
 
 /* ---- C2-EXT · 中性检测词表本地扩展 ---- */
 .neutral-ext-section {
-  margin-top: 40px;
+  margin-top: var(--hf-s-4xl);
 }
 
 .neutral-ext-coverage {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-  margin: 4px 0 22px;
+  gap: var(--hf-s-sm);
+  margin: var(--hf-s-xs) 0 var(--hf-s-xl);
 }
 
 .coverage-pill {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
   background: rgba(var(--accent-rgb), 0.06);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
-  border-radius: 999px;
-  padding: 6px 12px;
+  border-radius: var(--hf-r-pill);
+  padding: var(--hf-s-xs) var(--hf-s-md);
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 
 .coverage-pill--threshold {
@@ -2438,11 +2438,11 @@ function onThresholdChange(e: Event): void {
 .threshold-input {
   width: 46px;
   font-family: inherit;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   text-align: center;
-  padding: 3px 4px;
+  padding: var(--hf-s-xxs) var(--hf-s-xs);
   border: 1px solid rgba(var(--accent-rgb), 0.2);
-  border-radius: 6px;
+  border-radius: var(--hf-r-xs);
   background: var(--card-bg);
   color: var(--text-primary);
   outline: none;
@@ -2454,17 +2454,17 @@ function onThresholdChange(e: Event): void {
 .neutral-ext-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 16px;
+  gap: var(--hf-s-lg);
 }
 
 .neutral-ext-card {
   background: var(--card-bg);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
-  border-radius: 14px;
-  padding: 16px 16px 14px;
+  border-radius: var(--hf-r-lg);
+  padding: var(--hf-s-lg) var(--hf-s-lg) var(--hf-s-md);
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 
 .neutral-ext-card-head {
@@ -2474,21 +2474,21 @@ function onThresholdChange(e: Event): void {
 }
 
 .neutral-ext-card-label {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-weight: 600;
   color: var(--text-primary);
 }
 
 .neutral-ext-card-count {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
   background: rgba(var(--accent-rgb), 0.08);
-  border-radius: 999px;
-  padding: 2px 9px;
+  border-radius: var(--hf-r-pill);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
 }
 
 .neutral-ext-card-hint {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   line-height: 1.5;
   color: var(--text-secondary);
   margin: 0;
@@ -2497,7 +2497,7 @@ function onThresholdChange(e: Event): void {
 .neutral-ext-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--hf-s-xs);
   min-height: 28px;
   align-items: center;
 }
@@ -2507,13 +2507,13 @@ function onThresholdChange(e: Event): void {
 .neutral-tag {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  font-size: 12px;
+  gap: var(--hf-s-xs);
+  font-size: var(--hf-f-xs);
   color: var(--text-primary);
   background: rgba(var(--accent-rgb), 0.1);
   border: 1px solid rgba(var(--accent-rgb), 0.18);
-  border-radius: 8px;
-  padding: 3px 6px 3px 9px;
+  border-radius: var(--hf-r-sm);
+  padding: var(--hf-s-xxs) var(--hf-s-xs) var(--hf-s-xxs) var(--hf-s-sm);
   max-width: 100%;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -2525,10 +2525,10 @@ function onThresholdChange(e: Event): void {
   background: transparent;
   color: var(--text-secondary);
   cursor: pointer;
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   line-height: 1;
-  padding: 0 2px;
-  border-radius: 4px;
+  padding: 0 var(--hf-s-xxs);
+  border-radius: var(--hf-r-xs);
   transition: color var(--transition);
 }
 .neutral-tag-del:hover {
@@ -2537,18 +2537,18 @@ function onThresholdChange(e: Event): void {
 
 .neutral-ext-add {
   display: flex;
-  gap: 8px;
-  margin-top: 2px;
+  gap: var(--hf-s-sm);
+  margin-top: var(--hf-s-xxs);
 }
 
 .neutral-ext-input {
   flex: 1;
   min-width: 0;
   font-family: inherit;
-  font-size: 13px;
-  padding: 8px 10px;
+  font-size: var(--hf-f-sm);
+  padding: var(--hf-s-sm) var(--hf-s-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.15);
-  border-radius: 9px;
+  border-radius: var(--hf-r-sm);
   background: var(--bg-primary);
   color: var(--text-primary);
   outline: none;
@@ -2561,11 +2561,11 @@ function onThresholdChange(e: Event): void {
 .neutral-ext-add-btn {
   flex: none;
   font-family: inherit;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-weight: 500;
-  padding: 8px 14px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
   border: 1px solid rgba(var(--accent-rgb), 0.3);
-  border-radius: 9px;
+  border-radius: var(--hf-r-sm);
   background: rgba(var(--accent-rgb), 0.1);
   color: var(--accent);
   cursor: pointer;

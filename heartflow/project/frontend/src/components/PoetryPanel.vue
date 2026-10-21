@@ -151,126 +151,126 @@ function toggleFav(id: string) {
 .poetry {
   position: relative;
   z-index: 1;
-  margin-bottom: 24px;
-  padding: 18px 20px;
-  border-radius: 14px;
+  margin-bottom: var(--hf-s-2xl);
+  padding: var(--hf-s-lg) var(--hf-s-xl);
+  border-radius: var(--hf-r-lg);
   background: var(--card-bg);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
 }
-.poetry-head { margin-bottom: 14px; }
-.poetry-title { font-size: 13px; letter-spacing: 2px; color: var(--text-high); display: block; }
-.poetry-sub { font-size: 11px; color: var(--text-faint); }
+.poetry-head { margin-bottom: var(--hf-s-md); }
+.poetry-title { font-size: var(--hf-f-sm); letter-spacing: 2px; color: var(--text-high); display: block; }
+.poetry-sub { font-size: var(--hf-f-xs); color: var(--text-faint); }
 
 /* ---- 诗词卡片 ---- */
 .poetry-card {
-  margin-bottom: 12px;
-  padding: 16px 18px;
-  border-radius: 12px;
+  margin-bottom: var(--hf-s-md);
+  padding: var(--hf-s-lg) var(--hf-s-lg);
+  border-radius: var(--hf-r-md);
   background: rgba(0, 0, 0, 0.18);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
 }
-.poetry-card-head { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 12px; }
+.poetry-card-head { display: flex; align-items: flex-start; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-md); }
 .poetry-card-meta { flex: 1; min-width: 0; }
 .poetry-card-tag {
   display: inline-block;
-  margin-bottom: 6px;
-  padding: 2px 8px;
-  border-radius: 999px;
+  margin-bottom: var(--hf-s-xs);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
   background: rgba(var(--accent-rgb), 0.14);
   color: var(--accent);
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
 }
-.poetry-card-title { display: block; font-size: 20px; color: var(--text-high); margin-bottom: 4px; }
-.poetry-card-author { font-size: 11px; color: var(--text-faint); }
+.poetry-card-title { display: block; font-size: var(--hf-f-xl); color: var(--text-high); margin-bottom: var(--hf-s-xs); }
+.poetry-card-author { font-size: var(--hf-f-xs); color: var(--text-faint); }
 .poetry-fav {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   
   flex-shrink: 0;
-  padding: 4px 10px;
-  border-radius: 999px;
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
   border: 1px solid rgba(var(--accent-rgb), 0.25);
   background: transparent;
   color: var(--text-dim);
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
 
-  min-height: 26px;
+  min-height: var(--hf-ctrl-mini);
 }
 .poetry-fav.on { background: rgba(var(--accent-rgb), 0.15); color: var(--accent); border-color: rgba(var(--accent-rgb), 0.4); }
 
-.poetry-lines { margin-bottom: 10px; }
+.poetry-lines { margin-bottom: var(--hf-s-sm); }
 .poetry-line {
-  margin: 0 0 6px;
-  font-size: 15px;
+  margin: 0 0 var(--hf-s-xs);
+  font-size: var(--hf-f-base);
   line-height: 1.9;
   color: rgba(var(--text-primary-rgb), 0.9);
   letter-spacing: 1px;
 }
-.poetry-block { margin-bottom: 8px; }
+.poetry-block { margin-bottom: var(--hf-s-sm); }
 .poetry-block-label {
   display: inline-block;
-  margin-bottom: 3px;
-  font-size: 10px;
+  margin-bottom: var(--hf-s-xxs);
+  font-size: var(--hf-f-micro);
   letter-spacing: 2px;
   color: var(--accent);
 }
-.poetry-block-text { margin: 0; font-size: 12px; line-height: 1.8; color: var(--text-dim); }
+.poetry-block-text { margin: 0; font-size: var(--hf-f-xs); line-height: 1.8; color: var(--text-dim); }
 
 /* ---- 操作 ---- */
-.poetry-actions { display: flex; gap: 8px; margin-bottom: 12px; }
+.poetry-actions { display: flex; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-md); }
 .poetry-btn {
-  padding: 7px 14px;
-  border-radius: 8px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.2);
   background: rgba(var(--accent-rgb), 0.1);
   color: var(--accent);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
 }
 .poetry-btn:hover { background: rgba(var(--accent-rgb), 0.18); }
 
 /* ---- 筛选 ---- */
-.poetry-filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+.poetry-filters { display: flex; gap: var(--hf-s-sm); flex-wrap: wrap; margin-bottom: var(--hf-s-md); }
 .poetry-input {
   flex: 1;
   min-width: 160px;
-  padding: 8px 12px;
-  border-radius: 8px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.15);
   background: rgba(0, 0, 0, 0.2);
   color: rgba(var(--text-primary-rgb), 0.85);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   outline: none;
 }
 .poetry-input:focus { border-color: rgba(var(--accent-rgb), 0.35); }
 .poetry-select {
-  padding: 8px 10px;
-  border-radius: 8px;
+  padding: var(--hf-s-sm) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.15);
   background: rgba(0, 0, 0, 0.2);
   color: rgba(var(--text-primary-rgb), 0.85);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   outline: none;
 }
 
 /* ---- 列表 ---- */
-.poetry-list { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+.poetry-list { display: flex; flex-direction: column; gap: var(--hf-s-xs); margin-bottom: var(--hf-s-md); }
 .poetry-item {
   display: flex;
   align-items: baseline;
-  gap: 10px;
-  padding: 8px 12px;
-  border-radius: 8px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
   border: 1px solid transparent;
   background: rgba(0, 0, 0, 0.15);
   color: rgba(var(--text-primary-rgb), 0.85);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   text-align: left;
   cursor: pointer;
@@ -278,33 +278,33 @@ function toggleFav(id: string) {
 .poetry-item:hover { border-color: rgba(var(--accent-rgb), 0.3); }
 .poetry-item.sel { border-color: var(--accent); background: rgba(var(--accent-rgb), 0.1); }
 .poetry-item-title { flex: 0 0 150px; color: var(--text-high); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.poetry-item-author { flex: 0 0 90px; color: var(--text-faint); font-size: 11px; }
-.poetry-item-tags { flex: 1; min-width: 0; color: var(--text-dim); font-size: 10px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.poetry-empty { margin: 0 0 12px; font-size: 11px; color: var(--text-faint); }
+.poetry-item-author { flex: 0 0 90px; color: var(--text-faint); font-size: var(--hf-f-xs); }
+.poetry-item-tags { flex: 1; min-width: 0; color: var(--text-dim); font-size: var(--hf-f-micro); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.poetry-empty { margin: 0 0 var(--hf-s-md); font-size: var(--hf-f-xs); color: var(--text-faint); }
 
 /* ---- 收藏 ---- */
-.poetry-favs { margin-bottom: 12px; }
-.poetry-subtitle { margin: 0 0 8px; font-size: 12px; color: var(--text-high); font-weight: 500; }
-.poetry-fav-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.poetry-favs { margin-bottom: var(--hf-s-md); }
+.poetry-subtitle { margin: 0 0 var(--hf-s-sm); font-size: var(--hf-f-xs); color: var(--text-high); font-weight: 500; }
+.poetry-fav-chips { display: flex; flex-wrap: wrap; gap: var(--hf-s-xs); }
 .poetry-fav-chip {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   
-  padding: 4px 10px;
-  border-radius: 999px;
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
   border: 1px solid rgba(var(--accent-rgb), 0.2);
   background: rgba(var(--accent-rgb), 0.08);
   color: var(--accent);
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
 
-  min-height: 26px;
+  min-height: var(--hf-ctrl-mini);
 }
 .poetry-fav-chip:hover { background: rgba(var(--accent-rgb), 0.16); }
 
 /* ---- 洞察 ---- */
-.poetry-insights { margin: 10px 0 0; padding-left: 18px; }
-.poetry-insights li { font-size: 11px; color: var(--text-dim); line-height: 1.7; margin-bottom: 3px; }
+.poetry-insights { margin: var(--hf-s-sm) 0 0; padding-left: var(--hf-s-lg); }
+.poetry-insights li { font-size: var(--hf-f-xs); color: var(--text-dim); line-height: 1.7; margin-bottom: var(--hf-s-xxs); }
 </style>

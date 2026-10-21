@@ -250,7 +250,7 @@ function particleStyle(i: number) {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 16px;
+  gap: var(--hf-s-lg);
   z-index: 10;
   user-select: none;
 }
@@ -342,7 +342,7 @@ function particleStyle(i: number) {
 }
 
 .bead-time {
-  font-size: 42px;
+  font-size: var(--hf-f-6xl);
   font-weight: 300;
   letter-spacing: 4px;
   font-variant-numeric: tabular-nums;

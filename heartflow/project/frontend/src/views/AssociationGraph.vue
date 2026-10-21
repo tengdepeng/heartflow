@@ -492,42 +492,42 @@ onMounted(() => { /* 图数据在 setup 已计算；如需实时刷新可在此�
 }
 .ag-overview {
   display: flex;
-  gap: 10px;
-  margin-bottom: 16px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-lg);
 }
 .ag-ov-card {
   flex: 1;
   background: rgba(var(--accent-rgb), 0.04);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
-  border-radius: 12px;
-  padding: 14px 10px;
+  border-radius: var(--hf-r-md);
+  padding: var(--hf-s-md) var(--hf-s-sm);
   text-align: center;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--hf-s-xs);
 }
 .ag-ov-num {
-  font-size: 22px;
+  font-size: var(--hf-f-xl);
   font-weight: 500;
   color: var(--accent);
 }
 .ag-ov-label {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   letter-spacing: 1px;
   color: rgba(var(--accent-rgb), 0.4);
 }
 .ag-boundary-note {
   display: flex;
-  gap: 8px;
+  gap: var(--hf-s-sm);
   align-items: flex-start;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   line-height: 1.6;
   color: rgba(var(--accent-rgb), 0.6);
   background: rgba(var(--accent-rgb), 0.05);
   border: 1px dashed rgba(var(--accent-rgb), 0.2);
-  border-radius: 10px;
-  padding: 10px 12px;
-  margin-bottom: 18px;
+  border-radius: var(--hf-r-md);
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  margin-bottom: var(--hf-s-lg);
 }
 .ag-boundary-note b {
   color: var(--accent);
@@ -541,38 +541,38 @@ onMounted(() => { /* 图数据在 setup 已计算；如需实时刷新可在此�
 .ag-controls {
   display: flex;
   flex-wrap: wrap;
-  gap: 14px;
+  gap: var(--hf-s-md);
   justify-content: space-between;
   align-items: flex-end;
-  margin-bottom: 12px;
+  margin-bottom: var(--hf-s-md);
 }
 .ag-legend {
   display: flex;
   flex-wrap: wrap;
-  gap: 20px;
-  font-size: 12px;
+  gap: var(--hf-s-xl);
+  font-size: var(--hf-f-xs);
 }
 .ag-legend-group {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: var(--hf-s-sm);
   align-items: center;
 }
 .ag-legend-title {
   color: rgba(var(--accent-rgb), 0.45);
-  margin-right: 2px;
+  margin-right: var(--hf-s-xxs);
 }
 .ag-legend-item {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: var(--hf-s-xs);
   color: rgba(var(--text-primary), 0.8);
 }
 .ag-legend-line {
   display: inline-block;
   width: 16px;
   height: 3px;
-  border-radius: 2px;
+  border-radius: var(--hf-r-hair);
 }
 .ag-legend-dot {
   display: inline-block;
@@ -583,37 +583,37 @@ onMounted(() => { /* 图数据在 setup 已计算；如需实时刷新可在此�
 .ag-filters {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: var(--hf-s-md);
   align-items: center;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--text-primary), 0.8);
 }
 .ag-filter {
   display: inline-flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--hf-s-xs);
 }
 .ag-select {
-  padding: 5px 8px;
-  border-radius: 7px;
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
   background: rgba(var(--accent-rgb), 0.05);
   border: 1px solid rgba(var(--accent-rgb), 0.15);
   color: var(--text-primary);
   font-family: inherit;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
 }
 .ag-range {
   width: 120px;
   accent-color: var(--accent);
 }
 .ag-reset-zoom {
-  padding: 6px 12px;
-  border-radius: 7px;
+  padding: var(--hf-s-xs) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.15);
   background: transparent;
   color: rgba(var(--accent-rgb), 0.6);
   font-family: inherit;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   cursor: pointer;
 }
 .ag-reset-zoom:hover {
@@ -621,7 +621,7 @@ onMounted(() => { /* 图数据在 setup 已计算；如需实时刷新可在此�
 }
 .ag-canvas-wrap {
   position: relative;
-  border-radius: 16px;
+  border-radius: var(--hf-r-lg);
   background: rgba(var(--accent-rgb), 0.03);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   overflow: hidden;
@@ -641,7 +641,7 @@ onMounted(() => { /* 图数据在 setup 已计算；如需实时刷新可在此�
   position: absolute;
   bottom: 10px;
   left: 12px;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.5);
   pointer-events: none;
 }
@@ -652,7 +652,7 @@ onMounted(() => { /* 图数据在 setup 已计算；如需实时刷新可在此�
   cursor: grabbing;
 }
 .ag-node-label {
-  font-size: 9px;
+  font-size: var(--hf-f-micro);
   fill: rgba(var(--text-primary), 0.72);
   pointer-events: none;
 }
@@ -674,8 +674,8 @@ onMounted(() => { /* 图数据在 setup 已计算；如需实时刷新可在此�
   overflow-y: auto;
   background: var(--bg-surface-alt, #0f0c09));
   border: 1px solid rgba(var(--accent-rgb), 0.18);
-  border-radius: 12px;
-  padding: 14px 16px;
+  border-radius: var(--hf-r-md);
+  padding: var(--hf-s-md) var(--hf-s-lg);
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
 }
 .ag-detail-close {
@@ -685,43 +685,43 @@ onMounted(() => { /* 图数据在 setup 已计算；如需实时刷新可在此�
   border: none;
   background: transparent;
   color: rgba(var(--accent-rgb), 0.5);
-  font-size: 16px;
+  font-size: var(--hf-f-md);
   cursor: pointer;
 }
 .ag-detail-title {
-  margin: 0 0 4px;
-  font-size: 15px;
+  margin: 0 0 var(--hf-s-xs);
+  font-size: var(--hf-f-base);
   font-weight: 600;
 }
 .ag-detail-domain {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
 }
 .ag-detail-raw {
-  margin-top: 12px;
+  margin-top: var(--hf-s-md);
   border-top: 1px solid rgba(var(--accent-rgb), 0.1);
-  padding-top: 10px;
+  padding-top: var(--hf-s-sm);
 }
 .ag-raw-list {
-  margin: 6px 0 0;
+  margin: var(--hf-s-xs) 0 0;
   display: grid;
   grid-template-columns: auto 1fr;
-  gap: 4px 8px;
+  gap: var(--hf-s-xs) var(--hf-s-sm);
 }
 .ag-raw-list dt {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.45);
   white-space: nowrap;
 }
 .ag-raw-list dd {
   margin: 0;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   line-height: 1.5;
   color: rgba(var(--text-primary), 0.82);
   word-break: break-word;
 }
 .ag-detail-sub {
-  margin: 12px 0 6px;
-  font-size: 11px;
+  margin: var(--hf-s-md) 0 var(--hf-s-xs);
+  font-size: var(--hf-f-xs);
   letter-spacing: 1px;
   color: rgba(var(--accent-rgb), 0.45);
 }
@@ -731,34 +731,34 @@ onMounted(() => { /* 图数据在 setup 已计算；如需实时刷新可在此�
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .ag-detail-links li {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--hf-s-xxs);
 }
 .ag-detail-link-type {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   font-weight: 600;
 }
 .ag-detail-link-reason {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   line-height: 1.5;
   color: rgba(var(--text-primary), 0.7);
 }
 /* 已迁共享 EmptyState */
 .ag-back-row {
-  margin-top: 24px;
+  margin-top: var(--hf-s-2xl);
 }
 .ag-back-btn {
-  padding: 8px 16px;
-  border-radius: 8px;
+  padding: var(--hf-s-sm) var(--hf-s-lg);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.15);
   background: transparent;
   color: rgba(var(--accent-rgb), 0.6);
   font-family: inherit;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   cursor: pointer;
 }
 .ag-back-btn:hover {
@@ -774,7 +774,7 @@ onMounted(() => { /* 图数据在 setup 已计算；如需实时刷新可在此�
 }
 
 @media (max-width: 639px) {
-  .ag { padding: 0 0 56px; }
+  .ag { padding: 0 0 var(--hf-s-5xl); }
   .ag-detail { width: 200px; }
   .ag-controls { flex-direction: column; align-items: flex-start; }
 }

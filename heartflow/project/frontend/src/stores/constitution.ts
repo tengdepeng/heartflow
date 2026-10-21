@@ -617,7 +617,7 @@ export const useConstitutionStore = defineStore('constitution', () => {
   function loadConstitution(): Constitution {
     const stored = storage.getConstitution()
     if (stored) {
-      // 确保 immutableRules 始终是核心 4 条（覆盖旧数据）
+      // 确保 immutableRules 始终是核心 2 条（覆盖旧数据）
       stored.immutableRules = [...CORE_IMMUTABLE_RULES]
       // 旧数据可能缺少 preamble
       if (!stored.preamble) {

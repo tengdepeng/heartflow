@@ -938,7 +938,7 @@ onBeforeUnmount(() => {
 .ird-panel {
   display: flex;
   flex-direction: column;
-  border-radius: 12px;
+  border-radius: var(--hf-r-md);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
   background: var(--ird-bg, #f7f5ef);
   color: var(--ird-text, #2f2a24);
@@ -959,8 +959,8 @@ onBeforeUnmount(() => {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  padding: 10px 14px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-sm) var(--hf-s-md);
   border-bottom: 1px solid color-mix(in srgb, var(--ird-text, #2f2a24) 10%, transparent);
   flex-wrap: nowrap;
 }
@@ -968,13 +968,13 @@ onBeforeUnmount(() => {
 .ird-bar-title {
   display: flex;
   align-items: baseline;
-  gap: 10px;
+  gap: var(--hf-s-sm);
   min-width: 0;
   flex: 1 1 auto;
 }
 
 .ird-title {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-weight: 500;
   color: var(--ird-text, #2f2a24);
   overflow: hidden;
@@ -985,7 +985,7 @@ onBeforeUnmount(() => {
 }
 
 .ird-clock {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.5px;
   color: var(--ird-muted, #8a8375);
@@ -993,7 +993,7 @@ onBeforeUnmount(() => {
 }
 
 .ird-remain {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--ird-muted, #8a8375);
   white-space: nowrap;
 }
@@ -1001,12 +1001,12 @@ onBeforeUnmount(() => {
 .ird-bar-tools {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--hf-s-sm);
   flex: 0 0 auto;
 }
 
 .ird-battery {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   font-variant-numeric: tabular-nums;
   color: var(--ird-muted, #8a8375);
   white-space: nowrap;
@@ -1014,18 +1014,18 @@ onBeforeUnmount(() => {
 
 .ird-modes {
   display: flex;
-  border-radius: 8px;
-  padding: 2px;
+  border-radius: var(--hf-r-sm);
+  padding: var(--hf-s-xxs);
   background: color-mix(in srgb, var(--ird-text, #2f2a24) 8%, transparent);
 }
 
 .ird-mode {
-  padding: 4px 12px;
+  padding: var(--hf-s-xs) var(--hf-s-md);
   border: none;
-  border-radius: 6px;
+  border-radius: var(--hf-r-xs);
   background: transparent;
   color: var(--ird-muted, #8a8375);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
   transition: all 0.2s;
@@ -1038,12 +1038,12 @@ onBeforeUnmount(() => {
 }
 
 .ird-icon-btn {
-  padding: 4px 12px;
+  padding: var(--hf-s-xs) var(--hf-s-md);
   border: 1px solid color-mix(in srgb, var(--ird-text, #2f2a24) 16%, transparent);
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   background: transparent;
   color: var(--ird-text, #2f2a24);
-  font-size: 12px;
+  font-size: var(--hf-icon-micro);
   font-family: inherit;
   cursor: pointer;
   transition: all 0.2s;
@@ -1064,15 +1064,15 @@ onBeforeUnmount(() => {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding: 8px 14px;
+  gap: var(--hf-s-md);
+  padding: var(--hf-s-sm) var(--hf-s-md);
   border-bottom: 1px solid color-mix(in srgb, var(--ird-text, #2f2a24) 8%, transparent);
   flex-wrap: wrap;
 }
 
 .ird-themes {
   display: flex;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .ird-theme-swatch {
@@ -1105,23 +1105,23 @@ onBeforeUnmount(() => {
 .ird-steppers {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--hf-s-sm);
   flex-wrap: wrap;
 }
 
 .ird-stepper {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: var(--hf-s-xs);
 }
 
 .ird-step {
-  padding: 3px 9px;
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
   border: 1px solid color-mix(in srgb, var(--ird-text, #2f2a24) 16%, transparent);
-  border-radius: 6px;
+  border-radius: var(--hf-r-xs);
   background: transparent;
   color: var(--ird-text, #2f2a24);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
   transition: all 0.2s;
@@ -1139,18 +1139,18 @@ onBeforeUnmount(() => {
 }
 
 .ird-step-val {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--ird-muted, #8a8375);
   min-width: 34px;
   text-align: center;
 }
 
 .ird-reset {
-  padding: 3px 10px;
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
   border: none;
   background: transparent;
   color: var(--ird-muted, #8a8375);
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
 }
@@ -1162,7 +1162,7 @@ onBeforeUnmount(() => {
 /* ---- 阅读面 ---- */
 .ird-surface {
   position: relative;
-  padding: 22px 20px;
+  padding: var(--hf-s-xl) var(--hf-s-xl);
   max-height: 62vh;
   overflow-y: auto;
   user-select: text;
@@ -1186,27 +1186,27 @@ onBeforeUnmount(() => {
 /* ---- 排版方向切换 ---- */
 .ird-layouts {
   display: flex;
-  border-radius: 8px;
-  padding: 2px;
+  border-radius: var(--hf-r-sm);
+  padding: var(--hf-s-xxs);
   background: color-mix(in srgb, var(--ird-text, #2f2a24) 8%, transparent);
   flex-wrap: wrap;
 }
 .ird-mode.ird-sub {
-  font-size: 11px;
-  padding: 3px 9px;
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
 }
 
 /* ---- 手势自定义面板 ---- */
 .ird-gesture-pop {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  padding: 10px 14px;
+  gap: var(--hf-s-xs);
+  padding: var(--hf-s-sm) var(--hf-s-md);
   border-bottom: 1px solid color-mix(in srgb, var(--ird-text, #2f2a24) 8%, transparent);
   background: color-mix(in srgb, var(--ird-text, #2f2a24) 4%, transparent);
 }
 .ird-gesture-pop-title {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-weight: 600;
   color: var(--ird-text, #2f2a24);
 }
@@ -1214,17 +1214,17 @@ onBeforeUnmount(() => {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: var(--hf-s-md);
 }
 .ird-gesture-label {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--ird-muted, #8a8375);
 }
 .ird-gesture-select {
   font-family: inherit;
-  font-size: 12px;
-  padding: 3px 6px;
-  border-radius: 6px;
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xxs) var(--hf-s-xs);
+  border-radius: var(--hf-r-xs);
   border: 1px solid color-mix(in srgb, var(--ird-text, #2f2a24) 16%, transparent);
   background: transparent;
   color: var(--ird-text, #2f2a24);
@@ -1344,8 +1344,8 @@ onBeforeUnmount(() => {
 
 .ird-paragraph {
   margin: 0 0 1.1em 0;
-  padding: 4px 8px;
-  border-radius: 6px;
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  border-radius: var(--hf-r-xs);
   cursor: pointer;
   transition: background 0.2s;
 }
@@ -1357,7 +1357,7 @@ onBeforeUnmount(() => {
 .ird-paragraph.highlighted {
   background: color-mix(in srgb, var(--ird-mark, #c46a5a) 18%, transparent);
   border-left: 3px solid var(--ird-mark, #c46a5a);
-  padding-left: 5px;
+  padding-left: var(--hf-s-xs);
 }
 
 /* ---- 段落批注（划线 / 想法，INCR-523） ---- */
@@ -1368,19 +1368,19 @@ onBeforeUnmount(() => {
 .ird-annot {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--hf-s-sm);
   margin: -0.6em 0 1.1em;
-  padding-left: 8px;
+  padding-left: var(--hf-s-sm);
   flex-wrap: wrap;
 }
 
 .ird-annot-badge {
-  padding: 2px 9px;
-  border-radius: 999px;
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
   border: 1px dashed color-mix(in srgb, var(--ird-text, #2f2a24) 28%, transparent);
   background: transparent;
   color: var(--ird-muted, #8a8375);
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
   transition: all 0.2s;
@@ -1396,12 +1396,12 @@ onBeforeUnmount(() => {
 /* 边距想法气泡：贴合右侧页边距的第一条想法预览 */
 .ird-thought-bubble {
   max-width: 62%;
-  padding: 3px 11px;
-  border-radius: 12px 12px 12px 3px;
+  padding: var(--hf-s-xxs) var(--hf-s-md);
+  border-radius: var(--hf-r-md) var(--hf-r-md) var(--hf-r-md) var(--hf-r-hair);
   border: 1px solid color-mix(in srgb, var(--ird-accent, #c46a5a) 24%, transparent);
   background: color-mix(in srgb, var(--ird-accent, #c46a5a) 10%, transparent);
   color: var(--ird-text, #2f2a24);
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   text-align: left;
   white-space: nowrap;
@@ -1417,46 +1417,46 @@ onBeforeUnmount(() => {
 
 .ird-annot-pop {
   margin: 0 0 1.2em 8px;
-  padding: 8px 11px;
-  border-radius: 8px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
   border-left: 2px solid var(--ird-accent, #c46a5a);
   background: color-mix(in srgb, var(--ird-accent, #c46a5a) 6%, transparent);
 }
 
 .ird-annot-item + .ird-annot-item {
-  margin-top: 8px;
-  padding-top: 8px;
+  margin-top: var(--hf-s-sm);
+  padding-top: var(--hf-s-sm);
   border-top: 1px dashed color-mix(in srgb, var(--ird-text, #2f2a24) 14%, transparent);
 }
 
 .ird-annot-quote {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   line-height: 1.5;
   opacity: 0.82;
 }
 
 .ird-annot-note {
-  margin-top: 3px;
-  font-size: 12px;
+  margin-top: var(--hf-s-xxs);
+  font-size: var(--hf-f-xs);
   color: var(--ird-accent, #c46a5a);
 }
 
 .ird-empty {
-  padding: 40px 0;
+  padding: var(--hf-s-4xl) 0;
   text-align: center;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: var(--ird-muted, #8a8375);
 }
 
 /* ---- 底部 ---- */
 .ird-footer {
-  padding: 8px 14px 12px;
+  padding: var(--hf-s-sm) var(--hf-s-md) var(--hf-s-md);
   border-top: 1px solid color-mix(in srgb, var(--ird-text, #2f2a24) 10%, transparent);
 }
 
 .ird-progress {
   height: 3px;
-  border-radius: 2px;
+  border-radius: var(--hf-r-hair);
   background: color-mix(in srgb, var(--ird-text, #2f2a24) 12%, transparent);
   overflow: hidden;
 }
@@ -1471,17 +1471,17 @@ onBeforeUnmount(() => {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 16px;
-  margin-top: 8px;
+  gap: var(--hf-s-lg);
+  margin-top: var(--hf-s-sm);
 }
 
 .ird-nav {
-  padding: 5px 16px;
+  padding: var(--hf-s-xs) var(--hf-s-lg);
   border: 1px solid color-mix(in srgb, var(--ird-text, #2f2a24) 16%, transparent);
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   background: transparent;
   color: var(--ird-text, #2f2a24);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
   transition: all 0.2s;
@@ -1498,16 +1498,16 @@ onBeforeUnmount(() => {
 }
 
 .ird-indicator {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--ird-muted, #8a8375);
   min-width: 62px;
   text-align: center;
 }
 
 .ird-hint {
-  margin: 8px 0 0;
+  margin: var(--hf-s-sm) 0 0;
   text-align: center;
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   letter-spacing: 0.3px;
   color: color-mix(in srgb, var(--ird-muted, #8a8375) 78%, transparent);
 }
@@ -1517,20 +1517,20 @@ onBeforeUnmount(() => {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 10px;
-  padding-left: 4px;
+  gap: var(--hf-s-sm);
+  padding-left: var(--hf-s-xs);
 }
 
 .ird-config-label {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--ird-muted, #8a8375);
 }
 
 .ird-config-item {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  font-size: 12px;
+  gap: var(--hf-s-xs);
+  font-size: var(--hf-f-xs);
   color: var(--ird-text, #2f2a24);
   cursor: pointer;
 }
@@ -1547,14 +1547,14 @@ onBeforeUnmount(() => {
 }
 
 .ird-dict-input {
-  margin-top: 8px;
+  margin-top: var(--hf-s-sm);
   width: 100%;
-  padding: 5px 10px;
+  padding: var(--hf-s-xs) var(--hf-s-sm);
   border: 1px solid color-mix(in srgb, var(--ird-text, #2f2a24) 16%, transparent);
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   background: transparent;
   color: var(--ird-text, #2f2a24);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
 }
 
@@ -1569,11 +1569,11 @@ onBeforeUnmount(() => {
 
 @media (max-width: 639px) {
   .ird-surface {
-    padding: 16px 14px;
+    padding: var(--hf-s-lg) var(--hf-s-md);
     max-height: 56vh;
   }
   .ird-settings {
-    gap: 8px;
+    gap: var(--hf-s-sm);
   }
   .ird-step-val {
     min-width: 30px;

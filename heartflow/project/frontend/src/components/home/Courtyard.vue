@@ -541,10 +541,10 @@ onMounted(() => {
   z-index: 1;
   max-width: 640px;
   margin: 0 auto;
-  padding: 48px 24px 100px;
+  padding: var(--hf-s-5xl) var(--hf-s-2xl) 100px;
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  gap: var(--hf-s-2xl);
 }
 
 /* ---- 内部区块入场错位动画 ---- */
@@ -574,8 +574,8 @@ onMounted(() => {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  margin-bottom: 16px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-lg);
 }
 
 .orn-line {
@@ -591,22 +591,22 @@ onMounted(() => {
 }
 
 .orn-leaf {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   color: rgba(216, 232, 200, 0.5);
   letter-spacing: 2px;
 }
 
 .courtyard-title {
-  font-size: 26px;
+  font-size: var(--hf-f-2xl);
   font-weight: 600;
   font-family: var(--font-heading-zh);
   letter-spacing: 3px;
   color: var(--text-primary);
-  margin: 0 0 8px;
+  margin: 0 0 var(--hf-s-sm);
 }
 
 .courtyard-subtitle {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: var(--text-low);
   margin: 0;
   letter-spacing: 1px;
@@ -620,10 +620,10 @@ onMounted(() => {
 .origin-tree-card {
   display: flex;
   align-items: center;
-  gap: 16px;
-  padding: 20px 24px;
+  gap: var(--hf-s-lg);
+  padding: var(--hf-s-xl) var(--hf-s-2xl);
   border: 1px solid rgba(216, 232, 200, 0.1);
-  border-radius: 16px;
+  border-radius: var(--hf-r-lg);
   background: linear-gradient(
     135deg,
     rgba(216, 232, 200, 0.06) 0%,
@@ -679,25 +679,25 @@ onMounted(() => {
 .origin-tree-info {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--hf-s-xs);
   flex: 1;
 }
 
 .origin-tree-label {
-  font-size: 16px;
+  font-size: var(--hf-f-md);
   font-weight: 500;
   color: #d8e8c8;
   letter-spacing: 0.5px;
 }
 
 .origin-tree-desc {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
   letter-spacing: 0.3px;
 }
 
 .origin-tree-counts {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: rgba(var(--text-primary-rgb), 0.3);
   letter-spacing: 0.3px;
 }
@@ -709,7 +709,7 @@ onMounted(() => {
 }
 
 .origin-tree-arrow {
-  font-size: 18px;
+  font-size: var(--hf-f-lg);
   color: rgba(216, 232, 200, 0.3);
   transition: all 0.3s ease;
   flex-shrink: 0;
@@ -724,13 +724,13 @@ onMounted(() => {
 .feature-grid {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: var(--hf-s-lg);
 }
 
 /* ---- 功能卡片 ---- */
 .feature-card {
   padding: 0;
-  border-radius: 16px;
+  border-radius: var(--hf-r-lg);
   background: rgba(255, 255, 255, 0.02);
   border: 1px solid rgba(240, 213, 176, 0.06);
   overflow: hidden;
@@ -745,8 +745,8 @@ onMounted(() => {
 .feature-card-header {
   display: flex;
   align-items: center;
-  gap: 14px;
-  padding: 16px 20px;
+  gap: var(--hf-s-md);
+  padding: var(--hf-s-lg) var(--hf-s-xl);
   cursor: pointer;
   transition: all 0.3s ease;
 }
@@ -762,7 +762,7 @@ onMounted(() => {
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 10px;
+  border-radius: var(--hf-r-md);
   background: rgba(240, 213, 176, 0.06);
   border: 1px solid rgba(240, 213, 176, 0.08);
 }
@@ -775,25 +775,25 @@ onMounted(() => {
 .feature-info {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--hf-s-xxs);
   flex: 1;
 }
 
 .feature-label {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-weight: 500;
   color: var(--amber-100);
   letter-spacing: 0.5px;
 }
 
 .feature-desc {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
   letter-spacing: 0.3px;
 }
 
 .feature-arrow {
-  font-size: 16px;
+  font-size: var(--hf-f-md);
   color: rgba(240, 213, 176, 0.25);
   transition: all 0.3s ease;
   flex-shrink: 0;
@@ -806,10 +806,10 @@ onMounted(() => {
 
 /* ---- 预览区域 ---- */
 .feature-preview {
-  padding: 0 20px 16px;
+  padding: 0 var(--hf-s-xl) var(--hf-s-lg);
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .preview-row {
@@ -819,13 +819,13 @@ onMounted(() => {
 }
 
 .preview-label {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
   letter-spacing: 0.3px;
 }
 
 .preview-value {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-weight: 500;
   color: var(--amber-100);
   font-variant-numeric: tabular-nums;
@@ -838,14 +838,14 @@ onMounted(() => {
 /* 进度条 */
 .preview-bar {
   height: 4px;
-  border-radius: 2px;
+  border-radius: var(--hf-r-hair);
   background: rgba(240, 213, 176, 0.08);
   overflow: hidden;
 }
 
 .preview-bar-fill {
   height: 100%;
-  border-radius: 2px;
+  border-radius: var(--hf-r-hair);
   background: linear-gradient(
     90deg,
     rgba(240, 213, 176, 0.3) 0%,
@@ -855,7 +855,7 @@ onMounted(() => {
 }
 
 .preview-percent {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: rgba(240, 213, 176, 0.35);
   letter-spacing: 0.3px;
   text-align: right;
@@ -864,8 +864,8 @@ onMounted(() => {
 /* 情绪点 */
 .emotion-dots {
   display: flex;
-  gap: 6px;
-  margin-top: 2px;
+  gap: var(--hf-s-xs);
+  margin-top: var(--hf-s-xxs);
 }
 
 .emotion-dot {
@@ -884,28 +884,28 @@ onMounted(() => {
 .compass-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .compass-item {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
-  padding: 10px 4px;
-  border-radius: 10px;
+  gap: var(--hf-s-xs);
+  padding: var(--hf-s-sm) var(--hf-s-xs);
+  border-radius: var(--hf-r-md);
   background: rgba(0, 0, 0, 0.15);
   border: 1px solid rgba(240, 213, 176, 0.04);
 }
 
 .compass-label {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: var(--text-secondary);
   letter-spacing: 0.3px;
 }
 
 .compass-value {
-  font-size: 16px;
+  font-size: var(--hf-f-md);
   font-weight: 500;
   font-variant-numeric: tabular-nums;
 }
@@ -926,22 +926,22 @@ onMounted(() => {
 .navigation-panel {
   display: flex;
   justify-content: center;
-  padding-top: 8px;
+  padding-top: var(--hf-s-sm);
 }
 
 .nav-btn {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 14px 32px;
-  border-radius: 14px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-md) var(--hf-s-3xl);
+  border-radius: var(--hf-r-lg);
   border: 1px solid rgba(240, 213, 176, 0.1);
   background: rgba(0, 0, 0, 0.2);
   color: var(--text-primary);
   cursor: pointer;
   transition: all 0.3s ease;
   font-family: inherit;
-  font-size: 14px;
+  font-size: var(--hf-f-base);
 }
 
 .nav-btn:hover {
@@ -956,12 +956,12 @@ onMounted(() => {
 }
 
 .nav-btn-icon {
-  font-size: 20px;
+  font-size: var(--hf-icon-md);
   line-height: 1;
 }
 
 .nav-btn-label {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: rgba(var(--text-primary-rgb), 0.6);
   letter-spacing: 0.5px;
   transition: color 0.3s ease;
@@ -974,16 +974,16 @@ onMounted(() => {
 /* ---- 响应式 ---- */
 @media (max-width: 639px) {
   .courtyard-content {
-    padding: 32px 16px 80px;
-    gap: 24px;
+    padding: var(--hf-s-3xl) var(--hf-s-lg) 80px;
+    gap: var(--hf-s-2xl);
   }
 
   .courtyard-title {
-    font-size: 22px;
+    font-size: var(--hf-f-xl);
   }
 
   .origin-tree-card {
-    padding: 16px 18px;
+    padding: var(--hf-s-lg) var(--hf-s-lg);
   }
 
   .tree-svg-container {
@@ -992,11 +992,11 @@ onMounted(() => {
   }
 
   .origin-tree-label {
-    font-size: 14px;
+    font-size: var(--hf-f-base);
   }
 
   .feature-card-header {
-    padding: 14px 16px;
+    padding: var(--hf-s-md) var(--hf-s-lg);
   }
 
   .feature-icon-wrapper {
@@ -1010,23 +1010,23 @@ onMounted(() => {
   }
 
   .feature-preview {
-    padding: 0 16px 14px;
+    padding: 0 var(--hf-s-lg) var(--hf-s-md);
   }
 
   .compass-grid {
-    gap: 6px;
+    gap: var(--hf-s-xs);
   }
 
   .compass-item {
-    padding: 8px 2px;
+    padding: var(--hf-s-sm) var(--hf-s-xxs);
   }
 
   .compass-value {
-    font-size: 14px;
+    font-size: var(--hf-f-base);
   }
 
   .nav-btn {
-    padding: 12px 24px;
+    padding: var(--hf-s-md) var(--hf-s-2xl);
   }
 }
 
@@ -1036,7 +1036,7 @@ onMounted(() => {
   }
 
   .header-ornament {
-    gap: 6px;
+    gap: var(--hf-s-xs);
   }
 
   .orn-line {

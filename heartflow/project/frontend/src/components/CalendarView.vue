@@ -271,8 +271,8 @@ function tagStyle(tag: string) {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 16px;
-  margin-bottom: 16px;
+  gap: var(--hf-s-lg);
+  margin-bottom: var(--hf-s-lg);
   flex-shrink: 0;
 }
 
@@ -283,7 +283,7 @@ function tagStyle(tag: string) {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   color: var(--text-secondary);
   background: var(--bg-secondary);
   border: 1px solid var(--border-color);
@@ -298,13 +298,13 @@ function tagStyle(tag: string) {
 }
 
 .month-title {
-  font-size: 18px;
+  font-size: var(--hf-f-lg);
   font-weight: 600;
   cursor: pointer;
   user-select: none;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--hf-s-sm);
   color: var(--text-primary);
   transition: color var(--transition);
 }
@@ -314,9 +314,9 @@ function tagStyle(tag: string) {
 }
 
 .today-badge {
-  font-size: 11px;
-  padding: 2px 8px;
-  border-radius: 10px;
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-md);
   background: rgba(54, 214, 231, 0.15);
   color: var(--accent-cyan);
   font-weight: 500;
@@ -329,7 +329,7 @@ function tagStyle(tag: string) {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 15px;
+  font-size: var(--hf-f-base);
   color: var(--text-secondary);
   background: var(--bg-secondary);
   border: 1px solid var(--border-color);
@@ -349,7 +349,7 @@ function tagStyle(tag: string) {
 }
 
 .prefs-wrap {
-  margin-bottom: 14px;
+  margin-bottom: var(--hf-s-md);
   flex-shrink: 0;
 }
 
@@ -357,15 +357,15 @@ function tagStyle(tag: string) {
 .weekday-header {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
-  gap: 2px;
-  margin-bottom: 4px;
+  gap: var(--hf-s-xxs);
+  margin-bottom: var(--hf-s-xs);
 }
 
 .weekday-cell {
   text-align: center;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
-  padding: 4px 0;
+  padding: var(--hf-s-xs) 0;
   font-weight: 500;
 }
 
@@ -373,7 +373,7 @@ function tagStyle(tag: string) {
 .day-grid {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
-  gap: 2px;
+  gap: var(--hf-s-xxs);
 }
 
 .day-grid.is-compact .day-cell {
@@ -387,12 +387,12 @@ function tagStyle(tag: string) {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 2px;
+  gap: var(--hf-s-xxs);
   border-radius: var(--radius-sm);
   cursor: pointer;
   transition: all var(--transition);
   position: relative;
-  padding: 2px;
+  padding: var(--hf-s-xxs);
   min-height: 44px;
 }
 
@@ -420,7 +420,7 @@ function tagStyle(tag: string) {
 }
 
 .day-number {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-weight: 500;
   color: var(--text-secondary);
   line-height: 1;
@@ -443,7 +443,7 @@ function tagStyle(tag: string) {
 
 .day-bar {
   height: 3px;
-  border-radius: 2px;
+  border-radius: var(--hf-r-hair);
   background: linear-gradient(90deg, var(--accent-cyan), var(--accent-blue));
   min-width: 4px;
   max-width: 100%;
@@ -452,8 +452,8 @@ function tagStyle(tag: string) {
 
 /* ── Day Detail ── */
 .day-detail {
-  margin-top: 12px;
-  padding: 14px;
+  margin-top: var(--hf-s-md);
+  padding: var(--hf-s-md);
   background: var(--bg-secondary);
   border-radius: var(--radius-md);
   border: 1px solid var(--border-color);
@@ -464,20 +464,20 @@ function tagStyle(tag: string) {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 10px;
+  margin-bottom: var(--hf-s-sm);
 }
 
 .day-detail-title {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-weight: 600;
   color: var(--text-primary);
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .day-total {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-weight: 400;
   color: var(--text-secondary);
 }
@@ -489,7 +489,7 @@ function tagStyle(tag: string) {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
   background: transparent;
   border: none;
@@ -505,19 +505,19 @@ function tagStyle(tag: string) {
 .day-record-list {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 
 .day-record-item {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 8px 10px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-sm) var(--hf-s-sm);
   background: var(--bg-card);
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-color);
   flex-wrap: wrap;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
 }
 
 .record-time {
@@ -533,27 +533,27 @@ function tagStyle(tag: string) {
 }
 
 .record-tag {
-  font-size: 11px;
-  padding: 2px 8px;
-  border-radius: 10px;
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-md);
   border: 1px solid;
   font-weight: 500;
 }
 
 .record-note {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
   width: 100%;
-  padding-top: 4px;
+  padding-top: var(--hf-s-xs);
   border-top: 1px solid var(--border-color);
-  margin-top: 2px;
+  margin-top: var(--hf-s-xxs);
 }
 
 .no-records {
   text-align: center;
   color: var(--text-secondary);
-  font-size: 14px;
-  padding: 24px 0;
+  font-size: var(--hf-f-base);
+  padding: var(--hf-s-2xl) 0;
 }
 
 /* ── Transitions ── */

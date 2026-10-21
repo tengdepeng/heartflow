@@ -181,83 +181,83 @@ onMounted(() => {
 .srp {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--hf-s-md);
   width: 100%;
 }
 .srp-head {
   display: flex;
   align-items: baseline;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 .srp-title {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-weight: 600;
   letter-spacing: 1px;
   color: var(--text-high, rgba(232, 224, 216, 0.88));
 }
 .srp-sub {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: rgba(232, 221, 208, 0.4);
 }
 .srp-stats {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .srp-stat {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2px;
-  padding: 10px 4px;
-  border-radius: 10px;
+  gap: var(--hf-s-xxs);
+  padding: var(--hf-s-sm) var(--hf-s-xs);
+  border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.06);
 }
 .srp-stat b {
-  font-size: 18px;
+  font-size: var(--hf-f-lg);
   font-weight: 600;
   color: var(--text-high, rgba(232, 224, 216, 0.88));
 }
 .srp-stat span {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: rgba(232, 221, 208, 0.4);
 }
 .srp-stat--hot b {
   color: #f0c040;
 }
 .srp-block {
-  padding: 14px 16px;
-  border-radius: 12px;
+  padding: var(--hf-s-md) var(--hf-s-lg);
+  border-radius: var(--hf-r-md);
   background: rgba(18, 14, 11, 0.5);
   border: 1px solid rgba(255, 255, 255, 0.07);
 }
 .srp-block-label {
   display: block;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   letter-spacing: 2px;
   color: rgba(232, 221, 208, 0.5);
-  margin-bottom: 10px;
+  margin-bottom: var(--hf-s-sm);
 }
 .srp-block--cta {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
-  padding: 22px 16px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-xl) var(--hf-s-lg);
 }
 .srp-cta-text {
   margin: 0;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(232, 221, 208, 0.55);
 }
 .srp-btn {
-  padding: 8px 16px;
-  border-radius: 8px;
+  padding: var(--hf-s-sm) var(--hf-s-lg);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(240, 192, 64, 0.25);
   background: transparent;
   color: var(--accent, #d4a574);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
   transition: all 0.2s;
@@ -272,10 +272,10 @@ onMounted(() => {
 .srp-btn--ghost {
   border-color: rgba(255, 255, 255, 0.15);
   color: rgba(232, 221, 208, 0.6);
-  padding: 6px 12px;
-  font-size: 11px;
+  padding: var(--hf-s-xs) var(--hf-s-md);
+  font-size: var(--hf-f-xs);
   align-self: flex-start;
-  margin-bottom: 8px;
+  margin-bottom: var(--hf-s-sm);
 }
 .srp-btn--ghost:hover {
   border-color: rgba(240, 192, 64, 0.4);
@@ -285,25 +285,25 @@ onMounted(() => {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
-  padding: 30px 16px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-3xl) var(--hf-s-lg);
   text-align: center;
 }
 .srp-empty span {
-  font-size: 28px;
+  font-size: var(--hf-f-3xl);
 }
 .srp-empty p {
   margin: 0;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(232, 221, 208, 0.45);
 }
 .srp-mastery-bar {
   display: flex;
   height: 8px;
-  border-radius: 999px;
+  border-radius: var(--hf-r-pill);
   overflow: hidden;
   background: rgba(255, 255, 255, 0.06);
-  margin-bottom: 8px;
+  margin-bottom: var(--hf-s-sm);
 }
 .srp-mastery-seg {
   height: 100%;
@@ -320,14 +320,14 @@ onMounted(() => {
 }
 .srp-mastery-legend {
   display: flex;
-  gap: 14px;
+  gap: var(--hf-s-md);
   flex-wrap: wrap;
 }
 .srp-mastery-legend span {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  font-size: 10px;
+  gap: var(--hf-s-xs);
+  font-size: var(--hf-f-micro);
   color: rgba(232, 221, 208, 0.5);
 }
 .srp-dot {
@@ -349,13 +349,13 @@ onMounted(() => {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
+  gap: var(--hf-s-sm);
   width: 100%;
 }
 .srp-card {
   width: 100%;
   min-height: 96px;
-  border-radius: 12px;
+  border-radius: var(--hf-r-md);
   border: 1px solid rgba(240, 192, 64, 0.18);
   background: rgba(0, 0, 0, 0.25);
   cursor: pointer;
@@ -372,8 +372,8 @@ onMounted(() => {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  padding: 16px;
+  gap: var(--hf-s-xs);
+  padding: var(--hf-s-lg);
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
   text-align: center;
@@ -382,38 +382,38 @@ onMounted(() => {
   transform: rotateY(180deg);
 }
 .srp-face-label {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   letter-spacing: 2px;
   color: rgba(240, 192, 64, 0.4);
 }
 .srp-face-title {
   margin: 0;
-  font-size: 15px;
+  font-size: var(--hf-f-base);
   color: var(--text-high, rgba(232, 224, 216, 0.88));
   line-height: 1.5;
   word-break: break-word;
 }
 .srp-face-cat {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: rgba(232, 221, 208, 0.4);
 }
 .srp-face-desc {
   margin: 0;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(232, 221, 208, 0.7);
   line-height: 1.6;
   word-break: break-word;
 }
 .srp-quality-row {
   display: flex;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .srp-quality {
-  padding: 7px 14px;
-  border-radius: 8px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(255, 255, 255, 0.15);
   background: transparent;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
 }
@@ -433,24 +433,24 @@ onMounted(() => {
 }
 .srp-hint {
   margin: 0;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(232, 221, 208, 0.3);
 }
 .srp-progress {
   margin: 0;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(232, 221, 208, 0.4);
 }
 .srp-done {
   margin: 0;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: #8a9a7a;
-  padding: 8px 0;
+  padding: var(--hf-s-sm) 0;
 }
 .srp-nodue {
   margin: 0;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(232, 221, 208, 0.45);
-  padding: 10px 0;
+  padding: var(--hf-s-sm) 0;
 }
 </style>

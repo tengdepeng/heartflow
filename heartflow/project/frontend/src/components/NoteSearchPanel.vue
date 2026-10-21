@@ -100,28 +100,28 @@ function contentHtml(r: SearchResult): string {
 </script>
 
 <style scoped>
-.nsearch-panel { padding: 16px; border-radius: 12px; background: var(--bg-card); border: 1px solid rgba(var(--accent-rgb), 0.08); }
-.nsearch-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
-.nsearch-title { font-size: 14px; letter-spacing: 2px; color: rgba(var(--accent-rgb), 0.75); }
-.nsearch-stats { font-size: 11px; opacity: 0.45; }
+.nsearch-panel { padding: var(--hf-s-lg); border-radius: var(--hf-r-md); background: var(--bg-card); border: 1px solid rgba(var(--accent-rgb), 0.08); }
+.nsearch-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--hf-s-md); }
+.nsearch-title { font-size: var(--hf-f-base); letter-spacing: 2px; color: rgba(var(--accent-rgb), 0.75); }
+.nsearch-stats { font-size: var(--hf-f-xs); opacity: 0.45; }
 
 .nsearch-inputbox { position: relative; }
-.nsearch-input { width: 100%; padding: 9px 30px 9px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.04); color: inherit; font-size: 13px; }
+.nsearch-input { width: 100%; padding: var(--hf-s-sm) var(--hf-s-3xl) var(--hf-s-sm) var(--hf-s-md); border-radius: var(--hf-r-md); border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.04); color: inherit; font-size: var(--hf-f-sm); }
 .nsearch-clear { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); background: none; border: none; color: inherit; opacity: 0.5; cursor: pointer; }
 
-.nsearch-suggest { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-.nsearch-suggestion { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.1); background: transparent; color: inherit; font-size: 12px; cursor: pointer; }
-.nsearch-sug-meta { font-size: 10px; opacity: 0.45; }
+.nsearch-suggest { display: flex; flex-wrap: wrap; gap: var(--hf-s-xs); margin-top: var(--hf-s-sm); }
+.nsearch-suggestion { display: inline-flex; align-items: center; gap: var(--hf-s-xs); padding: var(--hf-s-xs) var(--hf-s-sm); border-radius: var(--hf-r-pill); border: 1px solid rgba(255,255,255,0.1); background: transparent; color: inherit; font-size: var(--hf-f-xs); cursor: pointer; }
+.nsearch-sug-meta { font-size: var(--hf-f-micro); opacity: 0.45; }
 
-.nsearch-results { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
-.nsearch-result { padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.07); background: rgba(255,255,255,0.03); cursor: pointer; }
+.nsearch-results { margin-top: var(--hf-s-md); display: flex; flex-direction: column; gap: var(--hf-s-sm); }
+.nsearch-result { padding: var(--hf-s-sm) var(--hf-s-md); border-radius: var(--hf-r-md); border: 1px solid rgba(255,255,255,0.07); background: rgba(255,255,255,0.03); cursor: pointer; }
 .nsearch-result:hover { background: rgba(var(--accent-rgb), 0.08); }
-.nsearch-result-title { font-size: 13px; color: #e8dcc8; }
-.nsearch-result-title :deep(mark) { background: rgba(240,192,64,0.3); color: inherit; border-radius: 2px; }
-.nsearch-result-snippet { margin-top: 4px; font-size: 12px; opacity: 0.65; line-height: 1.6; }
+.nsearch-result-title { font-size: var(--hf-f-sm); color: #e8dcc8; }
+.nsearch-result-title :deep(mark) { background: rgba(240,192,64,0.3); color: inherit; border-radius: var(--hf-r-hair); }
+.nsearch-result-snippet { margin-top: var(--hf-s-xs); font-size: var(--hf-f-xs); opacity: 0.65; line-height: 1.6; }
 .nsearch-result-snippet :deep(mark) { background: rgba(240,192,64,0.2); color: inherit; }
-.nsearch-result-meta { display: flex; gap: 8px; align-items: center; margin-top: 6px; font-size: 10px; opacity: 0.5; }
+.nsearch-result-meta { display: flex; gap: var(--hf-s-sm); align-items: center; margin-top: var(--hf-s-xs); font-size: var(--hf-f-micro); opacity: 0.5; }
 .nsearch-result-tag { color: rgba(var(--accent-rgb), 0.7); }
-.nsearch-results-count { font-size: 11px; opacity: 0.4; text-align: right; }
-.nsearch-empty { font-size: 12px; opacity: 0.5; margin-top: 12px; }
+.nsearch-results-count { font-size: var(--hf-f-xs); opacity: 0.4; text-align: right; }
+.nsearch-empty { font-size: var(--hf-f-xs); opacity: 0.5; margin-top: var(--hf-s-md); }
 </style>

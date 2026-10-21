@@ -189,73 +189,73 @@ function fmtTime(iso: string) {
   background: var(--bg-card, rgba(42, 36, 30, 0.6));
   border: 1px solid var(--border, rgba(var(--accent-rgb), 0.12));
   border-radius: var(--radius-lg, 16px);
-  padding: 20px;
+  padding: var(--hf-s-xl);
 }
 .sdp-head {
   display: flex;
   align-items: baseline;
-  gap: 10px;
-  margin-bottom: 16px;
-  padding-bottom: 12px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-lg);
+  padding-bottom: var(--hf-s-md);
   border-bottom: 1px solid rgba(var(--accent-rgb), 0.06);
 }
 .sdp-title {
-  font-size: 15px;
+  font-size: var(--hf-f-base);
   font-weight: 500;
   color: rgba(var(--text-primary-rgb), 0.75);
 }
 .sdp-sub {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-low);
 }
 .sdp-stats {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 10px;
-  margin-bottom: 14px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-md);
 }
 .sdp-stat {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
-  padding: 12px 8px;
-  border-radius: 10px;
+  gap: var(--hf-s-xs);
+  padding: var(--hf-s-md) var(--hf-s-sm);
+  border-radius: var(--hf-r-md);
   background: rgba(var(--bg-card-rgb), 0.35);
   border: 1px solid rgba(var(--accent-rgb), 0.06);
 }
 .sdp-stat b {
-  font-size: 18px;
+  font-size: var(--hf-f-lg);
   font-weight: 500;
   color: rgba(var(--text-primary-rgb), 0.8);
 }
 .sdp-stat span {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-low);
 }
 .sdp-score {
-  font-size: 22px !important;
+  font-size: var(--hf-f-xl) !important;
 }
 .sdp-block {
-  margin-bottom: 14px;
-  padding: 14px;
-  border-radius: 12px;
+  margin-bottom: var(--hf-s-md);
+  padding: var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(var(--bg-card-rgb), 0.25);
   border: 1px solid rgba(var(--accent-rgb), 0.06);
 }
 .sdp-block-label {
   display: block;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   letter-spacing: 1px;
   color: rgba(var(--text-primary-rgb), 0.55);
-  margin-bottom: 10px;
+  margin-bottom: var(--hf-s-sm);
 }
 .sdp-dist-row {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin-bottom: 6px;
-  font-size: 12px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-xs);
+  font-size: var(--hf-f-xs);
 }
 .sdp-dist-name {
   flex: 0 0 72px;
@@ -263,14 +263,14 @@ function fmtTime(iso: string) {
 .sdp-dist-bar {
   flex: 1;
   height: 8px;
-  border-radius: 4px;
+  border-radius: var(--hf-r-xs);
   background: rgba(var(--accent-rgb), 0.08);
   overflow: hidden;
 }
 .sdp-dist-bar i {
   display: block;
   height: 100%;
-  border-radius: 4px;
+  border-radius: var(--hf-r-xs);
   transition: width 0.3s ease;
 }
 .sdp-dist-num {
@@ -281,12 +281,12 @@ function fmtTime(iso: string) {
 .sdp-threats {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 .sdp-threat {
-  padding: 4px 10px;
-  border-radius: 999px;
-  font-size: 12px;
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
+  font-size: var(--hf-f-xs);
   background: rgba(231, 76, 60, 0.12);
   color: #e74c3c;
   border: 1px solid rgba(231, 76, 60, 0.25);
@@ -294,25 +294,25 @@ function fmtTime(iso: string) {
 .sdp-create {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .sdp-select,
 .sdp-input {
   width: 100%;
-  padding: 8px 10px;
-  border-radius: 8px;
+  padding: var(--hf-s-sm) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.14);
   background: rgba(var(--bg-card-rgb), 0.4);
   color: rgba(var(--text-primary-rgb), 0.8);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
 }
 .sdp-btn {
-  padding: 8px 14px;
-  border-radius: 8px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.2);
   background: rgba(var(--accent-rgb), 0.08);
   color: rgba(var(--text-primary-rgb), 0.75);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   cursor: pointer;
 }
 .sdp-btn:disabled {
@@ -324,20 +324,20 @@ function fmtTime(iso: string) {
   border-color: rgba(var(--accent-rgb), 0.35);
 }
 .sdp-btn--sm {
-  padding: 5px 10px;
-  font-size: 11px;
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
 }
 .sdp-incident-list {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .sdp-incident {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 10px;
-  border-radius: 10px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-sm);
+  border-radius: var(--hf-r-md);
   background: rgba(var(--bg-card-rgb), 0.35);
   border: 1px solid rgba(var(--accent-rgb), 0.06);
 }
@@ -345,7 +345,7 @@ function fmtTime(iso: string) {
   opacity: 0.55;
 }
 .sdp-incident-icon {
-  font-size: 16px;
+  font-size: var(--hf-icon-sm);
   flex-shrink: 0;
 }
 .sdp-incident-body {
@@ -354,42 +354,42 @@ function fmtTime(iso: string) {
 }
 .sdp-incident-desc {
   display: block;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: rgba(var(--text-primary-rgb), 0.8);
 }
 .sdp-incident-meta {
   display: block;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-low);
-  margin-top: 2px;
+  margin-top: var(--hf-s-xxs);
 }
 .sdp-incident-done {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: #2ecc71;
 }
 .sdp-actions {
-  margin-top: 10px;
+  margin-top: var(--hf-s-sm);
   display: flex;
   justify-content: flex-end;
 }
 .sdp-audit {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .sdp-audit-item {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2px;
-  padding: 10px;
-  border-radius: 8px;
+  gap: var(--hf-s-xxs);
+  padding: var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
   background: rgba(var(--bg-card-rgb), 0.35);
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-low);
 }
 .sdp-audit-item b {
-  font-size: 16px;
+  font-size: var(--hf-f-md);
   color: rgba(var(--text-primary-rgb), 0.8);
 }
 .sdp-audit-item.sdp-ok b { color: #2ecc71; }
@@ -398,18 +398,18 @@ function fmtTime(iso: string) {
 .sdp-top-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 10px;
+  gap: var(--hf-s-xs);
+  margin-top: var(--hf-s-sm);
 }
 .sdp-top-action {
-  padding: 3px 8px;
-  border-radius: 6px;
-  font-size: 11px;
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-xs);
+  font-size: var(--hf-f-xs);
   background: rgba(var(--accent-rgb), 0.08);
   color: rgba(var(--text-primary-rgb), 0.6);
 }
 .sdp-empty {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-low);
 }
 </style>

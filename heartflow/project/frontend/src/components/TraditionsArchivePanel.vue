@@ -178,41 +178,41 @@ function formatDate(iso: string | null | undefined): string {
   z-index: 1;
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  margin-bottom: 24px;
-  padding: 18px 18px 20px;
-  border-radius: 16px;
+  gap: var(--hf-s-md);
+  margin-bottom: var(--hf-s-2xl);
+  padding: var(--hf-s-lg) var(--hf-s-lg) var(--hf-s-xl);
+  border-radius: var(--hf-r-lg);
   background: rgba(196, 160, 96, 0.05);
   border: 1px solid rgba(196, 160, 96, 0.12);
 }
 .trp-head {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--hf-s-xxs);
 }
 .trp-title {
-  font-size: 16px;
+  font-size: var(--hf-f-md);
   font-weight: 500;
   letter-spacing: 2px;
   color: #e8d8b8;
 }
 .trp-sub {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(196, 160, 96, 0.55);
   letter-spacing: 1px;
 }
 .trp-card {
-  padding: 14px;
-  border-radius: 12px;
+  padding: var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: var(--card-bg);
   border: 1px solid rgba(196, 160, 96, 0.1);
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--hf-s-sm);
   flex: 1;
 }
 .trp-card-t {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-weight: 500;
   color: rgba(196, 160, 96, 0.6);
   letter-spacing: 1px;
@@ -220,7 +220,7 @@ function formatDate(iso: string | null | undefined): string {
 .trp-ov-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 @media (max-width: 600px) {
   .trp-ov-grid {
@@ -231,30 +231,30 @@ function formatDate(iso: string | null | undefined): string {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
-  padding: 10px 6px;
-  border-radius: 10px;
+  gap: var(--hf-s-xs);
+  padding: var(--hf-s-sm) var(--hf-s-xs);
+  border-radius: var(--hf-r-md);
   background: rgba(196, 160, 96, 0.06);
 }
 .trp-ov-cell span {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: rgba(232, 221, 208, 0.45);
 }
 .trp-ov-cell b {
-  font-size: 20px;
+  font-size: var(--hf-f-xl);
   font-weight: 600;
   color: #e8d8b8;
   line-height: 1.1;
 }
 .trp-ov-last {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(196, 160, 96, 0.55);
   margin: 0;
 }
 .trp-cols {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 12px;
+  gap: var(--hf-s-md);
 }
 @media (max-width: 700px) {
   .trp-cols {
@@ -264,17 +264,17 @@ function formatDate(iso: string | null | undefined): string {
 .trp-row-list {
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: var(--hf-s-sm);
 }
 .trp-row {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 .trp-row-label {
   width: 70px;
   flex-shrink: 0;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(232, 221, 208, 0.65);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -283,13 +283,13 @@ function formatDate(iso: string | null | undefined): string {
 .trp-row-track {
   flex: 1;
   height: 8px;
-  border-radius: 999px;
+  border-radius: var(--hf-r-pill);
   background: var(--bg-card);
   overflow: hidden;
 }
 .trp-row-fill {
   height: 100%;
-  border-radius: 999px;
+  border-radius: var(--hf-r-pill);
   min-width: 4px;
   background: rgba(196, 160, 96, 0.5);
 }
@@ -297,27 +297,27 @@ function formatDate(iso: string | null | undefined): string {
   width: 74px;
   text-align: right;
   flex-shrink: 0;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(232, 221, 208, 0.4);
 }
 .trp-bucket-row {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .trp-bucket {
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 8px 10px;
-  border-radius: 10px;
+  gap: var(--hf-s-xs);
+  padding: var(--hf-s-sm) var(--hf-s-sm);
+  border-radius: var(--hf-r-md);
   background: rgba(196, 160, 96, 0.06);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
 }
 .trp-bucket-dot {
   width: 8px;
   height: 8px;
-  border-radius: 999px;
+  border-radius: var(--hf-r-pill);
   flex-shrink: 0;
 }
 .trp-bucket-label {
@@ -325,28 +325,28 @@ function formatDate(iso: string | null | undefined): string {
 }
 .trp-bucket b {
   color: #e8d8b8;
-  font-size: 14px;
+  font-size: var(--hf-f-base);
 }
 .trp-bucket-pct {
   margin-left: auto;
   color: rgba(232, 221, 208, 0.35);
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
 }
 .trp-health-main {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 .trp-health-score {
-  font-size: 34px;
+  font-size: var(--hf-f-4xl);
   font-weight: 700;
   color: #e8d8b8;
   line-height: 1;
 }
 .trp-health-label {
-  font-size: 13px;
-  padding: 3px 10px;
-  border-radius: 999px;
+  font-size: var(--hf-f-sm);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
   background: rgba(196, 160, 96, 0.12);
   color: rgba(232, 216, 184, 0.75);
 }
@@ -357,47 +357,47 @@ function formatDate(iso: string | null | undefined): string {
 .trp-health-bars {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 .trp-hbar {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .trp-hbar span {
   width: 32px;
   flex-shrink: 0;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(232, 221, 208, 0.5);
 }
 .trp-hbar-track {
   flex: 1;
   height: 7px;
-  border-radius: 999px;
+  border-radius: var(--hf-r-pill);
   background: var(--bg-card);
   overflow: hidden;
 }
 .trp-hbar-fill {
   height: 100%;
-  border-radius: 999px;
+  border-radius: var(--hf-r-pill);
   background: rgba(196, 160, 96, 0.55);
 }
 .trp-hbar b {
   width: 26px;
   text-align: right;
   flex-shrink: 0;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(232, 221, 208, 0.5);
 }
 .trp-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 .trp-tag {
-  font-size: 12px;
-  padding: 3px 10px;
-  border-radius: 999px;
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
   background: rgba(196, 160, 96, 0.1);
   color: rgba(232, 216, 184, 0.75);
 }
@@ -407,10 +407,10 @@ function formatDate(iso: string | null | undefined): string {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 .trp-insights li {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   line-height: 1.7;
   color: rgba(232, 221, 208, 0.55);
 }

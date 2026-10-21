@@ -246,10 +246,10 @@ function fallbackCopy(text: string) {
   z-index: 1;
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding: 18px 20px;
-  margin-bottom: 18px;
-  border-radius: 14px;
+  gap: var(--hf-s-md);
+  padding: var(--hf-s-lg) var(--hf-s-xl);
+  margin-bottom: var(--hf-s-lg);
+  border-radius: var(--hf-r-lg);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   background: var(--card-bg);
 }
@@ -258,25 +258,25 @@ function fallbackCopy(text: string) {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 12px;
+  gap: var(--hf-s-md);
   flex-wrap: wrap;
 }
 
 .fbk-head-main {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--hf-s-xxs);
 }
 
 .fbk-title {
-  font-size: 16px;
+  font-size: var(--hf-f-md);
   font-weight: 500;
   color: rgba(var(--text-primary-rgb), 0.85);
   letter-spacing: 1px;
 }
 
 .fbk-sub {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.4);
   letter-spacing: 1px;
 }
@@ -284,13 +284,13 @@ function fallbackCopy(text: string) {
 .fbk-tools {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--hf-s-md);
 }
 
 .fbk-year {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .fbk-year-btn {
@@ -300,7 +300,7 @@ function fallbackCopy(text: string) {
   border: 1px solid rgba(var(--accent-rgb), 0.15);
   background: rgba(var(--accent-rgb), 0.05);
   color: var(--accent);
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   line-height: 1;
   cursor: pointer;
 }
@@ -311,7 +311,7 @@ function fallbackCopy(text: string) {
 }
 
 .fbk-year-val {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: var(--accent);
   letter-spacing: 1px;
   min-width: 34px;
@@ -319,12 +319,12 @@ function fallbackCopy(text: string) {
 }
 
 .fbk-mode {
-  padding: 5px 12px;
-  border-radius: 13px;
+  padding: var(--hf-s-xs) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   border: 1px solid rgba(var(--accent-rgb), 0.2);
   background: rgba(var(--accent-rgb), 0.06);
   color: var(--accent);
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   letter-spacing: 0.5px;
   cursor: pointer;
 }
@@ -353,8 +353,8 @@ function fallbackCopy(text: string) {
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding: 22px 20px 30px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-xl) var(--hf-s-xl) var(--hf-s-3xl);
   min-height: 300px;
   border: 1px solid rgba(var(--accent-rgb), 0.1);
   background: linear-gradient(160deg, rgba(var(--bg-card-rgb), 0.9), rgba(var(--bg-card-rgb), 0.6));
@@ -363,18 +363,18 @@ function fallbackCopy(text: string) {
 }
 
 .fbk-stage.dual .fbk-page.side-left {
-  border-radius: 10px 0 0 10px;
+  border-radius: var(--hf-r-md) 0 0 var(--hf-r-md);
   box-shadow: inset -14px 0 22px -18px rgba(0, 0, 0, 0.6);
 }
 
 .fbk-stage.dual .fbk-page.side-right {
-  border-radius: 0 10px 10px 0;
+  border-radius: 0 var(--hf-r-md) var(--hf-r-md) 0;
   border-left: none;
   box-shadow: inset 14px 0 22px -18px rgba(0, 0, 0, 0.6);
 }
 
 .fbk-stage:not(.dual) .fbk-page {
-  border-radius: 10px;
+  border-radius: var(--hf-r-md);
 }
 
 /* 翻页过渡（方向感知） */
@@ -413,7 +413,7 @@ function fallbackCopy(text: string) {
 
 /* 页面内容 */
 .fbk-cover-year {
-  font-size: 46px;
+  font-size: var(--hf-f-7xl);
   font-weight: 600;
   line-height: 1;
   color: rgba(var(--accent-rgb), 0.22);
@@ -422,7 +422,7 @@ function fallbackCopy(text: string) {
 
 .fbk-cover-title {
   margin: 0;
-  font-size: 22px;
+  font-size: var(--hf-f-xl);
   font-weight: 500;
   color: var(--accent);
   letter-spacing: 2px;
@@ -430,21 +430,21 @@ function fallbackCopy(text: string) {
 
 .fbk-cover-sub {
   margin: 0;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
   line-height: 1.7;
 }
 
 .fbk-cover-mark {
   margin-top: auto;
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   letter-spacing: 2px;
   color: rgba(var(--accent-rgb), 0.35);
 }
 
 .fbk-page-title {
   margin: 0;
-  font-size: 15px;
+  font-size: var(--hf-f-base);
   font-weight: 500;
   color: var(--accent);
   letter-spacing: 1px;
@@ -452,21 +452,21 @@ function fallbackCopy(text: string) {
 
 .fbk-page-sub {
   margin: 0;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-low);
   letter-spacing: 0.5px;
 }
 
 .fbk-line {
   margin: 0;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
   line-height: 1.8;
 }
 
 .fbk-line.lead {
-  padding: 10px 12px;
-  border-radius: 8px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
   color: rgba(var(--accent-rgb), 0.85);
   background: rgba(var(--accent-rgb), 0.06);
   border-left: 2px solid rgba(var(--accent-rgb), 0.4);
@@ -475,27 +475,27 @@ function fallbackCopy(text: string) {
 .fbk-chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .fbk-chip {
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  padding: 8px 12px;
-  border-radius: 10px;
+  gap: var(--hf-s-xxs);
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(var(--accent-rgb), 0.06);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
 }
 
 .fbk-chip b {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-weight: 500;
   color: var(--accent);
 }
 
 .fbk-chip i {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   font-style: normal;
   color: var(--text-low);
 }
@@ -503,7 +503,7 @@ function fallbackCopy(text: string) {
 .fbk-photos {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
+  gap: var(--hf-s-sm);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -512,11 +512,11 @@ function fallbackCopy(text: string) {
 .fbk-photo {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--hf-s-xs);
 }
 
 .fbk-photo-cap {
-  font-size: 9px;
+  font-size: var(--hf-f-micro);
   color: var(--text-low);
   text-align: center;
   white-space: nowrap;
@@ -527,25 +527,25 @@ function fallbackCopy(text: string) {
 .fbk-stats {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: var(--hf-s-md);
   margin-top: auto;
-  padding-top: 10px;
+  padding-top: var(--hf-s-sm);
 }
 
 .fbk-stat {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--hf-s-xxs);
 }
 
 .fbk-stat-val {
-  font-size: 16px;
+  font-size: var(--hf-f-md);
   font-weight: 500;
   color: var(--accent);
 }
 
 .fbk-stat-label {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: var(--text-low);
 }
 
@@ -553,7 +553,7 @@ function fallbackCopy(text: string) {
   position: absolute;
   bottom: 8px;
   right: 12px;
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: rgba(var(--accent-rgb), 0.3);
 }
 
@@ -601,16 +601,16 @@ function fallbackCopy(text: string) {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 16px;
+  gap: var(--hf-s-lg);
 }
 
 .fbk-nav {
-  padding: 6px 14px;
-  border-radius: 14px;
+  padding: var(--hf-s-xs) var(--hf-s-md);
+  border-radius: var(--hf-r-lg);
   border: 1px solid rgba(var(--accent-rgb), 0.2);
   background: rgba(var(--accent-rgb), 0.06);
   color: var(--accent);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   cursor: pointer;
 }
 
@@ -620,7 +620,7 @@ function fallbackCopy(text: string) {
 }
 
 .fbk-indicator {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-low);
   letter-spacing: 0.5px;
   min-width: 84px;
@@ -631,7 +631,7 @@ function fallbackCopy(text: string) {
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 
 .fbk-dot {
@@ -653,28 +653,28 @@ function fallbackCopy(text: string) {
 .fbk-foot2 {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 
 .fbk-btn {
-  padding: 6px 16px;
-  border-radius: 14px;
+  padding: var(--hf-s-xs) var(--hf-s-lg);
+  border-radius: var(--hf-r-lg);
   border: 1px solid rgba(var(--accent-rgb), 0.2);
   background: rgba(var(--accent-rgb), 0.08);
   color: var(--accent);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   letter-spacing: 0.5px;
   cursor: pointer;
 }
 
 .fbk-copied {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.6);
 }
 
 .fbk-meta {
   margin-left: auto;
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: var(--text-low);
 }
 
@@ -688,7 +688,7 @@ function fallbackCopy(text: string) {
   }
 
   .fbk-stage.dual .fbk-page.side-right {
-    border-radius: 10px;
+    border-radius: var(--hf-r-md);
     border-left: 1px solid rgba(var(--accent-rgb), 0.1);
     box-shadow: none;
   }

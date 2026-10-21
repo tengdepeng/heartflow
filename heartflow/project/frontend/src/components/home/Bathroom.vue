@@ -344,10 +344,10 @@ onMounted(() => {
   z-index: 1;
   max-width: 640px;
   margin: 0 auto;
-  padding: 48px 24px 100px;
+  padding: var(--hf-s-5xl) var(--hf-s-2xl) 100px;
   display: flex;
   flex-direction: column;
-  gap: 32px;
+  gap: var(--hf-s-3xl);
 }
 
 /* ---- 内部区块入场错位动画 ---- */
@@ -378,8 +378,8 @@ onMounted(() => {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  margin-bottom: 16px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-lg);
 }
 
 .orn-line {
@@ -395,22 +395,22 @@ onMounted(() => {
 }
 
 .orn-wave {
-  font-size: 16px;
+  font-size: var(--hf-f-md);
   color: rgba(200, 232, 240, 0.4);
   letter-spacing: 2px;
 }
 
 .bathroom-title {
-  font-size: 26px;
+  font-size: var(--hf-f-2xl);
   font-weight: 600;
   font-family: var(--font-heading-zh);
   letter-spacing: 3px;
   color: var(--text-disabled);
-  margin: 0 0 8px;
+  margin: 0 0 var(--hf-s-sm);
 }
 
 .bathroom-subtitle {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: rgba(224, 224, 224, 0.52);
   margin: 0;
   letter-spacing: 1px;
@@ -418,10 +418,10 @@ onMounted(() => {
 
 /* ---- 通用面板标题 ---- */
 .panel-title {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-weight: 500;
   color: rgba(224, 224, 224, 0.55);
-  margin: 0 0 14px;
+  margin: 0 0 var(--hf-s-md);
   letter-spacing: 1.5px;
   text-transform: uppercase;
 }
@@ -430,7 +430,7 @@ onMounted(() => {
 .mirror-section {
   display: flex;
   justify-content: center;
-  padding: 20px 0;
+  padding: var(--hf-s-xl) 0;
 }
 
 .mirror {
@@ -443,7 +443,7 @@ onMounted(() => {
 .mirror-frame {
   position: absolute;
   inset: 0;
-  border-radius: 16px;
+  border-radius: var(--hf-r-lg);
   border: 2px solid rgba(200, 232, 240, 0.15);
   background: rgba(0, 0, 0, 0.3);
   box-shadow:
@@ -454,7 +454,7 @@ onMounted(() => {
 .mirror-surface {
   position: absolute;
   inset: 6px;
-  border-radius: 12px;
+  border-radius: var(--hf-r-md);
   overflow: hidden;
   background: linear-gradient(
     135deg,
@@ -519,8 +519,8 @@ onMounted(() => {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  padding: 20px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-xl);
   opacity: 0;
   transition: opacity 0.8s ease;
 }
@@ -532,12 +532,12 @@ onMounted(() => {
 .mirror-notes-inner {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .mirror-note {
   margin: 0;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   line-height: 1.6;
   color: rgba(200, 232, 240, 0.7);
   text-align: center;
@@ -546,16 +546,16 @@ onMounted(() => {
 }
 
 .mirror-notes-hint {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: rgba(200, 232, 240, 0.4);
   letter-spacing: 1px;
-  margin-top: 6px;
+  margin-top: var(--hf-s-xs);
 }
 
 /* ---- 放松记录面板 ---- */
 .relax-panel {
-  padding: 20px;
-  border-radius: 16px;
+  padding: var(--hf-s-xl);
+  border-radius: var(--hf-r-lg);
   background: rgba(255, 255, 255, 0.02);
   border: 1px solid rgba(200, 232, 240, 0.06);
   backdrop-filter: blur(8px);
@@ -564,15 +564,15 @@ onMounted(() => {
 .relax-list {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .relax-item {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 12px 14px;
-  border-radius: 12px;
+  gap: var(--hf-s-md);
+  padding: var(--hf-s-md) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(0, 0, 0, 0.2);
   border: 1px solid rgba(200, 232, 240, 0.04);
   transition: all 0.3s ease;
@@ -584,7 +584,7 @@ onMounted(() => {
 }
 
 .relax-icon {
-  font-size: 22px;
+  font-size: var(--hf-icon-md);
   line-height: 1;
   flex-shrink: 0;
 }
@@ -592,24 +592,24 @@ onMounted(() => {
 .relax-info {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--hf-s-xxs);
   flex: 1;
 }
 
 .relax-type {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: #c8e8f0;
   letter-spacing: 0.3px;
 }
 
 .relax-time {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(224, 224, 224, 0.5);
   letter-spacing: 0.3px;
 }
 
 .relax-duration {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-weight: 500;
   color: rgba(200, 232, 240, 0.5);
   font-variant-numeric: tabular-nums;
@@ -617,9 +617,9 @@ onMounted(() => {
 }
 
 .relax-empty {
-  padding: 24px 0;
+  padding: var(--hf-s-2xl) 0;
   text-align: center;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(224, 224, 224, 0.4);
   letter-spacing: 0.5px;
 }
@@ -632,7 +632,7 @@ onMounted(() => {
   border: 1px solid rgba(200, 232, 240, 0.12);
   background: rgba(0, 0, 0, 0.25);
   color: rgba(200, 232, 240, 0.4);
-  font-size: 15px;
+  font-size: var(--hf-f-base);
   line-height: 1;
   cursor: pointer;
   transition: all 0.25s ease;
@@ -652,27 +652,27 @@ onMounted(() => {
 
 /* 新增放松记录 */
 .relax-add {
-  margin-top: 14px;
-  padding-top: 14px;
+  margin-top: var(--hf-s-md);
+  padding-top: var(--hf-s-md);
   border-top: 1px solid rgba(200, 232, 240, 0.06);
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--hf-s-md);
 }
 
 .relax-add-presets {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .relax-preset {
-  padding: 6px 14px;
-  border-radius: 999px;
+  padding: var(--hf-s-xs) var(--hf-s-md);
+  border-radius: var(--hf-r-pill);
   border: 1px solid rgba(200, 232, 240, 0.1);
   background: rgba(0, 0, 0, 0.2);
   color: rgba(224, 224, 224, 0.5);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   letter-spacing: 0.5px;
   cursor: pointer;
   transition: all 0.25s ease;
@@ -693,29 +693,29 @@ onMounted(() => {
 .relax-add-row {
   display: flex;
   align-items: flex-end;
-  gap: 12px;
+  gap: var(--hf-s-md);
 }
 
 .relax-add-field {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 
 .relax-add-label {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(224, 224, 224, 0.55);
   letter-spacing: 0.5px;
 }
 
 .relax-add-input {
   width: 60px;
-  padding: 6px 8px;
-  border-radius: 8px;
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(200, 232, 240, 0.12);
   background: rgba(0, 0, 0, 0.25);
   color: #c8e8f0;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-family: inherit;
   text-align: center;
   font-variant-numeric: tabular-nums;
@@ -727,18 +727,18 @@ onMounted(() => {
 }
 
 .relax-add-unit {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(224, 224, 224, 0.55);
 }
 
 .relax-add-btn {
   flex: 1;
-  padding: 9px 16px;
-  border-radius: 10px;
+  padding: var(--hf-s-sm) var(--hf-s-lg);
+  border-radius: var(--hf-r-md);
   border: 1px solid rgba(200, 232, 240, 0.15);
   background: rgba(200, 232, 240, 0.06);
   color: #c8e8f0;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   letter-spacing: 0.5px;
   cursor: pointer;
   transition: all 0.25s ease;
@@ -756,9 +756,9 @@ onMounted(() => {
 
 /* ---- 累计放松提示 ---- */
 .relax-total {
-  margin: 14px 0 0;
+  margin: var(--hf-s-md) 0 0;
   text-align: center;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   letter-spacing: 0.5px;
   color: rgba(224, 224, 224, 0.5);
 }
@@ -771,8 +771,8 @@ onMounted(() => {
 
 /* ---- 身体护理习惯追踪 ---- */
 .care-panel {
-  padding: 20px;
-  border-radius: 16px;
+  padding: var(--hf-s-xl);
+  border-radius: var(--hf-r-lg);
   background: rgba(255, 255, 255, 0.02);
   border: 1px solid rgba(200, 232, 240, 0.06);
   backdrop-filter: blur(8px);
@@ -781,17 +781,17 @@ onMounted(() => {
 .care-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
-  margin-bottom: 16px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-lg);
 }
 
 .care-card {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
-  padding: 16px 10px;
-  border-radius: 12px;
+  gap: var(--hf-s-xs);
+  padding: var(--hf-s-lg) var(--hf-s-sm);
+  border-radius: var(--hf-r-md);
   background: rgba(0, 0, 0, 0.2);
   border: 1px solid rgba(200, 232, 240, 0.04);
   cursor: pointer;
@@ -812,12 +812,12 @@ onMounted(() => {
 }
 
 .care-icon {
-  font-size: 22px;
+  font-size: var(--hf-icon-md);
   line-height: 1;
 }
 
 .care-label {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(224, 224, 224, 0.5);
   letter-spacing: 0.3px;
   text-align: center;
@@ -828,7 +828,7 @@ onMounted(() => {
 }
 
 .care-check {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   color: rgba(200, 232, 240, 0.15);
   transition: color 0.3s ease;
 }
@@ -841,20 +841,20 @@ onMounted(() => {
 .care-progress {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--hf-s-md);
 }
 
 .care-progress-track {
   flex: 1;
   height: 4px;
-  border-radius: 2px;
+  border-radius: var(--hf-r-hair);
   background: rgba(200, 232, 240, 0.06);
   overflow: hidden;
 }
 
 .care-progress-fill {
   height: 100%;
-  border-radius: 2px;
+  border-radius: var(--hf-r-hair);
   background: linear-gradient(
     90deg,
     rgba(200, 232, 240, 0.3) 0%,
@@ -864,7 +864,7 @@ onMounted(() => {
 }
 
 .care-progress-text {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(200, 232, 240, 0.55);
   font-variant-numeric: tabular-nums;
   flex-shrink: 0;
@@ -874,15 +874,15 @@ onMounted(() => {
 .navigation-panel {
   display: flex;
   justify-content: center;
-  padding: 8px 0;
+  padding: var(--hf-s-sm) 0;
 }
 
 .nav-btn {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 14px 32px;
-  border-radius: 999px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-md) var(--hf-s-3xl);
+  border-radius: var(--hf-r-pill);
   border: 1px solid rgba(200, 232, 240, 0.1);
   background: rgba(0, 0, 0, 0.2);
   color: var(--text-disabled);
@@ -904,12 +904,12 @@ onMounted(() => {
 }
 
 .nav-btn-icon {
-  font-size: 20px;
+  font-size: var(--hf-icon-md);
   line-height: 1;
 }
 
 .nav-btn-label {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   letter-spacing: 1px;
   color: rgba(224, 224, 224, 0.6);
   transition: color 0.3s ease;
@@ -922,12 +922,12 @@ onMounted(() => {
 /* ---- 响应式 ---- */
 @media (max-width: 639px) {
   .bathroom-content {
-    padding: 32px 16px 80px;
-    gap: 24px;
+    padding: var(--hf-s-3xl) var(--hf-s-lg) 80px;
+    gap: var(--hf-s-2xl);
   }
 
   .bathroom-title {
-    font-size: 22px;
+    font-size: var(--hf-f-xl);
   }
 
   .mirror {
@@ -936,32 +936,32 @@ onMounted(() => {
   }
 
   .mirror-note {
-    font-size: 12px;
+    font-size: var(--hf-f-xs);
   }
 
   .care-grid {
     grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
+    gap: var(--hf-s-sm);
   }
 
   .care-card {
-    padding: 12px 8px;
+    padding: var(--hf-s-md) var(--hf-s-sm);
   }
 
   .care-icon {
-    font-size: 18px;
+    font-size: var(--hf-icon-sm);
   }
 
   .care-label {
-    font-size: 10px;
+    font-size: var(--hf-f-micro);
   }
 
   .relax-item {
-    padding: 10px 12px;
+    padding: var(--hf-s-sm) var(--hf-s-md);
   }
 
   .nav-btn {
-    padding: 12px 24px;
+    padding: var(--hf-s-md) var(--hf-s-2xl);
   }
 }
 

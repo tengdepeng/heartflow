@@ -162,7 +162,7 @@ const timeAgo = computed(() => {
   width: 220px;
   min-height: 60px;
   background: var(--sticky-color);
-  border-radius: 4px 4px 8px 8px;
+  border-radius: var(--hf-r-xs) var(--hf-r-xs) var(--hf-r-sm) var(--hf-r-sm);
   box-shadow:
     0 4px 16px rgba(0, 0, 0, 0.35),
     0 1px 3px rgba(0, 0, 0, 0.2),
@@ -195,8 +195,8 @@ const timeAgo = computed(() => {
 .sticky-header {
   display: flex;
   align-items: center;
-  gap: 4px;
-  padding: 6px 8px;
+  gap: var(--hf-s-xs);
+  padding: var(--hf-s-xs) var(--hf-s-sm);
   cursor: grab;
   border-bottom: 1px solid rgba(0, 0, 0, 0.08);
   background: rgba(0, 0, 0, 0.04);
@@ -211,13 +211,13 @@ const timeAgo = computed(() => {
   width: 12px;
   height: 2px;
   background: rgba(0, 0, 0, 0.15);
-  border-radius: 1px;
+  border-radius: var(--hf-r-hair);
   box-shadow: 0 4px 0 rgba(0, 0, 0, 0.15), 0 8px 0 rgba(0, 0, 0, 0.15);
 }
 
 .sticky-title {
   flex: 1;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-weight: 600;
   color: rgba(0, 0, 0, 0.75);
   overflow: hidden;
@@ -228,7 +228,7 @@ const timeAgo = computed(() => {
 
 .sticky-actions {
   display: flex;
-  gap: 2px;
+  gap: var(--hf-s-xxs);
   opacity: 0;
   transition: opacity 0.2s;
 }
@@ -243,11 +243,11 @@ const timeAgo = computed(() => {
   border: none;
   background: transparent;
   cursor: pointer;
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 3px;
+  border-radius: var(--hf-r-hair);
   color: rgba(0, 0, 0, 0.4);
   transition: background 0.15s, color 0.15s;
   line-height: 1;
@@ -274,13 +274,13 @@ const timeAgo = computed(() => {
 
 /* 内容 */
 .sticky-body {
-  padding: 8px 10px;
+  padding: var(--hf-s-sm) var(--hf-s-sm);
   cursor: pointer;
   min-height: 40px;
 }
 
 .sticky-text {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   line-height: 1.6;
   color: rgba(0, 0, 0, 0.7);
   word-break: break-word;
@@ -297,8 +297,8 @@ const timeAgo = computed(() => {
 
 .sticky-text :deep(code) {
   background: rgba(0, 0, 0, 0.08);
-  padding: 1px 4px;
-  border-radius: 3px;
+  padding: var(--hf-s-xxs) var(--hf-s-xs);
+  border-radius: var(--hf-r-hair);
   font-size: 0.9em;
   font-family: 'JetBrains Mono', 'Fira Code', monospace;
 }
@@ -321,34 +321,34 @@ const timeAgo = computed(() => {
 
 .sticky-text :deep(ul),
 .sticky-text :deep(ol) {
-  padding-left: 16px;
+  padding-left: var(--hf-s-lg);
   margin: 0.2em 0;
 }
 
 .sticky-footer {
   display: flex;
   align-items: center;
-  gap: 6px;
-  margin-top: 6px;
+  gap: var(--hf-s-xs);
+  margin-top: var(--hf-s-xs);
   flex-wrap: wrap;
 }
 
 .sticky-tags {
   display: flex;
-  gap: 3px;
+  gap: var(--hf-s-xxs);
   flex-wrap: wrap;
 }
 
 .sticky-tag {
-  font-size: 9px;
-  padding: 1px 5px;
-  border-radius: 3px;
+  font-size: var(--hf-f-micro);
+  padding: var(--hf-s-xxs) var(--hf-s-xs);
+  border-radius: var(--hf-r-hair);
   background: rgba(0, 0, 0, 0.08);
   color: rgba(0, 0, 0, 0.5);
 }
 
 .sticky-time {
-  font-size: 9px;
+  font-size: var(--hf-f-micro);
   color: rgba(0, 0, 0, 0.35);
   margin-left: auto;
 }

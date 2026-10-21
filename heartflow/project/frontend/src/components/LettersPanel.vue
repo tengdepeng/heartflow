@@ -119,85 +119,85 @@ function bundleRange(b: { messages: { ts: string }[] }): string {
 .lt-panel {
   background: linear-gradient(135deg, rgba(60, 70, 90, 0.35), rgba(40, 48, 64, 0.25));
   border: 1px solid rgba(140, 160, 190, 0.18);
-  border-radius: 14px;
-  padding: 16px;
-  margin: 12px 0;
+  border-radius: var(--hf-r-lg);
+  padding: var(--hf-s-lg);
+  margin: var(--hf-s-md) 0;
 }
 .lt-panel-head {
   display: flex;
   align-items: baseline;
-  gap: 10px;
-  margin-bottom: 12px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-md);
 }
 .lt-panel-title {
-  font-size: 15px;
+  font-size: var(--hf-f-base);
   font-weight: 600;
   color: #dce4f0;
 }
 .lt-panel-sub {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: #8a97ad;
 }
-.lt-block { margin-bottom: 12px; }
+.lt-block { margin-bottom: var(--hf-s-md); }
 .lt-block-label {
   display: block;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: #8a97ad;
-  margin-bottom: 8px;
+  margin-bottom: var(--hf-s-sm);
 }
 .lt-stats {
   display: flex;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .lt-stat {
   flex: 1;
   background: rgba(20, 26, 38, 0.45);
   border: 1px solid rgba(140, 160, 190, 0.12);
-  border-radius: 10px;
-  padding: 10px;
+  border-radius: var(--hf-r-md);
+  padding: var(--hf-s-sm);
   text-align: center;
 }
 .lt-stat-num {
   display: block;
-  font-size: 18px;
+  font-size: var(--hf-f-lg);
   font-weight: 600;
   color: #dce4f0;
 }
 .lt-stat-label {
   display: block;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: #8a97ad;
-  margin-top: 2px;
+  margin-top: var(--hf-s-xxs);
 }
 .lt-range-note {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: #8a97ad;
-  margin: 8px 0 0;
+  margin: var(--hf-s-sm) 0 0;
 }
 .lt-input {
-  padding: 6px 10px;
-  border-radius: 8px;
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(140, 160, 190, 0.2);
   background: rgba(20, 26, 38, 0.6);
   color: #c6d0e0;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
 }
-.lt-name { width: 100%; margin-bottom: 8px; }
+.lt-name { width: 100%; margin-bottom: var(--hf-s-sm); }
 .lt-textarea {
   width: 100%;
   min-height: 72px;
   resize: vertical;
-  margin-bottom: 8px;
+  margin-bottom: var(--hf-s-sm);
   font-family: inherit;
 }
 .lt-search { width: 160px; }
 .lt-btn {
-  padding: 6px 14px;
-  border-radius: 8px;
+  padding: var(--hf-s-xs) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(140, 160, 190, 0.25);
   background: transparent;
   color: #aab6c9;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   cursor: pointer;
 }
 .lt-btn-primary {
@@ -217,42 +217,42 @@ function bundleRange(b: { messages: { ts: string }[] }): string {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 8px;
+  margin-bottom: var(--hf-s-sm);
 }
 .lt-list-head .lt-block-label { margin-bottom: 0; }
 .lt-bundle {
   background: rgba(20, 26, 38, 0.45);
   border: 1px solid rgba(140, 160, 190, 0.12);
-  border-radius: 10px;
-  padding: 10px 12px;
-  margin-bottom: 8px;
+  border-radius: var(--hf-r-md);
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  margin-bottom: var(--hf-s-sm);
 }
 .lt-bundle-head {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 .lt-bundle-name {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-weight: 600;
   color: #9fc4e8;
 }
 .lt-bundle-meta {
   flex: 1;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: #7a879c;
 }
 .lt-messages {
-  margin-top: 8px;
+  margin-top: var(--hf-s-sm);
   border-top: 1px solid rgba(140, 160, 190, 0.1);
-  padding-top: 6px;
+  padding-top: var(--hf-s-xs);
 }
 .lt-msg {
   display: flex;
-  gap: 8px;
-  padding: 4px 0;
-  font-size: 12px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-xs) 0;
+  font-size: var(--hf-f-xs);
 }
 .lt-msg-from {
   color: #9fc4e8;
@@ -264,20 +264,20 @@ function bundleRange(b: { messages: { ts: string }[] }): string {
 }
 .lt-msg-time {
   color: #7a879c;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
 }
 .lt-expand {
-  margin-top: 6px;
+  margin-top: var(--hf-s-xs);
   background: none;
   border: none;
   color: #8a97ad;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   cursor: pointer;
 }
 .lt-expand:hover { color: #aab6c9; }
 .lt-hint {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: #7a879c;
-  margin: 8px 0 0;
+  margin: var(--hf-s-sm) 0 0;
 }
 </style>

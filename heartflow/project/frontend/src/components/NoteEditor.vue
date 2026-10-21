@@ -368,25 +368,25 @@ function chipStyle(tag: string) {
   max-height: 85vh;
   background: #18181f;
   border: 1px solid var(--glass-border-faint);
-  border-radius: 16px;
-  padding: 24px;
+  border-radius: var(--hf-r-lg);
+  padding: var(--hf-s-2xl);
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--hf-s-md);
   overflow-y: auto;
 }
 
 .editor-header {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--hf-s-md);
 }
 
 .title-input {
   flex: 1;
-  font-size: 20px;
+  font-size: var(--hf-f-xl);
   font-weight: 600;
-  padding: 8px 0;
+  padding: var(--hf-s-sm) 0;
   border: none;
   border-bottom: 1px solid var(--glass-border-faint);
   background: transparent;
@@ -407,7 +407,7 @@ function chipStyle(tag: string) {
   background: rgba(255,255,255,0.06);
   color: rgba(255,255,255,0.4);
   cursor: pointer;
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   flex-shrink: 0;
   display: flex;
   align-items: center;
@@ -424,28 +424,28 @@ function chipStyle(tag: string) {
 .tag-section {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--hf-s-xs);
   align-items: center;
 }
 
 .tag-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px;
+  gap: var(--hf-s-xs);
 }
 
 .tag-chip {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  padding: 3px 8px;
-  border-radius: 6px;
-  font-size: 12px;
+  gap: var(--hf-s-xs);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-xs);
+  font-size: var(--hf-f-xs);
   border: 1px solid;
 }
 
 .tag-remove {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   color: inherit;
   opacity: 0.5;
   border: none;
@@ -456,15 +456,15 @@ function chipStyle(tag: string) {
 }
 
 .tag-remove:hover { opacity: 1; }
-.tag-remove:focus-visible { opacity: 1; outline: 2px solid var(--accent, #d4a574); border-radius: 3px; }
+.tag-remove:focus-visible { opacity: 1; outline: 2px solid var(--accent, #d4a574); border-radius: var(--hf-r-hair); }
 
 .tag-input {
-  padding: 4px 8px;
+  padding: var(--hf-s-xs) var(--hf-s-sm);
   border: 1px dashed var(--glass-border-faint);
-  border-radius: 6px;
+  border-radius: var(--hf-r-xs);
   background: transparent;
   color: rgba(255,255,255,0.6);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   outline: none;
   min-width: 100px;
@@ -481,17 +481,17 @@ function chipStyle(tag: string) {
 /* 原子笔记 + 块锚点工具 */
 .editor-tools {
   display: flex;
-  gap: 8px;
+  gap: var(--hf-s-sm);
   flex-wrap: wrap;
 }
 
 .tool-btn {
-  padding: 6px 12px;
-  border-radius: 8px;
+  padding: var(--hf-s-xs) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
   border: 1px solid var(--glass-border-faint);
   background: transparent;
   color: rgba(255, 255, 255, 0.55);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
   transition: all 0.15s;
@@ -525,11 +525,11 @@ function chipStyle(tag: string) {
   max-height: 70vh;
   background: #1e1e26;
   border: 1px solid var(--glass-border);
-  border-radius: 14px;
-  padding: 16px;
+  border-radius: var(--hf-r-lg);
+  padding: var(--hf-s-lg);
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--hf-s-sm);
   overflow: hidden;
 }
 
@@ -537,7 +537,7 @@ function chipStyle(tag: string) {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   color: rgba(255, 255, 255, 0.85);
 }
 
@@ -549,7 +549,7 @@ function chipStyle(tag: string) {
   background: rgba(255, 255, 255, 0.06);
   color: rgba(255, 255, 255, 0.5);
   cursor: pointer;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   flex-shrink: 0;
   display: flex;
   align-items: center;
@@ -563,12 +563,12 @@ function chipStyle(tag: string) {
 }
 
 .lp-search {
-  padding: 8px 10px;
+  padding: var(--hf-s-sm) var(--hf-s-sm);
   border: 1px solid var(--glass-border);
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   background: transparent;
   color: rgba(255, 255, 255, 0.8);
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-family: inherit;
   outline: none;
   box-sizing: border-box;
@@ -584,7 +584,7 @@ function chipStyle(tag: string) {
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--hf-s-xxs);
   overflow-y: auto;
 }
 
@@ -592,9 +592,9 @@ function chipStyle(tag: string) {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  padding: 8px 10px;
-  border-radius: 8px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-sm) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
   cursor: pointer;
   transition: background 0.15s;
 }
@@ -604,20 +604,20 @@ function chipStyle(tag: string) {
 }
 
 .lp-title {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: rgba(255, 255, 255, 0.8);
 }
 
 .lp-id {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(255, 255, 255, 0.3);
   font-family: 'JetBrains Mono', 'Fira Code', monospace;
 }
 
 .lp-empty {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(255, 255, 255, 0.35);
-  padding: 10px;
+  padding: var(--hf-s-sm);
   text-align: center;
 }
 
@@ -626,17 +626,17 @@ function chipStyle(tag: string) {
   display: flex;
   gap: 0;
   border: 1px solid var(--glass-border-faint);
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   overflow: hidden;
   width: fit-content;
 }
 
 .tab-btn {
-  padding: 6px 16px;
+  padding: var(--hf-s-xs) var(--hf-s-lg);
   border: none;
   background: transparent;
   color: rgba(255,255,255,0.4);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
   transition: all 0.15s;
@@ -659,12 +659,12 @@ function chipStyle(tag: string) {
 .content-area {
   width: 100%;
   min-height: 180px;
-  padding: 12px;
+  padding: var(--hf-s-md);
   border: 1px solid var(--glass-border-faint);
-  border-radius: 10px;
+  border-radius: var(--hf-r-md);
   background: var(--bg-surface);
   color: rgba(255,255,255,0.75);
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-family: inherit;
   line-height: 1.7;
   resize: vertical;
@@ -684,12 +684,12 @@ function chipStyle(tag: string) {
 .preview-area {
   width: 100%;
   min-height: 180px;
-  padding: 12px;
+  padding: var(--hf-s-md);
   border: 1px solid var(--glass-border-faint);
-  border-radius: 10px;
+  border-radius: var(--hf-r-md);
   background: var(--bg-surface);
   color: rgba(255,255,255,0.75);
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   line-height: 1.7;
   overflow-y: auto;
   box-sizing: border-box;
@@ -721,8 +721,8 @@ function chipStyle(tag: string) {
 
 .preview-area :deep(code) {
   background: rgba(255,255,255,0.08);
-  padding: 2px 6px;
-  border-radius: 4px;
+  padding: var(--hf-s-xxs) var(--hf-s-xs);
+  border-radius: var(--hf-r-xs);
   font-size: 0.9em;
   font-family: 'JetBrains Mono', 'Fira Code', monospace;
   color: #f0c674;
@@ -730,15 +730,15 @@ function chipStyle(tag: string) {
 
 .preview-area :deep(pre) {
   background: rgba(0,0,0,0.3);
-  padding: 12px;
-  border-radius: 8px;
+  padding: var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
   overflow-x: auto;
 }
 
 .preview-area :deep(pre code) {
   background: none;
   padding: 0;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   line-height: 1.5;
 }
 
@@ -767,15 +767,15 @@ function chipStyle(tag: string) {
 .preview-area :deep(blockquote) {
   border-left: 3px solid var(--accent, #d4a574);
   margin: 0.5em 0;
-  padding: 4px 12px;
+  padding: var(--hf-s-xs) var(--hf-s-md);
   color: rgba(255,255,255,0.5);
   background: rgba(212, 165, 116, 0.05);
-  border-radius: 0 4px 4px 0;
+  border-radius: 0 var(--hf-r-xs) var(--hf-r-xs) 0;
 }
 
 .preview-area :deep(ul),
 .preview-area :deep(ol) {
-  padding-left: 20px;
+  padding-left: var(--hf-s-xl);
   margin: 0.3em 0;
 }
 
@@ -794,26 +794,26 @@ function chipStyle(tag: string) {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-top: 4px;
+  padding-top: var(--hf-s-xs);
 }
 
 .word-count {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-muted, rgba(232, 224, 216, 0.44));
 }
 
 .editor-actions {
   display: flex;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .btn-cancel {
-  padding: 8px 20px;
-  border-radius: 8px;
+  padding: var(--hf-s-sm) var(--hf-s-xl);
+  border-radius: var(--hf-r-sm);
   border: 1px solid var(--glass-border-faint);
   background: transparent;
   color: rgba(255,255,255,0.5);
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
   transition: all 0.2s;
@@ -825,26 +825,26 @@ function chipStyle(tag: string) {
 }
 
 .btn-save {
-  padding: 8px 20px;
-  border-radius: 8px;
+  padding: var(--hf-s-sm) var(--hf-s-xl);
+  border-radius: var(--hf-r-sm);
   border: none;
   background: var(--accent, #d4a574);
   color: #fff;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-weight: 500;
   font-family: inherit;
   cursor: pointer;
   transition: opacity 0.2s;
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 
 .btn-save:hover { opacity: 0.85; }
 .btn-save:disabled { opacity: 0.35; cursor: default; }
 
 .shortcut-hint {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   opacity: 0.6;
   font-weight: 400;
 }
@@ -858,7 +858,7 @@ function chipStyle(tag: string) {
 .modal-leave-to .editor-card { transform: scale(0.95); }
 
 @media (max-width: 600px) {
-  .editor-footer { flex-direction: column; align-items: stretch; gap: 8px; }
+  .editor-footer { flex-direction: column; align-items: stretch; gap: var(--hf-s-sm); }
   .word-count { text-align: left; }
 }
 </style>

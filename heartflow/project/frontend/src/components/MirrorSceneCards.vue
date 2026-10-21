@@ -56,17 +56,17 @@ function onLaunch(category: IntentCategory) {
   z-index: 1;
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
-  gap: 8px;
-  margin-bottom: 24px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-2xl);
 }
 
 .mssc-card {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
-  padding: 12px 8px;
-  border-radius: 10px;
+  gap: var(--hf-s-xs);
+  padding: var(--hf-s-md) var(--hf-s-sm);
+  border-radius: var(--hf-r-md);
   background: var(--card-bg);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   border-bottom: 2px solid rgba(var(--accent-rgb), 0.15);
@@ -84,18 +84,18 @@ function onLaunch(category: IntentCategory) {
 }
 
 .mssc-icon {
-  font-size: 22px;
+  font-size: var(--hf-icon-md);
   line-height: 1;
 }
 
 .mssc-label {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-weight: 500;
   color: var(--accent);
 }
 
 .mssc-desc {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   line-height: 1.3;
   color: rgba(var(--accent-rgb), 0.4);
 }

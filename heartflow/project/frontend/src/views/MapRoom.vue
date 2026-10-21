@@ -121,7 +121,7 @@
           </div>
           <button class="mr-del" @click.stop="removeNode(n.id)">×</button>
         </div>
-        <div class="add-row" style="margin-top:8px">
+        <div class="add-row" style="margin-top:var(--hf-s-sm)">
           <input v-model="nodeForm.year" placeholder="年份" class="mr-input" style="width:60px" />
           <input v-model="nodeForm.text" placeholder="事件" class="mr-input" />
           <button @click="addNode" class="mr-btn" :disabled="!nodeForm.year || !nodeForm.text">+</button>
@@ -129,7 +129,7 @@
       </div>
       <div v-else class="empty-hint">
         <EmptyState title="标记人生中重要的迁居、远行或转折" :glow="false" cta-label="" />
-        <div class="add-row" style="margin-top:8px">
+        <div class="add-row" style="margin-top:var(--hf-s-sm)">
           <input v-model="nodeForm.year" placeholder="年份" class="mr-input" style="width:60px" />
           <input v-model="nodeForm.text" placeholder="事件" class="mr-input" />
           <button @click="addNode" class="mr-btn" :disabled="!nodeForm.year || !nodeForm.text">+</button>
@@ -389,17 +389,17 @@ onBeforeUnmount(() => {
   width: 100%;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 10px;
-  margin-top: 6px;
+  gap: var(--hf-s-sm);
+  margin-top: var(--hf-s-xs);
 }
 .ov-card {
-  padding: 14px 12px;
-  border-radius: 14px;
+  padding: var(--hf-s-md) var(--hf-s-md);
+  border-radius: var(--hf-r-lg);
   background: var(--card-bg);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--hf-s-xs);
   text-align: center;
   transition: all 0.25s ease;
 }
@@ -408,12 +408,12 @@ onBeforeUnmount(() => {
   border-color: rgba(var(--accent-rgb), 0.15);
 }
 .ov-label {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: var(--text-low);
   letter-spacing: 0.5px;
 }
 .ov-value {
-  font-size: 22px;
+  font-size: var(--hf-f-xl);
   font-weight: 500;
   color: rgba(var(--text-primary-rgb), 0.85);
 }
@@ -424,19 +424,19 @@ onBeforeUnmount(() => {
 .mr-section {
   position: relative;
   z-index: 1;
-  margin-bottom: 24px;
+  margin-bottom: var(--hf-s-2xl);
 }
 .section-title {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-weight: 500;
   color: var(--text-dim);
-  margin: 0 0 12px;
+  margin: 0 0 var(--hf-s-md);
   letter-spacing: 0.5px;
 }
 
 /* ---- 本地坐标星图 ---- */
 .map-wrap {
-  border-radius: 12px;
+  border-radius: var(--hf-r-md);
   overflow: hidden;
   border: 1px solid rgba(var(--accent-rgb), 0.1);
   background: linear-gradient(180deg, rgba(var(--bg-deep), 0.6), rgba(var(--bg-deepest), 0.6));
@@ -458,38 +458,38 @@ onBeforeUnmount(() => {
 }
 .map-point circle.focused { stroke: #fff; stroke-width: 0.9; }
 .map-hint {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-faint);
   text-align: center;
-  margin: 8px 0 0;
+  margin: var(--hf-s-sm) 0 0;
 }
 
 /* ---- 热力图 ---- */
 .heatmap-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 4px;
-  margin-bottom: 8px;
+  gap: var(--hf-s-xs);
+  margin-bottom: var(--hf-s-sm);
 }
 .heat-cell {
-  padding: 14px 8px;
-  border-radius: 10px;
+  padding: var(--hf-s-md) var(--hf-s-sm);
+  border-radius: var(--hf-r-md);
   text-align: center;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--hf-s-xs);
   transition: all 0.2s;
 }
 .heat-cell:hover {
   transform: scale(1.05);
 }
 .heat-city {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   font-weight: 500;
   color: rgba(var(--text-primary-rgb), 0.85);
 }
 .heat-count {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   opacity: 0.5;
   color: rgba(var(--text-primary-rgb), 0.6);
 }
@@ -497,17 +497,17 @@ onBeforeUnmount(() => {
 /* ---- 输入 ---- */
 .add-row {
   display: flex;
-  gap: 6px;
+  gap: var(--hf-s-xs);
   flex-wrap: wrap;
 }
 .mr-input {
   flex: 1;
-  padding: 8px 10px;
+  padding: var(--hf-s-sm) var(--hf-s-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   background: var(--card-bg);
   color: rgba(var(--text-primary-rgb), 0.65);
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-family: inherit;
   outline: none;
   min-width: 60px;
@@ -521,12 +521,12 @@ onBeforeUnmount(() => {
   color: rgba(var(--text-primary-rgb), 0.18);
 }
 .mr-select {
-  padding: 8px 10px;
+  padding: var(--hf-s-sm) var(--hf-s-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   background: var(--card-bg);
   color: rgba(var(--text-primary-rgb), 0.65);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   outline: none;
   transition: border-color 0.2s;
@@ -535,12 +535,12 @@ onBeforeUnmount(() => {
   border-color: rgba(var(--accent-rgb), 0.25);
 }
 .mr-btn {
-  padding: 8px 14px;
-  border-radius: 8px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.2);
   background: rgba(var(--accent-rgb), 0.08);
   color: var(--accent);
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
   transition: all 0.2s;
@@ -556,19 +556,19 @@ onBeforeUnmount(() => {
 /* ---- 筛选 ---- */
 .filter-row {
   display: flex;
-  gap: 6px;
-  margin-bottom: 10px;
+  gap: var(--hf-s-xs);
+  margin-bottom: var(--hf-s-sm);
 }
 
 /* ---- 地点列表 ---- */
 .place-list {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--hf-s-xs);
 }
 .place-card {
-  padding: 10px 12px;
-  border-radius: 10px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(var(--bg-card-rgb), 0.35);
   border: 1px solid rgba(var(--accent-rgb), 0.06);
   cursor: pointer;
@@ -584,35 +584,35 @@ onBeforeUnmount(() => {
 .place-card-header {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 .place-icon {
-  font-size: 16px;
+  font-size: var(--hf-icon-sm);
 }
 .place-info {
   flex: 1;
 }
 .place-name {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-weight: 500;
   display: block;
   color: rgba(var(--text-primary-rgb), 0.85);
 }
 .place-city {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   opacity: 0.4;
   color: var(--text-dim);
 }
 .place-date {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-faint);
 }
 .place-detail {
-  margin-top: 4px;
-  padding-left: 26px;
+  margin-top: var(--hf-s-xs);
+  padding-left: var(--hf-s-2xl);
 }
 .place-detail p {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   line-height: 1.5;
   color: rgba(var(--text-primary-rgb), 0.45);
   margin: 0;
@@ -627,7 +627,7 @@ onBeforeUnmount(() => {
   background: transparent;
   color: rgba(var(--text-primary-rgb), 0.15);
   cursor: pointer;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   opacity: 0;
   transition: all 0.2s;
   display: flex;
@@ -647,14 +647,14 @@ onBeforeUnmount(() => {
 .node-list {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--hf-s-xs);
 }
 .node-card {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 12px 14px;
-  border-radius: 10px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-md) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(var(--bg-card-rgb), 0.35);
   border: 1px solid rgba(var(--accent-rgb), 0.06);
   border-left: 3px solid;
@@ -664,7 +664,7 @@ onBeforeUnmount(() => {
   background: rgba(55, 48, 40, 0.45);
 }
 .node-year {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-low);
   font-variant-numeric: tabular-nums;
   min-width: 40px;
@@ -673,22 +673,22 @@ onBeforeUnmount(() => {
   flex: 1;
 }
 .node-body strong {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: rgba(var(--text-primary-rgb), 0.8);
   font-weight: 500;
 }
 .node-body p {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-low);
-  margin: 2px 0 0;
+  margin: var(--hf-s-xxs) 0 0;
 }
 
 /* ---- 空状态 ---- */
 .empty-hint {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-faint);
   text-align: center;
-  padding: 20px 0;
+  padding: var(--hf-s-xl) 0;
   line-height: 1.8;
 }
 

@@ -135,9 +135,9 @@ onMounted(() => {
 .rfl-panel {
   background: linear-gradient(160deg, rgba(138, 154, 122, 0.10), rgba(138, 154, 122, 0.03));
   border: 1px solid rgba(138, 154, 122, 0.28);
-  border-radius: 16px;
-  padding: 18px 20px;
-  margin-top: 16px;
+  border-radius: var(--hf-r-lg);
+  padding: var(--hf-s-lg) var(--hf-s-xl);
+  margin-top: var(--hf-s-lg);
   color: var(--text-primary, #e8e0d8);
 }
 
@@ -145,30 +145,30 @@ onMounted(() => {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 14px;
+  margin-bottom: var(--hf-s-md);
 }
 
 .rfl-head-left {
   display: flex;
   align-items: baseline;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 
 .rfl-title {
-  font-size: 16px;
+  font-size: var(--hf-f-md);
   font-weight: 700;
 }
 
 .rfl-sub {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   opacity: 0.65;
 }
 
 .rfl-badge {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-weight: 600;
-  padding: 4px 10px;
-  border-radius: 999px;
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
   background: rgba(138, 154, 122, 0.22);
   color: #8a9a7a;
 }
@@ -179,49 +179,49 @@ onMounted(() => {
 }
 
 .rfl-block {
-  margin-top: 14px;
-  padding-top: 14px;
+  margin-top: var(--hf-s-md);
+  padding-top: var(--hf-s-md);
   border-top: 1px dashed rgba(138, 154, 122, 0.2);
 }
 
 .rfl-block-title {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-weight: 600;
-  margin-bottom: 6px;
+  margin-bottom: var(--hf-s-xs);
 }
 
 .rfl-hint {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   opacity: 0.6;
-  margin-bottom: 10px;
+  margin-bottom: var(--hf-s-sm);
 }
 
 .rfl-sim,
 .rfl-create {
   display: flex;
   align-items: flex-end;
-  gap: 10px;
+  gap: var(--hf-s-sm);
   flex-wrap: wrap;
 }
 
 .rfl-field {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--hf-s-xs);
 }
 
 .rfl-field-label {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   opacity: 0.65;
 }
 
 .rfl-input {
   background: rgba(0, 0, 0, 0.25);
   border: 1px solid rgba(138, 154, 122, 0.3);
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   color: inherit;
-  padding: 6px 10px;
-  font-size: 13px;
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  font-size: var(--hf-f-sm);
   width: 130px;
 }
 
@@ -229,9 +229,9 @@ onMounted(() => {
   background: rgba(138, 154, 122, 0.18);
   border: 1px solid rgba(138, 154, 122, 0.4);
   color: inherit;
-  border-radius: 8px;
-  padding: 7px 14px;
-  font-size: 13px;
+  border-radius: var(--hf-r-sm);
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  font-size: var(--hf-f-sm);
   cursor: pointer;
 }
 
@@ -245,72 +245,72 @@ onMounted(() => {
 }
 
 .rfl-btn--small {
-  padding: 5px 10px;
-  font-size: 12px;
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
 }
 
 .rfl-suggestion {
-  margin-top: 10px;
+  margin-top: var(--hf-s-sm);
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 13px;
+  gap: var(--hf-s-sm);
+  font-size: var(--hf-f-sm);
   background: rgba(138, 154, 122, 0.12);
-  border-radius: 8px;
-  padding: 8px 12px;
+  border-radius: var(--hf-r-sm);
+  padding: var(--hf-s-sm) var(--hf-s-md);
 }
 
 .rfl-sug-icon {
-  font-size: 18px;
+  font-size: var(--hf-icon-sm);
 }
 
 .rfl-created {
-  margin-top: 8px;
-  font-size: 12px;
+  margin-top: var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
   color: #8a9a7a;
 }
 
 .rfl-list {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .rfl-card {
   background: rgba(0, 0, 0, 0.2);
   border: 1px solid rgba(138, 154, 122, 0.2);
-  border-radius: 10px;
-  padding: 10px 12px;
+  border-radius: var(--hf-r-md);
+  padding: var(--hf-s-sm) var(--hf-s-md);
 }
 
 .rfl-card-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 6px;
+  margin-bottom: var(--hf-s-xs);
 }
 
 .rfl-card-id {
   font-weight: 600;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
 }
 
 .rfl-card-dur {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   opacity: 0.65;
 }
 
 .rfl-card-meta {
   display: flex;
-  gap: 14px;
-  font-size: 12px;
+  gap: var(--hf-s-md);
+  font-size: var(--hf-f-xs);
   opacity: 0.8;
-  margin-bottom: 8px;
+  margin-bottom: var(--hf-s-sm);
 }
 
 .rfl-empty {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   opacity: 0.6;
-  padding: 10px 0;
+  padding: var(--hf-s-sm) 0;
 }
 </style>

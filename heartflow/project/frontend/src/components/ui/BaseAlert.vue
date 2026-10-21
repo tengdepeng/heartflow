@@ -74,12 +74,12 @@ function onClose() {
 .hf-alert {
   display: flex;
   align-items: flex-start;
-  gap: 10px;
-  padding: 10px 14px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--radius-md, 10px);
   border: 1px solid transparent;
   font-family: var(--font-body-zh);
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   line-height: 1.55;
   transition:
     border-color calc(0.2s / var(--hf-animate-speed, 1)) ease,
@@ -92,7 +92,7 @@ function onClose() {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-weight: 700;
   border-radius: 50%;
   line-height: 1;
@@ -103,7 +103,7 @@ function onClose() {
   /* 允许 Alert 内嵌套段落/链接；默认不加粗，避免视觉过重 */
 }
 .hf-alert__content :deep(p) { margin: 0; }
-.hf-alert__content :deep(p + p) { margin-top: 6px; }
+.hf-alert__content :deep(p + p) { margin-top: var(--hf-s-xs); }
 .hf-alert__content :deep(a) {
   color: inherit;
   text-decoration: underline;
@@ -117,10 +117,10 @@ function onClose() {
   height: 22px;
   padding: 0;
   border: none;
-  border-radius: 6px;
+  border-radius: var(--hf-r-xs);
   background: transparent;
   color: var(--text-medium);
-  font-size: 15px;
+  font-size: var(--hf-f-base);
   line-height: 1;
   cursor: pointer;
   transition:
@@ -190,9 +190,9 @@ function onClose() {
 /* 窄屏：内边距收一档 */
 @media (max-width: 639px) {
   .hf-alert {
-    padding: 9px 12px;
-    gap: 8px;
-    font-size: 12.5px;
+    padding: var(--hf-s-sm) var(--hf-s-md);
+    gap: var(--hf-s-sm);
+    font-size: var(--hf-f-xs);
   }
 }
 </style>

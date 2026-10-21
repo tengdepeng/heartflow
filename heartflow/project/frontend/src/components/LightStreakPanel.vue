@@ -130,9 +130,9 @@ const heatmapMonthLabel = computed(() => {
 
 <style scoped>
 .ls-section {
-  margin-bottom: 20px;
-  padding: 14px;
-  border-radius: 12px;
+  margin-bottom: var(--hf-s-xl);
+  padding: var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(var(--bg-card-rgb, 12, 10, 8), 0.5);
   border: 1px solid rgba(var(--accent-rgb, 200, 180, 140), 0.08);
   position: relative;
@@ -142,83 +142,83 @@ const heatmapMonthLabel = computed(() => {
 .section-label-row {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin-bottom: 12px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-md);
 }
 .section-label {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: var(--text-secondary, rgba(255, 255, 255, 0.55));
   font-weight: 400;
 }
 .section-note {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(255, 255, 255, 0.35);
 }
 
 /* ---- 统计卡 ---- */
 .ls-stats {
   display: flex;
-  gap: 10px;
-  margin-bottom: 14px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-md);
 }
 .ls-stat-card {
   flex: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 10px 6px;
-  border-radius: 8px;
+  padding: var(--hf-s-sm) var(--hf-s-xs);
+  border-radius: var(--hf-r-sm);
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.06);
 }
 .ls-stat-value {
-  font-size: 22px;
+  font-size: var(--hf-f-xl);
   font-weight: 300;
   color: var(--accent, #c8b48c);
   font-variant-numeric: tabular-nums;
 }
 .ls-stat-label {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: rgba(255, 255, 255, 0.4);
-  margin-top: 2px;
+  margin-top: var(--hf-s-xxs);
 }
 
 /* ---- 热力图 ---- */
 .ls-heatmap-wrap {
-  margin-bottom: 14px;
+  margin-bottom: var(--hf-s-md);
 }
 .ls-heatmap-header {
-  margin-bottom: 8px;
+  margin-bottom: var(--hf-s-sm);
 }
 .ls-heatmap-title {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(255, 255, 255, 0.45);
   letter-spacing: 0.05em;
 }
 .ls-heatmap {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--hf-s-xxs);
 }
 .ls-weekday-row {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
-  gap: 2px;
-  margin-bottom: 2px;
+  gap: var(--hf-s-xxs);
+  margin-bottom: var(--hf-s-xxs);
 }
 .ls-weekday {
-  font-size: 9px;
+  font-size: var(--hf-f-micro);
   color: rgba(255, 255, 255, 0.25);
   text-align: center;
 }
 .ls-heatmap-row {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
-  gap: 2px;
+  gap: var(--hf-s-xxs);
 }
 .ls-cell {
   aspect-ratio: 1;
-  border-radius: 3px;
+  border-radius: var(--hf-r-hair);
   background: rgba(255, 255, 255, 0.04);
   transition: background 0.2s;
 }
@@ -234,14 +234,14 @@ const heatmapMonthLabel = computed(() => {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  margin-top: 6px;
-  font-size: 9px;
+  gap: var(--hf-s-xs);
+  margin-top: var(--hf-s-xs);
+  font-size: var(--hf-f-micro);
   color: rgba(255, 255, 255, 0.3);
 }
 .ls-legend-dots {
   display: flex;
-  gap: 2px;
+  gap: var(--hf-s-xxs);
 }
 .ls-legend-dots .ls-cell {
   width: 10px;
@@ -251,17 +251,17 @@ const heatmapMonthLabel = computed(() => {
 /* ---- 里程碑 ---- */
 .ls-milestones {
   border-top: 1px solid rgba(255, 255, 255, 0.06);
-  padding-top: 12px;
+  padding-top: var(--hf-s-md);
 }
 .ls-milestones-title {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(255, 255, 255, 0.45);
-  margin-bottom: 8px;
+  margin-bottom: var(--hf-s-sm);
 }
 .ls-milestone-row {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 @media (max-width: 480px) {
   .ls-milestone-row { grid-template-columns: repeat(2, 1fr); }
@@ -271,8 +271,8 @@ const heatmapMonthLabel = computed(() => {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 8px 4px;
-  border-radius: 6px;
+  padding: var(--hf-s-sm) var(--hf-s-xs);
+  border-radius: var(--hf-r-xs);
   background: rgba(255, 255, 255, 0.02);
   border: 1px solid rgba(255, 255, 255, 0.06);
   opacity: 0.5;
@@ -283,18 +283,18 @@ const heatmapMonthLabel = computed(() => {
   border-color: rgba(var(--accent-rgb, 200, 180, 140), 0.25);
 }
 .ls-milestone-icon {
-  font-size: 14px;
-  margin-bottom: 2px;
+  font-size: var(--hf-icon-micro);
+  margin-bottom: var(--hf-s-xxs);
 }
 .ls-milestone-days {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   font-weight: 500;
   color: rgba(255, 255, 255, 0.7);
 }
 .ls-milestone-name {
-  font-size: 9px;
+  font-size: var(--hf-f-micro);
   color: rgba(255, 255, 255, 0.35);
-  margin-top: 1px;
+  margin-top: var(--hf-s-xxs);
 }
 .ls-milestone.achieved .ls-milestone-name {
   color: var(--accent, #c8b48c);
@@ -303,15 +303,15 @@ const heatmapMonthLabel = computed(() => {
   position: absolute;
   top: 3px;
   right: 4px;
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: rgba(100, 200, 140, 0.8);
 }
 
 /* ---- 空提示 ---- */
 .ls-empty-note {
   text-align: center;
-  padding: 16px;
-  font-size: 12px;
+  padding: var(--hf-s-lg);
+  font-size: var(--hf-f-xs);
   color: rgba(255, 255, 255, 0.35);
 }
 </style>

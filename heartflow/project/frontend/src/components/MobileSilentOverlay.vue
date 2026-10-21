@@ -167,7 +167,7 @@ const overlayStyle = computed(() => {
   left: 0;
   right: 0;
   text-align: center;
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   letter-spacing: 3px;
   color: rgba(var(--glow-rgb), 0.35);
   pointer-events: none;

@@ -240,25 +240,25 @@ async function handleImportFileChange(event: Event) {
 .header-overview {
   display: flex;
   justify-content: center;
-  gap: 24px;
+  gap: var(--hf-s-2xl);
 }
 
 .overview-card {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
+  gap: var(--hf-s-xs);
 }
 
 .overview-count {
-  font-size: 20px;
+  font-size: var(--hf-f-xl);
   font-weight: 600;
   color: var(--accent);
   font-variant-numeric: tabular-nums;
 }
 
 .overview-label {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
   letter-spacing: 0.5px;
 }
@@ -267,38 +267,38 @@ async function handleImportFileChange(event: Event) {
 .archive-section {
   position: relative;
   z-index: 1;
-  margin-bottom: 28px;
-  padding: 20px;
-  border-radius: 12px;
+  margin-bottom: var(--hf-s-2xl);
+  padding: var(--hf-s-xl);
+  border-radius: var(--hf-r-md);
   background: var(--card-bg);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
 }
 
 .archive-section h2 {
-  font-size: 15px;
+  font-size: var(--hf-f-base);
   font-weight: 500;
-  margin-bottom: 6px;
+  margin-bottom: var(--hf-s-xs);
   color: var(--text-high);
 }
 
 .section-desc {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   line-height: 1.5;
   color: var(--text-secondary);
-  margin-bottom: 14px;
+  margin-bottom: var(--hf-s-md);
 }
 
 /* 按钮 */
 .ar-btn {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 10px 20px;
-  border-radius: 10px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-sm) var(--hf-s-xl);
+  border-radius: var(--hf-r-md);
   border: 1px solid rgba(255,255,255,0.1);
   background: rgba(255,255,255,0.04);
   color: var(--text-high);
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
   transition: all 0.2s;
@@ -330,7 +330,7 @@ async function handleImportFileChange(event: Event) {
 }
 
 .btn-icon {
-  font-size: 16px;
+  font-size: var(--hf-icon-sm);
   font-weight: 600;
 }
 
@@ -338,16 +338,16 @@ async function handleImportFileChange(event: Event) {
 .export-row {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 
 .ar-select {
-  padding: 10px 14px;
-  border-radius: 10px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
   background: var(--card-bg);
   color: var(--text-high);
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
   outline: none;
@@ -358,7 +358,7 @@ async function handleImportFileChange(event: Event) {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23d4a574' opacity='0.5' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 10px center;
-  padding-right: 30px;
+  padding-right: var(--hf-s-3xl);
   min-width: 130px;
 }
 
@@ -381,27 +381,27 @@ async function handleImportFileChange(event: Event) {
 }
 
 .import-hint {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
-  margin-top: 8px;
+  margin-top: var(--hf-s-sm);
   opacity: 0.7;
 }
 
 .file-name {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
-  margin-left: 8px;
+  margin-left: var(--hf-s-sm);
 }
 
 .import-feedback {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--hf-s-sm);
   flex-wrap: wrap;
-  padding: 10px 12px;
-  margin-top: 12px;
-  border-radius: 8px;
-  font-size: 12px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  margin-top: var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
   background: var(--bg-surface);
   border: 1px solid rgba(255,255,255,0.08);
@@ -419,27 +419,27 @@ async function handleImportFileChange(event: Event) {
 
 .import-count-item {
   display: inline-block;
-  padding: 2px 8px;
-  border-radius: 4px;
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-xs);
   background: rgba(90, 184, 160, 0.1);
   color: var(--accent-cyan);
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
 }
 
 /* 统计卡片 */
 .stats-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 
 .stat-card {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
-  padding: 16px 8px;
-  border-radius: 10px;
+  gap: var(--hf-s-xs);
+  padding: var(--hf-s-lg) var(--hf-s-sm);
+  border-radius: var(--hf-r-md);
   background: var(--bg-card);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
   transition: all 0.2s;
@@ -451,14 +451,14 @@ async function handleImportFileChange(event: Event) {
 }
 
 .stat-count {
-  font-size: 22px;
+  font-size: var(--hf-f-xl);
   font-weight: 600;
   color: var(--accent);
   font-variant-numeric: tabular-nums;
 }
 
 .stat-label {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
   text-align: center;
 }
@@ -471,22 +471,22 @@ async function handleImportFileChange(event: Event) {
 
 /* === Responsive === */
 @media (max-width: 860px) {
-  .archive { padding: 32px 20px 64px; }
-  .header-overview { gap: 8px; }
-  .overview-card { padding: 12px 8px; }
+  .archive { padding: var(--hf-s-3xl) var(--hf-s-xl) var(--hf-s-6xl); }
+  .header-overview { gap: var(--hf-s-sm); }
+  .overview-card { padding: var(--hf-s-md) var(--hf-s-sm); }
   .stats-grid { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 639px) {
-  .archive { padding: 24px 14px 56px; }
+  .archive { padding: var(--hf-s-2xl) var(--hf-s-md) var(--hf-s-5xl); }
   .header-overview { flex-direction: column; }
-  .archive-section h2 { font-size: 12px; }
+  .archive-section h2 { font-size: var(--hf-f-xs); }
 }
 
 @media (max-width: 480px) {
-  .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 6px; }
-  .stat-card { padding: 8px; }
-  .stat-count { font-size: 16px; }
-  .stat-label { font-size: 9px; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); gap: var(--hf-s-xs); }
+  .stat-card { padding: var(--hf-s-sm); }
+  .stat-count { font-size: var(--hf-f-md); }
+  .stat-label { font-size: var(--hf-f-micro); }
 }
 </style>

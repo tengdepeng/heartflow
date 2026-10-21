@@ -34,13 +34,13 @@ defineEmits<{ (e: 'click', ev: MouseEvent): void }>()
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--spacing-sm, 8px);
-  min-height: 40px;
-  padding: 10px 20px;
+  gap: var(--hf-s-sm, 8px);
+  min-height: var(--hf-ctrl-btn, 40px);
+  padding: var(--hf-s-md, 12px) var(--hf-s-xl, 20px);
   border: 1px solid transparent;
-  border-radius: var(--radius-md, 10px);
+  border-radius: var(--hf-r-md, 10px);
   font-family: var(--font-body-zh);
-  font-size: 14px;
+  font-size: var(--hf-f-base, 14px);
   font-weight: 600;
   line-height: 1.2;
   cursor: pointer;
@@ -168,8 +168,8 @@ defineEmits<{ (e: 'click', ev: MouseEvent): void }>()
 @media (max-width: 639px) {
   .hf-btn {
     min-height: 38px;
-    padding: 9px 16px;
-    font-size: 13.5px;
+    padding: var(--hf-s-sm) var(--hf-s-lg);
+    font-size: var(--hf-f-sm);
   }
 }
 

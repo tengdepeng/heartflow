@@ -148,44 +148,44 @@ function statusLabel(s: WordStatus) {
 <style scoped>
 .vb-panel {
   border: 1px solid rgba(139, 155, 122, 0.25);
-  border-radius: 14px;
-  padding: 18px 20px;
+  border-radius: var(--hf-r-lg);
+  padding: var(--hf-s-lg) var(--hf-s-xl);
   background: rgba(20, 24, 20, 0.35);
-  margin-top: 16px;
+  margin-top: var(--hf-s-lg);
 }
 .vb-panel-head {
   display: flex;
   align-items: baseline;
-  gap: 10px;
-  margin-bottom: 14px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-md);
 }
 .vb-panel-title {
-  font-size: 16px;
+  font-size: var(--hf-f-md);
   font-weight: 600;
   color: #e8e4d8;
 }
 .vb-panel-sub {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(232, 228, 216, 0.55);
 }
 .vb-block {
-  margin-bottom: 14px;
-  padding: 12px 14px;
-  border-radius: 10px;
+  margin-bottom: var(--hf-s-md);
+  padding: var(--hf-s-md) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(139, 155, 122, 0.14);
 }
 .vb-block-label {
   display: block;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(232, 228, 216, 0.6);
-  margin-bottom: 10px;
+  margin-bottom: var(--hf-s-sm);
   letter-spacing: 0.05em;
 }
 .vb-stats {
   display: flex;
-  gap: 20px;
-  margin-bottom: 10px;
+  gap: var(--hf-s-xl);
+  margin-bottom: var(--hf-s-sm);
 }
 .vb-stat {
   display: flex;
@@ -193,60 +193,60 @@ function statusLabel(s: WordStatus) {
   align-items: center;
 }
 .vb-stat-num {
-  font-size: 22px;
+  font-size: var(--hf-f-xl);
   font-weight: 700;
   color: #c9d6b8;
 }
 .vb-stat-label {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(232, 228, 216, 0.5);
 }
 .vb-progress {
   height: 6px;
-  border-radius: 3px;
+  border-radius: var(--hf-r-hair);
   background: rgba(255, 255, 255, 0.06);
   overflow: hidden;
-  margin-bottom: 8px;
+  margin-bottom: var(--hf-s-sm);
 }
 .vb-progress-fill {
   display: block;
   height: 100%;
-  border-radius: 3px;
+  border-radius: var(--hf-r-hair);
   background: linear-gradient(90deg, #8a9a7a, #c9d6b8);
   transition: width 0.4s ease;
 }
 .vb-plan-hint {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(232, 228, 216, 0.6);
 }
 .vb-row {
   display: flex;
-  gap: 8px;
-  margin-bottom: 8px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-sm);
 }
 .vb-select,
 .vb-input {
   flex: 1;
-  padding: 7px 10px;
-  border-radius: 8px;
+  padding: var(--hf-s-sm) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(139, 155, 122, 0.3);
   background: rgba(10, 12, 10, 0.5);
   color: #e8e4d8;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
 }
 .vb-input-sm {
   flex: 0 0 96px;
 }
 .vb-input {
-  margin-bottom: 8px;
+  margin-bottom: var(--hf-s-sm);
   width: 100%;
   box-sizing: border-box;
 }
 .vb-btn {
-  padding: 7px 14px;
-  border-radius: 8px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
   border: 1px solid transparent;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   cursor: pointer;
   color: #e8e4d8;
   background: rgba(139, 155, 122, 0.2);
@@ -271,7 +271,7 @@ function statusLabel(s: WordStatus) {
   background: rgba(138, 154, 122, 0.35);
 }
 .vb-word {
-  padding: 10px 0;
+  padding: var(--hf-s-sm) 0;
   border-bottom: 1px dashed rgba(139, 155, 122, 0.15);
 }
 .vb-word:last-child {
@@ -280,21 +280,21 @@ function statusLabel(s: WordStatus) {
 .vb-word-head {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .vb-word-term {
-  font-size: 15px;
+  font-size: var(--hf-f-base);
   font-weight: 600;
   color: #e8e4d8;
 }
 .vb-word-phonetic {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(232, 228, 216, 0.5);
 }
 .vb-status {
-  font-size: 11px;
-  padding: 2px 8px;
-  border-radius: 10px;
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.06);
 }
 .vb-status.st-new {
@@ -311,32 +311,32 @@ function statusLabel(s: WordStatus) {
   background: none;
   border: none;
   color: rgba(232, 228, 216, 0.4);
-  font-size: 16px;
+  font-size: var(--hf-f-md);
   cursor: pointer;
 }
 .vb-word-def {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: rgba(232, 228, 216, 0.75);
-  margin: 4px 0;
+  margin: var(--hf-s-xs) 0;
 }
 .vb-word-ex {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(232, 228, 216, 0.45);
   font-style: italic;
 }
 .vb-review {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin-top: 8px;
+  gap: var(--hf-s-sm);
+  margin-top: var(--hf-s-sm);
 }
 .vb-review-meta {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(232, 228, 216, 0.4);
 }
 .vb-insight {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: rgba(232, 228, 216, 0.7);
-  margin: 4px 0;
+  margin: var(--hf-s-xs) 0;
 }
 </style>

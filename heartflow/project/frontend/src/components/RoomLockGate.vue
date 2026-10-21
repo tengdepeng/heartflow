@@ -92,7 +92,7 @@ function submit(): void {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 24px;
+  padding: var(--hf-s-2xl);
   background:
     radial-gradient(120% 120% at 50% 30%, rgba(28, 22, 18, 0.9), rgba(10, 8, 14, 0.96));
   backdrop-filter: blur(14px);
@@ -100,53 +100,53 @@ function submit(): void {
 
 .rlg-card {
   width: min(360px, 90vw);
-  padding: 30px 26px 24px;
+  padding: var(--hf-s-3xl) var(--hf-s-2xl) var(--hf-s-2xl);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 12px;
+  gap: var(--hf-s-md);
   text-align: center;
   background: rgba(42, 36, 30, 0.66);
   border: 1px solid rgba(212, 165, 116, 0.18);
-  border-radius: 20px;
+  border-radius: var(--hf-r-badge);
   box-shadow: 0 24px 70px rgba(0, 0, 0, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.06);
 }
 
 .rlg-icon {
-  font-size: 38px;
+  font-size: var(--hf-f-5xl);
   line-height: 1;
 }
 
 .rlg-title {
-  margin: 2px 0 0;
-  font-size: 18px;
+  margin: var(--hf-s-xxs) 0 0;
+  font-size: var(--hf-f-lg);
   font-weight: 500;
   color: rgba(245, 232, 210, 0.92);
 }
 
 .rlg-sub {
   margin: 0;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: rgba(245, 232, 210, 0.5);
   line-height: 1.6;
 }
 
 .rlg-form {
   display: flex;
-  gap: 10px;
+  gap: var(--hf-s-sm);
   width: 100%;
-  margin-top: 6px;
+  margin-top: var(--hf-s-xs);
 }
 
 .rlg-input {
   flex: 1;
   min-width: 0;
-  padding: 10px 13px;
-  border-radius: 11px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   border: 1px solid rgba(212, 165, 116, 0.22);
   background: rgba(20, 16, 14, 0.5);
   color: rgba(245, 232, 210, 0.9);
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-family: inherit;
   outline: none;
   transition: border-color 0.2s;
@@ -161,12 +161,12 @@ function submit(): void {
 }
 
 .rlg-btn {
-  padding: 0 20px;
-  border-radius: 11px;
+  padding: 0 var(--hf-s-xl);
+  border-radius: var(--hf-r-md);
   border: 1px solid rgba(212, 165, 116, 0.4);
   background: rgba(212, 165, 116, 0.14);
   color: #e8c97a;
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-family: inherit;
   cursor: pointer;
   transition: all 0.2s;
@@ -183,13 +183,13 @@ function submit(): void {
 
 .rlg-err {
   margin: 0;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: #ef8a8a;
 }
 
 .rlg-hint {
   margin: 0;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(245, 232, 210, 0.4);
 }
 

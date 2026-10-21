@@ -135,24 +135,24 @@ onUnmounted(() => {
 </script>
 
 <style scoped>
-.widget-box { display: flex; flex-direction: column; gap: 12px; }
-.wb-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-.wb-title { font-size: 17px; font-weight: 700; color: #e8ecf6; letter-spacing: 1px; }
-.wb-sub { font-size: 12px; color: #8a94ad; }
+.widget-box { display: flex; flex-direction: column; gap: var(--hf-s-md); }
+.wb-head { display: flex; align-items: center; gap: var(--hf-s-md); flex-wrap: wrap; }
+.wb-title { font-size: var(--hf-f-md); font-weight: 700; color: #e8ecf6; letter-spacing: 1px; }
+.wb-sub { font-size: var(--hf-f-xs); color: #8a94ad; }
 .wb-head-actions { margin-left: auto; }
-.wb-btn { padding: 5px 12px; border-radius: 999px; border: 1px solid rgba(140, 160, 200, 0.2); background: transparent; color: #b6c0d8; font-size: 12px; cursor: pointer; }
+.wb-btn { padding: var(--hf-s-xs) var(--hf-s-md); border-radius: var(--hf-r-pill); border: 1px solid rgba(140, 160, 200, 0.2); background: transparent; color: #b6c0d8; font-size: var(--hf-f-xs); cursor: pointer; }
 .wb-btn:hover { background: rgba(120, 140, 200, 0.12); }
 .wb-btn-active { background: rgba(90, 120, 220, 0.22); border-color: #6b86d8; color: #fff; }
 
-.wb-add { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 10px 12px; background: rgba(20, 26, 40, 0.5); border: 1px dashed rgba(140, 160, 200, 0.2); border-radius: 12px; }
-.wb-add-label { font-size: 12px; color: #7c86a0; margin-right: 4px; }
-.wb-add-chip { display: inline-flex; align-items: center; gap: 5px; padding: 4px 11px; border-radius: 999px; border: 1px solid rgba(140, 160, 200, 0.2); background: rgba(120, 140, 200, 0.08); color: #c6d0e8; font-size: 12px; cursor: pointer; transition: all .15s; }
+.wb-add { display: flex; align-items: center; gap: var(--hf-s-sm); flex-wrap: wrap; padding: var(--hf-s-sm) var(--hf-s-md); background: rgba(20, 26, 40, 0.5); border: 1px dashed rgba(140, 160, 200, 0.2); border-radius: var(--hf-r-md); }
+.wb-add-label { font-size: var(--hf-f-xs); color: #7c86a0; margin-right: var(--hf-s-xs); }
+.wb-add-chip { display: inline-flex; align-items: center; gap: var(--hf-s-xs); padding: var(--hf-s-xs) var(--hf-s-md); border-radius: var(--hf-r-pill); border: 1px solid rgba(140, 160, 200, 0.2); background: rgba(120, 140, 200, 0.08); color: #c6d0e8; font-size: var(--hf-f-xs); cursor: pointer; transition: all .15s; }
 .wb-add-chip:hover { background: rgba(90, 120, 220, 0.22); border-color: #6b86d8; color: #fff; }
-.wb-add-chip-icon { font-size: 13px; }
+.wb-add-chip-icon { font-size: var(--hf-icon-micro); }
 
-.wb-canvas { position: relative; min-height: 420px; background: rgba(16, 22, 36, 0.35); border: 1px solid rgba(140, 160, 200, 0.12); border-radius: 16px; padding: 0; }
+.wb-canvas { position: relative; min-height: 420px; background: rgba(16, 22, 36, 0.35); border: 1px solid rgba(140, 160, 200, 0.12); border-radius: var(--hf-r-lg); padding: 0; }
 .wb-canvas-empty { display: flex; align-items: center; justify-content: center; }
-.wb-empty { color: #7c86a0; font-size: 13px; text-align: center; }
+.wb-empty { color: #7c86a0; font-size: var(--hf-f-sm); text-align: center; }
 
 .wb-item { position: absolute; width: 240px; min-height: 120px; background: var(--ww-bg, rgba(30, 38, 58, var(--ww-alpha, 0.92))); border: 1px solid rgba(150, 170, 210, 0.16); border-radius: var(--ww-radius, 12px); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32); cursor: grab; transition: box-shadow .15s, border-color .15s; display: flex; flex-direction: column; touch-action: none; }
 .wb-item:hover { border-color: rgba(130, 160, 235, 0.45); }
@@ -160,21 +160,21 @@ onUnmounted(() => {
 .wb-size-large { width: min(300px, 78vw); min-height: 200px; }
 .wb-size-medium { width: 260px; min-height: 150px; }
 
-.wb-item-head { display: flex; align-items: center; gap: 8px; padding: 9px 12px; border-bottom: 1px solid rgba(150, 170, 210, 0.1); user-select: none; }
-.wb-item-icon { font-size: 15px; }
-.wb-item-title { font-size: 13px; font-weight: 600; color: #dbe3f7; }
-.wb-item-drag { margin-left: auto; color: #5f6b85; font-size: 14px; }
+.wb-item-head { display: flex; align-items: center; gap: var(--hf-s-sm); padding: var(--hf-s-sm) var(--hf-s-md); border-bottom: 1px solid rgba(150, 170, 210, 0.1); user-select: none; }
+.wb-item-icon { font-size: var(--hf-icon-micro); }
+.wb-item-title { font-size: var(--hf-f-sm); font-weight: 600; color: #dbe3f7; }
+.wb-item-drag { margin-left: auto; color: #5f6b85; font-size: var(--hf-f-base); }
 
-.wb-item-body { flex: 1; padding: 12px; display: flex; flex-direction: column; gap: 8px; overflow: hidden; }
-.wb-item-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 10px; border-top: 1px solid rgba(150, 170, 210, 0.1); }
-.wb-size-pick { display: flex; gap: 4px; }
-.wb-size-btn { padding: 2px 7px; border-radius: 6px; border: 1px solid rgba(140, 160, 200, 0.18); background: transparent; color: #8a94ad; font-size: 11px; cursor: pointer; }
+.wb-item-body { flex: 1; padding: var(--hf-s-md); display: flex; flex-direction: column; gap: var(--hf-s-sm); overflow: hidden; }
+.wb-item-foot { display: flex; align-items: center; justify-content: space-between; gap: var(--hf-s-sm); padding: var(--hf-s-sm) var(--hf-s-sm); border-top: 1px solid rgba(150, 170, 210, 0.1); }
+.wb-size-pick { display: flex; gap: var(--hf-s-xs); }
+.wb-size-btn { padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-xs); border: 1px solid rgba(140, 160, 200, 0.18); background: transparent; color: #8a94ad; font-size: var(--hf-f-xs); cursor: pointer; }
 .wb-size-btn.active { background: #5b7bd8; border-color: #5b7bd8; color: #fff; }
-.wb-item-actions { display: flex; gap: 6px; }
-.wb-icon-btn { width: 24px; height: 24px; border-radius: 6px; border: 1px solid rgba(140, 160, 200, 0.18); background: transparent; color: #9fb0d4; font-size: 12px; cursor: pointer; line-height: 1; }
+.wb-item-actions { display: flex; gap: var(--hf-s-xs); }
+.wb-icon-btn { width: 24px; height: 24px; border-radius: var(--hf-r-xs); border: 1px solid rgba(140, 160, 200, 0.18); background: transparent; color: #9fb0d4; font-size: var(--hf-icon-micro); cursor: pointer; line-height: 1; }
 .wb-icon-btn:hover { background: rgba(120, 140, 200, 0.14); }
 .wb-icon-danger:hover { background: rgba(220, 90, 90, 0.2); color: #ff9f9f; border-color: rgba(220, 90, 90, 0.4); }
 
 /* 卡片内容样式统一由 WidgetCard 承担（首页画布 / 系统小窗同源），此处只留画布外壳样式 */
-.wb-note-empty { margin: 0; font-size: 12px; color: #7c86a0; }
+.wb-note-empty { margin: 0; font-size: var(--hf-f-xs); color: #7c86a0; }
 </style>

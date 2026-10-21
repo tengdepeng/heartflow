@@ -278,7 +278,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
   backdrop-filter: blur(22px) saturate(1.3);
   -webkit-backdrop-filter: blur(22px) saturate(1.3);
   border: 1px solid rgba(var(--accent-rgb, 212, 165, 116), 0.18);
-  border-radius: 18px;
+  border-radius: var(--hf-r-lg);
   box-shadow:
     0 24px 70px rgba(0, 0, 0, 0.5),
     inset 0 1px 0 rgba(255, 255, 255, 0.08);
@@ -302,14 +302,14 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
 .rap-head {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 16px 18px 14px;
+  gap: var(--hf-s-md);
+  padding: var(--hf-s-lg) var(--hf-s-lg) var(--hf-s-md);
   border-bottom: 1px solid rgba(var(--accent-rgb, 212, 165, 116), 0.1);
 }
 .rap-head__mark {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: var(--hf-s-xs);
   flex-shrink: 0;
 }
 .rap-head__line {
@@ -328,19 +328,19 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
 .rap-head__titles {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--hf-s-xxs);
   flex: 1 1 auto;
   min-width: 0;
 }
 .rap-head__title {
   margin: 0;
-  font-size: 15px;
+  font-size: var(--hf-f-base);
   font-weight: 600;
   letter-spacing: 1px;
 }
 .rap-head__sub {
   margin: 0;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
   letter-spacing: 0.3px;
 }
@@ -351,10 +351,10 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
   display: grid;
   place-items: center;
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   background: rgba(255, 255, 255, 0.04);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   cursor: pointer;
   transition: all 0.2s ease;
 }
@@ -368,15 +368,15 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
 .rap-body {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding: 14px 16px 4px;
+  gap: var(--hf-s-md);
+  padding: var(--hf-s-md) var(--hf-s-lg) var(--hf-s-xs);
   overflow-y: auto;
   min-height: 0;
 }
 
 /* 预览：内嵌 RoomLayout，整块做轻微玻璃卡，padding 变化即时可见 */
 .rap-preview {
-  border-radius: 12px;
+  border-radius: var(--hf-r-md);
   border: 1px solid rgba(var(--accent-rgb, 212, 165, 116), 0.12);
   background: rgba(255, 255, 255, 0.03);
   overflow: hidden;
@@ -384,7 +384,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
   transition: --room-content-pad 0.35s cubic-bezier(0.25, 1, 0.5, 1);
 }
 .rap-preview :deep(.room-layout__body) {
-  gap: 12px;
+  gap: var(--hf-s-md);
   transition: padding 0.35s cubic-bezier(0.25, 1, 0.5, 1);
 }
 .rap-preview :deep(.rh-title) {
@@ -395,14 +395,14 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
 .rap-preview__cards {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .rap-preview__card {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 10px 12px;
-  border-radius: 9px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.05);
 }
@@ -415,7 +415,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
 }
 .rap-preview__card-line {
   height: 7px;
-  border-radius: 4px;
+  border-radius: var(--hf-r-xs);
   background: rgba(var(--accent-rgb, 212, 165, 116), 0.28);
 }
 .rap-preview__card-line--sm {
@@ -427,27 +427,27 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
 .rap-controls {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: var(--hf-s-md);
 }
 .rap-field {
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: var(--hf-s-sm);
 }
 .rap-field__label {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .rap-field__label > span:first-child {
-  font-size: 12.5px;
+  font-size: var(--hf-f-xs);
   font-weight: 500;
   letter-spacing: 0.4px;
   color: var(--text-primary, #e8e0d8);
 }
 .rap-field__hint {
-  font-size: 10.5px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
   letter-spacing: 0.2px;
 }
@@ -455,21 +455,21 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
 /* 分段控件：滑动激活指示 */
 .rap-seg {
   display: flex;
-  gap: 4px;
-  padding: 4px;
-  border-radius: 11px;
+  gap: var(--hf-s-xs);
+  padding: var(--hf-s-xs);
+  border-radius: var(--hf-r-md);
   background: rgba(0, 0, 0, 0.28);
   border: 1px solid rgba(255, 255, 255, 0.05);
 }
 .rap-seg__btn {
   flex: 1 1 0;
   min-width: 0;
-  padding: 7px 6px;
+  padding: var(--hf-s-sm) var(--hf-s-xs);
   border: none;
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   background: transparent;
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   letter-spacing: 0.3px;
   cursor: pointer;
   transition:
@@ -490,9 +490,9 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
 .rap-toggles {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 10px 12px;
-  border-radius: 12px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.05);
 }
@@ -500,13 +500,13 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: var(--hf-s-sm);
   border: none;
   background: none;
-  padding: 2px 0;
+  padding: var(--hf-s-xxs) 0;
   cursor: pointer;
   color: var(--text-primary, #e8e0d8);
-  font-size: 12.5px;
+  font-size: var(--hf-f-xs);
 }
 .rap-switch__text {
   letter-spacing: 0.3px;
@@ -515,7 +515,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
   position: relative;
   width: 40px;
   height: 22px;
-  border-radius: 999px;
+  border-radius: var(--hf-r-pill);
   background: rgba(255, 255, 255, 0.12);
   border: 1px solid rgba(255, 255, 255, 0.08);
   transition: background 0.26s cubic-bezier(0.25, 1, 0.5, 1), border-color 0.26s ease;
@@ -544,12 +544,12 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
 .rap-sample {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .rap-sample__row {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .rap-sample__current {
   flex: 1 1 auto;
@@ -557,21 +557,21 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  padding: 7px 10px;
-  border-radius: 9px;
+  padding: var(--hf-s-sm) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
   background: rgba(var(--accent-rgb, 212, 165, 116), 0.08);
   border: 1px solid rgba(var(--accent-rgb, 212, 165, 116), 0.14);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-primary, #e8e0d8);
 }
 .rap-sample__rand {
   flex-shrink: 0;
-  padding: 7px 12px;
-  border-radius: 9px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb, 212, 165, 116), 0.3);
   background: rgba(var(--accent-rgb, 212, 165, 116), 0.1);
   color: var(--accent, #d4a574);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   cursor: pointer;
   transition: all 0.2s ease;
 }
@@ -580,12 +580,12 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
 }
 .rap-sample__select {
   width: 100%;
-  padding: 7px 10px;
-  border-radius: 9px;
+  padding: var(--hf-s-sm) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
   background: rgba(0, 0, 0, 0.28);
   border: 1px solid rgba(255, 255, 255, 0.08);
   color: var(--text-primary, #e8e0d8);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   cursor: pointer;
 }
 .rap-sample__select:focus-visible {
@@ -597,17 +597,17 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  padding: 12px 16px 14px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-md) var(--hf-s-lg) var(--hf-s-md);
   border-top: 1px solid rgba(var(--accent-rgb, 212, 165, 116), 0.1);
 }
 .rap-foot__reset {
-  padding: 7px 14px;
-  border-radius: 9px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(255, 255, 255, 0.1);
   background: rgba(255, 255, 255, 0.04);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   cursor: pointer;
   transition: all 0.2s ease;
 }
@@ -616,7 +616,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
   border-color: rgba(255, 255, 255, 0.2);
 }
 .rap-foot__note {
-  font-size: 10.5px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
   letter-spacing: 0.2px;
 }
@@ -630,7 +630,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
     bottom: calc(var(--edge-bar-h, 56px) + 8px);
     width: 100%;
     max-height: 78dvh;
-    border-radius: 18px 18px 0 0;
+    border-radius: var(--hf-r-lg) var(--hf-r-lg) 0 0;
   }
   .rap-pop-enter-from,
   .rap-pop-leave-to {

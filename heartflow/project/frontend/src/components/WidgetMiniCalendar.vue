@@ -128,27 +128,27 @@ function heatTitle(c?: { key: string; count: number; inFuture: boolean }): strin
 </script>
 
 <style scoped>
-.wcal { display: flex; flex-direction: column; gap: 6px; }
+.wcal { display: flex; flex-direction: column; gap: var(--hf-s-xs); }
 
 /* ---- 头部 ---- */
-.wcal-head { display: flex; align-items: center; gap: 6px; }
-.wcal-title { font-size: 13px; font-weight: 600; color: var(--text-primary, #dbe3f7); }
-.wcal-sub { margin-left: auto; font-size: 10px; color: var(--text-secondary, #8a94ad); }
+.wcal-head { display: flex; align-items: center; gap: var(--hf-s-xs); }
+.wcal-title { font-size: var(--hf-f-sm); font-weight: 600; color: var(--text-primary, #dbe3f7); }
+.wcal-sub { margin-left: auto; font-size: var(--hf-f-micro); color: var(--text-secondary, #8a94ad); }
 .wcal-nav {
-  width: 20px; height: 20px; border-radius: 6px; flex: none;
+  width: 20px; height: 20px; border-radius: var(--hf-r-xs); flex: none;
   border: 1px solid rgba(150, 170, 210, 0.18); background: transparent;
-  color: #9fb0d4; font-size: 13px; line-height: 1; cursor: pointer;
+  color: #9fb0d4; font-size: var(--hf-f-sm); line-height: 1; cursor: pointer;
 }
 .wcal-nav:hover { background: rgba(120, 140, 200, 0.16); color: #fff; }
 .wcal-calendar .wcal-head { justify-content: space-between; }
 
 /* ---- 月历网格 ---- */
-.wcal-week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; }
-.wcal-week-cell { text-align: center; font-size: 10px; color: #8a94ad; }
-.wcal-grid { display: grid; grid-template-columns: repeat(7, 1fr); grid-auto-rows: 1fr; gap: 2px; }
+.wcal-week { display: grid; grid-template-columns: repeat(7, 1fr); gap: var(--hf-s-xxs); }
+.wcal-week-cell { text-align: center; font-size: var(--hf-f-micro); color: #8a94ad; }
+.wcal-grid { display: grid; grid-template-columns: repeat(7, 1fr); grid-auto-rows: 1fr; gap: var(--hf-s-xxs); }
 .wcal-cell {
   position: relative; aspect-ratio: 1; display: flex; align-items: center; justify-content: center;
-  border-radius: 7px; font-size: 11px; color: #c6d0e8;
+  border-radius: var(--hf-r-sm); font-size: var(--hf-f-xs); color: #c6d0e8;
   font-variant-numeric: tabular-nums;
 }
 .wcal-cell.is-empty { color: transparent; }
@@ -159,15 +159,15 @@ function heatTitle(c?: { key: string; count: number; inFuture: boolean }): strin
 .wcal-day { line-height: 1; }
 
 /* ---- 热力图 ---- */
-.wcal-heat { display: flex; gap: 3px; }
-.wcal-heat-week { display: flex; flex-direction: column; gap: 3px; flex: 1; }
-.wcal-heat-cell { aspect-ratio: 1; border-radius: 3px; transition: transform 0.1s; }
+.wcal-heat { display: flex; gap: var(--hf-s-xxs); }
+.wcal-heat-week { display: flex; flex-direction: column; gap: var(--hf-s-xxs); flex: 1; }
+.wcal-heat-cell { aspect-ratio: 1; border-radius: var(--hf-r-hair); transition: transform 0.1s; }
 .wcal-heat-cell:hover { transform: scale(1.35); }
-.wcal-legend { display: flex; align-items: center; justify-content: flex-end; gap: 3px; }
-.wcal-legend-label { font-size: 9px; color: #8a94ad; }
-.wcal-legend-swatch { width: 10px; height: 10px; border-radius: 2px; }
+.wcal-legend { display: flex; align-items: center; justify-content: flex-end; gap: var(--hf-s-xxs); }
+.wcal-legend-label { font-size: var(--hf-f-micro); color: #8a94ad; }
+.wcal-legend-swatch { width: 10px; height: 10px; border-radius: var(--hf-r-hair); }
 
 /* ---- 紧凑态（系统小窗）---- */
-.wcal-compact .wcal-title { font-size: 12px; }
-.wcal-compact .wcal-cell { font-size: 10px; border-radius: 5px; }
+.wcal-compact .wcal-title { font-size: var(--hf-f-xs); }
+.wcal-compact .wcal-cell { font-size: var(--hf-f-micro); border-radius: var(--hf-r-xs); }
 </style>

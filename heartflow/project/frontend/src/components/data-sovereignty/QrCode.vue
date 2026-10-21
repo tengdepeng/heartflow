@@ -19,9 +19,9 @@ const svg = computed(() => (props.value ? qrToSvg(props.value, props.size) : '')
 .qr-code {
   display: inline-block;
   line-height: 0;
-  padding: 8px;
+  padding: var(--hf-s-sm);
   background: #ffffff;
-  border-radius: 10px;
+  border-radius: var(--hf-r-md);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
 }
 .qr-code :deep(svg) {

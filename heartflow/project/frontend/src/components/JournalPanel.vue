@@ -162,43 +162,43 @@ function formatTime(iso: string) {
 <style scoped>
 .jn-panel {
   border: 1px solid rgba(139, 155, 122, 0.25);
-  border-radius: 14px;
-  padding: 18px 20px;
+  border-radius: var(--hf-r-lg);
+  padding: var(--hf-s-lg) var(--hf-s-xl);
   background: rgba(20, 24, 20, 0.35);
-  margin-top: 16px;
+  margin-top: var(--hf-s-lg);
 }
 .jn-panel-head {
   display: flex;
   align-items: baseline;
-  gap: 10px;
-  margin-bottom: 14px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-md);
 }
 .jn-panel-title {
-  font-size: 16px;
+  font-size: var(--hf-f-md);
   font-weight: 600;
   color: #e8e4d8;
 }
 .jn-panel-sub {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(232, 228, 216, 0.55);
 }
 .jn-block {
-  margin-bottom: 14px;
-  padding: 12px 14px;
-  border-radius: 10px;
+  margin-bottom: var(--hf-s-md);
+  padding: var(--hf-s-md) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(139, 155, 122, 0.14);
 }
 .jn-block-label {
   display: block;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(232, 228, 216, 0.6);
-  margin-bottom: 10px;
+  margin-bottom: var(--hf-s-sm);
   letter-spacing: 0.05em;
 }
 .jn-stats {
   display: flex;
-  gap: 20px;
+  gap: var(--hf-s-xl);
 }
 .jn-stat {
   display: flex;
@@ -206,28 +206,28 @@ function formatTime(iso: string) {
   align-items: center;
 }
 .jn-stat-num {
-  font-size: 22px;
+  font-size: var(--hf-f-xl);
   font-weight: 700;
   color: #c9d6b8;
 }
 .jn-stat-label {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(232, 228, 216, 0.5);
 }
 .jn-row {
   display: flex;
-  gap: 8px;
-  margin-bottom: 8px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-sm);
 }
 .jn-select,
 .jn-input,
 .jn-textarea {
-  padding: 7px 10px;
-  border-radius: 8px;
+  padding: var(--hf-s-sm) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(139, 155, 122, 0.3);
   background: rgba(10, 12, 10, 0.5);
   color: #e8e4d8;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
 }
 .jn-select {
   flex: 1;
@@ -235,19 +235,19 @@ function formatTime(iso: string) {
 .jn-input {
   width: 100%;
   box-sizing: border-box;
-  margin-bottom: 8px;
+  margin-bottom: var(--hf-s-sm);
 }
 .jn-textarea {
   width: 100%;
   box-sizing: border-box;
-  margin-bottom: 8px;
+  margin-bottom: var(--hf-s-sm);
   resize: vertical;
 }
 .jn-btn {
-  padding: 7px 14px;
-  border-radius: 8px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
   border: 1px solid transparent;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   cursor: pointer;
   color: #e8e4d8;
   background: rgba(139, 155, 122, 0.2);
@@ -260,19 +260,19 @@ function formatTime(iso: string) {
   background: rgba(138, 154, 122, 0.35);
 }
 .jn-prompts {
-  margin-top: 10px;
+  margin-top: var(--hf-s-sm);
 }
 .jn-prompt-hint {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(232, 228, 216, 0.45);
 }
 .jn-prompt {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(232, 228, 216, 0.6);
-  margin: 3px 0;
+  margin: var(--hf-s-xxs) 0;
 }
 .jn-entry {
-  padding: 10px 0;
+  padding: var(--hf-s-sm) 0;
   border-bottom: 1px dashed rgba(139, 155, 122, 0.15);
 }
 .jn-entry:last-child {
@@ -281,18 +281,18 @@ function formatTime(iso: string) {
 .jn-entry-head {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .jn-entry-mood {
-  font-size: 16px;
+  font-size: var(--hf-f-md);
 }
 .jn-entry-title {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-weight: 600;
   color: #e8e4d8;
 }
 .jn-entry-season {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(232, 228, 216, 0.45);
 }
 .jn-entry-del {
@@ -300,74 +300,74 @@ function formatTime(iso: string) {
   background: none;
   border: none;
   color: rgba(232, 228, 216, 0.4);
-  font-size: 16px;
+  font-size: var(--hf-f-md);
   cursor: pointer;
 }
 .jn-entry-content {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: rgba(232, 228, 216, 0.75);
-  margin: 4px 0;
+  margin: var(--hf-s-xs) 0;
 }
 .jn-entry-meta {
   display: flex;
-  gap: 6px;
+  gap: var(--hf-s-xs);
   flex-wrap: wrap;
 }
 .jn-entry-tag {
-  font-size: 11px;
-  padding: 2px 8px;
-  border-radius: 10px;
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-md);
   background: rgba(139, 155, 122, 0.15);
   color: rgba(232, 228, 216, 0.6);
 }
 .jn-entry-time {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(232, 228, 216, 0.35);
   margin-left: auto;
 }
 .jn-mood-dominant {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   color: #c9d6b8;
-  margin-bottom: 8px;
+  margin-bottom: var(--hf-s-sm);
 }
 .jn-dist-row {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin: 4px 0;
+  gap: var(--hf-s-sm);
+  margin: var(--hf-s-xs) 0;
 }
 .jn-dist-label {
   flex: 0 0 90px;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(232, 228, 216, 0.7);
 }
 .jn-dist-bar {
   flex: 1;
   height: 6px;
-  border-radius: 3px;
+  border-radius: var(--hf-r-hair);
   background: rgba(255, 255, 255, 0.06);
   overflow: hidden;
 }
 .jn-dist-fill {
   display: block;
   height: 100%;
-  border-radius: 3px;
+  border-radius: var(--hf-r-hair);
   background: linear-gradient(90deg, #8a9a7a, #c9d6b8);
 }
 .jn-dist-num {
   flex: 0 0 20px;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(232, 228, 216, 0.6);
   text-align: right;
 }
 .jn-keywords {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(232, 228, 216, 0.55);
-  margin-top: 8px;
+  margin-top: var(--hf-s-sm);
 }
 .jn-change {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(232, 228, 216, 0.6);
-  margin-top: 6px;
+  margin-top: var(--hf-s-xs);
 }
 </style>

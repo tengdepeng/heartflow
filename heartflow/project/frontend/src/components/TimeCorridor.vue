@@ -213,18 +213,18 @@ onMounted(() => {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-bottom: 12px;
+  padding-bottom: var(--hf-s-md);
   flex-shrink: 0;
 }
 
 .corridor-title {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-weight: 600;
   color: var(--text-primary, #e8e0d8));
 }
 
 .corridor-scale {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-muted, rgba(232, 224, 216, 0.44));
   cursor: default;
   user-select: none;
@@ -294,7 +294,7 @@ onMounted(() => {
   bottom: 8px;
   left: 50%;
   transform: translateX(-50%);
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(255,255,255,0.15);
   pointer-events: none;
   white-space: nowrap;

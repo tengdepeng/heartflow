@@ -101,8 +101,8 @@ function mark(item: ChecklistItem, passed: boolean) {
 .crv-panel {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding: 16px;
+  gap: var(--hf-s-md);
+  padding: var(--hf-s-lg);
   border: 1px solid var(--border-color);
   background: var(--bg-surface);
   color: var(--text-primary);
@@ -113,32 +113,32 @@ function mark(item: ChecklistItem, passed: boolean) {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .crv-head-text {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--hf-s-xxs);
 }
 .crv-title {
   margin: 0;
-  font-size: 16px;
+  font-size: var(--hf-f-md);
   font-weight: 600;
   color: var(--text-primary);
 }
 .crv-sub {
   margin: 0;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
 }
 .crv-btn-primary {
   align-self: flex-start;
-  padding: 8px 16px;
+  padding: var(--hf-s-sm) var(--hf-s-lg);
   border: 1px solid var(--border-color);
   border-radius: calc(var(--radius-lg) * 0.6);
   background: var(--card-bg);
   color: var(--text-primary);
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   cursor: pointer;
 }
 .crv-btn-primary:disabled {
@@ -152,11 +152,11 @@ function mark(item: ChecklistItem, passed: boolean) {
 .crv-progress {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--hf-s-xs);
 }
 .crv-progress-bar {
   height: 6px;
-  border-radius: 999px;
+  border-radius: var(--hf-r-pill);
   background: var(--card-bg);
   overflow: hidden;
 }
@@ -166,25 +166,25 @@ function mark(item: ChecklistItem, passed: boolean) {
   transition: width 0.2s ease;
 }
 .crv-progress-text {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
 }
 .crv-groups {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--hf-s-md);
 }
 .crv-cat-title {
   display: flex;
   align-items: center;
-  gap: 6px;
-  margin: 0 0 6px;
-  font-size: 14px;
+  gap: var(--hf-s-xs);
+  margin: 0 0 var(--hf-s-xs);
+  font-size: var(--hf-f-base);
   font-weight: 600;
   color: var(--text-primary);
 }
 .crv-cat-icon {
-  font-size: 14px;
+  font-size: var(--hf-icon-micro);
 }
 .crv-items {
   list-style: none;
@@ -192,13 +192,13 @@ function mark(item: ChecklistItem, passed: boolean) {
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .crv-item {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  padding: 10px;
+  gap: var(--hf-s-xs);
+  padding: var(--hf-s-sm);
   border: 1px solid var(--border-color);
   border-radius: calc(var(--radius-lg) * 0.6);
   background: var(--card-bg);
@@ -213,18 +213,18 @@ function mark(item: ChecklistItem, passed: boolean) {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .crv-item-title {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-weight: 600;
   color: var(--text-primary);
 }
 .crv-method {
   flex: none;
-  font-size: 11px;
-  padding: 1px 6px;
-  border-radius: 4px;
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xxs) var(--hf-s-xs);
+  border-radius: var(--hf-r-xs);
   background: var(--bg-surface);
   color: var(--text-secondary);
 }
@@ -233,17 +233,17 @@ function mark(item: ChecklistItem, passed: boolean) {
 }
 .crv-item-desc {
   margin: 0;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
   line-height: 1.5;
 }
 .crv-item-actions {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .crv-status {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
 }
 .crv-status--pass {
@@ -261,16 +261,16 @@ function mark(item: ChecklistItem, passed: boolean) {
   align-items: center;
   justify-content: center;
   
-  padding: 3px 10px;
-  font-size: 12px;
-  border-radius: 4px;
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
+  border-radius: var(--hf-r-xs);
   border: 1px solid var(--border-color);
   background: var(--bg-surface);
   color: var(--text-primary);
   cursor: pointer;
 
-  min-height: 26px;
-  min-height: 26px;
+  min-height: var(--hf-ctrl-mini);
+  min-height: var(--hf-ctrl-mini);
 }
 .crv-btn-pass:hover {
   border-color: var(--accent);

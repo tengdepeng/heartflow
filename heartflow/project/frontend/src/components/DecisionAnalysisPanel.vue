@@ -242,43 +242,43 @@ onMounted(() => {
 <style scoped>
 .da-panel {
   border: 1px solid rgba(139, 155, 122, 0.25);
-  border-radius: 14px;
-  padding: 18px 20px;
+  border-radius: var(--hf-r-lg);
+  padding: var(--hf-s-lg) var(--hf-s-xl);
   background: rgba(20, 24, 20, 0.35);
-  margin-top: 16px;
+  margin-top: var(--hf-s-lg);
 }
 .da-panel-head {
   display: flex;
   align-items: baseline;
-  gap: 10px;
-  margin-bottom: 14px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-md);
 }
 .da-panel-title {
-  font-size: 16px;
+  font-size: var(--hf-f-md);
   font-weight: 600;
   color: #e8e4d8;
 }
 .da-panel-sub {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(232, 228, 216, 0.55);
 }
 .da-block {
-  margin-bottom: 14px;
-  padding: 12px 14px;
-  border-radius: 10px;
+  margin-bottom: var(--hf-s-md);
+  padding: var(--hf-s-md) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(139, 155, 122, 0.14);
 }
 .da-block-label {
   display: block;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(232, 228, 216, 0.6);
-  margin-bottom: 10px;
+  margin-bottom: var(--hf-s-sm);
   letter-spacing: 0.05em;
 }
 .da-stats {
   display: flex;
-  gap: 20px;
+  gap: var(--hf-s-xl);
 }
 .da-stat {
   display: flex;
@@ -286,37 +286,37 @@ onMounted(() => {
   align-items: center;
 }
 .da-stat-num {
-  font-size: 22px;
+  font-size: var(--hf-f-xl);
   font-weight: 700;
   color: #c9d6b8;
 }
 .da-stat-label {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(232, 228, 216, 0.5);
 }
 .da-input {
   width: 100%;
   box-sizing: border-box;
-  padding: 7px 10px;
-  border-radius: 8px;
+  padding: var(--hf-s-sm) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(139, 155, 122, 0.3);
   background: rgba(10, 12, 10, 0.5);
   color: #e8e4d8;
-  font-size: 13px;
-  margin-bottom: 8px;
+  font-size: var(--hf-f-sm);
+  margin-bottom: var(--hf-s-sm);
 }
 .da-scores {
-  margin-bottom: 8px;
+  margin-bottom: var(--hf-s-sm);
 }
 .da-score-row {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin: 4px 0;
+  gap: var(--hf-s-sm);
+  margin: var(--hf-s-xs) 0;
 }
 .da-score-label {
   flex: 0 0 90px;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(232, 228, 216, 0.7);
 }
 .da-range {
@@ -325,15 +325,15 @@ onMounted(() => {
 }
 .da-score-num {
   flex: 0 0 20px;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(232, 228, 216, 0.6);
   text-align: right;
 }
 .da-btn {
-  padding: 7px 14px;
-  border-radius: 8px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
   border: 1px solid transparent;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   cursor: pointer;
   color: #e8e4d8;
   background: rgba(139, 155, 122, 0.2);
@@ -346,11 +346,11 @@ onMounted(() => {
   background: rgba(138, 154, 122, 0.35);
 }
 .da-btn-sm {
-  padding: 4px 10px;
-  font-size: 12px;
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
 }
 .da-strategy {
-  padding: 10px 0;
+  padding: var(--hf-s-sm) 0;
   border-bottom: 1px dashed rgba(139, 155, 122, 0.15);
 }
 .da-strategy:last-child {
@@ -359,17 +359,17 @@ onMounted(() => {
 .da-strategy-head {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .da-strategy-name {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-weight: 600;
   color: #e8e4d8;
 }
 .da-grade {
-  font-size: 11px;
-  padding: 2px 8px;
-  border-radius: 10px;
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.06);
 }
 .da-grade.g-a {
@@ -392,30 +392,30 @@ onMounted(() => {
   background: none;
   border: none;
   color: rgba(232, 228, 216, 0.4);
-  font-size: 16px;
+  font-size: var(--hf-f-md);
   cursor: pointer;
 }
 .da-strategy-desc {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(232, 228, 216, 0.55);
-  margin: 4px 0;
+  margin: var(--hf-s-xs) 0;
 }
 .da-strategy-actions {
   display: flex;
-  gap: 8px;
-  margin-top: 6px;
+  gap: var(--hf-s-sm);
+  margin-top: var(--hf-s-xs);
 }
 .da-swot {
-  margin-top: 8px;
+  margin-top: var(--hf-s-sm);
 }
 .da-swot-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .da-swot-cell {
-  padding: 8px 10px;
-  border-radius: 8px;
+  padding: var(--hf-s-sm) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
   background: rgba(255, 255, 255, 0.03);
 }
 .da-swot-s {
@@ -431,33 +431,33 @@ onMounted(() => {
   border-left: 3px solid #e0a96d;
 }
 .da-swot-title {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-weight: 600;
   color: rgba(232, 228, 216, 0.7);
 }
 .da-swot-item {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(232, 228, 216, 0.65);
-  margin: 3px 0;
+  margin: var(--hf-s-xxs) 0;
 }
 .da-swot-empty {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(232, 228, 216, 0.3);
 }
 .da-swot-rec {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: #c9d6b8;
-  margin-top: 6px;
+  margin-top: var(--hf-s-xs);
 }
 .da-sens {
-  margin-top: 8px;
+  margin-top: var(--hf-s-sm);
 }
 .da-sens-row {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin: 4px 0;
-  font-size: 12px;
+  gap: var(--hf-s-sm);
+  margin: var(--hf-s-xs) 0;
+  font-size: var(--hf-f-xs);
 }
 .da-sens-label {
   flex: 0 0 70px;
@@ -473,45 +473,45 @@ onMounted(() => {
 .da-rec {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 6px 0;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-xs) 0;
   border-bottom: 1px dashed rgba(139, 155, 122, 0.12);
 }
 .da-rec:last-child {
   border-bottom: none;
 }
 .da-rec-rank {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(232, 228, 216, 0.4);
 }
 .da-rec-name {
   flex: 1;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: #e8e4d8;
 }
 .da-rec-score {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-weight: 600;
   color: #c9d6b8;
 }
 .da-node-pick {
-  margin-top: 10px;
+  margin-top: var(--hf-s-sm);
 }
 .da-node-label {
   display: block;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(232, 228, 216, 0.45);
-  margin-bottom: 6px;
+  margin-bottom: var(--hf-s-xs);
 }
 .da-chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 .da-chip {
-  font-size: 11px;
-  padding: 3px 10px;
-  border-radius: 999px;
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
   border: 1px solid rgba(139, 155, 122, 0.25);
   background: transparent;
   color: rgba(232, 228, 216, 0.6);
@@ -524,22 +524,22 @@ onMounted(() => {
   background: rgba(240, 192, 64, 0.1);
 }
 .da-compare-btn {
-  margin-bottom: 8px;
+  margin-bottom: var(--hf-s-sm);
 }
 .da-compare {
-  margin-top: 8px;
+  margin-top: var(--hf-s-sm);
 }
 .da-rank {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--hf-s-xs);
 }
 .da-rank-row {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 6px 8px;
-  border-radius: 8px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
   background: rgba(255, 255, 255, 0.03);
 }
 .da-rank-no {
@@ -549,48 +549,48 @@ onMounted(() => {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   font-weight: 600;
   background: rgba(240, 192, 64, 0.15);
   color: #f0c040;
 }
 .da-rank-name {
   flex: 1;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: #e8e4d8;
 }
 .da-rank-score {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-weight: 600;
   color: #c9d6b8;
 }
 .da-adv {
-  margin-top: 10px;
+  margin-top: var(--hf-s-sm);
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 .da-adv-label {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(232, 228, 216, 0.45);
-  margin-bottom: 2px;
+  margin-bottom: var(--hf-s-xxs);
 }
 .da-adv-row {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px;
-  border-radius: 8px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
   background: rgba(255, 255, 255, 0.03);
 }
 .da-adv-name {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-weight: 600;
   color: #e8e4d8;
   min-width: 90px;
 }
 .da-adv-best {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(232, 228, 216, 0.55);
 }
 </style>

@@ -119,41 +119,41 @@ function distPct(count: number): string {
 .mdp {
   background: var(--card-bg);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
-  border-radius: 14px;
-  padding: 20px;
-  margin-bottom: 16px;
+  border-radius: var(--hf-r-lg);
+  padding: var(--hf-s-xl);
+  margin-bottom: var(--hf-s-lg);
 }
 .mdp-head {
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  margin-bottom: 14px;
+  gap: var(--hf-s-xxs);
+  margin-bottom: var(--hf-s-md);
 }
 .mdp-title {
-  font-size: 15px;
+  font-size: var(--hf-f-base);
   font-weight: 500;
   color: var(--accent);
 }
 .mdp-sub {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
 }
 .mdp-add {
   display: flex;
-  gap: 8px;
-  padding: 12px;
-  border-radius: 10px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(var(--bg-card-rgb), 0.4);
-  margin-bottom: 16px;
+  margin-bottom: var(--hf-s-lg);
 }
 .mdp-input {
   flex: 1;
-  padding: 9px 12px;
-  border-radius: 8px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.14);
   background: rgba(var(--bg-card-rgb), 0.4);
   color: var(--text-high);
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-family: inherit;
 }
 .mdp-diff {
@@ -164,12 +164,12 @@ function distPct(count: number): string {
   border-color: rgba(var(--accent-rgb), 0.3);
 }
 .mdp-btn {
-  padding: 8px 16px;
+  padding: var(--hf-s-sm) var(--hf-s-lg);
   border: 1px solid rgba(var(--accent-rgb), 0.2);
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   background: rgba(var(--accent-rgb), 0.1);
   color: var(--accent);
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
 }
@@ -180,35 +180,35 @@ function distPct(count: number): string {
 .mdp-list {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  margin-bottom: 6px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-xs);
 }
 .mdp-item {
-  padding: 10px 12px;
-  border-radius: 10px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
   background: var(--bg-card);
 }
 .mdp-item-head {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .mdp-topic {
   flex: 1;
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   color: var(--text-bright);
 }
 .mdp-conf {
-  font-size: 15px;
+  font-size: var(--hf-f-base);
   font-weight: 600;
   color: var(--accent);
 }
 .mdp-state {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
-  padding: 2px 8px;
-  border-radius: 6px;
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-xs);
   background: rgba(var(--accent-rgb), 0.06);
 }
 .mdp-new .mdp-conf { color: #9ca3af; }
@@ -216,23 +216,23 @@ function distPct(count: number): string {
 .mdp-mastered .mdp-conf { color: #34d399; }
 .mdp-item-actions {
   display: flex;
-  gap: 3px;
+  gap: var(--hf-s-xxs);
 }
 .mdp-mini {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   
-  padding: 3px 8px;
-  border-radius: 5px;
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-xs);
   border: 1px solid rgba(var(--accent-rgb), 0.15);
   background: transparent;
   color: var(--accent);
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
 
-  min-height: 26px;
+  min-height: var(--hf-ctrl-mini);
 }
 .mdp-mini-del {
   color: rgba(224, 112, 80, 0.5);
@@ -240,73 +240,73 @@ function distPct(count: number): string {
 }
 .mdp-bar {
   height: 5px;
-  border-radius: 3px;
+  border-radius: var(--hf-r-hair);
   background: rgba(var(--accent-rgb), 0.08);
   overflow: hidden;
-  margin: 8px 0 4px;
+  margin: var(--hf-s-sm) 0 var(--hf-s-xs);
 }
 .mdp-bar i {
   display: block;
   height: 100%;
   background: linear-gradient(90deg, rgba(var(--accent-rgb), 0.4), var(--accent));
-  border-radius: 3px;
+  border-radius: var(--hf-r-hair);
   transition: width 0.3s;
 }
 .mdp-meta {
   display: flex;
-  gap: 12px;
-  font-size: 11px;
+  gap: var(--hf-s-md);
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
 }
 .mdp-empty {
   text-align: center;
   color: var(--text-secondary);
-  font-size: 13px;
-  padding: 18px 0;
+  font-size: var(--hf-f-sm);
+  padding: var(--hf-s-lg) 0;
 }
 .mdp-archive {
-  margin-top: 14px;
-  padding-top: 14px;
+  margin-top: var(--hf-s-md);
+  padding-top: var(--hf-s-md);
   border-top: 1px solid rgba(var(--accent-rgb), 0.1);
 }
 .mdp-archive h4 {
-  margin: 0 0 10px;
-  font-size: 14px;
+  margin: 0 0 var(--hf-s-sm);
+  font-size: var(--hf-f-base);
   font-weight: 500;
   color: var(--accent);
 }
 .mdp-metrics {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
-  margin-bottom: 12px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-md);
 }
 .mdp-metric {
   text-align: center;
-  padding: 8px 4px;
-  border-radius: 8px;
+  padding: var(--hf-s-sm) var(--hf-s-xs);
+  border-radius: var(--hf-r-sm);
   background: rgba(var(--bg-card-rgb), 0.4);
 }
 .mdp-metric b {
   display: block;
-  font-size: 18px;
+  font-size: var(--hf-f-lg);
   color: var(--accent);
 }
 .mdp-metric span {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: var(--text-secondary);
 }
 .mdp-dist {
   display: flex;
   flex-direction: column;
-  gap: 5px;
-  margin-bottom: 10px;
+  gap: var(--hf-s-xs);
+  margin-bottom: var(--hf-s-sm);
 }
 .mdp-dist-row {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 12px;
+  gap: var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
 }
 .mdp-dist-ic {
   width: 18px;
@@ -318,14 +318,14 @@ function distPct(count: number): string {
 .mdp-dist-bar {
   flex: 1;
   height: 6px;
-  border-radius: 3px;
+  border-radius: var(--hf-r-hair);
   background: rgba(var(--accent-rgb), 0.07);
   overflow: hidden;
 }
 .mdp-dist-bar i {
   display: block;
   height: 100%;
-  border-radius: 3px;
+  border-radius: var(--hf-r-hair);
 }
 .mdp-dist-n {
   width: 20px;
@@ -335,9 +335,9 @@ function distPct(count: number): string {
 .mdp-weak {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  font-size: 12px;
-  margin-bottom: 8px;
+  gap: var(--hf-s-xs);
+  font-size: var(--hf-f-xs);
+  margin-bottom: var(--hf-s-sm);
 }
 .mdp-weak-label {
   color: var(--text-secondary);
@@ -346,22 +346,22 @@ function distPct(count: number): string {
   color: #f0c040;
 }
 .mdp-rhythm {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
-  margin-bottom: 10px;
+  margin-bottom: var(--hf-s-sm);
 }
 .mdp-rhythm b {
   color: var(--accent);
 }
 .mdp-insights {
   margin: 0;
-  padding-left: 18px;
+  padding-left: var(--hf-s-lg);
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: var(--hf-s-xs);
 }
 .mdp-insights li {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
   line-height: 1.5;
 }

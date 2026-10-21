@@ -120,9 +120,9 @@ onMounted(() => {
 <style scoped>
 /* ---- 外层 section 复用专项规划区风格 ---- */
 .light-practice-section {
-  margin-bottom: 20px;
-  padding: 14px;
-  border-radius: 12px;
+  margin-bottom: var(--hf-s-xl);
+  padding: var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(var(--bg-card-rgb, 12, 10, 8), 0.5);
   border: 1px solid rgba(var(--accent-rgb, 200, 180, 140), 0.08);
   position: relative;
@@ -133,16 +133,16 @@ onMounted(() => {
 .section-label-row {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin-bottom: 12px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-md);
 }
 .section-label {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: var(--text-secondary, rgba(255, 255, 255, 0.55));
   font-weight: 400;
 }
 .section-note {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(255, 255, 255, 0.35);
 }
 
@@ -150,9 +150,9 @@ onMounted(() => {
    推荐大卡片（featured card）
    ============================================================ */
 .lp-featured {
-  border-radius: 10px;
-  padding: 16px;
-  margin-bottom: 14px;
+  border-radius: var(--hf-r-md);
+  padding: var(--hf-s-lg);
+  margin-bottom: var(--hf-s-md);
   position: relative;
   overflow: hidden;
 }
@@ -181,14 +181,14 @@ onMounted(() => {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 10px;
+  margin-bottom: var(--hf-s-sm);
 }
 .lp-featured-badge {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--accent, #c8b48c);
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 .lp-featured-dot {
   width: 6px;
@@ -203,9 +203,9 @@ onMounted(() => {
 }
 
 .lp-mark-done {
-  font-size: 11px;
-  padding: 4px 10px;
-  border-radius: 12px;
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  border-radius: var(--hf-r-md);
   border: 1px solid rgba(var(--accent-rgb, 200, 180, 140), 0.3);
   background: rgba(var(--accent-rgb, 200, 180, 140), 0.08);
   color: var(--accent, #c8b48c);
@@ -221,20 +221,20 @@ onMounted(() => {
   position: relative;
 }
 .lp-featured-prompt {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   line-height: 1.7;
   color: var(--text-primary, rgba(255, 255, 255, 0.85));
-  margin: 0 0 12px 0;
+  margin: 0 0 var(--hf-s-md) 0;
 }
 .lp-featured-meta {
   display: flex;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .lp-type-chip,
 .lp-duration-chip {
-  font-size: 11px;
-  padding: 3px 10px;
-  border-radius: 10px;
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.05);
   color: rgba(255, 255, 255, 0.55);
 }
@@ -245,7 +245,7 @@ onMounted(() => {
 .lp-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 @media (max-width: 600px) {
   .lp-grid {
@@ -254,8 +254,8 @@ onMounted(() => {
 }
 
 .lp-card {
-  border-radius: 8px;
-  padding: 10px;
+  border-radius: var(--hf-r-sm);
+  padding: var(--hf-s-sm);
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.06);
   transition: all 0.2s;
@@ -275,15 +275,15 @@ onMounted(() => {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 4px;
+  margin-bottom: var(--hf-s-xs);
 }
 .lp-card-label {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-weight: 500;
   color: var(--text-primary, rgba(255, 255, 255, 0.85));
 }
 .lp-card-check {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(100, 200, 140, 0.8);
 }
 .lp-card-pulse {
@@ -295,15 +295,15 @@ onMounted(() => {
 }
 
 .lp-card-period {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: rgba(255, 255, 255, 0.3);
-  margin-bottom: 6px;
+  margin-bottom: var(--hf-s-xs);
 }
 .lp-card-desc {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(255, 255, 255, 0.45);
   line-height: 1.5;
-  margin-bottom: 8px;
+  margin-bottom: var(--hf-s-sm);
   min-height: 32px;
 }
 .lp-card-footer {
@@ -313,7 +313,7 @@ onMounted(() => {
 }
 .lp-type-mini,
 .lp-dur-mini {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: rgba(255, 255, 255, 0.4);
 }
 
@@ -321,11 +321,11 @@ onMounted(() => {
    不在推荐时段的温和提示
    ============================================================ */
 .lp-quiet-note {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(255, 255, 255, 0.35);
   text-align: center;
-  padding: 12px;
-  border-radius: 8px;
+  padding: var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
   background: rgba(255, 255, 255, 0.02);
   border: 1px dashed rgba(255, 255, 255, 0.08);
 }

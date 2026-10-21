@@ -247,8 +247,8 @@ function formatTime(ts: number): string {
 <style scoped>
 .psp-block {
   border-top: 1px solid rgba(var(--accent-rgb), 0.08);
-  padding-top: 14px;
-  margin-top: 14px;
+  padding-top: var(--hf-s-md);
+  margin-top: var(--hf-s-md);
 }
 
 .psp-block:first-child {
@@ -261,15 +261,15 @@ function formatTime(ts: number): string {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 10px;
-  font-size: 13px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-sm);
+  font-size: var(--hf-f-sm);
   font-weight: 600;
   color: var(--text-primary, #e8e0d8);
 }
 
 .psp-disabled-hint {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   font-weight: 400;
   color: var(--text-dim, rgba(232, 224, 216, 0.48));
 }
@@ -278,9 +278,9 @@ function formatTime(ts: number): string {
   width: 100%;
   box-sizing: border-box;
   resize: vertical;
-  border-radius: 10px;
-  padding: 10px 12px;
-  font-size: 13px;
+  border-radius: var(--hf-r-md);
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  font-size: var(--hf-f-sm);
   line-height: 1.55;
   color: var(--text-primary, #e8e0d8);
   background: rgba(0, 0, 0, 0.18);
@@ -293,15 +293,15 @@ function formatTime(ts: number): string {
 
 .psp-actions {
   display: flex;
-  gap: 8px;
-  margin-top: 10px;
+  gap: var(--hf-s-sm);
+  margin-top: var(--hf-s-sm);
   flex-wrap: wrap;
 }
 
 .psp-fraud-result {
-  margin-top: 12px;
-  border-radius: 12px;
-  padding: 12px 14px;
+  margin-top: var(--hf-s-md);
+  border-radius: var(--hf-r-md);
+  padding: var(--hf-s-md) var(--hf-s-md);
   background: rgba(var(--accent-rgb), 0.06);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
 }
@@ -309,118 +309,118 @@ function formatTime(ts: number): string {
 .psp-risk-row {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--hf-s-sm);
   flex-wrap: wrap;
 }
 
 .psp-risk-badge {
-  padding: 2px 10px;
-  border-radius: 999px;
-  font-size: 12px;
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
+  font-size: var(--hf-f-xs);
   font-weight: 700;
   color: #2a241e;
 }
 
 .psp-risk-type {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-weight: 600;
 }
 
 .psp-risk-confidence {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-dim, rgba(232, 224, 216, 0.48));
 }
 
 .psp-warning {
-  margin: 10px 0 8px;
-  font-size: 13px;
+  margin: var(--hf-s-sm) 0 var(--hf-s-sm);
+  font-size: var(--hf-f-sm);
   line-height: 1.5;
 }
 
 .psp-keywords {
   display: flex;
-  gap: 6px;
+  gap: var(--hf-s-xs);
   flex-wrap: wrap;
-  margin-bottom: 8px;
+  margin-bottom: var(--hf-s-sm);
 }
 
 .psp-keyword-chip {
-  padding: 2px 8px;
-  border-radius: 999px;
-  font-size: 11px;
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
+  font-size: var(--hf-f-xs);
   background: rgba(var(--accent-rgb), 0.14);
   border: 1px solid rgba(var(--accent-rgb), 0.18);
 }
 
 .psp-suggestions {
   margin: 0;
-  padding-left: 18px;
-  font-size: 12px;
+  padding-left: var(--hf-s-lg);
+  font-size: var(--hf-f-xs);
   line-height: 1.7;
   color: var(--text-dim, rgba(232, 224, 216, 0.48));
 }
 
 .psp-clean-hint {
-  margin-top: 10px;
-  font-size: 12px;
+  margin-top: var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
   color: #8a9a7a;
 }
 
 .psp-stats {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .psp-stat {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2px;
-  padding: 8px 4px;
-  border-radius: 10px;
+  gap: var(--hf-s-xxs);
+  padding: var(--hf-s-sm) var(--hf-s-xs);
+  border-radius: var(--hf-r-md);
   background: rgba(0, 0, 0, 0.16);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
 }
 
 .psp-stat b {
-  font-size: 17px;
+  font-size: var(--hf-f-md);
 }
 
 .psp-stat span {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-dim, rgba(232, 224, 216, 0.48));
 }
 
 .psp-last-checkin {
-  margin-top: 10px;
-  font-size: 12px;
+  margin-top: var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
   color: var(--text-dim, rgba(232, 224, 216, 0.48));
 }
 
 .psp-checkin-list {
   list-style: none;
-  margin: 10px 0 0;
+  margin: var(--hf-s-sm) 0 0;
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 
 .psp-checkin-item {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 12px;
-  padding: 6px 10px;
-  border-radius: 8px;
+  gap: var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
   background: rgba(0, 0, 0, 0.12);
 }
 
 .psp-checkin-type {
-  padding: 1px 7px;
-  border-radius: 999px;
-  font-size: 11px;
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
+  font-size: var(--hf-f-xs);
   background: rgba(var(--accent-rgb), 0.14);
 }
 
@@ -447,7 +447,7 @@ function formatTime(ts: number): string {
 
 .psp-call-form {
   display: flex;
-  gap: 8px;
+  gap: var(--hf-s-sm);
   flex-wrap: wrap;
   align-items: center;
 }
@@ -455,9 +455,9 @@ function formatTime(ts: number): string {
 .psp-input {
   flex: 1 1 180px;
   min-width: 0;
-  border-radius: 10px;
-  padding: 8px 12px;
-  font-size: 13px;
+  border-radius: var(--hf-r-md);
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  font-size: var(--hf-f-sm);
   color: var(--text-primary, #e8e0d8);
   background: rgba(0, 0, 0, 0.18);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
@@ -470,36 +470,36 @@ function formatTime(ts: number): string {
 .psp-delay {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  font-size: 12px;
+  gap: var(--hf-s-xs);
+  font-size: var(--hf-f-xs);
   color: var(--text-dim, rgba(232, 224, 216, 0.48));
 }
 
 .psp-delay input {
   width: 56px;
-  border-radius: 8px;
-  padding: 6px 8px;
-  font-size: 13px;
+  border-radius: var(--hf-r-sm);
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  font-size: var(--hf-f-sm);
   color: var(--text-primary, #e8e0d8);
   background: rgba(0, 0, 0, 0.18);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
 }
 
 .psp-call-active {
-  margin-top: 12px;
-  border-radius: 12px;
-  padding: 12px 14px;
+  margin-top: var(--hf-s-md);
+  border-radius: var(--hf-r-md);
+  padding: var(--hf-s-md) var(--hf-s-md);
   background: rgba(196, 106, 90, 0.08);
   border: 1px solid rgba(196, 106, 90, 0.25);
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--hf-s-xs);
   align-items: flex-start;
 }
 
 .psp-call-ringing {
   margin: 0;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-weight: 700;
   color: #c46a5a;
   animation: psp-ring 1.1s ease-in-out infinite;
@@ -507,18 +507,18 @@ function formatTime(ts: number): string {
 
 .psp-call-from {
   margin: 0;
-  font-size: 14px;
+  font-size: var(--hf-f-base);
 }
 
 .psp-call-phone {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-dim, rgba(232, 224, 216, 0.48));
-  margin-left: 6px;
+  margin-left: var(--hf-s-xs);
 }
 
 .psp-call-reason-text {
   margin: 0;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-dim, rgba(232, 224, 216, 0.48));
 }
 

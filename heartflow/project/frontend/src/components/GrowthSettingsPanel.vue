@@ -70,19 +70,19 @@ const GATED: Row[] = [
   border-radius: calc(var(--hf-radius) * 0.8);
 }
 .gsp-head { display: flex; align-items: center; justify-content: space-between; }
-.gsp-title { margin: 0; font-size: 14px; letter-spacing: 1px; }
+.gsp-title { margin: 0; font-size: var(--hf-f-base); letter-spacing: 1px; }
 .gsp-reset {
-  padding: 2px 10px; font-size: 11px; cursor: pointer;
-  border: 1px solid var(--hf-border); border-radius: 999px;
+  padding: var(--hf-s-xxs) var(--hf-s-sm); font-size: var(--hf-f-xs); cursor: pointer;
+  border: 1px solid var(--hf-border); border-radius: var(--hf-r-pill);
   background: transparent; color: inherit;
 }
-.gsp-sub { margin: 6px 0 12px; font-size: 11px; opacity: 0.55; line-height: 1.6; }
-.gsp-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
-.gsp-row { display: flex; flex-direction: column; gap: 2px; }
-.gsp-label { display: flex; align-items: center; gap: 8px; cursor: pointer; }
-.gsp-name { font-size: 13px; }
-.gsp-flag { font-size: 10px; opacity: 0.7; }
-.gsp-hint { margin: 0 0 0 24px; font-size: 11px; opacity: 0.45; }
-.gsp-gated-title { margin: 14px 0 8px; font-size: 11px; opacity: 0.6; letter-spacing: 1px; }
+.gsp-sub { margin: var(--hf-s-xs) 0 var(--hf-s-md); font-size: var(--hf-f-xs); opacity: 0.55; line-height: 1.6; }
+.gsp-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--hf-s-sm); }
+.gsp-row { display: flex; flex-direction: column; gap: var(--hf-s-xxs); }
+.gsp-label { display: flex; align-items: center; gap: var(--hf-s-sm); cursor: pointer; }
+.gsp-name { font-size: var(--hf-f-sm); }
+.gsp-flag { font-size: var(--hf-f-micro); opacity: 0.7; }
+.gsp-hint { margin: 0 0 0 var(--hf-s-2xl); font-size: var(--hf-f-xs); opacity: 0.45; }
+.gsp-gated-title { margin: var(--hf-s-md) 0 var(--hf-s-sm); font-size: var(--hf-f-xs); opacity: 0.6; letter-spacing: 1px; }
 .gsp-row--gated .gsp-name { opacity: 0.85; }
 </style>

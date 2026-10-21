@@ -42,7 +42,7 @@
         </li>
       </ul>
       <p v-else class="pe-empty">暂无装修历史。</p>
-      <button class="pe-btn pe-btn-danger" @click="clearHistory" :disabled="!history.length" style="margin-top:8px">清空历史</button>
+      <button class="pe-btn pe-btn-danger" @click="clearHistory" :disabled="!history.length" style="margin-top:var(--hf-s-sm)">清空历史</button>
     </div>
 
     <!-- 批量操作 -->
@@ -141,9 +141,9 @@ function fmtTime(iso: string): string {
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding: 18px;
-  border-radius: 18px;
+  gap: var(--hf-s-md);
+  padding: var(--hf-s-lg);
+  border-radius: var(--hf-r-lg);
   background: rgba(14, 16, 24, 0.42);
   border: 1px solid rgba(255, 255, 255, 0.06);
   backdrop-filter: blur(10px);
@@ -152,30 +152,30 @@ function fmtTime(iso: string): string {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 .pe-panel-title {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-weight: 600;
   letter-spacing: 1px;
   color: rgba(240, 242, 255, 0.92);
 }
 .pe-panel-sub {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   letter-spacing: 1px;
   color: var(--text-low);
 }
 .pe-block {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 12px;
-  border-radius: 12px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.05);
 }
 .pe-block-label {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   font-weight: 600;
   letter-spacing: 1px;
   color: var(--text-medium);
@@ -183,16 +183,16 @@ function fmtTime(iso: string): string {
 .pe-row {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--hf-s-xs);
   flex-wrap: wrap;
 }
 .pe-btn {
-  padding: 8px 12px;
-  border-radius: 8px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(255, 255, 255, 0.1);
   background: rgba(255, 255, 255, 0.05);
   color: rgba(240, 242, 255, 0.8);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
 }
@@ -211,19 +211,19 @@ function fmtTime(iso: string): string {
   cursor: default;
 }
 .pe-select {
-  padding: 8px 10px;
+  padding: var(--hf-s-sm) var(--hf-s-sm);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   background: rgba(255, 255, 255, 0.04);
   color: rgba(240, 242, 255, 0.85);
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   outline: none;
   flex: 1;
   min-width: 100px;
 }
 .pe-previewing {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: #5ab8a0;
   flex: 1;
 }
@@ -233,20 +233,20 @@ function fmtTime(iso: string): string {
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 .pe-item {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px 10px;
-  border-radius: 10px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-sm) var(--hf-s-sm);
+  border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.05);
 }
 .pe-item-desc {
   flex: 1;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(240, 242, 255, 0.9);
   min-width: 0;
   overflow: hidden;
@@ -254,13 +254,13 @@ function fmtTime(iso: string): string {
   white-space: nowrap;
 }
 .pe-item-meta {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: var(--text-low);
   font-variant-numeric: tabular-nums;
 }
 .pe-empty {
   margin: 0;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-low);
   text-align: center;
 }

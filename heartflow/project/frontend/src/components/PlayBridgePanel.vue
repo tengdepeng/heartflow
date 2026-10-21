@@ -143,28 +143,28 @@ function priLabel(p: PlayRecommendation['priority']): string {
 .pbp {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: var(--hf-s-md);
   background: linear-gradient(160deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
   border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 14px;
-  padding: 18px;
+  border-radius: var(--hf-r-lg);
+  padding: var(--hf-s-lg);
 }
 .pbp-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .pbp-title {
-  font-size: 15px;
+  font-size: var(--hf-f-base);
   font-weight: 700;
   letter-spacing: 0.04em;
   color: var(--text-strong, #e8e6e1);
 }
 .pbp-badge {
-  font-size: 12px;
-  padding: 3px 10px;
-  border-radius: 999px;
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
   background: rgba(255, 255, 255, 0.08);
   border: 1px solid rgba(255, 255, 255, 0.14);
   color: var(--text-soft, #c9c5bc);
@@ -172,59 +172,59 @@ function priLabel(p: PlayRecommendation['priority']): string {
 .pbp-card {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 12px 14px;
-  border-radius: 10px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-md) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(0, 0, 0, 0.16);
   border: 1px solid rgba(255, 255, 255, 0.07);
 }
 .pbp-card-t {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-weight: 700;
   letter-spacing: 0.06em;
   opacity: 0.75;
 }
 .pbp-stat-row {
   display: flex;
-  gap: 18px;
+  gap: var(--hf-s-lg);
   flex-wrap: wrap;
 }
 .pbp-stat {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2px;
+  gap: var(--hf-s-xxs);
 }
 .pbp-stat b {
-  font-size: 17px;
+  font-size: var(--hf-f-md);
 }
 .pbp-stat span {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   opacity: 0.65;
 }
 .pbp-milestone-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 .pbp-milestone-chip,
 .pbp-tag {
-  font-size: 11px;
-  padding: 2px 8px;
-  border-radius: 999px;
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
   background: rgba(255, 255, 255, 0.07);
   border: 1px solid rgba(255, 255, 255, 0.1);
 }
 .pbp-roi-list {
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: var(--hf-s-xs);
 }
 .pbp-roi-row {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 11px;
+  gap: var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
 }
 .pbp-roi-label {
   width: 84px;
@@ -233,13 +233,13 @@ function priLabel(p: PlayRecommendation['priority']): string {
 .pbp-roi-track {
   flex: 1;
   height: 5px;
-  border-radius: 999px;
+  border-radius: var(--hf-r-pill);
   background: rgba(255, 255, 255, 0.08);
   overflow: hidden;
 }
 .pbp-roi-fill {
   height: 100%;
-  border-radius: 999px;
+  border-radius: var(--hf-r-pill);
   background: #8a9a7a;
 }
 .pbp-roi-count {
@@ -248,12 +248,12 @@ function priLabel(p: PlayRecommendation['priority']): string {
   opacity: 0.8;
 }
 .pbp-roi-suggest {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   opacity: 0.75;
 }
 .pbp-heatmap-row {
   display: flex;
-  gap: 14px;
+  gap: var(--hf-s-md);
   align-items: flex-end;
   height: 64px;
 }
@@ -261,33 +261,33 @@ function priLabel(p: PlayRecommendation['priority']): string {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
+  gap: var(--hf-s-xs);
   height: 100%;
   justify-content: flex-end;
 }
 .pbp-heat-bar {
   width: 22px;
-  border-radius: 5px 5px 0 0;
+  border-radius: var(--hf-r-xs) var(--hf-r-xs) 0 0;
   background: linear-gradient(180deg, #f0c040, #c46a5a);
 }
 .pbp-heat-label {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   opacity: 0.7;
 }
 .pbp-heat-peak {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   opacity: 0.75;
 }
 .pbp-profile-row {
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: var(--hf-s-xs);
 }
 .pbp-profile-item {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 11px;
+  gap: var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
 }
 .pbp-profile-name {
   width: 60px;
@@ -296,13 +296,13 @@ function priLabel(p: PlayRecommendation['priority']): string {
 .pbp-profile-track {
   flex: 1;
   height: 5px;
-  border-radius: 999px;
+  border-radius: var(--hf-r-pill);
   background: rgba(255, 255, 255, 0.08);
   overflow: hidden;
 }
 .pbp-profile-fill {
   height: 100%;
-  border-radius: 999px;
+  border-radius: var(--hf-r-pill);
   background: #8a9a7a;
 }
 .pbp-profile-pct {
@@ -313,19 +313,19 @@ function priLabel(p: PlayRecommendation['priority']): string {
 .pbp-tag-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 .pbp-rec-row {
   display: flex;
-  gap: 8px;
+  gap: var(--hf-s-sm);
   align-items: flex-start;
 }
 .pbp-rec-pri {
   flex-shrink: 0;
-  font-size: 10px;
-  padding: 2px 6px;
-  border-radius: 6px;
-  margin-top: 2px;
+  font-size: var(--hf-f-micro);
+  padding: var(--hf-s-xxs) var(--hf-s-xs);
+  border-radius: var(--hf-r-xs);
+  margin-top: var(--hf-s-xxs);
 }
 .pbp-rec-pri--high {
   background: rgba(196, 106, 90, 0.25);
@@ -342,8 +342,8 @@ function priLabel(p: PlayRecommendation['priority']): string {
 .pbp-rec-body {
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  font-size: 12px;
+  gap: var(--hf-s-xxs);
+  font-size: var(--hf-f-xs);
 }
 .pbp-rec-cat {
   font-weight: 600;

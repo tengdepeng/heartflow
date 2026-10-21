@@ -117,49 +117,49 @@ const TREND_LABELS: Record<string, string> = {
 
 <style scoped>
 .mn-panel {
-  margin: 22px auto 0;
+  margin: var(--hf-s-xl) auto 0;
   max-width: 720px;
-  padding: 18px 20px;
-  border-radius: 14px;
+  padding: var(--hf-s-lg) var(--hf-s-xl);
+  border-radius: var(--hf-r-lg);
   background: var(--card-bg);
   border: 1px solid var(--border);
 }
 .mn-panel-head {
   display: flex;
   align-items: baseline;
-  gap: 10px;
-  margin-bottom: 14px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-md);
 }
 .mn-panel-title {
-  font-size: 15px;
+  font-size: var(--hf-f-base);
   font-weight: 600;
   letter-spacing: 1px;
   color: var(--text-high);
 }
 .mn-panel-sub {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-dim);
 }
 .mn-empty {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
-  padding: 24px 0;
+  gap: var(--hf-s-xs);
+  padding: var(--hf-s-2xl) 0;
   color: var(--text-dim);
 }
 .mn-empty span {
-  font-size: 28px;
+  font-size: var(--hf-f-3xl);
 }
 .mn-empty p {
   margin: 0;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
 }
 .mn-overview {
   display: flex;
   align-items: center;
-  gap: 24px;
-  padding: 12px 0;
+  gap: var(--hf-s-2xl);
+  padding: var(--hf-s-md) 0;
 }
 .mn-score-ring {
   flex: 0 0 108px;
@@ -174,55 +174,55 @@ const TREND_LABELS: Record<string, string> = {
   background: rgba(52, 211, 153, 0.08);
 }
 .mn-score-num {
-  font-size: 30px;
+  font-size: var(--hf-f-3xl);
   font-weight: 700;
   color: var(--text-high);
   font-variant-numeric: tabular-nums;
 }
 .mn-score-label {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-dim);
 }
 .mn-score-grid {
   flex: 1;
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 .mn-score-cell {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2px;
-  padding: 10px;
-  border-radius: 10px;
+  gap: var(--hf-s-xxs);
+  padding: var(--hf-s-sm);
+  border-radius: var(--hf-r-md);
   background: rgba(232, 224, 216, 0.05);
 }
 .mn-cell-val {
-  font-size: 18px;
+  font-size: var(--hf-f-lg);
   font-weight: 600;
   color: var(--text-high);
   font-variant-numeric: tabular-nums;
 }
 .mn-cell-label {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-dim);
 }
 .mn-block {
-  padding: 12px 0;
+  padding: var(--hf-s-md) 0;
   border-top: 1px dashed var(--border);
 }
 .mn-block-label {
   display: block;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   letter-spacing: 1px;
   color: var(--text-medium);
-  margin-bottom: 10px;
+  margin-bottom: var(--hf-s-sm);
 }
 .mn-macro {
   display: flex;
   height: 14px;
-  border-radius: 999px;
+  border-radius: var(--hf-r-pill);
   overflow: hidden;
   background: rgba(232, 224, 216, 0.08);
 }
@@ -231,15 +231,15 @@ const TREND_LABELS: Record<string, string> = {
 }
 .mn-legend {
   display: flex;
-  gap: 14px;
-  margin-top: 8px;
+  gap: var(--hf-s-md);
+  margin-top: var(--hf-s-sm);
   flex-wrap: wrap;
 }
 .mn-legend-item {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  font-size: 12px;
+  gap: var(--hf-s-xs);
+  font-size: var(--hf-f-xs);
   color: var(--text-medium);
 }
 .mn-legend-item i {
@@ -249,19 +249,19 @@ const TREND_LABELS: Record<string, string> = {
   display: inline-block;
 }
 .mn-hint {
-  margin: 10px 0 0;
-  font-size: 12px;
+  margin: var(--hf-s-sm) 0 0;
+  font-size: var(--hf-f-xs);
   color: var(--text-dim);
 }
 .mn-cats {
   display: flex;
-  gap: 8px;
+  gap: var(--hf-s-sm);
   flex-wrap: wrap;
 }
 .mn-cat {
-  padding: 5px 12px;
-  border-radius: 999px;
-  font-size: 12px;
+  padding: var(--hf-s-xs) var(--hf-s-md);
+  border-radius: var(--hf-r-pill);
+  font-size: var(--hf-f-xs);
   border: 1px solid var(--border);
   color: var(--text-dim);
 }
@@ -279,23 +279,23 @@ const TREND_LABELS: Record<string, string> = {
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .mn-rec {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 9px 12px;
-  border-radius: 10px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(232, 224, 216, 0.05);
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
 }
 .mn-rec-pri {
   flex: 0 0 24px;
   text-align: center;
-  font-size: 11px;
-  border-radius: 6px;
-  padding: 2px 0;
+  font-size: var(--hf-f-xs);
+  border-radius: var(--hf-r-xs);
+  padding: var(--hf-s-xxs) 0;
 }
 .mn-rec.high .mn-rec-pri {
   background: rgba(239, 68, 68, 0.15);
@@ -319,9 +319,9 @@ const TREND_LABELS: Record<string, string> = {
 }
 .mn-trend-badge {
   display: inline-block;
-  padding: 5px 12px;
-  border-radius: 999px;
-  font-size: 12px;
+  padding: var(--hf-s-xs) var(--hf-s-md);
+  border-radius: var(--hf-r-pill);
+  font-size: var(--hf-f-xs);
 }
 .mn-trend-badge.improving {
   background: rgba(52, 211, 153, 0.15);
@@ -336,8 +336,8 @@ const TREND_LABELS: Record<string, string> = {
   color: #f0c040;
 }
 .mn-insight {
-  margin: 10px 0 0;
-  font-size: 12px;
+  margin: var(--hf-s-sm) 0 0;
+  font-size: var(--hf-f-xs);
   color: var(--text-medium);
   line-height: 1.6;
 }

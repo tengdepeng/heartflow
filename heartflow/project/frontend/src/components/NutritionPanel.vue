@@ -168,71 +168,71 @@ watch([gender, age, weight, height, activityLevel, goal], recalc, { immediate: t
 .np {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: var(--hf-s-md);
 }
 .np-head {
   display: flex;
   align-items: baseline;
-  gap: 10px;
+  gap: var(--hf-s-sm);
   flex-wrap: wrap;
 }
 .np-title {
-  font-size: 16px;
+  font-size: var(--hf-f-md);
   font-weight: 700;
 }
 .np-sub {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   opacity: 0.6;
 }
 .np-block {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding: 12px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-md);
   border: 1px solid rgba(var(--accent-rgb), 0.18);
-  border-radius: 10px;
+  border-radius: var(--hf-r-md);
   background: rgba(var(--accent-rgb), 0.05);
 }
 .np-block-label {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-weight: 600;
   opacity: 0.7;
 }
 .np-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 .np-field {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--hf-s-xs);
 }
 .np-field-name {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   opacity: 0.6;
 }
 .np-input,
 .np-select {
-  padding: 6px 8px;
-  border-radius: 8px;
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.3);
   background: transparent;
   color: inherit;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
 }
 .np-energy {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 .np-energy-card {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2px;
-  padding: 12px;
-  border-radius: 10px;
+  gap: var(--hf-s-xxs);
+  padding: var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   border: 1px solid rgba(var(--accent-rgb), 0.15);
 }
 .np-energy-card--main {
@@ -240,35 +240,35 @@ watch([gender, age, weight, height, activityLevel, goal], recalc, { immediate: t
   background: rgba(var(--accent-rgb), 0.12);
 }
 .np-energy-label {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   opacity: 0.6;
 }
 .np-energy-val {
-  font-size: 22px;
+  font-size: var(--hf-f-xl);
 }
 .np-energy-unit {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   opacity: 0.6;
 }
 .np-range {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   opacity: 0.7;
   margin: 0;
 }
 .np-macros {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 .np-macro {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--hf-s-xs);
 }
 .np-macro-head {
   display: flex;
   justify-content: space-between;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
 }
 .np-macro-name {
   font-weight: 600;
@@ -279,7 +279,7 @@ watch([gender, age, weight, height, activityLevel, goal], recalc, { immediate: t
 .np-macro-bar,
 .np-meal-bar {
   height: 8px;
-  border-radius: 999px;
+  border-radius: var(--hf-r-pill);
   background: rgba(var(--accent-rgb), 0.12);
   overflow: hidden;
 }
@@ -287,33 +287,33 @@ watch([gender, age, weight, height, activityLevel, goal], recalc, { immediate: t
 .np-meal-fill {
   display: block;
   height: 100%;
-  border-radius: 999px;
+  border-radius: var(--hf-r-pill);
   background: var(--accent);
 }
 .np-macro-meta {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   opacity: 0.55;
 }
 .np-meals {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .np-meal {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 .np-meal-name {
   flex: 0 0 44px;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
 }
 .np-meal-bar {
   flex: 1;
 }
 .np-meal-val {
   flex: 0 0 64px;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   text-align: right;
   opacity: 0.8;
 }

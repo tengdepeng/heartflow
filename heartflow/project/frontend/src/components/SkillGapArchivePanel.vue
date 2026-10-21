@@ -160,9 +160,9 @@ function gapWidth(g: { gapSize: number }): string {
 .sgp-panel {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding: 16px;
-  border-radius: 14px;
+  gap: var(--hf-s-md);
+  padding: var(--hf-s-lg);
+  border-radius: var(--hf-r-lg);
   background: rgba(var(--bg-card-rgb), 0.5);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
 }
@@ -171,11 +171,11 @@ function gapWidth(g: { gapSize: number }): string {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .sgp-title {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-weight: 500;
   color: var(--text-high);
   letter-spacing: 0.02em;
@@ -183,9 +183,9 @@ function gapWidth(g: { gapSize: number }): string {
 
 .sgp-badge {
   flex-shrink: 0;
-  padding: 3px 10px;
-  border-radius: 999px;
-  font-size: 10px;
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
+  font-size: var(--hf-f-micro);
   border: 1px solid;
 }
 
@@ -209,7 +209,7 @@ function gapWidth(g: { gapSize: number }): string {
 
 .sgp-empty {
   margin: 0;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   line-height: 1.7;
   color: var(--text-secondary);
 }
@@ -217,12 +217,12 @@ function gapWidth(g: { gapSize: number }): string {
 .sgp-block {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 
 .sgp-block-title {
   margin: 0;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-weight: 500;
   color: var(--text-secondary);
   letter-spacing: 0.03em;
@@ -231,50 +231,50 @@ function gapWidth(g: { gapSize: number }): string {
 .sgp-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .sgp-cell {
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  padding: 10px 8px;
-  border-radius: 10px;
+  gap: var(--hf-s-xxs);
+  padding: var(--hf-s-sm) var(--hf-s-sm);
+  border-radius: var(--hf-r-md);
   background: var(--bg-card);
   border: 1px solid rgba(var(--accent-rgb), 0.06);
 }
 
 .sgp-cell b {
-  font-size: 16px;
+  font-size: var(--hf-f-md);
   font-weight: 600;
   color: var(--text-high);
   line-height: 1.2;
 }
 
 .sgp-cell-name {
-  font-size: 12px !important;
+  font-size: var(--hf-f-xs) !important;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .sgp-cell span {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: var(--text-dim);
 }
 
 .sgp-gaps {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .sgp-gap {
   display: flex;
   flex-direction: column;
-  gap: 5px;
-  padding: 10px 12px;
-  border-radius: 10px;
+  gap: var(--hf-s-xs);
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: var(--bg-card);
   border: 1px solid rgba(var(--accent-rgb), 0.06);
 }
@@ -283,20 +283,20 @@ function gapWidth(g: { gapSize: number }): string {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .sgp-gap-name {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-weight: 500;
   color: var(--text-high);
 }
 
 .sgp-priority {
   flex-shrink: 0;
-  padding: 2px 8px;
-  border-radius: 999px;
-  font-size: 10px;
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
+  font-size: var(--hf-f-micro);
   border: 1px solid;
 }
 
@@ -306,35 +306,35 @@ function gapWidth(g: { gapSize: number }): string {
 .sgp-priority--low { color: var(--text-secondary); border-color: rgba(var(--accent-rgb), 0.2); background: rgba(var(--accent-rgb), 0.06); }
 
 .sgp-gap-meta {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-low);
 }
 
 .sgp-gap-bar {
   height: 5px;
-  border-radius: 999px;
+  border-radius: var(--hf-r-pill);
   background: rgba(var(--accent-rgb), 0.08);
   overflow: hidden;
 }
 
 .sgp-gap-fill {
   height: 100%;
-  border-radius: 999px;
+  border-radius: var(--hf-r-pill);
   background: linear-gradient(90deg, #c46a5a, #f0c040);
 }
 
 .sgp-roadmap {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .sgp-stage {
   display: flex;
   align-items: flex-start;
-  gap: 10px;
-  padding: 10px 12px;
-  border-radius: 10px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: var(--bg-card);
   border: 1px solid rgba(var(--accent-rgb), 0.06);
 }
@@ -347,7 +347,7 @@ function gapWidth(g: { gapSize: number }): string {
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   font-weight: 600;
   color: var(--bg-card);
   background: linear-gradient(135deg, #6b9fc4, #8a9a7a);
@@ -356,18 +356,18 @@ function gapWidth(g: { gapSize: number }): string {
 .sgp-stage-body {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--hf-s-xxs);
   min-width: 0;
 }
 
 .sgp-stage-name {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-weight: 500;
   color: var(--text-high);
 }
 
 .sgp-stage-skills {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-low);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -375,22 +375,22 @@ function gapWidth(g: { gapSize: number }): string {
 }
 
 .sgp-stage-meta {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: var(--text-dim);
 }
 
 .sgp-milestones {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .sgp-milestone {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  padding: 10px 12px;
-  border-radius: 10px;
+  gap: var(--hf-s-xs);
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: var(--bg-card);
   border: 1px solid rgba(var(--accent-rgb), 0.06);
 }
@@ -399,24 +399,24 @@ function gapWidth(g: { gapSize: number }): string {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .sgp-milestone-title {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-weight: 500;
   color: var(--text-high);
 }
 
 .sgp-milestone-readiness {
   flex-shrink: 0;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-weight: 600;
   color: #8a9a7a;
 }
 
 .sgp-milestone-suggestion {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-low);
 }
 
@@ -426,15 +426,15 @@ function gapWidth(g: { gapSize: number }): string {
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .sgp-insight {
   display: flex;
   align-items: flex-start;
-  gap: 8px;
-  padding: 10px 12px;
-  border-radius: 10px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(var(--accent-rgb), 0.05);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
 }
@@ -442,24 +442,24 @@ function gapWidth(g: { gapSize: number }): string {
 .sgp-insight-mark {
   flex-shrink: 0;
   color: #f0c040;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   line-height: 1.6;
 }
 
 .sgp-insight-text {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--hf-s-xxs);
 }
 
 .sgp-insight-text b {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-weight: 500;
   color: var(--text-high);
 }
 
 .sgp-insight-text span {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   line-height: 1.6;
   color: var(--text-low);
 }

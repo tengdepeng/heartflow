@@ -1052,7 +1052,7 @@ function pct(n: number): number {
 /* ---- 装饰性头部 ---- */
 .pavilion-header {
   text-align: center;
-  padding: 48px 0 24px;
+  padding: var(--hf-s-5xl) 0 var(--hf-s-2xl);
   position: relative;
   z-index: 1;
 }
@@ -1060,8 +1060,8 @@ function pct(n: number): number {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
-  margin-bottom: 16px;
+  gap: var(--hf-s-md);
+  margin-bottom: var(--hf-s-lg);
 }
 .orn-line {
   display: block;
@@ -1071,31 +1071,31 @@ function pct(n: number): number {
 }
 .orn-diamond {
   color: var(--accent);
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   opacity: 0.7;
 }
 .header-kicker {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
   letter-spacing: 1.5px;
-  margin: 0 0 12px;
+  margin: 0 0 var(--hf-s-md);
   font-weight: 300;
 }
 .header-title {
   font-family: var(--font-heading-zh);
-  font-size: 28px;
+  font-size: var(--hf-f-3xl);
   font-weight: 500;
   letter-spacing: 4px;
   color: var(--text-high);
-  margin: 0 0 24px;
+  margin: 0 0 var(--hf-s-2xl);
 }
 
 /* ---- 统计概览卡片 ---- */
 .stats-overview {
   display: flex;
-  gap: 8px;
-  padding: 14px 16px;
-  border-radius: 12px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-md) var(--hf-s-lg);
+  border-radius: var(--hf-r-md);
   background: var(--bg-card);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
 }
@@ -1104,18 +1104,18 @@ function pct(n: number): number {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 3px;
+  gap: var(--hf-s-xxs);
   border-right: 1px solid rgba(var(--accent-rgb), 0.08);
 }
 .stat-item:last-child { border-right: none; }
 .stat-value {
-  font-size: 20px;
+  font-size: var(--hf-f-xl);
   font-weight: 600;
   color: var(--text-high);
   line-height: 1.2;
 }
 .stat-label {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: var(--text-secondary);
   text-transform: uppercase;
   letter-spacing: 0.5px;
@@ -1125,20 +1125,20 @@ function pct(n: number): number {
 .filter-bar {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  margin-bottom: 18px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-lg);
   position: relative;
   z-index: 1;
 }
 .search-row { width: 100%; }
 .search-input {
   width: 100%;
-  padding: 9px 14px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
-  border-radius: 10px;
+  border-radius: var(--hf-r-md);
   background: rgba(var(--bg-card-rgb), 0.5);
   color: var(--text-high);
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-family: inherit;
   outline: none;
   box-sizing: border-box;
@@ -1150,20 +1150,20 @@ function pct(n: number): number {
 /* ---- Tab 导航栏 ---- */
 .tab-bar {
   display: flex;
-  gap: 4px;
+  gap: var(--hf-s-xs);
   background: var(--card-bg);
-  border-radius: 10px;
-  padding: 3px;
+  border-radius: var(--hf-r-md);
+  padding: var(--hf-s-xxs);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
 }
 .tab-btn {
   flex: 1;
-  padding: 6px 0;
-  border-radius: 8px;
+  padding: var(--hf-s-xs) 0;
+  border-radius: var(--hf-r-sm);
   border: 1px solid transparent;
   background: transparent;
   color: var(--text-secondary);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
   transition: all 0.2s;
@@ -1181,7 +1181,7 @@ function pct(n: number): number {
 /* ---- 领域筛选 ---- */
 .domain-filter-row {
   display: flex;
-  gap: 4px;
+  gap: var(--hf-s-xs);
   flex-wrap: wrap;
 }
 .domain-btn-sm {
@@ -1189,32 +1189,32 @@ function pct(n: number): number {
   align-items: center;
   justify-content: center;
   
-  padding: 3px 8px;
-  border-radius: 6px;
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-xs);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   background: transparent;
   color: var(--text-low);
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   font-family: inherit;
   cursor: pointer;
   transition: all 0.15s;
 
-  min-height: 26px;
+  min-height: var(--hf-ctrl-mini);
 }
 .domain-btn-sm:hover { color: rgba(var(--text-primary-rgb), 0.6); }
 .domain-btn-sm.active { color: var(--text-high); border-color: currentColor; }
 
 /* ---- 穹顶星光（愿景） ---- */
 .dome-section {
-  margin-bottom: 20px;
+  margin-bottom: var(--hf-s-xl);
   position: relative;
   z-index: 1;
 }
-.vision-header { margin-bottom: 10px; }
+.vision-header { margin-bottom: var(--hf-s-sm); }
 .dome-stars {
   height: 80px;
   position: relative;
-  border-radius: 14px;
+  border-radius: var(--hf-r-lg);
   background: radial-gradient(ellipse at 50% 0%, rgba(var(--accent-rgb), 0.08), transparent 80%);
   border: 1px solid rgba(var(--accent-rgb), 0.06);
   overflow: hidden;
@@ -1246,7 +1246,7 @@ function pct(n: number): number {
 
 /* ---- 目标与计划层级 ---- */
 .goal-tier {
-  margin-bottom: 20px;
+  margin-bottom: var(--hf-s-xl);
   position: relative;
   z-index: 1;
 }
@@ -1254,20 +1254,20 @@ function pct(n: number): number {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 10px;
-  font-size: 14px;
+  margin-bottom: var(--hf-s-sm);
+  font-size: var(--hf-f-base);
   font-weight: 500;
   color: var(--text-secondary);
 }
 .btn-add-sm {
   width: 28px;
   height: 28px;
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
   background: var(--bg-card);
   color: var(--text-secondary);
   cursor: pointer;
-  font-size: 16px;
+  font-size: var(--hf-f-md);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1283,14 +1283,14 @@ function pct(n: number): number {
 .goal-cards {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 .goal-card {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 10px 14px;
-  border-radius: 10px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: var(--bg-card);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   transition: all 0.3s ease;
@@ -1301,7 +1301,7 @@ function pct(n: number): number {
   content: '';
   position: absolute;
   inset: 0;
-  border-radius: 10px;
+  border-radius: var(--hf-r-md);
   background: radial-gradient(ellipse at 30% 50%, rgba(var(--accent-rgb), 0.04), transparent 70%);
   opacity: 0;
   transition: opacity 0.3s;
@@ -1318,45 +1318,45 @@ function pct(n: number): number {
 .card-body {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--hf-s-sm);
   flex: 1;
   cursor: pointer;
 }
 .card-body:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
 }
-.card-icon { font-size: 18px; flex-shrink: 0; }
+.card-icon { font-size: var(--hf-icon-sm); flex-shrink: 0; }
 .card-info { flex: 1; min-width: 0; }
 .card-title {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   color: var(--text-high);
   display: block;
 }
 .card-meta {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: var(--text-dim);
 }
 .line-through { text-decoration: line-through; opacity: 0.5; }
 .child-count {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: var(--text-secondary);
 }
 
 /* ---- 卡片操作按钮 ---- */
 .card-actions {
   display: flex;
-  gap: 4px;
+  gap: var(--hf-s-xs);
 }
 .act-btn {
   width: 24px;
   height: 24px;
-  border-radius: 6px;
+  border-radius: var(--hf-r-xs);
   border: none;
   background: transparent;
   cursor: pointer;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   opacity: 0.4;
   display: flex;
   align-items: center;
@@ -1370,37 +1370,37 @@ function pct(n: number): number {
 .progress-wrap {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--hf-s-xs);
   flex-shrink: 0;
 }
 .progress-bar {
   width: 44px;
   height: 4px;
-  border-radius: 2px;
+  border-radius: var(--hf-r-hair);
   background: rgba(var(--accent-rgb), 0.12);
   overflow: hidden;
 }
 .progress-fill {
   height: 100%;
-  border-radius: 2px;
+  border-radius: var(--hf-r-hair);
   background: var(--accent);
   transition: width 0.4s ease;
 }
 .progress-text {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: var(--text-low);
   min-width: 22px;
   text-align: right;
 }
 
 /* ---- 计划层 ---- */
-.plan-check { font-size: 16px; cursor: pointer; flex-shrink: 0; }
+.plan-check { font-size: var(--hf-f-md); cursor: pointer; flex-shrink: 0; }
 .plan-check:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
-  border-radius: 4px;
+  border-radius: var(--hf-r-xs);
 }
-.plan-progress { font-size: 11px; color: var(--text-dim); }
+.plan-progress { font-size: var(--hf-f-xs); color: var(--text-dim); }
 .plan-card.done { opacity: 0.55; }
 
 /* ---- 计划删除按钮 (lp-del) ---- */
@@ -1412,7 +1412,7 @@ function pct(n: number): number {
   background: transparent;
   color: var(--text-faint);
   cursor: pointer;
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   opacity: 0;
   display: flex;
   align-items: center;
@@ -1424,31 +1424,31 @@ function pct(n: number): number {
 
 /* ---- 目标关联 ---- */
 .goal-links {
-  margin-bottom: 20px;
+  margin-bottom: var(--hf-s-xl);
   position: relative;
   z-index: 1;
 }
 .link-hint {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
   display: block;
-  margin-bottom: 6px;
+  margin-bottom: var(--hf-s-xs);
 }
-.link-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.link-chips { display: flex; gap: var(--hf-s-xs); flex-wrap: wrap; }
 .link-chip {
-  padding: 4px 10px;
-  border-radius: 8px;
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
   border: 1px solid;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
 }
 
 /* ---- 职业发展与财富规划 ---- */
 .career-zone,
 .wealth-zone {
-  margin-bottom: 20px;
-  padding: 14px;
-  border-radius: 12px;
+  margin-bottom: var(--hf-s-xl);
+  padding: var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(var(--bg-card-rgb), 0.5);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   position: relative;
@@ -1456,16 +1456,16 @@ function pct(n: number): number {
 }
 .career-zone h3,
 .wealth-zone h3 {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: var(--text-secondary);
-  margin-bottom: 8px;
+  margin-bottom: var(--hf-s-sm);
   font-weight: 400;
 }
-.career-steps { display: flex; gap: 6px; flex-wrap: wrap; }
+.career-steps { display: flex; gap: var(--hf-s-xs); flex-wrap: wrap; }
 .career-step {
-  font-size: 11px;
-  padding: 4px 10px;
-  border-radius: 8px;
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
   border: 1px solid;
   color: var(--text-secondary);
 }
@@ -1473,29 +1473,29 @@ function pct(n: number): number {
 /* ---- 财富规划控件 (lp-input / lp-btn) ---- */
 .add-row {
   display: flex;
-  gap: 6px;
+  gap: var(--hf-s-xs);
   align-items: center;
 }
 .lp-input {
   flex: 1;
-  padding: 8px 10px;
+  padding: var(--hf-s-sm) var(--hf-s-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   background: rgba(var(--bg-card-rgb), 0.5);
   color: var(--text-high);
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-family: inherit;
   outline: none;
   transition: border-color 0.25s;
 }
 .lp-input:focus { border-color: rgba(var(--accent-rgb), 0.25); }
 .lp-btn {
-  padding: 8px 14px;
-  border-radius: 8px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.2);
   background: rgba(var(--accent-rgb), 0.1);
   color: var(--accent);
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
   white-space: nowrap;
@@ -1505,22 +1505,22 @@ function pct(n: number): number {
   background: rgba(var(--accent-rgb), 0.18);
   border-color: rgba(var(--accent-rgb), 0.3);
 }
-.wealth-bar-wrap { margin-top: 8px; }
+.wealth-bar-wrap { margin-top: var(--hf-s-sm); }
 .wealth-bar {
   height: 6px;
-  border-radius: 3px;
+  border-radius: var(--hf-r-hair);
   background: rgba(var(--accent-rgb), 0.12);
   overflow: hidden;
-  margin-bottom: 4px;
+  margin-bottom: var(--hf-s-xs);
 }
 .wealth-fill {
   height: 100%;
-  border-radius: 3px;
+  border-radius: var(--hf-r-hair);
   background: linear-gradient(90deg, #c49560, var(--accent));
   transition: width 0.5s;
 }
 .wealth-bar-wrap span {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-dim);
 }
 
@@ -1538,30 +1538,30 @@ function pct(n: number): number {
 .modal-card {
   background: var(--bg-deep);
   border: 1px solid rgba(var(--accent-rgb), 0.15);
-  border-radius: 14px;
-  padding: 24px;
+  border-radius: var(--hf-r-lg);
+  padding: var(--hf-s-2xl);
   width: 360px;
   max-width: 90vw;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: var(--hf-s-md);
   max-height: 86vh;
   overflow-y: auto;
   box-shadow: 0 8px 40px rgba(0,0,0,0.5);
 }
 .modal-card h3 {
-  font-size: 16px;
+  font-size: var(--hf-f-md);
   color: var(--text-high);
   font-weight: 500;
 }
 .form-input {
-  padding: 10px;
+  padding: var(--hf-s-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   background: rgba(var(--bg-card-rgb), 0.5);
   color: var(--text-high);
   font-family: inherit;
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   outline: none;
   transition: border-color 0.25s;
 }
@@ -1569,16 +1569,16 @@ function pct(n: number): number {
 .form-input::placeholder { color: var(--text-dim); }
 .domain-pick {
   display: flex;
-  gap: 6px;
+  gap: var(--hf-s-xs);
   flex-wrap: wrap;
 }
 .domain-btn {
-  padding: 6px 12px;
-  border-radius: 8px;
+  padding: var(--hf-s-xs) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   background: transparent;
   color: rgba(var(--text-primary-rgb), 0.45);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
   transition: all 0.15s;
@@ -1587,11 +1587,11 @@ function pct(n: number): number {
 .modal-actions {
   display: flex;
   justify-content: flex-end;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .btn-cancel {
-  padding: 8px 16px;
-  border-radius: 8px;
+  padding: var(--hf-s-sm) var(--hf-s-lg);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
   background: transparent;
   color: rgba(var(--text-primary-rgb), 0.45);
@@ -1604,8 +1604,8 @@ function pct(n: number): number {
   border-color: rgba(var(--accent-rgb), 0.2);
 }
 .btn-save {
-  padding: 8px 16px;
-  border-radius: 8px;
+  padding: var(--hf-s-sm) var(--hf-s-lg);
+  border-radius: var(--hf-r-sm);
   border: none;
   background: var(--accent);
   color: var(--bg-primary);
@@ -1617,8 +1617,8 @@ function pct(n: number): number {
 .btn-save:hover { background: #c49560; }
 .btn-save:disabled { opacity: 0.35; cursor: not-allowed; }
 .btn-danger {
-  padding: 8px 16px;
-  border-radius: 8px;
+  padding: var(--hf-s-sm) var(--hf-s-lg);
+  border-radius: var(--hf-r-sm);
   border: none;
   background: rgba(224, 112, 80, 0.8);
   color: #fff;
@@ -1630,7 +1630,7 @@ function pct(n: number): number {
 
 /* ---- 删除确认弹窗 ---- */
 .confirm-dialog .confirm-text {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   color: var(--text-secondary);
   line-height: 1.6;
   margin: 0;
@@ -1647,9 +1647,9 @@ function pct(n: number): number {
 
 /* ---- 旧梦潭：已完成的目标 ---- */
 .old-dreams {
-  margin-bottom: 20px;
-  padding: 14px;
-  border-radius: 12px;
+  margin-bottom: var(--hf-s-xl);
+  padding: var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: linear-gradient(180deg, rgba(var(--bg-card-rgb), 0.6), rgba(var(--bg-card-rgb), 0.3));
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   position: relative;
@@ -1665,7 +1665,7 @@ function pct(n: number): number {
   height: 60px;
   background: linear-gradient(to top, rgba(var(--accent-rgb), 0.04), transparent);
   pointer-events: none;
-  border-radius: 0 0 12px 12px;
+  border-radius: 0 0 var(--hf-r-md) var(--hf-r-md);
 }
 .old-dreams-water {
   position: absolute;
@@ -1693,40 +1693,40 @@ function pct(n: number): number {
 .old-dreams-header {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin-bottom: 12px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-md);
 }
 .old-dreams-title {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: var(--text-secondary);
   font-weight: 400;
 }
 .old-dreams-count {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
   background: rgba(var(--accent-rgb), 0.08);
-  padding: 1px 8px;
-  border-radius: 8px;
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
 }
 .old-dreams-empty {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: rgba(var(--text-primary-rgb), 0.15);
-  padding: 6px 0 2px;
+  padding: var(--hf-s-xs) 0 var(--hf-s-xxs);
   font-style: italic;
   margin: 0;
 }
 
 /* ---- 月份分组 ---- */
 .old-month-group {
-  margin-bottom: 10px;
+  margin-bottom: var(--hf-s-sm);
 }
 .old-month-group:last-child {
   margin-bottom: 0;
 }
 .old-month-label {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
-  margin-bottom: 6px;
+  margin-bottom: var(--hf-s-xs);
   letter-spacing: 0.5px;
 }
 
@@ -1734,12 +1734,12 @@ function pct(n: number): number {
 .old-dream-card {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 8px 12px;
-  border-radius: 8px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
   background: var(--card-bg);
   border: 1px solid rgba(var(--accent-rgb), 0.06);
-  margin-bottom: 4px;
+  margin-bottom: var(--hf-s-xs);
   transition: all 0.3s ease;
   position: relative;
   overflow: hidden;
@@ -1748,7 +1748,7 @@ function pct(n: number): number {
   content: '';
   position: absolute;
   inset: 0;
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   background: radial-gradient(ellipse at 80% 50%, rgba(var(--accent-rgb), 0.03), transparent 60%);
   opacity: 0;
   transition: opacity 0.3s;
@@ -1764,7 +1764,7 @@ function pct(n: number): number {
   opacity: 1;
 }
 .old-dream-card .card-icon {
-  font-size: 16px;
+  font-size: var(--hf-icon-sm);
   flex-shrink: 0;
 }
 .old-dream-card .card-info {
@@ -1772,12 +1772,12 @@ function pct(n: number): number {
   min-width: 0;
 }
 .old-dream-card .card-title {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: var(--text-bright);
   display: block;
 }
 .old-dream-card .card-meta {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: var(--text-low);
 }
 
@@ -1787,19 +1787,19 @@ function pct(n: number): number {
   align-items: center;
   justify-content: center;
   
-  padding: 4px 10px;
-  border-radius: 6px;
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  border-radius: var(--hf-r-xs);
   border: 1px solid rgba(52, 211, 153, 0.2);
   background: rgba(52, 211, 153, 0.08);
   color: rgba(52, 211, 153, 0.7);
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
   white-space: nowrap;
   flex-shrink: 0;
   transition: all 0.2s;
 
-  min-height: 26px;
+  min-height: var(--hf-ctrl-mini);
 }
 .revive-btn:hover {
   background: rgba(52, 211, 153, 0.15);
@@ -1809,9 +1809,9 @@ function pct(n: number): number {
 
 /* ---- 专项规划区 ---- */
 .special-plan-section {
-  margin-bottom: 20px;
-  padding: 14px;
-  border-radius: 12px;
+  margin-bottom: var(--hf-s-xl);
+  padding: var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(var(--bg-card-rgb), 0.5);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   position: relative;
@@ -1820,29 +1820,29 @@ function pct(n: number): number {
 .section-label-row {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin-bottom: 12px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-md);
 }
 .section-label {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: var(--text-secondary);
   font-weight: 400;
 }
 .section-count {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
   background: rgba(var(--accent-rgb), 0.08);
-  padding: 1px 8px;
-  border-radius: 8px;
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
 }
 .section-add-btn {
   margin-left: auto;
-  padding: 4px 10px;
-  border-radius: 6px;
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  border-radius: var(--hf-r-xs);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
   background: rgba(var(--accent-rgb), 0.08);
   color: var(--accent);
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
   white-space: nowrap;
@@ -1855,10 +1855,10 @@ function pct(n: number): number {
 .special-plan-list {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .special-plan-card {
-  border-radius: 10px;
+  border-radius: var(--hf-r-md);
   background: var(--card-bg);
   border: 1px solid rgba(var(--accent-rgb), 0.06);
   overflow: hidden;
@@ -1869,7 +1869,7 @@ function pct(n: number): number {
   content: '';
   position: absolute;
   inset: 0;
-  border-radius: 10px;
+  border-radius: var(--hf-r-md);
   background: radial-gradient(ellipse at 20% 0%, rgba(var(--accent-rgb), 0.04), transparent 60%);
   opacity: 0;
   transition: opacity 0.3s;
@@ -1884,77 +1884,77 @@ function pct(n: number): number {
   opacity: 1;
 }
 .plan-card-header {
-  padding: 10px 12px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
   cursor: pointer;
 }
 .plan-card-header:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
 }
 .plan-card-title-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 4px;
+  margin-bottom: var(--hf-s-xs);
 }
 .plan-card-title {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   color: var(--text-high);
   font-weight: 500;
 }
 .plan-card-progress {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-low);
 }
 .plan-card-desc {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-dim);
-  margin: 0 0 6px;
+  margin: 0 0 var(--hf-s-xs);
   line-height: 1.4;
 }
 .plan-progress-bar {
   height: 3px;
-  border-radius: 2px;
+  border-radius: var(--hf-r-hair);
   background: rgba(var(--accent-rgb), 0.08);
   overflow: hidden;
-  margin-bottom: 6px;
+  margin-bottom: var(--hf-s-xs);
 }
 .plan-progress-fill {
   height: 100%;
-  border-radius: 2px;
+  border-radius: var(--hf-r-hair);
   background: linear-gradient(90deg, var(--accent), #c49560);
   transition: width 0.4s ease;
 }
 .plan-goal-tags {
   display: flex;
-  gap: 4px;
+  gap: var(--hf-s-xs);
   flex-wrap: wrap;
 }
 .plan-goal-tag {
-  font-size: 10px;
-  padding: 1px 6px;
-  border-radius: 4px;
+  font-size: var(--hf-f-micro);
+  padding: var(--hf-s-xxs) var(--hf-s-xs);
+  border-radius: var(--hf-r-xs);
   background: rgba(var(--accent-rgb), 0.06);
   color: var(--text-low);
   border: 1px solid rgba(var(--accent-rgb), 0.06);
 }
 .plan-card-body {
-  padding: 0 12px 10px;
+  padding: 0 var(--hf-s-md) var(--hf-s-sm);
   border-top: 1px solid rgba(var(--accent-rgb), 0.06);
-  padding-top: 8px;
+  padding-top: var(--hf-s-sm);
 }
 .milestone-list {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--hf-s-xs);
 }
 .milestone-row {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 4px 6px;
-  border-radius: 6px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-xs) var(--hf-s-xs);
+  border-radius: var(--hf-r-xs);
   transition: background 0.15s;
 }
 .milestone-row:hover {
@@ -1967,7 +1967,7 @@ function pct(n: number): number {
   text-decoration: line-through;
 }
 .ms-check {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   cursor: pointer;
   flex-shrink: 0;
   color: var(--text-dim);
@@ -1979,29 +1979,29 @@ function pct(n: number): number {
 .ms-check:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
-  border-radius: 4px;
+  border-radius: var(--hf-r-xs);
   color: var(--accent);
 }
 .milestone-row.done .ms-check {
   color: rgba(52, 211, 153, 0.7);
 }
 .ms-label {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: var(--text-bright);
 }
 .milestone-add-row {
   display: flex;
-  gap: 4px;
-  margin-top: 6px;
+  gap: var(--hf-s-xs);
+  margin-top: var(--hf-s-xs);
 }
 .ms-input {
   flex: 1;
-  padding: 5px 8px;
+  padding: var(--hf-s-xs) var(--hf-s-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
-  border-radius: 6px;
+  border-radius: var(--hf-r-xs);
   background: var(--card-bg);
   color: var(--text-bright);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   outline: none;
   transition: border-color 0.2s;
@@ -2015,11 +2015,11 @@ function pct(n: number): number {
 .ms-add-btn {
   width: 26px;
   height: 26px;
-  border-radius: 6px;
+  border-radius: var(--hf-r-xs);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
   background: rgba(var(--accent-rgb), 0.06);
   color: var(--accent);
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -2033,21 +2033,21 @@ function pct(n: number): number {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-top: 8px;
-  padding-top: 6px;
+  margin-top: var(--hf-s-sm);
+  padding-top: var(--hf-s-xs);
   border-top: 1px solid rgba(var(--accent-rgb), 0.04);
 }
 .plan-card-date {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: var(--text-faint);
 }
 .plan-delete-btn {
-  padding: 2px 8px;
-  border-radius: 4px;
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-xs);
   border: none;
   background: transparent;
   color: rgba(224, 112, 80, 0.5);
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
   transition: all 0.15s;
@@ -2059,28 +2059,28 @@ function pct(n: number): number {
 
 /* ---- 专项规划目标选择 ---- */
 .goal-pick {
-  margin-top: 4px;
+  margin-top: var(--hf-s-xs);
 }
 .goal-pick-label {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-low);
   display: block;
-  margin-bottom: 6px;
+  margin-bottom: var(--hf-s-xs);
 }
 .goal-pick-list {
   display: flex;
-  gap: 4px;
+  gap: var(--hf-s-xs);
   flex-wrap: wrap;
   max-height: 120px;
   overflow-y: auto;
 }
 .goal-pick-btn {
-  padding: 4px 8px;
-  border-radius: 6px;
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  border-radius: var(--hf-r-xs);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   background: transparent;
   color: rgba(var(--text-primary-rgb), 0.45);
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
   transition: all 0.15s;
@@ -2102,53 +2102,53 @@ function pct(n: number): number {
 
 /* === Responsive === */
 @media (max-width: 860px) {
-  .pavilion { padding: 0 20px 64px; }
-  .stats-overview { gap: 8px; }
+  .pavilion { padding: 0 var(--hf-s-xl) var(--hf-s-6xl); }
+  .stats-overview { gap: var(--hf-s-sm); }
   .goal-cards { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 639px) {
-  .pavilion { padding: 0 14px 56px; }
+  .pavilion { padding: 0 var(--hf-s-md) var(--hf-s-5xl); }
   .stats-overview { flex-direction: column; }
 }
 
 @media (max-width: 480px) {
-  .pavilion { padding: 0 12px 56px; }
-  .stats-overview { gap: 6px; flex-direction: column; }
+  .pavilion { padding: 0 var(--hf-s-md) var(--hf-s-5xl); }
+  .stats-overview { gap: var(--hf-s-xs); flex-direction: column; }
 }
 
 /* ---- 记忆节律·呈现（INCR-561）---- */
 .memory-rhythm {
-  margin-top: 8px;
+  margin-top: var(--hf-s-sm);
 }
 .memory-rhythm .section-label-row {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  margin-bottom: 10px;
+  margin-bottom: var(--hf-s-sm);
 }
 .memory-rhythm .section-note {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: var(--text-low);
   letter-spacing: 0.5px;
 }
 .mr-card {
   background: var(--bg-card);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
-  border-radius: 12px;
-  padding: 14px 16px;
-  margin-bottom: 10px;
+  border-radius: var(--hf-r-md);
+  padding: var(--hf-s-md) var(--hf-s-lg);
+  margin-bottom: var(--hf-s-sm);
 }
 .mr-label {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-weight: 500;
   color: var(--text-high);
   letter-spacing: 0.5px;
 }
 .mr-note {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-low);
-  margin: 3px 0 10px;
+  margin: var(--hf-s-xxs) 0 var(--hf-s-sm);
 }
 .mr-curve {
   width: 100%;
@@ -2158,29 +2158,29 @@ function pct(n: number): number {
 .mr-stats {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 8px;
-  font-size: 11px;
+  gap: var(--hf-s-sm);
+  margin-top: var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
 }
 .mr-stats span {
   background: rgba(var(--accent-rgb), 0.06);
-  border-radius: 6px;
-  padding: 3px 8px;
+  border-radius: var(--hf-r-xs);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
 }
 .mr-salience {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .salience-row {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .salience-label {
   flex: 0 0 38%;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-high);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -2189,7 +2189,7 @@ function pct(n: number): number {
 .salience-bar {
   flex: 1;
   height: 6px;
-  border-radius: 3px;
+  border-radius: var(--hf-r-hair);
   background: rgba(var(--accent-rgb), 0.08);
   overflow: hidden;
 }
@@ -2197,48 +2197,48 @@ function pct(n: number): number {
   display: block;
   height: 100%;
   background: var(--accent);
-  border-radius: 3px;
+  border-radius: var(--hf-r-hair);
   transition: width 0.4s ease;
 }
 .salience-score {
   flex: 0 0 28px;
   text-align: right;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
 }
 .mr-clusters {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 8px;
+  gap: var(--hf-s-xs);
+  margin-top: var(--hf-s-sm);
 }
 .cluster-chip {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
   background: rgba(var(--accent-rgb), 0.08);
-  border-radius: 6px;
-  padding: 3px 8px;
+  border-radius: var(--hf-r-xs);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
 }
 .mr-entropy {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  margin-top: 4px;
+  gap: var(--hf-s-xs);
+  margin-top: var(--hf-s-xs);
 }
 .entropy-row {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .entropy-label {
   flex: 0 0 28%;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-high);
 }
 .entropy-bar {
   flex: 1;
   height: 6px;
-  border-radius: 3px;
+  border-radius: var(--hf-r-hair);
   background: rgba(var(--accent-rgb), 0.08);
   overflow: hidden;
 }
@@ -2246,12 +2246,12 @@ function pct(n: number): number {
   display: block;
   height: 100%;
   background: rgba(var(--accent-rgb), 0.55);
-  border-radius: 3px;
+  border-radius: var(--hf-r-hair);
 }
 .entropy-pct {
   flex: 0 0 34px;
   text-align: right;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
 }
 /* ---- INCR-565：科普卡（#100/#101，无个人数据，虚线区分）---- */
@@ -2260,18 +2260,18 @@ function pct(n: number): number {
   border-color: rgba(var(--accent-rgb), 0.18);
 }
 .mr-science .science-tag {
-  font-size: 9px;
+  font-size: var(--hf-f-micro);
   color: var(--text-low);
   border: 1px solid rgba(var(--accent-rgb), 0.25);
-  border-radius: 4px;
-  padding: 1px 5px;
-  margin-left: 6px;
+  border-radius: var(--hf-r-xs);
+  padding: var(--hf-s-xxs) var(--hf-s-xs);
+  margin-left: var(--hf-s-xs);
   vertical-align: middle;
 }
 .mr-science .science-text {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   line-height: 1.65;
   color: var(--text-low);
-  margin: 8px 0 0;
+  margin: var(--hf-s-sm) 0 0;
 }
 </style>

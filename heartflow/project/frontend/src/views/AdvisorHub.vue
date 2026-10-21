@@ -663,7 +663,7 @@ function onStickyPin(id: string) {
 .ah {
   max-width: 600px;
   margin: 0 auto;
-  padding: 40px 32px 80px;
+  padding: var(--hf-s-4xl) var(--hf-s-3xl) 80px;
   min-height: 100%;
   background: transparent;
   position: relative;
@@ -685,7 +685,7 @@ function onStickyPin(id: string) {
 /* ---- Header ---- */
 .ah-header {
   text-align: center;
-  margin-bottom: 32px;
+  margin-bottom: var(--hf-s-3xl);
   position: relative;
   z-index: 1;
 }
@@ -693,8 +693,8 @@ function onStickyPin(id: string) {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
-  margin-bottom: 12px;
+  gap: var(--hf-s-md);
+  margin-bottom: var(--hf-s-md);
 }
 .orn-line {
   display: inline-block;
@@ -703,19 +703,19 @@ function onStickyPin(id: string) {
   background: linear-gradient(90deg, transparent, var(--accent), transparent);
 }
 .orn-diamond {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   color: var(--accent);
   opacity: 0.7;
 }
 .header-kicker {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   letter-spacing: 3px;
   text-transform: uppercase;
   color: rgba(var(--accent-rgb), 0.5);
-  margin-bottom: 6px;
+  margin-bottom: var(--hf-s-xs);
 }
 .ah-title {
-  font-size: 26px;
+  font-size: var(--hf-f-2xl);
   font-weight: 400;
   letter-spacing: 6px;
   color: var(--accent);
@@ -725,8 +725,8 @@ function onStickyPin(id: string) {
 /* ---- Overview cards ---- */
 .ah-overview {
   display: flex;
-  gap: 10px;
-  margin-bottom: 28px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-2xl);
   position: relative;
   z-index: 1;
 }
@@ -734,12 +734,12 @@ function onStickyPin(id: string) {
   flex: 1;
   background: rgba(var(--accent-rgb), 0.04);
   border: 1px solid rgba(var(--accent-rgb), 0.10);
-  border-radius: 12px;
-  padding: 14px 10px;
+  border-radius: var(--hf-r-md);
+  padding: var(--hf-s-md) var(--hf-s-sm);
   text-align: center;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--hf-s-xs);
   position: relative;
   overflow: hidden;
 }
@@ -754,13 +754,13 @@ function onStickyPin(id: string) {
   pointer-events: none;
 }
 .ah-overview-value {
-  font-size: 22px;
+  font-size: var(--hf-f-xl);
   font-weight: 500;
   color: var(--accent);
   line-height: 1.1;
 }
 .ah-overview-label {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   letter-spacing: 1px;
   color: rgba(var(--accent-rgb), 0.4);
 }
@@ -769,8 +769,8 @@ function onStickyPin(id: string) {
 .ah-advisor-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  margin-bottom: 20px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-xl);
   position: relative;
   z-index: 1;
 }
@@ -778,22 +778,22 @@ function onStickyPin(id: string) {
 /* ---- Advisor card ---- */
 .ah-advisor-card {
   position: relative;
-  padding: 16px;
-  border-radius: 14px;
+  padding: var(--hf-s-lg);
+  border-radius: var(--hf-r-lg);
   background: rgba(var(--accent-rgb), 0.03);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   cursor: pointer;
   transition: all 0.25s ease;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
   overflow: hidden;
 }
 .ah-advisor-card::before {
   content: '';
   position: absolute;
   inset: 0;
-  border-radius: 14px;
+  border-radius: var(--hf-r-lg);
   background: radial-gradient(ellipse at 50% 0%, rgba(var(--accent-rgb), 0.04) 0%, transparent 70%);
   pointer-events: none;
   opacity: 0;
@@ -827,7 +827,7 @@ function onStickyPin(id: string) {
   position: relative;
 }
 .a-icon {
-  font-size: 24px;
+  font-size: var(--hf-icon-lg);
 }
 .a-avatar-img {
   width: 100%;
@@ -855,19 +855,19 @@ function onStickyPin(id: string) {
 .a-info {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--hf-s-xxs);
 }
 .a-name {
-  font-size: 15px;
+  font-size: var(--hf-f-base);
   font-weight: 600;
   color: rgba(255,240,224,0.92);
 }
 .a-role {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.45);
 }
 .a-personality {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.35);
 }
 
@@ -876,9 +876,9 @@ function onStickyPin(id: string) {
   position: absolute;
   top: 10px;
   left: 10px;
-  padding: 2px 8px;
-  border-radius: 10px;
-  font-size: 10px;
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-md);
+  font-size: var(--hf-f-micro);
   font-weight: 500;
   pointer-events: none;
 }
@@ -889,7 +889,7 @@ function onStickyPin(id: string) {
   top: 10px;
   right: 10px;
   display: flex;
-  gap: 4px;
+  gap: var(--hf-s-xs);
   opacity: 0;
   transition: opacity 0.2s;
 }
@@ -900,11 +900,11 @@ function onStickyPin(id: string) {
   width: 24px;
   height: 24px;
   border: none;
-  border-radius: 6px;
+  border-radius: var(--hf-r-xs);
   background: rgba(var(--accent-rgb), 0.08);
   color: rgba(var(--accent-rgb), 0.45);
   cursor: pointer;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -918,8 +918,8 @@ function onStickyPin(id: string) {
 /* ---- Action row ---- */
 .ah-action-row {
   display: flex;
-  gap: 8px;
-  margin-bottom: 20px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-xl);
   position: relative;
   z-index: 1;
 }
@@ -928,12 +928,12 @@ function onStickyPin(id: string) {
 .ah-btn-new {
   display: block;
   width: 100%;
-  padding: 12px;
-  border-radius: 12px;
+  padding: var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   border: 1px dashed rgba(var(--accent-rgb), 0.25);
   background: rgba(var(--accent-rgb), 0.04);
   color: var(--accent);
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-family: inherit;
   cursor: pointer;
   transition: all 0.2s;
@@ -950,12 +950,12 @@ function onStickyPin(id: string) {
 .ah-btn-affinity {
   display: block;
   width: 100%;
-  padding: 12px 20px;
-  border-radius: 12px;
+  padding: var(--hf-s-md) var(--hf-s-xl);
+  border-radius: var(--hf-r-md);
   border: 1px solid rgba(var(--accent-rgb), 0.18);
   background: rgba(var(--accent-rgb), 0.04);
   color: var(--accent);
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-family: inherit;
   cursor: pointer;
   transition: all 0.2s;
@@ -986,13 +986,13 @@ function onStickyPin(id: string) {
 .ah-dialog-card {
   background: linear-gradient(145deg, var(--bg-deep) 0%, var(--bg-surface-alt) 100%);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
-  border-radius: 14px;
-  padding: 28px 24px;
+  border-radius: var(--hf-r-lg);
+  padding: var(--hf-s-2xl) var(--hf-s-2xl);
   width: 400px;
   max-width: 90vw;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: var(--hf-s-md);
   max-height: 86vh;
   overflow-y: auto;
   position: relative;
@@ -1006,11 +1006,11 @@ function onStickyPin(id: string) {
   right: 0;
   height: 2px;
   background: linear-gradient(90deg, transparent, rgba(var(--accent-rgb), 0.25), transparent);
-  border-radius: 14px 14px 0 0;
+  border-radius: var(--hf-r-lg) var(--hf-r-lg) 0 0;
   pointer-events: none;
 }
 .ah-dialog-title {
-  font-size: 16px;
+  font-size: var(--hf-f-md);
   font-weight: 500;
   color: var(--accent);
   letter-spacing: 2px;
@@ -1019,13 +1019,13 @@ function onStickyPin(id: string) {
 
 /* ---- Form inputs ---- */
 .ah-form-input {
-  padding: 10px 12px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
   border: 1px solid rgba(var(--accent-rgb), 0.10);
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   background: rgba(var(--accent-rgb), 0.03);
   color: rgba(255,240,224,0.85);
   font-family: inherit;
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   outline: none;
   transition: border-color 0.2s;
 }
@@ -1039,18 +1039,18 @@ function onStickyPin(id: string) {
 /* ---- Form row ---- */
 .ah-form-row {
   display: flex;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 /* ---- Select ---- */
 .ah-select {
   flex: 1;
-  padding: 8px 10px;
+  padding: var(--hf-s-sm) var(--hf-s-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.10);
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   background: rgba(var(--accent-rgb), 0.03);
   color: rgba(255,240,224,0.75);
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-family: inherit;
   outline: none;
   transition: border-color 0.2s;
@@ -1063,18 +1063,18 @@ function onStickyPin(id: string) {
 .ah-dialog-actions {
   display: flex;
   justify-content: flex-end;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 /* ---- Cancel / Save buttons ---- */
 .ah-btn-cancel {
-  padding: 8px 16px;
-  border-radius: 8px;
+  padding: var(--hf-s-sm) var(--hf-s-lg);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.10);
   background: transparent;
   color: rgba(var(--accent-rgb), 0.45);
   font-family: inherit;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   cursor: pointer;
   transition: all 0.2s;
 }
@@ -1084,13 +1084,13 @@ function onStickyPin(id: string) {
 }
 
 .ah-btn-save {
-  padding: 8px 16px;
-  border-radius: 8px;
+  padding: var(--hf-s-sm) var(--hf-s-lg);
+  border-radius: var(--hf-r-sm);
   border: none;
   background: var(--accent);
   color: var(--bg-primary);
   font-family: inherit;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-weight: 500;
   cursor: pointer;
   transition: all 0.2s;
@@ -1123,54 +1123,54 @@ function onStickyPin(id: string) {
 
 /* ---- 幕僚调度面板 ---- */
 .ah-scheduler-section {
-  margin-top: 28px;
+  margin-top: var(--hf-s-2xl);
   position: relative;
   z-index: 1;
 }
 .ah-scheduler-heading {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   color: rgba(var(--accent-rgb), 0.55);
-  margin-bottom: 12px;
+  margin-bottom: var(--hf-s-md);
   letter-spacing: 1px;
 }
 
 /* ---- 氛围主题段 ---- */
 .ah-aura-section {
-  margin-top: 28px;
+  margin-top: var(--hf-s-2xl);
   position: relative;
   z-index: 1;
 }
 .ah-aura-desc {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   line-height: 1.6;
   color: rgba(var(--accent-rgb), 0.38);
-  margin: -4px 0 12px;
+  margin: -4px 0 var(--hf-s-md);
 }
 
 /* ---- 笔记区（并入幕僚阁） ---- */
 .ah-notes-section {
-  margin-top: 28px;
+  margin-top: var(--hf-s-2xl);
   position: relative;
   z-index: 1;
 }
 .ah-notes-bar {
   display: flex;
-  gap: 8px;
-  margin-bottom: 12px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-md);
 }
 .ah-notes-new {
   width: auto;
   flex: 0 0 auto;
-  padding: 8px 16px;
+  padding: var(--hf-s-sm) var(--hf-s-lg);
 }
 .ah-notes-list {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .ah-note-item {
-  padding: 12px;
-  border-radius: 12px;
+  padding: var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(var(--accent-rgb), 0.03);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   transition: background 0.2s, border-color 0.2s;
@@ -1185,18 +1185,18 @@ function onStickyPin(id: string) {
 .ah-note-head {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin-bottom: 4px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-xs);
 }
 .ah-note-dot {
   width: 8px;
   height: 8px;
-  border-radius: 2px;
+  border-radius: var(--hf-r-hair);
   flex-shrink: 0;
 }
 .ah-note-title {
   flex: 1;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-weight: 500;
   color: rgba(255, 240, 224, 0.85);
   overflow: hidden;
@@ -1204,9 +1204,9 @@ function onStickyPin(id: string) {
   white-space: nowrap;
 }
 .ah-note-preview {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(255, 240, 224, 0.4);
-  margin: 4px 0;
+  margin: var(--hf-s-xs) 0;
   line-height: 1.5;
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -1216,18 +1216,18 @@ function onStickyPin(id: string) {
 .ah-note-meta {
   display: flex;
   align-items: center;
-  gap: 6px;
-  margin-top: 6px;
+  gap: var(--hf-s-xs);
+  margin-top: var(--hf-s-xs);
 }
 .ah-note-time {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: rgba(var(--accent-rgb), 0.3);
   margin-left: auto;
 }
 .ah-note-actions {
   display: flex;
-  gap: 4px;
-  margin-top: 8px;
+  gap: var(--hf-s-xs);
+  margin-top: var(--hf-s-sm);
   opacity: 0;
   transition: opacity 0.15s;
 }
@@ -1238,10 +1238,10 @@ function onStickyPin(id: string) {
   width: 24px;
   height: 24px;
   border: none;
-  border-radius: 4px;
+  border-radius: var(--hf-r-xs);
   background: rgba(var(--accent-rgb), 0.06);
   cursor: pointer;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1275,23 +1275,23 @@ function onStickyPin(id: string) {
 
 /* ---- 调令 section（幕僚管家闭环） ---- */
 .ah-command-section {
-  margin-top: 28px;
+  margin-top: var(--hf-s-2xl);
   position: relative;
   z-index: 1;
 }
 .ah-command-bar {
   display: flex;
-  gap: 8px;
-  margin-bottom: 12px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-md);
 }
 .ah-command-input {
   flex: 1;
-  padding: 10px 14px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
-  border-radius: 12px;
+  border-radius: var(--hf-r-md);
   background: rgba(var(--accent-rgb), 0.03);
   color: rgba(255, 240, 224, 0.85);
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-family: inherit;
   outline: none;
   transition: border-color 0.2s;
@@ -1304,13 +1304,13 @@ function onStickyPin(id: string) {
 }
 .ah-command-send {
   flex: 0 0 auto;
-  padding: 10px 20px;
+  padding: var(--hf-s-sm) var(--hf-s-xl);
   border: none;
-  border-radius: 12px;
+  border-radius: var(--hf-r-md);
   background: var(--accent);
   color: var(--bg-primary);
   font-family: inherit;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-weight: 500;
   cursor: pointer;
   transition: background 0.2s;
@@ -1325,13 +1325,13 @@ function onStickyPin(id: string) {
 .ah-command-list {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .ah-command-item {
   display: flex;
-  gap: 10px;
-  padding: 12px;
-  border-radius: 12px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(var(--accent-rgb), 0.03);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   transition: background 0.3s, border-color 0.3s;
@@ -1344,7 +1344,7 @@ function onStickyPin(id: string) {
   flex: 0 0 auto;
   width: 8px;
   height: 8px;
-  margin-top: 6px;
+  margin-top: var(--hf-s-xs);
   border-radius: 50%;
   background: rgba(var(--accent-rgb), 0.22);
   transition: all 0.5s ease;
@@ -1365,20 +1365,20 @@ function onStickyPin(id: string) {
 .ah-cmd-head {
   display: flex;
   align-items: baseline;
-  gap: 6px;
+  gap: var(--hf-s-xs);
   flex-wrap: wrap;
 }
 .ah-cmd-intent {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-weight: 600;
   color: rgba(255, 240, 224, 0.9);
 }
 .ah-cmd-advisor {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.5);
 }
 .ah-cmd-status {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: rgba(var(--accent-rgb), 0.55);
   margin-left: auto;
   animation: cmd-pulse 1.4s ease-in-out infinite;
@@ -1388,15 +1388,15 @@ function onStickyPin(id: string) {
   50% { opacity: 0.9; }
 }
 .ah-cmd-progress {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(255, 240, 224, 0.4);
-  margin: 4px 0 0;
+  margin: var(--hf-s-xs) 0 0;
   line-height: 1.5;
 }
 .ah-cmd-summary {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.72);
-  margin: 6px 0 0;
+  margin: var(--hf-s-xs) 0 0;
   line-height: 1.5;
 }
 /* 已迁共享 EmptyState */
@@ -1406,23 +1406,23 @@ function onStickyPin(id: string) {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 10px;
-  padding: 8px 12px;
-  border-radius: 10px;
+  gap: var(--hf-s-sm);
+  margin-top: var(--hf-s-sm);
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(var(--accent-rgb), 0.03);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
 }
 .ah-cmd-strategy-label {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.5);
   letter-spacing: 1px;
 }
 .ah-cmd-strategy-chip {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   font-weight: 600;
-  padding: 2px 10px;
-  border-radius: 999px;
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
   background: rgba(138, 154, 122, 0.18);
   color: #8a9a7a;
 }
@@ -1435,22 +1435,22 @@ function onStickyPin(id: string) {
   color: #d8b04a;
 }
 .ah-cmd-strategy-reason {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.42);
   flex: 1 1 100%;
-  padding-top: 4px;
+  padding-top: var(--hf-s-xs);
   border-top: 1px dashed rgba(var(--accent-rgb), 0.08);
 }
 
 @media (max-width: 860px) {
-  .ah { padding: 32px 20px 64px; }
-  .ah-advisor-grid { gap: 8px; }
+  .ah { padding: var(--hf-s-3xl) var(--hf-s-xl) var(--hf-s-6xl); }
+  .ah-advisor-grid { gap: var(--hf-s-sm); }
 }
 
 @media (max-width: 639px) {
-  .ah { padding: 24px 14px 56px; }
-  .ah-advisor-grid { grid-template-columns: 1fr; gap: 8px; }
-  .ah-title { font-size: 22px; }
+  .ah { padding: var(--hf-s-2xl) var(--hf-s-md) var(--hf-s-5xl); }
+  .ah-advisor-grid { grid-template-columns: 1fr; gap: var(--hf-s-sm); }
+  .ah-title { font-size: var(--hf-f-xl); }
   .ah-action-row { flex-direction: column; }
   .ah-btn-new { width: 100%; }
   .ah-btn-affinity { width: 100%; }

@@ -46,10 +46,10 @@ function onInput(e: Event) {
 .hf-field {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--hf-s-sm, 8px);
 }
 .hf-field__label {
-  font-size: 13px;
+  font-size: var(--hf-f-sm, 13px);
   /* 原 --text-medium（α0.5）在暖深底上约 4.3:1，贴 WCAG AA 边界；
      提到 --text-bright（α0.7 ≈ 6.6:1）更稳，且标签本就该比正文权重高 */
   color: var(--text-bright);
@@ -59,10 +59,10 @@ function onInput(e: Event) {
   background: var(--bg-surface);
   color: var(--text-primary);
   border: 1px solid var(--border-color);
-  border-radius: var(--radius-md, 10px);
-  padding: 10px 12px;
+  border-radius: var(--hf-r-md, 10px);
+  padding: var(--hf-s-md, 12px);
   font-family: var(--font-body-zh);
-  font-size: 14px;
+  font-size: var(--hf-f-base, 14px);
   transition:
     border-color calc(0.18s / var(--hf-animate-speed, 1)) ease,
     box-shadow calc(0.18s / var(--hf-animate-speed, 1)) ease,

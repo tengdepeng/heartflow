@@ -160,9 +160,9 @@ function formatTime(ts: string): string {
 .rnp-panel {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding: 16px;
-  border-radius: 14px;
+  gap: var(--hf-s-md);
+  padding: var(--hf-s-lg);
+  border-radius: var(--hf-r-lg);
   background: rgba(var(--bg-card-rgb), 0.5);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
 }
@@ -171,11 +171,11 @@ function formatTime(ts: string): string {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .rnp-title {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-weight: 500;
   color: var(--text-high);
   letter-spacing: 0.02em;
@@ -183,9 +183,9 @@ function formatTime(ts: string): string {
 
 .rnp-badge {
   flex-shrink: 0;
-  padding: 3px 10px;
-  border-radius: 999px;
-  font-size: 10px;
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
+  font-size: var(--hf-f-micro);
   border: 1px solid;
 }
 
@@ -209,7 +209,7 @@ function formatTime(ts: string): string {
 
 .rnp-empty {
   margin: 0;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   line-height: 1.7;
   color: var(--text-secondary);
 }
@@ -217,12 +217,12 @@ function formatTime(ts: string): string {
 .rnp-block {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 
 .rnp-block-title {
   margin: 0;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-weight: 500;
   color: var(--text-secondary);
   letter-spacing: 0.03em;
@@ -232,9 +232,9 @@ function formatTime(ts: string): string {
 .rnp-health {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 12px;
-  border-radius: 10px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: var(--bg-card);
   border: 1px solid rgba(var(--accent-rgb), 0.06);
 }
@@ -242,39 +242,39 @@ function formatTime(ts: string): string {
 .rnp-health-top {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--hf-s-md);
 }
 
 .rnp-health-score {
   display: flex;
   align-items: baseline;
-  gap: 2px;
+  gap: var(--hf-s-xxs);
   flex-shrink: 0;
 }
 
 .rnp-health-score b {
-  font-size: 26px;
+  font-size: var(--hf-f-2xl);
   font-weight: 600;
   color: #f0c040;
   line-height: 1;
 }
 
 .rnp-health-score span {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-dim);
 }
 
 .rnp-health-bar {
   flex: 1;
   height: 8px;
-  border-radius: 999px;
+  border-radius: var(--hf-r-pill);
   background: rgba(var(--accent-rgb), 0.08);
   overflow: hidden;
 }
 
 .rnp-health-fill {
   height: 100%;
-  border-radius: 999px;
+  border-radius: var(--hf-r-pill);
   background: linear-gradient(90deg, #c4956a, #f0c040);
   transition: width 0.4s ease;
 }
@@ -285,11 +285,11 @@ function formatTime(ts: string): string {
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--hf-s-xs);
 }
 
 .rnp-health-reason {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-low);
 }
 
@@ -297,22 +297,22 @@ function formatTime(ts: string): string {
 .rnp-dims {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .rnp-dim {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 9px 10px;
-  border-radius: 10px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-sm) var(--hf-s-sm);
+  border-radius: var(--hf-r-md);
   background: var(--bg-card);
   border: 1px solid rgba(var(--accent-rgb), 0.06);
 }
 
 .rnp-dim-icon {
   flex-shrink: 0;
-  font-size: 14px;
+  font-size: var(--hf-icon-micro);
   color: #c4956a;
 }
 
@@ -321,16 +321,16 @@ function formatTime(ts: string): string {
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 1px;
+  gap: var(--hf-s-xxs);
 }
 
 .rnp-dim-label {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-high);
 }
 
 .rnp-dim-count {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: var(--text-dim);
 }
 
@@ -351,24 +351,24 @@ function formatTime(ts: string): string {
 .rnp-activities {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 
 .rnp-activity {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px 10px;
-  border-radius: 8px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-sm) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
   background: rgba(var(--accent-rgb), 0.03);
   border: 1px solid rgba(var(--accent-rgb), 0.04);
 }
 
 .rnp-activity-type {
   flex-shrink: 0;
-  padding: 2px 8px;
-  border-radius: 999px;
-  font-size: 10px;
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
+  font-size: var(--hf-f-micro);
   color: #c4956a;
   border: 1px solid rgba(196, 149, 106, 0.3);
   background: rgba(196, 149, 106, 0.08);
@@ -377,7 +377,7 @@ function formatTime(ts: string): string {
 .rnp-activity-desc {
   flex: 1;
   min-width: 0;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-high);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -386,7 +386,7 @@ function formatTime(ts: string): string {
 
 .rnp-activity-time {
   flex-shrink: 0;
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: var(--text-dim);
 }
 
@@ -397,15 +397,15 @@ function formatTime(ts: string): string {
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .rnp-insight {
   display: flex;
   align-items: flex-start;
-  gap: 8px;
-  padding: 10px 12px;
-  border-radius: 10px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(var(--accent-rgb), 0.05);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
 }
@@ -413,24 +413,24 @@ function formatTime(ts: string): string {
 .rnp-insight-mark {
   flex-shrink: 0;
   color: #f0c040;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   line-height: 1.6;
 }
 
 .rnp-insight-text {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--hf-s-xxs);
 }
 
 .rnp-insight-text b {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-weight: 500;
   color: var(--text-high);
 }
 
 .rnp-insight-text span {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   line-height: 1.6;
   color: var(--text-low);
 }

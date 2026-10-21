@@ -172,9 +172,9 @@ function buildInsights(plans: SpecialPlan[], now: number): string[] {
 .spp-panel {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding: 16px;
-  border-radius: 14px;
+  gap: var(--hf-s-md);
+  padding: var(--hf-s-lg);
+  border-radius: var(--hf-r-lg);
   background: linear-gradient(160deg, rgba(196, 149, 96, 0.08), rgba(232, 192, 96, 0.04));
   border: 1px solid rgba(196, 149, 96, 0.22);
 }
@@ -183,19 +183,19 @@ function buildInsights(plans: SpecialPlan[], now: number): string[] {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 
 .spp-title {
-  font-size: 15px;
+  font-size: var(--hf-f-base);
   font-weight: 600;
   color: #e6d8c4;
 }
 
 .spp-badge {
-  font-size: 12px;
-  padding: 3px 10px;
-  border-radius: 999px;
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
   background: rgba(232, 192, 96, 0.16);
   color: #e8c060;
   border: 1px solid rgba(232, 192, 96, 0.3);
@@ -209,7 +209,7 @@ function buildInsights(plans: SpecialPlan[], now: number): string[] {
 
 .spp-empty {
   margin: 0;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   line-height: 1.7;
   color: #b0a890;
 }
@@ -217,12 +217,12 @@ function buildInsights(plans: SpecialPlan[], now: number): string[] {
 .spp-block {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 
 .spp-block-title {
   margin: 0;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-weight: 600;
   color: #d8c8a8;
 }
@@ -230,45 +230,45 @@ function buildInsights(plans: SpecialPlan[], now: number): string[] {
 .spp-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .spp-cell {
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  padding: 8px 6px;
-  border-radius: 10px;
+  gap: var(--hf-s-xxs);
+  padding: var(--hf-s-sm) var(--hf-s-xs);
+  border-radius: var(--hf-r-md);
   background: rgba(196, 149, 96, 0.07);
   text-align: center;
 }
 
 .spp-cell b {
-  font-size: 16px;
+  font-size: var(--hf-f-md);
   color: #e8c060;
 }
 
 .spp-cell span {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: #b0a890;
 }
 
 .spp-progress {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 
 .spp-progress-bar {
   height: 8px;
-  border-radius: 999px;
+  border-radius: var(--hf-r-pill);
   background: rgba(196, 149, 96, 0.14);
   overflow: hidden;
 }
 
 .spp-progress-fill {
   height: 100%;
-  border-radius: 999px;
+  border-radius: var(--hf-r-pill);
   background: linear-gradient(90deg, #c49560, #e8c060);
   transition: width 0.4s ease;
 }
@@ -276,7 +276,7 @@ function buildInsights(plans: SpecialPlan[], now: number): string[] {
 .spp-progress-meta {
   display: flex;
   justify-content: space-between;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: #b0a890;
 }
 
@@ -290,18 +290,18 @@ function buildInsights(plans: SpecialPlan[], now: number): string[] {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 
 .spp-orphan {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 8px;
-  padding: 6px 10px;
-  border-radius: 8px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
   background: rgba(196, 149, 96, 0.06);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
 }
 
 .spp-orphan-title {
@@ -323,17 +323,17 @@ function buildInsights(plans: SpecialPlan[], now: number): string[] {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 
 .spp-hint {
   display: flex;
   align-items: baseline;
-  gap: 8px;
-  padding: 6px 10px;
-  border-radius: 8px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
   background: rgba(232, 192, 96, 0.06);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
 }
 
 .spp-hint-title {
@@ -356,14 +356,14 @@ function buildInsights(plans: SpecialPlan[], now: number): string[] {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .spp-insight {
   display: flex;
-  gap: 8px;
+  gap: var(--hf-s-sm);
   align-items: flex-start;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   line-height: 1.6;
   color: #c8b898;
 }

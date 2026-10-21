@@ -156,13 +156,13 @@ async function onImport(e: Event) {
 .carrier-editor {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: var(--hf-s-lg);
 }
 .ce-section {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding-bottom: 14px;
+  gap: var(--hf-s-sm);
+  padding-bottom: var(--hf-s-md);
   border-bottom: 1px dashed rgba(var(--accent-rgb), 0.12);
 }
 .ce-section:last-child {
@@ -171,46 +171,46 @@ async function onImport(e: Event) {
 }
 .ce-title {
   margin: 0;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-weight: 600;
   letter-spacing: 2px;
   color: var(--text-primary, #e8e0d8);
 }
 .ce-opt {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   font-weight: 400;
   color: rgba(var(--accent-rgb), 0.5);
   letter-spacing: 1px;
 }
 .ce-hint {
   margin: 0;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.5);
   line-height: 1.5;
 }
 .ce-notice {
-  margin: 6px 0 0;
-  font-size: 11px;
+  margin: var(--hf-s-xs) 0 0;
+  font-size: var(--hf-f-xs);
   line-height: 1.6;
   color: var(--text-secondary);
   background: rgba(var(--accent-rgb), 0.08);
   border: 1px dashed rgba(var(--accent-rgb), 0.2);
-  border-radius: 8px;
-  padding: 8px 10px;
+  border-radius: var(--hf-r-sm);
+  padding: var(--hf-s-sm) var(--hf-s-sm);
 }
 .ce-stage {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 8px 10px;
-  border-radius: 10px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-sm) var(--hf-s-sm);
+  border-radius: var(--hf-r-md);
   background: rgba(var(--accent-rgb), 0.04);
 }
 .ce-stage-toggle {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 12px;
+  gap: var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.8);
   cursor: pointer;
 }
@@ -219,17 +219,17 @@ async function onImport(e: Event) {
 }
 .ce-share-actions {
   display: flex;
-  gap: 10px;
+  gap: var(--hf-s-sm);
   flex-wrap: wrap;
 }
 .ce-btn {
-  padding: 8px 14px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
   border: 1px solid rgba(var(--accent-rgb), 0.25);
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   background: transparent;
   color: var(--text-primary, #e8e0d8);
   font-family: inherit;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   letter-spacing: 1px;
   cursor: pointer;
   transition: all 0.18s;
@@ -243,7 +243,7 @@ async function onImport(e: Event) {
   align-items: center;
 }
 .ce-error {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: #f0a0a0;
 }
 </style>

@@ -121,13 +121,13 @@ function addStop() {
 .gradient-editor {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--hf-s-md);
 }
 
 .ge-preview {
   position: relative;
   height: 64px;
-  border-radius: 10px;
+  border-radius: var(--hf-r-md);
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.08);
 }
@@ -136,7 +136,7 @@ function addStop() {
   position: absolute;
   left: 8px;
   bottom: 6px;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   letter-spacing: 0.08em;
   color: rgba(255, 255, 255, 0.7);
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
@@ -145,13 +145,13 @@ function addStop() {
 .ge-row {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 
 .ge-label {
   display: flex;
   justify-content: space-between;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
 }
 
@@ -168,14 +168,14 @@ function addStop() {
 .ge-stops {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .ge-stop {
   display: grid;
   grid-template-columns: 32px 1fr auto 28px;
   align-items: center;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .ge-color {
@@ -183,13 +183,13 @@ function addStop() {
   height: 32px;
   padding: 0;
   border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   background: transparent;
   cursor: pointer;
 }
 
 .ge-stop__pos {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-muted, rgba(232, 224, 216, 0.44));
   font-variant-numeric: tabular-nums;
 }
@@ -198,11 +198,11 @@ function addStop() {
   width: 28px;
   height: 28px;
   border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   background: transparent;
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
   cursor: pointer;
-  font-size: 16px;
+  font-size: var(--hf-f-md);
   line-height: 1;
   transition: all 0.18s ease;
 }
@@ -219,12 +219,12 @@ function addStop() {
 
 .ge-add {
   align-self: flex-start;
-  padding: 7px 14px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
   border: 1px dashed rgba(255, 255, 255, 0.18);
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   background: transparent;
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   cursor: pointer;
   transition: all 0.18s ease;
 }

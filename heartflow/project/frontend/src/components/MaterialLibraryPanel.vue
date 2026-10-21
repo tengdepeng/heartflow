@@ -356,9 +356,9 @@ onMounted(() => {
 .mlp {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding: 20px;
-  border-radius: 14px;
+  gap: var(--hf-s-md);
+  padding: var(--hf-s-xl);
+  border-radius: var(--hf-r-lg);
   background: var(--mw-surface, rgba(42, 36, 30, 0.4));
   border: 1px solid var(--mw-border, rgba(var(--accent-rgb), 0.08));
 }
@@ -366,15 +366,15 @@ onMounted(() => {
 .mlp-header {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--hf-s-xs);
 }
 
 .mlp-title {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--hf-s-sm);
   margin: 0;
-  font-size: 15px;
+  font-size: var(--hf-f-base);
   font-weight: 600;
   color: var(--text-primary, #e8e0d8);
   letter-spacing: 0.5px;
@@ -387,10 +387,10 @@ onMounted(() => {
 
 .mlp-sub {
   margin: 0;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   line-height: 1.6;
   color: var(--text-muted, rgba(232, 224, 216, 0.44));
-  padding-left: 24px;
+  padding-left: var(--hf-s-2xl);
   border-left: 2px solid rgba(184, 160, 128, 0.15);
 }
 
@@ -398,19 +398,19 @@ onMounted(() => {
 .mlp-filter {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 
 .mlp-chip {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 5px 12px;
-  border-radius: 999px;
+  gap: var(--hf-s-xs);
+  padding: var(--hf-s-xs) var(--hf-s-md);
+  border-radius: var(--hf-r-pill);
   border: 1px solid var(--mw-border, rgba(var(--accent-rgb), 0.08));
   background: transparent;
   color: var(--text-muted, rgba(232, 224, 216, 0.44));
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
   transition: all 0.25s ease;
@@ -428,7 +428,7 @@ onMounted(() => {
 }
 
 .mlp-chip-count {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   opacity: 0.6;
   font-variant-numeric: tabular-nums;
 }
@@ -437,16 +437,16 @@ onMounted(() => {
 .mlp-create {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  padding: 14px;
-  border-radius: 12px;
+  gap: var(--hf-s-md);
+  padding: var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(var(--bg-card-rgb), 0.3);
   border: 1px solid rgba(184, 160, 128, 0.08);
 }
 
 .mlp-create-row {
   display: flex;
-  gap: 12px;
+  gap: var(--hf-s-md);
   align-items: flex-end;
   flex-wrap: wrap;
 }
@@ -454,7 +454,7 @@ onMounted(() => {
 .mlp-create .form-group {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--hf-s-xs);
   flex: 1;
   min-width: 120px;
 }
@@ -464,18 +464,18 @@ onMounted(() => {
 }
 
 .form-label {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-muted, rgba(232, 224, 216, 0.44));
   letter-spacing: 0.5px;
 }
 
 .form-input {
-  padding: 8px 12px;
-  border-radius: 8px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
   border: 1px solid var(--mw-border, rgba(var(--accent-rgb), 0.08));
   background: var(--card-bg);
   color: var(--text-primary, #e8e0d8);
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-family: inherit;
   outline: none;
   transition: all 0.25s ease;
@@ -490,39 +490,39 @@ onMounted(() => {
 }
 
 .form-input--sm {
-  padding: 5px 8px;
-  font-size: 12px;
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
 }
 
 .form-input--color-text {
   flex: 1;
   min-width: 0;
   font-family: 'JetBrains Mono', 'Consolas', monospace;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   letter-spacing: 0.5px;
 }
 
 .form-input--color-picker {
   width: 32px;
   height: 32px;
-  padding: 2px;
-  border-radius: 6px;
+  padding: var(--hf-s-xxs);
+  border-radius: var(--hf-r-xs);
   cursor: pointer;
   flex-shrink: 0;
 }
 
 .form-input--color-picker::-webkit-color-swatch-wrapper {
-  padding: 2px;
+  padding: var(--hf-s-xxs);
 }
 
 .form-input--color-picker::-webkit-color-swatch {
   border: none;
-  border-radius: 4px;
+  border-radius: var(--hf-r-xs);
 }
 
 .color-input-wrap {
   display: flex;
-  gap: 6px;
+  gap: var(--hf-s-xs);
   align-items: center;
 }
 
@@ -535,16 +535,16 @@ onMounted(() => {
 .mlp-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 
 .mlp-card {
   position: relative;
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 12px 14px;
-  border-radius: 12px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-md) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: var(--mw-surface);
   border: 1px solid var(--mw-border, rgba(var(--accent-rgb), 0.08));
   transition: all 0.25s ease;
@@ -562,7 +562,7 @@ onMounted(() => {
 .mlp-card-dot {
   width: 26px;
   height: 26px;
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(255, 255, 255, 0.08);
   flex-shrink: 0;
 }
@@ -570,13 +570,13 @@ onMounted(() => {
 .mlp-card-main {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--hf-s-xxs);
   min-width: 0;
   flex: 1;
 }
 
 .mlp-card-name {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-weight: 500;
   color: var(--text-primary, #e8e0d8);
   white-space: nowrap;
@@ -585,7 +585,7 @@ onMounted(() => {
 }
 
 .mlp-card-meta {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: var(--text-muted, rgba(232, 224, 216, 0.44));
   letter-spacing: 0.3px;
 }
@@ -593,14 +593,14 @@ onMounted(() => {
 .mlp-card-edit {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--hf-s-xs);
   flex: 1;
   min-width: 0;
 }
 
 .mlp-card-actions {
   display: flex;
-  gap: 4px;
+  gap: var(--hf-s-xs);
   flex-shrink: 0;
 }
 
@@ -610,7 +610,7 @@ onMounted(() => {
   justify-content: center;
   width: 26px;
   height: 26px;
-  border-radius: 7px;
+  border-radius: var(--hf-r-sm);
   border: 1px solid transparent;
   background: transparent;
   color: var(--text-muted, rgba(232, 224, 216, 0.44));
@@ -639,15 +639,15 @@ onMounted(() => {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 28px 20px;
-  border-radius: 12px;
+  padding: var(--hf-s-2xl) var(--hf-s-xl);
+  border-radius: var(--hf-r-md);
   border: 1px dashed var(--mw-border, rgba(var(--accent-rgb), 0.08));
   background: rgba(var(--bg-card-rgb), 0.2);
 }
 
 .mlp-empty-text {
   margin: 0;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-muted, rgba(232, 224, 216, 0.44));
 }
 
@@ -655,19 +655,19 @@ onMounted(() => {
 .mlp-foot {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--hf-s-md);
 }
 
 .mlp-btn {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 8px 14px;
-  border-radius: 9px;
+  gap: var(--hf-s-xs);
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
   border: 1px solid var(--mw-border, rgba(var(--accent-rgb), 0.08));
   background: var(--mw-surface, rgba(42, 36, 30, 0.4));
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
   white-space: nowrap;
@@ -698,7 +698,7 @@ onMounted(() => {
 
 .mlp-message {
   margin: 0;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--success-light, #6aba7a);
   animation: mlp-fade-in 0.3s ease;
 }
@@ -717,7 +717,7 @@ onMounted(() => {
 
 @media (max-width: 639px) {
   .mlp {
-    padding: 14px;
+    padding: var(--hf-s-md);
   }
 
   .mlp-grid {

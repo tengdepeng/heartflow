@@ -124,9 +124,9 @@ function useTemplate(type: DialogueTemplateType): void {
 .dtp {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding: 18px 18px 20px;
-  border-radius: 18px;
+  gap: var(--hf-s-md);
+  padding: var(--hf-s-lg) var(--hf-s-lg) var(--hf-s-xl);
+  border-radius: var(--hf-r-lg);
   background: rgba(14, 16, 24, 0.42);
   border: 1px solid rgba(255, 255, 255, 0.06);
   backdrop-filter: blur(10px);
@@ -138,16 +138,16 @@ function useTemplate(type: DialogueTemplateType): void {
   display: flex;
   align-items: baseline;
   justify-content: center;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 .dtp-title {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-weight: 600;
   letter-spacing: 1px;
   color: rgba(240, 242, 255, 0.92);
 }
 .dtp-sub {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   letter-spacing: 1px;
   color: var(--text-low);
 }
@@ -155,10 +155,10 @@ function useTemplate(type: DialogueTemplateType): void {
 .dtp-block {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 .dtp-block-title {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   font-weight: 600;
   letter-spacing: 2px;
   color: var(--text-medium);
@@ -169,14 +169,14 @@ function useTemplate(type: DialogueTemplateType): void {
 .dtp-rec-list {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .dtp-rec {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 10px 12px;
-  border-radius: 12px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(196, 160, 184, 0.1);
   border: 1px solid rgba(196, 160, 184, 0.18);
   cursor: pointer;
@@ -186,17 +186,17 @@ function useTemplate(type: DialogueTemplateType): void {
   background: rgba(196, 160, 184, 0.18);
 }
 .dtp-rec-icon {
-  font-size: 16px;
+  font-size: var(--hf-icon-sm);
 }
 .dtp-rec-name {
   flex: 1;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-weight: 500;
   color: rgba(240, 242, 255, 0.85);
   text-align: left;
 }
 .dtp-rec-arrow {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(196, 160, 184, 0.7);
 }
 
@@ -204,69 +204,69 @@ function useTemplate(type: DialogueTemplateType): void {
 .dtp-list {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 .dtp-tpl {
-  padding: 12px;
-  border-radius: 12px;
+  padding: var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.05);
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .dtp-tpl-head {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--hf-s-sm);
   cursor: pointer;
 }
 .dtp-tpl-icon {
-  font-size: 16px;
+  font-size: var(--hf-icon-sm);
 }
 .dtp-tpl-name {
   flex: 1;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-weight: 600;
   color: rgba(240, 242, 255, 0.9);
 }
 .dtp-tpl-count {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: var(--text-low);
 }
 .dtp-tpl-desc {
   margin: 0;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   line-height: 1.6;
   color: var(--text-secondary);
 }
 .dtp-tpl-intents {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 .dtp-intent {
-  font-size: 10px;
-  padding: 2px 8px;
-  border-radius: 10px;
+  font-size: var(--hf-f-micro);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-md);
   color: rgba(var(--accent-rgb), 0.75);
   background: rgba(var(--accent-rgb), 0.1);
 }
 /* 模板详情（回收自 mirror/ 影子版） */
 .dtp-detail {
-  padding: 14px 16px;
-  border-radius: 12px;
+  padding: var(--hf-s-md) var(--hf-s-lg);
+  border-radius: var(--hf-r-md);
   background: rgba(196, 160, 184, 0.06);
   border: 1px solid rgba(196, 160, 184, 0.18);
 }
 .dtp-detail-head {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin-bottom: 10px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-sm);
 }
 .dtp-detail-icon {
-  font-size: 22px;
+  font-size: var(--hf-icon-md);
 }
 .dtp-detail-info {
   flex: 1;
@@ -274,12 +274,12 @@ function useTemplate(type: DialogueTemplateType): void {
 }
 .dtp-detail-name {
   display: block;
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   color: rgba(240, 242, 255, 0.92);
 }
 .dtp-detail-desc {
   display: block;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-medium);
 }
 .dtp-close {
@@ -289,7 +289,7 @@ function useTemplate(type: DialogueTemplateType): void {
   border: 1px solid rgba(255, 255, 255, 0.12);
   background: transparent;
   color: rgba(232, 236, 246, 0.6);
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   cursor: pointer;
   flex-shrink: 0;
 }
@@ -300,15 +300,15 @@ function useTemplate(type: DialogueTemplateType): void {
 .dtp-prompts {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  margin-bottom: 12px;
+  gap: var(--hf-s-xs);
+  margin-bottom: var(--hf-s-md);
 }
 .dtp-prompt {
   margin: 0;
   display: flex;
   align-items: flex-start;
-  gap: 8px;
-  font-size: 12px;
+  gap: var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
   line-height: 1.6;
   color: rgba(240, 242, 255, 0.8);
 }
@@ -319,7 +319,7 @@ function useTemplate(type: DialogueTemplateType): void {
   border-radius: 50%;
   background: rgba(196, 160, 184, 0.14);
   color: rgba(196, 160, 184, 0.9);
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -328,21 +328,21 @@ function useTemplate(type: DialogueTemplateType): void {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: var(--hf-s-sm);
   flex-wrap: wrap;
 }
 .dtp-intents {
   display: flex;
-  gap: 6px;
+  gap: var(--hf-s-xs);
   flex-wrap: wrap;
 }
 .dtp-use {
-  padding: 7px 14px;
-  border-radius: 8px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(196, 160, 184, 0.3);
   background: rgba(196, 160, 184, 0.14);
   color: rgba(240, 242, 255, 0.9);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
   transition: background 0.2s ease;
@@ -356,9 +356,9 @@ function useTemplate(type: DialogueTemplateType): void {
   justify-content: flex-end;
 }
 .dtp-btn {
-  font-size: 11px;
-  padding: 6px 14px;
-  border-radius: 10px;
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xs) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   border: 1px solid rgba(196, 160, 184, 0.25);
   background: rgba(196, 160, 184, 0.12);
   color: rgba(240, 242, 255, 0.85);
@@ -370,7 +370,7 @@ function useTemplate(type: DialogueTemplateType): void {
 }
 .dtp-empty {
   margin: 0;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-low);
   text-align: center;
   line-height: 1.6;
@@ -380,34 +380,34 @@ function useTemplate(type: DialogueTemplateType): void {
 .dtp-pop-list {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 .dtp-pop {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 8px 12px;
-  border-radius: 10px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.05);
 }
 .dtp-pop-rank {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   font-weight: 600;
   color: var(--text-low);
   width: 16px;
   text-align: center;
 }
 .dtp-pop-icon {
-  font-size: 14px;
+  font-size: var(--hf-icon-micro);
 }
 .dtp-pop-name {
   flex: 1;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(240, 242, 255, 0.82);
 }
 .dtp-pop-count {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: var(--text-low);
 }
 </style>

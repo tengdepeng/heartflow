@@ -269,16 +269,16 @@ const securityLevel = computed(() => {
 
 <style scoped>
 .cross-room-climate {
-  margin: 28px auto 0;
+  margin: var(--hf-s-2xl) auto 0;
   max-width: 720px;
-  padding: 18px 20px;
-  border-radius: 14px;
+  padding: var(--hf-s-lg) var(--hf-s-xl);
+  border-radius: var(--hf-r-lg);
   background: var(--card-bg);
   border: 1px solid var(--border);
 }
 .climate-title {
-  margin: 0 0 12px;
-  font-size: 14px;
+  margin: 0 0 var(--hf-s-md);
+  font-size: var(--hf-f-base);
   letter-spacing: 2px;
   color: var(--text-high);
 }
@@ -288,13 +288,13 @@ const securityLevel = computed(() => {
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .climate-item {
   display: flex;
   align-items: center;
-  gap: 12px;
-  font-size: 13px;
+  gap: var(--hf-s-md);
+  font-size: var(--hf-f-sm);
 }
 .climate-room {
   flex: 0 0 72px;
@@ -304,8 +304,8 @@ const securityLevel = computed(() => {
   color: var(--text-high);
 }
 .climate-summary {
-  margin: 12px 0 0;
-  font-size: 12px;
+  margin: var(--hf-s-md) 0 0;
+  font-size: var(--hf-f-xs);
   color: var(--text-medium);
 }
 </style>

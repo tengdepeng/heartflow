@@ -73,41 +73,41 @@ const SAMPLE_EN = 'Mind in flow'
 
 <style scoped>
 .flp-panel {
-  padding: 14px 16px 16px;
-  border-radius: 12px;
+  padding: var(--hf-s-md) var(--hf-s-lg) var(--hf-s-lg);
+  border-radius: var(--hf-r-md);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
   background: rgba(var(--bg-card-rgb), 0.45);
 }
 
-.flp-head { margin-bottom: 12px; }
-.flp-kicker { font-size: 11px; letter-spacing: 0.14em; color: rgba(var(--accent-rgb), 0.6); }
-.flp-title { margin: 2px 0 0; font-size: 14px; font-weight: 500; color: var(--accent); letter-spacing: 1px; }
-.flp-sub { margin: 4px 0 0; font-size: 12px; color: rgba(var(--text-primary-rgb), 0.42); }
+.flp-head { margin-bottom: var(--hf-s-md); }
+.flp-kicker { font-size: var(--hf-f-xs); letter-spacing: 0.14em; color: rgba(var(--accent-rgb), 0.6); }
+.flp-title { margin: var(--hf-s-xxs) 0 0; font-size: var(--hf-f-base); font-weight: 500; color: var(--accent); letter-spacing: 1px; }
+.flp-sub { margin: var(--hf-s-xs) 0 0; font-size: var(--hf-f-xs); color: rgba(var(--text-primary-rgb), 0.42); }
 
-.flp-group { margin-bottom: 14px; }
+.flp-group { margin-bottom: var(--hf-s-md); }
 
 .flp-group-head {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  margin-bottom: 8px;
+  margin-bottom: var(--hf-s-sm);
 }
-.flp-group-label { font-size: 12px; font-weight: 600; color: var(--text-primary); letter-spacing: 0.5px; }
-.flp-group-current { font-size: 11px; color: rgba(var(--accent-rgb), 0.7); }
+.flp-group-label { font-size: var(--hf-f-xs); font-weight: 600; color: var(--text-primary); letter-spacing: 0.5px; }
+.flp-group-current { font-size: var(--hf-f-xs); color: rgba(var(--accent-rgb), 0.7); }
 
 .flp-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .flp-card {
   display: flex;
   flex-direction: column;
-  gap: 3px;
-  padding: 9px 10px;
+  gap: var(--hf-s-xxs);
+  padding: var(--hf-s-sm) var(--hf-s-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
-  border-radius: 10px;
+  border-radius: var(--hf-r-md);
   background: rgba(0, 0, 0, 0.12);
   color: rgba(var(--text-primary-rgb), 0.7);
   text-align: left;
@@ -122,17 +122,17 @@ const SAMPLE_EN = 'Mind in flow'
 }
 
 .flp-sample {
-  font-size: 15px;
+  font-size: var(--hf-f-base);
   line-height: 1.4;
   color: var(--text-primary);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.flp-sample--head { font-size: 17px; font-weight: 600; }
+.flp-sample--head { font-size: var(--hf-f-md); font-weight: 600; }
 
 .flp-sample-en {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   letter-spacing: 0.04em;
   color: rgba(var(--accent-rgb), 0.6);
   overflow: hidden;
@@ -143,24 +143,24 @@ const SAMPLE_EN = 'Mind in flow'
 .flp-name {
   display: flex;
   align-items: baseline;
-  gap: 5px;
-  font-size: 12px;
+  gap: var(--hf-s-xs);
+  font-size: var(--hf-f-xs);
   font-weight: 600;
   color: rgba(var(--text-primary-rgb), 0.85);
 }
 .flp-name em {
   font-style: normal;
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   font-weight: 400;
   color: rgba(var(--accent-rgb), 0.55);
 }
 
-.flp-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 2px; }
+.flp-tags { display: flex; flex-wrap: wrap; gap: var(--hf-s-xs); margin-top: var(--hf-s-xxs); }
 .flp-tags em {
   font-style: normal;
-  font-size: 10px;
-  padding: 1px 5px;
-  border-radius: 5px;
+  font-size: var(--hf-f-micro);
+  padding: var(--hf-s-xxs) var(--hf-s-xs);
+  border-radius: var(--hf-r-xs);
   background: rgba(var(--accent-rgb), 0.1);
   color: rgba(var(--accent-rgb), 0.7);
 }
@@ -169,18 +169,18 @@ const SAMPLE_EN = 'Mind in flow'
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  margin-top: 4px;
+  gap: var(--hf-s-sm);
+  margin-top: var(--hf-s-xs);
 }
 
-.flp-hint { font-size: 11px; color: rgba(var(--text-primary-rgb), 0.4); }
+.flp-hint { font-size: var(--hf-f-xs); color: rgba(var(--text-primary-rgb), 0.4); }
 
 .flp-reset {
-  padding: 6px 12px;
-  font-size: 12px;
+  padding: var(--hf-s-xs) var(--hf-s-md);
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   border: 1px solid rgba(var(--accent-rgb), 0.18);
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   background: rgba(var(--accent-rgb), 0.06);
   color: rgba(var(--text-primary-rgb), 0.8);
   cursor: pointer;

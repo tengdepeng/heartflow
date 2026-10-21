@@ -73,22 +73,22 @@ function open(id: string) {
 .backlinks-panel {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding: 12px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-md);
   border: 1px solid rgba(255, 255, 255, 0.07);
-  border-radius: 10px;
+  border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.02);
 }
 
 .bl-section {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--hf-s-xs);
 }
 
 .bl-title {
   margin: 0;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   letter-spacing: 1px;
   color: rgba(255, 255, 255, 0.35);
   font-weight: 500;
@@ -100,17 +100,17 @@ function open(id: string) {
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--hf-s-xxs);
 }
 
 .bl-item {
   display: flex;
   align-items: center;
-  gap: 6px;
-  font-size: 13px;
+  gap: var(--hf-s-xs);
+  font-size: var(--hf-f-sm);
   color: rgba(255, 255, 255, 0.7);
-  padding: 4px 8px;
-  border-radius: 6px;
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  border-radius: var(--hf-r-xs);
   cursor: pointer;
   transition: background 0.15s, color 0.15s;
 }
@@ -126,8 +126,8 @@ function open(id: string) {
 }
 
 .bl-block {
-  margin-left: 4px;
-  font-size: 12px;
+  margin-left: var(--hf-s-xs);
+  font-size: var(--hf-f-xs);
   color: rgba(255, 255, 255, 0.4);
   font-style: italic;
 }

@@ -254,8 +254,8 @@ function doDelete(id: string) {
 
 .ntp {
   position: relative;
-  padding: 14px 16px;
-  border-radius: 12px;
+  padding: var(--hf-s-md) var(--hf-s-lg);
+  border-radius: var(--hf-r-md);
   background: var(--bg-card);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
 }
@@ -263,18 +263,18 @@ function doDelete(id: string) {
 .ntp-head {
   display: flex;
   align-items: baseline;
-  gap: 10px;
+  gap: var(--hf-s-sm);
   flex-wrap: wrap;
 }
 
 .ntp-title {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   color: rgba(var(--accent-rgb), 0.7);
   letter-spacing: 2px;
 }
 
 .ntp-sub {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.35);
   letter-spacing: 1px;
 }
@@ -282,17 +282,17 @@ function doDelete(id: string) {
 /* ---- Tab ---- */
 .ntp-tabs {
   display: flex;
-  gap: 8px;
-  margin: 12px 0 10px;
+  gap: var(--hf-s-sm);
+  margin: var(--hf-s-md) 0 var(--hf-s-sm);
 }
 
 .ntp-tab {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.55);
   background: transparent;
   border: 1px solid rgba(var(--accent-rgb), 0.15);
-  border-radius: 6px;
-  padding: 4px 12px;
+  border-radius: var(--hf-r-xs);
+  padding: var(--hf-s-xs) var(--hf-s-md);
   cursor: pointer;
   transition: all 0.2s;
 }
@@ -310,13 +310,13 @@ function doDelete(id: string) {
 .ntp-pane {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 
 /* ---- 分类与搜索 ---- */
 .ntp-cats {
   display: flex;
-  gap: 6px;
+  gap: var(--hf-s-xs);
   flex-wrap: wrap;
 }
 
@@ -325,16 +325,16 @@ function doDelete(id: string) {
   align-items: center;
   justify-content: center;
   
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.55);
   background: transparent;
   border: 1px solid rgba(var(--accent-rgb), 0.12);
-  border-radius: 20px;
-  padding: 3px 10px;
+  border-radius: var(--hf-r-badge);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
   cursor: pointer;
   transition: all 0.2s;
 
-  min-height: 26px;
+  min-height: var(--hf-ctrl-mini);
 }
 
 .ntp-chip:hover {
@@ -348,12 +348,12 @@ function doDelete(id: string) {
 }
 
 .ntp-search {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.75);
   background: rgba(var(--accent-rgb), 0.04);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
-  border-radius: 6px;
-  padding: 6px 10px;
+  border-radius: var(--hf-r-xs);
+  padding: var(--hf-s-xs) var(--hf-s-sm);
   outline: none;
   transition: border-color 0.2s;
 }
@@ -366,7 +366,7 @@ function doDelete(id: string) {
 .ntp-list {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--hf-s-xs);
   max-height: 260px;
   overflow-y: auto;
 }
@@ -374,9 +374,9 @@ function doDelete(id: string) {
 .ntp-card {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 8px 10px;
-  border-radius: 8px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-sm) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
   background: rgba(var(--accent-rgb), 0.04);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   transition: border-color 0.2s;
@@ -387,25 +387,25 @@ function doDelete(id: string) {
 }
 
 .ntp-card-icon {
-  font-size: 18px;
+  font-size: var(--hf-icon-sm);
   flex-shrink: 0;
 }
 
 .ntp-card-info {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--hf-s-xxs);
   flex: 1;
   min-width: 0;
 }
 
 .ntp-card-name {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.8);
 }
 
 .ntp-card-desc {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.45);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -413,13 +413,13 @@ function doDelete(id: string) {
 }
 
 .ntp-card-meta {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: rgba(var(--accent-rgb), 0.35);
 }
 
 .ntp-empty {
   margin: 0;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.35);
 }
 
@@ -428,38 +428,38 @@ function doDelete(id: string) {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .ntp-create-name {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: rgba(var(--accent-rgb), 0.8);
 }
 
 .ntp-field {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--hf-s-xs);
 }
 
 .ntp-field-label {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.55);
   letter-spacing: 1px;
 }
 
 .ntp-req {
   color: #c46a5a;
-  margin-left: 2px;
+  margin-left: var(--hf-s-xxs);
 }
 
 .ntp-input {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.75);
   background: rgba(var(--accent-rgb), 0.04);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
-  border-radius: 6px;
-  padding: 6px 10px;
+  border-radius: var(--hf-r-xs);
+  padding: var(--hf-s-xs) var(--hf-s-sm);
   outline: none;
   transition: border-color 0.2s;
 }
@@ -481,17 +481,17 @@ function doDelete(id: string) {
 /* ---- 操作 ---- */
 .ntp-actions {
   display: flex;
-  gap: 8px;
+  gap: var(--hf-s-sm);
   flex-wrap: wrap;
 }
 
 .ntp-btn {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--accent);
   background: rgba(var(--accent-rgb), 0.1);
   border: 1px solid rgba(var(--accent-rgb), 0.3);
-  border-radius: 6px;
-  padding: 5px 14px;
+  border-radius: var(--hf-r-xs);
+  padding: var(--hf-s-xs) var(--hf-s-md);
   cursor: pointer;
   transition: all 0.2s;
 }
@@ -520,11 +520,11 @@ function doDelete(id: string) {
   align-items: center;
   justify-content: center;
   
-  font-size: 11px;
-  padding: 3px 10px;
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
   flex-shrink: 0;
 
-  min-height: 26px;
+  min-height: var(--hf-ctrl-mini);
 }
 
 .ntp-btn--danger {
@@ -534,21 +534,21 @@ function doDelete(id: string) {
 
 /* ---- 预览 ---- */
 .ntp-preview {
-  padding: 10px 12px;
-  border-radius: 8px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
   background: rgba(var(--accent-rgb), 0.04);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
 }
 
 .ntp-preview-title {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.8);
-  margin-bottom: 6px;
+  margin-bottom: var(--hf-s-xs);
 }
 
 .ntp-preview-content {
   margin: 0;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   line-height: 1.6;
   color: rgba(var(--accent-rgb), 0.6);
   white-space: pre-wrap;
@@ -558,8 +558,8 @@ function doDelete(id: string) {
 }
 
 .ntp-preview-tags {
-  margin-top: 6px;
-  font-size: 10px;
+  margin-top: var(--hf-s-xs);
+  font-size: var(--hf-f-micro);
   color: rgba(var(--accent-rgb), 0.4);
 }
 
@@ -567,16 +567,16 @@ function doDelete(id: string) {
 .ntp-block {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 10px 12px;
-  border-radius: 8px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
   background: rgba(var(--accent-rgb), 0.03);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
 }
 
 .ntp-block-title {
   margin: 0;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.7);
   letter-spacing: 1px;
 }

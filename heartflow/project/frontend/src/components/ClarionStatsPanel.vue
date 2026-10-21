@@ -266,8 +266,8 @@ function typeIcon(t: MeditationType): string {
   background: var(--bg-card, rgba(22, 19, 16, 0.72));
   border: 1px solid var(--border-light, rgba(212, 165, 116, 0.08));
   border-radius: var(--radius-lg, 16px);
-  padding: 18px 20px;
-  margin-bottom: 16px;
+  padding: var(--hf-s-lg) var(--hf-s-xl);
+  margin-bottom: var(--hf-s-lg);
   box-shadow: var(--shadow, 0 4px 24px rgba(0, 0, 0, 0.4));
 }
 
@@ -275,21 +275,21 @@ function typeIcon(t: MeditationType): string {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 14px;
+  gap: var(--hf-s-md);
+  margin-bottom: var(--hf-s-md);
 }
 
 .cstp-title {
   font-family: var(--font-serif, Georgia, 'Songti SC', serif);
-  font-size: 17px;
+  font-size: var(--hf-f-md);
   font-weight: 600;
   color: var(--text-primary, #e8e0d8);
 }
 
 .cstp-badge {
-  font-size: 12px;
-  padding: 3px 10px;
-  border-radius: 999px;
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
   border: 1px solid transparent;
   white-space: nowrap;
 }
@@ -314,49 +314,49 @@ function typeIcon(t: MeditationType): string {
 
 .cstp-empty {
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   line-height: 1.7;
 }
 
 .cstp-block {
-  margin-top: 16px;
-  padding-top: 14px;
+  margin-top: var(--hf-s-lg);
+  padding-top: var(--hf-s-md);
   border-top: 1px solid var(--border-light, rgba(212, 165, 116, 0.08));
 }
 
 .cstp-block-title {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-weight: 600;
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
-  margin-bottom: 10px;
+  margin-bottom: var(--hf-s-sm);
 }
 
 .cstp-hint {
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   line-height: 1.6;
-  margin-top: 8px;
+  margin-top: var(--hf-s-sm);
 }
 
 /* ---- 澄明状态 ---- */
 .cstp-clarity-row {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 
 .cstp-clarity-icon {
-  font-size: 26px;
+  font-size: var(--hf-icon-lg);
 }
 
 .cstp-clarity-label {
-  font-size: 17px;
+  font-size: var(--hf-f-md);
   font-weight: 600;
   color: var(--text-primary, #e8e0d8);
 }
 
 .cstp-clarity-note {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
 }
 
@@ -364,34 +364,34 @@ function typeIcon(t: MeditationType): string {
 .cstp-stats {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .cstp-stat {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2px;
-  padding: 10px 4px;
-  border-radius: 10px;
+  gap: var(--hf-s-xxs);
+  padding: var(--hf-s-sm) var(--hf-s-xs);
+  border-radius: var(--hf-r-md);
   background: rgba(154, 143, 128, 0.08);
 }
 
 .cstp-stat-num {
-  font-size: 20px;
+  font-size: var(--hf-f-xl);
   font-weight: 700;
   color: var(--text-primary, #e8e0d8);
 }
 
 .cstp-stat-num small {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   font-weight: 400;
   opacity: 0.65;
-  margin-left: 2px;
+  margin-left: var(--hf-s-xxs);
 }
 
 .cstp-stat-label {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
 }
 
@@ -399,41 +399,41 @@ function typeIcon(t: MeditationType): string {
 .cstp-release {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .cstp-release-rate {
   display: flex;
   align-items: baseline;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 
 .cstp-release-num {
-  font-size: 26px;
+  font-size: var(--hf-f-2xl);
   font-weight: 700;
   color: #f0c040;
 }
 
 .cstp-release-num small {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-weight: 400;
 }
 
 .cstp-release-label {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
 }
 
 .cstp-release-bar {
   height: 7px;
-  border-radius: 4px;
+  border-radius: var(--hf-r-xs);
   background: rgba(154, 143, 128, 0.15);
   overflow: hidden;
 }
 
 .cstp-release-fill {
   height: 100%;
-  border-radius: 4px;
+  border-radius: var(--hf-r-xs);
   background: linear-gradient(90deg, #8a9a7a, #f0c040);
 }
 
@@ -441,19 +441,19 @@ function typeIcon(t: MeditationType): string {
 .cstp-types {
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: var(--hf-s-sm);
 }
 
 .cstp-type {
   display: grid;
   grid-template-columns: 22px 1fr 68px 42px;
   align-items: center;
-  gap: 8px;
-  font-size: 12px;
+  gap: var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
 }
 
 .cstp-type-icon {
-  font-size: 14px;
+  font-size: var(--hf-icon-micro);
 }
 
 .cstp-type-label {
@@ -465,20 +465,20 @@ function typeIcon(t: MeditationType): string {
 
 .cstp-type-bar {
   height: 6px;
-  border-radius: 3px;
+  border-radius: var(--hf-r-hair);
   background: rgba(154, 143, 128, 0.15);
   overflow: hidden;
 }
 
 .cstp-type-fill {
   height: 100%;
-  border-radius: 3px;
+  border-radius: var(--hf-r-hair);
   background: linear-gradient(90deg, #8a9a7a, #f0c040);
 }
 
 .cstp-type-num {
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   text-align: right;
 }
 
@@ -486,7 +486,7 @@ function typeIcon(t: MeditationType): string {
 .cstp-trend {
   display: flex;
   align-items: flex-end;
-  gap: 2px;
+  gap: var(--hf-s-xxs);
   height: 64px;
 }
 
@@ -500,7 +500,7 @@ function typeIcon(t: MeditationType): string {
 
 .cstp-trend-fill {
   width: 100%;
-  border-radius: 2px 2px 0 0;
+  border-radius: var(--hf-r-hair) var(--hf-r-hair) 0 0;
   min-height: 4px;
 }
 
@@ -513,14 +513,14 @@ function typeIcon(t: MeditationType): string {
 .cstp-recommend {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .cstp-rec-item {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
 }
 
 .cstp-rec-label {
@@ -536,17 +536,17 @@ function typeIcon(t: MeditationType): string {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
   padding: 0;
-  margin: 16px 0 0;
+  margin: var(--hf-s-lg) 0 0;
   border-top: 1px solid var(--border-light, rgba(212, 165, 116, 0.08));
-  padding-top: 14px;
+  padding-top: var(--hf-s-md);
 }
 
 .cstp-insight {
   display: flex;
-  gap: 8px;
-  font-size: 12px;
+  gap: var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
   line-height: 1.6;
 }
 

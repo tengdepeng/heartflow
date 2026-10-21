@@ -90,7 +90,7 @@ const effAlign = computed(() => props.align ?? shell.headerAlign.value)
   flex: 1 1 auto;
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: var(--hf-s-xl);
   /* 统一内容内边距：所有房间一致。可用 --room-content-pad 在主题层整体覆盖 */
   padding: var(--room-content-pad, 24px);
   /* 移动端关键：允许内容区在交叉轴收缩到视口宽，避免整房被子项 min-content 撑爆（修 .room-layout__body 溢出） */
@@ -109,8 +109,8 @@ const effAlign = computed(() => props.align ?? shell.headerAlign.value)
 
 @media (max-width: 639px) {
   .room-layout__body {
-    padding: 16px;
-    gap: 16px;
+    padding: var(--hf-s-lg);
+    gap: var(--hf-s-lg);
   }
 }
 </style>

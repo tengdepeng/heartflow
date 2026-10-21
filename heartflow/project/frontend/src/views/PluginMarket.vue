@@ -754,12 +754,12 @@ function tierLabel(t: PluginTier): string {
 .pm-overview-section {
   position: relative;
   z-index: 1;
-  margin-bottom: 32px;
+  margin-bottom: var(--hf-s-3xl);
 }
 
 .pm-overview-cards {
   display: flex;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 
 .pm-overview-card {
@@ -767,9 +767,9 @@ function tierLabel(t: PluginTier): string {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
-  padding: 18px 10px;
-  border-radius: 10px;
+  gap: var(--hf-s-xs);
+  padding: var(--hf-s-lg) var(--hf-s-sm);
+  border-radius: var(--hf-r-md);
   background: rgba(var(--accent-rgb), 0.06);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
   position: relative;
@@ -785,7 +785,7 @@ function tierLabel(t: PluginTier): string {
 }
 
 .pm-overview-number {
-  font-size: 28px;
+  font-size: var(--hf-f-3xl);
   font-weight: 700;
   color: var(--accent);
   line-height: 1.1;
@@ -793,7 +793,7 @@ function tierLabel(t: PluginTier): string {
 }
 
 .pm-overview-label {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(237,224,212,0.68);
   font-weight: 400;
   position: relative;
@@ -801,50 +801,50 @@ function tierLabel(t: PluginTier): string {
 
 /* ---- Section ---- */
 .pm-section {
-  margin-bottom: 36px;
+  margin-bottom: var(--hf-s-3xl);
   position: relative;
   z-index: 1;
 }
 
 .pm-section-title {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-weight: 600;
   color: #ede0d4;
-  margin-bottom: 14px;
-  padding-bottom: 8px;
+  margin-bottom: var(--hf-s-md);
+  padding-bottom: var(--hf-s-sm);
   border-bottom: 1px solid rgba(var(--accent-rgb), 0.12);
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 
 .pm-section-count {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   font-weight: 500;
   color: rgba(237,224,212,0.68);
   background: rgba(var(--accent-rgb), 0.08);
-  padding: 1px 8px;
-  border-radius: 10px;
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-md);
 }
 
 /* ---- 市场工具栏：搜索 + 分类筛选 ---- */
 .pm-market-toolbar {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  margin-bottom: 14px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-md);
 }
 
 .pm-search {
   width: 100%;
   box-sizing: border-box;
-  padding: 9px 14px;
-  font-size: 13px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  font-size: var(--hf-f-sm);
   font-family: inherit;
   color: #ede0d4;
   background: rgba(var(--accent-rgb), 0.05);
   border: 1px solid rgba(var(--accent-rgb), 0.14);
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   outline: none;
   transition: border-color 0.2s ease, background 0.2s ease;
 }
@@ -861,13 +861,13 @@ function tierLabel(t: PluginTier): string {
 .pm-category-chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 
 .pm-chip {
-  font-size: 12px;
-  padding: 4px 10px;
-  border-radius: 20px;
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  border-radius: var(--hf-r-badge);
   border: 1px solid rgba(var(--accent-rgb), 0.14);
   background: transparent;
   color: rgba(237,224,212,0.7);
@@ -876,7 +876,7 @@ function tierLabel(t: PluginTier): string {
   transition: all 0.2s ease;
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: var(--hf-s-xs);
 }
 
 .pm-chip:hover {
@@ -891,9 +891,9 @@ function tierLabel(t: PluginTier): string {
 }
 
 .pm-chip-count {
-  font-size: 10px;
-  padding: 0 5px;
-  border-radius: 8px;
+  font-size: var(--hf-f-micro);
+  padding: 0 var(--hf-s-xs);
+  border-radius: var(--hf-r-sm);
   background: rgba(237,224,212,0.08);
   color: rgba(237,224,212,0.55);
 }
@@ -906,12 +906,12 @@ function tierLabel(t: PluginTier): string {
 /* ---- 市场条目附加元信息（下载量 / 评分） ---- */
 .pm-market-meta {
   display: flex;
-  gap: 12px;
-  margin-bottom: 4px;
+  gap: var(--hf-s-md);
+  margin-bottom: var(--hf-s-xs);
 }
 
 .pm-market-stat {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(237,224,212,0.6);
   font-family: var(--font-mono, 'SF Mono', 'Fira Code', monospace);
 }
@@ -923,17 +923,17 @@ function tierLabel(t: PluginTier): string {
 .pm-plugin-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr));
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .pm-plugin-card {
   display: flex;
   align-items: center;
-  gap: 14px;
-  padding: 14px 16px;
+  gap: var(--hf-s-md);
+  padding: var(--hf-s-md) var(--hf-s-lg);
   background: var(--bg-surface);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
-  border-radius: 10px;
+  border-radius: var(--hf-r-md);
   transition: all 0.25s ease;
   position: relative;
 }
@@ -962,14 +962,14 @@ function tierLabel(t: PluginTier): string {
 
 /* ---- Plugin Icon ---- */
 .pm-plugin-icon {
-  font-size: 26px;
+  font-size: var(--hf-icon-lg);
   flex-shrink: 0;
   width: 42px;
   height: 42px;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   background: rgba(var(--accent-rgb), 0.06);
 }
 
@@ -980,25 +980,25 @@ function tierLabel(t: PluginTier): string {
 }
 
 .pm-plugin-name {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-weight: 600;
   color: #ede0d4;
-  margin-bottom: 2px;
+  margin-bottom: var(--hf-s-xxs);
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .pm-plugin-version {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(237,224,212,0.6);
   font-weight: 400;
 }
 
 .pm-tier-badge {
-  font-size: 10px;
-  padding: 1px 6px;
-  border-radius: 4px;
+  font-size: var(--hf-f-micro);
+  padding: var(--hf-s-xxs) var(--hf-s-xs);
+  border-radius: var(--hf-r-xs);
   font-weight: 500;
 }
 
@@ -1013,28 +1013,28 @@ function tierLabel(t: PluginTier): string {
 }
 
 .pm-plugin-desc {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(237,224,212,0.7);
-  margin-bottom: 4px;
+  margin-bottom: var(--hf-s-xs);
   line-height: 1.4;
 }
 
 .pm-plugin-author {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(237,224,212,0.6);
-  margin-bottom: 4px;
+  margin-bottom: var(--hf-s-xs);
 }
 
 .pm-plugin-perms {
   display: flex;
-  gap: 4px;
+  gap: var(--hf-s-xs);
   flex-wrap: wrap;
 }
 
 .pm-perm-badge {
-  font-size: 10px;
-  padding: 1px 6px;
-  border-radius: 4px;
+  font-size: var(--hf-f-micro);
+  padding: var(--hf-s-xxs) var(--hf-s-xs);
+  border-radius: var(--hf-r-xs);
   background: rgba(var(--accent-rgb), 0.06);
   color: rgba(237,224,212,0.68);
   font-family: var(--font-mono, 'SF Mono', 'Fira Code', monospace);
@@ -1043,17 +1043,17 @@ function tierLabel(t: PluginTier): string {
 /* ---- 依赖徽标 ---- */
 .pm-plugin-deps {
   display: flex;
-  gap: 4px;
+  gap: var(--hf-s-xs);
   flex-wrap: wrap;
-  margin-top: 6px;
-  padding-top: 6px;
+  margin-top: var(--hf-s-xs);
+  padding-top: var(--hf-s-xs);
   border-top: 1px dashed rgba(var(--accent-rgb), 0.12);
 }
 
 .pm-dep-badge {
-  font-size: 10px;
-  padding: 1px 6px;
-  border-radius: 4px;
+  font-size: var(--hf-f-micro);
+  padding: var(--hf-s-xxs) var(--hf-s-xs);
+  border-radius: var(--hf-r-xs);
   background: rgba(var(--accent-rgb), 0.05);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
   color: rgba(237,224,212,0.62);
@@ -1072,15 +1072,15 @@ function tierLabel(t: PluginTier): string {
 
 
 .pm-btn-update-all {
-  font-size: 12px;
-  padding: 7px 18px;
-  border-radius: 6px;
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-sm) var(--hf-s-lg);
+  border-radius: var(--hf-r-xs);
   border: 1px solid var(--accent);
   background: rgba(var(--accent-rgb), 0.12);
   color: var(--accent);
   cursor: pointer;
   font-family: inherit;
-  margin-bottom: 12px;
+  margin-bottom: var(--hf-s-md);
   transition: all 0.2s ease;
 }
 
@@ -1091,17 +1091,17 @@ function tierLabel(t: PluginTier): string {
 .pm-update-list {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .pm-update-item {
   display: flex;
   align-items: center;
-  gap: 14px;
-  padding: 12px 14px;
+  gap: var(--hf-s-md);
+  padding: var(--hf-s-md) var(--hf-s-md);
   background: var(--bg-surface);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
-  border-radius: 10px;
+  border-radius: var(--hf-r-md);
   transition: all 0.25s ease;
 }
 
@@ -1113,11 +1113,11 @@ function tierLabel(t: PluginTier): string {
 .pm-update-icon {
   width: 38px;
   height: 38px;
-  font-size: 20px;
+  font-size: var(--hf-icon-md);
 }
 
 .pm-update-version {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--accent);
   font-weight: 400;
   font-family: var(--font-mono, 'SF Mono', 'Fira Code', monospace);
@@ -1125,13 +1125,13 @@ function tierLabel(t: PluginTier): string {
 
 .pm-update-arrow {
   color: rgba(237,224,212,0.5);
-  padding: 0 2px;
+  padding: 0 var(--hf-s-xxs);
 }
 
 .pm-update-breaking {
-  font-size: 9px;
-  padding: 1px 6px;
-  border-radius: 4px;
+  font-size: var(--hf-f-micro);
+  padding: var(--hf-s-xxs) var(--hf-s-xs);
+  border-radius: var(--hf-r-xs);
   background: rgba(232,115,115,0.14);
   color: #e87373;
   font-weight: 500;
@@ -1140,15 +1140,15 @@ function tierLabel(t: PluginTier): string {
 /* ---- Actions ---- */
 .pm-plugin-actions {
   display: flex;
-  gap: 6px;
+  gap: var(--hf-s-xs);
   flex-shrink: 0;
   align-items: center;
 }
 
 .pm-btn-toggle {
-  font-size: 12px;
-  padding: 6px 14px;
-  border-radius: 6px;
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xs) var(--hf-s-md);
+  border-radius: var(--hf-r-xs);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
   background: transparent;
   color: rgba(237,224,212,0.7);
@@ -1169,9 +1169,9 @@ function tierLabel(t: PluginTier): string {
 }
 
 .pm-btn-install {
-  font-size: 12px;
-  padding: 6px 16px;
-  border-radius: 6px;
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xs) var(--hf-s-lg);
+  border-radius: var(--hf-r-xs);
   border: 1px solid rgba(var(--accent-rgb), 0.2);
   background: rgba(var(--accent-rgb), 0.06);
   color: var(--accent);
@@ -1189,12 +1189,12 @@ function tierLabel(t: PluginTier): string {
 .pm-btn-uninstall {
   width: 28px;
   height: 28px;
-  border-radius: 6px;
+  border-radius: var(--hf-r-xs);
   border: 1px solid transparent;
   background: transparent;
   color: rgba(237,224,212,0.6);
   cursor: pointer;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1208,7 +1208,7 @@ function tierLabel(t: PluginTier): string {
 }
 
 .pm-installed-label {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--accent);
   opacity: 0.6;
   white-space: nowrap;
@@ -1235,8 +1235,8 @@ function tierLabel(t: PluginTier): string {
 .pm-sandbox-overview {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
-  margin-bottom: 14px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-md);
 }
 
 .pm-sandbox-stat {
@@ -1244,11 +1244,11 @@ function tierLabel(t: PluginTier): string {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2px;
-  padding: 12px 8px;
+  gap: var(--hf-s-xxs);
+  padding: var(--hf-s-md) var(--hf-s-sm);
   background: var(--bg-surface);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
-  border-radius: 10px;
+  border-radius: var(--hf-r-md);
   text-align: center;
 }
 
@@ -1257,21 +1257,21 @@ function tierLabel(t: PluginTier): string {
 }
 
 .pm-sandbox-stat-num {
-  font-size: 20px;
+  font-size: var(--hf-f-xl);
   font-weight: 600;
   color: #ede0d4;
   line-height: 1.1;
 }
 
 .pm-sandbox-stat-num em {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-weight: 400;
   color: rgba(237,224,212,0.5);
   font-style: normal;
 }
 
 .pm-sandbox-stat-label {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: rgba(237,224,212,0.6);
 }
 
@@ -1294,31 +1294,31 @@ function tierLabel(t: PluginTier): string {
 .pm-sandbox-tiers {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  margin-bottom: 12px;
-  padding: 14px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-md);
+  padding: var(--hf-s-md);
   background: var(--bg-surface);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
-  border-radius: 10px;
+  border-radius: var(--hf-r-md);
 }
 
 .pm-sandbox-tier {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 
 .pm-sandbox-tier-name {
   width: 64px;
   flex-shrink: 0;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(237,224,212,0.7);
 }
 
 .pm-sandbox-tier-bar {
   flex: 1;
   height: 8px;
-  border-radius: 4px;
+  border-radius: var(--hf-r-xs);
   background: rgba(255,255,255,0.06);
   overflow: hidden;
 }
@@ -1326,7 +1326,7 @@ function tierLabel(t: PluginTier): string {
 .pm-sandbox-tier-fill {
   display: block;
   height: 100%;
-  border-radius: 4px;
+  border-radius: var(--hf-r-xs);
   transition: width 0.4s ease;
   background: rgba(237,224,212,0.3);
 }
@@ -1339,13 +1339,13 @@ function tierLabel(t: PluginTier): string {
   width: 24px;
   flex-shrink: 0;
   text-align: right;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: #ede0d4;
   font-family: var(--font-mono, 'SF Mono', 'Fira Code', monospace);
 }
 
 .pm-btn-guard {
-  margin-top: 2px;
+  margin-top: var(--hf-s-xxs);
   width: 100%;
 }
 
@@ -1358,18 +1358,18 @@ function tierLabel(t: PluginTier): string {
 .pm-sandbox-grid {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  margin-top: 12px;
+  gap: var(--hf-s-sm);
+  margin-top: var(--hf-s-md);
 }
 
 .pm-sandbox-row {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 11px 14px;
+  gap: var(--hf-s-md);
+  padding: var(--hf-s-md) var(--hf-s-md);
   background: var(--bg-surface);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
-  border-radius: 10px;
+  border-radius: var(--hf-r-md);
   opacity: 0.7;
   transition: all 0.25s ease;
 }
@@ -1386,8 +1386,8 @@ function tierLabel(t: PluginTier): string {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 20px;
-  border-radius: 8px;
+  font-size: var(--hf-icon-md);
+  border-radius: var(--hf-r-sm);
   background: rgba(var(--accent-rgb), 0.06);
 }
 
@@ -1399,16 +1399,16 @@ function tierLabel(t: PluginTier): string {
 .pm-sandbox-name {
   display: flex;
   align-items: center;
-  gap: 6px;
-  font-size: 13px;
+  gap: var(--hf-s-xs);
+  font-size: var(--hf-f-sm);
   color: #ede0d4;
   font-weight: 500;
 }
 
 .pm-sandbox-tier-badge {
-  font-size: 9px;
-  padding: 1px 6px;
-  border-radius: 4px;
+  font-size: var(--hf-f-micro);
+  padding: var(--hf-s-xxs) var(--hf-s-xs);
+  border-radius: var(--hf-r-xs);
   font-weight: 600;
   letter-spacing: 0.5px;
 }
@@ -1419,16 +1419,16 @@ function tierLabel(t: PluginTier): string {
 .pm-sandbox-tier-badge.pending { background: rgba(237,224,212,0.08); color: rgba(237,224,212,0.55); }
 
 .pm-sandbox-desc {
-  margin-top: 3px;
-  font-size: 11px;
+  margin-top: var(--hf-s-xxs);
+  font-size: var(--hf-f-xs);
   color: rgba(237,224,212,0.62);
 }
 
 .pm-sandbox-state {
   flex-shrink: 0;
-  font-size: 11px;
-  padding: 3px 10px;
-  border-radius: 20px;
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-badge);
   background: rgba(237,224,212,0.06);
   color: rgba(237,224,212,0.5);
 }
@@ -1442,16 +1442,16 @@ function tierLabel(t: PluginTier): string {
 /* ---- 响应式 ---- */
 @media (max-width: 860px) {
   .pm {
-    padding: 32px 20px 80px;
+    padding: var(--hf-s-3xl) var(--hf-s-xl) 80px;
   }
 
   .pm-header {
-    margin-bottom: 28px;
+    margin-bottom: var(--hf-s-2xl);
   }
 
   .pm-header-ornament {
-    gap: 10px;
-    margin-bottom: 10px;
+    gap: var(--hf-s-sm);
+    margin-bottom: var(--hf-s-sm);
   }
 
   .pm-orn-line {
@@ -1459,85 +1459,85 @@ function tierLabel(t: PluginTier): string {
   }
 
   .pm-orn-diamond {
-    font-size: 11px;
+    font-size: var(--hf-f-xs);
   }
 
   .pm-header-kicker {
-    font-size: 10px;
+    font-size: var(--hf-f-micro);
     letter-spacing: 2px;
   }
 
   .pm-title {
-    font-size: 22px;
+    font-size: var(--hf-f-xl);
   }
 
   .pm-overview-cards {
-    gap: 10px;
+    gap: var(--hf-s-sm);
   }
 
   .pm-overview-card {
-    padding: 12px 14px;
+    padding: var(--hf-s-md) var(--hf-s-md);
   }
 
   .pm-overview-number {
-    font-size: 22px;
+    font-size: var(--hf-f-xl);
   }
 
   .pm-section-title {
-    font-size: 15px;
+    font-size: var(--hf-f-base);
   }
 
   .pm-search {
-    font-size: 12px;
-    padding: 8px 12px;
+    font-size: var(--hf-f-xs);
+    padding: var(--hf-s-sm) var(--hf-s-md);
   }
 
   .pm-chip {
-    font-size: 11px;
-    padding: 3px 9px;
+    font-size: var(--hf-f-xs);
+    padding: var(--hf-s-xxs) var(--hf-s-sm);
   }
 
   .pm-market-stat {
-    font-size: 10px;
+    font-size: var(--hf-f-micro);
   }
 
   .pm-plugin-card {
-    padding: 12px 14px;
-    gap: 10px;
+    padding: var(--hf-s-md) var(--hf-s-md);
+    gap: var(--hf-s-sm);
   }
 
   .pm-plugin-icon {
     width: 36px;
     height: 36px;
-    font-size: 22px;
+    font-size: var(--hf-icon-md);
   }
 
   .pm-plugin-name {
-    font-size: 13px;
+    font-size: var(--hf-f-sm);
   }
 
   .pm-plugin-version {
-    font-size: 10px;
+    font-size: var(--hf-f-micro);
   }
 
   .pm-plugin-desc {
-    font-size: 11px;
+    font-size: var(--hf-f-xs);
     -webkit-line-clamp: 2;
     overflow: hidden;
   }
 
   .pm-plugin-author {
-    font-size: 10px;
+    font-size: var(--hf-f-micro);
   }
 
   .pm-plugin-perms {
     flex-wrap: wrap;
-    gap: 3px;
+    gap: var(--hf-s-xxs);
   }
 
   .pm-perm-badge {
-    font-size: 9px;
-    padding: 1px 5px;
+    font-size: var(--hf-f-micro);
+    padding: var(--hf-s-xxs) var(--hf-s-xs);
   }
 
   .pm-plugin-actions {
@@ -1547,26 +1547,26 @@ function tierLabel(t: PluginTier): string {
   .pm-btn-toggle,
   .pm-btn-install,
   .pm-btn-uninstall {
-    font-size: 11px;
-    padding: 5px 10px;
+    font-size: var(--hf-f-xs);
+    padding: var(--hf-s-xs) var(--hf-s-sm);
   }
 
   .pm-installed-label {
-    font-size: 9px;
+    font-size: var(--hf-f-micro);
   }
 }
 
 @media (max-width: 639px) {
   .pm {
-    padding: 24px 14px 80px;
+    padding: var(--hf-s-2xl) var(--hf-s-md) 80px;
   }
 
   .pm-header {
-    margin-bottom: 24px;
+    margin-bottom: var(--hf-s-2xl);
   }
 
   .pm-header-ornament {
-    gap: 8px;
+    gap: var(--hf-s-sm);
   }
 
   .pm-orn-line {
@@ -1574,51 +1574,51 @@ function tierLabel(t: PluginTier): string {
   }
 
   .pm-orn-diamond {
-    font-size: 9px;
+    font-size: var(--hf-f-micro);
   }
 
   .pm-title {
-    font-size: 20px;
+    font-size: var(--hf-f-xl);
   }
 
   .pm-overview-cards {
-    gap: 6px;
+    gap: var(--hf-s-xs);
   }
 
   .pm-overview-card {
-    padding: 10px 10px;
+    padding: var(--hf-s-sm) var(--hf-s-sm);
     min-height: 56px;
   }
 
   .pm-overview-number {
-    font-size: 18px;
+    font-size: var(--hf-f-lg);
   }
 
   .pm-overview-label {
-    font-size: 9px;
+    font-size: var(--hf-f-micro);
   }
 
   .pm-search {
-    font-size: 12px;
-    padding: 8px 10px;
+    font-size: var(--hf-f-xs);
+    padding: var(--hf-s-sm) var(--hf-s-sm);
   }
 
   .pm-chip {
-    font-size: 11px;
-    padding: 3px 8px;
-    gap: 4px;
+    font-size: var(--hf-f-xs);
+    padding: var(--hf-s-xxs) var(--hf-s-sm);
+    gap: var(--hf-s-xs);
   }
 
   .pm-plugin-card {
     flex-wrap: wrap;
-    padding: 10px 12px;
-    gap: 8px;
+    padding: var(--hf-s-sm) var(--hf-s-md);
+    gap: var(--hf-s-sm);
   }
 
   .pm-plugin-icon {
     width: 32px;
     height: 32px;
-    font-size: 18px;
+    font-size: var(--hf-icon-sm);
   }
 
   .pm-plugin-info {
@@ -1626,12 +1626,12 @@ function tierLabel(t: PluginTier): string {
   }
 
   .pm-plugin-name {
-    font-size: 12px;
-    gap: 6px;
+    font-size: var(--hf-f-xs);
+    gap: var(--hf-s-xs);
   }
 
   .pm-plugin-version {
-    font-size: 9px;
+    font-size: var(--hf-f-micro);
   }
 
   .pm-plugin-desc {
@@ -1640,19 +1640,19 @@ function tierLabel(t: PluginTier): string {
 
   .pm-plugin-actions {
     width: 100%;
-    margin-top: 4px;
+    margin-top: var(--hf-s-xs);
   }
 
   .pm-btn-toggle,
   .pm-btn-install,
   .pm-btn-uninstall {
-    font-size: 10px;
-    padding: 4px 8px;
+    font-size: var(--hf-f-micro);
+    padding: var(--hf-s-xs) var(--hf-s-sm);
   }
 
   .pm-tier-badge {
-    font-size: 8px;
-    padding: 1px 5px;
+    font-size: var(--hf-f-micro);
+    padding: var(--hf-s-xxs) var(--hf-s-xs);
   }
 
 }
@@ -1661,21 +1661,21 @@ function tierLabel(t: PluginTier): string {
    能力 API 文档区块
    ============================================================ */
 .pm-docs-section {
-  margin-top: 20px;
+  margin-top: var(--hf-s-xl);
 }
 
 .pm-docs-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: var(--hf-s-md);
   cursor: pointer;
   user-select: none;
 }
 
 .pm-docs-toggle {
   color: rgba(237, 224, 212, 0.48);
-  font-size: 18px;
+  font-size: var(--hf-f-lg);
   transition: transform 0.25s ease;
   display: inline-block;
 }
@@ -1685,30 +1685,30 @@ function tierLabel(t: PluginTier): string {
 }
 
 .pm-docs-body {
-  margin-top: 12px;
+  margin-top: var(--hf-s-md);
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: var(--hf-s-lg);
 }
 
 .pm-doc-block {
   border: 1px solid rgba(237, 224, 212, 0.1);
   background: rgba(237, 224, 212, 0.03);
-  border-radius: 12px;
-  padding: 14px 16px;
+  border-radius: var(--hf-r-md);
+  padding: var(--hf-s-md) var(--hf-s-lg);
 }
 
 .pm-doc-subtitle {
-  margin: 0 0 8px;
-  font-size: 14px;
+  margin: 0 0 var(--hf-s-sm);
+  font-size: var(--hf-f-base);
   font-weight: 600;
   color: rgba(237, 224, 212, 0.92);
   letter-spacing: 0.03em;
 }
 
 .pm-doc-lead {
-  margin: 0 0 10px;
-  font-size: 12px;
+  margin: 0 0 var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
   line-height: 1.6;
   color: rgba(237, 224, 212, 0.6);
 }
@@ -1717,23 +1717,23 @@ function tierLabel(t: PluginTier): string {
 .pm-doc-table {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--hf-s-xxs);
 }
 
 .pm-doc-row {
   display: grid;
   grid-template-columns: 120px 96px 100px minmax(0, 1fr);
-  gap: 10px;
+  gap: var(--hf-s-sm);
   align-items: center;
-  padding: 6px 8px;
-  border-radius: 6px;
-  font-size: 12px;
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  border-radius: var(--hf-r-xs);
+  font-size: var(--hf-f-xs);
   line-height: 1.5;
   color: rgba(237, 224, 212, 0.72);
 }
 
 .pm-doc-row.pm-doc-head {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   font-weight: 600;
   color: rgba(200, 180, 150, 0.55);
   text-transform: uppercase;
@@ -1746,7 +1746,7 @@ function tierLabel(t: PluginTier): string {
 }
 
 .pm-doc-perm {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
 }
 
 .pm-doc-wide {
@@ -1755,7 +1755,7 @@ function tierLabel(t: PluginTier): string {
 }
 
 .pm-doc-code-wrap {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   word-break: break-all;
 }
 
@@ -1769,14 +1769,14 @@ function tierLabel(t: PluginTier): string {
 .pm-doc-tiers {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
-  margin-bottom: 10px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-sm);
 }
 
 .pm-doc-tier-card {
   border: 1px solid rgba(237, 224, 212, 0.1);
-  border-radius: 10px;
-  padding: 12px;
+  border-radius: var(--hf-r-md);
+  padding: var(--hf-s-md);
 }
 
 .pm-doc-tier-card.tier-bg-L2 {
@@ -1795,76 +1795,76 @@ function tierLabel(t: PluginTier): string {
 }
 
 .pm-doc-tier-title {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-weight: 600;
   color: rgba(237, 224, 212, 0.92);
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 
 .pm-doc-tier-title em {
   font-style: normal;
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: rgba(237, 224, 212, 0.5);
   border: 1px solid rgba(237, 224, 212, 0.16);
-  border-radius: 999px;
-  padding: 0 6px;
+  border-radius: var(--hf-r-pill);
+  padding: 0 var(--hf-s-xs);
 }
 
 .pm-doc-tier-desc {
-  margin: 6px 0;
-  font-size: 11px;
+  margin: var(--hf-s-xs) 0;
+  font-size: var(--hf-f-xs);
   line-height: 1.6;
   color: rgba(237, 224, 212, 0.62);
 }
 
 .pm-doc-tier-meta {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(237, 224, 212, 0.48);
 }
 
 .pm-doc-mapping {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .pm-doc-map-chip {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(237, 224, 212, 0.78);
   background: rgba(237, 224, 212, 0.07);
   border: 1px solid rgba(237, 224, 212, 0.12);
-  border-radius: 999px;
-  padding: 3px 10px;
+  border-radius: var(--hf-r-pill);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
 }
 
 /* API 引用 */
 .pm-doc-api-list {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 
 .pm-doc-api-item {
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  padding: 6px 8px;
-  border-radius: 6px;
+  gap: var(--hf-s-xxs);
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  border-radius: var(--hf-r-xs);
   background: rgba(237, 224, 212, 0.03);
   border-left: 2px solid rgba(216, 185, 138, 0.4);
 }
 
 .pm-doc-api-name {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--accent, #d4a574);
   white-space: pre-wrap;
   word-break: break-all;
 }
 
 .pm-doc-api-desc {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   line-height: 1.5;
   color: rgba(237, 224, 212, 0.6);
 }
@@ -1876,22 +1876,22 @@ function tierLabel(t: PluginTier): string {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 
 .pm-doc-gate {
   display: flex;
   align-items: flex-start;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 
 .pm-doc-gate-no {
   flex: 0 0 20px;
   height: 20px;
-  border-radius: 999px;
+  border-radius: var(--hf-r-pill);
   background: rgba(216, 185, 138, 0.16);
   color: var(--accent, #d4a574);
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   font-weight: 600;
   display: inline-flex;
   align-items: center;
@@ -1899,7 +1899,7 @@ function tierLabel(t: PluginTier): string {
 }
 
 .pm-doc-gate-text {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   line-height: 1.6;
   color: rgba(237, 224, 212, 0.72);
 }
@@ -1912,15 +1912,15 @@ function tierLabel(t: PluginTier): string {
 .pm-doc-live {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .pm-doc-live-item {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 10px 12px;
-  border-radius: 10px;
+  gap: var(--hf-s-md);
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(237, 224, 212, 0.03);
   border: 1px solid rgba(237, 224, 212, 0.08);
 }
@@ -1928,10 +1928,10 @@ function tierLabel(t: PluginTier): string {
 .pm-doc-live-no {
   flex: 0 0 22px;
   height: 22px;
-  border-radius: 6px;
+  border-radius: var(--hf-r-xs);
   background: rgba(237, 224, 212, 0.08);
   color: rgba(237, 224, 212, 0.55);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1943,25 +1943,25 @@ function tierLabel(t: PluginTier): string {
 }
 
 .pm-doc-live-name {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-weight: 600;
   color: rgba(237, 224, 212, 0.92);
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .pm-doc-live-name code {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(237, 224, 212, 0.5);
   background: rgba(237, 224, 212, 0.06);
-  border-radius: 4px;
-  padding: 1px 6px;
+  border-radius: var(--hf-r-xs);
+  padding: var(--hf-s-xxs) var(--hf-s-xs);
 }
 
 .pm-doc-live-desc {
-  margin-top: 2px;
-  font-size: 12px;
+  margin-top: var(--hf-s-xxs);
+  font-size: var(--hf-f-xs);
   line-height: 1.5;
   color: rgba(237, 224, 212, 0.6);
 }
@@ -1969,15 +1969,15 @@ function tierLabel(t: PluginTier): string {
 .pm-doc-live-meta {
   flex: 0 0 auto;
   display: flex;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 
 .pm-doc-live-chip {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(237, 224, 212, 0.72);
   border: 1px solid rgba(237, 224, 212, 0.12);
-  border-radius: 999px;
-  padding: 2px 8px;
+  border-radius: var(--hf-r-pill);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
 }
 
 
@@ -1988,7 +1988,7 @@ function tierLabel(t: PluginTier): string {
 
   .pm-doc-row {
     grid-template-columns: 96px 84px 76px minmax(0, 1fr);
-    gap: 6px;
+    gap: var(--hf-s-xs);
   }
 
   .pm-doc-live-item {

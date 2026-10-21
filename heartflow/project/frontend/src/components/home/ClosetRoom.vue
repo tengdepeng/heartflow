@@ -381,7 +381,7 @@ function addMemory() {
   height: 340px;
   display: flex;
   border: 1px solid rgba(var(--accent-rgb), 0.08);
-  border-radius: 4px;
+  border-radius: var(--hf-r-xs);
   background: rgba(255, 255, 255, 0.01);
 }
 
@@ -403,7 +403,7 @@ function addMemory() {
   width: 3px;
   height: 40px;
   background: rgba(var(--accent-rgb), 0.12);
-  border-radius: 2px;
+  border-radius: var(--hf-r-hair);
 }
 
 .wardrobe-door:last-child .door-handle {
@@ -447,7 +447,7 @@ function addMemory() {
 
 .title-text {
   display: block;
-  font-size: 15px;
+  font-size: var(--hf-f-base);
   letter-spacing: 4px;
   color: var(--text-primary, #e8e0d8);
   font-weight: 400;
@@ -455,10 +455,10 @@ function addMemory() {
 
 .title-sub {
   display: block;
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   letter-spacing: 2px;
   color: rgba(var(--text-primary-rgb), 0.25);
-  margin-top: 4px;
+  margin-top: var(--hf-s-xs);
 }
 
 /* ---- 记忆藏量 ---- */
@@ -470,8 +470,8 @@ function addMemory() {
   z-index: 2;
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 11px;
+  gap: var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
   letter-spacing: 0.5px;
   color: rgba(var(--text-primary-rgb), 0.45);
   pointer-events: none;
@@ -616,8 +616,8 @@ function addMemory() {
   overflow-y: auto;
   background: rgba(16, 13, 10, 0.96);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
-  border-radius: 14px;
-  padding: 24px 20px 20px;
+  border-radius: var(--hf-r-lg);
+  padding: var(--hf-s-2xl) var(--hf-s-xl) var(--hf-s-xl);
   box-shadow:
     0 12px 48px rgba(0, 0, 0, 0.5),
     0 0 24px rgba(var(--accent-rgb), 0.03);
@@ -631,10 +631,10 @@ function addMemory() {
   background: none;
   border: none;
   color: var(--text-secondary);
-  font-size: 20px;
+  font-size: var(--hf-f-xl);
   cursor: pointer;
   line-height: 1;
-  padding: 4px;
+  padding: var(--hf-s-xs);
   transition: color 0.2s ease;
   font-family: inherit;
 }
@@ -646,40 +646,40 @@ function addMemory() {
 .detail-header {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin-bottom: 12px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-md);
 }
 
 .detail-type {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   letter-spacing: 1px;
-  padding: 2px 8px;
-  border-radius: 999px;
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
   background: rgba(var(--accent-rgb), 0.1);
   color: var(--accent);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
 }
 
 .detail-date {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: var(--text-secondary);
   letter-spacing: 0.5px;
 }
 
 .detail-title {
-  font-size: 15px;
+  font-size: var(--hf-f-base);
   font-weight: 400;
   color: var(--text-primary, #e8e0d8);
-  margin: 0 0 10px;
+  margin: 0 0 var(--hf-s-sm);
   line-height: 1.4;
   letter-spacing: 1px;
 }
 
 .detail-content {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   line-height: 1.7;
   color: rgba(var(--text-primary-rgb), 0.6);
-  margin: 0 0 14px;
+  margin: 0 0 var(--hf-s-md);
   white-space: pre-wrap;
   word-break: break-word;
 }
@@ -687,14 +687,14 @@ function addMemory() {
 .detail-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 
 .tag {
-  font-size: 9px;
+  font-size: var(--hf-f-micro);
   letter-spacing: 0.5px;
-  padding: 2px 8px;
-  border-radius: 999px;
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
   background: rgba(var(--accent-rgb), 0.06);
   color: rgba(var(--accent-rgb), 0.5);
   border: 1px solid rgba(var(--accent-rgb), 0.06);
@@ -734,21 +734,21 @@ function addMemory() {
   transform: translateX(-50%);
   z-index: 5;
   display: flex;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 
 .add-btn {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 10px 22px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-sm) var(--hf-s-xl);
   border: 1px solid rgba(var(--accent-rgb), 0.18);
-  border-radius: 999px;
+  border-radius: var(--hf-r-pill);
   background: rgba(13, 11, 9, 0.85);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   color: var(--accent);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   letter-spacing: 2px;
   cursor: pointer;
   transition: all 0.3s ease;
@@ -764,7 +764,7 @@ function addMemory() {
 }
 
 .add-btn-icon {
-  font-size: 14px;
+  font-size: var(--hf-icon-micro);
   opacity: 0.7;
   transition: transform 0.3s ease;
 }
@@ -777,15 +777,15 @@ function addMemory() {
 .nav-btn {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 10px 22px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-sm) var(--hf-s-xl);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
-  border-radius: 999px;
+  border-radius: var(--hf-r-pill);
   background: rgba(13, 11, 9, 0.85);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   color: var(--text-medium);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   letter-spacing: 2px;
   cursor: pointer;
   transition: all 0.3s ease;
@@ -801,7 +801,7 @@ function addMemory() {
 }
 
 .nav-btn-icon {
-  font-size: 14px;
+  font-size: var(--hf-icon-micro);
   opacity: 0.5;
   transition: transform 0.3s ease;
 }
@@ -830,17 +830,17 @@ function addMemory() {
   max-width: 88vw;
   background: rgba(16, 13, 10, 0.97);
   border: 1px solid rgba(var(--accent-rgb), 0.14);
-  border-radius: 14px;
-  padding: 24px 20px 20px;
+  border-radius: var(--hf-r-lg);
+  padding: var(--hf-s-2xl) var(--hf-s-xl) var(--hf-s-xl);
   box-shadow: 0 12px 48px rgba(0, 0, 0, 0.5);
   position: relative;
 }
 
 .form-title {
-  font-size: 15px;
+  font-size: var(--hf-f-base);
   font-weight: 400;
   color: var(--text-primary, #e8e0d8);
-  margin: 0 0 16px;
+  margin: 0 0 var(--hf-s-lg);
   letter-spacing: 1px;
   text-align: center;
 }
@@ -849,14 +849,14 @@ function addMemory() {
 .form-textarea {
   width: 100%;
   box-sizing: border-box;
-  padding: 10px 12px;
-  border-radius: 10px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
   background: rgba(var(--accent-rgb), 0.04);
   color: rgba(var(--text-primary-rgb), 0.85);
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-family: inherit;
-  margin-bottom: 12px;
+  margin-bottom: var(--hf-s-md);
   resize: none;
 }
 
@@ -873,15 +873,15 @@ function addMemory() {
 
 .form-actions {
   display: flex;
-  gap: 10px;
+  gap: var(--hf-s-sm);
   justify-content: flex-end;
 }
 
 .form-cancel,
 .form-submit {
-  padding: 8px 18px;
-  border-radius: 999px;
-  font-size: 13px;
+  padding: var(--hf-s-sm) var(--hf-s-lg);
+  border-radius: var(--hf-r-pill);
+  font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
   transition: all 0.2s ease;
@@ -915,7 +915,7 @@ function addMemory() {
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   letter-spacing: 1px;
   color: rgba(var(--text-primary-rgb), 0.15);
   pointer-events: none;
@@ -938,12 +938,12 @@ function addMemory() {
   }
 
   .title-text {
-    font-size: 13px;
+    font-size: var(--hf-f-sm);
   }
 
   .point-detail {
     width: 280px;
-    padding: 20px 16px 16px;
+    padding: var(--hf-s-xl) var(--hf-s-lg) var(--hf-s-lg);
   }
 }
 </style>

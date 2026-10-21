@@ -168,10 +168,10 @@ const archive = computed(() => {
 .mvap-panel {
   display: flex;
   flex-direction: column;
-  gap: 18px;
-  padding: 18px 16px;
+  gap: var(--hf-s-lg);
+  padding: var(--hf-s-lg) var(--hf-s-lg);
   border: 1px solid rgba(138, 154, 122, 0.2);
-  border-radius: 14px;
+  border-radius: var(--hf-r-lg);
   background: linear-gradient(160deg, rgba(138, 154, 122, 0.08), rgba(232, 192, 96, 0.04));
 }
 
@@ -179,20 +179,20 @@ const archive = computed(() => {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 
 .mvap-title {
-  font-size: 15px;
+  font-size: var(--hf-f-base);
   font-weight: 600;
   letter-spacing: 0.04em;
   color: #e8c060;
 }
 
 .mvap-badge {
-  font-size: 12px;
-  padding: 3px 10px;
-  border-radius: 999px;
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
   background: rgba(138, 154, 122, 0.16);
   color: #8a9a7a;
   border: 1px solid rgba(138, 154, 122, 0.28);
@@ -207,7 +207,7 @@ const archive = computed(() => {
 
 .mvap-empty {
   margin: 0;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   line-height: 1.8;
   color: rgba(220, 208, 196, 0.72);
 }
@@ -215,12 +215,12 @@ const archive = computed(() => {
 .mvap-block {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 
 .mvap-block-title {
   margin: 0;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-weight: 600;
   letter-spacing: 0.05em;
   color: rgba(220, 208, 196, 0.9);
@@ -229,35 +229,35 @@ const archive = computed(() => {
 .mvap-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .mvap-cell {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2px;
-  padding: 10px 4px;
-  border-radius: 10px;
+  gap: var(--hf-s-xxs);
+  padding: var(--hf-s-sm) var(--hf-s-xs);
+  border-radius: var(--hf-r-md);
   background: rgba(138, 154, 122, 0.07);
   border: 1px solid rgba(138, 154, 122, 0.12);
 }
 
 .mvap-cell b {
-  font-size: 16px;
+  font-size: var(--hf-f-md);
   font-weight: 700;
   color: #8a9a7a;
   line-height: 1.2;
 }
 
 .mvap-cell span {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(220, 208, 196, 0.6);
 }
 
 .mvap-health {
   display: flex;
-  gap: 16px;
+  gap: var(--hf-s-lg);
   align-items: center;
 }
 
@@ -267,41 +267,41 @@ const archive = computed(() => {
   align-items: center;
   justify-content: center;
   min-width: 84px;
-  padding: 14px 10px;
-  border-radius: 12px;
+  padding: var(--hf-s-md) var(--hf-s-sm);
+  border-radius: var(--hf-r-md);
   background: rgba(232, 192, 96, 0.1);
   border: 1px solid rgba(232, 192, 96, 0.22);
 }
 
 .mvap-health-score b {
-  font-size: 30px;
+  font-size: var(--hf-f-3xl);
   font-weight: 700;
   color: #e8c060;
   line-height: 1.1;
 }
 
 .mvap-health-score span {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(220, 208, 196, 0.72);
-  margin-top: 2px;
+  margin-top: var(--hf-s-xxs);
 }
 
 .mvap-health-bars {
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .mvap-health-row {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .mvap-health-label {
   width: 56px;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(220, 208, 196, 0.7);
   flex-shrink: 0;
 }
@@ -309,7 +309,7 @@ const archive = computed(() => {
 .mvap-health-bar {
   flex: 1;
   height: 6px;
-  border-radius: 999px;
+  border-radius: var(--hf-r-pill);
   background: rgba(138, 154, 122, 0.16);
   overflow: hidden;
 }
@@ -317,14 +317,14 @@ const archive = computed(() => {
 .mvap-health-bar i {
   display: block;
   height: 100%;
-  border-radius: 999px;
+  border-radius: var(--hf-r-pill);
   background: linear-gradient(90deg, #8a9a7a, #e8c060);
   transition: width 0.4s ease;
 }
 
 .mvap-health-val {
   width: 28px;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: #8a9a7a;
   text-align: right;
   flex-shrink: 0;
@@ -333,14 +333,14 @@ const archive = computed(() => {
 .mvap-types {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 
 .mvap-type-row {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 12px;
+  gap: var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
 }
 
 .mvap-type-label {
@@ -352,14 +352,14 @@ const archive = computed(() => {
 .mvap-type-bar {
   flex: 1;
   height: 6px;
-  border-radius: 3px;
+  border-radius: var(--hf-r-hair);
   background: rgba(138, 154, 122, 0.12);
   overflow: hidden;
 }
 
 .mvap-type-fill {
   height: 100%;
-  border-radius: 3px;
+  border-radius: var(--hf-r-hair);
   background: linear-gradient(90deg, #8a9a7a, #e8c060);
   transition: width 0.4s ease;
 }
@@ -368,20 +368,20 @@ const archive = computed(() => {
   width: 84px;
   text-align: right;
   color: rgba(220, 208, 196, 0.5);
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   flex-shrink: 0;
 }
 
 .mvap-companions {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 
 .mvap-companion {
-  font-size: 12px;
-  padding: 4px 10px;
-  border-radius: 999px;
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
   background: rgba(138, 154, 122, 0.1);
   border: 1px solid rgba(138, 154, 122, 0.18);
   color: rgba(220, 208, 196, 0.8);
@@ -390,7 +390,7 @@ const archive = computed(() => {
 .mvap-companion i {
   font-style: normal;
   color: #8a9a7a;
-  margin-left: 2px;
+  margin-left: var(--hf-s-xxs);
 }
 
 .mvap-insights {
@@ -399,14 +399,14 @@ const archive = computed(() => {
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .mvap-insight {
   display: flex;
-  gap: 8px;
+  gap: var(--hf-s-sm);
   align-items: flex-start;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   line-height: 1.7;
   color: rgba(220, 208, 196, 0.82);
 }
@@ -414,7 +414,7 @@ const archive = computed(() => {
 .mvap-insight-mark {
   color: #e8c060;
   flex-shrink: 0;
-  margin-top: 2px;
+  margin-top: var(--hf-s-xxs);
 }
 
 @media (max-width: 480px) {

@@ -146,35 +146,35 @@ const statusLabel = computed(() => {
 .vzp {
   background: linear-gradient(160deg, rgba(212, 165, 116, 0.08), rgba(212, 165, 116, 0.02));
   border: 1px solid rgba(212, 165, 116, 0.14);
-  border-radius: 14px;
-  padding: 16px 18px;
+  border-radius: var(--hf-r-lg);
+  padding: var(--hf-s-lg) var(--hf-s-lg);
   color: var(--text);
 }
 .vzp-head {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 14px;
+  gap: var(--hf-s-md);
+  margin-bottom: var(--hf-s-md);
 }
 .vzp-title {
   margin: 0;
-  font-size: 15px;
+  font-size: var(--hf-f-base);
   font-weight: 600;
   letter-spacing: 0.02em;
 }
 .vzp-sub {
-  margin: 3px 0 0;
-  font-size: 12px;
+  margin: var(--hf-s-xxs) 0 0;
+  font-size: var(--hf-f-xs);
   opacity: 0.55;
 }
 .vzp-badge {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--hf-s-xs);
   flex-shrink: 0;
-  padding: 4px 10px;
-  border-radius: 999px;
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
   background: rgba(212, 165, 116, 0.08);
 }
 .vzp-badge-dot {
@@ -186,40 +186,40 @@ const statusLabel = computed(() => {
 .vzp-badge-dot.active { background: #8a9a7a; }
 .vzp-badge-dot.busy { background: #d0b269; }
 .vzp-badge-dot.warn { background: #c46a5a; }
-.vzp-badge-label { font-size: 12px; opacity: 0.8; }
-.vzp-block { margin-top: 12px; }
+.vzp-badge-label { font-size: var(--hf-f-xs); opacity: 0.8; }
+.vzp-block { margin-top: var(--hf-s-md); }
 .vzp-block:first-of-type { margin-top: 0; }
 .vzp-block-label {
   display: inline-block;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   opacity: 0.55;
-  margin-bottom: 8px;
+  margin-bottom: var(--hf-s-sm);
 }
 .vzp-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .vzp-cell {
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  padding: 10px;
-  border-radius: 10px;
+  gap: var(--hf-s-xxs);
+  padding: var(--hf-s-sm);
+  border-radius: var(--hf-r-md);
   background: rgba(212, 165, 116, 0.05);
   border: 1px solid rgba(212, 165, 116, 0.08);
 }
 .vzp-cell-value {
-  font-size: 15px;
+  font-size: var(--hf-f-base);
   font-weight: 600;
 }
 .vzp-cell-value.vzp-warn { color: #d08a7a; }
-.vzp-cell-label { font-size: 11px; opacity: 0.6; }
+.vzp-cell-label { font-size: var(--hf-f-xs); opacity: 0.6; }
 .vzp-empty {
-  margin: 12px 0 0;
-  font-size: 12px;
+  margin: var(--hf-s-md) 0 0;
+  font-size: var(--hf-f-xs);
   opacity: 0.55;
 }
 </style>

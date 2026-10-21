@@ -135,53 +135,53 @@ function layerLabel(layer: string): string {
 <style scoped>
 .vt-panel {
   border: 1px solid rgba(139, 155, 122, 0.25);
-  border-radius: 14px;
-  padding: 18px 20px;
+  border-radius: var(--hf-r-lg);
+  padding: var(--hf-s-lg) var(--hf-s-xl);
   background: rgba(20, 24, 20, 0.35);
-  margin-top: 16px;
+  margin-top: var(--hf-s-lg);
 }
 .vt-panel-head {
   display: flex;
   align-items: baseline;
-  gap: 10px;
-  margin-bottom: 14px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-md);
 }
 .vt-panel-title {
-  font-size: 16px;
+  font-size: var(--hf-f-md);
   font-weight: 600;
   color: #e8e4d8;
 }
 .vt-panel-sub {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(232, 228, 216, 0.55);
 }
 .vt-block {
-  margin-bottom: 14px;
-  padding: 12px 14px;
-  border-radius: 10px;
+  margin-bottom: var(--hf-s-md);
+  padding: var(--hf-s-md) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(139, 155, 122, 0.14);
 }
 .vt-block-label {
   display: block;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(232, 228, 216, 0.6);
-  margin-bottom: 10px;
+  margin-bottom: var(--hf-s-sm);
   letter-spacing: 0.05em;
 }
 .vt-layout-row {
   display: flex;
-  gap: 8px;
+  gap: var(--hf-s-sm);
   flex-wrap: wrap;
   align-items: center;
 }
 .vt-layout-btn {
-  padding: 6px 14px;
-  border-radius: 8px;
+  padding: var(--hf-s-xs) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(139, 155, 122, 0.3);
   background: rgba(10, 12, 10, 0.5);
   color: rgba(232, 228, 216, 0.7);
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   cursor: pointer;
 }
 .vt-layout-btn--active {
@@ -190,10 +190,10 @@ function layerLabel(layer: string): string {
   border-color: rgba(138, 154, 122, 0.6);
 }
 .vt-btn {
-  padding: 6px 14px;
-  border-radius: 8px;
+  padding: var(--hf-s-xs) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
   border: 1px solid transparent;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   cursor: pointer;
   color: #e8e4d8;
   background: rgba(139, 155, 122, 0.2);
@@ -214,15 +214,15 @@ function layerLabel(layer: string): string {
   height: auto;
   max-height: 420px;
   background: rgba(10, 12, 10, 0.3);
-  border-radius: 10px;
+  border-radius: var(--hf-r-md);
 }
 .vt-gen-row {
   display: flex;
   align-items: center;
-  gap: 14px;
-  padding: 6px 0;
+  gap: var(--hf-s-md);
+  padding: var(--hf-s-xs) 0;
   border-bottom: 1px dashed rgba(139, 155, 122, 0.12);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
 }
 .vt-gen-row:last-child {
   border-bottom: none;
@@ -237,7 +237,7 @@ function layerLabel(layer: string): string {
   color: rgba(232, 228, 216, 0.55);
 }
 .vt-hint {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(232, 228, 216, 0.5);
 }
 </style>

@@ -233,7 +233,7 @@ function goBack() {
 .achat {
   max-width: 640px;
   margin: 0 auto;
-  padding: 40px 32px 0;
+  padding: var(--hf-s-4xl) var(--hf-s-3xl) 0;
   min-height: 100%;
   display: flex;
   flex-direction: column;
@@ -258,19 +258,19 @@ function goBack() {
 .achat-header {
   position: relative;
   z-index: 1;
-  margin-bottom: 16px;
+  margin-bottom: var(--hf-s-lg);
   flex-shrink: 0;
 }
 .achat-back-row {
-  margin-bottom: 12px;
+  margin-bottom: var(--hf-s-md);
 }
 .achat-back-btn {
   background: none;
   border: 1px solid rgba(var(--accent-rgb), 0.12);
-  border-radius: 8px;
-  padding: 6px 14px;
+  border-radius: var(--hf-r-sm);
+  padding: var(--hf-s-xs) var(--hf-s-md);
   color: rgba(var(--accent-rgb), 0.55);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
   transition: all 0.2s;
@@ -283,7 +283,7 @@ function goBack() {
 .achat-advisor-info {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--hf-s-md);
 }
 .achat-avatar {
   width: 44px;
@@ -296,28 +296,28 @@ function goBack() {
   flex-shrink: 0;
 }
 .achat-avatar-icon {
-  font-size: 22px;
+  font-size: var(--hf-icon-md);
   line-height: 1;
 }
 .achat-advisor-meta {
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--hf-s-xxs);
 }
 .achat-advisor-name {
-  font-size: 16px;
+  font-size: var(--hf-f-md);
   font-weight: 600;
   color: rgba(255,240,224,0.92);
 }
 .achat-advisor-role {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.45);
 }
 .achat-affinity-badge {
-  padding: 4px 12px;
-  border-radius: 999px;
-  font-size: 11px;
+  padding: var(--hf-s-xs) var(--hf-s-md);
+  border-radius: var(--hf-r-pill);
+  font-size: var(--hf-f-xs);
   font-weight: 500;
   flex-shrink: 0;
 }
@@ -328,8 +328,8 @@ function goBack() {
   overflow-y: auto;
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 8px 0;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-sm) 0;
   position: relative;
   z-index: 1;
   scrollbar-width: thin;
@@ -342,33 +342,33 @@ function goBack() {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  padding: 60px 20px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-6xl) var(--hf-s-xl);
   text-align: center;
 }
 .achat-invalid-icon {
-  font-size: 36px;
+  font-size: var(--hf-f-5xl);
   opacity: 0.45;
 }
 .achat-invalid-title {
-  font-size: 15px;
+  font-size: var(--hf-f-base);
   font-weight: 600;
   color: rgba(240, 232, 224, 0.85);
   margin: 0;
 }
 .achat-invalid-desc {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.4);
   margin: 0;
 }
 .achat-invalid-back {
-  margin-top: 8px;
-  padding: 8px 22px;
-  border-radius: 10px;
+  margin-top: var(--hf-s-sm);
+  padding: var(--hf-s-sm) var(--hf-s-xl);
+  border-radius: var(--hf-r-md);
   border: 1px solid rgba(var(--accent-rgb), 0.2);
   background: rgba(var(--accent-rgb), 0.1);
   color: var(--accent);
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
   transition: all 0.2s;
@@ -397,23 +397,23 @@ function goBack() {
 
 .achat-msg-bubble {
   max-width: 75%;
-  padding: 10px 14px;
-  border-radius: 16px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-lg);
   position: relative;
 }
 .achat-bubble--advisor {
   background: rgba(var(--accent-rgb), 0.08);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
-  border-bottom-left-radius: 4px;
+  border-bottom-left-radius: var(--hf-r-xs);
 }
 .achat-bubble--user {
   background: rgba(var(--accent-rgb), 0.15);
   border: 1px solid rgba(var(--accent-rgb), 0.15);
-  border-bottom-right-radius: 4px;
+  border-bottom-right-radius: var(--hf-r-xs);
 }
 
 .achat-msg-text {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   line-height: 1.5;
   color: rgba(240,232,224,0.9);
   margin: 0;
@@ -422,17 +422,17 @@ function goBack() {
 }
 .achat-msg-time {
   display: block;
-  font-size: 9px;
+  font-size: var(--hf-f-micro);
   color: rgba(var(--accent-rgb), 0.2);
-  margin-top: 4px;
+  margin-top: var(--hf-s-xs);
   text-align: right;
 }
 
 /* ---- Input Area ---- */
 .achat-input-area {
   display: flex;
-  gap: 8px;
-  padding: 12px 0;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-md) 0;
   position: relative;
   z-index: 1;
   flex-shrink: 0;
@@ -440,12 +440,12 @@ function goBack() {
 }
 .achat-input {
   flex: 1;
-  padding: 10px 14px;
-  border-radius: 12px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
   background: rgba(var(--accent-rgb), 0.03);
   color: rgba(240,232,224,0.85);
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-family: inherit;
   outline: none;
   resize: none;
@@ -462,12 +462,12 @@ function goBack() {
 }
 .achat-send-btn {
   align-self: flex-end;
-  padding: 10px 20px;
-  border-radius: 12px;
+  padding: var(--hf-s-sm) var(--hf-s-xl);
+  border-radius: var(--hf-r-md);
   border: none;
   background: rgba(var(--accent-rgb), 0.15);
   color: var(--accent);
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
   transition: all 0.2s;
@@ -484,9 +484,9 @@ function goBack() {
 /* ---- Personality Hint ---- */
 .achat-personality-hint {
   text-align: center;
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: rgba(var(--accent-rgb), 0.2);
-  margin: 0 0 12px;
+  margin: 0 0 var(--hf-s-md);
   padding: 0;
   position: relative;
   z-index: 1;
@@ -495,8 +495,8 @@ function goBack() {
 
 /* ---- Responsive ---- */
 @media (max-width: 639px) {
-  .achat { padding: 24px 14px 0; }
+  .achat { padding: var(--hf-s-2xl) var(--hf-s-md) 0; }
   .achat-msg-bubble { max-width: 85%; }
-  .achat-input-area { padding: 8px 0; }
+  .achat-input-area { padding: var(--hf-s-sm) 0; }
 }
 </style>

@@ -477,7 +477,7 @@ function handleNodeClick(nodeId: string): void {
   top: 100%;
   left: 50%;
   transform: translateX(-50%) translateY(-4px);
-  font-size: 9px;
+  font-size: var(--hf-f-micro);
   color: rgba(var(--text-primary-rgb), 0.6);
   white-space: nowrap;
   opacity: 0;

@@ -214,9 +214,9 @@ function runPredict() {
 .bvp {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding: 18px 20px;
-  border-radius: 16px;
+  gap: var(--hf-s-md);
+  padding: var(--hf-s-lg) var(--hf-s-xl);
+  border-radius: var(--hf-r-lg);
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.07);
 }
@@ -224,43 +224,43 @@ function runPredict() {
 .bvp-head {
   display: flex;
   align-items: baseline;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 
 .bvp-title {
-  font-size: 15px;
+  font-size: var(--hf-f-base);
   font-weight: 600;
   letter-spacing: 0.03em;
 }
 
 .bvp-sub {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   opacity: 0.6;
 }
 
 .bvp-stats {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 
 .bvp-stat {
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  padding: 10px 12px;
-  border-radius: 12px;
+  gap: var(--hf-s-xxs);
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.04);
   min-width: 0;
 }
 
 .bvp-stat b {
-  font-size: 18px;
+  font-size: var(--hf-f-lg);
   font-weight: 600;
 }
 
 .bvp-stat span {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   opacity: 0.6;
 }
 
@@ -269,7 +269,7 @@ function runPredict() {
 }
 
 .bvp-stat-name {
-  font-size: 13px !important;
+  font-size: var(--hf-f-sm) !important;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -278,11 +278,11 @@ function runPredict() {
 .bvp-block {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 
 .bvp-block-label {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-weight: 600;
   opacity: 0.75;
   letter-spacing: 0.04em;
@@ -290,17 +290,17 @@ function runPredict() {
 
 .bvp-layout-row {
   display: flex;
-  gap: 8px;
+  gap: var(--hf-s-sm);
   flex-wrap: wrap;
 }
 
 .bvp-btn {
-  padding: 7px 14px;
-  border-radius: 8px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(255, 255, 255, 0.12);
   background: rgba(255, 255, 255, 0.05);
   color: inherit;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   cursor: pointer;
   font-family: inherit;
 }
@@ -316,8 +316,8 @@ function runPredict() {
 }
 
 .bvp-btn--sm {
-  padding: 5px 10px;
-  font-size: 12px;
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
 }
 
 .bvp-btn.active {
@@ -327,7 +327,7 @@ function runPredict() {
 
 .bvp-canvas {
   overflow: hidden;
-  border-radius: 12px;
+  border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.02);
   border: 1px solid rgba(255, 255, 255, 0.06);
 }
@@ -344,30 +344,30 @@ function runPredict() {
 }
 
 .bvp-node-label {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   fill: rgba(255, 255, 255, 0.9);
   font-family: inherit;
 }
 
 .bvp-node-meta {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   fill: rgba(224, 169, 109, 0.9);
   font-family: inherit;
 }
 
 .bvp-predict {
   display: flex;
-  gap: 8px;
+  gap: var(--hf-s-sm);
   flex-wrap: wrap;
 }
 
 .bvp-select {
-  padding: 8px 12px;
-  border-radius: 8px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(255, 255, 255, 0.12);
   background: rgba(255, 255, 255, 0.05);
   color: inherit;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-family: inherit;
   outline: none;
   flex: 1;
@@ -377,9 +377,9 @@ function runPredict() {
 .bvp-prediction {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding: 12px;
-  border-radius: 12px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.06);
 }
@@ -388,34 +388,34 @@ function runPredict() {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 10px;
+  gap: var(--hf-s-sm);
   flex-wrap: wrap;
 }
 
 .bvp-prediction-name {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-weight: 600;
 }
 
 .bvp-prediction-conf {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: #e0a96d;
 }
 
 .bvp-prob-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .bvp-prob {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .bvp-prob-label {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   opacity: 0.7;
   flex-shrink: 0;
   width: 28px;
@@ -424,7 +424,7 @@ function runPredict() {
 .bvp-prob-bar {
   flex: 1;
   height: 6px;
-  border-radius: 3px;
+  border-radius: var(--hf-r-hair);
   background: rgba(255, 255, 255, 0.08);
   overflow: hidden;
 }
@@ -432,12 +432,12 @@ function runPredict() {
 .bvp-prob-bar i {
   display: block;
   height: 100%;
-  border-radius: 3px;
+  border-radius: var(--hf-r-hair);
   background: #e0a96d;
 }
 
 .bvp-prob-num {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   font-weight: 600;
   flex-shrink: 0;
   width: 34px;
@@ -447,15 +447,15 @@ function runPredict() {
 .bvp-states {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 
 .bvp-state {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 7px 10px;
-  border-radius: 8px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-sm) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.06);
 }
@@ -469,18 +469,18 @@ function runPredict() {
 }
 
 .bvp-state-label {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-weight: 600;
 }
 
 .bvp-state-prob {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: #e0a96d;
   flex-shrink: 0;
 }
 
 .bvp-state-desc {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   opacity: 0.6;
   margin-left: auto;
   text-align: right;
@@ -489,14 +489,14 @@ function runPredict() {
 .bvp-factors {
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: var(--hf-s-xs);
 }
 
 .bvp-factor {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 11px;
+  gap: var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
 }
 
 .bvp-factor-name {
@@ -512,9 +512,9 @@ function runPredict() {
 
 .bvp-factor-dir {
   flex-shrink: 0;
-  font-size: 10px;
-  padding: 2px 6px;
-  border-radius: 6px;
+  font-size: var(--hf-f-micro);
+  padding: var(--hf-s-xxs) var(--hf-s-xs);
+  border-radius: var(--hf-r-xs);
 }
 
 .bvp-dir--positive {
@@ -528,11 +528,11 @@ function runPredict() {
 }
 
 .bvp-empty {
-  padding: 10px 12px;
-  border-radius: 10px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.02);
   border: 1px dashed rgba(255, 255, 255, 0.1);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   opacity: 0.6;
 }
 </style>

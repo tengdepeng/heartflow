@@ -78,8 +78,8 @@ function cellTitle(c: { start: Date; milestone: string | null; isCurrent: boolea
 <style scoped>
 .lgrid {
   position: relative;
-  padding: 14px 16px;
-  border-radius: 12px;
+  padding: var(--hf-s-md) var(--hf-s-lg);
+  border-radius: var(--hf-r-md);
   background: var(--bg-card);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
 }
@@ -88,24 +88,24 @@ function cellTitle(c: { start: Date; milestone: string | null; isCurrent: boolea
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 10px;
+  gap: var(--hf-s-sm);
   flex-wrap: wrap;
 }
 
 .lgrid-titles {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--hf-s-xxs);
 }
 
 .lgrid-title {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   color: rgba(var(--accent-rgb), 0.7);
   letter-spacing: 2px;
 }
 
 .lgrid-sub {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.35);
   letter-spacing: 1px;
 }
@@ -113,13 +113,13 @@ function cellTitle(c: { start: Date; milestone: string | null; isCurrent: boolea
 .lgrid-gran {
   display: inline-flex;
   border: 1px solid rgba(var(--accent-rgb), 0.18);
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   overflow: hidden;
 }
 
 .lgrid-gran button {
-  font-size: 12px;
-  padding: 4px 14px;
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xs) var(--hf-s-md);
   color: rgba(var(--accent-rgb), 0.55);
   background: transparent;
   border: none;
@@ -137,8 +137,8 @@ function cellTitle(c: { start: Date; milestone: string | null; isCurrent: boolea
 }
 
 .lgrid-hint {
-  margin: 10px 0 0;
-  font-size: 11px;
+  margin: var(--hf-s-sm) 0 0;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.5);
 }
 
@@ -146,52 +146,52 @@ function cellTitle(c: { start: Date; milestone: string | null; isCurrent: boolea
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: var(--hf-s-sm);
   flex-wrap: wrap;
-  margin-top: 12px;
+  margin-top: var(--hf-s-md);
 }
 
 .lgrid-field {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 12px;
+  gap: var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.55);
 }
 
 .lgrid-field input {
   background: rgba(0, 0, 0, 0.2);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
-  border-radius: 6px;
-  padding: 5px 8px;
-  font-size: 12px;
+  border-radius: var(--hf-r-xs);
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
   color: var(--text, #e8e4dc);
 }
 
 .lgrid-summary {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.6);
 }
 
 .lgrid-legend {
   display: flex;
-  gap: 14px;
+  gap: var(--hf-s-md);
   flex-wrap: wrap;
-  margin: 12px 0 8px;
-  font-size: 11px;
+  margin: var(--hf-s-md) 0 var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.45);
 }
 
 .lgrid-legend span {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: var(--hf-s-xs);
 }
 
 .sw {
   width: 10px;
   height: 10px;
-  border-radius: 2px;
+  border-radius: var(--hf-r-hair);
   display: inline-block;
 }
 
@@ -214,16 +214,16 @@ function cellTitle(c: { start: Date; milestone: string | null; isCurrent: boolea
 
 .lgrid-grid {
   display: grid;
-  gap: 2px;
+  gap: var(--hf-s-xxs);
   max-height: 46vh;
   overflow-y: auto;
-  padding-right: 2px;
+  padding-right: var(--hf-s-xxs);
 }
 
 .lgrid-cell {
   aspect-ratio: 1;
   min-width: 0;
-  border-radius: 2px;
+  border-radius: var(--hf-r-hair);
   background: rgba(var(--accent-rgb), 0.06);
 }
 
@@ -247,7 +247,7 @@ function cellTitle(c: { start: Date; milestone: string | null; isCurrent: boolea
 
 .lgrid-grid::-webkit-scrollbar-thumb {
   background: rgba(var(--accent-rgb), 0.2);
-  border-radius: 3px;
+  border-radius: var(--hf-r-hair);
 }
 
 @media (prefers-reduced-motion: reduce) {

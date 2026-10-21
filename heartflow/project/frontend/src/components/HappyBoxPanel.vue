@@ -100,39 +100,39 @@ function recallNow() {
 
 <style scoped>
 .hb-panel {
-  margin: 22px auto 0;
+  margin: var(--hf-s-xl) auto 0;
   max-width: 720px;
-  padding: 18px 20px;
-  border-radius: 14px;
+  padding: var(--hf-s-lg) var(--hf-s-xl);
+  border-radius: var(--hf-r-lg);
   background: var(--card-bg);
   border: 1px solid var(--border);
 }
 .hb-panel-head {
   display: flex;
   align-items: baseline;
-  gap: 10px;
-  margin-bottom: 14px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-md);
 }
 .hb-panel-title {
-  font-size: 15px;
+  font-size: var(--hf-f-base);
   font-weight: 600;
   letter-spacing: 1px;
   color: var(--text-high);
 }
 .hb-panel-sub {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-dim);
 }
 .hb-count {
   margin-left: auto;
-  font-size: 12px;
-  padding: 2px 10px;
-  border-radius: 999px;
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
   background: rgba(240, 192, 64, 0.15);
   color: #f0c040;
 }
 .hb-block {
-  padding: 12px 0;
+  padding: var(--hf-s-md) 0;
   border-top: 1px dashed var(--border);
 }
 .hb-block:first-of-type {
@@ -140,36 +140,36 @@ function recallNow() {
 }
 .hb-block-label {
   display: block;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   letter-spacing: 1px;
   color: var(--text-medium);
-  margin-bottom: 10px;
+  margin-bottom: var(--hf-s-sm);
 }
 .hb-textarea {
   width: 100%;
   box-sizing: border-box;
-  padding: 10px 12px;
-  border-radius: 10px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   border: 1px solid var(--border);
   background: transparent;
   color: var(--text-high);
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   resize: vertical;
   font-family: inherit;
 }
 .hb-row {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin-top: 10px;
+  gap: var(--hf-s-sm);
+  margin-top: var(--hf-s-sm);
   flex-wrap: wrap;
 }
 .hb-tag {
-  padding: 4px 10px;
-  border-radius: 999px;
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
   border: 1px solid var(--border);
   color: var(--text-dim);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   cursor: pointer;
   transition: all 0.2s;
 }
@@ -179,12 +179,12 @@ function recallNow() {
   background: rgba(240, 192, 64, 0.1);
 }
 .hb-btn {
-  padding: 7px 16px;
-  border-radius: 8px;
+  padding: var(--hf-s-sm) var(--hf-s-lg);
+  border-radius: var(--hf-r-sm);
   border: 1px solid var(--border);
   background: transparent;
   color: var(--text-medium);
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   cursor: pointer;
 }
 .hb-btn:hover {
@@ -207,26 +207,26 @@ function recallNow() {
 }
 .hb-hint {
   margin: 0;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-dim);
 }
 .hb-recalled {
-  margin-top: 12px;
-  padding: 12px 14px;
-  border-radius: 10px;
+  margin-top: var(--hf-s-md);
+  padding: var(--hf-s-md) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   border: 1px solid rgba(240, 192, 64, 0.3);
   background: rgba(240, 192, 64, 0.06);
 }
 .hb-recalled-icon {
-  font-size: 18px;
+  font-size: var(--hf-icon-sm);
 }
 .hb-recalled-text {
-  margin: 6px 0 4px;
-  font-size: 14px;
+  margin: var(--hf-s-xs) 0 var(--hf-s-xs);
+  font-size: var(--hf-f-base);
   color: var(--text-high);
 }
 .hb-recalled-meta {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-dim);
 }
 .hb-list {
@@ -235,11 +235,11 @@ function recallNow() {
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .hb-item {
-  padding: 10px 12px;
-  border-radius: 10px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(232, 224, 216, 0.05);
   border: 1px solid transparent;
 }
@@ -247,15 +247,15 @@ function recallNow() {
   border-color: var(--border);
 }
 .hb-item-text {
-  margin: 0 0 6px;
-  font-size: 13px;
+  margin: 0 0 var(--hf-s-xs);
+  font-size: var(--hf-f-sm);
   color: var(--text-high);
 }
 .hb-item-foot {
   display: flex;
   align-items: center;
-  gap: 10px;
-  font-size: 11px;
+  gap: var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
   color: var(--text-dim);
 }
 .hb-item-tags {
@@ -265,7 +265,7 @@ function recallNow() {
   border: none;
   background: transparent;
   color: var(--text-dim);
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   cursor: pointer;
 }
 .hb-del:hover {
@@ -273,19 +273,19 @@ function recallNow() {
 }
 .hb-empty {
   margin: 0;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-dim);
 }
 .hb-otd {
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 .hb-otd .hb-item {
   background: rgba(138, 154, 168, 0.06);
   border-color: rgba(138, 154, 168, 0.18);
 }
 .hb-otd-hint {
-  margin: 8px 0 0;
-  font-size: 11px;
+  margin: var(--hf-s-sm) 0 0;
+  font-size: var(--hf-f-xs);
   color: var(--text-dim);
 }
 </style>

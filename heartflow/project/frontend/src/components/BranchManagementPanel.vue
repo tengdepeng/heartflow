@@ -186,9 +186,9 @@ function fmtDate(iso: string) {
 .bmp {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding: 18px 20px;
-  border-radius: 16px;
+  gap: var(--hf-s-md);
+  padding: var(--hf-s-lg) var(--hf-s-xl);
+  border-radius: var(--hf-r-lg);
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.07);
 }
@@ -196,43 +196,43 @@ function fmtDate(iso: string) {
 .bmp-head {
   display: flex;
   align-items: baseline;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 
 .bmp-title {
-  font-size: 15px;
+  font-size: var(--hf-f-base);
   font-weight: 600;
   letter-spacing: 0.03em;
 }
 
 .bmp-sub {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   opacity: 0.6;
 }
 
 .bmp-stats {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 
 .bmp-stat {
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  padding: 10px 12px;
-  border-radius: 12px;
+  gap: var(--hf-s-xxs);
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.04);
   min-width: 0;
 }
 
 .bmp-stat b {
-  font-size: 18px;
+  font-size: var(--hf-f-lg);
   font-weight: 600;
 }
 
 .bmp-stat span {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   opacity: 0.6;
 }
 
@@ -241,7 +241,7 @@ function fmtDate(iso: string) {
 }
 
 .bmp-stat-name {
-  font-size: 13px !important;
+  font-size: var(--hf-f-sm) !important;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -250,11 +250,11 @@ function fmtDate(iso: string) {
 .bmp-block {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 
 .bmp-block-label {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-weight: 600;
   opacity: 0.75;
   letter-spacing: 0.04em;
@@ -263,22 +263,22 @@ function fmtDate(iso: string) {
 .bmp-create {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .bmp-create-row {
   display: flex;
-  gap: 8px;
+  gap: var(--hf-s-sm);
   flex-wrap: wrap;
 }
 
 .bmp-input {
-  padding: 8px 12px;
-  border-radius: 8px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(255, 255, 255, 0.12);
   background: rgba(255, 255, 255, 0.05);
   color: inherit;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-family: inherit;
   outline: none;
   width: 100%;
@@ -290,12 +290,12 @@ function fmtDate(iso: string) {
 }
 
 .bmp-select {
-  padding: 8px 12px;
-  border-radius: 8px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(255, 255, 255, 0.12);
   background: rgba(255, 255, 255, 0.05);
   color: inherit;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-family: inherit;
   outline: none;
   flex: 1;
@@ -303,12 +303,12 @@ function fmtDate(iso: string) {
 }
 
 .bmp-btn {
-  padding: 7px 14px;
-  border-radius: 8px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(255, 255, 255, 0.12);
   background: rgba(255, 255, 255, 0.05);
   color: inherit;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   cursor: pointer;
   font-family: inherit;
 }
@@ -324,8 +324,8 @@ function fmtDate(iso: string) {
 }
 
 .bmp-btn--sm {
-  padding: 4px 9px;
-  font-size: 12px;
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
 }
 
 .bmp-branch-list,
@@ -333,7 +333,7 @@ function fmtDate(iso: string) {
 .bmp-snap-list {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 
 .bmp-branch,
@@ -341,9 +341,9 @@ function fmtDate(iso: string) {
 .bmp-snap {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 9px 12px;
-  border-radius: 10px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.06);
 }
@@ -366,41 +366,41 @@ function fmtDate(iso: string) {
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--hf-s-xxs);
   min-width: 0;
 }
 
 .bmp-branch-name,
 .bmp-cp-label,
 .bmp-snap-label {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-weight: 600;
 }
 
 .bmp-branch-meta,
 .bmp-cp-meta,
 .bmp-snap-meta {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   opacity: 0.55;
 }
 
 .bmp-cp-tags {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: #e0a96d;
 }
 
 .bmp-branch-active {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: #e0a96d;
   flex-shrink: 0;
 }
 
 .bmp-empty {
-  padding: 10px 12px;
-  border-radius: 10px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.02);
   border: 1px dashed rgba(255, 255, 255, 0.1);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   opacity: 0.6;
 }
 </style>

@@ -97,9 +97,9 @@ function sizeLabel(variety: FlowerVariety | null): string {
 
 <style scoped>
 .ghp-panel {
-  margin: 18px 0;
-  padding: 18px 20px;
-  border-radius: 18px;
+  margin: var(--hf-s-lg) 0;
+  padding: var(--hf-s-lg) var(--hf-s-xl);
+  border-radius: var(--hf-r-lg);
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.08);
   backdrop-filter: blur(6px);
@@ -108,11 +108,11 @@ function sizeLabel(variety: FlowerVariety | null): string {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 14px;
+  margin-bottom: var(--hf-s-md);
 }
 .ghp-title {
   margin: 0;
-  font-size: 16px;
+  font-size: var(--hf-f-md);
   font-weight: 600;
   letter-spacing: 0.04em;
   color: rgba(255, 255, 255, 0.92);
@@ -120,10 +120,10 @@ function sizeLabel(variety: FlowerVariety | null): string {
 .ghp-season {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 4px 12px;
-  border-radius: 999px;
-  font-size: 13px;
+  gap: var(--hf-s-xs);
+  padding: var(--hf-s-xs) var(--hf-s-md);
+  border-radius: var(--hf-r-pill);
+  font-size: var(--hf-f-sm);
   color: rgba(255, 255, 255, 0.85);
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.1);
@@ -135,36 +135,36 @@ function sizeLabel(variety: FlowerVariety | null): string {
 .ghp-metrics {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  margin-bottom: 16px;
+  gap: var(--hf-s-md);
+  margin-bottom: var(--hf-s-lg);
 }
 .ghp-metric {
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  padding: 12px 14px;
-  border-radius: 14px;
+  gap: var(--hf-s-xxs);
+  padding: var(--hf-s-md) var(--hf-s-md);
+  border-radius: var(--hf-r-lg);
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.06);
 }
 .ghp-metric-num {
-  font-size: 26px;
+  font-size: var(--hf-f-2xl);
   font-weight: 700;
   color: rgba(255, 255, 255, 0.95);
   line-height: 1.1;
 }
 .ghp-metric-num i {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-style: normal;
-  margin-left: 2px;
+  margin-left: var(--hf-s-xxs);
   color: rgba(255, 255, 255, 0.55);
 }
 .ghp-metric-label {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(255, 255, 255, 0.65);
 }
 .ghp-metric-sub {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(255, 255, 255, 0.5);
 }
 .ghp-varieties {
@@ -173,23 +173,23 @@ function sizeLabel(variety: FlowerVariety | null): string {
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .ghp-var-row {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 8px 10px;
-  border-radius: 10px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-sm) var(--hf-s-sm);
+  border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.025);
 }
 .ghp-var-icon {
-  font-size: 16px;
+  font-size: var(--hf-icon-sm);
   width: 20px;
   text-align: center;
 }
 .ghp-var-label {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: rgba(255, 255, 255, 0.8);
   width: 52px;
   flex-shrink: 0;
@@ -202,17 +202,17 @@ function sizeLabel(variety: FlowerVariety | null): string {
   box-shadow: 0 0 8px rgba(255, 255, 255, 0.15);
 }
 .ghp-var-name {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: rgba(255, 255, 255, 0.9);
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 .ghp-rarity-tag {
   font-style: normal;
-  font-size: 10px;
-  padding: 1px 6px;
-  border-radius: 6px;
+  font-size: var(--hf-f-micro);
+  padding: var(--hf-s-xxs) var(--hf-s-xs);
+  border-radius: var(--hf-r-xs);
   background: rgba(255, 255, 255, 0.08);
   color: rgba(255, 255, 255, 0.6);
 }
@@ -220,14 +220,14 @@ function sizeLabel(variety: FlowerVariety | null): string {
 .ghp-rarity--legendary .ghp-rarity-tag { color: #f0c040; background: rgba(240, 192, 64, 0.16); }
 .ghp-rarity--uncommon .ghp-rarity-tag { color: #8fe0b0; background: rgba(143, 224, 176, 0.14); }
 .ghp-var-empty {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(255, 255, 255, 0.35);
   font-style: italic;
 }
 .ghp-var-size {
   margin-left: auto;
-  padding-left: 10px;
-  font-size: 11px;
+  padding-left: var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
   color: rgba(255, 255, 255, 0.4);
   flex-shrink: 0;
 }

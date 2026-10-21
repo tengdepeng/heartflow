@@ -104,9 +104,9 @@ function stateColor(confidence: number): string {
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding: 18px;
-  border-radius: 18px;
+  gap: var(--hf-s-md);
+  padding: var(--hf-s-lg);
+  border-radius: var(--hf-r-lg);
   background: rgba(14, 16, 24, 0.42);
   border: 1px solid rgba(255, 255, 255, 0.06);
   backdrop-filter: blur(10px);
@@ -115,30 +115,30 @@ function stateColor(confidence: number): string {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 .my-panel-title {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-weight: 600;
   letter-spacing: 1px;
   color: rgba(240, 242, 255, 0.92);
 }
 .my-panel-sub {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   letter-spacing: 1px;
   color: var(--text-low);
 }
 .my-block {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 12px;
-  border-radius: 12px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.05);
 }
 .my-block-label {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   font-weight: 600;
   letter-spacing: 1px;
   color: var(--text-medium);
@@ -146,38 +146,38 @@ function stateColor(confidence: number): string {
 .my-stats {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .my-stat {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2px;
-  padding: 8px 4px;
-  border-radius: 10px;
+  gap: var(--hf-s-xxs);
+  padding: var(--hf-s-sm) var(--hf-s-xs);
+  border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.03);
 }
 .my-stat-num {
-  font-size: 18px;
+  font-size: var(--hf-f-lg);
   font-weight: 600;
   color: rgba(240, 242, 255, 0.92);
 }
 .my-stat-label {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: var(--text-low);
 }
 .my-row {
   display: flex;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 .my-input {
   flex: 1;
-  padding: 8px 10px;
+  padding: var(--hf-s-sm) var(--hf-s-sm);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   background: rgba(255, 255, 255, 0.04);
   color: rgba(240, 242, 255, 0.85);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   outline: none;
   min-width: 0;
@@ -185,25 +185,25 @@ function stateColor(confidence: number): string {
 .my-input.my-score {
   width: 56px;
   flex: 0 0 56px;
-  padding: 5px 6px;
-  font-size: 11px;
+  padding: var(--hf-s-xs) var(--hf-s-xs);
+  font-size: var(--hf-f-xs);
 }
 .my-select {
-  padding: 8px 10px;
+  padding: var(--hf-s-sm) var(--hf-s-sm);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   background: rgba(255, 255, 255, 0.04);
   color: rgba(240, 242, 255, 0.85);
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
 }
 .my-btn {
-  padding: 8px 12px;
-  border-radius: 8px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(255, 255, 255, 0.1);
   background: rgba(255, 255, 255, 0.05);
   color: rgba(240, 242, 255, 0.8);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
 }
@@ -213,8 +213,8 @@ function stateColor(confidence: number): string {
   color: #8a9a7a;
 }
 .my-btn-sm {
-  padding: 5px 10px;
-  font-size: 11px;
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
 }
 .my-btn:disabled {
   opacity: 0.35;
@@ -226,61 +226,61 @@ function stateColor(confidence: number): string {
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 .my-item {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 9px 10px;
-  border-radius: 10px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-sm) var(--hf-s-sm);
+  border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.05);
 }
 .my-item-icon {
-  font-size: 15px;
+  font-size: var(--hf-icon-micro);
   flex-shrink: 0;
 }
 .my-item-body {
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: var(--hf-s-xxs);
   min-width: 0;
 }
 .my-item-head {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 .my-item-topic {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(240, 242, 255, 0.9);
 }
 .my-chip {
-  font-size: 9px;
-  padding: 1px 8px;
-  border-radius: 10px;
+  font-size: var(--hf-f-micro);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.05);
 }
 .my-bar-wrap {
   height: 6px;
-  border-radius: 3px;
+  border-radius: var(--hf-r-hair);
   background: rgba(255, 255, 255, 0.05);
   overflow: hidden;
 }
 .my-bar {
   height: 100%;
-  border-radius: 3px;
+  border-radius: var(--hf-r-hair);
 }
 .my-item-meta {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: var(--text-low);
 }
 .my-score-row {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: var(--hf-s-xs);
   flex-shrink: 0;
 }
 .my-del {
@@ -291,7 +291,7 @@ function stateColor(confidence: number): string {
   background: transparent;
   color: rgba(255, 255, 255, 0.25);
   cursor: pointer;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   flex-shrink: 0;
 }
 .my-del:hover {
@@ -299,7 +299,7 @@ function stateColor(confidence: number): string {
 }
 .my-empty {
   margin: 0;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   line-height: 1.6;
   color: var(--text-low);
   text-align: center;

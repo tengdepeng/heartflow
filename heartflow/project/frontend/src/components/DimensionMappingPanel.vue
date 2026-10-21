@@ -225,46 +225,46 @@ const posResult = computed(() => result.value.value as { normalized: number; coo
 .dmp {
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 14px;
-  padding: 18px 20px;
-  margin-top: 16px;
+  border-radius: var(--hf-r-lg);
+  padding: var(--hf-s-lg) var(--hf-s-xl);
+  margin-top: var(--hf-s-lg);
 }
 
 .dmp-header {
-  margin-bottom: 14px;
+  margin-bottom: var(--hf-s-md);
 }
 
 .dmp-title {
   margin: 0;
-  font-size: 16px;
+  font-size: var(--hf-f-md);
   font-weight: 600;
   letter-spacing: 0.02em;
 }
 
 .dmp-sub {
-  margin: 4px 0 0;
-  font-size: 12px;
+  margin: var(--hf-s-xs) 0 0;
+  font-size: var(--hf-f-xs);
   opacity: 0.55;
 }
 
 .dmp-body {
   display: grid;
   grid-template-columns: 1.2fr 1fr;
-  gap: 18px;
+  gap: var(--hf-s-lg);
 }
 
 .dmp-list {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .dmp-item {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 10px 12px;
-  border-radius: 10px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid transparent;
   cursor: pointer;
@@ -281,30 +281,30 @@ const posResult = computed(() => result.value.value as { normalized: number; coo
 }
 
 .dmp-item-icon {
-  font-size: 18px;
+  font-size: var(--hf-icon-sm);
 }
 
 .dmp-item-main {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--hf-s-xxs);
   flex: 1;
   min-width: 0;
 }
 
 .dmp-item-name {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-weight: 600;
 }
 
 .dmp-item-desc {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   opacity: 0.55;
   line-height: 1.4;
 }
 
 .dmp-item-range {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   opacity: 0.45;
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
@@ -313,9 +313,9 @@ const posResult = computed(() => result.value.value as { normalized: number; coo
 .dmp-demo {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding: 14px;
-  border-radius: 12px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(0, 0, 0, 0.18);
 }
 
@@ -326,12 +326,12 @@ const posResult = computed(() => result.value.value as { normalized: number; coo
 }
 
 .dmp-demo-label {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   opacity: 0.6;
 }
 
 .dmp-demo-dim {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-weight: 600;
   color: #f0c040;
 }
@@ -342,7 +342,7 @@ const posResult = computed(() => result.value.value as { normalized: number; coo
 }
 
 .dmp-demo-value {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   opacity: 0.6;
   text-align: center;
   font-variant-numeric: tabular-nums;
@@ -352,7 +352,7 @@ const posResult = computed(() => result.value.value as { normalized: number; coo
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
+  gap: var(--hf-s-sm);
   min-height: 96px;
   justify-content: center;
 }
@@ -360,12 +360,12 @@ const posResult = computed(() => result.value.value as { normalized: number; coo
 .dmp-swatch {
   width: 64px;
   height: 64px;
-  border-radius: 12px;
+  border-radius: var(--hf-r-md);
   border: 1px solid rgba(255, 255, 255, 0.15);
 }
 
 .dmp-arrow {
-  font-size: 40px;
+  font-size: var(--hf-f-6xl);
   line-height: 1;
 }
 
@@ -380,7 +380,7 @@ const posResult = computed(() => result.value.value as { normalized: number; coo
 .dmp-texture {
   width: 64px;
   height: 64px;
-  border-radius: 10px;
+  border-radius: var(--hf-r-md);
   border: 1px solid rgba(255, 255, 255, 0.15);
 }
 
@@ -395,7 +395,7 @@ const posResult = computed(() => result.value.value as { normalized: number; coo
   position: relative;
   width: 220px;
   height: 10px;
-  border-radius: 5px;
+  border-radius: var(--hf-r-xs);
   background: rgba(255, 255, 255, 0.1);
 }
 
@@ -410,7 +410,7 @@ const posResult = computed(() => result.value.value as { normalized: number; coo
 }
 
 .dmp-result {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   opacity: 0.8;
   font-variant-numeric: tabular-nums;
 }

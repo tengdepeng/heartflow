@@ -62,7 +62,7 @@ function clear() {
   border-color: var(--accent-dim);
 }
 .hf-search__icon {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   opacity: 0.5;
 }
 .hf-search__input {
@@ -72,7 +72,7 @@ function clear() {
   outline: none;
   background: transparent;
   color: var(--text-primary);
-  font-size: 14px;
+  font-size: var(--hf-f-base);
 }
 .hf-search__input::placeholder {
   color: var(--text-muted);
@@ -86,11 +86,11 @@ function clear() {
   background: transparent;
   color: var(--text-muted);
   cursor: pointer;
-  font-size: 13px;
-  padding: 2px 4px;
+  font-size: var(--hf-f-sm);
+  padding: var(--hf-s-xxs) var(--hf-s-xs);
   border-radius: var(--radius-sm);
 
-  min-height: 26px;
+  min-height: var(--hf-ctrl-mini);
 }
 .hf-search__clear:hover {
   color: var(--text-primary);

@@ -86,7 +86,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKey))
 }
 .hf-modal__title {
   font-family: var(--font-heading-zh);
-  font-size: 21px;
+  font-size: var(--hf-f-xl);
   font-weight: 600;
   color: var(--text-primary);
   margin: 0;
@@ -104,7 +104,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKey))
   background: transparent;
   border: none;
   color: var(--text-medium);
-  font-size: 20px;
+  font-size: var(--hf-f-xl);
   line-height: 1;
   cursor: pointer;
   border-radius: var(--radius-md, 10px);
@@ -137,7 +137,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKey))
 .hf-modal__foot {
   margin-top: var(--spacing-lg);
   display: flex;
-  gap: 12px;
+  gap: var(--hf-s-md);
   justify-content: flex-end;
 }
 
@@ -175,7 +175,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKey))
     padding: var(--spacing-md);
   }
   .hf-modal__title {
-    font-size: 18px;
+    font-size: var(--hf-f-lg);
   }
 }
 </style>

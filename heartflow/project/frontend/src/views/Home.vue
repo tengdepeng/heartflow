@@ -426,19 +426,19 @@ watch(() => timer.isCompleted, (done) => {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  padding: 32px 24px 110px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-3xl) var(--hf-s-2xl) 110px;
   text-align: center;
 }
 
 .home-focus-stats {
   display: flex;
   justify-content: center;
-  margin-top: 22px;
+  margin-top: var(--hf-s-xl);
 }
 
 .focus-kicker {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   letter-spacing: 1.6px;
   text-transform: uppercase;
   color: var(--text-secondary);
@@ -453,7 +453,7 @@ watch(() => timer.isCompleted, (done) => {
   color: #dfe6f2;
   /* 让出幕僚珠列的纵向空间（珠列由 App.vue 绝对定位在视口中线偏上，
      标题不留白会被实心珠压住） */
-  margin: 0 0 44px;
+  margin: 0 0 var(--hf-s-4xl);
   opacity: 0.42;
   text-shadow: 0 0 20px rgba(120, 150, 200, 0.18);
 }
@@ -466,8 +466,8 @@ watch(() => timer.isCompleted, (done) => {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 16px;
-  margin: 8px 0;
+  gap: var(--hf-s-lg);
+  margin: var(--hf-s-sm) 0;
   background: transparent;
   border: none;
   box-shadow: none;
@@ -520,7 +520,7 @@ watch(() => timer.isCompleted, (done) => {
 }
 
 .focus-orb :deep(.bead-time) {
-  font-size: 48px;
+  font-size: var(--hf-f-7xl);
   color: #26324a;
   opacity: 1;
   text-shadow: 0 1px 3px rgba(255, 255, 255, 0.85), 0 0 22px rgba(200, 222, 252, 0.75);
@@ -534,7 +534,7 @@ watch(() => timer.isCompleted, (done) => {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 16px;
+  gap: var(--hf-s-lg);
 }
 
 /* TimerControls 由 Home 自有包裹层 .orb-controls 接管，常驻可见且居中
@@ -569,7 +569,7 @@ watch(() => timer.isCompleted, (done) => {
   transform: translate(-50%, -50%);
   z-index: 5;
   margin: 0;
-  gap: 24px;
+  gap: var(--hf-s-2xl);
 }
 
 /* 沉浸控制条：非沉浸在流内（流内居中）；沉浸时吸到时钟下方居中 */
@@ -577,8 +577,8 @@ watch(() => timer.isCompleted, (done) => {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  margin-top: 14px;
+  gap: var(--hf-s-sm);
+  margin-top: var(--hf-s-md);
   flex-wrap: wrap;
 }
 .immersive-timer .immersive-bar {
@@ -588,14 +588,14 @@ watch(() => timer.isCompleted, (done) => {
   transform: translateX(-50%);
   margin-top: 0;
 }
-.immersive-bar__modes { display: flex; gap: 6px; }
+.immersive-bar__modes { display: flex; gap: var(--hf-s-xs); }
 .immersive-mode {
-  padding: 7px 14px;
-  border-radius: 999px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-pill);
   border: 1px solid rgba(255, 255, 255, 0.12);
   background: rgba(255, 255, 255, 0.05);
   color: rgba(255, 255, 255, 0.66);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   cursor: pointer;
   backdrop-filter: blur(10px);
   transition: all var(--transition);
@@ -606,12 +606,12 @@ watch(() => timer.isCompleted, (done) => {
   color: rgba(255, 255, 255, 0.95);
 }
 .immersive-enter {
-  padding: 7px 16px;
-  border-radius: 999px;
+  padding: var(--hf-s-sm) var(--hf-s-lg);
+  border-radius: var(--hf-r-pill);
   border: 1px solid rgba(255, 255, 255, 0.14);
   background: rgba(255, 255, 255, 0.06);
   color: rgba(255, 255, 255, 0.72);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   cursor: pointer;
   backdrop-filter: blur(10px);
   transition: all var(--transition);
@@ -624,14 +624,14 @@ watch(() => timer.isCompleted, (done) => {
 }
 
 .focus-orb :deep(.mode-tab) {
-  padding: 6px 12px;
-  font-size: 11px;
+  padding: var(--hf-s-xs) var(--hf-s-md);
+  font-size: var(--hf-f-xs);
 }
 
 .focus-orb :deep(.btn) {
   min-width: 88px;
-  padding: 8px 16px;
-  font-size: 12px;
+  padding: var(--hf-s-sm) var(--hf-s-lg);
+  font-size: var(--hf-f-xs);
 }
 
 /* ---- 统计：测试断言依赖，视觉隐藏 ---- */
@@ -831,14 +831,14 @@ watch(() => timer.isCompleted, (done) => {
     height: 220px;
   }
   .focus-orb :deep(.bead-time) {
-    font-size: 40px;
+    font-size: var(--hf-f-6xl);
   }
 }
 
 @media (max-width: 639px) {
   .home-focus {
-    padding: 48px 16px 140px;
-    gap: 8px;
+    padding: var(--hf-s-5xl) var(--hf-s-lg) 140px;
+    gap: var(--hf-s-sm);
   }
 
   .focus-orb :deep(.bead-svg) {
@@ -847,7 +847,7 @@ watch(() => timer.isCompleted, (done) => {
   }
 
   .focus-orb :deep(.bead-time) {
-    font-size: 32px;
+    font-size: var(--hf-f-4xl);
   }
 
   .focus-orb :deep(.bead-aura) {
@@ -855,7 +855,7 @@ watch(() => timer.isCompleted, (done) => {
   }
 
   .focus-title {
-    font-size: 18px;
+    font-size: var(--hf-f-lg);
   }
 
   .atmos-glow-gold { opacity: 0.4; }

@@ -101,26 +101,26 @@ function formatDate(iso: string | null): string {
   z-index: 1;
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  margin-bottom: 24px;
-  padding: 18px 18px 20px;
-  border-radius: 16px;
+  gap: var(--hf-s-md);
+  margin-bottom: var(--hf-s-2xl);
+  padding: var(--hf-s-lg) var(--hf-s-lg) var(--hf-s-xl);
+  border-radius: var(--hf-r-lg);
   background: rgba(var(--accent-rgb), 0.04);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
 }
 .sap-head {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--hf-s-xxs);
 }
 .sap-title {
-  font-size: 16px;
+  font-size: var(--hf-f-md);
   font-weight: 500;
   letter-spacing: 2px;
   color: var(--accent);
 }
 .sap-sub {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.5);
   letter-spacing: 1px;
 }
@@ -128,32 +128,32 @@ function formatDate(iso: string | null): string {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
-  padding: 16px 0;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-lg) 0;
   color: rgba(232, 221, 208, 0.3);
 }
 .sap-empty-icon {
-  font-size: 26px;
+  font-size: var(--hf-icon-lg);
   opacity: 0.5;
 }
 .sap-empty p {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   line-height: 1.7;
   text-align: center;
   margin: 0;
   max-width: 320px;
 }
 .sap-card {
-  padding: 14px;
-  border-radius: 12px;
+  padding: var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: var(--card-bg);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 .sap-card-t {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-weight: 500;
   color: rgba(var(--accent-rgb), 0.6);
   letter-spacing: 1px;
@@ -161,58 +161,58 @@ function formatDate(iso: string | null): string {
 .sap-ov-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .sap-ov-cell {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
-  padding: 10px 6px;
-  border-radius: 10px;
+  gap: var(--hf-s-xs);
+  padding: var(--hf-s-sm) var(--hf-s-xs);
+  border-radius: var(--hf-r-md);
   background: rgba(var(--accent-rgb), 0.05);
 }
 .sap-ov-cell span {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: rgba(232, 221, 208, 0.45);
 }
 .sap-ov-cell b {
-  font-size: 20px;
+  font-size: var(--hf-f-xl);
   font-weight: 600;
   color: var(--accent);
   line-height: 1.1;
 }
 .sap-ov-last {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.5);
   margin: 0;
 }
 .sap-season-list {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .sap-season-row {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 .sap-season-label {
   width: 46px;
   flex-shrink: 0;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(232, 221, 208, 0.6);
 }
 .sap-season-track {
   flex: 1;
   height: 8px;
-  border-radius: 999px;
+  border-radius: var(--hf-r-pill);
   background: var(--bg-card);
   overflow: hidden;
 }
 .sap-season-fill {
   height: 100%;
-  border-radius: 999px;
+  border-radius: var(--hf-r-pill);
   min-width: 4px;
 }
 .sap-season-fill.spring { background: linear-gradient(90deg, rgba(var(--accent-rgb), 0.6), rgba(var(--accent-rgb), 0.35)); }
@@ -223,24 +223,24 @@ function formatDate(iso: string | null): string {
   width: 74px;
   text-align: right;
   flex-shrink: 0;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(232, 221, 208, 0.4);
 }
 .sap-health-main {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 .sap-health-score {
-  font-size: 34px;
+  font-size: var(--hf-f-4xl);
   font-weight: 700;
   color: var(--accent);
   line-height: 1;
 }
 .sap-health-label {
-  font-size: 13px;
-  padding: 3px 10px;
-  border-radius: 999px;
+  font-size: var(--hf-f-sm);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
   background: rgba(var(--accent-rgb), 0.1);
   color: rgba(var(--accent-rgb), 0.7);
 }
@@ -251,36 +251,36 @@ function formatDate(iso: string | null): string {
 .sap-health-bars {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 .sap-hbar {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .sap-hbar span {
   width: 32px;
   flex-shrink: 0;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(232, 221, 208, 0.5);
 }
 .sap-hbar-track {
   flex: 1;
   height: 7px;
-  border-radius: 999px;
+  border-radius: var(--hf-r-pill);
   background: var(--bg-card);
   overflow: hidden;
 }
 .sap-hbar-fill {
   height: 100%;
-  border-radius: 999px;
+  border-radius: var(--hf-r-pill);
   background: rgba(var(--accent-rgb), 0.5);
 }
 .sap-hbar b {
   width: 26px;
   text-align: right;
   flex-shrink: 0;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(232, 221, 208, 0.5);
 }
 .sap-insights {
@@ -289,10 +289,10 @@ function formatDate(iso: string | null): string {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 .sap-insights li {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   line-height: 1.7;
   color: rgba(232, 221, 208, 0.55);
 }

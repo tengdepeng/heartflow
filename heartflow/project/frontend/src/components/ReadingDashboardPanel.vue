@@ -177,10 +177,10 @@ onMounted(() => {
   z-index: 1;
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  padding: 18px 20px;
-  margin-bottom: 18px;
-  border-radius: 14px;
+  gap: var(--hf-s-md);
+  padding: var(--hf-s-lg) var(--hf-s-xl);
+  margin-bottom: var(--hf-s-lg);
+  border-radius: var(--hf-r-lg);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   background: var(--card-bg);
 }
@@ -188,18 +188,18 @@ onMounted(() => {
 .rdp-head {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--hf-s-xxs);
 }
 
 .rdp-title {
-  font-size: 16px;
+  font-size: var(--hf-f-md);
   font-weight: 500;
   color: rgba(var(--text-primary-rgb), 0.85);
   letter-spacing: 1px;
 }
 
 .rdp-sub {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.4);
   letter-spacing: 1px;
 }
@@ -207,14 +207,14 @@ onMounted(() => {
 .rdp-block {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding-top: 12px;
+  gap: var(--hf-s-sm);
+  padding-top: var(--hf-s-md);
   border-top: 1px solid rgba(var(--accent-rgb), 0.06);
 }
 
 .rdp-block-title {
   margin: 0;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-weight: 500;
   color: var(--accent);
   letter-spacing: 1px;
@@ -223,30 +223,30 @@ onMounted(() => {
 .rdp-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .rdp-cell {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2px;
-  padding: 10px 8px;
-  border-radius: 8px;
+  gap: var(--hf-s-xxs);
+  padding: var(--hf-s-sm) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
   background: rgba(var(--bg-card-rgb), 0.5);
   border: 1px solid rgba(var(--accent-rgb), 0.06);
   text-align: center;
 }
 
 .rdp-cell b {
-  font-size: 20px;
+  font-size: var(--hf-f-xl);
   font-weight: 500;
   color: var(--accent);
   line-height: 1.2;
 }
 
 .rdp-cell span {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: var(--text-secondary);
   letter-spacing: 0.5px;
 }
@@ -254,12 +254,12 @@ onMounted(() => {
 .rdp-goal {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .rdp-goal-bar {
   height: 8px;
-  border-radius: 4px;
+  border-radius: var(--hf-r-xs);
   background: rgba(var(--accent-rgb), 0.1);
   overflow: hidden;
 }
@@ -267,7 +267,7 @@ onMounted(() => {
 .rdp-goal-fill {
   display: block;
   height: 100%;
-  border-radius: 4px;
+  border-radius: var(--hf-r-xs);
   background: linear-gradient(90deg, #c49a5a, #8a9a7a);
   transition: width 0.3s;
 }
@@ -275,13 +275,13 @@ onMounted(() => {
 .rdp-goal-meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  font-size: 11px;
+  gap: var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
 }
 
 .rdp-dist-label {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-low);
   letter-spacing: 0.5px;
 }
@@ -289,17 +289,17 @@ onMounted(() => {
 .rdp-dist {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 
 .rdp-dist-item {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  font-size: 12px;
+  gap: var(--hf-s-xs);
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
-  padding: 4px 10px;
-  border-radius: 6px;
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  border-radius: var(--hf-r-xs);
   background: rgba(var(--bg-card-rgb), 0.5);
   border: 1px solid rgba(var(--accent-rgb), 0.06);
 }
@@ -313,9 +313,9 @@ onMounted(() => {
 .rdp-trend {
   display: flex;
   align-items: flex-end;
-  gap: 6px;
+  gap: var(--hf-s-xs);
   height: 84px;
-  padding: 4px 2px 0;
+  padding: var(--hf-s-xs) var(--hf-s-xxs) 0;
 }
 
 .rdp-trend-col {
@@ -323,7 +323,7 @@ onMounted(() => {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
+  gap: var(--hf-s-xs);
   height: 100%;
   justify-content: flex-end;
 }
@@ -335,20 +335,20 @@ onMounted(() => {
   display: flex;
   align-items: flex-end;
   background: rgba(var(--accent-rgb), 0.05);
-  border-radius: 4px;
+  border-radius: var(--hf-r-xs);
   overflow: hidden;
 }
 
 .rdp-trend-fill {
   display: block;
   width: 100%;
-  border-radius: 4px;
+  border-radius: var(--hf-r-xs);
   background: linear-gradient(180deg, #c49a5a, #8a9a7a);
   opacity: 0.85;
 }
 
 .rdp-trend-label {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: var(--text-low);
 }
 
@@ -356,20 +356,20 @@ onMounted(() => {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 
 .rdp-chip-label {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-low);
-  margin-right: 2px;
+  margin-right: var(--hf-s-xxs);
 }
 
 .rdp-chip {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
-  padding: 3px 9px;
-  border-radius: 12px;
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-md);
   background: rgba(var(--accent-rgb), 0.06);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
 }
@@ -382,11 +382,11 @@ onMounted(() => {
 .rdp-top {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 
 .rdp-top-title {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-low);
   letter-spacing: 0.5px;
 }
@@ -395,10 +395,10 @@ onMounted(() => {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  font-size: 12px;
-  padding: 5px 10px;
-  border-radius: 6px;
+  gap: var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  border-radius: var(--hf-r-xs);
   background: rgba(var(--bg-card-rgb), 0.4);
 }
 
@@ -417,30 +417,30 @@ onMounted(() => {
 
 .rdp-empty {
   margin: 0;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
   text-align: center;
-  padding: 8px 0;
+  padding: var(--hf-s-sm) 0;
 }
 
 .rdp-empty--small {
   text-align: left;
-  padding: 4px 0;
+  padding: var(--hf-s-xs) 0;
 }
 
 .rdp-empty-hint {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-low);
 }
 
 @media (max-width: 480px) {
   .rdp-grid {
     grid-template-columns: repeat(3, 1fr);
-    gap: 6px;
+    gap: var(--hf-s-xs);
   }
 
   .rdp-cell b {
-    font-size: 17px;
+    font-size: var(--hf-f-md);
   }
 }
 </style>

@@ -43,14 +43,14 @@ onMounted(() => { props.bridge.load() })
   color: var(--hf-text);
 }
 .rmp-title {
-  margin: 0 0 2px;
-  font-size: 15px;
+  margin: 0 0 var(--hf-s-xxs);
+  font-size: var(--hf-f-base);
   font-weight: 600;
   color: var(--hf-primary);
 }
 .rmp-sub {
-  margin: 0 0 10px;
-  font-size: 12px;
+  margin: 0 0 var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
   color: var(--hf-text-muted);
 }
 .rmp-list {
@@ -59,8 +59,8 @@ onMounted(() => { props.bridge.load() })
   list-style: none;
 }
 .rmp-item {
-  padding: 8px 10px;
-  margin-bottom: 6px;
+  padding: var(--hf-s-sm) var(--hf-s-sm);
+  margin-bottom: var(--hf-s-xs);
   background: var(--hf-bg);
   border: 1px solid var(--hf-border);
   border-radius: calc(var(--hf-radius) * 0.5);
@@ -72,28 +72,28 @@ onMounted(() => { props.bridge.load() })
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: var(--hf-s-md);
 }
 .rmp-item__name {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-weight: 600;
   color: var(--hf-text);
 }
 .rmp-item__state {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--hf-text-muted);
 }
 .rmp-item--done .rmp-item__state {
   color: var(--hf-primary);
 }
 .rmp-item__desc {
-  margin: 4px 0 0;
-  font-size: 11px;
+  margin: var(--hf-s-xs) 0 0;
+  font-size: var(--hf-f-xs);
   color: var(--hf-text-muted);
 }
 .rmp-empty {
   margin: 0;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--hf-text-muted);
 }
 </style>

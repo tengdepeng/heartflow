@@ -99,8 +99,8 @@ function onChange(gesture: GestureType, action: GestureAction) {
   display: flex;
   align-items: flex-start;
   justify-content: flex-end;
-  gap: 12px;
-  margin-bottom: 10px;
+  gap: var(--hf-s-md);
+  margin-bottom: var(--hf-s-sm);
 }
 
 .gesture-updated {
@@ -108,11 +108,11 @@ function onChange(gesture: GestureType, action: GestureAction) {
   align-items: center;
   justify-content: center;
   min-height: 28px;
-  padding: 0 10px;
-  border-radius: 999px;
+  padding: 0 var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
   background: rgba(124, 108, 240, 0.14);
   border: 1px solid rgba(124, 108, 240, 0.24);
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(240, 243, 255, 0.86);
   white-space: nowrap;
 }
@@ -120,16 +120,16 @@ function onChange(gesture: GestureType, action: GestureAction) {
 .gesture-config-list {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 
 .gesture-config-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding: 10px 12px;
-  border-radius: 16px;
+  gap: var(--hf-s-md);
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-lg);
   background: transparent;
   border: 1px solid rgba(255, 255, 255, 0.04);
   transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
@@ -144,23 +144,23 @@ function onChange(gesture: GestureType, action: GestureAction) {
 .gesture-copy {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--hf-s-xs);
 }
 
 .gesture-name {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: rgba(255, 255, 255, 0.76);
 }
 
 .gesture-select {
   min-width: 170px;
-  padding: 8px 10px;
-  border-radius: 12px;
+  padding: var(--hf-s-sm) var(--hf-s-sm);
+  border-radius: var(--hf-r-md);
   border: 1px solid rgba(255, 255, 255, 0.1);
   background: rgba(17, 19, 28, 0.35);
   backdrop-filter: blur(6px);
   color: #eef0ff;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
 }
 
@@ -172,12 +172,12 @@ function onChange(gesture: GestureType, action: GestureAction) {
 }
 
 .gesture-toggle {
-  margin-top: 10px;
+  margin-top: var(--hf-s-sm);
   padding: 0;
   border: none;
   background: transparent;
   color: rgba(198, 204, 255, 0.68);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
 }

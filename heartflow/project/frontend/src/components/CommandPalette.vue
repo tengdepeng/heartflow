@@ -225,14 +225,14 @@ function onSelect(item: CommandItem) {
 .cp-search {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 14px 16px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-md) var(--hf-s-lg);
   border-bottom: 1px solid rgba(var(--accent-rgb, 212, 165, 116), 0.12);
 }
 
 .cp-search-icon {
   color: var(--accent, #d4a574);
-  font-size: 16px;
+  font-size: var(--hf-icon-sm);
 }
 
 .cp-input {
@@ -242,7 +242,7 @@ function onSelect(item: CommandItem) {
   border: none;
   outline: none;
   color: var(--text-primary, #e8e0d8);
-  font-size: 16px;
+  font-size: var(--hf-f-md);
   font-family: inherit;
 }
 
@@ -252,26 +252,26 @@ function onSelect(item: CommandItem) {
 
 .cp-kbd {
   flex: none;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
   border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 6px;
-  padding: 2px 6px;
+  border-radius: var(--hf-r-xs);
+  padding: var(--hf-s-xxs) var(--hf-s-xs);
 }
 
 .cp-list {
   list-style: none;
   margin: 0;
-  padding: 6px;
+  padding: var(--hf-s-xs);
   overflow-y: auto;
 }
 
 .cp-item {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 10px 12px;
-  border-radius: 10px;
+  gap: var(--hf-s-md);
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   cursor: pointer;
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
 }
@@ -283,9 +283,9 @@ function onSelect(item: CommandItem) {
 
 .cp-kind {
   flex: none;
-  font-size: 11px;
-  padding: 2px 8px;
-  border-radius: 999px;
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
   background: rgba(var(--accent-rgb, 212, 165, 116), 0.12);
   color: var(--accent, #d4a574);
   min-width: 40px;
@@ -305,21 +305,21 @@ function onSelect(item: CommandItem) {
 
 .cp-hint {
   color: var(--text-muted, rgba(232, 224, 216, 0.44));
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
 }
 
 .cp-empty {
-  padding: 24px;
+  padding: var(--hf-s-2xl);
   text-align: center;
   color: var(--text-muted, rgba(232, 224, 216, 0.44));
 }
 
 .cp-footer {
   display: flex;
-  gap: 16px;
-  padding: 8px 16px;
+  gap: var(--hf-s-lg);
+  padding: var(--hf-s-sm) var(--hf-s-lg);
   border-top: 1px solid rgba(var(--accent-rgb, 212, 165, 116), 0.12);
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-muted, rgba(232, 224, 216, 0.44));
 }
 

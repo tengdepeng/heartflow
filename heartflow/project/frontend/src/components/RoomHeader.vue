@@ -77,28 +77,28 @@ defineEmits<{ (e: 'navigate', item: BreadcrumbItem): void }>()
 .room-header {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--hf-s-md);
   margin: 0;
 }
 .rh-breadcrumb {
   display: flex;
   align-items: center;
-  gap: 6px;
-  font-size: 13px;
+  gap: var(--hf-s-xs);
+  font-size: var(--hf-f-sm);
   line-height: 1.4;
 }
 .rh-crumb {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  padding: 2px 4px;
+  gap: var(--hf-s-xs);
+  padding: var(--hf-s-xxs) var(--hf-s-xs);
   background: none;
   border: none;
   font: inherit;
   color: var(--text-secondary);
   cursor: pointer;
 
-  min-height: 26px;
+  min-height: var(--hf-ctrl-mini);
 }
 .rh-crumb:hover {
   color: var(--accent);
@@ -108,7 +108,7 @@ defineEmits<{ (e: 'navigate', item: BreadcrumbItem): void }>()
   cursor: default;
 }
 .rh-crumb-icon {
-  font-size: 13px;
+  font-size: var(--hf-icon-micro);
   line-height: 1;
 }
 .rh-crumb-sep {
@@ -117,7 +117,7 @@ defineEmits<{ (e: 'navigate', item: BreadcrumbItem): void }>()
 .rh-main {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: var(--hf-s-lg);
 }
 /* 居中模式：主行整体居中，标题组与装饰一并居中（全局外观「标题对齐」切换到 center 时） */
 .room-header--center .rh-main {
@@ -134,7 +134,7 @@ defineEmits<{ (e: 'navigate', item: BreadcrumbItem): void }>()
 .rh-ornament {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--hf-s-xs);
   flex-shrink: 0;
 }
 .rh-orn-line {
@@ -152,13 +152,13 @@ defineEmits<{ (e: 'navigate', item: BreadcrumbItem): void }>()
 .rh-titles {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--hf-s-xs);
   min-width: 0;
   flex: 1 1 auto;
 }
 .rh-kicker {
   margin: 0;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   letter-spacing: 2px;
   text-transform: uppercase;
   color: var(--text-faint);
@@ -172,14 +172,14 @@ defineEmits<{ (e: 'navigate', item: BreadcrumbItem): void }>()
 }
 .rh-subtitle {
   margin: 0;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: var(--text-secondary);
   line-height: 1.6;
 }
 .rh-actions {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--hf-s-sm);
   margin-left: auto;
   flex-shrink: 0;
 }

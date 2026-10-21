@@ -102,9 +102,9 @@ onMounted(() => {
 
 <style scoped>
 .abk-panel {
-  margin-top: 12px;
-  padding: 12px 14px;
-  border-radius: 12px;
+  margin-top: var(--hf-s-md);
+  padding: var(--hf-s-md) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   border: 1px solid rgba(var(--accent-rgb), 0.18);
   background: color-mix(in srgb, var(--accent) 4%, transparent);
 }
@@ -113,23 +113,23 @@ onMounted(() => {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 
 .abk-title-wrap {
   display: flex;
   align-items: baseline;
-  gap: 8px;
+  gap: var(--hf-s-sm);
   min-width: 0;
 }
 
 .abk-title {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-weight: 600;
 }
 
 .abk-sub {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   opacity: 0.7;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -139,14 +139,14 @@ onMounted(() => {
 .abk-head-tools {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--hf-s-sm);
   flex: 0 0 auto;
 }
 
 .abk-badge {
-  padding: 2px 8px;
-  border-radius: 999px;
-  font-size: 11px;
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
+  font-size: var(--hf-f-xs);
 }
 
 .abk-badge.on {
@@ -164,10 +164,10 @@ onMounted(() => {
   background: transparent;
   color: inherit;
   opacity: 0.6;
-  font-size: 16px;
+  font-size: var(--hf-f-md);
   line-height: 1;
   cursor: pointer;
-  padding: 2px 4px;
+  padding: var(--hf-s-xxs) var(--hf-s-xs);
 }
 
 .abk-close:hover {
@@ -175,12 +175,12 @@ onMounted(() => {
 }
 
 .abk-passage {
-  margin: 10px 0 0;
-  padding: 6px 10px;
+  margin: var(--hf-s-sm) 0 0;
+  padding: var(--hf-s-xs) var(--hf-s-sm);
   border-left: 3px solid var(--accent);
-  border-radius: 4px;
+  border-radius: var(--hf-r-xs);
   background: rgba(var(--accent-rgb), 0.06);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   line-height: 1.6;
   opacity: 0.85;
   max-height: 96px;
@@ -189,8 +189,8 @@ onMounted(() => {
 }
 
 .abk-hint {
-  margin: 10px 0 0;
-  font-size: 12px;
+  margin: var(--hf-s-sm) 0 0;
+  font-size: var(--hf-f-xs);
   line-height: 1.7;
   opacity: 0.72;
 }
@@ -198,17 +198,17 @@ onMounted(() => {
 .abk-quick {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 10px;
+  gap: var(--hf-s-xs);
+  margin-top: var(--hf-s-sm);
 }
 
 .abk-chip {
-  padding: 3px 10px;
-  border-radius: 999px;
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
   border: 1px solid rgba(var(--accent-rgb), 0.28);
   background: transparent;
   color: inherit;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
   transition: background 0.2s;
@@ -221,20 +221,20 @@ onMounted(() => {
 .abk-ask-row {
   display: flex;
   align-items: flex-end;
-  gap: 8px;
-  margin-top: 10px;
+  gap: var(--hf-s-sm);
+  margin-top: var(--hf-s-sm);
 }
 
 .abk-input {
   flex: 1 1 auto;
   min-width: 0;
   resize: vertical;
-  padding: 7px 10px;
-  border-radius: 8px;
+  padding: var(--hf-s-sm) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.24);
   background: transparent;
   color: inherit;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-family: inherit;
   line-height: 1.5;
 }
@@ -246,12 +246,12 @@ onMounted(() => {
 
 .abk-send {
   flex: 0 0 auto;
-  padding: 7px 16px;
-  border-radius: 8px;
+  padding: var(--hf-s-sm) var(--hf-s-lg);
+  border-radius: var(--hf-r-sm);
   border: 1px solid var(--accent);
   background: rgba(var(--accent-rgb), 0.12);
   color: inherit;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
   transition: background 0.2s;
@@ -267,33 +267,33 @@ onMounted(() => {
 }
 
 .abk-error {
-  margin-top: 10px;
-  font-size: 12px;
+  margin-top: var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
   color: #c46a5a;
 }
 
 .abk-answer {
-  margin-top: 12px;
-  padding: 9px 11px;
-  border-radius: 8px;
+  margin-top: var(--hf-s-md);
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
   border-left: 2px solid var(--accent);
   background: rgba(var(--accent-rgb), 0.07);
 }
 
 .abk-answer-label {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   opacity: 0.65;
 }
 
 .abk-answer-text {
-  margin: 4px 0 0;
-  font-size: 13px;
+  margin: var(--hf-s-xs) 0 0;
+  font-size: var(--hf-f-sm);
   line-height: 1.7;
   white-space: pre-wrap;
 }
 
 .abk-foot {
-  margin-top: 10px;
+  margin-top: var(--hf-s-sm);
   text-align: right;
 }
 
@@ -302,7 +302,7 @@ onMounted(() => {
   background: transparent;
   color: inherit;
   opacity: 0.6;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
 }

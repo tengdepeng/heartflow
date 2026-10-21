@@ -129,7 +129,7 @@
     </section>
 
     <!-- 周期记录 -->
-    <div data-enter v-if="cycleShowForm" class="quick-log" style="margin-bottom:10px;margin-top:-8px">
+    <div data-enter v-if="cycleShowForm" class="quick-log" style="margin-bottom:var(--hf-s-sm);margin-top:-8px">
       <div class="log-row">
         <span>🌸 开始日</span>
         <input v-model="cycleForm.start" type="date" class="bh-input" style="flex:1" />
@@ -1001,22 +1001,22 @@ const recentLogs = computed(() =>
 
 
 .section-title {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   color: var(--amber-text-secondary);
-  margin-bottom: 10px;
+  margin-bottom: var(--hf-s-sm);
 }
 
 /* ===== 统计概览 ===== */
-.overview-section { margin-bottom: 20px; }
-.overview-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.overview-section { margin-bottom: var(--hf-s-xl); }
+.overview-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--hf-s-sm); }
 .overview-card {
-  padding: 14px 10px;
-  border-radius: 14px;
+  padding: var(--hf-s-md) var(--hf-s-sm);
+  border-radius: var(--hf-r-lg);
   background: var(--amber-card-bg);
   border: 1px solid var(--amber-border);
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--hf-s-xs);
   text-align: center;
   transition: background 0.3s, border-color 0.3s;
 }
@@ -1024,10 +1024,10 @@ const recentLogs = computed(() =>
   background: var(--amber-card-hover);
   border-color: rgba(var(--accent-rgb), 0.2);
 }
-.ov-label { font-size: 10px; color: var(--amber-text-muted); }
-.ov-value { font-size: 20px; font-weight: 500; color: var(--amber-text); }
-.ov-value small { font-size: 12px; font-weight: 400; opacity: 0.6; }
-.ov-note { font-size: 10px; color: var(--amber-text-muted); }
+.ov-label { font-size: var(--hf-f-micro); color: var(--amber-text-muted); }
+.ov-value { font-size: var(--hf-f-xl); font-weight: 500; color: var(--amber-text); }
+.ov-value small { font-size: var(--hf-f-xs); font-weight: 400; opacity: 0.6; }
+.ov-note { font-size: var(--hf-f-micro); color: var(--amber-text-muted); }
 .ov-note-good { color: var(--success); }
 .ov-note-mid { color: var(--warning); }
 .ov-note-warn { color: #c05050; }
@@ -1036,30 +1036,30 @@ const recentLogs = computed(() =>
 .quick-log {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  margin-bottom: 20px;
-  padding: 16px;
-  border-radius: 14px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-xl);
+  padding: var(--hf-s-lg);
+  border-radius: var(--hf-r-lg);
   background: var(--amber-card-bg);
   border: 1px solid var(--amber-border);
 }
 .log-row {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 13px;
+  gap: var(--hf-s-sm);
+  font-size: var(--hf-f-sm);
   color: var(--amber-text-secondary);
 }
 .log-row span { min-width: 60px;
 }
 .bh-input {
   width: 70px;
-  padding: 6px 8px;
+  padding: var(--hf-s-xs) var(--hf-s-sm);
   border: 1px solid var(--amber-border);
-  border-radius: 6px;
+  border-radius: var(--hf-r-xs);
   background: rgba(var(--text-primary-rgb), 0.03);
   color: var(--amber-text);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   outline: none;
   transition: border-color 0.25s;
@@ -1068,12 +1068,12 @@ const recentLogs = computed(() =>
   border-color: rgba(var(--accent-rgb), 0.35);
 }
 .bh-btn {
-  padding: 6px 12px;
-  border-radius: 6px;
+  padding: var(--hf-s-xs) var(--hf-s-md);
+  border-radius: var(--hf-r-xs);
   border: 1px solid rgba(var(--accent-rgb), 0.3);
   background: rgba(var(--accent-rgb), 0.1);
   color: var(--accent);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
   transition: background 0.25s, border-color 0.25s;
@@ -1100,44 +1100,44 @@ const recentLogs = computed(() =>
 .sleep-stage-form {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 10px 12px;
-  border-radius: 10px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(var(--accent-rgb), 0.03);
   border: 1px dashed rgba(var(--accent-rgb), 0.14);
 }
 .ssf-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 12px;
+  gap: var(--hf-s-sm) var(--hf-s-md);
 }
 .ssf-field {
   display: flex;
   align-items: center;
-  gap: 6px;
-  font-size: 11px;
+  gap: var(--hf-s-xs);
+  font-size: var(--hf-f-xs);
   color: var(--amber-text-secondary);
 }
 .ssf-time { width: 88px; }
 .ssf-hint {
   margin: 0;
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   line-height: 1.6;
   color: var(--amber-text-muted);
 }
 
 /* ===== 植物卡片 ===== */
-.plant-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+.plant-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-lg); }
 .plant-card {
   text-align: center;
-  padding: 18px;
-  border-radius: 14px;
+  padding: var(--hf-s-lg);
+  border-radius: var(--hf-r-lg);
   background: var(--amber-card-bg);
   border: 1px solid var(--amber-border);
   transition: all 0.3s;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--hf-s-xs);
   cursor: pointer;
 }
 .plant-card:hover {
@@ -1150,54 +1150,54 @@ const recentLogs = computed(() =>
   outline-offset: 2px;
   background: var(--amber-card-hover);
 }
-.plant-visual { font-size: 32px; }
-.plant-name { font-size: 13px; font-weight: 500; color: var(--amber-text); }
-.plant-stat { font-size: 11px; color: var(--amber-text-muted); }
-.plant-effect { font-size: 10px; margin-top: 2px; }
+.plant-visual { font-size: var(--hf-f-4xl); }
+.plant-name { font-size: var(--hf-f-sm); font-weight: 500; color: var(--amber-text); }
+.plant-stat { font-size: var(--hf-f-xs); color: var(--amber-text-muted); }
+.plant-effect { font-size: var(--hf-f-micro); margin-top: var(--hf-s-xxs); }
 
 /* ===== 植物关联 ===== */
 .plant-connections {
-  padding: 10px 14px;
-  border-radius: 10px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(var(--accent-rgb), 0.04);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--amber-text-secondary);
-  margin-bottom: 16px;
+  margin-bottom: var(--hf-s-lg);
 }
 
 /* ===== 图表通用 ===== */
 .chart-section {
-  margin-bottom: 24px;
-  padding: 16px;
-  border-radius: 14px;
+  margin-bottom: var(--hf-s-2xl);
+  padding: var(--hf-s-lg);
+  border-radius: var(--hf-r-lg);
   background: var(--amber-card-bg);
   border: 1px solid var(--amber-border);
 }
-.bar-chart { display: flex; gap: 6px; height: 160px; position: relative; }
+.bar-chart { display: flex; gap: var(--hf-s-xs); height: 160px; position: relative; }
 .bar-chart-yaxis {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   width: 28px;
   flex-shrink: 0;
-  font-size: 9px;
+  font-size: var(--hf-f-micro);
   color: var(--amber-text-muted);
   text-align: right;
-  padding-right: 4px;
-  padding-bottom: 20px;
+  padding-right: var(--hf-s-xs);
+  padding-bottom: var(--hf-s-xl);
 }
 .bar-chart-body { flex: 1; position: relative; display: flex; align-items: flex-end; }
 .bar-chart-gridlines { position: absolute; inset: 0; bottom: 20px; }
 .grid-line { position: absolute; left: 0; right: 0; height: 0; border-top: 1px dashed rgba(var(--accent-rgb), 0.05); }
-.bar-group { display: flex; align-items: flex-end; gap: 6px; height: 100%; width: 100%; padding-bottom: 20px; position: relative; z-index: 2; }
+.bar-group { display: flex; align-items: flex-end; gap: var(--hf-s-xs); height: 100%; width: 100%; padding-bottom: var(--hf-s-xl); position: relative; z-index: 2; }
 .bar-column { flex: 1; display: flex; flex-direction: column; align-items: center; height: 100%; }
 .bar-wrapper { flex: 1; width: 100%; display: flex; align-items: flex-end; justify-content: center; }
 .bar-fill {
   width: 60%;
   max-width: 28px;
   min-height: 2px;
-  border-radius: 4px 4px 0 0;
+  border-radius: var(--hf-r-xs) var(--hf-r-xs) 0 0;
   background: linear-gradient(180deg, rgba(var(--accent-rgb), 0.7), rgba(var(--accent-rgb), 0.3));
   transition: height 0.4s;
   position: relative;
@@ -1214,66 +1214,66 @@ const recentLogs = computed(() =>
 .bar-fill-exercise.bar-achieved {
   background: linear-gradient(180deg, rgba(52,211,153,0.9), rgba(52,211,153,0.5));
 }
-.bar-value { position: absolute; top: -16px; font-size: 9px; color: var(--amber-text-muted); white-space: nowrap; }
-.bar-label { font-size: 10px; color: var(--amber-text-muted); margin-top: 4px; }
+.bar-value { position: absolute; top: -16px; font-size: var(--hf-f-micro); color: var(--amber-text-muted); white-space: nowrap; }
+.bar-label { font-size: var(--hf-f-micro); color: var(--amber-text-muted); margin-top: var(--hf-s-xs); }
 .bar-threshold-line { position: absolute; left: 0; right: 0; height: 0; border-top: 1px dashed rgba(240,192,64,0.4); z-index: 1; }
-.bar-threshold-label { position: absolute; right: 0; top: -14px; font-size: 8px; color: rgba(240,192,64,0.4); white-space: nowrap; }
+.bar-threshold-label { position: absolute; right: 0; top: -14px; font-size: var(--hf-f-micro); color: rgba(240,192,64,0.4); white-space: nowrap; }
 
 /* ===== 饮食记录 ===== */
 .meal-section {
-  margin-bottom: 24px;
-  padding: 16px;
-  border-radius: 14px;
+  margin-bottom: var(--hf-s-2xl);
+  padding: var(--hf-s-lg);
+  border-radius: var(--hf-r-lg);
   background: var(--amber-card-bg);
   border: 1px solid var(--amber-border);
 }
-.meal-tags { display: flex; gap: 8px; margin-bottom: 10px; }
-.meal-tag { padding: 4px 10px; border-radius: 20px; font-size: 11px; }
+.meal-tags { display: flex; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-sm); }
+.meal-tag { padding: var(--hf-s-xs) var(--hf-s-sm); border-radius: var(--hf-r-badge); font-size: var(--hf-f-xs); }
 .meal-tag-healthy { background: rgba(52,211,153,0.12); color: var(--success); border: 1px solid rgba(52,211,153,0.2); }
 .meal-tag-normal { background: rgba(var(--text-primary-rgb), 0.04); color: var(--amber-text-secondary); border: 1px solid var(--amber-border); }
 .meal-tag-indulgent { background: rgba(240,192,64,0.12); color: var(--warning); border: 1px solid rgba(240,192,64,0.2); }
-.meal-summary-text { font-size: 12px; line-height: 1.7; color: var(--amber-text-secondary); }
+.meal-summary-text { font-size: var(--hf-f-xs); line-height: 1.7; color: var(--amber-text-secondary); }
 .meal-type-badge { display: inline; }
 .meal-type-healthy { color: var(--success); }
 .meal-type-normal { color: var(--amber-text-secondary); }
 .meal-type-indulgent { color: var(--warning); }
-.meal-insight { font-size: 11px; color: var(--amber-text-muted); margin-top: 6px; padding-top: 6px; border-top: 1px solid rgba(var(--accent-rgb), 0.06); }
+.meal-insight { font-size: var(--hf-f-xs); color: var(--amber-text-muted); margin-top: var(--hf-s-xs); padding-top: var(--hf-s-xs); border-top: 1px solid rgba(var(--accent-rgb), 0.06); }
 
 /* ===== 周期历史 ===== */
 .cycle-section {
-  margin-bottom: 24px;
-  padding: 16px;
-  border-radius: 14px;
+  margin-bottom: var(--hf-s-2xl);
+  padding: var(--hf-s-lg);
+  border-radius: var(--hf-r-lg);
   background: var(--amber-card-bg);
   border: 1px solid var(--amber-border);
 }
-.cycle-history-list { display: flex; flex-direction: column; gap: 6px; }
+.cycle-history-list { display: flex; flex-direction: column; gap: var(--hf-s-xs); }
 .cycle-history-item {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 6px 0;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-xs) 0;
   border-bottom: 1px solid var(--amber-border);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
 }
 .cycle-history-item:last-child { border-bottom: none; }
 .cycle-h-date { color: var(--amber-text-secondary); min-width: 80px;
 }
 .cycle-h-duration { color: var(--amber-text-muted); }
-.cycle-h-interval { margin-left: auto; font-size: 11px; color: rgba(var(--accent-rgb), 0.5); }
-.cycle-insight { margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(var(--accent-rgb), 0.06); font-size: 11px; color: rgba(52,211,153,0.6); }
+.cycle-h-interval { margin-left: auto; font-size: var(--hf-f-xs); color: rgba(var(--accent-rgb), 0.5); }
+.cycle-insight { margin-top: var(--hf-s-sm); padding-top: var(--hf-s-sm); border-top: 1px solid rgba(var(--accent-rgb), 0.06); font-size: var(--hf-f-xs); color: rgba(52,211,153,0.6); }
 
 /* ===== 周期预测（INCR-593） ===== */
 .cycle-predict-section {
-  margin-bottom: 24px;
-  padding: 16px;
-  border-radius: 14px;
+  margin-bottom: var(--hf-s-2xl);
+  padding: var(--hf-s-lg);
+  border-radius: var(--hf-r-lg);
   background: var(--amber-card-bg);
   border: 1px solid var(--amber-border);
 }
 .cycle-disclaimer {
-  margin: 0 0 12px;
-  font-size: 11px;
+  margin: 0 0 var(--hf-s-md);
+  font-size: var(--hf-f-xs);
   line-height: 1.6;
   color: var(--amber-text-muted);
   opacity: 0.7;
@@ -1281,70 +1281,70 @@ const recentLogs = computed(() =>
 .cycle-phase-row {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin-bottom: 12px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-md);
   flex-wrap: wrap;
 }
 .cycle-phase-tag {
-  padding: 3px 10px;
-  border-radius: 999px;
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
   border: 1px solid currentColor;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-weight: 600;
 }
-.cycle-phase-day { font-size: 11px; color: var(--amber-text-muted); }
+.cycle-phase-day { font-size: var(--hf-f-xs); color: var(--amber-text-muted); }
 .cycle-predict-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 .cycle-predict-item {
   display: flex;
   flex-direction: column;
-  gap: 3px;
-  padding: 10px 12px;
-  border-radius: 10px;
+  gap: var(--hf-s-xxs);
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(var(--accent-rgb), 0.04);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
 }
-.cp-label { font-size: 11px; color: var(--amber-text-muted); }
-.cp-value { font-size: 14px; font-weight: 600; color: var(--amber-text-secondary); }
-.cp-sub { font-size: 11px; color: var(--amber-text-muted); opacity: 0.8; }
+.cp-label { font-size: var(--hf-f-xs); color: var(--amber-text-muted); }
+.cp-value { font-size: var(--hf-f-base); font-weight: 600; color: var(--amber-text-secondary); }
+.cp-sub { font-size: var(--hf-f-xs); color: var(--amber-text-muted); opacity: 0.8; }
 
 /* ===== 近期记录 ===== */
-.recent-logs { margin-bottom: 16px; }
-.recent-logs h3 { font-size: 14px; margin-bottom: 10px; color: var(--amber-text-secondary); }
+.recent-logs { margin-bottom: var(--hf-s-lg); }
+.recent-logs h3 { font-size: var(--hf-f-base); margin-bottom: var(--hf-s-sm); color: var(--amber-text-secondary); }
 .log-item {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px 0;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-sm) 0;
   border-bottom: 1px solid rgba(var(--accent-rgb), 0.06);
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: var(--amber-text-secondary);
 }
-.log-item span:first-child { font-size: 16px; }
-.log-time { margin-left: auto; font-size: 11px; opacity: 0.4; }
+.log-item span:first-child { font-size: var(--hf-f-md); }
+.log-time { margin-left: auto; font-size: var(--hf-f-xs); opacity: 0.4; }
 
 /* ---- 响应式 ---- */
 @media (max-width: 639px) {
   .greenhouse {
-    padding: 28px 16px 80px;
+    padding: var(--hf-s-2xl) var(--hf-s-lg) 80px;
   }
 
   .gh-title {
-    font-size: 22px;
+    font-size: var(--hf-f-xl);
     letter-spacing: 3px;
   }
 
   .gh-kicker {
-    font-size: 10px;
+    font-size: var(--hf-f-micro);
     letter-spacing: 2px;
   }
 
   .header-ornament {
-    gap: 8px;
-    margin-bottom: 10px;
+    gap: var(--hf-s-sm);
+    margin-bottom: var(--hf-s-sm);
   }
 
   .orn-line {
@@ -1352,25 +1352,25 @@ const recentLogs = computed(() =>
   }
 
   .section-title {
-    font-size: 13px;
+    font-size: var(--hf-f-sm);
   }
 
   .overview-grid {
     grid-template-columns: repeat(2, 1fr);
-    gap: 6px;
+    gap: var(--hf-s-xs);
   }
 
   .overview-card {
-    padding: 10px 8px;
-    border-radius: 12px;
+    padding: var(--hf-s-sm) var(--hf-s-sm);
+    border-radius: var(--hf-r-md);
   }
 
   .ov-value {
-    font-size: 18px;
+    font-size: var(--hf-f-lg);
   }
 
   .ov-label {
-    font-size: 9px;
+    font-size: var(--hf-f-micro);
   }
 
   .ov-note {
@@ -1378,55 +1378,55 @@ const recentLogs = computed(() =>
   }
 
   .quick-log {
-    padding: 12px;
+    padding: var(--hf-s-md);
   }
 
   .log-row {
     flex-wrap: wrap;
-    gap: 6px;
+    gap: var(--hf-s-xs);
   }
 
   .log-row span {
     min-width: 50px;
-    font-size: 12px;
+    font-size: var(--hf-f-xs);
   }
 
   .bh-input {
     width: 56px;
-    padding: 4px 6px;
-    font-size: 11px;
+    padding: var(--hf-s-xs) var(--hf-s-xs);
+    font-size: var(--hf-f-xs);
   }
 
   .bh-btn {
-    padding: 5px 10px;
-    font-size: 11px;
+    padding: var(--hf-s-xs) var(--hf-s-sm);
+    font-size: var(--hf-f-xs);
   }
 
   .plant-grid {
     grid-template-columns: 1fr;
-    gap: 8px;
+    gap: var(--hf-s-sm);
   }
 
   .plant-card {
-    padding: 14px;
+    padding: var(--hf-s-md);
     flex-direction: row;
     align-items: center;
-    gap: 10px;
+    gap: var(--hf-s-sm);
     text-align: left;
     min-height: 48px;
 }
 
   .plant-visual {
-    font-size: 24px;
+    font-size: var(--hf-f-2xl);
     flex-shrink: 0;
   }
 
   .plant-name {
-    font-size: 12px;
+    font-size: var(--hf-f-xs);
   }
 
   .plant-stat {
-    font-size: 10px;
+    font-size: var(--hf-f-micro);
     margin-left: auto;
   }
 
@@ -1435,7 +1435,7 @@ const recentLogs = computed(() =>
   }
 
   .chart-section {
-    padding: 12px;
+    padding: var(--hf-s-md);
   }
 
   .bar-chart {
@@ -1444,46 +1444,46 @@ const recentLogs = computed(() =>
 
   .bar-chart-yaxis {
     width: 20px;
-    font-size: 8px;
+    font-size: var(--hf-f-micro);
   }
 
   .bar-label {
-    font-size: 9px;
+    font-size: var(--hf-f-micro);
   }
 
   .bar-value {
-    font-size: 8px;
+    font-size: var(--hf-f-micro);
     top: -12px;
   }
 
   .meal-section {
-    padding: 12px;
+    padding: var(--hf-s-md);
   }
 
   .meal-tags {
-    gap: 6px;
+    gap: var(--hf-s-xs);
     flex-wrap: wrap;
   }
 
   .meal-tag {
-    font-size: 10px;
+    font-size: var(--hf-f-micro);
   }
 
   .meal-summary-text {
-    font-size: 11px;
+    font-size: var(--hf-f-xs);
   }
 
   .meal-insight {
-    font-size: 10px;
+    font-size: var(--hf-f-micro);
   }
 
   .cycle-section {
-    padding: 12px;
+    padding: var(--hf-s-md);
   }
 
   .cycle-history-item {
-    gap: 6px;
-    font-size: 11px;
+    gap: var(--hf-s-xs);
+    font-size: var(--hf-f-xs);
   }
 
   .cycle-h-date {
@@ -1501,15 +1501,15 @@ const recentLogs = computed(() =>
 
 @media (max-width: 480px) {
   .greenhouse {
-    padding: 24px 12px 80px;
+    padding: var(--hf-s-2xl) var(--hf-s-md) 80px;
   }
 
   .gh-title {
-    font-size: 20px;
+    font-size: var(--hf-f-xl);
   }
 
   .header-ornament {
-    gap: 6px;
+    gap: var(--hf-s-xs);
   }
 
   .orn-line {
@@ -1517,61 +1517,61 @@ const recentLogs = computed(() =>
   }
 
   .orn-diamond {
-    font-size: 6px;
+    font-size: var(--hf-f-micro);
   }
 
   .overview-grid {
     grid-template-columns: repeat(2, 1fr);
-    gap: 4px;
+    gap: var(--hf-s-xs);
   }
 
   .overview-card {
-    padding: 8px 6px;
+    padding: var(--hf-s-sm) var(--hf-s-xs);
     min-height: 56px;
 }
 
   .ov-value {
-    font-size: 16px;
+    font-size: var(--hf-f-md);
   }
 
   .ov-label {
-    font-size: 8px;
+    font-size: var(--hf-f-micro);
   }
 
   .log-row {
-    gap: 4px;
+    gap: var(--hf-s-xs);
   }
 
   .log-row span {
     min-width: 40px;
-    font-size: 11px;
+    font-size: var(--hf-f-xs);
   }
 
   .bh-input {
     width: 48px;
-    padding: 3px 5px;
-    font-size: 10px;
+    padding: var(--hf-s-xxs) var(--hf-s-xs);
+    font-size: var(--hf-f-micro);
   }
 
   .plant-card {
-    padding: 10px;
+    padding: var(--hf-s-sm);
     min-height: 40px;
 }
 
   .plant-visual {
-    font-size: 20px;
+    font-size: var(--hf-f-xl);
   }
 
   .plant-name {
-    font-size: 11px;
+    font-size: var(--hf-f-xs);
   }
 
   .plant-stat {
-    font-size: 9px;
+    font-size: var(--hf-f-micro);
   }
 
   .chart-section {
-    padding: 8px;
+    padding: var(--hf-s-sm);
   }
 
   .bar-chart {
@@ -1579,15 +1579,15 @@ const recentLogs = computed(() =>
   }
 
   .bar-label {
-    font-size: 8px;
+    font-size: var(--hf-f-micro);
   }
 }
 
 /* ===== F7 呼吸跟随引导 ===== */
 .breath-guide {
-  margin-bottom: 20px;
-  padding: 16px;
-  border-radius: 14px;
+  margin-bottom: var(--hf-s-xl);
+  padding: var(--hf-s-lg);
+  border-radius: var(--hf-r-lg);
   background: var(--amber-card-bg);
   border: 1px solid var(--amber-border);
   text-align: center;
@@ -1596,10 +1596,10 @@ const recentLogs = computed(() =>
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 12px;
+  margin-bottom: var(--hf-s-md);
 }
 .bg-title {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: var(--amber-text-secondary);
 }
 .bg-hide {
@@ -1607,9 +1607,9 @@ const recentLogs = computed(() =>
   align-items: center;
   justify-content: center;
   
-  font-size: 11px;
-  padding: 3px 10px;
-  border-radius: 8px;
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.2);
   background: transparent;
   color: rgba(var(--accent-rgb), 0.5);
@@ -1617,7 +1617,7 @@ const recentLogs = computed(() =>
   cursor: pointer;
   transition: color 0.2s, border-color 0.2s;
 
-  min-height: 26px;
+  min-height: var(--hf-ctrl-mini);
 }
 .bg-hide:hover {
   color: var(--accent);
@@ -1643,7 +1643,7 @@ const recentLogs = computed(() =>
 }
 .bg-phase {
   position: absolute;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: var(--accent);
   letter-spacing: 2px;
   opacity: 0;
@@ -1651,9 +1651,9 @@ const recentLogs = computed(() =>
 .bg-phase-in { animation: phase-in 8s ease-in-out infinite; }
 .bg-phase-out { animation: phase-out 8s ease-in-out infinite; }
 .bg-hint {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--amber-text-muted);
-  margin: 10px 0 0;
+  margin: var(--hf-s-sm) 0 0;
   line-height: 1.6;
 }
 @keyframes breathe {
@@ -1690,31 +1690,31 @@ const recentLogs = computed(() =>
 
 /* === Responsive === */
 @media (max-width: 860px) {
-  .greenhouse { padding: 32px 20px 64px; }
-  .overview-grid { gap: 8px; }
-  .overview-card { padding: 12px 8px; }
+  .greenhouse { padding: var(--hf-s-3xl) var(--hf-s-xl) var(--hf-s-6xl); }
+  .overview-grid { gap: var(--hf-s-sm); }
+  .overview-card { padding: var(--hf-s-md) var(--hf-s-sm); }
   .plant-grid { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 639px) {
-  .greenhouse { padding: 24px 14px 56px; }
+  .greenhouse { padding: var(--hf-s-2xl) var(--hf-s-md) var(--hf-s-5xl); }
   .overview-grid { flex-direction: column; }
-  .section-title { font-size: 12px; }
+  .section-title { font-size: var(--hf-f-xs); }
 }
 
 .gh-search-bar {
   display: flex;
-  gap: 8px;
-  margin-bottom: 16px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-lg);
 }
 .gh-search-input {
   flex: 1;
-  padding: 8px 12px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
   border: 1px solid var(--amber-border);
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   background: rgba(var(--text-primary-rgb), 0.03);
   color: var(--amber-text);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   outline: none;
 }
@@ -1722,12 +1722,12 @@ const recentLogs = computed(() =>
   border-color: rgba(var(--accent-rgb), 0.35);
 }
 .gh-filter-select {
-  padding: 8px 12px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
   border: 1px solid var(--amber-border);
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   background: rgba(var(--text-primary-rgb), 0.03);
   color: var(--amber-text);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   outline: none;
   cursor: pointer;
@@ -1737,21 +1737,21 @@ const recentLogs = computed(() =>
 }
 .chart-legend {
   display: flex;
-  gap: 16px;
-  margin-bottom: 8px;
+  gap: var(--hf-s-lg);
+  margin-bottom: var(--hf-s-sm);
 }
 .legend-item {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--amber-text-muted);
 }
 
 /* ===== 健康仪表盘（模块集成） ===== */
-.gh-dashboard-section { margin-bottom: 24px; position: relative; z-index: 1; }
-.gh-dashboard-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-.gh-dashboard-card { padding: 12px 8px; border-radius: 10px; background: var(--card-bg); border: 1px solid rgba(var(--accent-rgb), 0.08); text-align: center; }
-.gh-dashboard-num { font-size: 18px; font-weight: 500; color: var(--accent); display: block; }
-.gh-dashboard-num small { font-size: 11px; font-weight: 400; opacity: 0.6; margin-left: 2px; }
-.gh-dashboard-label { font-size: 10px; color: rgba(var(--accent-rgb), 0.5); margin-top: 2px; display: block; }
+.gh-dashboard-section { margin-bottom: var(--hf-s-2xl); position: relative; z-index: 1; }
+.gh-dashboard-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--hf-s-sm); }
+.gh-dashboard-card { padding: var(--hf-s-md) var(--hf-s-sm); border-radius: var(--hf-r-md); background: var(--card-bg); border: 1px solid rgba(var(--accent-rgb), 0.08); text-align: center; }
+.gh-dashboard-num { font-size: var(--hf-f-lg); font-weight: 500; color: var(--accent); display: block; }
+.gh-dashboard-num small { font-size: var(--hf-f-xs); font-weight: 400; opacity: 0.6; margin-left: var(--hf-s-xxs); }
+.gh-dashboard-label { font-size: var(--hf-f-micro); color: rgba(var(--accent-rgb), 0.5); margin-top: var(--hf-s-xxs); display: block; }
 
 @media (max-width: 639px) {
   .gh-dashboard-grid { grid-template-columns: repeat(2, 1fr); }
@@ -1759,9 +1759,9 @@ const recentLogs = computed(() =>
 
 /* ===== P2 感知层：环境感知卡片 ===== */
 .perception-context {
-  margin-bottom: 20px;
-  padding: 14px 16px;
-  border-radius: 12px;
+  margin-bottom: var(--hf-s-xl);
+  padding: var(--hf-s-md) var(--hf-s-lg);
+  border-radius: var(--hf-r-md);
   background: rgba(var(--accent-rgb), 0.04);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   transition: all 0.3s ease;
@@ -1775,29 +1775,29 @@ const recentLogs = computed(() =>
 /* ---- 身体↔情绪 互指（蓝图13:1106，非侵入） ---- */
 .body-emotion-link {
   display: flex;
-  gap: 12px;
+  gap: var(--hf-s-md);
   align-items: flex-start;
-  margin-bottom: 20px;
-  padding: 14px 16px;
-  border-radius: 12px;
+  margin-bottom: var(--hf-s-xl);
+  padding: var(--hf-s-md) var(--hf-s-lg);
+  border-radius: var(--hf-r-md);
   background: linear-gradient(180deg, rgba(52, 211, 153, 0.06), rgba(52, 211, 153, 0.02));
   border: 1px solid rgba(52, 211, 153, 0.16);
 }
-.bel-icon { font-size: 20px; line-height: 1.4; }
+.bel-icon { font-size: var(--hf-icon-md); line-height: 1.4; }
 .bel-body { flex: 1; }
 .bel-line {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   line-height: 1.7;
   color: rgba(var(--text-primary-rgb), 0.7);
-  margin: 0 0 10px;
+  margin: 0 0 var(--hf-s-sm);
 }
 .bel-btn {
-  padding: 6px 16px;
-  border-radius: 8px;
+  padding: var(--hf-s-xs) var(--hf-s-lg);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(52, 211, 153, 0.3);
   background: rgba(52, 211, 153, 0.12);
   color: rgba(52, 211, 153, 0.92);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
   transition: all 0.2s;
@@ -1809,17 +1809,17 @@ const recentLogs = computed(() =>
 .pc-header {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin-bottom: 8px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-sm);
 }
 
 .pc-icon {
-  font-size: 14px;
+  font-size: var(--hf-icon-micro);
   opacity: 0.6;
 }
 
 .pc-label {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--amber-text-muted);
   letter-spacing: 1px;
   text-transform: uppercase;
@@ -1828,18 +1828,18 @@ const recentLogs = computed(() =>
 .pc-body {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--hf-s-xs);
 }
 
 .pc-hint {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--amber-text-secondary);
   line-height: 1.6;
   margin: 0;
 }
 
 .pc-time-hint {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--amber-text-muted);
   font-style: italic;
 }

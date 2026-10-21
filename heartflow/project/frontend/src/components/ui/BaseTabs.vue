@@ -129,8 +129,8 @@ const indicatorStyle = computed(() => ({
   position: relative;
   display: inline-flex;
   align-items: stretch;
-  gap: 4px;
-  padding: 4px;
+  gap: var(--hf-s-xs);
+  padding: var(--hf-s-xs);
   border-radius: var(--radius-md, 10px);
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid var(--border-subtle);
@@ -147,12 +147,12 @@ const indicatorStyle = computed(() => ({
   z-index: 1;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 7px 14px;
+  gap: var(--hf-s-xs);
+  padding: var(--hf-s-sm) var(--hf-s-md);
   border: none;
   background: transparent;
   border-radius: calc(var(--radius-md, 10px) - 3px);
-  font-size: 13.5px;
+  font-size: var(--hf-f-sm);
   font-weight: 600;
   color: var(--text-muted);
   cursor: pointer;
@@ -180,7 +180,7 @@ const indicatorStyle = computed(() => ({
     0 0 0 4px rgba(var(--accent-rgb), 0.6);
 }
 .hf-tab__icon {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   line-height: 1;
 }
 
@@ -224,18 +224,18 @@ const indicatorStyle = computed(() => ({
   border-bottom: 1px solid var(--border-subtle);
   border-radius: 0;
   padding: 0;
-  gap: 18px;
+  gap: var(--hf-s-lg);
 }
 .hf-tabs--underline .hf-tab {
   border-radius: 0;
-  padding: 10px 2px;
+  padding: var(--hf-s-sm) var(--hf-s-xxs);
 }
 .hf-tabs--underline .hf-tabs__indicator {
   top: auto;
   bottom: -1px;
   height: 2px;
   border: none;
-  border-radius: 2px;
+  border-radius: var(--hf-r-hair);
   background: var(--accent);
   box-shadow: 0 0 10px rgba(var(--accent-rgb), 0.4);
 }

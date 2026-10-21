@@ -251,16 +251,16 @@ async function onFile(e: Event): Promise<void> {
 .cs {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: var(--hf-s-xl);
   color: var(--text-primary, #e8e0d8);
 }
 .cs-banner {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 7px 14px;
-  border-radius: 999px;
-  font-size: 12px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-pill);
+  font-size: var(--hf-f-xs);
   border: 1px solid rgba(255, 255, 255, 0.1);
   background: rgba(255, 255, 255, 0.04);
   align-self: flex-start;
@@ -269,20 +269,20 @@ async function onFile(e: Event): Promise<void> {
 .cs-banner.is-on .cs-dot { background: #7fd0bb; }
 .cs-banner.is-off .cs-dot { background: #e0a06a; }
 
-.cs-block { display: flex; flex-direction: column; gap: 8px; }
-.cs-title { font-size: 12px; letter-spacing: 1px; opacity: 0.55; }
-.cs-hint { margin: 0; font-size: 12px; opacity: 0.5; line-height: 1.6; }
-.cs-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.cs-block { display: flex; flex-direction: column; gap: var(--hf-s-sm); }
+.cs-title { font-size: var(--hf-f-xs); letter-spacing: 1px; opacity: 0.55; }
+.cs-hint { margin: 0; font-size: var(--hf-f-xs); opacity: 0.5; line-height: 1.6; }
+.cs-row { display: flex; gap: var(--hf-s-sm); flex-wrap: wrap; }
 .cs-input {
   flex: 1 1 240px; min-width: 0;
-  padding: 8px 11px; border-radius: 9px; font-size: 13px;
+  padding: var(--hf-s-sm) var(--hf-s-md); border-radius: var(--hf-r-sm); font-size: var(--hf-f-sm);
   background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1);
   color: var(--text-primary, #e8e0d8); font-family: inherit;
 }
 .cs-input::placeholder { opacity: 0.4; }
 
 .cs-btn {
-  padding: 8px 16px; border-radius: 9px; font-size: 13px; cursor: pointer;
+  padding: var(--hf-s-sm) var(--hf-s-lg); border-radius: var(--hf-r-sm); font-size: var(--hf-f-sm); cursor: pointer;
   background: rgba(255, 255, 255, 0.05); color: var(--text-primary, #e8e0d8);
   border: 1px solid rgba(255, 255, 255, 0.1); transition: border-color 0.2s ease, background 0.2s ease;
   white-space: nowrap;
@@ -292,23 +292,23 @@ async function onFile(e: Event): Promise<void> {
 .cs-btn--primary { background: rgba(212, 165, 116, 0.18); color: var(--accent, #d4a574); border-color: rgba(212, 165, 116, 0.35); }
 .cs-btn--ghost { background: transparent; }
 
-.cs-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.cs-actions { display: flex; gap: var(--hf-s-sm); flex-wrap: wrap; }
 
 .cs-status {
   display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 10px; padding: 12px 14px; border-radius: 12px;
+  gap: var(--hf-s-sm); padding: var(--hf-s-md) var(--hf-s-md); border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.06);
 }
-.cs-stat { display: flex; flex-direction: column; gap: 3px; font-size: 12px; }
+.cs-stat { display: flex; flex-direction: column; gap: var(--hf-s-xxs); font-size: var(--hf-f-xs); }
 .cs-stat > span { opacity: 0.5; }
-.cs-stat > b { font-weight: 500; font-size: 13px; }
+.cs-stat > b { font-weight: 500; font-size: var(--hf-f-sm); }
 .cs-stat--err > b { color: #e08a7a; opacity: 0.9; }
 
-.cs-fallback { display: flex; flex-direction: column; gap: 8px; padding: 14px; border-radius: 12px; background: rgba(212, 165, 116, 0.05); border: 1px solid rgba(212, 165, 116, 0.22); }
+.cs-fallback { display: flex; flex-direction: column; gap: var(--hf-s-sm); padding: var(--hf-s-md); border-radius: var(--hf-r-md); background: rgba(212, 165, 116, 0.05); border: 1px solid rgba(212, 165, 116, 0.22); }
 
 .cs-notice {
   position: fixed; left: 50%; bottom: 64px; transform: translateX(-50%);
-  padding: 9px 18px; border-radius: 999px; font-size: 13px; z-index: 210;
+  padding: var(--hf-s-sm) var(--hf-s-lg); border-radius: var(--hf-r-pill); font-size: var(--hf-f-sm); z-index: 210;
   background: #211b15; border: 1px solid rgba(212, 165, 116, 0.35);
 }
 .cs-notice--ok { color: #7fd0bb; }

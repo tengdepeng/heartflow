@@ -180,21 +180,21 @@ function pct(p: LifeBookPoint, list: LifeBookPoint[]): string {
   z-index: 1;
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  padding: 20px;
-  border-radius: 14px;
+  gap: var(--hf-s-lg);
+  padding: var(--hf-s-xl);
+  border-radius: var(--hf-r-lg);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   background: var(--card-bg);
 }
 
-.lb-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
-.lb-title { font-size: 16px; font-weight: 500; color: rgba(var(--text-primary-rgb), 0.85); letter-spacing: 1px; }
-.lb-sub { font-size: 11px; color: rgba(var(--accent-rgb), 0.4); letter-spacing: 0.5px; }
+.lb-head { display: flex; align-items: baseline; gap: var(--hf-s-sm); flex-wrap: wrap; }
+.lb-title { font-size: var(--hf-f-md); font-weight: 500; color: rgba(var(--text-primary-rgb), 0.85); letter-spacing: 1px; }
+.lb-sub { font-size: var(--hf-f-xs); color: rgba(var(--accent-rgb), 0.4); letter-spacing: 0.5px; }
 
-.lb-body { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+.lb-body { display: flex; gap: var(--hf-s-xl); align-items: center; flex-wrap: wrap; }
 
 /* 呼吸之书 */
-.lb-book-wrap { display: flex; flex-direction: column; align-items: center; gap: 8px; flex: 0 0 160px; }
+.lb-book-wrap { display: flex; flex-direction: column; align-items: center; gap: var(--hf-s-sm); flex: 0 0 160px; }
 .lb-book {
   position: relative;
   width: 120px;
@@ -207,7 +207,7 @@ function pct(p: LifeBookPoint, list: LifeBookPoint[]): string {
 .lb-book-core {
   width: 64px;
   height: 84px;
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   background: linear-gradient(160deg, rgba(var(--accent-rgb), 0.85), rgba(var(--accent-rgb), 0.45));
   box-shadow: 0 0 26px rgba(var(--accent-rgb), 0.45), inset 0 0 18px rgba(255, 255, 255, 0.25);
 }
@@ -222,36 +222,36 @@ function pct(p: LifeBookPoint, list: LifeBookPoint[]): string {
   0%, 100% { transform: scale(calc(1 - var(--breath-depth, 0.04))); }
   50% { transform: scale(calc(1 + var(--breath-depth, 0.04))); }
 }
-.lb-vitality { display: flex; align-items: baseline; gap: 4px; }
-.lb-vit-num { font-size: 22px; font-weight: 500; color: var(--accent); }
-.lb-vit-unit { font-size: 11px; color: rgba(var(--accent-rgb), 0.5); }
-.lb-caption { margin: 0; font-size: 11px; color: rgba(var(--text-primary-rgb), 0.4); text-align: center; line-height: 1.5; max-width: 160px; }
+.lb-vitality { display: flex; align-items: baseline; gap: var(--hf-s-xs); }
+.lb-vit-num { font-size: var(--hf-f-xl); font-weight: 500; color: var(--accent); }
+.lb-vit-unit { font-size: var(--hf-f-xs); color: rgba(var(--accent-rgb), 0.5); }
+.lb-caption { margin: 0; font-size: var(--hf-f-xs); color: rgba(var(--text-primary-rgb), 0.4); text-align: center; line-height: 1.5; max-width: 160px; }
 
 /* 雷达 */
 .lb-radar-wrap { flex: 1 1 200px; min-width: 200px; }
-.lb-h { margin: 0 0 8px; font-size: 13px; font-weight: 500; color: var(--accent); letter-spacing: 1px; }
+.lb-h { margin: 0 0 var(--hf-s-sm); font-size: var(--hf-f-sm); font-weight: 500; color: var(--accent); letter-spacing: 1px; }
 .lb-radar { width: 100%; max-width: 240px; display: block; margin: 0 auto; }
 .lb-ring { fill: none; stroke: rgba(var(--accent-rgb), 0.12); stroke-width: 1; }
 .lb-axis { stroke: rgba(var(--accent-rgb), 0.18); stroke-width: 1; }
 .lb-shape { fill: rgba(var(--accent-rgb), 0.22); stroke: var(--accent); stroke-width: 1.5; }
-.lb-axis-label { font-size: 9px; fill: rgba(var(--text-primary-rgb), 0.55); }
+.lb-axis-label { font-size: var(--hf-f-micro); fill: rgba(var(--text-primary-rgb), 0.55); }
 
 /* 三维投影 */
-.lb-proj { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-.lb-proj-col { display: flex; flex-direction: column; gap: 6px; }
-.lb-bars { display: flex; flex-direction: column; gap: 5px; }
-.lb-bar-row { display: grid; grid-template-columns: 36px 1fr 28px; align-items: center; gap: 6px; }
-.lb-bar-label { font-size: 11px; color: rgba(var(--text-primary-rgb), 0.6); white-space: nowrap; }
-.lb-bar-track { height: 8px; border-radius: 4px; background: rgba(var(--accent-rgb), 0.1); overflow: hidden; }
-.lb-bar-fill { display: block; height: 100%; border-radius: 4px; background: linear-gradient(90deg, rgba(var(--accent-rgb), 0.5), var(--accent)); transition: width 0.4s; }
-.lb-bar-val { font-size: 10px; color: rgba(var(--text-primary-rgb), 0.5); text-align: right; }
-.lb-empty { margin: 4px 0; font-size: 11px; color: rgba(var(--text-primary-rgb), 0.35); }
+.lb-proj { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--hf-s-md); }
+.lb-proj-col { display: flex; flex-direction: column; gap: var(--hf-s-xs); }
+.lb-bars { display: flex; flex-direction: column; gap: var(--hf-s-xs); }
+.lb-bar-row { display: grid; grid-template-columns: 36px 1fr 28px; align-items: center; gap: var(--hf-s-xs); }
+.lb-bar-label { font-size: var(--hf-f-xs); color: rgba(var(--text-primary-rgb), 0.6); white-space: nowrap; }
+.lb-bar-track { height: 8px; border-radius: var(--hf-r-xs); background: rgba(var(--accent-rgb), 0.1); overflow: hidden; }
+.lb-bar-fill { display: block; height: 100%; border-radius: var(--hf-r-xs); background: linear-gradient(90deg, rgba(var(--accent-rgb), 0.5), var(--accent)); transition: width 0.4s; }
+.lb-bar-val { font-size: var(--hf-f-micro); color: rgba(var(--text-primary-rgb), 0.5); text-align: right; }
+.lb-empty { margin: var(--hf-s-xs) 0; font-size: var(--hf-f-xs); color: rgba(var(--text-primary-rgb), 0.35); }
 
 /* 概览 */
-.lb-summary { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
-.lb-sum { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 4px; border-radius: 10px; background: rgba(var(--bg-card-rgb), 0.5); border: 1px solid rgba(var(--accent-rgb), 0.06); }
-.lb-sum-num { font-size: 15px; font-weight: 500; color: var(--accent); }
-.lb-sum-label { font-size: 10px; color: rgba(var(--accent-rgb), 0.45); }
+.lb-summary { display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--hf-s-sm); }
+.lb-sum { display: flex; flex-direction: column; align-items: center; gap: var(--hf-s-xxs); padding: var(--hf-s-sm) var(--hf-s-xs); border-radius: var(--hf-r-md); background: rgba(var(--bg-card-rgb), 0.5); border: 1px solid rgba(var(--accent-rgb), 0.06); }
+.lb-sum-num { font-size: var(--hf-f-base); font-weight: 500; color: var(--accent); }
+.lb-sum-label { font-size: var(--hf-f-micro); color: rgba(var(--accent-rgb), 0.45); }
 
 @media (max-width: 639px) {
   .lb-proj { grid-template-columns: 1fr; }

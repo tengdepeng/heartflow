@@ -173,34 +173,34 @@ onUnmounted(() => {
 .ph-panel {
   position: relative;
   z-index: 1;
-  padding: 20px 22px;
-  border-radius: 18px;
+  padding: var(--hf-s-xl) var(--hf-s-xl);
+  border-radius: var(--hf-r-lg);
   background: rgba(255, 252, 245, 0.06);
   border: 1px solid rgba(180, 160, 130, 0.16);
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: var(--hf-s-lg);
 }
 
 .ph-head {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 .ph-kicker {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   letter-spacing: 2px;
   color: rgba(232, 224, 216, 0.42);
 }
 .ph-title {
   margin: 0;
-  font-size: 15px;
+  font-size: var(--hf-f-base);
   font-weight: 600;
   color: rgba(240, 233, 224, 0.92);
 }
 .ph-house-lv {
   margin-left: auto;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(232, 224, 216, 0.5);
 }
 
@@ -208,13 +208,13 @@ onUnmounted(() => {
 .ph-house {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--hf-s-md);
 }
 
 .ph-egg-stage {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: var(--hf-s-md);
 }
 .ph-egg {
   width: 64px;
@@ -229,7 +229,7 @@ onUnmounted(() => {
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 .ph-egg-emoji {
-  font-size: 26px;
+  font-size: var(--hf-icon-lg);
   filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.35));
 }
 .ph-egg--incubating {
@@ -257,38 +257,38 @@ onUnmounted(() => {
 .ph-stage-info {
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: var(--hf-s-xxs);
 }
 .ph-stage-name {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: rgba(240, 233, 224, 0.9);
 }
 .ph-stage-sub {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(232, 224, 216, 0.48);
 }
 
 .ph-bar {
   flex: 1;
   height: 5px;
-  border-radius: 3px;
+  border-radius: var(--hf-r-hair);
   background: rgba(255, 255, 255, 0.08);
   overflow: hidden;
 }
 .ph-bar i {
   display: block;
   height: 100%;
-  border-radius: 3px;
+  border-radius: var(--hf-r-hair);
   background: linear-gradient(90deg, #c9a227, #e8c766);
   transition: width 0.4s ease;
 }
 .ph-progress {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .ph-progress-num {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(232, 224, 216, 0.5);
   min-width: 30px;
   text-align: right;
@@ -297,15 +297,15 @@ onUnmounted(() => {
 .ph-egg-picker {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .ph-egg-btn {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2px;
-  padding: 9px 4px;
-  border-radius: 12px;
+  gap: var(--hf-s-xxs);
+  padding: var(--hf-s-sm) var(--hf-s-xs);
+  border-radius: var(--hf-r-md);
   border: 1px solid rgba(180, 160, 130, 0.18);
   background: rgba(255, 255, 255, 0.03);
   cursor: pointer;
@@ -318,9 +318,9 @@ onUnmounted(() => {
   border-color: color-mix(in srgb, var(--ph-hue, #e8823c) 60%, transparent);
   background: color-mix(in srgb, var(--ph-hue, #e8823c) 12%, transparent);
 }
-.ph-egg-btn-emoji { font-size: 19px; }
-.ph-egg-btn-name { font-size: 12px; color: rgba(240, 233, 224, 0.88); }
-.ph-egg-btn-time { font-size: 10px; color: rgba(232, 224, 216, 0.42); }
+.ph-egg-btn-emoji { font-size: var(--hf-icon-sm); }
+.ph-egg-btn-name { font-size: var(--hf-f-xs); color: rgba(240, 233, 224, 0.88); }
+.ph-egg-btn-time { font-size: var(--hf-f-micro); color: rgba(232, 224, 216, 0.42); }
 .ph-egg-start {
   grid-column: 1 / -1;
   justify-self: center;
@@ -328,16 +328,16 @@ onUnmounted(() => {
 
 .ph-actions {
   display: flex;
-  gap: 8px;
+  gap: var(--hf-s-sm);
   flex-wrap: wrap;
 }
 .ph-act {
-  padding: 7px 13px;
-  border-radius: 999px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-pill);
   border: 1px solid rgba(180, 160, 130, 0.22);
   background: rgba(255, 255, 255, 0.04);
   color: rgba(240, 233, 224, 0.86);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   cursor: pointer;
   transition: background 0.2s ease, transform 0.15s ease, opacity 0.2s ease;
 }
@@ -363,83 +363,83 @@ onUnmounted(() => {
 .ph-hatched {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--hf-s-md);
   flex-wrap: wrap;
 }
 .ph-hatched-text {
   margin: 0;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(240, 233, 224, 0.82);
 }
 
 .ph-sec-title {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   letter-spacing: 1.4px;
   color: rgba(232, 224, 216, 0.42);
 }
 .ph-mats {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .ph-mat {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  padding: 7px 4px;
-  border-radius: 11px;
+  gap: var(--hf-s-xs);
+  padding: var(--hf-s-sm) var(--hf-s-xs);
+  border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(180, 160, 130, 0.14);
 }
-.ph-mat-emoji { font-size: 15px; }
+.ph-mat-emoji { font-size: var(--hf-icon-micro); }
 .ph-mat-num {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(240, 233, 224, 0.88);
 }
 .ph-mat-num em {
   font-style: normal;
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: rgba(232, 224, 216, 0.42);
 }
 
 .ph-reward {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 12px 14px;
-  border-radius: 14px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-md) var(--hf-s-md);
+  border-radius: var(--hf-r-lg);
   background: rgba(201, 162, 39, 0.07);
   border: 1px solid rgba(201, 162, 39, 0.2);
 }
 .ph-reward-row {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
-.ph-reward-emoji { font-size: 22px; }
+.ph-reward-emoji { font-size: var(--hf-icon-md); }
 .ph-reward-info {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--hf-s-xxs);
   flex: 1;
 }
 .ph-reward-name {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: rgba(240, 233, 224, 0.9);
 }
 .ph-reward-desc {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(232, 224, 216, 0.5);
 }
 .ph-reward-done {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(122, 176, 110, 0.8);
 }
 
 .ph-toast {
   margin: 0;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(201, 162, 39, 0.85);
   text-align: center;
 }

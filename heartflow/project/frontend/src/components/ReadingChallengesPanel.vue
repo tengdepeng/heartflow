@@ -177,9 +177,9 @@ function onRemove(id: string): void {
 .rcp-panel {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding: 16px;
-  border-radius: 14px;
+  gap: var(--hf-s-md);
+  padding: var(--hf-s-lg);
+  border-radius: var(--hf-r-lg);
   background: linear-gradient(160deg, rgba(6, 182, 212, 0.07), rgba(138, 154, 122, 0.04));
   border: 1px solid rgba(6, 182, 212, 0.16);
 }
@@ -188,29 +188,29 @@ function onRemove(id: string): void {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 
 .rcp-title {
-  font-size: 15px;
+  font-size: var(--hf-f-base);
   font-weight: 600;
   color: #e8e0d4;
 }
 
 .rcp-sub {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: #a89e90;
 }
 
 .rcp-block {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 
 .rcp-block-title {
   margin: 0;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-weight: 600;
   color: #d8ccb8;
 }
@@ -218,42 +218,42 @@ function onRemove(id: string): void {
 .rcp-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .rcp-cell {
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  padding: 8px 6px;
-  border-radius: 10px;
+  gap: var(--hf-s-xxs);
+  padding: var(--hf-s-sm) var(--hf-s-xs);
+  border-radius: var(--hf-r-md);
   background: rgba(6, 182, 212, 0.07);
   text-align: center;
 }
 
 .rcp-cell b {
-  font-size: 16px;
+  font-size: var(--hf-f-md);
   color: #7dd3fc;
 }
 
 .rcp-cell span {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: #a89e90;
 }
 
 .rcp-form {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .rcp-input {
-  padding: 6px 10px;
-  border-radius: 8px;
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(6, 182, 212, 0.25);
   background: rgba(6, 182, 212, 0.08);
   color: #e8e0d4;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   outline: none;
   width: 100%;
   box-sizing: border-box;
@@ -267,13 +267,13 @@ function onRemove(id: string): void {
 .rcp-type-picker {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 
 .rcp-type-btn {
-  font-size: 12px;
-  padding: 4px 10px;
-  border-radius: 999px;
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
   border: 1px solid rgba(6, 182, 212, 0.25);
   background: rgba(6, 182, 212, 0.08);
   color: #a89e90;
@@ -289,38 +289,38 @@ function onRemove(id: string): void {
 .rcp-form-row {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--hf-s-sm);
   flex-wrap: wrap;
 }
 
 .rcp-label {
   display: flex;
   align-items: center;
-  gap: 6px;
-  font-size: 12px;
+  gap: var(--hf-s-xs);
+  font-size: var(--hf-f-xs);
   color: #a89e90;
   flex: 1;
 }
 
 .rcp-num {
   width: 60px;
-  padding: 3px 6px;
-  border-radius: 6px;
+  padding: var(--hf-s-xxs) var(--hf-s-xs);
+  border-radius: var(--hf-r-xs);
   border: 1px solid rgba(6, 182, 212, 0.25);
   background: rgba(6, 182, 212, 0.08);
   color: #e8e0d4;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   outline: none;
 }
 
 .rcp-save {
   align-self: flex-start;
-  padding: 6px 14px;
-  border-radius: 8px;
+  padding: var(--hf-s-xs) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(125, 211, 252, 0.4);
   background: rgba(125, 211, 252, 0.16);
   color: #7dd3fc;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   cursor: pointer;
 }
 
@@ -333,9 +333,9 @@ function onRemove(id: string): void {
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  padding: 10px;
-  border-radius: 10px;
+  gap: var(--hf-s-xs);
+  padding: var(--hf-s-sm);
+  border-radius: var(--hf-r-md);
   background: rgba(6, 182, 212, 0.06);
 }
 
@@ -347,23 +347,23 @@ function onRemove(id: string): void {
 .rcp-challenge-head {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .rcp-challenge-icon {
-  font-size: 14px;
+  font-size: var(--hf-icon-micro);
 }
 
 .rcp-challenge-name {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-weight: 600;
   color: #e8e0d4;
 }
 
 .rcp-challenge-status {
-  font-size: 11px;
-  padding: 2px 8px;
-  border-radius: 999px;
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
   border: 1px solid rgba(138, 154, 122, 0.35);
   background: rgba(138, 154, 122, 0.12);
   color: #8a9a7a;
@@ -371,21 +371,21 @@ function onRemove(id: string): void {
 }
 
 .rcp-challenge-pct {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: #7dd3fc;
   margin-left: auto;
 }
 
 .rcp-challenge-desc {
   margin: 0;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   line-height: 1.6;
   color: #a89e90;
 }
 
 .rcp-bar {
   height: 5px;
-  border-radius: 999px;
+  border-radius: var(--hf-r-pill);
   background: rgba(6, 182, 212, 0.12);
   overflow: hidden;
 }
@@ -393,27 +393,27 @@ function onRemove(id: string): void {
 .rcp-bar i {
   display: block;
   height: 100%;
-  border-radius: 999px;
+  border-radius: var(--hf-r-pill);
   background: linear-gradient(90deg, rgba(125, 211, 252, 0.5), #7dd3fc);
 }
 
 .rcp-challenge-meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  font-size: 11px;
+  gap: var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
   color: #a89e90;
 }
 
 .rcp-challenge-reward {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: #8a9a7a;
 }
 
 .rcp-challenge-actions {
   display: flex;
-  gap: 8px;
-  margin-top: 2px;
+  gap: var(--hf-s-sm);
+  margin-top: var(--hf-s-xxs);
 }
 
 .rcp-inc {
@@ -421,15 +421,15 @@ function onRemove(id: string): void {
   align-items: center;
   justify-content: center;
   
-  padding: 3px 10px;
-  border-radius: 8px;
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(125, 211, 252, 0.3);
   background: rgba(125, 211, 252, 0.1);
   color: #7dd3fc;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   cursor: pointer;
 
-  min-height: 26px;
+  min-height: var(--hf-ctrl-mini);
 }
 
 .rcp-finish {
@@ -437,15 +437,15 @@ function onRemove(id: string): void {
   align-items: center;
   justify-content: center;
   
-  padding: 3px 10px;
-  border-radius: 8px;
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(138, 154, 122, 0.3);
   background: rgba(138, 154, 122, 0.1);
   color: #8a9a7a;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   cursor: pointer;
 
-  min-height: 26px;
+  min-height: var(--hf-ctrl-mini);
 }
 
 .rcp-del {
@@ -458,11 +458,11 @@ function onRemove(id: string): void {
   right: 8px;
   width: 22px;
   height: 22px;
-  border-radius: 6px;
+  border-radius: var(--hf-r-xs);
   border: 1px solid rgba(196, 106, 90, 0.3);
   background: rgba(196, 106, 90, 0.1);
   color: #c46a5a;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   cursor: pointer;
 
   min-height: 24px;
@@ -471,7 +471,7 @@ function onRemove(id: string): void {
 
 .rcp-empty {
   margin: 0;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   line-height: 1.6;
   color: #a89e90;
 }

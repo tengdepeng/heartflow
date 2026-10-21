@@ -76,9 +76,9 @@ function onChange(e: Event) {
   color: var(--text-primary);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-md, 10px);
-  padding: 9px 36px 9px 12px;
+  padding: var(--hf-s-sm) var(--hf-s-3xl) var(--hf-s-sm) var(--hf-s-md);
   font-family: var(--font-body-zh);
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   cursor: pointer;
   transition:
     border-color calc(0.18s / var(--hf-animate-speed, 1)) ease,
@@ -118,7 +118,7 @@ function onChange(e: Event) {
   right: 10px;
   transform: translateY(-50%);
   color: var(--text-medium);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   line-height: 1;
   pointer-events: none;
   transition: color calc(0.18s / var(--hf-animate-speed, 1)) ease;

@@ -201,9 +201,9 @@ onMounted(() => {
 .sap-panel {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding: 16px;
-  border-radius: 14px;
+  gap: var(--hf-s-md);
+  padding: var(--hf-s-lg);
+  border-radius: var(--hf-r-lg);
   background: linear-gradient(160deg, rgba(138, 154, 122, 0.08), rgba(240, 192, 64, 0.04));
   border: 1px solid rgba(138, 154, 122, 0.22);
 }
@@ -212,29 +212,29 @@ onMounted(() => {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 
 .sap-title {
-  font-size: 15px;
+  font-size: var(--hf-f-base);
   font-weight: 600;
   color: #d8dcd0;
 }
 
 .sap-sub {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: #9aa090;
 }
 
 .sap-block {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 
 .sap-block-title {
   margin: 0;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-weight: 600;
   color: #c8ccb8;
 }
@@ -242,56 +242,56 @@ onMounted(() => {
 .sap-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .sap-cell {
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  padding: 8px 6px;
-  border-radius: 10px;
+  gap: var(--hf-s-xxs);
+  padding: var(--hf-s-sm) var(--hf-s-xs);
+  border-radius: var(--hf-r-md);
   background: rgba(138, 154, 122, 0.07);
   text-align: center;
 }
 
 .sap-cell b {
-  font-size: 16px;
+  font-size: var(--hf-f-md);
   color: #e8c060;
 }
 
 .sap-cell span {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: #9aa090;
 }
 
 .sap-type-dist {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 
 .sap-type-chip {
-  font-size: 11px;
-  padding: 2px 8px;
-  border-radius: 999px;
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
   border: 1px solid transparent;
 }
 
 .sap-form {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .sap-select,
 .sap-input {
-  padding: 6px 10px;
-  border-radius: 8px;
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(138, 154, 122, 0.25);
   background: rgba(138, 154, 122, 0.08);
   color: #d8dcd0;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   outline: none;
 }
 
@@ -310,13 +310,13 @@ onMounted(() => {
 .sap-type-picker {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 
 .sap-type-btn {
-  font-size: 12px;
-  padding: 4px 10px;
-  border-radius: 999px;
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
   border: 1px solid rgba(138, 154, 122, 0.25);
   background: rgba(138, 154, 122, 0.08);
   color: #9aa090;
@@ -325,12 +325,12 @@ onMounted(() => {
 
 .sap-textarea {
   min-height: 64px;
-  padding: 8px 10px;
-  border-radius: 8px;
+  padding: var(--hf-s-sm) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(138, 154, 122, 0.25);
   background: rgba(138, 154, 122, 0.08);
   color: #d8dcd0;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   line-height: 1.6;
   resize: vertical;
   outline: none;
@@ -339,12 +339,12 @@ onMounted(() => {
 
 .sap-save {
   align-self: flex-start;
-  padding: 6px 14px;
-  border-radius: 8px;
+  padding: var(--hf-s-xs) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(232, 192, 96, 0.4);
   background: rgba(232, 192, 96, 0.16);
   color: #e8c060;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   cursor: pointer;
 }
 
@@ -356,9 +356,9 @@ onMounted(() => {
 .sap-ann {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  padding: 8px 10px;
-  border-radius: 10px;
+  gap: var(--hf-s-xs);
+  padding: var(--hf-s-sm) var(--hf-s-sm);
+  border-radius: var(--hf-r-md);
   background: rgba(138, 154, 122, 0.07);
 }
 
@@ -369,26 +369,26 @@ onMounted(() => {
 .sap-ann-head {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--hf-s-sm);
   flex-wrap: wrap;
 }
 
 .sap-ann-icon {
-  font-size: 14px;
+  font-size: var(--hf-icon-micro);
 }
 
 .sap-ann-type {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-weight: 600;
 }
 
 .sap-ann-meta {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: #9aa090;
 }
 
 .sap-ann-date {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: #9aa090;
   margin-left: auto;
 }
@@ -398,32 +398,32 @@ onMounted(() => {
   align-items: center;
   justify-content: center;
   
-  font-size: 11px;
-  padding: 2px 8px;
-  border-radius: 999px;
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
   border: 1px solid rgba(138, 154, 122, 0.3);
   background: rgba(138, 154, 122, 0.1);
   color: #c8ccb8;
   cursor: pointer;
 
-  min-height: 26px;
+  min-height: var(--hf-ctrl-mini);
 }
 
 .sap-digested {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: #8a9a7a;
 }
 
 .sap-ann-content {
   margin: 0;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   line-height: 1.6;
   color: #b8bca8;
 }
 
 .sap-empty {
   margin: 0;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   line-height: 1.6;
   color: #9aa090;
 }
@@ -431,12 +431,12 @@ onMounted(() => {
 .sap-steps {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 
 .sap-step {
   display: flex;
-  gap: 6px;
+  gap: var(--hf-s-xs);
   align-items: center;
 }
 
@@ -444,19 +444,19 @@ onMounted(() => {
   flex: 0 0 auto;
   width: 24px;
   height: 24px;
-  border-radius: 6px;
+  border-radius: var(--hf-r-xs);
   border: 1px solid rgba(196, 106, 90, 0.3);
   background: rgba(196, 106, 90, 0.1);
   color: #c46a5a;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   cursor: pointer;
 }
 
 .sap-add-step {
   align-self: flex-start;
-  font-size: 12px;
-  padding: 4px 10px;
-  border-radius: 8px;
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
   border: 1px dashed rgba(138, 154, 122, 0.35);
   background: transparent;
   color: #c8ccb8;
@@ -466,9 +466,9 @@ onMounted(() => {
 .sap-guide {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  padding: 8px 10px;
-  border-radius: 10px;
+  gap: var(--hf-s-xs);
+  padding: var(--hf-s-sm) var(--hf-s-sm);
+  border-radius: var(--hf-r-md);
   background: rgba(138, 154, 122, 0.07);
 }
 
@@ -476,25 +476,25 @@ onMounted(() => {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: var(--hf-s-sm);
   flex-wrap: wrap;
 }
 
 .sap-guide-title {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-weight: 600;
   color: #d8dcd0;
 }
 
 .sap-guide-meta {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: #9aa090;
 }
 
 .sap-guide-steps {
   margin: 0;
-  padding-left: 18px;
-  font-size: 12px;
+  padding-left: var(--hf-s-lg);
+  font-size: var(--hf-f-xs);
   line-height: 1.7;
   color: #b8bca8;
 }

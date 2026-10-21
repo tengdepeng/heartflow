@@ -13,7 +13,7 @@ import WidgetBox from '../components/WidgetBox.vue'
 
 <style scoped>
 .widgets-manage {
-  padding: 20px 22px 32px;
+  padding: var(--hf-s-xl) var(--hf-s-xl) var(--hf-s-3xl);
   max-width: 1000px;
   margin: 0 auto;
   min-height: 100%;

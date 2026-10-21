@@ -479,14 +479,14 @@ function truncateContent(text: string, maxLen: number): string {
 .overview-cards {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
-  margin-bottom: 24px;
+  gap: var(--hf-s-md);
+  margin-bottom: var(--hf-s-2xl);
 }
 
 .overview-card {
   background: var(--bg2, #1a1d27);
-  border-radius: 8px;
-  padding: 16px;
+  border-radius: var(--hf-r-sm);
+  padding: var(--hf-s-lg);
   text-align: center;
 }
 
@@ -500,27 +500,27 @@ function truncateContent(text: string, maxLen: number): string {
 .overview-label {
   font-size: 0.8rem;
   color: var(--text-muted, rgba(232, 224, 216, 0.44));
-  margin-top: 4px;
+  margin-top: var(--hf-s-xs);
 }
 
 /* 统计面板 */
 .stats-panel {
   background: var(--bg2, #1a1d27);
-  border-radius: 8px;
-  padding: 16px 20px;
-  margin-bottom: 24px;
+  border-radius: var(--hf-r-sm);
+  padding: var(--hf-s-lg) var(--hf-s-xl);
+  margin-bottom: var(--hf-s-2xl);
 }
 
 .stat-row {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .stat-item {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 
 .stat-dot {
@@ -547,13 +547,13 @@ function truncateContent(text: string, maxLen: number): string {
   flex: 1;
   height: 6px;
   background: var(--rule, #2a2d37);
-  border-radius: 3px;
+  border-radius: var(--hf-r-hair);
   overflow: hidden;
 }
 
 .stat-fill {
   height: 100%;
-  border-radius: 3px;
+  border-radius: var(--hf-r-hair);
   transition: width 0.4s ease;
 }
 
@@ -573,13 +573,13 @@ function truncateContent(text: string, maxLen: number): string {
 
 /* 顶栏 */
 .output-header {
-  margin-bottom: 16px;
+  margin-bottom: var(--hf-s-lg);
 }
 
 .header-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: var(--hf-s-sm);
   align-items: center;
 }
 
@@ -588,15 +588,15 @@ function truncateContent(text: string, maxLen: number): string {
   align-items: center;
   background: var(--bg2, #1a1d27);
   border: 1px solid var(--rule, #2a2d37);
-  border-radius: 6px;
-  padding: 0 10px;
+  border-radius: var(--hf-r-xs);
+  padding: 0 var(--hf-s-sm);
   flex: 1;
   min-width: 180px;
 }
 
 .search-icon {
   font-size: 0.9rem;
-  margin-right: 6px;
+  margin-right: var(--hf-s-xs);
   opacity: 0.5;
 }
 
@@ -606,7 +606,7 @@ function truncateContent(text: string, maxLen: number): string {
   border: none;
   color: var(--ink, #e4e6ed);
   font-size: 0.9rem;
-  padding: 8px 0;
+  padding: var(--hf-s-sm) 0;
   outline: none;
 }
 
@@ -616,32 +616,32 @@ function truncateContent(text: string, maxLen: number): string {
 
 .filter-group {
   display: flex;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 
 .output-select {
   background: var(--bg2, #1a1d27);
   border: 1px solid var(--rule, #2a2d37);
-  border-radius: 6px;
+  border-radius: var(--hf-r-xs);
   color: var(--ink, #e4e6ed);
   font-size: 0.85rem;
-  padding: 6px 10px;
+  padding: var(--hf-s-xs) var(--hf-s-sm);
   cursor: pointer;
   outline: none;
 }
 
 .export-group {
   display: flex;
-  gap: 4px;
+  gap: var(--hf-s-xs);
 }
 
 .st-btn-export {
   background: var(--bg2, #1a1d27);
   border: 1px solid var(--rule, #2a2d37);
-  border-radius: 6px;
+  border-radius: var(--hf-r-xs);
   color: var(--accent, #d4a574);
   font-size: 0.8rem;
-  padding: 6px 10px;
+  padding: var(--hf-s-xs) var(--hf-s-sm);
   cursor: pointer;
   transition: background 0.2s;
 }
@@ -652,17 +652,17 @@ function truncateContent(text: string, maxLen: number): string {
 
 .batch-group {
   display: flex;
-  gap: 6px;
+  gap: var(--hf-s-xs);
   width: 100%;
 }
 
 .st-btn-batch {
   background: var(--bg2, #1a1d27);
   border: 1px solid var(--accent, #d4a574);
-  border-radius: 6px;
+  border-radius: var(--hf-r-xs);
   color: var(--accent, #d4a574);
   font-size: 0.85rem;
-  padding: 6px 14px;
+  padding: var(--hf-s-xs) var(--hf-s-md);
   cursor: pointer;
 }
 
@@ -675,18 +675,18 @@ function truncateContent(text: string, maxLen: number): string {
 .record-list {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 /* 记录卡片 */
 .record-card {
   display: flex;
   align-items: flex-start;
-  gap: 10px;
+  gap: var(--hf-s-sm);
   background: var(--bg2, #1a1d27);
   border: 1px solid var(--rule, #2a2d37);
-  border-radius: 8px;
-  padding: 12px 14px;
+  border-radius: var(--hf-r-sm);
+  padding: var(--hf-s-md) var(--hf-s-md);
   cursor: pointer;
   transition: border-color 0.2s, background 0.2s;
 }
@@ -706,7 +706,7 @@ function truncateContent(text: string, maxLen: number): string {
 }
 
 .card-check {
-  padding-top: 2px;
+  padding-top: var(--hf-s-xxs);
   flex-shrink: 0;
 }
 
@@ -715,7 +715,7 @@ function truncateContent(text: string, maxLen: number): string {
   width: 16px;
   height: 16px;
   border: 2px solid var(--rule, #2a2d37);
-  border-radius: 3px;
+  border-radius: var(--hf-r-hair);
   transition: all 0.2s;
 }
 
@@ -732,14 +732,14 @@ function truncateContent(text: string, maxLen: number): string {
 .card-top {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin-bottom: 6px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-xs);
 }
 
 .type-tag {
   font-size: 0.75rem;
-  padding: 2px 8px;
-  border-radius: 4px;
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-xs);
   color: #fff;
   flex-shrink: 0;
 }
@@ -772,7 +772,7 @@ function truncateContent(text: string, maxLen: number): string {
   font-size: 0.9rem;
   color: var(--ink, #e4e6ed);
   line-height: 1.5;
-  margin-bottom: 6px;
+  margin-bottom: var(--hf-s-xs);
   word-break: break-all;
 }
 
@@ -784,7 +784,7 @@ function truncateContent(text: string, maxLen: number): string {
 .card-meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .meta-time {
@@ -796,8 +796,8 @@ function truncateContent(text: string, maxLen: number): string {
 .meta-emotion,
 .meta-intensity {
   font-size: 0.75rem;
-  padding: 1px 6px;
-  border-radius: 3px;
+  padding: var(--hf-s-xxs) var(--hf-s-xs);
+  border-radius: var(--hf-r-hair);
   background: rgba(108, 156, 245, 0.1);
   color: var(--accent, #d4a574);
 }
@@ -805,7 +805,7 @@ function truncateContent(text: string, maxLen: number): string {
 .card-actions {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--hf-s-xs);
   flex-shrink: 0;
 }
 
@@ -814,8 +814,8 @@ function truncateContent(text: string, maxLen: number): string {
   border: none;
   font-size: 0.9rem;
   cursor: pointer;
-  padding: 2px 4px;
-  border-radius: 4px;
+  padding: var(--hf-s-xxs) var(--hf-s-xs);
+  border-radius: var(--hf-r-xs);
   transition: background 0.2s;
   opacity: 0.5;
 }
@@ -834,18 +834,18 @@ function truncateContent(text: string, maxLen: number): string {
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 12px;
-  margin-top: 24px;
-  padding: 16px 0;
+  gap: var(--hf-s-md);
+  margin-top: var(--hf-s-2xl);
+  padding: var(--hf-s-lg) 0;
 }
 
 .page-btn {
   background: var(--bg2, #1a1d27);
   border: 1px solid var(--rule, #2a2d37);
-  border-radius: 6px;
+  border-radius: var(--hf-r-xs);
   color: var(--ink, #e4e6ed);
   font-size: 0.85rem;
-  padding: 6px 14px;
+  padding: var(--hf-s-xs) var(--hf-s-md);
   cursor: pointer;
   transition: background 0.2s;
 }

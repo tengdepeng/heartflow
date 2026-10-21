@@ -96,9 +96,9 @@ const projected = computed(() => {
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding: 18px;
-  border-radius: 18px;
+  gap: var(--hf-s-md);
+  padding: var(--hf-s-lg);
+  border-radius: var(--hf-r-lg);
   background: rgba(14, 16, 24, 0.42);
   border: 1px solid rgba(255, 255, 255, 0.06);
   backdrop-filter: blur(10px);
@@ -107,21 +107,21 @@ const projected = computed(() => {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 .gp-panel-title {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-weight: 600;
   letter-spacing: 1px;
   color: rgba(240, 242, 255, 0.92);
 }
 .gp-panel-sub {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   letter-spacing: 1px;
   color: var(--text-low);
 }
 .gp-globe-wrap {
-  border-radius: 12px;
+  border-radius: var(--hf-r-md);
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.05);
   background: radial-gradient(circle at 50% 50%, rgba(90, 184, 160, 0.05), rgba(14, 16, 24, 0.6));
@@ -143,7 +143,7 @@ const projected = computed(() => {
 }
 .gp-hint {
   margin: 0;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-low);
   text-align: center;
 }

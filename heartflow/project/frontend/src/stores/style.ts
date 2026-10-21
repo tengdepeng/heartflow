@@ -89,7 +89,9 @@ function deriveVars(colors: StylePack['theme']['colors']): Record<string, string
     '--border-color': colors.border,
     '--border': colors.border,
 
-    '--radius-sm': '6px', '--radius-md': '10px', '--radius-lg': '14px',
+    // 几何刻度（圆角）不再由风格包派生：统一交由设计令牌系统（--hf-r-*）负责，
+    // 此处若内联 --radius-* 会以「内联 > :root 规则」的优先级架空令牌层，
+    // 导致用户在设计管理面板改圆角刻度对风格包场景失效（且旧值 14px 不在统一刻度内）。
     '--shadow': `0 4px 20px rgba(0,0,0,0.3)`,
     '--transition': '0.2s ease',
   }

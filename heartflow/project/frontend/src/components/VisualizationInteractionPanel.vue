@@ -67,8 +67,8 @@ const isDirty = computed(() => unref(layout.isDirty) ?? false)
 .vip-panel {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  padding: 16px;
+  gap: var(--hf-s-md);
+  padding: var(--hf-s-lg);
   border: 1px solid var(--hf-border);
   background: var(--hf-surface);
   color: var(--hf-text);
@@ -79,54 +79,54 @@ const isDirty = computed(() => unref(layout.isDirty) ?? false)
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .vip-head-text {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--hf-s-xxs);
 }
 .vip-title {
   margin: 0;
-  font-size: 16px;
+  font-size: var(--hf-f-md);
   font-weight: 600;
   color: var(--hf-text);
 }
 .vip-sub {
   margin: 0;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--hf-text-muted);
 }
 .vip-body {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--hf-s-md);
 }
 .vip-section {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 12px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-md);
   border: 1px solid var(--hf-border);
   border-radius: calc(var(--hf-radius) * 0.6);
   background: var(--hf-bg);
 }
 .vip-section-title {
   margin: 0;
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-weight: 600;
   color: var(--hf-text);
 }
 .vip-stats {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-  font-size: 12px;
+  gap: var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
   color: var(--hf-text-muted);
 }
 .vip-stat {
-  padding: 2px 8px;
-  border-radius: 4px;
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-xs);
   background: var(--hf-surface);
 }
 .vip-dirty {
@@ -135,13 +135,13 @@ const isDirty = computed(() => unref(layout.isDirty) ?? false)
 .vip-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .vip-btn {
-  padding: 6px 12px;
-  font-size: 13px;
+  padding: var(--hf-s-xs) var(--hf-s-md);
+  font-size: var(--hf-f-sm);
   border: 1px solid var(--hf-border);
-  border-radius: 4px;
+  border-radius: var(--hf-r-xs);
   background: var(--hf-surface);
   color: var(--hf-text);
   cursor: pointer;

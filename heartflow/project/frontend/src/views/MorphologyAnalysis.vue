@@ -529,15 +529,15 @@ function featureChips(res: ClassicalVerbResolution): Chip[] {
 .mc-wrapper {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: var(--hf-s-lg);
   max-width: 760px;
   margin: 0 auto;
-  padding: 8px 0 24px;
+  padding: var(--hf-s-sm) 0 var(--hf-s-2xl);
 }
 
 .mc-input-row {
   display: flex;
-  gap: 12px;
+  gap: var(--hf-s-md);
   align-items: stretch;
   flex-wrap: wrap;
 }
@@ -549,8 +549,8 @@ function featureChips(res: ClassicalVerbResolution): Chip[] {
   border: 1px solid var(--border-color, rgba(212, 165, 116, 0.12));
   border-radius: var(--radius-md, 10px);
   color: var(--text-primary, #e8e0d8);
-  font-size: 18px;
-  padding: 12px 16px;
+  font-size: var(--hf-f-lg);
+  padding: var(--hf-s-md) var(--hf-s-lg);
   outline: none;
   transition: border-color 0.18s ease, box-shadow 0.18s ease;
 }
@@ -563,12 +563,12 @@ function featureChips(res: ClassicalVerbResolution): Chip[] {
 .mc-hint {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--hf-s-xs);
   justify-content: center;
 }
 
 .mc-hint-label {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
 }
 
@@ -577,8 +577,8 @@ function featureChips(res: ClassicalVerbResolution): Chip[] {
   border: 1px solid var(--border-color, rgba(212, 165, 116, 0.12));
   border-radius: var(--radius-md, 10px);
   color: var(--text-primary, #e8e0d8);
-  padding: 10px 12px;
-  font-size: 14px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  font-size: var(--hf-f-base);
   cursor: pointer;
 }
 
@@ -586,11 +586,11 @@ function featureChips(res: ClassicalVerbResolution): Chip[] {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .mc-examples-label {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
 }
 
@@ -599,8 +599,8 @@ function featureChips(res: ClassicalVerbResolution): Chip[] {
   border: 1px solid var(--border-light, rgba(212, 165, 116, 0.06));
   border-radius: var(--radius-sm, 6px);
   color: var(--text-bright, rgba(232, 224, 216, 0.7));
-  padding: 6px 12px;
-  font-size: 14px;
+  padding: var(--hf-s-xs) var(--hf-s-md);
+  font-size: var(--hf-f-base);
   cursor: pointer;
   transition: background 0.18s ease, color 0.18s ease;
 }
@@ -611,21 +611,21 @@ function featureChips(res: ClassicalVerbResolution): Chip[] {
 }
 
 .mc-detect {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
 }
 
 .mc-chip {
   display: inline-flex;
   align-items: baseline;
-  gap: 4px;
+  gap: var(--hf-s-xs);
   background: var(--bg-surface, rgba(255, 255, 255, 0.03));
   border: 1px solid var(--border-light, rgba(212, 165, 116, 0.06));
-  border-radius: 999px;
-  padding: 4px 10px;
-  font-size: 13px;
+  border-radius: var(--hf-r-pill);
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  font-size: var(--hf-f-sm);
   color: var(--text-primary, #e8e0d8);
-  margin: 0 2px;
+  margin: 0 var(--hf-s-xxs);
 }
 
 .mc-chip--accent {
@@ -636,32 +636,32 @@ function featureChips(res: ClassicalVerbResolution): Chip[] {
 .mc-chip-k {
   font-style: normal;
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
 }
 
 .mc-empty {
   background: var(--bg-card, rgba(42, 36, 30, 0.6));
   border: 1px dashed var(--border-color, rgba(212, 165, 116, 0.12));
   border-radius: var(--radius-md, 10px);
-  padding: 16px;
+  padding: var(--hf-s-lg);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   line-height: 1.6;
 }
 
 .mc-results {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--hf-s-md);
 }
 
 .mc-multi {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: var(--warning, #f0c040);
   background: rgba(240, 192, 64, 0.08);
   border: 1px solid rgba(240, 192, 64, 0.2);
   border-radius: var(--radius-md, 10px);
-  padding: 10px 14px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
   line-height: 1.6;
 }
 
@@ -669,70 +669,70 @@ function featureChips(res: ClassicalVerbResolution): Chip[] {
   background: var(--bg-card, rgba(42, 36, 30, 0.6));
   border: 1px solid var(--border-color, rgba(212, 165, 116, 0.12));
   border-radius: var(--radius-lg, 16px);
-  padding: 16px;
+  padding: var(--hf-s-lg);
   box-shadow: var(--shadow, 0 4px 24px rgba(0, 0, 0, 0.4));
 }
 
 .mc-card-head {
   display: flex;
   align-items: baseline;
-  gap: 12px;
+  gap: var(--hf-s-md);
   flex-wrap: wrap;
-  margin-bottom: 12px;
+  margin-bottom: var(--hf-s-md);
 }
 
 .mc-lang {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--accent, #d4a574);
   border: 1px solid rgba(212, 165, 116, 0.3);
-  border-radius: 999px;
-  padding: 2px 10px;
+  border-radius: var(--hf-r-pill);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
 }
 
 .mc-cite {
-  font-size: 22px;
+  font-size: var(--hf-f-xl);
   font-weight: 600;
   color: var(--text-primary, #e8e0d8);
 }
 
 .mc-lemma {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
 }
 
 .mc-chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .mc-sandhi {
   background: rgba(90, 184, 160, 0.06);
   border: 1px solid rgba(90, 184, 160, 0.2);
   border-radius: var(--radius-md, 10px);
-  padding: 14px 16px;
+  padding: var(--hf-s-md) var(--hf-s-lg);
 }
 
 .mc-sandhi-title {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--accent-cyan, #5ab8a0);
-  margin-bottom: 6px;
+  margin-bottom: var(--hf-s-xs);
 }
 
 .mc-sandhi-row {
-  font-size: 15px;
+  font-size: var(--hf-f-base);
   color: var(--text-primary, #e8e0d8);
   line-height: 1.8;
 }
 
 .mc-help {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-muted, rgba(232, 224, 216, 0.44));
   line-height: 1.7;
 }
 
 .mc-card-foot {
-  margin-top: 12px;
+  margin-top: var(--hf-s-md);
   display: flex;
   justify-content: flex-end;
 }
@@ -742,8 +742,8 @@ function featureChips(res: ClassicalVerbResolution): Chip[] {
   border: 1px solid rgba(212, 165, 116, 0.3);
   border-radius: var(--radius-md, 10px);
   color: var(--accent, #d4a574);
-  padding: 6px 14px;
-  font-size: 13px;
+  padding: var(--hf-s-xs) var(--hf-s-md);
+  font-size: var(--hf-f-sm);
   cursor: pointer;
   transition: background 0.18s ease, color 0.18s ease;
 }
@@ -775,8 +775,8 @@ function featureChips(res: ClassicalVerbResolution): Chip[] {
   border: 1px solid rgba(212, 165, 116, 0.2);
   border-radius: var(--radius-sm, 6px);
   color: var(--accent, #d4a574);
-  padding: 4px 10px;
-  font-size: 12px;
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
   cursor: pointer;
   transition: background 0.18s ease, color 0.18s ease;
 }
@@ -792,33 +792,33 @@ function featureChips(res: ClassicalVerbResolution): Chip[] {
   background: var(--bg-card, rgba(42, 36, 30, 0.6));
   border: 1px solid var(--border-color, rgba(212, 165, 116, 0.12));
   border-radius: var(--radius-lg, 16px);
-  padding: 16px;
+  padding: var(--hf-s-lg);
   box-shadow: var(--shadow, 0 4px 24px rgba(0, 0, 0, 0.4));
 }
 
 .mc-vocab-head {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin-bottom: 12px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-md);
 }
 
 .mc-vocab-title {
-  font-size: 16px;
+  font-size: var(--hf-f-md);
   font-weight: 600;
   color: var(--text-primary, #e8e0d8);
 }
 
 .mc-vocab-count {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--accent, #d4a574);
   border: 1px solid rgba(212, 165, 116, 0.3);
-  border-radius: 999px;
-  padding: 1px 9px;
+  border-radius: var(--hf-r-pill);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
 }
 
 .mc-vocab-empty {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
   line-height: 1.6;
 }
@@ -826,20 +826,20 @@ function featureChips(res: ClassicalVerbResolution): Chip[] {
 .mc-vocab-list {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--hf-s-md);
 }
 
 .mc-vocab-item {
   border: 1px solid var(--border-light, rgba(212, 165, 116, 0.06));
   border-radius: var(--radius-md, 10px);
-  padding: 12px;
+  padding: var(--hf-s-md);
 }
 
 .mc-vocab-item-head {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin-bottom: 8px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-sm);
 }
 
 .mc-vocab-form {
@@ -848,7 +848,7 @@ function featureChips(res: ClassicalVerbResolution): Chip[] {
   background: transparent;
   border: none;
   color: var(--text-bright, #e8e0d8);
-  font-size: 18px;
+  font-size: var(--hf-f-lg);
   font-weight: 600;
   cursor: pointer;
   padding: 0;
@@ -863,8 +863,8 @@ function featureChips(res: ClassicalVerbResolution): Chip[] {
   border: 1px solid var(--border-color, rgba(212, 165, 116, 0.12));
   border-radius: var(--radius-sm, 6px);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
-  padding: 4px 10px;
-  font-size: 12px;
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
   cursor: pointer;
   transition: color 0.18s ease, border-color 0.18s ease;
 }
@@ -877,14 +877,14 @@ function featureChips(res: ClassicalVerbResolution): Chip[] {
 .mc-vocab-res {
   display: flex;
   align-items: baseline;
-  gap: 10px;
+  gap: var(--hf-s-sm);
   flex-wrap: wrap;
-  padding: 4px 0;
+  padding: var(--hf-s-xs) 0;
 }
 
 .mc-vocab-time {
-  margin-top: 8px;
-  font-size: 11px;
+  margin-top: var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
   color: var(--text-muted, rgba(232, 224, 216, 0.44));
 }
 
@@ -892,27 +892,27 @@ function featureChips(res: ClassicalVerbResolution): Chip[] {
   background: var(--bg-card, rgba(42, 36, 30, 0.6));
   border: 1px solid var(--border-color, rgba(212, 165, 116, 0.12));
   border-radius: var(--radius-lg, 16px);
-  padding: 16px;
+  padding: var(--hf-s-lg);
   box-shadow: var(--shadow, 0 4px 24px rgba(0, 0, 0, 0.4));
 }
 
 .mc-rule-form {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  margin-bottom: 12px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-md);
 }
 
 .mc-rule-row {
   display: flex;
-  gap: 10px;
+  gap: var(--hf-s-sm);
   flex-wrap: wrap;
 }
 
 .mc-input--sm {
   flex: 1 1 180px;
-  font-size: 14px;
-  padding: 8px 12px;
+  font-size: var(--hf-f-base);
+  padding: var(--hf-s-sm) var(--hf-s-md);
 }
 
 .mc-rule-actions {
@@ -922,7 +922,7 @@ function featureChips(res: ClassicalVerbResolution): Chip[] {
 
 .mc-vocab-static {
   flex: 1 1 auto;
-  font-size: 18px;
+  font-size: var(--hf-f-lg);
   font-weight: 600;
   color: var(--text-primary, #e8e0d8);
 }

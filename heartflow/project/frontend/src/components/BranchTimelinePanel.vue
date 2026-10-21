@@ -206,9 +206,9 @@ function fmtDate(iso: string) {
 .btl {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding: 18px 20px;
-  border-radius: 16px;
+  gap: var(--hf-s-md);
+  padding: var(--hf-s-lg) var(--hf-s-xl);
+  border-radius: var(--hf-r-lg);
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.07);
 }
@@ -216,42 +216,42 @@ function fmtDate(iso: string) {
 .btl-head {
   display: flex;
   align-items: baseline;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 
 .btl-title {
-  font-size: 15px;
+  font-size: var(--hf-f-base);
   font-weight: 600;
   letter-spacing: 0.03em;
 }
 
 .btl-sub {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   opacity: 0.6;
 }
 
 .btl-stats {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 
 .btl-stat {
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  padding: 10px 12px;
-  border-radius: 12px;
+  gap: var(--hf-s-xxs);
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.04);
 }
 
 .btl-stat b {
-  font-size: 18px;
+  font-size: var(--hf-f-lg);
   font-weight: 600;
 }
 
 .btl-stat span {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   opacity: 0.6;
 }
 
@@ -262,31 +262,31 @@ function fmtDate(iso: string) {
 .btl-block {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 
 .btl-block-label {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-weight: 600;
   opacity: 0.75;
   letter-spacing: 0.04em;
 }
 
 .btl-empty {
-  padding: 14px;
+  padding: var(--hf-s-md);
   text-align: center;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   opacity: 0.5;
-  border-radius: 10px;
+  border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.03);
 }
 
 .btl-timeline {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 12px;
-  border-radius: 12px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.06);
 }
@@ -294,11 +294,11 @@ function fmtDate(iso: string) {
 .btl-branch {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 
 .btl-branch-name {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   font-weight: 600;
   width: 64px;
   flex-shrink: 0;
@@ -321,7 +321,7 @@ function fmtDate(iso: string) {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2px;
+  gap: var(--hf-s-xxs);
   max-width: 90px;
 }
 
@@ -333,7 +333,7 @@ function fmtDate(iso: string) {
 }
 
 .btl-node-label {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   opacity: 0.7;
   white-space: nowrap;
   overflow: hidden;
@@ -344,24 +344,24 @@ function fmtDate(iso: string) {
 .btl-timeline-scale {
   display: flex;
   justify-content: space-between;
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   opacity: 0.4;
 }
 
 .btl-compare {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--hf-s-sm);
   flex-wrap: wrap;
 }
 
 .btl-select {
-  padding: 8px 12px;
-  border-radius: 8px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(255, 255, 255, 0.12);
   background: rgba(255, 255, 255, 0.05);
   color: inherit;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-family: inherit;
   outline: none;
   flex: 1;
@@ -373,19 +373,19 @@ function fmtDate(iso: string) {
 }
 
 .btl-compare-vs {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-weight: 600;
   opacity: 0.5;
   flex-shrink: 0;
 }
 
 .btl-btn {
-  padding: 7px 14px;
-  border-radius: 8px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(255, 255, 255, 0.12);
   background: rgba(255, 255, 255, 0.05);
   color: inherit;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   cursor: pointer;
   font-family: inherit;
 }
@@ -403,9 +403,9 @@ function fmtDate(iso: string) {
 .btl-compare-result {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding: 12px;
-  border-radius: 12px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.06);
 }
@@ -414,23 +414,23 @@ function fmtDate(iso: string) {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 
 .btl-compare-names {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-weight: 600;
 }
 
 .btl-compare-sim {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-weight: 600;
   color: #e0a96d;
 }
 
 .btl-sim-bar {
   height: 6px;
-  border-radius: 3px;
+  border-radius: var(--hf-r-hair);
   background: rgba(255, 255, 255, 0.07);
   overflow: hidden;
 }
@@ -438,7 +438,7 @@ function fmtDate(iso: string) {
 .btl-sim-bar i {
   display: block;
   height: 100%;
-  border-radius: 3px;
+  border-radius: var(--hf-r-hair);
   background: linear-gradient(90deg, #8a9a7a, #e0a96d);
   transition: width 0.3s;
 }
@@ -446,19 +446,19 @@ function fmtDate(iso: string) {
 .btl-shared {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--hf-s-xs);
   flex-wrap: wrap;
 }
 
 .btl-shared-label {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   opacity: 0.55;
 }
 
 .btl-shared-tag {
-  font-size: 11px;
-  padding: 2px 8px;
-  border-radius: 6px;
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-xs);
   background: rgba(138, 154, 122, 0.12);
   color: #8a9a7a;
 }
@@ -466,16 +466,16 @@ function fmtDate(iso: string) {
 .btl-diff-list {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--hf-s-xs);
 }
 
 .btl-diff {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 12px;
-  padding: 5px 8px;
-  border-radius: 7px;
+  gap: var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
   background: rgba(255, 255, 255, 0.02);
 }
 
@@ -489,7 +489,7 @@ function fmtDate(iso: string) {
 }
 
 .btl-diff-percent {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: #e0a96d;
   flex-shrink: 0;
 }
@@ -497,23 +497,23 @@ function fmtDate(iso: string) {
 .btl-suggest-list {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 
 .btl-suggest {
   display: flex;
   align-items: flex-start;
-  gap: 10px;
-  padding: 9px 12px;
-  border-radius: 10px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.06);
 }
 
 .btl-suggest-icon {
-  font-size: 15px;
+  font-size: var(--hf-icon-micro);
   flex-shrink: 0;
-  margin-top: 1px;
+  margin-top: var(--hf-s-xxs);
 }
 
 .btl-suggest-body {
@@ -521,29 +521,29 @@ function fmtDate(iso: string) {
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--hf-s-xxs);
 }
 
 .btl-suggest-names {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-weight: 600;
 }
 
 .btl-suggest-reason {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   line-height: 1.6;
   opacity: 0.7;
 }
 
 .btl-suggest-conflicts {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: #c46a5a;
 }
 
 .btl-suggest-priority {
-  font-size: 10px;
-  padding: 2px 7px;
-  border-radius: 6px;
+  font-size: var(--hf-f-micro);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-xs);
   background: rgba(224, 169, 109, 0.12);
   color: #e0a96d;
   flex-shrink: 0;
@@ -552,9 +552,9 @@ function fmtDate(iso: string) {
 .btl-evo {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 12px;
-  border-radius: 12px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.06);
 }
@@ -562,34 +562,34 @@ function fmtDate(iso: string) {
 .btl-evo-level {
   display: flex;
   align-items: flex-start;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 
 .btl-evo-level-label {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   font-weight: 600;
   color: #e0a96d;
   width: 24px;
   flex-shrink: 0;
-  margin-top: 6px;
+  margin-top: var(--hf-s-xs);
 }
 
 .btl-evo-nodes {
   flex: 1;
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 
 .btl-evo-node {
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 5px 10px;
-  border-radius: 8px;
+  gap: var(--hf-s-xs);
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
   border: 1px solid transparent;
   background: rgba(255, 255, 255, 0.03);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
 }
 
 .btl-evo-dot {
@@ -604,7 +604,7 @@ function fmtDate(iso: string) {
 }
 
 .btl-evo-meta {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   opacity: 0.5;
 }
 </style>

@@ -313,37 +313,37 @@ const PHASE_META: Record<GoalStatus, { icon: string; label: string; color: strin
 .gp-panel {
   background: linear-gradient(135deg, rgba(60, 70, 90, 0.35), rgba(40, 48, 64, 0.25));
   border: 1px solid rgba(140, 160, 190, 0.18);
-  border-radius: 14px;
-  padding: 16px;
-  margin: 12px 0;
+  border-radius: var(--hf-r-lg);
+  padding: var(--hf-s-lg);
+  margin: var(--hf-s-md) 0;
 }
 .gp-panel-head {
   display: flex;
   align-items: baseline;
-  gap: 10px;
-  margin-bottom: 12px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-md);
 }
 .gp-panel-title {
-  font-size: 15px;
+  font-size: var(--hf-f-base);
   font-weight: 600;
   color: #dce4f0;
 }
 .gp-panel-sub {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: #8a97ad;
 }
 .gp-tabs {
   display: flex;
-  gap: 8px;
-  margin-bottom: 12px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-md);
 }
 .gp-tab {
-  padding: 5px 14px;
-  border-radius: 999px;
+  padding: var(--hf-s-xs) var(--hf-s-md);
+  border-radius: var(--hf-r-pill);
   border: 1px solid rgba(140, 160, 190, 0.2);
   background: transparent;
   color: #aab6c9;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   cursor: pointer;
   transition: all 0.2s;
 }
@@ -353,115 +353,115 @@ const PHASE_META: Record<GoalStatus, { icon: string; label: string; color: strin
   border-color: rgba(140, 170, 220, 0.5);
   color: #dce4f0;
 }
-.gp-block { margin-bottom: 10px; }
+.gp-block { margin-bottom: var(--hf-s-sm); }
 .gp-block-label {
   display: block;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: #8a97ad;
-  margin-bottom: 8px;
+  margin-bottom: var(--hf-s-sm);
 }
 .gp-stats {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-  margin-bottom: 12px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-md);
 }
 .gp-stat {
   background: rgba(20, 26, 38, 0.45);
   border: 1px solid rgba(140, 160, 190, 0.12);
-  border-radius: 10px;
-  padding: 10px;
+  border-radius: var(--hf-r-md);
+  padding: var(--hf-s-sm);
   text-align: center;
 }
 .gp-stat-num {
   display: block;
-  font-size: 18px;
+  font-size: var(--hf-f-lg);
   font-weight: 600;
   color: #dce4f0;
 }
 .gp-stat-label {
   display: block;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: #8a97ad;
-  margin-top: 2px;
+  margin-top: var(--hf-s-xxs);
 }
 .gp-bar-row {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin-bottom: 6px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-xs);
 }
 .gp-bar-label {
   width: 72px;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: #aab6c9;
 }
 .gp-bar-track {
   flex: 1;
   height: 8px;
-  border-radius: 4px;
+  border-radius: var(--hf-r-xs);
   background: rgba(140, 160, 190, 0.15);
   overflow: hidden;
 }
 .gp-bar-fill {
   height: 100%;
-  border-radius: 4px;
+  border-radius: var(--hf-r-xs);
   transition: width 0.3s;
 }
 .gp-bar-num {
   width: 24px;
   text-align: right;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: #8a97ad;
 }
 .gp-log {
   background: rgba(20, 26, 38, 0.45);
   border: 1px solid rgba(140, 160, 190, 0.12);
-  border-radius: 10px;
-  padding: 10px 12px;
-  margin-bottom: 8px;
+  border-radius: var(--hf-r-md);
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  margin-bottom: var(--hf-s-sm);
 }
 .gp-log-head {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 4px;
+  margin-bottom: var(--hf-s-xs);
 }
 .gp-log-event {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-weight: 600;
   color: #9fc4e8;
 }
 .gp-log-time {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: #7a879c;
 }
 .gp-log-detail {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: #c6d0e0;
-  margin: 0 0 4px;
+  margin: 0 0 var(--hf-s-xs);
   line-height: 1.5;
 }
 .gp-log-meta {
   display: flex;
-  gap: 12px;
-  font-size: 11px;
+  gap: var(--hf-s-md);
+  font-size: var(--hf-f-xs);
   color: #7a879c;
 }
 .gp-snap-head {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 8px;
+  margin-bottom: var(--hf-s-sm);
 }
 .gp-snap-head .gp-block-label { margin-bottom: 0; }
 .gp-btn {
-  padding: 5px 14px;
-  border-radius: 8px;
+  padding: var(--hf-s-xs) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(140, 160, 190, 0.25);
   background: transparent;
   color: #aab6c9;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   cursor: pointer;
 }
 .gp-btn-primary {
@@ -475,19 +475,19 @@ const PHASE_META: Record<GoalStatus, { icon: string; label: string; color: strin
 }
 .gp-select {
   width: 100%;
-  padding: 6px 10px;
-  border-radius: 8px;
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(140, 160, 190, 0.2);
   background: rgba(20, 26, 38, 0.6);
   color: #c6d0e0;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
 }
 .gp-trend {
   display: flex;
   align-items: flex-end;
-  gap: 4px;
+  gap: var(--hf-s-xs);
   height: 90px;
-  padding: 4px 0;
+  padding: var(--hf-s-xs) 0;
 }
 .gp-trend-col {
   flex: 1;
@@ -499,24 +499,24 @@ const PHASE_META: Record<GoalStatus, { icon: string; label: string; color: strin
 }
 .gp-trend-bar {
   width: 70%;
-  border-radius: 3px 3px 0 0;
+  border-radius: var(--hf-r-hair) var(--hf-r-hair) 0 0;
   background: linear-gradient(180deg, #9fc4e8, #6b9fc4);
 }
 .gp-trend-label {
-  font-size: 9px;
+  font-size: var(--hf-f-micro);
   color: #7a879c;
-  margin-top: 2px;
+  margin-top: var(--hf-s-xxs);
 }
 .gp-snap-list {
-  margin-top: 8px;
+  margin-top: var(--hf-s-sm);
 }
 .gp-snap {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 6px 0;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-xs) 0;
   border-bottom: 1px solid rgba(140, 160, 190, 0.08);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
 }
 .gp-snap-progress {
   font-weight: 600;
@@ -535,29 +535,29 @@ const PHASE_META: Record<GoalStatus, { icon: string; label: string; color: strin
   font-style: italic;
 }
 .gp-hint {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: #7a879c;
-  margin: 8px 0 0;
+  margin: var(--hf-s-sm) 0 0;
 }
 
 /* ---- 多目标对比（OCTA 候选 F） ---- */
 .gp-compare-count {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: #8a97ad;
 }
 .gp-compare-picker {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  margin-bottom: 10px;
+  gap: var(--hf-s-xs);
+  margin-bottom: var(--hf-s-sm);
 }
 .gp-chip {
-  padding: 4px 12px;
-  border-radius: 999px;
+  padding: var(--hf-s-xs) var(--hf-s-md);
+  border-radius: var(--hf-r-pill);
   border: 1px solid rgba(140, 160, 190, 0.2);
   background: transparent;
   color: #aab6c9;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   cursor: pointer;
   transition: all 0.2s;
 }
@@ -568,31 +568,31 @@ const PHASE_META: Record<GoalStatus, { icon: string; label: string; color: strin
   color: #dce4f0;
 }
 .gp-compare-picker-hint {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: #7a879c;
-  margin: 4px 0 0;
+  margin: var(--hf-s-xs) 0 0;
 }
 .gp-compare-summary {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-  margin-bottom: 12px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-md);
 }
 .gp-compare-row {
-  margin-bottom: 12px;
+  margin-bottom: var(--hf-s-md);
 }
 .gp-compare-row-head {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  margin-bottom: 4px;
+  margin-bottom: var(--hf-s-xs);
 }
 .gp-compare-title {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: #c6d0e0;
 }
 .gp-compare-rate {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
 }
 .gp-rate--up { color: #34d399; }
 .gp-rate--down { color: #d98c7a; }
@@ -600,9 +600,9 @@ const PHASE_META: Record<GoalStatus, { icon: string; label: string; color: strin
 .gp-compare-meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 4px;
-  font-size: 11px;
+  gap: var(--hf-s-md);
+  margin-top: var(--hf-s-xs);
+  font-size: var(--hf-f-xs);
   color: #7a879c;
 }
 </style>

@@ -67,18 +67,86 @@
   --brand-blue: #6a9bcc;
   --brand-green: #788c5d;
 
+  /* ============================================================
+     统一设计刻度（--hf-*）· 单一事实源
+     ------------------------------------------------------------
+     这套刻度是「设计管理模块」的权威尺寸源：用户在设计管理面板里
+     改这些值 → 经 store 写入 :root → 全站组件即时跟随。
+     旧令牌（--radius-* / --spacing-*）改为指向本层的别名，保证
+     「一处改、全站生效」，不产生第二套刻度。
+
+     刻度（取自《房间页 UI 尺寸一致性审查报告》推荐规范）：
+       圆角  8 / 10 / 16
+       间距  4 / 8 / 12 / 16 / 20 / 24 / 32 / 40 / 48 / 64
+       字号  12 / 13 / 14 / 16 / 18 / 20 / 24 / 28 / 32 / 36 / 40 / 48
+       控件高 40（按钮 / 输入框）
+       图标  16 / 20 / 24 / 28 / 32
+     ============================================================ */
+
+  /* ---- 圆角 ---- */
+  --hf-r-hair: 2px;
+  --hf-r-xs: 4px;
+  --hf-r-sm: 8px;
+  --hf-r-md: 10px;
+  --hf-r-lg: 16px;
+  --hf-r-badge: 20px;
+  --hf-r-device: 32px;
+  --hf-r-pill: 999px;
+
+  /* ---- 间距 ---- */
+  --hf-s-xxs: 2px;
+  --hf-s-xs: 4px;
+  --hf-s-sm: 8px;
+  --hf-s-md: 12px;
+  --hf-s-lg: 16px;
+  --hf-s-xl: 20px;
+  --hf-s-2xl: 24px;
+  --hf-s-3xl: 32px;
+  --hf-s-4xl: 40px;
+  --hf-s-5xl: 48px;
+  --hf-s-6xl: 64px;
+
+  /* ---- 字号 ---- */
+  --hf-f-micro: 8px;
+  --hf-f-xs: 12px;
+  --hf-f-sm: 13px;
+  --hf-f-base: 14px;
+  --hf-f-md: 16px;
+  --hf-f-lg: 18px;
+  --hf-f-xl: 20px;
+  --hf-f-2xl: 24px;
+  --hf-f-3xl: 28px;
+  --hf-f-4xl: 32px;
+  --hf-f-5xl: 36px;
+  --hf-f-6xl: 40px;
+  --hf-f-7xl: 48px;
+
+  /* ---- 控件高度（触控目标） ---- */
+  --hf-ctrl-btn: 40px;
+  --hf-ctrl-input: 40px;
+  --hf-ctrl-mini: 26px;
+
+  /* ---- 图标尺寸 ---- */
+  --hf-icon-micro: 14px;
+  --hf-icon-sm: 16px;
+  --hf-icon-md: 20px;
+  --hf-icon-lg: 24px;
+  --hf-icon-xl: 28px;
+  --hf-icon-2xl: 32px;
+
+  /* ---- 旧令牌别名（指向 --hf-*，保持既有引用零回归） ---- */
   /* 圆角 */
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 16px;
+  --radius-sm: var(--hf-r-sm);
+  --radius-md: var(--hf-r-md);
+  --radius-lg: var(--hf-r-lg);
 
   /* 间距 */
-  --spacing-xs: 4px;
-  --spacing-sm: 8px;
-  --spacing-md: 16px;
-  --spacing-lg: 24px;
-  --spacing-xl: 40px;
-  --spacing-2xl: 64px;
+  --spacing-xs: var(--hf-s-xs);
+  --spacing-sm: var(--hf-s-sm);
+  --spacing-md: var(--hf-s-lg);
+  --spacing-lg: var(--hf-s-2xl);
+  --spacing-xl: var(--hf-s-4xl);
+  --spacing-2xl: var(--hf-s-6xl);
 
   /* 阴影 */
   --shadow: 0 4px 24px rgba(0, 0, 0, 0.4);

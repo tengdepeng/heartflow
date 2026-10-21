@@ -48,8 +48,8 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
-.wfc { display: flex; flex-direction: column; align-items: center; gap: 8px; }
-.wfc-row { display: flex; align-items: center; gap: 4px; }
+.wfc { display: flex; flex-direction: column; align-items: center; gap: var(--hf-s-sm); }
+.wfc-row { display: flex; align-items: center; gap: var(--hf-s-xs); }
 .wfc-card {
   position: relative;
   display: inline-flex;
@@ -57,8 +57,8 @@ onBeforeUnmount(() => {
   justify-content: center;
   min-width: 42px;
   height: 46px;
-  padding: 0 6px;
-  border-radius: 9px;
+  padding: 0 var(--hf-s-xs);
+  border-radius: var(--hf-r-sm);
   background: linear-gradient(180deg, #2a3348, #1b2233);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 4px 10px rgba(0, 0, 0, 0.35);
   overflow: hidden;
@@ -74,7 +74,7 @@ onBeforeUnmount(() => {
   background: rgba(0, 0, 0, 0.45);
 }
 .wfc-num {
-  font-size: 26px;
+  font-size: var(--hf-f-2xl);
   font-weight: 700;
   color: #eef2fb;
   font-variant-numeric: tabular-nums;
@@ -82,8 +82,8 @@ onBeforeUnmount(() => {
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
 }
 .wfc-card-sm { min-width: 34px; }
-.wfc-card-sm .wfc-num { font-size: 20px; color: #b8c6e6; }
-.wfc-sep { font-size: 22px; font-weight: 700; color: rgba(180, 195, 225, 0.6); }
-.wfc-meridiem { margin-left: 4px; font-size: 11px; color: #8a94ad; }
-.wfc-date { font-size: 11px; color: #8a94ad; letter-spacing: 0.5px; }
+.wfc-card-sm .wfc-num { font-size: var(--hf-f-xl); color: #b8c6e6; }
+.wfc-sep { font-size: var(--hf-f-xl); font-weight: 700; color: rgba(180, 195, 225, 0.6); }
+.wfc-meridiem { margin-left: var(--hf-s-xs); font-size: var(--hf-f-xs); color: #8a94ad; }
+.wfc-date { font-size: var(--hf-f-xs); color: #8a94ad; letter-spacing: 0.5px; }
 </style>

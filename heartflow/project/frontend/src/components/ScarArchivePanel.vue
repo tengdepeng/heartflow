@@ -177,10 +177,10 @@ const lastActiveLabel = computed(() => {
 .scap-panel {
   display: flex;
   flex-direction: column;
-  gap: 18px;
-  padding: 18px 16px;
+  gap: var(--hf-s-lg);
+  padding: var(--hf-s-lg) var(--hf-s-lg);
   border: 1px solid rgba(196, 138, 106, 0.18);
-  border-radius: 14px;
+  border-radius: var(--hf-r-lg);
   background: linear-gradient(160deg, rgba(196, 138, 106, 0.08), rgba(232, 192, 96, 0.04));
 }
 
@@ -188,20 +188,20 @@ const lastActiveLabel = computed(() => {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 
 .scap-title {
-  font-size: 15px;
+  font-size: var(--hf-f-base);
   font-weight: 600;
   letter-spacing: 0.04em;
   color: #e8c060;
 }
 
 .scap-badge {
-  font-size: 12px;
-  padding: 3px 10px;
-  border-radius: 999px;
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
   background: rgba(232, 192, 96, 0.14);
   color: #e8c060;
   border: 1px solid rgba(232, 192, 96, 0.25);
@@ -218,12 +218,12 @@ const lastActiveLabel = computed(() => {
 .scap-block {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 
 .scap-block-title {
   margin: 0;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-weight: 600;
   letter-spacing: 0.05em;
   color: rgba(220, 208, 196, 0.9);
@@ -232,40 +232,40 @@ const lastActiveLabel = computed(() => {
 .scap-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .scap-cell {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2px;
-  padding: 10px 4px;
-  border-radius: 10px;
+  gap: var(--hf-s-xxs);
+  padding: var(--hf-s-sm) var(--hf-s-xs);
+  border-radius: var(--hf-r-md);
   background: rgba(196, 138, 106, 0.06);
   border: 1px solid rgba(196, 138, 106, 0.1);
 }
 
 .scap-cell b {
-  font-size: 16px;
+  font-size: var(--hf-f-md);
   font-weight: 700;
   color: #e8c060;
   line-height: 1.2;
 }
 
 .scap-cell--sm {
-  font-size: 12px !important;
+  font-size: var(--hf-f-xs) !important;
   color: #d4a574 !important;
 }
 
 .scap-cell span {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(220, 208, 196, 0.6);
 }
 
 .scap-health {
   display: flex;
-  gap: 16px;
+  gap: var(--hf-s-lg);
   align-items: center;
 }
 
@@ -275,41 +275,41 @@ const lastActiveLabel = computed(() => {
   align-items: center;
   justify-content: center;
   min-width: 84px;
-  padding: 14px 10px;
-  border-radius: 12px;
+  padding: var(--hf-s-md) var(--hf-s-sm);
+  border-radius: var(--hf-r-md);
   background: rgba(232, 192, 96, 0.1);
   border: 1px solid rgba(232, 192, 96, 0.22);
 }
 
 .scap-health-score b {
-  font-size: 30px;
+  font-size: var(--hf-f-3xl);
   font-weight: 700;
   color: #e8c060;
   line-height: 1.1;
 }
 
 .scap-health-score span {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(220, 208, 196, 0.72);
-  margin-top: 2px;
+  margin-top: var(--hf-s-xxs);
 }
 
 .scap-health-bars {
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .scap-health-row {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .scap-health-label {
   width: 56px;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(220, 208, 196, 0.7);
   flex-shrink: 0;
 }
@@ -317,7 +317,7 @@ const lastActiveLabel = computed(() => {
 .scap-health-bar {
   flex: 1;
   height: 6px;
-  border-radius: 999px;
+  border-radius: var(--hf-r-pill);
   background: rgba(196, 138, 106, 0.14);
   overflow: hidden;
 }
@@ -325,14 +325,14 @@ const lastActiveLabel = computed(() => {
 .scap-health-bar i {
   display: block;
   height: 100%;
-  border-radius: 999px;
+  border-radius: var(--hf-r-pill);
   background: linear-gradient(90deg, #c48a6a, #e8c060);
   transition: width 0.4s ease;
 }
 
 .scap-health-val {
   width: 28px;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: #d4a574;
   text-align: right;
   flex-shrink: 0;
@@ -344,21 +344,21 @@ const lastActiveLabel = computed(() => {
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 /* 分布条（类型 / 部位） */
 .scap-dist {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 
 .scap-dist-row {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 12px;
+  gap: var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
   color: rgba(220, 208, 196, 0.72);
 }
 
@@ -380,7 +380,7 @@ const lastActiveLabel = computed(() => {
 .scap-dist-bar {
   flex: 1;
   height: 5px;
-  border-radius: 999px;
+  border-radius: var(--hf-r-pill);
   background: rgba(196, 138, 106, 0.14);
   overflow: hidden;
 }
@@ -388,7 +388,7 @@ const lastActiveLabel = computed(() => {
 .scap-dist-bar i {
   display: block;
   height: 100%;
-  border-radius: 999px;
+  border-radius: var(--hf-r-pill);
   background: linear-gradient(90deg, #c48a6a, #e8c060);
   transition: width 0.4s ease;
 }
@@ -402,9 +402,9 @@ const lastActiveLabel = computed(() => {
 
 .scap-insight {
   display: flex;
-  gap: 8px;
+  gap: var(--hf-s-sm);
   align-items: flex-start;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   line-height: 1.7;
   color: rgba(220, 208, 196, 0.82);
 }
@@ -412,7 +412,7 @@ const lastActiveLabel = computed(() => {
 .scap-insight-mark {
   color: #e8c060;
   flex-shrink: 0;
-  margin-top: 2px;
+  margin-top: var(--hf-s-xxs);
 }
 
 @media (max-width: 480px) {

@@ -166,8 +166,8 @@ function pctOf(part: number, full: number): number {
   background: var(--bg-card, rgba(22, 19, 16, 0.72));
   border: 1px solid var(--border-light, rgba(212, 165, 116, 0.08));
   border-radius: var(--radius-lg, 16px);
-  padding: 18px 20px;
-  margin-bottom: 16px;
+  padding: var(--hf-s-lg) var(--hf-s-xl);
+  margin-bottom: var(--hf-s-lg);
   box-shadow: var(--shadow, 0 4px 24px rgba(0, 0, 0, 0.4));
 }
 
@@ -175,21 +175,21 @@ function pctOf(part: number, full: number): number {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 14px;
+  gap: var(--hf-s-md);
+  margin-bottom: var(--hf-s-md);
 }
 
 .pap-title {
   font-family: var(--font-serif, Georgia, 'Songti SC', serif);
-  font-size: 17px;
+  font-size: var(--hf-f-md);
   font-weight: 600;
   color: var(--text-primary, #e8e0d8);
 }
 
 .pap-badge {
-  font-size: 12px;
-  padding: 3px 10px;
-  border-radius: 999px;
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
   border: 1px solid transparent;
   white-space: nowrap;
 }
@@ -208,67 +208,67 @@ function pctOf(part: number, full: number): number {
 
 .pap-empty {
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   line-height: 1.7;
 }
 
 .pap-block {
-  margin-top: 16px;
-  padding-top: 14px;
+  margin-top: var(--hf-s-lg);
+  padding-top: var(--hf-s-md);
   border-top: 1px solid var(--border-light, rgba(212, 165, 116, 0.08));
 }
 
 .pap-block-title {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-weight: 600;
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
-  margin-bottom: 10px;
+  margin-bottom: var(--hf-s-sm);
 }
 
 .pap-hint {
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   line-height: 1.6;
-  margin-top: 8px;
+  margin-top: var(--hf-s-sm);
 }
 
 /* ---- 概览格 ---- */
 .pap-g8 {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .pap-g5 {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .pap-cell {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2px;
-  padding: 10px 4px;
-  border-radius: 10px;
+  gap: var(--hf-s-xxs);
+  padding: var(--hf-s-sm) var(--hf-s-xs);
+  border-radius: var(--hf-r-md);
   background: rgba(154, 143, 128, 0.08);
 }
 
 .pap-cell-num {
-  font-size: 19px;
+  font-size: var(--hf-f-lg);
   font-weight: 700;
   color: var(--text-primary, #e8e0d8);
 }
 
 .pap-cell-num small {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   font-weight: 400;
   opacity: 0.65;
-  margin-left: 2px;
+  margin-left: var(--hf-s-xxs);
 }
 
 .pap-cell-label {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
 }
 
@@ -276,19 +276,19 @@ function pctOf(part: number, full: number): number {
 .pap-rows {
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: var(--hf-s-sm);
 }
 
 .pap-row {
   display: grid;
   grid-template-columns: 22px 1fr 90px 46px;
   align-items: center;
-  gap: 8px;
-  font-size: 12px;
+  gap: var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
 }
 
 .pap-row-icon {
-  font-size: 14px;
+  font-size: var(--hf-icon-micro);
 }
 
 .pap-row-label {
@@ -298,20 +298,20 @@ function pctOf(part: number, full: number): number {
 
 .pap-row-bar {
   height: 6px;
-  border-radius: 3px;
+  border-radius: var(--hf-r-hair);
   background: rgba(154, 143, 128, 0.15);
   overflow: hidden;
 }
 
 .pap-row-fill {
   height: 100%;
-  border-radius: 3px;
+  border-radius: var(--hf-r-hair);
   background: linear-gradient(90deg, #8a9a7a, #f0c040);
 }
 
 .pap-row-num {
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   text-align: right;
 }
 
@@ -319,15 +319,15 @@ function pctOf(part: number, full: number): number {
 .pap-seed-stages {
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: var(--hf-s-sm);
 }
 
 .pap-seed-stage {
   display: grid;
   grid-template-columns: 12px 1fr auto;
   align-items: center;
-  gap: 8px;
-  font-size: 12px;
+  gap: var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
 }
 
 .pap-seed-dot {
@@ -342,34 +342,34 @@ function pctOf(part: number, full: number): number {
 
 .pap-seed-num {
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
 }
 
 .pap-seed-num small {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   opacity: 0.7;
 }
 
 .pap-moods {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 10px;
+  gap: var(--hf-s-xs);
+  margin-top: var(--hf-s-sm);
 }
 
 .pap-mood-chip {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-primary, #e8e0d8);
   background: rgba(138, 154, 122, 0.14);
   border: 1px solid rgba(138, 154, 122, 0.25);
-  border-radius: 999px;
-  padding: 3px 9px;
+  border-radius: var(--hf-r-pill);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
 }
 
 /* ---- 收藏健康 ---- */
 .pap-health {
   display: flex;
-  gap: 18px;
+  gap: var(--hf-s-lg);
   align-items: center;
 }
 
@@ -381,31 +381,31 @@ function pctOf(part: number, full: number): number {
 }
 
 .pap-health-num {
-  font-size: 34px;
+  font-size: var(--hf-f-4xl);
   font-weight: 700;
   color: #f0c040;
   line-height: 1;
 }
 
 .pap-health-label {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
-  margin-top: 4px;
+  margin-top: var(--hf-s-xs);
 }
 
 .pap-health-bars {
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: var(--hf-s-sm);
 }
 
 .pap-hbar {
   display: grid;
   grid-template-columns: 34px 1fr 36px;
   align-items: center;
-  gap: 8px;
-  font-size: 11px;
+  gap: var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
 }
 
 .pap-hbar-label {
@@ -414,14 +414,14 @@ function pctOf(part: number, full: number): number {
 
 .pap-hbar-track {
   height: 6px;
-  border-radius: 3px;
+  border-radius: var(--hf-r-hair);
   background: rgba(154, 143, 128, 0.15);
   overflow: hidden;
 }
 
 .pap-hbar-fill {
   height: 100%;
-  border-radius: 3px;
+  border-radius: var(--hf-r-hair);
   background: linear-gradient(90deg, #8a9a7a, #f0c040);
 }
 
@@ -443,17 +443,17 @@ function pctOf(part: number, full: number): number {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
   padding: 0;
-  margin: 16px 0 0;
+  margin: var(--hf-s-lg) 0 0;
   border-top: 1px solid var(--border-light, rgba(212, 165, 116, 0.08));
-  padding-top: 14px;
+  padding-top: var(--hf-s-md);
 }
 
 .pap-insight {
   display: flex;
-  gap: 8px;
-  font-size: 12px;
+  gap: var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
   line-height: 1.6;
 }
 
@@ -476,7 +476,7 @@ function pctOf(part: number, full: number): number {
   .pap-health {
     flex-direction: column;
     align-items: stretch;
-    gap: 10px;
+    gap: var(--hf-s-sm);
   }
 }
 </style>

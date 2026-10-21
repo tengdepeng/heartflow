@@ -105,8 +105,8 @@ function runCheck() {
 .cgr-panel {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  padding: 16px;
+  gap: var(--hf-s-md);
+  padding: var(--hf-s-lg);
   border: 1px solid var(--border-color);
   background: var(--bg-surface);
   color: var(--text-primary);
@@ -117,28 +117,28 @@ function runCheck() {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .cgr-head-text {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--hf-s-xxs);
 }
 .cgr-title {
   margin: 0;
-  font-size: 16px;
+  font-size: var(--hf-f-md);
   font-weight: 600;
   color: var(--text-primary);
 }
 .cgr-sub {
   margin: 0;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
 }
 .cgr-badge {
-  font-size: 12px;
-  padding: 2px 10px;
-  border-radius: 999px;
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
   background: var(--card-bg);
   color: var(--text-secondary);
   border: 1px solid var(--border-color);
@@ -156,16 +156,16 @@ function runCheck() {
 .cgr-body {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--hf-s-md);
 }
 .cgr-btn-primary {
   align-self: flex-start;
-  padding: 8px 16px;
+  padding: var(--hf-s-sm) var(--hf-s-lg);
   border: none;
   border-radius: calc(var(--radius-lg) * 0.6);
   background: var(--accent);
   color: #fff;
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   cursor: pointer;
 }
 .cgr-btn-primary:hover {
@@ -174,17 +174,17 @@ function runCheck() {
 .cgr-section {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 .cgr-section-title {
   margin: 0;
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-weight: 600;
   color: var(--text-primary);
 }
 .cgr-section-meta {
   margin: 0;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
 }
 .cgr-audit,
@@ -194,43 +194,43 @@ function runCheck() {
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--hf-s-xs);
   max-height: 180px;
   overflow: auto;
 }
 .cgr-empty {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
 }
 .cgr-audit-item,
 .cgr-conflict-item {
   display: flex;
-  gap: 8px;
+  gap: var(--hf-s-sm);
   align-items: baseline;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-primary);
 }
 .cgr-audit-type,
 .cgr-conflict-type {
   flex: none;
-  font-size: 11px;
-  padding: 1px 6px;
-  border-radius: 4px;
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xxs) var(--hf-s-xs);
+  border-radius: var(--hf-r-xs);
   background: var(--card-bg);
   color: var(--text-secondary);
 }
 .cgr-report {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 .cgr-score {
   display: flex;
   align-items: baseline;
-  gap: 4px;
+  gap: var(--hf-s-xs);
 }
 .cgr-score-num {
-  font-size: 32px;
+  font-size: var(--hf-f-4xl);
   font-weight: 700;
   color: var(--accent);
 }
@@ -241,13 +241,13 @@ function runCheck() {
   color: #d64545;
 }
 .cgr-score-unit {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   color: var(--text-secondary);
 }
 .cgr-meta {
   display: flex;
-  gap: 12px;
-  font-size: 12px;
+  gap: var(--hf-s-md);
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
 }
 .cgr-list {
@@ -256,24 +256,24 @@ function runCheck() {
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 .cgr-ok {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: var(--accent);
 }
 .cgr-violation {
   display: flex;
-  gap: 8px;
+  gap: var(--hf-s-sm);
   align-items: flex-start;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: var(--text-primary);
 }
 .cgr-sev {
   flex: none;
-  font-size: 11px;
-  padding: 1px 6px;
-  border-radius: 4px;
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xxs) var(--hf-s-xs);
+  border-radius: var(--hf-r-xs);
   background: var(--card-bg);
   color: var(--text-secondary);
 }
@@ -285,7 +285,7 @@ function runCheck() {
 }
 .cgr-hint {
   margin: 0;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   line-height: 1.6;
   color: var(--text-secondary);
 }

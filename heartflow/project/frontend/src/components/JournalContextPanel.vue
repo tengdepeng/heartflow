@@ -71,25 +71,25 @@ function apply(card: SuggestionCard): void {
 .jcp {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding: 12px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-md);
   border: 1px solid rgba(138, 154, 122, 0.2);
-  border-radius: 12px;
+  border-radius: var(--hf-r-md);
   background: linear-gradient(160deg, rgba(138, 154, 122, 0.08), rgba(255, 255, 255, 0.015));
 }
 .jcp-head {
   display: flex;
   align-items: baseline;
-  gap: 8px;
+  gap: var(--hf-s-sm);
   flex-wrap: wrap;
 }
 .jcp-title {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-weight: 600;
   color: var(--text-primary, #e8e0d8);
 }
 .jcp-sub {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
 }
 
@@ -97,21 +97,21 @@ function apply(card: SuggestionCard): void {
 .jcp-meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 .jcp-chip {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 4px 9px;
-  border-radius: 999px;
-  font-size: 11px;
+  gap: var(--hf-s-xs);
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
+  font-size: var(--hf-f-xs);
   border: 1px solid rgba(255, 255, 255, 0.08);
   background: rgba(255, 255, 255, 0.03);
   color: var(--text-primary, #e8e0d8);
 }
 .jcp-chip-icon {
-  font-size: 12px;
+  font-size: var(--hf-icon-micro);
   line-height: 1;
 }
 .jcp-chip-label {
@@ -134,7 +134,7 @@ function apply(card: SuggestionCard): void {
 .jcp-chip--memory .jcp-chip-value { color: #9080b8; }
 .jcp-meta-empty {
   margin: 0;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary, rgba(232, 224, 216, 0.45));
 }
 
@@ -142,14 +142,14 @@ function apply(card: SuggestionCard): void {
 .jcp-cards {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .jcp-card {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 10px;
-  border-radius: 10px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-sm);
+  border-radius: var(--hf-r-md);
   border: 1px solid var(--border-color, rgba(255, 255, 255, 0.08));
   background: rgba(255, 255, 255, 0.025);
   color: var(--text-primary, #e8e0d8);
@@ -171,26 +171,26 @@ function apply(card: SuggestionCard): void {
   border-color: rgba(255, 255, 255, 0.1);
 }
 .jcp-card-icon {
-  font-size: 20px;
+  font-size: var(--hf-icon-md);
   line-height: 1;
   flex-shrink: 0;
 }
 .jcp-card-body {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--hf-s-xxs);
   min-width: 0;
   flex: 1;
 }
 .jcp-card-title {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-weight: 600;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 .jcp-card-hint {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
   white-space: nowrap;
   overflow: hidden;
@@ -198,11 +198,11 @@ function apply(card: SuggestionCard): void {
 }
 .jcp-card-cta {
   flex-shrink: 0;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   font-weight: 600;
   color: #f0c040;
-  padding: 3px 8px;
-  border-radius: 999px;
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
   background: rgba(240, 192, 64, 0.1);
 }
 </style>

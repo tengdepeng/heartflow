@@ -407,48 +407,48 @@ onMounted(async () => {
 
 .trad-block {
   max-width: 880px;
-  margin: 0 auto 36px;
+  margin: 0 auto var(--hf-s-3xl);
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: var(--hf-s-lg);
 }
 
 .trad-head {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 
 .trad-title {
   margin: 0;
-  font-size: 22px;
+  font-size: var(--hf-f-xl);
   font-weight: 600;
   letter-spacing: 0.04em;
 }
 
 .trad-title--sm {
-  font-size: 18px;
+  font-size: var(--hf-f-lg);
 }
 
 .trad-sub {
   margin: 0;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   opacity: 0.62;
 }
 
 .trad-stats {
   display: flex;
-  gap: 18px;
+  gap: var(--hf-s-lg);
   flex-wrap: wrap;
 }
 
 .trad-stat {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   opacity: 0.78;
 }
 
 .trad-stat b {
-  font-size: 16px;
+  font-size: var(--hf-f-md);
   font-weight: 600;
   opacity: 1;
 }
@@ -459,7 +459,7 @@ onMounted(async () => {
 
 .trad-toolbar {
   display: flex;
-  gap: 10px;
+  gap: var(--hf-s-sm);
   align-items: center;
 }
 
@@ -470,10 +470,10 @@ onMounted(async () => {
 .trad-input {
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.10);
-  border-radius: 10px;
-  padding: 9px 12px;
+  border-radius: var(--hf-r-md);
+  padding: var(--hf-s-sm) var(--hf-s-md);
   color: var(--text-primary, #e8e0d8);
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   outline: none;
   width: 100%;
   box-sizing: border-box;
@@ -492,10 +492,10 @@ onMounted(async () => {
 .trad-btn {
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 10px;
-  padding: 8px 14px;
+  border-radius: var(--hf-r-md);
+  padding: var(--hf-s-sm) var(--hf-s-md);
   color: var(--text-primary, #e8e0d8);
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   cursor: pointer;
   transition: background 0.15s ease, border-color 0.15s ease;
   white-space: nowrap;
@@ -516,8 +516,8 @@ onMounted(async () => {
 }
 
 .trad-btn--sm {
-  padding: 5px 10px;
-  font-size: 12px;
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
 }
 
 .trad-btn--danger {
@@ -532,9 +532,9 @@ onMounted(async () => {
 .trad-form {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  padding: 16px;
-  border-radius: 14px;
+  gap: var(--hf-s-md);
+  padding: var(--hf-s-lg);
+  border-radius: var(--hf-r-lg);
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.08);
 }
@@ -542,26 +542,26 @@ onMounted(async () => {
 .trad-form-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 12px;
+  gap: var(--hf-s-md);
 }
 
 .trad-field {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  font-size: 12px;
+  gap: var(--hf-s-xs);
+  font-size: var(--hf-f-xs);
   opacity: 0.82;
 }
 
 .trad-field--inline {
   flex-direction: row;
   align-items: center;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .trad-form-actions {
   display: flex;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 
 .trad-list {
@@ -570,36 +570,36 @@ onMounted(async () => {
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--hf-s-md);
 }
 
 .trad-card {
-  padding: 16px 18px;
-  border-radius: 14px;
+  padding: var(--hf-s-lg) var(--hf-s-lg);
+  border-radius: var(--hf-r-lg);
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.08);
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .trad-card-head {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--hf-s-sm);
   flex-wrap: wrap;
 }
 
 .trad-card-title {
   margin: 0;
-  font-size: 16px;
+  font-size: var(--hf-f-md);
   font-weight: 600;
 }
 
 .trad-badge {
-  font-size: 11px;
-  padding: 2px 9px;
-  border-radius: 999px;
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
   background: rgba(196, 160, 96, 0.16);
   border: 1px solid rgba(196, 160, 96, 0.4);
   color: #e8d8b8;
@@ -613,13 +613,13 @@ onMounted(async () => {
 
 .trad-card-meta {
   margin: 0;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   opacity: 0.6;
 }
 
 .trad-card-desc {
   margin: 0;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   line-height: 1.6;
   opacity: 0.85;
 }
@@ -627,19 +627,19 @@ onMounted(async () => {
 .trad-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 
 .trad-tag {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   opacity: 0.7;
 }
 
 .trad-card-actions {
   display: flex;
-  gap: 8px;
+  gap: var(--hf-s-sm);
   flex-wrap: wrap;
-  margin-top: 2px;
+  margin-top: var(--hf-s-xxs);
 }
 
 .trad-mirror-add {

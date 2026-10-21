@@ -238,29 +238,29 @@ function pct(v: number): string {
 .nhap {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  margin: 12px 0;
+  gap: var(--hf-s-md);
+  margin: var(--hf-s-md) 0;
 }
 
 /* 空态 */
 .nhap-empty {
   border: 1px dashed #e0d6c2;
-  border-radius: 14px;
-  padding: 26px 20px;
+  border-radius: var(--hf-r-lg);
+  padding: var(--hf-s-2xl) var(--hf-s-xl);
   text-align: center;
   background: #fdfbf5;
 }
 .nhap-empty-icon {
-  font-size: 30px;
+  font-size: var(--hf-icon-xl);
 }
 .nhap-empty-title {
-  margin: 8px 0 4px;
+  margin: var(--hf-s-sm) 0 var(--hf-s-xs);
   font-weight: 700;
   color: #6b6353;
 }
 .nhap-empty-desc {
   margin: 0;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: #8a8170;
   line-height: 1.7;
 }
@@ -269,13 +269,13 @@ function pct(v: number): string {
 .nhap-head {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 .nhap-badge {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-weight: 700;
-  padding: 3px 12px;
-  border-radius: 10px;
+  padding: var(--hf-s-xxs) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
 }
 .nhap-badge-excellent { background: #4c8a5a; color: #fff; }
 .nhap-badge-good { background: #8a9a7a; color: #fff; }
@@ -288,7 +288,7 @@ function pct(v: number): string {
   color: #4a4234;
 }
 .nhap-head-sub {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: #8a8170;
 }
 
@@ -297,11 +297,11 @@ function pct(v: number): string {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px 16px;
+  gap: var(--hf-s-sm) var(--hf-s-lg);
   background: linear-gradient(135deg, #fdf6e3, #f7efd8);
   border: 1px solid #eadfbe;
-  border-radius: 14px;
-  padding: 14px 16px;
+  border-radius: var(--hf-r-lg);
+  padding: var(--hf-s-md) var(--hf-s-lg);
 }
 .nhap-health-label {
   width: 100%;
@@ -314,12 +314,12 @@ function pct(v: number): string {
   min-width: 76px;
 }
 .nhap-health-num {
-  font-size: 34px;
+  font-size: var(--hf-f-4xl);
   font-weight: 800;
   color: #c49a3a;
 }
 .nhap-health-unit {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: #8a8170;
 }
 .nhap-health-right {
@@ -328,7 +328,7 @@ function pct(v: number): string {
 .nhap-grade-bar {
   display: flex;
   height: 10px;
-  border-radius: 5px;
+  border-radius: var(--hf-r-xs);
   overflow: hidden;
   background: #eadfbe;
 }
@@ -341,15 +341,15 @@ function pct(v: number): string {
 .nhap-grade-legend {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 8px;
-  font-size: 11px;
+  gap: var(--hf-s-sm);
+  margin-top: var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
   color: #6b6353;
 }
 .nhap-grade-item {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: var(--hf-s-xs);
 }
 .nhap-grade-dot {
   width: 8px;
@@ -363,8 +363,8 @@ function pct(v: number): string {
 .dot-poor { background: #e08a4a; }
 .dot-critical { background: #c46a5a; }
 .nhap-attention {
-  margin: 8px 0 0;
-  font-size: 12px;
+  margin: var(--hf-s-sm) 0 0;
+  font-size: var(--hf-f-xs);
   color: #c46a5a;
 }
 
@@ -372,11 +372,11 @@ function pct(v: number): string {
 .nhap-block {
   background: #fffdf7;
   border: 1px solid #e6ddca;
-  border-radius: 14px;
-  padding: 12px 14px;
+  border-radius: var(--hf-r-lg);
+  padding: var(--hf-s-md) var(--hf-s-md);
 }
 .nhap-block-label {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   font-weight: 700;
   color: #8a8170;
   letter-spacing: 0.5px;
@@ -386,8 +386,8 @@ function pct(v: number): string {
 .nhap-stats {
   display: grid;
   grid-template-columns: repeat(6, 1fr);
-  gap: 8px;
-  margin-top: 10px;
+  gap: var(--hf-s-sm);
+  margin-top: var(--hf-s-sm);
 }
 .nhap-stats-3 { grid-template-columns: repeat(3, 1fr); }
 .nhap-stats-4 { grid-template-columns: repeat(4, 1fr); }
@@ -396,18 +396,18 @@ function pct(v: number): string {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2px;
-  padding: 8px 4px;
-  border-radius: 10px;
+  gap: var(--hf-s-xxs);
+  padding: var(--hf-s-sm) var(--hf-s-xs);
+  border-radius: var(--hf-r-md);
   background: #f7f4ec;
 }
 .nhap-stat-num {
-  font-size: 18px;
+  font-size: var(--hf-f-lg);
   font-weight: 800;
   color: #4a4234;
 }
 .nhap-stat-label {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: #8a8170;
 }
 
@@ -415,14 +415,14 @@ function pct(v: number): string {
 .nhap-dist {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  margin-top: 10px;
+  gap: var(--hf-s-xs);
+  margin-top: var(--hf-s-sm);
 }
 .nhap-dist-row {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 11px;
+  gap: var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
 }
 .nhap-dist-label {
   width: 64px;
@@ -432,13 +432,13 @@ function pct(v: number): string {
   flex: 1;
   height: 8px;
   background: #f0e9da;
-  border-radius: 4px;
+  border-radius: var(--hf-r-xs);
   overflow: hidden;
 }
 .nhap-dist-fill {
   height: 100%;
   background: linear-gradient(90deg, #f0c040, #c49a3a);
-  border-radius: 4px;
+  border-radius: var(--hf-r-xs);
 }
 .nhap-dist-count {
   width: 24px;
@@ -450,18 +450,18 @@ function pct(v: number): string {
 .nhap-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 10px;
+  gap: var(--hf-s-xs);
+  margin-top: var(--hf-s-sm);
 }
 .nhap-tag {
-  font-size: 11px;
-  padding: 3px 10px;
-  border-radius: 10px;
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-md);
   background: #f1ece1;
   color: #6b6353;
 }
 .nhap-tag small {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: #a09888;
 }
 
@@ -469,16 +469,16 @@ function pct(v: number): string {
 .nhap-attention-list {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  margin-top: 10px;
+  gap: var(--hf-s-xs);
+  margin-top: var(--hf-s-sm);
 }
 .nhap-attention-item {
   display: flex;
   align-items: center;
-  gap: 10px;
-  font-size: 12px;
-  padding: 6px 10px;
-  border-radius: 10px;
+  gap: var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  border-radius: var(--hf-r-md);
   background: #f7f4ec;
 }
 .nhap-attention-title {

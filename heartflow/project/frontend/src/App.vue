@@ -309,6 +309,7 @@ import type { CommandItem } from './modules/command-palette/types'
 import { useAppearance } from './modules/customization/useAppearance'
 import { useChromeAutoHide } from './modules/customization/useChromeAutoHide'
 import { useRoomStyle } from './modules/customization/useRoomStyle'
+import { initDesignTokens, roomTokenVars } from './composables/useDesignTokens'
 import { applyRoomShellAppearance } from './modules/customization/useRoomShellAppearance'
 import { prefetchRooms } from './modules/perf/routePrefetch'
 import { applyBrandIconToWindow } from './modules/customization/applyWindowIcon'
@@ -1171,6 +1172,9 @@ onMounted(() => {
   // 超级自定义 · 统一房间壳层外观初始化（内容内边距写入 :root，全局即时生效）
   applyRoomShellAppearance()
 
+  // 超级自定义 · 设计令牌初始化（统一刻度写入 :root；分组/房间层由 mainStyleVars 作用域注入）
+  initDesignTokens()
+
   // 桌面小组件快照同步：从组件挂载提升为全局启动，
   // 保证离开首页 / 未打开管理页时，安卓原生 widget 与 Tauri 浮窗仍实时刷新。
   // （startWidgetSnapshotSync 有模块级 started 守卫，幂等只启一次）
@@ -1253,11 +1257,15 @@ onUnmounted(() => {
 // 覆盖仅作用于内容容器 .main-content（不污染侧栏/壳层），随路由切换自动应用。
 const roomStyle = useRoomStyle()
 const roomStyleVars = computed(() => roomStyle.roomStyleVars(currentRoomId.value))
+// 设计令牌 · 分组/房间层：合并后的有效刻度注入内容容器（仅当前房间生效，
+// 不污染侧栏/壳层；全局层已由 initDesignTokens 写入 :root）。
+const designTokenVars = computed(() => roomTokenVars(currentRoomId.value))
 // 殿堂「切换动画时长」设置：经 CSS 变量注入页面过渡，使滑块真正生效
 // （animations.css 的 .page-fade-* / .light-gate-* 读取该变量）。
 const pageTransitionDuration = computed(() => `${configStore.config.transitionDuration}ms`)
 const mainStyleVars = computed<Record<string, string>>(() => ({
   ...roomStyleVars.value,
+  ...designTokenVars.value,
   '--hf-page-td': pageTransitionDuration.value,
 }))
 const effectiveBackground = computed<BackgroundMediaConfig>(() => {

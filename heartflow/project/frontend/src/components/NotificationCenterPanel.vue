@@ -216,38 +216,38 @@ function handleMaxNotifications(e: Event): void {
 .ncp {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  padding: 14px;
+  gap: var(--hf-s-md);
+  padding: var(--hf-s-md);
   border: 1px solid var(--border-color, rgba(255, 255, 255, 0.08));
-  border-radius: 12px;
+  border-radius: var(--hf-r-md);
   background: var(--bg-panel, #1a1612);
 }
 .ncp-head {
   display: flex;
   align-items: baseline;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .ncp-title {
-  font-size: 15px;
+  font-size: var(--hf-f-base);
   font-weight: 600;
   color: var(--text-primary, #e8e0d8);
 }
 .ncp-sub {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
 }
 .ncp-tabs {
   display: flex;
-  gap: 6px;
+  gap: var(--hf-s-xs);
   flex-wrap: wrap;
 }
 .ncp-tab {
-  padding: 5px 12px;
+  padding: var(--hf-s-xs) var(--hf-s-md);
   border: 1px solid var(--border-color, rgba(255, 255, 255, 0.08));
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   background: transparent;
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   cursor: pointer;
 }
 .ncp-tab.on {
@@ -258,12 +258,12 @@ function handleMaxNotifications(e: Event): void {
 .ncp-list {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .ncp-item,
 .ncp-rule {
-  padding: 12px 14px;
-  border-radius: 10px;
+  padding: var(--hf-s-md) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid var(--border-color, rgba(255, 255, 255, 0.06));
 }
@@ -271,11 +271,11 @@ function handleMaxNotifications(e: Event): void {
 .ncp-rule-head {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 .ncp-item-icon,
 .ncp-rule-icon {
-  font-size: 20px;
+  font-size: var(--hf-icon-md);
   flex-shrink: 0;
 }
 .ncp-item-info,
@@ -286,21 +286,21 @@ function handleMaxNotifications(e: Event): void {
 .ncp-item-title,
 .ncp-rule-name {
   display: block;
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-weight: 500;
   color: var(--text-primary, #e8e0d8);
 }
 .ncp-item-meta,
 .ncp-rule-meta {
   display: block;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
-  margin-top: 2px;
+  margin-top: var(--hf-s-xxs);
 }
 .ncp-item-priority {
-  font-size: 10px;
-  padding: 1px 8px;
-  border-radius: 6px;
+  font-size: var(--hf-f-micro);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-xs);
   flex-shrink: 0;
 }
 .prio-urgent {
@@ -316,30 +316,30 @@ function handleMaxNotifications(e: Event): void {
   color: #8a9a7a;
 }
 .ncp-item-msg {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
   line-height: 1.5;
-  margin: 8px 0;
+  margin: var(--hf-s-sm) 0;
 }
 .ncp-item-actions {
   display: flex;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .ncp-btn--small {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   
-  padding: 4px 12px;
+  padding: var(--hf-s-xs) var(--hf-s-md);
   border: 1px solid var(--border-color, rgba(255, 255, 255, 0.12));
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   background: transparent;
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   cursor: pointer;
   transition: all 0.2s;
 
-  min-height: 26px;
+  min-height: var(--hf-ctrl-mini);
 }
 .ncp-btn--small:hover {
   border-color: rgba(240, 192, 64, 0.4);
@@ -350,21 +350,21 @@ function handleMaxNotifications(e: Event): void {
   justify-content: flex-end;
 }
 .ncp-btn {
-  padding: 6px 16px;
+  padding: var(--hf-s-xs) var(--hf-s-lg);
   border: 1px solid #f0c040;
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   background: rgba(240, 192, 64, 0.08);
   color: #f0c040;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   cursor: pointer;
 }
 .ncp-toggle {
-  padding: 3px 10px;
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
   border: 1px solid var(--border-color, rgba(255, 255, 255, 0.12));
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   background: transparent;
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   cursor: pointer;
   flex-shrink: 0;
 }
@@ -376,18 +376,18 @@ function handleMaxNotifications(e: Event): void {
 .ncp-prefs {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .ncp-pref-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding: 10px 14px;
-  border-radius: 10px;
+  gap: var(--hf-s-md);
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid var(--border-color, rgba(255, 255, 255, 0.06));
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: var(--text-primary, #e8e0d8);
   cursor: pointer;
 }
@@ -398,57 +398,57 @@ function handleMaxNotifications(e: Event): void {
 }
 .ncp-pref-row input[type='time'],
 .ncp-pref-row input[type='number'] {
-  padding: 4px 8px;
+  padding: var(--hf-s-xs) var(--hf-s-sm);
   border: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   background: rgba(255, 255, 255, 0.04);
   color: var(--text-primary, #e8e0d8);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
 }
 .ncp-quiet-note {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: #f0c040;
   text-align: center;
 }
 .ncp-stats {
   display: flex;
-  gap: 10px;
+  gap: var(--hf-s-sm);
   flex-wrap: wrap;
 }
 .ncp-stat {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2px;
-  padding: 8px 16px;
-  border-radius: 8px;
+  gap: var(--hf-s-xxs);
+  padding: var(--hf-s-sm) var(--hf-s-lg);
+  border-radius: var(--hf-r-sm);
   background: rgba(240, 192, 64, 0.05);
   border: 1px solid rgba(240, 192, 64, 0.12);
   min-width: 72px;
 }
 .ncp-stat-value {
-  font-size: 18px;
+  font-size: var(--hf-f-lg);
   font-weight: 600;
   color: #f0c040;
 }
 .ncp-stat-label {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
 }
 .ncp-block {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 .ncp-block-label {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
 }
 .ncp-row {
   display: flex;
   align-items: center;
-  gap: 10px;
-  font-size: 12px;
+  gap: var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
 }
 .ncp-row-label {
   width: 40px;
@@ -458,13 +458,13 @@ function handleMaxNotifications(e: Event): void {
 .ncp-row-bar {
   flex: 1;
   height: 8px;
-  border-radius: 4px;
+  border-radius: var(--hf-r-xs);
   background: rgba(255, 255, 255, 0.05);
   overflow: hidden;
 }
 .ncp-row-fill {
   height: 100%;
-  border-radius: 4px;
+  border-radius: var(--hf-r-xs);
 }
 .ncp-row-count {
   width: 28px;
@@ -473,9 +473,9 @@ function handleMaxNotifications(e: Event): void {
   flex-shrink: 0;
 }
 .ncp-empty {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
-  padding: 16px 0;
+  padding: var(--hf-s-lg) 0;
   text-align: center;
 }
 </style>

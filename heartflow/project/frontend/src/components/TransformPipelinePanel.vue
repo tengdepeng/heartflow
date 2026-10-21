@@ -346,76 +346,76 @@ const resultTableColumns: string[] = ['date', 'domain', 'duration', 'score']
 <style scoped>
 .tpp {
   max-width: 720px;
-  margin-top: 20px;
-  padding: 16px;
-  border-radius: 14px;
+  margin-top: var(--hf-s-xl);
+  padding: var(--hf-s-lg);
+  border-radius: var(--hf-r-lg);
   border: 1px solid var(--border, rgba(212, 165, 116, 0.18));
   background: rgba(26, 22, 18, 0.45);
 }
-.tpp-head { margin-bottom: 12px; }
-.tpp-title { font-size: 15px; font-weight: 600; color: var(--text-primary, #e8e0d8); margin: 0 0 4px; }
-.tpp-sub { margin: 0; font-size: 12px; color: var(--text-secondary, rgba(232, 224, 216, 0.55)); line-height: 1.6; }
+.tpp-head { margin-bottom: var(--hf-s-md); }
+.tpp-title { font-size: var(--hf-f-base); font-weight: 600; color: var(--text-primary, #e8e0d8); margin: 0 0 var(--hf-s-xs); }
+.tpp-sub { margin: 0; font-size: var(--hf-f-xs); color: var(--text-secondary, rgba(232, 224, 216, 0.55)); line-height: 1.6; }
 
-.tpp-stats { display: flex; gap: 16px; margin-bottom: 12px; font-size: 12px; color: var(--text-secondary, rgba(232, 224, 216, 0.55)); }
+.tpp-stats { display: flex; gap: var(--hf-s-lg); margin-bottom: var(--hf-s-md); font-size: var(--hf-f-xs); color: var(--text-secondary, rgba(232, 224, 216, 0.55)); }
 .tpp-stat b { color: var(--text-primary, #e8e0d8); }
 
-.tpp-add { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.tpp-add { display: flex; flex-wrap: wrap; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-sm); }
 .tpp-chip {
-  padding: 5px 12px; border-radius: 999px; border: 1px solid var(--border, rgba(212, 165, 116, 0.3));
-  background: rgba(212, 165, 116, 0.08); color: var(--text-primary, #e8e0d8); font-size: 12px; cursor: pointer;
+  padding: var(--hf-s-xs) var(--hf-s-md); border-radius: var(--hf-r-pill); border: 1px solid var(--border, rgba(212, 165, 116, 0.3));
+  background: rgba(212, 165, 116, 0.08); color: var(--text-primary, #e8e0d8); font-size: var(--hf-f-xs); cursor: pointer;
   transition: all 0.2s ease;
 }
 .tpp-chip:hover { background: rgba(212, 165, 116, 0.2); }
 .tpp-chip--raw { border-style: dashed; }
 
 .tpp-form {
-  display: flex; flex-wrap: wrap; gap: 10px; padding: 12px; margin-bottom: 10px;
-  border-radius: 10px; background: rgba(15, 12, 10, 0.6); font-size: 12px;
+  display: flex; flex-wrap: wrap; gap: var(--hf-s-sm); padding: var(--hf-s-md); margin-bottom: var(--hf-s-sm);
+  border-radius: var(--hf-r-md); background: rgba(15, 12, 10, 0.6); font-size: var(--hf-f-xs);
 }
-.tpp-form label { display: flex; flex-direction: column; gap: 4px; color: var(--text-secondary, rgba(232, 224, 216, 0.55)); }
+.tpp-form label { display: flex; flex-direction: column; gap: var(--hf-s-xs); color: var(--text-secondary, rgba(232, 224, 216, 0.55)); }
 .tpp-form-wide { flex: 1 1 100%; }
 .tpp-form select, .tpp-form input {
-  border-radius: 8px; border: 1px solid var(--border, rgba(212, 165, 116, 0.25));
-  background: rgba(15, 12, 10, 0.7); color: var(--text-primary, #e8e0d8); padding: 5px 8px; font-size: 12px;
+  border-radius: var(--hf-r-sm); border: 1px solid var(--border, rgba(212, 165, 116, 0.25));
+  background: rgba(15, 12, 10, 0.7); color: var(--text-primary, #e8e0d8); padding: var(--hf-s-xs) var(--hf-s-sm); font-size: var(--hf-f-xs);
 }
-.tpp-form-actions { display: flex; gap: 8px; align-items: flex-end; flex: 1 1 100%; }
+.tpp-form-actions { display: flex; gap: var(--hf-s-sm); align-items: flex-end; flex: 1 1 100%; }
 
-.tpp-steps { list-style: none; margin: 0 0 12px; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.tpp-steps { list-style: none; margin: 0 0 var(--hf-s-md); padding: 0; display: flex; flex-direction: column; gap: var(--hf-s-xs); }
 .tpp-step {
-  display: flex; align-items: center; gap: 8px; padding: 7px 10px;
-  border-radius: 10px; border: 1px solid var(--border, rgba(212, 165, 116, 0.2)); background: rgba(212, 165, 116, 0.05);
-  font-size: 12px;
+  display: flex; align-items: center; gap: var(--hf-s-sm); padding: var(--hf-s-sm) var(--hf-s-sm);
+  border-radius: var(--hf-r-md); border: 1px solid var(--border, rgba(212, 165, 116, 0.2)); background: rgba(212, 165, 116, 0.05);
+  font-size: var(--hf-f-xs);
 }
 .tpp-step.is-off { opacity: 0.5; }
 .tpp-step-idx {
   width: 20px; height: 20px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
-  background: rgba(212, 165, 116, 0.2); color: var(--text-primary, #e8e0d8); font-size: 11px; flex: none;
+  background: rgba(212, 165, 116, 0.2); color: var(--text-primary, #e8e0d8); font-size: var(--hf-f-xs); flex: none;
 }
 .tpp-step-op { font-weight: 600; color: var(--text-primary, #e8e0d8); flex: none; }
 .tpp-step-summary { flex: 1; color: var(--text-secondary, rgba(232, 224, 216, 0.55)); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.tpp-step-toggle { border: none; background: transparent; color: var(--accent, #d4a574); cursor: pointer; font-size: 12px; }
-.tpp-step-remove { border: none; background: transparent; color: #c46a5a; cursor: pointer; font-size: 15px; line-height: 1; }
+.tpp-step-toggle { border: none; background: transparent; color: var(--accent, #d4a574); cursor: pointer; font-size: var(--hf-f-xs); }
+.tpp-step-remove { border: none; background: transparent; color: #c46a5a; cursor: pointer; font-size: var(--hf-f-base); line-height: 1; }
 /* 三端细节 P2：移动端把过窄的步骤启用/移除钮抬到可点宽度（高度由全局 min-height:36 兜底） */
 @media (max-width: 639px) {
-  .tpp-step-toggle { min-width: 48px !important; padding: 0 6px; display: inline-flex; align-items: center; justify-content: center; }
+  .tpp-step-toggle { min-width: 48px !important; padding: 0 var(--hf-s-xs); display: inline-flex; align-items: center; justify-content: center; }
   .tpp-step-remove { min-width: 36px !important; display: inline-flex; align-items: center; justify-content: center; }
 }
 
-.tpp-run { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.tpp-run { display: flex; align-items: center; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-md); }
 .tpp-btn {
-  padding: 6px 16px; border-radius: 10px; border: 1px solid var(--border, rgba(212, 165, 116, 0.3));
-  background: rgba(212, 165, 116, 0.08); color: var(--text-primary, #e8e0d8); font-size: 12px; cursor: pointer;
+  padding: var(--hf-s-xs) var(--hf-s-lg); border-radius: var(--hf-r-md); border: 1px solid var(--border, rgba(212, 165, 116, 0.3));
+  background: rgba(212, 165, 116, 0.08); color: var(--text-primary, #e8e0d8); font-size: var(--hf-f-xs); cursor: pointer;
   transition: all 0.2s ease;
 }
 .tpp-btn--primary { background: rgba(212, 165, 116, 0.22); border-color: rgba(212, 165, 116, 0.55); }
 .tpp-btn:hover { background: rgba(212, 165, 116, 0.3); }
-.tpp-run-hint { font-size: 12px; color: var(--text-secondary, rgba(232, 224, 216, 0.55)); }
+.tpp-run-hint { font-size: var(--hf-f-xs); color: var(--text-secondary, rgba(232, 224, 216, 0.55)); }
 
-.tpp-result { border-radius: 10px; border: 1px solid var(--border, rgba(212, 165, 116, 0.15)); overflow: hidden; }
-.tpp-table { width: 100%; border-collapse: collapse; font-size: 12px; }
-.tpp-table th, .tpp-table td { padding: 6px 10px; text-align: left; border-bottom: 1px solid var(--border, rgba(212, 165, 116, 0.12)); }
+.tpp-result { border-radius: var(--hf-r-md); border: 1px solid var(--border, rgba(212, 165, 116, 0.15)); overflow: hidden; }
+.tpp-table { width: 100%; border-collapse: collapse; font-size: var(--hf-f-xs); }
+.tpp-table th, .tpp-table td { padding: var(--hf-s-xs) var(--hf-s-sm); text-align: left; border-bottom: 1px solid var(--border, rgba(212, 165, 116, 0.12)); }
 .tpp-table th { color: var(--text-secondary, rgba(232, 224, 216, 0.55)); font-weight: 500; background: rgba(212, 165, 116, 0.05); }
 .tpp-table td { color: var(--text-primary, #e8e0d8); }
-.tpp-more { padding: 6px 10px; font-size: 11px; color: var(--text-secondary, rgba(232, 224, 216, 0.55)); }
-.tpp-empty { margin: 8px 0 0; font-size: 12px; color: var(--text-secondary, rgba(232, 224, 216, 0.55)); }
+.tpp-more { padding: var(--hf-s-xs) var(--hf-s-sm); font-size: var(--hf-f-xs); color: var(--text-secondary, rgba(232, 224, 216, 0.55)); }
+.tpp-empty { margin: var(--hf-s-sm) 0 0; font-size: var(--hf-f-xs); color: var(--text-secondary, rgba(232, 224, 216, 0.55)); }
 </style>

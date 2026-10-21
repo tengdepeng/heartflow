@@ -265,38 +265,38 @@ function formatTime(ts: string): string {
 .sop {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding: 16px;
+  gap: var(--hf-s-md);
+  padding: var(--hf-s-lg);
   border: 1px solid var(--border, rgba(120, 140, 120, 0.25));
-  border-radius: 12px;
+  border-radius: var(--hf-r-md);
   background: var(--bg-surface, rgba(255, 255, 255, 0.03));
 }
 .sop-head {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--hf-s-xxs);
 }
 .sop-title {
-  font-size: 15px;
+  font-size: var(--hf-f-base);
   font-weight: 600;
   color: var(--text, #e8ece4);
 }
 .sop-sub {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-dim, rgba(232, 224, 216, 0.48));
 }
 .sop-tabs {
   display: flex;
-  gap: 6px;
+  gap: var(--hf-s-xs);
   flex-wrap: wrap;
 }
 .sop-tab {
-  padding: 5px 14px;
+  padding: var(--hf-s-xs) var(--hf-s-md);
   border: 1px solid rgba(120, 140, 120, 0.2);
-  border-radius: 999px;
+  border-radius: var(--hf-r-pill);
   background: transparent;
   color: var(--text-dim, rgba(232, 224, 216, 0.48));
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   cursor: pointer;
 }
 .sop-tab.on {
@@ -307,72 +307,72 @@ function formatTime(ts: string): string {
 .sop-stats {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .sop-stat {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2px;
-  padding: 8px 14px;
-  border-radius: 10px;
+  gap: var(--hf-s-xxs);
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.03);
   min-width: 64px;
 }
 .sop-stat-value {
-  font-size: 18px;
+  font-size: var(--hf-f-lg);
   font-weight: 600;
   color: var(--accent, #d4a574);
 }
 .sop-stat-label {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-dim, rgba(232, 224, 216, 0.48));
 }
 .sop-subtitle {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-weight: 600;
   color: var(--accent, #d4a574);
-  margin: 4px 0 0;
+  margin: var(--hf-s-xs) 0 0;
 }
 .sop-list {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 .sop-group {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  padding: 10px;
-  border-radius: 10px;
+  gap: var(--hf-s-xs);
+  padding: var(--hf-s-sm);
+  border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.03);
 }
 .sop-group-head {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .sop-group-icon {
-  font-size: 15px;
+  font-size: var(--hf-icon-micro);
 }
 .sop-group-label {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: var(--text, #e8ece4);
   flex: 1;
 }
 .sop-group-count {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-dim, rgba(232, 224, 216, 0.48));
 }
 .sop-group-spaces {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px;
+  gap: var(--hf-s-xs);
 }
 .sop-chip {
-  font-size: 11px;
-  padding: 2px 8px;
-  border-radius: 999px;
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
   background: rgba(255, 255, 255, 0.04);
   color: var(--text-dim, rgba(232, 224, 216, 0.48));
 }
@@ -386,26 +386,26 @@ function formatTime(ts: string): string {
 }
 .sop-actions {
   display: flex;
-  gap: 8px;
+  gap: var(--hf-s-sm);
   flex-wrap: wrap;
   align-items: center;
 }
 .sop-select {
-  padding: 6px 8px;
+  padding: var(--hf-s-xs) var(--hf-s-sm);
   border: 1px solid rgba(120, 140, 120, 0.25);
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   background: rgba(0, 0, 0, 0.2);
   color: var(--text, #e8ece4);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   max-width: 200px;
 }
 .sop-btn {
-  padding: 6px 14px;
+  padding: var(--hf-s-xs) var(--hf-s-md);
   border: 1px solid rgba(138, 154, 122, 0.35);
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   background: rgba(138, 154, 122, 0.1);
   color: var(--text, #e8ece4);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   cursor: pointer;
 }
 .sop-btn:disabled {
@@ -413,16 +413,16 @@ function formatTime(ts: string): string {
   cursor: not-allowed;
 }
 .sop-btn--small {
-  padding: 3px 10px;
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
   border: 1px solid rgba(120, 140, 120, 0.25);
-  border-radius: 6px;
+  border-radius: var(--hf-r-xs);
   background: transparent;
   color: var(--text-dim, rgba(232, 224, 216, 0.48));
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   cursor: pointer;
 }
 .sop-note {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-dim, rgba(232, 224, 216, 0.48));
   margin: 0;
 }
@@ -432,11 +432,11 @@ function formatTime(ts: string): string {
 .sop-transition {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 8px 10px;
-  border-radius: 8px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-sm) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
   background: rgba(255, 255, 255, 0.03);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
 }
 .sop-transition.fail {
   background: rgba(196, 106, 90, 0.08);
@@ -447,46 +447,46 @@ function formatTime(ts: string): string {
 }
 .sop-transition-meta {
   color: var(--text-dim, rgba(232, 224, 216, 0.48));
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
 }
 .sop-transition-error {
   color: #c46a5a;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
 }
 .sop-order {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 .sop-order-step {
-  font-size: 11px;
-  padding: 3px 10px;
-  border-radius: 999px;
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
   background: rgba(138, 154, 122, 0.12);
   color: var(--text-dim, rgba(232, 224, 216, 0.48));
 }
 .sop-dep {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  padding: 10px;
-  border-radius: 10px;
+  gap: var(--hf-s-xs);
+  padding: var(--hf-s-sm);
+  border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.03);
 }
 .sop-dep-head {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .sop-dep-name {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: var(--text, #e8ece4);
   flex: 1;
 }
 .sop-dep-status {
-  font-size: 11px;
-  padding: 2px 8px;
-  border-radius: 999px;
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
   background: rgba(255, 255, 255, 0.05);
   color: var(--text-dim, rgba(232, 224, 216, 0.48));
 }
@@ -501,12 +501,12 @@ function formatTime(ts: string): string {
 .sop-dep-meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 12px;
-  font-size: 11px;
+  gap: var(--hf-s-xs) var(--hf-s-md);
+  font-size: var(--hf-f-xs);
   color: var(--text-dim, rgba(232, 224, 216, 0.48));
 }
 .sop-dep-chain {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-dim, rgba(232, 224, 216, 0.48));
 }
 .sop-dep-chain-label {
@@ -514,11 +514,11 @@ function formatTime(ts: string): string {
 }
 .sop-dep-actions {
   display: flex;
-  gap: 6px;
+  gap: var(--hf-s-xs);
   flex-wrap: wrap;
 }
 .sop-dep-result {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   margin: 0;
   color: #c46a5a;
 }
@@ -528,11 +528,11 @@ function formatTime(ts: string): string {
 .sop-snapshot {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 8px 10px;
-  border-radius: 8px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-sm) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
   background: rgba(255, 255, 255, 0.03);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
 }
 .sop-snapshot-time {
   color: var(--text, #e8ece4);
@@ -540,14 +540,14 @@ function formatTime(ts: string): string {
 }
 .sop-snapshot-count {
   color: var(--text-dim, rgba(232, 224, 216, 0.48));
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
 }
 .sop-snapshot-active {
   color: var(--accent, #d4a574);
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
 }
 .sop-empty {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-dim, rgba(232, 224, 216, 0.48));
   margin: 0;
 }

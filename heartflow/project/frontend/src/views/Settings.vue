@@ -121,7 +121,7 @@
         </button>
       </div>
 
-      <div class="slider-group" v-if="currentBackground.type === 'video'" style="margin-top: 14px">
+      <div class="slider-group" v-if="currentBackground.type === 'video'" style="margin-top: var(--hf-s-md)">
         <label class="slider-label">
           <span>视频播放速度</span>
           <span class="slider-value">{{ bgVideoRate }}×</span>
@@ -619,7 +619,7 @@
           </button>
         </div>
 
-        <div class="slider-group" style="margin-top: 16px">
+        <div class="slider-group" style="margin-top: var(--hf-s-lg)">
           <label class="slider-label">
             <span>空闲隐藏时长</span>
             <span class="slider-value">{{ (autoHideDelay / 1000).toFixed(1) }}s</span>
@@ -680,13 +680,13 @@
           </button>
         </div>
 
-        <div class="toggle-row" style="margin-top: 14px">
+        <div class="toggle-row" style="margin-top: var(--hf-s-md)">
           <div class="toggle-info">
             <span class="toggle-label">收起形态</span>
             <span class="toggle-desc">≡ 收起时的形态：默认完全隐藏；可选图标栏常驻（悬停浮标 / 悬停展开 / 始终文字）或三态循环。仅桌面端生效</span>
           </div>
         </div>
-        <div class="seg" style="margin-top: 10px; flex-wrap: wrap">
+        <div class="seg" style="margin-top: var(--hf-s-sm); flex-wrap: wrap">
           <button
             v-for="m in sidebarCollapseModeOptions"
             :key="m.value"
@@ -696,7 +696,7 @@
           >{{ m.label }}</button>
         </div>
 
-        <div class="slider-group" v-if="sidebarBgMode === 'glass'" style="margin-top: 14px">
+        <div class="slider-group" v-if="sidebarBgMode === 'glass'" style="margin-top: var(--hf-s-md)">
           <label class="slider-label">
             <span>叠加倍率</span>
             <span class="slider-value">{{ sidebarGlass }}%</span>
@@ -1652,7 +1652,7 @@ const astrolabeSearchStyles = ASTROLABE_SEARCH_STYLES
   position: relative;
   max-width: 1000px;
   margin: 0 auto;
-  padding: 40px 24px 80px;
+  padding: var(--hf-s-4xl) var(--hf-s-2xl) 80px;
   background: transparent;
   min-height: 100%;
   overflow: visible;
@@ -1700,7 +1700,7 @@ const astrolabeSearchStyles = ASTROLABE_SEARCH_STYLES
 .settings-room-header {
   position: relative;
   z-index: 1;
-  margin-bottom: 40px;
+  margin-bottom: var(--hf-s-4xl);
   text-align: center;
 }
 .settings-room-header :deep(.rh-main) {
@@ -1717,8 +1717,8 @@ const astrolabeSearchStyles = ASTROLABE_SEARCH_STYLES
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
-  margin-bottom: 12px;
+  gap: var(--hf-s-md);
+  margin-bottom: var(--hf-s-md);
 }
 
 .ornament-line {
@@ -1732,7 +1732,7 @@ const astrolabeSearchStyles = ASTROLABE_SEARCH_STYLES
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   color: var(--text-muted-alt);
   opacity: 0.7;
   animation: ornamentSpin 8s linear infinite;
@@ -1744,25 +1744,25 @@ const astrolabeSearchStyles = ASTROLABE_SEARCH_STYLES
 }
 
 .settings-room-header :deep(.rh-kicker) {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   letter-spacing: 0.35em;
   text-transform: uppercase;
   color: rgba(138, 138, 138, 0.5);
-  margin: 0 0 10px;
+  margin: 0 0 var(--hf-s-sm);
   font-weight: 400;
 }
 
 .settings-room-header :deep(.rh-title) {
-  font-size: 22px;
+  font-size: var(--hf-f-xl);
   font-weight: 500;
   color: var(--text-primary, #e8e0d8);
   margin: 0;
 }
 
 .settings-room-header :deep(.rh-subtitle) {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: var(--text-muted, rgba(232, 224, 216, 0.44));
-  margin-top: 6px;
+  margin-top: var(--hf-s-xs);
 }
 
 /* =============================================
@@ -1771,10 +1771,10 @@ const astrolabeSearchStyles = ASTROLABE_SEARCH_STYLES
 .settings-section {
   position: relative;
   z-index: 1;
-  margin-bottom: 40px;
-  padding: 20px;
+  margin-bottom: var(--hf-s-4xl);
+  padding: var(--hf-s-xl);
   border: 1px solid rgba(138, 138, 138, 0.1);
-  border-radius: 20px;
+  border-radius: var(--hf-r-badge);
   background: rgba(255, 255, 255, 0.02);
   backdrop-filter: blur(2px);
   transition: border-color 0.3s, box-shadow 0.3s;
@@ -1786,23 +1786,23 @@ const astrolabeSearchStyles = ASTROLABE_SEARCH_STYLES
 }
 
 .section-title {
-  font-size: 16px;
+  font-size: var(--hf-f-md);
   font-weight: 500;
   color: var(--text-primary, #e8e0d8);
-  margin: 0 0 4px;
+  margin: 0 0 var(--hf-s-xs);
 }
 
 .section-desc {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-muted, rgba(232, 224, 216, 0.44));
-  margin: 0 0 16px;
+  margin: 0 0 var(--hf-s-lg);
   line-height: 1.6;
 }
 
 /* ---- 两栏布局：左栏分组导航 + 右栏内容（② 自适应）---- */
 .settings-layout {
   display: flex;
-  gap: 28px;
+  gap: var(--hf-s-2xl);
   align-items: flex-start;
 }
 .settings-nav {
@@ -1810,15 +1810,15 @@ const astrolabeSearchStyles = ASTROLABE_SEARCH_STYLES
   position: sticky;
   top: 24px;
   align-self: flex-start;
-  padding: 14px 12px;
+  padding: var(--hf-s-md) var(--hf-s-md);
   border: 1px solid rgba(138, 138, 138, 0.12);
-  border-radius: 16px;
+  border-radius: var(--hf-r-lg);
   background: rgba(255, 255, 255, 0.02);
 }
 .settings-nav__title {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-muted, rgba(232, 224, 216, 0.44));
-  margin: 0 0 10px;
+  margin: 0 0 var(--hf-s-sm);
   letter-spacing: 0.08em;
 }
 .settings-nav__list {
@@ -1827,12 +1827,12 @@ const astrolabeSearchStyles = ASTROLABE_SEARCH_STYLES
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--hf-s-xxs);
 }
 .settings-nav__item {
-  font-size: 13px;
-  padding: 8px 10px;
-  border-radius: 10px;
+  font-size: var(--hf-f-sm);
+  padding: var(--hf-s-sm) var(--hf-s-sm);
+  border-radius: var(--hf-r-md);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
   cursor: pointer;
   border: 1px solid transparent;
@@ -1854,14 +1854,14 @@ const astrolabeSearchStyles = ASTROLABE_SEARCH_STYLES
   position: sticky;
   top: 0;
   z-index: 5;
-  margin-bottom: 18px;
+  margin-bottom: var(--hf-s-lg);
 }
 .settings-filter__input {
   width: 100%;
   box-sizing: border-box;
-  padding: 11px 14px;
-  font-size: 13px;
-  border-radius: 12px;
+  padding: var(--hf-s-md) var(--hf-s-md);
+  font-size: var(--hf-f-sm);
+  border-radius: var(--hf-r-md);
   border: 1px solid rgba(138, 138, 138, 0.15);
   background: rgba(255, 255, 255, 0.04);
   color: var(--text-primary, #e8e0d8);
@@ -1882,27 +1882,27 @@ const astrolabeSearchStyles = ASTROLABE_SEARCH_STYLES
 
 /* ---- 侧栏分类体系（room-taxonomy） ---- */
 .tax-body {
-  padding: 14px 16px 18px;
+  padding: var(--hf-s-md) var(--hf-s-lg) var(--hf-s-lg);
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: var(--hf-s-md);
 }
 .tax-schemes {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .tax-groups {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .tax-group-row {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 2px;
-  border-radius: 10px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-xxs);
+  border-radius: var(--hf-r-md);
   cursor: default;
   transition: background var(--transition), box-shadow var(--transition), opacity var(--transition);
 }
@@ -1914,15 +1914,15 @@ const astrolabeSearchStyles = ASTROLABE_SEARCH_STYLES
   display: flex;
   align-items: center;
   justify-content: center;
-  margin: 0 1px 0 -2px;
+  margin: 0 var(--hf-s-xxs) 0 -2px;
   padding: 0;
   border: none;
   background: transparent;
   color: var(--text-secondary);
   opacity: 0.4;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   line-height: 1;
-  border-radius: 6px;
+  border-radius: var(--hf-r-xs);
   cursor: grab;
   transition: opacity var(--transition), color var(--transition);
 }
@@ -1946,10 +1946,10 @@ const astrolabeSearchStyles = ASTROLABE_SEARCH_STYLES
   min-width: 0;
   background: var(--bg-surface);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   color: var(--text-primary);
-  font-size: 13px;
-  padding: 7px 10px;
+  font-size: var(--hf-f-sm);
+  padding: var(--hf-s-sm) var(--hf-s-sm);
   outline: none;
 }
 .tax-group-input:focus {
@@ -1957,7 +1957,7 @@ const astrolabeSearchStyles = ASTROLABE_SEARCH_STYLES
 }
 .tax-group-count {
   flex: 0 0 auto;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
   opacity: 0.6;
   min-width: 18px;
@@ -1968,11 +1968,11 @@ const astrolabeSearchStyles = ASTROLABE_SEARCH_STYLES
   width: 26px;
   height: 26px;
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   background: transparent;
   color: var(--text-secondary);
   cursor: pointer;
-  font-size: 15px;
+  font-size: var(--hf-f-base);
   line-height: 1;
   transition: all var(--transition);
 }
@@ -1982,39 +1982,39 @@ const astrolabeSearchStyles = ASTROLABE_SEARCH_STYLES
 }
 .tax-group-add {
   align-self: flex-start;
-  margin-top: 2px;
-  padding: 8px 14px;
+  margin-top: var(--hf-s-xxs);
+  padding: var(--hf-s-sm) var(--hf-s-md);
   border: 1px dashed rgba(var(--accent-rgb), 0.35);
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   background: transparent;
   color: var(--accent);
   cursor: pointer;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   transition: all var(--transition);
 }
 .tax-group-add:hover {
   background: var(--accent-glow);
 }
 .sub-group {
-  padding: 16px 0;
+  padding: var(--hf-s-lg) 0;
   border-top: 1px solid rgba(138, 138, 138, 0.08);
 }
 .sub-group:first-of-type {
   border-top: none;
-  padding-top: 4px;
+  padding-top: var(--hf-s-xs);
 }
 
 .sub-title {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-weight: 500;
   color: var(--text-primary, #e8e0d8);
-  margin: 0 0 4px;
+  margin: 0 0 var(--hf-s-xs);
 }
 
 .sub-desc {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-muted, rgba(232, 224, 216, 0.44));
-  margin: 0 0 14px;
+  margin: 0 0 var(--hf-s-md);
   line-height: 1.6;
 }
 
@@ -2022,23 +2022,23 @@ const astrolabeSearchStyles = ASTROLABE_SEARCH_STYLES
 .sub-group__head {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--hf-s-sm);
   cursor: pointer;
   user-select: none;
-  padding: 2px 0;
+  padding: var(--hf-s-xxs) 0;
 }
 .sub-group__head:focus-visible {
   outline: none;
 }
 .sub-group__head:focus-visible .sub-group__heading {
   box-shadow: 0 0 0 2px var(--accent, #d4a574));
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
 }
 .sub-group__chevron {
   flex: none;
   width: 14px;
   text-align: center;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--accent, #d4a574);
   transition: transform 0.2s ease;
 }
@@ -2061,16 +2061,16 @@ const astrolabeSearchStyles = ASTROLABE_SEARCH_STYLES
 
 /* ---- 桌面小组件入口 ---- */
 .widget-entry {
-  padding: 14px 16px 18px;
+  padding: var(--hf-s-md) var(--hf-s-lg) var(--hf-s-lg);
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--hf-s-md);
 }
 
 /* ---- 上下边栏透明度实时预览 ---- */
 .edge-bar-preview {
-  margin-top: 16px;
-  border-radius: 14px;
+  margin-top: var(--hf-s-lg);
+  border-radius: var(--hf-r-lg);
   overflow: hidden;
   border: 1px solid rgba(138, 138, 138, 0.12);
 }
@@ -2088,7 +2088,7 @@ const astrolabeSearchStyles = ASTROLABE_SEARCH_STYLES
   height: 26px;
   display: flex;
   align-items: center;
-  padding: 0 12px;
+  padding: 0 var(--hf-s-md);
   border: 1px solid var(--border-light, rgba(138, 138, 138, 0.25));
   backdrop-filter: blur(2px);
   transition: background 0.12s ease;
@@ -2100,7 +2100,7 @@ const astrolabeSearchStyles = ASTROLABE_SEARCH_STYLES
   bottom: 0;
 }
 .edge-bar-preview__tag {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-primary, #e8e0d8);
   opacity: 0.85;
 }
@@ -2110,7 +2110,7 @@ const astrolabeSearchStyles = ASTROLABE_SEARCH_STYLES
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-primary, #e8e0d8);
   opacity: 0.7;
 }
@@ -2120,9 +2120,9 @@ const astrolabeSearchStyles = ASTROLABE_SEARCH_STYLES
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  padding: 12px 14px;
-  border-radius: 14px;
+  gap: var(--hf-s-lg);
+  padding: var(--hf-s-md) var(--hf-s-md);
+  border-radius: var(--hf-r-lg);
   border: 1px solid rgba(138, 138, 138, 0.1);
   background: rgba(255, 255, 255, 0.02);
   cursor: pointer;
@@ -2140,15 +2140,15 @@ const astrolabeSearchStyles = ASTROLABE_SEARCH_STYLES
 .toggle-info {
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: var(--hf-s-xxs);
   min-width: 0;
 }
 .toggle-label {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: var(--text-primary, #e8e0d8);
 }
 .toggle-desc {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-muted, rgba(232, 224, 216, 0.44));
   line-height: 1.5;
 }
@@ -2158,7 +2158,7 @@ const astrolabeSearchStyles = ASTROLABE_SEARCH_STYLES
   position: relative;
   width: 44px;
   height: 24px;
-  border-radius: 999px;
+  border-radius: var(--hf-r-pill);
   border: 1px solid rgba(138, 138, 138, 0.25);
   background: rgba(138, 138, 138, 0.12);
   cursor: pointer;
@@ -2189,11 +2189,11 @@ const astrolabeSearchStyles = ASTROLABE_SEARCH_STYLES
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 9;
-  border-radius: 16px;
+  border-radius: var(--hf-r-lg);
   overflow: hidden;
   border: 1px solid rgba(138, 138, 138, 0.08);
   background: linear-gradient(135deg, rgba(138, 138, 138, 0.12), rgba(13, 11, 9, 0.88));
-  margin-bottom: 14px;
+  margin-bottom: var(--hf-s-md);
 }
 
 .bg-preview--default {
@@ -2215,7 +2215,7 @@ const astrolabeSearchStyles = ASTROLABE_SEARCH_STYLES
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   letter-spacing: 0.08em;
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
 }
@@ -2228,11 +2228,11 @@ const astrolabeSearchStyles = ASTROLABE_SEARCH_STYLES
   align-items: center;
   justify-content: center;
   min-width: 48px;
-  padding: 5px 10px;
-  border-radius: 999px;
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
   background: rgba(13, 11, 9, 0.72);
   border: 1px solid rgba(138, 138, 138, 0.12);
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
   backdrop-filter: blur(8px);
 }
@@ -2241,17 +2241,17 @@ const astrolabeSearchStyles = ASTROLABE_SEARCH_STYLES
 .bg-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-  margin-bottom: 16px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-lg);
 }
 
 .bg-btn {
-  padding: 8px 14px;
-  border-radius: 12px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   border: 1px solid rgba(138, 138, 138, 0.2);
   background: rgba(138, 138, 138, 0.08);
   color: var(--text-primary, #e8e0d8);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
   transition: background 0.25s, border-color 0.25s, transform 0.25s;
@@ -2276,32 +2276,32 @@ const astrolabeSearchStyles = ASTROLABE_SEARCH_STYLES
 
 /* ---- 预设场景 ---- */
 .bg-presets {
-  margin-bottom: 14px;
+  margin-bottom: var(--hf-s-md);
 }
 
 .preset-title {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-weight: 400;
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
-  margin: 0 0 10px;
+  margin: 0 0 var(--hf-s-sm);
 }
 
 .preset-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .preset-btn {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px 10px;
-  border-radius: 12px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-sm) var(--hf-s-sm);
+  border-radius: var(--hf-r-md);
   border: 1px solid rgba(138, 138, 138, 0.08);
   background: rgba(255, 255, 255, 0.02);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
   transition: all 0.25s;
@@ -2338,20 +2338,20 @@ const astrolabeSearchStyles = ASTROLABE_SEARCH_STYLES
 .theme-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-  margin-bottom: 16px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-lg);
 }
 
 .theme-chip {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px 10px;
-  border-radius: 12px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-sm) var(--hf-s-sm);
+  border-radius: var(--hf-r-md);
   border: 1px solid rgba(138, 138, 138, 0.08);
   background: rgba(255, 255, 255, 0.02);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
   transition: all 0.25s;
@@ -2381,62 +2381,62 @@ const astrolabeSearchStyles = ASTROLABE_SEARCH_STYLES
 }
 
 .astrolabe-theme-reset {
-  margin-top: 14px;
+  margin-top: var(--hf-s-md);
 }
 
 /* ---- 背景状态信息 ---- */
 .bg-summary {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
-  margin: 0 0 2px;
+  margin: 0 0 var(--hf-s-xxs);
 }
 
 .bg-meta {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-muted, rgba(232, 224, 216, 0.44));
   margin: 0;
   opacity: 0.7;
 }
 
 .bg-success {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: #8ab87a;
-  margin: 6px 0 0;
+  margin: var(--hf-s-xs) 0 0;
 }
 
 .bg-error {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: #c47a6a;
-  margin: 6px 0 0;
+  margin: var(--hf-s-xs) 0 0;
 }
 
 
 /* ---- 房间背景（每房间单独背景 / 跟随全局） ---- */
 .roombg-body {
-  padding: 4px 0 8px;
+  padding: var(--hf-s-xs) 0 var(--hf-s-sm);
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: var(--hf-s-md);
 }
 .roombg-room-select {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 .rm-detail-label {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
   margin: 0;
 }
 .roombg-select {
   width: 100%;
   max-width: 320px;
-  padding: 8px 12px;
-  border-radius: 10px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   border: 1px solid rgba(138, 138, 138, 0.18);
   background: rgba(255, 255, 255, 0.04);
   color: var(--text-primary, #e8e0d8);
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-family: inherit;
   outline: none;
 }
@@ -2446,20 +2446,20 @@ const astrolabeSearchStyles = ASTROLABE_SEARCH_STYLES
 
 /* ---- 滑块 ---- */
 .slider-group {
-  margin-top: 4px;
+  margin-top: var(--hf-s-xs);
 }
 
 .slider-label {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
-  margin-bottom: 10px;
+  margin-bottom: var(--hf-s-sm);
 }
 
 .slider-value {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   color: var(--text-primary, #e8e0d8);
   font-variant-numeric: tabular-nums;
 }
@@ -2469,7 +2469,7 @@ const astrolabeSearchStyles = ASTROLABE_SEARCH_STYLES
   appearance: none;
   width: 100%;
   height: 4px;
-  border-radius: 2px;
+  border-radius: var(--hf-r-hair);
   background: rgba(138, 138, 138, 0.15);
   outline: none;
   cursor: pointer;
@@ -2503,9 +2503,9 @@ const astrolabeSearchStyles = ASTROLABE_SEARCH_STYLES
 .slider-hints {
   display: flex;
   justify-content: space-between;
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: var(--text-muted, rgba(232, 224, 216, 0.44));
-  margin-top: 6px;
+  margin-top: var(--hf-s-xs);
 }
 
 /* ---- 分段选择（侧边栏宽度 / 密度） ---- */
@@ -2513,31 +2513,31 @@ const astrolabeSearchStyles = ASTROLABE_SEARCH_STYLES
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  margin-top: 16px;
+  gap: var(--hf-s-lg);
+  margin-top: var(--hf-s-lg);
 }
 
 .seg-label {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
   flex-shrink: 0;
 }
 
 .seg {
   display: flex;
-  gap: 6px;
+  gap: var(--hf-s-xs);
   flex-wrap: wrap;
   justify-content: flex-end;
 }
 
 .seg-btn {
   min-width: 44px;
-  padding: 7px 12px;
-  border-radius: 10px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   border: 1px solid rgba(138, 138, 138, 0.18);
   background: rgba(138, 138, 138, 0.06);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
   transition: all 0.22s;
@@ -2607,8 +2607,8 @@ const astrolabeSearchStyles = ASTROLABE_SEARCH_STYLES
     width: 100%;
     display: flex;
     align-items: center;
-    gap: 8px;
-    padding: 10px;
+    gap: var(--hf-s-sm);
+    padding: var(--hf-s-sm);
     overflow-x: auto;
   }
   .settings-nav__title {
@@ -2617,7 +2617,7 @@ const astrolabeSearchStyles = ASTROLABE_SEARCH_STYLES
   .settings-nav__list {
     flex-direction: row;
     flex-wrap: nowrap;
-    gap: 6px;
+    gap: var(--hf-s-xs);
     flex-shrink: 0;
   }
   .settings-nav__item {
@@ -2649,20 +2649,20 @@ const astrolabeSearchStyles = ASTROLABE_SEARCH_STYLES
 
 @media (max-width: 480px) {
   .settings {
-    padding: 24px 16px 64px;
+    padding: var(--hf-s-2xl) var(--hf-s-lg) var(--hf-s-6xl);
   }
 
   .settings-room-header {
-    margin-bottom: 28px;
+    margin-bottom: var(--hf-s-2xl);
   }
 
   .settings-room-header :deep(.rh-title) {
-    font-size: 20px;
+    font-size: var(--hf-f-xl);
   }
 
   .settings-section {
-    padding: 16px;
-    margin-bottom: 28px;
+    padding: var(--hf-s-lg);
+    margin-bottom: var(--hf-s-2xl);
   }
 
   .preset-grid {
@@ -2678,17 +2678,17 @@ const astrolabeSearchStyles = ASTROLABE_SEARCH_STYLES
 .opmode-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-  margin-top: 4px;
+  gap: var(--hf-s-md);
+  margin-top: var(--hf-s-xs);
 }
 
 .opmode-option {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 6px;
-  padding: 14px;
-  border-radius: 14px;
+  gap: var(--hf-s-xs);
+  padding: var(--hf-s-md);
+  border-radius: var(--hf-r-lg);
   border: 1px solid rgba(138, 138, 138, 0.12);
   background: rgba(138, 138, 138, 0.05);
   color: inherit;
@@ -2709,17 +2709,17 @@ const astrolabeSearchStyles = ASTROLABE_SEARCH_STYLES
 }
 
 .opmode-option__icon {
-  font-size: 22px;
+  font-size: var(--hf-f-xl);
 }
 
 .opmode-option__label {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-weight: 600;
   letter-spacing: 0.02em;
 }
 
 .opmode-option__desc {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   line-height: 1.45;
   color: rgba(255, 255, 255, 0.55);
 }

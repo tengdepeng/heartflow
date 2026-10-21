@@ -556,19 +556,19 @@ onMounted(() => {
   z-index: 1;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
-  margin: 20px 0 24px;
+  gap: var(--hf-s-sm);
+  margin: var(--hf-s-xl) 0 var(--hf-s-2xl);
 }
 
 .ce-overview-card {
   background: var(--card-bg);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
-  border-radius: 10px;
-  padding: 14px 10px;
+  border-radius: var(--hf-r-md);
+  padding: var(--hf-s-md) var(--hf-s-sm);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
+  gap: var(--hf-s-xs);
   text-align: center;
   transition: border-color 0.2s;
 }
@@ -578,13 +578,13 @@ onMounted(() => {
 }
 
 .ce-ov-label {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.45);
   letter-spacing: 0.5px;
 }
 
 .ce-ov-value {
-  font-size: 22px;
+  font-size: var(--hf-f-xl);
   font-weight: 500;
   color: var(--accent);
   line-height: 1.2;
@@ -596,7 +596,7 @@ onMounted(() => {
   z-index: 1;
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  gap: var(--hf-s-2xl);
 }
 
 /* ---- 预览区 ---- */
@@ -604,7 +604,7 @@ onMounted(() => {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 12px;
+  gap: var(--hf-s-md);
   width: 100%;
 }
 
@@ -615,7 +615,7 @@ onMounted(() => {
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 20px;
+  border-radius: var(--hf-r-badge);
   background: radial-gradient(circle at 50% 50%, rgba(var(--accent-rgb), 0.04) 0%, transparent 70%);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
   overflow: hidden;
@@ -653,14 +653,14 @@ onMounted(() => {
   bottom: 12px;
   left: 50%;
   transform: translateX(-50%);
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.3);
   letter-spacing: 1px;
   white-space: nowrap;
 }
 
 .ce-preview-shape-label {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.4);
   letter-spacing: 1px;
 }
@@ -880,38 +880,38 @@ onMounted(() => {
 .ce-editor {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: var(--hf-s-lg);
   width: 100%;
 }
 
 .ce-field {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 
 .ce-field-label {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.6);
   letter-spacing: 0.5px;
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 
 .ce-field-hint {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   opacity: 0.5;
 }
 
 .ce-field-input {
-  padding: 10px 12px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   background: var(--card-bg);
   color: var(--text-primary);
   font-family: inherit;
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   outline: none;
   transition: border-color 0.2s;
 }
@@ -925,13 +925,13 @@ onMounted(() => {
 }
 
 .ce-field-select {
-  padding: 10px 12px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   background: var(--card-bg);
   color: var(--text-primary);
   font-family: inherit;
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   outline: none;
   cursor: pointer;
   transition: border-color 0.2s;
@@ -939,7 +939,7 @@ onMounted(() => {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='rgba(var(--accent-rgb), 0.3)' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 12px center;
-  padding-right: 32px;
+  padding-right: var(--hf-s-3xl);
 }
 
 .ce-field-select:focus {
@@ -955,16 +955,16 @@ onMounted(() => {
 .ce-shape-picker {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .ce-shape-btn {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
-  padding: 12px 8px;
-  border-radius: 10px;
+  gap: var(--hf-s-xs);
+  padding: var(--hf-s-md) var(--hf-s-sm);
+  border-radius: var(--hf-r-md);
   border: 1px solid rgba(var(--accent-rgb), 0.06);
   background: var(--card-bg);
   color: rgba(var(--accent-rgb), 0.45);
@@ -986,18 +986,18 @@ onMounted(() => {
 }
 
 .ce-shape-icon {
-  font-size: 20px;
+  font-size: var(--hf-icon-md);
   line-height: 1;
 }
 
 .ce-shape-name {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
 }
 
 /* 颜色选择 */
 .ce-color-picker {
   display: flex;
-  gap: 8px;
+  gap: var(--hf-s-sm);
   flex-wrap: wrap;
 }
 
@@ -1024,7 +1024,7 @@ onMounted(() => {
 .ce-size-row {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--hf-s-md);
 }
 
 .ce-size-slider {
@@ -1032,7 +1032,7 @@ onMounted(() => {
   -webkit-appearance: none;
   appearance: none;
   height: 4px;
-  border-radius: 2px;
+  border-radius: var(--hf-r-hair);
   background: rgba(var(--accent-rgb), 0.1);
   outline: none;
   cursor: pointer;
@@ -1065,7 +1065,7 @@ onMounted(() => {
 
 .ce-size-indicator {
   display: flex;
-  gap: 4px;
+  gap: var(--hf-s-xs);
   align-items: center;
 }
 
@@ -1084,14 +1084,14 @@ onMounted(() => {
 /* 光效开关 */
 .ce-effects-row {
   display: flex;
-  gap: 16px;
+  gap: var(--hf-s-lg);
   flex-wrap: wrap;
 }
 
 .ce-effect-toggle {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--hf-s-sm);
   cursor: pointer;
   user-select: none;
 }
@@ -1103,7 +1103,7 @@ onMounted(() => {
 .ce-toggle-track {
   width: 32px;
   height: 18px;
-  border-radius: 9px;
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
   background: var(--card-bg);
   position: relative;
@@ -1132,25 +1132,25 @@ onMounted(() => {
 }
 
 .ce-effect-label {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: rgba(var(--accent-rgb), 0.55);
 }
 
 /* 操作按钮 */
 .ce-editor-actions {
   display: flex;
-  gap: 10px;
-  margin-top: 8px;
+  gap: var(--hf-s-sm);
+  margin-top: var(--hf-s-sm);
 }
 
 .ce-btn-save {
   flex: 1;
-  padding: 12px 20px;
+  padding: var(--hf-s-md) var(--hf-s-xl);
   border: none;
-  border-radius: 10px;
+  border-radius: var(--hf-r-md);
   background: var(--accent);
   color: var(--bg-primary);
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-family: inherit;
   cursor: pointer;
   transition: all 0.2s;
@@ -1170,12 +1170,12 @@ onMounted(() => {
 }
 
 .ce-btn-cancel {
-  padding: 12px 20px;
+  padding: var(--hf-s-md) var(--hf-s-xl);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
-  border-radius: 10px;
+  border-radius: var(--hf-r-md);
   background: transparent;
   color: rgba(var(--accent-rgb), 0.5);
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-family: inherit;
   cursor: pointer;
   transition: all 0.2s;
@@ -1190,23 +1190,23 @@ onMounted(() => {
 .ce-carriers {
   position: relative;
   z-index: 1;
-  margin-top: 8px;
-  padding-top: 20px;
+  margin-top: var(--hf-s-sm);
+  padding-top: var(--hf-s-xl);
   border-top: 1px solid rgba(var(--accent-rgb), 0.06);
 }
 
 .ce-carriers-title {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-weight: 500;
   color: rgba(var(--accent-rgb), 0.55);
-  margin-bottom: 12px;
+  margin-bottom: var(--hf-s-md);
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .ce-carriers-count {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.35);
   font-weight: 400;
 }
@@ -1215,15 +1215,15 @@ onMounted(() => {
 .ce-carriers-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 
 .ce-carrier-card {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 12px;
-  border-radius: 10px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   border: 1px solid rgba(var(--accent-rgb), 0.04);
   background: var(--card-bg);
   cursor: pointer;
@@ -1256,11 +1256,11 @@ onMounted(() => {
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--hf-s-xxs);
 }
 
 .ce-cc-name {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: var(--text-primary);
   font-weight: 500;
   overflow: hidden;
@@ -1269,7 +1269,7 @@ onMounted(() => {
 }
 
 .ce-cc-meta {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: rgba(var(--accent-rgb), 0.35);
 }
 
@@ -1280,10 +1280,10 @@ onMounted(() => {
   width: 20px;
   height: 20px;
   border: none;
-  border-radius: 4px;
+  border-radius: var(--hf-r-xs);
   background: var(--bg-card);
   color: rgba(var(--accent-rgb), 0.2);
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -1306,7 +1306,7 @@ onMounted(() => {
 /* ---- 响应式 ---- */
 @media (max-width: 768px) {
   .ce-overview {
-    gap: 8px;
+    gap: var(--hf-s-sm);
   }
 
   .ce-carriers-grid {

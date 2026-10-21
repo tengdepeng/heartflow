@@ -71,7 +71,7 @@ function onCta() {
   margin-bottom: var(--spacing-md);
 }
 .hf-empty__icon {
-  font-size: 40px;
+  font-size: var(--hf-f-6xl);
   line-height: 1;
   opacity: 0.55;
 }
@@ -85,13 +85,13 @@ function onCta() {
   pointer-events: none;
 }
 .hf-empty__title {
-  font-size: 15px;
+  font-size: var(--hf-f-base);
   /* 主文案上提一档（α0.55 → α0.7），与下方引导语拉开清晰层级 */
   color: var(--text-bright);
   margin: 0 0 var(--spacing-xs);
 }
 .hf-empty__hint {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   /* 对比度修复：原 --text-muted（α0.3≈2.5:1）不达 WCAG AA 4.5:1；
      --text-secondary（α0.55≈4.9:1）达标，且仍弱于标题，层级不塌 */
   color: var(--text-secondary);
@@ -106,7 +106,7 @@ function onCta() {
   border-radius: var(--radius-md);
   background: var(--accent-glow);
   color: var(--text-primary);
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   cursor: pointer;
   transition:
     background-color calc(0.18s / var(--hf-animate-speed, 1)) ease,

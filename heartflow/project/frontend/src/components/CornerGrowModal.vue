@@ -94,8 +94,8 @@ watch(
 .cgm-panel {
   position: relative;
   width: min(340px, 84vw);
-  padding: 22px 22px 20px;
-  border-radius: 18px;
+  padding: var(--hf-s-xl) var(--hf-s-xl) var(--hf-s-xl);
+  border-radius: var(--hf-r-lg);
   border: 1px solid rgba(var(--accent-rgb), 0.22);
   background: linear-gradient(160deg, rgba(var(--bg-card-rgb), 0.96), rgba(var(--bg-card-rgb), 0.86));
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
@@ -106,13 +106,13 @@ watch(
 
 .cgm-close {
   display: block;
-  margin: 16px auto 0;
-  padding: 5px 16px;
+  margin: var(--hf-s-lg) auto 0;
+  padding: var(--hf-s-xs) var(--hf-s-lg);
   border: 1px solid rgba(var(--accent-rgb), 0.28);
-  border-radius: 999px;
+  border-radius: var(--hf-r-pill);
   background: none;
   color: rgba(var(--accent-rgb), 0.8);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
 }

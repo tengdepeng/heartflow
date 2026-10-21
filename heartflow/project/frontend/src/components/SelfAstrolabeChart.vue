@@ -84,9 +84,9 @@ const polygonPoints = computed(() =>
   width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding: 18px;
-  border-radius: 18px;
+  gap: var(--hf-s-md);
+  padding: var(--hf-s-lg);
+  border-radius: var(--hf-r-lg);
   background: rgba(14, 16, 24, 0.42);
   border: 1px solid rgba(255, 255, 255, 0.06);
   backdrop-filter: blur(10px);
@@ -96,18 +96,18 @@ const polygonPoints = computed(() =>
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 
 .sm-panel-title {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-weight: 600;
   letter-spacing: 1px;
   color: rgba(240, 242, 255, 0.92);
 }
 
 .sm-panel-sub {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   letter-spacing: 1px;
   color: var(--text-low);
 }
@@ -124,27 +124,27 @@ const polygonPoints = computed(() =>
 }
 
 .sm-astro-center {
-  font-size: 7px;
+  font-size: var(--hf-f-micro);
   fill: rgba(240, 242, 255, 0.85);
   letter-spacing: 0.5px;
 }
 
 .sm-astro-coverage {
-  font-size: 7px;
+  font-size: var(--hf-f-micro);
   fill: rgba(var(--accent-rgb), 0.8);
 }
 
 .sm-legend {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 
 .sm-legend-item {
   display: flex;
   align-items: center;
-  gap: 6px;
-  font-size: 10px;
+  gap: var(--hf-s-xs);
+  font-size: var(--hf-f-micro);
   color: var(--text-medium);
 }
 
@@ -164,7 +164,7 @@ const polygonPoints = computed(() =>
 }
 
 .sm-legend-val {
-  font-size: 9px;
+  font-size: var(--hf-f-micro);
   color: var(--text-low);
   flex-shrink: 0;
 }

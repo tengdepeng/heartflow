@@ -211,8 +211,8 @@ const ariaScores = computed(() => dims.value.map((d) => `${d.label} ${current.va
 <style scoped>
 .wol {
   position: relative;
-  padding: 14px 16px;
-  border-radius: 12px;
+  padding: var(--hf-s-md) var(--hf-s-lg);
+  border-radius: var(--hf-r-md);
   background: var(--bg-card);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
 }
@@ -221,24 +221,24 @@ const ariaScores = computed(() => dims.value.map((d) => `${d.label} ${current.va
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 10px;
+  gap: var(--hf-s-sm);
   flex-wrap: wrap;
 }
 
 .wol-titles {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--hf-s-xxs);
 }
 
 .wol-title {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   color: rgba(var(--accent-rgb), 0.7);
   letter-spacing: 2px;
 }
 
 .wol-sub {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.35);
   letter-spacing: 1px;
 }
@@ -246,9 +246,9 @@ const ariaScores = computed(() => dims.value.map((d) => `${d.label} ${current.va
 .wol-ghost,
 .wol-x,
 .wol-dim-name {
-  font-size: 12px;
-  padding: 4px 12px;
-  border-radius: 8px;
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xs) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.18);
   background: transparent;
   color: rgba(var(--accent-rgb), 0.55);
@@ -264,16 +264,16 @@ const ariaScores = computed(() => dims.value.map((d) => `${d.label} ${current.va
 }
 
 .wol-x {
-  padding: 2px 7px;
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
   line-height: 1;
 }
 
 .wol-body {
   display: flex;
-  gap: 16px;
+  gap: var(--hf-s-lg);
   align-items: flex-start;
   flex-wrap: wrap;
-  margin-top: 12px;
+  margin-top: var(--hf-s-md);
 }
 
 .wol-svg {
@@ -305,14 +305,14 @@ const ariaScores = computed(() => dims.value.map((d) => `${d.label} ${current.va
 }
 
 .wol-label {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   fill: rgba(var(--accent-rgb), 0.6);
 }
 
 .wol-dims {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
   flex: 1 1 240px;
   min-width: 220px;
 }
@@ -320,21 +320,21 @@ const ariaScores = computed(() => dims.value.map((d) => `${d.label} ${current.va
 .wol-dim {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .wol-dim-name,
 .wol-dim-input {
   flex: 0 0 62px;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   text-align: center;
 }
 
 .wol-dim-input {
   background: rgba(0, 0, 0, 0.2);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
-  border-radius: 6px;
-  padding: 4px 6px;
+  border-radius: var(--hf-r-xs);
+  padding: var(--hf-s-xs) var(--hf-s-xs);
   color: var(--text, #e8e4dc);
 }
 
@@ -346,15 +346,15 @@ const ariaScores = computed(() => dims.value.map((d) => `${d.label} ${current.va
 
 .wol-score {
   flex: 0 0 18px;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   text-align: right;
   color: rgba(var(--accent-rgb), 0.6);
 }
 
 .wol-add {
   display: flex;
-  gap: 8px;
-  margin-top: 2px;
+  gap: var(--hf-s-sm);
+  margin-top: var(--hf-s-xxs);
 }
 
 .wol-add input {
@@ -362,59 +362,59 @@ const ariaScores = computed(() => dims.value.map((d) => `${d.label} ${current.va
   min-width: 0;
   background: rgba(0, 0, 0, 0.2);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
-  border-radius: 6px;
-  padding: 5px 8px;
-  font-size: 12px;
+  border-radius: var(--hf-r-xs);
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
   color: var(--text, #e8e4dc);
   font-family: inherit;
 }
 
 .wol-error {
-  margin: 2px 0 0;
-  font-size: 11px;
+  margin: var(--hf-s-xxs) 0 0;
+  font-size: var(--hf-f-xs);
   color: #d98a7a;
 }
 
 .wol-empty {
-  margin: 12px 0 0;
-  font-size: 11px;
+  margin: var(--hf-s-md) 0 0;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.4);
 }
 
 .wol-review {
-  margin-top: 12px;
+  margin-top: var(--hf-s-md);
 }
 
 .wol-review summary {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.5);
   cursor: pointer;
   letter-spacing: 1px;
 }
 
 .wol-review-body {
-  margin-top: 8px;
+  margin-top: var(--hf-s-sm);
 }
 
 .wol-line {
   margin: 0;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--text-rgb, 232, 228, 220), 0.75);
 }
 
 .wol-deltas,
 .wol-snaps {
-  margin: 6px 0 0;
+  margin: var(--hf-s-xs) 0 0;
   padding: 0;
   list-style: none;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.5);
 }
 
 .wol-deltas li {
   display: flex;
-  gap: 8px;
-  margin: 3px 0;
+  gap: var(--hf-s-sm);
+  margin: var(--hf-s-xxs) 0;
 }
 
 .wol-d-name {
@@ -432,8 +432,8 @@ const ariaScores = computed(() => dims.value.map((d) => `${d.label} ${current.va
 .wol-snaps li {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin: 2px 0;
+  gap: var(--hf-s-sm);
+  margin: var(--hf-s-xxs) 0;
 }
 
 @media (prefers-reduced-motion: reduce) {

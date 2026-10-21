@@ -93,7 +93,7 @@ const gradients = computed(() =>
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .light-thread {
   pointer-events: none;
@@ -118,13 +118,13 @@ const gradients = computed(() =>
 }
 .thread-legend {
   display: flex;
-  gap: 12px;
+  gap: var(--hf-s-md);
 }
 .thread-legend-item {
   display: flex;
   align-items: center;
-  gap: 4px;
-  font-size: 10px;
+  gap: var(--hf-s-xs);
+  font-size: var(--hf-f-micro);
   color: var(--text-low);
 }
 .thread-dot {

@@ -114,15 +114,15 @@ const ringDashOffset = computed(() =>
 .hf-progress--linear {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--hf-s-sm);
   font-family: var(--font-body-zh);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-dim);
 }
 .hf-progress__track {
   flex: 1;
   height: 8px;
-  border-radius: 999px;
+  border-radius: var(--hf-r-pill);
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid var(--border-light);
   overflow: hidden;
@@ -130,7 +130,7 @@ const ringDashOffset = computed(() =>
 }
 .hf-progress__fill {
   height: 100%;
-  border-radius: 999px;
+  border-radius: var(--hf-r-pill);
   /* 线性进度用 flex 填充（非 transform）避免含其子元素；宽度过渡挂全局调速 */
   transition: width calc(0.4s / var(--hf-animate-speed, 1)) cubic-bezier(0.22, 1, 0.36, 1);
   will-change: width;
@@ -182,7 +182,7 @@ const ringDashOffset = computed(() =>
 }
 .hf-ring__center {
   font-family: var(--font-body-zh);
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-weight: 600;
   color: var(--text-bright);
   text-align: center;

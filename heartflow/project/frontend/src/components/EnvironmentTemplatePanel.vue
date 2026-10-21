@@ -32,19 +32,19 @@ const { templates, builtinCount, customCount } = useEnvironmentTemplates()
   color: var(--hf-text);
 }
 .etp-title {
-  margin: 0 0 2px;
-  font-size: 15px;
+  margin: 0 0 var(--hf-s-xxs);
+  font-size: var(--hf-f-base);
   font-weight: 600;
   color: var(--hf-primary);
 }
 .etp-sub {
-  margin: 0 0 10px;
-  font-size: 12px;
+  margin: 0 0 var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
   color: var(--hf-text-muted);
 }
 .etp-section__title {
-  margin: 0 0 8px;
-  font-size: 13px;
+  margin: 0 0 var(--hf-s-sm);
+  font-size: var(--hf-f-sm);
   font-weight: 600;
   color: var(--hf-text);
 }
@@ -57,24 +57,24 @@ const { templates, builtinCount, customCount } = useEnvironmentTemplates()
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding: 8px 10px;
-  margin-bottom: 6px;
+  gap: var(--hf-s-md);
+  padding: var(--hf-s-sm) var(--hf-s-sm);
+  margin-bottom: var(--hf-s-xs);
   background: var(--hf-bg);
   border: 1px solid var(--hf-border);
   border-radius: calc(var(--hf-radius) * 0.5);
 }
 .etp-item__name {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: var(--hf-text);
 }
 .etp-item__meta {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--hf-text-muted);
 }
 .etp-empty {
   margin: 0;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--hf-text-muted);
 }
 </style>

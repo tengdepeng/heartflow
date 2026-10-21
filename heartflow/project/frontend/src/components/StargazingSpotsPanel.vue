@@ -77,59 +77,59 @@ const displayList = computed<typeof CURATED_SPOTS>(() =>
 
 <style scoped>
 .sgs-panel {
-  margin-top: 18px; padding-top: 14px; border-top: 1px dashed rgba(255, 255, 255, 0.14);
+  margin-top: var(--hf-s-lg); padding-top: var(--hf-s-md); border-top: 1px dashed rgba(255, 255, 255, 0.14);
 }
-.sgs-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.sgs-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--hf-s-sm); }
 .sgs-title { margin: 0; }
-.sgs-hint { margin: 4px 0 12px; font-size: 12px; opacity: 0.62; }
-.sgs-count { font-size: 12px; color: #8ab4ff; opacity: 0.9; white-space: nowrap; }
-.sgs-controls { display: flex; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+.sgs-hint { margin: var(--hf-s-xs) 0 var(--hf-s-md); font-size: var(--hf-f-xs); opacity: 0.62; }
+.sgs-count { font-size: var(--hf-f-xs); color: #8ab4ff; opacity: 0.9; white-space: nowrap; }
+.sgs-controls { display: flex; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-md); flex-wrap: wrap; }
 .sgs-search {
-  flex: 1 1 200px; min-width: 160px; padding: 7px 11px; font-size: 13px;
-  border: 1px solid rgba(148, 163, 184, 0.28); border-radius: 8px;
+  flex: 1 1 200px; min-width: 160px; padding: var(--hf-s-sm) var(--hf-s-md); font-size: var(--hf-f-sm);
+  border: 1px solid rgba(148, 163, 184, 0.28); border-radius: var(--hf-r-sm);
   background: rgba(255, 255, 255, 0.04); color: inherit;
 }
 .sgs-prov {
-  padding: 7px 11px; font-size: 13px;
-  border: 1px solid rgba(148, 163, 184, 0.28); border-radius: 8px;
+  padding: var(--hf-s-sm) var(--hf-s-md); font-size: var(--hf-f-sm);
+  border: 1px solid rgba(148, 163, 184, 0.28); border-radius: var(--hf-r-sm);
   background: rgba(255, 255, 255, 0.04); color: inherit;
 }
 .sgs-current {
-  margin: 0 0 12px; font-size: 12px; color: #8ab4ff; opacity: 0.92;
-  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  margin: 0 0 var(--hf-s-md); font-size: var(--hf-f-xs); color: #8ab4ff; opacity: 0.92;
+  display: flex; align-items: center; gap: var(--hf-s-sm); flex-wrap: wrap;
 }
 .sgs-clear {
-  padding: 3px 9px; font-size: 12px; border: 1px solid rgba(138, 180, 255, 0.4);
-  border-radius: 999px; background: rgba(138, 180, 255, 0.1); color: #8ab4ff; cursor: pointer;
+  padding: var(--hf-s-xxs) var(--hf-s-sm); font-size: var(--hf-f-xs); border: 1px solid rgba(138, 180, 255, 0.4);
+  border-radius: var(--hf-r-pill); background: rgba(138, 180, 255, 0.1); color: #8ab4ff; cursor: pointer;
 }
 .sgs-list {
   list-style: none; margin: 0; padding: 0;
-  max-height: 360px; overflow-y: auto; display: grid; gap: 10px;
+  max-height: 360px; overflow-y: auto; display: grid; gap: var(--hf-s-sm);
 }
 .sgs-item {
-  padding: 11px 13px; border: 1px solid rgba(148, 163, 184, 0.22); border-radius: 10px;
+  padding: var(--hf-s-md) var(--hf-s-md); border: 1px solid rgba(148, 163, 184, 0.22); border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.03); transition: border-color 0.16s, background 0.16s;
 }
 .sgs-item.active { border-color: #8ab4ff; background: rgba(138, 180, 255, 0.12); }
-.sgs-row { display: flex; align-items: center; gap: 8px; }
-.sgs-name { font-size: 14px; font-weight: 600; }
-.sgs-prov { font-size: 12px; opacity: 0.6; }
+.sgs-row { display: flex; align-items: center; gap: var(--hf-s-sm); }
+.sgs-name { font-size: var(--hf-f-base); font-weight: 600; }
+.sgs-prov { font-size: var(--hf-f-xs); opacity: 0.6; }
 .sgs-bortle {
-  margin-left: auto; font-size: 11px; padding: 2px 8px; border-radius: 999px;
+  margin-left: auto; font-size: var(--hf-f-xs); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-pill);
   border: 1px solid rgba(148, 163, 184, 0.3); opacity: 0.85; white-space: nowrap;
 }
 .sgs-bortle[data-b="1"], .sgs-bortle[data-b="2"] { color: #6ee7b7; border-color: rgba(110, 231, 183, 0.5); }
 .sgs-bortle[data-b="3"], .sgs-bortle[data-b="4"] { color: #f0c040; border-color: rgba(240, 192, 64, 0.5); }
 .sgs-bortle[data-b="5"], .sgs-bortle[data-b="6"] { color: #f59e0b; border-color: rgba(245, 158, 11, 0.5); }
 .sgs-bortle[data-b="7"], .sgs-bortle[data-b="8"], .sgs-bortle[data-b="9"] { color: #ef4444; border-color: rgba(239, 68, 68, 0.5); }
-.sgs-desc { margin: 7px 0 4px; font-size: 12px; line-height: 1.5; opacity: 0.82; }
-.sgs-meta { margin: 0 0 9px; font-size: 11px; opacity: 0.6; }
+.sgs-desc { margin: var(--hf-s-sm) 0 var(--hf-s-xs); font-size: var(--hf-f-xs); line-height: 1.5; opacity: 0.82; }
+.sgs-meta { margin: 0 0 var(--hf-s-sm); font-size: var(--hf-f-xs); opacity: 0.6; }
 .sgs-pick {
-  padding: 5px 13px; font-size: 12px; border: 1px solid rgba(138, 180, 255, 0.45);
-  border-radius: 999px; background: rgba(138, 180, 255, 0.12); color: #8ab4ff; cursor: pointer;
+  padding: var(--hf-s-xs) var(--hf-s-md); font-size: var(--hf-f-xs); border: 1px solid rgba(138, 180, 255, 0.45);
+  border-radius: var(--hf-r-pill); background: rgba(138, 180, 255, 0.12); color: #8ab4ff; cursor: pointer;
   transition: all 0.16s;
 }
 .sgs-pick:hover:not(:disabled) { background: rgba(138, 180, 255, 0.22); }
 .sgs-pick:disabled { opacity: 0.55; cursor: default; }
-.sgs-empty { padding: 16px; text-align: center; font-size: 13px; opacity: 0.55; }
+.sgs-empty { padding: var(--hf-s-lg); text-align: center; font-size: var(--hf-f-sm); opacity: 0.55; }
 </style>

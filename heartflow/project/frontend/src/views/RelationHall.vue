@@ -1194,18 +1194,18 @@ function savePerson() {
   width: 100%;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-  margin-top: 8px;
+  gap: var(--hf-s-md);
+  margin-top: var(--hf-s-sm);
 }
 
 .overview-card {
-  padding: 18px 16px;
-  border-radius: 16px;
+  padding: var(--hf-s-lg) var(--hf-s-lg);
+  border-radius: var(--hf-r-lg);
   background: var(--card-bg);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--hf-s-xs);
   text-align: left;
   transition: all 0.25s ease;
 }
@@ -1216,19 +1216,19 @@ function savePerson() {
 }
 
 .ov-label {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-low);
   letter-spacing: 0.5px;
 }
 
 .ov-value {
-  font-size: 22px;
+  font-size: var(--hf-f-xl);
   font-weight: 500;
   color: rgba(var(--text-primary-rgb), 0.85);
 }
 
 .ov-note {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   line-height: 1.5;
   color: var(--text-secondary);
 }
@@ -1241,16 +1241,16 @@ function savePerson() {
   z-index: 1;
   display: flex;
   justify-content: center;
-  margin-bottom: 20px;
+  margin-bottom: var(--hf-s-xl);
 }
 
 .btn-new {
-  padding: 10px 24px;
-  border-radius: 999px;
+  padding: var(--hf-s-sm) var(--hf-s-2xl);
+  border-radius: var(--hf-r-pill);
   border: 1px solid rgba(var(--accent-rgb), 0.2);
   background: rgba(var(--accent-rgb), 0.08);
   color: var(--accent);
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-weight: 500;
   font-family: inherit;
   cursor: pointer;
@@ -1269,21 +1269,21 @@ function savePerson() {
   z-index: 1;
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin-bottom: 16px;
-  padding: 12px 16px;
-  border-radius: 12px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-lg);
+  padding: var(--hf-s-md) var(--hf-s-lg);
+  border-radius: var(--hf-r-md);
   background: rgba(240, 192, 64, 0.08);
   border: 1px solid rgba(240, 192, 64, 0.2);
 }
 
 .rca-icon {
-  font-size: 16px;
+  font-size: var(--hf-icon-sm);
   flex-shrink: 0;
 }
 
 .rca-text {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   line-height: 1.5;
   color: rgba(var(--text-primary-rgb), 0.75);
 }
@@ -1292,9 +1292,9 @@ function savePerson() {
 .rh-reachout {
   position: relative;
   z-index: 1;
-  margin-bottom: 16px;
-  padding: 16px;
-  border-radius: 14px;
+  margin-bottom: var(--hf-s-lg);
+  padding: var(--hf-s-lg);
+  border-radius: var(--hf-r-lg);
   background: rgba(var(--bg-card-rgb), 0.35);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
 }
@@ -1302,17 +1302,17 @@ function savePerson() {
 .ro-head {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .ro-title {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-weight: 500;
   color: rgba(var(--text-primary-rgb), 0.85);
 }
 
 .ro-sub {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-low);
 }
 
@@ -1320,12 +1320,12 @@ function savePerson() {
   margin-left: auto;
   min-width: 22px;
   height: 22px;
-  padding: 0 7px;
-  border-radius: 999px;
+  padding: 0 var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   color: var(--accent);
@@ -1336,14 +1336,14 @@ function savePerson() {
 .ro-chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 12px;
+  gap: var(--hf-s-xs);
+  margin-top: var(--hf-s-md);
 }
 
 .ro-chip {
-  font-size: 10px;
-  padding: 2px 9px;
-  border-radius: 999px;
+  font-size: var(--hf-f-micro);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
   border: 1px solid transparent;
   background: transparent;
 }
@@ -1351,17 +1351,17 @@ function savePerson() {
 .ro-list {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  margin-top: 12px;
+  gap: var(--hf-s-xs);
+  margin-top: var(--hf-s-md);
 }
 
 .ro-item {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--hf-s-sm);
   width: 100%;
-  padding: 10px 12px;
-  border-radius: 10px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   border: 1px solid rgba(var(--accent-rgb), 0.06);
   background: rgba(var(--accent-rgb), 0.03);
   font-family: inherit;
@@ -1388,7 +1388,7 @@ function savePerson() {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-weight: 600;
   flex-shrink: 0;
 }
@@ -1398,17 +1398,17 @@ function savePerson() {
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--hf-s-xxs);
 }
 
 .ro-name {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-weight: 500;
   color: rgba(var(--text-primary-rgb), 0.85);
 }
 
 .ro-reason {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   line-height: 1.5;
   color: var(--text-dim);
   overflow: hidden;
@@ -1418,15 +1418,15 @@ function savePerson() {
 
 .ro-tag {
   flex-shrink: 0;
-  font-size: 10px;
-  padding: 3px 9px;
-  border-radius: 999px;
+  font-size: var(--hf-f-micro);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
   border: 1px solid transparent;
 }
 
 .ro-empty {
-  margin: 12px 0 0;
-  font-size: 12px;
+  margin: var(--hf-s-md) 0 0;
+  font-size: var(--hf-f-xs);
   line-height: 1.6;
   color: var(--text-low);
   text-align: center;
@@ -1439,18 +1439,18 @@ function savePerson() {
   position: relative;
   z-index: 1;
   text-align: center;
-  padding: 20px;
-  margin-bottom: 24px;
-  border-radius: 16px;
+  padding: var(--hf-s-xl);
+  margin-bottom: var(--hf-s-2xl);
+  border-radius: var(--hf-r-lg);
   background: rgba(var(--bg-card-rgb), 0.3);
   border: 1px solid rgba(var(--accent-rgb), 0.06);
 }
 
 .net-center-label {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-low);
   letter-spacing: 3px;
-  margin-bottom: 12px;
+  margin-bottom: var(--hf-s-md);
   text-transform: uppercase;
 }
 
@@ -1465,12 +1465,12 @@ function savePerson() {
 }
 
 .net-node-label {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   font-weight: 500;
 }
 
 .net-rel-label {
-  font-size: 9px;
+  font-size: var(--hf-f-micro);
 }
 
 .net-tooltip {
@@ -1481,37 +1481,37 @@ function savePerson() {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2px;
-  padding: 8px 16px;
+  gap: var(--hf-s-xxs);
+  padding: var(--hf-s-sm) var(--hf-s-lg);
   background: rgba(20, 18, 15, 0.9);
   border: 1px solid rgba(var(--accent-rgb), 0.2);
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   pointer-events: none;
   z-index: 10;
 }
 
 .nt-name {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-weight: 600;
   color: var(--text-primary);
 }
 
 .nt-rel {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-medium);
 }
 
 .nt-closeness {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: rgba(var(--accent-rgb), 0.6);
 }
 
 .net-node {
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 8px 14px;
-  border-radius: 999px;
+  gap: var(--hf-s-xs);
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-pill);
   border: 1px solid var(--conn-color, rgba(var(--accent-rgb), 0.2));
   background: var(--card-bg);
   cursor: pointer;
@@ -1532,12 +1532,12 @@ function savePerson() {
 }
 
 .node-name {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: rgba(var(--text-primary-rgb), 0.72);
 }
 
 .node-rel {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: var(--text-low);
 }
 
@@ -1549,13 +1549,13 @@ function savePerson() {
   z-index: 1;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .person-card {
   position: relative;
-  padding: 18px;
-  border-radius: 14px;
+  padding: var(--hf-s-lg);
+  border-radius: var(--hf-r-lg);
   border: 1px solid;
   background: rgba(var(--bg-card-rgb), 0.35);
   cursor: pointer;
@@ -1577,7 +1577,7 @@ function savePerson() {
 .card-top {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--hf-s-md);
 }
 
 .card-avatar {
@@ -1587,7 +1587,7 @@ function savePerson() {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 16px;
+  font-size: var(--hf-f-md);
   font-weight: 600;
   flex-shrink: 0;
 }
@@ -1598,32 +1598,32 @@ function savePerson() {
 }
 
 .card-name {
-  font-size: 15px;
+  font-size: var(--hf-f-base);
   font-weight: 500;
   display: block;
   color: var(--text-high);
 }
 
 .card-rel {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-dim);
 }
 
 .closeness {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--accent);
   font-weight: 500;
   font-variant-numeric: tabular-nums;
 }
 
 .card-body {
-  margin-top: 10px;
-  padding-top: 10px;
+  margin-top: var(--hf-s-sm);
+  padding-top: var(--hf-s-sm);
   border-top: 1px solid rgba(var(--accent-rgb), 0.06);
 }
 
 .card-body p {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-medium);
   line-height: 1.6;
   margin: 0;
@@ -1631,15 +1631,15 @@ function savePerson() {
 
 .card-dates {
   display: flex;
-  gap: 6px;
-  margin-top: 8px;
+  gap: var(--hf-s-xs);
+  margin-top: var(--hf-s-sm);
   flex-wrap: wrap;
 }
 
 .date-chip {
-  font-size: 10px;
-  padding: 3px 10px;
-  border-radius: 999px;
+  font-size: var(--hf-f-micro);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
   background: rgba(var(--accent-rgb), 0.06);
   color: var(--text-dim);
   border: 1px solid rgba(var(--accent-rgb), 0.06);
@@ -1648,18 +1648,18 @@ function savePerson() {
 /* ---- 档案摘要（INCR-544） ---- */
 .card-profile {
   display: flex;
-  gap: 6px;
-  margin-top: 8px;
+  gap: var(--hf-s-xs);
+  margin-top: var(--hf-s-sm);
   flex-wrap: wrap;
 }
 
 .profile-chip {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  font-size: 10px;
-  padding: 3px 10px;
-  border-radius: 999px;
+  gap: var(--hf-s-xs);
+  font-size: var(--hf-f-micro);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
   background: rgba(var(--accent-rgb), 0.05);
   color: var(--text-dim);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
@@ -1670,15 +1670,15 @@ function savePerson() {
 }
 
 .pc-icon {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   line-height: 1;
 }
 
 /* ---- 圈子（INCR-545） ---- */
 .card-circles {
   display: flex;
-  gap: 6px;
-  margin-top: 8px;
+  gap: var(--hf-s-xs);
+  margin-top: var(--hf-s-sm);
   flex-wrap: wrap;
   align-items: center;
 }
@@ -1686,10 +1686,10 @@ function savePerson() {
 .circle-chip {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  font-size: 10px;
-  padding: 3px 10px;
-  border-radius: 999px;
+  gap: var(--hf-s-xs);
+  font-size: var(--hf-f-micro);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
   background: rgba(var(--accent-rgb), 0.08);
   color: var(--accent);
   border: 1px solid rgba(var(--accent-rgb), 0.14);
@@ -1697,7 +1697,7 @@ function savePerson() {
 }
 
 .circle-more {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: var(--text-faint);
 }
 
@@ -1705,14 +1705,14 @@ function savePerson() {
 .card-prompt-toggle {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  margin-top: 8px;
-  padding: 4px 10px;
-  border-radius: 999px;
+  gap: var(--hf-s-xs);
+  margin-top: var(--hf-s-sm);
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
   border: 1px solid rgba(var(--accent-rgb), 0.14);
   background: rgba(var(--accent-rgb), 0.04);
   color: var(--text-dim);
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   cursor: pointer;
   transition: all 0.2s;
 }
@@ -1729,17 +1729,17 @@ function savePerson() {
 }
 
 .cpt-icon {
-  font-size: 11px;
+  font-size: var(--hf-icon-micro);
   line-height: 1;
 }
 
 .card-prompts {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  margin-top: 8px;
-  padding: 10px;
-  border-radius: 10px;
+  gap: var(--hf-s-sm);
+  margin-top: var(--hf-s-sm);
+  padding: var(--hf-s-sm);
+  border-radius: var(--hf-r-md);
   background: rgba(var(--accent-rgb), 0.04);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
 }
@@ -1748,8 +1748,8 @@ function savePerson() {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 6px;
-  padding-bottom: 8px;
+  gap: var(--hf-s-xs);
+  padding-bottom: var(--hf-s-sm);
   border-bottom: 1px dashed rgba(var(--accent-rgb), 0.14);
 }
 
@@ -1757,11 +1757,11 @@ function savePerson() {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 
 .cp-group-title {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: var(--accent);
   opacity: 0.8;
   min-width: 24px;
@@ -1769,25 +1769,25 @@ function savePerson() {
 
 .cp-tag {
   display: inline-block;
-  font-size: 9px;
-  padding: 1px 6px;
-  margin-right: 5px;
-  border-radius: 999px;
+  font-size: var(--hf-f-micro);
+  padding: var(--hf-s-xxs) var(--hf-s-xs);
+  margin-right: var(--hf-s-xs);
+  border-radius: var(--hf-r-pill);
   background: rgba(var(--accent-rgb), 0.1);
   color: var(--accent);
   white-space: nowrap;
 }
 
 .cp-line {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   line-height: 1.6;
   color: var(--text-secondary, var(--text-dim));
 }
 
 .cp-chip {
-  font-size: 10px;
-  padding: 3px 9px;
-  border-radius: 999px;
+  font-size: var(--hf-f-micro);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
   background: rgba(var(--text-primary-rgb), 0.05);
   color: var(--text-dim);
   border: 1px solid rgba(var(--text-primary-rgb), 0.06);
@@ -1806,7 +1806,7 @@ function savePerson() {
   cursor: pointer;
   opacity: 0;
   transition: all 0.2s;
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1825,12 +1825,12 @@ function savePerson() {
 .card-cadence {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  margin-top: 10px;
-  padding: 4px 10px;
-  border-radius: 999px;
+  gap: var(--hf-s-xs);
+  margin-top: var(--hf-s-sm);
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
   border: 1px solid transparent;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
 }
 
 .cc-dot {
@@ -1885,20 +1885,20 @@ function savePerson() {
 .modal-card {
   background: linear-gradient(180deg, rgba(30, 26, 22, 0.98), rgba(18, 15, 12, 0.98));
   border: 1px solid rgba(var(--accent-rgb), 0.12);
-  border-radius: 16px;
-  padding: 28px;
+  border-radius: var(--hf-r-lg);
+  padding: var(--hf-s-2xl);
   width: 380px;
   max-width: 90vw;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: var(--hf-s-md);
   max-height: 86vh;
   overflow-y: auto;
   box-shadow: 0 24px 64px rgba(0, 0, 0, 0.4), 0 0 40px rgba(var(--accent-rgb), 0.03);
 }
 
 .modal-card h3 {
-  font-size: 16px;
+  font-size: var(--hf-f-md);
   font-weight: 500;
   color: var(--text-high);
   margin: 0;
@@ -1908,13 +1908,13 @@ function savePerson() {
 
 .form-input,
 .form-textarea {
-  padding: 12px;
+  padding: var(--hf-s-md);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
-  border-radius: 10px;
+  border-radius: var(--hf-r-md);
   background: var(--card-bg);
   color: rgba(var(--text-primary-rgb), 0.75);
   font-family: inherit;
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   outline: none;
   transition: border-color 0.2s;
 }
@@ -1935,17 +1935,17 @@ function savePerson() {
 
 .rel-pick {
   display: flex;
-  gap: 6px;
+  gap: var(--hf-s-xs);
   flex-wrap: wrap;
 }
 
 .rel-btn {
-  padding: 6px 14px;
-  border-radius: 999px;
+  padding: var(--hf-s-xs) var(--hf-s-md);
+  border-radius: var(--hf-r-pill);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   background: transparent;
   color: var(--text-dim);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   cursor: pointer;
   font-family: inherit;
   transition: all 0.2s;
@@ -1965,8 +1965,8 @@ function savePerson() {
 .form-row {
   display: flex;
   align-items: center;
-  gap: 10px;
-  font-size: 13px;
+  gap: var(--hf-s-sm);
+  font-size: var(--hf-f-sm);
   color: var(--text-secondary);
 }
 
@@ -1987,27 +1987,27 @@ function savePerson() {
 .form-block {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .form-block-label {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: var(--text-secondary);
 }
 
 .cadence-pick {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 
 .cadence-btn {
-  padding: 6px 12px;
-  border-radius: 999px;
+  padding: var(--hf-s-xs) var(--hf-s-md);
+  border-radius: var(--hf-r-pill);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   background: transparent;
   color: var(--text-dim);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
   transition: all 0.2s;
@@ -2025,7 +2025,7 @@ function savePerson() {
 }
 
 .form-block-hint {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-faint);
 }
 
@@ -2033,38 +2033,38 @@ function savePerson() {
 .profile-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .profile-field {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--hf-s-xs);
 }
 
 .pf-label {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-faint);
 }
 
 .pf-input {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
 }
 
 /* ---- 圈子录入（INCR-545） ---- */
 .circle-pick {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 
 .circle-preset {
-  padding: 6px 12px;
-  border-radius: 999px;
+  padding: var(--hf-s-xs) var(--hf-s-md);
+  border-radius: var(--hf-r-pill);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   background: transparent;
   color: var(--text-dim);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
   transition: all 0.2s;
@@ -2083,7 +2083,7 @@ function savePerson() {
 
 .circle-input-row {
   display: flex;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 
 .circle-input {
@@ -2091,12 +2091,12 @@ function savePerson() {
 }
 
 .circle-add {
-  padding: 0 14px;
-  border-radius: 8px;
+  padding: 0 var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.15);
   background: rgba(var(--accent-rgb), 0.06);
   color: var(--accent);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
   transition: all 0.2s;
@@ -2109,7 +2109,7 @@ function savePerson() {
 .circle-chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 
 .circle-chip-x {
@@ -2117,7 +2117,7 @@ function savePerson() {
   background: transparent;
   color: inherit;
   cursor: pointer;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   line-height: 1;
   padding: 0;
   opacity: 0.6;
@@ -2130,18 +2130,18 @@ function savePerson() {
 .modal-actions {
   display: flex;
   justify-content: flex-end;
-  gap: 8px;
-  margin-top: 4px;
+  gap: var(--hf-s-sm);
+  margin-top: var(--hf-s-xs);
 }
 
 .btn-cancel {
-  padding: 8px 20px;
-  border-radius: 999px;
+  padding: var(--hf-s-sm) var(--hf-s-xl);
+  border-radius: var(--hf-r-pill);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   background: transparent;
   color: var(--text-dim);
   font-family: inherit;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   cursor: pointer;
   transition: all 0.2s;
 }
@@ -2152,13 +2152,13 @@ function savePerson() {
 }
 
 .btn-save {
-  padding: 8px 20px;
-  border-radius: 999px;
+  padding: var(--hf-s-sm) var(--hf-s-xl);
+  border-radius: var(--hf-r-pill);
   border: none;
   background: var(--accent);
   color: var(--bg-primary);
   font-family: inherit;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-weight: 500;
   cursor: pointer;
   transition: all 0.2s;
@@ -2197,10 +2197,10 @@ function savePerson() {
   z-index: 1;
   display: flex;
   justify-content: center;
-  gap: 6px;
-  margin-bottom: 24px;
-  padding: 4px;
-  border-radius: 12px;
+  gap: var(--hf-s-xs);
+  margin-bottom: var(--hf-s-2xl);
+  padding: var(--hf-s-xs);
+  border-radius: var(--hf-r-md);
   background: rgba(var(--bg-card-rgb), 0.35);
   border: 1px solid rgba(var(--accent-rgb), 0.06);
 }
@@ -2208,13 +2208,13 @@ function savePerson() {
 .rh-tab {
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 8px 18px;
-  border-radius: 8px;
+  gap: var(--hf-s-xs);
+  padding: var(--hf-s-sm) var(--hf-s-lg);
+  border-radius: var(--hf-r-sm);
   border: none;
   background: transparent;
   color: var(--text-low);
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
   transition: all 0.25s ease;
@@ -2233,7 +2233,7 @@ function savePerson() {
 }
 
 .tab-icon {
-  font-size: 15px;
+  font-size: var(--hf-icon-micro);
 }
 
 .tab-label {
@@ -2249,8 +2249,8 @@ function savePerson() {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 20px;
-  border-radius: 16px;
+  padding: var(--hf-s-xl);
+  border-radius: var(--hf-r-lg);
   background: rgba(var(--bg-card-rgb), 0.3);
   border: 1px solid rgba(var(--accent-rgb), 0.06);
 }
@@ -2268,7 +2268,7 @@ function savePerson() {
 
 .ft-root-text {
   fill: var(--bg-primary);
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-weight: 600;
   dominant-baseline: central;
 }
@@ -2287,14 +2287,14 @@ function savePerson() {
 
 .ft-member-initial {
   fill: rgba(var(--text-primary-rgb), 0.75);
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-weight: 500;
   dominant-baseline: central;
 }
 
 .ft-member-name {
   fill: rgba(var(--text-primary-rgb), 0.45);
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
 }
 
 
@@ -2306,19 +2306,19 @@ function savePerson() {
   z-index: 1;
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: var(--hf-s-xl);
 }
 
 /* ---- 留座卡片列表 ---- */
 .ms-list {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .ms-card {
-  padding: 16px;
-  border-radius: 14px;
+  padding: var(--hf-s-lg);
+  border-radius: var(--hf-r-lg);
   background: rgba(var(--bg-card-rgb), 0.35);
   border: 1px solid;
   transition: all 0.25s ease;
@@ -2360,11 +2360,11 @@ function savePerson() {
 .ms-card-top {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 
 .ms-reason-icon {
-  font-size: 24px;
+  font-size: var(--hf-icon-lg);
   flex-shrink: 0;
 }
 
@@ -2373,24 +2373,24 @@ function savePerson() {
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--hf-s-xxs);
 }
 
 .ms-card-name {
-  font-size: 15px;
+  font-size: var(--hf-f-base);
   font-weight: 500;
   color: rgba(var(--text-primary-rgb), 0.85);
 }
 
 .ms-card-rel {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-low);
 }
 
 .ms-reason-tag {
-  font-size: 10px;
-  padding: 3px 10px;
-  border-radius: 999px;
+  font-size: var(--hf-f-micro);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
   font-weight: 450;
   flex-shrink: 0;
 }
@@ -2414,34 +2414,34 @@ function savePerson() {
 }
 
 .ms-card-msg {
-  margin: 10px 0 0;
-  font-size: 12px;
+  margin: var(--hf-s-sm) 0 0;
+  font-size: var(--hf-f-xs);
   line-height: 1.6;
   color: var(--text-medium);
-  padding-top: 10px;
+  padding-top: var(--hf-s-sm);
   border-top: 1px solid rgba(var(--accent-rgb), 0.06);
 }
 
 .ms-card-date {
   display: block;
-  margin-top: 8px;
-  font-size: 10px;
+  margin-top: var(--hf-s-sm);
+  font-size: var(--hf-f-micro);
   color: var(--text-faint);
 }
 
 /* ---- 添加留座表单 ---- */
 .ms-form {
-  padding: 24px;
-  border-radius: 16px;
+  padding: var(--hf-s-2xl);
+  border-radius: var(--hf-r-lg);
   background: rgba(var(--bg-card-rgb), 0.35);
   border: 1px solid rgba(var(--accent-rgb), 0.06);
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--hf-s-md);
 }
 
 .ms-form-title {
-  font-size: 15px;
+  font-size: var(--hf-f-base);
   font-weight: 500;
   color: rgba(var(--text-primary-rgb), 0.8);
   margin: 0;
@@ -2451,13 +2451,13 @@ function savePerson() {
 
 .ms-input,
 .ms-textarea {
-  padding: 10px 12px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
-  border-radius: 10px;
+  border-radius: var(--hf-r-md);
   background: var(--card-bg);
   color: rgba(var(--text-primary-rgb), 0.75);
   font-family: inherit;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   outline: none;
   transition: border-color 0.2s;
 }
@@ -2478,17 +2478,17 @@ function savePerson() {
 
 .ms-reason-pick {
   display: flex;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 
 .ms-reason-btn {
   flex: 1;
-  padding: 7px 0;
-  border-radius: 8px;
+  padding: var(--hf-s-sm) 0;
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   background: transparent;
   color: var(--text-dim);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
   transition: all 0.2s;
@@ -2506,13 +2506,13 @@ function savePerson() {
 }
 
 .ms-submit {
-  padding: 10px 0;
-  border-radius: 10px;
+  padding: var(--hf-s-sm) 0;
+  border-radius: var(--hf-r-md);
   border: none;
   background: var(--accent);
   color: var(--bg-primary);
   font-family: inherit;
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-weight: 500;
   cursor: pointer;
   transition: all 0.2s;
@@ -2539,7 +2539,7 @@ function savePerson() {
   }
 
   .rh-network {
-    padding: 22px;
+    padding: var(--hf-s-xl);
   }
 }
 
@@ -2549,142 +2549,142 @@ function savePerson() {
   }
 
   .rh-network {
-    padding: 20px;
+    padding: var(--hf-s-xl);
   }
 
   .person-card {
-    padding: 14px;
+    padding: var(--hf-s-md);
   }
 }
 
-.rh-controls { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
-.rh-control-row { display: flex; gap: 8px; }
-.rh-search-input { flex: 1; padding: 8px 12px; border: 1px solid rgba(var(--accent-rgb), 0.1); border-radius: 8px; background: var(--card-bg); color: rgba(var(--text-primary-rgb), 0.75); font-size: 13px; font-family: inherit; outline: none; }
+.rh-controls { position: relative; z-index: 1; display: flex; flex-direction: column; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-lg); }
+.rh-control-row { display: flex; gap: var(--hf-s-sm); }
+.rh-search-input { flex: 1; padding: var(--hf-s-sm) var(--hf-s-md); border: 1px solid rgba(var(--accent-rgb), 0.1); border-radius: var(--hf-r-sm); background: var(--card-bg); color: rgba(var(--text-primary-rgb), 0.75); font-size: var(--hf-f-sm); font-family: inherit; outline: none; }
 .rh-search-input:focus { border-color: rgba(var(--accent-rgb), 0.25); }
-.rh-sort-select { padding: 8px 12px; border: 1px solid rgba(var(--accent-rgb), 0.1); border-radius: 8px; background: var(--card-bg); color: var(--text-secondary); font-size: 12px; font-family: inherit; outline: none; cursor: pointer; }
+.rh-sort-select { padding: var(--hf-s-sm) var(--hf-s-md); border: 1px solid rgba(var(--accent-rgb), 0.1); border-radius: var(--hf-r-sm); background: var(--card-bg); color: var(--text-secondary); font-size: var(--hf-f-xs); font-family: inherit; outline: none; cursor: pointer; }
 .rh-sort-select:focus { border-color: rgba(var(--accent-rgb), 0.25); }
-.rh-rel-filters { display: flex; flex-wrap: wrap; gap: 4px; }
+.rh-rel-filters { display: flex; flex-wrap: wrap; gap: var(--hf-s-xs); }
 .rh-rel-filter {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-   padding: 4px 10px; border-radius: 6px; border: 1px solid rgba(var(--accent-rgb), 0.08); background: transparent; color: var(--text-dim); font-size: 11px; font-family: inherit; cursor: pointer; transition: all 0.2s; 
-  min-height: 26px;
+   padding: var(--hf-s-xs) var(--hf-s-sm); border-radius: var(--hf-r-xs); border: 1px solid rgba(var(--accent-rgb), 0.08); background: transparent; color: var(--text-dim); font-size: var(--hf-f-xs); font-family: inherit; cursor: pointer; transition: all 0.2s; 
+  min-height: var(--hf-ctrl-mini);
 }
 .rh-rel-filter:hover { border-color: rgba(var(--accent-rgb), 0.2); color: rgba(var(--text-primary-rgb), 0.6); }
 .rh-rel-filter.active { background: rgba(var(--accent-rgb), 0.1); border-color: rgba(var(--accent-rgb), 0.3); color: var(--accent); }
 
 /* 圈子筛选（INCR-545） */
-.rh-circle-filters { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.rh-circle-filters { display: flex; flex-wrap: wrap; gap: var(--hf-s-xs); margin-top: var(--hf-s-xs); }
 .rh-circle-filter {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  padding: 4px 10px;
-  border-radius: 6px;
+  gap: var(--hf-s-xs);
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  border-radius: var(--hf-r-xs);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   background: transparent;
   color: var(--text-dim);
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
   transition: all 0.2s;
-  min-height: 26px;
+  min-height: var(--hf-ctrl-mini);
 }
 .rh-circle-filter:hover { border-color: rgba(var(--accent-rgb), 0.2); color: rgba(var(--text-primary-rgb), 0.6); }
 .rh-circle-filter.active { background: rgba(var(--accent-rgb), 0.1); border-color: rgba(var(--accent-rgb), 0.3); color: var(--accent); }
-.rcf-n { font-size: 10px; opacity: 0.7; }
+.rcf-n { font-size: var(--hf-f-micro); opacity: 0.7; }
 
 /* ============================================================
    重复联系人检测 / 合并（INCR-549）
    ============================================================ */
 .rh-dupes {
-  margin-top: 12px;
-  padding: 12px 14px;
-  border-radius: 10px;
+  margin-top: var(--hf-s-md);
+  padding: var(--hf-s-md) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
   background: rgba(var(--accent-rgb), 0.03);
 }
-.rd-head { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
-.rd-title { font-size: 13px; color: var(--text-primary); }
-.rd-sub { font-size: 11px; color: var(--text-dim); }
+.rd-head { display: flex; align-items: center; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-sm); }
+.rd-title { font-size: var(--hf-f-sm); color: var(--text-primary); }
+.rd-sub { font-size: var(--hf-f-xs); color: var(--text-dim); }
 .rd-count {
   margin-left: auto;
-  font-size: 11px;
-  padding: 1px 8px;
-  border-radius: 8px;
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
   background: rgba(var(--accent-rgb), 0.12);
   color: var(--accent);
 }
-.rd-list { display: flex; flex-direction: column; gap: 6px; }
+.rd-list { display: flex; flex-direction: column; gap: var(--hf-s-xs); }
 .rd-item {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 6px 10px;
-  border-radius: 8px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
   background: rgba(255, 255, 255, 0.02);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
 }
 .rd-level {
-  font-size: 10px;
-  padding: 1px 6px;
-  border-radius: 6px;
+  font-size: var(--hf-f-micro);
+  padding: var(--hf-s-xxs) var(--hf-s-xs);
+  border-radius: var(--hf-r-xs);
   border: 1px solid;
   flex-shrink: 0;
 }
 .rd-names { color: var(--text-primary); }
-.rd-reasons { color: var(--text-dim); font-size: 11px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.rd-score { margin-left: auto; font-size: 11px; color: var(--text-dim); }
+.rd-reasons { color: var(--text-dim); font-size: var(--hf-f-xs); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rd-score { margin-left: auto; font-size: var(--hf-f-xs); color: var(--text-dim); }
 .rd-merge {
   flex-shrink: 0;
-  padding: 3px 12px;
-  border-radius: 6px;
+  padding: var(--hf-s-xxs) var(--hf-s-md);
+  border-radius: var(--hf-r-xs);
   border: 1px solid rgba(var(--accent-rgb), 0.25);
   background: transparent;
   color: var(--accent);
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
   transition: all 0.2s;
-  min-height: 26px;
+  min-height: var(--hf-ctrl-mini);
 }
 .rd-merge:hover { background: rgba(var(--accent-rgb), 0.12); }
 .rd-merge-card { max-width: 380px; }
-.rd-merge-sub { font-size: 12px; color: var(--text-dim); margin: 6px 0 12px; line-height: 1.5; }
-.rd-merge-row { display: flex; align-items: center; gap: 8px; padding: 6px 0; font-size: 13px; }
+.rd-merge-sub { font-size: var(--hf-f-xs); color: var(--text-dim); margin: var(--hf-s-xs) 0 var(--hf-s-md); line-height: 1.5; }
+.rd-merge-row { display: flex; align-items: center; gap: var(--hf-s-sm); padding: var(--hf-s-xs) 0; font-size: var(--hf-f-sm); }
 .rd-merge-tag {
-  font-size: 10px;
-  padding: 1px 8px;
-  border-radius: 6px;
+  font-size: var(--hf-f-micro);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-xs);
   flex-shrink: 0;
 }
 .rd-merge-tag.keep { background: rgba(52, 211, 153, 0.15); color: #34d399; }
 .rd-merge-tag.drop { background: rgba(148, 163, 184, 0.15); color: #94a3b8; }
 .rd-merge-name { color: var(--text-primary); }
-.rd-merge-note { margin-left: auto; font-size: 11px; color: var(--text-dim); }
+.rd-merge-note { margin-left: auto; font-size: var(--hf-f-xs); color: var(--text-dim); }
 
 /* 480px: 极紧凑 — 窄屏 */
 @media (max-width: 480px) {
   .overview-row {
     grid-template-columns: 1fr;
-    gap: 8px;
+    gap: var(--hf-s-sm);
   }
 
   .overview-card {
     flex-direction: row;
     align-items: center;
-    padding: 12px 14px;
-    gap: 10px;
+    padding: var(--hf-s-md) var(--hf-s-md);
+    gap: var(--hf-s-sm);
   }
 
   .overview-card .ov-label {
-    font-size: 11px;
+    font-size: var(--hf-f-xs);
     min-width: 60px;
 }
 
   .overview-card .ov-value {
-    font-size: 18px;
+    font-size: var(--hf-f-lg);
   }
 
   .overview-card .ov-note {
@@ -2696,7 +2696,7 @@ function savePerson() {
   }
 
   .person-card {
-    padding: 12px;
+    padding: var(--hf-s-md);
   }
 }
 :deep(.room-layout){position:relative;z-index:1}
@@ -2711,14 +2711,14 @@ function savePerson() {
   z-index: 900;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 10px 18px;
-  border-radius: 999px;
+  gap: var(--hf-s-xs);
+  padding: var(--hf-s-sm) var(--hf-s-lg);
+  border-radius: var(--hf-r-pill);
   border: 1px solid rgba(var(--accent-rgb), 0.3);
   background: linear-gradient(180deg, rgba(46, 38, 30, 0.98), rgba(28, 23, 18, 0.98));
   color: var(--accent);
   font-family: inherit;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   letter-spacing: 1px;
   cursor: pointer;
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
@@ -2731,7 +2731,7 @@ function savePerson() {
 }
 
 .ql-fab-icon {
-  font-size: 15px;
+  font-size: var(--hf-icon-micro);
 }
 
 .ql-card {
@@ -2741,7 +2741,7 @@ function savePerson() {
 .ql-sub {
   margin: -6px 0 0;
   text-align: center;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-dim);
   letter-spacing: 0.5px;
 }
@@ -2749,11 +2749,11 @@ function savePerson() {
 .ql-block {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .ql-label {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-dim);
   letter-spacing: 1px;
 }
@@ -2761,20 +2761,20 @@ function savePerson() {
 .ql-persons {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 
 .ql-person {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 4px 10px 4px 4px;
-  border-radius: 999px;
+  gap: var(--hf-s-xs);
+  padding: var(--hf-s-xs) var(--hf-s-sm) var(--hf-s-xs) var(--hf-s-xs);
+  border-radius: var(--hf-r-pill);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   background: transparent;
   color: var(--text-dim);
   font-family: inherit;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   cursor: pointer;
   transition: all 0.2s;
 }
@@ -2797,18 +2797,18 @@ function savePerson() {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: #fff;
 }
 
 .ql-more {
   align-self: flex-start;
-  padding: 2px 8px;
-  border-radius: 6px;
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-xs);
   border: none;
   background: transparent;
   color: var(--text-dim);
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
 }
@@ -2820,17 +2820,17 @@ function savePerson() {
 .ql-kinds {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 
 .ql-kind {
-  padding: 5px 12px;
-  border-radius: 999px;
+  padding: var(--hf-s-xs) var(--hf-s-md);
+  border-radius: var(--hf-r-pill);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   background: transparent;
   color: var(--text-dim);
   font-family: inherit;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   cursor: pointer;
   transition: all 0.2s;
 }
@@ -2846,13 +2846,13 @@ function savePerson() {
 }
 
 .ql-summary {
-  padding: 10px 12px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
-  border-radius: 10px;
+  border-radius: var(--hf-r-md);
   background: var(--card-bg);
   color: rgba(var(--text-primary-rgb), 0.75);
   font-family: inherit;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   outline: none;
   resize: vertical;
   transition: border-color 0.2s;
@@ -2870,26 +2870,26 @@ function savePerson() {
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 8px;
-  margin-top: 4px;
+  gap: var(--hf-s-sm);
+  margin-top: var(--hf-s-xs);
 }
 
 .ql-saved {
   margin-right: auto;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: #34d399;
 }
 
 .ql-recent {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--hf-s-xs);
   border-top: 1px solid rgba(var(--accent-rgb), 0.08);
-  padding-top: 12px;
+  padding-top: var(--hf-s-md);
 }
 
 .ql-recent-title {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-dim);
   letter-spacing: 1px;
 }
@@ -2897,8 +2897,8 @@ function savePerson() {
 .ql-recent-item {
   display: flex;
   align-items: baseline;
-  gap: 8px;
-  font-size: 12px;
+  gap: var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
 }
 
 .ql-recent-kind {
@@ -2920,7 +2920,7 @@ function savePerson() {
 
 .ql-recent-day {
   flex: none;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--text-primary-rgb), 0.35);
 }
 </style>

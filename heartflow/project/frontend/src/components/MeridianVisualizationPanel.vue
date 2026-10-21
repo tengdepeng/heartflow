@@ -222,38 +222,38 @@ function trendArrow(t: string): string {
 .mvp {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding: 16px;
+  gap: var(--hf-s-md);
+  padding: var(--hf-s-lg);
   border: 1px solid var(--border, rgba(120, 140, 120, 0.25));
-  border-radius: 12px;
+  border-radius: var(--hf-r-md);
   background: var(--bg-surface, rgba(255, 255, 255, 0.03));
 }
 .mvp-head {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--hf-s-xxs);
 }
 .mvp-title {
-  font-size: 15px;
+  font-size: var(--hf-f-base);
   font-weight: 600;
   color: var(--text, #e8ece4);
 }
 .mvp-sub {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-dim, rgba(232, 224, 216, 0.48));
 }
 .mvp-tabs {
   display: flex;
-  gap: 4px;
+  gap: var(--hf-s-xs);
   flex-wrap: wrap;
 }
 .mvp-tab {
-  padding: 4px 12px;
-  border-radius: 999px;
+  padding: var(--hf-s-xs) var(--hf-s-md);
+  border-radius: var(--hf-r-pill);
   border: 1px solid rgba(255, 255, 255, 0.06);
   background: transparent;
   color: var(--text-dim, rgba(232, 224, 216, 0.48));
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   cursor: pointer;
   font-family: inherit;
   transition: all 0.2s;
@@ -270,52 +270,52 @@ function trendArrow(t: string): string {
 .mvp-block {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 12px;
-  border-radius: 10px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.03);
 }
 .mvp-block-label {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-weight: 600;
   color: var(--accent, #d4a574);
 }
 .mvp-block-label--gap {
-  margin-top: 6px;
+  margin-top: var(--hf-s-xs);
 }
 .mvp-stats {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .mvp-stat {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2px;
-  padding: 8px 4px;
-  border-radius: 8px;
+  gap: var(--hf-s-xxs);
+  padding: var(--hf-s-sm) var(--hf-s-xs);
+  border-radius: var(--hf-r-sm);
   background: rgba(255, 255, 255, 0.03);
 }
 .mvp-stat-value {
-  font-size: 18px;
+  font-size: var(--hf-f-lg);
   font-weight: 600;
   color: var(--text, #e8ece4);
   font-variant-numeric: tabular-nums;
 }
 .mvp-stat-label {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-dim, rgba(232, 224, 216, 0.48));
 }
 .mvp-best-worst {
   display: flex;
-  gap: 8px;
+  gap: var(--hf-s-sm);
   flex-wrap: wrap;
 }
 .mvp-bw-chip {
-  font-size: 11px;
-  padding: 2px 8px;
-  border-radius: 999px;
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
 }
 .mvp-bw-chip.good {
   background: rgba(138, 154, 122, 0.2);
@@ -328,15 +328,15 @@ function trendArrow(t: string): string {
 .mvp-hour-advice {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 .mvp-hour-item {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 12px;
-  padding: 6px 10px;
-  border-radius: 8px;
+  gap: var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
   background: rgba(255, 255, 255, 0.02);
 }
 .mvp-hour-item.current {
@@ -344,9 +344,9 @@ function trendArrow(t: string): string {
   border: 1px solid rgba(138, 154, 122, 0.25);
 }
 .mvp-hour-tag {
-  font-size: 10px;
-  padding: 1px 6px;
-  border-radius: 999px;
+  font-size: var(--hf-f-micro);
+  padding: var(--hf-s-xxs) var(--hf-s-xs);
+  border-radius: var(--hf-r-pill);
   background: rgba(255, 255, 255, 0.06);
   color: var(--text-dim, rgba(232, 224, 216, 0.48));
   white-space: nowrap;
@@ -372,15 +372,15 @@ function trendArrow(t: string): string {
 .mvp-clock {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--hf-s-xs);
 }
 .mvp-clock-node {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 12px;
-  padding: 4px 8px;
-  border-radius: 6px;
+  gap: var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  border-radius: var(--hf-r-xs);
 }
 .mvp-clock-node.current {
   background: rgba(138, 154, 122, 0.1);
@@ -402,14 +402,14 @@ function trendArrow(t: string): string {
 .mvp-clock-bar {
   flex: 1;
   height: 6px;
-  border-radius: 999px;
+  border-radius: var(--hf-r-pill);
   background: rgba(255, 255, 255, 0.06);
   overflow: hidden;
 }
 .mvp-clock-fill {
   display: block;
   height: 100%;
-  border-radius: 999px;
+  border-radius: var(--hf-r-pill);
   background: var(--accent, #d4a574);
 }
 .mvp-clock-rate {
@@ -421,13 +421,13 @@ function trendArrow(t: string): string {
 .mvp-heatmap {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--hf-s-xs);
 }
 .mvp-heat-row {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 12px;
+  gap: var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
 }
 .mvp-heat-organ {
   color: var(--text, #e8ece4);
@@ -436,13 +436,13 @@ function trendArrow(t: string): string {
 }
 .mvp-heat-cells {
   display: flex;
-  gap: 3px;
+  gap: var(--hf-s-xxs);
   flex: 1;
 }
 .mvp-heat-cell {
   width: 18px;
   height: 18px;
-  border-radius: 4px;
+  border-radius: var(--hf-r-xs);
   background: rgba(255, 255, 255, 0.04);
 }
 .mvp-heat-cell.lv-0 {
@@ -482,8 +482,8 @@ function trendArrow(t: string): string {
 .mvp-elements {
   display: flex;
   justify-content: space-around;
-  gap: 8px;
-  padding: 12px 0;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-md) 0;
 }
 .mvp-element {
   width: 48px;
@@ -496,19 +496,19 @@ function trendArrow(t: string): string {
   background: rgba(255, 255, 255, 0.03);
 }
 .mvp-element-name {
-  font-size: 16px;
+  font-size: var(--hf-f-md);
   font-weight: 600;
   color: var(--text, #e8ece4);
 }
 .mvp-relations {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 .mvp-relation {
-  font-size: 11px;
-  padding: 2px 8px;
-  border-radius: 999px;
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
 }
 .mvp-relation.generating {
   background: rgba(138, 154, 122, 0.2);
@@ -520,7 +520,7 @@ function trendArrow(t: string): string {
 }
 .mvp-trend-select {
   display: flex;
-  gap: 4px;
+  gap: var(--hf-s-xs);
   flex-wrap: wrap;
 }
 .mvp-trend-chip {
@@ -528,17 +528,17 @@ function trendArrow(t: string): string {
   align-items: center;
   justify-content: center;
   
-  padding: 3px 10px;
-  border-radius: 999px;
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
   border: 1px solid rgba(255, 255, 255, 0.06);
   background: transparent;
   color: var(--text-dim, rgba(232, 224, 216, 0.48));
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   cursor: pointer;
   font-family: inherit;
   transition: all 0.2s;
 
-  min-height: 26px;
+  min-height: var(--hf-ctrl-mini);
 }
 .mvp-trend-chip:hover {
   color: var(--text, #e8ece4);
@@ -551,15 +551,15 @@ function trendArrow(t: string): string {
 .mvp-trend {
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: var(--hf-s-xxs);
   max-height: 220px;
   overflow-y: auto;
 }
 .mvp-trend-point {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 12px;
+  gap: var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
 }
 .mvp-trend-date {
   color: var(--text-dim, rgba(232, 224, 216, 0.48));
@@ -569,14 +569,14 @@ function trendArrow(t: string): string {
 .mvp-trend-bar {
   flex: 1;
   height: 6px;
-  border-radius: 999px;
+  border-radius: var(--hf-r-pill);
   background: rgba(255, 255, 255, 0.06);
   overflow: hidden;
 }
 .mvp-trend-fill {
   display: block;
   height: 100%;
-  border-radius: 999px;
+  border-radius: var(--hf-r-pill);
   background: var(--accent, #d4a574);
 }
 .mvp-trend-rate {
@@ -586,7 +586,7 @@ function trendArrow(t: string): string {
   font-variant-numeric: tabular-nums;
 }
 .mvp-empty {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-dim, rgba(232, 224, 216, 0.48));
   margin: 0;
 }

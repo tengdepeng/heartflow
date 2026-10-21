@@ -225,9 +225,9 @@ function rebuildTimeline() {
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding: 18px;
-  border-radius: 18px;
+  gap: var(--hf-s-md);
+  padding: var(--hf-s-lg);
+  border-radius: var(--hf-r-lg);
   background: rgba(14, 16, 24, 0.42);
   border: 1px solid rgba(255, 255, 255, 0.06);
   backdrop-filter: blur(10px);
@@ -236,30 +236,30 @@ function rebuildTimeline() {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 .fg-panel-title {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-weight: 600;
   letter-spacing: 1px;
   color: rgba(240, 242, 255, 0.92);
 }
 .fg-panel-sub {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   letter-spacing: 1px;
   color: var(--text-low);
 }
 .fg-block {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 12px;
-  border-radius: 12px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.05);
 }
 .fg-block-label {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   font-weight: 600;
   letter-spacing: 1px;
   color: var(--text-medium);
@@ -267,31 +267,31 @@ function rebuildTimeline() {
 .fg-form {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--hf-s-xs);
   flex-wrap: wrap;
 }
 .fg-select,
 .fg-input {
-  padding: 7px 9px;
+  padding: var(--hf-s-sm) var(--hf-s-sm);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   background: rgba(255, 255, 255, 0.04);
   color: rgba(240, 242, 255, 0.85);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   outline: none;
 }
 .fg-select option { background: #14161d; color: rgba(240, 242, 255, 0.85); }
 .fg-input { width: 130px; }
 .fg-input-sm { width: 92px; }
-.fg-input-xs { width: 64px; padding: 4px 6px; }
+.fg-input-xs { width: 64px; padding: var(--hf-s-xs) var(--hf-s-xs); }
 .fg-btn {
-  padding: 7px 14px;
-  border-radius: 9px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(255, 255, 255, 0.08);
   background: rgba(255, 255, 255, 0.05);
   color: rgba(240, 242, 255, 0.85);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
   transition: background 0.2s ease;
@@ -306,8 +306,8 @@ function rebuildTimeline() {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-   padding: 4px 10px; font-size: 11px; 
-  min-height: 26px;
+   padding: var(--hf-s-xs) var(--hf-s-sm); font-size: var(--hf-f-xs); 
+  min-height: var(--hf-ctrl-mini);
 }
 .fg-list {
   list-style: none;
@@ -315,15 +315,15 @@ function rebuildTimeline() {
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 .fg-goal,
 .fg-inv {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  padding: 10px 12px;
-  border-radius: 10px;
+  gap: var(--hf-s-xs);
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.025);
   border: 1px solid rgba(255, 255, 255, 0.04);
 }
@@ -331,20 +331,20 @@ function rebuildTimeline() {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  font-size: 13px;
+  gap: var(--hf-s-sm);
+  font-size: var(--hf-f-sm);
 }
 .fg-goal-name { color: rgba(240, 242, 255, 0.9); }
-.fg-goal-amount { font-size: 12px; color: var(--text-medium); }
+.fg-goal-amount { font-size: var(--hf-f-xs); color: var(--text-medium); }
 .fg-goal-bar {
   height: 5px;
-  border-radius: 3px;
+  border-radius: var(--hf-r-hair);
   background: rgba(255, 255, 255, 0.06);
   overflow: hidden;
 }
 .fg-goal-bar-fill {
   height: 100%;
-  border-radius: 3px;
+  border-radius: var(--hf-r-hair);
   background: linear-gradient(90deg, rgba(138, 154, 122, 0.6), #b8c4a0);
   transition: width 0.4s ease;
 }
@@ -352,20 +352,20 @@ function rebuildTimeline() {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
-.fg-goal-term { font-size: 11px; color: var(--text-low); }
-.fg-goal-done { font-size: 11px; color: #8a9a7a; }
+.fg-goal-term { font-size: var(--hf-f-xs); color: var(--text-low); }
+.fg-goal-done { font-size: var(--hf-f-xs); color: #8a9a7a; }
 .fg-goal-actions {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 .fg-ov {
   display: flex;
-  gap: 14px;
+  gap: var(--hf-s-md);
   flex-wrap: wrap;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-medium);
 }
 .fg-pos { color: #8a9a7a; }
@@ -373,38 +373,38 @@ function rebuildTimeline() {
 .fg-health {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .fg-score-big {
-  font-size: 30px;
+  font-size: var(--hf-f-3xl);
   font-weight: 700;
 }
-.fg-score-unit { font-size: 12px; font-weight: 400; color: var(--text-low); }
-.fg-health-grade { font-size: 13px; font-weight: 600; }
+.fg-score-unit { font-size: var(--hf-f-xs); font-weight: 400; color: var(--text-low); }
+.fg-health-grade { font-size: var(--hf-f-sm); font-weight: 600; }
 .fg-suggest {
   margin: 0;
-  padding-left: 18px;
-  font-size: 12px;
+  padding-left: var(--hf-s-lg);
+  font-size: var(--hf-f-xs);
   color: var(--text-medium);
   line-height: 1.7;
 }
 .fg-event {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 8px 10px;
-  border-radius: 9px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-sm) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
   background: rgba(255, 255, 255, 0.025);
   border: 1px solid rgba(255, 255, 255, 0.04);
 }
 .fg-event-icon { width: 24px; text-align: center; flex: none; }
-.fg-event-body { flex: 1; display: flex; flex-direction: column; gap: 2px; }
-.fg-event-title { font-size: 12px; color: rgba(240, 242, 255, 0.85); }
-.fg-event-desc { font-size: 11px; color: var(--text-low); }
-.fg-event-amount { font-size: 12px; color: #8a9a7a; }
+.fg-event-body { flex: 1; display: flex; flex-direction: column; gap: var(--hf-s-xxs); }
+.fg-event-title { font-size: var(--hf-f-xs); color: rgba(240, 242, 255, 0.85); }
+.fg-event-desc { font-size: var(--hf-f-xs); color: var(--text-low); }
+.fg-event-amount { font-size: var(--hf-f-xs); color: #8a9a7a; }
 .fg-empty {
   margin: 0;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-low);
 }
 </style>

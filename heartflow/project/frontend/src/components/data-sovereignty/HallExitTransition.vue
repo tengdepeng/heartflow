@@ -181,7 +181,7 @@ onUnmounted(() => {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 32px;
+  gap: var(--hf-s-3xl);
   overflow: hidden;
 }
 
@@ -211,10 +211,10 @@ onUnmounted(() => {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 20px;
+  gap: var(--hf-s-xl);
   text-align: center;
   max-width: 400px;
-  padding: 0 24px;
+  padding: 0 var(--hf-s-2xl);
 }
 
 .exit-icon-wrap {
@@ -232,7 +232,7 @@ onUnmounted(() => {
 }
 
 .exit-poem-text {
-  font-size: 18px;
+  font-size: var(--hf-f-lg);
   font-style: italic;
   color: var(--text-primary);
   line-height: 1.6;
@@ -240,7 +240,7 @@ onUnmounted(() => {
 }
 
 .exit-desc {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   color: var(--text-secondary);
   margin: 0;
   opacity: 0;
@@ -251,18 +251,18 @@ onUnmounted(() => {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
+  gap: var(--hf-s-sm);
   opacity: 0;
   animation: exitPoemFadeIn 0.5s ease 0.3s forwards;
 }
 
 .exit-complete-icon {
-  font-size: 28px;
+  font-size: var(--hf-icon-xl);
   color: var(--accent);
 }
 
 .exit-complete-text {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   color: var(--text-bright);
   margin: 0;
 }
@@ -275,13 +275,13 @@ onUnmounted(() => {
   width: 200px;
   height: 2px;
   background: rgba(var(--text-primary-rgb), 0.1);
-  border-radius: 1px;
+  border-radius: var(--hf-r-hair);
   overflow: hidden;
 }
 
 .exit-progress-bar {
   height: 100%;
-  border-radius: 1px;
+  border-radius: var(--hf-r-hair);
   transition: width 0.05s linear;
 }
 

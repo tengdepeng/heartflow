@@ -256,11 +256,11 @@ onMounted(() => {
   position: relative;
   max-width: 860px;
   margin: 0 auto;
-  padding: 48px 32px 100px;
+  padding: var(--hf-s-5xl) var(--hf-s-3xl) 100px;
   min-height: 100%;
   display: flex;
   flex-direction: column;
-  gap: 40px;
+  gap: var(--hf-s-4xl);
 }
 
 /* ---- 内部区块入场错位动画 ---- */
@@ -336,8 +336,8 @@ onMounted(() => {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  margin: 12px 0;
+  gap: var(--hf-s-sm);
+  margin: var(--hf-s-md) 0;
 }
 
 .orn-line {
@@ -353,13 +353,13 @@ onMounted(() => {
 }
 
 .orn-diamond {
-  font-size: 9px;
+  font-size: var(--hf-f-micro);
   color: var(--accent);
   opacity: 0.4;
 }
 
 .dining-title {
-  font-size: 28px;
+  font-size: var(--hf-f-3xl);
   font-weight: 600;
   font-family: var(--font-heading-zh);
   letter-spacing: 3px;
@@ -368,18 +368,18 @@ onMounted(() => {
 }
 
 .dining-subtitle {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: var(--text-secondary);
-  margin: 8px 0 0;
+  margin: var(--hf-s-sm) 0 0;
   letter-spacing: 1px;
 }
 
 /* ---- 通用 section ---- */
 .section-label {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-weight: 500;
   color: var(--text-secondary);
-  margin: 0 0 16px;
+  margin: 0 0 var(--hf-s-lg);
   letter-spacing: 0.5px;
 }
 
@@ -399,14 +399,14 @@ onMounted(() => {
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  margin-bottom: 20px;
+  margin-bottom: var(--hf-s-xl);
 }
 
 .table-surface {
   position: relative;
   width: 320px;
   height: 50px;
-  border-radius: 6px;
+  border-radius: var(--hf-r-xs);
   background: linear-gradient(
     180deg,
     rgba(140, 100, 60, 0.3) 0%,
@@ -422,7 +422,7 @@ onMounted(() => {
 .table-grain {
   position: absolute;
   inset: 4px;
-  border-radius: 3px;
+  border-radius: var(--hf-r-hair);
   background: repeating-linear-gradient(
     90deg,
     transparent,
@@ -491,7 +491,7 @@ onMounted(() => {
     rgba(220, 200, 160, 0.5) 0%,
     rgba(180, 160, 120, 0.4) 100%
   );
-  border-radius: 1px;
+  border-radius: var(--hf-r-hair);
 }
 
 @keyframes candle-flicker {
@@ -507,11 +507,11 @@ onMounted(() => {
 }
 
 .table-poem {
-  margin-top: 8px;
+  margin-top: var(--hf-s-sm);
 }
 
 .table-poem p {
-  font-size: 15px;
+  font-size: var(--hf-f-base);
   color: rgba(var(--text-primary-rgb), 0.65);
   margin: 0;
   line-height: 1.8;
@@ -519,28 +519,28 @@ onMounted(() => {
 }
 
 .poem-sub {
-  font-size: 12px !important;
+  font-size: var(--hf-f-xs) !important;
   color: var(--text-low) !important;
-  margin-top: 4px !important;
+  margin-top: var(--hf-s-xs) !important;
 }
 
 /* ---- 今日餐桌 ---- */
 .today-card {
-  border-radius: 16px;
+  border-radius: var(--hf-r-lg);
   background: var(--bg-card);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
-  padding: 20px;
-  margin-bottom: 16px;
+  padding: var(--hf-s-xl);
+  margin-bottom: var(--hf-s-lg);
 }
 
 .today-kitchen-link {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: var(--hf-s-md);
 }
 
 .today-icon {
-  font-size: 32px;
+  font-size: var(--hf-icon-2xl);
   flex-shrink: 0;
 }
 
@@ -548,30 +548,30 @@ onMounted(() => {
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--hf-s-xs);
   min-width: 0;
 }
 
 .today-title {
-  font-size: 15px;
+  font-size: var(--hf-f-base);
   font-weight: 500;
   color: rgba(var(--text-primary-rgb), 0.85);
 }
 
 .today-desc {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-low);
   line-height: 1.5;
 }
 
 .today-go-btn {
   flex-shrink: 0;
-  padding: 8px 16px;
-  border-radius: 999px;
+  padding: var(--hf-s-sm) var(--hf-s-lg);
+  border-radius: var(--hf-r-pill);
   border: 1px solid rgba(var(--accent-rgb), 0.15);
   background: rgba(var(--accent-rgb), 0.06);
   color: var(--accent);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
   transition: all 0.25s ease;
@@ -587,15 +587,15 @@ onMounted(() => {
 .table-notes {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .note-card {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 12px 16px;
-  border-radius: 12px;
+  gap: var(--hf-s-md);
+  padding: var(--hf-s-md) var(--hf-s-lg);
+  border-radius: var(--hf-r-md);
   background: var(--card-bg);
   border: 1px solid rgba(var(--accent-rgb), 0.06);
   transition: all 0.25s ease;
@@ -607,7 +607,7 @@ onMounted(() => {
 }
 
 .note-time {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.4);
   font-variant-numeric: tabular-nums;
   flex-shrink: 0;
@@ -615,7 +615,7 @@ onMounted(() => {
 }
 
 .note-title {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-weight: 500;
   color: rgba(var(--text-primary-rgb), 0.75);
   flex-shrink: 0;
@@ -626,7 +626,7 @@ onMounted(() => {
 }
 
 .note-excerpt {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-low);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -636,78 +636,78 @@ onMounted(() => {
 
 .table-empty {
   text-align: center;
-  padding: 32px 0;
+  padding: var(--hf-s-3xl) 0;
   color: rgba(var(--text-primary-rgb), 0.25);
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
 }
 
 .empty-icon {
-  font-size: 28px;
+  font-size: var(--hf-icon-xl);
   display: block;
-  margin-bottom: 8px;
+  margin-bottom: var(--hf-s-sm);
   opacity: 0.5;
 }
 
 /* ---- 今日餐食 ---- */
 .table-meals {
-  margin-top: 16px;
-  border-radius: 16px;
+  margin-top: var(--hf-s-lg);
+  border-radius: var(--hf-r-lg);
   background: var(--bg-card);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
-  padding: 18px 20px;
+  padding: var(--hf-s-lg) var(--hf-s-xl);
 }
 
 .meals-head {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin-bottom: 12px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-md);
 }
 
 .meals-label {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-weight: 500;
   color: rgba(var(--text-primary-rgb), 0.85);
 }
 
 .meals-count {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-weight: 600;
   color: var(--accent);
   background: rgba(var(--accent-rgb), 0.1);
-  border-radius: 999px;
-  padding: 1px 9px;
+  border-radius: var(--hf-r-pill);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
   font-variant-numeric: tabular-nums;
 }
 
 .meals-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 12px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-md);
 }
 
 .meal-chip {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 7px 10px;
-  border-radius: 10px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-sm) var(--hf-s-sm);
+  border-radius: var(--hf-r-md);
   background: rgba(var(--accent-rgb), 0.05);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
 }
 
 .meal-chip__type {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   font-weight: 600;
-  padding: 1px 7px;
-  border-radius: 6px;
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-xs);
   color: var(--accent);
   background: rgba(var(--accent-rgb), 0.12);
 }
 
 .meal-chip__name {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: rgba(var(--text-primary-rgb), 0.8);
   max-width: 160px;
   overflow: hidden;
@@ -722,7 +722,7 @@ onMounted(() => {
   border: none;
   background: transparent;
   color: rgba(var(--text-primary-rgb), 0.3);
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   line-height: 1;
   cursor: pointer;
   transition: color 0.2s ease;
@@ -740,29 +740,29 @@ onMounted(() => {
 
 .meal-add-row {
   display: flex;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .meal-add-row__type {
   flex-shrink: 0;
-  padding: 8px 6px;
-  border-radius: 10px;
+  padding: var(--hf-s-sm) var(--hf-s-xs);
+  border-radius: var(--hf-r-md);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
   background: rgba(var(--accent-rgb), 0.04);
   color: rgba(var(--text-primary-rgb), 0.8);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
 }
 
 .meal-add-row__input {
   flex: 1;
   min-width: 0;
-  padding: 8px 12px;
-  border-radius: 10px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
   background: rgba(var(--accent-rgb), 0.04);
   color: rgba(var(--text-primary-rgb), 0.85);
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-family: inherit;
 }
 
@@ -778,12 +778,12 @@ onMounted(() => {
 
 .meal-add-row__btn {
   flex-shrink: 0;
-  padding: 8px 18px;
-  border-radius: 10px;
+  padding: var(--hf-s-sm) var(--hf-s-lg);
+  border-radius: var(--hf-r-md);
   border: 1px solid rgba(var(--accent-rgb), 0.2);
   background: rgba(var(--accent-rgb), 0.08);
   color: var(--accent);
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
   transition: all 0.2s ease;
@@ -797,7 +797,7 @@ onMounted(() => {
 .dining-week-meals {
   margin: 0;
   text-align: center;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   letter-spacing: 0.5px;
   color: rgba(var(--text-primary-rgb), 0.3);
 }
@@ -812,21 +812,21 @@ onMounted(() => {
 .guest-info-card {
   display: flex;
   align-items: flex-start;
-  gap: 14px;
-  padding: 16px 20px;
-  border-radius: 12px;
+  gap: var(--hf-s-md);
+  padding: var(--hf-s-lg) var(--hf-s-xl);
+  border-radius: var(--hf-r-md);
   background: rgba(var(--accent-rgb), 0.04);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
 }
 
 .guest-info-icon {
-  font-size: 24px;
+  font-size: var(--hf-icon-lg);
   flex-shrink: 0;
-  margin-top: 2px;
+  margin-top: var(--hf-s-xxs);
 }
 
 .guest-info-text p {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: var(--text-secondary);
   margin: 0;
   line-height: 1.7;
@@ -834,23 +834,23 @@ onMounted(() => {
 
 .guest-info-sub {
   color: var(--text-secondary) !important;
-  margin-top: 4px !important;
+  margin-top: var(--hf-s-xs) !important;
 }
 
 /* ---- 导航 ---- */
 .nav-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
+  gap: var(--hf-s-md);
 }
 
 .nav-btn {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
-  padding: 24px 16px;
-  border-radius: 16px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-2xl) var(--hf-s-lg);
+  border-radius: var(--hf-r-lg);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   background: var(--bg-card);
   cursor: pointer;
@@ -865,12 +865,12 @@ onMounted(() => {
 }
 
 .nav-icon {
-  font-size: 32px;
+  font-size: var(--hf-icon-2xl);
   line-height: 1;
 }
 
 .nav-label {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-weight: 500;
   color: var(--accent);
   letter-spacing: 0.5px;
@@ -879,8 +879,8 @@ onMounted(() => {
 /* ---- 响应式 ---- */
 @media (max-width: 860px) {
   .dining-room {
-    padding: 28px 20px 100px;
-    gap: 32px;
+    padding: var(--hf-s-2xl) var(--hf-s-xl) 100px;
+    gap: var(--hf-s-3xl);
   }
 
   .table-surface {
@@ -888,11 +888,11 @@ onMounted(() => {
   }
 
   .dining-title {
-    font-size: 24px;
+    font-size: var(--hf-f-2xl);
   }
 
   .header-ornament {
-    gap: 8px;
+    gap: var(--hf-s-sm);
   }
 
   .orn-line {
@@ -902,25 +902,25 @@ onMounted(() => {
 
 @media (max-width: 639px) {
   .dining-room {
-    padding: 20px 14px 90px;
-    gap: 24px;
+    padding: var(--hf-s-xl) var(--hf-s-md) 90px;
+    gap: var(--hf-s-2xl);
   }
 
   .dining-header {
-    padding-top: 40px;
+    padding-top: var(--hf-s-4xl);
   }
 
   .dining-title {
-    font-size: 20px;
+    font-size: var(--hf-f-xl);
     letter-spacing: 2px;
   }
 
   .dining-subtitle {
-    font-size: 11px;
+    font-size: var(--hf-f-xs);
   }
 
   .header-ornament {
-    gap: 6px;
+    gap: var(--hf-s-xs);
   }
 
   .orn-line {
@@ -928,7 +928,7 @@ onMounted(() => {
   }
 
   .orn-diamond {
-    font-size: 7px;
+    font-size: var(--hf-f-micro);
   }
 
   .table-surface {
@@ -941,7 +941,7 @@ onMounted(() => {
   }
 
   .table-poem p {
-    font-size: 13px;
+    font-size: var(--hf-f-sm);
   }
 
   .today-kitchen-link {
@@ -955,19 +955,19 @@ onMounted(() => {
 
   .nav-grid {
     grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
+    gap: var(--hf-s-sm);
   }
 
   .nav-btn {
-    padding: 18px 8px;
+    padding: var(--hf-s-lg) var(--hf-s-sm);
   }
 
   .nav-icon {
-    font-size: 26px;
+    font-size: var(--hf-icon-lg);
   }
 
   .nav-label {
-    font-size: 12px;
+    font-size: var(--hf-f-xs);
   }
 
   .note-card {

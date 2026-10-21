@@ -49,14 +49,14 @@ const progressPercent = computed(() => Math.round(Math.max(0, Math.min(1, props.
 .focus-stats {
   display: flex;
   align-items: center;
-  gap: 12px;
-  row-gap: 8px;
-  padding: 12px;
+  gap: var(--hf-s-md);
+  row-gap: var(--hf-s-sm);
+  padding: var(--hf-s-md);
   max-width: 100%;
   flex-wrap: wrap;
   justify-content: center;
   background: rgba(255, 255, 255, 0.04);
-  border-radius: 999px;
+  border-radius: var(--hf-r-pill);
   border: 1px solid rgba(255, 255, 255, 0.08);
   backdrop-filter: blur(12px);
   box-shadow: 0 14px 32px rgba(0, 0, 0, 0.16);
@@ -65,11 +65,11 @@ const progressPercent = computed(() => Math.round(Math.max(0, Math.min(1, props.
 .stat-item {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--hf-s-sm);
   min-height: 52px;
-  padding: 0 6px;
+  padding: 0 var(--hf-s-xs);
   min-width: 0;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(255, 255, 255, 0.56);
 }
 
@@ -83,16 +83,16 @@ const progressPercent = computed(() => Math.round(Math.max(0, Math.min(1, props.
   justify-content: center;
   width: 26px;
   height: 26px;
-  border-radius: 999px;
+  border-radius: var(--hf-r-pill);
   background: rgba(255, 255, 255, 0.06);
-  font-size: 12px;
+  font-size: var(--hf-icon-micro);
   opacity: 0.72;
 }
 
 .stat-copy {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--hf-s-xxs);
 }
 
 .stat-value {
@@ -102,7 +102,7 @@ const progressPercent = computed(() => Math.round(Math.max(0, Math.min(1, props.
 }
 
 .stat-label {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   opacity: 0.68;
 }
 
@@ -114,7 +114,7 @@ const progressPercent = computed(() => Math.round(Math.max(0, Math.min(1, props.
   width: 72px;
   height: 6px;
   background: rgba(255, 255, 255, 0.1);
-  border-radius: 999px;
+  border-radius: var(--hf-r-pill);
   overflow: hidden;
   box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.18);
 }
@@ -122,7 +122,7 @@ const progressPercent = computed(() => Math.round(Math.max(0, Math.min(1, props.
 .mini-bar {
   height: 100%;
   background: linear-gradient(90deg, rgba(134, 198, 255, 0.72), rgba(194, 185, 255, 0.92));
-  border-radius: 999px;
+  border-radius: var(--hf-r-pill);
   transition: width 0.3s ease;
   box-shadow: 0 0 10px rgba(194, 185, 255, 0.35);
 }

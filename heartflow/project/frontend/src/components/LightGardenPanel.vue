@@ -231,45 +231,45 @@ const leaves = computed(() => {
   background: var(--glass-bg, rgba(255, 255, 255, 0.65));
   backdrop-filter: blur(12px);
   border: 1px solid var(--glass-border, rgba(255, 255, 255, 0.4));
-  border-radius: 16px;
-  padding: 18px;
+  border-radius: var(--hf-r-lg);
+  padding: var(--hf-s-lg);
 }
 
-.panel-header { margin-bottom: 12px; }
-.panel-title { font-size: 16px; font-weight: 500; margin: 0 0 4px; }
-.panel-subtitle { font-size: 12px; color: #6b7280; margin: 0; }
+.panel-header { margin-bottom: var(--hf-s-md); }
+.panel-title { font-size: var(--hf-f-md); font-weight: 500; margin: 0 0 var(--hf-s-xs); }
+.panel-subtitle { font-size: var(--hf-f-xs); color: #6b7280; margin: 0; }
 
 .garden-stats {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
-  margin-bottom: 14px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-md);
 }
 .gs-item {
   text-align: center;
-  padding: 8px 4px;
+  padding: var(--hf-s-sm) var(--hf-s-xs);
   background: rgba(255, 255, 255, 0.6);
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
 }
 .gs-value {
   display: block;
-  font-size: 16px;
+  font-size: var(--hf-f-md);
   font-weight: 500;
   color: #1f2937;
   font-variant-numeric: tabular-nums;
 }
 .gs-label {
   display: block;
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: #9ca3af;
-  margin-top: 2px;
+  margin-top: var(--hf-s-xxs);
 }
 
 .garden-visual-wrap {
   position: relative;
   display: flex;
   justify-content: center;
-  margin-bottom: 10px;
+  margin-bottom: var(--hf-s-sm);
 }
 
 .garden-svg {
@@ -304,7 +304,7 @@ const leaves = computed(() => {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: #6366f1;
   font-weight: 500;
 }
@@ -314,11 +314,11 @@ const leaves = computed(() => {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: #10b981;
-  gap: 2px;
+  gap: var(--hf-s-xxs);
 }
-.canopy-dot { font-size: 14px; animation: pulse 2s infinite; }
+.canopy-dot { font-size: var(--hf-f-base); animation: pulse 2s infinite; }
 
 @keyframes pulse {
   0%, 100% { opacity: 1; }
@@ -336,38 +336,38 @@ const leaves = computed(() => {
 .stage-info {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 10px 12px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-sm) var(--hf-s-md);
   background: rgba(99, 102, 241, 0.06);
-  border-radius: 10px;
-  margin-bottom: 12px;
+  border-radius: var(--hf-r-md);
+  margin-bottom: var(--hf-s-md);
 }
-.stage-icon { font-size: 22px; }
+.stage-icon { font-size: var(--hf-icon-md); }
 .stage-text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
-.stage-label { font-size: 13px; font-weight: 500; color: #1f2937; }
-.stage-hint { font-size: 11px; color: #6b7280; margin-top: 2px; }
-.stage-arrow { color: #9ca3af; font-size: 14px; }
-.stage-next { font-size: 11px; color: #6b7280; }
+.stage-label { font-size: var(--hf-f-sm); font-weight: 500; color: #1f2937; }
+.stage-hint { font-size: var(--hf-f-xs); color: #6b7280; margin-top: var(--hf-s-xxs); }
+.stage-arrow { color: #9ca3af; font-size: var(--hf-f-base); }
+.stage-next { font-size: var(--hf-f-xs); color: #6b7280; }
 .stage-canopy-mark {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: #047857;
   background: rgba(16, 185, 129, 0.15);
-  padding: 3px 8px;
-  border-radius: 10px;
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-md);
 }
 
 .stage-ladder {
   display: flex;
   justify-content: space-between;
-  gap: 4px;
+  gap: var(--hf-s-xs);
 }
 .ladder-step {
   flex: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 8px 4px;
-  border-radius: 8px;
+  padding: var(--hf-s-sm) var(--hf-s-xs);
+  border-radius: var(--hf-r-sm);
   border: 1px solid transparent;
   background: rgba(0, 0, 0, 0.02);
   cursor: default;
@@ -386,6 +386,6 @@ const leaves = computed(() => {
 .ladder-step.future {
   opacity: 0.35;
 }
-.ladder-icon { font-size: 18px; }
-.ladder-label { font-size: 9px; color: #6b7280; margin-top: 2px; }
+.ladder-icon { font-size: var(--hf-icon-sm); }
+.ladder-label { font-size: var(--hf-f-micro); color: #6b7280; margin-top: var(--hf-s-xxs); }
 </style>

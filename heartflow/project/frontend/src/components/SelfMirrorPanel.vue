@@ -80,9 +80,9 @@ function distPct(count: number): number {
   width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding: 18px;
-  border-radius: 18px;
+  gap: var(--hf-s-md);
+  padding: var(--hf-s-lg);
+  border-radius: var(--hf-r-lg);
   background: rgba(14, 16, 24, 0.42);
   border: 1px solid rgba(255, 255, 255, 0.06);
   backdrop-filter: blur(10px);
@@ -92,18 +92,18 @@ function distPct(count: number): number {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 
 .sm-panel-title {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-weight: 600;
   letter-spacing: 1px;
   color: rgba(240, 242, 255, 0.92);
 }
 
 .sm-panel-sub {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   letter-spacing: 1px;
   color: var(--text-low);
 }
@@ -111,15 +111,15 @@ function distPct(count: number): number {
 .sm-block {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 12px;
-  border-radius: 12px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.05);
 }
 
 .sm-block-label {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   font-weight: 600;
   letter-spacing: 1px;
   color: var(--text-medium);
@@ -128,7 +128,7 @@ function distPct(count: number): number {
 .sm-balance {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: var(--hf-s-md);
 }
 
 .sm-balance-ring {
@@ -149,7 +149,7 @@ function distPct(count: number): number {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 18px;
+  font-size: var(--hf-f-lg);
   font-weight: 600;
   color: rgba(240, 242, 255, 0.92);
 }
@@ -158,17 +158,17 @@ function distPct(count: number): number {
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--hf-s-xs);
 }
 
 .sm-balance-label {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-weight: 600;
 }
 
 .sm-balance-suggest {
   margin: 0;
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   line-height: 1.5;
   color: var(--text-low);
 }
@@ -176,17 +176,17 @@ function distPct(count: number): number {
 .sm-insight-row {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--hf-s-xs);
 }
 
 .sm-insight {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(240, 242, 255, 0.82);
 }
 
 .sm-overall {
   margin: 0;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   line-height: 1.7;
   color: rgba(240, 242, 255, 0.8);
 }
@@ -194,18 +194,18 @@ function distPct(count: number): number {
 .sm-dist {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 
 .sm-dist-row {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .sm-dist-label {
   width: 40px;
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: var(--text-low);
   flex-shrink: 0;
 }
@@ -213,20 +213,20 @@ function distPct(count: number): number {
 .sm-dist-bar-wrap {
   flex: 1;
   height: 8px;
-  border-radius: 4px;
+  border-radius: var(--hf-r-xs);
   background: rgba(255, 255, 255, 0.05);
   overflow: hidden;
 }
 
 .sm-dist-bar {
   height: 100%;
-  border-radius: 4px;
+  border-radius: var(--hf-r-xs);
   background: rgba(var(--accent-rgb), 0.5);
 }
 
 .sm-dist-count {
   width: 20px;
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: var(--text-medium);
   text-align: right;
 }

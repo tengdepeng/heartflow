@@ -180,10 +180,10 @@ function onRemove(opt: WheelOption) {
 
 <style scoped>
 .dw-panel {
-  margin: 18px 0;
-  padding: 18px 20px 20px;
+  margin: var(--hf-s-lg) 0;
+  padding: var(--hf-s-lg) var(--hf-s-xl) var(--hf-s-xl);
   border: 1px solid rgba(212, 163, 90, 0.28);
-  border-radius: 18px;
+  border-radius: var(--hf-r-lg);
   background: linear-gradient(160deg, rgba(52, 40, 30, 0.55), rgba(36, 28, 22, 0.5));
   box-shadow: 0 6px 24px rgba(0, 0, 0, 0.2);
   color: #f2e7d6;
@@ -193,30 +193,30 @@ function onRemove(opt: WheelOption) {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 14px;
+  gap: var(--hf-s-md);
+  margin-bottom: var(--hf-s-md);
 }
 
 .dw-kicker {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   letter-spacing: 0.12em;
   color: #d4a35a;
   opacity: 0.9;
 }
 
 .dw-title {
-  margin: 2px 0 0;
-  font-size: 17px;
+  margin: var(--hf-s-xxs) 0 0;
+  font-size: var(--hf-f-md);
   font-weight: 600;
   color: #f7eddb;
 }
 
 .dw-count {
   flex: none;
-  padding: 4px 10px;
-  border-radius: 999px;
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
   background: rgba(212, 163, 90, 0.16);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: #e2c290;
   font-variant-numeric: tabular-nums;
 }
@@ -226,8 +226,8 @@ function onRemove(opt: WheelOption) {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 16px;
-  padding: 10px 0 4px;
+  gap: var(--hf-s-lg);
+  padding: var(--hf-s-sm) 0 var(--hf-s-xs);
 }
 
 .dw-pointer {
@@ -261,7 +261,7 @@ function onRemove(opt: WheelOption) {
 
 .dw-sector-label {
   fill: #fbf3e6;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   text-anchor: middle;
   dominant-baseline: middle;
   letter-spacing: 0.02em;
@@ -275,17 +275,17 @@ function onRemove(opt: WheelOption) {
   height: 100%;
   margin: 0;
   text-align: center;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: #cbb79a;
 }
 
 .dw-spin {
-  padding: 9px 34px;
-  border-radius: 999px;
+  padding: var(--hf-s-sm) var(--hf-s-3xl);
+  border-radius: var(--hf-r-pill);
   border: 1px solid rgba(212, 163, 90, 0.55);
   background: linear-gradient(160deg, rgba(212, 163, 90, 0.9), rgba(176, 126, 60, 0.9));
   color: #2a1d10;
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-weight: 600;
   letter-spacing: 0.08em;
   cursor: pointer;
@@ -297,44 +297,44 @@ function onRemove(opt: WheelOption) {
 .dw-spin:disabled { opacity: 0.45; cursor: not-allowed; }
 
 .dw-result {
-  margin: 16px 0 0;
+  margin: var(--hf-s-lg) 0 0;
   text-align: center;
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   color: #e2c290;
 }
 
 .dw-result strong {
   color: #f7eddb;
-  font-size: 17px;
+  font-size: var(--hf-f-md);
 }
 
 .dw-pop-enter-active { transition: opacity 0.35s ease, transform 0.35s ease; }
 .dw-pop-enter-from { opacity: 0; transform: translateY(6px); }
 
-.dw-manage { margin-top: 16px; }
+.dw-manage { margin-top: var(--hf-s-lg); }
 
-.dw-add { display: flex; gap: 8px; }
+.dw-add { display: flex; gap: var(--hf-s-sm); }
 
 .dw-input {
   flex: 1;
-  padding: 8px 12px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
   border: 1px solid rgba(212, 163, 90, 0.3);
-  border-radius: 10px;
+  border-radius: var(--hf-r-md);
   background: rgba(0, 0, 0, 0.22);
   color: #f2e7d6;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
 }
 
 .dw-input::placeholder { color: #a8937a; }
 
 .dw-add-btn {
   flex: none;
-  padding: 8px 16px;
+  padding: var(--hf-s-sm) var(--hf-s-lg);
   border: 1px solid rgba(212, 163, 90, 0.4);
-  border-radius: 10px;
+  border-radius: var(--hf-r-md);
   background: rgba(0, 0, 0, 0.2);
   color: #e2c290;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   cursor: pointer;
 }
 
@@ -343,8 +343,8 @@ function onRemove(opt: WheelOption) {
 .dw-options {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin: 12px 0 0;
+  gap: var(--hf-s-sm);
+  margin: var(--hf-s-md) 0 0;
   padding: 0;
   list-style: none;
 }
@@ -352,12 +352,12 @@ function onRemove(opt: WheelOption) {
 .dw-option {
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 4px 6px 4px 11px;
+  gap: var(--hf-s-xs);
+  padding: var(--hf-s-xs) var(--hf-s-xs) var(--hf-s-xs) var(--hf-s-md);
   border: 1px solid rgba(212, 163, 90, 0.26);
-  border-radius: 999px;
+  border-radius: var(--hf-r-pill);
   background: rgba(0, 0, 0, 0.16);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: #e7d6bb;
 }
 
@@ -369,48 +369,48 @@ function onRemove(opt: WheelOption) {
   border-radius: 50%;
   background: rgba(196, 106, 90, 0.28);
   color: #f0c6bb;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   cursor: pointer;
 }
 
 .dw-option-del:disabled { opacity: 0.35; cursor: not-allowed; }
 
 .dw-reset {
-  margin-top: 12px;
-  padding: 5px 12px;
+  margin-top: var(--hf-s-md);
+  padding: var(--hf-s-xs) var(--hf-s-md);
   border: 1px solid rgba(212, 163, 90, 0.24);
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   background: none;
   color: #c2ad8d;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   cursor: pointer;
 }
 
 .dw-reset:hover { color: #e2c290; }
 
-.dw-history { margin-top: 16px; border-top: 1px solid rgba(212, 163, 90, 0.16); padding-top: 12px; }
+.dw-history { margin-top: var(--hf-s-lg); border-top: 1px solid rgba(212, 163, 90, 0.16); padding-top: var(--hf-s-md); }
 
 .dw-history-head { display: flex; align-items: center; justify-content: space-between; }
 
-.dw-history-title { font-size: 12px; letter-spacing: 0.1em; color: #d4a35a; opacity: 0.85; }
+.dw-history-title { font-size: var(--hf-f-xs); letter-spacing: 0.1em; color: #d4a35a; opacity: 0.85; }
 
 .dw-history-clear {
   border: none;
   background: none;
   color: #b39a78;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   cursor: pointer;
 }
 
-.dw-history-list { margin: 10px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+.dw-history-list { margin: var(--hf-s-sm) 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: var(--hf-s-sm); }
 
 .dw-history-item {
-  padding: 3px 10px;
-  border-radius: 999px;
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
   background: rgba(212, 163, 90, 0.12);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: #dcc9a8;
 }
 
-.dw-history-empty { margin: 10px 0 0; font-size: 12px; color: #a8937a; }
+.dw-history-empty { margin: var(--hf-s-sm) 0 0; font-size: var(--hf-f-xs); color: #a8937a; }
 </style>
