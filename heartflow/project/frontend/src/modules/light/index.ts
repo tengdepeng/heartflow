@@ -164,6 +164,16 @@ export type {
   EmotionLiteRecord,
 } from './light-insight'
 
+// ---- INCR-660 · 呼吸节奏引擎 ----
+export {
+  BREATH_PATTERNS,
+  BREATH_PHASE_LABEL,
+  computeBreathPhase,
+  patternTotalSec,
+  getBreathPatternByName,
+} from './light-breath'
+export type { BreathPhase, BreathPattern, BreathPhaseResult } from './light-breath'
+
 // ---- 呈现式记忆节律引擎（INCR-561/565：市面借鉴反哺 · 规格记忆认知群）----
 export {
   forgettingCurve,

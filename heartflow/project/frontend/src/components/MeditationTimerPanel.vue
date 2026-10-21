@@ -57,6 +57,13 @@
               class="mt-progress-fill"
             />
           </svg>
+          <!-- INCR-660 · 呼吸节奏动画 overlay（z-index 低于进度环） -->
+          <BreathOverlay
+            :running="timer.state.value === 'running'"
+            :paused="timer.state.value === 'paused'"
+            pattern-key="4-7-8"
+            :enabled="true"
+          />
           <div class="mt-progress-center">
             <span class="mt-time">{{ timer.displayTime }}</span>
             <span class="mt-state-label">{{ stateLabel }}</span>
@@ -128,6 +135,7 @@ import { computed } from 'vue'
 import { useMeditationTimer } from '../modules/light/light-timer'
 import { MEDITATION_TYPE_META } from '../modules/light/types'
 import type { MeditationType } from '../modules/light/types'
+import BreathOverlay from './BreathOverlay.vue'
 
 const timer = useMeditationTimer()
 
