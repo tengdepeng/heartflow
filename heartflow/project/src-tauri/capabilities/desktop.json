@@ -1,0 +1,16 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "desktop-only",
+  "description": "Heartflow 桌面专有能力：开机自启守护 (autostart) + 系统保存对话框 (dialog) + 文件读写 (fs)，仅在桌面平台启用",
+  "windows": ["main", "ar-bubble"],
+  "platforms": ["linux", "macOS", "windows"],
+  "permissions": [
+    "autostart:allow-enable",
+    "autostart:allow-disable",
+    "autostart:allow-is-enabled",
+    "dialog:allow-save",
+    "dialog:allow-open",
+    "fs:allow-write-text-file",
+    "fs:allow-read-text-file"
+  ]
+}
