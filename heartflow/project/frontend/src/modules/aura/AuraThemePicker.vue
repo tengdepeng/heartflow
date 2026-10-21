@@ -75,7 +75,7 @@ function toggleEnabled(): void {
 .aura-theme-picker {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: var(--hf-s-md);
 }
 
 /* ---- 启用总开关行 ---- */
@@ -83,9 +83,9 @@ function toggleEnabled(): void {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding: 12px 14px;
-  border-radius: 12px;
+  gap: var(--hf-s-md);
+  padding: var(--hf-s-md) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(var(--accent-rgb), 0.03);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   cursor: pointer;
@@ -98,16 +98,16 @@ function toggleEnabled(): void {
 .atp-enable__info {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--hf-s-xxs);
   min-width: 0;
 }
 .atp-enable__label {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-weight: 500;
   color: rgba(255, 240, 224, 0.9);
 }
 .atp-enable__desc {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.45);
 }
 
@@ -115,14 +115,14 @@ function toggleEnabled(): void {
 .atp-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .atp-card {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 12px;
-  border-radius: 12px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(var(--accent-rgb), 0.03);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   cursor: pointer;
@@ -149,17 +149,17 @@ function toggleEnabled(): void {
 .atp-card__body {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--hf-s-xxs);
   min-width: 0;
 }
 .atp-card__name {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-weight: 500;
   color: rgba(255, 240, 224, 0.9);
   letter-spacing: 0.5px;
 }
 .atp-card__desc {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   line-height: 1.4;
   color: rgba(var(--accent-rgb), 0.4);
   white-space: nowrap;
@@ -172,7 +172,7 @@ function toggleEnabled(): void {
   position: relative;
   width: 40px;
   height: 22px;
-  border-radius: 999px;
+  border-radius: var(--hf-r-pill);
   border: none;
   background: rgba(255, 255, 255, 0.1);
   cursor: pointer;

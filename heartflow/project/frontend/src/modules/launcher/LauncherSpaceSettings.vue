@@ -224,17 +224,17 @@ function clearBackground(): void {
 .sp-settings {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: var(--hf-s-lg);
   color: var(--text-primary, #e8e0d8);
 }
 
 .sp-block {
   display: flex;
   flex-direction: column;
-  gap: 9px;
+  gap: var(--hf-s-sm);
 }
 .sp-title {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   letter-spacing: 1px;
   opacity: 0.5;
 }
@@ -243,15 +243,15 @@ function clearBackground(): void {
 .sp-layout-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .sp-preset {
   display: flex;
   align-items: center;
-  gap: 7px;
-  padding: 7px 14px;
-  border-radius: 10px;
-  font-size: 13px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
+  font-size: var(--hf-f-sm);
   cursor: pointer;
   color: var(--text-primary, #e8e0d8);
   background: rgba(255, 255, 255, 0.04);
@@ -280,9 +280,9 @@ function clearBackground(): void {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 3px;
-  padding: 10px 14px;
-  border-radius: 12px;
+  gap: var(--hf-s-xxs);
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   cursor: pointer;
   text-align: left;
   color: var(--text-primary, #e8e0d8);
@@ -291,18 +291,18 @@ function clearBackground(): void {
   transition: border-color 0.2s ease, background 0.2s ease;
 }
 .sp-layout-name {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-weight: 500;
 }
 .sp-layout-desc {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   opacity: 0.5;
 }
 
 .sp-row {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--hf-s-sm);
   flex-wrap: wrap;
 }
 .sp-row--slider input[type='range'] {
@@ -311,9 +311,9 @@ function clearBackground(): void {
 }
 .sp-tab {
   position: relative;
-  padding: 7px 16px;
-  border-radius: 10px;
-  font-size: 13px;
+  padding: var(--hf-s-sm) var(--hf-s-lg);
+  border-radius: var(--hf-r-md);
+  font-size: var(--hf-f-sm);
   cursor: pointer;
   color: var(--text-primary, #e8e0d8);
   background: rgba(255, 255, 255, 0.04);
@@ -321,8 +321,8 @@ function clearBackground(): void {
   transition: border-color 0.2s ease, background 0.2s ease;
 }
 .sp-tab--sm {
-  padding: 5px 12px;
-  font-size: 12px;
+  padding: var(--hf-s-xs) var(--hf-s-md);
+  font-size: var(--hf-f-xs);
 }
 .sp-file {
   position: absolute;
@@ -334,29 +334,29 @@ function clearBackground(): void {
 .sp-sub {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 10px 12px;
-  border-radius: 10px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.06);
 }
 .sp-path-row {
   display: flex;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .sp-input {
   flex: 1;
   min-width: 0;
-  padding: 7px 11px;
-  border-radius: 9px;
-  font-size: 13px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
+  font-size: var(--hf-f-sm);
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.1);
   color: var(--text-primary, #e8e0d8);
 }
 .sp-hint {
   margin: 0;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   line-height: 1.6;
   opacity: 0.45;
 }
@@ -366,9 +366,9 @@ function clearBackground(): void {
 }
 
 .sp-btn {
-  padding: 7px 15px;
-  border-radius: 9px;
-  font-size: 13px;
+  padding: var(--hf-s-sm) var(--hf-s-lg);
+  border-radius: var(--hf-r-sm);
+  font-size: var(--hf-f-sm);
   cursor: pointer;
   background: rgba(212, 165, 116, 0.16);
   color: var(--accent, #d4a574);
@@ -388,13 +388,13 @@ function clearBackground(): void {
 .sp-check {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 13px;
+  gap: var(--hf-s-sm);
+  font-size: var(--hf-f-sm);
   cursor: pointer;
   opacity: 0.85;
 }
 .sp-label {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   opacity: 0.55;
 }
 .sp-color {
@@ -402,12 +402,12 @@ function clearBackground(): void {
   height: 26px;
   padding: 0;
   border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 7px;
+  border-radius: var(--hf-r-sm);
   background: none;
   cursor: pointer;
 }
 .sp-value {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   opacity: 0.6;
   font-variant-numeric: tabular-nums;
 }
@@ -415,13 +415,13 @@ function clearBackground(): void {
 .sp-foot {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--hf-s-md);
   flex-wrap: wrap;
 }
 .sp-note {
-  font-size: 12px;
-  padding: 5px 12px;
-  border-radius: 999px;
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xs) var(--hf-s-md);
+  border-radius: var(--hf-r-pill);
   background: rgba(255, 255, 255, 0.05);
   opacity: 0.85;
 }

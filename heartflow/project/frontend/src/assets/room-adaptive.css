@@ -19,28 +19,28 @@
    避免容器窄于最小列宽时横向溢出（侧栏内嵌场景常见）。      */
 .hf-room-grid {
   display: grid;
-  gap: 12px;
+  gap: var(--hf-s-md);
   grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
 }
 .hf-room-grid--dense {
   display: grid;
-  gap: 10px;
+  gap: var(--hf-s-sm);
   grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
 }
 .hf-room-grid--wide {
   display: grid;
-  gap: 14px;
+  gap: var(--hf-s-md);
   grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr));
 }
 /* 固定两列 / 三列（需确定性列数时使用） */
 .hf-room-grid--2 {
   display: grid;
-  gap: 12px;
+  gap: var(--hf-s-md);
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 .hf-room-grid--3 {
   display: grid;
-  gap: 12px;
+  gap: var(--hf-s-md);
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
@@ -136,7 +136,7 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 /* 网格已用 gap 控制间距，清掉卡片自带 margin-bottom 避免双重留白
-   （如 RoomSettingsPanel 的 .rm-room-card 带 margin-bottom:8px）  */
+   （如 RoomSettingsPanel 的 .rm-room-card 带 margin-bottom:var(--hf-s-sm)）  */
 .hf-room-grid.hf-room-grid > *,
 .hf-room-grid--dense.hf-room-grid--dense > *,
 .hf-room-grid--wide.hf-room-grid--wide > *,

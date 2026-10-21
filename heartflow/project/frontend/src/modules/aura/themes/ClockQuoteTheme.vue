@@ -44,7 +44,7 @@ const quote = quoteForDate()
   flex-direction: column;
   align-items: center;
   justify-content: flex-end;
-  gap: 14px;
+  gap: var(--hf-s-md);
   padding-bottom: 12vh;
   color: rgba(232, 224, 216, 0.82);
 }
@@ -52,7 +52,7 @@ const quote = quoteForDate()
 .cq__clock {
   display: flex;
   align-items: baseline;
-  gap: 6px;
+  gap: var(--hf-s-xs);
   font-weight: 200;
   letter-spacing: 4px;
   text-shadow: 0 0 24px rgba(0, 0, 0, 0.5);

@@ -101,7 +101,7 @@
   border-radius: var(--radius-md);
   background: var(--bg-surface);
   color: var(--text-primary);
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   line-height: 1.45;
   /* 入场用 transform/opacity，避免触发重排 */
   animation: hf-state-in calc(0.24s / var(--hf-animate-speed, 1)) cubic-bezier(0.22, 1, 0.36, 1);
@@ -132,7 +132,7 @@
   height: 18px;
   border-radius: 50%;
   color: var(--state-color);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   line-height: 1;
 }
 
@@ -145,13 +145,13 @@
 /* 状态条内的行动入口（如「重试」）——文字按钮，带完整交互态 */
 .hf-state__action {
   flex-shrink: 0;
-  padding: 4px 10px;
+  padding: var(--hf-s-xs) var(--hf-s-sm);
   border: 1px solid var(--state-color);
   border-radius: var(--radius-sm);
   background: transparent;
   color: var(--state-color);
   font: inherit;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   cursor: pointer;
   transition: background var(--transition), color var(--transition);
 }

@@ -142,12 +142,12 @@ onUnmounted(() => {
   left: 50%;
   bottom: 18px;
   transform: translateX(-50%);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   letter-spacing: 0.5px;
   color: color-mix(in srgb, var(--accent, #d4a574) 80%, transparent);
   background: rgba(8, 11, 20, 0.5);
-  padding: 6px 14px;
-  border-radius: 999px;
+  padding: var(--hf-s-xs) var(--hf-s-md);
+  border-radius: var(--hf-r-pill);
   backdrop-filter: blur(4px);
   pointer-events: none;
   opacity: 0.7;

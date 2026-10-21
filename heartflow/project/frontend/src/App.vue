@@ -1688,9 +1688,9 @@ watch(() => nav.currentRoomId.value, () => {
   left: 50%;
   bottom: clamp(20px, 4vh, 40px);
   transform: translateX(-50%);
-  padding: 6px 16px;
-  border-radius: 999px;
-  font-size: 12px;
+  padding: var(--hf-s-xs) var(--hf-s-lg);
+  border-radius: var(--hf-r-pill);
+  font-size: var(--hf-f-xs);
   letter-spacing: 0.08em;
   color: rgba(200, 214, 240, 0.82);
   background: rgba(20, 32, 60, 0.42);
@@ -1874,10 +1874,10 @@ watch(() => nav.currentRoomId.value, () => {
   align-items: center;
   justify-content: center;
   border: 1px solid rgba(var(--accent-rgb), 0.12);
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   background: rgba(var(--bg-card-rgb), 0.5);
   color: var(--text-secondary);
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   line-height: 1;
   cursor: pointer;
   flex-shrink: 0;
@@ -1912,16 +1912,16 @@ watch(() => nav.currentRoomId.value, () => {
   padding: clamp(20px, 2.2vw, 28px) clamp(14px, 1.6vw, 20px) clamp(14px, 1.6vw, 20px);
   display: flex;
   align-items: flex-start;
-  gap: 12px;
+  gap: var(--hf-s-md);
   border-bottom: 1px solid var(--border-light);
-  margin-bottom: 4px;
+  margin-bottom: var(--hf-s-xs);
 }
 
 .brand-emblem {
   font-size: clamp(18px, 1.6vw, 20px);
   color: var(--accent);
   opacity: 0.6;
-  margin-top: 2px;
+  margin-top: var(--hf-s-xxs);
   animation: float 6s ease-in-out infinite;
   display: grid;
   place-items: center;
@@ -1930,14 +1930,14 @@ watch(() => nav.currentRoomId.value, () => {
   width: 22px;
   height: 22px;
   object-fit: cover;
-  border-radius: 6px;
+  border-radius: var(--hf-r-xs);
   opacity: 1;
 }
 
 .brand-text {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--hf-s-xxs);
 }
 
 .brand-text strong {
@@ -1949,7 +1949,7 @@ watch(() => nav.currentRoomId.value, () => {
 }
 
 .brand-note {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: var(--text-secondary);
   letter-spacing: 0.5px;
 }
@@ -1958,10 +1958,10 @@ watch(() => nav.currentRoomId.value, () => {
 .style-row {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 10px 20px 14px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-sm) var(--hf-s-xl) var(--hf-s-md);
   border-bottom: 1px solid var(--border-light);
-  margin-bottom: 4px;
+  margin-bottom: var(--hf-s-xs);
 }
 
 .style-swatch {
@@ -1996,7 +1996,7 @@ watch(() => nav.currentRoomId.value, () => {
 }
 
 .style-name {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
   letter-spacing: 0.5px;
 }
@@ -2006,9 +2006,9 @@ watch(() => nav.currentRoomId.value, () => {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 8px 12px;
-  margin: 0 8px 4px;
-  border-radius: 8px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  margin: 0 var(--hf-s-sm) var(--hf-s-xs);
+  border-radius: var(--hf-r-sm);
   background: rgba(var(--accent-rgb), 0.04);
   border: 1px solid rgba(var(--accent-rgb), 0.06);
 }
@@ -2016,7 +2016,7 @@ watch(() => nav.currentRoomId.value, () => {
 .breadcrumb-path {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: var(--hf-s-xs);
   min-width: 0;
 }
 
@@ -2024,10 +2024,10 @@ watch(() => nav.currentRoomId.value, () => {
   background: none;
   border: none;
   color: var(--text-secondary);
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   cursor: pointer;
-  padding: 2px 4px;
-  border-radius: 4px;
+  padding: var(--hf-s-xxs) var(--hf-s-xs);
+  border-radius: var(--hf-r-xs);
   transition: color var(--transition);
 }
 .breadcrumb-home:hover {
@@ -2036,12 +2036,12 @@ watch(() => nav.currentRoomId.value, () => {
 
 .breadcrumb-arrow {
   color: var(--text-secondary);
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   opacity: 0.65;
 }
 
 .breadcrumb-current {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
   white-space: nowrap;
   overflow: hidden;
@@ -2050,17 +2050,17 @@ watch(() => nav.currentRoomId.value, () => {
 
 .breadcrumb-nav {
   display: flex;
-  gap: 2px;
+  gap: var(--hf-s-xxs);
 }
 
 .breadcrumb-btn {
   background: none;
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   color: var(--text-secondary);
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   cursor: pointer;
-  padding: 2px 6px;
-  border-radius: 4px;
+  padding: var(--hf-s-xxs) var(--hf-s-xs);
+  border-radius: var(--hf-r-xs);
   transition: all var(--transition);
 }
 .breadcrumb-btn:hover {
@@ -2075,7 +2075,7 @@ watch(() => nav.currentRoomId.value, () => {
   min-height: 0;
   overflow-y: auto;
   overflow-x: hidden;
-  padding: 0 8px;
+  padding: 0 var(--hf-s-sm);
   /* 整栏 touch-action:none 时会禁掉列表触摸滚动，这里恢复纵向滚动 */
   touch-action: pan-y;
   /* 边缘柔化渐隐：默认无遮罩；仅在可向上/向下滚动时才出现（滚动到顶/底自动消失），短列表不常显 */
@@ -2099,8 +2099,8 @@ watch(() => nav.currentRoomId.value, () => {
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 1px;
-  padding-bottom: 16px;
+  gap: var(--hf-s-xxs);
+  padding-bottom: var(--hf-s-lg);
 }
 
 /* 激活项滑动指示条：3px 琥珀竖条，随房间切换/分组展开滑动；锚定 .nav-links 随滚动同步移动 */
@@ -2109,7 +2109,7 @@ watch(() => nav.currentRoomId.value, () => {
   top: 0;
   left: 0;
   width: 3px;
-  border-radius: 2px;
+  border-radius: var(--hf-r-hair);
   background: var(--accent);
   box-shadow: 0 0 8px rgba(var(--accent-rgb), 0.6);
   pointer-events: none;
@@ -2130,7 +2130,7 @@ watch(() => nav.currentRoomId.value, () => {
 
 .nav-group-title {
   padding: var(--nav-group-py, 14px) clamp(10px, 1vw, 14px) 6px;
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   letter-spacing: 1.5px;
   text-transform: uppercase;
   color: var(--text-secondary);
@@ -2138,8 +2138,8 @@ watch(() => nav.currentRoomId.value, () => {
 }
 
 .nav-empty-hint {
-  padding: 12px;
-  font-size: 11px;
+  padding: var(--hf-s-md);
+  font-size: var(--hf-f-xs);
   line-height: 1.6;
   color: var(--text-secondary);
   opacity: 0.7;
@@ -2155,9 +2155,9 @@ watch(() => nav.currentRoomId.value, () => {
 .main-path-connector {
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 2px 12px;
-  margin-left: 20px;
+  gap: var(--hf-s-xs);
+  padding: var(--hf-s-xxs) var(--hf-s-md);
+  margin-left: var(--hf-s-xl);
 }
 
 .connector-dot {
@@ -2180,22 +2180,22 @@ watch(() => nav.currentRoomId.value, () => {
 
 /* ---- 分支组 ---- */
 .branch-group {
-  margin-bottom: 2px;
+  margin-bottom: var(--hf-s-xxs);
 }
 
 .branch-group-label {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: var(--text-secondary);
-  padding: 6px 12px 2px;
+  padding: var(--hf-s-xs) var(--hf-s-md) var(--hf-s-xxs);
   opacity: 0.65;
   letter-spacing: 0.5px;
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: var(--hf-s-xs);
 }
 
 .branch-from-arrow {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   font-family: monospace;
 }
 
@@ -2209,25 +2209,25 @@ watch(() => nav.currentRoomId.value, () => {
     rgba(var(--accent-rgb), 0.1) 70%,
     transparent 100%
   );
-  margin: 8px 12px;
+  margin: var(--hf-s-sm) var(--hf-s-md);
 }
 
 /* 基石标签 */
 .constitution-foundation-seal {
-  font-size: 9px;
+  font-size: var(--hf-f-micro);
   letter-spacing: 1px;
   color: var(--accent);
   opacity: 0.3;
-  margin-left: 2px;
+  margin-left: var(--hf-s-xxs);
   font-weight: 400;
   white-space: nowrap;
 }
 
 /* ---- 侧栏幕僚任务（与幕僚阁调令系统联动）---- */
 .nav-tasks {
-  margin: 4px 12px 2px;
-  padding: 10px 12px;
-  border-radius: 12px;
+  margin: var(--hf-s-xs) var(--hf-s-md) var(--hf-s-xxs);
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(var(--accent-rgb), 0.06);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
   cursor: pointer;
@@ -2246,18 +2246,18 @@ watch(() => nav.currentRoomId.value, () => {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 6px;
+  margin-bottom: var(--hf-s-xs);
 }
 .nav-tasks-title {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-weight: 600;
   letter-spacing: 0.04em;
   color: rgba(255, 255, 255, 0.72);
 }
 .nav-tasks-badge {
-  font-size: 10px;
-  padding: 1px 7px;
-  border-radius: 999px;
+  font-size: var(--hf-f-micro);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
   background: rgba(var(--accent-rgb), 0.18);
   color: rgba(var(--accent-rgb), 1);
   white-space: nowrap;
@@ -2268,13 +2268,13 @@ watch(() => nav.currentRoomId.value, () => {
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: var(--hf-s-xs);
 }
 .nav-task-item {
   display: flex;
   align-items: center;
-  gap: 7px;
-  font-size: 12px;
+  gap: var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
   color: rgba(255, 255, 255, 0.82);
 }
 .nav-task-item.done {
@@ -2344,16 +2344,16 @@ watch(() => nav.currentRoomId.value, () => {
 .nav-shortcut-hint {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 10px 16px 14px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-sm) var(--hf-s-lg) var(--hf-s-md);
   flex-shrink: 0;
 }
 
 .hint-key {
-  font-size: 10px;
-  padding: 2px 6px;
+  font-size: var(--hf-f-micro);
+  padding: var(--hf-s-xxs) var(--hf-s-xs);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
-  border-radius: 4px;
+  border-radius: var(--hf-r-xs);
   color: rgba(var(--accent-rgb), 0.4);
   font-family: monospace;
   letter-spacing: 0.5px;
@@ -2361,7 +2361,7 @@ watch(() => nav.currentRoomId.value, () => {
 }
 
 .hint-label {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: var(--text-faint);
   letter-spacing: 0.5px;
 }
@@ -2536,7 +2536,7 @@ watch(() => nav.currentRoomId.value, () => {
     width: var(--sidebar-w, 220px);
     position: fixed;
     box-shadow: 4px 0 28px rgba(0, 0, 0, 0.38);
-    border-radius: 0 14px 14px 0;
+    border-radius: 0 var(--hf-r-lg) var(--hf-r-lg) 0;
     /* 桌面端整栏可抓（JS 门控排除交互元素） */
     cursor: grab;
     touch-action: none;
@@ -2548,47 +2548,47 @@ watch(() => nav.currentRoomId.value, () => {
   .nav-bar.float-edge-left {
     left: 0; top: 50%; bottom: auto; right: auto;
     transform: translateY(-50%);
-    border-radius: 0 14px 14px 0;
+    border-radius: 0 var(--hf-r-lg) var(--hf-r-lg) 0;
   }
   .nav-bar.float-edge-right {
     right: 0; top: 50%; bottom: auto; left: auto;
     transform: translateY(-50%);
-    border-radius: 14px 0 0 14px;
+    border-radius: var(--hf-r-lg) 0 0 var(--hf-r-lg);
     box-shadow: -4px 0 28px rgba(0, 0, 0, 0.38);
   }
   .nav-bar.float-edge-top {
     top: 0; left: 50%; right: auto; bottom: auto;
     width: auto; transform: translateX(-50%);
-    border-radius: 0 0 14px 14px;
+    border-radius: 0 0 var(--hf-r-lg) var(--hf-r-lg);
     box-shadow: 0 4px 28px rgba(0, 0, 0, 0.38);
   }
   .nav-bar.float-edge-bottom {
     bottom: 0; left: 50%; right: auto; top: auto;
     width: auto; transform: translateX(-50%);
-    border-radius: 14px 14px 0 0;
+    border-radius: var(--hf-r-lg) var(--hf-r-lg) 0 0;
     box-shadow: 0 -4px 28px rgba(0, 0, 0, 0.38);
   }
   /* 四角吸附：同时贴两条边，严丝合缝停角落 */
   .nav-bar.float-edge-tl {
     left: 0; top: 0; right: auto; bottom: auto;
     transform: none;
-    border-radius: 0 0 14px 0;
+    border-radius: 0 0 var(--hf-r-lg) 0;
   }
   .nav-bar.float-edge-tr {
     right: 0; top: 0; left: auto; bottom: auto;
     transform: none;
-    border-radius: 0 0 0 14px;
+    border-radius: 0 0 0 var(--hf-r-lg);
     box-shadow: -4px 0 28px rgba(0, 0, 0, 0.38);
   }
   .nav-bar.float-edge-bl {
     left: 0; bottom: 0; right: auto; top: auto;
     transform: none;
-    border-radius: 0 14px 0 0;
+    border-radius: 0 var(--hf-r-lg) 0 0;
   }
   .nav-bar.float-edge-br {
     right: 0; bottom: 0; left: auto; top: auto;
     transform: none;
-    border-radius: 14px 0 0 0;
+    border-radius: var(--hf-r-lg) 0 0 0;
     box-shadow: -4px 0 28px rgba(0, 0, 0, 0.38);
   }
   /* 自由放置：内联 left/top 由 JS 设，此处仅确保不残留吸附类定位 */
@@ -2654,19 +2654,19 @@ watch(() => nav.currentRoomId.value, () => {
   .app-shell.sidebar-rail .sidebar-pos {
     flex-wrap: wrap;
     justify-content: center;
-    gap: 3px;
-    padding: 2px 4px 8px;
+    gap: var(--hf-s-xxs);
+    padding: var(--hf-s-xxs) var(--hf-s-xs) var(--hf-s-sm);
   }
   .app-shell.sidebar-rail .pos-btn {
     width: 24px;
     height: 20px;
-    font-size: 9px;
+    font-size: var(--hf-f-micro);
     padding: 0;
   }
   /* 常驻窄栏·始终文字：保留小号标签 */
   .app-shell.rail-text.sidebar-rail .nav-label {
     display: block;
-    font-size: 10px;
+    font-size: var(--hf-f-micro);
     color: var(--text-muted);
     overflow: hidden;
     text-overflow: ellipsis;
@@ -2692,22 +2692,22 @@ watch(() => nav.currentRoomId.value, () => {
   .app-shell.rail-expand.sidebar-rail .nav-bar:hover .nav-item,
   .app-shell.rail-three.sidebar-rail .nav-bar:hover .nav-item {
     justify-content: flex-start;
-    padding-left: 8px;
-    padding-right: 8px;
+    padding-left: var(--hf-s-sm);
+    padding-right: var(--hf-s-sm);
   }
   .app-shell.rail-expand.sidebar-rail .nav-bar:hover .sidebar-pos,
   .app-shell.rail-three.sidebar-rail .nav-bar:hover .sidebar-pos {
     flex-wrap: nowrap;
     justify-content: flex-start;
-    gap: 6px;
+    gap: var(--hf-s-xs);
     padding: 2px clamp(10px, 1vw, 14px) 10px;
   }
   .app-shell.rail-expand.sidebar-rail .nav-bar:hover .pos-btn,
   .app-shell.rail-three.sidebar-rail .nav-bar:hover .pos-btn {
     width: auto;
     height: 22px;
-    font-size: 11px;
-    padding: 0 6px;
+    font-size: var(--hf-f-xs);
+    padding: 0 var(--hf-s-xs);
   }
   /* 图标栏·悬停浮出标签（rail-flyout）：固定浮标，逃逸 nav-scroll 裁剪 */
   .rail-flyout-chip {
@@ -2716,9 +2716,9 @@ watch(() => nav.currentRoomId.value, () => {
     background: #241d15;
     border: 1px solid var(--border-light, rgba(212, 165, 116, 0.16));
     color: var(--text-primary);
-    font-size: 12px;
-    padding: 4px 9px;
-    border-radius: 7px;
+    font-size: var(--hf-f-xs);
+    padding: var(--hf-s-xs) var(--hf-s-sm);
+    border-radius: var(--hf-r-sm);
     z-index: 200;
     pointer-events: none;
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
@@ -2787,11 +2787,11 @@ watch(() => nav.currentRoomId.value, () => {
   }
 
   .nav-brand {
-    padding: 20px 16px 16px;
+    padding: var(--hf-s-xl) var(--hf-s-lg) var(--hf-s-lg);
   }
 
   .brand-text strong {
-    font-size: 14px;
+    font-size: var(--hf-f-base);
   }
 }
 
@@ -2800,7 +2800,7 @@ watch(() => nav.currentRoomId.value, () => {
    已被 onNavBarPointerDown 守卫排除，不会误触发拖动。全走设计令牌，硬编码灰已去除。 */
 .sidebar-pos {
   display: flex;
-  gap: 6px;
+  gap: var(--hf-s-xs);
   padding: 2px clamp(10px, 1vw, 14px) 10px;
 }
 
@@ -2813,10 +2813,10 @@ watch(() => nav.currentRoomId.value, () => {
   justify-content: center;
   padding: 0;
   border: 1px solid var(--glass-border, rgba(255, 255, 255, 0.12));
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   background: var(--glass-surface, rgba(255, 255, 255, 0.04));
   color: var(--text-secondary);
-  font-size: 15px;
+  font-size: var(--hf-f-base);
   line-height: 1;
   cursor: pointer;
   transition: background var(--transition), color var(--transition), border-color var(--transition), transform var(--transition), box-shadow var(--transition);

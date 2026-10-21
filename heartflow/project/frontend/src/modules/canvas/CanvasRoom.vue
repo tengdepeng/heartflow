@@ -885,7 +885,7 @@ onUnmounted(() => {
   height: 100%;
   min-height: 400px;
   overflow: hidden;
-  border-radius: 16px;
+  border-radius: var(--hf-r-lg);
   background: radial-gradient(ellipse at 50% 48%, rgba(255,255,255,0.02) 0%, transparent 70%);
   /* 呼吸效果 — 纯 CSS 合成动画（只动 transform/opacity，JS 零每帧写入）。
      旧实现 rAF 每秒 ~12 次直写 --breathing-scale/--breathing-opacity，
@@ -1010,7 +1010,7 @@ onUnmounted(() => {
   /* Android targetSdk36 强制 edge-to-edge：避让系统状态栏（桌面 env=0，渲染不变） */
   top: calc(14px + env(safe-area-inset-top, 0px));
   left: calc(16px + env(safe-area-inset-left, 0px));
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   opacity: 0.35;
   z-index: 10;
   user-select: none;
@@ -1024,16 +1024,16 @@ onUnmounted(() => {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: var(--hf-s-sm);
   color: rgba(255,255,255,0.62);
   user-select: none;
 }
 .empty-state p {
   margin: 0;
-  font-size: 14px;
+  font-size: var(--hf-f-base);
 }
 .empty-hint {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(255,255,255,0.45);
 }
 

@@ -548,7 +548,7 @@ watch(() => astrolabe.visibility.value.visible, (visible) => {
 }
 
 .launch-icon {
-  font-size: 20px;
+  font-size: var(--hf-f-xl);
   line-height: 1;
 }
 
@@ -556,21 +556,21 @@ watch(() => astrolabe.visibility.value.visible, (visible) => {
 .search-row {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .search-input {
   flex: 1;
   width: auto;
-  padding: 12px 18px;
+  padding: var(--hf-s-md) var(--hf-s-lg);
   /* 玻璃搜索栏造型：磨砂半透明 + 细白边 + 圆角，悬浮有景深 */
   background: rgba(255, 255, 255, 0.07);
   backdrop-filter: blur(14px) saturate(120%);
   -webkit-backdrop-filter: blur(14px) saturate(120%);
   border: 1px solid rgba(255, 255, 255, 0.18);
-  border-radius: 14px;
+  border-radius: var(--hf-r-lg);
   color: var(--text-primary);
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-family: inherit;
   outline: none;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
@@ -591,16 +591,16 @@ watch(() => astrolabe.visibility.value.visible, (visible) => {
    玻璃为默认（即上方 .search-input 基础样式），此处仅覆盖差异项。 */
 /* 胶囊：全圆角药丸 */
 .astrolabe-search.search-capsule .search-input {
-  border-radius: 999px;
-  padding-left: 22px;
-  padding-right: 22px;
+  border-radius: var(--hf-r-pill);
+  padding-left: var(--hf-s-xl);
+  padding-right: var(--hf-s-xl);
 }
 
 /* 霓虹：发光描边，强化赛博/极光等主题的氛围 */
 .astrolabe-search.search-neon .search-input {
   background: rgba(var(--accent-rgb), 0.06);
   border-color: rgba(var(--accent-rgb), 0.55);
-  border-radius: 10px;
+  border-radius: var(--hf-r-md);
   color: var(--text-bright);
   box-shadow: 0 0 18px rgba(var(--accent-rgb), 0.32), inset 0 0 2px rgba(var(--accent-rgb), 0.5);
 }
@@ -619,8 +619,8 @@ watch(() => astrolabe.visibility.value.visible, (visible) => {
   border-bottom: 1.5px solid rgba(var(--accent-rgb), 0.4);
   border-radius: 0;
   box-shadow: none;
-  padding-left: 4px;
-  padding-right: 4px;
+  padding-left: var(--hf-s-xs);
+  padding-right: var(--hf-s-xs);
 }
 .astrolabe-search.search-underline .search-input:focus {
   background: transparent;
@@ -666,16 +666,16 @@ watch(() => astrolabe.visibility.value.visible, (visible) => {
 }
 
 .collapse-cross {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   line-height: 1;
 }
 
 .search-results,
 .recent-section {
-  margin-top: 8px;
+  margin-top: var(--hf-s-sm);
   background: rgba(30, 26, 22, 0.95);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   max-height: 320px;
   overflow-y: auto;
   backdrop-filter: blur(12px);
@@ -685,8 +685,8 @@ watch(() => astrolabe.visibility.value.visible, (visible) => {
 .recent-item {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 10px 14px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-sm) var(--hf-s-md);
   cursor: pointer;
   transition: background 0.2s ease;
 }
@@ -707,27 +707,27 @@ watch(() => astrolabe.visibility.value.visible, (visible) => {
 .recent-icon {
   width: 24px;
   text-align: center;
-  font-size: 16px;
+  font-size: var(--hf-f-md);
   opacity: 0.7;
 }
 
 .search-result-name {
   flex: 1;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: var(--text-primary);
 }
 
 .search-result-name :deep(mark) {
   background: rgba(var(--accent-rgb), 0.25);
   color: var(--accent);
-  border-radius: 2px;
-  padding: 0 2px;
+  border-radius: var(--hf-r-hair);
+  padding: 0 var(--hf-s-xxs);
 }
 
 .search-result-badge {
-  font-size: 10px;
-  padding: 2px 6px;
-  border-radius: 4px;
+  font-size: var(--hf-f-micro);
+  padding: var(--hf-s-xxs) var(--hf-s-xs);
+  border-radius: var(--hf-r-xs);
   background: rgba(var(--accent-rgb), 0.1);
   color: rgba(var(--accent-rgb), 0.6);
 }
@@ -735,21 +735,21 @@ watch(() => astrolabe.visibility.value.visible, (visible) => {
 .search-no-results {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 20px 14px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-xl) var(--hf-s-md);
   color: var(--text-dim);
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   justify-content: center;
 }
 
 .search-no-icon {
-  font-size: 18px;
+  font-size: var(--hf-f-lg);
   opacity: 0.5;
 }
 
 .recent-title {
-  padding: 10px 14px 6px;
-  font-size: 11px;
+  padding: var(--hf-s-sm) var(--hf-s-md) var(--hf-s-xs);
+  font-size: var(--hf-f-xs);
   text-transform: uppercase;
   letter-spacing: 1px;
   color: rgba(var(--accent-rgb), 0.4);
@@ -761,7 +761,7 @@ watch(() => astrolabe.visibility.value.visible, (visible) => {
   align-items: center;
   justify-content: space-between;
   width: 100%;
-  padding: 10px 14px 6px;
+  padding: var(--hf-s-sm) var(--hf-s-md) var(--hf-s-xs);
   background: transparent;
   border: none;
   cursor: pointer;
@@ -770,7 +770,7 @@ watch(() => astrolabe.visibility.value.visible, (visible) => {
 }
 
 .recent-caret {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   opacity: 0.5;
   transition: transform 0.2s ease;
 }
@@ -784,7 +784,7 @@ watch(() => astrolabe.visibility.value.visible, (visible) => {
 }
 
 .recent-name {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: var(--text-bright);
 }
 
@@ -816,7 +816,7 @@ watch(() => astrolabe.visibility.value.visible, (visible) => {
 }
 
 .close-cross {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   line-height: 1;
 }
 
@@ -844,7 +844,7 @@ watch(() => astrolabe.visibility.value.visible, (visible) => {
 .astrolabe-center:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 6px;
-  border-radius: 16px;
+  border-radius: var(--hf-r-lg);
   transform: translate(-50%, -50%) scale(1.08);
 }
 
@@ -949,7 +949,7 @@ watch(() => astrolabe.visibility.value.visible, (visible) => {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
+  gap: var(--hf-s-xs);
   animation: orbit-rev 160s linear infinite;
   will-change: transform;
 }
@@ -964,7 +964,7 @@ watch(() => astrolabe.visibility.value.visible, (visible) => {
 .astrolabe-node:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 4px;
-  border-radius: 12px;
+  border-radius: var(--hf-r-md);
   transform: translate(-50%, -50%) scale(3);
   z-index: 6;
 }

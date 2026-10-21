@@ -123,7 +123,7 @@ onUnmounted(() => {
   position: relative;
   width: 100%;
   height: clamp(420px, 62vh, 760px);
-  border-radius: 18px;
+  border-radius: var(--hf-r-lg);
   overflow: hidden;
   border: 1px solid rgba(212, 165, 116, 0.16);
   background:
@@ -148,12 +148,12 @@ onUnmounted(() => {
   bottom: 14px;
   transform: translateX(-50%);
   margin: 0;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   letter-spacing: 0.5px;
   color: rgba(233, 224, 208, 0.5);
   background: rgba(8, 11, 20, 0.45);
-  padding: 5px 14px;
-  border-radius: 999px;
+  padding: var(--hf-s-xs) var(--hf-s-md);
+  border-radius: var(--hf-r-pill);
   pointer-events: none;
 }
 
@@ -163,20 +163,20 @@ onUnmounted(() => {
   top: 14px;
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  padding: 8px 14px;
-  border-radius: 12px;
+  gap: var(--hf-s-xxs);
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(10, 8, 6, 0.55);
   border: 1px solid rgba(212, 165, 116, 0.22);
   pointer-events: none;
 }
 .space-tip-name {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-weight: 500;
   color: var(--text-primary, #e8e0d8);
 }
 .space-tip-meta {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   opacity: 0.72;
   color: var(--text-primary, #e8e0d8);
 }
@@ -184,33 +184,33 @@ onUnmounted(() => {
 .space-fallback {
   height: 100%;
   overflow-y: auto;
-  padding: 16px;
+  padding: var(--hf-s-lg);
 }
 .space-fallback-note {
-  margin: 0 0 12px;
-  font-size: 12px;
+  margin: 0 0 var(--hf-s-md);
+  font-size: var(--hf-f-xs);
   opacity: 0.5;
   color: var(--text-primary, #e8e0d8);
 }
 .space-fallback-empty {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   opacity: 0.5;
   text-align: center;
-  margin-top: 24px;
+  margin-top: var(--hf-s-2xl);
   color: var(--text-primary, #e8e0d8);
 }
 .space-fallback-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
-  gap: 12px;
+  gap: var(--hf-s-md);
 }
 .fb-item {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
-  padding: 12px 8px;
-  border-radius: 14px;
+  gap: var(--hf-s-xs);
+  padding: var(--hf-s-md) var(--hf-s-sm);
+  border-radius: var(--hf-r-lg);
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.07);
   cursor: pointer;
@@ -222,22 +222,22 @@ onUnmounted(() => {
   background: rgba(212, 165, 116, 0.07);
 }
 .fb-icon {
-  font-size: 26px;
+  font-size: var(--hf-f-2xl);
   width: 44px;
   height: 44px;
   display: grid;
   place-items: center;
   background: rgba(255, 255, 255, 0.05);
-  border-radius: 12px;
+  border-radius: var(--hf-r-md);
 }
 .fb-icon--img {
   width: 44px;
   height: 44px;
   object-fit: cover;
-  border-radius: 12px;
+  border-radius: var(--hf-r-md);
 }
 .fb-name {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   opacity: 0.7;
   max-width: 100%;
   overflow: hidden;

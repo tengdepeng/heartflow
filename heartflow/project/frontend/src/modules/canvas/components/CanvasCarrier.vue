@@ -257,7 +257,7 @@ const displayBeads = computed<BeadPos[]>(() => {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
+  gap: var(--hf-s-sm);
   animation: carrier-float 8s ease-in-out infinite;
 }
 
@@ -329,12 +329,12 @@ const displayBeads = computed<BeadPos[]>(() => {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2px;
+  gap: var(--hf-s-xxs);
   text-align: center;
 }
 
 .carrier-name {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-weight: 500;
   color: var(--text-primary, #e8e0d8);
   letter-spacing: 0.5px;
@@ -348,8 +348,8 @@ const displayBeads = computed<BeadPos[]>(() => {
 .carrier-stats {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 11px;
+  gap: var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
 }
 
 .carrier-bead-count {
@@ -359,10 +359,10 @@ const displayBeads = computed<BeadPos[]>(() => {
 }
 
 .carrier-stage {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   font-weight: 500;
-  padding: 1px 8px;
-  border-radius: 10px;
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-md);
   background: var(--bg-elevated, rgba(35, 30, 24, 0.8));
   border: 1px solid var(--border-light, rgba(var(--accent-rgb), 0.06));
   letter-spacing: 0.5px;

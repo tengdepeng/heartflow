@@ -56,11 +56,11 @@ function opacityHex(density: number): string {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
+  gap: var(--hf-s-xs);
   color: rgba(232, 224, 216, 0.6);
 }
 .solar__term-label {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   letter-spacing: 4px;
   color: rgba(232, 224, 216, 0.3);
 }

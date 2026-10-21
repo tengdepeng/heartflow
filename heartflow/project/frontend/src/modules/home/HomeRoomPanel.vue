@@ -118,11 +118,11 @@ function selectRoom(id: string) {
 .room-toggle {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--hf-s-sm);
   min-height: 44px;
-  padding: 10px 18px;
+  padding: var(--hf-s-sm) var(--hf-s-lg);
   border: 1px solid rgba(var(--accent-rgb), 0.15);
-  border-radius: 999px;
+  border-radius: var(--hf-r-pill);
   background: rgba(13, 11, 9, 0.9);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
@@ -131,7 +131,7 @@ function selectRoom(id: string) {
   transition: all 0.3s ease;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
   font-family: inherit;
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
 }
 
 .room-toggle:hover {
@@ -161,7 +161,7 @@ function selectRoom(id: string) {
 }
 
 .toggle-icon {
-  font-size: 16px;
+  font-size: var(--hf-f-md);
   line-height: 1;
 }
 
@@ -182,27 +182,27 @@ function selectRoom(id: string) {
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
-  border-radius: 16px;
-  padding: 20px;
+  border-radius: var(--hf-r-lg);
+  padding: var(--hf-s-xl);
   box-shadow: 0 12px 48px rgba(0, 0, 0, 0.4), 0 0 24px rgba(var(--accent-rgb), 0.03);
 }
 
 .selector-header {
-  margin-bottom: 16px;
+  margin-bottom: var(--hf-s-lg);
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--hf-s-xxs);
 }
 
 .selector-title {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-weight: 500;
   color: var(--text-primary, #e8e0d8);
   letter-spacing: 2px;
 }
 
 .selector-subtitle {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-muted, rgba(232, 224, 216, 0.44));
   letter-spacing: 1px;
 }
@@ -211,18 +211,18 @@ function selectRoom(id: string) {
 .room-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-  margin-bottom: 16px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-lg);
 }
 
 .room-card {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
-  padding: 14px 8px;
+  gap: var(--hf-s-xs);
+  padding: var(--hf-s-md) var(--hf-s-sm);
   border: 1px solid rgba(255, 255, 255, 0.04);
-  border-radius: 12px;
+  border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.02);
   cursor: pointer;
   transition: all 0.25s ease;
@@ -270,7 +270,7 @@ function selectRoom(id: string) {
 }
 
 .room-icon {
-  font-size: 22px;
+  font-size: var(--hf-f-xl);
   line-height: 1;
   transition: transform 0.3s ease;
 }
@@ -280,7 +280,7 @@ function selectRoom(id: string) {
 }
 
 .room-name {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
   letter-spacing: 1px;
   transition: color 0.3s ease;
@@ -306,29 +306,29 @@ function selectRoom(id: string) {
 
 /* ---- 房间信息 ---- */
 .room-info {
-  padding: 12px;
-  border-radius: 10px;
+  padding: var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.02);
   border: 1px solid var(--bg-surface);
 }
 
 .room-description {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   line-height: 1.6;
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
-  margin: 0 0 10px;
+  margin: 0 0 var(--hf-s-sm);
 }
 
 .room-meta {
   display: flex;
-  gap: 6px;
+  gap: var(--hf-s-xs);
   flex-wrap: wrap;
 }
 
 .meta-tag {
-  padding: 2px 8px;
-  border-radius: 999px;
-  font-size: 9px;
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
+  font-size: var(--hf-f-micro);
   letter-spacing: 0.5px;
   color: var(--text-secondary);
   border: 1px solid rgba(255, 255, 255, 0.04);
@@ -345,40 +345,40 @@ function selectRoom(id: string) {
   grid-template-columns: repeat(2, 1fr);
 }
 .room-panel--embedded .room-card {
-  padding: 10px 6px;
-  gap: 4px;
+  padding: var(--hf-s-sm) var(--hf-s-xs);
+  gap: var(--hf-s-xs);
 }
 .room-panel--embedded .room-icon {
-  font-size: 18px;
+  font-size: var(--hf-f-lg);
 }
 
 /* ---- R5：当前房间大图预览 ---- */
 .room-preview {
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin-bottom: 10px;
+  gap: var(--hf-s-md);
+  margin-bottom: var(--hf-s-sm);
 }
 .preview-icon {
-  font-size: 34px;
+  font-size: var(--hf-f-4xl);
   line-height: 1;
   filter: drop-shadow(0 0 10px var(--room-color, rgba(var(--accent-rgb), 0.25)));
 }
 .preview-text {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--hf-s-xs);
   min-width: 0;
 }
 .preview-name {
-  font-size: 15px;
+  font-size: var(--hf-f-base);
   font-weight: 500;
   color: var(--text-primary, #e8e0d8);
   letter-spacing: 1px;
 }
 .room-preview .room-description {
   margin: 0;
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   line-height: 1.5;
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
   display: -webkit-box;
@@ -388,12 +388,12 @@ function selectRoom(id: string) {
 }
 .room-today {
   display: flex;
-  gap: 10px;
-  margin-bottom: 10px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-sm);
   flex-wrap: wrap;
 }
 .today-stat {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
 }
 .today-stat b {
@@ -408,11 +408,11 @@ function selectRoom(id: string) {
   right: 6px;
   min-width: 16px;
   height: 16px;
-  padding: 0 4px;
-  border-radius: 999px;
+  padding: 0 var(--hf-s-xs);
+  border-radius: var(--hf-r-pill);
   background: var(--room-color, rgba(var(--accent-rgb), 0.6));
   color: #1a120a;
-  font-size: 9px;
+  font-size: var(--hf-f-micro);
   font-weight: 700;
   line-height: 16px;
   text-align: center;
@@ -449,23 +449,23 @@ function selectRoom(id: string) {
   .room-selector {
     width: 280px;
     right: 0;
-    padding: 16px;
+    padding: var(--hf-s-lg);
   }
 
   .room-grid {
-    gap: 6px;
+    gap: var(--hf-s-xs);
   }
 
   .room-card {
-    padding: 10px 6px;
+    padding: var(--hf-s-sm) var(--hf-s-xs);
   }
 
   .room-icon {
-    font-size: 18px;
+    font-size: var(--hf-f-lg);
   }
 
   .room-name {
-    font-size: 10px;
+    font-size: var(--hf-f-micro);
   }
 }
 </style>

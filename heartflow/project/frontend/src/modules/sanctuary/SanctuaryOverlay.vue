@@ -145,7 +145,7 @@ onUnmounted(() => {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 32px;
+  gap: var(--hf-s-3xl);
   cursor: pointer;
   user-select: none;
   background: rgba(5, 3, 2, 0.85);
@@ -218,7 +218,7 @@ onUnmounted(() => {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
+  gap: var(--hf-s-sm);
   animation: indicator-appear 0.8s ease-out;
 }
 
@@ -234,7 +234,7 @@ onUnmounted(() => {
 }
 
 .indicator-icon {
-  font-size: 28px;
+  font-size: var(--hf-f-3xl);
   color: rgba(var(--accent-rgb), 0.5);
   animation: icon-float 4s ease-in-out infinite;
   filter: drop-shadow(0 0 12px rgba(var(--accent-rgb), 0.15));
@@ -246,17 +246,17 @@ onUnmounted(() => {
 }
 
 .indicator-text {
-  font-size: 18px;
+  font-size: var(--hf-f-lg);
   font-weight: 300;
   color: rgba(var(--text-primary-rgb), 0.6);
   letter-spacing: 4px;
 }
 
 .indicator-hint {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: var(--text-faint);
   letter-spacing: 1px;
-  margin-top: 4px;
+  margin-top: var(--hf-s-xs);
 }
 
 /* ---- 呼吸进度环 ---- */
@@ -283,7 +283,7 @@ onUnmounted(() => {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: rgba(var(--text-primary-rgb), 0.15);
   letter-spacing: 2px;
 }
@@ -293,9 +293,9 @@ onUnmounted(() => {
   position: relative;
   z-index: 1;
   display: flex;
-  gap: 6px;
-  padding: 8px 16px;
-  border-radius: 999px;
+  gap: var(--hf-s-xs);
+  padding: var(--hf-s-sm) var(--hf-s-lg);
+  border-radius: var(--hf-r-pill);
   background: rgba(var(--accent-rgb), 0.04);
   border: 1px solid rgba(var(--accent-rgb), 0.06);
 }
@@ -346,10 +346,10 @@ onUnmounted(() => {
 /* ---- 响应式 ---- */
 @media (max-width: 639px) {
   .indicator-icon {
-    font-size: 22px;
+    font-size: var(--hf-f-xl);
   }
   .indicator-text {
-    font-size: 15px;
+    font-size: var(--hf-f-base);
     letter-spacing: 3px;
   }
   .breath-ring {
