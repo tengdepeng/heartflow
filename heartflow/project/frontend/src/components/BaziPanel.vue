@@ -104,10 +104,10 @@ const dayMaster = computed(() => `${chart.value.day.stem}${chart.value.day.stemE
 .bz-pillars {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 6px;
+  gap: calc(var(--hf-s-xs) + 2px);
 }
 .bz-pillar {
-  padding: 6px 4px;
+  padding: calc(var(--hf-s-xs) + 2px) var(--hf-s-xs);
   text-align: center;
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(232, 224, 216, 0.12);
@@ -124,7 +124,7 @@ const dayMaster = computed(() => `${chart.value.day.stem}${chart.value.day.stemE
 }
 .bz-pillar-gz {
   margin: 0;
-  font-size: 19px;
+  font-size: calc(var(--hf-f-lg) + 1px);
   line-height: 1.25;
   color: var(--ac-ink, #e8e0d8);
 }
@@ -140,19 +140,19 @@ const dayMaster = computed(() => `${chart.value.day.stem}${chart.value.day.stemE
 }
 .bz-elements { margin-top: var(--hf-s-sm); }
 .bz-el-label {
-  margin: 0 0 4px;
+  margin: 0 0 var(--hf-s-xs);
   font-size: 10px;
   color: var(--ac-dim, rgba(232, 224, 216, 0.6));
 }
 .bz-el-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 5px;
+  gap: calc(var(--hf-s-xs) + 1px);
 }
 .bz-el-tag {
   font-size: 11px;
   line-height: 1.5;
-  padding: 2px 8px;
+  padding: 2px var(--hf-s-sm);
   border-radius: var(--hf-r-hair);
   border: 1px solid rgba(232, 224, 216, 0.14);
   color: var(--ac-ink, #e8e0d8);
@@ -165,7 +165,7 @@ const dayMaster = computed(() => `${chart.value.day.stem}${chart.value.day.stemE
 }
 .bz-notes {
   margin-top: var(--hf-s-sm);
-  padding-top: 6px;
+  padding-top: calc(var(--hf-s-xs) + 2px);
   border-top: 1px solid rgba(232, 224, 216, 0.08);
 }
 .bz-note {
