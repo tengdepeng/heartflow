@@ -506,7 +506,7 @@ function doDelete(id: string) {
 }
 
 .ntp-btn--primary {
-  color: #fff;
+  color: var(--hf-white);
   background: rgba(var(--accent-rgb), 0.75);
   border-color: transparent;
 }

@@ -228,7 +228,7 @@ function fmtHm(min: number): string {
 .tap-emo-turns { display: flex; align-items: center; gap: var(--hf-s-sm); margin-top: var(--hf-s-sm); flex-wrap: wrap; }
 .tap-emo-turns-t { font-size: var(--hf-f-xs); color: #8a9a7a; }
 .tap-emo-turns-v { font-size: var(--hf-f-xs); color: #d9decf; font-variant-numeric: tabular-nums; }
-.tap-turn-chip { font-size: var(--hf-f-xs); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-sm); background: rgba(255,255,255,0.05); color: #b7c0a8; }
+.tap-turn-chip { font-size: var(--hf-f-xs); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-sm); background: var(--hf-overlay-white-3); color: #b7c0a8; }
 
 .tap-pat-row { display: flex; gap: var(--hf-s-lg); flex-wrap: wrap; }
 .tap-pat-item { display: flex; align-items: baseline; gap: var(--hf-s-sm); font-size: var(--hf-f-xs); color: #b7c0a8; }

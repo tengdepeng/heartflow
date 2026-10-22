@@ -254,7 +254,7 @@ function onSelect(item: CommandItem) {
   flex: none;
   font-size: var(--hf-f-xs);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid var(--hf-overlay-white-8);
   border-radius: var(--hf-r-xs);
   padding: var(--hf-s-xxs) var(--hf-s-xs);
 }

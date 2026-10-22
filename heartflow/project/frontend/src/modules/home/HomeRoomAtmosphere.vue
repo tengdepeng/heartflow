@@ -145,8 +145,8 @@ function particleStyle(_i: number) {
       0deg,
       transparent,
       transparent 3px,
-      rgba(255, 255, 255, 0.02) 3px,
-      rgba(255, 255, 255, 0.02) 4px
+      var(--hf-overlay-white-1) 3px,
+      var(--hf-overlay-white-1) 4px
     ),
     repeating-linear-gradient(
       90deg,
@@ -164,8 +164,8 @@ function particleStyle(_i: number) {
       90deg,
       transparent,
       transparent 8px,
-      rgba(255, 255, 255, 0.02) 8px,
-      rgba(255, 255, 255, 0.02) 9px
+      var(--hf-overlay-white-1) 8px,
+      var(--hf-overlay-white-1) 9px
     ),
     repeating-linear-gradient(
       90deg,
@@ -179,7 +179,7 @@ function particleStyle(_i: number) {
 /* 石纹 */
 .texture--stone {
   background-image:
-    radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.02) 0%, transparent 20px),
+    radial-gradient(circle at 20% 30%, var(--hf-overlay-white-1) 0%, transparent 20px),
     radial-gradient(circle at 70% 60%, rgba(255, 255, 255, 0.015) 0%, transparent 30px),
     radial-gradient(circle at 40% 80%, rgba(255, 255, 255, 0.01) 0%, transparent 15px);
 }
@@ -209,7 +209,7 @@ function particleStyle(_i: number) {
     linear-gradient(
       135deg,
       transparent 0%,
-      rgba(255, 255, 255, 0.02) 25%,
+      var(--hf-overlay-white-1) 25%,
       transparent 50%,
       rgba(255, 255, 255, 0.015) 75%,
       transparent 100%
@@ -275,7 +275,7 @@ function particleStyle(_i: number) {
 /* 植物 */
 .texture--plant {
   background-image:
-    radial-gradient(ellipse at 30% 40%, rgba(255, 255, 255, 0.02) 0%, transparent 15px),
+    radial-gradient(ellipse at 30% 40%, var(--hf-overlay-white-1) 0%, transparent 15px),
     radial-gradient(ellipse at 70% 60%, rgba(255, 255, 255, 0.015) 0%, transparent 20px),
     radial-gradient(ellipse at 50% 80%, rgba(255, 255, 255, 0.01) 0%, transparent 12px);
 }
@@ -291,7 +291,7 @@ function particleStyle(_i: number) {
 /* 各房间壁纸图案 */
 .pattern--wall {
   background-image:
-    repeating-linear-gradient(90deg, transparent, transparent 40px, rgba(255, 255, 255, 0.02) 40px, rgba(255, 255, 255, 0.02) 41px);
+    repeating-linear-gradient(90deg, transparent, transparent 40px, var(--hf-overlay-white-1) 40px, var(--hf-overlay-white-1) 41px);
   background-size: 60px 100%;
 }
 
@@ -301,7 +301,7 @@ function particleStyle(_i: number) {
 }
 
 .pattern--stone {
-  background-image: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.02) 0%, transparent 3px);
+  background-image: radial-gradient(circle at 50% 50%, var(--hf-overlay-white-1) 0%, transparent 3px);
   background-size: 24px 24px;
 }
 
@@ -311,7 +311,7 @@ function particleStyle(_i: number) {
 }
 
 .pattern--tile {
-  background-image: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.02) 0%, transparent 3px);
+  background-image: radial-gradient(circle at 50% 50%, var(--hf-overlay-white-1) 0%, transparent 3px);
   background-size: 20px 20px;
 }
 

@@ -235,8 +235,8 @@ onMounted(() => {
   font-size: var(--hf-f-xs);
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.05);
-  color: rgba(255, 255, 255, 0.55);
+  background: var(--hf-overlay-white-3);
+  color: var(--hf-overlay-white-11);
 }
 
 /* ============================================================
@@ -257,7 +257,7 @@ onMounted(() => {
   border-radius: var(--hf-r-sm);
   padding: var(--hf-s-sm);
   background: var(--bg-surface);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--hf-overlay-white-4);
   transition: all var(--hf-motion-md);
   position: relative;
 }
@@ -268,7 +268,7 @@ onMounted(() => {
 }
 .lp-card--done {
   opacity: 0.5;
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--hf-overlay-white-1);
 }
 
 .lp-card-header {
@@ -314,7 +314,7 @@ onMounted(() => {
 .lp-type-mini,
 .lp-dur-mini {
   font-size: var(--hf-f-micro);
-  color: rgba(255, 255, 255, 0.4);
+  color: var(--hf-overlay-white-10);
 }
 
 /* ============================================================
@@ -326,7 +326,7 @@ onMounted(() => {
   text-align: center;
   padding: var(--hf-s-md);
   border-radius: var(--hf-r-sm);
-  background: rgba(255, 255, 255, 0.02);
-  border: 1px dashed rgba(255, 255, 255, 0.08);
+  background: var(--hf-overlay-white-1);
+  border: 1px dashed var(--hf-overlay-white-6);
 }
 </style>

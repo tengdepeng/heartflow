@@ -129,7 +129,7 @@ function addStop() {
   height: 64px;
   border-radius: var(--hf-r-md);
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--hf-overlay-white-6);
 }
 
 .ge-preview__badge {
@@ -138,8 +138,8 @@ function addStop() {
   bottom: 6px;
   font-size: var(--hf-f-xs);
   letter-spacing: 0.08em;
-  color: rgba(255, 255, 255, 0.7);
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+  color: var(--hf-overlay-white-12);
+  text-shadow: 0 1px 3px var(--hf-overlay-black-13);
 }
 
 .ge-row {
@@ -182,7 +182,7 @@ function addStop() {
   width: 32px;
   height: 32px;
   padding: 0;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid var(--hf-overlay-white-8);
   border-radius: var(--hf-r-sm);
   background: transparent;
   cursor: pointer;
@@ -197,7 +197,7 @@ function addStop() {
 .ge-stop__remove {
   width: 28px;
   height: 28px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--hf-overlay-white-7);
   border-radius: var(--hf-r-sm);
   background: transparent;
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));

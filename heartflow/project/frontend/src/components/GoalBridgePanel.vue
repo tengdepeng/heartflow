@@ -186,7 +186,7 @@ function healthLabel(level: string): string {
   margin-bottom: var(--hf-s-sm);
 }
 .gbp-tier-label { width: 40px; font-size: var(--hf-f-xs); color: rgba(232, 228, 216, 0.7); }
-.gbp-tier-track { flex: 1; height: 8px; background: rgba(255, 255, 255, 0.05); border-radius: var(--hf-r-xs); overflow: hidden; }
+.gbp-tier-track { flex: 1; height: 8px; background: var(--hf-overlay-white-3); border-radius: var(--hf-r-xs); overflow: hidden; }
 .gbp-tier-fill { height: 100%; background: linear-gradient(90deg, #6a7a5a, #a8b892); border-radius: var(--hf-r-xs); }
 .gbp-tier-num { width: 20px; text-align: right; font-size: var(--hf-f-xs); color: rgba(232, 228, 216, 0.7); }
 .gbp-status-chips { display: flex; flex-wrap: wrap; gap: var(--hf-s-sm); }

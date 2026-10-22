@@ -100,7 +100,7 @@ const tierColor = computed(() => {
   gap: var(--hf-s-xxs);
   padding: var(--hf-s-sm) var(--hf-s-xs);
   border-radius: var(--hf-r-sm);
-  background: rgba(0, 0, 0, 0.18);
+  background: var(--hf-overlay-black-6);
 }
 .dap-stat-n { font-size: var(--hf-f-md); font-weight: var(--hf-fw-semibold); color: var(--accent); }
 .dap-stat-l { font-size: var(--hf-f-micro); color: rgba(var(--accent-rgb), 0.5); }
@@ -117,7 +117,7 @@ const tierColor = computed(() => {
 .dap-affinity-bar {
   height: 6px;
   border-radius: var(--hf-r-hair);
-  background: rgba(0, 0, 0, 0.2);
+  background: var(--hf-overlay-black-7);
   overflow: hidden;
 }
 .dap-affinity-bar i {
@@ -133,7 +133,7 @@ const tierColor = computed(() => {
   margin: 0;
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-sm);
-  background: rgba(0, 0, 0, 0.18);
+  background: var(--hf-overlay-black-6);
   list-style: none;
 }
 .dap-insights li {

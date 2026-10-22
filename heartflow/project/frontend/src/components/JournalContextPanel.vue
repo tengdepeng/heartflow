@@ -106,7 +106,7 @@ function apply(card: SuggestionCard): void {
   padding: var(--hf-s-xs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
   font-size: var(--hf-f-xs);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--hf-overlay-white-6);
   background: var(--bg-surface);
   color: var(--text-primary, #e8e0d8);
 }
@@ -159,7 +159,7 @@ function apply(card: SuggestionCard): void {
 }
 .jcp-card:hover {
   transform: translateY(-1px);
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--hf-overlay-white-3);
 }
 .jcp-card--high {
   border-color: rgba(240, 192, 64, 0.4);
@@ -168,7 +168,7 @@ function apply(card: SuggestionCard): void {
   border-color: rgba(138, 154, 122, 0.32);
 }
 .jcp-card--low {
-  border-color: rgba(255, 255, 255, 0.1);
+  border-color: var(--hf-overlay-white-7);
 }
 .jcp-card-icon {
   font-size: var(--hf-icon-md);

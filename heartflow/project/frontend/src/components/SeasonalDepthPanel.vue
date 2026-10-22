@@ -262,7 +262,7 @@ function onRemove(id: string) { emit('remove', id) }
   border: none;
   border-radius: var(--hf-r-sm);
   background: var(--accent);
-  color: #fff;
+  color: var(--hf-white);
   padding: var(--hf-s-sm) var(--hf-s-lg);
   font-size: var(--hf-f-xs);
   font-family: inherit;

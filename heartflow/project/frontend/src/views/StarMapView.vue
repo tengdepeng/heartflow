@@ -81,7 +81,7 @@ onMounted(load)
   min-width: 0;
   border-radius: var(--hf-r-lg);
   background: var(--bg-surface);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--hf-overlay-white-4);
   overflow: hidden;
 }
 
@@ -90,8 +90,8 @@ onMounted(load)
   align-self: flex-start;
   padding: var(--hf-s-lg) var(--hf-s-lg);
   border-radius: var(--hf-r-lg);
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--hf-overlay-white-2);
+  border: 1px solid var(--hf-overlay-white-6);
 }
 
 .smv-detail-title {

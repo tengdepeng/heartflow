@@ -643,7 +643,7 @@ onMounted(() => {
   font-family: inherit;
   letter-spacing: 0.5px;
   cursor: pointer;
-  background: rgba(0, 0, 0, 0.2);
+  background: var(--hf-overlay-black-7);
   border: 1px solid var(--card-border);
   color: var(--text-secondary);
   transition: all var(--hf-motion-md) var(--hf-ease-base);

@@ -164,8 +164,8 @@ const timeAgo = computed(() => {
   background: var(--sticky-color);
   border-radius: var(--hf-r-xs) var(--hf-r-xs) var(--hf-r-sm) var(--hf-r-sm);
   box-shadow:
-    0 4px 16px rgba(0, 0, 0, 0.35),
-    0 1px 3px rgba(0, 0, 0, 0.2),
+    0 4px 16px var(--hf-overlay-black-10),
+    0 1px 3px var(--hf-overlay-black-7),
     inset 0 1px 0 rgba(255, 255, 255, 0.3);
   cursor: default;
   user-select: none;
@@ -181,8 +181,8 @@ const timeAgo = computed(() => {
 
 .note-sticky:hover {
   box-shadow:
-    0 6px 24px rgba(0, 0, 0, 0.4),
-    0 2px 6px rgba(0, 0, 0, 0.25);
+    0 6px 24px var(--hf-overlay-black-11),
+    0 2px 6px var(--hf-overlay-black-8);
   transform: rotate(0deg) scale(1.02);
 }
 
@@ -198,7 +198,7 @@ const timeAgo = computed(() => {
   gap: var(--hf-s-xs);
   padding: var(--hf-s-xs) var(--hf-s-sm);
   cursor: grab;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  border-bottom: 1px solid var(--hf-overlay-black-2);
   background: rgba(0, 0, 0, 0.04);
 }
 
@@ -210,7 +210,7 @@ const timeAgo = computed(() => {
   display: inline-block;
   width: 12px;
   height: 2px;
-  background: rgba(0, 0, 0, 0.15);
+  background: var(--hf-overlay-black-4);
   border-radius: var(--hf-r-hair);
   box-shadow: 0 4px 0 rgba(0, 0, 0, 0.15), 0 8px 0 rgba(0, 0, 0, 0.15);
 }
@@ -248,7 +248,7 @@ const timeAgo = computed(() => {
   align-items: center;
   justify-content: center;
   border-radius: var(--hf-r-hair);
-  color: rgba(0, 0, 0, 0.4);
+  color: var(--hf-overlay-black-11);
   transition: background var(--hf-motion-sm), color var(--hf-motion-sm);
   line-height: 1;
   padding: 0;
@@ -296,7 +296,7 @@ const timeAgo = computed(() => {
 }
 
 .sticky-text :deep(code) {
-  background: rgba(0, 0, 0, 0.08);
+  background: var(--hf-overlay-black-2);
   padding: var(--hf-s-xxs) var(--hf-s-xs);
   border-radius: var(--hf-r-hair);
   font-size: 0.9em;
@@ -311,7 +311,7 @@ const timeAgo = computed(() => {
 .sticky-text :deep(.wikilink) {
   color: rgba(0, 0, 0, 0.85);
   text-decoration: none;
-  border-bottom: 1px dashed rgba(0, 0, 0, 0.4);
+  border-bottom: 1px dashed var(--hf-overlay-black-11);
   cursor: pointer;
 }
 
@@ -343,13 +343,13 @@ const timeAgo = computed(() => {
   font-size: var(--hf-f-micro);
   padding: var(--hf-s-xxs) var(--hf-s-xs);
   border-radius: var(--hf-r-hair);
-  background: rgba(0, 0, 0, 0.08);
-  color: rgba(0, 0, 0, 0.5);
+  background: var(--hf-overlay-black-2);
+  color: var(--hf-overlay-black-12);
 }
 
 .sticky-time {
   font-size: var(--hf-f-micro);
-  color: rgba(0, 0, 0, 0.35);
+  color: var(--hf-overlay-black-10);
   margin-left: auto;
 }
 </style>

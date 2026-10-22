@@ -232,7 +232,7 @@ onMounted(() => {
 .hwp-board-wrap {
   border-radius: var(--hf-r-md);
   border: 1px dashed rgba(var(--accent-rgb), 0.18);
-  background: rgba(0, 0, 0, 0.18);
+  background: var(--hf-overlay-black-6);
   overflow: hidden;
 }
 .hwp-canvas {

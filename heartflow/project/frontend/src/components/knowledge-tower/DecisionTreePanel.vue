@@ -320,7 +320,7 @@ onMounted(() => {
   padding: var(--hf-s-sm) var(--hf-s-xs);
   border-radius: var(--hf-r-md);
   background: var(--bg-surface);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--hf-overlay-white-4);
 }
 .dtp-stat b {
   font-size: var(--hf-f-md);
@@ -338,7 +338,7 @@ onMounted(() => {
   padding: var(--hf-s-md) var(--hf-s-lg);
   border-radius: var(--hf-r-md);
   background: rgba(18, 14, 11, 0.5);
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  border: 1px solid var(--hf-overlay-white-5);
 }
 .dtp-block-label {
   display: block;
@@ -373,8 +373,8 @@ onMounted(() => {
   min-width: 140px;
   padding: var(--hf-s-sm) var(--hf-s-sm);
   border-radius: var(--hf-r-sm);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid var(--hf-overlay-white-8);
+  background: var(--hf-overlay-black-8);
   color: var(--text-high, rgba(232, 224, 216, 0.88));
   font-size: var(--hf-f-xs);
   font-family: inherit;
@@ -391,8 +391,8 @@ onMounted(() => {
 .dtp-select {
   padding: var(--hf-s-xs) var(--hf-s-sm);
   border-radius: var(--hf-r-sm);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid var(--hf-overlay-white-8);
+  background: var(--hf-overlay-black-8);
   color: var(--text-high, rgba(232, 224, 216, 0.88));
   font-size: var(--hf-f-xs);
   font-family: inherit;
@@ -428,7 +428,7 @@ onMounted(() => {
 .dtp-tree-chip {
   padding: var(--hf-s-xs) var(--hf-s-md);
   border-radius: var(--hf-r-pill);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid var(--hf-overlay-white-8);
   background: transparent;
   color: rgba(232, 221, 208, 0.6);
   font-size: var(--hf-f-xs);
@@ -480,7 +480,7 @@ onMounted(() => {
   padding: var(--hf-s-sm) var(--hf-s-sm);
   border-radius: var(--hf-r-sm);
   background: var(--bg-surface);
-  border-left: 2px solid rgba(255, 255, 255, 0.1);
+  border-left: 2px solid var(--hf-overlay-white-7);
 }
 .dtp-node--decision { border-left-color: var(--accent-blue); }
 .dtp-node--chance { border-left-color: var(--warning); }
@@ -590,7 +590,7 @@ onMounted(() => {
 .dtp-report {
   padding: var(--hf-s-sm);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--hf-overlay-white-1);
   margin-top: var(--hf-s-sm);
 }
 .dtp-report-label {

@@ -420,7 +420,7 @@ function saveConfig() {
 }
 .cm-overview-card:hover {
   border-color: rgba(var(--accent-rgb), 0.25);
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--hf-overlay-white-2);
 }
 .cm-overview-value {
   font-size: var(--hf-f-2xl);
@@ -456,7 +456,7 @@ function saveConfig() {
   transition: all var(--hf-motion-md) var(--hf-ease-base);
 }
 .cm-filter-btn:hover {
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--hf-overlay-white-4);
   color: var(--text-primary);
 }
 .cm-filter-btn.active {
@@ -485,7 +485,7 @@ function saveConfig() {
   transition: border-color var(--hf-motion-lg) var(--hf-ease-base), background var(--hf-motion-lg) var(--hf-ease-base);
 }
 .cm-card:hover {
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--hf-overlay-white-2);
   border-color: rgba(var(--accent-rgb), 0.15);
 }
 .cm-card--active {
@@ -496,7 +496,7 @@ function saveConfig() {
 /* === Preview === */
 .cm-preview {
   padding: var(--hf-s-lg);
-  background: rgba(0, 0, 0, 0.2);
+  background: var(--hf-overlay-black-7);
   border-bottom: 1px solid rgba(var(--accent-rgb), 0.06);
   display: flex;
   align-items: center;
@@ -540,7 +540,7 @@ function saveConfig() {
   border-radius: var(--hf-r-xs);
   font-size: var(--hf-f-micro);
   color: var(--text-medium);
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--hf-overlay-white-2);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
 }
 .cm-tag--meta {
@@ -567,7 +567,7 @@ function saveConfig() {
   transition: all var(--hf-motion-md) var(--hf-ease-base);
 }
 .cm-card-btn:hover {
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--hf-overlay-white-4);
   border-color: rgba(var(--accent-rgb), 0.25);
 }
 .cm-card-btn.active {
@@ -588,7 +588,7 @@ function saveConfig() {
   position: fixed;
   inset: 0;
   z-index: var(--hf-z-dialog);
-  background: rgba(0, 0, 0, 0.6);
+  background: var(--hf-overlay-black-13);
   backdrop-filter: blur(4px);
   display: flex;
   align-items: center;
@@ -648,7 +648,7 @@ function saveConfig() {
   padding: var(--hf-s-xs) var(--hf-s-md);
   border-radius: var(--hf-r-xs);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--hf-overlay-white-1);
   color: var(--text-dim);
   font-size: var(--hf-f-xs);
   font-family: inherit;

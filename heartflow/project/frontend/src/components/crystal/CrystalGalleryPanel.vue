@@ -103,7 +103,7 @@ onMounted(load)
   padding: var(--hf-s-lg);
   border-radius: var(--hf-r-lg);
   background: rgba(14, 16, 24, 0.42);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--hf-overlay-white-4);
   backdrop-filter: blur(10px);
 }
 
@@ -134,7 +134,7 @@ onMounted(load)
   padding: var(--hf-s-md);
   border-radius: var(--hf-r-md);
   background: var(--bg-surface);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--hf-overlay-white-3);
 }
 
 .cry-block-label {
@@ -192,7 +192,7 @@ onMounted(load)
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-md);
   background: var(--bg-surface);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--hf-overlay-white-3);
 }
 
 .cry-gem-visual {

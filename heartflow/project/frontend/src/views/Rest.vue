@@ -1166,7 +1166,7 @@ const restTips: RestTip[] = [
 
 .rff-input {
   padding: var(--hf-s-sm) var(--hf-s-md);
-  background: rgba(0, 0, 0, 0.2);
+  background: var(--hf-overlay-black-7);
   border: 1px solid var(--card-border);
   border-radius: var(--hf-r-xs);
   color: var(--text-primary);
@@ -1186,7 +1186,7 @@ const restTips: RestTip[] = [
 
 .rff-select {
   padding: var(--hf-s-sm) var(--hf-s-md);
-  background: rgba(0, 0, 0, 0.2);
+  background: var(--hf-overlay-black-7);
   border: 1px solid var(--card-border);
   border-radius: var(--hf-r-xs);
   color: var(--text-primary);
@@ -1219,7 +1219,7 @@ const restTips: RestTip[] = [
 .rff-mood-btn {
   flex: 1;
   padding: var(--hf-s-sm) 0;
-  background: rgba(0, 0, 0, 0.2);
+  background: var(--hf-overlay-black-7);
   border: 1px solid var(--card-border);
   border-radius: var(--hf-r-xs);
   color: var(--text-secondary);
@@ -1491,7 +1491,7 @@ const restTips: RestTip[] = [
 .rest-modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.6);
+  background: var(--hf-overlay-black-13);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1550,7 +1550,7 @@ const restTips: RestTip[] = [
 
 .rmf-input {
   padding: var(--hf-s-sm) var(--hf-s-md);
-  background: rgba(0, 0, 0, 0.3);
+  background: var(--hf-overlay-black-9);
   border: 1px solid var(--card-border);
   border-radius: var(--hf-r-xs);
   color: var(--text-primary);
@@ -1870,7 +1870,7 @@ const restTips: RestTip[] = [
   display: flex; align-items: center; gap: var(--hf-s-md);
   padding: var(--hf-s-sm) var(--hf-s-md); border-radius: var(--hf-r-md);
   background: var(--bg-surface);
-  border: 1px solid rgba(255,255,255,0.06);
+  border: 1px solid var(--hf-overlay-white-4);
   transition: all var(--hf-motion-md);
 }
 .reminder-item.disabled { opacity: 0.4; text-decoration: line-through; }
@@ -1885,7 +1885,7 @@ const restTips: RestTip[] = [
   font-size: var(--hf-f-md); padding: var(--hf-s-xxs) var(--hf-s-xs); border-radius: var(--hf-r-xs);
   transition: background var(--hf-motion-sm);
 }
-.reminder-toggle:hover, .reminder-del:hover { background: rgba(255,255,255,0.08); }
+.reminder-toggle:hover, .reminder-del:hover { background: var(--hf-overlay-white-6); }
 .reminder-del:hover { color: #c46a5a; }
 .reminder-empty {
   font-size: var(--hf-f-xs); color: rgba(232, 221, 208, 0.45);
@@ -1896,16 +1896,16 @@ const restTips: RestTip[] = [
 }
 .hf-input-title {
   flex: 1; padding: var(--hf-s-sm) var(--hf-s-md); border-radius: var(--hf-r-sm);
-  background: rgba(255,255,255,0.04);
-  border: 1px solid rgba(255,255,255,0.08);
+  background: var(--hf-overlay-white-2);
+  border: 1px solid var(--hf-overlay-white-6);
   color: var(--text-high, #e8e0d8); font-size: var(--hf-f-sm);
   font-family: inherit; outline: none;
 }
 .hf-input-title:focus { border-color: rgba(var(--accent-rgb), 0.4); }
 .hf-input-min {
   width: 72px; padding: var(--hf-s-sm) var(--hf-s-sm); border-radius: var(--hf-r-sm);
-  background: rgba(255,255,255,0.04);
-  border: 1px solid rgba(255,255,255,0.08);
+  background: var(--hf-overlay-white-2);
+  border: 1px solid var(--hf-overlay-white-6);
   color: var(--text-high, #e8e0d8); font-size: var(--hf-f-sm);
   font-family: inherit; outline: none; text-align: center;
 }

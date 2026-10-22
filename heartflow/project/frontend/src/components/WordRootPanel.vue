@@ -123,7 +123,7 @@ const commonRoots = [
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.15);
-  background: rgba(0, 0, 0, 0.2);
+  background: var(--hf-overlay-black-7);
   color: rgba(var(--text-primary-rgb), 0.85);
   font-size: var(--hf-f-sm);
   font-family: inherit;
@@ -193,7 +193,7 @@ const commonRoots = [
   gap: var(--hf-s-xs);
   padding: var(--hf-s-xs) var(--hf-s-sm);
   border-radius: var(--hf-r-xs);
-  background: rgba(0, 0, 0, 0.15);
+  background: var(--hf-overlay-black-4);
   font-size: var(--hf-f-micro);
 }
 .wroot-ref-text { color: #6ee7b7; }

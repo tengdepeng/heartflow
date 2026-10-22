@@ -304,7 +304,7 @@ function fmtDate(iso: string): string {
   padding: var(--hf-s-sm) var(--hf-s-xs);
   border-radius: var(--hf-r-md);
   background: var(--bg-surface);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--hf-overlay-white-4);
 }
 
 .kvp-stat b {
@@ -321,8 +321,8 @@ function fmtDate(iso: string): string {
 .kvp-block {
   padding: var(--hf-s-md);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.02);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: var(--hf-overlay-white-1);
+  border: 1px solid var(--hf-overlay-white-4);
 }
 
 .kvp-block-label {
@@ -378,7 +378,7 @@ function fmtDate(iso: string): string {
   gap: var(--hf-s-xs);
   padding: var(--hf-s-xs) var(--hf-s-md);
   border-radius: var(--hf-r-lg);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--hf-overlay-white-7);
   background: transparent;
   color: rgba(232, 221, 208, 0.55);
   font-size: var(--hf-f-xs);
@@ -406,7 +406,7 @@ function fmtDate(iso: string): string {
   font-size: var(--hf-f-micro);
   padding: 0 var(--hf-s-xs);
   border-radius: var(--hf-r-sm);
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--hf-overlay-white-6);
   color: rgba(232, 221, 208, 0.6);
 }
 
@@ -455,9 +455,9 @@ function fmtDate(iso: string): string {
 }
 
 .kvp-version {
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  border: 1px solid var(--hf-overlay-white-5);
   border-radius: var(--hf-r-sm);
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--hf-overlay-white-1);
   overflow: hidden;
 }
 
@@ -506,7 +506,7 @@ function fmtDate(iso: string): string {
 
 .kvp-version-detail {
   padding: var(--hf-s-sm);
-  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  border-top: 1px solid var(--hf-overlay-white-3);
   display: flex;
   flex-direction: column;
   gap: var(--hf-s-sm);
@@ -541,7 +541,7 @@ function fmtDate(iso: string): string {
   font-size: var(--hf-f-micro);
   padding: var(--hf-s-xxs) var(--hf-s-xs);
   border-radius: var(--hf-r-xs);
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--hf-overlay-white-4);
   color: rgba(232, 221, 208, 0.55);
 }
 
@@ -563,7 +563,7 @@ function fmtDate(iso: string): string {
   font-size: var(--hf-f-micro);
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-xs);
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--hf-overlay-white-2);
   color: rgba(232, 221, 208, 0.4);
 }
 

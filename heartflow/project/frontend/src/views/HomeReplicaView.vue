@@ -620,7 +620,7 @@ onUnmounted(() => {
 .hr-import__text {
   width: 100%;
   box-sizing: border-box;
-  background: rgba(0, 0, 0, 0.3);
+  background: var(--hf-overlay-black-9);
   border: 1px solid var(--border-light);
   border-radius: var(--hf-r-md);
   padding: var(--hf-s-sm) var(--hf-s-md);
@@ -689,7 +689,7 @@ onUnmounted(() => {
   transform: translateX(-50%);
   font-size: var(--hf-f-base);
   color: var(--text-primary);
-  background: rgba(0, 0, 0, 0.4);
+  background: var(--hf-overlay-black-11);
   padding: var(--hf-s-xs) var(--hf-s-md);
   border-radius: var(--hf-r-pill);
   letter-spacing: 1px;
@@ -701,7 +701,7 @@ onUnmounted(() => {
   transform: translateX(-50%);
   font-size: var(--hf-f-xs);
   color: var(--text-secondary);
-  background: rgba(0, 0, 0, 0.4);
+  background: var(--hf-overlay-black-11);
   padding: var(--hf-s-sm) var(--hf-s-lg);
   border-radius: var(--hf-r-md);
   white-space: nowrap;

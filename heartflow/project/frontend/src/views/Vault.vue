@@ -499,7 +499,7 @@ onMounted(() => {
   flex: 1;
   height: 6px;
   border-radius: var(--hf-r-hair);
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--hf-overlay-white-2);
   overflow: hidden;
 }
 

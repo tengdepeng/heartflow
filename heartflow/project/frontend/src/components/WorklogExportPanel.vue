@@ -223,7 +223,7 @@ async function doReportCopy() {
   padding: var(--hf-s-lg);
   border-radius: var(--hf-r-lg);
   background: rgba(14, 16, 24, 0.42);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--hf-overlay-white-4);
   backdrop-filter: blur(10px);
 }
 .we-panel-head {
@@ -250,7 +250,7 @@ async function doReportCopy() {
   padding: var(--hf-s-md);
   border-radius: var(--hf-r-md);
   background: var(--bg-surface);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--hf-overlay-white-3);
 }
 .we-block-label {
   font-size: var(--hf-f-xs);
@@ -289,9 +289,9 @@ async function doReportCopy() {
 }
 .we-select {
   padding: var(--hf-s-xs) var(--hf-s-sm);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--hf-overlay-white-6);
   border-radius: var(--hf-r-sm);
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--hf-overlay-white-2);
   color: rgba(240, 242, 255, 0.85);
   font-size: var(--hf-f-xs);
   font-family: inherit;
@@ -301,9 +301,9 @@ async function doReportCopy() {
   flex: 1;
   min-width: 0;
   padding: var(--hf-s-xs) var(--hf-s-sm);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--hf-overlay-white-6);
   border-radius: var(--hf-r-sm);
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--hf-overlay-white-2);
   color: rgba(240, 242, 255, 0.85);
   font-size: var(--hf-f-xs);
   font-family: inherit;
@@ -326,8 +326,8 @@ async function doReportCopy() {
 .we-btn {
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-sm);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--hf-overlay-white-7);
+  background: var(--hf-overlay-white-3);
   color: rgba(240, 242, 255, 0.8);
   font-size: var(--hf-f-xs);
   font-family: inherit;
@@ -349,7 +349,7 @@ async function doReportCopy() {
   overflow: auto;
   padding: var(--hf-s-sm);
   border-radius: var(--hf-r-sm);
-  background: rgba(0, 0, 0, 0.25);
+  background: var(--hf-overlay-black-8);
   font-size: var(--hf-f-micro);
   line-height: 1.5;
   color: rgba(240, 242, 255, 0.6);

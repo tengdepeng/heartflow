@@ -174,7 +174,7 @@ function toggleEnabled(): void {
   height: 22px;
   border-radius: var(--hf-r-pill);
   border: none;
-  background: rgba(255, 255, 255, 0.1);
+  background: var(--hf-overlay-white-7);
   cursor: pointer;
   flex: none;
   transition: background var(--hf-motion-lg) var(--hf-ease-base);
@@ -189,7 +189,7 @@ function toggleEnabled(): void {
   width: 16px;
   height: 16px;
   border-radius: 50%;
-  background: #fff;
+  background: var(--hf-white);
   transition: transform var(--hf-motion-lg) var(--hf-ease-base);
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
 }

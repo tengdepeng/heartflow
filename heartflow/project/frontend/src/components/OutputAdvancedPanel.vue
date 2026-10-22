@@ -324,7 +324,7 @@ function sizeLabel(bytes: number): string {
   min-width: 120px;
 }
 .oa-input {
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--hf-overlay-white-3);
   border: 1px solid rgba(139, 155, 122, 0.2);
   border-radius: var(--hf-r-xs);
   color: #e8e4d8;
@@ -339,7 +339,7 @@ function sizeLabel(bytes: number): string {
   width: 64px;
 }
 .oa-select {
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--hf-overlay-white-3);
   border: 1px solid rgba(139, 155, 122, 0.2);
   border-radius: var(--hf-r-xs);
   color: #e8e4d8;
@@ -366,7 +366,7 @@ function sizeLabel(bytes: number): string {
   color: #e8e4d8;
 }
 .oa-btn {
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--hf-overlay-white-3);
   border: 1px solid rgba(139, 155, 122, 0.25);
   border-radius: var(--hf-r-xs);
   color: rgba(232, 228, 216, 0.85);
@@ -376,7 +376,7 @@ function sizeLabel(bytes: number): string {
   transition: background var(--hf-motion-md);
 }
 .oa-btn:hover:not(:disabled) {
-  background: rgba(255, 255, 255, 0.1);
+  background: var(--hf-overlay-white-7);
 }
 .oa-btn:disabled {
   opacity: 0.4;

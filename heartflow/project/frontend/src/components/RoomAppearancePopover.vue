@@ -273,15 +273,15 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
 
   /* 净透琉璃材质：露底透明 + 上缘环境反射 + 厚边环 */
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02)),
+    linear-gradient(180deg, var(--hf-overlay-white-4), var(--hf-overlay-white-1)),
     rgba(18, 16, 22, 0.72);
   backdrop-filter: blur(22px) saturate(1.3);
   -webkit-backdrop-filter: blur(22px) saturate(1.3);
   border: 1px solid rgba(var(--accent-rgb, 212, 165, 116), 0.18);
   border-radius: var(--hf-r-lg);
   box-shadow:
-    0 24px 70px rgba(0, 0, 0, 0.5),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    0 24px 70px var(--hf-overlay-black-12),
+    inset 0 1px 0 var(--hf-overlay-white-6);
   color: var(--text-primary, #e8e0d8);
 }
 
@@ -350,9 +350,9 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
   height: 28px;
   display: grid;
   place-items: center;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--hf-overlay-white-6);
   border-radius: var(--hf-r-sm);
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--hf-overlay-white-2);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
   font-size: var(--hf-f-sm);
   cursor: pointer;
@@ -403,8 +403,8 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
   gap: var(--hf-s-sm);
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-sm);
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  background: var(--hf-overlay-white-2);
+  border: 1px solid var(--hf-overlay-white-3);
 }
 .rap-preview__card-dot {
   width: 8px;
@@ -420,7 +420,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
 }
 .rap-preview__card-line--sm {
   height: 6px;
-  background: rgba(255, 255, 255, 0.12);
+  background: var(--hf-overlay-white-8);
 }
 
 /* ---- 控制区 ---- */
@@ -459,7 +459,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
   padding: var(--hf-s-xs);
   border-radius: var(--hf-r-md);
   background: rgba(0, 0, 0, 0.28);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--hf-overlay-white-3);
 }
 .rap-seg__btn {
   flex: 1 1 0;
@@ -481,7 +481,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
   color: var(--text-primary, #e8e0d8);
 }
 .rap-seg__btn.is-active {
-  color: #fff;
+  color: var(--hf-white);
   background: linear-gradient(180deg, var(--accent, #d4a574), color-mix(in srgb, var(--accent, #d4a574) 78%, #000));
   box-shadow: 0 4px 14px rgba(var(--accent-rgb, 212, 165, 116), 0.35);
 }
@@ -494,7 +494,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-md);
   background: var(--bg-surface);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--hf-overlay-white-3);
 }
 .rap-switch {
   display: flex;
@@ -516,8 +516,8 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
   width: 40px;
   height: 22px;
   border-radius: var(--hf-r-pill);
-  background: rgba(255, 255, 255, 0.12);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--hf-overlay-white-8);
+  border: 1px solid var(--hf-overlay-white-6);
   transition: background calc(var(--hf-motion-lg) + 10ms) var(--hf-ease-out-soft), border-color calc(var(--hf-motion-lg) + 10ms) var(--hf-ease-base);
   flex-shrink: 0;
 }
@@ -532,7 +532,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
   width: 16px;
   height: 16px;
   border-radius: 50%;
-  background: #fff;
+  background: var(--hf-white);
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
   transition: transform calc(var(--hf-motion-lg) + 10ms) var(--hf-ease-spring);
 }
@@ -583,7 +583,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
   padding: var(--hf-s-sm) var(--hf-s-sm);
   border-radius: var(--hf-r-sm);
   background: rgba(0, 0, 0, 0.28);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--hf-overlay-white-6);
   color: var(--text-primary, #e8e0d8);
   font-size: var(--hf-f-xs);
   cursor: pointer;
@@ -604,8 +604,8 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
 .rap-foot__reset {
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-sm);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--hf-overlay-white-7);
+  background: var(--hf-overlay-white-2);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
   font-size: var(--hf-f-xs);
   cursor: pointer;

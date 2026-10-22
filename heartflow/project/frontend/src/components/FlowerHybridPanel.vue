@@ -184,7 +184,7 @@ function shortTime(iso: string): string {
   gap: var(--hf-s-xs);
   padding: var(--hf-s-sm);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--hf-overlay-white-1);
   border: 1px solid var(--border-color, rgba(255, 255, 255, 0.06));
 }
 .cbp-climate-label {

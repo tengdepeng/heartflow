@@ -280,7 +280,7 @@ function domainLabel(domain: string): string {
 .gv-node-track {
   height: 6px;
   border-radius: var(--hf-r-hair);
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--hf-overlay-white-3);
   overflow: hidden;
 }
 .gv-node-fill {
@@ -304,7 +304,7 @@ function domainLabel(domain: string): string {
   flex: 1;
   height: 8px;
   border-radius: var(--hf-r-xs);
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--hf-overlay-white-4);
   overflow: hidden;
 }
 .gv-bar-fill {

@@ -427,7 +427,7 @@ onUnmounted(() => document.removeEventListener('click', onDocClick, true))
 }
 .bar-grip:active { cursor: grabbing; color: #f0d6b8; transform: scale(0.93); }
 .bar-grip:hover { color: #f0d6b8; border-color: rgba(212, 165, 116, 0.42); background: rgba(255, 255, 255, calc(0.12 * var(--bar-a, 1))); }
-.floating-nav__drag.is-floating .bar-grip { color: rgba(255, 255, 255, 0.7); }
+.floating-nav__drag.is-floating .bar-grip { color: var(--hf-overlay-white-12); }
 
 /* 自动收缩：空闲收成半透明小条（仅降 opacity，不做 transform: scale，
    否则会把 44px 命中区连同视觉一起缩到 ~34px，违背移动端点击顺畅诉求） */
@@ -532,7 +532,7 @@ onUnmounted(() => document.removeEventListener('click', onDocClick, true))
   left: 0;
   width: 100%;
   height: 100%;
-  background: linear-gradient(105deg, transparent 0%, rgba(255, 255, 255, 0.16) 45%, rgba(255, 246, 230, 0.26) 50%, rgba(255, 255, 255, 0.14) 55%, transparent 100%);
+  background: linear-gradient(105deg, transparent 0%, rgba(255, 255, 255, 0.16) 45%, rgba(255, 246, 230, 0.26) 50%, var(--hf-overlay-white-9) 55%, transparent 100%);
   /* 扫光用 transform 平移（合成层，零布局）；原 left:-100%→100% 每帧触发布局 —— 全局常驻故是主因 */
   transform: translateX(-100%);
   will-change: transform, opacity;

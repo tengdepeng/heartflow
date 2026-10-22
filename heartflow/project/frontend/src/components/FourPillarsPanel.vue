@@ -67,7 +67,7 @@ function resetBirth() {
   padding: var(--hf-s-lg);
   border-radius: var(--hf-r-lg);
   background: rgba(14, 16, 24, 0.42);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--hf-overlay-white-4);
   backdrop-filter: blur(10px);
 }
 
@@ -98,7 +98,7 @@ function resetBirth() {
   padding: var(--hf-s-md);
   border-radius: var(--hf-r-md);
   background: var(--bg-surface);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--hf-overlay-white-3);
 }
 
 .sm-block-label {
@@ -119,8 +119,8 @@ function resetBirth() {
   font-size: var(--hf-f-xs);
   padding: var(--hf-s-xs) var(--hf-s-sm);
   border-radius: var(--hf-r-md);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--hf-overlay-white-7);
+  background: var(--hf-overlay-white-2);
   color: rgba(240, 242, 255, 0.9);
   outline: none;
 }
@@ -151,7 +151,7 @@ function resetBirth() {
   font-size: var(--hf-f-micro);
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--hf-overlay-white-3);
   color: var(--text-medium);
 }
 
@@ -169,7 +169,7 @@ function resetBirth() {
   padding: var(--hf-s-md);
   border-radius: var(--hf-r-md);
   background: var(--bg-surface);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--hf-overlay-white-3);
 }
 
 .sm-pillar-icon {

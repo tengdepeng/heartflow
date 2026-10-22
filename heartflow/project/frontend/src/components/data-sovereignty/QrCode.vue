@@ -20,7 +20,7 @@ const svg = computed(() => (props.value ? qrToSvg(props.value, props.size) : '')
   display: inline-block;
   line-height: 0;
   padding: var(--hf-s-sm);
-  background: #ffffff;
+  background: var(--hf-white);
   border-radius: var(--hf-r-md);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
 }

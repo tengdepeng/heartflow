@@ -604,7 +604,7 @@ function addMemory() {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(0, 0, 0, 0.35);
+  background: var(--hf-overlay-black-10);
   backdrop-filter: blur(2px);
   -webkit-backdrop-filter: blur(2px);
 }
@@ -820,7 +820,7 @@ function addMemory() {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(0, 0, 0, 0.4);
+  background: var(--hf-overlay-black-11);
   backdrop-filter: blur(2px);
   -webkit-backdrop-filter: blur(2px);
 }

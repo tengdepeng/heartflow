@@ -401,7 +401,7 @@ function handleMaxNotifications(e: Event): void {
   padding: var(--hf-s-xs) var(--hf-s-sm);
   border: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
   border-radius: var(--hf-r-sm);
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--hf-overlay-white-2);
   color: var(--text-primary, #e8e0d8);
   font-size: var(--hf-f-xs);
 }
@@ -459,7 +459,7 @@ function handleMaxNotifications(e: Event): void {
   flex: 1;
   height: 8px;
   border-radius: var(--hf-r-xs);
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--hf-overlay-white-3);
   overflow: hidden;
 }
 .ncp-row-fill {

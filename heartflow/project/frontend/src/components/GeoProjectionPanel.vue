@@ -100,7 +100,7 @@ const projected = computed(() => {
   padding: var(--hf-s-lg);
   border-radius: var(--hf-r-lg);
   background: rgba(14, 16, 24, 0.42);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--hf-overlay-white-4);
   backdrop-filter: blur(10px);
 }
 .gp-panel-head {
@@ -123,7 +123,7 @@ const projected = computed(() => {
 .gp-globe-wrap {
   border-radius: var(--hf-r-md);
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--hf-overlay-white-3);
   background: radial-gradient(circle at 50% 50%, rgba(90, 184, 160, 0.05), rgba(14, 16, 24, 0.6));
 }
 .gp-globe {

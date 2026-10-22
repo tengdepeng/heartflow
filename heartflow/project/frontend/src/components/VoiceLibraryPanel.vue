@@ -146,7 +146,7 @@ const currentRate = computed(() => rateScale.value.toFixed(2))
   padding: var(--hf-s-sm) var(--hf-s-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
   border-radius: var(--hf-r-md);
-  background: rgba(0, 0, 0, 0.12);
+  background: var(--hf-overlay-black-3);
   color: rgba(var(--text-primary-rgb), 0.7);
   font-family: inherit;
   text-align: left;

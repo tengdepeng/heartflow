@@ -145,7 +145,7 @@ function priorityLabel(p: string) {
   padding: var(--hf-s-lg);
   border-radius: var(--hf-r-lg);
   background: rgba(14, 16, 24, 0.42);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--hf-overlay-white-4);
   backdrop-filter: blur(10px);
 }
 .rhp-panel-head {
@@ -172,7 +172,7 @@ function priorityLabel(p: string) {
   padding: var(--hf-s-md);
   border-radius: var(--hf-r-md);
   background: var(--bg-surface);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--hf-overlay-white-3);
 }
 .rhp-block-head {
   display: flex;
@@ -195,9 +195,9 @@ function priorityLabel(p: string) {
 .rhp-select,
 .rhp-input {
   padding: var(--hf-s-sm) var(--hf-s-sm);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--hf-overlay-white-6);
   border-radius: var(--hf-r-sm);
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--hf-overlay-white-2);
   color: rgba(240, 242, 255, 0.85);
   font-size: var(--hf-f-xs);
   font-family: inherit;
@@ -208,8 +208,8 @@ function priorityLabel(p: string) {
 .rhp-btn {
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-sm);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--hf-overlay-white-6);
+  background: var(--hf-overlay-white-3);
   color: rgba(240, 242, 255, 0.85);
   font-size: var(--hf-f-xs);
   font-family: inherit;
@@ -245,7 +245,7 @@ function priorityLabel(p: string) {
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.025);
-  border: 1px solid rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--hf-overlay-white-2);
 }
 .rhp-habit-head {
   display: flex;
@@ -258,7 +258,7 @@ function priorityLabel(p: string) {
 .rhp-habit-bar {
   height: 5px;
   border-radius: var(--hf-r-hair);
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--hf-overlay-white-4);
   overflow: hidden;
 }
 .rhp-habit-bar-fill {
@@ -297,7 +297,7 @@ function priorityLabel(p: string) {
   flex: 1;
   height: 4px;
   border-radius: var(--hf-r-hair);
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--hf-overlay-white-4);
   overflow: hidden;
 }
 .rhp-slot-bar-fill {
@@ -313,7 +313,7 @@ function priorityLabel(p: string) {
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.025);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--hf-overlay-white-3);
   border-left: 3px solid rgba(138, 154, 122, 0.6);
 }
 .rhp-insight-head {
@@ -327,7 +327,7 @@ function priorityLabel(p: string) {
   font-size: var(--hf-f-micro);
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-sm);
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--hf-overlay-white-6);
   color: var(--text-low);
 }
 .rhp-insight-desc { margin: 0; font-size: var(--hf-f-xs); color: var(--text-medium); line-height: 1.5; }

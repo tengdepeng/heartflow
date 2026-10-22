@@ -400,7 +400,7 @@ const emit = defineEmits<{
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background: rgba(0, 0, 0, 0.2);
+  background: var(--hf-overlay-black-7);
   border: 1px solid rgba(var(--accent-rgb), 0.06);
   transition: all calc(var(--hf-motion-xl) + 50ms) var(--hf-ease-base);
 }

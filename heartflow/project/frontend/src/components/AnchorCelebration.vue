@@ -244,7 +244,7 @@ onUnmounted(() => {
   font-weight: var(--hf-fw-semibold);
   letter-spacing: 4px;
   font-family: var(--font-heading-zh, 'Noto Serif SC', 'Noto Sans SC', 'Source Han Serif SC', serif);
-  text-shadow: 0 0 20px currentColor, 0 2px 6px rgba(0, 0, 0, 0.4);
+  text-shadow: 0 0 20px currentColor, 0 2px 6px var(--hf-overlay-black-11);
   animation: celebBanner 2.4s var(--hf-ease-out) forwards;
 }
 

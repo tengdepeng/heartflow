@@ -99,8 +99,8 @@ async function onFile(e: Event) {
   display: grid;
   place-items: center;
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: var(--hf-overlay-white-4);
+  border: 1px solid var(--hf-overlay-white-8);
   font-size: var(--hf-f-xl);
   overflow: hidden;
   flex: 0 0 auto;
@@ -118,13 +118,13 @@ async function onFile(e: Event) {
   padding: var(--hf-s-xs) var(--hf-s-md);
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(255, 255, 255, 0.16);
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--hf-overlay-white-6);
   color: inherit;
   cursor: pointer;
   font-size: var(--hf-f-sm);
 }
 .ip-btn:hover {
-  background: rgba(255, 255, 255, 0.14);
+  background: var(--hf-overlay-white-9);
 }
 .ip-btn-ghost {
   background: transparent;
@@ -145,11 +145,11 @@ async function onFile(e: Event) {
   font-size: var(--hf-icon-sm);
   border-radius: var(--hf-r-sm);
   border: 1px solid transparent;
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--hf-overlay-white-3);
   cursor: pointer;
 }
 .ip-glyph:hover {
-  background: rgba(255, 255, 255, 0.12);
+  background: var(--hf-overlay-white-8);
 }
 .ip-glyph.is-active {
   border-color: #b89a6a;

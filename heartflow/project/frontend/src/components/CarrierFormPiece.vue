@@ -204,7 +204,7 @@ function onTint(e: Event) {
   padding: var(--hf-s-sm) var(--hf-s-sm);
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.18);
-  background: rgba(0, 0, 0, 0.2);
+  background: var(--hf-overlay-black-7);
   color: var(--text-primary, #e8e0d8);
   font-family: inherit;
   font-size: var(--hf-f-sm);

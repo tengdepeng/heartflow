@@ -245,7 +245,7 @@ const tickMarks = computed(() =>
   border: 1px solid rgba(122, 168, 178, 0.3);
   border-right: none;
   border-radius: var(--hf-r-pill) 0 0 var(--hf-r-pill);
-  background: rgba(0, 0, 0, 0.18);
+  background: var(--hf-overlay-black-6);
   color: #b9d8dc;
   font-size: var(--hf-f-xs);
   cursor: pointer;
@@ -258,7 +258,7 @@ const tickMarks = computed(() =>
   padding: var(--hf-s-xs) var(--hf-s-sm);
   border: 1px solid rgba(122, 168, 178, 0.3);
   border-radius: 0 var(--hf-r-pill) var(--hf-r-pill) 0;
-  background: rgba(0, 0, 0, 0.18);
+  background: var(--hf-overlay-black-6);
   color: #7f9ea4;
   font-size: var(--hf-f-xs);
   cursor: pointer;
@@ -285,7 +285,7 @@ const tickMarks = computed(() =>
   padding: var(--hf-s-sm) var(--hf-s-md);
   border: 1px solid rgba(122, 168, 178, 0.4);
   border-radius: var(--hf-r-md);
-  background: rgba(0, 0, 0, 0.2);
+  background: var(--hf-overlay-black-7);
   color: #dceef0;
   font-size: var(--hf-f-sm);
   cursor: pointer;

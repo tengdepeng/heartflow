@@ -393,7 +393,7 @@ function resetWidgets() {
   gap: var(--hf-s-xxs);
   padding: var(--hf-s-sm);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--hf-overlay-white-1);
   border: 1px solid var(--border-color, rgba(255, 255, 255, 0.06));
 }
 .gwp-stat-value {
@@ -416,7 +416,7 @@ function resetWidgets() {
   gap: var(--hf-s-sm);
   padding: var(--hf-s-sm) var(--hf-s-sm);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--hf-overlay-white-1);
   border: 1px solid var(--border-color, rgba(255, 255, 255, 0.07));
 }
 .gwp-widget-icon {
@@ -470,7 +470,7 @@ function resetWidgets() {
   position: absolute;
   inset: 0;
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--hf-overlay-white-6);
   transition: background var(--hf-motion-lg) var(--hf-ease-base);
 }
 .gwp-toggle-thumb {
@@ -488,7 +488,7 @@ function resetWidgets() {
 }
 .gwp-toggle input:checked + .gwp-toggle-track .gwp-toggle-thumb {
   transform: translateX(16px);
-  background: #fff;
+  background: var(--hf-white);
 }
 .gwp-toggle-sm {
   width: 32px;

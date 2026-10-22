@@ -493,7 +493,7 @@ async function toggleRoomShortcut(entry: { room: RoomNode; config: RoomConfig })
   padding: var(--hf-s-lg) var(--hf-s-md);
   border-radius: var(--hf-r-lg);
   border: 1px solid rgba(138, 138, 138, 0.1);
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--hf-overlay-white-1);
   backdrop-filter: blur(2px);
   transition: border-color var(--hf-motion-xl), box-shadow var(--hf-motion-xl);
 }
@@ -540,7 +540,7 @@ async function toggleRoomShortcut(entry: { room: RoomNode; config: RoomConfig })
   padding: var(--hf-s-sm) var(--hf-s-lg);
   border-radius: var(--hf-r-lg);
   border: 1px solid rgba(138, 138, 138, 0.1);
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--hf-overlay-white-1);
   backdrop-filter: blur(2px);
   transition: border-color var(--hf-motion-xl);
 }
@@ -587,7 +587,7 @@ async function toggleRoomShortcut(entry: { room: RoomNode; config: RoomConfig })
 
 .rm-search-clear:hover {
   color: var(--text-primary);
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--hf-overlay-white-4);
 }
 
 /* =============================================
@@ -663,7 +663,7 @@ async function toggleRoomShortcut(entry: { room: RoomNode; config: RoomConfig })
 .rm-room-card {
   border: 1px solid rgba(138, 138, 138, 0.08);
   border-radius: var(--hf-r-lg);
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--hf-overlay-white-1);
   backdrop-filter: blur(2px);
   margin-bottom: var(--hf-s-sm);
   overflow: hidden;
@@ -690,7 +690,7 @@ async function toggleRoomShortcut(entry: { room: RoomNode; config: RoomConfig })
 }
 
 .rm-room-header:hover {
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--hf-overlay-white-1);
 }
 
 .rm-room-icon {
@@ -777,7 +777,7 @@ async function toggleRoomShortcut(entry: { room: RoomNode; config: RoomConfig })
   justify-content: center;
   border: 1px solid rgba(138, 138, 138, 0.12);
   border-radius: var(--hf-r-xs);
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--hf-overlay-white-1);
   color: var(--text-secondary);
   font-size: var(--hf-f-xs);
   line-height: 1;
@@ -823,7 +823,7 @@ async function toggleRoomShortcut(entry: { room: RoomNode; config: RoomConfig })
   position: absolute;
   inset: 0;
   border-radius: var(--hf-r-pill);
-  background: rgba(255, 255, 255, 0.1);
+  background: var(--hf-overlay-white-7);
   transition: background var(--hf-motion-lg);
 }
 
@@ -845,7 +845,7 @@ async function toggleRoomShortcut(entry: { room: RoomNode; config: RoomConfig })
 
 .rm-toggle input:checked + .rm-toggle-slider::before {
   transform: translateX(18px);
-  background: #ffffff;
+  background: var(--hf-white);
 }
 
 /* =============================================
@@ -880,7 +880,7 @@ async function toggleRoomShortcut(entry: { room: RoomNode; config: RoomConfig })
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-md);
   border: 1px solid rgba(138, 138, 138, 0.1);
-  background: rgba(0, 0, 0, 0.3);
+  background: var(--hf-overlay-black-9);
   font-size: var(--hf-f-sm);
   font-family: inherit;
   color: var(--text-primary, #e8e0d8);
@@ -957,14 +957,14 @@ async function toggleRoomShortcut(entry: { room: RoomNode; config: RoomConfig })
   padding: var(--hf-s-xs) var(--hf-s-md);
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(150, 170, 210, 0.28);
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--hf-overlay-white-4);
   color: inherit;
   font-size: var(--hf-f-sm);
   cursor: pointer;
   transition: background calc(var(--hf-motion-sm) - 10ms) var(--hf-ease-base), border-color calc(var(--hf-motion-sm) - 10ms) var(--hf-ease-base);
 }
 .rm-detail-pin-btn:hover {
-  background: rgba(255, 255, 255, 0.12);
+  background: var(--hf-overlay-white-8);
   border-color: var(--accent, #d4a574);
 }
 .rm-detail-pin-btn.is-on {

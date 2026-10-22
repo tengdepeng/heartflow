@@ -110,7 +110,7 @@ async function copyCmd() {
 .diw-note code,
 .diw-cmd code,
 .diw-cmd-hint code {
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--hf-overlay-white-6);
   padding: var(--hf-s-xxs) var(--hf-s-xs);
   border-radius: var(--hf-r-xs);
   font-size: var(--hf-f-xs);
@@ -119,13 +119,13 @@ async function copyCmd() {
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(255, 255, 255, 0.16);
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--hf-overlay-white-6);
   color: inherit;
   cursor: pointer;
   font-size: var(--hf-f-sm);
 }
 .diw-btn:hover {
-  background: rgba(255, 255, 255, 0.14);
+  background: var(--hf-overlay-white-9);
 }
 .diw-btn-sm {
   padding: var(--hf-s-xs) var(--hf-s-sm);
@@ -138,7 +138,7 @@ async function copyCmd() {
   display: flex;
   flex-direction: column;
   gap: var(--hf-s-md);
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 1px solid var(--hf-overlay-white-7);
   padding-top: var(--hf-s-md);
 }
 .diw-preview {
@@ -152,7 +152,7 @@ async function copyCmd() {
   width: 48px;
   height: 48px;
   border-radius: var(--hf-r-sm);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid var(--hf-overlay-white-8);
 }
 .diw-sizes {
   display: flex;
@@ -169,9 +169,9 @@ async function copyCmd() {
 }
 .diw-size img {
   border-radius: var(--hf-r-sm);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid var(--hf-overlay-white-8);
   background:
-    repeating-conic-gradient(rgba(255, 255, 255, 0.08) 0% 25%, transparent 0% 50%) 50% / 16px 16px;
+    repeating-conic-gradient(var(--hf-overlay-white-6) 0% 25%, transparent 0% 50%) 50% / 16px 16px;
 }
 .diw-cmd p {
   margin: 0 0 var(--hf-s-xs);

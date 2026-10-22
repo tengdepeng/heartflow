@@ -187,7 +187,7 @@ function onReset() {
   height: 132px;
   overflow: hidden;
   border-radius: var(--hf-r-md);
-  background: rgba(0, 0, 0, 0.18);
+  background: var(--hf-overlay-black-6);
   box-shadow: inset 0 0 0 1px rgba(var(--accent-rgb), 0.1);
 }
 
@@ -245,7 +245,7 @@ function onReset() {
   gap: var(--hf-s-xxs);
   padding: var(--hf-s-xxs);
   border-radius: var(--hf-r-sm);
-  background: rgba(0, 0, 0, 0.2);
+  background: var(--hf-overlay-black-7);
 }
 
 .vmq-seg button {
@@ -271,7 +271,7 @@ function onReset() {
   padding: var(--hf-s-sm) var(--hf-s-md);
   border: 1px solid rgba(var(--accent-rgb), 0.2);
   border-radius: var(--hf-r-sm);
-  background: rgba(0, 0, 0, 0.2);
+  background: var(--hf-overlay-black-7);
   color: var(--text-primary);
   font-size: var(--hf-f-sm);
   font-family: inherit;

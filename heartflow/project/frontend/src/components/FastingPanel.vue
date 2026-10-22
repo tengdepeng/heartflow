@@ -191,8 +191,8 @@ const statsText = computed(() => `累计 ${stats.value.totalHours}h · 最长 ${
   margin-bottom: var(--hf-s-2xl);
   padding: var(--hf-s-lg);
   border-radius: var(--hf-r-lg);
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--hf-overlay-white-2);
+  border: 1px solid var(--hf-overlay-white-6);
 }
 .fast-head {
   display: flex;
@@ -214,7 +214,7 @@ const statsText = computed(() => `累计 ${stats.value.totalHours}h · 最长 ${
   padding: var(--hf-s-md) var(--hf-s-md);
   border-radius: var(--hf-r-md);
   background: var(--bg-surface);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--hf-overlay-white-4);
 }
 .fast-clock {
   font-size: var(--hf-f-2xl);
@@ -234,7 +234,7 @@ const statsText = computed(() => `累计 ${stats.value.totalHours}h · 最长 ${
   position: relative;
   height: 8px;
   border-radius: var(--hf-r-xs);
-  background: rgba(255, 255, 255, 0.07);
+  background: var(--hf-overlay-white-5);
   overflow: hidden;
 }
 .fast-progress-fill {
@@ -261,8 +261,8 @@ const statsText = computed(() => `累计 ${stats.value.totalHours}h · 最长 ${
   padding: var(--hf-s-sm) var(--hf-s-sm);
   margin-bottom: var(--hf-s-sm);
   border-radius: var(--hf-r-sm);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  background: rgba(0, 0, 0, 0.15);
+  border: 1px solid var(--hf-overlay-white-7);
+  background: var(--hf-overlay-black-4);
   color: inherit;
   font-size: var(--hf-f-xs);
   line-height: 1.5;
@@ -273,8 +273,8 @@ const statsText = computed(() => `累计 ${stats.value.totalHours}h · 最长 ${
 .fast-preset {
   padding: var(--hf-s-xs) var(--hf-s-md);
   border-radius: var(--hf-r-sm);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--hf-overlay-white-8);
+  background: var(--hf-overlay-white-2);
   color: inherit;
   font-size: var(--hf-f-xs);
   cursor: pointer;
@@ -295,8 +295,8 @@ const statsText = computed(() => `累计 ${stats.value.totalHours}h · 最长 ${
   width: 72px;
   padding: var(--hf-s-xs) var(--hf-s-sm);
   border-radius: var(--hf-r-sm);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(0, 0, 0, 0.15);
+  border: 1px solid var(--hf-overlay-white-8);
+  background: var(--hf-overlay-black-4);
   color: inherit;
   font-size: var(--hf-f-xs);
 }
@@ -315,8 +315,8 @@ const statsText = computed(() => `累计 ${stats.value.totalHours}h · 最长 ${
   cursor: pointer;
 }
 .fast-end { border-color: rgba(201, 117, 95, 0.5); background: rgba(201, 117, 95, 0.14); }
-.fast-cancel { border-color: rgba(255, 255, 255, 0.14); background: rgba(255, 255, 255, 0.05); }
-.fast-entry-add { border-color: rgba(255, 255, 255, 0.14); background: transparent; font-size: var(--hf-f-xs); }
+.fast-cancel { border-color: var(--hf-overlay-white-9); background: var(--hf-overlay-white-3); }
+.fast-entry-add { border-color: var(--hf-overlay-white-9); background: transparent; font-size: var(--hf-f-xs); }
 
 .fast-journal { margin-top: var(--hf-s-md); }
 .fast-block-head {
@@ -330,7 +330,7 @@ const statsText = computed(() => `累计 ${stats.value.totalHours}h · 最长 ${
 
 .fast-entry {
   padding: var(--hf-s-sm) 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid var(--hf-overlay-white-3);
 }
 .fast-entry:last-of-type { border-bottom: none; }
 .fast-entry-head {

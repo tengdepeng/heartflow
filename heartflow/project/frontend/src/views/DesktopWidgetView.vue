@@ -139,7 +139,7 @@ onUnmounted(() => {
   background: rgba(30, 38, 58, .6); color: #9fb0d4; font-size: var(--hf-f-xs); cursor: pointer; line-height: 1;
 }
 .dw-act:hover { background: rgba(120, 140, 200, .22); color: #dbe3f7; }
-.dw-act.is-on { background: rgba(90, 120, 220, .3); border-color: #6b86d8; color: #fff; }
+.dw-act.is-on { background: rgba(90, 120, 220, .3); border-color: #6b86d8; color: var(--hf-white); }
 .dw-act.is-spin { animation: dw-spin .6s var(--hf-ease-linear); }
 @keyframes dw-spin { to { transform: rotate(360deg); } }
 
@@ -153,7 +153,7 @@ onUnmounted(() => {
   border: 1px solid rgba(140, 160, 200, .2); background: rgba(120, 140, 200, .08);
   color: #c6d0e8; font-size: var(--hf-f-xs); cursor: pointer;
 }
-.dw-chip:hover { background: rgba(90, 120, 220, .22); border-color: #6b86d8; color: #fff; }
+.dw-chip:hover { background: rgba(90, 120, 220, .22); border-color: #6b86d8; color: var(--hf-white); }
 .dw-chip-icon { font-size: var(--hf-icon-micro); }
 .dw-close {
   width: 22px; height: 22px; border-radius: var(--hf-r-xs); border: 1px solid rgba(150, 170, 210, .2);

@@ -68,6 +68,6 @@ function opacityHex(density: number): string {
   font-size: clamp(22px, 5vmin, 40px);
   font-weight: var(--hf-fw-thin);
   letter-spacing: 8px;
-  text-shadow: 0 0 30px rgba(0, 0, 0, 0.4);
+  text-shadow: 0 0 30px var(--hf-overlay-black-11);
 }
 </style>

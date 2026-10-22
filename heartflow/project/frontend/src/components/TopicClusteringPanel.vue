@@ -201,7 +201,7 @@ function changeRateText(rate: number): string {
   text-align: center;
   padding: var(--hf-s-sm) var(--hf-s-xs);
   border-radius: var(--hf-r-md);
-  background: rgba(0, 0, 0, 0.2);
+  background: var(--hf-overlay-black-7);
   border: 1px solid rgba(138, 154, 122, 0.18);
 }
 
@@ -259,7 +259,7 @@ function changeRateText(rate: number): string {
 }
 
 .tcl-card {
-  background: rgba(0, 0, 0, 0.2);
+  background: var(--hf-overlay-black-7);
   border: 1px solid rgba(138, 154, 122, 0.2);
   border-radius: var(--hf-r-md);
   padding: var(--hf-s-sm) var(--hf-s-md);
@@ -352,7 +352,7 @@ function changeRateText(rate: number): string {
   font-size: var(--hf-f-xs);
   padding: var(--hf-s-xs) var(--hf-s-sm);
   border-radius: var(--hf-r-sm);
-  background: rgba(0, 0, 0, 0.15);
+  background: var(--hf-overlay-black-4);
 }
 
 .tcl-trend-name {
@@ -371,7 +371,7 @@ function changeRateText(rate: number): string {
 
 .tcl-input {
   width: 100%;
-  background: rgba(0, 0, 0, 0.25);
+  background: var(--hf-overlay-black-8);
   border: 1px solid rgba(138, 154, 122, 0.3);
   border-radius: var(--hf-r-sm);
   color: inherit;
@@ -392,7 +392,7 @@ function changeRateText(rate: number): string {
   font-size: var(--hf-f-xs);
   padding: var(--hf-s-xs) var(--hf-s-sm);
   border-radius: var(--hf-r-sm);
-  background: rgba(0, 0, 0, 0.15);
+  background: var(--hf-overlay-black-4);
 }
 
 .tcl-result-name {

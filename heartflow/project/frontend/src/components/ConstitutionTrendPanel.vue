@@ -193,7 +193,7 @@ function fmtDate(iso: string): string {
 .ctp-score-dim-bar {
   height: 6px;
   border-radius: var(--hf-r-pill);
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--hf-overlay-white-4);
   overflow: hidden;
 }
 .ctp-bar-fill,

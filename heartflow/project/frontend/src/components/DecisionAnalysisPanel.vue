@@ -370,7 +370,7 @@ onMounted(() => {
   font-size: var(--hf-f-xs);
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--hf-overlay-white-4);
 }
 .da-grade.g-a {
   color: #8a9a7a;

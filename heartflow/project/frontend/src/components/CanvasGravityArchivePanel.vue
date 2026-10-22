@@ -175,7 +175,7 @@ function fmtTime(iso: string): string {
   align-items: center;
   gap: var(--hf-s-xxs);
   padding: var(--hf-s-sm) var(--hf-s-xs);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--hf-overlay-white-6);
   border-radius: var(--hf-r-md);
   background: var(--bg-surface);
 }
@@ -191,16 +191,16 @@ function fmtTime(iso: string): string {
 .cga-btn {
   width: 100%;
   padding: var(--hf-s-sm) var(--hf-s-md);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid var(--hf-overlay-white-8);
   border-radius: var(--hf-r-sm);
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--hf-overlay-white-3);
   color: #e7e2d6;
   font-size: var(--hf-f-sm);
   cursor: pointer;
   transition: background var(--hf-motion-md);
 }
 .cga-btn:hover:not(:disabled) {
-  background: rgba(255, 255, 255, 0.1);
+  background: var(--hf-overlay-white-7);
 }
 .cga-btn:disabled {
   opacity: 0.5;
@@ -224,7 +224,7 @@ function fmtTime(iso: string): string {
   flex-direction: column;
   gap: var(--hf-s-xs);
   padding: var(--hf-s-sm) var(--hf-s-sm);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--hf-overlay-white-6);
   border-radius: var(--hf-r-sm);
   background: var(--bg-surface);
 }
@@ -254,7 +254,7 @@ function fmtTime(iso: string): string {
   color: #a8b79a;
 }
 .cga-badge.off {
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--hf-overlay-white-6);
   color: #8f8a7d;
 }
 .cga-row-desc {

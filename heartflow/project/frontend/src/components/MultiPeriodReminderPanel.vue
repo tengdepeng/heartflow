@@ -294,7 +294,7 @@ onUnmounted(() => {
   padding: var(--hf-s-sm) var(--hf-s-sm);
   border-radius: var(--hf-r-md);
   background: var(--bg-surface);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--hf-overlay-white-4);
 }
 .mpr-item--next {
   border-color: rgba(212, 165, 116, 0.4);
@@ -349,8 +349,8 @@ onUnmounted(() => {
   font-size: var(--hf-f-xs);
   font-variant-numeric: tabular-nums;
   border-radius: var(--hf-r-xs);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(0, 0, 0, 0.18);
+  border: 1px solid var(--hf-overlay-white-8);
+  background: var(--hf-overlay-black-6);
   color: var(--text-primary, #e8e0d8);
 }
 .mpr-toggle {
@@ -398,7 +398,7 @@ onUnmounted(() => {
   gap: var(--hf-s-sm);
   flex-wrap: wrap;
   padding-top: var(--hf-s-sm);
-  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  border-top: 1px solid var(--hf-overlay-white-5);
 }
 .mpr-add-label {
   flex: 1 1 130px;
@@ -406,16 +406,16 @@ onUnmounted(() => {
   padding: var(--hf-s-xs) var(--hf-s-sm);
   font-size: var(--hf-f-xs);
   border-radius: var(--hf-r-sm);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(0, 0, 0, 0.18);
+  border: 1px solid var(--hf-overlay-white-8);
+  background: var(--hf-overlay-black-6);
   color: var(--text-primary, #e8e0d8);
 }
 .mpr-add-time {
   padding: var(--hf-s-xs) var(--hf-s-sm);
   font-size: var(--hf-f-xs);
   border-radius: var(--hf-r-sm);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(0, 0, 0, 0.18);
+  border: 1px solid var(--hf-overlay-white-8);
+  background: var(--hf-overlay-black-6);
   color: var(--text-primary, #e8e0d8);
 }
 .mpr-add-icons {
@@ -457,7 +457,7 @@ onUnmounted(() => {
   padding: var(--hf-s-xs) var(--hf-s-sm);
   font-size: var(--hf-f-xs);
   border-radius: var(--hf-r-sm);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid var(--hf-overlay-white-9);
   background: transparent;
   color: rgba(var(--text-primary-rgb, 232, 224, 216), 0.6);
   cursor: pointer;

@@ -121,7 +121,7 @@ const iconMap: Record<string, string> = {
   height: 20px;
   border-radius: 50%;
   border: none;
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--hf-overlay-white-4);
   color: var(--text-secondary);
   font-size: var(--hf-f-xs);
   line-height: 1;
@@ -145,7 +145,7 @@ const iconMap: Record<string, string> = {
 }
 @media (hover: hover) {
   .toast-close:hover {
-    background: rgba(255, 255, 255, 0.14);
+    background: var(--hf-overlay-white-9);
     color: var(--text-primary);
   }
 }

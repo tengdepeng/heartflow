@@ -466,7 +466,7 @@ function handleClear() {
 .toggle-slider {
   position: absolute;
   inset: 0;
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--hf-overlay-white-6);
   border-radius: var(--hf-r-md);
   transition: var(--hf-motion-xl);
   cursor: pointer;
@@ -483,7 +483,7 @@ function handleClear() {
   height: 16px;
   left: 3px;
   bottom: 3px;
-  background: #fff;
+  background: var(--hf-white);
   border-radius: 50%;
   transition: var(--hf-motion-xl);
 }
@@ -500,7 +500,7 @@ function handleClear() {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(0, 0, 0, 0.5);
+  background: var(--hf-overlay-black-12);
   backdrop-filter: blur(6px);
 }
 

@@ -166,7 +166,7 @@ function toggleFav(id: string) {
   margin-bottom: var(--hf-s-md);
   padding: var(--hf-s-lg) var(--hf-s-lg);
   border-radius: var(--hf-r-md);
-  background: rgba(0, 0, 0, 0.18);
+  background: var(--hf-overlay-black-6);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
 }
 .poetry-card-head { display: flex; align-items: flex-start; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-md); }
@@ -241,7 +241,7 @@ function toggleFav(id: string) {
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.15);
-  background: rgba(0, 0, 0, 0.2);
+  background: var(--hf-overlay-black-7);
   color: rgba(var(--text-primary-rgb), 0.85);
   font-size: var(--hf-f-xs);
   font-family: inherit;
@@ -252,7 +252,7 @@ function toggleFav(id: string) {
   padding: var(--hf-s-sm) var(--hf-s-sm);
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.15);
-  background: rgba(0, 0, 0, 0.2);
+  background: var(--hf-overlay-black-7);
   color: rgba(var(--text-primary-rgb), 0.85);
   font-size: var(--hf-f-xs);
   font-family: inherit;
@@ -268,7 +268,7 @@ function toggleFav(id: string) {
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-sm);
   border: 1px solid transparent;
-  background: rgba(0, 0, 0, 0.15);
+  background: var(--hf-overlay-black-4);
   color: rgba(var(--text-primary-rgb), 0.85);
   font-size: var(--hf-f-xs);
   font-family: inherit;

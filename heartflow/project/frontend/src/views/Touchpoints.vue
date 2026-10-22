@@ -849,7 +849,7 @@ onMounted(() => {
   position: absolute;
   inset: 0;
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--hf-overlay-white-6);
   transition: background var(--hf-motion-lg) var(--hf-ease-base);
 }
 
@@ -871,7 +871,7 @@ onMounted(() => {
 
 .tp-toggle input:checked + .toggle-track .toggle-thumb {
   transform: translateX(18px);
-  background: #fff;
+  background: var(--hf-white);
 }
 
 /* ---- 测试按钮 ---- */
@@ -1009,7 +1009,7 @@ onMounted(() => {
   background: var(--bg-deepest);
   overflow: hidden;
   box-shadow:
-    0 0 40px rgba(0, 0, 0, 0.5),
+    0 0 40px var(--hf-overlay-black-12),
     0 0 60px rgba(var(--accent-rgb), 0.04),
     inset 0 0 1px rgba(var(--accent-rgb), 0.06);
 }

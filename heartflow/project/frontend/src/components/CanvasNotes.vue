@@ -234,7 +234,7 @@ onUnmounted(() => {
   border-radius: var(--hf-r-xs) var(--hf-r-xs) var(--hf-r-sm) var(--hf-r-sm);
   box-shadow:
     var(--hf-shadow-sm),
-    0 1px 3px rgba(0, 0, 0, 0.15),
+    0 1px 3px var(--hf-overlay-black-4),
     inset 0 1px 0 rgba(255, 255, 255, 0.3);
   cursor: default;
   user-select: none;
@@ -249,8 +249,8 @@ onUnmounted(() => {
 
 .canvas-note:hover {
   box-shadow:
-    0 6px 24px rgba(0, 0, 0, 0.35),
-    0 2px 6px rgba(0, 0, 0, 0.2);
+    0 6px 24px var(--hf-overlay-black-10),
+    0 2px 6px var(--hf-overlay-black-7);
   transform: rotate(0deg) scale(1.02);
 }
 
@@ -261,8 +261,8 @@ onUnmounted(() => {
 
 .canvas-note--pinned {
   box-shadow:
-    0 4px 20px rgba(0, 0, 0, 0.4),
-    0 0 0 1px rgba(255, 255, 255, 0.08);
+    0 4px 20px var(--hf-overlay-black-11),
+    0 0 0 1px var(--hf-overlay-white-6);
 }
 
 /* 头部 */
@@ -272,7 +272,7 @@ onUnmounted(() => {
   gap: var(--hf-s-xs);
   padding: var(--hf-s-xs) var(--hf-s-xs);
   cursor: grab;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  border-bottom: 1px solid var(--hf-overlay-black-2);
   background: rgba(0, 0, 0, 0.04);
 }
 
@@ -313,7 +313,7 @@ onUnmounted(() => {
   align-items: center;
   justify-content: center;
   border-radius: var(--hf-r-hair);
-  color: rgba(0, 0, 0, 0.4);
+  color: var(--hf-overlay-black-11);
   transition: background var(--hf-motion-sm), color var(--hf-motion-sm);
   line-height: 1;
   padding: 0;
@@ -361,7 +361,7 @@ onUnmounted(() => {
 }
 
 .cn-text :deep(code) {
-  background: rgba(0, 0, 0, 0.08);
+  background: var(--hf-overlay-black-2);
   padding: var(--hf-s-xxs) var(--hf-s-xxs);
   border-radius: var(--hf-r-hair);
   font-size: 0.9em;
@@ -375,7 +375,7 @@ onUnmounted(() => {
 .cn-text :deep(.wikilink) {
   color: rgba(0, 0, 0, 0.85);
   text-decoration: none;
-  border-bottom: 1px dashed rgba(0, 0, 0, 0.4);
+  border-bottom: 1px dashed var(--hf-overlay-black-11);
   cursor: pointer;
 }
 
@@ -400,8 +400,8 @@ onUnmounted(() => {
   font-size: var(--hf-f-micro);
   padding: var(--hf-s-xxs) var(--hf-s-xs);
   border-radius: var(--hf-r-hair);
-  background: rgba(0, 0, 0, 0.08);
-  color: rgba(0, 0, 0, 0.5);
+  background: var(--hf-overlay-black-2);
+  color: var(--hf-overlay-black-12);
 }
 
 /* 空状态 */

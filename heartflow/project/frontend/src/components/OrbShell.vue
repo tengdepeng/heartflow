@@ -70,11 +70,11 @@ defineProps<{
   border-radius: 50%;
   transition: transform var(--hf-motion-xl) var(--hf-ease-base), box-shadow var(--hf-motion-xl) var(--hf-ease-base);
   background:
-    linear-gradient(178deg, rgba(255, 255, 255, 0.26) 0%, rgba(255, 255, 255, 0.07) 24%, rgba(255, 255, 255, 0) 44%),
+    linear-gradient(178deg, rgba(255, 255, 255, 0.26) 0%, var(--hf-overlay-white-5) 24%, rgba(255, 255, 255, 0) 44%),
     radial-gradient(ellipse 80% 32% at 50% 97%, rgba(255, 255, 255, 0.26), rgba(255, 255, 255, 0) 74%),
     radial-gradient(circle at 74% 66%, rgba(150, 176, 216, 0.15), rgba(150, 176, 216, 0) 58%),
     radial-gradient(circle at 40% 34%, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.025) 56%, rgba(255, 255, 255, 0.008) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.4);
+  border: 1px solid var(--hf-overlay-white-10);
   backdrop-filter: blur(3px) saturate(1.5) brightness(1.08);
   -webkit-backdrop-filter: blur(3px) saturate(1.5) brightness(1.08);
   box-shadow:
@@ -125,10 +125,10 @@ defineProps<{
   --orb-tint: rgba(255, 240, 214, 0.55);
   --orb-tint-opacity: 0.32;
   background:
-    linear-gradient(178deg, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0.16) 24%, rgba(255, 255, 255, 0) 44%),
+    linear-gradient(178deg, var(--hf-overlay-white-10) 0%, rgba(255, 255, 255, 0.16) 24%, rgba(255, 255, 255, 0) 44%),
     radial-gradient(ellipse 80% 32% at 50% 97%, rgba(255, 248, 232, 0.4), rgba(255, 248, 232, 0) 74%),
     radial-gradient(circle at 74% 66%, rgba(255, 236, 205, 0.22), rgba(255, 236, 205, 0) 58%),
-    radial-gradient(circle at 40% 34%, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.04) 56%, rgba(255, 255, 255, 0.012) 100%);
+    radial-gradient(circle at 40% 34%, var(--hf-overlay-white-9), var(--hf-overlay-white-2) 56%, rgba(255, 255, 255, 0.012) 100%);
   border-color: rgba(255, 248, 235, 0.55);
   box-shadow:
     inset 0 1px 1.5px rgba(255, 255, 255, 0.9),
@@ -166,7 +166,7 @@ defineProps<{
 }
 .ms-shape-fill {
   fill: var(--orb-tint, rgba(205, 224, 248, 0.85));
-  stroke: rgba(255, 255, 255, 0.55);
+  stroke: var(--hf-overlay-white-11);
   stroke-width: 1.6;
   stroke-linejoin: round;
 }
@@ -276,7 +276,7 @@ defineProps<{
   background: linear-gradient(
     115deg,
     transparent 38%,
-    rgba(255, 255, 255, 0.14) 50%,
+    var(--hf-overlay-white-9) 50%,
     transparent 62%
   );
   transform: translateX(-32%);

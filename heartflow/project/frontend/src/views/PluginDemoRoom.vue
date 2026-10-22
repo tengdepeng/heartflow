@@ -61,8 +61,8 @@ const { entranceRef, entranceClass } = useViewEntrance()
   gap: var(--hf-s-xs);
   padding: var(--hf-s-lg) var(--hf-s-md);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: var(--hf-overlay-white-2);
+  border: 1px solid var(--hf-overlay-white-5);
 }
 .pdr-meta-icon {
   font-size: var(--hf-icon-md);

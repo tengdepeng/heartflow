@@ -564,7 +564,7 @@ watch(() => astrolabe.visibility.value.visible, (visible) => {
   width: auto;
   padding: var(--hf-s-md) var(--hf-s-lg);
   /* 玻璃搜索栏造型：磨砂半透明 + 细白边 + 圆角，悬浮有景深 */
-  background: rgba(255, 255, 255, 0.07);
+  background: var(--hf-overlay-white-5);
   backdrop-filter: blur(14px) saturate(120%);
   -webkit-backdrop-filter: blur(14px) saturate(120%);
   border: 1px solid rgba(255, 255, 255, 0.18);
@@ -630,7 +630,7 @@ watch(() => astrolabe.visibility.value.visible, (visible) => {
 
 /* 像素：硬边、实心、等宽字，复古游戏感 */
 .astrolabe-search.search-pixel .search-input {
-  background: rgba(0, 0, 0, 0.6);
+  background: var(--hf-overlay-black-13);
   border: 2px solid rgba(var(--accent-rgb), 0.55);
   border-radius: 0;
   box-shadow: 3px 3px 0 rgba(var(--accent-rgb), 0.35);

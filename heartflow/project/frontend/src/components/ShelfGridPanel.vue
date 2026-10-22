@@ -367,7 +367,7 @@ function openReading(b: Book): void {
   border-radius: var(--hf-r-sm);
   overflow: hidden;
   cursor: pointer;
-  background: rgba(0, 0, 0, 0.25);
+  background: var(--hf-overlay-black-8);
 }
 
 .sgp-cover-img {
@@ -400,7 +400,7 @@ function openReading(b: Book): void {
 }
 
 .sgp-ring-bg {
-  fill: rgba(0, 0, 0, 0.35);
+  fill: var(--hf-overlay-black-10);
   stroke: rgba(255, 255, 255, 0.18);
   stroke-width: 3;
 }
@@ -498,7 +498,7 @@ function openReading(b: Book): void {
   padding: var(--hf-s-xxs) var(--hf-s-xs);
   border-radius: var(--hf-r-xs);
   border: 1px solid rgba(var(--accent-rgb), 0.25);
-  background: rgba(0, 0, 0, 0.2);
+  background: var(--hf-overlay-black-7);
   color: var(--text-high);
   font-family: inherit;
 }

@@ -169,7 +169,7 @@ const heatmapMonthLabel = computed(() => {
   padding: var(--hf-s-sm) var(--hf-s-xs);
   border-radius: var(--hf-r-sm);
   background: var(--bg-surface);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--hf-overlay-white-4);
 }
 .ls-stat-value {
   font-size: var(--hf-f-xl);
@@ -179,7 +179,7 @@ const heatmapMonthLabel = computed(() => {
 }
 .ls-stat-label {
   font-size: var(--hf-f-micro);
-  color: rgba(255, 255, 255, 0.4);
+  color: var(--hf-overlay-white-10);
   margin-top: var(--hf-s-xxs);
 }
 
@@ -219,7 +219,7 @@ const heatmapMonthLabel = computed(() => {
 .ls-cell {
   aspect-ratio: 1;
   border-radius: var(--hf-r-hair);
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--hf-overlay-white-2);
   transition: background var(--hf-motion-md);
 }
 .ls-cell--empty {
@@ -250,7 +250,7 @@ const heatmapMonthLabel = computed(() => {
 
 /* ---- 里程碑 ---- */
 .ls-milestones {
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  border-top: 1px solid var(--hf-overlay-white-4);
   padding-top: var(--hf-s-md);
 }
 .ls-milestones-title {
@@ -273,8 +273,8 @@ const heatmapMonthLabel = computed(() => {
   align-items: center;
   padding: var(--hf-s-sm) var(--hf-s-xs);
   border-radius: var(--hf-r-xs);
-  background: rgba(255, 255, 255, 0.02);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: var(--hf-overlay-white-1);
+  border: 1px solid var(--hf-overlay-white-4);
   opacity: 0.5;
 }
 .ls-milestone.achieved {
@@ -289,7 +289,7 @@ const heatmapMonthLabel = computed(() => {
 .ls-milestone-days {
   font-size: var(--hf-f-xs);
   font-weight: var(--hf-fw-medium);
-  color: rgba(255, 255, 255, 0.7);
+  color: var(--hf-overlay-white-12);
 }
 .ls-milestone-name {
   font-size: var(--hf-f-micro);

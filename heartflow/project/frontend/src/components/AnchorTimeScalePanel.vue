@@ -129,18 +129,18 @@ function prioLabel(a: Anchor) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-   padding: var(--hf-s-xxs) var(--hf-s-md); border-radius: var(--hf-r-pill); border: 1px solid rgba(255,255,255,0.14); background: transparent; color: inherit; font-size: var(--hf-f-xs); cursor: pointer; 
+   padding: var(--hf-s-xxs) var(--hf-s-md); border-radius: var(--hf-r-pill); border: 1px solid var(--hf-overlay-white-9); background: transparent; color: inherit; font-size: var(--hf-f-xs); cursor: pointer; 
   min-height: var(--hf-ctrl-mini);
 }
 .ats-scale.on { background: rgba(var(--accent-rgb), 0.22); border-color: rgba(var(--accent-rgb), 0.5); }
 
 .ats-nav { display: flex; align-items: center; gap: var(--hf-s-xs); margin-bottom: var(--hf-s-sm); }
-.ats-nav-btn { width: 26px; height: 26px; border-radius: var(--hf-r-sm); border: 1px solid rgba(255,255,255,0.12); background: transparent; color: inherit; cursor: pointer; }
+.ats-nav-btn { width: 26px; height: 26px; border-radius: var(--hf-r-sm); border: 1px solid var(--hf-overlay-white-8); background: transparent; color: inherit; cursor: pointer; }
 .ats-nav-btn:disabled { opacity: 0.3; cursor: default; }
 .ats-nav-label { flex: 1; text-align: center; font-size: var(--hf-f-sm); color: #e8dcc8; padding: var(--hf-s-xs); cursor: pointer; }
 
 .ats-summary { display: flex; gap: var(--hf-s-sm); flex-wrap: wrap; margin-bottom: var(--hf-s-sm); }
-.ats-chip { font-size: var(--hf-f-xs); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-pill); background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); opacity: 0.8; }
+.ats-chip { font-size: var(--hf-f-xs); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-pill); background: var(--hf-overlay-white-3); border: 1px solid var(--hf-overlay-white-6); opacity: 0.8; }
 
 .ats-dist { display: flex; gap: var(--hf-s-xs); margin-bottom: var(--hf-s-md); }
 .ats-dist-cell { flex: 1; text-align: center; font-size: var(--hf-f-micro); padding: var(--hf-s-xxs) 0; border-radius: var(--hf-r-xs); background: rgba(var(--accent-rgb), 0.5); color: #201a14; }
@@ -150,7 +150,7 @@ function prioLabel(a: Anchor) {
 .ats-group-label { font-size: var(--hf-f-xs); color: rgba(var(--accent-rgb), 0.7); }
 .ats-group-count { font-size: var(--hf-f-xs); opacity: 0.4; }
 .ats-group-items { display: flex; flex-wrap: wrap; gap: var(--hf-s-xs); }
-.ats-anchor { display: flex; align-items: center; gap: var(--hf-s-sm); padding: var(--hf-s-xs) var(--hf-s-sm); border-radius: var(--hf-r-sm); background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.07); }
+.ats-anchor { display: flex; align-items: center; gap: var(--hf-s-sm); padding: var(--hf-s-xs) var(--hf-s-sm); border-radius: var(--hf-r-sm); background: var(--hf-overlay-white-2); border: 1px solid var(--hf-overlay-white-5); }
 .ats-anchor.must { border-color: rgba(196,106,90,0.4); }
 .ats-anchor.float { border-color: rgba(138,154,122,0.4); }
 .ats-anchor.done { opacity: 0.45; }

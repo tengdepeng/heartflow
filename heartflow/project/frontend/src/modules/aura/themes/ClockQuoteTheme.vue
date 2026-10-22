@@ -55,7 +55,7 @@ const quote = quoteForDate()
   gap: var(--hf-s-xs);
   font-weight: var(--hf-fw-thin);
   letter-spacing: 4px;
-  text-shadow: 0 0 24px rgba(0, 0, 0, 0.5);
+  text-shadow: 0 0 24px var(--hf-overlay-black-12);
 }
 .cq__time {
   font-size: clamp(40px, 9vmin, 84px);

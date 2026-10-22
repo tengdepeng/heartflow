@@ -295,8 +295,8 @@ async function handleImportFileChange(event: Event) {
   gap: var(--hf-s-sm);
   padding: var(--hf-s-sm) var(--hf-s-xl);
   border-radius: var(--hf-r-md);
-  border: 1px solid rgba(255,255,255,0.1);
-  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--hf-overlay-white-7);
+  background: var(--hf-overlay-white-2);
   color: var(--text-high);
   font-size: var(--hf-f-sm);
   font-family: inherit;
@@ -305,7 +305,7 @@ async function handleImportFileChange(event: Event) {
 }
 
 .ar-btn:hover {
-  background: rgba(255,255,255,0.08);
+  background: var(--hf-overlay-white-6);
   border-color: rgba(255,255,255,0.2);
 }
 
@@ -404,7 +404,7 @@ async function handleImportFileChange(event: Event) {
   font-size: var(--hf-f-xs);
   color: var(--text-secondary);
   background: var(--bg-surface);
-  border: 1px solid rgba(255,255,255,0.08);
+  border: 1px solid var(--hf-overlay-white-6);
 }
 
 .import-feedback.is-success {

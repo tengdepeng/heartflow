@@ -421,7 +421,7 @@ onMounted(() => {
 .sleep-panel {
   padding: var(--hf-s-xl);
   border-radius: var(--hf-r-lg);
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--hf-overlay-white-1);
   border: 1px solid rgba(240, 213, 176, 0.06);
   backdrop-filter: blur(8px);
 }
@@ -439,13 +439,13 @@ onMounted(() => {
   gap: var(--hf-s-xxs);
   padding: var(--hf-s-lg) var(--hf-s-sm);
   border-radius: var(--hf-r-md);
-  background: rgba(0, 0, 0, 0.2);
+  background: var(--hf-overlay-black-7);
   border: 1px solid rgba(240, 213, 176, 0.04);
   transition: all var(--hf-motion-xl) var(--hf-ease-base);
 }
 
 .sleep-card:hover {
-  background: rgba(0, 0, 0, 0.3);
+  background: var(--hf-overlay-black-9);
   border-color: rgba(240, 213, 176, 0.08);
 }
 
@@ -473,7 +473,7 @@ onMounted(() => {
 .sleep-empty {
   padding: var(--hf-s-xl) var(--hf-s-lg);
   border-radius: var(--hf-r-md);
-  background: rgba(0, 0, 0, 0.15);
+  background: var(--hf-overlay-black-4);
   border: 1px dashed rgba(240, 213, 176, 0.12);
 }
 
@@ -510,7 +510,7 @@ onMounted(() => {
   margin-top: var(--hf-s-md);
   padding: var(--hf-s-lg);
   border-radius: var(--hf-r-md);
-  background: rgba(0, 0, 0, 0.18);
+  background: var(--hf-overlay-black-6);
   border: 1px solid rgba(240, 213, 176, 0.08);
   display: flex;
   flex-direction: column;
@@ -535,7 +535,7 @@ onMounted(() => {
   padding: var(--hf-s-sm) var(--hf-s-sm);
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(240, 213, 176, 0.12);
-  background: rgba(0, 0, 0, 0.25);
+  background: var(--hf-overlay-black-8);
   color: var(--text-primary);
   font-size: var(--hf-f-sm);
   font-family: inherit;
@@ -697,7 +697,7 @@ onMounted(() => {
 .nightlight-control {
   padding: var(--hf-s-lg) var(--hf-s-xl);
   border-radius: var(--hf-r-lg);
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--hf-overlay-white-1);
   border: 1px solid rgba(240, 213, 176, 0.06);
 }
 
@@ -816,7 +816,7 @@ onMounted(() => {
 .navigation-panel {
   padding: var(--hf-s-xl);
   border-radius: var(--hf-r-lg);
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--hf-overlay-white-1);
   border: 1px solid rgba(240, 213, 176, 0.06);
 }
 
@@ -834,7 +834,7 @@ onMounted(() => {
   padding: var(--hf-s-lg) var(--hf-s-md);
   border-radius: var(--hf-r-lg);
   border: 1px solid rgba(240, 213, 176, 0.08);
-  background: rgba(0, 0, 0, 0.15);
+  background: var(--hf-overlay-black-4);
   color: var(--text-primary);
   cursor: pointer;
   transition: all var(--hf-motion-xl) var(--hf-ease-base);

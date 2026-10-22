@@ -128,7 +128,7 @@ function useTemplate(type: DialogueTemplateType): void {
   padding: var(--hf-s-lg) var(--hf-s-lg) var(--hf-s-xl);
   border-radius: var(--hf-r-lg);
   background: rgba(14, 16, 24, 0.42);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--hf-overlay-white-4);
   backdrop-filter: blur(10px);
   width: 100%;
   max-width: 520px;
@@ -210,7 +210,7 @@ function useTemplate(type: DialogueTemplateType): void {
   padding: var(--hf-s-md);
   border-radius: var(--hf-r-md);
   background: var(--bg-surface);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--hf-overlay-white-3);
   display: flex;
   flex-direction: column;
   gap: var(--hf-s-sm);
@@ -286,7 +286,7 @@ function useTemplate(type: DialogueTemplateType): void {
   width: 24px;
   height: 24px;
   border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid var(--hf-overlay-white-8);
   background: transparent;
   color: rgba(232, 236, 246, 0.6);
   font-size: var(--hf-f-base);
@@ -294,7 +294,7 @@ function useTemplate(type: DialogueTemplateType): void {
   flex-shrink: 0;
 }
 .dtp-close:hover {
-  color: #fff;
+  color: var(--hf-white);
   border-color: rgba(255, 255, 255, 0.3);
 }
 .dtp-prompts {
@@ -389,7 +389,7 @@ function useTemplate(type: DialogueTemplateType): void {
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-md);
   background: var(--bg-surface);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--hf-overlay-white-3);
 }
 .dtp-pop-rank {
   font-size: var(--hf-f-xs);

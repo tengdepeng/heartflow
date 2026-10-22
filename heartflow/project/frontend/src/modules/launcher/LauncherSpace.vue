@@ -211,8 +211,8 @@ onUnmounted(() => {
   gap: var(--hf-s-xs);
   padding: var(--hf-s-md) var(--hf-s-sm);
   border-radius: var(--hf-r-lg);
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: var(--hf-overlay-white-2);
+  border: 1px solid var(--hf-overlay-white-5);
   cursor: pointer;
   color: var(--text-primary, #e8e0d8);
   transition: border-color var(--hf-motion-md) var(--hf-ease-base), background var(--hf-motion-md) var(--hf-ease-base);
@@ -227,7 +227,7 @@ onUnmounted(() => {
   height: 44px;
   display: grid;
   place-items: center;
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--hf-overlay-white-3);
   border-radius: var(--hf-r-md);
 }
 .fb-icon--img {

@@ -136,7 +136,7 @@ onBeforeUnmount(() => {
   border-radius: var(--hf-r-lg);
   background: linear-gradient(180deg, #16121f, #0d0b14);
   box-shadow:
-    0 8px 22px rgba(0, 0, 0, 0.4),
+    0 8px 22px var(--hf-overlay-black-11),
     inset 0 0 0 1px rgba(var(--accent-rgb), 0.18);
   overflow: hidden;
   perspective: 420px;
@@ -149,7 +149,7 @@ onBeforeUnmount(() => {
   right: 0;
   top: 50%;
   height: 1px;
-  background: rgba(0, 0, 0, 0.5);
+  background: var(--hf-overlay-black-12);
 }
 
 .fcl-digits {
@@ -192,7 +192,7 @@ onBeforeUnmount(() => {
 
 .fcl-label { font-size: var(--hf-f-xs); color: rgba(var(--accent-rgb), 0.6); }
 
-.fcl-seg { display: inline-flex; gap: var(--hf-s-xxs); padding: var(--hf-s-xxs); border-radius: var(--hf-r-sm); background: rgba(0, 0, 0, 0.2); }
+.fcl-seg { display: inline-flex; gap: var(--hf-s-xxs); padding: var(--hf-s-xxs); border-radius: var(--hf-r-sm); background: var(--hf-overlay-black-7); }
 
 .fcl-seg button {
   padding: var(--hf-s-xs) var(--hf-s-md);

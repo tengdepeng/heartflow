@@ -139,7 +139,7 @@ function heatTitle(c?: { key: string; count: number; inFuture: boolean }): strin
   border: 1px solid rgba(150, 170, 210, 0.18); background: transparent;
   color: #9fb0d4; font-size: var(--hf-f-sm); line-height: 1; cursor: pointer;
 }
-.wcal-nav:hover { background: rgba(120, 140, 200, 0.16); color: #fff; }
+.wcal-nav:hover { background: rgba(120, 140, 200, 0.16); color: var(--hf-white); }
 .wcal-calendar .wcal-head { justify-content: space-between; }
 
 /* ---- 月历网格 ---- */

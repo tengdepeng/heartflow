@@ -131,7 +131,7 @@ function onChange(gesture: GestureType, action: GestureAction) {
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-lg);
   background: transparent;
-  border: 1px solid rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--hf-overlay-white-2);
   transition: border-color var(--hf-motion-md) var(--hf-ease-base), background var(--hf-motion-md) var(--hf-ease-base), transform var(--hf-motion-md) var(--hf-ease-base);
 }
 
@@ -156,7 +156,7 @@ function onChange(gesture: GestureType, action: GestureAction) {
   min-width: 170px;
   padding: var(--hf-s-sm) var(--hf-s-sm);
   border-radius: var(--hf-r-md);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--hf-overlay-white-7);
   background: rgba(17, 19, 28, 0.35);
   backdrop-filter: blur(6px);
   color: #eef0ff;

@@ -567,7 +567,7 @@ function getActionLabel(action: ExecutionAction): string {
   font-size: var(--hf-icon-micro);
   font-weight: var(--hf-fw-semibold);
   color: #fff7ec;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  text-shadow: 0 1px 2px var(--hf-overlay-black-9);
 }
 .md-avatar.orb-dawn {
   background: radial-gradient(circle at 38% 34%, #ffd28a, #e8973f 68%, #c9742a);
@@ -812,7 +812,7 @@ function getActionLabel(action: ExecutionAction): string {
   font-size: var(--hf-icon-micro);
   font-weight: var(--hf-fw-semibold);
   color: #fff7ec;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  text-shadow: 0 1px 2px var(--hf-overlay-black-9);
 }
 .md-msg-avatar.orb-dawn {
   background: radial-gradient(circle at 38% 34%, #ffd28a, #e8973f 68%, #c9742a);

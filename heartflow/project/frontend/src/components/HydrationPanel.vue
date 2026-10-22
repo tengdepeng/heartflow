@@ -157,8 +157,8 @@ function resetToAuto() {
   margin-bottom: var(--hf-s-2xl);
   padding: var(--hf-s-lg);
   border-radius: var(--hf-r-lg);
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--hf-overlay-white-2);
+  border: 1px solid var(--hf-overlay-white-6);
 }
 .hp-head {
   display: flex;
@@ -191,7 +191,7 @@ function resetToAuto() {
 .hp-ring-svg { width: 100%; height: 100%; transform: rotate(-90deg); }
 .hp-ring-track {
   fill: none;
-  stroke: rgba(255, 255, 255, 0.08);
+  stroke: var(--hf-overlay-white-6);
   stroke-width: 7;
 }
 .hp-ring-fill {
@@ -232,8 +232,8 @@ function resetToAuto() {
   width: 72px;
   padding: var(--hf-s-xs) var(--hf-s-sm);
   border-radius: var(--hf-r-sm);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--hf-overlay-white-8);
+  background: var(--hf-overlay-white-3);
   color: inherit;
   font-size: var(--hf-f-xs);
   font-family: inherit;
@@ -257,7 +257,7 @@ function resetToAuto() {
   padding: var(--hf-s-md) var(--hf-s-md);
   border-radius: var(--hf-r-md);
   background: var(--bg-surface);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--hf-overlay-white-4);
 }
 .hp-days-head {
   display: flex;
@@ -293,7 +293,7 @@ function resetToAuto() {
   max-width: 22px;
   height: 2px;
   border-radius: var(--hf-r-hair);
-  background: rgba(255, 255, 255, 0.14);
+  background: var(--hf-overlay-white-9);
 }
 .hp-empty {
   margin: 0;

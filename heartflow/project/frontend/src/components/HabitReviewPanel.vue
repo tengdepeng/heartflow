@@ -148,7 +148,7 @@ const avgStreak = computed(() => {
   gap: var(--hf-s-xxs);
   padding: var(--hf-s-sm) var(--hf-s-xs);
   border-radius: var(--hf-r-sm);
-  background: rgba(0, 0, 0, 0.16);
+  background: var(--hf-overlay-black-5);
 }
 .hr-stat-n { font-size: var(--hf-f-md); font-weight: var(--hf-fw-semibold); color: var(--accent); }
 .hr-stat-l { font-size: var(--hf-f-micro); color: var(--text-secondary); }
@@ -211,7 +211,7 @@ const avgStreak = computed(() => {
   flex: 1;
   height: 6px;
   border-radius: var(--hf-r-hair);
-  background: rgba(0, 0, 0, 0.18);
+  background: var(--hf-overlay-black-6);
   overflow: hidden;
 }
 .hr-momentum-bar i { display: block; height: 100%; border-radius: var(--hf-r-hair); }
@@ -221,7 +221,7 @@ const avgStreak = computed(() => {
   margin: 0;
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-sm);
-  background: rgba(0, 0, 0, 0.16);
+  background: var(--hf-overlay-black-5);
   list-style: none;
 }
 .hr-insights li {

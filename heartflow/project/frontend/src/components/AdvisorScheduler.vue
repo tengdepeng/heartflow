@@ -151,7 +151,7 @@ function handleDispatch(taskType: string) {
 <style scoped>
 .advisor-scheduler {
   background: rgba(14, 16, 24, 0.92);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--hf-overlay-white-6);
   border-radius: var(--hf-r-lg);
   padding: var(--hf-s-lg);
   backdrop-filter: blur(14px);
@@ -182,7 +182,7 @@ function handleDispatch(taskType: string) {
   padding: var(--hf-s-sm) var(--hf-s-xs);
   background: var(--bg-surface);
   border-radius: var(--hf-r-md);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--hf-overlay-white-3);
 }
 
 .as-card-icon {
@@ -225,9 +225,9 @@ function handleDispatch(taskType: string) {
   align-items: center;
   gap: var(--hf-s-xs);
   padding: var(--hf-s-md) var(--hf-s-sm);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--hf-overlay-white-4);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--hf-overlay-white-1);
   cursor: pointer;
   transition: all var(--hf-motion-md);
   font-family: inherit;
@@ -235,8 +235,8 @@ function handleDispatch(taskType: string) {
 }
 
 .as-dispatch-card:hover {
-  background: rgba(255, 255, 255, 0.06);
-  border-color: rgba(255, 255, 255, 0.12);
+  background: var(--hf-overlay-white-4);
+  border-color: var(--hf-overlay-white-8);
 }
 
 .as-dispatch-card.as-dispatched {
@@ -276,7 +276,7 @@ function handleDispatch(taskType: string) {
 
 .as-dispatch-hint {
   font-size: var(--hf-f-micro);
-  color: rgba(255, 255, 255, 0.4);
+  color: var(--hf-overlay-white-10);
   margin-top: var(--hf-s-xxs);
 }
 
@@ -314,7 +314,7 @@ function handleDispatch(taskType: string) {
   width: 100%;
   height: 4px;
   border-radius: var(--hf-r-hair);
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--hf-overlay-white-4);
   overflow: hidden;
 }
 

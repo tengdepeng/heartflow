@@ -216,7 +216,7 @@ onMounted(() => {
 }
 
 .rfl-input {
-  background: rgba(0, 0, 0, 0.25);
+  background: var(--hf-overlay-black-8);
   border: 1px solid rgba(138, 154, 122, 0.3);
   border-radius: var(--hf-r-sm);
   color: inherit;
@@ -277,7 +277,7 @@ onMounted(() => {
 }
 
 .rfl-card {
-  background: rgba(0, 0, 0, 0.2);
+  background: var(--hf-overlay-black-7);
   border: 1px solid rgba(138, 154, 122, 0.2);
   border-radius: var(--hf-r-md);
   padding: var(--hf-s-sm) var(--hf-s-md);

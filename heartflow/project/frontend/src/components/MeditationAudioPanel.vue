@@ -315,7 +315,7 @@ watch(recommendedId, (id) => {
   padding: var(--hf-s-xs) var(--hf-s-md);
   border-radius: var(--hf-r-lg);
   font-size: var(--hf-f-xs);
-  border: 1px solid rgba(0,0,0,0.06);
+  border: 1px solid var(--hf-overlay-black-1);
   background: rgba(255,255,255,0.6);
   color: #6b7280;
   cursor: pointer;
@@ -341,8 +341,8 @@ watch(recommendedId, (id) => {
   gap: var(--hf-s-sm);
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-md);
-  border: 1px solid rgba(0,0,0,0.06);
-  background: rgba(255,255,255,0.7);
+  border: 1px solid var(--hf-overlay-black-1);
+  background: var(--hf-overlay-white-12);
   cursor: pointer;
   text-align: left;
   position: relative;
@@ -442,7 +442,7 @@ watch(recommendedId, (id) => {
   padding: var(--hf-s-sm) var(--hf-s-md);
   background: var(--bg-surface);
   border-radius: var(--hf-r-sm);
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  border: 1px solid var(--hf-overlay-white-5);
   transition: background var(--hf-motion-sm), border-color var(--hf-motion-sm);
 }
 .custom-item.playing {
@@ -454,7 +454,7 @@ watch(recommendedId, (id) => {
   height: 28px;
   border-radius: 50%;
   border: none;
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--hf-overlay-white-6);
   color: var(--text-primary);
   font-size: 0.72rem;
   cursor: pointer;
@@ -503,7 +503,7 @@ watch(recommendedId, (id) => {
   gap: var(--hf-s-sm);
   margin-top: var(--hf-s-md);
   padding-top: var(--hf-s-md);
-  border-top: 1px solid rgba(0,0,0,0.06);
+  border-top: 1px solid var(--hf-overlay-black-1);
 }
 .vol-label { font-size: var(--hf-f-xs); color: #6b7280; width: 32px; }
 .vol-range { flex: 1; accent-color: #6366f1; }

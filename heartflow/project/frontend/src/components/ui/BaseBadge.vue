@@ -105,12 +105,12 @@ function onClose(e: MouseEvent) {
 /* === 语义色调 === */
 /* neutral：默认中性灰 */
 .hf-badge--neutral {
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--hf-overlay-white-3);
   border-color: var(--border-light);
   color: var(--text-medium);
 }
 .hf-badge--neutral.is-active {
-  background: rgba(255, 255, 255, 0.1);
+  background: var(--hf-overlay-white-7);
   border-color: var(--border-color);
   color: var(--text-primary);
 }
@@ -225,7 +225,7 @@ function onClose(e: MouseEvent) {
 @media (hover: hover) {
   .hf-badge__close:hover {
     opacity: 1;
-    background: rgba(255, 255, 255, 0.12);
+    background: var(--hf-overlay-white-8);
   }
 }
 

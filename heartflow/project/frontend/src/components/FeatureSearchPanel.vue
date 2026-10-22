@@ -140,7 +140,7 @@ function onChip(entry: { route: string }) {
 .fs-btn--direct {
   padding: var(--hf-s-xs) var(--hf-s-lg);
   font-size: var(--hf-f-sm);
-  color: #fff;
+  color: var(--hf-white);
   background: var(--hf-primary);
   border: none;
   border-radius: calc(var(--hf-radius) * 0.6);

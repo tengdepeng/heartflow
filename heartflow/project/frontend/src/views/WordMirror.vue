@@ -912,7 +912,7 @@ section h3 {
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-sm);
   font-size: var(--hf-f-xs);
-  color: #fff;
+  color: var(--hf-white);
   min-width: 60px;
   transition: width var(--hf-motion-3xl);
 }

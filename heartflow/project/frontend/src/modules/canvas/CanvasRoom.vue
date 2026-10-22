@@ -886,7 +886,7 @@ onUnmounted(() => {
   min-height: 400px;
   overflow: hidden;
   border-radius: var(--hf-r-lg);
-  background: radial-gradient(ellipse at 50% 48%, rgba(255,255,255,0.02) 0%, transparent 70%);
+  background: radial-gradient(ellipse at 50% 48%, var(--hf-overlay-white-1) 0%, transparent 70%);
   /* 呼吸效果 — 纯 CSS 合成动画（只动 transform/opacity，JS 零每帧写入）。
      旧实现 rAF 每秒 ~12 次直写 --breathing-scale/--breathing-opacity，
      全屏容器反复样式失效→合成层重提交，真机（Android WebView）表现为结晶层高频频闪。

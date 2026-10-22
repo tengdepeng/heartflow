@@ -1056,7 +1056,7 @@ function navigateToRoom(key: string) {
   border: 1px solid rgba(var(--accent-rgb), 0.1);
   border-radius: var(--hf-r-xs);
   background: var(--bg-card);
-  color: rgba(255, 255, 255, 0.7);
+  color: var(--hf-overlay-white-12);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   outline: none;
@@ -1122,7 +1122,7 @@ function navigateToRoom(key: string) {
 .wl-type-name { min-width: 64px; color: rgba(var(--accent-rgb), 0.7); }
 .wl-type-bar-bg { flex: 1; height: 6px; border-radius: var(--hf-r-hair); background: rgba(var(--accent-rgb), 0.08); overflow: hidden; }
 .wl-type-bar-fill { height: 100%; border-radius: var(--hf-r-hair); transition: width var(--hf-motion-2xl); }
-.wl-type-count { min-width: 36px; text-align: right; color: rgba(255, 255, 255, 0.7); font-weight: var(--hf-fw-medium); }
+.wl-type-count { min-width: 36px; text-align: right; color: var(--hf-overlay-white-12); font-weight: var(--hf-fw-medium); }
 .wl-type-percent { min-width: 36px; text-align: right; color: rgba(var(--accent-rgb), 0.5); }
 
 /* ===== 工时年轮 ===== */
@@ -1142,7 +1142,7 @@ function navigateToRoom(key: string) {
 .wl-summary-row:not(:last-child) { border-bottom: 1px solid rgba(var(--accent-rgb), 0.04); }
 .wl-col-month { color: rgba(var(--accent-rgb), 0.7); }
 .wl-col-hours { text-align: right; color: var(--accent); font-weight: var(--hf-fw-medium); }
-.wl-col-count { text-align: right; color: rgba(255, 255, 255, 0.7); }
+.wl-col-count { text-align: right; color: var(--hf-overlay-white-12); }
 .wl-col-avg { text-align: right; color: rgba(var(--accent-rgb), 0.5); }
 
 /* ===== 记录列表 ===== */

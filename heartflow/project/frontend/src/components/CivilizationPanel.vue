@@ -314,7 +314,7 @@ pickToday()
   padding: var(--hf-s-xs) var(--hf-s-sm);
   border-radius: var(--hf-r-sm);
   border: 1px solid var(--cv-line);
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--hf-overlay-white-2);
   color: inherit;
   font-size: var(--hf-f-xs);
   font-family: inherit;

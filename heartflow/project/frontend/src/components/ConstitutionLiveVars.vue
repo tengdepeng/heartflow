@@ -89,7 +89,7 @@ watch(
   border: 1px solid rgba(var(--accent-rgb, 212, 165, 116), 0.28);
   box-shadow:
     0 0 0 1px rgba(var(--accent-rgb, 212, 165, 116), 0.05),
-    0 8px 30px rgba(0, 0, 0, 0.18);
+    0 8px 30px var(--hf-overlay-black-6);
 }
 .lv-header {
   display: flex;

@@ -308,7 +308,7 @@ onMounted(() => {
   padding: var(--hf-s-xs) var(--hf-s-sm);
   border: 1px solid rgba(230, 230, 220, 0.16);
   border-radius: var(--hf-r-sm);
-  background: rgba(0, 0, 0, 0.25);
+  background: var(--hf-overlay-black-8);
   color: #e6e6dc;
   font-size: var(--hf-f-xs);
 }

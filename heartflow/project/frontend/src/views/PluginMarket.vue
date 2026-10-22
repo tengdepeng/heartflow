@@ -940,7 +940,7 @@ function tierLabel(t: PluginTier): string {
 
 .pm-plugin-card:hover {
   border-color: rgba(var(--accent-rgb), 0.2);
-  background: rgba(255,255,255,0.05);
+  background: var(--hf-overlay-white-3);
 }
 
 .pm-plugin-card.pm-disabled {
@@ -1107,7 +1107,7 @@ function tierLabel(t: PluginTier): string {
 
 .pm-update-item:hover {
   border-color: rgba(var(--accent-rgb), 0.22);
-  background: rgba(255,255,255,0.05);
+  background: var(--hf-overlay-white-3);
 }
 
 .pm-update-icon {
@@ -1319,7 +1319,7 @@ function tierLabel(t: PluginTier): string {
   flex: 1;
   height: 8px;
   border-radius: var(--hf-r-xs);
-  background: rgba(255,255,255,0.06);
+  background: var(--hf-overlay-white-4);
   overflow: hidden;
 }
 

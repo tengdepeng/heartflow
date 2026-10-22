@@ -161,7 +161,7 @@ function scoreLevel(level: SafetyScore['level']) {
   padding: var(--hf-s-lg);
   border-radius: var(--hf-r-lg);
   background: rgba(14, 16, 24, 0.42);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--hf-overlay-white-4);
   backdrop-filter: blur(10px);
 }
 .br-panel-head {
@@ -188,7 +188,7 @@ function scoreLevel(level: SafetyScore['level']) {
   padding: var(--hf-s-md);
   border-radius: var(--hf-r-md);
   background: var(--bg-surface);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--hf-overlay-white-3);
 }
 .br-block-label {
   font-size: var(--hf-f-xs);
@@ -205,16 +205,16 @@ function scoreLevel(level: SafetyScore['level']) {
 .br-stat {
   font-size: var(--hf-f-xs);
   color: rgba(240, 242, 255, 0.75);
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--hf-overlay-white-2);
   border-radius: var(--hf-r-sm);
   padding: var(--hf-s-xxs) var(--hf-s-sm);
 }
 .br-select,
 .br-input {
   padding: var(--hf-s-sm) var(--hf-s-sm);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--hf-overlay-white-6);
   border-radius: var(--hf-r-sm);
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--hf-overlay-white-2);
   color: rgba(240, 242, 255, 0.85);
   font-size: var(--hf-f-xs);
   font-family: inherit;
@@ -227,8 +227,8 @@ function scoreLevel(level: SafetyScore['level']) {
 .br-btn {
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-sm);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--hf-overlay-white-6);
+  background: var(--hf-overlay-white-3);
   color: rgba(240, 242, 255, 0.85);
   font-size: var(--hf-f-xs);
   font-family: inherit;
@@ -285,7 +285,7 @@ function scoreLevel(level: SafetyScore['level']) {
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.025);
-  border: 1px solid rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--hf-overlay-white-2);
   flex-wrap: wrap;
 }
 .br-item-head {
@@ -326,7 +326,7 @@ function scoreLevel(level: SafetyScore['level']) {
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.025);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--hf-overlay-white-3);
 }
 .br-report-score {
   display: flex;

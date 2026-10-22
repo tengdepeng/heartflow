@@ -306,7 +306,7 @@ function fmtTime(iso: string) {
   padding: var(--hf-s-lg) var(--hf-s-xl);
   border-radius: var(--hf-r-lg);
   background: var(--bg-surface);
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  border: 1px solid var(--hf-overlay-white-5);
 }
 
 .brp-head {
@@ -338,7 +338,7 @@ function fmtTime(iso: string) {
   gap: var(--hf-s-xxs);
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--hf-overlay-white-2);
 }
 
 .brp-stat b {
@@ -377,8 +377,8 @@ function fmtTime(iso: string) {
 .brp-input {
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-sm);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--hf-overlay-white-8);
+  background: var(--hf-overlay-white-3);
   color: inherit;
   font-size: var(--hf-f-sm);
   font-family: inherit;
@@ -416,7 +416,7 @@ function fmtTime(iso: string) {
   gap: var(--hf-s-xs);
   padding: var(--hf-s-xs) var(--hf-s-sm);
   border-radius: var(--hf-r-sm);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--hf-overlay-white-7);
   background: var(--bg-surface);
   font-size: var(--hf-f-xs);
   cursor: pointer;
@@ -470,7 +470,7 @@ function fmtTime(iso: string) {
 }
 
 .brp-item:hover {
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--hf-overlay-white-3);
 }
 
 .brp-item.active {
@@ -513,8 +513,8 @@ function fmtTime(iso: string) {
 }
 
 .brp-state--idle {
-  background: rgba(255, 255, 255, 0.08);
-  color: rgba(255, 255, 255, 0.7);
+  background: var(--hf-overlay-white-6);
+  color: var(--hf-overlay-white-12);
 }
 
 .brp-state--playing {
@@ -552,7 +552,7 @@ function fmtTime(iso: string) {
   padding: var(--hf-s-md);
   border-radius: var(--hf-r-md);
   background: var(--bg-surface);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--hf-overlay-white-4);
 }
 
 .brp-detail-head {
@@ -577,7 +577,7 @@ function fmtTime(iso: string) {
   flex: 1;
   height: 6px;
   border-radius: var(--hf-r-hair);
-  background: rgba(255, 255, 255, 0.07);
+  background: var(--hf-overlay-white-5);
   overflow: hidden;
 }
 
@@ -602,8 +602,8 @@ function fmtTime(iso: string) {
   gap: var(--hf-s-md);
   padding: var(--hf-s-md);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: var(--hf-overlay-white-2);
+  border: 1px solid var(--hf-overlay-white-4);
 }
 
 .brp-event.decision {
@@ -677,8 +677,8 @@ function fmtTime(iso: string) {
 .brp-btn {
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-sm);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--hf-overlay-white-8);
+  background: var(--hf-overlay-white-3);
   color: inherit;
   font-size: var(--hf-f-sm);
   cursor: pointer;
@@ -712,8 +712,8 @@ function fmtTime(iso: string) {
 .brp-speed select {
   padding: var(--hf-s-xs) var(--hf-s-sm);
   border-radius: var(--hf-r-sm);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--hf-overlay-white-8);
+  background: var(--hf-overlay-white-3);
   color: inherit;
   font-size: var(--hf-f-xs);
   font-family: inherit;
@@ -741,12 +741,12 @@ function fmtTime(iso: string) {
   border-radius: var(--hf-r-sm);
   cursor: pointer;
   font-size: var(--hf-f-xs);
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--hf-overlay-white-1);
   border: 1px solid transparent;
 }
 
 .brp-tl-item:hover {
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--hf-overlay-white-3);
 }
 
 .brp-tl-item.current {

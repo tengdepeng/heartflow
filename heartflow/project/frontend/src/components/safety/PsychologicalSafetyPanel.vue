@@ -416,7 +416,7 @@ function onMoodInput() {
 
 .score-bar {
   height: 4px;
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--hf-overlay-white-4);
   border-radius: var(--hf-r-hair);
   overflow: hidden;
 }
@@ -447,7 +447,7 @@ function onMoodInput() {
 .toggle-slider {
   position: absolute;
   inset: 0;
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--hf-overlay-white-6);
   border-radius: var(--hf-r-md);
   transition: var(--hf-motion-xl);
   cursor: pointer;
@@ -464,7 +464,7 @@ function onMoodInput() {
   height: 16px;
   left: 3px;
   bottom: 3px;
-  background: #fff;
+  background: var(--hf-white);
   border-radius: 50%;
   transition: var(--hf-motion-xl);
 }

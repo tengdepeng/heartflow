@@ -107,13 +107,13 @@ function onAlpha(e: Event) {
   width: 16px; height: 16px; border-radius: 50%; padding: 0; cursor: pointer;
   border: 2px solid transparent; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.25);
 }
-.wtheme-swatch.active { border-color: #fff; }
+.wtheme-swatch.active { border-color: var(--hf-white); }
 .wtheme-chip {
   padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-xs); border: 1px solid rgba(140, 160, 200, 0.2);
   background: transparent; color: #b6c0d8; font-size: var(--hf-f-xs); cursor: pointer;
 }
 .wtheme-chip:hover { background: rgba(120, 140, 200, 0.14); }
-.wtheme-chip.active { background: rgba(90, 120, 220, 0.24); border-color: #6b86d8; color: #fff; }
+.wtheme-chip.active { background: rgba(90, 120, 220, 0.24); border-color: #6b86d8; color: var(--hf-white); }
 .wtheme-range { flex: 1; min-width: 60px; accent-color: #6b86d8; }
 .wtheme-val { width: 32px; text-align: right; font-size: var(--hf-f-micro); color: #9fb0d4; }
 

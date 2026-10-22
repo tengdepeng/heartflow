@@ -118,7 +118,7 @@ onMounted(scoreToday)
   padding: var(--hf-s-lg);
   border-radius: var(--hf-r-lg);
   background: rgba(14, 16, 24, 0.42);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--hf-overlay-white-4);
   backdrop-filter: blur(10px);
 }
 .ob-panel-head {
@@ -145,7 +145,7 @@ onMounted(scoreToday)
   padding: var(--hf-s-md);
   border-radius: var(--hf-r-md);
   background: var(--bg-surface);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--hf-overlay-white-3);
 }
 .ob-block-label {
   font-size: var(--hf-f-xs);
@@ -197,8 +197,8 @@ onMounted(scoreToday)
   align-self: flex-start;
   padding: var(--hf-s-xs) var(--hf-s-md);
   border-radius: var(--hf-r-sm);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--hf-overlay-white-7);
+  background: var(--hf-overlay-white-3);
   color: rgba(240, 242, 255, 0.8);
   font-size: var(--hf-f-xs);
   font-family: inherit;
@@ -229,7 +229,7 @@ onMounted(scoreToday)
   flex: 1;
   height: 7px;
   border-radius: var(--hf-r-xs);
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--hf-overlay-white-3);
   overflow: hidden;
 }
 .ob-factor-bar {

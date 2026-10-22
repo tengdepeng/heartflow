@@ -190,7 +190,7 @@ function fmtDate(iso: string) {
   padding: var(--hf-s-lg) var(--hf-s-xl);
   border-radius: var(--hf-r-lg);
   background: var(--bg-surface);
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  border: 1px solid var(--hf-overlay-white-5);
 }
 
 .bmp-head {
@@ -222,7 +222,7 @@ function fmtDate(iso: string) {
   gap: var(--hf-s-xxs);
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--hf-overlay-white-2);
   min-width: 0;
 }
 
@@ -275,8 +275,8 @@ function fmtDate(iso: string) {
 .bmp-input {
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-sm);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--hf-overlay-white-8);
+  background: var(--hf-overlay-white-3);
   color: inherit;
   font-size: var(--hf-f-sm);
   font-family: inherit;
@@ -292,8 +292,8 @@ function fmtDate(iso: string) {
 .bmp-select {
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-sm);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--hf-overlay-white-8);
+  background: var(--hf-overlay-white-3);
   color: inherit;
   font-size: var(--hf-f-sm);
   font-family: inherit;
@@ -305,8 +305,8 @@ function fmtDate(iso: string) {
 .bmp-btn {
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-sm);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--hf-overlay-white-8);
+  background: var(--hf-overlay-white-3);
   color: inherit;
   font-size: var(--hf-f-sm);
   cursor: pointer;
@@ -345,7 +345,7 @@ function fmtDate(iso: string) {
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-md);
   background: var(--bg-surface);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--hf-overlay-white-4);
 }
 
 .bmp-branch.active {
@@ -398,8 +398,8 @@ function fmtDate(iso: string) {
 .bmp-empty {
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.02);
-  border: 1px dashed rgba(255, 255, 255, 0.1);
+  background: var(--hf-overlay-white-1);
+  border: 1px dashed var(--hf-overlay-white-7);
   font-size: var(--hf-f-xs);
   opacity: 0.6;
 }

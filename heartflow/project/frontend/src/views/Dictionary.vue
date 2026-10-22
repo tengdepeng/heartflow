@@ -631,7 +631,7 @@ function importDict(e: Event) {
 .modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.6);
+  background: var(--hf-overlay-black-13);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -889,7 +889,7 @@ function importDict(e: Event) {
   gap: var(--hf-s-sm);
   padding: var(--hf-s-sm) var(--hf-s-sm);
   border-radius: var(--hf-r-xs);
-  background: rgba(0, 0, 0, 0.15);
+  background: var(--hf-overlay-black-4);
   cursor: pointer;
   transition: background var(--hf-motion-sm);
 }

@@ -185,7 +185,7 @@ watch(() => props.records.length, () => {
   flex: 1;
   height: 8px;
   border-radius: var(--hf-r-xs);
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--hf-overlay-white-4);
   overflow: hidden;
 }
 .ost-bar-fill {

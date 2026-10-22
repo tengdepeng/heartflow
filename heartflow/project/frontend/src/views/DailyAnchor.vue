@@ -1122,7 +1122,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
   color: rgba(240, 232, 224, 0.9);
   font-family: var(--font-heading-zh);
   margin: 0;
-  text-shadow: 0 0 20px rgba(var(--accent-rgb), 0.08), 0 2px 4px rgba(0, 0, 0, 0.3);
+  text-shadow: 0 0 20px rgba(var(--accent-rgb), 0.08), 0 2px 4px var(--hf-overlay-black-9);
   position: relative;
 }
 

@@ -162,7 +162,7 @@ function linkSuggestion(targetId: string) {
   flex: 1;
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-sm);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid var(--hf-overlay-white-8);
   background: rgba(18, 14, 11, 0.5);
   color: var(--text-high, rgba(232, 224, 216, 0.88));
   font-size: var(--hf-f-xs);
@@ -172,7 +172,7 @@ function linkSuggestion(targetId: string) {
   padding: var(--hf-s-md) var(--hf-s-lg);
   border-radius: var(--hf-r-md);
   background: rgba(18, 14, 11, 0.5);
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  border: 1px solid var(--hf-overlay-white-5);
 }
 .ksp-block-label {
   display: block;
@@ -203,7 +203,7 @@ function linkSuggestion(targetId: string) {
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-md);
   background: var(--bg-surface);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--hf-overlay-white-4);
 }
 .ksp-suggest-main {
   flex: 1;
@@ -220,7 +220,7 @@ function linkSuggestion(targetId: string) {
 .ksp-suggest-score {
   height: 4px;
   border-radius: var(--hf-r-pill);
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--hf-overlay-white-6);
   overflow: hidden;
 }
 .ksp-suggest-bar {
@@ -256,7 +256,7 @@ function linkSuggestion(targetId: string) {
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-md);
   background: var(--bg-surface);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--hf-overlay-white-4);
 }
 .ksp-q-num {
   flex-shrink: 0;

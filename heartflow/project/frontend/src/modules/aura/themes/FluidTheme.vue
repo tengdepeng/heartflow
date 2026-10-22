@@ -44,7 +44,7 @@ const veilOpacity = computed(() => spread.value)
   inset: 0;
   pointer-events: none;
   overflow: hidden;
-  background: radial-gradient(ellipse at 50% 50%, transparent 30%, rgba(0, 0, 0, 0.35) 100%);
+  background: radial-gradient(ellipse at 50% 50%, transparent 30%, var(--hf-overlay-black-10) 100%);
 }
 .fluid__blob {
   position: absolute;

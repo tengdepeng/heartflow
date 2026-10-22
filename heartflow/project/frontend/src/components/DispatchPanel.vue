@@ -255,7 +255,7 @@ function removeRecord(id: string) {
 
 .dsp-input {
   flex: 1;
-  background: rgba(0, 0, 0, 0.25);
+  background: var(--hf-overlay-black-8);
   border: 1px solid rgba(138, 154, 122, 0.3);
   border-radius: var(--hf-r-sm);
   color: inherit;
@@ -323,7 +323,7 @@ function removeRecord(id: string) {
 }
 
 .dsp-card {
-  background: rgba(0, 0, 0, 0.2);
+  background: var(--hf-overlay-black-7);
   border: 1px solid rgba(138, 154, 122, 0.2);
   border-radius: var(--hf-r-md);
   padding: var(--hf-s-md);
@@ -436,7 +436,7 @@ function removeRecord(id: string) {
 
 .dsp-step-input {
   flex: 1;
-  background: rgba(0, 0, 0, 0.25);
+  background: var(--hf-overlay-black-8);
   border: 1px solid rgba(138, 154, 122, 0.3);
   border-radius: var(--hf-r-xs);
   color: inherit;

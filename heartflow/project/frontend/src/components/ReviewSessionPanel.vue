@@ -225,7 +225,7 @@ function fmt(iso: string): string {
   margin: 0 0 var(--hf-s-sm);
 }
 .rs-btn {
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--hf-overlay-white-3);
   border: 1px solid rgba(139, 155, 122, 0.25);
   border-radius: var(--hf-r-xs);
   color: rgba(232, 228, 216, 0.85);
@@ -235,7 +235,7 @@ function fmt(iso: string): string {
   transition: background var(--hf-motion-md);
 }
 .rs-btn:hover:not(:disabled) {
-  background: rgba(255, 255, 255, 0.1);
+  background: var(--hf-overlay-white-7);
 }
 .rs-btn:disabled {
   opacity: 0.4;
@@ -257,7 +257,7 @@ function fmt(iso: string): string {
 .rs-progress {
   height: 6px;
   border-radius: var(--hf-r-hair);
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--hf-overlay-white-4);
   overflow: hidden;
   margin-bottom: var(--hf-s-sm);
 }
@@ -271,7 +271,7 @@ function fmt(iso: string): string {
   text-align: center;
   padding: var(--hf-s-md);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--hf-overlay-white-2);
   margin-bottom: var(--hf-s-sm);
 }
 .rs-card-word {

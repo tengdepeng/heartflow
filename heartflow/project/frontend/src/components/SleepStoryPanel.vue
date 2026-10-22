@@ -159,8 +159,8 @@ function playPrompt() {
 .tts-unavailable {
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-sm);
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--hf-overlay-white-2);
+  border: 1px solid var(--hf-overlay-white-6);
   font-size: 0.82rem;
   color: var(--text-muted);
   margin-bottom: var(--hf-s-md);
@@ -183,8 +183,8 @@ function playPrompt() {
   padding: var(--hf-s-md) var(--hf-s-md);
   min-width: 100px;
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--hf-overlay-white-2);
+  border: 1px solid var(--hf-overlay-white-6);
   color: var(--text-primary);
   cursor: pointer;
   transition: transform var(--hf-motion-sm), border-color var(--hf-motion-sm), background var(--hf-motion-sm);
@@ -193,7 +193,7 @@ function playPrompt() {
 
 .story-card:hover {
   border-color: rgba(200, 200, 255, 0.25);
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--hf-overlay-white-4);
   transform: translateY(-1px);
 }
 
@@ -217,7 +217,7 @@ function playPrompt() {
   padding: var(--hf-s-md) var(--hf-s-lg);
   border-radius: var(--hf-r-md);
   background: var(--bg-surface);
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  border: 1px solid var(--hf-overlay-white-5);
 }
 
 .preview-title {

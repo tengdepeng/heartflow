@@ -223,8 +223,8 @@ const posResult = computed(() => result.value.value as { normalized: number; coo
 
 <style scoped>
 .dmp {
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--hf-overlay-white-2);
+  border: 1px solid var(--hf-overlay-white-6);
   border-radius: var(--hf-r-lg);
   padding: var(--hf-s-lg) var(--hf-s-xl);
   margin-top: var(--hf-s-lg);
@@ -272,7 +272,7 @@ const posResult = computed(() => result.value.value as { normalized: number; coo
 }
 
 .dmp-item:hover {
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--hf-overlay-white-4);
 }
 
 .dmp-item--active {
@@ -316,7 +316,7 @@ const posResult = computed(() => result.value.value as { normalized: number; coo
   gap: var(--hf-s-sm);
   padding: var(--hf-s-md);
   border-radius: var(--hf-r-md);
-  background: rgba(0, 0, 0, 0.18);
+  background: var(--hf-overlay-black-6);
 }
 
 .dmp-demo-head {
@@ -396,7 +396,7 @@ const posResult = computed(() => result.value.value as { normalized: number; coo
   width: 220px;
   height: 10px;
   border-radius: var(--hf-r-xs);
-  background: rgba(255, 255, 255, 0.1);
+  background: var(--hf-overlay-white-7);
 }
 
 .dmp-track-dot {

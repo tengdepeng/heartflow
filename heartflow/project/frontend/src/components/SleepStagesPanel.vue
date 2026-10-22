@@ -207,8 +207,8 @@ function commitGoal() {
   margin-bottom: var(--hf-s-2xl);
   padding: var(--hf-s-lg);
   border-radius: var(--hf-r-lg);
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--hf-overlay-white-2);
+  border: 1px solid var(--hf-overlay-white-6);
 }
 .sp-head {
   display: flex;
@@ -228,7 +228,7 @@ function commitGoal() {
   padding: var(--hf-s-md) var(--hf-s-md);
   border-radius: var(--hf-r-md);
   background: var(--bg-surface);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--hf-overlay-white-4);
   margin-bottom: var(--hf-s-md);
 }
 .sp-block:last-child { margin-bottom: 0; }
@@ -247,7 +247,7 @@ function commitGoal() {
   height: 18px;
   border-radius: var(--hf-r-xs);
   overflow: hidden;
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--hf-overlay-white-4);
 }
 .sp-stack-seg { height: 100%; transition: width var(--hf-motion-2xl); }
 
@@ -277,7 +277,7 @@ function commitGoal() {
 .sp-win-btn {
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid var(--hf-overlay-white-8);
   background: transparent;
   color: inherit;
   font-size: var(--hf-f-xs);
@@ -302,8 +302,8 @@ function commitGoal() {
   width: 64px;
   padding: var(--hf-s-xs) var(--hf-s-sm);
   border-radius: var(--hf-r-sm);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--hf-overlay-white-8);
+  background: var(--hf-overlay-white-3);
   color: inherit;
   font-size: var(--hf-f-xs);
   font-family: inherit;
@@ -351,7 +351,7 @@ function commitGoal() {
   top: calc(50% - 1px);
   height: 2px;
   border-radius: var(--hf-r-hair);
-  background: rgba(255, 255, 255, 0.14);
+  background: var(--hf-overlay-white-9);
 }
 
 /* 规律性 */

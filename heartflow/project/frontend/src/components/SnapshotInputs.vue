@@ -104,8 +104,8 @@ function toggleEmotion(snap: MeditationSnapshot, t: EmotionType) {
   padding: var(--hf-s-xs) var(--hf-s-sm);
   border-radius: var(--hf-r-md);
   font-size: var(--hf-f-xs);
-  border: 1px solid rgba(0,0,0,0.08);
-  background: rgba(255,255,255,0.7);
+  border: 1px solid var(--hf-overlay-black-2);
+  background: var(--hf-overlay-white-12);
   color: #4b5563;
   cursor: pointer;
 }
@@ -120,7 +120,7 @@ function toggleEmotion(snap: MeditationSnapshot, t: EmotionType) {
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-md);
   font-size: var(--hf-f-xs);
-  border: 1px solid rgba(0,0,0,0.06);
+  border: 1px solid var(--hf-overlay-black-1);
   background: rgba(255,255,255,0.6);
   color: #6b7280;
   cursor: pointer;

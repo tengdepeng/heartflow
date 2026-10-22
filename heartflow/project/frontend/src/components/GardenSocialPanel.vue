@@ -366,14 +366,14 @@ function shortTime(ts: number): string {
 .gsp-score { display: flex; gap: var(--hf-s-xs); margin-left: auto; flex-wrap: wrap; }
 .gsp-score-chip, .gsp-stat-chip, .gsp-chip { font-size: 0.72rem; padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-pill); background: rgba(var(--accent-rgb, 212, 165, 116), 0.1); color: var(--accent, #d4a574); }
 
-.gsp-card { margin-top: var(--hf-s-md); padding: var(--hf-s-md); border-radius: var(--hf-r-md); background: rgba(255, 255, 255, 0.55); border: 1px solid rgba(var(--accent-rgb, 212, 165, 116), 0.12); }
+.gsp-card { margin-top: var(--hf-s-md); padding: var(--hf-s-md); border-radius: var(--hf-r-md); background: var(--hf-overlay-white-11); border: 1px solid rgba(var(--accent-rgb, 212, 165, 116), 0.12); }
 .gsp-card-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--hf-s-sm); }
 .gsp-card-title { font-weight: var(--hf-fw-bold); color: var(--text, #2b2b35); }
 .gsp-card-count { font-size: 0.74rem; color: var(--text-dim, rgba(232, 224, 216, 0.48)); }
 
 .gsp-add, .gsp-visit-form, .gsp-gift-form, .gsp-search-row { display: flex; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-sm); flex-wrap: wrap; }
-.gsp-input, .gsp-select { flex: 1; min-width: 110px; padding: var(--hf-s-sm) var(--hf-s-sm); border-radius: var(--hf-r-sm); border: 1px solid rgba(var(--accent-rgb, 212, 165, 116), 0.25); background: #fff; font-size: 0.82rem; color: var(--text, #2b2b35); }
-.gsp-btn { padding: var(--hf-s-sm) var(--hf-s-md); border: none; border-radius: var(--hf-r-sm); background: var(--accent, #d4a574); color: #fff; font-size: 0.82rem; cursor: pointer; }
+.gsp-input, .gsp-select { flex: 1; min-width: 110px; padding: var(--hf-s-sm) var(--hf-s-sm); border-radius: var(--hf-r-sm); border: 1px solid rgba(var(--accent-rgb, 212, 165, 116), 0.25); background: var(--hf-white); font-size: 0.82rem; color: var(--text, #2b2b35); }
+.gsp-btn { padding: var(--hf-s-sm) var(--hf-s-md); border: none; border-radius: var(--hf-r-sm); background: var(--accent, #d4a574); color: var(--hf-white); font-size: 0.82rem; cursor: pointer; }
 .gsp-btn:disabled { opacity: 0.5; cursor: not-allowed; }
 .gsp-mini { padding: var(--hf-s-xs) var(--hf-s-sm); border-radius: var(--hf-r-xs); border: 1px solid rgba(var(--accent-rgb, 212, 165, 116),0.25); background: transparent; font-size: 0.76rem; color: var(--accent, #d4a574); cursor: pointer; }
 .gsp-mini--ok { border-color: #3aa06a; color: #3aa06a; }
@@ -385,7 +385,7 @@ function shortTime(ts: number): string {
 .gsp-friend { display: flex; align-items: center; justify-content: space-between; gap: var(--hf-s-sm); padding: var(--hf-s-sm) var(--hf-s-xs); border-radius: var(--hf-r-md); border-bottom: 1px dashed rgba(var(--accent-rgb, 212, 165, 116),0.15); }
 .gsp-friend:last-child { border-bottom: none; }
 .gsp-friend-main { display: flex; align-items: center; gap: var(--hf-s-sm); min-width: 0; }
-.gsp-avat { width: 36px; height: 36px; flex: 0 0 36px; display: grid; place-items: center; border-radius: 50%; font-weight: var(--hf-fw-bold); color: #fff; }
+.gsp-avat { width: 36px; height: 36px; flex: 0 0 36px; display: grid; place-items: center; border-radius: 50%; font-weight: var(--hf-fw-bold); color: var(--hf-white); }
 .gsp-avat--online { background: #3aa06a; }
 .gsp-avat--offline { background: #9a9aab; }
 .gsp-avat--away { background: #d9a03c; }
@@ -413,7 +413,7 @@ function shortTime(ts: number): string {
 .gsp-snap-meta { display: flex; gap: var(--hf-s-xs); flex-wrap: wrap; margin-top: var(--hf-s-xs); }
 .gsp-snap-msg { font-size: 0.78rem; color: var(--text-dim, rgba(232, 224, 216, 0.48)); margin: var(--hf-s-xs) 0; }
 .gsp-footprint { display: flex; gap: var(--hf-s-xs); flex-wrap: wrap; margin: var(--hf-s-sm) 0; }
-.gsp-fp { padding: var(--hf-s-xs) var(--hf-s-sm); border: 1px solid rgba(var(--accent-rgb, 212, 165, 116),0.25); border-radius: var(--hf-r-sm); background: #fff; font-size: 0.78rem; color: var(--text, #2b2b35); cursor: pointer; }
+.gsp-fp { padding: var(--hf-s-xs) var(--hf-s-sm); border: 1px solid rgba(var(--accent-rgb, 212, 165, 116),0.25); border-radius: var(--hf-r-sm); background: var(--hf-white); font-size: 0.78rem; color: var(--text, #2b2b35); cursor: pointer; }
 
 .gsp-gift-inbox { margin-top: var(--hf-s-xs); }
 .gsp-inbox-title { font-size: 0.76rem; font-weight: var(--hf-fw-semibold); color: var(--text-dim, rgba(232, 224, 216, 0.48)); margin-bottom: var(--hf-s-xs); }

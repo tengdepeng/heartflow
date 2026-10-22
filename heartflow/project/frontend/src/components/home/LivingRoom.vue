@@ -416,7 +416,7 @@ onMounted(() => {
 .visitor-section {
   padding: var(--hf-s-lg);
   border-radius: var(--hf-r-lg);
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--hf-overlay-white-1);
   border: 1px solid rgba(var(--accent-rgb), 0.06);
 }
 
@@ -494,7 +494,7 @@ onMounted(() => {
 .activity-section {
   padding: var(--hf-s-xl);
   border-radius: var(--hf-r-lg);
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--hf-overlay-white-1);
   border: 1px solid rgba(var(--accent-rgb), 0.06);
 }
 
@@ -511,13 +511,13 @@ onMounted(() => {
   gap: var(--hf-s-xs);
   padding: var(--hf-s-lg) var(--hf-s-md);
   border-radius: var(--hf-r-md);
-  background: rgba(0, 0, 0, 0.2);
+  background: var(--hf-overlay-black-7);
   border: 1px solid rgba(var(--accent-rgb), 0.04);
   transition: all var(--hf-motion-xl) var(--hf-ease-base);
 }
 
 .activity-card:hover {
-  background: rgba(0, 0, 0, 0.3);
+  background: var(--hf-overlay-black-9);
   border-color: rgba(var(--accent-rgb), 0.08);
 }
 
@@ -545,7 +545,7 @@ onMounted(() => {
 .recent-section {
   padding: var(--hf-s-xl);
   border-radius: var(--hf-r-lg);
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--hf-overlay-white-1);
   border: 1px solid rgba(var(--accent-rgb), 0.06);
 }
 
@@ -561,13 +561,13 @@ onMounted(() => {
   gap: var(--hf-s-md);
   padding: var(--hf-s-md) var(--hf-s-md);
   border-radius: var(--hf-r-md);
-  background: rgba(0, 0, 0, 0.2);
+  background: var(--hf-overlay-black-7);
   border: 1px solid rgba(var(--accent-rgb), 0.04);
   transition: all var(--hf-motion-xl) var(--hf-ease-base);
 }
 
 .recent-item:hover {
-  background: rgba(0, 0, 0, 0.3);
+  background: var(--hf-overlay-black-9);
   border-color: rgba(var(--accent-rgb), 0.08);
 }
 

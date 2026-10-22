@@ -94,7 +94,7 @@ function adopt(id: string) {
   flex: none;
   padding: var(--hf-s-xs) var(--hf-s-md);
   font-size: var(--hf-f-xs);
-  color: #fff;
+  color: var(--hf-white);
   background: var(--hf-primary);
   border: none;
   border-radius: var(--hf-r-pill);

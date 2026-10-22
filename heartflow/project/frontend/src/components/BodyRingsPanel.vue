@@ -133,8 +133,8 @@ function trendHeight(tier: number): string {
   gap: var(--hf-s-lg);
 }
 .ring-card {
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--hf-overlay-white-2);
+  border: 1px solid var(--hf-overlay-white-6);
   border-radius: var(--hf-r-lg);
   padding: var(--hf-s-lg) var(--hf-s-lg);
   display: flex;
@@ -162,7 +162,7 @@ function trendHeight(tier: number): string {
   width: 14px;
   height: 14px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.1);
+  background: var(--hf-overlay-white-7);
   transition: background var(--hf-motion-md), transform var(--hf-motion-md);
 }
 .ring-dot.on {
@@ -186,7 +186,7 @@ function trendHeight(tier: number): string {
   background: rgba(107, 159, 196, 0.25);
   min-height: 4px;
 }
-.trend-bar.lv0 { background: rgba(255, 255, 255, 0.08); }
+.trend-bar.lv0 { background: var(--hf-overlay-white-6); }
 .trend-bar.lv1 { background: rgba(107, 159, 196, 0.35); }
 .trend-bar.lv2 { background: rgba(107, 159, 196, 0.55); }
 .trend-bar.lv3 { background: rgba(107, 159, 196, 0.78); }
@@ -199,8 +199,8 @@ function trendHeight(tier: number): string {
   width: 72px;
   padding: var(--hf-s-xs) var(--hf-s-sm);
   border-radius: var(--hf-r-sm);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--hf-overlay-white-8);
+  background: var(--hf-overlay-white-3);
   color: inherit;
   font-size: var(--hf-f-sm);
 }
@@ -225,8 +225,8 @@ function trendHeight(tier: number): string {
 .feeling-btn {
   padding: var(--hf-s-xs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--hf-overlay-white-8);
+  background: var(--hf-overlay-white-2);
   color: inherit;
   font-size: var(--hf-f-xs);
   cursor: pointer;
@@ -235,7 +235,7 @@ function trendHeight(tier: number): string {
 .feeling-btn.active {
   background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
   border-color: transparent;
-  color: #fff;
+  color: var(--hf-white);
   font-weight: var(--hf-fw-semibold);
 }
 </style>

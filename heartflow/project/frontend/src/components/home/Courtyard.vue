@@ -731,7 +731,7 @@ onMounted(() => {
 .feature-card {
   padding: 0;
   border-radius: var(--hf-r-lg);
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--hf-overlay-white-1);
   border: 1px solid rgba(240, 213, 176, 0.06);
   overflow: hidden;
   transition: all var(--hf-motion-xl) var(--hf-ease-base);
@@ -872,7 +872,7 @@ onMounted(() => {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--hf-overlay-white-4);
   transition: transform var(--hf-motion-md) var(--hf-ease-base);
 }
 
@@ -894,7 +894,7 @@ onMounted(() => {
   gap: var(--hf-s-xs);
   padding: var(--hf-s-sm) var(--hf-s-xs);
   border-radius: var(--hf-r-md);
-  background: rgba(0, 0, 0, 0.15);
+  background: var(--hf-overlay-black-4);
   border: 1px solid rgba(240, 213, 176, 0.04);
 }
 
@@ -936,7 +936,7 @@ onMounted(() => {
   padding: var(--hf-s-md) var(--hf-s-3xl);
   border-radius: var(--hf-r-lg);
   border: 1px solid rgba(240, 213, 176, 0.1);
-  background: rgba(0, 0, 0, 0.2);
+  background: var(--hf-overlay-black-7);
   color: var(--text-primary);
   cursor: pointer;
   transition: all var(--hf-motion-xl) var(--hf-ease-base);

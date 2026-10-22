@@ -1128,7 +1128,7 @@ function toggleArchive(note: Note) {
 .recall-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.6);
+  background: var(--hf-overlay-black-13);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
   display: flex;

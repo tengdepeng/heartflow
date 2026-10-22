@@ -168,7 +168,7 @@ const viewBox = computed(() => {
   transition: opacity calc(var(--hf-motion-md) - 20ms) var(--hf-ease-base);
 }
 .kg-node.active circle {
-  stroke: #fff;
+  stroke: var(--hf-white);
   stroke-width: 2;
 }
 .kg-node.dim {

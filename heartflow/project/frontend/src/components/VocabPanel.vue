@@ -204,7 +204,7 @@ function statusLabel(s: WordStatus) {
 .vb-progress {
   height: 6px;
   border-radius: var(--hf-r-hair);
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--hf-overlay-white-4);
   overflow: hidden;
   margin-bottom: var(--hf-s-sm);
 }
@@ -295,7 +295,7 @@ function statusLabel(s: WordStatus) {
   font-size: var(--hf-f-xs);
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--hf-overlay-white-4);
 }
 .vb-status.st-new {
   color: #e0a96d;

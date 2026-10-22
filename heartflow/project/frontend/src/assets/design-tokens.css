@@ -54,6 +54,44 @@
   --error: #ef4444;
   --warning: #f0c040;
 
+  /* ---- 半透明叠加阶（--hf-overlay-*）· 第十一波建造 ----
+     ⚠️ 此前体系里**没有 alpha 维度**：各组件自行取档，导致
+        rgba(255,255,255,α) 出现 69 个不同 α、rgba(0,0,0,α) 43 个（合计 2300+ 处），
+        这是颜色碎片化的**主因**（实色长尾反而是少数：751 个值仅占 2862 处）。
+     本阶按「现存最高频 α」建档 ⇒ 档位值与现状**逐字相等**（值守恒，零视觉变更）；
+     序号 = 叠加强度序（由弱到强，单调递增）。
+     静态 CSS 层，不进 schema/面板：面板是整数输入（Math.round），表达不了 alpha 小数。
+     白色叠加：1=.02 2=.04 3=.05 4=.06 5=.07 6=.08 7=.10 8=.12 9=.14 10=.40 11=.55 12=.70
+     黑色叠加：1=.06 2=.08 3=.12 4=.15 5=.16 6=.18 7=.20 8=.25 9=.30 10=.35 11=.40 12=.50 13=.60
+     浅底主题：白色叠加在浅底上不可见 ⇒ 浅底另需深色叠加档（属设计决策，本次不擅自新增）。 */
+  --hf-overlay-white-1: rgba(255, 255, 255, 0.02);
+  --hf-overlay-white-2: rgba(255, 255, 255, 0.04);
+  --hf-overlay-white-3: rgba(255, 255, 255, 0.05);
+  --hf-overlay-white-4: rgba(255, 255, 255, 0.06);
+  --hf-overlay-white-5: rgba(255, 255, 255, 0.07);
+  --hf-overlay-white-6: rgba(255, 255, 255, 0.08);
+  --hf-overlay-white-7: rgba(255, 255, 255, 0.1);
+  --hf-overlay-white-8: rgba(255, 255, 255, 0.12);
+  --hf-overlay-white-9: rgba(255, 255, 255, 0.14);
+  --hf-overlay-white-10: rgba(255, 255, 255, 0.4);
+  --hf-overlay-white-11: rgba(255, 255, 255, 0.55);
+  --hf-overlay-white-12: rgba(255, 255, 255, 0.7);
+  --hf-overlay-black-1: rgba(0, 0, 0, 0.06);
+  --hf-overlay-black-2: rgba(0, 0, 0, 0.08);
+  --hf-overlay-black-3: rgba(0, 0, 0, 0.12);
+  --hf-overlay-black-4: rgba(0, 0, 0, 0.15);
+  --hf-overlay-black-5: rgba(0, 0, 0, 0.16);
+  --hf-overlay-black-6: rgba(0, 0, 0, 0.18);
+  --hf-overlay-black-7: rgba(0, 0, 0, 0.2);
+  --hf-overlay-black-8: rgba(0, 0, 0, 0.25);
+  --hf-overlay-black-9: rgba(0, 0, 0, 0.3);
+  --hf-overlay-black-10: rgba(0, 0, 0, 0.35);
+  --hf-overlay-black-11: rgba(0, 0, 0, 0.4);
+  --hf-overlay-black-12: rgba(0, 0, 0, 0.5);
+  --hf-overlay-black-13: rgba(0, 0, 0, 0.6);
+  /* 纯白（前景/高亮用；105 处硬编码 #ffffff 收敛至此） */
+  --hf-white: #ffffff;
+
   /* 背景深度变体 */
   --bg-deep: #14100b;
   --bg-deepest: #0a0806;

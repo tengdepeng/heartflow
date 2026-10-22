@@ -1775,7 +1775,7 @@ const astrolabeSearchStyles = ASTROLABE_SEARCH_STYLES
   padding: var(--hf-s-xl);
   border: 1px solid rgba(138, 138, 138, 0.1);
   border-radius: var(--hf-r-badge);
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--hf-overlay-white-1);
   backdrop-filter: blur(2px);
   transition: border-color var(--hf-motion-xl), box-shadow var(--hf-motion-xl);
 }
@@ -1813,7 +1813,7 @@ const astrolabeSearchStyles = ASTROLABE_SEARCH_STYLES
   padding: var(--hf-s-md) var(--hf-s-md);
   border: 1px solid rgba(138, 138, 138, 0.12);
   border-radius: var(--hf-r-lg);
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--hf-overlay-white-1);
 }
 .settings-nav__title {
   font-size: var(--hf-f-xs);
@@ -1863,7 +1863,7 @@ const astrolabeSearchStyles = ASTROLABE_SEARCH_STYLES
   font-size: var(--hf-f-sm);
   border-radius: var(--hf-r-md);
   border: 1px solid rgba(138, 138, 138, 0.15);
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--hf-overlay-white-2);
   color: var(--text-primary, #e8e0d8);
   outline: none;
   transition: border-color var(--hf-motion-sm);
@@ -1945,7 +1945,7 @@ const astrolabeSearchStyles = ASTROLABE_SEARCH_STYLES
   flex: 1 1 auto;
   min-width: 0;
   background: var(--bg-surface);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--hf-overlay-white-6);
   border-radius: var(--hf-r-sm);
   color: var(--text-primary);
   font-size: var(--hf-f-sm);
@@ -1967,7 +1967,7 @@ const astrolabeSearchStyles = ASTROLABE_SEARCH_STYLES
   flex: 0 0 auto;
   width: 26px;
   height: 26px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--hf-overlay-white-6);
   border-radius: var(--hf-r-sm);
   background: transparent;
   color: var(--text-secondary);
@@ -2079,7 +2079,7 @@ const astrolabeSearchStyles = ASTROLABE_SEARCH_STYLES
   height: 124px;
   background:
     linear-gradient(135deg, rgba(120, 90, 200, 0.4), rgba(60, 160, 180, 0.4)),
-    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.06) 0 10px, transparent 10px 20px);
+    repeating-linear-gradient(45deg, var(--hf-overlay-white-4) 0 10px, transparent 10px 20px);
 }
 .edge-bar-preview__bar {
   position: absolute;
@@ -2124,7 +2124,7 @@ const astrolabeSearchStyles = ASTROLABE_SEARCH_STYLES
   padding: var(--hf-s-md) var(--hf-s-md);
   border-radius: var(--hf-r-lg);
   border: 1px solid rgba(138, 138, 138, 0.1);
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--hf-overlay-white-1);
   cursor: pointer;
   transition: border-color var(--hf-motion-lg), background var(--hf-motion-lg);
 }
@@ -2299,7 +2299,7 @@ const astrolabeSearchStyles = ASTROLABE_SEARCH_STYLES
   padding: var(--hf-s-sm) var(--hf-s-sm);
   border-radius: var(--hf-r-md);
   border: 1px solid rgba(138, 138, 138, 0.08);
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--hf-overlay-white-1);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
   font-size: var(--hf-f-xs);
   font-family: inherit;
@@ -2349,7 +2349,7 @@ const astrolabeSearchStyles = ASTROLABE_SEARCH_STYLES
   padding: var(--hf-s-sm) var(--hf-s-sm);
   border-radius: var(--hf-r-md);
   border: 1px solid rgba(138, 138, 138, 0.08);
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--hf-overlay-white-1);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
   font-size: var(--hf-f-xs);
   font-family: inherit;
@@ -2434,7 +2434,7 @@ const astrolabeSearchStyles = ASTROLABE_SEARCH_STYLES
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-md);
   border: 1px solid rgba(138, 138, 138, 0.18);
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--hf-overlay-white-2);
   color: var(--text-primary, #e8e0d8);
   font-size: var(--hf-f-sm);
   font-family: inherit;
@@ -2721,7 +2721,7 @@ const astrolabeSearchStyles = ASTROLABE_SEARCH_STYLES
 .opmode-option__desc {
   font-size: var(--hf-f-xs);
   line-height: 1.45;
-  color: rgba(255, 255, 255, 0.55);
+  color: var(--hf-overlay-white-11);
 }
 
 @media (max-width: 639px) {

@@ -194,7 +194,7 @@ function onReset() {
   justify-content: center;
   height: 120px;
   border-radius: var(--hf-r-lg);
-  background: rgba(0, 0, 0, 0.2);
+  background: var(--hf-overlay-black-7);
   box-shadow: inset 0 0 0 1px rgba(var(--accent-rgb), 0.12);
   overflow: hidden;
   cursor: pointer;
@@ -225,7 +225,7 @@ function onReset() {
   top: 12px;
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
-  background: rgba(0, 0, 0, 0.3);
+  background: var(--hf-overlay-black-9);
   color: rgba(var(--accent-rgb), 0.85);
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-semibold);

@@ -221,7 +221,7 @@ const resultRing = computed(() => {
   gap: var(--hf-s-xxs);
   padding: var(--hf-s-sm);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--hf-overlay-white-1);
   border: 1px solid var(--border-color, rgba(255, 255, 255, 0.06));
 }
 .wgp-stat-value {
@@ -425,7 +425,7 @@ const resultRing = computed(() => {
   gap: var(--hf-s-xs);
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--hf-overlay-white-1);
   border: 1px solid var(--border-color, rgba(255, 255, 255, 0.07));
 }
 .wgp-item-head {
@@ -448,7 +448,7 @@ const resultRing = computed(() => {
   border-radius: var(--hf-r-md);
   font-size: var(--hf-f-xs);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--hf-overlay-white-2);
 }
 .wgp-item-state.done {
   color: #8a9a7a;

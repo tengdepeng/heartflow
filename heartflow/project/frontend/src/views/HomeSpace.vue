@@ -874,7 +874,7 @@ onUnmounted(() => disable3D())
   min-height: 52vh;
   overflow: hidden;
   border-radius: var(--hf-r-lg);
-  background: radial-gradient(circle at 50% 30%, rgba(255, 255, 255, 0.04), transparent 70%);
+  background: radial-gradient(circle at 50% 30%, var(--hf-overlay-white-2), transparent 70%);
 }
 .room-content--3d {
   margin: var(--hf-s-lg) auto;

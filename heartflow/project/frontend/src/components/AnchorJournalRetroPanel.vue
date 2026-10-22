@@ -185,8 +185,8 @@ const searched = computed(() =>
   display: flex;
   flex-direction: column;
   gap: var(--hf-s-md);
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: linear-gradient(160deg, var(--hf-overlay-white-4), var(--hf-overlay-white-1));
+  border: 1px solid var(--hf-overlay-white-7);
   border-radius: var(--hf-r-lg);
   padding: var(--hf-s-lg);
 }
@@ -206,8 +206,8 @@ const searched = computed(() =>
   font-size: var(--hf-f-xs);
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: var(--hf-overlay-white-6);
+  border: 1px solid var(--hf-overlay-white-9);
   color: var(--text-soft, #c9c5bc);
 }
 .ajr-card {
@@ -216,8 +216,8 @@ const searched = computed(() =>
   gap: var(--hf-s-sm);
   padding: var(--hf-s-md) var(--hf-s-md);
   border-radius: var(--hf-r-md);
-  background: rgba(0, 0, 0, 0.16);
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: var(--hf-overlay-black-5);
+  border: 1px solid var(--hf-overlay-white-5);
 }
 .ajr-card-t {
   font-size: var(--hf-f-xs);
@@ -237,7 +237,7 @@ const searched = computed(() =>
   font-size: var(--hf-f-xs);
   padding: var(--hf-s-xs) var(--hf-s-sm);
   border-radius: var(--hf-r-sm);
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--hf-overlay-white-2);
 }
 .ajr-item-title {
   opacity: 0.92;
@@ -277,7 +277,7 @@ const searched = computed(() =>
   height: 8px;
   border-radius: var(--hf-r-pill);
   overflow: hidden;
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--hf-overlay-white-4);
 }
 .ajr-mood-seg {
   height: 100%;
@@ -299,8 +299,8 @@ const searched = computed(() =>
   font-size: var(--hf-f-xs);
   padding: var(--hf-s-xs) var(--hf-s-sm);
   border-radius: var(--hf-r-sm);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--hf-overlay-white-9);
+  background: var(--hf-overlay-white-3);
   color: var(--text-strong, #e8e6e1);
 }
 .ajr-select {
@@ -323,8 +323,8 @@ const searched = computed(() =>
   gap: var(--hf-s-sm);
   padding: var(--hf-s-sm) var(--hf-s-sm);
   border-radius: var(--hf-r-sm);
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: var(--hf-overlay-white-2);
+  border: 1px solid var(--hf-overlay-white-4);
 }
 .ajr-tpl-icon {
   font-size: var(--hf-icon-sm);
@@ -363,7 +363,7 @@ const searched = computed(() =>
   height: 72px;
   object-fit: cover;
   border-radius: var(--hf-r-sm);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid var(--hf-overlay-white-8);
   cursor: zoom-in;
   transition: transform var(--hf-motion-md) var(--hf-ease-base);
 }

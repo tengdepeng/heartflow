@@ -145,7 +145,7 @@ function fmtTime(iso: string): string {
   padding: var(--hf-s-lg);
   border-radius: var(--hf-r-lg);
   background: rgba(14, 16, 24, 0.42);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--hf-overlay-white-4);
   backdrop-filter: blur(10px);
 }
 .pe-panel-head {
@@ -172,7 +172,7 @@ function fmtTime(iso: string): string {
   padding: var(--hf-s-md);
   border-radius: var(--hf-r-md);
   background: var(--bg-surface);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--hf-overlay-white-3);
 }
 .pe-block-label {
   font-size: var(--hf-f-xs);
@@ -189,8 +189,8 @@ function fmtTime(iso: string): string {
 .pe-btn {
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-sm);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--hf-overlay-white-7);
+  background: var(--hf-overlay-white-3);
   color: rgba(240, 242, 255, 0.8);
   font-size: var(--hf-f-xs);
   font-family: inherit;
@@ -212,9 +212,9 @@ function fmtTime(iso: string): string {
 }
 .pe-select {
   padding: var(--hf-s-sm) var(--hf-s-sm);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--hf-overlay-white-6);
   border-radius: var(--hf-r-sm);
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--hf-overlay-white-2);
   color: rgba(240, 242, 255, 0.85);
   font-size: var(--hf-f-xs);
   font-family: inherit;
@@ -242,7 +242,7 @@ function fmtTime(iso: string): string {
   padding: var(--hf-s-sm) var(--hf-s-sm);
   border-radius: var(--hf-r-md);
   background: var(--bg-surface);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--hf-overlay-white-3);
 }
 .pe-item-desc {
   flex: 1;

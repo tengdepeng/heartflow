@@ -332,7 +332,7 @@ function onRemove(opt: WheelOption) {
   padding: var(--hf-s-sm) var(--hf-s-lg);
   border: 1px solid rgba(212, 163, 90, 0.4);
   border-radius: var(--hf-r-md);
-  background: rgba(0, 0, 0, 0.2);
+  background: var(--hf-overlay-black-7);
   color: #e2c290;
   font-size: var(--hf-f-sm);
   cursor: pointer;
@@ -356,7 +356,7 @@ function onRemove(opt: WheelOption) {
   padding: var(--hf-s-xs) var(--hf-s-xs) var(--hf-s-xs) var(--hf-s-md);
   border: 1px solid rgba(212, 163, 90, 0.26);
   border-radius: var(--hf-r-pill);
-  background: rgba(0, 0, 0, 0.16);
+  background: var(--hf-overlay-black-5);
   font-size: var(--hf-f-xs);
   color: #e7d6bb;
 }

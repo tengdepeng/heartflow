@@ -250,7 +250,7 @@ function trendArrow(t: string): string {
 .mvp-tab {
   padding: var(--hf-s-xs) var(--hf-s-md);
   border-radius: var(--hf-r-pill);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--hf-overlay-white-4);
   background: transparent;
   color: var(--text-dim, rgba(232, 224, 216, 0.48));
   font-size: var(--hf-f-xs);
@@ -337,7 +337,7 @@ function trendArrow(t: string): string {
   font-size: var(--hf-f-xs);
   padding: var(--hf-s-xs) var(--hf-s-sm);
   border-radius: var(--hf-r-sm);
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--hf-overlay-white-1);
 }
 .mvp-hour-item.current {
   background: rgba(138, 154, 122, 0.1);
@@ -347,7 +347,7 @@ function trendArrow(t: string): string {
   font-size: var(--hf-f-micro);
   padding: var(--hf-s-xxs) var(--hf-s-xs);
   border-radius: var(--hf-r-pill);
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--hf-overlay-white-4);
   color: var(--text-dim, rgba(232, 224, 216, 0.48));
   white-space: nowrap;
 }
@@ -403,7 +403,7 @@ function trendArrow(t: string): string {
   flex: 1;
   height: 6px;
   border-radius: var(--hf-r-pill);
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--hf-overlay-white-4);
   overflow: hidden;
 }
 .mvp-clock-fill {
@@ -443,10 +443,10 @@ function trendArrow(t: string): string {
   width: 18px;
   height: 18px;
   border-radius: var(--hf-r-xs);
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--hf-overlay-white-2);
 }
 .mvp-heat-cell.lv-0 {
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--hf-overlay-white-2);
 }
 .mvp-heat-cell.lv-1 {
   background: rgba(196, 106, 90, 0.35);
@@ -530,7 +530,7 @@ function trendArrow(t: string): string {
   
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--hf-overlay-white-4);
   background: transparent;
   color: var(--text-dim, rgba(232, 224, 216, 0.48));
   font-size: var(--hf-f-xs);
@@ -570,7 +570,7 @@ function trendArrow(t: string): string {
   flex: 1;
   height: 6px;
   border-radius: var(--hf-r-pill);
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--hf-overlay-white-4);
   overflow: hidden;
 }
 .mvp-trend-fill {

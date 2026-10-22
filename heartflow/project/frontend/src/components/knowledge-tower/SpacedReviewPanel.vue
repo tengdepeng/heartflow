@@ -212,7 +212,7 @@ onMounted(() => {
   padding: var(--hf-s-sm) var(--hf-s-xs);
   border-radius: var(--hf-r-md);
   background: var(--bg-surface);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--hf-overlay-white-4);
 }
 .srp-stat b {
   font-size: var(--hf-f-lg);
@@ -230,7 +230,7 @@ onMounted(() => {
   padding: var(--hf-s-md) var(--hf-s-lg);
   border-radius: var(--hf-r-md);
   background: rgba(18, 14, 11, 0.5);
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  border: 1px solid var(--hf-overlay-white-5);
 }
 .srp-block-label {
   display: block;
@@ -302,7 +302,7 @@ onMounted(() => {
   height: 8px;
   border-radius: var(--hf-r-pill);
   overflow: hidden;
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--hf-overlay-white-4);
   margin-bottom: var(--hf-s-sm);
 }
 .srp-mastery-seg {
@@ -357,7 +357,7 @@ onMounted(() => {
   min-height: 96px;
   border-radius: var(--hf-r-md);
   border: 1px solid rgba(240, 192, 64, 0.18);
-  background: rgba(0, 0, 0, 0.25);
+  background: var(--hf-overlay-black-8);
   cursor: pointer;
   position: relative;
   transition: transform var(--hf-motion-xl);

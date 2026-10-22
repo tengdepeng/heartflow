@@ -226,7 +226,7 @@ function fmt(iso: string): string {
 .wa-textarea {
   width: 100%;
   box-sizing: border-box;
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--hf-overlay-white-3);
   border: 1px solid rgba(139, 155, 122, 0.2);
   border-radius: var(--hf-r-sm);
   color: #e8e4d8;
@@ -250,7 +250,7 @@ function fmt(iso: string): string {
   min-width: 120px;
 }
 .wa-input {
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--hf-overlay-white-3);
   border: 1px solid rgba(139, 155, 122, 0.2);
   border-radius: var(--hf-r-xs);
   color: #e8e4d8;
@@ -265,7 +265,7 @@ function fmt(iso: string): string {
   width: 80px;
 }
 .wa-select {
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--hf-overlay-white-3);
   border: 1px solid rgba(139, 155, 122, 0.2);
   border-radius: var(--hf-r-xs);
   color: #e8e4d8;
@@ -274,7 +274,7 @@ function fmt(iso: string): string {
   outline: none;
 }
 .wa-btn {
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--hf-overlay-white-3);
   border: 1px solid rgba(139, 155, 122, 0.25);
   border-radius: var(--hf-r-xs);
   color: rgba(232, 228, 216, 0.85);
@@ -284,7 +284,7 @@ function fmt(iso: string): string {
   transition: background var(--hf-motion-md);
 }
 .wa-btn:hover:not(:disabled) {
-  background: rgba(255, 255, 255, 0.1);
+  background: var(--hf-overlay-white-7);
 }
 .wa-btn:disabled {
   opacity: 0.4;

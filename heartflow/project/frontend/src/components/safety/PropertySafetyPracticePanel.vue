@@ -283,7 +283,7 @@ function formatTime(ts: number): string {
   font-size: var(--hf-f-sm);
   line-height: 1.55;
   color: var(--text-primary, #e8e0d8);
-  background: rgba(0, 0, 0, 0.18);
+  background: var(--hf-overlay-black-6);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
 }
 
@@ -379,7 +379,7 @@ function formatTime(ts: number): string {
   gap: var(--hf-s-xxs);
   padding: var(--hf-s-sm) var(--hf-s-xs);
   border-radius: var(--hf-r-md);
-  background: rgba(0, 0, 0, 0.16);
+  background: var(--hf-overlay-black-5);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
 }
 
@@ -414,7 +414,7 @@ function formatTime(ts: number): string {
   font-size: var(--hf-f-xs);
   padding: var(--hf-s-xs) var(--hf-s-sm);
   border-radius: var(--hf-r-sm);
-  background: rgba(0, 0, 0, 0.12);
+  background: var(--hf-overlay-black-3);
 }
 
 .psp-checkin-type {
@@ -459,7 +459,7 @@ function formatTime(ts: number): string {
   padding: var(--hf-s-sm) var(--hf-s-md);
   font-size: var(--hf-f-sm);
   color: var(--text-primary, #e8e0d8);
-  background: rgba(0, 0, 0, 0.18);
+  background: var(--hf-overlay-black-6);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
 }
 
@@ -481,7 +481,7 @@ function formatTime(ts: number): string {
   padding: var(--hf-s-xs) var(--hf-s-sm);
   font-size: var(--hf-f-sm);
   color: var(--text-primary, #e8e0d8);
-  background: rgba(0, 0, 0, 0.18);
+  background: var(--hf-overlay-black-6);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
 }
 

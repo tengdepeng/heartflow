@@ -249,7 +249,7 @@ function onPick() {
   padding: var(--hf-s-xs) var(--hf-s-md);
   border: 1px solid rgba(122, 168, 178, 0.3);
   border-radius: var(--hf-r-pill);
-  background: rgba(0, 0, 0, 0.18);
+  background: var(--hf-overlay-black-6);
   color: #b9d8dc;
   font-size: var(--hf-f-xs);
   cursor: pointer;
@@ -269,7 +269,7 @@ function onPick() {
   padding: var(--hf-s-sm) 0;
   border-radius: var(--hf-r-md);
   border: 1px solid rgba(122, 168, 178, 0.4);
-  background: rgba(0, 0, 0, 0.2);
+  background: var(--hf-overlay-black-7);
   color: #dceef0;
   font-size: var(--hf-f-sm);
   cursor: pointer;
@@ -322,7 +322,7 @@ function onPick() {
   gap: var(--hf-s-sm);
   padding: var(--hf-s-sm) var(--hf-s-sm);
   border-radius: var(--hf-r-md);
-  background: rgba(0, 0, 0, 0.16);
+  background: var(--hf-overlay-black-5);
 }
 
 .db-archive-main { flex: 1; display: flex; flex-direction: column; gap: var(--hf-s-xxs); min-width: 0; }

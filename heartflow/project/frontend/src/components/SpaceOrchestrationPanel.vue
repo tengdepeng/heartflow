@@ -373,7 +373,7 @@ function formatTime(ts: string): string {
   font-size: var(--hf-f-xs);
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--hf-overlay-white-2);
   color: var(--text-dim, rgba(232, 224, 216, 0.48));
 }
 .sop-chip.st-active {
@@ -394,7 +394,7 @@ function formatTime(ts: string): string {
   padding: var(--hf-s-xs) var(--hf-s-sm);
   border: 1px solid rgba(120, 140, 120, 0.25);
   border-radius: var(--hf-r-sm);
-  background: rgba(0, 0, 0, 0.2);
+  background: var(--hf-overlay-black-7);
   color: var(--text, #e8ece4);
   font-size: var(--hf-f-xs);
   max-width: 200px;
@@ -487,7 +487,7 @@ function formatTime(ts: string): string {
   font-size: var(--hf-f-xs);
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--hf-overlay-white-3);
   color: var(--text-dim, rgba(232, 224, 216, 0.48));
 }
 .sop-dep-status.st-active {

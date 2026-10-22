@@ -716,7 +716,7 @@ onMounted(() => {
   padding: var(--hf-s-3xl) var(--hf-s-xl);
   text-align: center;
   border-radius: var(--hf-r-lg);
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--hf-overlay-white-1);
   border: 1px dashed rgba(240, 213, 176, 0.08);
 }
 
@@ -736,7 +736,7 @@ onMounted(() => {
 .bookshelf-section {
   padding: var(--hf-s-xl);
   border-radius: var(--hf-r-lg);
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--hf-overlay-white-1);
   border: 1px solid rgba(240, 213, 176, 0.06);
   backdrop-filter: blur(8px);
 }
@@ -775,7 +775,7 @@ onMounted(() => {
   width: 120px;
   padding: var(--hf-s-md) var(--hf-s-sm);
   border-radius: var(--hf-r-md);
-  background: rgba(0, 0, 0, 0.2);
+  background: var(--hf-overlay-black-7);
   border: 1px solid rgba(240, 213, 176, 0.06);
   cursor: pointer;
   transition: all var(--hf-motion-xl) var(--hf-ease-base);
@@ -799,7 +799,7 @@ onMounted(() => {
 }
 
 .book-item:hover {
-  background: rgba(0, 0, 0, 0.35);
+  background: var(--hf-overlay-black-10);
   border-color: rgba(240, 213, 176, 0.12);
   transform: translateY(-2px);
   box-shadow: 0 4px 16px rgba(240, 213, 176, 0.04);
@@ -831,7 +831,7 @@ onMounted(() => {
 .crystal-section {
   padding: var(--hf-s-xl);
   border-radius: var(--hf-r-lg);
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--hf-overlay-white-1);
   border: 1px solid rgba(240, 213, 176, 0.06);
   backdrop-filter: blur(8px);
 }
@@ -849,7 +849,7 @@ onMounted(() => {
   gap: var(--hf-s-xs);
   padding: var(--hf-s-lg) var(--hf-s-sm);
   border-radius: var(--hf-r-md);
-  background: rgba(0, 0, 0, 0.2);
+  background: var(--hf-overlay-black-7);
   border: 1px solid rgba(240, 213, 176, 0.04);
   transition: all var(--hf-motion-xl) var(--hf-ease-base);
   position: relative;
@@ -857,7 +857,7 @@ onMounted(() => {
 }
 
 .crystal-card:hover {
-  background: rgba(0, 0, 0, 0.3);
+  background: var(--hf-overlay-black-9);
   border-color: rgba(240, 213, 176, 0.08);
   transform: translateY(-2px);
 }
@@ -1098,7 +1098,7 @@ onMounted(() => {
 .navigation-panel {
   padding: var(--hf-s-xl);
   border-radius: var(--hf-r-lg);
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--hf-overlay-white-1);
   border: 1px solid rgba(240, 213, 176, 0.06);
 }
 
@@ -1116,7 +1116,7 @@ onMounted(() => {
   padding: var(--hf-s-lg) var(--hf-s-md);
   border-radius: var(--hf-r-lg);
   border: 1px solid rgba(240, 213, 176, 0.08);
-  background: rgba(0, 0, 0, 0.15);
+  background: var(--hf-overlay-black-4);
   color: var(--text-primary);
   cursor: pointer;
   transition: all var(--hf-motion-xl) var(--hf-ease-base);

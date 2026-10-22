@@ -68,7 +68,7 @@ const { tours, isCompleted, start, reset } = useGuideTour()
   padding: var(--hf-s-sm) var(--hf-s-md);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
   border-radius: var(--hf-r-md);
-  background: rgba(0, 0, 0, 0.12);
+  background: var(--hf-overlay-black-3);
 }
 .gtp-item.is-done { border-color: rgba(var(--accent-rgb), 0.28); background: rgba(var(--accent-rgb), 0.06); }
 

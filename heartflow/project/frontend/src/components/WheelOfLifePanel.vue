@@ -331,7 +331,7 @@ const ariaScores = computed(() => dims.value.map((d) => `${d.label} ${current.va
 }
 
 .wol-dim-input {
-  background: rgba(0, 0, 0, 0.2);
+  background: var(--hf-overlay-black-7);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
   border-radius: var(--hf-r-xs);
   padding: var(--hf-s-xs) var(--hf-s-xs);
@@ -360,7 +360,7 @@ const ariaScores = computed(() => dims.value.map((d) => `${d.label} ${current.va
 .wol-add input {
   flex: 1 1 auto;
   min-width: 0;
-  background: rgba(0, 0, 0, 0.2);
+  background: var(--hf-overlay-black-7);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
   border-radius: var(--hf-r-xs);
   padding: var(--hf-s-xs) var(--hf-s-sm);

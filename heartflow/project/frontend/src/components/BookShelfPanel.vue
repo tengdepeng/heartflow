@@ -479,7 +479,7 @@ void openGoalEditor
 .bsf-view-btn:hover { color: rgba(var(--text-primary-rgb), 0.75); }
 .bsf-view-btn.active { background: rgba(var(--accent-rgb), 0.12); color: var(--accent); }
 .bsf-sort-field { display: inline-flex; align-items: center; gap: var(--hf-s-xs); font-size: var(--hf-f-xs); color: var(--text-secondary); }
-.bsf-sort { background: rgba(0,0,0,0.25); border: 1px solid rgba(var(--accent-rgb), 0.15); border-radius: var(--hf-r-sm); padding: var(--hf-s-xs) var(--hf-s-sm); color: var(--text-high); font-size: var(--hf-f-xs); font-family: inherit; cursor: pointer; }
+.bsf-sort { background: var(--hf-overlay-black-8); border: 1px solid rgba(var(--accent-rgb), 0.15); border-radius: var(--hf-r-sm); padding: var(--hf-s-xs) var(--hf-s-sm); color: var(--text-high); font-size: var(--hf-f-xs); font-family: inherit; cursor: pointer; }
 .bsf-sort:focus { outline: none; border-color: rgba(var(--accent-rgb), 0.4); }
 .bsf-private-toggle { display: inline-flex; align-items: center; gap: var(--hf-s-xs); font-size: var(--hf-f-xs); color: var(--text-secondary); cursor: pointer; }
 .bsf-private-toggle input { accent-color: var(--accent); cursor: pointer; }
@@ -500,7 +500,7 @@ void openGoalEditor
 .bsf-goal-bar i { display: block; height: 100%; border-radius: var(--hf-r-hair); background: linear-gradient(90deg, #c49a5a, #8a9a7a); transition: width var(--hf-motion-xl); }
 .bsf-goal-edit { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--hf-s-sm); }
 .bsf-field { display: inline-flex; flex-direction: column; gap: var(--hf-s-xxs); font-size: var(--hf-f-xs); color: var(--text-secondary); }
-.bsf-num { width: 84px; padding: var(--hf-s-xs) var(--hf-s-sm); border-radius: var(--hf-r-sm); border: 1px solid rgba(var(--accent-rgb), 0.15); background: rgba(0,0,0,0.25); color: var(--text-high); font-size: var(--hf-f-xs); font-family: inherit; }
+.bsf-num { width: 84px; padding: var(--hf-s-xs) var(--hf-s-sm); border-radius: var(--hf-r-sm); border: 1px solid rgba(var(--accent-rgb), 0.15); background: var(--hf-overlay-black-8); color: var(--text-high); font-size: var(--hf-f-xs); font-family: inherit; }
 .bsf-num:focus { outline: none; border-color: rgba(var(--accent-rgb), 0.4); }
 
 /* 新增书籍 */
@@ -570,7 +570,7 @@ void openGoalEditor
 .bsf-star { border: none; background: transparent; cursor: pointer; font-size: var(--hf-f-base); line-height: 1; color: rgba(var(--accent-rgb), 0.25); padding: 0 var(--hf-s-xxs); transition: color var(--hf-motion-sm); }
 .bsf-star.on { color: var(--warning); }
 .bsf-select {
-  background: rgba(0,0,0,0.25);
+  background: var(--hf-overlay-black-8);
   border: 1px solid rgba(var(--accent-rgb), 0.15);
   border-radius: var(--hf-r-sm);
   padding: var(--hf-s-xs) var(--hf-s-sm);

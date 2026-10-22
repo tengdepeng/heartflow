@@ -132,7 +132,7 @@ function resetAll() {
 }
 
 .snapshot-card {
-  background: rgba(255, 255, 255, 0.7);
+  background: var(--hf-overlay-white-12);
   border-radius: var(--hf-r-md);
   padding: var(--hf-s-md);
   border: 1px solid rgba(0, 0, 0, 0.04);
@@ -144,7 +144,7 @@ function resetAll() {
   color: #4b5563;
   margin-bottom: var(--hf-s-md);
   padding-bottom: var(--hf-s-sm);
-  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  border-bottom: 1px solid var(--hf-overlay-black-1);
 }
 
 .checkin-actions {
@@ -167,7 +167,7 @@ function resetAll() {
   border-radius: var(--hf-r-badge);
   background: transparent;
   color: #9ca3af;
-  border: 1px solid rgba(0, 0, 0, 0.08);
+  border: 1px solid var(--hf-overlay-black-2);
   cursor: pointer;
   font-size: var(--hf-f-xs);
 }

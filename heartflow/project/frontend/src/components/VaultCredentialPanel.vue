@@ -307,18 +307,18 @@ function strengthTone(password: string): string {
 .vcp-insight { font-size: 0.8rem; color: var(--text-dim, rgba(232, 224, 216, 0.48)); }
 
 .vcp-empty { font-size: 0.82rem; color: var(--text-dim, rgba(232, 224, 216, 0.48)); padding: var(--hf-s-sm) 0; }
-.vcp-card { margin-top: var(--hf-s-md); padding: var(--hf-s-md); border-radius: var(--hf-r-md); background: rgba(255, 255, 255, 0.55); border: 1px solid rgba(var(--accent-rgb, 212, 165, 116), 0.12); }
+.vcp-card { margin-top: var(--hf-s-md); padding: var(--hf-s-md); border-radius: var(--hf-r-md); background: var(--hf-overlay-white-11); border: 1px solid rgba(var(--accent-rgb, 212, 165, 116), 0.12); }
 .vcp-card-head { display: flex; align-items: center; justify-content: space-between; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-sm); }
 .vcp-card-title { font-weight: var(--hf-fw-bold); color: var(--text, #2b2b35); }
 .vcp-card-count { font-size: 0.74rem; color: var(--text-dim, rgba(232, 224, 216, 0.48)); }
 
 .vcp-add { display: flex; gap: var(--hf-s-sm); flex-wrap: wrap; }
-.vcp-input, .vcp-select { padding: var(--hf-s-sm) var(--hf-s-sm); border-radius: var(--hf-r-sm); border: 1px solid rgba(var(--accent-rgb, 212, 165, 116), 0.25); background: #fff; font-size: 0.82rem; color: var(--text, #2b2b35); }
+.vcp-input, .vcp-select { padding: var(--hf-s-sm) var(--hf-s-sm); border-radius: var(--hf-r-sm); border: 1px solid rgba(var(--accent-rgb, 212, 165, 116), 0.25); background: var(--hf-white); font-size: 0.82rem; color: var(--text, #2b2b35); }
 .vcp-input { flex: 1; min-width: 110px; }
 .vcp-input--wide { min-width: 180px; }
 .vcp-input--grow { flex: 1 1 auto; max-width: 260px; }
 .vcp-select { min-width: 120px; }
-.vcp-btn { padding: var(--hf-s-sm) var(--hf-s-md); border: none; border-radius: var(--hf-r-sm); background: var(--accent, #d4a574); color: #fff; font-size: 0.82rem; cursor: pointer; }
+.vcp-btn { padding: var(--hf-s-sm) var(--hf-s-md); border: none; border-radius: var(--hf-r-sm); background: var(--accent, #d4a574); color: var(--hf-white); font-size: 0.82rem; cursor: pointer; }
 .vcp-mini { padding: var(--hf-s-xs) var(--hf-s-sm); border-radius: var(--hf-r-xs); border: 1px solid rgba(var(--accent-rgb, 212, 165, 116),0.25); background: transparent; font-size: 0.76rem; color: var(--accent, #d4a574); cursor: pointer; }
 
 .vcp-group { margin-top: var(--hf-s-sm); }

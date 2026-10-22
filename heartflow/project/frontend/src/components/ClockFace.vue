@@ -94,7 +94,7 @@ const handAngle = computed(() => frac.value * 360)
 /* 环形进度 */
 .cf--ring { width: min(76vmin, 360px); aspect-ratio: 1; }
 .cf-ring-svg { width: 100%; height: 100%; }
-.cf-ring-track { stroke: rgba(255, 255, 255, 0.12); }
+.cf-ring-track { stroke: var(--hf-overlay-white-8); }
 .cf-ring-fill { stroke: rgba(226, 236, 252, 0.85); filter: drop-shadow(0 0 8px rgba(180, 205, 245, 0.5)); }
 .cf-ring-time {
   position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
@@ -105,7 +105,7 @@ const handAngle = computed(() => frac.value * 360)
 /* 指针模拟钟 */
 .cf--analog { width: min(76vmin, 360px); aspect-ratio: 1; }
 .cf-analog-svg { width: 100%; height: 100%; }
-.cf-dial { stroke: rgba(255, 255, 255, 0.14); }
+.cf-dial { stroke: var(--hf-overlay-white-9); }
 .cf-dial-arc { stroke: rgba(226, 236, 252, 0.8); filter: drop-shadow(0 0 8px rgba(180, 205, 245, 0.45)); }
 .cf-ticks line { stroke: rgba(255, 255, 255, 0.3); stroke-width: 2; }
 .cf-hand { stroke: #f2f6fd; stroke-width: 4; stroke-linecap: round; filter: drop-shadow(0 0 6px rgba(200, 220, 250, 0.6)); }

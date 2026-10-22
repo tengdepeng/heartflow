@@ -289,8 +289,8 @@ function clearErrors(): void {
 
 <style scoped>
 .dscp {
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--hf-overlay-white-2);
+  border: 1px solid var(--hf-overlay-white-6);
   border-radius: var(--hf-r-lg);
   padding: var(--hf-s-lg) var(--hf-s-xl);
   margin-top: var(--hf-s-lg);
@@ -320,7 +320,7 @@ function clearErrors(): void {
   padding: var(--hf-s-sm) var(--hf-s-md);
   margin-bottom: var(--hf-s-md);
   border-radius: var(--hf-r-md);
-  background: rgba(0, 0, 0, 0.18);
+  background: var(--hf-overlay-black-6);
   font-size: var(--hf-f-xs);
   opacity: 0.8;
 }
@@ -385,7 +385,7 @@ function clearErrors(): void {
 
 .dscp-badge--idle,
 .dscp-badge--disconnected {
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--hf-overlay-white-6);
   opacity: 0.75;
 }
 
@@ -416,7 +416,7 @@ function clearErrors(): void {
   font-size: var(--hf-f-xs);
   padding: var(--hf-s-xxs) var(--hf-s-xs);
   border-radius: var(--hf-r-xs);
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--hf-overlay-white-4);
   white-space: nowrap;
 }
 
@@ -456,7 +456,7 @@ function clearErrors(): void {
   gap: var(--hf-s-sm);
   padding: var(--hf-s-md);
   border-radius: var(--hf-r-md);
-  background: rgba(0, 0, 0, 0.18);
+  background: var(--hf-overlay-black-6);
 }
 
 .dscp-form-label {
@@ -480,8 +480,8 @@ function clearErrors(): void {
   min-width: 0;
   padding: var(--hf-s-xs) var(--hf-s-sm);
   border-radius: var(--hf-r-sm);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--hf-overlay-white-8);
+  background: var(--hf-overlay-white-3);
   color: inherit;
   font-size: var(--hf-f-xs);
 }
@@ -499,8 +499,8 @@ function clearErrors(): void {
   width: 80px;
   padding: var(--hf-s-xs) var(--hf-s-xs);
   border-radius: var(--hf-r-xs);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--hf-overlay-white-8);
+  background: var(--hf-overlay-white-3);
   color: inherit;
   font-size: var(--hf-f-xs);
 }
@@ -522,8 +522,8 @@ function clearErrors(): void {
 .dscp-btn {
   padding: var(--hf-s-xs) var(--hf-s-md);
   border-radius: var(--hf-r-sm);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--hf-overlay-white-9);
+  background: var(--hf-overlay-white-4);
   color: inherit;
   font-size: var(--hf-f-xs);
   cursor: pointer;
@@ -531,7 +531,7 @@ function clearErrors(): void {
 }
 
 .dscp-btn:hover:not(:disabled) {
-  background: rgba(255, 255, 255, 0.12);
+  background: var(--hf-overlay-white-8);
 }
 
 .dscp-btn:disabled {
@@ -563,7 +563,7 @@ function clearErrors(): void {
 .dscp-block {
   padding: var(--hf-s-md);
   border-radius: var(--hf-r-md);
-  background: rgba(0, 0, 0, 0.18);
+  background: var(--hf-overlay-black-6);
   display: flex;
   flex-direction: column;
   gap: var(--hf-s-sm);

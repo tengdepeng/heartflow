@@ -142,7 +142,7 @@ function trendLabel(t: string): string {
   gap: var(--hf-s-xxs);
   padding: var(--hf-s-sm) var(--hf-s-xs);
   border-radius: var(--hf-r-sm);
-  background: rgba(0, 0, 0, 0.18);
+  background: var(--hf-overlay-black-6);
 }
 .prp-comp-label { font-size: var(--hf-f-micro); color: rgba(232, 192, 96, 0.45); }
 .prp-comp-val { font-size: var(--hf-f-base); font-weight: var(--hf-fw-semibold); }
@@ -175,7 +175,7 @@ function trendLabel(t: string): string {
   flex-wrap: wrap;
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-sm);
-  background: rgba(0, 0, 0, 0.18);
+  background: var(--hf-overlay-black-6);
   margin-bottom: var(--hf-s-md);
   font-size: var(--hf-f-xs);
   color: rgba(232, 192, 96, 0.5);

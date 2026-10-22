@@ -903,7 +903,7 @@ watch(() => [hall.books.value.length, hall.sessions.value.length], emitReadingSi
 
 .text-btn:hover {
   color: rgba(var(--text-primary-rgb), 0.6);
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--hf-overlay-white-2);
 }
 
 .rh-upload-label {

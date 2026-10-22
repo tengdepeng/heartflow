@@ -320,7 +320,7 @@ function toggle() {
 .nav-grip:hover {
   opacity: 0.95;
   color: var(--accent);
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--hf-overlay-white-3);
 }
 .nav-grip:active {
   cursor: grabbing;
@@ -428,7 +428,7 @@ function toggle() {
   margin-left: auto;
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--hf-overlay-white-4);
   font-size: var(--hf-f-micro);
   color: rgba(255, 255, 255, 0.5);
   letter-spacing: 0.5px;
@@ -443,7 +443,7 @@ function toggle() {
 }
 
 .pill-silent {
-  border-color: rgba(255, 255, 255, 0.06);
+  border-color: var(--hf-overlay-white-4);
   color: rgba(255, 255, 255, 0.38);
 }
 
@@ -513,7 +513,7 @@ function toggle() {
   color: var(--text-secondary);
   padding: var(--hf-s-xxs) var(--hf-s-xs);
   border-radius: var(--hf-r-pill);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--hf-overlay-white-4);
   flex-shrink: 0;
 }
 

@@ -89,8 +89,8 @@ onMounted(() => {
 .zim-bar { display: flex; gap: var(--hf-s-sm); flex-wrap: wrap; align-items: center; }
 .zim-chip {
   display: inline-flex; align-items: center; gap: var(--hf-s-xs); padding: var(--hf-s-xs) var(--hf-s-sm);
-  border: 1px solid rgba(255, 255, 255, 0.14); border-radius: var(--hf-r-pill);
-  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--hf-overlay-white-9); border-radius: var(--hf-r-pill);
+  background: var(--hf-overlay-white-2);
 }
 .zim-chip-btn { border: none; background: transparent; color: inherit; cursor: pointer; font-size: var(--hf-f-sm); }
 .zim-branch { font-weight: var(--hf-fw-bold); font-size: var(--hf-f-base); }
@@ -101,5 +101,5 @@ onMounted(() => {
 .zim-w { border: none; background: transparent; cursor: pointer; font-size: var(--hf-f-base); opacity: 0.6; }
 .zim-w.active { opacity: 1; transform: scale(1.15); }
 .zim-refresh { margin-top: var(--hf-s-sm); padding: var(--hf-s-xs) var(--hf-s-md); border-radius: var(--hf-r-sm); border: 1px dashed rgba(255,255,255,0.18); background: transparent; color: inherit; cursor: pointer; font-size: var(--hf-f-xs); }
-.zim-refresh:hover { background: rgba(255,255,255,0.06); }
+.zim-refresh:hover { background: var(--hf-overlay-white-4); }
 </style>

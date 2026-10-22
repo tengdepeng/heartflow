@@ -258,7 +258,7 @@ function threadTypeLabel(type: AnchorThread['type']): string {
 .atl-item {
   display: flex; align-items: center; gap: var(--hf-s-sm); padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-md); background: rgba(255, 255, 255, 0.025);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--hf-overlay-white-3);
 }
 .atl-thread-dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
 .atl-item-main { flex: 1; min-width: 0; }
@@ -269,7 +269,7 @@ function threadTypeLabel(type: AnchorThread['type']): string {
 .atl-item-meta { font-size: var(--hf-f-micro); color: rgba(var(--accent-rgb), 0.4); margin-top: var(--hf-s-xxs); }
 .atl-item-strength { display: flex; align-items: center; gap: var(--hf-s-sm); width: 110px; flex: none; }
 .atl-strength-bar {
-  flex: 1; height: 5px; border-radius: var(--hf-r-hair); background: rgba(255, 255, 255, 0.08); overflow: hidden;
+  flex: 1; height: 5px; border-radius: var(--hf-r-hair); background: var(--hf-overlay-white-6); overflow: hidden;
 }
 .atl-strength-bar span { display: block; height: 100%; border-radius: var(--hf-r-hair); }
 .atl-strength-num { font-size: var(--hf-f-micro); color: rgba(var(--accent-rgb), 0.55); width: 32px; text-align: right; }

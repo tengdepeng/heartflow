@@ -605,8 +605,8 @@ onUnmounted(() => {
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
 }
 .guard-input {
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: var(--hf-overlay-white-4);
+  border: 1px solid var(--hf-overlay-white-8);
   border-radius: var(--hf-r-md);
   padding: var(--hf-s-sm) var(--hf-s-sm);
   color: inherit;
@@ -615,7 +615,7 @@ onUnmounted(() => {
 .cd-active {
   margin-top: var(--hf-s-md);
   padding: var(--hf-s-md);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--hf-overlay-white-7);
   border-radius: var(--hf-r-md);
   background: var(--bg-surface);
 }
@@ -647,7 +647,7 @@ onUnmounted(() => {
   margin-top: var(--hf-s-md);
   height: 6px;
   border-radius: var(--hf-r-hair);
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--hf-overlay-white-6);
   overflow: hidden;
 }
 .cd-progress-bar {

@@ -389,7 +389,7 @@ function uninstall(id: string) {
 
 .pl-plugin-card:hover {
   border-color: rgba(var(--accent-rgb), 0.25);
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--hf-overlay-white-3);
 }
 
 .pl-plugin-card.disabled {
@@ -409,7 +409,7 @@ function uninstall(id: string) {
   align-items: center;
   justify-content: center;
   border-radius: var(--hf-r-sm);
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--hf-overlay-white-2);
   border: 1px solid rgba(var(--accent-rgb), 0.06);
   position: relative;
   z-index: var(--hf-z-raised);

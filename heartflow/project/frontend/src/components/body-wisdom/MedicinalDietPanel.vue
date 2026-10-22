@@ -233,7 +233,7 @@ function toggleExpand(id: string) {
   padding: var(--hf-s-xs) var(--hf-s-sm);
   border: 1px solid rgba(120, 140, 120, 0.25);
   border-radius: var(--hf-r-sm);
-  background: rgba(0, 0, 0, 0.2);
+  background: var(--hf-overlay-black-7);
   color: var(--text, #e8ece4);
   font-size: var(--hf-f-xs);
 }
@@ -241,7 +241,7 @@ function toggleExpand(id: string) {
   padding: var(--hf-s-xs) var(--hf-s-sm);
   border: 1px solid rgba(120, 140, 120, 0.25);
   border-radius: var(--hf-r-sm);
-  background: rgba(0, 0, 0, 0.2);
+  background: var(--hf-overlay-black-7);
   color: var(--text, #e8ece4);
   font-size: var(--hf-f-xs);
 }
@@ -329,7 +329,7 @@ function toggleExpand(id: string) {
   gap: var(--hf-s-xs);
   padding: var(--hf-s-xs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--hf-overlay-white-2);
   font-size: var(--hf-f-xs);
 }
 .mdp-stat-icon {

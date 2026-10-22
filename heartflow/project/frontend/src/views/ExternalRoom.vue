@@ -112,8 +112,8 @@ const { entranceRef, entranceClass } = useViewEntrance()
   padding: var(--hf-s-xs) var(--hf-s-lg);
   border-radius: var(--hf-r-pill);
   font-size: var(--hf-f-xs);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--hf-overlay-white-7);
+  background: var(--hf-overlay-white-2);
 }
 .gate-dot {
   width: 7px;
@@ -144,8 +144,8 @@ const { entranceRef, entranceClass } = useViewEntrance()
   font-size: var(--hf-f-sm);
   cursor: pointer;
   color: var(--text-primary, #e8e0d8);
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--hf-overlay-white-2);
+  border: 1px solid var(--hf-overlay-white-6);
   transition: border-color var(--hf-motion-md) var(--hf-ease-base), background var(--hf-motion-md) var(--hf-ease-base);
 }
 .tab:hover {
@@ -168,7 +168,7 @@ const { entranceRef, entranceClass } = useViewEntrance()
 .panel {
   padding: var(--hf-s-xl);
   border-radius: var(--hf-r-lg);
-  background: rgba(255, 255, 255, 0.02);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: var(--hf-overlay-white-1);
+  border: 1px solid var(--hf-overlay-white-4);
 }
 </style>

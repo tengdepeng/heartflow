@@ -251,7 +251,7 @@ function onRemove(id: string): void {
 
 .ttt-field input,
 .ttt-field textarea {
-  background: rgba(0, 0, 0, 0.2);
+  background: var(--hf-overlay-black-7);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
   border-radius: var(--hf-r-xs);
   padding: var(--hf-s-xs) var(--hf-s-sm);

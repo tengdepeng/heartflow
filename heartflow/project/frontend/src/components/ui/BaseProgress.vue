@@ -123,7 +123,7 @@ const ringDashOffset = computed(() =>
   flex: 1;
   height: 8px;
   border-radius: var(--hf-r-pill);
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--hf-overlay-white-4);
   border: 1px solid var(--border-light);
   overflow: hidden;
   position: relative;
@@ -164,7 +164,7 @@ const ringDashOffset = computed(() =>
 }
 .hf-ring__bg {
   fill: none;
-  stroke: rgba(255, 255, 255, 0.07);
+  stroke: var(--hf-overlay-white-5);
 }
 .hf-ring__fill {
   fill: none;

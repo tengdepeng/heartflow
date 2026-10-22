@@ -253,8 +253,8 @@ const recentRecords = computed(() =>
   margin-bottom: var(--hf-s-2xl);
   padding: var(--hf-s-lg);
   border-radius: var(--hf-r-lg);
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--hf-overlay-white-2);
+  border: 1px solid var(--hf-overlay-white-6);
 }
 .rp-head {
   display: flex;
@@ -276,7 +276,7 @@ const recentRecords = computed(() =>
   padding: var(--hf-s-md) var(--hf-s-md);
   border-radius: var(--hf-r-md);
   background: var(--bg-surface);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--hf-overlay-white-4);
   margin-bottom: var(--hf-s-md);
 }
 .rp-form-row {
@@ -289,8 +289,8 @@ const recentRecords = computed(() =>
 .rp-input {
   padding: var(--hf-s-xs) var(--hf-s-sm);
   border-radius: var(--hf-r-sm);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--hf-overlay-white-8);
+  background: var(--hf-overlay-white-3);
   color: inherit;
   font-size: var(--hf-f-xs);
   font-family: inherit;
@@ -325,7 +325,7 @@ const recentRecords = computed(() =>
   padding: var(--hf-s-md) var(--hf-s-md);
   border-radius: var(--hf-r-md);
   background: var(--bg-surface);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--hf-overlay-white-4);
   margin-bottom: var(--hf-s-md);
   flex-wrap: wrap;
 }
@@ -338,7 +338,7 @@ const recentRecords = computed(() =>
 .rp-ring-svg { width: 100%; height: 100%; transform: rotate(-90deg); }
 .rp-ring-track {
   fill: none;
-  stroke: rgba(255, 255, 255, 0.1);
+  stroke: var(--hf-overlay-white-7);
   stroke-width: 7;
 }
 .rp-ring-fill {
@@ -385,7 +385,7 @@ const recentRecords = computed(() =>
   padding: var(--hf-s-md) var(--hf-s-md);
   border-radius: var(--hf-r-md);
   background: var(--bg-surface);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--hf-overlay-white-4);
   margin-bottom: var(--hf-s-md);
 }
 .rp-comp {
@@ -399,7 +399,7 @@ const recentRecords = computed(() =>
 .rp-comp-bar-wrap {
   height: 6px;
   border-radius: var(--hf-r-hair);
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--hf-overlay-white-6);
   overflow: hidden;
 }
 .rp-comp-bar {
@@ -423,7 +423,7 @@ const recentRecords = computed(() =>
   padding: var(--hf-s-md) var(--hf-s-md);
   border-radius: var(--hf-r-md);
   background: var(--bg-surface);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--hf-overlay-white-4);
   margin-bottom: var(--hf-s-md);
 }
 .rp-bars {
@@ -451,7 +451,7 @@ const recentRecords = computed(() =>
   max-width: 18px;
   height: 2px;
   border-radius: var(--hf-r-hair);
-  background: rgba(255, 255, 255, 0.14);
+  background: var(--hf-overlay-white-9);
 }
 
 /* 近期打卡 */
@@ -461,7 +461,7 @@ const recentRecords = computed(() =>
   gap: var(--hf-s-sm);
   padding: var(--hf-s-xs) 0;
   font-size: var(--hf-f-xs);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid var(--hf-overlay-white-4);
 }
 .rp-record:last-of-type { border-bottom: none; }
 .rp-record-date { min-width: 84px; opacity: 0.75; }

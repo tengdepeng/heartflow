@@ -278,8 +278,8 @@ function clear() {
   gap: var(--hf-s-sm);
   padding: var(--hf-s-md) var(--hf-s-lg);
   border-radius: var(--hf-r-lg);
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--hf-overlay-white-2);
+  border: 1px solid var(--hf-overlay-white-6);
   backdrop-filter: blur(6px);
 }
 
@@ -315,8 +315,8 @@ function clear() {
   min-width: 0;
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-md);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid var(--hf-overlay-white-8);
+  background: var(--hf-overlay-black-8);
   color: #e8e6f0;
   font-size: var(--hf-f-base);
   outline: none;
@@ -337,9 +337,9 @@ function clear() {
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid var(--hf-overlay-white-8);
   border-radius: var(--hf-r-md);
-  background: rgba(0, 0, 0, 0.25);
+  background: var(--hf-overlay-black-8);
   color: rgba(232, 230, 240, 0.7);
   font-size: var(--hf-f-base);
   cursor: pointer;
@@ -348,7 +348,7 @@ function clear() {
 
 .nl-create__mic:hover {
   border-color: rgba(140, 170, 255, 0.6);
-  color: #fff;
+  color: var(--hf-white);
 }
 
 .nl-create__mic.on {
@@ -372,7 +372,7 @@ function clear() {
   border: none;
   border-radius: var(--hf-r-md);
   background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
-  color: #fff;
+  color: var(--hf-white);
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-semibold);
   cursor: pointer;
@@ -396,8 +396,8 @@ function clear() {
   font-size: var(--hf-f-xs);
   padding: var(--hf-s-xs) var(--hf-s-sm);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--hf-overlay-white-2);
+  border: 1px solid var(--hf-overlay-white-6);
   color: rgba(232, 230, 240, 0.7);
 }
 
@@ -432,8 +432,8 @@ function clear() {
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
   color: rgba(232, 230, 240, 0.8);
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--hf-overlay-white-4);
+  border: 1px solid var(--hf-overlay-white-7);
   white-space: nowrap;
 }
 
@@ -476,7 +476,7 @@ function clear() {
   
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-sm);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid var(--hf-overlay-white-8);
   background: transparent;
   color: rgba(232, 230, 240, 0.6);
   font-size: var(--hf-f-xs);
@@ -488,12 +488,12 @@ function clear() {
 }
 
 .nl-create__override-btn:hover {
-  color: #fff;
+  color: var(--hf-white);
   border-color: rgba(140, 170, 255, 0.5);
 }
 
 .nl-create__override-btn.on {
-  color: #fff;
+  color: var(--hf-white);
   background: rgba(140, 170, 255, 0.18);
   border-color: rgba(140, 170, 255, 0.6);
 }
@@ -507,7 +507,7 @@ function clear() {
   font-size: var(--hf-f-sm);
   padding: var(--hf-s-sm) var(--hf-s-sm);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--hf-overlay-white-3);
 }
 
 .nl-create__feedback--habit,

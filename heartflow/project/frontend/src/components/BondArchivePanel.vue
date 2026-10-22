@@ -216,7 +216,7 @@ const healthRing = computed(() =>
 .bap-health-metrics { flex: 1; display: flex; flex-direction: column; gap: var(--hf-s-sm); }
 .bap-hm-row { display: flex; align-items: center; gap: var(--hf-s-sm); font-size: var(--hf-f-xs); }
 .bap-hm-label { width: 36px; color: #b7c0a8; }
-.bap-hm-track { flex: 1; height: 6px; border-radius: var(--hf-r-hair); background: rgba(255,255,255,0.05); overflow: hidden; }
+.bap-hm-track { flex: 1; height: 6px; border-radius: var(--hf-r-hair); background: var(--hf-overlay-white-3); overflow: hidden; }
 .bap-hm-fill { height: 100%; border-radius: var(--hf-r-hair); transition: width var(--hf-motion-2xl); }
 .bap-hm-val { width: 30px; text-align: right; color: #b7c0a8; font-variant-numeric: tabular-nums; }
 
@@ -224,7 +224,7 @@ const healthRing = computed(() =>
 .bap-types-t, .bap-rhythm-t, .bap-insights-t { font-size: var(--hf-f-xs); color: #e8c060; }
 .bap-type-row { display: flex; align-items: center; gap: var(--hf-s-sm); font-size: var(--hf-f-xs); }
 .bap-type-label { width: 44px; color: #d9decf; }
-.bap-type-track { flex: 1; height: 6px; border-radius: var(--hf-r-hair); background: rgba(255,255,255,0.05); overflow: hidden; }
+.bap-type-track { flex: 1; height: 6px; border-radius: var(--hf-r-hair); background: var(--hf-overlay-white-3); overflow: hidden; }
 .bap-type-fill { height: 100%; border-radius: var(--hf-r-hair); transition: width var(--hf-motion-2xl); }
 .bap-type-val { width: 74px; text-align: right; color: #b7c0a8; font-variant-numeric: tabular-nums; white-space: nowrap; }
 
@@ -248,7 +248,7 @@ const healthRing = computed(() =>
 .bap-decay-name { color: #d9decf; font-weight: var(--hf-fw-semibold); flex-shrink: 0; }
 .bap-decay-reason { flex: 1; min-width: 0; color: #b7c0a8; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .bap-decay-level { flex-shrink: 0; font-size: var(--hf-f-xs); }
-.bap-decay-trend { font-size: var(--hf-f-xs); color: #8a9a7a; padding-top: var(--hf-s-xs); border-top: 1px solid rgba(255,255,255,0.05); }
+.bap-decay-trend { font-size: var(--hf-f-xs); color: #8a9a7a; padding-top: var(--hf-s-xs); border-top: 1px solid var(--hf-overlay-white-3); }
 
 @media (max-width: 720px) {
   .bap-stats { grid-template-columns: repeat(3, 1fr); }

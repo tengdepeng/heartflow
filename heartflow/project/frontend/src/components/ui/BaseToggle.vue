@@ -69,7 +69,7 @@ function toggle() {
   width: 44px;
   height: 24px;
   border-radius: var(--hf-r-pill);
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--hf-overlay-white-4);
   border: 1px solid var(--border-color);
   transition:
     background-color calc(calc(var(--hf-motion-lg) - 30ms) / var(--hf-animate-speed, 1)) var(--hf-ease-base),

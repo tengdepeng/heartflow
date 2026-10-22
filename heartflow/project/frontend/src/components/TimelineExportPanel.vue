@@ -217,7 +217,7 @@ function clearHistory(): void {
 .tep-empty { padding: var(--hf-s-2xl); text-align: center; color: #8a9a8a; font-size: var(--hf-f-sm); background: #f7faf7; border: 1px dashed #dce6dc; border-radius: var(--hf-r-md); }
 .tep-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: var(--hf-s-md); }
 .tep-card {
-  background: #fff;
+  background: var(--hf-white);
   border: 1px solid #e5ece5;
   border-radius: var(--hf-r-md);
   padding: var(--hf-s-md);
@@ -237,7 +237,7 @@ function clearHistory(): void {
   border: 1px solid #dce6dc; border-radius: var(--hf-r-sm); padding: var(--hf-s-xs) var(--hf-s-sm);
 }
 .tep-btn {
-  font-size: var(--hf-f-xs); color: #fff; background: #7c8c6c; border: none; border-radius: var(--hf-r-sm);
+  font-size: var(--hf-f-xs); color: var(--hf-white); background: #7c8c6c; border: none; border-radius: var(--hf-r-sm);
   padding: var(--hf-s-xs) var(--hf-s-md); cursor: pointer; transition: background var(--hf-motion-md);
 }
 .tep-btn:hover { background: #6b7b5b; }
@@ -256,7 +256,7 @@ function clearHistory(): void {
   font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
 }
 .tep-mini {
-  font-size: var(--hf-f-xs); color: #6b7b5b; background: #fff; border: 1px solid #dce6dc;
+  font-size: var(--hf-f-xs); color: #6b7b5b; background: var(--hf-white); border: 1px solid #dce6dc;
   border-radius: var(--hf-r-sm); padding: var(--hf-s-xs) var(--hf-s-sm); cursor: pointer;
 }
 .tep-mini:hover { background: #f2f6f2; }

@@ -134,7 +134,7 @@ function doReload() {
 
 .toggle { position: relative; display: inline-block; width: 40px; height: 22px; flex-shrink: 0; }
 .toggle input { opacity: 0; width: 0; height: 0; }
-.toggle-slider { position: absolute; inset: 0; background: rgba(255, 255, 255, 0.08); border-radius: var(--hf-r-md); transition: var(--hf-motion-xl); cursor: pointer; }
+.toggle-slider { position: absolute; inset: 0; background: var(--hf-overlay-white-6); border-radius: var(--hf-r-md); transition: var(--hf-motion-xl); cursor: pointer; }
 .toggle input:checked + .toggle-slider { background: var(--accent, #d4a574); }
 .toggle-slider::before {
   content: '';
@@ -143,7 +143,7 @@ function doReload() {
   height: 16px;
   left: 3px;
   bottom: 3px;
-  background: #fff;
+  background: var(--hf-white);
   border-radius: 50%;
   transition: var(--hf-motion-xl);
 }

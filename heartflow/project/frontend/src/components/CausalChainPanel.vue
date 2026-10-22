@@ -213,5 +213,5 @@ function emLabel(em: string) {
 .ccp-event-label { display: block; font-size: var(--hf-f-xs); color: #ecd6b5; margin-bottom: var(--hf-s-xxs); }
 .ccp-event-desc { margin: 0 0 var(--hf-s-xs); font-size: var(--hf-f-xs); line-height: 1.6; color: rgba(232, 221, 208, 0.55); }
 .ccp-event-emotions { display: flex; gap: var(--hf-s-xs); flex-wrap: wrap; }
-.ccp-emotion { font-size: var(--hf-f-micro); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-md); background: rgba(255,255,255,0.05); color: rgba(232, 221, 208, 0.5); }
+.ccp-emotion { font-size: var(--hf-f-micro); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-md); background: var(--hf-overlay-white-3); color: rgba(232, 221, 208, 0.5); }
 </style>

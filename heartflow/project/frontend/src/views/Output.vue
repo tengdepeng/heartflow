@@ -740,7 +740,7 @@ function truncateContent(text: string, maxLen: number): string {
   font-size: 0.75rem;
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-xs);
-  color: #fff;
+  color: var(--hf-white);
   flex-shrink: 0;
 }
 

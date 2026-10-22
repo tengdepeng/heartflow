@@ -236,8 +236,8 @@ function onSelectType(t: MeditationType) {
 .mt-card {
   border-radius: var(--hf-r-md);
   padding: var(--hf-s-lg);
-  background: rgba(255, 255, 255, 0.02);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: var(--hf-overlay-white-1);
+  border: 1px solid var(--hf-overlay-white-4);
 }
 
 /* ============================================================
@@ -255,7 +255,7 @@ function onSelectType(t: MeditationType) {
   gap: var(--hf-s-xs);
   padding: var(--hf-s-xs) var(--hf-s-sm);
   border-radius: var(--hf-r-lg);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--hf-overlay-white-6);
   background: var(--bg-surface);
   color: rgba(255, 255, 255, 0.65);
   font-size: var(--hf-f-xs);
@@ -289,14 +289,14 @@ function onSelectType(t: MeditationType) {
 }
 .mt-duration-label {
   font-size: var(--hf-f-xs);
-  color: rgba(255, 255, 255, 0.4);
+  color: var(--hf-overlay-white-10);
 }
 .mt-dur-btn {
   padding: var(--hf-s-xs) var(--hf-s-sm);
   border-radius: var(--hf-r-md);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  background: rgba(255, 255, 255, 0.04);
-  color: rgba(255, 255, 255, 0.7);
+  border: 1px solid var(--hf-overlay-white-7);
+  background: var(--hf-overlay-white-2);
+  color: var(--hf-overlay-white-12);
   font-size: var(--hf-f-xs);
   cursor: pointer;
   transition: all var(--hf-motion-md);
@@ -367,7 +367,7 @@ function onSelectType(t: MeditationType) {
 }
 .mt-state-label {
   font-size: var(--hf-f-micro);
-  color: rgba(255, 255, 255, 0.4);
+  color: var(--hf-overlay-white-10);
   letter-spacing: 0.1em;
 }
 
@@ -398,17 +398,17 @@ function onSelectType(t: MeditationType) {
   transform: translateY(-1px);
 }
 .mt-btn-ghost {
-  background: rgba(255, 255, 255, 0.04);
-  border-color: rgba(255, 255, 255, 0.08);
+  background: var(--hf-overlay-white-2);
+  border-color: var(--hf-overlay-white-6);
   color: rgba(255, 255, 255, 0.65);
 }
 .mt-btn-ghost:hover {
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--hf-overlay-white-6);
 }
 .mt-btn-skip {
-  background: rgba(255, 255, 255, 0.02);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  color: rgba(255, 255, 255, 0.4);
+  background: var(--hf-overlay-white-1);
+  border: 1px solid var(--hf-overlay-white-4);
+  color: var(--hf-overlay-white-10);
   font-size: var(--hf-f-xs);
   padding: var(--hf-s-xs) var(--hf-s-md);
 }
@@ -427,7 +427,7 @@ function onSelectType(t: MeditationType) {
   padding: var(--hf-s-xs) var(--hf-s-md);
   background: var(--bg-surface);
   border-radius: var(--hf-r-sm);
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  border: 1px solid var(--hf-overlay-white-5);
   font-size: 0.78rem;
 }
 .mt-hr-icon {
@@ -479,12 +479,12 @@ function onSelectType(t: MeditationType) {
    ============================================================ */
 .mt-audio-settings {
   margin-top: var(--hf-s-lg);
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  border-top: 1px solid var(--hf-overlay-white-4);
   padding-top: var(--hf-s-sm);
 }
 .mt-audio-toggle {
   font-size: var(--hf-f-xs);
-  color: rgba(255, 255, 255, 0.4);
+  color: var(--hf-overlay-white-10);
   cursor: pointer;
   user-select: none;
 }
@@ -520,9 +520,9 @@ function onSelectType(t: MeditationType) {
 .mt-interval-btn {
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-sm);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--hf-overlay-white-6);
   background: var(--bg-surface);
-  color: rgba(255, 255, 255, 0.55);
+  color: var(--hf-overlay-white-11);
   font-size: var(--hf-f-micro);
   cursor: pointer;
 }

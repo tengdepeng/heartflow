@@ -91,7 +91,7 @@ function barHeight(count: number): string {
 .srs-panel {
   margin-top: var(--hf-s-lg);
   padding-top: var(--hf-s-md);
-  border-top: 1px dashed rgba(255, 255, 255, 0.12);
+  border-top: 1px dashed var(--hf-overlay-white-8);
 }
 .srs-hint {
   margin: var(--hf-s-xs) 0 var(--hf-s-md);
@@ -108,8 +108,8 @@ function barHeight(count: number): string {
 .srs-stat {
   flex: 1;
   min-width: 64px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--hf-overlay-white-2);
+  border: 1px solid var(--hf-overlay-white-6);
   border-radius: var(--hf-r-md);
   padding: var(--hf-s-sm);
   text-align: center;
@@ -166,8 +166,8 @@ function barHeight(count: number): string {
   margin-bottom: var(--hf-s-lg);
 }
 .srs-item {
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--hf-overlay-white-2);
+  border: 1px solid var(--hf-overlay-white-6);
   border-radius: var(--hf-r-md);
   padding: var(--hf-s-md) var(--hf-s-md);
   display: flex;
@@ -209,7 +209,7 @@ function barHeight(count: number): string {
   border: none;
   font-size: var(--hf-f-xs);
   cursor: pointer;
-  color: #fff;
+  color: var(--hf-white);
 }
 .srs-grade-btn.g-know { background: rgba(90, 184, 160, 0.28); }
 .srs-grade-btn.g-fuzzy { background: rgba(245, 158, 11, 0.28); }
@@ -220,7 +220,7 @@ function barHeight(count: number): string {
   opacity: 0.55;
   padding: var(--hf-s-md);
   text-align: center;
-  border: 1px dashed rgba(255, 255, 255, 0.12);
+  border: 1px dashed var(--hf-overlay-white-8);
   border-radius: var(--hf-r-md);
 }
 .srs-enroll {
@@ -231,8 +231,8 @@ function barHeight(count: number): string {
   flex: 1;
   padding: var(--hf-s-sm) var(--hf-s-sm);
   border-radius: var(--hf-r-sm);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--hf-overlay-white-8);
+  background: var(--hf-overlay-white-3);
   color: inherit;
   font-size: var(--hf-f-sm);
 }

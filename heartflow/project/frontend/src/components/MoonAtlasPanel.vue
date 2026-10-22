@@ -165,7 +165,7 @@ function pick(f: LunarFeature): void {
 
 <style scoped>
 .mna-panel {
-  margin-top: var(--hf-s-lg); padding-top: var(--hf-s-md); border-top: 1px dashed rgba(255, 255, 255, 0.14);
+  margin-top: var(--hf-s-lg); padding-top: var(--hf-s-md); border-top: 1px dashed var(--hf-overlay-white-9);
 }
 .mna-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--hf-s-sm); }
 .mna-title { margin: 0; }
@@ -203,7 +203,7 @@ function pick(f: LunarFeature): void {
 .mna-search {
   width: 100%; padding: var(--hf-s-sm) var(--hf-s-md); font-size: var(--hf-f-sm); box-sizing: border-box;
   border: 1px solid rgba(148, 163, 184, 0.28); border-radius: var(--hf-r-sm);
-  background: rgba(255, 255, 255, 0.04); color: inherit; margin-bottom: var(--hf-s-sm);
+  background: var(--hf-overlay-white-2); color: inherit; margin-bottom: var(--hf-s-sm);
 }
 .mna-chips { display: flex; flex-wrap: wrap; gap: var(--hf-s-xs); margin-bottom: var(--hf-s-sm); }
 .mna-chip {
@@ -216,7 +216,7 @@ function pick(f: LunarFeature): void {
   display: flex; align-items: center; gap: var(--hf-s-sm); padding: var(--hf-s-xs) var(--hf-s-sm); border-radius: var(--hf-r-sm);
   font-size: var(--hf-f-xs); cursor: pointer; border: 1px solid transparent; transition: all calc(var(--hf-motion-sm) - 10ms);
 }
-.mna-item:hover { background: rgba(255, 255, 255, 0.04); }
+.mna-item:hover { background: var(--hf-overlay-white-2); }
 .mna-item.is-active { border-color: rgba(138, 180, 255, 0.4); background: rgba(138, 180, 255, 0.1); }
 .mna-item.is-far { opacity: 0.6; }
 .mna-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; border: 1px solid rgba(214, 208, 190, 0.5); }

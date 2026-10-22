@@ -110,8 +110,8 @@ const emptyText = computed(() =>
   margin-bottom: var(--hf-s-2xl);
   padding: var(--hf-s-lg);
   border-radius: var(--hf-r-lg);
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--hf-overlay-white-2);
+  border: 1px solid var(--hf-overlay-white-6);
 }
 .bf-head {
   display: flex;
@@ -132,7 +132,7 @@ const emptyText = computed(() =>
   padding: var(--hf-s-md) var(--hf-s-md);
   border-radius: var(--hf-r-md);
   background: var(--bg-surface);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--hf-overlay-white-4);
 }
 .bf-block-head {
   display: flex;
@@ -150,7 +150,7 @@ const emptyText = computed(() =>
   gap: var(--hf-s-sm);
   padding: var(--hf-s-sm) 0;
   font-size: var(--hf-f-xs);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid var(--hf-overlay-white-3);
 }
 .bf-row:last-of-type { border-bottom: none; }
 .bf-label { opacity: 0.85; }
@@ -160,7 +160,7 @@ const emptyText = computed(() =>
   position: relative;
   height: 12px;
   border-radius: var(--hf-r-xs);
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--hf-overlay-white-4);
   overflow: hidden;
 }
 .bf-bar-fill {

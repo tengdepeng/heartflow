@@ -105,7 +105,7 @@ onMounted(() => {
   padding: var(--hf-s-lg);
   border-radius: var(--hf-r-lg);
   background: rgba(14, 16, 24, 0.42);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--hf-overlay-white-4);
   backdrop-filter: blur(10px);
 }
 
@@ -136,7 +136,7 @@ onMounted(() => {
   padding: var(--hf-s-md);
   border-radius: var(--hf-r-md);
   background: var(--bg-surface);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--hf-overlay-white-3);
 }
 
 .cry-block-label {
@@ -188,7 +188,7 @@ onMounted(() => {
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-md);
   background: var(--bg-surface);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--hf-overlay-white-3);
 }
 
 .cry-gene-head {
@@ -207,7 +207,7 @@ onMounted(() => {
   font-size: var(--hf-f-micro);
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--hf-overlay-white-3);
   color: var(--text-medium);
 }
 
@@ -234,7 +234,7 @@ onMounted(() => {
   flex: 1;
   height: 7px;
   border-radius: var(--hf-r-xs);
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--hf-overlay-white-3);
   overflow: hidden;
 }
 

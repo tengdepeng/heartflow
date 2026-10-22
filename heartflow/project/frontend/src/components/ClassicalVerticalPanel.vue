@@ -237,7 +237,7 @@ function removeAnnotation(id: string) {
   height: 20px;
   border-radius: 50%;
   border: none;
-  background: rgba(0, 0, 0, 0.4);
+  background: var(--hf-overlay-black-11);
   color: #c46a5a;
   font-size: var(--hf-f-sm);
   cursor: pointer;
@@ -433,7 +433,7 @@ function removeAnnotation(id: string) {
   height: 18px;
   border-radius: 50%;
   border: none;
-  background: rgba(0, 0, 0, 0.4);
+  background: var(--hf-overlay-black-11);
   color: #c46a5a;
   font-size: var(--hf-f-xs);
   cursor: pointer;

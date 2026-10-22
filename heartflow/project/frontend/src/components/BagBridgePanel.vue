@@ -142,7 +142,7 @@ function pathTargetLabel(t: string): string {
 
 <style scoped>
 .bbp {
-  --bbp-line: rgba(255, 255, 255, 0.08);
+  --bbp-line: var(--hf-overlay-white-6);
   --bbp-mut: rgba(255, 255, 255, 0.6);
   --bbp-acc: #c4a0b8;
   display: flex;
@@ -151,7 +151,7 @@ function pathTargetLabel(t: string): string {
   padding: var(--hf-s-lg);
   border: 1px solid var(--bbp-line);
   border-radius: var(--hf-r-lg);
-  background: linear-gradient(160deg, rgba(196, 160, 184, 0.09), rgba(255, 255, 255, 0.02));
+  background: linear-gradient(160deg, rgba(196, 160, 184, 0.09), var(--hf-overlay-white-1));
 }
 
 .bbp-head {
@@ -204,7 +204,7 @@ function pathTargetLabel(t: string): string {
   gap: var(--hf-s-xxs);
   padding: var(--hf-s-sm) var(--hf-s-xs);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--hf-overlay-white-2);
 }
 
 .bbp-hstat b {
@@ -272,7 +272,7 @@ function pathTargetLabel(t: string): string {
 .bbp-radar-bar {
   height: 6px;
   border-radius: var(--hf-r-hair);
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--hf-overlay-white-6);
   overflow: hidden;
 }
 

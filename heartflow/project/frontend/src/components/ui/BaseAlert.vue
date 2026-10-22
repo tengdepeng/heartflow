@@ -129,7 +129,7 @@ function onClose() {
 }
 @media (hover: hover) {
   .hf-alert__close:hover {
-    background: rgba(255, 255, 255, 0.1);
+    background: var(--hf-overlay-white-7);
     color: var(--text-primary);
   }
 }

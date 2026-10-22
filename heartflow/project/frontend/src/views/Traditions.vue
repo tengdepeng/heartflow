@@ -468,7 +468,7 @@ onMounted(async () => {
 }
 
 .trad-input {
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--hf-overlay-white-2);
   border: 1px solid rgba(255, 255, 255, 0.10);
   border-radius: var(--hf-r-md);
   padding: var(--hf-s-sm) var(--hf-s-md);
@@ -490,8 +490,8 @@ onMounted(async () => {
 }
 
 .trad-btn {
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: var(--hf-overlay-white-4);
+  border: 1px solid var(--hf-overlay-white-8);
   border-radius: var(--hf-r-md);
   padding: var(--hf-s-sm) var(--hf-s-md);
   color: var(--text-primary, #e8e0d8);
@@ -536,7 +536,7 @@ onMounted(async () => {
   padding: var(--hf-s-lg);
   border-radius: var(--hf-r-lg);
   background: var(--bg-surface);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--hf-overlay-white-6);
 }
 
 .trad-form-grid {
@@ -576,8 +576,8 @@ onMounted(async () => {
 .trad-card {
   padding: var(--hf-s-lg) var(--hf-s-lg);
   border-radius: var(--hf-r-lg);
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--hf-overlay-white-2);
+  border: 1px solid var(--hf-overlay-white-6);
   display: flex;
   flex-direction: column;
   gap: var(--hf-s-sm);

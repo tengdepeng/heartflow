@@ -272,7 +272,7 @@ onUnmounted(() => {
   flex: 1;
   height: 5px;
   border-radius: var(--hf-r-hair);
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--hf-overlay-white-6);
   overflow: hidden;
 }
 .ph-bar i {
@@ -335,7 +335,7 @@ onUnmounted(() => {
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-pill);
   border: 1px solid rgba(180, 160, 130, 0.22);
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--hf-overlay-white-2);
   color: rgba(240, 233, 224, 0.86);
   font-size: var(--hf-f-xs);
   cursor: pointer;
@@ -389,7 +389,7 @@ onUnmounted(() => {
   gap: var(--hf-s-xs);
   padding: var(--hf-s-sm) var(--hf-s-xs);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--hf-overlay-white-2);
   border: 1px solid rgba(180, 160, 130, 0.14);
 }
 .ph-mat-emoji { font-size: var(--hf-icon-micro); }

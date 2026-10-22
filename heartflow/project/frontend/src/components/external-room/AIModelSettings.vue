@@ -411,7 +411,7 @@ function patchMemory(patch: { maxRounds?: number; enableSummarization?: boolean 
   padding: var(--hf-s-md) var(--hf-s-md);
   border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.035);
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  border: 1px solid var(--hf-overlay-white-5);
 }
 .ai-master-text {
   font-size: var(--hf-f-base);
@@ -434,7 +434,7 @@ function patchMemory(patch: { maxRounds?: number; enableSummarization?: boolean 
   background: var(--bg-surface);
 }
 .ai-empty code {
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--hf-overlay-white-4);
   padding: var(--hf-s-xxs) var(--hf-s-xs);
   border-radius: var(--hf-r-xs);
   font-size: var(--hf-f-xs);
@@ -447,7 +447,7 @@ function patchMemory(patch: { maxRounds?: number; enableSummarization?: boolean 
   padding: var(--hf-s-md);
   border-radius: var(--hf-r-lg);
   background: rgba(255, 255, 255, 0.035);
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  border: 1px solid var(--hf-overlay-white-5);
   transition: border-color var(--hf-motion-md) var(--hf-ease-base);
 }
 .ai-card:hover {
@@ -472,7 +472,7 @@ function patchMemory(patch: { maxRounds?: number; enableSummarization?: boolean 
   font-size: var(--hf-f-micro);
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
-  background: rgba(255, 255, 255, 0.07);
+  background: var(--hf-overlay-white-5);
   opacity: 0.7;
 }
 .ai-tag--on {
@@ -533,9 +533,9 @@ function patchMemory(patch: { maxRounds?: number; enableSummarization?: boolean 
   border-radius: var(--hf-r-sm);
   font-size: var(--hf-f-sm);
   cursor: pointer;
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--hf-overlay-white-3);
   color: var(--text-primary, #e8e0d8);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--hf-overlay-white-7);
   transition: border-color var(--hf-motion-md) var(--hf-ease-base), background var(--hf-motion-md) var(--hf-ease-base);
 }
 .ai-btn:hover:not(:disabled) {
@@ -580,8 +580,8 @@ function patchMemory(patch: { maxRounds?: number; enableSummarization?: boolean 
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-sm);
   font-size: var(--hf-f-sm);
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--hf-overlay-white-3);
+  border: 1px solid var(--hf-overlay-white-7);
   color: var(--text-primary, #e8e0d8);
 }
 .ai-input:disabled {

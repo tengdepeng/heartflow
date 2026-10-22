@@ -377,7 +377,7 @@ watch(() => route.query.desk, (id) => {
   width: 28px; height: 28px; border-radius: var(--hf-r-sm); border: 1px solid rgba(150, 170, 210, .18);
   background: rgba(255, 255, 255, .04); color: #b6c0d8; font-size: var(--hf-f-sm); cursor: pointer; line-height: 1;
 }
-.ds-btn:hover { background: rgba(120, 140, 200, .18); color: #fff; }
+.ds-btn:hover { background: rgba(120, 140, 200, .18); color: var(--hf-white); }
 .ds-btn-danger:hover { background: rgba(220, 90, 90, .22); color: #ff9f9f; }
 
 .ds-grid {
@@ -419,7 +419,7 @@ watch(() => route.query.desk, (id) => {
   padding: var(--hf-s-xs) var(--hf-s-md); border-radius: var(--hf-r-pill); border: 1px solid rgba(150, 170, 210, .2);
   background: rgba(255, 255, 255, .04); color: #c6d0e8; font-size: var(--hf-f-xs); cursor: pointer;
 }
-.ds-foot-btn:hover, .ds-foot-btn.is-on { background: color-mix(in srgb, var(--ds-accent, #c49a6a) 22%, transparent); border-color: var(--ds-accent, #c49a6a); color: #fff; }
+.ds-foot-btn:hover, .ds-foot-btn.is-on { background: color-mix(in srgb, var(--ds-accent, #c49a6a) 22%, transparent); border-color: var(--ds-accent, #c49a6a); color: var(--hf-white); }
 
 .ds-picker, .ds-style {
   border-top: 1px solid rgba(150, 170, 210, .12); padding-top: var(--hf-s-md);
@@ -439,8 +439,8 @@ watch(() => route.query.desk, (id) => {
   /* 长列表（200+ 项）滚动性能：离屏项跳过布局/绘制 */
   content-visibility: auto; contain-intrinsic-size: auto 32px;
 }
-.ds-pick:hover { background: rgba(120, 140, 200, .14); color: #fff; }
-.ds-pick.is-in { border-color: var(--ds-accent, #c49a6a); background: color-mix(in srgb, var(--ds-accent, #c49a6a) 16%, transparent); color: #fff; }
+.ds-pick:hover { background: rgba(120, 140, 200, .14); color: var(--hf-white); }
+.ds-pick.is-in { border-color: var(--ds-accent, #c49a6a); background: color-mix(in srgb, var(--ds-accent, #c49a6a) 16%, transparent); color: var(--hf-white); }
 .ds-pick-icon { font-size: var(--hf-icon-micro); }
 .ds-pick-name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ds-pick-tag { font-size: var(--hf-f-micro); padding: 0 var(--hf-s-xs); border-radius: var(--hf-r-xs); background: rgba(124, 141, 181, .3); color: #cdd6ec; opacity: .8; }
@@ -450,7 +450,7 @@ watch(() => route.query.desk, (id) => {
   border: 1px solid rgba(150, 170, 210, .2); background: rgba(255, 255, 255, .04);
   color: #c6d0e8; font-size: var(--hf-f-xs); cursor: pointer;
 }
-.ds-pick-more:hover { background: color-mix(in srgb, var(--ds-accent, #c49a6a) 22%, transparent); border-color: var(--ds-accent, #c49a6a); color: #fff; }
+.ds-pick-more:hover { background: color-mix(in srgb, var(--ds-accent, #c49a6a) 22%, transparent); border-color: var(--ds-accent, #c49a6a); color: var(--hf-white); }
 
 .ds-style-row { display: flex; align-items: center; gap: var(--hf-s-xs); flex-wrap: wrap; }
 .ds-style-label { font-size: var(--hf-f-xs); opacity: .6; width: 34px; flex: none; }
@@ -462,7 +462,7 @@ watch(() => route.query.desk, (id) => {
 .ds-swatch {
   width: 24px; height: 24px; border-radius: 50%; border: 2px solid transparent; cursor: pointer;
 }
-.ds-swatch.is-on { border-color: #fff; }
+.ds-swatch.is-on { border-color: var(--hf-white); }
 
 @media (max-width: 639px) {
   .ds-folder, .ds-new { width: 64px; }

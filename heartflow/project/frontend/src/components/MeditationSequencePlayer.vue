@@ -168,7 +168,7 @@ onUnmounted(stopTimer)
 .msql-btn-ghost { padding: var(--hf-s-xs) var(--hf-s-md); border-radius: var(--hf-r-pill); border: 1px solid rgba(var(--accent-rgb), 0.22); background: transparent; color: var(--text-secondary); font-family: inherit; font-size: var(--hf-f-xs); cursor: pointer; }
 .msql-btn-ghost:hover:not(:disabled) { background: rgba(var(--accent-rgb), 0.12); }
 .msql-btn-ghost:disabled { opacity: .4; cursor: not-allowed; }
-.msql-btn-primary { padding: var(--hf-s-xs) var(--hf-s-lg); border-radius: var(--hf-r-pill); border: 1px solid transparent; background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.85), rgba(var(--accent-rgb), 0.6)); color: #fff; font-family: inherit; font-size: var(--hf-f-xs); font-weight: var(--hf-fw-semibold); cursor: pointer; }
+.msql-btn-primary { padding: var(--hf-s-xs) var(--hf-s-lg); border-radius: var(--hf-r-pill); border: 1px solid transparent; background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.85), rgba(var(--accent-rgb), 0.6)); color: var(--hf-white); font-family: inherit; font-size: var(--hf-f-xs); font-weight: var(--hf-fw-semibold); cursor: pointer; }
 .msql-btn-primary:hover { filter: brightness(1.1); }
 
 .msql-step { text-align: center; padding: var(--hf-s-xl) var(--hf-s-md); background: rgba(var(--bg-card-rgb), 0.4); border: 1px solid rgba(var(--accent-rgb), 0.1); border-radius: var(--hf-r-lg); display: flex; flex-direction: column; align-items: center; gap: var(--hf-s-sm); }

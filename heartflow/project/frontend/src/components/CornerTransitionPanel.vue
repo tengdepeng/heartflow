@@ -148,7 +148,7 @@ function onReset(): void {
   position: relative;
   height: 190px;
   border-radius: var(--hf-r-lg);
-  background: rgba(0, 0, 0, 0.2);
+  background: var(--hf-overlay-black-7);
   box-shadow: inset 0 0 0 1px rgba(var(--accent-rgb), 0.12);
 }
 
@@ -189,7 +189,7 @@ function onReset(): void {
   padding: var(--hf-s-xs) var(--hf-s-sm);
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.24);
-  background: rgba(0, 0, 0, 0.2);
+  background: var(--hf-overlay-black-7);
   color: var(--text-primary);
   font-size: var(--hf-f-xs);
   font-family: inherit;

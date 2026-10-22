@@ -160,7 +160,7 @@ function cellTitle(c: { start: Date; milestone: string | null; isCurrent: boolea
 }
 
 .lgrid-field input {
-  background: rgba(0, 0, 0, 0.2);
+  background: var(--hf-overlay-black-7);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
   border-radius: var(--hf-r-xs);
   padding: var(--hf-s-xs) var(--hf-s-sm);

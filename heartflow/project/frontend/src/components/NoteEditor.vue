@@ -404,8 +404,8 @@ function chipStyle(tag: string) {
   height: 32px;
   border-radius: 50%;
   border: none;
-  background: rgba(255,255,255,0.06);
-  color: rgba(255,255,255,0.4);
+  background: var(--hf-overlay-white-4);
+  color: var(--hf-overlay-white-10);
   cursor: pointer;
   font-size: var(--hf-f-base);
   flex-shrink: 0;
@@ -416,7 +416,7 @@ function chipStyle(tag: string) {
 }
 
 .close-btn:hover {
-  background: rgba(255,255,255,0.12);
+  background: var(--hf-overlay-white-8);
   color: var(--text-disabled);
 }
 
@@ -490,7 +490,7 @@ function chipStyle(tag: string) {
   border-radius: var(--hf-r-sm);
   border: 1px solid var(--glass-border-faint);
   background: transparent;
-  color: rgba(255, 255, 255, 0.55);
+  color: var(--hf-overlay-white-11);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
@@ -498,7 +498,7 @@ function chipStyle(tag: string) {
 }
 
 .tool-btn:hover {
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--hf-overlay-white-4);
   color: rgba(255, 255, 255, 0.8);
 }
 
@@ -546,7 +546,7 @@ function chipStyle(tag: string) {
   height: 26px;
   border-radius: 50%;
   border: none;
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--hf-overlay-white-4);
   color: rgba(255, 255, 255, 0.5);
   cursor: pointer;
   font-size: var(--hf-f-sm);
@@ -558,8 +558,8 @@ function chipStyle(tag: string) {
 }
 
 .lp-close:hover {
-  background: rgba(255, 255, 255, 0.12);
-  color: #fff;
+  background: var(--hf-overlay-white-8);
+  color: var(--hf-white);
 }
 
 .lp-search {
@@ -635,7 +635,7 @@ function chipStyle(tag: string) {
   padding: var(--hf-s-xs) var(--hf-s-lg);
   border: none;
   background: transparent;
-  color: rgba(255,255,255,0.4);
+  color: var(--hf-overlay-white-10);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
@@ -651,7 +651,7 @@ function chipStyle(tag: string) {
 }
 
 .tab-btn.active {
-  background: rgba(255,255,255,0.08);
+  background: var(--hf-overlay-white-6);
   color: var(--text-disabled);
 }
 
@@ -720,7 +720,7 @@ function chipStyle(tag: string) {
 }
 
 .preview-area :deep(code) {
-  background: rgba(255,255,255,0.08);
+  background: var(--hf-overlay-white-6);
   padding: var(--hf-s-xxs) var(--hf-s-xs);
   border-radius: var(--hf-r-xs);
   font-size: 0.9em;
@@ -729,7 +729,7 @@ function chipStyle(tag: string) {
 }
 
 .preview-area :deep(pre) {
-  background: rgba(0,0,0,0.3);
+  background: var(--hf-overlay-black-9);
   padding: var(--hf-s-md);
   border-radius: var(--hf-r-sm);
   overflow-x: auto;
@@ -820,8 +820,8 @@ function chipStyle(tag: string) {
 }
 
 .btn-cancel:hover {
-  background: rgba(255,255,255,0.05);
-  color: rgba(255,255,255,0.7);
+  background: var(--hf-overlay-white-3);
+  color: var(--hf-overlay-white-12);
 }
 
 .btn-save {
@@ -829,7 +829,7 @@ function chipStyle(tag: string) {
   border-radius: var(--hf-r-sm);
   border: none;
   background: var(--accent, #d4a574);
-  color: #fff;
+  color: var(--hf-white);
   font-size: var(--hf-f-sm);
   font-weight: var(--hf-fw-medium);
   font-family: inherit;

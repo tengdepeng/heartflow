@@ -290,7 +290,7 @@ function handleImport(event: Event) {
 
 .sm-overview-card:hover {
   border-color: rgba(var(--accent-rgb), 0.25);
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--hf-overlay-white-2);
 }
 
 .sm-overview-value {
@@ -333,7 +333,7 @@ function handleImport(event: Event) {
   color: var(--text-low);
   border-radius: var(--hf-r-md);
   border: 1px dashed rgba(var(--accent-rgb), 0.12);
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--hf-overlay-white-1);
 }
 
 .sm-empty-hint--error {
@@ -369,7 +369,7 @@ function handleImport(event: Event) {
 }
 
 .sm-pack-card:hover {
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--hf-overlay-white-2);
   border-color: rgba(var(--accent-rgb), 0.15);
 }
 
@@ -388,7 +388,7 @@ function handleImport(event: Event) {
   width: 24px;
   height: 24px;
   border-radius: var(--hf-r-xs);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--hf-overlay-white-6);
 }
 
 /* === Pack Info === */
@@ -430,7 +430,7 @@ function handleImport(event: Event) {
 }
 
 .sm-pack-btn:hover:not(:disabled) {
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--hf-overlay-white-4);
   border-color: rgba(var(--accent-rgb), 0.25);
 }
 
@@ -477,7 +477,7 @@ function handleImport(event: Event) {
 }
 
 .sm-mode-tab:hover {
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--hf-overlay-white-4);
   color: var(--text-primary);
 }
 
@@ -592,7 +592,7 @@ function handleImport(event: Event) {
 }
 
 .sm-import-btn:hover {
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--hf-overlay-white-4);
   border-color: rgba(var(--accent-rgb), 0.25);
 }
 

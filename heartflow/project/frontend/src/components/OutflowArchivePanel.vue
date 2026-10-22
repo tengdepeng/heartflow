@@ -251,7 +251,7 @@ function shortDate(iso: string): string {
   flex: 1 1 auto;
   height: 6px;
   border-radius: var(--hf-r-hair);
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--hf-overlay-white-4);
   overflow: hidden;
 }
 

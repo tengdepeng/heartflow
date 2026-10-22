@@ -1968,7 +1968,7 @@ watch(() => nav.currentRoomId.value, () => {
   width: 16px;
   height: 16px;
   border-radius: 50%;
-  border: 2px solid rgba(255, 255, 255, 0.08);
+  border: 2px solid var(--hf-overlay-white-6);
   cursor: pointer;
   transition: all var(--hf-motion-md) var(--hf-ease-base);
   position: relative;
@@ -2392,7 +2392,7 @@ watch(() => nav.currentRoomId.value, () => {
   position: fixed;
   inset: 0;
   z-index: var(--z-drawer-backdrop);
-  background: rgba(0, 0, 0, 0.5);
+  background: var(--hf-overlay-black-12);
 }
 /* 沉浸隐藏时不留遮罩（侧栏已滑出，勿盖内容） */
 .app-shell.chrome-hidden .sidebar-overlay {

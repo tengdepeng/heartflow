@@ -304,7 +304,7 @@ function formatTimeShort(iso?: string | null): string {
 .frag-connector {
   flex: 1;
   width: 1px;
-  background: rgba(255,255,255,0.06);
+  background: var(--hf-overlay-white-4);
   min-height: 100%;
   margin-top: var(--hf-s-xs);
 }
@@ -331,7 +331,7 @@ function formatTimeShort(iso?: string | null): string {
   justify-content: center;
   font-size: var(--hf-icon-micro);
   flex-shrink: 0;
-  background: rgba(255,255,255,0.04);
+  background: var(--hf-overlay-white-2);
 }
 
 .frag-main {
@@ -378,13 +378,13 @@ function formatTimeShort(iso?: string | null): string {
 .frag-tag {
   padding: var(--hf-s-xxs) var(--hf-s-xs);
   border-radius: var(--hf-r-hair);
-  background: rgba(255,255,255,0.06);
+  background: var(--hf-overlay-white-4);
   font-size: var(--hf-f-micro);
 }
 
 .frag-excerpt {
   font-size: var(--hf-f-xs);
-  color: rgba(255,255,255,0.4);
+  color: var(--hf-overlay-white-10);
   line-height: 1.4;
   margin-top: var(--hf-s-xxs);
 }
@@ -393,11 +393,11 @@ function formatTimeShort(iso?: string | null): string {
 .frag-body-stats { color: rgba(122, 184, 122, 0.75); }
 
 .habit-icon { color: #f59e0b; }
-.frag-difficulty { font-size: var(--hf-f-micro); padding: var(--hf-s-xxs) var(--hf-s-xs); border-radius: var(--hf-r-hair); background: rgba(255,255,255,0.06); }
+.frag-difficulty { font-size: var(--hf-f-micro); padding: var(--hf-s-xxs) var(--hf-s-xs); border-radius: var(--hf-r-hair); background: var(--hf-overlay-white-4); }
 .frag-streak { color: rgba(255,255,255,0.3); }
 
 .movement-icon { color: var(--accent-cyan); }
-.frag-intensity { font-size: var(--hf-f-micro); padding: var(--hf-s-xxs) var(--hf-s-xs); border-radius: var(--hf-r-hair); background: rgba(255,255,255,0.06); }
+.frag-intensity { font-size: var(--hf-f-micro); padding: var(--hf-s-xxs) var(--hf-s-xs); border-radius: var(--hf-r-hair); background: var(--hf-overlay-white-4); }
 .rest-icon { color: #b5707a; }
 .dialogue-icon { color: #22d3ee; }
 .photo-icon { color: #c49a5a; }
@@ -413,8 +413,8 @@ function formatTimeShort(iso?: string | null): string {
   height: 36px;
   object-fit: cover;
   border-radius: var(--hf-r-xs);
-  background: rgba(255,255,255,0.04);
-  border: 1px solid rgba(255,255,255,0.08);
+  background: var(--hf-overlay-white-2);
+  border: 1px solid var(--hf-overlay-white-6);
 }
 
 .done-mark { color: var(--success); }

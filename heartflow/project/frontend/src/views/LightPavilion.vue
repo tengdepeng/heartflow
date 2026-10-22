@@ -1621,7 +1621,7 @@ function pct(n: number): number {
   border-radius: var(--hf-r-sm);
   border: none;
   background: rgba(224, 112, 80, 0.8);
-  color: #fff;
+  color: var(--hf-white);
   font-family: inherit;
   cursor: pointer;
   transition: background var(--hf-motion-md);

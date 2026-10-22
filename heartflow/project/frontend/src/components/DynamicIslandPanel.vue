@@ -157,7 +157,7 @@ function onPick(m: IslandMode) {
   padding: var(--hf-s-xs) var(--hf-s-md);
   border: 1px solid rgba(150, 130, 200, 0.4);
   border-radius: var(--hf-r-pill);
-  background: rgba(0, 0, 0, 0.2);
+  background: var(--hf-overlay-black-7);
   color: #b8a8e0;
   font-size: var(--hf-f-xs);
   cursor: pointer;
@@ -218,7 +218,7 @@ function onPick(m: IslandMode) {
   padding: var(--hf-s-xs) var(--hf-s-md);
   border: 1px solid rgba(150, 130, 200, 0.3);
   border-radius: var(--hf-r-pill);
-  background: rgba(0, 0, 0, 0.18);
+  background: var(--hf-overlay-black-6);
   color: #b8a8e0;
   font-size: var(--hf-f-xs);
   cursor: pointer;

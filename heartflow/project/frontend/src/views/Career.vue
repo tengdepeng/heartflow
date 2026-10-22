@@ -1924,7 +1924,7 @@ const skillSummary = computed(() => {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(0, 0, 0, 0.6);
+  background: var(--hf-overlay-black-13);
   backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(4px);
   animation: modal-fade-in 0.2s var(--hf-ease-base);

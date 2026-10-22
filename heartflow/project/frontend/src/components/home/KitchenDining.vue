@@ -566,7 +566,7 @@ onUnmounted(() => {
   font-weight: var(--hf-fw-bold);
   color: var(--amber-50);
   letter-spacing: 6px;
-  text-shadow: 0 0 20px rgba(253, 232, 200, 0.3), 0 2px 4px rgba(0, 0, 0, 0.5);
+  text-shadow: 0 0 20px rgba(253, 232, 200, 0.3), 0 2px 4px var(--hf-overlay-black-12);
 }
 
 .header__subtitle {
@@ -605,7 +605,7 @@ onUnmounted(() => {
   padding: var(--hf-s-xl) var(--hf-s-lg);
   box-shadow:
     inset 0 1px 0 rgba(253, 232, 200, 0.05),
-    0 4px 20px rgba(0, 0, 0, 0.4);
+    0 4px 20px var(--hf-overlay-black-11);
 }
 
 /* ---- 锅具 ---- */
@@ -699,7 +699,7 @@ onUnmounted(() => {
   padding: var(--hf-s-xl) var(--hf-s-lg);
   box-shadow:
     inset 0 1px 0 rgba(253, 232, 200, 0.05),
-    0 4px 20px rgba(0, 0, 0, 0.4);
+    0 4px 20px var(--hf-overlay-black-11);
 }
 
 .provision-list {

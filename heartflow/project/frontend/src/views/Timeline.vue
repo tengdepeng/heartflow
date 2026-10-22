@@ -638,7 +638,7 @@ onUnmounted(stopReplay)
   height: 28px;
   border-radius: var(--hf-r-xs);
   border: 1px solid var(--border-color, rgba(var(--accent-rgb), 0.12));
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--hf-overlay-white-2);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
   cursor: pointer;
   font-size: var(--hf-f-xs);
@@ -667,7 +667,7 @@ onUnmounted(stopReplay)
   flex: 1;
   height: 2px;
   border-radius: var(--hf-r-hair);
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--hf-overlay-white-4);
   overflow: hidden;
 }
 
@@ -818,8 +818,8 @@ onUnmounted(stopReplay)
   border-radius: var(--hf-r-sm);
   border: 1px solid transparent;
   background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.06), transparent 40%, transparent 60%, rgba(var(--accent-rgb), 0.04)) border-box;
-  -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
-  mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+  -webkit-mask: linear-gradient(var(--hf-white) 0 0) padding-box, linear-gradient(var(--hf-white) 0 0);
+  mask: linear-gradient(var(--hf-white) 0 0) padding-box, linear-gradient(var(--hf-white) 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
   pointer-events: none;

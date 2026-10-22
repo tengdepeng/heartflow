@@ -55,9 +55,9 @@ const progressPercent = computed(() => Math.round(Math.max(0, Math.min(1, props.
   max-width: 100%;
   flex-wrap: wrap;
   justify-content: center;
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--hf-overlay-white-2);
   border-radius: var(--hf-r-pill);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--hf-overlay-white-6);
   backdrop-filter: blur(12px);
   box-shadow: 0 14px 32px rgba(0, 0, 0, 0.16);
 }
@@ -84,7 +84,7 @@ const progressPercent = computed(() => Math.round(Math.max(0, Math.min(1, props.
   width: 26px;
   height: 26px;
   border-radius: var(--hf-r-pill);
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--hf-overlay-white-4);
   font-size: var(--hf-icon-micro);
   opacity: 0.72;
 }
@@ -113,7 +113,7 @@ const progressPercent = computed(() => Math.round(Math.max(0, Math.min(1, props.
 .mini-progress {
   width: 72px;
   height: 6px;
-  background: rgba(255, 255, 255, 0.1);
+  background: var(--hf-overlay-white-7);
   border-radius: var(--hf-r-pill);
   overflow: hidden;
   box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.18);

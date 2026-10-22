@@ -164,7 +164,7 @@ function runCheck() {
   border: none;
   border-radius: calc(var(--radius-lg) * 0.6);
   background: var(--accent);
-  color: #fff;
+  color: var(--hf-white);
   font-size: var(--hf-f-base);
   cursor: pointer;
 }

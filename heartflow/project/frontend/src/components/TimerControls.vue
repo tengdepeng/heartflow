@@ -300,7 +300,7 @@ const showFinish = computed(() =>
   padding: 0 var(--hf-s-md);
   margin-bottom: 0;
   border-radius: var(--hf-r-pill);
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--hf-overlay-white-3);
   border: 1px solid rgba(255, 255, 255, 0);
   color: rgba(255, 255, 255, 0.78);
   backdrop-filter: blur(12px);
@@ -319,7 +319,7 @@ const showFinish = computed(() =>
   max-height: 48px;
   margin-bottom: var(--hf-s-md);
   padding: var(--hf-s-sm) var(--hf-s-md);
-  border-color: rgba(255, 255, 255, 0.08);
+  border-color: var(--hf-overlay-white-6);
   transform: translateY(0);
   pointer-events: auto;
 }
@@ -361,7 +361,7 @@ const showFinish = computed(() =>
   background: rgba(255, 255, 255, 0.045);
   border-radius: var(--hf-r-pill);
   padding: var(--hf-s-xs);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--hf-overlay-white-6);
   backdrop-filter: blur(12px);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
 }
@@ -377,7 +377,7 @@ const showFinish = computed(() =>
   border-radius: var(--hf-r-pill);
   border: none;
   background: transparent;
-  color: rgba(255, 255, 255, 0.55);
+  color: var(--hf-overlay-white-11);
   font-size: var(--hf-f-xs);
   font-weight: var(--hf-fw-medium);
   white-space: nowrap;
@@ -387,7 +387,7 @@ const showFinish = computed(() =>
 
 .mode-tab:hover {
   color: rgba(255, 255, 255, 0.84);
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--hf-overlay-white-4);
   transform: translateY(-1px);
 }
 
@@ -406,13 +406,13 @@ const showFinish = computed(() =>
 .mode-tab--more {
   flex: 0 0 auto;
   min-width: 60px;
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--hf-overlay-white-2);
   color: rgba(255, 255, 255, 0.5);
 }
 
 .mode-tab--more:hover {
   color: rgba(255, 255, 255, 0.82);
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--hf-overlay-white-4);
 }
 
 .mode-tab--more.open {
@@ -474,8 +474,8 @@ const showFinish = computed(() =>
   gap: var(--hf-s-sm);
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-pill);
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--hf-overlay-white-3);
+  border: 1px solid var(--hf-overlay-white-7);
   backdrop-filter: blur(12px);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
 }
@@ -504,7 +504,7 @@ const showFinish = computed(() =>
   gap: var(--hf-s-xs);
   padding: var(--hf-s-xs) var(--hf-s-md);
   border-radius: var(--hf-r-pill);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--hf-overlay-white-7);
   background: rgba(255, 255, 255, 0.045);
   color: rgba(255, 255, 255, 0.62);
   font-size: var(--hf-f-xs);
@@ -516,7 +516,7 @@ const showFinish = computed(() =>
 
 .overflow-toggle:hover {
   color: rgba(255, 255, 255, 0.86);
-  background: rgba(255, 255, 255, 0.07);
+  background: var(--hf-overlay-white-5);
   transform: translateY(-1px);
 }
 
@@ -565,13 +565,13 @@ const showFinish = computed(() =>
 }
 
 .btn-secondary {
-  background: rgba(255, 255, 255, 0.04);
-  color: rgba(255, 255, 255, 0.7);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--hf-overlay-white-2);
+  color: var(--hf-overlay-white-12);
+  border: 1px solid var(--hf-overlay-white-6);
 }
 
 .btn-secondary:hover {
-  background: rgba(255, 255, 255, 0.07);
+  background: var(--hf-overlay-white-5);
   transform: translateY(-1px);
 }
 

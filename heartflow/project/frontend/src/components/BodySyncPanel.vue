@@ -152,7 +152,7 @@ const correlation = computed(() =>
 }
 
 .metric-card {
-  background: rgba(255, 255, 255, 0.7);
+  background: var(--hf-overlay-white-12);
   border-radius: var(--hf-r-md);
   padding: var(--hf-s-md) var(--hf-s-md);
   border: 1px solid rgba(0, 0, 0, 0.04);

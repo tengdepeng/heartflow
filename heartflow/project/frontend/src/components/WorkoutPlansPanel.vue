@@ -169,7 +169,7 @@ function difficultyLabel(d: string) {
 .wpp-today-note { margin: var(--hf-s-xs) 0 0; font-size: var(--hf-f-xs); color: rgba(232, 221, 208, 0.4); }
 
 .wpp-list { display: flex; flex-direction: column; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-md); }
-.wpp-plan { padding: var(--hf-s-md); border-radius: var(--hf-r-md); background: var(--bg-card, rgba(255,255,255,0.03)); border: 1px solid rgba(255, 255, 255, 0.06); }
+.wpp-plan { padding: var(--hf-s-md); border-radius: var(--hf-r-md); background: var(--bg-card, rgba(255,255,255,0.03)); border: 1px solid var(--hf-overlay-white-4); }
 .wpp-plan.active { border-color: rgba(var(--accent-rgb), 0.35); background: rgba(var(--accent-rgb), 0.05); }
 .wpp-plan-head { display: flex; align-items: flex-start; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-sm); }
 .wpp-plan-icon { font-size: var(--hf-icon-sm); flex-shrink: 0; }

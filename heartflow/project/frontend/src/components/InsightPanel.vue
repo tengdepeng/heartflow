@@ -319,7 +319,7 @@ const maxMinutes7d = computed(() =>
   padding: var(--hf-s-lg);
   border-radius: var(--hf-r-md);
   background: var(--bg-surface);
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  border: 1px solid var(--hf-overlay-white-5);
   font-size: 0.85rem;
   color: var(--text-muted);
   text-align: center;
@@ -332,8 +332,8 @@ const maxMinutes7d = computed(() =>
   margin-bottom: var(--hf-s-md);
 }
 .stat-card {
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--hf-overlay-white-2);
+  border: 1px solid var(--hf-overlay-white-6);
   border-radius: var(--hf-r-md);
   padding: var(--hf-s-md) var(--hf-s-sm);
   display: flex;
@@ -385,7 +385,7 @@ const maxMinutes7d = computed(() =>
 .type-label { color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .type-bar-wrap {
   height: 6px;
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--hf-overlay-white-3);
   border-radius: var(--hf-r-hair);
   overflow: hidden;
 }
@@ -420,7 +420,7 @@ const maxMinutes7d = computed(() =>
 .trend-bar-wrap {
   flex: 1;
   width: 100%;
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--hf-overlay-white-2);
   border-radius: var(--hf-r-xs);
   display: flex;
   align-items: flex-end;
@@ -445,8 +445,8 @@ const maxMinutes7d = computed(() =>
   gap: var(--hf-s-sm);
 }
 .col-card {
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--hf-overlay-white-2);
+  border: 1px solid var(--hf-overlay-white-6);
   border-radius: var(--hf-r-md);
   padding: var(--hf-s-md);
   display: flex;
@@ -519,7 +519,7 @@ const maxMinutes7d = computed(() =>
   padding: var(--hf-s-sm) var(--hf-s-md);
   background: var(--bg-surface);
   border-radius: var(--hf-r-md);
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  border: 1px solid var(--hf-overlay-white-5);
 }
 .practice-ring-wrap {
   position: relative;
@@ -576,8 +576,8 @@ const maxMinutes7d = computed(() =>
   width: 32px;
   height: 32px;
   border-radius: var(--hf-r-xs);
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--hf-overlay-white-2);
+  border: 1px solid var(--hf-overlay-white-6);
   position: relative;
   transition: background var(--hf-motion-md), border-color var(--hf-motion-md);
 }

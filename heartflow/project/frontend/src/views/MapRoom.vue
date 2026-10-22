@@ -451,12 +451,12 @@ onBeforeUnmount(() => {
 .graticule line.eq { stroke: rgba(var(--accent-rgb), 0.28); stroke-width: 0.5; }
 .map-journey { fill: none; stroke: rgba(var(--accent-rgb), 0.4); stroke-width: 0.6; stroke-dasharray: 2 2; }
 .map-point circle {
-  stroke: rgba(0, 0, 0, 0.3);
+  stroke: var(--hf-overlay-black-9);
   stroke-width: 0.3;
   cursor: pointer;
   transition: r var(--hf-motion-md) var(--hf-ease-base);
 }
-.map-point circle.focused { stroke: #fff; stroke-width: 0.9; }
+.map-point circle.focused { stroke: var(--hf-white); stroke-width: 0.9; }
 .map-hint {
   font-size: var(--hf-f-xs);
   color: var(--text-faint);

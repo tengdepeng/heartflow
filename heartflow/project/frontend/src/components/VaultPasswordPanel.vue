@@ -270,7 +270,7 @@ onMounted(() => generate())
 .vpp-copy:hover { background: rgba(var(--accent-rgb), 0.14); }
 
 .vpp-strength { display: flex; align-items: center; gap: var(--hf-s-sm); }
-.vpp-meter { flex: 1; height: 6px; border-radius: var(--hf-r-hair); background: rgba(255, 255, 255, 0.04); overflow: hidden; }
+.vpp-meter { flex: 1; height: 6px; border-radius: var(--hf-r-hair); background: var(--hf-overlay-white-2); overflow: hidden; }
 .vpp-meter-fill { height: 100%; border-radius: var(--hf-r-hair); transition: width var(--hf-motion-xl), background var(--hf-motion-xl); }
 .vpp-strength-label { font-size: var(--hf-f-xs); white-space: nowrap; }
 

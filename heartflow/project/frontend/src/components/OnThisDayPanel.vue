@@ -167,7 +167,7 @@ function rollRandom(): void {
   padding: var(--hf-s-xs) var(--hf-s-sm);
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.15);
-  background: rgba(0, 0, 0, 0.2);
+  background: var(--hf-overlay-black-7);
   color: var(--text, #e8e4dc);
   font-size: var(--hf-f-xs);
   font-family: inherit;
@@ -206,7 +206,7 @@ function rollRandom(): void {
   padding: var(--hf-s-sm) var(--hf-s-sm);
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
-  background: rgba(0, 0, 0, 0.2);
+  background: var(--hf-overlay-black-7);
   color: var(--text, #e8e4dc);
   font-size: var(--hf-f-xs);
   font-family: inherit;
@@ -242,7 +242,7 @@ function rollRandom(): void {
   gap: var(--hf-s-sm);
   padding: var(--hf-s-sm) var(--hf-s-sm);
   border-radius: var(--hf-r-sm);
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--hf-overlay-white-1);
   border: 1px solid rgba(var(--accent-rgb), 0.06);
   margin-bottom: var(--hf-s-xs);
   font-size: var(--hf-f-xs);

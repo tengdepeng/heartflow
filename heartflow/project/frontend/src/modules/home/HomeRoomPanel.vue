@@ -221,9 +221,9 @@ function selectRoom(id: string) {
   align-items: center;
   gap: var(--hf-s-xs);
   padding: var(--hf-s-md) var(--hf-s-sm);
-  border: 1px solid rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--hf-overlay-white-2);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--hf-overlay-white-1);
   cursor: pointer;
   transition: all var(--hf-motion-lg) var(--hf-ease-base);
   font-family: inherit;
@@ -250,8 +250,8 @@ function selectRoom(id: string) {
 }
 
 .room-card:hover {
-  background: rgba(255, 255, 255, 0.04);
-  border-color: rgba(255, 255, 255, 0.08);
+  background: var(--hf-overlay-white-2);
+  border-color: var(--hf-overlay-white-6);
   transform: translateY(-2px);
 }
 
@@ -260,7 +260,7 @@ function selectRoom(id: string) {
 }
 
 .room-card--active {
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--hf-overlay-white-2);
   border-color: var(--room-color, rgba(var(--accent-rgb), 0.2));
   box-shadow: inset 0 0 20px color-mix(in srgb, var(--room-color, #d4a574) 4%, transparent);
 }
@@ -308,7 +308,7 @@ function selectRoom(id: string) {
 .room-info {
   padding: var(--hf-s-md);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--hf-overlay-white-1);
   border: 1px solid var(--bg-surface);
 }
 
@@ -331,8 +331,8 @@ function selectRoom(id: string) {
   font-size: var(--hf-f-micro);
   letter-spacing: 0.5px;
   color: var(--text-secondary);
-  border: 1px solid rgba(255, 255, 255, 0.04);
-  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--hf-overlay-white-2);
+  background: var(--hf-overlay-white-1);
 }
 
 .meta-tag--interactive {

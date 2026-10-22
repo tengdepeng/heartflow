@@ -151,8 +151,8 @@ const deviations = computed(() =>
   margin-bottom: var(--hf-s-2xl);
   padding: var(--hf-s-lg);
   border-radius: var(--hf-r-lg);
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--hf-overlay-white-2);
+  border: 1px solid var(--hf-overlay-white-6);
 }
 .bln-head {
   display: flex;
@@ -173,7 +173,7 @@ const deviations = computed(() =>
   padding: var(--hf-s-md) var(--hf-s-md);
   border-radius: var(--hf-r-md);
   background: var(--bg-surface);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--hf-overlay-white-4);
   margin-bottom: var(--hf-s-md);
 }
 .bln-block-head {
@@ -192,7 +192,7 @@ const deviations = computed(() =>
   gap: var(--hf-s-sm);
   padding: var(--hf-s-sm) 0;
   font-size: var(--hf-f-xs);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid var(--hf-overlay-white-3);
 }
 .bln-row:last-of-type { border-bottom: none; }
 .bln-label { opacity: 0.85; }
@@ -203,7 +203,7 @@ const deviations = computed(() =>
   position: relative;
   height: 8px;
   border-radius: var(--hf-r-xs);
-  background: rgba(255, 255, 255, 0.07);
+  background: var(--hf-overlay-white-5);
   overflow: hidden;
 }
 .bln-band {

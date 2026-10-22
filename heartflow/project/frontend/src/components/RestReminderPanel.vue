@@ -250,7 +250,7 @@ onMounted(() => {
 .rrp-input {
   width: 110px;
   padding: var(--hf-s-sm) var(--hf-s-sm);
-  background: rgba(0, 0, 0, 0.2);
+  background: var(--hf-overlay-black-7);
   border: 1px solid rgba(122, 184, 122, 0.08);
   border-radius: var(--hf-r-xs);
   color: #d8e8d8;
@@ -328,7 +328,7 @@ onMounted(() => {
   flex-direction: column;
   gap: var(--hf-s-sm);
   padding: var(--hf-s-md) var(--hf-s-md);
-  background: rgba(0, 0, 0, 0.15);
+  background: var(--hf-overlay-black-4);
   border: 1px solid rgba(122, 184, 122, 0.08);
   border-radius: var(--hf-r-sm);
   transition: all var(--hf-motion-lg) var(--hf-ease-base);

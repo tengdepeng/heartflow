@@ -193,7 +193,7 @@ onUnmounted(() => {
 }
 
 .pat-btn:hover {
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--hf-overlay-white-6);
 }
 
 .pat-btn--primary {

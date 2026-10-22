@@ -254,8 +254,8 @@ function clearBackground(): void {
   font-size: var(--hf-f-sm);
   cursor: pointer;
   color: var(--text-primary, #e8e0d8);
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--hf-overlay-white-2);
+  border: 1px solid var(--hf-overlay-white-6);
   transition: border-color var(--hf-motion-md) var(--hf-ease-base), background var(--hf-motion-md) var(--hf-ease-base);
 }
 .sp-preset:hover,
@@ -286,8 +286,8 @@ function clearBackground(): void {
   cursor: pointer;
   text-align: left;
   color: var(--text-primary, #e8e0d8);
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--hf-overlay-white-2);
+  border: 1px solid var(--hf-overlay-white-6);
   transition: border-color var(--hf-motion-md) var(--hf-ease-base), background var(--hf-motion-md) var(--hf-ease-base);
 }
 .sp-layout-name {
@@ -316,8 +316,8 @@ function clearBackground(): void {
   font-size: var(--hf-f-sm);
   cursor: pointer;
   color: var(--text-primary, #e8e0d8);
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--hf-overlay-white-2);
+  border: 1px solid var(--hf-overlay-white-6);
   transition: border-color var(--hf-motion-md) var(--hf-ease-base), background var(--hf-motion-md) var(--hf-ease-base);
 }
 .sp-tab--sm {
@@ -338,7 +338,7 @@ function clearBackground(): void {
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-md);
   background: var(--bg-surface);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--hf-overlay-white-4);
 }
 .sp-path-row {
   display: flex;
@@ -350,8 +350,8 @@ function clearBackground(): void {
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-sm);
   font-size: var(--hf-f-sm);
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--hf-overlay-white-3);
+  border: 1px solid var(--hf-overlay-white-7);
   color: var(--text-primary, #e8e0d8);
 }
 .sp-hint {
@@ -379,9 +379,9 @@ function clearBackground(): void {
   cursor: default;
 }
 .sp-btn--ghost {
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--hf-overlay-white-2);
   color: var(--text-primary, #e8e0d8);
-  border-color: rgba(255, 255, 255, 0.1);
+  border-color: var(--hf-overlay-white-7);
   align-self: flex-start;
 }
 
@@ -401,7 +401,7 @@ function clearBackground(): void {
   width: 40px;
   height: 26px;
   padding: 0;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid var(--hf-overlay-white-9);
   border-radius: var(--hf-r-sm);
   background: none;
   cursor: pointer;
@@ -422,7 +422,7 @@ function clearBackground(): void {
   font-size: var(--hf-f-xs);
   padding: var(--hf-s-xs) var(--hf-s-md);
   border-radius: var(--hf-r-pill);
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--hf-overlay-white-3);
   opacity: 0.85;
 }
 .sp-note--warn {

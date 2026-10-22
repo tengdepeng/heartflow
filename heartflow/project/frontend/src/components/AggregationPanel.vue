@@ -220,7 +220,7 @@ function typeLabel(type: string): string {
   flex: 1;
   height: 8px;
   border-radius: var(--hf-r-xs);
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--hf-overlay-white-4);
   overflow: hidden;
 }
 .ag-bar-fill {
@@ -253,7 +253,7 @@ function typeLabel(type: string): string {
 .ag-item-track {
   height: 6px;
   border-radius: var(--hf-r-hair);
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--hf-overlay-white-3);
   overflow: hidden;
 }
 .ag-item-fill {

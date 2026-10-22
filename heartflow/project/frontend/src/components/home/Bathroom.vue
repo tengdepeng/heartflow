@@ -445,7 +445,7 @@ onMounted(() => {
   inset: 0;
   border-radius: var(--hf-r-lg);
   border: 2px solid rgba(200, 232, 240, 0.15);
-  background: rgba(0, 0, 0, 0.3);
+  background: var(--hf-overlay-black-9);
   box-shadow:
     0 0 30px rgba(200, 232, 240, 0.04),
     inset 0 0 40px rgba(200, 232, 240, 0.02);
@@ -556,7 +556,7 @@ onMounted(() => {
 .relax-panel {
   padding: var(--hf-s-xl);
   border-radius: var(--hf-r-lg);
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--hf-overlay-white-1);
   border: 1px solid rgba(200, 232, 240, 0.06);
   backdrop-filter: blur(8px);
 }
@@ -573,13 +573,13 @@ onMounted(() => {
   gap: var(--hf-s-md);
   padding: var(--hf-s-md) var(--hf-s-md);
   border-radius: var(--hf-r-md);
-  background: rgba(0, 0, 0, 0.2);
+  background: var(--hf-overlay-black-7);
   border: 1px solid rgba(200, 232, 240, 0.04);
   transition: all var(--hf-motion-xl) var(--hf-ease-base);
 }
 
 .relax-item:hover {
-  background: rgba(0, 0, 0, 0.3);
+  background: var(--hf-overlay-black-9);
   border-color: rgba(200, 232, 240, 0.08);
 }
 
@@ -630,7 +630,7 @@ onMounted(() => {
   height: 22px;
   border-radius: 50%;
   border: 1px solid rgba(200, 232, 240, 0.12);
-  background: rgba(0, 0, 0, 0.25);
+  background: var(--hf-overlay-black-8);
   color: rgba(200, 232, 240, 0.4);
   font-size: var(--hf-f-base);
   line-height: 1;
@@ -670,7 +670,7 @@ onMounted(() => {
   padding: var(--hf-s-xs) var(--hf-s-md);
   border-radius: var(--hf-r-pill);
   border: 1px solid rgba(200, 232, 240, 0.1);
-  background: rgba(0, 0, 0, 0.2);
+  background: var(--hf-overlay-black-7);
   color: rgba(224, 224, 224, 0.5);
   font-size: var(--hf-f-xs);
   letter-spacing: 0.5px;
@@ -713,7 +713,7 @@ onMounted(() => {
   padding: var(--hf-s-xs) var(--hf-s-sm);
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(200, 232, 240, 0.12);
-  background: rgba(0, 0, 0, 0.25);
+  background: var(--hf-overlay-black-8);
   color: #c8e8f0;
   font-size: var(--hf-f-sm);
   font-family: inherit;
@@ -773,7 +773,7 @@ onMounted(() => {
 .care-panel {
   padding: var(--hf-s-xl);
   border-radius: var(--hf-r-lg);
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--hf-overlay-white-1);
   border: 1px solid rgba(200, 232, 240, 0.06);
   backdrop-filter: blur(8px);
 }
@@ -792,7 +792,7 @@ onMounted(() => {
   gap: var(--hf-s-xs);
   padding: var(--hf-s-lg) var(--hf-s-sm);
   border-radius: var(--hf-r-md);
-  background: rgba(0, 0, 0, 0.2);
+  background: var(--hf-overlay-black-7);
   border: 1px solid rgba(200, 232, 240, 0.04);
   cursor: pointer;
   transition: all var(--hf-motion-xl) var(--hf-ease-base);
@@ -801,7 +801,7 @@ onMounted(() => {
 }
 
 .care-card:hover {
-  background: rgba(0, 0, 0, 0.3);
+  background: var(--hf-overlay-black-9);
   border-color: rgba(200, 232, 240, 0.1);
   transform: translateY(-1px);
 }
@@ -884,7 +884,7 @@ onMounted(() => {
   padding: var(--hf-s-md) var(--hf-s-3xl);
   border-radius: var(--hf-r-pill);
   border: 1px solid rgba(200, 232, 240, 0.1);
-  background: rgba(0, 0, 0, 0.2);
+  background: var(--hf-overlay-black-7);
   color: var(--text-disabled);
   cursor: pointer;
   transition: all var(--hf-motion-xl) var(--hf-ease-base);

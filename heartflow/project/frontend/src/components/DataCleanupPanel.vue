@@ -268,7 +268,7 @@ onMounted(refresh)
   font-size: var(--hf-f-sm);
   font-weight: var(--hf-fw-semibold);
   cursor: pointer;
-  color: #fff;
+  color: var(--hf-white);
   background: linear-gradient(135deg, #5b7cfa, #8a5bfa);
   transition: opacity var(--hf-motion-sm) var(--hf-ease-base);
 }

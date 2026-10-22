@@ -74,7 +74,7 @@ function variantOf(kindId: string) {
   gap: var(--hf-s-sm);
   padding: var(--hf-s-md);
   border-radius: var(--hf-r-lg);
-  background: rgba(0, 0, 0, 0.16);
+  background: var(--hf-overlay-black-5);
   box-shadow: inset 0 0 0 1px rgba(var(--accent-rgb), 0.1);
 }
 
@@ -123,7 +123,7 @@ function variantOf(kindId: string) {
   padding: var(--hf-s-xs) 0;
   border: none;
   border-radius: var(--hf-r-xs);
-  background: rgba(0, 0, 0, 0.2);
+  background: var(--hf-overlay-black-7);
   color: rgba(var(--accent-rgb), 0.55);
   font-size: var(--hf-f-xs);
   font-family: inherit;

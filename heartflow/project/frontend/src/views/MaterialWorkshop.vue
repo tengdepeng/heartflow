@@ -1118,7 +1118,7 @@ function handleSelectMetaphor(type: MetaphorType) {
   width: 14px;
   height: 14px;
   border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--hf-overlay-white-6);
   flex-shrink: 0;
 }
 
@@ -1294,7 +1294,7 @@ function handleSelectMetaphor(type: MetaphorType) {
   width: 28px;
   height: 28px;
   border-radius: var(--hf-r-xs);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--hf-overlay-white-6);
   flex-shrink: 0;
 }
 
@@ -1487,7 +1487,7 @@ function handleSelectMetaphor(type: MetaphorType) {
   width: 28px;
   height: 28px;
   border-radius: var(--hf-r-xs);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--hf-overlay-white-4);
   flex-shrink: 0;
 }
 

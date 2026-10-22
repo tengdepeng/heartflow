@@ -114,8 +114,8 @@ const termHits = computed(() => {
   display: flex;
   flex-direction: column;
   gap: var(--hf-s-md);
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: linear-gradient(160deg, var(--hf-overlay-white-4), var(--hf-overlay-white-1));
+  border: 1px solid var(--hf-overlay-white-7);
   border-radius: var(--hf-r-lg);
   padding: var(--hf-s-lg);
 }
@@ -135,8 +135,8 @@ const termHits = computed(() => {
   font-size: var(--hf-f-xs);
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: var(--hf-overlay-white-6);
+  border: 1px solid var(--hf-overlay-white-9);
   color: var(--text-soft, #c9c5bc);
 }
 .rvt-card {
@@ -145,8 +145,8 @@ const termHits = computed(() => {
   gap: var(--hf-s-sm);
   padding: var(--hf-s-md) var(--hf-s-md);
   border-radius: var(--hf-r-md);
-  background: rgba(0, 0, 0, 0.16);
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: var(--hf-overlay-black-5);
+  border: 1px solid var(--hf-overlay-white-5);
 }
 .rvt-card--warn {
   border-color: rgba(196, 106, 90, 0.35);
@@ -185,7 +185,7 @@ const termHits = computed(() => {
   height: 8px;
   border-radius: var(--hf-r-pill);
   overflow: hidden;
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--hf-overlay-white-4);
 }
 .rvt-stage-seg {
   height: 100%;
@@ -205,7 +205,7 @@ const termHits = computed(() => {
   font-size: var(--hf-f-xs);
   padding: var(--hf-s-xs) var(--hf-s-sm);
   border-radius: var(--hf-r-sm);
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--hf-overlay-white-2);
 }
 .rvt-row-name {
   opacity: 0.92;

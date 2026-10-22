@@ -268,8 +268,8 @@ onUnmounted(stopCamera)
   gap: var(--hf-s-xxs);
   padding: var(--hf-s-sm) var(--hf-s-xs);
   border-radius: var(--hf-r-sm);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--hf-overlay-white-4);
+  background: var(--hf-overlay-white-1);
   color: rgba(255, 255, 255, 0.5);
   font-size: var(--hf-f-xs);
   font-family: inherit;
@@ -331,7 +331,7 @@ onUnmounted(stopCamera)
   transform: translate(-50%, -50%);
   font-size: 64px;
   font-weight: var(--hf-fw-bold);
-  color: #fff;
+  color: var(--hf-white);
   text-shadow: 0 0 18px rgba(var(--accent-rgb), 0.9);
   animation: gcap-pulse 1s var(--hf-ease-out);
 }
@@ -350,7 +350,7 @@ onUnmounted(stopCamera)
   gap: var(--hf-s-xs);
   padding: var(--hf-s-lg);
   text-align: center;
-  background: rgba(0, 0, 0, 0.5);
+  background: var(--hf-overlay-black-12);
 }
 .gcap-idle-icon { font-size: var(--hf-icon-xl); }
 .gcap-idle-title { margin: 0; font-size: var(--hf-f-sm); color: rgba(255, 255, 255, 0.85); }
@@ -405,9 +405,9 @@ onUnmounted(stopCamera)
 .gcap-btn {
   padding: var(--hf-s-sm) var(--hf-s-lg);
   border-radius: var(--hf-r-sm);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--hf-overlay-white-7);
   background: var(--bg-surface);
-  color: rgba(255, 255, 255, 0.7);
+  color: var(--hf-overlay-white-12);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
@@ -424,8 +424,8 @@ onUnmounted(stopCamera)
   margin-top: var(--hf-s-md);
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-md);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--hf-overlay-white-4);
+  background: var(--hf-overlay-white-1);
 }
 .gcap-eval.is-good { border-color: rgba(138, 196, 138, 0.3); }
 .gcap-eval.is-fair { border-color: rgba(212, 184, 114, 0.3); }
@@ -433,7 +433,7 @@ onUnmounted(stopCamera)
 .gcap-eval-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: var(--hf-s-xs); }
 .gcap-eval-title { font-size: var(--hf-f-xs); font-weight: var(--hf-fw-semibold); color: rgba(255, 255, 255, 0.8); }
 .gcap-eval-score { font-size: var(--hf-f-xs); color: var(--accent); font-variant-numeric: tabular-nums; }
-.gcap-eval-row { display: flex; gap: var(--hf-s-xs); font-size: var(--hf-f-xs); color: rgba(255, 255, 255, 0.55); line-height: 1.5; margin-bottom: var(--hf-s-xxs); }
+.gcap-eval-row { display: flex; gap: var(--hf-s-xs); font-size: var(--hf-f-xs); color: var(--hf-overlay-white-11); line-height: 1.5; margin-bottom: var(--hf-s-xxs); }
 .gcap-eval-tag {
   flex-shrink: 0;
   font-size: var(--hf-f-micro);
@@ -452,7 +452,7 @@ onUnmounted(stopCamera)
   align-items: center;
   justify-content: space-between;
   font-size: var(--hf-f-xs);
-  color: rgba(255, 255, 255, 0.55);
+  color: var(--hf-overlay-white-11);
   margin-bottom: var(--hf-s-xs);
 }
 .gcap-clear {
@@ -470,7 +470,7 @@ onUnmounted(stopCamera)
   gap: var(--hf-s-sm);
   padding: var(--hf-s-xs) var(--hf-s-sm);
   border-radius: var(--hf-r-sm);
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--hf-overlay-white-1);
   margin-bottom: var(--hf-s-xs);
   font-size: var(--hf-f-xs);
 }

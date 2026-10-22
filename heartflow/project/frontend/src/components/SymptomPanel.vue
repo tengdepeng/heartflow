@@ -209,8 +209,8 @@ function submit() {
   margin-bottom: var(--hf-s-2xl);
   padding: var(--hf-s-lg);
   border-radius: var(--hf-r-lg);
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--hf-overlay-white-2);
+  border: 1px solid var(--hf-overlay-white-6);
 }
 .sp-head {
   display: flex;
@@ -232,7 +232,7 @@ function submit() {
   padding: var(--hf-s-md) var(--hf-s-md);
   border-radius: var(--hf-r-md);
   background: var(--bg-surface);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--hf-overlay-white-4);
   margin-bottom: var(--hf-s-md);
 }
 .sp-chips {
@@ -252,8 +252,8 @@ function submit() {
   min-width: 0;
   padding: var(--hf-s-xs) var(--hf-s-sm);
   border-radius: var(--hf-r-sm);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--hf-overlay-white-8);
+  background: var(--hf-overlay-white-3);
   color: inherit;
   font-size: var(--hf-f-xs);
   font-family: inherit;
@@ -263,7 +263,7 @@ function submit() {
 .sp-add-btn {
   padding: var(--hf-s-xs) var(--hf-s-md);
   border-radius: var(--hf-r-sm);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid var(--hf-overlay-white-9);
   background: transparent;
   color: inherit;
   font-size: var(--hf-f-xs);
@@ -281,7 +281,7 @@ function submit() {
 .sp-sev {
   padding: var(--hf-s-xs) var(--hf-s-md);
   border-radius: var(--hf-r-sm);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid var(--hf-overlay-white-9);
   background: transparent;
   color: inherit;
   font-size: var(--hf-f-xs);
@@ -289,7 +289,7 @@ function submit() {
   cursor: pointer;
   transition: border-color var(--hf-motion-md), color var(--hf-motion-md);
 }
-.sp-sev.is-on { background: rgba(255, 255, 255, 0.06); font-weight: var(--hf-fw-semibold); }
+.sp-sev.is-on { background: var(--hf-overlay-white-4); font-weight: var(--hf-fw-semibold); }
 .sp-submit-row {
   display: flex;
   align-items: center;
@@ -335,7 +335,7 @@ function submit() {
   padding: var(--hf-s-md) var(--hf-s-md);
   border-radius: var(--hf-r-md);
   background: var(--bg-surface);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--hf-overlay-white-4);
   margin-bottom: var(--hf-s-md);
 }
 .sp-stat-list { display: flex; flex-direction: column; gap: var(--hf-s-xs); }
@@ -360,7 +360,7 @@ function submit() {
   padding: var(--hf-s-md) var(--hf-s-md);
   border-radius: var(--hf-r-md);
   background: var(--bg-surface);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--hf-overlay-white-4);
   margin-bottom: var(--hf-s-md);
 }
 .sp-bars {
@@ -388,7 +388,7 @@ function submit() {
   max-width: 18px;
   height: 2px;
   border-radius: var(--hf-r-hair);
-  background: rgba(255, 255, 255, 0.14);
+  background: var(--hf-overlay-white-9);
 }
 .sp-empty {
   margin: 0;
@@ -402,7 +402,7 @@ function submit() {
   padding: var(--hf-s-md) var(--hf-s-md);
   border-radius: var(--hf-r-md);
   background: var(--bg-surface);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--hf-overlay-white-4);
   margin-bottom: var(--hf-s-md);
 }
 .sp-corr-list { display: flex; flex-direction: column; gap: var(--hf-s-sm); }
@@ -432,7 +432,7 @@ function submit() {
   padding: var(--hf-s-md) var(--hf-s-md);
   border-radius: var(--hf-r-md);
   background: var(--bg-surface);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--hf-overlay-white-4);
 }
 .sp-phase-list { display: flex; flex-direction: column; gap: var(--hf-s-xs); }
 .sp-phase-item {

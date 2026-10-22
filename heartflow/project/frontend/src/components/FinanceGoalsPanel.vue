@@ -229,7 +229,7 @@ function rebuildTimeline() {
   padding: var(--hf-s-lg);
   border-radius: var(--hf-r-lg);
   background: rgba(14, 16, 24, 0.42);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--hf-overlay-white-4);
   backdrop-filter: blur(10px);
 }
 .fg-panel-head {
@@ -256,7 +256,7 @@ function rebuildTimeline() {
   padding: var(--hf-s-md);
   border-radius: var(--hf-r-md);
   background: var(--bg-surface);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--hf-overlay-white-3);
 }
 .fg-block-label {
   font-size: var(--hf-f-xs);
@@ -273,9 +273,9 @@ function rebuildTimeline() {
 .fg-select,
 .fg-input {
   padding: var(--hf-s-sm) var(--hf-s-sm);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--hf-overlay-white-6);
   border-radius: var(--hf-r-sm);
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--hf-overlay-white-2);
   color: rgba(240, 242, 255, 0.85);
   font-size: var(--hf-f-xs);
   font-family: inherit;
@@ -288,8 +288,8 @@ function rebuildTimeline() {
 .fg-btn {
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-sm);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--hf-overlay-white-6);
+  background: var(--hf-overlay-white-3);
   color: rgba(240, 242, 255, 0.85);
   font-size: var(--hf-f-xs);
   font-family: inherit;
@@ -325,7 +325,7 @@ function rebuildTimeline() {
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.025);
-  border: 1px solid rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--hf-overlay-white-2);
 }
 .fg-goal-head {
   display: flex;
@@ -339,7 +339,7 @@ function rebuildTimeline() {
 .fg-goal-bar {
   height: 5px;
   border-radius: var(--hf-r-hair);
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--hf-overlay-white-4);
   overflow: hidden;
 }
 .fg-goal-bar-fill {
@@ -395,7 +395,7 @@ function rebuildTimeline() {
   padding: var(--hf-s-sm) var(--hf-s-sm);
   border-radius: var(--hf-r-sm);
   background: rgba(255, 255, 255, 0.025);
-  border: 1px solid rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--hf-overlay-white-2);
 }
 .fg-event-icon { width: 24px; text-align: center; flex: none; }
 .fg-event-body { flex: 1; display: flex; flex-direction: column; gap: var(--hf-s-xxs); }

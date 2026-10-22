@@ -425,7 +425,7 @@ function removeScene(id: string): void {
 }
 
 .rtp-input {
-  background: rgba(0, 0, 0, 0.2);
+  background: var(--hf-overlay-black-7);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
   border-radius: var(--hf-r-xs);
   padding: var(--hf-s-xs) var(--hf-s-sm);
@@ -583,7 +583,7 @@ function removeScene(id: string): void {
   z-index: calc(var(--hf-z-panel) + 100);
   display: grid;
   place-items: center;
-  background: rgba(0, 0, 0, 0.5);
+  background: var(--hf-overlay-black-12);
   backdrop-filter: blur(3px);
 }
 

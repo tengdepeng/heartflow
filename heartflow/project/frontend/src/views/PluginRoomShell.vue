@@ -172,8 +172,8 @@ function go(path: string): void {
   gap: var(--hf-s-xs);
   padding: var(--hf-s-lg) var(--hf-s-md);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: var(--hf-overlay-white-2);
+  border: 1px solid var(--hf-overlay-white-5);
 }
 .prs-meta-icon {
   font-size: var(--hf-icon-md);
@@ -223,7 +223,7 @@ function go(path: string): void {
 .prs-adj-link:hover {
   border-color: rgba(212, 165, 116, 0.45);
   background: rgba(212, 165, 116, 0.12);
-  color: #fff;
+  color: var(--hf-white);
 }
 .prs-adj-icon {
   font-size: var(--hf-icon-micro);

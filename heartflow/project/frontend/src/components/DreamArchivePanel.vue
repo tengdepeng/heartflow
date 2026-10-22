@@ -97,7 +97,7 @@ const insights = computed(() => dreamInsights(props.dreams, new Date()))
   gap: var(--hf-s-xxs);
   padding: var(--hf-s-sm) var(--hf-s-xs);
   border-radius: var(--hf-r-sm);
-  background: rgba(0, 0, 0, 0.18);
+  background: var(--hf-overlay-black-6);
 }
 .drm-stat-n { font-size: var(--hf-f-md); font-weight: var(--hf-fw-semibold); color: var(--accent); }
 .drm-stat-l { font-size: var(--hf-f-micro); color: rgba(var(--accent-rgb), 0.5); }
@@ -115,7 +115,7 @@ const insights = computed(() => dreamInsights(props.dreams, new Date()))
   flex: 1;
   height: 6px;
   border-radius: var(--hf-r-hair);
-  background: rgba(0, 0, 0, 0.2);
+  background: var(--hf-overlay-black-7);
   overflow: hidden;
 }
 .drm-mood-track i {
@@ -144,7 +144,7 @@ const insights = computed(() => dreamInsights(props.dreams, new Date()))
   margin: 0;
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-sm);
-  background: rgba(0, 0, 0, 0.18);
+  background: var(--hf-overlay-black-6);
   list-style: none;
 }
 .drm-insights li {

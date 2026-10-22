@@ -382,7 +382,7 @@ function weekday(d: string) { return ['日', '一', '二', '三', '四', '五', 
 .ms-tabs { display: flex; gap: var(--hf-s-sm); flex-wrap: wrap; }
 .ms-tab { padding: var(--hf-s-sm) var(--hf-s-lg); border-radius: var(--hf-r-pill); border: 1px solid rgba(140, 160, 200, 0.18); background: transparent; color: #aab4cd; font-size: var(--hf-f-sm); cursor: pointer; transition: all calc(var(--hf-motion-md) - 20ms); }
 .ms-tab:hover { background: rgba(120, 140, 200, 0.12); }
-.ms-tab.active { background: linear-gradient(135deg, #5b7bd8, #7c5cd8); color: #fff; border-color: transparent; }
+.ms-tab.active { background: linear-gradient(135deg, #5b7bd8, #7c5cd8); color: var(--hf-white); border-color: transparent; }
 
 .ms-filters { display: flex; flex-direction: column; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-lg); }
 .ms-fgroup { display: flex; align-items: center; gap: var(--hf-s-sm); flex-wrap: wrap; }
@@ -412,7 +412,7 @@ function weekday(d: string) { return ['日', '一', '二', '三', '四', '五', 
 .ms-btn-ghost { padding: var(--hf-s-xs) var(--hf-s-md); border-radius: var(--hf-r-pill); border: 1px solid rgba(140, 160, 200, 0.2); background: transparent; color: #b6c0d8; font-size: var(--hf-f-sm); cursor: pointer; }
 .ms-btn-ghost:hover:not(:disabled) { background: rgba(120, 140, 200, 0.12); }
 .ms-btn-ghost:disabled { opacity: .4; cursor: not-allowed; }
-.ms-btn-primary { padding: var(--hf-s-sm) var(--hf-s-lg); border-radius: var(--hf-r-pill); border: none; background: linear-gradient(135deg, #5b7bd8, #7c5cd8); color: #fff; font-size: var(--hf-f-sm); cursor: pointer; font-weight: var(--hf-fw-semibold); }
+.ms-btn-primary { padding: var(--hf-s-sm) var(--hf-s-lg); border-radius: var(--hf-r-pill); border: none; background: linear-gradient(135deg, #5b7bd8, #7c5cd8); color: var(--hf-white); font-size: var(--hf-f-sm); cursor: pointer; font-weight: var(--hf-fw-semibold); }
 .ms-btn-primary:disabled { opacity: .45; cursor: not-allowed; }
 
 .ms-step { text-align: center; padding: var(--hf-s-2xl) var(--hf-s-lg); background: rgba(30, 40, 70, 0.5); border-radius: var(--hf-r-lg); display: flex; flex-direction: column; align-items: center; gap: var(--hf-s-sm); }
@@ -433,7 +433,7 @@ function weekday(d: string) { return ['日', '一', '二', '三', '四', '五', 
 .ms-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--hf-s-sm); }
 .ms-step-item { display: flex; align-items: flex-start; gap: var(--hf-s-md); }
 .ms-check { flex: none; width: 26px; height: 26px; border-radius: 50%; border: 1px solid rgba(140, 160, 200, 0.3); background: transparent; color: #9fb0d4; font-size: var(--hf-f-sm); cursor: pointer; transition: all var(--hf-motion-sm); }
-.ms-check.done { background: #5b7bd8; border-color: #5b7bd8; color: #fff; }
+.ms-check.done { background: #5b7bd8; border-color: #5b7bd8; color: var(--hf-white); }
 .ms-step-item .ms-step-text { font-size: var(--hf-f-base); text-align: left; color: #cdd6ec; line-height: 1.6; max-width: none; }
 .ms-step-item .ms-step-text.done { color: #7c86a0; text-decoration: line-through; }
 .ms-ritual-actions { display: flex; justify-content: flex-end; }

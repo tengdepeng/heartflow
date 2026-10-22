@@ -317,7 +317,7 @@ function evolve(p: EvolutionPath) {
   gap: var(--hf-s-xxs);
   padding: var(--hf-s-sm);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--hf-overlay-white-1);
   border: 1px solid var(--border-color, rgba(255, 255, 255, 0.06));
 }
 .bep-stat-value {
@@ -348,7 +348,7 @@ function evolve(p: EvolutionPath) {
   flex: 1;
   height: 6px;
   border-radius: var(--hf-r-hair);
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--hf-overlay-white-4);
   overflow: hidden;
 }
 .bep-dist-fill {
@@ -373,7 +373,7 @@ function evolve(p: EvolutionPath) {
   gap: var(--hf-s-sm);
   padding: var(--hf-s-sm) var(--hf-s-sm);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--hf-overlay-white-1);
   border: 1px solid var(--border-color, rgba(255, 255, 255, 0.07));
 }
 .bep-avail-icon {
@@ -400,7 +400,7 @@ function evolve(p: EvolutionPath) {
   gap: var(--hf-s-sm);
   padding: var(--hf-s-sm);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--hf-overlay-white-1);
   border: 1px solid var(--border-color, rgba(255, 255, 255, 0.07));
 }
 .bep-path-head {
@@ -475,7 +475,7 @@ function evolve(p: EvolutionPath) {
   flex: 1;
   height: 5px;
   border-radius: var(--hf-r-hair);
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--hf-overlay-white-4);
   overflow: hidden;
 }
 .bep-req-fill {

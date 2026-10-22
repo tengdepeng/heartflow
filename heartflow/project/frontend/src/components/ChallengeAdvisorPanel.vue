@@ -156,7 +156,7 @@ function diffColor(d: keyof typeof HABIT_DIFFICULTY_META): string {
 .cap-profile-stats { flex: 1; display: flex; gap: var(--hf-s-xs); }
 .cap-stat {
   flex: 1; display: flex; flex-direction: column; align-items: center; gap: var(--hf-s-xxs);
-  padding: var(--hf-s-sm) var(--hf-s-xxs); border-radius: var(--hf-r-md); background: rgba(0, 0, 0, 0.12);
+  padding: var(--hf-s-sm) var(--hf-s-xxs); border-radius: var(--hf-r-md); background: var(--hf-overlay-black-3);
 }
 .cap-stat b { font-size: var(--hf-f-base); font-weight: var(--hf-fw-semibold); color: var(--text-primary, #e8e0d8); font-variant-numeric: tabular-nums; }
 .cap-stat span { font-size: var(--hf-f-micro); color: var(--text-muted, rgba(232, 224, 216, 0.44)); }
@@ -198,7 +198,7 @@ function diffColor(d: keyof typeof HABIT_DIFFICULTY_META): string {
 .cap-rec-meta { display: flex; gap: var(--hf-s-xs); flex-wrap: wrap; }
 .cap-rec-chip {
   font-size: var(--hf-f-micro); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-md);
-  background: rgba(0, 0, 0, 0.15); border: 1px solid var(--border, #334155);
+  background: var(--hf-overlay-black-4); border: 1px solid var(--border, #334155);
 }
 .cap-rec-actions { display: flex; align-items: center; gap: var(--hf-s-sm); }
 .cap-rec-reward { font-size: var(--hf-f-xs); color: var(--text-muted, rgba(232, 224, 216, 0.44)); }

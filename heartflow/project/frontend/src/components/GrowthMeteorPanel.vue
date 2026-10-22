@@ -156,7 +156,7 @@ refresh()
 .gmp-domains { margin-bottom: var(--hf-s-md); }
 .gmp-domain { display: flex; align-items: center; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-xs); }
 .gmp-domain-label { width: 30px; font-size: var(--hf-f-xs); }
-.gmp-domain-bar { flex: 1; height: 7px; border-radius: var(--hf-r-xs); background: rgba(255, 255, 255, 0.07); overflow: hidden; }
+.gmp-domain-bar { flex: 1; height: 7px; border-radius: var(--hf-r-xs); background: var(--hf-overlay-white-5); overflow: hidden; }
 .gmp-domain-bar i { display: block; height: 100%; border-radius: var(--hf-r-xs); }
 .gmp-domain-count { font-size: var(--hf-f-xs); color: rgba(200, 180, 160, 0.6); width: 18px; text-align: right; }
 
@@ -165,7 +165,7 @@ refresh()
 .gmp-stage-chip { font-size: var(--hf-f-xs); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-sm); background: rgba(var(--accent-rgb), 0.08); border: 1px solid rgba(var(--accent-rgb), 0.12); color: rgba(200, 180, 160, 0.7); }
 
 /* ---- 习惯审视 ---- */
-.gmp-habits { margin-bottom: var(--hf-s-md); padding: var(--hf-s-sm) var(--hf-s-md); border-radius: var(--hf-r-md); background: rgba(0, 0, 0, 0.15); border: 1px solid rgba(var(--accent-rgb), 0.08); }
+.gmp-habits { margin-bottom: var(--hf-s-md); padding: var(--hf-s-sm) var(--hf-s-md); border-radius: var(--hf-r-md); background: var(--hf-overlay-black-4); border: 1px solid rgba(var(--accent-rgb), 0.08); }
 .gmp-habits h4 { font-size: var(--hf-f-xs); margin: 0 0 var(--hf-s-xs); color: rgba(200, 180, 160, 0.6); font-weight: var(--hf-fw-medium); }
 .gmp-habits p { font-size: var(--hf-f-xs); margin: 0 0 var(--hf-s-xxs); line-height: 1.6; }
 .gmp-habit-strong { color: #7bd15a; }

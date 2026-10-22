@@ -96,7 +96,7 @@ const ringStyle = computed(() => ({
   padding: var(--hf-s-lg);
   border-radius: var(--hf-r-lg);
   background: rgba(14, 16, 24, 0.42);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--hf-overlay-white-4);
   backdrop-filter: blur(10px);
 }
 .ta-panel-head {
@@ -123,7 +123,7 @@ const ringStyle = computed(() => ({
   padding: var(--hf-s-md);
   border-radius: var(--hf-r-md);
   background: var(--bg-surface);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--hf-overlay-white-3);
 }
 .ta-block-label {
   font-size: var(--hf-f-xs);
@@ -206,7 +206,7 @@ const ringStyle = computed(() => ({
   flex: 1;
   height: 5px;
   border-radius: var(--hf-r-hair);
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--hf-overlay-white-4);
   overflow: hidden;
 }
 .ta-type-fill {

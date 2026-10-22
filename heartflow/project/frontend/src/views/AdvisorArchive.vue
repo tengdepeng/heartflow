@@ -375,7 +375,7 @@ function goBack() {
   gap: var(--hf-s-sm);
   padding: var(--hf-s-md);
   border-radius: var(--hf-r-md);
-  background: rgba(0,0,0,0.15);
+  background: var(--hf-overlay-black-4);
 }
 .aar-info-row {
   display: flex;

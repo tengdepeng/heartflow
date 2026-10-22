@@ -223,7 +223,7 @@ function resetAll(): void {
 .spr-stat {
   display: flex; flex-direction: column; gap: var(--hf-s-xxs);
   padding: var(--hf-s-md) var(--hf-s-md); border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(138, 154, 122, 0.08);
+  background: var(--hf-overlay-white-1); border: 1px solid rgba(138, 154, 122, 0.08);
 }
 .spr-stat-num { font-size: var(--hf-f-xl); font-weight: var(--hf-fw-semibold); color: #8a9a7a; line-height: 1.1; }
 .spr-stat-num i { font-style: normal; font-size: var(--hf-f-xs); opacity: 0.6; margin-left: var(--hf-s-xxs); }
@@ -231,7 +231,7 @@ function resetAll(): void {
 
 .spr-block {
   padding: var(--hf-s-md); border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(138, 154, 122, 0.06);
+  background: var(--hf-overlay-white-1); border: 1px solid rgba(138, 154, 122, 0.06);
 }
 .spr-block-title { margin: 0 0 var(--hf-s-sm); font-size: var(--hf-f-xs); letter-spacing: 1px; color: rgba(232, 228, 216, 0.75); }
 .spr-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--hf-s-sm); }
@@ -241,7 +241,7 @@ function resetAll(): void {
 .spr-strategy-label { width: 58px; text-align: right; opacity: 0.65; flex-shrink: 0; }
 .spr-strategy-track {
   flex: 1; height: 5px; border-radius: var(--hf-r-hair); overflow: hidden;
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--hf-overlay-white-4);
 }
 .spr-strategy-track i {
   display: block; height: 100%; border-radius: var(--hf-r-hair);

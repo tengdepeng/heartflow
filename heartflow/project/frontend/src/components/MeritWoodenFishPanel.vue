@@ -83,7 +83,7 @@ const { merit, today, soundOn, isEmpty, knock, toggleSound } = useMeritWoodenFis
   height: 36px;
   border: 1px solid rgba(212, 163, 90, 0.4);
   border-radius: var(--hf-r-md);
-  background: rgba(0, 0, 0, 0.2);
+  background: var(--hf-overlay-black-7);
   font-size: var(--hf-f-md);
   cursor: pointer;
   transition: transform var(--hf-motion-sm) var(--hf-ease-base), background var(--hf-motion-sm) var(--hf-ease-base);
@@ -122,9 +122,9 @@ const { merit, today, soundOn, isEmpty, knock, toggleSound } = useMeritWoodenFis
     radial-gradient(circle at 38% 32%, rgba(255, 236, 200, 0.35), transparent 45%),
     linear-gradient(150deg, #7a4f2a, #5a371c 60%, #43280f);
   box-shadow:
-    inset 0 -6px 14px rgba(0, 0, 0, 0.4),
+    inset 0 -6px 14px var(--hf-overlay-black-11),
     inset 0 6px 12px rgba(255, 220, 170, 0.18),
-    0 8px 20px rgba(0, 0, 0, 0.35);
+    0 8px 20px var(--hf-overlay-black-10);
   transition: transform calc(var(--hf-motion-sm) - 30ms) var(--hf-ease-base);
 }
 

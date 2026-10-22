@@ -563,7 +563,7 @@ onMounted(() => {
   width: 26px;
   height: 26px;
   border-radius: var(--hf-r-sm);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--hf-overlay-white-6);
   flex-shrink: 0;
 }
 

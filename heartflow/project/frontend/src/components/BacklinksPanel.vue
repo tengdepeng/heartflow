@@ -75,9 +75,9 @@ function open(id: string) {
   flex-direction: column;
   gap: var(--hf-s-sm);
   padding: var(--hf-s-md);
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  border: 1px solid var(--hf-overlay-white-5);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--hf-overlay-white-1);
 }
 
 .bl-section {
@@ -108,7 +108,7 @@ function open(id: string) {
   align-items: center;
   gap: var(--hf-s-xs);
   font-size: var(--hf-f-sm);
-  color: rgba(255, 255, 255, 0.7);
+  color: var(--hf-overlay-white-12);
   padding: var(--hf-s-xs) var(--hf-s-sm);
   border-radius: var(--hf-r-xs);
   cursor: pointer;
@@ -117,7 +117,7 @@ function open(id: string) {
 
 .bl-item:hover {
   background: rgba(124, 92, 252, 0.12);
-  color: #fff;
+  color: var(--hf-white);
 }
 
 .bl-dir {
@@ -128,7 +128,7 @@ function open(id: string) {
 .bl-block {
   margin-left: var(--hf-s-xs);
   font-size: var(--hf-f-xs);
-  color: rgba(255, 255, 255, 0.4);
+  color: var(--hf-overlay-white-10);
   font-style: italic;
 }
 </style>

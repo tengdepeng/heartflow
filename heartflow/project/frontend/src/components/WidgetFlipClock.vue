@@ -79,7 +79,7 @@ onBeforeUnmount(() => {
   color: #eef2fb;
   font-variant-numeric: tabular-nums;
   letter-spacing: 1px;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+  text-shadow: 0 1px 2px var(--hf-overlay-black-12);
 }
 .wfc-card-sm { min-width: 34px; }
 .wfc-card-sm .wfc-num { font-size: var(--hf-f-xl); color: #b8c6e6; }

@@ -135,7 +135,7 @@ function getHeatColor(intensity: number, hasData: boolean): string {
 
 .hour-label {
   font-size: var(--hf-f-micro);
-  color: rgba(255, 255, 255, 0.4);
+  color: var(--hf-overlay-white-10);
   line-height: 1;
 }
 

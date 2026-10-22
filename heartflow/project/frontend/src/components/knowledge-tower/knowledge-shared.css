@@ -600,7 +600,7 @@
   background: rgba(var(--accent-rgb), 0.15);
   border: 1px solid rgba(var(--accent-rgb), 0.25);
   font-size: var(--hf-f-xs);
-  color: #fff;
+  color: var(--hf-white);
   cursor: grab;
   white-space: nowrap;
   transform: translate(-50%, -50%);
@@ -2526,7 +2526,7 @@
   top: 4px;
   bottom: 4px;
   width: 2px;
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--hf-overlay-white-6);
   border-radius: var(--hf-r-hair);
 }
 

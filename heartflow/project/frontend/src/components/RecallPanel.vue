@@ -227,7 +227,7 @@ onMounted(() => {
   padding: var(--hf-s-md) var(--hf-s-lg);
   border-radius: var(--hf-r-md);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
-  background: linear-gradient(178deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.015));
+  background: linear-gradient(178deg, var(--hf-overlay-white-3), rgba(255, 255, 255, 0.015));
   backdrop-filter: blur(3px) saturate(1.4);
   -webkit-backdrop-filter: blur(3px) saturate(1.4);
 }

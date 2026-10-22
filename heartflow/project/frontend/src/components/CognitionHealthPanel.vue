@@ -154,7 +154,7 @@ function barPct(p: number): string {
   padding: var(--hf-s-lg) var(--hf-s-lg);
   border: 1px solid rgba(var(--accent-rgb, 212, 165, 116), 0.22);
   border-radius: var(--hf-r-lg);
-  background: linear-gradient(160deg, rgba(var(--accent-rgb, 212, 165, 116), 0.08), rgba(0, 0, 0, 0.15) 70%);
+  background: linear-gradient(160deg, rgba(var(--accent-rgb, 212, 165, 116), 0.08), var(--hf-overlay-black-4) 70%);
 }
 .chp-head {
   display: flex;
@@ -206,7 +206,7 @@ function barPct(p: number): string {
   margin-top: var(--hf-s-sm);
   height: 7px;
   border-radius: var(--hf-r-pill);
-  background: rgba(255, 255, 255, 0.1);
+  background: var(--hf-overlay-white-7);
   overflow: hidden;
 }
 .chp-bar-fill { height: 100%; border-radius: var(--hf-r-pill); }
@@ -231,7 +231,7 @@ function barPct(p: number): string {
   padding: var(--hf-s-xs) var(--hf-s-sm);
   border-left: 2px solid var(--accent, #d4a574);
   font-size: var(--hf-f-xs);
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--hf-overlay-white-3);
   border-radius: 0 var(--hf-r-sm) var(--hf-r-sm) 0;
 }
 .chp-empty { font-size: var(--hf-f-xs); opacity: 0.7; margin: var(--hf-s-md) 0 0; }
@@ -243,7 +243,7 @@ function barPct(p: number): string {
 .chp-stat {
   padding: var(--hf-s-sm);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--hf-overlay-white-3);
   text-align: center;
 }
 .chp-stat-num { display: block; font-size: var(--hf-f-xl); }
@@ -263,7 +263,7 @@ function barPct(p: number): string {
 .chp-insight-item {
   padding: var(--hf-s-sm) var(--hf-s-sm);
   border-radius: var(--hf-r-sm);
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--hf-overlay-white-3);
   font-size: var(--hf-f-xs);
 }
 .chp-insight-title { display: block; font-weight: var(--hf-fw-semibold); }
@@ -272,7 +272,7 @@ function barPct(p: number): string {
 .chp-mood-card {
   padding: var(--hf-s-sm);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--hf-overlay-white-3);
   display: flex;
   flex-direction: column;
   gap: var(--hf-s-xs);

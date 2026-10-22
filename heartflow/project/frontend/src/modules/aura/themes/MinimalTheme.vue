@@ -28,7 +28,7 @@ const wispStyle = computed(() => ({
   inset: 0;
   pointer-events: none;
   overflow: hidden;
-  background: radial-gradient(ellipse at 50% 60%, transparent 60%, rgba(0, 0, 0, 0.25) 100%);
+  background: radial-gradient(ellipse at 50% 60%, transparent 60%, var(--hf-overlay-black-8) 100%);
 }
 .minimal__wisp {
   position: absolute;

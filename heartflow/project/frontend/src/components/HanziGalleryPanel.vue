@@ -257,7 +257,7 @@ function rowPct(count: number): string {
 .hgp-detail-st { display: inline-block; width: fit-content; font-size: var(--hf-f-micro); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-xs); background: rgba(var(--accent-rgb), 0.1); color: var(--accent); }
 .hgp-detail-meaning { font-size: var(--hf-f-sm); color: var(--text-low); margin: var(--hf-s-sm) 0 var(--hf-s-sm); line-height: 1.6; }
 .hgp-detail-words { display: flex; flex-wrap: wrap; gap: var(--hf-s-xs); margin-bottom: var(--hf-s-sm); }
-.hgp-word { font-size: var(--hf-f-xs); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-xs); background: rgba(255, 255, 255, 0.06); color: var(--text-sign-row, var(--text-dim)); }
+.hgp-word { font-size: var(--hf-f-xs); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-xs); background: var(--hf-overlay-white-4); color: var(--text-sign-row, var(--text-dim)); }
 .hgp-collect {
   padding: var(--hf-s-xs) var(--hf-s-md); border-radius: var(--hf-r-sm); border: 1px solid rgba(var(--accent-rgb), 0.25);
   background: rgba(var(--accent-rgb), 0.12); color: var(--accent); font-size: var(--hf-f-xs); cursor: pointer; font-family: inherit;
@@ -272,7 +272,7 @@ function rowPct(count: number): string {
 .hgp-metric span { font-size: var(--hf-f-micro); color: var(--text-faint); }
 .hgp-arch-row { display: flex; align-items: center; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-xs); }
 .hgp-arch-label { width: 40px; font-size: var(--hf-f-xs); color: var(--text-dim); }
-.hgp-arch-bar { flex: 1; height: 7px; border-radius: var(--hf-r-xs); background: rgba(255, 255, 255, 0.06); overflow: hidden; }
+.hgp-arch-bar { flex: 1; height: 7px; border-radius: var(--hf-r-xs); background: var(--hf-overlay-white-4); overflow: hidden; }
 .hgp-arch-bar i { display: block; height: 100%; border-radius: var(--hf-r-xs); background: var(--accent); transition: width var(--hf-motion-xl); }
 .hgp-arch-n { font-size: var(--hf-f-xs); color: var(--text-dim); width: 18px; text-align: right; }
 .hgp-insights { margin: var(--hf-s-sm) 0 0; padding-left: var(--hf-s-lg); }
