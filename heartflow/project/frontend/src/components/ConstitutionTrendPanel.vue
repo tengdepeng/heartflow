@@ -141,7 +141,7 @@ function fmtDate(iso: string): string {
   gap: var(--hf-s-sm);
   padding: var(--hf-s-md);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
 }
 .ctp-block-label {
   font-size: var(--hf-f-xs);
@@ -177,7 +177,7 @@ function fmtDate(iso: string): string {
 .ctp-trend-badge.stable,
 .ctp-change-badge.shifted {
   background: rgba(160, 124, 140, 0.2);
-  color: #a07c8c;
+  color: var(--accent-purple);
 }
 .ctp-stability-text,
 .ctp-trend-change {
@@ -251,7 +251,7 @@ function fmtDate(iso: string): string {
   color: #c46a5a;
 }
 .ctp-score-trend.stable {
-  color: #a07c8c;
+  color: var(--accent-purple);
 }
 .ctp-score-dims {
   display: flex;

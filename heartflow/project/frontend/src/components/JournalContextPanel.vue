@@ -107,7 +107,7 @@ function apply(card: SuggestionCard): void {
   border-radius: var(--hf-r-pill);
   font-size: var(--hf-f-xs);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
   color: var(--text-primary, #e8e0d8);
 }
 .jcp-chip-icon {
@@ -121,7 +121,7 @@ function apply(card: SuggestionCard): void {
   font-weight: var(--hf-fw-semibold);
 }
 .jcp-chip--focus { border-color: rgba(240, 192, 64, 0.4); }
-.jcp-chip--focus .jcp-chip-value { color: #f0c040; }
+.jcp-chip--focus .jcp-chip-value { color: var(--warning); }
 .jcp-chip--emotion { border-color: rgba(200, 138, 160, 0.4); }
 .jcp-chip--emotion .jcp-chip-value { color: #c88aa0; }
 .jcp-chip--weather { border-color: rgba(128, 184, 208, 0.4); }
@@ -200,7 +200,7 @@ function apply(card: SuggestionCard): void {
   flex-shrink: 0;
   font-size: var(--hf-f-xs);
   font-weight: var(--hf-fw-semibold);
-  color: #f0c040;
+  color: var(--warning);
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
   background: rgba(240, 192, 64, 0.1);

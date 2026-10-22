@@ -215,7 +215,7 @@ function pct(r: number): string {
 
 .etp-trend--improving { color: #8fe0b0; }
 .etp-trend--declining { color: #e08a8a; }
-.etp-trend--stable { color: #f0c040; }
+.etp-trend--stable { color: var(--warning); }
 .etp-trend--volatile { color: #e0a0c0; }
 
 .etp-metrics {
@@ -232,7 +232,7 @@ function pct(r: number): string {
   gap: var(--hf-s-xxs);
   padding: var(--hf-s-sm) var(--hf-s-xs);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
   border: 1px solid rgba(255, 255, 255, 0.06);
 }
 
@@ -302,14 +302,14 @@ function pct(r: number): string {
   gap: var(--hf-s-sm);
   padding: var(--hf-s-sm) var(--hf-s-sm);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
   border: 1px solid rgba(255, 255, 255, 0.06);
   margin-bottom: var(--hf-s-xs);
   flex-wrap: wrap;
 }
 
 .etp-pattern-name { font-size: var(--hf-f-sm); color: rgba(255, 255, 255, 0.9); font-weight: var(--hf-fw-medium); }
-.etp-pattern-conf { font-size: var(--hf-f-xs); color: #f0c040; }
+.etp-pattern-conf { font-size: var(--hf-f-xs); color: var(--warning); }
 .etp-pattern-desc { flex: 1 1 100%; font-size: var(--hf-f-xs); color: rgba(255, 255, 255, 0.5); line-height: 1.5; }
 
 .etp-pred-row {
@@ -325,7 +325,7 @@ function pct(r: number): string {
   gap: var(--hf-s-xxs);
   padding: var(--hf-s-sm) var(--hf-s-xs);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
   border: 1px solid rgba(255, 255, 255, 0.06);
 }
 

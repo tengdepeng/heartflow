@@ -326,7 +326,7 @@ function clearErrors(): void {
 }
 
 .dscp-stat b {
-  color: #f0c040;
+  color: var(--warning);
   font-variant-numeric: tabular-nums;
   margin-right: var(--hf-s-xs);
 }
@@ -356,7 +356,7 @@ function clearErrors(): void {
   gap: var(--hf-s-xs);
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
   border: 1px solid transparent;
 }
 
@@ -392,7 +392,7 @@ function clearErrors(): void {
 .dscp-badge--connecting,
 .dscp-badge--reconnecting {
   background: rgba(240, 192, 64, 0.18);
-  color: #f0c040;
+  color: var(--warning);
 }
 
 .dscp-badge--connected {
@@ -542,7 +542,7 @@ function clearErrors(): void {
 .dscp-btn--primary {
   border-color: rgba(240, 192, 64, 0.5);
   background: rgba(240, 192, 64, 0.16);
-  color: #f0c040;
+  color: var(--warning);
 }
 
 .dscp-btn--connect {

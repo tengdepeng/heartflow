@@ -368,7 +368,7 @@ onUnmounted(() => {
   resize: none;
   padding: var(--hf-s-md) var(--hf-s-md);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
   border: 1px solid rgba(184, 208, 232, 0.12);
   color: var(--text-primary);
   font-family: inherit;

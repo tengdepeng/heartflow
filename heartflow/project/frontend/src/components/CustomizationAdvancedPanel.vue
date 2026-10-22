@@ -195,7 +195,7 @@ function restoreSnapshot(id: string) {
   gap: var(--hf-s-sm);
   padding: var(--hf-s-md);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
   border: 1px solid rgba(255, 255, 255, 0.05);
 }
 .ca-block-label {
@@ -258,7 +258,7 @@ function restoreSnapshot(id: string) {
 .ca-btn-primary {
   background: rgba(107, 159, 196, 0.12);
   border-color: rgba(107, 159, 196, 0.3);
-  color: #6b9fc4;
+  color: var(--accent-blue);
 }
 .ca-btn:disabled {
   opacity: 0.35;
@@ -278,7 +278,7 @@ function restoreSnapshot(id: string) {
   gap: var(--hf-s-sm);
   padding: var(--hf-s-sm) var(--hf-s-sm);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
   border: 1px solid rgba(255, 255, 255, 0.05);
 }
 .ca-item.active {
@@ -336,7 +336,7 @@ function restoreSnapshot(id: string) {
   padding: var(--hf-s-xs) var(--hf-s-sm);
   border-radius: var(--hf-r-md);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
   color: var(--text-medium);
   font-size: var(--hf-f-xs);
   font-family: inherit;
@@ -348,7 +348,7 @@ function restoreSnapshot(id: string) {
 .ca-chip.active {
   background: rgba(107, 159, 196, 0.12);
   border-color: rgba(107, 159, 196, 0.35);
-  color: #6b9fc4;
+  color: var(--accent-blue);
 }
 .ca-empty {
   margin: 0;

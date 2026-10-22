@@ -281,7 +281,7 @@ function removeRule(ruleId: string) {
 }
 
 .rule-btn:hover { background: rgba(var(--accent-rgb), 0.08); color: rgba(var(--accent-rgb), 0.5); }
-.rule-btn-del:hover { color: #ef4444; }
+.rule-btn-del:hover { color: var(--error); }
 
 .rule-detail {
   display: flex;

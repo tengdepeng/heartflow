@@ -978,7 +978,7 @@ const recentLogs = computed(() =>
   --amber-text-muted: var(--text-secondary);
   --amber-border: rgba(var(--accent-rgb), 0.12);
   --amber-card-bg: var(--bg-card);
-  --amber-card-hover: rgba(55, 48, 40, 0.7);
+  --amber-card-hover: var(--bg-card-hover);
   --amber-bg-start: var(--bg-primary);
   --amber-bg-mid1: var(--bg-deep);
   --amber-bg-mid2: var(--bg-surface-alt);

@@ -256,7 +256,7 @@ function onSelectType(t: MeditationType) {
   padding: var(--hf-s-xs) var(--hf-s-sm);
   border-radius: var(--hf-r-lg);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
   color: rgba(255, 255, 255, 0.65);
   font-size: var(--hf-f-xs);
   cursor: pointer;
@@ -425,7 +425,7 @@ function onSelectType(t: MeditationType) {
   gap: var(--hf-s-xs);
   margin-top: var(--hf-s-md);
   padding: var(--hf-s-xs) var(--hf-s-md);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(255, 255, 255, 0.07);
   font-size: 0.78rem;
@@ -521,7 +521,7 @@ function onSelectType(t: MeditationType) {
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
   color: rgba(255, 255, 255, 0.55);
   font-size: var(--hf-f-micro);
   cursor: pointer;

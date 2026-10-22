@@ -80,7 +80,7 @@ onMounted(load)
   flex: 1 1 auto;
   min-width: 0;
   border-radius: var(--hf-r-lg);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
   border: 1px solid rgba(255, 255, 255, 0.06);
   overflow: hidden;
 }

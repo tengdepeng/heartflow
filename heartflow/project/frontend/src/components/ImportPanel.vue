@@ -113,7 +113,7 @@ function confirm(): void {
 
 .imp-controls { display: flex; align-items: center; gap: var(--hf-s-sm); flex-wrap: wrap; margin-bottom: var(--hf-s-sm); }
 .imp-file {
-  background: #6b9fc4;
+  background: var(--accent-blue);
   color: #0c1216;
   border-radius: var(--hf-r-sm);
   padding: var(--hf-s-sm) var(--hf-s-md);
@@ -124,7 +124,7 @@ function confirm(): void {
 .imp-file input { display: none; }
 .imp-src { font-size: var(--hf-f-xs); color: #8a9a7a; }
 .imp-src--alipay { color: #8a9a7a; }
-.imp-src--wechat { color: #6b9fc4; }
+.imp-src--wechat { color: var(--accent-blue); }
 .imp-src--unionpay { color: #e0a96d; }
 .imp-count { font-size: var(--hf-f-xs); color: #8a9a7a; }
 

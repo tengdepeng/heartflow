@@ -275,7 +275,7 @@ const recentRecords = computed(() =>
 .rp-form {
   padding: var(--hf-s-md) var(--hf-s-md);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
   border: 1px solid rgba(255, 255, 255, 0.06);
   margin-bottom: var(--hf-s-md);
 }
@@ -324,7 +324,7 @@ const recentRecords = computed(() =>
   gap: var(--hf-s-lg);
   padding: var(--hf-s-md) var(--hf-s-md);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
   border: 1px solid rgba(255, 255, 255, 0.06);
   margin-bottom: var(--hf-s-md);
   flex-wrap: wrap;
@@ -384,7 +384,7 @@ const recentRecords = computed(() =>
 .rp-breakdown {
   padding: var(--hf-s-md) var(--hf-s-md);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
   border: 1px solid rgba(255, 255, 255, 0.06);
   margin-bottom: var(--hf-s-md);
 }
@@ -406,7 +406,7 @@ const recentRecords = computed(() =>
   display: block;
   height: 100%;
   border-radius: var(--hf-r-hair);
-  background: #6b9fc4;
+  background: var(--accent-blue);
   transition: width var(--hf-motion-2xl);
 }
 .rp-comp-score { font-size: var(--hf-f-xs); text-align: right; opacity: 0.85; }
@@ -422,7 +422,7 @@ const recentRecords = computed(() =>
 .rp-records {
   padding: var(--hf-s-md) var(--hf-s-md);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
   border: 1px solid rgba(255, 255, 255, 0.06);
   margin-bottom: var(--hf-s-md);
 }

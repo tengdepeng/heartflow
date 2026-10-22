@@ -148,8 +148,8 @@ function pct(v: number): string {
 }
 .swp-badge-gold {
   color: var(--accent-warm, #f0c040);
-  border-color: color-mix(in srgb, #f0c040 45%, transparent);
-  background: color-mix(in srgb, #f0c040 12%, transparent);
+  border-color: color-mix(in srgb, var(--warning) 45%, transparent);
+  background: color-mix(in srgb, var(--warning) 12%, transparent);
 }
 .swp-badge-neutral {
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
@@ -282,7 +282,7 @@ function pct(v: number): string {
   width: 0;
   height: 100%;
   border-radius: var(--hf-r-pill);
-  background: #f0c040;
+  background: var(--warning);
   transition: width var(--hf-motion-xl) var(--hf-ease-base);
 }
 .swp-hbar-fill--breadth {
@@ -315,7 +315,7 @@ function pct(v: number): string {
   color: var(--text-primary, #e8e0d8);
 }
 .swp-insight-mark {
-  color: #f0c040;
+  color: var(--warning);
   flex-shrink: 0;
 }
 </style>

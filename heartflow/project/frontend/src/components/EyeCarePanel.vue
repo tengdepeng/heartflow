@@ -113,7 +113,7 @@ function onBrightness(e: Event) {
 }
 .ec-status.on {
   background: rgba(52, 211, 153, 0.15);
-  color: #34d399;
+  color: var(--success);
 }
 .ec-block {
   padding: var(--hf-s-md) 0;

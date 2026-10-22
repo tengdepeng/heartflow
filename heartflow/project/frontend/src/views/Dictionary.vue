@@ -563,7 +563,7 @@ function importDict(e: Event) {
   transition: all var(--hf-motion-lg);
 }
 .entry-card:hover {
-  background: rgba(55, 48, 40, 0.7);
+  background: var(--bg-card-hover);
   border-color: rgba(var(--accent-rgb), 0.15);
 }
 .entry-head {
@@ -809,7 +809,7 @@ function importDict(e: Event) {
 }
 .archive-btn.restore-btn:hover {
   border-color: rgba(52, 211, 153, 0.2);
-  color: #34d399;
+  color: var(--success);
 }
 
 /* 归档切换行 */
@@ -845,7 +845,7 @@ function importDict(e: Event) {
 }
 .shelf-slot:hover {
   border-color: rgba(var(--accent-rgb), 0.15);
-  background: rgba(55, 48, 40, 0.7);
+  background: var(--bg-card-hover);
 }
 .shelf-slot.expanded {
   border-color: rgba(var(--accent-rgb), 0.2);

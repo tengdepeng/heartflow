@@ -151,7 +151,7 @@ function typeColor(t: VisitType): string {
   gap: var(--hf-s-sm);
   padding: var(--hf-s-md);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
   border: 1px solid rgba(255, 255, 255, 0.05);
 }
 .fp-block-label {
@@ -172,7 +172,7 @@ function typeColor(t: VisitType): string {
   gap: var(--hf-s-xxs);
   padding: var(--hf-s-sm) var(--hf-s-xs);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
 }
 .fp-stat-num {
   font-size: var(--hf-f-lg);
@@ -241,7 +241,7 @@ function typeColor(t: VisitType): string {
 .fp-btn-primary {
   background: rgba(107, 159, 196, 0.12);
   border-color: rgba(107, 159, 196, 0.3);
-  color: #6b9fc4;
+  color: var(--accent-blue);
 }
 .fp-btn:disabled {
   opacity: 0.35;
@@ -261,7 +261,7 @@ function typeColor(t: VisitType): string {
   gap: var(--hf-s-sm);
   padding: var(--hf-s-sm) var(--hf-s-sm);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
   border: 1px solid rgba(255, 255, 255, 0.05);
 }
 .fp-item-icon {

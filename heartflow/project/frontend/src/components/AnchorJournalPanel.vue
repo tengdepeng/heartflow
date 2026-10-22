@@ -315,7 +315,7 @@ function applySuggestion(payload: { prefill: string; type: JournalType }) {
 .ajp-stat-value {
   font-size: var(--hf-f-md);
   font-weight: var(--hf-fw-bold);
-  color: #f0c040;
+  color: var(--warning);
 }
 .ajp-stat-label {
   font-size: var(--hf-f-xs);
@@ -330,7 +330,7 @@ function applySuggestion(payload: { prefill: string; type: JournalType }) {
   padding: var(--hf-s-xs) var(--hf-s-sm);
   border: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
   color: var(--text-primary, #e8e0d8);
   font-size: var(--hf-f-xs);
   outline: none;
@@ -345,7 +345,7 @@ function applySuggestion(payload: { prefill: string; type: JournalType }) {
   padding: var(--hf-s-xs) var(--hf-s-sm);
   border: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
   color: var(--text-primary, #e8e0d8);
   font-size: var(--hf-f-xs);
   outline: none;
@@ -378,16 +378,16 @@ function applySuggestion(payload: { prefill: string; type: JournalType }) {
   font-size: var(--hf-f-lg);
   border: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
   cursor: pointer;
   transition: all var(--hf-motion-md);
 }
 .ajp-mood-chip:hover {
-  border-color: #f0c040;
+  border-color: var(--warning);
   transform: translateY(-1px);
 }
 .ajp-mood-chip.on {
-  border-color: #f0c040;
+  border-color: var(--warning);
   background: rgba(240, 192, 64, 0.12);
   box-shadow: 0 0 8px rgba(240, 192, 64, 0.2);
 }
@@ -413,8 +413,8 @@ function applySuggestion(payload: { prefill: string; type: JournalType }) {
   min-height: var(--hf-ctrl-mini);
 }
 .ajp-type-chip.on {
-  border-color: #f0c040;
-  color: #f0c040;
+  border-color: var(--warning);
+  color: var(--warning);
   background: rgba(240, 192, 64, 0.08);
 }
 .ajp-row {
@@ -434,16 +434,16 @@ function applySuggestion(payload: { prefill: string; type: JournalType }) {
   white-space: nowrap;
 }
 .ajp-btn:hover {
-  border-color: #f0c040;
-  color: #f0c040;
+  border-color: var(--warning);
+  color: var(--warning);
 }
 .ajp-btn:disabled {
   opacity: 0.4;
   cursor: not-allowed;
 }
 .ajp-btn--primary {
-  border-color: #f0c040;
-  color: #f0c040;
+  border-color: var(--warning);
+  color: var(--warning);
 }
 .ajp-btn--danger {
   border-color: rgba(196, 106, 90, 0.4);
@@ -561,7 +561,7 @@ function applySuggestion(payload: { prefill: string; type: JournalType }) {
   border-radius: var(--hf-r-pill);
   background: rgba(240, 192, 64, 0.08);
   border: 1px solid rgba(240, 192, 64, 0.25);
-  color: #f0c040;
+  color: var(--warning);
   font-size: var(--hf-f-xs);
 }
 .ajp-year-tags,

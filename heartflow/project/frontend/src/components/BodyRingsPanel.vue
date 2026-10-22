@@ -152,7 +152,7 @@ function trendHeight(tier: number): string {
 }
 .ring-label {
   font-size: var(--hf-f-sm);
-  color: #6b9fc4;
+  color: var(--accent-blue);
 }
 .ring-dots {
   display: flex;
@@ -166,7 +166,7 @@ function trendHeight(tier: number): string {
   transition: background var(--hf-motion-md), transform var(--hf-motion-md);
 }
 .ring-dot.on {
-  background: linear-gradient(135deg, #6b9fc4, #5ab8a0);
+  background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
   transform: scale(1.05);
 }
 .ring-value {
@@ -190,7 +190,7 @@ function trendHeight(tier: number): string {
 .trend-bar.lv1 { background: rgba(107, 159, 196, 0.35); }
 .trend-bar.lv2 { background: rgba(107, 159, 196, 0.55); }
 .trend-bar.lv3 { background: rgba(107, 159, 196, 0.78); }
-.trend-bar.lv4 { background: linear-gradient(180deg, #5ab8a0, #6b9fc4); }
+.trend-bar.lv4 { background: linear-gradient(180deg, var(--accent-cyan), var(--accent-blue)); }
 .ring-control {
   display: flex;
   gap: var(--hf-s-sm);
@@ -233,7 +233,7 @@ function trendHeight(tier: number): string {
   transition: all var(--hf-motion-sm);
 }
 .feeling-btn.active {
-  background: linear-gradient(135deg, #6b9fc4, #5ab8a0);
+  background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
   border-color: transparent;
   color: #fff;
   font-weight: var(--hf-fw-semibold);

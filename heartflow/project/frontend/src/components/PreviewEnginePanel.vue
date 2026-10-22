@@ -171,7 +171,7 @@ function fmtTime(iso: string): string {
   gap: var(--hf-s-sm);
   padding: var(--hf-s-md);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
   border: 1px solid rgba(255, 255, 255, 0.05);
 }
 .pe-block-label {
@@ -199,7 +199,7 @@ function fmtTime(iso: string): string {
 .pe-btn-primary {
   background: rgba(107, 159, 196, 0.12);
   border-color: rgba(107, 159, 196, 0.3);
-  color: #6b9fc4;
+  color: var(--accent-blue);
 }
 .pe-btn-danger {
   background: rgba(196, 106, 90, 0.1);
@@ -224,7 +224,7 @@ function fmtTime(iso: string): string {
 }
 .pe-previewing {
   font-size: var(--hf-f-xs);
-  color: #5ab8a0;
+  color: var(--accent-cyan);
   flex: 1;
 }
 .pe-list {
@@ -241,7 +241,7 @@ function fmtTime(iso: string): string {
   gap: var(--hf-s-sm);
   padding: var(--hf-s-sm) var(--hf-s-sm);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
   border: 1px solid rgba(255, 255, 255, 0.05);
 }
 .pe-item-desc {

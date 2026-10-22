@@ -568,7 +568,7 @@ void openGoalEditor
 .bsf-book-side { display: flex; align-items: center; gap: var(--hf-s-sm); flex-wrap: wrap; }
 .bsf-stars { display: inline-flex; gap: var(--hf-s-xxs); }
 .bsf-star { border: none; background: transparent; cursor: pointer; font-size: var(--hf-f-base); line-height: 1; color: rgba(var(--accent-rgb), 0.25); padding: 0 var(--hf-s-xxs); transition: color var(--hf-motion-sm); }
-.bsf-star.on { color: #f0c040; }
+.bsf-star.on { color: var(--warning); }
 .bsf-select {
   background: rgba(0,0,0,0.25);
   border: 1px solid rgba(var(--accent-rgb), 0.15);

@@ -168,7 +168,7 @@ const heatmapMonthLabel = computed(() => {
   align-items: center;
   padding: var(--hf-s-sm) var(--hf-s-xs);
   border-radius: var(--hf-r-sm);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
   border: 1px solid rgba(255, 255, 255, 0.06);
 }
 .ls-stat-value {

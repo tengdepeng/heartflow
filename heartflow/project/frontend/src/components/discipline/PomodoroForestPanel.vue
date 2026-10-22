@@ -427,7 +427,7 @@ onMounted(() => {
   line-height: 1.1;
   color: var(--accent, #d4a574);
 }
-.pfp-fq-score.lv-优秀 { color: #34d399; }
+.pfp-fq-score.lv-优秀 { color: var(--success); }
 .pfp-fq-score.lv-良好 { color: #a3e635; }
 .pfp-fq-score.lv-一般 { color: var(--accent, #d4a574); }
 .pfp-fq-score.lv-待提升 { color: #f87171; }

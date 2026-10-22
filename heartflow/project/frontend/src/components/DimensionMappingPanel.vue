@@ -265,7 +265,7 @@ const posResult = computed(() => result.value.value as { normalized: number; coo
   gap: var(--hf-s-sm);
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
   border: 1px solid transparent;
   cursor: pointer;
   transition: border-color var(--hf-motion-md), background var(--hf-motion-md);
@@ -333,12 +333,12 @@ const posResult = computed(() => result.value.value as { normalized: number; coo
 .dmp-demo-dim {
   font-size: var(--hf-f-sm);
   font-weight: var(--hf-fw-semibold);
-  color: #f0c040;
+  color: var(--warning);
 }
 
 .dmp-slider {
   width: 100%;
-  accent-color: #f0c040;
+  accent-color: var(--warning);
 }
 
 .dmp-demo-value {
@@ -388,7 +388,7 @@ const posResult = computed(() => result.value.value as { normalized: number; coo
   width: 56px;
   height: 56px;
   border-radius: 50%;
-  background: #f0c040;
+  background: var(--warning);
 }
 
 .dmp-track {
@@ -405,7 +405,7 @@ const posResult = computed(() => result.value.value as { normalized: number; coo
   width: 14px;
   height: 14px;
   border-radius: 50%;
-  background: #f0c040;
+  background: var(--warning);
   transform: translate(-50%, -50%);
 }
 

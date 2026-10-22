@@ -219,7 +219,7 @@ onMounted(() => companion.tickDaily())
   font-family: inherit;
 }
 .dcp-name-input::placeholder {
-  color: rgba(232, 224, 216, 0.34);
+  color: var(--text-faint);
 }
 .dcp-adopt-btn {
   padding: var(--hf-s-sm) var(--hf-s-xl);

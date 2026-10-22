@@ -225,7 +225,7 @@ function fmtTime(iso: string) {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #f0c040;
+  background: var(--warning);
   flex-shrink: 0;
 }
 .sr-record-dot.done {

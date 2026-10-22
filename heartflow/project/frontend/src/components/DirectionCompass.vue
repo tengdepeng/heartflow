@@ -320,7 +320,7 @@ function diamondPoints(p: { x: number; y: number }): string {
 .dc-chong { fill: none; stroke: #d9736b; stroke-width: 2; }
 .dc-chong-label { fill: #d9736b; font-size: 10px; text-anchor: middle; font-family: inherit; }
 .dc-hub { fill: rgba(255, 255, 255, 0.06); stroke: rgba(212, 165, 116, 0.5); stroke-width: 1; }
-.dc-hub-gz { fill: #e8e0d8; font-size: var(--hf-f-sm); font-weight: var(--hf-fw-bold); text-anchor: middle; font-family: inherit; }
+.dc-hub-gz { fill: var(--text-primary); font-size: var(--hf-f-sm); font-weight: var(--hf-fw-bold); text-anchor: middle; font-family: inherit; }
 .dc-hub-sub { fill: rgba(232, 224, 216, 0.45); font-size: var(--hf-f-micro); text-anchor: middle; font-family: inherit; }
 
 .dc-legend {

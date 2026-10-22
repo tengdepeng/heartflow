@@ -209,7 +209,7 @@ function fmtDate(iso: string) {
   gap: var(--hf-s-md);
   padding: var(--hf-s-lg) var(--hf-s-xl);
   border-radius: var(--hf-r-lg);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
   border: 1px solid rgba(255, 255, 255, 0.07);
 }
 
@@ -278,7 +278,7 @@ function fmtDate(iso: string) {
   font-size: var(--hf-f-xs);
   opacity: 0.5;
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
 }
 
 .btl-timeline {
@@ -287,7 +287,7 @@ function fmtDate(iso: string) {
   gap: var(--hf-s-sm);
   padding: var(--hf-s-md);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
   border: 1px solid rgba(255, 255, 255, 0.06);
 }
 
@@ -406,7 +406,7 @@ function fmtDate(iso: string) {
   gap: var(--hf-s-sm);
   padding: var(--hf-s-md);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
   border: 1px solid rgba(255, 255, 255, 0.06);
 }
 
@@ -506,7 +506,7 @@ function fmtDate(iso: string) {
   gap: var(--hf-s-sm);
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
   border: 1px solid rgba(255, 255, 255, 0.06);
 }
 
@@ -555,7 +555,7 @@ function fmtDate(iso: string) {
   gap: var(--hf-s-sm);
   padding: var(--hf-s-md);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
   border: 1px solid rgba(255, 255, 255, 0.06);
 }
 
@@ -588,7 +588,7 @@ function fmtDate(iso: string) {
   padding: var(--hf-s-xs) var(--hf-s-sm);
   border-radius: var(--hf-r-sm);
   border: 1px solid transparent;
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
   font-size: var(--hf-f-xs);
 }
 

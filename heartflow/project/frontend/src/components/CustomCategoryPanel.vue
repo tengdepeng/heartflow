@@ -227,7 +227,7 @@ function cancelEdit(): void {
 .ccp-del:disabled { opacity: 0.3; cursor: not-allowed; }
 
 .ccp-edit { background: #1a1e18; border: 1px solid #3a443a; border-radius: var(--hf-r-md); padding: var(--hf-s-sm); margin-bottom: var(--hf-s-md); }
-.ccp-edit-h { font-size: var(--hf-f-xs); color: #f0c040; font-weight: var(--hf-fw-semibold); margin-bottom: var(--hf-s-sm); }
+.ccp-edit-h { font-size: var(--hf-f-xs); color: var(--warning); font-weight: var(--hf-fw-semibold); margin-bottom: var(--hf-s-sm); }
 .ccp-edit-actions { display: flex; justify-content: flex-end; gap: var(--hf-s-sm); margin-top: var(--hf-s-sm); }
 
 .ccp-form { border-top: 1px solid #2c312b; padding-top: var(--hf-s-sm); }
@@ -249,5 +249,5 @@ function cancelEdit(): void {
   min-height: 24px;
   min-width: 24px;
 }
-.ccp-swatch-btn.on { border-color: #f0c040; box-shadow: 0 0 0 1px #f0c040; }
+.ccp-swatch-btn.on { border-color: var(--warning); box-shadow: 0 0 0 1px var(--warning); }
 </style>

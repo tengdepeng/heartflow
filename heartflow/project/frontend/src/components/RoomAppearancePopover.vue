@@ -378,7 +378,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
 .rap-preview {
   border-radius: var(--hf-r-md);
   border: 1px solid rgba(var(--accent-rgb, 212, 165, 116), 0.12);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
   overflow: hidden;
   /* padding 变化平滑过渡（ease-out-quart） */
   transition: --room-content-pad calc(var(--hf-motion-xl) + 50ms) var(--hf-ease-out-soft);
@@ -493,7 +493,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
   gap: var(--hf-s-sm);
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
   border: 1px solid rgba(255, 255, 255, 0.05);
 }
 .rap-switch {

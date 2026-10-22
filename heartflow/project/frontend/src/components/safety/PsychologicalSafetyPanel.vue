@@ -294,7 +294,7 @@ function onMoodInput() {
 
 .mood-tag.sadness {
   background: rgba(99, 102, 241, 0.15);
-  color: #a07c8c;
+  color: var(--accent-purple);
 }
 
 .mood-tag.anger {

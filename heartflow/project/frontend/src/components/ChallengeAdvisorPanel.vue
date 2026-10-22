@@ -185,7 +185,7 @@ function diffColor(d: keyof typeof HABIT_DIFFICULTY_META): string {
   border: 1px solid var(--border, #334155);
 }
 .cap-rec.pr-high { border-left: 3px solid var(--accent, #d4a574); }
-.cap-rec.pr-medium { border-left: 3px solid #6b9fc4; }
+.cap-rec.pr-medium { border-left: 3px solid var(--accent-blue); }
 .cap-rec.pr-low { border-left: 3px solid #8a9a7a; }
 .cap-rec-head { display: flex; align-items: center; justify-content: space-between; }
 .cap-rec-title { font-size: var(--hf-f-sm); font-weight: var(--hf-fw-semibold); color: var(--text-primary, #e8e0d8); }

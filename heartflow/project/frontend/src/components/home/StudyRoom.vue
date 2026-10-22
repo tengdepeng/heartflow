@@ -612,7 +612,7 @@ onMounted(() => {
   gap: var(--hf-s-xxs);
   padding: var(--hf-s-xxs);
   border-radius: var(--hf-r-sm);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
   border: 1px solid rgba(240, 213, 176, 0.08);
 }
 
@@ -678,7 +678,7 @@ onMounted(() => {
   margin: 0 0 var(--hf-s-md);
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
   border: 1px solid rgba(240, 213, 176, 0.08);
 }
 
@@ -1212,7 +1212,7 @@ onMounted(() => {
 
 .detail-badge--crystal {
   background: rgba(90, 184, 160, 0.12);
-  color: #5ab8a0;
+  color: var(--accent-cyan);
   border-color: rgba(90, 184, 160, 0.15);
 }
 

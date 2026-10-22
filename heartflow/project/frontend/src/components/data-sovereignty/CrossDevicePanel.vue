@@ -617,7 +617,7 @@ onUnmounted(() => {
   padding: var(--hf-s-md);
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
 }
 .cd-token-box {
   display: flex;
@@ -683,7 +683,7 @@ onUnmounted(() => {
   gap: var(--hf-s-sm);
   padding: var(--hf-s-sm) var(--hf-s-sm);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
 }
 .cd-device-name,
 .cd-history-room {

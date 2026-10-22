@@ -1710,7 +1710,7 @@ section h3 {
 }
 .wm-suggestion.sev-high {
   background: rgba(255, 107, 107, 0.1);
-  border-left: 2px solid #ff6b6b;
+  border-left: 2px solid var(--danger);
 }
 .wm-suggestion.sev-medium {
   background: rgba(255, 193, 7, 0.08);
@@ -1777,10 +1777,10 @@ section h3 {
 }
 .tag-strength {
   background: rgba(52, 211, 153, 0.12);
-  color: #34d399;
+  color: var(--success);
 }
 .tag-weakness {
   background: rgba(239, 68, 68, 0.1);
-  color: #ef4444;
+  color: var(--error);
 }
 </style>

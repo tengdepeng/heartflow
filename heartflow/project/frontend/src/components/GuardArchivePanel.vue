@@ -169,8 +169,8 @@ refresh()
 .guardarch-perm { display: flex; align-items: center; gap: var(--hf-s-xs); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-pill); background: var(--bg-card, rgba(255,255,255,0.04)); }
 .guardarch-perm-label { font-size: var(--hf-f-xs); color: rgba(226, 220, 240, 0.6); }
 .guardarch-perm-status { font-size: var(--hf-f-xs); }
-.guardarch-perm-status.authorized { color: #34d399; }
-.guardarch-perm-status.unauthorized { color: #f0c040; }
+.guardarch-perm-status.authorized { color: var(--success); }
+.guardarch-perm-status.unauthorized { color: var(--warning); }
 .guardarch-perm-status.revoked { color: #f87171; }
 
 .guardarch-insights { list-style: none; margin: 0; padding: var(--hf-s-md) 0 0; border-top: 1px dashed rgba(var(--accent-rgb), 0.14); display: flex; flex-direction: column; gap: var(--hf-s-sm); }

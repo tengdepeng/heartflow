@@ -380,7 +380,7 @@ function flash(kind: 'ok' | 'warn' | 'err', text: string): void {
   font-size: var(--hf-f-sm);
   cursor: pointer;
   border: none;
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
   color: var(--text-primary, #e8e0d8);
   transition: background var(--hf-motion-md) var(--hf-ease-base), color var(--hf-motion-md) var(--hf-ease-base);
 }
@@ -394,7 +394,7 @@ function flash(kind: 'ok' | 'warn' | 'err', text: string): void {
   padding: var(--hf-s-lg) var(--hf-s-xl);
   margin-bottom: var(--hf-s-lg);
   border-radius: var(--hf-r-lg);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
   border: 1px solid rgba(255, 255, 255, 0.07);
 }
 .search-input {

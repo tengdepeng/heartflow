@@ -132,7 +132,7 @@ const indicatorStyle = computed(() => ({
   gap: var(--hf-s-xs);
   padding: var(--hf-s-xs);
   border-radius: var(--radius-md, 10px);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   font-family: var(--font-body-zh);
   -webkit-tap-highlight-color: transparent;

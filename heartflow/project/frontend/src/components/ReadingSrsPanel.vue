@@ -120,7 +120,7 @@ function barHeight(count: number): string {
 .srs-num {
   font-size: var(--hf-f-lg);
   font-weight: var(--hf-fw-bold);
-  color: #6b9fc4;
+  color: var(--accent-blue);
 }
 .srs-label {
   font-size: var(--hf-f-xs);
@@ -153,7 +153,7 @@ function barHeight(count: number): string {
   width: 70%;
   min-height: 3px;
   border-radius: var(--hf-r-xs) var(--hf-r-xs) 0 0;
-  background: linear-gradient(180deg, #5ab8a0, #6b9fc4);
+  background: linear-gradient(180deg, var(--accent-cyan), var(--accent-blue));
 }
 .srs-curve-x {
   font-size: var(--hf-f-micro);

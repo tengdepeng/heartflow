@@ -118,7 +118,7 @@ function warmthColor(w: number): string {
   gap: var(--hf-s-sm);
   padding: var(--hf-s-md);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
   border: 1px solid rgba(255, 255, 255, 0.05);
 }
 .es-block-label {
@@ -152,7 +152,7 @@ function warmthColor(w: number): string {
   height: 64px;
   padding: var(--hf-s-xs);
   border-radius: var(--hf-r-sm);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
 }
 .es-curve-col {
   flex: 1;
@@ -183,7 +183,7 @@ function warmthColor(w: number): string {
 }
 .es-slider-row em {
   font-style: normal;
-  color: #f0c040;
+  color: var(--warning);
 }
 .es-toggle-row input[type='checkbox'] {
   accent-color: #8a9a7a;

@@ -144,7 +144,7 @@ onMounted(scoreToday)
   gap: var(--hf-s-sm);
   padding: var(--hf-s-md);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
   border: 1px solid rgba(255, 255, 255, 0.05);
 }
 .ob-block-label {
@@ -253,12 +253,12 @@ onMounted(scoreToday)
 }
 .ob-slider-row em {
   font-style: normal;
-  color: #f0c040;
+  color: var(--warning);
 }
 .ob-slider-row input[type='range'] {
   flex: 1;
   max-width: 200px;
-  accent-color: #6b9fc4;
+  accent-color: var(--accent-blue);
 }
 .ob-toggle-row input[type='checkbox'] {
   accent-color: #8a9a7a;
@@ -270,7 +270,7 @@ onMounted(scoreToday)
   height: 72px;
   padding: var(--hf-s-xs);
   border-radius: var(--hf-r-sm);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
 }
 .ob-trend-col {
   flex: 1;

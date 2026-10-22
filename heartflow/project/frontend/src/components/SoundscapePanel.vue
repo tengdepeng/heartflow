@@ -157,7 +157,7 @@ const breathHint = '跟随光球：胀大时缓缓吸气，缩小时慢慢呼气
   text-align: left;
 }
 .scp-item.active {
-  border-color: #f0c040;
+  border-color: var(--warning);
   background: rgba(240, 192, 64, 0.08);
 }
 .scp-item-name {
@@ -166,7 +166,7 @@ const breathHint = '跟随光球：胀大时缓缓吸气，缩小时慢慢呼气
   color: var(--text-primary, #e8e0d8);
 }
 .scp-item.active .scp-item-name {
-  color: #f0c040;
+  color: var(--warning);
 }
 .scp-item-ambient {
   font-size: var(--hf-f-xs);
@@ -298,7 +298,7 @@ const breathHint = '跟随光球：胀大时缓缓吸气，缩小时慢慢呼气
 .scp-volume-value {
   font-size: var(--hf-f-sm);
   font-weight: var(--hf-fw-semibold);
-  color: #f0c040;
+  color: var(--warning);
 }
 .scp-volume-bar {
   height: 6px;
@@ -309,7 +309,7 @@ const breathHint = '跟随光球：胀大时缓缓吸气，缩小时慢慢呼气
 .scp-volume-fill {
   height: 100%;
   border-radius: var(--hf-r-hair);
-  background: #f0c040;
+  background: var(--warning);
   transition: width var(--hf-motion-md);
 }
 .scp-volume-btns {
@@ -327,7 +327,7 @@ const breathHint = '跟随光球：胀大时缓缓吸气，缩小时慢慢呼气
   transition: all var(--hf-motion-md);
 }
 .scp-btn:hover {
-  border-color: #f0c040;
-  color: #f0c040;
+  border-color: var(--warning);
+  color: var(--warning);
 }
 </style>

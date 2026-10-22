@@ -256,7 +256,7 @@ onMounted(() => {
 .lp-card {
   border-radius: var(--hf-r-sm);
   padding: var(--hf-s-sm);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
   border: 1px solid rgba(255, 255, 255, 0.06);
   transition: all var(--hf-motion-md);
   position: relative;

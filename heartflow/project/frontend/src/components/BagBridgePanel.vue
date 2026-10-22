@@ -182,7 +182,7 @@ function pathTargetLabel(t: string): string {
   padding: var(--hf-s-md) var(--hf-s-md);
   border: 1px solid var(--bbp-line);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
 }
 
 .bbp-card-t {

@@ -96,7 +96,7 @@ onMounted(() => {
 .zim-branch { font-weight: var(--hf-fw-bold); font-size: var(--hf-f-base); }
 .zim-sub { font-size: var(--hf-f-xs); opacity: 0.7; }
 .zim-element { font-style: normal; font-size: var(--hf-f-xs); color: #a7e3c9; }
-.zim-season { color: #f0c040; }
+.zim-season { color: var(--warning); }
 .zim-picker { display: inline-flex; gap: var(--hf-s-xs); }
 .zim-w { border: none; background: transparent; cursor: pointer; font-size: var(--hf-f-base); opacity: 0.6; }
 .zim-w.active { opacity: 1; transform: scale(1.15); }

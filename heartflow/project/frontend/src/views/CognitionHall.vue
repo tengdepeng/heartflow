@@ -1220,8 +1220,8 @@ section h3 {
 .cog-med-mood { margin-top: var(--hf-s-sm); padding: var(--hf-s-sm) var(--hf-s-md); border-radius: var(--hf-r-sm); background: rgba(var(--accent-rgb), 0.04); display: flex; justify-content: space-between; align-items: center; }
 .cog-med-mood-label { font-size: var(--hf-f-xs); color: rgba(var(--accent-rgb), 0.5); }
 .cog-med-mood-value { font-size: var(--hf-f-base); font-weight: var(--hf-fw-medium); }
-.cog-med-mood-value.positive { color: #34d399; }
-.cog-med-mood-value.negative { color: #ef4444; }
+.cog-med-mood-value.positive { color: var(--success); }
+.cog-med-mood-value.negative { color: var(--error); }
 
 @media (max-width: 639px) {
   .cog-meditation-grid { grid-template-columns: repeat(2, 1fr); }

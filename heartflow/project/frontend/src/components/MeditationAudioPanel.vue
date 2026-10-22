@@ -440,7 +440,7 @@ watch(recommendedId, (id) => {
   align-items: center;
   gap: var(--hf-s-sm);
   padding: var(--hf-s-sm) var(--hf-s-md);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(255, 255, 255, 0.07);
   transition: background var(--hf-motion-sm), border-color var(--hf-motion-sm);

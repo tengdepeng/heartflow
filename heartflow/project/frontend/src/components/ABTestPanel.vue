@@ -390,8 +390,8 @@ function formatTime(ts: string): string {
   cursor: pointer;
 }
 .abp-tab.on {
-  border-color: #f0c040;
-  color: #f0c040;
+  border-color: var(--warning);
+  color: var(--warning);
   background: rgba(240, 192, 64, 0.08);
 }
 .abp-stats {
@@ -413,7 +413,7 @@ function formatTime(ts: string): string {
 .abp-stat-value {
   font-size: var(--hf-f-lg);
   font-weight: var(--hf-fw-semibold);
-  color: #f0c040;
+  color: var(--warning);
 }
 .abp-stat-label {
   font-size: var(--hf-f-xs);
@@ -441,10 +441,10 @@ function formatTime(ts: string): string {
 }
 .abp-btn {
   padding: var(--hf-s-xs) var(--hf-s-md);
-  border: 1px solid #f0c040;
+  border: 1px solid var(--warning);
   border-radius: var(--hf-r-sm);
   background: rgba(240, 192, 64, 0.08);
-  color: #f0c040;
+  color: var(--warning);
   font-size: var(--hf-f-xs);
   cursor: pointer;
 }
@@ -457,7 +457,7 @@ function formatTime(ts: string): string {
 .abp-report {
   padding: var(--hf-s-md) var(--hf-s-md);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
   border: 1px solid var(--border-color, rgba(255, 255, 255, 0.06));
 }
 .abp-exp-head,
@@ -482,7 +482,7 @@ function formatTime(ts: string): string {
 }
 .st-draft {
   background: rgba(107, 159, 196, 0.14);
-  color: #6b9fc4;
+  color: var(--accent-blue);
 }
 .st-running {
   background: rgba(138, 154, 122, 0.14);
@@ -490,7 +490,7 @@ function formatTime(ts: string): string {
 }
 .st-stopped {
   background: rgba(240, 192, 64, 0.12);
-  color: #f0c040;
+  color: var(--warning);
 }
 .st-completed {
   background: rgba(138, 154, 122, 0.14);
@@ -534,7 +534,7 @@ function formatTime(ts: string): string {
 }
 .abp-sample-need-state.is-pending {
   background: rgba(240, 192, 64, 0.12);
-  color: #f0c040;
+  color: var(--warning);
 }
 .abp-sample-need-stat {
   flex-basis: 100%;
@@ -545,7 +545,7 @@ function formatTime(ts: string): string {
   padding: var(--hf-s-xs) var(--hf-s-sm);
   border-radius: var(--hf-r-sm);
   background: rgba(240, 192, 64, 0.08);
-  color: #f0c040;
+  color: var(--warning);
   font-size: var(--hf-f-xs);
 }
 .abp-exp-actions {
@@ -571,7 +571,7 @@ function formatTime(ts: string): string {
 }
 .abp-btn--small:hover {
   border-color: rgba(240, 192, 64, 0.4);
-  color: #f0c040;
+  color: var(--warning);
 }
 .abp-variant-list {
   display: flex;
@@ -581,7 +581,7 @@ function formatTime(ts: string): string {
 .abp-variant {
   padding: var(--hf-s-md) var(--hf-s-md);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
   border: 1px solid var(--border-color, rgba(255, 255, 255, 0.06));
 }
 .abp-variant-head {
@@ -597,7 +597,7 @@ function formatTime(ts: string): string {
 }
 .abp-winner {
   font-size: var(--hf-f-xs);
-  color: #f0c040;
+  color: var(--warning);
 }
 .abp-sig {
   font-size: var(--hf-f-micro);
@@ -619,13 +619,13 @@ function formatTime(ts: string): string {
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-sm);
   background: rgba(240, 192, 64, 0.08);
-  color: #f0c040;
+  color: var(--warning);
   font-size: var(--hf-f-xs);
 }
 .abp-report-winner {
   margin-top: var(--hf-s-sm);
   font-size: var(--hf-f-xs);
-  color: #f0c040;
+  color: var(--warning);
 }
 .abp-report-rec {
   font-size: var(--hf-f-xs);

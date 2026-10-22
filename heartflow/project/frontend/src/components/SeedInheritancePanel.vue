@@ -428,7 +428,7 @@ function toggleLog(id: string) {
   cursor: pointer;
   transition: all var(--hf-motion-md);
 }
-.log-item:hover { background: rgba(55, 48, 40, 0.7); }
+.log-item:hover { background: var(--bg-card-hover); }
 .log-item.revoked {
   opacity: 0.45;
   cursor: default;

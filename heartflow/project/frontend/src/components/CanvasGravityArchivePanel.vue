@@ -177,7 +177,7 @@ function fmtTime(iso: string): string {
   padding: var(--hf-s-sm) var(--hf-s-xs);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
 }
 .cga-cell b {
   font-size: var(--hf-f-lg);
@@ -226,7 +226,7 @@ function fmtTime(iso: string): string {
   padding: var(--hf-s-sm) var(--hf-s-sm);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: var(--hf-r-sm);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
 }
 .cga-row-top {
   display: flex;

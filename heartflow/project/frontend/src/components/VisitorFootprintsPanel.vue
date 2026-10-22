@@ -193,7 +193,7 @@ function shortTime(iso: string): string {
 .vfp-stat-value {
   font-size: var(--hf-f-md);
   font-weight: var(--hf-fw-bold);
-  color: #f0c040;
+  color: var(--warning);
 }
 .vfp-stat-label {
   font-size: var(--hf-f-xs);
@@ -218,7 +218,7 @@ function shortTime(iso: string): string {
   padding: var(--hf-s-xs) var(--hf-s-sm);
   border-radius: var(--hf-r-md);
   border: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
   color: var(--text-primary, #e8e0d8);
   font-size: var(--hf-f-xs);
   outline: none;
@@ -243,8 +243,8 @@ function shortTime(iso: string): string {
   min-height: var(--hf-ctrl-mini);
 }
 .vfp-chip.on {
-  border-color: #f0c040;
-  color: #f0c040;
+  border-color: var(--warning);
+  color: var(--warning);
   background: rgba(240, 192, 64, 0.08);
 }
 .vfp-btn {
@@ -258,16 +258,16 @@ function shortTime(iso: string): string {
   transition: all var(--hf-motion-md);
 }
 .vfp-btn:hover:not(:disabled) {
-  border-color: #f0c040;
-  color: #f0c040;
+  border-color: var(--warning);
+  color: var(--warning);
 }
 .vfp-btn:disabled {
   opacity: 0.4;
   cursor: not-allowed;
 }
 .vfp-btn--primary {
-  border-color: #f0c040;
-  color: #f0c040;
+  border-color: var(--warning);
+  color: var(--warning);
 }
 .vfp-list {
   display: flex;
@@ -300,7 +300,7 @@ function shortTime(iso: string): string {
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-md);
   font-size: var(--hf-f-xs);
-  color: #f0c040;
+  color: var(--warning);
   background: rgba(240, 192, 64, 0.08);
   border: 1px solid rgba(240, 192, 64, 0.2);
 }

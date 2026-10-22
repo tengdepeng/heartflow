@@ -157,7 +157,7 @@ function submit(id: string) {
   gap: var(--hf-s-sm);
   padding: var(--hf-s-md);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
   border: 1px solid rgba(255, 255, 255, 0.05);
 }
 .rc-block-label {
@@ -237,7 +237,7 @@ function submit(id: string) {
   gap: var(--hf-s-sm);
   padding: var(--hf-s-sm);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
   border: 1px solid rgba(255, 255, 255, 0.05);
 }
 .rc-card-head {
@@ -287,7 +287,7 @@ function submit(id: string) {
   gap: var(--hf-s-xs);
   padding: var(--hf-s-sm);
   border-radius: var(--hf-r-sm);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
 }
 .rc-masked {
   font-size: var(--hf-f-base);
@@ -322,7 +322,7 @@ function submit(id: string) {
   gap: var(--hf-s-xxs);
   padding: var(--hf-s-sm) var(--hf-s-xs);
   border-radius: var(--hf-r-sm);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
 }
 .rc-arc-metric b {
   font-size: var(--hf-f-md);

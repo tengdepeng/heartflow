@@ -135,8 +135,8 @@ function moodLabel(mood: string): string {
 }
 .dmo-badge-gold {
   color: var(--accent-warm, #f0c040);
-  border-color: color-mix(in srgb, #f0c040 45%, transparent);
-  background: color-mix(in srgb, #f0c040 12%, transparent);
+  border-color: color-mix(in srgb, var(--warning) 45%, transparent);
+  background: color-mix(in srgb, var(--warning) 12%, transparent);
 }
 .dmo-badge-neutral {
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
@@ -177,7 +177,7 @@ function moodLabel(mood: string): string {
   border: 1px solid var(--border-light, #3a332a);
 }
 .dmo-omen-chip b {
-  color: #f0c040;
+  color: var(--warning);
   font-weight: var(--hf-fw-semibold);
 }
 .dmo-echo {
@@ -252,7 +252,7 @@ function moodLabel(mood: string): string {
   color: var(--text-primary, #e8e0d8);
 }
 .dmo-insight-mark {
-  color: #f0c040;
+  color: var(--warning);
   flex-shrink: 0;
 }
 </style>

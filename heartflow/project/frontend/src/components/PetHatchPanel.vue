@@ -265,7 +265,7 @@ onUnmounted(() => {
 }
 .ph-stage-sub {
   font-size: var(--hf-f-xs);
-  color: rgba(232, 224, 216, 0.48);
+  color: var(--text-dim);
 }
 
 .ph-bar {
@@ -307,7 +307,7 @@ onUnmounted(() => {
   padding: var(--hf-s-sm) var(--hf-s-xs);
   border-radius: var(--hf-r-md);
   border: 1px solid rgba(180, 160, 130, 0.18);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
   cursor: pointer;
   transition: border-color var(--hf-motion-md) var(--hf-ease-base), background var(--hf-motion-md) var(--hf-ease-base), transform var(--hf-motion-md) var(--hf-ease-base);
 }

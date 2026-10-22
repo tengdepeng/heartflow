@@ -273,7 +273,7 @@ function trendArrow(t: string): string {
   gap: var(--hf-s-sm);
   padding: var(--hf-s-md);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
 }
 .mvp-block-label {
   font-size: var(--hf-f-xs);
@@ -295,7 +295,7 @@ function trendArrow(t: string): string {
   gap: var(--hf-s-xxs);
   padding: var(--hf-s-sm) var(--hf-s-xs);
   border-radius: var(--hf-r-sm);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
 }
 .mvp-stat-value {
   font-size: var(--hf-f-lg);
@@ -477,7 +477,7 @@ function trendArrow(t: string): string {
   color: #c46a5a;
 }
 .mvp-heat-trend.stable {
-  color: #a07c8c;
+  color: var(--accent-purple);
 }
 .mvp-elements {
   display: flex;
@@ -493,7 +493,7 @@ function trendArrow(t: string): string {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
 }
 .mvp-element-name {
   font-size: var(--hf-f-md);

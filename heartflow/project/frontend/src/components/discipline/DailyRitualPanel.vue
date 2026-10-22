@@ -198,7 +198,7 @@ function formatDate(dateStr: string): string {
   border-radius: var(--hf-r-lg);
   background: var(--bg-surface, rgba(255, 255, 255, 0.03));
   border: 1px solid var(--border, #334155);
-  --accent: #d4a574;
+  --accent: var(--accent);
   --accent-rgb: 212, 165, 116;
 }
 

@@ -311,7 +311,7 @@ onMounted(() => { evaluate() })
 .sr-ambient { position: fixed; inset: 0; pointer-events: none; z-index: var(--hf-z-base); overflow: hidden; }
 .sr-glow { position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.18; }
 .sr-glow--top { top: -10%; left: 20%; width: 40vw; height: 40vw; background: radial-gradient(circle, #e0a96d, transparent 70%); }
-.sr-glow--bottom { bottom: -15%; right: 10%; width: 35vw; height: 35vw; background: radial-gradient(circle, #a07c8c, transparent 70%); }
+.sr-glow--bottom { bottom: -15%; right: 10%; width: 35vw; height: 35vw; background: radial-gradient(circle, var(--accent-purple), transparent 70%); }
 .sr-spark { position: absolute; width: 4px; height: 4px; border-radius: 50%; background: #e8c060; opacity: 0.4; animation: sr-float 8s var(--hf-ease-in-out) infinite; }
 .sr-spark-1 { top: 30%; left: 15%; animation-delay: 0s; }
 .sr-spark-2 { top: 60%; left: 80%; animation-delay: 2s; }

@@ -218,9 +218,9 @@ function dueClass(t: Task): string {
   border: 1px solid;
 }
 .qbp-badge-gold {
-  color: #f0c040;
-  border-color: color-mix(in srgb, #f0c040 45%, transparent);
-  background: color-mix(in srgb, #f0c040 12%, transparent);
+  color: var(--warning);
+  border-color: color-mix(in srgb, var(--warning) 45%, transparent);
+  background: color-mix(in srgb, var(--warning) 12%, transparent);
 }
 .qbp-badge-neutral {
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
@@ -252,7 +252,7 @@ function dueClass(t: Task): string {
   outline: none;
 }
 .qbp-add-input:focus {
-  border-color: color-mix(in srgb, #f0c040 45%, transparent);
+  border-color: color-mix(in srgb, var(--warning) 45%, transparent);
 }
 .qbp-add-check {
   display: inline-flex;
@@ -265,9 +265,9 @@ function dueClass(t: Task): string {
 .qbp-add-btn {
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-sm);
-  border: 1px solid color-mix(in srgb, #f0c040 45%, transparent);
-  background: color-mix(in srgb, #f0c040 14%, transparent);
-  color: #f0c040;
+  border: 1px solid color-mix(in srgb, var(--warning) 45%, transparent);
+  background: color-mix(in srgb, var(--warning) 14%, transparent);
+  color: var(--warning);
   font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
@@ -405,8 +405,8 @@ function dueClass(t: Task): string {
   border-color: var(--border-light, #3a332a);
 }
 .qbp-task-status.s-doing {
-  color: #f0c040;
-  border-color: color-mix(in srgb, #f0c040 40%, transparent);
+  color: var(--warning);
+  border-color: color-mix(in srgb, var(--warning) 40%, transparent);
 }
 .qbp-task-status.s-done {
   color: #8a9a7a;
@@ -443,7 +443,7 @@ function dueClass(t: Task): string {
   color: #c46a5a;
 }
 .qbp-task-due.today {
-  color: #f0c040;
+  color: var(--warning);
 }
 .qbp-col-empty {
   font-size: var(--hf-f-xs);
@@ -470,7 +470,7 @@ function dueClass(t: Task): string {
   color: var(--text-primary, #e8e0d8);
 }
 .qbp-insight-mark {
-  color: #f0c040;
+  color: var(--warning);
   flex-shrink: 0;
 }
 </style>

@@ -146,5 +146,5 @@ function exportCsv(): void {
   font-weight: var(--hf-fw-semibold);
   font-size: var(--hf-f-xs);
 }
-.msp-btn--alt { background: #6b9fc4; }
+.msp-btn--alt { background: var(--accent-blue); }
 </style>

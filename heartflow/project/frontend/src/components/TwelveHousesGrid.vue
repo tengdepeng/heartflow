@@ -94,7 +94,7 @@ function rate(id: string, n: number) {
   gap: var(--hf-s-xs);
   padding: var(--hf-s-md) var(--hf-s-sm);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
   border: 1px solid rgba(255, 255, 255, 0.05);
   text-align: center;
 }
@@ -137,7 +137,7 @@ function rate(id: string, n: number) {
 }
 
 .sm-star.on {
-  color: #f0c040;
+  color: var(--warning);
 }
 
 .sm-row {

@@ -396,7 +396,7 @@ function formatTimeShort(iso?: string | null): string {
 .frag-difficulty { font-size: var(--hf-f-micro); padding: var(--hf-s-xxs) var(--hf-s-xs); border-radius: var(--hf-r-hair); background: rgba(255,255,255,0.06); }
 .frag-streak { color: rgba(255,255,255,0.3); }
 
-.movement-icon { color: #5ab8a0; }
+.movement-icon { color: var(--accent-cyan); }
 .frag-intensity { font-size: var(--hf-f-micro); padding: var(--hf-s-xxs) var(--hf-s-xs); border-radius: var(--hf-r-hair); background: rgba(255,255,255,0.06); }
 .rest-icon { color: #b5707a; }
 .dialogue-icon { color: #22d3ee; }

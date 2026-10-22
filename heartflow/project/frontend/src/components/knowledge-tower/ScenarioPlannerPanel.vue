@@ -366,7 +366,7 @@ onMounted(() => {
   gap: var(--hf-s-xxs);
   padding: var(--hf-s-sm) var(--hf-s-xs);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
   border: 1px solid rgba(255, 255, 255, 0.06);
 }
 .scp-stat b {
@@ -379,7 +379,7 @@ onMounted(() => {
   color: rgba(232, 221, 208, 0.4);
 }
 .scp-stat--hot b {
-  color: #f0c040;
+  color: var(--warning);
 }
 .scp-block {
   padding: var(--hf-s-md) var(--hf-s-lg);
@@ -488,7 +488,7 @@ onMounted(() => {
 }
 .scp-scenario-chip.active {
   border-color: rgba(240, 192, 64, 0.4);
-  color: #f0c040;
+  color: var(--warning);
   background: rgba(240, 192, 64, 0.1);
 }
 .scp-scenario-score {
@@ -536,7 +536,7 @@ onMounted(() => {
 .scp-driver {
   padding: var(--hf-s-sm) var(--hf-s-sm);
   border-radius: var(--hf-r-sm);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
 }
 .scp-driver-head {
   display: flex;
@@ -577,7 +577,7 @@ onMounted(() => {
 }
 .scp-range {
   width: 80px;
-  accent-color: #f0c040;
+  accent-color: var(--warning);
 }
 .scp-factor {
   display: flex;
@@ -585,7 +585,7 @@ onMounted(() => {
   gap: var(--hf-s-sm);
   padding: var(--hf-s-xs) var(--hf-s-sm);
   border-radius: var(--hf-r-sm);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
 }
 .scp-factor-name {
   flex: 1;
@@ -616,7 +616,7 @@ onMounted(() => {
 .scp-impact-score {
   font-size: var(--hf-f-2xl);
   font-weight: var(--hf-fw-bold);
-  color: #f0c040;
+  color: var(--warning);
 }
 .scp-impact-score small {
   font-size: var(--hf-f-xs);
@@ -639,7 +639,7 @@ onMounted(() => {
   gap: var(--hf-s-xxs);
   padding: var(--hf-s-sm) var(--hf-s-xs);
   border-radius: var(--hf-r-sm);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
 }
 .scp-impact-dim span {
   font-size: var(--hf-f-micro);
@@ -674,7 +674,7 @@ onMounted(() => {
 .scp-matrix-rec {
   margin: 0 0 var(--hf-s-sm);
   font-size: var(--hf-f-xs);
-  color: #f0c040;
+  color: var(--warning);
 }
 .scp-matrix-table {
   overflow-x: auto;
@@ -692,7 +692,7 @@ onMounted(() => {
 .scp-matrix-cell {
   padding: var(--hf-s-xs) var(--hf-s-sm);
   border-radius: var(--hf-r-xs);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
   font-size: var(--hf-f-xs);
   color: rgba(232, 221, 208, 0.7);
   text-align: center;

@@ -248,8 +248,8 @@ function trendLabel(t: TrendDirection): string {
 }
 .hpap-badge-gold {
   color: var(--accent-warm, #f0c040);
-  border-color: color-mix(in srgb, #f0c040 45%, transparent);
-  background: color-mix(in srgb, #f0c040 12%, transparent);
+  border-color: color-mix(in srgb, var(--warning) 45%, transparent);
+  background: color-mix(in srgb, var(--warning) 12%, transparent);
 }
 .hpap-badge-neutral {
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
@@ -345,7 +345,7 @@ function trendLabel(t: TrendDirection): string {
   width: 0;
   height: 100%;
   border-radius: var(--hf-r-pill);
-  background: #f0c040;
+  background: var(--warning);
   transition: width var(--hf-motion-xl) var(--hf-ease-base);
 }
 .hpap-hbar-fill--sage {
@@ -377,7 +377,7 @@ function trendLabel(t: TrendDirection): string {
   content: '·';
   position: absolute;
   left: 2px;
-  color: #f0c040;
+  color: var(--warning);
 }
 .hpap-streak {
   padding: var(--hf-s-sm) var(--hf-s-md);
@@ -449,9 +449,9 @@ function trendLabel(t: TrendDirection): string {
   background: color-mix(in srgb, #8a9a7a 12%, transparent);
 }
 .hpap-warn-badge--medium {
-  color: #f0c040;
-  border-color: color-mix(in srgb, #f0c040 45%, transparent);
-  background: color-mix(in srgb, #f0c040 12%, transparent);
+  color: var(--warning);
+  border-color: color-mix(in srgb, var(--warning) 45%, transparent);
+  background: color-mix(in srgb, var(--warning) 12%, transparent);
 }
 .hpap-warn-badge--high {
   color: #c46a5a;
@@ -578,7 +578,7 @@ function trendLabel(t: TrendDirection): string {
   color: var(--text-primary, #e8e0d8);
 }
 .hpap-insight-mark {
-  color: #f0c040;
+  color: var(--warning);
   flex-shrink: 0;
 }
 </style>

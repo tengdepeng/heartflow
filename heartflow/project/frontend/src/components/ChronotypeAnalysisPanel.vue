@@ -249,11 +249,11 @@ const chronoDesc = computed(() => CHRONO_META[analysis.value.chronotype].desc)
 }
 .cap-rec-pri.pri-medium {
   background: rgba(240, 192, 64, 0.15);
-  color: #f0c040;
+  color: var(--warning);
 }
 .cap-rec-pri.pri-low {
   background: rgba(107, 159, 196, 0.15);
-  color: #6b9fc4;
+  color: var(--accent-blue);
 }
 .cap-rec-main {
   flex: 1;

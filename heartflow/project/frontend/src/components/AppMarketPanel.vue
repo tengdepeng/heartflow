@@ -297,8 +297,8 @@ function formatTime(ts: string): string {
   cursor: pointer;
 }
 .amp-tab.on {
-  border-color: #f0c040;
-  color: #f0c040;
+  border-color: var(--warning);
+  color: var(--warning);
   background: rgba(240, 192, 64, 0.08);
 }
 .amp-stats {
@@ -320,7 +320,7 @@ function formatTime(ts: string): string {
 .amp-stat-value {
   font-size: var(--hf-f-lg);
   font-weight: var(--hf-fw-semibold);
-  color: #f0c040;
+  color: var(--warning);
 }
 .amp-stat-label {
   font-size: var(--hf-f-xs);
@@ -353,8 +353,8 @@ function formatTime(ts: string): string {
   min-height: var(--hf-ctrl-mini);
 }
 .amp-chip.on {
-  border-color: #f0c040;
-  color: #f0c040;
+  border-color: var(--warning);
+  color: var(--warning);
   background: rgba(240, 192, 64, 0.08);
 }
 .amp-search {
@@ -391,7 +391,7 @@ function formatTime(ts: string): string {
 .amp-item {
   padding: var(--hf-s-md) var(--hf-s-md);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
   border: 1px solid var(--border-color, rgba(255, 255, 255, 0.06));
 }
 .amp-item-head {
@@ -467,11 +467,11 @@ function formatTime(ts: string): string {
 }
 .amp-btn--small:hover {
   border-color: rgba(240, 192, 64, 0.4);
-  color: #f0c040;
+  color: var(--warning);
 }
 .amp-btn--primary {
-  border-color: #f0c040;
-  color: #f0c040;
+  border-color: var(--warning);
+  color: var(--warning);
   background: rgba(240, 192, 64, 0.08);
 }
 .amp-empty {
@@ -491,7 +491,7 @@ function formatTime(ts: string): string {
   gap: var(--hf-s-sm);
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-sm);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
   font-size: var(--hf-f-xs);
 }
 .amp-history-action {
@@ -510,7 +510,7 @@ function formatTime(ts: string): string {
 }
 .act-update {
   background: rgba(240, 192, 64, 0.12);
-  color: #f0c040;
+  color: var(--warning);
 }
 .amp-history-name {
   flex: 1;

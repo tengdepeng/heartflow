@@ -167,7 +167,7 @@ function resetToAuto() {
   margin-bottom: var(--hf-s-xs);
 }
 .hp-title { font-size: var(--hf-f-base); font-weight: var(--hf-fw-semibold); }
-.hp-hint { font-size: var(--hf-f-xs); color: #6b9fc4; }
+.hp-hint { font-size: var(--hf-f-xs); color: var(--accent-blue); }
 .hp-note {
   margin: 0 0 var(--hf-s-md);
   font-size: var(--hf-f-xs);
@@ -201,8 +201,8 @@ function resetToAuto() {
   stroke-linecap: round;
   transition: stroke-dasharray calc(var(--hf-motion-2xl) + 100ms);
 }
-.hp-ring-fill.is-near { stroke: #6b9fc4; }
-.hp-ring-fill.is-reached { stroke: #5ab8a0; }
+.hp-ring-fill.is-near { stroke: var(--accent-blue); }
+.hp-ring-fill.is-reached { stroke: var(--accent-cyan); }
 .hp-ring-fill.is-over { stroke: #c8a24a; }
 .hp-ring-center {
   position: absolute;
@@ -256,7 +256,7 @@ function resetToAuto() {
 .hp-days {
   padding: var(--hf-s-md) var(--hf-s-md);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
   border: 1px solid rgba(255, 255, 255, 0.06);
 }
 .hp-days-head {

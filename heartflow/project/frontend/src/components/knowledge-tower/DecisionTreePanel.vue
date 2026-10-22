@@ -319,7 +319,7 @@ onMounted(() => {
   gap: var(--hf-s-xxs);
   padding: var(--hf-s-sm) var(--hf-s-xs);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
   border: 1px solid rgba(255, 255, 255, 0.06);
 }
 .dtp-stat b {
@@ -332,7 +332,7 @@ onMounted(() => {
   color: rgba(232, 221, 208, 0.4);
 }
 .dtp-stat--hot b {
-  color: #f0c040;
+  color: var(--warning);
 }
 .dtp-block {
   padding: var(--hf-s-md) var(--hf-s-lg);
@@ -437,7 +437,7 @@ onMounted(() => {
 }
 .dtp-tree-chip.active {
   border-color: rgba(240, 192, 64, 0.4);
-  color: #f0c040;
+  color: var(--warning);
   background: rgba(240, 192, 64, 0.1);
 }
 .dtp-tree-count {
@@ -479,11 +479,11 @@ onMounted(() => {
   gap: var(--hf-s-sm);
   padding: var(--hf-s-sm) var(--hf-s-sm);
   border-radius: var(--hf-r-sm);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
   border-left: 2px solid rgba(255, 255, 255, 0.1);
 }
-.dtp-node--decision { border-left-color: #6b9fc4; }
-.dtp-node--chance { border-left-color: #f0c040; }
+.dtp-node--decision { border-left-color: var(--accent-blue); }
+.dtp-node--chance { border-left-color: var(--warning); }
 .dtp-node--outcome { border-left-color: #8a9a7a; }
 .dtp-node-type {
   font-size: var(--hf-f-xs);
@@ -506,7 +506,7 @@ onMounted(() => {
   color: rgba(232, 221, 208, 0.4);
 }
 .dtp-node-add:hover {
-  color: #f0c040;
+  color: var(--warning);
 }
 .dtp-node-del:hover {
   color: #c46a5a;
@@ -530,7 +530,7 @@ onMounted(() => {
   gap: var(--hf-s-xxs);
   padding: var(--hf-s-sm) var(--hf-s-xs);
   border-radius: var(--hf-r-sm);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
 }
 .dtp-stat-cell b {
   font-size: var(--hf-f-md);
@@ -542,7 +542,7 @@ onMounted(() => {
   color: rgba(232, 221, 208, 0.4);
 }
 .dtp-stat-cell--hot b {
-  color: #f0c040;
+  color: var(--warning);
 }
 .dtp-path {
   margin-top: var(--hf-s-sm);
@@ -584,7 +584,7 @@ onMounted(() => {
   display: block;
   font-size: var(--hf-f-xs);
   font-weight: var(--hf-fw-semibold);
-  color: #f0c040;
+  color: var(--warning);
   margin-bottom: var(--hf-s-xs);
 }
 .dtp-report {

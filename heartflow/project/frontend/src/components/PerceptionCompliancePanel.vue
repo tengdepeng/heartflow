@@ -185,7 +185,7 @@ function alwaysOnLabel(item: string): string {
 }
 
 .pcm-badge--mild {
-  color: #f0c040;
+  color: var(--warning);
   border-color: rgba(240, 192, 64, 0.35);
   background: rgba(240, 192, 64, 0.12);
 }
@@ -251,7 +251,7 @@ function alwaysOnLabel(item: string): string {
 }
 
 .pcm-rule-mark {
-  color: #f0c040;
+  color: var(--warning);
   flex-shrink: 0;
 }
 
@@ -370,7 +370,7 @@ function alwaysOnLabel(item: string): string {
   border-radius: var(--hf-r-pill);
   border: 1px solid rgba(240, 192, 64, 0.4);
   background: rgba(240, 192, 64, 0.14);
-  color: #f0c040;
+  color: var(--warning);
   cursor: pointer;
   transition: opacity var(--hf-motion-md);
 }

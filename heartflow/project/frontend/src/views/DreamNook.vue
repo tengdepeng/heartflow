@@ -328,7 +328,7 @@ section h3 {
   transition: background var(--hf-motion-md);
 }
 .stat-item:hover {
-  background: rgba(55, 48, 40, 0.7);
+  background: var(--bg-card-hover);
 }
 .stat-num {
   display: block;
@@ -482,7 +482,7 @@ section h3 {
   transition: all var(--hf-motion-md);
 }
 .dream-card:hover {
-  background: rgba(55, 48, 40, 0.7);
+  background: var(--bg-card-hover);
 }
 .dream-header {
   display: flex;

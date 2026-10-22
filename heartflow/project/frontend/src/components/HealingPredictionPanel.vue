@@ -186,7 +186,7 @@ function dirLabel(d: string) {
 .hpp-card-type { font-size: var(--hf-f-micro); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-md); background: rgba(var(--accent-rgb), 0.12); color: #e0b88a; }
 .hpp-card-progress { margin-left: auto; font-size: var(--hf-f-xs); color: #e0a070; }
 .hpp-card-meta { display: flex; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-sm); }
-.hpp-card-stat { flex: 1; display: flex; flex-direction: column; align-items: center; gap: var(--hf-s-xxs); padding: var(--hf-s-xs) var(--hf-s-xs); border-radius: var(--hf-r-sm); background: rgba(255,255,255,0.03); }
+.hpp-card-stat { flex: 1; display: flex; flex-direction: column; align-items: center; gap: var(--hf-s-xxs); padding: var(--hf-s-xs) var(--hf-s-xs); border-radius: var(--hf-r-sm); background: var(--bg-surface); }
 .hpp-card-stat b { font-size: var(--hf-f-base); font-weight: var(--hf-fw-medium); color: #ecd6b5; }
 .hpp-card-stat span { font-size: var(--hf-f-micro); color: rgba(232, 221, 208, 0.4); }
 .hpp-card-foot { display: flex; align-items: center; justify-content: space-between; }

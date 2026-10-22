@@ -1428,7 +1428,7 @@ function onStickyPin(id: string) {
 }
 .ah-cmd-strategy-chip.st-parallel {
   background: rgba(91, 184, 160, 0.18);
-  color: #5ab8a0;
+  color: var(--accent-cyan);
 }
 .ah-cmd-strategy-chip.st-serial {
   background: rgba(240, 192, 64, 0.18);

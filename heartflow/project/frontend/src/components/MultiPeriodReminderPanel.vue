@@ -261,7 +261,7 @@ onUnmounted(() => {
   background: rgba(138, 154, 122, 0.85);
 }
 .mpr-mark--next {
-  background: #d4a574;
+  background: var(--accent);
   box-shadow: 0 0 0 3px rgba(212, 165, 116, 0.25);
 }
 .mpr-mark--upcoming {
@@ -293,7 +293,7 @@ onUnmounted(() => {
   gap: var(--hf-s-sm);
   padding: var(--hf-s-sm) var(--hf-s-sm);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
   border: 1px solid rgba(255, 255, 255, 0.06);
 }
 .mpr-item--next {

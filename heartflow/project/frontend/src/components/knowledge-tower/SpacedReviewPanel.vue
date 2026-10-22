@@ -211,7 +211,7 @@ onMounted(() => {
   gap: var(--hf-s-xxs);
   padding: var(--hf-s-sm) var(--hf-s-xs);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
   border: 1px solid rgba(255, 255, 255, 0.06);
 }
 .srp-stat b {
@@ -224,7 +224,7 @@ onMounted(() => {
   color: rgba(232, 221, 208, 0.4);
 }
 .srp-stat--hot b {
-  color: #f0c040;
+  color: var(--warning);
 }
 .srp-block {
   padding: var(--hf-s-md) var(--hf-s-lg);
@@ -313,7 +313,7 @@ onMounted(() => {
   background: #c46a5a;
 }
 .srp-mastery--mid {
-  background: #f0c040;
+  background: var(--warning);
 }
 .srp-mastery--high {
   background: #8a9a7a;
@@ -340,7 +340,7 @@ onMounted(() => {
   background: #c46a5a;
 }
 .srp-dot--mid {
-  background: #f0c040;
+  background: var(--warning);
 }
 .srp-dot--high {
   background: #8a9a7a;

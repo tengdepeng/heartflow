@@ -192,8 +192,8 @@ function toggleAutoCollect(e: Event): void {
   cursor: default;
 }
 .zgp-ring-item.on {
-  border-color: #f0c040;
-  color: #f0c040;
+  border-color: var(--warning);
+  color: var(--warning);
   background: rgba(240, 192, 64, 0.08);
 }
 .zgp-ring-branch {
@@ -221,8 +221,8 @@ function toggleAutoCollect(e: Event): void {
   cursor: pointer;
 }
 .zgp-weather-item.on {
-  border-color: #f0c040;
-  color: #f0c040;
+  border-color: var(--warning);
+  color: var(--warning);
   background: rgba(240, 192, 64, 0.08);
 }
 .zgp-weather-icon {
@@ -236,7 +236,7 @@ function toggleAutoCollect(e: Event): void {
   padding: var(--hf-s-xs) var(--hf-s-md);
   border: none;
   border-radius: var(--hf-r-sm);
-  background: #f0c040;
+  background: var(--warning);
   color: #1a1a1a;
   font-size: var(--hf-f-sm);
   font-weight: var(--hf-fw-semibold);

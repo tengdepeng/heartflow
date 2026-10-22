@@ -449,7 +449,7 @@ const note = computed(() => {
 }
 
 .vcp-check {
-  accent-color: #d4a574;
+  accent-color: var(--accent);
 }
 
 .vcp-bbox {

@@ -110,7 +110,7 @@ onMounted(() => {
 .gsp-disabled {
   padding: var(--hf-s-md);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
   border: 1px solid rgba(255, 255, 255, 0.05);
 }
 .gsp-disabled-text {
@@ -126,7 +126,7 @@ onMounted(() => {
   gap: var(--hf-s-xs);
   padding: var(--hf-s-xl) var(--hf-s-md);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
   border: 1px solid rgba(255, 255, 255, 0.05);
 }
 .gsp-count.due {
@@ -198,6 +198,6 @@ onMounted(() => {
 .gsp-stat em {
   font-style: normal;
   font-weight: var(--hf-fw-bold);
-  color: #f0c040;
+  color: var(--warning);
 }
 </style>

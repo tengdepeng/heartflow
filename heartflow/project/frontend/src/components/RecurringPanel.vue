@@ -178,7 +178,7 @@ function accountName(id: string): string {
 .rcp-title { font-weight: var(--hf-fw-semibold); }
 .rcp-sub { font-size: var(--hf-f-xs); color: #8a9a7a; flex: 1; }
 
-.rcp-sec-h { font-size: var(--hf-f-xs); color: #f0c040; font-weight: var(--hf-fw-semibold); margin-bottom: var(--hf-s-xs); }
+.rcp-sec-h { font-size: var(--hf-f-xs); color: var(--warning); font-weight: var(--hf-fw-semibold); margin-bottom: var(--hf-s-xs); }
 
 .rcp-due { background: #1a1e18; border: 1px solid #3a443a; border-radius: var(--hf-r-md); padding: var(--hf-s-sm) var(--hf-s-sm); margin-bottom: var(--hf-s-sm); }
 .rcp-due-row { display: flex; align-items: center; gap: var(--hf-s-sm); padding: var(--hf-s-xs) 0; border-bottom: 1px dashed #2c312b; }

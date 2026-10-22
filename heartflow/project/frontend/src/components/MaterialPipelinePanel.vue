@@ -477,7 +477,7 @@ function addTerm(id: string) {
 }
 
 .op.primary {
-  color: #e8e0d8;
+  color: var(--text-primary);
   border-color: var(--accent, #d4a574);
   background: var(--accent-soft, rgba(212, 165, 116, 0.16));
 }

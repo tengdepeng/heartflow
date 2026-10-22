@@ -81,7 +81,7 @@ const dayMaster = computed(() => `${chart.value.day.stem}${chart.value.day.stemE
   margin: 0 0 var(--hf-s-md);
   padding: var(--hf-s-sm) 10px;
   border-radius: var(--hf-r-sm);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
   border: 1px solid rgba(212, 165, 116, 0.14);
 }
 .bz-head {

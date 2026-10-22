@@ -207,8 +207,8 @@ function shortTime(iso: string): string {
   transition: all var(--hf-motion-md);
 }
 .cbp-chip.on {
-  border-color: #f0c040;
-  color: #f0c040;
+  border-color: var(--warning);
+  color: var(--warning);
   background: rgba(240, 192, 64, 0.08);
 }
 .cbp-stats {
@@ -230,7 +230,7 @@ function shortTime(iso: string): string {
 .cbp-stat-value {
   font-size: var(--hf-f-md);
   font-weight: var(--hf-fw-semibold);
-  color: #f0c040;
+  color: var(--warning);
 }
 .cbp-stat-label {
   font-size: var(--hf-f-xs);
@@ -279,7 +279,7 @@ function shortTime(iso: string): string {
   gap: var(--hf-s-sm);
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
   border: 1px solid var(--border-color, rgba(255, 255, 255, 0.05));
 }
 .cbp-recipe-icon {
@@ -330,11 +330,11 @@ function shortTime(iso: string): string {
 }
 .cbp-btn:hover {
   border-color: rgba(240, 192, 64, 0.4);
-  color: #f0c040;
+  color: var(--warning);
 }
 .cbp-btn--primary {
-  border-color: #f0c040;
-  color: #f0c040;
+  border-color: var(--warning);
+  color: var(--warning);
   background: rgba(240, 192, 64, 0.08);
 }
 .cbp-empty {

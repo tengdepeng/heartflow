@@ -406,7 +406,7 @@ onUnmounted(stopCamera)
   padding: var(--hf-s-sm) var(--hf-s-lg);
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(255, 255, 255, 0.1);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
   color: rgba(255, 255, 255, 0.7);
   font-size: var(--hf-f-xs);
   font-family: inherit;

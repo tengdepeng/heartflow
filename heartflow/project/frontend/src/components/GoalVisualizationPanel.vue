@@ -237,7 +237,7 @@ function domainLabel(domain: string): string {
 .gv-block {
   padding: var(--hf-s-md) var(--hf-s-md);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
   border: 1px solid rgba(139, 155, 122, 0.14);
 }
 .gv-block-label {
@@ -328,7 +328,7 @@ function domainLabel(domain: string): string {
   align-items: center;
   padding: var(--hf-s-md);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
   border: 1px solid rgba(139, 155, 122, 0.14);
 }
 .gv-tier-name {

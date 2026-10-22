@@ -168,7 +168,7 @@ function toggleExpand(id: string) {
   gap: var(--hf-s-sm);
   padding: var(--hf-s-md);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
 }
 .mdp-block-label {
   font-size: var(--hf-f-xs);
@@ -256,7 +256,7 @@ function toggleExpand(id: string) {
   gap: var(--hf-s-xs);
   padding: var(--hf-s-sm) var(--hf-s-sm);
   border-radius: var(--hf-r-sm);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
 }
 .mdp-recipe-head {
   display: flex;

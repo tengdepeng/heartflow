@@ -305,7 +305,7 @@ function fmtTime(iso: string) {
   gap: var(--hf-s-md);
   padding: var(--hf-s-lg) var(--hf-s-xl);
   border-radius: var(--hf-r-lg);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
   border: 1px solid rgba(255, 255, 255, 0.07);
 }
 
@@ -417,7 +417,7 @@ function fmtTime(iso: string) {
   padding: var(--hf-s-xs) var(--hf-s-sm);
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(255, 255, 255, 0.1);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
   font-size: var(--hf-f-xs);
   cursor: pointer;
 }
@@ -436,7 +436,7 @@ function fmtTime(iso: string) {
   padding: var(--hf-s-xl) var(--hf-s-lg);
   text-align: center;
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
 }
 
 .brp-empty span {
@@ -463,7 +463,7 @@ function fmtTime(iso: string) {
   gap: var(--hf-s-sm);
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
   border: 1px solid transparent;
   cursor: pointer;
   transition: border-color var(--hf-motion-md), background var(--hf-motion-md);
@@ -551,7 +551,7 @@ function fmtTime(iso: string) {
 .brp-detail {
   padding: var(--hf-s-md);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
   border: 1px solid rgba(255, 255, 255, 0.06);
 }
 
@@ -664,7 +664,7 @@ function fmtTime(iso: string) {
   font-size: var(--hf-f-xs);
   opacity: 0.5;
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
 }
 
 .brp-controls {
@@ -834,7 +834,7 @@ function fmtTime(iso: string) {
   gap: var(--hf-s-sm);
   padding: var(--hf-s-xs) var(--hf-s-sm);
   border-radius: var(--hf-r-sm);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
   border: 1px solid transparent;
   font-size: var(--hf-f-xs);
 }

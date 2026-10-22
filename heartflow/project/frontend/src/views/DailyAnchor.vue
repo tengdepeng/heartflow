@@ -2702,7 +2702,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
 
 .batch-confirm-btn:hover {
   background: rgba(255, 107, 107, 0.2);
-  color: #ff6b6b;
+  color: var(--danger);
 }
 
 .batch-cancel-btn {

@@ -172,7 +172,7 @@ function pick(f: LunarFeature): void {
 .mna-hint { margin: var(--hf-s-xs) 0 var(--hf-s-md); font-size: var(--hf-f-xs); opacity: 0.62; }
 .mna-sort {
   padding: var(--hf-s-xs) var(--hf-s-md); font-size: var(--hf-f-xs); border: 1px solid rgba(214, 208, 190, 0.3);
-  border-radius: var(--hf-r-pill); background: rgba(255, 255, 255, 0.03); color: inherit; cursor: pointer;
+  border-radius: var(--hf-r-pill); background: var(--bg-surface); color: inherit; cursor: pointer;
 }
 .mna-body { display: flex; gap: var(--hf-s-lg); flex-wrap: wrap; align-items: flex-start; }
 .mna-disc-wrap { position: relative; flex: 0 0 300px; max-width: 300px; }
@@ -198,7 +198,7 @@ function pick(f: LunarFeature): void {
 .mna-card-type { font-size: var(--hf-f-xs); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-pill); background: rgba(138, 180, 255, 0.14); color: #8ab4ff; }
 .mna-card-latin { margin: var(--hf-s-xxs) 0; font-size: var(--hf-f-xs); opacity: 0.6; }
 .mna-card-meta { margin: var(--hf-s-xxs) 0 0; font-size: var(--hf-f-xs); opacity: 0.78; }
-.mna-card-far { margin: var(--hf-s-xs) 0 0; font-size: var(--hf-f-xs); color: #f0c040; opacity: 0.85; }
+.mna-card-far { margin: var(--hf-s-xs) 0 0; font-size: var(--hf-f-xs); color: var(--warning); opacity: 0.85; }
 .mna-side { flex: 1 1 240px; min-width: 220px; }
 .mna-search {
   width: 100%; padding: var(--hf-s-sm) var(--hf-s-md); font-size: var(--hf-f-sm); box-sizing: border-box;

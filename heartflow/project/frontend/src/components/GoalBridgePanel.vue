@@ -143,7 +143,7 @@ function healthLabel(level: string): string {
 .gbp-block {
   padding: var(--hf-s-md) var(--hf-s-md);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
   border: 1px solid rgba(139, 155, 122, 0.14);
   margin-top: var(--hf-s-md);
 }

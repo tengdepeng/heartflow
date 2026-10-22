@@ -208,7 +208,7 @@ function intensityLabel(i: MovementIntensity) { return MOVEMENT_INTENSITY_META[i
   gap: var(--hf-s-sm);
   padding: var(--hf-s-md);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
   border: 1px solid rgba(255, 255, 255, 0.05);
 }
 .ma-block-head {
@@ -293,7 +293,7 @@ function intensityLabel(i: MovementIntensity) { return MOVEMENT_INTENSITY_META[i
   font-size: var(--hf-f-sm);
 }
 .ma-recovery-score { font-weight: var(--hf-fw-semibold); color: rgba(240, 242, 255, 0.9); }
-.ma-rest-warn { font-size: var(--hf-f-xs); color: #f0c040; }
+.ma-rest-warn { font-size: var(--hf-f-xs); color: var(--warning); }
 .ma-rest-ok { font-size: var(--hf-f-xs); color: #8a9a7a; }
 .ma-btn {
   padding: var(--hf-s-sm) var(--hf-s-md);
@@ -332,7 +332,7 @@ function intensityLabel(i: MovementIntensity) { return MOVEMENT_INTENSITY_META[i
   border: 1px solid rgba(255, 255, 255, 0.04);
   border-left: 3px solid rgba(138, 154, 122, 0.6);
 }
-.ma-pri-high { border-left-color: #f0c040; }
+.ma-pri-high { border-left-color: var(--warning); }
 .ma-rec-icon { flex: none; }
 .ma-rec-reason { flex: 1; font-size: var(--hf-f-xs); color: rgba(240, 242, 255, 0.85); }
 .ma-rec-detail { font-size: var(--hf-f-xs); color: var(--text-low); }

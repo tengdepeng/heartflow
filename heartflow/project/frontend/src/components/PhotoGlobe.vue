@@ -226,7 +226,7 @@ function recenter(): void {
 }
 
 .pgb-pin-dot {
-  fill: #f0c040;
+  fill: var(--warning);
   stroke: rgba(120, 96, 32, 0.6);
   stroke-width: 0.8;
 }

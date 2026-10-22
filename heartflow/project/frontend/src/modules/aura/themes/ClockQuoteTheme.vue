@@ -70,7 +70,7 @@ const quote = quoteForDate()
   font-size: clamp(13px, 2.2vmin, 18px);
   font-weight: var(--hf-fw-light);
   letter-spacing: 3px;
-  color: rgba(232, 224, 216, 0.55);
+  color: var(--text-secondary);
   max-width: 70vw;
   text-align: center;
 }

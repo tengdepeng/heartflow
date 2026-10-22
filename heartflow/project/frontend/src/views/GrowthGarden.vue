@@ -573,7 +573,7 @@ function importAll(e: Event) {
 }
 .gw-plant.stage-bloom { border-left-color: #f9a8d4; box-shadow: 0 0 14px rgba(249, 168, 212, 0.1); }
 .gw-plant.stage-dormant { border-left-color: var(--text-secondary); opacity: 0.7; }
-.gw-plant.stage-growing { border-left-color: #34d399; }
+.gw-plant.stage-growing { border-left-color: var(--success); }
 .gw-plant-head { display: flex; align-items: center; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-sm); }
 .gw-plant-emoji { font-size: var(--hf-icon-sm); }
 .gw-plant-name { font-size: var(--hf-f-base); font-weight: var(--hf-fw-medium); color: var(--text-high); }

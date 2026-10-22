@@ -529,7 +529,7 @@ const donutSegments = computed(() => {
   color: var(--text-secondary);
 }
 .rip-type-interaction { color: var(--accent); }
-.rip-type-anniversary { color: #f0c040; }
+.rip-type-anniversary { color: var(--warning); }
 .rip-type-seat { color: #c46a5a; }
 .rip-tl-body {
   display: flex;

@@ -255,7 +255,7 @@ const lastActiveLabel = computed(() => {
 
 .scap-cell--sm {
   font-size: var(--hf-f-xs) !important;
-  color: #d4a574 !important;
+  color: var(--accent) !important;
 }
 
 .scap-cell span {
@@ -333,7 +333,7 @@ const lastActiveLabel = computed(() => {
 .scap-health-val {
   width: 28px;
   font-size: var(--hf-f-xs);
-  color: #d4a574;
+  color: var(--accent);
   text-align: right;
   flex-shrink: 0;
 }
@@ -396,7 +396,7 @@ const lastActiveLabel = computed(() => {
 .scap-dist-num {
   width: 24px;
   text-align: right;
-  color: #d4a574;
+  color: var(--accent);
   flex-shrink: 0;
 }
 

@@ -129,7 +129,7 @@ function copy(text: string) {
   resize: vertical;
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
   border: 1px solid var(--border-color, rgba(var(--accent-rgb), 0.12));
   color: var(--text-primary, #e8e0d8));
   font-family: inherit;

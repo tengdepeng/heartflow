@@ -266,7 +266,7 @@ onMounted(() => {
   margin-bottom: var(--hf-s-md);
   padding: var(--hf-s-md) var(--hf-s-md);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
   border: 1px solid rgba(139, 155, 122, 0.14);
 }
 .da-block-label {
@@ -376,10 +376,10 @@ onMounted(() => {
   color: #8a9a7a;
 }
 .da-grade.g-b {
-  color: #6b9fc4;
+  color: var(--accent-blue);
 }
 .da-grade.g-c {
-  color: #f0c040;
+  color: var(--warning);
 }
 .da-grade.g-d {
   color: #e0a96d;
@@ -416,7 +416,7 @@ onMounted(() => {
 .da-swot-cell {
   padding: var(--hf-s-sm) var(--hf-s-sm);
   border-radius: var(--hf-r-sm);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
 }
 .da-swot-s {
   border-left: 3px solid #8a9a7a;
@@ -425,7 +425,7 @@ onMounted(() => {
   border-left: 3px solid #c46a5a;
 }
 .da-swot-o {
-  border-left: 3px solid #6b9fc4;
+  border-left: 3px solid var(--accent-blue);
 }
 .da-swot-t {
   border-left: 3px solid #e0a96d;
@@ -520,7 +520,7 @@ onMounted(() => {
 }
 .da-chip.active {
   border-color: rgba(240, 192, 64, 0.45);
-  color: #f0c040;
+  color: var(--warning);
   background: rgba(240, 192, 64, 0.1);
 }
 .da-compare-btn {
@@ -540,7 +540,7 @@ onMounted(() => {
   gap: var(--hf-s-sm);
   padding: var(--hf-s-xs) var(--hf-s-sm);
   border-radius: var(--hf-r-sm);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
 }
 .da-rank-no {
   width: 20px;
@@ -552,7 +552,7 @@ onMounted(() => {
   font-size: var(--hf-f-xs);
   font-weight: var(--hf-fw-semibold);
   background: rgba(240, 192, 64, 0.15);
-  color: #f0c040;
+  color: var(--warning);
 }
 .da-rank-name {
   flex: 1;
@@ -581,7 +581,7 @@ onMounted(() => {
   gap: var(--hf-s-sm);
   padding: var(--hf-s-sm);
   border-radius: var(--hf-r-sm);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
 }
 .da-adv-name {
   font-size: var(--hf-f-sm);

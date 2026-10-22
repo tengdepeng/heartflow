@@ -267,7 +267,7 @@ function evolve(p: EvolutionPath) {
   padding: var(--hf-s-xs) var(--hf-s-sm);
   border: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
   color: var(--text-primary, #e8e0d8);
   font-size: var(--hf-f-xs);
   outline: none;
@@ -286,16 +286,16 @@ function evolve(p: EvolutionPath) {
   transition: all var(--hf-motion-md);
 }
 .bep-btn:hover {
-  border-color: #f0c040;
-  color: #f0c040;
+  border-color: var(--warning);
+  color: var(--warning);
 }
 .bep-btn:disabled {
   opacity: 0.4;
   cursor: not-allowed;
 }
 .bep-btn--primary {
-  border-color: #f0c040;
-  color: #f0c040;
+  border-color: var(--warning);
+  color: var(--warning);
 }
 .bep-btn--danger {
   border-color: rgba(196, 106, 90, 0.4);
@@ -323,7 +323,7 @@ function evolve(p: EvolutionPath) {
 .bep-stat-value {
   font-size: var(--hf-f-md);
   font-weight: var(--hf-fw-bold);
-  color: #f0c040;
+  color: var(--warning);
 }
 .bep-stat-label {
   font-size: var(--hf-f-xs);

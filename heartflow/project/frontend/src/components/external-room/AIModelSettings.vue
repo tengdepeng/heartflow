@@ -431,7 +431,7 @@ function patchMemory(patch: { maxRounds?: number; enableSummarization?: boolean 
   line-height: 1.7;
   padding: var(--hf-s-md);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
 }
 .ai-empty code {
   background: rgba(255, 255, 255, 0.06);

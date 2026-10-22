@@ -289,7 +289,7 @@ pickToday()
   --cv-gold: var(--accent, #d4a574);
   padding: var(--hf-s-md);
   border-radius: var(--hf-r-lg);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
   border: 1px solid var(--cv-line);
   font-size: var(--hf-f-xs);
 }
@@ -367,7 +367,7 @@ pickToday()
 .cv-sub-h { margin: 0 0 var(--hf-s-xs); font-size: var(--hf-f-xs); font-weight: var(--hf-fw-semibold); color: var(--cv-gold); }
 .cv-zeri-note { margin: 0 0 var(--hf-s-sm); font-size: var(--hf-f-xs); line-height: 1.7; color: var(--cv-dim); }
 .cv-inauspicious { display: flex; gap: var(--hf-s-sm); padding: var(--hf-s-xs) 0; border-bottom: 1px solid var(--cv-line); align-items: baseline; }
-.cv-inauspicious .cv-lucky-date { color: rgba(232, 224, 216, 0.55); }
+.cv-inauspicious .cv-lucky-date { color: var(--text-secondary); }
 
 .cv-dyn { margin: 0; padding-left: var(--hf-s-lg); max-height: 340px; overflow-y: auto; }
 .cv-dyn-item { margin-bottom: var(--hf-s-md); }
@@ -383,7 +383,7 @@ pickToday()
 .cv-fm-name { flex: 1; font-size: var(--hf-f-xs); }
 .cv-fm-birth { font-size: var(--hf-f-xs); color: var(--cv-dim); }
 
-.cv-detail { margin-top: var(--hf-s-sm); padding: var(--hf-s-sm); border-radius: var(--hf-r-md); background: rgba(255, 255, 255, 0.03); border: 1px solid var(--cv-line); }
+.cv-detail { margin-top: var(--hf-s-sm); padding: var(--hf-s-sm); border-radius: var(--hf-r-md); background: var(--bg-surface); border: 1px solid var(--cv-line); }
 .cv-rel { list-style: none; margin: 0 0 var(--hf-s-sm); padding: 0; }
 .cv-rel li { font-size: var(--hf-f-xs); line-height: 1.8; color: var(--cv-dim); }
 </style>

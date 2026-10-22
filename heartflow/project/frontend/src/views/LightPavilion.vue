@@ -1274,7 +1274,7 @@ function pct(n: number): number {
   transition: all var(--hf-motion-md);
 }
 .btn-add-sm:hover {
-  background: rgba(55, 48, 40, 0.7);
+  background: var(--bg-card-hover);
   color: var(--accent);
   border-color: rgba(var(--accent-rgb), 0.25);
 }
@@ -1307,7 +1307,7 @@ function pct(n: number): number {
   transition: opacity var(--hf-motion-xl);
 }
 .goal-card:hover {
-  background: rgba(55, 48, 40, 0.7);
+  background: var(--bg-card-hover);
   border-color: rgba(var(--accent-rgb), 0.2);
   transform: translateY(-1px);
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15), 0 0 0 1px rgba(var(--accent-rgb), 0.08);

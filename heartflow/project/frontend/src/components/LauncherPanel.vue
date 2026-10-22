@@ -293,15 +293,15 @@ function shortTime(iso: string): string {
 }
 .lcp-btn:hover {
   border-color: rgba(240, 192, 64, 0.4);
-  color: #f0c040;
+  color: var(--warning);
 }
 .lcp-btn:disabled {
   opacity: 0.4;
   cursor: not-allowed;
 }
 .lcp-btn--primary {
-  border-color: #f0c040;
-  color: #f0c040;
+  border-color: var(--warning);
+  color: var(--warning);
   background: rgba(240, 192, 64, 0.08);
 }
 .lcp-btn--danger {
@@ -351,7 +351,7 @@ function shortTime(iso: string): string {
 .lcp-group-cat {
   font-size: var(--hf-f-sm);
   font-weight: var(--hf-fw-semibold);
-  color: #f0c040;
+  color: var(--warning);
 }
 .lcp-group-count {
   font-size: var(--hf-f-xs);
@@ -369,7 +369,7 @@ function shortTime(iso: string): string {
   gap: var(--hf-s-sm);
   padding: var(--hf-s-sm) var(--hf-s-sm);
   border-radius: var(--hf-r-sm);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
   border: 1px solid var(--border-color, rgba(255, 255, 255, 0.05));
 }
 .lcp-item-icon {

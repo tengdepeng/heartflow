@@ -212,8 +212,8 @@ function distPct(count: number): string {
   background: rgba(var(--accent-rgb), 0.06);
 }
 .mdp-new .mdp-conf { color: #9ca3af; }
-.mdp-learning .mdp-conf { color: #f0c040; }
-.mdp-mastered .mdp-conf { color: #34d399; }
+.mdp-learning .mdp-conf { color: var(--warning); }
+.mdp-mastered .mdp-conf { color: var(--success); }
 .mdp-item-actions {
   display: flex;
   gap: var(--hf-s-xxs);
@@ -343,7 +343,7 @@ function distPct(count: number): string {
   color: var(--text-secondary);
 }
 .mdp-weak-tok {
-  color: #f0c040;
+  color: var(--warning);
 }
 .mdp-rhythm {
   font-size: var(--hf-f-xs);

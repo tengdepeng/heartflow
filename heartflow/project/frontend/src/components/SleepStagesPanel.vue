@@ -217,7 +217,7 @@ function commitGoal() {
   margin-bottom: var(--hf-s-xs);
 }
 .sp-title { font-size: var(--hf-f-base); font-weight: var(--hf-fw-semibold); }
-.sp-hint { font-size: var(--hf-f-xs); color: #6b9fc4; }
+.sp-hint { font-size: var(--hf-f-xs); color: var(--accent-blue); }
 .sp-note {
   margin: 0 0 var(--hf-s-md);
   font-size: var(--hf-f-xs);
@@ -227,7 +227,7 @@ function commitGoal() {
 .sp-block {
   padding: var(--hf-s-md) var(--hf-s-md);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
   border: 1px solid rgba(255, 255, 255, 0.06);
   margin-bottom: var(--hf-s-md);
 }
@@ -313,7 +313,7 @@ function commitGoal() {
 .sp-debt-summary { display: flex; flex-direction: column; gap: var(--hf-s-xxs); margin-bottom: var(--hf-s-sm); }
 .sp-debt-num { font-size: var(--hf-f-md); font-weight: var(--hf-fw-semibold); }
 .sp-debt-num.is-debt { color: #d9a441; }
-.sp-debt-num.is-surplus { color: #5ab8a0; }
+.sp-debt-num.is-surplus { color: var(--accent-cyan); }
 .sp-debt-num.is-even { opacity: 0.75; }
 .sp-debt-sub { font-size: var(--hf-f-xs); opacity: 0.55; }
 

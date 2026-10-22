@@ -213,7 +213,7 @@ const statsText = computed(() => `累计 ${stats.value.totalHours}h · 最长 ${
 .fast-start {
   padding: var(--hf-s-md) var(--hf-s-md);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
   border: 1px solid rgba(255, 255, 255, 0.06);
 }
 .fast-clock {

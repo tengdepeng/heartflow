@@ -371,7 +371,7 @@ function clear() {
   padding: 0 var(--hf-s-lg);
   border: none;
   border-radius: var(--hf-r-md);
-  background: linear-gradient(135deg, #6b9fc4, #a07c8c);
+  background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
   color: #fff;
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-semibold);
@@ -411,7 +411,7 @@ function clear() {
 }
 
 .nl-create__preview-dot.on {
-  background: #6b9fc4;
+  background: var(--accent-blue);
   box-shadow: 0 0 8px rgba(var(--accent-rgb), 0.35);
 }
 

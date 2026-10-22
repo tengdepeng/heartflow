@@ -329,12 +329,12 @@ function resetWidgets() {
   min-height: var(--hf-ctrl-mini);
 }
 .gwp-chip:hover {
-  border-color: #f0c040;
-  color: #f0c040;
+  border-color: var(--warning);
+  color: var(--warning);
 }
 .gwp-chip.active {
-  border-color: #f0c040;
-  color: #f0c040;
+  border-color: var(--warning);
+  color: var(--warning);
   background: rgba(240, 192, 64, 0.12);
 }
 .gwp-preview {
@@ -343,7 +343,7 @@ function resetWidgets() {
   gap: var(--hf-s-xs);
   padding: var(--hf-s-sm);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
   border: 1px solid var(--border-color, rgba(255, 255, 255, 0.08));
 }
 .gwp-preview-msg {
@@ -366,12 +366,12 @@ function resetWidgets() {
   transition: all var(--hf-motion-md);
 }
 .gwp-btn:hover {
-  border-color: #f0c040;
-  color: #f0c040;
+  border-color: var(--warning);
+  color: var(--warning);
 }
 .gwp-btn--primary {
-  border-color: #f0c040;
-  color: #f0c040;
+  border-color: var(--warning);
+  color: var(--warning);
 }
 .gwp-btn--danger {
   border-color: rgba(196, 106, 90, 0.4);
@@ -399,7 +399,7 @@ function resetWidgets() {
 .gwp-stat-value {
   font-size: var(--hf-f-md);
   font-weight: var(--hf-fw-bold);
-  color: #f0c040;
+  color: var(--warning);
 }
 .gwp-stat-label {
   font-size: var(--hf-f-xs);
@@ -447,7 +447,7 @@ function resetWidgets() {
   padding: var(--hf-s-xxs) var(--hf-s-xs);
   border: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
   border-radius: var(--hf-r-sm);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
   color: var(--text-primary, #e8e0d8);
   font-size: var(--hf-f-xs);
   outline: none;

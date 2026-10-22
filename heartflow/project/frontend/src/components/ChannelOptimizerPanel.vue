@@ -305,8 +305,8 @@ function formatTime(ts: string): string {
   cursor: pointer;
 }
 .cop-tab.on {
-  border-color: #f0c040;
-  color: #f0c040;
+  border-color: var(--warning);
+  color: var(--warning);
   background: rgba(240, 192, 64, 0.08);
 }
 .cop-stats {
@@ -328,7 +328,7 @@ function formatTime(ts: string): string {
 .cop-stat-value {
   font-size: var(--hf-f-lg);
   font-weight: var(--hf-fw-semibold);
-  color: #f0c040;
+  color: var(--warning);
 }
 .cop-stat-label {
   font-size: var(--hf-f-xs);
@@ -384,7 +384,7 @@ function formatTime(ts: string): string {
 .cop-hist {
   padding: var(--hf-s-md) var(--hf-s-md);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
   border: 1px solid var(--border-color, rgba(255, 255, 255, 0.06));
 }
 .cop-sug-head,
@@ -406,11 +406,11 @@ function formatTime(ts: string): string {
 }
 .sev-warning .cop-sug-sev {
   background: rgba(240, 192, 64, 0.12);
-  color: #f0c040;
+  color: var(--warning);
 }
 .sev-info .cop-sug-sev {
   background: rgba(107, 159, 196, 0.14);
-  color: #6b9fc4;
+  color: var(--accent-blue);
 }
 .sev-positive .cop-sug-sev {
   background: rgba(138, 154, 122, 0.14);
@@ -456,16 +456,16 @@ function formatTime(ts: string): string {
 }
 .cop-btn--small {
   padding: var(--hf-s-xs) var(--hf-s-md);
-  border: 1px solid #f0c040;
+  border: 1px solid var(--warning);
   border-radius: var(--hf-r-sm);
   background: rgba(240, 192, 64, 0.08);
-  color: #f0c040;
+  color: var(--warning);
   font-size: var(--hf-f-xs);
   cursor: pointer;
 }
 .cop-combo-score {
   font-size: var(--hf-f-xs);
-  color: #f0c040;
+  color: var(--warning);
   flex-shrink: 0;
 }
 .cop-combo-channels {
@@ -549,7 +549,7 @@ function formatTime(ts: string): string {
   padding: var(--hf-s-xxs) var(--hf-s-xs);
   border-radius: var(--hf-r-xs);
   background: rgba(240, 192, 64, 0.12);
-  color: #f0c040;
+  color: var(--warning);
 }
 .cop-mini-channel,
 .cop-hist-channel {

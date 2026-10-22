@@ -202,7 +202,7 @@ function linkSuggestion(targetId: string) {
   gap: var(--hf-s-sm);
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
   border: 1px solid rgba(255, 255, 255, 0.06);
 }
 .ksp-suggest-main {
@@ -226,7 +226,7 @@ function linkSuggestion(targetId: string) {
 .ksp-suggest-bar {
   display: block;
   height: 100%;
-  background: #f0c040;
+  background: var(--warning);
   border-radius: var(--hf-r-pill);
   transition: width var(--hf-motion-xl);
 }
@@ -255,7 +255,7 @@ function linkSuggestion(targetId: string) {
   gap: var(--hf-s-sm);
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
   border: 1px solid rgba(255, 255, 255, 0.06);
 }
 .ksp-q-num {
@@ -267,7 +267,7 @@ function linkSuggestion(targetId: string) {
   align-items: center;
   justify-content: center;
   font-size: var(--hf-f-micro);
-  color: #f0c040;
+  color: var(--warning);
   border: 1px solid rgba(240, 192, 64, 0.3);
 }
 .ksp-q-text {

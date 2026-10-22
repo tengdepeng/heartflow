@@ -150,19 +150,19 @@ function fmt(n: number): string {
   color: #8a9a7a;
 }
 .ba-outflow b { color: #d9decf; }
-.ba-outflow-total b { color: #f0c040; }
+.ba-outflow-total b { color: var(--warning); }
 .ba-rows { display: flex; flex-direction: column; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-md); }
 .ba-row { display: flex; align-items: center; gap: var(--hf-s-sm); font-size: var(--hf-f-xs); }
 .ba-name { width: 56px; color: #b7c0a8; }
 .ba-bar { flex: 1; background: #161a15; border-radius: var(--hf-r-xs); height: 10px; overflow: hidden; }
 .ba-fill { display: block; height: 100%; border-radius: var(--hf-r-xs); }
 .ba-fill.ok { background: #8a9a7a; }
-.ba-fill.warn { background: #f0c040; }
+.ba-fill.warn { background: var(--warning); }
 .ba-fill.over { background: #c46a5a; }
 .ba-val { width: 110px; text-align: right; color: #8a9a7a; }
 .ba-status { width: 40px; text-align: center; font-size: var(--hf-f-xs); }
 .ba-status.ok { color: #8a9a7a; }
-.ba-status.warn { color: #f0c040; }
+.ba-status.warn { color: var(--warning); }
 .ba-status.over { color: #c46a5a; }
 .ba-empty { font-size: var(--hf-f-xs); color: #8a9a7a; }
 .ba-form {

@@ -224,7 +224,7 @@ onMounted(() => {
 .adp-title {
   font-size: var(--hf-f-md);
   font-weight: var(--hf-fw-bold);
-  color: #f0c040;
+  color: var(--warning);
 }
 .adp-sub {
   font-size: var(--hf-f-xs);
@@ -264,7 +264,7 @@ onMounted(() => {
 .adp-tab.active {
   border-color: rgba(240, 192, 64, 0.55);
   background: rgba(240, 192, 64, 0.12);
-  color: #f0c040;
+  color: var(--warning);
 }
 .adp-body {
   display: flex;
@@ -292,7 +292,7 @@ onMounted(() => {
 .adp-btn-primary {
   border-color: rgba(240, 192, 64, 0.55);
   background: rgba(240, 192, 64, 0.14);
-  color: #f0c040;
+  color: var(--warning);
 }
 .adp-btn-small {
   display: inline-flex;
@@ -430,7 +430,7 @@ onMounted(() => {
 .adp-baseline-title {
   font-size: var(--hf-f-sm);
   font-weight: var(--hf-fw-semibold);
-  color: #f0c040;
+  color: var(--warning);
 }
 .adp-baseline-meta {
   font-size: var(--hf-f-xs);

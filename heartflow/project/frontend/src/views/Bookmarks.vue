@@ -975,7 +975,7 @@ function fmt(iso: string) {
 
 .bookmark-card:hover .card-front {
   border-color: rgba(var(--accent-rgb), 0.12);
-  background: rgba(55, 48, 40, 0.7);
+  background: var(--bg-card-hover);
   box-shadow: 0 0 24px rgba(var(--accent-rgb), 0.05);
 }
 

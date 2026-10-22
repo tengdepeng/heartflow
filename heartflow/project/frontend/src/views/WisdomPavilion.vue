@@ -676,7 +676,7 @@ onMounted(() => {
 }
 .wp-answer-card:hover {
   border-color: rgba(var(--accent-rgb), 0.2);
-  background: rgba(55, 48, 40, 0.7);
+  background: var(--bg-card-hover);
 }
 .wp-answer-card:focus-visible {
   outline: 2px solid rgba(var(--accent-rgb), 0.5);

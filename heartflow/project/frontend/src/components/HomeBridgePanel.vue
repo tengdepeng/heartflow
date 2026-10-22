@@ -198,7 +198,7 @@ function tlPct(count: number): string {
 .hbp-tl { display: flex; align-items: center; gap: var(--hf-s-sm); }
 .hbp-tl-date { flex: 0 0 34px; font-size: 0.7rem; opacity: 0.72; }
 .hbp-tl-bar { flex: 1; height: 8px; border-radius: var(--hf-r-xs); background: rgba(0, 0, 0, 0.07); overflow: hidden; }
-.hbp-tl-fill { height: 100%; border-radius: var(--hf-r-xs); background: #6b9fc4; }
+.hbp-tl-fill { height: 100%; border-radius: var(--hf-r-xs); background: var(--accent-blue); }
 .hbp-tl-count { flex: 0 0 42px; text-align: right; font-size: 0.78rem; } .hbp-tl-count i { font-style: normal; opacity: 0.55; font-size: 0.62rem; }
 .hbp-deco-list { display: flex; flex-direction: column; gap: var(--hf-s-xs); }
 .hbp-deco { display: flex; align-items: center; gap: var(--hf-s-sm); }

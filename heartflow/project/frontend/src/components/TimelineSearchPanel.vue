@@ -350,7 +350,7 @@ const hitRows = computed(() =>
   padding: var(--hf-s-sm) var(--hf-s-md);
   margin-bottom: var(--hf-s-sm);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
   border: 1px solid rgba(139, 155, 122, 0.14);
 }
 .tls-block-head {

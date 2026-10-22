@@ -318,7 +318,7 @@ const maxMinutes7d = computed(() =>
 .empty-hint {
   padding: var(--hf-s-lg);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
   border: 1px solid rgba(255, 255, 255, 0.07);
   font-size: 0.85rem;
   color: var(--text-muted);
@@ -494,7 +494,7 @@ const maxMinutes7d = computed(() =>
   justify-content: space-between;
   align-items: center;
   padding: var(--hf-s-sm) var(--hf-s-md);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
   border-radius: var(--hf-r-sm);
   font-size: 0.82rem;
 }
@@ -517,7 +517,7 @@ const maxMinutes7d = computed(() =>
   align-items: center;
   gap: var(--hf-s-md);
   padding: var(--hf-s-sm) var(--hf-s-md);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
   border-radius: var(--hf-r-md);
   border: 1px solid rgba(255, 255, 255, 0.07);
 }

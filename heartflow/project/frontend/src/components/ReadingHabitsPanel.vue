@@ -171,7 +171,7 @@ function priorityLabel(p: string) {
   gap: var(--hf-s-sm);
   padding: var(--hf-s-md);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
   border: 1px solid rgba(255, 255, 255, 0.05);
 }
 .rhp-block-head {
@@ -332,9 +332,9 @@ function priorityLabel(p: string) {
 }
 .rhp-insight-desc { margin: 0; font-size: var(--hf-f-xs); color: var(--text-medium); line-height: 1.5; }
 .rhp-insight-action { font-size: var(--hf-f-xs); color: #b8c4a0; }
-.rhp-iv-warning { border-left-color: #f0c040; }
+.rhp-iv-warning { border-left-color: var(--warning); }
 .rhp-iv-achievement { border-left-color: #8a9a7a; }
-.rhp-iv-opportunity { border-left-color: #6b9fc4; }
+.rhp-iv-opportunity { border-left-color: var(--accent-blue); }
 .rhp-empty {
   margin: 0;
   font-size: var(--hf-f-xs);

@@ -137,7 +137,7 @@ onUnmounted(() => {
 }
 
 .pat-card--suggest {
-  border-left-color: #6b9fc4;
+  border-left-color: var(--accent-blue);
 }
 
 .pat-card__head {
@@ -160,7 +160,7 @@ onUnmounted(() => {
 }
 
 .pat-badge--suggest {
-  background: #6b9fc4;
+  background: var(--accent-blue);
 }
 
 .pat-kind {

@@ -138,7 +138,7 @@ function onChange(gesture: GestureType, action: GestureAction) {
 .gesture-config-row:hover {
   transform: translateY(-1px);
   border-color: rgba(124, 108, 240, 0.18);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
 }
 
 .gesture-copy {

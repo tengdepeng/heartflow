@@ -633,15 +633,15 @@ header {
   overflow: hidden;
 }
 .root-card:hover {
-  background: rgba(55, 48, 40, 0.7);
+  background: var(--bg-card-hover);
 }
 .root-card:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 1px;
-  background: rgba(55, 48, 40, 0.7);
+  background: var(--bg-card-hover);
 }
 .root-card.expanded {
-  background: rgba(55, 48, 40, 0.7);
+  background: var(--bg-card-hover);
 }
 .root-card-header {
   display: flex;

@@ -398,7 +398,7 @@ const {
 
 <style scoped>
 /* =============================================================
-   行囊视图 — 暖紫褐主题 (#a07c8c)
+   行囊视图 — 暖紫褐主题 (var(--accent-purple))
    ============================================================= */
 
 /* ---- 根容器 ---- */
@@ -411,7 +411,7 @@ const {
   display: flex;
   flex-direction: column;
   gap: var(--hf-s-3xl);
-  --accent: #a07c8c;
+  --accent: var(--accent-purple);
   --accent-rgb: 160, 124, 140;
   --text-primary: var(--text-primary);
   --text-secondary: var(--text-secondary);

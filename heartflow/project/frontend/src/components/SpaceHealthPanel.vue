@@ -274,8 +274,8 @@ function handleResolveAlert(id: string): void {
   cursor: pointer;
 }
 .shp-tab.on {
-  border-color: #f0c040;
-  color: #f0c040;
+  border-color: var(--warning);
+  color: var(--warning);
   background: rgba(240, 192, 64, 0.08);
 }
 .shp-block {
@@ -306,7 +306,7 @@ function handleResolveAlert(id: string): void {
 .shp-score-value {
   font-size: var(--hf-f-xl);
   font-weight: var(--hf-fw-bold);
-  color: #f0c040;
+  color: var(--warning);
 }
 .shp-score-label {
   font-size: var(--hf-f-xs);
@@ -372,7 +372,7 @@ function handleResolveAlert(id: string): void {
   padding: var(--hf-s-xs) var(--hf-s-md);
   border: none;
   border-radius: var(--hf-r-sm);
-  background: #f0c040;
+  background: var(--warning);
   color: #1a1a1a;
   font-size: var(--hf-f-sm);
   font-weight: var(--hf-fw-semibold);
@@ -456,11 +456,11 @@ function handleResolveAlert(id: string): void {
   background: rgba(138, 154, 122, 0.12);
 }
 .shp-issue-sev.sev-medium {
-  color: #f0c040;
+  color: var(--warning);
   background: rgba(240, 192, 64, 0.12);
 }
 .shp-issue-sev.sev-high {
-  color: #f59e6c;
+  color: var(--accent2);
   background: rgba(245, 158, 108, 0.12);
 }
 .shp-issue-sev.sev-critical {
@@ -497,15 +497,15 @@ function handleResolveAlert(id: string): void {
   border-radius: var(--hf-r-xs);
 }
 .shp-alert-level.lvl-info {
-  color: #6b9fc4;
+  color: var(--accent-blue);
   background: rgba(107, 159, 196, 0.12);
 }
 .shp-alert-level.lvl-warning {
-  color: #f0c040;
+  color: var(--warning);
   background: rgba(240, 192, 64, 0.12);
 }
 .shp-alert-level.lvl-error {
-  color: #f59e6c;
+  color: var(--accent2);
   background: rgba(245, 158, 108, 0.12);
 }
 .shp-alert-level.lvl-critical {

@@ -152,7 +152,7 @@ function doTransfer(): void {
   font-weight: var(--hf-fw-semibold);
 }
 .amp-btn:disabled { opacity: 0.4; cursor: not-allowed; }
-.amp-btn-transfer { background: #6b9fc4; }
+.amp-btn-transfer { background: var(--accent-blue); }
 /* 窄屏：账目表单栅格改为单列堆叠，输入框/按钮占满，消除 +60px 溢出 */
 @media (max-width: 639px) {
   .amp-form { grid-template-columns: 1fr; }

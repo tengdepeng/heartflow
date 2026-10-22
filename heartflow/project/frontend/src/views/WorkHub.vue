@@ -651,7 +651,7 @@ function removeBreak(id: string) {
   transition: all var(--hf-motion-lg);
 }
 .overview-card:hover {
-  background: rgba(55, 48, 40, 0.7);
+  background: var(--bg-card-hover);
   border-color: rgba(var(--accent-rgb), 0.22);
 }
 .overview-num {

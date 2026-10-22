@@ -303,7 +303,7 @@ function fmtDate(iso: string): string {
   gap: var(--hf-s-xxs);
   padding: var(--hf-s-sm) var(--hf-s-xs);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
   border: 1px solid rgba(255, 255, 255, 0.06);
 }
 
@@ -515,7 +515,7 @@ function fmtDate(iso: string): string {
 .kvp-snapshot {
   padding: var(--hf-s-sm);
   border-radius: var(--hf-r-sm);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
   border: 1px dashed rgba(240, 192, 96, 0.2);
 }
 

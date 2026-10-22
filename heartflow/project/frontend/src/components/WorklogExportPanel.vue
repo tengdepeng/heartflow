@@ -249,7 +249,7 @@ async function doReportCopy() {
   gap: var(--hf-s-sm);
   padding: var(--hf-s-md);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
   border: 1px solid rgba(255, 255, 255, 0.05);
 }
 .we-block-label {
@@ -270,7 +270,7 @@ async function doReportCopy() {
   gap: var(--hf-s-xxs);
   padding: var(--hf-s-sm) var(--hf-s-xs);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
 }
 .we-stat-num {
   font-size: var(--hf-f-lg);
@@ -336,7 +336,7 @@ async function doReportCopy() {
 .we-btn-primary {
   background: rgba(240, 192, 64, 0.12);
   border-color: rgba(240, 192, 64, 0.3);
-  color: #f0c040;
+  color: var(--warning);
 }
 .we-result {
   margin: 0;

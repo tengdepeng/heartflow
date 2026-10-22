@@ -251,8 +251,8 @@ function handleMaxNotifications(e: Event): void {
   cursor: pointer;
 }
 .ncp-tab.on {
-  border-color: #f0c040;
-  color: #f0c040;
+  border-color: var(--warning);
+  color: var(--warning);
   background: rgba(240, 192, 64, 0.08);
 }
 .ncp-list {
@@ -264,7 +264,7 @@ function handleMaxNotifications(e: Event): void {
 .ncp-rule {
   padding: var(--hf-s-md) var(--hf-s-md);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
   border: 1px solid var(--border-color, rgba(255, 255, 255, 0.06));
 }
 .ncp-item-head,
@@ -309,7 +309,7 @@ function handleMaxNotifications(e: Event): void {
 }
 .prio-normal {
   background: rgba(240, 192, 64, 0.12);
-  color: #f0c040;
+  color: var(--warning);
 }
 .prio-low {
   background: rgba(138, 154, 122, 0.14);
@@ -343,7 +343,7 @@ function handleMaxNotifications(e: Event): void {
 }
 .ncp-btn--small:hover {
   border-color: rgba(240, 192, 64, 0.4);
-  color: #f0c040;
+  color: var(--warning);
 }
 .ncp-actions {
   display: flex;
@@ -351,10 +351,10 @@ function handleMaxNotifications(e: Event): void {
 }
 .ncp-btn {
   padding: var(--hf-s-xs) var(--hf-s-lg);
-  border: 1px solid #f0c040;
+  border: 1px solid var(--warning);
   border-radius: var(--hf-r-sm);
   background: rgba(240, 192, 64, 0.08);
-  color: #f0c040;
+  color: var(--warning);
   font-size: var(--hf-f-xs);
   cursor: pointer;
 }
@@ -385,14 +385,14 @@ function handleMaxNotifications(e: Event): void {
   gap: var(--hf-s-md);
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
   border: 1px solid var(--border-color, rgba(255, 255, 255, 0.06));
   font-size: var(--hf-f-sm);
   color: var(--text-primary, #e8e0d8);
   cursor: pointer;
 }
 .ncp-pref-row input[type='checkbox'] {
-  accent-color: #f0c040;
+  accent-color: var(--warning);
   width: 16px;
   height: 16px;
 }
@@ -407,7 +407,7 @@ function handleMaxNotifications(e: Event): void {
 }
 .ncp-quiet-note {
   font-size: var(--hf-f-xs);
-  color: #f0c040;
+  color: var(--warning);
   text-align: center;
 }
 .ncp-stats {
@@ -429,7 +429,7 @@ function handleMaxNotifications(e: Event): void {
 .ncp-stat-value {
   font-size: var(--hf-f-lg);
   font-weight: var(--hf-fw-semibold);
-  color: #f0c040;
+  color: var(--warning);
 }
 .ncp-stat-label {
   font-size: var(--hf-f-xs);

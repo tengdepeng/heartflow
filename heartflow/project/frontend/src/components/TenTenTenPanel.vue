@@ -330,7 +330,7 @@ function onRemove(id: string): void {
   gap: var(--hf-s-xxs);
   padding: var(--hf-s-xs) var(--hf-s-sm);
   border-radius: var(--hf-r-sm);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
 }
 
 .ttt-scale-key {

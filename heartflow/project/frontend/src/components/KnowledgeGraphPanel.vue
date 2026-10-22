@@ -269,9 +269,9 @@ function typeLabel(t: string): string {
   border: 1px solid;
 }
 .kgp-badge-gold {
-  color: #f0c040;
-  border-color: color-mix(in srgb, #f0c040 45%, transparent);
-  background: color-mix(in srgb, #f0c040 12%, transparent);
+  color: var(--warning);
+  border-color: color-mix(in srgb, var(--warning) 45%, transparent);
+  background: color-mix(in srgb, var(--warning) 12%, transparent);
 }
 .kgp-badge-neutral {
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
@@ -302,7 +302,7 @@ function typeLabel(t: string): string {
 .kgp-stat-num {
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-semibold);
-  color: #f0c040;
+  color: var(--warning);
 }
 .kgp-stat-label {
   font-size: var(--hf-f-micro);
@@ -332,8 +332,8 @@ function typeLabel(t: string): string {
   stroke-width: 1;
 }
 .kgp-svg-circle {
-  fill: color-mix(in srgb, #f0c040 18%, transparent);
-  stroke: #f0c040;
+  fill: color-mix(in srgb, var(--warning) 18%, transparent);
+  stroke: var(--warning);
   stroke-width: 1.2;
 }
 .kgp-svg-label {
@@ -366,9 +366,9 @@ function typeLabel(t: string): string {
   margin-bottom: var(--hf-s-xs);
 }
 .kgp-disc-cluster {
-  color: #f0c040;
-  border-color: color-mix(in srgb, #f0c040 45%, transparent);
-  background: color-mix(in srgb, #f0c040 10%, transparent);
+  color: var(--warning);
+  border-color: color-mix(in srgb, var(--warning) 45%, transparent);
+  background: color-mix(in srgb, var(--warning) 10%, transparent);
 }
 .kgp-disc-bridge {
   color: #8a9a7a;
@@ -381,9 +381,9 @@ function typeLabel(t: string): string {
   background: color-mix(in srgb, #c46a5a 10%, transparent);
 }
 .kgp-disc-hub {
-  color: #f0c040;
-  border-color: color-mix(in srgb, #f0c040 45%, transparent);
-  background: color-mix(in srgb, #f0c040 10%, transparent);
+  color: var(--warning);
+  border-color: color-mix(in srgb, var(--warning) 45%, transparent);
+  background: color-mix(in srgb, var(--warning) 10%, transparent);
 }
 .kgp-disc-desc {
   margin: 0 0 var(--hf-s-xs);
@@ -408,15 +408,15 @@ function typeLabel(t: string): string {
   gap: var(--hf-s-xs);
   padding: var(--hf-s-xs) var(--hf-s-md);
   border-radius: var(--hf-r-pill);
-  border: 1px solid color-mix(in srgb, #f0c040 40%, transparent);
-  background: color-mix(in srgb, #f0c040 10%, transparent);
+  border: 1px solid color-mix(in srgb, var(--warning) 40%, transparent);
+  background: color-mix(in srgb, var(--warning) 10%, transparent);
   color: var(--text-primary, #e8e0d8);
   font-size: var(--hf-f-xs);
 }
 .kgp-hub-chip em {
   font-style: normal;
   font-size: var(--hf-f-xs);
-  color: #f0c040;
+  color: var(--warning);
 }
 .kgp-insights {
   margin-top: var(--hf-s-xxs);
@@ -437,7 +437,7 @@ function typeLabel(t: string): string {
   color: var(--text-primary, #e8e0d8);
 }
 .kgp-insight-mark {
-  color: #f0c040;
+  color: var(--warning);
   flex-shrink: 0;
 }
 </style>

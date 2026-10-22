@@ -146,7 +146,7 @@ function onPresetChange(e: Event) {
 }
 .ss-status.on {
   background: rgba(240, 192, 64, 0.15);
-  color: #f0c040;
+  color: var(--warning);
 }
 .ss-block {
   padding: var(--hf-s-md) 0;

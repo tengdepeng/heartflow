@@ -129,7 +129,7 @@ function recallNow() {
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
   background: rgba(240, 192, 64, 0.15);
-  color: #f0c040;
+  color: var(--warning);
 }
 .hb-block {
   padding: var(--hf-s-md) 0;
@@ -174,8 +174,8 @@ function recallNow() {
   transition: all var(--hf-motion-md);
 }
 .hb-tag.on {
-  border-color: #f0c040;
-  color: #f0c040;
+  border-color: var(--warning);
+  color: var(--warning);
   background: rgba(240, 192, 64, 0.1);
 }
 .hb-btn {
@@ -269,7 +269,7 @@ function recallNow() {
   cursor: pointer;
 }
 .hb-del:hover {
-  color: #ef4444;
+  color: var(--error);
 }
 .hb-empty {
   margin: 0;
