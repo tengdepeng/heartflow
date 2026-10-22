@@ -212,7 +212,7 @@ defineExpose({ open: () => setOpen(true, 'left'), close: () => close() })
   z-index: var(--z-floating);
   touch-action: none; /* 拖把手时不带动页面滚动 */
   -webkit-tap-highlight-color: transparent;
-  transition: opacity calc(var(--hf-motion-md) + 40ms) ease, transform calc(var(--hf-motion-md) + 40ms) ease;
+  transition: opacity calc(var(--hf-motion-md) + 40ms) var(--hf-ease-base), transform calc(var(--hf-motion-md) + 40ms) var(--hf-ease-base);
 }
 .gdd-grip:active { cursor: grabbing; }
 .gdd-grip--left { left: 12px; }
@@ -231,7 +231,7 @@ defineExpose({ open: () => setOpen(true, 'left'), close: () => close() })
     color-mix(in srgb, var(--accent) 34%, transparent) 100%
   );
   box-shadow: 0 0 12px rgba(var(--accent-rgb), 0.28);
-  transition: width calc(var(--hf-motion-md) + 40ms) cubic-bezier(0.22, 1, 0.36, 1), background calc(var(--hf-motion-md) + 40ms), box-shadow calc(var(--hf-motion-md) + 40ms), transform calc(var(--hf-motion-md) + 40ms);
+  transition: width calc(var(--hf-motion-md) + 40ms) var(--hf-ease-smooth), background calc(var(--hf-motion-md) + 40ms), box-shadow calc(var(--hf-motion-md) + 40ms), transform calc(var(--hf-motion-md) + 40ms);
 }
 .gdd-grip:hover .gdd-grip-bar,
 .gdd-grip:focus-visible .gdd-grip-bar {
@@ -253,7 +253,7 @@ defineExpose({ open: () => setOpen(true, 'left'), close: () => close() })
     rgba(0, 0, 0, 0.34) 45%,
     rgba(0, 0, 0, 0.28) 100%
   );
-  animation: gdd-mask-in 0.24s ease-out;
+  animation: gdd-mask-in 0.24s var(--hf-ease-out);
 }
 
 /* ---------- 面板：玻璃质感沿用 .hf-glass 基类，此处只补布局 / 边缘质感 / 入场形式 ---------- */

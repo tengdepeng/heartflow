@@ -450,7 +450,7 @@ const resultGroups = computed<{ name: string; items: ModelResult[] }[]>(() => {
   background: transparent;
   color: var(--text-secondary);
   cursor: pointer;
-  transition: all var(--hf-motion-md) ease;
+  transition: all var(--hf-motion-md) var(--hf-ease-base);
 }
 .mh-chip:hover {
   border-color: rgba(var(--accent-rgb), 0.5);

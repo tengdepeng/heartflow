@@ -648,7 +648,7 @@ onMounted(() => { loadTalks() })
 }
 
 .asm-mirror-surface.rippling {
-  animation: asm-ripple 0.6s ease-out;
+  animation: asm-ripple 0.6s var(--hf-ease-out);
 }
 
 @keyframes asm-ripple {
@@ -664,7 +664,7 @@ onMounted(() => { loadTalks() })
 .asm-mp {
   position: absolute;
   border-radius: 50%;
-  animation: asm-float-particle 4s ease-in-out infinite;
+  animation: asm-float-particle 4s var(--hf-ease-in-out) infinite;
 }
 
 @keyframes asm-float-particle {

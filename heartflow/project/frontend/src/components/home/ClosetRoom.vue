@@ -319,7 +319,7 @@ function addMemory() {
 .room-title,
 .memory-points-container,
 .room-footer {
-  animation: closet-rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: closet-rise 0.55s var(--hf-ease-smooth) both;
 }
 .room-title { animation-delay: 0.04s; }
 .memory-points-container { animation-delay: 0.16s; }
@@ -327,7 +327,7 @@ function addMemory() {
 
 /* 摘要行已用 translateX(-50%) 居中，仅做淡入以免覆盖定位 */
 .closet-summary {
-  animation: closet-fade 0.6s ease both;
+  animation: closet-fade 0.6s var(--hf-ease-base) both;
   animation-delay: 0.10s;
 }
 
@@ -502,7 +502,7 @@ function addMemory() {
   position: absolute;
   cursor: pointer;
   transform: translate(-50%, -50%);
-  transition: transform var(--hf-motion-xl) ease, opacity var(--hf-motion-xl) ease;
+  transition: transform var(--hf-motion-xl) var(--hf-ease-base), opacity var(--hf-motion-xl) var(--hf-ease-base);
 }
 
 .memory-point:hover {
@@ -522,7 +522,7 @@ function addMemory() {
   background: var(--point-color, #d4a574);
   position: relative;
   z-index: calc(var(--hf-z-local) - 8);
-  transition: box-shadow var(--hf-motion-xl) ease;
+  transition: box-shadow var(--hf-motion-xl) var(--hf-ease-base);
 }
 
 .memory-point--note .point-core {
@@ -556,7 +556,7 @@ function addMemory() {
     rgba(var(--accent-rgb), 0.15) 0%,
     transparent 70%
   );
-  animation: glow-pulse 3s ease-in-out infinite;
+  animation: glow-pulse 3s var(--hf-ease-in-out) infinite;
   pointer-events: none;
 }
 
@@ -577,7 +577,7 @@ function addMemory() {
   height: 24px;
   border-radius: 50%;
   border: 1px solid rgba(var(--accent-rgb), 0.08);
-  animation: ripple-expand 5s ease-out infinite;
+  animation: ripple-expand 5s var(--hf-ease-out) infinite;
   pointer-events: none;
 }
 
@@ -635,7 +635,7 @@ function addMemory() {
   cursor: pointer;
   line-height: 1;
   padding: var(--hf-s-xs);
-  transition: color var(--hf-motion-md) ease;
+  transition: color var(--hf-motion-md) var(--hf-ease-base);
   font-family: inherit;
 }
 
@@ -703,10 +703,10 @@ function addMemory() {
 /* ---- 弹窗动画 ---- */
 
 .point-expand-enter-active {
-  transition: all var(--hf-motion-xl) ease-out;
+  transition: all var(--hf-motion-xl) var(--hf-ease-out);
 }
 .point-expand-leave-active {
-  transition: all var(--hf-motion-md) ease-in;
+  transition: all var(--hf-motion-md) var(--hf-ease-in);
 }
 .point-expand-enter-from {
   opacity: 0;
@@ -722,7 +722,7 @@ function addMemory() {
 }
 
 .point-detail {
-  transition: transform var(--hf-motion-xl) ease-out;
+  transition: transform var(--hf-motion-xl) var(--hf-ease-out);
 }
 
 /* ---- 底部导航 ---- */
@@ -751,7 +751,7 @@ function addMemory() {
   font-size: var(--hf-f-xs);
   letter-spacing: 2px;
   cursor: pointer;
-  transition: all var(--hf-motion-xl) ease;
+  transition: all var(--hf-motion-xl) var(--hf-ease-base);
   font-family: inherit;
   box-shadow: 0 2px 12px rgba(0, 0, 0, 0.2);
 }
@@ -766,7 +766,7 @@ function addMemory() {
 .add-btn-icon {
   font-size: var(--hf-icon-micro);
   opacity: 0.7;
-  transition: transform var(--hf-motion-xl) ease;
+  transition: transform var(--hf-motion-xl) var(--hf-ease-base);
 }
 
 .add-btn:hover .add-btn-icon {
@@ -788,7 +788,7 @@ function addMemory() {
   font-size: var(--hf-f-xs);
   letter-spacing: 2px;
   cursor: pointer;
-  transition: all var(--hf-motion-xl) ease;
+  transition: all var(--hf-motion-xl) var(--hf-ease-base);
   font-family: inherit;
   box-shadow: 0 2px 12px rgba(0, 0, 0, 0.2);
 }
@@ -803,7 +803,7 @@ function addMemory() {
 .nav-btn-icon {
   font-size: var(--hf-icon-micro);
   opacity: 0.5;
-  transition: transform var(--hf-motion-xl) ease;
+  transition: transform var(--hf-motion-xl) var(--hf-ease-base);
 }
 
 .nav-btn:hover .nav-btn-icon {
@@ -884,7 +884,7 @@ function addMemory() {
   font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
-  transition: all var(--hf-motion-md) ease;
+  transition: all var(--hf-motion-md) var(--hf-ease-base);
 }
 
 .form-cancel {

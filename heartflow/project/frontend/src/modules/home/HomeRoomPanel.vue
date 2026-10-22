@@ -128,7 +128,7 @@ function selectRoom(id: string) {
   -webkit-backdrop-filter: blur(12px);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
   cursor: pointer;
-  transition: all var(--hf-motion-xl) ease;
+  transition: all var(--hf-motion-xl) var(--hf-ease-base);
   box-shadow: var(--hf-shadow-sm);
   font-family: inherit;
   font-size: var(--hf-f-sm);
@@ -225,7 +225,7 @@ function selectRoom(id: string) {
   border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.02);
   cursor: pointer;
-  transition: all var(--hf-motion-lg) ease;
+  transition: all var(--hf-motion-lg) var(--hf-ease-base);
   font-family: inherit;
   position: relative;
   overflow: hidden;
@@ -246,7 +246,7 @@ function selectRoom(id: string) {
     transparent
   );
   opacity: 0;
-  transition: opacity var(--hf-motion-xl) ease;
+  transition: opacity var(--hf-motion-xl) var(--hf-ease-base);
 }
 
 .room-card:hover {
@@ -272,7 +272,7 @@ function selectRoom(id: string) {
 .room-icon {
   font-size: var(--hf-f-xl);
   line-height: 1;
-  transition: transform var(--hf-motion-xl) ease;
+  transition: transform var(--hf-motion-xl) var(--hf-ease-base);
 }
 
 .room-card:hover .room-icon {
@@ -283,7 +283,7 @@ function selectRoom(id: string) {
   font-size: var(--hf-f-xs);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
   letter-spacing: 1px;
-  transition: color var(--hf-motion-xl) ease;
+  transition: color var(--hf-motion-xl) var(--hf-ease-base);
 }
 
 .room-card--active .room-name {
@@ -296,7 +296,7 @@ function selectRoom(id: string) {
   border-radius: 50%;
   background: var(--room-color, rgba(var(--accent-rgb), 0.2));
   opacity: 0;
-  transition: opacity var(--hf-motion-xl) ease;
+  transition: opacity var(--hf-motion-xl) var(--hf-ease-base);
 }
 
 .room-card--active .room-dot {
@@ -425,10 +425,10 @@ function selectRoom(id: string) {
 
 /* ---- 面板滑入动画 ---- */
 .panel-slide-enter-active {
-  transition: all var(--hf-motion-xl) ease-out;
+  transition: all var(--hf-motion-xl) var(--hf-ease-out);
 }
 .panel-slide-leave-active {
-  transition: all var(--hf-motion-md) ease-in;
+  transition: all var(--hf-motion-md) var(--hf-ease-in);
 }
 .panel-slide-enter-from {
   opacity: 0;

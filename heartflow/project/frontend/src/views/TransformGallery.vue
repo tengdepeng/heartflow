@@ -821,10 +821,10 @@ input[type="number"].duration-input::-webkit-outer-spin-button {
 
 /* ===== 弹窗动画 ===== */
 .modal-enter-active {
-  transition: all var(--hf-motion-md) ease-out;
+  transition: all var(--hf-motion-md) var(--hf-ease-out);
 }
 .modal-leave-active {
-  transition: all var(--hf-motion-sm) ease-in;
+  transition: all var(--hf-motion-sm) var(--hf-ease-in);
 }
 .modal-enter-from,
 .modal-leave-to {

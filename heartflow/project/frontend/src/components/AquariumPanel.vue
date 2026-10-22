@@ -159,7 +159,7 @@ function onAdd() {
   background:
     radial-gradient(ellipse at 30% 20%, rgba(150, 220, 245, 0.16), transparent 55%),
     radial-gradient(ellipse at 75% 80%, rgba(90, 169, 201, 0.14), transparent 60%);
-  animation: aq-caustic 9s ease-in-out infinite alternate;
+  animation: aq-caustic 9s var(--hf-ease-in-out) infinite alternate;
 }
 
 @keyframes aq-caustic {
@@ -176,7 +176,7 @@ function onAdd() {
   height: 6px;
   border-radius: 50%;
   background: rgba(200, 235, 250, 0.4);
-  animation: aq-rise 7s linear infinite;
+  animation: aq-rise 7s var(--hf-ease-linear) infinite;
 }
 
 @keyframes aq-rise {
@@ -191,7 +191,7 @@ function onAdd() {
   width: 54px;
   height: 32px;
   animation-name: aq-swim;
-  animation-timing-function: linear;
+  animation-timing-function: var(--hf-ease-linear);
   animation-iteration-count: infinite;
   will-change: left;
 }
@@ -241,7 +241,7 @@ function onAdd() {
   color: #bcdbe8;
   font-size: var(--hf-f-xs);
   cursor: pointer;
-  transition: border-color var(--hf-motion-sm) ease, color var(--hf-motion-sm) ease;
+  transition: border-color var(--hf-motion-sm) var(--hf-ease-base), color var(--hf-motion-sm) var(--hf-ease-base);
 }
 
 .aq-species-btn::before {
@@ -271,7 +271,7 @@ function onAdd() {
   color: #dcecf5;
   font-size: var(--hf-f-sm);
   cursor: pointer;
-  transition: background var(--hf-motion-sm) ease, transform calc(var(--hf-motion-sm) - 30ms) ease;
+  transition: background var(--hf-motion-sm) var(--hf-ease-base), transform calc(var(--hf-motion-sm) - 30ms) var(--hf-ease-base);
 }
 
 .aq-btn:hover:not(:disabled) { background: rgba(90, 169, 201, 0.2); }

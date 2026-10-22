@@ -217,7 +217,7 @@ const breathHint = '跟随光球：胀大时缓缓吸气，缩小时慢慢呼气
   border-radius: 50%;
   background: radial-gradient(circle at 50% 40%, rgba(216, 230, 240, 0.55), rgba(138, 154, 168, 0.15));
   box-shadow: 0 0 24px rgba(138, 154, 168, 0.35);
-  animation: scp-meditation 6s ease-in-out infinite;
+  animation: scp-meditation 6s var(--hf-ease-in-out) infinite;
 }
 @keyframes scp-meditation {
   0%, 100% { transform: scale(1); opacity: 0.7; }
@@ -250,7 +250,7 @@ const breathHint = '跟随光球：胀大时缓缓吸气，缩小时慢慢呼气
   box-shadow: 0 0 36px rgba(128, 184, 208, 0.4);
   /* animationDuration 由 active.breathMs 注入（必带单位，避免裸数字退回 0s） */
   animation-name: scp-breath;
-  animation-timing-function: ease-in-out;
+  animation-timing-function: var(--hf-ease-in-out);
   animation-iteration-count: infinite;
 }
 @keyframes scp-breath {

@@ -319,7 +319,7 @@ const archive = computed(() => {
   height: 100%;
   border-radius: var(--hf-r-pill);
   background: linear-gradient(90deg, #8a9a7a, #e8c060);
-  transition: width var(--hf-motion-2xl) ease;
+  transition: width var(--hf-motion-2xl) var(--hf-ease-base);
 }
 
 .mvap-health-val {
@@ -361,7 +361,7 @@ const archive = computed(() => {
   height: 100%;
   border-radius: var(--hf-r-hair);
   background: linear-gradient(90deg, #8a9a7a, #e8c060);
-  transition: width var(--hf-motion-2xl) ease;
+  transition: width var(--hf-motion-2xl) var(--hf-ease-base);
 }
 
 .mvap-type-val {

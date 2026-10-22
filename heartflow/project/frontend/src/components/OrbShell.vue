@@ -68,7 +68,7 @@ defineProps<{
   height: calc(54px * var(--orb-size, 1));
   opacity: var(--orb-glass, 1);
   border-radius: 50%;
-  transition: transform var(--hf-motion-xl) ease, box-shadow var(--hf-motion-xl) ease;
+  transition: transform var(--hf-motion-xl) var(--hf-ease-base), box-shadow var(--hf-motion-xl) var(--hf-ease-base);
   background:
     linear-gradient(178deg, rgba(255, 255, 255, 0.26) 0%, rgba(255, 255, 255, 0.07) 24%, rgba(255, 255, 255, 0) 44%),
     radial-gradient(ellipse 80% 32% at 50% 97%, rgba(255, 255, 255, 0.26), rgba(255, 255, 255, 0) 74%),
@@ -186,7 +186,7 @@ defineProps<{
   overflow: hidden;
   pointer-events: none;
   opacity: 0;
-  transition: opacity calc(var(--hf-motion-2xl) + 50ms) ease;
+  transition: opacity calc(var(--hf-motion-2xl) + 50ms) var(--hf-ease-base);
 }
 .ms-glow::after {
   content: '';
@@ -200,7 +200,7 @@ defineProps<{
     rgba(255, 220, 180, 0) 74%
   );
   filter: blur(2px);
-  animation: ms-glow-pulse 5.4s ease-in-out infinite;
+  animation: ms-glow-pulse 5.4s var(--hf-ease-in-out) infinite;
 }
 .ms-orb.active .ms-glow {
   opacity: 1;
@@ -254,7 +254,7 @@ defineProps<{
     transparent 68%
   );
   pointer-events: none;
-  animation: ms-aura-breathe 7s ease-in-out infinite;
+  animation: ms-aura-breathe 7s var(--hf-ease-in-out) infinite;
   will-change: transform, opacity;
 }
 
@@ -280,7 +280,7 @@ defineProps<{
     transparent 62%
   );
   transform: translateX(-32%);
-  animation: ms-orb-sheen-sweep 9s ease-in-out infinite;
+  animation: ms-orb-sheen-sweep 9s var(--hf-ease-in-out) infinite;
   will-change: transform;
 }
 
@@ -300,7 +300,7 @@ defineProps<{
 
 /* 流星绽放：点珠触发功能时球体 bloom */
 .meteor-bloom,
-.meteor-flash { animation: ms-bloom 0.6s ease-out; }
+.meteor-flash { animation: ms-bloom 0.6s var(--hf-ease-out); }
 @keyframes ms-bloom {
   0% { transform: scale(1); filter: brightness(1); }
   45% { transform: scale(1.12); filter: brightness(1.18) drop-shadow(0 0 14px rgba(212, 165, 116, 0.7)); }
@@ -313,7 +313,7 @@ defineProps<{
   letter-spacing: 2px;
   color: rgba(255, 255, 255, 0.62);
   opacity: 0;
-  transition: opacity var(--hf-motion-xl) ease, color var(--hf-motion-xl) ease;
+  transition: opacity var(--hf-motion-xl) var(--hf-ease-base), color var(--hf-motion-xl) var(--hf-ease-base);
 }
 .ms-orb.active .ms-name {
   opacity: 1;

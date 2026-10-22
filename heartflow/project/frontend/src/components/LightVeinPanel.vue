@@ -178,10 +178,10 @@ function truncate(title: string): string {
 }
 .lvp-node circle {
   filter: drop-shadow(0 0 4px rgba(var(--accent-rgb), 0.25));
-  transition: transform var(--hf-motion-xl) ease;
+  transition: transform var(--hf-motion-xl) var(--hf-ease-base);
   transform-box: fill-box;
   transform-origin: center;
-  animation: lvp-pulse 3s ease-in-out infinite;
+  animation: lvp-pulse 3s var(--hf-ease-in-out) infinite;
 }
 .lvp-node:hover circle {
   transform: scale(1.25);
@@ -241,7 +241,7 @@ function truncate(title: string): string {
 .lvp-domain-fill {
   height: 100%;
   border-radius: var(--hf-r-xs);
-  transition: width var(--hf-motion-2xl) ease;
+  transition: width var(--hf-motion-2xl) var(--hf-ease-base);
 }
 .lvp-domain-num {
   width: 40px;

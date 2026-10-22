@@ -570,7 +570,7 @@ onMounted(() => {
   position: relative;
 }
 .wp-pearl.spinning {
-  animation: pearl-spin 1.5s linear infinite;
+  animation: pearl-spin 1.5s var(--hf-ease-linear) infinite;
 }
 @keyframes pearl-spin {
   100% { transform: rotate(360deg); }
@@ -587,7 +587,7 @@ onMounted(() => {
   inset: -60%;
   border-radius: 50%;
   background: radial-gradient(circle, var(--pearl-glow, rgba(var(--accent-rgb), 0.12)), transparent 70%);
-  animation: aura-pulse 4s ease-in-out infinite;
+  animation: aura-pulse 4s var(--hf-ease-in-out) infinite;
 }
 @keyframes aura-pulse {
   0%, 100% { transform: scale(0.7); opacity: 0.3; }
@@ -672,7 +672,7 @@ onMounted(() => {
   position: relative;
   cursor: pointer;
   transition: all var(--hf-motion-md);
-  animation: cardFadeIn 0.4s ease-out both;
+  animation: cardFadeIn 0.4s var(--hf-ease-out) both;
 }
 .wp-answer-card:hover {
   border-color: rgba(var(--accent-rgb), 0.2);
@@ -737,7 +737,7 @@ section h3 {
   border-radius: var(--hf-r-md);
   background: var(--card-bg);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
-  animation: fadeInUp 0.5s ease-out both;
+  animation: fadeInUp 0.5s var(--hf-ease-out) both;
   transition: border-color var(--hf-motion-lg);
   cursor: pointer;
 }

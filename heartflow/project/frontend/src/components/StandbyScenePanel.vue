@@ -188,7 +188,7 @@ const idleLabel = computed(() => `${idleSeconds.value}s`)
   overflow: hidden;
 }
 
-.sbs-scene-icon { font-size: var(--hf-f-6xl); animation: sbs-float 4s ease-in-out infinite; }
+.sbs-scene-icon { font-size: var(--hf-f-6xl); animation: sbs-float 4s var(--hf-ease-in-out) infinite; }
 .sbs-scene-hint { font-size: var(--hf-f-xs); color: rgba(232, 221, 208, 0.6); }
 
 .sbs-scene.is-snow::before {
@@ -200,7 +200,7 @@ const idleLabel = computed(() => `${idleSeconds.value}s`)
     radial-gradient(1.5px 1.5px at 40% 80%, rgba(255, 255, 255, 0.7), transparent),
     radial-gradient(1.5px 1.5px at 85% 20%, rgba(255, 255, 255, 0.5), transparent);
   background-size: 120px 120px;
-  animation: sbs-snow 9s linear infinite;
+  animation: sbs-snow 9s var(--hf-ease-linear) infinite;
 }
 
 .sbs-scene.is-aurora::before {
@@ -209,7 +209,7 @@ const idleLabel = computed(() => `${idleSeconds.value}s`)
   inset: 0;
   background: linear-gradient(120deg, rgba(90, 184, 160, 0.35), rgba(120, 100, 200, 0.35), rgba(90, 184, 160, 0.2));
   filter: blur(26px);
-  animation: sbs-aurora 7s ease-in-out infinite alternate;
+  animation: sbs-aurora 7s var(--hf-ease-in-out) infinite alternate;
 }
 
 .sbs-scene.is-pulse::before {
@@ -219,7 +219,7 @@ const idleLabel = computed(() => `${idleSeconds.value}s`)
   height: 120px;
   border-radius: 50%;
   background: radial-gradient(circle, rgba(var(--accent-rgb), 0.4), transparent 70%);
-  animation: sbs-pulse 3.4s ease-in-out infinite;
+  animation: sbs-pulse 3.4s var(--hf-ease-in-out) infinite;
 }
 
 .sbs-scene.is-keyboard::before {
@@ -238,7 +238,7 @@ const idleLabel = computed(() => `${idleSeconds.value}s`)
   right: 26px;
   font-size: var(--hf-f-xl);
   opacity: 0.7;
-  animation: sbs-float 6s ease-in-out infinite;
+  animation: sbs-float 6s var(--hf-ease-in-out) infinite;
 }
 
 @keyframes sbs-float {
@@ -277,7 +277,7 @@ const idleLabel = computed(() => `${idleSeconds.value}s`)
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: border-color var(--hf-motion-sm) ease, color var(--hf-motion-sm) ease;
+  transition: border-color var(--hf-motion-sm) var(--hf-ease-base), color var(--hf-motion-sm) var(--hf-ease-base);
 }
 
 .sbs-scene-btn.is-active { border-color: var(--accent); color: var(--text-primary); box-shadow: 0 0 0 1px var(--accent) inset; }
@@ -319,7 +319,7 @@ const idleLabel = computed(() => `${idleSeconds.value}s`)
   justify-content: center;
   background: #060409;
   cursor: pointer;
-  animation: sbs-fade 0.5s ease;
+  animation: sbs-fade 0.5s var(--hf-ease-base);
 }
 
 .sbs-overlay-scene {
@@ -334,7 +334,7 @@ const idleLabel = computed(() => `${idleSeconds.value}s`)
   overflow: hidden;
 }
 
-.sbs-overlay-icon { font-size: 96px; animation: sbs-float 5s ease-in-out infinite; }
+.sbs-overlay-icon { font-size: 96px; animation: sbs-float 5s var(--hf-ease-in-out) infinite; }
 .sbs-overlay-hint { font-size: var(--hf-f-base); color: rgba(232, 221, 208, 0.7); letter-spacing: 0.08em; }
 .sbs-overlay-tip { position: absolute; bottom: 40px; font-size: var(--hf-f-xs); color: rgba(232, 221, 208, 0.35); }
 
@@ -346,7 +346,7 @@ const idleLabel = computed(() => `${idleSeconds.value}s`)
     radial-gradient(3px 3px at 70% 60%, rgba(255, 255, 255, 0.6), transparent),
     radial-gradient(2px 2px at 40% 80%, rgba(255, 255, 255, 0.7), transparent);
   background-size: 160px 160px;
-  animation: sbs-snow 9s linear infinite;
+  animation: sbs-snow 9s var(--hf-ease-linear) infinite;
 }
 
 .sbs-overlay-scene.is-aurora::before {
@@ -355,7 +355,7 @@ const idleLabel = computed(() => `${idleSeconds.value}s`)
   inset: 0;
   background: linear-gradient(120deg, rgba(90, 184, 160, 0.35), rgba(120, 100, 200, 0.35), rgba(90, 184, 160, 0.2));
   filter: blur(60px);
-  animation: sbs-aurora 8s ease-in-out infinite alternate;
+  animation: sbs-aurora 8s var(--hf-ease-in-out) infinite alternate;
 }
 
 .sbs-overlay-scene.is-pulse::before {
@@ -365,7 +365,7 @@ const idleLabel = computed(() => `${idleSeconds.value}s`)
   height: 320px;
   border-radius: 50%;
   background: radial-gradient(circle, rgba(var(--accent-rgb), 0.35), transparent 70%);
-  animation: sbs-pulse 4s ease-in-out infinite;
+  animation: sbs-pulse 4s var(--hf-ease-in-out) infinite;
 }
 
 @keyframes sbs-fade {

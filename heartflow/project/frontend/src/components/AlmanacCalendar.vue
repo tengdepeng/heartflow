@@ -648,7 +648,7 @@ watch([year, month], () => {
   color: inherit;
   font-family: inherit;
   cursor: pointer;
-  transition: background-color 0.18s ease, border-color 0.18s ease;
+  transition: background-color 0.18s var(--hf-ease-base), border-color 0.18s var(--hf-ease-base);
 }
 .ac-cell:hover { background: rgba(255, 255, 255, 0.06); border-color: var(--ac-line); }
 .ac-cell.is-out { opacity: 0.32; }

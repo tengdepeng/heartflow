@@ -728,8 +728,8 @@ function saveRule() {
 }
 
 /* ---- 过渡动画 ---- */
-.modal-enter-active { transition: all var(--hf-motion-md) ease-out; }
-.modal-leave-active { transition: all var(--hf-motion-sm) ease-in; }
+.modal-enter-active { transition: all var(--hf-motion-md) var(--hf-ease-out); }
+.modal-leave-active { transition: all var(--hf-motion-sm) var(--hf-ease-in); }
 .modal-enter-from, .modal-leave-to { opacity: 0; }
 
 /* ---- 响应式 ---- */

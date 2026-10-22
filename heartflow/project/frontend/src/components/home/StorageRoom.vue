@@ -221,7 +221,7 @@ onMounted(() => {
   background:
     radial-gradient(ellipse 50% 30% at 50% 30%, rgba(184, 168, 144, 0.06) 0%, transparent 60%),
     radial-gradient(ellipse 40% 30% at 30% 60%, rgba(184, 168, 144, 0.03) 0%, transparent 50%);
-  animation: storage-breathe 10s ease-in-out infinite;
+  animation: storage-breathe 10s var(--hf-ease-in-out) infinite;
 }
 
 @keyframes storage-breathe {
@@ -339,7 +339,7 @@ onMounted(() => {
   background: rgba(255, 255, 255, 0.02);
   border: 1px solid rgba(184, 168, 144, 0.08);
   cursor: pointer;
-  transition: all var(--hf-motion-xl) ease;
+  transition: all var(--hf-motion-xl) var(--hf-ease-base);
 }
 
 .archive-item:hover {
@@ -379,7 +379,7 @@ onMounted(() => {
 .archive-arrow {
   font-size: var(--hf-f-lg);
   color: var(--text-faint);
-  transition: transform var(--hf-motion-xl) ease;
+  transition: transform var(--hf-motion-xl) var(--hf-ease-base);
 }
 
 .archive-item:hover .archive-arrow {
@@ -411,7 +411,7 @@ onMounted(() => {
   color: var(--text-primary);
   font-family: inherit;
   font-size: var(--hf-f-sm);
-  transition: border-color var(--hf-motion-xl) ease;
+  transition: border-color var(--hf-motion-xl) var(--hf-ease-base);
 }
 
 .unsorted-input:focus {
@@ -434,7 +434,7 @@ onMounted(() => {
   font-size: var(--hf-f-sm);
   letter-spacing: 1px;
   cursor: pointer;
-  transition: all var(--hf-motion-xl) ease;
+  transition: all var(--hf-motion-xl) var(--hf-ease-base);
 }
 
 .unsorted-add:hover:not(:disabled) {
@@ -486,7 +486,7 @@ onMounted(() => {
   font-size: var(--hf-f-md);
   line-height: 1;
   cursor: pointer;
-  transition: all var(--hf-motion-md) ease;
+  transition: all var(--hf-motion-md) var(--hf-ease-base);
 
   min-height: 24px;
   min-width: 24px;
@@ -522,7 +522,7 @@ onMounted(() => {
   background: rgba(0, 0, 0, 0.2);
   color: var(--text-primary);
   cursor: pointer;
-  transition: all var(--hf-motion-xl) ease;
+  transition: all var(--hf-motion-xl) var(--hf-ease-base);
   font-family: inherit;
   font-size: var(--hf-f-base);
 }
@@ -547,7 +547,7 @@ onMounted(() => {
   font-size: var(--hf-f-sm);
   color: var(--text-secondary);
   letter-spacing: 0.5px;
-  transition: color var(--hf-motion-xl) ease;
+  transition: color var(--hf-motion-xl) var(--hf-ease-base);
 }
 
 .nav-btn:hover .nav-btn-label {
@@ -604,7 +604,7 @@ onMounted(() => {
   font-size: var(--hf-f-lg);
   line-height: 1;
   cursor: pointer;
-  transition: all var(--hf-motion-md) ease;
+  transition: all var(--hf-motion-md) var(--hf-ease-base);
 }
 
 .detail-close:hover {
@@ -653,7 +653,7 @@ onMounted(() => {
 
 .detail-fade-enter-active,
 .detail-fade-leave-active {
-  transition: opacity var(--hf-motion-lg) ease;
+  transition: opacity var(--hf-motion-lg) var(--hf-ease-base);
 }
 
 .detail-fade-enter-from,

@@ -351,7 +351,7 @@ function onAckAll(): void {
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: all var(--hf-motion-md) ease;
+  transition: all var(--hf-motion-md) var(--hf-ease-base);
   display: inline-flex;
   align-items: center;
   gap: var(--hf-s-xs);
@@ -426,7 +426,7 @@ function onAckAll(): void {
   background: rgba(var(--bg-card-rgb), 0.3);
   border: 1px solid var(--border-color);
   border-left: 3px solid var(--border-color);
-  transition: all var(--hf-motion-md) ease;
+  transition: all var(--hf-motion-md) var(--hf-ease-base);
   display: flex;
   flex-direction: column;
   gap: var(--hf-s-sm);
@@ -461,7 +461,7 @@ function onAckAll(): void {
   line-height: 1;
   color: var(--text-secondary);
   opacity: 0.5;
-  transition: transform var(--hf-motion-md) ease;
+  transition: transform var(--hf-motion-md) var(--hf-ease-base);
 }
 .status-card.is-expanded .status-card-caret {
   transform: rotate(180deg);
@@ -615,7 +615,7 @@ function onAckAll(): void {
   height: 100%;
   border-radius: var(--hf-r-pill);
   background: linear-gradient(90deg, rgba(var(--accent-rgb), 0.4), var(--accent));
-  transition: width var(--hf-motion-md) ease;
+  transition: width var(--hf-motion-md) var(--hf-ease-base);
 }
 .backlog-list {
   list-style: none;
@@ -635,7 +635,7 @@ function onAckAll(): void {
   border: 1px solid var(--border-color);
   background: rgba(var(--bg-card-rgb), 0.2);
   cursor: pointer;
-  transition: all var(--hf-motion-md) ease;
+  transition: all var(--hf-motion-md) var(--hf-ease-base);
 }
 .backlog-item:hover { border-color: rgba(var(--accent-rgb), 0.2); }
 .backlog-item.acked { opacity: 0.55; }

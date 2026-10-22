@@ -280,7 +280,7 @@ function handleClear() {
   border: 1px solid var(--border, rgba(var(--accent-rgb), 0.12));
   border-radius: var(--radius-lg, 16px);
   padding: var(--hf-s-xl);
-  transition: all var(--hf-motion-md) ease;
+  transition: all var(--hf-motion-md) var(--hf-ease-base);
 }
 
 .data-security-panel:hover {

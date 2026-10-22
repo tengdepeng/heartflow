@@ -1132,7 +1132,7 @@ const skillSummary = computed(() => {
   border-radius: 50%;
   background: var(--career-accent);
   opacity: 0;
-  animation: node-pulse 8s ease-in-out infinite;
+  animation: node-pulse 8s var(--hf-ease-in-out) infinite;
 }
 
 .career-node-1 { top: 15%; left: 25%; animation-delay: 0s; }
@@ -1166,7 +1166,7 @@ const skillSummary = computed(() => {
     rgba(138, 154, 122, 0.06) 0%,
     transparent 60%
   );
-  animation: career-breathe 7s ease-in-out infinite;
+  animation: career-breathe 7s var(--hf-ease-in-out) infinite;
 }
 
 .atmos-work-light {
@@ -1180,7 +1180,7 @@ const skillSummary = computed(() => {
     rgba(138, 154, 122, 0.03) 0%,
     transparent 60%
   );
-  animation: career-breathe 9s ease-in-out infinite 2s;
+  animation: career-breathe 9s var(--hf-ease-in-out) infinite 2s;
 }
 
 @keyframes career-breathe {
@@ -1227,7 +1227,7 @@ const skillSummary = computed(() => {
   cursor: pointer;
   font-family: inherit;
   font-size: var(--hf-f-xs);
-  transition: all var(--hf-motion-lg) ease;
+  transition: all var(--hf-motion-lg) var(--hf-ease-base);
 }
 
 .breadcrumb-link:hover {
@@ -1350,7 +1350,7 @@ const skillSummary = computed(() => {
   font-size: var(--hf-f-md);
   line-height: 1;
   cursor: pointer;
-  transition: all var(--hf-motion-lg) ease;
+  transition: all var(--hf-motion-lg) var(--hf-ease-base);
   font-family: inherit;
   padding: 0;
 }
@@ -1380,7 +1380,7 @@ const skillSummary = computed(() => {
   font-size: var(--hf-f-sm);
   font-family: inherit;
   outline: none;
-  transition: all var(--hf-motion-lg) ease;
+  transition: all var(--hf-motion-lg) var(--hf-ease-base);
   box-sizing: border-box;
 }
 
@@ -1408,7 +1408,7 @@ const skillSummary = computed(() => {
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: all var(--hf-motion-lg) ease;
+  transition: all var(--hf-motion-lg) var(--hf-ease-base);
   letter-spacing: 0.3px;
 }
 
@@ -1441,7 +1441,7 @@ const skillSummary = computed(() => {
   align-items: center;
   justify-content: center;
   gap: var(--hf-s-sm);
-  transition: all var(--hf-motion-lg) ease;
+  transition: all var(--hf-motion-lg) var(--hf-ease-base);
 }
 
 .career-overview-stat:hover {
@@ -1478,7 +1478,7 @@ const skillSummary = computed(() => {
   overflow: hidden;
   background: rgba(8, 10, 9, 0.3);
   border: 1px solid var(--career-border);
-  transition: border-color var(--hf-motion-lg) ease;
+  transition: border-color var(--hf-motion-lg) var(--hf-ease-base);
 }
 
 .career-network-canvas:hover {
@@ -1565,7 +1565,7 @@ const skillSummary = computed(() => {
   display: flex;
   flex-direction: column;
   gap: var(--hf-s-md);
-  transition: all var(--hf-motion-lg) ease;
+  transition: all var(--hf-motion-lg) var(--hf-ease-base);
   position: relative;
   overflow: hidden;
 }
@@ -1579,7 +1579,7 @@ const skillSummary = computed(() => {
   height: 2px;
   background: linear-gradient(90deg, transparent, var(--tier-color, var(--career-accent)), transparent);
   opacity: 0.3;
-  transition: opacity var(--hf-motion-lg) ease;
+  transition: opacity var(--hf-motion-lg) var(--hf-ease-base);
 }
 
 .tier-card:hover {
@@ -1642,7 +1642,7 @@ const skillSummary = computed(() => {
   background: rgba(138, 154, 122, 0.08);
   border: 1px solid rgba(138, 154, 122, 0.1);
   line-height: 1.4;
-  transition: all var(--hf-motion-lg) ease;
+  transition: all var(--hf-motion-lg) var(--hf-ease-base);
   cursor: pointer;
 }
 
@@ -1715,7 +1715,7 @@ const skillSummary = computed(() => {
   border-radius: var(--hf-r-lg);
   background: var(--career-surface);
   border: 1px solid var(--career-border);
-  transition: all var(--hf-motion-lg) ease;
+  transition: all var(--hf-motion-lg) var(--hf-ease-base);
   position: relative;
   overflow: hidden;
   cursor: pointer;
@@ -1750,7 +1750,7 @@ const skillSummary = computed(() => {
   font-size: var(--hf-icon-lg);
   line-height: 1;
   opacity: 0.7;
-  transition: opacity var(--hf-motion-lg) ease;
+  transition: opacity var(--hf-motion-lg) var(--hf-ease-base);
 }
 
 .project-card:hover .project-icon {
@@ -1927,7 +1927,7 @@ const skillSummary = computed(() => {
   background: rgba(0, 0, 0, 0.6);
   backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(4px);
-  animation: modal-fade-in 0.2s ease;
+  animation: modal-fade-in 0.2s var(--hf-ease-base);
 }
 
 @keyframes modal-fade-in {
@@ -1944,7 +1944,7 @@ const skillSummary = computed(() => {
   border: 1px solid rgba(138, 154, 122, 0.15);
   border-radius: var(--hf-r-badge);
   box-shadow: var(--hf-shadow-2xl);
-  animation: modal-slide-up 0.25s ease;
+  animation: modal-slide-up 0.25s var(--hf-ease-base);
 }
 
 @keyframes modal-slide-up {
@@ -1979,7 +1979,7 @@ const skillSummary = computed(() => {
   color: var(--text-muted, rgba(232, 224, 216, 0.44));
   font-size: var(--hf-f-sm);
   cursor: pointer;
-  transition: all var(--hf-motion-lg) ease;
+  transition: all var(--hf-motion-lg) var(--hf-ease-base);
   font-family: inherit;
   padding: 0;
   line-height: 1;
@@ -2036,7 +2036,7 @@ const skillSummary = computed(() => {
   font-size: var(--hf-f-sm);
   font-family: inherit;
   outline: none;
-  transition: all var(--hf-motion-lg) ease;
+  transition: all var(--hf-motion-lg) var(--hf-ease-base);
   box-sizing: border-box;
 }
 
@@ -2059,7 +2059,7 @@ const skillSummary = computed(() => {
   font-size: var(--hf-f-sm);
   font-family: inherit;
   outline: none;
-  transition: all var(--hf-motion-lg) ease;
+  transition: all var(--hf-motion-lg) var(--hf-ease-base);
   resize: vertical;
   box-sizing: border-box;
   min-height: 60px;
@@ -2095,7 +2095,7 @@ const skillSummary = computed(() => {
   background: var(--career-accent);
   border: 2px solid rgba(8, 10, 9, 0.8);
   cursor: pointer;
-  transition: transform var(--hf-motion-sm) ease;
+  transition: transform var(--hf-motion-sm) var(--hf-ease-base);
 }
 
 .form-slider::-webkit-slider-thumb:hover {
@@ -2138,7 +2138,7 @@ const skillSummary = computed(() => {
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: all var(--hf-motion-lg) ease;
+  transition: all var(--hf-motion-lg) var(--hf-ease-base);
 }
 
 .form-tier-option:hover {
@@ -2168,7 +2168,7 @@ const skillSummary = computed(() => {
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: all var(--hf-motion-lg) ease;
+  transition: all var(--hf-motion-lg) var(--hf-ease-base);
 }
 
 .form-status-option:hover {
@@ -2189,7 +2189,7 @@ const skillSummary = computed(() => {
   font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
-  transition: all var(--hf-motion-lg) ease;
+  transition: all var(--hf-motion-lg) var(--hf-ease-base);
   border: 1px solid var(--career-border);
   letter-spacing: 0.3px;
 }

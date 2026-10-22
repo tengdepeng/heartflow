@@ -1062,7 +1062,7 @@ function onThresholdChange(e: Event): void {
     rgba(var(--accent-rgb), 0.06) 0%,
     transparent 65%
   );
-  animation: breathe 6s ease-in-out infinite;
+  animation: breathe 6s var(--hf-ease-in-out) infinite;
 }
 
 .atmos-parchment {
@@ -1137,7 +1137,7 @@ function onThresholdChange(e: Event): void {
   color: var(--accent);
   opacity: 0.3;
   margin-bottom: var(--hf-s-md);
-  animation: float 5s ease-in-out infinite;
+  animation: float 5s var(--hf-ease-in-out) infinite;
 }
 
 .scroll-title {
@@ -1324,7 +1324,7 @@ function onThresholdChange(e: Event): void {
   );
   border: 1px solid rgba(var(--accent-rgb), 0.12);
   overflow: hidden;
-  animation: pillar-rise 0.6s ease-out both;
+  animation: pillar-rise 0.6s var(--hf-ease-out) both;
   animation-delay: var(--pillar-delay, 0s);
 }
 
@@ -1494,7 +1494,7 @@ function onThresholdChange(e: Event): void {
   font-size: var(--hf-f-sm);
   font-family: inherit;
   outline: none;
-  transition: border-color var(--hf-motion-md) ease;
+  transition: border-color var(--hf-motion-md) var(--hf-ease-base);
 }
 
 .filter-search:focus {
@@ -1521,7 +1521,7 @@ function onThresholdChange(e: Event): void {
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: all var(--hf-motion-md) ease;
+  transition: all var(--hf-motion-md) var(--hf-ease-base);
 }
 
 .filter-chip:hover {
@@ -1551,7 +1551,7 @@ function onThresholdChange(e: Event): void {
   border-radius: var(--hf-r-md);
   background: rgba(var(--bg-card-rgb), 0.3);
   border: 1px solid var(--border-color);
-  transition: all var(--hf-motion-md) ease;
+  transition: all var(--hf-motion-md) var(--hf-ease-base);
   cursor: default;
   position: relative;
 }
@@ -1717,7 +1717,7 @@ function onThresholdChange(e: Event): void {
   align-items: center;
   justify-content: center;
   margin-left: var(--hf-s-xs);
-  transition: all var(--hf-motion-md) ease;
+  transition: all var(--hf-motion-md) var(--hf-ease-base);
   font-family: inherit;
 }
 
@@ -1733,7 +1733,7 @@ function onThresholdChange(e: Event): void {
   border: 1px solid var(--border-color);
   border-radius: var(--hf-r-md);
   cursor: pointer;
-  transition: all var(--hf-motion-md) ease;
+  transition: all var(--hf-motion-md) var(--hf-ease-base);
   font-family: inherit;
   display: inline-flex;
   align-items: center;
@@ -1789,7 +1789,7 @@ function onThresholdChange(e: Event): void {
   color: var(--text-secondary);
   border: 1px solid transparent;
   cursor: pointer;
-  transition: all var(--hf-motion-md) ease;
+  transition: all var(--hf-motion-md) var(--hf-ease-base);
   font-family: inherit;
   position: relative;
 }
@@ -1808,7 +1808,7 @@ function onThresholdChange(e: Event): void {
   inset: -2px;
   border-radius: var(--hf-r-md);
   border: 1px solid rgba(var(--accent-rgb), 0.15);
-  animation: pulse-glow 2s ease-in-out infinite;
+  animation: pulse-glow 2s var(--hf-ease-in-out) infinite;
 }
 
 .scroll-item-btn--edit:hover {
@@ -1826,7 +1826,7 @@ function onThresholdChange(e: Event): void {
   color: var(--text-secondary);
   opacity: 0.25;
   user-select: none;
-  transition: opacity var(--hf-motion-md) ease;
+  transition: opacity var(--hf-motion-md) var(--hf-ease-base);
   padding: var(--hf-s-xxs);
   line-height: 1;
 }
@@ -1925,7 +1925,7 @@ function onThresholdChange(e: Event): void {
   background: var(--card-bg);
   color: var(--text-primary);
   outline: none;
-  transition: border-color var(--hf-motion-md) ease;
+  transition: border-color var(--hf-motion-md) var(--hf-ease-base);
 }
 
 .form-input:focus,
@@ -1970,7 +1970,7 @@ function onThresholdChange(e: Event): void {
   background: transparent;
   color: var(--text-secondary);
   cursor: pointer;
-  transition: all var(--hf-motion-md) ease;
+  transition: all var(--hf-motion-md) var(--hf-ease-base);
   font-family: inherit;
   text-align: center;
 }
@@ -2022,7 +2022,7 @@ function onThresholdChange(e: Event): void {
   border-radius: var(--hf-r-md);
   background: rgba(var(--bg-card-rgb), 0.3);
   border: 1px solid var(--border-color);
-  transition: all var(--hf-motion-md) ease;
+  transition: all var(--hf-motion-md) var(--hf-ease-base);
 }
 
 .override-card:hover {
@@ -2083,7 +2083,7 @@ function onThresholdChange(e: Event): void {
   border-radius: var(--hf-r-md);
   background: var(--bg-card);
   border: 1px solid var(--border-color);
-  transition: all var(--hf-motion-md) ease;
+  transition: all var(--hf-motion-md) var(--hf-ease-base);
 }
 
 .toggle-thumb {
@@ -2094,7 +2094,7 @@ function onThresholdChange(e: Event): void {
   height: 18px;
   border-radius: 50%;
   background: var(--text-secondary);
-  transition: all var(--hf-motion-md) ease;
+  transition: all var(--hf-motion-md) var(--hf-ease-base);
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
 }
 
@@ -2246,7 +2246,7 @@ function onThresholdChange(e: Event): void {
   border-radius: var(--hf-r-md);
   background: rgba(160, 200, 180, 0.06);
   border: 1px solid rgba(160, 200, 180, 0.12);
-  transition: all var(--hf-motion-md) ease;
+  transition: all var(--hf-motion-md) var(--hf-ease-base);
 }
 
 .effect-summary-header {
@@ -2313,7 +2313,7 @@ function onThresholdChange(e: Event): void {
   color: var(--text-secondary);
   cursor: pointer;
   font-family: inherit;
-  transition: all var(--hf-motion-md) ease;
+  transition: all var(--hf-motion-md) var(--hf-ease-base);
 }
 
 .effect-toggle:hover {
@@ -2324,7 +2324,7 @@ function onThresholdChange(e: Event): void {
 
 .effect-toggle-icon {
   font-size: var(--hf-f-micro);
-  transition: transform var(--hf-motion-md) ease;
+  transition: transform var(--hf-motion-md) var(--hf-ease-base);
 }
 
 .effect-toggle-label {
@@ -2389,10 +2389,10 @@ function onThresholdChange(e: Event): void {
 
 /* 效果预览展开/收起动画 */
 .effect-slide-enter-active {
-  transition: all var(--hf-motion-md) ease-out;
+  transition: all var(--hf-motion-md) var(--hf-ease-out);
 }
 .effect-slide-leave-active {
-  transition: all var(--hf-motion-sm) ease-in;
+  transition: all var(--hf-motion-sm) var(--hf-ease-in);
 }
 .effect-slide-enter-from,
 .effect-slide-leave-to {
@@ -2529,7 +2529,7 @@ function onThresholdChange(e: Event): void {
   line-height: 1;
   padding: 0 var(--hf-s-xxs);
   border-radius: var(--hf-r-xs);
-  transition: color var(--hf-motion-md) ease;
+  transition: color var(--hf-motion-md) var(--hf-ease-base);
 }
 .neutral-tag-del:hover {
   color: var(--accent);
@@ -2552,7 +2552,7 @@ function onThresholdChange(e: Event): void {
   background: var(--bg-primary);
   color: var(--text-primary);
   outline: none;
-  transition: border-color var(--hf-motion-md) ease;
+  transition: border-color var(--hf-motion-md) var(--hf-ease-base);
 }
 .neutral-ext-input:focus {
   border-color: var(--accent);
@@ -2569,7 +2569,7 @@ function onThresholdChange(e: Event): void {
   background: rgba(var(--accent-rgb), 0.1);
   color: var(--accent);
   cursor: pointer;
-  transition: background var(--hf-motion-md) ease;
+  transition: background var(--hf-motion-md) var(--hf-ease-base);
 }
 .neutral-ext-add-btn:hover {
   background: rgba(var(--accent-rgb), 0.18);

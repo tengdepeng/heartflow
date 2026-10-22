@@ -481,7 +481,7 @@ onMounted(() => {
       rgba(216, 232, 200, 0.04) 0%,
       transparent 50%
     );
-  animation: courtyard-breathe 8s ease-in-out infinite;
+  animation: courtyard-breathe 8s var(--hf-ease-in-out) infinite;
 }
 
 @keyframes courtyard-breathe {
@@ -549,7 +549,7 @@ onMounted(() => {
 
 /* ---- 内部区块入场错位动画 ---- */
 .courtyard-content > * {
-  animation: courtyard-rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: courtyard-rise 0.5s var(--hf-ease-smooth) both;
 }
 .courtyard-content > *:nth-child(1) { animation-delay: 0.04s; }
 .courtyard-content > *:nth-child(2) { animation-delay: 0.10s; }
@@ -630,7 +630,7 @@ onMounted(() => {
     rgba(216, 232, 200, 0.02) 100%
   );
   cursor: pointer;
-  transition: all var(--hf-motion-xl) ease;
+  transition: all var(--hf-motion-xl) var(--hf-ease-base);
 }
 
 .origin-tree-card:hover {
@@ -660,7 +660,7 @@ onMounted(() => {
 }
 
 .tree-canopy {
-  transition: opacity var(--hf-motion-2xl) ease;
+  transition: opacity var(--hf-motion-2xl) var(--hf-ease-base);
 }
 
 .origin-tree-card:hover .tree-canopy {
@@ -668,7 +668,7 @@ onMounted(() => {
 }
 
 .tree-glow-dot {
-  animation: tree-pulse 3s ease-in-out infinite;
+  animation: tree-pulse 3s var(--hf-ease-in-out) infinite;
 }
 
 @keyframes tree-pulse {
@@ -711,7 +711,7 @@ onMounted(() => {
 .origin-tree-arrow {
   font-size: var(--hf-f-lg);
   color: rgba(216, 232, 200, 0.3);
-  transition: all var(--hf-motion-xl) ease;
+  transition: all var(--hf-motion-xl) var(--hf-ease-base);
   flex-shrink: 0;
 }
 
@@ -734,7 +734,7 @@ onMounted(() => {
   background: rgba(255, 255, 255, 0.02);
   border: 1px solid rgba(240, 213, 176, 0.06);
   overflow: hidden;
-  transition: all var(--hf-motion-xl) ease;
+  transition: all var(--hf-motion-xl) var(--hf-ease-base);
 }
 
 .feature-card:hover {
@@ -748,7 +748,7 @@ onMounted(() => {
   gap: var(--hf-s-md);
   padding: var(--hf-s-lg) var(--hf-s-xl);
   cursor: pointer;
-  transition: all var(--hf-motion-xl) ease;
+  transition: all var(--hf-motion-xl) var(--hf-ease-base);
 }
 
 .feature-card-header:hover {
@@ -795,7 +795,7 @@ onMounted(() => {
 .feature-arrow {
   font-size: var(--hf-f-md);
   color: rgba(240, 213, 176, 0.25);
-  transition: all var(--hf-motion-xl) ease;
+  transition: all var(--hf-motion-xl) var(--hf-ease-base);
   flex-shrink: 0;
 }
 
@@ -851,7 +851,7 @@ onMounted(() => {
     rgba(240, 213, 176, 0.3) 0%,
     var(--amber-100) 100%
   );
-  transition: width var(--hf-motion-3xl) ease;
+  transition: width var(--hf-motion-3xl) var(--hf-ease-base);
 }
 
 .preview-percent {
@@ -873,7 +873,7 @@ onMounted(() => {
   height: 8px;
   border-radius: 50%;
   border: 1px solid rgba(255, 255, 255, 0.06);
-  transition: transform var(--hf-motion-md) ease;
+  transition: transform var(--hf-motion-md) var(--hf-ease-base);
 }
 
 .emotion-dot:hover {
@@ -939,7 +939,7 @@ onMounted(() => {
   background: rgba(0, 0, 0, 0.2);
   color: var(--text-primary);
   cursor: pointer;
-  transition: all var(--hf-motion-xl) ease;
+  transition: all var(--hf-motion-xl) var(--hf-ease-base);
   font-family: inherit;
   font-size: var(--hf-f-base);
 }
@@ -964,7 +964,7 @@ onMounted(() => {
   font-size: var(--hf-f-sm);
   color: rgba(var(--text-primary-rgb), 0.6);
   letter-spacing: 0.5px;
-  transition: color var(--hf-motion-xl) ease;
+  transition: color var(--hf-motion-xl) var(--hf-ease-base);
 }
 
 .nav-btn:hover .nav-btn-label {

@@ -138,7 +138,7 @@ const DETAIL_LINE_WIDTHS = [96, 88, 92, 70, 84, 94, 64, 90]
   width: 100%;
   /* 32px→token 倍数（8px 基准 ×2 档间距），24px→--spacing-lg */
   padding: calc(var(--spacing-md) * 2) var(--spacing-lg);
-  animation: sk-fade-in calc(0.3s / var(--hf-animate-speed, 1)) ease-out;
+  animation: sk-fade-in calc(0.3s / var(--hf-animate-speed, 1)) var(--hf-ease-out);
 }
 
 /* ---- 脉冲动画 ---- */
@@ -155,7 +155,7 @@ const DETAIL_LINE_WIDTHS = [96, 88, 92, 70, 84, 94, 64, 90]
 .sk-block {
   border-radius: var(--radius-sm, 6px);
   height: 14px;
-  animation: sk-pulse calc(1.8s / var(--hf-animate-speed, 1)) ease-in-out infinite;
+  animation: sk-pulse calc(1.8s / var(--hf-animate-speed, 1)) var(--hf-ease-in-out) infinite;
 }
 
 /* ---- 主题色调 ---- */
@@ -234,7 +234,7 @@ const DETAIL_LINE_WIDTHS = [96, 88, 92, 70, 84, 94, 64, 90]
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  animation: sk-pulse calc(1.8s / var(--hf-animate-speed, 1)) ease-in-out infinite;
+  animation: sk-pulse calc(1.8s / var(--hf-animate-speed, 1)) var(--hf-ease-in-out) infinite;
 }
 .skeleton--warm .sk-circle {
   background: rgba(var(--accent-rgb), 0.4);

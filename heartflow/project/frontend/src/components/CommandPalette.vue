@@ -325,7 +325,7 @@ function onSelect(item: CommandItem) {
 
 .cp-fade-enter-active,
 .cp-fade-leave-active {
-  transition: opacity calc(var(--hf-motion-md) - 20ms) ease;
+  transition: opacity calc(var(--hf-motion-md) - 20ms) var(--hf-ease-base);
 }
 
 .cp-fade-enter-from,

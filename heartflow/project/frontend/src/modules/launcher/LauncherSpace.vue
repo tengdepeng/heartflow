@@ -215,7 +215,7 @@ onUnmounted(() => {
   border: 1px solid rgba(255, 255, 255, 0.07);
   cursor: pointer;
   color: var(--text-primary, #e8e0d8);
-  transition: border-color var(--hf-motion-md) ease, background var(--hf-motion-md) ease;
+  transition: border-color var(--hf-motion-md) var(--hf-ease-base), background var(--hf-motion-md) var(--hf-ease-base);
 }
 .fb-item:hover {
   border-color: rgba(212, 165, 116, 0.35);

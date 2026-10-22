@@ -326,7 +326,7 @@ onUnmounted(() => {
 
 /* ---- 内部区块入场错位动画 ---- */
 .entrance-hall > section {
-  animation: entrance-rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: entrance-rise 0.5s var(--hf-ease-smooth) both;
 }
 .entrance-hall > section:nth-of-type(1) { animation-delay: 0.04s; }
 .entrance-hall > section:nth-of-type(2) { animation-delay: 0.10s; }
@@ -365,7 +365,7 @@ onUnmounted(() => {
     rgba(var(--accent-rgb), 0.04) 30%,
     transparent 65%
   );
-  animation: entrance-breathe 7s ease-in-out infinite;
+  animation: entrance-breathe 7s var(--hf-ease-in-out) infinite;
 }
 
 .atmos-door-light {
@@ -379,7 +379,7 @@ onUnmounted(() => {
     rgba(252, 228, 179, 0.03) 0%,
     transparent 55%
   );
-  animation: entrance-breathe 9s ease-in-out infinite 2s;
+  animation: entrance-breathe 9s var(--hf-ease-in-out) infinite 2s;
 }
 
 @keyframes entrance-breathe {
@@ -507,7 +507,7 @@ onUnmounted(() => {
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   background: var(--bg-card);
   cursor: pointer;
-  transition: all var(--hf-motion-lg) ease;
+  transition: all var(--hf-motion-lg) var(--hf-ease-base);
   min-width: 72px;
   font-family: inherit;
 }
@@ -582,7 +582,7 @@ onUnmounted(() => {
   min-height: 4px;
   border-radius: var(--hf-r-xs) var(--hf-r-xs) var(--hf-r-hair) var(--hf-r-hair);
   opacity: 0.85;
-  transition: height var(--hf-motion-2xl) ease;
+  transition: height var(--hf-motion-2xl) var(--hf-ease-base);
 }
 
 .trend-bar-label {
@@ -633,8 +633,8 @@ onUnmounted(() => {
   border-radius: var(--hf-r-lg);
   background: var(--bg-card);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
-  transition: transform var(--hf-motion-xl) cubic-bezier(0.22, 1, 0.36, 1),
-              border-color var(--hf-motion-xl) ease, background var(--hf-motion-xl) ease;
+  transition: transform var(--hf-motion-xl) var(--hf-ease-smooth),
+              border-color var(--hf-motion-xl) var(--hf-ease-base), background var(--hf-motion-xl) var(--hf-ease-base);
 }
 
 .glimpse-card:hover {
@@ -681,7 +681,7 @@ onUnmounted(() => {
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   background: var(--bg-card);
   cursor: pointer;
-  transition: all var(--hf-motion-lg) ease;
+  transition: all var(--hf-motion-lg) var(--hf-ease-base);
   font-family: inherit;
 }
 

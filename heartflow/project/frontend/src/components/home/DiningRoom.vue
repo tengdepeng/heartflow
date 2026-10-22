@@ -265,7 +265,7 @@ onMounted(() => {
 
 /* ---- 内部区块入场错位动画 ---- */
 .dining-room > section {
-  animation: dining-rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: dining-rise 0.5s var(--hf-ease-smooth) both;
 }
 .dining-room > section:nth-of-type(1) { animation-delay: 0.04s; }
 .dining-room > section:nth-of-type(2) { animation-delay: 0.10s; }
@@ -303,7 +303,7 @@ onMounted(() => {
     rgba(var(--accent-rgb), 0.03) 30%,
     transparent 65%
   );
-  animation: dining-breathe 8s ease-in-out infinite;
+  animation: dining-breathe 8s var(--hf-ease-in-out) infinite;
 }
 
 .atmos-corner-warm {
@@ -317,7 +317,7 @@ onMounted(() => {
     rgba(252, 180, 120, 0.03) 0%,
     transparent 60%
   );
-  animation: dining-breathe 10s ease-in-out infinite 3s;
+  animation: dining-breathe 10s var(--hf-ease-in-out) infinite 3s;
 }
 
 @keyframes dining-breathe {
@@ -463,7 +463,7 @@ onMounted(() => {
     rgba(252, 180, 80, 0.6) 50%,
     transparent 100%
   );
-  animation: candle-flicker 2s ease-in-out infinite var(--candle-delay, 0s);
+  animation: candle-flicker 2s var(--hf-ease-in-out) infinite var(--candle-delay, 0s);
 }
 
 .flame-aura {
@@ -479,7 +479,7 @@ onMounted(() => {
     rgba(252, 200, 120, 0.15) 0%,
     transparent 70%
   );
-  animation: candle-aura 2s ease-in-out infinite var(--candle-delay, 0s);
+  animation: candle-aura 2s var(--hf-ease-in-out) infinite var(--candle-delay, 0s);
 }
 
 .candle-body {
@@ -574,7 +574,7 @@ onMounted(() => {
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: all var(--hf-motion-lg) ease;
+  transition: all var(--hf-motion-lg) var(--hf-ease-base);
 }
 
 .today-go-btn:hover {
@@ -598,7 +598,7 @@ onMounted(() => {
   border-radius: var(--hf-r-md);
   background: var(--card-bg);
   border: 1px solid rgba(var(--accent-rgb), 0.06);
-  transition: all var(--hf-motion-lg) ease;
+  transition: all var(--hf-motion-lg) var(--hf-ease-base);
 }
 
 .note-card:hover {
@@ -725,7 +725,7 @@ onMounted(() => {
   font-size: var(--hf-f-base);
   line-height: 1;
   cursor: pointer;
-  transition: color var(--hf-motion-md) ease;
+  transition: color var(--hf-motion-md) var(--hf-ease-base);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -786,7 +786,7 @@ onMounted(() => {
   font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
-  transition: all var(--hf-motion-md) ease;
+  transition: all var(--hf-motion-md) var(--hf-ease-base);
 }
 
 .meal-add-row__btn:hover {
@@ -854,7 +854,7 @@ onMounted(() => {
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   background: var(--bg-card);
   cursor: pointer;
-  transition: all var(--hf-motion-lg) ease;
+  transition: all var(--hf-motion-lg) var(--hf-ease-base);
   font-family: inherit;
 }
 

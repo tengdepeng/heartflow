@@ -335,13 +335,13 @@ void props
 .wls-pct { font-size: var(--hf-f-2xl); font-weight: var(--hf-fw-bold); color: var(--ww-accent, #d4a15a); font-variant-numeric: tabular-nums; }
 .wls-years { font-size: var(--hf-f-xs); color: #8a94ad; }
 .wls-bar { height: 8px; border-radius: var(--hf-r-pill); background: rgba(120, 140, 200, 0.16); overflow: hidden; }
-.wls-fill { display: block; height: 100%; border-radius: var(--hf-r-pill); background: linear-gradient(90deg, var(--ww-accent, #d4a15a), #c46a5a); transition: width var(--hf-motion-xl) ease; }
+.wls-fill { display: block; height: 100%; border-radius: var(--hf-r-pill); background: linear-gradient(90deg, var(--ww-accent, #d4a15a), #c46a5a); transition: width var(--hf-motion-xl) var(--hf-ease-base); }
 .wls-remain { font-size: var(--hf-f-xs); color: #7c86a0; }
 
 /* ---- 电子水族箱 ---- */
 .waq-tank { position: relative; display: flex; align-items: center; justify-content: center; gap: var(--hf-s-sm); height: 62px; border-radius: var(--hf-r-md); background: linear-gradient(180deg, rgba(90, 169, 201, 0.16), rgba(40, 80, 120, 0.22)); overflow: hidden; }
 .waq-empty { font-size: var(--hf-f-xs); color: #7c86a0; padding: 0 var(--hf-s-sm); text-align: center; }
-.waq-fish { font-size: var(--hf-f-xl); filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.3)); animation: waq-swim 4s ease-in-out infinite; }
+.waq-fish { font-size: var(--hf-f-xl); filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.3)); animation: waq-swim 4s var(--hf-ease-in-out) infinite; }
 @keyframes waq-swim {
   0%, 100% { transform: translateX(-7px) translateY(2px) scaleX(1); }
   50% { transform: translateX(7px) translateY(-2px) scaleX(-1); }
@@ -356,7 +356,7 @@ void props
 .wwd-num { font-size: var(--hf-f-2xl); font-weight: var(--hf-fw-bold); color: #6bb8d8; font-variant-numeric: tabular-nums; }
 .wwd-target { font-size: var(--hf-f-xs); color: #8a94ad; }
 .wwd-bar { height: 8px; border-radius: var(--hf-r-pill); background: rgba(90, 150, 200, 0.16); overflow: hidden; }
-.wwd-fill { display: block; height: 100%; border-radius: var(--hf-r-pill); background: linear-gradient(90deg, #5ab8d8, #6b9fc4); transition: width var(--hf-motion-lg) ease; }
+.wwd-fill { display: block; height: 100%; border-radius: var(--hf-r-pill); background: linear-gradient(90deg, #5ab8d8, #6b9fc4); transition: width var(--hf-motion-lg) var(--hf-ease-base); }
 .wwd-actions { display: flex; gap: var(--hf-s-sm); }
 .wwd-btn { padding: var(--hf-s-xs) var(--hf-s-md); border-radius: var(--hf-r-pill); border: 1px solid rgba(140, 160, 200, 0.24); background: rgba(90, 160, 200, 0.14); color: #c6d0e8; font-size: var(--hf-f-xs); font-family: inherit; cursor: pointer; }
 .wwd-btn:hover { background: rgba(90, 160, 200, 0.26); color: #fff; }
@@ -364,7 +364,7 @@ void props
 
 /* ---- 摩天轮 ---- */
 .wfw-stage { display: flex; align-items: center; justify-content: center; height: 88px; }
-.wfw-wheel { position: relative; width: 78px; height: 78px; border-radius: 50%; border: 2px dashed rgba(200, 170, 120, 0.35); animation: wfw-spin 24s linear infinite; }
+.wfw-wheel { position: relative; width: 78px; height: 78px; border-radius: 50%; border: 2px dashed rgba(200, 170, 120, 0.35); animation: wfw-spin 24s var(--hf-ease-linear) infinite; }
 .wfw-cabin { position: absolute; left: 50%; top: 50%; margin: -9px 0 0 -9px; font-size: var(--hf-f-base); }
 .wfw-hub { position: absolute; left: 50%; top: 50%; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: var(--ww-accent, #d4a15a); box-shadow: 0 0 10px rgba(212, 161, 90, 0.5); }
 @keyframes wfw-spin { to { transform: rotate(360deg); } }
@@ -373,7 +373,7 @@ void props
 /* ---- 水晶球 ---- */
 .wcb-stage { display: flex; align-items: center; justify-content: center; height: 88px; }
 .wcb-ball { position: relative; width: 62px; height: 62px; border-radius: 50%; background: radial-gradient(circle at 34% 30%, rgba(200, 220, 255, 0.9), rgba(120, 150, 220, 0.5) 45%, rgba(60, 80, 140, 0.7)); box-shadow: inset 0 0 14px rgba(255, 255, 255, 0.35), 0 6px 16px rgba(0, 0, 0, 0.35); overflow: hidden; }
-.wcb-shine { position: absolute; inset: 0; background: linear-gradient(115deg, transparent 40%, rgba(255, 255, 255, 0.55) 50%, transparent 60%); animation: wcb-shimmer 3.6s ease-in-out infinite; }
+.wcb-shine { position: absolute; inset: 0; background: linear-gradient(115deg, transparent 40%, rgba(255, 255, 255, 0.55) 50%, transparent 60%); animation: wcb-shimmer 3.6s var(--hf-ease-in-out) infinite; }
 .wcb-base { position: absolute; left: 50%; bottom: -8px; width: 34px; height: 12px; margin-left: -17px; border-radius: 0 0 var(--hf-r-sm) var(--hf-r-sm); background: linear-gradient(180deg, #6b5a3a, #3f3524); }
 @keyframes wcb-shimmer {
   0%, 100% { transform: translateX(-40%); opacity: 0.4; }

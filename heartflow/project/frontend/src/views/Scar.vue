@@ -879,7 +879,7 @@ function strikeAnvil() {
   width: 100%; height: 100%;
   color: var(--sc-accent); opacity: 0.6;
   cursor: pointer;
-  transition: transform var(--hf-motion-sm) ease, opacity var(--hf-motion-xl) ease;
+  transition: transform var(--hf-motion-sm) var(--hf-ease-base), opacity var(--hf-motion-xl) var(--hf-ease-base);
 }
 .sc-anvil-svg:hover {
   opacity: 0.9;
@@ -895,7 +895,7 @@ function strikeAnvil() {
 }
 .sc-anvil-svg svg { width: 100%; height: 100%; }
 .sc-anvil--strike {
-  animation: anvil-strike 0.5s ease;
+  animation: anvil-strike 0.5s var(--hf-ease-base);
 }
 @keyframes anvil-strike {
   0% { transform: translateY(0) scale(1); }
@@ -916,7 +916,7 @@ function strikeAnvil() {
   width: 100%; height: 100%;
 }
 .sc-spark-particle {
-  animation: spark-burst 0.5s ease-out forwards;
+  animation: spark-burst 0.5s var(--hf-ease-out) forwards;
 }
 .sc-spark-p1 { animation-duration: 0.5s; }
 .sc-spark-p2 { animation-duration: 0.45s; animation-delay: 0.05s; }
@@ -951,7 +951,7 @@ function strikeAnvil() {
   position: absolute; top: -20px; left: 50%; transform: translateX(-50%);
   font-size: var(--hf-f-micro); color: rgba(196, 138, 106, 0.55);
   white-space: nowrap; letter-spacing: 1px;
-  transition: opacity calc(var(--hf-motion-2xl) + 100ms) ease;
+  transition: opacity calc(var(--hf-motion-2xl) + 100ms) var(--hf-ease-base);
 }
 .sc-hint--hidden { opacity: 0; }
 
@@ -960,12 +960,12 @@ function strikeAnvil() {
   position: absolute; width: 5px; height: 5px; border-radius: 50%;
   background: var(--sc-accent); opacity: 0;
 }
-.sc-e-1 { left: 15%; top: 30%; animation: float-ember 12s ease-in-out infinite; }
-.sc-e-2 { left: 45%; top: 20%; animation: float-ember 14s ease-in-out infinite 3s; }
-.sc-e-3 { left: 70%; top: 35%; animation: float-ember 16s ease-in-out infinite 6s; }
-.sc-e-4 { left: 25%; top: 55%; animation: float-ember 13s ease-in-out infinite 2s; }
-.sc-e-5 { left: 55%; top: 60%; animation: float-ember 15s ease-in-out infinite 5s; }
-.sc-e-6 { left: 80%; top: 45%; animation: float-ember 11s ease-in-out infinite 7s; }
+.sc-e-1 { left: 15%; top: 30%; animation: float-ember 12s var(--hf-ease-in-out) infinite; }
+.sc-e-2 { left: 45%; top: 20%; animation: float-ember 14s var(--hf-ease-in-out) infinite 3s; }
+.sc-e-3 { left: 70%; top: 35%; animation: float-ember 16s var(--hf-ease-in-out) infinite 6s; }
+.sc-e-4 { left: 25%; top: 55%; animation: float-ember 13s var(--hf-ease-in-out) infinite 2s; }
+.sc-e-5 { left: 55%; top: 60%; animation: float-ember 15s var(--hf-ease-in-out) infinite 5s; }
+.sc-e-6 { left: 80%; top: 45%; animation: float-ember 11s var(--hf-ease-in-out) infinite 7s; }
 @keyframes float-ember {
   0%, 100% { transform: translateY(0) scale(0); opacity: 0; }
   20% { opacity: 0.1; }
@@ -1030,7 +1030,7 @@ function strikeAnvil() {
 .sc-body-bar {
   height: 100%; border-radius: var(--hf-r-xs);
   background: linear-gradient(90deg, rgba(196,138,106,0.3), var(--sc-accent));
-  transition: width var(--hf-motion-2xl) ease;
+  transition: width var(--hf-motion-2xl) var(--hf-ease-base);
 }
 .sc-body-count { font-size: var(--hf-f-xs); color: rgba(196,138,106,0.55); width: 20px; text-align: right; }
 
@@ -1054,7 +1054,7 @@ function strikeAnvil() {
 }
 .sc-type-bar-fill {
   height: 100%; border-radius: var(--hf-r-xs);
-  transition: width calc(var(--hf-motion-2xl) + 100ms) ease;
+  transition: width calc(var(--hf-motion-2xl) + 100ms) var(--hf-ease-base);
 }
 .sc-type-row-count { font-size: var(--hf-f-xs); color: rgba(196, 138, 106, 0.55); width: 20px; text-align: right; }
 
@@ -1150,12 +1150,12 @@ function strikeAnvil() {
   width: 15px; height: 15px; border-radius: 50%; flex-shrink: 0;
   margin-top: var(--hf-s-xs); border: 2px solid rgba(10,8,7,0.8);
   box-shadow: 0 0 6px rgba(196,138,106,0.15);
-  transition: box-shadow calc(var(--hf-motion-2xl) + 100ms) ease;
+  transition: box-shadow calc(var(--hf-motion-2xl) + 100ms) var(--hf-ease-base);
 }
 .sc-timeline-card {
   flex: 1; background: rgba(196,138,106,0.03); border: 1px solid rgba(196,138,106,0.06);
   border-radius: var(--hf-r-md); padding: var(--hf-s-md) var(--hf-s-md);
-  transition: border-color calc(var(--hf-motion-2xl) + 100ms) ease, box-shadow calc(var(--hf-motion-2xl) + 100ms) ease;
+  transition: border-color calc(var(--hf-motion-2xl) + 100ms) var(--hf-ease-base), box-shadow calc(var(--hf-motion-2xl) + 100ms) var(--hf-ease-base);
 }
 .sc-timeline-header {
   display: flex; align-items: center; gap: var(--hf-s-sm); flex-wrap: wrap; margin-bottom: var(--hf-s-xs);
@@ -1181,10 +1181,10 @@ function strikeAnvil() {
 /* 新鲜状态：红色脉冲呼吸 */
 .sc-tl-state--fresh .sc-timeline-card {
   border-color: rgba(200,80,60,0.15);
-  animation: state-fresh-pulse 3s ease-in-out infinite;
+  animation: state-fresh-pulse 3s var(--hf-ease-in-out) infinite;
 }
 .sc-tl-state--fresh .sc-timeline-dot {
-  animation: dot-fresh-pulse 2s ease-in-out infinite;
+  animation: dot-fresh-pulse 2s var(--hf-ease-in-out) infinite;
   box-shadow: 0 0 8px rgba(200,80,60,0.3);
 }
 @keyframes state-fresh-pulse {
@@ -1199,10 +1199,10 @@ function strikeAnvil() {
 /* 愈合状态：暖色呼吸 */
 .sc-tl-state--healing .sc-timeline-card {
   border-color: rgba(196,138,106,0.1);
-  animation: state-healing-breathe 4s ease-in-out infinite;
+  animation: state-healing-breathe 4s var(--hf-ease-in-out) infinite;
 }
 .sc-tl-state--healing .sc-timeline-dot {
-  animation: dot-healing-breathe 3s ease-in-out infinite;
+  animation: dot-healing-breathe 3s var(--hf-ease-in-out) infinite;
 }
 @keyframes state-healing-breathe {
   0%, 100% { box-shadow: 0 0 0 rgba(196,138,106,0); }
@@ -1218,7 +1218,7 @@ function strikeAnvil() {
   border-color: rgba(138,138,122,0.06);
 }
 .sc-tl-state--scarred .sc-timeline-dot {
-  animation: dot-scarred-shimmer 5s ease-in-out infinite;
+  animation: dot-scarred-shimmer 5s var(--hf-ease-in-out) infinite;
 }
 @keyframes dot-scarred-shimmer {
   0%, 100% { opacity: 0.6; }
@@ -1233,7 +1233,7 @@ function strikeAnvil() {
 .sc-heal-bar {
   height: 100%; border-radius: var(--hf-r-hair);
   background: linear-gradient(90deg, #c8503c, #c48a6a, #8a8a7a);
-  transition: width 1s ease;
+  transition: width 1s var(--hf-ease-base);
 }
 
 /* ---- Timeline actions ---- */
@@ -1314,7 +1314,7 @@ function strikeAnvil() {
 .sc-journey-progress-fill {
   height: 100%; border-radius: var(--hf-r-hair);
   background: linear-gradient(90deg, #c48a6a, #d4a070);
-  transition: width var(--hf-motion-3xl) ease;
+  transition: width var(--hf-motion-3xl) var(--hf-ease-base);
 }
 .sc-journey-meta {
   display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--hf-s-sm);

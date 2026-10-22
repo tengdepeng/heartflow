@@ -422,8 +422,8 @@ onUnmounted(() => document.removeEventListener('click', onDocClick, true))
   background: rgba(255, 255, 255, calc(0.06 * var(--bar-a, 1)));
   border: 1px solid rgba(255, 255, 255, calc(0.14 * var(--bar-a, 1) + 0.04));
   border-radius: var(--hf-r-md);
-  transition: transform calc(var(--hf-motion-md) - 20ms) cubic-bezier(0.22, 1, 0.36, 1),
-    background calc(var(--hf-motion-md) - 20ms) ease, color calc(var(--hf-motion-md) - 20ms) ease, border-color calc(var(--hf-motion-md) - 20ms) ease;
+  transition: transform calc(var(--hf-motion-md) - 20ms) var(--hf-ease-smooth),
+    background calc(var(--hf-motion-md) - 20ms) var(--hf-ease-base), color calc(var(--hf-motion-md) - 20ms) var(--hf-ease-base), border-color calc(var(--hf-motion-md) - 20ms) var(--hf-ease-base);
 }
 .bar-grip:active { cursor: grabbing; color: #f0d6b8; transform: scale(0.93); }
 .bar-grip:hover { color: #f0d6b8; border-color: rgba(212, 165, 116, 0.42); background: rgba(255, 255, 255, calc(0.12 * var(--bar-a, 1))); }
@@ -433,7 +433,7 @@ onUnmounted(() => document.removeEventListener('click', onDocClick, true))
    否则会把 44px 命中区连同视觉一起缩到 ~34px，违背移动端点击顺畅诉求） */
 .floating-nav__drag.bar-idle .bar-cluster {
   opacity: 0.45;
-  transition: opacity calc(var(--hf-motion-3xl) - 50ms) ease;
+  transition: opacity calc(var(--hf-motion-3xl) - 50ms) var(--hf-ease-base);
 }
 .floating-nav__drag.bar-idle .bar-cluster:hover {
   opacity: 1;
@@ -486,7 +486,7 @@ onUnmounted(() => document.removeEventListener('click', onDocClick, true))
     inset 0 -2px 7px rgba(0, 0, 0, 0.34),
     0 0 14px rgba(225, 235, 255, 0.12);
   opacity: 0;
-  animation: bar-breathe-veil var(--bar-breath-dur, 7s) ease-in-out infinite;
+  animation: bar-breathe-veil var(--bar-breath-dur, 7s) var(--hf-ease-in-out) infinite;
 }
 
 /* 右岛轻错相：与外壳呼吸保持同一错相 */
@@ -538,7 +538,7 @@ onUnmounted(() => document.removeEventListener('click', onDocClick, true))
   will-change: transform, opacity;
   pointer-events: none;
   overflow: hidden;
-  animation: bar-sheen calc(var(--bar-breath-dur, 7s) * 1.6) ease-in-out infinite;
+  animation: bar-sheen calc(var(--bar-breath-dur, 7s) * 1.6) var(--hf-ease-in-out) infinite;
 }
 @keyframes bar-sheen {
   0%, 100% { transform: translateX(-100%); opacity: 0; }
@@ -562,9 +562,9 @@ onUnmounted(() => document.removeEventListener('click', onDocClick, true))
   font-size: var(--hf-f-md);
   line-height: 1;
   cursor: pointer;
-  transition: transform calc(var(--hf-motion-md) - 20ms) cubic-bezier(0.22, 1, 0.36, 1),
-    background calc(var(--hf-motion-md) - 20ms) ease, color calc(var(--hf-motion-md) - 20ms) ease, border-color calc(var(--hf-motion-md) - 20ms) ease,
-    box-shadow calc(var(--hf-motion-xl) - 20ms) ease;
+  transition: transform calc(var(--hf-motion-md) - 20ms) var(--hf-ease-smooth),
+    background calc(var(--hf-motion-md) - 20ms) var(--hf-ease-base), color calc(var(--hf-motion-md) - 20ms) var(--hf-ease-base), border-color calc(var(--hf-motion-md) - 20ms) var(--hf-ease-base),
+    box-shadow calc(var(--hf-motion-xl) - 20ms) var(--hf-ease-base);
   padding: 0;
 }
 .bar-btn:hover:not(:disabled) {
@@ -585,7 +585,7 @@ onUnmounted(() => document.removeEventListener('click', onDocClick, true))
   height: 1.5px;
   border-radius: var(--hf-r-hair);
   background: currentColor;
-  transition: all var(--hf-motion-md) ease;
+  transition: all var(--hf-motion-md) var(--hf-ease-base);
 }
 .bar-menu:hover .bar-menu-line { background: #f0d6b8; }
 
@@ -603,7 +603,7 @@ onUnmounted(() => document.removeEventListener('click', onDocClick, true))
   color: rgba(255, 255, 255, 0.84);
   cursor: pointer;
   font-family: inherit;
-  transition: background calc(var(--hf-motion-md) - 20ms) ease, transform calc(var(--hf-motion-md) - 20ms) cubic-bezier(0.22, 1, 0.36, 1);
+  transition: background calc(var(--hf-motion-md) - 20ms) var(--hf-ease-base), transform calc(var(--hf-motion-md) - 20ms) var(--hf-ease-smooth);
 }
 .bar-room:hover {
   background: rgba(255, 255, 255, calc(0.10 * var(--bar-a, 1)));
@@ -624,7 +624,7 @@ onUnmounted(() => document.removeEventListener('click', onDocClick, true))
 .bar-nav-cluster .bar-btn { width: 32px; height: 38px; font-size: var(--hf-f-xl); border-radius: var(--hf-r-md); }
 
 /* 星盘 */
-.bar-astro-icon { font-size: var(--hf-icon-sm); animation: bar-astro-glow 3s ease-in-out infinite; }
+.bar-astro-icon { font-size: var(--hf-icon-sm); animation: bar-astro-glow 3s var(--hf-ease-in-out) infinite; }
 @keyframes bar-astro-glow {
   0%, 100% { filter: drop-shadow(0 0 3px rgba(212, 165, 116, 0.25)); }
   50% { filter: drop-shadow(0 0 10px rgba(212, 165, 116, 0.5)); }
@@ -685,8 +685,8 @@ onUnmounted(() => document.removeEventListener('click', onDocClick, true))
   color: rgba(255, 255, 255, 0.70);
   cursor: pointer;
   font-family: inherit;
-  transition: transform calc(var(--hf-motion-md) - 20ms) cubic-bezier(0.22, 1, 0.36, 1),
-    background calc(var(--hf-motion-md) - 20ms) ease, color calc(var(--hf-motion-md) - 20ms) ease, border-color calc(var(--hf-motion-md) - 20ms) ease;
+  transition: transform calc(var(--hf-motion-md) - 20ms) var(--hf-ease-smooth),
+    background calc(var(--hf-motion-md) - 20ms) var(--hf-ease-base), color calc(var(--hf-motion-md) - 20ms) var(--hf-ease-base), border-color calc(var(--hf-motion-md) - 20ms) var(--hf-ease-base);
 }
 .add-item:hover {
   color: #f0d6b8;
@@ -697,7 +697,7 @@ onUnmounted(() => document.removeEventListener('click', onDocClick, true))
 .add-item-ic { font-size: var(--hf-f-lg); line-height: 1; }
 .add-item-label { font-size: var(--hf-f-micro); letter-spacing: 1px; }
 
-.add-pop-enter-active, .add-pop-leave-active { transition: all calc(var(--hf-motion-lg) - 30ms) cubic-bezier(0.22, 1, 0.36, 1); }
+.add-pop-enter-active, .add-pop-leave-active { transition: all calc(var(--hf-motion-lg) - 30ms) var(--hf-ease-smooth); }
 .add-pop-enter-from, .add-pop-leave-to { opacity: 0; transform: translateY(10px) scale(0.94); }
 
 /* ---- 心流页：极简，收窄房间名 ---- */

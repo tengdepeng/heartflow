@@ -89,7 +89,7 @@ const displayValue = computed(() => (props.showRaw ? `${props.value}` : `${perce
   fill: none;
   stroke: var(--accent, #d4a574);
   stroke-linecap: round;
-  transition: stroke-dashoffset var(--hf-motion-3xl) ease;
+  transition: stroke-dashoffset var(--hf-motion-3xl) var(--hf-ease-base);
 }
 .ring-center {
   position: absolute;

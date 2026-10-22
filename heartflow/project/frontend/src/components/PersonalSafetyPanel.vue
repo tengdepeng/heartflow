@@ -229,7 +229,7 @@ function fmtTime(ts: number) {
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: background var(--hf-motion-md) ease;
+  transition: background var(--hf-motion-md) var(--hf-ease-base);
 }
 .ps-btn:hover { background: rgba(255, 255, 255, 0.09); }
 .ps-btn-primary {

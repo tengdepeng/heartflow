@@ -296,7 +296,7 @@ const leaves = computed(() => {
   stroke: #6366f1;
   stroke-width: 4;
   stroke-linecap: round;
-  transition: stroke-dashoffset var(--hf-motion-3xl) ease;
+  transition: stroke-dashoffset var(--hf-motion-3xl) var(--hf-ease-base);
 }
 .ring-text {
   position: absolute;
@@ -326,7 +326,7 @@ const leaves = computed(() => {
 }
 
 .leaf-dot {
-  animation: leafFloat 3s ease-in-out infinite;
+  animation: leafFloat 3s var(--hf-ease-in-out) infinite;
 }
 @keyframes leafFloat {
   0%, 100% { transform: translateY(0); }

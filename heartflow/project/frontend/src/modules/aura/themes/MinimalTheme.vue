@@ -38,7 +38,7 @@ const wispStyle = computed(() => ({
   height: 1px;
   filter: blur(0.5px);
   box-shadow: 0 0 18px 2px v-bind(accent);
-  animation: wisp-drift 22s ease-in-out infinite;
+  animation: wisp-drift 22s var(--hf-ease-in-out) infinite;
   will-change: transform, opacity;
 }
 @keyframes wisp-drift {

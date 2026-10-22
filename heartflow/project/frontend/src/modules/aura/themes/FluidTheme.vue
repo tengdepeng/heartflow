@@ -53,7 +53,7 @@ const veilOpacity = computed(() => spread.value)
   border-radius: 50%;
   filter: blur(40px);
   mix-blend-mode: screen;
-  animation: fluid-drift 18s ease-in-out infinite;
+  animation: fluid-drift 18s var(--hf-ease-in-out) infinite;
   will-change: transform;
 }
 .fluid__blob--a { top: -10%; left: -5%; }
@@ -65,7 +65,7 @@ const veilOpacity = computed(() => spread.value)
   background: linear-gradient(120deg, transparent 0%, v-bind(accent) 50%, transparent 100%);
   opacity: v-bind(veilOpacity);
   mix-blend-mode: overlay;
-  animation: fluid-sheen 14s linear infinite;
+  animation: fluid-sheen 14s var(--hf-ease-linear) infinite;
 }
 @keyframes fluid-drift {
   0%, 100% { transform: translate(0, 0) scale(1); }

@@ -155,7 +155,7 @@ function apply(card: SuggestionCard): void {
   color: var(--text-primary, #e8e0d8);
   text-align: left;
   cursor: pointer;
-  transition: transform var(--hf-motion-sm) ease, border-color var(--hf-motion-sm) ease, background var(--hf-motion-sm) ease;
+  transition: transform var(--hf-motion-sm) var(--hf-ease-base), border-color var(--hf-motion-sm) var(--hf-ease-base), background var(--hf-motion-sm) var(--hf-ease-base);
 }
 .jcp-card:hover {
   transform: translateY(-1px);

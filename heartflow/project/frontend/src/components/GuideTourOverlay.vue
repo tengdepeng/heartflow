@@ -126,7 +126,7 @@ const spotStyle = computed<Record<string, string>>(() => {
   box-shadow:
     0 0 0 9999px rgba(6, 5, 4, 0.74),
     inset 0 0 0 1px rgba(var(--accent-rgb), 0.55);
-  transition: left var(--hf-motion-lg) ease, top var(--hf-motion-lg) ease, width var(--hf-motion-lg) ease, height var(--hf-motion-lg) ease;
+  transition: left var(--hf-motion-lg) var(--hf-ease-base), top var(--hf-motion-lg) var(--hf-ease-base), width var(--hf-motion-lg) var(--hf-ease-base), height var(--hf-motion-lg) var(--hf-ease-base);
 }
 
 .gt-bubble {
@@ -138,7 +138,7 @@ const spotStyle = computed<Record<string, string>>(() => {
   border: 1px solid rgba(var(--accent-rgb), 0.3);
   background: var(--bg-panel, #1a1612);
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.55);
-  transition: left var(--hf-motion-lg) ease, top var(--hf-motion-lg) ease;
+  transition: left var(--hf-motion-lg) var(--hf-ease-base), top var(--hf-motion-lg) var(--hf-ease-base);
 }
 
 .gt-bubble-head {

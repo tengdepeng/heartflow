@@ -298,7 +298,7 @@ onMounted(() => {
     rgba(var(--accent-rgb), 0.04) 30%,
     transparent 65%
   );
-  animation: living-breathe 8s ease-in-out infinite;
+  animation: living-breathe 8s var(--hf-ease-in-out) infinite;
 }
 
 .ambient-ceiling {
@@ -333,7 +333,7 @@ onMounted(() => {
 
 /* ---- 内部区块入场错位动画 ---- */
 .living-room__inner > * {
-  animation: living-room-rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: living-room-rise 0.5s var(--hf-ease-smooth) both;
 }
 .living-room__inner > *:nth-child(1) { animation-delay: 0.04s; }
 .living-room__inner > *:nth-child(2) { animation-delay: 0.10s; }
@@ -378,7 +378,7 @@ onMounted(() => {
 .orn-star {
   font-size: var(--hf-f-xs);
   color: rgba(253, 232, 200, 0.4);
-  animation: star-twinkle 3s ease-in-out infinite;
+  animation: star-twinkle 3s var(--hf-ease-in-out) infinite;
 }
 
 @keyframes star-twinkle {
@@ -464,7 +464,7 @@ onMounted(() => {
   border: 1px solid rgba(var(--accent-rgb), 0.15);
   background: rgba(var(--bg-card-rgb), 0.5);
   cursor: pointer;
-  transition: all var(--hf-motion-xl) ease;
+  transition: all var(--hf-motion-xl) var(--hf-ease-base);
   padding: 0;
   flex-shrink: 0;
 }
@@ -482,7 +482,7 @@ onMounted(() => {
   height: 18px;
   border-radius: 50%;
   background: var(--text-medium);
-  transition: all var(--hf-motion-xl) ease;
+  transition: all var(--hf-motion-xl) var(--hf-ease-base);
 }
 
 .visitor-toggle__switch.active .switch-knob {
@@ -513,7 +513,7 @@ onMounted(() => {
   border-radius: var(--hf-r-md);
   background: rgba(0, 0, 0, 0.2);
   border: 1px solid rgba(var(--accent-rgb), 0.04);
-  transition: all var(--hf-motion-xl) ease;
+  transition: all var(--hf-motion-xl) var(--hf-ease-base);
 }
 
 .activity-card:hover {
@@ -563,7 +563,7 @@ onMounted(() => {
   border-radius: var(--hf-r-md);
   background: rgba(0, 0, 0, 0.2);
   border: 1px solid rgba(var(--accent-rgb), 0.04);
-  transition: all var(--hf-motion-xl) ease;
+  transition: all var(--hf-motion-xl) var(--hf-ease-base);
 }
 
 .recent-item:hover {
@@ -634,7 +634,7 @@ onMounted(() => {
   font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
-  transition: all var(--hf-motion-lg) ease;
+  transition: all var(--hf-motion-lg) var(--hf-ease-base);
 }
 
 .nav-btn:hover {

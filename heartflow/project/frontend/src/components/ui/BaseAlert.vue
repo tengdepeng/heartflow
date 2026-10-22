@@ -82,8 +82,8 @@ function onClose() {
   font-size: var(--hf-f-sm);
   line-height: 1.55;
   transition:
-    border-color calc(var(--hf-motion-md) / var(--hf-animate-speed, 1)) ease,
-    background-color calc(var(--hf-motion-md) / var(--hf-animate-speed, 1)) ease;
+    border-color calc(var(--hf-motion-md) / var(--hf-animate-speed, 1)) var(--hf-ease-base),
+    background-color calc(var(--hf-motion-md) / var(--hf-animate-speed, 1)) var(--hf-ease-base);
 }
 .hf-alert__icon {
   flex: none;
@@ -124,8 +124,8 @@ function onClose() {
   line-height: 1;
   cursor: pointer;
   transition:
-    background-color calc(var(--hf-motion-sm) / var(--hf-animate-speed, 1)) ease,
-    color calc(var(--hf-motion-sm) / var(--hf-animate-speed, 1)) ease;
+    background-color calc(var(--hf-motion-sm) / var(--hf-animate-speed, 1)) var(--hf-ease-base),
+    color calc(var(--hf-motion-sm) / var(--hf-animate-speed, 1)) var(--hf-ease-base);
 }
 @media (hover: hover) {
   .hf-alert__close:hover {

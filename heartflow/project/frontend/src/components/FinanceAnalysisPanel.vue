@@ -565,7 +565,7 @@ watch(adaptedRecords, () => {
 .fap-trend-bars { display: flex; gap: var(--hf-s-sm); height: 110px; align-items: flex-end; }
 .fap-trend-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: var(--hf-s-xs); height: 100%; justify-content: flex-end; }
 .fap-trend-bars-inner { display: flex; gap: var(--hf-s-xxs); align-items: flex-end; height: 100%; width: 100%; }
-.fap-trend-bar { flex: 1; border-radius: var(--hf-r-hair) var(--hf-r-hair) 0 0; min-height: 2px; transition: height var(--hf-motion-2xl) ease; }
+.fap-trend-bar { flex: 1; border-radius: var(--hf-r-hair) var(--hf-r-hair) 0 0; min-height: 2px; transition: height var(--hf-motion-2xl) var(--hf-ease-base); }
 .fap-trend-bar.income { background: rgba(138, 154, 122, 0.8); }
 .fap-trend-bar.expense { background: rgba(217, 140, 122, 0.8); }
 .fap-trend-label { font-size: var(--hf-f-micro); color: rgba(255, 246, 224, 0.4); }

@@ -340,7 +340,7 @@ onMounted(() => {
 
 /* ===== Phase 1: Falling ===== */
 .phase-falling {
-  animation: crystal-falling 1.5s cubic-bezier(0.42, 0, 0.58, 1) forwards;
+  animation: crystal-falling 1.5s var(--hf-ease-in-out) forwards;
 }
 
 @keyframes crystal-falling {
@@ -367,7 +367,7 @@ onMounted(() => {
 
 /* ===== Phase 2: Bouncing ===== */
 .phase-bouncing {
-  animation: crystal-bounce 0.8s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+  animation: crystal-bounce 0.8s var(--hf-ease-base) forwards;
 }
 
 @keyframes crystal-bounce {
@@ -403,7 +403,7 @@ onMounted(() => {
 
 /* ===== Phase 3: Settling ===== */
 .phase-settling {
-  animation: crystal-settle 1.2s ease-out forwards;
+  animation: crystal-settle 1.2s var(--hf-ease-out) forwards;
 }
 
 @keyframes crystal-settle {
@@ -431,7 +431,7 @@ onMounted(() => {
 
 /* ===== Phase 4: Glowing ===== */
 .phase-glowing {
-  animation: crystal-glow 1.5s ease-in-out infinite alternate;
+  animation: crystal-glow 1.5s var(--hf-ease-in-out) infinite alternate;
 }
 
 @keyframes crystal-glow {

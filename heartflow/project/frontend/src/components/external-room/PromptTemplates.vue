@@ -248,7 +248,7 @@ function duplicate(b: AIPromptTemplate): void {
 .pt-btn {
   padding: var(--hf-s-sm) var(--hf-s-lg); border-radius: var(--hf-r-sm); font-size: var(--hf-f-sm); cursor: pointer;
   background: rgba(255, 255, 255, 0.05); color: var(--text-primary, #e8e0d8);
-  border: 1px solid rgba(255, 255, 255, 0.1); transition: border-color var(--hf-motion-md) ease, background var(--hf-motion-md) ease;
+  border: 1px solid rgba(255, 255, 255, 0.1); transition: border-color var(--hf-motion-md) var(--hf-ease-base), background var(--hf-motion-md) var(--hf-ease-base);
 }
 .pt-btn:hover { border-color: rgba(212, 165, 116, 0.35); }
 .pt-btn--primary { background: rgba(212, 165, 116, 0.18); color: var(--accent, #d4a574); border-color: rgba(212, 165, 116, 0.35); }
@@ -295,6 +295,6 @@ function duplicate(b: AIPromptTemplate): void {
 .pt-notice--warn { color: #e0a06a; }
 .pt-notice--err { color: #e08a7a; }
 
-.pt-fade-enter-active, .pt-fade-leave-active { transition: opacity var(--hf-motion-md) ease; }
+.pt-fade-enter-active, .pt-fade-leave-active { transition: opacity var(--hf-motion-md) var(--hf-ease-base); }
 .pt-fade-enter-from, .pt-fade-leave-to { opacity: 0; }
 </style>

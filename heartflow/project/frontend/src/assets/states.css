@@ -104,7 +104,7 @@
   font-size: var(--hf-f-sm);
   line-height: 1.45;
   /* 入场用 transform/opacity，避免触发重排 */
-  animation: hf-state-in calc(0.24s / var(--hf-animate-speed, 1)) cubic-bezier(0.22, 1, 0.36, 1);
+  animation: hf-state-in calc(0.24s / var(--hf-animate-speed, 1)) var(--hf-ease-smooth);
 }
 
 .hf-state--success { --state-color: var(--success); }
@@ -153,7 +153,7 @@
   font: inherit;
   font-size: var(--hf-f-xs);
   cursor: pointer;
-  transition: background var(--hf-motion-md) ease, color var(--hf-motion-md) ease;
+  transition: background var(--hf-motion-md) var(--hf-ease-base), color var(--hf-motion-md) var(--hf-ease-base);
 }
 .hf-state__action:where(:hover) {
   background: var(--state-color);
@@ -180,7 +180,7 @@
   border-radius: 50%;
   border: 2px solid rgba(var(--text-primary-rgb), 0.16);
   border-top-color: var(--state-color, var(--accent));
-  animation: hf-spin calc(0.7s / var(--hf-animate-speed, 1)) linear infinite;
+  animation: hf-spin calc(0.7s / var(--hf-animate-speed, 1)) var(--hf-ease-linear) infinite;
 }
 
 /* ------------------------------------------------------------
@@ -195,7 +195,7 @@
     rgba(var(--text-primary-rgb), 0.04) 100%
   );
   background-size: 200% 100%;
-  animation: hf-shimmer-move calc(1.4s / var(--hf-animate-speed, 1)) ease-in-out infinite;
+  animation: hf-shimmer-move calc(1.4s / var(--hf-animate-speed, 1)) var(--hf-ease-in-out) infinite;
 }
 
 @keyframes hf-spin {

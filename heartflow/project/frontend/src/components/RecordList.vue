@@ -205,7 +205,7 @@ function tagStyle(tag: string) {
   border: 1px solid var(--border-color);
   border-radius: var(--radius-md);
   padding: 0 var(--hf-s-md);
-  transition: border-color var(--hf-motion-md) ease;
+  transition: border-color var(--hf-motion-md) var(--hf-ease-base);
 }
 
 .search-wrap:focus-within {
@@ -244,7 +244,7 @@ function tagStyle(tag: string) {
   background: transparent;
   border: none;
   cursor: pointer;
-  transition: all var(--hf-motion-md) ease;
+  transition: all var(--hf-motion-md) var(--hf-ease-base);
 
   min-height: 24px;
   min-width: 24px;
@@ -267,7 +267,7 @@ function tagStyle(tag: string) {
   color: var(--text-secondary);
   background: var(--bg-secondary);
   border: 1px solid var(--border-color);
-  transition: all var(--hf-motion-md) ease;
+  transition: all var(--hf-motion-md) var(--hf-ease-base);
   cursor: pointer;
 }
 
@@ -307,7 +307,7 @@ function tagStyle(tag: string) {
   background: var(--bg-secondary);
   border-radius: var(--radius-md);
   border: 1px solid var(--border-color);
-  transition: all var(--hf-motion-md) ease;
+  transition: all var(--hf-motion-md) var(--hf-ease-base);
 }
 
 .record-entry:hover {

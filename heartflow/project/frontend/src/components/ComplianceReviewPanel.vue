@@ -163,7 +163,7 @@ function mark(item: ChecklistItem, passed: boolean) {
 .crv-progress-fill {
   height: 100%;
   background: var(--accent);
-  transition: width var(--hf-motion-md) ease;
+  transition: width var(--hf-motion-md) var(--hf-ease-base);
 }
 .crv-progress-text {
   font-size: var(--hf-f-xs);

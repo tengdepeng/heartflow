@@ -219,7 +219,7 @@ onUnmounted(stop)
   top: 16%;
   background: linear-gradient(90deg, transparent, var(--accent, #d4a574), transparent);
   box-shadow: 0 0 10px rgba(var(--accent-rgb, 212, 165, 116), 0.7);
-  animation: lqs-scan 2s ease-in-out infinite;
+  animation: lqs-scan 2s var(--hf-ease-in-out) infinite;
 }
 @keyframes lqs-scan {
   0% {
@@ -277,7 +277,7 @@ onUnmounted(stop)
   justify-content: center;
   gap: var(--hf-s-sm);
   background: rgba(0, 0, 0, 0.62);
-  animation: lqs-pop 0.25s ease-out;
+  animation: lqs-pop 0.25s var(--hf-ease-out);
 }
 .lqs-check {
   font-size: var(--hf-f-6xl);

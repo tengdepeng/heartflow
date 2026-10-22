@@ -40,7 +40,7 @@
     0 0 0 1px rgba(var(--accent-rgb), 0.12) inset;
 
   /* ---- 动画（统一弹出层入场/退场：缩放+淡入） ---- */
-  --glass-anim-in: 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  --glass-anim-in: 0.28s var(--hf-ease-smooth);
   --glass-anim-out: 0.2s cubic-bezier(0.4, 0, 1, 1);
 
   /* ============================================================

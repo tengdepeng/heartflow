@@ -120,11 +120,11 @@ watch(
 
 .cgm-enter-active,
 .cgm-leave-active {
-  transition: opacity var(--cgm-dur, 260ms) ease;
+  transition: opacity var(--cgm-dur, 260ms) var(--hf-ease-base);
 }
 .cgm-enter-active .cgm-panel,
 .cgm-leave-active .cgm-panel {
-  transition: transform var(--cgm-dur, 260ms) cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform var(--cgm-dur, 260ms) var(--hf-ease-smooth);
 }
 .cgm-enter-from,
 .cgm-leave-to {

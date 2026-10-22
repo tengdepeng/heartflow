@@ -382,7 +382,7 @@ function fallbackCopy(text: string) {
 .fbk-prev-enter-active,
 .fbk-next-leave-active,
 .fbk-prev-leave-active {
-  transition: transform calc(var(--hf-motion-2xl) + 100ms) cubic-bezier(0.4, 0, 0.2, 1), opacity calc(var(--hf-motion-2xl) + 100ms) ease;
+  transition: transform calc(var(--hf-motion-2xl) + 100ms) var(--hf-ease-soft), opacity calc(var(--hf-motion-2xl) + 100ms) var(--hf-ease-base);
 }
 
 .fbk-next-leave-active,

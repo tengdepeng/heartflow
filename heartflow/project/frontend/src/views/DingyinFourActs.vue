@@ -291,7 +291,7 @@ onMounted(() => {
   height: 100%;
   border-radius: var(--hf-r-hair);
   background: linear-gradient(90deg, rgba(200, 180, 120, 0.4), rgba(200, 180, 120, 0.7));
-  transition: width calc(var(--hf-motion-2xl) + 100ms) ease;
+  transition: width calc(var(--hf-motion-2xl) + 100ms) var(--hf-ease-base);
 }
 
 /* ---- Knock button ---- */
@@ -346,7 +346,7 @@ onMounted(() => {
   border-radius: var(--hf-r-lg);
   overflow: hidden;
   cursor: pointer;
-  transition: all var(--hf-motion-lg) ease;
+  transition: all var(--hf-motion-lg) var(--hf-ease-base);
   position: relative;
 }
 .dingyin-act-card::before {
@@ -397,7 +397,7 @@ onMounted(() => {
   left: 0;
 }
 .dingyin-ring-fill {
-  transition: stroke-dasharray var(--hf-motion-3xl) ease;
+  transition: stroke-dasharray var(--hf-motion-3xl) var(--hf-ease-base);
 }
 .dingyin-act-icon {
   font-size: var(--hf-icon-md);
@@ -430,7 +430,7 @@ onMounted(() => {
 /* ---- Chevron ---- */
 .dingyin-act-chevron {
   color: rgba(200, 180, 160, 0.25);
-  transition: transform var(--hf-motion-lg) ease;
+  transition: transform var(--hf-motion-lg) var(--hf-ease-base);
   flex-shrink: 0;
 }
 .dingyin-act-chevron.open {
@@ -448,7 +448,7 @@ onMounted(() => {
 .dingyin-progress-fill {
   height: 100%;
   border-radius: 0 0 0 var(--hf-r-hair);
-  transition: width calc(var(--hf-motion-2xl) + 100ms) ease;
+  transition: width calc(var(--hf-motion-2xl) + 100ms) var(--hf-ease-base);
 }
 
 /* ---- Detail area (expandable) ---- */
@@ -484,10 +484,10 @@ onMounted(() => {
 
 /* ---- Transition animation ---- */
 .dingyin-detail-expand-enter-active {
-  transition: all var(--hf-motion-xl) ease-out;
+  transition: all var(--hf-motion-xl) var(--hf-ease-out);
 }
 .dingyin-detail-expand-leave-active {
-  transition: all var(--hf-motion-md) ease-in;
+  transition: all var(--hf-motion-md) var(--hf-ease-in);
 }
 .dingyin-detail-expand-enter-from {
   opacity: 0;
@@ -528,7 +528,7 @@ onMounted(() => {
   background: rgba(240, 192, 64, 0.06);
   border: 1px solid rgba(240, 192, 64, 0.15);
   margin-bottom: var(--hf-s-xs);
-  animation: dfa-freshness-enter 0.4s ease-out;
+  animation: dfa-freshness-enter 0.4s var(--hf-ease-out);
 }
 .dfa-freshness-icon {
   font-size: var(--hf-icon-micro);
@@ -553,7 +553,7 @@ onMounted(() => {
   padding: var(--hf-s-3xl) var(--hf-s-xl) var(--hf-s-xl);
   position: relative;
   z-index: var(--hf-z-raised);
-  animation: dfa-iron-law-enter 0.6s ease-out 0.3s both;
+  animation: dfa-iron-law-enter 0.6s var(--hf-ease-out) 0.3s both;
 }
 .dfa-iron-law-line {
   width: 40px;

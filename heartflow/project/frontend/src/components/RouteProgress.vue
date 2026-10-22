@@ -74,7 +74,7 @@ defineExpose({ start, finish })
   pointer-events: none;
   opacity: 0;
   /* 出现/消失用更从容的淡入淡出，配合路由切换不突兀 */
-  transition: opacity var(--hf-motion-xl) ease;
+  transition: opacity var(--hf-motion-xl) var(--hf-ease-base);
 }
 
 .rp--active {
@@ -93,7 +93,7 @@ defineExpose({ start, finish })
   box-shadow:
     0 0 10px rgba(212, 176, 128, 0.55),
     0 0 4px rgba(255, 236, 210, 0.5);
-  animation: rp-shimmer 1.6s ease-in-out infinite;
+  animation: rp-shimmer 1.6s var(--hf-ease-in-out) infinite;
   will-change: width;
 }
 

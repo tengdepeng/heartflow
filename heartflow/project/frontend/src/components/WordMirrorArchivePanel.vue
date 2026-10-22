@@ -259,7 +259,7 @@ function pct(v: number): string {
   width: 0;
   height: 100%;
   border-radius: var(--hf-r-pill);
-  transition: width var(--hf-motion-xl) ease;
+  transition: width var(--hf-motion-xl) var(--hf-ease-base);
 }
 .wmap-row-num {
   font-size: var(--hf-f-xs);
@@ -328,7 +328,7 @@ function pct(v: number): string {
   height: 100%;
   border-radius: var(--hf-r-pill);
   background: #f0c040;
-  transition: width var(--hf-motion-xl) ease;
+  transition: width var(--hf-motion-xl) var(--hf-ease-base);
 }
 .wmap-hbar-fill--depth {
   background: #8a9a7a;

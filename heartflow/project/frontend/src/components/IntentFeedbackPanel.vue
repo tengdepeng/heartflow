@@ -322,7 +322,7 @@ function resetNow(): void {
   background: rgba(196, 106, 90, 0.12);
   color: rgba(240, 242, 255, 0.85);
   cursor: pointer;
-  transition: background var(--hf-motion-md) ease;
+  transition: background var(--hf-motion-md) var(--hf-ease-base);
 }
 .ifp-btn:hover:not(:disabled) {
   background: rgba(196, 106, 90, 0.22);

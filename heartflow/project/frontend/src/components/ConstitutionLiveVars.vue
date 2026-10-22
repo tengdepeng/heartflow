@@ -125,8 +125,8 @@ watch(
   background: rgba(var(--accent-rgb, 212, 165, 116), 0.04);
   border: 1px solid rgba(var(--accent-rgb, 212, 165, 116), 0.16);
   transition:
-    border-color var(--hf-motion-md) ease,
-    transform var(--hf-motion-md) ease;
+    border-color var(--hf-motion-md) var(--hf-ease-base),
+    transform var(--hf-motion-md) var(--hf-ease-base);
 }
 .lv-item:hover {
   border-color: rgba(var(--accent-rgb, 212, 165, 116), 0.4);

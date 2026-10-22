@@ -1660,7 +1660,7 @@ watch(() => nav.currentRoomId.value, () => {
   pointer-events: none;
   background: radial-gradient(120% 120% at 50% 0%, rgba(6, 10, 26, 0.34), rgba(4, 6, 18, 0.42));
   opacity: 0;
-  transition: opacity 1.2s ease;
+  transition: opacity 1.2s var(--hf-ease-base);
 }
 .night-dim-overlay.active {
   /* 强度倍率来自宪法 --hf-night-dim（默认 1）；用户可调深/浅，超自定义生效 */
@@ -1677,7 +1677,7 @@ watch(() => nav.currentRoomId.value, () => {
   pointer-events: none;
   background: linear-gradient(180deg, rgba(26, 42, 78, 0.14), rgba(18, 30, 60, 0.2));
   opacity: 0;
-  transition: opacity 1.2s ease;
+  transition: opacity 1.2s var(--hf-ease-base);
 }
 .sabbath-overlay.active {
   /* 强度倍率来自宪法 --hf-sabbath（默认 1）；用户可调深/浅，超自定义生效 */
@@ -1742,11 +1742,11 @@ watch(() => nav.currentRoomId.value, () => {
     rgba(var(--accent-rgb), 0.04) 0%,
     transparent 70%
   );
-  animation: breathe 8s ease-in-out infinite;
+  animation: breathe 8s var(--hf-ease-in-out) infinite;
   /* 超级自定义：环境辉光强度，默认 1 与现状一致 */
   opacity: var(--ambient-glow-alpha, 1);
   /* 强度滑块改动时平滑过渡，不再硬跳 */
-  transition: opacity calc(var(--hf-motion-3xl) + var(--hf-motion-xs)) ease;
+  transition: opacity calc(var(--hf-motion-3xl) + var(--hf-motion-xs)) var(--hf-ease-base);
   will-change: opacity;
 }
 
@@ -1757,10 +1757,10 @@ watch(() => nav.currentRoomId.value, () => {
   background-repeat: repeat;
   background-size: 256px 256px;
   /* 由 steps 跳变改为连续缓移：颗粒如有机纹理般「活着」流动，去除电视雪花式硬闪 */
-  animation: grain 7s linear infinite;
+  animation: grain 7s var(--hf-ease-linear) infinite;
   /* 超级自定义：环境颗粒强度，默认 0.5 与现状一致 */
   opacity: var(--ambient-grain-alpha, 0.5);
-  transition: opacity calc(var(--hf-motion-3xl) + var(--hf-motion-xs)) ease;
+  transition: opacity calc(var(--hf-motion-3xl) + var(--hf-motion-xs)) var(--hf-ease-base);
   will-change: opacity;
 }
 
@@ -1775,9 +1775,9 @@ watch(() => nav.currentRoomId.value, () => {
     radial-gradient(1px 1px at 85% 20%, rgba(var(--accent-rgb), 0.4) 0%, transparent 60%),
     radial-gradient(1px 1px at 55% 45%, rgba(var(--accent-rgb), 0.3) 0%, transparent 60%);
   background-repeat: no-repeat;
-  animation: dust-drift 60s linear infinite;
+  animation: dust-drift 60s var(--hf-ease-linear) infinite;
   opacity: var(--ambient-dust-alpha, 0.3);
-  transition: opacity calc(var(--hf-motion-3xl) + var(--hf-motion-xs)) ease;
+  transition: opacity calc(var(--hf-motion-3xl) + var(--hf-motion-xs)) var(--hf-ease-base);
   will-change: transform, opacity;
 }
 
@@ -1799,8 +1799,8 @@ watch(() => nav.currentRoomId.value, () => {
   );
   border-right: 1px solid var(--border-light);
   flex-shrink: 0;
-  transition: transform var(--hf-motion-md) ease, width var(--hf-motion-md) ease, background var(--hf-motion-md) ease,
-    opacity var(--hf-motion-md) ease, box-shadow var(--hf-motion-md) ease;
+  transition: transform var(--hf-motion-md) var(--hf-ease-base), width var(--hf-motion-md) var(--hf-ease-base), background var(--hf-motion-md) var(--hf-ease-base),
+    opacity var(--hf-motion-md) var(--hf-ease-base), box-shadow var(--hf-motion-md) var(--hf-ease-base);
 }
 
 /* ---- 净透琉璃侧栏（sidebar-bg-mode: glass）----
@@ -1881,7 +1881,7 @@ watch(() => nav.currentRoomId.value, () => {
   line-height: 1;
   cursor: pointer;
   flex-shrink: 0;
-  transition: all var(--hf-motion-md) ease;
+  transition: all var(--hf-motion-md) var(--hf-ease-base);
 }
 .nav-drawer-close:hover {
   color: var(--accent);
@@ -1922,7 +1922,7 @@ watch(() => nav.currentRoomId.value, () => {
   color: var(--accent);
   opacity: 0.6;
   margin-top: var(--hf-s-xxs);
-  animation: float 6s ease-in-out infinite;
+  animation: float 6s var(--hf-ease-in-out) infinite;
   display: grid;
   place-items: center;
 }
@@ -1970,7 +1970,7 @@ watch(() => nav.currentRoomId.value, () => {
   border-radius: 50%;
   border: 2px solid rgba(255, 255, 255, 0.08);
   cursor: pointer;
-  transition: all var(--hf-motion-md) ease;
+  transition: all var(--hf-motion-md) var(--hf-ease-base);
   position: relative;
 }
 
@@ -2028,7 +2028,7 @@ watch(() => nav.currentRoomId.value, () => {
   cursor: pointer;
   padding: var(--hf-s-xxs) var(--hf-s-xs);
   border-radius: var(--hf-r-xs);
-  transition: color var(--hf-motion-md) ease;
+  transition: color var(--hf-motion-md) var(--hf-ease-base);
 }
 .breadcrumb-home:hover {
   color: var(--accent);
@@ -2061,7 +2061,7 @@ watch(() => nav.currentRoomId.value, () => {
   cursor: pointer;
   padding: var(--hf-s-xxs) var(--hf-s-xs);
   border-radius: var(--hf-r-xs);
-  transition: all var(--hf-motion-md) ease;
+  transition: all var(--hf-motion-md) var(--hf-ease-base);
 }
 .breadcrumb-btn:hover {
   color: var(--accent);
@@ -2119,10 +2119,10 @@ watch(() => nav.currentRoomId.value, () => {
 }
 .nav-active-indicator.is-ready {
   transition:
-    transform calc(var(--hf-motion-xl) + 20ms) cubic-bezier(0.22, 1, 0.36, 1),
-    height calc(var(--hf-motion-xl) - 20ms) cubic-bezier(0.22, 1, 0.36, 1),
-    left calc(var(--hf-motion-xl) + 20ms) cubic-bezier(0.22, 1, 0.36, 1),
-    opacity var(--hf-motion-md) ease;
+    transform calc(var(--hf-motion-xl) + 20ms) var(--hf-ease-smooth),
+    height calc(var(--hf-motion-xl) - 20ms) var(--hf-ease-smooth),
+    left calc(var(--hf-motion-xl) + 20ms) var(--hf-ease-smooth),
+    opacity var(--hf-motion-md) var(--hf-ease-base);
 }
 @media (prefers-reduced-motion: reduce) {
   .nav-active-indicator.is-ready { transition: none; }
@@ -2232,7 +2232,7 @@ watch(() => nav.currentRoomId.value, () => {
   border: 1px solid rgba(var(--accent-rgb), 0.12);
   cursor: pointer;
   flex-shrink: 0;
-  transition: background var(--hf-motion-md) ease;
+  transition: background var(--hf-motion-md) var(--hf-ease-base);
 }
 .nav-tasks:hover,
 .nav-tasks:focus-visible {
@@ -2289,10 +2289,10 @@ watch(() => nav.currentRoomId.value, () => {
 }
 .nav-task-dot.running {
   background: rgba(var(--accent-rgb), 0.9);
-  animation: nav-task-pulse 1.4s ease-out infinite;
+  animation: nav-task-pulse 1.4s var(--hf-ease-out) infinite;
 }
 .nav-task-item.done .nav-task-dot {
-  animation: nav-task-light 2.6s ease-in-out infinite;
+  animation: nav-task-light 2.6s var(--hf-ease-in-out) infinite;
   background: rgba(var(--accent-rgb), 0.6);
 }
 .nav-task-label {
@@ -2330,7 +2330,7 @@ watch(() => nav.currentRoomId.value, () => {
     transparent
   );
   /* 底部光痕极缓呼吸，让侧栏收尾「活」着而非死线 */
-  animation: nav-footer-breathe 6s ease-in-out infinite;
+  animation: nav-footer-breathe 6s var(--hf-ease-in-out) infinite;
 }
 
 @keyframes nav-footer-breathe {
@@ -2410,7 +2410,7 @@ watch(() => nav.currentRoomId.value, () => {
   opacity: 0;
   pointer-events: none;
   transform: translateY(12px);
-  transition: opacity var(--hf-motion-2xl) ease, transform var(--hf-motion-2xl) ease;
+  transition: opacity var(--hf-motion-2xl) var(--hf-ease-base), transform var(--hf-motion-2xl) var(--hf-ease-base);
 }
 /* 侧栏同样随沉浸模式淡出（铁律清单要求；此前仅淡出浮栏/镜我，遗漏侧栏，
    导致 chrome-hidden 态侧栏仍杵着挡内容）。!important 确保沉浸态优先于 surface-3d 降级。 */
@@ -2426,7 +2426,7 @@ watch(() => nav.currentRoomId.value, () => {
   opacity: 0;
   pointer-events: none;
   transform: translateY(8px);
-  transition: opacity var(--hf-motion-2xl) ease, transform var(--hf-motion-2xl) ease;
+  transition: opacity var(--hf-motion-2xl) var(--hf-ease-base), transform var(--hf-motion-2xl) var(--hf-ease-base);
 }
 /* ---- 桌面美化层 AuraLayer 控制簇：随沉浸模式同步淡出（与底栏一块自动隐藏） ----
    aura-control 是 .aura-layer 的直接子节点、.app-shell 的兄弟节点，
@@ -2434,7 +2434,7 @@ watch(() => nav.currentRoomId.value, () => {
 .app-shell.chrome-hidden ~ .aura-layer .aura-control {
   opacity: 0;
   pointer-events: none;
-  transition: opacity var(--hf-motion-2xl) ease;
+  transition: opacity var(--hf-motion-2xl) var(--hf-ease-base);
 }
 
 /* ---- aura 透明窗：去除 html/body 实底背景，使透明窗真正透出桌面 ----
@@ -2478,7 +2478,7 @@ watch(() => nav.currentRoomId.value, () => {
   border-radius: 50%;
   background: radial-gradient(circle at 35% 30%, #ffd86b, #ff7a45 60%, #c0392b 100%);
   box-shadow: 0 0 12px rgba(255, 122, 69, 0.9), 0 0 24px rgba(255, 122, 69, 0.5);
-  animation: ar-pulse 2.8s ease-in-out infinite;
+  animation: ar-pulse 2.8s var(--hf-ease-in-out) infinite;
 }
 .ar-bubble-ring {
   position: absolute;
@@ -2487,7 +2487,7 @@ watch(() => nav.currentRoomId.value, () => {
   border-radius: 50%;
   border: 2px solid rgba(255, 216, 107, 0.6);
   box-shadow: 0 0 12px rgba(255, 216, 107, 0.4) inset;
-  animation: ar-ring-rotate 6s linear infinite, ar-pulse 2.8s ease-in-out infinite 0.4s;
+  animation: ar-ring-rotate 6s var(--hf-ease-linear) infinite, ar-pulse 2.8s var(--hf-ease-in-out) infinite 0.4s;
 }
 @keyframes ar-pulse {
   0%, 100% { transform: scale(1); opacity: 0.95; }
@@ -2511,7 +2511,7 @@ watch(() => nav.currentRoomId.value, () => {
 .app-shell.surface-3d .nav-bar {
   opacity: 0.32;
   pointer-events: auto;
-  transition: opacity calc(var(--hf-motion-2xl) + var(--hf-motion-xs)) ease, transform var(--hf-motion-2xl) ease, background var(--hf-motion-2xl) ease;
+  transition: opacity calc(var(--hf-motion-2xl) + var(--hf-motion-xs)) var(--hf-ease-base), transform var(--hf-motion-2xl) var(--hf-ease-base), background var(--hf-motion-2xl) var(--hf-ease-base);
 }
 .app-shell.surface-3d .nav-bar:hover,
 .app-shell.surface-3d .nav-bar:focus-within {
@@ -2819,7 +2819,7 @@ watch(() => nav.currentRoomId.value, () => {
   font-size: var(--hf-f-base);
   line-height: 1;
   cursor: pointer;
-  transition: background var(--hf-motion-md) ease, color var(--hf-motion-md) ease, border-color var(--hf-motion-md) ease, transform var(--hf-motion-md) ease, box-shadow var(--hf-motion-md) ease;
+  transition: background var(--hf-motion-md) var(--hf-ease-base), color var(--hf-motion-md) var(--hf-ease-base), border-color var(--hf-motion-md) var(--hf-ease-base), transform var(--hf-motion-md) var(--hf-ease-base), box-shadow var(--hf-motion-md) var(--hf-ease-base);
 }
 
 .pos-btn:hover {

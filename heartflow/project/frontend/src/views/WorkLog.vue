@@ -865,7 +865,7 @@ function navigateToRoom(key: string) {
 /* 齿轮旋转动画 */
 .wl-gear {
   transform-origin: center;
-  animation: gearRotate 60s linear infinite;
+  animation: gearRotate 60s var(--hf-ease-linear) infinite;
 }
 .wl-gear--big { transform-origin: 480px 180px; }
 .wl-gear--small { transform-origin: 120px 620px; animation-direction: reverse; animation-duration: 40s; }
@@ -876,7 +876,7 @@ function navigateToRoom(key: string) {
 
 /* 时间粒子动画 */
 .wl-particle {
-  animation: wlParticleFloat 6s ease-in-out infinite;
+  animation: wlParticleFloat 6s var(--hf-ease-in-out) infinite;
 }
 .wl-particle--1 { animation-delay: 0s; animation-duration: 5.5s; }
 .wl-particle--2 { animation-delay: 1s; animation-duration: 7s; }
@@ -1017,7 +1017,7 @@ function navigateToRoom(key: string) {
   position: relative;
   z-index: var(--hf-z-raised);
 }
-.wl-stat-card { display: flex; flex-direction: column; align-items: center; padding: var(--hf-s-lg) var(--hf-s-sm); border-radius: var(--hf-r-md); background: var(--card-bg); border: 1px solid rgba(var(--accent-rgb), 0.08); transition: all var(--hf-motion-xl) ease; position: relative; overflow: hidden; }
+.wl-stat-card { display: flex; flex-direction: column; align-items: center; padding: var(--hf-s-lg) var(--hf-s-sm); border-radius: var(--hf-r-md); background: var(--card-bg); border: 1px solid rgba(var(--accent-rgb), 0.08); transition: all var(--hf-motion-xl) var(--hf-ease-base); position: relative; overflow: hidden; }
 .wl-stat-card::before {
   content: '';
   position: absolute;
@@ -1225,7 +1225,7 @@ function navigateToRoom(key: string) {
 .wl-sundial-trail { fill: none; stroke: rgba(var(--accent-rgb), 0.2); stroke-width: 1.2; stroke-linejoin: round; stroke-linecap: round; }
 .wl-sundial-point {
   transition: r var(--hf-motion-xl);
-  animation: pointPulse 2s ease-in-out infinite;
+  animation: pointPulse 2s var(--hf-ease-in-out) infinite;
 }
 @keyframes pointPulse {
   0%, 100% { opacity: 0.6; }
@@ -1233,13 +1233,13 @@ function navigateToRoom(key: string) {
 }
 .wl-sundial-core {
   fill: rgba(var(--accent-rgb), 0.6);
-  animation: sundial-breathe 3s ease-in-out infinite;
+  animation: sundial-breathe 3s var(--hf-ease-in-out) infinite;
 }
 .wl-sundial-core-ring {
   fill: none;
   stroke: rgba(var(--accent-rgb), 0.15);
   stroke-width: 1;
-  animation: coreRingPulse 3s ease-in-out infinite;
+  animation: coreRingPulse 3s var(--hf-ease-in-out) infinite;
 }
 @keyframes sundial-breathe {
   0%, 100% { opacity: 0.4; r: 5; }
@@ -1275,7 +1275,7 @@ function navigateToRoom(key: string) {
   display: flex; flex-direction: column; align-items: center; gap: var(--hf-s-xxs);
   padding: var(--hf-s-md) var(--hf-s-sm); border-radius: var(--hf-r-md);
   background: var(--card-bg); border: 1px solid rgba(var(--accent-rgb), 0.08);
-  cursor: pointer; transition: all var(--hf-motion-xl) ease; position: relative;
+  cursor: pointer; transition: all var(--hf-motion-xl) var(--hf-ease-base); position: relative;
   overflow: hidden;
 }
 .wl-cross-card::before {

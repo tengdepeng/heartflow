@@ -766,7 +766,7 @@ onMounted(() => { /* 图数据在 setup 已计算；如需实时刷新可在此�
 }
 .ag-detail-fade-enter-active,
 .ag-detail-fade-leave-active {
-  transition: opacity calc(var(--hf-motion-md) - 20ms) ease;
+  transition: opacity calc(var(--hf-motion-md) - 20ms) var(--hf-ease-base);
 }
 .ag-detail-fade-enter-from,
 .ag-detail-fade-leave-to {

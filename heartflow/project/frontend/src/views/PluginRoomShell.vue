@@ -218,7 +218,7 @@ function go(path: string): void {
   font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
-  transition: all var(--hf-motion-md) ease;
+  transition: all var(--hf-motion-md) var(--hf-ease-base);
 }
 .prs-adj-link:hover {
   border-color: rgba(212, 165, 116, 0.45);

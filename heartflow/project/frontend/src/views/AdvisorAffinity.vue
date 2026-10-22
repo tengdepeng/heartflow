@@ -572,7 +572,7 @@ function progressStyle(affinity: number): Record<string, string> {
 .af-fill {
   height: 100%;
   border-radius: var(--hf-r-xs);
-  transition: width calc(var(--hf-motion-2xl) + 100ms) ease, background calc(var(--hf-motion-2xl) + 100ms) ease;
+  transition: width calc(var(--hf-motion-2xl) + 100ms) var(--hf-ease-base), background calc(var(--hf-motion-2xl) + 100ms) var(--hf-ease-base);
 }
 
 .af-card-stats {

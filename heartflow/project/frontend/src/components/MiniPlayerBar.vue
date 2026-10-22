@@ -61,7 +61,7 @@ const { visible, playing, title, progress, progressPct, toggle, dismiss, close }
   filter: grayscale(0.3);
 }
 .mpb-icon.is-playing {
-  animation: mpb-pulse 1.6s ease-in-out infinite;
+  animation: mpb-pulse 1.6s var(--hf-ease-in-out) infinite;
 }
 @keyframes mpb-pulse {
   0%, 100% { transform: scale(1); opacity: 0.85; }
@@ -115,7 +115,7 @@ const { visible, playing, title, progress, progressPct, toggle, dismiss, close }
 .mpb-toggle { background: rgba(var(--accent-rgb), 0.16); color: var(--accent); }
 
 .mpb-enter-active,
-.mpb-leave-active { transition: opacity calc(var(--hf-motion-lg) - 30ms) ease, transform calc(var(--hf-motion-lg) - 30ms) ease; }
+.mpb-leave-active { transition: opacity calc(var(--hf-motion-lg) - 30ms) var(--hf-ease-base), transform calc(var(--hf-motion-lg) - 30ms) var(--hf-ease-base); }
 .mpb-enter-from,
 .mpb-leave-to { opacity: 0; transform: translateX(-50%) translateY(14px); }
 </style>

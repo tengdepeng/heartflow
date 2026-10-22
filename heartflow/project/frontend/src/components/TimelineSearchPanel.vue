@@ -413,7 +413,7 @@ const hitRows = computed(() =>
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: background-color calc(var(--hf-motion-md) - 20ms) ease, border-color calc(var(--hf-motion-md) - 20ms) ease, color calc(var(--hf-motion-md) - 20ms) ease;
+  transition: background-color calc(var(--hf-motion-md) - 20ms) var(--hf-ease-base), border-color calc(var(--hf-motion-md) - 20ms) var(--hf-ease-base), color calc(var(--hf-motion-md) - 20ms) var(--hf-ease-base);
 }
 .tls-chip:hover {
   border-color: rgba(139, 155, 122, 0.5);
@@ -442,7 +442,7 @@ const hitRows = computed(() =>
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: background-color calc(var(--hf-motion-md) - 20ms) ease, border-color calc(var(--hf-motion-md) - 20ms) ease;
+  transition: background-color calc(var(--hf-motion-md) - 20ms) var(--hf-ease-base), border-color calc(var(--hf-motion-md) - 20ms) var(--hf-ease-base);
 }
 .tls-btn:hover {
   border-color: #c4a060;

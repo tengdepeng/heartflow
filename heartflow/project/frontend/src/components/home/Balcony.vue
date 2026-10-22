@@ -209,7 +209,7 @@ onUnmounted(() => {
     radial-gradient(ellipse 60% 40% at 30% 100%, rgba(184, 208, 232, 0.1) 0%, transparent 60%),
     radial-gradient(ellipse 50% 35% at 70% 100%, rgba(184, 208, 232, 0.07) 0%, transparent 55%),
     linear-gradient(0deg, rgba(184, 208, 232, 0.05) 0%, transparent 70%);
-  animation: balcony-breathe 9s ease-in-out infinite;
+  animation: balcony-breathe 9s var(--hf-ease-in-out) infinite;
 }
 
 @keyframes balcony-breathe {
@@ -374,7 +374,7 @@ onUnmounted(() => {
   font-family: inherit;
   font-size: var(--hf-f-sm);
   line-height: 1.5;
-  transition: border-color var(--hf-motion-xl) ease;
+  transition: border-color var(--hf-motion-xl) var(--hf-ease-base);
 }
 
 .moment-input:focus {
@@ -397,7 +397,7 @@ onUnmounted(() => {
   font-size: var(--hf-f-sm);
   letter-spacing: 1px;
   cursor: pointer;
-  transition: all var(--hf-motion-xl) ease;
+  transition: all var(--hf-motion-xl) var(--hf-ease-base);
 }
 
 .moment-add:hover:not(:disabled) {
@@ -421,7 +421,7 @@ onUnmounted(() => {
   border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.02);
   border: 1px solid rgba(184, 208, 232, 0.06);
-  transition: border-color var(--hf-motion-xl) ease;
+  transition: border-color var(--hf-motion-xl) var(--hf-ease-base);
 }
 
 .moment-item:hover {
@@ -463,7 +463,7 @@ onUnmounted(() => {
   font-size: var(--hf-f-md);
   line-height: 1;
   cursor: pointer;
-  transition: all var(--hf-motion-md) ease;
+  transition: all var(--hf-motion-md) var(--hf-ease-base);
 
   min-height: 24px;
   min-width: 24px;
@@ -530,7 +530,7 @@ onUnmounted(() => {
   background: rgba(0, 0, 0, 0.2);
   color: var(--text-primary);
   cursor: pointer;
-  transition: all var(--hf-motion-xl) ease;
+  transition: all var(--hf-motion-xl) var(--hf-ease-base);
   font-family: inherit;
   font-size: var(--hf-f-base);
 }
@@ -555,7 +555,7 @@ onUnmounted(() => {
   font-size: var(--hf-f-sm);
   color: var(--text-secondary);
   letter-spacing: 0.5px;
-  transition: color var(--hf-motion-xl) ease;
+  transition: color var(--hf-motion-xl) var(--hf-ease-base);
 }
 
 .nav-btn:hover .nav-btn-label {

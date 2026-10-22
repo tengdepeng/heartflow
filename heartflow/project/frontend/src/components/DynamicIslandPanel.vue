@@ -161,7 +161,7 @@ function onPick(m: IslandMode) {
   color: #b8a8e0;
   font-size: var(--hf-f-xs);
   cursor: pointer;
-  transition: background var(--hf-motion-sm) ease, color var(--hf-motion-sm) ease;
+  transition: background var(--hf-motion-sm) var(--hf-ease-base), color var(--hf-motion-sm) var(--hf-ease-base);
 }
 
 .dyl-cycle.is-on { background: rgba(150, 130, 200, 0.22); color: #ece6ff; }
@@ -181,7 +181,7 @@ function onPick(m: IslandMode) {
   border-radius: var(--hf-r-badge);
   background: #0d0b14;
   box-shadow: 0 8px 26px rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(150, 130, 200, 0.25);
-  transition: min-width calc(var(--hf-motion-2xl) + 100ms) cubic-bezier(0.22, 1, 0.36, 1), padding calc(var(--hf-motion-2xl) + 100ms) ease, border-radius calc(var(--hf-motion-2xl) + 100ms) ease;
+  transition: min-width calc(var(--hf-motion-2xl) + 100ms) var(--hf-ease-smooth), padding calc(var(--hf-motion-2xl) + 100ms) var(--hf-ease-base), border-radius calc(var(--hf-motion-2xl) + 100ms) var(--hf-ease-base);
 }
 
 .dyl-island.is-focus { min-width: 200px; border-radius: var(--hf-r-device); }
@@ -203,7 +203,7 @@ function onPick(m: IslandMode) {
 .dyl-island-sub { font-size: var(--hf-f-micro); letter-spacing: 0.06em; color: #8d82ad; white-space: nowrap; }
 
 .dyl-bars { display: inline-flex; align-items: flex-end; gap: var(--hf-s-xxs); height: 16px; }
-.dyl-bars i { width: 3px; height: 100%; border-radius: var(--hf-r-hair); background: #a892d8; animation: dyl-bar 0.9s ease-in-out infinite; }
+.dyl-bars i { width: 3px; height: 100%; border-radius: var(--hf-r-hair); background: #a892d8; animation: dyl-bar 0.9s var(--hf-ease-in-out) infinite; }
 .dyl-bars i:nth-child(2) { animation-delay: 0.2s; }
 .dyl-bars i:nth-child(3) { animation-delay: 0.4s; }
 
@@ -222,7 +222,7 @@ function onPick(m: IslandMode) {
   color: #b8a8e0;
   font-size: var(--hf-f-xs);
   cursor: pointer;
-  transition: border-color var(--hf-motion-sm) ease, color var(--hf-motion-sm) ease;
+  transition: border-color var(--hf-motion-sm) var(--hf-ease-base), color var(--hf-motion-sm) var(--hf-ease-base);
 }
 
 .dyl-mode.is-active { border-color: #a892d8; color: #f0ecfa; box-shadow: 0 0 0 1px #a892d8 inset; }

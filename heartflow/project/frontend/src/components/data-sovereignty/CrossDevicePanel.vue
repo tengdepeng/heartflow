@@ -653,7 +653,7 @@ onUnmounted(() => {
 .cd-progress-bar {
   height: 100%;
   background: linear-gradient(90deg, #8fd3c0, #a8d5ba);
-  transition: width var(--hf-motion-md) ease;
+  transition: width var(--hf-motion-md) var(--hf-ease-base);
 }
 .cd-status {
   margin-top: var(--hf-s-sm);

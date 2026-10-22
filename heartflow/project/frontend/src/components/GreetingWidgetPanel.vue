@@ -471,7 +471,7 @@ function resetWidgets() {
   inset: 0;
   border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.08);
-  transition: background var(--hf-motion-lg) ease;
+  transition: background var(--hf-motion-lg) var(--hf-ease-base);
 }
 .gwp-toggle-thumb {
   position: absolute;
@@ -481,7 +481,7 @@ function resetWidgets() {
   height: 16px;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.5);
-  transition: transform var(--hf-motion-lg) ease, background var(--hf-motion-lg) ease;
+  transition: transform var(--hf-motion-lg) var(--hf-ease-base), background var(--hf-motion-lg) var(--hf-ease-base);
 }
 .gwp-toggle input:checked + .gwp-toggle-track {
   background: #8a9a7a;

@@ -201,7 +201,7 @@ function pct(p: LifeBookPoint, list: LifeBookPoint[]): string {
   height: 120px;
   display: grid;
   place-items: center;
-  animation: lb-breathe var(--breath-dur, 8s) ease-in-out infinite;
+  animation: lb-breathe var(--breath-dur, 8s) var(--hf-ease-in-out) infinite;
   transform-origin: center;
 }
 .lb-book-core {

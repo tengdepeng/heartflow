@@ -321,7 +321,7 @@ function handleDispatch(taskType: string) {
 .as-progress-fill {
   height: 100%;
   border-radius: var(--hf-r-hair);
-  transition: width calc(var(--hf-motion-2xl) + 100ms) ease;
+  transition: width calc(var(--hf-motion-2xl) + 100ms) var(--hf-ease-base);
 }
 
 .as-progress-focus {

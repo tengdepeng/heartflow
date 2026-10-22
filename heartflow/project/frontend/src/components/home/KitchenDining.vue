@@ -533,7 +533,7 @@ onUnmounted(() => {
 
 /* ---- 内部区块入场错位动画 ---- */
 .kitchen-dining__inner > * {
-  animation: kitchen-rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: kitchen-rise 0.5s var(--hf-ease-smooth) both;
 }
 .kitchen-dining__inner > *:nth-child(1) { animation-delay: 0.04s; }
 .kitchen-dining__inner > *:nth-child(2) { animation-delay: 0.10s; }
@@ -657,7 +657,7 @@ onUnmounted(() => {
   height: 100%;
   background: linear-gradient(90deg, var(--amber-600), var(--amber-300), var(--amber-100));
   border-radius: var(--hf-r-hair);
-  transition: width var(--hf-motion-3xl) ease;
+  transition: width var(--hf-motion-3xl) var(--hf-ease-base);
   position: relative;
 }
 
@@ -669,7 +669,7 @@ onUnmounted(() => {
   transform: translate(-50%, -50%);
   background: radial-gradient(circle, rgba(253, 232, 200, 0.6), transparent 70%);
   pointer-events: none;
-  transition: left var(--hf-motion-3xl) ease;
+  transition: left var(--hf-motion-3xl) var(--hf-ease-base);
 }
 
 /* ---- 烹饪状态 ---- */
@@ -680,7 +680,7 @@ onUnmounted(() => {
   color: var(--amber-300);
   font-style: italic;
   letter-spacing: 1px;
-  animation: status-pulse 3s ease-in-out infinite;
+  animation: status-pulse 3s var(--hf-ease-in-out) infinite;
 }
 
 @keyframes status-pulse {
@@ -788,7 +788,7 @@ onUnmounted(() => {
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: all var(--hf-motion-lg) ease;
+  transition: all var(--hf-motion-lg) var(--hf-ease-base);
   white-space: nowrap;
 }
 
@@ -820,7 +820,7 @@ onUnmounted(() => {
   color: var(--text-primary);
   font-size: var(--hf-f-sm);
   font-family: inherit;
-  transition: border-color var(--hf-motion-md) ease, background var(--hf-motion-md) ease;
+  transition: border-color var(--hf-motion-md) var(--hf-ease-base), background var(--hf-motion-md) var(--hf-ease-base);
 }
 
 .provision-item__stock-input {
@@ -858,7 +858,7 @@ onUnmounted(() => {
   font-size: var(--hf-f-base);
   line-height: 1;
   cursor: pointer;
-  transition: all var(--hf-motion-md) ease;
+  transition: all var(--hf-motion-md) var(--hf-ease-base);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -940,7 +940,7 @@ onUnmounted(() => {
   font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
-  transition: all var(--hf-motion-md) ease;
+  transition: all var(--hf-motion-md) var(--hf-ease-base);
 }
 
 .provision-add__btn:hover,
@@ -1020,7 +1020,7 @@ onUnmounted(() => {
   font-size: var(--hf-f-base);
   line-height: 1;
   cursor: pointer;
-  transition: all var(--hf-motion-md) ease;
+  transition: all var(--hf-motion-md) var(--hf-ease-base);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1098,7 +1098,7 @@ onUnmounted(() => {
   font-weight: var(--hf-fw-semibold);
   letter-spacing: 2px;
   cursor: pointer;
-  transition: all var(--hf-motion-lg) ease;
+  transition: all var(--hf-motion-lg) var(--hf-ease-base);
   box-shadow: 0 2px 12px rgba(194, 129, 48, 0.2);
   font-family: inherit;
 }

@@ -633,7 +633,7 @@ onMounted(() => {
 
 .ce-preview-aura.ce-preview-aura--glow {
   opacity: 0.08;
-  animation: aura-breathe 6s ease-in-out infinite;
+  animation: aura-breathe 6s var(--hf-ease-in-out) infinite;
 }
 
 @keyframes aura-breathe {
@@ -644,7 +644,7 @@ onMounted(() => {
 .ce-preview-svg {
   width: 200px;
   height: 200px;
-  transition: transform var(--hf-motion-xl) ease;
+  transition: transform var(--hf-motion-xl) var(--hf-ease-base);
   filter: drop-shadow(0 0 20px rgba(0,0,0,0.3));
 }
 
@@ -668,7 +668,7 @@ onMounted(() => {
 /* ---- Orb 动画 ---- */
 .orb-body {
   transform-origin: 120px 120px;
-  animation: orb-float 8s ease-in-out infinite;
+  animation: orb-float 8s var(--hf-ease-in-out) infinite;
 }
 
 @keyframes orb-float {
@@ -677,11 +677,11 @@ onMounted(() => {
 }
 
 .orb-ring {
-  animation: orb-ring-pulse 5s ease-in-out infinite;
+  animation: orb-ring-pulse 5s var(--hf-ease-in-out) infinite;
 }
 
 .orb-ring-2 {
-  animation: orb-ring-pulse 7s ease-in-out infinite reverse;
+  animation: orb-ring-pulse 7s var(--hf-ease-in-out) infinite reverse;
 }
 
 @keyframes orb-ring-pulse {
@@ -690,7 +690,7 @@ onMounted(() => {
 }
 
 .orb-pulse {
-  animation: orb-pulse-ring 2s ease-out infinite;
+  animation: orb-pulse-ring 2s var(--hf-ease-out) infinite;
   transform-origin: 120px 120px;
 }
 
@@ -701,7 +701,7 @@ onMounted(() => {
 
 .orb-particle {
   opacity: 0;
-  animation: orb-particle-drift 3s ease-in-out infinite;
+  animation: orb-particle-drift 3s var(--hf-ease-in-out) infinite;
 }
 
 .orb-p-1 { animation-delay: 0s; }
@@ -722,7 +722,7 @@ onMounted(() => {
 /* ---- Crystal 动画 ---- */
 .crystal-main {
   transform-origin: 120px 120px;
-  animation: crystal-rotate 12s ease-in-out infinite;
+  animation: crystal-rotate 12s var(--hf-ease-in-out) infinite;
 }
 
 @keyframes crystal-rotate {
@@ -732,7 +732,7 @@ onMounted(() => {
 }
 
 .crystal-edge {
-  animation: crystal-edge-glow 3s ease-in-out infinite;
+  animation: crystal-edge-glow 3s var(--hf-ease-in-out) infinite;
 }
 
 @keyframes crystal-edge-glow {
@@ -741,7 +741,7 @@ onMounted(() => {
 }
 
 .crystal-tip {
-  animation: crystal-tip-pulse 2s ease-in-out infinite;
+  animation: crystal-tip-pulse 2s var(--hf-ease-in-out) infinite;
 }
 
 @keyframes crystal-tip-pulse {
@@ -750,7 +750,7 @@ onMounted(() => {
 }
 
 .crystal-pulse {
-  animation: crystal-pulse-ring 3s ease-out infinite;
+  animation: crystal-pulse-ring 3s var(--hf-ease-out) infinite;
   transform-origin: 120px 120px;
 }
 
@@ -761,7 +761,7 @@ onMounted(() => {
 
 /* ---- Flame 动画 ---- */
 .flame-outer {
-  animation: flame-flicker 3s ease-in-out infinite;
+  animation: flame-flicker 3s var(--hf-ease-in-out) infinite;
   transform-origin: 120px 140px;
 }
 
@@ -773,7 +773,7 @@ onMounted(() => {
 }
 
 .flame-inner {
-  animation: flame-inner-flicker 2s ease-in-out infinite;
+  animation: flame-inner-flicker 2s var(--hf-ease-in-out) infinite;
   transform-origin: 120px 140px;
 }
 
@@ -783,7 +783,7 @@ onMounted(() => {
 }
 
 .flame-core {
-  animation: flame-core-pulse 1.5s ease-in-out infinite;
+  animation: flame-core-pulse 1.5s var(--hf-ease-in-out) infinite;
 }
 
 @keyframes flame-core-pulse {
@@ -792,7 +792,7 @@ onMounted(() => {
 }
 
 .flame-pulse {
-  animation: flame-pulse-ring 2.5s ease-out infinite;
+  animation: flame-pulse-ring 2.5s var(--hf-ease-out) infinite;
   transform-origin: 120px 120px;
 }
 
@@ -802,7 +802,7 @@ onMounted(() => {
 }
 
 .flame-spark {
-  animation: flame-spark-rise 2s ease-in-out infinite;
+  animation: flame-spark-rise 2s var(--hf-ease-in-out) infinite;
 }
 
 .flame-s-1 { animation-delay: 0s; }
@@ -820,7 +820,7 @@ onMounted(() => {
 /* ---- Seed 动画 ---- */
 .seed-body {
   transform-origin: 120px 120px;
-  animation: seed-breathe 6s ease-in-out infinite;
+  animation: seed-breathe 6s var(--hf-ease-in-out) infinite;
 }
 
 @keyframes seed-breathe {
@@ -831,7 +831,7 @@ onMounted(() => {
 .seed-sprout {
   stroke-dasharray: 60;
   stroke-dashoffset: 60;
-  animation: seed-grow 3s ease-in-out infinite;
+  animation: seed-grow 3s var(--hf-ease-in-out) infinite;
 }
 
 @keyframes seed-grow {
@@ -843,7 +843,7 @@ onMounted(() => {
 .seed-sprout-2 {
   stroke-dasharray: 40;
   stroke-dashoffset: 40;
-  animation: seed-grow-2 3.5s ease-in-out infinite;
+  animation: seed-grow-2 3.5s var(--hf-ease-in-out) infinite;
 }
 
 @keyframes seed-grow-2 {
@@ -853,7 +853,7 @@ onMounted(() => {
 }
 
 .seed-glow-ring {
-  animation: seed-glow-ring-pulse 4s ease-in-out infinite;
+  animation: seed-glow-ring-pulse 4s var(--hf-ease-in-out) infinite;
 }
 
 @keyframes seed-glow-ring-pulse {
@@ -862,7 +862,7 @@ onMounted(() => {
 }
 
 .seed-particle {
-  animation: seed-particle-float 3s ease-in-out infinite;
+  animation: seed-particle-float 3s var(--hf-ease-in-out) infinite;
 }
 
 .seed-p-1 { animation-delay: 0s; }

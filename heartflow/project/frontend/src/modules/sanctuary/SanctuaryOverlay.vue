@@ -178,7 +178,7 @@ onUnmounted(() => {
     rgba(var(--accent-rgb), 0.03) 30%,
     transparent 65%
   );
-  animation: warm-pulse 6s ease-in-out infinite;
+  animation: warm-pulse 6s var(--hf-ease-in-out) infinite;
 }
 
 @keyframes warm-pulse {
@@ -219,7 +219,7 @@ onUnmounted(() => {
   flex-direction: column;
   align-items: center;
   gap: var(--hf-s-sm);
-  animation: indicator-appear 0.8s ease-out;
+  animation: indicator-appear 0.8s var(--hf-ease-out);
 }
 
 @keyframes indicator-appear {
@@ -236,7 +236,7 @@ onUnmounted(() => {
 .indicator-icon {
   font-size: var(--hf-f-3xl);
   color: rgba(var(--accent-rgb), 0.5);
-  animation: icon-float 4s ease-in-out infinite;
+  animation: icon-float 4s var(--hf-ease-in-out) infinite;
   filter: drop-shadow(0 0 12px rgba(var(--accent-rgb), 0.15));
 }
 
@@ -274,7 +274,7 @@ onUnmounted(() => {
 }
 
 .progress-arc {
-  transition: stroke-dashoffset var(--hf-motion-xl) ease;
+  transition: stroke-dashoffset var(--hf-motion-xl) var(--hf-ease-base);
 }
 
 .ring-label {
@@ -305,7 +305,7 @@ onUnmounted(() => {
   height: 6px;
   border-radius: 50%;
   background: rgba(var(--accent-rgb), 0.08);
-  transition: all var(--hf-motion-sm) ease;
+  transition: all var(--hf-motion-sm) var(--hf-ease-base);
 }
 
 .tap-dot--filled {
@@ -315,10 +315,10 @@ onUnmounted(() => {
 
 /* ---- 过渡动画 ---- */
 .sanctuary-overlay-fade-enter-active {
-  transition: all calc(var(--hf-motion-2xl) + 100ms) ease-out;
+  transition: all calc(var(--hf-motion-2xl) + 100ms) var(--hf-ease-out);
 }
 .sanctuary-overlay-fade-leave-active {
-  transition: all var(--hf-motion-2xl) ease-in;
+  transition: all var(--hf-motion-2xl) var(--hf-ease-in);
 }
 .sanctuary-overlay-fade-enter-from {
   opacity: 0;
@@ -332,10 +332,10 @@ onUnmounted(() => {
 }
 
 .progress-fade-enter-active {
-  transition: all var(--hf-motion-xl) ease-out;
+  transition: all var(--hf-motion-xl) var(--hf-ease-out);
 }
 .progress-fade-leave-active {
-  transition: all var(--hf-motion-2xl) ease-in;
+  transition: all var(--hf-motion-2xl) var(--hf-ease-in);
 }
 .progress-fade-enter-from,
 .progress-fade-leave-to {

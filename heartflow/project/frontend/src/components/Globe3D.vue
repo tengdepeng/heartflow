@@ -452,7 +452,7 @@ onBeforeUnmount(() => {
   background: rgba(10, 18, 40, 0.85);
   border: 1px solid rgba(100, 180, 255, 0.15);
   pointer-events: none;
-  animation: fade-in 0.3s ease;
+  animation: fade-in 0.3s var(--hf-ease-base);
 }
 .globe3d-tooltip-name {
   font-size: var(--hf-f-sm);

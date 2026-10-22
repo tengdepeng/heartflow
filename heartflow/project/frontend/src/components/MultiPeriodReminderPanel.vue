@@ -235,7 +235,7 @@ onUnmounted(() => {
   height: 100%;
   border-radius: var(--hf-r-pill);
   background: linear-gradient(90deg, rgba(212, 165, 116, 0.35), rgba(212, 165, 116, 0.7));
-  transition: width var(--hf-motion-3xl) ease;
+  transition: width var(--hf-motion-3xl) var(--hf-ease-base);
 }
 .mpr-track-now {
   position: absolute;

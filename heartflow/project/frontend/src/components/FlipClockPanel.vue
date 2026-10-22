@@ -163,8 +163,8 @@ onBeforeUnmount(() => {
 
 .fcl-colon { font-size: var(--hf-f-6xl); font-weight: var(--hf-fw-bold); color: rgba(var(--accent-rgb), 0.5); }
 
-.fcl-flip-enter-active { animation: fcl-flip-in 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
-.fcl-flip-leave-active { animation: fcl-flip-out 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+.fcl-flip-enter-active { animation: fcl-flip-in 0.5s var(--hf-ease-smooth); }
+.fcl-flip-leave-active { animation: fcl-flip-out 0.5s var(--hf-ease-smooth); }
 
 @keyframes fcl-flip-in {
   from { transform: rotateX(-90deg); opacity: 0; }

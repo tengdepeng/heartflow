@@ -783,7 +783,7 @@ function onStickyPin(id: string) {
   background: rgba(var(--accent-rgb), 0.03);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   cursor: pointer;
-  transition: all var(--hf-motion-lg) ease;
+  transition: all var(--hf-motion-lg) var(--hf-ease-base);
   display: flex;
   flex-direction: column;
   gap: var(--hf-s-sm);
@@ -1105,10 +1105,10 @@ function onStickyPin(id: string) {
 
 /* ---- Modal transition ---- */
 .modal-enter-active {
-  transition: all var(--hf-motion-md) ease-out;
+  transition: all var(--hf-motion-md) var(--hf-ease-out);
 }
 .modal-leave-active {
-  transition: all var(--hf-motion-sm) ease-in;
+  transition: all var(--hf-motion-sm) var(--hf-ease-in);
 }
 .modal-enter-from,
 .modal-leave-to {
@@ -1347,12 +1347,12 @@ function onStickyPin(id: string) {
   margin-top: var(--hf-s-xs);
   border-radius: 50%;
   background: rgba(var(--accent-rgb), 0.22);
-  transition: all calc(var(--hf-motion-2xl) + 100ms) ease;
+  transition: all calc(var(--hf-motion-2xl) + 100ms) var(--hf-ease-base);
 }
 .ah-cmd-dot.light {
   background: var(--accent);
   box-shadow: 0 0 10px 2px rgba(var(--accent-rgb), 0.5);
-  animation: cmd-light-breathe 2.4s ease-in-out infinite;
+  animation: cmd-light-breathe 2.4s var(--hf-ease-in-out) infinite;
 }
 @keyframes cmd-light-breathe {
   0%, 100% { opacity: 0.55; box-shadow: 0 0 6px 1px rgba(var(--accent-rgb), 0.35); }
@@ -1381,7 +1381,7 @@ function onStickyPin(id: string) {
   font-size: var(--hf-f-micro);
   color: rgba(var(--accent-rgb), 0.55);
   margin-left: auto;
-  animation: cmd-pulse 1.4s ease-in-out infinite;
+  animation: cmd-pulse 1.4s var(--hf-ease-in-out) infinite;
 }
 @keyframes cmd-pulse {
   0%, 100% { opacity: 0.4; }

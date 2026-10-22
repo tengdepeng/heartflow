@@ -592,7 +592,7 @@ section h3 {
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
   backdrop-filter: blur(6px);
 }
-.dn-flash-enter-active, .dn-flash-leave-active { transition: opacity var(--hf-motion-xl) ease, transform var(--hf-motion-xl) ease; }
+.dn-flash-enter-active, .dn-flash-leave-active { transition: opacity var(--hf-motion-xl) var(--hf-ease-base), transform var(--hf-motion-xl) var(--hf-ease-base); }
 .dn-flash-enter-from, .dn-flash-leave-to { opacity: 0; transform: translateX(-50%) translateY(8px); }
 
 /* === Entrance Animation === */

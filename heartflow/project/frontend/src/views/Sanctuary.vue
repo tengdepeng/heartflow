@@ -635,7 +635,7 @@ onUnmounted(() => {
     rgba(180, 140, 100, 0.015) 50%,
     transparent 75%
   );
-  animation: ambient-light-pulse 8s ease-in-out infinite;
+  animation: ambient-light-pulse 8s var(--hf-ease-in-out) infinite;
 }
 
 /* --- 墙壁微光纹理 --- */
@@ -697,7 +697,7 @@ onUnmounted(() => {
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: all var(--hf-motion-2xl) ease;
+  transition: all var(--hf-motion-2xl) var(--hf-ease-base);
   box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
 }
 
@@ -710,7 +710,7 @@ onUnmounted(() => {
 
 .exit-btn-icon {
   font-size: var(--hf-icon-micro);
-  transition: transform var(--hf-motion-xl) ease;
+  transition: transform var(--hf-motion-xl) var(--hf-ease-base);
 }
 
 .exit-btn:hover .exit-btn-icon {
@@ -736,7 +736,7 @@ onUnmounted(() => {
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
-  transition: border-color var(--hf-motion-2xl) ease, box-shadow var(--hf-motion-2xl) ease;
+  transition: border-color var(--hf-motion-2xl) var(--hf-ease-base), box-shadow var(--hf-motion-2xl) var(--hf-ease-base);
 }
 
 .desktop-overlay-card:hover {
@@ -830,7 +830,7 @@ onUnmounted(() => {
   border: 1px solid var(--border-subtle);
   border-radius: var(--hf-r-sm);
   cursor: pointer;
-  transition: border-color var(--hf-motion-xl) ease, background var(--hf-motion-xl) ease, color var(--hf-motion-xl) ease, transform calc(calc(var(--hf-motion-sm) + 10ms) / var(--hf-animate-speed, 1)) cubic-bezier(0.22, 1, 0.36, 1);
+  transition: border-color var(--hf-motion-xl) var(--hf-ease-base), background var(--hf-motion-xl) var(--hf-ease-base), color var(--hf-motion-xl) var(--hf-ease-base), transform calc(calc(var(--hf-motion-sm) + 10ms) / var(--hf-animate-speed, 1)) var(--hf-ease-smooth);
 }
 
 .form-seg__item:hover:not(:disabled) {
@@ -890,7 +890,7 @@ onUnmounted(() => {
   background: rgba(var(--accent-rgb), 0.06);
   cursor: pointer;
   padding: 0;
-  transition: all var(--hf-motion-xl) ease;
+  transition: all var(--hf-motion-xl) var(--hf-ease-base);
 }
 
 .doc-toggle--disabled {
@@ -912,7 +912,7 @@ onUnmounted(() => {
   height: 18px;
   border-radius: 50%;
   background: var(--text-secondary);
-  transition: all var(--hf-motion-xl) ease;
+  transition: all var(--hf-motion-xl) var(--hf-ease-base);
 }
 
 .doc-toggle--on .doc-knob {
@@ -951,7 +951,7 @@ onUnmounted(() => {
   background: rgba(13, 10, 8, 0.4);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
-  transition: all var(--hf-motion-2xl) ease;
+  transition: all var(--hf-motion-2xl) var(--hf-ease-base);
   cursor: default;
   position: relative;
   overflow: hidden;
@@ -972,7 +972,7 @@ onUnmounted(() => {
     transparent
   );
   opacity: 0;
-  transition: opacity var(--hf-motion-3xl) ease;
+  transition: opacity var(--hf-motion-3xl) var(--hf-ease-base);
 }
 
 .stat-item:hover {
@@ -991,7 +991,7 @@ onUnmounted(() => {
   font-weight: var(--hf-fw-light);
   color: var(--text-secondary);
   letter-spacing: 1px;
-  transition: color var(--hf-motion-2xl) ease, text-shadow var(--hf-motion-2xl) ease;
+  transition: color var(--hf-motion-2xl) var(--hf-ease-base), text-shadow var(--hf-motion-2xl) var(--hf-ease-base);
 }
 
 .stat-item:hover .stat-value {
@@ -1004,7 +1004,7 @@ onUnmounted(() => {
   color: var(--text-secondary);
   letter-spacing: 1px;
   text-transform: uppercase;
-  transition: color var(--hf-motion-2xl) ease;
+  transition: color var(--hf-motion-2xl) var(--hf-ease-base);
 }
 
 .stat-item:hover .stat-label {
@@ -1046,7 +1046,7 @@ onUnmounted(() => {
     0 0 15px rgba(var(--accent-rgb), 0.08),
     inset 0 0 20px rgba(var(--accent-rgb), 0.04);
   transition: transform var(--hf-motion-xl), background var(--hf-motion-3xl), box-shadow var(--hf-motion-3xl);
-  animation: sanctuary-core 6s ease-in-out infinite;
+  animation: sanctuary-core 6s var(--hf-ease-in-out) infinite;
 }
 
 /* orb-core 伪元素：额外内层光晕 */
@@ -1060,7 +1060,7 @@ onUnmounted(() => {
     rgba(232, 200, 168, 0.3) 0%,
     transparent 70%
   );
-  animation: orb-inner-pulse 3s ease-in-out infinite;
+  animation: orb-inner-pulse 3s var(--hf-ease-in-out) infinite;
 }
 
 /* orb-core 伪元素：外发光层 */
@@ -1074,7 +1074,7 @@ onUnmounted(() => {
     rgba(var(--accent-rgb), 0.06) 0%,
     transparent 70%
   );
-  animation: sanctuary-glow 6s ease-in-out infinite;
+  animation: sanctuary-glow 6s var(--hf-ease-in-out) infinite;
 }
 
 .breath-orb.holding .orb-core {
@@ -1102,7 +1102,7 @@ onUnmounted(() => {
     rgba(var(--accent-rgb), 0.03) 30%,
     transparent 70%
   );
-  animation: sanctuary-glow 6s ease-in-out infinite;
+  animation: sanctuary-glow 6s var(--hf-ease-in-out) infinite;
   filter: blur(4px);
 }
 
@@ -1124,7 +1124,7 @@ onUnmounted(() => {
   box-shadow:
     0 0 8px rgba(var(--accent-rgb), 0.04),
     inset 0 0 8px rgba(var(--accent-rgb), 0.02);
-  animation: orb-ring-rotate 20s linear infinite;
+  animation: orb-ring-rotate 20s var(--hf-ease-linear) infinite;
 }
 
 /* orb-ring 第二个环（伪元素） */
@@ -1134,7 +1134,7 @@ onUnmounted(() => {
   inset: -8%;
   border-radius: 50%;
   border: 0.5px solid rgba(var(--accent-rgb), 0.06);
-  animation: orb-ring-rotate 15s linear infinite reverse;
+  animation: orb-ring-rotate 15s var(--hf-ease-linear) infinite reverse;
 }
 
 .breath-orb.holding .orb-ring {
@@ -1154,7 +1154,7 @@ onUnmounted(() => {
   font-size: var(--hf-f-xl);
   color: rgba(var(--accent-rgb), 0.6);
   text-shadow: 0 0 12px rgba(var(--accent-rgb), 0.2);
-  animation: heart-beat 0.8s ease-in-out infinite;
+  animation: heart-beat 0.8s var(--hf-ease-in-out) infinite;
   z-index: calc(var(--hf-z-local) - 8);
 }
 
@@ -1229,7 +1229,7 @@ onUnmounted(() => {
 }
 
 .exit-bar--active {
-  animation: exit-progress 3s linear forwards;
+  animation: exit-progress 3s var(--hf-ease-linear) forwards;
 }
 
 @keyframes exit-progress {
@@ -1263,7 +1263,7 @@ onUnmounted(() => {
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all var(--hf-motion-2xl) ease;
+  transition: all var(--hf-motion-2xl) var(--hf-ease-base);
   border-radius: 50%;
   z-index: calc(var(--hf-z-local) - 5);
 }
@@ -1301,7 +1301,7 @@ onUnmounted(() => {
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
-  transition: border-color var(--hf-motion-2xl) ease, box-shadow var(--hf-motion-2xl) ease;
+  transition: border-color var(--hf-motion-2xl) var(--hf-ease-base), box-shadow var(--hf-motion-2xl) var(--hf-ease-base);
 }
 
 .release-textarea:focus {
@@ -1326,7 +1326,7 @@ onUnmounted(() => {
   cursor: pointer;
   border: 1px solid;
   font-family: inherit;
-  transition: all var(--hf-motion-xl) ease;
+  transition: all var(--hf-motion-xl) var(--hf-ease-base);
 }
 
 .dissolve-btn {
@@ -1387,7 +1387,7 @@ onUnmounted(() => {
   -webkit-backdrop-filter: blur(10px);
   pointer-events: auto;
   overflow: hidden;
-  animation: note-card-appear 0.6s ease-out;
+  animation: note-card-appear 0.6s var(--hf-ease-out);
 }
 
 /* 纸片顶部边缘微光 */
@@ -1637,7 +1637,7 @@ onUnmounted(() => {
   padding: var(--hf-s-xs) var(--hf-s-sm);
   border-radius: var(--hf-r-sm);
   background: rgba(10, 8, 6, 0.3);
-  transition: background var(--hf-motion-xl), border-color var(--hf-motion-xl), transform calc(calc(var(--hf-motion-sm) + 10ms) / var(--hf-animate-speed, 1)) cubic-bezier(0.22, 1, 0.36, 1);
+  transition: background var(--hf-motion-xl), border-color var(--hf-motion-xl), transform calc(calc(var(--hf-motion-sm) + 10ms) / var(--hf-animate-speed, 1)) var(--hf-ease-smooth);
   border: 0.5px solid transparent;
 }
 
@@ -1696,11 +1696,11 @@ onUnmounted(() => {
    过渡动画（原有）
    ================================================================ */
 .note-fade-enter-active {
-  transition: all var(--hf-motion-2xl) ease-out;
+  transition: all var(--hf-motion-2xl) var(--hf-ease-out);
 }
 
 .note-fade-leave-active {
-  transition: all 1.5s ease-out;
+  transition: all 1.5s var(--hf-ease-out);
 }
 
 .note-fade-enter-from {
@@ -1716,7 +1716,7 @@ onUnmounted(() => {
 
 .kept-note-fade-enter-active,
 .kept-note-fade-leave-active {
-  transition: all var(--hf-motion-2xl) ease;
+  transition: all var(--hf-motion-2xl) var(--hf-ease-base);
 }
 
 .kept-note-fade-enter-from,
@@ -1727,7 +1727,7 @@ onUnmounted(() => {
 
 .confirm-fade-enter-active,
 .confirm-fade-leave-active {
-  transition: all var(--hf-motion-lg) ease;
+  transition: all var(--hf-motion-lg) var(--hf-ease-base);
 }
 
 .confirm-fade-enter-from,

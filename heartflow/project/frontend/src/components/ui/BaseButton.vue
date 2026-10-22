@@ -51,11 +51,11 @@ defineEmits<{ (e: 'click', ev: MouseEvent): void }>()
   /* 具名属性过渡：不用 all，避免无关属性被拖进动画（如未来新增的 filter/padding）；
      时长 180ms 落在 150–300ms 区间，并挂宪法 --hf-animate-speed 全局调速 */
   transition:
-    background-color calc(calc(var(--hf-motion-md) - 20ms) / var(--hf-animate-speed, 1)) ease,
-    border-color calc(calc(var(--hf-motion-md) - 20ms) / var(--hf-animate-speed, 1)) ease,
-    color calc(calc(var(--hf-motion-md) - 20ms) / var(--hf-animate-speed, 1)) ease,
-    box-shadow calc(calc(var(--hf-motion-md) - 20ms) / var(--hf-animate-speed, 1)) ease,
-    transform calc(calc(var(--hf-motion-md) - 20ms) / var(--hf-animate-speed, 1)) ease;
+    background-color calc(calc(var(--hf-motion-md) - 20ms) / var(--hf-animate-speed, 1)) var(--hf-ease-base),
+    border-color calc(calc(var(--hf-motion-md) - 20ms) / var(--hf-animate-speed, 1)) var(--hf-ease-base),
+    color calc(calc(var(--hf-motion-md) - 20ms) / var(--hf-animate-speed, 1)) var(--hf-ease-base),
+    box-shadow calc(calc(var(--hf-motion-md) - 20ms) / var(--hf-animate-speed, 1)) var(--hf-ease-base),
+    transform calc(calc(var(--hf-motion-md) - 20ms) / var(--hf-animate-speed, 1)) var(--hf-ease-base);
   -webkit-tap-highlight-color: transparent;
 }
 .hf-btn--block {
@@ -71,7 +71,7 @@ defineEmits<{ (e: 'click', ev: MouseEvent): void }>()
   border-radius: inherit;
   background: linear-gradient(115deg, transparent 32%, rgba(255, 255, 255, 0.22) 50%, transparent 68%);
   transform: translateX(-130%);
-  transition: transform calc(var(--hf-motion-3xl) - 50ms) cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform calc(var(--hf-motion-3xl) - 50ms) var(--hf-ease-smooth);
   pointer-events: none;
 }
 @media (hover: hover) {

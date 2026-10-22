@@ -811,7 +811,7 @@ section {
 .pw-fork-branch {
   position: relative;
   padding-bottom: var(--hf-s-lg);
-  animation: branch-grow 0.6s ease-out both;
+  animation: branch-grow 0.6s var(--hf-ease-out) both;
   animation-delay: calc(var(--branch-index, 0) * 0.1s);
 }
 
@@ -1041,7 +1041,7 @@ section {
   cursor: pointer;
   font-family: inherit;
   letter-spacing: 0.5px;
-  transition: all var(--hf-motion-md) ease;
+  transition: all var(--hf-motion-md) var(--hf-ease-base);
 
   min-height: var(--hf-ctrl-mini);
 }
@@ -1105,7 +1105,7 @@ section {
   background: var(--bg-card);
   border: 1px solid var(--border-faint);
   cursor: pointer;
-  transition: all var(--hf-motion-xl) ease;
+  transition: all var(--hf-motion-xl) var(--hf-ease-base);
   position: relative;
   overflow: hidden;
 }
@@ -1138,7 +1138,7 @@ section {
     rgba(var(--accent-rgb), 0.06)
   );
   z-index: calc(var(--hf-z-base) - 1);
-  animation: capsule-glow-pulse 2s ease-in-out infinite;
+  animation: capsule-glow-pulse 2s var(--hf-ease-in-out) infinite;
 }
 
 @keyframes capsule-glow-pulse {
@@ -1167,7 +1167,7 @@ section {
   position: relative;
   background: rgba(var(--accent-rgb), 0.06);
   border: 1px solid rgba(var(--accent-rgb), 0.15);
-  transition: all var(--hf-motion-xl) ease;
+  transition: all var(--hf-motion-xl) var(--hf-ease-base);
 }
 
 .pw-capsule-orb-icon {
@@ -1180,7 +1180,7 @@ section {
 .pw-capsule-orb.pulse {
   background: rgba(var(--accent-rgb), 0.1);
   border-color: rgba(var(--accent-rgb), 0.4);
-  animation: orb-pulse 2s ease-in-out infinite;
+  animation: orb-pulse 2s var(--hf-ease-in-out) infinite;
 }
 
 .pw-capsule-orb-glow {
@@ -1192,7 +1192,7 @@ section {
     rgba(var(--accent-rgb), 0.2) 0%,
     transparent 70%
   );
-  animation: orb-glow 2s ease-in-out infinite;
+  animation: orb-glow 2s var(--hf-ease-in-out) infinite;
 }
 
 @keyframes orb-pulse {
@@ -1269,7 +1269,7 @@ section {
   border: 1px solid rgba(var(--accent-rgb), 0.2);
   border-radius: var(--hf-r-xs);
   letter-spacing: 1px;
-  animation: badge-pulse 2s ease-in-out infinite;
+  animation: badge-pulse 2s var(--hf-ease-in-out) infinite;
 }
 
 @keyframes badge-pulse {
@@ -1298,7 +1298,7 @@ section {
   border: 1px solid rgba(var(--accent-rgb), 0.12);
   background: var(--bg-card);
   cursor: pointer;
-  transition: all var(--hf-motion-md) ease;
+  transition: all var(--hf-motion-md) var(--hf-ease-base);
   position: relative;
 }
 
@@ -1463,7 +1463,7 @@ section {
   font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
-  transition: all var(--hf-motion-md) ease;
+  transition: all var(--hf-motion-md) var(--hf-ease-base);
   letter-spacing: 0.5px;
   white-space: nowrap;
 }

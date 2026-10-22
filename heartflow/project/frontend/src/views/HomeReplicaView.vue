@@ -439,7 +439,7 @@ onUnmounted(() => {
   border-radius: var(--hf-r-hair);
   margin-bottom: var(--hf-s-md);
   opacity: 0.7;
-  transition: background calc(var(--hf-motion-2xl) + 100ms) ease;
+  transition: background calc(var(--hf-motion-2xl) + 100ms) var(--hf-ease-base);
 }
 
 /* 导航按钮 */

@@ -1689,7 +1689,7 @@ section h3 {
   height: 100%;
   border-radius: var(--hf-r-hair);
   background: var(--accent);
-  transition: width var(--hf-motion-2xl) ease;
+  transition: width var(--hf-motion-2xl) var(--hf-ease-base);
 }
 .wm-suggestions {
   margin-top: var(--hf-s-md);

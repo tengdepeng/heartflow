@@ -238,8 +238,8 @@ function toggle() {
   font-size: var(--nav-item-font, 13px);
   color: var(--text-secondary);
   /* 触感过渡：背景/颜色柔、阴影缓、位移用 premium 缓动 */
-  transition: background var(--hf-motion-md) ease, color var(--hf-motion-md) ease,
-    box-shadow calc(var(--hf-motion-xl) - 20ms) ease, transform calc(var(--hf-motion-md) - 20ms) cubic-bezier(0.22, 1, 0.36, 1);
+  transition: background var(--hf-motion-md) var(--hf-ease-base), color var(--hf-motion-md) var(--hf-ease-base),
+    box-shadow calc(var(--hf-motion-xl) - 20ms) var(--hf-ease-base), transform calc(var(--hf-motion-md) - 20ms) var(--hf-ease-smooth);
   position: relative;
   overflow: hidden;
   will-change: background, color;
@@ -255,7 +255,7 @@ function toggle() {
   height: 0;
   border-radius: 0 var(--hf-r-hair) var(--hf-r-hair) 0;
   background: var(--accent);
-  transition: height var(--hf-motion-xl) cubic-bezier(0.22, 1, 0.36, 1), opacity var(--hf-motion-xl) ease;
+  transition: height var(--hf-motion-xl) var(--hf-ease-smooth), opacity var(--hf-motion-xl) var(--hf-ease-base);
   opacity: 0;
 }
 
@@ -315,7 +315,7 @@ function toggle() {
   border-radius: var(--hf-r-xs);
   cursor: grab;
   touch-action: none;
-  transition: opacity var(--hf-motion-md) ease, color var(--hf-motion-md) ease, background var(--hf-motion-md) ease;
+  transition: opacity var(--hf-motion-md) var(--hf-ease-base), color var(--hf-motion-md) var(--hf-ease-base), background var(--hf-motion-md) var(--hf-ease-base);
 }
 .nav-grip:hover {
   opacity: 0.95;
@@ -392,7 +392,7 @@ function toggle() {
   text-align: center;
   flex-shrink: 0;
   opacity: 0.7;
-  transition: transform var(--hf-motion-md) cubic-bezier(0.22, 1, 0.36, 1), opacity var(--hf-motion-md) ease;
+  transition: transform var(--hf-motion-md) var(--hf-ease-smooth), opacity var(--hf-motion-md) var(--hf-ease-base);
 }
 
 .nav-icon-img {
@@ -433,7 +433,7 @@ function toggle() {
   color: rgba(255, 255, 255, 0.5);
   letter-spacing: 0.5px;
   white-space: nowrap;
-  transition: color var(--hf-motion-md) ease, border-color var(--hf-motion-md) ease;
+  transition: color var(--hf-motion-md) var(--hf-ease-base), border-color var(--hf-motion-md) var(--hf-ease-base);
 }
 
 .nav-item.active .nav-pill,
@@ -474,7 +474,7 @@ function toggle() {
   line-height: 1;
   cursor: pointer;
   opacity: 0.5;
-  transition: transform calc(var(--hf-motion-lg) - 30ms) cubic-bezier(0.22, 1, 0.36, 1), opacity var(--hf-motion-md) ease;
+  transition: transform calc(var(--hf-motion-lg) - 30ms) var(--hf-ease-smooth), opacity var(--hf-motion-md) var(--hf-ease-base);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -542,8 +542,8 @@ function toggle() {
 .nav-expand-enter-active,
 .nav-expand-leave-active {
   overflow: hidden;
-  transition: max-height var(--hf-motion-xl) cubic-bezier(0.22, 1, 0.36, 1),
-    opacity calc(var(--hf-motion-lg) - 30ms) ease;
+  transition: max-height var(--hf-motion-xl) var(--hf-ease-smooth),
+    opacity calc(var(--hf-motion-lg) - 30ms) var(--hf-ease-base);
 }
 .nav-expand-enter-from,
 .nav-expand-leave-to {

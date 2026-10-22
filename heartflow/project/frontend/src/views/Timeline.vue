@@ -369,7 +369,7 @@ onUnmounted(stopReplay)
   color: var(--accent, #d4a574);
   opacity: 0.7;
   text-shadow: 0 0 8px rgba(var(--accent-rgb), 0.3);
-  animation: nodeGlow 3s ease-in-out infinite;
+  animation: nodeGlow 3s var(--hf-ease-in-out) infinite;
 }
 
 .header-title {
@@ -379,7 +379,7 @@ onUnmounted(stopReplay)
   color: var(--text-primary, #e8e0d8));
   letter-spacing: 4px;
   margin: 0 0 var(--hf-s-sm);
-  animation: titleGlow 4s ease-in-out infinite;
+  animation: titleGlow 4s var(--hf-ease-in-out) infinite;
 }
 
 .header-subtitle {
@@ -480,7 +480,7 @@ onUnmounted(stopReplay)
   font-weight: var(--hf-fw-medium);
   color: var(--text-muted, rgba(232, 224, 216, 0.44));
   background: transparent;
-  transition: all var(--hf-motion-xl) ease;
+  transition: all var(--hf-motion-xl) var(--hf-ease-base);
   position: relative;
   border: none;
   cursor: pointer;
@@ -705,7 +705,7 @@ onUnmounted(stopReplay)
     rgba(var(--accent-rgb), 0.02) 92%,
     transparent 100%
   );
-  animation: filamentPulse 4s ease-in-out infinite;
+  animation: filamentPulse 4s var(--hf-ease-in-out) infinite;
   pointer-events: none;
   z-index: var(--hf-z-base);
 }
@@ -730,7 +730,7 @@ onUnmounted(stopReplay)
     transparent 56px
   );
   background-size: 3px 56px;
-  animation: flowDown 2.5s linear infinite;
+  animation: flowDown 2.5s var(--hf-ease-linear) infinite;
   pointer-events: none;
   z-index: var(--hf-z-base);
   opacity: 0.5;
@@ -762,7 +762,7 @@ onUnmounted(stopReplay)
   background: var(--accent, #d4a574);
   box-shadow: 0 0 6px var(--accent, #d4a574), 0 0 14px rgba(var(--accent-rgb), 0.3);
   z-index: var(--hf-z-raised);
-  animation: nodeGlow 3s ease-in-out infinite;
+  animation: nodeGlow 3s var(--hf-ease-in-out) infinite;
 }
 
 .date-line {
@@ -805,8 +805,8 @@ onUnmounted(stopReplay)
   position: relative;
   border-radius: var(--hf-r-sm);
   box-shadow: 0 0 6px rgba(var(--accent-rgb), 0.04);
-  animation: cardGlow 4s ease-in-out infinite;
-  transition: box-shadow var(--hf-motion-2xl) ease, background var(--hf-motion-xl) ease, transform var(--hf-motion-xl) ease;
+  animation: cardGlow 4s var(--hf-ease-in-out) infinite;
+  transition: box-shadow var(--hf-motion-2xl) var(--hf-ease-base), background var(--hf-motion-xl) var(--hf-ease-base), transform var(--hf-motion-xl) var(--hf-ease-base);
   z-index: var(--hf-z-raised);
 }
 
@@ -824,7 +824,7 @@ onUnmounted(stopReplay)
   mask-composite: exclude;
   pointer-events: none;
   opacity: 0.6;
-  transition: opacity var(--hf-motion-2xl) ease;
+  transition: opacity var(--hf-motion-2xl) var(--hf-ease-base);
 }
 
 /* hover 卡片增强发光 */
@@ -841,7 +841,7 @@ onUnmounted(stopReplay)
 
 /* 片段入场交错动画 */
 .river-scroll :deep(.fragment) {
-  animation: staggerIn 0.4s ease both;
+  animation: staggerIn 0.4s var(--hf-ease-base) both;
 }
 
 /* 用 nth-child 实现交错延迟 */
@@ -891,7 +891,7 @@ onUnmounted(stopReplay)
 /* 过渡动画 */
 .slide-up-enter-active,
 .slide-up-leave-active {
-  transition: all var(--hf-motion-lg) ease;
+  transition: all var(--hf-motion-lg) var(--hf-ease-base);
 }
 
 .slide-up-enter-from {

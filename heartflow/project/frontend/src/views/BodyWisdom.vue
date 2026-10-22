@@ -804,7 +804,7 @@ section h3 {
 .bw-imagery-val { font-size: var(--hf-f-xs); color: rgba(255, 255, 255, 0.4); font-variant-numeric: tabular-nums; }
 .bw-imagery-summary { font-size: var(--hf-f-xs); color: rgba(255, 255, 255, 0.5); line-height: 1.6; margin: 0 0 var(--hf-s-sm); }
 .bw-imagery-bar { height: 4px; border-radius: var(--hf-r-hair); background: rgba(255, 255, 255, 0.06); overflow: hidden; }
-.bw-imagery-fill { display: block; height: 100%; border-radius: var(--hf-r-hair); background: rgba(var(--accent-rgb), 0.5); transition: width var(--hf-motion-2xl) ease; }
+.bw-imagery-fill { display: block; height: 100%; border-radius: var(--hf-r-hair); background: rgba(var(--accent-rgb), 0.5); transition: width var(--hf-motion-2xl) var(--hf-ease-base); }
 
 /* === Entrance Animation === */
 @keyframes fade-slide-up {

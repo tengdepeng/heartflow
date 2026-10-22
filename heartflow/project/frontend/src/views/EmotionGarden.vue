@@ -1620,14 +1620,14 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   pointer-events: none;
   z-index: var(--hf-z-base);
   background: transparent;
-  transition: background 30s ease;
+  transition: background 30s var(--hf-ease-base);
 }
 
 /* 光晕层 */
 .garden-glow {
   position: absolute;
   pointer-events: none;
-  transition: opacity 30s ease, background 30s ease;
+  transition: opacity 30s var(--hf-ease-base), background 30s var(--hf-ease-base);
 }
 
 /* 阳光区光晕 - 暖琥珀色，从左到右 */
@@ -1673,13 +1673,13 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
 
 /* 藤蔓动画 */
 .garden-vine {
-  animation: vine-sway 12s ease-in-out infinite;
+  animation: vine-sway 12s var(--hf-ease-in-out) infinite;
 }
 .garden-vine--right {
   animation-delay: -6s;
 }
 .vine-branch {
-  animation: vine-branch-sway 8s ease-in-out infinite;
+  animation: vine-branch-sway 8s var(--hf-ease-in-out) infinite;
 }
 @keyframes vine-sway {
   0%, 100% { transform: translateX(0); }
@@ -1693,7 +1693,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
 
 /* 叶片动画 */
 .garden-leaves {
-  animation: leaves-rustle 6s ease-in-out infinite;
+  animation: leaves-rustle 6s var(--hf-ease-in-out) infinite;
 }
 @keyframes leaves-rustle {
   0%, 100% { opacity: 0.04; transform: rotate(0deg); }
@@ -1702,7 +1702,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
 
 /* 漂浮粒子动画 */
 .garden-particle {
-  animation: pollen-float 8s ease-in-out infinite;
+  animation: pollen-float 8s var(--hf-ease-in-out) infinite;
 }
 .garden-particle--1 { animation-delay: 0s; }
 .garden-particle--2 { animation-delay: -1s; }
@@ -1723,7 +1723,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
 
 /* 蝴蝶动画 */
 .garden-butterfly {
-  animation: butterfly-flight 14s ease-in-out infinite;
+  animation: butterfly-flight 14s var(--hf-ease-in-out) infinite;
   transform-origin: center;
 }
 .garden-butterfly--2 {
@@ -1742,7 +1742,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
 
 /* 温室拱形结构 */
 .greenhouse-arch {
-  animation: arch-breathe 20s ease-in-out infinite;
+  animation: arch-breathe 20s var(--hf-ease-in-out) infinite;
 }
 @keyframes arch-breathe {
   0%, 100% { opacity: 0.03; }
@@ -1875,7 +1875,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   font-size: var(--hf-f-micro);
   color: var(--accent);
   opacity: 0.3;
-  animation: orn-breathe 4s ease-in-out infinite;
+  animation: orn-breathe 4s var(--hf-ease-in-out) infinite;
   text-shadow: 0 0 8px rgba(var(--accent-rgb), 0.15);
 }
 @keyframes orn-breathe {
@@ -1910,7 +1910,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   font-family: var(--font-heading-zh);
   position: relative;
   text-shadow: 0 0 20px rgba(var(--accent-rgb), 0.08), 0 0 60px rgba(245, 201, 74, 0.03);
-  transition: text-shadow 30s ease;
+  transition: text-shadow 30s var(--hf-ease-base);
 }
 .ambient-warm .garden-title {
   text-shadow: 0 0 25px rgba(var(--accent-rgb), 0.15), 0 0 80px rgba(245, 201, 74, 0.06);
@@ -1982,7 +1982,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   transition: all var(--hf-motion-md);
 }
 .sp-btn:hover { background: rgba(43, 108, 176, 0.2); }
-.safety-fade-enter-active, .safety-fade-leave-active { transition: opacity var(--hf-motion-3xl) ease; }
+.safety-fade-enter-active, .safety-fade-leave-active { transition: opacity var(--hf-motion-3xl) var(--hf-ease-base); }
 .safety-fade-enter-from, .safety-fade-leave-to { opacity: 0; }
 
 .overview-card {
@@ -1993,7 +1993,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   display: flex;
   flex-direction: column;
   gap: var(--hf-s-xs);
-  transition: all var(--hf-motion-lg) ease, box-shadow 30s ease;
+  transition: all var(--hf-motion-lg) var(--hf-ease-base), box-shadow 30s var(--hf-ease-base);
   position: relative;
   overflow: hidden;
 }
@@ -2004,7 +2004,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   border-radius: var(--hf-r-lg);
   background: radial-gradient(ellipse at 30% 0%, rgba(245, 201, 74, 0.02), transparent 60%);
   pointer-events: none;
-  transition: opacity 30s ease;
+  transition: opacity 30s var(--hf-ease-base);
 }
 .overview-card:hover {
   background: rgba(55, 48, 40, 0.5);
@@ -2055,7 +2055,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   border-radius: var(--hf-r-lg);
   background: rgba(var(--bg-card-rgb), 0.3);
   border: 1px solid rgba(var(--accent-rgb), 0.06);
-  transition: border-color var(--hf-motion-md), background var(--hf-motion-md), box-shadow 30s ease;
+  transition: border-color var(--hf-motion-md), background var(--hf-motion-md), box-shadow 30s var(--hf-ease-base);
 }
 .stat-box:hover {
   background: rgba(55, 48, 40, 0.4);
@@ -2135,7 +2135,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   color: var(--text-dim);
   cursor: pointer;
   font-family: inherit;
-  transition: all var(--hf-motion-lg), box-shadow 30s ease;
+  transition: all var(--hf-motion-lg), box-shadow 30s var(--hf-ease-base);
   position: relative;
   overflow: hidden;
 }
@@ -2503,7 +2503,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
 .env-status-fill {
   height: 100%;
   border-radius: var(--hf-r-pill);
-  transition: width calc(var(--hf-motion-2xl) + 100ms) ease, background calc(var(--hf-motion-2xl) + 100ms) ease;
+  transition: width calc(var(--hf-motion-2xl) + 100ms) var(--hf-ease-base), background calc(var(--hf-motion-2xl) + 100ms) var(--hf-ease-base);
 }
 .env-status-text {
   font-size: var(--hf-f-xs);
@@ -2579,7 +2579,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   backdrop-filter: blur(4px);
 }
 .lingxi-dew {
-  animation: dew-glimmer 3s ease-in-out infinite;
+  animation: dew-glimmer 3s var(--hf-ease-in-out) infinite;
 }
 @keyframes dew-glimmer {
   0%, 100% { opacity: 0.4; }
@@ -2640,7 +2640,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   background: radial-gradient(ellipse 80% 60% at 50% 100%, rgba(var(--accent-rgb), 0.02), transparent 70%);
   pointer-events: none;
   z-index: var(--hf-z-base);
-  transition: background 30s ease;
+  transition: background 30s var(--hf-ease-base);
 }
 .ambient-warm .trend-chart::before {
   background: radial-gradient(ellipse 80% 60% at 50% 100%, rgba(245, 201, 74, 0.03), transparent 70%);
@@ -2689,14 +2689,14 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   flex-direction: column;
   justify-content: flex-end;
   overflow: hidden;
-  transition: height var(--hf-motion-2xl) ease;
+  transition: height var(--hf-motion-2xl) var(--hf-ease-base);
   min-height: 2px;
   box-shadow: 0 0 6px rgba(var(--accent-rgb), 0.03);
 }
 .trend-bar-segment {
   width: 100%;
   border-radius: 0;
-  transition: height var(--hf-motion-xl) ease, opacity var(--hf-motion-xl) ease;
+  transition: height var(--hf-motion-xl) var(--hf-ease-base), opacity var(--hf-motion-xl) var(--hf-ease-base);
   opacity: 0.75;
 }
 .trend-bar-segment:first-child {
@@ -2942,7 +2942,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   pointer-events: none;
   z-index: var(--hf-z-base);
   opacity: 0;
-  transition: opacity var(--hf-motion-3xl) ease;
+  transition: opacity var(--hf-motion-3xl) var(--hf-ease-base);
 }
 .flower-item:hover::after {
   opacity: 1;
@@ -2998,7 +2998,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   color: var(--text-medium);
   font-size: var(--hf-f-xs);
   cursor: pointer;
-  transition: all var(--hf-motion-lg) ease;
+  transition: all var(--hf-motion-lg) var(--hf-ease-base);
   font-family: var(--font-body-zh);
 }
 .toggle-btn:hover {
@@ -3049,7 +3049,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   padding: var(--hf-s-lg) var(--hf-s-xl);
   position: relative;
   min-height: 100px;
-  transition: background calc(var(--hf-motion-2xl) + 100ms) ease;
+  transition: background calc(var(--hf-motion-2xl) + 100ms) var(--hf-ease-base);
   z-index: var(--hf-z-raised);
 }
 .gh-zone-sun {
@@ -3147,10 +3147,10 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  animation: zf-breathe 3s ease-in-out infinite;
+  animation: zf-breathe 3s var(--hf-ease-in-out) infinite;
   animation-delay: var(--delay);
   box-shadow: 0 0 6px var(--color);
-  transition: transform var(--hf-motion-md) ease;
+  transition: transform var(--hf-motion-md) var(--hf-ease-base);
 }
 .zf-item:hover .zf-dot {
   transform: scale(1.8);
@@ -3168,7 +3168,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
    ============================================================ */
 .export-fade-enter-active,
 .export-fade-leave-active {
-  transition: opacity var(--hf-motion-lg) ease, transform var(--hf-motion-lg) ease;
+  transition: opacity var(--hf-motion-lg) var(--hf-ease-base), transform var(--hf-motion-lg) var(--hf-ease-base);
 }
 .export-fade-enter-from,
 .export-fade-leave-to {
@@ -3256,7 +3256,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   background: rgba(24, 20, 18, 0.88);
   border: 1px solid rgba(212, 165, 116, 0.18);
   backdrop-filter: blur(12px);
-  animation: care-slide-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: care-slide-in 0.6s var(--hf-ease-expo) forwards;
 }
 
 @keyframes care-slide-in {
@@ -3271,10 +3271,10 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
 }
 
 .care-fade-enter-active {
-  transition: all calc(var(--hf-motion-2xl) + 100ms) cubic-bezier(0.16, 1, 0.3, 1);
+  transition: all calc(var(--hf-motion-2xl) + 100ms) var(--hf-ease-expo);
 }
 .care-fade-leave-active {
-  transition: all var(--hf-motion-2xl) ease-in;
+  transition: all var(--hf-motion-2xl) var(--hf-ease-in);
 }
 .care-fade-enter-from {
   opacity: 0;
@@ -3290,7 +3290,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   line-height: 1;
   flex-shrink: 0;
   margin-top: var(--hf-s-xxs);
-  animation: care-icon-float 3s ease-in-out infinite;
+  animation: care-icon-float 3s var(--hf-ease-in-out) infinite;
 }
 
 @keyframes care-icon-float {
@@ -3958,7 +3958,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
 .yp-pixel {
   aspect-ratio: 1;
   border-radius: var(--hf-r-hair);
-  transition: transform var(--hf-motion-sm) ease;
+  transition: transform var(--hf-motion-sm) var(--hf-ease-base);
 }
 .yp-pixel:hover { transform: scale(1.3); }
 .yp-legend {

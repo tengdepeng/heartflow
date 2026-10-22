@@ -265,7 +265,7 @@ function fmt(iso: string): string {
   height: 100%;
   border-radius: var(--hf-r-hair);
   background: linear-gradient(90deg, rgba(138, 154, 122, 0.5), rgba(138, 154, 122, 0.9));
-  transition: width var(--hf-motion-xl) ease;
+  transition: width var(--hf-motion-xl) var(--hf-ease-base);
 }
 .rs-card {
   text-align: center;

@@ -333,7 +333,7 @@ onUnmounted(stopCamera)
   font-weight: var(--hf-fw-bold);
   color: #fff;
   text-shadow: 0 0 18px rgba(var(--accent-rgb), 0.9);
-  animation: gcap-pulse 1s ease-out;
+  animation: gcap-pulse 1s var(--hf-ease-out);
 }
 @keyframes gcap-pulse {
   from { transform: translate(-50%, -50%) scale(1.35); opacity: 0.4; }

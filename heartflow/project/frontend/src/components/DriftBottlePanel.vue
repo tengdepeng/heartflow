@@ -183,7 +183,7 @@ function onPick() {
   background:
     radial-gradient(ellipse at 25% 15%, rgba(160, 220, 235, 0.14), transparent 55%),
     radial-gradient(ellipse at 80% 85%, rgba(122, 168, 178, 0.16), transparent 60%);
-  animation: db-shimmer 8s ease-in-out infinite alternate;
+  animation: db-shimmer 8s var(--hf-ease-in-out) infinite alternate;
 }
 
 @keyframes db-shimmer {
@@ -198,7 +198,7 @@ function onPick() {
   height: 36px;
   transform-origin: 50% 100%;
   animation-name: db-bob;
-  animation-timing-function: ease-in-out;
+  animation-timing-function: var(--hf-ease-in-out);
   animation-iteration-count: infinite;
   will-change: transform;
 }
@@ -253,7 +253,7 @@ function onPick() {
   color: #b9d8dc;
   font-size: var(--hf-f-xs);
   cursor: pointer;
-  transition: border-color var(--hf-motion-sm) ease, color var(--hf-motion-sm) ease;
+  transition: border-color var(--hf-motion-sm) var(--hf-ease-base), color var(--hf-motion-sm) var(--hf-ease-base);
 }
 
 .db-mood.is-active {
@@ -273,7 +273,7 @@ function onPick() {
   color: #dceef0;
   font-size: var(--hf-f-sm);
   cursor: pointer;
-  transition: background var(--hf-motion-sm) ease, transform calc(var(--hf-motion-sm) - 30ms) ease;
+  transition: background var(--hf-motion-sm) var(--hf-ease-base), transform calc(var(--hf-motion-sm) - 30ms) var(--hf-ease-base);
 }
 
 .db-btn:hover:not(:disabled) { background: rgba(122, 168, 178, 0.2); }
@@ -296,7 +296,7 @@ function onPick() {
 .db-picked-text { margin: var(--hf-s-sm) 0; font-size: var(--hf-f-base); line-height: 1.6; color: #f3e9d6; white-space: pre-wrap; }
 .db-picked-from { font-size: var(--hf-f-xs); color: #b39a78; }
 
-.db-rise-enter-active { transition: opacity var(--hf-motion-2xl) ease, transform var(--hf-motion-2xl) ease; }
+.db-rise-enter-active { transition: opacity var(--hf-motion-2xl) var(--hf-ease-base), transform var(--hf-motion-2xl) var(--hf-ease-base); }
 .db-rise-enter-from { opacity: 0; transform: translateY(14px) scale(0.97); }
 
 .db-stats { display: flex; justify-content: center; gap: var(--hf-s-3xl); margin-top: var(--hf-s-lg); }

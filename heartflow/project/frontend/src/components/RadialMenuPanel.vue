@@ -163,7 +163,7 @@ function onAdd() {
   top: 50%;
   border-radius: 50%;
   cursor: pointer;
-  transition: transform calc(var(--hf-motion-2xl) + 20ms) cubic-bezier(0.22, 1.2, 0.36, 1), opacity calc(var(--hf-motion-xl) - 20ms) ease;
+  transition: transform calc(var(--hf-motion-2xl) + 20ms) cubic-bezier(0.22, 1.2, 0.36, 1), opacity calc(var(--hf-motion-xl) - 20ms) var(--hf-ease-base);
 }
 
 .rdm-action {
@@ -199,7 +199,7 @@ function onAdd() {
   z-index: calc(var(--hf-z-raised) + 1);
 }
 
-.rdm-fab-glyph { font-size: var(--hf-icon-lg); color: #2a1d10; font-weight: var(--hf-fw-semibold); transition: transform calc(var(--hf-motion-xl) + 50ms) ease; }
+.rdm-fab-glyph { font-size: var(--hf-icon-lg); color: #2a1d10; font-weight: var(--hf-fw-semibold); transition: transform calc(var(--hf-motion-xl) + 50ms) var(--hf-ease-base); }
 .rdm-fab.is-open .rdm-fab-glyph { transform: rotate(90deg); }
 .rdm-fab:active { transform: translate(-50%, -50%) scale(0.94); }
 
@@ -209,7 +209,7 @@ function onAdd() {
   text-align: center;
   font-size: var(--hf-f-sm);
   color: #a8937a;
-  transition: color var(--hf-motion-md) ease;
+  transition: color var(--hf-motion-md) var(--hf-ease-base);
 }
 
 .rdm-feedback.is-active { color: #e2c290; }

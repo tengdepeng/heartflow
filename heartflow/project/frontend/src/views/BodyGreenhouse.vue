@@ -1639,7 +1639,7 @@ const recentLogs = computed(() =>
   align-items: center;
   justify-content: center;
   position: relative;
-  animation: breathe 8s ease-in-out infinite;
+  animation: breathe 8s var(--hf-ease-in-out) infinite;
 }
 .bg-phase {
   position: absolute;
@@ -1648,8 +1648,8 @@ const recentLogs = computed(() =>
   letter-spacing: 2px;
   opacity: 0;
 }
-.bg-phase-in { animation: phase-in 8s ease-in-out infinite; }
-.bg-phase-out { animation: phase-out 8s ease-in-out infinite; }
+.bg-phase-in { animation: phase-in 8s var(--hf-ease-in-out) infinite; }
+.bg-phase-out { animation: phase-out 8s var(--hf-ease-in-out) infinite; }
 .bg-hint {
   font-size: var(--hf-f-xs);
   color: var(--amber-text-muted);
@@ -1764,7 +1764,7 @@ const recentLogs = computed(() =>
   border-radius: var(--hf-r-md);
   background: rgba(var(--accent-rgb), 0.04);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
-  transition: all var(--hf-motion-xl) ease;
+  transition: all var(--hf-motion-xl) var(--hf-ease-base);
 }
 
 .perception-context:hover {
@@ -1803,7 +1803,7 @@ const recentLogs = computed(() =>
   transition: all var(--hf-motion-md);
 }
 .bel-btn:hover { background: rgba(52, 211, 153, 0.2); }
-.bh-link-fade-enter-active, .bh-link-fade-leave-active { transition: opacity var(--hf-motion-3xl) ease; }
+.bh-link-fade-enter-active, .bh-link-fade-leave-active { transition: opacity var(--hf-motion-3xl) var(--hf-ease-base); }
 .bh-link-fade-enter-from, .bh-link-fade-leave-to { opacity: 0; }
 
 .pc-header {

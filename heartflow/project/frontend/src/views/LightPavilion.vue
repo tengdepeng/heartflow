@@ -1014,7 +1014,7 @@ function pct(n: number): number {
 
 /* 漂浮光点动画 */
 .pav-float {
-  animation: pavFloat 8s ease-in-out infinite;
+  animation: pavFloat 8s var(--hf-ease-in-out) infinite;
 }
 .pav-float--1 { animation-delay: 0s; animation-duration: 7s; }
 .pav-float--2 { animation-delay: 1.5s; animation-duration: 9s; }
@@ -1039,7 +1039,7 @@ function pct(n: number): number {
   opacity: 0.5;
 }
 .ripple-line {
-  animation: rippleDrift 12s ease-in-out infinite;
+  animation: rippleDrift 12s var(--hf-ease-in-out) infinite;
 }
 .ripple-line--1 { animation-delay: 0s; }
 .ripple-line--2 { animation-delay: 2s; }
@@ -1230,7 +1230,7 @@ function pct(n: number): number {
 .dome-star {
   position: absolute;
   color: var(--accent);
-  animation: star-twinkle 3s ease-in-out infinite;
+  animation: star-twinkle 3s var(--hf-ease-in-out) infinite;
   cursor: pointer;
   transition: text-shadow var(--hf-motion-xl), transform var(--hf-motion-xl);
   filter: drop-shadow(0 0 3px rgba(var(--accent-rgb), 0.3));
@@ -1293,7 +1293,7 @@ function pct(n: number): number {
   border-radius: var(--hf-r-md);
   background: var(--bg-card);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
-  transition: all var(--hf-motion-xl) ease;
+  transition: all var(--hf-motion-xl) var(--hf-ease-base);
   position: relative;
   overflow: hidden;
 }
@@ -1384,7 +1384,7 @@ function pct(n: number): number {
   height: 100%;
   border-radius: var(--hf-r-hair);
   background: var(--accent);
-  transition: width var(--hf-motion-2xl) ease;
+  transition: width var(--hf-motion-2xl) var(--hf-ease-base);
 }
 .progress-text {
   font-size: var(--hf-f-micro);
@@ -1640,8 +1640,8 @@ function pct(n: number): number {
 }
 
 /* ---- 弹窗过渡动画 ---- */
-.modal-enter-active { transition: all var(--hf-motion-md) ease-out; }
-.modal-leave-active { transition: all var(--hf-motion-sm) ease-in; }
+.modal-enter-active { transition: all var(--hf-motion-md) var(--hf-ease-out); }
+.modal-leave-active { transition: all var(--hf-motion-sm) var(--hf-ease-in); }
 .modal-enter-from,
 .modal-leave-to { opacity: 0; }
 
@@ -1681,7 +1681,7 @@ function pct(n: number): number {
   height: 100%;
 }
 .dream-ripple {
-  animation: dreamRipple 6s ease-in-out infinite;
+  animation: dreamRipple 6s var(--hf-ease-in-out) infinite;
 }
 .dream-ripple--1 { animation-delay: 0s; }
 .dream-ripple--2 { animation-delay: 1.5s; }
@@ -1740,7 +1740,7 @@ function pct(n: number): number {
   background: var(--card-bg);
   border: 1px solid rgba(var(--accent-rgb), 0.06);
   margin-bottom: var(--hf-s-xs);
-  transition: all var(--hf-motion-xl) ease;
+  transition: all var(--hf-motion-xl) var(--hf-ease-base);
   position: relative;
   overflow: hidden;
 }
@@ -1862,7 +1862,7 @@ function pct(n: number): number {
   background: var(--card-bg);
   border: 1px solid rgba(var(--accent-rgb), 0.06);
   overflow: hidden;
-  transition: all var(--hf-motion-xl) ease;
+  transition: all var(--hf-motion-xl) var(--hf-ease-base);
   position: relative;
 }
 .special-plan-card::before {
@@ -1924,7 +1924,7 @@ function pct(n: number): number {
   height: 100%;
   border-radius: var(--hf-r-hair);
   background: linear-gradient(90deg, var(--accent), #c49560);
-  transition: width var(--hf-motion-2xl) ease;
+  transition: width var(--hf-motion-2xl) var(--hf-ease-base);
 }
 .plan-goal-tags {
   display: flex;
@@ -2198,7 +2198,7 @@ function pct(n: number): number {
   height: 100%;
   background: var(--accent);
   border-radius: var(--hf-r-hair);
-  transition: width var(--hf-motion-2xl) ease;
+  transition: width var(--hf-motion-2xl) var(--hf-ease-base);
 }
 .salience-score {
   flex: 0 0 28px;

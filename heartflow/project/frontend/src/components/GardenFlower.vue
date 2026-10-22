@@ -155,7 +155,7 @@ function petalPath(): string {
   width: 80px;
   height: 100px;
   filter: drop-shadow(0 2px 8px rgba(0,0,0,0.3));
-  transition: filter calc(var(--hf-motion-2xl) + 100ms) ease, opacity calc(var(--hf-motion-2xl) + 100ms) ease;
+  transition: filter calc(var(--hf-motion-2xl) + 100ms) var(--hf-ease-base), opacity calc(var(--hf-motion-2xl) + 100ms) var(--hf-ease-base);
 }
 
 .state-bloom .flower-svg {
@@ -173,12 +173,12 @@ function petalPath(): string {
 
 .stem-sway {
   transform-origin: 60px 70px;
-  animation: stem-sway 4s ease-in-out infinite;
+  animation: stem-sway 4s var(--hf-ease-in-out) infinite;
 }
 
 .petals-sway {
   transform-origin: 60px 60px;
-  animation: petals-sway 5s ease-in-out infinite;
+  animation: petals-sway 5s var(--hf-ease-in-out) infinite;
 }
 
 @keyframes stem-sway {
@@ -192,7 +192,7 @@ function petalPath(): string {
 }
 
 .glow-dot {
-  animation: dot-glow 2s ease-in-out infinite;
+  animation: dot-glow 2s var(--hf-ease-in-out) infinite;
 }
 
 @keyframes dot-glow {

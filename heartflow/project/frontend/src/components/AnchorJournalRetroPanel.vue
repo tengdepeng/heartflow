@@ -365,7 +365,7 @@ const searched = computed(() =>
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(255, 255, 255, 0.12);
   cursor: zoom-in;
-  transition: transform var(--hf-motion-md) ease;
+  transition: transform var(--hf-motion-md) var(--hf-ease-base);
 }
 .ajr-photo:hover {
   transform: scale(1.04);

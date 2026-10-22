@@ -416,7 +416,7 @@ function saveConfig() {
   background: rgba(255, 255, 255, 0.025);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
   text-align: center;
-  transition: border-color var(--hf-motion-lg) ease, background var(--hf-motion-lg) ease;
+  transition: border-color var(--hf-motion-lg) var(--hf-ease-base), background var(--hf-motion-lg) var(--hf-ease-base);
 }
 .cm-overview-card:hover {
   border-color: rgba(var(--accent-rgb), 0.25);
@@ -453,7 +453,7 @@ function saveConfig() {
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: all var(--hf-motion-md) ease;
+  transition: all var(--hf-motion-md) var(--hf-ease-base);
 }
 .cm-filter-btn:hover {
   background: rgba(255, 255, 255, 0.06);
@@ -482,7 +482,7 @@ function saveConfig() {
   background: rgba(255, 255, 255, 0.025);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   overflow: hidden;
-  transition: border-color var(--hf-motion-lg) ease, background var(--hf-motion-lg) ease;
+  transition: border-color var(--hf-motion-lg) var(--hf-ease-base), background var(--hf-motion-lg) var(--hf-ease-base);
 }
 .cm-card:hover {
   background: rgba(255, 255, 255, 0.04);
@@ -564,7 +564,7 @@ function saveConfig() {
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: all var(--hf-motion-md) ease;
+  transition: all var(--hf-motion-md) var(--hf-ease-base);
 }
 .cm-card-btn:hover {
   background: rgba(255, 255, 255, 0.06);
@@ -653,7 +653,7 @@ function saveConfig() {
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: all var(--hf-motion-md) ease;
+  transition: all var(--hf-motion-md) var(--hf-ease-base);
 }
 .cm-toggle-btn.active {
   border-color: var(--accent, #d4a574);
@@ -670,7 +670,7 @@ function saveConfig() {
   font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
-  transition: all var(--hf-motion-md) ease;
+  transition: all var(--hf-motion-md) var(--hf-ease-base);
 }
 .cm-modal-btn--primary {
   border: 1px solid var(--accent, #d4a574);
@@ -683,16 +683,16 @@ function saveConfig() {
 
 /* === Modal Transition === */
 .modal-enter-active, .modal-leave-active {
-  transition: opacity var(--hf-motion-lg) ease;
+  transition: opacity var(--hf-motion-lg) var(--hf-ease-base);
 }
 .modal-enter-from, .modal-leave-to {
   opacity: 0;
 }
 .modal-enter-active .cm-modal-card {
-  animation: modal-in 0.25s ease;
+  animation: modal-in 0.25s var(--hf-ease-base);
 }
 .modal-leave-active .cm-modal-card {
-  animation: modal-in 0.2s ease reverse;
+  animation: modal-in 0.2s var(--hf-ease-base) reverse;
 }
 @keyframes modal-in {
   from { transform: scale(0.96) translateY(8px); opacity: 0; }

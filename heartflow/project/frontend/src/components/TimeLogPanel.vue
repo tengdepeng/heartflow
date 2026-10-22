@@ -195,7 +195,7 @@ function onAddCat(): void {
   background: transparent;
   color: rgba(var(--accent-rgb), 0.55);
   cursor: pointer;
-  transition: background var(--hf-motion-sm) ease, color var(--hf-motion-sm) ease;
+  transition: background var(--hf-motion-sm) var(--hf-ease-base), color var(--hf-motion-sm) var(--hf-ease-base);
 }
 
 .tlp-ghost:hover,

@@ -178,7 +178,7 @@ onUnmounted(() => {
   border-radius: var(--hf-r-hair);
   opacity: 0.9;
   /* 位置由 JS 驱动；此处仅做淡出收尾 */
-  animation: celebFade 1.4s ease-out forwards;
+  animation: celebFade 1.4s var(--hf-ease-out) forwards;
   box-shadow: 0 0 6px currentColor;
   will-change: transform, top, left;
 }
@@ -195,18 +195,18 @@ onUnmounted(() => {
   top: 42%;
   border-radius: 50%;
   transform: translate(-50%, -50%);
-  animation: celebPulse 1.2s ease-out infinite;
+  animation: celebPulse 1.2s var(--hf-ease-out) infinite;
 }
 
 .celeb-center--ripple {
-  animation: celebRipple 1.6s ease-out infinite;
+  animation: celebRipple 1.6s var(--hf-ease-out) infinite;
   border: 2px solid currentColor;
   background: transparent !important;
   box-shadow: none;
 }
 
 .celeb-center--glow {
-  animation: celebGlowPulse 2s ease-in-out infinite;
+  animation: celebGlowPulse 2s var(--hf-ease-in-out) infinite;
 }
 
 @keyframes celebPulse {
@@ -227,7 +227,7 @@ onUnmounted(() => {
 .celeb-milestone-glow {
   position: absolute;
   inset: 0;
-  animation: celebGlowIn 0.6s ease-out;
+  animation: celebGlowIn 0.6s var(--hf-ease-out);
 }
 
 @keyframes celebGlowIn {
@@ -245,7 +245,7 @@ onUnmounted(() => {
   letter-spacing: 4px;
   font-family: var(--font-heading-zh, 'Noto Serif SC', 'Noto Sans SC', 'Source Han Serif SC', serif);
   text-shadow: 0 0 20px currentColor, 0 2px 6px rgba(0, 0, 0, 0.4);
-  animation: celebBanner 2.4s ease-out forwards;
+  animation: celebBanner 2.4s var(--hf-ease-out) forwards;
 }
 
 @keyframes celebBanner {

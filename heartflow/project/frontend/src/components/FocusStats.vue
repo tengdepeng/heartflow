@@ -123,7 +123,7 @@ const progressPercent = computed(() => Math.round(Math.max(0, Math.min(1, props.
   height: 100%;
   background: linear-gradient(90deg, rgba(134, 198, 255, 0.72), rgba(194, 185, 255, 0.92));
   border-radius: var(--hf-r-pill);
-  transition: width var(--hf-motion-xl) ease;
+  transition: width var(--hf-motion-xl) var(--hf-ease-base);
   box-shadow: 0 0 10px rgba(194, 185, 255, 0.35);
 }
 </style>

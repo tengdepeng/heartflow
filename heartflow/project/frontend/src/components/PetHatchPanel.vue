@@ -226,21 +226,21 @@ onUnmounted(() => {
   border: 1px solid rgba(255, 255, 255, 0.16);
   display: grid;
   place-items: center;
-  transition: transform var(--hf-motion-xl) ease, box-shadow var(--hf-motion-xl) ease;
+  transition: transform var(--hf-motion-xl) var(--hf-ease-base), box-shadow var(--hf-motion-xl) var(--hf-ease-base);
 }
 .ph-egg-emoji {
   font-size: var(--hf-icon-lg);
   filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.35));
 }
 .ph-egg--incubating {
-  animation: ph-wiggle 2.4s ease-in-out infinite;
+  animation: ph-wiggle 2.4s var(--hf-ease-in-out) infinite;
 }
 .ph-egg--warm {
   transform: scale(1.09);
   box-shadow: 0 0 20px color-mix(in srgb, var(--ph-hue, #e8823c) 55%, transparent);
 }
 .ph-egg--hatched {
-  animation: ph-hatch-pop 0.55s ease-out;
+  animation: ph-hatch-pop 0.55s var(--hf-ease-out);
   box-shadow: 0 0 26px color-mix(in srgb, var(--ph-hue, #e8823c) 45%, transparent);
 }
 @keyframes ph-wiggle {
@@ -280,7 +280,7 @@ onUnmounted(() => {
   height: 100%;
   border-radius: var(--hf-r-hair);
   background: linear-gradient(90deg, #c9a227, #e8c766);
-  transition: width var(--hf-motion-2xl) ease;
+  transition: width var(--hf-motion-2xl) var(--hf-ease-base);
 }
 .ph-progress {
   display: flex;
@@ -309,7 +309,7 @@ onUnmounted(() => {
   border: 1px solid rgba(180, 160, 130, 0.18);
   background: rgba(255, 255, 255, 0.03);
   cursor: pointer;
-  transition: border-color var(--hf-motion-md) ease, background var(--hf-motion-md) ease, transform var(--hf-motion-md) ease;
+  transition: border-color var(--hf-motion-md) var(--hf-ease-base), background var(--hf-motion-md) var(--hf-ease-base), transform var(--hf-motion-md) var(--hf-ease-base);
 }
 .ph-egg-btn:hover {
   transform: translateY(-1px);
@@ -339,7 +339,7 @@ onUnmounted(() => {
   color: rgba(240, 233, 224, 0.86);
   font-size: var(--hf-f-xs);
   cursor: pointer;
-  transition: background var(--hf-motion-md) ease, transform var(--hf-motion-sm) ease, opacity var(--hf-motion-md) ease;
+  transition: background var(--hf-motion-md) var(--hf-ease-base), transform var(--hf-motion-sm) var(--hf-ease-base), opacity var(--hf-motion-md) var(--hf-ease-base);
 }
 .ph-act:hover:not(:disabled) {
   background: rgba(255, 255, 255, 0.09);

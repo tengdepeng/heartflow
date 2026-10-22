@@ -481,7 +481,7 @@ function fmt(iso: string): string {
   height: 100%;
   border-radius: var(--hf-r-hair);
   background: var(--accent);
-  transition: width var(--hf-motion-2xl) ease;
+  transition: width var(--hf-motion-2xl) var(--hf-ease-base);
 }
 .hgp-goal-foot {
   display: flex;

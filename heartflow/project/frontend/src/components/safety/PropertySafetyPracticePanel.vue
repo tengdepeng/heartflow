@@ -502,7 +502,7 @@ function formatTime(ts: number): string {
   font-size: var(--hf-f-sm);
   font-weight: var(--hf-fw-bold);
   color: #c46a5a;
-  animation: psp-ring 1.1s ease-in-out infinite;
+  animation: psp-ring 1.1s var(--hf-ease-in-out) infinite;
 }
 
 .psp-call-from {

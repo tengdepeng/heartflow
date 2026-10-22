@@ -302,6 +302,21 @@
      此别名与 style.ts deriveVars / Bag·Rest 局部定义一并留档，不再有消费者。 */
   --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 
+  /* 动效缓动刻度（--hf-ease-*，静态 CSS 层，不进 schema/面板：缓动为固定设计决策）——
+     keyword 与 cubic-bezier 精确守恒：替换后计算值与浏览器关键字规范值逐字一致。
+     消费端只引用 --hf-ease-*，禁止写裸 ease / cubic-bezier（除下方罕见艺术曲线保留字面量）。 */
+  --hf-ease-linear: linear;
+  --hf-ease-base: cubic-bezier(0.25, 0.1, 0.25, 1);    /* = ease 关键字 */
+  --hf-ease-in: cubic-bezier(0.42, 0, 1, 1);           /* = ease-in */
+  --hf-ease-out: cubic-bezier(0, 0, 0.58, 1);          /* = ease-out */
+  --hf-ease-in-out: cubic-bezier(0.42, 0, 0.58, 1);    /* = ease-in-out */
+  --hf-ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);    /* 丝滑减速（高频 80 处） */
+  --hf-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1); /* 回弹 overshoot */
+  --hf-ease-soft: cubic-bezier(0.4, 0, 0.2, 1);        /* Material standard */
+  --hf-ease-expo: cubic-bezier(0.16, 1, 0.3, 1);       /* easeOutExpo */
+  --hf-ease-sine: cubic-bezier(0.45, 0, 0.55, 1);      /* easeInOutSine */
+  --hf-ease-out-soft: cubic-bezier(0.25, 1, 0.5, 1);
+
   /* 字体 — 中英文混合排版 */
   --font-heading-en: 'Poppins', 'Arial', sans-serif;
   --font-body-en: 'Lora', 'Georgia', serif;

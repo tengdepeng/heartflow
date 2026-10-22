@@ -882,7 +882,7 @@ onMounted(() => {
 .strength-ring {
   width: 52px; height: 52px; border-radius: 50%;
   display: flex; align-items: center; justify-content: center;
-  transition: background var(--hf-motion-2xl) ease;
+  transition: background var(--hf-motion-2xl) var(--hf-ease-base);
 }
 .strength-hole {
   width: 40px; height: 40px; border-radius: 50%;
@@ -953,7 +953,7 @@ onMounted(() => {
 .ch-difficulty.extreme { background: rgba(160, 124, 140, 0.2); color: #a07c8c; }
 .ch-progress { margin-bottom: 0.5rem; }
 .progress-bar { height: 6px; background: rgba(100, 116, 139, 0.2); border-radius: var(--hf-r-hair); overflow: hidden; margin-bottom: 0.35rem; }
-.progress-fill { height: 100%; background: var(--accent, #d4a574); border-radius: var(--hf-r-hair); transition: width calc(var(--hf-motion-2xl) + 100ms) ease; }
+.progress-fill { height: 100%; background: var(--accent, #d4a574); border-radius: var(--hf-r-hair); transition: width calc(var(--hf-motion-2xl) + 100ms) var(--hf-ease-base); }
 .progress-text { font-size: 0.8rem; color: var(--text-muted, rgba(232, 224, 216, 0.44)); }
 .ch-reward { display: flex; align-items: center; gap: 0.4rem; font-size: 0.8rem; color: var(--accent, #d4a574); }
 
@@ -983,7 +983,7 @@ onMounted(() => {
 .badge-glow {
   position: absolute; inset: -4px; border-radius: 50%;
   background: radial-gradient(circle, rgba(245, 158, 11, 0.3), transparent);
-  animation: badgeGlow 2s ease-in-out infinite;
+  animation: badgeGlow 2s var(--hf-ease-in-out) infinite;
 }
 @keyframes badgeGlow {
   0%, 100% { opacity: 0.5; transform: scale(1); }
@@ -1010,7 +1010,7 @@ onMounted(() => {
 .ring-fill {
   fill: none; stroke: var(--accent, #d4a574); stroke-width: 8;
   stroke-dasharray: 327; stroke-dashoffset: 100; stroke-linecap: round;
-  transition: stroke-dashoffset 1s ease;
+  transition: stroke-dashoffset 1s var(--hf-ease-base);
 }
 .score-value { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 1.5rem; font-weight: var(--hf-fw-bold); color: var(--text-primary, #e8e0d8); }
 .health-label { display: block; font-size: 0.85rem; color: var(--accent, #d4a574); margin-top: 0.4rem; }
@@ -1037,7 +1037,7 @@ onMounted(() => {
 .dist-row { display: flex; align-items: center; gap: 0.5rem; }
 .dist-label { width: 40px; font-size: 0.75rem; color: var(--text-muted, rgba(232, 224, 216, 0.44)); text-align: right; }
 .dist-bar-bg { flex: 1; height: 8px; background: rgba(100, 116, 139, 0.2); border-radius: var(--hf-r-xs); overflow: hidden; }
-.dist-bar-fill { height: 100%; border-radius: var(--hf-r-xs); transition: width calc(var(--hf-motion-2xl) + 100ms) ease; }
+.dist-bar-fill { height: 100%; border-radius: var(--hf-r-xs); transition: width calc(var(--hf-motion-2xl) + 100ms) var(--hf-ease-base); }
 .dist-count { width: 20px; font-size: 0.75rem; color: var(--text-muted, rgba(232, 224, 216, 0.44)); text-align: left; }
 
 /* 完成率 */
@@ -1138,7 +1138,7 @@ onMounted(() => {
 .pc-bar-row { display: grid; grid-template-columns: 52px 1fr 28px; align-items: center; gap: 0.5rem; }
 .pc-bar-label { font-size: 0.72rem; color: var(--text-muted, rgba(232, 224, 216, 0.7)); text-align: right; }
 .pc-bar-track { height: 8px; border-radius: var(--hf-r-pill); background: rgba(255, 255, 255, 0.06); overflow: hidden; }
-.pc-bar-fill { display: block; height: 100%; border-radius: var(--hf-r-pill); background: var(--accent, #d4a574); transition: width var(--hf-motion-2xl) ease; }
+.pc-bar-fill { display: block; height: 100%; border-radius: var(--hf-r-pill); background: var(--accent, #d4a574); transition: width var(--hf-motion-2xl) var(--hf-ease-base); }
 .pc-bar-count { font-size: 0.72rem; color: var(--text-primary, #e8e0d8); text-align: right; font-variant-numeric: tabular-nums; }
 .perception-empty { font-size: 0.8rem; color: var(--text-muted, rgba(232, 224, 216, 0.5)); text-align: center; padding: 1.5rem 0; }
 

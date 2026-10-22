@@ -270,7 +270,7 @@ function buildInsights(plans: SpecialPlan[], now: number): string[] {
   height: 100%;
   border-radius: var(--hf-r-pill);
   background: linear-gradient(90deg, #c49560, #e8c060);
-  transition: width var(--hf-motion-2xl) ease;
+  transition: width var(--hf-motion-2xl) var(--hf-ease-base);
 }
 
 .spp-progress-meta {

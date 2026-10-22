@@ -195,7 +195,7 @@ onMounted(() => {
   height: 6px;
   border-radius: 50%;
   background: var(--accent, #c8b48c);
-  animation: lp-pulse 2s ease-in-out infinite;
+  animation: lp-pulse 2s var(--hf-ease-in-out) infinite;
 }
 @keyframes lp-pulse {
   0%, 100% { opacity: 1; transform: scale(1); }
@@ -291,7 +291,7 @@ onMounted(() => {
   height: 6px;
   border-radius: 50%;
   background: var(--accent, #c8b48c);
-  animation: lp-pulse 2s ease-in-out infinite;
+  animation: lp-pulse 2s var(--hf-ease-in-out) infinite;
 }
 
 .lp-card-period {

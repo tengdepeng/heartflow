@@ -71,9 +71,9 @@ const iconMap: Record<string, string> = {
   color: var(--text-primary);
   /* 具名属性过渡，替代 all（all 会把 backdrop-filter 也拖进动画，代价高） */
   transition:
-    transform calc(calc(var(--hf-motion-md) - 20ms) / var(--hf-animate-speed, 1)) ease,
-    border-color calc(calc(var(--hf-motion-md) - 20ms) / var(--hf-animate-speed, 1)) ease,
-    background-color calc(calc(var(--hf-motion-md) - 20ms) / var(--hf-animate-speed, 1)) ease;
+    transform calc(calc(var(--hf-motion-md) - 20ms) / var(--hf-animate-speed, 1)) var(--hf-ease-base),
+    border-color calc(calc(var(--hf-motion-md) - 20ms) / var(--hf-animate-speed, 1)) var(--hf-ease-base),
+    background-color calc(calc(var(--hf-motion-md) - 20ms) / var(--hf-animate-speed, 1)) var(--hf-ease-base);
 }
 @media (hover: hover) {
   .toast-item:hover {
@@ -131,8 +131,8 @@ const iconMap: Record<string, string> = {
   justify-content: center;
   flex-shrink: 0;
   transition:
-    background-color calc(calc(var(--hf-motion-md) - 20ms) / var(--hf-animate-speed, 1)) ease,
-    color calc(calc(var(--hf-motion-md) - 20ms) / var(--hf-animate-speed, 1)) ease;
+    background-color calc(calc(var(--hf-motion-md) - 20ms) / var(--hf-animate-speed, 1)) var(--hf-ease-base),
+    color calc(calc(var(--hf-motion-md) - 20ms) / var(--hf-animate-speed, 1)) var(--hf-ease-base);
 
   min-height: 24px;
   min-width: 24px;
@@ -156,11 +156,11 @@ const iconMap: Record<string, string> = {
 }
 
 .toast-enter-active {
-  animation: toast-in calc(0.3s / var(--hf-animate-speed, 1)) ease-out;
+  animation: toast-in calc(0.3s / var(--hf-animate-speed, 1)) var(--hf-ease-out);
 }
 /* 图标回弹弹入（过冲缓动），与整条滑入错峰，更有「到达」感 */
 .toast-enter-active .toast-icon {
-  animation: toast-icon-pop calc(0.42s / var(--hf-animate-speed, 1)) cubic-bezier(0.34, 1.56, 0.64, 1) 0.04s;
+  animation: toast-icon-pop calc(0.42s / var(--hf-animate-speed, 1)) var(--hf-ease-spring) 0.04s;
 }
 @keyframes toast-icon-pop {
   from { transform: scale(0.3) rotate(-14deg); opacity: 0; }
@@ -168,7 +168,7 @@ const iconMap: Record<string, string> = {
 }
 
 .toast-leave-active {
-  animation: toast-out calc(0.25s / var(--hf-animate-speed, 1)) ease-in forwards;
+  animation: toast-out calc(0.25s / var(--hf-animate-speed, 1)) var(--hf-ease-in) forwards;
 }
 
 @keyframes toast-in {

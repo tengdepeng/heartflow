@@ -284,7 +284,7 @@ async function onFile(e: Event): Promise<void> {
 .cs-btn {
   padding: var(--hf-s-sm) var(--hf-s-lg); border-radius: var(--hf-r-sm); font-size: var(--hf-f-sm); cursor: pointer;
   background: rgba(255, 255, 255, 0.05); color: var(--text-primary, #e8e0d8);
-  border: 1px solid rgba(255, 255, 255, 0.1); transition: border-color var(--hf-motion-md) ease, background var(--hf-motion-md) ease;
+  border: 1px solid rgba(255, 255, 255, 0.1); transition: border-color var(--hf-motion-md) var(--hf-ease-base), background var(--hf-motion-md) var(--hf-ease-base);
   white-space: nowrap;
 }
 .cs-btn:hover:not(:disabled) { border-color: rgba(212, 165, 116, 0.35); }
@@ -315,6 +315,6 @@ async function onFile(e: Event): Promise<void> {
 .cs-notice--warn { color: #e0a06a; }
 .cs-notice--err { color: #e08a7a; }
 
-.cs-fade-enter-active, .cs-fade-leave-active { transition: opacity var(--hf-motion-md) ease; }
+.cs-fade-enter-active, .cs-fade-leave-active { transition: opacity var(--hf-motion-md) var(--hf-ease-base); }
 .cs-fade-enter-from, .cs-fade-leave-to { opacity: 0; }
 </style>

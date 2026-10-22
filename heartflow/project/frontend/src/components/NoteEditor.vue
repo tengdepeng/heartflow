@@ -850,8 +850,8 @@ function chipStyle(tag: string) {
 }
 
 /* 动画 */
-.modal-enter-active { transition: all var(--hf-motion-lg) ease-out; }
-.modal-leave-active { transition: all var(--hf-motion-md) ease-in; }
+.modal-enter-active { transition: all var(--hf-motion-lg) var(--hf-ease-out); }
+.modal-leave-active { transition: all var(--hf-motion-md) var(--hf-ease-in); }
 .modal-enter-from { opacity: 0; }
 .modal-enter-from .editor-card { transform: scale(0.95) translateY(16px); }
 .modal-leave-to { opacity: 0; }

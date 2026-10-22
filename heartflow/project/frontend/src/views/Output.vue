@@ -554,7 +554,7 @@ function truncateContent(text: string, maxLen: number): string {
 .stat-fill {
   height: 100%;
   border-radius: var(--hf-r-hair);
-  transition: width var(--hf-motion-2xl) ease;
+  transition: width var(--hf-motion-2xl) var(--hf-ease-base);
 }
 
 .fill-note { background: #6b9fc4; }

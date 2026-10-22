@@ -114,15 +114,15 @@ function particleStyle(_i: number) {
   pointer-events: none;
   z-index: var(--hf-z-base);
   overflow: hidden;
-  transition: background calc(var(--hf-motion-3xl) + 200ms) ease;
+  transition: background calc(var(--hf-motion-3xl) + 200ms) var(--hf-ease-base);
 }
 
 /* ---- 基础光晕 ---- */
 .atmosphere-base {
   position: absolute;
   inset: 0;
-  transition: all calc(var(--hf-motion-3xl) + 200ms) ease;
-  animation: atmos-pulse 8s ease-in-out infinite;
+  transition: all calc(var(--hf-motion-3xl) + 200ms) var(--hf-ease-base);
+  animation: atmos-pulse 8s var(--hf-ease-in-out) infinite;
 }
 
 @keyframes atmos-pulse {
@@ -135,7 +135,7 @@ function particleStyle(_i: number) {
   position: absolute;
   inset: 0;
   opacity: 0.03;
-  transition: opacity calc(var(--hf-motion-3xl) + 200ms) ease;
+  transition: opacity calc(var(--hf-motion-3xl) + 200ms) var(--hf-ease-base);
 }
 
 /* 墙面纹理 */
@@ -215,7 +215,7 @@ function particleStyle(_i: number) {
       transparent 100%
     );
   background-size: 200% 200%;
-  animation: glass-shimmer 10s ease-in-out infinite;
+  animation: glass-shimmer 10s var(--hf-ease-in-out) infinite;
 }
 
 @keyframes glass-shimmer {
@@ -264,7 +264,7 @@ function particleStyle(_i: number) {
       rgba(255, 255, 255, 0.015) 100%
     );
   background-size: 60px 100%;
-  animation: metal-sweep 6s linear infinite;
+  animation: metal-sweep 6s var(--hf-ease-linear) infinite;
 }
 
 @keyframes metal-sweep {
@@ -285,7 +285,7 @@ function particleStyle(_i: number) {
   position: absolute;
   inset: 0;
   opacity: 0.02;
-  transition: opacity calc(var(--hf-motion-3xl) + 200ms) ease;
+  transition: opacity calc(var(--hf-motion-3xl) + 200ms) var(--hf-ease-base);
 }
 
 /* 各房间壁纸图案 */
@@ -327,10 +327,10 @@ function particleStyle(_i: number) {
   opacity: 0;
   filter: blur(0.5px);
 }
-.particle--float { animation-name: particle-float; animation-timing-function: ease-in-out; animation-iteration-count: infinite; }
-.particle--fall { animation-name: particle-fall; animation-timing-function: ease-in-out; animation-iteration-count: infinite; }
-.particle--twinkle { animation-name: particle-twinkle; animation-timing-function: ease-in-out; animation-iteration-count: infinite; }
-.particle--drift { animation-name: particle-drift; animation-timing-function: ease-in-out; animation-iteration-count: infinite; }
+.particle--float { animation-name: particle-float; animation-timing-function: var(--hf-ease-in-out); animation-iteration-count: infinite; }
+.particle--fall { animation-name: particle-fall; animation-timing-function: var(--hf-ease-in-out); animation-iteration-count: infinite; }
+.particle--twinkle { animation-name: particle-twinkle; animation-timing-function: var(--hf-ease-in-out); animation-iteration-count: infinite; }
+.particle--drift { animation-name: particle-drift; animation-timing-function: var(--hf-ease-in-out); animation-iteration-count: infinite; }
 
 @keyframes particle-float {
   0%, 100% {

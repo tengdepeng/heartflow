@@ -285,7 +285,7 @@ function handleReset(): void {
   min-height: 2px;
   border-radius: var(--hf-r-xs) var(--hf-r-xs) 0 0;
   background: linear-gradient(180deg, #e8c060, #c46a5a);
-  transition: height var(--hf-motion-2xl) ease;
+  transition: height var(--hf-motion-2xl) var(--hf-ease-base);
 }
 
 .ratp-bar-fill--zero {
@@ -368,7 +368,7 @@ function handleReset(): void {
   height: 100%;
   border-radius: var(--hf-r-pill);
   background: linear-gradient(90deg, #c46a5a, #e8c060);
-  transition: width var(--hf-motion-2xl) ease;
+  transition: width var(--hf-motion-2xl) var(--hf-ease-base);
 }
 
 .ratp-ach-label {
@@ -388,7 +388,7 @@ function handleReset(): void {
   font-family: inherit;
   letter-spacing: 0.5px;
   cursor: pointer;
-  transition: all var(--hf-motion-lg) ease;
+  transition: all var(--hf-motion-lg) var(--hf-ease-base);
 }
 
 .ratp-reset:hover {

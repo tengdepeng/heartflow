@@ -132,12 +132,12 @@ const ringDashOffset = computed(() =>
   height: 100%;
   border-radius: var(--hf-r-pill);
   /* 线性进度用 flex 填充（非 transform）避免含其子元素；宽度过渡挂全局调速 */
-  transition: width calc(var(--hf-motion-2xl) / var(--hf-animate-speed, 1)) cubic-bezier(0.22, 1, 0.36, 1);
+  transition: width calc(var(--hf-motion-2xl) / var(--hf-animate-speed, 1)) var(--hf-ease-smooth);
   will-change: width;
 }
 /* indeterminate：左右平移动画 */
 .hf-progress__fill.is-indeterminate {
-  animation: hf-progress-stripe calc(1.6s / var(--hf-animate-speed, 1)) ease-in-out infinite;
+  animation: hf-progress-stripe calc(1.6s / var(--hf-animate-speed, 1)) var(--hf-ease-in-out) infinite;
 }
 @keyframes hf-progress-stripe {
   0% { transform: translateX(-100%); }
@@ -169,11 +169,11 @@ const ringDashOffset = computed(() =>
 .hf-ring__fill {
   fill: none;
   /* dashoffset 过渡驱动环形进度；indeterminate 时取消过渡用动画 */
-  transition: stroke-dashoffset calc(var(--hf-motion-2xl) / var(--hf-animate-speed, 1)) cubic-bezier(0.22, 1, 0.36, 1);
+  transition: stroke-dashoffset calc(var(--hf-motion-2xl) / var(--hf-animate-speed, 1)) var(--hf-ease-smooth);
   will-change: stroke-dashoffset;
 }
 .hf-ring__fill.is-indeterminate {
-  animation: hf-ring-spin calc(1.4s / var(--hf-animate-speed, 1)) linear infinite;
+  animation: hf-ring-spin calc(1.4s / var(--hf-animate-speed, 1)) var(--hf-ease-linear) infinite;
   transition: none;
 }
 @keyframes hf-ring-spin {

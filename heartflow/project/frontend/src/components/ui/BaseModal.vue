@@ -109,9 +109,9 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKey))
   cursor: pointer;
   border-radius: var(--radius-md, 10px);
   transition:
-    background-color calc(calc(var(--hf-motion-md) - 20ms) / var(--hf-animate-speed, 1)) ease,
-    color calc(calc(var(--hf-motion-md) - 20ms) / var(--hf-animate-speed, 1)) ease,
-    transform calc(calc(var(--hf-motion-md) - 20ms) / var(--hf-animate-speed, 1)) ease;
+    background-color calc(calc(var(--hf-motion-md) - 20ms) / var(--hf-animate-speed, 1)) var(--hf-ease-base),
+    color calc(calc(var(--hf-motion-md) - 20ms) / var(--hf-animate-speed, 1)) var(--hf-ease-base),
+    transform calc(calc(var(--hf-motion-md) - 20ms) / var(--hf-animate-speed, 1)) var(--hf-ease-base);
 }
 @media (hover: hover) {
   .hf-modal__close:hover {
@@ -144,17 +144,17 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKey))
    内层面板用 modal-pop 弹入，终态 transform:none（不为后代创建 containing block） */
 .hf-modal-enter-active,
 .hf-modal-leave-active {
-  transition: opacity calc(calc(var(--hf-motion-lg) + 10ms) / var(--hf-animate-speed, 1)) ease;
+  transition: opacity calc(calc(var(--hf-motion-lg) + 10ms) / var(--hf-animate-speed, 1)) var(--hf-ease-base);
 }
 .hf-modal-enter-from,
 .hf-modal-leave-to {
   opacity: 0;
 }
 .hf-modal-enter-active .hf-modal {
-  animation: modal-pop calc(0.34s / var(--hf-animate-speed, 1)) cubic-bezier(0.22, 1, 0.36, 1);
+  animation: modal-pop calc(0.34s / var(--hf-animate-speed, 1)) var(--hf-ease-smooth);
 }
 .hf-modal-leave-active .hf-modal {
-  animation: modal-pop calc(0.2s / var(--hf-animate-speed, 1)) cubic-bezier(0.22, 1, 0.36, 1) reverse;
+  animation: modal-pop calc(0.2s / var(--hf-animate-speed, 1)) var(--hf-ease-smooth) reverse;
 }
 @keyframes modal-pop {
   from { opacity: 0; transform: translateY(12px) scale(0.96); }
@@ -163,7 +163,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKey))
 /* 减少动态：仅淡入淡出，取消缩放 */
 @media (prefers-reduced-motion: reduce) {
   .hf-modal-enter-active,
-  .hf-modal-leave-active { transition: opacity var(--hf-motion-md) ease; }
+  .hf-modal-leave-active { transition: opacity var(--hf-motion-md) var(--hf-ease-base); }
   .hf-modal-enter-active .hf-modal,
   .hf-modal-leave-active .hf-modal { animation: none; }
 }

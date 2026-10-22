@@ -851,7 +851,7 @@ onUnmounted(() => {
   font-family: inherit;
   cursor: pointer;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32), 0 0 16px rgba(170, 196, 230, 0.18);
-  transition: all var(--hf-motion-md) ease;
+  transition: all var(--hf-motion-md) var(--hf-ease-base);
 }
 .ms-restore-pill:hover {
   background: rgba(20, 24, 34, 0.92);
@@ -862,7 +862,7 @@ onUnmounted(() => {
 .ms-pill-dot { fill: currentColor; stroke: none; }
 
 /* 恢复药丸过渡 */
-.ms-pill-enter-active, .ms-pill-leave-active { transition: opacity var(--hf-motion-lg) ease, transform var(--hf-motion-lg) ease; }
+.ms-pill-enter-active, .ms-pill-leave-active { transition: opacity var(--hf-motion-lg) var(--hf-ease-base), transform var(--hf-motion-lg) var(--hf-ease-base); }
 .ms-pill-enter-from, .ms-pill-leave-to { opacity: 0; transform: translateY(8px) scale(0.92); }
 
 /* ========== 气泡 ========== */
@@ -953,7 +953,7 @@ onUnmounted(() => {
   height: 100%;
   border-radius: var(--hf-r-hair);
   background: linear-gradient(90deg, rgba(var(--accent-rgb), 0.4), rgba(var(--accent-rgb), 0.7));
-  transition: width calc(var(--hf-motion-2xl) + 100ms) ease;
+  transition: width calc(var(--hf-motion-2xl) + 100ms) var(--hf-ease-base);
 }
 
 .ms-progress-text {
@@ -986,7 +986,7 @@ onUnmounted(() => {
   min-height: 6px;
   border-radius: var(--hf-r-hair) var(--hf-r-hair) 0 0;
   background: linear-gradient(180deg, rgba(var(--accent-rgb), 0.85), rgba(var(--accent-rgb), 0.25));
-  transition: height var(--hf-motion-2xl) ease;
+  transition: height var(--hf-motion-2xl) var(--hf-ease-base);
   display: flex;
   align-items: flex-start;
   justify-content: center;
@@ -1014,14 +1014,14 @@ onUnmounted(() => {
 }
 
 /* ========== 动画 ========== */
-.bubble-enter-active { transition: opacity var(--hf-motion-2xl) ease-out, transform var(--hf-motion-2xl) ease-out; }
-.bubble-leave-active { transition: opacity var(--hf-motion-3xl) ease-in, transform var(--hf-motion-3xl) ease-in; }
+.bubble-enter-active { transition: opacity var(--hf-motion-2xl) var(--hf-ease-out), transform var(--hf-motion-2xl) var(--hf-ease-out); }
+.bubble-leave-active { transition: opacity var(--hf-motion-3xl) var(--hf-ease-in), transform var(--hf-motion-3xl) var(--hf-ease-in); }
 .bubble-enter-from { opacity: 0; transform: translateY(8px); }
 .bubble-leave-to { opacity: 0; transform: translateY(-4px); }
 
 /* 仅过渡合成层属性，避免 animate backdrop-filter/box-shadow 触发主线程卡顿 */
-.tooltip-enter-active { transition: opacity var(--hf-motion-xl) ease-out, transform var(--hf-motion-xl) ease-out; }
-.tooltip-leave-active { transition: opacity var(--hf-motion-lg) ease-in, transform var(--hf-motion-lg) ease-in; }
+.tooltip-enter-active { transition: opacity var(--hf-motion-xl) var(--hf-ease-out), transform var(--hf-motion-xl) var(--hf-ease-out); }
+.tooltip-leave-active { transition: opacity var(--hf-motion-lg) var(--hf-ease-in), transform var(--hf-motion-lg) var(--hf-ease-in); }
 .tooltip-enter-from { opacity: 0; transform: translateY(6px) scale(0.96); }
 .tooltip-leave-to { opacity: 0; transform: translateY(-2px) scale(0.96); }
 
@@ -1128,7 +1128,7 @@ onUnmounted(() => {
     0 0 38px 10px rgba(212, 165, 116, 0.16),
     inset 0 0 14px rgba(212, 165, 116, 0.22);
   opacity: 0.9;
-  animation: ms-flash-out 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: ms-flash-out 0.6s var(--hf-ease-smooth) forwards;
   pointer-events: none;
 }
 @keyframes ms-flash-out {
@@ -1171,7 +1171,7 @@ onUnmounted(() => {
 .ms-meteor.fired {
   opacity: 0;
   transform: translate(0px, 0px) scale(0.2);
-  transition: transform calc(var(--hf-motion-3xl) - 50ms) cubic-bezier(0.45, 0, 0.55, 1), opacity calc(var(--hf-motion-2xl) + 100ms) ease 0.08s;
+  transition: transform calc(var(--hf-motion-3xl) - 50ms) var(--hf-ease-sine), opacity calc(var(--hf-motion-2xl) + 100ms) var(--hf-ease-base) 0.08s;
 }
 .ms-comet {
   position: absolute;
@@ -1186,7 +1186,7 @@ onUnmounted(() => {
 @keyframes ms-bob {
   0% {
     transform: translate(0, 0) rotate(0deg);
-    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); /* 上升：减速至顶点 */
+    animation-timing-function: var(--hf-ease-smooth); /* 上升：减速至顶点 */
   }
   50% {
     transform: translate(var(--bobx, 3px), calc(-1 * var(--boby, 14px))) rotate(var(--bobrot, 3deg));
@@ -1202,12 +1202,12 @@ onUnmounted(() => {
   top: -100px;
   overflow: visible;
   filter: drop-shadow(0 0 12px rgba(212, 165, 116, 0.85));
-  transition: transform calc(var(--hf-motion-2xl) + 100ms) ease;
+  transition: transform calc(var(--hf-motion-2xl) + 100ms) var(--hf-ease-base);
   transform-origin: 100px 100px;
   pointer-events: none;
 }
 .ms-meteor.fired .ms-tails { transform: scale(1.18); }
-.ms-sp { animation: ms-spk 3s ease-in-out infinite; }
+.ms-sp { animation: ms-spk 3s var(--hf-ease-in-out) infinite; }
 @keyframes ms-spk {
   0%, 100% { opacity: 0.15; }
   50% { opacity: 0.95; }
@@ -1221,7 +1221,7 @@ onUnmounted(() => {
   border-radius: 50%;
   background: radial-gradient(circle at 38% 34%, #fffdf8 0%, #f6e6cf 44%, #d4a574 100%);
   box-shadow: 0 0 11px rgba(255, 255, 255, 0.95), 0 0 26px rgba(212, 165, 116, 0.82), 0 0 50px rgba(180, 130, 80, 0.48);
-  animation: ms-head-pulse 3.2s ease-in-out infinite;
+  animation: ms-head-pulse 3.2s var(--hf-ease-in-out) infinite;
   transition: transform var(--hf-motion-lg), box-shadow var(--hf-motion-lg);
 }
 .ms-head::after {
@@ -1232,7 +1232,7 @@ onUnmounted(() => {
   background: radial-gradient(circle, rgba(212, 165, 116, 0.35), transparent 70%);
   opacity: 0;
   transform: scale(1);
-  transition: opacity var(--hf-motion-xl) ease, transform var(--hf-motion-xl) ease;
+  transition: opacity var(--hf-motion-xl) var(--hf-ease-base), transform var(--hf-motion-xl) var(--hf-ease-base);
   pointer-events: none;
 }
 .ms-meteor:hover .ms-head::after {
@@ -1263,7 +1263,7 @@ onUnmounted(() => {
   backdrop-filter: blur(8px) saturate(1.5) brightness(1.06);
   -webkit-backdrop-filter: blur(8px) saturate(1.5) brightness(1.06);
   box-shadow: 0 4px 18px rgba(0, 0, 0, 0.4), 0 0 14px rgba(212, 165, 116, 0.16), inset 0 1px 0 rgba(255, 255, 255, calc(var(--glass-clear-a-sheen) * 0.6));
-  transition: color var(--hf-motion-lg) ease, border-color var(--hf-motion-lg) ease, box-shadow var(--hf-motion-lg) ease;
+  transition: color var(--hf-motion-lg) var(--hf-ease-base), border-color var(--hf-motion-lg) var(--hf-ease-base), box-shadow var(--hf-motion-lg) var(--hf-ease-base);
 }
 .ms-mlabel::before {
   content: "";

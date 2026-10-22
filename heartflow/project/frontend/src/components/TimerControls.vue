@@ -283,7 +283,7 @@ const showFinish = computed(() =>
   overflow: hidden;
   transform: translateY(10px);
   pointer-events: none;
-  transition: opacity calc(var(--hf-motion-2xl) + 50ms) ease, transform calc(var(--hf-motion-2xl) + 50ms) ease, max-height calc(var(--hf-motion-2xl) + 50ms) ease;
+  transition: opacity calc(var(--hf-motion-2xl) + 50ms) var(--hf-ease-base), transform calc(var(--hf-motion-2xl) + 50ms) var(--hf-ease-base), max-height calc(var(--hf-motion-2xl) + 50ms) var(--hf-ease-base);
 }
 .timer-controls.reveal .timer-panel {
   opacity: 1;
@@ -310,8 +310,8 @@ const showFinish = computed(() =>
   overflow: hidden;
   transform: translateY(-6px);
   pointer-events: none;
-  transition: opacity calc(var(--hf-motion-xl) + 50ms) ease, transform calc(var(--hf-motion-xl) + 50ms) ease, max-height calc(var(--hf-motion-xl) + 50ms) ease,
-    margin-bottom calc(var(--hf-motion-xl) + 50ms) ease, padding calc(var(--hf-motion-xl) + 50ms) ease, border-color calc(var(--hf-motion-xl) + 50ms) ease;
+  transition: opacity calc(var(--hf-motion-xl) + 50ms) var(--hf-ease-base), transform calc(var(--hf-motion-xl) + 50ms) var(--hf-ease-base), max-height calc(var(--hf-motion-xl) + 50ms) var(--hf-ease-base),
+    margin-bottom calc(var(--hf-motion-xl) + 50ms) var(--hf-ease-base), padding calc(var(--hf-motion-xl) + 50ms) var(--hf-ease-base), border-color calc(var(--hf-motion-xl) + 50ms) var(--hf-ease-base);
 }
 /* 与 .timer-panel 同源：仅悬停/聚焦（或 forceReveal）时浮现，其余自动隐藏 */
 .timer-controls.reveal .timer-status {
@@ -382,7 +382,7 @@ const showFinish = computed(() =>
   font-weight: var(--hf-fw-medium);
   white-space: nowrap;
   cursor: pointer;
-  transition: all var(--hf-motion-md) ease;
+  transition: all var(--hf-motion-md) var(--hf-ease-base);
 }
 
 .mode-tab:hover {
@@ -462,7 +462,7 @@ const showFinish = computed(() =>
 }
 
 .progress-fill {
-  transition: stroke-dashoffset var(--hf-motion-xl) ease;
+  transition: stroke-dashoffset var(--hf-motion-xl) var(--hf-ease-base);
   filter: drop-shadow(0 0 6px currentColor);
   opacity: 0.75;
 }
@@ -511,7 +511,7 @@ const showFinish = computed(() =>
   font-weight: var(--hf-fw-medium);
   cursor: pointer;
   backdrop-filter: blur(12px);
-  transition: all var(--hf-motion-md) ease;
+  transition: all var(--hf-motion-md) var(--hf-ease-base);
 }
 
 .overflow-toggle:hover {
@@ -548,7 +548,7 @@ const showFinish = computed(() =>
   font-size: var(--hf-f-sm);
   font-weight: var(--hf-fw-semibold);
   cursor: pointer;
-  transition: all var(--hf-motion-md) ease;
+  transition: all var(--hf-motion-md) var(--hf-ease-base);
   backdrop-filter: blur(10px);
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14);
 }

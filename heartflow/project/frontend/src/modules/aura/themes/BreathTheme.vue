@@ -49,7 +49,7 @@ const auraStyle = computed(() => ({
   height: 46vmin;
   border-radius: 50%;
   filter: blur(2px);
-  animation: breath-core 8s ease-in-out infinite;
+  animation: breath-core 8s var(--hf-ease-in-out) infinite;
   will-change: transform, opacity;
 }
 .breath__aura {
@@ -58,7 +58,7 @@ const auraStyle = computed(() => ({
   height: 72vmin;
   border-radius: 50%;
   filter: blur(28px);
-  animation: breath-aura 10s ease-in-out infinite;
+  animation: breath-aura 10s var(--hf-ease-in-out) infinite;
   will-change: transform, opacity;
 }
 .breath__ring {
@@ -68,7 +68,7 @@ const auraStyle = computed(() => ({
   border-radius: 50%;
   border: 1px solid v-bind(accent);
   opacity: 0.35;
-  animation: breath-ring 8s ease-in-out infinite;
+  animation: breath-ring 8s var(--hf-ease-in-out) infinite;
 }
 @keyframes breath-core {
   0%, 100% { transform: scale(var(--core-scale, 0.9)); opacity: 0.5; }

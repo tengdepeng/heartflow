@@ -165,7 +165,7 @@ function onMoodInput() {
   border: 1px solid var(--border, rgba(var(--accent-rgb), 0.12));
   border-radius: var(--radius-lg, 16px);
   padding: var(--hf-s-xl);
-  transition: all var(--hf-motion-md) ease;
+  transition: all var(--hf-motion-md) var(--hf-ease-base);
 }
 
 .psychological-safety-panel:hover {
@@ -426,7 +426,7 @@ function onMoodInput() {
   height: 100%;
   background: var(--success);
   border-radius: var(--hf-r-hair);
-  transition: width calc(var(--hf-motion-2xl) + 100ms) ease;
+  transition: width calc(var(--hf-motion-2xl) + 100ms) var(--hf-ease-base);
 }
 
 /* Toggle 开关 */

@@ -313,7 +313,7 @@ onMounted(() => {
       rgba(240, 213, 176, 0.06) 0%,
       transparent 60%
     );
-  transition: opacity var(--hf-motion-3xl) ease;
+  transition: opacity var(--hf-motion-3xl) var(--hf-ease-base);
 }
 
 .atmos-ceiling-gradient {
@@ -343,7 +343,7 @@ onMounted(() => {
 
 /* ---- 内部区块入场错位动画 ---- */
 .bedroom-content > * {
-  animation: bedroom-rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: bedroom-rise 0.5s var(--hf-ease-smooth) both;
 }
 .bedroom-content > *:nth-child(1) { animation-delay: 0.04s; }
 .bedroom-content > *:nth-child(2) { animation-delay: 0.10s; }
@@ -441,7 +441,7 @@ onMounted(() => {
   border-radius: var(--hf-r-md);
   background: rgba(0, 0, 0, 0.2);
   border: 1px solid rgba(240, 213, 176, 0.04);
-  transition: all var(--hf-motion-xl) ease;
+  transition: all var(--hf-motion-xl) var(--hf-ease-base);
 }
 
 .sleep-card:hover {
@@ -497,7 +497,7 @@ onMounted(() => {
   letter-spacing: 0.5px;
   cursor: pointer;
   font-family: inherit;
-  transition: all var(--hf-motion-lg) ease;
+  transition: all var(--hf-motion-lg) var(--hf-ease-base);
 }
 
 .sleep-record-btn:hover {
@@ -563,7 +563,7 @@ onMounted(() => {
   letter-spacing: 0.5px;
   cursor: pointer;
   font-family: inherit;
-  transition: all var(--hf-motion-lg) ease;
+  transition: all var(--hf-motion-lg) var(--hf-ease-base);
 }
 
 .sleep-submit:hover {
@@ -635,7 +635,7 @@ onMounted(() => {
   );
   color: var(--text-primary);
   cursor: pointer;
-  transition: all var(--hf-motion-xl) ease;
+  transition: all var(--hf-motion-xl) var(--hf-ease-base);
   font-family: inherit;
   text-align: left;
 }
@@ -684,7 +684,7 @@ onMounted(() => {
 .action-arrow {
   font-size: var(--hf-f-lg);
   color: rgba(240, 213, 176, 0.3);
-  transition: all var(--hf-motion-xl) ease;
+  transition: all var(--hf-motion-xl) var(--hf-ease-base);
   flex-shrink: 0;
 }
 
@@ -748,7 +748,7 @@ onMounted(() => {
     var(--amber-100) 100%
   );
   pointer-events: none;
-  transition: width calc(var(--hf-motion-xs) - 50ms) ease;
+  transition: width calc(var(--hf-motion-xs) - 50ms) var(--hf-ease-base);
 }
 
 .nightlight-slider {
@@ -774,7 +774,7 @@ onMounted(() => {
   border: 2px solid rgba(240, 213, 176, 0.3);
   box-shadow: 0 0 12px rgba(240, 213, 176, 0.2), 0 0 24px rgba(240, 213, 176, 0.1);
   cursor: pointer;
-  transition: all var(--hf-motion-md) ease;
+  transition: all var(--hf-motion-md) var(--hf-ease-base);
 }
 
 .nightlight-slider::-webkit-slider-thumb:hover {
@@ -837,7 +837,7 @@ onMounted(() => {
   background: rgba(0, 0, 0, 0.15);
   color: var(--text-primary);
   cursor: pointer;
-  transition: all var(--hf-motion-xl) ease;
+  transition: all var(--hf-motion-xl) var(--hf-ease-base);
   font-family: inherit;
 }
 
@@ -861,7 +861,7 @@ onMounted(() => {
   font-size: var(--hf-f-xs);
   color: var(--text-medium);
   letter-spacing: 0.5px;
-  transition: color var(--hf-motion-xl) ease;
+  transition: color var(--hf-motion-xl) var(--hf-ease-base);
 }
 
 .nav-btn:hover .nav-btn-label {

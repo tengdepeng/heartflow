@@ -883,7 +883,7 @@ function fmt(iso: string) {
   display: flex;
   flex-direction: column;
   gap: var(--hf-s-xs);
-  animation: drawerOpen 0.4s ease-out;
+  animation: drawerOpen 0.4s var(--hf-ease-out);
 }
 @keyframes drawerOpen {
   from { opacity: 0; transform: translateY(-10px); }
@@ -902,7 +902,7 @@ function fmt(iso: string) {
 }
 .card-inner {
   position: relative;
-  transition: transform var(--hf-motion-2xl) ease;
+  transition: transform var(--hf-motion-2xl) var(--hf-ease-base);
   transform-style: preserve-3d;
 }
 .card-inner.flipped {
@@ -985,7 +985,7 @@ function fmt(iso: string) {
   box-shadow: 0 0 12px rgba(var(--accent-rgb), 0.08);
 }
 .new-bookmark .bm-icon {
-  animation: newPulse 2s ease-in-out infinite;
+  animation: newPulse 2s var(--hf-ease-in-out) infinite;
 }
 @keyframes newPulse {
   0%, 100% { opacity: 0.7; }
@@ -1056,7 +1056,7 @@ function fmt(iso: string) {
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-xs);
   cursor: pointer;
-  transition: background var(--hf-motion-sm), transform calc(calc(var(--hf-motion-sm) + 10ms) / var(--hf-animate-speed, 1)) cubic-bezier(0.22, 1, 0.36, 1);
+  transition: background var(--hf-motion-sm), transform calc(calc(var(--hf-motion-sm) + 10ms) / var(--hf-animate-speed, 1)) var(--hf-ease-smooth);
 }
 .entry-row:hover {
   background: rgba(var(--accent-rgb), 0.04);

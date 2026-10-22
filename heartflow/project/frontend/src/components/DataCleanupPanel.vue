@@ -270,7 +270,7 @@ onMounted(refresh)
   cursor: pointer;
   color: #fff;
   background: linear-gradient(135deg, #5b7cfa, #8a5bfa);
-  transition: opacity var(--hf-motion-sm) ease;
+  transition: opacity var(--hf-motion-sm) var(--hf-ease-base);
 }
 .cleanup-panel__confirm:disabled {
   opacity: 0.4;

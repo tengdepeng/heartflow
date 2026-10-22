@@ -84,7 +84,7 @@ function onRemove(layer: FloatingLayerState) {
     0 0 0 1px rgba(212, 175, 116, 0.12) inset;
   color: #ece6da;
   overflow: hidden;
-  animation: fl-in 0.22s ease-out;
+  animation: fl-in 0.22s var(--hf-ease-out);
 }
 
 @keyframes fl-in {
@@ -135,7 +135,7 @@ function onRemove(layer: FloatingLayerState) {
   color: #cbbfa9;
   font-size: var(--hf-f-sm);
   cursor: pointer;
-  transition: background calc(var(--hf-motion-sm) + 10ms) ease, color calc(var(--hf-motion-sm) + 10ms) ease;
+  transition: background calc(var(--hf-motion-sm) + 10ms) var(--hf-ease-base), color calc(var(--hf-motion-sm) + 10ms) var(--hf-ease-base);
 }
 .fl-btn:hover {
   background: rgba(212, 175, 116, 0.16);

@@ -195,7 +195,7 @@ function submit(): void {
 
 .rlg-fade-enter-active,
 .rlg-fade-leave-active {
-  transition: opacity var(--hf-motion-lg) ease;
+  transition: opacity var(--hf-motion-lg) var(--hf-ease-base);
 }
 
 .rlg-fade-enter-from,

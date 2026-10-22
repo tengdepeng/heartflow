@@ -265,7 +265,7 @@ async function handleSave() {
     rgba(var(--accent-rgb), 0.06) 0%,
     transparent 65%
   );
-  animation: breathe 6s ease-in-out infinite;
+  animation: breathe 6s var(--hf-ease-in-out) infinite;
 }
 
 
@@ -415,7 +415,7 @@ async function handleSave() {
   border-radius: var(--hf-r-md);
   background: rgba(var(--bg-card-rgb), 0.3);
   border: 1px solid var(--border-color);
-  transition: all var(--hf-motion-md) ease;
+  transition: all var(--hf-motion-md) var(--hf-ease-base);
 }
 
 .article-card:hover {
@@ -520,7 +520,7 @@ async function handleSave() {
   resize: vertical;
   min-height: 80px;
   line-height: 1.7;
-  transition: border-color var(--hf-motion-md) ease;
+  transition: border-color var(--hf-motion-md) var(--hf-ease-base);
   box-sizing: border-box;
 }
 
@@ -541,7 +541,7 @@ async function handleSave() {
   border: 1px solid var(--border-color);
   border-radius: var(--hf-r-md);
   cursor: pointer;
-  transition: all var(--hf-motion-md) ease;
+  transition: all var(--hf-motion-md) var(--hf-ease-base);
   font-family: inherit;
   display: inline-flex;
   align-items: center;
@@ -603,7 +603,7 @@ async function handleSave() {
   border: 1px solid rgba(var(--accent-rgb), 0.25);
   border-radius: var(--hf-r-md);
   cursor: pointer;
-  transition: all var(--hf-motion-md) ease;
+  transition: all var(--hf-motion-md) var(--hf-ease-base);
   font-family: inherit;
   display: inline-flex;
   align-items: center;
@@ -661,6 +661,6 @@ async function handleSave() {
 .view-entrance .enter-to {
   opacity: 1;
   transform: translateY(0);
-  transition: opacity calc(var(--hf-motion-2xl) + 100ms) ease-out, transform calc(var(--hf-motion-2xl) + 100ms) ease-out;
+  transition: opacity calc(var(--hf-motion-2xl) + 100ms) var(--hf-ease-out), transform calc(var(--hf-motion-2xl) + 100ms) var(--hf-ease-out);
 }
 </style>

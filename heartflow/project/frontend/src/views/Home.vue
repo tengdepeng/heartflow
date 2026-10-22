@@ -547,7 +547,7 @@ watch(() => timer.isCompleted, (done) => {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
-  transition: opacity var(--hf-motion-2xl) ease;
+  transition: opacity var(--hf-motion-2xl) var(--hf-ease-base);
 }
 
 /* 隐藏冗余的进度环与时间大字（时间已由玉珠承载，避免双重显示）；
@@ -598,7 +598,7 @@ watch(() => timer.isCompleted, (done) => {
   font-size: var(--hf-f-xs);
   cursor: pointer;
   backdrop-filter: blur(10px);
-  transition: all var(--hf-motion-md) ease;
+  transition: all var(--hf-motion-md) var(--hf-ease-base);
 }
 .immersive-mode.active {
   background: rgba(226, 236, 252, 0.16);
@@ -614,7 +614,7 @@ watch(() => timer.isCompleted, (done) => {
   font-size: var(--hf-f-xs);
   cursor: pointer;
   backdrop-filter: blur(10px);
-  transition: all var(--hf-motion-md) ease;
+  transition: all var(--hf-motion-md) var(--hf-ease-base);
 }
 .immersive-enter:hover { background: rgba(255, 255, 255, 0.1); }
 
@@ -664,7 +664,7 @@ watch(() => timer.isCompleted, (done) => {
     radial-gradient(circle at 50% 46%, rgba(var(--accent-rgb), 0.10) 0%, rgba(var(--accent-rgb), 0.04) 12%, transparent 36%),
     radial-gradient(circle at 50% 46%, rgba(var(--accent-rgb), 0.05) 0%, transparent 52%),
     radial-gradient(circle at 50% 46%, rgba(var(--accent-rgb), 0.018) 0%, transparent 80%);
-  animation: gravity-pulse 8s ease-in-out infinite;
+  animation: gravity-pulse 8s var(--hf-ease-in-out) infinite;
   will-change: opacity;
 }
 
@@ -675,7 +675,7 @@ watch(() => timer.isCompleted, (done) => {
   background:
     radial-gradient(ellipse at 50% 46%, transparent 26%, rgba(var(--accent-rgb), 0.02) 28%, transparent 34%),
     radial-gradient(ellipse at 50% 46%, transparent 44%, rgba(var(--accent-rgb), 0.012) 46%, transparent 56%);
-  animation: lens-shimmer 12s ease-in-out infinite;
+  animation: lens-shimmer 12s var(--hf-ease-in-out) infinite;
   will-change: opacity;
 }
 
@@ -690,7 +690,7 @@ watch(() => timer.isCompleted, (done) => {
     rgba(var(--accent-rgb), 0.06) 0%,
     transparent 60%
   );
-  animation: breathe 7s ease-in-out infinite;
+  animation: breathe 7s var(--hf-ease-in-out) infinite;
 }
 
 .atmos-glow-warm {
@@ -704,7 +704,7 @@ watch(() => timer.isCompleted, (done) => {
     rgba(90, 184, 160, 0.03) 0%,
     transparent 60%
   );
-  animation: breathe 9s ease-in-out infinite 2s;
+  animation: breathe 9s var(--hf-ease-in-out) infinite 2s;
 }
 
 @keyframes breathe {
@@ -757,7 +757,7 @@ watch(() => timer.isCompleted, (done) => {
   transform: translate(-50%, -50%);
   border-radius: 50%;
   border: 1px solid rgba(var(--accent-rgb), 0.032);
-  animation: lens-ring-expand 8s ease-in-out infinite;
+  animation: lens-ring-expand 8s var(--hf-ease-in-out) infinite;
   /* 120vmin 的超大圆环 + scale 动画：不提升合成层会每帧重新光栅化近整屏区域 */
   will-change: transform;
 }
@@ -772,7 +772,7 @@ watch(() => timer.isCompleted, (done) => {
   transform: translate(-50%, -50%);
   border-radius: 50%;
   border: 1px solid rgba(var(--accent-rgb), 0.018);
-  animation: lens-ring-expand 8s ease-in-out infinite 2s;
+  animation: lens-ring-expand 8s var(--hf-ease-in-out) infinite 2s;
   /* 80vmin 超大圆环 + scale 动画：同上，提升合成层避免每帧重新光栅化 */
   will-change: transform;
 }
@@ -801,7 +801,7 @@ watch(() => timer.isCompleted, (done) => {
     rgba(var(--accent-rgb), 0.008) 80%,
     transparent 100%
   );
-  animation: streamer-pulse 4s ease-in-out infinite;
+  animation: streamer-pulse 4s var(--hf-ease-in-out) infinite;
   will-change: opacity;
 }
 
@@ -820,7 +820,7 @@ watch(() => timer.isCompleted, (done) => {
     rgba(var(--accent-rgb), 0.008) 80%,
     transparent 100%
   );
-  animation: streamer-pulse 4s ease-in-out infinite 1s;
+  animation: streamer-pulse 4s var(--hf-ease-in-out) infinite 1s;
   will-change: opacity;
 }
 

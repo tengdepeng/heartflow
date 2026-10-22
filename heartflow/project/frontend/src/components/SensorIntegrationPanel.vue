@@ -194,7 +194,7 @@ function severityLabel(sev: SafetyAlert['severity']) {
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: transform calc(var(--hf-motion-sm) - 30ms) ease, background var(--hf-motion-md) ease;
+  transition: transform calc(var(--hf-motion-sm) - 30ms) var(--hf-ease-base), background var(--hf-motion-md) var(--hf-ease-base);
 }
 .si-btn:hover {
   background: rgba(255, 255, 255, 0.09);

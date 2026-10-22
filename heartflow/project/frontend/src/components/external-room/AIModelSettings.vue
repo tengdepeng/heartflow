@@ -448,7 +448,7 @@ function patchMemory(patch: { maxRounds?: number; enableSummarization?: boolean 
   border-radius: var(--hf-r-lg);
   background: rgba(255, 255, 255, 0.035);
   border: 1px solid rgba(255, 255, 255, 0.07);
-  transition: border-color var(--hf-motion-md) ease;
+  transition: border-color var(--hf-motion-md) var(--hf-ease-base);
 }
 .ai-card:hover {
   border-color: rgba(212, 165, 116, 0.28);
@@ -536,7 +536,7 @@ function patchMemory(patch: { maxRounds?: number; enableSummarization?: boolean 
   background: rgba(255, 255, 255, 0.05);
   color: var(--text-primary, #e8e0d8);
   border: 1px solid rgba(255, 255, 255, 0.1);
-  transition: border-color var(--hf-motion-md) ease, background var(--hf-motion-md) ease;
+  transition: border-color var(--hf-motion-md) var(--hf-ease-base), background var(--hf-motion-md) var(--hf-ease-base);
 }
 .ai-btn:hover:not(:disabled) {
   border-color: rgba(212, 165, 116, 0.35);
@@ -668,7 +668,7 @@ function patchMemory(patch: { maxRounds?: number; enableSummarization?: boolean 
 
 .ai-fade-enter-active,
 .ai-fade-leave-active {
-  transition: opacity var(--hf-motion-md) ease;
+  transition: opacity var(--hf-motion-md) var(--hf-ease-base);
 }
 .ai-fade-enter-from,
 .ai-fade-leave-to {

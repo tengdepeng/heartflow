@@ -605,7 +605,7 @@ function getActionLabel(action: ExecutionAction): string {
   height: 6px;
   border-radius: 50%;
   background: rgba(var(--accent-rgb), 0.8);
-  animation: processing-pulse 1.2s ease-in-out infinite;
+  animation: processing-pulse 1.2s var(--hf-ease-in-out) infinite;
 }
 
 @keyframes processing-pulse {
@@ -671,7 +671,7 @@ function getActionLabel(action: ExecutionAction): string {
   background: radial-gradient(circle at 45% 40%, rgba(212, 165, 116, 0.55), rgba(120, 80, 45, 0.32));
   box-shadow: 0 0 18px rgba(212, 165, 116, 0.18), inset 0 0 8px rgba(255, 240, 220, 0.25);
   margin-bottom: var(--hf-s-xs);
-  animation: core-breathe 5s ease-in-out infinite;
+  animation: core-breathe 5s var(--hf-ease-in-out) infinite;
 }
 
 @keyframes core-breathe {
@@ -781,7 +781,7 @@ function getActionLabel(action: ExecutionAction): string {
   display: flex;
   gap: var(--hf-s-sm);
   max-width: 92%;
-  animation: md-msg-in 0.34s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: md-msg-in 0.34s var(--hf-ease-expo) both;
 }
 
 .md-message--user {
@@ -1113,7 +1113,7 @@ function getActionLabel(action: ExecutionAction): string {
   height: 5px;
   border-radius: 50%;
   background: rgba(var(--accent-rgb), 0.25);
-  animation: typing-dot 1.4s ease-in-out infinite;
+  animation: typing-dot 1.4s var(--hf-ease-in-out) infinite;
 }
 
 .md-typing-dot:nth-child(2) { animation-delay: 0.2s; }
@@ -1207,7 +1207,7 @@ function getActionLabel(action: ExecutionAction): string {
   border-color: rgba(255, 120, 120, 0.75);
   color: #ff9a9a;
   background: rgba(255, 120, 120, 0.08);
-  animation: md-mic-pulse 1.1s ease-in-out infinite;
+  animation: md-mic-pulse 1.1s var(--hf-ease-in-out) infinite;
 }
 .md-mic-glyph {
   font-size: var(--hf-icon-micro);
@@ -1307,10 +1307,10 @@ function getActionLabel(action: ExecutionAction): string {
 
 /* ========== 面板动画 ========== */
 .dialogue-panel-enter-active {
-  transition: all var(--hf-motion-xl) cubic-bezier(0.16, 1, 0.3, 1);
+  transition: all var(--hf-motion-xl) var(--hf-ease-expo);
 }
 .dialogue-panel-leave-active {
-  transition: all var(--hf-motion-md) ease-in;
+  transition: all var(--hf-motion-md) var(--hf-ease-in);
 }
 .dialogue-panel-enter-from {
   opacity: 0;

@@ -1279,8 +1279,8 @@ function toggleArchive(note: Note) {
   background: rgba(var(--accent-rgb), 0.18);
 }
 
-.modal-enter-active { transition: all var(--hf-motion-md) ease-out; }
-.modal-leave-active { transition: all var(--hf-motion-sm) ease-in; }
+.modal-enter-active { transition: all var(--hf-motion-md) var(--hf-ease-out); }
+.modal-leave-active { transition: all var(--hf-motion-sm) var(--hf-ease-in); }
 .modal-enter-from, .modal-leave-to { opacity: 0; }
 
 /* ---- 每日随机回顾（flomo 式偶遇） ---- */

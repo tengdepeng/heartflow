@@ -82,7 +82,7 @@ const overlayStyle = computed(() => {
   justify-content: center;
   opacity: var(--glow-opacity, 1);
   filter: brightness(var(--glow-intensity, 1));
-  transition: opacity var(--hf-motion-3xl) ease, filter var(--hf-motion-3xl) ease;
+  transition: opacity var(--hf-motion-3xl) var(--hf-ease-base), filter var(--hf-motion-3xl) var(--hf-ease-base);
 }
 
 /* 环境柔光层：居中径向光晕，与安全岛氛围呼应 */
@@ -95,7 +95,7 @@ const overlayStyle = computed(() => {
     rgba(var(--glow-rgb), 0.05) 35%,
     transparent 70%
   );
-  animation: mso-ambient-pulse 8s ease-in-out infinite;
+  animation: mso-ambient-pulse 8s var(--hf-ease-in-out) infinite;
 }
 
 /* 呼吸光环：缓慢明灭的余烬（silent 默认） */
@@ -107,8 +107,8 @@ const overlayStyle = computed(() => {
   background: radial-gradient(circle, var(--glow-color) 0%, transparent 70%);
   opacity: 0.18;
   filter: blur(2px);
-  animation: mso-breathe 3.2s ease-in-out infinite;
-  transition: width var(--hf-motion-3xl) ease, height var(--hf-motion-3xl) ease, border-radius var(--hf-motion-3xl) ease;
+  animation: mso-breathe 3.2s var(--hf-ease-in-out) infinite;
+  transition: width var(--hf-motion-3xl) var(--hf-ease-base), height var(--hf-motion-3xl) var(--hf-ease-base), border-radius var(--hf-motion-3xl) var(--hf-ease-base);
 }
 
 .glow-ring::after {
@@ -117,7 +117,7 @@ const overlayStyle = computed(() => {
   inset: -40%;
   border-radius: 50%;
   border: 1px solid rgba(var(--glow-rgb), 0.12);
-  animation: mso-ring-rotate 24s linear infinite;
+  animation: mso-ring-rotate 24s var(--hf-ease-linear) infinite;
 }
 
 /* 息壤呼吸（breath）：更柔、更大的吐纳光团 */
@@ -126,11 +126,11 @@ const overlayStyle = computed(() => {
   height: 150px;
   transform: scaleY(1.12);
   opacity: 0.15;
-  animation: mso-breathe-slow 4.6s ease-in-out infinite;
+  animation: mso-breathe-slow 4.6s var(--hf-ease-in-out) infinite;
 }
 
 .mobile-silent-overlay[data-form="breath"] .glow-ring::after {
-  animation: mso-ring-rotate 36s linear infinite;
+  animation: mso-ring-rotate 36s var(--hf-ease-linear) infinite;
   border-style: dashed;
   opacity: 0.7;
 }
@@ -141,7 +141,7 @@ const overlayStyle = computed(() => {
   height: 64px;
   border-radius: 50%;
   opacity: 0.14;
-  animation: mso-corridor 5.2s ease-in-out infinite;
+  animation: mso-corridor 5.2s var(--hf-ease-in-out) infinite;
 }
 
 .mobile-silent-overlay[data-form="timeline"] .ambient {
@@ -151,13 +151,13 @@ const overlayStyle = computed(() => {
     rgba(var(--glow-rgb), 0.05) 40%,
     transparent 72%
   );
-  animation: mso-ambient-pulse 10s ease-in-out infinite;
+  animation: mso-ambient-pulse 10s var(--hf-ease-in-out) infinite;
 }
 
 .mobile-silent-overlay[data-form="timeline"] .glow-ring::after {
   inset: -18%;
   border-radius: 50%;
-  animation: mso-ring-rotate 60s linear infinite;
+  animation: mso-ring-rotate 60s var(--hf-ease-linear) infinite;
 }
 
 /* 静 · 落款，极淡 */

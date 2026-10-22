@@ -280,20 +280,20 @@ const activeMarker = computed<{ cx: number; cy: number }>(() => {
 
 /* ---- 圆环动画 ---- */
 .kc-ring {
-  transition: all var(--hf-motion-3xl) cubic-bezier(0.22, 1, 0.36, 1);
+  transition: all var(--hf-motion-3xl) var(--hf-ease-smooth);
 }
 
 /* ---- 标记点 ---- */
 .kc-marker-group {
-  transition: all var(--hf-motion-2xl) ease;
+  transition: all var(--hf-motion-2xl) var(--hf-ease-base);
 }
 
 .kc-marker-dot {
-  transition: all var(--hf-motion-xl) ease;
+  transition: all var(--hf-motion-xl) var(--hf-ease-base);
 }
 
 .kc-marker-label {
-  transition: all var(--hf-motion-xl) ease;
+  transition: all var(--hf-motion-xl) var(--hf-ease-base);
   letter-spacing: 0.5px;
 }
 
@@ -303,8 +303,8 @@ const activeMarker = computed<{ cx: number; cy: number }>(() => {
 
 /* ---- 活跃光晕 ---- */
 .kc-active-glow {
-  transition: all var(--hf-motion-3xl) cubic-bezier(0.22, 1, 0.36, 1);
-  animation: kc-pulse 3s ease-in-out infinite;
+  transition: all var(--hf-motion-3xl) var(--hf-ease-smooth);
+  animation: kc-pulse 3s var(--hf-ease-in-out) infinite;
 }
 
 @keyframes kc-pulse {
@@ -322,8 +322,8 @@ const activeMarker = computed<{ cx: number; cy: number }>(() => {
 .view-entrance > [data-enter] {
   opacity: 0;
   transform: scale(0.85);
-  transition: opacity var(--hf-motion-3xl) cubic-bezier(0.22, 1, 0.36, 1),
-              transform var(--hf-motion-3xl) cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity var(--hf-motion-3xl) var(--hf-ease-smooth),
+              transform var(--hf-motion-3xl) var(--hf-ease-smooth);
 }
 
 .view-entrance.enter-to > [data-enter] {

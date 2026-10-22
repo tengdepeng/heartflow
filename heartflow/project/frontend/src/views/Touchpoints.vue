@@ -727,7 +727,7 @@ onMounted(() => {
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   border-radius: var(--hf-r-md);
   backdrop-filter: blur(6px);
-  transition: all var(--hf-motion-xl) ease;
+  transition: all var(--hf-motion-xl) var(--hf-ease-base);
 }
 
 .overview-card:hover {
@@ -789,7 +789,7 @@ onMounted(() => {
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   border-radius: var(--hf-r-md);
   margin-bottom: var(--hf-s-sm);
-  transition: all var(--hf-motion-xl) ease;
+  transition: all var(--hf-motion-xl) var(--hf-ease-base);
   backdrop-filter: blur(6px);
 }
 
@@ -850,7 +850,7 @@ onMounted(() => {
   inset: 0;
   border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, 0.08);
-  transition: background var(--hf-motion-lg) ease;
+  transition: background var(--hf-motion-lg) var(--hf-ease-base);
 }
 
 .toggle-thumb {
@@ -861,7 +861,7 @@ onMounted(() => {
   height: 18px;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.5);
-  transition: transform var(--hf-motion-lg) ease, background var(--hf-motion-lg) ease;
+  transition: transform var(--hf-motion-lg) var(--hf-ease-base), background var(--hf-motion-lg) var(--hf-ease-base);
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
 }
 
@@ -889,7 +889,7 @@ onMounted(() => {
   background: rgba(var(--accent-rgb), 0.06);
   color: rgba(var(--accent-rgb), 0.6);
   cursor: pointer;
-  transition: all var(--hf-motion-lg) ease;
+  transition: all var(--hf-motion-lg) var(--hf-ease-base);
 
   min-height: var(--hf-ctrl-mini);
 }
@@ -919,7 +919,7 @@ onMounted(() => {
   background: transparent;
   color: rgba(var(--accent-rgb), 0.4);
   cursor: pointer;
-  transition: all var(--hf-motion-lg) ease;
+  transition: all var(--hf-motion-lg) var(--hf-ease-base);
   white-space: nowrap;
 }
 
@@ -965,7 +965,7 @@ onMounted(() => {
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all var(--hf-motion-md) ease;
+  transition: all var(--hf-motion-md) var(--hf-ease-base);
   padding: 0;
 }
 
@@ -1105,7 +1105,7 @@ onMounted(() => {
     rgba(var(--glow-rgb, 212, 165, 116), 0.04) 60%,
     transparent 80%
   );
-  animation: glow-breathe 3s ease-in-out infinite;
+  animation: glow-breathe 3s var(--hf-ease-in-out) infinite;
 }
 
 @keyframes glow-breathe {
@@ -1155,7 +1155,7 @@ onMounted(() => {
   top: 16px;
   right: 16px;
   box-shadow: 0 0 12px var(--accent);
-  animation: dot-pulse 2s ease-in-out infinite;
+  animation: dot-pulse 2s var(--hf-ease-in-out) infinite;
 }
 
 @keyframes dot-pulse {
@@ -1179,7 +1179,7 @@ onMounted(() => {
     rgba(var(--accent-rgb), 0.06) 30%,
     transparent 70%
   );
-  animation: ambient-ripple 4s ease-in-out infinite;
+  animation: ambient-ripple 4s var(--hf-ease-in-out) infinite;
 }
 
 @keyframes ambient-ripple {

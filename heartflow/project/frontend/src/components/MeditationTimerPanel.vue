@@ -345,7 +345,7 @@ function onSelectType(t: MeditationType) {
   height: 100%;
 }
 .mt-progress-fill {
-  transition: stroke-dashoffset calc(var(--hf-motion-2xl) + 100ms) linear;
+  transition: stroke-dashoffset calc(var(--hf-motion-2xl) + 100ms) var(--hf-ease-linear);
   filter: drop-shadow(0 0 6px var(--accent, #c8b48c));
   opacity: 0.8;
 }

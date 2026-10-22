@@ -330,7 +330,7 @@ const actions = [
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all var(--hf-motion-md) ease;
+  transition: all var(--hf-motion-md) var(--hf-ease-base);
 }
 
 .panel-close:hover {
@@ -357,7 +357,7 @@ const actions = [
   cursor: pointer;
   font-family: inherit;
   text-align: left;
-  transition: all var(--hf-motion-md) ease;
+  transition: all var(--hf-motion-md) var(--hf-ease-base);
 }
 
 .adjacent-room-btn:hover {
@@ -423,7 +423,7 @@ const actions = [
   cursor: pointer;
   font-family: inherit;
   text-align: left;
-  transition: all var(--hf-motion-md) ease;
+  transition: all var(--hf-motion-md) var(--hf-ease-base);
 }
 
 .panel-action:hover {
@@ -488,7 +488,7 @@ const actions = [
   font-family: inherit;
   cursor: pointer;
   text-align: left;
-  transition: all var(--hf-motion-md) ease;
+  transition: all var(--hf-motion-md) var(--hf-ease-base);
 }
 
 .style-chip:hover {
@@ -502,8 +502,8 @@ const actions = [
   color: var(--accent, #d4a574);
 }
 
-.panel-slide-enter-active { transition: all var(--hf-motion-xl) ease-out; }
-.panel-slide-leave-active { transition: all var(--hf-motion-lg) ease-in; }
+.panel-slide-enter-active { transition: all var(--hf-motion-xl) var(--hf-ease-out); }
+.panel-slide-leave-active { transition: all var(--hf-motion-lg) var(--hf-ease-in); }
 .panel-slide-enter-from { opacity: 0; }
 .panel-slide-enter-from .panel-card { transform: translateX(100%); }
 .panel-slide-leave-to { opacity: 0; }

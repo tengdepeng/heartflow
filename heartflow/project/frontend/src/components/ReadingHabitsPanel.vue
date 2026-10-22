@@ -214,7 +214,7 @@ function priorityLabel(p: string) {
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: background var(--hf-motion-md) ease;
+  transition: background var(--hf-motion-md) var(--hf-ease-base);
 }
 .rhp-btn:hover { background: rgba(255, 255, 255, 0.09); }
 .rhp-btn-primary {
@@ -265,7 +265,7 @@ function priorityLabel(p: string) {
   height: 100%;
   border-radius: var(--hf-r-hair);
   background: linear-gradient(90deg, rgba(138, 154, 122, 0.6), #b8c4a0);
-  transition: width var(--hf-motion-2xl) ease;
+  transition: width var(--hf-motion-2xl) var(--hf-ease-base);
 }
 .rhp-habit-foot {
   display: flex;

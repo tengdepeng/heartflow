@@ -107,7 +107,7 @@ const gradients = computed(() =>
   stroke-width: 3;
 }
 .thread-pulse {
-  animation: threadPulse 3s ease-in-out infinite;
+  animation: threadPulse 3s var(--hf-ease-in-out) infinite;
 }
 .thread-node {
   filter: drop-shadow(0 0 3px currentColor);

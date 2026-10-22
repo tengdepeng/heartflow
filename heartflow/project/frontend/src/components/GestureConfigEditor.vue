@@ -132,7 +132,7 @@ function onChange(gesture: GestureType, action: GestureAction) {
   border-radius: var(--hf-r-lg);
   background: transparent;
   border: 1px solid rgba(255, 255, 255, 0.04);
-  transition: border-color var(--hf-motion-md) ease, background var(--hf-motion-md) ease, transform var(--hf-motion-md) ease;
+  transition: border-color var(--hf-motion-md) var(--hf-ease-base), background var(--hf-motion-md) var(--hf-ease-base), transform var(--hf-motion-md) var(--hf-ease-base);
 }
 
 .gesture-config-row:hover {
@@ -161,7 +161,7 @@ function onChange(gesture: GestureType, action: GestureAction) {
   backdrop-filter: blur(6px);
   color: #eef0ff;
   font-size: var(--hf-f-xs);
-  transition: border-color var(--hf-motion-md) ease, box-shadow var(--hf-motion-md) ease, background var(--hf-motion-md) ease;
+  transition: border-color var(--hf-motion-md) var(--hf-ease-base), box-shadow var(--hf-motion-md) var(--hf-ease-base), background var(--hf-motion-md) var(--hf-ease-base);
 }
 
 .gesture-select:hover,

@@ -187,7 +187,7 @@ onMounted(() => {
   color: rgba(var(--text-primary-rgb), 0.6);
   font-size: var(--hf-f-xs);
   cursor: pointer;
-  transition: all calc(var(--hf-motion-md) - 20ms) ease;
+  transition: all calc(var(--hf-motion-md) - 20ms) var(--hf-ease-base);
 }
 
 .rcl-mode.active {
@@ -323,7 +323,7 @@ onMounted(() => {
   color: var(--accent);
   font-size: var(--hf-f-sm);
   cursor: pointer;
-  transition: all calc(var(--hf-motion-md) - 20ms) ease;
+  transition: all calc(var(--hf-motion-md) - 20ms) var(--hf-ease-base);
 }
 
 .rcl-reroll:hover {

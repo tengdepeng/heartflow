@@ -73,11 +73,11 @@
    ============================================================ */
 
 .page-fade-enter-active {
-  transition: opacity var(--hf-page-td, 0.4s) cubic-bezier(0.22, 1, 0.36, 1),
-              transform var(--hf-page-td, 0.4s) cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity var(--hf-page-td, 0.4s) var(--hf-ease-smooth),
+              transform var(--hf-page-td, 0.4s) var(--hf-ease-smooth);
 }
 .page-fade-leave-active {
-  transition: opacity calc(var(--hf-page-td, 0.4s) * 0.2) ease, transform calc(var(--hf-page-td, 0.4s) * 0.2) ease;
+  transition: opacity calc(var(--hf-page-td, 0.4s) * 0.2) var(--hf-ease-base), transform calc(var(--hf-page-td, 0.4s) * 0.2) var(--hf-ease-base);
   position: absolute;
   inset: 0;
   z-index: var(--hf-z-base);
@@ -100,7 +100,7 @@
 .light-gate-backward-leave-active,
 .light-gate-branch-leave-active,
 .light-gate-return-leave-active {
-  transition: opacity calc(var(--hf-page-td, 0.5s) * 0.16) ease, transform calc(var(--hf-page-td, 0.5s) * 0.16) ease;
+  transition: opacity calc(var(--hf-page-td, 0.5s) * 0.16) var(--hf-ease-base), transform calc(var(--hf-page-td, 0.5s) * 0.16) var(--hf-ease-base);
   position: absolute;
   inset: 0;
   z-index: var(--hf-z-base);
@@ -130,8 +130,8 @@
 .light-gate-branch-enter-active,
 .light-gate-return-enter-active {
   position: relative;
-  transition: opacity var(--hf-page-td, 0.5s) cubic-bezier(0.22, 1, 0.36, 1),
-              transform var(--hf-page-td, 0.5s) cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity var(--hf-page-td, 0.5s) var(--hf-ease-smooth),
+              transform var(--hf-page-td, 0.5s) var(--hf-ease-smooth);
 }
 
 /* ---- 方向区分的进入初始位置 ---- */
@@ -181,7 +181,7 @@
     transparent 100%
   );
   background-size: 300% 100%;
-  animation: light-gate-sweep-right 0.55s ease-out forwards;
+  animation: light-gate-sweep-right 0.55s var(--hf-ease-out) forwards;
   pointer-events: none;
   z-index: var(--hf-z-local);
 }
@@ -200,7 +200,7 @@
     transparent 100%
   );
   background-size: 300% 100%;
-  animation: light-gate-sweep-left 0.55s ease-out forwards;
+  animation: light-gate-sweep-left 0.55s var(--hf-ease-out) forwards;
   pointer-events: none;
   z-index: var(--hf-z-local);
 }
@@ -219,7 +219,7 @@
     transparent 100%
   );
   background-size: 100% 300%;
-  animation: light-gate-sweep-up 0.55s ease-out forwards;
+  animation: light-gate-sweep-up 0.55s var(--hf-ease-out) forwards;
   pointer-events: none;
   z-index: var(--hf-z-local);
 }
@@ -238,7 +238,7 @@
     transparent 100%
   );
   background-size: 100% 300%;
-  animation: light-gate-sweep-down 0.55s ease-out forwards;
+  animation: light-gate-sweep-down 0.55s var(--hf-ease-out) forwards;
   pointer-events: none;
   z-index: var(--hf-z-local);
 }
@@ -279,7 +279,7 @@
   background: radial-gradient(ellipse at 50% 50%,
     rgba(var(--accent-rgb), 0.06) 0%,
     transparent 60%);
-  animation: light-gate-aura 0.7s ease-out forwards 0.15s;
+  animation: light-gate-aura 0.7s var(--hf-ease-out) forwards 0.15s;
   pointer-events: none;
   z-index: var(--hf-z-local);
 }
@@ -303,8 +303,8 @@
   opacity: 0;
   transform: translateY(16px);
   /* 宪法视觉接线：--hf-animate-speed（默认1，启用0.9更从容）以除法缩放全局入场时长 */
-  transition: opacity calc(calc(var(--hf-motion-2xl) + 100ms) / var(--hf-animate-speed, 1)) cubic-bezier(0.22, 1, 0.36, 1),
-              transform calc(calc(var(--hf-motion-2xl) + 100ms) / var(--hf-animate-speed, 1)) cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity calc(calc(var(--hf-motion-2xl) + 100ms) / var(--hf-animate-speed, 1)) var(--hf-ease-smooth),
+              transform calc(calc(var(--hf-motion-2xl) + 100ms) / var(--hf-animate-speed, 1)) var(--hf-ease-smooth);
   transition-delay: calc((var(--enter-delay) + 0ms) / var(--hf-animate-speed, 1));
 }
 
@@ -334,7 +334,7 @@ html.idle-anim *::after {
 
 /* 平滑过渡后的微悬浮状态 */
 .view-entrance.enter-to > [data-enter].enter-float {
-  animation: gentle-float 6s ease-in-out infinite 1s;
+  animation: gentle-float 6s var(--hf-ease-in-out) infinite 1s;
 }
 
 /* ============================================================
@@ -345,11 +345,11 @@ html.idle-anim *::after {
 /* 按压回弹：点下去轻微缩、松手弹回 */
 .hf-press {
   transition:
-    transform calc(calc(var(--hf-motion-sm) + 10ms) / var(--hf-animate-speed, 1)) cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow calc(calc(var(--hf-motion-md) - 20ms) / var(--hf-animate-speed, 1)) ease,
-    background-color calc(calc(var(--hf-motion-md) - 20ms) / var(--hf-animate-speed, 1)) ease,
-    color calc(calc(var(--hf-motion-md) - 20ms) / var(--hf-animate-speed, 1)) ease,
-    border-color calc(calc(var(--hf-motion-md) - 20ms) / var(--hf-animate-speed, 1)) ease;
+    transform calc(calc(var(--hf-motion-sm) + 10ms) / var(--hf-animate-speed, 1)) var(--hf-ease-smooth),
+    box-shadow calc(calc(var(--hf-motion-md) - 20ms) / var(--hf-animate-speed, 1)) var(--hf-ease-base),
+    background-color calc(calc(var(--hf-motion-md) - 20ms) / var(--hf-animate-speed, 1)) var(--hf-ease-base),
+    color calc(calc(var(--hf-motion-md) - 20ms) / var(--hf-animate-speed, 1)) var(--hf-ease-base),
+    border-color calc(calc(var(--hf-motion-md) - 20ms) / var(--hf-animate-speed, 1)) var(--hf-ease-base);
 }
 .hf-press:active:not(:disabled) {
   transform: scale(0.96);
@@ -358,11 +358,11 @@ html.idle-anim *::after {
 /* 悬停抬升 + 琥珀辉光：卡片 / tile 可交互外观 */
 .hf-lift {
   transition:
-    transform calc(var(--hf-motion-md) / var(--hf-animate-speed, 1)) cubic-bezier(0.22, 1, 0.36, 1),
-    border-color calc(var(--hf-motion-md) / var(--hf-animate-speed, 1)) ease,
-    box-shadow calc(var(--hf-motion-md) / var(--hf-animate-speed, 1)) ease,
-    background-color calc(var(--hf-motion-md) / var(--hf-animate-speed, 1)) ease,
-    color calc(var(--hf-motion-md) / var(--hf-animate-speed, 1)) ease;
+    transform calc(var(--hf-motion-md) / var(--hf-animate-speed, 1)) var(--hf-ease-smooth),
+    border-color calc(var(--hf-motion-md) / var(--hf-animate-speed, 1)) var(--hf-ease-base),
+    box-shadow calc(var(--hf-motion-md) / var(--hf-animate-speed, 1)) var(--hf-ease-base),
+    background-color calc(var(--hf-motion-md) / var(--hf-animate-speed, 1)) var(--hf-ease-base),
+    color calc(var(--hf-motion-md) / var(--hf-animate-speed, 1)) var(--hf-ease-base);
 }
 @media (hover: hover) {
   .hf-lift:hover {
@@ -384,7 +384,7 @@ html.idle-anim *::after {
 }
 .hf-stagger > * {
   opacity: 0;
-  animation: hf-rise-in calc(0.45s / var(--hf-animate-speed, 1)) cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: hf-rise-in calc(0.45s / var(--hf-animate-speed, 1)) var(--hf-ease-smooth) both;
 }
 .hf-stagger > *:nth-child(1) { animation-delay: calc(0ms / var(--hf-animate-speed, 1)); }
 .hf-stagger > *:nth-child(2) { animation-delay: calc(50ms / var(--hf-animate-speed, 1)); }
@@ -416,7 +416,7 @@ html.idle-anim *::after {
 }
 .hf-now-pulse {
   border-radius: 50%;
-  animation: hf-now-pulse 2.4s ease-out infinite;
+  animation: hf-now-pulse 2.4s var(--hf-ease-out) infinite;
 }
 
 /* 减少动态：关闭共享工具类位移/缩放与逐条入场、脉冲 */

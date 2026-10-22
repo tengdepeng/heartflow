@@ -854,7 +854,7 @@ async function toggleRoomShortcut(entry: { room: RoomNode; config: RoomConfig })
 .rm-room-detail {
   padding: 0 var(--hf-s-lg) var(--hf-s-lg);
   border-top: 1px solid rgba(138, 138, 138, 0.08);
-  animation: rm-detail-fade-in 0.2s ease-out;
+  animation: rm-detail-fade-in 0.2s var(--hf-ease-out);
 }
 
 @keyframes rm-detail-fade-in {
@@ -961,7 +961,7 @@ async function toggleRoomShortcut(entry: { room: RoomNode; config: RoomConfig })
   color: inherit;
   font-size: var(--hf-f-sm);
   cursor: pointer;
-  transition: background calc(var(--hf-motion-sm) - 10ms) ease, border-color calc(var(--hf-motion-sm) - 10ms) ease;
+  transition: background calc(var(--hf-motion-sm) - 10ms) var(--hf-ease-base), border-color calc(var(--hf-motion-sm) - 10ms) var(--hf-ease-base);
 }
 .rm-detail-pin-btn:hover {
   background: rgba(255, 255, 255, 0.12);
@@ -1119,7 +1119,7 @@ async function toggleRoomShortcut(entry: { room: RoomNode; config: RoomConfig })
    Animations
    ============================================= */
 .rm-group {
-  animation: rm-section-fade-in 0.5s ease-out both;
+  animation: rm-section-fade-in 0.5s var(--hf-ease-out) both;
 }
 
 .rm-group:nth-child(2) { animation-delay: 0.05s; }

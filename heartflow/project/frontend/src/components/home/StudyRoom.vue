@@ -494,7 +494,7 @@ onMounted(() => {
 
 /* ---- 内部区块入场错位动画 ---- */
 .study-content > *:not(.detail-overlay) {
-  animation: study-rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: study-rise 0.5s var(--hf-ease-smooth) both;
 }
 .study-content > *:not(.detail-overlay):nth-child(1) { animation-delay: 0.04s; }
 .study-content > *:not(.detail-overlay):nth-child(2) { animation-delay: 0.10s; }
@@ -778,7 +778,7 @@ onMounted(() => {
   background: rgba(0, 0, 0, 0.2);
   border: 1px solid rgba(240, 213, 176, 0.06);
   cursor: pointer;
-  transition: all var(--hf-motion-xl) ease;
+  transition: all var(--hf-motion-xl) var(--hf-ease-base);
   position: relative;
   overflow: hidden;
 }
@@ -851,7 +851,7 @@ onMounted(() => {
   border-radius: var(--hf-r-md);
   background: rgba(0, 0, 0, 0.2);
   border: 1px solid rgba(240, 213, 176, 0.04);
-  transition: all var(--hf-motion-xl) ease;
+  transition: all var(--hf-motion-xl) var(--hf-ease-base);
   position: relative;
   cursor: pointer;
 }
@@ -878,7 +878,7 @@ onMounted(() => {
   line-height: 1;
   color: var(--crystal-color, #f0d5b0);
   filter: brightness(1.2);
-  transition: all var(--hf-motion-xl) ease;
+  transition: all var(--hf-motion-xl) var(--hf-ease-base);
 }
 
 .crystal-card:hover .crystal-gem {
@@ -896,7 +896,7 @@ onMounted(() => {
     transparent 70%
   );
   opacity: 0;
-  transition: opacity var(--hf-motion-xl) ease;
+  transition: opacity var(--hf-motion-xl) var(--hf-ease-base);
 }
 
 .crystal-card:hover .crystal-glow {
@@ -964,7 +964,7 @@ onMounted(() => {
   );
   color: var(--text-primary);
   cursor: pointer;
-  transition: all var(--hf-motion-xl) ease;
+  transition: all var(--hf-motion-xl) var(--hf-ease-base);
   font-family: inherit;
   text-align: left;
 }
@@ -1013,7 +1013,7 @@ onMounted(() => {
 .action-arrow {
   font-size: var(--hf-f-lg);
   color: rgba(240, 213, 176, 0.3);
-  transition: all var(--hf-motion-xl) ease;
+  transition: all var(--hf-motion-xl) var(--hf-ease-base);
   flex-shrink: 0;
 }
 
@@ -1077,7 +1077,7 @@ onMounted(() => {
 
 .qr-fade-enter-active,
 .qr-fade-leave-active {
-  transition: opacity var(--hf-motion-lg) ease, transform var(--hf-motion-lg) ease;
+  transition: opacity var(--hf-motion-lg) var(--hf-ease-base), transform var(--hf-motion-lg) var(--hf-ease-base);
 }
 .qr-fade-enter-from,
 .qr-fade-leave-to {
@@ -1119,7 +1119,7 @@ onMounted(() => {
   background: rgba(0, 0, 0, 0.15);
   color: var(--text-primary);
   cursor: pointer;
-  transition: all var(--hf-motion-xl) ease;
+  transition: all var(--hf-motion-xl) var(--hf-ease-base);
   font-family: inherit;
 }
 
@@ -1143,7 +1143,7 @@ onMounted(() => {
   font-size: var(--hf-f-xs);
   color: var(--text-medium);
   letter-spacing: 0.5px;
-  transition: color var(--hf-motion-xl) ease;
+  transition: color var(--hf-motion-xl) var(--hf-ease-base);
 }
 
 .nav-btn:hover .nav-btn-label {
@@ -1187,7 +1187,7 @@ onMounted(() => {
   cursor: pointer;
   line-height: 1;
   padding: var(--hf-s-xs);
-  transition: color var(--hf-motion-md) ease;
+  transition: color var(--hf-motion-md) var(--hf-ease-base);
   font-family: inherit;
 }
 
@@ -1295,7 +1295,7 @@ onMounted(() => {
 
 .crystal-detail-fade-enter-active,
 .crystal-detail-fade-leave-active {
-  transition: opacity var(--hf-motion-xl) ease;
+  transition: opacity var(--hf-motion-xl) var(--hf-ease-base);
 }
 
 .crystal-detail-fade-enter-from,
@@ -1304,7 +1304,7 @@ onMounted(() => {
 }
 
 .crystal-detail-fade-enter-active .detail-card {
-  transition: transform var(--hf-motion-xl) ease-out;
+  transition: transform var(--hf-motion-xl) var(--hf-ease-out);
 }
 
 .crystal-detail-fade-enter-from .detail-card {

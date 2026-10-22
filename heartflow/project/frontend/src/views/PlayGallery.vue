@@ -787,7 +787,7 @@ const collectionSeeds = computed<CollectionSeed[]>(() => {
 
 /* 星尘闪烁 */
 .pg-star {
-  animation: pg-star-twinkle 3.5s ease-in-out infinite;
+  animation: pg-star-twinkle 3.5s var(--hf-ease-in-out) infinite;
 }
 .pg-star--1 { animation-delay: 0s; }
 .pg-star--2 { animation-delay: -0.4s; }
@@ -808,7 +808,7 @@ const collectionSeeds = computed<CollectionSeed[]>(() => {
 
 /* 星辰连线呼吸 */
 .pg-constellation {
-  animation: pg-constellation-breathe 8s ease-in-out infinite;
+  animation: pg-constellation-breathe 8s var(--hf-ease-in-out) infinite;
 }
 @keyframes pg-constellation-breathe {
   0%, 100% { opacity: 0.03; }
@@ -817,7 +817,7 @@ const collectionSeeds = computed<CollectionSeed[]>(() => {
 
 /* 骰子旋转 */
 .pg-dice {
-  animation: pg-dice-roll 12s ease-in-out infinite;
+  animation: pg-dice-roll 12s var(--hf-ease-in-out) infinite;
   transform-origin: 80px 630px;
 }
 @keyframes pg-dice-roll {
@@ -827,7 +827,7 @@ const collectionSeeds = computed<CollectionSeed[]>(() => {
 
 /* 嫩芽微动 */
 .pg-sprout-decor {
-  animation: pg-sprout-sway 6s ease-in-out infinite;
+  animation: pg-sprout-sway 6s var(--hf-ease-in-out) infinite;
   transform-origin: 525px 660px;
 }
 @keyframes pg-sprout-sway {
@@ -1563,7 +1563,7 @@ const collectionSeeds = computed<CollectionSeed[]>(() => {
 .seed-progress-fill {
   height: 100%;
   border-radius: var(--hf-r-sm);
-  transition: width var(--hf-motion-3xl) ease-out;
+  transition: width var(--hf-motion-3xl) var(--hf-ease-out);
   min-width: 2px;
   position: relative;
 }
@@ -1605,7 +1605,7 @@ const collectionSeeds = computed<CollectionSeed[]>(() => {
 }
 .seed-body {
   padding: 0 var(--hf-s-sm) var(--hf-s-sm) var(--hf-s-4xl);
-  animation: germinate-in 0.4s ease-out;
+  animation: germinate-in 0.4s var(--hf-ease-out);
 }
 .seed-sprout {
   margin-bottom: var(--hf-s-xs);
@@ -1623,9 +1623,9 @@ const collectionSeeds = computed<CollectionSeed[]>(() => {
 }
 
 .germinate-enter-active {
-  animation: germinate-in 0.4s ease-out;
+  animation: germinate-in 0.4s var(--hf-ease-out);
 }
 .germinate-leave-active {
-  animation: germinate-in 0.25s ease-in reverse;
+  animation: germinate-in 0.25s var(--hf-ease-in) reverse;
 }
 </style>

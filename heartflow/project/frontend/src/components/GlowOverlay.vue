@@ -55,7 +55,7 @@ const orbColor = computed(() => currentPalette.value[0] ?? 'rgba(120,170,255,0.8
   pointer-events: none;
   mix-blend-mode: screen;
   filter: blur(48px) saturate(125%);
-  animation: glow-breathe var(--glow-duration, 8000ms) ease-in-out infinite alternate;
+  animation: glow-breathe var(--glow-duration, 8000ms) var(--hf-ease-in-out) infinite alternate;
   will-change: opacity, transform;
 }
 
@@ -69,7 +69,7 @@ const orbColor = computed(() => currentPalette.value[0] ?? 'rgba(120,170,255,0.8
   border-radius: 50%;
   filter: blur(36px);
   opacity: 0.55;
-  animation: glow-drift calc(var(--glow-duration, 8000ms) * 1.6) ease-in-out infinite alternate;
+  animation: glow-drift calc(var(--glow-duration, 8000ms) * 1.6) var(--hf-ease-in-out) infinite alternate;
 }
 
 .glow-orb--alt {
@@ -93,7 +93,7 @@ const orbColor = computed(() => currentPalette.value[0] ?? 'rgba(120,170,255,0.8
 
 .glow-fade-enter-active,
 .glow-fade-leave-active {
-  transition: opacity 1.2s ease;
+  transition: opacity 1.2s var(--hf-ease-base);
 }
 
 .glow-fade-enter-from,

@@ -647,7 +647,7 @@ onMounted(() => { reflectionsStore.load(); loadWordMirror(); loadWordHistory() }
 
 /* 光点浮动 */
 .cog-particle {
-  animation: cog-particle-float 6s ease-in-out infinite;
+  animation: cog-particle-float 6s var(--hf-ease-in-out) infinite;
 }
 .cog-particle--1 { animation-delay: 0s; }
 .cog-particle--2 { animation-delay: -0.5s; }
@@ -668,7 +668,7 @@ onMounted(() => { reflectionsStore.load(); loadWordMirror(); loadWordHistory() }
 
 /* 素镜反射线呼吸 */
 .cog-mirror-lines {
-  animation: mirror-breathe 5s ease-in-out infinite;
+  animation: mirror-breathe 5s var(--hf-ease-in-out) infinite;
 }
 @keyframes mirror-breathe {
   0%, 100% { opacity: 0.02; }
@@ -983,7 +983,7 @@ section h3 {
   height: 100%;
   border-radius: var(--hf-r-hair);
   background: linear-gradient(90deg, rgba(var(--accent-rgb), 0.5), var(--cog-accent));
-  transition: width var(--hf-motion-3xl) ease;
+  transition: width var(--hf-motion-3xl) var(--hf-ease-base);
   min-width: 4px;
 }
 .cog-word-freq-count {
@@ -1185,7 +1185,7 @@ section h3 {
   align-items: center;
   justify-content: center;
 }
-.crc-fade-enter-active, .crc-fade-leave-active { transition: opacity var(--hf-motion-lg) ease; }
+.crc-fade-enter-active, .crc-fade-leave-active { transition: opacity var(--hf-motion-lg) var(--hf-ease-base); }
 .crc-fade-enter-from, .crc-fade-leave-to { opacity: 0; }
 
 /* === Entrance Animation === */

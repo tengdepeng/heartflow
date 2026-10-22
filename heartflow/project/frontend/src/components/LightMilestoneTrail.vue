@@ -162,7 +162,7 @@ function shootSnapshot() {
 .lmt-achieved .lmt-dot {
   color: var(--accent);
   filter: drop-shadow(0 0 5px rgba(var(--accent-rgb), 0.6));
-  animation: lmt-glow 2.6s ease-in-out infinite;
+  animation: lmt-glow 2.6s var(--hf-ease-in-out) infinite;
 }
 @keyframes lmt-glow {
   0%, 100% { opacity: 0.7; }
@@ -217,7 +217,7 @@ function shootSnapshot() {
   width: 70%;
   border-radius: var(--hf-r-hair) var(--hf-r-hair) 0 0;
   background: linear-gradient(180deg, rgba(var(--accent-rgb), 0.9), rgba(var(--accent-rgb), 0.35));
-  transition: height var(--hf-motion-2xl) ease;
+  transition: height var(--hf-motion-2xl) var(--hf-ease-base);
 }
 .lmt-trend-label {
   font-size: var(--hf-f-micro);

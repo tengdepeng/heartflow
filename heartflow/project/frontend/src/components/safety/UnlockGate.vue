@@ -116,7 +116,7 @@ async function useDevice() {
   border-radius: 50%;
   background: radial-gradient(circle at 35% 30%, #f4d9a8, #d4a574 55%, #9c6b3f 100%);
   box-shadow: 0 0 26px rgba(212, 165, 116, 0.55), inset 0 2px 6px rgba(255, 255, 255, 0.4);
-  animation: unlock-float 4s ease-in-out infinite;
+  animation: unlock-float 4s var(--hf-ease-in-out) infinite;
 }
 
 .unlock-orb-ring {
@@ -124,7 +124,7 @@ async function useDevice() {
   inset: 0;
   border-radius: 50%;
   border: 1px solid rgba(212, 165, 116, 0.35);
-  animation: unlock-spin 9s linear infinite;
+  animation: unlock-spin 9s var(--hf-ease-linear) infinite;
 }
 
 @keyframes unlock-float {

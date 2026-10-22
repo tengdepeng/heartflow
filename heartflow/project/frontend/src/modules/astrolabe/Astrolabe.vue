@@ -372,7 +372,7 @@ watch(() => astrolabe.visibility.value.visible, (visible) => {
   position: absolute;
   border-radius: 50%;
   background: var(--accent);
-  animation: star-twinkle ease-in-out infinite alternate;
+  animation: star-twinkle var(--hf-ease-in-out) infinite alternate;
 }
 
 @keyframes star-twinkle {
@@ -394,7 +394,7 @@ watch(() => astrolabe.visibility.value.visible, (visible) => {
   pointer-events: none;
   will-change: transform;
   /* 尺寸连续缩放时轻微缓动，快速拖拽窗口更顺滑（避免突兀跳变） */
-  transition: transform calc(var(--hf-motion-sm) - 30ms) ease-out;
+  transition: transform calc(var(--hf-motion-sm) - 30ms) var(--hf-ease-out);
   /* 反缩放：舞台缩小时，文字/图标保持恒定可读（封顶 1.9 避免小屏元素过大） */
   --inv-scale: clamp(1, calc(1 / var(--stage-scale, 1)), 1.9);
   /* 光晕反向放大封顶更低(1.2)，避免小屏世界节点光晕相撞 */
@@ -426,7 +426,7 @@ watch(() => astrolabe.visibility.value.visible, (visible) => {
   position: absolute;
   inset: 0;
   transform-origin: center center;
-  animation: orbit 220s linear infinite;
+  animation: orbit 220s var(--hf-ease-linear) infinite;
   will-change: transform;
 }
 
@@ -518,7 +518,7 @@ watch(() => astrolabe.visibility.value.visible, (visible) => {
 .astrolabe-search {
   position: relative;
   width: min(360px, 82vw);
-  animation: search-rise 0.5s ease-out backwards;
+  animation: search-rise 0.5s var(--hf-ease-out) backwards;
   animation-delay: 0.12s;
 }
 
@@ -536,8 +536,8 @@ watch(() => astrolabe.visibility.value.visible, (visible) => {
   justify-content: center;
   backdrop-filter: blur(8px);
   box-shadow: 0 0 18px rgba(var(--accent-rgb), 0.12);
-  transition: all var(--hf-motion-xl) ease;
-  animation: fade-in 0.4s ease-out backwards;
+  transition: all var(--hf-motion-xl) var(--hf-ease-base);
+  animation: fade-in 0.4s var(--hf-ease-out) backwards;
 }
 
 .search-launch-btn:hover {
@@ -574,7 +574,7 @@ watch(() => astrolabe.visibility.value.visible, (visible) => {
   font-family: inherit;
   outline: none;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-  transition: border-color var(--hf-motion-xl) ease, box-shadow var(--hf-motion-xl) ease, background var(--hf-motion-xl) ease;
+  transition: border-color var(--hf-motion-xl) var(--hf-ease-base), box-shadow var(--hf-motion-xl) var(--hf-ease-base), background var(--hf-motion-xl) var(--hf-ease-base);
 }
 
 .search-input:focus {
@@ -656,7 +656,7 @@ watch(() => astrolabe.visibility.value.visible, (visible) => {
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all var(--hf-motion-xl) ease;
+  transition: all var(--hf-motion-xl) var(--hf-ease-base);
 }
 
 .search-collapse-btn:hover {
@@ -688,7 +688,7 @@ watch(() => astrolabe.visibility.value.visible, (visible) => {
   gap: var(--hf-s-sm);
   padding: var(--hf-s-sm) var(--hf-s-md);
   cursor: pointer;
-  transition: background var(--hf-motion-md) ease;
+  transition: background var(--hf-motion-md) var(--hf-ease-base);
 }
 
 .search-result-item:hover,
@@ -772,7 +772,7 @@ watch(() => astrolabe.visibility.value.visible, (visible) => {
 .recent-caret {
   font-size: var(--hf-f-micro);
   opacity: 0.5;
-  transition: transform var(--hf-motion-md) ease;
+  transition: transform var(--hf-motion-md) var(--hf-ease-base);
 }
 
 .recent-caret.collapsed {
@@ -804,8 +804,8 @@ watch(() => astrolabe.visibility.value.visible, (visible) => {
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all var(--hf-motion-xl) ease;
-  animation: fade-in 0.5s ease-out backwards;
+  transition: all var(--hf-motion-xl) var(--hf-ease-base);
+  animation: fade-in 0.5s var(--hf-ease-out) backwards;
   animation-delay: 0.18s;
 }
 
@@ -832,8 +832,8 @@ watch(() => astrolabe.visibility.value.visible, (visible) => {
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: transform var(--hf-motion-xl) ease;
-  animation: fade-in 0.5s ease-out backwards;
+  transition: transform var(--hf-motion-xl) var(--hf-ease-base);
+  animation: fade-in 0.5s var(--hf-ease-out) backwards;
   animation-delay: 0.05s;
 }
 
@@ -858,7 +858,7 @@ watch(() => astrolabe.visibility.value.visible, (visible) => {
   align-items: center;
   justify-content: center;
   /* 中心搏动：让核心更有生命力 */
-  animation: core-breathe 3.6s ease-in-out infinite;
+  animation: core-breathe 3.6s var(--hf-ease-in-out) infinite;
 }
 
 @keyframes core-breathe {
@@ -878,7 +878,7 @@ watch(() => astrolabe.visibility.value.visible, (visible) => {
   height: 80px;
   border-radius: 50%;
   border: 1px solid rgba(var(--accent-rgb), 0.15);
-  animation: ring-pulse 3s ease-out infinite;
+  animation: ring-pulse 3s var(--hf-ease-out) infinite;
   top: -10px;
   left: -10px;
 }
@@ -926,7 +926,7 @@ watch(() => astrolabe.visibility.value.visible, (visible) => {
   position: absolute;
   inset: 0;
   transform-origin: center center;
-  animation: orbit 160s linear infinite;
+  animation: orbit 160s var(--hf-ease-linear) infinite;
   pointer-events: none;
   will-change: transform;
   z-index: calc(var(--hf-z-local) - 7);
@@ -939,8 +939,8 @@ watch(() => astrolabe.visibility.value.visible, (visible) => {
   z-index: calc(var(--hf-z-local) - 7);
   pointer-events: auto;
   cursor: pointer;
-  transition: transform var(--hf-motion-xl) ease, opacity var(--hf-motion-xl) ease;
-  animation: node-appear 0.5s ease-out backwards;
+  transition: transform var(--hf-motion-xl) var(--hf-ease-base), opacity var(--hf-motion-xl) var(--hf-ease-base);
+  animation: node-appear 0.5s var(--hf-ease-out) backwards;
   animation-delay: var(--node-delay, 0s);
 }
 
@@ -950,7 +950,7 @@ watch(() => astrolabe.visibility.value.visible, (visible) => {
   flex-direction: column;
   align-items: center;
   gap: var(--hf-s-xs);
-  animation: orbit-rev 160s linear infinite;
+  animation: orbit-rev 160s var(--hf-ease-linear) infinite;
   will-change: transform;
 }
 
@@ -980,9 +980,9 @@ watch(() => astrolabe.visibility.value.visible, (visible) => {
   opacity: 0.45;
   transform: translate(-50%, -50%);
   /* 错峰呼吸光晕，让星盘在静止时也有生命力 */
-  animation: node-breathe 4.2s ease-in-out infinite;
+  animation: node-breathe 4.2s var(--hf-ease-in-out) infinite;
   animation-delay: var(--node-delay, 0s);
-  transition: opacity var(--hf-motion-xl) ease;
+  transition: opacity var(--hf-motion-xl) var(--hf-ease-base);
 }
 
 @keyframes node-breathe {
@@ -1002,7 +1002,7 @@ watch(() => astrolabe.visibility.value.visible, (visible) => {
   font-size: calc(18px * var(--inv-scale, 1));
   filter: drop-shadow(0 0 4px rgba(var(--accent-rgb), 0.15));
   opacity: 0.7;
-  transition: opacity var(--hf-motion-xl) ease, filter var(--hf-motion-xl) ease;
+  transition: opacity var(--hf-motion-xl) var(--hf-ease-base), filter var(--hf-motion-xl) var(--hf-ease-base);
 }
 
 .astrolabe-node:hover .node-icon {
@@ -1021,7 +1021,7 @@ watch(() => astrolabe.visibility.value.visible, (visible) => {
   white-space: nowrap;
   letter-spacing: 0.5px;
   text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
-  transition: color var(--hf-motion-xl) ease;
+  transition: color var(--hf-motion-xl) var(--hf-ease-base);
 }
 
 .astrolabe-node:hover .node-label {
@@ -1058,7 +1058,7 @@ watch(() => astrolabe.visibility.value.visible, (visible) => {
 .node-world .node-label {
   font-size: calc(8px * var(--inv-scale, 1));
   opacity: 0;
-  transition: opacity var(--hf-motion-lg) ease;
+  transition: opacity var(--hf-motion-lg) var(--hf-ease-base);
 }
 
 .astrolabe-node:hover .node-label,
@@ -1143,13 +1143,13 @@ watch(() => astrolabe.visibility.value.visible, (visible) => {
   z-index: calc(var(--hf-z-local) - 8);
   transform-origin: center center;
   /* 连线随节点一起公转，始终指向各房间节点 */
-  animation: orbit 160s linear infinite;
+  animation: orbit 160s var(--hf-ease-linear) infinite;
   will-change: transform;
 }
 
 /* 连线流光：虚线沿主链路向外流动，增强星图的「能量流动」感 */
 .connection-lines line {
-  animation: line-flow 1.6s linear infinite;
+  animation: line-flow 1.6s var(--hf-ease-linear) infinite;
 }
 
 @keyframes line-flow {
@@ -1170,7 +1170,7 @@ watch(() => astrolabe.visibility.value.visible, (visible) => {
 /* ---- 过渡动画 ---- */
 .astrolabe-fade-enter-active,
 .astrolabe-fade-leave-active {
-  transition: opacity var(--hf-motion-xl) ease, backdrop-filter var(--hf-motion-xl) ease;
+  transition: opacity var(--hf-motion-xl) var(--hf-ease-base), backdrop-filter var(--hf-motion-xl) var(--hf-ease-base);
 }
 
 .astrolabe-fade-enter-from,

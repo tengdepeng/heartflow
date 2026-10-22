@@ -397,7 +397,7 @@ function copyKeyframes() {
   align-items: center;
   justify-content: center;
   gap: var(--hf-s-xxs);
-  animation: cva-breathe 3s ease-in-out infinite;
+  animation: cva-breathe 3s var(--hf-ease-in-out) infinite;
   transition: box-shadow var(--hf-motion-2xl), background var(--hf-motion-2xl), border var(--hf-motion-2xl);
 }
 .cva-preview--dim { filter: grayscale(0.6) opacity(0.6); animation: none; }

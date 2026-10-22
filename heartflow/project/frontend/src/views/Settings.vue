@@ -1686,7 +1686,7 @@ const astrolabeSearchStyles = ASTROLABE_SEARCH_STYLES
   width: 600px;
   height: 400px;
   background: radial-gradient(ellipse at center, rgba(138, 138, 138, 0.06) 0%, transparent 70%);
-  animation: ambientPulse 6s ease-in-out infinite alternate;
+  animation: ambientPulse 6s var(--hf-ease-in-out) infinite alternate;
 }
 
 @keyframes ambientPulse {
@@ -1735,7 +1735,7 @@ const astrolabeSearchStyles = ASTROLABE_SEARCH_STYLES
   font-size: var(--hf-f-base);
   color: var(--text-muted-alt);
   opacity: 0.7;
-  animation: ornamentSpin 8s linear infinite;
+  animation: ornamentSpin 8s var(--hf-ease-linear) infinite;
 }
 
 @keyframes ornamentSpin {
@@ -1836,7 +1836,7 @@ const astrolabeSearchStyles = ASTROLABE_SEARCH_STYLES
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
   cursor: pointer;
   border: 1px solid transparent;
-  transition: background var(--hf-motion-sm), color var(--hf-motion-sm), transform calc(calc(var(--hf-motion-sm) + 10ms) / var(--hf-animate-speed, 1)) cubic-bezier(0.22, 1, 0.36, 1);
+  transition: background var(--hf-motion-sm), color var(--hf-motion-sm), transform calc(calc(var(--hf-motion-sm) + 10ms) / var(--hf-animate-speed, 1)) var(--hf-ease-smooth);
 }
 .settings-nav__item:hover {
   background: rgba(138, 138, 138, 0.08);
@@ -1904,7 +1904,7 @@ const astrolabeSearchStyles = ASTROLABE_SEARCH_STYLES
   padding: var(--hf-s-xxs);
   border-radius: var(--hf-r-md);
   cursor: default;
-  transition: background var(--hf-motion-md) ease, box-shadow var(--hf-motion-md) ease, opacity var(--hf-motion-md) ease;
+  transition: background var(--hf-motion-md) var(--hf-ease-base), box-shadow var(--hf-motion-md) var(--hf-ease-base), opacity var(--hf-motion-md) var(--hf-ease-base);
 }
 /* 拖拽手柄：独立抓取点，按住 ⠿ 上下拖动改分组顺序；与输入框/删除按钮解耦 */
 .tax-grip {
@@ -1924,7 +1924,7 @@ const astrolabeSearchStyles = ASTROLABE_SEARCH_STYLES
   line-height: 1;
   border-radius: var(--hf-r-xs);
   cursor: grab;
-  transition: opacity var(--hf-motion-md) ease, color var(--hf-motion-md) ease;
+  transition: opacity var(--hf-motion-md) var(--hf-ease-base), color var(--hf-motion-md) var(--hf-ease-base);
 }
 .tax-grip:hover {
   opacity: 0.95;
@@ -1974,7 +1974,7 @@ const astrolabeSearchStyles = ASTROLABE_SEARCH_STYLES
   cursor: pointer;
   font-size: var(--hf-f-base);
   line-height: 1;
-  transition: all var(--hf-motion-md) ease;
+  transition: all var(--hf-motion-md) var(--hf-ease-base);
 }
 .tax-group-del:hover {
   border-color: rgba(220, 80, 80, 0.5);
@@ -1990,7 +1990,7 @@ const astrolabeSearchStyles = ASTROLABE_SEARCH_STYLES
   color: var(--accent);
   cursor: pointer;
   font-size: var(--hf-f-sm);
-  transition: all var(--hf-motion-md) ease;
+  transition: all var(--hf-motion-md) var(--hf-ease-base);
 }
 .tax-group-add:hover {
   background: var(--accent-glow);
@@ -2040,7 +2040,7 @@ const astrolabeSearchStyles = ASTROLABE_SEARCH_STYLES
   text-align: center;
   font-size: var(--hf-f-xs);
   color: var(--accent, #d4a574);
-  transition: transform var(--hf-motion-md) ease;
+  transition: transform var(--hf-motion-md) var(--hf-ease-base);
 }
 .sub-group__heading {
   flex: 1;
@@ -2091,7 +2091,7 @@ const astrolabeSearchStyles = ASTROLABE_SEARCH_STYLES
   padding: 0 var(--hf-s-md);
   border: 1px solid var(--border-light, rgba(138, 138, 138, 0.25));
   backdrop-filter: blur(2px);
-  transition: background calc(var(--hf-motion-sm) - 30ms) ease;
+  transition: background calc(var(--hf-motion-sm) - 30ms) var(--hf-ease-base);
 }
 .edge-bar-preview__bar--top {
   top: 0;
@@ -2173,7 +2173,7 @@ const astrolabeSearchStyles = ASTROLABE_SEARCH_STYLES
   height: 18px;
   border-radius: 50%;
   background: var(--text-bright);
-  transition: transform var(--hf-motion-lg) ease, background var(--hf-motion-lg) ease;
+  transition: transform var(--hf-motion-lg) var(--hf-ease-base), background var(--hf-motion-lg) var(--hf-ease-base);
 }
 .switch.on {
   background: rgba(124, 92, 252, 0.35);
@@ -2581,7 +2581,7 @@ const astrolabeSearchStyles = ASTROLABE_SEARCH_STYLES
 }
 
 .settings-section {
-  animation: sectionFadeIn 0.5s ease-out both;
+  animation: sectionFadeIn 0.5s var(--hf-ease-out) both;
 }
 
 .settings-section:nth-child(2) {
@@ -2694,7 +2694,7 @@ const astrolabeSearchStyles = ASTROLABE_SEARCH_STYLES
   color: inherit;
   cursor: pointer;
   text-align: left;
-  transition: all calc(var(--hf-motion-md) - 20ms) ease;
+  transition: all calc(var(--hf-motion-md) - 20ms) var(--hf-ease-base);
 }
 
 .opmode-option:hover {

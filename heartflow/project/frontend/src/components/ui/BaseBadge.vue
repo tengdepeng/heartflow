@@ -78,10 +78,10 @@ function onClose(e: MouseEvent) {
   user-select: none;
   border: 1px solid transparent;
   transition:
-    background-color calc(calc(var(--hf-motion-md) - 20ms) / var(--hf-animate-speed, 1)) ease,
-    border-color calc(calc(var(--hf-motion-md) - 20ms) / var(--hf-animate-speed, 1)) ease,
-    color calc(calc(var(--hf-motion-md) - 20ms) / var(--hf-animate-speed, 1)) ease,
-    box-shadow calc(calc(var(--hf-motion-md) - 20ms) / var(--hf-animate-speed, 1)) ease;
+    background-color calc(calc(var(--hf-motion-md) - 20ms) / var(--hf-animate-speed, 1)) var(--hf-ease-base),
+    border-color calc(calc(var(--hf-motion-md) - 20ms) / var(--hf-animate-speed, 1)) var(--hf-ease-base),
+    color calc(calc(var(--hf-motion-md) - 20ms) / var(--hf-animate-speed, 1)) var(--hf-ease-base),
+    box-shadow calc(calc(var(--hf-motion-md) - 20ms) / var(--hf-animate-speed, 1)) var(--hf-ease-base);
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -219,8 +219,8 @@ function onClose(e: MouseEvent) {
   cursor: pointer;
   opacity: 0.6;
   transition:
-    background-color calc(var(--hf-motion-sm) / var(--hf-animate-speed, 1)) ease,
-    opacity calc(var(--hf-motion-sm) / var(--hf-animate-speed, 1)) ease;
+    background-color calc(var(--hf-motion-sm) / var(--hf-animate-speed, 1)) var(--hf-ease-base),
+    opacity calc(var(--hf-motion-sm) / var(--hf-animate-speed, 1)) var(--hf-ease-base);
 }
 @media (hover: hover) {
   .hf-badge__close:hover {

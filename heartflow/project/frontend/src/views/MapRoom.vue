@@ -401,7 +401,7 @@ onBeforeUnmount(() => {
   flex-direction: column;
   gap: var(--hf-s-xs);
   text-align: center;
-  transition: all var(--hf-motion-lg) ease;
+  transition: all var(--hf-motion-lg) var(--hf-ease-base);
 }
 .ov-card:hover {
   background: rgba(55, 48, 40, 0.5);
@@ -454,7 +454,7 @@ onBeforeUnmount(() => {
   stroke: rgba(0, 0, 0, 0.3);
   stroke-width: 0.3;
   cursor: pointer;
-  transition: r var(--hf-motion-md) ease;
+  transition: r var(--hf-motion-md) var(--hf-ease-base);
 }
 .map-point circle.focused { stroke: #fff; stroke-width: 0.9; }
 .map-hint {

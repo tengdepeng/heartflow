@@ -256,7 +256,7 @@ onMounted(() => {
 /* 时间带点 */
 .band-dot {
   cursor: pointer;
-  transition: transform var(--hf-motion-sm) ease;
+  transition: transform var(--hf-motion-sm) var(--hf-ease-base);
 }
 
 .band-dot:hover {
@@ -270,7 +270,7 @@ onMounted(() => {
 }
 
 .dot-glow {
-  animation: pulse-glow 2s ease-in-out infinite;
+  animation: pulse-glow 2s var(--hf-ease-in-out) infinite;
 }
 
 @keyframes pulse-glow {
@@ -282,7 +282,7 @@ onMounted(() => {
 .corridor-tooltip {
   pointer-events: none;
   opacity: 0;
-  transition: opacity var(--hf-motion-sm) ease;
+  transition: opacity var(--hf-motion-sm) var(--hf-ease-base);
 }
 
 .corridor-tooltip-visible {

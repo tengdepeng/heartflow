@@ -892,7 +892,7 @@ onUnmounted(() => {
      全屏容器反复样式失效→合成层重提交，真机（Android WebView）表现为结晶层高频频闪。
      --cb-cycle/--cb-amp 由 useCanvasBreathing 低频注入（仅 intensity 变化时更新）。
      scale() 动画保持 stacking context（3D 切换按钮已 Teleport 出 body 不受困）。 */
-  animation: canvas-breathe var(--cb-cycle, 12000ms) ease-in-out infinite;
+  animation: canvas-breathe var(--cb-cycle, 12000ms) var(--hf-ease-in-out) infinite;
   animation-play-state: var(--cb-play, running);
   will-change: transform, opacity;
 }
@@ -910,7 +910,7 @@ onUnmounted(() => {
     inset 0 0 60px color-mix(in srgb, var(--glow-color, #d4a574) 30%, transparent),
     inset 0 0 120px color-mix(in srgb, var(--glow-color, #d4a574) 15%, transparent);
   opacity: 0;
-  animation: canvas-glow var(--cb-cycle, 12000ms) ease-in-out infinite;
+  animation: canvas-glow var(--cb-cycle, 12000ms) var(--hf-ease-in-out) infinite;
   animation-play-state: var(--cb-play, running);
   will-change: opacity;
 }
@@ -940,7 +940,7 @@ onUnmounted(() => {
   height: 100%;
   pointer-events: none;
   z-index: var(--z-base, 0);
-  transition: opacity calc(var(--hf-motion-2xl) + 100ms) ease;
+  transition: opacity calc(var(--hf-motion-2xl) + 100ms) var(--hf-ease-base);
 }
 
 /* 世界壳背景层 — 宅院/星辰/海天等场景策略绘制（里程碑B）。
@@ -984,10 +984,10 @@ onUnmounted(() => {
   background: radial-gradient(ellipse at 50% 48%, var(--bg-surface) 0%, transparent 70%);
 }
 .canvas-room--grid .crystal-node {
-  transition: transform var(--hf-motion-3xl) cubic-bezier(0.34, 1.56, 0.64, 1),
-              opacity var(--hf-motion-3xl) ease,
-              left calc(var(--hf-motion-3xl) + 200ms) ease,
-              top calc(var(--hf-motion-3xl) + 200ms) ease;
+  transition: transform var(--hf-motion-3xl) var(--hf-ease-spring),
+              opacity var(--hf-motion-3xl) var(--hf-ease-base),
+              left calc(var(--hf-motion-3xl) + 200ms) var(--hf-ease-base),
+              top calc(var(--hf-motion-3xl) + 200ms) var(--hf-ease-base);
 }
 .canvas-room--grid .empty-hint.layout-hint {
   opacity: 0.5;
@@ -996,7 +996,7 @@ onUnmounted(() => {
 
 /* 切换布局时的结晶重排脉冲（脉冲触发状态由 App.vue 控制簇经画布 store 共享） */
 .canvas-room.is-rearranging .crystal-node {
-  animation: crystal-pulse 0.7s ease;
+  animation: crystal-pulse 0.7s var(--hf-ease-base);
 }
 @keyframes crystal-pulse {
   0% { transform: translate(-50%, -50%) scale(1); filter: drop-shadow(0 0 6px currentColor); }
@@ -1046,7 +1046,7 @@ onUnmounted(() => {
   z-index: calc(var(--hf-z-local) - 8);
   /* 居中 + 缩放放外层，保留 0.6s 缓动（入场/模式切换原样）；浮动交由内层 .crystal-float */
   transform: translate(-50%, -50%) scale(var(--crystal-scale, 1));
-  transition: transform var(--hf-motion-3xl) cubic-bezier(0.34, 1.56, 0.64, 1), opacity var(--hf-motion-3xl) ease;
+  transition: transform var(--hf-motion-3xl) var(--hf-ease-spring), opacity var(--hf-motion-3xl) var(--hf-ease-base);
   will-change: transform;
 }
 .crystal-float {
@@ -1056,7 +1056,7 @@ onUnmounted(() => {
      原先由 floatLoop 每 50ms 遍历结晶写 --float-y，主线程开销大且只有 20fps。 */
   transform: translateY(var(--float-y, 0px));
   will-change: transform;
-  animation: crystal-float 12.566s ease-in-out infinite;
+  animation: crystal-float 12.566s var(--hf-ease-in-out) infinite;
   animation-delay: var(--float-delay, 0s);
 }
 

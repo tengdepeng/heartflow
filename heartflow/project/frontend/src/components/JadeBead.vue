@@ -261,7 +261,7 @@ function particleStyle(i: number) {
   inset: -40px;
   border-radius: 50%;
   background: radial-gradient(circle at 50% 50%, rgba(180,150,100,0.06) 0%, transparent 70%);
-  animation: aura-breathe 8s ease-in-out infinite;
+  animation: aura-breathe 8s var(--hf-ease-in-out) infinite;
 }
 
 .bead--focusing .bead-aura {
@@ -285,7 +285,7 @@ function particleStyle(i: number) {
   height: 140px;
   cursor: pointer;
   filter: drop-shadow(0 0 16px rgba(180,150,100,0.25));
-  transition: transform var(--hf-motion-xl) ease;
+  transition: transform var(--hf-motion-xl) var(--hf-ease-base);
 }
 
 .bead-svg:active {
@@ -303,7 +303,7 @@ function particleStyle(i: number) {
 /* 玉珠呼吸 */
 .bead-body {
   transform-origin: 100px 100px;
-  animation: bead-breathe 6s ease-in-out infinite;
+  animation: bead-breathe 6s var(--hf-ease-in-out) infinite;
 }
 
 .bead--focusing .bead-body {
@@ -317,7 +317,7 @@ function particleStyle(i: number) {
 
 .bead-ring {
   transform-origin: 100px 100px;
-  animation: ring-pulse 4s ease-in-out infinite;
+  animation: ring-pulse 4s var(--hf-ease-in-out) infinite;
 }
 
 @keyframes ring-pulse {
@@ -327,7 +327,7 @@ function particleStyle(i: number) {
 
 /* 进度弧 */
 .bead-progress {
-  transition: stroke-dashoffset var(--hf-motion-xl) ease;
+  transition: stroke-dashoffset var(--hf-motion-xl) var(--hf-ease-base);
 }
 
 /* 玉白核：柔和发光心（对调后：大珠 = 月华光晕 + 玉白核） */
@@ -373,7 +373,7 @@ function particleStyle(i: number) {
   height: var(--particle-size, 4px);
   border-radius: 50%;
   background: rgba(180,150,100,0.5);
-  animation: particle-twinkle 3s ease-in-out infinite;
+  animation: particle-twinkle 3s var(--hf-ease-in-out) infinite;
   animation-delay: var(--particle-delay, 0s);
 }
 
@@ -393,7 +393,7 @@ function particleStyle(i: number) {
   height: 200px;
   border-radius: 50%;
   border: 1px solid rgba(255,200,100,0.5);
-  animation: pulse-expand 1.8s ease-out forwards;
+  animation: pulse-expand 1.8s var(--hf-ease-out) forwards;
   pointer-events: none;
 }
 
@@ -435,7 +435,7 @@ function particleStyle(i: number) {
   transform: translate(-50%, -50%);
   border-radius: 50%;
   border: 1px solid rgba(180, 205, 235, 0.22);
-  animation: bead-ripple 7s ease-out infinite;
+  animation: bead-ripple 7s var(--hf-ease-out) infinite;
   /* scale(0.62→1.5) 大幅缩放：提升合成层，避免每帧重光栅化（移动端闪烁/掉帧） */
   will-change: transform, opacity;
 }

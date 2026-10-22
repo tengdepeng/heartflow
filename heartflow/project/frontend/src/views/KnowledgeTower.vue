@@ -540,7 +540,7 @@ const lifeCycle = lifeCyclePerception()
 
 /* 星空闪烁 */
 .kt-star {
-  animation: kt-star-twinkle 4s ease-in-out infinite;
+  animation: kt-star-twinkle 4s var(--hf-ease-in-out) infinite;
 }
 .kt-star--1 { animation-delay: 0s; }
 .kt-star--2 { animation-delay: -0.3s; }
@@ -563,7 +563,7 @@ const lifeCycle = lifeCyclePerception()
 
 /* 星座连线呼吸 */
 .kt-constellation {
-  animation: kt-const-breathe 6s ease-in-out infinite;
+  animation: kt-const-breathe 6s var(--hf-ease-in-out) infinite;
 }
 @keyframes kt-const-breathe {
   0%, 100% { opacity: 0.02; }
@@ -572,7 +572,7 @@ const lifeCycle = lifeCyclePerception()
 
 /* 灵感碎片漂浮 */
 .kt-shard {
-  animation: kt-shard-float 7s ease-in-out infinite;
+  animation: kt-shard-float 7s var(--hf-ease-in-out) infinite;
 }
 .kt-shard--1 { animation-delay: 0s; }
 .kt-shard--2 { animation-delay: -1.5s; }

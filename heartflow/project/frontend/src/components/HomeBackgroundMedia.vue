@@ -307,7 +307,7 @@ const snowParticles = computed(() =>
   /* 超级自定义：全局自定义背景强度，默认 1 与现状一致（0 时完全透出壳层底色） */
   opacity: var(--app-bg-alpha, 1);
   /* 强度滑块改动时平滑过渡，与氛围层同源手感 */
-  transition: opacity calc(var(--hf-motion-3xl) + 100ms) ease;
+  transition: opacity calc(var(--hf-motion-3xl) + 100ms) var(--hf-ease-base);
 }
 
 /* 媒体层：稳定保活容器，显隐由 v-show 控制（不销毁 video 元素） */
@@ -325,7 +325,7 @@ const snowParticles = computed(() =>
   transform: scale(1.02);
   filter: saturate(0.94) brightness(0.55);
   opacity: 0;
-  animation: background-fade-in 0.6s ease forwards;
+  animation: background-fade-in 0.6s var(--hf-ease-base) forwards;
 }
 
 .home-background-media__asset--video {
@@ -364,14 +364,14 @@ const snowParticles = computed(() =>
   position: absolute;
   inset: 0;
   opacity: 0;
-  animation: background-fade-in 0.8s ease forwards;
+  animation: background-fade-in 0.8s var(--hf-ease-base) forwards;
 }
 
 /* ---- 渐变背景层 ---- */
 .bg-gradient {
   position: absolute;
   inset: 0;
-  animation: background-fade-in 0.8s ease forwards;
+  animation: background-fade-in 0.8s var(--hf-ease-base) forwards;
 }
 
 .home-background-media__veil--gradient {
@@ -435,7 +435,7 @@ const snowParticles = computed(() =>
   border-radius: 50%;
   background: radial-gradient(circle, rgba(255, 220, 140, 0.9), rgba(255, 200, 100, 0.3));
   box-shadow: 0 0 6px 2px rgba(255, 200, 100, 0.3);
-  animation: float-up-glow ease-in-out infinite;
+  animation: float-up-glow var(--hf-ease-in-out) infinite;
 }
 
 @keyframes float-up-glow {
@@ -486,7 +486,7 @@ const snowParticles = computed(() =>
   border-radius: 50%;
   background: #ffffff;
   box-shadow: 0 0 4px 1px rgba(200, 220, 255, 0.5);
-  animation: twinkle ease-in-out infinite;
+  animation: twinkle var(--hf-ease-in-out) infinite;
 }
 
 @keyframes twinkle {
@@ -535,7 +535,7 @@ const snowParticles = computed(() =>
   border-radius: 2px 50% 2px 50%;
   background: linear-gradient(135deg, #c47030, #a05020);
   opacity: 0.7;
-  animation: fall-leaf linear infinite;
+  animation: fall-leaf var(--hf-ease-linear) infinite;
 }
 
 @keyframes fall-leaf {
@@ -595,7 +595,7 @@ const snowParticles = computed(() =>
   height: 12px;
   border-radius: 0;
   background: linear-gradient(180deg, transparent, rgba(180, 200, 230, 0.5), rgba(180, 200, 230, 0.3));
-  animation: rain-fall linear infinite;
+  animation: rain-fall var(--hf-ease-linear) infinite;
 }
 
 @keyframes rain-fall {
@@ -655,7 +655,7 @@ const snowParticles = computed(() =>
 .particle--snow {
   background: rgba(220, 230, 255, 0.8);
   box-shadow: 0 0 4px 1px rgba(200, 220, 255, 0.15);
-  animation: snow-fall linear infinite;
+  animation: snow-fall var(--hf-ease-linear) infinite;
 }
 
 @keyframes snow-fall {

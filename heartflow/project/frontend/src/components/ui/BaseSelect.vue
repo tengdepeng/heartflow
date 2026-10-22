@@ -81,9 +81,9 @@ function onChange(e: Event) {
   font-size: var(--hf-f-base);
   cursor: pointer;
   transition:
-    border-color calc(calc(var(--hf-motion-md) - 20ms) / var(--hf-animate-speed, 1)) ease,
-    box-shadow calc(calc(var(--hf-motion-md) - 20ms) / var(--hf-animate-speed, 1)) ease,
-    background-color calc(calc(var(--hf-motion-md) - 20ms) / var(--hf-animate-speed, 1)) ease;
+    border-color calc(calc(var(--hf-motion-md) - 20ms) / var(--hf-animate-speed, 1)) var(--hf-ease-base),
+    box-shadow calc(calc(var(--hf-motion-md) - 20ms) / var(--hf-animate-speed, 1)) var(--hf-ease-base),
+    background-color calc(calc(var(--hf-motion-md) - 20ms) / var(--hf-animate-speed, 1)) var(--hf-ease-base);
   /* Firefox 去原生箭头 */
   -moz-appearance: none;
   text-overflow: ellipsis;
@@ -121,7 +121,7 @@ function onChange(e: Event) {
   font-size: var(--hf-f-xs);
   line-height: 1;
   pointer-events: none;
-  transition: color calc(calc(var(--hf-motion-md) - 20ms) / var(--hf-animate-speed, 1)) ease;
+  transition: color calc(calc(var(--hf-motion-md) - 20ms) / var(--hf-animate-speed, 1)) var(--hf-ease-base);
 }
 @media (hover: hover) {
   .hf-select:hover:not(:disabled) + .hf-select__arrow,

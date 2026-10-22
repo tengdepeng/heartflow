@@ -180,7 +180,7 @@ function useTemplate(type: DialogueTemplateType): void {
   background: rgba(196, 160, 184, 0.1);
   border: 1px solid rgba(196, 160, 184, 0.18);
   cursor: pointer;
-  transition: background var(--hf-motion-md) ease;
+  transition: background var(--hf-motion-md) var(--hf-ease-base);
 }
 .dtp-rec:hover {
   background: rgba(196, 160, 184, 0.18);
@@ -345,7 +345,7 @@ function useTemplate(type: DialogueTemplateType): void {
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: background var(--hf-motion-md) ease;
+  transition: background var(--hf-motion-md) var(--hf-ease-base);
 }
 .dtp-use:hover {
   background: rgba(196, 160, 184, 0.22);
@@ -363,7 +363,7 @@ function useTemplate(type: DialogueTemplateType): void {
   background: rgba(196, 160, 184, 0.12);
   color: rgba(240, 242, 255, 0.85);
   cursor: pointer;
-  transition: background var(--hf-motion-md) ease;
+  transition: background var(--hf-motion-md) var(--hf-ease-base);
 }
 .dtp-btn:hover {
   background: rgba(196, 160, 184, 0.22);

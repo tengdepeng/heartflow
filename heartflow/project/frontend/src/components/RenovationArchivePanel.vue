@@ -276,7 +276,7 @@ function formatTime(ts: string): string {
   height: 100%;
   border-radius: var(--hf-r-pill);
   background: linear-gradient(90deg, #c4956a, #f0c040);
-  transition: width var(--hf-motion-2xl) ease;
+  transition: width var(--hf-motion-2xl) var(--hf-ease-base);
 }
 
 .rnp-health-reasons {

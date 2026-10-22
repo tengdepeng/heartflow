@@ -213,7 +213,7 @@ function statusLabel(s: WordStatus) {
   height: 100%;
   border-radius: var(--hf-r-hair);
   background: linear-gradient(90deg, #8a9a7a, #c9d6b8);
-  transition: width var(--hf-motion-2xl) ease;
+  transition: width var(--hf-motion-2xl) var(--hf-ease-base);
 }
 .vb-plan-hint {
   font-size: var(--hf-f-xs);

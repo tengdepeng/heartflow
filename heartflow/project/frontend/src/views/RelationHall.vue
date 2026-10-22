@@ -1207,7 +1207,7 @@ function savePerson() {
   flex-direction: column;
   gap: var(--hf-s-xs);
   text-align: left;
-  transition: all var(--hf-motion-lg) ease;
+  transition: all var(--hf-motion-lg) var(--hf-ease-base);
 }
 
 .overview-card:hover {
@@ -1367,7 +1367,7 @@ function savePerson() {
   font-family: inherit;
   text-align: left;
   cursor: pointer;
-  transition: all var(--hf-motion-md) ease;
+  transition: all var(--hf-motion-md) var(--hf-ease-base);
 }
 
 .ro-item:hover {
@@ -1515,7 +1515,7 @@ function savePerson() {
   border: 1px solid var(--conn-color, rgba(var(--accent-rgb), 0.2));
   background: var(--card-bg);
   cursor: pointer;
-  transition: all var(--hf-motion-lg) ease;
+  transition: all var(--hf-motion-lg) var(--hf-ease-base);
 }
 
 .net-node:hover {
@@ -1559,7 +1559,7 @@ function savePerson() {
   border: 1px solid;
   background: rgba(var(--bg-card-rgb), 0.35);
   cursor: pointer;
-  transition: all var(--hf-motion-lg) ease;
+  transition: all var(--hf-motion-lg) var(--hf-ease-base);
 }
 
 .person-card:hover {
@@ -2177,11 +2177,11 @@ function savePerson() {
    过渡动画
    ============================================================ */
 .modal-enter-active {
-  transition: all var(--hf-motion-md) ease-out;
+  transition: all var(--hf-motion-md) var(--hf-ease-out);
 }
 
 .modal-leave-active {
-  transition: all var(--hf-motion-sm) ease-in;
+  transition: all var(--hf-motion-sm) var(--hf-ease-in);
 }
 
 .modal-enter-from,
@@ -2217,7 +2217,7 @@ function savePerson() {
   font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
-  transition: all var(--hf-motion-lg) ease;
+  transition: all var(--hf-motion-lg) var(--hf-ease-base);
   letter-spacing: 0.5px;
 }
 
@@ -2321,7 +2321,7 @@ function savePerson() {
   border-radius: var(--hf-r-lg);
   background: rgba(var(--bg-card-rgb), 0.35);
   border: 1px solid;
-  transition: all var(--hf-motion-lg) ease;
+  transition: all var(--hf-motion-lg) var(--hf-ease-base);
 }
 
 .ms-card:hover {

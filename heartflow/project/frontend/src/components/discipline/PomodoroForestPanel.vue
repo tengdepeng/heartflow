@@ -460,7 +460,7 @@ onMounted(() => {
   height: 100%;
   border-radius: var(--hf-r-hair);
   background: rgba(var(--accent-rgb, 212, 165, 116), 0.8);
-  transition: width var(--hf-motion-2xl) ease;
+  transition: width var(--hf-motion-2xl) var(--hf-ease-base);
 }
 .pfp-fq-dim-bar.missing {
   background: rgba(148, 163, 184, 0.45);
@@ -522,7 +522,7 @@ onMounted(() => {
   height: 100%;
   border-radius: var(--hf-r-hair);
   background: linear-gradient(90deg, rgba(var(--accent-rgb, 212, 165, 116), 0.5), rgba(var(--accent-rgb, 212, 165, 116), 0.9));
-  transition: width var(--hf-motion-2xl) ease;
+  transition: width var(--hf-motion-2xl) var(--hf-ease-base);
 }
 .pfp-hotspot-count { flex: 0 0 auto; min-width: 26px; text-align: right; }
 .pfp-intr-hint {

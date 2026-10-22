@@ -221,7 +221,7 @@ function toggle(e: HanziEntry) {
 
 .hz-stroke { margin-bottom: var(--hf-s-md); }
 .hz-hist { display: flex; align-items: flex-end; gap: var(--hf-s-xxs); height: 44px; margin-bottom: var(--hf-s-sm); padding: 0 var(--hf-s-xxs); }
-.hz-bar { flex: 1; min-width: 2px; background: rgba(255,255,255,0.12); border-radius: var(--hf-r-hair) var(--hf-r-hair) 0 0; transition: background var(--hf-motion-sm) ease; }
+.hz-bar { flex: 1; min-width: 2px; background: rgba(255,255,255,0.12); border-radius: var(--hf-r-hair) var(--hf-r-hair) 0 0; transition: background var(--hf-motion-sm) var(--hf-ease-base); }
 .hz-bar.on { background: rgba(var(--accent-rgb), 0.55); }
 .hz-range { display: flex; align-items: center; gap: var(--hf-s-sm); margin: var(--hf-s-xs) 0; }
 .hz-range-lab { font-size: var(--hf-f-xs); opacity: 0.7; min-width: 56px; }

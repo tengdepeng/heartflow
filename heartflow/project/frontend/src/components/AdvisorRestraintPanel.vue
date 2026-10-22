@@ -117,7 +117,7 @@ onUnmounted(() => {
   box-shadow: 0 0 8px 1px currentColor;
 }
 .arp-status.is-active .arp-status-dot {
-  animation: arp-breathe 2.4s ease-in-out infinite;
+  animation: arp-breathe 2.4s var(--hf-ease-in-out) infinite;
 }
 @keyframes arp-breathe {
   0%, 100% { opacity: 0.5; box-shadow: 0 0 5px 0px currentColor; }

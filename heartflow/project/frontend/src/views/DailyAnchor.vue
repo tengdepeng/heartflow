@@ -1018,7 +1018,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
     radial-gradient(1.5px 1.5px at 50% 50%, rgba(var(--accent-rgb), 0.05), transparent),
     radial-gradient(1px 1px at 70% 60%, rgba(var(--accent-rgb), 0.04), transparent),
     radial-gradient(1px 1px at 30% 70%, rgba(var(--accent-rgb), 0.05), transparent);
-  animation: dustFloat 12s ease-in-out infinite;
+  animation: dustFloat 12s var(--hf-ease-in-out) infinite;
 }
 
 @keyframes dustFloat {
@@ -1098,7 +1098,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
   color: var(--accent, #d4a574);
   opacity: 0.45;
   text-shadow: 0 0 6px rgba(var(--accent-rgb), 0.2);
-  animation: diamondPulse 3s ease-in-out infinite;
+  animation: diamondPulse 3s var(--hf-ease-in-out) infinite;
 }
 
 @keyframes diamondPulse {
@@ -1169,7 +1169,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
   flex-direction: column;
   gap: var(--hf-s-xs);
   text-align: left;
-  transition: all var(--hf-motion-xl) ease;
+  transition: all var(--hf-motion-xl) var(--hf-ease-base);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
   position: relative;
   overflow: hidden;
@@ -1236,7 +1236,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
   border: 1px dashed rgba(var(--accent-rgb), 0.08);
   padding: var(--hf-s-lg);
   background: rgba(var(--bg-card-rgb), 0.25);
-  transition: all var(--hf-motion-2xl) ease;
+  transition: all var(--hf-motion-2xl) var(--hf-ease-base);
   overflow: hidden;
 }
 
@@ -1256,7 +1256,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
       transparent 6px
     );
   background-size: 200% 100%;
-  animation: waterShimmer 6s linear infinite;
+  animation: waterShimmer 6s var(--hf-ease-linear) infinite;
   pointer-events: none;
 }
 
@@ -1306,7 +1306,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
   background: rgba(var(--bg-card-rgb), 0.55);
   font-size: var(--hf-f-sm);
   color: var(--text-bright);
-  animation: poolFloat 3s ease-in-out infinite;
+  animation: poolFloat 3s var(--hf-ease-in-out) infinite;
   flex-wrap: wrap;
   border: 1px solid rgba(var(--accent-rgb), 0.06);
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
@@ -1605,7 +1605,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
   border-radius: var(--hf-r-lg);
   background: rgba(var(--bg-card-rgb), 0.35);
   border: 1px solid rgba(var(--accent-rgb), 0.06);
-  transition: all var(--hf-motion-lg) ease;
+  transition: all var(--hf-motion-lg) var(--hf-ease-base);
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
   position: relative;
   overflow: hidden;
@@ -1715,7 +1715,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
   justify-content: flex-end;
   align-self: flex-start;
   margin-left: auto;
-  transition: opacity var(--hf-motion-md) ease, transform var(--hf-motion-md) ease;
+  transition: opacity var(--hf-motion-md) var(--hf-ease-base), transform var(--hf-motion-md) var(--hf-ease-base);
 }
 
 .anchor-action {
@@ -1827,7 +1827,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
   inset: 0;
   border-radius: var(--hf-r-lg);
   background: radial-gradient(ellipse 40% 50% at 50% 50%, rgba(90, 184, 160, 0.02) 0%, transparent 60%);
-  animation: doneGlow 4s ease-in-out infinite;
+  animation: doneGlow 4s var(--hf-ease-in-out) infinite;
   pointer-events: none;
 }
 
@@ -1923,11 +1923,11 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
 /* ============================================================
    过渡动画
    ============================================================ */
-.anchor-drift-enter-active { transition: all var(--hf-motion-2xl) ease-out; }
-.anchor-drift-leave-active { transition: all var(--hf-motion-lg) ease-in; }
+.anchor-drift-enter-active { transition: all var(--hf-motion-2xl) var(--hf-ease-out); }
+.anchor-drift-leave-active { transition: all var(--hf-motion-lg) var(--hf-ease-in); }
 .anchor-drift-enter-from { opacity: 0; transform: translateX(-16px); }
 .anchor-drift-leave-to { opacity: 0; transform: translateX(16px); }
-.anchor-drift-move { transition: transform var(--hf-motion-xl) ease; }
+.anchor-drift-move { transition: transform var(--hf-motion-xl) var(--hf-ease-base); }
 
 /* ============================================================
    空状态 — 温暖等待
@@ -1957,8 +1957,8 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
   background: rgba(var(--bg-card-rgb), 0.3);
   border: 1px solid rgba(var(--accent-rgb), 0.07);
   border-left: 3px solid rgba(var(--accent-rgb), 0.3);
-  animation: relatedFadeIn 0.3s ease-out;
-  transition: all var(--hf-motion-lg) ease;
+  animation: relatedFadeIn 0.3s var(--hf-ease-out);
+  transition: all var(--hf-motion-lg) var(--hf-ease-base);
 }
 
 .related-card:hover {
@@ -2053,8 +2053,8 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
   border-radius: var(--hf-r-md);
   background: rgba(var(--bg-card-rgb), 0.4);
   border-left: 2px solid rgba(var(--accent-rgb), 0.3);
-  animation: crsFadeIn 0.3s ease-out;
-  transition: all var(--hf-motion-lg) ease;
+  animation: crsFadeIn 0.3s var(--hf-ease-out);
+  transition: all var(--hf-motion-lg) var(--hf-ease-base);
 }
 
 .crs-item:hover {
@@ -2124,7 +2124,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
   flex-direction: column;
   gap: var(--hf-s-xs);
   text-align: center;
-  transition: all var(--hf-motion-xl) ease;
+  transition: all var(--hf-motion-xl) var(--hf-ease-base);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
   position: relative;
   overflow: hidden;
@@ -2170,7 +2170,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
   background: rgba(var(--bg-card-rgb), 0.45);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
   box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08), inset 0 0 16px rgba(var(--accent-rgb), 0.02);
-  animation: journalFadeIn 0.3s ease-out;
+  animation: journalFadeIn 0.3s var(--hf-ease-out);
 }
 
 @keyframes journalFadeIn {
@@ -2276,7 +2276,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
 .journal-saved-hint {
   font-size: var(--hf-f-xs);
   color: rgba(90, 184, 160, 0.6);
-  animation: journalHintFade 0.3s ease-out;
+  animation: journalHintFade 0.3s var(--hf-ease-out);
 }
 
 @keyframes journalHintFade {
@@ -2313,7 +2313,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
   background: rgba(var(--bg-card-rgb), 0.35);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
-  animation: reviewFadeIn 0.3s ease-out;
+  animation: reviewFadeIn 0.3s var(--hf-ease-out);
 }
 
 @keyframes reviewFadeIn {
@@ -2436,7 +2436,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
 .rpr-bar-fill {
   height: 100%;
   border-radius: var(--hf-r-hair);
-  transition: width var(--hf-motion-3xl) ease;
+  transition: width var(--hf-motion-3xl) var(--hf-ease-base);
 }
 
 .rpr-value {
@@ -2531,7 +2531,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
   background: rgba(var(--bg-card-rgb), 0.45);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
   box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
-  animation: reviewFadeIn 0.3s ease-out;
+  animation: reviewFadeIn 0.3s var(--hf-ease-out);
 }
 
 .batch-header {
@@ -2886,7 +2886,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
   border-radius: var(--hf-r-md);
   background: rgba(var(--bg-card-rgb), 0.5);
   border: 1px solid rgba(var(--accent-rgb), 0.06);
-  animation: reviewFadeIn 0.3s ease-out;
+  animation: reviewFadeIn 0.3s var(--hf-ease-out);
 }
 
 /* ---- 标签趋势（近7天）---- */
@@ -2926,7 +2926,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
   height: 100%;
   border-radius: var(--hf-r-xs);
   background: linear-gradient(90deg, rgba(var(--accent-rgb), 0.45), var(--accent, #d4a574));
-  transition: width var(--hf-motion-3xl) ease;
+  transition: width var(--hf-motion-3xl) var(--hf-ease-base);
   box-shadow: 0 0 6px rgba(var(--accent-rgb), 0.12);
 }
 
@@ -2956,7 +2956,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
   justify-content: center;
   gap: var(--hf-s-xxs);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
-  transition: transform var(--hf-motion-md) ease, border-color var(--hf-motion-md) ease;
+  transition: transform var(--hf-motion-md) var(--hf-ease-base), border-color var(--hf-motion-md) var(--hf-ease-base);
 }
 
 .heat-cell:hover {

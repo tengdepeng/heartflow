@@ -146,7 +146,7 @@ const { entranceRef, entranceClass } = useViewEntrance()
   color: var(--text-primary, #e8e0d8);
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  transition: border-color var(--hf-motion-md) ease, background var(--hf-motion-md) ease;
+  transition: border-color var(--hf-motion-md) var(--hf-ease-base), background var(--hf-motion-md) var(--hf-ease-base);
 }
 .tab:hover {
   border-color: rgba(212, 165, 116, 0.3);

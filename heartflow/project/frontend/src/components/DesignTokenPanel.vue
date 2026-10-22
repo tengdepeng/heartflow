@@ -391,7 +391,7 @@ function roomGroups(roomId: string): string[] {
   border-radius: var(--hf-r-md, 10px);
   color: var(--text-medium);
   cursor: pointer;
-  transition: border-color calc(var(--hf-motion-md) - 20ms) ease, color calc(var(--hf-motion-md) - 20ms) ease, background-color calc(var(--hf-motion-md) - 20ms) ease;
+  transition: border-color calc(var(--hf-motion-md) - 20ms) var(--hf-ease-base), color calc(var(--hf-motion-md) - 20ms) var(--hf-ease-base), background-color calc(var(--hf-motion-md) - 20ms) var(--hf-ease-base);
 }
 .dt-scope-tab.is-active {
   border-color: var(--accent-dim);
@@ -440,7 +440,7 @@ function roomGroups(roomId: string): string[] {
   color: var(--text-primary);
   font-size: var(--hf-f-sm, 13px);
   cursor: pointer;
-  transition: border-color calc(var(--hf-motion-md) - 20ms) ease, background-color calc(var(--hf-motion-md) - 20ms) ease;
+  transition: border-color calc(var(--hf-motion-md) - 20ms) var(--hf-ease-base), background-color calc(var(--hf-motion-md) - 20ms) var(--hf-ease-base);
 }
 .dt-btn:hover:not(:disabled) { border-color: var(--accent-dim); }
 .dt-btn:disabled { opacity: 0.45; cursor: not-allowed; }

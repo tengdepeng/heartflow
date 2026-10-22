@@ -140,7 +140,7 @@ onUnmounted(() => {
 }
 .dw-act:hover { background: rgba(120, 140, 200, .22); color: #dbe3f7; }
 .dw-act.is-on { background: rgba(90, 120, 220, .3); border-color: #6b86d8; color: #fff; }
-.dw-act.is-spin { animation: dw-spin .6s linear; }
+.dw-act.is-spin { animation: dw-spin .6s var(--hf-ease-linear); }
 @keyframes dw-spin { to { transform: rotate(360deg); } }
 
 .dw-add {

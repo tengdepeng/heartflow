@@ -876,7 +876,7 @@ function handleSelectMetaphor(type: MetaphorType) {
 .mw-symbol {
   position: absolute;
   opacity: 0;
-  animation: symbol-float 14s ease-in-out infinite;
+  animation: symbol-float 14s var(--hf-ease-in-out) infinite;
   color: var(--mw-accent);
 }
 
@@ -900,7 +900,7 @@ function handleSelectMetaphor(type: MetaphorType) {
   border-radius: 50%;
   background: var(--mw-accent);
   opacity: 0;
-  animation: sawdust-drift 15s ease-in-out infinite;
+  animation: sawdust-drift 15s var(--hf-ease-in-out) infinite;
 }
 
 .mw-sd-1 { left: 20%; top: 25%; animation-delay: 0s; }
@@ -936,7 +936,7 @@ function handleSelectMetaphor(type: MetaphorType) {
     rgba(var(--accent-rgb), 0.06) 0%,
     transparent 60%
   );
-  animation: mw-breathe 7s ease-in-out infinite;
+  animation: mw-breathe 7s var(--hf-ease-in-out) infinite;
 }
 
 .mw-atmos .atmos-work-light {
@@ -950,7 +950,7 @@ function handleSelectMetaphor(type: MetaphorType) {
     rgba(184, 160, 128, 0.03) 0%,
     transparent 60%
   );
-  animation: mw-breathe 9s ease-in-out infinite 2s;
+  animation: mw-breathe 9s var(--hf-ease-in-out) infinite 2s;
 }
 
 @keyframes mw-breathe {
@@ -982,7 +982,7 @@ function handleSelectMetaphor(type: MetaphorType) {
   cursor: pointer;
   font-family: inherit;
   font-size: var(--hf-f-xs);
-  transition: all var(--hf-motion-lg) ease;
+  transition: all var(--hf-motion-lg) var(--hf-ease-base);
 }
 
 .breadcrumb-link:hover {
@@ -1075,7 +1075,7 @@ function handleSelectMetaphor(type: MetaphorType) {
   border: 1px solid var(--mw-border);
   overflow: hidden;
   cursor: pointer;
-  transition: all var(--hf-motion-lg) ease;
+  transition: all var(--hf-motion-lg) var(--hf-ease-base);
 }
 
 .pack-card:hover {
@@ -1197,7 +1197,7 @@ function handleSelectMetaphor(type: MetaphorType) {
   font-size: var(--hf-f-sm);
   font-family: inherit;
   outline: none;
-  transition: all var(--hf-motion-lg) ease;
+  transition: all var(--hf-motion-lg) var(--hf-ease-base);
 }
 
 .form-input::placeholder {
@@ -1267,7 +1267,7 @@ function handleSelectMetaphor(type: MetaphorType) {
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
-  transition: all var(--hf-motion-lg) ease;
+  transition: all var(--hf-motion-lg) var(--hf-ease-base);
   white-space: nowrap;
 }
 
@@ -1325,7 +1325,7 @@ function handleSelectMetaphor(type: MetaphorType) {
   font-family: inherit;
   cursor: pointer;
   white-space: nowrap;
-  transition: all var(--hf-motion-lg) ease;
+  transition: all var(--hf-motion-lg) var(--hf-ease-base);
 }
 
 .mw-btn:hover:not(:disabled) {
@@ -1383,7 +1383,7 @@ function handleSelectMetaphor(type: MetaphorType) {
   background: var(--mw-surface);
   border: 1px solid var(--mw-border);
   cursor: pointer;
-  transition: all var(--hf-motion-lg) ease;
+  transition: all var(--hf-motion-lg) var(--hf-ease-base);
 }
 
 .metaphor-card:hover {
@@ -1412,7 +1412,7 @@ function handleSelectMetaphor(type: MetaphorType) {
   border-radius: 50%;
   background: rgba(var(--bg-card-rgb), 0.5);
   border: 1px solid rgba(184, 160, 128, 0.08);
-  transition: all var(--hf-motion-lg) ease;
+  transition: all var(--hf-motion-lg) var(--hf-ease-base);
 }
 
 .metaphor-card:hover .metaphor-visual {
@@ -1476,7 +1476,7 @@ function handleSelectMetaphor(type: MetaphorType) {
   gap: var(--hf-s-sm);
   padding: var(--hf-s-xs) var(--hf-s-sm);
   border-radius: var(--hf-r-sm);
-  transition: background var(--hf-motion-md) ease;
+  transition: background var(--hf-motion-md) var(--hf-ease-base);
 }
 
 .palette-row:hover {
@@ -1551,7 +1551,7 @@ function handleSelectMetaphor(type: MetaphorType) {
   border-radius: var(--hf-r-lg);
   background: var(--mw-surface);
   border: 1px solid var(--mw-border);
-  transition: all var(--hf-motion-lg) ease;
+  transition: all var(--hf-motion-lg) var(--hf-ease-base);
 }
 
 .room-override-card--custom {
@@ -1599,7 +1599,7 @@ function handleSelectMetaphor(type: MetaphorType) {
   font-family: inherit;
   cursor: pointer;
   white-space: nowrap;
-  transition: all var(--hf-motion-lg) ease;
+  transition: all var(--hf-motion-lg) var(--hf-ease-base);
 }
 
 .room-override-toggle:hover {
@@ -1669,7 +1669,7 @@ function handleSelectMetaphor(type: MetaphorType) {
   margin: var(--hf-s-sm) 0 0;
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-sm);
-  animation: mw-fade-in 0.3s ease;
+  animation: mw-fade-in 0.3s var(--hf-ease-base);
 }
 
 .mw-message--success {

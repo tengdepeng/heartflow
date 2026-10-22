@@ -382,7 +382,7 @@ function flash(kind: 'ok' | 'warn' | 'err', text: string): void {
   border: none;
   background: rgba(255, 255, 255, 0.03);
   color: var(--text-primary, #e8e0d8);
-  transition: background var(--hf-motion-md) ease, color var(--hf-motion-md) ease;
+  transition: background var(--hf-motion-md) var(--hf-ease-base), color var(--hf-motion-md) var(--hf-ease-base);
 }
 .vs-btn:hover { background: rgba(212, 165, 116, 0.08); }
 .vs-btn.is-on {
@@ -406,7 +406,7 @@ function flash(kind: 'ok' | 'warn' | 'err', text: string): void {
 
 .ln-btn {
   padding: var(--hf-s-sm) var(--hf-s-lg); border-radius: var(--hf-r-md); border: 1px solid transparent;
-  font-size: var(--hf-f-sm); cursor: pointer; transition: transform calc(var(--hf-motion-sm) - 30ms) ease, background var(--hf-motion-md) ease;
+  font-size: var(--hf-f-sm); cursor: pointer; transition: transform calc(var(--hf-motion-sm) - 30ms) var(--hf-ease-base), background var(--hf-motion-md) var(--hf-ease-base);
 }
 .ln-btn:hover { transform: translateY(-1px); }
 .ln-btn:active { transform: translateY(0); }
@@ -424,7 +424,7 @@ function flash(kind: 'ok' | 'warn' | 'err', text: string): void {
 .cat-head { display: flex; align-items: center; gap: var(--hf-s-sm); margin: var(--hf-s-xs) 0 var(--hf-s-md); opacity: 0.7; }
 .cat-name { font-size: var(--hf-f-sm); letter-spacing: 2px; }
 .cat-count { font-size: var(--hf-f-xs); opacity: 0.5; background: rgba(255, 255, 255, 0.06); border-radius: var(--hf-r-sm); padding: var(--hf-s-xxs) var(--hf-s-sm); }
-.cat-edit { background: none; border: none; color: var(--accent, #d4a574); opacity: 0.45; cursor: pointer; font-size: var(--hf-f-sm); padding: 0 var(--hf-s-xs); transition: opacity var(--hf-motion-md) ease; }
+.cat-edit { background: none; border: none; color: var(--accent, #d4a574); opacity: 0.45; cursor: pointer; font-size: var(--hf-f-sm); padding: 0 var(--hf-s-xs); transition: opacity var(--hf-motion-md) var(--hf-ease-base); }
 .cat-edit:hover { opacity: 1; }
 .cat-rename {
   display: inline-flex;
@@ -448,7 +448,7 @@ function flash(kind: 'ok' | 'warn' | 'err', text: string): void {
 .app-card {
   display: flex; align-items: center; gap: var(--hf-s-md); padding: var(--hf-s-md);
   border-radius: var(--hf-r-lg); background: rgba(255, 255, 255, 0.035);
-  border: 1px solid rgba(255, 255, 255, 0.07); transition: border-color var(--hf-motion-md) ease, background var(--hf-motion-md) ease;
+  border: 1px solid rgba(255, 255, 255, 0.07); transition: border-color var(--hf-motion-md) var(--hf-ease-base), background var(--hf-motion-md) var(--hf-ease-base);
 }
 .app-card:hover { border-color: rgba(212, 165, 116, 0.3); background: rgba(212, 165, 116, 0.06); }
 .app-icon { font-size: var(--hf-f-3xl); width: 46px; height: 46px; display: grid; place-items: center; background: rgba(255, 255, 255, 0.05); border-radius: var(--hf-r-md); flex: none; }
@@ -497,7 +497,7 @@ function flash(kind: 'ok' | 'warn' | 'err', text: string): void {
 .ln-toast--warn { border-color: rgba(212, 165, 116, 0.5); }
 .ln-toast--err { border-color: rgba(224, 122, 106, 0.5); }
 
-.ln-fade-enter-active, .ln-fade-leave-active { transition: opacity var(--hf-motion-md) ease; }
+.ln-fade-enter-active, .ln-fade-leave-active { transition: opacity var(--hf-motion-md) var(--hf-ease-base); }
 .ln-fade-enter-from, .ln-fade-leave-to { opacity: 0; }
 
 @media (max-width: 600px) {

@@ -89,7 +89,7 @@ function toggleEnabled(): void {
   background: rgba(var(--accent-rgb), 0.03);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   cursor: pointer;
-  transition: all var(--hf-motion-md) ease;
+  transition: all var(--hf-motion-md) var(--hf-ease-base);
 }
 .atp-enable:hover {
   background: rgba(var(--accent-rgb), 0.06);
@@ -128,7 +128,7 @@ function toggleEnabled(): void {
   cursor: pointer;
   text-align: left;
   font-family: inherit;
-  transition: all var(--hf-motion-md) ease;
+  transition: all var(--hf-motion-md) var(--hf-ease-base);
 }
 .atp-card:hover {
   background: rgba(var(--accent-rgb), 0.07);
@@ -177,7 +177,7 @@ function toggleEnabled(): void {
   background: rgba(255, 255, 255, 0.1);
   cursor: pointer;
   flex: none;
-  transition: background var(--hf-motion-lg) ease;
+  transition: background var(--hf-motion-lg) var(--hf-ease-base);
 }
 .switch.on {
   background: var(--accent);
@@ -190,7 +190,7 @@ function toggleEnabled(): void {
   height: 16px;
   border-radius: 50%;
   background: #fff;
-  transition: transform var(--hf-motion-lg) ease;
+  transition: transform var(--hf-motion-lg) var(--hf-ease-base);
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
 }
 .switch.on .switch-knob {

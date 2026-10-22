@@ -775,7 +775,7 @@ const restTips: RestTip[] = [
   --card-border: rgba(122, 184, 122, 0.08);
   --card-hover-bg: rgba(40, 55, 40, 0.5);
   --card-hover-border: rgba(122, 184, 122, 0.2);
-  --transition: 0.25s ease;
+  --transition: 0.25s var(--hf-ease-base);
   background: v-bind(seasonBackground);
 }
 
@@ -841,7 +841,7 @@ const restTips: RestTip[] = [
   border-radius: 50%;
   background: var(--accent);
   opacity: 0;
-  animation: firefly-drift 10s ease-in-out infinite;
+  animation: firefly-drift 10s var(--hf-ease-in-out) infinite;
 }
 
 .rest-firefly-1 { top: 12%; left: 20%; animation-delay: 0s; }
@@ -877,7 +877,7 @@ const restTips: RestTip[] = [
     v-bind(seasonGlowColor) 0%,
     transparent 60%
   );
-  animation: rest-breathe 7s ease-in-out infinite;
+  animation: rest-breathe 7s var(--hf-ease-in-out) infinite;
 }
 
 @keyframes rest-breathe {
@@ -917,7 +917,7 @@ const restTips: RestTip[] = [
 .bc-link {
   color: var(--text-secondary);
   text-decoration: none;
-  transition: color var(--hf-motion-lg) ease;
+  transition: color var(--hf-motion-lg) var(--hf-ease-base);
   letter-spacing: 0.5px;
 }
 
@@ -962,7 +962,7 @@ const restTips: RestTip[] = [
   font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
-  transition: all var(--hf-motion-lg) ease;
+  transition: all var(--hf-motion-lg) var(--hf-ease-base);
   letter-spacing: 1px;
 }
 
@@ -1003,7 +1003,7 @@ const restTips: RestTip[] = [
   font-size: var(--hf-f-sm);
   letter-spacing: 0.5px;
   outline: none;
-  transition: all var(--hf-motion-lg) ease;
+  transition: all var(--hf-motion-lg) var(--hf-ease-base);
 }
 
 .rest-search-input::placeholder {
@@ -1026,7 +1026,7 @@ const restTips: RestTip[] = [
   cursor: pointer;
   padding: var(--hf-s-xs) var(--hf-s-sm);
   opacity: 0.6;
-  transition: opacity var(--hf-motion-lg) ease;
+  transition: opacity var(--hf-motion-lg) var(--hf-ease-base);
 }
 
 .rest-search-clear:hover {
@@ -1049,7 +1049,7 @@ const restTips: RestTip[] = [
   background: var(--card-bg);
   border: 1px solid var(--card-border);
   border-radius: var(--hf-r-sm);
-  transition: all var(--hf-motion-lg) ease;
+  transition: all var(--hf-motion-lg) var(--hf-ease-base);
 }
 
 .rest-overview-stat:hover {
@@ -1100,7 +1100,7 @@ const restTips: RestTip[] = [
   font-size: var(--hf-f-sm);
   letter-spacing: 1px;
   cursor: pointer;
-  transition: all var(--hf-motion-lg) ease;
+  transition: all var(--hf-motion-lg) var(--hf-ease-base);
   z-index: var(--hf-z-raised);
   position: relative;
 }
@@ -1139,7 +1139,7 @@ const restTips: RestTip[] = [
   gap: var(--hf-s-md);
   z-index: var(--hf-z-raised);
   position: relative;
-  animation: rest-card-in 0.3s ease both;
+  animation: rest-card-in 0.3s var(--hf-ease-base) both;
 }
 
 .rest-form-row {
@@ -1172,7 +1172,7 @@ const restTips: RestTip[] = [
   color: var(--text-primary);
   font-size: var(--hf-f-sm);
   outline: none;
-  transition: all var(--hf-motion-lg) ease;
+  transition: all var(--hf-motion-lg) var(--hf-ease-base);
 }
 
 .rff-input:focus {
@@ -1192,7 +1192,7 @@ const restTips: RestTip[] = [
   color: var(--text-primary);
   font-size: var(--hf-f-sm);
   outline: none;
-  transition: all var(--hf-motion-lg) ease;
+  transition: all var(--hf-motion-lg) var(--hf-ease-base);
   cursor: pointer;
   appearance: none;
   -webkit-appearance: none;
@@ -1225,7 +1225,7 @@ const restTips: RestTip[] = [
   color: var(--text-secondary);
   font-size: var(--hf-f-sm);
   cursor: pointer;
-  transition: all var(--hf-motion-lg) ease;
+  transition: all var(--hf-motion-lg) var(--hf-ease-base);
   text-align: center;
 }
 
@@ -1252,7 +1252,7 @@ const restTips: RestTip[] = [
   font-size: var(--hf-f-xs);
   letter-spacing: 0.5px;
   cursor: pointer;
-  transition: all var(--hf-motion-lg) ease;
+  transition: all var(--hf-motion-lg) var(--hf-ease-base);
   border: 1px solid transparent;
 }
 
@@ -1298,7 +1298,7 @@ const restTips: RestTip[] = [
   background: var(--card-bg);
   border: 1px solid var(--card-border);
   border-radius: var(--hf-r-md);
-  transition: all var(--hf-motion-lg) ease;
+  transition: all var(--hf-motion-lg) var(--hf-ease-base);
   cursor: pointer;
 }
 
@@ -1356,7 +1356,7 @@ const restTips: RestTip[] = [
   height: 100%;
   background: linear-gradient(90deg, rgba(122, 184, 122, 0.4), var(--accent));
   border-radius: var(--hf-r-hair);
-  transition: width var(--hf-motion-3xl) ease;
+  transition: width var(--hf-motion-3xl) var(--hf-ease-base);
 }
 
 .rpc-recovery-label {
@@ -1396,8 +1396,8 @@ const restTips: RestTip[] = [
   background: var(--card-bg);
   border: 1px solid var(--card-border);
   border-radius: var(--hf-r-sm);
-  transition: all var(--hf-motion-lg) ease;
-  animation: rest-card-in 0.4s ease both;
+  transition: all var(--hf-motion-lg) var(--hf-ease-base);
+  animation: rest-card-in 0.4s var(--hf-ease-base) both;
   animation-delay: var(--break-delay);
 }
 
@@ -1458,8 +1458,8 @@ const restTips: RestTip[] = [
   background: var(--card-bg);
   border: 1px solid var(--card-border);
   border-radius: var(--hf-r-sm);
-  transition: all var(--hf-motion-lg) ease;
-  animation: rest-card-in 0.4s ease both;
+  transition: all var(--hf-motion-lg) var(--hf-ease-base);
+  animation: rest-card-in 0.4s var(--hf-ease-base) both;
   animation-delay: var(--tip-delay);
 }
 
@@ -1496,7 +1496,7 @@ const restTips: RestTip[] = [
   align-items: center;
   justify-content: center;
   z-index: var(--hf-z-dialog);
-  animation: modal-fade-in 0.2s ease;
+  animation: modal-fade-in 0.2s var(--hf-ease-base);
 }
 
 @keyframes modal-fade-in {
@@ -1513,7 +1513,7 @@ const restTips: RestTip[] = [
   padding: var(--hf-s-2xl) var(--hf-s-2xl);
   max-height: 86vh;
   overflow-y: auto;
-  animation: modal-scale-in 0.25s ease;
+  animation: modal-scale-in 0.25s var(--hf-ease-base);
 }
 
 @keyframes modal-scale-in {
@@ -1556,7 +1556,7 @@ const restTips: RestTip[] = [
   color: var(--text-primary);
   font-size: var(--hf-f-sm);
   outline: none;
-  transition: all var(--hf-motion-lg) ease;
+  transition: all var(--hf-motion-lg) var(--hf-ease-base);
 }
 
 .rmf-input:focus {
@@ -1580,7 +1580,7 @@ const restTips: RestTip[] = [
   height: 100%;
   background: linear-gradient(90deg, rgba(122, 184, 122, 0.4), var(--accent));
   border-radius: var(--hf-r-hair);
-  transition: width var(--hf-motion-xl) ease;
+  transition: width var(--hf-motion-xl) var(--hf-ease-base);
 }
 
 .rest-modal-actions {
@@ -1596,7 +1596,7 @@ const restTips: RestTip[] = [
   font-size: var(--hf-f-xs);
   letter-spacing: 0.5px;
   cursor: pointer;
-  transition: all var(--hf-motion-lg) ease;
+  transition: all var(--hf-motion-lg) var(--hf-ease-base);
   border: 1px solid transparent;
 }
 
@@ -1639,7 +1639,7 @@ const restTips: RestTip[] = [
   border: 1px solid var(--card-border);
   border-radius: var(--hf-r-sm);
   text-decoration: none;
-  transition: all var(--hf-motion-lg) ease;
+  transition: all var(--hf-motion-lg) var(--hf-ease-base);
 }
 
 .rest-nav-link:hover {
@@ -1767,7 +1767,7 @@ const restTips: RestTip[] = [
   font-size: var(--hf-f-base);
   font-family: inherit;
   cursor: pointer;
-  transition: all var(--hf-motion-lg) ease;
+  transition: all var(--hf-motion-lg) var(--hf-ease-base);
   letter-spacing: 1px;
 }
 
@@ -1796,7 +1796,7 @@ const restTips: RestTip[] = [
   border-radius: var(--hf-r-md);
   background: var(--card-bg);
   border: 1px solid var(--card-border);
-  animation: stroll-fade-in 0.3s ease;
+  animation: stroll-fade-in 0.3s var(--hf-ease-base);
 }
 
 @keyframes stroll-fade-in {
@@ -1858,7 +1858,7 @@ const restTips: RestTip[] = [
   background: rgba(var(--accent-rgb), 0.08);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
   letter-spacing: 1px;
-  transition: all calc(var(--hf-motion-2xl) + var(--hf-motion-xs)) ease;
+  transition: all calc(var(--hf-motion-2xl) + var(--hf-motion-xs)) var(--hf-ease-base);
 }
 
 /* ---- H12 定时桌面提醒 ---- */

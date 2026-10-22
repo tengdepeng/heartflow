@@ -46,7 +46,7 @@ const surfaceState = computed(() => configStore.config.worldShell.surfaceState ?
 }
 .surface-fade-enter-active,
 .surface-fade-leave-active {
-  transition: opacity calc(var(--hf-motion-xl) + 20ms) ease;
+  transition: opacity calc(var(--hf-motion-xl) + 20ms) var(--hf-ease-base);
 }
 .surface-fade-enter-from,
 .surface-fade-leave-to {

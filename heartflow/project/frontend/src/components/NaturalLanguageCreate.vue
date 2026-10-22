@@ -320,7 +320,7 @@ function clear() {
   color: #e8e6f0;
   font-size: var(--hf-f-base);
   outline: none;
-  transition: border-color calc(var(--hf-motion-md) - 20ms) ease;
+  transition: border-color calc(var(--hf-motion-md) - 20ms) var(--hf-ease-base);
 }
 
 .nl-create__input:focus {
@@ -343,7 +343,7 @@ function clear() {
   color: rgba(232, 230, 240, 0.7);
   font-size: var(--hf-f-base);
   cursor: pointer;
-  transition: border-color calc(var(--hf-motion-md) - 20ms) ease, color calc(var(--hf-motion-md) - 20ms) ease, box-shadow calc(var(--hf-motion-md) - 20ms) ease;
+  transition: border-color calc(var(--hf-motion-md) - 20ms) var(--hf-ease-base), color calc(var(--hf-motion-md) - 20ms) var(--hf-ease-base), box-shadow calc(var(--hf-motion-md) - 20ms) var(--hf-ease-base);
 }
 
 .nl-create__mic:hover {
@@ -354,7 +354,7 @@ function clear() {
 .nl-create__mic.on {
   border-color: rgba(255, 120, 120, 0.7);
   color: #ff9a9a;
-  animation: mic-pulse 1.2s ease-in-out infinite;
+  animation: mic-pulse 1.2s var(--hf-ease-in-out) infinite;
 }
 
 .nl-create__mic-glyph {
@@ -376,7 +376,7 @@ function clear() {
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-semibold);
   cursor: pointer;
-  transition: opacity calc(var(--hf-motion-md) - 20ms) ease, transform calc(var(--hf-motion-sm) - 30ms) ease;
+  transition: opacity calc(var(--hf-motion-md) - 20ms) var(--hf-ease-base), transform calc(var(--hf-motion-sm) - 30ms) var(--hf-ease-base);
 }
 
 .nl-create__btn:disabled {
@@ -407,7 +407,7 @@ function clear() {
   border-radius: 50%;
   background: rgba(232, 230, 240, 0.3);
   flex: 0 0 auto;
-  transition: all calc(var(--hf-motion-md) - 20ms) ease;
+  transition: all calc(var(--hf-motion-md) - 20ms) var(--hf-ease-base);
 }
 
 .nl-create__preview-dot.on {
@@ -482,7 +482,7 @@ function clear() {
   font-size: var(--hf-f-xs);
   cursor: pointer;
   font-family: inherit;
-  transition: all var(--hf-motion-sm) ease;
+  transition: all var(--hf-motion-sm) var(--hf-ease-base);
 
   min-height: var(--hf-ctrl-mini);
 }
@@ -558,7 +558,7 @@ function clear() {
 
 .nl-fade-enter-active,
 .nl-fade-leave-active {
-  transition: opacity var(--hf-motion-md) ease, transform var(--hf-motion-md) ease;
+  transition: opacity var(--hf-motion-md) var(--hf-ease-base), transform var(--hf-motion-md) var(--hf-ease-base);
 }
 
 .nl-fade-enter-from,

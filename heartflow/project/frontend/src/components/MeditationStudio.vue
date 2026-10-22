@@ -421,7 +421,7 @@ function weekday(d: string) { return ['日', '一', '二', '三', '四', '五', 
 .ms-step-text { font-size: var(--hf-f-md); color: #eef1fa; max-width: 480px; line-height: 1.7; }
 .ms-countdown { font-size: var(--hf-f-3xl); font-weight: var(--hf-fw-light); color: #cfd8ef; font-variant-numeric: tabular-nums; }
 .ms-progress { width: 100%; max-width: 380px; height: 6px; border-radius: var(--hf-r-pill); background: rgba(120, 140, 200, 0.16); overflow: hidden; }
-.ms-progress-fill { height: 100%; background: linear-gradient(90deg, #5b7bd8, #8a6cd8); border-radius: var(--hf-r-pill); transition: width var(--hf-motion-2xl) linear; }
+.ms-progress-fill { height: 100%; background: linear-gradient(90deg, #5b7bd8, #8a6cd8); border-radius: var(--hf-r-pill); transition: width var(--hf-motion-2xl) var(--hf-ease-linear); }
 .ms-pfoot { display: flex; justify-content: space-between; }
 
 /* release */

@@ -302,7 +302,7 @@ onMounted(() => { evaluate() })
 }
 
 /* 入场动画 */
-.view-entrance .enter-from [data-enter] { opacity: 0; transform: translateY(16px); transition: opacity calc(var(--hf-motion-2xl) + 100ms) ease, transform calc(var(--hf-motion-2xl) + 100ms) ease; }
+.view-entrance .enter-from [data-enter] { opacity: 0; transform: translateY(16px); transition: opacity calc(var(--hf-motion-2xl) + 100ms) var(--hf-ease-base), transform calc(var(--hf-motion-2xl) + 100ms) var(--hf-ease-base); }
 .view-entrance .enter-to [data-enter] { opacity: 1; transform: translateY(0); }
 .view-entrance .enter-to [data-enter]:nth-child(2) { transition-delay: 0.08s; }
 .view-entrance .enter-to [data-enter]:nth-child(3) { transition-delay: 0.16s; }
@@ -312,7 +312,7 @@ onMounted(() => { evaluate() })
 .sr-glow { position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.18; }
 .sr-glow--top { top: -10%; left: 20%; width: 40vw; height: 40vw; background: radial-gradient(circle, #e0a96d, transparent 70%); }
 .sr-glow--bottom { bottom: -15%; right: 10%; width: 35vw; height: 35vw; background: radial-gradient(circle, #a07c8c, transparent 70%); }
-.sr-spark { position: absolute; width: 4px; height: 4px; border-radius: 50%; background: #e8c060; opacity: 0.4; animation: sr-float 8s ease-in-out infinite; }
+.sr-spark { position: absolute; width: 4px; height: 4px; border-radius: 50%; background: #e8c060; opacity: 0.4; animation: sr-float 8s var(--hf-ease-in-out) infinite; }
 .sr-spark-1 { top: 30%; left: 15%; animation-delay: 0s; }
 .sr-spark-2 { top: 60%; left: 80%; animation-delay: 2s; }
 .sr-spark-3 { top: 45%; left: 50%; animation-delay: 4s; }
@@ -397,7 +397,7 @@ onMounted(() => { evaluate() })
 
 /* 空态已迁共享 EmptyState（原 .sr-empty/.sr-empty-icon/.sr-empty-text/.sr-empty-sub 死 CSS 删除） */
 
-.sr-slide-enter-active, .sr-slide-leave-active { transition: all var(--hf-motion-lg) ease; overflow: hidden; }
+.sr-slide-enter-active, .sr-slide-leave-active { transition: all var(--hf-motion-lg) var(--hf-ease-base); overflow: hidden; }
 .sr-slide-enter-from, .sr-slide-leave-to { opacity: 0; max-height: 0; margin-top: 0; }
 .sr-slide-enter-to, .sr-slide-leave-from { opacity: 1; max-height: 600px; margin-top: 1.2rem; }
 

@@ -420,7 +420,7 @@ const {
   --card-border: rgba(var(--accent-rgb), 0.08);
   --card-hover-bg: rgba(55, 48, 40, 0.5);
   --card-hover-border: rgba(160, 124, 140, 0.2);
-  --transition: 0.25s ease;
+  --transition: 0.25s var(--hf-ease-base);
   background: transparent;
 }
 
@@ -483,7 +483,7 @@ const {
   border-radius: 50%;
   background: var(--accent);
   opacity: 0;
-  animation: compass-pulse 6s ease-in-out infinite;
+  animation: compass-pulse 6s var(--hf-ease-in-out) infinite;
 }
 
 @keyframes compass-pulse {
@@ -513,7 +513,7 @@ const {
     rgba(160, 124, 140, 0.06) 0%,
     transparent 60%
   );
-  animation: bag-breathe 7s ease-in-out infinite;
+  animation: bag-breathe 7s var(--hf-ease-in-out) infinite;
 }
 
 @keyframes bag-breathe {
@@ -534,7 +534,7 @@ const {
 .bc-link {
   color: var(--text-secondary);
   text-decoration: none;
-  transition: color var(--hf-motion-lg) ease;
+  transition: color var(--hf-motion-lg) var(--hf-ease-base);
   letter-spacing: 0.5px;
 }
 
@@ -598,7 +598,7 @@ const {
   align-items: center;
   justify-content: center;
   gap: var(--hf-s-sm);
-  transition: all var(--hf-motion-lg) ease;
+  transition: all var(--hf-motion-lg) var(--hf-ease-base);
 }
 
 .bag-overview-stat:hover {
@@ -634,7 +634,7 @@ const {
   border-radius: var(--hf-r-md);
   background: var(--card-bg);
   border: 1px solid var(--card-border);
-  transition: all var(--hf-motion-lg) ease;
+  transition: all var(--hf-motion-lg) var(--hf-ease-base);
 }
 
 .bag-search:focus-within {
@@ -677,7 +677,7 @@ const {
   cursor: pointer;
   padding: var(--hf-s-xxs) var(--hf-s-xs);
   border-radius: var(--hf-r-xs);
-  transition: all var(--hf-motion-lg) ease;
+  transition: all var(--hf-motion-lg) var(--hf-ease-base);
 
   min-height: var(--hf-ctrl-mini);
 }
@@ -702,7 +702,7 @@ const {
   display: flex;
   flex-direction: column;
   gap: var(--hf-s-md);
-  transition: all var(--hf-motion-lg) ease;
+  transition: all var(--hf-motion-lg) var(--hf-ease-base);
   position: relative;
   overflow: hidden;
 }
@@ -716,7 +716,7 @@ const {
   height: 2px;
   background: linear-gradient(90deg, transparent, var(--cat-color, var(--accent)), transparent);
   opacity: 0.3;
-  transition: opacity var(--hf-motion-lg) ease;
+  transition: opacity var(--hf-motion-lg) var(--hf-ease-base);
 }
 
 .bag-category-card:hover {
@@ -779,7 +779,7 @@ const {
   height: 100%;
   border-radius: var(--hf-r-hair);
   background: linear-gradient(90deg, rgba(160, 124, 140, 0.4), var(--accent));
-  transition: width var(--hf-motion-3xl) ease;
+  transition: width var(--hf-motion-3xl) var(--hf-ease-base);
   pointer-events: none;
 }
 
@@ -811,7 +811,7 @@ const {
   background: rgba(160, 124, 140, 0.08);
   border: 1px solid rgba(160, 124, 140, 0.1);
   line-height: 1.4;
-  transition: all var(--hf-motion-lg) ease;
+  transition: all var(--hf-motion-lg) var(--hf-ease-base);
   cursor: pointer;
 
   min-height: var(--hf-ctrl-mini);
@@ -849,8 +849,8 @@ const {
   border-radius: var(--hf-r-md);
   background: var(--card-bg);
   border: 1px solid var(--card-border);
-  transition: all var(--hf-motion-lg) ease;
-  animation: evo-fade-in 0.5s ease both;
+  transition: all var(--hf-motion-lg) var(--hf-ease-base);
+  animation: evo-fade-in 0.5s var(--hf-ease-base) both;
   animation-delay: var(--evo-delay, 0s);
 }
 
@@ -945,7 +945,7 @@ const {
   background: rgba(160, 124, 140, 0.1);
   border: 1px solid rgba(160, 124, 140, 0.15);
   cursor: pointer;
-  transition: all var(--hf-motion-lg) ease;
+  transition: all var(--hf-motion-lg) var(--hf-ease-base);
   font-family: inherit;
   letter-spacing: 0.3px;
 }
@@ -974,7 +974,7 @@ const {
   background: var(--card-bg);
   border: 1px solid var(--card-border);
   text-decoration: none;
-  transition: all var(--hf-motion-lg) ease;
+  transition: all var(--hf-motion-lg) var(--hf-ease-base);
   cursor: pointer;
 }
 
@@ -988,7 +988,7 @@ const {
   font-size: var(--hf-icon-md);
   line-height: 1;
   opacity: 0.7;
-  transition: opacity var(--hf-motion-lg) ease;
+  transition: opacity var(--hf-motion-lg) var(--hf-ease-base);
 }
 
 .bag-nav-link:hover .bnl-icon {
@@ -1000,7 +1000,7 @@ const {
   font-weight: var(--hf-fw-medium);
   color: var(--text-secondary);
   letter-spacing: 0.3px;
-  transition: color var(--hf-motion-lg) ease;
+  transition: color var(--hf-motion-lg) var(--hf-ease-base);
 }
 
 .bag-nav-link:hover .bnl-text {
@@ -1022,7 +1022,7 @@ const {
   background: rgba(6, 4, 5, 0.7);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
-  animation: modal-fade-in 0.2s ease;
+  animation: modal-fade-in 0.2s var(--hf-ease-base);
 }
 
 @keyframes modal-fade-in {
@@ -1041,7 +1041,7 @@ const {
   background: rgba(26, 22, 18, 0.95);
   border: 1px solid rgba(160, 124, 140, 0.15);
   box-shadow: var(--hf-shadow-2xl);
-  animation: modal-slide-up 0.25s ease;
+  animation: modal-slide-up 0.25s var(--hf-ease-base);
 }
 
 @keyframes modal-slide-up {
@@ -1081,7 +1081,7 @@ const {
   color: var(--text-secondary);
   font-size: var(--hf-f-xs);
   cursor: pointer;
-  transition: all var(--hf-motion-lg) ease;
+  transition: all var(--hf-motion-lg) var(--hf-ease-base);
 }
 
 .bag-modal-close:hover {
@@ -1137,7 +1137,7 @@ const {
   font-size: var(--hf-f-sm);
   font-family: inherit;
   outline: none;
-  transition: border-color var(--hf-motion-lg) ease;
+  transition: border-color var(--hf-motion-lg) var(--hf-ease-base);
   box-sizing: border-box;
 }
 
@@ -1161,7 +1161,7 @@ const {
   font-size: var(--hf-f-md);
   color: rgba(var(--text-primary-rgb), 0.12);
   cursor: pointer;
-  transition: all var(--hf-motion-lg) ease;
+  transition: all var(--hf-motion-lg) var(--hf-ease-base);
   line-height: 1;
 }
 
@@ -1197,7 +1197,7 @@ const {
   font-size: var(--hf-f-xs);
   font-family: inherit;
   outline: none;
-  transition: border-color var(--hf-motion-lg) ease;
+  transition: border-color var(--hf-motion-lg) var(--hf-ease-base);
   box-sizing: border-box;
 }
 
@@ -1224,7 +1224,7 @@ const {
   color: rgba(var(--text-primary-rgb), 0.25);
   font-size: var(--hf-f-xs);
   cursor: pointer;
-  transition: all var(--hf-motion-lg) ease;
+  transition: all var(--hf-motion-lg) var(--hf-ease-base);
   margin-top: var(--hf-s-xxs);
 }
 
@@ -1245,7 +1245,7 @@ const {
   font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
-  transition: all var(--hf-motion-lg) ease;
+  transition: all var(--hf-motion-lg) var(--hf-ease-base);
   letter-spacing: 0.3px;
 }
 
@@ -1265,7 +1265,7 @@ const {
   font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
-  transition: all var(--hf-motion-lg) ease;
+  transition: all var(--hf-motion-lg) var(--hf-ease-base);
   letter-spacing: 0.3px;
 }
 
@@ -1284,7 +1284,7 @@ const {
   font-weight: var(--hf-fw-medium);
   font-family: inherit;
   cursor: pointer;
-  transition: all var(--hf-motion-lg) ease;
+  transition: all var(--hf-motion-lg) var(--hf-ease-base);
   letter-spacing: 0.3px;
 }
 
@@ -1327,7 +1327,7 @@ const {
   font-size: var(--hf-f-sm);
   font-family: inherit;
   outline: none;
-  transition: border-color var(--hf-motion-lg) ease;
+  transition: border-color var(--hf-motion-lg) var(--hf-ease-base);
   box-sizing: border-box;
 }
 
@@ -1535,7 +1535,7 @@ select.bef-input {
   display: flex;
   flex-direction: column;
   gap: var(--hf-s-sm);
-  transition: all var(--hf-motion-lg) ease;
+  transition: all var(--hf-motion-lg) var(--hf-ease-base);
   position: relative;
   overflow: hidden;
 }
@@ -1549,7 +1549,7 @@ select.bef-input {
   height: 2px;
   background: linear-gradient(90deg, transparent, var(--bcm-color, var(--accent)), transparent);
   opacity: 0.3;
-  transition: opacity var(--hf-motion-lg) ease;
+  transition: opacity var(--hf-motion-lg) var(--hf-ease-base);
 }
 
 .bcm-card:hover {
@@ -1609,7 +1609,7 @@ select.bef-input {
 .bcm-bar-fill {
   height: 100%;
   border-radius: var(--hf-r-hair);
-  transition: width var(--hf-motion-3xl) ease;
+  transition: width var(--hf-motion-3xl) var(--hf-ease-base);
 }
 
 .bcm-growth {

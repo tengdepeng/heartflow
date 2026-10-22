@@ -81,7 +81,7 @@ function onCta() {
   border-radius: 50%;
   background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
   /* 呼吸光晕周期由宪法 --hf-breathing-speed 调速 */
-  animation: hf-empty-breathe calc(4.5s / var(--hf-breathing-speed, 1)) ease-in-out infinite;
+  animation: hf-empty-breathe calc(4.5s / var(--hf-breathing-speed, 1)) var(--hf-ease-in-out) infinite;
   pointer-events: none;
 }
 .hf-empty__title {
@@ -109,10 +109,10 @@ function onCta() {
   font-size: var(--hf-f-base);
   cursor: pointer;
   transition:
-    background-color calc(calc(var(--hf-motion-md) - 20ms) / var(--hf-animate-speed, 1)) ease,
-    border-color calc(calc(var(--hf-motion-md) - 20ms) / var(--hf-animate-speed, 1)) ease,
-    box-shadow calc(calc(var(--hf-motion-md) - 20ms) / var(--hf-animate-speed, 1)) ease,
-    transform calc(calc(var(--hf-motion-md) - 20ms) / var(--hf-animate-speed, 1)) ease;
+    background-color calc(calc(var(--hf-motion-md) - 20ms) / var(--hf-animate-speed, 1)) var(--hf-ease-base),
+    border-color calc(calc(var(--hf-motion-md) - 20ms) / var(--hf-animate-speed, 1)) var(--hf-ease-base),
+    box-shadow calc(calc(var(--hf-motion-md) - 20ms) / var(--hf-animate-speed, 1)) var(--hf-ease-base),
+    transform calc(calc(var(--hf-motion-md) - 20ms) / var(--hf-animate-speed, 1)) var(--hf-ease-base);
 }
 @media (hover: hover) {
   .hf-empty__cta:hover:not(:disabled) {

@@ -61,7 +61,7 @@ const stars = computed(() => {
   border-radius: 50%;
   background: rgba(232, 224, 216, 0.75);
   animation-name: twinkle;
-  animation-timing-function: ease-in-out;
+  animation-timing-function: var(--hf-ease-in-out);
   animation-iteration-count: infinite;
 }
 .star--tinted {

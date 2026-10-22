@@ -552,7 +552,7 @@ function featureChips(res: ClassicalVerbResolution): Chip[] {
   font-size: var(--hf-f-lg);
   padding: var(--hf-s-md) var(--hf-s-lg);
   outline: none;
-  transition: border-color calc(var(--hf-motion-md) - 20ms) ease, box-shadow calc(var(--hf-motion-md) - 20ms) ease;
+  transition: border-color calc(var(--hf-motion-md) - 20ms) var(--hf-ease-base), box-shadow calc(var(--hf-motion-md) - 20ms) var(--hf-ease-base);
 }
 
 .mc-input:focus {
@@ -602,7 +602,7 @@ function featureChips(res: ClassicalVerbResolution): Chip[] {
   padding: var(--hf-s-xs) var(--hf-s-md);
   font-size: var(--hf-f-base);
   cursor: pointer;
-  transition: background calc(var(--hf-motion-md) - 20ms) ease, color calc(var(--hf-motion-md) - 20ms) ease;
+  transition: background calc(var(--hf-motion-md) - 20ms) var(--hf-ease-base), color calc(var(--hf-motion-md) - 20ms) var(--hf-ease-base);
 }
 
 .mc-example:hover {
@@ -745,7 +745,7 @@ function featureChips(res: ClassicalVerbResolution): Chip[] {
   padding: var(--hf-s-xs) var(--hf-s-md);
   font-size: var(--hf-f-sm);
   cursor: pointer;
-  transition: background calc(var(--hf-motion-md) - 20ms) ease, color calc(var(--hf-motion-md) - 20ms) ease;
+  transition: background calc(var(--hf-motion-md) - 20ms) var(--hf-ease-base), color calc(var(--hf-motion-md) - 20ms) var(--hf-ease-base);
 }
 
 .mc-add:hover:not(:disabled) {
@@ -778,7 +778,7 @@ function featureChips(res: ClassicalVerbResolution): Chip[] {
   padding: var(--hf-s-xs) var(--hf-s-sm);
   font-size: var(--hf-f-xs);
   cursor: pointer;
-  transition: background calc(var(--hf-motion-md) - 20ms) ease, color calc(var(--hf-motion-md) - 20ms) ease;
+  transition: background calc(var(--hf-motion-md) - 20ms) var(--hf-ease-base), color calc(var(--hf-motion-md) - 20ms) var(--hf-ease-base);
 }
 
 .mc-vocab-mini:disabled {
@@ -866,7 +866,7 @@ function featureChips(res: ClassicalVerbResolution): Chip[] {
   padding: var(--hf-s-xs) var(--hf-s-sm);
   font-size: var(--hf-f-xs);
   cursor: pointer;
-  transition: color calc(var(--hf-motion-md) - 20ms) ease, border-color calc(var(--hf-motion-md) - 20ms) ease;
+  transition: color calc(var(--hf-motion-md) - 20ms) var(--hf-ease-base), border-color calc(var(--hf-motion-md) - 20ms) var(--hf-ease-base);
 }
 
 .mc-vocab-del:hover {

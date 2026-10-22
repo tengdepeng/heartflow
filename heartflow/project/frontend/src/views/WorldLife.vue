@@ -288,7 +288,7 @@ onUnmounted(() => {
 
 .wl-progress { margin-bottom: var(--hf-s-md); }
 .wl-progress-track { height: 6px; border-radius: var(--hf-r-pill); background: rgba(255,255,255,0.06); overflow: hidden; margin-bottom: var(--hf-s-xs); }
-.wl-progress-track i { display: block; height: 100%; border-radius: var(--hf-r-pill); background: linear-gradient(90deg, #f59e6c, #f0c040); transition: width var(--hf-motion-xl) ease; }
+.wl-progress-track i { display: block; height: 100%; border-radius: var(--hf-r-pill); background: linear-gradient(90deg, #f59e6c, #f0c040); transition: width var(--hf-motion-xl) var(--hf-ease-base); }
 .wl-progress-label { font-size: var(--hf-f-micro); color: rgba(232, 221, 208, 0.45); }
 
 .wl-weathers { display: grid; grid-template-columns: repeat(8, 1fr); gap: var(--hf-s-xs); margin-bottom: var(--hf-s-md); }

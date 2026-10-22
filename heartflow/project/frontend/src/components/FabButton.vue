@@ -49,8 +49,8 @@ const emit = defineEmits<{ (e: 'click'): void }>()
   cursor: pointer;
   box-shadow: var(--shadow-glow), 0 6px 20px rgba(0, 0, 0, 0.35);
   transition:
-    transform calc(var(--hf-motion-xl) / var(--hf-animate-speed, 1)) ease,
-    box-shadow calc(var(--hf-motion-xl) / var(--hf-animate-speed, 1)) ease;
+    transform calc(var(--hf-motion-xl) / var(--hf-animate-speed, 1)) var(--hf-ease-base),
+    box-shadow calc(var(--hf-motion-xl) / var(--hf-animate-speed, 1)) var(--hf-ease-base);
 }
 .hf-fab--br { right: var(--spacing-xl); }
 .hf-fab--bl { left: var(--spacing-xl); }

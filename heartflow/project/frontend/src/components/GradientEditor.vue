@@ -204,7 +204,7 @@ function addStop() {
   cursor: pointer;
   font-size: var(--hf-f-md);
   line-height: 1;
-  transition: all calc(var(--hf-motion-md) - 20ms) ease;
+  transition: all calc(var(--hf-motion-md) - 20ms) var(--hf-ease-base);
 }
 
 .ge-stop__remove:hover:not(:disabled) {
@@ -226,7 +226,7 @@ function addStop() {
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
   font-size: var(--hf-f-sm);
   cursor: pointer;
-  transition: all calc(var(--hf-motion-md) - 20ms) ease;
+  transition: all calc(var(--hf-motion-md) - 20ms) var(--hf-ease-base);
 }
 
 .ge-add:hover:not(:disabled) {

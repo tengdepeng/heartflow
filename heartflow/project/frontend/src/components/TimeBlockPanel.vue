@@ -1106,14 +1106,14 @@ function blockTimeLabel(b: { startMin: number; durationMin: number }): string {
   background: rgba(255, 255, 255, 0.08); overflow: hidden;
   border-radius: var(--hf-r-sm) var(--hf-r-sm) 0 0; pointer-events: none;
 }
-.tbp-block-progress-fill { display: block; height: 100%; transition: width var(--hf-motion-xl) ease; }
+.tbp-block-progress-fill { display: block; height: 100%; transition: width var(--hf-motion-xl) var(--hf-ease-base); }
 .tbp-block-focus--over .tbp-block-progress-fill { background: #8fc99a; }
 .tbp-block-focus--under .tbp-block-progress-fill { background: #c46a5a; }
 .tbp-block-focus--even .tbp-block-progress-fill { background: var(--accent); }
 
 .tbp-block--focusing {
   border-color: rgba(var(--accent-rgb), 0.9);
-  animation: tbp-focus-pulse 1.6s ease-in-out infinite;
+  animation: tbp-focus-pulse 1.6s var(--hf-ease-in-out) infinite;
 }
 @keyframes tbp-focus-pulse {
   0%, 100% { box-shadow: 0 0 0 1px rgba(var(--accent-rgb), 0.55), 0 0 10px rgba(var(--accent-rgb), 0.3); }
@@ -1241,7 +1241,7 @@ function blockTimeLabel(b: { startMin: number; durationMin: number }): string {
 .tbp--focus-mode {
   border-color: rgba(var(--accent-rgb), 0.35);
   box-shadow: 0 0 0 1px rgba(var(--accent-rgb), 0.18), 0 8px 30px rgba(0, 0, 0, 0.35);
-  transition: border-color var(--hf-motion-2xl) ease, box-shadow var(--hf-motion-2xl) ease;
+  transition: border-color var(--hf-motion-2xl) var(--hf-ease-base), box-shadow var(--hf-motion-2xl) var(--hf-ease-base);
 }
 /* 规划区弱化：降透明度 + 灰度 + 轻微模糊，并屏蔽交互（屏护） */
 .tbp-dim {
@@ -1249,7 +1249,7 @@ function blockTimeLabel(b: { startMin: number; durationMin: number }): string {
   filter: grayscale(0.55) blur(0.4px);
   pointer-events: none;
   user-select: none;
-  transition: opacity var(--hf-motion-2xl) ease, filter var(--hf-motion-2xl) ease;
+  transition: opacity var(--hf-motion-2xl) var(--hf-ease-base), filter var(--hf-motion-2xl) var(--hf-ease-base);
 }
 .tbp-focus-banner {
   display: flex; align-items: center; gap: var(--hf-s-md);
@@ -1261,7 +1261,7 @@ function blockTimeLabel(b: { startMin: number; durationMin: number }): string {
 .tbp-focus-dot {
   width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0;
   background: var(--accent);
-  animation: tbp-focus-dot-pulse 1.4s ease-in-out infinite;
+  animation: tbp-focus-dot-pulse 1.4s var(--hf-ease-in-out) infinite;
 }
 @keyframes tbp-focus-dot-pulse {
   0%, 100% { box-shadow: 0 0 0 0 rgba(var(--accent-rgb), 0.6); }

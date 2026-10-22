@@ -254,8 +254,8 @@ const hasSeeds = computed(() => seeds.value.length > 0)
 /* 种下后：双圈光纹显现（发送方 + 传递方） */
 .seed-slice.planted .ring-outer,
 .seed-slice.planted .ring-inner { opacity: 0.7; }
-.seed-slice.planted .ring-outer { animation: ringPulse 6s ease-in-out infinite; }
-.seed-slice.planted .ring-inner { animation: ringPulse 6s ease-in-out infinite 1.5s; }
+.seed-slice.planted .ring-outer { animation: ringPulse 6s var(--hf-ease-in-out) infinite; }
+.seed-slice.planted .ring-inner { animation: ringPulse 6s var(--hf-ease-in-out) infinite 1.5s; }
 @keyframes ringPulse {
   0%, 100% { transform: scale(1); opacity: 0.55; }
   50% { transform: scale(1.06); opacity: 0.8; }

@@ -189,7 +189,7 @@ onUnmounted(() => {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  animation: exitGlowPulse 3s ease-in-out infinite;
+  animation: exitGlowPulse 3s var(--hf-ease-in-out) infinite;
 }
 
 .exit-particles {
@@ -202,7 +202,7 @@ onUnmounted(() => {
 .exit-particle {
   position: absolute;
   border-radius: 50%;
-  animation: exitParticleRise linear forwards;
+  animation: exitParticleRise var(--hf-ease-linear) forwards;
 }
 
 .exit-content {
@@ -218,7 +218,7 @@ onUnmounted(() => {
 }
 
 .exit-icon-wrap {
-  animation: exitIconFloat 2s ease-in-out infinite;
+  animation: exitIconFloat 2s var(--hf-ease-in-out) infinite;
 }
 
 .exit-icon {
@@ -228,7 +228,7 @@ onUnmounted(() => {
 
 .exit-poem {
   opacity: 0;
-  animation: exitPoemFadeIn 1s ease 0.5s forwards;
+  animation: exitPoemFadeIn 1s var(--hf-ease-base) 0.5s forwards;
 }
 
 .exit-poem-text {
@@ -244,7 +244,7 @@ onUnmounted(() => {
   color: var(--text-secondary);
   margin: 0;
   opacity: 0;
-  animation: exitPoemFadeIn 1s ease 1s forwards;
+  animation: exitPoemFadeIn 1s var(--hf-ease-base) 1s forwards;
 }
 
 .exit-complete {
@@ -253,7 +253,7 @@ onUnmounted(() => {
   align-items: center;
   gap: var(--hf-s-sm);
   opacity: 0;
-  animation: exitPoemFadeIn 0.5s ease 0.3s forwards;
+  animation: exitPoemFadeIn 0.5s var(--hf-ease-base) 0.3s forwards;
 }
 
 .exit-complete-icon {
@@ -282,16 +282,16 @@ onUnmounted(() => {
 .exit-progress-bar {
   height: 100%;
   border-radius: var(--hf-r-hair);
-  transition: width calc(var(--hf-motion-xs) - 50ms) linear;
+  transition: width calc(var(--hf-motion-xs) - 50ms) var(--hf-ease-linear);
 }
 
 /* 过渡动画 */
 .exit-overlay-enter-active {
-  transition: opacity var(--hf-motion-2xl) ease;
+  transition: opacity var(--hf-motion-2xl) var(--hf-ease-base);
 }
 
 .exit-overlay-leave-active {
-  transition: opacity var(--hf-motion-xl) ease;
+  transition: opacity var(--hf-motion-xl) var(--hf-ease-base);
 }
 
 .exit-overlay-enter-from,

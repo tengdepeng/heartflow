@@ -89,7 +89,7 @@ const { entranceRef, entranceClass } = useViewEntrance()
   width: 600px;
   height: 400px;
   background: radial-gradient(ellipse at center, rgba(var(--rm-accent-rgb), 0.06) 0%, transparent 70%);
-  animation: rm-ambient-pulse 6s ease-in-out infinite alternate;
+  animation: rm-ambient-pulse 6s var(--hf-ease-in-out) infinite alternate;
 }
 
 @keyframes rm-ambient-pulse {

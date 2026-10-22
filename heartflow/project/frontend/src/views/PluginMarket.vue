@@ -846,7 +846,7 @@ function tierLabel(t: PluginTier): string {
   border: 1px solid rgba(var(--accent-rgb), 0.14);
   border-radius: var(--hf-r-sm);
   outline: none;
-  transition: border-color var(--hf-motion-md) ease, background var(--hf-motion-md) ease;
+  transition: border-color var(--hf-motion-md) var(--hf-ease-base), background var(--hf-motion-md) var(--hf-ease-base);
 }
 
 .pm-search::placeholder {
@@ -873,7 +873,7 @@ function tierLabel(t: PluginTier): string {
   color: rgba(237,224,212,0.7);
   cursor: pointer;
   font-family: inherit;
-  transition: all var(--hf-motion-md) ease;
+  transition: all var(--hf-motion-md) var(--hf-ease-base);
   display: inline-flex;
   align-items: center;
   gap: var(--hf-s-xs);
@@ -934,7 +934,7 @@ function tierLabel(t: PluginTier): string {
   background: var(--bg-surface);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   border-radius: var(--hf-r-md);
-  transition: all var(--hf-motion-lg) ease;
+  transition: all var(--hf-motion-lg) var(--hf-ease-base);
   position: relative;
 }
 
@@ -1081,7 +1081,7 @@ function tierLabel(t: PluginTier): string {
   cursor: pointer;
   font-family: inherit;
   margin-bottom: var(--hf-s-md);
-  transition: all var(--hf-motion-md) ease;
+  transition: all var(--hf-motion-md) var(--hf-ease-base);
 }
 
 .pm-btn-update-all:hover {
@@ -1102,7 +1102,7 @@ function tierLabel(t: PluginTier): string {
   background: var(--bg-surface);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
   border-radius: var(--hf-r-md);
-  transition: all var(--hf-motion-lg) ease;
+  transition: all var(--hf-motion-lg) var(--hf-ease-base);
 }
 
 .pm-update-item:hover {
@@ -1154,7 +1154,7 @@ function tierLabel(t: PluginTier): string {
   color: rgba(237,224,212,0.7);
   cursor: pointer;
   font-family: inherit;
-  transition: all var(--hf-motion-md) ease;
+  transition: all var(--hf-motion-md) var(--hf-ease-base);
 }
 
 .pm-btn-toggle:hover {
@@ -1177,7 +1177,7 @@ function tierLabel(t: PluginTier): string {
   color: var(--accent);
   cursor: pointer;
   font-family: inherit;
-  transition: all var(--hf-motion-md) ease;
+  transition: all var(--hf-motion-md) var(--hf-ease-base);
   white-space: nowrap;
 }
 
@@ -1198,7 +1198,7 @@ function tierLabel(t: PluginTier): string {
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all var(--hf-motion-md) ease;
+  transition: all var(--hf-motion-md) var(--hf-ease-base);
 }
 
 .pm-btn-uninstall:hover {
@@ -1217,7 +1217,7 @@ function tierLabel(t: PluginTier): string {
 
 /* ---- Install Animation (kept for script compat) ---- */
 .installed-anim {
-  animation: pm-install-pop 0.6s ease;
+  animation: pm-install-pop 0.6s var(--hf-ease-base);
 }
 
 @keyframes pm-install-pop {
@@ -1327,7 +1327,7 @@ function tierLabel(t: PluginTier): string {
   display: block;
   height: 100%;
   border-radius: var(--hf-r-xs);
-  transition: width var(--hf-motion-2xl) ease;
+  transition: width var(--hf-motion-2xl) var(--hf-ease-base);
   background: rgba(237,224,212,0.3);
 }
 
@@ -1371,7 +1371,7 @@ function tierLabel(t: PluginTier): string {
   border: 1px solid rgba(var(--accent-rgb), 0.1);
   border-radius: var(--hf-r-md);
   opacity: 0.7;
-  transition: all var(--hf-motion-lg) ease;
+  transition: all var(--hf-motion-lg) var(--hf-ease-base);
 }
 
 .pm-sandbox-row.active {
@@ -1676,7 +1676,7 @@ function tierLabel(t: PluginTier): string {
 .pm-docs-toggle {
   color: rgba(237, 224, 212, 0.48);
   font-size: var(--hf-f-lg);
-  transition: transform var(--hf-motion-lg) ease;
+  transition: transform var(--hf-motion-lg) var(--hf-ease-base);
   display: inline-block;
 }
 

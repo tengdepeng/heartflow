@@ -215,7 +215,7 @@ function del(id: string): void {
 .sc-toggle {
   flex: none; padding: var(--hf-s-xs) var(--hf-s-md); border-radius: var(--hf-r-sm); font-size: var(--hf-f-xs); cursor: pointer;
   background: rgba(255, 255, 255, 0.05); color: var(--text-primary, #e8e0d8);
-  border: 1px solid rgba(255, 255, 255, 0.1); transition: border-color var(--hf-motion-md) ease, background var(--hf-motion-md) ease;
+  border: 1px solid rgba(255, 255, 255, 0.1); transition: border-color var(--hf-motion-md) var(--hf-ease-base), background var(--hf-motion-md) var(--hf-ease-base);
 }
 .sc-toggle.on { background: rgba(212, 165, 116, 0.2); color: var(--accent, #d4a574); border-color: rgba(212, 165, 116, 0.4); }
 
@@ -223,7 +223,7 @@ function del(id: string): void {
 .sc-del {
   flex: none; padding: var(--hf-s-xs) var(--hf-s-md); border-radius: var(--hf-r-sm); font-size: var(--hf-f-xs); cursor: pointer;
   background: transparent; color: #e08a7a; border: 1px solid rgba(224, 138, 122, 0.3);
-  transition: border-color var(--hf-motion-md) ease;
+  transition: border-color var(--hf-motion-md) var(--hf-ease-base);
 }
 .sc-del:hover { border-color: rgba(224, 138, 122, 0.55); }
 
@@ -240,7 +240,7 @@ function del(id: string): void {
 .sc-add {
   flex: none; padding: var(--hf-s-sm) var(--hf-s-lg); border-radius: var(--hf-r-sm); font-size: var(--hf-f-sm); cursor: pointer;
   background: rgba(212, 165, 116, 0.18); color: var(--accent, #d4a574);
-  border: 1px solid rgba(212, 165, 116, 0.35); transition: border-color var(--hf-motion-md) ease;
+  border: 1px solid rgba(212, 165, 116, 0.35); transition: border-color var(--hf-motion-md) var(--hf-ease-base);
 }
 .sc-add:disabled { opacity: 0.4; cursor: default; }
 .sc-err { margin: 0; font-size: var(--hf-f-xs); color: #e08a7a; }

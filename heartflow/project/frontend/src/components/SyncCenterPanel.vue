@@ -294,6 +294,6 @@ function formatBytes(n: number) {
 .syc-resolved { font-size: var(--hf-f-xs); color: var(--hf-text-muted); }
 .syc-empty { font-size: var(--hf-f-xs); color: var(--hf-text-muted); text-align: center; padding: var(--hf-s-md); }
 .syc-progress { height: 4px; background: var(--hf-border); border-radius: var(--hf-r-pill); overflow: hidden; margin-top: var(--hf-s-sm); }
-.syc-progress-bar { height: 100%; background: var(--hf-primary); transition: width var(--hf-motion-md) ease; }
+.syc-progress-bar { height: 100%; background: var(--hf-primary); transition: width var(--hf-motion-md) var(--hf-ease-base); }
 .syc-error { color: #e06c75; font-size: var(--hf-f-xs); margin: var(--hf-s-sm) 0 0; }
 </style>

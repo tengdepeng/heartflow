@@ -158,8 +158,8 @@ const indicatorStyle = computed(() => ({
   cursor: pointer;
   white-space: nowrap;
   transition:
-    color calc(var(--hf-motion-md) / var(--hf-animate-speed, 1)) ease,
-    background-color calc(var(--hf-motion-md) / var(--hf-animate-speed, 1)) ease;
+    color calc(var(--hf-motion-md) / var(--hf-animate-speed, 1)) var(--hf-ease-base),
+    background-color calc(var(--hf-motion-md) / var(--hf-animate-speed, 1)) var(--hf-ease-base);
 }
 .hf-tab.is-active {
   color: var(--text-primary);
@@ -197,9 +197,9 @@ const indicatorStyle = computed(() => ({
   transform: translateX(0);
   opacity: 0;
   transition:
-    transform calc(calc(var(--hf-motion-xl) + 20ms) / var(--hf-animate-speed, 1)) cubic-bezier(0.22, 1, 0.36, 1),
-    width calc(calc(var(--hf-motion-xl) + 20ms) / var(--hf-animate-speed, 1)) cubic-bezier(0.22, 1, 0.36, 1),
-    opacity calc(var(--hf-motion-md) / var(--hf-animate-speed, 1)) ease;
+    transform calc(calc(var(--hf-motion-xl) + 20ms) / var(--hf-animate-speed, 1)) var(--hf-ease-smooth),
+    width calc(calc(var(--hf-motion-xl) + 20ms) / var(--hf-animate-speed, 1)) var(--hf-ease-smooth),
+    opacity calc(var(--hf-motion-md) / var(--hf-animate-speed, 1)) var(--hf-ease-base);
   pointer-events: none;
 }
 .hf-tabs__indicator.is-ready {
@@ -242,10 +242,10 @@ const indicatorStyle = computed(() => ({
 /* 减少动态：指示器瞬跳；颜色过渡保留 */
 @media (prefers-reduced-motion: reduce) {
   .hf-tabs__indicator {
-    transition: opacity var(--hf-motion-sm) ease;
+    transition: opacity var(--hf-motion-sm) var(--hf-ease-base);
   }
   .hf-tab {
-    transition: color var(--hf-motion-sm) ease;
+    transition: color var(--hf-motion-sm) var(--hf-ease-base);
   }
 }
 </style>

@@ -256,7 +256,7 @@ function clearBackground(): void {
   color: var(--text-primary, #e8e0d8);
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  transition: border-color var(--hf-motion-md) ease, background var(--hf-motion-md) ease;
+  transition: border-color var(--hf-motion-md) var(--hf-ease-base), background var(--hf-motion-md) var(--hf-ease-base);
 }
 .sp-preset:hover,
 .sp-layout:hover {
@@ -288,7 +288,7 @@ function clearBackground(): void {
   color: var(--text-primary, #e8e0d8);
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  transition: border-color var(--hf-motion-md) ease, background var(--hf-motion-md) ease;
+  transition: border-color var(--hf-motion-md) var(--hf-ease-base), background var(--hf-motion-md) var(--hf-ease-base);
 }
 .sp-layout-name {
   font-size: var(--hf-f-base);
@@ -318,7 +318,7 @@ function clearBackground(): void {
   color: var(--text-primary, #e8e0d8);
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  transition: border-color var(--hf-motion-md) ease, background var(--hf-motion-md) ease;
+  transition: border-color var(--hf-motion-md) var(--hf-ease-base), background var(--hf-motion-md) var(--hf-ease-base);
 }
 .sp-tab--sm {
   padding: var(--hf-s-xs) var(--hf-s-md);
@@ -434,7 +434,7 @@ function clearBackground(): void {
 
 .sp-fade-enter-active,
 .sp-fade-leave-active {
-  transition: opacity var(--hf-motion-md) ease;
+  transition: opacity var(--hf-motion-md) var(--hf-ease-base);
 }
 .sp-fade-enter-from,
 .sp-fade-leave-to {
