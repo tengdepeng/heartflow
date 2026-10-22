@@ -1,0 +1,177 @@
+<script setup lang="ts">
+/**
+ * 四柱排盘 · 视图层
+ *
+ * 宪法口径：只呈现不评判。展示年/月/日/时四柱干支、纳音与干支本气五行分布，
+ * **不输出**身强身弱、喜用神、忌神等判断（各家分歧大且属评判范畴）。
+ *
+ * 数据来源：modules/almanac/bazi.ts（年柱立春换年 / 月柱五虎遁 / 日柱儒略日 /
+ *          时柱五鼠遁，纳音复用 index.ts 同一张表）。
+ */
+import { computed } from 'vue'
+import { baziOf, FIVE_ELEMENTS, type BaziChart, type FiveElement } from '../modules/almanac/bazi'
+
+const props = withDefaults(
+  defineProps<{
+    /** 目标时刻（时柱由小时决定） */
+    date: Date
+  }>(),
+  {},
+)
+
+const chart = computed<BaziChart>(() => baziOf(props.date))
+
+/** 四柱（顺序：年 → 月 → 日 → 时） */
+const pillars = computed(() => [
+  { key: 'year', label: '年柱', p: chart.value.year },
+  { key: 'month', label: '月柱', p: chart.value.month },
+  { key: 'day', label: '日柱', p: chart.value.day },
+  { key: 'hour', label: '时柱', p: chart.value.hour },
+])
+
+/** 五行分布（按固定顺序 木火土金水） */
+const elements = computed(() =>
+  FIVE_ELEMENTS.map((e: FiveElement) => ({ element: e, count: chart.value.elements[e] })),
+)
+
+/** 日柱在八字中称「日元 / 日主」，此处仅标注称呼，不作强弱评判 */
+const dayMaster = computed(() => `${chart.value.day.stem}${chart.value.day.stemElement}`)
+</script>
+
+<template>
+  <div class="bz" data-test="bazi-panel">
+    <div class="bz-head">
+      <p class="bz-title">四柱排盘</p>
+      <p class="bz-sub">{{ chart.hour.range ? `时柱取${chart.hour.branch}时（${chart.hour.range}）` : '' }}</p>
+    </div>
+
+    <div class="bz-pillars">
+      <div
+        v-for="item in pillars"
+        :key="item.key"
+        class="bz-pillar"
+        :class="{ 'is-day': item.key === 'day' }"
+      >
+        <p class="bz-pillar-label">{{ item.label }}</p>
+        <p class="bz-pillar-gz">{{ item.p.ganzhi }}</p>
+        <p class="bz-pillar-el">{{ item.p.stemElement }} · {{ item.p.branchElement }}</p>
+        <p class="bz-pillar-nayin">{{ item.p.nayin }}</p>
+      </div>
+    </div>
+
+    <div class="bz-elements">
+      <p class="bz-el-label">干支本气五行分布（8 字，不含藏干）</p>
+      <div class="bz-el-tags">
+        <span v-for="e in elements" :key="e.element" class="bz-el-tag" :data-el="e.element">
+          {{ e.element }}　{{ e.count }}
+        </span>
+      </div>
+    </div>
+
+    <p class="bz-daymaster">日元（日主）：{{ dayMaster }}</p>
+
+    <div class="bz-notes">
+      <p v-for="(n, i) in chart.notes" :key="i" class="bz-note">{{ n }}</p>
+    </div>
+  </div>
+</template>
+
+<style scoped>
+.bz {
+  margin: 0 0 var(--hf-s-md);
+  padding: var(--hf-s-sm) 10px;
+  border-radius: var(--hf-r-sm);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(212, 165, 116, 0.14);
+}
+.bz-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-sm);
+}
+.bz-title {
+  margin: 0;
+  font-size: 11px;
+  color: var(--ac-gold, #d4a574);
+}
+.bz-sub {
+  margin: 0;
+  font-size: 10px;
+  color: var(--ac-dim, rgba(232, 224, 216, 0.6));
+}
+.bz-pillars {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+.bz-pillar {
+  padding: 6px 4px;
+  text-align: center;
+  border-radius: var(--hf-r-sm);
+  border: 1px solid rgba(232, 224, 216, 0.12);
+  background: rgba(255, 255, 255, 0.02);
+}
+.bz-pillar.is-day {
+  border-color: rgba(212, 165, 116, 0.45);
+  background: rgba(212, 165, 116, 0.08);
+}
+.bz-pillar-label {
+  margin: 0 0 3px;
+  font-size: 10px;
+  color: var(--ac-dim, rgba(232, 224, 216, 0.6));
+}
+.bz-pillar-gz {
+  margin: 0;
+  font-size: 19px;
+  line-height: 1.25;
+  color: var(--ac-ink, #e8e0d8);
+}
+.bz-pillar-el {
+  margin: 2px 0 0;
+  font-size: 10px;
+  color: var(--ac-dim, rgba(232, 224, 216, 0.6));
+}
+.bz-pillar-nayin {
+  margin: 1px 0 0;
+  font-size: 10px;
+  color: rgba(232, 224, 216, 0.45);
+}
+.bz-elements { margin-top: var(--hf-s-sm); }
+.bz-el-label {
+  margin: 0 0 4px;
+  font-size: 10px;
+  color: var(--ac-dim, rgba(232, 224, 216, 0.6));
+}
+.bz-el-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.bz-el-tag {
+  font-size: 11px;
+  line-height: 1.5;
+  padding: 2px 8px;
+  border-radius: var(--hf-r-hair);
+  border: 1px solid rgba(232, 224, 216, 0.14);
+  color: var(--ac-ink, #e8e0d8);
+  white-space: nowrap;
+}
+.bz-daymaster {
+  margin: var(--hf-s-sm) 0 0;
+  font-size: 11px;
+  color: var(--ac-dim, rgba(232, 224, 216, 0.6));
+}
+.bz-notes {
+  margin-top: var(--hf-s-sm);
+  padding-top: 6px;
+  border-top: 1px solid rgba(232, 224, 216, 0.08);
+}
+.bz-note {
+  margin: 0 0 3px;
+  font-size: 10px;
+  line-height: 1.6;
+  color: rgba(232, 224, 216, 0.42);
+}
+</style>

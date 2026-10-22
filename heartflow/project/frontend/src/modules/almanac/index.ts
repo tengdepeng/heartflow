@@ -317,6 +317,15 @@ export function dayNaYin(date: Date): string {
   return NAYIN_GROUPS[Math.floor(dayGanZhiIndex(date) / 2)]
 }
 
+/**
+ * 按六十甲子序号取纳音（如 40 → 甲辰 → 「覆灯火」）。
+ * 供四柱排盘复用同一张表（年/月/时柱纳音），避免另立一份数据。
+ */
+export function nayinOfIndex(ganzhiIndex: number): string {
+  const i = (((ganzhiIndex % 60) + 60) % 60)
+  return NAYIN_GROUPS[Math.floor(i / 2)]
+}
+
 // ------------------------------------------------------------
 // 建除宜忌
 //

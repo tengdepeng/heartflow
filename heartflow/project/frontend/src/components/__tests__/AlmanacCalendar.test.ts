@@ -465,3 +465,258 @@ describe('七曜与值宿异说', () => {
     expect(auspiciousDotCount(on)).toBe(0)
   })
 })
+
+// ============================================================
+// 方位罗盘（任务 A）+ 神煞三层（任务 B）接线
+//
+// 判别力：断言真的渲染出了罗盘与神煞区块，且**值**正确（按 2024-02-10 甲辰日
+//        的权威干支实算：甲日天乙丑未 / 文昌巳 / 寅月天德丁月德丙 /
+//        甲辰年三煞南、岁破戌西北、五黄正西、二黑东南），并验开关真实生效。
+// ============================================================
+describe('方位罗盘与神煞', () => {
+  it('罗盘已挂载并渲染喜/财/福、煞方、冲方与年方图例', () => {
+    const w = mountCal()
+    const c = w.find('[data-test="ac-compass"]')
+    expect(c.exists()).toBe(true)
+    const txt = c.text()
+    expect(txt).toContain('喜神')
+    expect(txt).toContain('财神')
+    expect(txt).toContain('福神')
+    expect(txt).toContain('煞方')
+    expect(txt).toContain('冲方')
+    expect(txt).toContain('三煞')
+    expect(txt).toContain('岁破')
+    expect(txt).toContain('五黄')
+    expect(txt).toContain('二黑')
+  })
+
+  it('神煞区块含日柱吉神 / 月令吉神 / 年方三层', () => {
+    const w = mountCal()
+    const s = w.find('[data-test="ac-shensha"]')
+    expect(s.exists()).toBe(true)
+    const txt = s.text()
+    expect(txt).toContain('日柱吉神')
+    expect(txt).toContain('月令吉神')
+    expect(txt).toContain('年方')
+    expect(txt).toContain('天乙贵人')
+    expect(txt).toContain('文昌贵人')
+    expect(txt).toContain('天德')
+    expect(txt).toContain('月德')
+    expect(txt).toContain('三煞')
+    expect(txt).toContain('岁破')
+    expect(txt).toContain('五黄')
+    expect(txt).toContain('二黑')
+  })
+
+  it('选中 2024-02-10（甲辰日·甲辰年·寅月）后神煞值正确', async () => {
+    const w = mountCal()
+    await w.find('[data-test="ac-cell-2024-02-10"]').trigger('click')
+    const txt = w.find('[data-test="ac-shensha"]').text()
+    expect(txt).toContain('天乙贵人　丑、未') // 甲日：甲戊牛羊
+    expect(txt).toContain('文昌贵人　巳') // 甲日：甲乙巳午
+    expect(txt).toContain('天德　丁') // 寅月：正丁
+    expect(txt).toContain('月德　丙') // 寅午戌月在丙
+    expect(txt).toContain('三煞　正南') // 甲辰年：申子辰煞南
+    expect(txt).toContain('岁破　戌（西北）') // 辰冲戌
+    expect(txt).toContain('五黄　正西') // 2024 年紫白
+    expect(txt).toContain('二黑　东南')
+  })
+
+  it('「神煞」开关能关掉神煞区块', async () => {
+    const w = mountCal()
+    expect(w.find('[data-test="ac-shensha"]').exists()).toBe(true)
+    await w.find('[data-test="ac-opt-shensha"]').setValue(false)
+    expect(w.find('[data-test="ac-shensha"]').exists()).toBe(false)
+  })
+
+  it('「方位罗盘」开关能关掉罗盘', async () => {
+    const w = mountCal()
+    expect(w.find('[data-test="ac-compass"]').exists()).toBe(true)
+    await w.find('[data-test="ac-opt-compass"]').setValue(false)
+    expect(w.find('[data-test="ac-compass"]').exists()).toBe(false)
+  })
+
+  it('守宪法：神煞与罗盘只呈现不评判（不含吉凶断言与动土禁令）', () => {
+    const w = mountCal()
+    const txt = `${w.find('[data-test="ac-shensha"]').text()} ${w.find('[data-test="ac-compass"]').text()}`
+    expect(txt).not.toMatch(/大吉|大凶|吉日|凶日|诸事不宜|宜动土|忌动土/)
+  })
+})
+
+// ============================================================
+// 四柱排盘接线（任务 C）
+//
+// 判别力：断言真的渲染出四柱且**值正确**（按 2024-02-10 午时的实算结果：
+//        年甲辰·月丙寅·日甲辰·时庚午，五行 木3 火2 土2 金1 水0），
+//        并验开关真实生效 + 守宪法（不出现身强/喜用神等评判）。
+// ============================================================
+describe('四柱排盘', () => {
+  it('详情面板挂载四柱区块并渲染四柱标签', () => {
+    const w = mountCal()
+    const b = w.find('[data-test="ac-bazi"]')
+    expect(b.exists()).toBe(true)
+    const txt = b.text()
+    expect(txt).toContain('年柱')
+    expect(txt).toContain('月柱')
+    expect(txt).toContain('日柱')
+    expect(txt).toContain('时柱')
+    expect(txt).toContain('日元')
+  })
+
+  it('选中 2024-02-10 后四柱值正确（甲辰年 丙寅月 甲辰日 庚午时）', async () => {
+    const w = mountCal()
+    await w.find('[data-test="ac-cell-2024-02-10"]').trigger('click')
+    const txt = w.find('[data-test="ac-bazi"]').text()
+    expect(txt).toContain('甲辰')
+    expect(txt).toContain('丙寅')
+    expect(txt).toContain('庚午')
+    expect(txt).toContain('覆灯火') // 甲辰纳音
+    expect(txt).toContain('炉中火') // 丙寅纳音
+  })
+
+  it('五行分布渲染八个本气字的统计', async () => {
+    const w = mountCal()
+    await w.find('[data-test="ac-cell-2024-02-10"]').trigger('click')
+    const txt = w.find('[data-test="ac-bazi"]').text()
+    // 甲辰年(木土) 丙寅月(火木) 甲辰日(木土) 庚午时(金火)
+    expect(txt).toContain('木　3')
+    expect(txt).toContain('火　2')
+    expect(txt).toContain('土　2')
+    expect(txt).toContain('金　1')
+    expect(txt).toContain('水　0')
+  })
+
+  it('「四柱」开关能关掉四柱区块', async () => {
+    const w = mountCal()
+    expect(w.find('[data-test="ac-bazi"]').exists()).toBe(true)
+    await w.find('[data-test="ac-opt-bazi"]').setValue(false)
+    expect(w.find('[data-test="ac-bazi"]').exists()).toBe(false)
+  })
+
+  it('守宪法：四柱只呈现不评判（不出现身强/喜用神/忌神）', () => {
+    const w = mountCal()
+    const txt = w.find('[data-test="ac-bazi"]').text()
+    expect(txt).not.toMatch(/身强|身弱|喜用神|忌神|用神|忌日|吉命/)
+  })
+
+  it('口径说明在面板中可见（立春换年 + 不作判断）', () => {
+    const w = mountCal()
+    const txt = w.find('[data-test="ac-bazi"]').text()
+    expect(txt).toContain('立春')
+    expect(txt).toContain('不含藏干')
+  })
+})
+
+// ============================================================
+// 节日接线（任务 D）
+//
+// 判别力：断言**真实历法**——2024-02-10 是农历甲辰年正月初一（春节），
+//        2024-06-10 是五月初五（端午）；且日历格角标与详情块同时接线、开关生效。
+// ============================================================
+describe('节日标注', () => {
+  it('2024-02-10 详情含春节及其农历日期标签', async () => {
+    const w = mountCal()
+    await w.find('[data-test="ac-cell-2024-02-10"]').trigger('click')
+    const f = w.find('[data-test="ac-festival"]')
+    expect(f.exists()).toBe(true)
+    const txt = f.text()
+    expect(txt).toContain('春节')
+    expect(txt).toContain('正月初一')
+    expect(txt).toContain('农历')
+  })
+
+  it('2024-06-10 详情含端午（五月初五）', async () => {
+    const w = mountCal()
+    for (let i = 0; i < 4; i++) await w.find('[aria-label="下一月"]').trigger('click')
+    await w.find('[data-test="ac-cell-2024-06-10"]').trigger('click')
+    const txt = w.find('[data-test="ac-festival"]').text()
+    expect(txt).toContain('端午')
+    expect(txt).toContain('五月初五')
+  })
+
+  it('公历节日按公历月日命中（元旦）', async () => {
+    const w = mountCal()
+    await w.find('[aria-label="上一月"]').trigger('click') // 2024-01
+    await w.find('[data-test="ac-cell-2024-01-01"]').trigger('click')
+    const txt = w.find('[data-test="ac-festival"]').text()
+    expect(txt).toContain('元旦')
+    expect(txt).toContain('公历')
+  })
+
+  it('日期格渲染节日角标（2024-02-10 春节）', () => {
+    const w = mountCal()
+    const cell = w.find('[data-test="ac-cell-2024-02-10"]')
+    const badge = cell.find('[data-test="ac-cell-festival"]')
+    expect(badge.exists()).toBe(true)
+    expect(badge.text()).toBe('春节')
+    expect(badge.attributes('title')).toContain('农历')
+  })
+
+  it('「节日」开关能关掉角标与详情块', async () => {
+    const w = mountCal()
+    expect(w.findAll('[data-test="ac-cell-festival"]').length).toBeGreaterThan(0)
+    await w.find('[data-test="ac-opt-festival"]').setValue(false)
+    expect(w.findAll('[data-test="ac-cell-festival"]')).toHaveLength(0)
+    await w.find('[data-test="ac-cell-2024-02-10"]').trigger('click')
+    expect(w.find('[data-test="ac-festival"]').exists()).toBe(false)
+  })
+
+  it('守宪法：节日只呈现民俗不作吉凶判断', async () => {
+    const w = mountCal()
+    await w.find('[data-test="ac-cell-2024-02-10"]').trigger('click')
+    const txt = w.find('[data-test="ac-festival"]').text()
+    expect(txt).not.toMatch(/大吉|大凶|吉日|凶日|诸事不宜/)
+  })
+
+  it('普通工作日不虚报节日', async () => {
+    const w = mountCal()
+    await w.find('[data-test="ac-cell-2024-02-20"]').trigger('click')
+    // 若该日无节日则详情块不存在；存在时必须是真实表内节日
+    const f = w.find('[data-test="ac-festival"]')
+    if (f.exists()) expect(f.text()).toMatch(/春节|元宵|龙抬头|花朝|上巳|元旦|情人节|妇女节|植树节/)
+  })
+})
+
+// ============================================================
+// 近期节日横条（nextFestivals 接线）
+//
+// 判别力：断言横条渲染出 3 个近期节日、距今天数文案正确、点击能跳月选中该日、
+//        以及「节日」开关能一并关掉横条。
+// ============================================================
+describe('近期节日横条', () => {
+  it('渲染 3 个近期节日并带距今天数', () => {
+    const w = mountCal()
+    const strip = w.find('[data-test="ac-upcoming"]')
+    expect(strip.exists()).toBe(true)
+    const items = strip.findAll('.ac-upcoming-item')
+    expect(items.length).toBe(3)
+    const txt = strip.text()
+    expect(txt).toMatch(/今天|明天|\d+ 天后/)
+  })
+
+  it('近期节日按日期升序', () => {
+    const w = mountCal()
+    const dates = w.findAll('.ac-upcoming-item').map((b) => b.find('.ac-upcoming-date').text())
+    expect([...dates].sort()).toEqual(dates)
+  })
+
+  it('点击近期节日能跳到该月并选中该日', async () => {
+    const w = mountCal()
+    const first = w.find('.ac-upcoming-item')
+    const key = (first.attributes('title') ?? '').slice(0, 10) // YYYY-MM-DD
+    expect(key).toMatch(/^\d{4}-\d{2}-\d{2}$/)
+    await first.trigger('click')
+    await w.vm.$nextTick()
+    expect(w.find('[data-test="ac-title"]').text()).toContain(String(Number(key.slice(5, 7))))
+    const cell = w.find(`[data-test="ac-cell-${key}"]`)
+    expect(cell.exists()).toBe(true)
+    expect(cell.classes()).toContain('is-selected')
+  })
+
+  it('「节日」开关能一并关掉近期节日横条', async () => {
+    const w = mountCal()
+    expect(w.find('[data-test="ac-upcoming"]').exists()).toBe(true)
+    await w.find('[data-test="ac-opt-festival"]').setValue(false)
+    expect(w.find('[data-test="ac-upcoming"]').exists()).toBe(false)
+  })
+})

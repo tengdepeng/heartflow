@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import ShichenYiJiPanel from './ShichenYiJiPanel.vue'
+import DirectionCompass from './DirectionCompass.vue'
+import BaziPanel from './BaziPanel.vue'
 /**
  * 黄历月历 · 视图层
  *
@@ -34,6 +36,7 @@ import {
   type AlmanacDetail,
 } from '../modules/almanac/calendar'
 import { todayLunar } from '../modules/almanac/lunar'
+import { festivalsOf, nextFestivals, daysUntil } from '../modules/almanac/festival'
 
 const props = withDefaults(
   defineProps<{
@@ -65,6 +68,30 @@ const showTerm = ref(true)
 const showMansionDual = ref(false)
 
 /**
+ * 超级自定义：方位罗盘（喜神/财神/福神 + 煞方 + 日支对冲方位）。
+ * 默认展开 —— 属新增的方位呈现，用户可按需关闭。
+ */
+const showCompass = ref(true)
+
+/**
+ * 超级自定义：神煞三层（日柱吉神 / 月令吉神 / 年方）。
+ * 默认展开 —— 只呈现传统口径，不作吉凶判断，用户可按需关闭。
+ */
+const showShensha = ref(true)
+
+/**
+ * 超级自定义：四柱排盘（年/月/日/时柱 + 纳音 + 五行分布）。
+ * 默认展开 —— 只呈现干支事实，不作强弱喜忌判断，用户可按需关闭。
+ */
+const showBazi = ref(true)
+
+/**
+ * 超级自定义：节日标注（传统农历节日 / 佛道俗节 / 公历节日）。
+ * 默认展开 —— 按真实历法推算落日（农历节日经反查落公历），不作吉凶判断。
+ */
+const showFestival = ref(true)
+
+/**
  * 弹性宪法门控：`almanac:neutral` = 黄历中性呈现·只呈现不评判（第3条心流第一 /
  * 第4条数据驱动自我探索，二者均非内核）。
  * - 默认关闭（active=false）→ showAuspiciousDot 等价于旧的 showAuspiciousMark，
@@ -84,6 +111,29 @@ const selectedDate = computed(() => {
 })
 
 const selectedDetail = computed<AlmanacDetail | null>(() => detailOf(selectedDate.value))
+
+/** 当日节日（传统农历节日 / 佛道俗节 / 公历节日）——随「节日」开关显隐 */
+const selectedFestivals = computed(() => (showFestival.value ? festivalsOf(selectedDate.value) : []))
+
+/** 近期节日（从今天起最近 3 个，含距今天数）——随「节日」开关显隐 */
+const upcoming = computed(() => {
+  if (!showFestival.value) return []
+  const now = new Date()
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 12, 0, 0)
+  return nextFestivals(today, 3).map((f) => {
+    const d = daysUntil(f.dateKey, today)
+    return { ...f, days: d, daysText: d === 0 ? '今天' : d === 1 ? '明天' : `${d} 天后` }
+  })
+})
+
+/** 点击近期节日 → 切到该月并选中该日 */
+function jumpToFestival(dateKey: string) {
+  const [y, m, d] = dateKey.split('-').map(Number)
+  if (!y || !m || !d) return
+  year.value = y
+  month.value = m
+  selected.value = dateKey
+}
 
 const todayInfo = computed(() => {
   const l = todayLunar()
@@ -186,6 +236,24 @@ watch([year, month], () => {
       <p class="ac-today-hint">{{ todayInfo }}</p>
     </header>
 
+    <!-- 近期节日：点一下跳到该日（受「节日」开关控制） -->
+    <div v-if="upcoming.length" class="ac-upcoming" data-test="ac-upcoming">
+      <span class="ac-upcoming-label">近期</span>
+      <button
+        v-for="f in upcoming"
+        :key="f.dateKey + f.name"
+        type="button"
+        class="ac-upcoming-item"
+        :title="`${f.dateKey} ${f.desc}`"
+        :data-test="'ac-upcoming-' + f.name"
+        @click="jumpToFestival(f.dateKey)"
+      >
+        <span class="ac-upcoming-name">{{ f.name }}</span>
+        <span class="ac-upcoming-date">{{ f.dateKey.slice(5) }}</span>
+        <span class="ac-upcoming-dim">{{ f.daysText }}</span>
+      </button>
+    </div>
+
     <!-- 超级自定义：显示开关（纯本地偏好，不上传） -->
     <div class="ac-opts" role="group" aria-label="显示选项">
       <label class="ac-opt"><input v-model="showLunar" type="checkbox" />农历</label>
@@ -195,6 +263,10 @@ watch([year, month], () => {
       <label class="ac-opt"><input v-model="showMoon" type="checkbox" data-test="ac-opt-moon" />月相</label>
       <label class="ac-opt"><input v-model="showTerm" type="checkbox" data-test="ac-opt-term" />节气</label>
       <label class="ac-opt"><input v-model="showMansionDual" type="checkbox" data-test="ac-opt-mansion-dual" />值宿异说</label>
+      <label class="ac-opt"><input v-model="showCompass" type="checkbox" data-test="ac-opt-compass" />方位罗盘</label>
+      <label class="ac-opt"><input v-model="showShensha" type="checkbox" data-test="ac-opt-shensha" />神煞</label>
+      <label class="ac-opt"><input v-model="showBazi" type="checkbox" data-test="ac-opt-bazi" />四柱</label>
+      <label class="ac-opt"><input v-model="showFestival" type="checkbox" data-test="ac-opt-festival" />节日</label>
       <label class="ac-opt"><input v-model="weekStartsMonday" type="checkbox" />周一起始</label>
     </div>
 
@@ -232,6 +304,13 @@ watch([year, month], () => {
             <span v-if="showLunar" class="ac-cell-lunar">{{ c.lunarDayLabel }}</span>
             <span v-if="showGanZhi" class="ac-cell-gz">{{ c.ganzhi }}</span>
             <span v-if="showTerm && c.isTermDay" class="ac-cell-term" :title="`交节 · ${c.term?.rangeText}`">{{ c.term?.name }}</span>
+            <span
+              v-if="showFestival && c.festivals.length"
+              class="ac-cell-festival"
+              :class="{ 'is-major': c.festivals[0].major }"
+              :title="c.festivals.map((f) => `${f.name}（${f.kind === 'lunar' ? '农历' : '公历'}${f.lunarLabel ? ' · ' + f.lunarLabel : ''}）`).join('  ')"
+              data-test="ac-cell-festival"
+            >{{ c.festivals[0].name }}</span>
             <span v-if="showMoon" class="ac-cell-moon" :title="`${c.moon.phase} · 照亮 ${Math.round(c.moon.illumination * 100)}%`">{{ c.moon.icon }}</span>
             <span v-if="showAuspiciousDot" class="ac-cell-dot" aria-hidden="true"></span>
           </button>
@@ -263,6 +342,18 @@ watch([year, month], () => {
           <div class="ac-d-row"><dt>建除</dt><dd>{{ selectedDetail.building }}</dd></div>
           <div class="ac-d-row"><dt>纳音</dt><dd>{{ selectedDetail.nayin }}</dd></div>
           <div class="ac-d-row"><dt>冲煞</dt><dd>{{ selectedDetail.chong }} · {{ selectedDetail.sha }}</dd></div>
+          <div class="ac-d-row">
+            <dt>喜神</dt><dd>{{ selectedDetail.shensha.xishen.dir }}（{{ selectedDetail.shensha.xishen.bagua }}）</dd>
+          </div>
+          <div class="ac-d-row">
+            <dt>财神</dt><dd>
+              {{ selectedDetail.shensha.caishen.dir }}（{{ selectedDetail.shensha.caishen.bagua }}）
+              <span v-if="selectedDetail.shensha.caishen.alt" class="ac-d-alt">异说 {{ selectedDetail.shensha.caishen.alt }}</span>
+            </dd>
+          </div>
+          <div class="ac-d-row">
+            <dt>福神</dt><dd>{{ selectedDetail.shensha.fushen.dir }}（{{ selectedDetail.shensha.fushen.bagua }}）</dd>
+          </div>
           <div class="ac-d-row"><dt>二十八宿</dt><dd>{{ selectedDetail.mansion }}</dd></div>
 
           <!-- 值宿双体系对照：如实呈现两派说法，不掩盖分歧（宪法第 3 条） -->
@@ -305,6 +396,50 @@ watch([year, month], () => {
             <dt>彭祖</dt><dd>{{ selectedDetail.pengzu.branch }}</dd>
           </div>
         </dl>
+
+        <!-- 节日（只呈现民俗，不作吉凶判断） -->
+        <div v-if="selectedFestivals.length" class="ac-d-festival" data-test="ac-festival">
+          <div v-for="f in selectedFestivals" :key="f.name" class="ac-d-fes-item">
+            <span class="ac-d-fes-name" :class="{ 'is-major': f.major }">{{ f.name }}</span>
+            <span class="ac-d-fes-meta">{{ f.kind === 'lunar' ? '农历' : '公历' }}{{ f.lunarLabel ? ` · ${f.lunarLabel}` : '' }}</span>
+            <p class="ac-d-fes-desc">{{ f.desc }}</p>
+          </div>
+        </div>
+
+        <!-- 神煞三层：日柱吉神 / 月令吉神 / 年方（只呈现，不评判） -->
+        <div v-if="showShensha" class="ac-d-shensha" data-test="ac-shensha">
+          <p class="ac-d-shensha-title">神煞</p>
+
+          <div class="ac-d-ss-group">
+            <p class="ac-d-ss-label">日柱吉神（按日干）</p>
+            <div class="ac-d-ss-tags">
+              <span class="ac-d-ss-tag">天乙贵人　{{ selectedDetail.shensha.tianyi.join('、') }}</span>
+              <span class="ac-d-ss-tag">文昌贵人　{{ selectedDetail.shensha.wenchang }}</span>
+            </div>
+          </div>
+
+          <div class="ac-d-ss-group">
+            <p class="ac-d-ss-label">月令吉神（按月支）</p>
+            <div class="ac-d-ss-tags">
+              <span class="ac-d-ss-tag">天德　{{ selectedDetail.shensha.tiande }}</span>
+              <span class="ac-d-ss-tag">月德　{{ selectedDetail.shensha.yuede }}</span>
+            </div>
+          </div>
+
+          <div class="ac-d-ss-group">
+            <p class="ac-d-ss-label">年方（按年支 / 年紫白）</p>
+            <div class="ac-d-ss-tags">
+              <span class="ac-d-ss-tag">三煞　{{ selectedDetail.shensha.sanshaDir }}</span>
+              <span class="ac-d-ss-tag">岁破　{{ selectedDetail.shensha.suipo.branch }}（{{ selectedDetail.shensha.suipo.dir }}）</span>
+              <span class="ac-d-ss-tag">五黄　{{ selectedDetail.shensha.wuhuang }}</span>
+              <span class="ac-d-ss-tag">二黑　{{ selectedDetail.shensha.erhei }}</span>
+            </div>
+          </div>
+        </div>
+
+        <BaziPanel v-if="showBazi" :date="selectedDate" data-test="ac-bazi" />
+
+        <DirectionCompass v-if="showCompass" :date="selectedDate" data-test="ac-compass" />
 
         <div v-if="showYiJi" class="ac-d-yiji" data-test="ac-yiji">
           <div class="ac-yiji-col">
@@ -418,6 +553,39 @@ watch([year, month], () => {
   color: var(--ac-dim);
 }
 
+/* 近期节日横条 */
+.ac-upcoming {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: var(--hf-s-xs) 0 10px;
+  border-bottom: 1px solid var(--ac-line);
+  margin-bottom: var(--hf-s-xs);
+}
+.ac-upcoming-label {
+  font-size: var(--hf-f-xs);
+  color: var(--ac-dim);
+}
+.ac-upcoming-item {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: var(--hf-r-hair);
+  border: 1px solid rgba(232, 224, 216, 0.14);
+  background: transparent;
+  color: var(--ac-ink);
+  font-family: inherit;
+  font-size: 11px;
+  line-height: 1.6;
+  cursor: pointer;
+}
+.ac-upcoming-item:hover { border-color: var(--ac-gold); }
+.ac-upcoming-name { color: var(--ac-ink); }
+.ac-upcoming-date { color: var(--ac-dim); }
+.ac-upcoming-dim { color: var(--ac-gold, #d4a574); }
+
 /* 超级自定义：开关 */
 .ac-opts {
   display: flex;
@@ -516,6 +684,12 @@ watch([year, month], () => {
   color: var(--ac-dim);
   margin-left: 4px;
 }
+.ac-d-alt {
+  font-size: 10px;
+  color: var(--ac-dim);
+  margin-left: 6px;
+  opacity: 0.8;
+}
 
 .ac-d-dual {
   margin: 8px 0 0;
@@ -562,6 +736,84 @@ watch([year, month], () => {
 .ac-d-term-range {
   font-size: var(--hf-f-xs);
   color: var(--ac-dim);
+}
+
+/* 节日角标：右上偏下，避开节气角标（左上）与月相（右上最外） */
+.ac-cell-festival {
+  position: absolute;
+  bottom: 1px;
+  left: 3px;
+  font-size: 9px;
+  line-height: 1;
+  color: rgba(232, 224, 216, 0.55);
+  white-space: nowrap;
+  pointer-events: none;
+}
+.ac-cell-festival.is-major { color: var(--accent, #d4a574); }
+
+/* 详情面板节日块 */
+.ac-d-festival {
+  margin: 0 0 var(--hf-s-md);
+  padding: var(--hf-s-sm) 10px;
+  border-radius: var(--hf-r-sm);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(212, 165, 116, 0.14);
+}
+.ac-d-fes-item + .ac-d-fes-item {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(232, 224, 216, 0.08);
+}
+.ac-d-fes-name {
+  font-size: 12px;
+  color: var(--ac-ink, #e8e0d8);
+  margin-right: 6px;
+}
+.ac-d-fes-name.is-major { color: var(--ac-gold, #d4a574); }
+.ac-d-fes-meta {
+  font-size: 10px;
+  color: var(--ac-dim, rgba(232, 224, 216, 0.6));
+}
+.ac-d-fes-desc {
+  margin: 3px 0 0;
+  font-size: 11px;
+  line-height: 1.65;
+  color: var(--ac-dim, rgba(232, 224, 216, 0.6));
+}
+
+/* 神煞三层区块 */
+.ac-d-shensha {
+  margin: 0 0 var(--hf-s-md);
+  padding: var(--hf-s-sm) 10px;
+  border-radius: var(--hf-r-sm);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(212, 165, 116, 0.14);
+}
+.ac-d-shensha-title {
+  margin: 0 0 var(--hf-s-sm);
+  font-size: 11px;
+  color: var(--ac-gold);
+}
+.ac-d-ss-group { margin-bottom: 8px; }
+.ac-d-ss-group:last-child { margin-bottom: 0; }
+.ac-d-ss-label {
+  margin: 0 0 4px;
+  font-size: 10px;
+  color: var(--ac-dim);
+}
+.ac-d-ss-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.ac-d-ss-tag {
+  font-size: 11px;
+  line-height: 1.5;
+  padding: 2px 8px;
+  border-radius: var(--hf-r-hair);
+  border: 1px solid rgba(232, 224, 216, 0.14);
+  color: var(--ac-ink);
+  white-space: nowrap;
 }
 
 .ac-cell-day { font-size: var(--hf-f-base); font-weight: 500; line-height: 1.2; white-space: nowrap; }

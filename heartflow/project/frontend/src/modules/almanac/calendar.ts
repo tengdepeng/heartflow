@@ -32,6 +32,7 @@ import {
 import { dayShensha, type DayShensha } from './shensha'
 import { pengzuOf, taishenOf } from './shichen'
 import { solarTermOf, type SolarTermOfDay } from './solar-term'
+import { festivalsOf, type FestivalHit } from './festival'
 import { getMoonPhase } from '../timeline/astronomy'
 import {
   mansionDualOf,
@@ -80,6 +81,8 @@ export interface CalendarCell {
   term: SolarTermOfDay | null
   /** 该日是否恰逢交节 */
   isTermDay: boolean
+  /** 该日命中的节日（传统农历节日 / 佛道俗节 / 公历节日，可能多个） */
+  festivals: FestivalHit[]
   /** 值宿双体系对照（两派说法可能不同，如实呈现） */
   mansionDual: MansionDual
   /** 七曜的行星名与西文名（天文对应） */
@@ -148,6 +151,7 @@ export function buildMonthGrid(year: number, month: number): CalendarCell[] {
       moon: toMoonCell(date),
       term,
       isTermDay: term?.isTermDay ?? false,
+      festivals: festivalsOf(date, lunar),
       mansionDual: mansionDualOf(date, a.mansion),
       luminaryPlanet: sevenLuminaryPlanet(date),
       luminaryEn: sevenLuminaryEn(date),

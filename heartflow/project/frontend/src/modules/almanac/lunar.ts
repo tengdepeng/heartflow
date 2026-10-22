@@ -197,6 +197,57 @@ export function todayLunar(): LunarDate | null {
   return toLunarDate(new Date())
 }
 
+/**
+ * 农历日期 → 公历日期（**反向推算**，与 `toLunarDate` 互逆）。
+ *
+ * 用途：传统节日按**农历月日**定义（如端午 = 五月初五），要落到公历网格
+ *      就必须做反向推算 —— 本模块原本只有正向 `toLunarDate`。
+ *
+ * 基准：1900 年正月初一 = 公历 1900-01-31（与 LUNAR_INFO 表同源）。
+ * 闰月：`isLeap=true` 表示**闰 `month` 月**（该年须确有该闰月，否则返回 null）。
+ * ⚠️ 农历日超出该月实际天数（如无闰月却传 isLeap、或 day 超 29/30）时返回 null ——
+ *    宁可无结果，也不用「溢出到下个月」冒充。
+ */
+export function lunarToSolarDate(
+  lunarYear: number,
+  lunarMonth: number,
+  lunarDay: number,
+  isLeap = false,
+): Date | null {
+  if (lunarYear < MIN_YEAR || lunarYear > MAX_YEAR) return null
+  if (lunarMonth < 1 || lunarMonth > 12) return null
+  if (lunarDay < 1 || lunarDay > 30) return null
+
+  const leap = leapMonth(lunarYear)
+  if (isLeap && leap !== lunarMonth) return null
+
+  // 正月初一相对 1900-01-31 的天数偏移
+  let days = 0
+  for (let y = MIN_YEAR; y < lunarYear; y++) days += lunarYearDays(y)
+
+  // 逐月推进到目标月（注意闰月排在 leap 月之后）
+  for (let m = 1; m < lunarMonth; m++) {
+    days += monthDays(lunarYear, m)
+    if (leap === m) days += leapMonthDays(lunarYear)
+  }
+  if (isLeap) days += monthDays(lunarYear, lunarMonth) // 跳过同名正常月进入闰月
+  days += lunarDay - 1
+
+  const total = daysSinceEpoch(1900, 1, 31) + days
+  const d = new Date(Date.UTC(1900, 0, 1 + total))
+  // Date.UTC 返回 UTC；这里只取其日历字段构造本地正午，避开时区漂移
+  return new Date(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), 12, 0, 0)
+}
+
+/**
+ * 某农历月的最后一天日号（大月 30 / 小月 29；闰月另计）。
+ * 供「除夕 = 腊月最后一天」这类按月长定义的节日使用。
+ */
+export function lunarMonthLastDay(lunarYear: number, lunarMonth: number, isLeap = false): number {
+  if (isLeap) return leapMonthDays(lunarYear)
+  return monthDays(lunarYear, lunarMonth)
+}
+
 /** 该年闰月月份（0 = 无闰月） */
 export function leapMonthOf(year: number): number {
   return leapMonth(year)
