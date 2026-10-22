@@ -275,7 +275,7 @@ function resetWidgets() {
 }
 .gwp-sub {
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 .gwp-block {
   display: flex;
@@ -299,7 +299,7 @@ function resetWidgets() {
 }
 .gwp-label {
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   min-width: 56px;
 }
 .gwp-period {
@@ -321,7 +321,7 @@ function resetWidgets() {
   border: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
   border-radius: var(--hf-r-md);
   background: transparent;
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   font-size: var(--hf-f-xs);
   cursor: pointer;
   transition: all var(--hf-motion-md);
@@ -353,14 +353,14 @@ function resetWidgets() {
 }
 .gwp-preview-sub {
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 .gwp-btn {
   padding: var(--hf-s-xs) var(--hf-s-md);
   border: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
   border-radius: var(--hf-r-md);
   background: transparent;
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   font-size: var(--hf-f-xs);
   cursor: pointer;
   transition: all var(--hf-motion-md);
@@ -403,7 +403,7 @@ function resetWidgets() {
 }
 .gwp-stat-label {
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 .gwp-widget-list {
   display: flex;
@@ -435,7 +435,7 @@ function resetWidgets() {
 }
 .gwp-widget-meta {
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 .gwp-widget-controls {
   display: flex;
@@ -503,6 +503,6 @@ function resetWidgets() {
 }
 .gwp-empty {
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 </style>

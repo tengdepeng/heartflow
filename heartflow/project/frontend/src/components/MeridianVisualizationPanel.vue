@@ -240,7 +240,7 @@ function trendArrow(t: string): string {
 }
 .mvp-sub {
   font-size: var(--hf-f-xs);
-  color: var(--text-dim, rgba(232, 224, 216, 0.48));
+  color: var(--text-dim, rgba(var(--text-primary-rgb), 0.48));
 }
 .mvp-tabs {
   display: flex;
@@ -252,7 +252,7 @@ function trendArrow(t: string): string {
   border-radius: var(--hf-r-pill);
   border: 1px solid var(--hf-overlay-white-4);
   background: transparent;
-  color: var(--text-dim, rgba(232, 224, 216, 0.48));
+  color: var(--text-dim, rgba(var(--text-primary-rgb), 0.48));
   font-size: var(--hf-f-xs);
   cursor: pointer;
   font-family: inherit;
@@ -305,7 +305,7 @@ function trendArrow(t: string): string {
 }
 .mvp-stat-label {
   font-size: var(--hf-f-xs);
-  color: var(--text-dim, rgba(232, 224, 216, 0.48));
+  color: var(--text-dim, rgba(var(--text-primary-rgb), 0.48));
 }
 .mvp-best-worst {
   display: flex;
@@ -348,7 +348,7 @@ function trendArrow(t: string): string {
   padding: var(--hf-s-xxs) var(--hf-s-xs);
   border-radius: var(--hf-r-pill);
   background: var(--hf-overlay-white-4);
-  color: var(--text-dim, rgba(232, 224, 216, 0.48));
+  color: var(--text-dim, rgba(var(--text-primary-rgb), 0.48));
   white-space: nowrap;
 }
 .mvp-hour-item.current .mvp-hour-tag {
@@ -361,11 +361,11 @@ function trendArrow(t: string): string {
   min-width: 24px;
 }
 .mvp-hour-time {
-  color: var(--text-dim, rgba(232, 224, 216, 0.48));
+  color: var(--text-dim, rgba(var(--text-primary-rgb), 0.48));
   font-variant-numeric: tabular-nums;
 }
 .mvp-hour-advice {
-  color: var(--text-dim, rgba(232, 224, 216, 0.48));
+  color: var(--text-dim, rgba(var(--text-primary-rgb), 0.48));
   flex: 1;
   text-align: right;
 }
@@ -386,7 +386,7 @@ function trendArrow(t: string): string {
   background: rgba(138, 154, 122, 0.1);
 }
 .mvp-clock-time {
-  color: var(--text-dim, rgba(232, 224, 216, 0.48));
+  color: var(--text-dim, rgba(var(--text-primary-rgb), 0.48));
   min-width: 96px;
   font-variant-numeric: tabular-nums;
 }
@@ -396,7 +396,7 @@ function trendArrow(t: string): string {
   min-width: 24px;
 }
 .mvp-clock-meridian {
-  color: var(--text-dim, rgba(232, 224, 216, 0.48));
+  color: var(--text-dim, rgba(var(--text-primary-rgb), 0.48));
   min-width: 96px;
 }
 .mvp-clock-bar {
@@ -413,7 +413,7 @@ function trendArrow(t: string): string {
   background: var(--accent, #d4a574);
 }
 .mvp-clock-rate {
-  color: var(--text-dim, rgba(232, 224, 216, 0.48));
+  color: var(--text-dim, rgba(var(--text-primary-rgb), 0.48));
   min-width: 56px;
   text-align: right;
   font-variant-numeric: tabular-nums;
@@ -461,7 +461,7 @@ function trendArrow(t: string): string {
   background: #8a9a7a;
 }
 .mvp-heat-score {
-  color: var(--text-dim, rgba(232, 224, 216, 0.48));
+  color: var(--text-dim, rgba(var(--text-primary-rgb), 0.48));
   min-width: 24px;
   text-align: right;
   font-variant-numeric: tabular-nums;
@@ -532,7 +532,7 @@ function trendArrow(t: string): string {
   border-radius: var(--hf-r-pill);
   border: 1px solid var(--hf-overlay-white-4);
   background: transparent;
-  color: var(--text-dim, rgba(232, 224, 216, 0.48));
+  color: var(--text-dim, rgba(var(--text-primary-rgb), 0.48));
   font-size: var(--hf-f-xs);
   cursor: pointer;
   font-family: inherit;
@@ -562,7 +562,7 @@ function trendArrow(t: string): string {
   font-size: var(--hf-f-xs);
 }
 .mvp-trend-date {
-  color: var(--text-dim, rgba(232, 224, 216, 0.48));
+  color: var(--text-dim, rgba(var(--text-primary-rgb), 0.48));
   min-width: 44px;
   font-variant-numeric: tabular-nums;
 }
@@ -587,7 +587,7 @@ function trendArrow(t: string): string {
 }
 .mvp-empty {
   font-size: var(--hf-f-xs);
-  color: var(--text-dim, rgba(232, 224, 216, 0.48));
+  color: var(--text-dim, rgba(var(--text-primary-rgb), 0.48));
   margin: 0;
 }
 </style>

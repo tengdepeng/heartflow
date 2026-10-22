@@ -139,14 +139,14 @@ function moodLabel(mood: string): string {
   background: color-mix(in srgb, var(--warning) 12%, transparent);
 }
 .dmo-badge-neutral {
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   border-color: var(--border-light, #3a332a);
   background: transparent;
 }
 .dmo-empty {
   font-size: var(--hf-f-base);
   line-height: 1.7;
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 .dmo-block {
   margin-top: var(--hf-s-lg);
@@ -156,7 +156,7 @@ function moodLabel(mood: string): string {
 .dmo-block-title {
   font-size: var(--hf-f-sm);
   font-weight: var(--hf-fw-semibold);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   margin-bottom: var(--hf-s-sm);
   letter-spacing: 0.06em;
 }
@@ -204,7 +204,7 @@ function moodLabel(mood: string): string {
 .dmo-echo-prefix {
   font-size: var(--hf-f-xs);
   line-height: 1.6;
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   margin: 0 0 var(--hf-s-xs);
 }
 .dmo-echo-omens {
@@ -224,7 +224,7 @@ function moodLabel(mood: string): string {
 .dmo-echo-line {
   font-size: var(--hf-f-xs);
   line-height: 1.7;
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   margin: var(--hf-s-xs) 0 0;
 }
 .dmo-echo-prompt {

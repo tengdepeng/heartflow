@@ -117,10 +117,10 @@ function go(path: string): void {
 .orn-line {
   width: 56px;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(212, 165, 116, 0.6), transparent);
+  background: linear-gradient(90deg, transparent, rgba(var(--accent-rgb), 0.6), transparent);
 }
 .orn-diamond {
-  color: rgba(212, 165, 116, 0.85);
+  color: rgba(var(--accent-rgb), 0.85);
   font-size: var(--hf-f-xs);
 }
 
@@ -128,7 +128,7 @@ function go(path: string): void {
   text-align: center;
   font-size: var(--hf-f-xs);
   letter-spacing: 0.18em;
-  color: rgba(212, 165, 116, 0.65);
+  color: rgba(var(--accent-rgb), 0.65);
   margin-bottom: var(--hf-s-sm);
 }
 
@@ -212,8 +212,8 @@ function go(path: string): void {
   min-height: 36px;
   padding: var(--hf-s-xs) var(--hf-s-md);
   border-radius: var(--hf-r-pill);
-  border: 1px solid rgba(212, 165, 116, 0.22);
-  background: rgba(212, 165, 116, 0.06);
+  border: 1px solid rgba(var(--accent-rgb), 0.22);
+  background: rgba(var(--accent-rgb), 0.06);
   color: rgba(232, 224, 208, 0.82);
   font-size: var(--hf-f-sm);
   font-family: inherit;
@@ -221,8 +221,8 @@ function go(path: string): void {
   transition: all var(--hf-motion-md) var(--hf-ease-base);
 }
 .prs-adj-link:hover {
-  border-color: rgba(212, 165, 116, 0.45);
-  background: rgba(212, 165, 116, 0.12);
+  border-color: rgba(var(--accent-rgb), 0.45);
+  background: rgba(var(--accent-rgb), 0.12);
   color: var(--hf-white);
 }
 .prs-adj-icon {
@@ -236,7 +236,7 @@ function go(path: string): void {
   text-align: center;
   padding: var(--hf-s-md) var(--hf-s-lg);
   border-radius: var(--hf-r-md);
-  background: rgba(212, 165, 116, 0.06);
-  border: 1px dashed rgba(212, 165, 116, 0.25);
+  background: rgba(var(--accent-rgb), 0.06);
+  border: 1px dashed rgba(var(--accent-rgb), 0.25);
 }
 </style>

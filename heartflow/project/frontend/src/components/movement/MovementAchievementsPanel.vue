@@ -336,7 +336,7 @@ function createPlan() {
   padding: var(--hf-s-sm) var(--hf-s-sm);
   border: 1px solid rgba(var(--accent-rgb, 212, 165, 116), 0.12);
   border-radius: var(--hf-r-sm);
-  background: var(--bg-card, rgba(13, 11, 9, 0.6));
+  background: var(--bg-card, rgba(var(--bg-primary-rgb), 0.6));
   color: var(--accent, #d4a574);
   font-size: var(--hf-f-xs);
   font-family: inherit;
@@ -355,7 +355,7 @@ function createPlan() {
   padding: var(--hf-s-sm) var(--hf-s-sm);
   border: 1px solid rgba(var(--accent-rgb, 212, 165, 116), 0.12);
   border-radius: var(--hf-r-sm);
-  background: var(--bg-card, rgba(13, 11, 9, 0.6));
+  background: var(--bg-card, rgba(var(--bg-primary-rgb), 0.6));
   color: var(--accent, #d4a574);
   font-size: var(--hf-f-xs);
   font-family: inherit;

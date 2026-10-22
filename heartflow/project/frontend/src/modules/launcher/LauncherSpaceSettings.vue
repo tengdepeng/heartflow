@@ -260,13 +260,13 @@ function clearBackground(): void {
 }
 .sp-preset:hover,
 .sp-layout:hover {
-  border-color: rgba(212, 165, 116, 0.3);
+  border-color: rgba(var(--accent-rgb), 0.3);
 }
 .sp-preset.is-on,
 .sp-layout.is-on,
 .sp-tab.is-on {
-  border-color: rgba(212, 165, 116, 0.6);
-  background: rgba(212, 165, 116, 0.12);
+  border-color: rgba(var(--accent-rgb), 0.6);
+  background: rgba(var(--accent-rgb), 0.12);
 }
 .sp-preset-dot {
   width: 9px;
@@ -370,9 +370,9 @@ function clearBackground(): void {
   border-radius: var(--hf-r-sm);
   font-size: var(--hf-f-sm);
   cursor: pointer;
-  background: rgba(212, 165, 116, 0.16);
+  background: rgba(var(--accent-rgb), 0.16);
   color: var(--accent, #d4a574);
-  border: 1px solid rgba(212, 165, 116, 0.3);
+  border: 1px solid rgba(var(--accent-rgb), 0.3);
 }
 .sp-btn:disabled {
   opacity: 0.5;

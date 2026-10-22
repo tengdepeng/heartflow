@@ -232,7 +232,7 @@ function onRemoveMaterial(id: string, name: string) {
 .hd .sub {
   margin: 0.2rem 0 0;
   font-size: 0.75rem;
-  color: var(--text-secondary, rgba(232, 224, 216, 0.6));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.6));
 }
 
 .row {
@@ -292,7 +292,7 @@ function onRemoveMaterial(id: string, name: string) {
 }
 
 .subj-item.active {
-  background: var(--accent-soft, rgba(212, 165, 116, 0.14));
+  background: var(--accent-soft, rgba(var(--accent-rgb), 0.14));
 }
 
 .subj-item .name {
@@ -304,7 +304,7 @@ function onRemoveMaterial(id: string, name: string) {
 
 .subj-item .count {
   font-size: 0.7rem;
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 
 .dot {
@@ -343,7 +343,7 @@ function onRemoveMaterial(id: string, name: string) {
 .mat .ops button {
   padding: 0.05rem 0.3rem;
   font-size: 0.68rem;
-  color: var(--text-secondary, rgba(232, 224, 216, 0.7));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.7));
   cursor: pointer;
   background: var(--bg-card, rgba(255, 255, 255, 0.05));
   border: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
@@ -379,7 +379,7 @@ function onRemoveMaterial(id: string, name: string) {
 
 .toolbar .cur {
   font-size: 0.78rem;
-  color: var(--text-secondary, rgba(232, 224, 216, 0.7));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.7));
 }
 
 .import input[type='file'] {
@@ -440,7 +440,7 @@ function onRemoveMaterial(id: string, name: string) {
 .mat .date {
   flex-shrink: 0;
   font-size: 0.68rem;
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 
 .mat .ops {
@@ -464,7 +464,7 @@ function onRemoveMaterial(id: string, name: string) {
   margin: 0;
   padding: 0.8rem 0;
   font-size: 0.75rem;
-  color: var(--text-secondary, rgba(232, 224, 216, 0.5));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.5));
   text-align: center;
 }
 

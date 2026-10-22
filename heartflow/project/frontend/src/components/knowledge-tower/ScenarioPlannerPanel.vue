@@ -348,7 +348,7 @@ onMounted(() => {
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-semibold);
   letter-spacing: 1px;
-  color: var(--text-high, rgba(232, 224, 216, 0.88));
+  color: var(--text-high, rgba(var(--text-primary-rgb), 0.88));
 }
 .scp-sub {
   font-size: var(--hf-f-micro);
@@ -372,7 +372,7 @@ onMounted(() => {
 .scp-stat b {
   font-size: var(--hf-f-md);
   font-weight: var(--hf-fw-semibold);
-  color: var(--text-high, rgba(232, 224, 216, 0.88));
+  color: var(--text-high, rgba(var(--text-primary-rgb), 0.88));
 }
 .scp-stat span {
   font-size: var(--hf-f-micro);
@@ -422,7 +422,7 @@ onMounted(() => {
   border-radius: var(--hf-r-sm);
   border: 1px solid var(--hf-overlay-white-8);
   background: var(--hf-overlay-black-8);
-  color: var(--text-high, rgba(232, 224, 216, 0.88));
+  color: var(--text-high, rgba(var(--text-primary-rgb), 0.88));
   font-size: var(--hf-f-xs);
   font-family: inherit;
   outline: none;
@@ -440,7 +440,7 @@ onMounted(() => {
   border-radius: var(--hf-r-sm);
   border: 1px solid var(--hf-overlay-white-8);
   background: var(--hf-overlay-black-8);
-  color: var(--text-high, rgba(232, 224, 216, 0.88));
+  color: var(--text-high, rgba(var(--text-primary-rgb), 0.88));
   font-size: var(--hf-f-xs);
   font-family: inherit;
   outline: none;
@@ -506,7 +506,7 @@ onMounted(() => {
 .scp-scenario-name {
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-semibold);
-  color: var(--text-high, rgba(232, 224, 216, 0.88));
+  color: var(--text-high, rgba(var(--text-primary-rgb), 0.88));
 }
 .scp-scenario-actions {
   display: flex;
@@ -546,7 +546,7 @@ onMounted(() => {
 .scp-driver-name {
   flex: 1;
   font-size: var(--hf-f-xs);
-  color: var(--text-high, rgba(232, 224, 216, 0.88));
+  color: var(--text-high, rgba(var(--text-primary-rgb), 0.88));
 }
 .scp-driver-unc {
   font-size: var(--hf-f-micro);
@@ -590,7 +590,7 @@ onMounted(() => {
 .scp-factor-name {
   flex: 1;
   font-size: var(--hf-f-xs);
-  color: var(--text-high, rgba(232, 224, 216, 0.88));
+  color: var(--text-high, rgba(var(--text-primary-rgb), 0.88));
 }
 .scp-factor-prob {
   font-size: var(--hf-f-micro);
@@ -699,6 +699,6 @@ onMounted(() => {
 }
 .scp-matrix-cell--name {
   text-align: left;
-  color: var(--text-high, rgba(232, 224, 216, 0.88));
+  color: var(--text-high, rgba(var(--text-primary-rgb), 0.88));
 }
 </style>

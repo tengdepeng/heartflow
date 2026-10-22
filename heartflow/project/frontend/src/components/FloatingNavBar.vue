@@ -426,7 +426,7 @@ onUnmounted(() => document.removeEventListener('click', onDocClick, true))
     background calc(var(--hf-motion-md) - 20ms) var(--hf-ease-base), color calc(var(--hf-motion-md) - 20ms) var(--hf-ease-base), border-color calc(var(--hf-motion-md) - 20ms) var(--hf-ease-base);
 }
 .bar-grip:active { cursor: grabbing; color: #f0d6b8; transform: scale(0.93); }
-.bar-grip:hover { color: #f0d6b8; border-color: rgba(212, 165, 116, 0.42); background: rgba(255, 255, 255, calc(0.12 * var(--bar-a, 1))); }
+.bar-grip:hover { color: #f0d6b8; border-color: rgba(var(--accent-rgb), 0.42); background: rgba(255, 255, 255, calc(0.12 * var(--bar-a, 1))); }
 .floating-nav__drag.is-floating .bar-grip { color: var(--hf-overlay-white-12); }
 
 /* 自动收缩：空闲收成半透明小条（仅降 opacity，不做 transform: scale，
@@ -569,7 +569,7 @@ onUnmounted(() => document.removeEventListener('click', onDocClick, true))
 }
 .bar-btn:hover:not(:disabled) {
   color: #f0d6b8;
-  border-color: rgba(212, 165, 116, 0.42);
+  border-color: rgba(var(--accent-rgb), 0.42);
   background: rgba(255, 255, 255, calc(0.12 * var(--bar-a, 1)));
   /* 触感微抬升 + 暖琥珀投影，hover 更「立得住」 */
   transform: translateY(-1px);
@@ -642,8 +642,8 @@ onUnmounted(() => document.removeEventListener('click', onDocClick, true))
 /* 2D/3D 形态切换：3D 激活时描金提示（与栏悬停同色系，区分当前态） */
 .bar-mode.is-3d {
   color: #f0d6b8;
-  border-color: rgba(212, 165, 116, 0.42);
-  background: rgba(212, 165, 116, 0.14);
+  border-color: rgba(var(--accent-rgb), 0.42);
+  background: rgba(var(--accent-rgb), 0.14);
   box-shadow: 0 0 14px rgba(212, 165, 116, 0.14);
 }
 
@@ -652,8 +652,8 @@ onUnmounted(() => document.removeEventListener('click', onDocClick, true))
 .bar-add .bar-add-icon { font-size: var(--hf-icon-md); font-weight: var(--hf-fw-light); }
 .bar-add.is-on {
   color: #f0d6b8;
-  border-color: rgba(212, 165, 116, 0.45);
-  background: rgba(212, 165, 116, 0.16);
+  border-color: rgba(var(--accent-rgb), 0.45);
+  background: rgba(var(--accent-rgb), 0.16);
 }
 
 /* 添加弹层 */
@@ -690,7 +690,7 @@ onUnmounted(() => document.removeEventListener('click', onDocClick, true))
 }
 .add-item:hover {
   color: #f0d6b8;
-  border-color: rgba(212, 165, 116, 0.34);
+  border-color: rgba(var(--accent-rgb), 0.34);
   background: rgba(255, 255, 255, calc(0.12 * var(--bar-a, 1)));
   transform: translateY(-2px);
 }

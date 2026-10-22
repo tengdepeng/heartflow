@@ -120,7 +120,7 @@ function switchKind(k: MorphQuizKind) {
 .mq-sub {
   margin: 0.2rem 0 0;
   font-size: 0.72rem;
-  color: var(--text-secondary, rgba(232, 224, 216, 0.6));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.6));
 }
 
 .mq-kinds {
@@ -132,7 +132,7 @@ function switchKind(k: MorphQuizKind) {
 .mq-kinds button {
   padding: 0.22rem 0.55rem;
   font-size: 0.75rem;
-  color: var(--text-secondary, rgba(232, 224, 216, 0.75));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.75));
   cursor: pointer;
   background: transparent;
   border: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
@@ -142,13 +142,13 @@ function switchKind(k: MorphQuizKind) {
 .mq-kinds button.active {
   color: var(--text-primary, #e8e0d8);
   border-color: var(--accent, #d4a574);
-  background: var(--accent-soft, rgba(212, 165, 116, 0.12));
+  background: var(--accent-soft, rgba(var(--accent-rgb), 0.12));
 }
 
 .mq-pool {
   margin-left: auto;
   font-size: 0.7rem;
-  color: var(--text-secondary, rgba(232, 224, 216, 0.5));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.5));
 }
 
 .mq-card {
@@ -166,7 +166,7 @@ function switchKind(k: MorphQuizKind) {
 .mq-hint {
   margin: 0;
   font-size: 0.72rem;
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 
 .mq-options {
@@ -223,7 +223,7 @@ function switchKind(k: MorphQuizKind) {
 
 .mq-note {
   font-size: 0.72rem;
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 
 .mq-next {
@@ -232,7 +232,7 @@ function switchKind(k: MorphQuizKind) {
   font-size: 0.78rem;
   color: var(--text-primary, #e8e0d8);
   cursor: pointer;
-  background: var(--accent-soft, rgba(212, 165, 116, 0.12));
+  background: var(--accent-soft, rgba(var(--accent-rgb), 0.12));
   border: 1px solid var(--accent, #d4a574);
   border-radius: var(--hf-r-xs);
 }
@@ -241,7 +241,7 @@ function switchKind(k: MorphQuizKind) {
   margin: 0;
   padding: 0.8rem 0;
   font-size: 0.75rem;
-  color: var(--text-secondary, rgba(232, 224, 216, 0.5));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.5));
   text-align: center;
 }
 

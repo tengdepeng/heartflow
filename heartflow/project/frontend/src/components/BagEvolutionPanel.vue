@@ -241,7 +241,7 @@ function evolve(p: EvolutionPath) {
 }
 .bep-sub {
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 .bep-block {
   display: flex;
@@ -273,14 +273,14 @@ function evolve(p: EvolutionPath) {
   outline: none;
 }
 .bep-input::placeholder {
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 .bep-btn {
   padding: var(--hf-s-xs) var(--hf-s-md);
   border: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
   border-radius: var(--hf-r-md);
   background: transparent;
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   font-size: var(--hf-f-xs);
   cursor: pointer;
   transition: all var(--hf-motion-md);
@@ -327,7 +327,7 @@ function evolve(p: EvolutionPath) {
 }
 .bep-stat-label {
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 .bep-dist {
   display: flex;
@@ -360,7 +360,7 @@ function evolve(p: EvolutionPath) {
   width: 18px;
   text-align: right;
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 .bep-avail-list {
   display: flex;
@@ -386,7 +386,7 @@ function evolve(p: EvolutionPath) {
 }
 .bep-avail-stage {
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   margin-left: auto;
 }
 .bep-path-list {
@@ -424,7 +424,7 @@ function evolve(p: EvolutionPath) {
 }
 .bep-path-meta {
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 .bep-path-head .bep-btn {
   margin-left: auto;
@@ -454,7 +454,7 @@ function evolve(p: EvolutionPath) {
 }
 .bep-stage-node-label {
   font-size: var(--hf-f-micro);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 .bep-req-list {
   display: flex;
@@ -469,7 +469,7 @@ function evolve(p: EvolutionPath) {
 .bep-req-label {
   width: 52px;
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 .bep-req-bar {
   flex: 1;
@@ -491,7 +491,7 @@ function evolve(p: EvolutionPath) {
   width: 64px;
   text-align: right;
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 .bep-req.unmet .bep-req-val {
   color: #c46a5a;
@@ -509,10 +509,10 @@ function evolve(p: EvolutionPath) {
 }
 .bep-cannot-evolve {
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 .bep-empty {
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 </style>

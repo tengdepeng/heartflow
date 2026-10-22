@@ -359,7 +359,7 @@ onMounted(() => {
   gap: var(--hf-s-md);
   padding: var(--hf-s-xl);
   border-radius: var(--hf-r-lg);
-  background: var(--mw-surface, rgba(42, 36, 30, 0.4));
+  background: var(--mw-surface, rgba(var(--bg-card-rgb), 0.4));
   border: 1px solid var(--mw-border, rgba(var(--accent-rgb), 0.08));
 }
 
@@ -389,7 +389,7 @@ onMounted(() => {
   margin: 0;
   font-size: var(--hf-f-xs);
   line-height: 1.6;
-  color: var(--text-muted, rgba(232, 224, 216, 0.44));
+  color: var(--text-muted, rgba(var(--text-primary-rgb), 0.44));
   padding-left: var(--hf-s-2xl);
   border-left: 2px solid rgba(184, 160, 128, 0.15);
 }
@@ -409,7 +409,7 @@ onMounted(() => {
   border-radius: var(--hf-r-pill);
   border: 1px solid var(--mw-border, rgba(var(--accent-rgb), 0.08));
   background: transparent;
-  color: var(--text-muted, rgba(232, 224, 216, 0.44));
+  color: var(--text-muted, rgba(var(--text-primary-rgb), 0.44));
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
@@ -417,7 +417,7 @@ onMounted(() => {
 }
 
 .mlp-chip:hover {
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   border-color: var(--mw-border-hover, rgba(184, 160, 128, 0.2));
 }
 
@@ -465,7 +465,7 @@ onMounted(() => {
 
 .form-label {
   font-size: var(--hf-f-xs);
-  color: var(--text-muted, rgba(232, 224, 216, 0.44));
+  color: var(--text-muted, rgba(var(--text-primary-rgb), 0.44));
   letter-spacing: 0.5px;
 }
 
@@ -482,7 +482,7 @@ onMounted(() => {
 }
 
 .form-input::placeholder {
-  color: var(--text-muted, rgba(232, 224, 216, 0.44));
+  color: var(--text-muted, rgba(var(--text-primary-rgb), 0.44));
 }
 
 .form-input:focus {
@@ -586,7 +586,7 @@ onMounted(() => {
 
 .mlp-card-meta {
   font-size: var(--hf-f-micro);
-  color: var(--text-muted, rgba(232, 224, 216, 0.44));
+  color: var(--text-muted, rgba(var(--text-primary-rgb), 0.44));
   letter-spacing: 0.3px;
 }
 
@@ -613,7 +613,7 @@ onMounted(() => {
   border-radius: var(--hf-r-sm);
   border: 1px solid transparent;
   background: transparent;
-  color: var(--text-muted, rgba(232, 224, 216, 0.44));
+  color: var(--text-muted, rgba(var(--text-primary-rgb), 0.44));
   cursor: pointer;
   transition: all var(--hf-motion-md) var(--hf-ease-base);
 }
@@ -648,7 +648,7 @@ onMounted(() => {
 .mlp-empty-text {
   margin: 0;
   font-size: var(--hf-f-xs);
-  color: var(--text-muted, rgba(232, 224, 216, 0.44));
+  color: var(--text-muted, rgba(var(--text-primary-rgb), 0.44));
 }
 
 /* ---- 底部 ---- */
@@ -665,8 +665,8 @@ onMounted(() => {
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-sm);
   border: 1px solid var(--mw-border, rgba(var(--accent-rgb), 0.08));
-  background: var(--mw-surface, rgba(42, 36, 30, 0.4));
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  background: var(--mw-surface, rgba(var(--bg-card-rgb), 0.4));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;

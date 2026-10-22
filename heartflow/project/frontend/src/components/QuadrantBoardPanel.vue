@@ -223,14 +223,14 @@ function dueClass(t: Task): string {
   background: color-mix(in srgb, var(--warning) 12%, transparent);
 }
 .qbp-badge-neutral {
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   border-color: var(--border-light, #3a332a);
   background: transparent;
 }
 .qbp-empty {
   font-size: var(--hf-f-base);
   line-height: 1.7;
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 .qbp-add {
   display: flex;
@@ -330,13 +330,13 @@ function dueClass(t: Task): string {
 }
 .qbp-col-count {
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   white-space: nowrap;
 }
 .qbp-col-desc {
   font-size: var(--hf-f-xs);
   line-height: 1.5;
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   margin: 0 0 var(--hf-s-sm);
 }
 .qbp-task-list {
@@ -376,7 +376,7 @@ function dueClass(t: Task): string {
   align-self: flex-end;
   border: none;
   background: transparent;
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   opacity: 0.45;
   cursor: pointer;
   font-size: var(--hf-f-xs);
@@ -401,7 +401,7 @@ function dueClass(t: Task): string {
   border: 1px solid;
 }
 .qbp-task-status.s-todo {
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   border-color: var(--border-light, #3a332a);
 }
 .qbp-task-status.s-doing {
@@ -437,7 +437,7 @@ function dueClass(t: Task): string {
 }
 .qbp-task-due {
   font-size: var(--hf-f-micro);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 .qbp-task-due.overdue {
   color: #c46a5a;
@@ -447,7 +447,7 @@ function dueClass(t: Task): string {
 }
 .qbp-col-empty {
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   opacity: 0.7;
   margin: 0;
 }

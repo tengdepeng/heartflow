@@ -186,7 +186,7 @@ function fmtTime(iso: string) {
 
 <style scoped>
 .sdp {
-  background: var(--bg-card, rgba(42, 36, 30, 0.6));
+  background: var(--bg-card, rgba(var(--bg-card-rgb), 0.6));
   border: 1px solid var(--border, rgba(var(--accent-rgb), 0.12));
   border-radius: var(--radius-lg, 16px);
   padding: var(--hf-s-xl);

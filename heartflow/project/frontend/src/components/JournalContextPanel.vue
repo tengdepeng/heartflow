@@ -90,7 +90,7 @@ function apply(card: SuggestionCard): void {
 }
 .jcp-sub {
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 
 /* 元数据条 */
@@ -115,7 +115,7 @@ function apply(card: SuggestionCard): void {
   line-height: 1;
 }
 .jcp-chip-label {
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 .jcp-chip-value {
   font-weight: var(--hf-fw-semibold);
@@ -135,7 +135,7 @@ function apply(card: SuggestionCard): void {
 .jcp-meta-empty {
   margin: 0;
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.45));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.45));
 }
 
 /* 建议卡 */
@@ -191,7 +191,7 @@ function apply(card: SuggestionCard): void {
 }
 .jcp-card-hint {
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;

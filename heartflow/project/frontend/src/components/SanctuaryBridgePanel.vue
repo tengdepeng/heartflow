@@ -145,7 +145,7 @@ function priLabel(p: string): string {
 .snb {
   width: 264px;
   background: linear-gradient(165deg, rgba(30, 22, 16, 0.9), rgba(16, 12, 9, 0.94));
-  border: 1px solid rgba(212, 165, 116, 0.16);
+  border: 1px solid rgba(var(--accent-rgb), 0.16);
   border-radius: var(--hf-r-lg);
   padding: var(--hf-s-md) var(--hf-s-lg);
   color: rgba(220, 200, 180, 0.86);
@@ -178,7 +178,7 @@ function priLabel(p: string): string {
   flex-shrink: 0;
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
-  background: rgba(212, 165, 116, 0.1);
+  background: rgba(var(--accent-rgb), 0.1);
 }
 .snb-badge-dot {
   width: 8px;
@@ -214,8 +214,8 @@ function priLabel(p: string): string {
   gap: var(--hf-s-xxs);
   padding: var(--hf-s-sm) var(--hf-s-xs);
   border-radius: var(--hf-r-md);
-  background: rgba(212, 165, 116, 0.05);
-  border: 1px solid rgba(212, 165, 116, 0.08);
+  background: rgba(var(--accent-rgb), 0.05);
+  border: 1px solid rgba(var(--accent-rgb), 0.08);
 }
 .snb-cell-value {
   font-size: var(--hf-f-base);
@@ -236,8 +236,8 @@ function priLabel(p: string): string {
 .snb-rec {
   padding: var(--hf-s-sm) var(--hf-s-sm);
   border-radius: var(--hf-r-md);
-  background: rgba(212, 165, 116, 0.04);
-  border: 1px solid rgba(212, 165, 116, 0.08);
+  background: rgba(var(--accent-rgb), 0.04);
+  border: 1px solid rgba(var(--accent-rgb), 0.08);
   display: flex;
   flex-direction: column;
   gap: var(--hf-s-xxs);

@@ -271,7 +271,7 @@ function formatTime(ts: number): string {
 .psp-disabled-hint {
   font-size: var(--hf-f-xs);
   font-weight: var(--hf-fw-regular);
-  color: var(--text-dim, rgba(232, 224, 216, 0.48));
+  color: var(--text-dim, rgba(var(--text-primary-rgb), 0.48));
 }
 
 .psp-textarea {
@@ -328,7 +328,7 @@ function formatTime(ts: number): string {
 
 .psp-risk-confidence {
   font-size: var(--hf-f-xs);
-  color: var(--text-dim, rgba(232, 224, 216, 0.48));
+  color: var(--text-dim, rgba(var(--text-primary-rgb), 0.48));
 }
 
 .psp-warning {
@@ -357,7 +357,7 @@ function formatTime(ts: number): string {
   padding-left: var(--hf-s-lg);
   font-size: var(--hf-f-xs);
   line-height: 1.7;
-  color: var(--text-dim, rgba(232, 224, 216, 0.48));
+  color: var(--text-dim, rgba(var(--text-primary-rgb), 0.48));
 }
 
 .psp-clean-hint {
@@ -389,13 +389,13 @@ function formatTime(ts: number): string {
 
 .psp-stat span {
   font-size: var(--hf-f-xs);
-  color: var(--text-dim, rgba(232, 224, 216, 0.48));
+  color: var(--text-dim, rgba(var(--text-primary-rgb), 0.48));
 }
 
 .psp-last-checkin {
   margin-top: var(--hf-s-sm);
   font-size: var(--hf-f-xs);
-  color: var(--text-dim, rgba(232, 224, 216, 0.48));
+  color: var(--text-dim, rgba(var(--text-primary-rgb), 0.48));
 }
 
 .psp-checkin-list {
@@ -438,11 +438,11 @@ function formatTime(ts: number): string {
 }
 
 .psp-checkin-time {
-  color: var(--text-dim, rgba(232, 224, 216, 0.48));
+  color: var(--text-dim, rgba(var(--text-primary-rgb), 0.48));
 }
 
 .psp-checkin-note {
-  color: var(--text-dim, rgba(232, 224, 216, 0.48));
+  color: var(--text-dim, rgba(var(--text-primary-rgb), 0.48));
 }
 
 .psp-call-form {
@@ -472,7 +472,7 @@ function formatTime(ts: number): string {
   align-items: center;
   gap: var(--hf-s-xs);
   font-size: var(--hf-f-xs);
-  color: var(--text-dim, rgba(232, 224, 216, 0.48));
+  color: var(--text-dim, rgba(var(--text-primary-rgb), 0.48));
 }
 
 .psp-delay input {
@@ -512,14 +512,14 @@ function formatTime(ts: number): string {
 
 .psp-call-phone {
   font-size: var(--hf-f-xs);
-  color: var(--text-dim, rgba(232, 224, 216, 0.48));
+  color: var(--text-dim, rgba(var(--text-primary-rgb), 0.48));
   margin-left: var(--hf-s-xs);
 }
 
 .psp-call-reason-text {
   margin: 0;
   font-size: var(--hf-f-xs);
-  color: var(--text-dim, rgba(232, 224, 216, 0.48));
+  color: var(--text-dim, rgba(var(--text-primary-rgb), 0.48));
 }
 
 @keyframes psp-ring {

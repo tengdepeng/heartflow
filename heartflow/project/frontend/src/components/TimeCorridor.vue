@@ -225,7 +225,7 @@ onMounted(() => {
 
 .corridor-scale {
   font-size: var(--hf-f-xs);
-  color: var(--text-muted, rgba(232, 224, 216, 0.44));
+  color: var(--text-muted, rgba(var(--text-primary-rgb), 0.44));
   cursor: default;
   user-select: none;
 }

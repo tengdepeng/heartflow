@@ -181,7 +181,7 @@ onMounted(refresh)
   margin: 0;
   font-size: var(--hf-f-sm);
   line-height: 1.6;
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 .cleanup-panel__desc code {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -204,7 +204,7 @@ onMounted(refresh)
   align-items: center;
   gap: var(--hf-s-sm);
   font-size: var(--hf-f-sm);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   cursor: pointer;
 }
 .cleanup-panel__list {
@@ -248,7 +248,7 @@ onMounted(refresh)
 }
 .cleanup-panel__item-meta {
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 .cleanup-panel__actions {
   display: flex;
@@ -259,7 +259,7 @@ onMounted(refresh)
 }
 .cleanup-panel__count {
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 .cleanup-panel__confirm {
   border: none;
@@ -278,7 +278,7 @@ onMounted(refresh)
 }
 .cleanup-panel__empty {
   font-size: var(--hf-f-sm);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   margin: var(--hf-s-xs) 0 0;
 }
 .cleanup-panel__restore {
@@ -288,12 +288,12 @@ onMounted(refresh)
   margin: 0 0 var(--hf-s-sm);
   font-size: var(--hf-f-sm);
   font-weight: var(--hf-fw-semibold);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 .cleanup-panel__restore-btn {
   border: 1px solid var(--border, rgba(255, 255, 255, 0.12));
   background: transparent;
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   border-radius: var(--hf-r-sm);
   padding: var(--hf-s-xs) var(--hf-s-md);
   font-size: var(--hf-f-xs);
@@ -301,7 +301,7 @@ onMounted(refresh)
 }
 .cleanup-panel__restore-btn:hover {
   color: var(--text-primary, #e8e0d8);
-  border-color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  border-color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 .cleanup-panel__msg {
   margin: var(--hf-s-md) 0 0;

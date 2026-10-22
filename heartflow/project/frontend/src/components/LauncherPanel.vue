@@ -234,7 +234,7 @@ function shortTime(iso: string): string {
 }
 .lcp-sub {
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 .lcp-form {
   display: flex;
@@ -274,7 +274,7 @@ function shortTime(iso: string): string {
   align-items: center;
   gap: var(--hf-s-xs);
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   cursor: pointer;
 }
 .lcp-form-actions {
@@ -286,7 +286,7 @@ function shortTime(iso: string): string {
   border: 1px solid var(--border-color, rgba(255, 255, 255, 0.12));
   border-radius: var(--hf-r-sm);
   background: transparent;
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   font-size: var(--hf-f-xs);
   cursor: pointer;
   transition: all var(--hf-motion-md);
@@ -355,7 +355,7 @@ function shortTime(iso: string): string {
 }
 .lcp-group-count {
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   flex: 1;
 }
 .lcp-list {
@@ -389,12 +389,12 @@ function shortTime(iso: string): string {
 .lcp-item-meta {
   display: block;
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   margin-top: var(--hf-s-xxs);
 }
 .lcp-empty {
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   padding: var(--hf-s-lg) 0;
   text-align: center;
 }

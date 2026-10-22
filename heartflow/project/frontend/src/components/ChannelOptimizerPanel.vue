@@ -288,7 +288,7 @@ function formatTime(ts: string): string {
 }
 .cop-sub {
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 .cop-tabs {
   display: flex;
@@ -300,7 +300,7 @@ function formatTime(ts: string): string {
   border: 1px solid var(--border-color, rgba(255, 255, 255, 0.08));
   border-radius: var(--hf-r-sm);
   background: transparent;
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   font-size: var(--hf-f-xs);
   cursor: pointer;
 }
@@ -332,7 +332,7 @@ function formatTime(ts: string): string {
 }
 .cop-stat-label {
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 .cop-state-row {
   display: flex;
@@ -352,7 +352,7 @@ function formatTime(ts: string): string {
   border: 1px solid var(--border-color, rgba(255, 255, 255, 0.12));
   border-radius: var(--hf-r-sm);
   background: transparent;
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   font-size: var(--hf-f-xs);
   cursor: pointer;
 
@@ -372,7 +372,7 @@ function formatTime(ts: string): string {
 }
 .cop-last {
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 .cop-list {
   display: flex;
@@ -426,7 +426,7 @@ function formatTime(ts: string): string {
 .cop-sug-desc,
 .cop-combo-desc {
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   line-height: 1.5;
   margin: var(--hf-s-sm) 0;
 }
@@ -439,7 +439,7 @@ function formatTime(ts: string): string {
   margin-bottom: var(--hf-s-sm);
 }
 .cop-sug-arrow {
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 .cop-sug-improve {
   color: #8a9a7a;
@@ -451,7 +451,7 @@ function formatTime(ts: string): string {
 }
 .cop-sug-conf {
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   margin-right: auto;
 }
 .cop-btn--small {
@@ -486,7 +486,7 @@ function formatTime(ts: string): string {
   flex-direction: column;
   gap: var(--hf-s-xxs);
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 .cop-block {
   display: flex;
@@ -495,7 +495,7 @@ function formatTime(ts: string): string {
 }
 .cop-block-label {
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 .cop-hours {
   display: flex;
@@ -564,7 +564,7 @@ function formatTime(ts: string): string {
   color: #8a9a7a;
 }
 .eff-no_change {
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 .eff-degraded {
   color: #c46a5a;
@@ -574,12 +574,12 @@ function formatTime(ts: string): string {
   justify-content: space-between;
   gap: var(--hf-s-sm);
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   margin-top: var(--hf-s-xs);
 }
 .cop-empty {
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   padding: var(--hf-s-lg) 0;
   text-align: center;
 }

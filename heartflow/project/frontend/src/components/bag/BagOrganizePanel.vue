@@ -186,7 +186,7 @@ function fmtDate(iso: string): string {
 }
 .bop-sub {
   font-size: var(--hf-f-xs);
-  color: var(--text-dim, rgba(232, 224, 216, 0.48));
+  color: var(--text-dim, rgba(var(--text-primary-rgb), 0.48));
 }
 .bop-block {
   display: flex;
@@ -222,11 +222,11 @@ function fmtDate(iso: string): string {
 }
 .bop-stat-label {
   font-size: var(--hf-f-xs);
-  color: var(--text-dim, rgba(232, 224, 216, 0.48));
+  color: var(--text-dim, rgba(var(--text-primary-rgb), 0.48));
 }
 .bop-last {
   font-size: var(--hf-f-xs);
-  color: var(--text-dim, rgba(232, 224, 216, 0.48));
+  color: var(--text-dim, rgba(var(--text-primary-rgb), 0.48));
 }
 .bop-sort-row,
 .bop-add-row {
@@ -300,11 +300,11 @@ function fmtDate(iso: string): string {
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
   background: rgba(160, 124, 140, 0.15);
-  color: var(--text-dim, rgba(232, 224, 216, 0.48));
+  color: var(--text-dim, rgba(var(--text-primary-rgb), 0.48));
 }
 .bop-rule-desc {
   font-size: var(--hf-f-xs);
-  color: var(--text-dim, rgba(232, 224, 216, 0.48));
+  color: var(--text-dim, rgba(var(--text-primary-rgb), 0.48));
   margin: 0;
 }
 .bop-suggest {
@@ -335,7 +335,7 @@ function fmtDate(iso: string): string {
   color: #8a9a7a;
 }
 .bop-suggest-text {
-  color: var(--text-dim, rgba(232, 224, 216, 0.48));
+  color: var(--text-dim, rgba(var(--text-primary-rgb), 0.48));
   flex: 1;
 }
 .bop-result {
@@ -355,11 +355,11 @@ function fmtDate(iso: string): string {
   color: var(--accent, #d4a574);
 }
 .bop-result-date {
-  color: var(--text-dim, rgba(232, 224, 216, 0.48));
+  color: var(--text-dim, rgba(var(--text-primary-rgb), 0.48));
 }
 .bop-empty {
   font-size: var(--hf-f-xs);
-  color: var(--text-dim, rgba(232, 224, 216, 0.48));
+  color: var(--text-dim, rgba(var(--text-primary-rgb), 0.48));
   margin: 0;
 }
 </style>

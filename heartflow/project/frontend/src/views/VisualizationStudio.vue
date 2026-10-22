@@ -192,7 +192,7 @@ onMounted(renderToCanvas)
   content: '';
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at 30% 20%, rgba(212, 165, 116, 0.10), transparent 60%);
+  background: radial-gradient(circle at 30% 20%, rgba(var(--accent-rgb), 0.10), transparent 60%);
   pointer-events: none;
 }
 
@@ -207,18 +207,18 @@ onMounted(renderToCanvas)
 .studio-tab {
   padding: var(--hf-s-sm) var(--hf-s-lg);
   border-radius: var(--hf-r-pill);
-  border: 1px solid var(--border, rgba(212, 165, 116, 0.25));
-  background: rgba(212, 165, 116, 0.06);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  border: 1px solid var(--border, rgba(var(--accent-rgb), 0.25));
+  background: rgba(var(--accent-rgb), 0.06);
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   font-size: var(--hf-f-sm);
   cursor: pointer;
   transition: all var(--hf-motion-md) var(--hf-ease-base);
 }
 
 .studio-tab.is-active {
-  background: rgba(212, 165, 116, 0.18);
+  background: rgba(var(--accent-rgb), 0.18);
   color: var(--text-primary, #e8e0d8);
-  border-color: rgba(212, 165, 116, 0.5);
+  border-color: rgba(var(--accent-rgb), 0.5);
 }
 
 .studio-control {
@@ -227,14 +227,14 @@ onMounted(renderToCanvas)
   margin-bottom: var(--hf-s-xl);
   padding: var(--hf-s-lg);
   border-radius: var(--hf-r-lg);
-  border: 1px solid var(--border, rgba(212, 165, 116, 0.18));
+  border: 1px solid var(--border, rgba(var(--accent-rgb), 0.18));
   background: rgba(26, 22, 18, 0.45);
 }
 
 .studio-control__label {
   display: block;
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   margin-bottom: var(--hf-s-sm);
 }
 
@@ -242,7 +242,7 @@ onMounted(renderToCanvas)
   width: 100%;
   resize: vertical;
   border-radius: var(--hf-r-md);
-  border: 1px solid var(--border, rgba(212, 165, 116, 0.25));
+  border: 1px solid var(--border, rgba(var(--accent-rgb), 0.25));
   background: rgba(15, 12, 10, 0.6);
   color: var(--text-primary, #e8e0d8);
   padding: var(--hf-s-sm) var(--hf-s-md);
@@ -253,7 +253,7 @@ onMounted(renderToCanvas)
 
 .studio-control__textarea:focus {
   outline: none;
-  border-color: rgba(212, 165, 116, 0.55);
+  border-color: rgba(var(--accent-rgb), 0.55);
 }
 
 .studio-control__actions {
@@ -265,8 +265,8 @@ onMounted(renderToCanvas)
 .studio-btn {
   padding: var(--hf-s-sm) var(--hf-s-lg);
   border-radius: var(--hf-r-md);
-  border: 1px solid var(--border, rgba(212, 165, 116, 0.3));
-  background: rgba(212, 165, 116, 0.08);
+  border: 1px solid var(--border, rgba(var(--accent-rgb), 0.3));
+  background: rgba(var(--accent-rgb), 0.08);
   color: var(--text-primary, #e8e0d8);
   font-size: var(--hf-f-sm);
   cursor: pointer;
@@ -274,18 +274,18 @@ onMounted(renderToCanvas)
 }
 
 .studio-btn--primary {
-  background: rgba(212, 165, 116, 0.22);
-  border-color: rgba(212, 165, 116, 0.55);
+  background: rgba(var(--accent-rgb), 0.22);
+  border-color: rgba(var(--accent-rgb), 0.55);
 }
 
 .studio-btn:hover {
-  background: rgba(212, 165, 116, 0.3);
+  background: rgba(var(--accent-rgb), 0.3);
 }
 
 .studio-control__hint {
   margin: var(--hf-s-sm) 0 0;
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 
 .studio-control__unrecognized {

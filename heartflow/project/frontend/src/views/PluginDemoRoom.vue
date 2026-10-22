@@ -85,7 +85,7 @@ const { entranceRef, entranceClass } = useViewEntrance()
   text-align: center;
   padding: var(--hf-s-md) var(--hf-s-lg);
   border-radius: var(--hf-r-md);
-  background: rgba(212, 165, 116, 0.06);
-  border: 1px dashed rgba(212, 165, 116, 0.25);
+  background: rgba(var(--accent-rgb), 0.06);
+  border: 1px dashed rgba(var(--accent-rgb), 0.25);
 }
 </style>

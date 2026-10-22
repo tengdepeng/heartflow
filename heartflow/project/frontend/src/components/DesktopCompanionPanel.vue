@@ -144,7 +144,7 @@ onMounted(() => companion.tickDaily())
 .dcp-kicker {
   font-size: var(--hf-f-xs);
   letter-spacing: 2px;
-  color: rgba(232, 224, 216, 0.42);
+  color: rgba(var(--text-primary-rgb), 0.42);
 }
 .dcp-title {
   margin: 0;
@@ -158,7 +158,7 @@ onMounted(() => companion.tickDaily())
   font-size: var(--hf-f-xs);
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
-  background: rgba(212, 165, 116, 0.16);
+  background: rgba(var(--accent-rgb), 0.16);
   color: var(--accent, #d4a574);
   font-variant-numeric: tabular-nums;
 }
@@ -167,7 +167,7 @@ onMounted(() => companion.tickDaily())
   margin: 0 0 var(--hf-s-md);
   font-size: var(--hf-f-sm);
   line-height: 1.6;
-  color: var(--text-muted, rgba(232, 224, 216, 0.44));
+  color: var(--text-muted, rgba(var(--text-primary-rgb), 0.44));
 }
 
 .dcp-forms {
@@ -185,14 +185,14 @@ onMounted(() => companion.tickDaily())
   border-radius: var(--hf-r-lg);
   border: 1px solid rgba(180, 160, 130, 0.2);
   background: rgba(255, 252, 245, 0.04);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   cursor: pointer;
   font-family: inherit;
   transition: all var(--hf-motion-lg) var(--hf-ease-base);
 }
 .dcp-form.active {
   border-color: var(--accent, #d4a574);
-  background: rgba(212, 165, 116, 0.12);
+  background: rgba(var(--accent-rgb), 0.12);
   color: var(--accent, #d4a574);
   transform: translateY(-1px);
 }
@@ -213,7 +213,7 @@ onMounted(() => companion.tickDaily())
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-md);
   border: 1px solid rgba(180, 160, 130, 0.22);
-  background: rgba(13, 11, 9, 0.4);
+  background: rgba(var(--bg-primary-rgb), 0.4);
   color: var(--text-primary, #e8e0d8);
   font-size: var(--hf-f-sm);
   font-family: inherit;
@@ -225,7 +225,7 @@ onMounted(() => companion.tickDaily())
   padding: var(--hf-s-sm) var(--hf-s-xl);
   border-radius: var(--hf-r-md);
   border: 1px solid var(--accent, #d4a574);
-  background: rgba(212, 165, 116, 0.16);
+  background: rgba(var(--accent-rgb), 0.16);
   color: var(--accent, #d4a574);
   font-size: var(--hf-f-sm);
   font-family: inherit;
@@ -259,7 +259,7 @@ onMounted(() => companion.tickDaily())
 }
 .dcp-pet-sub {
   font-size: var(--hf-f-xs);
-  color: var(--text-muted, rgba(232, 224, 216, 0.44));
+  color: var(--text-muted, rgba(var(--text-primary-rgb), 0.44));
 }
 
 .dcp-stats {
@@ -275,7 +275,7 @@ onMounted(() => companion.tickDaily())
 .dcp-stat-label {
   width: 28px;
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 .dcp-bar {
   flex: 1;
@@ -288,7 +288,7 @@ onMounted(() => companion.tickDaily())
   display: block;
   height: 100%;
   border-radius: var(--hf-r-pill);
-  background: linear-gradient(90deg, rgba(212, 165, 116, 0.7), var(--accent, #d4a574));
+  background: linear-gradient(90deg, rgba(var(--accent-rgb), 0.7), var(--accent, #d4a574));
   transition: width var(--hf-motion-2xl) var(--hf-ease-smooth);
 }
 .dcp-bar--xp > i {
@@ -302,11 +302,11 @@ onMounted(() => companion.tickDaily())
 }
 .dcp-progress-label {
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 .dcp-progress-num {
   font-size: var(--hf-f-xs);
-  color: var(--text-muted, rgba(232, 224, 216, 0.44));
+  color: var(--text-muted, rgba(var(--text-primary-rgb), 0.44));
   font-variant-numeric: tabular-nums;
 }
 
@@ -322,20 +322,20 @@ onMounted(() => companion.tickDaily())
   border-radius: var(--hf-r-md);
   border: 1px solid rgba(180, 160, 130, 0.2);
   background: rgba(255, 252, 245, 0.05);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.6));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.6));
   font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
   transition: all var(--hf-motion-lg) var(--hf-ease-base);
 }
 .dcp-act:hover {
-  border-color: rgba(212, 165, 116, 0.4);
+  border-color: rgba(var(--accent-rgb), 0.4);
   color: var(--text-primary, #e8e0d8);
   transform: translateY(-1px);
 }
 .dcp-act--release {
   flex: 0 0 auto;
-  color: rgba(232, 224, 216, 0.4);
+  color: rgba(var(--text-primary-rgb), 0.4);
 }
 .dcp-act--release:hover {
   border-color: rgba(200, 120, 120, 0.4);

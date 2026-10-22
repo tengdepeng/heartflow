@@ -274,14 +274,14 @@ function typeLabel(t: string): string {
   background: color-mix(in srgb, var(--warning) 12%, transparent);
 }
 .kgp-badge-neutral {
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   border-color: var(--border-light, #3a332a);
   background: transparent;
 }
 .kgp-empty {
   font-size: var(--hf-f-base);
   line-height: 1.7;
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 .kgp-stats {
   display: grid;
@@ -306,7 +306,7 @@ function typeLabel(t: string): string {
 }
 .kgp-stat-label {
   font-size: var(--hf-f-micro);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 .kgp-card {
   padding: var(--hf-s-md) var(--hf-s-md);
@@ -345,7 +345,7 @@ function typeLabel(t: string): string {
 .kgp-svg-hint {
   margin: var(--hf-s-sm) 0 0;
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 .kgp-disc {
   padding: var(--hf-s-sm) var(--hf-s-md);
@@ -395,7 +395,7 @@ function typeLabel(t: string): string {
   margin: 0;
   font-size: var(--hf-f-xs);
   line-height: 1.5;
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 .kgp-hubs {
   display: flex;

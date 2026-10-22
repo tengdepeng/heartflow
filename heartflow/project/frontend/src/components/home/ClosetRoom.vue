@@ -744,7 +744,7 @@ function addMemory() {
   padding: var(--hf-s-sm) var(--hf-s-xl);
   border: 1px solid rgba(var(--accent-rgb), 0.18);
   border-radius: var(--hf-r-pill);
-  background: rgba(13, 11, 9, 0.85);
+  background: rgba(var(--bg-primary-rgb), 0.85);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   color: var(--accent);
@@ -781,7 +781,7 @@ function addMemory() {
   padding: var(--hf-s-sm) var(--hf-s-xl);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
   border-radius: var(--hf-r-pill);
-  background: rgba(13, 11, 9, 0.85);
+  background: rgba(var(--bg-primary-rgb), 0.85);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   color: var(--text-medium);

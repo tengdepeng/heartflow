@@ -451,11 +451,11 @@ function patchMemory(patch: { maxRounds?: number; enableSummarization?: boolean 
   transition: border-color var(--hf-motion-md) var(--hf-ease-base);
 }
 .ai-card:hover {
-  border-color: rgba(212, 165, 116, 0.28);
+  border-color: rgba(var(--accent-rgb), 0.28);
 }
 .ai-card.is-active {
-  border-color: rgba(212, 165, 116, 0.5);
-  background: rgba(212, 165, 116, 0.06);
+  border-color: rgba(var(--accent-rgb), 0.5);
+  background: rgba(var(--accent-rgb), 0.06);
 }
 
 .ai-card-head {
@@ -476,7 +476,7 @@ function patchMemory(patch: { maxRounds?: number; enableSummarization?: boolean 
   opacity: 0.7;
 }
 .ai-tag--on {
-  background: rgba(212, 165, 116, 0.2);
+  background: rgba(var(--accent-rgb), 0.2);
   color: var(--accent, #d4a574);
   opacity: 1;
 }
@@ -539,16 +539,16 @@ function patchMemory(patch: { maxRounds?: number; enableSummarization?: boolean 
   transition: border-color var(--hf-motion-md) var(--hf-ease-base), background var(--hf-motion-md) var(--hf-ease-base);
 }
 .ai-btn:hover:not(:disabled) {
-  border-color: rgba(212, 165, 116, 0.35);
+  border-color: rgba(var(--accent-rgb), 0.35);
 }
 .ai-btn:disabled {
   opacity: 0.5;
   cursor: default;
 }
 .ai-btn--primary {
-  background: rgba(212, 165, 116, 0.18);
+  background: rgba(var(--accent-rgb), 0.18);
   color: var(--accent, #d4a574);
-  border-color: rgba(212, 165, 116, 0.35);
+  border-color: rgba(var(--accent-rgb), 0.35);
 }
 .ai-btn--ghost {
   background: transparent;
@@ -614,7 +614,7 @@ function patchMemory(patch: { maxRounds?: number; enableSummarization?: boolean 
   border-radius: var(--hf-r-lg);
   padding: var(--hf-s-lg) var(--hf-s-xl) var(--hf-s-xl);
   background: #1e1913;
-  border: 1px solid rgba(212, 165, 116, 0.25);
+  border: 1px solid rgba(var(--accent-rgb), 0.25);
 }
 .ai-modal-head {
   display: flex;
@@ -654,7 +654,7 @@ function patchMemory(patch: { maxRounds?: number; enableSummarization?: boolean 
   font-size: var(--hf-f-sm);
   z-index: calc(var(--hf-z-panel) + 110);
   background: #211b15;
-  border: 1px solid rgba(212, 165, 116, 0.35);
+  border: 1px solid rgba(var(--accent-rgb), 0.35);
 }
 .ai-notice--ok {
   color: #7fd0bb;

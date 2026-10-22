@@ -602,7 +602,7 @@ onUnmounted(() => {
   flex: 1;
   min-width: 140px;
   font-size: var(--hf-f-sm);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 .guard-input {
   background: var(--hf-overlay-white-4);
@@ -626,7 +626,7 @@ onUnmounted(() => {
 }
 .cd-token-label {
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 .cd-token {
   font-family: ui-monospace, monospace;
@@ -640,7 +640,7 @@ onUnmounted(() => {
 }
 .lqs-addr-note {
   font-size: var(--hf-f-xs);
-  color: var(--text-muted, rgba(232, 224, 216, 0.44));
+  color: var(--text-muted, rgba(var(--text-primary-rgb), 0.44));
   margin-top: -2px;
 }
 .cd-progress {
@@ -658,7 +658,7 @@ onUnmounted(() => {
 .cd-status {
   margin-top: var(--hf-s-sm);
   font-size: var(--hf-f-sm);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 .cd-remaining {
   font-size: var(--hf-f-xs);
@@ -693,7 +693,7 @@ onUnmounted(() => {
 .cd-device-os,
 .cd-history-time {
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 .cd-history-info {
   display: flex;
@@ -706,7 +706,7 @@ onUnmounted(() => {
 }
 .cd-history-status {
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 .guard-btn--file {
   position: relative;

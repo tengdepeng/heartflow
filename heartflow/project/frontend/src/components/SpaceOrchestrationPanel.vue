@@ -283,7 +283,7 @@ function formatTime(ts: string): string {
 }
 .sop-sub {
   font-size: var(--hf-f-xs);
-  color: var(--text-dim, rgba(232, 224, 216, 0.48));
+  color: var(--text-dim, rgba(var(--text-primary-rgb), 0.48));
 }
 .sop-tabs {
   display: flex;
@@ -295,7 +295,7 @@ function formatTime(ts: string): string {
   border: 1px solid rgba(120, 140, 120, 0.2);
   border-radius: var(--hf-r-pill);
   background: transparent;
-  color: var(--text-dim, rgba(232, 224, 216, 0.48));
+  color: var(--text-dim, rgba(var(--text-primary-rgb), 0.48));
   font-size: var(--hf-f-xs);
   cursor: pointer;
 }
@@ -326,7 +326,7 @@ function formatTime(ts: string): string {
 }
 .sop-stat-label {
   font-size: var(--hf-f-xs);
-  color: var(--text-dim, rgba(232, 224, 216, 0.48));
+  color: var(--text-dim, rgba(var(--text-primary-rgb), 0.48));
 }
 .sop-subtitle {
   font-size: var(--hf-f-xs);
@@ -362,7 +362,7 @@ function formatTime(ts: string): string {
 }
 .sop-group-count {
   font-size: var(--hf-f-xs);
-  color: var(--text-dim, rgba(232, 224, 216, 0.48));
+  color: var(--text-dim, rgba(var(--text-primary-rgb), 0.48));
 }
 .sop-group-spaces {
   display: flex;
@@ -374,7 +374,7 @@ function formatTime(ts: string): string {
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
   background: var(--hf-overlay-white-2);
-  color: var(--text-dim, rgba(232, 224, 216, 0.48));
+  color: var(--text-dim, rgba(var(--text-primary-rgb), 0.48));
 }
 .sop-chip.st-active {
   background: rgba(138, 154, 122, 0.18);
@@ -417,13 +417,13 @@ function formatTime(ts: string): string {
   border: 1px solid rgba(120, 140, 120, 0.25);
   border-radius: var(--hf-r-xs);
   background: transparent;
-  color: var(--text-dim, rgba(232, 224, 216, 0.48));
+  color: var(--text-dim, rgba(var(--text-primary-rgb), 0.48));
   font-size: var(--hf-f-xs);
   cursor: pointer;
 }
 .sop-note {
   font-size: var(--hf-f-xs);
-  color: var(--text-dim, rgba(232, 224, 216, 0.48));
+  color: var(--text-dim, rgba(var(--text-primary-rgb), 0.48));
   margin: 0;
 }
 .sop-note--error {
@@ -446,7 +446,7 @@ function formatTime(ts: string): string {
   flex: 1;
 }
 .sop-transition-meta {
-  color: var(--text-dim, rgba(232, 224, 216, 0.48));
+  color: var(--text-dim, rgba(var(--text-primary-rgb), 0.48));
   font-size: var(--hf-f-xs);
 }
 .sop-transition-error {
@@ -463,7 +463,7 @@ function formatTime(ts: string): string {
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
   background: rgba(138, 154, 122, 0.12);
-  color: var(--text-dim, rgba(232, 224, 216, 0.48));
+  color: var(--text-dim, rgba(var(--text-primary-rgb), 0.48));
 }
 .sop-dep {
   display: flex;
@@ -488,7 +488,7 @@ function formatTime(ts: string): string {
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
   background: var(--hf-overlay-white-3);
-  color: var(--text-dim, rgba(232, 224, 216, 0.48));
+  color: var(--text-dim, rgba(var(--text-primary-rgb), 0.48));
 }
 .sop-dep-status.st-active {
   background: rgba(138, 154, 122, 0.18);
@@ -503,11 +503,11 @@ function formatTime(ts: string): string {
   flex-wrap: wrap;
   gap: var(--hf-s-xs) var(--hf-s-md);
   font-size: var(--hf-f-xs);
-  color: var(--text-dim, rgba(232, 224, 216, 0.48));
+  color: var(--text-dim, rgba(var(--text-primary-rgb), 0.48));
 }
 .sop-dep-chain {
   font-size: var(--hf-f-xs);
-  color: var(--text-dim, rgba(232, 224, 216, 0.48));
+  color: var(--text-dim, rgba(var(--text-primary-rgb), 0.48));
 }
 .sop-dep-chain-label {
   color: var(--accent, #d4a574);
@@ -539,7 +539,7 @@ function formatTime(ts: string): string {
   flex: 1;
 }
 .sop-snapshot-count {
-  color: var(--text-dim, rgba(232, 224, 216, 0.48));
+  color: var(--text-dim, rgba(var(--text-primary-rgb), 0.48));
   font-size: var(--hf-f-xs);
 }
 .sop-snapshot-active {
@@ -548,7 +548,7 @@ function formatTime(ts: string): string {
 }
 .sop-empty {
   font-size: var(--hf-f-xs);
-  color: var(--text-dim, rgba(232, 224, 216, 0.48));
+  color: var(--text-dim, rgba(var(--text-primary-rgb), 0.48));
   margin: 0;
 }
 </style>

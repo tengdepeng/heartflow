@@ -106,8 +106,8 @@ function submit(): void {
   align-items: center;
   gap: var(--hf-s-md);
   text-align: center;
-  background: rgba(42, 36, 30, 0.66);
-  border: 1px solid rgba(212, 165, 116, 0.18);
+  background: rgba(var(--bg-card-rgb), 0.66);
+  border: 1px solid rgba(var(--accent-rgb), 0.18);
   border-radius: var(--hf-r-badge);
   box-shadow: 0 24px 70px rgba(0, 0, 0, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.06);
 }
@@ -143,7 +143,7 @@ function submit(): void {
   min-width: 0;
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-md);
-  border: 1px solid rgba(212, 165, 116, 0.22);
+  border: 1px solid rgba(var(--accent-rgb), 0.22);
   background: rgba(20, 16, 14, 0.5);
   color: rgba(245, 232, 210, 0.9);
   font-size: var(--hf-f-base);
@@ -153,7 +153,7 @@ function submit(): void {
 }
 
 .rlg-input:focus {
-  border-color: rgba(212, 165, 116, 0.5);
+  border-color: rgba(var(--accent-rgb), 0.5);
 }
 
 .rlg-input::placeholder {
@@ -163,8 +163,8 @@ function submit(): void {
 .rlg-btn {
   padding: 0 var(--hf-s-xl);
   border-radius: var(--hf-r-md);
-  border: 1px solid rgba(212, 165, 116, 0.4);
-  background: rgba(212, 165, 116, 0.14);
+  border: 1px solid rgba(var(--accent-rgb), 0.4);
+  background: rgba(var(--accent-rgb), 0.14);
   color: #e8c97a;
   font-size: var(--hf-f-base);
   font-family: inherit;
@@ -173,7 +173,7 @@ function submit(): void {
 }
 
 .rlg-btn:hover:not(:disabled) {
-  background: rgba(212, 165, 116, 0.24);
+  background: rgba(var(--accent-rgb), 0.24);
 }
 
 .rlg-btn:disabled {

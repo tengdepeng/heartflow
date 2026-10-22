@@ -157,7 +157,7 @@ function fmtDate(iso: string): string {
 }
 .stp-sub {
   font-size: var(--hf-f-xs);
-  color: var(--text-dim, rgba(232, 224, 216, 0.48));
+  color: var(--text-dim, rgba(var(--text-primary-rgb), 0.48));
 }
 .stp-block {
   display: flex;
@@ -193,7 +193,7 @@ function fmtDate(iso: string): string {
 .stp-current-theme,
 .stp-current-meta {
   font-size: var(--hf-f-xs);
-  color: var(--text-dim, rgba(232, 224, 216, 0.48));
+  color: var(--text-dim, rgba(var(--text-primary-rgb), 0.48));
 }
 .stp-days {
   font-size: var(--hf-f-xs);
@@ -214,7 +214,7 @@ function fmtDate(iso: string): string {
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
   background: rgba(138, 154, 122, 0.15);
-  color: var(--text-dim, rgba(232, 224, 216, 0.48));
+  color: var(--text-dim, rgba(var(--text-primary-rgb), 0.48));
 }
 .stp-advice {
   display: flex;
@@ -240,7 +240,7 @@ function fmtDate(iso: string): string {
 }
 .stp-advice-line {
   font-size: var(--hf-f-xs);
-  color: var(--text-dim, rgba(232, 224, 216, 0.48));
+  color: var(--text-dim, rgba(var(--text-primary-rgb), 0.48));
   margin: 0;
 }
 .stp-checkin-row {
@@ -290,11 +290,11 @@ function fmtDate(iso: string): string {
   flex: 1;
 }
 .stp-checkin-time {
-  color: var(--text-dim, rgba(232, 224, 216, 0.48));
+  color: var(--text-dim, rgba(var(--text-primary-rgb), 0.48));
 }
 .stp-empty {
   font-size: var(--hf-f-xs);
-  color: var(--text-dim, rgba(232, 224, 216, 0.48));
+  color: var(--text-dim, rgba(var(--text-primary-rgb), 0.48));
   margin: 0;
 }
 </style>

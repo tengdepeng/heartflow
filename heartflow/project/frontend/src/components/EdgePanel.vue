@@ -296,7 +296,7 @@ const actions = [
 .panel-card {
   width: 280px;
   height: 100%;
-  background: linear-gradient(180deg, rgba(20, 17, 14, 0.98), rgba(13, 11, 9, 0.98));
+  background: linear-gradient(180deg, rgba(20, 17, 14, 0.98), rgba(var(--bg-primary-rgb), 0.98));
   border-left: 1px solid rgba(var(--accent-rgb), 0.1);
   padding: var(--hf-s-2xl);
   display: flex;
@@ -315,7 +315,7 @@ const actions = [
 .panel-title {
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-medium);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 
 .panel-close {
@@ -324,7 +324,7 @@ const actions = [
   border-radius: 50%;
   border: 1px solid rgba(var(--accent-rgb), 0.1);
   background: var(--card-bg);
-  color: var(--text-muted, rgba(232, 224, 216, 0.44));
+  color: var(--text-muted, rgba(var(--text-primary-rgb), 0.44));
   cursor: pointer;
   font-size: var(--hf-f-xs);
   display: flex;
@@ -353,7 +353,7 @@ const actions = [
   border: 1px solid rgba(var(--accent-rgb), 0.06);
   border-radius: var(--hf-r-md);
   background: rgba(var(--bg-card-rgb), 0.3);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   cursor: pointer;
   font-family: inherit;
   text-align: left;
@@ -401,7 +401,7 @@ const actions = [
 .adjacent-more {
   padding: var(--hf-s-sm) var(--hf-s-md) var(--hf-s-xs);
   font-size: var(--hf-f-xs);
-  color: var(--text-muted, rgba(232, 224, 216, 0.44));
+  color: var(--text-muted, rgba(var(--text-primary-rgb), 0.44));
   text-align: center;
 }
 
@@ -419,7 +419,7 @@ const actions = [
   border: 1px solid transparent;
   border-radius: var(--hf-r-md);
   background: rgba(var(--bg-card-rgb), 0.3);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   cursor: pointer;
   font-family: inherit;
   text-align: left;
@@ -467,7 +467,7 @@ const actions = [
 
 .section-label {
   font-size: var(--hf-f-xs);
-  color: var(--text-muted, rgba(232, 224, 216, 0.44));
+  color: var(--text-muted, rgba(var(--text-primary-rgb), 0.44));
   display: block;
   margin-bottom: var(--hf-s-sm);
 }
@@ -483,7 +483,7 @@ const actions = [
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.06);
   background: transparent;
-  color: var(--text-muted, rgba(232, 224, 216, 0.44));
+  color: var(--text-muted, rgba(var(--text-primary-rgb), 0.44));
   font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
@@ -493,7 +493,7 @@ const actions = [
 
 .style-chip:hover {
   background: var(--card-bg);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 
 .style-chip.active {

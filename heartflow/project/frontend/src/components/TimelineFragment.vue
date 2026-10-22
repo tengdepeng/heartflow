@@ -355,7 +355,7 @@ function formatTimeShort(iso?: string | null): string {
 
 .frag-meta {
   font-size: var(--hf-f-xs);
-  color: var(--text-muted, rgba(232, 224, 216, 0.44));
+  color: var(--text-muted, rgba(var(--text-primary-rgb), 0.44));
   display: flex;
   align-items: center;
   gap: var(--hf-s-xs);

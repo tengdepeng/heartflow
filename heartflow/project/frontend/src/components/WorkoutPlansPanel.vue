@@ -154,7 +154,7 @@ function difficultyLabel(d: string) {
 }
 .wpp-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--hf-s-md); margin-bottom: var(--hf-s-md); }
 .wpp-title-wrap { display: flex; flex-direction: column; gap: var(--hf-s-xxs); }
-.wpp-title { font-size: var(--hf-f-sm); letter-spacing: 2px; color: var(--text-high, rgba(232, 224, 216, 0.88)); }
+.wpp-title { font-size: var(--hf-f-sm); letter-spacing: 2px; color: var(--text-high, rgba(var(--text-primary-rgb), 0.88)); }
 .wpp-sub { font-size: var(--hf-f-xs); color: rgba(var(--accent-rgb), 0.45); }
 .wpp-tag { font-size: var(--hf-f-xs); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-md); background: rgba(var(--accent-rgb), 0.12); color: #e3c08a; white-space: nowrap; }
 .wpp-block-label { display: block; font-size: var(--hf-f-xs); color: rgba(232, 221, 208, 0.5); letter-spacing: 1px; margin-bottom: var(--hf-s-sm); }
@@ -174,7 +174,7 @@ function difficultyLabel(d: string) {
 .wpp-plan-head { display: flex; align-items: flex-start; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-sm); }
 .wpp-plan-icon { font-size: var(--hf-icon-sm); flex-shrink: 0; }
 .wpp-plan-info { flex: 1; display: flex; flex-direction: column; gap: var(--hf-s-xxs); }
-.wpp-plan-name { font-size: var(--hf-f-sm); font-weight: var(--hf-fw-medium); color: var(--text-high, rgba(232, 224, 216, 0.88)); }
+.wpp-plan-name { font-size: var(--hf-f-sm); font-weight: var(--hf-fw-medium); color: var(--text-high, rgba(var(--text-primary-rgb), 0.88)); }
 .wpp-plan-desc { font-size: var(--hf-f-xs); color: rgba(232, 221, 208, 0.4); line-height: 1.5; }
 .wpp-plan-badge { font-size: var(--hf-f-micro); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-md); background: rgba(var(--accent-rgb), 0.16); color: #e3c08a; white-space: nowrap; flex-shrink: 0; }
 .wpp-plan-meta { display: flex; flex-wrap: wrap; gap: var(--hf-s-xs) var(--hf-s-md); font-size: var(--hf-f-xs); color: rgba(232, 221, 208, 0.45); margin-bottom: var(--hf-s-sm); }
@@ -194,12 +194,12 @@ function difficultyLabel(d: string) {
 .wpp-form-row { display: flex; gap: var(--hf-s-sm); }
 .wpp-input {
   flex: 1; padding: var(--hf-s-sm) var(--hf-s-sm); border: 1px solid rgba(var(--accent-rgb), 0.12); border-radius: var(--hf-r-sm);
-  background: var(--bg-card, rgba(255,255,255,0.03)); color: var(--text-high, rgba(232, 224, 216, 0.88)); font-size: var(--hf-f-xs); font-family: inherit; outline: none;
+  background: var(--bg-card, rgba(255,255,255,0.03)); color: var(--text-high, rgba(var(--text-primary-rgb), 0.88)); font-size: var(--hf-f-xs); font-family: inherit; outline: none;
 }
 .wpp-input::placeholder { color: rgba(232, 221, 208, 0.3); }
 .wpp-input:focus { border-color: rgba(var(--accent-rgb), 0.35); }
 .wpp-select {
   flex: 1; padding: var(--hf-s-sm) var(--hf-s-sm); border: 1px solid rgba(var(--accent-rgb), 0.12); border-radius: var(--hf-r-sm);
-  background: var(--bg-card, rgba(255,255,255,0.03)); color: var(--text-high, rgba(232, 224, 216, 0.88)); font-size: var(--hf-f-xs); font-family: inherit; outline: none; cursor: pointer;
+  background: var(--bg-card, rgba(255,255,255,0.03)); color: var(--text-high, rgba(var(--text-primary-rgb), 0.88)); font-size: var(--hf-f-xs); font-family: inherit; outline: none; cursor: pointer;
 }
 </style>

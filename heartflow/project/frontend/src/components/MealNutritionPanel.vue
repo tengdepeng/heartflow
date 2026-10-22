@@ -196,7 +196,7 @@ const TREND_LABELS: Record<string, string> = {
   gap: var(--hf-s-xxs);
   padding: var(--hf-s-sm);
   border-radius: var(--hf-r-md);
-  background: rgba(232, 224, 216, 0.05);
+  background: rgba(var(--text-primary-rgb), 0.05);
 }
 .mn-cell-val {
   font-size: var(--hf-f-lg);
@@ -224,7 +224,7 @@ const TREND_LABELS: Record<string, string> = {
   height: 14px;
   border-radius: var(--hf-r-pill);
   overflow: hidden;
-  background: rgba(232, 224, 216, 0.08);
+  background: rgba(var(--text-primary-rgb), 0.08);
 }
 .mn-macro-seg {
   height: 100%;
@@ -287,7 +287,7 @@ const TREND_LABELS: Record<string, string> = {
   gap: var(--hf-s-sm);
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-md);
-  background: rgba(232, 224, 216, 0.05);
+  background: rgba(var(--text-primary-rgb), 0.05);
   font-size: var(--hf-f-sm);
 }
 .mn-rec-pri {

@@ -108,7 +108,7 @@ function onBrightness(e: Event) {
   font-size: var(--hf-f-xs);
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
-  background: rgba(232, 224, 216, 0.08);
+  background: rgba(var(--text-primary-rgb), 0.08);
   color: var(--text-dim);
 }
 .ec-status.on {

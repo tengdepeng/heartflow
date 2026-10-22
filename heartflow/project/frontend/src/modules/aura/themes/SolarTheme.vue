@@ -57,12 +57,12 @@ function opacityHex(density: number): string {
   flex-direction: column;
   align-items: center;
   gap: var(--hf-s-xs);
-  color: rgba(232, 224, 216, 0.6);
+  color: rgba(var(--text-primary-rgb), 0.6);
 }
 .solar__term-label {
   font-size: var(--hf-f-xs);
   letter-spacing: 4px;
-  color: rgba(232, 224, 216, 0.3);
+  color: rgba(var(--text-primary-rgb), 0.3);
 }
 .solar__term-name {
   font-size: clamp(22px, 5vmin, 40px);

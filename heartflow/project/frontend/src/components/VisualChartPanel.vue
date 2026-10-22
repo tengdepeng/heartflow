@@ -348,7 +348,7 @@ const note = computed(() => {
   margin: var(--hf-s-xl) 0;
   padding: var(--hf-s-lg);
   border-radius: var(--hf-r-lg);
-  border: 1px solid var(--border, rgba(212, 165, 116, 0.18));
+  border: 1px solid var(--border, rgba(var(--accent-rgb), 0.18));
   background: rgba(26, 22, 18, 0.45);
 }
 
@@ -370,7 +370,7 @@ const note = computed(() => {
 .vcp-sub {
   margin: 0;
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   max-width: 480px;
   line-height: 1.6;
 }
@@ -379,8 +379,8 @@ const note = computed(() => {
   flex: none;
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
-  border: 1px solid var(--border, rgba(212, 165, 116, 0.3));
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  border: 1px solid var(--border, rgba(var(--accent-rgb), 0.3));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   font-size: var(--hf-f-xs);
   white-space: nowrap;
 }
@@ -388,7 +388,7 @@ const note = computed(() => {
 .vcp-empty {
   margin: var(--hf-s-xs) 0 var(--hf-s-sm);
   font-size: var(--hf-f-sm);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 
 .vcp-bar {
@@ -414,13 +414,13 @@ const note = computed(() => {
 
 .vcp-ctl-label {
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 
 .vcp-select {
   padding: var(--hf-s-xs) var(--hf-s-sm);
   border-radius: var(--hf-r-sm);
-  border: 1px solid var(--border, rgba(212, 165, 116, 0.25));
+  border: 1px solid var(--border, rgba(var(--accent-rgb), 0.25));
   background: rgba(15, 12, 10, 0.6);
   color: var(--text-primary, #e8e0d8);
   font-size: var(--hf-f-xs);
@@ -434,18 +434,18 @@ const note = computed(() => {
 .vcp-chip {
   padding: var(--hf-s-xs) var(--hf-s-md);
   border-radius: var(--hf-r-pill);
-  border: 1px solid var(--border, rgba(212, 165, 116, 0.22));
-  background: rgba(212, 165, 116, 0.05);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  border: 1px solid var(--border, rgba(var(--accent-rgb), 0.22));
+  background: rgba(var(--accent-rgb), 0.05);
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   font-size: var(--hf-f-xs);
   cursor: pointer;
   transition: all var(--hf-motion-md) var(--hf-ease-base);
 }
 
 .vcp-chip.is-active {
-  background: rgba(212, 165, 116, 0.2);
+  background: rgba(var(--accent-rgb), 0.2);
   color: var(--text-primary, #e8e0d8);
-  border-color: rgba(212, 165, 116, 0.5);
+  border-color: rgba(var(--accent-rgb), 0.5);
 }
 
 .vcp-check {
@@ -456,7 +456,7 @@ const note = computed(() => {
   margin: 0 0 var(--hf-s-sm);
   font-size: var(--hf-f-xs);
   font-family: ui-monospace, monospace;
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 
 .vcp-canvas :deep(svg) {
@@ -481,7 +481,7 @@ const note = computed(() => {
 .vcp-note {
   margin: var(--hf-s-sm) 0 0;
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   text-align: right;
 }
 </style>

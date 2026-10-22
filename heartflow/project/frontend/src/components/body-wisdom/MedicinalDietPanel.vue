@@ -160,7 +160,7 @@ function toggleExpand(id: string) {
 }
 .mdp-sub {
   font-size: var(--hf-f-xs);
-  color: var(--text-dim, rgba(232, 224, 216, 0.48));
+  color: var(--text-dim, rgba(var(--text-primary-rgb), 0.48));
 }
 .mdp-block {
   display: flex;
@@ -195,19 +195,19 @@ function toggleExpand(id: string) {
 }
 .mdp-today-desc {
   font-size: var(--hf-f-xs);
-  color: var(--text-dim, rgba(232, 224, 216, 0.48));
+  color: var(--text-dim, rgba(var(--text-primary-rgb), 0.48));
   margin: 0;
 }
 .mdp-today-meta {
   font-size: var(--hf-f-xs);
-  color: var(--text-dim, rgba(232, 224, 216, 0.48));
+  color: var(--text-dim, rgba(var(--text-primary-rgb), 0.48));
 }
 .mdp-effect-chip {
   font-size: var(--hf-f-xs);
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
   background: rgba(138, 154, 122, 0.15);
-  color: var(--text-dim, rgba(232, 224, 216, 0.48));
+  color: var(--text-dim, rgba(var(--text-primary-rgb), 0.48));
   white-space: nowrap;
 }
 .mdp-fav-btn {
@@ -271,7 +271,7 @@ function toggleExpand(id: string) {
 }
 .mdp-recipe-desc {
   font-size: var(--hf-f-xs);
-  color: var(--text-dim, rgba(232, 224, 216, 0.48));
+  color: var(--text-dim, rgba(var(--text-primary-rgb), 0.48));
   margin: 0;
 }
 .mdp-recipe-detail {
@@ -291,16 +291,16 @@ function toggleExpand(id: string) {
   min-width: 52px;
 }
 .mdp-detail-row span {
-  color: var(--text-dim, rgba(232, 224, 216, 0.48));
+  color: var(--text-dim, rgba(var(--text-primary-rgb), 0.48));
 }
 .mdp-steps {
   margin: 0;
   padding-left: var(--hf-s-lg);
-  color: var(--text-dim, rgba(232, 224, 216, 0.48));
+  color: var(--text-dim, rgba(var(--text-primary-rgb), 0.48));
 }
 .mdp-empty {
   font-size: var(--hf-f-xs);
-  color: var(--text-dim, rgba(232, 224, 216, 0.48));
+  color: var(--text-dim, rgba(var(--text-primary-rgb), 0.48));
   margin: 0;
 }
 .mdp-fav-list {
@@ -336,7 +336,7 @@ function toggleExpand(id: string) {
   font-size: var(--hf-icon-micro);
 }
 .mdp-stat-label {
-  color: var(--text-dim, rgba(232, 224, 216, 0.48));
+  color: var(--text-dim, rgba(var(--text-primary-rgb), 0.48));
 }
 .mdp-stat-count {
   color: var(--accent, #d4a574);

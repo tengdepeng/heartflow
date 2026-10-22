@@ -133,7 +133,7 @@ function toggleAutoCollect(e: Event): void {
 }
 .zgp-sub {
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 .zgp-block {
   display: flex;
@@ -143,7 +143,7 @@ function toggleAutoCollect(e: Event): void {
 .zgp-block-label {
   font-size: var(--hf-f-xs);
   font-weight: var(--hf-fw-semibold);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 .zgp-now {
   display: flex;
@@ -167,11 +167,11 @@ function toggleAutoCollect(e: Event): void {
 }
 .zgp-now-meta {
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 .zgp-hint {
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   margin: 0;
 }
 .zgp-ring {
@@ -188,7 +188,7 @@ function toggleAutoCollect(e: Event): void {
   border: 1px solid var(--border-color, rgba(255, 255, 255, 0.08));
   border-radius: var(--hf-r-sm);
   background: transparent;
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   cursor: default;
 }
 .zgp-ring-item.on {
@@ -217,7 +217,7 @@ function toggleAutoCollect(e: Event): void {
   border: 1px solid var(--border-color, rgba(255, 255, 255, 0.08));
   border-radius: var(--hf-r-sm);
   background: transparent;
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   cursor: pointer;
 }
 .zgp-weather-item.on {
@@ -257,11 +257,11 @@ function toggleAutoCollect(e: Event): void {
 }
 .zgp-last-meta {
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 .zgp-empty {
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   margin: 0;
 }
 .zgp-pref {

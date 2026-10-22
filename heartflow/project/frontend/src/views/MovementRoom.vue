@@ -355,7 +355,7 @@ section h3 {
   transform: translateX(-50%);
   font-size: var(--hf-f-micro);
   white-space: nowrap;
-  background: rgba(13, 11, 9, 0.85);
+  background: rgba(var(--bg-primary-rgb), 0.85);
   border: 1px solid rgba(var(--accent-rgb), 0.15);
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-xs);

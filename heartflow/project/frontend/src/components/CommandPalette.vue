@@ -247,13 +247,13 @@ function onSelect(item: CommandItem) {
 }
 
 .cp-input::placeholder {
-  color: var(--text-muted, rgba(232, 224, 216, 0.44));
+  color: var(--text-muted, rgba(var(--text-primary-rgb), 0.44));
 }
 
 .cp-kbd {
   flex: none;
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   border: 1px solid var(--hf-overlay-white-8);
   border-radius: var(--hf-r-xs);
   padding: var(--hf-s-xxs) var(--hf-s-xs);
@@ -273,7 +273,7 @@ function onSelect(item: CommandItem) {
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-md);
   cursor: pointer;
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 
 .cp-item.is-active {
@@ -304,14 +304,14 @@ function onSelect(item: CommandItem) {
 }
 
 .cp-hint {
-  color: var(--text-muted, rgba(232, 224, 216, 0.44));
+  color: var(--text-muted, rgba(var(--text-primary-rgb), 0.44));
   font-size: var(--hf-f-xs);
 }
 
 .cp-empty {
   padding: var(--hf-s-2xl);
   text-align: center;
-  color: var(--text-muted, rgba(232, 224, 216, 0.44));
+  color: var(--text-muted, rgba(var(--text-primary-rgb), 0.44));
 }
 
 .cp-footer {
@@ -320,7 +320,7 @@ function onSelect(item: CommandItem) {
   padding: var(--hf-s-sm) var(--hf-s-lg);
   border-top: 1px solid rgba(var(--accent-rgb, 212, 165, 116), 0.12);
   font-size: var(--hf-f-xs);
-  color: var(--text-muted, rgba(232, 224, 216, 0.44));
+  color: var(--text-muted, rgba(var(--text-primary-rgb), 0.44));
 }
 
 .cp-fade-enter-active,

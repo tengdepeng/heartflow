@@ -257,7 +257,7 @@ function handleResolveAlert(id: string): void {
 }
 .shp-sub {
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 .shp-tabs {
   display: flex;
@@ -269,7 +269,7 @@ function handleResolveAlert(id: string): void {
   border: 1px solid var(--border-color, rgba(255, 255, 255, 0.08));
   border-radius: var(--hf-r-sm);
   background: transparent;
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   font-size: var(--hf-f-xs);
   cursor: pointer;
 }
@@ -286,7 +286,7 @@ function handleResolveAlert(id: string): void {
 .shp-block-label {
   font-size: var(--hf-f-xs);
   font-weight: var(--hf-fw-semibold);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 .shp-overview-top {
   display: flex;
@@ -310,14 +310,14 @@ function handleResolveAlert(id: string): void {
 }
 .shp-score-label {
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 .shp-overview-meta {
   display: flex;
   flex-direction: column;
   gap: var(--hf-s-xs);
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 .shp-levels {
   display: flex;
@@ -332,7 +332,7 @@ function handleResolveAlert(id: string): void {
 }
 .shp-level-label {
   width: 32px;
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 .shp-level-bar {
   flex: 1;
@@ -356,7 +356,7 @@ function handleResolveAlert(id: string): void {
   gap: var(--hf-s-md);
   flex-wrap: wrap;
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 .shp-extreme-item b {
   color: var(--text-primary, #e8e0d8);
@@ -364,7 +364,7 @@ function handleResolveAlert(id: string): void {
 }
 .shp-empty {
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   margin: 0;
 }
 .shp-btn {
@@ -384,7 +384,7 @@ function handleResolveAlert(id: string): void {
   border: 1px solid var(--border-color, rgba(255, 255, 255, 0.12));
   border-radius: var(--hf-r-xs);
   background: transparent;
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   font-size: var(--hf-f-xs);
   cursor: pointer;
 }
@@ -413,13 +413,13 @@ function handleResolveAlert(id: string): void {
 .shp-report-score {
   margin-left: auto;
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 .shp-report-meta {
   display: flex;
   gap: var(--hf-s-sm);
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 .shp-delta--up {
   color: #8a9a7a;
@@ -469,7 +469,7 @@ function handleResolveAlert(id: string): void {
 }
 .shp-issue-desc {
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   margin: 0;
 }
 .shp-issue-suggestion {
@@ -519,7 +519,7 @@ function handleResolveAlert(id: string): void {
 }
 .shp-alert-desc {
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   margin: 0;
 }
 .shp-alert-actions {

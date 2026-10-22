@@ -226,7 +226,7 @@ function formatDate(dateStr: string): string {
   font-size: 0.8rem;
   color: var(--accent, #d4a574);
 }
-.drp-block-sub { font-size: 0.78rem; color: var(--text-muted, rgba(232, 224, 216, 0.44)); }
+.drp-block-sub { font-size: 0.78rem; color: var(--text-muted, rgba(var(--text-primary-rgb), 0.44)); }
 
 .drp-time-group { margin-top: 1rem; }
 .drp-time-label {
@@ -249,7 +249,7 @@ function formatDate(dateStr: string): string {
 .drp-tpl-icon { font-size: 1.4rem; flex: 0 0 auto; }
 .drp-tpl-meta { display: flex; flex-direction: column; min-width: 0; }
 .drp-tpl-name { font-size: 0.92rem; font-weight: var(--hf-fw-semibold); color: var(--text-primary, #e8e0d8); }
-.drp-tpl-desc { font-size: 0.74rem; color: var(--text-muted, rgba(232, 224, 216, 0.44)); margin-top: 0.1rem; }
+.drp-tpl-desc { font-size: 0.74rem; color: var(--text-muted, rgba(var(--text-primary-rgb), 0.44)); margin-top: 0.1rem; }
 .drp-tpl-foot { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
 .drp-tpl-dur { font-size: 0.72rem; color: var(--text-secondary, #9a9088); }
 
@@ -262,7 +262,7 @@ function formatDate(dateStr: string): string {
 .drp-add-btn:hover { background: rgba(var(--accent-rgb, 212, 165, 116), 0.16); }
 
 .drp-empty {
-  font-size: 0.8rem; color: var(--text-muted, rgba(232, 224, 216, 0.44));
+  font-size: 0.8rem; color: var(--text-muted, rgba(var(--text-primary-rgb), 0.44));
   padding: 0.6rem 0.2rem;
 }
 
@@ -284,7 +284,7 @@ function formatDate(dateStr: string): string {
 .drp-ritual-icon { font-size: 1.5rem; flex: 0 0 auto; }
 .drp-ritual-meta { display: flex; flex-direction: column; min-width: 0; flex: 1; }
 .drp-ritual-name { font-size: 0.95rem; font-weight: var(--hf-fw-semibold); color: var(--text-primary, #e8e0d8); }
-.drp-ritual-desc { font-size: 0.74rem; color: var(--text-muted, rgba(232, 224, 216, 0.44)); margin-top: 0.1rem; }
+.drp-ritual-desc { font-size: 0.74rem; color: var(--text-muted, rgba(var(--text-primary-rgb), 0.44)); margin-top: 0.1rem; }
 .drp-done-badge {
   flex: 0 0 auto; font-size: 0.68rem; padding: 0.15rem 0.5rem; border-radius: var(--hf-r-pill);
   background: rgba(16, 185, 129, 0.18); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.4);
@@ -303,7 +303,7 @@ function formatDate(dateStr: string): string {
 }
 
 .drp-ritual-foot { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; }
-.drp-ritual-count { font-size: 0.74rem; color: var(--text-muted, rgba(232, 224, 216, 0.44)); }
+.drp-ritual-count { font-size: 0.74rem; color: var(--text-muted, rgba(var(--text-primary-rgb), 0.44)); }
 .drp-last { color: var(--text-secondary, #9a9088); }
 
 .drp-done-btn {

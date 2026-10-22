@@ -385,7 +385,7 @@ onUnmounted(stopReplay)
 .header-subtitle {
   font-size: var(--hf-f-sm);
   line-height: 1.6;
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   max-width: 480px;
   margin: 0 auto var(--hf-s-xl);
   letter-spacing: 0.5px;
@@ -406,7 +406,7 @@ onUnmounted(stopReplay)
   gap: var(--hf-s-xs);
   padding: var(--hf-s-md) var(--hf-s-2xl);
   min-width: 100px;
-  background: var(--bg-card, rgba(42, 36, 30, 0.6));
+  background: var(--bg-card, rgba(var(--bg-card-rgb), 0.6));
   border: 1px solid var(--border-color, rgba(var(--accent-rgb), 0.12));
   border-radius: var(--hf-r-md);
   backdrop-filter: blur(8px);
@@ -423,7 +423,7 @@ onUnmounted(stopReplay)
 
 .stat-label {
   font-size: var(--hf-f-xs);
-  color: var(--text-muted, rgba(232, 224, 216, 0.44));
+  color: var(--text-muted, rgba(var(--text-primary-rgb), 0.44));
   letter-spacing: 1px;
 }
 
@@ -441,7 +441,7 @@ onUnmounted(stopReplay)
   gap: var(--hf-s-xs);
   padding: var(--hf-s-xs) var(--hf-s-lg);
   border-radius: var(--hf-r-sm);
-  background: var(--bg-card, rgba(42, 36, 30, 0.6));
+  background: var(--bg-card, rgba(var(--bg-card-rgb), 0.6));
   border: 1px solid rgba(var(--accent-rgb), 0.1);
   color: rgba(var(--accent-rgb), 0.55);
   font-size: var(--hf-f-xs);
@@ -478,7 +478,7 @@ onUnmounted(stopReplay)
   border-radius: var(--hf-r-sm) var(--hf-r-sm) 0 0;
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-medium);
-  color: var(--text-muted, rgba(232, 224, 216, 0.44));
+  color: var(--text-muted, rgba(var(--text-primary-rgb), 0.44));
   background: transparent;
   transition: all var(--hf-motion-xl) var(--hf-ease-base);
   position: relative;
@@ -488,13 +488,13 @@ onUnmounted(stopReplay)
 }
 
 .sub-tab:hover {
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   background: var(--accent-dim, rgba(var(--accent-rgb), 0.2));
 }
 
 .sub-tab.active {
   color: var(--accent, #d4a574);
-  background: var(--bg-card, rgba(42, 36, 30, 0.6));
+  background: var(--bg-card, rgba(var(--bg-card-rgb), 0.6));
 }
 
 .sub-tab.active::after {
@@ -518,7 +518,7 @@ onUnmounted(stopReplay)
   flex: 1;
   overflow: hidden;
   padding: var(--hf-s-lg) var(--hf-s-xl) var(--hf-s-xl);
-  background: var(--bg-card, rgba(42, 36, 30, 0.6));
+  background: var(--bg-card, rgba(var(--bg-card-rgb), 0.6));
   margin: 0 var(--hf-s-lg) var(--hf-s-lg);
   border-radius: var(--hf-r-md);
   border: 1px solid var(--border-color, rgba(var(--accent-rgb), 0.12));
@@ -554,7 +554,7 @@ onUnmounted(stopReplay)
   border-radius: var(--hf-r-md);
   border: 1px solid var(--border-color, rgba(var(--accent-rgb), 0.12));
   background: transparent;
-  color: var(--text-muted, rgba(232, 224, 216, 0.44));
+  color: var(--text-muted, rgba(var(--text-primary-rgb), 0.44));
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
@@ -564,7 +564,7 @@ onUnmounted(stopReplay)
 }
 
 .river-filter-btn:hover {
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   border-color: var(--accent, #d4a574);
 }
 
@@ -601,7 +601,7 @@ onUnmounted(stopReplay)
   margin: -4px 0 var(--hf-s-sm);
   border-radius: var(--hf-r-sm);
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   background: var(--accent-dim, rgba(var(--accent-rgb), 0.2));
   border: 1px solid var(--border-color, rgba(var(--accent-rgb), 0.12));
 }
@@ -611,7 +611,7 @@ onUnmounted(stopReplay)
 }
 
 .import-feedback.is-error {
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   border-color: rgba(var(--accent-rgb), 0.2);
 }
 
@@ -639,7 +639,7 @@ onUnmounted(stopReplay)
   border-radius: var(--hf-r-xs);
   border: 1px solid var(--border-color, rgba(var(--accent-rgb), 0.12));
   background: var(--hf-overlay-white-2);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   cursor: pointer;
   font-size: var(--hf-f-xs);
   display: flex;
@@ -659,7 +659,7 @@ onUnmounted(stopReplay)
 
 .replay-date {
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   min-width: 80px;
 }
 
@@ -876,7 +876,7 @@ onUnmounted(stopReplay)
   justify-content: center;
   flex: 1;
   gap: var(--hf-s-xs);
-  color: var(--text-muted, rgba(232, 224, 216, 0.44));
+  color: var(--text-muted, rgba(var(--text-primary-rgb), 0.44));
 }
 
 .river-empty .empty-icon {

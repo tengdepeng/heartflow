@@ -123,10 +123,10 @@ function selectRoom(id: string) {
   padding: var(--hf-s-sm) var(--hf-s-lg);
   border: 1px solid rgba(var(--accent-rgb), 0.15);
   border-radius: var(--hf-r-pill);
-  background: rgba(13, 11, 9, 0.9);
+  background: rgba(var(--bg-primary-rgb), 0.9);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   cursor: pointer;
   transition: all var(--hf-motion-xl) var(--hf-ease-base);
   box-shadow: var(--hf-shadow-sm);
@@ -203,7 +203,7 @@ function selectRoom(id: string) {
 
 .selector-subtitle {
   font-size: var(--hf-f-xs);
-  color: var(--text-muted, rgba(232, 224, 216, 0.44));
+  color: var(--text-muted, rgba(var(--text-primary-rgb), 0.44));
   letter-spacing: 1px;
 }
 
@@ -281,7 +281,7 @@ function selectRoom(id: string) {
 
 .room-name {
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   letter-spacing: 1px;
   transition: color var(--hf-motion-xl) var(--hf-ease-base);
 }
@@ -315,7 +315,7 @@ function selectRoom(id: string) {
 .room-description {
   font-size: var(--hf-f-xs);
   line-height: 1.6;
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   margin: 0 0 var(--hf-s-sm);
 }
 
@@ -380,7 +380,7 @@ function selectRoom(id: string) {
   margin: 0;
   font-size: var(--hf-f-xs);
   line-height: 1.5;
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
@@ -394,7 +394,7 @@ function selectRoom(id: string) {
 }
 .today-stat {
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 .today-stat b {
   color: var(--room-color, var(--accent, #d4a574));

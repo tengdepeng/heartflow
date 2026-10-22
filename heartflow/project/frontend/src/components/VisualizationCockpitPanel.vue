@@ -144,8 +144,8 @@ const statusLabel = computed(() => {
 
 <style scoped>
 .vzp {
-  background: linear-gradient(160deg, rgba(212, 165, 116, 0.08), rgba(212, 165, 116, 0.02));
-  border: 1px solid rgba(212, 165, 116, 0.14);
+  background: linear-gradient(160deg, rgba(var(--accent-rgb), 0.08), rgba(var(--accent-rgb), 0.02));
+  border: 1px solid rgba(var(--accent-rgb), 0.14);
   border-radius: var(--hf-r-lg);
   padding: var(--hf-s-lg) var(--hf-s-lg);
   color: var(--text);
@@ -175,7 +175,7 @@ const statusLabel = computed(() => {
   flex-shrink: 0;
   padding: var(--hf-s-xs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
-  background: rgba(212, 165, 116, 0.08);
+  background: rgba(var(--accent-rgb), 0.08);
 }
 .vzp-badge-dot {
   width: 8px;
@@ -208,8 +208,8 @@ const statusLabel = computed(() => {
   gap: var(--hf-s-xxs);
   padding: var(--hf-s-sm);
   border-radius: var(--hf-r-md);
-  background: rgba(212, 165, 116, 0.05);
-  border: 1px solid rgba(212, 165, 116, 0.08);
+  background: rgba(var(--accent-rgb), 0.05);
+  border: 1px solid rgba(var(--accent-rgb), 0.08);
 }
 .vzp-cell-value {
   font-size: var(--hf-f-base);

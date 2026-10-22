@@ -99,7 +99,7 @@ function spanColor(j: Journey): string {
 }
 .jap-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--hf-s-md); margin-bottom: var(--hf-s-md); }
 .jap-title-wrap { display: flex; flex-direction: column; gap: var(--hf-s-xxs); }
-.jap-title { font-size: var(--hf-f-sm); letter-spacing: 2px; color: var(--text-high, rgba(232, 224, 216, 0.88)); }
+.jap-title { font-size: var(--hf-f-sm); letter-spacing: 2px; color: var(--text-high, rgba(var(--text-primary-rgb), 0.88)); }
 .jap-sub { font-size: var(--hf-f-xs); color: rgba(var(--accent-rgb), 0.45); }
 .jap-tag { font-size: var(--hf-f-xs); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-md); white-space: nowrap; }
 

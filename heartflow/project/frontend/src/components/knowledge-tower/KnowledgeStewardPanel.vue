@@ -125,7 +125,7 @@ function linkSuggestion(targetId: string) {
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-semibold);
   letter-spacing: 1px;
-  color: var(--text-high, rgba(232, 224, 216, 0.88));
+  color: var(--text-high, rgba(var(--text-primary-rgb), 0.88));
 }
 .ksp-sub {
   font-size: var(--hf-f-micro);
@@ -164,7 +164,7 @@ function linkSuggestion(targetId: string) {
   border-radius: var(--hf-r-sm);
   border: 1px solid var(--hf-overlay-white-8);
   background: rgba(18, 14, 11, 0.5);
-  color: var(--text-high, rgba(232, 224, 216, 0.88));
+  color: var(--text-high, rgba(var(--text-primary-rgb), 0.88));
   font-size: var(--hf-f-xs);
   font-family: inherit;
 }
@@ -214,7 +214,7 @@ function linkSuggestion(targetId: string) {
 }
 .ksp-suggest-title {
   font-size: var(--hf-f-sm);
-  color: var(--text-high, rgba(232, 224, 216, 0.88));
+  color: var(--text-high, rgba(var(--text-primary-rgb), 0.88));
   word-break: break-word;
 }
 .ksp-suggest-score {

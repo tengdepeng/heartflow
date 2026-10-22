@@ -190,7 +190,7 @@ onUnmounted(() => {
 .ph-kicker {
   font-size: var(--hf-f-xs);
   letter-spacing: 2px;
-  color: rgba(232, 224, 216, 0.42);
+  color: rgba(var(--text-primary-rgb), 0.42);
 }
 .ph-title {
   margin: 0;
@@ -201,7 +201,7 @@ onUnmounted(() => {
 .ph-house-lv {
   margin-left: auto;
   font-size: var(--hf-f-xs);
-  color: rgba(232, 224, 216, 0.5);
+  color: rgba(var(--text-primary-rgb), 0.5);
 }
 
 .ph-hatch,
@@ -289,7 +289,7 @@ onUnmounted(() => {
 }
 .ph-progress-num {
   font-size: var(--hf-f-xs);
-  color: rgba(232, 224, 216, 0.5);
+  color: rgba(var(--text-primary-rgb), 0.5);
   min-width: 30px;
   text-align: right;
 }
@@ -320,7 +320,7 @@ onUnmounted(() => {
 }
 .ph-egg-btn-emoji { font-size: var(--hf-icon-sm); }
 .ph-egg-btn-name { font-size: var(--hf-f-xs); color: rgba(240, 233, 224, 0.88); }
-.ph-egg-btn-time { font-size: var(--hf-f-micro); color: rgba(232, 224, 216, 0.42); }
+.ph-egg-btn-time { font-size: var(--hf-f-micro); color: rgba(var(--text-primary-rgb), 0.42); }
 .ph-egg-start {
   grid-column: 1 / -1;
   justify-self: center;
@@ -375,7 +375,7 @@ onUnmounted(() => {
 .ph-sec-title {
   font-size: var(--hf-f-xs);
   letter-spacing: 1.4px;
-  color: rgba(232, 224, 216, 0.42);
+  color: rgba(var(--text-primary-rgb), 0.42);
 }
 .ph-mats {
   display: grid;
@@ -400,7 +400,7 @@ onUnmounted(() => {
 .ph-mat-num em {
   font-style: normal;
   font-size: var(--hf-f-micro);
-  color: rgba(232, 224, 216, 0.42);
+  color: rgba(var(--text-primary-rgb), 0.42);
 }
 
 .ph-reward {
@@ -430,7 +430,7 @@ onUnmounted(() => {
 }
 .ph-reward-desc {
   font-size: var(--hf-f-xs);
-  color: rgba(232, 224, 216, 0.5);
+  color: rgba(var(--text-primary-rgb), 0.5);
 }
 .ph-reward-done {
   font-size: var(--hf-f-xs);

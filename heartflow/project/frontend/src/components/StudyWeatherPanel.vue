@@ -152,14 +152,14 @@ function pct(v: number): string {
   background: color-mix(in srgb, var(--warning) 12%, transparent);
 }
 .swp-badge-neutral {
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   border-color: var(--border-light, #3a332a);
   background: transparent;
 }
 .swp-empty {
   font-size: var(--hf-f-base);
   line-height: 1.7;
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 .swp-block {
   margin-top: var(--hf-s-lg);
@@ -169,7 +169,7 @@ function pct(v: number): string {
 .swp-block-title {
   font-size: var(--hf-f-sm);
   font-weight: var(--hf-fw-semibold);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   margin-bottom: var(--hf-s-sm);
   letter-spacing: 0.06em;
 }
@@ -199,7 +199,7 @@ function pct(v: number): string {
 }
 .swp-cell-label {
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   text-align: center;
 }
 .swp-tags {
@@ -232,7 +232,7 @@ function pct(v: number): string {
 }
 .swp-suggest-reason {
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 .swp-health {
   display: flex;
@@ -254,7 +254,7 @@ function pct(v: number): string {
 }
 .swp-health-label {
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 .swp-health-bars {
   flex: 1;
@@ -270,7 +270,7 @@ function pct(v: number): string {
 }
 .swp-hbar-label {
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 .swp-hbar-track {
   height: 6px;
@@ -293,7 +293,7 @@ function pct(v: number): string {
 }
 .swp-hbar-num {
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   text-align: right;
 }
 .swp-insights {

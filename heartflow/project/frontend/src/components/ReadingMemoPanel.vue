@@ -142,7 +142,7 @@ function formatTime(iso: string): string {
 .rm-title {
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-semibold);
-  color: var(--text-high, rgba(232, 224, 216, 0.88));
+  color: var(--text-high, rgba(var(--text-primary-rgb), 0.88));
 }
 .rm-sub {
   font-size: var(--hf-f-xs);
@@ -178,7 +178,7 @@ function formatTime(iso: string): string {
   border-radius: var(--hf-r-md);
   border: 1px solid rgba(var(--accent-rgb, 212, 165, 116), 0.14);
   background: rgba(var(--bg-card-rgb, 42, 36, 30), 0.5);
-  color: var(--text-high, rgba(232, 224, 216, 0.88));
+  color: var(--text-high, rgba(var(--text-primary-rgb), 0.88));
   font-size: var(--hf-f-sm);
   font-family: inherit;
   line-height: 1.5;
@@ -229,7 +229,7 @@ function formatTime(iso: string): string {
   margin: 0 0 var(--hf-s-sm);
   font-size: var(--hf-f-sm);
   line-height: 1.6;
-  color: var(--text-high, rgba(232, 224, 216, 0.88));
+  color: var(--text-high, rgba(var(--text-primary-rgb), 0.88));
   white-space: pre-wrap;
   word-break: break-word;
 }

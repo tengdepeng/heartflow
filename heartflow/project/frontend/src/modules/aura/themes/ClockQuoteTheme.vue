@@ -46,7 +46,7 @@ const quote = quoteForDate()
   justify-content: flex-end;
   gap: var(--hf-s-md);
   padding-bottom: 12vh;
-  color: rgba(232, 224, 216, 0.82);
+  color: rgba(var(--text-primary-rgb), 0.82);
 }
 .clock-quote--hidden { display: none; }
 .cq__clock {

@@ -153,7 +153,7 @@ refresh()
 }
 .cvp-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--hf-s-md); margin-bottom: var(--hf-s-md); }
 .cvp-title-wrap { display: flex; flex-direction: column; gap: var(--hf-s-xxs); }
-.cvp-title { font-size: var(--hf-f-sm); letter-spacing: 2px; color: var(--text-high, rgba(232, 224, 216, 0.88)); }
+.cvp-title { font-size: var(--hf-f-sm); letter-spacing: 2px; color: var(--text-high, rgba(var(--text-primary-rgb), 0.88)); }
 .cvp-sub { font-size: var(--hf-f-xs); color: rgba(var(--accent-rgb), 0.45); }
 .cvp-tag { font-size: var(--hf-f-xs); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-md); white-space: nowrap; }
 
@@ -167,7 +167,7 @@ refresh()
   padding: var(--hf-s-sm) var(--hf-s-xs); border-radius: var(--hf-r-md); background: var(--bg-card, rgba(255,255,255,0.03));
 }
 .cvp-status-icon { font-size: var(--hf-icon-micro); }
-.cvp-status-cell b { font-size: var(--hf-f-base); font-weight: var(--hf-fw-medium); color: var(--text-high, rgba(232, 224, 216, 0.88)); }
+.cvp-status-cell b { font-size: var(--hf-f-base); font-weight: var(--hf-fw-medium); color: var(--text-high, rgba(var(--text-primary-rgb), 0.88)); }
 .cvp-status-label { font-size: var(--hf-f-micro); color: rgba(226, 220, 240, 0.4); }
 .cvp-status-cell b { color: var(--st); }
 

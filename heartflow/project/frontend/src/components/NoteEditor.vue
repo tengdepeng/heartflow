@@ -396,7 +396,7 @@ function chipStyle(tag: string) {
 }
 
 .title-input::placeholder {
-  color: var(--text-muted, rgba(232, 224, 216, 0.44));
+  color: var(--text-muted, rgba(var(--text-primary-rgb), 0.44));
 }
 
 .close-btn {
@@ -503,8 +503,8 @@ function chipStyle(tag: string) {
 }
 
 .tool-btn.active {
-  background: rgba(212, 165, 116, 0.16);
-  border-color: rgba(212, 165, 116, 0.5);
+  background: rgba(var(--accent-rgb), 0.16);
+  border-color: rgba(var(--accent-rgb), 0.5);
   color: var(--accent, #d4a574);
 }
 
@@ -754,13 +754,13 @@ function chipStyle(tag: string) {
 .preview-area :deep(.wikilink) {
   color: var(--accent, #d4a574);
   cursor: pointer;
-  border-bottom: 1px dashed rgba(212, 165, 116, 0.5);
+  border-bottom: 1px dashed rgba(var(--accent-rgb), 0.5);
   text-decoration: none;
   transition: background var(--hf-motion-sm), border-color var(--hf-motion-sm);
 }
 
 .preview-area :deep(.wikilink:hover) {
-  background: rgba(212, 165, 116, 0.12);
+  background: rgba(var(--accent-rgb), 0.12);
   border-bottom-color: var(--accent, #d4a574);
 }
 
@@ -769,7 +769,7 @@ function chipStyle(tag: string) {
   margin: 0.5em 0;
   padding: var(--hf-s-xs) var(--hf-s-md);
   color: rgba(255,255,255,0.5);
-  background: rgba(212, 165, 116, 0.05);
+  background: rgba(var(--accent-rgb), 0.05);
   border-radius: 0 var(--hf-r-xs) var(--hf-r-xs) 0;
 }
 
@@ -799,7 +799,7 @@ function chipStyle(tag: string) {
 
 .word-count {
   font-size: var(--hf-f-xs);
-  color: var(--text-muted, rgba(232, 224, 216, 0.44));
+  color: var(--text-muted, rgba(var(--text-primary-rgb), 0.44));
 }
 
 .editor-actions {

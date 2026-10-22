@@ -281,7 +281,7 @@ function applySuggestion(payload: { prefill: string; type: JournalType }) {
 }
 .ajp-sub {
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 .ajp-block {
   display: flex;
@@ -319,7 +319,7 @@ function applySuggestion(payload: { prefill: string; type: JournalType }) {
 }
 .ajp-stat-label {
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 .ajp-form {
   display: flex;
@@ -336,7 +336,7 @@ function applySuggestion(payload: { prefill: string; type: JournalType }) {
   outline: none;
 }
 .ajp-input::placeholder {
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 .ajp-select {
   appearance: none;
@@ -353,7 +353,7 @@ function applySuggestion(payload: { prefill: string; type: JournalType }) {
   font-family: inherit;
 }
 .ajp-textarea::placeholder {
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 .ajp-mood {
   display: flex;
@@ -362,7 +362,7 @@ function applySuggestion(payload: { prefill: string; type: JournalType }) {
 }
 .ajp-form-label {
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 .ajp-mood-chips {
   display: flex;
@@ -405,7 +405,7 @@ function applySuggestion(payload: { prefill: string; type: JournalType }) {
   border: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
   border-radius: var(--hf-r-pill);
   background: transparent;
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   font-size: var(--hf-f-xs);
   cursor: pointer;
   transition: all var(--hf-motion-md);
@@ -427,7 +427,7 @@ function applySuggestion(payload: { prefill: string; type: JournalType }) {
   border: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
   border-radius: var(--hf-r-md);
   background: transparent;
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   font-size: var(--hf-f-xs);
   cursor: pointer;
   transition: all var(--hf-motion-md);
@@ -488,7 +488,7 @@ function applySuggestion(payload: { prefill: string; type: JournalType }) {
 }
 .ajp-item-meta {
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 .ajp-item-head .ajp-btn {
   margin-left: auto;
@@ -497,13 +497,13 @@ function applySuggestion(payload: { prefill: string; type: JournalType }) {
   margin: 0;
   font-size: var(--hf-f-xs);
   line-height: 1.6;
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   white-space: pre-wrap;
   word-break: break-word;
 }
 .ajp-empty {
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 .ajp-thread-list {
   display: flex;
@@ -544,7 +544,7 @@ function applySuggestion(payload: { prefill: string; type: JournalType }) {
 }
 .ajp-thread-reason {
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 .ajp-year {
   display: flex;
@@ -573,7 +573,7 @@ function applySuggestion(payload: { prefill: string; type: JournalType }) {
 }
 .ajp-year-label {
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 .ajp-tag {
   padding: var(--hf-s-xxs) var(--hf-s-sm);

@@ -148,7 +148,7 @@ function alwaysOnLabel(item: string): string {
 <style scoped>
 .pcm-panel {
   background: var(--bg-card, rgba(22, 19, 16, 0.72));
-  border: 1px solid var(--border-light, rgba(212, 165, 116, 0.08));
+  border: 1px solid var(--border-light, rgba(var(--accent-rgb), 0.08));
   border-radius: var(--radius-lg, 16px);
   padding: var(--hf-s-lg) var(--hf-s-xl);
   margin-bottom: var(--hf-s-lg);
@@ -199,13 +199,13 @@ function alwaysOnLabel(item: string): string {
 .pcm-block {
   margin-top: var(--hf-s-md);
   padding-top: var(--hf-s-md);
-  border-top: 1px solid var(--border-light, rgba(212, 165, 116, 0.08));
+  border-top: 1px solid var(--border-light, rgba(var(--accent-rgb), 0.08));
 }
 
 .pcm-block-title {
   font-size: var(--hf-f-sm);
   font-weight: var(--hf-fw-semibold);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   margin-bottom: var(--hf-s-sm);
 }
 
@@ -222,11 +222,11 @@ function alwaysOnLabel(item: string): string {
 
 .pcm-stat {
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 
 .pcm-hint {
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   font-size: var(--hf-f-xs);
   line-height: 1.6;
   margin-bottom: var(--hf-s-sm);
@@ -247,7 +247,7 @@ function alwaysOnLabel(item: string): string {
   gap: var(--hf-s-sm);
   font-size: var(--hf-f-xs);
   line-height: 1.6;
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 
 .pcm-rule-mark {
@@ -296,7 +296,7 @@ function alwaysOnLabel(item: string): string {
 
 .pcm-item-desc {
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 
 /* 开关 */
@@ -354,7 +354,7 @@ function alwaysOnLabel(item: string): string {
   border-radius: var(--hf-r-pill);
   border: 1px solid rgba(154, 143, 128, 0.25);
   background: rgba(154, 143, 128, 0.08);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 
 /* 操作区 */

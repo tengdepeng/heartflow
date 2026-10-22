@@ -545,8 +545,8 @@ function featureChips(res: ClassicalVerbResolution): Chip[] {
 .mc-input {
   flex: 1 1 320px;
   min-width: 0;
-  background: var(--bg-card, rgba(42, 36, 30, 0.6));
-  border: 1px solid var(--border-color, rgba(212, 165, 116, 0.12));
+  background: var(--bg-card, rgba(var(--bg-card-rgb), 0.6));
+  border: 1px solid var(--border-color, rgba(var(--accent-rgb), 0.12));
   border-radius: var(--radius-md, 10px);
   color: var(--text-primary, #e8e0d8);
   font-size: var(--hf-f-lg);
@@ -569,12 +569,12 @@ function featureChips(res: ClassicalVerbResolution): Chip[] {
 
 .mc-hint-label {
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 
 .mc-select {
-  background: var(--bg-card, rgba(42, 36, 30, 0.6));
-  border: 1px solid var(--border-color, rgba(212, 165, 116, 0.12));
+  background: var(--bg-card, rgba(var(--bg-card-rgb), 0.6));
+  border: 1px solid var(--border-color, rgba(var(--accent-rgb), 0.12));
   border-radius: var(--radius-md, 10px);
   color: var(--text-primary, #e8e0d8);
   padding: var(--hf-s-sm) var(--hf-s-md);
@@ -591,14 +591,14 @@ function featureChips(res: ClassicalVerbResolution): Chip[] {
 
 .mc-examples-label {
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 
 .mc-example {
   background: var(--bg-surface, rgba(255, 255, 255, 0.03));
-  border: 1px solid var(--border-light, rgba(212, 165, 116, 0.06));
+  border: 1px solid var(--border-light, rgba(var(--accent-rgb), 0.06));
   border-radius: var(--radius-sm, 6px);
-  color: var(--text-bright, rgba(232, 224, 216, 0.7));
+  color: var(--text-bright, rgba(var(--text-primary-rgb), 0.7));
   padding: var(--hf-s-xs) var(--hf-s-md);
   font-size: var(--hf-f-base);
   cursor: pointer;
@@ -612,7 +612,7 @@ function featureChips(res: ClassicalVerbResolution): Chip[] {
 
 .mc-detect {
   font-size: var(--hf-f-base);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 
 .mc-chip {
@@ -620,7 +620,7 @@ function featureChips(res: ClassicalVerbResolution): Chip[] {
   align-items: baseline;
   gap: var(--hf-s-xs);
   background: var(--bg-surface, rgba(255, 255, 255, 0.03));
-  border: 1px solid var(--border-light, rgba(212, 165, 116, 0.06));
+  border: 1px solid var(--border-light, rgba(var(--accent-rgb), 0.06));
   border-radius: var(--hf-r-pill);
   padding: var(--hf-s-xs) var(--hf-s-sm);
   font-size: var(--hf-f-sm);
@@ -629,22 +629,22 @@ function featureChips(res: ClassicalVerbResolution): Chip[] {
 }
 
 .mc-chip--accent {
-  border-color: rgba(212, 165, 116, 0.3);
+  border-color: rgba(var(--accent-rgb), 0.3);
   color: var(--accent, #d4a574);
 }
 
 .mc-chip-k {
   font-style: normal;
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   font-size: var(--hf-f-xs);
 }
 
 .mc-empty {
-  background: var(--bg-card, rgba(42, 36, 30, 0.6));
-  border: 1px dashed var(--border-color, rgba(212, 165, 116, 0.12));
+  background: var(--bg-card, rgba(var(--bg-card-rgb), 0.6));
+  border: 1px dashed var(--border-color, rgba(var(--accent-rgb), 0.12));
   border-radius: var(--radius-md, 10px);
   padding: var(--hf-s-lg);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   font-size: var(--hf-f-base);
   line-height: 1.6;
 }
@@ -666,8 +666,8 @@ function featureChips(res: ClassicalVerbResolution): Chip[] {
 }
 
 .mc-card {
-  background: var(--bg-card, rgba(42, 36, 30, 0.6));
-  border: 1px solid var(--border-color, rgba(212, 165, 116, 0.12));
+  background: var(--bg-card, rgba(var(--bg-card-rgb), 0.6));
+  border: 1px solid var(--border-color, rgba(var(--accent-rgb), 0.12));
   border-radius: var(--radius-lg, 16px);
   padding: var(--hf-s-lg);
   box-shadow: var(--shadow, 0 4px 24px rgba(0, 0, 0, 0.4));
@@ -684,7 +684,7 @@ function featureChips(res: ClassicalVerbResolution): Chip[] {
 .mc-lang {
   font-size: var(--hf-f-xs);
   color: var(--accent, #d4a574);
-  border: 1px solid rgba(212, 165, 116, 0.3);
+  border: 1px solid rgba(var(--accent-rgb), 0.3);
   border-radius: var(--hf-r-pill);
   padding: var(--hf-s-xxs) var(--hf-s-sm);
 }
@@ -697,7 +697,7 @@ function featureChips(res: ClassicalVerbResolution): Chip[] {
 
 .mc-lemma {
   font-size: var(--hf-f-sm);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 
 .mc-chips {
@@ -727,7 +727,7 @@ function featureChips(res: ClassicalVerbResolution): Chip[] {
 
 .mc-help {
   font-size: var(--hf-f-xs);
-  color: var(--text-muted, rgba(232, 224, 216, 0.44));
+  color: var(--text-muted, rgba(var(--text-primary-rgb), 0.44));
   line-height: 1.7;
 }
 
@@ -738,8 +738,8 @@ function featureChips(res: ClassicalVerbResolution): Chip[] {
 }
 
 .mc-add {
-  background: rgba(212, 165, 116, 0.1);
-  border: 1px solid rgba(212, 165, 116, 0.3);
+  background: rgba(var(--accent-rgb), 0.1);
+  border: 1px solid rgba(var(--accent-rgb), 0.3);
   border-radius: var(--radius-md, 10px);
   color: var(--accent, #d4a574);
   padding: var(--hf-s-xs) var(--hf-s-md);
@@ -749,30 +749,30 @@ function featureChips(res: ClassicalVerbResolution): Chip[] {
 }
 
 .mc-add:hover:not(:disabled) {
-  background: rgba(212, 165, 116, 0.2);
+  background: rgba(var(--accent-rgb), 0.2);
 }
 
 .mc-add:disabled {
   opacity: 0.5;
   cursor: default;
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
-  border-color: var(--border-color, rgba(212, 165, 116, 0.12));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
+  border-color: var(--border-color, rgba(var(--accent-rgb), 0.12));
 }
 
 .mc-add--ghost {
   background: transparent;
-  border: 1px solid rgba(212, 165, 116, 0.2);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.7));
+  border: 1px solid rgba(var(--accent-rgb), 0.2);
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.7));
 }
 
 .mc-add--ghost:hover:not(:disabled) {
-  background: rgba(212, 165, 116, 0.1);
+  background: rgba(var(--accent-rgb), 0.1);
   color: var(--accent, #d4a574);
 }
 
 .mc-vocab-mini {
-  background: rgba(212, 165, 116, 0.08);
-  border: 1px solid rgba(212, 165, 116, 0.2);
+  background: rgba(var(--accent-rgb), 0.08);
+  border: 1px solid rgba(var(--accent-rgb), 0.2);
   border-radius: var(--radius-sm, 6px);
   color: var(--accent, #d4a574);
   padding: var(--hf-s-xs) var(--hf-s-sm);
@@ -784,13 +784,13 @@ function featureChips(res: ClassicalVerbResolution): Chip[] {
 .mc-vocab-mini:disabled {
   opacity: 0.5;
   cursor: default;
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
-  border-color: var(--border-color, rgba(212, 165, 116, 0.12));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
+  border-color: var(--border-color, rgba(var(--accent-rgb), 0.12));
 }
 
 .mc-vocab {
-  background: var(--bg-card, rgba(42, 36, 30, 0.6));
-  border: 1px solid var(--border-color, rgba(212, 165, 116, 0.12));
+  background: var(--bg-card, rgba(var(--bg-card-rgb), 0.6));
+  border: 1px solid var(--border-color, rgba(var(--accent-rgb), 0.12));
   border-radius: var(--radius-lg, 16px);
   padding: var(--hf-s-lg);
   box-shadow: var(--shadow, 0 4px 24px rgba(0, 0, 0, 0.4));
@@ -812,14 +812,14 @@ function featureChips(res: ClassicalVerbResolution): Chip[] {
 .mc-vocab-count {
   font-size: var(--hf-f-xs);
   color: var(--accent, #d4a574);
-  border: 1px solid rgba(212, 165, 116, 0.3);
+  border: 1px solid rgba(var(--accent-rgb), 0.3);
   border-radius: var(--hf-r-pill);
   padding: var(--hf-s-xxs) var(--hf-s-sm);
 }
 
 .mc-vocab-empty {
   font-size: var(--hf-f-sm);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   line-height: 1.6;
 }
 
@@ -830,7 +830,7 @@ function featureChips(res: ClassicalVerbResolution): Chip[] {
 }
 
 .mc-vocab-item {
-  border: 1px solid var(--border-light, rgba(212, 165, 116, 0.06));
+  border: 1px solid var(--border-light, rgba(var(--accent-rgb), 0.06));
   border-radius: var(--radius-md, 10px);
   padding: var(--hf-s-md);
 }
@@ -860,9 +860,9 @@ function featureChips(res: ClassicalVerbResolution): Chip[] {
 
 .mc-vocab-del {
   background: transparent;
-  border: 1px solid var(--border-color, rgba(212, 165, 116, 0.12));
+  border: 1px solid var(--border-color, rgba(var(--accent-rgb), 0.12));
   border-radius: var(--radius-sm, 6px);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   padding: var(--hf-s-xs) var(--hf-s-sm);
   font-size: var(--hf-f-xs);
   cursor: pointer;
@@ -885,12 +885,12 @@ function featureChips(res: ClassicalVerbResolution): Chip[] {
 .mc-vocab-time {
   margin-top: var(--hf-s-sm);
   font-size: var(--hf-f-xs);
-  color: var(--text-muted, rgba(232, 224, 216, 0.44));
+  color: var(--text-muted, rgba(var(--text-primary-rgb), 0.44));
 }
 
 .mc-rules {
-  background: var(--bg-card, rgba(42, 36, 30, 0.6));
-  border: 1px solid var(--border-color, rgba(212, 165, 116, 0.12));
+  background: var(--bg-card, rgba(var(--bg-card-rgb), 0.6));
+  border: 1px solid var(--border-color, rgba(var(--accent-rgb), 0.12));
   border-radius: var(--radius-lg, 16px);
   padding: var(--hf-s-lg);
   box-shadow: var(--shadow, 0 4px 24px rgba(0, 0, 0, 0.4));

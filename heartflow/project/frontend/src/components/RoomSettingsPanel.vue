@@ -518,7 +518,7 @@ async function toggleRoomShortcut(entry: { room: RoomNode; config: RoomConfig })
 
 .rm-overview-label {
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   letter-spacing: 0.05em;
 }
 
@@ -969,7 +969,7 @@ async function toggleRoomShortcut(entry: { room: RoomNode; config: RoomConfig })
 }
 .rm-detail-pin-btn.is-on {
   border-color: var(--accent, #d4a574);
-  background: rgba(212, 165, 116, 0.16);
+  background: rgba(var(--accent-rgb), 0.16);
 }
 .rm-detail-pin-msg {
   font-size: var(--hf-f-xs);

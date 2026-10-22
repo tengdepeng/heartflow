@@ -105,7 +105,7 @@ function copy(text: string) {
 }
 .saa-sub {
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   letter-spacing: 0.5px;
 }
 .saa-body {
@@ -121,7 +121,7 @@ function copy(text: string) {
 .saa-field-t {
   font-size: var(--hf-f-xs);
   letter-spacing: 1px;
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 .saa-input, .saa-output {
   width: 100%;
@@ -137,7 +137,7 @@ function copy(text: string) {
   line-height: 1.7;
 }
 .saa-input::placeholder {
-  color: var(--text-muted, rgba(232, 224, 216, 0.44));
+  color: var(--text-muted, rgba(var(--text-primary-rgb), 0.44));
 }
 .saa-actions {
   display: flex;
@@ -170,7 +170,7 @@ function copy(text: string) {
 }
 .saa-tones-label {
   font-size: var(--hf-f-xs);
-  color: var(--text-muted, rgba(232, 224, 216, 0.44));
+  color: var(--text-muted, rgba(var(--text-primary-rgb), 0.44));
   letter-spacing: 1px;
 }
 .saa-tone {
@@ -178,7 +178,7 @@ function copy(text: string) {
   border-radius: var(--hf-r-pill);
   border: 1px solid var(--border-color, rgba(var(--accent-rgb), 0.12));
   background: transparent;
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   font-family: inherit;
   font-size: var(--hf-f-xs);
   cursor: pointer;
@@ -201,7 +201,7 @@ function copy(text: string) {
 }
 .saa-mode {
   font-size: var(--hf-f-micro);
-  color: var(--text-muted, rgba(232, 224, 216, 0.44));
+  color: var(--text-muted, rgba(var(--text-primary-rgb), 0.44));
 }
 .saa-result-ops {
   display: flex;
@@ -219,6 +219,6 @@ function copy(text: string) {
 }
 .saa-op--ghost {
   background: transparent;
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 </style>

@@ -144,7 +144,7 @@ function onPrune() {
 .gd-sub {
   margin: 0.15rem 0 0;
   font-size: 0.72rem;
-  color: var(--text-secondary, rgba(232, 224, 216, 0.6));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.6));
 }
 
 .gd-block {
@@ -155,7 +155,7 @@ function onPrune() {
 
 .gd-label {
   font-size: 0.75rem;
-  color: var(--text-secondary, rgba(232, 224, 216, 0.65));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.65));
 }
 
 .gd-list {
@@ -184,8 +184,8 @@ function onPrune() {
 
 /* 紧迫度只用色差表达，不加评价性图标/徽章 */
 .gd-item[data-urgency='overdue'] { border-color: rgba(181, 113, 90, 0.4); }
-.gd-item[data-urgency='today'] { border-color: rgba(212, 165, 116, 0.55); }
-.gd-item[data-urgency='soon'] { border-color: rgba(212, 165, 116, 0.3); }
+.gd-item[data-urgency='today'] { border-color: rgba(var(--accent-rgb), 0.55); }
+.gd-item[data-urgency='soon'] { border-color: rgba(var(--accent-rgb), 0.3); }
 
 .gd-goal {
   flex: 1;
@@ -198,7 +198,7 @@ function onPrune() {
 .gd-date {
   flex-shrink: 0;
   font-size: 0.72rem;
-  color: var(--text-secondary, rgba(232, 224, 216, 0.6));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.6));
 }
 
 .gd-date.none {
@@ -208,13 +208,13 @@ function onPrune() {
 .gd-left {
   flex-shrink: 0;
   font-size: 0.72rem;
-  color: var(--text-secondary, rgba(232, 224, 216, 0.75));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.75));
 }
 
 .gd-btn {
   padding: 0.1rem 0.4rem;
   font-size: 0.72rem;
-  color: var(--text-secondary, rgba(232, 224, 216, 0.75));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.75));
   cursor: pointer;
   background: var(--bg-card, rgba(255, 255, 255, 0.05));
   border: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
@@ -241,7 +241,7 @@ function onPrune() {
   padding: 0.2rem 0.55rem;
   margin-top: 0.2rem;
   font-size: 0.72rem;
-  color: var(--text-secondary, rgba(232, 224, 216, 0.6));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.6));
   cursor: pointer;
   background: transparent;
   border: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
@@ -252,7 +252,7 @@ function onPrune() {
   margin: 0;
   padding: 0.5rem 0;
   font-size: 0.75rem;
-  color: var(--text-secondary, rgba(232, 224, 216, 0.5));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.5));
   text-align: center;
 }
 </style>

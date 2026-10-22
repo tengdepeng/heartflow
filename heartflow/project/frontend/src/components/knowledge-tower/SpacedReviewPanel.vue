@@ -193,7 +193,7 @@ onMounted(() => {
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-semibold);
   letter-spacing: 1px;
-  color: var(--text-high, rgba(232, 224, 216, 0.88));
+  color: var(--text-high, rgba(var(--text-primary-rgb), 0.88));
 }
 .srp-sub {
   font-size: var(--hf-f-micro);
@@ -217,7 +217,7 @@ onMounted(() => {
 .srp-stat b {
   font-size: var(--hf-f-lg);
   font-weight: var(--hf-fw-semibold);
-  color: var(--text-high, rgba(232, 224, 216, 0.88));
+  color: var(--text-high, rgba(var(--text-primary-rgb), 0.88));
 }
 .srp-stat span {
   font-size: var(--hf-f-micro);
@@ -389,7 +389,7 @@ onMounted(() => {
 .srp-face-title {
   margin: 0;
   font-size: var(--hf-f-base);
-  color: var(--text-high, rgba(232, 224, 216, 0.88));
+  color: var(--text-high, rgba(var(--text-primary-rgb), 0.88));
   line-height: 1.5;
   word-break: break-word;
 }

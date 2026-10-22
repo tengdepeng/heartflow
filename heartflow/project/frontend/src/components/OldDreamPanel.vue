@@ -168,7 +168,7 @@ function statusIcon(s: GoalStatus): string {
 
 .odp-sub {
   font-size: var(--hf-f-xs);
-  color: var(--text-dim, rgba(232, 224, 216, 0.48));
+  color: var(--text-dim, rgba(var(--text-primary-rgb), 0.48));
 }
 
 .odp-count {
@@ -210,7 +210,7 @@ function statusIcon(s: GoalStatus): string {
   border: 1px solid var(--line, #4a463d);
   border-radius: var(--hf-r-pill);
   background: transparent;
-  color: var(--text-dim, rgba(232, 224, 216, 0.48));
+  color: var(--text-dim, rgba(var(--text-primary-rgb), 0.48));
   font-size: var(--hf-f-xs);
   cursor: pointer;
 }
@@ -231,7 +231,7 @@ function statusIcon(s: GoalStatus): string {
 
 .odp-stat {
   font-size: var(--hf-f-xs);
-  color: var(--text-dim, rgba(232, 224, 216, 0.48));
+  color: var(--text-dim, rgba(var(--text-primary-rgb), 0.48));
 }
 
 .odp-domain-bars {
@@ -249,7 +249,7 @@ function statusIcon(s: GoalStatus): string {
 
 .odp-domain-label {
   font-size: var(--hf-f-xs);
-  color: var(--text-dim, rgba(232, 224, 216, 0.48));
+  color: var(--text-dim, rgba(var(--text-primary-rgb), 0.48));
 }
 
 .odp-domain-track {
@@ -269,7 +269,7 @@ function statusIcon(s: GoalStatus): string {
 .odp-domain-count {
   font-size: var(--hf-f-xs);
   text-align: right;
-  color: var(--text-dim, rgba(232, 224, 216, 0.48));
+  color: var(--text-dim, rgba(var(--text-primary-rgb), 0.48));
 }
 
 .odp-month-group {
@@ -281,7 +281,7 @@ function statusIcon(s: GoalStatus): string {
 .odp-month-label {
   font-size: var(--hf-f-xs);
   font-weight: var(--hf-fw-semibold);
-  color: var(--text-dim, rgba(232, 224, 216, 0.48));
+  color: var(--text-dim, rgba(var(--text-primary-rgb), 0.48));
   letter-spacing: 0.5px;
 }
 
@@ -318,7 +318,7 @@ function statusIcon(s: GoalStatus): string {
 
 .odp-card-meta {
   font-size: var(--hf-f-xs);
-  color: var(--text-dim, rgba(232, 224, 216, 0.48));
+  color: var(--text-dim, rgba(var(--text-primary-rgb), 0.48));
 }
 
 .odp-sunken {
@@ -345,7 +345,7 @@ function statusIcon(s: GoalStatus): string {
 
 .odp-empty {
   font-size: var(--hf-f-xs);
-  color: var(--text-dim, rgba(232, 224, 216, 0.48));
+  color: var(--text-dim, rgba(var(--text-primary-rgb), 0.48));
   text-align: center;
   padding: var(--hf-s-md) 0;
 }

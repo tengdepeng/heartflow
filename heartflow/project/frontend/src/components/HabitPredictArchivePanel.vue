@@ -252,14 +252,14 @@ function trendLabel(t: TrendDirection): string {
   background: color-mix(in srgb, var(--warning) 12%, transparent);
 }
 .hpap-badge-neutral {
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   border-color: var(--border-light, #3a332a);
   background: transparent;
 }
 .hpap-empty {
   font-size: var(--hf-f-base);
   line-height: 1.7;
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 .hpap-block {
   margin-top: var(--hf-s-lg);
@@ -269,7 +269,7 @@ function trendLabel(t: TrendDirection): string {
 .hpap-block-title {
   font-size: var(--hf-f-sm);
   font-weight: var(--hf-fw-semibold);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   margin-bottom: var(--hf-s-sm);
   letter-spacing: 0.06em;
 }
@@ -294,7 +294,7 @@ function trendLabel(t: TrendDirection): string {
 }
 .hpap-cell-label {
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   text-align: center;
 }
 .hpap-health {
@@ -317,7 +317,7 @@ function trendLabel(t: TrendDirection): string {
 }
 .hpap-health-label {
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 .hpap-health-bars {
   flex: 1;
@@ -333,7 +333,7 @@ function trendLabel(t: TrendDirection): string {
 }
 .hpap-hbar-label {
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 .hpap-hbar-track {
   height: 6px;
@@ -356,7 +356,7 @@ function trendLabel(t: TrendDirection): string {
 }
 .hpap-hbar-num {
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   text-align: right;
 }
 .hpap-improve {
@@ -369,7 +369,7 @@ function trendLabel(t: TrendDirection): string {
 .hpap-improve-item {
   font-size: var(--hf-f-xs);
   line-height: 1.6;
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   padding-left: var(--hf-s-md);
   position: relative;
 }
@@ -399,12 +399,12 @@ function trendLabel(t: TrendDirection): string {
 }
 .hpap-streak-prob {
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 .hpap-streak-meta {
   margin-top: var(--hf-s-sm);
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 .hpap-risk-chips {
   display: flex;
@@ -416,7 +416,7 @@ function trendLabel(t: TrendDirection): string {
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   background: color-mix(in srgb, var(--bg-card, #241f18) 60%, transparent);
   border: 1px solid var(--border-light, #3a332a);
 }
@@ -477,7 +477,7 @@ function trendLabel(t: TrendDirection): string {
 }
 .hpap-warn-label {
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 .hpap-warn-factors {
   display: flex;
@@ -495,7 +495,7 @@ function trendLabel(t: TrendDirection): string {
   color: var(--text-primary, #e8e0d8);
 }
 .hpap-warn-factor-val {
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 .hpap-warn-factor-state {
   color: #8a9a7a;
@@ -513,7 +513,7 @@ function trendLabel(t: TrendDirection): string {
 .hpap-tip {
   font-size: var(--hf-f-xs);
   line-height: 1.6;
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   padding-left: var(--hf-s-md);
   position: relative;
 }
@@ -543,7 +543,7 @@ function trendLabel(t: TrendDirection): string {
 }
 .hpap-trend-stability {
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 .hpap-trend-points {
   display: flex;
@@ -555,7 +555,7 @@ function trendLabel(t: TrendDirection): string {
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   background: color-mix(in srgb, var(--bg-card, #241f18) 60%, transparent);
   border: 1px solid var(--border-light, #3a332a);
 }

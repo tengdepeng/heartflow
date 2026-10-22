@@ -202,7 +202,7 @@ function pct(v: number): string {
   background: color-mix(in srgb, var(--warning) 12%, transparent);
 }
 .cap-badge-neutral {
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   border-color: var(--border-light, #3a332a);
   background: transparent;
 }
@@ -214,7 +214,7 @@ function pct(v: number): string {
 .cap-block-title {
   font-size: var(--hf-f-sm);
   font-weight: var(--hf-fw-semibold);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   margin-bottom: var(--hf-s-sm);
   letter-spacing: 0.06em;
 }
@@ -245,18 +245,18 @@ function pct(v: number): string {
 .cap-cell-num small {
   font-size: var(--hf-f-xs);
   font-weight: var(--hf-fw-semibold);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 .cap-cell-label {
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   text-align: center;
 }
 .cap-hint {
   margin-top: var(--hf-s-sm);
   font-size: var(--hf-f-xs);
   line-height: 1.6;
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 .cap-rows {
   display: flex;
@@ -296,7 +296,7 @@ function pct(v: number): string {
 }
 .cap-row-num {
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   text-align: right;
   white-space: nowrap;
 }
@@ -320,7 +320,7 @@ function pct(v: number): string {
 }
 .cap-health-label {
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 .cap-health-bars {
   flex: 1;
@@ -336,7 +336,7 @@ function pct(v: number): string {
 }
 .cap-hbar-label {
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 .cap-hbar-track {
   height: 6px;
@@ -358,7 +358,7 @@ function pct(v: number): string {
 }
 .cap-hbar-num {
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   text-align: right;
 }
 .cap-tags {

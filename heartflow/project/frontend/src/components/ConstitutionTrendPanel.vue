@@ -133,7 +133,7 @@ function fmtDate(iso: string): string {
 }
 .ctp-sub {
   font-size: var(--hf-f-xs);
-  color: var(--text-dim, rgba(232, 224, 216, 0.48));
+  color: var(--text-dim, rgba(var(--text-primary-rgb), 0.48));
 }
 .ctp-block {
   display: flex;
@@ -186,7 +186,7 @@ function fmtDate(iso: string): string {
 }
 .ctp-stability-meta {
   font-size: var(--hf-f-xs);
-  color: var(--text-dim, rgba(232, 224, 216, 0.48));
+  color: var(--text-dim, rgba(var(--text-primary-rgb), 0.48));
 }
 .ctp-bar,
 .ctp-trend-bar,
@@ -216,7 +216,7 @@ function fmtDate(iso: string): string {
   font-size: var(--hf-f-xs);
 }
 .ctp-trend-date {
-  color: var(--text-dim, rgba(232, 224, 216, 0.48));
+  color: var(--text-dim, rgba(var(--text-primary-rgb), 0.48));
   min-width: 44px;
 }
 .ctp-trend-label {
@@ -265,7 +265,7 @@ function fmtDate(iso: string): string {
   font-size: var(--hf-f-xs);
 }
 .ctp-score-dim-label {
-  color: var(--text-dim, rgba(232, 224, 216, 0.48));
+  color: var(--text-dim, rgba(var(--text-primary-rgb), 0.48));
   min-width: 56px;
 }
 .ctp-score-dim-bar {
@@ -299,11 +299,11 @@ function fmtDate(iso: string): string {
   color: #c46a5a;
 }
 .ctp-change-date {
-  color: var(--text-dim, rgba(232, 224, 216, 0.48));
+  color: var(--text-dim, rgba(var(--text-primary-rgb), 0.48));
 }
 .ctp-empty {
   font-size: var(--hf-f-xs);
-  color: var(--text-dim, rgba(232, 224, 216, 0.48));
+  color: var(--text-dim, rgba(var(--text-primary-rgb), 0.48));
   margin: 0;
 }
 </style>

@@ -668,7 +668,7 @@ function getActionLabel(action: ExecutionAction): string {
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  background: radial-gradient(circle at 45% 40%, rgba(212, 165, 116, 0.55), rgba(120, 80, 45, 0.32));
+  background: radial-gradient(circle at 45% 40%, rgba(var(--accent-rgb), 0.55), rgba(120, 80, 45, 0.32));
   box-shadow: 0 0 18px rgba(212, 165, 116, 0.18), inset 0 0 8px rgba(255, 240, 220, 0.25);
   margin-bottom: var(--hf-s-xs);
   animation: core-breathe 5s var(--hf-ease-in-out) infinite;

@@ -301,7 +301,7 @@ onMounted(() => {
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-semibold);
   letter-spacing: 1px;
-  color: var(--text-high, rgba(232, 224, 216, 0.88));
+  color: var(--text-high, rgba(var(--text-primary-rgb), 0.88));
 }
 .dtp-sub {
   font-size: var(--hf-f-micro);
@@ -325,7 +325,7 @@ onMounted(() => {
 .dtp-stat b {
   font-size: var(--hf-f-md);
   font-weight: var(--hf-fw-semibold);
-  color: var(--text-high, rgba(232, 224, 216, 0.88));
+  color: var(--text-high, rgba(var(--text-primary-rgb), 0.88));
 }
 .dtp-stat span {
   font-size: var(--hf-f-micro);
@@ -375,7 +375,7 @@ onMounted(() => {
   border-radius: var(--hf-r-sm);
   border: 1px solid var(--hf-overlay-white-8);
   background: var(--hf-overlay-black-8);
-  color: var(--text-high, rgba(232, 224, 216, 0.88));
+  color: var(--text-high, rgba(var(--text-primary-rgb), 0.88));
   font-size: var(--hf-f-xs);
   font-family: inherit;
   outline: none;
@@ -393,7 +393,7 @@ onMounted(() => {
   border-radius: var(--hf-r-sm);
   border: 1px solid var(--hf-overlay-white-8);
   background: var(--hf-overlay-black-8);
-  color: var(--text-high, rgba(232, 224, 216, 0.88));
+  color: var(--text-high, rgba(var(--text-primary-rgb), 0.88));
   font-size: var(--hf-f-xs);
   font-family: inherit;
   outline: none;
@@ -455,7 +455,7 @@ onMounted(() => {
 .dtp-tree-name {
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-semibold);
-  color: var(--text-high, rgba(232, 224, 216, 0.88));
+  color: var(--text-high, rgba(var(--text-primary-rgb), 0.88));
 }
 .dtp-tree-actions {
   display: flex;
@@ -491,7 +491,7 @@ onMounted(() => {
 .dtp-node-label {
   flex: 1;
   font-size: var(--hf-f-xs);
-  color: var(--text-high, rgba(232, 224, 216, 0.88));
+  color: var(--text-high, rgba(var(--text-primary-rgb), 0.88));
 }
 .dtp-node-val,
 .dtp-node-prob {
@@ -535,7 +535,7 @@ onMounted(() => {
 .dtp-stat-cell b {
   font-size: var(--hf-f-md);
   font-weight: var(--hf-fw-semibold);
-  color: var(--text-high, rgba(232, 224, 216, 0.88));
+  color: var(--text-high, rgba(var(--text-primary-rgb), 0.88));
 }
 .dtp-stat-cell span {
   font-size: var(--hf-f-micro);
@@ -566,7 +566,7 @@ onMounted(() => {
 .dtp-path-text {
   margin: 0;
   font-size: var(--hf-f-xs);
-  color: var(--text-high, rgba(232, 224, 216, 0.88));
+  color: var(--text-high, rgba(var(--text-primary-rgb), 0.88));
   line-height: 1.5;
 }
 .dtp-path-meta {

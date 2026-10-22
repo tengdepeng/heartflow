@@ -82,7 +82,7 @@ const dayMaster = computed(() => `${chart.value.day.stem}${chart.value.day.stemE
   padding: var(--hf-s-sm) 10px;
   border-radius: var(--hf-r-sm);
   background: var(--bg-surface);
-  border: 1px solid rgba(212, 165, 116, 0.14);
+  border: 1px solid rgba(var(--accent-rgb), 0.14);
 }
 .bz-head {
   display: flex;
@@ -99,7 +99,7 @@ const dayMaster = computed(() => `${chart.value.day.stem}${chart.value.day.stemE
 .bz-sub {
   margin: 0;
   font-size: 10px;
-  color: var(--ac-dim, rgba(232, 224, 216, 0.6));
+  color: var(--ac-dim, rgba(var(--text-primary-rgb), 0.6));
 }
 .bz-pillars {
   display: grid;
@@ -110,17 +110,17 @@ const dayMaster = computed(() => `${chart.value.day.stem}${chart.value.day.stemE
   padding: calc(var(--hf-s-xs) + 2px) var(--hf-s-xs);
   text-align: center;
   border-radius: var(--hf-r-sm);
-  border: 1px solid rgba(232, 224, 216, 0.12);
+  border: 1px solid rgba(var(--text-primary-rgb), 0.12);
   background: var(--hf-overlay-white-1);
 }
 .bz-pillar.is-day {
-  border-color: rgba(212, 165, 116, 0.45);
-  background: rgba(212, 165, 116, 0.08);
+  border-color: rgba(var(--accent-rgb), 0.45);
+  background: rgba(var(--accent-rgb), 0.08);
 }
 .bz-pillar-label {
   margin: 0 0 3px;
   font-size: 10px;
-  color: var(--ac-dim, rgba(232, 224, 216, 0.6));
+  color: var(--ac-dim, rgba(var(--text-primary-rgb), 0.6));
 }
 .bz-pillar-gz {
   margin: 0;
@@ -131,18 +131,18 @@ const dayMaster = computed(() => `${chart.value.day.stem}${chart.value.day.stemE
 .bz-pillar-el {
   margin: 2px 0 0;
   font-size: 10px;
-  color: var(--ac-dim, rgba(232, 224, 216, 0.6));
+  color: var(--ac-dim, rgba(var(--text-primary-rgb), 0.6));
 }
 .bz-pillar-nayin {
   margin: 1px 0 0;
   font-size: 10px;
-  color: rgba(232, 224, 216, 0.45);
+  color: rgba(var(--text-primary-rgb), 0.45);
 }
 .bz-elements { margin-top: var(--hf-s-sm); }
 .bz-el-label {
   margin: 0 0 var(--hf-s-xs);
   font-size: 10px;
-  color: var(--ac-dim, rgba(232, 224, 216, 0.6));
+  color: var(--ac-dim, rgba(var(--text-primary-rgb), 0.6));
 }
 .bz-el-tags {
   display: flex;
@@ -154,24 +154,24 @@ const dayMaster = computed(() => `${chart.value.day.stem}${chart.value.day.stemE
   line-height: 1.5;
   padding: 2px var(--hf-s-sm);
   border-radius: var(--hf-r-hair);
-  border: 1px solid rgba(232, 224, 216, 0.14);
+  border: 1px solid rgba(var(--text-primary-rgb), 0.14);
   color: var(--ac-ink, #e8e0d8);
   white-space: nowrap;
 }
 .bz-daymaster {
   margin: var(--hf-s-sm) 0 0;
   font-size: 11px;
-  color: var(--ac-dim, rgba(232, 224, 216, 0.6));
+  color: var(--ac-dim, rgba(var(--text-primary-rgb), 0.6));
 }
 .bz-notes {
   margin-top: var(--hf-s-sm);
   padding-top: calc(var(--hf-s-xs) + 2px);
-  border-top: 1px solid rgba(232, 224, 216, 0.08);
+  border-top: 1px solid rgba(var(--text-primary-rgb), 0.08);
 }
 .bz-note {
   margin: 0 0 3px;
   font-size: 10px;
   line-height: 1.6;
-  color: rgba(232, 224, 216, 0.42);
+  color: rgba(var(--text-primary-rgb), 0.42);
 }
 </style>

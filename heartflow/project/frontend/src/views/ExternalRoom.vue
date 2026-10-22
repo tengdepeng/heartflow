@@ -149,11 +149,11 @@ const { entranceRef, entranceClass } = useViewEntrance()
   transition: border-color var(--hf-motion-md) var(--hf-ease-base), background var(--hf-motion-md) var(--hf-ease-base);
 }
 .tab:hover {
-  border-color: rgba(212, 165, 116, 0.3);
+  border-color: rgba(var(--accent-rgb), 0.3);
 }
 .tab.is-on {
-  border-color: rgba(212, 165, 116, 0.55);
-  background: rgba(212, 165, 116, 0.12);
+  border-color: rgba(var(--accent-rgb), 0.55);
+  background: rgba(var(--accent-rgb), 0.12);
 }
 .tab-dot {
   display: inline-block;

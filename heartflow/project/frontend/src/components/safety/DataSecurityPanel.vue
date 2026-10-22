@@ -276,7 +276,7 @@ function handleClear() {
 <style scoped>
 /* 复用 GuardRoom.vue 中的子卡片样式，仅做面板级扩展 */
 .data-security-panel {
-  background: var(--bg-card, rgba(42, 36, 30, 0.6));
+  background: var(--bg-card, rgba(var(--bg-card-rgb), 0.6));
   border: 1px solid var(--border, rgba(var(--accent-rgb), 0.12));
   border-radius: var(--radius-lg, 16px);
   padding: var(--hf-s-xl);
@@ -510,8 +510,8 @@ function handleClear() {
   display: flex;
   flex-direction: column;
   gap: var(--hf-s-md);
-  background: rgba(42, 36, 30, 0.96);
-  border: 1px solid rgba(212, 165, 116, 0.22);
+  background: rgba(var(--bg-card-rgb), 0.96);
+  border: 1px solid rgba(var(--accent-rgb), 0.22);
   border-radius: var(--hf-r-lg);
   box-shadow: var(--hf-shadow-2xl);
 }
@@ -533,7 +533,7 @@ function handleClear() {
 .modal-input {
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-md);
-  border: 1px solid rgba(212, 165, 116, 0.22);
+  border: 1px solid rgba(var(--accent-rgb), 0.22);
   background: rgba(20, 16, 14, 0.5);
   color: rgba(245, 232, 210, 0.9);
   font-size: var(--hf-f-sm);
@@ -543,7 +543,7 @@ function handleClear() {
 }
 
 .modal-input:focus {
-  border-color: rgba(212, 165, 116, 0.5);
+  border-color: rgba(var(--accent-rgb), 0.5);
 }
 
 .modal-err {

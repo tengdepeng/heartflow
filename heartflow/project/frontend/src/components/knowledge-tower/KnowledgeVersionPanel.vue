@@ -282,7 +282,7 @@ function fmtDate(iso: string): string {
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-semibold);
   letter-spacing: 1px;
-  color: var(--text-high, rgba(232, 224, 216, 0.88));
+  color: var(--text-high, rgba(var(--text-primary-rgb), 0.88));
 }
 
 .kvp-sub {
@@ -310,7 +310,7 @@ function fmtDate(iso: string): string {
 .kvp-stat b {
   font-size: var(--hf-f-lg);
   font-weight: var(--hf-fw-semibold);
-  color: var(--text-high, rgba(232, 224, 216, 0.88));
+  color: var(--text-high, rgba(var(--text-primary-rgb), 0.88));
 }
 
 .kvp-stat span {
@@ -392,7 +392,7 @@ function fmtDate(iso: string): string {
 }
 
 .kvp-chip:hover {
-  color: var(--text-high, rgba(232, 224, 216, 0.88));
+  color: var(--text-high, rgba(var(--text-primary-rgb), 0.88));
   border-color: rgba(255, 255, 255, 0.25);
 }
 
@@ -421,7 +421,7 @@ function fmtDate(iso: string): string {
 .kvp-node-title {
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-medium);
-  color: var(--text-high, rgba(232, 224, 216, 0.88));
+  color: var(--text-high, rgba(var(--text-primary-rgb), 0.88));
 }
 
 .kvp-btn {

@@ -240,7 +240,7 @@ function recallNow() {
 .hb-item {
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-md);
-  background: rgba(232, 224, 216, 0.05);
+  background: rgba(var(--text-primary-rgb), 0.05);
   border: 1px solid transparent;
 }
 .hb-item:hover {

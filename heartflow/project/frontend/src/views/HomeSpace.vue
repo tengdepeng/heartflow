@@ -562,7 +562,7 @@ onUnmounted(() => disable3D())
   border-radius: var(--hf-r-pill);
   border: 1px solid rgba(var(--accent-rgb), 0.15);
   background: rgba(var(--accent-rgb), 0.04);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
@@ -590,7 +590,7 @@ onUnmounted(() => disable3D())
 
 .preset-scent-tag {
   font-size: var(--hf-f-xs);
-  color: var(--text-muted, rgba(232, 224, 216, 0.44));
+  color: var(--text-muted, rgba(var(--text-primary-rgb), 0.44));
   letter-spacing: 1px;
 }
 
@@ -728,7 +728,7 @@ onUnmounted(() => disable3D())
 
 .home-subtitle {
   font-size: var(--hf-f-sm);
-  color: var(--text-muted, rgba(232, 224, 216, 0.44));
+  color: var(--text-muted, rgba(var(--text-primary-rgb), 0.44));
   margin: var(--hf-s-sm) 0 0;
   letter-spacing: 1px;
 }
@@ -737,7 +737,7 @@ onUnmounted(() => disable3D())
 .section-label {
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-medium);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   margin: 0 0 var(--hf-s-lg);
   letter-spacing: 0.5px;
 }
@@ -791,7 +791,7 @@ onUnmounted(() => disable3D())
   border-radius: var(--hf-r-pill);
   border: 1px solid transparent;
   background: transparent;
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
@@ -894,8 +894,8 @@ onUnmounted(() => disable3D())
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-pill);
   border: 1px solid rgba(180, 160, 130, 0.3);
-  background: rgba(13, 11, 9, 0.85);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  background: rgba(var(--bg-primary-rgb), 0.85);
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   font-size: var(--hf-f-xs);
   letter-spacing: 1px;
   cursor: pointer;
@@ -968,23 +968,23 @@ onUnmounted(() => disable3D())
 
 .status-label {
   font-size: var(--hf-f-xs);
-  color: var(--text-muted, rgba(232, 224, 216, 0.44));
+  color: var(--text-muted, rgba(var(--text-primary-rgb), 0.44));
   transition: color var(--hf-motion-xl) var(--hf-ease-base);
 }
 
 .status-card:hover .status-label {
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 
 .status-sub {
   font-size: var(--hf-f-xs);
   line-height: 1.4;
-  color: var(--text-muted, rgba(232, 224, 216, 0.44));
+  color: var(--text-muted, rgba(var(--text-primary-rgb), 0.44));
   transition: color var(--hf-motion-xl) var(--hf-ease-base);
 }
 
 .status-card:hover .status-sub {
-  color: var(--text-muted, rgba(232, 224, 216, 0.44));
+  color: var(--text-muted, rgba(var(--text-primary-rgb), 0.44));
 }
 
 /* ---- 访客模式 ---- */
@@ -1000,7 +1000,7 @@ onUnmounted(() => disable3D())
   border-radius: var(--hf-r-pill);
   border: 1px solid rgba(var(--accent-rgb), 0.15);
   background: rgba(var(--accent-rgb), 0.06);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
@@ -1046,7 +1046,7 @@ onUnmounted(() => disable3D())
 .guest-hint {
   font-size: var(--hf-f-xs);
   line-height: 1.6;
-  color: var(--text-muted, rgba(232, 224, 216, 0.44));
+  color: var(--text-muted, rgba(var(--text-primary-rgb), 0.44));
   margin: 0;
 }
 
@@ -1109,7 +1109,7 @@ onUnmounted(() => disable3D())
 .mantra-text {
   font-size: var(--hf-f-xs);
   line-height: 1.5;
-  color: var(--text-muted, rgba(232, 224, 216, 0.44));
+  color: var(--text-muted, rgba(var(--text-primary-rgb), 0.44));
   font-style: italic;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1119,7 +1119,7 @@ onUnmounted(() => disable3D())
 
 .mantra-source {
   font-size: var(--hf-f-xs);
-  color: var(--text-muted, rgba(232, 224, 216, 0.44));
+  color: var(--text-muted, rgba(var(--text-primary-rgb), 0.44));
   font-style: normal;
   opacity: 0.5;
   flex-shrink: 0;

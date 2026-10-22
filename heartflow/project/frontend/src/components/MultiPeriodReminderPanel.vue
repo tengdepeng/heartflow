@@ -234,7 +234,7 @@ onUnmounted(() => {
   inset: 0 auto 0 0;
   height: 100%;
   border-radius: var(--hf-r-pill);
-  background: linear-gradient(90deg, rgba(212, 165, 116, 0.35), rgba(212, 165, 116, 0.7));
+  background: linear-gradient(90deg, rgba(var(--accent-rgb), 0.35), rgba(var(--accent-rgb), 0.7));
   transition: width var(--hf-motion-3xl) var(--hf-ease-base);
 }
 .mpr-track-now {
@@ -297,8 +297,8 @@ onUnmounted(() => {
   border: 1px solid var(--hf-overlay-white-4);
 }
 .mpr-item--next {
-  border-color: rgba(212, 165, 116, 0.4);
-  background: rgba(212, 165, 116, 0.08);
+  border-color: rgba(var(--accent-rgb), 0.4);
+  background: rgba(var(--accent-rgb), 0.08);
 }
 .mpr-item--off {
   opacity: 0.55;
@@ -332,7 +332,7 @@ onUnmounted(() => {
   color: rgba(var(--text-primary-rgb, 232, 224, 216), 0.6);
 }
 .mpr-badge--next {
-  background: rgba(212, 165, 116, 0.22);
+  background: rgba(var(--accent-rgb), 0.22);
   color: var(--accent, #d4a574);
 }
 .mpr-badge--passed {
@@ -365,9 +365,9 @@ onUnmounted(() => {
   transition: all var(--hf-motion-md);
 }
 .mpr-toggle.is-on {
-  border-color: rgba(212, 165, 116, 0.5);
+  border-color: rgba(var(--accent-rgb), 0.5);
   color: var(--accent, #d4a574);
-  background: rgba(212, 165, 116, 0.12);
+  background: rgba(var(--accent-rgb), 0.12);
 }
 .mpr-del {
   flex: 0 0 auto;
@@ -436,22 +436,22 @@ onUnmounted(() => {
 }
 .mpr-icon-btn.is-on {
   opacity: 1;
-  border-color: rgba(212, 165, 116, 0.5);
-  background: rgba(212, 165, 116, 0.12);
+  border-color: rgba(var(--accent-rgb), 0.5);
+  background: rgba(var(--accent-rgb), 0.12);
 }
 .mpr-add-btn {
   padding: var(--hf-s-xs) var(--hf-s-md);
   font-size: var(--hf-f-xs);
   font-weight: var(--hf-fw-semibold);
   border-radius: var(--hf-r-sm);
-  border: 1px solid rgba(212, 165, 116, 0.5);
-  background: rgba(212, 165, 116, 0.14);
+  border: 1px solid rgba(var(--accent-rgb), 0.5);
+  background: rgba(var(--accent-rgb), 0.14);
   color: var(--accent, #d4a574);
   cursor: pointer;
   transition: all var(--hf-motion-md);
 }
 .mpr-add-btn:hover {
-  background: rgba(212, 165, 116, 0.24);
+  background: rgba(var(--accent-rgb), 0.24);
 }
 .mpr-reset {
   padding: var(--hf-s-xs) var(--hf-s-sm);

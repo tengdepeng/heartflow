@@ -258,7 +258,7 @@ function relationLabel(r: SemanticRelation): string {
 }
 .wnp-sub {
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 .wnp-stats {
   display: grid;
@@ -282,7 +282,7 @@ function relationLabel(r: SemanticRelation): string {
 }
 .wnp-stat-label {
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 .wnp-block {
   display: flex;
@@ -316,14 +316,14 @@ function relationLabel(r: SemanticRelation): string {
   outline: none;
 }
 .wnp-input::placeholder {
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 .wnp-btn {
   padding: var(--hf-s-xs) var(--hf-s-md);
   border: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
   border-radius: var(--hf-r-md);
   background: transparent;
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   font-size: var(--hf-f-xs);
   cursor: pointer;
   transition: all var(--hf-motion-md);
@@ -360,7 +360,7 @@ function relationLabel(r: SemanticRelation): string {
 }
 .wnp-etymology-meta {
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 .wnp-tags {
   display: flex;
@@ -371,7 +371,7 @@ function relationLabel(r: SemanticRelation): string {
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-md);
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   background: rgba(138, 154, 122, 0.12);
   border: 1px solid rgba(138, 154, 122, 0.25);
 }
@@ -382,7 +382,7 @@ function relationLabel(r: SemanticRelation): string {
 }
 .wnp-relatives-label {
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 .wnp-chips {
   display: flex;
@@ -424,7 +424,7 @@ function relationLabel(r: SemanticRelation): string {
 .wnp-search-origin,
 .wnp-suggestion-origin {
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 .wnp-suggest-rel {
   padding: var(--hf-s-xxs) var(--hf-s-sm);
@@ -435,7 +435,7 @@ function relationLabel(r: SemanticRelation): string {
 }
 .wnp-suggest-reason {
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 .wnp-network {
   display: flex;
@@ -462,7 +462,7 @@ function relationLabel(r: SemanticRelation): string {
 }
 .wnp-edge {
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 .wnp-saved {
   display: flex;
@@ -481,10 +481,10 @@ function relationLabel(r: SemanticRelation): string {
 .wnp-saved-meta {
   margin-left: auto;
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 .wnp-empty {
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 </style>

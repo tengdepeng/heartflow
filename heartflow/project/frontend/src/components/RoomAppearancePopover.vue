@@ -341,7 +341,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
 .rap-head__sub {
   margin: 0;
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   letter-spacing: 0.3px;
 }
 .rap-close {
@@ -353,7 +353,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
   border: 1px solid var(--hf-overlay-white-6);
   border-radius: var(--hf-r-sm);
   background: var(--hf-overlay-white-2);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   font-size: var(--hf-f-sm);
   cursor: pointer;
   transition: all var(--hf-motion-md) var(--hf-ease-base);
@@ -448,7 +448,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
 }
 .rap-field__hint {
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   letter-spacing: 0.2px;
 }
 
@@ -468,7 +468,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
   border: none;
   border-radius: var(--hf-r-sm);
   background: transparent;
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   font-size: var(--hf-f-xs);
   letter-spacing: 0.3px;
   cursor: pointer;
@@ -606,7 +606,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
   border-radius: var(--hf-r-sm);
   border: 1px solid var(--hf-overlay-white-7);
   background: var(--hf-overlay-white-2);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   font-size: var(--hf-f-xs);
   cursor: pointer;
   transition: all var(--hf-motion-md) var(--hf-ease-base);
@@ -617,7 +617,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
 }
 .rap-foot__note {
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   letter-spacing: 0.2px;
 }
 

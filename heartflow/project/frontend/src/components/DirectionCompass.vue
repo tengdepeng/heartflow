@@ -292,19 +292,19 @@ function diamondPoints(p: { x: number; y: number }): string {
   max-width: 260px;
   height: auto;
 }
-.dc-ring { fill: none; stroke: rgba(232, 224, 216, 0.22); stroke-width: 1.5; }
-.dc-ring-inner { fill: none; stroke: rgba(232, 224, 216, 0.1); stroke-width: 1; }
-.dc-tick { stroke: rgba(232, 224, 216, 0.2); stroke-width: 1; }
-.dc-tick.is-major { stroke: rgba(232, 224, 216, 0.38); stroke-width: 1.5; }
+.dc-ring { fill: none; stroke: rgba(var(--text-primary-rgb), 0.22); stroke-width: 1.5; }
+.dc-ring-inner { fill: none; stroke: rgba(var(--text-primary-rgb), 0.1); stroke-width: 1; }
+.dc-tick { stroke: rgba(var(--text-primary-rgb), 0.2); stroke-width: 1; }
+.dc-tick.is-major { stroke: rgba(var(--text-primary-rgb), 0.38); stroke-width: 1.5; }
 .dc-bagua {
-  fill: rgba(232, 224, 216, 0.9);
+  fill: rgba(var(--text-primary-rgb), 0.9);
   font-size: calc(var(--hf-f-base) + 1px);
   font-weight: var(--hf-fw-semibold);
   text-anchor: middle;
   font-family: inherit;
 }
 .dc-bagua-sub {
-  fill: rgba(232, 224, 216, 0.42);
+  fill: rgba(var(--text-primary-rgb), 0.42);
   font-size: 9px;
   text-anchor: middle;
   font-family: inherit;
@@ -319,9 +319,9 @@ function diamondPoints(p: { x: number; y: number }): string {
 .dc-sha-label { fill: #d9736b; font-size: 11px; font-weight: var(--hf-fw-bold); text-anchor: middle; font-family: inherit; }
 .dc-chong { fill: none; stroke: #d9736b; stroke-width: 2; }
 .dc-chong-label { fill: #d9736b; font-size: 10px; text-anchor: middle; font-family: inherit; }
-.dc-hub { fill: var(--hf-overlay-white-4); stroke: rgba(212, 165, 116, 0.5); stroke-width: 1; }
+.dc-hub { fill: var(--hf-overlay-white-4); stroke: rgba(var(--accent-rgb), 0.5); stroke-width: 1; }
 .dc-hub-gz { fill: var(--text-primary); font-size: var(--hf-f-sm); font-weight: var(--hf-fw-bold); text-anchor: middle; font-family: inherit; }
-.dc-hub-sub { fill: rgba(232, 224, 216, 0.45); font-size: var(--hf-f-micro); text-anchor: middle; font-family: inherit; }
+.dc-hub-sub { fill: rgba(var(--text-primary-rgb), 0.45); font-size: var(--hf-f-micro); text-anchor: middle; font-family: inherit; }
 
 .dc-legend {
   list-style: none;
@@ -331,15 +331,15 @@ function diamondPoints(p: { x: number; y: number }): string {
   flex-direction: column;
   gap: var(--hf-s-xs);
   font-size: var(--hf-f-xs);
-  color: var(--text-medium, rgba(232, 224, 216, 0.6));
+  color: var(--text-medium, rgba(var(--text-primary-rgb), 0.6));
   width: 100%;
   max-width: 260px;
 }
 .dc-legend li { display: flex; align-items: center; gap: calc(var(--hf-s-xs) + 2px); }
-.dc-legend-year { color: rgba(232, 224, 216, 0.45); }
+.dc-legend-year { color: rgba(var(--text-primary-rgb), 0.45); }
 .dc-dot { width: 9px; height: 9px; border-radius: 50%; flex: none; }
 .dc-ring-sm { width: 9px; height: 9px; border-radius: 50%; border: 2px solid #d9736b; flex: none; box-sizing: border-box; }
 .dc-line { width: 14px; height: 0; flex: none; }
 .dc-line-sha { border-top: 2px dashed #d9736b; }
-.dc-alt { color: rgba(232, 224, 216, 0.42); margin-left: var(--hf-s-xs); font-size: 10px; }
+.dc-alt { color: rgba(var(--text-primary-rgb), 0.42); margin-left: var(--hf-s-xs); font-size: 10px; }
 </style>

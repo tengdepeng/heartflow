@@ -125,9 +125,9 @@ onUnmounted(() => {
   height: clamp(420px, 62vh, 760px);
   border-radius: var(--hf-r-lg);
   overflow: hidden;
-  border: 1px solid rgba(212, 165, 116, 0.16);
+  border: 1px solid rgba(var(--accent-rgb), 0.16);
   background:
-    radial-gradient(circle at 50% 42%, rgba(212, 165, 116, 0.07), transparent 62%),
+    radial-gradient(circle at 50% 42%, rgba(var(--accent-rgb), 0.07), transparent 62%),
     rgba(10, 8, 6, 0.35);
 }
 
@@ -167,7 +167,7 @@ onUnmounted(() => {
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-md);
   background: rgba(10, 8, 6, 0.55);
-  border: 1px solid rgba(212, 165, 116, 0.22);
+  border: 1px solid rgba(var(--accent-rgb), 0.22);
   pointer-events: none;
 }
 .space-tip-name {
@@ -218,8 +218,8 @@ onUnmounted(() => {
   transition: border-color var(--hf-motion-md) var(--hf-ease-base), background var(--hf-motion-md) var(--hf-ease-base);
 }
 .fb-item:hover {
-  border-color: rgba(212, 165, 116, 0.35);
-  background: rgba(212, 165, 116, 0.07);
+  border-color: rgba(var(--accent-rgb), 0.35);
+  background: rgba(var(--accent-rgb), 0.07);
 }
 .fb-icon {
   font-size: var(--hf-f-2xl);

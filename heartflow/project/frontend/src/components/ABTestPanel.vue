@@ -373,7 +373,7 @@ function formatTime(ts: string): string {
 }
 .abp-sub {
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 .abp-tabs {
   display: flex;
@@ -385,7 +385,7 @@ function formatTime(ts: string): string {
   border: 1px solid var(--border-color, rgba(255, 255, 255, 0.08));
   border-radius: var(--hf-r-sm);
   background: transparent;
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   font-size: var(--hf-f-xs);
   cursor: pointer;
 }
@@ -417,7 +417,7 @@ function formatTime(ts: string): string {
 }
 .abp-stat-label {
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 .abp-create,
 .abp-select-row {
@@ -502,7 +502,7 @@ function formatTime(ts: string): string {
 }
 .abp-exp-desc {
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   line-height: 1.5;
   margin: var(--hf-s-sm) 0;
 }
@@ -512,7 +512,7 @@ function formatTime(ts: string): string {
   gap: var(--hf-s-md);
   flex-wrap: wrap;
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 .abp-sample-need {
   display: flex;
@@ -521,7 +521,7 @@ function formatTime(ts: string): string {
   flex-wrap: wrap;
   margin-top: var(--hf-s-xs);
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 .abp-sample-need-state {
   padding: var(--hf-s-xxs) var(--hf-s-sm);
@@ -538,7 +538,7 @@ function formatTime(ts: string): string {
 }
 .abp-sample-need-stat {
   flex-basis: 100%;
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 .abp-exp-result {
   margin-top: var(--hf-s-sm);
@@ -563,7 +563,7 @@ function formatTime(ts: string): string {
   border: 1px solid var(--border-color, rgba(255, 255, 255, 0.12));
   border-radius: var(--hf-r-sm);
   background: transparent;
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   font-size: var(--hf-f-xs);
   cursor: pointer;
 
@@ -611,7 +611,7 @@ function formatTime(ts: string): string {
   gap: var(--hf-s-md);
   flex-wrap: wrap;
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   margin-top: var(--hf-s-xs);
 }
 .abp-result-box {
@@ -629,13 +629,13 @@ function formatTime(ts: string): string {
 }
 .abp-report-rec {
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   line-height: 1.5;
   margin-top: var(--hf-s-xs);
 }
 .abp-empty {
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   padding: var(--hf-s-lg) 0;
   text-align: center;
 }

@@ -179,14 +179,14 @@ function pct(v: number): string {
   background: color-mix(in srgb, var(--warning) 12%, transparent);
 }
 .wmap-badge-neutral {
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   border-color: var(--border-light, #3a332a);
   background: transparent;
 }
 .wmap-empty {
   font-size: var(--hf-f-base);
   line-height: 1.7;
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 .wmap-block {
   margin-top: var(--hf-s-lg);
@@ -196,7 +196,7 @@ function pct(v: number): string {
 .wmap-block-title {
   font-size: var(--hf-f-sm);
   font-weight: var(--hf-fw-semibold);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   margin-bottom: var(--hf-s-sm);
   letter-spacing: 0.06em;
 }
@@ -226,7 +226,7 @@ function pct(v: number): string {
 }
 .wmap-cell-label {
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   text-align: center;
 }
 .wmap-rows {
@@ -263,7 +263,7 @@ function pct(v: number): string {
 }
 .wmap-row-num {
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   text-align: right;
 }
 .wmap-tags {
@@ -299,7 +299,7 @@ function pct(v: number): string {
 }
 .wmap-health-label {
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 .wmap-health-bars {
   flex: 1;
@@ -315,7 +315,7 @@ function pct(v: number): string {
 }
 .wmap-hbar-label {
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 .wmap-hbar-track {
   height: 6px;
@@ -338,7 +338,7 @@ function pct(v: number): string {
 }
 .wmap-hbar-num {
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(232, 224, 216, 0.55));
+  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   text-align: right;
 }
 .wmap-insights {
