@@ -243,7 +243,7 @@ function sameLocalDay(a: Date, b: Date): boolean {
 .sx-branch {
   grid-area: branch;
   font-size: var(--hf-f-sm);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--sx-gold);
   white-space: nowrap;
 }

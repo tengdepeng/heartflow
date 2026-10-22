@@ -296,11 +296,13 @@
   --amber-900: #523010;
 
   /* 过渡（legacy 别名，勿在新代码使用）——
-     历史上三处定义互相覆盖（此处 0.25s cubic-bezier / style.ts 内联 0.2s ease /
-     Bag·Rest 局部 0.25s ease），消费者实际取值取决于 cascade，属多源不一致。
+     历史上三处定义互相覆盖（此处 0.25s soft 档 / style.ts 内联 0.2s base 档 /
+     Bag·Rest 局部 0.25s base 档），消费者实际取值取决于 cascade，属多源不一致。
      动效治理后消费端已全量迁至 --hf-motion-* 刻度（基名 --hf-duration-* 可经面板调整），
-     此别名与 style.ts deriveVars / Bag·Rest 局部定义一并留档，不再有消费者。 */
-  --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+     此别名与 style.ts deriveVars / Bag·Rest 局部定义一并留档，不再有消费者。
+     第八波已把三处缓动全部令牌化（值守恒：各源保留自身原曲线与时长，仅改引用写法）；
+     残余不一致只在「时长口径」（0.25s vs 0.2s），统一时长属设计决策，待定。 */
+  --transition: 0.25s var(--hf-ease-soft);
 
   /* 动效缓动刻度（--hf-ease-*，静态 CSS 层，不进 schema/面板：缓动为固定设计决策）——
      keyword 与 cubic-bezier 精确守恒：替换后计算值与浏览器关键字规范值逐字一致。

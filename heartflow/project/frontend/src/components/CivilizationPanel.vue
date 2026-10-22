@@ -351,7 +351,7 @@ pickToday()
 .cv-list { list-style: none; margin: 0; padding: 0; max-height: 340px; overflow-y: auto; }
 .cv-xg { padding: var(--hf-s-xs) 0; border-bottom: 1px solid var(--cv-line); }
 .cv-xg-head { display: flex; gap: var(--hf-s-sm); align-items: baseline; flex-wrap: wrap; }
-.cv-xg-name { font-size: var(--hf-f-sm); font-weight: 600; }
+.cv-xg-name { font-size: var(--hf-f-sm); font-weight: var(--hf-fw-semibold); }
 .cv-xg-mansion { font-size: var(--hf-f-xs); color: var(--cv-gold); }
 .cv-xg-coord { font-size: var(--hf-f-micro); color: rgba(232, 224, 216, 0.35); }
 .cv-xg-desc { margin: var(--hf-s-xxs) 0 0; font-size: var(--hf-f-xs); line-height: 1.7; color: var(--cv-dim); }
@@ -364,7 +364,7 @@ pickToday()
 
 /* 择吉：宜/忌双列表的分段 */
 .cv-sub { margin-top: var(--hf-s-md); }
-.cv-sub-h { margin: 0 0 var(--hf-s-xs); font-size: var(--hf-f-xs); font-weight: 600; color: var(--cv-gold); }
+.cv-sub-h { margin: 0 0 var(--hf-s-xs); font-size: var(--hf-f-xs); font-weight: var(--hf-fw-semibold); color: var(--cv-gold); }
 .cv-zeri-note { margin: 0 0 var(--hf-s-sm); font-size: var(--hf-f-xs); line-height: 1.7; color: var(--cv-dim); }
 .cv-inauspicious { display: flex; gap: var(--hf-s-sm); padding: var(--hf-s-xs) 0; border-bottom: 1px solid var(--cv-line); align-items: baseline; }
 .cv-inauspicious .cv-lucky-date { color: rgba(232, 224, 216, 0.55); }
@@ -372,7 +372,7 @@ pickToday()
 .cv-dyn { margin: 0; padding-left: var(--hf-s-lg); max-height: 340px; overflow-y: auto; }
 .cv-dyn-item { margin-bottom: var(--hf-s-md); }
 .cv-dyn-head { display: flex; gap: var(--hf-s-sm); align-items: baseline; }
-.cv-dyn-name { font-size: var(--hf-f-sm); font-weight: 600; }
+.cv-dyn-name { font-size: var(--hf-f-sm); font-weight: var(--hf-fw-semibold); }
 .cv-dyn-period { font-size: var(--hf-f-xs); color: var(--cv-dim); }
 .cv-dyn-events { list-style: none; margin: var(--hf-s-xs) 0 0; padding: 0; }
 .cv-dyn-ev { font-size: var(--hf-f-xs); line-height: 1.7; color: var(--cv-dim); }

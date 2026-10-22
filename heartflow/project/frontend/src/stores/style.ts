@@ -94,7 +94,7 @@ function deriveVars(colors: StylePack['theme']['colors']): Record<string, string
     // 此处若内联 --radius-* 会以「内联 > :root 规则」的优先级架空令牌层，
     // 导致用户在设计管理面板改圆角刻度对风格包场景失效（且旧值 14px 不在统一刻度内）。
     '--shadow': `0 4px 20px rgba(0,0,0,0.3)`,
-    '--transition': '0.2s ease',
+    '--transition': '0.2s var(--hf-ease-base)', // = ease 关键字（第八波令牌化，值守恒）
   }
 }
 
@@ -201,7 +201,8 @@ export const useStyleStore = defineStore('style', () => {
     }
 
     if (typeof cfg.transition === 'string' && cfg.transition) {
-      const t = cfg.transition === 'none' ? '0s' : cfg.transition === 'slide' ? '0.3s ease' : '0.2s ease'
+      // 第八波令牌化：ease ≡ --hf-ease-base（值守恒），时长口径保持不变
+      const t = cfg.transition === 'none' ? '0s' : cfg.transition === 'slide' ? '0.3s var(--hf-ease-base)' : '0.2s var(--hf-ease-base)'
       root.style.setProperty('--transition', t)
     }
 

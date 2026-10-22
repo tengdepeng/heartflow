@@ -298,8 +298,8 @@ function diamondPoints(p: { x: number; y: number }): string {
 .dc-tick.is-major { stroke: rgba(232, 224, 216, 0.38); stroke-width: 1.5; }
 .dc-bagua {
   fill: rgba(232, 224, 216, 0.9);
-  font-size: 15px;
-  font-weight: 600;
+  font-size: calc(var(--hf-f-base) + 1px);
+  font-weight: var(--hf-fw-semibold);
   text-anchor: middle;
   font-family: inherit;
 }
@@ -310,18 +310,18 @@ function diamondPoints(p: { x: number; y: number }): string {
   font-family: inherit;
 }
 .dc-arrow-label {
-  font-size: 12px;
-  font-weight: 700;
+  font-size: var(--hf-f-xs);
+  font-weight: var(--hf-fw-bold);
   text-anchor: middle;
   font-family: inherit;
 }
 .dc-sha { stroke: #d9736b; stroke-width: 2; stroke-dasharray: 4 4; }
-.dc-sha-label { fill: #d9736b; font-size: 11px; font-weight: 700; text-anchor: middle; font-family: inherit; }
+.dc-sha-label { fill: #d9736b; font-size: 11px; font-weight: var(--hf-fw-bold); text-anchor: middle; font-family: inherit; }
 .dc-chong { fill: none; stroke: #d9736b; stroke-width: 2; }
 .dc-chong-label { fill: #d9736b; font-size: 10px; text-anchor: middle; font-family: inherit; }
 .dc-hub { fill: rgba(255, 255, 255, 0.06); stroke: rgba(212, 165, 116, 0.5); stroke-width: 1; }
-.dc-hub-gz { fill: #e8e0d8; font-size: 13px; font-weight: 700; text-anchor: middle; font-family: inherit; }
-.dc-hub-sub { fill: rgba(232, 224, 216, 0.45); font-size: 8px; text-anchor: middle; font-family: inherit; }
+.dc-hub-gz { fill: #e8e0d8; font-size: var(--hf-f-sm); font-weight: var(--hf-fw-bold); text-anchor: middle; font-family: inherit; }
+.dc-hub-sub { fill: rgba(232, 224, 216, 0.45); font-size: var(--hf-f-micro); text-anchor: middle; font-family: inherit; }
 
 .dc-legend {
   list-style: none;
@@ -329,17 +329,17 @@ function diamondPoints(p: { x: number; y: number }): string {
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--hf-s-xs);
   font-size: var(--hf-f-xs);
   color: var(--text-medium, rgba(232, 224, 216, 0.6));
   width: 100%;
   max-width: 260px;
 }
-.dc-legend li { display: flex; align-items: center; gap: 6px; }
+.dc-legend li { display: flex; align-items: center; gap: calc(var(--hf-s-xs) + 2px); }
 .dc-legend-year { color: rgba(232, 224, 216, 0.45); }
 .dc-dot { width: 9px; height: 9px; border-radius: 50%; flex: none; }
 .dc-ring-sm { width: 9px; height: 9px; border-radius: 50%; border: 2px solid #d9736b; flex: none; box-sizing: border-box; }
 .dc-line { width: 14px; height: 0; flex: none; }
 .dc-line-sha { border-top: 2px dashed #d9736b; }
-.dc-alt { color: rgba(232, 224, 216, 0.42); margin-left: 4px; font-size: 10px; }
+.dc-alt { color: rgba(232, 224, 216, 0.42); margin-left: var(--hf-s-xs); font-size: 10px; }
 </style>
