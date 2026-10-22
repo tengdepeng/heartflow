@@ -65,7 +65,8 @@ describe('跨端接续 · 纯函数数据交接', () => {
     const parsed = JSON.parse(json)
     expect(parsed.constitutionStatus).toBeTruthy()
     expect(parsed.constitutionStatus.schema).toBe('heartflow.constitution.status/v1')
-    expect(parsed.constitutionStatus.items.length).toBe(45)
+    // 46 = 宪法效果消费账本 EFFECT_CONSUMER_MAP 全量条目（45 → 46：新增 almanac:neutral 黄历中性呈现）
+    expect(parsed.constitutionStatus.items.length).toBe(46)
   })
 
   it('applyContinuityPayload 把源端数据真实回写到本地存储', () => {

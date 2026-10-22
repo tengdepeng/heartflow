@@ -465,6 +465,7 @@ export function getTargetLabel(target: EffectTarget): string {
     'behavior:reminder': '行为提醒',
     'emotion:visualization': '情绪可视化',
     'emotion:neutral': '情绪中性',
+    'almanac:neutral': '黄历中性呈现',
     'relation:auto-analyze': '关系分析',
     'relation:unbounded': '关系留白',
     'note:auto-categorize': '笔记自动分类',

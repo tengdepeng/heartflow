@@ -32,6 +32,7 @@ export type EffectTarget =
   | 'behavior:reminder'         // 行为提醒
   | 'emotion:visualization'     // 情绪可视化
   | 'emotion:neutral'           // 情绪中性呈现
+  | 'almanac:neutral'           // 黄历中性呈现（只呈现不评判）
   | 'relation:auto-analyze'     // 关系自动分析
   | 'relation:unbounded'        // 关系留白
   | 'note:auto-categorize'      // 笔记自动分类
@@ -723,6 +724,18 @@ export const DEFAULT_EFFECT_MAP: ConstitutionEffect[] = [
     description: '遗忘四态可用：老化 / 封存 / 释放 / 冬眠',
     scope: '数据可自然老化变淡、手动封存、永久释放、整体冬眠；六种退出方式均被尊重',
   },
+
+  // === 第56条 黄历中性呈现（弹性条款第3条「心流第一」/ 第4条「数据驱动自我探索」的开关落地）===
+  // 该规则默认 enabled:false（见 stores/constitution.ts），故 almanac:neutral 默认不活跃 ——
+  // 默认关闭 → isTargetActive 为假 → 黄历沿用现有淡点渲染，零行为变化；用户在宪法面板
+  // 开启本条后才施加「只呈现不评判」约束（隐去黄道吉日淡点）。
+  {
+    ruleId: 'elastic-almanac-neutral',
+    target: 'almanac:neutral',
+    type: 'enable',
+    description: '黄历中性呈现：只呈现不评判，不写吉/凶字样，启用后隐去黄道吉日淡点',
+    scope: 'components/AlmanacCalendar.vue 黄道吉日淡点显隐；默认关闭保持现有呈现',
+  },
 ]
 
 // ---- 效果查询 ----
@@ -823,6 +836,12 @@ export const CONSUMED_TARGETS: ReadonlySet<EffectTarget> = new Set<EffectTarget>
   // 经 isTargetActive 运行时门控）；默认关闭→保持氛围辉光。归入真实消费集，与
   // effect-consumer-map 的 composable 分类保持一致（反漂移同源）。
   'emotion:neutral',
+  // almanac:neutral：黄历中性呈现·只呈现不评判（第3条「心流第一」/ 第4条「数据驱动自我探索」
+  // 弹性条款，非内核）。components/AlmanacCalendar.vue 经 useEffect('almanac:neutral')
+  // 运行时门控黄道吉日淡点：默认关闭→保持现有淡点呈现，零行为变化；用户在宪法面板
+  // 启用该弹性条款后→隐去淡点，只呈现不评判。归入真实消费集，与 effect-consumer-map
+  // 的 composable 分类保持一致（反漂移同源）。
+  'almanac:neutral',
 ])
 
 /** 规则是否对运行时产生可见效果（其效果目标中至少有一个已被消费） */

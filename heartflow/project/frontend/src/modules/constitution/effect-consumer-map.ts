@@ -1,6 +1,6 @@
 // ============================================================
 // 心流工坊 · 宪法效果消费映射（A2.1 · 单一事实源）
-// 枚举全部 45 个 EffectTarget，逐条标注「是否被运行时真实消费」及消费位置。
+// 枚举全部 46 个 EffectTarget（含 almanac:neutral 黄历中性呈现），逐条标注「是否被运行时真实消费」及消费位置。
 // 与 engine/constitution-effects.ts 的 CONSUMED_TARGETS 保持一致的「真实消费」语义，
 // 本表为可审计、可 grep 的权威清单：宪法编辑器据此给每条条款标
 // 「生效中 / 声明式·不影响运行时」，避免用户误以为所有开关都会改变产品。
@@ -101,6 +101,7 @@ export const EFFECT_CONSUMER_MAP: EffectConsumer[] = [
   { target: 'behavior:reminder', label: getTargetLabel('behavior:reminder'), form: 'behavior', consumed: true, mechanism: 'module-gate', consumer: 'modules/anchor/celebration.ts (checkReminders 门控默认诱导型提醒 time/idle/streak)', note: 'A2 批② 已接线：isTargetActive 活跃时抑制 App 默认诱导型提醒（固定频率/因间隔/鼓励），用户自建规则不受影响，不造宪法陷阱' },
   { target: 'emotion:visualization', label: getTargetLabel('emotion:visualization'), form: 'data', consumed: true, mechanism: 'composable', consumer: 'views/EmotionGarden.vue (trend/calendar sections v-if 门控 isTargetActive)', note: 'A2.3 批3 已接线（情绪可视化显隐受宪法条款门控，默认启用零行为变化）' },
   { target: 'emotion:neutral', label: getTargetLabel('emotion:neutral'), form: 'data', consumed: true, mechanism: 'composable', consumer: "views/EmotionGarden.vue (ambient mood tint gated by isTargetActive('emotion:neutral')；启用后去除冷暖/明暗倾向性辉光，落实第4条只呈现不评判)", note: '任务②落地：情绪中性呈现特性已建（views/EmotionGarden.vue 根容器 ambient 类受 isTargetActive 门控）。启用宪法条款 emotion:neutral 后，情绪花房以均匀中性辉光呈现，去除 warm/bright/dim 倾向性着色——直接服务第4条「只呈现不评判」。默认关闭→保持原有氛围辉光，零行为变化。mechanism 由 declared→composable，与引擎 CONSUMED_TARGETS 同步。' },
+  { target: 'almanac:neutral', label: getTargetLabel('almanac:neutral'), form: 'data', consumed: true, mechanism: 'composable', consumer: "components/AlmanacCalendar.vue（useEffect('almanac:neutral') 门控黄道吉日淡点显隐）", note: '黄历中性呈现·只呈现不评判：属第3条「心流第一」/ 第4条「数据驱动自我探索」弹性条款（非内核，内核仅第1条数据本地私有 + 第2条超级自定义），按弹性条款正确落地范式接开关门控而非硬编码禁止。默认关闭→保持现有淡点呈现，零行为变化；用户在宪法面板启用后→隐去黄道吉日淡点，只呈现不评判、不写吉凶字样。mechanism=composable：与 emotion:neutral（EmotionGarden ambient）同构，组件经 useEffect 订阅 isTargetActive 驱动渲染，不改模块数据、不涉及网络' },
   { target: 'relation:auto-analyze', label: getTargetLabel('relation:auto-analyze'), form: 'data', consumed: true, mechanism: 'composable', consumer: 'modules/relation/bond-bridge.ts (bondRecommendations 门控 isTargetActive；disable 型默认抑制自动分析)', note: 'A2.3 批3 已接线（自动分析推荐受宪法条款门控，默认抑制、用户关闭约束后放开）' },
   { target: 'relation:unbounded', label: getTargetLabel('relation:unbounded'), form: 'data', consumed: true, mechanism: 'declared', consumer: '（诚实声明式·无运行时门控·已封口）', note: 'A2 账本封口：关系留白无对应可门控运行时特征（关系数据未做自动分析即天然留白，relation:auto-analyze 已消费），诚实声明式·不影响运行时·不伪造宪法之实【决策已定·永久诚实声明·永不建】' },
   { target: 'note:auto-categorize', label: getTargetLabel('note:auto-categorize'), form: 'data', consumed: true, mechanism: 'declared', consumer: '（诚实声明式·无运行时门控·已封口）', note: 'A2 账本封口：笔记自动分类无对应可门控运行时逻辑（无 auto-categorize 实现），诚实声明式·不影响运行时·不伪造宪法之实' },

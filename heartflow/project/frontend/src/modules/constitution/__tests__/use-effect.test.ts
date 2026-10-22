@@ -12,6 +12,7 @@ import { storage } from '../../../engine/storage'
 import {
   initConstitutionEffect,
   refreshConstitutionEffect,
+  isTargetActive,
 } from '../../../engine/constitution-effect'
 import { useConstitutionStore } from '../../../stores/constitution'
 import { DEFAULT_EFFECT_MAP } from '../../../engine/constitution-effects'
@@ -121,5 +122,62 @@ describe('useEffect 响应式刷新（A2.2 核心契约）', () => {
     expect(eff.multiplier.value).toBe(1)
     expect(eff.value.value).toBeNull()
     wrapper.unmount()
+  })
+})
+
+// ============================================================
+// almanac:neutral（黄历中性呈现·第56条弹性规则 elastic-almanac-neutral）
+//
+// 判别力：证明这个弹性宪法开关**两个方向都真的通**——
+//   ① 规则默认 enabled:false → isTargetActive('almanac:neutral') === false
+//      （默认关闭 → 黄历沿用现有淡点渲染，零行为变化）
+//   ② 用户在宪法面板把规则置为 enabled:true → isTargetActive 转为 true
+//      （约束施加：隐去黄道吉日淡点）
+//   ③ 再关回去 → 转回 false（可开可关，不是单向阀门）
+// 走真实 store（非 mock），规则经 DEFAULT_EFFECT_MAP 映射，故断言的是端到端真链路。
+// ============================================================
+describe('almanac:neutral 弹性条款双向可开关', () => {
+  const RULE_ID = 'elastic-almanac-neutral'
+
+  it('默认关闭：规则 enabled:false → isTargetActive 为 false（零行为变化）', async () => {
+    stopEffect = initConstitutionEffect()
+    refreshConstitutionEffect()
+
+    const rule = useConstitutionStore().mutableRules.find(r => r.id === RULE_ID)
+    expect(rule, `默认宪法应含规则 ${RULE_ID}`).toBeDefined()
+    expect(rule!.enabled).toBe(false)
+    expect(isTargetActive('almanac:neutral')).toBe(false)
+  })
+
+  it('开启 → 关闭 → 再开启：isTargetActive 随规则开关双向翻转', async () => {
+    stopEffect = initConstitutionEffect()
+    refreshConstitutionEffect()
+
+    const rule = useConstitutionStore().mutableRules.find(r => r.id === RULE_ID)!
+    expect(isTargetActive('almanac:neutral')).toBe(false)
+
+    // 用户在宪法面板启用该弹性条款
+    rule.enabled = true
+    await nextTick()
+    await nextTick()
+    expect(isTargetActive('almanac:neutral')).toBe(true)
+
+    // 用户再关掉它：必须能回到关闭态（用户可开可关，非单向）
+    rule.enabled = false
+    await nextTick()
+    await nextTick()
+    expect(isTargetActive('almanac:neutral')).toBe(false)
+
+    // 再次开启仍然生效（非一次性）
+    rule.enabled = true
+    await nextTick()
+    await nextTick()
+    expect(isTargetActive('almanac:neutral')).toBe(true)
+  })
+
+  it('该规则有 effects 且计入运行时真实消费（宪法面板标「生效中」而非声明式）', () => {
+    const effects = DEFAULT_EFFECT_MAP.filter(e => e.ruleId === RULE_ID)
+    expect(effects.length).toBeGreaterThanOrEqual(1)
+    expect(effects.some(e => e.target === 'almanac:neutral')).toBe(true)
   })
 })

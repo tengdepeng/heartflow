@@ -167,10 +167,12 @@ describe('groupEffectsByTarget', () => {
 describe('宪法效果覆盖完整性（无零条目死开关）', () => {
   // v21.3：蓝图定义 2 强制 + 53 弹性 = 55 条（新增第43/44/45条：感知的边界 / 幕僚的克制 / 遗忘的权利）。
   // 弹性规则 id 均以 elastic- 开头，且 DEFAULT_EFFECT_MAP 全部为 elastic-*（见上文测试）。
-  // 故覆盖全部 53 条弹性规则等价于「没有规则在 DEFAULT_EFFECT_MAP 中零条目」。
-  const EXPECTED_ELASTIC_COUNT = 53
+  // 故覆盖全部 54 条弹性规则等价于「没有规则在 DEFAULT_EFFECT_MAP 中零条目」。
+  // 54 = stores/constitution.ts 的 DEFAULT_ELASTIC_RULES.length（53 → 54：新增第56条
+  // elastic-almanac-neutral「黄历中性呈现」，默认 enabled:false，同步登记 1 条效果）。
+  const EXPECTED_ELASTIC_COUNT = 54
 
-  it('DEFAULT_EFFECT_MAP 覆盖全部 53 条弹性规则', () => {
+  it('DEFAULT_EFFECT_MAP 覆盖全部 54 条弹性规则', () => {
     const ids = [...new Set(DEFAULT_EFFECT_MAP.map(e => e.ruleId))]
     expect(ids.length).toBe(EXPECTED_ELASTIC_COUNT)
   })

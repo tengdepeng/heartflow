@@ -1,0 +1,655 @@
+<script setup lang="ts">
+import ShichenYiJiPanel from './ShichenYiJiPanel.vue'
+/**
+ * 黄历月历 · 视图层
+ *
+ * 内核宪法（仅第 1-2 条，不可关）：
+ *  ① 本地私有：数据全部来自本地静态表，无任何网络请求。
+ *  ② 超级自定义：农历 / 干支 / 黄道标记 / 宜忌四类显示各有开关，用户可自行关闭；
+ *     周起始日（日/一）也可切换。
+ *
+ * 弹性条款（可开关，默认关闭 → 零行为变化）：
+ *  ③ 心流第一 / ④ 数据驱动自我探索：不做弹窗、不做推送、不催促（切换月份就地渲染，
+ *     点击日期只更新右侧详情）；「只呈现不评判」经开关 almanac:neutral 门控，详见下方说明。
+ *
+ * 设计取向：只呈现不评判。黄道吉日以一枚淡琥珀点表示，**不写「吉/凶」字样**，
+ * 避免把民俗口径渲染成对用户的结论。
+ *
+ * ⚠️ 口径更正（弹性条款，非内核）：「只呈现不评判」出自第3条「心流第一」/ 第4条「数据驱动
+ * 自我探索」——二者均为 `type:'system'` + `severity:'statutory'` 的**弹性条款**，可开关；
+ * 内核只有第1条（数据本地私有）与第2条（超级自定义）。故本组件不再把它当硬约束写死，
+ * 而是接宪法开关 `almanac:neutral`（黄历中性呈现）：
+ *   默认关闭 → 保持现状（黄道吉日仍为一枚淡点、不写吉凶字样），**零行为变化**；
+ *   用户在宪法面板开启 → 连淡点一并隐去，取「只呈现不评判」的更中性口径。
+ * 与 emotion:neutral（情绪花房中性辉光）同一落地范式：门控 + 默认关闭 + 用户可开可关。
+ */
+import { computed, ref, watch } from 'vue'
+import { useEffect } from '../modules/constitution/use-effect'
+import {
+  buildMonthGrid,
+  detailOf,
+  shiftMonth,
+  weekHeaderMondayFirst,
+  weekHeaderSundayFirst,
+  type AlmanacDetail,
+} from '../modules/almanac/calendar'
+import { todayLunar } from '../modules/almanac/lunar'
+
+const props = withDefaults(
+  defineProps<{
+    /** 初始年月（默认今天） */
+    initialYear?: number
+    initialMonth?: number
+  }>(),
+  { initialYear: 0, initialMonth: 0 },
+)
+
+const now = new Date()
+const year = ref(props.initialYear || now.getFullYear())
+const month = ref(props.initialMonth || now.getMonth() + 1)
+
+const selected = ref<string>('')
+const weekStartsMonday = ref(true)
+
+// ---- 超级自定义：显示开关 ----
+const showLunar = ref(true)
+const showGanZhi = ref(true)
+const showAuspiciousMark = ref(true)
+const showYiJi = ref(true)
+const showMoon = ref(true)
+const showTerm = ref(true)
+/**
+ * 是否展开「值宿异说」对照。
+ * 默认收起 —— 一进详情就铺满两派方言反而干扰阅读；由用户主动展开。
+ */
+const showMansionDual = ref(false)
+
+/**
+ * 弹性宪法门控：`almanac:neutral` = 黄历中性呈现·只呈现不评判（第3条心流第一 /
+ * 第4条数据驱动自我探索，二者均非内核）。
+ * - 默认关闭（active=false）→ showAuspiciousDot 等价于旧的 showAuspiciousMark，
+ *   渲染与改造前逐像素一致（淡点保留、不写吉凶字样），零行为变化；
+ * - 用户在宪法面板开启（active=true）→ 隐去黄道吉日淡点，取更中性的「只呈现不评判」。
+ */
+const almanacNeutral = useEffect('almanac:neutral')
+const showAuspiciousDot = computed(() => showAuspiciousMark.value && !almanacNeutral.active.value)
+
+const headers = computed(() => (weekStartsMonday.value ? weekHeaderMondayFirst() : weekHeaderSundayFirst()))
+const cells = computed(() => buildMonthGrid(year.value, month.value))
+
+const selectedDate = computed(() => {
+  const key = selected.value || todayKey()
+  const [y, m, d] = key.split('-').map(Number)
+  return new Date(y, m - 1, d, 12, 0, 0)
+})
+
+const selectedDetail = computed<AlmanacDetail | null>(() => detailOf(selectedDate.value))
+
+const todayInfo = computed(() => {
+  const l = todayLunar()
+  return l ? `农历 ${l.year}年 ${l.monthName}${l.dayName}` : '农历超出 1900-2100'
+})
+
+/** 七曜在「日月火水木金土」中的序位（1 起，便于展示） */
+function luminaryIndexOf(l: string): number {
+  return ['日', '月', '火', '水', '木', '金', '土'].indexOf(l) + 1
+}
+
+/** 日支所属的三合组（用于展示口诀推演过程） */
+function koujueGroupOf(branch: string): string {
+  const map: Record<string, string> = {
+    寅: '寅午戌', 午: '寅午戌', 戌: '寅午戌',
+    巳: '巳酉丑', 酉: '巳酉丑', 丑: '巳酉丑',
+    申: '申子辰', 子: '申子辰', 辰: '申子辰',
+    亥: '亥卯未', 卯: '亥卯未', 未: '亥卯未',
+  }
+  return map[branch] ?? '—'
+}
+
+function todayKey(): string {
+  const d = new Date()
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+}
+
+function prev() {
+  const t = shiftMonth(year.value, month.value, -1)
+  year.value = t.year
+  month.value = t.month
+}
+function next() {
+  const t = shiftMonth(year.value, month.value, 1)
+  year.value = t.year
+  month.value = t.month
+}
+function backToToday() {
+  const d = new Date()
+  year.value = d.getFullYear()
+  month.value = d.getMonth() + 1
+  selected.value = ''
+}
+
+/** 上一年（保持当前月，跨年由 shiftMonth 处理） */
+function prevYear() {
+  const t = shiftMonth(year.value, month.value, -12)
+  year.value = t.year
+  month.value = t.month
+}
+/** 下一年 */
+function nextYear() {
+  const t = shiftMonth(year.value, month.value, 12)
+  year.value = t.year
+  month.value = t.month
+}
+
+/** 年份跳转可选范围（万年历常规跨度） */
+const YEAR_MIN = 1901
+const YEAR_MAX = 2100
+const yearOptions = computed<number[]>(() => {
+  const out: number[] = []
+  for (let y = YEAR_MIN; y <= YEAR_MAX; y++) out.push(y)
+  return out
+})
+
+function pick(key: string) {
+  selected.value = key
+}
+
+// 切月后，若原选中日不在新月份则回到该月一号，避免详情与网格错位
+watch([year, month], () => {
+  if (selected.value && !cells.value.some((c) => c.dateKey === selected.value && c.inMonth)) {
+    const first = cells.value.find((c) => c.inMonth)
+    if (first) selected.value = first.dateKey
+  }
+})
+</script>
+
+<template>
+  <section class="almanac-cal" data-enter data-test="almanac-cal">
+    <!-- 顶部：年月切换 + 显示开关 -->
+    <header class="ac-head">
+      <div class="ac-nav">
+        <button class="ac-nav-btn" type="button" aria-label="上一年" data-test="ac-prev-year" @click="prevYear">«</button>
+        <button class="ac-nav-btn" type="button" aria-label="上一月" @click="prev">‹</button>
+        <span class="ac-title" data-test="ac-title">{{ year }} 年 {{ month }} 月</span>
+        <button class="ac-nav-btn" type="button" aria-label="下一月" @click="next">›</button>
+        <button class="ac-nav-btn" type="button" aria-label="下一年" data-test="ac-next-year" @click="nextYear">»</button>
+        <select
+          class="ac-year-select"
+          v-model.number="year"
+          aria-label="跳转年份"
+          data-test="ac-year-select"
+        >
+          <option v-for="y in yearOptions" :key="y" :value="y">{{ y }} 年</option>
+        </select>
+        <button class="ac-today-btn" type="button" @click="backToToday">回到今天</button>
+      </div>
+      <p class="ac-today-hint">{{ todayInfo }}</p>
+    </header>
+
+    <!-- 超级自定义：显示开关（纯本地偏好，不上传） -->
+    <div class="ac-opts" role="group" aria-label="显示选项">
+      <label class="ac-opt"><input v-model="showLunar" type="checkbox" />农历</label>
+      <label class="ac-opt"><input v-model="showGanZhi" type="checkbox" />干支</label>
+      <label class="ac-opt"><input v-model="showAuspiciousMark" type="checkbox" />黄道标记</label>
+      <label class="ac-opt"><input v-model="showYiJi" type="checkbox" />宜忌</label>
+      <label class="ac-opt"><input v-model="showMoon" type="checkbox" data-test="ac-opt-moon" />月相</label>
+      <label class="ac-opt"><input v-model="showTerm" type="checkbox" data-test="ac-opt-term" />节气</label>
+      <label class="ac-opt"><input v-model="showMansionDual" type="checkbox" data-test="ac-opt-mansion-dual" />值宿异说</label>
+      <label class="ac-opt"><input v-model="weekStartsMonday" type="checkbox" />周一起始</label>
+    </div>
+
+    <div class="ac-body">
+      <!-- 月历网格 -->
+      <div class="ac-grid-wrap">
+        <div class="ac-week" role="row">
+          <span
+            v-for="(h, i) in headers"
+            :key="h + i"
+            class="ac-week-cell"
+            :class="{ 'is-rest': h === '日' || h === '六' }"
+            role="columnheader"
+          >{{ h }}</span>
+        </div>
+
+        <div class="ac-grid" role="grid">
+          <button
+            v-for="c in cells"
+            :key="c.dateKey"
+            type="button"
+            class="ac-cell"
+            :class="{
+              'is-out': !c.inMonth,
+              'is-today': c.isToday,
+              'is-selected': c.dateKey === selectedDetail?.dateKey,
+              'is-auspicious': showAuspiciousDot && c.auspicious,
+            }"
+            role="gridcell"
+            :aria-label="`${c.dateKey} 干支${c.ganzhi} ${c.track} ${c.moon.phase}${c.isTermDay ? ' ' + c.term?.name : ''}`"
+            :data-test="`ac-cell-${c.dateKey}`"
+            @click="pick(c.dateKey)"
+          >
+            <span class="ac-cell-day">{{ c.day }}</span>
+            <span v-if="showLunar" class="ac-cell-lunar">{{ c.lunarDayLabel }}</span>
+            <span v-if="showGanZhi" class="ac-cell-gz">{{ c.ganzhi }}</span>
+            <span v-if="showTerm && c.isTermDay" class="ac-cell-term" :title="`交节 · ${c.term?.rangeText}`">{{ c.term?.name }}</span>
+            <span v-if="showMoon" class="ac-cell-moon" :title="`${c.moon.phase} · 照亮 ${Math.round(c.moon.illumination * 100)}%`">{{ c.moon.icon }}</span>
+            <span v-if="showAuspiciousDot" class="ac-cell-dot" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 日详情（就地呈现，不弹窗） -->
+      <aside v-if="selectedDetail" class="ac-detail" data-test="ac-detail">
+        <p class="ac-d-summary">{{ selectedDetail.summary }}</p>
+
+        <dl class="ac-d-list">
+          <div class="ac-d-row"><dt>七曜</dt><dd>{{ selectedDetail.luminary }}</dd></div>
+          <div class="ac-d-row">
+            <dt>七曜行星</dt>
+            <dd>
+              {{ selectedDetail.luminaryPlanet }}
+              <span class="ac-d-sub">{{ selectedDetail.luminaryEn }}</span>
+            </dd>
+          </div>
+          <div class="ac-d-row"><dt>月相</dt><dd>{{ selectedDetail.moon.icon }} {{ selectedDetail.moon.phase }} · 照亮 {{ Math.round(selectedDetail.moon.illumination * 100) }}% · 月龄 {{ selectedDetail.moon.age }} 天</dd></div>
+          <div v-if="selectedDetail.term" class="ac-d-row">
+            <dt>节气</dt>
+            <dd>
+              {{ selectedDetail.term.name }}
+              <span class="ac-d-term-range">（{{ selectedDetail.term.rangeText }} 交节 · 黄经 {{ selectedDetail.term.solarLongitude }}°）</span>
+            </dd>
+          </div>
+          <div class="ac-d-row"><dt>值神</dt><dd>{{ selectedDetail.god }} · {{ selectedDetail.track }}</dd></div>
+          <div class="ac-d-row"><dt>建除</dt><dd>{{ selectedDetail.building }}</dd></div>
+          <div class="ac-d-row"><dt>纳音</dt><dd>{{ selectedDetail.nayin }}</dd></div>
+          <div class="ac-d-row"><dt>冲煞</dt><dd>{{ selectedDetail.chong }} · {{ selectedDetail.sha }}</dd></div>
+          <div class="ac-d-row"><dt>二十八宿</dt><dd>{{ selectedDetail.mansion }}</dd></div>
+
+          <!-- 值宿双体系对照：如实呈现两派说法，不掩盖分歧（宪法第 3 条） -->
+          <div v-if="showMansionDual" class="ac-d-dual" data-test="ac-mansion-dual">
+            <p class="ac-d-dual-title">值宿 · 两派口径对照</p>
+            <div class="ac-d-dual-row">
+              <span class="ac-d-dual-tag">连缀轮值</span>
+              <span class="ac-d-dual-val">{{ selectedDetail.mansionDual.formula }}</span>
+            </div>
+            <div class="ac-d-dual-row">
+              <span class="ac-d-dual-tag">三合口诀</span>
+              <span class="ac-d-dual-val">{{ selectedDetail.mansionDual.koujue || '—' }}</span>
+            </div>
+            <p class="ac-d-dual-basis">
+              口诀推演：日支 {{ selectedDetail.mansionDual.basis.branch }} 属{{ koujueGroupOf(selectedDetail.mansionDual.basis.branch) }}组，
+              七曜为{{ selectedDetail.mansionDual.basis.luminary }}曜（第 {{ luminaryIndexOf(selectedDetail.mansionDual.basis.luminary) }} 位）
+            </p>
+            <p class="ac-d-dual-note">
+              两派排布规则不同，绝大多数日期结论不一致。此处仅作呈现，不作取舍判断。
+            </p>
+          </div>
+          <div class="ac-d-row">
+            <dt>三合</dt>
+            <dd>{{ selectedDetail.shensha.sanhe.branches.join('') }}（{{ selectedDetail.shensha.sanhe.element }}）</dd>
+          </div>
+          <div class="ac-d-row">
+            <dt>六合</dt><dd>{{ selectedDetail.shensha.liuhe }}</dd>
+          </div>
+          <div class="ac-d-row">
+            <dt>月破</dt><dd>{{ selectedDetail.shensha.yuepo }}</dd>
+          </div>
+          <div class="ac-d-row">
+            <dt>旬空</dt>
+            <dd>{{ selectedDetail.shensha.xunkong.branches.join('') }}（{{ selectedDetail.shensha.xunkong.xun }}）</dd>
+          </div>
+          <div v-if="selectedDetail.pengzu.stem" class="ac-d-row">
+            <dt>彭祖</dt><dd>{{ selectedDetail.pengzu.stem }}</dd>
+          </div>
+          <div v-if="selectedDetail.pengzu.branch" class="ac-d-row">
+            <dt>彭祖</dt><dd>{{ selectedDetail.pengzu.branch }}</dd>
+          </div>
+        </dl>
+
+        <div v-if="showYiJi" class="ac-d-yiji" data-test="ac-yiji">
+          <div class="ac-yiji-col">
+            <span class="ac-yiji-tag is-yi">宜</span>
+            <span class="ac-yiji-text">{{ selectedDetail.yi.join('、') }}</span>
+          </div>
+          <div class="ac-yiji-col">
+            <span class="ac-yiji-tag is-ji">忌</span>
+            <span class="ac-yiji-text">{{ selectedDetail.ji.join('、') }}</span>
+          </div>
+        </div>
+
+        <p v-if="selectedDetail.taishen" class="ac-d-taishen" data-test="ac-taishen">
+          <b>胎神</b>{{ selectedDetail.taishen }}
+        </p>
+
+        <ShichenYiJiPanel :date="selectedDate" />
+
+        <details v-if="selectedDetail.explain.building || selectedDetail.explain.mansion" class="ac-d-more">
+          <summary class="ac-d-more-sum">展开传统释义</summary>
+          <p v-if="selectedDetail.explain.god" class="ac-d-exp">
+            <b>值神</b>{{ selectedDetail.explain.god }}
+          </p>
+          <p v-if="selectedDetail.explain.building" class="ac-d-exp">
+            <b>建除</b>{{ selectedDetail.explain.building }}
+          </p>
+          <p v-if="selectedDetail.explain.mansion" class="ac-d-exp">
+            <b>星宿</b>{{ selectedDetail.explain.mansion }}
+          </p>
+          <p v-if="selectedDetail.term?.custom" class="ac-d-exp">
+            <b>{{ selectedDetail.term.name }}</b>{{ selectedDetail.term.custom }}
+          </p>
+        </details>
+
+        <p class="ac-d-note">以上为传统历法口径的呈现，各家说法不一，仅供参考，不构成任何判断或建议。</p>
+      </aside>
+    </div>
+  </section>
+</template>
+
+<style scoped>
+.almanac-cal {
+  --ac-ink: var(--text-primary, #e8e0d8);
+  --ac-dim: var(--text-medium, rgba(232, 224, 216, 0.6));
+  --ac-line: rgba(232, 224, 216, 0.12);
+  --ac-gold: var(--accent, #d4a574);
+  --ac-surface: rgba(255, 255, 255, 0.04);
+  padding: var(--hf-s-lg);
+  border-radius: var(--hf-r-lg);
+  background: var(--ac-surface);
+  border: 1px solid var(--ac-line);
+}
+
+.ac-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--hf-s-md);
+  flex-wrap: wrap;
+  margin-bottom: var(--hf-s-md);
+}
+.ac-nav {
+  display: flex;
+  align-items: center;
+  gap: var(--hf-s-sm);
+}
+.ac-title {
+  font-size: var(--hf-f-base);
+  font-weight: 600;
+  min-width: 96px;
+  text-align: center;
+}
+.ac-nav-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: var(--hf-r-sm);
+  border: 1px solid var(--ac-line);
+  background: transparent;
+  color: inherit;
+  font-size: var(--hf-f-base);
+  line-height: 1;
+  cursor: pointer;
+}
+.ac-nav-btn:hover { border-color: var(--ac-gold); color: var(--ac-gold); }
+.ac-today-btn {
+  margin-left: var(--hf-s-sm);
+  padding: var(--hf-s-xs) 10px;
+  border-radius: var(--hf-r-sm);
+  border: 1px solid var(--ac-line);
+  background: transparent;
+  color: var(--ac-dim);
+  font-size: var(--hf-f-xs);
+  font-family: inherit;
+  cursor: pointer;
+}
+.ac-year-select {
+  margin-left: var(--hf-s-sm);
+  padding: var(--hf-s-xs) var(--hf-s-xs);
+  border-radius: var(--hf-r-sm);
+  border: 1px solid var(--ac-line);
+  background: transparent;
+  color: var(--ac-dim);
+  font-size: var(--hf-f-xs);
+  font-family: inherit;
+  cursor: pointer;
+}
+.ac-year-select:hover { border-color: var(--ac-gold); color: var(--ac-gold); }
+.ac-today-hint {
+  margin: 0;
+  font-size: var(--hf-f-xs);
+  color: var(--ac-dim);
+}
+
+/* 超级自定义：开关 */
+.ac-opts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--hf-s-md);
+  padding: var(--hf-s-sm) 0 12px;
+  border-bottom: 1px solid var(--ac-line);
+  margin-bottom: var(--hf-s-md);
+}
+.ac-opt {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--hf-s-xs);
+  font-size: var(--hf-f-xs);
+  color: var(--ac-dim);
+  cursor: pointer;
+  user-select: none;
+}
+.ac-opt input { accent-color: var(--ac-gold); }
+
+.ac-body {
+  display: flex;
+  gap: var(--hf-s-lg);
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+/* 网格 */
+.ac-grid-wrap { flex: 1 1 420px; min-width: 320px; }
+.ac-week {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: var(--hf-s-xs);
+  margin-bottom: var(--hf-s-xs);
+}
+.ac-week-cell {
+  text-align: center;
+  font-size: var(--hf-f-xs);
+  color: var(--ac-dim);
+  padding: var(--hf-s-xs) 0;
+}
+.ac-week-cell.is-rest { color: rgba(232, 224, 216, 0.4); }
+
+.ac-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: var(--hf-s-xs);
+}
+.ac-cell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--hf-s-xxs);
+  min-height: 56px;
+  padding: var(--hf-s-xs);
+  border-radius: var(--hf-r-md);
+  border: 1px solid transparent;
+  background: rgba(255, 255, 255, 0.02);
+  color: inherit;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+.ac-cell:hover { background: rgba(255, 255, 255, 0.06); border-color: var(--ac-line); }
+.ac-cell.is-out { opacity: 0.32; }
+.ac-cell.is-today { border-color: rgba(212, 165, 116, 0.5); }
+.ac-cell.is-selected { background: rgba(212, 165, 116, 0.14); border-color: var(--ac-gold); }
+/* 日期格内文本：格宽仅约 40px，令牌化把 10px 压到 8px 后「初一/廿九」会折行，
+   故保留 10px 语义值并显式 nowrap（--hf-f-micro 8px 只用于更宽松的场景）。 */
+/* 交节角标：贴在左上，不占正文空间 */
+.ac-cell-term {
+  position: absolute;
+  top: 2px;
+  left: 3px;
+  font-size: 9px;
+  line-height: 1;
+  color: var(--accent, #d4a574);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* 月相图标：右上，避开黄道点（左上角下方） */
+.ac-cell-moon {
+  position: absolute;
+  top: 1px;
+  right: 2px;
+  font-size: 10px;
+  line-height: 1;
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.ac-d-sub {
+  font-size: 11px;
+  color: var(--ac-dim);
+  margin-left: 4px;
+}
+
+.ac-d-dual {
+  margin: 8px 0 0;
+  padding: 8px 10px;
+  border-radius: var(--hf-r-sm);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(212, 165, 116, 0.14);
+}
+.ac-d-dual-title {
+  margin: 0 0 6px;
+  font-size: 11px;
+  color: var(--ac-gold);
+}
+.ac-d-dual-row {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  margin-bottom: 4px;
+  font-size: 12px;
+}
+.ac-d-dual-tag {
+  font-size: 10px;
+  color: var(--ac-dim);
+  border: 1px solid rgba(232, 224, 216, 0.16);
+  border-radius: var(--hf-r-hair);
+  padding: 0 4px;
+  white-space: nowrap;
+}
+.ac-d-dual-val { color: var(--ac-ink); }
+.ac-d-dual-basis {
+  margin: 6px 0 0;
+  font-size: 11px;
+  line-height: 1.7;
+  color: var(--ac-dim);
+}
+.ac-d-dual-note {
+  margin: 4px 0 0;
+  font-size: 10px;
+  line-height: 1.6;
+  color: var(--ac-dim);
+  opacity: 0.85;
+}
+
+.ac-d-term-range {
+  font-size: var(--hf-f-xs);
+  color: var(--ac-dim);
+}
+
+.ac-cell-day { font-size: var(--hf-f-base); font-weight: 500; line-height: 1.2; white-space: nowrap; }
+.ac-cell-lunar { font-size: 10px; color: var(--ac-dim); line-height: 1.2; white-space: nowrap; }
+.ac-cell-gz { font-size: 10px; color: rgba(232, 224, 216, 0.45); line-height: 1.2; white-space: nowrap; }
+/* 黄道标记：仅一枚淡点，不写吉凶字样。
+   淡点显隐另受弹性条款 almanac:neutral 门控（默认关闭→保留淡点，与改造前一致零变化；
+   用户在宪法面板开启→隐去淡点，只呈现不评判）。 */
+.ac-cell-dot {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: transparent;
+}
+.ac-cell.is-auspicious .ac-cell-dot { background: rgba(212, 165, 116, 0.75); }
+
+/* 详情 */
+.ac-detail {
+  flex: 1 1 240px;
+  min-width: 220px;
+  padding: var(--hf-s-md);
+  border-radius: var(--hf-r-md);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--ac-line);
+}
+.ac-d-summary {
+  margin: 0 0 var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
+  line-height: 1.7;
+  color: var(--ac-dim);
+}
+.ac-d-list { margin: 0 0 var(--hf-s-sm); display: flex; flex-direction: column; gap: var(--hf-s-xs); }
+.ac-d-row { display: flex; gap: var(--hf-s-md); font-size: var(--hf-f-xs); }
+.ac-d-row dt { width: 40px; flex: none; color: var(--ac-dim); margin: 0; }
+.ac-d-row dd { margin: 0; }
+
+.ac-d-yiji { display: flex; flex-direction: column; gap: var(--hf-s-xs); margin-bottom: var(--hf-s-md); }
+.ac-yiji-col { display: flex; gap: var(--hf-s-sm); align-items: baseline; }
+.ac-yiji-tag {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--hf-r-sm);
+  font-size: var(--hf-f-xs);
+  font-weight: 600;
+}
+.ac-yiji-tag.is-yi { background: rgba(212, 165, 116, 0.16); color: var(--ac-gold); }
+.ac-yiji-tag.is-ji { background: rgba(255, 255, 255, 0.06); color: var(--ac-dim); }
+.ac-yiji-text { font-size: var(--hf-f-xs); line-height: 1.7; color: var(--ac-dim); }
+
+.ac-d-taishen {
+  margin: var(--hf-s-sm) 0 0;
+  font-size: var(--hf-f-xs);
+  line-height: 1.7;
+  color: var(--ac-dim);
+}
+.ac-d-taishen b { color: var(--ac-ink); margin-right: var(--hf-s-xs); font-weight: 600; }
+
+.ac-d-more { margin-bottom: var(--hf-s-md); }
+.ac-d-more-sum {
+  font-size: var(--hf-f-xs);
+  color: var(--ac-gold);
+  cursor: pointer;
+  user-select: none;
+}
+.ac-d-exp {
+  margin: var(--hf-s-xs) 0 0;
+  font-size: var(--hf-f-xs);
+  line-height: 1.75;
+  color: var(--ac-dim);
+}
+.ac-d-exp b { color: var(--ac-ink); margin-right: var(--hf-s-xs); font-weight: 600; }
+
+.ac-d-note {
+  margin: 0;
+  font-size: 10px;
+  line-height: 1.7;
+  color: rgba(232, 224, 216, 0.4);
+}
+
+@media (max-width: 719px) {
+  .ac-cell { min-height: 48px; }
+  .ac-cell-gz { display: none; }
+}
+</style>

@@ -13,10 +13,10 @@ import {
 import { CONSUMED_TARGETS, DEFAULT_EFFECT_MAP } from '../../../engine/constitution-effects'
 
 describe('消费账本完整性', () => {
-  it('枚举全部 45 个 EffectTarget 且无重复', () => {
-    expect(EFFECT_CONSUMER_MAP.length).toBe(45)
+  it('枚举全部 46 个 EffectTarget 且无重复（含 almanac:neutral 黄历中性呈现）', () => {
+    expect(EFFECT_CONSUMER_MAP.length).toBe(46)
     const uniq = new Set(EFFECT_CONSUMER_MAP.map(c => c.target))
-    expect(uniq.size).toBe(45)
+    expect(uniq.size).toBe(46)
   })
 
   it('每条记录 label 由引擎 getTargetLabel 提供（非空、非 target 本身）', () => {
@@ -38,15 +38,15 @@ describe('与 CONSUMED_TARGETS 的真实消费语义一致', () => {
     }
   })
 
-  it('已解析 45 个、待接线 0 个（32 运行时真实消费 + 13 诚实声明式 declared）', () => {
+  it('已解析 46 个、待接线 0 个（33 运行时真实消费 + 13 诚实声明式 declared）', () => {
     const resolved = EFFECT_CONSUMER_MAP.filter(c => c.consumed)
-    expect(resolved.length).toBe(45)
+    expect(resolved.length).toBe(46)
     // 无待接线目标（全部 consumed:true，pending 计数归零，由账本头注释诚实声明）
     expect(EFFECT_CONSUMER_MAP.filter(c => !c.consumed)).toHaveLength(0)
     const declared = EFFECT_CONSUMER_MAP.filter(c => c.mechanism === 'declared')
     expect(declared.length).toBe(13)
     const runtime = EFFECT_CONSUMER_MAP.filter(c => c.consumed && c.mechanism !== 'declared')
-    expect(runtime.length).toBe(32)
+    expect(runtime.length).toBe(33)
   })
 
   it('已消费条目 mechanism 不得为 pending', () => {
