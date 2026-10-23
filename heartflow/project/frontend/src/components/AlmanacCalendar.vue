@@ -92,6 +92,13 @@ const showBazi = ref(true)
 const showFestival = ref(true)
 
 /**
+ * 超级自定义：中式氛围（暗底墨韵 · 朱砂点睛 · 描金辅）。
+ * 默认开启 —— 用户已确认该视觉方向；关闭则回退到中性原样式（零强制）。
+ * 仅经 .ac-traditional 门控消费 --hf-c-* 令牌，不写死任何外观。
+ */
+const showTraditional = ref(true)
+
+/**
  * 弹性宪法门控：`almanac:neutral` = 黄历中性呈现·只呈现不评判（第3条心流第一 /
  * 第4条数据驱动自我探索，二者均非内核）。
  * - 默认关闭（active=false）→ showAuspiciousDot 等价于旧的 showAuspiciousMark，
@@ -214,7 +221,7 @@ watch([year, month], () => {
 </script>
 
 <template>
-  <section class="almanac-cal" data-enter data-test="almanac-cal">
+  <section class="almanac-cal" data-enter data-test="almanac-cal" :class="{ 'ac-traditional': showTraditional }">
     <!-- 顶部：年月切换 + 显示开关 -->
     <header class="ac-head">
       <div class="ac-nav">
@@ -267,6 +274,7 @@ watch([year, month], () => {
       <label class="ac-opt"><input v-model="showShensha" type="checkbox" data-test="ac-opt-shensha" />神煞</label>
       <label class="ac-opt"><input v-model="showBazi" type="checkbox" data-test="ac-opt-bazi" />四柱</label>
       <label class="ac-opt"><input v-model="showFestival" type="checkbox" data-test="ac-opt-festival" />节日</label>
+      <label class="ac-opt"><input v-model="showTraditional" type="checkbox" data-test="ac-opt-traditional" />中式氛围</label>
       <label class="ac-opt"><input v-model="weekStartsMonday" type="checkbox" />周一起始</label>
     </div>
 
@@ -904,4 +912,29 @@ watch([year, month], () => {
   .ac-cell { min-height: 48px; }
   .ac-cell-gz { display: none; }
 }
+
+/* ---- 中式氛围（.ac-traditional 门控 · 超级自定义 · 默认开）----
+   暗底墨韵 · 朱砂点睛 · 描金辅。仅覆盖颜色 / 描边 / 微妙辉光，不改任何布局与定位，
+   故不会引入新的文字或元素重叠。关闭开关即回退到上方中性原样式（零强制）。 */
+.ac-traditional .ac-cell.is-today {
+  border-color: var(--hf-c-cinnabar);
+  box-shadow: 0 0 0 1px rgba(var(--hf-c-cinnabar-rgb), 0.45), 0 0 14px rgba(var(--hf-c-cinnabar-rgb), 0.2);
+}
+.ac-traditional .ac-cell.is-today .ac-cell-day { color: var(--hf-c-cinnabar); }
+.ac-traditional .ac-cell-term { color: var(--hf-c-gold); }
+.ac-traditional .ac-cell-festival { color: rgba(var(--hf-c-rice-rgb), 0.6); }
+.ac-traditional .ac-cell-festival.is-major { color: var(--hf-c-cinnabar); }
+.ac-traditional .ac-cell-gz { color: rgba(var(--hf-c-indigo-rgb), 0.85); }
+.ac-traditional .ac-d-shensha-title,
+.ac-traditional .ac-d-fes-name.is-major,
+.ac-traditional .ac-d-dual-title { color: var(--hf-c-cinnabar); }
+.ac-traditional .ac-d-more-sum { color: var(--hf-c-gold); }
+.ac-traditional .ac-nav-btn:hover,
+.ac-traditional .ac-year-select:hover,
+.ac-traditional .ac-upcoming-item:hover {
+  border-color: var(--hf-c-cinnabar);
+  color: var(--hf-c-cinnabar);
+}
+.ac-traditional .ac-opt input { accent-color: var(--hf-c-cinnabar); }
+.ac-traditional .ac-today-hint { color: rgba(var(--hf-c-rice-rgb), 0.5); }
 </style>

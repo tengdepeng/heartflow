@@ -370,6 +370,31 @@
 
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+
+  /* ---- 中式氛围色板（--hf-c-*）· 静态层 ----
+     仅由「中式氛围」超级自定义开关（.ac-traditional）消费；默认不应用，零行为变化。
+     朱砂 cinnabar / 描金 gold / 靛青 indigo / 竹青 jade / 赭石 ochre / 紫 iris /
+     墨 ink / 米白 rice / 宣纸 paper（暗底暖墨）。与阴影/动效令牌同处静态层，
+     不进 schema/面板（面板是整数输入，表达不了 alpha 与复合色）。 */
+  --hf-c-cinnabar: #c5402e;
+  --hf-c-cinnabar-rgb: 197, 64, 46;
+  --hf-c-gold: #d4a574;
+  --hf-c-gold-rgb: 212, 165, 116;
+  --hf-c-indigo: #5c84a0;
+  --hf-c-indigo-rgb: 92, 132, 160;
+  --hf-c-jade: #6e9c8e;
+  --hf-c-jade-rgb: 110, 156, 142;
+  --hf-c-ochre: #b07a3c;
+  --hf-c-ochre-rgb: 176, 122, 60;
+  --hf-c-iris: #9a7ab0;
+  --hf-c-iris-rgb: 154, 122, 176;
+  --hf-c-ink: #161412;
+  --hf-c-ink-rgb: 22, 20, 18;
+  --hf-c-rice: #e8e0d8;
+  --hf-c-rice-rgb: 232, 224, 216;
+  /* 暗底宣纸暖墨（面板底纹用）；浅底档见下方 [data-bg="light"] 翻转 */
+  --hf-c-paper: #1d1813;
+  --hf-c-paper-rgb: 29, 24, 19;
 }
 
 /* ---- 全局重置 ---- */
@@ -517,4 +542,10 @@ button {
   --hf-surface: rgba(255, 255, 255, 0.6);
   --hf-bg: rgba(255, 255, 255, 0.85);
   --hf-text-muted: rgba(31, 27, 22, 0.6);
+
+  /* 中式氛围色板浅底翻转：宣纸底改暖白米、靛青加深保证文字可读 */
+  --hf-c-paper: #f3ece0;
+  --hf-c-paper-rgb: 243, 236, 224;
+  --hf-c-indigo: #3e6b86;
+  --hf-c-indigo-rgb: 62, 107, 134;
 }
