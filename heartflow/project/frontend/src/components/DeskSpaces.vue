@@ -320,7 +320,7 @@ watch(() => route.query.desk, (id) => {
 .ds-folder-grid {
   display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--hf-s-xxs);
   width: 46px; height: 46px; padding: var(--hf-s-xs); border-radius: var(--hf-r-md);
-  background: rgba(0, 0, 0, .22);
+  background: rgba(var(--hf-black-rgb), .22);
 }
 .ds-cell { display: grid; place-items: center; font-size: var(--hf-f-base); }
 .ds-cell-empty { opacity: .18; }

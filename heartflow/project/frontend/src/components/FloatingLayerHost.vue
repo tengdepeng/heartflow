@@ -80,7 +80,7 @@ function onRemove(layer: FloatingLayerState) {
   border: 1px solid rgba(212, 175, 116, 0.4);
   border-radius: var(--hf-r-lg);
   box-shadow:
-    0 14px 44px rgba(0, 0, 0, 0.38),
+    0 14px 44px rgba(var(--hf-black-rgb), 0.38),
     0 0 0 1px rgba(212, 175, 116, 0.12) inset;
   color: #ece6da;
   overflow: hidden;

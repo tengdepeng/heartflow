@@ -88,7 +88,7 @@ function toggleEmotion(snap: MeditationSnapshot, t: EmotionType) {
 .slider-dot {
   width: 24px; height: 24px;
   border-radius: 50%;
-  border: 1px solid rgba(0,0,0,0.1);
+  border: 1px solid rgba(var(--hf-black-rgb), 0.1);
   background: rgba(255,255,255,0.6);
   font-size: var(--hf-f-xs);
   color: #9ca3af;

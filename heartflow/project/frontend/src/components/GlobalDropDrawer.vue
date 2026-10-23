@@ -249,9 +249,9 @@ defineExpose({ open: () => setOpen(true, 'left'), close: () => close() })
   z-index: var(--z-drawer-backdrop);
   background: linear-gradient(
     180deg,
-    rgba(0, 0, 0, 0.58) 0%,
-    rgba(0, 0, 0, 0.34) 45%,
-    rgba(0, 0, 0, 0.28) 100%
+    rgba(var(--hf-black-rgb), 0.58) 0%,
+    rgba(var(--hf-black-rgb), 0.34) 45%,
+    rgba(var(--hf-black-rgb), 0.28) 100%
   );
   animation: gdd-mask-in 0.24s var(--hf-ease-out);
 }

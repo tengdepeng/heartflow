@@ -369,7 +369,7 @@ const leaves = computed(() => {
   padding: var(--hf-s-sm) var(--hf-s-xs);
   border-radius: var(--hf-r-sm);
   border: 1px solid transparent;
-  background: rgba(0, 0, 0, 0.02);
+  background: rgba(var(--hf-black-rgb), 0.02);
   cursor: default;
   transition: all var(--hf-motion-md);
 }

@@ -302,7 +302,7 @@ function onReset() {
   gap: var(--hf-s-sm);
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-sm);
-  background: rgba(0, 0, 0, 0.14);
+  background: rgba(var(--hf-black-rgb), 0.14);
 }
 
 .vmq-list-text { font-size: var(--hf-f-xs); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

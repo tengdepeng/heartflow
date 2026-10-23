@@ -97,6 +97,13 @@
   --hf-overlay-black-11: rgba(0, 0, 0, 0.4);
   --hf-overlay-black-12: rgba(0, 0, 0, 0.5);
   --hf-overlay-black-13: rgba(0, 0, 0, 0.6);
+  /* 黑色基色通道（第十八波伴生，供 rgba(var(--hf-black-rgb), a) 消费）。
+     与 --hf-overlay-black-* 刻度的关系 = --text-primary-rgb 与文字阶的关系：
+     刻度是「经审定的常用档」，本通道是「刻度外 alpha 的逃逸通道」。
+     第十一波只建了 13 个黑色档，但刻度外 alpha 仍有 71 处 / 23 个自由值
+     （.22 .34 .55 .70 .85 …）——为每个值建档会重演「档位爆炸」，
+     故按第十二波「基色维 × alpha 维解耦」收敛：基色走令牌、alpha 留使用处。 */
+  --hf-black-rgb: 0, 0, 0;
   /* 纯白（前景/高亮用；105 处硬编码 #ffffff 收敛至此） */
   --hf-white: #ffffff;
 

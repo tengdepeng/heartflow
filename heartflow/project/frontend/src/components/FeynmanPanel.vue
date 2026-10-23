@@ -293,7 +293,7 @@ function onRemove(id: string): void {
 .fyn-item {
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-md);
-  background: rgba(0, 0, 0, 0.14);
+  background: rgba(var(--hf-black-rgb), 0.14);
   border: 1px solid rgba(var(--accent-rgb), 0.06);
 }
 

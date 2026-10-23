@@ -273,7 +273,7 @@ onUnmounted(() => {
   padding: var(--hf-s-xs) var(--hf-s-xs);
   cursor: grab;
   border-bottom: 1px solid var(--hf-overlay-black-2);
-  background: rgba(0, 0, 0, 0.04);
+  background: rgba(var(--hf-black-rgb), 0.04);
 }
 
 .cn-header:active {
@@ -284,7 +284,7 @@ onUnmounted(() => {
   flex: 1;
   font-size: var(--hf-f-xs);
   font-weight: var(--hf-fw-semibold);
-  color: rgba(0, 0, 0, 0.75);
+  color: rgba(var(--hf-black-rgb), 0.75);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -323,8 +323,8 @@ onUnmounted(() => {
 }
 
 .cn-btn:hover {
-  background: rgba(0, 0, 0, 0.1);
-  color: rgba(0, 0, 0, 0.7);
+  background: rgba(var(--hf-black-rgb), 0.1);
+  color: rgba(var(--hf-black-rgb), 0.7);
 }
 
 .cn-btn.pinned {
@@ -347,7 +347,7 @@ onUnmounted(() => {
 .cn-text {
   font-size: var(--hf-f-xs);
   line-height: 1.5;
-  color: rgba(0, 0, 0, 0.7);
+  color: rgba(var(--hf-black-rgb), 0.7);
   word-break: break-word;
   display: -webkit-box;
   -webkit-line-clamp: 5;
@@ -356,7 +356,7 @@ onUnmounted(() => {
 }
 
 .cn-text :deep(strong) {
-  color: rgba(0, 0, 0, 0.85);
+  color: rgba(var(--hf-black-rgb), 0.85);
   font-weight: var(--hf-fw-semibold);
 }
 
@@ -368,12 +368,12 @@ onUnmounted(() => {
 }
 
 .cn-text :deep(a) {
-  color: rgba(0, 0, 0, 0.7);
+  color: rgba(var(--hf-black-rgb), 0.7);
   text-decoration: underline;
 }
 
 .cn-text :deep(.wikilink) {
-  color: rgba(0, 0, 0, 0.85);
+  color: rgba(var(--hf-black-rgb), 0.85);
   text-decoration: none;
   border-bottom: 1px dashed var(--hf-overlay-black-11);
   cursor: pointer;

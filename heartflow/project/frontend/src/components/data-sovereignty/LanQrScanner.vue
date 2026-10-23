@@ -250,7 +250,7 @@ onUnmounted(stop)
   gap: var(--hf-s-xs);
   padding: var(--hf-s-lg);
   text-align: center;
-  background: rgba(0, 0, 0, 0.55);
+  background: rgba(var(--hf-black-rgb), 0.55);
 }
 .lqs-idle-icon {
   font-size: var(--hf-icon-xl);
@@ -276,7 +276,7 @@ onUnmounted(stop)
   align-items: center;
   justify-content: center;
   gap: var(--hf-s-sm);
-  background: rgba(0, 0, 0, 0.62);
+  background: rgba(var(--hf-black-rgb), 0.62);
   animation: lqs-pop 0.25s var(--hf-ease-out);
 }
 .lqs-check {

@@ -364,7 +364,7 @@ onUnmounted(stopCamera)
   align-items: center;
   justify-content: center;
   gap: var(--hf-s-xs);
-  background: rgba(0, 0, 0, 0.55);
+  background: rgba(var(--hf-black-rgb), 0.55);
 }
 .gcap-result-score { font-size: var(--hf-f-7xl); font-weight: var(--hf-fw-bold); line-height: 1; }
 .gcap-result-score.is-good { color: #8ac48a; }

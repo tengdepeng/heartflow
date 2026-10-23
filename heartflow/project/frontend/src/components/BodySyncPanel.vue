@@ -155,7 +155,7 @@ const correlation = computed(() =>
   background: var(--hf-overlay-white-12);
   border-radius: var(--hf-r-md);
   padding: var(--hf-s-md) var(--hf-s-md);
-  border: 1px solid rgba(0, 0, 0, 0.04);
+  border: 1px solid rgba(var(--hf-black-rgb), 0.04);
 }
 .metric-icon { font-size: var(--hf-icon-sm); }
 .metric-label {

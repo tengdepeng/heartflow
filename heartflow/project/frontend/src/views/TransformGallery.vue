@@ -671,7 +671,7 @@ function remove(id: string) {
 .tg-modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.7);
+  background: rgba(var(--hf-black-rgb), 0.7);
   backdrop-filter: blur(8px);
   display: flex;
   align-items: center;

@@ -234,7 +234,7 @@ function onPick() {
   padding: var(--hf-s-sm) var(--hf-s-md);
   border: 1px solid rgba(122, 168, 178, 0.3);
   border-radius: var(--hf-r-md);
-  background: rgba(0, 0, 0, 0.22);
+  background: rgba(var(--hf-black-rgb), 0.22);
   color: #dceef0;
   font-size: var(--hf-f-sm);
   font-family: inherit;

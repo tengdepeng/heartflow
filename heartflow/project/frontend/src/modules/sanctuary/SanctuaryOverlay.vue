@@ -163,7 +163,7 @@ onUnmounted(() => {
     transparent 0%,
     rgba(5, 3, 2, 0.4) 40%,
     rgba(3, 2, 1, 0.6) 70%,
-    rgba(0, 0, 0, 0.8) 100%
+    rgba(var(--hf-black-rgb), 0.8) 100%
   );
 }
 

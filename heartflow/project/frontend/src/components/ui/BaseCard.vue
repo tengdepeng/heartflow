@@ -75,7 +75,7 @@ withDefaults(
     background: var(--bg-card-hover);
     /* 抬升暗影 + 琥珀内描边辉光 + 外发光，三层次让交互卡片「被点亮」 */
     box-shadow:
-      0 8px 28px rgba(0, 0, 0, 0.34),
+      0 8px 28px rgba(var(--hf-black-rgb), 0.34),
       0 0 0 1px rgba(var(--accent-rgb), 0.1),
       0 12px 40px rgba(var(--accent-rgb), 0.1);
   }

@@ -480,10 +480,10 @@ onUnmounted(() => document.removeEventListener('click', onDocClick, true))
   border-radius: inherit;
   pointer-events: none;
   box-shadow:
-    0 16px 50px rgba(0, 0, 0, 0.34),
-    0 2px 10px rgba(0, 0, 0, 0.22),
+    0 16px 50px rgba(var(--hf-black-rgb), 0.34),
+    0 2px 10px rgba(var(--hf-black-rgb), 0.22),
     inset 0 1px 2px rgba(255, 255, 255, calc(0.58 * var(--bar-a, 1))),
-    inset 0 -2px 7px rgba(0, 0, 0, 0.34),
+    inset 0 -2px 7px rgba(var(--hf-black-rgb), 0.34),
     0 0 14px rgba(225, 235, 255, 0.12);
   opacity: 0;
   animation: bar-breathe-veil var(--bar-breath-dur, 7s) var(--hf-ease-in-out) infinite;

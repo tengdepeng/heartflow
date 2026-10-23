@@ -639,7 +639,7 @@ watch(() => astrolabe.visibility.value.visible, (visible) => {
 }
 .astrolabe-search.search-pixel .search-input:focus {
   border-color: var(--accent);
-  background: rgba(0, 0, 0, 0.72);
+  background: rgba(var(--hf-black-rgb), 0.72);
   box-shadow: 4px 4px 0 rgba(var(--accent-rgb), 0.5);
 }
 
@@ -1020,7 +1020,7 @@ watch(() => astrolabe.visibility.value.visible, (visible) => {
   color: rgba(var(--accent-rgb), 0.62);
   white-space: nowrap;
   letter-spacing: 0.5px;
-  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+  text-shadow: 0 1px 4px rgba(var(--hf-black-rgb), 0.85);
   transition: color var(--hf-motion-xl) var(--hf-ease-base);
 }
 

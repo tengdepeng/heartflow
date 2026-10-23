@@ -354,7 +354,7 @@ function chipStyle(tag: string) {
 .modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0,0,0,0.7);
+  background: rgba(var(--hf-black-rgb), 0.7);
   backdrop-filter: blur(8px);
   display: flex;
   align-items: center;
@@ -512,7 +512,7 @@ function chipStyle(tag: string) {
 .link-picker-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.55);
+  background: rgba(var(--hf-black-rgb), 0.55);
   display: flex;
   align-items: center;
   justify-content: center;

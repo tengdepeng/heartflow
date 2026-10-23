@@ -71,7 +71,7 @@ onBeforeUnmount(() => {
   right: 0;
   top: 50%;
   height: 1px;
-  background: rgba(0, 0, 0, 0.45);
+  background: rgba(var(--hf-black-rgb), 0.45);
 }
 .wfc-num {
   font-size: var(--hf-f-2xl);

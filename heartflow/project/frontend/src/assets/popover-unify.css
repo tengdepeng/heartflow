@@ -31,11 +31,11 @@
 
   /* ---- 阴影（统一抬升投影 + 琥珀暖光晕 + 内描边，取代各组件硬编码） ---- */
   --glass-shadow:
-    0 22px 54px rgba(0, 0, 0, 0.55),
+    0 22px 54px rgba(var(--hf-black-rgb), 0.55),
     0 0 26px rgba(var(--accent-rgb), 0.16),
     0 0 0 1px rgba(var(--accent-rgb), 0.16) inset;
   --glass-shadow-soft:
-    0 10px 30px rgba(0, 0, 0, 0.48),
+    0 10px 30px rgba(var(--hf-black-rgb), 0.48),
     0 0 16px rgba(var(--accent-rgb), 0.12),
     0 0 0 1px rgba(var(--accent-rgb), 0.12) inset;
 
@@ -99,7 +99,7 @@
   border: 1px solid var(--glass-clear-rim);
   border-radius: var(--glass-radius);
   box-shadow:
-    0 22px 54px rgba(0, 0, 0, 0.48),
+    0 22px 54px rgba(var(--hf-black-rgb), 0.48),
     inset 0 1px 0 rgba(255, 255, 255, calc(var(--glass-clear-a-sheen) * 0.6)),
     inset 0 -1px 6px rgba(0, 0, 0, var(--glass-clear-a-caustic));
   backdrop-filter: blur(var(--glass-blur)) saturate(1.5) brightness(1.06);

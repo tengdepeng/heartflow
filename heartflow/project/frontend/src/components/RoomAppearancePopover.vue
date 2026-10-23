@@ -458,7 +458,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
   gap: var(--hf-s-xs);
   padding: var(--hf-s-xs);
   border-radius: var(--hf-r-md);
-  background: rgba(0, 0, 0, 0.28);
+  background: rgba(var(--hf-black-rgb), 0.28);
   border: 1px solid var(--hf-overlay-white-3);
 }
 .rap-seg__btn {
@@ -582,7 +582,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
   width: 100%;
   padding: var(--hf-s-sm) var(--hf-s-sm);
   border-radius: var(--hf-r-sm);
-  background: rgba(0, 0, 0, 0.28);
+  background: rgba(var(--hf-black-rgb), 0.28);
   border: 1px solid var(--hf-overlay-white-6);
   color: var(--text-primary, #e8e0d8);
   font-size: var(--hf-f-xs);

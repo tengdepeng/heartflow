@@ -99,7 +99,7 @@ function pickSurface(v: SurfaceState) {
   z-index: var(--z-modal);
   display: grid;
   place-items: center;
-  background: rgba(0, 0, 0, 0.32);
+  background: rgba(var(--hf-black-rgb), 0.32);
   backdrop-filter: blur(2px);
   -webkit-backdrop-filter: blur(2px);
 }

@@ -202,7 +202,7 @@ function onSelect(item: CommandItem) {
   align-items: flex-start;
   justify-content: center;
   padding-top: 14vh;
-  background: rgba(0, 0, 0, 0.45);
+  background: rgba(var(--hf-black-rgb), 0.45);
   backdrop-filter: blur(2px);
 }
 

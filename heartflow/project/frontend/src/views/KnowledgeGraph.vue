@@ -178,7 +178,7 @@ const viewBox = computed(() => {
   font-size: var(--hf-f-xs);
   fill: var(--text, #e8e3da);
   paint-order: stroke;
-  stroke: rgba(0, 0, 0, 0.45);
+  stroke: rgba(var(--hf-black-rgb), 0.45);
   stroke-width: 2.5px;
   pointer-events: none;
 }

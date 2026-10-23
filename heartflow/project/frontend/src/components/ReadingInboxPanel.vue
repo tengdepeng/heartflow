@@ -140,7 +140,7 @@ function formatTime(iso: string): string {
   padding: var(--hf-s-sm) var(--hf-s-sm);
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.15);
-  background: rgba(0, 0, 0, 0.22);
+  background: rgba(var(--hf-black-rgb), 0.22);
   color: var(--text-high);
   font-size: var(--hf-f-xs);
   font-family: inherit;
@@ -152,7 +152,7 @@ function formatTime(iso: string): string {
   padding: var(--hf-s-sm);
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.15);
-  background: rgba(0, 0, 0, 0.22);
+  background: rgba(var(--hf-black-rgb), 0.22);
   color: var(--text-high);
   font-size: var(--hf-f-sm);
   font-family: inherit;

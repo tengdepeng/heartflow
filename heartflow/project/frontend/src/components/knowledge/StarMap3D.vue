@@ -483,7 +483,7 @@ function handleNodeClick(nodeId: string): void {
   opacity: 0;
   transition: all var(--hf-motion-lg) var(--hf-ease-base);
   pointer-events: none;
-  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+  text-shadow: 0 1px 4px rgba(var(--hf-black-rgb), 0.8);
   font-family: var(--font-heading-en);
 }
 

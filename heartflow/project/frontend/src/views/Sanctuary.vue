@@ -618,7 +618,7 @@ onUnmounted(() => {
     rgba(5, 3, 2, 0.3) 40%,
     rgba(5, 3, 2, 0.55) 65%,
     rgba(3, 2, 1, 0.8) 85%,
-    rgba(0, 0, 0, 0.95) 100%
+    rgba(var(--hf-black-rgb), 0.95) 100%
   );
 }
 
@@ -1381,7 +1381,7 @@ onUnmounted(() => {
     rgba(13, 10, 8, 0.97) 100%
   );
   box-shadow:
-    0 18px 48px rgba(0, 0, 0, 0.28),
+    0 18px 48px rgba(var(--hf-black-rgb), 0.28),
     0 0 12px rgba(var(--accent-rgb), 0.03);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
@@ -1426,7 +1426,7 @@ onUnmounted(() => {
 .kept-note-card:hover {
   border-color: var(--border-visible);
   box-shadow:
-    0 20px 56px rgba(0, 0, 0, 0.32),
+    0 20px 56px rgba(var(--hf-black-rgb), 0.32),
     0 0 20px rgba(var(--accent-rgb), 0.05);
 }
 

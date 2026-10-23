@@ -182,13 +182,13 @@ function tlPct(count: number): string {
 .hbp-dims { display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--hf-s-sm); }
 .hbp-dim { display: flex; flex-direction: column; gap: var(--hf-s-xs); }
 .hbp-dim-name { font-size: 0.72rem; opacity: 0.78; }
-.hbp-dim-bar { height: 6px; border-radius: var(--hf-r-hair); background: rgba(0, 0, 0, 0.07); overflow: hidden; }
+.hbp-dim-bar { height: 6px; border-radius: var(--hf-r-hair); background: rgba(var(--hf-black-rgb), 0.07); overflow: hidden; }
 .hbp-dim-fill { height: 100%; border-radius: var(--hf-r-hair); }
 .hbp-dim-value { font-size: 0.82rem; } .hbp-dim-value i { font-style: normal; opacity: 0.55; font-size: 0.62rem; }
 .hbp-sug-list { margin: var(--hf-s-sm) 0 0; padding: 0; list-style: none; }
 .hbp-sug-item { font-size: 0.78rem; padding: var(--hf-s-xxs) 0; opacity: 0.82; }
 .hbp-heat-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(126px, 1fr)); gap: var(--hf-s-sm); }
-.hbp-heat { border: 1px solid rgba(0, 0, 0, 0.05); border-radius: var(--hf-r-md); padding: var(--hf-s-sm); background: rgba(255, 255, 255, 0.5); }
+.hbp-heat { border: 1px solid rgba(var(--hf-black-rgb), 0.05); border-radius: var(--hf-r-md); padding: var(--hf-s-sm); background: rgba(255, 255, 255, 0.5); }
 .hbp-heat-head { display: flex; align-items: center; gap: var(--hf-s-xs); margin-bottom: var(--hf-s-xs); }
 .hbp-heat-icon { width: 20px; height: 20px; border-radius: var(--hf-r-xs); display: grid; place-items: center; font-size: 0.7rem; color: var(--hf-white); }
 .hbp-heat-name { font-size: 0.8rem; font-weight: var(--hf-fw-semibold); }
@@ -197,7 +197,7 @@ function tlPct(count: number): string {
 .hbp-tl-list { display: flex; flex-direction: column; gap: var(--hf-s-xs); }
 .hbp-tl { display: flex; align-items: center; gap: var(--hf-s-sm); }
 .hbp-tl-date { flex: 0 0 34px; font-size: 0.7rem; opacity: 0.72; }
-.hbp-tl-bar { flex: 1; height: 8px; border-radius: var(--hf-r-xs); background: rgba(0, 0, 0, 0.07); overflow: hidden; }
+.hbp-tl-bar { flex: 1; height: 8px; border-radius: var(--hf-r-xs); background: rgba(var(--hf-black-rgb), 0.07); overflow: hidden; }
 .hbp-tl-fill { height: 100%; border-radius: var(--hf-r-xs); background: var(--accent-blue); }
 .hbp-tl-count { flex: 0 0 42px; text-align: right; font-size: 0.78rem; } .hbp-tl-count i { font-style: normal; opacity: 0.55; font-size: 0.62rem; }
 .hbp-deco-list { display: flex; flex-direction: column; gap: var(--hf-s-xs); }

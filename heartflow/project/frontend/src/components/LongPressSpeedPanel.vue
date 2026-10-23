@@ -250,7 +250,7 @@ function onReset() {
   height: 4px;
   margin-top: var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
-  background: rgba(0, 0, 0, 0.24);
+  background: rgba(var(--hf-black-rgb), 0.24);
   overflow: hidden;
 }
 

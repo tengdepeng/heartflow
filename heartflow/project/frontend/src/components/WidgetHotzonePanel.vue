@@ -151,7 +151,7 @@ function onCanvasUp() {
   background:
     linear-gradient(rgba(var(--accent-rgb), 0.08) 1px, transparent 1px) 0 0 / 10% 10%,
     linear-gradient(90deg, rgba(var(--accent-rgb), 0.08) 1px, transparent 1px) 0 0 / 10% 10%,
-    rgba(0, 0, 0, 0.22);
+    rgba(var(--hf-black-rgb), 0.22);
   box-shadow: inset 0 0 0 1px rgba(var(--accent-rgb), 0.12);
   overflow: hidden;
   touch-action: none;
