@@ -85,23 +85,23 @@ void offsetTextHM
   gap: var(--hf-s-sm);
   align-items: center;
   padding: var(--hf-s-xs) var(--hf-s-sm);
-  border: 1px solid var(--glass-border, rgba(212, 165, 116, 0.18));
+  border: 1px solid var(--glass-border, rgba(var(--accent-rgb), 0.18));
   border-radius: var(--glass-radius, 14px);
   background: var(--glass-bg, rgba(20, 18, 16, 0.6));
 }
 .scb-item { display: inline-flex; align-items: baseline; gap: var(--hf-s-xxs); }
 .scb-k {
   font-size: var(--hf-f-micro);
-  color: rgba(232, 224, 216, 0.5);
+  color: rgba(var(--text-primary-rgb), 0.5);
   letter-spacing: 0.04em;
 }
 .scb-v {
   font-size: var(--hf-f-xs);
-  font-weight: 600;
+  font-weight: var(--hf-fw-semibold);
   color: var(--text-primary, #e8e0d8);
   font-variant-numeric: tabular-nums;
 }
 .scb-solar .scb-v { color: var(--accent, #d4a574); }
-.scb-offset .scb-v { font-weight: 500; color: rgba(232, 224, 216, 0.75); }
-.scb-fallback .scb-v { font-weight: 400; color: rgba(232, 224, 216, 0.45); }
+.scb-offset .scb-v { font-weight: var(--hf-fw-medium); color: rgba(var(--text-primary-rgb), 0.75); }
+.scb-fallback .scb-v { font-weight: var(--hf-fw-regular); color: rgba(var(--text-primary-rgb), 0.45); }
 </style>
