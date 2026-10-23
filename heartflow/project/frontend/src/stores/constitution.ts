@@ -33,7 +33,8 @@ const CORE_IMMUTABLE_RULES: ImmutableRule[] = [
 // 原真码第43/44/45条（分享本地边界 / 禁打扰 / 禁攀比）顺延至第49/50/51条；
 // 原第49/50/51条（夜静调暗 / 数字安息日 / 长眠守护）顺延至第53/54/55条。
 // 第56条「黄历中性呈现」（elastic-almanac-neutral）默认关闭：新约束默认不施加，用户开启后才生效。
-// 用户自定义条款自第57条起。已初始化用户沿用本地持久化宪法，不受重排影响。
+// 第57条「真太阳时（跨房间）」（elastic-solar-time）同样默认关闭：四形态各自独立开关。
+// 用户自定义条款自第58条起。已初始化用户沿用本地持久化宪法，不受重排影响。
 export const DEFAULT_ELASTIC_RULES: MutableRule[] = [
   {
     id: 'elastic-flow-first',
@@ -580,6 +581,17 @@ export const DEFAULT_ELASTIC_RULES: MutableRule[] = [
     order: 51,
     isDefault: true,
     articleNumber: 56,
+  },
+  {
+    id: 'elastic-solar-time',
+    title: '真太阳时（跨房间）',
+    description: '钟表时间是行政统一的时间，与当地太阳实际位置每天有偏差。本条开启后可在各房间看到真太阳时读数（钟表时对照当地太阳），共四种形态、各自独立：①共享时钟条（顶部双读数）②读数入时间线可回溯 ③时段记录按真太阳时重切 ④对照十二时辰（打通黄历时辰口径）。经纬度可手动设定或由用户主动点击「定位」取得，仅存本机。默认关闭：关闭时各房间界面与数据呈现完全不变。语义归属第4条「数据驱动自我探索」与第2条「超级自定义」（非内核）。宪法第57条，默认关闭，可随时开启。',
+    type: 'value',
+    // 默认关闭：四个形态各自独立开关，关闭前各房间呈现与本条加入前逐字节一致。
+    enabled: false,
+    order: 52,
+    isDefault: true,
+    articleNumber: 57,
   },
 ]
 

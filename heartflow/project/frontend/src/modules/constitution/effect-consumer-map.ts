@@ -15,11 +15,13 @@
 //   与 pending 区别——pending 表示「尚未审计/接线」，declared 表示「已审计、确认无门控、诚实声明式」。
 //   declared 在状态层恒渲染为「声明式」，永不显示「生效中」（名实诚实，不伪造宪法之实）。
 //
-// 现状（2026-08-18 任务②持续翻转）：42 个目标全部已解析（consumed:true）——其中 28 个经运行时真实消费
-// （css-var/composable/compliance-override/module-gate），14 个经诚实审计确认无真实门控可接、标 declared
+// 现状（2026-10-22 更新）：50 个目标全部已解析（consumed:true）——其中 37 个经运行时真实消费
+// （css-var/composable/compliance-override/module-gate），13 个经诚实审计确认无真实门控可接、标 declared
 // （scene:preset / timer:pause-interval / gesture:haptic / focus:interrupt / focus:return /
-// data:unfinished / behavior:tracking / emotion:neutral / relation:unbounded / note:auto-categorize /
+// data:unfinished / behavior:tracking / relation:unbounded / note:auto-categorize /
 // note:fragment / stats:comparison / sanctuary:enable / sanctuary:auto-exit）；pending（待审计）计数归零。
+// 2026-10-22 新增「真太阳时四形态」（time:solar-clock / solar-timeline / solar-rebucket /
+// solar-shichen）⇒ 46→50，运行时真实消费 33→37，declared 不变。
 // ============================================================
 
 import type { EffectTarget } from '../../engine/constitution-effects'
@@ -108,6 +110,12 @@ export const EFFECT_CONSUMER_MAP: EffectConsumer[] = [
   { target: 'note:fragment', label: getTargetLabel('note:fragment'), form: 'data', consumed: true, mechanism: 'declared', consumer: '（诚实声明式·无运行时门控·已封口）', note: 'A2 账本封口：片段记录无对应可门控运行时特征（笔记已支持片段形式，无宪法门控点），诚实声明式·不影响运行时·不伪造宪法之实' },
   { target: 'stats:comparison', label: getTargetLabel('stats:comparison'), form: 'data', consumed: true, mechanism: 'declared', consumer: '（诚实声明式·无运行时门控·已封口）', note: 'A2 账本封口：统计比较性展示无对应可门控组件（无排行/比较 UI），第51条禁攀比由 elastic-no-comparison 约束，诚实声明式·不影响运行时·不伪造宪法之实【决策已定·永久诚实声明·永不建】' },
   { target: 'stats:show-panel', label: getTargetLabel('stats:show-panel'), form: 'data', consumed: true, mechanism: 'composable', consumer: 'components/StatsPanel.vue (root v-if 门控 isTargetActive)', note: 'A2.3 批3 已接线（统计面板显隐受宪法条款门控，默认启用零行为变化）' },
+
+  // ===== 真太阳时四形态（跨房间 · 2026-10-22）=====
+  { target: 'time:solar-clock', label: getTargetLabel('time:solar-clock'), form: 'data', consumed: true, mechanism: 'composable', consumer: "App.vue（v-if 门控 useEffect('time:solar-clock')）+ components/SolarClockBar.vue", note: '真太阳时·共享时钟条（形态①）：经 App.vue 的 .main-content 统一挂载 ⇒ 一处改动全房间生效，正是「跨房间联动」的落法。关闭时 v-if 短路，连组件都不挂载（零开销零 DOM）。经纬度取自 modules/solar-time/geo.ts 的**全局共享单一真相源**，未设位置时回退时区中央经线并如实标注。纯本地计算，不联网（内核第1条）。默认关闭⇒界面与改造前逐字节一致。' },
+  { target: 'time:solar-timeline', label: getTargetLabel('time:solar-timeline'), form: 'data', consumed: true, mechanism: 'module-gate', consumer: 'modules/solar-time/use-solar-time.ts（makeSolarTimelineEntry 仅在开关开启时产出条目）', note: '真太阳时·读数入时间线（形态②）：条目含钟表时/真太阳时/总差/经度时差/均时差/来源房间（roomSource），可回溯且能区分「差值来自经度还是均时差」。⚠️ 口径如实标注：赤纬精度 ±0.05°，**均时差用 Meeus 简化式约 ±5 分**（本项目只做「呈现量级」，非授时）。默认关闭⇒不产生任何新条目，既有时间线不变。' },
+  { target: 'time:solar-rebucket', label: getTargetLabel('time:solar-rebucket'), form: 'data', consumed: true, mechanism: 'module-gate', consumer: 'modules/solar-time/use-solar-time.ts（rebucketBySolar / solarBucketOf 六时段划分）', note: '真太阳时·时段重切（形态③）：按真太阳时把记录归入深夜/凌晨/上午/午后/下午/晚间，**符合当地日照**而非行政时区的钟表时。经度差足够大时归属会变（如乌鲁木齐钟表 02:00 → 真太阳时前一日 23:50，真太阳时日键跨日）。默认关闭⇒统计口径仍用钟表时，与改造前一致。' },
+  { target: 'time:solar-shichen', label: getTargetLabel('time:solar-shichen'), form: 'data', consumed: true, mechanism: 'module-gate', consumer: 'modules/solar-time/use-solar-time.ts（shichenOfSolarMinutes 十二时辰；shichen 开启时才换算）', note: '真太阳时·对照十二时辰（形态④）：打通黄历时辰口径 —— 子时**起于 23:00、止于次日 01:00 跨零点**（这是十二时辰最易写错的一处，已被单测锁定）。用钟表时算时辰会整体错位约等于经度时差（可达数小时），故必须用真太阳时。默认关闭⇒不做时辰换算。' },
 
   // ===== 安全岛（pending）=====
   { target: 'sanctuary:enable', label: getTargetLabel('sanctuary:enable'), form: 'behavior', consumed: true, mechanism: 'declared', consumer: '（诚实声明式·规则级 elastic-sanctuary 门控·非 isTargetActive 运行时）', note: 'A2 账本封口：安全岛可用性由规则级 useRuleEnabled("elastic-sanctuary") 门控（非 isTargetActive 效果目标系统），诚实声明式·不影响「效果目标」运行时；与引擎 CONSUMED_TARGETS 一致（不在其中）【决策已定·永久诚实声明·永不建】' },

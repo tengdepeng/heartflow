@@ -192,6 +192,13 @@
 
     <!-- 主内容区（就地绑定单房间覆盖的 CSS 变量，不污染侧栏/壳层） -->
     <main class="main-content" :style="mainStyleVars">
+      <!--
+        真太阳时 · 共享时铱条（形态① · time:solar-clock）
+        挂在此处而非各房间内部 ⇒ **一处改动、全房间生效**，这正是「跨房间联动」的落法。
+        默认关闭（宮法 elastic-solar-time 默认 enabled:false）⇒ 关闭时不渲染任何内容，
+        界面与改造前逐字节一致。room-name 仅用于读数入时间线时标记来源。
+      -->
+      <SolarClockBar v-if="solarClockOn" :room-name="currentRoomId" />
       <router-view v-slot="{ Component, route }">
         <transition :name="pageTransition" mode="out-in" @after-enter="onAfterRouteEnter">
           <component :is="Component" v-if="Component" :key="route.fullPath" />
@@ -319,6 +326,8 @@ import { registerCorePluginRooms, syncPluginRooms } from './modules/plugin/room-
 import CanvasRoom from './modules/canvas/CanvasRoom.vue'
 import SurfaceStage from './modules/canvas/SurfaceStage.vue'
 import NoteLayer from './components/NoteLayer.vue'
+import SolarClockBar from './components/SolarClockBar.vue'
+import { useEffect } from './modules/constitution/use-effect'
 import MirrorSelf from './components/MirrorSelf.vue'
 import RoomLockGate from './components/RoomLockGate.vue'
 import GlobalDropDrawer from './components/GlobalDropDrawer.vue'
@@ -1278,6 +1287,11 @@ const effectiveBackground = computed<BackgroundMediaConfig>(() => {
 
 // ---- 房间数据 ----
 const currentRoomId = computed(() => nav.currentRoomId.value)
+// ---- 真太阳时 · 共享时铱条门控（形态① · 弹性条款默认关闭）----
+// ⚠️ 这里用 v-if 提前短路：关闭时连组件都不挂载（而非挂载后自我隐藏），
+//    确保「关闭 = 零开销 + 零 DOM」，是弹性条款的正确落法。
+const { active: solarClockOn } = useEffect('time:solar-clock')
+
 
 // ---- 侧栏细节交互：激活项滑动指示条 + 列表边缘渐隐 ----
 const navScrollRef = ref<HTMLElement | null>(null)
