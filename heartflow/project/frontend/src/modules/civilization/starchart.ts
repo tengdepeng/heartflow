@@ -118,7 +118,7 @@ export interface ProjectOptions {
  * 坐标已归一到「视场半径 = 1」。
  */
 export function projectXingguan<
-  T extends { name: string; mansion: string; ra: string; dec: string; desc: string },
+  T extends { name: string; mansion: string | number; ra: string | number; dec: string | number; desc?: string },
 >(items: readonly T[], opts: ProjectOptions = {}): Array<ProjectedStar & { source: T }> {
   const latDeg = opts.latitude ?? DEFAULT_LATITUDE
   const centerRa = opts.centerRa ?? DEFAULT_CENTER_RA
@@ -143,8 +143,8 @@ export function projectXingguan<
   const out: Array<ProjectedStar & { source: T }> = []
 
   for (const it of items) {
-    const raH = parseRa(it.ra)
-    const decDeg = parseDec(it.dec)
+    const raH = parseRa(String(it.ra))
+    const decDeg = parseDec(String(it.dec))
     if (!Number.isFinite(raH) || !Number.isFinite(decDeg)) continue
 
     const S = toVec(raH, decDeg)
@@ -178,14 +178,14 @@ export function projectXingguan<
 
     out.push({
       name: it.name,
-      mansion: it.mansion,
+      mansion: String(it.mansion),
       x,
       y,
       angularDist,
       altitude,
       azimuth,
       visible: Cdot > 1e-6 && dist <= 1 && altitude > 0,
-      desc: it.desc,
+      desc: it.desc ?? '',
       source: it,
     })
   }

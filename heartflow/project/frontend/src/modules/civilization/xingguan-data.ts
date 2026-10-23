@@ -15,7 +15,7 @@ export interface XingguanItem {
   name: string
   /** 所属二十八宿（如「角宿」） */
   mansion: string
-  /** 赤经（度） */
+  /** 赤经（十进小时，J2000） */
   ra: string
   /** 赤纬（度） */
   dec: string
