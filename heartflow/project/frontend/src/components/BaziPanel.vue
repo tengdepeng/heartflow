@@ -177,10 +177,10 @@ const dayMaster = computed(() => `${chart.value.day.stem}${chart.value.day.stemE
 
 /* ---- 中式氛围（.ac-traditional 门控 · 超级自定义 · 默认开）----
    朱砂点睛（标题） · 描金辅（日柱）。仅改配色，不改布局，不引入重叠。 */
-.ac-traditional .bz-title { color: var(--hf-c-cinnabar); }
+.ac-traditional .bz-title { color: var(--ac-trad-accent); }
 .ac-traditional .bz-pillar.is-day {
-  border-color: rgba(var(--hf-c-gold-rgb), 0.5);
-  background: rgba(var(--hf-c-gold-rgb), 0.1);
+  border-color: rgba(var(--ac-trad-gold-rgb), 0.5);
+  background: rgba(var(--ac-trad-gold-rgb), 0.1);
 }
-.ac-traditional .bz-pillar.is-day .bz-pillar-gz { color: var(--hf-c-gold); }
+.ac-traditional .bz-pillar.is-day .bz-pillar-gz { color: var(--ac-trad-gold); }
 </style>

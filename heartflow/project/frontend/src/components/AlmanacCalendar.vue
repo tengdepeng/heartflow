@@ -37,6 +37,7 @@ import {
 } from '../modules/almanac/calendar'
 import { todayLunar } from '../modules/almanac/lunar'
 import { festivalsOf, nextFestivals, daysUntil } from '../modules/almanac/festival'
+import { getKV, setKV } from '../engine/storage/kv'
 
 const props = withDefaults(
   defineProps<{
@@ -96,7 +97,16 @@ const showFestival = ref(true)
  * 默认开启 —— 用户已确认该视觉方向；关闭则回退到中性原样式（零强制）。
  * 仅经 .ac-traditional 门控消费 --hf-c-* 令牌，不写死任何外观。
  */
-const showTraditional = ref(true)
+const showTraditional = ref(getKV<boolean>('hf:almanac:trad-on', true))
+const traditionalPalette = ref(getKV<string>('hf:almanac:trad-palette', 'vermilion'))
+const tradPalettes = [
+  { id: 'vermilion', name: '朱砂墨韵', swatch: '#c5402e' },
+  { id: 'jade', name: '青绿山水', swatch: '#6e9c8e' },
+  { id: 'gold', name: '金碧辉煌', swatch: '#b07a3c' },
+  { id: 'moon', name: '月白清风', swatch: '#5c84a0' },
+]
+watch(showTraditional, (v) => setKV('hf:almanac:trad-on', v))
+watch(traditionalPalette, (v) => setKV('hf:almanac:trad-palette', v))
 
 /**
  * 弹性宪法门控：`almanac:neutral` = 黄历中性呈现·只呈现不评判（第3条心流第一 /
@@ -221,7 +231,7 @@ watch([year, month], () => {
 </script>
 
 <template>
-  <section class="almanac-cal" data-enter data-test="almanac-cal" :class="{ 'ac-traditional': showTraditional }">
+  <section class="almanac-cal" data-enter data-test="almanac-cal" :class="{ 'ac-traditional': showTraditional, ['ac-pal-' + traditionalPalette]: showTraditional }">
     <!-- 顶部：年月切换 + 显示开关 -->
     <header class="ac-head">
       <div class="ac-nav">
@@ -275,6 +285,21 @@ watch([year, month], () => {
       <label class="ac-opt"><input v-model="showBazi" type="checkbox" data-test="ac-opt-bazi" />四柱</label>
       <label class="ac-opt"><input v-model="showFestival" type="checkbox" data-test="ac-opt-festival" />节日</label>
       <label class="ac-opt"><input v-model="showTraditional" type="checkbox" data-test="ac-opt-traditional" />中式氛围</label>
+      <div v-if="showTraditional" class="ac-palette" role="group" aria-label="中式配色" data-test="ac-palette-group">
+        <button
+          v-for="p in tradPalettes"
+          :key="p.id"
+          type="button"
+          class="ac-palette-chip"
+          :class="{ 'is-active': traditionalPalette === p.id }"
+          :data-test="'ac-palette-' + p.id"
+          :title="p.name"
+          @click="traditionalPalette = p.id"
+        >
+          <span class="ac-palette-dot" :style="{ background: p.swatch }"></span>
+          <span class="ac-palette-name">{{ p.name }}</span>
+        </button>
+      </div>
       <label class="ac-opt"><input v-model="weekStartsMonday" type="checkbox" />周一起始</label>
     </div>
 
@@ -913,28 +938,66 @@ watch([year, month], () => {
   .ac-cell-gz { display: none; }
 }
 
-/* ---- 中式氛围（.ac-traditional 门控 · 超级自定义 · 默认开）----
-   暗底墨韵 · 朱砂点睛 · 描金辅。仅覆盖颜色 / 描边 / 微妙辉光，不改任何布局与定位，
-   故不会引入新的文字或元素重叠。关闭开关即回退到上方中性原样式（零强制）。 */
+/* ---- 中式氛围（.ac-traditional 门控 · 超级自定义 · 默认开 · 多调色板可切换）----
+   配色消费 --ac-trad-accent（主色：今日/大节/标题/罗盘煞冲中心）与 --ac-trad-gold
+   （描金：节气/日柱/喜），由 .ac-pal-* 预设类覆写，用户可切换并持久化；关闭即回中性。 */
 .ac-traditional .ac-cell.is-today {
-  border-color: var(--hf-c-cinnabar);
-  box-shadow: 0 0 0 1px rgba(var(--hf-c-cinnabar-rgb), 0.45), 0 0 14px rgba(var(--hf-c-cinnabar-rgb), 0.2);
+  border-color: var(--ac-trad-accent);
+  box-shadow: 0 0 0 1px rgba(var(--ac-trad-accent-rgb), 0.45), 0 0 14px rgba(var(--ac-trad-accent-rgb), 0.2);
 }
-.ac-traditional .ac-cell.is-today .ac-cell-day { color: var(--hf-c-cinnabar); }
-.ac-traditional .ac-cell-term { color: var(--hf-c-gold); }
+.ac-traditional .ac-cell.is-today .ac-cell-day { color: var(--ac-trad-accent); }
+.ac-traditional .ac-cell-term { color: var(--ac-trad-gold); }
 .ac-traditional .ac-cell-festival { color: rgba(var(--hf-c-rice-rgb), 0.6); }
-.ac-traditional .ac-cell-festival.is-major { color: var(--hf-c-cinnabar); }
+.ac-traditional .ac-cell-festival.is-major { color: var(--ac-trad-accent); }
 .ac-traditional .ac-cell-gz { color: rgba(var(--hf-c-indigo-rgb), 0.85); }
 .ac-traditional .ac-d-shensha-title,
 .ac-traditional .ac-d-fes-name.is-major,
-.ac-traditional .ac-d-dual-title { color: var(--hf-c-cinnabar); }
-.ac-traditional .ac-d-more-sum { color: var(--hf-c-gold); }
+.ac-traditional .ac-d-dual-title { color: var(--ac-trad-accent); }
+.ac-traditional .ac-d-more-sum { color: var(--ac-trad-gold); }
 .ac-traditional .ac-nav-btn:hover,
 .ac-traditional .ac-year-select:hover,
 .ac-traditional .ac-upcoming-item:hover {
-  border-color: var(--hf-c-cinnabar);
-  color: var(--hf-c-cinnabar);
+  border-color: var(--ac-trad-accent);
+  color: var(--ac-trad-accent);
 }
-.ac-traditional .ac-opt input { accent-color: var(--hf-c-cinnabar); }
+.ac-traditional .ac-opt input { accent-color: var(--ac-trad-accent); }
 .ac-traditional .ac-today-hint { color: rgba(var(--hf-c-rice-rgb), 0.5); }
+
+/* ---- 中式配色选择器（超级自定义 · 多调色板可切换 · 持久化）---- */
+.ac-palette {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-left: 6px;
+}
+.ac-palette-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 9px 2px 6px;
+  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.12));
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-secondary, rgba(232, 232, 237, 0.6));
+  font-size: 11px;
+  line-height: 1.5;
+  cursor: pointer;
+  transition: border-color 0.2s var(--hf-ease-base), color 0.2s var(--hf-ease-base);
+}
+.ac-palette-chip:hover {
+  border-color: var(--ac-trad-accent);
+  color: var(--ac-trad-accent);
+}
+.ac-palette-chip.is-active {
+  border-color: var(--ac-trad-accent);
+  color: var(--ac-trad-accent);
+  box-shadow: 0 0 0 1px var(--ac-trad-accent);
+}
+.ac-palette-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+}
 </style>

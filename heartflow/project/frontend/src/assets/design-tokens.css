@@ -397,6 +397,46 @@
   --hf-c-paper-rgb: 29, 24, 19;
 }
 
+/* ---- 中式氛围 · 调色板（超级自定义 · 多配色可切换 · 持久化）----
+   语义变量：主色 accent（点睛/今日/大节/标题/罗盘煞冲中心） + 描金 gold（节气/日柱/喜）。
+   默认 vermilion 朱砂墨韵；下方 .ac-pal-* 覆写即切换主调，零硬编码外观。
+   仅经 .ac-traditional 门控消费；关闭即回中性原样式。 */
+:root {
+  --ac-trad-accent: #c5402e;
+  --ac-trad-accent-rgb: 197, 64, 46;
+  --ac-trad-gold: #d4a574;
+  --ac-trad-gold-rgb: 212, 165, 116;
+}
+
+/* 朱砂墨韵（默认） */
+.ac-pal-vermilion {
+  --ac-trad-accent: #c5402e;
+  --ac-trad-accent-rgb: 197, 64, 46;
+  --ac-trad-gold: #d4a574;
+  --ac-trad-gold-rgb: 212, 165, 116;
+}
+/* 青绿山水 */
+.ac-pal-jade {
+  --ac-trad-accent: #6e9c8e;
+  --ac-trad-accent-rgb: 110, 156, 142;
+  --ac-trad-gold: #d4a574;
+  --ac-trad-gold-rgb: 212, 165, 116;
+}
+/* 金碧辉煌 */
+.ac-pal-gold {
+  --ac-trad-accent: #b07a3c;
+  --ac-trad-accent-rgb: 176, 122, 60;
+  --ac-trad-gold: #c5402e;
+  --ac-trad-gold-rgb: 197, 64, 46;
+}
+/* 月白清风 */
+.ac-pal-moon {
+  --ac-trad-accent: #5c84a0;
+  --ac-trad-accent-rgb: 92, 132, 160;
+  --ac-trad-gold: #cdd6e0;
+  --ac-trad-gold-rgb: 205, 214, 224;
+}
+
 /* ---- 全局重置 ---- */
 * {
   margin: 0;

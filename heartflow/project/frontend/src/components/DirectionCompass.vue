@@ -371,10 +371,10 @@ function diamondPoints(p: { x: number; y: number }): string {
 
 /* ---- 中式氛围（.ac-traditional 门控 · 超级自定义 · 默认开）----
    朱砂点睛 · 描金辅 · 靛青竹青赭石紫分职。仅改配色，不改几何，故不引入重叠。 */
-.ac-traditional .dc { --dc-sha: var(--hf-c-cinnabar); }
-.ac-traditional .dc-arrow--xi { stroke: var(--hf-c-gold); }
-.ac-traditional .dc-arrow-label--xi { fill: var(--hf-c-gold); }
-.ac-traditional .dc-dot--xi { background: var(--hf-c-gold); }
+.ac-traditional .dc { --dc-sha: var(--ac-trad-accent); }
+.ac-traditional .dc-arrow--xi { stroke: var(--ac-trad-gold); }
+.ac-traditional .dc-arrow-label--xi { fill: var(--ac-trad-gold); }
+.ac-traditional .dc-dot--xi { background: var(--ac-trad-gold); }
 .ac-traditional .dc-arrow--cai { stroke: var(--hf-c-jade); }
 .ac-traditional .dc-arrow-label--cai { fill: var(--hf-c-jade); }
 .ac-traditional .dc-dot--cai { background: var(--hf-c-jade); }
@@ -383,7 +383,7 @@ function diamondPoints(p: { x: number; y: number }): string {
 .ac-traditional .dc-dot--fu { background: var(--hf-c-iris); }
 .ac-traditional .dc-dot--sansha,
 .ac-traditional .dc-dot--wuhuang { background: var(--hf-c-ochre); }
-.ac-traditional .dc-hub { stroke: var(--hf-c-cinnabar); }
+.ac-traditional .dc-hub { stroke: var(--ac-trad-accent); }
 
 /* ---- 文字光晕（防叠字）----
    所有 SVG 文字统一加「背景色描边」光晕：即便两标签在同角度/同半径相压，
