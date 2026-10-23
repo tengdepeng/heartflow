@@ -107,9 +107,12 @@ const tradPalettes = [
 ]
 /** 墨韵宣纸底（包1）：独立开关，默认开、可关、持久化；关掉只留配色不留纸纹。 */
 const showPaperTexture = ref(getKV<boolean>('hf:almanac:trad-texture', true))
+/** 朱砂钤印（包2）：独立开关，默认开、可关、持久化；关掉只留配色不留印章。 */
+const showSeal = ref(getKV<boolean>('hf:almanac:trad-seal', true))
 watch(showTraditional, (v) => setKV('hf:almanac:trad-on', v))
 watch(traditionalPalette, (v) => setKV('hf:almanac:trad-palette', v))
 watch(showPaperTexture, (v) => setKV('hf:almanac:trad-texture', v))
+watch(showSeal, (v) => setKV('hf:almanac:trad-seal', v))
 
 /**
  * 弹性宪法门控：`almanac:neutral` = 黄历中性呈现·只呈现不评判（第3条心流第一 /
@@ -238,7 +241,7 @@ watch([year, month], () => {
     class="almanac-cal"
     data-enter
     data-test="almanac-cal"
-    :class="{ 'ac-traditional': showTraditional, 'ac-texture': showTraditional && showPaperTexture, ['ac-pal-' + traditionalPalette]: showTraditional }"
+    :class="{ 'ac-traditional': showTraditional, 'ac-texture': showTraditional && showPaperTexture, 'ac-seal': showTraditional && showSeal, ['ac-pal-' + traditionalPalette]: showTraditional }"
   >
     <!-- 顶部：年月切换 + 显示开关 -->
     <header class="ac-head">
@@ -309,6 +312,7 @@ watch([year, month], () => {
         </button>
       </div>
       <label v-if="showTraditional" class="ac-opt"><input v-model="showPaperTexture" type="checkbox" data-test="ac-opt-texture" />墨韵纸底</label>
+      <label v-if="showTraditional" class="ac-opt"><input v-model="showSeal" type="checkbox" data-test="ac-opt-seal" />朱砂钤印</label>
       <label class="ac-opt"><input v-model="weekStartsMonday" type="checkbox" />周一起始</label>
     </div>
 
@@ -1033,6 +1037,39 @@ watch([year, month], () => {
     rgba(var(--ac-trad-accent-rgb), calc(var(--ac-trad-ink) * 0.5)) 0%,
     rgba(var(--ac-trad-accent-rgb), 0) 62%
   );
+}
+
+/* ---- 包2 · 朱砂钤印（.ac-traditional + .ac-seal 双门控；独立开关，关掉只留配色）----
+   印章语义分三级：今日=朱砂实底方印（点睛）/ 大节=朱砂描边方印 / 节气=描金描边方印。
+   ⚠️ 防重叠红线：今日印**纵向 padding 为 0**（只横向 0 4px）⇒ 不增高、不撑格、零布局位移；
+   节气/大节是绝对定位角标，padding 仅 1px 2px 且不改 nowrap ⇒ 不引入新的重叠来源。
+   罗盘中心日干支的方印为 SVG rect（26×26，半对角 18.4 < R_HUB 20 ⇒ 不越界）。 */
+.ac-traditional.ac-seal .ac-cell.is-today .ac-cell-day {
+  display: inline-block;
+  padding: 0 3px;
+  border-radius: 2px;
+  background: linear-gradient(
+    180deg,
+    rgba(var(--ac-trad-accent-rgb), 0.95) 0%,
+    rgba(var(--ac-trad-accent-rgb), 0.74) 100%
+  );
+  color: var(--hf-c-rice);
+  letter-spacing: 0.02em;
+  box-shadow: 0 0 0 1px rgba(var(--ac-trad-accent-rgb), 0.55), 0 0 8px rgba(var(--ac-trad-accent-rgb), 0.3);
+}
+/* 角标印（节气/大节）：描边用 inset box-shadow 而非 border，纵向 padding 为 0
+   ⇒ 印面视觉完整但**盒子纵向零增长、横向仅 +2px**，不侵入相邻角标与日期数字。 */
+.ac-traditional.ac-seal .ac-cell-term {
+  padding: 0 1px;
+  border-radius: 2px;
+  background: rgba(var(--ac-trad-gold-rgb), 0.12);
+  box-shadow: inset 0 0 0 1px rgba(var(--ac-trad-gold-rgb), 0.7);
+}
+.ac-traditional.ac-seal .ac-cell-festival.is-major {
+  padding: 0 1px;
+  border-radius: 2px;
+  background: rgba(var(--ac-trad-accent-rgb), 0.14);
+  box-shadow: inset 0 0 0 1px rgba(var(--ac-trad-accent-rgb), 0.8);
 }
 
 /* ---- 中式配色选择器（超级自定义 · 多调色板可切换 · 持久化）---- */

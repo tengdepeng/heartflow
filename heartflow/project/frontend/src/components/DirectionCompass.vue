@@ -266,7 +266,9 @@ function diamondPoints(p: { x: number; y: number }): string {
       <circle :cx="chongMark.p.x" :cy="chongMark.p.y" r="9" class="dc-chong" />
       <text :x="chongMark.label.x" :y="chongMark.label.y + 4" class="dc-chong-label dc-text">冲{{ dayBranch }}</text>
 
-      <!-- 中心：日干支 -->
+      <!-- 中心：日干支。钤印方底 26×26（半对角 18.4 < R_HUB 20 ⇒ 不越界），
+           默认隐藏，仅 .ac-traditional.ac-seal（中式+钤印双开）下显示；DOM 顺序在文字之前 ⇒ 不遮挡文字。 -->
+      <rect :x="CX - 13" :y="CY - 13" width="26" height="26" rx="3" class="dc-seal" />
       <circle :cx="CX" :cy="CY" :r="R_HUB" class="dc-hub" />
       <text :x="CX" :y="CY - 1" class="dc-hub-gz dc-text">{{ ganzhi }}</text>
       <text :x="CX" :y="CY + 11" class="dc-hub-sub dc-text">日干支</text>
@@ -384,6 +386,17 @@ function diamondPoints(p: { x: number; y: number }): string {
 .ac-traditional .dc-dot--sansha,
 .ac-traditional .dc-dot--wuhuang { background: var(--hf-c-ochre); }
 .ac-traditional .dc-hub { stroke: var(--ac-trad-accent); }
+
+/* 包2 · 中心日干支钤印：默认不显示（中性态零变化），双门控开启后化为朱砂方印 + 描金边 */
+.dc-seal { display: none; }
+.ac-traditional.ac-seal .dc-seal {
+  display: inline;
+  fill: rgba(var(--ac-trad-accent-rgb), 0.9);
+  stroke: rgba(var(--ac-trad-gold-rgb), 0.65);
+  stroke-width: 0.8;
+}
+.ac-traditional.ac-seal .dc-hub-gz { fill: var(--hf-c-rice); }
+.ac-traditional.ac-seal .dc-hub-sub { fill: rgba(var(--hf-c-rice-rgb), 0.72); }
 
 /* ---- 文字光晕（防叠字）----
    所有 SVG 文字统一加「背景色描边」光晕：即便两标签在同角度/同半径相压，
