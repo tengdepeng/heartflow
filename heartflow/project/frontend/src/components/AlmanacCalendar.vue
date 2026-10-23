@@ -105,8 +105,11 @@ const tradPalettes = [
   { id: 'gold', name: '金碧辉煌', swatch: '#b07a3c' },
   { id: 'moon', name: '月白清风', swatch: '#5c84a0' },
 ]
+/** 墨韵宣纸底（包1）：独立开关，默认开、可关、持久化；关掉只留配色不留纸纹。 */
+const showPaperTexture = ref(getKV<boolean>('hf:almanac:trad-texture', true))
 watch(showTraditional, (v) => setKV('hf:almanac:trad-on', v))
 watch(traditionalPalette, (v) => setKV('hf:almanac:trad-palette', v))
+watch(showPaperTexture, (v) => setKV('hf:almanac:trad-texture', v))
 
 /**
  * 弹性宪法门控：`almanac:neutral` = 黄历中性呈现·只呈现不评判（第3条心流第一 /
@@ -231,7 +234,12 @@ watch([year, month], () => {
 </script>
 
 <template>
-  <section class="almanac-cal" data-enter data-test="almanac-cal" :class="{ 'ac-traditional': showTraditional, ['ac-pal-' + traditionalPalette]: showTraditional }">
+  <section
+    class="almanac-cal"
+    data-enter
+    data-test="almanac-cal"
+    :class="{ 'ac-traditional': showTraditional, 'ac-texture': showTraditional && showPaperTexture, ['ac-pal-' + traditionalPalette]: showTraditional }"
+  >
     <!-- 顶部：年月切换 + 显示开关 -->
     <header class="ac-head">
       <div class="ac-nav">
@@ -300,6 +308,7 @@ watch([year, month], () => {
           <span class="ac-palette-name">{{ p.name }}</span>
         </button>
       </div>
+      <label v-if="showTraditional" class="ac-opt"><input v-model="showPaperTexture" type="checkbox" data-test="ac-opt-texture" />墨韵纸底</label>
       <label class="ac-opt"><input v-model="weekStartsMonday" type="checkbox" />周一起始</label>
     </div>
 
@@ -962,6 +971,69 @@ watch([year, month], () => {
 }
 .ac-traditional .ac-opt input { accent-color: var(--ac-trad-accent); }
 .ac-traditional .ac-today-hint { color: rgba(var(--hf-c-rice-rgb), 0.5); }
+
+/* ---- 包1 · 墨韵宣纸底（.ac-traditional + .ac-texture 双门控；独立开关，关掉只留配色）----
+   宣纸颗粒走内联 SVG 噪声（--ac-trad-noise），墨晕走 radial-gradient 随主色染；
+   两者都用 z-index:-1 的伪元素 ⇒ 位于容器背景之上、内容之下，**不遮挡任何文字与交互**，
+   且不新增 DOM、不参与布局 ⇒ 零布局位移、零重叠风险。强度按容器层级递减：
+   主卡（满）> 八字子卡（0.8×）> 罗盘（0.6×，图形区保持清爽）。 */
+.almanac-cal.ac-traditional.ac-texture { position: relative; }
+.almanac-cal.ac-traditional.ac-texture::before,
+.almanac-cal.ac-traditional.ac-texture::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: inherit;
+}
+.almanac-cal.ac-traditional.ac-texture::before {
+  background-image: var(--ac-trad-noise);
+  background-size: 160px 160px;
+  opacity: var(--ac-trad-texture);
+}
+.almanac-cal.ac-traditional.ac-texture::after {
+  background: radial-gradient(
+    ellipse 92% 62% at 50% -8%,
+    rgba(var(--ac-trad-accent-rgb), var(--ac-trad-ink)) 0%,
+    rgba(var(--ac-trad-accent-rgb), 0) 72%
+  );
+}
+/* 子卡（八字）与罗盘：继承主卡设定，各自降强度 */
+.ac-traditional.ac-texture .bz,
+.ac-traditional.ac-texture .dc { position: relative; }
+.ac-traditional.ac-texture .bz::before,
+.ac-traditional.ac-texture .dc::before,
+.ac-traditional.ac-texture .bz::after,
+.ac-traditional.ac-texture .dc::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: inherit;
+}
+.ac-traditional.ac-texture .bz::before,
+.ac-traditional.ac-texture .dc::before {
+  background-image: var(--ac-trad-noise);
+  background-size: 160px 160px;
+}
+.ac-traditional.ac-texture .bz::before { opacity: calc(var(--ac-trad-texture) * 0.8); }
+.ac-traditional.ac-texture .dc::before { opacity: calc(var(--ac-trad-texture) * 0.6); }
+.ac-traditional.ac-texture .bz::after {
+  background: radial-gradient(
+    ellipse 80% 70% at 50% 0%,
+    rgba(var(--ac-trad-accent-rgb), calc(var(--ac-trad-ink) * 0.75)) 0%,
+    rgba(var(--ac-trad-accent-rgb), 0) 70%
+  );
+}
+.ac-traditional.ac-texture .dc::after {
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(var(--ac-trad-accent-rgb), calc(var(--ac-trad-ink) * 0.5)) 0%,
+    rgba(var(--ac-trad-accent-rgb), 0) 62%
+  );
+}
 
 /* ---- 中式配色选择器（超级自定义 · 多调色板可切换 · 持久化）---- */
 .ac-palette {
