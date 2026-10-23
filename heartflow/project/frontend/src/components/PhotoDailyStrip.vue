@@ -118,7 +118,7 @@ const todayMoment = computed<IPhotoDailyMoment | null>(
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--hf-overlay-white-4);
   font-size: var(--hf-f-lg);
 }
 .pd-daily-date {

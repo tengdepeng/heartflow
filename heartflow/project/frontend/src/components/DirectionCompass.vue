@@ -355,13 +355,13 @@ function diamondPoints(p: { x: number; y: number }): string {
 .dc-alt { color: rgba(var(--text-primary-rgb), 0.42); margin-left: var(--hf-s-xs); font-size: 10px; }
 
 /* ---- 指针 / 图例 配色：class 驱动（裸 hex 收敛到令牌，浅底自适应） ---- */
-.dc-arrow--xi { stroke: #d4a574; }
+.dc-arrow--xi { stroke: var(--accent); }
 .dc-arrow--cai { stroke: #6fb6a6; }
 .dc-arrow--fu { stroke: #a98bd0; }
-.dc-arrow-label--xi { fill: #d4a574; }
+.dc-arrow-label--xi { fill: var(--accent); }
 .dc-arrow-label--cai { fill: #6fb6a6; }
 .dc-arrow-label--fu { fill: #a98bd0; }
-.dc-dot--xi { background: #d4a574; }
+.dc-dot--xi { background: var(--accent); }
 .dc-dot--cai { background: #6fb6a6; }
 .dc-dot--fu { background: #a98bd0; }
 .dc-dot--sansha { background: #d85a30; }

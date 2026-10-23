@@ -192,7 +192,7 @@ onUnmounted(() => {
 }
 .pd-slideshow-caption {
   flex: 1;
-  color: var(--hf-f-primary, #e8e0d8);
+  color: var(--hf-f-primary, var(--text-primary));
   font-size: var(--hf-f-base);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -201,13 +201,13 @@ onUnmounted(() => {
 .pd-slideshow-progress {
   height: var(--hf-s-xxs);
   border-radius: var(--hf-r-pill);
-  background: rgba(255, 255, 255, 0.12);
+  background: var(--hf-overlay-white-8);
   overflow: hidden;
 }
 .pd-slideshow-progress-fill {
   height: 100%;
   background: var(--hf-primary, #c8b8a0);
-  transition: width 100ms linear;
+  transition: width 100ms var(--hf-ease-linear);
 }
 .pd-slideshow-bar {
   display: flex;

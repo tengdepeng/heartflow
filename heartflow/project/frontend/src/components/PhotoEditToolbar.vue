@@ -153,7 +153,7 @@ function reset() {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(0, 0, 0, 0.35);
+  background: var(--hf-overlay-black-10);
   border-radius: var(--hf-r-md);
   overflow: hidden;
   margin-bottom: var(--hf-s-md);
@@ -162,7 +162,7 @@ function reset() {
   max-width: 100%;
   max-height: 100%;
   object-fit: contain;
-  transition: transform 0.15s ease;
+  transition: transform 0.15s var(--hf-ease-base);
 }
 .pd-edit-row {
   display: flex;

@@ -819,7 +819,7 @@ const enclosures = THREE_ENCLOSURES
   display: block;
   margin-bottom: var(--hf-s-xs);
   font-size: var(--hf-f-xs);
-  color: var(--text-dim, rgba(232, 224, 216, 0.7));
+  color: var(--text-dim, var(--text-bright));
 }
 .sc-ctl span { display: block; margin-bottom: var(--hf-s-xxs); }
 .sc-ctl input[type='range'] { width: 100%; }
@@ -834,7 +834,7 @@ const enclosures = THREE_ENCLOSURES
   padding: var(--hf-s-xs) 9px;
   font-size: var(--hf-f-xs);
   color: var(--text-dim, rgba(232, 224, 216, 0.75));
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--hf-overlay-white-2);
   border: 1px solid rgba(212, 165, 116, 0.18);
   border-radius: var(--hf-r-pill);
   cursor: pointer;
@@ -847,6 +847,6 @@ const enclosures = THREE_ENCLOSURES
 .sc-meta {
   margin: var(--hf-s-sm) 0 0;
   font-size: var(--hf-f-xs);
-  color: var(--text-dim, rgba(232, 224, 216, 0.55));
+  color: var(--text-dim, var(--text-secondary));
 }
 </style>

@@ -25,7 +25,7 @@ defineProps<{
   padding: var(--hf-s-lg);
   border-radius: var(--hf-r-lg);
   border: 1px solid rgba(140, 160, 190, 0.18);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
 }
 .pd-ritual-icon {
   font-size: var(--hf-f-2xl);

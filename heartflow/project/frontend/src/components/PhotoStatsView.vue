@@ -210,7 +210,7 @@ applyPreset('this-year')
   flex-direction: column;
   gap: var(--hf-s-xxs);
   padding: var(--hf-s-sm);
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--hf-overlay-white-2);
   border-radius: var(--hf-r-sm);
 }
 .pd-stats-card-label {
@@ -260,7 +260,7 @@ applyPreset('this-year')
   transition: height var(--hf-duration-sm) var(--hf-ease-base);
 }
 .pd-stats-bar-fill.is-zero {
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--hf-overlay-white-6);
 }
 .pd-stats-bar-label {
   font-size: var(--hf-f-micro);
