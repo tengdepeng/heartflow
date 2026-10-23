@@ -36,6 +36,8 @@ function ph(over: Partial<PhotoEntry> = {}): PhotoEntry {
     images: ['A', 'B'],
     thumbs: ['a', 'b'],
     captions: ['', ''],
+    tags: [[], []],
+    edits: [null, null],
     caption: '',
     createdAt: `${D1}T12:00:00.000Z`,
     ...over,

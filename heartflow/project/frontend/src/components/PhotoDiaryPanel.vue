@@ -73,31 +73,194 @@
     <div class="pd-block pd-backup">
       <button class="pd-btn" @click="exportBackup">导出备份</button>
       <button class="pd-btn" @click="pickImport">导入备份</button>
+      <button class="pd-btn" data-test="pd-trash-open" @click="viewMode = 'trash'">🗑 回收站<span v-if="trashCount"> ({{ trashCount }})</span></button>
+      <span class="pd-backup-sep" />
+      <button class="pd-btn" data-test="pd-export-zip" @click="onExportZip()">⬇ 导出 zip</button>
+      <button class="pd-btn" data-test="pd-export-pdf" @click="onExportPdf()">🖨 导出 PDF</button>
       <input ref="importInput" type="file" accept="application/json,.json" class="pd-file" @change="onImport" />
     </div>
 
-    <!-- 画廊：模式切换（长廊 / 按月 / 日历 / 收藏册） -->
-    <div v-if="diary.entries.value.length" class="pd-block">
+    <!-- T05 生活的仪式感：四态提示卡（今日未记 / 已记 / 命中里程碑 / 长期未记） -->
+    <div v-if="diary.entries.value.length || ritualCue.kind === 'record-now'" class="pd-block">
+      <PhotoRitualCard :cue="ritualCue" />
+    </div>
+
+    <!-- 画廊：模式切换（长廊 / 按月 / 日历 / 收藏册 / 回收站） -->
+    <div v-if="diary.entries.value.length || trashCount > 0" class="pd-block">
       <div class="pd-mode-bar">
         <button class="pd-mode" :class="{ active: viewMode === 'corridor' }" data-test="pd-mode-corridor" @click="viewMode = 'corridor'">长廊</button>
         <button class="pd-mode" :class="{ active: viewMode === 'month' }" data-test="pd-mode-month" @click="viewMode = 'month'">按月</button>
         <button class="pd-mode" :class="{ active: viewMode === 'calendar' }" data-test="pd-mode-calendar" @click="viewMode = 'calendar'">日历</button>
         <button class="pd-mode" :class="{ active: viewMode === 'map' }" data-test="pd-mode-map" @click="viewMode = 'map'">地图</button>
         <button class="pd-mode" :class="{ active: viewMode === 'album' }" data-test="pd-mode-album" @click="viewMode = 'album'">收藏册</button>
+        <button class="pd-mode" :class="{ active: viewMode === 'favorites' }" data-test="pd-mode-favorites" @click="viewMode = 'favorites'">最爱 ★</button>
+        <button class="pd-mode" :class="{ active: viewMode === 'daily' }" data-test="pd-mode-daily" @click="viewMode = 'daily'">每日一瞬</button>
+        <button class="pd-mode" :class="{ active: viewMode === 'tags' }" data-test="pd-mode-tags" @click="viewMode = 'tags'">标签</button>
+        <button class="pd-mode" :class="{ active: viewMode === 'stats' }" data-test="pd-mode-stats" @click="viewMode = 'stats'">统计</button>
+        <button class="pd-btn pd-mini" data-test="pd-slideshow-open" @click="openSlideshow">▶ 放映</button>
       </div>
 
-      <!-- 长廊：全部照片扁平画廊（相册长廊） -->
-      <div v-if="viewMode === 'corridor'" class="pd-corridor">
+      <!-- T05 筛选栏：只作用于长廊 / 按月 / 收藏册（A7） -->
+      <div v-if="filterableView" class="pd-filter" data-test="pd-filter">
+        <input
+          v-model="photoFilter.keyword"
+          class="pd-input pd-caption"
+          data-test="pd-filter-keyword"
+          placeholder="搜索说明 / 标签"
+        />
+        <input v-model="photoFilter.dateFrom" type="date" class="pd-input pd-caption" data-test="pd-filter-from" />
+        <span class="pd-hint">至</span>
+        <input v-model="photoFilter.dateTo" type="date" class="pd-input pd-caption" data-test="pd-filter-to" />
+        <select v-model="photoFilter.albumId" class="pd-input pd-caption" data-test="pd-filter-album">
+          <option :value="undefined">全部相册</option>
+          <option :value="null">未分类</option>
+          <option v-for="a in albums" :key="a.id" :value="a.id">{{ a.name }}</option>
+        </select>
+        <label class="pd-filter-fav">
+          <input v-model="photoFilter.favoriteOnly" type="checkbox" data-test="pd-filter-fav" />
+          只看最爱
+        </label>
+        <button v-if="filterActive" class="pd-btn pd-mini" data-test="pd-filter-reset" @click="resetFilter">清除筛选</button>
+        <span v-if="filterActive" class="pd-hint" data-test="pd-filter-count">命中 {{ filteredEntriesList.length }} 天</span>
+      </div>
+
+      <!-- 回收站：软删除的照片，可恢复 / 永久删除 / 清空 -->
+      <template v-if="viewMode === 'trash'">
+        <div class="pd-album-head">
+          <button class="pd-btn pd-mini" data-test="pd-trash-back" @click="viewMode = 'month'">‹ 返回</button>
+          <span class="pd-album-title">回收站 · {{ trashCount }} 项 · {{ retentionDays }} 天内可恢复</span>
+          <button v-if="trashCount" class="pd-btn pd-mini pd-danger" data-test="pd-trash-empty" @click="emptyTrashAll">清空</button>
+        </div>
+        <div v-if="trashList.length" class="pd-album-grid">
+          <div v-for="t in trashList" :key="t.id" class="pd-album-card" data-test="pd-trash-card">
+            <div class="pd-album-cover">
+              <PhotoTile v-if="t.thumbs[0] || t.images[0]" class="pd-img" :src="t.thumbs[0] || t.images[0]" alt="回收站照片" />
+              <span v-else class="pd-album-cover-empty">📷</span>
+            </div>
+            <div class="pd-album-meta">
+              <span class="pd-album-name">{{ t.date }}<small v-if="typeof t.originalIndex === 'number'"> · 单图</small></span>
+              <span class="pd-album-count">{{ t.images.length }} 张</span>
+            </div>
+            <div class="pd-album-head">
+              <button class="pd-btn pd-mini" data-test="pd-trash-restore" @click="restoreTrash(t.id)">恢复</button>
+              <button class="pd-btn pd-mini pd-danger" data-test="pd-trash-purge" @click="purgeTrash(t.id)">删除</button>
+            </div>
+          </div>
+        </div>
+        <p v-else class="pd-hint">回收站是空的。删除的照片会在这里保留 {{ retentionDays }} 天。</p>
+      </template>
+
+      <!-- 长廊：全部照片扁平画廊（相册长廊）；支持多选批量操作 -->
+      <div v-else-if="viewMode === 'corridor'" class="pd-corridor">
+        <div class="pd-corridor-bar">
+          <button
+            class="pd-btn pd-mini"
+            :class="{ 'is-active': multiSelect }"
+            data-test="pd-multi-toggle"
+            @click="toggleMultiSelect"
+          >
+            {{ multiSelect ? '退出多选' : '多选' }}
+          </button>
+          <template v-if="multiSelect">
+            <span class="pd-hint" data-test="pd-sel-count">已选 {{ selectedCount }} / {{ corridorPhotos.length }}</span>
+            <button class="pd-btn pd-mini" data-test="pd-sel-all" @click="selectAllCorridor">全选</button>
+            <button class="pd-btn pd-mini" data-test="pd-sel-clear" @click="clearSelection">取消选择</button>
+          </template>
+        </div>
+
+        <div v-if="multiSelect && selectedCount > 0" class="pd-sel-toolbar" data-test="pd-sel-toolbar">
+          <button class="pd-btn pd-mini pd-danger" data-test="pd-batch-del" @click="batchDelete">批量删除</button>
+          <select v-model="selAlbumId" class="pd-input pd-caption" data-test="pd-batch-album-select">
+            <option value="">（不归入相册）</option>
+            <option v-for="a in albums" :key="a.id" :value="a.id">{{ a.name }}</option>
+          </select>
+          <button class="pd-btn pd-mini" data-test="pd-batch-album" @click="batchAssignAlbum">按天归入相册</button>
+          <input
+            v-model="selCaptionText"
+            class="pd-input pd-caption"
+            data-test="pd-batch-caption-input"
+            placeholder="批量说明"
+          />
+          <button class="pd-btn pd-mini" data-test="pd-batch-caption" @click="batchCaption">批量加说明</button>
+        </div>
+
         <div
           v-for="p in corridorPhotos"
           :key="`${p.date}-${p.index}`"
           class="pd-corridor-item"
-          @click="openViewer(p.date, p.index)"
+          :class="{ 'is-selected': multiSelect && isSelected(p.date, p.image) }"
+          data-test="pd-corridor-item"
+          @click="multiSelect ? toggleSelect(p.date, p.image) : openViewer(p.date, p.index)"
         >
           <PhotoTile class="pd-img" :src="p.thumb" alt="照片" />
+          <span v-if="multiSelect" class="pd-sel-badge" data-test="pd-sel-badge">{{
+            isSelected(p.date, p.image) ? '✓' : ''
+          }}</span>
         </div>
         <p v-if="!corridorPhotos.length" class="pd-hint">还没有照片。</p>
       </div>
+
+      <!-- 最爱：收藏照片的智能相册（对标 Google Photos「精选」） -->
+      <template v-else-if="viewMode === 'favorites'">
+        <div v-if="favoritePhotos.length" class="pd-corridor" data-test="pd-favorites">
+          <div
+            v-for="p in favoritePhotos"
+            :key="`${p.date}-${p.index}`"
+            class="pd-corridor-item"
+            data-test="pd-fav-item"
+            @click="openViewer(p.date, p.index)"
+          >
+            <PhotoTile class="pd-img" :src="p.thumb" alt="收藏照片" />
+            <span class="pd-sel-badge">★</span>
+          </div>
+        </div>
+        <p v-else class="pd-hint">还没有收藏照片。在全屏查看里点「★ 收藏」即可收藏。</p>
+      </template>
+
+      <!-- 每日一瞬：每天一张，正序横排；可把今天的一张设为今日一瞬 -->
+      <template v-else-if="viewMode === 'daily'">
+        <PhotoDailyStrip
+          :moments="dailyMoments"
+          :today-key="todayKeyStr"
+          :today-entry="diary.getByDate(todayKeyStr)"
+          data-test="pd-daily"
+          @open="(d: string, i: number) => openViewer(d, i)"
+          @set-pick="(d: string, i: number) => setDailyPickAt(d, i)"
+        />
+      </template>
+
+      <!-- 标签：全部标签 + 计数；点标签即按该标签筛选长廊 -->
+      <template v-else-if="viewMode === 'tags'">
+        <div class="pd-tags" data-test="pd-tags">
+          <div class="pd-album-head">
+            <span class="pd-album-title">标签 · {{ allTagCounts.length }} 个</span>
+          </div>
+          <div v-if="tagGroups.length" class="pd-tag-groups">
+            <div v-for="g in tagGroups" :key="g.tag" class="pd-tag-group">
+              <button class="pd-tag-chip" :data-test="'pd-tag-' + g.tag" @click="filterByTag(g.tag)">
+                #{{ g.tag }} <small>{{ g.slides.length }}</small>
+              </button>
+              <div class="pd-corridor pd-tag-slides">
+                <div
+                  v-for="s in g.slides"
+                  :key="s.key"
+                  class="pd-corridor-item"
+                  :data-test="'pd-tag-slide-' + s.key"
+                  @click="openViewer(s.date, s.index)"
+                >
+                  <PhotoTile class="pd-img" :src="s.thumb || s.image" :alt="s.caption || g.tag" />
+                </div>
+              </div>
+            </div>
+          </div>
+          <p v-else class="pd-hint">还没有标签。在全屏查看里给照片打上第一个标签。</p>
+        </div>
+      </template>
+
+      <!-- 统计：按张 / 按天 / 按月 / 按年 / 自定义时间段（对标 Day One Insights） -->
+      <template v-else-if="viewMode === 'stats'">
+        <PhotoStatsView :entries="diary.entries.value" :streak="streak" :today-key="todayKeyStr" />
+      </template>
 
       <!-- 日历：连续记录 + 月历网格 + 近一年热力 + 那年今日（对标 Day One / 一本日记） -->
       <div v-else-if="viewMode === 'calendar'" class="pd-calendar" data-test="pd-calendar">
@@ -257,6 +420,9 @@
           <input v-model="renameAlbumName" class="pd-input pd-caption pd-album-rename-input" data-test="pd-album-rename-input" />
           <button class="pd-btn pd-mini" data-test="pd-album-rename" @click="renameCurrentAlbum">改名</button>
           <button class="pd-btn pd-mini pd-danger" data-test="pd-album-del" @click="deleteCurrentAlbum">删除相册</button>
+          <span class="pd-backup-sep" />
+          <button class="pd-btn pd-mini" data-test="pd-album-export-zip" @click="onExportZip(selectedAlbumId)">⬇ 导出 zip</button>
+          <button class="pd-btn pd-mini" data-test="pd-album-export-pdf" @click="onExportPdf(selectedAlbumId)">🖨 导出 PDF</button>
         </div>
         <span class="pd-block-label">照片墙 <small class="pd-tip">拖动缩略图可排序 · 点击可写单图说明</small></span>
         <template v-for="group in visibleGroups" :key="group.key">
@@ -344,16 +510,41 @@
     </div>
     <p v-else class="pd-hint">还没有照片日记。选几张图片记录今天吧。</p>
 
-    <!-- 全屏查看（含逐图说明编辑 / 排序 / 删除） -->
+    <!-- 全屏查看（含逐图说明编辑 / 排序 / 删除 / T06-1 缩放手势） -->
     <Teleport to="body">
       <div v-if="viewer.open && viewerEntry" class="pd-viewer" @click="closeViewer">
-        <img :src="viewerEntry.images[viewer.index]" class="pd-viewer-img" alt="照片日记全屏" />
+        <div
+          ref="stageEl"
+          class="pd-viewer-stage"
+          data-test="pd-viewer-stage"
+          :data-zoom="viewerZoom.scale.toFixed(2)"
+          @wheel.prevent="onViewerWheel"
+          @dblclick="onViewerDblClick"
+          @pointerdown="onViewerPointerDown"
+          @pointermove="onViewerPointerMove"
+          @pointerup="onViewerPointerUp"
+          @pointercancel="onViewerPointerUp"
+          @click="onStageClick"
+        >
+          <img :src="viewerEntry.images[viewer.index]" class="pd-viewer-img" :style="viewerImgStyle" alt="照片日记全屏" />
+          <span v-if="viewerZoom.scale > 1.01" class="pd-viewer-zoom-badge" data-test="pd-viewer-zoom-badge">{{ viewerZoom.scale.toFixed(1) }}× · 双击复位</span>
+        </div>
         <div class="pd-viewer-bar" @click.stop>
           <span class="pd-viewer-idx">{{ viewer.index + 1 }} / {{ viewerEntry.images.length }}</span>
           <button class="pd-btn" :disabled="viewerEntry.images.length < 2" @click="step(-1)">‹ 上一张</button>
           <button class="pd-btn" :disabled="viewerEntry.images.length < 2" @click="step(1)">下一张 ›</button>
           <button class="pd-btn" :disabled="viewer.index === 0" @click="shift(-1)">前移</button>
           <button class="pd-btn" :disabled="viewer.index >= viewerEntry.images.length - 1" @click="shift(1)">后移</button>
+          <button class="pd-btn" data-test="pd-edit-open" @click.stop="openEditor(viewer.date, viewer.index)">✎ 编辑</button>
+          <button class="pd-btn" data-test="pd-export-single" @click.stop="onExportSingle(viewer.date, viewer.index)">⬇ 导出此张</button>
+          <button
+            class="pd-btn"
+            :class="{ 'pd-fav-on': viewerFavorite }"
+            data-test="pd-fav-toggle"
+            @click="toggleViewerFavorite"
+          >
+            {{ viewerFavorite ? '★ 已收藏' : '☆ 收藏' }}
+          </button>
           <button class="pd-btn pd-danger" @click="removeCurrent">删除此图</button>
           <button class="pd-btn pd-journal" data-test="pd-send-journal" @click.stop="sendToJournal(viewer.date, viewer.index)">📔 收入手札</button>
           <button v-if="viewMode === 'album' && selectedAlbumId && !isCurrentCover" class="pd-btn pd-cover" data-test="pd-set-cover" @click.stop="setCurrentAsCover">⭐ 设为封面</button>
@@ -369,14 +560,48 @@
             @change="onViewerCaption"
           />
         </div>
+        <!-- T05 按图标签编辑 -->
+        <div class="pd-viewer-tags" @click.stop data-test="pd-viewer-tags">
+          <span
+            v-for="t in viewerTags"
+            :key="t"
+            class="pd-tag-chip pd-tag-chip-on"
+            :data-test="'pd-viewer-tag-' + t"
+            @click="removeTagFromViewer(t)"
+            title="点击移除"
+          >
+            #{{ t }} ✕
+          </span>
+          <input
+            v-model="tagDraft"
+            class="pd-input pd-caption pd-viewer-tag-input"
+            data-test="pd-viewer-tag-input"
+            placeholder="加标签后回车"
+            @keyup.enter="addTagToViewer"
+          />
+          <button class="pd-btn pd-mini" data-test="pd-viewer-tag-add" @click="addTagToViewer">添加</button>
+        </div>
+        <PhotoEditToolbar
+          v-if="editor.open"
+          :date="editor.date"
+          :index="editor.index"
+          :image="editorImage"
+          :thumb="''"
+          :edit="editorEdit"
+          @edit="onEdit"
+          @close="editor.open = false"
+        />
       </div>
     </Teleport>
+
+    <!-- T05 幻灯片放映覆盖层（Teleport 到 body，零定时器泄漏） -->
+    <PhotoSlideshowOverlay v-if="slideshowOpen" :open="slideshowOpen" :slides="slideshowSlides" @close="slideshowOpen = false" />
   </section>
 </template>
 
 <script setup lang="ts">
-import { getLocalMonthKey } from '../utils/time'
-import { computed, reactive, ref, onUnmounted } from 'vue'
+import { getLocalMonthKey, getLocalDateKey } from '../utils/time'
+import { computed, reactive, ref, watch, onUnmounted } from 'vue'
 import {
   usePhotoDiary,
   todayKey,
@@ -386,7 +611,9 @@ import {
   PHOTO_FULL_DIM,
   PHOTO_MAX_PER_ENTRY,
   PHOTO_THUMB_DIM,
+  PHOTO_TRASH_RETENTION_DAYS,
   type PhotoEntry,
+  type PhotoTrashItem,
 } from '../modules/anchor/photo-diary'
 import {
   computePhotoStreak,
@@ -394,12 +621,38 @@ import {
   buildPhotoHeatmap,
   heatmapMonthLabels,
   findPhotosOnThisDay,
+  isPhotoFilterEmpty,
+  filterPhotoEntries,
+  collectPhotoTags,
+  buildTagGroups,
+  buildDailyMoments,
+  dailyRitualCue,
+  buildSlideshowPlaylist,
   type PhotoDayCell,
+  type IPhotoFilter,
+  type IPhotoSlide,
+  type TPhotoSlideSource,
 } from '../modules/anchor/photo-diary-analytics'
 import { fileToDownscaledDataUrl } from '../utils/image'
 import { usePhotoMap, type PhotoMapPin } from '../modules/anchor/photo-map'
 import PhotoTile from './PhotoTile.vue'
 import PhotoGlobe from './PhotoGlobe.vue'
+import PhotoEditToolbar from './PhotoEditToolbar.vue'
+import PhotoSlideshowOverlay from './PhotoSlideshowOverlay.vue'
+import PhotoDailyStrip from './PhotoDailyStrip.vue'
+import PhotoRitualCard from './PhotoRitualCard.vue'
+import PhotoStatsView from './PhotoStatsView.vue'
+import { rebakeThumb } from '../modules/anchor/photo-diary-edit'
+import { photoCaptureIntent, consumePhotoCaptureIntent } from '../modules/anchor/photo-diary-bridge'
+import { normalizeEdit } from '../modules/anchor/photo-edit'
+import {
+  buildAlbumZip,
+  buildPrintHtml,
+  openPrintWindow,
+  downloadBlob,
+  type IExportEntry,
+} from '../modules/anchor/photo-diary-export'
+import type { IPhotoImageEdit, TPhotoEditOp } from '../modules/anchor/photo-diary'
 
 const props = defineProps<{
   /** 逐日心锚中「有心锚」的日期（YYYY-MM-DD），用于日期强绑定与快速跳转 */
@@ -431,8 +684,57 @@ const audioChunks = ref<BlobPart[]>([])
 const viewer = reactive({ open: false, date: '', index: 0 })
 const drag = reactive({ date: '', from: -1, over: -1 })
 
+// ---- 编辑工具条（T03）：与 viewer 共用当前照片；编辑参数由本面板写回 store ----
+const editor = reactive({ open: false, date: '', index: 0 })
+const editorEdit = computed<IPhotoImageEdit>(() => {
+  const e = diary.getByDate(editor.date)
+  return normalizeEdit(e?.edits[editor.index])
+})
+const editorImage = computed(() => diary.getByDate(editor.date)?.images[editor.index] ?? '')
+function openEditor(d: string, i: number) {
+  editor.date = d
+  editor.index = i
+  editor.open = true
+}
+function onEdit(payload: { date: string; index: number; op: TPhotoEditOp; filter?: string }) {
+  const ok = diary.applyImageEdit(payload.date, payload.index, payload.op, payload.filter)
+  if (!ok) return
+  const e = diary.getByDate(payload.date)
+  if (!e) return
+  // 参数已落库（可逆）；缩略图重烘是 fire-and-forget（A9：只烘这一张），
+  // 用 void 满足 no-floating-promises。
+  const edit = normalizeEdit(e.edits[payload.index])
+  const img = e.images[payload.index]
+  void rebakeThumb(img, edit).then(t => {
+    if (t && t !== img) diary.refreshThumb(payload.date, payload.index, t)
+  })
+}
+
 const errorMsg = computed(() => localError.value || photoDiaryError.value)
 const noticeMsg = computed(() => photoDiaryNotice.value)
+
+// ---- T05 标签编辑（查看器内按图打标签；复用 store setImageTags / toggleImageTag）----
+const tagDraft = ref('')
+const viewerTags = computed<string[]>(() => diary.getByDate(viewer.date)?.tags[viewer.index] ?? [])
+function addTagToViewer() {
+  const t = tagDraft.value.trim()
+  if (!t) return
+  diary.setImageTags(viewer.date, viewer.index, [...viewerTags.value, t])
+  tagDraft.value = ''
+}
+function removeTagFromViewer(tag: string) {
+  diary.setImageTags(viewer.date, viewer.index, viewerTags.value.filter(t => t !== tag))
+}
+/** 标签视图里点某标签：只筛选该标签 */
+function filterByTag(tag: string) {
+  photoFilter.tags = photoFilter.tags?.[0] === tag ? undefined : [tag]
+  viewMode.value = 'corridor'
+}
+
+// ---- T05 每日一瞬：把某一天的一张设为「今日一瞬」----
+function setDailyPickAt(d: string, i: number) {
+  diary.setDailyPick(d, i)
+}
 
 const photoCount = computed(() => diary.entries.value.reduce((s, e) => s + e.images.length, 0))
 const voiceCount = computed(() => diary.entries.value.filter(e => e.audio).length)
@@ -460,7 +762,6 @@ function groupByMonth(list: PhotoEntry[]): { key: string; label: string; entries
     .sort((a, b) => b[0].localeCompare(a[0]))
     .map(([key, entries]) => ({ key, label: formatMonthLabel(key), entries }))
 }
-const groupedEntries = computed(() => groupByMonth(sortedEntries.value))
 
 function formatMonthLabel(ym: string): string {
   const [y, m] = ym.split('-')
@@ -468,11 +769,111 @@ function formatMonthLabel(ym: string): string {
 }
 
 // ---- 相册（收藏册）视图状态 ----
-const viewMode = ref<'corridor' | 'month' | 'calendar' | 'map' | 'album'>('month')
+const viewMode = ref<'corridor' | 'month' | 'calendar' | 'map' | 'album' | 'trash' | 'favorites' | 'tags' | 'daily' | 'stats'>('month')
 const selectedAlbumId = ref<string | null>(null)
 const newAlbumName = ref('')
 const renameAlbumName = ref('')
 const albums = diary.albums
+
+// ---- 回收站（软删除）----
+const trash = diary.trash
+const trashList = computed<PhotoTrashItem[]>(() => trash.value)
+const trashCount = computed(() => trash.value.length)
+const retentionDays = PHOTO_TRASH_RETENTION_DAYS
+function restoreTrash(id: string) {
+  diary.restoreTrashItem(id)
+}
+function purgeTrash(id: string) {
+  diary.purgeTrashItem(id)
+}
+function emptyTrashAll() {
+  if (typeof window !== 'undefined' && !window.confirm('清空回收站将永久删除其中的照片，确定？')) return
+  diary.emptyTrash()
+}
+
+// ---- 批量操作（多选；长廊视图）----
+const multiSelect = ref(false)
+const selectedKeys = ref<Set<string>>(new Set())
+const selCaptionText = ref('')
+const selAlbumId = ref('')
+function selKey(date: string, image: string): string {
+  return `${date}::${image}`
+}
+function isSelected(date: string, image: string): boolean {
+  return selectedKeys.value.has(selKey(date, image))
+}
+function toggleSelect(date: string, image: string) {
+  const next = new Set(selectedKeys.value)
+  const k = selKey(date, image)
+  if (next.has(k)) next.delete(k)
+  else next.add(k)
+  selectedKeys.value = next
+}
+function clearSelection() {
+  selectedKeys.value = new Set()
+}
+function toggleMultiSelect() {
+  multiSelect.value = !multiSelect.value
+  if (!multiSelect.value) clearSelection()
+}
+function selectAllCorridor() {
+  selectedKeys.value = new Set(corridorPhotos.value.map(p => selKey(p.date, p.image)))
+}
+const selectedCount = computed(() => selectedKeys.value.size)
+/** 选中的照片引用（date + 稳定身份 image） */
+function selectedRefs(): { date: string; image: string }[] {
+  return [...selectedKeys.value].map(k => {
+    const i = k.indexOf('::')
+    return { date: k.slice(0, i), image: k.slice(i + 2) }
+  })
+}
+/** 按日期把选中的 image 归组 */
+function selectedByDate(): Map<string, Set<string>> {
+  const m = new Map<string, Set<string>>()
+  for (const r of selectedRefs()) {
+    if (!m.has(r.date)) m.set(r.date, new Set())
+    m.get(r.date)!.add(r.image)
+  }
+  return m
+}
+function batchDelete() {
+  const refs = selectedRefs()
+  if (!refs.length) return
+  if (typeof window !== 'undefined' && !window.confirm(`将 ${refs.length} 张照片移入回收站，确定？`)) return
+  for (const [date, imgSet] of selectedByDate()) {
+    const e = diary.getByDate(date)
+    if (!e) continue
+    // 索引从大到小删除，避免前面删图导致后面索引漂移
+    const idxs = e.images
+      .map((im, i) => (imgSet.has(im) ? i : -1))
+      .filter(i => i >= 0)
+      .sort((a, b) => b - a)
+    for (const i of idxs) diary.trashImage(date, i)
+  }
+  clearSelection()
+}
+function batchAssignAlbum() {
+  const refs = selectedRefs()
+  if (!refs.length) return
+  // 相册归属按天（PhotoEntry 级），选中任一即把当天整组归入
+  for (const date of new Set(refs.map(r => r.date))) {
+    diary.setEntryAlbum(date, selAlbumId.value || null)
+  }
+  clearSelection()
+}
+function batchCaption() {
+  const text = selCaptionText.value.trim()
+  if (!text) return
+  for (const [date, imgSet] of selectedByDate()) {
+    const e = diary.getByDate(date)
+    if (!e) continue
+    e.images.forEach((im, i) => {
+      if (imgSet.has(im)) diary.setImageCaption(date, i, text)
+    })
+  }
+  clearSelection()
+  selCaptionText.value = ''
+}
 
 // ---- 地图视图状态（照片按拍摄日期匹配地图室地点，落到本地正射地球）----
 const photoMap = usePhotoMap()
@@ -488,12 +889,97 @@ function onSelectPin(placeId: string): void {
   selectedPinId.value = selectedPinId.value === placeId ? null : placeId
 }
 
+// ---- T05 筛选栏（按需求只作用于长廊 / 按月 / 收藏册；地图 / 日历保持全量，A7）----
+const photoFilter = reactive<IPhotoFilter>({ keyword: '', favoriteOnly: false })
+const filterActive = computed(() => !isPhotoFilterEmpty(photoFilter))
+function resetFilter() {
+  photoFilter.keyword = ''
+  photoFilter.dateFrom = undefined
+  photoFilter.dateTo = undefined
+  photoFilter.albumId = undefined
+  photoFilter.tags = undefined
+  photoFilter.favoriteOnly = false
+}
+/** 是否处于「筛选可生效」的视图 */
+const filterableView = computed(
+  () => viewMode.value === 'corridor' || viewMode.value === 'month' || viewMode.value === 'album',
+)
+/** 当前视图的候选条目（相册视图先按相册收窄） */
+const filterBaseEntries = computed(() =>
+  viewMode.value === 'album' && selectedAlbumId.value
+    ? sortedEntries.value.filter(e => e.albumId === selectedAlbumId.value)
+    : sortedEntries.value,
+)
+/** 筛选后的条目（筛选仅在可生效视图生效；其它视图原样返回） */
+const filteredEntriesList = computed(() =>
+  filterableView.value && filterActive.value
+    ? filterPhotoEntries(filterBaseEntries.value, photoFilter)
+    : filterBaseEntries.value,
+)
+
+// ---- T05 每日相册 / 仪式感 / 幻灯片 ----
+const todayKeyStr = computed(() => getLocalDateKey())
+const dailyMoments = computed(() => buildDailyMoments(diary.entries.value, todayKeyStr.value))
+const ritualCue = computed(() => dailyRitualCue(diary.entries.value, todayKeyStr.value))
+const tagGroups = computed(() => buildTagGroups(diary.entries.value))
+const allTagCounts = computed(() => collectPhotoTags(diary.entries.value))
+
+/** 幻灯片来源：跟随当前视图；筛选生效时优先播筛选结果（A5：不跨视图拼接） */
+const slideshowSource = computed<TPhotoSlideSource>(() => {
+  if (filterActive.value && filterableView.value) return 'filter'
+  if (viewMode.value === 'favorites') return 'favorites'
+  if (viewMode.value === 'daily') return 'daily'
+  if (viewMode.value === 'album' && selectedAlbumId.value) return `album:${selectedAlbumId.value}`
+  return 'corridor'
+})
+const slideshowSlides = computed<IPhotoSlide[]>(() =>
+  buildSlideshowPlaylist(diary.entries.value, slideshowSource.value, photoFilter),
+)
+const slideshowOpen = ref(false)
+function openSlideshow() {
+  if (!slideshowSlides.value.length) {
+    localError.value = '当前视图没有可放映的照片。'
+    return
+  }
+  localError.value = null
+  slideshowOpen.value = true
+}
+
+/**
+ * 跨房间「完成并留影」意图：被其它房间请求时，跳到当天录入区。
+ * ⚠️ 必须 `immediate: true`：Dock 的流程是「先 requestPhotoCapture() 再 router.push 跳 /anchor」，
+ *    面板是在跳转**之后**才挂载的 ⇒ 若不加 immediate，watch 建立时意图已存在，回调永不触发。
+ * ⚠️ 必须**取出即清除**：否则同一次请求会在面板重复挂载（切房再回）时被反复响应。
+ */
+watch(
+  () => photoCaptureIntent.value,
+  (v) => {
+    if (!v) return
+    consumePhotoCaptureIntent()
+    viewMode.value = 'month'
+    date.value = v.date
+  },
+  { immediate: true },
+)
+
 // 长廊：全部照片扁平画廊（相册长廊），点击开灯箱
 const corridorPhotos = computed(() => {
   const out: { date: string; index: number; thumb: string; image: string; caption: string }[] = []
-  for (const e of sortedEntries.value) {
+  for (const e of filteredEntriesList.value) {
     for (let i = 0; i < e.images.length; i++) {
       out.push({ date: e.date, index: i, thumb: e.thumbs[i] || e.images[i], image: e.images[i], caption: e.captions[i] || '' })
+    }
+  }
+  return out
+})
+
+// 最爱：收藏照片的智能相册（A1 按图粒度：favorites?.[i] === true，逐张展开）
+const favoritePhotos = computed(() => {
+  const out: { date: string; index: number; thumb: string; image: string }[] = []
+  for (const e of sortedEntries.value) {
+    for (let i = 0; i < e.images.length; i++) {
+      if (e.favorites?.[i] !== true) continue
+      out.push({ date: e.date, index: i, thumb: e.thumbs[i] || e.images[i], image: e.images[i] })
     }
   }
   return out
@@ -502,8 +988,8 @@ const corridorPhotos = computed(() => {
 // 选中相册时的月份分组（否则用全量按月）
 const visibleGroups = computed(() =>
   viewMode.value === 'album' && selectedAlbumId.value
-    ? groupByMonth(sortedEntries.value.filter(e => e.albumId === selectedAlbumId.value))
-    : groupedEntries.value,
+    ? groupByMonth(filteredEntriesList.value.filter(e => e.albumId === selectedAlbumId.value))
+    : groupByMonth(filteredEntriesList.value),
 )
 
 // 相册卡片列表（封面优先取自定义封面，否则首张缩略图 + 数量）
@@ -603,6 +1089,9 @@ const recentAnchorDates = computed(() =>
 )
 
 const viewerEntry = computed(() => (viewer.open ? diary.getByDate(viewer.date) : undefined))
+
+// A1 按图收藏：查看器当前这张的收藏态（diary.toggleFavorite 切换后 entries 响应式刷新）
+const viewerFavorite = computed(() => viewerEntry.value?.favorites?.[viewer.index] === true)
 
 function onFiles(e: Event) {
   const input = e.target as HTMLInputElement
@@ -733,9 +1222,120 @@ function openViewer(d: string, i: number) {
   viewer.date = d
   viewer.index = i
   viewer.open = true
+  resetViewerZoom()
 }
 function closeViewer() {
   viewer.open = false
+  resetViewerZoom()
+}
+
+// ---- T06-1 查看器缩放 + 滑动手势（对标苹果照片 / Google Photos）----
+// 规格：双击 1x↔2.5x（原点=双击点）；滚轮缩放（原点=光标，1–4x 钳制）；
+// 双指 pinch 缩放（原点=两指中点）；1x 时单指/鼠标横拖切图（跟手平移 + 阈值 80px）；
+// scale>1 时拖拽 = pan 看图且禁切图； Esc/切图/关闭 ⇒ 复位。
+const viewerZoom = reactive({ scale: 1, tx: 0, ty: 0 })
+const ZOOM_MIN = 1
+const ZOOM_MAX = 4
+const ZOOM_DBL = 2.5
+const SWIPE_THRESHOLD = 80
+const viewerImgStyle = computed(() => ({
+  transform: `translate(${viewerZoom.tx}px, ${viewerZoom.ty}px) scale(${viewerZoom.scale})`,
+}))
+function resetViewerZoom() {
+  viewerZoom.scale = 1
+  viewerZoom.tx = 0
+  viewerZoom.ty = 0
+}
+function clampZoom(s: number): number {
+  return Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, s))
+}
+/** 以 (ox, oy)（相对 stage 的坐标）为原点缩放到 next，保持该点下的图像内容不动 */
+function zoomAt(ox: number, oy: number, next: number) {
+  const stage = stageEl.value
+  const w = stage?.clientWidth ?? 1
+  const h = stage?.clientHeight ?? 1
+  const prev = viewerZoom.scale
+  const k = next / prev
+  // 原点相对 stage 中心的偏移量随缩放等比放大
+  viewerZoom.tx = (viewerZoom.tx + (ox - w / 2)) * k - (ox - w / 2)
+  viewerZoom.ty = (viewerZoom.ty + (oy - h / 2)) * k - (oy - h / 2)
+  viewerZoom.scale = next
+}
+const stageEl = ref<HTMLElement | null>(null)
+function onViewerWheel(e: WheelEvent) {
+  const stage = stageEl.value
+  if (!stage) return
+  const r = stage.getBoundingClientRect()
+  const factor = e.deltaY < 0 ? 1.15 : 1 / 1.15
+  zoomAt(e.clientX - r.left, e.clientY - r.top, clampZoom(viewerZoom.scale * factor))
+}
+function onViewerDblClick(e: MouseEvent) {
+  const stage = stageEl.value
+  if (!stage) return
+  const r = stage.getBoundingClientRect()
+  if (viewerZoom.scale > 1.01) resetViewerZoom()
+  else zoomAt(e.clientX - r.left, e.clientY - r.top, ZOOM_DBL)
+}
+
+// pointer 统一鼠标 / 触摸 / 笔：单点横拖=切图或 pan，双指=pinch
+const pointers = new Map<number, { x: number; y: number }>()
+let pinchDist = 0
+let dragMoved = false
+let swipeDraftX = 0
+function onViewerPointerDown(e: PointerEvent) {
+  pointers.set(e.pointerId, { x: e.clientX, y: e.clientY })
+  dragMoved = false
+  swipeDraftX = 0
+  if (pointers.size === 2) {
+    const [a, b] = [...pointers.values()]
+    pinchDist = Math.hypot(a.x - b.x, a.y - b.y)
+  }
+}
+function onViewerPointerMove(e: PointerEvent) {
+  if (!pointers.has(e.pointerId)) return
+  const prev = pointers.get(e.pointerId)!
+  pointers.set(e.pointerId, { x: e.clientX, y: e.clientY })
+  const dx = e.clientX - prev.x
+  const dy = e.clientY - prev.y
+  if (Math.abs(dx) + Math.abs(dy) > 2) dragMoved = true
+  if (pointers.size >= 2) {
+    // 双指 pinch：距离比 ⇒ 缩放；中点固定为原点
+    const [a, b] = [...pointers.values()]
+    const dist = Math.hypot(a.x - b.x, a.y - b.y)
+    const stage = stageEl.value
+    if (stage && pinchDist > 0 && dist > 0) {
+      const r = stage.getBoundingClientRect()
+      zoomAt((a.x + b.x) / 2 - r.left, (a.y + b.y) / 2 - r.top, clampZoom(viewerZoom.scale * (dist / pinchDist)))
+    }
+    pinchDist = dist
+    swipeDraftX = 0
+    return
+  }
+  if (viewerZoom.scale > 1.01) {
+    // 缩放态：拖拽 = pan
+    viewerZoom.tx += dx
+    viewerZoom.ty += dy
+  } else {
+    // 1x 态：横向跟手（松手达阈值才切图；纵向不管，避免与系统手势打架）
+    swipeDraftX += dx
+  }
+}
+function onViewerPointerUp(e: PointerEvent) {
+  pointers.delete(e.pointerId)
+  if (pointers.size < 2) pinchDist = 0
+  if (pointers.size === 0 && viewerZoom.scale <= 1.01 && Math.abs(swipeDraftX) >= SWIPE_THRESHOLD) {
+    step(swipeDraftX < 0 ? 1 : -1)
+  }
+  swipeDraftX = 0
+}
+/** stage 单击：吞掉拖拽后的合成 click（防误关闭），其余交给关闭；stop 防冒泡到 .pd-viewer 的关闭 */
+function onStageClick(e: MouseEvent) {
+  e.stopPropagation()
+  if (dragMoved) {
+    dragMoved = false
+    return
+  }
+  closeViewer()
 }
 
 /** 把当前查看的照片收入手札（不直接写锚点，交由宿主按时写入） */
@@ -746,6 +1346,7 @@ function step(delta: number) {
   const total = viewerEntry.value?.images.length ?? 0
   if (total < 2) return
   viewer.index = (viewer.index + delta + total) % total
+  resetViewerZoom()
 }
 function shift(delta: number) {
   const to = viewer.index + delta
@@ -753,10 +1354,13 @@ function shift(delta: number) {
 }
 function removeCurrent() {
   const total = viewerEntry.value?.images.length ?? 0
-  diary.removeImage(viewer.date, viewer.index)
+  diary.trashImage(viewer.date, viewer.index)
   const left = total - 1
   if (left <= 0) closeViewer()
   else viewer.index = Math.min(viewer.index, left - 1)
+}
+function toggleViewerFavorite() {
+  diary.toggleFavorite(viewer.date, viewer.index)
 }
 function onViewerCaption(e: Event) {
   const input = e.target as HTMLInputElement
@@ -764,7 +1368,7 @@ function onViewerCaption(e: Event) {
 }
 
 function removeImage(d: string, index: number) {
-  diary.removeImage(d, index)
+  diary.trashImage(d, index)
 }
 
 // ---- 整条（按日）日记说明：编辑孤儿 API setEntryCaption ----
@@ -786,7 +1390,7 @@ function cancelEditCaption() {
 
 // ---- 整日删除：孤儿 API removeEntry ----
 function removeDay(entry: PhotoEntry) {
-  diary.removeEntry(entry.id)
+  diary.trashEntry(entry.id)
 }
 
 function exportBackup() {
@@ -802,6 +1406,62 @@ function exportBackup() {
 
 function pickImport() {
   importInput.value?.click()
+}
+
+// ---- T04 导出（zip + 打印 PDF）：全部本地完成，不触云（§8.1-5）----
+/** 把数据层条目映射为导出层结构化条目（本面板负责桥接，导出模块不感知数据层） */
+function gatherEntries(albumId?: string | null): IExportEntry[] {
+  const list = albumId ? diary.entries.value.filter(e => e.albumId === albumId) : diary.entries.value
+  return list.map(e => ({
+    date: e.date,
+    images: e.images,
+    captions: e.captions,
+    tags: e.tags,
+    edits: e.edits,
+    favorites: e.favorites,
+    caption: e.caption,
+  }))
+}
+
+/** 导出整组（或某相册）为 zip 并下载 */
+async function onExportZip(albumId?: string | null) {
+  try {
+    const blob = await buildAlbumZip(gatherEntries(albumId))
+    const tag = albumId ? 'album' : 'full'
+    downloadBlob(blob, `heartflow-photos-${getLocalDateKey()}-${tag}.zip`)
+  } catch {
+    localError.value = '导出 zip 失败，请稍后重试。'
+  }
+}
+
+/** 生成自包含打印 HTML 并唤起打印窗口；被拦截则降级提示 */
+async function onExportPdf(albumId?: string | null) {
+  const html = buildPrintHtml(gatherEntries(albumId))
+  const ok = openPrintWindow(html)
+  if (!ok) localError.value = '打印窗口被浏览器拦截，请允许弹出窗口后重试。'
+}
+
+/** 查看器「导出此张」：只导出当前这一张 */
+async function onExportSingle(date: string, index: number) {
+  const e = diary.getByDate(date)
+  if (!e || !e.images[index]) return
+  try {
+    const single: IExportEntry[] = [
+      {
+        date: e.date,
+        images: [e.images[index]],
+        captions: [e.captions[index] ?? ''],
+        tags: [e.tags[index] ?? []],
+        edits: [e.edits[index] ?? null],
+        favorites: [e.favorites?.[index] === true],
+        caption: e.caption,
+      },
+    ]
+    const blob = await buildAlbumZip(single)
+    downloadBlob(blob, `heartflow-photo-${e.date}-${String(index + 1).padStart(2, '0')}.zip`)
+  } catch {
+    localError.value = '导出此张失败，请稍后重试。'
+  }
 }
 
 async function onImport(e: Event) {
@@ -927,7 +1587,14 @@ async function onImport(e: Event) {
 }
 .pd-backup {
   display: flex;
+  flex-wrap: wrap;
   gap: var(--hf-s-sm);
+}
+.pd-backup-sep {
+  width: 1px;
+  align-self: stretch;
+  background: rgba(140, 160, 190, 0.18);
+  margin: 0 var(--hf-s-xxs);
 }
 .pd-backup .pd-file { display: none; }
 .pd-btn {
@@ -1136,12 +1803,39 @@ async function onImport(e: Event) {
   padding-top: calc(24px + env(safe-area-inset-top, 0px));
   padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px));
 }
+.pd-viewer-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  touch-action: none;
+  overflow: hidden;
+  cursor: grab;
+}
+.pd-viewer-stage:active {
+  cursor: grabbing;
+}
+.pd-viewer-zoom-badge {
+  position: absolute;
+  top: var(--hf-s-sm);
+  right: var(--hf-s-sm);
+  padding: var(--hf-s-xxs) var(--hf-s-xs);
+  font-size: var(--hf-f-xs);
+  color: var(--hf-f-muted, #9a958e);
+  background: rgba(0, 0, 0, 0.45);
+  border-radius: var(--hf-r-pill);
+  pointer-events: none;
+}
 .pd-viewer-img {
   max-width: min(92vw, 1100px);
   max-height: 68vh;
   border-radius: var(--hf-r-md);
   border: 1px solid rgba(255, 255, 255, 0.16);
   object-fit: contain;
+  will-change: transform;
 }
 .pd-viewer-bar {
   display: flex;
@@ -1181,6 +1875,7 @@ async function onImport(e: Event) {
   gap: var(--hf-s-xs);
 }
 .pd-corridor-item {
+  position: relative;
   border-radius: var(--hf-r-sm);
   overflow: hidden;
   cursor: zoom-in;
@@ -1189,6 +1884,60 @@ async function onImport(e: Event) {
 }
 .pd-corridor-item .pd-img {
   height: 84px;
+}
+.pd-corridor-bar {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: var(--hf-s-xs);
+  flex-wrap: wrap;
+  margin-bottom: var(--hf-s-xs);
+}
+.pd-corridor-bar .pd-btn.is-active {
+  background: rgba(140, 190, 255, 0.18);
+  border-color: rgba(140, 190, 255, 0.5);
+}
+.pd-sel-toolbar {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: var(--hf-s-xs);
+  flex-wrap: wrap;
+  padding: var(--hf-s-xs);
+  border-radius: var(--hf-r-sm);
+  background: rgba(140, 190, 255, 0.08);
+  border: 1px solid rgba(140, 190, 255, 0.25);
+  margin-bottom: var(--hf-s-xs);
+}
+.pd-corridor-item.is-selected {
+  outline: 2px solid rgba(140, 190, 255, 0.9);
+  outline-offset: -2px;
+  cursor: pointer;
+}
+.pd-sel-badge {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #8fc4ff;
+  font-size: var(--hf-f-micro);
+}
+.pd-corridor-item.is-selected .pd-sel-badge {
+  background: #8fc4ff;
+  color: #0d1220;
+  border-color: #8fc4ff;
+}
+.pd-fav-on {
+  color: #ffd479;
+  border-color: rgba(255, 212, 121, 0.6);
+  background: rgba(255, 212, 121, 0.14);
 }
 .pd-album-select {
   padding: var(--hf-s-xxs) var(--hf-s-xs);
@@ -1500,5 +2249,78 @@ async function onImport(e: Event) {
   .pd-date { width: 130px; }
   .pd-viewer-img { max-height: 52vh; }
   .pd-viewer-bar { gap: var(--hf-s-xs); font-size: var(--hf-f-xs); }
+}
+
+/* ---- T05 筛选栏 ---- */
+.pd-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--hf-s-xs);
+  margin-bottom: var(--hf-s-sm);
+}
+.pd-filter .pd-input {
+  width: auto;
+  min-width: calc(var(--hf-s-2xl) * 3);
+}
+.pd-filter-fav {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--hf-s-xxs);
+  font-size: var(--hf-f-sm);
+  color: var(--hf-f-muted, #9a958e);
+}
+
+/* ---- T05 标签视图 ---- */
+.pd-tags {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hf-s-sm);
+}
+.pd-tag-groups {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hf-s-md);
+}
+.pd-tag-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hf-s-xs);
+}
+.pd-tag-chip {
+  align-self: flex-start;
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border: 1px solid rgba(140, 160, 190, 0.25);
+  border-radius: var(--hf-r-pill);
+  background: transparent;
+  color: inherit;
+  font-size: var(--hf-f-sm);
+  cursor: pointer;
+}
+.pd-tag-chip small {
+  margin-left: var(--hf-s-xxs);
+  color: var(--hf-f-muted, #9a958e);
+}
+.pd-tag-chip:hover {
+  border-color: rgba(140, 170, 220, 0.5);
+}
+.pd-tag-chip-on {
+  border-color: rgba(140, 170, 220, 0.5);
+  background: rgba(120, 150, 200, 0.18);
+}
+.pd-tag-slides {
+  gap: var(--hf-s-xs);
+}
+
+/* ---- T05 查看器内按图标签 ---- */
+.pd-viewer-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--hf-s-xs);
+  margin-top: var(--hf-s-xs);
+}
+.pd-viewer-tag-input {
+  width: calc(var(--hf-s-2xl) * 4);
 }
 </style>

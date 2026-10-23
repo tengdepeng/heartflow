@@ -8,6 +8,26 @@ import {
   buildPhotoHeatmap,
   heatmapMonthLabels,
   findPhotosOnThisDay,
+  buildPhotoSlides,
+  buildSlides,
+  isPhotoFilterEmpty,
+  matchesPhotoFilter,
+  filterPhotoSlides,
+  filterPhotoEntries,
+  collectPhotoTags,
+  allTags,
+  buildTagGroups,
+  buildDailyMoments,
+  dailyRitualCue,
+  buildSlideshowPlaylist,
+  groupEntriesByMonth,
+  PHOTO_STREAK_MILESTONES,
+  photoStatsTotals,
+  countPhotosByDay,
+  countPhotosByMonth,
+  countPhotosByYear,
+  countPhotosInRange,
+  resolvePhotoRangePreset,
 } from '../photo-diary-analytics'
 import type { PhotoEntry } from '../photo-diary'
 
@@ -18,6 +38,8 @@ function e(date: string, images: string[] = ['img']): PhotoEntry {
     images,
     thumbs: images.map(() => ''),
     captions: images.map(() => ''),
+    tags: images.map(() => []),
+    edits: images.map(() => null),
     createdAt: `${date}T08:00:00.000Z`,
   }
 }
@@ -141,5 +163,445 @@ describe('findPhotosOnThisDay 那年今日', () => {
 
   it('无往年记录返回空数组', () => {
     expect(findPhotosOnThisDay([e('2026-10-04')], TODAY)).toEqual([])
+  })
+})
+
+// ============================================================
+// P2 · T02 纯函数层：按图扁平模型 / 搜索筛选 / 标签 / 每日一瞬 / 仪式感
+// ============================================================
+
+/** 构造带 tags / edits / dailyPick 的条目 */
+function pe(date: string, over: Partial<PhotoEntry> = {}): PhotoEntry {
+  const images = over.images ?? ['A', 'B']
+  return {
+    id: `pd_${date}`,
+    date,
+    images,
+    thumbs: images.map((_, i) => `T${i}`),
+    captions: images.map((_, i) => `说明${i}`),
+    tags: images.map(() => []),
+    edits: images.map(() => null),
+    createdAt: `${date}T08:00:00.000Z`,
+    ...over,
+  }
+}
+
+describe('buildPhotoSlides 按图扁平模型', () => {
+  it('日期倒序、日内图序升序展开', () => {
+    const slides = buildPhotoSlides([pe('2026-10-01'), pe('2026-10-03', { images: ['C', 'D'] })])
+    expect(slides.map(s => `${s.date}#${s.index}`)).toEqual([
+      '2026-10-03#0', '2026-10-03#1', '2026-10-01#0', '2026-10-01#1',
+    ])
+  })
+
+  it('key 用 date::image（dataURL 身份，非下标）', () => {
+    const slides = buildPhotoSlides([pe('2026-10-01')])
+    expect(slides[0].key).toBe('2026-10-01::A')
+  })
+
+  it('带出标签 / 相册 / 最爱 / 整条说明', () => {
+    const slides = buildPhotoSlides([
+      pe('2026-10-01', { tags: [['海'], ['山']], albumId: 'al_1', favorites: [true, false], caption: '整条' }),
+    ])
+    expect(slides[0].tags).toEqual(['海'])
+    expect(slides[1].tags).toEqual(['山'])
+    expect(slides[0].albumId).toBe('al_1')
+    // A1 按图收藏：同一天两张图收藏态相互独立
+    expect(slides[0].favorite).toBe(true)
+    expect(slides[1].favorite).toBe(false)
+    expect(slides[0].entryCaption).toBe('整条')
+  })
+
+  it('buildSlides 是 buildPhotoSlides 的别名', () => {
+    expect(buildSlides).toBe(buildPhotoSlides)
+  })
+
+  it('空输入 → 空数组', () => {
+    expect(buildPhotoSlides([])).toEqual([])
+  })
+})
+
+describe('matchesPhotoFilter 搜索筛选', () => {
+  // slides 按日期倒序：2026-10-05 的两张在前，2026-10-01 的两张在后
+  const slides = buildPhotoSlides([
+    pe('2026-10-01', { captions: ['海边日落', '山间清晨'], tags: [['旅行'], ['人像']], albumId: 'al_1' }),
+    pe('2026-10-05', { captions: ['室内静物', '城市夜景'], tags: [['静物'], ['城市']], caption: '周末' }),
+  ])
+  const s1005a = slides[0] // 2026-10-05 室内静物
+  const s1001a = slides[2] // 2026-10-01 海边日落
+
+  it('空条件视为不过滤', () => {
+    expect(isPhotoFilterEmpty({})).toBe(true)
+    expect(isPhotoFilterEmpty({ keyword: '  ' })).toBe(true)
+    expect(isPhotoFilterEmpty({ keyword: 'x' })).toBe(false)
+    expect(isPhotoFilterEmpty({ albumId: null })).toBe(false)
+  })
+
+  it('keyword 模糊匹配说明文字（大小写不敏感）', () => {
+    expect(matchesPhotoFilter(s1001a, { keyword: '海边' })).toBe(true)
+    expect(matchesPhotoFilter(s1001a, { keyword: '海边日落' })).toBe(true)
+    expect(matchesPhotoFilter(s1001a, { keyword: '室内' })).toBe(false)
+  })
+
+  it('keyword 空格分隔取 AND', () => {
+    expect(matchesPhotoFilter(s1001a, { keyword: '海边 日落' })).toBe(true)
+    expect(matchesPhotoFilter(s1001a, { keyword: '海边 城市' })).toBe(false)
+  })
+
+  it('keyword 也匹配标签与整条说明', () => {
+    expect(matchesPhotoFilter(s1001a, { keyword: '旅行' })).toBe(true)
+    expect(matchesPhotoFilter(s1005a, { keyword: '周末' })).toBe(true)
+  })
+
+  it('日期范围闭区间', () => {
+    expect(matchesPhotoFilter(s1001a, { dateFrom: '2026-10-01' })).toBe(true)
+    expect(matchesPhotoFilter(s1001a, { dateTo: '2026-10-01' })).toBe(true)
+    expect(matchesPhotoFilter(s1001a, { dateFrom: '2026-10-02' })).toBe(false)
+    expect(matchesPhotoFilter(s1001a, { dateTo: '2026-09-30' })).toBe(false)
+  })
+
+  it('albumId：undefined 不限 / null 仅未分类 / 字符串精确匹配', () => {
+    expect(matchesPhotoFilter(s1001a, {})).toBe(true)
+    expect(matchesPhotoFilter(s1001a, { albumId: 'al_1' })).toBe(true)
+    expect(matchesPhotoFilter(s1001a, { albumId: 'al_2' })).toBe(false)
+    expect(matchesPhotoFilter(s1001a, { albumId: null })).toBe(false)
+    expect(matchesPhotoFilter(s1005a, { albumId: null })).toBe(true)
+  })
+
+  it('tags 取 AND', () => {
+    expect(matchesPhotoFilter(s1001a, { tags: ['旅行'] })).toBe(true)
+    expect(matchesPhotoFilter(s1001a, { tags: ['旅行', '城市'] })).toBe(false)
+  })
+
+  it('favoriteOnly 只留最爱', () => {
+    const fav = buildPhotoSlides([pe('2026-10-01', { favorites: [true] })])
+    expect(matchesPhotoFilter(fav[0], { favoriteOnly: true })).toBe(true)
+    expect(matchesPhotoFilter(s1001a, { favoriteOnly: true })).toBe(false)
+  })
+})
+
+describe('filterPhotoSlides / filterPhotoEntries 筛选', () => {
+  const list = [
+    pe('2026-10-01', { captions: ['海边'], tags: [['旅行']] }),
+    pe('2026-10-05', { captions: ['城市'], tags: [['城市']] }),
+  ]
+
+  it('空条件 → 原样返回同一引用（避免 computed 抖动）', () => {
+    const slides = buildPhotoSlides(list)
+    expect(filterPhotoSlides(slides, {})).toBe(slides)
+    expect(filterPhotoEntries(list, {})).toBe(list)
+  })
+
+  it('按关键词筛 slide', () => {
+    const hit = filterPhotoSlides(buildPhotoSlides(list), { keyword: '海边' })
+    expect(hit.length).toBe(1)
+    expect(hit[0].caption).toBe('海边')
+  })
+
+  it('按关键词筛 entry：任一图命中即保留该天', () => {
+    const hit = filterPhotoEntries(list, { keyword: '城市' })
+    expect(hit.length).toBe(1)
+    expect(hit[0].date).toBe('2026-10-05')
+  })
+
+  it('空结果 → 空数组', () => {
+    expect(filterPhotoSlides(buildPhotoSlides(list), { keyword: '不存在' })).toEqual([])
+    expect(filterPhotoEntries(list, { keyword: '不存在' })).toEqual([])
+  })
+})
+
+describe('collectPhotoTags / allTags 标签计数', () => {
+  it('按 count 降序，同数按字典序', () => {
+    const tags = collectPhotoTags([
+      pe('2026-10-01', { tags: [['海'], ['山']] }),
+      pe('2026-10-02', { tags: [['海']] }),
+      pe('2026-10-03', { tags: [['海'], ['云']] }),
+    ])
+    // 同数时按 localeCompare 排序（中文按拼音序：山 shan < 云 yun）
+    expect(tags).toEqual([
+      { tag: '海', count: 3 },
+      { tag: '山', count: 1 },
+      { tag: '云', count: 1 },
+    ])
+  })
+
+  it('allTags 是 collectPhotoTags 的别名', () => {
+    expect(allTags).toBe(collectPhotoTags)
+  })
+
+  it('无标签 → 空数组', () => {
+    expect(collectPhotoTags([pe('2026-10-01')])).toEqual([])
+  })
+
+  // ---- QA BUG-6：重复标签 ⇒ 计数虚高 ----
+  it('QA BUG-6：同一张图内重复标签只计一次（importJson 可绕过写入入口去重）', () => {
+    const tags = collectPhotoTags([pe('2026-10-01', { images: ['A'], tags: [['dup', 'dup']] })])
+    expect(tags).toEqual([{ tag: 'dup', count: 1 }])
+  })
+})
+
+describe('buildTagGroups 标签聚合', () => {
+  it('按标签分组，组内日期倒序', () => {
+    const groups = buildTagGroups([
+      pe('2026-10-01', { tags: [['旅行']] }),
+      pe('2026-10-05', { tags: [['旅行']] }),
+      pe('2026-10-03', { tags: [['静物']] }),
+    ])
+    expect(groups.map(g => g.tag)).toEqual(['旅行', '静物'])
+    expect(groups[0].slides.map(s => s.date)).toEqual(['2026-10-05', '2026-10-01'])
+  })
+
+  it('无标签 → 空数组', () => {
+    expect(buildTagGroups([pe('2026-10-01')])).toEqual([])
+  })
+
+  // ---- QA BUG-6：重复标签 ⇒ 组内同图重复渲染 ----
+  it('QA BUG-6：同一张图带重复标签时，组内只出现一次（不重复渲染）', () => {
+    const groups = buildTagGroups([pe('2026-10-01', { images: ['A'], tags: [['dup', 'dup']] })])
+    expect(groups.length).toBe(1)
+    expect(groups[0].tag).toBe('dup')
+    expect(groups[0].slides.length).toBe(1)
+  })
+})
+
+describe('buildDailyMoments 每日一瞬', () => {
+  it('正序（回望视角）', () => {
+    const moments = buildDailyMoments([
+      pe('2026-10-05', { images: ['C'] }),
+      pe('2026-10-01', { images: ['A'] }),
+    ], '2026-10-06')
+    expect(moments.map(m => m.date)).toEqual(['2026-10-01', '2026-10-05'])
+  })
+
+  it('今日排尾', () => {
+    const moments = buildDailyMoments([
+      pe('2026-10-05', { images: ['C'] }),
+      pe('2026-10-01', { images: ['A'] }),
+    ], '2026-10-01')
+    expect(moments.map(m => m.date)).toEqual(['2026-10-05', '2026-10-01'])
+  })
+
+  it('dailyPick 越界 → 降级 index 0 且 picked=false', () => {
+    const moments = buildDailyMoments([pe('2026-10-01', { images: ['A', 'B'], dailyPick: 9 })], '2026-10-02')
+    expect(moments[0].index).toBe(0)
+    expect(moments[0].picked).toBe(false)
+  })
+
+  it('dailyPick 合法 → picked=true', () => {
+    const moments = buildDailyMoments([pe('2026-10-01', { images: ['A', 'B'], dailyPick: 1 })], '2026-10-02')
+    expect(moments[0].index).toBe(1)
+    expect(moments[0].picked).toBe(true)
+    expect(moments[0].image).toBe('B')
+  })
+
+  it('无 dailyPick → 派生首图，picked=false', () => {
+    const moments = buildDailyMoments([pe('2026-10-01')], '2026-10-02')
+    expect(moments[0].index).toBe(0)
+    expect(moments[0].picked).toBe(false)
+  })
+
+  it('无图的条目不产生 moment', () => {
+    const moments = buildDailyMoments([pe('2026-10-01', { images: [] })], '2026-10-02')
+    expect(moments).toEqual([])
+  })
+})
+
+describe('dailyRitualCue 仪式感四态', () => {
+  it('今日未记 → record-now', () => {
+    const cue = dailyRitualCue([pe('2026-10-01')], '2026-10-02')
+    expect(cue.kind).toBe('record-now')
+    expect(cue.icon).toBeTruthy()
+    expect(cue.title).toBeTruthy()
+    expect(cue.body).toBeTruthy()
+  })
+
+  it('今日已记 + 连续未达里程碑 → keep-streak', () => {
+    const cue = dailyRitualCue([pe('2026-10-01'), pe('2026-10-02')], '2026-10-02')
+    expect(cue.kind).toBe('keep-streak')
+    expect(cue.title).toContain('2')
+  })
+
+  it('连续命中里程碑 → milestone', () => {
+    const entries = ['2026-10-01', '2026-10-02', '2026-10-03'].map(d => pe(d))
+    const cue = dailyRitualCue(entries, '2026-10-03')
+    expect(PHOTO_STREAK_MILESTONES).toContain(3)
+    expect(cue.kind).toBe('milestone')
+  })
+
+  it('长期未记（≥7 天）→ silence', () => {
+    const cue = dailyRitualCue([pe('2026-09-01')], '2026-10-02')
+    expect(cue.kind).toBe('silence')
+  })
+
+  it('从未记录过 → record-now（不是 silence）', () => {
+    const cue = dailyRitualCue([], '2026-10-02')
+    expect(cue.kind).toBe('record-now')
+  })
+})
+
+describe('buildSlideshowPlaylist 播放列表', () => {
+  const list = [
+    pe('2026-10-05', { images: ['C'], albumId: 'al_1', tags: [['城市']] }),
+    pe('2026-10-01', { images: ['A'], favorites: [true], tags: [['旅行']] }),
+  ]
+
+  it('corridor → 全部（日期倒序）', () => {
+    const p = buildSlideshowPlaylist(list, 'corridor')
+    expect(p.map(s => s.date)).toEqual(['2026-10-05', '2026-10-01'])
+  })
+
+  it('favorites → 只留最爱', () => {
+    const p = buildSlideshowPlaylist(list, 'favorites')
+    expect(p.map(s => s.date)).toEqual(['2026-10-01'])
+  })
+
+  it('album:<id> → 该相册的图', () => {
+    const p = buildSlideshowPlaylist(list, 'album:al_1')
+    expect(p.map(s => s.image)).toEqual(['C'])
+  })
+
+  it('filter → 应用筛选条件', () => {
+    const p = buildSlideshowPlaylist(list, 'filter', { keyword: '旅行' })
+    expect(p.map(s => s.image)).toEqual(['A'])
+  })
+
+  it('daily → 每日一瞬的图（正序回望视角，与 buildDailyMoments 一致）', () => {
+    const p = buildSlideshowPlaylist(list, 'daily')
+    expect(p.map(s => s.image)).toEqual(['A', 'C'])
+  })
+})
+
+describe('groupEntriesByMonth 按月分组', () => {
+  it('月份倒序，标签为「YYYY 年 M 月」', () => {
+    const groups = groupEntriesByMonth([pe('2026-08-20'), pe('2026-09-05'), pe('2026-09-20')])
+    expect(groups.map(g => g.key)).toEqual(['2026-09', '2026-08'])
+    expect(groups[0].label).toBe('2026 年 9 月')
+    expect(groups[0].entries.length).toBe(2)
+  })
+
+  it('同月多条聚在一起', () => {
+    const groups = groupEntriesByMonth([pe('2026-08-20'), pe('2026-08-21')])
+    expect(groups.length).toBe(1)
+    expect(groups[0].entries.length).toBe(2)
+  })
+
+  it('空输入 → 空数组', () => {
+    expect(groupEntriesByMonth([])).toEqual([])
+  })
+})
+
+
+// ============================================================
+// P3 · 多维统计（按张 / 按天 / 按月 / 按年 / 自定义时间段）
+// ============================================================
+describe('P3 多维统计', () => {
+  const statsEntries = [
+    pe('2026-09-10', { images: ['A', 'B'] }),          // 2 张
+    pe('2026-09-11', { images: ['C'] }),               // 1 张
+    pe('2026-10-01', { images: ['D', 'E', 'F'] }),     // 3 张（最忙）
+    pe('2026-10-05', { images: ['G'] }),               // 1 张
+    pe('2025-12-31', { images: ['H'] }),               // 跨年 1 张
+  ]
+
+  it('photoStatsTotals：总张数 / 天数 / 首末 / 最忙 / 日均', () => {
+    const t = photoStatsTotals(statsEntries)
+    expect(t.totalPhotos).toBe(8)
+    expect(t.totalDays).toBe(5)
+    expect(t.firstDate).toBe('2025-12-31')
+    expect(t.lastDate).toBe('2026-10-05')
+    expect(t.busiest).toEqual({ date: '2026-10-01', count: 3 })
+    expect(t.avgPerDay).toBe(1.6) // 8/5 = 1.6
+  })
+
+  it('photoStatsTotals：空库 → 全零基线', () => {
+    const t = photoStatsTotals([])
+    expect(t.totalPhotos).toBe(0)
+    expect(t.totalDays).toBe(0)
+    expect(t.firstDate).toBeNull()
+    expect(t.lastDate).toBeNull()
+    expect(t.busiest).toBeNull()
+    expect(t.avgPerDay).toBe(0)
+  })
+
+  it('countPhotosByDay：闭区间逐日连续填充，无照日 count=0', () => {
+    const out = countPhotosByDay(statsEntries, '2026-09-10', '2026-09-12')
+    expect(out.map(b => b.key)).toEqual(['2026-09-10', '2026-09-11', '2026-09-12'])
+    expect(out.map(b => b.count)).toEqual([2, 1, 0])
+    expect(out[0].label).toBe('9 月 10 日')
+  })
+
+  it('countPhotosByDay：显式边界被尊重（不夹取到旧数据）+ 十年上限保护', () => {
+    const out = countPhotosByDay(statsEntries, '2020-01-01', '2099-01-01')
+    // 尊重传入起点（不因库内数据更晚而夹取），总数仍守恒
+    expect(out[0].key).toBe('2020-01-01')
+    expect(out.reduce((s, b) => s + b.count, 0)).toBe(8)
+    // 区间异常巨大 ⇒ 最多铺 3660 天（约 10 年）防呆
+    expect(out.length).toBe(3660)
+  })
+
+  it('countPhotosByDay：省略起止 ⇒ 取库内首末有照日', () => {
+    const out = countPhotosByDay(statsEntries)
+    expect(out[0].key).toBe('2025-12-31')
+    expect(out[out.length - 1].key).toBe('2026-10-05')
+    expect(out.reduce((s, b) => s + b.count, 0)).toBe(8)
+  })
+
+  it('countPhotosByDay：空库 → 空数组', () => {
+    expect(countPhotosByDay([])).toEqual([])
+  })
+
+  it('countPhotosByMonth：近 N 月连续填充，count 与 days 都对', () => {
+    const out = countPhotosByMonth(statsEntries, 3, '2026-10-15')
+    expect(out.map(b => b.key)).toEqual(['2026-08', '2026-09', '2026-10'])
+    expect(out[1].count).toBe(3)
+    expect(out[1].days).toBe(2)
+    expect(out[2].count).toBe(4)
+    expect(out[2].days).toBe(2)
+    expect(out[0].count).toBe(0) // 2026-08 无照
+    expect(out[2].label).toBe('2026 年 10 月')
+  })
+
+  it('countPhotosByYear：从最早年到今年连续填充', () => {
+    const out = countPhotosByYear(statsEntries, '2026-10-15')
+    expect(out.map(b => b.key)).toEqual(['2025', '2026'])
+    expect(out[0].count).toBe(1)
+    expect(out[1].count).toBe(7)
+    expect(out[1].label).toBe('2026 年')
+  })
+
+  it('countPhotosInRange：自定义时间段聚合（本地切日，禁 UTC）', () => {
+    const r = countPhotosInRange(statsEntries, '2026-09-01', '2026-09-30')
+    expect(r.count).toBe(3)
+    expect(r.activeDays).toBe(2)
+    expect(r.spanDays).toBe(30)
+    expect(r.avgPerActiveDay).toBe(1.5)
+  })
+
+  it('countPhotosInRange：区间无照 → 0 且日均 0（不除零）', () => {
+    const r = countPhotosInRange(statsEntries, '2027-01-01', '2027-01-31')
+    expect(r.count).toBe(0)
+    expect(r.activeDays).toBe(0)
+    expect(r.avgPerActiveDay).toBe(0)
+  })
+
+  it('resolvePhotoRangePreset：这个礼拜 = 本周日起至今（与热力图口径一致）', () => {
+    // 2026-10-15 是周四 ⇒ 本周日 2026-10-11
+    const r = resolvePhotoRangePreset('this-week', statsEntries, '2026-10-15')
+    expect(r.from).toBe('2026-10-11')
+    expect(r.to).toBe('2026-10-15')
+    expect(r.label).toBe('这个礼拜')
+  })
+
+  it('resolvePhotoRangePreset：这个月 / 这一年 / 近 3 个月', () => {
+    expect(resolvePhotoRangePreset('this-month', statsEntries, '2026-10-15').from).toBe('2026-10-01')
+    expect(resolvePhotoRangePreset('this-year', statsEntries, '2026-10-15').from).toBe('2026-01-01')
+    expect(resolvePhotoRangePreset('last-3-months', statsEntries, '2026-10-15').from).toBe('2026-08-01')
+  })
+
+  it('resolvePhotoRangePreset：all 取库内首末有照日', () => {
+    const r = resolvePhotoRangePreset('all', statsEntries, '2026-10-15')
+    expect(r.from).toBe('2025-12-31')
+    expect(r.to).toBe('2026-10-05')
+    expect(r.label).toBe('全部')
   })
 })
