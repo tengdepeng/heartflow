@@ -37,6 +37,7 @@ import {
 } from '../modules/almanac/calendar'
 import { todayLunar } from '../modules/almanac/lunar'
 import { festivalsOf, nextFestivals, daysUntil } from '../modules/almanac/festival'
+import { seasonalThemeOf } from '../modules/almanac/seasonal-theme'
 import { getKV, setKV } from '../engine/storage/kv'
 
 const props = withDefaults(
@@ -99,12 +100,27 @@ const showFestival = ref(true)
  */
 const showTraditional = ref(getKV<boolean>('hf:almanac:trad-on', true))
 const traditionalPalette = ref(getKV<string>('hf:almanac:trad-palette', 'vermilion'))
+/** 包4 · 随令变：当前节气主题（纯函数，节气缺失时按月份兜底，恒有值） */
+const seasonal = computed(() => seasonalThemeOf(new Date()))
 const tradPalettes = [
   { id: 'vermilion', name: '朱砂墨韵', swatch: '#c5402e' },
   { id: 'jade', name: '青绿山水', swatch: '#6e9c8e' },
   { id: 'gold', name: '金碧辉煌', swatch: '#b07a3c' },
   { id: 'moon', name: '月白清风', swatch: '#5c84a0' },
+  // 随节气：色卡与名称随当前节气实时变化（如「霜降·秋」）
+  { id: 'season', name: '', swatch: '' },
 ]
+/** 选中「随节气」时，主色由当前节气动态注入（内联样式优先级高于 .ac-pal-* 类） */
+const tradStyle = computed(() =>
+  showTraditional.value && traditionalPalette.value === 'season'
+    ? { '--ac-trad-accent': seasonal.value.accent, '--ac-trad-accent-rgb': seasonal.value.accentRgb }
+    : {}
+)
+/** 「随节气」项的展示名与色卡（随节气实时变） */
+const seasonChip = computed(() => ({
+  name: seasonal.value.termName ? `${seasonal.value.termName}·${seasonal.value.seasonLabel}` : `随${seasonal.value.seasonLabel}`,
+  swatch: seasonal.value.accent,
+}))
 /** 墨韵宣纸底（包1）：独立开关，默认开、可关、持久化；关掉只留配色不留纸纹。 */
 const showPaperTexture = ref(getKV<boolean>('hf:almanac:trad-texture', true))
 /** 朱砂钤印（包2）：独立开关，默认开、可关、持久化；关掉只留配色不留印章。 */
@@ -244,7 +260,8 @@ watch([year, month], () => {
     class="almanac-cal"
     data-enter
     data-test="almanac-cal"
-    :class="{ 'ac-traditional': showTraditional, 'ac-texture': showTraditional && showPaperTexture, 'ac-seal': showTraditional && showSeal, 'ac-gold': showTraditional && showGoldType, ['ac-pal-' + traditionalPalette]: showTraditional }"
+    :class="{ 'ac-traditional': showTraditional, 'ac-texture': showTraditional && showPaperTexture, 'ac-seal': showTraditional && showSeal, 'ac-gold': showTraditional && showGoldType, ['ac-pal-' + traditionalPalette]: showTraditional && traditionalPalette !== 'season' }"
+    :style="tradStyle"
   >
     <!-- 顶部：年月切换 + 显示开关 -->
     <header class="ac-head">
@@ -307,11 +324,11 @@ watch([year, month], () => {
           class="ac-palette-chip"
           :class="{ 'is-active': traditionalPalette === p.id }"
           :data-test="'ac-palette-' + p.id"
-          :title="p.name"
+          :title="p.id === 'season' ? seasonChip.name : p.name"
           @click="traditionalPalette = p.id"
         >
-          <span class="ac-palette-dot" :style="{ background: p.swatch }"></span>
-          <span class="ac-palette-name">{{ p.name }}</span>
+          <span class="ac-palette-dot" :style="{ background: p.id === 'season' ? seasonChip.swatch : p.swatch }"></span>
+          <span class="ac-palette-name">{{ p.id === 'season' ? seasonChip.name : p.name }}</span>
         </button>
       </div>
       <label v-if="showTraditional" class="ac-opt"><input v-model="showPaperTexture" type="checkbox" data-test="ac-opt-texture" />墨韵纸底</label>
