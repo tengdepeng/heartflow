@@ -469,7 +469,7 @@ onMounted(async () => {
 
 .trad-input {
   background: var(--hf-overlay-white-2);
-  border: 1px solid rgba(255, 255, 255, 0.10);
+  border: 1px solid var(--hf-overlay-white-7);
   border-radius: var(--hf-r-md);
   padding: var(--hf-s-sm) var(--hf-s-md);
   color: var(--text-primary, #e8e0d8);
@@ -502,7 +502,7 @@ onMounted(async () => {
 }
 
 .trad-btn:hover {
-  background: rgba(255, 255, 255, 0.10);
+  background: var(--hf-overlay-white-7);
 }
 
 .trad-btn--primary {

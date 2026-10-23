@@ -458,11 +458,11 @@ onUnmounted(() => document.removeEventListener('click', onDocClick, true))
   /* 折射边缘：细亮描边模拟玻璃厚度，而非磨砂毛边；描边亦随通透度收放 */
   border: 1px solid var(--glass-clear-rim);
   box-shadow:
-    0 14px 46px rgba(0, 0, 0, 0.30),
-    0 2px 10px rgba(0, 0, 0, 0.20),
+    0 14px 46px var(--hf-overlay-black-9),
+    0 2px 10px var(--hf-overlay-black-7),
     /* 玻璃厚度：上下内高光/内暗，营造发亮玻璃壳 */
     inset 0 1px 1px rgba(255, 255, 255, calc(0.55 * var(--bar-a, 1))),
-    inset 0 -1px 4px rgba(0, 0, 0, 0.20),
+    inset 0 -1px 4px var(--hf-overlay-black-7),
     inset 0 0 0 0.5px rgba(255, 255, 255, calc(0.12 * var(--bar-a, 1)));
   pointer-events: auto;
   /* 呼吸：玻璃内高光游走 + 极弱冷白微光（尺寸恒定不缩放），节奏由 --bar-breath-dur 控制。
@@ -558,7 +558,7 @@ onUnmounted(() => document.removeEventListener('click', onDocClick, true))
   border: 1px solid rgba(255, 255, 255, calc(0.14 * var(--bar-a, 1) + 0.04));
   border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, calc(0.06 * var(--bar-a, 1)));
-  color: rgba(255, 255, 255, 0.70);
+  color: var(--hf-overlay-white-12);
   font-size: var(--hf-f-md);
   line-height: 1;
   cursor: pointer;
@@ -682,7 +682,7 @@ onUnmounted(() => document.removeEventListener('click', onDocClick, true))
   border: 1px solid rgba(255, 255, 255, calc(0.08 * var(--bar-a, 1) + 0.03));
   border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, calc(0.05 * var(--bar-a, 1)));
-  color: rgba(255, 255, 255, 0.70);
+  color: var(--hf-overlay-white-12);
   cursor: pointer;
   font-family: inherit;
   transition: transform calc(var(--hf-motion-md) - 20ms) var(--hf-ease-smooth),
