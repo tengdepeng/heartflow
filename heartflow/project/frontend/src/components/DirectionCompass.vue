@@ -398,6 +398,9 @@ function diamondPoints(p: { x: number; y: number }): string {
 .ac-traditional.ac-seal .dc-hub-gz { fill: var(--hf-c-rice); }
 .ac-traditional.ac-seal .dc-hub-sub { fill: rgba(var(--hf-c-rice-rgb), 0.72); }
 
+/* 包3 · 中式字体：中心日干支（13px）套宋体栈；方位/八卦等小字不动（防 SVG 文字宽度变化重叠） */
+.ac-traditional.ac-gold .dc-hub-gz { font-family: var(--ac-trad-font); letter-spacing: 0.04em; }
+
 /* ---- 文字光晕（防叠字）----
    所有 SVG 文字统一加「背景色描边」光晕：即便两标签在同角度/同半径相压，
    彼此也会被背景色描边隔开、各自可辨（paint-order:stroke 保证填充盖在描边之上，字形不被侵蚀）。

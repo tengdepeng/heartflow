@@ -109,10 +109,13 @@ const tradPalettes = [
 const showPaperTexture = ref(getKV<boolean>('hf:almanac:trad-texture', true))
 /** 朱砂钤印（包2）：独立开关，默认开、可关、持久化；关掉只留配色不留印章。 */
 const showSeal = ref(getKV<boolean>('hf:almanac:trad-seal', true))
+/** 描金楷宋（包3）：独立开关，默认开、可关、持久化；关掉回系统字体与静态描金。 */
+const showGoldType = ref(getKV<boolean>('hf:almanac:trad-gold', true))
 watch(showTraditional, (v) => setKV('hf:almanac:trad-on', v))
 watch(traditionalPalette, (v) => setKV('hf:almanac:trad-palette', v))
 watch(showPaperTexture, (v) => setKV('hf:almanac:trad-texture', v))
 watch(showSeal, (v) => setKV('hf:almanac:trad-seal', v))
+watch(showGoldType, (v) => setKV('hf:almanac:trad-gold', v))
 
 /**
  * 弹性宪法门控：`almanac:neutral` = 黄历中性呈现·只呈现不评判（第3条心流第一 /
@@ -241,7 +244,7 @@ watch([year, month], () => {
     class="almanac-cal"
     data-enter
     data-test="almanac-cal"
-    :class="{ 'ac-traditional': showTraditional, 'ac-texture': showTraditional && showPaperTexture, 'ac-seal': showTraditional && showSeal, ['ac-pal-' + traditionalPalette]: showTraditional }"
+    :class="{ 'ac-traditional': showTraditional, 'ac-texture': showTraditional && showPaperTexture, 'ac-seal': showTraditional && showSeal, 'ac-gold': showTraditional && showGoldType, ['ac-pal-' + traditionalPalette]: showTraditional }"
   >
     <!-- 顶部：年月切换 + 显示开关 -->
     <header class="ac-head">
@@ -313,6 +316,7 @@ watch([year, month], () => {
       </div>
       <label v-if="showTraditional" class="ac-opt"><input v-model="showPaperTexture" type="checkbox" data-test="ac-opt-texture" />墨韵纸底</label>
       <label v-if="showTraditional" class="ac-opt"><input v-model="showSeal" type="checkbox" data-test="ac-opt-seal" />朱砂钤印</label>
+      <label v-if="showTraditional" class="ac-opt"><input v-model="showGoldType" type="checkbox" data-test="ac-opt-gold" />描金楷宋</label>
       <label class="ac-opt"><input v-model="weekStartsMonday" type="checkbox" />周一起始</label>
     </div>
 
@@ -1070,6 +1074,17 @@ watch([year, month], () => {
   border-radius: 2px;
   background: rgba(var(--ac-trad-accent-rgb), 0.14);
   box-shadow: inset 0 0 0 1px rgba(var(--ac-trad-accent-rgb), 0.8);
+}
+
+/* ---- 包3 · 描金流光（.ac-traditional + .ac-gold 双门控；独立开关，默认开）----
+   用 text-shadow 辉光呼吸而非 background-clip:text：后者一旦渐变失效（WebView / 浅底）
+   会让文字整体不可见，属线上高风险；辉光呼吸只在既有文字上加光晕，**不改字号、不改字宽、
+   不改布局** ⇒ 零重叠风险。周期走 --ac-trad-shine（默认 5s，带单位 s，避免 0s 频闪事故），
+   缓动走 --hf-ease-* 令牌；并尊重 prefers-reduced-motion（无障碍）。 */
+/* 关键帧定义在 design-tokens.css（全局单一事实源）：scoped 会改写 @keyframes 名，
+   且父组件 scoped 选择器无法穿透子组件元素（日柱属 BaziPanel）。 */
+.ac-traditional.ac-gold .ac-cell-term {
+  animation: ac-gold-breathe var(--ac-trad-shine, 5s) var(--hf-ease-base, ease) infinite;
 }
 
 /* ---- 中式配色选择器（超级自定义 · 多调色板可切换 · 持久化）---- */

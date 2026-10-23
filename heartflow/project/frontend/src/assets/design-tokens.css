@@ -439,6 +439,13 @@
      零 DOM 新增（走伪元素）；容器按视觉层级递减强度：主卡 > 子卡 > 罗盘，避免小面积显脏。 */
   --ac-trad-texture: 0.05;
   --ac-trad-ink: 0.08;
+  /* 包3 · 中式字体：系统字体栈优先（macOS 宋体-简 / Windows 宋体 / 楷体），
+     **不打包任何字体文件**（零体积、零许可风险）。仅用于 ≥13px 的干支/柱字，
+     9–11px 小字不套用（宋体小字号点阵糊 + 字宽变化会引入重叠风险）。 */
+  --ac-trad-font: "Songti SC", "STSong", "SimSun", "SimSun-ExtB", "KaiTi", "STKaiti", serif;
+  /* 描金流光：辉光呼吸（非 background-clip:text —— 避免渐变失效导致文字不可见的线上风险）。
+     周期 ≥1000ms 属「氛围动效」，按第二十一波治理结论保留裸值（不进 --hf-motion-* 刻度）。 */
+  --ac-trad-shine: 5s;
   --ac-trad-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
@@ -469,6 +476,22 @@
   --ac-trad-accent-rgb: 92, 132, 160;
   --ac-trad-gold: #cdd6e0;
   --ac-trad-gold-rgb: 205, 214, 224;
+}
+
+/* ---- 包3 · 描金流光关键帧（**放全局而非组件 scoped**）----
+   ⚠️ 必须全局：① Vue SFC 的 scoped 样式会给 @keyframes 名加 hash 后缀（如 -4c57773b），
+   跨组件引用会失配；② 父组件 scoped 选择器无法穿透到子组件内部元素（缺 data-v 属性）。
+   故关键帧在此单一事实源定义，各组件按需引用，名字不被改写。
+   辉光呼吸只在既有文字上加光晕 ⇒ 不改字号/字宽/布局 ⇒ 零重叠风险。
+   周期带单位（--ac-trad-shine 默认 5s），避免无单位值退回 0s 引发高频频闪 + CPU 打满。 */
+@keyframes ac-gold-breathe {
+  0%, 100% { text-shadow: 0 0 3px rgba(var(--ac-trad-gold-rgb), 0.18); }
+  50% { text-shadow: 0 0 9px rgba(var(--ac-trad-gold-rgb), 0.45); }
+}
+/* 无障碍：尊重系统「减少动态效果」偏好 */
+@media (prefers-reduced-motion: reduce) {
+  .ac-traditional.ac-gold .ac-cell-term,
+  .ac-traditional.ac-gold .bz-pillar.is-day .bz-pillar-gz { animation: none !important; }
 }
 
 /* ---- 全局重置 ---- */

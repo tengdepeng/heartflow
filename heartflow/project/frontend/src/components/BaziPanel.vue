@@ -183,4 +183,13 @@ const dayMaster = computed(() => `${chart.value.day.stem}${chart.value.day.stemE
   background: rgba(var(--ac-trad-gold-rgb), 0.1);
 }
 .ac-traditional .bz-pillar.is-day .bz-pillar-gz { color: var(--ac-trad-gold); }
+
+/* 包3 · 中式字体：仅干支大字（19px）套宋体栈；标签/纳音等 10px 小字保持原字体，
+   避免小字号点阵糊与字宽变化带来的折行/重叠风险。字体为系统栈，不打包任何字体文件。 */
+.ac-traditional.ac-gold .bz-pillar-gz { font-family: var(--ac-trad-font); letter-spacing: 0.04em; }
+
+/* 包3 · 日柱干支描金呼吸（关键帧在 design-tokens.css 全局定义，此处仅引用） */
+.ac-traditional.ac-gold .bz-pillar.is-day .bz-pillar-gz {
+  animation: ac-gold-breathe var(--ac-trad-shine, 5s) var(--hf-ease-base, ease) infinite;
+}
 </style>
