@@ -329,7 +329,7 @@ function commitGoal() {
   left: 0;
   right: 0;
   top: 50%;
-  border-top: 1px dashed rgba(255, 255, 255, 0.16);
+  border-top: 1px dashed rgba(var(--hf-white-rgb), 0.16);
 }
 .sp-debt-col {
   position: relative;

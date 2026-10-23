@@ -383,7 +383,7 @@ function toggle() {
 }
 
 .nav-item-core {
-  background: rgba(255, 255, 255, 0.01);
+  background: rgba(var(--hf-white-rgb), 0.01);
 }
 
 .nav-icon {
@@ -430,7 +430,7 @@ function toggle() {
   border-radius: var(--hf-r-pill);
   border: 1px solid var(--hf-overlay-white-4);
   font-size: var(--hf-f-micro);
-  color: rgba(255, 255, 255, 0.5);
+  color: rgba(var(--hf-white-rgb), 0.5);
   letter-spacing: 0.5px;
   white-space: nowrap;
   transition: color var(--hf-motion-md) var(--hf-ease-base), border-color var(--hf-motion-md) var(--hf-ease-base);
@@ -444,7 +444,7 @@ function toggle() {
 
 .pill-silent {
   border-color: var(--hf-overlay-white-4);
-  color: rgba(255, 255, 255, 0.38);
+  color: rgba(var(--hf-white-rgb), 0.38);
 }
 
 .nav-item-constitution {

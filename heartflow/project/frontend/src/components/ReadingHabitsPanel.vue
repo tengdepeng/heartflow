@@ -216,7 +216,7 @@ function priorityLabel(p: string) {
   cursor: pointer;
   transition: background var(--hf-motion-md) var(--hf-ease-base);
 }
-.rhp-btn:hover { background: rgba(255, 255, 255, 0.09); }
+.rhp-btn:hover { background: rgba(var(--hf-white-rgb), 0.09); }
 .rhp-btn-primary {
   background: rgba(138, 154, 122, 0.18);
   border-color: rgba(138, 154, 122, 0.35);
@@ -244,7 +244,7 @@ function priorityLabel(p: string) {
   gap: var(--hf-s-xs);
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.025);
+  background: rgba(var(--hf-white-rgb), 0.025);
   border: 1px solid var(--hf-overlay-white-2);
 }
 .rhp-habit-head {
@@ -312,7 +312,7 @@ function priorityLabel(p: string) {
   gap: var(--hf-s-xs);
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.025);
+  background: rgba(var(--hf-white-rgb), 0.025);
   border: 1px solid var(--hf-overlay-white-3);
   border-left: 3px solid rgba(138, 154, 122, 0.6);
 }

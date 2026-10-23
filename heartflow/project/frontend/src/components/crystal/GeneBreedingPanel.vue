@@ -240,7 +240,7 @@ onMounted(() => {
   grid-area: vis;
   width: 44px; height: 44px;
   display: flex; align-items: center; justify-content: center;
-  border: none; cursor: pointer; font-size: var(--hf-f-xl); color: rgba(255,255,255,0.9);
+  border: none; cursor: pointer; font-size: var(--hf-f-xl); color: rgba(var(--hf-white-rgb), 0.9);
   transition: transform var(--hf-motion-md);
 }
 .cgb-gene-vis:hover { transform: scale(1.08); }

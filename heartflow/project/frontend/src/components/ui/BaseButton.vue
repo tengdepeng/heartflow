@@ -69,7 +69,7 @@ defineEmits<{ (e: 'click', ev: MouseEvent): void }>()
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: linear-gradient(115deg, transparent 32%, rgba(255, 255, 255, 0.22) 50%, transparent 68%);
+  background: linear-gradient(115deg, transparent 32%, rgba(var(--hf-white-rgb), 0.22) 50%, transparent 68%);
   transform: translateX(-130%);
   transition: transform calc(var(--hf-motion-3xl) - 50ms) var(--hf-ease-smooth);
   pointer-events: none;

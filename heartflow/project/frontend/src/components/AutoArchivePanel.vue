@@ -168,7 +168,7 @@ onMounted(() => { refreshTick.value++ })
 .aap-log-item { display: flex; gap: var(--hf-s-sm); align-items: center; font-size: var(--hf-f-xs); color: var(--text-secondary); }
 .aap-log-time { flex: 0 0 90px; opacity: 0.7; font-variant-numeric: tabular-nums; }
 .aap-log-text { flex: 1; }
-.aap-restore-item { display: flex; align-items: center; gap: var(--hf-s-sm); padding: var(--hf-s-sm) var(--hf-s-sm); border-radius: var(--hf-r-sm); background: var(--bg-surface, rgba(255, 255, 255, 0.03)); border: 1px solid var(--hf-overlay-white-5); }
+.aap-restore-item { display: flex; align-items: center; gap: var(--hf-s-sm); padding: var(--hf-s-sm) var(--hf-s-sm); border-radius: var(--hf-r-sm); background: var(--bg-surface, rgba(var(--hf-white-rgb), 0.03)); border: 1px solid var(--hf-overlay-white-5); }
 .aap-item-kind { font-size: var(--hf-f-base); }
 .aap-item-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--hf-s-xxs); }
 .aap-item-title { font-size: var(--hf-f-sm); color: var(--text-high); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

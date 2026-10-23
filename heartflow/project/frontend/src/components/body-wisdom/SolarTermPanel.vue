@@ -143,7 +143,7 @@ function fmtDate(iso: string): string {
   padding: var(--hf-s-lg);
   border: 1px solid var(--border, rgba(120, 140, 120, 0.25));
   border-radius: var(--hf-r-md);
-  background: var(--bg-surface, rgba(255, 255, 255, 0.03));
+  background: var(--bg-surface, rgba(var(--hf-white-rgb), 0.03));
 }
 .stp-head {
   display: flex;

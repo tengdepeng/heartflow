@@ -306,7 +306,7 @@ async function handleImportFileChange(event: Event) {
 
 .ar-btn:hover {
   background: var(--hf-overlay-white-6);
-  border-color: rgba(255,255,255,0.2);
+  border-color: rgba(var(--hf-white-rgb), 0.2);
 }
 
 .export-btn {

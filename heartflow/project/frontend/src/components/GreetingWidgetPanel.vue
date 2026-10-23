@@ -480,7 +480,7 @@ function resetWidgets() {
   width: 16px;
   height: 16px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.5);
+  background: rgba(var(--hf-white-rgb), 0.5);
   transition: transform var(--hf-motion-lg) var(--hf-ease-base), background var(--hf-motion-lg) var(--hf-ease-base);
 }
 .gwp-toggle input:checked + .gwp-toggle-track {

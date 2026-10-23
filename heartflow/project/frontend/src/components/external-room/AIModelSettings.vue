@@ -410,7 +410,7 @@ function patchMemory(patch: { maxRounds?: number; enableSummarization?: boolean 
   cursor: pointer;
   padding: var(--hf-s-md) var(--hf-s-md);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.035);
+  background: rgba(var(--hf-white-rgb), 0.035);
   border: 1px solid var(--hf-overlay-white-5);
 }
 .ai-master-text {
@@ -446,7 +446,7 @@ function patchMemory(patch: { maxRounds?: number; enableSummarization?: boolean 
   gap: var(--hf-s-sm);
   padding: var(--hf-s-md);
   border-radius: var(--hf-r-lg);
-  background: rgba(255, 255, 255, 0.035);
+  background: rgba(var(--hf-white-rgb), 0.035);
   border: 1px solid var(--hf-overlay-white-5);
   transition: border-color var(--hf-motion-md) var(--hf-ease-base);
 }

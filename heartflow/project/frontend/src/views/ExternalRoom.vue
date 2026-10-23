@@ -161,7 +161,7 @@ const { entranceRef, entranceClass } = useViewEntrance()
   height: 5px;
   margin-left: var(--hf-s-xs);
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.35);
+  background: rgba(var(--hf-white-rgb), 0.35);
   vertical-align: middle;
 }
 

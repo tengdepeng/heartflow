@@ -358,7 +358,7 @@ onUnmounted(() => {
   font-size: var(--hf-f-xs);
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(var(--hf-white-rgb), 0.16);
   background: transparent;
   color: rgba(var(--text-primary-rgb, 232, 224, 216), 0.6);
   cursor: pointer;

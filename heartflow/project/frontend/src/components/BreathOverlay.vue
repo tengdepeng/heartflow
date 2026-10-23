@@ -155,7 +155,7 @@ defineExpose({
   position: absolute;
   bottom: -28px;
   font-size: 0.7rem;
-  color: var(--text-muted, rgba(255, 255, 255, 0.45));
+  color: var(--text-muted, rgba(var(--hf-white-rgb), 0.45));
   letter-spacing: 0.15em;
   text-transform: uppercase;
   font-weight: var(--hf-fw-medium);

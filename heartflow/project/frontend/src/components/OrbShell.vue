@@ -70,18 +70,18 @@ defineProps<{
   border-radius: 50%;
   transition: transform var(--hf-motion-xl) var(--hf-ease-base), box-shadow var(--hf-motion-xl) var(--hf-ease-base);
   background:
-    linear-gradient(178deg, rgba(255, 255, 255, 0.26) 0%, var(--hf-overlay-white-5) 24%, rgba(255, 255, 255, 0) 44%),
-    radial-gradient(ellipse 80% 32% at 50% 97%, rgba(255, 255, 255, 0.26), rgba(255, 255, 255, 0) 74%),
+    linear-gradient(178deg, rgba(var(--hf-white-rgb), 0.26) 0%, var(--hf-overlay-white-5) 24%, rgba(var(--hf-white-rgb), 0) 44%),
+    radial-gradient(ellipse 80% 32% at 50% 97%, rgba(var(--hf-white-rgb), 0.26), rgba(var(--hf-white-rgb), 0) 74%),
     radial-gradient(circle at 74% 66%, rgba(150, 176, 216, 0.15), rgba(150, 176, 216, 0) 58%),
-    radial-gradient(circle at 40% 34%, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.025) 56%, rgba(255, 255, 255, 0.008) 100%);
+    radial-gradient(circle at 40% 34%, rgba(var(--hf-white-rgb), 0.09), rgba(var(--hf-white-rgb), 0.025) 56%, rgba(var(--hf-white-rgb), 0.008) 100%);
   border: 1px solid var(--hf-overlay-white-10);
   backdrop-filter: blur(3px) saturate(1.5) brightness(1.08);
   -webkit-backdrop-filter: blur(3px) saturate(1.5) brightness(1.08);
   box-shadow:
-    inset 0 1px 1.5px rgba(255, 255, 255, 0.78),
-    inset 2px 3px 7px rgba(255, 255, 255, 0.28),
+    inset 0 1px 1.5px rgba(var(--hf-white-rgb), 0.78),
+    inset 2px 3px 7px rgba(var(--hf-white-rgb), 0.28),
     inset -3px -4px 10px rgba(142, 172, 216, 0.2),
-    inset 0 -2px 5px rgba(255, 255, 255, 0.22),
+    inset 0 -2px 5px rgba(var(--hf-white-rgb), 0.22),
     0 4px 14px rgba(4, 8, 16, 0.3),
     0 0 calc(6px + 22px * var(--orb-glow, 0.6)) var(--orb-state-glow, rgba(var(--accent-rgb), calc(0.1 + 0.32 * var(--orb-glow, 0.6))));
 }
@@ -125,14 +125,14 @@ defineProps<{
   --orb-tint: rgba(255, 240, 214, 0.55);
   --orb-tint-opacity: 0.32;
   background:
-    linear-gradient(178deg, var(--hf-overlay-white-10) 0%, rgba(255, 255, 255, 0.16) 24%, rgba(255, 255, 255, 0) 44%),
+    linear-gradient(178deg, var(--hf-overlay-white-10) 0%, rgba(var(--hf-white-rgb), 0.16) 24%, rgba(var(--hf-white-rgb), 0) 44%),
     radial-gradient(ellipse 80% 32% at 50% 97%, rgba(255, 248, 232, 0.4), rgba(255, 248, 232, 0) 74%),
     radial-gradient(circle at 74% 66%, rgba(255, 236, 205, 0.22), rgba(255, 236, 205, 0) 58%),
-    radial-gradient(circle at 40% 34%, var(--hf-overlay-white-9), var(--hf-overlay-white-2) 56%, rgba(255, 255, 255, 0.012) 100%);
+    radial-gradient(circle at 40% 34%, var(--hf-overlay-white-9), var(--hf-overlay-white-2) 56%, rgba(var(--hf-white-rgb), 0.012) 100%);
   border-color: rgba(255, 248, 235, 0.55);
   box-shadow:
-    inset 0 1px 1.5px rgba(255, 255, 255, 0.9),
-    inset 2px 3px 7px rgba(255, 255, 255, 0.34),
+    inset 0 1px 1.5px rgba(var(--hf-white-rgb), 0.9),
+    inset 2px 3px 7px rgba(var(--hf-white-rgb), 0.34),
     inset -3px -4px 10px rgba(224, 198, 152, 0.28),
     inset 0 -2px 5px rgba(255, 246, 226, 0.3),
     0 4px 14px rgba(4, 8, 16, 0.3),
@@ -172,7 +172,7 @@ defineProps<{
 }
 .ms-shape-line {
   fill: none;
-  stroke: rgba(255, 255, 255, 0.45);
+  stroke: rgba(var(--hf-white-rgb), 0.45);
   stroke-width: 1.2;
   stroke-linecap: round;
 }
@@ -216,8 +216,8 @@ defineProps<{
   filter: blur(0.6px);
   background: radial-gradient(
     ellipse 54% 22% at 50% 91%,
-    rgba(255, 255, 255, 0.62),
-    rgba(255, 255, 255, 0) 72%
+    rgba(var(--hf-white-rgb), 0.62),
+    rgba(var(--hf-white-rgb), 0) 72%
   );
 }
 
@@ -228,8 +228,8 @@ defineProps<{
   border-radius: 50%;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 24% 15% at 30% 21%, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0) 72%),
-    radial-gradient(ellipse 38% 20% at 34% 29%, rgba(255, 255, 255, 0.32), rgba(255, 255, 255, 0) 76%);
+    radial-gradient(ellipse 24% 15% at 30% 21%, rgba(var(--hf-white-rgb), 0.95), rgba(var(--hf-white-rgb), 0) 72%),
+    radial-gradient(ellipse 38% 20% at 34% 29%, rgba(var(--hf-white-rgb), 0.32), rgba(var(--hf-white-rgb), 0) 76%);
 }
 
 /* 玻璃厚边环：利落珠缘，任何背景上都能定义轮廓（替代原 ::before 细 rim） */
@@ -239,8 +239,8 @@ defineProps<{
   border-radius: 50%;
   pointer-events: none;
   box-shadow:
-    inset 0 0 0 1.4px rgba(255, 255, 255, 0.2),
-    inset 0 0 5px rgba(255, 255, 255, 0.13);
+    inset 0 0 0 1.4px rgba(var(--hf-white-rgb), 0.2),
+    inset 0 0 5px rgba(var(--hf-white-rgb), 0.13);
 }
 
 /* 外柔光晕：净透琉璃的外晕（色相随时段 --orb-aura，幅度随载体辉光 --orb-glow） */
@@ -311,13 +311,13 @@ defineProps<{
 .ms-name {
   font-size: var(--hf-f-micro);
   letter-spacing: 2px;
-  color: rgba(255, 255, 255, 0.62);
+  color: rgba(var(--hf-white-rgb), 0.62);
   opacity: 0;
   transition: opacity var(--hf-motion-xl) var(--hf-ease-base), color var(--hf-motion-xl) var(--hf-ease-base);
 }
 .ms-orb.active .ms-name {
   opacity: 1;
-  color: rgba(255, 255, 255, 0.85);
+  color: rgba(var(--hf-white-rgb), 0.85);
 }
 
 /* 减弱动态：关闭 idle 动画，保留交互态（hover/active 由 transform 即时响应） */

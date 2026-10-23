@@ -217,7 +217,7 @@ function trendLabel(t: string): string {
   border-radius: var(--hf-r-xs);
   font-size: var(--hf-f-xs);
 }
-.prp-row:nth-child(odd) { background: rgba(255, 255, 255, 0.015); }
+.prp-row:nth-child(odd) { background: rgba(var(--hf-white-rgb), 0.015); }
 .prp-row-per { font-weight: var(--hf-fw-medium); color: rgba(232, 192, 96, 0.85); }
 .prp-row-count { color: rgba(232, 192, 96, 0.3); }
 .prp-row-inc { color: #80c080; }

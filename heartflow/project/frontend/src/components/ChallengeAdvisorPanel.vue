@@ -137,7 +137,7 @@ function diffColor(d: keyof typeof HABIT_DIFFICULTY_META): string {
   margin-top: var(--hf-s-md);
   padding: var(--hf-s-lg) var(--hf-s-lg);
   border-radius: var(--hf-r-lg);
-  background: var(--bg-surface, rgba(255, 255, 255, 0.03));
+  background: var(--bg-surface, rgba(var(--hf-white-rgb), 0.03));
   border: 1px solid var(--border, #334155);
 }
 .cap-head { margin-bottom: var(--hf-s-md); }
@@ -181,7 +181,7 @@ function diffColor(d: keyof typeof HABIT_DIFFICULTY_META): string {
 .cap-rec {
   display: flex; flex-direction: column; gap: var(--hf-s-xs);
   padding: var(--hf-s-md); border-radius: var(--hf-r-md);
-  background: var(--bg-surface, rgba(255, 255, 255, 0.03));
+  background: var(--bg-surface, rgba(var(--hf-white-rgb), 0.03));
   border: 1px solid var(--border, #334155);
 }
 .cap-rec.pr-high { border-left: 3px solid var(--accent, #d4a574); }

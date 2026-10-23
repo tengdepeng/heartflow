@@ -220,7 +220,7 @@ function fmtDate(d: string): string {
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(var(--hf-white-rgb), 0.2);
   background: transparent;
   color: #8a9a7a;
   font-size: var(--hf-f-xs);
@@ -267,7 +267,7 @@ function fmtDate(d: string): string {
   border-radius: 50%;
   border: none;
   background: transparent;
-  color: rgba(255, 255, 255, 0.25);
+  color: rgba(var(--hf-white-rgb), 0.25);
   cursor: pointer;
   font-size: var(--hf-f-sm);
   flex-shrink: 0;

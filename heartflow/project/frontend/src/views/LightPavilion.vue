@@ -1789,9 +1789,9 @@ function pct(n: number): number {
   
   padding: var(--hf-s-xs) var(--hf-s-sm);
   border-radius: var(--hf-r-xs);
-  border: 1px solid rgba(52, 211, 153, 0.2);
-  background: rgba(52, 211, 153, 0.08);
-  color: rgba(52, 211, 153, 0.7);
+  border: 1px solid rgba(var(--success-rgb), 0.2);
+  background: rgba(var(--success-rgb), 0.08);
+  color: rgba(var(--success-rgb), 0.7);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
@@ -1802,9 +1802,9 @@ function pct(n: number): number {
   min-height: var(--hf-ctrl-mini);
 }
 .revive-btn:hover {
-  background: rgba(52, 211, 153, 0.15);
-  border-color: rgba(52, 211, 153, 0.35);
-  color: rgba(52, 211, 153, 0.9);
+  background: rgba(var(--success-rgb), 0.15);
+  border-color: rgba(var(--success-rgb), 0.35);
+  color: rgba(var(--success-rgb), 0.9);
 }
 
 /* ---- 专项规划区 ---- */
@@ -1983,7 +1983,7 @@ function pct(n: number): number {
   color: var(--accent);
 }
 .milestone-row.done .ms-check {
-  color: rgba(52, 211, 153, 0.7);
+  color: rgba(var(--success-rgb), 0.7);
 }
 .ms-label {
   font-size: var(--hf-f-sm);

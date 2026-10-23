@@ -75,7 +75,7 @@ function apply(card: SuggestionCard): void {
   padding: var(--hf-s-md);
   border: 1px solid rgba(138, 154, 122, 0.2);
   border-radius: var(--hf-r-md);
-  background: linear-gradient(160deg, rgba(138, 154, 122, 0.08), rgba(255, 255, 255, 0.015));
+  background: linear-gradient(160deg, rgba(138, 154, 122, 0.08), rgba(var(--hf-white-rgb), 0.015));
 }
 .jcp-head {
   display: flex;
@@ -151,7 +151,7 @@ function apply(card: SuggestionCard): void {
   padding: var(--hf-s-sm);
   border-radius: var(--hf-r-md);
   border: 1px solid var(--border-color, var(--hf-overlay-white-6));
-  background: rgba(255, 255, 255, 0.025);
+  background: rgba(var(--hf-white-rgb), 0.025);
   color: var(--text-primary, #e8e0d8);
   text-align: left;
   cursor: pointer;

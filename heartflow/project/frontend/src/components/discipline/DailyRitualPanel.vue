@@ -196,7 +196,7 @@ function formatDate(dateStr: string): string {
 .drp-block {
   padding: 1.25rem 1.4rem;
   border-radius: var(--hf-r-lg);
-  background: var(--bg-surface, rgba(255, 255, 255, 0.03));
+  background: var(--bg-surface, rgba(var(--hf-white-rgb), 0.03));
   border: 1px solid var(--border, #334155);
   --accent: var(--accent);
   --accent-rgb: 212, 165, 116;
@@ -272,7 +272,7 @@ function formatDate(dateStr: string): string {
 }
 .drp-ritual-card {
   padding: 0.95rem; border-radius: var(--hf-r-md);
-  background: var(--bg-surface, rgba(255, 255, 255, 0.03));
+  background: var(--bg-surface, rgba(var(--hf-white-rgb), 0.03));
   border: 1px solid var(--border, #334155);
   transition: all var(--hf-motion-lg);
 }

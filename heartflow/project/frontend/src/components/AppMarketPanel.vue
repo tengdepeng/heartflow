@@ -501,7 +501,7 @@ function formatTime(ts: string): string {
   flex-shrink: 0;
 }
 .act-install {
-  background: rgba(52, 211, 153, 0.12);
+  background: rgba(var(--success-rgb), 0.12);
   color: #8a9a7a;
 }
 .act-uninstall {

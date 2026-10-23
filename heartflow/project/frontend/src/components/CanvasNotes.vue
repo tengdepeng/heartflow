@@ -235,7 +235,7 @@ onUnmounted(() => {
   box-shadow:
     var(--hf-shadow-sm),
     0 1px 3px var(--hf-overlay-black-4),
-    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    inset 0 1px 0 rgba(var(--hf-white-rgb), 0.3);
   cursor: default;
   user-select: none;
   overflow: hidden;
@@ -414,7 +414,7 @@ onUnmounted(() => {
   justify-content: center;
   gap: var(--hf-s-sm);
   pointer-events: none;
-  color: rgba(255, 255, 255, 0.5);
+  color: rgba(var(--hf-white-rgb), 0.5);
 }
 
 .cn-empty p {

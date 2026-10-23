@@ -3687,7 +3687,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
 .sc-entry-icon { font-size: var(--hf-icon-sm); }
 .self-check {
   padding: var(--hf-s-lg) var(--hf-s-xl); border-radius: var(--hf-r-lg);
-  background: rgba(255, 255, 255, 0.035);
+  background: rgba(var(--hf-white-rgb), 0.035);
   border: 1px solid var(--hf-overlay-white-6);
   backdrop-filter: blur(6px);
 }
@@ -3711,7 +3711,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
 .sc-submit { padding: var(--hf-s-sm) var(--hf-s-lg); border-radius: var(--hf-r-md); background: rgba(var(--accent-rgb), 0.22); border: 1px solid rgba(var(--accent-rgb), 0.4); color: #e0c89a; font-size: var(--hf-f-sm); cursor: pointer; }
 .sc-submit:hover { background: rgba(var(--accent-rgb), 0.32); }
 .sc-cancel { padding: var(--hf-s-sm) var(--hf-s-md); border-radius: var(--hf-r-md); background: transparent; border: 1px solid var(--hf-overlay-white-7); color: var(--fg-muted, var(--text-muted-alt)); font-size: var(--hf-f-sm); cursor: pointer; }
-.sc-cancel:hover { color: var(--fg, #c4c4c4); border-color: rgba(255, 255, 255, 0.2); }
+.sc-cancel:hover { color: var(--fg, #c4c4c4); border-color: rgba(var(--hf-white-rgb), 0.2); }
 .sc-result { text-align: center; padding: var(--hf-s-md) var(--hf-s-sm); }
 .sc-band { margin-bottom: var(--hf-s-md); }
 .sc-band-label { font-size: var(--hf-f-base); font-weight: var(--hf-fw-medium); color: #e0c89a; }

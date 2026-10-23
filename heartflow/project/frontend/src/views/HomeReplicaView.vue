@@ -679,7 +679,7 @@ onUnmounted(() => {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.85);
+  background: rgba(var(--hf-white-rgb), 0.85);
   box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.4);
 }
 .hr-walk__room {

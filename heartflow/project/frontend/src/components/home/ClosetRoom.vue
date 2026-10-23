@@ -382,7 +382,7 @@ function addMemory() {
   display: flex;
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   border-radius: var(--hf-r-xs);
-  background: rgba(255, 255, 255, 0.01);
+  background: rgba(var(--hf-white-rgb), 0.01);
 }
 
 .wardrobe-door {

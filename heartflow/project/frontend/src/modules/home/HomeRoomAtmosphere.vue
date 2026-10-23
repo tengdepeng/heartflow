@@ -152,8 +152,8 @@ function particleStyle(_i: number) {
       90deg,
       transparent,
       transparent 6px,
-      rgba(255, 255, 255, 0.015) 6px,
-      rgba(255, 255, 255, 0.015) 7px
+      rgba(var(--hf-white-rgb), 0.015) 6px,
+      rgba(var(--hf-white-rgb), 0.015) 7px
     );
 }
 
@@ -171,8 +171,8 @@ function particleStyle(_i: number) {
       90deg,
       transparent,
       transparent 20px,
-      rgba(255, 255, 255, 0.01) 20px,
-      rgba(255, 255, 255, 0.01) 21px
+      rgba(var(--hf-white-rgb), 0.01) 20px,
+      rgba(var(--hf-white-rgb), 0.01) 21px
     );
 }
 
@@ -180,8 +180,8 @@ function particleStyle(_i: number) {
 .texture--stone {
   background-image:
     radial-gradient(circle at 20% 30%, var(--hf-overlay-white-1) 0%, transparent 20px),
-    radial-gradient(circle at 70% 60%, rgba(255, 255, 255, 0.015) 0%, transparent 30px),
-    radial-gradient(circle at 40% 80%, rgba(255, 255, 255, 0.01) 0%, transparent 15px);
+    radial-gradient(circle at 70% 60%, rgba(var(--hf-white-rgb), 0.015) 0%, transparent 30px),
+    radial-gradient(circle at 40% 80%, rgba(var(--hf-white-rgb), 0.01) 0%, transparent 15px);
 }
 
 /* 织物 */
@@ -191,15 +191,15 @@ function particleStyle(_i: number) {
       0deg,
       transparent,
       transparent 1px,
-      rgba(255, 255, 255, 0.01) 1px,
-      rgba(255, 255, 255, 0.01) 2px
+      rgba(var(--hf-white-rgb), 0.01) 1px,
+      rgba(var(--hf-white-rgb), 0.01) 2px
     ),
     repeating-linear-gradient(
       90deg,
       transparent,
       transparent 1px,
-      rgba(255, 255, 255, 0.015) 1px,
-      rgba(255, 255, 255, 0.015) 2px
+      rgba(var(--hf-white-rgb), 0.015) 1px,
+      rgba(var(--hf-white-rgb), 0.015) 2px
     );
 }
 
@@ -211,7 +211,7 @@ function particleStyle(_i: number) {
       transparent 0%,
       var(--hf-overlay-white-1) 25%,
       transparent 50%,
-      rgba(255, 255, 255, 0.015) 75%,
+      rgba(var(--hf-white-rgb), 0.015) 75%,
       transparent 100%
     );
   background-size: 200% 200%;
@@ -231,23 +231,23 @@ function particleStyle(_i: number) {
       0deg,
       transparent,
       transparent 2px,
-      rgba(255, 255, 255, 0.008) 2px,
-      rgba(255, 255, 255, 0.008) 3px
+      rgba(var(--hf-white-rgb), 0.008) 2px,
+      rgba(var(--hf-white-rgb), 0.008) 3px
     ),
     repeating-linear-gradient(
       90deg,
       transparent,
       transparent 5px,
-      rgba(255, 255, 255, 0.006) 5px,
-      rgba(255, 255, 255, 0.006) 6px
+      rgba(var(--hf-white-rgb), 0.006) 5px,
+      rgba(var(--hf-white-rgb), 0.006) 6px
     );
 }
 
 /* 瓷砖 */
 .texture--tile {
   background-image:
-    linear-gradient(0deg, transparent 49%, rgba(255, 255, 255, 0.01) 50%, transparent 51%),
-    linear-gradient(90deg, transparent 49%, rgba(255, 255, 255, 0.01) 50%, transparent 51%);
+    linear-gradient(0deg, transparent 49%, rgba(var(--hf-white-rgb), 0.01) 50%, transparent 51%),
+    linear-gradient(90deg, transparent 49%, rgba(var(--hf-white-rgb), 0.01) 50%, transparent 51%);
   background-size: 20px 20px;
 }
 
@@ -257,11 +257,11 @@ function particleStyle(_i: number) {
     linear-gradient(
       90deg,
       transparent 0%,
-      rgba(255, 255, 255, 0.015) 20%,
+      rgba(var(--hf-white-rgb), 0.015) 20%,
       transparent 40%,
-      rgba(255, 255, 255, 0.01) 60%,
+      rgba(var(--hf-white-rgb), 0.01) 60%,
       transparent 80%,
-      rgba(255, 255, 255, 0.015) 100%
+      rgba(var(--hf-white-rgb), 0.015) 100%
     );
   background-size: 60px 100%;
   animation: metal-sweep 6s var(--hf-ease-linear) infinite;
@@ -276,8 +276,8 @@ function particleStyle(_i: number) {
 .texture--plant {
   background-image:
     radial-gradient(ellipse at 30% 40%, var(--hf-overlay-white-1) 0%, transparent 15px),
-    radial-gradient(ellipse at 70% 60%, rgba(255, 255, 255, 0.015) 0%, transparent 20px),
-    radial-gradient(ellipse at 50% 80%, rgba(255, 255, 255, 0.01) 0%, transparent 12px);
+    radial-gradient(ellipse at 70% 60%, rgba(var(--hf-white-rgb), 0.015) 0%, transparent 20px),
+    radial-gradient(ellipse at 50% 80%, rgba(var(--hf-white-rgb), 0.01) 0%, transparent 12px);
 }
 
 /* ---- 壁纸图案 ---- */
@@ -306,7 +306,7 @@ function particleStyle(_i: number) {
 }
 
 .pattern--fabric {
-  background-image: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.015) 0%, transparent 2px);
+  background-image: radial-gradient(circle at 50% 50%, rgba(var(--hf-white-rgb), 0.015) 0%, transparent 2px);
   background-size: 8px 8px;
 }
 

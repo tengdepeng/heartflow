@@ -112,7 +112,7 @@ function onBrightness(e: Event) {
   color: var(--text-dim);
 }
 .ec-status.on {
-  background: rgba(52, 211, 153, 0.15);
+  background: rgba(var(--success-rgb), 0.15);
   color: var(--success);
 }
 .ec-block {

@@ -413,7 +413,7 @@ onUnmounted(() => document.removeEventListener('click', onDocClick, true))
   justify-content: center;
   width: 16px;
   margin: 0 var(--hf-s-xxs);
-  color: rgba(255, 255, 255, 0.45);
+  color: rgba(var(--hf-white-rgb), 0.45);
   cursor: grab;
   font-size: var(--hf-f-sm);
   letter-spacing: -2px;
@@ -532,7 +532,7 @@ onUnmounted(() => document.removeEventListener('click', onDocClick, true))
   left: 0;
   width: 100%;
   height: 100%;
-  background: linear-gradient(105deg, transparent 0%, rgba(255, 255, 255, 0.16) 45%, rgba(255, 246, 230, 0.26) 50%, var(--hf-overlay-white-9) 55%, transparent 100%);
+  background: linear-gradient(105deg, transparent 0%, rgba(var(--hf-white-rgb), 0.16) 45%, rgba(255, 246, 230, 0.26) 50%, var(--hf-overlay-white-9) 55%, transparent 100%);
   /* 扫光用 transform 平移（合成层，零布局）；原 left:-100%→100% 每帧触发布局 —— 全局常驻故是主因 */
   transform: translateX(-100%);
   will-change: transform, opacity;
@@ -600,7 +600,7 @@ onUnmounted(() => document.removeEventListener('click', onDocClick, true))
   border: none;
   border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, calc(0.04 * var(--bar-a, 1)));
-  color: rgba(255, 255, 255, 0.84);
+  color: rgba(var(--hf-white-rgb), 0.84);
   cursor: pointer;
   font-family: inherit;
   transition: background calc(var(--hf-motion-md) - 20ms) var(--hf-ease-base), transform calc(var(--hf-motion-md) - 20ms) var(--hf-ease-smooth);

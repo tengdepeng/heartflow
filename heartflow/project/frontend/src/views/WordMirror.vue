@@ -1776,7 +1776,7 @@ section h3 {
   font-size: var(--hf-f-micro);
 }
 .tag-strength {
-  background: rgba(52, 211, 153, 0.12);
+  background: rgba(var(--success-rgb), 0.12);
   color: var(--success);
 }
 .tag-weakness {

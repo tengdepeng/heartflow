@@ -557,11 +557,11 @@ section h3 {
   color: var(--accent);
 }
 .tiny-btn.restore-btn {
-  border-color: rgba(52, 211, 153, 0.15);
+  border-color: rgba(var(--success-rgb), 0.15);
   color: #6ee7b7;
 }
 .tiny-btn.restore-btn:hover {
-  background: rgba(52, 211, 153, 0.08);
+  background: rgba(var(--success-rgb), 0.08);
 }
 .tiny-btn.send-btn {
   border-color: rgba(167, 139, 250, 0.2);

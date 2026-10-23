@@ -235,7 +235,7 @@ function intensityLabel(i: MovementIntensity) { return MOVEMENT_INTENSITY_META[i
   gap: var(--hf-s-xxs);
   padding: var(--hf-s-sm);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.025);
+  background: rgba(var(--hf-white-rgb), 0.025);
   border: 1px solid var(--hf-overlay-white-2);
 }
 .ma-ov-num { font-size: var(--hf-f-lg); font-weight: var(--hf-fw-bold); color: rgba(240, 242, 255, 0.92); }
@@ -306,7 +306,7 @@ function intensityLabel(i: MovementIntensity) { return MOVEMENT_INTENSITY_META[i
   cursor: pointer;
   transition: background var(--hf-motion-md) var(--hf-ease-base);
 }
-.ma-btn:hover { background: rgba(255, 255, 255, 0.09); }
+.ma-btn:hover { background: rgba(var(--hf-white-rgb), 0.09); }
 .ma-btn-sm {
   display: inline-flex;
   align-items: center;
@@ -328,7 +328,7 @@ function intensityLabel(i: MovementIntensity) { return MOVEMENT_INTENSITY_META[i
   gap: var(--hf-s-sm);
   padding: var(--hf-s-sm) var(--hf-s-sm);
   border-radius: var(--hf-r-sm);
-  background: rgba(255, 255, 255, 0.025);
+  background: rgba(var(--hf-white-rgb), 0.025);
   border: 1px solid var(--hf-overlay-white-2);
   border-left: 3px solid rgba(138, 154, 122, 0.6);
 }

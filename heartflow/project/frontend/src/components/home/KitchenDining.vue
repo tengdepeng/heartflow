@@ -978,7 +978,7 @@ onUnmounted(() => {
 .meal-type--breakfast { background: rgba(var(--amber-300-rgb), 0.3); }
 .meal-type--lunch { background: rgba(var(--amber-500-rgb), 0.3); }
 .meal-type--dinner { background: rgba(160, 106, 36, 0.35); }
-.meal-type--midnight { background: rgba(138, 84, 28, 0.4); }
+.meal-type--midnight { background: rgba(var(--amber-700-rgb), 0.4); }
 .meal-type--snack { background: rgba(224, 196, 150, 0.2); }
 
 .meal-item__body {

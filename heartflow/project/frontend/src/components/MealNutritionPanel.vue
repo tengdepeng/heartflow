@@ -171,7 +171,7 @@ const TREND_LABELS: Record<string, string> = {
   align-items: center;
   justify-content: center;
   border: 4px solid var(--accent);
-  background: rgba(52, 211, 153, 0.08);
+  background: rgba(var(--success-rgb), 0.08);
 }
 .mn-score-num {
   font-size: var(--hf-f-3xl);
@@ -266,9 +266,9 @@ const TREND_LABELS: Record<string, string> = {
   color: var(--text-dim);
 }
 .mn-cat.on {
-  border-color: rgba(52, 211, 153, 0.4);
+  border-color: rgba(var(--success-rgb), 0.4);
   color: var(--success);
-  background: rgba(52, 211, 153, 0.08);
+  background: rgba(var(--success-rgb), 0.08);
 }
 .mn-cat.miss {
   border-style: dashed;
@@ -306,7 +306,7 @@ const TREND_LABELS: Record<string, string> = {
   color: var(--warning);
 }
 .mn-rec.low .mn-rec-pri {
-  background: rgba(52, 211, 153, 0.15);
+  background: rgba(var(--success-rgb), 0.15);
   color: var(--success);
 }
 .mn-rec-title {
@@ -324,7 +324,7 @@ const TREND_LABELS: Record<string, string> = {
   font-size: var(--hf-f-xs);
 }
 .mn-trend-badge.improving {
-  background: rgba(52, 211, 153, 0.15);
+  background: rgba(var(--success-rgb), 0.15);
   color: var(--success);
 }
 .mn-trend-badge.declining {

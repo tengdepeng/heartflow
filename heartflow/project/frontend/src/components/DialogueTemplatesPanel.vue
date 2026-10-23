@@ -295,7 +295,7 @@ function useTemplate(type: DialogueTemplateType): void {
 }
 .dtp-close:hover {
   color: var(--hf-white);
-  border-color: rgba(255, 255, 255, 0.3);
+  border-color: rgba(var(--hf-white-rgb), 0.3);
 }
 .dtp-prompts {
   display: flex;

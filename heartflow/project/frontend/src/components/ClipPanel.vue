@@ -185,7 +185,7 @@ function saveClip() {
   transition: transform calc(var(--hf-motion-sm) - 30ms) var(--hf-ease-base), background var(--hf-motion-md) var(--hf-ease-base);
 }
 .cl-btn:hover {
-  background: rgba(255, 255, 255, 0.09);
+  background: rgba(var(--hf-white-rgb), 0.09);
 }
 .cl-btn:disabled {
   opacity: 0.5;

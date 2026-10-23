@@ -345,7 +345,7 @@ function runPredict() {
 
 .bvp-node-label {
   font-size: var(--hf-f-xs);
-  fill: rgba(255, 255, 255, 0.9);
+  fill: rgba(var(--hf-white-rgb), 0.9);
   font-family: inherit;
 }
 

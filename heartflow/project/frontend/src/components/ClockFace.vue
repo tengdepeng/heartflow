@@ -107,7 +107,7 @@ const handAngle = computed(() => frac.value * 360)
 .cf-analog-svg { width: 100%; height: 100%; }
 .cf-dial { stroke: var(--hf-overlay-white-9); }
 .cf-dial-arc { stroke: rgba(226, 236, 252, 0.8); filter: drop-shadow(0 0 8px rgba(180, 205, 245, 0.45)); }
-.cf-ticks line { stroke: rgba(255, 255, 255, 0.3); stroke-width: 2; }
+.cf-ticks line { stroke: rgba(var(--hf-white-rgb), 0.3); stroke-width: 2; }
 .cf-hand { stroke: #f2f6fd; stroke-width: 4; stroke-linecap: round; filter: drop-shadow(0 0 6px rgba(200, 220, 250, 0.6)); }
 .cf-cap { fill: #f2f6fd; }
 .cf-analog-time {

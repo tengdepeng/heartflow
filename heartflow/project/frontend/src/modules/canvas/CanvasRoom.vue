@@ -1025,7 +1025,7 @@ onUnmounted(() => {
   align-items: center;
   justify-content: center;
   gap: var(--hf-s-sm);
-  color: rgba(255,255,255,0.62);
+  color: rgba(var(--hf-white-rgb), 0.62);
   user-select: none;
 }
 .empty-state p {
@@ -1034,7 +1034,7 @@ onUnmounted(() => {
 }
 .empty-hint {
   font-size: var(--hf-f-xs);
-  color: rgba(255,255,255,0.45);
+  color: rgba(var(--hf-white-rgb), 0.45);
 }
 
 /* 结晶节点 */

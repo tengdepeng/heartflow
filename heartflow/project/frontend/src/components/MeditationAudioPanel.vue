@@ -265,7 +265,7 @@ watch(recommendedId, (id) => {
 
 <style scoped>
 .audio-panel {
-  background: var(--glass-bg, rgba(255, 255, 255, 0.65));
+  background: var(--glass-bg, rgba(var(--hf-white-rgb), 0.65));
   backdrop-filter: blur(12px);
   border: 1px solid var(--glass-border, var(--hf-overlay-white-10));
   border-radius: var(--hf-r-lg);
@@ -316,7 +316,7 @@ watch(recommendedId, (id) => {
   border-radius: var(--hf-r-lg);
   font-size: var(--hf-f-xs);
   border: 1px solid var(--hf-overlay-black-1);
-  background: rgba(255,255,255,0.6);
+  background: rgba(var(--hf-white-rgb), 0.6);
   color: #6b7280;
   cursor: pointer;
 }
@@ -461,7 +461,7 @@ watch(recommendedId, (id) => {
   flex-shrink: 0;
   transition: background var(--hf-motion-sm);
 }
-.custom-play-btn:hover { background: rgba(255, 255, 255, 0.15); }
+.custom-play-btn:hover { background: rgba(var(--hf-white-rgb), 0.15); }
 .custom-item-body { flex: 1; min-width: 0; }
 .custom-item-name {
   display: block;
@@ -474,7 +474,7 @@ watch(recommendedId, (id) => {
 .custom-item-meta {
   display: block;
   font-size: 0.66rem;
-  color: var(--text-muted, rgba(255, 255, 255, 0.38));
+  color: var(--text-muted, rgba(var(--hf-white-rgb), 0.38));
 }
 .custom-del-btn {
   width: 24px;

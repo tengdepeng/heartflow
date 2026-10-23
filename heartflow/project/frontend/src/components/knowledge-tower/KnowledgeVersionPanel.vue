@@ -393,7 +393,7 @@ function fmtDate(iso: string): string {
 
 .kvp-chip:hover {
   color: var(--text-high, rgba(var(--text-primary-rgb), 0.88));
-  border-color: rgba(255, 255, 255, 0.25);
+  border-color: rgba(var(--hf-white-rgb), 0.25);
 }
 
 .kvp-chip.active {

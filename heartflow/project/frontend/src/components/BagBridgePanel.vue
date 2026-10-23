@@ -143,7 +143,7 @@ function pathTargetLabel(t: string): string {
 <style scoped>
 .bbp {
   --bbp-line: var(--hf-overlay-white-6);
-  --bbp-mut: rgba(255, 255, 255, 0.6);
+  --bbp-mut: rgba(var(--hf-white-rgb), 0.6);
   --bbp-acc: #c4a0b8;
   display: flex;
   flex-direction: column;

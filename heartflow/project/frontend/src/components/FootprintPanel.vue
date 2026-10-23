@@ -288,7 +288,7 @@ function typeColor(t: VisitType): string {
   border-radius: 50%;
   border: none;
   background: transparent;
-  color: rgba(255, 255, 255, 0.25);
+  color: rgba(var(--hf-white-rgb), 0.25);
   cursor: pointer;
   font-size: var(--hf-f-sm);
   flex-shrink: 0;

@@ -361,7 +361,7 @@ const posResult = computed(() => result.value.value as { normalized: number; coo
   width: 64px;
   height: 64px;
   border-radius: var(--hf-r-md);
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(var(--hf-white-rgb), 0.15);
 }
 
 .dmp-arrow {
@@ -374,14 +374,14 @@ const posResult = computed(() => result.value.value as { normalized: number; coo
   height: 40px;
   border-radius: 50%;
   background: #8a9a7a;
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(var(--hf-white-rgb), 0.15);
 }
 
 .dmp-texture {
   width: 64px;
   height: 64px;
   border-radius: var(--hf-r-md);
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(var(--hf-white-rgb), 0.15);
 }
 
 .dmp-glow {

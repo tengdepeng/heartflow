@@ -293,13 +293,13 @@ function triggerCheckin() {
 }
 
 .emer-btn.safe {
-  background: rgba(52, 211, 153, 0.1);
-  border-color: rgba(52, 211, 153, 0.3);
+  background: rgba(var(--success-rgb), 0.1);
+  border-color: rgba(var(--success-rgb), 0.3);
   color: var(--success);
 }
 
 .emer-btn.safe:hover {
-  background: rgba(52, 211, 153, 0.2);
+  background: rgba(var(--success-rgb), 0.2);
 }
 
 .emer-hint {

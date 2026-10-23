@@ -521,7 +521,7 @@ function navigateToEntry(entry: AppSpaceEntry): void {
 }
 
 .status--active {
-  background: rgba(52, 211, 153, 0.12);
+  background: rgba(var(--success-rgb), 0.12);
   color: var(--success);
 }
 

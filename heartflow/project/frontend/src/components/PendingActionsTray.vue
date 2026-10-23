@@ -165,14 +165,14 @@ onUnmounted(() => {
 
 .pat-kind {
   font-size: var(--hf-f-xs);
-  color: rgba(255, 255, 255, 0.5);
+  color: rgba(var(--hf-white-rgb), 0.5);
 }
 
 .pat-msg {
   margin: 0 0 var(--hf-s-sm);
   font-size: var(--hf-f-sm);
   line-height: 1.5;
-  color: rgba(255, 255, 255, 0.92);
+  color: rgba(var(--hf-white-rgb), 0.92);
 }
 
 .pat-actions {
@@ -187,7 +187,7 @@ onUnmounted(() => {
   border-radius: var(--hf-r-sm);
   border: 1px solid var(--glass-border);
   background: transparent;
-  color: rgba(255, 255, 255, 0.8);
+  color: rgba(var(--hf-white-rgb), 0.8);
   cursor: pointer;
   transition: all var(--hf-motion-sm) var(--hf-ease-base);
 }

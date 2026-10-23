@@ -567,7 +567,7 @@ watch(() => astrolabe.visibility.value.visible, (visible) => {
   background: var(--hf-overlay-white-5);
   backdrop-filter: blur(14px) saturate(120%);
   -webkit-backdrop-filter: blur(14px) saturate(120%);
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(var(--hf-white-rgb), 0.18);
   border-radius: var(--hf-r-lg);
   color: var(--text-primary);
   font-size: var(--hf-f-base);
@@ -579,7 +579,7 @@ watch(() => astrolabe.visibility.value.visible, (visible) => {
 
 .search-input:focus {
   border-color: rgba(var(--accent-rgb), 0.6);
-  background: rgba(255, 255, 255, 0.11);
+  background: rgba(var(--hf-white-rgb), 0.11);
   box-shadow: 0 0 22px rgba(var(--accent-rgb), 0.18), 0 8px 24px rgba(0, 0, 0, 0.35);
 }
 
@@ -1098,7 +1098,7 @@ watch(() => astrolabe.visibility.value.visible, (visible) => {
   width: calc(26px * var(--inv-scale, 1) * var(--world-node-scale, 1));
   height: calc(26px * var(--inv-scale, 1) * var(--world-node-scale, 1));
   border-radius: 50%;
-  background: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.38), rgba(var(--accent-rgb), 0.12) 42%, rgba(var(--accent-rgb), 0.02) 72%);
+  background: radial-gradient(circle at 32% 28%, rgba(var(--hf-white-rgb), 0.38), rgba(var(--accent-rgb), 0.12) 42%, rgba(var(--accent-rgb), 0.02) 72%);
   border: 1px solid rgba(var(--accent-rgb), 0.2);
   transform: translate(-50%, -50%);
   pointer-events: none;
@@ -1107,7 +1107,7 @@ watch(() => astrolabe.visibility.value.visible, (visible) => {
 }
 
 .astrolabe-node:hover .node-world:not(.node-sanctuary)::after {
-  background: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.5), rgba(var(--accent-rgb), 0.22) 42%, rgba(var(--accent-rgb), 0.04) 72%);
+  background: radial-gradient(circle at 32% 28%, rgba(var(--hf-white-rgb), 0.5), rgba(var(--accent-rgb), 0.22) 42%, rgba(var(--accent-rgb), 0.04) 72%);
   border-color: rgba(var(--accent-rgb), 0.4);
 }
 

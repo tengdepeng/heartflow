@@ -118,7 +118,7 @@ async function copyCmd() {
 .diw-btn {
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-sm);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(var(--hf-white-rgb), 0.16);
   background: var(--hf-overlay-white-6);
   color: inherit;
   cursor: pointer;

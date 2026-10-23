@@ -366,8 +366,8 @@
   color: #f59e0b;
 }
 .emer-btn.safe {
-  background: rgba(52, 211, 153, 0.1);
-  border-color: rgba(52, 211, 153, 0.3);
+  background: rgba(var(--success-rgb), 0.1);
+  border-color: rgba(var(--success-rgb), 0.3);
   color: var(--success);
 }
 
@@ -1097,7 +1097,7 @@
   font-size: var(--hf-f-micro);
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-sm);
-  background: rgba(52, 211, 153, 0.1);
+  background: rgba(var(--success-rgb), 0.1);
   color: var(--success);
   white-space: nowrap;
 }
@@ -1121,7 +1121,7 @@
 }
 
 .forget-result.success {
-  background: rgba(52, 211, 153, 0.08);
+  background: rgba(var(--success-rgb), 0.08);
   color: var(--text-bright);
 }
 
@@ -1600,7 +1600,7 @@
 }
 
 .hd-perm-dot.authorized {
-  background: rgba(52, 211, 153, 0.15);
+  background: rgba(var(--success-rgb), 0.15);
   box-shadow: 0 0 16px rgba(52, 211, 153, 0.3);
 }
 
@@ -1821,7 +1821,7 @@
 }
 
 .hd-crash-level-badge.recovered {
-  background: rgba(52, 211, 153, 0.1);
+  background: rgba(var(--success-rgb), 0.1);
   color: var(--success);
 }
 

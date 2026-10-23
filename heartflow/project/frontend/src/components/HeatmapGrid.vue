@@ -157,7 +157,7 @@ function getHeatColor(intensity: number, hasData: boolean): string {
 .heat-cell:hover {
   transform: scale(1.4);
   z-index: calc(var(--hf-z-raised) + 1);
-  outline: 1px solid rgba(255,255,255,0.2);
+  outline: 1px solid rgba(var(--hf-white-rgb), 0.2);
 }
 
 .heatmap-legend {
@@ -170,7 +170,7 @@ function getHeatColor(intensity: number, hasData: boolean): string {
 
 .legend-label {
   font-size: var(--hf-f-micro);
-  color: rgba(255, 255, 255, 0.45);
+  color: rgba(var(--hf-white-rgb), 0.45);
 }
 
 .legend-swatch {

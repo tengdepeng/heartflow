@@ -362,7 +362,7 @@ onMounted(() => { evaluate() })
 .sr-form-actions { display: flex; justify-content: flex-end; gap: 0.6rem; }
 .sr-btn { padding: 0.5rem 1.2rem; border-radius: var(--hf-r-sm); font-size: 0.85rem; cursor: pointer; transition: all var(--hf-motion-md); border: 1px solid transparent; }
 .sr-btn--ghost { background: transparent; border-color: var(--hf-overlay-white-8); color: var(--text-muted, rgba(var(--text-primary-rgb), 0.44)); }
-.sr-btn--ghost:hover { border-color: rgba(255,255,255,0.25); color: var(--text-primary, #e8e0d8); }
+.sr-btn--ghost:hover { border-color: rgba(var(--hf-white-rgb), 0.25); color: var(--text-primary, #e8e0d8); }
 .sr-btn--primary { background: rgba(232,192,96,0.18); border-color: rgba(232,192,96,0.45); color: var(--accent, #d4a574); }
 .sr-btn--primary:hover:not(:disabled) { background: rgba(232,192,96,0.28); }
 .sr-btn--primary:disabled { opacity: 0.35; cursor: not-allowed; }

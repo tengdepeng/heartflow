@@ -463,7 +463,7 @@ function chipStyle(tag: string) {
   border: 1px dashed var(--glass-border-faint);
   border-radius: var(--hf-r-xs);
   background: transparent;
-  color: rgba(255,255,255,0.6);
+  color: rgba(var(--hf-white-rgb), 0.6);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   outline: none;
@@ -475,7 +475,7 @@ function chipStyle(tag: string) {
 }
 
 .tag-input::placeholder {
-  color: rgba(255,255,255,0.2);
+  color: rgba(var(--hf-white-rgb), 0.2);
 }
 
 /* 原子笔记 + 块锚点工具 */
@@ -499,7 +499,7 @@ function chipStyle(tag: string) {
 
 .tool-btn:hover {
   background: var(--hf-overlay-white-4);
-  color: rgba(255, 255, 255, 0.8);
+  color: rgba(var(--hf-white-rgb), 0.8);
 }
 
 .tool-btn.active {
@@ -538,7 +538,7 @@ function chipStyle(tag: string) {
   align-items: center;
   justify-content: space-between;
   font-size: var(--hf-f-base);
-  color: rgba(255, 255, 255, 0.85);
+  color: rgba(var(--hf-white-rgb), 0.85);
 }
 
 .lp-close {
@@ -547,7 +547,7 @@ function chipStyle(tag: string) {
   border-radius: 50%;
   border: none;
   background: var(--hf-overlay-white-4);
-  color: rgba(255, 255, 255, 0.5);
+  color: rgba(var(--hf-white-rgb), 0.5);
   cursor: pointer;
   font-size: var(--hf-f-sm);
   flex-shrink: 0;
@@ -567,7 +567,7 @@ function chipStyle(tag: string) {
   border: 1px solid var(--glass-border);
   border-radius: var(--hf-r-sm);
   background: transparent;
-  color: rgba(255, 255, 255, 0.8);
+  color: rgba(var(--hf-white-rgb), 0.8);
   font-size: var(--hf-f-sm);
   font-family: inherit;
   outline: none;
@@ -605,18 +605,18 @@ function chipStyle(tag: string) {
 
 .lp-title {
   font-size: var(--hf-f-sm);
-  color: rgba(255, 255, 255, 0.8);
+  color: rgba(var(--hf-white-rgb), 0.8);
 }
 
 .lp-id {
   font-size: var(--hf-f-xs);
-  color: rgba(255, 255, 255, 0.3);
+  color: rgba(var(--hf-white-rgb), 0.3);
   font-family: 'JetBrains Mono', 'Fira Code', monospace;
 }
 
 .lp-empty {
   font-size: var(--hf-f-xs);
-  color: rgba(255, 255, 255, 0.35);
+  color: rgba(var(--hf-white-rgb), 0.35);
   padding: var(--hf-s-sm);
   text-align: center;
 }
@@ -647,7 +647,7 @@ function chipStyle(tag: string) {
 }
 
 .tab-btn:hover {
-  color: rgba(255,255,255,0.6);
+  color: rgba(var(--hf-white-rgb), 0.6);
 }
 
 .tab-btn.active {
@@ -663,7 +663,7 @@ function chipStyle(tag: string) {
   border: 1px solid var(--glass-border-faint);
   border-radius: var(--hf-r-md);
   background: var(--bg-surface);
-  color: rgba(255,255,255,0.75);
+  color: rgba(var(--hf-white-rgb), 0.75);
   font-size: var(--hf-f-base);
   font-family: inherit;
   line-height: 1.7;
@@ -677,7 +677,7 @@ function chipStyle(tag: string) {
 }
 
 .content-area::placeholder {
-  color: rgba(255,255,255,0.2);
+  color: rgba(var(--hf-white-rgb), 0.2);
 }
 
 /* 预览区 */
@@ -688,7 +688,7 @@ function chipStyle(tag: string) {
   border: 1px solid var(--glass-border-faint);
   border-radius: var(--hf-r-md);
   background: var(--bg-surface);
-  color: rgba(255,255,255,0.75);
+  color: rgba(var(--hf-white-rgb), 0.75);
   font-size: var(--hf-f-base);
   line-height: 1.7;
   overflow-y: auto;
@@ -768,7 +768,7 @@ function chipStyle(tag: string) {
   border-left: 3px solid var(--accent, #d4a574);
   margin: 0.5em 0;
   padding: var(--hf-s-xs) var(--hf-s-md);
-  color: rgba(255,255,255,0.5);
+  color: rgba(var(--hf-white-rgb), 0.5);
   background: rgba(var(--accent-rgb), 0.05);
   border-radius: 0 var(--hf-r-xs) var(--hf-r-xs) 0;
 }
@@ -812,7 +812,7 @@ function chipStyle(tag: string) {
   border-radius: var(--hf-r-sm);
   border: 1px solid var(--glass-border-faint);
   background: transparent;
-  color: rgba(255,255,255,0.5);
+  color: rgba(var(--hf-white-rgb), 0.5);
   font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;

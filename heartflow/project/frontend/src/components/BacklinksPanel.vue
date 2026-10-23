@@ -90,7 +90,7 @@ function open(id: string) {
   margin: 0;
   font-size: var(--hf-f-xs);
   letter-spacing: 1px;
-  color: rgba(255, 255, 255, 0.35);
+  color: rgba(var(--hf-white-rgb), 0.35);
   font-weight: var(--hf-fw-medium);
 }
 

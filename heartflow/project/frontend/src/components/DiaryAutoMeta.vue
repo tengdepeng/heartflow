@@ -100,6 +100,6 @@ onMounted(() => {
 .zim-picker { display: inline-flex; gap: var(--hf-s-xs); }
 .zim-w { border: none; background: transparent; cursor: pointer; font-size: var(--hf-f-base); opacity: 0.6; }
 .zim-w.active { opacity: 1; transform: scale(1.15); }
-.zim-refresh { margin-top: var(--hf-s-sm); padding: var(--hf-s-xs) var(--hf-s-md); border-radius: var(--hf-r-sm); border: 1px dashed rgba(255,255,255,0.18); background: transparent; color: inherit; cursor: pointer; font-size: var(--hf-f-xs); }
+.zim-refresh { margin-top: var(--hf-s-sm); padding: var(--hf-s-xs) var(--hf-s-md); border-radius: var(--hf-r-sm); border: 1px dashed rgba(var(--hf-white-rgb), 0.18); background: transparent; color: inherit; cursor: pointer; font-size: var(--hf-f-xs); }
 .zim-refresh:hover { background: var(--hf-overlay-white-4); }
 </style>

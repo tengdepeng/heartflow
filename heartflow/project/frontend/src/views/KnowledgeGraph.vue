@@ -141,7 +141,7 @@ const viewBox = computed(() => {
   gap: var(--hf-s-sm);
 }
 .kg-actions button {
-  border: 1px solid var(--glass-border, rgba(255, 255, 255, 0.18));
+  border: 1px solid var(--glass-border, rgba(var(--hf-white-rgb), 0.18));
   background: var(--glass-fill, var(--hf-overlay-white-4));
   color: var(--text, #e8e3da);
   border-radius: var(--hf-r-sm);

@@ -160,7 +160,7 @@ const commonRoots = [
   cursor: default;
 }
 .seg-prefix { background: rgba(96, 165, 250, 0.15); color: #93c5fd; border: 1px solid rgba(96, 165, 250, 0.25); }
-.seg-root { background: rgba(52, 211, 153, 0.15); color: #6ee7b7; border: 1px solid rgba(52, 211, 153, 0.25); }
+.seg-root { background: rgba(var(--success-rgb), 0.15); color: #6ee7b7; border: 1px solid rgba(var(--success-rgb), 0.25); }
 .seg-suffix { background: rgba(251, 191, 36, 0.15); color: #fcd34d; border: 1px solid rgba(251, 191, 36, 0.25); }
 .seg-unknown { background: rgba(148, 163, 184, 0.12); color: #94a3b8; border: 1px dashed rgba(148, 163, 184, 0.3); }
 

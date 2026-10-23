@@ -220,7 +220,7 @@ function addStop() {
 .ge-add {
   align-self: flex-start;
   padding: var(--hf-s-sm) var(--hf-s-md);
-  border: 1px dashed rgba(255, 255, 255, 0.18);
+  border: 1px dashed rgba(var(--hf-white-rgb), 0.18);
   border-radius: var(--hf-r-sm);
   background: transparent;
   color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));

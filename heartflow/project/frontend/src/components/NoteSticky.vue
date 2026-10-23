@@ -166,7 +166,7 @@ const timeAgo = computed(() => {
   box-shadow:
     0 4px 16px var(--hf-overlay-black-10),
     0 1px 3px var(--hf-overlay-black-7),
-    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    inset 0 1px 0 rgba(var(--hf-white-rgb), 0.3);
   cursor: default;
   user-select: none;
   overflow: hidden;

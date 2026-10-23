@@ -70,7 +70,7 @@ const progressPercent = computed(() => Math.round(Math.max(0, Math.min(1, props.
   padding: 0 var(--hf-s-xs);
   min-width: 0;
   font-size: var(--hf-f-xs);
-  color: rgba(255, 255, 255, 0.56);
+  color: rgba(var(--hf-white-rgb), 0.56);
 }
 
 .stat-item--progress {
@@ -97,7 +97,7 @@ const progressPercent = computed(() => Math.round(Math.max(0, Math.min(1, props.
 
 .stat-value {
   font-weight: var(--hf-fw-medium);
-  color: rgba(255, 255, 255, 0.9);
+  color: rgba(var(--hf-white-rgb), 0.9);
   font-variant-numeric: tabular-nums;
 }
 

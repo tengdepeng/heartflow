@@ -385,7 +385,7 @@ watch(() => route.query.desk, (id) => {
 }
 .ds-item {
   position: relative; padding: var(--hf-s-md) var(--hf-s-xs) var(--hf-s-sm); border-radius: var(--hf-r-lg);
-  border: 1px solid rgba(150, 170, 210, .14); background: rgba(255, 255, 255, .035);
+  border: 1px solid rgba(150, 170, 210, .14); background: rgba(var(--hf-white-rgb), .035);
   color: inherit; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: var(--hf-s-xs);
   transition: transform calc(var(--hf-motion-sm) - 30ms) var(--hf-ease-base), border-color calc(var(--hf-motion-sm) - 30ms) var(--hf-ease-base), background calc(var(--hf-motion-sm) - 30ms) var(--hf-ease-base);
 }

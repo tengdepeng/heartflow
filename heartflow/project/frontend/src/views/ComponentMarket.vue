@@ -413,7 +413,7 @@ function saveConfig() {
   flex: 1;
   padding: var(--hf-s-lg) var(--hf-s-md);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.025);
+  background: rgba(var(--hf-white-rgb), 0.025);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
   text-align: center;
   transition: border-color var(--hf-motion-lg) var(--hf-ease-base), background var(--hf-motion-lg) var(--hf-ease-base);
@@ -479,7 +479,7 @@ function saveConfig() {
   display: flex;
   flex-direction: column;
   border-radius: var(--hf-r-lg);
-  background: rgba(255, 255, 255, 0.025);
+  background: rgba(var(--hf-white-rgb), 0.025);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   overflow: hidden;
   transition: border-color var(--hf-motion-lg) var(--hf-ease-base), background var(--hf-motion-lg) var(--hf-ease-base);

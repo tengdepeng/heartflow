@@ -140,12 +140,12 @@ function fmtDate(iso: string): string {
 }
 .dsl-btn:hover { background: rgba(var(--accent-rgb), 0.18); }
 .dsl-btn-restore {
-  border-color: rgba(52, 211, 153, 0.2);
-  background: rgba(52, 211, 153, 0.08);
-  color: rgba(52, 211, 153, 0.75);
+  border-color: rgba(var(--success-rgb), 0.2);
+  background: rgba(var(--success-rgb), 0.08);
+  color: rgba(var(--success-rgb), 0.75);
 }
 .dsl-btn-restore:hover {
-  background: rgba(52, 211, 153, 0.16);
-  border-color: rgba(52, 211, 153, 0.35);
+  background: rgba(var(--success-rgb), 0.16);
+  border-color: rgba(var(--success-rgb), 0.35);
 }
 </style>

@@ -808,7 +808,7 @@ function importDict(e: Event) {
   color: var(--accent);
 }
 .archive-btn.restore-btn:hover {
-  border-color: rgba(52, 211, 153, 0.2);
+  border-color: rgba(var(--success-rgb), 0.2);
   color: var(--success);
 }
 

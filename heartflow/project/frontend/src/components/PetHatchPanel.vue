@@ -221,9 +221,9 @@ onUnmounted(() => {
   height: 76px;
   flex: none;
   border-radius: 50% 50% 46% 46% / 62% 62% 38% 38%;
-  background: radial-gradient(circle at 34% 28%, rgba(255, 255, 255, 0.34), transparent 58%),
+  background: radial-gradient(circle at 34% 28%, rgba(var(--hf-white-rgb), 0.34), transparent 58%),
     linear-gradient(160deg, var(--ph-hue, #e8823c), rgba(120, 100, 80, 0.55));
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(var(--hf-white-rgb), 0.16);
   display: grid;
   place-items: center;
   transition: transform var(--hf-motion-xl) var(--hf-ease-base), box-shadow var(--hf-motion-xl) var(--hf-ease-base);
@@ -342,7 +342,7 @@ onUnmounted(() => {
   transition: background var(--hf-motion-md) var(--hf-ease-base), transform var(--hf-motion-sm) var(--hf-ease-base), opacity var(--hf-motion-md) var(--hf-ease-base);
 }
 .ph-act:hover:not(:disabled) {
-  background: rgba(255, 255, 255, 0.09);
+  background: rgba(var(--hf-white-rgb), 0.09);
   transform: translateY(-1px);
 }
 .ph-act:disabled {

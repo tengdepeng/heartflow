@@ -447,7 +447,7 @@ function flash(kind: 'ok' | 'warn' | 'err', text: string): void {
 .app-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--hf-s-md); }
 .app-card {
   display: flex; align-items: center; gap: var(--hf-s-md); padding: var(--hf-s-md);
-  border-radius: var(--hf-r-lg); background: rgba(255, 255, 255, 0.035);
+  border-radius: var(--hf-r-lg); background: rgba(var(--hf-white-rgb), 0.035);
   border: 1px solid var(--hf-overlay-white-5); transition: border-color var(--hf-motion-md) var(--hf-ease-base), background var(--hf-motion-md) var(--hf-ease-base);
 }
 .app-card:hover { border-color: rgba(var(--accent-rgb), 0.3); background: rgba(var(--accent-rgb), 0.06); }

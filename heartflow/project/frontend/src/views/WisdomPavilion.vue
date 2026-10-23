@@ -609,7 +609,7 @@ onMounted(() => {
   border: 1px solid rgba(var(--accent-rgb), 0.12);
   border-radius: var(--hf-r-md);
   background: var(--card-bg);
-  color: rgba(255, 255, 255, 0.85);
+  color: rgba(var(--hf-white-rgb), 0.85);
   font-family: inherit;
   font-size: var(--hf-f-base);
   outline: none;
@@ -696,7 +696,7 @@ onMounted(() => {
 .answer-text {
   font-size: var(--hf-f-base);
   line-height: 1.7;
-  color: rgba(255, 255, 255, 0.75);
+  color: rgba(var(--hf-white-rgb), 0.75);
   white-space: pre-line;
   margin: 0;
 }
@@ -760,7 +760,7 @@ section h3 {
 }
 .wp-hammer-act p {
   font-size: var(--hf-f-xs);
-  color: rgba(255, 255, 255, 0.5);
+  color: rgba(var(--hf-white-rgb), 0.5);
   line-height: 1.6;
   margin: 0;
 }
@@ -787,7 +787,7 @@ section h3 {
 .wp-letter-card .letter-text {
   font-size: var(--hf-f-base);
   line-height: 1.9;
-  color: rgba(255, 255, 255, 0.75);
+  color: rgba(var(--hf-white-rgb), 0.75);
   white-space: pre-line;
   margin: 0;
 }
@@ -865,7 +865,7 @@ section h3 {
 .record-q {
   flex: 1;
   font-size: var(--hf-f-sm);
-  color: rgba(255, 255, 255, 0.8);
+  color: rgba(var(--hf-white-rgb), 0.8);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -886,7 +886,7 @@ section h3 {
 .record-a {
   font-size: var(--hf-f-sm);
   line-height: 1.7;
-  color: rgba(255, 255, 255, 0.6);
+  color: rgba(var(--hf-white-rgb), 0.6);
   white-space: pre-line;
   margin: var(--hf-s-md) 0 var(--hf-s-sm);
 }

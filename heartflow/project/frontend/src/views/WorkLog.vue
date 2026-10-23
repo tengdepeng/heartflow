@@ -930,7 +930,7 @@ function navigateToRoom(key: string) {
   border: 1px solid rgba(var(--accent-rgb), 0.12);
   border-radius: var(--hf-r-xs);
   background: var(--bg-card);
-  color: rgba(255, 255, 255, 0.85);
+  color: rgba(var(--hf-white-rgb), 0.85);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   outline: none;
@@ -942,7 +942,7 @@ function navigateToRoom(key: string) {
   border: 1px solid rgba(var(--accent-rgb), 0.12);
   border-radius: var(--hf-r-xs);
   background: var(--bg-card);
-  color: rgba(255, 255, 255, 0.85);
+  color: rgba(var(--hf-white-rgb), 0.85);
   font-size: var(--hf-f-sm);
   font-family: inherit;
   outline: none;
@@ -953,7 +953,7 @@ function navigateToRoom(key: string) {
   border: 1px solid rgba(var(--accent-rgb), 0.12);
   border-radius: var(--hf-r-xs);
   background: var(--bg-card);
-  color: rgba(255, 255, 255, 0.85);
+  color: rgba(var(--hf-white-rgb), 0.85);
   font-size: var(--hf-f-sm);
   font-family: inherit;
   outline: none;
@@ -966,7 +966,7 @@ function navigateToRoom(key: string) {
   border: 1px solid rgba(var(--accent-rgb), 0.1);
   border-radius: var(--hf-r-xs);
   background: var(--card-bg);
-  color: rgba(255, 255, 255, 0.6);
+  color: rgba(var(--hf-white-rgb), 0.6);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   outline: none;
@@ -999,7 +999,7 @@ function navigateToRoom(key: string) {
   border: 1px solid rgba(var(--accent-rgb), 0.1);
   border-radius: var(--hf-r-xs);
   background: var(--bg-card);
-  color: rgba(255, 255, 255, 0.85);
+  color: rgba(var(--hf-white-rgb), 0.85);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   outline: none;

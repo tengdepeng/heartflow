@@ -595,7 +595,7 @@ function featureChips(res: ClassicalVerbResolution): Chip[] {
 }
 
 .mc-example {
-  background: var(--bg-surface, rgba(255, 255, 255, 0.03));
+  background: var(--bg-surface, rgba(var(--hf-white-rgb), 0.03));
   border: 1px solid var(--border-light, rgba(var(--accent-rgb), 0.06));
   border-radius: var(--radius-sm, 6px);
   color: var(--text-bright, rgba(var(--text-primary-rgb), 0.7));
@@ -619,7 +619,7 @@ function featureChips(res: ClassicalVerbResolution): Chip[] {
   display: inline-flex;
   align-items: baseline;
   gap: var(--hf-s-xs);
-  background: var(--bg-surface, rgba(255, 255, 255, 0.03));
+  background: var(--bg-surface, rgba(var(--hf-white-rgb), 0.03));
   border: 1px solid var(--border-light, rgba(var(--accent-rgb), 0.06));
   border-radius: var(--hf-r-pill);
   padding: var(--hf-s-xs) var(--hf-s-sm);

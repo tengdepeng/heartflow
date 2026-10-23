@@ -282,7 +282,7 @@ function handleImport(event: Event) {
   flex: 1;
   padding: var(--hf-s-lg) var(--hf-s-md);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.025);
+  background: rgba(var(--hf-white-rgb), 0.025);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
   text-align: center;
   transition: border-color var(--hf-motion-lg) var(--hf-ease-base), background var(--hf-motion-lg) var(--hf-ease-base);
@@ -360,7 +360,7 @@ function handleImport(event: Event) {
 .sm-pack-card {
   padding: var(--hf-s-lg);
   border-radius: var(--hf-r-lg);
-  background: rgba(255, 255, 255, 0.025);
+  background: rgba(var(--hf-white-rgb), 0.025);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   display: flex;
   flex-direction: column;
@@ -452,7 +452,7 @@ function handleImport(event: Event) {
   gap: var(--hf-s-lg);
   padding: var(--hf-s-2xl);
   border-radius: var(--hf-r-lg);
-  background: rgba(255, 255, 255, 0.025);
+  background: rgba(var(--hf-white-rgb), 0.025);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
 }
 
@@ -574,7 +574,7 @@ function handleImport(event: Event) {
 .sm-import-section {
   padding: var(--hf-s-2xl);
   border-radius: var(--hf-r-lg);
-  background: rgba(255, 255, 255, 0.025);
+  background: rgba(var(--hf-white-rgb), 0.025);
   border: 1px dashed rgba(var(--accent-rgb), 0.15);
   text-align: center;
 }

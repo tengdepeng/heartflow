@@ -255,7 +255,7 @@ function playPrompt() {
   font-size: 0.85rem;
   padding: var(--hf-s-sm) var(--hf-s-lg);
   border-radius: var(--hf-r-badge);
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(var(--hf-white-rgb), 0.15);
   cursor: pointer;
   transition: background var(--hf-motion-sm), border-color var(--hf-motion-sm), transform var(--hf-motion-xs);
 }
@@ -282,7 +282,7 @@ function playPrompt() {
   background: transparent;
   color: var(--text-secondary);
 }
-.ctrl-btn.ghost:hover:not(:disabled) { border-color: rgba(255, 255, 255, 0.25); color: var(--text-primary); }
+.ctrl-btn.ghost:hover:not(:disabled) { border-color: rgba(var(--hf-white-rgb), 0.25); color: var(--text-primary); }
 
 .gentle-note {
   text-align: center;

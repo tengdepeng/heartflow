@@ -173,7 +173,7 @@ function tlPct(count: number): string {
 .hbp-health--idle { color: #7a7f88; }
 .hbp-block {
   border: 1px solid var(--hf-overlay-black-1); border-radius: var(--hf-r-md); padding: var(--hf-s-md) var(--hf-s-md);
-  background: rgba(255, 255, 255, 0.34); margin-top: var(--hf-s-sm);
+  background: rgba(var(--hf-white-rgb), 0.34); margin-top: var(--hf-s-sm);
 }
 .hbp-block-label {
   display: block; font-size: 0.72rem; font-weight: var(--hf-fw-bold); letter-spacing: 0.08em;
@@ -188,7 +188,7 @@ function tlPct(count: number): string {
 .hbp-sug-list { margin: var(--hf-s-sm) 0 0; padding: 0; list-style: none; }
 .hbp-sug-item { font-size: 0.78rem; padding: var(--hf-s-xxs) 0; opacity: 0.82; }
 .hbp-heat-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(126px, 1fr)); gap: var(--hf-s-sm); }
-.hbp-heat { border: 1px solid rgba(var(--hf-black-rgb), 0.05); border-radius: var(--hf-r-md); padding: var(--hf-s-sm); background: rgba(255, 255, 255, 0.5); }
+.hbp-heat { border: 1px solid rgba(var(--hf-black-rgb), 0.05); border-radius: var(--hf-r-md); padding: var(--hf-s-sm); background: rgba(var(--hf-white-rgb), 0.5); }
 .hbp-heat-head { display: flex; align-items: center; gap: var(--hf-s-xs); margin-bottom: var(--hf-s-xs); }
 .hbp-heat-icon { width: 20px; height: 20px; border-radius: var(--hf-r-xs); display: grid; place-items: center; font-size: 0.7rem; color: var(--hf-white); }
 .hbp-heat-name { font-size: 0.8rem; font-weight: var(--hf-fw-semibold); }
@@ -209,7 +209,7 @@ function tlPct(count: number): string {
 .hbp-recs-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: var(--hf-s-xs); }
 .hbp-recs-item {
   display: flex; align-items: flex-start; gap: var(--hf-s-sm); padding: var(--hf-s-sm) var(--hf-s-sm);
-  border-radius: var(--hf-r-md); background: rgba(255, 255, 255, 0.45); border-left: 3px solid transparent;
+  border-radius: var(--hf-r-md); background: rgba(var(--hf-white-rgb), 0.45); border-left: 3px solid transparent;
 }
 .hbp-recs-item.hbp-prio-high { border-left-color: #c46a5a; }
 .hbp-recs-item.hbp-prio-medium { border-left-color: #d0b269; }

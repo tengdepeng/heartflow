@@ -1212,7 +1212,7 @@ const recentLogs = computed(() =>
   background: linear-gradient(180deg, rgba(var(--accent-rgb), 0.7), rgba(var(--accent-rgb), 0.3));
 }
 .bar-fill-exercise.bar-achieved {
-  background: linear-gradient(180deg, rgba(52,211,153,0.9), rgba(52,211,153,0.5));
+  background: linear-gradient(180deg, rgba(var(--success-rgb), 0.9), rgba(var(--success-rgb), 0.5));
 }
 .bar-value { position: absolute; top: -16px; font-size: var(--hf-f-micro); color: var(--amber-text-muted); white-space: nowrap; }
 .bar-label { font-size: var(--hf-f-micro); color: var(--amber-text-muted); margin-top: var(--hf-s-xs); }
@@ -1229,7 +1229,7 @@ const recentLogs = computed(() =>
 }
 .meal-tags { display: flex; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-sm); }
 .meal-tag { padding: var(--hf-s-xs) var(--hf-s-sm); border-radius: var(--hf-r-badge); font-size: var(--hf-f-xs); }
-.meal-tag-healthy { background: rgba(52,211,153,0.12); color: var(--success); border: 1px solid rgba(52,211,153,0.2); }
+.meal-tag-healthy { background: rgba(var(--success-rgb), 0.12); color: var(--success); border: 1px solid rgba(var(--success-rgb), 0.2); }
 .meal-tag-normal { background: rgba(var(--text-primary-rgb), 0.04); color: var(--amber-text-secondary); border: 1px solid var(--amber-border); }
 .meal-tag-indulgent { background: rgba(240,192,64,0.12); color: var(--warning); border: 1px solid rgba(240,192,64,0.2); }
 .meal-summary-text { font-size: var(--hf-f-xs); line-height: 1.7; color: var(--amber-text-secondary); }
@@ -1261,7 +1261,7 @@ const recentLogs = computed(() =>
 }
 .cycle-h-duration { color: var(--amber-text-muted); }
 .cycle-h-interval { margin-left: auto; font-size: var(--hf-f-xs); color: rgba(var(--accent-rgb), 0.5); }
-.cycle-insight { margin-top: var(--hf-s-sm); padding-top: var(--hf-s-sm); border-top: 1px solid rgba(var(--accent-rgb), 0.06); font-size: var(--hf-f-xs); color: rgba(52,211,153,0.6); }
+.cycle-insight { margin-top: var(--hf-s-sm); padding-top: var(--hf-s-sm); border-top: 1px solid rgba(var(--accent-rgb), 0.06); font-size: var(--hf-f-xs); color: rgba(var(--success-rgb), 0.6); }
 
 /* ===== 周期预测（INCR-593） ===== */
 .cycle-predict-section {
@@ -1780,8 +1780,8 @@ const recentLogs = computed(() =>
   margin-bottom: var(--hf-s-xl);
   padding: var(--hf-s-md) var(--hf-s-lg);
   border-radius: var(--hf-r-md);
-  background: linear-gradient(180deg, rgba(52, 211, 153, 0.06), rgba(52, 211, 153, 0.02));
-  border: 1px solid rgba(52, 211, 153, 0.16);
+  background: linear-gradient(180deg, rgba(var(--success-rgb), 0.06), rgba(var(--success-rgb), 0.02));
+  border: 1px solid rgba(var(--success-rgb), 0.16);
 }
 .bel-icon { font-size: var(--hf-icon-md); line-height: 1.4; }
 .bel-body { flex: 1; }
@@ -1794,15 +1794,15 @@ const recentLogs = computed(() =>
 .bel-btn {
   padding: var(--hf-s-xs) var(--hf-s-lg);
   border-radius: var(--hf-r-sm);
-  border: 1px solid rgba(52, 211, 153, 0.3);
-  background: rgba(52, 211, 153, 0.12);
-  color: rgba(52, 211, 153, 0.92);
+  border: 1px solid rgba(var(--success-rgb), 0.3);
+  background: rgba(var(--success-rgb), 0.12);
+  color: rgba(var(--success-rgb), 0.92);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
   transition: all var(--hf-motion-md);
 }
-.bel-btn:hover { background: rgba(52, 211, 153, 0.2); }
+.bel-btn:hover { background: rgba(var(--success-rgb), 0.2); }
 .bh-link-fade-enter-active, .bh-link-fade-leave-active { transition: opacity var(--hf-motion-3xl) var(--hf-ease-base); }
 .bh-link-fade-enter-from, .bh-link-fade-leave-to { opacity: 0; }
 

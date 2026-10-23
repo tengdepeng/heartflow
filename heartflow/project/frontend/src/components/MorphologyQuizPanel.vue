@@ -186,7 +186,7 @@ function switchKind(k: MorphQuizKind) {
   text-align: left;
   cursor: pointer;
   background: var(--bg-card, var(--bg-surface));
-  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.09));
+  border: 1px solid var(--border-color, rgba(var(--hf-white-rgb), 0.09));
   border-radius: var(--hf-r-xs);
 }
 

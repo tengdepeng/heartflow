@@ -228,7 +228,7 @@ const leaves = computed(() => {
 
 <style scoped>
 .garden-panel {
-  background: var(--glass-bg, rgba(255, 255, 255, 0.65));
+  background: var(--glass-bg, rgba(var(--hf-white-rgb), 0.65));
   backdrop-filter: blur(12px);
   border: 1px solid var(--glass-border, var(--hf-overlay-white-10));
   border-radius: var(--hf-r-lg);
@@ -248,7 +248,7 @@ const leaves = computed(() => {
 .gs-item {
   text-align: center;
   padding: var(--hf-s-sm) var(--hf-s-xs);
-  background: rgba(255, 255, 255, 0.6);
+  background: rgba(var(--hf-white-rgb), 0.6);
   border-radius: var(--hf-r-sm);
 }
 .gs-value {

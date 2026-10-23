@@ -757,7 +757,7 @@ function truncateContent(text: string, maxLen: number): string {
   flex-shrink: 0;
 }
 
-.status-published { background: var(--green, #34d399); }
+.status-published { background: var(--green, var(--success)); }
 .status-draft { background: var(--yellow, #f0c040); }
 .status-archived { background: var(--text-muted, rgba(var(--text-primary-rgb), 0.44)); }
 .status-deleted { background: var(--red, var(--error)); }

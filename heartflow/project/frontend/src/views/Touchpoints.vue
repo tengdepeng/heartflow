@@ -860,7 +860,7 @@ onMounted(() => {
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.5);
+  background: rgba(var(--hf-white-rgb), 0.5);
   transition: transform var(--hf-motion-lg) var(--hf-ease-base), background var(--hf-motion-lg) var(--hf-ease-base);
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
 }
@@ -974,7 +974,7 @@ onMounted(() => {
 }
 
 .tp-color-swatch.active {
-  border-color: rgba(255, 255, 255, 0.8);
+  border-color: rgba(var(--hf-white-rgb), 0.8);
   box-shadow: 0 0 12px var(--swatch-color);
 }
 
@@ -983,7 +983,7 @@ onMounted(() => {
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.3);
+  background: rgba(var(--hf-white-rgb), 0.3);
 }
 
 /* ---- 锁屏预览 ---- */

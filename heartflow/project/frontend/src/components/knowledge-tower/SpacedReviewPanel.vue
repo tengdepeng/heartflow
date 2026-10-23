@@ -270,7 +270,7 @@ onMounted(() => {
   background: rgba(240, 192, 64, 0.2);
 }
 .srp-btn--ghost {
-  border-color: rgba(255, 255, 255, 0.15);
+  border-color: rgba(var(--hf-white-rgb), 0.15);
   color: rgba(232, 221, 208, 0.6);
   padding: var(--hf-s-xs) var(--hf-s-md);
   font-size: var(--hf-f-xs);
@@ -411,7 +411,7 @@ onMounted(() => {
 .srp-quality {
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-sm);
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(var(--hf-white-rgb), 0.15);
   background: transparent;
   font-size: var(--hf-f-xs);
   font-family: inherit;

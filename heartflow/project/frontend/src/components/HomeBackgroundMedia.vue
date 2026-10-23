@@ -351,7 +351,7 @@ const snowParticles = computed(() =>
 .home-background-media__grain {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, var(--hf-overlay-white-1), transparent 20%, rgba(255, 255, 255, 0.01));
+  background: linear-gradient(180deg, var(--hf-overlay-white-1), transparent 20%, rgba(var(--hf-white-rgb), 0.01));
   mix-blend-mode: soft-light;
   opacity: 0.5;
 }
@@ -584,8 +584,8 @@ const snowParticles = computed(() =>
       0deg,
       transparent,
       transparent 80px,
-      rgba(255, 255, 255, 0.008) 80px,
-      rgba(255, 255, 255, 0.008) 82px
+      rgba(var(--hf-white-rgb), 0.008) 80px,
+      rgba(var(--hf-white-rgb), 0.008) 82px
     );
   backdrop-filter: blur(2px);
 }

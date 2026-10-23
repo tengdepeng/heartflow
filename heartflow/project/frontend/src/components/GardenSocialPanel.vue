@@ -360,7 +360,7 @@ function shortTime(ts: number): string {
 .gsp-sub { font-size: 0.78rem; color: var(--text-dim, rgba(var(--text-primary-rgb), 0.48)); margin-top: var(--hf-s-xxs); }
 
 .gsp-overview { display: flex; flex-wrap: wrap; gap: var(--hf-s-sm); align-items: center; margin-bottom: var(--hf-s-md); }
-.gsp-ov-box { display: flex; flex-direction: column; align-items: center; min-width: 64px; padding: var(--hf-s-sm) var(--hf-s-sm); background: rgba(255,255,255,0.5); border-radius: var(--hf-r-md); }
+.gsp-ov-box { display: flex; flex-direction: column; align-items: center; min-width: 64px; padding: var(--hf-s-sm) var(--hf-s-sm); background: rgba(var(--hf-white-rgb), 0.5); border-radius: var(--hf-r-md); }
 .gsp-ov-num { font-size: 1.15rem; font-weight: var(--hf-fw-bold); color: var(--accent, #d4a574); }
 .gsp-ov-label { font-size: 0.72rem; color: var(--text-dim, rgba(var(--text-primary-rgb), 0.48)); margin-top: var(--hf-s-xxs); }
 .gsp-score { display: flex; gap: var(--hf-s-xs); margin-left: auto; flex-wrap: wrap; }

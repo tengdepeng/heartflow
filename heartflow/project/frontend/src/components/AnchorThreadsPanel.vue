@@ -257,7 +257,7 @@ function threadTypeLabel(type: AnchorThread['type']): string {
 .atl-list { list-style: none; display: flex; flex-direction: column; gap: var(--hf-s-xs); }
 .atl-item {
   display: flex; align-items: center; gap: var(--hf-s-sm); padding: var(--hf-s-sm) var(--hf-s-md);
-  border-radius: var(--hf-r-md); background: rgba(255, 255, 255, 0.025);
+  border-radius: var(--hf-r-md); background: rgba(var(--hf-white-rgb), 0.025);
   border: 1px solid var(--hf-overlay-white-3);
 }
 .atl-thread-dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }

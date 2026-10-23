@@ -663,7 +663,7 @@ function percentage(count: number, total: number): number {
 }
 
 .ti-maintain-msg.success {
-  background: rgba(52, 211, 153, 0.08);
+  background: rgba(var(--success-rgb), 0.08);
   color: var(--success);
 }
 

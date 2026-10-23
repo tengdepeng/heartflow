@@ -613,7 +613,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
 }
 .rap-foot__reset:hover {
   color: var(--text-primary, #e8e0d8);
-  border-color: rgba(255, 255, 255, 0.2);
+  border-color: rgba(var(--hf-white-rgb), 0.2);
 }
 .rap-foot__note {
   font-size: var(--hf-f-xs);

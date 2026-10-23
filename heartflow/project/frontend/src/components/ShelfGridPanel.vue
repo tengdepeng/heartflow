@@ -385,7 +385,7 @@ function openReading(b: Book): void {
   height: 100%;
   font-size: var(--hf-f-xl);
   font-weight: var(--hf-fw-medium);
-  color: rgba(255, 255, 255, 0.82);
+  color: rgba(var(--hf-white-rgb), 0.82);
   letter-spacing: 2px;
 }
 
@@ -401,7 +401,7 @@ function openReading(b: Book): void {
 
 .sgp-ring-bg {
   fill: var(--hf-overlay-black-10);
-  stroke: rgba(255, 255, 255, 0.18);
+  stroke: rgba(var(--hf-white-rgb), 0.18);
   stroke-width: 3;
 }
 
@@ -424,7 +424,7 @@ function openReading(b: Book): void {
   justify-content: center;
   font-size: var(--hf-f-micro);
   font-variant-numeric: tabular-nums;
-  color: rgba(255, 255, 255, 0.9);
+  color: rgba(var(--hf-white-rgb), 0.9);
   pointer-events: none;
 }
 
