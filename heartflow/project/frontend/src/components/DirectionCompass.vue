@@ -37,9 +37,13 @@ const props = withDefaults(
 const CX = 150
 const CY = 150
 const R_OUTER = 120
-// 八卦字与方位小字拉开径向间距（21px）：斜向方位（45°）时包围盒 y 投影 ≈ 21×cos45° ≈ 15px，
-// 大于两字号半高之和（7.5+4.5=12px），探针实测 14px 间距在斜向会有约 4px 相交。
-const R_BAGUA = 98
+// 八卦字与方位小字径向间距 ΔR = 119 - 91 = 28px。
+// ⚠️ ΔR 不可压回 21（原 98/119）：真机实测八卦框 ascent 16.47 单位 + 方位框 descent 2 单位
+//    = 18.47 单位是「零重叠所需的最小 baseline 间距」，而斜向（45°）时 ΔR 的 y 投影只有
+//    ΔR×cos45° + baseline 修正差(6-4=2)。ΔR=21 ⇒ 16.85 < 18.47 ⇒ 东北/西北必相交 1.4px
+//    （东西向余量也仅 1.9px）。ΔR=28 ⇒ 21.8 > 18.47，斜向余量 3.3 单位、正交余量 6px。
+//    内环半径写死为 R_BAGUA - 14（=77），与八卦字的相对关系恒定，勿改成固定值。
+const R_BAGUA = 91
 const R_BAGUA_SUB = 119
 const R_TICK_OUT = 120
 const R_TICK_IN = 112

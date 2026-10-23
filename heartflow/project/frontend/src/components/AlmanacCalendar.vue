@@ -707,8 +707,13 @@ watch([year, month], () => {
   flex-direction: column;
   align-items: center;
   gap: var(--hf-s-xxs);
-  min-height: 56px;
-  padding: var(--hf-s-xs);
+  /* ⚠️ 底部 12px 是「节日角标通道」，不可压缩：.ac-cell-festival 是 absolute bottom:1px
+     的 9px 小字，而干支（.ac-cell-gz）是流内最后一行——格子内容撑满时两者会压字
+     （真机实测「国庆/万圣夜/药师诞」3 格各相交 4.8px）。
+     内容区 = 64 - 4(top) - 12(bottom) = 48px，与改造前的 56 - 4 - 4 = 48px 完全相等，
+     故正文排版零变化，只是格子外框增高 8px 把角标让出来。 */
+  min-height: 64px;
+  padding: var(--hf-s-xs) var(--hf-s-xs) 12px;
   border-radius: var(--hf-r-md);
   border: 1px solid transparent;
   background: rgba(255, 255, 255, 0.02);
