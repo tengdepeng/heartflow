@@ -329,7 +329,7 @@ watch(() => route.query.desk, (id) => {
   text-overflow: ellipsis; white-space: nowrap; opacity: .85;
 }
 .ds-folder-count {
-  position: absolute; top: 4px; right: 5px; font-size: var(--hf-f-micro);
+  position: absolute; top: var(--hf-s-xs); right: 5px; font-size: var(--hf-f-micro);
   padding: 0 var(--hf-s-xs); border-radius: var(--hf-r-sm); background: var(--hf-overlay-black-9); opacity: .6;
 }
 .ds-new {
@@ -402,7 +402,7 @@ watch(() => route.query.desk, (id) => {
   text-overflow: ellipsis; white-space: nowrap; opacity: .8;
 }
 .ds-item-out {
-  position: absolute; top: 3px; right: 4px; width: 18px; height: 18px; border-radius: var(--hf-r-xs);
+  position: absolute; top: 3px; right: var(--hf-s-xs); width: 18px; height: 18px; border-radius: var(--hf-r-xs);
   display: grid; place-items: center; font-size: var(--hf-f-micro); color: #8a94ad; opacity: 0;
 }
 .ds-item:hover .ds-item-out { opacity: 1; }

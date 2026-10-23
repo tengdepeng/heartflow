@@ -454,8 +454,8 @@ function onRemove(id: string): void {
   justify-content: center;
   
   position: absolute;
-  top: 8px;
-  right: 8px;
+  top: var(--hf-s-sm);
+  right: var(--hf-s-sm);
   width: 22px;
   height: 22px;
   border-radius: var(--hf-r-xs);

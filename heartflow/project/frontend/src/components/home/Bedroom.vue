@@ -585,7 +585,7 @@ onMounted(() => {
 
 .dream-quote {
   position: absolute;
-  top: 4px;
+  top: var(--hf-s-xs);
   left: 14px;
   font-size: var(--hf-f-3xl);
   line-height: 1;

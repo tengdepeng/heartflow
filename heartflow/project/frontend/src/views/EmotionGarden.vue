@@ -2633,7 +2633,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
 .trend-chart::before {
   content: '';
   position: absolute;
-  bottom: 24px;
+  bottom: var(--hf-s-2xl);
   left: 30px;
   right: 10px;
   height: 100px;

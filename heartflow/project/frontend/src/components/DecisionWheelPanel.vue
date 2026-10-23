@@ -232,7 +232,7 @@ function onRemove(opt: WheelOption) {
 
 .dw-pointer {
   position: absolute;
-  top: 2px;
+  top: var(--hf-s-xxs);
   left: 50%;
   transform: translateX(-50%);
   width: 0;

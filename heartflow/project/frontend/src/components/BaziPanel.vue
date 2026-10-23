@@ -129,7 +129,7 @@ const dayMaster = computed(() => `${chart.value.day.stem}${chart.value.day.stemE
   color: var(--ac-ink, var(--text-primary));
 }
 .bz-pillar-el {
-  margin: 2px 0 0;
+  margin: var(--hf-s-xxs) 0 0;
   font-size: 10px;
   color: var(--ac-dim, rgba(var(--text-primary-rgb), 0.6));
 }

@@ -159,7 +159,7 @@ onUnmounted(() => {
 
 .space-tip {
   position: absolute;
-  left: 16px;
+  left: var(--hf-s-lg);
   top: 14px;
   display: flex;
   flex-direction: column;

@@ -443,7 +443,7 @@ function selectRoom(id: string) {
 @media (max-width: 639px) {
   .home-room-panel {
     bottom: 72px;
-    right: 12px;
+    right: var(--hf-s-md);
   }
 
   .room-selector {

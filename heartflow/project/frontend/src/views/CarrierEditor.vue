@@ -650,7 +650,7 @@ onMounted(() => {
 
 .ce-preview-label {
   position: absolute;
-  bottom: 12px;
+  bottom: var(--hf-s-md);
   left: 50%;
   transform: translateX(-50%);
   font-size: var(--hf-f-xs);
@@ -1117,8 +1117,8 @@ onMounted(() => {
 
 .ce-toggle-thumb {
   position: absolute;
-  top: 2px;
-  left: 2px;
+  top: var(--hf-s-xxs);
+  left: var(--hf-s-xxs);
   width: 12px;
   height: 12px;
   border-radius: 50%;
@@ -1127,7 +1127,7 @@ onMounted(() => {
 }
 
 .ce-toggle-thumb.on {
-  left: 16px;
+  left: var(--hf-s-lg);
   background: var(--accent);
 }
 

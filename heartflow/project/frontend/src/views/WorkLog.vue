@@ -1111,7 +1111,7 @@ function navigateToRoom(key: string) {
 .wl-chart-bar { width: 100%; max-width: 12px; border-radius: var(--hf-r-hair) var(--hf-r-hair) 0 0; background: linear-gradient(to top, rgba(var(--accent-rgb), 0.6), rgba(var(--accent-rgb), 0.25)); transition: height var(--hf-motion-xl); min-height: 0; }
 .wl-chart-bar.wl-bar-today { background: linear-gradient(to top, rgba(var(--accent-rgb), 0.85), rgba(var(--accent-rgb), 0.4)); }
 .wl-chart-label { font-size: var(--hf-f-micro); color: rgba(var(--accent-rgb), 0.4); position: absolute; bottom: -16px; white-space: nowrap; }
-.wl-avg-line { position: absolute; left: 8px; right: 8px; border-top: 1px dashed rgba(var(--accent-rgb), 0.25); pointer-events: none; }
+.wl-avg-line { position: absolute; left: var(--hf-s-sm); right: var(--hf-s-sm); border-top: 1px dashed rgba(var(--accent-rgb), 0.25); pointer-events: none; }
 .wl-avg-label { position: absolute; right: 0; top: -14px; font-size: var(--hf-f-micro); color: rgba(var(--accent-rgb), 0.35); white-space: nowrap; }
 
 /* ===== 班次类型分析 ===== */

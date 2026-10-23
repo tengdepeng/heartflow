@@ -598,7 +598,7 @@ function importDict(e: Event) {
 }
 .del-btn {
   position: absolute;
-  top: 8px;
+  top: var(--hf-s-sm);
   right: 10px;
   width: 20px;
   height: 20px;

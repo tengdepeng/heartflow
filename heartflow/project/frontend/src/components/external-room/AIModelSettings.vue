@@ -647,7 +647,7 @@ function patchMemory(patch: { maxRounds?: number; enableSummarization?: boolean 
 .ai-notice {
   position: fixed;
   left: 50%;
-  bottom: 64px;
+  bottom: var(--hf-s-6xl);
   transform: translateX(-50%);
   padding: var(--hf-s-sm) var(--hf-s-lg);
   border-radius: var(--hf-r-pill);

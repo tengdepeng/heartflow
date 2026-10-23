@@ -476,8 +476,8 @@ onMounted(() => {
 
 .switch-knob {
   position: absolute;
-  top: 2px;
-  left: 2px;
+  top: var(--hf-s-xxs);
+  left: var(--hf-s-xxs);
   width: 18px;
   height: 18px;
   border-radius: 50%;

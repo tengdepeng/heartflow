@@ -376,7 +376,7 @@ function trendLabel(t: TrendDirection): string {
 .hpap-improve-item::before {
   content: '·';
   position: absolute;
-  left: 2px;
+  left: var(--hf-s-xxs);
   color: var(--warning);
 }
 .hpap-streak {
@@ -520,7 +520,7 @@ function trendLabel(t: TrendDirection): string {
 .hpap-tip::before {
   content: '›';
   position: absolute;
-  left: 2px;
+  left: var(--hf-s-xxs);
   color: #8a9a7a;
 }
 .hpap-trend {

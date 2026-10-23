@@ -391,8 +391,8 @@ function openReading(b: Book): void {
 
 .sgp-ring {
   position: absolute;
-  right: 4px;
-  bottom: 4px;
+  right: var(--hf-s-xs);
+  bottom: var(--hf-s-xs);
   width: 30px;
   height: 30px;
   transform: rotate(-90deg);
@@ -415,8 +415,8 @@ function openReading(b: Book): void {
 
 .sgp-ring-val {
   position: absolute;
-  right: 4px;
-  bottom: 4px;
+  right: var(--hf-s-xs);
+  bottom: var(--hf-s-xs);
   width: 30px;
   height: 30px;
   display: flex;

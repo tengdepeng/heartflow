@@ -1416,7 +1416,7 @@ onBeforeUnmount(() => {
 }
 
 .ird-annot-pop {
-  margin: 0 0 1.2em 8px;
+  margin: 0 0 1.2em var(--hf-s-sm);
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-sm);
   border-left: 2px solid var(--ird-accent, #c46a5a);

@@ -455,7 +455,7 @@ function getActionLabel(action: ExecutionAction): string {
 .mirror-dialogue-panel {
   position: fixed;
   bottom: 140px;
-  right: 32px;
+  right: var(--hf-s-3xl);
   width: 332px;
   /* 视口自适应：底部锚定 bottom:140px，故可用高 ≈ 100dvh-140；取 min 保上限 480px 且矮窗不顶溢 */
   max-height: min(480px, calc(100dvh - 180px));

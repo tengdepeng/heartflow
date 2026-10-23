@@ -643,7 +643,7 @@ function uninstall(id: string) {
 .perm-switch .perm-knob {
   position: absolute;
   top: 50%;
-  left: 2px;
+  left: var(--hf-s-xxs);
   transform: translateY(-50%);
   width: 14px;
   height: 14px;
@@ -658,7 +658,7 @@ function uninstall(id: string) {
 }
 
 .perm-switch.on .perm-knob {
-  left: 20px;
+  left: var(--hf-s-xl);
   background: var(--accent, #d4a574);
 }
 

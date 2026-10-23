@@ -134,7 +134,7 @@ function addStop() {
 
 .ge-preview__badge {
   position: absolute;
-  left: 8px;
+  left: var(--hf-s-sm);
   bottom: 6px;
   font-size: var(--hf-f-xs);
   letter-spacing: 0.08em;

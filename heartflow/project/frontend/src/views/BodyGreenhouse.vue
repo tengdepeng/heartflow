@@ -1188,7 +1188,7 @@ const recentLogs = computed(() =>
   padding-bottom: var(--hf-s-xl);
 }
 .bar-chart-body { flex: 1; position: relative; display: flex; align-items: flex-end; }
-.bar-chart-gridlines { position: absolute; inset: 0; bottom: 20px; }
+.bar-chart-gridlines { position: absolute; inset: 0; bottom: var(--hf-s-xl); }
 .grid-line { position: absolute; left: 0; right: 0; height: 0; border-top: 1px dashed rgba(var(--accent-rgb), 0.05); }
 .bar-group { display: flex; align-items: flex-end; gap: var(--hf-s-xs); height: 100%; width: 100%; padding-bottom: var(--hf-s-xl); position: relative; z-index: calc(var(--hf-z-raised) + 1); }
 .bar-column { flex: 1; display: flex; flex-direction: column; align-items: center; height: 100%; }

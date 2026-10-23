@@ -142,7 +142,7 @@ function commit() {
 
 .qc-toast {
   position: absolute;
-  right: 12px;
+  right: var(--hf-s-md);
   bottom: -8px;
   font-size: var(--hf-f-xs);
   color: var(--accent);

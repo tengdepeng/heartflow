@@ -551,15 +551,15 @@ function fallbackCopy(text: string) {
 
 .fbk-folio {
   position: absolute;
-  bottom: 8px;
-  right: 12px;
+  bottom: var(--hf-s-sm);
+  right: var(--hf-s-md);
   font-size: var(--hf-f-micro);
   color: rgba(var(--accent-rgb), 0.3);
 }
 
 .fbk-stage.dual .fbk-page.side-left .fbk-folio {
   right: auto;
-  left: 12px;
+  left: var(--hf-s-md);
 }
 
 /* 点击热区 */

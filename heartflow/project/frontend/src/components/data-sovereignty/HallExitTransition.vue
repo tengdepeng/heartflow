@@ -269,7 +269,7 @@ onUnmounted(() => {
 
 .exit-progress {
   position: absolute;
-  bottom: 48px;
+  bottom: var(--hf-s-5xl);
   left: 50%;
   transform: translateX(-50%);
   width: 200px;

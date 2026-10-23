@@ -216,8 +216,8 @@ const displayBeads = computed<BeadPos[]>(() => {
 
 .canvas-carrier {
   position: absolute;
-  bottom: 24px;
-  right: 24px;
+  bottom: var(--hf-s-2xl);
+  right: var(--hf-s-2xl);
   z-index: calc(var(--hf-z-local) + 10);
   display: flex;
   flex-direction: column;

@@ -187,7 +187,7 @@ const indicatorStyle = computed(() => ({
 .hf-tabs__indicator {
   position: absolute;
   z-index: var(--hf-z-base);
-  top: 4px;
+  top: var(--hf-s-xs);
   left: 0;
   height: calc(100% - 8px);
   border-radius: calc(var(--radius-md, 10px) - 3px);

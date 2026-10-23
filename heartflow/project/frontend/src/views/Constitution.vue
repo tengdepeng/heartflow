@@ -1217,10 +1217,10 @@ function onThresholdChange(e: Event): void {
   border-color: rgba(var(--accent-rgb), 0.2);
   border-style: solid;
 }
-.parchment-corner.tl { top: 8px; left: 8px; border-width: 1px 0 0 1px; border-radius: var(--hf-r-xs) 0 0 0; }
-.parchment-corner.tr { top: 8px; right: 8px; border-width: 1px 1px 0 0; border-radius: 0 var(--hf-r-xs) 0 0; }
-.parchment-corner.bl { bottom: 8px; left: 8px; border-width: 0 0 1px 1px; border-radius: 0 0 0 var(--hf-r-xs); }
-.parchment-corner.br { bottom: 8px; right: 8px; border-width: 0 1px 1px 0; border-radius: 0 0 var(--hf-r-xs) 0; }
+.parchment-corner.tl { top: var(--hf-s-sm); left: var(--hf-s-sm); border-width: 1px 0 0 1px; border-radius: var(--hf-r-xs) 0 0 0; }
+.parchment-corner.tr { top: var(--hf-s-sm); right: var(--hf-s-sm); border-width: 1px 1px 0 0; border-radius: 0 var(--hf-r-xs) 0 0; }
+.parchment-corner.bl { bottom: var(--hf-s-sm); left: var(--hf-s-sm); border-width: 0 0 1px 1px; border-radius: 0 0 0 var(--hf-r-xs); }
+.parchment-corner.br { bottom: var(--hf-s-sm); right: var(--hf-s-sm); border-width: 0 1px 1px 0; border-radius: 0 0 var(--hf-r-xs) 0; }
 
 .parchment-text {
   font-size: var(--hf-f-base);
@@ -1414,8 +1414,8 @@ function onThresholdChange(e: Event): void {
 
 .pillar-seal {
   position: absolute;
-  top: 12px;
-  right: 12px;
+  top: var(--hf-s-md);
+  right: var(--hf-s-md);
   display: flex;
   align-items: center;
   gap: var(--hf-s-xs);
@@ -1476,7 +1476,7 @@ function onThresholdChange(e: Event): void {
 
 .filter-search-icon {
   position: absolute;
-  left: 12px;
+  left: var(--hf-s-md);
   top: 50%;
   transform: translateY(-50%);
   font-size: var(--hf-icon-micro);
@@ -2088,8 +2088,8 @@ function onThresholdChange(e: Event): void {
 
 .toggle-thumb {
   position: absolute;
-  top: 2px;
-  left: 2px;
+  top: var(--hf-s-xxs);
+  left: var(--hf-s-xxs);
   width: 18px;
   height: 18px;
   border-radius: 50%;
@@ -2104,7 +2104,7 @@ function onThresholdChange(e: Event): void {
 }
 
 .toggle-switch input:checked + .toggle-track .toggle-thumb {
-  left: 20px;
+  left: var(--hf-s-xl);
   background: var(--accent);
 }
 

@@ -501,8 +501,8 @@ onUnmounted(stopReplay)
   content: '';
   position: absolute;
   bottom: 0;
-  left: 8px;
-  right: 8px;
+  left: var(--hf-s-sm);
+  right: var(--hf-s-sm);
   height: 2px;
   background: var(--accent, #d4a574);
   border-radius: var(--hf-r-hair) var(--hf-r-hair) 0 0;

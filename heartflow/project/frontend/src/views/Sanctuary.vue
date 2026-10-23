@@ -932,7 +932,7 @@ onUnmounted(() => {
    ================================================================ */
 .stats-overview {
   position: fixed;
-  top: 32px;
+  top: var(--hf-s-3xl);
   left: 50%;
   transform: translateX(-50%);
   display: flex;
@@ -1360,7 +1360,7 @@ onUnmounted(() => {
 .kept-notes {
   position: fixed;
   left: calc(var(--sidebar-w, 220px) + 24px);
-  bottom: 24px;
+  bottom: var(--hf-s-2xl);
   width: min(320px, calc(100vw - 96px));
   display: flex;
   flex-direction: column;
@@ -1589,8 +1589,8 @@ onUnmounted(() => {
    ================================================================ */
 .visit-records {
   position: fixed;
-  right: 24px;
-  bottom: 24px;
+  right: var(--hf-s-2xl);
+  bottom: var(--hf-s-2xl);
   width: 200px;
   max-height: 40vh;
   display: flex;
@@ -1829,8 +1829,8 @@ onUnmounted(() => {
 @media (max-width: 639px) {
   /* 移动端：安全岛全屏重排 */
   .exit-btn {
-    top: 48px;
-    right: 12px;
+    top: var(--hf-s-5xl);
+    right: var(--hf-s-md);
     padding: var(--hf-s-xs) var(--hf-s-md);
     font-size: var(--hf-f-xs);
   }
@@ -1844,7 +1844,7 @@ onUnmounted(() => {
   }
 
   .stats-overview {
-    top: 48px;
+    top: var(--hf-s-5xl);
     gap: var(--hf-s-md);
   }
 
@@ -1888,7 +1888,7 @@ onUnmounted(() => {
   }
 
   .exit-bar-wrap {
-    bottom: 48px;
+    bottom: var(--hf-s-5xl);
   }
 
   .exit-hint {
@@ -1900,7 +1900,7 @@ onUnmounted(() => {
        上移到底栏竖向占位之上（--nav-safe-bottom≈86px + 安全区），与底栏错开。 */
     bottom: calc(var(--nav-safe-bottom, 86px) + env(safe-area-inset-bottom, 0px));
     left: auto;
-    right: 16px;
+    right: var(--hf-s-lg);
     margin-left: 0;
     font-size: var(--hf-f-md);
   }
@@ -1916,8 +1916,8 @@ onUnmounted(() => {
   }
 
   .kept-notes {
-    left: 12px;
-    bottom: 12px;
+    left: var(--hf-s-md);
+    bottom: var(--hf-s-md);
     width: calc(100vw - 24px);
     max-height: 30vh;
   }
@@ -1936,8 +1936,8 @@ onUnmounted(() => {
   }
 
   .note-management {
-    left: 12px;
-    bottom: 64px;
+    left: var(--hf-s-md);
+    bottom: var(--hf-s-6xl);
   }
 
   .visit-records {
@@ -1945,8 +1945,8 @@ onUnmounted(() => {
   }
 
   .desktop-overlay-card {
-    top: 48px;
-    left: 12px;
+    top: var(--hf-s-5xl);
+    left: var(--hf-s-md);
     right: 52px;
     width: auto;
     padding: var(--hf-s-sm) var(--hf-s-md);

@@ -342,7 +342,7 @@ const emit = defineEmits<{
 
 .door-peephole {
   position: absolute;
-  top: 12px;
+  top: var(--hf-s-md);
   left: 50%;
   transform: translateX(-50%);
   width: 8px;
@@ -354,7 +354,7 @@ const emit = defineEmits<{
 
 .door-handle {
   position: absolute;
-  right: 8px;
+  right: var(--hf-s-sm);
   top: 50%;
   transform: translateY(-50%);
   width: 4px;
@@ -446,8 +446,8 @@ const emit = defineEmits<{
 /* ---- 当前房间标记 ---- */
 .door-current-badge {
   position: absolute;
-  top: 8px;
-  right: 8px;
+  top: var(--hf-s-sm);
+  right: var(--hf-s-sm);
   font-size: var(--hf-f-micro);
   font-weight: var(--hf-fw-medium);
   color: var(--amber-50);
@@ -593,7 +593,7 @@ const emit = defineEmits<{
   }
 
   .door-peephole {
-    top: 8px;
+    top: var(--hf-s-sm);
     width: 6px;
     height: 6px;
   }
@@ -620,8 +620,8 @@ const emit = defineEmits<{
   .door-current-badge {
     font-size: var(--hf-f-micro);
     padding: var(--hf-s-xxs) var(--hf-s-xs);
-    top: 4px;
-    right: 4px;
+    top: var(--hf-s-xs);
+    right: var(--hf-s-xs);
   }
 
   .hallway-title {

@@ -327,8 +327,8 @@ function alwaysOnLabel(item: string): string {
 
 .pcm-switch-knob {
   position: absolute;
-  top: 2px;
-  left: 2px;
+  top: var(--hf-s-xxs);
+  left: var(--hf-s-xxs);
   width: 14px;
   height: 14px;
   border-radius: 50%;

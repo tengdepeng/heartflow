@@ -121,7 +121,7 @@ refresh()
   display: flex; align-items: center; justify-content: center;
   position: relative; flex-shrink: 0;
 }
-.shp-ring::before { content: ''; position: absolute; inset: 8px; border-radius: 50%; background: rgba(18, 14, 11, 0.92); }
+.shp-ring::before { content: ''; position: absolute; inset: var(--hf-s-sm); border-radius: 50%; background: rgba(18, 14, 11, 0.92); }
 .shp-ring-num { position: relative; font-size: var(--hf-f-xl); font-weight: var(--hf-fw-regular); color: #ecd6b5; letter-spacing: 0.5px; }
 .shp-ring-num i { font-style: normal; font-size: var(--hf-f-micro); opacity: 0.5; }
 

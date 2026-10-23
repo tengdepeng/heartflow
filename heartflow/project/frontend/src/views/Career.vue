@@ -1846,7 +1846,7 @@ const skillSummary = computed(() => {
   content: '';
   position: absolute;
   left: 5px;
-  top: 32px;
+  top: var(--hf-s-3xl);
   bottom: -2px;
   width: 1px;
   background: rgba(138, 154, 122, 0.1);

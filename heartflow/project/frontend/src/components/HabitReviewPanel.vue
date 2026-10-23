@@ -183,7 +183,7 @@ const avgStreak = computed(() => {
 .hr-heat-cell.today { outline: 1px solid rgba(var(--accent-rgb), 0.5); }
 .hr-heat-week {
   position: absolute;
-  left: 2px; top: 1px;
+  left: var(--hf-s-xxs); top: 1px;
   font-size: var(--hf-f-micro);
   color: var(--text-faint);
 }

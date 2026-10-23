@@ -888,8 +888,8 @@ onUnmounted(() => disable3D())
 }
 .view-mode-toggle {
   position: absolute;
-  top: 12px;
-  right: 12px;
+  top: var(--hf-s-md);
+  right: var(--hf-s-md);
   z-index: calc(var(--hf-z-local) - 7);
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-pill);
@@ -1053,7 +1053,7 @@ onUnmounted(() => disable3D())
 /* ---- 宪法箴言 ---- */
 .home-mantra {
   position: fixed;
-  bottom: 24px;
+  bottom: var(--hf-s-2xl);
   /* 用 inset + 自动外边距居中（不依赖 transform），移动端几何探测不会被 transform:none 误伤 */
   left: 0;
   right: 0;
@@ -1096,8 +1096,8 @@ onUnmounted(() => disable3D())
 @media (max-width: 639px) {
   .home-mantra {
     bottom: calc(var(--edge-bar-h, 56px) + 16px);
-    left: 16px;
-    right: 16px;
+    left: var(--hf-s-lg);
+    right: var(--hf-s-lg);
     max-width: calc(100vw - 32px);
   }
   .mantra-text {

@@ -164,7 +164,7 @@ refresh()
   display: flex; align-items: center; justify-content: center;
   position: relative; flex-shrink: 0;
 }
-.caparch-ring::before { content: ''; position: absolute; inset: 8px; border-radius: 50%; background: rgba(15, 13, 20, 0.92); }
+.caparch-ring::before { content: ''; position: absolute; inset: var(--hf-s-sm); border-radius: 50%; background: rgba(15, 13, 20, 0.92); }
 .caparch-ring-num { position: relative; font-size: var(--hf-f-xl); font-weight: var(--hf-fw-regular); color: #e0d9f5; letter-spacing: 0.5px; }
 .caparch-ring-num i { font-style: normal; font-size: var(--hf-f-micro); opacity: 0.5; }
 

@@ -222,7 +222,7 @@ function onReset() {
 .lps-badge {
   position: absolute;
   right: 14px;
-  top: 12px;
+  top: var(--hf-s-md);
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
   background: var(--hf-overlay-black-9);
@@ -237,7 +237,7 @@ function onReset() {
 .lps-hint {
   position: absolute;
   left: 14px;
-  bottom: 12px;
+  bottom: var(--hf-s-md);
   font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.7);
   opacity: 0;

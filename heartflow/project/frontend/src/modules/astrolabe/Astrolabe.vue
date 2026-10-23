@@ -500,16 +500,16 @@ watch(() => astrolabe.visibility.value.visible, (visible) => {
   letter-spacing: 2px;
 }
 
-.mark-n { top: 12px; left: 50%; transform: translateX(-50%); }
-.mark-s { bottom: 12px; left: 50%; transform: translateX(-50%); }
-.mark-e { right: 12px; top: 50%; transform: translateY(-50%); }
-.mark-w { left: 12px; top: 50%; transform: translateY(-50%); }
+.mark-n { top: var(--hf-s-md); left: 50%; transform: translateX(-50%); }
+.mark-s { bottom: var(--hf-s-md); left: 50%; transform: translateX(-50%); }
+.mark-e { right: var(--hf-s-md); top: 50%; transform: translateY(-50%); }
+.mark-w { left: var(--hf-s-md); top: 50%; transform: translateY(-50%); }
 
 /* ---- 搜索框 ---- */
 .search-launch-btn-wrap {
   position: absolute;
-  top: 20px;
-  left: 20px;
+  top: var(--hf-s-xl);
+  left: var(--hf-s-xl);
   z-index: var(--hf-z-local);
   display: flex;
   justify-content: flex-start;
@@ -791,8 +791,8 @@ watch(() => astrolabe.visibility.value.visible, (visible) => {
 /* ---- 关闭按钮 ---- */
 .astrolabe-close {
   position: absolute;
-  top: 20px;
-  right: 20px;
+  top: var(--hf-s-xl);
+  right: var(--hf-s-xl);
   z-index: var(--hf-z-local);
   width: 36px;
   height: 36px;

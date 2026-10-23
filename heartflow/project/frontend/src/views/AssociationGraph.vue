@@ -640,7 +640,7 @@ onMounted(() => { /* 图数据在 setup 已计算；如需实时刷新可在此�
 .ag-zoom-hint {
   position: absolute;
   bottom: 10px;
-  left: 12px;
+  left: var(--hf-s-md);
   font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.5);
   pointer-events: none;
@@ -667,8 +667,8 @@ onMounted(() => { /* 图数据在 setup 已计算；如需实时刷新可在此�
 }
 .ag-detail {
   position: absolute;
-  top: 12px;
-  right: 12px;
+  top: var(--hf-s-md);
+  right: var(--hf-s-md);
   width: 240px;
   max-height: calc(100% - 24px);
   overflow-y: auto;
@@ -681,7 +681,7 @@ onMounted(() => { /* 图数据在 setup 已计算；如需实时刷新可在此�
 .ag-detail-close {
   position: absolute;
   top: 6px;
-  right: 8px;
+  right: var(--hf-s-sm);
   border: none;
   background: transparent;
   color: rgba(var(--accent-rgb), 0.5);

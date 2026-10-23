@@ -541,7 +541,7 @@ async function restart(): Promise<void> {
   content: '';
   position: absolute;
   left: 0;
-  top: 8px;
+  top: var(--hf-s-sm);
   width: 5px;
   height: 5px;
   border-radius: 50%;

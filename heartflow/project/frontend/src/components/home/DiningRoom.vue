@@ -421,7 +421,7 @@ onMounted(() => {
 
 .table-grain {
   position: absolute;
-  inset: 4px;
+  inset: var(--hf-s-xs);
   border-radius: var(--hf-r-hair);
   background: repeating-linear-gradient(
     90deg,

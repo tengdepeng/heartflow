@@ -215,8 +215,8 @@ defineExpose({ open: () => setOpen(true, 'left'), close: () => close() })
   transition: opacity calc(var(--hf-motion-md) + 40ms) var(--hf-ease-base), transform calc(var(--hf-motion-md) + 40ms) var(--hf-ease-base);
 }
 .gdd-grip:active { cursor: grabbing; }
-.gdd-grip--left { left: 12px; }
-.gdd-grip--right { right: 12px; }
+.gdd-grip--left { left: var(--hf-s-md); }
+.gdd-grip--right { right: var(--hf-s-md); }
 /* 展开时对应侧把手：轻微上移 + 淡出，避免生硬消失 */
 .gdd-grip.is-hidden { opacity: 0; transform: translateY(-6px); pointer-events: none; }
 

@@ -357,7 +357,7 @@
 
 .craft-search-icon {
   position: absolute;
-  left: 12px;
+  left: var(--hf-s-md);
   font-size: var(--hf-f-sm);
   opacity: 0.3;
   pointer-events: none;

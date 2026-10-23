@@ -829,7 +829,7 @@ header {
 }
 .tree-tooltip {
   position: absolute;
-  bottom: 8px;
+  bottom: var(--hf-s-sm);
   left: 50%;
   transform: translateX(-50%);
   max-width: 85%;

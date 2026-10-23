@@ -781,7 +781,7 @@ section {
   content: '';
   position: absolute;
   left: 5px;
-  top: 24px;
+  top: var(--hf-s-2xl);
   bottom: -8px;
   width: 1px;
   background: linear-gradient(

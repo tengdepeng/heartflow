@@ -1274,7 +1274,7 @@
 
 .kt-node-3d-core {
   position: absolute;
-  inset: 8px;
+  inset: var(--hf-s-sm);
   border-radius: 50%;
   background: var(--node-color, var(--accent));
   box-shadow: 0 0 8px var(--node-color, #d4a574);
@@ -1288,7 +1288,7 @@
 
 .kt-node-3d-ring {
   position: absolute;
-  inset: 2px;
+  inset: var(--hf-s-xxs);
   border-radius: 50%;
   border: 1.5px solid var(--node-color, var(--accent));
   opacity: 0.3;
@@ -1328,7 +1328,7 @@
    ============================================================ */
 .kt-steward-btn {
   position: fixed;
-  right: 20px;
+  right: var(--hf-s-xl);
   bottom: 80px;
   z-index: var(--hf-z-panel);
   display: flex;
@@ -1369,7 +1369,7 @@
    ============================================================ */
 .kt-steward-panel {
   position: fixed;
-  right: 20px;
+  right: var(--hf-s-xl);
   bottom: 130px;
   z-index: calc(var(--hf-z-local) + 89);
   width: 320px;
@@ -1810,8 +1810,8 @@
 .kl-env-flap {
   position: absolute;
   top: 0;
-  left: 2px;
-  right: 2px;
+  left: var(--hf-s-xxs);
+  right: var(--hf-s-xxs);
   height: 16px;
   background: rgba(var(--accent-rgb), 0.12);
   border: 1px solid rgba(var(--accent-rgb), 0.15);
@@ -1821,7 +1821,7 @@
 
 .kl-env-stamp {
   position: absolute;
-  top: 8px;
+  top: var(--hf-s-sm);
   right: 6px;
   font-size: var(--hf-f-micro);
   opacity: 0.5;
@@ -1829,8 +1829,8 @@
 
 .kl-env-lines {
   position: absolute;
-  bottom: 12px;
-  left: 8px;
+  bottom: var(--hf-s-md);
+  left: var(--hf-s-sm);
   display: flex;
   flex-direction: column;
   gap: var(--hf-s-xxs);
@@ -1887,8 +1887,8 @@
 
 .kl-del-btn {
   position: absolute;
-  top: 8px;
-  right: 8px;
+  top: var(--hf-s-sm);
+  right: var(--hf-s-sm);
   width: 22px;
   height: 22px;
   border: none;
@@ -1964,13 +1964,13 @@
 }
 
 .kt-tape-reel--left {
-  left: 8px;
-  top: 16px;
+  left: var(--hf-s-sm);
+  top: var(--hf-s-lg);
 }
 
 .kt-tape-reel--right {
-  right: 8px;
-  top: 16px;
+  right: var(--hf-s-sm);
+  top: var(--hf-s-lg);
 }
 
 .kt-reel-hole {
@@ -1986,9 +1986,9 @@
 
 .kt-tape-band {
   position: absolute;
-  bottom: 12px;
-  left: 8px;
-  right: 8px;
+  bottom: var(--hf-s-md);
+  left: var(--hf-s-sm);
+  right: var(--hf-s-sm);
   height: 14px;
 }
 
@@ -2523,8 +2523,8 @@
 .kt-book-spine {
   position: absolute;
   left: 3px;
-  top: 4px;
-  bottom: 4px;
+  top: var(--hf-s-xs);
+  bottom: var(--hf-s-xs);
   width: 2px;
   background: var(--hf-overlay-white-6);
   border-radius: var(--hf-r-hair);

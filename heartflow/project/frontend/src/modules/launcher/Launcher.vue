@@ -488,7 +488,7 @@ function flash(kind: 'ok' | 'warn' | 'err', text: string): void {
 .ln-modal-foot { display: flex; justify-content: flex-end; gap: var(--hf-s-sm); margin-top: var(--hf-s-lg); }
 
 .ln-toast {
-  position: fixed; left: 50%; bottom: 64px; transform: translateX(-50%);
+  position: fixed; left: 50%; bottom: var(--hf-s-6xl); transform: translateX(-50%);
   padding: var(--hf-s-sm) var(--hf-s-lg); border-radius: var(--hf-r-md); font-size: var(--hf-f-sm); z-index: calc(var(--hf-z-panel) + 110);
   background: #211b15; border: 1px solid rgba(var(--accent-rgb), 0.3);
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);

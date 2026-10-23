@@ -302,7 +302,7 @@ const heatmapMonthLabel = computed(() => {
 .ls-milestone-check {
   position: absolute;
   top: 3px;
-  right: 4px;
+  right: var(--hf-s-xs);
   font-size: var(--hf-f-micro);
   color: rgba(100, 200, 140, 0.8);
 }

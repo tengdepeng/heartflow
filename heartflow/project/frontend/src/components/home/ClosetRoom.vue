@@ -397,7 +397,7 @@ function addMemory() {
 
 .door-handle {
   position: absolute;
-  right: 16px;
+  right: var(--hf-s-lg);
   top: 50%;
   transform: translateY(-50%);
   width: 3px;
@@ -408,7 +408,7 @@ function addMemory() {
 
 .wardrobe-door:last-child .door-handle {
   right: auto;
-  left: 16px;
+  left: var(--hf-s-lg);
 }
 
 .shelf-line {
@@ -464,7 +464,7 @@ function addMemory() {
 /* ---- 记忆藏量 ---- */
 .closet-summary {
   position: absolute;
-  top: 64px;
+  top: var(--hf-s-6xl);
   left: 50%;
   transform: translateX(-50%);
   z-index: calc(var(--hf-z-local) - 8);
@@ -729,7 +729,7 @@ function addMemory() {
 
 .room-footer {
   position: absolute;
-  bottom: 24px;
+  bottom: var(--hf-s-2xl);
   left: 50%;
   transform: translateX(-50%);
   z-index: calc(var(--hf-z-local) - 5);
@@ -934,7 +934,7 @@ function addMemory() {
   }
 
   .room-title {
-    top: 12px;
+    top: var(--hf-s-md);
   }
 
   .title-text {

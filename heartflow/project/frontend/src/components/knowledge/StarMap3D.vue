@@ -451,7 +451,7 @@ function handleNodeClick(nodeId: string): void {
 
 .sm3d-node-core {
   position: absolute;
-  inset: 8px;
+  inset: var(--hf-s-sm);
   border-radius: 50%;
   background: var(--node-color, var(--accent));
   box-shadow: 0 0 8px var(--node-color, #d4a574);
@@ -465,7 +465,7 @@ function handleNodeClick(nodeId: string): void {
 
 .sm3d-node-ring {
   position: absolute;
-  inset: 2px;
+  inset: var(--hf-s-xxs);
   border-radius: 50%;
   border: 1.5px solid var(--node-color, var(--accent));
   opacity: 0.3;

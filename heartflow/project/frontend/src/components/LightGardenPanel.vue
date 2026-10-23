@@ -280,8 +280,8 @@ const leaves = computed(() => {
 
 .progress-ring-wrap {
   position: absolute;
-  top: 4px;
-  right: 4px;
+  top: var(--hf-s-xs);
+  right: var(--hf-s-xs);
   width: 48px;
   height: 48px;
 }

@@ -439,7 +439,7 @@ onBeforeUnmount(() => {
 
 .globe3d-tooltip {
   position: absolute;
-  top: 12px;
+  top: var(--hf-s-md);
   left: 50%;
   transform: translateX(-50%);
   z-index: calc(var(--hf-z-raised) + 1);

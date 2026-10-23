@@ -336,7 +336,7 @@ const idleLabel = computed(() => `${idleSeconds.value}s`)
 
 .sbs-overlay-icon { font-size: 96px; animation: sbs-float 5s var(--hf-ease-in-out) infinite; }
 .sbs-overlay-hint { font-size: var(--hf-f-base); color: rgba(232, 221, 208, 0.7); letter-spacing: 0.08em; }
-.sbs-overlay-tip { position: absolute; bottom: 40px; font-size: var(--hf-f-xs); color: rgba(232, 221, 208, 0.35); }
+.sbs-overlay-tip { position: absolute; bottom: var(--hf-s-4xl); font-size: var(--hf-f-xs); color: rgba(232, 221, 208, 0.35); }
 
 .sbs-overlay-scene.is-snow::before {
   content: '';

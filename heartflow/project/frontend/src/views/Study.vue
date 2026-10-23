@@ -913,7 +913,7 @@ function toggleArchive(note: Note) {
 .book-archive {
   position: absolute;
   top: 6px;
-  right: 32px;
+  right: var(--hf-s-3xl);
   width: 22px;
   height: 22px;
   border-radius: 50%;
@@ -1154,8 +1154,8 @@ function toggleArchive(note: Note) {
 .recall-spine {
   position: absolute;
   left: 0;
-  top: 16px;
-  bottom: 16px;
+  top: var(--hf-s-lg);
+  bottom: var(--hf-s-lg);
   width: 4px;
   border-radius: var(--hf-r-xs);
   background: var(--spine-color, #8b7355);
@@ -1164,7 +1164,7 @@ function toggleArchive(note: Note) {
 .recall-close {
   position: absolute;
   top: 10px;
-  right: 12px;
+  right: var(--hf-s-md);
   width: 24px;
   height: 24px;
   border: none;
@@ -1364,8 +1364,8 @@ function toggleArchive(note: Note) {
 .serendipity-spine {
   position: absolute;
   left: 0;
-  top: 8px;
-  bottom: 8px;
+  top: var(--hf-s-sm);
+  bottom: var(--hf-s-sm);
   width: 3px;
   border-radius: var(--hf-r-hair);
   background: var(--spine-color, #8b7355);

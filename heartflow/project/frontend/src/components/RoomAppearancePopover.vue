@@ -527,8 +527,8 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
 }
 .rap-switch__knob {
   position: absolute;
-  top: 2px;
-  left: 2px;
+  top: var(--hf-s-xxs);
+  left: var(--hf-s-xxs);
   width: 16px;
   height: 16px;
   border-radius: 50%;

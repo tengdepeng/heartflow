@@ -1277,7 +1277,7 @@ function tierLabel(t: PluginTier): string {
 
 .pm-sandbox-dot {
   position: absolute;
-  top: 8px;
+  top: var(--hf-s-sm);
   right: 10px;
   width: 7px;
   height: 7px;

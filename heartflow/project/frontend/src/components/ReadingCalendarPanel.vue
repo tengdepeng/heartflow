@@ -196,8 +196,8 @@ function cellTitle(cell: MonthCell): string {
 
 .rcp-cell-num {
   position: absolute;
-  top: 2px;
-  left: 4px;
+  top: var(--hf-s-xxs);
+  left: var(--hf-s-xs);
   font-size: var(--hf-f-micro);
   color: rgba(var(--bg-deep-rgb), 0.7);
   line-height: 1;

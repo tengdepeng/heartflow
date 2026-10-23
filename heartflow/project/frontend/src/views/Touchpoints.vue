@@ -855,8 +855,8 @@ onMounted(() => {
 
 .toggle-thumb {
   position: absolute;
-  top: 2px;
-  left: 2px;
+  top: var(--hf-s-xxs);
+  left: var(--hf-s-xxs);
   width: 18px;
   height: 18px;
   border-radius: 50%;
@@ -1081,7 +1081,7 @@ onMounted(() => {
 
 .phone-home-indicator {
   position: absolute;
-  bottom: 8px;
+  bottom: var(--hf-s-sm);
   left: 50%;
   transform: translateX(-50%);
   width: 100px;
@@ -1152,8 +1152,8 @@ onMounted(() => {
   border-radius: 50%;
   background: var(--accent);
   position: absolute;
-  top: 16px;
-  right: 16px;
+  top: var(--hf-s-lg);
+  right: var(--hf-s-lg);
   box-shadow: 0 0 12px var(--accent);
   animation: dot-pulse 2s var(--hf-ease-in-out) infinite;
 }

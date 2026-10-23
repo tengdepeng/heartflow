@@ -41,8 +41,8 @@
 /* 顶部右侧浮层（如画布控制簇）：桌面贴右上角；平板/移动端避让顶栏 */
 .hf-float-top-right {
   position: fixed;
-  top: 12px;
-  right: 12px;
+  top: var(--hf-s-md);
+  right: var(--hf-s-md);
   z-index: calc(var(--hf-z-panel) - 10);
 }
 @media (max-width: 1023px) {
@@ -55,12 +55,12 @@
 .hf-float-top-left {
   position: fixed;
   left: calc(var(--sidebar-w, 220px) + 24px);
-  top: 12px;
+  top: var(--hf-s-md);
   z-index: calc(var(--hf-z-panel) - 10);
 }
 @media (max-width: 1023px) {
   .hf-float-top-left {
-    left: 16px;
+    left: var(--hf-s-lg);
     top: calc(var(--edge-bar-h, 48px) + 8px);
   }
 }
@@ -70,7 +70,7 @@
   position: fixed;
   left: 50%;
   transform: translateX(-50%);
-  bottom: 24px;
+  bottom: var(--hf-s-2xl);
   z-index: calc(var(--hf-z-panel) - 10);
 }
 @media (max-width: 639px) {
@@ -83,12 +83,12 @@
 .hf-float-bottom-left {
   position: fixed;
   left: calc(var(--sidebar-w, 220px) + 24px);
-  bottom: 24px;
+  bottom: var(--hf-s-2xl);
   z-index: calc(var(--hf-z-panel) - 10);
 }
 @media (max-width: 639px) {
   .hf-float-bottom-left {
-    left: 16px;
+    left: var(--hf-s-lg);
     bottom: calc(var(--edge-bar-h, 56px) + 16px);
   }
 }
@@ -108,7 +108,7 @@
 @media (max-width: 374px) {
   .hf-float-top-right {
     top: calc(var(--edge-bar-h, 48px) + 6px);
-    right: 8px;
+    right: var(--hf-s-sm);
   }
   .hf-float-top-left {
     left: 10px;

@@ -1138,8 +1138,8 @@ function handleSelectMetaphor(type: MetaphorType) {
 
 .pack-card-active-badge {
   position: absolute;
-  top: 8px;
-  right: 8px;
+  top: var(--hf-s-sm);
+  right: var(--hf-s-sm);
   width: 22px;
   height: 22px;
   border-radius: 50%;
@@ -1444,8 +1444,8 @@ function handleSelectMetaphor(type: MetaphorType) {
 
 .metaphor-active-badge {
   position: absolute;
-  top: 8px;
-  right: 8px;
+  top: var(--hf-s-sm);
+  right: var(--hf-s-sm);
   width: 22px;
   height: 22px;
   border-radius: 50%;

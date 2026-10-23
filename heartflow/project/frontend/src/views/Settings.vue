@@ -1808,7 +1808,7 @@ const astrolabeSearchStyles = ASTROLABE_SEARCH_STYLES
 .settings-nav {
   flex: 0 0 220px;
   position: sticky;
-  top: 24px;
+  top: var(--hf-s-2xl);
   align-self: flex-start;
   padding: var(--hf-s-md) var(--hf-s-md);
   border: 1px solid rgba(138, 138, 138, 0.12);
@@ -2167,8 +2167,8 @@ const astrolabeSearchStyles = ASTROLABE_SEARCH_STYLES
 }
 .switch-knob {
   position: absolute;
-  top: 2px;
-  left: 2px;
+  top: var(--hf-s-xxs);
+  left: var(--hf-s-xxs);
   width: 18px;
   height: 18px;
   border-radius: 50%;

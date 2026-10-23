@@ -2862,7 +2862,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
     padding: var(--hf-s-xxs) var(--hf-s-xs);
   }
 
-  .anchor-action--done { padding-inline: 8px; }
+  .anchor-action--done { padding-inline: var(--hf-s-sm); }
   .anchor-action--secondary { max-width: 56px; }
 
   .pool-surface { gap: var(--hf-s-xs); }
