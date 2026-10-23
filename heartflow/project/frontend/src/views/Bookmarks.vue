@@ -724,13 +724,13 @@ function fmt(iso: string) {
   min-height: var(--hf-ctrl-mini);
 }
 .del-btn-text {
-  border-color: rgba(239, 68, 68, 0.15);
+  border-color: rgba(var(--error-rgb), 0.15);
   background: transparent;
-  color: rgba(239, 68, 68, 0.6);
+  color: rgba(var(--error-rgb), 0.6);
 }
 .del-btn-text:hover {
-  border-color: rgba(239, 68, 68, 0.3);
-  background: rgba(239, 68, 68, 0.08);
+  border-color: rgba(var(--error-rgb), 0.3);
+  background: rgba(var(--error-rgb), 0.08);
   color: var(--error);
 }
 

@@ -349,6 +349,6 @@ const hasSeeds = computed(() => seeds.value.length > 0)
   background: rgba(var(--accent-rgb), 0.12);
   color: var(--accent);
 }
-.act.reject { border-color: rgba(239, 68, 68, 0.3); color: var(--error); }
-.act.remove { border-color: rgba(239, 68, 68, 0.2); color: var(--error); }
+.act.reject { border-color: rgba(var(--error-rgb), 0.3); color: var(--error); }
+.act.remove { border-color: rgba(var(--error-rgb), 0.2); color: var(--error); }
 </style>

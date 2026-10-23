@@ -631,7 +631,7 @@ function remove(id: string) {
 }
 .tg-del:hover {
   color: var(--danger);
-  background: rgba(255, 107, 107, 0.1);
+  background: rgba(var(--danger-rgb), 0.1);
 }
 .record-body {
   position: relative;

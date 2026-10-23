@@ -199,7 +199,7 @@ function cellTitle(cell: MonthCell): string {
   top: 2px;
   left: 4px;
   font-size: var(--hf-f-micro);
-  color: rgba(20, 16, 11, 0.7);
+  color: rgba(var(--bg-deep-rgb), 0.7);
   line-height: 1;
 }
 

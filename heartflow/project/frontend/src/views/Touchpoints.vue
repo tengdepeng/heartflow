@@ -1134,7 +1134,7 @@ onMounted(() => {
   justify-content: center;
   position: relative;
   overflow: hidden;
-  background: rgba(10, 8, 6, 0.5);
+  background: rgba(var(--bg-deepest-rgb), 0.5);
 }
 
 .preview-hint {

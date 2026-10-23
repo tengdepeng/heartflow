@@ -960,7 +960,7 @@ function toggleArchive(note: Note) {
 }
 
 .confirm-card {
-  background: rgba(26, 22, 18, 0.95);
+  background: rgba(var(--bg-panel-rgb), 0.95);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
   border-radius: var(--hf-r-md);
   padding: var(--hf-s-2xl);

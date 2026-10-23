@@ -349,7 +349,7 @@ const note = computed(() => {
   padding: var(--hf-s-lg);
   border-radius: var(--hf-r-lg);
   border: 1px solid var(--border, rgba(var(--accent-rgb), 0.18));
-  background: rgba(26, 22, 18, 0.45);
+  background: rgba(var(--bg-panel-rgb), 0.45);
 }
 
 .vcp-head {

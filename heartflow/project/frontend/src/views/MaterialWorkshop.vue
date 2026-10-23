@@ -803,7 +803,7 @@ function handleSelectMetaphor(type: MetaphorType) {
   --mw-accent-rgb: var(--accent-rgb);
   --mw-bg: #0a0908;
   --mw-surface: var(--card-bg);
-  --mw-surface-hover: rgba(55, 48, 40, 0.5);
+  --mw-surface-hover: rgba(var(--bg-card-hover-rgb), 0.5);
   --mw-border: rgba(var(--accent-rgb), 0.08);
   --mw-border-hover: rgba(var(--accent-rgb), 0.2);
 }
@@ -1143,8 +1143,8 @@ function handleSelectMetaphor(type: MetaphorType) {
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  background: rgba(106, 186, 122, 0.15);
-  border: 1px solid rgba(106, 186, 122, 0.3);
+  background: rgba(var(--success-light-rgb), 0.15);
+  border: 1px solid rgba(var(--success-light-rgb), 0.3);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1329,7 +1329,7 @@ function handleSelectMetaphor(type: MetaphorType) {
 }
 
 .mw-btn:hover:not(:disabled) {
-  background: var(--mw-surface-hover, rgba(55, 48, 40, 0.5));
+  background: var(--mw-surface-hover, rgba(var(--bg-card-hover-rgb), 0.5));
   border-color: var(--mw-border-hover, rgba(184, 160, 128, 0.2));
   color: var(--text-primary, #e8e0d8);
 }
@@ -1449,8 +1449,8 @@ function handleSelectMetaphor(type: MetaphorType) {
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  background: rgba(106, 186, 122, 0.15);
-  border: 1px solid rgba(106, 186, 122, 0.3);
+  background: rgba(var(--success-light-rgb), 0.15);
+  border: 1px solid rgba(var(--success-light-rgb), 0.3);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1674,8 +1674,8 @@ function handleSelectMetaphor(type: MetaphorType) {
 
 .mw-message--success {
   color: var(--success-light);
-  background: rgba(106, 186, 122, 0.08);
-  border: 1px solid rgba(106, 186, 122, 0.12);
+  background: rgba(var(--success-light-rgb), 0.08);
+  border: 1px solid rgba(var(--success-light-rgb), 0.12);
 }
 
 .mw-message--error {

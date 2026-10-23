@@ -426,7 +426,7 @@ async function restart(): Promise<void> {
   gap: var(--hf-s-xs);
   padding: var(--hf-s-lg) var(--hf-s-md);
   border-radius: var(--hf-r-lg);
-  background: linear-gradient(160deg, rgba(var(--bg-card-rgb), 0.5), rgba(26, 22, 18, 0.7));
+  background: linear-gradient(160deg, rgba(var(--bg-card-rgb), 0.5), rgba(var(--bg-panel-rgb), 0.7));
   border: 1px solid var(--border-color);
   text-align: center;
 }

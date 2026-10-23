@@ -9,7 +9,7 @@
   --craft-accent-rgb: 184, 160, 128;
   --craft-bg: #0a0908;
   --craft-surface: var(--card-bg);
-  --craft-surface-hover: rgba(55, 48, 40, 0.5);
+  --craft-surface-hover: rgba(var(--bg-card-hover-rgb), 0.5);
   --craft-border: rgba(var(--accent-rgb), 0.08);
   --craft-border-hover: rgba(184, 160, 128, 0.2);
 }
@@ -399,7 +399,7 @@
 }
 
 .craft-btn:hover:not(:disabled) {
-  background: var(--craft-surface-hover, rgba(55, 48, 40, 0.5));
+  background: var(--craft-surface-hover, rgba(var(--bg-card-hover-rgb), 0.5));
   border-color: var(--craft-border-hover, rgba(184, 160, 128, 0.2));
   color: var(--text-primary, #e8e0d8);
 }
@@ -539,7 +539,7 @@
 }
 
 .work-status.completed {
-  background: rgba(106, 186, 122, 0.12);
+  background: rgba(var(--success-light-rgb), 0.12);
   color: var(--success-light);
 }
 
@@ -1119,7 +1119,7 @@
 
 .deco-input:focus {
   border-color: var(--craft-accent, #b8a080);
-  background: var(--craft-surface-hover, rgba(55, 48, 40, 0.5));
+  background: var(--craft-surface-hover, rgba(var(--bg-card-hover-rgb), 0.5));
 }
 
 .deco-input--inline {
@@ -1144,7 +1144,7 @@
 }
 
 .deco-btn:hover:not(:disabled) {
-  background: var(--craft-surface-hover, rgba(55, 48, 40, 0.5));
+  background: var(--craft-surface-hover, rgba(var(--bg-card-hover-rgb), 0.5));
   border-color: var(--craft-border-hover, rgba(184, 160, 128, 0.2));
   color: var(--text-primary, #e8e0d8);
 }
@@ -1173,13 +1173,13 @@
 
 .deco-btn--apply {
   color: var(--success-light);
-  border-color: rgba(106, 186, 122, 0.15);
-  background: rgba(106, 186, 122, 0.06);
+  border-color: rgba(var(--success-light-rgb), 0.15);
+  background: rgba(var(--success-light-rgb), 0.06);
 }
 
 .deco-btn--apply:hover {
-  background: rgba(106, 186, 122, 0.15) !important;
-  border-color: rgba(106, 186, 122, 0.3) !important;
+  background: rgba(var(--success-light-rgb), 0.15) !important;
+  border-color: rgba(var(--success-light-rgb), 0.3) !important;
 }
 
 .deco-btn--rename {
@@ -1227,7 +1227,7 @@
 }
 
 .deco-preset-card:hover {
-  background: var(--craft-surface-hover, rgba(55, 48, 40, 0.5));
+  background: var(--craft-surface-hover, rgba(var(--bg-card-hover-rgb), 0.5));
   border-color: var(--craft-border-hover, rgba(184, 160, 128, 0.2));
 }
 
@@ -1321,8 +1321,8 @@
 
 .deco-message--success {
   color: var(--success-light);
-  background: rgba(106, 186, 122, 0.08);
-  border: 1px solid rgba(106, 186, 122, 0.12);
+  background: rgba(var(--success-light-rgb), 0.08);
+  border: 1px solid rgba(var(--success-light-rgb), 0.12);
 }
 
 .deco-message--error {
@@ -1629,7 +1629,7 @@
 }
 
 .wip-status.completed {
-  background: rgba(106, 186, 122, 0.12);
+  background: rgba(var(--success-light-rgb), 0.12);
   color: var(--success-light);
 }
 
@@ -1771,8 +1771,8 @@
 }
 
 .et-marker-dot--completed {
-  border-color: rgba(106, 186, 122, 0.5);
-  background: rgba(106, 186, 122, 0.3);
+  border-color: rgba(var(--success-light-rgb), 0.5);
+  background: rgba(var(--success-light-rgb), 0.3);
   box-shadow: 0 0 12px rgba(106, 186, 122, 0.35);
 }
 

@@ -328,7 +328,7 @@ async function handleSave() {
   background: linear-gradient(
     160deg,
     rgba(var(--bg-card-rgb), 0.5) 0%,
-    rgba(26, 22, 18, 0.7) 100%
+    rgba(var(--bg-panel-rgb), 0.7) 100%
   );
   border: 1px solid rgba(var(--accent-rgb), 0.12);
   overflow: hidden;
@@ -419,7 +419,7 @@ async function handleSave() {
 }
 
 .article-card:hover {
-  background: rgba(55, 48, 40, 0.4);
+  background: rgba(var(--bg-card-hover-rgb), 0.4);
   border-color: rgba(var(--accent-rgb), 0.15);
 }
 

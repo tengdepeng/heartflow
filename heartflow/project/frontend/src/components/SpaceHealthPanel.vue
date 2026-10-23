@@ -461,7 +461,7 @@ function handleResolveAlert(id: string): void {
 }
 .shp-issue-sev.sev-high {
   color: var(--accent2);
-  background: rgba(245, 158, 108, 0.12);
+  background: rgba(var(--accent2-rgb), 0.12);
 }
 .shp-issue-sev.sev-critical {
   color: #c46a5a;
@@ -506,7 +506,7 @@ function handleResolveAlert(id: string): void {
 }
 .shp-alert-level.lvl-error {
   color: var(--accent2);
-  background: rgba(245, 158, 108, 0.12);
+  background: rgba(var(--accent2-rgb), 0.12);
 }
 .shp-alert-level.lvl-critical {
   color: #c46a5a;

@@ -974,7 +974,7 @@ function onStickyPin(id: string) {
 .ah-dialog-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(10,8,6,0.7);
+  background: rgba(var(--bg-deepest-rgb), 0.7);
   backdrop-filter: blur(6px);
   display: flex;
   align-items: center;

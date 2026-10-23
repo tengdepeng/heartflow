@@ -287,7 +287,7 @@ function onAckAll(): void {
   background: linear-gradient(
     160deg,
     rgba(var(--bg-card-rgb), 0.5) 0%,
-    rgba(26, 22, 18, 0.7) 100%
+    rgba(var(--bg-panel-rgb), 0.7) 100%
   );
   border: 1px solid var(--border-color);
   position: relative;
@@ -438,13 +438,13 @@ function onAckAll(): void {
 .status-card--decl { border-left-color: rgba(154, 154, 166, 0.4); }
 
 .status-card:hover {
-  background: rgba(55, 48, 40, 0.4);
+  background: rgba(var(--bg-card-hover-rgb), 0.4);
   border-color: rgba(var(--accent-rgb), 0.15);
   transform: translateY(-2px);
 }
 
 .status-card.is-expanded {
-  background: rgba(55, 48, 40, 0.45);
+  background: rgba(var(--bg-card-hover-rgb), 0.45);
   border-color: rgba(var(--accent-rgb), 0.2);
 }
 

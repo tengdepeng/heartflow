@@ -606,7 +606,7 @@ function featureChips(res: ClassicalVerbResolution): Chip[] {
 }
 
 .mc-example:hover {
-  background: var(--bg-card-hover, rgba(55, 48, 40, 0.7));
+  background: var(--bg-card-hover, rgba(var(--bg-card-hover-rgb), 0.7));
   color: var(--text-primary, #e8e0d8);
 }
 

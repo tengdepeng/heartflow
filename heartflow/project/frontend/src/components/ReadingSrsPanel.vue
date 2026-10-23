@@ -192,7 +192,7 @@ function barHeight(count: number): string {
   border-radius: var(--hf-r-pill);
 }
 .srs-badge-forget {
-  background: rgba(239, 68, 68, 0.18);
+  background: rgba(var(--error-rgb), 0.18);
   color: #ff9a9a;
 }
 .srs-item-meta {
@@ -213,7 +213,7 @@ function barHeight(count: number): string {
 }
 .srs-grade-btn.g-know { background: rgba(90, 184, 160, 0.28); }
 .srs-grade-btn.g-fuzzy { background: rgba(245, 158, 11, 0.28); }
-.srs-grade-btn.g-forget { background: rgba(239, 68, 68, 0.28); }
+.srs-grade-btn.g-forget { background: rgba(var(--error-rgb), 0.28); }
 .srs-grade-btn:hover { filter: brightness(1.2); }
 .srs-empty {
   font-size: var(--hf-f-sm);

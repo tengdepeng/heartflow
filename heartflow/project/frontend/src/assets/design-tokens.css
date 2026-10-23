@@ -10,6 +10,10 @@
   --bg-secondary: rgba(var(--accent-rgb), 0.04);
   --bg-card: rgba(var(--bg-card-rgb), 0.6);
   --bg-card-hover: rgba(55, 48, 40, 0.7);
+  /* bg-card-hover 的基色通道（第十七波伴生，供 rgba(var(--bg-card-hover-rgb), a) 消费）。
+     ⚠️ 静态值、不翻转：--bg-card-hover 本体被 style.ts deriveVars 按风格包内联改写，
+     但硬编码 rgba(55,48,40,a) 本就是静态基色 ⇒ 伴生令牌保持 :root 定义即值守恒。 */
+  --bg-card-hover-rgb: 55, 48, 40;
   --bg-surface: rgba(255, 255, 255, 0.03);
   --bg-elevated: rgba(35, 30, 24, 0.8);
   /* 输入框底（内凹于卡片之上，与 AnchorJournalPanel 等输入框惯例同值） */
@@ -46,12 +50,16 @@
   /* 次强调色（暖橙）：chip-action 等二级动作点。与 --accent 同属装饰性强调，
      不随浅底翻转（与 --accent 的处理一致）。 */
   --accent2: #f59e6c;
+  --accent2-rgb: 245, 158, 108;    /* 第十七波伴生 */
 
   /* 语义化状态色 */
   --success: #34d399;
   --success-light: #6aba7a;
+  --success-light-rgb: 106, 186, 122;   /* 第十七波伴生 */
   --danger: #ff6b6b;
+  --danger-rgb: 255, 107, 107;          /* 第十七波伴生 */
   --error: #ef4444;
+  --error-rgb: 239, 68, 68;             /* 第十七波伴生 */
   --warning: #f0c040;
 
   /* ---- 半透明叠加阶（--hf-overlay-*）· 第十一波建造 ----
@@ -94,9 +102,12 @@
 
   /* 背景深度变体 */
   --bg-deep: #14100b;
+  --bg-deep-rgb: 20, 16, 11;       /* 第十七波伴生 */
   --bg-deepest: #0a0806;
+  --bg-deepest-rgb: 10, 8, 6;      /* 第十七波伴生 */
   --bg-surface-alt: #0f0c09;
   --bg-panel: #1a1612;
+  --bg-panel-rgb: 26, 22, 18;      /* 第十七波伴生 */
   --bg-card-rgb: 42, 36, 30;
 
   /* 边框色 */
@@ -323,15 +334,19 @@
 
   /* 琥珀色阶 — 暖光 3500K 系列 */
   --amber-50: #fde8c8;
+  --amber-50-rgb: 253, 232, 200;   /* 第十七波伴生 */
   --amber-100: #f5d5a0;
   --amber-200: #e8c078;
   --amber-300: #dbaa58;
+  --amber-300-rgb: 219, 170, 88;   /* 第十七波伴生 */
   --amber-400: #cf9640;
   --amber-500: #c28130;
+  --amber-500-rgb: 194, 129, 48;   /* 第十七波伴生 */
   --amber-600: #a66a24;
   --amber-700: #8a541c;
   --amber-800: #6e4016;
   --amber-900: #523010;
+  --amber-900-rgb: 82, 48, 16;     /* 第十七波伴生 */
 
   /* 过渡（legacy 别名，勿在新代码使用）——
      历史上三处定义互相覆盖（此处 0.25s soft 档 / style.ts 内联 0.2s base 档 /

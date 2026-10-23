@@ -1299,7 +1299,7 @@ onMounted(() => {
 }
 
 .ce-cc-delete:hover {
-  background: rgba(239,68,68,0.15);
+  background: rgba(var(--error-rgb), 0.15);
   color: var(--error);
 }
 

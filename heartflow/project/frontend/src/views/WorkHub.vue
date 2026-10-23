@@ -874,7 +874,7 @@ section h3 {
 .net-card:hover,
 .skill-row:hover,
 .break-card:hover {
-  background: rgba(55, 48, 40, 0.65);
+  background: rgba(var(--bg-card-hover-rgb), 0.65);
   border-color: rgba(var(--accent-rgb), 0.14);
 }
 

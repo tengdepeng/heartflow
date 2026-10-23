@@ -298,7 +298,7 @@ const TREND_LABELS: Record<string, string> = {
   padding: var(--hf-s-xxs) 0;
 }
 .mn-rec.high .mn-rec-pri {
-  background: rgba(239, 68, 68, 0.15);
+  background: rgba(var(--error-rgb), 0.15);
   color: var(--error);
 }
 .mn-rec.medium .mn-rec-pri {
@@ -328,7 +328,7 @@ const TREND_LABELS: Record<string, string> = {
   color: var(--success);
 }
 .mn-trend-badge.declining {
-  background: rgba(239, 68, 68, 0.15);
+  background: rgba(var(--error-rgb), 0.15);
   color: var(--error);
 }
 .mn-trend-badge.stable {

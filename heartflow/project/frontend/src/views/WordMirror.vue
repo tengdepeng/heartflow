@@ -1373,7 +1373,7 @@ section h3 {
 }
 .wm-del-btn:hover {
   color: var(--danger);
-  background: rgba(255, 107, 107, 0.15);
+  background: rgba(var(--danger-rgb), 0.15);
 }
 .wm-fav-btn {
   background: none;
@@ -1709,7 +1709,7 @@ section h3 {
   font-size: var(--hf-f-xs);
 }
 .wm-suggestion.sev-high {
-  background: rgba(255, 107, 107, 0.1);
+  background: rgba(var(--danger-rgb), 0.1);
   border-left: 2px solid var(--danger);
 }
 .wm-suggestion.sev-medium {
@@ -1780,7 +1780,7 @@ section h3 {
   color: var(--success);
 }
 .tag-weakness {
-  background: rgba(239, 68, 68, 0.1);
+  background: rgba(var(--error-rgb), 0.1);
   color: var(--error);
 }
 </style>

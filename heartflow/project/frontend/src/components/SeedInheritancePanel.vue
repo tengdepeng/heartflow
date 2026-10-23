@@ -446,7 +446,7 @@ function toggleLog(id: string) {
   font-size: var(--hf-f-micro);
   padding: var(--hf-s-xxs) var(--hf-s-xs);
   border-radius: var(--hf-r-xs);
-  background: rgba(239, 68, 68, 0.15);
+  background: rgba(var(--error-rgb), 0.15);
   color: var(--error);
 }
 .log-detail {
@@ -465,12 +465,12 @@ function toggleLog(id: string) {
   right: 10px;
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-xs);
-  border: 1px solid rgba(239, 68, 68, 0.3);
+  border: 1px solid rgba(var(--error-rgb), 0.3);
   background: transparent;
   color: var(--error);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
 }
-.log-revoke-btn:hover { background: rgba(239, 68, 68, 0.1); }
+.log-revoke-btn:hover { background: rgba(var(--error-rgb), 0.1); }
 </style>

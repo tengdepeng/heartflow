@@ -833,7 +833,7 @@ header {
   left: 50%;
   transform: translateX(-50%);
   max-width: 85%;
-  background: rgba(20, 16, 11, 0.95);
+  background: rgba(var(--bg-deep-rgb), 0.95);
   border: 1px solid rgba(var(--accent-rgb), 0.15);
   border-radius: var(--hf-r-sm);
   padding: var(--hf-s-sm) var(--hf-s-md);

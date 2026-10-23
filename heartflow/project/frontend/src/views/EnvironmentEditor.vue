@@ -148,7 +148,7 @@ function resetEnvironment() {
 .ee-color-value { font-size: var(--hf-f-xs); color: var(--text-dim); font-family: monospace; }
 .ee-density-row { display: flex; gap: var(--hf-s-sm); }
 .ee-density-btn { flex: 1; display: flex; flex-direction: column; align-items: center; gap: var(--hf-s-xs); padding: var(--hf-s-md) var(--hf-s-sm); border-radius: var(--hf-r-sm); border: 1px solid rgba(var(--accent-rgb), 0.08); background: var(--card-bg); cursor: pointer; font-family: inherit; transition: all var(--hf-motion-md); }
-.ee-density-btn:hover { background: rgba(55,48,40,0.6); }
+.ee-density-btn:hover { background: rgba(var(--bg-card-hover-rgb), 0.6); }
 .ee-density-btn.active { background: rgba(var(--accent-rgb), 0.1); border-color: rgba(var(--accent-rgb), 0.25); }
 .ee-density-icon { font-size: var(--hf-icon-md); }
 .ee-density-label { font-size: var(--hf-f-xs); color: var(--text-medium); }

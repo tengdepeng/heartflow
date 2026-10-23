@@ -82,7 +82,7 @@ function doReload() {
 }
 
 .personal-safety-config-panel:hover {
-  background: var(--bg-card-hover, rgba(55, 48, 40, 0.7));
+  background: var(--bg-card-hover, rgba(var(--bg-card-hover-rgb), 0.7));
   border-color: rgba(var(--accent-rgb), 0.18);
 }
 

@@ -515,9 +515,9 @@ onUnmounted(() => {
   inset: 0;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 70% 50% at 50% 10%, rgba(253, 232, 200, 0.12) 0%, transparent 70%),
-    radial-gradient(ellipse 40% 30% at 30% 60%, rgba(253, 232, 200, 0.06) 0%, transparent 60%),
-    radial-gradient(ellipse 40% 30% at 70% 60%, rgba(253, 232, 200, 0.06) 0%, transparent 60%);
+    radial-gradient(ellipse 70% 50% at 50% 10%, rgba(var(--amber-50-rgb), 0.12) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 30% at 30% 60%, rgba(var(--amber-50-rgb), 0.06) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 30% at 70% 60%, rgba(var(--amber-50-rgb), 0.06) 0%, transparent 60%);
 }
 
 .kitchen-dining__inner {
@@ -557,7 +557,7 @@ onUnmounted(() => {
 .header {
   text-align: center;
   padding-bottom: var(--hf-s-sm);
-  border-bottom: 1px solid rgba(194, 129, 48, 0.25);
+  border-bottom: 1px solid rgba(var(--amber-500-rgb), 0.25);
 }
 
 .header__title {
@@ -566,7 +566,7 @@ onUnmounted(() => {
   font-weight: var(--hf-fw-bold);
   color: var(--amber-50);
   letter-spacing: 6px;
-  text-shadow: 0 0 20px rgba(253, 232, 200, 0.3), 0 2px 4px var(--hf-overlay-black-12);
+  text-shadow: 0 0 20px rgba(var(--amber-50-rgb), 0.3), 0 2px 4px var(--hf-overlay-black-12);
 }
 
 .header__subtitle {
@@ -600,11 +600,11 @@ onUnmounted(() => {
 
 .cooking-section__panel {
   background: var(--bg-panel);
-  border: 1px solid rgba(194, 129, 48, 0.2);
+  border: 1px solid rgba(var(--amber-500-rgb), 0.2);
   border-radius: var(--hf-r-lg);
   padding: var(--hf-s-xl) var(--hf-s-lg);
   box-shadow:
-    inset 0 1px 0 rgba(253, 232, 200, 0.05),
+    inset 0 1px 0 rgba(var(--amber-50-rgb), 0.05),
     0 4px 20px var(--hf-overlay-black-11);
 }
 
@@ -648,7 +648,7 @@ onUnmounted(() => {
 .lingxi-progress__track {
   position: relative;
   height: 6px;
-  background: rgba(82, 48, 16, 0.6);
+  background: rgba(var(--amber-900-rgb), 0.6);
   border-radius: var(--hf-r-hair);
   overflow: visible;
 }
@@ -667,7 +667,7 @@ onUnmounted(() => {
   width: 14px;
   height: 14px;
   transform: translate(-50%, -50%);
-  background: radial-gradient(circle, rgba(253, 232, 200, 0.6), transparent 70%);
+  background: radial-gradient(circle, rgba(var(--amber-50-rgb), 0.6), transparent 70%);
   pointer-events: none;
   transition: left var(--hf-motion-3xl) var(--hf-ease-base);
 }
@@ -694,11 +694,11 @@ onUnmounted(() => {
 
 .provision-section {
   background: var(--bg-panel);
-  border: 1px solid rgba(194, 129, 48, 0.2);
+  border: 1px solid rgba(var(--amber-500-rgb), 0.2);
   border-radius: var(--hf-r-lg);
   padding: var(--hf-s-xl) var(--hf-s-lg);
   box-shadow:
-    inset 0 1px 0 rgba(253, 232, 200, 0.05),
+    inset 0 1px 0 rgba(var(--amber-50-rgb), 0.05),
     0 4px 20px var(--hf-overlay-black-11);
 }
 
@@ -713,14 +713,14 @@ onUnmounted(() => {
   align-items: center;
   gap: var(--hf-s-sm);
   padding: var(--hf-s-sm) var(--hf-s-sm);
-  background: rgba(82, 48, 16, 0.25);
+  background: rgba(var(--amber-900-rgb), 0.25);
   border-radius: var(--hf-r-md);
-  border: 1px solid rgba(194, 129, 48, 0.12);
+  border: 1px solid rgba(var(--amber-500-rgb), 0.12);
   transition: background var(--hf-motion-md);
 }
 
 .provision-item:hover {
-  background: rgba(82, 48, 16, 0.45);
+  background: rgba(var(--amber-900-rgb), 0.45);
 }
 
 .provision-item__emoji {
@@ -739,17 +739,17 @@ onUnmounted(() => {
   font-weight: var(--hf-fw-semibold);
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-xs);
-  background: rgba(82, 48, 16, 0.4);
+  background: rgba(var(--amber-900-rgb), 0.4);
 }
 
 .stock--full {
   color: var(--amber-200);
-  background: rgba(219, 170, 88, 0.15);
+  background: rgba(var(--amber-300-rgb), 0.15);
 }
 
 .stock--medium {
   color: var(--amber-300);
-  background: rgba(194, 129, 48, 0.12);
+  background: rgba(var(--amber-500-rgb), 0.12);
 }
 
 .stock--low {
@@ -775,8 +775,8 @@ onUnmounted(() => {
   gap: var(--hf-s-xs);
   padding: var(--hf-s-xxs);
   border-radius: var(--hf-r-pill);
-  background: rgba(82, 48, 16, 0.4);
-  border: 1px solid rgba(194, 129, 48, 0.15);
+  background: rgba(var(--amber-900-rgb), 0.4);
+  border: 1px solid rgba(var(--amber-500-rgb), 0.15);
 }
 
 .provision-tab {
@@ -831,8 +831,8 @@ onUnmounted(() => {
 .provision-item__name-input:focus,
 .provision-item__stock-input:focus {
   outline: none;
-  border-color: rgba(194, 129, 48, 0.4);
-  background: rgba(82, 48, 16, 0.4);
+  border-color: rgba(var(--amber-500-rgb), 0.4);
+  background: rgba(var(--amber-900-rgb), 0.4);
 }
 
 .provision-item__stock-input.stock--full {
@@ -852,8 +852,8 @@ onUnmounted(() => {
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  border: 1px solid rgba(194, 129, 48, 0.18);
-  background: rgba(82, 48, 16, 0.35);
+  border: 1px solid rgba(var(--amber-500-rgb), 0.18);
+  background: rgba(var(--amber-900-rgb), 0.35);
   color: rgba(245, 230, 208, 0.5);
   font-size: var(--hf-f-base);
   line-height: 1;
@@ -887,15 +887,15 @@ onUnmounted(() => {
   gap: var(--hf-s-xs);
   margin-top: var(--hf-s-md);
   padding-top: var(--hf-s-md);
-  border-top: 1px solid rgba(194, 129, 48, 0.12);
+  border-top: 1px solid rgba(var(--amber-500-rgb), 0.12);
 }
 
 .provision-add__emoji {
   width: 42px;
   padding: var(--hf-s-sm) var(--hf-s-xs);
   border-radius: var(--hf-r-sm);
-  border: 1px solid rgba(194, 129, 48, 0.15);
-  background: rgba(82, 48, 16, 0.3);
+  border: 1px solid rgba(var(--amber-500-rgb), 0.15);
+  background: rgba(var(--amber-900-rgb), 0.3);
   color: var(--text-primary);
   font-size: var(--hf-f-md);
   font-family: inherit;
@@ -915,8 +915,8 @@ onUnmounted(() => {
 .provision-add__stock {
   padding: var(--hf-s-sm) var(--hf-s-sm);
   border-radius: var(--hf-r-sm);
-  border: 1px solid rgba(194, 129, 48, 0.15);
-  background: rgba(82, 48, 16, 0.3);
+  border: 1px solid rgba(var(--amber-500-rgb), 0.15);
+  background: rgba(var(--amber-900-rgb), 0.3);
   color: var(--text-primary);
   font-size: var(--hf-f-sm);
   font-family: inherit;
@@ -926,7 +926,7 @@ onUnmounted(() => {
 .provision-add__name:focus,
 .provision-add__stock:focus {
   outline: none;
-  border-color: rgba(194, 129, 48, 0.4);
+  border-color: rgba(var(--amber-500-rgb), 0.4);
 }
 
 .provision-add__btn,
@@ -961,8 +961,8 @@ onUnmounted(() => {
   gap: var(--hf-s-sm);
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-md);
-  background: rgba(82, 48, 16, 0.25);
-  border: 1px solid rgba(194, 129, 48, 0.12);
+  background: rgba(var(--amber-900-rgb), 0.25);
+  border: 1px solid rgba(var(--amber-500-rgb), 0.12);
 }
 
 .meal-item__type {
@@ -972,11 +972,11 @@ onUnmounted(() => {
   font-size: var(--hf-f-xs);
   font-weight: var(--hf-fw-semibold);
   color: var(--amber-50);
-  background: rgba(194, 129, 48, 0.25);
+  background: rgba(var(--amber-500-rgb), 0.25);
 }
 
-.meal-type--breakfast { background: rgba(219, 170, 88, 0.3); }
-.meal-type--lunch { background: rgba(194, 129, 48, 0.3); }
+.meal-type--breakfast { background: rgba(var(--amber-300-rgb), 0.3); }
+.meal-type--lunch { background: rgba(var(--amber-500-rgb), 0.3); }
 .meal-type--dinner { background: rgba(160, 106, 36, 0.35); }
 .meal-type--midnight { background: rgba(138, 84, 28, 0.4); }
 .meal-type--snack { background: rgba(224, 196, 150, 0.2); }
@@ -1005,7 +1005,7 @@ onUnmounted(() => {
 .meal-item__time {
   flex-shrink: 0;
   font-size: var(--hf-f-xs);
-  color: rgba(194, 129, 48, 0.4);
+  color: rgba(var(--amber-500-rgb), 0.4);
   font-variant-numeric: tabular-nums;
 }
 
@@ -1014,8 +1014,8 @@ onUnmounted(() => {
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  border: 1px solid rgba(194, 129, 48, 0.18);
-  background: rgba(82, 48, 16, 0.35);
+  border: 1px solid rgba(var(--amber-500-rgb), 0.18);
+  background: rgba(var(--amber-900-rgb), 0.35);
   color: rgba(245, 230, 208, 0.5);
   font-size: var(--hf-f-base);
   line-height: 1;
@@ -1038,15 +1038,15 @@ onUnmounted(() => {
   gap: var(--hf-s-xs);
   margin-top: var(--hf-s-md);
   padding-top: var(--hf-s-md);
-  border-top: 1px solid rgba(194, 129, 48, 0.12);
+  border-top: 1px solid rgba(var(--amber-500-rgb), 0.12);
 }
 
 .meal-add__type {
   flex-shrink: 0;
   padding: var(--hf-s-sm) var(--hf-s-xs);
   border-radius: var(--hf-r-sm);
-  border: 1px solid rgba(194, 129, 48, 0.15);
-  background: rgba(82, 48, 16, 0.3);
+  border: 1px solid rgba(var(--amber-500-rgb), 0.15);
+  background: rgba(var(--amber-900-rgb), 0.3);
   color: var(--text-primary);
   font-size: var(--hf-f-xs);
   font-family: inherit;
@@ -1065,8 +1065,8 @@ onUnmounted(() => {
 .meal-add__note {
   padding: var(--hf-s-sm) var(--hf-s-sm);
   border-radius: var(--hf-r-sm);
-  border: 1px solid rgba(194, 129, 48, 0.15);
-  background: rgba(82, 48, 16, 0.3);
+  border: 1px solid rgba(var(--amber-500-rgb), 0.15);
+  background: rgba(var(--amber-900-rgb), 0.3);
   color: var(--text-primary);
   font-size: var(--hf-f-sm);
   font-family: inherit;
@@ -1076,7 +1076,7 @@ onUnmounted(() => {
 .meal-add__name:focus,
 .meal-add__note:focus {
   outline: none;
-  border-color: rgba(194, 129, 48, 0.4);
+  border-color: rgba(var(--amber-500-rgb), 0.4);
 }
 
 /* ============================================================
@@ -1129,7 +1129,7 @@ onUnmounted(() => {
   text-align: center;
   font-size: var(--hf-f-xs);
   letter-spacing: 0.5px;
-  color: rgba(194, 129, 48, 0.5);
+  color: rgba(var(--amber-500-rgb), 0.5);
 }
 
 .kitchen-today-meals b {

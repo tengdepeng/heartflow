@@ -938,7 +938,7 @@ watch(() => [hall.books.value.length, hall.sessions.value.length], emitReadingSi
   align-items: center;
   gap: var(--hf-s-md);
   padding: var(--hf-s-sm) var(--hf-s-lg);
-  background: rgba(20, 16, 11, 0.95);
+  background: rgba(var(--bg-deep-rgb), 0.95);
   border: 1px solid rgba(var(--accent-rgb), 0.2);
   border-radius: var(--hf-r-md);
   position: sticky;
@@ -1240,7 +1240,7 @@ watch(() => [hall.books.value.length, hall.sessions.value.length], emitReadingSi
 .rh-dialog-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(10, 8, 6, 0.75);
+  background: rgba(var(--bg-deepest-rgb), 0.75);
   backdrop-filter: blur(8px);
   display: flex;
   align-items: center;

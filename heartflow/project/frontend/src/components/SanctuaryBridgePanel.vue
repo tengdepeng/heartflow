@@ -261,7 +261,7 @@ function priLabel(p: string): string {
   gap: var(--hf-s-sm);
   padding: var(--hf-s-xs) var(--hf-s-sm);
   border-radius: var(--hf-r-sm);
-  background: rgba(10, 8, 6, 0.3);
+  background: rgba(var(--bg-deepest-rgb), 0.3);
   border: 0.5px solid transparent;
 }
 .snb-history-reason { font-size: var(--hf-f-xs); }

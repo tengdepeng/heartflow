@@ -513,7 +513,7 @@ onUnmounted(() => {
 }
 
 .mood-btn:hover {
-  background: rgba(55, 48, 40, 0.5);
+  background: rgba(var(--bg-card-hover-rgb), 0.5);
   border-color: rgba(var(--accent-rgb), 0.2);
   transform: translateY(-2px);
 }
@@ -638,7 +638,7 @@ onUnmounted(() => {
 }
 
 .glimpse-card:hover {
-  background: rgba(55, 48, 40, 0.5);
+  background: rgba(var(--bg-card-hover-rgb), 0.5);
   border-color: rgba(var(--accent-rgb), 0.18);
   transform: translateY(-2px);
 }
@@ -686,7 +686,7 @@ onUnmounted(() => {
 }
 
 .nav-btn:hover {
-  background: rgba(55, 48, 40, 0.5);
+  background: rgba(var(--bg-card-hover-rgb), 0.5);
   border-color: rgba(var(--accent-rgb), 0.2);
   transform: translateY(-2px);
 }

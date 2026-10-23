@@ -1190,7 +1190,7 @@ function onThresholdChange(e: Event): void {
   background: linear-gradient(
     135deg,
     rgba(35, 30, 24, 0.6) 0%,
-    rgba(26, 22, 18, 0.8) 100%
+    rgba(var(--bg-panel-rgb), 0.8) 100%
   );
   border: 1px solid rgba(var(--accent-rgb), 0.15);
   overflow: hidden;
@@ -1320,7 +1320,7 @@ function onThresholdChange(e: Event): void {
   background: linear-gradient(
     160deg,
     rgba(var(--bg-card-rgb), 0.5) 0%,
-    rgba(26, 22, 18, 0.7) 100%
+    rgba(var(--bg-panel-rgb), 0.7) 100%
   );
   border: 1px solid rgba(var(--accent-rgb), 0.12);
   overflow: hidden;
@@ -1373,7 +1373,7 @@ function onThresholdChange(e: Event): void {
   border-color: rgba(var(--accent-rgb), 0.25);
   background: linear-gradient(
     160deg,
-    rgba(55, 48, 40, 0.5) 0%,
+    rgba(var(--bg-card-hover-rgb), 0.5) 0%,
     rgba(35, 30, 24, 0.7) 100%
   );
 }
@@ -1557,7 +1557,7 @@ function onThresholdChange(e: Event): void {
 }
 
 .scroll-item:hover {
-  background: rgba(55, 48, 40, 0.4);
+  background: rgba(var(--bg-card-hover-rgb), 0.4);
   border-color: rgba(var(--accent-rgb), 0.15);
 }
 
@@ -1849,7 +1849,7 @@ function onThresholdChange(e: Event): void {
 }
 
 .modal-panel {
-  background: linear-gradient(160deg, rgba(26, 22, 18, 0.98), rgba(20, 17, 14, 0.98));
+  background: linear-gradient(160deg, rgba(var(--bg-panel-rgb), 0.98), rgba(20, 17, 14, 0.98));
   border: 1px solid rgba(var(--accent-rgb), 0.15);
   border-radius: var(--hf-r-lg);
   padding: var(--hf-s-3xl);
@@ -2026,7 +2026,7 @@ function onThresholdChange(e: Event): void {
 }
 
 .override-card:hover {
-  background: rgba(55, 48, 40, 0.4);
+  background: rgba(var(--bg-card-hover-rgb), 0.4);
   border-color: rgba(var(--accent-rgb), 0.15);
 }
 

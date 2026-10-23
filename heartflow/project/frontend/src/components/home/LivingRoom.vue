@@ -294,7 +294,7 @@ onMounted(() => {
   height: 60%;
   background: radial-gradient(
     ellipse at 40% 30%,
-    rgba(253, 232, 200, 0.08) 0%,
+    rgba(var(--amber-50-rgb), 0.08) 0%,
     rgba(var(--accent-rgb), 0.04) 30%,
     transparent 65%
   );
@@ -309,7 +309,7 @@ onMounted(() => {
   height: 120px;
   background: linear-gradient(
     180deg,
-    rgba(253, 232, 200, 0.03) 0%,
+    rgba(var(--amber-50-rgb), 0.03) 0%,
     transparent 100%
   );
 }
@@ -377,7 +377,7 @@ onMounted(() => {
 
 .orn-star {
   font-size: var(--hf-f-xs);
-  color: rgba(253, 232, 200, 0.4);
+  color: rgba(var(--amber-50-rgb), 0.4);
   animation: star-twinkle 3s var(--hf-ease-in-out) infinite;
 }
 
@@ -638,7 +638,7 @@ onMounted(() => {
 }
 
 .nav-btn:hover {
-  background: rgba(55, 48, 40, 0.5);
+  background: rgba(var(--bg-card-hover-rgb), 0.5);
   border-color: rgba(var(--accent-rgb), 0.2);
   color: var(--text-primary);
   transform: translateY(-1px);

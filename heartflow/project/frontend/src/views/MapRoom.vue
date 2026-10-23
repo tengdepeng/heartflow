@@ -404,7 +404,7 @@ onBeforeUnmount(() => {
   transition: all var(--hf-motion-lg) var(--hf-ease-base);
 }
 .ov-card:hover {
-  background: rgba(55, 48, 40, 0.5);
+  background: rgba(var(--bg-card-hover-rgb), 0.5);
   border-color: rgba(var(--accent-rgb), 0.15);
 }
 .ov-label {
@@ -575,7 +575,7 @@ onBeforeUnmount(() => {
   transition: all var(--hf-motion-md);
 }
 .place-card:hover {
-  background: rgba(55, 48, 40, 0.45);
+  background: rgba(var(--bg-card-hover-rgb), 0.45);
 }
 .place-card.focused {
   border-color: rgba(var(--accent-rgb), 0.4);
@@ -661,7 +661,7 @@ onBeforeUnmount(() => {
   transition: all var(--hf-motion-md);
 }
 .node-card:hover {
-  background: rgba(55, 48, 40, 0.45);
+  background: rgba(var(--bg-card-hover-rgb), 0.45);
 }
 .node-year {
   font-size: var(--hf-f-xs);

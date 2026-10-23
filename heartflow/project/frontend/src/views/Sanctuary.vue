@@ -690,7 +690,7 @@ onUnmounted(() => {
   padding: var(--hf-s-sm) var(--hf-s-lg);
   border: 1px solid var(--border-subtle);
   border-radius: var(--hf-r-pill);
-  background: rgba(10, 8, 6, 0.55);
+  background: rgba(var(--bg-deepest-rgb), 0.55);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   color: var(--text-secondary);
@@ -732,7 +732,7 @@ onUnmounted(() => {
   width: 240px;
   border-radius: var(--hf-r-lg);
   border: 1px solid var(--border-subtle);
-  background: rgba(10, 8, 6, 0.55);
+  background: rgba(var(--bg-deepest-rgb), 0.55);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
@@ -1636,7 +1636,7 @@ onUnmounted(() => {
   gap: var(--hf-s-sm);
   padding: var(--hf-s-xs) var(--hf-s-sm);
   border-radius: var(--hf-r-sm);
-  background: rgba(10, 8, 6, 0.3);
+  background: rgba(var(--bg-deepest-rgb), 0.3);
   transition: background var(--hf-motion-xl), border-color var(--hf-motion-xl), transform calc(calc(var(--hf-motion-sm) + 10ms) / var(--hf-animate-speed, 1)) var(--hf-ease-smooth);
   border: 0.5px solid transparent;
 }

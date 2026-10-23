@@ -334,7 +334,7 @@ const actions = [
 }
 
 .panel-close:hover {
-  background: rgba(55, 48, 40, 0.6);
+  background: rgba(var(--bg-card-hover-rgb), 0.6);
   color: var(--text-primary, #e8e0d8);
 }
 
@@ -361,7 +361,7 @@ const actions = [
 }
 
 .adjacent-room-btn:hover {
-  background: rgba(55, 48, 40, 0.5);
+  background: rgba(var(--bg-card-hover-rgb), 0.5);
   border-color: rgba(var(--accent-rgb), 0.15);
   color: var(--text-primary, #e8e0d8);
 }
@@ -427,7 +427,7 @@ const actions = [
 }
 
 .panel-action:hover {
-  background: rgba(55, 48, 40, 0.5);
+  background: rgba(var(--bg-card-hover-rgb), 0.5);
   border-color: rgba(var(--accent-rgb), 0.1);
   color: var(--text-primary, #e8e0d8);
 }

@@ -943,7 +943,7 @@ onUnmounted(() => disable3D())
 }
 
 .status-card:hover {
-  background: rgba(55, 48, 40, 0.5);
+  background: rgba(var(--bg-card-hover-rgb), 0.5);
   border-color: rgba(var(--accent-rgb), 0.18);
   transform: translateY(-2px);
   box-shadow: var(--hf-shadow-lg),
@@ -1064,7 +1064,7 @@ onUnmounted(() => disable3D())
   gap: var(--hf-s-sm);
   padding: var(--hf-s-sm) var(--hf-s-xl);
   border-radius: var(--hf-r-device);
-  background: rgba(26, 22, 18, 0.6);
+  background: rgba(var(--bg-panel-rgb), 0.6);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   cursor: pointer;
   transition: all var(--hf-motion-2xl) var(--hf-ease-base);

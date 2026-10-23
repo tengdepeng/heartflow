@@ -655,7 +655,7 @@ function sceneLabel(v: string): string {
 .sc-dim-actions { display: flex; gap: var(--hf-s-xs); align-items: center; }
 .sc-preset-grid { display: flex; gap: var(--hf-s-sm); flex-wrap: wrap; }
 .sc-preset-card { flex: 1; min-width: 140px; display: flex; flex-direction: column; align-items: center; gap: var(--hf-s-xs); padding: var(--hf-s-lg) var(--hf-s-md); border-radius: var(--hf-r-md); background: var(--card-bg); border: 1px solid rgba(var(--accent-rgb), 0.08); cursor: pointer; transition: all var(--hf-motion-md); }
-.sc-preset-card:hover { background: rgba(55,48,40,0.6); }
+.sc-preset-card:hover { background: rgba(var(--bg-card-hover-rgb), 0.6); }
 .sc-preset-card.active { background: rgba(var(--accent-rgb), 0.1); border-color: rgba(var(--accent-rgb), 0.25); }
 .sc-preset-icon { font-size: var(--hf-icon-xl); }
 .sc-preset-name { font-size: var(--hf-f-base); font-weight: var(--hf-fw-medium); color: rgba(var(--text-primary-rgb), 0.8); }

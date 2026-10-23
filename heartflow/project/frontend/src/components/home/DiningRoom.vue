@@ -602,7 +602,7 @@ onMounted(() => {
 }
 
 .note-card:hover {
-  background: rgba(55, 48, 40, 0.5);
+  background: rgba(var(--bg-card-hover-rgb), 0.5);
   border-color: rgba(var(--accent-rgb), 0.15);
 }
 
@@ -859,7 +859,7 @@ onMounted(() => {
 }
 
 .nav-btn:hover {
-  background: rgba(55, 48, 40, 0.5);
+  background: rgba(var(--bg-card-hover-rgb), 0.5);
   border-color: rgba(var(--accent-rgb), 0.2);
   transform: translateY(-2px);
 }

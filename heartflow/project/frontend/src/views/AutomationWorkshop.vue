@@ -349,8 +349,8 @@ section h3 { font-size: var(--hf-f-base); opacity: 0.7; margin-bottom: var(--hf-
 .aw-btn:hover { background: rgba(var(--accent-rgb), 0.18); }
 .save-btn { border-color: rgba(52,211,153,0.3); background: rgba(52,211,153,0.08); color: var(--success); }
 .save-btn:hover { background: rgba(52,211,153,0.15); }
-.danger-btn { border-color: rgba(239,68,68,0.2); background: rgba(239,68,68,0.05); color: rgba(239,68,68,0.6); }
-.danger-btn:hover { background: rgba(239,68,68,0.1); }
+.danger-btn { border-color: rgba(var(--error-rgb), 0.2); background: rgba(var(--error-rgb), 0.05); color: rgba(var(--error-rgb), 0.6); }
+.danger-btn:hover { background: rgba(var(--error-rgb), 0.1); }
 
 /* ===== Template Grid ===== */
 .aw-template-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--hf-s-sm); }

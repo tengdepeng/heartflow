@@ -1772,7 +1772,7 @@ const skillSummary = computed(() => {
 }
 
 .project-status.completed {
-  background: rgba(106, 186, 122, 0.12);
+  background: rgba(var(--success-light-rgb), 0.12);
   color: var(--success-light);
 }
 

@@ -169,7 +169,7 @@ function onMoodInput() {
 }
 
 .psychological-safety-panel:hover {
-  background: var(--bg-card-hover, rgba(55, 48, 40, 0.7));
+  background: var(--bg-card-hover, rgba(var(--bg-card-hover-rgb), 0.7));
   border-color: rgba(var(--accent-rgb), 0.18);
 }
 
@@ -283,7 +283,7 @@ function onMoodInput() {
 }
 
 .mood-tag.crisis {
-  background: rgba(239, 68, 68, 0.15);
+  background: rgba(var(--error-rgb), 0.15);
   color: var(--error);
 }
 
@@ -298,7 +298,7 @@ function onMoodInput() {
 }
 
 .mood-tag.anger {
-  background: rgba(239, 68, 68, 0.1);
+  background: rgba(var(--error-rgb), 0.1);
   color: #f87171;
 }
 
@@ -342,7 +342,7 @@ function onMoodInput() {
 }
 
 .hotline-row:hover {
-  background: rgba(55, 48, 40, 0.45);
+  background: rgba(var(--bg-card-hover-rgb), 0.45);
 }
 
 .hotline-name {

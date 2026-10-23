@@ -675,7 +675,7 @@ onMounted(() => {
 }
 
 .mlp-btn:hover {
-  background: var(--mw-surface-hover, rgba(55, 48, 40, 0.5));
+  background: var(--mw-surface-hover, rgba(var(--bg-card-hover-rgb), 0.5));
   border-color: var(--mw-border-hover, rgba(184, 160, 128, 0.2));
   color: var(--text-primary, #e8e0d8);
 }

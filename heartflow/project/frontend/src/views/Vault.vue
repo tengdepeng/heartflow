@@ -671,7 +671,7 @@ onMounted(() => {
 }
 
 .vt-archive-card:hover {
-  background: rgba(55, 48, 40, 0.45);
+  background: rgba(var(--bg-card-hover-rgb), 0.45);
 }
 
 .vt-archive-header {
@@ -721,7 +721,7 @@ onMounted(() => {
 }
 
 .vt-asset-card:hover {
-  background: rgba(55, 48, 40, 0.45);
+  background: rgba(var(--bg-card-hover-rgb), 0.45);
 }
 
 .vt-asset-card-header {

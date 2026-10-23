@@ -297,7 +297,7 @@ function removeRule(ruleId: string) {
 }
 
 .chip-type { background: rgba(108, 156, 245, 0.1); color: var(--accent); }
-.chip-action { background: rgba(245, 158, 108, 0.1); color: var(--accent2); }
+.chip-action { background: rgba(var(--accent2-rgb), 0.1); color: var(--accent2); }
 
 .rule-arrow {
   font-size: var(--hf-f-xs);

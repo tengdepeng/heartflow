@@ -643,7 +643,7 @@ function importAll(e: Event) {
   transition: all var(--hf-motion-md);
 }
 .gw-seed-card:hover {
-  background: rgba(55, 48, 40, 0.6);
+  background: rgba(var(--bg-card-hover-rgb), 0.6);
   border-color: rgba(var(--accent-rgb), 0.12);
 }
 .gw-seed-card.sprouted {

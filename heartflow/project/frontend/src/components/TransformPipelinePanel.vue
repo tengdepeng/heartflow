@@ -350,7 +350,7 @@ const resultTableColumns: string[] = ['date', 'domain', 'duration', 'score']
   padding: var(--hf-s-lg);
   border-radius: var(--hf-r-lg);
   border: 1px solid var(--border, rgba(var(--accent-rgb), 0.18));
-  background: rgba(26, 22, 18, 0.45);
+  background: rgba(var(--bg-panel-rgb), 0.45);
 }
 .tpp-head { margin-bottom: var(--hf-s-md); }
 .tpp-title { font-size: var(--hf-f-base); font-weight: var(--hf-fw-semibold); color: var(--text-primary, #e8e0d8); margin: 0 0 var(--hf-s-xs); }

@@ -418,7 +418,7 @@ const {
   --text-muted: var(--text-secondary);
   --card-bg: var(--card-bg);
   --card-border: rgba(var(--accent-rgb), 0.08);
-  --card-hover-bg: rgba(55, 48, 40, 0.5);
+  --card-hover-bg: rgba(var(--bg-card-hover-rgb), 0.5);
   --card-hover-border: rgba(160, 124, 140, 0.2);
   --transition: 0.25s var(--hf-ease-base);
   background: transparent;
@@ -1038,7 +1038,7 @@ const {
   display: flex;
   flex-direction: column;
   border-radius: var(--hf-r-badge);
-  background: rgba(26, 22, 18, 0.95);
+  background: rgba(var(--bg-panel-rgb), 0.95);
   border: 1px solid rgba(160, 124, 140, 0.15);
   box-shadow: var(--hf-shadow-2xl);
   animation: modal-slide-up 0.25s var(--hf-ease-base);

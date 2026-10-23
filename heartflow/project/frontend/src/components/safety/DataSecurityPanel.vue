@@ -284,7 +284,7 @@ function handleClear() {
 }
 
 .data-security-panel:hover {
-  background: var(--bg-card-hover, rgba(55, 48, 40, 0.7));
+  background: var(--bg-card-hover, rgba(var(--bg-card-hover-rgb), 0.7));
   border-color: rgba(var(--accent-rgb), 0.18);
 }
 
@@ -416,14 +416,14 @@ function handleClear() {
 }
 
 .panel-btn.danger {
-  background: rgba(239, 68, 68, 0.08);
-  border-color: rgba(239, 68, 68, 0.3);
+  background: rgba(var(--error-rgb), 0.08);
+  border-color: rgba(var(--error-rgb), 0.3);
   color: var(--error);
 }
 
 .panel-btn.danger:hover {
-  background: rgba(239, 68, 68, 0.15);
-  border-color: rgba(239, 68, 68, 0.4);
+  background: rgba(var(--error-rgb), 0.15);
+  border-color: rgba(var(--error-rgb), 0.4);
 }
 
 .panel-btn:disabled {

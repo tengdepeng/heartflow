@@ -216,7 +216,7 @@ function formatDate(iso: string | null): string {
   min-width: 4px;
 }
 .sap-season-fill.spring { background: linear-gradient(90deg, rgba(var(--accent-rgb), 0.6), rgba(var(--accent-rgb), 0.35)); }
-.sap-season-fill.summer { background: linear-gradient(90deg, rgba(255, 107, 107, 0.6), rgba(255, 107, 107, 0.35)); }
+.sap-season-fill.summer { background: linear-gradient(90deg, rgba(var(--danger-rgb), 0.6), rgba(var(--danger-rgb), 0.35)); }
 .sap-season-fill.autumn { background: linear-gradient(90deg, rgba(251, 146, 60, 0.6), rgba(251, 146, 60, 0.35)); }
 .sap-season-fill.winter { background: linear-gradient(90deg, rgba(124, 184, 255, 0.6), rgba(124, 184, 255, 0.35)); }
 .sap-season-meta {

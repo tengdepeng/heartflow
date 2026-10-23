@@ -536,7 +536,7 @@ section h3 {
   
   padding: var(--hf-s-xs) var(--hf-s-sm);
   border-radius: var(--hf-r-xs);
-  border: 1px solid rgba(239, 68, 68, 0.2);
+  border: 1px solid rgba(var(--error-rgb), 0.2);
   background: transparent;
   color: #f87171;
   font-size: var(--hf-f-xs);
@@ -546,7 +546,7 @@ section h3 {
   min-height: var(--hf-ctrl-mini);
 }
 .tiny-btn:hover {
-  background: rgba(239, 68, 68, 0.1);
+  background: rgba(var(--error-rgb), 0.1);
 }
 .tiny-btn.archive-btn {
   border-color: rgba(var(--accent-rgb), 0.15);

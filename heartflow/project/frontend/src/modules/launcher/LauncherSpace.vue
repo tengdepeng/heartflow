@@ -128,7 +128,7 @@ onUnmounted(() => {
   border: 1px solid rgba(var(--accent-rgb), 0.16);
   background:
     radial-gradient(circle at 50% 42%, rgba(var(--accent-rgb), 0.07), transparent 62%),
-    rgba(10, 8, 6, 0.35);
+    rgba(var(--bg-deepest-rgb), 0.35);
 }
 
 .space-canvas {
@@ -166,7 +166,7 @@ onUnmounted(() => {
   gap: var(--hf-s-xxs);
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-md);
-  background: rgba(10, 8, 6, 0.55);
+  background: rgba(var(--bg-deepest-rgb), 0.55);
   border: 1px solid rgba(var(--accent-rgb), 0.22);
   pointer-events: none;
 }

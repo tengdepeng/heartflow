@@ -618,7 +618,7 @@ function importDict(e: Event) {
 }
 .del-btn:hover {
   color: var(--danger);
-  background: rgba(255, 107, 107, 0.1);
+  background: rgba(var(--danger-rgb), 0.1);
 }
 .stats {
   font-size: var(--hf-f-xs);
@@ -644,7 +644,7 @@ function importDict(e: Event) {
   max-height: 86vh;
   overflow-y: auto;
   border-radius: var(--hf-r-lg);
-  background: rgba(26, 22, 18, 0.95);
+  background: rgba(var(--bg-panel-rgb), 0.95);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
   backdrop-filter: blur(12px);
 }
@@ -757,7 +757,7 @@ function importDict(e: Event) {
 /* 归档词条：半透明 */
 .entry-card.entry-archived {
   opacity: 0.55;
-  background: rgba(26, 22, 18, 0.5);
+  background: rgba(var(--bg-panel-rgb), 0.5);
 }
 
 /* 新词条/归档徽章 */

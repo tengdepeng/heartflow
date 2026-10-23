@@ -272,7 +272,7 @@ const emit = defineEmits<{
 }
 
 .room-door:hover {
-  background: rgba(55, 48, 40, 0.5);
+  background: rgba(var(--bg-card-hover-rgb), 0.5);
   border-color: rgba(var(--accent-rgb), 0.15);
   transform: translateY(-4px);
   box-shadow: var(--hf-shadow-lg), 0 0 20px rgba(252, 228, 179, 0.03);
@@ -284,7 +284,7 @@ const emit = defineEmits<{
 
 /* 当前房间高亮 */
 .room-door--active {
-  background: rgba(55, 48, 40, 0.6);
+  background: rgba(var(--bg-card-hover-rgb), 0.6);
   border-color: rgba(252, 228, 179, 0.18);
   box-shadow:
     0 0 24px rgba(252, 228, 179, 0.06),
@@ -327,7 +327,7 @@ const emit = defineEmits<{
   background: linear-gradient(
     180deg,
     rgba(70, 60, 50, 0.8) 0%,
-    rgba(55, 48, 40, 0.8) 100%
+    rgba(var(--bg-card-hover-rgb), 0.8) 100%
   );
 }
 
@@ -336,7 +336,7 @@ const emit = defineEmits<{
   background: linear-gradient(
     180deg,
     rgba(70, 60, 50, 0.8) 0%,
-    rgba(55, 48, 40, 0.8) 100%
+    rgba(var(--bg-card-hover-rgb), 0.8) 100%
   );
 }
 

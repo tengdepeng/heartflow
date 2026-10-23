@@ -1196,7 +1196,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
 }
 
 .overview-card:hover {
-  background: rgba(55, 48, 40, 0.55);
+  background: rgba(var(--bg-card-hover-rgb), 0.55);
   border-color: rgba(var(--accent-rgb), 0.18);
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12), 0 0 12px rgba(var(--accent-rgb), 0.04);
   transform: translateY(-1px);
@@ -1357,7 +1357,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
 }
 
 .pool-item-btn:hover {
-  background: rgba(55, 48, 40, 0.5);
+  background: rgba(var(--bg-card-hover-rgb), 0.5);
   color: rgba(var(--text-primary-rgb), 0.75);
   border-color: rgba(var(--accent-rgb), 0.15);
 }
@@ -1411,7 +1411,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
   color: rgba(var(--text-primary-rgb), 0.25);
   background: rgba(var(--bg-card-rgb), 0.3);
 }
-.pool-btn.float:hover { background: rgba(55, 48, 40, 0.5); border-color: rgba(var(--text-primary-rgb), 0.15); }
+.pool-btn.float:hover { background: rgba(var(--bg-card-hover-rgb), 0.5); border-color: rgba(var(--text-primary-rgb), 0.15); }
 
 /* ============================================================
    输入
@@ -1493,7 +1493,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
 }
 
 .quick-pill:hover {
-  background: rgba(55, 48, 40, 0.5);
+  background: rgba(var(--bg-card-hover-rgb), 0.5);
   color: var(--text-bright);
   border-color: rgba(var(--accent-rgb), 0.12);
 }
@@ -1624,7 +1624,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
 }
 
 .anchor-card:hover {
-  background: rgba(55, 48, 40, 0.5);
+  background: rgba(var(--bg-card-hover-rgb), 0.5);
   transform: translateY(-2px);
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12), 0 0 12px rgba(var(--accent-rgb), 0.03);
   border-color: rgba(var(--accent-rgb), 0.12);
@@ -1731,7 +1731,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
 }
 
 .anchor-action:hover {
-  background: rgba(55, 48, 40, 0.5);
+  background: rgba(var(--bg-card-hover-rgb), 0.5);
   color: rgba(var(--text-primary-rgb), 0.68);
   border-color: rgba(var(--accent-rgb), 0.12);
 }
@@ -1784,7 +1784,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
 .anchor-card:hover .anchor-del { opacity: 1; }
 
 .anchor-del:hover {
-  background: rgba(255, 107, 107, 0.15);
+  background: rgba(var(--danger-rgb), 0.15);
   color: var(--danger);
 }
 
@@ -1962,7 +1962,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
 }
 
 .related-card:hover {
-  background: rgba(55, 48, 40, 0.5);
+  background: rgba(var(--bg-card-hover-rgb), 0.5);
   border-color: rgba(var(--accent-rgb), 0.14);
   transform: translateX(2px);
 }
@@ -2058,7 +2058,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
 }
 
 .crs-item:hover {
-  background: rgba(55, 48, 40, 0.5);
+  background: rgba(var(--bg-card-hover-rgb), 0.5);
   border-left-color: rgba(var(--accent-rgb), 0.5);
   transform: translateX(2px);
 }
@@ -2140,7 +2140,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
 }
 
 .year-stat-card:hover {
-  background: rgba(55, 48, 40, 0.55);
+  background: rgba(var(--bg-card-hover-rgb), 0.55);
   border-color: rgba(var(--accent-rgb), 0.18);
   transform: translateY(-1px);
 }
@@ -2217,7 +2217,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
 }
 
 .journal-close:hover {
-  background: rgba(255, 107, 107, 0.15);
+  background: rgba(var(--danger-rgb), 0.15);
   color: var(--danger);
 }
 
@@ -2596,7 +2596,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
 }
 
 .batch-close:hover {
-  background: rgba(255, 107, 107, 0.15);
+  background: rgba(var(--danger-rgb), 0.15);
   color: var(--danger);
 }
 
@@ -2629,14 +2629,14 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
 }
 
 .batch-action-btn--danger {
-  border-color: rgba(255, 107, 107, 0.15);
-  color: rgba(255, 107, 107, 0.6);
+  border-color: rgba(var(--danger-rgb), 0.15);
+  color: rgba(var(--danger-rgb), 0.6);
 }
 
 .batch-action-btn--danger:hover {
-  background: rgba(255, 107, 107, 0.1);
-  border-color: rgba(255, 107, 107, 0.3);
-  color: rgba(255, 107, 107, 0.8);
+  background: rgba(var(--danger-rgb), 0.1);
+  border-color: rgba(var(--danger-rgb), 0.3);
+  color: rgba(var(--danger-rgb), 0.8);
 }
 
 .ba-icon {
@@ -2678,22 +2678,22 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
   gap: var(--hf-s-sm);
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-sm);
-  background: rgba(255, 107, 107, 0.06);
-  border: 1px solid rgba(255, 107, 107, 0.15);
+  background: rgba(var(--danger-rgb), 0.06);
+  border: 1px solid rgba(var(--danger-rgb), 0.15);
   flex-wrap: wrap;
 }
 
 .batch-confirm-text {
   font-size: var(--hf-f-xs);
-  color: rgba(255, 107, 107, 0.7);
+  color: rgba(var(--danger-rgb), 0.7);
 }
 
 .batch-confirm-btn {
   padding: var(--hf-s-xs) var(--hf-s-md);
   border-radius: var(--hf-r-xs);
-  border: 1px solid rgba(255, 107, 107, 0.3);
-  background: rgba(255, 107, 107, 0.1);
-  color: rgba(255, 107, 107, 0.8);
+  border: 1px solid rgba(var(--danger-rgb), 0.3);
+  background: rgba(var(--danger-rgb), 0.1);
+  color: rgba(var(--danger-rgb), 0.8);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
@@ -2701,7 +2701,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
 }
 
 .batch-confirm-btn:hover {
-  background: rgba(255, 107, 107, 0.2);
+  background: rgba(var(--danger-rgb), 0.2);
   color: var(--danger);
 }
 
@@ -2731,9 +2731,9 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
 }
 
 .batch-result--error {
-  background: rgba(255, 107, 107, 0.04);
-  border-color: rgba(255, 107, 107, 0.12);
-  color: rgba(255, 107, 107, 0.7);
+  background: rgba(var(--danger-rgb), 0.04);
+  border-color: rgba(var(--danger-rgb), 0.12);
+  color: rgba(var(--danger-rgb), 0.7);
 }
 
 .batch-result-errors {

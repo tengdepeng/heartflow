@@ -177,7 +177,7 @@ function bucketMeta(k: BucketKey) {
 .ufw-card {
   padding: var(--hf-s-md) var(--hf-s-lg);
   border-radius: var(--hf-r-md);
-  background: rgba(55, 48, 40, 0.45);
+  background: rgba(var(--bg-card-hover-rgb), 0.45);
   border: 1px solid rgba(232, 184, 96, 0.14);
   margin-bottom: var(--hf-s-md);
 }

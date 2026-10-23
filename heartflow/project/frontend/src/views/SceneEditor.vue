@@ -180,7 +180,7 @@ function removeScene() {
 /* 已迁共享 EmptyState */
 .se-scene-list { display: flex; flex-direction: column; gap: var(--hf-s-sm); }
 .se-scene-card { padding: var(--hf-s-md); border-radius: var(--hf-r-md); background: var(--card-bg); border: 1px solid rgba(var(--accent-rgb), 0.08); border-left: 3px solid rgba(var(--accent-rgb), 0.3); cursor: pointer; transition: all var(--hf-motion-md); }
-.se-scene-card:hover { background: rgba(55,48,40,0.6); }
+.se-scene-card:hover { background: rgba(var(--bg-card-hover-rgb), 0.6); }
 .se-scene-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 .se-scene-card.active { background: rgba(var(--accent-rgb), 0.08); }
 .se-scene-header { display: flex; align-items: center; gap: var(--hf-s-sm); }

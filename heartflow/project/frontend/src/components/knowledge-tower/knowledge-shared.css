@@ -863,7 +863,7 @@
 .kt-modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(10, 8, 6, 0.75);
+  background: rgba(var(--bg-deepest-rgb), 0.75);
   backdrop-filter: blur(8px);
   display: flex;
   align-items: center;
@@ -1910,7 +1910,7 @@
 }
 
 .kl-del-btn:hover {
-  background: rgba(239, 68, 68, 0.2);
+  background: rgba(var(--error-rgb), 0.2);
   color: var(--error);
 }
 

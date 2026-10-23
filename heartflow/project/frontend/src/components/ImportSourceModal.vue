@@ -76,7 +76,7 @@ function handleImport() {
 .ism-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(10, 8, 6, 0.75);
+  background: rgba(var(--bg-deepest-rgb), 0.75);
   backdrop-filter: blur(8px);
   display: flex;
   align-items: center;
@@ -127,7 +127,7 @@ function handleImport() {
 }
 
 .ism-type-btn:hover {
-  background: rgba(55, 48, 40, 0.6);
+  background: rgba(var(--bg-card-hover-rgb), 0.6);
   border-color: rgba(var(--accent-rgb), 0.15);
 }
 

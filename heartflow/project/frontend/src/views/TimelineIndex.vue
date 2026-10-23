@@ -668,7 +668,7 @@ function percentage(count: number, total: number): number {
 }
 
 .ti-maintain-msg.error {
-  background: rgba(239, 68, 68, 0.08);
+  background: rgba(var(--error-rgb), 0.08);
   color: var(--error);
 }
 </style>

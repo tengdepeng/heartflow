@@ -1528,7 +1528,7 @@ function pct(n: number): number {
 .modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(10, 8, 6, 0.75);
+  background: rgba(var(--bg-deepest-rgb), 0.75);
   backdrop-filter: blur(6px);
   display: flex;
   align-items: center;
@@ -1755,7 +1755,7 @@ function pct(n: number): number {
   pointer-events: none;
 }
 .old-dream-card:hover {
-  background: rgba(55, 48, 40, 0.6);
+  background: rgba(var(--bg-card-hover-rgb), 0.6);
   border-color: rgba(var(--accent-rgb), 0.15);
   transform: translateY(-1px);
   box-shadow: 0 2px 12px rgba(0, 0, 0, 0.12);
