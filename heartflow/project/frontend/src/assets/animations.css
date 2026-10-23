@@ -181,7 +181,7 @@
     transparent 100%
   );
   background-size: 300% 100%;
-  animation: light-gate-sweep-right 0.55s var(--hf-ease-out) forwards;
+  animation: light-gate-sweep-right calc(var(--hf-motion-3xl) - 50ms) var(--hf-ease-out) forwards;
   pointer-events: none;
   z-index: var(--hf-z-local);
 }
@@ -200,7 +200,7 @@
     transparent 100%
   );
   background-size: 300% 100%;
-  animation: light-gate-sweep-left 0.55s var(--hf-ease-out) forwards;
+  animation: light-gate-sweep-left calc(var(--hf-motion-3xl) - 50ms) var(--hf-ease-out) forwards;
   pointer-events: none;
   z-index: var(--hf-z-local);
 }
@@ -219,7 +219,7 @@
     transparent 100%
   );
   background-size: 100% 300%;
-  animation: light-gate-sweep-up 0.55s var(--hf-ease-out) forwards;
+  animation: light-gate-sweep-up calc(var(--hf-motion-3xl) - 50ms) var(--hf-ease-out) forwards;
   pointer-events: none;
   z-index: var(--hf-z-local);
 }
@@ -238,7 +238,7 @@
     transparent 100%
   );
   background-size: 100% 300%;
-  animation: light-gate-sweep-down 0.55s var(--hf-ease-out) forwards;
+  animation: light-gate-sweep-down calc(var(--hf-motion-3xl) - 50ms) var(--hf-ease-out) forwards;
   pointer-events: none;
   z-index: var(--hf-z-local);
 }
@@ -279,7 +279,7 @@
   background: radial-gradient(ellipse at 50% 50%,
     rgba(var(--accent-rgb), 0.06) 0%,
     transparent 60%);
-  animation: light-gate-aura 0.7s var(--hf-ease-out) forwards 0.15s;
+  animation: light-gate-aura calc(var(--hf-motion-3xl) + 100ms) var(--hf-ease-out) forwards var(--hf-motion-sm);
   pointer-events: none;
   z-index: var(--hf-z-local);
 }

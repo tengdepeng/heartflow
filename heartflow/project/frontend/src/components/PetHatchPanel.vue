@@ -240,7 +240,7 @@ onUnmounted(() => {
   box-shadow: 0 0 20px color-mix(in srgb, var(--ph-hue, #e8823c) 55%, transparent);
 }
 .ph-egg--hatched {
-  animation: ph-hatch-pop 0.55s var(--hf-ease-out);
+  animation: ph-hatch-pop calc(var(--hf-motion-3xl) - 50ms) var(--hf-ease-out);
   box-shadow: 0 0 26px color-mix(in srgb, var(--ph-hue, #e8823c) 45%, transparent);
 }
 @keyframes ph-wiggle {

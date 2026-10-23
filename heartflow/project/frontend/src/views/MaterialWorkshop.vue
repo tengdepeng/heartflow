@@ -1669,7 +1669,7 @@ function handleSelectMetaphor(type: MetaphorType) {
   margin: var(--hf-s-sm) 0 0;
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-sm);
-  animation: mw-fade-in 0.3s var(--hf-ease-base);
+  animation: mw-fade-in var(--hf-motion-xl) var(--hf-ease-base);
 }
 
 .mw-message--success {

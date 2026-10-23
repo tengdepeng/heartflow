@@ -319,7 +319,7 @@ const idleLabel = computed(() => `${idleSeconds.value}s`)
   justify-content: center;
   background: #060409;
   cursor: pointer;
-  animation: sbs-fade 0.5s var(--hf-ease-base);
+  animation: sbs-fade calc(var(--hf-motion-2xl) + 100ms) var(--hf-ease-base);
 }
 
 .sbs-overlay-scene {

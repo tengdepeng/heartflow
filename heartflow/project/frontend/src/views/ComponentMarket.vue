@@ -689,10 +689,10 @@ function saveConfig() {
   opacity: 0;
 }
 .modal-enter-active .cm-modal-card {
-  animation: modal-in 0.25s var(--hf-ease-base);
+  animation: modal-in var(--hf-motion-lg) var(--hf-ease-base);
 }
 .modal-leave-active .cm-modal-card {
-  animation: modal-in 0.2s var(--hf-ease-base) reverse;
+  animation: modal-in var(--hf-motion-md) var(--hf-ease-base) reverse;
 }
 @keyframes modal-in {
   from { transform: scale(0.96) translateY(8px); opacity: 0; }

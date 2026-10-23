@@ -219,7 +219,7 @@ onUnmounted(() => {
   flex-direction: column;
   align-items: center;
   gap: var(--hf-s-sm);
-  animation: indicator-appear 0.8s var(--hf-ease-out);
+  animation: indicator-appear calc(var(--hf-motion-3xl) + 200ms) var(--hf-ease-out);
 }
 
 @keyframes indicator-appear {

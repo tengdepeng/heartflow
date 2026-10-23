@@ -227,7 +227,7 @@ onUnmounted(() => {
 .celeb-milestone-glow {
   position: absolute;
   inset: 0;
-  animation: celebGlowIn 0.6s var(--hf-ease-out);
+  animation: celebGlowIn var(--hf-motion-3xl) var(--hf-ease-out);
 }
 
 @keyframes celebGlowIn {

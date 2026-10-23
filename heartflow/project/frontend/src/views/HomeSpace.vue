@@ -656,7 +656,7 @@ onUnmounted(() => disable3D())
   text-align: center;
   position: relative;
   z-index: var(--hf-z-raised);
-  animation: home-header-enter 0.6s var(--hf-ease-smooth) both;
+  animation: home-header-enter var(--hf-motion-3xl) var(--hf-ease-smooth) both;
 }
 
 @keyframes home-header-enter {
@@ -666,22 +666,22 @@ onUnmounted(() => disable3D())
 
 /* 场景标签栏入场动画（延迟） */
 .scene-tabs {
-  animation: home-fade-up 0.5s var(--hf-ease-smooth) 0.1s both;
+  animation: home-fade-up calc(var(--hf-motion-2xl) + 100ms) var(--hf-ease-smooth) var(--hf-motion-xs) both;
 }
 
 /* 房间视口入场动画 */
 .room-viewport {
-  animation: home-fade-up 0.5s var(--hf-ease-smooth) 0.15s both;
+  animation: home-fade-up calc(var(--hf-motion-2xl) + 100ms) var(--hf-ease-smooth) var(--hf-motion-sm) both;
 }
 
 /* 殿堂状况入场动画 */
 .spatial-section {
-  animation: home-fade-up 0.5s var(--hf-ease-smooth) 0.2s both;
+  animation: home-fade-up calc(var(--hf-motion-2xl) + 100ms) var(--hf-ease-smooth) var(--hf-motion-md) both;
 }
 
 /* 访客模式入场动画 */
 .spatial-section:last-of-type {
-  animation: home-fade-up 0.5s var(--hf-ease-smooth) 0.25s both;
+  animation: home-fade-up calc(var(--hf-motion-2xl) + 100ms) var(--hf-ease-smooth) var(--hf-motion-lg) both;
 }
 
 @keyframes home-fade-up {

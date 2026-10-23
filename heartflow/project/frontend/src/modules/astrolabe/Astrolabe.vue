@@ -518,8 +518,8 @@ watch(() => astrolabe.visibility.value.visible, (visible) => {
 .astrolabe-search {
   position: relative;
   width: min(360px, 82vw);
-  animation: search-rise 0.5s var(--hf-ease-out) backwards;
-  animation-delay: 0.12s;
+  animation: search-rise calc(var(--hf-motion-2xl) + 100ms) var(--hf-ease-out) backwards;
+  animation-delay: calc(var(--hf-motion-sm) - 30ms);
 }
 
 /* 收起态启动按钮：仅一个 🔍，不遮挡星盘节点 */
@@ -537,7 +537,7 @@ watch(() => astrolabe.visibility.value.visible, (visible) => {
   backdrop-filter: blur(8px);
   box-shadow: 0 0 18px rgba(var(--accent-rgb), 0.12);
   transition: all var(--hf-motion-xl) var(--hf-ease-base);
-  animation: fade-in 0.4s var(--hf-ease-out) backwards;
+  animation: fade-in var(--hf-motion-2xl) var(--hf-ease-out) backwards;
 }
 
 .search-launch-btn:hover {
@@ -805,8 +805,8 @@ watch(() => astrolabe.visibility.value.visible, (visible) => {
   align-items: center;
   justify-content: center;
   transition: all var(--hf-motion-xl) var(--hf-ease-base);
-  animation: fade-in 0.5s var(--hf-ease-out) backwards;
-  animation-delay: 0.18s;
+  animation: fade-in calc(var(--hf-motion-2xl) + 100ms) var(--hf-ease-out) backwards;
+  animation-delay: calc(var(--hf-motion-md) - 20ms);
 }
 
 .astrolabe-close:hover {
@@ -833,8 +833,8 @@ watch(() => astrolabe.visibility.value.visible, (visible) => {
   align-items: center;
   justify-content: center;
   transition: transform var(--hf-motion-xl) var(--hf-ease-base);
-  animation: fade-in 0.5s var(--hf-ease-out) backwards;
-  animation-delay: 0.05s;
+  animation: fade-in calc(var(--hf-motion-2xl) + 100ms) var(--hf-ease-out) backwards;
+  animation-delay: calc(var(--hf-motion-xs) - 50ms);
 }
 
 .astrolabe-center:hover {
@@ -940,7 +940,7 @@ watch(() => astrolabe.visibility.value.visible, (visible) => {
   pointer-events: auto;
   cursor: pointer;
   transition: transform var(--hf-motion-xl) var(--hf-ease-base), opacity var(--hf-motion-xl) var(--hf-ease-base);
-  animation: node-appear 0.5s var(--hf-ease-out) backwards;
+  animation: node-appear calc(var(--hf-motion-2xl) + 100ms) var(--hf-ease-out) backwards;
   animation-delay: var(--node-delay, 0s);
 }
 

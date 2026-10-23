@@ -300,7 +300,7 @@ defineProps<{
 
 /* 流星绽放：点珠触发功能时球体 bloom */
 .meteor-bloom,
-.meteor-flash { animation: ms-bloom 0.6s var(--hf-ease-out); }
+.meteor-flash { animation: ms-bloom var(--hf-motion-3xl) var(--hf-ease-out); }
 @keyframes ms-bloom {
   0% { transform: scale(1); filter: brightness(1); }
   45% { transform: scale(1.12); filter: brightness(1.18) drop-shadow(0 0 14px rgba(212, 165, 116, 0.7)); }

@@ -207,7 +207,7 @@ onUnmounted(() => {
 .pd-slideshow-progress-fill {
   height: 100%;
   background: var(--hf-primary, #c8b8a0);
-  transition: width 100ms var(--hf-ease-linear);
+  transition: width var(--hf-motion-xs) var(--hf-ease-linear);
 }
 .pd-slideshow-bar {
   display: flex;

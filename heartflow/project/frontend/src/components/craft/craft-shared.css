@@ -745,7 +745,7 @@
 
 .polish-spark {
   display: inline-block;
-  animation: polish-sparkle 0.4s var(--hf-ease-in-out) infinite;
+  animation: polish-sparkle var(--hf-motion-2xl) var(--hf-ease-in-out) infinite;
 }
 
 @keyframes polish-sparkle {
@@ -908,7 +908,7 @@
   justify-content: center;
   background: var(--hf-overlay-black-13);
   backdrop-filter: blur(6px);
-  animation: modal-fade-in 0.2s var(--hf-ease-base);
+  animation: modal-fade-in var(--hf-motion-md) var(--hf-ease-base);
 }
 
 @keyframes modal-fade-in {
@@ -925,7 +925,7 @@
   background: #12100e;
   border: 1px solid rgba(184, 160, 128, 0.12);
   box-shadow: var(--hf-shadow-2xl);
-  animation: modal-slide-in 0.25s var(--hf-ease-base);
+  animation: modal-slide-in var(--hf-motion-lg) var(--hf-ease-base);
 }
 
 @keyframes modal-slide-in {
@@ -1316,7 +1316,7 @@
   margin: var(--hf-s-sm) 0 0;
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-sm);
-  animation: deco-fade-in 0.3s var(--hf-ease-base);
+  animation: deco-fade-in var(--hf-motion-xl) var(--hf-ease-base);
 }
 
 .deco-message--success {

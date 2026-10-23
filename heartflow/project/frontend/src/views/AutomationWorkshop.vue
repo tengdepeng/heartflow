@@ -331,7 +331,7 @@ section h3 { font-size: var(--hf-f-base); opacity: 0.7; margin-bottom: var(--hf-
 
 .canvas-stage { min-height: 80px; padding: var(--hf-s-md); display: flex; align-items: center; gap: var(--hf-s-sm); flex-wrap: wrap; }
 .stage-hint { font-size: var(--hf-f-xs); color: rgba(var(--hf-white-rgb), 0.35); font-style: italic; width: 100%; text-align: center; }
-.flow-step { display: flex; align-items: center; gap: var(--hf-s-xs); padding: var(--hf-s-xs) var(--hf-s-md); border-radius: var(--hf-r-md); border: 1px solid; font-size: var(--hf-f-xs); animation: pulseIn 0.3s var(--hf-ease-out); }
+.flow-step { display: flex; align-items: center; gap: var(--hf-s-xs); padding: var(--hf-s-xs) var(--hf-s-md); border-radius: var(--hf-r-md); border: 1px solid; font-size: var(--hf-f-xs); animation: pulseIn var(--hf-motion-xl) var(--hf-ease-out); }
 @keyframes pulseIn { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 .step-trigger { border-color: rgba(240,192,64,0.3); background: rgba(240,192,64,0.08); color: var(--warning); }
 .step-action { border-color: rgba(var(--accent-rgb), 0.3); background: rgba(var(--accent-rgb), 0.08); color: var(--accent); }

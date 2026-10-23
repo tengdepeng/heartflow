@@ -343,13 +343,13 @@ onMounted(() => {
 
 /* ---- 内部区块入场错位动画 ---- */
 .bedroom-content > * {
-  animation: bedroom-rise 0.5s var(--hf-ease-smooth) both;
+  animation: bedroom-rise calc(var(--hf-motion-2xl) + 100ms) var(--hf-ease-smooth) both;
 }
-.bedroom-content > *:nth-child(1) { animation-delay: 0.04s; }
-.bedroom-content > *:nth-child(2) { animation-delay: 0.10s; }
-.bedroom-content > *:nth-child(3) { animation-delay: 0.16s; }
-.bedroom-content > *:nth-child(4) { animation-delay: 0.22s; }
-.bedroom-content > *:nth-child(5) { animation-delay: 0.28s; }
+.bedroom-content > *:nth-child(1) { animation-delay: calc(var(--hf-motion-xs) - 60ms); }
+.bedroom-content > *:nth-child(2) { animation-delay: var(--hf-motion-xs); }
+.bedroom-content > *:nth-child(3) { animation-delay: calc(var(--hf-motion-sm) + 10ms); }
+.bedroom-content > *:nth-child(4) { animation-delay: calc(var(--hf-motion-lg) - 30ms); }
+.bedroom-content > *:nth-child(5) { animation-delay: calc(var(--hf-motion-xl) - 20ms); }
 
 @keyframes bedroom-rise {
   from { opacity: 0; transform: translateY(14px); }

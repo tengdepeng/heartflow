@@ -854,7 +854,7 @@ async function toggleRoomShortcut(entry: { room: RoomNode; config: RoomConfig })
 .rm-room-detail {
   padding: 0 var(--hf-s-lg) var(--hf-s-lg);
   border-top: 1px solid rgba(138, 138, 138, 0.08);
-  animation: rm-detail-fade-in 0.2s var(--hf-ease-out);
+  animation: rm-detail-fade-in var(--hf-motion-md) var(--hf-ease-out);
 }
 
 @keyframes rm-detail-fade-in {
@@ -1119,13 +1119,13 @@ async function toggleRoomShortcut(entry: { room: RoomNode; config: RoomConfig })
    Animations
    ============================================= */
 .rm-group {
-  animation: rm-section-fade-in 0.5s var(--hf-ease-out) both;
+  animation: rm-section-fade-in calc(var(--hf-motion-2xl) + 100ms) var(--hf-ease-out) both;
 }
 
-.rm-group:nth-child(2) { animation-delay: 0.05s; }
-.rm-group:nth-child(3) { animation-delay: 0.1s; }
-.rm-group:nth-child(4) { animation-delay: 0.15s; }
-.rm-group:nth-child(5) { animation-delay: 0.2s; }
+.rm-group:nth-child(2) { animation-delay: calc(var(--hf-motion-xs) - 50ms); }
+.rm-group:nth-child(3) { animation-delay: var(--hf-motion-xs); }
+.rm-group:nth-child(4) { animation-delay: var(--hf-motion-sm); }
+.rm-group:nth-child(5) { animation-delay: var(--hf-motion-md); }
 
 @keyframes rm-section-fade-in {
   from { opacity: 0; transform: translateY(6px); }

@@ -84,7 +84,7 @@ function onRemove(layer: FloatingLayerState) {
     0 0 0 1px rgba(212, 175, 116, 0.12) inset;
   color: #ece6da;
   overflow: hidden;
-  animation: fl-in 0.22s var(--hf-ease-out);
+  animation: fl-in calc(var(--hf-motion-lg) - 30ms) var(--hf-ease-out);
 }
 
 @keyframes fl-in {

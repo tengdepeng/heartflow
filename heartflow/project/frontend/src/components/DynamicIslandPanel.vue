@@ -204,8 +204,8 @@ function onPick(m: IslandMode) {
 
 .dyl-bars { display: inline-flex; align-items: flex-end; gap: var(--hf-s-xxs); height: 16px; }
 .dyl-bars i { width: 3px; height: 100%; border-radius: var(--hf-r-hair); background: #a892d8; animation: dyl-bar 0.9s var(--hf-ease-in-out) infinite; }
-.dyl-bars i:nth-child(2) { animation-delay: 0.2s; }
-.dyl-bars i:nth-child(3) { animation-delay: 0.4s; }
+.dyl-bars i:nth-child(2) { animation-delay: var(--hf-motion-md); }
+.dyl-bars i:nth-child(3) { animation-delay: var(--hf-motion-2xl); }
 
 @keyframes dyl-bar {
   0%, 100% { transform: scaleY(0.4); }

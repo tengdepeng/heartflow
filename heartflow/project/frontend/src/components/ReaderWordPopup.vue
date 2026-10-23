@@ -134,7 +134,7 @@ function addToGuzidian(): void {
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
   overflow: hidden;
   font-family: inherit;
-  animation: rwp-in 0.16s var(--hf-ease-out);
+  animation: rwp-in calc(var(--hf-motion-sm) + 10ms) var(--hf-ease-out);
 }
 
 @keyframes rwp-in {

@@ -1440,12 +1440,12 @@ function fmt(iso: string) {
   animation: particle-float-red 3.5s var(--hf-ease-in-out) infinite;
 }
 .rw-p-1 { animation-delay: 0s; }
-.rw-p-2 { animation-delay: 0.4s; }
-.rw-p-3 { animation-delay: 0.8s; }
+.rw-p-2 { animation-delay: var(--hf-motion-2xl); }
+.rw-p-3 { animation-delay: calc(var(--hf-motion-3xl) + 200ms); }
 .rw-p-4 { animation-delay: 1.2s; }
 .rw-p-5 { animation-delay: 1.6s; }
-.rw-p-6 { animation-delay: 0.2s; }
-.rw-p-7 { animation-delay: 0.6s; }
+.rw-p-6 { animation-delay: var(--hf-motion-md); }
+.rw-p-7 { animation-delay: var(--hf-motion-3xl); }
 .rw-p-8 { animation-delay: 1.0s; }
 .rw-p-9 { animation-delay: 1.4s; }
 .rw-p-10 { animation-delay: 1.8s; }

@@ -781,7 +781,7 @@ function getActionLabel(action: ExecutionAction): string {
   display: flex;
   gap: var(--hf-s-sm);
   max-width: 92%;
-  animation: md-msg-in 0.34s var(--hf-ease-expo) both;
+  animation: md-msg-in calc(var(--hf-motion-xl) + 40ms) var(--hf-ease-expo) both;
 }
 
 .md-message--user {
@@ -1116,8 +1116,8 @@ function getActionLabel(action: ExecutionAction): string {
   animation: typing-dot 1.4s var(--hf-ease-in-out) infinite;
 }
 
-.md-typing-dot:nth-child(2) { animation-delay: 0.2s; }
-.md-typing-dot:nth-child(3) { animation-delay: 0.4s; }
+.md-typing-dot:nth-child(2) { animation-delay: var(--hf-motion-md); }
+.md-typing-dot:nth-child(3) { animation-delay: var(--hf-motion-2xl); }
 
 @keyframes typing-dot {
   0%, 60%, 100% { opacity: 0.2; transform: translateY(0); }

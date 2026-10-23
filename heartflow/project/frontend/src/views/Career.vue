@@ -1927,7 +1927,7 @@ const skillSummary = computed(() => {
   background: var(--hf-overlay-black-13);
   backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(4px);
-  animation: modal-fade-in 0.2s var(--hf-ease-base);
+  animation: modal-fade-in var(--hf-motion-md) var(--hf-ease-base);
 }
 
 @keyframes modal-fade-in {
@@ -1944,7 +1944,7 @@ const skillSummary = computed(() => {
   border: 1px solid rgba(138, 154, 122, 0.15);
   border-radius: var(--hf-r-badge);
   box-shadow: var(--hf-shadow-2xl);
-  animation: modal-slide-up 0.25s var(--hf-ease-base);
+  animation: modal-slide-up var(--hf-motion-lg) var(--hf-ease-base);
 }
 
 @keyframes modal-slide-up {

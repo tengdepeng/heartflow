@@ -277,7 +277,7 @@ onUnmounted(stop)
   justify-content: center;
   gap: var(--hf-s-sm);
   background: rgba(var(--hf-black-rgb), 0.62);
-  animation: lqs-pop 0.25s var(--hf-ease-out);
+  animation: lqs-pop var(--hf-motion-lg) var(--hf-ease-out);
 }
 .lqs-check {
   font-size: var(--hf-f-6xl);

@@ -160,7 +160,7 @@ const iconMap: Record<string, string> = {
 }
 /* 图标回弹弹入（过冲缓动），与整条滑入错峰，更有「到达」感 */
 .toast-enter-active .toast-icon {
-  animation: toast-icon-pop calc(0.42s / var(--hf-animate-speed, 1)) var(--hf-ease-spring) 0.04s;
+  animation: toast-icon-pop calc(0.42s / var(--hf-animate-speed, 1)) var(--hf-ease-spring) calc(var(--hf-motion-xs) - 60ms);
 }
 @keyframes toast-icon-pop {
   from { transform: scale(0.3) rotate(-14deg); opacity: 0; }

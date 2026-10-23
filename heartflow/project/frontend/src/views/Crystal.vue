@@ -81,9 +81,9 @@ const { entranceRef, entranceClass } = useViewEntrance()
 }
 
 .view-entrance.enter-to [data-enter]:nth-child(1) { transition-delay: 0s; }
-.view-entrance.enter-to [data-enter]:nth-child(2) { transition-delay: 0.08s; }
-.view-entrance.enter-to [data-enter]:nth-child(3) { transition-delay: 0.16s; }
-.view-entrance.enter-to [data-enter]:nth-child(4) { transition-delay: 0.24s; }
+.view-entrance.enter-to [data-enter]:nth-child(2) { transition-delay: calc(var(--hf-motion-xs) - 20ms); }
+.view-entrance.enter-to [data-enter]:nth-child(3) { transition-delay: calc(var(--hf-motion-sm) + 10ms); }
+.view-entrance.enter-to [data-enter]:nth-child(4) { transition-delay: calc(var(--hf-motion-md) + 40ms); }
 
 /* ---- 氛围 ---- */
 .crystal-atmosphere {

@@ -883,7 +883,7 @@ function fmt(iso: string) {
   display: flex;
   flex-direction: column;
   gap: var(--hf-s-xs);
-  animation: drawerOpen 0.4s var(--hf-ease-out);
+  animation: drawerOpen var(--hf-motion-2xl) var(--hf-ease-out);
 }
 @keyframes drawerOpen {
   from { opacity: 0; transform: translateY(-10px); }

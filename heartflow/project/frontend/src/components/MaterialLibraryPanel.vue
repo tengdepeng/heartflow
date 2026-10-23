@@ -700,7 +700,7 @@ onMounted(() => {
   margin: 0;
   font-size: var(--hf-f-xs);
   color: var(--success-light, #6aba7a);
-  animation: mlp-fade-in 0.3s var(--hf-ease-base);
+  animation: mlp-fade-in var(--hf-motion-xl) var(--hf-ease-base);
 }
 
 @keyframes mlp-fade-in {

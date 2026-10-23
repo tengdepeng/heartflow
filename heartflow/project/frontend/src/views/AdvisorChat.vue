@@ -381,7 +381,7 @@ function goBack() {
 /* ---- Message ---- */
 .achat-msg {
   display: flex;
-  animation: chat-fade-in 0.3s var(--hf-ease-base) both;
+  animation: chat-fade-in var(--hf-motion-xl) var(--hf-ease-base) both;
   animation-delay: var(--chat-delay, 0s);
 }
 @keyframes chat-fade-in {

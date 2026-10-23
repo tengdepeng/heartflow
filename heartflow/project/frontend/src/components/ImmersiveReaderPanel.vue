@@ -1242,7 +1242,7 @@ onBeforeUnmount(() => {
 
 /* ---- 仿真翻页动画（方向感知 slide + 轻微翻卷） ---- */
 .ird-page {
-  animation-duration: 0.32s;
+  animation-duration: calc(var(--hf-motion-xl) + 20ms);
   animation-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1);
   animation-fill-mode: both;
 }

@@ -1217,7 +1217,7 @@ function tierLabel(t: PluginTier): string {
 
 /* ---- Install Animation (kept for script compat) ---- */
 .installed-anim {
-  animation: pm-install-pop 0.6s var(--hf-ease-base);
+  animation: pm-install-pop var(--hf-motion-3xl) var(--hf-ease-base);
 }
 
 @keyframes pm-install-pop {

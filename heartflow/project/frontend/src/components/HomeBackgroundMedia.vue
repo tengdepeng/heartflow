@@ -325,7 +325,7 @@ const snowParticles = computed(() =>
   transform: scale(1.02);
   filter: saturate(0.94) brightness(0.55);
   opacity: 0;
-  animation: background-fade-in 0.6s var(--hf-ease-base) forwards;
+  animation: background-fade-in var(--hf-motion-3xl) var(--hf-ease-base) forwards;
 }
 
 .home-background-media__asset--video {
@@ -364,14 +364,14 @@ const snowParticles = computed(() =>
   position: absolute;
   inset: 0;
   opacity: 0;
-  animation: background-fade-in 0.8s var(--hf-ease-base) forwards;
+  animation: background-fade-in calc(var(--hf-motion-3xl) + 200ms) var(--hf-ease-base) forwards;
 }
 
 /* ---- 渐变背景层 ---- */
 .bg-gradient {
   position: absolute;
   inset: 0;
-  animation: background-fade-in 0.8s var(--hf-ease-base) forwards;
+  animation: background-fade-in calc(var(--hf-motion-3xl) + 200ms) var(--hf-ease-base) forwards;
 }
 
 .home-background-media__veil--gradient {

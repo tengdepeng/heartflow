@@ -850,7 +850,7 @@ const {
   background: var(--card-bg);
   border: 1px solid var(--card-border);
   transition: all var(--hf-motion-lg) var(--hf-ease-base);
-  animation: evo-fade-in 0.5s var(--hf-ease-base) both;
+  animation: evo-fade-in calc(var(--hf-motion-2xl) + 100ms) var(--hf-ease-base) both;
   animation-delay: var(--evo-delay, 0s);
 }
 
@@ -1022,7 +1022,7 @@ const {
   background: rgba(6, 4, 5, 0.7);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
-  animation: modal-fade-in 0.2s var(--hf-ease-base);
+  animation: modal-fade-in var(--hf-motion-md) var(--hf-ease-base);
 }
 
 @keyframes modal-fade-in {
@@ -1041,7 +1041,7 @@ const {
   background: rgba(var(--bg-panel-rgb), 0.95);
   border: 1px solid rgba(160, 124, 140, 0.15);
   box-shadow: var(--hf-shadow-2xl);
-  animation: modal-slide-up 0.25s var(--hf-ease-base);
+  animation: modal-slide-up var(--hf-motion-lg) var(--hf-ease-base);
 }
 
 @keyframes modal-slide-up {

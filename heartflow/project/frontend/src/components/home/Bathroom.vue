@@ -352,13 +352,13 @@ onMounted(() => {
 
 /* ---- 内部区块入场错位动画 ---- */
 .bathroom-content > * {
-  animation: bathroom-rise 0.5s var(--hf-ease-smooth) both;
+  animation: bathroom-rise calc(var(--hf-motion-2xl) + 100ms) var(--hf-ease-smooth) both;
 }
-.bathroom-content > *:nth-child(1) { animation-delay: 0.04s; }
-.bathroom-content > *:nth-child(2) { animation-delay: 0.10s; }
-.bathroom-content > *:nth-child(3) { animation-delay: 0.16s; }
-.bathroom-content > *:nth-child(4) { animation-delay: 0.22s; }
-.bathroom-content > *:nth-child(5) { animation-delay: 0.28s; }
+.bathroom-content > *:nth-child(1) { animation-delay: calc(var(--hf-motion-xs) - 60ms); }
+.bathroom-content > *:nth-child(2) { animation-delay: var(--hf-motion-xs); }
+.bathroom-content > *:nth-child(3) { animation-delay: calc(var(--hf-motion-sm) + 10ms); }
+.bathroom-content > *:nth-child(4) { animation-delay: calc(var(--hf-motion-lg) - 30ms); }
+.bathroom-content > *:nth-child(5) { animation-delay: calc(var(--hf-motion-xl) - 20ms); }
 
 @keyframes bathroom-rise {
   from { opacity: 0; transform: translateY(14px); }

@@ -895,7 +895,7 @@ function strikeAnvil() {
 }
 .sc-anvil-svg svg { width: 100%; height: 100%; }
 .sc-anvil--strike {
-  animation: anvil-strike 0.5s var(--hf-ease-base);
+  animation: anvil-strike calc(var(--hf-motion-2xl) + 100ms) var(--hf-ease-base);
 }
 @keyframes anvil-strike {
   0% { transform: translateY(0) scale(1); }
@@ -916,16 +916,16 @@ function strikeAnvil() {
   width: 100%; height: 100%;
 }
 .sc-spark-particle {
-  animation: spark-burst 0.5s var(--hf-ease-out) forwards;
+  animation: spark-burst calc(var(--hf-motion-2xl) + 100ms) var(--hf-ease-out) forwards;
 }
-.sc-spark-p1 { animation-duration: 0.5s; }
-.sc-spark-p2 { animation-duration: 0.45s; animation-delay: 0.05s; }
-.sc-spark-p3 { animation-duration: 0.48s; animation-delay: 0.03s; }
-.sc-spark-p4 { animation-duration: 0.4s; animation-delay: 0.08s; }
-.sc-spark-p5 { animation-duration: 0.5s; animation-delay: 0.02s; }
-.sc-spark-p6 { animation-duration: 0.42s; animation-delay: 0.06s; }
-.sc-spark-p7 { animation-duration: 0.38s; animation-delay: 0.1s; }
-.sc-spark-p8 { animation-duration: 0.44s; animation-delay: 0.07s; }
+.sc-spark-p1 { animation-duration: calc(var(--hf-motion-2xl) + 100ms); }
+.sc-spark-p2 { animation-duration: calc(var(--hf-motion-2xl) + 50ms); animation-delay: calc(var(--hf-motion-xs) - 50ms); }
+.sc-spark-p3 { animation-duration: calc(var(--hf-motion-2xl) + 80ms); animation-delay: 0.03s; }
+.sc-spark-p4 { animation-duration: var(--hf-motion-2xl); animation-delay: calc(var(--hf-motion-xs) - 20ms); }
+.sc-spark-p5 { animation-duration: calc(var(--hf-motion-2xl) + 100ms); animation-delay: 0.02s; }
+.sc-spark-p6 { animation-duration: calc(var(--hf-motion-2xl) + 20ms); animation-delay: calc(var(--hf-motion-xs) - 40ms); }
+.sc-spark-p7 { animation-duration: calc(var(--hf-motion-2xl) - 20ms); animation-delay: var(--hf-motion-xs); }
+.sc-spark-p8 { animation-duration: calc(var(--hf-motion-2xl) + 40ms); animation-delay: 0.07s; }
 
 @keyframes spark-burst {
   0% {

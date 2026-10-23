@@ -319,16 +319,16 @@ function addMemory() {
 .room-title,
 .memory-points-container,
 .room-footer {
-  animation: closet-rise 0.55s var(--hf-ease-smooth) both;
+  animation: closet-rise calc(var(--hf-motion-3xl) - 50ms) var(--hf-ease-smooth) both;
 }
-.room-title { animation-delay: 0.04s; }
-.memory-points-container { animation-delay: 0.16s; }
-.room-footer { animation-delay: 0.22s; }
+.room-title { animation-delay: calc(var(--hf-motion-xs) - 60ms); }
+.memory-points-container { animation-delay: calc(var(--hf-motion-sm) + 10ms); }
+.room-footer { animation-delay: calc(var(--hf-motion-lg) - 30ms); }
 
 /* 摘要行已用 translateX(-50%) 居中，仅做淡入以免覆盖定位 */
 .closet-summary {
-  animation: closet-fade 0.6s var(--hf-ease-base) both;
-  animation-delay: 0.10s;
+  animation: closet-fade var(--hf-motion-3xl) var(--hf-ease-base) both;
+  animation-delay: var(--hf-motion-xs);
 }
 
 @keyframes closet-rise {

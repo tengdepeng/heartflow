@@ -996,7 +996,7 @@ onUnmounted(() => {
 
 /* 切换布局时的结晶重排脉冲（脉冲触发状态由 App.vue 控制簇经画布 store 共享） */
 .canvas-room.is-rearranging .crystal-node {
-  animation: crystal-pulse 0.7s var(--hf-ease-base);
+  animation: crystal-pulse calc(var(--hf-motion-3xl) + 100ms) var(--hf-ease-base);
 }
 @keyframes crystal-pulse {
   0% { transform: translate(-50%, -50%) scale(1); filter: drop-shadow(0 0 6px currentColor); }

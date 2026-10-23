@@ -705,8 +705,8 @@ onMounted(() => {
 }
 
 .orb-p-1 { animation-delay: 0s; }
-.orb-p-2 { animation-delay: 0.4s; }
-.orb-p-3 { animation-delay: 0.8s; }
+.orb-p-2 { animation-delay: var(--hf-motion-2xl); }
+.orb-p-3 { animation-delay: calc(var(--hf-motion-3xl) + 200ms); }
 .orb-p-4 { animation-delay: 1.2s; }
 .orb-p-5 { animation-delay: 1.6s; }
 .orb-p-6 { animation-delay: 2.0s; }
@@ -806,8 +806,8 @@ onMounted(() => {
 }
 
 .flame-s-1 { animation-delay: 0s; }
-.flame-s-2 { animation-delay: 0.3s; }
-.flame-s-3 { animation-delay: 0.6s; }
+.flame-s-2 { animation-delay: var(--hf-motion-xl); }
+.flame-s-3 { animation-delay: var(--hf-motion-3xl); }
 .flame-s-4 { animation-delay: 0.9s; }
 .flame-s-5 { animation-delay: 1.2s; }
 
@@ -866,7 +866,7 @@ onMounted(() => {
 }
 
 .seed-p-1 { animation-delay: 0s; }
-.seed-p-2 { animation-delay: 0.6s; }
+.seed-p-2 { animation-delay: var(--hf-motion-3xl); }
 .seed-p-3 { animation-delay: 1.2s; }
 .seed-p-4 { animation-delay: 1.8s; }
 

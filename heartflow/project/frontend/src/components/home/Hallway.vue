@@ -256,7 +256,7 @@ const emit = defineEmits<{
   background: var(--card-bg);
   border: 1px solid rgba(var(--accent-rgb), 0.06);
   position: relative;
-  animation: door-appear 0.5s var(--hf-ease-out) both;
+  animation: door-appear calc(var(--hf-motion-2xl) + 100ms) var(--hf-ease-out) both;
   animation-delay: calc(var(--door-index, 0) * 0.06s);
 }
 

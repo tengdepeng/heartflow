@@ -532,7 +532,7 @@ onMounted(() => {
   border: 1px solid var(--card-border);
   border-radius: var(--hf-r-sm);
   transition: all var(--hf-motion-md) var(--hf-ease-base);
-  animation: rest-card-in 0.4s var(--hf-ease-base) both;
+  animation: rest-card-in var(--hf-motion-2xl) var(--hf-ease-base) both;
 }
 
 .sleep-record-card:hover {

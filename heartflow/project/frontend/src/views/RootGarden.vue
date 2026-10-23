@@ -839,7 +839,7 @@ header {
   padding: var(--hf-s-sm) var(--hf-s-md);
   z-index: var(--hf-z-local);
   pointer-events: none;
-  animation: fade-in 0.12s var(--hf-ease-base);
+  animation: fade-in calc(var(--hf-motion-sm) - 30ms) var(--hf-ease-base);
 }
 .tt-header {
   font-size: var(--hf-f-sm);

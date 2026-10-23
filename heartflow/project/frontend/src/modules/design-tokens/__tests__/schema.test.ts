@@ -24,9 +24,9 @@ function makeState(): DesignTokenState {
 }
 
 describe('设计令牌 · 刻度定义', () => {
-  it('刻度族齐全：圆角/间距/字号/控件/图标/层级', () => {
+  it('刻度族齐全：圆角/间距/字号/控件/图标/层级/动效/字重', () => {
     const groups = new Set(TOKEN_DEFS.map((d) => d.group))
-    expect([...groups].sort()).toEqual(['control', 'font', 'icon', 'radius', 'space', 'zindex'])
+    expect([...groups].sort()).toEqual(['control', 'font', 'icon', 'motion', 'radius', 'space', 'weight', 'zindex'])
   })
 
   it('所有令牌默认值与变量名唯一', () => {

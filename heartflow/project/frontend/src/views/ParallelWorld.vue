@@ -811,7 +811,7 @@ section {
 .pw-fork-branch {
   position: relative;
   padding-bottom: var(--hf-s-lg);
-  animation: branch-grow 0.6s var(--hf-ease-out) both;
+  animation: branch-grow var(--hf-motion-3xl) var(--hf-ease-out) both;
   animation-delay: calc(var(--branch-index, 0) * 0.1s);
 }
 

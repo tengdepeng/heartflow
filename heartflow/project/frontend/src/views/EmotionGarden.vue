@@ -3256,7 +3256,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   background: rgba(24, 20, 18, 0.88);
   border: 1px solid rgba(var(--accent-rgb), 0.18);
   backdrop-filter: blur(12px);
-  animation: care-slide-in 0.6s var(--hf-ease-expo) forwards;
+  animation: care-slide-in var(--hf-motion-3xl) var(--hf-ease-expo) forwards;
 }
 
 @keyframes care-slide-in {

@@ -326,14 +326,14 @@ onUnmounted(() => {
 
 /* ---- 内部区块入场错位动画 ---- */
 .entrance-hall > section {
-  animation: entrance-rise 0.5s var(--hf-ease-smooth) both;
+  animation: entrance-rise calc(var(--hf-motion-2xl) + 100ms) var(--hf-ease-smooth) both;
 }
-.entrance-hall > section:nth-of-type(1) { animation-delay: 0.04s; }
-.entrance-hall > section:nth-of-type(2) { animation-delay: 0.10s; }
-.entrance-hall > section:nth-of-type(3) { animation-delay: 0.16s; }
-.entrance-hall > section:nth-of-type(4) { animation-delay: 0.22s; }
-.entrance-hall > section:nth-of-type(5) { animation-delay: 0.28s; }
-.entrance-hall > section:nth-of-type(6) { animation-delay: 0.34s; }
+.entrance-hall > section:nth-of-type(1) { animation-delay: calc(var(--hf-motion-xs) - 60ms); }
+.entrance-hall > section:nth-of-type(2) { animation-delay: var(--hf-motion-xs); }
+.entrance-hall > section:nth-of-type(3) { animation-delay: calc(var(--hf-motion-sm) + 10ms); }
+.entrance-hall > section:nth-of-type(4) { animation-delay: calc(var(--hf-motion-lg) - 30ms); }
+.entrance-hall > section:nth-of-type(5) { animation-delay: calc(var(--hf-motion-xl) - 20ms); }
+.entrance-hall > section:nth-of-type(6) { animation-delay: calc(var(--hf-motion-xl) + 40ms); }
 
 @keyframes entrance-rise {
   from { opacity: 0; transform: translateY(14px); }

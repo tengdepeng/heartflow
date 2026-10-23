@@ -528,7 +528,7 @@ onMounted(() => {
   background: rgba(240, 192, 64, 0.06);
   border: 1px solid rgba(240, 192, 64, 0.15);
   margin-bottom: var(--hf-s-xs);
-  animation: dfa-freshness-enter 0.4s var(--hf-ease-out);
+  animation: dfa-freshness-enter var(--hf-motion-2xl) var(--hf-ease-out);
 }
 .dfa-freshness-icon {
   font-size: var(--hf-icon-micro);
@@ -553,7 +553,7 @@ onMounted(() => {
   padding: var(--hf-s-3xl) var(--hf-s-xl) var(--hf-s-xl);
   position: relative;
   z-index: var(--hf-z-raised);
-  animation: dfa-iron-law-enter 0.6s var(--hf-ease-out) 0.3s both;
+  animation: dfa-iron-law-enter var(--hf-motion-3xl) var(--hf-ease-out) var(--hf-motion-xl) both;
 }
 .dfa-iron-law-line {
   width: 40px;

@@ -1019,7 +1019,7 @@ function pct(n: number): number {
 .pav-float--1 { animation-delay: 0s; animation-duration: 7s; }
 .pav-float--2 { animation-delay: 1.5s; animation-duration: 9s; }
 .pav-float--3 { animation-delay: 3s; animation-duration: 8s; }
-.pav-float--4 { animation-delay: 0.8s; animation-duration: 10s; }
+.pav-float--4 { animation-delay: calc(var(--hf-motion-3xl) + 200ms); animation-duration: 10s; }
 .pav-float--5 { animation-delay: 2.2s; animation-duration: 7.5s; }
 .pav-float--6 { animation-delay: 4s; animation-duration: 8.5s; }
 .pav-float--7 { animation-delay: 1s; animation-duration: 9.5s; }

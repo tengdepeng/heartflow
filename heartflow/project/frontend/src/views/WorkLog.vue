@@ -881,10 +881,10 @@ function navigateToRoom(key: string) {
 .wl-particle--1 { animation-delay: 0s; animation-duration: 5.5s; }
 .wl-particle--2 { animation-delay: 1s; animation-duration: 7s; }
 .wl-particle--3 { animation-delay: 2s; animation-duration: 6s; }
-.wl-particle--4 { animation-delay: 0.5s; animation-duration: 8s; }
+.wl-particle--4 { animation-delay: calc(var(--hf-motion-2xl) + 100ms); animation-duration: 8s; }
 .wl-particle--5 { animation-delay: 1.5s; animation-duration: 5.8s; }
 .wl-particle--6 { animation-delay: 3s; animation-duration: 7.5s; }
-.wl-particle--7 { animation-delay: 0.8s; animation-duration: 6.5s; }
+.wl-particle--7 { animation-delay: calc(var(--hf-motion-3xl) + 200ms); animation-duration: 6.5s; }
 .wl-particle--8 { animation-delay: 2.5s; animation-duration: 5.2s; }
 @keyframes wlParticleFloat {
   0%, 100% { transform: translateY(0) scale(1); opacity: 0.06; }

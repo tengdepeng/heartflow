@@ -367,7 +367,7 @@ onMounted(() => {
 
 /* ===== Phase 2: Bouncing ===== */
 .phase-bouncing {
-  animation: crystal-bounce 0.8s var(--hf-ease-base) forwards;
+  animation: crystal-bounce calc(var(--hf-motion-3xl) + 200ms) var(--hf-ease-base) forwards;
 }
 
 @keyframes crystal-bounce {

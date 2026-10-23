@@ -304,9 +304,9 @@ onMounted(() => { evaluate() })
 /* 入场动画 */
 .view-entrance .enter-from [data-enter] { opacity: 0; transform: translateY(16px); transition: opacity calc(var(--hf-motion-2xl) + 100ms) var(--hf-ease-base), transform calc(var(--hf-motion-2xl) + 100ms) var(--hf-ease-base); }
 .view-entrance .enter-to [data-enter] { opacity: 1; transform: translateY(0); }
-.view-entrance .enter-to [data-enter]:nth-child(2) { transition-delay: 0.08s; }
-.view-entrance .enter-to [data-enter]:nth-child(3) { transition-delay: 0.16s; }
-.view-entrance .enter-to [data-enter]:nth-child(4) { transition-delay: 0.24s; }
+.view-entrance .enter-to [data-enter]:nth-child(2) { transition-delay: calc(var(--hf-motion-xs) - 20ms); }
+.view-entrance .enter-to [data-enter]:nth-child(3) { transition-delay: calc(var(--hf-motion-sm) + 10ms); }
+.view-entrance .enter-to [data-enter]:nth-child(4) { transition-delay: calc(var(--hf-motion-md) + 40ms); }
 
 .sr-ambient { position: fixed; inset: 0; pointer-events: none; z-index: var(--hf-z-base); overflow: hidden; }
 .sr-glow { position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.18; }

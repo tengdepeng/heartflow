@@ -549,12 +549,12 @@ onMounted(() => {
 
 /* ---- 内部区块入场错位动画 ---- */
 .courtyard-content > * {
-  animation: courtyard-rise 0.5s var(--hf-ease-smooth) both;
+  animation: courtyard-rise calc(var(--hf-motion-2xl) + 100ms) var(--hf-ease-smooth) both;
 }
-.courtyard-content > *:nth-child(1) { animation-delay: 0.04s; }
-.courtyard-content > *:nth-child(2) { animation-delay: 0.10s; }
-.courtyard-content > *:nth-child(3) { animation-delay: 0.16s; }
-.courtyard-content > *:nth-child(4) { animation-delay: 0.22s; }
+.courtyard-content > *:nth-child(1) { animation-delay: calc(var(--hf-motion-xs) - 60ms); }
+.courtyard-content > *:nth-child(2) { animation-delay: var(--hf-motion-xs); }
+.courtyard-content > *:nth-child(3) { animation-delay: calc(var(--hf-motion-sm) + 10ms); }
+.courtyard-content > *:nth-child(4) { animation-delay: calc(var(--hf-motion-lg) - 30ms); }
 
 @keyframes courtyard-rise {
   from { opacity: 0; transform: translateY(14px); }

@@ -648,7 +648,7 @@ onMounted(() => { loadTalks() })
 }
 
 .asm-mirror-surface.rippling {
-  animation: asm-ripple 0.6s var(--hf-ease-out);
+  animation: asm-ripple var(--hf-motion-3xl) var(--hf-ease-out);
 }
 
 @keyframes asm-ripple {

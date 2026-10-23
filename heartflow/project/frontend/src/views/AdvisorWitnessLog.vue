@@ -351,7 +351,7 @@ function handleClear() {
   display: flex;
   gap: var(--hf-s-lg);
   padding: var(--hf-s-sm) 0;
-  animation: tl-fade-in 0.4s var(--hf-ease-base) both;
+  animation: tl-fade-in var(--hf-motion-2xl) var(--hf-ease-base) both;
   animation-delay: var(--tl-delay, 0s);
   position: relative;
 }

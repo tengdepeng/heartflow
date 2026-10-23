@@ -494,14 +494,14 @@ onMounted(() => {
 
 /* ---- 内部区块入场错位动画 ---- */
 .study-content > *:not(.detail-overlay) {
-  animation: study-rise 0.5s var(--hf-ease-smooth) both;
+  animation: study-rise calc(var(--hf-motion-2xl) + 100ms) var(--hf-ease-smooth) both;
 }
-.study-content > *:not(.detail-overlay):nth-child(1) { animation-delay: 0.04s; }
-.study-content > *:not(.detail-overlay):nth-child(2) { animation-delay: 0.10s; }
-.study-content > *:not(.detail-overlay):nth-child(3) { animation-delay: 0.16s; }
-.study-content > *:not(.detail-overlay):nth-child(4) { animation-delay: 0.22s; }
-.study-content > *:not(.detail-overlay):nth-child(5) { animation-delay: 0.28s; }
-.study-content > *:not(.detail-overlay):nth-child(6) { animation-delay: 0.34s; }
+.study-content > *:not(.detail-overlay):nth-child(1) { animation-delay: calc(var(--hf-motion-xs) - 60ms); }
+.study-content > *:not(.detail-overlay):nth-child(2) { animation-delay: var(--hf-motion-xs); }
+.study-content > *:not(.detail-overlay):nth-child(3) { animation-delay: calc(var(--hf-motion-sm) + 10ms); }
+.study-content > *:not(.detail-overlay):nth-child(4) { animation-delay: calc(var(--hf-motion-lg) - 30ms); }
+.study-content > *:not(.detail-overlay):nth-child(5) { animation-delay: calc(var(--hf-motion-xl) - 20ms); }
+.study-content > *:not(.detail-overlay):nth-child(6) { animation-delay: calc(var(--hf-motion-xl) + 40ms); }
 
 @keyframes study-rise {
   from { opacity: 0; transform: translateY(14px); }

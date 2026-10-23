@@ -418,7 +418,7 @@ onUnmounted(() => {
   align-items: center;
   justify-content: center;
   gap: var(--hf-s-sm);
-  animation: ritualCompleteFadeIn 0.5s var(--hf-ease-base);
+  animation: ritualCompleteFadeIn calc(var(--hf-motion-2xl) + 100ms) var(--hf-ease-base);
 }
 
 .complete-icon {

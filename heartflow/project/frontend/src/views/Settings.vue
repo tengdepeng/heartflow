@@ -2581,15 +2581,15 @@ const astrolabeSearchStyles = ASTROLABE_SEARCH_STYLES
 }
 
 .settings-section {
-  animation: sectionFadeIn 0.5s var(--hf-ease-out) both;
+  animation: sectionFadeIn calc(var(--hf-motion-2xl) + 100ms) var(--hf-ease-out) both;
 }
 
 .settings-section:nth-child(2) {
-  animation-delay: 0.1s;
+  animation-delay: var(--hf-motion-xs);
 }
 
 .settings-section:nth-child(3) {
-  animation-delay: 0.2s;
+  animation-delay: var(--hf-motion-md);
 }
 
 /* =============================================

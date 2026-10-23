@@ -228,7 +228,7 @@ onUnmounted(() => {
 
 .exit-poem {
   opacity: 0;
-  animation: exitPoemFadeIn 1s var(--hf-ease-base) 0.5s forwards;
+  animation: exitPoemFadeIn 1s var(--hf-ease-base) calc(var(--hf-motion-2xl) + 100ms) forwards;
 }
 
 .exit-poem-text {
@@ -253,7 +253,7 @@ onUnmounted(() => {
   align-items: center;
   gap: var(--hf-s-sm);
   opacity: 0;
-  animation: exitPoemFadeIn 0.5s var(--hf-ease-base) 0.3s forwards;
+  animation: exitPoemFadeIn calc(var(--hf-motion-2xl) + 100ms) var(--hf-ease-base) var(--hf-motion-xl) forwards;
 }
 
 .exit-complete-icon {

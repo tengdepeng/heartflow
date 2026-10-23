@@ -1957,7 +1957,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
   background: rgba(var(--bg-card-rgb), 0.3);
   border: 1px solid rgba(var(--accent-rgb), 0.07);
   border-left: 3px solid rgba(var(--accent-rgb), 0.3);
-  animation: relatedFadeIn 0.3s var(--hf-ease-out);
+  animation: relatedFadeIn var(--hf-motion-xl) var(--hf-ease-out);
   transition: all var(--hf-motion-lg) var(--hf-ease-base);
 }
 
@@ -2053,7 +2053,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
   border-radius: var(--hf-r-md);
   background: rgba(var(--bg-card-rgb), 0.4);
   border-left: 2px solid rgba(var(--accent-rgb), 0.3);
-  animation: crsFadeIn 0.3s var(--hf-ease-out);
+  animation: crsFadeIn var(--hf-motion-xl) var(--hf-ease-out);
   transition: all var(--hf-motion-lg) var(--hf-ease-base);
 }
 
@@ -2170,7 +2170,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
   background: rgba(var(--bg-card-rgb), 0.45);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
   box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08), inset 0 0 16px rgba(var(--accent-rgb), 0.02);
-  animation: journalFadeIn 0.3s var(--hf-ease-out);
+  animation: journalFadeIn var(--hf-motion-xl) var(--hf-ease-out);
 }
 
 @keyframes journalFadeIn {
@@ -2276,7 +2276,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
 .journal-saved-hint {
   font-size: var(--hf-f-xs);
   color: rgba(90, 184, 160, 0.6);
-  animation: journalHintFade 0.3s var(--hf-ease-out);
+  animation: journalHintFade var(--hf-motion-xl) var(--hf-ease-out);
 }
 
 @keyframes journalHintFade {
@@ -2313,7 +2313,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
   background: rgba(var(--bg-card-rgb), 0.35);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
-  animation: reviewFadeIn 0.3s var(--hf-ease-out);
+  animation: reviewFadeIn var(--hf-motion-xl) var(--hf-ease-out);
 }
 
 @keyframes reviewFadeIn {
@@ -2531,7 +2531,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
   background: rgba(var(--bg-card-rgb), 0.45);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
   box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
-  animation: reviewFadeIn 0.3s var(--hf-ease-out);
+  animation: reviewFadeIn var(--hf-motion-xl) var(--hf-ease-out);
 }
 
 .batch-header {
@@ -2886,7 +2886,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
   border-radius: var(--hf-r-md);
   background: rgba(var(--bg-card-rgb), 0.5);
   border: 1px solid rgba(var(--accent-rgb), 0.06);
-  animation: reviewFadeIn 0.3s var(--hf-ease-out);
+  animation: reviewFadeIn var(--hf-motion-xl) var(--hf-ease-out);
 }
 
 /* ---- 标签趋势（近7天）---- */

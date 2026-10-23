@@ -1154,7 +1154,7 @@ onUnmounted(() => {
   font-size: var(--hf-f-xl);
   color: rgba(var(--accent-rgb), 0.6);
   text-shadow: 0 0 12px rgba(var(--accent-rgb), 0.2);
-  animation: heart-beat 0.8s var(--hf-ease-in-out) infinite;
+  animation: heart-beat calc(var(--hf-motion-3xl) + 200ms) var(--hf-ease-in-out) infinite;
   z-index: calc(var(--hf-z-local) - 8);
 }
 
@@ -1387,7 +1387,7 @@ onUnmounted(() => {
   -webkit-backdrop-filter: blur(10px);
   pointer-events: auto;
   overflow: hidden;
-  animation: note-card-appear 0.6s var(--hf-ease-out);
+  animation: note-card-appear var(--hf-motion-3xl) var(--hf-ease-out);
 }
 
 /* 纸片顶部边缘微光 */

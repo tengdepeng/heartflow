@@ -253,7 +253,7 @@ defineExpose({ open: () => setOpen(true, 'left'), close: () => close() })
     rgba(var(--hf-black-rgb), 0.34) 45%,
     rgba(var(--hf-black-rgb), 0.28) 100%
   );
-  animation: gdd-mask-in 0.24s var(--hf-ease-out);
+  animation: gdd-mask-in calc(var(--hf-motion-md) + 40ms) var(--hf-ease-out);
 }
 
 /* ---------- 面板：玻璃质感沿用 .hf-glass 基类，此处只补布局 / 边缘质感 / 入场形式 ---------- */
@@ -345,8 +345,8 @@ defineExpose({ open: () => setOpen(true, 'left'), close: () => close() })
 .gdd-body::-webkit-scrollbar-thumb:hover { background: var(--glass-border-strong); }
 
 /* ---------- 入场/退场：sheet 风格缓动，末段明显减速，落地更稳 ---------- */
-.gdd-enter-active { animation: gdd-in 0.34s cubic-bezier(0.32, 0.72, 0, 1); }
-.gdd-leave-active { animation: gdd-in 0.24s cubic-bezier(0.4, 0, 1, 1) reverse; }
+.gdd-enter-active { animation: gdd-in calc(var(--hf-motion-xl) + 40ms) cubic-bezier(0.32, 0.72, 0, 1); }
+.gdd-leave-active { animation: gdd-in calc(var(--hf-motion-md) + 40ms) cubic-bezier(0.4, 0, 1, 1) reverse; }
 @keyframes gdd-in {
   from { opacity: 0; transform: translateY(-100%); }
   to { opacity: 1; transform: translateY(0); }

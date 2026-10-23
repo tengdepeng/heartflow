@@ -162,7 +162,7 @@ function reset() {
   max-width: 100%;
   max-height: 100%;
   object-fit: contain;
-  transition: transform 0.15s var(--hf-ease-base);
+  transition: transform var(--hf-motion-sm) var(--hf-ease-base);
 }
 .pd-edit-row {
   display: flex;

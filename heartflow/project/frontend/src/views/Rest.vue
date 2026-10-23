@@ -1139,7 +1139,7 @@ const restTips: RestTip[] = [
   gap: var(--hf-s-md);
   z-index: var(--hf-z-raised);
   position: relative;
-  animation: rest-card-in 0.3s var(--hf-ease-base) both;
+  animation: rest-card-in var(--hf-motion-xl) var(--hf-ease-base) both;
 }
 
 .rest-form-row {
@@ -1397,7 +1397,7 @@ const restTips: RestTip[] = [
   border: 1px solid var(--card-border);
   border-radius: var(--hf-r-sm);
   transition: all var(--hf-motion-lg) var(--hf-ease-base);
-  animation: rest-card-in 0.4s var(--hf-ease-base) both;
+  animation: rest-card-in var(--hf-motion-2xl) var(--hf-ease-base) both;
   animation-delay: var(--break-delay);
 }
 
@@ -1459,7 +1459,7 @@ const restTips: RestTip[] = [
   border: 1px solid var(--card-border);
   border-radius: var(--hf-r-sm);
   transition: all var(--hf-motion-lg) var(--hf-ease-base);
-  animation: rest-card-in 0.4s var(--hf-ease-base) both;
+  animation: rest-card-in var(--hf-motion-2xl) var(--hf-ease-base) both;
   animation-delay: var(--tip-delay);
 }
 
@@ -1496,7 +1496,7 @@ const restTips: RestTip[] = [
   align-items: center;
   justify-content: center;
   z-index: var(--hf-z-dialog);
-  animation: modal-fade-in 0.2s var(--hf-ease-base);
+  animation: modal-fade-in var(--hf-motion-md) var(--hf-ease-base);
 }
 
 @keyframes modal-fade-in {
@@ -1513,7 +1513,7 @@ const restTips: RestTip[] = [
   padding: var(--hf-s-2xl) var(--hf-s-2xl);
   max-height: 86vh;
   overflow-y: auto;
-  animation: modal-scale-in 0.25s var(--hf-ease-base);
+  animation: modal-scale-in var(--hf-motion-lg) var(--hf-ease-base);
 }
 
 @keyframes modal-scale-in {
@@ -1796,7 +1796,7 @@ const restTips: RestTip[] = [
   border-radius: var(--hf-r-md);
   background: var(--card-bg);
   border: 1px solid var(--card-border);
-  animation: stroll-fade-in 0.3s var(--hf-ease-base);
+  animation: stroll-fade-in var(--hf-motion-xl) var(--hf-ease-base);
 }
 
 @keyframes stroll-fade-in {

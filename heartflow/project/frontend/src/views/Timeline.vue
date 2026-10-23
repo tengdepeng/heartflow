@@ -841,21 +841,21 @@ onUnmounted(stopReplay)
 
 /* 片段入场交错动画 */
 .river-scroll :deep(.fragment) {
-  animation: staggerIn 0.4s var(--hf-ease-base) both;
+  animation: staggerIn var(--hf-motion-2xl) var(--hf-ease-base) both;
 }
 
 /* 用 nth-child 实现交错延迟 */
 .river-scroll :deep(.fragment):nth-child(2)  { animation-delay: 0.02s; }
-.river-scroll :deep(.fragment):nth-child(3)  { animation-delay: 0.04s; }
-.river-scroll :deep(.fragment):nth-child(4)  { animation-delay: 0.06s; }
-.river-scroll :deep(.fragment):nth-child(5)  { animation-delay: 0.08s; }
-.river-scroll :deep(.fragment):nth-child(6)  { animation-delay: 0.10s; }
-.river-scroll :deep(.fragment):nth-child(7)  { animation-delay: 0.12s; }
-.river-scroll :deep(.fragment):nth-child(8)  { animation-delay: 0.14s; }
-.river-scroll :deep(.fragment):nth-child(9)  { animation-delay: 0.16s; }
-.river-scroll :deep(.fragment):nth-child(10) { animation-delay: 0.18s; }
-.river-scroll :deep(.fragment):nth-child(11) { animation-delay: 0.20s; }
-.river-scroll :deep(.fragment):nth-child(12) { animation-delay: 0.22s; }
+.river-scroll :deep(.fragment):nth-child(3)  { animation-delay: calc(var(--hf-motion-xs) - 60ms); }
+.river-scroll :deep(.fragment):nth-child(4)  { animation-delay: calc(var(--hf-motion-xs) - 40ms); }
+.river-scroll :deep(.fragment):nth-child(5)  { animation-delay: calc(var(--hf-motion-xs) - 20ms); }
+.river-scroll :deep(.fragment):nth-child(6)  { animation-delay: var(--hf-motion-xs); }
+.river-scroll :deep(.fragment):nth-child(7)  { animation-delay: calc(var(--hf-motion-sm) - 30ms); }
+.river-scroll :deep(.fragment):nth-child(8)  { animation-delay: calc(var(--hf-motion-sm) - 10ms); }
+.river-scroll :deep(.fragment):nth-child(9)  { animation-delay: calc(var(--hf-motion-sm) + 10ms); }
+.river-scroll :deep(.fragment):nth-child(10) { animation-delay: calc(var(--hf-motion-md) - 20ms); }
+.river-scroll :deep(.fragment):nth-child(11) { animation-delay: var(--hf-motion-md); }
+.river-scroll :deep(.fragment):nth-child(12) { animation-delay: calc(var(--hf-motion-lg) - 30ms); }
 
 /* 高亮/暗淡 */
 .frag-highlight {

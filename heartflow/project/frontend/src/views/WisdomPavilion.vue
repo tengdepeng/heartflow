@@ -672,7 +672,7 @@ onMounted(() => {
   position: relative;
   cursor: pointer;
   transition: all var(--hf-motion-md);
-  animation: cardFadeIn 0.4s var(--hf-ease-out) both;
+  animation: cardFadeIn var(--hf-motion-2xl) var(--hf-ease-out) both;
 }
 .wp-answer-card:hover {
   border-color: rgba(var(--accent-rgb), 0.2);
@@ -737,7 +737,7 @@ section h3 {
   border-radius: var(--hf-r-md);
   background: var(--card-bg);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
-  animation: fadeInUp 0.5s var(--hf-ease-out) both;
+  animation: fadeInUp calc(var(--hf-motion-2xl) + 100ms) var(--hf-ease-out) both;
   transition: border-color var(--hf-motion-lg);
   cursor: pointer;
 }

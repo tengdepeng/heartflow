@@ -1324,7 +1324,7 @@ function onThresholdChange(e: Event): void {
   );
   border: 1px solid rgba(var(--accent-rgb), 0.12);
   overflow: hidden;
-  animation: pillar-rise 0.6s var(--hf-ease-out) both;
+  animation: pillar-rise var(--hf-motion-3xl) var(--hf-ease-out) both;
   animation-delay: var(--pillar-delay, 0s);
 }
 
