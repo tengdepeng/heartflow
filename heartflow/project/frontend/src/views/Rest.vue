@@ -1879,7 +1879,7 @@ const restTips: RestTip[] = [
   color: var(--accent, #d4a574);
   min-width: 42px;
 }
-.reminder-title { flex: 1; font-size: var(--hf-f-sm); color: var(--text-high, #e8e0d8); }
+.reminder-title { flex: 1; font-size: var(--hf-f-sm); color: var(--text-high, var(--text-primary)); }
 .reminder-toggle, .reminder-del {
   background: transparent; border: none; cursor: pointer;
   font-size: var(--hf-f-md); padding: var(--hf-s-xxs) var(--hf-s-xs); border-radius: var(--hf-r-xs);
@@ -1898,7 +1898,7 @@ const restTips: RestTip[] = [
   flex: 1; padding: var(--hf-s-sm) var(--hf-s-md); border-radius: var(--hf-r-sm);
   background: var(--hf-overlay-white-2);
   border: 1px solid var(--hf-overlay-white-6);
-  color: var(--text-high, #e8e0d8); font-size: var(--hf-f-sm);
+  color: var(--text-high, var(--text-primary)); font-size: var(--hf-f-sm);
   font-family: inherit; outline: none;
 }
 .hf-input-title:focus { border-color: rgba(var(--accent-rgb), 0.4); }
@@ -1906,7 +1906,7 @@ const restTips: RestTip[] = [
   width: 72px; padding: var(--hf-s-sm) var(--hf-s-sm); border-radius: var(--hf-r-sm);
   background: var(--hf-overlay-white-2);
   border: 1px solid var(--hf-overlay-white-6);
-  color: var(--text-high, #e8e0d8); font-size: var(--hf-f-sm);
+  color: var(--text-high, var(--text-primary)); font-size: var(--hf-f-sm);
   font-family: inherit; outline: none; text-align: center;
 }
 .hf-btn-add {

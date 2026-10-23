@@ -157,7 +157,7 @@ onMounted(refresh)
 
 <style scoped>
 .cleanup-panel {
-  border-top: 1px solid var(--border, rgba(255, 255, 255, 0.08));
+  border-top: 1px solid var(--border, var(--hf-overlay-white-6));
   margin-top: var(--hf-s-lg);
   padding-top: var(--hf-s-lg);
 }
@@ -224,8 +224,8 @@ onMounted(refresh)
   gap: var(--hf-s-md);
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-md);
-  background: var(--bg-secondary, rgba(255, 255, 255, 0.04));
-  border: 1px solid var(--border, rgba(255, 255, 255, 0.06));
+  background: var(--bg-secondary, var(--hf-overlay-white-2));
+  border: 1px solid var(--border, var(--hf-overlay-white-4));
 }
 .cleanup-panel__item--archived {
   opacity: 0.7;
@@ -291,7 +291,7 @@ onMounted(refresh)
   color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 .cleanup-panel__restore-btn {
-  border: 1px solid var(--border, rgba(255, 255, 255, 0.12));
+  border: 1px solid var(--border, var(--hf-overlay-white-8));
   background: transparent;
   color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   border-radius: var(--hf-r-sm);

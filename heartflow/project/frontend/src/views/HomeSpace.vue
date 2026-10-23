@@ -577,7 +577,7 @@ onUnmounted(() => disable3D())
 
 .preset-chip.active {
   background: rgba(var(--accent-rgb), 0.12);
-  border-color: var(--atmos-color, #d4a574);
+  border-color: var(--atmos-color, var(--accent));
   color: var(--accent, #d4a574);
 }
 
@@ -626,7 +626,7 @@ onUnmounted(() => disable3D())
   height: 50%;
   background: radial-gradient(
     ellipse at 30% 40%,
-    color-mix(in srgb, var(--atmos-color, #d4a574) 8%, transparent) 0%,
+    color-mix(in srgb, var(--atmos-color, var(--accent)) 8%, transparent) 0%,
     transparent 60%
   );
   animation: home-breathe calc(7s / var(--hf-breathing-speed, 1)) var(--hf-ease-in-out) infinite;
@@ -768,7 +768,7 @@ onUnmounted(() => disable3D())
   height: 100%;
   border-radius: var(--hf-r-pill);
   background: var(--bg-card);
-  border: 1px solid var(--atmos-color, #d4a574);
+  border: 1px solid var(--atmos-color, var(--accent));
   transition: left calc(var(--hf-motion-xl) + 50ms) var(--hf-ease-smooth),
               width calc(var(--hf-motion-xl) + 50ms) var(--hf-ease-smooth);
   pointer-events: none;
@@ -810,7 +810,7 @@ onUnmounted(() => disable3D())
 }
 
 .scene-tab.active {
-  color: var(--atmos-color, #d4a574);
+  color: var(--atmos-color, var(--accent));
 }
 
 .scene-tab-icon {
@@ -963,7 +963,7 @@ onUnmounted(() => disable3D())
 }
 
 .status-card:hover .status-value {
-  color: var(--atmos-color, #d4a574);
+  color: var(--atmos-color, var(--accent));
 }
 
 .status-label {

@@ -218,7 +218,7 @@ function handleMaxNotifications(e: Event): void {
   flex-direction: column;
   gap: var(--hf-s-md);
   padding: var(--hf-s-md);
-  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.08));
+  border: 1px solid var(--border-color, var(--hf-overlay-white-6));
   border-radius: var(--hf-r-md);
   background: var(--bg-panel, #1a1612);
 }
@@ -243,7 +243,7 @@ function handleMaxNotifications(e: Event): void {
 }
 .ncp-tab {
   padding: var(--hf-s-xs) var(--hf-s-md);
-  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.08));
+  border: 1px solid var(--border-color, var(--hf-overlay-white-6));
   border-radius: var(--hf-r-sm);
   background: transparent;
   color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
@@ -265,7 +265,7 @@ function handleMaxNotifications(e: Event): void {
   padding: var(--hf-s-md) var(--hf-s-md);
   border-radius: var(--hf-r-md);
   background: var(--bg-surface);
-  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.06));
+  border: 1px solid var(--border-color, var(--hf-overlay-white-4));
 }
 .ncp-item-head,
 .ncp-rule-head {
@@ -331,7 +331,7 @@ function handleMaxNotifications(e: Event): void {
   justify-content: center;
   
   padding: var(--hf-s-xs) var(--hf-s-md);
-  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.12));
+  border: 1px solid var(--border-color, var(--hf-overlay-white-8));
   border-radius: var(--hf-r-sm);
   background: transparent;
   color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
@@ -360,7 +360,7 @@ function handleMaxNotifications(e: Event): void {
 }
 .ncp-toggle {
   padding: var(--hf-s-xxs) var(--hf-s-sm);
-  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.12));
+  border: 1px solid var(--border-color, var(--hf-overlay-white-8));
   border-radius: var(--hf-r-sm);
   background: transparent;
   color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
@@ -386,7 +386,7 @@ function handleMaxNotifications(e: Event): void {
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-md);
   background: var(--bg-surface);
-  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.06));
+  border: 1px solid var(--border-color, var(--hf-overlay-white-4));
   font-size: var(--hf-f-sm);
   color: var(--text-primary, #e8e0d8);
   cursor: pointer;
@@ -399,7 +399,7 @@ function handleMaxNotifications(e: Event): void {
 .ncp-pref-row input[type='time'],
 .ncp-pref-row input[type='number'] {
   padding: var(--hf-s-xs) var(--hf-s-sm);
-  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
+  border: 1px solid var(--border-color, var(--hf-overlay-white-7));
   border-radius: var(--hf-r-sm);
   background: var(--hf-overlay-white-2);
   color: var(--text-primary, #e8e0d8);

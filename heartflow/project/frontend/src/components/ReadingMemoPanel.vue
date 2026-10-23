@@ -128,7 +128,7 @@ function formatTime(iso: string): string {
 
 <style scoped>
 .rm-panel {
-  background: var(--card-bg, rgba(255, 255, 255, 0.03));
+  background: var(--card-bg, var(--bg-surface));
   border: 1px solid rgba(var(--accent-rgb, 212, 165, 116), 0.08);
   border-radius: var(--hf-r-lg);
   padding: var(--hf-s-lg);

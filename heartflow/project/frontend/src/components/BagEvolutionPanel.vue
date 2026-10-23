@@ -225,7 +225,7 @@ function evolve(p: EvolutionPath) {
   flex-direction: column;
   gap: var(--hf-s-md);
   padding: var(--hf-s-md);
-  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.08));
+  border: 1px solid var(--border-color, var(--hf-overlay-white-6));
   border-radius: var(--hf-r-md);
   background: var(--bg-panel, #1a1612);
 }
@@ -265,7 +265,7 @@ function evolve(p: EvolutionPath) {
 .bep-input {
   flex: 1;
   padding: var(--hf-s-xs) var(--hf-s-sm);
-  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
+  border: 1px solid var(--border-color, var(--hf-overlay-white-7));
   border-radius: var(--hf-r-md);
   background: var(--bg-surface);
   color: var(--text-primary, #e8e0d8);
@@ -277,7 +277,7 @@ function evolve(p: EvolutionPath) {
 }
 .bep-btn {
   padding: var(--hf-s-xs) var(--hf-s-md);
-  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
+  border: 1px solid var(--border-color, var(--hf-overlay-white-7));
   border-radius: var(--hf-r-md);
   background: transparent;
   color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
@@ -318,7 +318,7 @@ function evolve(p: EvolutionPath) {
   padding: var(--hf-s-sm);
   border-radius: var(--hf-r-md);
   background: var(--hf-overlay-white-1);
-  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.06));
+  border: 1px solid var(--border-color, var(--hf-overlay-white-4));
 }
 .bep-stat-value {
   font-size: var(--hf-f-md);
@@ -374,7 +374,7 @@ function evolve(p: EvolutionPath) {
   padding: var(--hf-s-sm) var(--hf-s-sm);
   border-radius: var(--hf-r-md);
   background: var(--hf-overlay-white-1);
-  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.07));
+  border: 1px solid var(--border-color, var(--hf-overlay-white-5));
 }
 .bep-avail-icon {
   font-size: var(--hf-icon-sm);
@@ -401,7 +401,7 @@ function evolve(p: EvolutionPath) {
   padding: var(--hf-s-sm);
   border-radius: var(--hf-r-md);
   background: var(--hf-overlay-white-1);
-  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.07));
+  border: 1px solid var(--border-color, var(--hf-overlay-white-5));
 }
 .bep-path-head {
   display: flex;

@@ -453,7 +453,7 @@ function handleNodeClick(nodeId: string): void {
   position: absolute;
   inset: 8px;
   border-radius: 50%;
-  background: var(--node-color, #d4a574);
+  background: var(--node-color, var(--accent));
   box-shadow: 0 0 8px var(--node-color, #d4a574);
   transform: scale(var(--node-scale, 1));
   transition: transform var(--hf-motion-md) var(--hf-ease-base);
@@ -467,7 +467,7 @@ function handleNodeClick(nodeId: string): void {
   position: absolute;
   inset: 2px;
   border-radius: 50%;
-  border: 1.5px solid var(--node-color, #d4a574);
+  border: 1.5px solid var(--node-color, var(--accent));
   opacity: 0.3;
   transform: scale(var(--node-scale, 1));
 }

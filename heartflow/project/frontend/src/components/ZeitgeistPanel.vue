@@ -117,7 +117,7 @@ function toggleAutoCollect(e: Event): void {
   flex-direction: column;
   gap: var(--hf-s-md);
   padding: var(--hf-s-md);
-  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.08));
+  border: 1px solid var(--border-color, var(--hf-overlay-white-6));
   border-radius: var(--hf-r-md);
   background: var(--bg-panel, #1a1612);
 }
@@ -185,7 +185,7 @@ function toggleAutoCollect(e: Event): void {
   align-items: center;
   gap: var(--hf-s-xxs);
   padding: var(--hf-s-xs) var(--hf-s-xs);
-  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.08));
+  border: 1px solid var(--border-color, var(--hf-overlay-white-6));
   border-radius: var(--hf-r-sm);
   background: transparent;
   color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
@@ -214,7 +214,7 @@ function toggleAutoCollect(e: Event): void {
   align-items: center;
   gap: var(--hf-s-xxs);
   padding: var(--hf-s-xs) var(--hf-s-sm);
-  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.08));
+  border: 1px solid var(--border-color, var(--hf-overlay-white-6));
   border-radius: var(--hf-r-sm);
   background: transparent;
   color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));

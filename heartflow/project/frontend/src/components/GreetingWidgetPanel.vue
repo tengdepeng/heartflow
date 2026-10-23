@@ -259,7 +259,7 @@ function resetWidgets() {
   flex-direction: column;
   gap: var(--hf-s-md);
   padding: var(--hf-s-md);
-  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.08));
+  border: 1px solid var(--border-color, var(--hf-overlay-white-6));
   border-radius: var(--hf-r-md);
   background: var(--bg-panel, #1a1612);
 }
@@ -318,7 +318,7 @@ function resetWidgets() {
   justify-content: center;
   
   padding: var(--hf-s-xs) var(--hf-s-sm);
-  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
+  border: 1px solid var(--border-color, var(--hf-overlay-white-7));
   border-radius: var(--hf-r-md);
   background: transparent;
   color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
@@ -344,7 +344,7 @@ function resetWidgets() {
   padding: var(--hf-s-sm);
   border-radius: var(--hf-r-md);
   background: var(--bg-surface);
-  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.08));
+  border: 1px solid var(--border-color, var(--hf-overlay-white-6));
 }
 .gwp-preview-msg {
   font-size: var(--hf-f-sm);
@@ -357,7 +357,7 @@ function resetWidgets() {
 }
 .gwp-btn {
   padding: var(--hf-s-xs) var(--hf-s-md);
-  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
+  border: 1px solid var(--border-color, var(--hf-overlay-white-7));
   border-radius: var(--hf-r-md);
   background: transparent;
   color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
@@ -394,7 +394,7 @@ function resetWidgets() {
   padding: var(--hf-s-sm);
   border-radius: var(--hf-r-md);
   background: var(--hf-overlay-white-1);
-  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.06));
+  border: 1px solid var(--border-color, var(--hf-overlay-white-4));
 }
 .gwp-stat-value {
   font-size: var(--hf-f-md);
@@ -417,7 +417,7 @@ function resetWidgets() {
   padding: var(--hf-s-sm) var(--hf-s-sm);
   border-radius: var(--hf-r-md);
   background: var(--hf-overlay-white-1);
-  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.07));
+  border: 1px solid var(--border-color, var(--hf-overlay-white-5));
 }
 .gwp-widget-icon {
   font-size: var(--hf-icon-sm);
@@ -445,7 +445,7 @@ function resetWidgets() {
 }
 .gwp-widget-controls select {
   padding: var(--hf-s-xxs) var(--hf-s-xs);
-  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
+  border: 1px solid var(--border-color, var(--hf-overlay-white-7));
   border-radius: var(--hf-r-sm);
   background: var(--bg-surface);
   color: var(--text-primary, #e8e0d8);

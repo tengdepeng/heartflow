@@ -519,7 +519,7 @@ function addMemory() {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--point-color, #d4a574);
+  background: var(--point-color, var(--accent));
   position: relative;
   z-index: calc(var(--hf-z-local) - 8);
   transition: box-shadow var(--hf-motion-xl) var(--hf-ease-base);

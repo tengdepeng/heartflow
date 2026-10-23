@@ -3702,7 +3702,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   padding: var(--hf-s-xs) var(--hf-s-md); border-radius: var(--hf-r-sm);
   background: var(--hf-overlay-white-2);
   border: 1px solid var(--hf-overlay-white-6);
-  color: var(--fg-muted, #8a8a8a); font-size: var(--hf-f-xs);
+  color: var(--fg-muted, var(--text-muted-alt)); font-size: var(--hf-f-xs);
   cursor: pointer; transition: all var(--hf-motion-sm);
 }
 .sc-opt:hover { background: var(--hf-overlay-white-6); color: var(--fg, #c4c4c4); }
@@ -3710,7 +3710,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
 .sc-actions { display: flex; gap: var(--hf-s-sm); margin-top: var(--hf-s-lg); justify-content: flex-end; }
 .sc-submit { padding: var(--hf-s-sm) var(--hf-s-lg); border-radius: var(--hf-r-md); background: rgba(var(--accent-rgb), 0.22); border: 1px solid rgba(var(--accent-rgb), 0.4); color: #e0c89a; font-size: var(--hf-f-sm); cursor: pointer; }
 .sc-submit:hover { background: rgba(var(--accent-rgb), 0.32); }
-.sc-cancel { padding: var(--hf-s-sm) var(--hf-s-md); border-radius: var(--hf-r-md); background: transparent; border: 1px solid var(--hf-overlay-white-7); color: var(--fg-muted, #8a8a8a); font-size: var(--hf-f-sm); cursor: pointer; }
+.sc-cancel { padding: var(--hf-s-sm) var(--hf-s-md); border-radius: var(--hf-r-md); background: transparent; border: 1px solid var(--hf-overlay-white-7); color: var(--fg-muted, var(--text-muted-alt)); font-size: var(--hf-f-sm); cursor: pointer; }
 .sc-cancel:hover { color: var(--fg, #c4c4c4); border-color: rgba(255, 255, 255, 0.2); }
 .sc-result { text-align: center; padding: var(--hf-s-md) var(--hf-s-sm); }
 .sc-band { margin-bottom: var(--hf-s-md); }

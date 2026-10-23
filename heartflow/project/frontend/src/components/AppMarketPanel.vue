@@ -264,7 +264,7 @@ function formatTime(ts: string): string {
   flex-direction: column;
   gap: var(--hf-s-md);
   padding: var(--hf-s-md);
-  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.08));
+  border: 1px solid var(--border-color, var(--hf-overlay-white-6));
   border-radius: var(--hf-r-md);
   background: var(--bg-panel, #1a1612);
 }
@@ -289,7 +289,7 @@ function formatTime(ts: string): string {
 }
 .amp-tab {
   padding: var(--hf-s-xs) var(--hf-s-md);
-  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.08));
+  border: 1px solid var(--border-color, var(--hf-overlay-white-6));
   border-radius: var(--hf-r-sm);
   background: transparent;
   color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
@@ -343,7 +343,7 @@ function formatTime(ts: string): string {
   justify-content: center;
   
   padding: var(--hf-s-xxs) var(--hf-s-sm);
-  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.08));
+  border: 1px solid var(--border-color, var(--hf-overlay-white-6));
   border-radius: var(--hf-r-md);
   background: transparent;
   color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
@@ -361,7 +361,7 @@ function formatTime(ts: string): string {
   flex: 1;
   min-width: 140px;
   padding: var(--hf-s-xs) var(--hf-s-sm);
-  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
+  border: 1px solid var(--border-color, var(--hf-overlay-white-7));
   border-radius: var(--hf-r-sm);
   background: var(--hf-overlay-white-2);
   color: var(--text-primary, #e8e0d8);
@@ -369,7 +369,7 @@ function formatTime(ts: string): string {
 }
 .amp-sort {
   padding: var(--hf-s-xs) var(--hf-s-sm);
-  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
+  border: 1px solid var(--border-color, var(--hf-overlay-white-7));
   border-radius: var(--hf-r-sm);
   background: var(--hf-overlay-white-2);
   color: var(--text-primary, #e8e0d8);
@@ -392,7 +392,7 @@ function formatTime(ts: string): string {
   padding: var(--hf-s-md) var(--hf-s-md);
   border-radius: var(--hf-r-md);
   background: var(--bg-surface);
-  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.06));
+  border: 1px solid var(--border-color, var(--hf-overlay-white-4));
 }
 .amp-item-head {
   display: flex;
@@ -455,7 +455,7 @@ function formatTime(ts: string): string {
   justify-content: center;
   
   padding: var(--hf-s-xs) var(--hf-s-md);
-  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.12));
+  border: 1px solid var(--border-color, var(--hf-overlay-white-8));
   border-radius: var(--hf-r-sm);
   background: transparent;
   color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));

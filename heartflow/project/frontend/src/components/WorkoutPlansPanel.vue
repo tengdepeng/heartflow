@@ -150,7 +150,7 @@ function difficultyLabel(d: string) {
   padding: var(--hf-s-lg) var(--hf-s-xl);
   border-radius: var(--hf-r-lg);
   background: var(--card-bg, rgba(18, 14, 11, 0.6));
-  border: 1px solid var(--border, rgba(255, 255, 255, 0.08));
+  border: 1px solid var(--border, var(--hf-overlay-white-6));
 }
 .wpp-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--hf-s-md); margin-bottom: var(--hf-s-md); }
 .wpp-title-wrap { display: flex; flex-direction: column; gap: var(--hf-s-xxs); }
@@ -169,7 +169,7 @@ function difficultyLabel(d: string) {
 .wpp-today-note { margin: var(--hf-s-xs) 0 0; font-size: var(--hf-f-xs); color: rgba(232, 221, 208, 0.4); }
 
 .wpp-list { display: flex; flex-direction: column; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-md); }
-.wpp-plan { padding: var(--hf-s-md); border-radius: var(--hf-r-md); background: var(--bg-card, rgba(255,255,255,0.03)); border: 1px solid var(--hf-overlay-white-4); }
+.wpp-plan { padding: var(--hf-s-md); border-radius: var(--hf-r-md); background: var(--bg-card, var(--bg-surface)); border: 1px solid var(--hf-overlay-white-4); }
 .wpp-plan.active { border-color: rgba(var(--accent-rgb), 0.35); background: rgba(var(--accent-rgb), 0.05); }
 .wpp-plan-head { display: flex; align-items: flex-start; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-sm); }
 .wpp-plan-icon { font-size: var(--hf-icon-sm); flex-shrink: 0; }
@@ -194,12 +194,12 @@ function difficultyLabel(d: string) {
 .wpp-form-row { display: flex; gap: var(--hf-s-sm); }
 .wpp-input {
   flex: 1; padding: var(--hf-s-sm) var(--hf-s-sm); border: 1px solid rgba(var(--accent-rgb), 0.12); border-radius: var(--hf-r-sm);
-  background: var(--bg-card, rgba(255,255,255,0.03)); color: var(--text-high, rgba(var(--text-primary-rgb), 0.88)); font-size: var(--hf-f-xs); font-family: inherit; outline: none;
+  background: var(--bg-card, var(--bg-surface)); color: var(--text-high, rgba(var(--text-primary-rgb), 0.88)); font-size: var(--hf-f-xs); font-family: inherit; outline: none;
 }
 .wpp-input::placeholder { color: rgba(232, 221, 208, 0.3); }
 .wpp-input:focus { border-color: rgba(var(--accent-rgb), 0.35); }
 .wpp-select {
   flex: 1; padding: var(--hf-s-sm) var(--hf-s-sm); border: 1px solid rgba(var(--accent-rgb), 0.12); border-radius: var(--hf-r-sm);
-  background: var(--bg-card, rgba(255,255,255,0.03)); color: var(--text-high, rgba(var(--text-primary-rgb), 0.88)); font-size: var(--hf-f-xs); font-family: inherit; outline: none; cursor: pointer;
+  background: var(--bg-card, var(--bg-surface)); color: var(--text-high, rgba(var(--text-primary-rgb), 0.88)); font-size: var(--hf-f-xs); font-family: inherit; outline: none; cursor: pointer;
 }
 </style>

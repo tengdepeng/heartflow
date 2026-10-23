@@ -519,8 +519,8 @@ onUnmounted(() => {
 }
 
 .mood-btn.active {
-  border-color: var(--mood-color, #d4a574);
-  background: color-mix(in srgb, var(--mood-color, #d4a574) 12%, var(--bg-card));
+  border-color: var(--mood-color, var(--accent));
+  background: color-mix(in srgb, var(--mood-color, var(--accent)) 12%, var(--bg-card));
   box-shadow: 0 0 20px color-mix(in srgb, var(--mood-color, #d4a574) 10%, transparent);
 }
 
@@ -536,7 +536,7 @@ onUnmounted(() => {
 }
 
 .mood-btn.active .mood-label {
-  color: var(--mood-color, #d4a574);
+  color: var(--mood-color, var(--accent));
 }
 
 .today-mood-status {

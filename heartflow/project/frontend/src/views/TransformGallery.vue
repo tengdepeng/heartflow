@@ -600,7 +600,7 @@ function remove(id: string) {
   padding: var(--hf-s-lg);
   border-radius: var(--hf-r-md);
   border: 1px solid;
-  border-left: 3px solid var(--card-accent, #d4a574);
+  border-left: 3px solid var(--card-accent, var(--accent));
   background: var(--card-bg);
   transition: all var(--hf-motion-md);
 }

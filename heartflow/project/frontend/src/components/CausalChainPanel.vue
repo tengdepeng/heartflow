@@ -163,7 +163,7 @@ function emLabel(em: string) {
   padding: var(--hf-s-lg) var(--hf-s-xl);
   border-radius: var(--hf-r-lg);
   background: var(--card-bg, rgba(18, 14, 11, 0.6));
-  border: 1px solid var(--border, rgba(255, 255, 255, 0.08));
+  border: 1px solid var(--border, var(--hf-overlay-white-6));
 }
 .ccp-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--hf-s-md); margin-bottom: var(--hf-s-md); }
 .ccp-title-wrap { display: flex; flex-direction: column; gap: var(--hf-s-xxs); }
@@ -179,7 +179,7 @@ function emLabel(em: string) {
 .ccp-block-label { display: block; font-size: var(--hf-f-xs); letter-spacing: 1px; color: rgba(232, 221, 208, 0.55); margin-bottom: var(--hf-s-sm); }
 
 .ccp-metrics { display: flex; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-md); }
-.ccp-metric { flex: 1; display: flex; flex-direction: column; align-items: center; gap: var(--hf-s-xxs); padding: var(--hf-s-sm) var(--hf-s-xs); border-radius: var(--hf-r-md); background: var(--bg-card, rgba(255,255,255,0.03)); }
+.ccp-metric { flex: 1; display: flex; flex-direction: column; align-items: center; gap: var(--hf-s-xxs); padding: var(--hf-s-sm) var(--hf-s-xs); border-radius: var(--hf-r-md); background: var(--bg-card, var(--bg-surface)); }
 .ccp-metric b { font-size: var(--hf-f-base); font-weight: var(--hf-fw-medium); color: #ecd6b5; }
 .ccp-metric span { font-size: var(--hf-f-micro); color: rgba(232, 221, 208, 0.4); }
 
@@ -191,7 +191,7 @@ function emLabel(em: string) {
 .ccp-growth-tag { font-size: var(--hf-f-xs); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-md); background: rgba(138, 154, 122, 0.12); color: #8a9a7a; }
 
 .ccp-picker { display: flex; gap: var(--hf-s-xs); flex-wrap: wrap; }
-.ccp-pick { display: flex; align-items: center; gap: var(--hf-s-xs); padding: var(--hf-s-xs) var(--hf-s-md); border-radius: var(--hf-r-md); border: 1px solid var(--border, rgba(255,255,255,0.08)); background: transparent; color: rgba(232, 221, 208, 0.6); font-size: var(--hf-f-xs); cursor: pointer; font-family: inherit; transition: all var(--hf-motion-xl); }
+.ccp-pick { display: flex; align-items: center; gap: var(--hf-s-xs); padding: var(--hf-s-xs) var(--hf-s-md); border-radius: var(--hf-r-md); border: 1px solid var(--border, var(--hf-overlay-white-6)); background: transparent; color: rgba(232, 221, 208, 0.6); font-size: var(--hf-f-xs); cursor: pointer; font-family: inherit; transition: all var(--hf-motion-xl); }
 .ccp-pick:hover { border-color: rgba(var(--accent-rgb), 0.25); color: #ecd6b5; }
 .ccp-pick.active { border-color: rgba(var(--accent-rgb), 0.4); background: rgba(var(--accent-rgb), 0.08); color: #ecd6b5; }
 .ccp-pick-part { font-size: var(--hf-f-xs); }

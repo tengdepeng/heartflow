@@ -907,8 +907,8 @@ onUnmounted(() => {
   pointer-events: none;
   border-radius: inherit;
   box-shadow:
-    inset 0 0 60px color-mix(in srgb, var(--glow-color, #d4a574) 30%, transparent),
-    inset 0 0 120px color-mix(in srgb, var(--glow-color, #d4a574) 15%, transparent);
+    inset 0 0 60px color-mix(in srgb, var(--glow-color, var(--accent)) 30%, transparent),
+    inset 0 0 120px color-mix(in srgb, var(--glow-color, var(--accent)) 15%, transparent);
   opacity: 0;
   animation: canvas-glow var(--cb-cycle, 12000ms) var(--hf-ease-in-out) infinite;
   animation-play-state: var(--cb-play, running);

@@ -160,7 +160,7 @@ function shortTime(iso: string): string {
   flex-direction: column;
   gap: var(--hf-s-md);
   padding: var(--hf-s-md);
-  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.08));
+  border: 1px solid var(--border-color, var(--hf-overlay-white-6));
   border-radius: var(--hf-r-md);
   background: var(--bg-panel, #1a1612);
 }
@@ -185,7 +185,7 @@ function shortTime(iso: string): string {
   padding: var(--hf-s-sm);
   border-radius: var(--hf-r-md);
   background: var(--hf-overlay-white-1);
-  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.06));
+  border: 1px solid var(--border-color, var(--hf-overlay-white-4));
 }
 .cbp-climate-label {
   font-size: var(--hf-f-xs);
@@ -198,7 +198,7 @@ function shortTime(iso: string): string {
 }
 .cbp-chip {
   padding: var(--hf-s-xs) var(--hf-s-md);
-  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
+  border: 1px solid var(--border-color, var(--hf-overlay-white-7));
   border-radius: var(--hf-r-lg);
   background: transparent;
   color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
@@ -280,7 +280,7 @@ function shortTime(iso: string): string {
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-md);
   background: var(--bg-surface);
-  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.05));
+  border: 1px solid var(--border-color, var(--hf-overlay-white-3));
 }
 .cbp-recipe-icon {
   font-size: var(--hf-icon-md);
@@ -319,7 +319,7 @@ function shortTime(iso: string): string {
 }
 .cbp-btn {
   padding: var(--hf-s-xs) var(--hf-s-md);
-  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.12));
+  border: 1px solid var(--border-color, var(--hf-overlay-white-8));
   border-radius: var(--hf-r-sm);
   background: transparent;
   color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));

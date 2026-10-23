@@ -131,8 +131,8 @@ function onPrune() {
   gap: 0.6rem;
   padding: 0.85rem;
   border-radius: var(--radius-md, 12px);
-  background: var(--bg-card, rgba(255, 255, 255, 0.04));
-  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.08));
+  background: var(--bg-card, var(--hf-overlay-white-2));
+  border: 1px solid var(--border-color, var(--hf-overlay-white-6));
 }
 
 .gd-head h3 {
@@ -178,8 +178,8 @@ function onPrune() {
 }
 
 .gd-item {
-  background: var(--bg-card, rgba(255, 255, 255, 0.03));
-  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.06));
+  background: var(--bg-card, var(--bg-surface));
+  border: 1px solid var(--border-color, var(--hf-overlay-white-4));
 }
 
 /* 紧迫度只用色差表达，不加评价性图标/徽章 */
@@ -216,8 +216,8 @@ function onPrune() {
   font-size: 0.72rem;
   color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.75));
   cursor: pointer;
-  background: var(--bg-card, rgba(255, 255, 255, 0.05));
-  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
+  background: var(--bg-card, var(--hf-overlay-white-3));
+  border: 1px solid var(--border-color, var(--hf-overlay-white-7));
   border-radius: var(--hf-r-xs);
 }
 
@@ -231,7 +231,7 @@ function onPrune() {
   padding: 0.15rem 0.3rem;
   font-size: 0.78rem;
   color: var(--text-primary, #e8e0d8);
-  background: var(--bg-input, rgba(255, 255, 255, 0.05));
+  background: var(--bg-input, var(--hf-overlay-white-3));
   border: 1px solid var(--accent, #d4a574);
   border-radius: var(--hf-r-xs);
 }
@@ -244,7 +244,7 @@ function onPrune() {
   color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.6));
   cursor: pointer;
   background: transparent;
-  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
+  border: 1px solid var(--border-color, var(--hf-overlay-white-7));
   border-radius: var(--hf-r-xs);
 }
 

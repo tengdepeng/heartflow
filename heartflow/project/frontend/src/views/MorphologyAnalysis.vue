@@ -847,7 +847,7 @@ function featureChips(res: ClassicalVerbResolution): Chip[] {
   text-align: left;
   background: transparent;
   border: none;
-  color: var(--text-bright, #e8e0d8);
+  color: var(--text-bright, var(--text-primary));
   font-size: var(--hf-f-lg);
   font-weight: var(--hf-fw-semibold);
   cursor: pointer;

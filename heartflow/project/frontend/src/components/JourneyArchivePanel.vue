@@ -95,7 +95,7 @@ function spanColor(j: Journey): string {
   padding: var(--hf-s-lg) var(--hf-s-xl);
   border-radius: var(--hf-r-lg);
   background: var(--card-bg, rgba(15, 13, 20, 0.6));
-  border: 1px solid var(--border, rgba(255, 255, 255, 0.08));
+  border: 1px solid var(--border, var(--hf-overlay-white-6));
 }
 .jap-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--hf-s-md); margin-bottom: var(--hf-s-md); }
 .jap-title-wrap { display: flex; flex-direction: column; gap: var(--hf-s-xxs); }
@@ -116,7 +116,7 @@ function spanColor(j: Journey): string {
 .jap-stats { display: flex; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-md); }
 .jap-stat {
   flex: 1; display: flex; flex-direction: column; align-items: center; gap: var(--hf-s-xxs);
-  padding: var(--hf-s-sm) var(--hf-s-xs); border-radius: var(--hf-r-md); background: var(--bg-card, rgba(255,255,255,0.03));
+  padding: var(--hf-s-sm) var(--hf-s-xs); border-radius: var(--hf-r-md); background: var(--bg-card, var(--bg-surface));
 }
 .jap-stat b { font-size: var(--hf-f-base); font-weight: var(--hf-fw-medium); color: var(--warning); }
 .jap-stat span { font-size: var(--hf-f-micro); color: rgba(232, 221, 200, 0.4); }
@@ -125,7 +125,7 @@ function spanColor(j: Journey): string {
 .jap-block-title { font-size: var(--hf-f-xs); color: rgba(232, 221, 200, 0.5); margin-bottom: var(--hf-s-xxs); }
 .jap-row {
   display: flex; flex-direction: column; gap: var(--hf-s-xxs);
-  padding: var(--hf-s-sm) var(--hf-s-sm); border-radius: var(--hf-r-sm); background: var(--bg-card, rgba(255,255,255,0.03));
+  padding: var(--hf-s-sm) var(--hf-s-sm); border-radius: var(--hf-r-sm); background: var(--bg-card, var(--bg-surface));
 }
 .jap-row-head { display: flex; align-items: center; justify-content: space-between; gap: var(--hf-s-sm); }
 .jap-row-regions { font-size: var(--hf-f-xs); color: rgba(232, 221, 200, 0.8); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

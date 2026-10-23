@@ -114,7 +114,7 @@ const correlation = computed(() =>
 .body-sync-panel {
   background: var(--glass-bg, rgba(255, 255, 255, 0.65));
   backdrop-filter: blur(12px);
-  border: 1px solid var(--glass-border, rgba(255, 255, 255, 0.4));
+  border: 1px solid var(--glass-border, var(--hf-overlay-white-10));
   border-radius: var(--hf-r-lg);
   padding: var(--hf-s-lg);
 }

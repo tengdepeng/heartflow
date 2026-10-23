@@ -150,7 +150,7 @@ function apply(card: SuggestionCard): void {
   gap: var(--hf-s-sm);
   padding: var(--hf-s-sm);
   border-radius: var(--hf-r-md);
-  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.08));
+  border: 1px solid var(--border-color, var(--hf-overlay-white-6));
   background: rgba(255, 255, 255, 0.025);
   color: var(--text-primary, #e8e0d8);
   text-align: left;

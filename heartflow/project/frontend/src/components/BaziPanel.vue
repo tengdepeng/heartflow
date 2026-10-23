@@ -94,7 +94,7 @@ const dayMaster = computed(() => `${chart.value.day.stem}${chart.value.day.stemE
 .bz-title {
   margin: 0;
   font-size: 11px;
-  color: var(--ac-gold, #d4a574);
+  color: var(--ac-gold, var(--accent));
 }
 .bz-sub {
   margin: 0;
@@ -126,7 +126,7 @@ const dayMaster = computed(() => `${chart.value.day.stem}${chart.value.day.stemE
   margin: 0;
   font-size: calc(var(--hf-f-lg) + 1px);
   line-height: 1.25;
-  color: var(--ac-ink, #e8e0d8);
+  color: var(--ac-ink, var(--text-primary));
 }
 .bz-pillar-el {
   margin: 2px 0 0;
@@ -155,7 +155,7 @@ const dayMaster = computed(() => `${chart.value.day.stem}${chart.value.day.stemE
   padding: 2px var(--hf-s-sm);
   border-radius: var(--hf-r-hair);
   border: 1px solid rgba(var(--text-primary-rgb), 0.14);
-  color: var(--ac-ink, #e8e0d8);
+  color: var(--ac-ink, var(--text-primary));
   white-space: nowrap;
 }
 .bz-daymaster {

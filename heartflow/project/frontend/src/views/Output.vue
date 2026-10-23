@@ -667,8 +667,8 @@ function truncateContent(text: string, maxLen: number): string {
 }
 
 .st-btn-danger {
-  border-color: var(--red, #ef4444);
-  color: var(--red, #ef4444);
+  border-color: var(--red, var(--error));
+  color: var(--red, var(--error));
 }
 
 /* 记录列表 */
@@ -760,7 +760,7 @@ function truncateContent(text: string, maxLen: number): string {
 .status-published { background: var(--green, #34d399); }
 .status-draft { background: var(--yellow, #f0c040); }
 .status-archived { background: var(--text-muted, rgba(var(--text-primary-rgb), 0.44)); }
-.status-deleted { background: var(--red, #ef4444); }
+.status-deleted { background: var(--red, var(--error)); }
 
 .card-room {
   font-size: 0.8rem;
@@ -826,7 +826,7 @@ function truncateContent(text: string, maxLen: number): string {
 }
 
 .card-btn-del:hover {
-  color: var(--red, #ef4444);
+  color: var(--red, var(--error));
 }
 
 /* 分页 */

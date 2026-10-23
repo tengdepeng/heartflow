@@ -219,8 +219,8 @@ function onRemoveMaterial(id: string, name: string) {
   gap: 0.75rem;
   padding: 0.9rem;
   border-radius: var(--radius-md, 12px);
-  background: var(--bg-card, rgba(255, 255, 255, 0.04));
-  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.08));
+  background: var(--bg-card, var(--hf-overlay-white-2));
+  border: 1px solid var(--border-color, var(--hf-overlay-white-6));
 }
 
 .hd h3 {
@@ -246,8 +246,8 @@ function onRemoveMaterial(id: string, name: string) {
   padding: 0.35rem 0.5rem;
   font-size: 0.8rem;
   color: var(--text-primary, #e8e0d8);
-  background: var(--bg-input, rgba(255, 255, 255, 0.05));
-  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
+  background: var(--bg-input, var(--hf-overlay-white-3));
+  border: 1px solid var(--border-color, var(--hf-overlay-white-7));
   border-radius: var(--hf-r-xs);
 }
 
@@ -288,7 +288,7 @@ function onRemoveMaterial(id: string, name: string) {
 }
 
 .subj-item:hover {
-  background: var(--hover-bg, rgba(255, 255, 255, 0.04));
+  background: var(--hover-bg, var(--hf-overlay-white-2));
 }
 
 .subj-item.active {
@@ -345,8 +345,8 @@ function onRemoveMaterial(id: string, name: string) {
   font-size: 0.68rem;
   color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.7));
   cursor: pointer;
-  background: var(--bg-card, rgba(255, 255, 255, 0.05));
-  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
+  background: var(--bg-card, var(--hf-overlay-white-3));
+  border: 1px solid var(--border-color, var(--hf-overlay-white-7));
   border-radius: var(--hf-r-xs);
 }
 
@@ -361,7 +361,7 @@ function onRemoveMaterial(id: string, name: string) {
   padding: 0.1rem 0.25rem;
   font-size: 0.8rem;
   color: var(--text-primary, #e8e0d8);
-  background: var(--bg-input, rgba(255, 255, 255, 0.08));
+  background: var(--bg-input, var(--hf-overlay-white-6));
   border: 1px solid var(--accent, #d4a574);
   border-radius: var(--hf-r-xs);
 }
@@ -392,7 +392,7 @@ function onRemoveMaterial(id: string, name: string) {
   font-size: 0.75rem;
   color: var(--text-primary, #e8e0d8);
   cursor: pointer;
-  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.14));
+  border: 1px solid var(--border-color, var(--hf-overlay-white-9));
   border-radius: var(--hf-r-xs);
 }
 
@@ -416,8 +416,8 @@ function onRemoveMaterial(id: string, name: string) {
   gap: 0.5rem;
   padding: 0.35rem 0.45rem;
   border-radius: var(--hf-r-xs);
-  background: var(--bg-card, rgba(255, 255, 255, 0.03));
-  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.06));
+  background: var(--bg-card, var(--bg-surface));
+  border: 1px solid var(--border-color, var(--hf-overlay-white-4));
 }
 
 .mat .meta {
@@ -455,8 +455,8 @@ function onRemoveMaterial(id: string, name: string) {
   font-size: 0.7rem;
   color: var(--text-primary, #e8e0d8);
   cursor: pointer;
-  background: var(--bg-input, rgba(255, 255, 255, 0.05));
-  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
+  background: var(--bg-input, var(--hf-overlay-white-3));
+  border: 1px solid var(--border-color, var(--hf-overlay-white-7));
   border-radius: var(--hf-r-xs);
 }
 

@@ -241,7 +241,7 @@ function handleResolveAlert(id: string): void {
   flex-direction: column;
   gap: var(--hf-s-md);
   padding: var(--hf-s-md);
-  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.08));
+  border: 1px solid var(--border-color, var(--hf-overlay-white-6));
   border-radius: var(--hf-r-md);
   background: var(--bg-panel, #1a1612);
 }
@@ -266,7 +266,7 @@ function handleResolveAlert(id: string): void {
 }
 .shp-tab {
   padding: var(--hf-s-xs) var(--hf-s-md);
-  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.08));
+  border: 1px solid var(--border-color, var(--hf-overlay-white-6));
   border-radius: var(--hf-r-sm);
   background: transparent;
   color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
@@ -381,7 +381,7 @@ function handleResolveAlert(id: string): void {
 .shp-btn--small {
   align-self: flex-start;
   padding: var(--hf-s-xs) var(--hf-s-sm);
-  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.12));
+  border: 1px solid var(--border-color, var(--hf-overlay-white-8));
   border-radius: var(--hf-r-xs);
   background: transparent;
   color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));

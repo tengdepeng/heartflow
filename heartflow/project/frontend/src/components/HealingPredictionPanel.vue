@@ -150,7 +150,7 @@ function dirLabel(d: string) {
   padding: var(--hf-s-lg) var(--hf-s-xl);
   border-radius: var(--hf-r-lg);
   background: var(--card-bg, rgba(18, 14, 11, 0.6));
-  border: 1px solid var(--border, rgba(255, 255, 255, 0.08));
+  border: 1px solid var(--border, var(--hf-overlay-white-6));
 }
 .hpp-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--hf-s-md); margin-bottom: var(--hf-s-md); }
 .hpp-title-wrap { display: flex; flex-direction: column; gap: var(--hf-s-xxs); }
@@ -166,7 +166,7 @@ function dirLabel(d: string) {
 .hpp-block-label { display: block; font-size: var(--hf-f-xs); letter-spacing: 1px; color: rgba(232, 221, 208, 0.55); margin-bottom: var(--hf-s-sm); }
 
 .hpp-baselines { display: flex; flex-direction: column; gap: var(--hf-s-xs); }
-.hpp-baseline { display: flex; align-items: center; gap: var(--hf-s-sm); padding: var(--hf-s-sm) var(--hf-s-sm); border-radius: var(--hf-r-sm); background: var(--bg-card, rgba(255,255,255,0.03)); }
+.hpp-baseline { display: flex; align-items: center; gap: var(--hf-s-sm); padding: var(--hf-s-sm) var(--hf-s-sm); border-radius: var(--hf-r-sm); background: var(--bg-card, var(--bg-surface)); }
 .hpp-baseline-type { width: 44px; font-size: var(--hf-f-xs); color: rgba(232, 221, 208, 0.7); }
 .hpp-baseline-sev { width: 44px; font-size: var(--hf-f-micro); color: #e0a070; letter-spacing: 1px; }
 .hpp-baseline-body { flex: 1; display: flex; align-items: baseline; gap: var(--hf-s-sm); }
@@ -178,7 +178,7 @@ function dirLabel(d: string) {
 .hpp-none-text { font-size: var(--hf-f-xs); color: rgba(232, 221, 208, 0.45); }
 
 .hpp-list { display: flex; flex-direction: column; gap: var(--hf-s-sm); }
-.hpp-card { padding: var(--hf-s-md) var(--hf-s-md); border-radius: var(--hf-r-md); background: var(--bg-card, rgba(255,255,255,0.03)); border: 1px solid transparent; cursor: pointer; transition: border-color var(--hf-motion-xl), background var(--hf-motion-xl); }
+.hpp-card { padding: var(--hf-s-md) var(--hf-s-md); border-radius: var(--hf-r-md); background: var(--bg-card, var(--bg-surface)); border: 1px solid transparent; cursor: pointer; transition: border-color var(--hf-motion-xl), background var(--hf-motion-xl); }
 .hpp-card:hover { border-color: rgba(var(--accent-rgb), 0.18); }
 .hpp-card.selected { border-color: rgba(var(--accent-rgb), 0.35); background: rgba(var(--accent-rgb), 0.06); }
 .hpp-card-head { display: flex; align-items: center; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-sm); }
@@ -200,7 +200,7 @@ function dirLabel(d: string) {
 .hpp-factor-dir.is-accelerates { background: rgba(138, 154, 122, 0.15); color: #8a9a7a; }
 .hpp-factor-dir.is-slows { background: rgba(196, 106, 90, 0.15); color: #c46a5a; }
 .hpp-factor-dir.is-neutral { background: rgba(232, 221, 208, 0.1); color: rgba(232, 221, 208, 0.5); }
-.hpp-factor-bar { flex: 1; height: 5px; border-radius: var(--hf-r-pill); background: var(--bg-card, rgba(255,255,255,0.05)); overflow: hidden; min-width: 60px; }
+.hpp-factor-bar { flex: 1; height: 5px; border-radius: var(--hf-r-pill); background: var(--bg-card, var(--hf-overlay-white-3)); overflow: hidden; min-width: 60px; }
 .hpp-factor-bar i { display: block; height: 100%; border-radius: var(--hf-r-pill); background: linear-gradient(90deg, hsl(168 55% 55%), hsl(34 60% 60%)); }
 .hpp-factor-desc { width: 100%; font-size: var(--hf-f-micro); color: rgba(232, 221, 208, 0.4); padding-left: 120px; }
 </style>

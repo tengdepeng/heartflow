@@ -267,7 +267,7 @@ watch(recommendedId, (id) => {
 .audio-panel {
   background: var(--glass-bg, rgba(255, 255, 255, 0.65));
   backdrop-filter: blur(12px);
-  border: 1px solid var(--glass-border, rgba(255, 255, 255, 0.4));
+  border: 1px solid var(--glass-border, var(--hf-overlay-white-10));
   border-radius: var(--hf-r-lg);
   padding: var(--hf-s-lg);
 }
@@ -421,7 +421,7 @@ watch(recommendedId, (id) => {
 .custom-upload-meta {
   display: block;
   font-size: 0.68rem;
-  color: var(--text-muted, rgba(255, 255, 255, 0.4));
+  color: var(--text-muted, var(--hf-overlay-white-10));
   margin-top: var(--hf-s-xs);
 }
 .custom-error {
@@ -482,7 +482,7 @@ watch(recommendedId, (id) => {
   border-radius: 50%;
   border: none;
   background: transparent;
-  color: var(--text-muted, rgba(255, 255, 255, 0.4));
+  color: var(--text-muted, var(--hf-overlay-white-10));
   font-size: 1rem;
   cursor: pointer;
   flex-shrink: 0;
@@ -494,7 +494,7 @@ watch(recommendedId, (id) => {
   padding: var(--hf-s-lg);
   text-align: center;
   font-size: 0.78rem;
-  color: var(--text-muted, rgba(255, 255, 255, 0.4));
+  color: var(--text-muted, var(--hf-overlay-white-10));
 }
 
 .volume-row {

@@ -224,7 +224,7 @@ function onSelectType(t: MeditationType) {
 }
 .section-label {
   font-size: var(--hf-f-sm);
-  color: var(--text-secondary, rgba(255, 255, 255, 0.55));
+  color: var(--text-secondary, var(--hf-overlay-white-11));
   font-weight: var(--hf-fw-regular);
 }
 .section-note {

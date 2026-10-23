@@ -142,7 +142,7 @@ const viewBox = computed(() => {
 }
 .kg-actions button {
   border: 1px solid var(--glass-border, rgba(255, 255, 255, 0.18));
-  background: var(--glass-fill, rgba(255, 255, 255, 0.06));
+  background: var(--glass-fill, var(--hf-overlay-white-4));
   color: var(--text, #e8e3da);
   border-radius: var(--hf-r-sm);
   padding: var(--hf-s-xs) var(--hf-s-md);
@@ -150,7 +150,7 @@ const viewBox = computed(() => {
   cursor: pointer;
 }
 .kg-actions button:hover {
-  background: var(--glass-fill-hover, rgba(255, 255, 255, 0.12));
+  background: var(--glass-fill-hover, var(--hf-overlay-white-8));
 }
 .kg-meta {
   margin: 0;
