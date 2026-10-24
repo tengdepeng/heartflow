@@ -1,82 +1,81 @@
 <template>
   <div :class="entranceClass" ref="entranceRef" class="view-entrance awl">
-    <!-- Header -->
-    <div data-enter class="awl-header">
-      <div class="awl-back-row">
+    <!-- 统一房间壳层：RoomLayout 提供标准化头部（返回入口入 #breadcrumb、标题/眉标/装饰菱形），
+         取代原 bespoke .awl-header -->
+    <RoomLayout
+      title="见证 · 时间线"
+      :kicker="advisorName + ' 的见证记录'"
+      :ornament="true"
+      data-enter
+    >
+      <template #breadcrumb>
         <button class="awl-back-btn" @click="goBack">← 返回</button>
-      </div>
-      <div class="header-ornament">
-        <span class="orn-line"></span>
-        <span class="orn-diamond">✦</span>
-        <span class="orn-line"></span>
-      </div>
-      <p class="header-kicker">{{ advisorName }} 的见证记录</p>
-      <h1 class="awl-title">见证 · 时间线</h1>
-    </div>
+      </template>
 
-    <!-- 统计摘要 -->
-    <section class="awl-section">
-      <h3 class="section-label">见证摘要</h3>
-      <div class="awl-summary">
-        <div class="awl-summary-card" v-for="(count, type) in summary" :key="type">
-          <span class="awl-summary-icon">{{ eventIcon(type) }}</span>
-          <span class="awl-summary-label">{{ eventLabel(type) }}</span>
-          <span class="awl-summary-value">{{ count }}</span>
+      <!-- 统计摘要 -->
+      <section class="awl-section">
+        <h3 class="section-label">见证摘要</h3>
+        <div class="awl-summary">
+          <div class="awl-summary-card" v-for="(count, type) in summary" :key="type">
+            <span class="awl-summary-icon">{{ eventIcon(type) }}</span>
+            <span class="awl-summary-label">{{ eventLabel(type) }}</span>
+            <span class="awl-summary-value">{{ count }}</span>
+          </div>
+          <EmptyState v-if="Object.keys(summary).length === 0" icon="📜" title="尚无见证记录" :glow="false" cta-label="" />
         </div>
-        <EmptyState v-if="Object.keys(summary).length === 0" icon="📜" title="尚无见证记录" :glow="false" cta-label="" />
-      </div>
-    </section>
+      </section>
 
-    <!-- 事件类型筛选 -->
-    <section class="awl-section">
-      <div class="awl-filter-bar">
-        <button
-          v-for="(label, type) in eventTypeLabels"
-          :key="type"
-          class="awl-filter-btn"
-          :class="{ active: filterType === type }"
-          @click="filterType = filterType === type ? '' : type"
-        >
-          {{ eventIcon(type) }} {{ label }}
-        </button>
-        <button
-          class="awl-filter-btn"
-          :class="{ active: filterType === '' }"
-          @click="filterType = ''"
-        >
-          全部
-        </button>
-      </div>
-    </section>
+      <!-- 事件类型筛选 -->
+      <section class="awl-section">
+        <div class="awl-filter-bar">
+          <button
+            v-for="(label, type) in eventTypeLabels"
+            :key="type"
+            class="awl-filter-btn"
+            :class="{ active: filterType === type }"
+            @click="filterType = filterType === type ? '' : type"
+          >
+            {{ eventIcon(type) }} {{ label }}
+          </button>
+          <button
+            class="awl-filter-btn"
+            :class="{ active: filterType === '' }"
+            @click="filterType = ''"
+          >
+            全部
+          </button>
+        </div>
+      </section>
 
-    <!-- 时间线 -->
-    <section class="awl-section">
-      <h3 class="section-label">时间线 {{ filteredLog.length > 0 ? `(${filteredLog.length})` : '' }}</h3>
-      <div class="awl-timeline" v-if="filteredLog.length > 0">
-        <div
-          v-for="(entry, idx) in filteredLog"
-          :key="idx"
-          class="awl-timeline-item"
-          :style="{ '--tl-delay': idx * 0.03 + 's' }"
-        >
-          <div class="awl-timeline-dot" :class="dotClass(entry.eventType)" />
-          <div class="awl-timeline-content">
-            <div class="awl-timeline-meta">
-              <span class="awl-timeline-type">{{ eventLabel(entry.eventType) }}</span>
-              <span class="awl-timeline-time">{{ fmtTime(entry.at) }}</span>
+      <!-- 时间线 -->
+      <section class="awl-section">
+        <h3 class="section-label">时间线 {{ filteredLog.length > 0 ? `(${filteredLog.length})` : '' }}</h3>
+        <div class="awl-timeline" v-if="filteredLog.length > 0">
+          <div
+            v-for="(entry, idx) in filteredLog"
+            :key="idx"
+            class="awl-timeline-item"
+            :style="{ '--tl-delay': idx * 0.03 + 's' }"
+          >
+            <div class="awl-timeline-dot" :class="dotClass(entry.eventType)" />
+            <div class="awl-timeline-content">
+              <div class="awl-timeline-meta">
+                <span class="awl-timeline-type">{{ eventLabel(entry.eventType) }}</span>
+                <span class="awl-timeline-time">{{ fmtTime(entry.at) }}</span>
+              </div>
             </div>
           </div>
         </div>
-      </div>
-      <EmptyState v-else icon="🔍" title="没有匹配的见证记录" :glow="false" cta-label="" />
-    </section>
+        <EmptyState v-else icon="🔍" title="没有匹配的见证记录" :glow="false" cta-label="" />
+      </section>
 
-    <!-- 清空按钮 -->
-    <section class="awl-section">
-      <button class="awl-clear-btn" @click="handleClear" :disabled="filteredLog.length === 0">
-        清空所有见证记录
-      </button>
-    </section>
+      <!-- 清空按钮 -->
+      <section class="awl-section">
+        <button class="awl-clear-btn" @click="handleClear" :disabled="filteredLog.length === 0">
+          清空所有见证记录
+        </button>
+      </section>
+    </RoomLayout>
   </div>
 </template>
 
@@ -86,6 +85,7 @@ import { useRoute } from 'vue-router'
 import { useAdvisor } from '../resonance/bridges/advisor'
 import { useViewEntrance } from '../composables/useViewEntrance'
 import EmptyState from '../components/EmptyState.vue'
+import RoomLayout from '../components/RoomLayout.vue'
 import { navigateToRoom } from '../composables/useRoomNavigation'
 
 const { entranceRef, entranceClass } = useViewEntrance()
@@ -197,17 +197,7 @@ function handleClear() {
   z-index: var(--hf-z-base);
 }
 
-/* ---- Header ---- */
-.awl-header {
-  text-align: center;
-  margin-bottom: var(--hf-s-2xl);
-  position: relative;
-  z-index: var(--hf-z-raised);
-}
-.awl-back-row {
-  text-align: left;
-  margin-bottom: var(--hf-s-sm);
-}
+/* ---- 返回按钮（现居 RoomHeader #breadcrumb 位，保留原描边质感） ---- */
 .awl-back-btn {
   background: none;
   border: 1px solid rgba(var(--accent-rgb), 0.12);
@@ -222,37 +212,6 @@ function handleClear() {
 .awl-back-btn:hover {
   color: var(--accent);
   border-color: rgba(var(--accent-rgb), 0.25);
-}
-.header-ornament {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--hf-s-md);
-  margin-bottom: var(--hf-s-md);
-}
-.orn-line {
-  display: inline-block;
-  width: 48px;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--accent), transparent);
-}
-.orn-diamond {
-  font-size: var(--hf-f-base);
-  color: var(--accent);
-  opacity: 0.7;
-}
-.header-kicker {
-  font-size: var(--hf-f-xs);
-  letter-spacing: 3px;
-  color: rgba(var(--accent-rgb), 0.5);
-  margin-bottom: var(--hf-s-xs);
-}
-.awl-title {
-  font-size: var(--hf-f-2xl);
-  font-weight: var(--hf-fw-regular);
-  letter-spacing: 6px;
-  color: var(--accent);
-  margin: 0;
 }
 
 /* ---- Section ---- */
@@ -436,7 +395,6 @@ function handleClear() {
 /* ---- Responsive ---- */
 @media (max-width: 639px) {
   .awl { padding: var(--hf-s-2xl) var(--hf-s-md) var(--hf-s-5xl); }
-  .awl-title { font-size: var(--hf-f-xl); }
   .awl-filter-bar { gap: var(--hf-s-xs); }
   .awl-filter-btn { font-size: var(--hf-f-micro); padding: var(--hf-s-xs) var(--hf-s-sm); }
   .awl-summary-card { padding: var(--hf-s-xs) var(--hf-s-sm); }

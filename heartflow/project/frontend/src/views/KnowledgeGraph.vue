@@ -3,6 +3,7 @@ import { computed, ref } from 'vue'
 import { useKnowledgeBridge } from '../modules/knowledge/knowledge-bridge'
 import type { GraphNode, GraphEdge } from '../modules/knowledge/graph-visualization'
 import EmptyState from '../components/EmptyState.vue'
+import RoomLayout from '../components/RoomLayout.vue'
 
 // 经略阁关系图谱：消费 knowledge-bridge（及其底层的 graph-visualization 成熟引擎）
 // 接上此前悬空的 useKnowledgeBridge(knowledge 侧) 孤儿链路。
@@ -65,30 +66,37 @@ const viewBox = computed(() => {
 
 <template>
   <div class="kg-view">
-    <header class="kg-bar">
-      <h2 class="kg-title">经略阁 · 关系图谱</h2>
-      <div class="kg-actions">
-        <button type="button" @click="relayout">重新布局</button>
-        <button type="button" @click="resetLayout">复位</button>
-      </div>
-      <p class="kg-meta">节点 {{ display.nodes.length }} · 关系 {{ display.edges.length }}</p>
-    </header>
-
-    <EmptyState
-      v-if="display.nodes.length === 0"
-      icon="🕸"
-      title="还没有知识节点。"
-      hint="去「知识塔」创建节点并建立关系，图谱会自动生长。"
-      :glow="false"
-      cta-label=""
-    />
-
-    <svg
-      v-else
-      class="kg-canvas"
-      :viewBox="viewBox"
-      preserveAspectRatio="xMidYMid meet"
+    <!-- 统一房间壳层：RoomLayout 提供标准化头部（装饰菱形 / 标题 / 副标题 / 眉标），
+         取代原 bespoke .kg-bar（操作钮入 #actions、节点统计入 #meta） -->
+    <RoomLayout
+      title="经略阁 · 关系图谱"
+      kicker="知识 · 关系"
+      subtitle="知识关系图谱 · 笔记节点之间的连接网络"
+      :ornament="true"
     >
+      <template #actions>
+        <button type="button" class="kg-btn" @click="relayout">重新布局</button>
+        <button type="button" class="kg-btn" @click="resetLayout">复位</button>
+      </template>
+      <template #meta>
+        <p class="kg-meta">节点 {{ display.nodes.length }} · 关系 {{ display.edges.length }}</p>
+      </template>
+
+      <EmptyState
+        v-if="display.nodes.length === 0"
+        icon="🕸"
+        title="还没有知识节点。"
+        hint="去「知识塔」创建节点并建立关系，图谱会自动生长。"
+        :glow="false"
+        cta-label=""
+      />
+
+      <svg
+        v-else
+        class="kg-canvas"
+        :viewBox="viewBox"
+        preserveAspectRatio="xMidYMid meet"
+      >
       <line
         v-for="e in display.edges"
         :key="e.id"
@@ -113,7 +121,8 @@ const viewBox = computed(() => {
         <circle :r="n.radius" :fill="n.color" />
         <text class="kg-label" :y="n.radius + 13" text-anchor="middle">{{ n.label }}</text>
       </g>
-    </svg>
+      </svg>
+    </RoomLayout>
   </div>
 </template>
 
@@ -124,23 +133,17 @@ const viewBox = computed(() => {
   height: 100%;
   min-height: 0;
 }
-.kg-bar {
-  display: flex;
-  align-items: center;
-  gap: var(--hf-s-md);
-  padding: var(--hf-s-sm) var(--hf-s-md);
-  flex-wrap: wrap;
+/* 统一房间壳层接入：保持「定高链」——.kg-view 高 100%，
+   .room-layout / .room-layout__body 必须可收缩（flex:1 1 0 + min-height:0），
+   否则内容驱动增高、svg 画布（flex:1）拿不到剩余空间。
+   特异性：.kg-view :deep(x) = (0,3,0) 稳赢 RoomLayout scoped (0,2,0) */
+.kg-view :deep(.room-layout),
+.kg-view :deep(.room-layout__body) {
+  flex: 1 1 0;
+  min-height: 0;
 }
-.kg-title {
-  font-size: var(--hf-f-base);
-  margin: 0;
-  font-weight: var(--hf-fw-semibold);
-}
-.kg-actions {
-  display: flex;
-  gap: var(--hf-s-sm);
-}
-.kg-actions button {
+/* 页头操作钮（现居 RoomHeader #actions 位，保留原玻璃质感） */
+.kg-btn {
   border: 1px solid var(--glass-border, rgba(var(--hf-white-rgb), 0.18));
   background: var(--glass-fill, var(--hf-overlay-white-4));
   color: var(--text, #e8e3da);
@@ -149,9 +152,10 @@ const viewBox = computed(() => {
   font-size: var(--hf-f-xs);
   cursor: pointer;
 }
-.kg-actions button:hover {
+.kg-btn:hover {
   background: var(--glass-fill-hover, var(--hf-overlay-white-8));
 }
+/* 节点/关系统计（现居 RoomHeader #meta 子头位） */
 .kg-meta {
   margin: 0;
   opacity: 0.6;

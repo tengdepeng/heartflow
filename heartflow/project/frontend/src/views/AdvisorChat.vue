@@ -1,72 +1,75 @@
 <template>
   <div :class="entranceClass" ref="entranceRef" class="view-entrance achat">
-    <!-- Header -->
-    <div data-enter class="achat-header">
-      <div class="achat-back-row">
+    <!-- 统一房间壳层：RoomLayout 提供标准化头部——幕僚头像入 #ornament（标题左伴位）、
+         姓名即标题、角色为眉标、好感度徽章入 #actions、返回入口入 #breadcrumb -->
+    <RoomLayout
+      :title="advisorProfile?.name ?? '幕僚对话'"
+      :kicker="advisorProfile ? (roleLabel || '幕僚') + ' · 对话' : ''"
+      data-enter
+    >
+      <template #breadcrumb>
         <button class="achat-back-btn" @click="goBack">← 返回</button>
-      </div>
-      <div class="achat-advisor-info" v-if="advisorProfile">
+      </template>
+      <template #ornament v-if="advisorProfile">
         <div class="achat-avatar" :style="avatarStyle">
           <span class="achat-avatar-icon">{{ roleIcon }}</span>
         </div>
-        <div class="achat-advisor-meta">
-          <span class="achat-advisor-name">{{ advisorProfile.name }}</span>
-          <span class="achat-advisor-role">{{ roleLabel }}</span>
-        </div>
+      </template>
+      <template #actions v-if="advisorProfile">
         <div class="achat-affinity-badge" :style="affinityBadgeStyle">
           {{ affinityTier }}
         </div>
-      </div>
-    </div>
+      </template>
 
-    <!-- 对话区域 -->
-    <div class="achat-conversation" ref="chatContainerRef">
-      <div v-if="!advisorProfile" class="achat-invalid">
-        <span class="achat-invalid-icon">⚠️</span>
-        <p class="achat-invalid-title">无效的幕僚 ID</p>
-        <p class="achat-invalid-desc">该幕僚不存在或已被移除，无法开始对话。</p>
-        <button class="achat-invalid-back" @click="goBack">返回幕僚列表</button>
-      </div>
-      <EmptyState v-else-if="chatMessages.length === 0" icon="💬" :title="`开始与 ${advisorProfile?.name ?? '幕僚'} 对话`" :glow="false" cta-label="" />
-      <!-- 对话分身档案（INCR-08：DeepSeek/Kimi 式分身画像） -->
-      <AdvisorChatArchivePanel :advisor-id="advisorId" />
-      <div
-        v-for="(msg, idx) in chatMessages"
-        :key="msg.id"
-        class="achat-msg"
-        :class="msg.direction === 'advisor_says' ? 'achat-msg--advisor' : 'achat-msg--user'"
-        :style="{ '--chat-delay': idx * 0.04 + 's' }"
-      >
-        <div class="achat-msg-bubble" :class="msg.direction === 'advisor_says' ? 'achat-bubble--advisor' : 'achat-bubble--user'">
-          <p class="achat-msg-text">{{ msg.text }}</p>
-          <span class="achat-msg-time">{{ fmtTime(msg.at) }}</span>
+      <!-- 对话区域 -->
+      <div class="achat-conversation" ref="chatContainerRef">
+        <div v-if="!advisorProfile" class="achat-invalid">
+          <span class="achat-invalid-icon">⚠️</span>
+          <p class="achat-invalid-title">无效的幕僚 ID</p>
+          <p class="achat-invalid-desc">该幕僚不存在或已被移除，无法开始对话。</p>
+          <button class="achat-invalid-back" @click="goBack">返回幕僚列表</button>
+        </div>
+        <EmptyState v-else-if="chatMessages.length === 0" icon="💬" :title="`开始与 ${advisorProfile?.name ?? '幕僚'} 对话`" :glow="false" cta-label="" />
+        <!-- 对话分身档案（INCR-08：DeepSeek/Kimi 式分身画像） -->
+        <AdvisorChatArchivePanel :advisor-id="advisorId" />
+        <div
+          v-for="(msg, idx) in chatMessages"
+          :key="msg.id"
+          class="achat-msg"
+          :class="msg.direction === 'advisor_says' ? 'achat-msg--advisor' : 'achat-msg--user'"
+          :style="{ '--chat-delay': idx * 0.04 + 's' }"
+        >
+          <div class="achat-msg-bubble" :class="msg.direction === 'advisor_says' ? 'achat-bubble--advisor' : 'achat-bubble--user'">
+            <p class="achat-msg-text">{{ msg.text }}</p>
+            <span class="achat-msg-time">{{ fmtTime(msg.at) }}</span>
+          </div>
         </div>
       </div>
-    </div>
 
-    <!-- 输入区域 -->
-    <div class="achat-input-area">
-      <textarea
-        v-model="inputText"
-        class="achat-input"
-        :placeholder="advisorProfile ? '输入消息…' : '请选择有效幕僚后开始对话'"
-        rows="2"
-        @keydown.enter.exact="handleSend"
-        :disabled="sending || !advisorProfile"
-      ></textarea>
-      <button
-        class="achat-send-btn"
-        @click="handleSend"
-        :disabled="!inputText.trim() || sending || !advisorProfile"
-      >
-        {{ sending ? '…' : '发送' }}
-      </button>
-    </div>
+      <!-- 输入区域 -->
+      <div class="achat-input-area">
+        <textarea
+          v-model="inputText"
+          class="achat-input"
+          :placeholder="advisorProfile ? '输入消息…' : '请选择有效幕僚后开始对话'"
+          rows="2"
+          @keydown.enter.exact="handleSend"
+          :disabled="sending || !advisorProfile"
+        ></textarea>
+        <button
+          class="achat-send-btn"
+          @click="handleSend"
+          :disabled="!inputText.trim() || sending || !advisorProfile"
+        >
+          {{ sending ? '…' : '发送' }}
+        </button>
+      </div>
 
-    <!-- 性格提示 -->
-    <p class="achat-personality-hint" v-if="personalityStyle">
-      当前对话风格：{{ personalityStyle }}
-    </p>
+      <!-- 性格提示 -->
+      <p class="achat-personality-hint" v-if="personalityStyle">
+        当前对话风格：{{ personalityStyle }}
+      </p>
+    </RoomLayout>
   </div>
 </template>
 
@@ -78,6 +81,7 @@ import { ADVISOR_PERSONALITIES, AFFINITY_TIERS } from '../types'
 import { useViewEntrance } from '../composables/useViewEntrance'
 import AdvisorChatArchivePanel from '../components/AdvisorChatArchivePanel.vue'
 import EmptyState from '../components/EmptyState.vue'
+import RoomLayout from '../components/RoomLayout.vue'
 import { navigateToRoom } from '../composables/useRoomNavigation'
 
 const { entranceRef, entranceClass } = useViewEntrance()
@@ -233,7 +237,6 @@ function goBack() {
 .achat {
   max-width: 640px;
   margin: 0 auto;
-  padding: var(--hf-s-4xl) var(--hf-s-3xl) 0;
   min-height: 100%;
   display: flex;
   flex-direction: column;
@@ -254,16 +257,16 @@ function goBack() {
   z-index: var(--hf-z-base);
 }
 
-/* ---- Header ---- */
-.achat-header {
-  position: relative;
-  z-index: var(--hf-z-raised);
-  margin-bottom: var(--hf-s-lg);
-  flex-shrink: 0;
+/* 统一房间壳层接入：保持「定高链」——对话区 flex:1 + overflow-y:auto 内部滚动、
+   输入区沉底，.room-layout / .room-layout__body 必须可收缩（flex:1 1 0 + min-height:0）。
+   特异性：.achat :deep(x) = (0,3,0) 稳赢 RoomLayout scoped (0,2,0) */
+.achat :deep(.room-layout),
+.achat :deep(.room-layout__body) {
+  flex: 1 1 0;
+  min-height: 0;
 }
-.achat-back-row {
-  margin-bottom: var(--hf-s-md);
-}
+
+/* ---- 返回按钮（现居 RoomHeader #breadcrumb 位，保留原描边质感） ---- */
 .achat-back-btn {
   background: none;
   border: 1px solid rgba(var(--accent-rgb), 0.12);
@@ -280,11 +283,7 @@ function goBack() {
   border-color: rgba(var(--accent-rgb), 0.25);
 }
 
-.achat-advisor-info {
-  display: flex;
-  align-items: center;
-  gap: var(--hf-s-md);
-}
+/* ---- 幕僚头像（现居 RoomHeader #ornament 标题左伴位） ---- */
 .achat-avatar {
   width: 44px;
   height: 44px;
@@ -299,21 +298,7 @@ function goBack() {
   font-size: var(--hf-icon-md);
   line-height: 1;
 }
-.achat-advisor-meta {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: var(--hf-s-xxs);
-}
-.achat-advisor-name {
-  font-size: var(--hf-f-md);
-  font-weight: var(--hf-fw-semibold);
-  color: rgba(255,240,224,0.92);
-}
-.achat-advisor-role {
-  font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.45);
-}
+/* ---- 好感度徽章（现居 RoomHeader #actions 位） ---- */
 .achat-affinity-badge {
   padding: var(--hf-s-xs) var(--hf-s-md);
   border-radius: var(--hf-r-pill);
@@ -495,7 +480,6 @@ function goBack() {
 
 /* ---- Responsive ---- */
 @media (max-width: 639px) {
-  .achat { padding: var(--hf-s-2xl) var(--hf-s-md) 0; }
   .achat-msg-bubble { max-width: 85%; }
   .achat-input-area { padding: var(--hf-s-sm) 0; }
 }

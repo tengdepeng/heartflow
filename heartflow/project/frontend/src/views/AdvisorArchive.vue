@@ -1,86 +1,86 @@
 <template>
   <div :class="entranceClass" ref="entranceRef" class="view-entrance aar">
-    <!-- Header -->
-    <div data-enter class="aar-header">
-      <div class="aar-back-row">
+    <!-- 统一房间壳层：RoomLayout 提供标准化头部（返回入口入 #breadcrumb、标题/眉标/装饰菱形），
+         取代原 bespoke .aar-header；概览统计入 #meta 子头位 -->
+    <RoomLayout
+      title="幕僚 · 荣休录"
+      kicker="退役幕僚 · 档案室"
+      :ornament="true"
+      data-enter
+    >
+      <template #breadcrumb>
         <button class="aar-back-btn" @click="goBack">← 返回</button>
-      </div>
-      <div class="header-ornament">
-        <span class="orn-line"></span>
-        <span class="orn-diamond">✦</span>
-        <span class="orn-line"></span>
-      </div>
-      <p class="header-kicker">退役幕僚 · 档案室</p>
-      <h1 class="aar-title">幕僚 · 荣休录</h1>
-    </div>
-
-    <!-- 统计摘要 -->
-    <div data-enter class="aar-overview">
-      <div class="aar-overview-card">
-        <span class="aar-overview-value">{{ retiredAdvisors.length }}</span>
-        <span class="aar-overview-label">已退役</span>
-      </div>
-      <div class="aar-overview-card">
-        <span class="aar-overview-value">{{ activeAdvisors.length }}</span>
-        <span class="aar-overview-label">在位</span>
-      </div>
-    </div>
-
-    <!-- 退役幕僚列表 -->
-    <div data-enter v-if="retiredAdvisors.length" class="aar-list">
-      <div v-for="a in retiredAdvisors" :key="a.id" class="aar-card hf-press hf-lift">
-        <div class="aar-card-hd">
-          <div class="aar-avatar" :style="avatarStyle(a)">
-            <span class="aar-icon">{{ roleIcon(a.role) }}</span>
+      </template>
+      <template #meta>
+        <!-- 统计摘要 -->
+        <div class="aar-overview">
+          <div class="aar-overview-card">
+            <span class="aar-overview-value">{{ retiredAdvisors.length }}</span>
+            <span class="aar-overview-label">已退役</span>
           </div>
-          <div class="aar-card-meta">
-            <span class="aar-name">{{ a.name }}</span>
-            <span class="aar-role">{{ roleLabel(a.role) }}</span>
-          </div>
-          <div class="aar-status-badge">已退役</div>
-        </div>
-
-        <!-- 退休信息 -->
-        <div class="aar-card-body">
-          <div class="aar-info-row">
-            <span class="aar-info-label">退役时间</span>
-            <span class="aar-info-value">{{ fmtDate(a.retiredAt) }}</span>
-          </div>
-          <div class="aar-info-row">
-            <span class="aar-info-label">在位时长</span>
-            <span class="aar-info-value">{{ tenureLabel(a) }}</span>
-          </div>
-          <div class="aar-info-row">
-            <span class="aar-info-label">最终好感度</span>
-            <span class="aar-info-value">{{ affinityLabel(a.id) }}</span>
-          </div>
-          <div class="aar-info-row">
-            <span class="aar-info-label">总交互次数</span>
-            <span class="aar-info-value">{{ a.totalInteractions ?? 0 }} 次</span>
+          <div class="aar-overview-card">
+            <span class="aar-overview-value">{{ activeAdvisors.length }}</span>
+            <span class="aar-overview-label">在位</span>
           </div>
         </div>
+      </template>
 
-        <!-- 操作按钮 -->
-        <div class="aar-card-actions">
-          <button class="aar-btn-witness" @click="viewWitness(a.id)">📜 见证记录</button>
-          <button class="aar-btn-unretire" @click="handleUnretire(a.id)">🌱 唤醒</button>
+      <!-- 退役幕僚列表 -->
+      <div v-if="retiredAdvisors.length" class="aar-list">
+        <div v-for="a in retiredAdvisors" :key="a.id" class="aar-card hf-press hf-lift">
+          <div class="aar-card-hd">
+            <div class="aar-avatar" :style="avatarStyle(a)">
+              <span class="aar-icon">{{ roleIcon(a.role) }}</span>
+            </div>
+            <div class="aar-card-meta">
+              <span class="aar-name">{{ a.name }}</span>
+              <span class="aar-role">{{ roleLabel(a.role) }}</span>
+            </div>
+            <div class="aar-status-badge">已退役</div>
+          </div>
+
+          <!-- 退休信息 -->
+          <div class="aar-card-body">
+            <div class="aar-info-row">
+              <span class="aar-info-label">退役时间</span>
+              <span class="aar-info-value">{{ fmtDate(a.retiredAt) }}</span>
+            </div>
+            <div class="aar-info-row">
+              <span class="aar-info-label">在位时长</span>
+              <span class="aar-info-value">{{ tenureLabel(a) }}</span>
+            </div>
+            <div class="aar-info-row">
+              <span class="aar-info-label">最终好感度</span>
+              <span class="aar-info-value">{{ affinityLabel(a.id) }}</span>
+            </div>
+            <div class="aar-info-row">
+              <span class="aar-info-label">总交互次数</span>
+              <span class="aar-info-value">{{ a.totalInteractions ?? 0 }} 次</span>
+            </div>
+          </div>
+
+          <!-- 操作按钮 -->
+          <div class="aar-card-actions">
+            <button class="aar-btn-witness" @click="viewWitness(a.id)">📜 见证记录</button>
+            <button class="aar-btn-unretire" @click="handleUnretire(a.id)">🌱 唤醒</button>
+          </div>
         </div>
       </div>
-    </div>
 
-    <!-- 空状态 -->
-    <EmptyState v-else icon="🏛" title="暂无退役幕僚" hint="在位幕僚可在幕僚大厅中选择「沉睡」后退役" :glow="false" cta-label="" />
+      <!-- 空状态 -->
+      <EmptyState v-else icon="🏛" title="暂无退役幕僚" hint="在位幕僚可在幕僚大厅中选择「沉睡」后退役" :glow="false" cta-label="" />
 
-    <!-- 在位幕僚速览 -->
-    <section data-enter class="aar-section" v-if="activeAdvisors.length">
-      <h3 class="aar-section-label">在位幕僚</h3>
-      <div class="aar-active-grid">
-        <div v-for="a in activeAdvisors" :key="a.id" class="aar-active-chip">
-          <span class="aar-active-icon">{{ roleIcon(a.role) }}</span>
-          <span class="aar-active-name">{{ a.name }}</span>
+      <!-- 在位幕僚速览 -->
+      <section class="aar-section" v-if="activeAdvisors.length">
+        <h3 class="aar-section-label">在位幕僚</h3>
+        <div class="aar-active-grid">
+          <div v-for="a in activeAdvisors" :key="a.id" class="aar-active-chip">
+            <span class="aar-active-icon">{{ roleIcon(a.role) }}</span>
+            <span class="aar-active-name">{{ a.name }}</span>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </RoomLayout>
   </div>
 </template>
 
@@ -92,6 +92,7 @@ import { ADVISOR_ROLES, AFFINITY_TIERS } from '../types'
 import type { AdvisorProfile } from '../types'
 import { useViewEntrance } from '../composables/useViewEntrance'
 import EmptyState from '../components/EmptyState.vue'
+import RoomLayout from '../components/RoomLayout.vue'
 import { navigateToRoom } from '../composables/useRoomNavigation'
 
 const { entranceRef, entranceClass } = useViewEntrance()
@@ -205,17 +206,7 @@ function goBack() {
   z-index: var(--hf-z-base);
 }
 
-/* ---- Header ---- */
-.aar-header {
-  text-align: center;
-  margin-bottom: var(--hf-s-2xl);
-  position: relative;
-  z-index: var(--hf-z-raised);
-}
-.aar-back-row {
-  text-align: left;
-  margin-bottom: var(--hf-s-sm);
-}
+/* ---- 返回按钮（现居 RoomHeader #breadcrumb 位，保留原描边质感） ---- */
 .aar-back-btn {
   background: none;
   border: 1px solid rgba(var(--accent-rgb), 0.12);
@@ -231,44 +222,12 @@ function goBack() {
   color: var(--accent);
   border-color: rgba(var(--accent-rgb), 0.25);
 }
-.header-ornament {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--hf-s-md);
-  margin-bottom: var(--hf-s-md);
-}
-.orn-line {
-  display: inline-block;
-  width: 48px;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--accent), transparent);
-}
-.orn-diamond {
-  font-size: var(--hf-f-base);
-  color: var(--accent);
-  opacity: 0.7;
-}
-.header-kicker {
-  font-size: var(--hf-f-xs);
-  letter-spacing: 3px;
-  color: rgba(var(--accent-rgb), 0.5);
-  margin-bottom: var(--hf-s-xs);
-}
-.aar-title {
-  font-size: var(--hf-f-2xl);
-  font-weight: var(--hf-fw-regular);
-  letter-spacing: 6px;
-  color: var(--accent);
-  margin: 0;
-}
 
-/* ---- Overview ---- */
+/* ---- Overview（现居 RoomHeader #meta 子头位） ---- */
 .aar-overview {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: var(--hf-s-md);
-  margin-bottom: var(--hf-s-2xl);
   position: relative;
   z-index: var(--hf-z-raised);
 }
@@ -473,7 +432,6 @@ function goBack() {
 }
 @media (max-width: 639px) {
   .aar { padding: var(--hf-s-2xl) var(--hf-s-md) var(--hf-s-5xl); }
-  .aar-title { font-size: var(--hf-f-xl); }
   .aar-overview { gap: var(--hf-s-sm); }
   .aar-card-actions { flex-direction: column; }
 }
