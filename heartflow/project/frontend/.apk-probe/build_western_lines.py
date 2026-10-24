@@ -72,6 +72,22 @@ for key_hyg, (name, xg) in keyhvg_to_nx.items():
         continue
     id_to_pos[key_hyg] = rec
 
+# ---- 2.5) ConstellationDatabase.csv: 星座 id -> IAU 缩写（权威口径） ----
+#
+# ⚠️ 历史缺陷：旧版用「第一条已解析边的顶点 con 字段」推断座名，会把跨座的
+#    连线串到邻座名下 —— 实测船尾座 Pup 的首条边落在船帆座 Vel 的星上，
+#    巨蛇座 Ser 的首条边落在蛇夫座 Oph 的星上，导致这两座被吞并、
+#    lines 表里出现两条 Oph / 两条 Vel，档案面板因此少 2 座。
+#    现改为：座名一律取本表的权威缩写，顶点 con 仅作兜底。
+abbr_by_id = {}
+for ln in read_text(os.path.join(APK, "ConstellationDatabase.csv")).splitlines()[1:]:
+    p = ln.split(",")
+    if len(p) < 2:
+        continue
+    cid, abbr = p[0].strip(), p[1].strip()
+    if cid and abbr:
+        abbr_by_id[cid] = abbr
+
 # ---- 3) 西方星座连线 ----
 line_csv = read_text(os.path.join(APK, "Data_Constellation_Line_hygdata.csv")).splitlines()
 consts = []  # {con, segs}
@@ -92,7 +108,8 @@ for ln in line_csv[1:]:
     if len(ids) < 2:
         continue
     segs = []
-    con = ""
+    con = abbr_by_id.get(key, "")  # 权威缩写（见 2.5 段说明）
+    inferred = ""  # 顶点 con 兜底
     for i in range(len(ids) - 1):
         a, b = ids[i], ids[i + 1]
         total_edges += 1
@@ -111,13 +128,13 @@ for ln in line_csv[1:]:
         resolved_edges += 1
         resolved_verts.add(a)
         resolved_verts.add(b)
-        if not con and pa[2]:
-            con = pa[2]
-        if not con and pb[2]:
-            con = pb[2]
+        if not inferred and pa[2]:
+            inferred = pa[2]
+        if not inferred and pb[2]:
+            inferred = pb[2]
         segs.append([[pa[0], pa[1]], [pb[0], pb[1]]])
     if segs:
-        consts.append((con, segs))
+        consts.append((con or inferred, segs))
 
 # ---- 4) 写 TS 模块 ----
 def fmt(v):
@@ -141,14 +158,14 @@ lines.append("// ⚠️ 自动生成文件，勿手改；重新生成：.apk-pro
 lines.append("// ============================================================")
 lines.append("")
 lines.append("/** 一个西方星座的连线（con=IAU 缩写；segs=已解析的 [ra(小时),dec(度)] 边） */")
-lines.append("export interface WesternConstLine {")
+lines.append("export interface IWesternConstLine {")
 lines.append("  /** IAU 星座缩写，如 \"Vir\"；空串表示未能从顶点推断 */")
 lines.append("  con: string")
 lines.append("  /** 已解析连线：每条边为一对 [ra, dec]（ra 小时 / dec 度） */")
 lines.append("  segs: Array<[[number, number], [number, number]]>")
 lines.append("}")
 lines.append("")
-lines.append("export const WESTERN_CONST_LINES: WesternConstLine[] = [")
+lines.append("export const WESTERN_CONST_LINES: IWesternConstLine[] = [")
 for con, segs in consts:
     seg_strs = []
     for seg in segs:

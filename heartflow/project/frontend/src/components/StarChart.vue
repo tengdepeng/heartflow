@@ -33,6 +33,12 @@ import {
 } from '../modules/civilization/starchart'
 import { WESTERN_CONST_LINES } from '../modules/civilization/western-constellation-lines'
 import {
+  WESTERN_CONST_CONTENT,
+  westernConstByAbbr,
+  type IWesternConstContent,
+} from '../modules/civilization/western-constellation-content'
+import { ASTEROIDS, asteroidRaDecAll } from '../modules/civilization/asteroid-data'
+import {
   parseXingguanStars,
   parseStarLines,
   lineEndpointCandidates,
@@ -111,6 +117,24 @@ watch(showHygDesc, async (on) => {
  * 默认关闭时此 <g> 不渲染，DOM 与旧版逐字节一致。
  */
 const showWesternLines = ref(false)
+
+/**
+ * 小行星落图（弹性条款 · 默认关闭，零行为变化）：
+ * 开启后把 4 颗最大主带小行星（Ceres/Pallas/Juno/Vesta）经开普勒传播引擎
+ * 投影到星盘。默认关闭时此 <g> 不渲染，DOM 与旧版逐字节一致。
+ */
+const showAsteroids = ref(false)
+
+/**
+ * 西方星座档案（弹性条款 · 默认关闭，零行为变化）：
+ * 开启后在星盘旁列出星座简介（纯天文：面积/位置/排行）与神话叙事
+ * （来自 APK Data_Constellation_Content，88 座全覆盖）。
+ * ⚠️ 源表第四列 Astrology（生辰/每日运程/占星术）已剔除，零导入；
+ *    本功能与西方占星无涉。默认关闭时此面板不渲染，DOM 与旧版逐字节一致。
+ */
+const showWesternContent = ref(false)
+/** 当前展开的星座档案 key（1..88）；再次点击同一项收起 */
+const selectedConstKey = ref<number | null>(null)
 
 const svgRef = ref<SVGSVGElement | null>(null)
 const dragging = ref(false)
@@ -250,6 +274,107 @@ const westernSegs = computed<Array<{ d: string; key: string }>>(() => {
   }
   return out
 })
+
+/**
+ * 小行星落图（弹性条款）：把全部小行星经开普勒传播引擎求出的赤道坐标，
+ * 经同一 projectXingguan 投影到屏幕，生成 SVG circle。与中文星官共用同一投影，
+ * 故二者完美对齐。默认关闭时返回空数组 ⇒ 对应 <g> 不渲染（零行为变化）。
+ * 关键：用 source.id 取 key（而非过滤后索引），避免过滤后索引错位。
+ * 携带 en/a/e/i/H/major 供 hover 名称标签与原文 tooltip 使用。
+ */
+const asteroidPts = computed<
+  Array<{
+    key: number
+    cx: number
+    cy: number
+    r: number
+    name: string
+    en: string
+    a: number
+    e: number
+    i: number
+    H: number
+    major: boolean
+  }>
+>(() => {
+  if (!showAsteroids.value) return []
+  // RA/Dec 只依赖时间，按时间缓存 ⇒ pan/zoom 高频重投影不再重复开普勒传播
+  const radec = asteroidRaDecAll()
+  const items = ASTEROIDS.map((o, i) => {
+    const { raHours, decDeg } = radec[i]
+    return {
+      id: o.id,
+      name: o.cn,
+      en: o.en,
+      a: o.a,
+      e: o.e,
+      i: o.i,
+      H: o.H,
+      major: o.id <= 4,
+      mansion: '',
+      ra: raHours,
+      dec: decDeg,
+    }
+  })
+  const proj = projectXingguan(items, {
+    centerRa: centerRa.value,
+    fovDeg: fovDeg.value,
+    latitude: latitude.value,
+  })
+  return proj
+    .filter((p) => (allSky.value ? Math.hypot(p.x, p.y) <= 1 : p.visible))
+    .map((p) => ({
+      key: p.source.id,
+      cx: px(p.x),
+      cy: py(p.y),
+      r: 2.4,
+      name: p.source.name,
+      en: p.source.en,
+      a: p.source.a,
+      e: p.source.e,
+      i: p.source.i,
+      H: p.source.H,
+      major: p.source.major,
+    }))
+})
+
+/**
+ * 西方星座档案列表（弹性条款 · 默认关闭）：
+ * 只列出「已绘出连线」的星座 —— 按 WESTERN_CONST_LINES 的 con 缩写去重，
+ * 再用 westernConstByAbbr 取档案；档案缺失的缩写直接跳过（优雅降级，不抛错）。
+ * 列表由**静态连线表**派生，与当前视场/地平线/时间无关 ⇒ 结果确定可复现。
+ */
+const westernContentItems = computed<IWesternConstContent[]>(() => {
+  if (!showWesternContent.value) return []
+  const seen = new Set<string>()
+  const out: IWesternConstContent[] = []
+  for (const c of WESTERN_CONST_LINES) {
+    const norm = c.con.trim().toLowerCase()
+    if (seen.has(norm)) continue
+    seen.add(norm)
+    const item = westernConstByAbbr(c.con)
+    if (item) out.push(item)
+  }
+  return out.sort((a, b) => a.key - b.key)
+})
+
+/** 展开项：简介（纯天文）。APK 正文换行是字面 '\n'，按 splitSegs 切开逐段渲染 */
+const selectedConstInfoLines = computed<string[]>(() => {
+  const c = westernContentItems.value.find((i) => i.key === selectedConstKey.value)
+  return c ? splitSegs(c.info) : []
+})
+
+/** 展开项：神话（希腊罗马神话叙事） */
+const selectedConstMythLines = computed<string[]>(() => {
+  const c = westernContentItems.value.find((i) => i.key === selectedConstKey.value)
+  return c ? splitSegs(c.myth) : []
+})
+
+/**
+ * 展开项是否有神话：源表对「无神话」的星座填的是占位符，已在生成脚本里
+ * 归一化为 ''（如 key=55 狐狸座 Vul）⇒ 此处走兜底文案，不再把占位符当正文。
+ */
+const selectedConstHasMyth = computed<boolean>(() => selectedConstMythLines.value.length > 0)
 
 /** 投影坐标 → SVG 像素（y 取负，因为屏幕 y 向下） */
 function px(x: number): number {
@@ -486,6 +611,28 @@ const enclosures = THREE_ENCLOSURES
           <path v-for="s in westernSegs" :key="s.key" :d="s.d" />
         </g>
 
+        <!-- 小行星落图（弹性条款 · 默认关闭；开普勒传播引擎近似位置，低精度地球模型） -->
+        <g v-if="asteroidPts.length" class="sc-asteroid" data-test="sc-asteroid">
+          <g v-for="a in asteroidPts" :key="a.key" class="sc-asteroid-item">
+            <circle
+              :cx="a.cx"
+              :cy="a.cy"
+              :r="a.r"
+              class="sc-asteroid-dot"
+              :data-test="`sc-asteroid-${a.key}`"
+            >
+              <title>{{ a.name }}（{{ a.en }}） · a={{ a.a }} AU · e={{ a.e }} · i={{ a.i }}° · H={{ a.H }}</title>
+            </circle>
+            <text
+              v-if="a.major"
+              :x="a.cx + a.r + 1.5"
+              :y="a.cy + 1"
+              class="sc-asteroid-label"
+              :data-test="`sc-asteroid-label-${a.key}`"
+            >{{ a.name }}</text>
+          </g>
+        </g>
+
         <!-- 星点层 -->
         <g>
           <circle
@@ -558,6 +705,47 @@ const enclosures = THREE_ENCLOSURES
           <p v-else class="sc-d-empty">本星暂无西文描述</p>
         </div>
       </div>
+
+      <!-- 西方星座档案（弹性条款 · 默认关闭；纯天文简介 + 神话叙事，与西方占星无关） -->
+      <div v-if="showWesternContent" class="sc-const-content" data-test="sc-const-content">
+        <p class="sc-const-hint" data-test="sc-const-hint">
+          纯天文简介与神话叙事，与西方占星无关 · 全天 {{ WESTERN_CONST_CONTENT.length }} 座，
+          此处列出已绘出连线的 {{ westernContentItems.length }} 座
+        </p>
+        <ul class="sc-const-list">
+          <li
+            v-for="c in westernContentItems"
+            :key="c.key"
+            class="sc-const-item"
+            :class="{ 'is-sel': selectedConstKey === c.key }"
+            :data-test="`sc-const-item-${c.abbr}`"
+          >
+            <button
+              class="sc-const-btn"
+              :data-test="`sc-const-btn-${c.abbr}`"
+              @click="selectedConstKey = selectedConstKey === c.key ? null : c.key"
+            >{{ c.cn }} · {{ c.en }}</button>
+            <template v-if="selectedConstKey === c.key">
+              <p
+                v-for="(d, i) in selectedConstInfoLines"
+                :key="`ci${i}`"
+                class="sc-const-info"
+                data-test="sc-const-info"
+              >{{ d }}</p>
+              <p
+                v-for="(d, i) in selectedConstMythLines"
+                :key="`cm${i}`"
+                class="sc-const-myth"
+                data-test="sc-const-myth"
+              >{{ d }}</p>
+              <!-- 无神话兜底：复用既有 .sc-d-empty（与「本星官暂无传说」等三处占位同款斜体） -->
+              <p v-if="!selectedConstHasMyth" class="sc-d-empty" data-test="sc-const-myth-empty">
+                本座暂无神话记载
+              </p>
+            </template>
+          </li>
+        </ul>
+      </div>
     </div>
 
     <!-- 控制区（超级自定义） -->
@@ -627,6 +815,20 @@ const enclosures = THREE_ENCLOSURES
           title="西方星座轮廓连线（纯天文图形，与西方占星无关）"
           @click="showWesternLines = !showWesternLines"
         >西方星座连线</button>
+        <button
+          class="sc-chip"
+          :class="{ 'is-on': showAsteroids }"
+          data-test="sc-toggle-asteroid"
+          title="小行星轨道根数传播至今夜的近似位置（低精度地球模型）"
+          @click="showAsteroids = !showAsteroids"
+        >小行星</button>
+        <button
+          class="sc-chip"
+          :class="{ 'is-on': showWesternContent }"
+          data-test="sc-toggle-western-content"
+          title="西方星座档案：简介（纯天文）与神话叙事；与西方占星无关"
+          @click="showWesternContent = !showWesternContent"
+        >星座档案</button>
         <button
           class="sc-chip"
           :class="{ 'is-on': showIndividualStars }"
@@ -736,6 +938,86 @@ const enclosures = THREE_ENCLOSURES
   stroke-linejoin: round;
   stroke-linecap: round;
 }
+
+.sc-asteroid-dot {
+  fill: rgba(150, 214, 160, 0.9);
+  stroke: rgba(150, 214, 160, 0.5);
+  stroke-width: 0.4;
+  cursor: pointer;
+  pointer-events: all;
+  transition: fill 0.12s var(--hf-ease-base), stroke 0.12s var(--hf-ease-base);
+}
+.sc-asteroid-dot:hover {
+  fill: rgba(185, 242, 195, 1);
+  stroke: rgba(255, 255, 255, 0.9);
+  stroke-width: 1.3;
+}
+.sc-asteroid-label {
+  fill: rgba(200, 240, 210, 0.95);
+  font-size: 7px;
+  font-weight: 500;
+  paint-order: stroke;
+  stroke: rgba(8, 12, 20, 0.85);
+  stroke-width: 1.6px;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* 西方星座档案（弹性条款 · 默认关闭）：列表自带滚动，避免长文把星盘撑高。
+   颜色沿用 .sc-western 的冷蓝刻度（内联 rgba，与既有同模式）；缓动走令牌。 */
+.sc-const-content {
+  flex: 1;
+  min-width: 0;
+  padding: var(--hf-s-md);
+  border-radius: var(--hf-r-md);
+  background: rgba(0, 0, 0, 0.24);
+  border: 1px solid rgba(125, 178, 222, 0.16);
+}
+.sc-const-hint {
+  margin: 0 0 var(--hf-s-sm);
+  font-size: var(--hf-f-micro);
+  line-height: 1.6;
+  color: rgba(232, 224, 216, 0.55);
+}
+.sc-const-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  /* 列表容器的基准字号：兜底占位 .sc-d-empty 为「继承父级字号 + 斜体」语义，
+     设此值使其与紧邻的 info/myth 段落同字号（8px），无观感落差。
+     注意：星座名按钮 .sc-const-btn 自带 font-size: var(--hf-f-xs)，
+     直接声明优先于继承 ⇒ 按钮仍是 12px，不受此值影响。 */
+  font-size: var(--hf-f-micro);
+  max-height: 12em;
+  overflow-y: auto;
+}
+.sc-const-item { border-top: 1px solid rgba(125, 178, 222, 0.1); }
+.sc-const-item:first-child { border-top: none; }
+.sc-const-btn {
+  display: block;
+  width: 100%;
+  padding: var(--hf-s-xxs) 0;
+  text-align: left;
+  font-size: var(--hf-f-xs);
+  color: rgba(200, 226, 245, 0.86);
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: color 0.15s var(--hf-ease-base);
+}
+.sc-const-btn:hover { color: rgba(212, 165, 116, 0.95); }
+.sc-const-item.is-sel .sc-const-btn { color: rgba(212, 165, 116, 1); }
+/* 展开后的简介（纯天文）/ 神话段落：神话用暖色与简介区分 */
+.sc-const-info,
+.sc-const-myth {
+  margin: 0 0 var(--hf-s-xs);
+  font-size: var(--hf-f-micro);
+  line-height: 1.75;
+}
+.sc-const-info { color: rgba(232, 224, 216, 0.72); }
+.sc-const-myth { color: rgba(212, 165, 116, 0.82); }
+.sc-const-info:last-child,
+.sc-const-myth:last-child { margin-bottom: 0; }
 
 .sc-star {
   fill: rgba(232, 224, 216, 0.82);
