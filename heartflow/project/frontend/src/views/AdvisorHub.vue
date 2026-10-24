@@ -1,293 +1,293 @@
 <template>
   <div :class="entranceClass" ref="entranceRef" class="view-entrance ah">
-    <!-- Header ornament pattern -->
-    <div data-enter class="ah-header">
-      <div class="header-ornament">
-        <span class="orn-line"></span>
-        <span class="orn-diamond">✦</span>
-        <span class="orn-line"></span>
-      </div>
-      <p class="header-kicker">你的专属幕僚团</p>
-      <h1 class="ah-title">幕僚阁</h1>
-    </div>
+    <!-- 统一房间壳层：RoomLayout 提供标准化头部（标题/眉标/装饰菱形），
+         取代原 bespoke .ah-header；概览统计入 #meta 子头位 -->
+    <RoomLayout
+      title="幕僚阁"
+      kicker="你的专属幕僚团"
+      :ornament="true"
+      data-enter
+    >
+      <template #meta>
+        <!-- Overview cards -->
+        <div class="ah-overview">
+          <div class="ah-overview-card">
+            <span class="ah-overview-value">{{ advisors.length }}</span>
+            <span class="ah-overview-label">幕僚总数</span>
+          </div>
+          <div class="ah-overview-card">
+            <span class="ah-overview-value">{{ advisors.filter(a => a.state !== 'slumber').length }}</span>
+            <span class="ah-overview-label">在位幕僚</span>
+          </div>
+          <div class="ah-overview-card">
+            <span class="ah-overview-value">{{ advisors.filter(a => !isPreset(a.id)).length }}</span>
+            <span class="ah-overview-label">自建幕僚</span>
+          </div>
+        </div>
+      </template>
 
-    <!-- Overview cards -->
-    <div data-enter class="ah-overview">
-      <div class="ah-overview-card">
-        <span class="ah-overview-value">{{ advisors.length }}</span>
-        <span class="ah-overview-label">幕僚总数</span>
-      </div>
-      <div class="ah-overview-card">
-        <span class="ah-overview-value">{{ advisors.filter(a => a.state !== 'slumber').length }}</span>
-        <span class="ah-overview-label">在位幕僚</span>
-      </div>
-      <div class="ah-overview-card">
-        <span class="ah-overview-value">{{ advisors.filter(a => !isPreset(a.id)).length }}</span>
-        <span class="ah-overview-label">自建幕僚</span>
-      </div>
-    </div>
-
-    <!-- 调令（幕僚管家闭环：下达 → 派单 → 任务中 → 完成光点） -->
-    <section data-enter class="ah-command-section">
-      <h3 class="ah-scheduler-heading">⚡ 调令</h3>
-      <p class="ah-aura-desc">对镜我下达一句话调令，她会解析意图、派给合适的幕僚，并真正帮你办事——开启专注、写下笔记、跳到锚点庭院或情绪花房，完成后浮现极淡的完成光点。</p>
-      <div class="ah-command-bar">
-        <input
-          v-model="commandText"
-          class="ah-command-input"
-          placeholder="例如：帮我查一下最近三个月的工作记录，看看加班最密集的是哪段"
-          @keyup.enter="sendCommand"
-        />
-        <button class="ah-command-send" :disabled="!commandText.trim()" @click="sendCommand">下达</button>
-      </div>
-      <!-- 执行策略判定（dispatch·detectStrategy 独有维度，INCR-360：实时预览单幕僚/并行/串行决策） -->
-      <div class="ah-cmd-strategy" v-if="commandText.trim()">
-        <span class="ah-cmd-strategy-label">⚙ 执行策略判定</span>
-        <span class="ah-cmd-strategy-chip" :class="'st-' + strategyPreview">{{ strategyName(strategyPreview) }}</span>
-        <span class="ah-cmd-strategy-reason">{{ strategyReason }}</span>
-      </div>
-      <div class="ah-command-list" v-if="commandTasksReversed.length">
-        <div
-          v-for="t in commandTasksReversed"
-          :key="t.id"
-          class="ah-command-item"
-          :class="{ done: t.status === 'done' }"
-        >
-          <span class="ah-cmd-dot" :class="{ light: t.doneLight }"></span>
-          <div class="ah-cmd-body">
-            <div class="ah-cmd-head">
-              <span class="ah-cmd-intent">{{ t.intentLabel }}</span>
-              <span class="ah-cmd-advisor" v-if="t.advisorName">· {{ t.advisorName }}</span>
-              <span class="ah-cmd-status" v-if="t.status === 'running'">任务中…</span>
+      <!-- 调令（幕僚管家闭环：下达 → 派单 → 任务中 → 完成光点） -->
+      <section data-enter class="ah-command-section">
+        <h3 class="ah-scheduler-heading">⚡ 调令</h3>
+        <p class="ah-aura-desc">对镜我下达一句话调令，她会解析意图、派给合适的幕僚，并真正帮你办事——开启专注、写下笔记、跳到锚点庭院或情绪花房，完成后浮现极淡的完成光点。</p>
+        <div class="ah-command-bar">
+          <input
+            v-model="commandText"
+            class="ah-command-input"
+            placeholder="例如：帮我查一下最近三个月的工作记录，看看加班最密集的是哪段"
+            @keyup.enter="sendCommand"
+          />
+          <button class="ah-command-send" :disabled="!commandText.trim()" @click="sendCommand">下达</button>
+        </div>
+        <!-- 执行策略判定（dispatch·detectStrategy 独有维度，INCR-360：实时预览单幕僚/并行/串行决策） -->
+        <div class="ah-cmd-strategy" v-if="commandText.trim()">
+          <span class="ah-cmd-strategy-label">⚙ 执行策略判定</span>
+          <span class="ah-cmd-strategy-chip" :class="'st-' + strategyPreview">{{ strategyName(strategyPreview) }}</span>
+          <span class="ah-cmd-strategy-reason">{{ strategyReason }}</span>
+        </div>
+        <div class="ah-command-list" v-if="commandTasksReversed.length">
+          <div
+            v-for="t in commandTasksReversed"
+            :key="t.id"
+            class="ah-command-item"
+            :class="{ done: t.status === 'done' }"
+          >
+            <span class="ah-cmd-dot" :class="{ light: t.doneLight }"></span>
+            <div class="ah-cmd-body">
+              <div class="ah-cmd-head">
+                <span class="ah-cmd-intent">{{ t.intentLabel }}</span>
+                <span class="ah-cmd-advisor" v-if="t.advisorName">· {{ t.advisorName }}</span>
+                <span class="ah-cmd-status" v-if="t.status === 'running'">任务中…</span>
+              </div>
+              <p class="ah-cmd-progress">{{ t.progressDesc }}</p>
+              <p class="ah-cmd-summary" v-if="t.status === 'done' && t.resultSummary">{{ t.resultSummary }}</p>
             </div>
-            <p class="ah-cmd-progress">{{ t.progressDesc }}</p>
-            <p class="ah-cmd-summary" v-if="t.status === 'done' && t.resultSummary">{{ t.resultSummary }}</p>
           </div>
         </div>
-      </div>
-      <EmptyState
-        v-else
-        icon="📜"
-        title="还没有调令。"
-        hint="试着下达第一条，让管家动起来。"
-        :glow="false"
-        cta-label=""
-      />
-    </section>
-
-    <!-- 跨域任务拆解（INCR-372 补挂载孤儿引擎 advisor/task-decompose：跨域调令识别→分头收集真实统计→汇总） -->
-    <section data-enter class="ah-command-section">
-      <CommandDecomposePanel />
-    </section>
-
-    <!-- 手动幕僚调度（INCR-393 补挂载孤儿组件 DispatchPanel：useDispatch 引擎应用内唯一、零 props 自足；下达手动调令→单一/并行/串行判策略→逐步产出录入，与自动调令/任务拆解互补） -->
-    <section data-enter class="ah-command-section">
-      <DispatchPanel />
-    </section>
-
-    <!-- 功能直达（INCR-312 补挂载孤儿组件 FeatureSearchPanel：关键词搜索/直达跳转/推荐快捷入口，featureDictionary 引擎应用内唯一） -->
-    <section data-enter class="ah-scheduler-section">
-      <h3 class="ah-scheduler-heading">🧭 功能直达</h3>
-      <FeatureSearchPanel />
-    </section>
-
-    <!-- 决定转盘（INCR-507，借鉴 96 APK 组件岛 decision/decision_name：纠结时转一转给随机决定并留痕，零 props 直驱） -->
-    <section data-enter class="ah-command-section">
-      <DecisionWheelPanel />
-    </section>
-
-    <!-- 幕僚卡片 -->
-    <div data-enter class="ah-advisor-grid" v-if="advisors.length">
-      <div v-for="a in advisors" :key="a.id" class="ah-advisor-card" :class="{ dormant: a.state === 'slumber' }" role="button" tabindex="0" :aria-label="'编辑幕僚 ' + a.name" @click="editAdvisor(a)" @keydown.enter.prevent="editAdvisor(a)" @keydown.space.prevent="editAdvisor(a)">
-        <div class="a-avatar" :style="{ background: (a.customColorScheme?.primary ?? '#a08a7a') + '22', borderColor: (a.customColorScheme?.primary ?? '#a08a7a') + '44' }">
-          <img v-if="carrierIsImage(a.carrier, advisorCarrierStageOf(a))" :src="a.carrier?.imageData" class="a-avatar-img" :alt="a.name" />
-          <span v-else class="a-icon">{{ glyphOf(a) }}</span>
-          <div class="a-status" :class="a.state === 'slumber' ? 'dormant' : 'active'" />
-        </div>
-        <div class="a-info">
-          <span class="a-name">{{ a.name }}</span>
-          <span class="a-role">{{ roleLabel(a.role) }}<template v-if="isPreset(a.id)"> · 固定</template><template v-else-if="a.derivedFrom"> · 派生</template></span>
-          <span class="a-personality">{{ personalityLabel(a.personality) }}<template v-if="a.derivedFrom"> · 源自{{ presetName(a.derivedFrom) }}</template></span>
-        </div>
-        <!-- 好感度等级标签（直接取自真实档案层，统一后不再恒为 --） -->
-        <div class="a-affinity-tier" :style="affinityTierStyle(a.id)">
-          {{ affinityTierLabel(a.id) }}
-        </div>
-        <div class="a-actions">
-          <button v-if="isPreset(a.id)" @click.stop="deriveFromPreset(a)" title="基于该预设派生自定义幕僚">⧉ 派生</button>
-          <button @click.stop="toggleDormant(a.id)" :title="a.state === 'slumber' ? '唤醒' : '沉睡'">{{ a.state === 'slumber' ? '🌱' : '💤' }}</button>
-          <button v-if="!isPreset(a.id)" @click.stop="removeAdvisor(a.id)">×</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- 操作按钮组 -->
-    <div data-enter class="ah-action-row">
-      <button class="ah-btn-new" @click="openCreate" :disabled="userAdvisors.length >= maxAdvisors">+ 创建幕僚</button>
-      <button class="ah-btn-affinity" @click="navigateToRoom('advisor-affinity')" :disabled="!advisors.length">❤ 好感</button>
-    </div>
-
-    <!-- 镜我对白会话（归档） -->
-    <section data-enter class="ah-dialogue-sessions">
-      <DialogueSessionList />
-    </section>
-
-    <!-- 幕僚调度 -->
-    <section data-enter class="ah-scheduler-section">
-      <h3 class="ah-scheduler-heading">⚙ 幕僚调度</h3>
-      <AdvisorScheduler />
-    </section>
-
-    <!-- 协调权（INCR-295 补挂载孤儿组件 CoordinatorSettingsPanel：协调者转移/关闭集中协调，引擎 modules/advisor/coordinator 应用库内唯一，零 props 自持读桥） -->
-    <section data-enter class="ah-scheduler-section">
-      <h3 class="ah-scheduler-heading">🧭 协调权</h3>
-      <CoordinatorSettingsPanel />
-    </section>
-
-    <!-- 幕僚的克制（INCR-444 补挂载治理可视化：宪法第44条全局开关，消费 isAdvisorRestrained + RESTRICTED_ADVISOR_ACTIONS，此前 AdvisorHub 缺此治理视图；零 props 自持读桥） -->
-    <AdvisorRestraintPanel />
-
-    <!-- 氛围主题（原右下角常驻浮层：迁至此处与设置页两入口） -->
-    <section data-enter class="ah-aura-section">
-      <h3 class="ah-scheduler-heading">🌌 氛围主题</h3>
-      <p class="ah-aura-desc">星图 / 呼吸球 / 流体壁纸等多元氛围，本地保存，随你的陪伴幕僚一同呼吸。</p>
-      <AuraThemePicker />
-    </section>
-
-    <!-- 笔记（原独立浮动 FAB / 笔记板已并入此处，消除接线孤儿；
-            INCR-363：SearchInput 真接入笔记搜索，NoteSticky/FabButton 以浮层便签与统一新建按钮复活） -->
-      <section data-enter class="ah-notes-section">
-        <h3 class="ah-scheduler-heading">📝 笔记</h3>
-        <p class="ah-aura-desc">思绪沉淀都在这里。新建即可记录，或贴为浮窗便签。</p>
-        <div class="ah-notes-bar">
-          <SearchInput v-model="noteQuery" placeholder="搜索笔记标题或内容…" :debounce="150" />
-          <button class="ah-btn-affinity ah-notes-new" @click="noteEditor.openCreate()">+ 新建笔记</button>
-          <button
-            class="ah-btn-affinity ah-sticky-toggle"
-            :class="{ active: stickyLayer }"
-            @click="stickyLayer = !stickyLayer"
-            :title="stickyLayer ? '隐藏浮层便签' : '显示浮层便签'"
-            :aria-pressed="stickyLayer"
-          >🧲 浮层 ({{ stickyCount }})</button>
-        </div>
-      <div class="ah-notes-list" v-if="noteList.length">
-        <div
-          v-for="n in noteList"
-          :key="n.id"
-          class="ah-note-item"
-          :class="{ sticky: isNoteSticky(n.id) }"
-        >
-          <div class="ah-note-head">
-            <span class="ah-note-dot" :style="{ background: '#' + noteColor(n.id) }"></span>
-            <span class="ah-note-title">{{ n.title || '无标题' }}</span>
-          </div>
-          <p class="ah-note-preview">{{ n.content || '（空）' }}</p>
-          <div class="ah-note-meta">
-            <span class="ah-note-time">{{ noteFmt(n.updatedAt) }}</span>
-          </div>
-          <div class="ah-note-actions">
-            <button @click="noteEditor.openEdit(asSticky(n))" title="编辑">✏️</button>
-            <button @click="noteToggleSticky(n.id)" :title="isNoteSticky(n.id) ? '收入面板' : '贴为便签'">📌</button>
-            <button class="ah-note-del" @click="noteDelete(n.id)" title="删除">🗑️</button>
-          </div>
-        </div>
-      </div>
-      <EmptyState
-        v-else
-        icon="📝"
-        title="还没有笔记。"
-        hint="点「+ 新建笔记」记录第一条。"
-        :glow="false"
-        cta-label=""
-      />
+        <EmptyState
+          v-else
+          icon="📜"
+          title="还没有调令。"
+          hint="试着下达第一条，让管家动起来。"
+          :glow="false"
+          cta-label=""
+        />
       </section>
 
-      <!-- 浮层便签（NoteSticky 真接入：📌 标记的便签以浮动便签显示，可拖动/置顶/编辑/关闭，事件回写 note 引擎） -->
-      <Teleport to="body">
-        <div v-if="stickyLayer && stickyCount" class="ah-sticky-layer" aria-label="浮层便签">
-          <NoteSticky
-            v-for="s in floatingStickyNotes"
-            :key="s.id"
-            :note="s"
-            :visible="true"
-            @update:position="onStickyPosition"
-            @update:mode="onStickyMode"
-            @edit="onStickyEdit"
-            @delete="noteDelete"
-            @pin="onStickyPin"
-          />
-        </div>
-      </Teleport>
+      <!-- 跨域任务拆解（INCR-372 补挂载孤儿引擎 advisor/task-decompose：跨域调令识别→分头收集真实统计→汇总） -->
+      <section data-enter class="ah-command-section">
+        <CommandDecomposePanel />
+      </section>
 
-      <!-- 统一新建便签（FabButton 真接入：右下角浮动「新建」，开启笔记编辑器） -->
-      <Teleport to="body">
-        <FabButton v-if="stickyLayer" label="新建便签" icon="＋" position="bl" @click="noteEditor.openCreate()" />
-      </Teleport>
+      <!-- 手动幕僚调度（INCR-393 补挂载孤儿组件 DispatchPanel：useDispatch 引擎应用内唯一、零 props 自足；下达手动调令→单一/并行/串行判策略→逐步产出录入，与自动调令/任务拆解互补） -->
+      <section data-enter class="ah-command-section">
+        <DispatchPanel />
+      </section>
 
-    <!-- 幕僚总览（INCR-383 补挂载孤儿桥接面板 AdvisorOverviewPanel：useAdvisorBridge 聚合关系网络分级分布/场景统计/仪式摘要/见证日志摘要四面, Advisor 各视图原走 resonance store+专项面板, 桥层计算面零呈现, 真缺口） -->
-    <section data-enter class="ah-section">
-      <AdvisorOverviewPanel />
-    </section>
+      <!-- 功能直达（INCR-312 补挂载孤儿组件 FeatureSearchPanel：关键词搜索/直达跳转/推荐快捷入口，featureDictionary 引擎应用内唯一） -->
+      <section data-enter class="ah-scheduler-section">
+        <h3 class="ah-scheduler-heading">🧭 功能直达</h3>
+        <FeatureSearchPanel />
+      </section>
 
-    <!-- 幕僚互动（INCR-246 补挂载孤儿组件 AdvisorInteractionPanel：幕僚↔幕僚关系/协作/互学/共处，引擎 useAdvisorInteraction 唯一、advisors props 薄委托注入） -->
-    <section data-enter class="ah-section">
-      <AdvisorInteractionPanel :advisors="advisors" />
-    </section>
+      <!-- 决定转盘（INCR-507，借鉴 96 APK 组件岛 decision/decision_name：纠结时转一转给随机决定并留痕，零 props 直驱） -->
+      <section data-enter class="ah-command-section">
+        <DecisionWheelPanel />
+      </section>
 
-    <!-- 见证收件箱（INCR-279 补挂载孤儿组件 AdvisorWitnessPanel：记录见证/事件统计/未读已读/幕僚反应，引擎 useAdvisorWitness 唯一、advisors props 薄委托注入） -->
-    <section data-enter class="ah-section">
-      <AdvisorWitnessPanel :advisors="advisors" />
-    </section>
-
-    <!-- 庆祝与退休（INCR-280 补挂载孤儿组件 AdvisorCelebrationPanel：里程碑庆祝/完成仪式/退休阶段推进/遗产传承，引擎 useAdvisorCelebration 唯一、advisors props 薄委托注入） -->
-    <section data-enter class="ah-section">
-      <AdvisorCelebrationPanel :advisors="advisors" />
-    </section>
-
-    <!-- 作息与场景（INCR-281 补挂载孤儿组件 AdvisorDailyLifePanel：时段/场景分布/活动开始结束，引擎 useAdvisorDailyLife 唯一、advisors props 薄委托注入） -->
-    <section data-enter class="ah-section">
-      <AdvisorDailyLifePanel :advisors="advisors" />
-    </section>
-
-    <EmptyState
-      v-if="!advisors.length"
-      data-enter
-      icon="🏛"
-      title="幕僚大厅等待第一位居民"
-      :glow="false"
-      cta-label=""
-    />
-
-    <!-- 编辑弹窗 -->
-    <Teleport to="body"><Transition name="modal">
-      <div v-if="showModal" class="ah-dialog-overlay" @click.self="showModal = false">
-        <div class="ah-dialog-card">
-          <h3 class="ah-dialog-title">{{ editing ? '编辑幕僚' : '创建幕僚' }}</h3>
-          <input v-model="form.name" placeholder="名字" class="ah-form-input" />
-          <div class="ah-form-row">
-            <select v-model="form.role" class="ah-select">
-              <option v-for="o in ROLE_OPTIONS" :key="o.value" :value="o.value">{{ o.label }}</option>
-            </select>
-            <select v-model="form.personality" class="ah-select">
-              <option v-for="o in PERSONALITY_OPTIONS" :key="o.value" :value="o.value">{{ o.label }}</option>
-            </select>
+      <!-- 幕僚卡片 -->
+      <div data-enter class="ah-advisor-grid" v-if="advisors.length">
+        <div v-for="a in advisors" :key="a.id" class="ah-advisor-card" :class="{ dormant: a.state === 'slumber' }" role="button" tabindex="0" :aria-label="'编辑幕僚 ' + a.name" @click="editAdvisor(a)" @keydown.enter.prevent="editAdvisor(a)" @keydown.space.prevent="editAdvisor(a)">
+          <div class="a-avatar" :style="{ background: (a.customColorScheme?.primary ?? '#a08a7a') + '22', borderColor: (a.customColorScheme?.primary ?? '#a08a7a') + '44' }">
+            <img v-if="carrierIsImage(a.carrier, advisorCarrierStageOf(a))" :src="a.carrier?.imageData" class="a-avatar-img" :alt="a.name" />
+            <span v-else class="a-icon">{{ glyphOf(a) }}</span>
+            <div class="a-status" :class="a.state === 'slumber' ? 'dormant' : 'active'" />
           </div>
-          <div class="ah-form-carrier">
-            <AdvisorCarrierEditor v-model="form.carrier" />
+          <div class="a-info">
+            <span class="a-name">{{ a.name }}</span>
+            <span class="a-role">{{ roleLabel(a.role) }}<template v-if="isPreset(a.id)"> · 固定</template><template v-else-if="a.derivedFrom"> · 派生</template></span>
+            <span class="a-personality">{{ personalityLabel(a.personality) }}<template v-if="a.derivedFrom"> · 源自{{ presetName(a.derivedFrom) }}</template></span>
           </div>
-          <div class="ah-form-row">
-            <select v-model="form.color" class="ah-select">
-              <option value="">默认色</option>
-              <option v-for="c in COLORS" :key="c" :value="c" :style="{ color: c }">● 配色</option>
-            </select>
+          <!-- 好感度等级标签（直接取自真实档案层，统一后不再恒为 --） -->
+          <div class="a-affinity-tier" :style="affinityTierStyle(a.id)">
+            {{ affinityTierLabel(a.id) }}
           </div>
-          <div class="ah-dialog-actions">
-            <button class="ah-btn-cancel" @click="showModal = false">取消</button>
-            <button class="ah-btn-save" @click="saveAdvisor" :disabled="!form.name.trim()">保存</button>
+          <div class="a-actions">
+            <button v-if="isPreset(a.id)" @click.stop="deriveFromPreset(a)" title="基于该预设派生自定义幕僚">⧉ 派生</button>
+            <button @click.stop="toggleDormant(a.id)" :title="a.state === 'slumber' ? '唤醒' : '沉睡'">{{ a.state === 'slumber' ? '🌱' : '💤' }}</button>
+            <button v-if="!isPreset(a.id)" @click.stop="removeAdvisor(a.id)">×</button>
           </div>
         </div>
       </div>
-    </Transition></Teleport>
+
+      <!-- 操作按钮组 -->
+      <div data-enter class="ah-action-row">
+        <button class="ah-btn-new" @click="openCreate" :disabled="userAdvisors.length >= maxAdvisors">+ 创建幕僚</button>
+        <button class="ah-btn-affinity" @click="navigateToRoom('advisor-affinity')" :disabled="!advisors.length">❤ 好感</button>
+      </div>
+
+      <!-- 镜我对白会话（归档） -->
+      <section data-enter class="ah-dialogue-sessions">
+        <DialogueSessionList />
+      </section>
+
+      <!-- 幕僚调度 -->
+      <section data-enter class="ah-scheduler-section">
+        <h3 class="ah-scheduler-heading">⚙ 幕僚调度</h3>
+        <AdvisorScheduler />
+      </section>
+
+      <!-- 协调权（INCR-295 补挂载孤儿组件 CoordinatorSettingsPanel：协调者转移/关闭集中协调，引擎 modules/advisor/coordinator 应用库内唯一，零 props 自持读桥） -->
+      <section data-enter class="ah-scheduler-section">
+        <h3 class="ah-scheduler-heading">🧭 协调权</h3>
+        <CoordinatorSettingsPanel />
+      </section>
+
+      <!-- 幕僚的克制（INCR-444 补挂载治理可视化：宪法第44条全局开关，消费 isAdvisorRestrained + RESTRICTED_ADVISOR_ACTIONS，此前 AdvisorHub 缺此治理视图；零 props 自持读桥） -->
+      <AdvisorRestraintPanel />
+
+      <!-- 氛围主题（原右下角常驻浮层：迁至此处与设置页两入口） -->
+      <section data-enter class="ah-aura-section">
+        <h3 class="ah-scheduler-heading">🌌 氛围主题</h3>
+        <p class="ah-aura-desc">星图 / 呼吸球 / 流体壁纸等多元氛围，本地保存，随你的陪伴幕僚一同呼吸。</p>
+        <AuraThemePicker />
+      </section>
+
+      <!-- 笔记（原独立浮动 FAB / 笔记板已并入此处，消除接线孤儿；
+              INCR-363：SearchInput 真接入笔记搜索，NoteSticky/FabButton 以浮层便签与统一新建按钮复活） -->
+        <section data-enter class="ah-notes-section">
+          <h3 class="ah-scheduler-heading">📝 笔记</h3>
+          <p class="ah-aura-desc">思绪沉淀都在这里。新建即可记录，或贴为浮窗便签。</p>
+          <div class="ah-notes-bar">
+            <SearchInput v-model="noteQuery" placeholder="搜索笔记标题或内容…" :debounce="150" />
+            <button class="ah-btn-affinity ah-notes-new" @click="noteEditor.openCreate()">+ 新建笔记</button>
+            <button
+              class="ah-btn-affinity ah-sticky-toggle"
+              :class="{ active: stickyLayer }"
+              @click="stickyLayer = !stickyLayer"
+              :title="stickyLayer ? '隐藏浮层便签' : '显示浮层便签'"
+              :aria-pressed="stickyLayer"
+            >🧲 浮层 ({{ stickyCount }})</button>
+          </div>
+        <div class="ah-notes-list" v-if="noteList.length">
+          <div
+            v-for="n in noteList"
+            :key="n.id"
+            class="ah-note-item"
+            :class="{ sticky: isNoteSticky(n.id) }"
+          >
+            <div class="ah-note-head">
+              <span class="ah-note-dot" :style="{ background: '#' + noteColor(n.id) }"></span>
+              <span class="ah-note-title">{{ n.title || '无标题' }}</span>
+            </div>
+            <p class="ah-note-preview">{{ n.content || '（空）' }}</p>
+            <div class="ah-note-meta">
+              <span class="ah-note-time">{{ noteFmt(n.updatedAt) }}</span>
+            </div>
+            <div class="ah-note-actions">
+              <button @click="noteEditor.openEdit(asSticky(n))" title="编辑">✏️</button>
+              <button @click="noteToggleSticky(n.id)" :title="isNoteSticky(n.id) ? '收入面板' : '贴为便签'">📌</button>
+              <button class="ah-note-del" @click="noteDelete(n.id)" title="删除">🗑️</button>
+            </div>
+          </div>
+        </div>
+        <EmptyState
+          v-else
+          icon="📝"
+          title="还没有笔记。"
+          hint="点「+ 新建笔记」记录第一条。"
+          :glow="false"
+          cta-label=""
+        />
+        </section>
+
+        <!-- 浮层便签（NoteSticky 真接入：📌 标记的便签以浮动便签显示，可拖动/置顶/编辑/关闭，事件回写 note 引擎） -->
+        <Teleport to="body">
+          <div v-if="stickyLayer && stickyCount" class="ah-sticky-layer" aria-label="浮层便签">
+            <NoteSticky
+              v-for="s in floatingStickyNotes"
+              :key="s.id"
+              :note="s"
+              :visible="true"
+              @update:position="onStickyPosition"
+              @update:mode="onStickyMode"
+              @edit="onStickyEdit"
+              @delete="noteDelete"
+              @pin="onStickyPin"
+            />
+          </div>
+        </Teleport>
+
+        <!-- 统一新建便签（FabButton 真接入：右下角浮动「新建」，开启笔记编辑器） -->
+        <Teleport to="body">
+          <FabButton v-if="stickyLayer" label="新建便签" icon="＋" position="bl" @click="noteEditor.openCreate()" />
+        </Teleport>
+
+      <!-- 幕僚总览（INCR-383 补挂载孤儿桥接面板 AdvisorOverviewPanel：useAdvisorBridge 聚合关系网络分级分布/场景统计/仪式摘要/见证日志摘要四面, Advisor 各视图原走 resonance store+专项面板, 桥层计算面零呈现, 真缺口） -->
+      <section data-enter class="ah-section">
+        <AdvisorOverviewPanel />
+      </section>
+
+      <!-- 幕僚互动（INCR-246 补挂载孤儿组件 AdvisorInteractionPanel：幕僚↔幕僚关系/协作/互学/共处，引擎 useAdvisorInteraction 唯一、advisors props 薄委托注入） -->
+      <section data-enter class="ah-section">
+        <AdvisorInteractionPanel :advisors="advisors" />
+      </section>
+
+      <!-- 见证收件箱（INCR-279 补挂载孤儿组件 AdvisorWitnessPanel：记录见证/事件统计/未读已读/幕僚反应，引擎 useAdvisorWitness 唯一、advisors props 薄委托注入） -->
+      <section data-enter class="ah-section">
+        <AdvisorWitnessPanel :advisors="advisors" />
+      </section>
+
+      <!-- 庆祝与退休（INCR-280 补挂载孤儿组件 AdvisorCelebrationPanel：里程碑庆祝/完成仪式/退休阶段推进/遗产传承，引擎 useAdvisorCelebration 唯一、advisors props 薄委托注入） -->
+      <section data-enter class="ah-section">
+        <AdvisorCelebrationPanel :advisors="advisors" />
+      </section>
+
+      <!-- 作息与场景（INCR-281 补挂载孤儿组件 AdvisorDailyLifePanel：时段/场景分布/活动开始结束，引擎 useAdvisorDailyLife 唯一、advisors props 薄委托注入） -->
+      <section data-enter class="ah-section">
+        <AdvisorDailyLifePanel :advisors="advisors" />
+      </section>
+
+      <EmptyState
+        v-if="!advisors.length"
+        data-enter
+        icon="🏛"
+        title="幕僚大厅等待第一位居民"
+        :glow="false"
+        cta-label=""
+      />
+
+      <!-- 编辑弹窗 -->
+      <Teleport to="body"><Transition name="modal">
+        <div v-if="showModal" class="ah-dialog-overlay" @click.self="showModal = false">
+          <div class="ah-dialog-card">
+            <h3 class="ah-dialog-title">{{ editing ? '编辑幕僚' : '创建幕僚' }}</h3>
+            <input v-model="form.name" placeholder="名字" class="ah-form-input" />
+            <div class="ah-form-row">
+              <select v-model="form.role" class="ah-select">
+                <option v-for="o in ROLE_OPTIONS" :key="o.value" :value="o.value">{{ o.label }}</option>
+              </select>
+              <select v-model="form.personality" class="ah-select">
+                <option v-for="o in PERSONALITY_OPTIONS" :key="o.value" :value="o.value">{{ o.label }}</option>
+              </select>
+            </div>
+            <div class="ah-form-carrier">
+              <AdvisorCarrierEditor v-model="form.carrier" />
+            </div>
+            <div class="ah-form-row">
+              <select v-model="form.color" class="ah-select">
+                <option value="">默认色</option>
+                <option v-for="c in COLORS" :key="c" :value="c" :style="{ color: c }">● 配色</option>
+              </select>
+            </div>
+            <div class="ah-dialog-actions">
+              <button class="ah-btn-cancel" @click="showModal = false">取消</button>
+              <button class="ah-btn-save" @click="saveAdvisor" :disabled="!form.name.trim()">保存</button>
+            </div>
+          </div>
+        </div>
+      </Transition></Teleport>
+    </RoomLayout>
   </div>
 </template>
 
@@ -318,6 +318,7 @@ import SearchInput from '../components/SearchInput.vue'
 import NoteSticky from '../components/NoteSticky.vue'
 import FabButton from '../components/FabButton.vue'
 import EmptyState from '../components/EmptyState.vue'
+import RoomLayout from '../components/RoomLayout.vue'
 import { useCommandExecutor } from '../modules/advisor/commandExecutor'
 import { detectStrategy } from '../modules/dispatch'
 import type { DispatchStrategy } from '../modules/dispatch'
@@ -682,51 +683,10 @@ function onStickyPin(id: string) {
   z-index: var(--hf-z-base);
 }
 
-/* ---- Header ---- */
-.ah-header {
-  text-align: center;
-  margin-bottom: var(--hf-s-3xl);
-  position: relative;
-  z-index: var(--hf-z-raised);
-}
-.header-ornament {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--hf-s-md);
-  margin-bottom: var(--hf-s-md);
-}
-.orn-line {
-  display: inline-block;
-  width: 48px;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--accent), transparent);
-}
-.orn-diamond {
-  font-size: var(--hf-f-base);
-  color: var(--accent);
-  opacity: 0.7;
-}
-.header-kicker {
-  font-size: var(--hf-f-xs);
-  letter-spacing: 3px;
-  text-transform: uppercase;
-  color: rgba(var(--accent-rgb), 0.5);
-  margin-bottom: var(--hf-s-xs);
-}
-.ah-title {
-  font-size: var(--hf-f-2xl);
-  font-weight: var(--hf-fw-regular);
-  letter-spacing: 6px;
-  color: var(--accent);
-  margin: 0;
-}
-
-/* ---- Overview cards ---- */
+/* ---- Overview cards（现居 RoomHeader #meta 子头位） ---- */
 .ah-overview {
   display: flex;
   gap: var(--hf-s-sm);
-  margin-bottom: var(--hf-s-2xl);
   position: relative;
   z-index: var(--hf-z-raised);
 }
@@ -1450,7 +1410,6 @@ function onStickyPin(id: string) {
 @media (max-width: 639px) {
   .ah { padding: var(--hf-s-2xl) var(--hf-s-md) var(--hf-s-5xl); }
   .ah-advisor-grid { grid-template-columns: 1fr; gap: var(--hf-s-sm); }
-  .ah-title { font-size: var(--hf-f-xl); }
   .ah-action-row { flex-direction: column; }
   .ah-btn-new { width: 100%; }
   .ah-btn-affinity { width: 100%; }
