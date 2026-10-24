@@ -48,9 +48,9 @@
       <g v-else-if="motif === 'withered'" class="sm-motif">
         <path d="M430,1000 L430,470 M430,560 q40,-30 86,-18 M430,630 q-44,-26 -88,-8 M430,700 q34,-34 80,-30" />
         <path d="M300,1000 L300,640 M300,720 q-36,-22 -70,-10 M300,780 q40,-26 78,-14" />
-        <!-- 飘落叶 -->
-        <ellipse cx="520" cy="560" rx="12" ry="4" transform="rotate(28 520 560)" />
-        <ellipse cx="250" cy="700" rx="11" ry="4" transform="rotate(-18 250 700)" />
+        <!-- 飘落叶（sm-fall-item：随节气意境轻飘旋落） -->
+        <ellipse class="sm-fall-item" cx="520" cy="560" rx="12" ry="4" />
+        <ellipse class="sm-fall-item" cx="250" cy="700" rx="11" ry="4" />
       </g>
       <!-- 冬 · 寒月 + 疏影（加梅枝与月晕） -->
       <g v-else class="sm-motif">
@@ -173,17 +173,17 @@
         </template>
         <!-- 小雪 · 初雪 -->
         <template v-else-if="termMotif === 'light-snow'">
-          <circle cx="416" cy="300" r="3" />
-          <circle cx="448" cy="280" r="3" />
-          <circle cx="436" cy="330" r="3" />
-          <circle cx="464" cy="316" r="3" />
+          <circle class="sm-fall-item" cx="416" cy="300" r="3" />
+          <circle class="sm-fall-item" cx="448" cy="280" r="3" />
+          <circle class="sm-fall-item" cx="436" cy="330" r="3" />
+          <circle class="sm-fall-item" cx="464" cy="316" r="3" />
         </template>
         <!-- 大雪 · 雪枝 -->
         <template v-else-if="termMotif === 'snow-branch'">
           <path d="M428,360 q22,-32 52,-22" />
-          <circle cx="430" cy="358" r="3" />
-          <circle cx="452" cy="344" r="3" />
-          <circle cx="476" cy="340" r="3" />
+          <circle class="sm-fall-item" cx="430" cy="358" r="3" />
+          <circle class="sm-fall-item" cx="452" cy="344" r="3" />
+          <circle class="sm-fall-item" cx="476" cy="340" r="3" />
         </template>
         <!-- 冬至 · 数九梅 -->
         <template v-else-if="termMotif === 'plum-bloom'">
@@ -281,12 +281,13 @@ const styleVars = computed(() => {
   fill: rgba(var(--sm-accent-rgb), 0.14);
 }
 
-/* 季节母题剪影 */
+/* 季节母题剪影：极缓呼吸，赋予「活的画卷」生命感（引用全局 sm-motif-breathe） */
 .sm-motif {
   fill: none;
   stroke: rgba(var(--sm-accent-rgb), 0.16);
   stroke-width: 2.4;
   stroke-linecap: round;
+  animation: sm-motif-breathe 13s var(--hf-ease-in-out) infinite;
 }
 .sm-motif ellipse,
 .sm-motif circle {
@@ -294,17 +295,28 @@ const styleVars = computed(() => {
   stroke: none;
 }
 
-/* 节气细分母题（第七波 · 点晴剪影，与季节母题同源描边，略重以显点睛） */
+/* 节气细分母题（第七波 · 点晴剪影，与季节母题同源描边，略重以显点睛）；
+   错周期呼吸（15s）令母题层与点晴层不同步，避免机械感 */
 .sm-term-motif {
   fill: none;
   stroke: rgba(var(--sm-accent-rgb), 0.2);
   stroke-width: 2;
   stroke-linecap: round;
+  animation: sm-motif-breathe 15s var(--hf-ease-in-out) infinite;
 }
 .sm-term-motif ellipse,
 .sm-term-motif circle {
   fill: rgba(var(--sm-accent-rgb), 0.16);
   stroke: none;
+}
+
+/* 飘落元素（秋叶 / 冬雪）：沿 viewBox 轻飘微旋。
+   transform-box: fill-box ⇒ 以元素自身包围盒中心为基准，避免 SVG 原点乱飞；
+   引用全局 sm-fall 关键帧（translateY + 轻 rotate）。 */
+.sm-fall-item {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sm-fall 9s var(--hf-ease-in-out) infinite;
 }
 
 /* 墨晕意境层：随节气主色缓慢晕染扩散（引用全局 sm-ink-bloom 关键帧） */

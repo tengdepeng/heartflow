@@ -497,12 +497,31 @@
   0%, 100% { opacity: 0.1; transform: scale(0.92); }
   50% { opacity: 0.2; transform: scale(1.06); }
 }
+/* 节气意境母题呼吸：季节剪影随氛围极缓显隐，赋予「活的画卷」生命感（非插画跳动）。
+   作用于 SVG <g> 的 opacity，不触碰 transform ⇒ 无 transform-origin 错位风险。
+   周期 ≥1000ms 属「氛围动效」，按第二十一波治理结论保留裸值；带单位避免频闪。 */
+@keyframes sm-motif-breathe {
+  0%, 100% { opacity: 0.82; }
+  50% { opacity: 1; }
+}
+/* 节气意境飘落：秋叶 / 冬雪等本就该飘的元素，沿 viewBox 轻飘微旋（作用于 .sm-fall-item）。
+   需配合 .sm-fall-item{transform-box:fill-box} 以元素自身中心为基准，避免 SVG 原点乱飞。
+   位移用 viewBox 单位（px），幅度克制（≤8）；周期 ≥1000ms 保留裸值；带单位避免频闪。 */
+@keyframes sm-fall {
+  0% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(8px) rotate(6deg); }
+  100% { transform: translateY(0) rotate(0deg); }
+}
 /* 无障碍：尊重系统「减少动态效果」偏好 */
 @media (prefers-reduced-motion: reduce) {
   .ac-traditional.ac-gold .ac-cell-term,
   .ac-traditional.ac-gold .bz-pillar.is-day .bz-pillar-gz { animation: none !important; }
   /* 节气意境墨晕同样尊重「减少动态效果」偏好 */
   .sm-ink { animation: none; }
+  /* 母题呼吸 / 飘落动效同样尊重「减少动态效果」偏好 */
+  .sm-motif,
+  .sm-term-motif,
+  .sm-fall-item { animation: none; }
 }
 
 /* ---- 全局重置 ---- */
