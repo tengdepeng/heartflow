@@ -811,6 +811,10 @@ describe('PhotoDiaryPanel T05 视图与筛选', () => {
     await wrapper.vm.$nextTick()
     expect(wrapper.find('[data-test="pd-slideshow"]').exists()).toBe(true)
     expect(wrapper.find('[data-test="pd-slideshow-count"]').text()).toContain('/ 3')
+    // 关闭覆盖层，清掉放映定时器——避免遗留 setInterval 跨文件污染后续用例（§0.6 零泄漏）
+    await wrapper.find('[data-test="pd-slideshow-close"]').trigger('click')
+    await wrapper.vm.$nextTick()
+    expect(wrapper.find('[data-test="pd-slideshow"]').exists()).toBe(false)
   })
 
   it('幻灯片关闭后覆盖层消失', async () => {
