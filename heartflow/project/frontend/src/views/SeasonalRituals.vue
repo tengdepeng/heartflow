@@ -75,6 +75,12 @@
           </g>
         </svg>
       </div>
+      <!-- 中式水墨意境层（深化 第五波 · 节气意境背景） -->
+      <SeasonMoodBackdrop
+        v-if="showTraditional && showSeasonMood"
+        :accent-rgb="mood.accentRgb"
+        :motif="mood.motif"
+      />
     </div>
     <!-- 统一房间头 + 统一内容区（RoomLayout） -->
     <RoomLayout title="岁时阁" kicker="岁时有序，仪式长存" align="center" data-enter>
@@ -390,7 +396,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, reactive, computed } from 'vue'
+import { ref, reactive, computed, onMounted, onBeforeUnmount } from 'vue'
 import { getLocalDateKey } from '../utils/time'
 import { useSeasonalRituals, usePrivateRituals, useSolarTerms } from '../modules/seasonal'
 import { SOLAR_TERMS, SEASON_META, getTermCustoms, getFestivalInfo } from '../modules/seasonal'
@@ -412,6 +418,9 @@ const prCtx = usePrivateRituals()
 const termCtx = useSolarTerms()
 
 // ---- 节气/节日选中状态 ----
+import SeasonMoodBackdrop from '../components/SeasonMoodBackdrop.vue'
+import { getKV } from '../engine/storage/kv'
+import { seasonalMoodOf } from '../modules/almanac/seasonal-mood'
 const selectedTerm = ref<SolarTerm | null>(null)
 const selectedFestival = ref<Festival | null>(null)
 
@@ -419,6 +428,23 @@ const selectedFestival = ref<Festival | null>(null)
 const form = reactive({
   name: '',
   season: 'spring' as 'spring' | 'summer' | 'autumn' | 'winter',
+// ---- 中式氛围 · 节气意境背景（第五波，与四包正交、零强制） ----
+const showTraditional = ref(getKV<boolean>('hf:almanac:trad-on', true))
+const showSeasonMood = ref(getKV<boolean>('hf:almanac:trad-mood', true))
+const tradPalette = ref(getKV<string>('hf:almanac:trad-palette', 'vermilion'))
+
+// 随令意境：调色板选中「随节气」→ 主色跟随真实节气；固定调色板 → 跟随该色；母题恒按真实季节
+const mood = computed(() => seasonalMoodOf(new Date(), tradPalette.value))
+
+// kv 走 schema 单键存储，同标签页 setKV 不触发 storage 事件；跨标签页可同步，切换后刷新岁时节生效
+function syncTradState(): void {
+  showTraditional.value = getKV<boolean>('hf:almanac:trad-on', true)
+  showSeasonMood.value = getKV<boolean>('hf:almanac:trad-mood', true)
+  tradPalette.value = getKV<string>('hf:almanac:trad-palette', 'vermilion')
+}
+onMounted(() => window.addEventListener('storage', syncTradState))
+onBeforeUnmount(() => window.removeEventListener('storage', syncTradState))
+
   description: '',
 })
 
