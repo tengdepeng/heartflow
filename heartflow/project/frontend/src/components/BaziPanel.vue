@@ -190,6 +190,6 @@ const dayMaster = computed(() => `${chart.value.day.stem}${chart.value.day.stemE
 
 /* 包3 · 日柱干支描金呼吸（关键帧在 design-tokens.css 全局定义，此处仅引用） */
 .ac-traditional.ac-gold .bz-pillar.is-day .bz-pillar-gz {
-  animation: ac-gold-breathe var(--ac-trad-shine, 5s) var(--hf-ease-base, ease) infinite;
+  animation: ac-gold-breathe var(--ac-trad-shine, 5s) var(--hf-ease-base) infinite;
 }
 </style>

@@ -148,7 +148,7 @@ const editText = computed(() => {
   backdrop-filter: blur(8px);
   border-left: 1px solid var(--hf-overlay-white-6);
   overflow-y: auto;
-  z-index: 5;
+  z-index: calc(var(--hf-z-local) - 5);
 }
 .pd-detail-head {
   display: flex;
