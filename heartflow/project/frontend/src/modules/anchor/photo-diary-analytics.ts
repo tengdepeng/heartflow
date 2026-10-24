@@ -864,3 +864,185 @@ export function countPhotosInRange(
     avgPerActiveDay: activeDays ? Math.round((count / activeDays) * 10) / 10 : 0,
   }
 }
+
+// ============================================================
+// T06-2 · 重复照片清理（纯函数层）
+// ------------------------------------------------------------
+// 内容指纹 = images[i] 原样字符串严格相等（同一 dataURL ⇒ 同一张图）。
+// 扫描顺序 = entries 传入顺序 × 日内 index 顺序；每组保留**第一个命中**为 keep，
+// 其余进 dupes。只输出 count >= 2 的组；组间顺序 = keep 首次出现的扫描顺序。
+// dupes 按 (date 升序, index 升序) 排 —— purgeDuplicates 依赖此顺序做同日**降序**删除
+// （删大下标不影响小下标位置；升序会因索引左移错位删错图）。
+// ============================================================
+
+/** 重复组内的一张照片（当前库内快照索引） */
+export interface IPhotoDuplicateHit {
+  /** 归属日期 YYYY-MM-DD */
+  date: string
+  /** 当前库内快照索引（该图在当日 images 中的下标） */
+  index: number
+  /** 缩略图 dataURL（缺失时回退到展示图） */
+  thumb: string
+  /** 该图独立说明（无则为空串） */
+  caption: string
+  /** 是否被收藏（favorites?.[index] === true） */
+  favorite: boolean
+  /** 是否带编辑态（edits?.[index] != null） */
+  edited: boolean
+}
+
+/** 一组内容相同的照片（同 dataURL） */
+export interface IPhotoDuplicateGroup {
+  /** 组代表 dataURL（内容指纹，= keep 的 image） */
+  image: string
+  /** 组内总张数（>= 2） */
+  count: number
+  /** 建议保留：扫描序首张（库内最靠前） */
+  keep: IPhotoDuplicateHit
+  /** 其余副本，按 (date 升序, index 升序) 排列 */
+  dupes: IPhotoDuplicateHit[]
+}
+
+/** dupes 统一排序口径：(date 字典序升序, index 升序) */
+function sortHits(hits: IPhotoDuplicateHit[]): IPhotoDuplicateHit[] {
+  return [...hits].sort((a, b) => a.date.localeCompare(b.date) || a.index - b.index)
+}
+
+/**
+ * 找出库内内容重复的照片组（T06-2）。
+ *
+ * - 内容指纹 = `entry.images[i]` 原样字符串严格相等；空字符串跳过（非真实照片）
+ * - 扫描顺序 = entries 传入顺序 × entry 内 index 顺序；每组第一个命中为 keep
+ * - 只输出 count >= 2 的组；组间顺序 = keep 首次出现的扫描顺序
+ * - dupes 按 (date 升序, index 升序) 排（purgeDuplicates 同日降序删除的前提）
+ */
+export function findDuplicatePhotos(entries: PhotoEntry[]): IPhotoDuplicateGroup[] {
+  const byImage = new Map<string, IPhotoDuplicateGroup>()
+  const scanOrder: IPhotoDuplicateGroup[] = []
+  for (const entry of entries) {
+    for (let i = 0; i < entry.images.length; i++) {
+      const image = entry.images[i]
+      if (!image) continue
+      const hit: IPhotoDuplicateHit = {
+        date: entry.date,
+        index: i,
+        thumb: entry.thumbs?.[i] || image,
+        caption: entry.captions?.[i] || '',
+        favorite: entry.favorites?.[i] === true,
+        edited: entry.edits?.[i] != null,
+      }
+      const group = byImage.get(image)
+      if (!group) {
+        const fresh: IPhotoDuplicateGroup = { image, count: 1, keep: hit, dupes: [] }
+        byImage.set(image, fresh)
+        scanOrder.push(fresh)
+      } else {
+        group.dupes.push(hit)
+        group.count += 1
+      }
+    }
+  }
+  // 只保留 count >= 2 的组（scanOrder 即 keep 首次出现的扫描顺序，filter 不破坏它）
+  return scanOrder
+    .filter(g => g.count >= 2)
+    .map(g => ({ ...g, dupes: sortHits(g.dupes) }))
+}
+
+// ============================================================
+// T06-3 · 存储用量管理（纯函数层）
+// ------------------------------------------------------------
+// 口径与 canWrite / PHOTO_SOFT_LIMIT_CHARS 完全一致：**字符数**。
+//   - localStorage 后端：heartflow:storage 单键全量序列化落盘，
+//     dataURL 全 ASCII ⇒ 字符数 = 字节数，字符数即存储占用
+//   - 文件后端（Tauri 桌面）：无 5MB 上限，本模块仅展示实测值、不拦截写入
+// 分档阈值（预算默认 = PHOTO_SOFT_LIMIT_CHARS / 1e6 MB，用户可调）：
+//   >=100% 已超预算 / >=85% 即将写满 / >=60% 接近上限 / 其余安全
+// ============================================================
+
+/** 照片日记存储占用分项（字符数口径，dataURL 全 ASCII ⇒ 字符数=字节数） */
+export interface IPhotoUsageBreakdown {
+  /** 所有 entry.images 非空串 length 之和 */
+  imagesChars: number
+  /** 所有 entry.thumbs 非空串 length 之和 */
+  thumbsChars: number
+  /** totalChars - imagesChars - thumbsChars（JSON 结构/captions/tags/edits/date/id 等） */
+  metaChars: number
+  /** JSON.stringify(entries).length（与 canWrite 的字符口径一致） */
+  totalChars: number
+}
+
+/**
+ * 实测照片日记的存储占用分项（T06-3）。
+ *
+ * - imagesChars / thumbsChars：逐 entry 累加**非空串** length（空串是占位符，不是照片）
+ * - totalChars：直接 JSON.stringify 全量 entries，与写入预检 canWrite 同一把尺子；
+ *   空库特化为 0（否则 '[]' 的 2 字符会让「还没有照片数据」空态永远不触发）
+ * - metaChars：差额（JSON 结构字段 + 说明/标签/编辑态等），Math.max 防负值
+ */
+export function photoDiaryUsage(entries: PhotoEntry[]): IPhotoUsageBreakdown {
+  let imagesChars = 0
+  let thumbsChars = 0
+  for (const e of entries) {
+    for (const img of e.images ?? []) if (img) imagesChars += img.length
+    for (const th of e.thumbs ?? []) if (th) thumbsChars += th.length
+  }
+  const totalChars = entries.length ? JSON.stringify(entries).length : 0
+  return {
+    imagesChars,
+    thumbsChars,
+    metaChars: Math.max(0, totalChars - imagesChars - thumbsChars),
+    totalChars,
+  }
+}
+
+/** 用量分档 */
+export type TPhotoUsageLevel = 'safe' | 'notice' | 'warning' | 'critical'
+
+/**
+ * 用量分档（T06-3）。
+ * budgetChars <= 0（预算被清 0 / 未设）⇒ 'critical'：宁可误报，不可静默写满。
+ */
+export function photoUsageLevel(usedChars: number, budgetChars: number): TPhotoUsageLevel {
+  if (budgetChars <= 0) return 'critical'
+  const pct = usedChars / budgetChars
+  if (pct >= 1) return 'critical'
+  if (pct >= 0.85) return 'warning'
+  if (pct >= 0.6) return 'notice'
+  return 'safe'
+}
+
+/** 人类可读容量（1024 进制）：>=1MB ⇒ 'X.X MB'；>=1KB ⇒ 'X KB'；否则 'X B' */
+export function formatPhotoBytes(chars: number): string {
+  if (chars >= 1_048_576) return `${(chars / 1_048_576).toFixed(1)} MB`
+  if (chars >= 1024) return `${Math.round(chars / 1024)} KB`
+  return `${Math.max(0, Math.round(chars))} B`
+}
+
+// ============================================================
+// T06-4 · 照片详情页（图片元数据：格式 / 体积）
+// ------------------------------------------------------------
+// 尺寸（宽×高）需运行时解码 DOM，不放纯函数；此处只解析 dataURL 可静态提取的字段。
+// ============================================================
+
+/** 由 dataURL 静态解析出的图片元数据 */
+export interface IPhotoImageMeta {
+  /** 格式：PNG / JPEG / WEBP / GIF / BMP / UNKNOWN */
+  format: string
+  /** 解码后字节数（base64 还原并扣除 padding） */
+  bytes: number
+}
+
+/**
+ * 从 dataURL 解析格式与体积（T06-4）。
+ * - 格式：取 `data:image/<fmt>;base64` 的 fmt 转大写
+ * - 体积：base64 段长度 × 3/4 − 末尾 '=' 个数（标准 base64 还原）
+ * - 非 dataURL / 解析失败 ⇒ format 'UNKNOWN'、bytes 退回原始串长度
+ */
+export function parseDataUrlMeta(dataUrl: string): IPhotoImageMeta {
+  const m = /^data:image\/(\w+);base64,(.*)$/s.exec(dataUrl)
+  if (!m) return { format: 'UNKNOWN', bytes: dataUrl.length }
+  const b64 = m[2]
+  const pad = (b64.match(/=+$/) || [''])[0].length
+  const bytes = Math.max(0, Math.floor((b64.length * 3) / 4) - pad)
+  return { format: m[1].toUpperCase(), bytes }
+}

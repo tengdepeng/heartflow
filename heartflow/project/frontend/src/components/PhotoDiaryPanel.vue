@@ -97,6 +97,8 @@
         <button class="pd-mode" :class="{ active: viewMode === 'daily' }" data-test="pd-mode-daily" @click="viewMode = 'daily'">每日一瞬</button>
         <button class="pd-mode" :class="{ active: viewMode === 'tags' }" data-test="pd-mode-tags" @click="viewMode = 'tags'">标签</button>
         <button class="pd-mode" :class="{ active: viewMode === 'stats' }" data-test="pd-mode-stats" @click="viewMode = 'stats'">统计</button>
+        <button class="pd-mode" :class="{ active: viewMode === 'dupes' }" data-test="pd-mode-dupes" @click="viewMode = 'dupes'">查重</button>
+        <button class="pd-mode" :class="{ active: viewMode === 'storage' }" data-test="pd-mode-storage" @click="viewMode = 'storage'">存储</button>
         <button class="pd-btn pd-mini" data-test="pd-slideshow-open" @click="openSlideshow">▶ 放映</button>
       </div>
 
@@ -260,6 +262,23 @@
       <!-- 统计：按张 / 按天 / 按月 / 按年 / 自定义时间段（对标 Day One Insights） -->
       <template v-else-if="viewMode === 'stats'">
         <PhotoStatsView :entries="diary.entries.value" :streak="streak" :today-key="todayKeyStr" />
+      </template>
+
+      <!-- T06-2 重复照片清理：同内容多副本，保留 keep 其余软删进回收站 -->
+      <template v-else-if="viewMode === 'dupes'">
+        <PhotoDuplicatesView :entries="diary.entries.value" @purge="onPurgeDuplicates" />
+      </template>
+
+      <!-- T06-3 存储用量管理：占用分项 / 预算分档 / 备份引导 -->
+      <template v-else-if="viewMode === 'storage'">
+        <PhotoStorageView
+          :usage="photoUsage"
+          :detail="storageDetail"
+          :trash-count="trashCount"
+          @backup="onExportZip()"
+          @empty-trash="emptyTrashAll()"
+          @refresh="refreshStorageDetail()"
+        />
       </template>
 
       <!-- 日历：连续记录 + 月历网格 + 近一年热力 + 那年今日（对标 Day One / 一本日记） -->
@@ -512,7 +531,12 @@
 
     <!-- 全屏查看（含逐图说明编辑 / 排序 / 删除 / T06-1 缩放手势） -->
     <Teleport to="body">
-      <div v-if="viewer.open && viewerEntry" class="pd-viewer" @click="closeViewer">
+      <div
+        v-if="viewer.open && viewerEntry"
+        class="pd-viewer"
+        :class="{ 'has-detail': viewerDetailOpen }"
+        @click="closeViewer"
+      >
         <div
           ref="stageEl"
           class="pd-viewer-stage"
@@ -537,6 +561,7 @@
           <button class="pd-btn" :disabled="viewer.index >= viewerEntry.images.length - 1" @click="shift(1)">后移</button>
           <button class="pd-btn" data-test="pd-edit-open" @click.stop="openEditor(viewer.date, viewer.index)">✎ 编辑</button>
           <button class="pd-btn" data-test="pd-export-single" @click.stop="onExportSingle(viewer.date, viewer.index)">⬇ 导出此张</button>
+          <button class="pd-btn" data-test="pd-detail-open" @click.stop="viewerDetailOpen = true">ⓘ 详情</button>
           <button
             class="pd-btn"
             :class="{ 'pd-fav-on': viewerFavorite }"
@@ -591,6 +616,21 @@
           @edit="onEdit"
           @close="editor.open = false"
         />
+        <!-- T06-4 照片详情：覆盖在查看器右侧的抽屉，列出该张图全部元数据 -->
+        <PhotoDetailPanel
+          v-if="viewerDetailOpen && viewerEntry"
+          :image="viewerEntry.images[viewer.index]"
+          :date="viewerEntry.date"
+          :created-at="viewerEntry.createdAt"
+          :format="viewerImageMeta.format"
+          :bytes="viewerImageMeta.bytes"
+          :edits="viewerEntry.edits?.[viewer.index] ?? null"
+          :tags="viewerTags"
+          :album-name="viewerAlbumName"
+          :caption="viewerEntry.captions[viewer.index] || ''"
+          :favorite="viewerFavorite"
+          @close="viewerDetailOpen = false"
+        />
       </div>
     </Teleport>
 
@@ -628,9 +668,13 @@ import {
   buildDailyMoments,
   dailyRitualCue,
   buildSlideshowPlaylist,
+  photoDiaryUsage,
+  parseDataUrlMeta,
   type PhotoDayCell,
   type IPhotoFilter,
   type IPhotoSlide,
+  type IPhotoDuplicateGroup,
+  type IPhotoUsageBreakdown,
   type TPhotoSlideSource,
 } from '../modules/anchor/photo-diary-analytics'
 import { fileToDownscaledDataUrl } from '../utils/image'
@@ -642,6 +686,9 @@ import PhotoSlideshowOverlay from './PhotoSlideshowOverlay.vue'
 import PhotoDailyStrip from './PhotoDailyStrip.vue'
 import PhotoRitualCard from './PhotoRitualCard.vue'
 import PhotoStatsView from './PhotoStatsView.vue'
+import PhotoDuplicatesView from './PhotoDuplicatesView.vue'
+import PhotoStorageView from './PhotoStorageView.vue'
+import PhotoDetailPanel from './PhotoDetailPanel.vue'
 import { rebakeThumb } from '../modules/anchor/photo-diary-edit'
 import { photoCaptureIntent, consumePhotoCaptureIntent } from '../modules/anchor/photo-diary-bridge'
 import { normalizeEdit } from '../modules/anchor/photo-edit'
@@ -652,7 +699,7 @@ import {
   downloadBlob,
   type IExportEntry,
 } from '../modules/anchor/photo-diary-export'
-import type { IPhotoImageEdit, TPhotoEditOp } from '../modules/anchor/photo-diary'
+import type { IPhotoImageEdit, IPhotoStorageDetail, TPhotoEditOp } from '../modules/anchor/photo-diary'
 
 const props = defineProps<{
   /** 逐日心锚中「有心锚」的日期（YYYY-MM-DD），用于日期强绑定与快速跳转 */
@@ -682,6 +729,8 @@ const mediaRecorder = ref<any>(null)
 const audioChunks = ref<BlobPart[]>([])
 
 const viewer = reactive({ open: false, date: '', index: 0 })
+/** T06-4 查看器内详情抽屉开关 */
+const viewerDetailOpen = ref(false)
 const drag = reactive({ date: '', from: -1, over: -1 })
 
 // ---- 编辑工具条（T03）：与 viewer 共用当前照片；编辑参数由本面板写回 store ----
@@ -769,7 +818,7 @@ function formatMonthLabel(ym: string): string {
 }
 
 // ---- 相册（收藏册）视图状态 ----
-const viewMode = ref<'corridor' | 'month' | 'calendar' | 'map' | 'album' | 'trash' | 'favorites' | 'tags' | 'daily' | 'stats'>('month')
+const viewMode = ref<'corridor' | 'month' | 'calendar' | 'map' | 'album' | 'trash' | 'favorites' | 'tags' | 'daily' | 'stats' | 'dupes' | 'storage'>('month')
 const selectedAlbumId = ref<string | null>(null)
 const newAlbumName = ref('')
 const renameAlbumName = ref('')
@@ -790,6 +839,36 @@ function emptyTrashAll() {
   if (typeof window !== 'undefined' && !window.confirm('清空回收站将永久删除其中的照片，确定？')) return
   diary.emptyTrash()
 }
+
+// ---- T06-2 重复照片清理：保留每组 keep，其余批量软删进回收站 ----
+function onPurgeDuplicates(groups: IPhotoDuplicateGroup[]) {
+  diary.purgeDuplicates(groups)
+}
+
+// ---- T06-3 存储用量管理：用量分项（纯函数）+ 实测快照（store action）----
+const photoUsage = computed<IPhotoUsageBreakdown>(() => photoDiaryUsage(diary.entries.value))
+const storageDetail = ref<IPhotoStorageDetail>(diary.photoStorageDetail())
+function refreshStorageDetail() {
+  storageDetail.value = diary.photoStorageDetail()
+}
+// 进入 storage 模式 / entries 变化（在 storage 模式下）时自动刷新实测值。
+// ⚠️ trash 一并监听：清空回收站只改 trash 不改 entries，不监听则「回收站占用」
+//    在用户点完清理后仍是旧值（本视图自己引导的操作，不能不刷新）。
+watch(viewMode, (m) => {
+  if (m === 'storage') refreshStorageDetail()
+})
+watch(
+  () => diary.entries.value,
+  () => {
+    if (viewMode.value === 'storage') refreshStorageDetail()
+  },
+)
+watch(
+  () => diary.trash.value,
+  () => {
+    if (viewMode.value === 'storage') refreshStorageDetail()
+  },
+)
 
 // ---- 批量操作（多选；长廊视图）----
 const multiSelect = ref(false)
@@ -1093,6 +1172,15 @@ const viewerEntry = computed(() => (viewer.open ? diary.getByDate(viewer.date) :
 // A1 按图收藏：查看器当前这张的收藏态（diary.toggleFavorite 切换后 entries 响应式刷新）
 const viewerFavorite = computed(() => viewerEntry.value?.favorites?.[viewer.index] === true)
 
+// T06-4 照片详情：当前图的格式/体积（dataURL 静态解析）+ 所属相册名
+// ⚠️ 勿与上面的 currentAlbumName（当前选中相册）混淆：这里是「这张图所属的相册」
+const viewerImageMeta = computed(() => parseDataUrlMeta(viewerEntry.value?.images[viewer.index] ?? ''))
+const viewerAlbumName = computed(() => {
+  const e = viewerEntry.value
+  if (!e || !e.albumId) return null
+  return diary.albums.value.find(a => a.id === e.albumId)?.name ?? null
+})
+
 function onFiles(e: Event) {
   const input = e.target as HTMLInputElement
   if (input.files) pendingFiles.value = Array.from(input.files)
@@ -1226,6 +1314,7 @@ function openViewer(d: string, i: number) {
 }
 function closeViewer() {
   viewer.open = false
+  viewerDetailOpen.value = false
   resetViewerZoom()
 }
 
@@ -1802,6 +1891,13 @@ async function onImport(e: Event) {
   /* 移动端避让系统栏，桌面 env=0 渲染不变 */
   padding-top: calc(24px + env(safe-area-inset-top, 0px));
   padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  transition: padding-right var(--hf-duration-sm) var(--hf-ease-base);
+}
+/* T06-4：详情抽屉打开时把查看器内容区让出右侧空间，避免工具条「关闭」/说明输入框被抽屉盖住。
+   ⚠️ 抽屉是 position:absolute right:0，其包含块是 .pd-viewer 的 padding box，
+   给 .pd-viewer 加 padding-right 只收缩内容区（工具条/画面），抽屉仍贴右，二者不再重叠。 */
+.pd-viewer.has-detail {
+  padding-right: min(380px, 92vw);
 }
 .pd-viewer-stage {
   position: relative;

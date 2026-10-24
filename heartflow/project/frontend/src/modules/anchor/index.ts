@@ -122,6 +122,79 @@ export type {
   PhotoOnThisDayItem,
 } from './photo-diary-analytics'
 
+// ---- 图片日记 · P3 多维统计 + T06 波（查重/用量/详情元数据：纯函数零消费） ----
+export {
+  photoStatsTotals,
+  countPhotosByDay,
+  countPhotosByMonth,
+  countPhotosByYear,
+  countPhotosInRange,
+  resolvePhotoRangePreset,
+  findDuplicatePhotos,
+  photoDiaryUsage,
+  photoUsageLevel,
+  formatPhotoBytes,
+  parseDataUrlMeta,
+} from './photo-diary-analytics'
+export type {
+  IPhotoStatsTotals,
+  IPhotoStatsBucket,
+  IPhotoRangeStats,
+  TPhotoRangePreset,
+  IPhotoDuplicateHit,
+  IPhotoDuplicateGroup,
+  IPhotoUsageBreakdown,
+  TPhotoUsageLevel,
+  IPhotoImageMeta,
+} from './photo-diary-analytics'
+
+// ---- 图片日记 · P2 按图扁平模型 / 搜索筛选 / 标签 / 每日一瞬 / 仪式感 ----
+// （W1 地基波 T02 纯函数层：零 DOM、可注入、可 100% 单测）
+export {
+  buildPhotoSlides,
+  buildSlides,
+  isPhotoFilterEmpty,
+  matchesPhotoFilter,
+  filterPhotoSlides,
+  filterPhotoEntries,
+  collectPhotoTags,
+  allTags,
+  buildTagGroups,
+  buildDailyMoments,
+  dailyRitualCue,
+  buildSlideshowPlaylist,
+  groupEntriesByMonth,
+  PHOTO_STREAK_MILESTONES,
+  PHOTO_SILENCE_DAYS,
+} from './photo-diary-analytics'
+export type {
+  IPhotoSlide,
+  IPhotoFilter,
+  IPhotoDailyMoment,
+  IPhotoRitualCue,
+  IPhotoMonthGroup,
+  TPhotoRitualKind,
+  TPhotoSlideSource,
+} from './photo-diary-analytics'
+
+// ---- 图片日记 · 参数式编辑纯函数（零 DOM；运行时壳在 T03） ----
+export {
+  normalizeEdit,
+  isEditEmpty,
+  rotateEdit,
+  flipEdit,
+  setFilter,
+  planDraw,
+  filterToCssFilter,
+  FILTER_PRESETS,
+  FILTER_LABELS,
+} from './photo-edit'
+export type { IPhotoDrawPlan } from './photo-edit'
+
+// ---- 图片日记 · 照片引用解析（抗删图/重排序的下标漂移） ----
+export { resolvePhotoRef, buildPhotoImageKey } from './photo-diary-ref'
+export type { IPhotoRef, IResolvedPhotoRef } from './photo-diary-ref'
+
 // ---- 手札上下文 · 建议卡 + 元数据条（P2 市面对标 Apple Journal / Day One） ----
 export {
   useJournalContext,

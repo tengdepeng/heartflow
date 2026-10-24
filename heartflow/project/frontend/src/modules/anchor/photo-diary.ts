@@ -41,7 +41,7 @@ import { storage } from '../../engine/storage'
 import { getLocalDateKey } from '../../utils/time'
 import { flipEdit, isEditEmpty, normalizeEdit, rotateEdit, setFilter } from './photo-edit'
 import { collectPhotoTags, filterPhotoEntries } from './photo-diary-analytics'
-import type { IPhotoFilter } from './photo-diary-analytics'
+import type { IPhotoFilter, IPhotoDuplicateGroup } from './photo-diary-analytics'
 
 export const PHOTO_DIARY_KEY = 'hf:anchor:photo_diary'
 export const PHOTO_ALBUMS_KEY = 'hf:anchor:photo_albums'
@@ -474,6 +474,23 @@ function moveIndexMap(n: number, from: number, to: number): number[] {
   const [moved] = order.splice(from, 1)
   order.splice(to, 0, moved)
   return order
+}
+
+/**
+ * 存储用量实测快照（T06-3）。
+ * - LS 后端：读 heartflow:storage 整串实测（kvStore 内两键各自 stringify 取长，
+ *   totalChars = 整串 length）；任何读取/解析失败 ⇒ 该字段回退内存序列化长度
+ * - 文件后端（Tauri）：无整串概念，回退内存 entries/trash 序列化长度，totalChars = 0
+ */
+export interface IPhotoStorageDetail {
+  /** 主库序列化字符数（localStorage 后端 KV 实测；其它后端回退 JSON.stringify(entries.value).length） */
+  diaryChars: number
+  /** 回收站序列化字符数（同上） */
+  trashChars: number
+  /** 整个 heartflow:storage 串长（0 = 非 LS 后端或读取失败） */
+  totalChars: number
+  /** 复用 lsBackendActive：true⇒'localStorage'，false⇒'file'（Tauri 文件后端） */
+  backend: 'localStorage' | 'file'
 }
 
 export function usePhotoDiary() {
@@ -1045,6 +1062,92 @@ export function usePhotoDiary() {
     return true
   }
 
+  /**
+   * 批量软删除重复照片（T06-2）：保留每组 keep，其余逐张走 trashImage。
+   *
+   * 复用既有软删唯一入口 trashImage ⇒ 六数组对称搬移、dailyPick 指针语义、
+   * clearDanglingCovers、回收站全字段携带（favorites/tags/edits）全部继承，不另写删除逻辑。
+   *
+   * 删除顺序（关键）：
+   *  - 汇总所有组的 dupes，按 date 分组、组内 index **降序**删除。
+   *    同日删多张时，删较大下标不影响较小下标的位置；若升序，前一张被删后
+   *    后续索引整体左移 ⇒ 会错位删错图。
+   *  - 同 (date, index) 去重（多组可能命中同一天的不同/相同下标）。
+   *  - 防御：任何 hit 若与某组 keep 的 (date, index) 相同则跳过（防用户误操作保留错张）。
+   *  - trashImage 返回 false ⇒ 该 date 的快照索引已不可信（更大索引删除时已移位 / 数据被外部改动）
+   *    ⇒ 结束该 date 的剩余删除，继续其他 date。
+   *
+   * @returns 成功删除张数
+   */
+  function purgeDuplicates(groups: IPhotoDuplicateGroup[]): number {
+    // 所有组的 keep 坐标（防御：dupes 里误含 keep 时不删保留张）
+    const keepKeys = new Set<string>()
+    for (const g of groups) keepKeys.add(`${g.keep.date}::${g.keep.index}`)
+    // date → 待删下标集合（同 (date,index) 去重）
+    const byDate = new Map<string, Set<number>>()
+    for (const g of groups) {
+      for (const h of g.dupes) {
+        if (keepKeys.has(`${h.date}::${h.index}`)) continue
+        let set = byDate.get(h.date)
+        if (!set) {
+          set = new Set<number>()
+          byDate.set(h.date, set)
+        }
+        set.add(h.index)
+      }
+    }
+    let removed = 0
+    for (const [date, indices] of byDate) {
+      // 同日降序：先删大下标，小下标位置不受影响
+      const descending = [...indices].sort((a, b) => b - a)
+      for (const i of descending) {
+        if (!trashImage(date, i)) break
+        removed += 1
+      }
+    }
+    return removed
+  }
+
+  /**
+   * 存储用量实测快照（T06-3）。
+   *
+   * LS 后端逐字段实测（与 photoDiaryUsage 的纯函数口径互为印证）：
+   *  - diaryChars / trashChars：kvStore 内两键各自 JSON.stringify 取 length
+   *  - totalChars：heartflow:storage 整串 length（含其它模块数据）
+   *  - 全程 try/catch：JSON 损坏 / 读取抛错（隐私模式等）⇒ 该字段回退内存序列化长度
+   * 文件后端（lsBackendActive() = false）无整串概念 ⇒ 回退内存口径，totalChars = 0。
+   */
+  function photoStorageDetail(): IPhotoStorageDetail {
+    const inMem = {
+      diaryChars: JSON.stringify(entries.value).length,
+      trashChars: JSON.stringify(trash.value).length,
+    }
+    if (!lsBackendActive()) {
+      return { ...inMem, totalChars: 0, backend: 'file' }
+    }
+    try {
+      const raw = localStorage.getItem('heartflow:storage')
+      if (raw === null) {
+        // 理论不可达（lsBackendActive 已探活）；防御性回退，不计整串
+        return { ...inMem, totalChars: 0, backend: 'localStorage' }
+      }
+      const parsed = JSON.parse(raw) as { kvStore?: Record<string, unknown> }
+      const store = parsed?.kvStore
+      let diaryChars = inMem.diaryChars
+      let trashChars = inMem.trashChars
+      if (store && typeof store === 'object') {
+        const diary = store[PHOTO_DIARY_KEY]
+        if (diary !== undefined) diaryChars = JSON.stringify(diary).length
+        const trash = store[PHOTO_TRASH_KEY]
+        if (trash !== undefined) trashChars = JSON.stringify(trash).length
+      }
+      return { diaryChars, trashChars, totalChars: raw.length, backend: 'localStorage' }
+    } catch {
+      // 整串 JSON 损坏等 ⇒ 字段级回退内存序列化长度，totalChars 归零（UI 显示「—」）
+      return { ...inMem, totalChars: 0, backend: 'localStorage' }
+    }
+  }
+
   /** 软删除整条日记：移入回收站 */
   function trashEntry(id: string): boolean {
     const e = entries.value.find(x => x.id === id)
@@ -1277,6 +1380,8 @@ export function usePhotoDiary() {
     setDailyPick,
     filteredEntries,
     trashImage,
+    purgeDuplicates,
+    photoStorageDetail,
     trashEntry,
     restoreTrashItem,
     purgeTrashItem,

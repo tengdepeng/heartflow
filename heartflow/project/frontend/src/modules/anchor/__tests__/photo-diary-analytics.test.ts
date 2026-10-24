@@ -8,6 +8,7 @@ import {
   buildPhotoHeatmap,
   heatmapMonthLabels,
   findPhotosOnThisDay,
+  findDuplicatePhotos,
   buildPhotoSlides,
   buildSlides,
   isPhotoFilterEmpty,
@@ -28,6 +29,10 @@ import {
   countPhotosByYear,
   countPhotosInRange,
   resolvePhotoRangePreset,
+  photoDiaryUsage,
+  photoUsageLevel,
+  formatPhotoBytes,
+  parseDataUrlMeta,
 } from '../photo-diary-analytics'
 import type { PhotoEntry } from '../photo-diary'
 
@@ -603,5 +608,186 @@ describe('P3 多维统计', () => {
     expect(r.from).toBe('2025-12-31')
     expect(r.to).toBe('2026-10-05')
     expect(r.label).toBe('全部')
+  })
+})
+
+// ============================================================
+// T06-2 · 重复照片清理（内容指纹 = images[i] 原样字符串严格相等）
+// ============================================================
+describe('findDuplicatePhotos 重复照片清理', () => {
+  it('同日两张相同 dataURL ⇒ 1 组 count 2，keep 是 index 较小的', () => {
+    const groups = findDuplicatePhotos([pe('2026-10-01', { images: ['X', 'Y', 'X'] })])
+    expect(groups.length).toBe(1)
+    expect(groups[0].image).toBe('X')
+    expect(groups[0].count).toBe(2)
+    expect(groups[0].keep.index).toBe(0)
+    expect(groups[0].dupes.map(d => d.index)).toEqual([2])
+  })
+
+  it('跨天相同 ⇒ keep 为扫描首张（按 entries 传入顺序），dupes 按 date 升序', () => {
+    // 传入顺序把 10-05 放前面 ⇒ 扫描首张是 10-05（而非日期更早的 10-01）
+    const groups = findDuplicatePhotos([
+      pe('2026-10-05', { images: ['X'] }),
+      pe('2026-10-01', { images: ['X'] }),
+    ])
+    expect(groups.length).toBe(1)
+    expect(groups[0].keep.date).toBe('2026-10-05')
+    expect(groups[0].dupes.map(d => d.date)).toEqual(['2026-10-01'])
+  })
+
+  it('3 张相同 ⇒ dupes 长度 2，且按 (date 升序, index 升序) 排', () => {
+    const groups = findDuplicatePhotos([
+      pe('2026-10-03', { images: ['X'] }),
+      pe('2026-10-01', { images: ['X', 'X'] }),
+    ])
+    expect(groups[0].count).toBe(3)
+    // keep = 扫描首张（entries 传入序里的 10-03，而非日期更早的 10-01）
+    expect(groups[0].keep.date).toBe('2026-10-03')
+    expect(groups[0].keep.index).toBe(0)
+    expect(groups[0].dupes.length).toBe(2)
+    expect(groups[0].dupes.map(d => `${d.date}#${d.index}`)).toEqual(['2026-10-01#0', '2026-10-01#1'])
+  })
+
+  it('组间顺序 = keep 首次出现的扫描顺序', () => {
+    const groups = findDuplicatePhotos([
+      pe('2026-10-01', { images: ['A', 'B'] }),
+      pe('2026-10-02', { images: ['B', 'A'] }),
+    ])
+    // A 组 keep 在扫描序 0 位先出现，B 组 keep 在 1 位后出现
+    expect(groups.map(g => g.image)).toEqual(['A', 'B'])
+    expect(groups[0].dupes.map(d => `${d.date}#${d.index}`)).toEqual(['2026-10-02#1'])
+    expect(groups[1].dupes.map(d => `${d.date}#${d.index}`)).toEqual(['2026-10-02#0'])
+  })
+
+  it('全不同 / 无数据 ⇒ []', () => {
+    expect(findDuplicatePhotos([pe('2026-10-01', { images: ['A', 'B'] })])).toEqual([])
+    expect(findDuplicatePhotos([])).toEqual([])
+  })
+
+  it('keep 的 thumb/caption/favorite/edited 字段逐项正确', () => {
+    const groups = findDuplicatePhotos([
+      pe('2026-10-01', {
+        images: ['A', 'A'],
+        thumbs: ['TA0', 'TA1'],
+        captions: ['海边', '海边副本'],
+        favorites: [true, false],
+        edits: [{ rotateTurns: 1, flipped: false, filter: 'none' }, null],
+      }),
+    ])
+    expect(groups[0].keep).toEqual({
+      date: '2026-10-01',
+      index: 0,
+      thumb: 'TA0',
+      caption: '海边',
+      favorite: true,
+      edited: true,
+    })
+    expect(groups[0].dupes[0]).toEqual({
+      date: '2026-10-01',
+      index: 1,
+      thumb: 'TA1',
+      caption: '海边副本',
+      favorite: false,
+      edited: false,
+    })
+  })
+
+  it('空字符串 images 跳过（不构成重复组）', () => {
+    expect(findDuplicatePhotos([pe('2026-10-01', { images: ['', ''] })])).toEqual([])
+    const mixed = findDuplicatePhotos([pe('2026-10-01', { images: ['A', '', 'A'] })])
+    expect(mixed.length).toBe(1)
+    expect(mixed[0].keep.index).toBe(0)
+    expect(mixed[0].dupes.map(d => d.index)).toEqual([2])
+  })
+})
+
+// ============================================================
+// T06-3 · 存储用量管理（字符口径分项 / 分档 / 人类可读容量）
+// ============================================================
+describe('photoDiaryUsage 存储占用分项', () => {
+  it('images/thumbs 逐 entry 累加非空串；totalChars = JSON.stringify(entries).length', () => {
+    const entries = [
+      pe('2026-10-01', { images: ['AAAA', 'BB'], thumbs: ['t0', 't1'] }),
+      pe('2026-10-02', { images: ['CC'], thumbs: ['t2'] }),
+    ]
+    const u = photoDiaryUsage(entries)
+    expect(u.imagesChars).toBe(4 + 2 + 2) // 6
+    expect(u.thumbsChars).toBe(2 + 2 + 2) // 6
+    expect(u.totalChars).toBe(JSON.stringify(entries).length)
+    // meta = total - images - thumbs（JSON 结构/captions/tags/edits/date/id 等）
+    expect(u.metaChars).toBe(u.totalChars - u.imagesChars - u.thumbsChars)
+    expect(u.metaChars).toBeGreaterThan(0)
+  })
+
+  it('空串 images/thumbs 不计入分项', () => {
+    const u = photoDiaryUsage([pe('2026-10-01', { images: ['', 'AA'], thumbs: ['', ''] })])
+    expect(u.imagesChars).toBe(2)
+    expect(u.thumbsChars).toBe(0)
+  })
+
+  it('空 entries ⇒ 全 0（空库特化：否则 "[]" 的 2 字符会让空态永不触发）', () => {
+    expect(photoDiaryUsage([])).toEqual({ imagesChars: 0, thumbsChars: 0, metaChars: 0, totalChars: 0 })
+  })
+})
+
+describe('photoUsageLevel 用量分档', () => {
+  const budget = 1_000_000
+
+  it('边界逐档（0 / 59.9 / 60 / 84.9 / 85 / 99.9 / 100 / 120 %）', () => {
+    expect(photoUsageLevel(0, budget)).toBe('safe')
+    expect(photoUsageLevel(599_000, budget)).toBe('safe')
+    expect(photoUsageLevel(600_000, budget)).toBe('notice')
+    expect(photoUsageLevel(849_000, budget)).toBe('notice')
+    expect(photoUsageLevel(850_000, budget)).toBe('warning')
+    expect(photoUsageLevel(999_000, budget)).toBe('warning')
+    expect(photoUsageLevel(1_000_000, budget)).toBe('critical')
+    expect(photoUsageLevel(1_200_000, budget)).toBe('critical')
+  })
+
+  it('budget <= 0 ⇒ critical（宁可误报，不可静默写满）', () => {
+    expect(photoUsageLevel(0, 0)).toBe('critical')
+    expect(photoUsageLevel(100, -5)).toBe('critical')
+  })
+})
+
+describe('formatPhotoBytes 人类可读容量', () => {
+  it('1024 进制三档：B / KB / MB', () => {
+    expect(formatPhotoBytes(500)).toBe('500 B')
+    expect(formatPhotoBytes(2048)).toBe('2 KB')
+    expect(formatPhotoBytes(1_572_864)).toBe('1.5 MB')
+  })
+})
+
+// ============================================================
+// T06-4 · 照片详情页（dataURL 元数据解析）
+// ============================================================
+describe('parseDataUrlMeta 图片格式与体积', () => {
+  it('解析 PNG 的格式与解码字节数（base64 还原并扣 padding）', () => {
+    // 'QUJDRA==' → 4 字节（'ABCD'）
+    expect(parseDataUrlMeta('data:image/png;base64,QUJDRA==')).toEqual({ format: 'PNG', bytes: 4 })
+    // 'AAAA' → 3 字节，无 padding
+    expect(parseDataUrlMeta('data:image/png;base64,AAAA')).toEqual({ format: 'PNG', bytes: 3 })
+    // 'AA==' → 1 字节
+    expect(parseDataUrlMeta('data:image/jpeg;base64,AA==')).toEqual({ format: 'JPEG', bytes: 1 })
+  })
+
+  it('格式转大写；webp/gif/bmp 同样可解析', () => {
+    expect(parseDataUrlMeta('data:image/webp;base64,AAAA').format).toBe('WEBP')
+    expect(parseDataUrlMeta('data:image/gif;base64,AAAA').format).toBe('GIF')
+    expect(parseDataUrlMeta('data:image/bmp;base64,AAAA').format).toBe('BMP')
+  })
+
+  it('非 dataURL / 非法输入 ⇒ UNKNOWN + 退回原始串长度（不抛错）', () => {
+    const url = 'https://example.com/a.png'
+    expect(parseDataUrlMeta(url)).toEqual({ format: 'UNKNOWN', bytes: url.length })
+    expect(parseDataUrlMeta('')).toEqual({ format: 'UNKNOWN', bytes: 0 })
+    // 缺 ;base64 ⇒ 不匹配 dataURL 正则 ⇒ UNKNOWN
+    const noBase64 = 'data:image/png,notbase64'
+    expect(parseDataUrlMeta(noBase64)).toEqual({ format: 'UNKNOWN', bytes: noBase64.length })
+  })
+
+  it('体积不为负（空串 / 纯 padding）', () => {
+    expect(parseDataUrlMeta('data:image/png;base64,').bytes).toBe(0)
+    expect(parseDataUrlMeta('data:image/png;base64,====').bytes).toBeGreaterThanOrEqual(0)
   })
 })

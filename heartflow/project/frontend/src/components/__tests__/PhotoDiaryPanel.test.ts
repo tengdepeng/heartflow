@@ -1036,3 +1036,250 @@ describe('PhotoDiaryPanel T06-1 缩放与手势', () => {
     expect(wrapper.find('[data-test="pd-viewer-stage"]').exists()).toBe(false)
   })
 })
+
+// ============================================================
+// T06-2 重复照片清理（查重视图）
+// ============================================================
+describe('PhotoDiaryPanel T06-2 重复照片清理', () => {
+  const IMG_A = 'data:image/png;base64,AAAA'
+  const IMG_B = 'data:image/png;base64,BBBB'
+  const IMG_C = 'data:image/png;base64,CCCC'
+  // 08-20 有 A 的两个副本（index 0 / 2）；08-19 全独一张
+  const dupesSeed = () => ({
+    'hf:anchor:photo_diary': [
+      entry({ date: '2026-08-20', images: [IMG_A, IMG_B, IMG_A] }),
+      entry({ date: '2026-08-19', images: [IMG_C] }),
+    ],
+  })
+  const savedEntries = () => JSON.parse((globalThis as any).localStorage.getItem('heartflow:storage')).kvStore['hf:anchor:photo_diary']
+  const savedTrash = () => JSON.parse((globalThis as any).localStorage.getItem('heartflow:storage')).kvStore['hf:anchor:photo_trash']
+
+  it('pd-mode-dupes 切换到查重视图，渲染组卡片与汇总徽章', async () => {
+    const wrapper = await mountPanel(dupesSeed())
+    await wrapper.find('[data-test="pd-mode-dupes"]').trigger('click')
+    expect(wrapper.find('[data-test="pd-dupes"]').exists()).toBe(true)
+    expect(wrapper.find('[data-test="pd-dupes-group-0"]').exists()).toBe(true)
+    const badge = wrapper.find('[data-test="pd-dupes-summary"]')
+    expect(badge.text()).toContain('1 组')
+    expect(badge.text()).toContain('可清理 1 张')
+    // 组内两张缩略图：keep 带「保留」、副本带「待清理」
+    const flags = wrapper.findAll('[data-test="pd-dupes-group-0"] .pd-dupes-flag').map(n => n.text())
+    expect(flags).toEqual(['保留', '待清理'])
+  })
+
+  it('点击缩略图切换 keep ⇒ 「清理此组」后库中留下的是新 keep', async () => {
+    const wrapper = await mountPanel(dupesSeed())
+    await wrapper.find('[data-test="pd-mode-dupes"]').trigger('click')
+    // 组内渲染序：[keep(08-20#0), dupe(08-20#2)] ⇒ 点第二张把 keep 换成原 index 2
+    await wrapper.find('[data-test="pd-dupes-thumb-0-1"]').trigger('click')
+    await wrapper.find('[data-test="pd-dupes-clean-0"]').trigger('click')
+
+    const d820 = savedEntries().find((e: any) => e.date === '2026-08-20')
+    // 删的是旧 keep（原 index 0）⇒ 剩 [B, A]（若删错成 index 2 则会剩 [A, B]）
+    expect(d820.images).toEqual([IMG_B, IMG_A])
+    expect(savedTrash().length).toBe(1)
+    expect(savedTrash()[0].images).toEqual([IMG_A])
+  })
+
+  it('「一键清理全部」⇒ entries 减少、回收站计数增加', async () => {
+    const wrapper = await mountPanel({
+      'hf:anchor:photo_diary': [
+        entry({ date: '2026-08-20', images: [IMG_A, IMG_B, IMG_A] }),
+        entry({ date: '2026-08-19', images: [IMG_C, IMG_C] }),
+      ],
+    })
+    await wrapper.find('[data-test="pd-mode-dupes"]').trigger('click')
+    expect(wrapper.find('[data-test="pd-dupes-summary"]').text()).toContain('可清理 2 张')
+
+    await wrapper.find('[data-test="pd-dupes-purge-all"]').trigger('click')
+
+    const entries = savedEntries()
+    expect(entries.find((e: any) => e.date === '2026-08-20').images).toEqual([IMG_A, IMG_B])
+    expect(entries.find((e: any) => e.date === '2026-08-19').images).toEqual([IMG_C])
+    expect(savedTrash().length).toBe(2)
+    // 回收站按钮徽章计数同步 +2
+    expect(wrapper.text()).toContain('(2)')
+  })
+
+  it('无重复时显示 pd-dupes-empty，一键清理按钮禁用', async () => {
+    const wrapper = await mountPanel({
+      'hf:anchor:photo_diary': [entry({ date: '2026-08-20', images: [IMG_A, IMG_B] })],
+    })
+    await wrapper.find('[data-test="pd-mode-dupes"]').trigger('click')
+    expect(wrapper.find('[data-test="pd-dupes-empty"]').exists()).toBe(true)
+    expect(wrapper.find('[data-test="pd-dupes-empty"]').text()).toContain('每张都是独一张')
+    const purgeAll = wrapper.find('[data-test="pd-dupes-purge-all"]')
+    expect(purgeAll.exists()).toBe(true)
+    expect(purgeAll.attributes('disabled')).toBeDefined()
+  })
+})
+
+// ============================================================
+// T06-3 存储用量管理（存储视图：进度条 / 预算 / 备份引导 / 清空回收站）
+// ============================================================
+describe('PhotoDiaryPanel T06-3 存储用量', () => {
+  const IMG_A = 'data:image/png;base64,' + 'A'.repeat(200)
+  const IMG_B = 'data:image/png;base64,' + 'B'.repeat(200)
+  const storageSeed = () => ({
+    'hf:anchor:photo_diary': [entry({ date: '2026-08-20', images: [IMG_A, IMG_B] })],
+  })
+
+  it('pd-mode-storage 切到存储视图：进度条 / 分项条 / 预算区渲染，fill 带宽高样式', async () => {
+    const wrapper = await mountPanel(storageSeed())
+    await wrapper.find('[data-test="pd-mode-storage"]').trigger('click')
+    expect(wrapper.find('[data-test="pd-storage"]').exists()).toBe(true)
+    expect(wrapper.find('[data-test="pd-storage-bar"]').exists()).toBe(true)
+    const fill = wrapper.find('[data-test="pd-storage-fill"]')
+    expect(fill.exists()).toBe(true)
+    expect(fill.attributes('style')).toContain('width')
+    expect(wrapper.find('[data-test="pd-storage-breakdown"]').exists()).toBe(true)
+    expect(wrapper.find('[data-test="pd-storage-budget-input"]').exists()).toBe(true)
+    expect(wrapper.find('[data-test="pd-storage-level"]').text()).toBe('安全')
+  })
+
+  it('预算改极小 + 保存 ⇒ pct 封顶 100%，分档显示「已超预算」且落库', async () => {
+    const wrapper = await mountPanel(storageSeed())
+    await wrapper.find('[data-test="pd-mode-storage"]').trigger('click')
+    expect(wrapper.find('[data-test="pd-storage-pct"]').text()).toBe('0%')
+
+    // 种子图约 600+ 字符；预算 0.0002 MB = 200 字符 < 占用 ⇒ 超预算
+    await wrapper.find('[data-test="pd-storage-budget-input"]').setValue('0.0002')
+    await wrapper.find('[data-test="pd-storage-budget-save"]').trigger('click')
+    await wrapper.vm.$nextTick()
+
+    // pct 文本展示真实超用比例（进度条视觉封顶 100%，但文案如实显示 >100%）
+    const pctText = wrapper.find('[data-test="pd-storage-pct"]').text()
+    expect(parseInt(pctText, 10)).toBeGreaterThanOrEqual(100)
+    expect(wrapper.find('[data-test="pd-storage-level"]').text()).toBe('已超预算')
+    // 预算直存 localStorage 键（字符串数字，单位 MB）
+    expect((globalThis as any).localStorage.getItem('hf:anchor:photo_budget')).toBe('0.0002')
+  })
+
+  it('pd-storage-backup 点击 ⇒ 走导出 zip 链路（触发下载）', async () => {
+    const wrapper = await mountPanel(storageSeed())
+    await wrapper.find('[data-test="pd-mode-storage"]').trigger('click')
+    // happy-dom 无 createObjectURL → 桩掉，避免 downloadBlob 抛错
+    const origCreate = (URL as any).createObjectURL
+    const origRevoke = (URL as any).revokeObjectURL
+    const createSpy = vi.fn(() => 'blob:fake')
+    ;(URL as any).createObjectURL = createSpy
+    ;(URL as any).revokeObjectURL = vi.fn()
+    await wrapper.find('[data-test="pd-storage-backup"]').trigger('click')
+    // 导出是异步（jszip 动态加载 + generateAsync）⇒ 轮询等待而非固定 sleep
+    const deadline = Date.now() + 3000
+    while (createSpy.mock.calls.length === 0 && Date.now() < deadline) {
+      await new Promise(r => setTimeout(r, 25))
+    }
+    await wrapper.vm.$nextTick()
+    expect((URL as any).createObjectURL).toHaveBeenCalled()
+    ;(URL as any).createObjectURL = origCreate
+    ;(URL as any).revokeObjectURL = origRevoke
+  })
+
+  it('pd-storage-empty-trash 点击 ⇒ 回收站清空、徽章归零', async () => {
+    const wrapper = await mountPanel({
+      'hf:anchor:photo_diary': [entry({ date: '2026-08-20', images: [IMG_A] })],
+      'hf:anchor:photo_trash': [
+        {
+          id: 't1',
+          date: '2026-08-19',
+          images: [IMG_B],
+          thumbs: [],
+          captions: [],
+          deletedAt: new Date().toISOString(),
+        },
+      ],
+    })
+    // 回收站按钮徽章先显示 1 项
+    expect(wrapper.text()).toContain('(1)')
+    await wrapper.find('[data-test="pd-mode-storage"]').trigger('click')
+    // emptyTrashAll 走 window.confirm ⇒ 桩掉（恢复原实现，避免污染后续用例）
+    const origConfirm = window.confirm
+    window.confirm = vi.fn(() => true) as any
+    const emptyBtn = wrapper.find('[data-test="pd-storage-empty-trash"]')
+    expect(emptyBtn.exists()).toBe(true)
+    expect(emptyBtn.attributes('disabled')).toBeUndefined()
+    await emptyBtn.trigger('click')
+    expect(window.confirm).toHaveBeenCalled()
+    window.confirm = origConfirm
+
+    const saved = JSON.parse((globalThis as any).localStorage.getItem('heartflow:storage'))
+    expect(saved.kvStore['hf:anchor:photo_trash']).toEqual([])
+    // 徽章归零（v-if="trashCount" 的 span 消失）
+    expect(wrapper.text()).not.toContain('(1)')
+  })
+})
+
+// ============================================================
+// T06-4 照片详情页（查看器内详情抽屉）
+// ============================================================
+describe('PhotoDiaryPanel T06-4 照片详情', () => {
+  // 'QUJDRA==' → 4 字节；格式 PNG
+  const IMG = 'data:image/png;base64,QUJDRA=='
+  const seedOne = () => ({
+    'hf:anchor:photo_diary': [entry({ date: '2026-08-20', images: [IMG] })],
+  })
+
+  async function openDetail(wrapper: any) {
+    await wrapper.find('[data-test="pd-mode-corridor"]').trigger('click')
+    await wrapper.findAll('[data-test="pd-corridor-item"]')[0].trigger('click')
+    await wrapper.vm.$nextTick()
+    await wrapper.find('[data-test="pd-detail-open"]').trigger('click')
+    await wrapper.vm.$nextTick()
+  }
+
+  it('详情抽屉：归属日期 / 格式 / 体积 / 收藏 / 相册 / 标签 全部渲染', async () => {
+    const wrapper = await mountPanel(seedOne())
+    // 未打开查看器 ⇒ 无详情抽屉
+    expect(wrapper.find('[data-test="pd-detail"]').exists()).toBe(false)
+
+    await openDetail(wrapper)
+
+    expect(wrapper.find('[data-test="pd-detail"]').exists()).toBe(true)
+    expect(wrapper.find('[data-test="pd-detail-date"]').text()).toContain('2026-08-20')
+    expect(wrapper.find('[data-test="pd-detail-format"]').text()).toContain('PNG')
+    // 4 字节 ⇒ formatPhotoBytes ⇒ '4 B'
+    expect(wrapper.find('[data-test="pd-detail-bytes"]').text()).toContain('4 B')
+    expect(wrapper.find('[data-test="pd-detail-fav"]').text()).toContain('未收藏')
+    expect(wrapper.find('[data-test="pd-detail-album"]').text()).toContain('未归入相册')
+    expect(wrapper.find('[data-test="pd-detail-dims"]').exists()).toBe(true)
+    expect(wrapper.find('[data-test="pd-detail-created"]').text()).not.toHaveLength(0)
+    expect(wrapper.find('[data-test="pd-detail-edits"]').text()).toContain('原图未编辑')
+  })
+
+  it('关闭按钮 ⇒ 抽屉消失；重新打开仍可用', async () => {
+    const wrapper = await mountPanel(seedOne())
+    await openDetail(wrapper)
+    expect(wrapper.find('[data-test="pd-detail"]').exists()).toBe(true)
+
+    await wrapper.find('[data-test="pd-detail-close"]').trigger('click')
+    await wrapper.vm.$nextTick()
+    expect(wrapper.find('[data-test="pd-detail"]').exists()).toBe(false)
+
+    await wrapper.find('[data-test="pd-detail-open"]').trigger('click')
+    await wrapper.vm.$nextTick()
+    expect(wrapper.find('[data-test="pd-detail"]').exists()).toBe(true)
+  })
+
+  it('关闭查看器 ⇒ 详情抽屉一并收起', async () => {
+    const wrapper = await mountPanel(seedOne())
+    await openDetail(wrapper)
+    expect(wrapper.find('[data-test="pd-detail"]').exists()).toBe(true)
+
+    // 点查看器底栏「关闭」
+    const closeBtn = wrapper.findAll('.pd-viewer-bar .pd-btn').find((b: any) => b.text() === '关闭')
+    expect(closeBtn).toBeTruthy()
+    await closeBtn!.trigger('click')
+    await wrapper.vm.$nextTick()
+    expect(wrapper.find('[data-test="pd-detail"]').exists()).toBe(false)
+  })
+
+  it('已归入相册时显示相册名（相册为条目级 albumId）', async () => {
+    const wrapper = await mountPanel({
+      'hf:anchor:photo_diary': [entry({ date: '2026-08-20', images: [IMG], albumId: 'alb_1' })],
+      'hf:anchor:photo_albums': [{ id: 'alb_1', name: '秋日散步', createdAt: '2026-08-01T00:00:00.000Z' }],
+    })
+    await openDetail(wrapper)
+    expect(wrapper.find('[data-test="pd-detail-album"]').text()).toContain('秋日散步')
+  })
+})

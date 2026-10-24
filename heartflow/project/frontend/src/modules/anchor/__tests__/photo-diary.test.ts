@@ -1241,3 +1241,228 @@ describe('photo-diary P2 · 标签 / 编辑 / 每日一瞬 API', () => {
   })
 })
 
+// ============================================================
+// T06-2 · 重复照片清理（purgeDuplicates：复用 trashImage 软删唯一入口）
+// ------------------------------------------------------------
+// 守恒对抗是重点：库 + 回收站张数守恒；六数组对称；同日降序删除不移位。
+// ============================================================
+describe('photo-diary T06-2 purgeDuplicates', () => {
+  const A = 'data:image/jpeg;base64,AAAA'
+  const B = 'data:image/jpeg;base64,BBBB'
+  const C = 'data:image/jpeg;base64,CCCC'
+
+  /** 库内总张数 */
+  const libCount = (d: any) => d.entries.value.reduce((s: number, e: any) => s + e.images.length, 0)
+  /** 回收站总张数（各 item images 长度之和） */
+  const trashCount = (d: any) => d.trash.value.reduce((s: number, t: any) => s + t.images.length, 0)
+
+  it('同日 [A, B, A, C]：清理后库剩 [A, B, C]（副本 index 2 被清，顺序保持）', async () => {
+    setup()
+    const { usePhotoDiary } = await loadModule()
+    const { findDuplicatePhotos } = await import('../photo-diary-analytics')
+    const d = usePhotoDiary()
+    d.load()
+    d.addImages('2026-09-26', [A, B, A, C])
+    const groups = findDuplicatePhotos(d.entries.value)
+    expect(groups.length).toBe(1)
+    expect(groups[0].keep.index).toBe(0)
+    expect(groups[0].dupes.map((h: any) => h.index)).toEqual([2])
+
+    expect(d.purgeDuplicates(groups)).toBe(1)
+    expect(d.getByDate('2026-09-26')!.images).toEqual([A, B, C])
+    // 持久化同步（mock storage KV 口径）
+    const saved = JSON.parse(localStorage.getItem('heartflow:storage') || '{}')
+    expect(saved.kvStore['hf:anchor:photo_diary'][0].images).toEqual([A, B, C])
+    expect(saved.kvStore['hf:anchor:photo_trash'].length).toBe(1)
+  })
+
+  it('同日 [A, B, A, A, C]：两个副本必须降序删除，不移位不错删', async () => {
+    setup()
+    const { usePhotoDiary } = await loadModule()
+    const { findDuplicatePhotos } = await import('../photo-diary-analytics')
+    const d = usePhotoDiary()
+    d.load()
+    d.addImages('2026-09-26', [A, B, A, A, C])
+    const groups = findDuplicatePhotos(d.entries.value)
+    expect(groups[0].dupes.map((h: any) => h.index)).toEqual([2, 3])
+
+    expect(d.purgeDuplicates(groups)).toBe(2)
+    // 若误用升序：先删 2 ⇒ [A,B,A,C]，再删「3」实际删掉 C ⇒ [A,B,A]（错）
+    expect(d.getByDate('2026-09-26')!.images).toEqual([A, B, C])
+  })
+
+  it('守恒：purge 前库总张数 == purge 后（库 + 回收站各 item images 长度总和）', async () => {
+    setup()
+    const { usePhotoDiary } = await loadModule()
+    const { findDuplicatePhotos } = await import('../photo-diary-analytics')
+    const d = usePhotoDiary()
+    d.load()
+    d.addImages('2026-09-26', [A, B, A, A, C]) // A ×3（09-26 内）；C 在 index 4
+    d.addImages('2026-09-27', [C, C]) // C ×2 ⇒ C 组共 3 张（跨天）
+    const before = libCount(d)
+    expect(before).toBe(7)
+
+    // ⚠️ addImages 新日期前插存储 ⇒ 扫描序 09-27 在前：
+    // C 组 keep = 09-27#0，dupes = 09-26#4 / 09-27#1；A 组 keep = 09-26#0，dupes = 09-26#2 / 09-26#3
+    const groups = findDuplicatePhotos(d.entries.value)
+    expect(groups.map((g: any) => g.image)).toEqual([C, A])
+    expect(groups[0].keep.date).toBe('2026-09-27')
+    expect(groups[1].keep.date).toBe('2026-09-26')
+    expect(d.purgeDuplicates(groups)).toBe(4)
+    expect(libCount(d) + trashCount(d)).toBe(before)
+    // 逐条核对：库 3 张（09-26 剩 [A, B]，09-27 剩 [C]）+ 回收站 4 项各 1 张
+    expect(libCount(d)).toBe(3)
+    expect(d.getByDate('2026-09-26')!.images).toEqual([A, B])
+    expect(d.getByDate('2026-09-27')!.images).toEqual([C])
+    expect(d.trash.value.length).toBe(4)
+    expect(d.trash.value.every((t: any) => t.images.length === 1)).toBe(true)
+  })
+
+  it('favorites 对称：被删重复张 favorites=true ⇒ 回收站 item favorites=[true]', async () => {
+    setup()
+    const { usePhotoDiary } = await loadModule()
+    const { findDuplicatePhotos } = await import('../photo-diary-analytics')
+    const d = usePhotoDiary()
+    d.load()
+    d.addImages('2026-09-26', [A, A])
+    d.toggleFavorite('2026-09-26', 1) // 收藏的是副本张（index 1）
+    expect(d.getByDate('2026-09-26')!.favorites).toEqual([false, true])
+
+    const groups = findDuplicatePhotos(d.entries.value)
+    expect(d.purgeDuplicates(groups)).toBe(1)
+    expect(d.trash.value[0].favorites, '软删必须携带被删那张的收藏态').toEqual([true])
+  })
+
+  it('keep 可传：手工构造 group 把 keep 换成另一张 ⇒ 删的是原 keep 那张', async () => {
+    setup()
+    const { usePhotoDiary } = await loadModule()
+    const d = usePhotoDiary()
+    d.load()
+    // 同图不同 thumb ⇒ 库内留下 / 回收站带走 的是哪一张可区分
+    const TH0 = 'data:image/jpeg;base64,TH0'
+    const TH1 = 'data:image/jpeg;base64,TH1'
+    d.addImages('2026-09-26', [A, A], undefined, [TH0, TH1])
+    const hit = (index: number) => ({
+      date: '2026-09-26',
+      index,
+      thumb: index === 0 ? TH0 : TH1,
+      caption: '',
+      favorite: false,
+      edited: false,
+    })
+    // 用户手动把 keep 换成 index 1 ⇒ dupes 是原 keep（index 0）
+    const group = { image: A, count: 2, keep: hit(1), dupes: [hit(0)] }
+
+    expect(d.purgeDuplicates([group])).toBe(1)
+    // 库内留下的是新 keep（原 index 1）
+    expect(d.getByDate('2026-09-26')!.images).toEqual([A])
+    expect(d.getByDate('2026-09-26')!.thumbs).toEqual([TH1])
+    // 回收站带走的是原 keep 那张（thumb TH0）
+    expect(d.trash.value[0].images).toEqual([A])
+    expect(d.trash.value[0].thumbs).toEqual([TH0])
+  })
+
+  it('purgeDuplicates([]) ⇒ 返回 0 且无任何副作用', async () => {
+    setup()
+    const { usePhotoDiary } = await loadModule()
+    const d = usePhotoDiary()
+    d.load()
+    d.addImages('2026-09-26', [A, B])
+    const before = JSON.stringify(d.entries.value)
+    expect(d.purgeDuplicates([])).toBe(0)
+    expect(d.trash.value.length).toBe(0)
+    expect(JSON.stringify(d.entries.value)).toBe(before)
+  })
+
+  it('某天全是重复图全删 ⇒ entry 消失、trash item 携带当天 caption/albumId（整条回收路径）', async () => {
+    setup()
+    const { usePhotoDiary } = await loadModule()
+    const { findDuplicatePhotos } = await import('../photo-diary-analytics')
+    const d = usePhotoDiary()
+    d.load()
+    // 09-25 后添加 ⇒ 前插存储 ⇒ 扫描序在前 ⇒ A 的 keep 落在 09-25；
+    // 09-26 两张 A 全是副本 ⇒ 清完后天条消失
+    d.addImages('2026-09-26', [A, A], '整天说明')
+    const album = d.addAlbum('旅行')!
+    d.setEntryAlbum('2026-09-26', album.id)
+    d.addImages('2026-09-25', [A])
+
+    const groups = findDuplicatePhotos(d.entries.value)
+    expect(groups[0].keep.date).toBe('2026-09-25')
+    expect(d.purgeDuplicates(groups)).toBe(2)
+    // 删空当天 ⇒ 整条回收，entry 消失（keep 所在的天仍在）
+    expect(d.getByDate('2026-09-26')).toBeUndefined()
+    expect(d.getByDate('2026-09-25')!.images).toEqual([A])
+    // 整条回收的那一项（originalIndex 为空）必须携带当天 caption / albumId
+    const whole = d.trash.value.find((t: any) => t.originalIndex === undefined)!
+    expect(whole, '应存在一条整条回收项').toBeTruthy()
+    expect(whole.date).toBe('2026-09-26')
+    expect(whole.caption).toBe('整天说明')
+    expect(whole.albumId).toBe(album.id)
+    // 守恒仍在：库 1 张 + 回收站 2 项各 1 张
+    expect(libCount(d) + trashCount(d)).toBe(3)
+  })
+})
+
+// ============================================================
+// T06-3 · 存储用量实测快照（photoStorageDetail）
+// ------------------------------------------------------------
+// LS 后端：读 heartflow:storage 整串实测（kvStore 口径，与纯函数
+// photoDiaryUsage 互为印证）；非 LS 后端：回退内存序列化长度，totalChars = 0。
+// ============================================================
+describe('photo-diary T06-3 photoStorageDetail', () => {
+  const diarySeed = [
+    {
+      id: 'e1',
+      date: '2026-09-26',
+      images: [IMG, IMG],
+      thumbs: [THUMB, THUMB],
+      captions: ['', ''],
+      tags: [[], []],
+      edits: [null, null],
+      createdAt: '2026-09-26T08:00:00.000Z',
+    },
+  ]
+  const trashSeed = [
+    {
+      id: 't1',
+      date: '2026-09-25',
+      images: [IMG],
+      thumbs: [THUMB],
+      captions: [''],
+      deletedAt: '2026-09-25T08:00:00.000Z',
+    },
+  ]
+
+  it('LS 后端：diaryChars/trashChars 取 kvStore 实测，totalChars = 整串长度', async () => {
+    setup({ 'hf:anchor:photo_diary': diarySeed, 'hf:anchor:photo_trash': trashSeed })
+    const { usePhotoDiary } = await loadModule()
+    const d = usePhotoDiary()
+    d.load()
+
+    const detail = d.photoStorageDetail()
+    expect(detail.backend).toBe('localStorage')
+    expect(detail.diaryChars).toBe(JSON.stringify(diarySeed).length)
+    expect(detail.trashChars).toBe(JSON.stringify(trashSeed).length)
+    expect(detail.totalChars).toBe(localStorage.getItem('heartflow:storage')!.length)
+    // 整串一定大于两键之和（还含 version / sessions / crystals 等外壳）
+    expect(detail.totalChars).toBeGreaterThan(detail.diaryChars + detail.trashChars)
+  })
+
+  it('非 LS 后端（无 heartflow:storage）⇒ backend=file，回退内存串行化，totalChars=0', async () => {
+    setup({ 'hf:anchor:photo_diary': diarySeed, 'hf:anchor:photo_trash': trashSeed })
+    const { usePhotoDiary } = await loadModule()
+    const d = usePhotoDiary()
+    d.load()
+    // 移除整库键 ⇒ lsBackendActive() 为 false（模拟 Tauri 文件后端）
+    ;(globalThis as any).localStorage.removeItem('heartflow:storage')
+    invalidateCache()
+
+    const detail = d.photoStorageDetail()
+    expect(detail.backend).toBe('file')
+    expect(detail.totalChars).toBe(0)
+    expect(detail.diaryChars).toBe(JSON.stringify(d.entries.value).length)
+    expect(detail.trashChars).toBe(JSON.stringify(d.trash.value).length)
+  })
+})
+
