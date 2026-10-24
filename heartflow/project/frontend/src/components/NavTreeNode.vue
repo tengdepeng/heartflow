@@ -318,7 +318,10 @@ function toggle() {
   border: none;
   background: transparent;
   color: var(--text-secondary);
-  opacity: 0.4;
+  /* W2：原 0.4 在深底上合成对比度仅 1.90:1，拖拽把手这个功能性控件完全不可辨
+     （WCAG 1.4.11 非文本要求 3:1）。0.66 为实测达标下限（3.21:1），保留静默态与
+     hover(0.95) 的层级差。 */
+  opacity: 0.66;
   font-size: var(--hf-f-xs);
   line-height: 1;
   border-radius: var(--hf-r-xs);
@@ -360,10 +363,11 @@ function toggle() {
   margin: var(--hf-s-xxs) 0;
   border: 1px dashed rgba(var(--accent-rgb), 0.18);
   background: transparent;
-  opacity: 0.6;
+  /* W2：整组 opacity:0.6 会累乘到组内每个子元素的实际透明度上——房间名 2.84:1、
+     提示文案 1.85:1、图标 1.38:1，全部不达标。「空组」的弱化改由虚线边框 +
+     「空 · 拖到此处」文案表达，不再靠压暗整组（那会把文字一起压没）。 */
 }
 .nav-item.is-empty-group:hover {
-  opacity: 0.9;
   border-color: rgba(var(--accent-rgb), 0.4);
   background: rgba(var(--accent-rgb), 0.04);
 }
@@ -373,7 +377,8 @@ function toggle() {
   font-size: var(--hf-f-micro);
   letter-spacing: 0.4px;
   color: var(--text-secondary);
-  opacity: 0.65;
+  /* W2：原 0.65 合成后 2.84:1。这是给用户的操作指引文案，须达正文 4.5:1。 */
+  opacity: 0.85;
   white-space: nowrap;
   padding: var(--hf-s-xxs) var(--hf-s-xs);
   border-radius: var(--hf-r-pill);
@@ -463,8 +468,9 @@ function toggle() {
 .constitution-foundation-seal {
   font-size: var(--hf-f-micro);
   letter-spacing: 1px;
+  /* W2：「基石」是文字标签（非装饰），原 opacity:0.3 合成后仅 1.45:1，
+     远低于正文 4.5:1。accent 色本身不透明时在该底色上为 4.87:1，故直接撤掉压暗。 */
   color: var(--accent);
-  opacity: 0.3;
   margin-left: var(--hf-s-xxs);
   font-weight: var(--hf-fw-regular);
   white-space: nowrap;
@@ -482,7 +488,8 @@ function toggle() {
   font-size: var(--hf-f-micro);
   line-height: 1;
   cursor: pointer;
-  opacity: 0.5;
+  /* W2：原 0.5 合成后 2.33:1，展开/收起指示看不清。0.66 → 3.21:1 达非文本 3:1。 */
+  opacity: 0.66;
   transition: transform calc(var(--hf-motion-lg) - 30ms) var(--hf-ease-smooth), opacity var(--hf-motion-md) var(--hf-ease-base);
   display: flex;
   align-items: center;
@@ -518,7 +525,9 @@ function toggle() {
 .nav-child-count {
   margin-left: auto;
   font-size: var(--hf-f-micro);
-  opacity: 0.6;
+  /* W2：子项数量是文本，原 0.6 合成后仅 2.84:1。取不透明——弱化已由小字号、
+     pill 边框与 margin-left:auto 的右端对齐承担，不需要再压暗到不可读。
+     普通底色 5.55:1，active 项的 accent 叠加底色上也有 5.55:1。 */
   color: var(--text-secondary);
   padding: var(--hf-s-xxs) var(--hf-s-xs);
   border-radius: var(--hf-r-pill);
