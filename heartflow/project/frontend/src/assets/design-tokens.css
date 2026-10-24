@@ -439,6 +439,8 @@
      零 DOM 新增（走伪元素）；容器按视觉层级递减强度：主卡 > 子卡 > 罗盘，避免小面积显脏。 */
   --ac-trad-texture: 0.05;
   --ac-trad-ink: 0.08;
+  /* 墨晕意境层基础强度：随节气主色缓慢晕染，营造宣纸墨韵空间感；可被 .ac-pal-* 覆写 */
+  --ac-trad-ink-bloom: 0.16;
   /* 包3 · 中式字体：系统字体栈优先（macOS 宋体-简 / Windows 宋体 / 楷体），
      **不打包任何字体文件**（零体积、零许可风险）。仅用于 ≥13px 的干支/柱字，
      9–11px 小字不套用（宋体小字号点阵糊 + 字宽变化会引入重叠风险）。 */
@@ -488,10 +490,19 @@
   0%, 100% { text-shadow: 0 0 3px rgba(var(--ac-trad-gold-rgb), 0.18); }
   50% { text-shadow: 0 0 9px rgba(var(--ac-trad-gold-rgb), 0.45); }
 }
+/* 节气意境墨晕：随节气主色缓慢晕染扩散（seasonal-mood 注入的 --sm-accent-rgb）。
+   周期 ≥1000ms 属「氛围动效」，按第二十一波治理结论保留裸值（不进 --hf-motion-* 刻度）。
+   周期带单位，避免无单位退回 0s 引发高频频闪 + CPU 打满。 */
+@keyframes sm-ink-bloom {
+  0%, 100% { opacity: 0.1; transform: scale(0.92); }
+  50% { opacity: 0.2; transform: scale(1.06); }
+}
 /* 无障碍：尊重系统「减少动态效果」偏好 */
 @media (prefers-reduced-motion: reduce) {
   .ac-traditional.ac-gold .ac-cell-term,
   .ac-traditional.ac-gold .bz-pillar.is-day .bz-pillar-gz { animation: none !important; }
+  /* 节气意境墨晕同样尊重「减少动态效果」偏好 */
+  .sm-ink { animation: none; }
 }
 
 /* ---- 全局重置 ---- */
