@@ -121,15 +121,15 @@
     <section data-enter class="wl-quick-section">
       <div class="wl-quick-record">
         <div class="wl-record-row">
-          <input v-model="form.date" type="date" class="wl-date" />
-          <select v-model="form.type" class="wl-select">
+          <input v-model="form.date" type="date" class="wl-date"  aria-label="日期"/>
+          <select v-model="form.type" class="wl-select" aria-label="班次类型">
             <option value="regular">常规班次</option>
             <option value="night">夜班</option>
             <option value="overtime">加班</option>
           </select>
-          <input v-model="form.start" type="time" class="wl-time" />
+          <input v-model="form.start" type="time" class="wl-time"  aria-label="上班时间"/>
           <span>→</span>
-          <input v-model="form.end" type="time" class="wl-time" />
+          <input v-model="form.end" type="time" class="wl-time"  aria-label="下班时间"/>
           <button class="wl-btn" :disabled="!formValid" @click="addShift">记录</button>
         </div>
         <div class="wl-record-row">
@@ -137,7 +137,7 @@
         </div>
         <div class="wl-rate-row">
           <span>时薪 ¥</span>
-          <input v-model.number="hourlyRate" type="number" min="0" class="wl-rate-input" />
+          <input v-model.number="hourlyRate" type="number" min="0" class="wl-rate-input"  aria-label="时薪"/>
           <span class="wl-est-pay" v-if="hourlyRate > 0">估计月薪: ¥{{ estMonthly.toLocaleString() }}</span>
         </div>
         <div v-if="formError" class="wl-form-error">{{ formError }}</div>
@@ -166,9 +166,9 @@
         <div class="wl-filter-group">
           <label class="wl-filter-label">日期范围</label>
           <div class="wl-filter-date-range">
-            <input v-model="filter.dateFrom" type="date" class="wl-filter-date" />
+            <input v-model="filter.dateFrom" type="date" class="wl-filter-date"  aria-label="起始日期"/>
             <span>—</span>
-            <input v-model="filter.dateTo" type="date" class="wl-filter-date" />
+            <input v-model="filter.dateTo" type="date" class="wl-filter-date"  aria-label="结束日期"/>
           </div>
         </div>
         <div class="wl-filter-group">
@@ -412,15 +412,15 @@
         <div v-for="s in paginatedShifts" :key="s.id" class="wl-shift-item" :class="`wl-${s.type}`">
           <!-- 编辑模式 -->
           <template v-if="editingId === s.id">
-            <input v-model="editForm.date" type="date" class="wl-date wl-edit-date" />
-            <select v-model="editForm.type" class="wl-select wl-edit-select">
+            <input v-model="editForm.date" type="date" class="wl-date wl-edit-date"  aria-label="日期"/>
+            <select v-model="editForm.type" class="wl-select wl-edit-select" aria-label="班次类型">
               <option value="regular">常规</option>
               <option value="night">夜班</option>
               <option value="overtime">加班</option>
             </select>
-            <input v-model="editForm.start" type="time" class="wl-time wl-edit-time" />
+            <input v-model="editForm.start" type="time" class="wl-time wl-edit-time"  aria-label="上班时间"/>
             <span class="wl-edit-sep">→</span>
-            <input v-model="editForm.end" type="time" class="wl-time wl-edit-time" />
+            <input v-model="editForm.end" type="time" class="wl-time wl-edit-time"  aria-label="下班时间"/>
             <span class="wl-edit-hours">{{ calcHours(editForm.start, editForm.end) }}h</span>
             <button class="wl-btn-save" @click.stop="saveEdit(s.id)">保存</button>
             <button class="wl-btn-cancel" @click.stop="cancelEdit">取消</button>

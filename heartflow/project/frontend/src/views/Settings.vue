@@ -134,7 +134,7 @@
           class="slider-input"
           :value="bgVideoRate"
           @input="onBgVideoRate"
-        />
+         aria-label="视频播放速度"/>
         <div class="slider-hints">
           <span>慢 0.5×</span>
           <span>快 2×</span>
@@ -194,14 +194,14 @@
         type="file"
         accept="image/png,image/jpeg,image/webp"
         @change="onBackgroundFileChange($event, 'image')"
-      />
+       aria-label="导入背景图片"/>
       <input
         ref="videoInputRef"
         class="sr-only"
         type="file"
         accept="video/mp4,video/webm"
         @change="onBackgroundFileChange($event, 'video')"
-      />
+       aria-label="导入背景视频"/>
     </div>
 
 
@@ -218,7 +218,7 @@
         <div class="roombg-body">
           <div class="roombg-room-select">
             <label class="rm-detail-label">选择房间</label>
-            <select class="roombg-select" v-model="selectedRoomId">
+            <select class="roombg-select" v-model="selectedRoomId" aria-label="选择房间">
               <option v-for="r in roomList" :key="r.id" :value="r.id">{{ r.icon }} {{ r.name }}</option>
             </select>
           </div>
@@ -267,7 +267,7 @@
             <div class="bg-actions">
               <button class="bg-btn" type="button" :disabled="roomBgBusy" @click="pickRoomImage">导入图片</button>
             </div>
-            <input ref="roomImageInputRef" class="sr-only" type="file" accept="image/png,image/jpeg,image/webp" @change="onRoomImageChange" />
+            <input ref="roomImageInputRef" class="sr-only" type="file" accept="image/png,image/jpeg,image/webp" @change="onRoomImageChange"  aria-label="导入房间背景图片"/>
           </div>
 
           <p v-if="roomBgMessage" class="bg-success">{{ roomBgMessage }}</p>
@@ -339,7 +339,7 @@
                 class="tax-group-input"
                 :value="g.name"
                 @change="renameCustomGroup(g.id, ($event.target as HTMLInputElement).value)"
-              />
+               aria-label="分组名称"/>
               <span class="tax-group-count">{{ g.roomIds.length }}</span>
               <button type="button" class="tax-group-del" title="删除分组" @click="deleteGroup(g.id)">×</button>
             </div>
@@ -424,7 +424,7 @@
           class="slider-input"
           v-model.number="localTransitionDuration"
           @change="applyTransitionDuration"
-        />
+         aria-label="切换动画时长"/>
         <div class="slider-hints">
           <span>快 (50ms)</span>
           <span>慢 (1000ms)</span>
@@ -455,7 +455,7 @@
           class="slider-input"
           :value="glassClearAlpha"
           @input="onAlpha(setGlassClearAlpha, $event)"
-        />
+         aria-label="琉璃通透度"/>
         <div class="slider-hints">
           <span>透</span>
           <span>实</span>
@@ -476,7 +476,7 @@
           class="slider-input"
           :value="canvasAlpha"
           @input="onAlpha(setCanvasAlpha, $event)"
-        />
+         aria-label="粒子画布强度"/>
         <div class="slider-hints">
           <span>透出背景</span>
           <span>满强度</span>
@@ -496,7 +496,7 @@
           class="slider-input"
           :value="ambientGlowAlpha"
           @input="onAlpha(setAmbientGlowAlpha, $event)"
-        />
+         aria-label="环境辉光"/>
         <div class="slider-hints">
           <span>暗</span>
           <span>亮</span>
@@ -516,7 +516,7 @@
           class="slider-input"
           :value="ambientGrainAlpha"
           @input="onAlpha(setAmbientGrainAlpha, $event)"
-        />
+         aria-label="环境颗粒"/>
         <div class="slider-hints">
           <span>无</span>
           <span>明显</span>
@@ -536,7 +536,7 @@
           class="slider-input"
           :value="ambientDustAlpha"
           @input="onAlpha(setAmbientDustAlpha, $event)"
-        />
+         aria-label="漂浮微尘"/>
         <div class="slider-hints">
           <span>无</span>
           <span>浓郁</span>
@@ -556,7 +556,7 @@
           class="slider-input"
           :value="appBgAlpha"
           @input="onAlpha(setAppBgAlpha, $event)"
-        />
+         aria-label="背景强度"/>
         <div class="slider-hints">
           <span>隐去</span>
           <span>实底</span>
@@ -632,7 +632,7 @@
             class="slider-input"
             :value="autoHideDelay"
             @input="onAutoHideDelay"
-          />
+           aria-label="空闲隐藏时长"/>
           <div class="slider-hints">
             <span>快 1.0s</span>
             <span>慢 10.0s</span>
@@ -709,7 +709,7 @@
             class="slider-input"
             :value="sidebarGlass"
             @input="onSidebarGlass"
-          />
+           aria-label="叠加倍率"/>
           <div class="slider-hints">
             <span>淡</span>
             <span>浓</span>
@@ -769,7 +769,7 @@
             class="slider-input"
             :value="edgeBarAlpha"
             @input="onEdgeBarAlpha"
-          />
+           aria-label="浮岛不透明度"/>
           <div class="slider-hints">
             <span>透明</span>
             <span>实底</span>
