@@ -146,7 +146,7 @@ const editText = computed(() => {
   padding: var(--hf-s-md);
   background: rgba(20, 18, 15, 0.92);
   backdrop-filter: blur(8px);
-  border-left: 1px solid rgba(255, 255, 255, 0.08);
+  border-left: 1px solid var(--hf-overlay-white-6);
   overflow-y: auto;
   z-index: 5;
 }
@@ -163,8 +163,8 @@ const editText = computed(() => {
 }
 .pd-detail-close {
   border: none;
-  background: rgba(255, 255, 255, 0.08);
-  color: var(--hf-text, #fff);
+  background: var(--hf-overlay-white-6);
+  color: var(--hf-text, var(--hf-white));
   border-radius: var(--hf-r-badge);
   width: var(--hf-s-xl);
   height: var(--hf-s-xl);
@@ -173,7 +173,7 @@ const editText = computed(() => {
 .pd-detail-preview {
   display: flex;
   justify-content: center;
-  background: rgba(0, 0, 0, 0.3);
+  background: var(--hf-overlay-black-9);
   border-radius: var(--hf-r-sm);
   padding: var(--hf-s-xs);
 }
@@ -195,7 +195,7 @@ const editText = computed(() => {
   justify-content: space-between;
   gap: var(--hf-s-sm);
   padding-bottom: var(--hf-s-xxs);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid var(--hf-overlay-white-4);
 }
 .pd-detail-row dt {
   font-size: var(--hf-f-xs);

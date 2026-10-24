@@ -1574,7 +1574,7 @@ async function onImport(e: Event) {
 <style scoped>
 .pd-panel {
   background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--hf-overlay-white-4);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border-radius: var(--hf-r-lg);
@@ -1613,8 +1613,8 @@ async function onImport(e: Event) {
 }
 .pd-stat {
   flex: 1;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: var(--hf-overlay-white-2);
+  border: 1px solid var(--hf-overlay-white-5);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
   border-radius: var(--hf-r-md);
@@ -1744,8 +1744,8 @@ async function onImport(e: Event) {
   max-width: 260px;
 }
 .pd-entry {
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: var(--hf-overlay-white-2);
+  border: 1px solid var(--hf-overlay-white-5);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
   border-radius: var(--hf-r-md);
@@ -1826,8 +1826,8 @@ async function onImport(e: Event) {
 }
 .pd-img-order {
   position: absolute;
-  left: 4px;
-  bottom: 4px;
+  left: var(--hf-s-xs);
+  bottom: var(--hf-s-xs);
   min-width: 16px;
   padding: 0 var(--hf-s-xs);
   border-radius: var(--hf-r-xs);
@@ -1857,14 +1857,14 @@ async function onImport(e: Event) {
   justify-content: center;
 
   position: absolute;
-  top: 4px;
-  right: 4px;
+  top: var(--hf-s-xs);
+  right: var(--hf-s-xs);
   width: 20px;
   height: 20px;
   border-radius: 50%;
   border: none;
-  background: rgba(0, 0, 0, 0.6);
-  color: #fff;
+  background: var(--hf-overlay-black-13);
+  color: var(--hf-white);
   font-size: var(--hf-f-base);
   line-height: 1;
   cursor: pointer;
@@ -1976,7 +1976,7 @@ async function onImport(e: Event) {
   overflow: hidden;
   cursor: zoom-in;
   background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--hf-overlay-white-6);
 }
 .pd-corridor-item .pd-img {
   height: 84px;
@@ -2012,8 +2012,8 @@ async function onImport(e: Event) {
 }
 .pd-sel-badge {
   position: absolute;
-  top: 4px;
-  right: 4px;
+  top: var(--hf-s-xs);
+  right: var(--hf-s-xs);
   width: 18px;
   height: 18px;
   display: flex;
@@ -2056,8 +2056,8 @@ async function onImport(e: Event) {
   gap: var(--hf-s-sm);
 }
 .pd-album-card {
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: var(--hf-overlay-white-2);
+  border: 1px solid var(--hf-overlay-white-5);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
   border-radius: var(--hf-r-md);
@@ -2135,8 +2135,8 @@ async function onImport(e: Event) {
 }
 .pd-streak-item {
   flex: 1;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: var(--hf-overlay-white-2);
+  border: 1px solid var(--hf-overlay-white-5);
   border-radius: var(--hf-r-md);
   padding: var(--hf-s-sm);
   text-align: center;
@@ -2183,7 +2183,7 @@ async function onImport(e: Event) {
   aspect-ratio: 1;
   padding: 0;
   border-radius: var(--hf-r-sm);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--hf-overlay-white-4);
   background: rgba(255, 255, 255, 0.03);
   overflow: hidden;
   cursor: default;
@@ -2193,8 +2193,8 @@ async function onImport(e: Event) {
 .pd-cal-cell.is-today { outline: 1px solid rgba(159, 196, 232, 0.7); outline-offset: -1px; }
 .pd-cal-day {
   position: absolute;
-  top: 2px;
-  left: 4px;
+  top: var(--hf-s-xxs);
+  left: var(--hf-s-xs);
   z-index: calc(var(--hf-z-raised) + 1);
   font-size: var(--hf-f-micro);
   color: #c6d0e0;
@@ -2212,7 +2212,7 @@ async function onImport(e: Event) {
   min-width: 14px;
   padding: 0 var(--hf-s-xxs);
   border-radius: var(--hf-r-xs);
-  background: rgba(0, 0, 0, 0.6);
+  background: var(--hf-overlay-black-13);
   color: #e6ecf6;
   font-size: var(--hf-f-micro);
   text-align: center;
@@ -2245,7 +2245,7 @@ async function onImport(e: Event) {
   height: 11px;
   border-radius: var(--hf-r-hair);
 }
-.pd-heat-cell.lv-0 { background: rgba(255, 255, 255, 0.05); }
+.pd-heat-cell.lv-0 { background: var(--hf-overlay-white-3); }
 .pd-heat-cell.lv-1 { background: rgba(120, 150, 200, 0.3); }
 .pd-heat-cell.lv-2 { background: rgba(120, 150, 200, 0.5); }
 .pd-heat-cell.lv-3 { background: rgba(140, 175, 225, 0.7); }
@@ -2273,8 +2273,8 @@ async function onImport(e: Event) {
   gap: var(--hf-s-xs);
   padding: var(--hf-s-xs);
   border-radius: var(--hf-r-md);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--hf-overlay-white-6);
+  background: var(--hf-overlay-white-2);
   color: #aab6c9;
   font-size: var(--hf-f-xs);
   text-align: left;
@@ -2298,7 +2298,7 @@ async function onImport(e: Event) {
   gap: var(--hf-s-md);
 }
 .pd-map-detail {
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  border: 1px solid var(--hf-overlay-white-5);
   background: rgba(255, 255, 255, 0.03);
   border-radius: var(--hf-r-md);
   padding: var(--hf-s-sm);
@@ -2325,7 +2325,7 @@ async function onImport(e: Event) {
 }
 .pd-map-thumb {
   padding: 0;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--hf-overlay-white-6);
   border-radius: var(--hf-r-sm);
   background: none;
   cursor: pointer;

@@ -228,7 +228,7 @@ function saveBudget() {
 }
 .pd-storage-backend {
   padding: var(--hf-s-xxs) var(--hf-s-sm);
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--hf-overlay-white-4);
   border-radius: var(--hf-r-badge);
   font-size: var(--hf-f-xs);
   color: var(--hf-text-muted, #9a958e);
@@ -239,7 +239,7 @@ function saveBudget() {
   flex-direction: column;
   gap: var(--hf-s-xs);
   padding: var(--hf-s-sm);
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--hf-overlay-white-2);
   border-radius: var(--hf-r-md);
 }
 .pd-storage-usage-row {
@@ -266,7 +266,7 @@ function saveBudget() {
 }
 .pd-storage-bar {
   height: calc(var(--hf-s-md) * 0.9);
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--hf-overlay-white-6);
   border-radius: var(--hf-r-badge);
   overflow: hidden;
 }
@@ -311,7 +311,7 @@ function saveBudget() {
   background: rgba(255, 255, 255, 0.35);
 }
 .pd-storage-seg.meta {
-  background: rgba(255, 255, 255, 0.14);
+  background: var(--hf-overlay-white-9);
 }
 .pd-storage-legend {
   margin: 0;
@@ -338,7 +338,7 @@ function saveBudget() {
   background: rgba(255, 255, 255, 0.35);
 }
 .pd-storage-dot.meta {
-  background: rgba(255, 255, 255, 0.14);
+  background: var(--hf-overlay-white-9);
 }
 .pd-storage-foot {
   margin: 0;
@@ -364,7 +364,7 @@ function saveBudget() {
   gap: var(--hf-s-xs);
   padding: var(--hf-s-sm);
   background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--hf-overlay-white-4);
   border-radius: var(--hf-r-md);
 }
 .pd-storage-guide.is-urgent {

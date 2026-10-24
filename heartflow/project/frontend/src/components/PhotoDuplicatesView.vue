@@ -141,7 +141,7 @@ function setKeep(group: IPhotoDuplicateGroup, hit: IPhotoDuplicateHit) {
 }
 .pd-dupes-badge {
   padding: var(--hf-s-xxs) var(--hf-s-sm);
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--hf-overlay-white-4);
   border-radius: var(--hf-r-badge);
   font-size: var(--hf-f-xs);
   color: var(--hf-text-muted, #9a958e);
@@ -158,7 +158,7 @@ function setKeep(group: IPhotoDuplicateGroup, hit: IPhotoDuplicateHit) {
   flex-direction: column;
   gap: var(--hf-s-xs);
   padding: var(--hf-s-sm);
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--hf-overlay-white-2);
   border-radius: var(--hf-r-md);
 }
 .pd-dupes-thumbs {
@@ -173,7 +173,7 @@ function setKeep(group: IPhotoDuplicateGroup, hit: IPhotoDuplicateHit) {
   padding: 0;
   border: 1px solid var(--hf-border, var(--hf-overlay-white-6));
   border-radius: var(--hf-r-sm);
-  background-color: rgba(0, 0, 0, 0.2);
+  background-color: var(--hf-overlay-black-7);
   background-size: contain;
   background-position: center;
   background-repeat: no-repeat;
@@ -212,7 +212,7 @@ function setKeep(group: IPhotoDuplicateGroup, hit: IPhotoDuplicateHit) {
 .pd-dupes-edited {
   padding: var(--hf-s-xxs) var(--hf-s-xs);
   border-radius: var(--hf-r-badge);
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--hf-overlay-white-6);
 }
 .pd-dupes-clean {
   align-self: flex-start;

@@ -82,7 +82,7 @@ const styleVars = computed(() => ({
 
 /* 季节色光晕：极缓呼吸，营造「氛围」而非插画（透明度克制） */
 .sm-glow {
-  animation: sm-glow-breathe 14s ease-in-out infinite;
+  animation: sm-glow-breathe 14s var(--hf-ease-in-out) infinite;
   transform-origin: center;
 }
 
