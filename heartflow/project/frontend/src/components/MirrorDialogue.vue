@@ -188,6 +188,7 @@
           <button
             class="md-send-btn"
             type="button"
+            aria-label="发送"
             :disabled="!inputText.trim() || isProcessing"
             @click="handleSend"
           >

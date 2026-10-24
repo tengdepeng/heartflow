@@ -45,7 +45,16 @@
         <span v-else-if="node.id === 'constitution'" class="constitution-foundation-seal">基石</span>
         <span v-else-if="hasChildren && !isOpen" class="nav-child-count">{{ node.children.length }}</span>
       </router-link>
-      <div v-else class="nav-link-row nav-group-head" @click="hasChildren && toggle()">
+      <div
+        v-else
+        class="nav-link-row nav-group-head"
+        role="button"
+        :aria-expanded="hasChildren ? isOpen : undefined"
+        :tabindex="hasChildren ? 0 : -1"
+        @click="hasChildren && toggle()"
+        @keydown.enter.prevent="hasChildren && toggle()"
+        @keydown.space.prevent="hasChildren && toggle()"
+      >
         <span v-if="isImageIcon(node.icon)" class="nav-icon nav-icon-img"><img :src="node.icon" :alt="node.name" /></span>
         <span v-else class="nav-icon">{{ node.icon }}</span>
         <span class="nav-label">{{ node.name }}</span>

@@ -36,7 +36,7 @@
       <div class="ccp-form-grid">
         <input v-model="editForm.name" class="ccp-input" placeholder="名称" :maxlength="12" required />
         <input v-model="editForm.icon" class="ccp-input ccp-input-icon" placeholder="图标" :maxlength="2" />
-        <select v-model="editForm.parentId" class="ccp-input ccp-select">
+        <select v-model="editForm.parentId" class="ccp-input ccp-select" aria-label="上级分类">
           <option value="">顶级分类</option>
           <option v-for="p in parentOptions" :key="p.value" :value="p.value">{{ p.indent }}{{ p.label }}</option>
         </select>
@@ -49,6 +49,8 @@
           class="ccp-swatch-btn"
           :class="{ on: editForm.color === c }"
           :style="{ background: c }"
+          :aria-label="'选择颜色 ' + c"
+          :aria-pressed="editForm.color === c"
           @click="editForm.color = c"
         ></button>
       </div>
@@ -63,7 +65,7 @@
       <div class="ccp-form-grid">
         <input v-model="form.name" class="ccp-input" placeholder="新分类名，如：宠物" :maxlength="12" required />
         <input v-model="form.icon" class="ccp-input ccp-input-icon" placeholder="图标(emoji)" :maxlength="2" />
-        <select v-model="form.parentId" class="ccp-input ccp-select">
+        <select v-model="form.parentId" class="ccp-input ccp-select" aria-label="上级分类">
           <option value="">顶级分类</option>
           <option v-for="p in parentOptions" :key="p.value" :value="p.value">{{ p.indent }}{{ p.label }}</option>
         </select>
@@ -76,6 +78,8 @@
           class="ccp-swatch-btn"
           :class="{ on: form.color === c }"
           :style="{ background: c }"
+          :aria-label="'选择颜色 ' + c"
+          :aria-pressed="form.color === c"
           @click="form.color = c"
         ></button>
       </div>

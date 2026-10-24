@@ -1287,3 +1287,74 @@ describe('PhotoDiaryPanel T06-4 照片详情', () => {
     expect(wrapper.find('[data-test="pd-detail-album"]').text()).toContain('秋日散步')
   })
 })
+
+// ============================================================
+// 键盘可达性 / 可访问名（交互语义补齐波）
+// ============================================================
+describe('PhotoDiaryPanel 键盘可达性与可访问名', () => {
+  const IMG = 'data:image/png;base64,AAA'
+  const IMG2 = 'data:image/png;base64,BBB'
+
+  /** 默认按月分组；长廊（扁平缩略图）需切模式才有 */
+  async function mountCorridor() {
+    const wrapper = await mountPanel({
+      'hf:anchor:photo_diary': [entry({ images: [IMG, IMG2] })],
+    })
+    await wrapper.find('[data-test="pd-mode-corridor"]').trigger('click')
+    await wrapper.vm.$nextTick()
+    return wrapper
+  }
+
+  it('长廊缩略图是 role=button + tabindex=0 且可访问名非空', async () => {
+    const wrapper = await mountCorridor()
+    const items = wrapper.findAll('.pd-corridor-item')
+    expect(items.length).toBeGreaterThan(0)
+    for (const it of items) {
+      expect(it.attributes('role')).toBe('button')
+      expect(it.attributes('tabindex')).toBe('0')
+      expect(it.attributes('aria-label')).toBeTruthy()
+    }
+  })
+
+  it('键盘 Enter 可打开全屏查看器（无需鼠标）', async () => {
+    const wrapper = await mountCorridor()
+    expect(wrapper.find('.pd-viewer').exists()).toBe(false)
+    await wrapper.findAll('.pd-corridor-item')[0].trigger('keydown.enter')
+    expect(wrapper.find('.pd-viewer').exists()).toBe(true)
+  })
+
+  it('全屏查看器具备 dialog 语义且打开时焦点移入浮层', async () => {
+    const wrapper = await mountCorridor()
+    // VTU 默认挂载到游离节点，happy-dom 不会更新 document.activeElement
+    // ⇒ 改为断言 focus() 的调用目标就是对话框本体
+    const focusSpy = vi.spyOn(HTMLElement.prototype, 'focus')
+    await wrapper.findAll('.pd-img')[0].trigger('click')
+    await wrapper.vm.$nextTick()
+    const dlg = wrapper.find('.pd-viewer')
+    expect(dlg.attributes('role')).toBe('dialog')
+    expect(dlg.attributes('aria-modal')).toBe('true')
+    expect(dlg.attributes('aria-label')).toBeTruthy()
+    expect(dlg.attributes('tabindex')).toBe('-1')
+    const dlgEl = dlg.element
+    expect(focusSpy.mock.instances.some((el: any) => el === dlgEl)).toBe(true)
+    focusSpy.mockRestore()
+  })
+
+  it('Esc 可关闭全屏查看器（未缩放时）', async () => {
+    const wrapper = await mountCorridor()
+    await wrapper.findAll('.pd-img')[0].trigger('click')
+    await wrapper.vm.$nextTick()
+    expect(wrapper.find('.pd-viewer').exists()).toBe(true)
+    await wrapper.find('.pd-viewer').trigger('keydown.esc')
+    await wrapper.vm.$nextTick()
+    expect(wrapper.find('.pd-viewer').exists()).toBe(false)
+  })
+
+  it('日期 / 文件 / 筛选控件均有可访问名', async () => {
+    const wrapper = await mountPanel()
+    expect(wrapper.find('input.pd-date').attributes('aria-label')).toBe('记录日期')
+    const fileInputs = wrapper.findAll('input[type="file"]')
+    expect(fileInputs.length).toBeGreaterThan(0)
+    for (const f of fileInputs) expect(f.attributes('aria-label')).toBeTruthy()
+  })
+})

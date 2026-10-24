@@ -14,9 +14,9 @@
         <span class="atp-enable__label">启用氛围层</span>
         <span class="atp-enable__desc">{{ enabled ? '当前主题 · ' + currentName : '关闭后回到纯净界面' }}</span>
       </div>
-      <button type="button" class="switch" :class="{ on: enabled }" aria-hidden="true">
+      <span class="switch" :class="{ on: enabled }" aria-hidden="true">
         <span class="switch-knob"></span>
-      </button>
+      </span>
     </div>
 
     <!-- 六类主题色卡 -->
@@ -169,6 +169,9 @@ function toggleEnabled(): void {
 
 /* ---- 开关（本地 scoped，不依赖外部 .switch） ---- */
 .switch {
+  /* 原为 <button>（默认 inline-block）；改为纯装饰 <span> 后必须显式声明，
+     否则 inline 盒不生效 width/height ⇒ 开关盒塌陷成一条线 */
+  display: inline-block;
   position: relative;
   width: 40px;
   height: 22px;

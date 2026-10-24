@@ -33,6 +33,7 @@
             :class="{ active: visitorMode }"
             role="switch"
             :aria-checked="visitorMode"
+            aria-label="访客模式"
             @click="toggleVisitorMode"
           >
             <span class="switch-knob"></span>

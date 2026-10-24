@@ -116,9 +116,9 @@
           <span class="toggle-label">视频原声</span>
           <span class="toggle-desc">{{ backgroundHasSound ? '正在播放声音' : '已静音播放' }}</span>
         </div>
-        <button type="button" class="switch" :class="{ on: backgroundHasSound }">
+        <span class="switch" :class="{ on: backgroundHasSound }" aria-hidden="true">
           <span class="switch-knob"></span>
-        </button>
+        </span>
       </div>
 
       <div class="slider-group" v-if="currentBackground.type === 'video'" style="margin-top: var(--hf-s-md)">
@@ -155,9 +155,9 @@
           <span class="toggle-label">预览与全局实时同步</span>
           <span class="toggle-desc">{{ previewFollowsGlobal ? '预览跟随全局播放进度（同帧）' : '预览独立播放' }}</span>
         </div>
-        <button type="button" class="switch" :class="{ on: previewFollowsGlobal }">
+        <span class="switch" :class="{ on: previewFollowsGlobal }" aria-hidden="true">
           <span class="switch-knob"></span>
-        </button>
+        </span>
       </div>
 
       <div class="bg-presets">
@@ -614,9 +614,9 @@
             <span class="toggle-label">自动隐藏侧边栏与悬浮按钮</span>
             <span class="toggle-desc">默认开启 · 关闭后界面元素常驻显示</span>
           </div>
-          <button type="button" class="switch" :class="{ on: autoHideChrome }" :aria-checked="autoHideChrome">
+          <span class="switch" :class="{ on: autoHideChrome }" aria-hidden="true">
             <span class="switch-knob"></span>
-          </button>
+          </span>
         </div>
 
         <div class="slider-group" style="margin-top: var(--hf-s-lg)">
@@ -675,9 +675,9 @@
             <span class="toggle-label">毛玻璃通透背景</span>
             <span class="toggle-desc">关闭为独立深色实底；开启后侧栏变透明，露出全局背景</span>
           </div>
-          <button type="button" class="switch" :class="{ on: sidebarBgMode === 'glass' }">
+          <span class="switch" :class="{ on: sidebarBgMode === 'glass' }" aria-hidden="true">
             <span class="switch-knob"></span>
-          </button>
+          </span>
         </div>
 
         <div class="toggle-row" style="margin-top: var(--hf-s-md)">
@@ -729,9 +729,9 @@
             <span class="toggle-label">启动即进入沉浸</span>
             <span class="toggle-desc">开启后桌面端启动默认收起侧栏（自动隐藏）；关闭则启动即展开</span>
           </div>
-          <button type="button" class="switch" :class="{ on: sidebarDefaultCollapsed }">
+          <span class="switch" :class="{ on: sidebarDefaultCollapsed }" aria-hidden="true">
             <span class="switch-knob"></span>
-          </button>
+          </span>
         </div>
 
         <div class="seg-row">
@@ -2154,6 +2154,9 @@ const astrolabeSearchStyles = ASTROLABE_SEARCH_STYLES
 }
 
 .switch {
+  /* 原为 <button>（默认 inline-block）；改为纯装饰 <span>（真控件是外层 role="switch" 的 div）
+     后必须显式声明 display，否则 inline 盒不生效 width/height ⇒ 开关盒塌陷成一条线 */
+  display: inline-block;
   flex-shrink: 0;
   position: relative;
   width: 44px;

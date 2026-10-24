@@ -7,7 +7,11 @@
           v-for="l in outgoing"
           :key="l.id"
           class="bl-item"
+          role="button"
+          tabindex="0"
           @click="open(l.targetId)"
+          @keydown.enter.prevent="open(l.targetId)"
+          @keydown.space.prevent="open(l.targetId)"
         >
           <span class="bl-dir">→</span>{{ titleOf(l.targetId) }}
           <span v-if="blockText(l)" class="bl-block">「{{ blockText(l) }}」</span>
@@ -22,7 +26,11 @@
           v-for="l in backlinks"
           :key="l.id"
           class="bl-item"
+          role="button"
+          tabindex="0"
           @click="open(l.sourceId)"
+          @keydown.enter.prevent="open(l.sourceId)"
+          @keydown.space.prevent="open(l.sourceId)"
         >
           <span class="bl-dir">←</span>{{ titleOf(l.sourceId) }}
           <span v-if="blockText(l)" class="bl-block">「{{ blockText(l) }}」</span>

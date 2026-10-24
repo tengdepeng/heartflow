@@ -31,9 +31,9 @@
     <div class="pd-block">
       <span class="pd-block-label">记录此刻</span>
       <div class="pd-upload-row">
-        <input v-model="date" type="date" class="pd-input pd-date" />
+        <input v-model="date" type="date" class="pd-input pd-date" aria-label="记录日期" />
         <button class="pd-btn pd-today" @click="date = todayKey()">今天</button>
-        <input ref="fileInput" type="file" accept="image/*" multiple class="pd-file" @change="onFiles" />
+        <input ref="fileInput" type="file" accept="image/*" multiple class="pd-file" aria-label="选择照片文件" @change="onFiles" />
         <button class="pd-btn pd-btn-primary" :disabled="!pendingFiles.length || uploading" @click="confirmUpload">
           {{ uploading ? '处理中…' : '上传' }}
         </button>
@@ -77,7 +77,7 @@
       <span class="pd-backup-sep" />
       <button class="pd-btn" data-test="pd-export-zip" @click="onExportZip()">⬇ 导出 zip</button>
       <button class="pd-btn" data-test="pd-export-pdf" @click="onExportPdf()">🖨 导出 PDF</button>
-      <input ref="importInput" type="file" accept="application/json,.json" class="pd-file" @change="onImport" />
+      <input ref="importInput" type="file" accept="application/json,.json" class="pd-file" aria-label="导入相册数据" @change="onImport" />
     </div>
 
     <!-- T05 生活的仪式感：四态提示卡（今日未记 / 已记 / 命中里程碑 / 长期未记） -->
@@ -109,11 +109,12 @@
           class="pd-input pd-caption"
           data-test="pd-filter-keyword"
           placeholder="搜索说明 / 标签"
+          aria-label="搜索说明或标签"
         />
-        <input v-model="photoFilter.dateFrom" type="date" class="pd-input pd-caption" data-test="pd-filter-from" />
+        <input v-model="photoFilter.dateFrom" type="date" class="pd-input pd-caption" data-test="pd-filter-from" aria-label="起始日期" />
         <span class="pd-hint">至</span>
-        <input v-model="photoFilter.dateTo" type="date" class="pd-input pd-caption" data-test="pd-filter-to" />
-        <select v-model="photoFilter.albumId" class="pd-input pd-caption" data-test="pd-filter-album">
+        <input v-model="photoFilter.dateTo" type="date" class="pd-input pd-caption" data-test="pd-filter-to" aria-label="结束日期" />
+        <select v-model="photoFilter.albumId" class="pd-input pd-caption" data-test="pd-filter-album" aria-label="按相册筛选">
           <option :value="undefined">全部相册</option>
           <option :value="null">未分类</option>
           <option v-for="a in albums" :key="a.id" :value="a.id">{{ a.name }}</option>
@@ -192,7 +193,12 @@
           class="pd-corridor-item"
           :class="{ 'is-selected': multiSelect && isSelected(p.date, p.image) }"
           data-test="pd-corridor-item"
+          role="button"
+          tabindex="0"
+          :aria-label="multiSelect ? `选择 ${p.date} 的照片` : `${p.date} 的照片`"
           @click="multiSelect ? toggleSelect(p.date, p.image) : openViewer(p.date, p.index)"
+          @keydown.enter.prevent="multiSelect ? toggleSelect(p.date, p.image) : openViewer(p.date, p.index)"
+          @keydown.space.prevent="multiSelect ? toggleSelect(p.date, p.image) : openViewer(p.date, p.index)"
         >
           <PhotoTile class="pd-img" :src="p.thumb" alt="照片" />
           <span v-if="multiSelect" class="pd-sel-badge" data-test="pd-sel-badge">{{
@@ -210,7 +216,12 @@
             :key="`${p.date}-${p.index}`"
             class="pd-corridor-item"
             data-test="pd-fav-item"
+            role="button"
+            tabindex="0"
+            :aria-label="`${p.date} 的收藏照片`"
             @click="openViewer(p.date, p.index)"
+            @keydown.enter.prevent="openViewer(p.date, p.index)"
+            @keydown.space.prevent="openViewer(p.date, p.index)"
           >
             <PhotoTile class="pd-img" :src="p.thumb" alt="收藏照片" />
             <span class="pd-sel-badge">★</span>
@@ -248,7 +259,12 @@
                   :key="s.key"
                   class="pd-corridor-item"
                   :data-test="'pd-tag-slide-' + s.key"
+                  role="button"
+                  tabindex="0"
+                  :aria-label="`${g.tag} 标签下的照片`"
                   @click="openViewer(s.date, s.index)"
+                  @keydown.enter.prevent="openViewer(s.date, s.index)"
+                  @keydown.space.prevent="openViewer(s.date, s.index)"
                 >
                   <PhotoTile class="pd-img" :src="s.thumb || s.image" :alt="s.caption || g.tag" />
                 </div>
@@ -422,6 +438,7 @@
               v-for="(ph, i) in selectedPin.photos"
               :key="`${ph.entryId}-${i}`"
               class="pd-map-thumb"
+              :aria-label="`查看 ${ph.date} 的照片`"
               @click="openViewer(ph.date, ph.index)"
             >
               <PhotoTile class="pd-img" :src="ph.thumb" alt="照片" />
@@ -512,7 +529,12 @@
             :key="a.id"
             class="pd-album-card"
             data-test="pd-album-card"
+            role="button"
+            tabindex="0"
+            :aria-label="`打开相册 ${a.name}`"
             @click="openAlbum(a.id)"
+            @keydown.enter.prevent="openAlbum(a.id)"
+            @keydown.space.prevent="openAlbum(a.id)"
           >
             <div class="pd-album-cover">
               <PhotoTile v-if="a.cover" class="pd-img" :src="a.cover" alt="封面" rounded="md" />
@@ -533,9 +555,15 @@
     <Teleport to="body">
       <div
         v-if="viewer.open && viewerEntry"
+        ref="viewerEl"
         class="pd-viewer"
         :class="{ 'has-detail': viewerDetailOpen }"
+        role="dialog"
+        aria-modal="true"
+        :aria-label="`照片查看器 · ${viewer.date}`"
+        tabindex="-1"
         @click="closeViewer"
+        @keydown.esc.stop="onViewerEsc"
       >
         <div
           ref="stageEl"
@@ -592,7 +620,12 @@
             :key="t"
             class="pd-tag-chip pd-tag-chip-on"
             :data-test="'pd-viewer-tag-' + t"
+            role="button"
+            tabindex="0"
+            :aria-label="`移除标签 ${t}`"
             @click="removeTagFromViewer(t)"
+            @keydown.enter.prevent="removeTagFromViewer(t)"
+            @keydown.space.prevent="removeTagFromViewer(t)"
             title="点击移除"
           >
             #{{ t }} ✕
@@ -1351,6 +1384,41 @@ function zoomAt(ox: number, oy: number, next: number) {
   viewerZoom.scale = next
 }
 const stageEl = ref<HTMLElement | null>(null)
+/** 全屏查看器容器（role="dialog"）：打开时接收焦点，Esc 才能关闭 */
+const viewerEl = ref<HTMLElement | null>(null)
+let viewerOpener: HTMLElement | null = null
+/**
+ * 打开全屏查看器 ⇒ 焦点移入对话框；关闭 ⇒ 焦点还给触发元素。
+ * 修复键盘陷阱：此前查看器只有「点图 / 点背景」能关闭，键盘用户进入后无法退出
+ * （工具栏虽有上一张/下一张，但无关闭路径）。flush:'post' 保证 DOM 已更新，
+ * 此时 document.activeElement 仍是触发元素，正好记作还焦点目标。
+ */
+watch(
+  () => viewer.open,
+  (open) => {
+    if (open) {
+      viewerOpener = (document.activeElement as HTMLElement) || null
+      viewerEl.value?.focus()
+    } else if (viewerOpener) {
+      viewerOpener.focus()
+      viewerOpener = null
+    }
+  },
+  { flush: 'post' }
+)
+
+/**
+ * Esc 行为（对齐 T06-1 规格「Esc/切图/关闭 ⇒ 复位」）：
+ * 有缩放时 Esc 先复位缩放；未缩放时关闭全屏查看器。
+ * 此前规格注释写了「Esc 复位」，但组件并无任何 Esc 处理 ⇒ 规格与实现不一致。
+ */
+function onViewerEsc() {
+  if (viewerZoom.scale > 1.01) {
+    resetViewerZoom()
+    return
+  }
+  closeViewer()
+}
 function onViewerWheel(e: WheelEvent) {
   const stage = stageEl.value
   if (!stage) return

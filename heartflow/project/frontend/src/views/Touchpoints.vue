@@ -101,13 +101,15 @@
       <!-- 光痕颜色选择 -->
       <div class="color-picker-section">
         <span class="color-picker-label">光痕颜色</span>
-        <div class="tp-color-picker">
+        <div class="tp-color-picker" role="group" aria-label="光痕颜色">
           <button
             v-for="c in glowColors"
             :key="c.key"
             class="tp-color-swatch"
             :class="{ active: selectedGlowColor === c.key }"
             :style="{ '--swatch-color': c.value }"
+            :aria-label="colorCn(c.key)"
+            :aria-pressed="selectedGlowColor === c.key"
             @click="selectedGlowColor = c.key"
           >
             <span class="swatch-inner" />
@@ -566,6 +568,14 @@ const glowColors = [
   { key: 'red', value: '#ef4444' },
   { key: 'white', value: '#ffffff' },
 ]
+/** 色键 → 中文色名（供色板按钮的可访问名使用，避免英文 key 被直接朗读） */
+const GLOW_COLOR_CN: Record<string, string> = {
+  purple: '紫', cyan: '青', blue: '蓝', green: '绿',
+  amber: '琥珀', rose: '玫瑰', red: '红', white: '白',
+}
+function colorCn(key: string): string {
+  return GLOW_COLOR_CN[key] ?? key
+}
 
 const lockScreenGlowEnabled = ref(touchpoints.getLockScreenGlow())
 const selectedGlowColor = ref('purple')

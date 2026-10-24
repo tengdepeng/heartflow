@@ -51,7 +51,12 @@
           :key="r.id"
           class="brp-item"
           :class="{ active: r.id === currentReplayId }"
+          role="button"
+          tabindex="0"
+          :aria-label="`回放会话 ${r.name}`"
           @click="selectReplay(r.id)"
+          @keydown.enter.prevent="selectReplay(r.id)"
+          @keydown.space.prevent="selectReplay(r.id)"
         >
           <span class="brp-item-icon">🎞️</span>
           <div class="brp-item-body">
@@ -59,7 +64,7 @@
             <span class="brp-item-meta">{{ r.totalEvents }} 个事件 · {{ r.markers.length }} 个标记</span>
           </div>
           <span class="brp-item-state" :class="stateClass(r.state)">{{ stateLabel(r.state) }}</span>
-          <span class="brp-item-del" @click.stop="removeReplay(r.id)">✕</span>
+          <span class="brp-item-del" role="button" tabindex="0" :aria-label="`删除回放 ${r.name}`" @click.stop="removeReplay(r.id)" @keydown.enter.prevent.stop="removeReplay(r.id)" @keydown.space.prevent.stop="removeReplay(r.id)">✕</span>
         </div>
       </div>
     </div>
@@ -138,7 +143,12 @@
             :key="ev.id"
             class="brp-tl-item"
             :class="{ current: idx === currentReplay.currentEventIndex, decision: ev.isDecisionPoint }"
+            role="button"
+            tabindex="0"
+            :aria-label="`跳转到事件 ${idx + 1}：${ev.label}`"
             @click="api.jumpToEvent(idx)"
+            @keydown.enter.prevent="api.jumpToEvent(idx)"
+            @keydown.space.prevent="api.jumpToEvent(idx)"
           >
             <span class="brp-tl-dot">{{ eventIcon(ev.type) }}</span>
             <span class="brp-tl-label">{{ ev.label }}</span>
@@ -151,7 +161,17 @@
       <div v-if="decisionPoints.length" class="brp-block">
         <span class="brp-block-label">关键决策点 · {{ decisionPoints.length }}</span>
         <div class="brp-decision-list">
-          <div v-for="d in decisionPoints" :key="d.id" class="brp-decision" @click="jumpToDecision(d)">
+          <div
+            v-for="d in decisionPoints"
+            :key="d.id"
+            class="brp-decision"
+            role="button"
+            tabindex="0"
+            :aria-label="`跳转到决策点 ${d.label}`"
+            @click="jumpToDecision(d)"
+            @keydown.enter.prevent="jumpToDecision(d)"
+            @keydown.space.prevent="jumpToDecision(d)"
+          >
             <span class="brp-decision-dot">✦</span>
             <span class="brp-decision-text">{{ d.label }}</span>
           </div>
@@ -173,9 +193,9 @@
         <div v-if="markers.length" class="brp-marker-list">
           <div v-for="m in markers" :key="m.id" class="brp-marker" :style="{ borderColor: m.color + '55' }">
             <span class="brp-marker-dot" :style="{ background: m.color }"></span>
-            <span class="brp-marker-label" @click="api.jumpToMarker(m.id)">{{ m.label }}</span>
+            <span class="brp-marker-label" role="button" tabindex="0" :aria-label="`跳转到标记 ${m.label}`" @click="api.jumpToMarker(m.id)" @keydown.enter.prevent="api.jumpToMarker(m.id)" @keydown.space.prevent="api.jumpToMarker(m.id)">{{ m.label }}</span>
             <span class="brp-marker-event">事件 {{ m.eventIndex + 1 }}</span>
-            <span class="brp-marker-del" @click="api.removeMarker(m.id)">✕</span>
+            <span class="brp-marker-del" role="button" tabindex="0" :aria-label="`删除标记 ${m.label}`" @click="api.removeMarker(m.id)" @keydown.enter.prevent.stop="api.removeMarker(m.id)" @keydown.space.prevent.stop="api.removeMarker(m.id)">✕</span>
           </div>
         </div>
       </div>
