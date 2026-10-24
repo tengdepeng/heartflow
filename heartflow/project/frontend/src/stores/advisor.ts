@@ -210,7 +210,9 @@ export const useAdvisorStore = defineStore('advisor', () => {
 
   /** 从 storage 加载幕僚数据，初始化好感度映射 */
   function initAffinity() {
-    const advisors = storage.getAdvisors()
+    // ⚠️ 防御「半初始化 storage」：hydrate 在版本匹配时只补 config 不补顶层字段，
+    //    外部构造/写坏的 storage 可能缺 advisors ⇒ for...of 抛 not iterable ⇒ 全站白屏。
+    const advisors = storage.getAdvisors() ?? []
     for (const a of advisors) {
       affinityMap.value.set(a.id, a.affinity ?? 0)
       interactionCountMap.value.set(a.id, a.totalInteractions ?? 0)
