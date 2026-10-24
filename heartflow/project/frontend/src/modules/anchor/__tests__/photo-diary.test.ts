@@ -547,6 +547,33 @@ describe('photo-diary 回收站（软删除）', () => {
     d.trashImage('2026-09-26', 0)
     expect(d.getAlbum(a.id)!.coverDate).toBeNull()
   })
+
+  it('删除自定义封面之前的图片时封面 index 同步前移（不指向后一张）', async () => {
+    setup()
+    const { usePhotoDiary } = await loadModule()
+    const d = usePhotoDiary()
+    d.load()
+    // 当天 5 张，用可区分的图串以便断言封面到底指向哪张
+    const imgs = Array.from({ length: 5 }, (_, i) => `data:image/jpeg;base64,A${i}`)
+    const thumbs = imgs.map(s => s + '_t')
+    d.addImages('2026-09-26', imgs, undefined, thumbs)
+    const a = d.addAlbum('封面位移')!
+    d.setEntryAlbum('2026-09-26', a.id)
+    // 封面指向第 4 张（index 4）
+    expect(d.setAlbumCover(a.id, '2026-09-26', 4)).toBe(true)
+    // 删除 index 1（封面之前）⇒ 封面应下移到 3，仍指向原第 4 张
+    d.trashImage('2026-09-26', 1)
+    expect(d.getAlbum(a.id)!.coverIndex).toBe(3)
+    expect(d.entries.value.find(e => e.date === '2026-09-26')!.images[3]).toBe('data:image/jpeg;base64,A4')
+    // 再删 index 0（仍是封面之前）⇒ 封面应下移到 2
+    d.trashImage('2026-09-26', 0)
+    expect(d.getAlbum(a.id)!.coverIndex).toBe(2)
+    expect(d.entries.value.find(e => e.date === '2026-09-26')!.images[2]).toBe('data:image/jpeg;base64,A4')
+    // 删除封面本身（现 index 2）⇒ 回退自动首图（置空）
+    d.trashImage('2026-09-26', 2)
+    expect(d.getAlbum(a.id)!.coverDate).toBeNull()
+    expect(d.getAlbum(a.id)!.coverIndex).toBeNull()
+  })
 })
 
 // ============================================================
@@ -1461,6 +1488,25 @@ describe('photo-diary T06-3 photoStorageDetail', () => {
     const detail = d.photoStorageDetail()
     expect(detail.backend).toBe('file')
     expect(detail.totalChars).toBe(0)
+    expect(detail.diaryChars).toBe(JSON.stringify(d.entries.value).length)
+    expect(detail.trashChars).toBe(JSON.stringify(d.trash.value).length)
+  })
+
+  it('LS 后端但整库被加密信封包裹（无 kvStore）⇒ totalChars=0，UI 显「—」', async () => {
+    setup({ 'hf:anchor:photo_diary': diarySeed, 'hf:anchor:photo_trash': trashSeed })
+    const { usePhotoDiary } = await loadModule()
+    const d = usePhotoDiary()
+    d.load()
+    // 模拟加密态：heartflow:storage 是加密信封（__hf_enc 标记），不再是明文 kvStore
+    ;(globalThis as any).localStorage.setItem(
+      'heartflow:storage',
+      JSON.stringify({ version: 10, __hf_enc: 1, primary: 'x', device: 'y' }),
+    )
+    const detail = d.photoStorageDetail()
+    expect(detail.backend).toBe('localStorage')
+    // 密文体积不可解读为用户数据体积 ⇒ 归零（UI 走 detail.totalChars ? … : '—' 显「—」）
+    expect(detail.totalChars).toBe(0)
+    // diaryChars/trashChars 回退内存串行化（仍可用）
     expect(detail.diaryChars).toBe(JSON.stringify(d.entries.value).length)
     expect(detail.trashChars).toBe(JSON.stringify(d.trash.value).length)
   })

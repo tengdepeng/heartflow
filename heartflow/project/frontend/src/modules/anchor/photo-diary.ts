@@ -979,14 +979,31 @@ export function usePhotoDiary() {
     return copy
   }
 
-  /** 若某相册自定义封面指向被删图，清除该封面（回退自动首图） */
+  /**
+   * 若某相册自定义封面指向被删图，清除该封面（回退自动首图）；
+   * 否则若被删的是封面之前的图，封面下标须同步前移，否则会静默指向后一张。
+   *
+   * ⚠️ 旧实现只在「被删的恰好是封面那张」时置空，漏了「删封面之前的图」⇒
+   *    删除前面的图后，封面指针不位移，UI 取 images[coverIndex] 拿到的是后一张。
+   *    修复：对每个 removedIndex < coverIndex 计一次位移量并下修。
+   *    （trashImage 单删 / purgeDuplicates 降序逐张删 都经此函数；整条回收走
+   *     removedIndices = 当天全部下标，封面必在集合内 ⇒ 走置空分支，无需前移。）
+   */
   function clearDanglingCovers(date: string, removedIndices: Set<number>): void {
     let changed = false
     for (const a of albums.value) {
-      if (a.coverDate === date && typeof a.coverIndex === 'number' && removedIndices.has(a.coverIndex)) {
+      if (a.coverDate !== date || typeof a.coverIndex !== 'number') continue
+      const ci = a.coverIndex
+      if (removedIndices.has(ci)) {
         a.coverDate = null
         a.coverIndex = null
         changed = true
+      } else {
+        const shift = [...removedIndices].filter(i => i < ci).length
+        if (shift > 0) {
+          a.coverIndex = ci - shift
+          changed = true
+        }
       }
     }
     if (changed) {
@@ -1131,17 +1148,21 @@ export function usePhotoDiary() {
         // 理论不可达（lsBackendActive 已探活）；防御性回退，不计整串
         return { ...inMem, totalChars: 0, backend: 'localStorage' }
       }
-      const parsed = JSON.parse(raw) as { kvStore?: Record<string, unknown> }
+      const parsed = JSON.parse(raw) as { kvStore?: Record<string, unknown>; __hf_enc?: unknown }
       const store = parsed?.kvStore
       let diaryChars = inMem.diaryChars
       let trashChars = inMem.trashChars
-      if (store && typeof store === 'object') {
+      // ⚠️ 加密态：整库被信封包裹（__hf_enc 标记，无 kvStore），raw.length 是密文体积，
+      //    与照片自身写入拦截口径（明文 kvStore 内 diary 体积）不一致 ⇒ 不计入，UI 显「—」。
+      if (store && typeof store === 'object' && !parsed.__hf_enc) {
         const diary = store[PHOTO_DIARY_KEY]
         if (diary !== undefined) diaryChars = JSON.stringify(diary).length
         const trash = store[PHOTO_TRASH_KEY]
         if (trash !== undefined) trashChars = JSON.stringify(trash).length
+        return { diaryChars, trashChars, totalChars: raw.length, backend: 'localStorage' }
       }
-      return { diaryChars, trashChars, totalChars: raw.length, backend: 'localStorage' }
+      // 非明文 kvStore（加密信封 / 未知结构 / 损坏）：整串体积不可解读为用户数据体积 ⇒ 归零
+      return { ...inMem, totalChars: 0, backend: 'localStorage' }
     } catch {
       // 整串 JSON 损坏等 ⇒ 字段级回退内存序列化长度，totalChars 归零（UI 显示「—」）
       return { ...inMem, totalChars: 0, backend: 'localStorage' }
