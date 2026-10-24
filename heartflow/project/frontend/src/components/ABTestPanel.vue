@@ -78,7 +78,7 @@
           </div>
         </div>
       </div>
-      <p v-else class="abp-empty">暂无实验。从模板创建一个吧。</p>
+      <EmptyState v-else icon="🧪" title="暂无实验" hint="从模板创建一个吧。" />
     </template>
 
     <!-- 分析 -->
@@ -114,7 +114,7 @@
         </div>
         <div v-if="selectedExp.resultSummary" class="abp-result-box">{{ selectedExp.resultSummary }}</div>
       </template>
-      <p v-else class="abp-empty">请先创建实验。</p>
+      <EmptyState v-else icon="🧪" title="请先创建实验" hint="在「实验」标签创建一个对照实验，再来这里做显著性分析。" />
     </template>
 
     <!-- 报告 -->
@@ -136,13 +136,14 @@
           <p class="abp-report-rec">{{ r.recommendation }}</p>
         </div>
       </div>
-      <p v-else class="abp-empty">暂无实验报告。</p>
+      <EmptyState v-else icon="📊" title="暂无实验报告" hint="完成实验并归档后，报告会自动生成在这里。" />
     </template>
   </section>
 </template>
 
 <script setup lang="ts">
 import { ref, computed } from 'vue'
+import EmptyState from './EmptyState.vue'
 import {
   useABTestEngine,
   EXPERIMENT_TEMPLATES,
@@ -632,11 +633,5 @@ function formatTime(ts: string): string {
   color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   line-height: 1.5;
   margin-top: var(--hf-s-xs);
-}
-.abp-empty {
-  font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
-  padding: var(--hf-s-lg) 0;
-  text-align: center;
 }
 </style>

@@ -92,7 +92,7 @@
           <p class="ajp-item-content">{{ j.content }}</p>
         </div>
       </div>
-      <div v-else class="ajp-empty">暂无手札，为锚点写下第一篇手札吧。</div>
+      <EmptyState v-else icon="📓" title="暂无手札" hint="为锚点写下第一篇手札吧。" />
     </div>
 
     <!-- 光丝连接 -->
@@ -109,7 +109,7 @@
           </div>
         </div>
       </div>
-      <div v-else class="ajp-empty">暂无光丝连接，锚点间共享标签或同日安放会产生连接。</div>
+      <EmptyState v-else icon="📓" title="暂无光丝连接" hint="锚点间共享标签或同日安放，就会产生连接。" />
     </div>
 
     <!-- 年尺度摘要 -->
@@ -129,13 +129,14 @@
           <span v-for="c in yearSummary.topCategories.slice(0, 5)" :key="c.category" class="ajp-tag">{{ c.category }} ×{{ c.count }}</span>
         </div>
       </div>
-      <div v-else class="ajp-empty">今年暂无锚点数据。</div>
+      <EmptyState v-else icon="📓" title="今年暂无锚点数据" hint="添加锚点后，这里会汇总年度尺度。" />
     </div>
   </section>
 </template>
 
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
+import EmptyState from './EmptyState.vue'
 import {
   useAnchorJournal,
   JOURNAL_TYPE_LABELS,
@@ -500,10 +501,6 @@ function applySuggestion(payload: { prefill: string; type: JournalType }) {
   color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
   white-space: pre-wrap;
   word-break: break-word;
-}
-.ajp-empty {
-  font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 .ajp-thread-list {
   display: flex;

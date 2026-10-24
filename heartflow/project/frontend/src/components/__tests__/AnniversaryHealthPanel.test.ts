@@ -125,8 +125,12 @@ describe('AnniversaryHealthPanel · 纪念日与羁绊健康接线', () => {
     expect(wrapper.text()).toContain('添加纪念日')
     expect(wrapper.text()).toContain('纪念日列表')
     expect(wrapper.text()).toContain('关系健康')
-    expect(wrapper.text()).toContain('暂无纪念日，在下方添加第一个纪念日。')
-    expect(wrapper.text()).toContain('还没有人物数据，添加羁绊后查看关系健康。')
+    // 空态统一复用共享 EmptyState（hf-empty 根节点），主文案与引导语分层呈现
+    expect(wrapper.findAll('.hf-empty').length).toBe(2)
+    expect(wrapper.text()).toContain('暂无纪念日')
+    expect(wrapper.text()).toContain('在下方添加第一个纪念日。')
+    expect(wrapper.text()).toContain('还没有人物数据')
+    expect(wrapper.text()).toContain('添加羁绊后，在这里查看关系健康。')
     expect(loadAnniversaries).toHaveBeenCalled()
   })
 

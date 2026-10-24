@@ -35,9 +35,11 @@ describe('CreditCardPanel 信用卡/负债面板', () => {
     expect(wrapper.text()).toContain('信用卡')
   })
 
-  it('空记录时显示空提示', async () => {
+  it('空记录时显示空提示（复用共享 EmptyState）', async () => {
     const wrapper = await mountPanel()
-    expect(wrapper.find('.ccd-empty').exists()).toBe(true)
+    expect(wrapper.find('.hf-empty').exists()).toBe(true)
+    expect(wrapper.text()).toContain('暂无信用卡账户')
+    expect(wrapper.text()).toContain('在下方表单新建你的第一个账户。')
   })
 
   it('负债口径汇总展示总额度/可用/最低还款', async () => {

@@ -46,12 +46,13 @@
         </li>
       </ul>
     </div>
-    <p v-else-if="!running" class="aap-empty">暂无已归档内容。触发归档后，长期未动的冥想、释怀与笔记会来到这里。</p>
+    <EmptyState v-else-if="!running" icon="🗄" title="暂无已归档内容" hint="触发归档后，长期未动的冥想、释怀与笔记会来到这里。" />
   </section>
 </template>
 
 <script setup lang="ts">
 import { ref, computed, onMounted } from 'vue'
+import EmptyState from './EmptyState.vue'
 import { getNoteStore } from '../modules/note'
 import { useLightPavilion } from '../modules/light'
 import { isTargetActive } from '../engine/constitution-effect'
@@ -175,5 +176,4 @@ onMounted(() => { refreshTick.value++ })
 .aap-item-meta { font-size: var(--hf-f-xs); color: var(--text-secondary); }
 .aap-restore-btn { flex-shrink: 0; padding: var(--hf-s-xs) var(--hf-s-md); border-radius: var(--hf-r-xs); cursor: pointer; background: rgba(90, 184, 160, 0.12); border: 1px solid rgba(90, 184, 160, 0.35); color: var(--accent-cyan, #5ab8a0); font-size: var(--hf-f-xs); }
 .aap-restore-btn:hover { background: rgba(90, 184, 160, 0.24); }
-.aap-empty { margin: 0; font-size: var(--hf-f-xs); color: var(--text-secondary); opacity: 0.8; }
 </style>

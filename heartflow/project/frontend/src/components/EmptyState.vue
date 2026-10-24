@@ -134,6 +134,11 @@ function onCta() {
   cursor: not-allowed;
   transform: none;
 }
+@media (prefers-reduced-motion: reduce) {
+  .hf-empty__glow {
+    animation: none;
+  }
+}
 @keyframes hf-empty-breathe {
   0%, 100% { opacity: 0.35; transform: scale(1); }
   50% { opacity: 0.65; transform: scale(1.08); }

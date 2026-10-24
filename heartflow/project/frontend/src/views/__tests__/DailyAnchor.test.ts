@@ -658,9 +658,12 @@ describe('集成：手札档案', () => {
     expect(el.text()).toContain('📖 手札档案')
     expect(el.text()).toContain('日记 · 复盘 · 洞见 · 感恩')
     expect(el.find('.ajp-stat-value').text()).toBe('0')
-    expect(el.text()).toContain('暂无手札，为锚点写下第一篇手札吧。')
-    expect(el.text()).toContain('暂无光丝连接，锚点间共享标签或同日安放会产生连接。')
-    expect(el.text()).toContain('今年暂无锚点数据。')
+    // 空态统一复用共享 EmptyState：主文案与引导语分层呈现
+    expect(el.text()).toContain('暂无手札')
+    expect(el.text()).toContain('为锚点写下第一篇手札吧。')
+    expect(el.text()).toContain('暂无光丝连接')
+    expect(el.text()).toContain('锚点间共享标签或同日安放，就会产生连接。')
+    expect(el.text()).toContain('今年暂无锚点数据')
   })
 
   it('新建手札：选择锚点+输入内容保存后入列表并落持久化', async () => {
@@ -705,7 +708,8 @@ describe('集成：手札档案', () => {
     expect(el.text()).toContain('独处时刻')
     await el.find('.ajp-btn--danger').trigger('click')
     await wrapper.vm.$nextTick()
-    expect(el.text()).toContain('暂无手札，为锚点写下第一篇手札吧。')
+    expect(el.text()).toContain('暂无手札')
+    expect(el.text()).toContain('为锚点写下第一篇手札吧。')
     expect((mockKVStore[KEY] as any[]).length).toBe(0)
   })
 

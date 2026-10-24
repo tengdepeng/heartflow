@@ -460,8 +460,11 @@ describe('RelationHall 视图', () => {
       const wrapper = await getWrapper()
       expect(wrapper.text()).toContain('纪念日与羁绊健康')
       expect(wrapper.text()).toContain('总纪念日')
-      expect(wrapper.text()).toContain('暂无纪念日，在下方添加第一个纪念日。')
-      expect(wrapper.text()).toContain('还没有人物数据，添加羁绊后查看关系健康。')
+      // 空态统一复用共享 EmptyState：主文案与引导语分层呈现
+      expect(wrapper.text()).toContain('暂无纪念日')
+      expect(wrapper.text()).toContain('在下方添加第一个纪念日。')
+      expect(wrapper.text()).toContain('还没有人物数据')
+      expect(wrapper.text()).toContain('添加羁绊后，在这里查看关系健康。')
     })
 
     it('有纪念日时展示统计与列表（标题/人物/日期）', async () => {
@@ -523,7 +526,8 @@ describe('RelationHall 视图', () => {
       const wrapper = await getWrapper()
       await wrapper.find('.ahp-ann-del').trigger('click')
       await wrapper.vm.$nextTick()
-      expect(wrapper.text()).toContain('暂无纪念日，在下方添加第一个纪念日。')
+      expect(wrapper.text()).toContain('暂无纪念日')
+      expect(wrapper.text()).toContain('在下方添加第一个纪念日。')
       expect(mockStore['hf:relation_anniversaries']).toHaveLength(0)
     })
   })

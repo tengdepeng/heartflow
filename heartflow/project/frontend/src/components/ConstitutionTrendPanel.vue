@@ -20,7 +20,7 @@
           稳定度 {{ Math.round(stability.stability * 100) }}% · 主导体质 {{ metaOf(stability.dominantType) }} · 近 10 次出现 {{ stability.uniqueTypes }} 种
         </span>
       </template>
-      <p v-else class="ctp-empty">暂无体质记录，完成体质分析后自动生成趋势。</p>
+      <EmptyState v-else icon="🌿" title="暂无体质记录" hint="完成体质分析后，自动生成趋势。" />
     </div>
 
     <!-- 最近趋势 -->
@@ -42,7 +42,7 @@
           </div>
         </div>
       </template>
-      <p v-else class="ctp-empty">至少需要 2 次体质记录才能生成趋势。</p>
+      <EmptyState v-else icon="🌿" title="至少需要 2 次体质记录" hint="才能生成趋势曲线。" />
     </div>
 
     <!-- 养生评分 -->
@@ -64,7 +64,7 @@
           </div>
         </div>
       </template>
-      <p v-else class="ctp-empty">暂无养生评分。</p>
+      <EmptyState v-else icon="🌿" title="暂无养生评分" hint="完成体质分析后自动计算养生评分。" />
     </div>
 
     <!-- 体质转变记录 -->
@@ -82,13 +82,14 @@
           <span class="ctp-change-date">{{ fmtDate(c.detectedAt) }}</span>
         </div>
       </div>
-      <p v-else class="ctp-empty">暂无体质转变记录。</p>
+      <EmptyState v-else icon="🌿" title="暂无体质转变记录" hint="体质发生转变时，会记录在这里。" />
     </div>
   </section>
 </template>
 
 <script setup lang="ts">
 import { computed } from 'vue'
+import EmptyState from './EmptyState.vue'
 import { getConstitutionTrendStore } from '../modules/body-wisdom/constitution-trend'
 import { CONSTITUTION_META } from '../modules/body-wisdom/types'
 import type { ConstitutionType } from '../modules/body-wisdom/types'
@@ -300,10 +301,5 @@ function fmtDate(iso: string): string {
 }
 .ctp-change-date {
   color: var(--text-dim, rgba(var(--text-primary-rgb), 0.48));
-}
-.ctp-empty {
-  font-size: var(--hf-f-xs);
-  color: var(--text-dim, rgba(var(--text-primary-rgb), 0.48));
-  margin: 0;
 }
 </style>

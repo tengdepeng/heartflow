@@ -92,7 +92,7 @@
           <button type="button" class="ahp-ann-del" aria-label="删除纪念日" @click="onRemove(a.id)">✕</button>
         </div>
       </template>
-      <p v-else class="ahp-empty">暂无纪念日，在下方添加第一个纪念日。</p>
+      <EmptyState v-else icon="📅" title="暂无纪念日" hint="在下方添加第一个纪念日。" />
     </div>
 
     <!-- 关系健康 -->
@@ -118,13 +118,14 @@
           </ul>
         </div>
       </template>
-      <p v-else class="ahp-empty">还没有人物数据，添加羁绊后查看关系健康。</p>
+      <EmptyState v-else icon="💞" title="还没有人物数据" hint="添加羁绊后，在这里查看关系健康。" />
     </div>
   </section>
 </template>
 
 <script setup lang="ts">
 import { reactive, computed, onMounted } from 'vue'
+import EmptyState from './EmptyState.vue'
 import type { Person } from '../modules/relation/types'
 import {
   useInteractionJournal,
@@ -442,13 +443,6 @@ onMounted(() => {
 
   min-height: 24px;
   min-width: 24px;
-}
-
-.ahp-empty {
-  margin: 0;
-  font-size: var(--hf-f-xs);
-  line-height: 1.6;
-  color: #a89e90;
 }
 
 .ahp-health {

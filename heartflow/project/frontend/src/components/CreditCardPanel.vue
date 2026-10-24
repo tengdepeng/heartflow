@@ -76,7 +76,7 @@
           <button class="ccd-btn ccd-btn--primary" @click="savePlan(c.id)">保存</button>
         </div>
       </div>
-      <p v-if="!visible.length" class="ccd-empty">暂无{{ kind === 'credit' ? '信用卡' : '负债' }}账户，可在下方新建。</p>
+      <EmptyState v-if="!visible.length" icon="💳" :title="`暂无${kind === 'credit' ? '信用卡' : '负债'}账户`" hint="在下方表单新建你的第一个账户。" />
     </div>
 
     <!-- 新增信用卡/负债 -->
@@ -104,6 +104,7 @@
 
 <script setup lang="ts">
 import { computed, reactive, ref } from 'vue'
+import EmptyState from './EmptyState.vue'
 import {
   availableCredit,
   cardBalance,
@@ -289,7 +290,6 @@ function savePlan(id: string): void {
   background: #1a1e18; border: 1px solid #3a443a; border-radius: var(--hf-r-md); padding: var(--hf-s-sm); margin-top: var(--hf-s-xs);
 }
 .ccd-plan-label { font-size: var(--hf-f-xs); color: #8a9a7a; }
-.ccd-empty { font-size: var(--hf-f-xs); color: #8a9a7a; }
 
 .ccd-form { border-top: 1px solid #2c312b; padding-top: var(--hf-s-sm); }
 .ccd-form-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--hf-s-xs); margin-bottom: var(--hf-s-xs); }
