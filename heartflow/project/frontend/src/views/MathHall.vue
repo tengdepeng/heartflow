@@ -27,6 +27,7 @@ import { analyzeQuery, type ModelResult } from '../modules/math-hall/math-analyz
 import { storage } from '../engine/storage'
 import { INTERACTION_STORAGE_KEYS } from '../modules/relation/interaction-journal'
 import type { InteractionEntry } from '../modules/relation/interaction-journal'
+import RoomLayout from '../components/RoomLayout.vue'
 
 const router = useRouter()
 
@@ -156,251 +157,258 @@ const resultGroups = computed<{ name: string; items: ModelResult[] }[]>(() => {
 
 <template>
   <div class="math-hall">
-    <!-- INCR-571：自然语言综合分析入口 -->
-    <section class="mh-analyze">
-      <div class="mh-title-row">
-        <span class="mh-title">综合分析</span>
-        <span class="mh-subtitle">一句话触发某类所有数学模型</span>
-      </div>
-      <p class="mh-intro">
-        输入一句话（如「我追这个女生的概率多大」），系统会调用对应领域（感情 / 关系 / 情绪）下
-        <b>你已启用</b>的全部数学模型做呈现式分析。结果为基于你历史数据的呈现，仅供参考，
-        不构成任何评判或建议。
-      </p>
-      <div class="mh-query-row">
-        <input
-          v-model="queryText"
-          class="mh-query-input"
-          type="text"
-          placeholder="我追这个女生的概率多大…"
-          @keyup.enter="runAnalysis"
-        />
-        <button class="mh-analyze-btn" :disabled="analyzing" @click="runAnalysis">分析</button>
-      </div>
+    <!-- 统一房间壳层：RoomLayout 提供标准化头部（标题/眉标/副标题/装饰菱形），
+         取代原 bespoke .mh-header；宪法依据统计入 #meta 子头位。
+         .mh-analyze / .mh-inv-head 为小节头（非房间头），保持原样 -->
+    <RoomLayout
+      title="数学殿堂"
+      kicker="知识 · 模型"
+      subtitle="数学殿堂 · 112 模型全集索引"
+      :ornament="true"
+    >
+      <template #meta>
+        <p class="mh-intro mh-intro--clause">
+          带宪法依据 {{ clauseCount }} 条 · 已落地 {{ statusCounts.implemented }} 条 · 可呈现待数据底座 {{ statusCounts.reference }} 条
+        </p>
+      </template>
 
-      <div v-if="report" class="mh-report">
-        <div class="mh-report-head">
-          <span class="mh-report-query">「{{ report.query }}」</span>
-          <span v-if="report.targetMissingData" class="mh-report-flag mh-report-flag--warn">缺真实数据 · 默认参数</span>
-          <span v-else-if="report.targetName" class="mh-report-flag">锚定 {{ report.targetName }}</span>
+      <!-- INCR-571：自然语言综合分析入口 -->
+      <section class="mh-analyze">
+        <div class="mh-title-row">
+          <span class="mh-title">综合分析</span>
+          <span class="mh-subtitle">一句话触发某类所有数学模型</span>
+        </div>
+        <p class="mh-intro">
+          输入一句话（如「我追这个女生的概率多大」），系统会调用对应领域（感情 / 关系 / 情绪）下
+          <b>你已启用</b>的全部数学模型做呈现式分析。结果为基于你历史数据的呈现，仅供参考，
+          不构成任何评判或建议。
+        </p>
+        <div class="mh-query-row">
+          <input
+            v-model="queryText"
+            class="mh-query-input"
+            type="text"
+            placeholder="我追这个女生的概率多大…"
+            @keyup.enter="runAnalysis"
+          />
+          <button class="mh-analyze-btn" :disabled="analyzing" @click="runAnalysis">分析</button>
         </div>
 
-        <div v-if="report.composite !== null" class="mh-composite">
-          <span class="mh-composite-num">{{ report.composite }}</span>
-          <span class="mh-composite-label">/ 100 综合呈现指数</span>
-        </div>
-        <p v-if="report.compositeNote" class="mh-composite-note">{{ report.compositeNote }}</p>
+        <div v-if="report" class="mh-report">
+          <div class="mh-report-head">
+            <span class="mh-report-query">「{{ report.query }}」</span>
+            <span v-if="report.targetMissingData" class="mh-report-flag mh-report-flag--warn">缺真实数据 · 默认参数</span>
+            <span v-else-if="report.targetName" class="mh-report-flag">锚定 {{ report.targetName }}</span>
+          </div>
 
-        <!-- 可见性按钮：看哪些 / 不看哪些（决策③） -->
-        <div class="mh-filters">
-          <button
-            v-for="g in ANYLYZABLE_GROUP_NAMES"
-            :key="g"
-            class="mh-chip"
-            :class="{ active: visibleGroups.has(g) }"
-            @click="toggleGroup(g)"
+          <div v-if="report.composite !== null" class="mh-composite">
+            <span class="mh-composite-num">{{ report.composite }}</span>
+            <span class="mh-composite-label">/ 100 综合呈现指数</span>
+          </div>
+          <p v-if="report.compositeNote" class="mh-composite-note">{{ report.compositeNote }}</p>
+
+          <!-- 可见性按钮：看哪些 / 不看哪些（决策③） -->
+          <div class="mh-filters">
+            <button
+              v-for="g in ANYLYZABLE_GROUP_NAMES"
+              :key="g"
+              class="mh-chip"
+              :class="{ active: visibleGroups.has(g) }"
+              @click="toggleGroup(g)"
+            >
+              {{ g }} {{ visibleGroups.has(g) ? '显示' : '隐藏' }}
+            </button>
+          </div>
+
+          <section
+            v-for="grp in resultGroups"
+            :key="grp.name"
+            v-show="visibleGroups.has(grp.name)"
+            class="mh-group mh-result-group"
           >
-            {{ g }} {{ visibleGroups.has(g) ? '显示' : '隐藏' }}
+            <div class="mh-group-head">
+              <span class="mh-group-name">{{ grp.name }}</span>
+              <span class="mh-group-count">{{ grp.items.length }}</span>
+            </div>
+            <div
+              v-for="res in grp.items"
+              :key="res.id"
+              class="mh-card mh-result-card"
+              :class="{ 'mh-result--none': res.dataBasis === 'none' }"
+            >
+              <div class="mh-card-top">
+                <span class="mh-id">{{ res.id }}</span>
+                <span class="mh-name">{{ res.name }}</span>
+                <span
+                  class="mh-badge"
+                  :class="res.dataBasis === 'real' ? 'mh-badge--ok' : res.dataBasis === 'default' ? 'mh-badge--app' : 'mh-badge--ref'"
+                >{{ res.dataBasis === 'real' ? '真实数据' : res.dataBasis === 'default' ? '默认参数' : '无数据' }}</span>
+              </div>
+              <div v-if="res.value !== null" class="mh-formula">{{ res.value }}{{ res.unit }}</div>
+              <p class="mh-note">{{ res.detail }}</p>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- 规格 112 模型全集目录（INCR-566/569） -->
+      <div class="mh-catalog">
+        <p class="mh-intro">
+          规格中全部 112 个数学模型的目录，已落地的以呈现式收进对应房间（可跳转）。
+          原按规格模块级禁令标记的 39 项，已依弹性宪法<b>第4条「只呈现不评判」</b>重新界定为
+          <b>呈现式口径并全部解锁</b>——只要只呈现、不评判、不建议、不替你优化，即合宪。
+          内核级<b>第1条本地私有</b>、<b>第2条超级自定义</b>不可撼动，112 项无一违反。
+        </p>
+
+        <!-- 筛选 chips -->
+        <div class="mh-filters">
+          <button class="mh-chip" :class="{ active: activeFilter === 'all' }" @click="setFilter('all')">
+            全部 {{ total }}
+          </button>
+          <button class="mh-chip ok" :class="{ active: activeFilter === 'implemented' }" @click="setFilter('implemented')">
+            已落地 {{ statusCounts.implemented }}
+          </button>
+          <button
+            v-if="statusCounts.redline > 0"
+            class="mh-chip danger"
+            :class="{ active: activeFilter === 'redline' }"
+            @click="setFilter('redline')"
+          >
+            红线 {{ statusCounts.redline }}
+          </button>
+          <button
+            v-for="pool in MATH_POOLS"
+            :key="pool"
+            class="mh-chip"
+            :class="{ active: activeFilter === pool }"
+            @click="setFilter(pool)"
+          >
+            {{ pool }} {{ poolCounts[pool] ?? 0 }}
           </button>
         </div>
 
-        <section
-          v-for="grp in resultGroups"
-          :key="grp.name"
-          v-show="visibleGroups.has(grp.name)"
-          class="mh-group mh-result-group"
-        >
+        <!-- 分组渲染 -->
+        <section v-for="group in grouped" :key="group.pool" class="mh-group">
           <div class="mh-group-head">
-            <span class="mh-group-name">{{ grp.name }}</span>
-            <span class="mh-group-count">{{ grp.items.length }}</span>
+            <span class="mh-group-name">{{ group.pool }}</span>
+            <span class="mh-group-count">{{ group.models.length }}</span>
           </div>
+
           <div
-            v-for="res in grp.items"
-            :key="res.id"
-            class="mh-card mh-result-card"
-            :class="{ 'mh-result--none': res.dataBasis === 'none' }"
+            v-for="m in group.models"
+            :key="m.id"
+            class="mh-card"
+            :class="{ 'mh-card--implemented': m.status === 'implemented' }"
           >
             <div class="mh-card-top">
-              <span class="mh-id">{{ res.id }}</span>
-              <span class="mh-name">{{ res.name }}</span>
-              <span
-                class="mh-badge"
-                :class="res.dataBasis === 'real' ? 'mh-badge--ok' : res.dataBasis === 'default' ? 'mh-badge--app' : 'mh-badge--ref'"
-              >{{ res.dataBasis === 'real' ? '真实数据' : res.dataBasis === 'default' ? '默认参数' : '无数据' }}</span>
+              <span class="mh-id">#{{ m.id }}</span>
+              <span class="mh-name">{{ m.name }}</span>
+              <button
+                v-if="m.status === 'implemented'"
+                class="mh-badge mh-badge--ok"
+                @click="openRoom(m.room)"
+              >
+                {{ STATUS_LABEL.implemented }} · 进房间 ↗
+              </button>
+              <span v-else-if="m.status === 'redline'" class="mh-badge mh-badge--danger">
+                {{ STATUS_LABEL.redline }}
+              </span>
+              <span v-else class="mh-badge mh-badge--ref">{{ STATUS_LABEL.reference }}</span>
             </div>
-            <div v-if="res.value !== null" class="mh-formula">{{ res.value }}{{ res.unit }}</div>
-            <p class="mh-note">{{ res.detail }}</p>
+
+            <div class="mh-formula">{{ m.formula }}</div>
+
+            <p v-if="m.note" class="mh-note">{{ m.note }}</p>
+            <div v-if="m.clause" class="mh-clause">
+              <span class="mh-clause-tag">宪法依据</span>
+              <span>{{ m.clause }}</span>
+            </div>
+            <p v-if="m.presentation" class="mh-present">呈现式：{{ m.presentation }}</p>
           </div>
         </section>
       </div>
-    </section>
 
-    <!-- 规格 112 模型全集目录（INCR-566/569） -->
-    <div class="mh-catalog">
-    <header class="mh-header">
-      <div class="mh-title-row">
-        <span class="mh-title">数学殿堂</span>
-        <span class="mh-subtitle">{{ total }} 模型全集 · 本地纯参考</span>
-      </div>
-      <p class="mh-intro">
-        规格中全部 112 个数学模型的目录，已落地的以呈现式收进对应房间（可跳转）。
-        原按规格模块级禁令标记的 39 项，已依弹性宪法<b>第4条「只呈现不评判」</b>重新界定为
-        <b>呈现式口径并全部解锁</b>——只要只呈现、不评判、不建议、不替你优化，即合宪。
-        内核级<b>第1条本地私有</b>、<b>第2条超级自定义</b>不可撼动，112 项无一违反。
-      </p>
-      <p class="mh-intro mh-intro--clause">
-        带宪法依据 {{ clauseCount }} 条 · 已落地 {{ statusCounts.implemented }} 条 · 可呈现待数据底座 {{ statusCounts.reference }} 条
-      </p>
-    </header>
-
-    <!-- 筛选 chips -->
-    <div class="mh-filters">
-      <button class="mh-chip" :class="{ active: activeFilter === 'all' }" @click="setFilter('all')">
-        全部 {{ total }}
-      </button>
-      <button class="mh-chip ok" :class="{ active: activeFilter === 'implemented' }" @click="setFilter('implemented')">
-        已落地 {{ statusCounts.implemented }}
-      </button>
-      <button
-        v-if="statusCounts.redline > 0"
-        class="mh-chip danger"
-        :class="{ active: activeFilter === 'redline' }"
-        @click="setFilter('redline')"
-      >
-        红线 {{ statusCounts.redline }}
-      </button>
-      <button
-        v-for="pool in MATH_POOLS"
-        :key="pool"
-        class="mh-chip"
-        :class="{ active: activeFilter === pool }"
-        @click="setFilter(pool)"
-      >
-        {{ pool }} {{ poolCounts[pool] ?? 0 }}
-      </button>
-    </div>
-
-    <!-- 分组渲染 -->
-    <section v-for="group in grouped" :key="group.pool" class="mh-group">
-      <div class="mh-group-head">
-        <span class="mh-group-name">{{ group.pool }}</span>
-        <span class="mh-group-count">{{ group.models.length }}</span>
-      </div>
-
-      <div
-        v-for="m in group.models"
-        :key="m.id"
-        class="mh-card"
-        :class="{ 'mh-card--implemented': m.status === 'implemented' }"
-      >
-        <div class="mh-card-top">
-          <span class="mh-id">#{{ m.id }}</span>
-          <span class="mh-name">{{ m.name }}</span>
-          <button
-            v-if="m.status === 'implemented'"
-            class="mh-badge mh-badge--ok"
-            @click="openRoom(m.room)"
-          >
-            {{ STATUS_LABEL.implemented }} · 进房间 ↗
-          </button>
-          <span v-else-if="m.status === 'redline'" class="mh-badge mh-badge--danger">
-            {{ STATUS_LABEL.redline }}
-          </span>
-          <span v-else class="mh-badge mh-badge--ref">{{ STATUS_LABEL.reference }}</span>
-        </div>
-
-        <div class="mh-formula">{{ m.formula }}</div>
-
-        <p v-if="m.note" class="mh-note">{{ m.note }}</p>
-        <div v-if="m.clause" class="mh-clause">
-          <span class="mh-clause-tag">宪法依据</span>
-          <span>{{ m.clause }}</span>
-        </div>
-        <p v-if="m.presentation" class="mh-present">呈现式：{{ m.presentation }}</p>
-      </div>
-    </section>
-    </div>
-
-    <!-- INCR-570：本应用模型库（扩展全集，与 112 目录互不相交） -->
-    <section class="mh-inv">
-      <header class="mh-inv-head">
-        <div class="mh-title-row">
-          <span class="mh-title">本应用模型库</span>
-          <span class="mh-subtitle">
-            {{ invTotal }} 条 · 已实现 {{ invCounts.app }} · 经典常模 {{ invCounts.classic }}
-          </span>
-        </div>
-        <p class="mh-intro">
-          规格 112 全集之外的扩展。<b>已实现</b>条目全部来自本应用代码，标注
-          <b>文件:函数</b>出处，可跳转到消费它的房间；<b>经典常模</b>为教科书常模科普卡，本应用未实现。
-          与上方 112 目录互不相交——已收录在 112 中的（贝叶斯 #65、前景理论 #66、帕累托 #12、现值 #25 等）此处不再重复。
-        </p>
-      </header>
-
-      <div class="mh-filters">
-        <button class="mh-chip" :class="{ active: invFilter === 'all' }" @click="setInvFilter('all')">
-          全部 {{ invTotal }}
-        </button>
-        <button class="mh-chip ok" :class="{ active: invFilter === 'app' }" @click="setInvFilter('app')">
-          已实现 {{ invCounts.app }}
-        </button>
-        <button
-          class="mh-chip"
-          :class="{ active: invFilter === 'classic' }"
-          @click="setInvFilter('classic')"
-        >
-          经典常模 {{ invCounts.classic }}
-        </button>
-      </div>
-
-      <div v-for="g in invGrouped" :key="g.domain" class="mh-group">
-        <div class="mh-group-head">
-          <span class="mh-group-name">{{ g.domain }}</span>
-          <span class="mh-group-count">{{ g.models.length }}</span>
-        </div>
-
-        <div
-          v-for="m in g.models"
-          :key="m.id"
-          class="mh-card"
-          :class="{ 'mh-card--app': m.source === 'app' }"
-        >
-          <div class="mh-card-top">
-            <span class="mh-id">{{ m.id }}</span>
-            <span class="mh-name">{{ m.name }}</span>
-            <button
-              v-if="m.room"
-              class="mh-badge mh-badge--ok"
-              @click="openRoom(m.room)"
-            >
-              {{ SOURCE_LABEL[m.source] }} · 进房间 ↗
-            </button>
-            <span
-              v-else
-              class="mh-badge"
-              :class="m.source === 'app' ? 'mh-badge--app' : 'mh-badge--ref'"
-            >
-              {{ SOURCE_LABEL[m.source] }}
+      <!-- INCR-570：本应用模型库（扩展全集，与 112 目录互不相交） -->
+      <section class="mh-inv">
+        <header class="mh-inv-head">
+          <div class="mh-title-row">
+            <span class="mh-title">本应用模型库</span>
+            <span class="mh-subtitle">
+              {{ invTotal }} 条 · 已实现 {{ invCounts.app }} · 经典常模 {{ invCounts.classic }}
             </span>
-            <button
-              class="mh-enable"
-              :class="{ active: isEnabled(m.id) }"
-              @click="toggleEnable(m.id)"
-            >{{ isEnabled(m.id) ? '已启用' : '启用' }}</button>
           </div>
+          <p class="mh-intro">
+            规格 112 全集之外的扩展。<b>已实现</b>条目全部来自本应用代码，标注
+            <b>文件:函数</b>出处，可跳转到消费它的房间；<b>经典常模</b>为教科书常模科普卡，本应用未实现。
+            与上方 112 目录互不相交——已收录在 112 中的（贝叶斯 #65、前景理论 #66、帕累托 #12、现值 #25 等）此处不再重复。
+          </p>
+        </header>
 
-          <div class="mh-formula">{{ m.formula }}</div>
-
-          <p v-if="m.origin" class="mh-origin">出处 {{ m.origin }}</p>
-          <div v-if="m.clause" class="mh-clause">
-            <span class="mh-clause-tag">宪法依据</span>
-            <span>{{ m.clause }}</span>
-          </div>
-          <p v-if="m.presentation" class="mh-present">呈现式：{{ m.presentation }}</p>
-          <p v-if="m.note" class="mh-note">{{ m.note }}</p>
+        <div class="mh-filters">
+          <button class="mh-chip" :class="{ active: invFilter === 'all' }" @click="setInvFilter('all')">
+            全部 {{ invTotal }}
+          </button>
+          <button class="mh-chip ok" :class="{ active: invFilter === 'app' }" @click="setInvFilter('app')">
+            已实现 {{ invCounts.app }}
+          </button>
+          <button
+            class="mh-chip"
+            :class="{ active: invFilter === 'classic' }"
+            @click="setInvFilter('classic')"
+          >
+            经典常模 {{ invCounts.classic }}
+          </button>
         </div>
-      </div>
-    </section>
+
+        <div v-for="g in invGrouped" :key="g.domain" class="mh-group">
+          <div class="mh-group-head">
+            <span class="mh-group-name">{{ g.domain }}</span>
+            <span class="mh-group-count">{{ g.models.length }}</span>
+          </div>
+
+          <div
+            v-for="m in g.models"
+            :key="m.id"
+            class="mh-card"
+            :class="{ 'mh-card--app': m.source === 'app' }"
+          >
+            <div class="mh-card-top">
+              <span class="mh-id">{{ m.id }}</span>
+              <span class="mh-name">{{ m.name }}</span>
+              <button
+                v-if="m.room"
+                class="mh-badge mh-badge--ok"
+                @click="openRoom(m.room)"
+              >
+                {{ SOURCE_LABEL[m.source] }} · 进房间 ↗
+              </button>
+              <span
+                v-else
+                class="mh-badge"
+                :class="m.source === 'app' ? 'mh-badge--app' : 'mh-badge--ref'"
+              >
+                {{ SOURCE_LABEL[m.source] }}
+              </span>
+              <button
+                class="mh-enable"
+                :class="{ active: isEnabled(m.id) }"
+                @click="toggleEnable(m.id)"
+              >{{ isEnabled(m.id) ? '已启用' : '启用' }}</button>
+            </div>
+
+            <div class="mh-formula">{{ m.formula }}</div>
+
+            <p v-if="m.origin" class="mh-origin">出处 {{ m.origin }}</p>
+            <div v-if="m.clause" class="mh-clause">
+              <span class="mh-clause-tag">宪法依据</span>
+              <span>{{ m.clause }}</span>
+            </div>
+            <p v-if="m.presentation" class="mh-present">呈现式：{{ m.presentation }}</p>
+            <p v-if="m.note" class="mh-note">{{ m.note }}</p>
+          </div>
+        </div>
+      </section>
+    </RoomLayout>
   </div>
 </template>
 
@@ -411,9 +419,6 @@ const resultGroups = computed<{ name: string; items: ModelResult[] }[]>(() => {
   padding: var(--hf-s-lg) var(--hf-s-lg) var(--hf-s-3xl);
 }
 
-.mh-header {
-  margin-bottom: var(--hf-s-md);
-}
 .mh-title-row {
   display: flex;
   align-items: baseline;

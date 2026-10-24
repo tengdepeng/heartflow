@@ -1,133 +1,134 @@
 <template>
   <div :class="entranceClass" ref="entranceRef" class="view-entrance af">
-    <!-- Header ornament -->
-    <div data-enter class="af-header">
-      <div class="header-ornament">
-        <span class="orn-line"></span>
-        <span class="orn-diamond">✦</span>
-        <span class="orn-line"></span>
-      </div>
-      <p class="header-kicker">与幕僚的羁绊 · 好感度一览</p>
-      <h1 class="af-title">好感度</h1>
-    </div>
-
-    <!-- Overview cards -->
-    <div data-enter class="af-overview">
-      <div class="af-card af-overview-card">
-        <div class="af-stat-value">{{ advisors.length }}</div>
-        <div class="af-stat-label">幕僚总数</div>
-      </div>
-      <div class="af-card af-overview-card">
-        <div class="af-stat-value">{{ advisors.filter(a => tierInfo(a.id).index >= 5).length }}</div>
-        <div class="af-stat-label">最高羁绊</div>
-      </div>
-      <div class="af-card af-overview-card">
-        <div class="af-stat-value">{{ advisors.reduce((sum, a) => sum + Math.round(tierInfo(a.id).affinity), 0) }}</div>
-        <div class="af-stat-label">总好感度</div>
-      </div>
-    </div>
-
-    <!-- INCR-443：好感度层级分布 -->
-    <div data-enter v-if="advisors.length" class="af-dist" data-test="affinity-tier-dist">
-      <div
-        v-for="t in tierDistribution"
-        :key="t.index"
-        class="af-dist-seg"
-        :class="{ 'af-dist-empty': t.count === 0 }"
-        :style="{ background: t.color, color: t.textColor }"
-        :title="`${t.title}：${t.count} 位`"
-      >
-        <span v-if="t.count > 0" class="af-dist-n">{{ t.count }}</span>
-        <span class="af-dist-label">{{ t.title }}</span>
-      </div>
-    </div>
-
-    <!-- Advisor grid -->
-    <div data-enter v-if="advisors.length" class="af-grid">
-      <div
-        v-for="a in advisors"
-        :key="a.id"
-        class="af-card"
-        :class="{ bonded: tierInfo(a.id).index >= 5 }"
-      >
-        <div class="af-card-hd">
-          <div class="af-avatar" :style="avatarStyle(a)">
-            <span class="af-card-icon">{{ roleIcon(a.role) }}</span>
+    <!-- 统一房间壳层：RoomLayout 提供标准化头部（标题/眉标/装饰菱形），
+         取代原 bespoke .af-header；返回入口入 #breadcrumb、概览统计入 #meta 子头位 -->
+    <RoomLayout
+      title="好感度"
+      kicker="与幕僚的羁绊"
+      :ornament="true"
+      data-enter
+    >
+      <template #breadcrumb>
+        <button class="af-btn-back" @click="navigateToRoom('advisors')">← 返回幕僚大厅</button>
+      </template>
+      <template #meta>
+        <!-- Overview cards -->
+        <div class="af-overview">
+          <div class="af-card af-overview-card">
+            <div class="af-stat-value">{{ advisors.length }}</div>
+            <div class="af-stat-label">幕僚总数</div>
           </div>
-          <div class="af-card-meta">
-            <span class="af-name">{{ a.name }}</span>
-            <span class="af-role">{{ roleLabel(a.role) }}</span>
-            <span class="af-card-pers">{{ personalityLabel(a.personality) }}</span>
+          <div class="af-card af-overview-card">
+            <div class="af-stat-value">{{ advisors.filter(a => tierInfo(a.id).index >= 5).length }}</div>
+            <div class="af-stat-label">最高羁绊</div>
           </div>
-          <div class="af-card-tier" :style="tierBadgeStyle(tierInfo(a.id).index)">
-            {{ tierInfo(a.id).title }}
+          <div class="af-card af-overview-card">
+            <div class="af-stat-value">{{ advisors.reduce((sum, a) => sum + Math.round(tierInfo(a.id).affinity), 0) }}</div>
+            <div class="af-stat-label">总好感度</div>
           </div>
         </div>
+      </template>
 
-        <div class="af-card-progress">
-          <div class="af-card-tier-label">
-            <span class="af-card-tier-cur">{{ tierInfo(a.id).title }}</span>
-            <span class="af-card-tier-nxt" v-if="nextTier(a.id)">→ {{ nextTier(a.id)!.title }}</span>
-          </div>
-          <div class="af-bar">
-            <div class="af-fill" :style="progressStyle(tierInfo(a.id).affinity)" />
-          </div>
-          <div class="af-card-stats">
-            <span class="af-stat">好感度 {{ Math.round(tierInfo(a.id).affinity) }} / 100</span>
-            <span class="af-stat">交互 {{ tierInfo(a.id).interactions }} 次</span>
-          </div>
-
-          <div class="af-card-meta-row" data-test="affinity-journey">
-            <span class="af-meta">🕊 最近 {{ fmtAgo(a.lastActiveAt) }}</span>
-            <span class="af-meta">🌱 {{ bondedDays(a.createdAt) }}</span>
-            <span class="af-meta">👁 见证 {{ witnessCount(a) }}</span>
-            <span class="af-meta" v-if="milestoneCount(a) > 0">✦ 里程碑 {{ milestoneCount(a) }}</span>
-          </div>
-        </div>
-
-        <div v-if="tierInfo(a.id).index >= 5" class="af-card-bonded">
-          羁绊 · 心意相通
+      <!-- INCR-443：好感度层级分布 -->
+      <div v-if="advisors.length" class="af-dist" data-test="affinity-tier-dist">
+        <div
+          v-for="t in tierDistribution"
+          :key="t.index"
+          class="af-dist-seg"
+          :class="{ 'af-dist-empty': t.count === 0 }"
+          :style="{ background: t.color, color: t.textColor }"
+          :title="`${t.title}：${t.count} 位`"
+        >
+          <span v-if="t.count > 0" class="af-dist-n">{{ t.count }}</span>
+          <span class="af-dist-label">{{ t.title }}</span>
         </div>
       </div>
-    </div>
 
-    <!-- Empty state -->
-    <EmptyState v-else icon="🏛" title="暂无幕僚数据" hint="请在幕僚大厅创建幕僚后查看好感度" :glow="false" cta-label="" />
+      <!-- Advisor grid -->
+      <div v-if="advisors.length" class="af-grid">
+        <div
+          v-for="a in advisors"
+          :key="a.id"
+          class="af-card"
+          :class="{ bonded: tierInfo(a.id).index >= 5 }"
+        >
+          <div class="af-card-hd">
+            <div class="af-avatar" :style="avatarStyle(a)">
+              <span class="af-card-icon">{{ roleIcon(a.role) }}</span>
+            </div>
+            <div class="af-card-meta">
+              <span class="af-name">{{ a.name }}</span>
+              <span class="af-role">{{ roleLabel(a.role) }}</span>
+              <span class="af-card-pers">{{ personalityLabel(a.personality) }}</span>
+            </div>
+            <div class="af-card-tier" :style="tierBadgeStyle(tierInfo(a.id).index)">
+              {{ tierInfo(a.id).title }}
+            </div>
+          </div>
 
-    <!-- INCR-443：见证之光 -->
-    <div data-enter v-if="recentWitnesses.length" class="af-section" data-test="affinity-witness">
-      <div class="af-section-hd">
-        <span class="orn-diamond">✦</span>
-        <h2 class="af-section-title">见证之光</h2>
-        <span class="af-section-sub">幕僚与你共同见证的瞬间</span>
-      </div>
-      <div class="af-witness-list">
-        <div v-for="w in recentWitnesses" :key="w.advisorId + w.at" class="af-witness-item">
-          <span class="af-witness-who">{{ w.advisorName }}</span>
-          <span class="af-witness-tag">{{ w.eventType }}</span>
-          <span class="af-witness-time">{{ fmtAgo(w.at) }}</span>
+          <div class="af-card-progress">
+            <div class="af-card-tier-label">
+              <span class="af-card-tier-cur">{{ tierInfo(a.id).title }}</span>
+              <span class="af-card-tier-nxt" v-if="nextTier(a.id)">→ {{ nextTier(a.id)!.title }}</span>
+            </div>
+            <div class="af-bar">
+              <div class="af-fill" :style="progressStyle(tierInfo(a.id).affinity)" />
+            </div>
+            <div class="af-card-stats">
+              <span class="af-stat">好感度 {{ Math.round(tierInfo(a.id).affinity) }} / 100</span>
+              <span class="af-stat">交互 {{ tierInfo(a.id).interactions }} 次</span>
+            </div>
+
+            <div class="af-card-meta-row" data-test="affinity-journey">
+              <span class="af-meta">🕊 最近 {{ fmtAgo(a.lastActiveAt) }}</span>
+              <span class="af-meta">🌱 {{ bondedDays(a.createdAt) }}</span>
+              <span class="af-meta">👁 见证 {{ witnessCount(a) }}</span>
+              <span class="af-meta" v-if="milestoneCount(a) > 0">✦ 里程碑 {{ milestoneCount(a) }}</span>
+            </div>
+          </div>
+
+          <div v-if="tierInfo(a.id).index >= 5" class="af-card-bonded">
+            羁绊 · 心意相通
+          </div>
         </div>
       </div>
-    </div>
 
-    <!-- INCR-443：好感里程碑时间线 -->
-    <div data-enter v-if="milestoneTimeline.length" class="af-section" data-test="affinity-milestones">
-      <div class="af-section-hd">
-        <span class="orn-diamond">✦</span>
-        <h2 class="af-section-title">好感里程碑</h2>
-        <span class="af-section-sub">羁绊层级的每一级跨越</span>
-      </div>
-      <div class="af-timeline">
-        <div v-for="m in milestoneTimeline" :key="m.advisorName + m.reachedAt" class="af-tl-item">
-          <span class="af-tl-dot" :style="{ background: tierBadgeStyle(m.tier).background }" />
-          <span class="af-tl-who">{{ m.advisorName }}</span>
-          <span class="af-tl-tier">{{ m.title }}</span>
-          <span class="af-tl-time">{{ fmtDate(m.reachedAt) }}</span>
+      <!-- Empty state -->
+      <EmptyState v-else icon="🏛" title="暂无幕僚数据" hint="请在幕僚大厅创建幕僚后查看好感度" :glow="false" cta-label="" />
+
+      <!-- INCR-443：见证之光 -->
+      <div v-if="recentWitnesses.length" class="af-section" data-test="affinity-witness">
+        <div class="af-section-hd">
+          <span class="orn-diamond">✦</span>
+          <h2 class="af-section-title">见证之光</h2>
+          <span class="af-section-sub">幕僚与你共同见证的瞬间</span>
+        </div>
+        <div class="af-witness-list">
+          <div v-for="w in recentWitnesses" :key="w.advisorId + w.at" class="af-witness-item">
+            <span class="af-witness-who">{{ w.advisorName }}</span>
+            <span class="af-witness-tag">{{ w.eventType }}</span>
+            <span class="af-witness-time">{{ fmtAgo(w.at) }}</span>
+          </div>
         </div>
       </div>
-    </div>
 
-    <button class="af-btn-back" @click="navigateToRoom('advisors')">← 返回幕僚大厅</button>
+      <!-- INCR-443：好感里程碑时间线 -->
+      <div v-if="milestoneTimeline.length" class="af-section" data-test="affinity-milestones">
+        <div class="af-section-hd">
+          <span class="orn-diamond">✦</span>
+          <h2 class="af-section-title">好感里程碑</h2>
+          <span class="af-section-sub">羁绊层级的每一级跨越</span>
+        </div>
+        <div class="af-timeline">
+          <div v-for="m in milestoneTimeline" :key="m.advisorName + m.reachedAt" class="af-tl-item">
+            <span class="af-tl-dot" :style="{ background: tierBadgeStyle(m.tier).background }" />
+            <span class="af-tl-who">{{ m.advisorName }}</span>
+            <span class="af-tl-tier">{{ m.title }}</span>
+            <span class="af-tl-time">{{ fmtDate(m.reachedAt) }}</span>
+          </div>
+        </div>
+      </div>
+    </RoomLayout>
   </div>
 </template>
 
@@ -138,6 +139,7 @@ import { ADVISOR_ROLES, ADVISOR_PERSONALITIES, AFFINITY_TIERS } from '../types'
 import type { AdvisorProfile } from '../types'
 import { useViewEntrance } from '../composables/useViewEntrance'
 import EmptyState from '../components/EmptyState.vue'
+import RoomLayout from '../components/RoomLayout.vue'
 import { navigateToRoom } from '../composables/useRoomNavigation'
 
 const { entranceRef, entranceClass } = useViewEntrance()
@@ -364,60 +366,34 @@ function progressStyle(affinity: number): Record<string, string> {
   z-index: var(--hf-z-base);
 }
 
-/* ---- Header ---- */
-.af-header {
+/* ---- 返回按钮（现居 RoomHeader #breadcrumb 位，与幕僚三房同款小描边） ---- */
+.af-btn-back {
+  display: inline-block;
+  width: auto;
+  padding: var(--hf-s-xs) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
+  border: 1px solid rgba(var(--accent-rgb), 0.12);
+  background: none;
+  color: rgba(var(--accent-rgb), 0.55);
+  font-size: var(--hf-f-xs);
+  font-family: inherit;
+  cursor: pointer;
+  transition: all var(--hf-motion-md);
   text-align: center;
-  margin-bottom: var(--hf-s-3xl);
   position: relative;
   z-index: var(--hf-z-raised);
 }
 
-.header-ornament {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--hf-s-md);
-  margin-bottom: var(--hf-s-lg);
-}
-
-.orn-line {
-  width: 40px;
-  height: 1px;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(var(--accent-rgb), 0.4),
-    transparent
-  );
-}
-
-.orn-diamond {
+.af-btn-back:hover {
   color: var(--accent);
-  font-size: var(--hf-f-xs);
-  opacity: 0.7;
+  border-color: rgba(var(--accent-rgb), 0.25);
 }
 
-.header-kicker {
-  font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.5);
-  letter-spacing: 3px;
-  margin-bottom: var(--hf-s-sm);
-  text-transform: uppercase;
-}
-
-.af-title {
-  font-size: var(--hf-f-2xl);
-  font-weight: var(--hf-fw-semibold);
-  letter-spacing: 4px;
-  color: var(--accent);
-}
-
-/* ---- Overview cards ---- */
+/* ---- Overview cards（现居 RoomHeader #meta 子头位） ---- */
 .af-overview {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: var(--hf-s-md);
-  margin-bottom: var(--hf-s-3xl);
   position: relative;
   z-index: var(--hf-z-raised);
 }
@@ -594,29 +570,6 @@ function progressStyle(affinity: number): Record<string, string> {
 }
 
 
-/* ---- Back button ---- */
-.af-btn-back {
-  display: block;
-  width: 100%;
-  padding: var(--hf-s-md);
-  border-radius: var(--hf-r-md);
-  border: 1px solid rgba(var(--accent-rgb), 0.1);
-  background: rgba(var(--accent-rgb), 0.03);
-  color: rgba(var(--accent-rgb), 0.5);
-  font-size: var(--hf-f-base);
-  font-family: inherit;
-  cursor: pointer;
-  transition: all var(--hf-motion-md);
-  text-align: center;
-  position: relative;
-  z-index: var(--hf-z-raised);
-}
-
-.af-btn-back:hover {
-  background: rgba(var(--accent-rgb), 0.06);
-  border-color: rgba(var(--accent-rgb), 0.2);
-}
-
 /* ---- INCR-443：层级分布条 ---- */
 .af-dist {
   display: flex;
@@ -673,6 +626,12 @@ function progressStyle(affinity: number): Record<string, string> {
   align-items: baseline;
   gap: var(--hf-s-sm);
   margin-bottom: var(--hf-s-lg);
+}
+/* 小节头装饰菱（与房间头菱形同源，房间头已由 RoomHeader 供给） */
+.orn-diamond {
+  color: var(--accent);
+  font-size: var(--hf-f-xs);
+  opacity: 0.7;
 }
 .af-section-title {
   font-size: var(--hf-f-lg);
@@ -761,7 +720,6 @@ function progressStyle(affinity: number): Record<string, string> {
 @media (max-width: 639px) {
   .af { padding: var(--hf-s-2xl) var(--hf-s-md) var(--hf-s-5xl); }
   .af-overview { grid-template-columns: 1fr; gap: var(--hf-s-sm); }
-  .af-btn-back { width: 100%; }
   .af-card-progress { gap: var(--hf-s-xs); }
   .af-card-stats { flex-direction: column; gap: var(--hf-s-xxs); }
 }
