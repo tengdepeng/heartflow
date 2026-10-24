@@ -288,7 +288,7 @@ function resetNow(): void {
   background: rgba(138, 154, 122, 0.12);
 }
 .ifp-fb-badge--fix {
-  color: rgba(196, 106, 90, 0.9);
+  color: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.9);
   background: rgba(196, 106, 90, 0.12);
 }
 .ifp-fb-meta {

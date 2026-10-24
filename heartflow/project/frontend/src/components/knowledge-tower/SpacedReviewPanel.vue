@@ -384,7 +384,7 @@ onMounted(() => {
 .srp-face-label {
   font-size: var(--hf-f-micro);
   letter-spacing: 2px;
-  color: rgba(240, 192, 64, 0.4);
+  color: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.4);
 }
 .srp-face-title {
   margin: 0;

@@ -1005,8 +1005,8 @@ const enclosures = THREE_ENCLOSURES
   cursor: pointer;
   transition: color 0.15s var(--hf-ease-base);
 }
-.sc-const-btn:hover { color: rgba(212, 165, 116, 0.95); }
-.sc-const-item.is-sel .sc-const-btn { color: rgba(212, 165, 116, 1); }
+.sc-const-btn:hover { color: rgba(var(--hf-ink-warm-212-165-116-rgb), 0.95); }
+.sc-const-item.is-sel .sc-const-btn { color: rgba(var(--hf-ink-warm-212-165-116-rgb), 1); }
 /* 展开后的简介（纯天文）/ 神话段落：神话用暖色与简介区分 */
 .sc-const-info,
 .sc-const-myth {
@@ -1015,7 +1015,7 @@ const enclosures = THREE_ENCLOSURES
   line-height: 1.75;
 }
 .sc-const-info { color: rgba(var(--hf-ink-warm-232-224-216-rgb), 0.72); }
-.sc-const-myth { color: rgba(212, 165, 116, 0.82); }
+.sc-const-myth { color: rgba(var(--hf-ink-warm-212-165-116-rgb), 0.82); }
 .sc-const-info:last-child,
 .sc-const-myth:last-child { margin-bottom: 0; }
 

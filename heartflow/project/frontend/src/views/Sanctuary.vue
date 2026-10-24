@@ -923,7 +923,7 @@ onUnmounted(() => {
 
 .doc-error {
   font-size: var(--hf-f-micro);
-  color: rgba(200, 120, 100, 0.6);
+  color: rgba(var(--hf-ink-warm-200-120-100-rgb), 0.6);
   margin: 0;
 }
 
@@ -1499,7 +1499,7 @@ onUnmounted(() => {
 
 .clear-notes-btn:hover {
   border-color: rgba(180, 100, 80, 0.25);
-  color: rgba(200, 120, 100, 0.5);
+  color: rgba(var(--hf-ink-warm-200-120-100-rgb), 0.5);
 }
 
 /* 清空确认弹窗 */
@@ -1575,7 +1575,7 @@ onUnmounted(() => {
 .confirm-ok {
   background: rgba(180, 80, 60, 0.1);
   border-color: rgba(180, 80, 60, 0.2);
-  color: rgba(200, 120, 100, 0.5);
+  color: rgba(var(--hf-ink-warm-200-120-100-rgb), 0.5);
 }
 
 .confirm-ok:hover {
@@ -1684,7 +1684,7 @@ onUnmounted(() => {
 }
 
 .visit-record-delete:not(:disabled):hover {
-  color: rgba(200, 120, 100, 0.5);
+  color: rgba(var(--hf-ink-warm-200-120-100-rgb), 0.5);
 }
 
 .visit-record-delete:disabled {

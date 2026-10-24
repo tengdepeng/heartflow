@@ -536,7 +536,7 @@ onMounted(() => {
 }
 .dfa-freshness-text {
   font-size: var(--hf-f-xs);
-  color: rgba(240, 210, 150, 0.6);
+  color: rgba(var(--hf-ink-warm-240-210-150-rgb), 0.6);
   letter-spacing: 0.5px;
   line-height: 1.4;
 }

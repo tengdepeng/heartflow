@@ -116,7 +116,7 @@ const empty = computed(() => props.nodes.length === 0)
 }
 .kap-sub {
   font-size: var(--hf-f-xs);
-  color: rgba(122, 138, 184, 0.55);
+  color: rgba(var(--hf-ink-azure-122-138-184-rgb), 0.55);
   letter-spacing: 1px;
 }
 .kap-empty {
@@ -151,7 +151,7 @@ const empty = computed(() => props.nodes.length === 0)
 .kap-card-t {
   font-size: var(--hf-f-xs);
   font-weight: var(--hf-fw-medium);
-  color: rgba(122, 138, 184, 0.6);
+  color: rgba(var(--hf-ink-azure-122-138-184-rgb), 0.6);
   letter-spacing: 1px;
 }
 .kap-ov-grid {
@@ -232,7 +232,7 @@ const empty = computed(() => props.nodes.length === 0)
 }
 .kap-hub-label {
   font-size: var(--hf-f-xs);
-  color: rgba(122, 138, 184, 0.55);
+  color: rgba(var(--hf-ink-azure-122-138-184-rgb), 0.55);
 }
 .kap-hub {
   font-size: var(--hf-f-xs);

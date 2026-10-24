@@ -582,7 +582,7 @@ function fmtDate(iso: string): string {
 
 .kvp-rollback-preview {
   font-size: var(--hf-f-xs);
-  color: rgba(196, 106, 90, 0.8);
+  color: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.8);
   margin: 0;
   line-height: 1.5;
 }

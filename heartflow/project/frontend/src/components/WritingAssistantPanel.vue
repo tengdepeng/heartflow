@@ -320,7 +320,7 @@ function fmt(iso: string): string {
   color: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.9);
 }
 .wa-record-new {
-  color: rgba(240, 192, 64, 0.9);
+  color: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.9);
 }
 .wa-record-time {
   color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.4);

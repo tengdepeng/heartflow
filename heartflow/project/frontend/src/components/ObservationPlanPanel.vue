@@ -194,7 +194,7 @@ onMounted(refresh)
 .opp-body-head b { font-size: var(--hf-f-xs); color: rgba(var(--hf-ink-warm-232-221-200-rgb), 0.88); }
 .opp-body-head em { font-style: normal; font-size: var(--hf-f-micro); color: rgba(var(--hf-ink-warm-232-221-200-rgb), 0.4); }
 .opp-body-close { margin-left: auto; cursor: pointer; font-size: var(--hf-f-sm); color: rgba(var(--hf-ink-warm-232-221-200-rgb), 0.45); }
-.opp-body-facts { margin: 0; font-size: var(--hf-f-micro); color: rgba(240, 192, 64, 0.7); }
+.opp-body-facts { margin: 0; font-size: var(--hf-f-micro); color: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.7); }
 .opp-body-para { margin: 0; font-size: var(--hf-f-micro); line-height: 1.7; color: rgba(var(--hf-ink-warm-232-221-200-rgb), 0.6); }
 .opp-phase-targets { display: flex; flex-wrap: wrap; gap: var(--hf-s-xs); }
 .opp-target-chip {

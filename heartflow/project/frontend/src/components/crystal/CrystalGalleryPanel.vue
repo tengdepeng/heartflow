@@ -262,6 +262,6 @@ onMounted(load)
 .cry-btn.danger {
   border-color: rgba(196, 106, 90, 0.4);
   background: rgba(196, 106, 90, 0.12);
-  color: rgba(196, 106, 90, 0.9);
+  color: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.9);
 }
 </style>

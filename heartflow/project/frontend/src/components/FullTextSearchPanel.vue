@@ -181,7 +181,7 @@ function formatTime(iso: string) {
 }
 .fts-highlight {
   font-size: var(--hf-f-xs);
-  color: rgba(240, 192, 64, 0.85);
+  color: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.85);
   background: rgba(240, 192, 64, 0.08);
   border-radius: var(--hf-r-xs);
   padding: var(--hf-s-xxs) var(--hf-s-xs);

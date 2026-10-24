@@ -217,7 +217,7 @@ function fmt(iso: string): string {
 .rs-due-urgency {
   flex-shrink: 0;
   font-size: var(--hf-f-xs);
-  color: rgba(240, 192, 64, 0.9);
+  color: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.9);
 }
 .rs-hint {
   font-size: var(--hf-f-xs);

@@ -2275,7 +2275,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
 
 .journal-saved-hint {
   font-size: var(--hf-f-xs);
-  color: rgba(90, 184, 160, 0.6);
+  color: rgba(var(--hf-ink-sand-90-184-160-rgb), 0.6);
   animation: journalHintFade var(--hf-motion-xl) var(--hf-ease-out);
 }
 
@@ -2727,7 +2727,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
   background: rgba(90, 184, 160, 0.06);
   border: 1px solid rgba(90, 184, 160, 0.15);
   font-size: var(--hf-f-xs);
-  color: rgba(90, 184, 160, 0.8);
+  color: rgba(var(--hf-ink-sand-90-184-160-rgb), 0.8);
 }
 
 .batch-result--error {

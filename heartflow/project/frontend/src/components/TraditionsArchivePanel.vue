@@ -198,7 +198,7 @@ function formatDate(iso: string | null | undefined): string {
 }
 .trp-sub {
   font-size: var(--hf-f-xs);
-  color: rgba(196, 160, 96, 0.55);
+  color: rgba(var(--hf-ink-warm-196-160-96-rgb), 0.55);
   letter-spacing: 1px;
 }
 .trp-card {
@@ -214,7 +214,7 @@ function formatDate(iso: string | null | undefined): string {
 .trp-card-t {
   font-size: var(--hf-f-xs);
   font-weight: var(--hf-fw-medium);
-  color: rgba(196, 160, 96, 0.6);
+  color: rgba(var(--hf-ink-warm-196-160-96-rgb), 0.6);
   letter-spacing: 1px;
 }
 .trp-ov-grid {
@@ -248,7 +248,7 @@ function formatDate(iso: string | null | undefined): string {
 }
 .trp-ov-last {
   font-size: var(--hf-f-xs);
-  color: rgba(196, 160, 96, 0.55);
+  color: rgba(var(--hf-ink-warm-196-160-96-rgb), 0.55);
   margin: 0;
 }
 .trp-cols {

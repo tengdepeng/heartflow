@@ -485,7 +485,7 @@ function removeScene(id: string): void {
 }
 
 .rtp-btn--danger {
-  color: rgba(196, 106, 90, 0.7);
+  color: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.7);
   border-color: rgba(196, 106, 90, 0.2);
 }
 
@@ -544,7 +544,7 @@ function removeScene(id: string): void {
 
 .rtp-badge--active {
   background: rgba(240, 192, 64, 0.15);
-  color: rgba(240, 192, 64, 0.85);
+  color: rgba(var(--hf-ink-warm-240-192-64-rgb), 0.85);
 }
 
 .rtp-tpl-meta,

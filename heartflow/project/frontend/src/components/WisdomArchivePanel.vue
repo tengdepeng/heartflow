@@ -180,7 +180,7 @@ function formatDate(iso: string | null): string {
 }
 .wap-sub {
   font-size: var(--hf-f-xs);
-  color: rgba(168, 160, 104, 0.55);
+  color: rgba(var(--hf-ink-warm-168-160-104-rgb), 0.55);
   letter-spacing: 1px;
 }
 .wap-empty {
@@ -215,7 +215,7 @@ function formatDate(iso: string | null): string {
 .wap-card-t {
   font-size: var(--hf-f-xs);
   font-weight: var(--hf-fw-medium);
-  color: rgba(168, 160, 104, 0.6);
+  color: rgba(var(--hf-ink-warm-168-160-104-rgb), 0.6);
   letter-spacing: 1px;
 }
 .wap-ov-grid {
@@ -249,7 +249,7 @@ function formatDate(iso: string | null): string {
 }
 .wap-ov-last {
   font-size: var(--hf-f-xs);
-  color: rgba(168, 160, 104, 0.55);
+  color: rgba(var(--hf-ink-warm-168-160-104-rgb), 0.55);
   margin: 0;
 }
 .wap-cols {
