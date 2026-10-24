@@ -216,7 +216,7 @@
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import { type TMotif, TERM_MOTIF, type TTermMotif } from '../modules/almanac/seasonal-mood'
+import { type TMotif, TERM_MOTIF, TERM_ACCENT, type TTermMotif } from '../modules/almanac/seasonal-mood'
 import { solarTermOf } from '../modules/almanac/solar-term'
 
 const props = defineProps<{
@@ -231,6 +231,8 @@ const props = defineProps<{
 /** 节气细分母题（第七波）：父传优先，否则按今天精确节气推导 */
 const resolvedTermName = computed(() => props.termName ?? solarTermOf(new Date())?.name ?? '')
 const termMotif = computed<TTermMotif | undefined>(() => TERM_MOTIF[resolvedTermName.value])
+/** 节气细分母题强调色（第十波）：令同季不同节气各有色调个性；取不到时回退四季主色 */
+const termAccentRgb = computed<string>(() => (termMotif.value ? TERM_ACCENT[termMotif.value] : ''))
 
 /** 墨晕定位：随母题落在意境主体附近（春篁左下 / 夏荷中下 / 秋枯右中 / 冬月右上） */
 const INK_POS: Record<TMotif, { x: string; y: string }> = {
@@ -244,6 +246,7 @@ const styleVars = computed(() => {
   const pos = INK_POS[props.motif]
   return {
     '--sm-accent-rgb': props.accentRgb,
+    '--sm-term-accent-rgb': termAccentRgb.value,
     '--sm-ink-x': pos.x,
     '--sm-ink-y': pos.y,
   }
@@ -295,18 +298,18 @@ const styleVars = computed(() => {
   stroke: none;
 }
 
-/* 节气细分母题（第七波 · 点晴剪影，与季节母题同源描边，略重以显点睛）；
-   错周期呼吸（15s）令母题层与点晴层不同步，避免机械感 */
+/* 节气细分母题（第七波 · 点晴剪影，第十波改用语义强调色 var(--sm-term-accent-rgb)）；
+   令同季不同节气各有色调个性；fallback 到四季主色防取不到；错周期呼吸（15s）避免机械感 */
 .sm-term-motif {
   fill: none;
-  stroke: rgba(var(--sm-accent-rgb), 0.2);
+  stroke: rgba(var(--sm-term-accent-rgb, var(--sm-accent-rgb)), 0.22);
   stroke-width: 2;
   stroke-linecap: round;
   animation: sm-motif-breathe 15s var(--hf-ease-in-out) infinite;
 }
 .sm-term-motif ellipse,
 .sm-term-motif circle {
-  fill: rgba(var(--sm-accent-rgb), 0.16);
+  fill: rgba(var(--sm-term-accent-rgb, var(--sm-accent-rgb)), 0.18);
   stroke: none;
 }
 
@@ -370,8 +373,17 @@ const styleVars = computed(() => {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .sm-glow {
-    animation: none;
+  /* 全部意境动效尊重系统「减少动态效果」偏好。关闭随动画定义同处 scoped 作用域
+     （全局 media 规则特异性低于 .sm-*[data-v]，会被压制失效），统一在此关闭；
+     !important 确保压制各 .sm-* 的 animation 简写定义。关键帧仍在 design-tokens.css。 */
+  .sm-glow,
+  .sm-motif,
+  .sm-term-motif,
+  .sm-fall-item,
+  .sm-sway-item,
+  .sm-shimmer-item,
+  .sm-ink {
+    animation: none !important;
   }
 }
 </style>

@@ -532,14 +532,9 @@
 @media (prefers-reduced-motion: reduce) {
   .ac-traditional.ac-gold .ac-cell-term,
   .ac-traditional.ac-gold .bz-pillar.is-day .bz-pillar-gz { animation: none !important; }
-  /* 节气意境墨晕同样尊重「减少动态效果」偏好 */
-  .sm-ink { animation: none; }
-  /* 母题呼吸 / 飘落 / 摇曳 / 涟漪动效同样尊重「减少动态效果」偏好 */
-  .sm-motif,
-  .sm-term-motif,
-  .sm-fall-item,
-  .sm-sway-item,
-  .sm-shimmer-item { animation: none; }
+  /* 节气意境背景（SeasonMoodBackdrop）的 .sm-* 动效关闭在组件 <style scoped> 内统一处理：
+     组件 scoped 选择器带 [data-v] 属性（特异性高于本全局规则），此处设 animation:none
+     会被 scoped 动画定义压制而失效；故关闭须随动画定义同处 scoped 作用域。关键帧仍在本文件。 */
 }
 
 /* ---- 全局重置 ---- */

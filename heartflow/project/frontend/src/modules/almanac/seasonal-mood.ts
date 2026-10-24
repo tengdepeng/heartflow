@@ -38,6 +38,39 @@ export const TERM_MOTIF: Record<string, TTermMotif> = {
   大雪: 'snow-branch', 冬至: 'plum-bloom', 小寒: 'wintersweet', 大寒: 'ice',
 }
 
+/**
+ * 节气细分母题的强调色（RGB 通道串，第十波深化）。
+ * 从四季主色出发的「点缀强调」，克制协调、不喧宾夺主；令同一季节内不同节气
+ * （如霜降枫丹 / 立冬枯苇）各有色调个性，背景真正随精确节气而变。
+ * 键与 TTermMotif 一一对应，穷尽 24 项。
+ */
+export const TERM_ACCENT: Record<TTermMotif, string> = {
+  willow: '126, 176, 120', // 立春 · 嫩柳绿
+  'spring-rain': '120, 160, 170', // 雨水 · 润雨青
+  insect: '150, 140, 90', // 惊蛰 · 启蛰土黄
+  swallow: '90, 120, 150', // 春分 · 玄鸟青灰
+  'qingming-rain': '110, 150, 160', // 清明 · 细雨青
+  peony: '200, 120, 140', // 谷雨 · 牡丹绯
+  'lotus-tip': '110, 170, 140', // 立夏 · 新荷碧
+  wheat: '200, 180, 110', // 小满 · 麦穗金
+  plum: '150, 170, 100', // 芒种 · 梅子青
+  sun: '210, 160, 90', // 夏至 · 日永暖橙
+  cicada: '180, 160, 90', // 小暑 · 萤火暖黄
+  'lotus-full': '200, 120, 130', // 大暑 · 荷盛绯
+  paulownia: '190, 150, 90', // 立秋 · 梧桐秋黄
+  cloud: '140, 160, 170', // 处暑 · 云敛灰青
+  dew: '160, 190, 200', // 白露 · 月白青
+  osmanthus: '210, 170, 90', // 秋分 · 丹桂金
+  chrys: '210, 180, 100', // 寒露 · 菊黄
+  maple: '200, 100, 70', // 霜降 · 枫丹赤
+  reed: '180, 150, 100', // 立冬 · 枯苇褐
+  'light-snow': '160, 180, 200', // 小雪 · 初雪青白
+  'snow-branch': '150, 175, 205', // 大雪 · 雪枝冷青
+  'plum-bloom': '200, 120, 130', // 冬至 · 数九梅绯
+  wintersweet: '210, 180, 100', // 小寒 · 腊梅黄
+  ice: '140, 170, 200', // 大寒 · 冰棱冷蓝
+}
+
 export interface ISeasonMood {
   /** 季键 */
   season: TSeason
@@ -57,6 +90,8 @@ export interface ISeasonMood {
   termName?: string
   /** 节气细分母题键（24 节气差异化剪影），随 termName 推导；undefined = 退化四季母题 */
   termMotif?: TTermMotif
+  /** 节气细分母题强调色（RGB 通道串，第十波）；令同季不同节气各有色调个性；undefined = 退化四季主色 */
+  termAccentRgb?: string
 }
 
 /**
@@ -102,5 +137,6 @@ export function seasonalMoodOf(date: Date, palette = 'season'): ISeasonMood {
     palette,
     termName,
     termMotif,
+    termAccentRgb: termMotif ? TERM_ACCENT[termMotif] : undefined,
   }
 }
