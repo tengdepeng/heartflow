@@ -5,57 +5,62 @@
       <div class="dov-warm-glow"></div>
     </div>
 
-    <header data-enter class="dov-header">
-      <div class="dov-ornament">
+    <RoomLayout
+      data-enter
+      align="center"
+      title="数据流出日志"
+      subtitle="守护室 · 记录每一次数据离开本设备的去向"
+      :ornament="true"
+    >
+      <template #ornament>
         <span class="dov-orn-line"></span>
         <span class="dov-orn-diamond">🚪</span>
         <span class="dov-orn-line"></span>
-      </div>
-      <h1 class="dov-title">数据流出日志</h1>
-      <p class="dov-subtitle">守护室 · 记录每一次数据离开本设备的去向</p>
-    </header>
+      </template>
 
-    <section data-enter class="dov-body">
-      <div class="dov-toolbar">
-        <span class="dov-count">共 {{ logs.length }} 条记录</span>
-        <button
-          class="dov-clear"
-          type="button"
-          :disabled="logs.length === 0"
-          @click="onClearAll"
-        >清空全部</button>
-      </div>
+      <section class="dov-body">
+        <div class="dov-toolbar">
+          <span class="dov-count">共 {{ logs.length }} 条记录</span>
+          <button
+            class="dov-clear"
+            type="button"
+            :disabled="logs.length === 0"
+            @click="onClearAll"
+          >清空全部</button>
+        </div>
 
-      <p class="dov-note">
-        仅记录 时间 / 渠道 / 净化后的去向 / 摘要 —— 绝不含任何数据内容，写入失败亦不会阻塞主流程。
-      </p>
+        <p class="dov-note">
+          仅记录 时间 / 渠道 / 净化后的去向 / 摘要 —— 绝不含任何数据内容，写入失败亦不会阻塞主流程。
+        </p>
 
-      <EmptyState v-if="logs.length === 0" icon="🌿" title="还没有数据离开本设备。" :glow="false" cta-label="" />
+        <EmptyState v-if="logs.length === 0" icon="🌿" title="还没有数据离开本设备。" :glow="false" cta-label="" />
 
-      <ul v-else class="dov-list">
-        <li v-for="log in logs" :key="log.id" class="dov-item" :data-channel="log.channel">
-          <span class="dov-dot" :style="{ background: channelColor(log.channel) }"></span>
-          <div class="dov-item-main">
-            <div class="dov-item-top">
-              <span class="dov-channel">{{ log.channelLabel }}</span>
-              <span class="dov-time">{{ formatTime(log.at) }}</span>
+        <ul v-else class="dov-list">
+          <li v-for="log in logs" :key="log.id" class="dov-item" :data-channel="log.channel">
+            <span class="dov-dot" :style="{ background: channelColor(log.channel) }"></span>
+            <div class="dov-item-main">
+              <div class="dov-item-top">
+                <span class="dov-channel">{{ log.channelLabel }}</span>
+                <span class="dov-time">{{ formatTime(log.at) }}</span>
+              </div>
+              <div class="dov-target">去向：{{ log.target }}</div>
+              <div class="dov-summary">{{ log.summary }}</div>
             </div>
-            <div class="dov-target">去向：{{ log.target }}</div>
-            <div class="dov-summary">{{ log.summary }}</div>
-          </div>
-        </li>
-      </ul>
-    </section>
+          </li>
+        </ul>
+      </section>
 
-    <!-- 外流态势（INCR-287 补挂载孤儿组件 OutflowArchivePanel：总览/渠道分布/近7天节奏/温和洞察，消费 guard/outflow-analytics 纯函数，引擎应用库内唯一） -->
-    <section data-enter class="dov-archive">
-      <OutflowArchivePanel :logs="logs" />
-    </section>
+      <!-- 外流态势（INCR-287 补挂载孤儿组件 OutflowArchivePanel：总览/渠道分布/近7天节奏/温和洞察，消费 guard/outflow-analytics 纯函数，引擎应用库内唯一） -->
+      <section class="dov-archive">
+        <OutflowArchivePanel :logs="logs" />
+      </section>
+    </RoomLayout>
   </div>
 </template>
 
 <script setup lang="ts">
 import { onMounted } from 'vue'
+import RoomLayout from '../components/RoomLayout.vue'
 import OutflowArchivePanel from '../components/OutflowArchivePanel.vue'
 import EmptyState from '../components/EmptyState.vue'
 import { useViewEntrance } from '../composables/useViewEntrance'
@@ -99,12 +104,27 @@ onMounted(() => {
   min-height: 100%;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: flex-start;
   padding: var(--hf-s-5xl) var(--hf-s-xl) 96px;
-  gap: var(--hf-s-2xl);
   position: relative;
   overflow: hidden;
+}
+
+/* 统一壳层接入：整壳抬过氛围层（.dov-atmos 为 z-base 的 absolute 辉光）；
+   body 沿袭旧根的居中列与 24px 间距，padding 交由根保留（值守恒，不加双层内边距） */
+.data-outflow-room :deep(.room-layout) {
+  position: relative;
+  z-index: var(--hf-z-raised);
+}
+.data-outflow-room :deep(.room-layout__body) {
+  padding: 0;
+  gap: var(--hf-s-2xl);
+  align-items: center;
+}
+/* 旧头部为纵向居中堆叠（ornament 在标题上方），列向排布 + 8px 间距守恒 */
+.data-outflow-room :deep(.rh-main) {
+  flex-direction: column;
+  align-items: center;
+  gap: var(--hf-s-sm);
 }
 
 /* 氛围辉光（不透明渐变禁止，仅用半透明径向辉光） */
@@ -125,7 +145,6 @@ onMounted(() => {
   filter: blur(8px);
 }
 
-.dov-header,
 .dov-body,
 .dov-archive {
   position: relative;
@@ -136,16 +155,6 @@ onMounted(() => {
 
 .dov-archive { display: flex; flex-direction: column; gap: 0; }
 
-.dov-header {
-  text-align: center;
-}
-.dov-ornament {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--hf-s-sm);
-  margin-bottom: var(--hf-s-sm);
-}
 .dov-orn-line {
   width: 40px;
   height: 1px;
@@ -154,19 +163,6 @@ onMounted(() => {
 .dov-orn-diamond {
   font-size: var(--hf-f-base);
   filter: grayscale(0.1);
-}
-.dov-title {
-  margin: 0;
-  font-size: var(--hf-f-2xl);
-  font-weight: var(--hf-fw-semibold);
-  letter-spacing: 4px;
-  color: rgba(240, 242, 255, 0.92);
-}
-.dov-subtitle {
-  margin: var(--hf-s-sm) 0 0;
-  font-size: var(--hf-f-xs);
-  letter-spacing: 1px;
-  color: var(--text-secondary);
 }
 
 .dov-body {
@@ -270,10 +266,6 @@ onMounted(() => {
 @media (max-width: 639px) {
   .data-outflow-room {
     padding: var(--hf-s-3xl) var(--hf-s-md) 88px;
-    gap: var(--hf-s-xl);
-  }
-  .dov-title {
-    font-size: var(--hf-f-xl);
   }
   .dov-body {
     max-width: 100%;
