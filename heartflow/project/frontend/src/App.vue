@@ -1387,23 +1387,58 @@ function isNavVisible(r: RoomNode): boolean {
 const navTree = computed<NavNode[]>(() => {
   const all = getAllRooms()
   const tree: NavNode[] = []
+  // 已入树的房间集合：家子树成员不进桶、桶内分支子空间不 flat 重复出现
+  //（修 worklog 七子「挂父下一份 + 桶里 flat 一份」双重显示）
+  const displayed = new Set<string>()
 
-  // 1) 家 · 原点（home-space 为根，列出未 pin 走其他区的家延伸房间）
+  // 1) 家 · 原点（home-space 为根）：branchFrom 链**递归**挂载，还原房间图谱
+  //    真实 4 层深度（家延伸 → 其子空间 → 孙空间，如 家→羁绊之厅→幕僚大厅→荣休录）。
+  //    用户钉到其他 zone（显式 slot：前院/正堂/后院）的房间离开家子树、归其桶；
+  //    不可见房间整支剪除。seen 防分支环（插件房理论可能）。
   const home = all.find((r) => r.id === 'home-space')
   if (home) {
-    const homeKids = childRoomsOf('home-space')
-      .filter((r) => effSlot(r) === 'screen' && isNavVisible(r)) // 用户没钉到其他区的家延伸才留在家下
-      .map(roomToNode)
-    tree.push({ ...roomToNode(home), children: homeKids })
+    const buildHomeKids = (parentId: string, seen: Set<string>): NavNode[] =>
+      childRoomsOf(parentId)
+        .filter((r) => effSlot(r) === undefined && isNavVisible(r) && !seen.has(r.id))
+        .sort((a, b) => roomOrder(a.id) - roomOrder(b.id))
+        .map((r) => {
+          seen.add(r.id)
+          displayed.add(r.id)
+          return { ...roomToNode(r), children: buildHomeKids(r.id, seen) }
+        })
+    tree.push({ ...roomToNode(home), children: buildHomeKids('home-space', new Set()) })
   }
   // 心流（引力场）作为家原点旁的入口
   const heart = all.find((r) => r.id === 'home')
   if (heart) tree.push(roomToNode(heart))
 
-  // 2) 其余房间按所选分类体系（taxonomy）聚合重排
-  const rest = all.filter((r) => r.id !== 'home-space' && r.id !== 'home' && isNavVisible(r))
-  const buckets = new Map<string, RoomNode[]>()
+  // 2) 其余房间按所选分类体系（taxonomy）聚合重排。
+  //    分支子空间通用递归挂载（取代原先仅 worklog 的特例）：父在桶段可见时，
+  //    子级挂到父下（可跨桶，如 输出管理 随 数据档案馆 入 system 桶）；
+  //    父被用户隐藏/收编不可见时，子级回落本桶 flat，不丢入口。
+  const rest = all.filter((r) => r.id !== 'home-space' && r.id !== 'home' && isNavVisible(r) && !displayed.has(r.id))
+  const restSet = new Set(rest.map((r) => r.id))
+  const kidsOf = new Map<string, RoomNode[]>()
+  const roots: RoomNode[] = []
   for (const r of rest) {
+    const p = r.branchFrom
+    if (p && restSet.has(p)) {
+      const arr = kidsOf.get(p) ?? []
+      arr.push(r)
+      kidsOf.set(p, arr)
+    } else {
+      roots.push(r)
+    }
+  }
+  const buildNode = (r: RoomNode): NavNode => {
+    displayed.add(r.id)
+    const kids = (kidsOf.get(r.id) ?? [])
+      .sort((a, b) => roomOrder(a.id) - roomOrder(b.id))
+      .map(buildNode)
+    return { ...roomToNode(r), children: kids }
+  }
+  const buckets = new Map<string, RoomNode[]>()
+  for (const r of roots) {
     const key = dimKey(r)
     const arr = buckets.get(key) ?? []
     arr.push(r)
@@ -1421,17 +1456,8 @@ const navTree = computed<NavNode[]>(() => {
   // 应用用户分组头排序覆盖（Item 1：预设/自定义分组可拖动重排）
   const orderedKeys = taxonomy.applyGroupOrderOverride(taxonomy.selectedTaxonomy.value, groupKeys)
   for (const key of orderedKeys) {
-    const rooms = buckets.get(key) ?? []
-    const kids = rooms
-      .sort((a, b) => roomOrder(a.id) - roomOrder(b.id))
-      .map((r) => {
-        // 更漏：把其 branchFrom==='worklog' 的子空间挂上
-        if (r.id === 'worklog') {
-          return { ...roomToNode(r), children: childRoomsOf('worklog').filter(isNavVisible).map(roomToNode) }
-        }
-        return roomToNode(r)
-      })
-    tree.push(buildGroupHead(key, kids))
+    const rooms = (buckets.get(key) ?? []).sort((a, b) => roomOrder(a.id) - roomOrder(b.id))
+    tree.push(buildGroupHead(key, rooms.map(buildNode)))
   }
 
   return tree
@@ -1526,14 +1552,15 @@ function toggleExpand(id: string) {
 }
 // 分组展开/收起带动布局位移，动画结束后重测指示条与边缘渐隐
 watch(expandedIds, () => { nextTick(measureNav); setTimeout(measureNav, 360) })
-// 默认展开分类分组头：挂载即把当前 navTree 中所有 tax-* 头加入展开集（仅追加，尊重手动折叠）
+// 默认展开分类分组头 + 家原点：挂载即把当前 navTree 中所有 tax-* 头与 home-space
+// 加入展开集（仅追加，尊重手动折叠）。家子树还原 4 层后默认展开，结构直接可见。
 watch(
   navTree,
   (tree) => {
     const s = new Set(expandedIds.value)
     let changed = false
     for (const n of tree) {
-      if (n.id.startsWith('tax-') && !s.has(n.id)) {
+      if ((n.id.startsWith('tax-') || n.id === 'home-space') && !s.has(n.id)) {
         s.add(n.id)
         changed = true
       }

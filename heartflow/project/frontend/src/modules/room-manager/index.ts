@@ -13,9 +13,14 @@ export { ROOM_CONFIG_STORAGE_KEY }
 
 /** 为每个房间生成默认配置 */
 function defaultConfig(roomId: string): RoomConfig {
+  // 收编契约（engine/room-graph.ts DEDUPED_ROOM_IDS + nav-dedupe.test.ts）：
+  // defaultNavVisible:false 的房间默认不进侧栏（路由保留、父房间内链可达）。
+  // 此处必须从图读取——此前恒写 visible:true 使 App.vue isNavVisible 形同虚设，
+  // 20 个收编房全部泄漏进侧栏（且与其父形成潜在双重显示）。用户显式Toggle 仍优先。
+  const room = getAllRooms().find((r) => r.id === roomId)
   return {
     roomId,
-    visible: true,
+    visible: room?.defaultNavVisible ?? true,
     customName: null,
     customIcon: null,
     customColor: null,
