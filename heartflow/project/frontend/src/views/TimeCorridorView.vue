@@ -6,240 +6,243 @@
       <div class="tcv-glow tcv-glow--bottom"></div>
     </div>
 
-    <!-- 装饰性顶部 -->
-    <div data-enter class="header-ornament">
-      <span class="orn-line"></span>
-      <span class="orn-diamond">✦</span>
-      <span class="orn-line"></span>
-    </div>
-    <div data-enter class="header-kicker">结晶为光点，在时间轴上铺展</div>
-    <h1 class="tcv-title">时间长廊</h1>
-
-    <!-- 导航栏 -->
-    <div data-enter class="tcv-nav">
-      <button class="tcv-nav-btn" @click="navTo('/timeline')">
-        <span class="tcv-nav-icon">≋</span>
-        <span>时间之河</span>
-      </button>
-      <button class="tcv-nav-btn" @click="navTo('/timeline-index')">
-        <span class="tcv-nav-icon">◉</span>
-        <span>时间线索引</span>
-      </button>
-      <button class="tcv-nav-btn" @click="navTo('/garden')">
-        <span class="tcv-nav-icon">🌷</span>
-        <span>情绪花房</span>
-      </button>
-      <button class="tcv-nav-btn" @click="navTo('/anchor')">
-        <span class="tcv-nav-icon">⚓</span>
-        <span>逐日心锚</span>
-      </button>
-    </div>
-
-    <!-- 统计概览 -->
-    <div data-enter class="tcv-stats" v-if="stats">
-      <div class="tcv-stat-card">
-        <span class="tcv-stat-value">{{ stats.totalCrystals }}</span>
-        <span class="tcv-stat-label">总结晶</span>
-      </div>
-      <div class="tcv-stat-card">
-        <span class="tcv-stat-value">{{ stats.uniqueDays }}</span>
-        <span class="tcv-stat-label">活跃天数</span>
-      </div>
-      <div class="tcv-stat-card">
-        <span class="tcv-stat-value">{{ stats.totalFocusHours }}h</span>
-        <span class="tcv-stat-label">总专注</span>
-      </div>
-      <div class="tcv-stat-card">
-        <span class="tcv-stat-value">{{ stats.avgCrystalsPerDay }}</span>
-        <span class="tcv-stat-label">日均结晶</span>
-      </div>
-    </div>
-
-    <!-- 专注节奏 · 接线 timer 统计孤儿 (INCR-436：今日/本周/本月专注 + 今日完成 + 连续天数) -->
-    <div data-enter class="tcv-focus" v-if="focusStats">
-      <div class="tcv-focus-head">专注节奏</div>
-      <div class="tcv-focus-grid">
-        <div class="tcv-focus-card">
-          <span class="tcv-focus-value">{{ focusStats.todayMinutes }}<small>min</small></span>
-          <span class="tcv-focus-label">今日专注</span>
-        </div>
-        <div class="tcv-focus-card">
-          <span class="tcv-focus-value">{{ focusStats.weekHours }}<small>h</small></span>
-          <span class="tcv-focus-label">本周专注</span>
-        </div>
-        <div class="tcv-focus-card">
-          <span class="tcv-focus-value">{{ focusStats.monthHours }}<small>h</small></span>
-          <span class="tcv-focus-label">本月专注</span>
-        </div>
-        <div class="tcv-focus-card">
-          <span class="tcv-focus-value">{{ focusStats.todayCompleted }}</span>
-          <span class="tcv-focus-label">今日完成</span>
-        </div>
-        <div class="tcv-focus-card">
-          <span class="tcv-focus-value">{{ focusStats.streak }}</span>
-          <span class="tcv-focus-label">连续天数</span>
-        </div>
-      </div>
-      <p class="tcv-focus-tip" v-if="focusStats.longBreakDue">✦ 今日已完成 {{ focusStats.todayCompleted }} 个番茄，建议来一场长休息</p>
-    </div>
-
-    <!-- 时间感知·呈现（INCR-562：市面借鉴反哺 · 规格时间/精力节律群 #5/#17/#61/#63/#64） -->
-    <section data-enter class="tcv-perception" v-if="hasPerceptionData">
-      <div class="section-label-row">
-        <span class="section-label">时间感知 · 呈现</span>
-        <span class="section-note">只呈现，不评判</span>
-      </div>
-
-      <!-- #5 90min 超日节律：专注启动时段分布 -->
-      <div class="tp-card">
-        <div class="tp-label">你常在哪些时段启动专注</div>
-        <div class="tp-note">#5 超日节律 · 启动时刻的自身分布</div>
-        <div class="tp-hours">
-          <div v-for="b in ultradianBars" :key="b.hour" class="tp-hour" :title="`${b.hour}时 · ${b.count}`">
-            <span class="tp-hour-bar" :style="{ height: b.h + '%' }"></span>
-            <span class="tp-hour-tick" v-if="b.hour % 6 === 0">{{ b.hour }}</span>
+    <!-- 统一房间壳层：RoomLayout 提供标准化头部（装饰菱形 / 标题 / 眉标 / 副标题），
+         取代原 bespoke 装饰性顶部；统计卡片上提 RoomHeader #meta 子头位 -->
+    <RoomLayout
+      title="时间长廊"
+      kicker="时间 · 万象"
+      subtitle="结晶为光点，在时间轴上铺展"
+      :ornament="true"
+      data-enter
+    >
+      <!-- 统计概览（原 tcv-stats 上提 RoomHeader #meta 子头位） -->
+      <template #meta>
+        <div data-enter class="tcv-stats" v-if="stats">
+          <div class="tcv-stat-card">
+            <span class="tcv-stat-value">{{ stats.totalCrystals }}</span>
+            <span class="tcv-stat-label">总结晶</span>
+          </div>
+          <div class="tcv-stat-card">
+            <span class="tcv-stat-value">{{ stats.uniqueDays }}</span>
+            <span class="tcv-stat-label">活跃天数</span>
+          </div>
+          <div class="tcv-stat-card">
+            <span class="tcv-stat-value">{{ stats.totalFocusHours }}h</span>
+            <span class="tcv-stat-label">总专注</span>
+          </div>
+          <div class="tcv-stat-card">
+            <span class="tcv-stat-value">{{ stats.avgCrystalsPerDay }}</span>
+            <span class="tcv-stat-label">日均结晶</span>
           </div>
         </div>
-        <div class="tp-stats">
-          <span>峰值 {{ peakHoursLabel }}</span>
-          <span>跨度 {{ spanLabel }}</span>
-        </div>
+      </template>
+
+      <!-- 导航栏 -->
+      <div data-enter class="tcv-nav">
+        <button class="tcv-nav-btn" @click="navTo('/timeline')">
+          <span class="tcv-nav-icon">≋</span>
+          <span>时间之河</span>
+        </button>
+        <button class="tcv-nav-btn" @click="navTo('/timeline-index')">
+          <span class="tcv-nav-icon">◉</span>
+          <span>时间线索引</span>
+        </button>
+        <button class="tcv-nav-btn" @click="navTo('/garden')">
+          <span class="tcv-nav-icon">🌷</span>
+          <span>情绪花房</span>
+        </button>
+        <button class="tcv-nav-btn" @click="navTo('/anchor')">
+          <span class="tcv-nav-icon">⚓</span>
+          <span>逐日心锚</span>
+        </button>
       </div>
 
-      <!-- #17 个性化昼夜余弦节律：实际起伏 vs 余弦模板吻合度 -->
-      <div class="tp-card">
-        <div class="tp-label">你专注时段的起伏</div>
-        <div class="tp-note">#17 昼夜余弦 · 与你自身节律的吻合度</div>
-        <div class="tp-stats">
-          <span>峰值昼相 {{ circadian.dayPhase }}</span>
-          <span>吻合度 {{ alignmentPct }}%</span>
-        </div>
-      </div>
-
-      <!-- #61 时间碎片化损耗：专注块构成 + 同日间隔 -->
-      <div class="tp-card">
-        <div class="tp-label">你的专注块构成</div>
-        <div class="tp-note">#61 碎片化 · 长度分布与同日间隔</div>
-        <div class="tp-durs">
-          <div v-for="d in durationBars" :key="d.label" class="tp-dur">
-            <span class="tp-dur-bar" :style="{ width: Math.round(d.share * 100) + '%' }"></span>
-            <span class="tp-dur-label">{{ d.label }}</span>
-            <span class="tp-dur-pct">{{ Math.round(d.share * 100) }}%</span>
+      <!-- 专注节奏 · 接线 timer 统计孤儿 (INCR-436：今日/本周/本月专注 + 今日完成 + 连续天数) -->
+      <div data-enter class="tcv-focus" v-if="focusStats">
+        <div class="tcv-focus-head">专注节奏</div>
+        <div class="tcv-focus-grid">
+          <div class="tcv-focus-card">
+            <span class="tcv-focus-value">{{ focusStats.todayMinutes }}<small>min</small></span>
+            <span class="tcv-focus-label">今日专注</span>
+          </div>
+          <div class="tcv-focus-card">
+            <span class="tcv-focus-value">{{ focusStats.weekHours }}<small>h</small></span>
+            <span class="tcv-focus-label">本周专注</span>
+          </div>
+          <div class="tcv-focus-card">
+            <span class="tcv-focus-value">{{ focusStats.monthHours }}<small>h</small></span>
+            <span class="tcv-focus-label">本月专注</span>
+          </div>
+          <div class="tcv-focus-card">
+            <span class="tcv-focus-value">{{ focusStats.todayCompleted }}</span>
+            <span class="tcv-focus-label">今日完成</span>
+          </div>
+          <div class="tcv-focus-card">
+            <span class="tcv-focus-value">{{ focusStats.streak }}</span>
+            <span class="tcv-focus-label">连续天数</span>
           </div>
         </div>
-        <div class="tp-stats">
-          <span>碎片占比 {{ shortSharePct }}%</span>
-          <span>均长 {{ avgSessionMin }}min</span>
-          <span>最长 {{ longestMin }}min</span>
-          <span v-if="avgGapMin !== null">同日间隔 {{ avgGapMin }}min</span>
-        </div>
+        <p class="tcv-focus-tip" v-if="focusStats.longBreakDue">✦ 今日已完成 {{ focusStats.todayCompleted }} 个番茄，建议来一场长休息</p>
       </div>
 
-      <!-- #63 时间稀缺感知：近期每日专注投入 -->
-      <div class="tp-card">
-        <div class="tp-label">你近期每天投入多少专注</div>
-        <div class="tp-note">#63 稀缺感知 · 近 {{ scarcity.windowDays }} 日逐日铺开</div>
-        <div class="tp-days">
-          <div v-for="b in scarcityBars" :key="b.key" class="tp-day" :title="`${b.key} · ${b.minutes}min`">
-            <span class="tp-day-bar" :style="{ height: b.h + '%' }"></span>
+      <!-- 时间感知·呈现（INCR-562：市面借鉴反哺 · 规格时间/精力节律群 #5/#17/#61/#63/#64） -->
+      <section data-enter class="tcv-perception" v-if="hasPerceptionData">
+        <div class="section-label-row">
+          <span class="section-label">时间感知 · 呈现</span>
+          <span class="section-note">只呈现，不评判</span>
+        </div>
+
+        <!-- #5 90min 超日节律：专注启动时段分布 -->
+        <div class="tp-card">
+          <div class="tp-label">你常在哪些时段启动专注</div>
+          <div class="tp-note">#5 超日节律 · 启动时刻的自身分布</div>
+          <div class="tp-hours">
+            <div v-for="b in ultradianBars" :key="b.hour" class="tp-hour" :title="`${b.hour}时 · ${b.count}`">
+              <span class="tp-hour-bar" :style="{ height: b.h + '%' }"></span>
+              <span class="tp-hour-tick" v-if="b.hour % 6 === 0">{{ b.hour }}</span>
+            </div>
+          </div>
+          <div class="tp-stats">
+            <span>峰值 {{ peakHoursLabel }}</span>
+            <span>跨度 {{ spanLabel }}</span>
           </div>
         </div>
-        <div class="tp-stats">
-          <span>日均 {{ scarcityAvgMin }}min</span>
-          <span>活跃 {{ scarcity.activeDays }} 天</span>
-          <span>连续 {{ scarcity.recentActiveStreak }} 天</span>
-        </div>
-      </div>
 
-      <!-- #64 时间熵：专注领域分布 -->
-      <div class="tp-card">
-        <div class="tp-label">专注领域的铺开度</div>
-        <div class="tp-note">#64 时间熵 · 只呈现分散度，不评好坏</div>
-        <div class="tp-stats">
-          <span>熵 {{ entropyBitsStr }} bit</span>
-          <span>归一化 {{ entropyNormPct }}%</span>
-        </div>
-        <div class="tp-entropy" v-if="entropyBars.length">
-          <div v-for="b in entropyBars" :key="b.key" class="entropy-row">
-            <span class="entropy-label">{{ b.key }}</span>
-            <span class="entropy-bar"><i :style="{ width: Math.round(b.share * 100) + '%' }"></i></span>
-            <span class="entropy-pct">{{ Math.round(b.share * 100) }}%</span>
+        <!-- #17 个性化昼夜余弦节律：实际起伏 vs 余弦模板吻合度 -->
+        <div class="tp-card">
+          <div class="tp-label">你专注时段的起伏</div>
+          <div class="tp-note">#17 昼夜余弦 · 与你自身节律的吻合度</div>
+          <div class="tp-stats">
+            <span>峰值昼相 {{ circadian.dayPhase }}</span>
+            <span>吻合度 {{ alignmentPct }}%</span>
           </div>
         </div>
+
+        <!-- #61 时间碎片化损耗：专注块构成 + 同日间隔 -->
+        <div class="tp-card">
+          <div class="tp-label">你的专注块构成</div>
+          <div class="tp-note">#61 碎片化 · 长度分布与同日间隔</div>
+          <div class="tp-durs">
+            <div v-for="d in durationBars" :key="d.label" class="tp-dur">
+              <span class="tp-dur-bar" :style="{ width: Math.round(d.share * 100) + '%' }"></span>
+              <span class="tp-dur-label">{{ d.label }}</span>
+              <span class="tp-dur-pct">{{ Math.round(d.share * 100) }}%</span>
+            </div>
+          </div>
+          <div class="tp-stats">
+            <span>碎片占比 {{ shortSharePct }}%</span>
+            <span>均长 {{ avgSessionMin }}min</span>
+            <span>最长 {{ longestMin }}min</span>
+            <span v-if="avgGapMin !== null">同日间隔 {{ avgGapMin }}min</span>
+          </div>
+        </div>
+
+        <!-- #63 时间稀缺感知：近期每日专注投入 -->
+        <div class="tp-card">
+          <div class="tp-label">你近期每天投入多少专注</div>
+          <div class="tp-note">#63 稀缺感知 · 近 {{ scarcity.windowDays }} 日逐日铺开</div>
+          <div class="tp-days">
+            <div v-for="b in scarcityBars" :key="b.key" class="tp-day" :title="`${b.key} · ${b.minutes}min`">
+              <span class="tp-day-bar" :style="{ height: b.h + '%' }"></span>
+            </div>
+          </div>
+          <div class="tp-stats">
+            <span>日均 {{ scarcityAvgMin }}min</span>
+            <span>活跃 {{ scarcity.activeDays }} 天</span>
+            <span>连续 {{ scarcity.recentActiveStreak }} 天</span>
+          </div>
+        </div>
+
+        <!-- #64 时间熵：专注领域分布 -->
+        <div class="tp-card">
+          <div class="tp-label">专注领域的铺开度</div>
+          <div class="tp-note">#64 时间熵 · 只呈现分散度，不评好坏</div>
+          <div class="tp-stats">
+            <span>熵 {{ entropyBitsStr }} bit</span>
+            <span>归一化 {{ entropyNormPct }}%</span>
+          </div>
+          <div class="tp-entropy" v-if="entropyBars.length">
+            <div v-for="b in entropyBars" :key="b.key" class="entropy-row">
+              <span class="entropy-label">{{ b.key }}</span>
+              <span class="entropy-bar"><i :style="{ width: Math.round(b.share * 100) + '%' }"></i></span>
+              <span class="entropy-pct">{{ Math.round(b.share * 100) }}%</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 天文日历 · 观星时节（INCR-05：让时间/星空看得见，纯本地计算） -->
+      <div data-enter class="tcv-astro">
+        <AstronomyPanel />
+        <!-- 月相历 · 逐月观星（timeline/astronomy 引擎：逐日月相+流星雨峰值，INCR-193） -->
+        <AstronomyCalendarPanel />
+        <!-- 今夜观测计划（observing/observation-plan 引擎：月相/时段/深空/行星分时建议+观星指数，INCR-216） -->
+        <ObservationPlanPanel />
       </div>
-    </section>
 
-    <!-- 天文日历 · 观星时节（INCR-05：让时间/星空看得见，纯本地计算） -->
-    <div data-enter class="tcv-astro">
-      <AstronomyPanel />
-      <!-- 月相历 · 逐月观星（timeline/astronomy 引擎：逐日月相+流星雨峰值，INCR-193） -->
-      <AstronomyCalendarPanel />
-      <!-- 今夜观测计划（observing/observation-plan 引擎：月相/时段/深空/行星分时建议+观星指数，INCR-216） -->
-      <ObservationPlanPanel />
-    </div>
-
-    <!-- 历史上的今天 · 公共历史事件库（on-this-day 引擎，INCR-510） -->
-    <div data-enter class="tcv-otd">
-      <OnThisDayPanel />
-    </div>
-
-    <!-- 时间星图 · 赤道→地平投影 / 四季回溯（sky 引擎，INCR-185） -->
-    <div data-enter class="tcv-skygaze">
-      <SkyGazePanel />
-      <!-- 观星地点库 · 精选暗夜/观星地，设为观测地驱动上方星图（INCR-511） -->
-      <StargazingSpotsPanel />
-      <!-- 月面地名导览 · 月海/环形山正交投影（sky/moon-atlas 引擎，INCR-512） -->
-      <MoonAtlasPanel />
-    </div>
-
-    <!-- 生命刻度 · 生之时/死之时/里程碑（life-epoch 引擎，INCR-211） -->
-    <div data-enter class="tcv-lifeepoch">
-      <LifeEpochPanel />
-
-      <!-- 生命格子（Life in Weeks 借鉴 · 复用 life-epoch 配置，只呈现不评判） -->
-      <LifeGridPanel />
-    </div>
-
-    <!-- 时光胶囊 · 接入已存在的 modules/capsule（本地私有/沉默默认/允许未定义） -->
-    <section data-enter class="tcv-capsule">
-      <header class="tcv-capsule-head">
-        <span class="tcv-capsule-title">🕰 时光胶囊</span>
-        <span class="tcv-capsule-count">封存 {{ sealed.length }} · 今日可开启 {{ openableCapsules.length }}</span>
-        <button class="tcv-capsule-go" @click="navTo('/capsule')">前往胶囊阁 →</button>
-      </header>
-
-      <div class="tcv-capsule-body">
-        <ul class="tcv-capsule-list" v-if="openableCapsules.length">
-          <li v-for="c in openableCapsules" :key="c.id" class="tcv-capsule-item">
-            <span class="tcv-capsule-name">{{ c.title }}</span>
-            <span class="tcv-capsule-hint">已到开启日</span>
-            <button class="tcv-capsule-open" @click="openCapsule(c.id)">开启</button>
-          </li>
-        </ul>
-        <p class="tcv-capsule-empty" v-else>暂无今日可开启的胶囊，写一封给未来的信并封存吧。</p>
-
-        <form class="tcv-capsule-form" @submit.prevent="handleCreateCapsule">
-          <input
-            class="tcv-capsule-input"
-            v-model="newCapsuleTitle"
-            type="text"
-            placeholder="给未来的自己写点什么…"
-            maxlength="60"
-          />
-          <input class="tcv-capsule-date" v-model="newCapsuleDate" type="date" />
-          <button
-            class="tcv-capsule-submit"
-            type="submit"
-            :disabled="!newCapsuleTitle.trim() || !newCapsuleDate"
-          >封存</button>
-        </form>
+      <!-- 历史上的今天 · 公共历史事件库（on-this-day 引擎，INCR-510） -->
+      <div data-enter class="tcv-otd">
+        <OnThisDayPanel />
       </div>
-    </section>
 
-    <!-- 时间长廊组件 -->
-    <div data-enter class="tcv-corridor-container">
-      <TimeCorridor :sessionMap="sessionMap" />
-    </div>
+      <!-- 时间星图 · 赤道→地平投影 / 四季回溯（sky 引擎，INCR-185） -->
+      <div data-enter class="tcv-skygaze">
+        <SkyGazePanel />
+        <!-- 观星地点库 · 精选暗夜/观星地，设为观测地驱动上方星图（INCR-511） -->
+        <StargazingSpotsPanel />
+        <!-- 月面地名导览 · 月海/环形山正交投影（sky/moon-atlas 引擎，INCR-512） -->
+        <MoonAtlasPanel />
+      </div>
+
+      <!-- 生命刻度 · 生之时/死之时/里程碑（life-epoch 引擎，INCR-211） -->
+      <div data-enter class="tcv-lifeepoch">
+        <LifeEpochPanel />
+
+        <!-- 生命格子（Life in Weeks 借鉴 · 复用 life-epoch 配置，只呈现不评判） -->
+        <LifeGridPanel />
+      </div>
+
+      <!-- 时光胶囊 · 接入已存在的 modules/capsule（本地私有/沉默默认/允许未定义） -->
+      <section data-enter class="tcv-capsule">
+        <header class="tcv-capsule-head">
+          <span class="tcv-capsule-title">🕰 时光胶囊</span>
+          <span class="tcv-capsule-count">封存 {{ sealed.length }} · 今日可开启 {{ openableCapsules.length }}</span>
+          <button class="tcv-capsule-go" @click="navTo('/capsule')">前往胶囊阁 →</button>
+        </header>
+
+        <div class="tcv-capsule-body">
+          <ul class="tcv-capsule-list" v-if="openableCapsules.length">
+            <li v-for="c in openableCapsules" :key="c.id" class="tcv-capsule-item">
+              <span class="tcv-capsule-name">{{ c.title }}</span>
+              <span class="tcv-capsule-hint">已到开启日</span>
+              <button class="tcv-capsule-open" @click="openCapsule(c.id)">开启</button>
+            </li>
+          </ul>
+          <p class="tcv-capsule-empty" v-else>暂无今日可开启的胶囊，写一封给未来的信并封存吧。</p>
+
+          <form class="tcv-capsule-form" @submit.prevent="handleCreateCapsule">
+            <input
+              class="tcv-capsule-input"
+              v-model="newCapsuleTitle"
+              type="text"
+              placeholder="给未来的自己写点什么…"
+              maxlength="60"
+            />
+            <input class="tcv-capsule-date" v-model="newCapsuleDate" type="date" />
+            <button
+              class="tcv-capsule-submit"
+              type="submit"
+              :disabled="!newCapsuleTitle.trim() || !newCapsuleDate"
+            >封存</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- 时间长廊组件 -->
+      <div data-enter class="tcv-corridor-container">
+        <TimeCorridor :sessionMap="sessionMap" />
+      </div>
+    </RoomLayout>
   </div>
 </template>
 
@@ -247,6 +250,7 @@
 import { ref, computed, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { useViewEntrance } from '../composables/useViewEntrance'
+import RoomLayout from '../components/RoomLayout.vue'
 import { storage, storageVersion } from '../engine/storage'
 import TimeCorridor from '../components/TimeCorridor.vue'
 import AstronomyPanel from '../components/AstronomyPanel.vue'
@@ -458,62 +462,14 @@ function navTo(path: string) {
   background: var(--accent);
 }
 
-/* ---- 装饰性顶部 ---- */
-.header-ornament {
-  position: relative;
-  z-index: var(--hf-z-raised);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--hf-s-md);
-  padding: var(--hf-s-3xl) var(--hf-s-3xl) 0;
-  flex-shrink: 0;
-}
-
-.orn-line {
-  display: block;
-  width: 60px;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(var(--accent-rgb), 0.25), transparent);
-}
-
-.orn-diamond {
-  font-size: var(--hf-f-micro);
-  color: rgba(var(--accent-rgb), 0.4);
-}
-
-.header-kicker {
-  position: relative;
-  z-index: var(--hf-z-raised);
-  text-align: center;
-  font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.3);
-  letter-spacing: 4px;
-  margin-top: var(--hf-s-sm);
-  flex-shrink: 0;
-}
-
-.tcv-title {
-  position: relative;
-  z-index: var(--hf-z-raised);
-  text-align: center;
-  font-family: var(--font-heading-en);
-  font-size: var(--hf-f-3xl);
-  font-weight: var(--hf-fw-regular);
-  color: rgba(var(--accent-rgb), 0.75);
-  letter-spacing: 6px;
-  margin-top: var(--hf-s-xs);
-  flex-shrink: 0;
-}
-
 /* ---- 导航栏 ---- */
+/* 统一壳层接入：水平 padding 移交 .room-layout__body，margin-top 保持与头部子头位的间距
+   （与 Timeline hub-nav 同款处理） */
 .tcv-nav {
-  position: relative;
-  z-index: var(--hf-z-raised);
   display: flex;
   justify-content: center;
   gap: var(--hf-s-sm);
-  padding: var(--hf-s-lg) var(--hf-s-3xl) 0;
+  margin-top: var(--hf-s-md);
   flex-shrink: 0;
 }
 
@@ -541,14 +497,12 @@ function navTo(path: string) {
 }
 
 /* ---- 统计卡片 ---- */
+/* 统一壳层接入：上提 RoomHeader #meta 子头位，padding/position/z-index 移交壳层 */
 .tcv-stats {
-  position: relative;
-  z-index: var(--hf-z-raised);
   display: flex;
   justify-content: center;
   gap: var(--hf-s-md);
-  padding: var(--hf-s-lg) var(--hf-s-3xl) 0;
-  flex-shrink: 0;
+  flex-wrap: wrap;
 }
 
 .tcv-stat-card {
@@ -577,10 +531,12 @@ function navTo(path: string) {
 }
 
 /* ---- 专注节奏（INCR-436） ---- */
+/* 统一壳层接入：水平 margin（24px）与顶部 margin 移交 .room-layout__body
+   （body padding 24px 与原水平 margin 值守恒；纵向由 body gap 20px 承担） */
 .tcv-focus {
   position: relative;
   z-index: var(--hf-z-raised);
-  margin: var(--hf-s-lg) var(--hf-s-2xl) 0;
+  margin: 0;
   padding: var(--hf-s-md) var(--hf-s-lg);
   border-radius: var(--hf-r-md);
   background: var(--bg-card);
@@ -641,11 +597,12 @@ function navTo(path: string) {
 }
 
 /* ---- 时间长廊容器 ---- */
+/* 统一壳层接入：margin 移交 body（flex:1 伸缩链经壳层 flex:1 1 auto 恢复，见文件末壳层规则） */
 .tcv-corridor-container {
   position: relative;
   z-index: var(--hf-z-raised);
   flex: 1;
-  margin: var(--hf-s-lg) var(--hf-s-2xl) var(--hf-s-lg);
+  margin: 0;
   border-radius: var(--hf-r-md);
   background: var(--bg-card);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
@@ -654,24 +611,27 @@ function navTo(path: string) {
 }
 
 /* ---- 天文日历（INCR-05） ---- */
+/* 统一壳层接入：margin 移交 .room-layout__body */
 .tcv-astro {
   position: relative;
   z-index: var(--hf-z-raised);
-  margin: var(--hf-s-lg) var(--hf-s-2xl) 0;
+  margin: 0;
 }
 
 /* ---- 生命刻度（INCR-211） ---- */
+/* 统一壳层接入：margin 移交 .room-layout__body */
 .tcv-lifeepoch {
   position: relative;
   z-index: var(--hf-z-raised);
-  margin: var(--hf-s-lg) var(--hf-s-2xl) 0;
+  margin: 0;
 }
 
 /* ---- 时光胶囊面板 ---- */
+/* 统一壳层接入：margin 移交 .room-layout__body */
 .tcv-capsule {
   position: relative;
   z-index: var(--hf-z-raised);
-  margin: var(--hf-s-lg) var(--hf-s-2xl) 0;
+  margin: 0;
   padding: var(--hf-s-md) var(--hf-s-lg);
   border-radius: var(--hf-r-md);
   background: var(--bg-card);
@@ -815,10 +775,11 @@ function navTo(path: string) {
 }
 
 /* ---- 时间感知·呈现（INCR-562） ---- */
+/* 统一壳层接入：margin 移交 .room-layout__body */
 .tcv-perception {
   position: relative;
   z-index: var(--hf-z-raised);
-  margin: var(--hf-s-lg) var(--hf-s-2xl) 0;
+  margin: 0;
   padding: var(--hf-s-md) var(--hf-s-lg);
   border-radius: var(--hf-r-md);
   background: var(--bg-card);
@@ -1011,5 +972,17 @@ function navTo(path: string) {
   width: 34px;
   text-align: right;
   color: rgba(var(--accent-rgb), 0.4);
+}
+
+/* ---- 统一房间壳层接入（RoomLayout）----
+   ① 整壳抬升到氛围背景 .tcv-ambient（z-base）之上——原各 section 逐一 z-raised，
+      壳层头部位无 z-index 会被氛围层（position:absolute + z-index）盖住；
+   ② flex:1 1 auto 恢复伸缩链：根(flex column) → 壳 → body → .tcv-corridor-container(flex:1)
+      → TimeCorridor(height:100%)。缺此规则时壳层不随根伸缩，内容短于视口时长廊容器不充盈。
+   特异性 .time-corridor-view[data-v] :deep(x) = (0,3,0) 稳赢 RoomLayout scoped (0,2,0) */
+.time-corridor-view :deep(.room-layout) {
+  position: relative;
+  z-index: var(--hf-z-raised);
+  flex: 1 1 auto;
 }
 </style>
