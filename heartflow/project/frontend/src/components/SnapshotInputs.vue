@@ -74,8 +74,17 @@ function toggleEmotion(snap: MeditationSnapshot, t: EmotionType) {
 </template>
 
 <style scoped>
+/* W2：本组件被包在 .snapshot-card 内，该卡片背景是 --hf-overlay-white-12
+   （= rgba(255,255,255,.7)）叠在深色玻璃面板上，实测底色 rgb(188,187,185) —— 是浅底，
+   且因叠加比例固定而跨主题恒浅，所以这里**不能**用随主题翻转的 --text-* 令牌
+   （深底主题下令牌是浅色，落在这张浅卡片上只有 2.2:1）。
+   原先这套 Tailwind 灰虽是按浅底选的，但选得过浅：#9ca3af 仅 1.34:1、
+   #6b7280 2.56:1、#4b5563 3.98:1，全都不达正文 4.5:1。
+   收敛为在该底色上实测达标的两档：#1f2937 主文字（7.73:1）、#374151 次要（5.42:1）。
+   注意：只有 .snapshot-card 内部是浅底；.panel-subtitle / .btn-ghost 在卡片之外的
+   深色玻璃上，是另一套口径（见 MeditationCheckinPanel.vue），勿混用。 */
 .snapshot-form .field { margin-top: var(--hf-s-md); }
-.field-label { font-size: var(--hf-f-xs); color: #9ca3af; display: block; margin-bottom: var(--hf-s-xs); }
+.field-label { font-size: var(--hf-f-xs); color: #374151; display: block; margin-bottom: var(--hf-s-xs); }
 
 .slider-row {
   display: flex;
@@ -83,7 +92,7 @@ function toggleEmotion(snap: MeditationSnapshot, t: EmotionType) {
   gap: var(--hf-s-sm);
   margin-bottom: var(--hf-s-sm);
 }
-.slider-label { font-size: var(--hf-f-xs); color: #4b5563; width: 32px; flex-shrink: 0; }
+.slider-label { font-size: var(--hf-f-xs); color: #374151; width: 32px; flex-shrink: 0; }
 .slider-track { display: flex; gap: var(--hf-s-xs); flex: 1; }
 .slider-dot {
   width: 24px; height: 24px;
@@ -91,13 +100,16 @@ function toggleEmotion(snap: MeditationSnapshot, t: EmotionType) {
   border: 1px solid rgba(var(--hf-black-rgb), 0.1);
   background: rgba(var(--hf-white-rgb), 0.6);
   font-size: var(--hf-f-xs);
-  color: #9ca3af;
+  color: #374151;
   cursor: pointer;
   display: flex; align-items: center; justify-content: center;
   transition: all var(--hf-motion-sm);
 }
-.slider-dot.active { background: rgba(99, 102, 241, 0.25); color: #6366f1; border-color: rgba(99,102,241,0.3); }
-.slider-dot.current { background: #6366f1; color: white; border-color: #6366f1; }
+/* .active 底为 rgba(99,102,241,.25) 叠加（约 rgb(166,165,199)），#6366f1 在上仅 1.89:1；
+   #312e81 → 4.80:1。.current 是反色（白字），须压深底色：#6366f1 的白字仅 4.48:1
+   （差 0.02 不达标），#4f46e5 → 6.29:1。 */
+.slider-dot.active { background: rgba(99, 102, 241, 0.25); color: #312e81; border-color: rgba(99,102,241,0.3); }
+.slider-dot.current { background: #4f46e5; color: white; border-color: #4f46e5; }
 
 .emotion-picker { display: flex; flex-wrap: wrap; gap: var(--hf-s-xs); }
 .emo-chip {
@@ -106,13 +118,13 @@ function toggleEmotion(snap: MeditationSnapshot, t: EmotionType) {
   font-size: var(--hf-f-xs);
   border: 1px solid var(--hf-overlay-black-2);
   background: var(--hf-overlay-white-12);
-  color: #4b5563;
+  color: #374151;
   cursor: pointer;
 }
 .emo-chip.active {
   background: rgba(99, 102, 241, 0.2);
   border-color: rgba(99,102,241,0.4);
-  color: #4f46e5;
+  color: #312e81;
 }
 
 .body-tags { display: flex; flex-wrap: wrap; gap: var(--hf-s-xs); }
@@ -122,12 +134,14 @@ function toggleEmotion(snap: MeditationSnapshot, t: EmotionType) {
   font-size: var(--hf-f-xs);
   border: 1px solid var(--hf-overlay-black-1);
   background: rgba(var(--hf-white-rgb), 0.6);
-  color: #6b7280;
+  color: #374151;
   cursor: pointer;
 }
+/* .active 底为 rgba(16,185,129,.15) 叠加（约 rgb(196,222,212)），#047857 仅 3.85:1；
+   #065f46 → 5.40:1。 */
 .body-chip.active {
   background: rgba(16, 185, 129, 0.15);
   border-color: rgba(16,185,129,0.4);
-  color: #047857;
+  color: #065f46;
 }
 </style>

@@ -119,7 +119,14 @@ function resetAll() {
 
 .panel-header { margin-bottom: var(--hf-s-lg); }
 .panel-title { font-size: var(--hf-f-md); font-weight: var(--hf-fw-medium); margin: 0 0 var(--hf-s-xs); }
-.panel-subtitle { font-size: var(--hf-f-xs); color: #6b7280; margin: 0; }
+/* W2：本面板的 --glass-bg 被全局覆写为深褐 rgba(36,30,23,.86)，且**浅底主题下不翻转**
+   （实测深底 rgb(32,27,22)、浅底 rgb(65,60,53)，两态都是深色）—— 这是一块「恒深」面板。
+   因此这里的文字必须「恒亮」：--text-secondary 在浅底会翻成墨色（实测 1.57:1，比原来的
+   #6b7280 还差），--hf-ink-*-rgb 同理会翻墨。只有 --hf-white-rgb 在浅底段未被重定义、
+   恒为 255,255,255，故统一用它的 alpha 通道。
+   注意 panel-subtitle 位于 panel-header（玻璃面板本体之内、快照卡片之外），
+   与 .snapshot-title 所处的浅色 .snapshot-card 不是同一底色，两套灰阶不能混用。 */
+.panel-subtitle { font-size: var(--hf-f-xs); color: rgba(var(--hf-white-rgb), 0.72); margin: 0; }
 
 .checkin-pair {
   display: grid;
@@ -141,7 +148,7 @@ function resetAll() {
 .snapshot-title {
   font-size: var(--hf-f-sm);
   font-weight: var(--hf-fw-medium);
-  color: #4b5563;
+  color: #1f2937;
   margin-bottom: var(--hf-s-md);
   padding-bottom: var(--hf-s-sm);
   border-bottom: 1px solid var(--hf-overlay-black-1);
@@ -156,7 +163,8 @@ function resetAll() {
 .btn-primary {
   padding: var(--hf-s-sm) var(--hf-s-xl);
   border-radius: var(--hf-r-badge);
-  background: #6366f1;
+  /* W2：白字在 #6366f1 上仅 4.48:1（差 0.02），压深底色到 #4f46e5 → 6.29:1 */
+  background: #4f46e5;
   color: white;
   border: none;
   cursor: pointer;
@@ -166,7 +174,8 @@ function resetAll() {
   padding: var(--hf-s-sm) var(--hf-s-lg);
   border-radius: var(--hf-r-badge);
   background: transparent;
-  color: #9ca3af;
+  /* 同 panel-subtitle：透明底即那块恒深的玻璃面板本体 */
+  color: rgba(var(--hf-white-rgb), 0.72);
   border: 1px solid var(--hf-overlay-black-2);
   cursor: pointer;
   font-size: var(--hf-f-xs);
@@ -178,17 +187,20 @@ function resetAll() {
   background: rgba(99, 102, 241, 0.08);
   border-radius: var(--hf-r-md);
 }
-.diff-heading { font-size: var(--hf-f-xs); color: #6366f1; margin-bottom: var(--hf-s-sm); }
+/* diff-box 底为 rgba(99,102,241,.08) 叠在深色玻璃上（约 rgb(37,33,40)），仍是深色，
+   原先的深灰/深靛蓝（#4b5563、#312e81）在这里只有 2.1:1 上下；三处同属「恒深」语境，
+   与上面一致走 --hf-white-rgb 恒白通道（标题 0.85，正文 0.72）。 */
+.diff-heading { font-size: var(--hf-f-xs); color: rgba(var(--hf-white-rgb), 0.85); margin-bottom: var(--hf-s-sm); }
 .fact-list { margin: 0; padding: 0; list-style: none; }
 .fact-list li {
   font-size: var(--hf-f-sm);
-  color: #4b5563;
+  color: rgba(var(--hf-white-rgb), 0.72);
   padding: var(--hf-s-xxs) 0;
   font-variant-numeric: tabular-nums;
 }
 .diff-empty {
   text-align: center;
-  color: #9ca3af;
+  color: rgba(var(--hf-white-rgb), 0.72);
   font-size: var(--hf-f-xs);
 }
 </style>
