@@ -151,7 +151,7 @@ function shortDate(iso: string): string {
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-semibold);
   letter-spacing: 1px;
-  color: rgba(240, 242, 255, 0.88);
+  color: rgba(var(--hf-ink-azure-240-242-255-rgb), 0.88);
 }
 
 .oap-badge {
@@ -175,7 +175,7 @@ function shortDate(iso: string): string {
   margin: 0;
   font-size: var(--hf-f-xs);
   line-height: 1.8;
-  color: rgba(240, 242, 255, 0.55);
+  color: rgba(var(--hf-ink-azure-240-242-255-rgb), 0.55);
 }
 
 .oap-block {
@@ -189,7 +189,7 @@ function shortDate(iso: string): string {
   font-size: var(--hf-f-xs);
   font-weight: var(--hf-fw-medium);
   letter-spacing: 1px;
-  color: rgba(240, 242, 255, 0.6);
+  color: rgba(var(--hf-ink-azure-240-242-255-rgb), 0.6);
 }
 
 .oap-grid {
@@ -212,7 +212,7 @@ function shortDate(iso: string): string {
 .oap-cell b {
   font-size: var(--hf-f-md);
   font-weight: var(--hf-fw-semibold);
-  color: rgba(240, 242, 255, 0.88);
+  color: rgba(var(--hf-ink-azure-240-242-255-rgb), 0.88);
   font-variant-numeric: tabular-nums;
   max-width: 100%;
   overflow: hidden;
@@ -223,7 +223,7 @@ function shortDate(iso: string): string {
 .oap-cell span {
   font-size: var(--hf-f-micro);
   letter-spacing: 0.5px;
-  color: rgba(240, 242, 255, 0.4);
+  color: rgba(var(--hf-ink-azure-240-242-255-rgb), 0.4);
 }
 
 .oap-channels {
@@ -241,7 +241,7 @@ function shortDate(iso: string): string {
 .oap-channel-label {
   flex: 0 0 92px;
   font-size: var(--hf-f-xs);
-  color: rgba(240, 242, 255, 0.7);
+  color: rgba(var(--hf-ink-azure-240-242-255-rgb), 0.7);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -264,7 +264,7 @@ function shortDate(iso: string): string {
 .oap-channel-val {
   flex: 0 0 auto;
   font-size: var(--hf-f-xs);
-  color: rgba(240, 242, 255, 0.5);
+  color: rgba(var(--hf-ink-azure-240-242-255-rgb), 0.5);
   font-variant-numeric: tabular-nums;
   min-width: 78px;
   text-align: right;
@@ -308,7 +308,7 @@ function shortDate(iso: string): string {
 
 .oap-rhythm-label {
   font-size: var(--hf-f-micro);
-  color: rgba(240, 242, 255, 0.4);
+  color: rgba(var(--hf-ink-azure-240-242-255-rgb), 0.4);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -330,7 +330,7 @@ function shortDate(iso: string): string {
   align-items: flex-start;
   font-size: var(--hf-f-xs);
   line-height: 1.7;
-  color: rgba(240, 242, 255, 0.62);
+  color: rgba(var(--hf-ink-azure-240-242-255-rgb), 0.62);
 }
 
 .oap-insight-mark {

@@ -78,7 +78,7 @@ const dominantLabel = computed(() =>
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-semibold);
   letter-spacing: 1px;
-  color: rgba(240, 242, 255, 0.92);
+  color: rgba(var(--hf-ink-azure-240-242-255-rgb), 0.92);
 }
 .sp-panel-sub {
   font-size: var(--hf-f-micro);
@@ -124,12 +124,12 @@ const dominantLabel = computed(() =>
 }
 .sp-quad-name {
   font-size: var(--hf-f-xs);
-  color: rgba(240, 242, 255, 0.8);
+  color: rgba(var(--hf-ink-azure-240-242-255-rgb), 0.8);
 }
 .sp-quad-count {
   font-size: var(--hf-f-md);
   font-weight: var(--hf-fw-semibold);
-  color: rgba(240, 242, 255, 0.92);
+  color: rgba(var(--hf-ink-azure-240-242-255-rgb), 0.92);
 }
 .sp-quad-bar {
   width: 100%;
@@ -157,7 +157,7 @@ const dominantLabel = computed(() =>
   margin: 0;
   font-size: var(--hf-f-xs);
   line-height: 1.7;
-  color: rgba(240, 242, 255, 0.7);
+  color: rgba(var(--hf-ink-azure-240-242-255-rgb), 0.7);
   padding-left: var(--hf-s-sm);
   border-left: 2px solid rgba(224, 122, 95, 0.4);
 }

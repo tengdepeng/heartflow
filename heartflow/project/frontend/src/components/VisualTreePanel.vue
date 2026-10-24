@@ -153,7 +153,7 @@ function layerLabel(layer: string): string {
 }
 .vt-panel-sub {
   font-size: var(--hf-f-xs);
-  color: rgba(232, 228, 216, 0.55);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.55);
 }
 .vt-block {
   margin-bottom: var(--hf-s-md);
@@ -165,7 +165,7 @@ function layerLabel(layer: string): string {
 .vt-block-label {
   display: block;
   font-size: var(--hf-f-xs);
-  color: rgba(232, 228, 216, 0.6);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.6);
   margin-bottom: var(--hf-s-sm);
   letter-spacing: 0.05em;
 }
@@ -180,7 +180,7 @@ function layerLabel(layer: string): string {
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(139, 155, 122, 0.3);
   background: rgba(10, 12, 10, 0.5);
-  color: rgba(232, 228, 216, 0.7);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.7);
   font-size: var(--hf-f-sm);
   cursor: pointer;
 }
@@ -234,10 +234,10 @@ function layerLabel(layer: string): string {
 .vt-gen-count,
 .vt-gen-strength,
 .vt-gen-layer {
-  color: rgba(232, 228, 216, 0.55);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.55);
 }
 .vt-hint {
   font-size: var(--hf-f-xs);
-  color: rgba(232, 228, 216, 0.5);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.5);
 }
 </style>

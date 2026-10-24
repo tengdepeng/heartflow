@@ -226,7 +226,7 @@ const lastActiveLabel = computed(() => {
   font-size: var(--hf-f-sm);
   font-weight: var(--hf-fw-semibold);
   letter-spacing: 0.05em;
-  color: rgba(220, 208, 196, 0.9);
+  color: rgba(var(--hf-ink-warm-220-208-196-rgb), 0.9);
 }
 
 .scap-grid {
@@ -260,7 +260,7 @@ const lastActiveLabel = computed(() => {
 
 .scap-cell span {
   font-size: var(--hf-f-xs);
-  color: rgba(220, 208, 196, 0.6);
+  color: rgba(var(--hf-ink-warm-220-208-196-rgb), 0.6);
 }
 
 .scap-health {
@@ -290,7 +290,7 @@ const lastActiveLabel = computed(() => {
 
 .scap-health-score span {
   font-size: var(--hf-f-xs);
-  color: rgba(220, 208, 196, 0.72);
+  color: rgba(var(--hf-ink-warm-220-208-196-rgb), 0.72);
   margin-top: var(--hf-s-xxs);
 }
 
@@ -310,7 +310,7 @@ const lastActiveLabel = computed(() => {
 .scap-health-label {
   width: 56px;
   font-size: var(--hf-f-xs);
-  color: rgba(220, 208, 196, 0.7);
+  color: rgba(var(--hf-ink-warm-220-208-196-rgb), 0.7);
   flex-shrink: 0;
 }
 
@@ -359,7 +359,7 @@ const lastActiveLabel = computed(() => {
   align-items: center;
   gap: var(--hf-s-sm);
   font-size: var(--hf-f-xs);
-  color: rgba(220, 208, 196, 0.72);
+  color: rgba(var(--hf-ink-warm-220-208-196-rgb), 0.72);
 }
 
 .scap-dist-icon {
@@ -406,7 +406,7 @@ const lastActiveLabel = computed(() => {
   align-items: flex-start;
   font-size: var(--hf-f-sm);
   line-height: 1.7;
-  color: rgba(220, 208, 196, 0.82);
+  color: rgba(var(--hf-ink-warm-220-208-196-rgb), 0.82);
 }
 
 .scap-insight-mark {

@@ -195,7 +195,7 @@ function intensityLabel(i: MovementIntensity) { return MOVEMENT_INTENSITY_META[i
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-semibold);
   letter-spacing: 1px;
-  color: rgba(240, 242, 255, 0.92);
+  color: rgba(var(--hf-ink-azure-240-242-255-rgb), 0.92);
 }
 .ma-panel-sub {
   font-size: var(--hf-f-micro);
@@ -238,7 +238,7 @@ function intensityLabel(i: MovementIntensity) { return MOVEMENT_INTENSITY_META[i
   background: rgba(var(--hf-white-rgb), 0.025);
   border: 1px solid var(--hf-overlay-white-2);
 }
-.ma-ov-num { font-size: var(--hf-f-lg); font-weight: var(--hf-fw-bold); color: rgba(240, 242, 255, 0.92); }
+.ma-ov-num { font-size: var(--hf-f-lg); font-weight: var(--hf-fw-bold); color: rgba(var(--hf-ink-azure-240-242-255-rgb), 0.92); }
 .ma-ov-label { font-size: var(--hf-f-micro); color: var(--text-low); }
 .ma-hint { margin: 0; font-size: var(--hf-f-xs); color: var(--text-low); line-height: 1.5; }
 .ma-fitness {
@@ -292,7 +292,7 @@ function intensityLabel(i: MovementIntensity) { return MOVEMENT_INTENSITY_META[i
   justify-content: space-between;
   font-size: var(--hf-f-sm);
 }
-.ma-recovery-score { font-weight: var(--hf-fw-semibold); color: rgba(240, 242, 255, 0.9); }
+.ma-recovery-score { font-weight: var(--hf-fw-semibold); color: rgba(var(--hf-ink-azure-240-242-255-rgb), 0.9); }
 .ma-rest-warn { font-size: var(--hf-f-xs); color: var(--warning); }
 .ma-rest-ok { font-size: var(--hf-f-xs); color: #8a9a7a; }
 .ma-btn {
@@ -300,7 +300,7 @@ function intensityLabel(i: MovementIntensity) { return MOVEMENT_INTENSITY_META[i
   border-radius: var(--hf-r-sm);
   border: 1px solid var(--hf-overlay-white-6);
   background: var(--hf-overlay-white-3);
-  color: rgba(240, 242, 255, 0.85);
+  color: rgba(var(--hf-ink-azure-240-242-255-rgb), 0.85);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
@@ -334,7 +334,7 @@ function intensityLabel(i: MovementIntensity) { return MOVEMENT_INTENSITY_META[i
 }
 .ma-pri-high { border-left-color: var(--warning); }
 .ma-rec-icon { flex: none; }
-.ma-rec-reason { flex: 1; font-size: var(--hf-f-xs); color: rgba(240, 242, 255, 0.85); }
+.ma-rec-reason { flex: 1; font-size: var(--hf-f-xs); color: rgba(var(--hf-ink-azure-240-242-255-rgb), 0.85); }
 .ma-rec-detail { font-size: var(--hf-f-xs); color: var(--text-low); }
 .ma-empty {
   margin: 0;

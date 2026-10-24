@@ -103,15 +103,15 @@ function spanColor(j: Journey): string {
 .jap-sub { font-size: var(--hf-f-xs); color: rgba(var(--accent-rgb), 0.45); }
 .jap-tag { font-size: var(--hf-f-xs); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-md); white-space: nowrap; }
 
-.jap-config { display: flex; align-items: center; gap: var(--hf-s-sm); font-size: var(--hf-f-xs); color: rgba(232, 221, 200, 0.5); margin: 0 var(--hf-s-xs) var(--hf-s-xs); }
+.jap-config { display: flex; align-items: center; gap: var(--hf-s-sm); font-size: var(--hf-f-xs); color: rgba(var(--hf-ink-warm-232-221-200-rgb), 0.5); margin: 0 var(--hf-s-xs) var(--hf-s-xs); }
 .jap-config-range { flex: 1; accent-color: var(--warning); }
-.jap-config-val { color: rgba(232, 221, 200, 0.7); white-space: nowrap; }
+.jap-config-val { color: rgba(var(--hf-ink-warm-232-221-200-rgb), 0.7); white-space: nowrap; }
 .jap-config-val b { color: var(--warning); font-weight: var(--hf-fw-medium); }
-.jap-config-hint { margin: 0 var(--hf-s-xs) var(--hf-s-md); font-size: var(--hf-f-micro); color: rgba(232, 221, 200, 0.35); }
+.jap-config-hint { margin: 0 var(--hf-s-xs) var(--hf-s-md); font-size: var(--hf-f-micro); color: rgba(var(--hf-ink-warm-232-221-200-rgb), 0.35); }
 
 .jap-empty { padding: var(--hf-s-sm) 0 var(--hf-s-xs); }
-.jap-empty-title { font-size: var(--hf-f-sm); color: rgba(232, 221, 200, 0.7); margin: 0 0 var(--hf-s-xs); }
-.jap-empty-desc { font-size: var(--hf-f-xs); line-height: 1.7; color: rgba(232, 221, 200, 0.45); margin: 0; }
+.jap-empty-title { font-size: var(--hf-f-sm); color: rgba(var(--hf-ink-warm-232-221-200-rgb), 0.7); margin: 0 0 var(--hf-s-xs); }
+.jap-empty-desc { font-size: var(--hf-f-xs); line-height: 1.7; color: rgba(var(--hf-ink-warm-232-221-200-rgb), 0.45); margin: 0; }
 
 .jap-stats { display: flex; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-md); }
 .jap-stat {
@@ -119,21 +119,21 @@ function spanColor(j: Journey): string {
   padding: var(--hf-s-sm) var(--hf-s-xs); border-radius: var(--hf-r-md); background: var(--bg-card, var(--bg-surface));
 }
 .jap-stat b { font-size: var(--hf-f-base); font-weight: var(--hf-fw-medium); color: var(--warning); }
-.jap-stat span { font-size: var(--hf-f-micro); color: rgba(232, 221, 200, 0.4); }
+.jap-stat span { font-size: var(--hf-f-micro); color: rgba(var(--hf-ink-warm-232-221-200-rgb), 0.4); }
 
 .jap-block { display: flex; flex-direction: column; gap: var(--hf-s-xs); margin-bottom: var(--hf-s-md); }
-.jap-block-title { font-size: var(--hf-f-xs); color: rgba(232, 221, 200, 0.5); margin-bottom: var(--hf-s-xxs); }
+.jap-block-title { font-size: var(--hf-f-xs); color: rgba(var(--hf-ink-warm-232-221-200-rgb), 0.5); margin-bottom: var(--hf-s-xxs); }
 .jap-row {
   display: flex; flex-direction: column; gap: var(--hf-s-xxs);
   padding: var(--hf-s-sm) var(--hf-s-sm); border-radius: var(--hf-r-sm); background: var(--bg-card, var(--bg-surface));
 }
 .jap-row-head { display: flex; align-items: center; justify-content: space-between; gap: var(--hf-s-sm); }
-.jap-row-regions { font-size: var(--hf-f-xs); color: rgba(232, 221, 200, 0.8); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.jap-row-regions { font-size: var(--hf-f-xs); color: rgba(var(--hf-ink-warm-232-221-200-rgb), 0.8); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .jap-row-days { font-size: var(--hf-f-xs); color: var(--warning); flex-shrink: 0; }
-.jap-row-meta { font-size: var(--hf-f-xs); color: rgba(232, 221, 200, 0.45); }
+.jap-row-meta { font-size: var(--hf-f-xs); color: rgba(var(--hf-ink-warm-232-221-200-rgb), 0.45); }
 .jap-span { font-size: var(--hf-f-xs); }
 
 .jap-insights { list-style: none; margin: 0; padding: var(--hf-s-md) 0 0; border-top: 1px dashed rgba(var(--accent-rgb), 0.14); display: flex; flex-direction: column; gap: var(--hf-s-sm); }
-.jap-insights li { font-size: var(--hf-f-xs); line-height: 1.65; color: rgba(232, 221, 200, 0.6); }
+.jap-insights li { font-size: var(--hf-f-xs); line-height: 1.65; color: rgba(var(--hf-ink-warm-232-221-200-rgb), 0.6); }
 .jap-insights li::before { content: '· '; color: rgba(var(--accent-rgb), 0.5); }
 </style>

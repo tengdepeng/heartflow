@@ -99,7 +99,7 @@ function distPct(count: number): number {
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-semibold);
   letter-spacing: 1px;
-  color: rgba(240, 242, 255, 0.92);
+  color: rgba(var(--hf-ink-azure-240-242-255-rgb), 0.92);
 }
 
 .sm-panel-sub {
@@ -151,7 +151,7 @@ function distPct(count: number): number {
   justify-content: center;
   font-size: var(--hf-f-lg);
   font-weight: var(--hf-fw-semibold);
-  color: rgba(240, 242, 255, 0.92);
+  color: rgba(var(--hf-ink-azure-240-242-255-rgb), 0.92);
 }
 
 .sm-balance-info {
@@ -181,14 +181,14 @@ function distPct(count: number): number {
 
 .sm-insight {
   font-size: var(--hf-f-xs);
-  color: rgba(240, 242, 255, 0.82);
+  color: rgba(var(--hf-ink-azure-240-242-255-rgb), 0.82);
 }
 
 .sm-overall {
   margin: 0;
   font-size: var(--hf-f-xs);
   line-height: 1.7;
-  color: rgba(240, 242, 255, 0.8);
+  color: rgba(var(--hf-ink-azure-240-242-255-rgb), 0.8);
 }
 
 .sm-dist {

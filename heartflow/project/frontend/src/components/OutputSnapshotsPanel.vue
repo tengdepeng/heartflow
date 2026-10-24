@@ -119,7 +119,7 @@ function formatTime(iso: string) {
 }
 .os-panel-sub {
   font-size: var(--hf-f-xs);
-  color: rgba(232, 228, 216, 0.55);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.55);
 }
 .os-block {
   margin-bottom: var(--hf-s-md);
@@ -131,7 +131,7 @@ function formatTime(iso: string) {
 .os-block-label {
   display: block;
   font-size: var(--hf-f-xs);
-  color: rgba(232, 228, 216, 0.6);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.6);
   margin-bottom: var(--hf-s-sm);
   letter-spacing: 0.05em;
 }
@@ -151,7 +151,7 @@ function formatTime(iso: string) {
 }
 .os-stat-label {
   font-size: var(--hf-f-xs);
-  color: rgba(232, 228, 216, 0.5);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.5);
 }
 .os-row {
   display: flex;
@@ -191,7 +191,7 @@ function formatTime(iso: string) {
 }
 .os-hint {
   font-size: var(--hf-f-xs);
-  color: rgba(232, 228, 216, 0.5);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.5);
   margin-top: var(--hf-s-sm);
 }
 .os-snap {
@@ -213,19 +213,19 @@ function formatTime(iso: string) {
 }
 .os-snap-count {
   font-size: var(--hf-f-xs);
-  color: rgba(232, 228, 216, 0.45);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.45);
 }
 .os-snap-del {
   margin-left: auto;
   background: none;
   border: none;
-  color: rgba(232, 228, 216, 0.4);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.4);
   font-size: var(--hf-f-md);
   cursor: pointer;
 }
 .os-snap-time {
   font-size: var(--hf-f-xs);
-  color: rgba(232, 228, 216, 0.35);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.35);
 }
 .os-snap-actions {
   margin-top: var(--hf-s-xs);

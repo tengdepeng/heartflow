@@ -196,7 +196,7 @@ onUnmounted(() => {
   margin: 0;
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-semibold);
-  color: rgba(240, 233, 224, 0.92);
+  color: rgba(var(--hf-ink-warm-240-233-224-rgb), 0.92);
 }
 .ph-house-lv {
   margin-left: auto;
@@ -261,7 +261,7 @@ onUnmounted(() => {
 }
 .ph-stage-name {
   font-size: var(--hf-f-sm);
-  color: rgba(240, 233, 224, 0.9);
+  color: rgba(var(--hf-ink-warm-240-233-224-rgb), 0.9);
 }
 .ph-stage-sub {
   font-size: var(--hf-f-xs);
@@ -319,7 +319,7 @@ onUnmounted(() => {
   background: color-mix(in srgb, var(--ph-hue, #e8823c) 12%, transparent);
 }
 .ph-egg-btn-emoji { font-size: var(--hf-icon-sm); }
-.ph-egg-btn-name { font-size: var(--hf-f-xs); color: rgba(240, 233, 224, 0.88); }
+.ph-egg-btn-name { font-size: var(--hf-f-xs); color: rgba(var(--hf-ink-warm-240-233-224-rgb), 0.88); }
 .ph-egg-btn-time { font-size: var(--hf-f-micro); color: rgba(var(--text-primary-rgb), 0.42); }
 .ph-egg-start {
   grid-column: 1 / -1;
@@ -336,7 +336,7 @@ onUnmounted(() => {
   border-radius: var(--hf-r-pill);
   border: 1px solid rgba(180, 160, 130, 0.22);
   background: var(--hf-overlay-white-2);
-  color: rgba(240, 233, 224, 0.86);
+  color: rgba(var(--hf-ink-warm-240-233-224-rgb), 0.86);
   font-size: var(--hf-f-xs);
   cursor: pointer;
   transition: background var(--hf-motion-md) var(--hf-ease-base), transform var(--hf-motion-sm) var(--hf-ease-base), opacity var(--hf-motion-md) var(--hf-ease-base);
@@ -369,7 +369,7 @@ onUnmounted(() => {
 .ph-hatched-text {
   margin: 0;
   font-size: var(--hf-f-xs);
-  color: rgba(240, 233, 224, 0.82);
+  color: rgba(var(--hf-ink-warm-240-233-224-rgb), 0.82);
 }
 
 .ph-sec-title {
@@ -395,7 +395,7 @@ onUnmounted(() => {
 .ph-mat-emoji { font-size: var(--hf-icon-micro); }
 .ph-mat-num {
   font-size: var(--hf-f-xs);
-  color: rgba(240, 233, 224, 0.88);
+  color: rgba(var(--hf-ink-warm-240-233-224-rgb), 0.88);
 }
 .ph-mat-num em {
   font-style: normal;
@@ -426,7 +426,7 @@ onUnmounted(() => {
 }
 .ph-reward-name {
   font-size: var(--hf-f-sm);
-  color: rgba(240, 233, 224, 0.9);
+  color: rgba(var(--hf-ink-warm-240-233-224-rgb), 0.9);
 }
 .ph-reward-desc {
   font-size: var(--hf-f-xs);

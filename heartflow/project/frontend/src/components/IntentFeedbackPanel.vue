@@ -154,7 +154,7 @@ function resetNow(): void {
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-semibold);
   letter-spacing: 1px;
-  color: rgba(240, 242, 255, 0.92);
+  color: rgba(var(--hf-ink-azure-240-242-255-rgb), 0.92);
 }
 .ifp-sub {
   font-size: var(--hf-f-xs);
@@ -180,7 +180,7 @@ function resetNow(): void {
 .ifp-stat-value {
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-semibold);
-  color: rgba(196, 160, 184, 0.95);
+  color: rgba(var(--hf-ink-rose-196-160-184-rgb), 0.95);
 }
 .ifp-stat-label {
   font-size: var(--hf-f-micro);
@@ -227,7 +227,7 @@ function resetNow(): void {
   flex: 1;
   font-size: var(--hf-f-xs);
   font-weight: var(--hf-fw-semibold);
-  color: rgba(240, 242, 255, 0.85);
+  color: rgba(var(--hf-ink-azure-240-242-255-rgb), 0.85);
 }
 .ifp-weight-count {
   font-size: var(--hf-f-micro);
@@ -273,7 +273,7 @@ function resetNow(): void {
 .ifp-fb-input {
   flex: 1;
   font-size: var(--hf-f-xs);
-  color: rgba(240, 242, 255, 0.85);
+  color: rgba(var(--hf-ink-azure-240-242-255-rgb), 0.85);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -284,7 +284,7 @@ function resetNow(): void {
   border-radius: var(--hf-r-md);
 }
 .ifp-fb-badge--ok {
-  color: rgba(138, 154, 122, 0.9);
+  color: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.9);
   background: rgba(138, 154, 122, 0.12);
 }
 .ifp-fb-badge--fix {
@@ -320,7 +320,7 @@ function resetNow(): void {
   border-radius: var(--hf-r-md);
   border: 1px solid rgba(196, 106, 90, 0.25);
   background: rgba(196, 106, 90, 0.12);
-  color: rgba(240, 242, 255, 0.85);
+  color: rgba(var(--hf-ink-azure-240-242-255-rgb), 0.85);
   cursor: pointer;
   transition: background var(--hf-motion-md) var(--hf-ease-base);
 }

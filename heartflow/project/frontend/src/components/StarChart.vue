@@ -977,7 +977,7 @@ const enclosures = THREE_ENCLOSURES
   margin: 0 0 var(--hf-s-sm);
   font-size: var(--hf-f-micro);
   line-height: 1.6;
-  color: rgba(232, 224, 216, 0.55);
+  color: rgba(var(--hf-ink-warm-232-224-216-rgb), 0.55);
 }
 .sc-const-list {
   margin: 0;
@@ -1014,7 +1014,7 @@ const enclosures = THREE_ENCLOSURES
   font-size: var(--hf-f-micro);
   line-height: 1.75;
 }
-.sc-const-info { color: rgba(232, 224, 216, 0.72); }
+.sc-const-info { color: rgba(var(--hf-ink-warm-232-224-216-rgb), 0.72); }
 .sc-const-myth { color: rgba(212, 165, 116, 0.82); }
 .sc-const-info:last-child,
 .sc-const-myth:last-child { margin-bottom: 0; }

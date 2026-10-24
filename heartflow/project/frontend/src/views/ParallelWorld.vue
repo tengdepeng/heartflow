@@ -977,7 +977,7 @@ section {
 }
 
 .pw-fork-path.unchosen .pw-fork-path-arrow {
-  color: rgba(232, 213, 192, 0.2);
+  color: rgba(var(--hf-ink-warm-232-213-192-rgb), 0.2);
 }
 
 .pw-fork-path-label {
@@ -993,7 +993,7 @@ section {
 }
 
 .pw-fork-path.unchosen .pw-fork-path-text {
-  color: rgba(232, 213, 192, 0.45);
+  color: rgba(var(--hf-ink-warm-232-213-192-rgb), 0.45);
 }
 
 /* 路径分隔线 */
@@ -1372,7 +1372,7 @@ section {
 
 .pw-self-date {
   font-size: var(--hf-f-xs);
-  color: rgba(232, 213, 192, 0.3);
+  color: rgba(var(--hf-ink-warm-232-213-192-rgb), 0.3);
   letter-spacing: 0.5px;
 }
 
@@ -1497,7 +1497,7 @@ section {
 }
 
 .pw-input::placeholder {
-  color: rgba(232, 213, 192, 0.2);
+  color: rgba(var(--hf-ink-warm-232-213-192-rgb), 0.2);
 }
 
 .pw-input:focus {
@@ -1517,7 +1517,7 @@ section {
   border-radius: 50%;
   border: none;
   background: transparent;
-  color: rgba(232, 213, 192, 0.12);
+  color: rgba(var(--hf-ink-warm-232-213-192-rgb), 0.12);
   cursor: pointer;
   opacity: 0;
   font-size: var(--hf-f-sm);

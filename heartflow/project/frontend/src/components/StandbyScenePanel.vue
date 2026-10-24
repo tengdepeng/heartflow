@@ -189,7 +189,7 @@ const idleLabel = computed(() => `${idleSeconds.value}s`)
 }
 
 .sbs-scene-icon { font-size: var(--hf-f-6xl); animation: sbs-float 4s var(--hf-ease-in-out) infinite; }
-.sbs-scene-hint { font-size: var(--hf-f-xs); color: rgba(232, 221, 208, 0.6); }
+.sbs-scene-hint { font-size: var(--hf-f-xs); color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.6); }
 
 .sbs-scene.is-snow::before {
   content: '';
@@ -335,8 +335,8 @@ const idleLabel = computed(() => `${idleSeconds.value}s`)
 }
 
 .sbs-overlay-icon { font-size: 96px; animation: sbs-float 5s var(--hf-ease-in-out) infinite; }
-.sbs-overlay-hint { font-size: var(--hf-f-base); color: rgba(232, 221, 208, 0.7); letter-spacing: 0.08em; }
-.sbs-overlay-tip { position: absolute; bottom: var(--hf-s-4xl); font-size: var(--hf-f-xs); color: rgba(232, 221, 208, 0.35); }
+.sbs-overlay-hint { font-size: var(--hf-f-base); color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.7); letter-spacing: 0.08em; }
+.sbs-overlay-tip { position: absolute; bottom: var(--hf-s-4xl); font-size: var(--hf-f-xs); color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.35); }
 
 .sbs-overlay-scene.is-snow::before {
   content: '';

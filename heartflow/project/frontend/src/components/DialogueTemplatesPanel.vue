@@ -144,7 +144,7 @@ function useTemplate(type: DialogueTemplateType): void {
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-semibold);
   letter-spacing: 1px;
-  color: rgba(240, 242, 255, 0.92);
+  color: rgba(var(--hf-ink-azure-240-242-255-rgb), 0.92);
 }
 .dtp-sub {
   font-size: var(--hf-f-xs);
@@ -192,12 +192,12 @@ function useTemplate(type: DialogueTemplateType): void {
   flex: 1;
   font-size: var(--hf-f-xs);
   font-weight: var(--hf-fw-medium);
-  color: rgba(240, 242, 255, 0.85);
+  color: rgba(var(--hf-ink-azure-240-242-255-rgb), 0.85);
   text-align: left;
 }
 .dtp-rec-arrow {
   font-size: var(--hf-f-xs);
-  color: rgba(196, 160, 184, 0.7);
+  color: rgba(var(--hf-ink-rose-196-160-184-rgb), 0.7);
 }
 
 /* 模板列表 */
@@ -228,7 +228,7 @@ function useTemplate(type: DialogueTemplateType): void {
   flex: 1;
   font-size: var(--hf-f-sm);
   font-weight: var(--hf-fw-semibold);
-  color: rgba(240, 242, 255, 0.9);
+  color: rgba(var(--hf-ink-azure-240-242-255-rgb), 0.9);
 }
 .dtp-tpl-count {
   font-size: var(--hf-f-micro);
@@ -275,7 +275,7 @@ function useTemplate(type: DialogueTemplateType): void {
 .dtp-detail-name {
   display: block;
   font-size: var(--hf-f-base);
-  color: rgba(240, 242, 255, 0.92);
+  color: rgba(var(--hf-ink-azure-240-242-255-rgb), 0.92);
 }
 .dtp-detail-desc {
   display: block;
@@ -310,7 +310,7 @@ function useTemplate(type: DialogueTemplateType): void {
   gap: var(--hf-s-sm);
   font-size: var(--hf-f-xs);
   line-height: 1.6;
-  color: rgba(240, 242, 255, 0.8);
+  color: rgba(var(--hf-ink-azure-240-242-255-rgb), 0.8);
 }
 .dtp-prompt-idx {
   flex-shrink: 0;
@@ -318,7 +318,7 @@ function useTemplate(type: DialogueTemplateType): void {
   height: 18px;
   border-radius: 50%;
   background: rgba(196, 160, 184, 0.14);
-  color: rgba(196, 160, 184, 0.9);
+  color: rgba(var(--hf-ink-rose-196-160-184-rgb), 0.9);
   font-size: var(--hf-f-micro);
   display: flex;
   align-items: center;
@@ -341,7 +341,7 @@ function useTemplate(type: DialogueTemplateType): void {
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(196, 160, 184, 0.3);
   background: rgba(196, 160, 184, 0.14);
-  color: rgba(240, 242, 255, 0.9);
+  color: rgba(var(--hf-ink-azure-240-242-255-rgb), 0.9);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
@@ -361,7 +361,7 @@ function useTemplate(type: DialogueTemplateType): void {
   border-radius: var(--hf-r-md);
   border: 1px solid rgba(196, 160, 184, 0.25);
   background: rgba(196, 160, 184, 0.12);
-  color: rgba(240, 242, 255, 0.85);
+  color: rgba(var(--hf-ink-azure-240-242-255-rgb), 0.85);
   cursor: pointer;
   transition: background var(--hf-motion-md) var(--hf-ease-base);
 }
@@ -404,7 +404,7 @@ function useTemplate(type: DialogueTemplateType): void {
 .dtp-pop-name {
   flex: 1;
   font-size: var(--hf-f-xs);
-  color: rgba(240, 242, 255, 0.82);
+  color: rgba(var(--hf-ink-azure-240-242-255-rgb), 0.82);
 }
 .dtp-pop-count {
   font-size: var(--hf-f-micro);

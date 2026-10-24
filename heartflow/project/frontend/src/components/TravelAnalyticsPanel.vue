@@ -109,7 +109,7 @@ const ringStyle = computed(() => ({
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-semibold);
   letter-spacing: 1px;
-  color: rgba(240, 242, 255, 0.92);
+  color: rgba(var(--hf-ink-azure-240-242-255-rgb), 0.92);
 }
 .ta-panel-sub {
   font-size: var(--hf-f-micro);
@@ -179,7 +179,7 @@ const ringStyle = computed(() => ({
 .ta-stat-num {
   font-size: var(--hf-f-md);
   font-weight: var(--hf-fw-semibold);
-  color: rgba(240, 242, 255, 0.92);
+  color: rgba(var(--hf-ink-azure-240-242-255-rgb), 0.92);
 }
 .ta-stat-label {
   font-size: var(--hf-f-micro);
@@ -199,7 +199,7 @@ const ringStyle = computed(() => ({
   font-size: var(--hf-icon-micro);
 }
 .ta-type-label {
-  color: rgba(240, 242, 255, 0.8);
+  color: rgba(var(--hf-ink-azure-240-242-255-rgb), 0.8);
   min-width: 40px;
 }
 .ta-type-bar {
@@ -233,7 +233,7 @@ const ringStyle = computed(() => ({
 }
 .ta-city-name {
   flex: 1;
-  color: rgba(240, 242, 255, 0.85);
+  color: rgba(var(--hf-ink-azure-240-242-255-rgb), 0.85);
 }
 .ta-city-visits {
   color: var(--text-low);
@@ -246,7 +246,7 @@ const ringStyle = computed(() => ({
   margin: 0;
   font-size: var(--hf-f-xs);
   line-height: 1.7;
-  color: rgba(240, 242, 255, 0.7);
+  color: rgba(var(--hf-ink-azure-240-242-255-rgb), 0.7);
   padding-left: var(--hf-s-sm);
   border-left: 2px solid rgba(107, 159, 196, 0.4);
 }

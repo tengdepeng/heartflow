@@ -338,7 +338,7 @@ function goBack() {
 .achat-invalid-title {
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-semibold);
-  color: rgba(240, 232, 224, 0.85);
+  color: rgba(var(--hf-ink-warm-240-232-224-rgb), 0.85);
   margin: 0;
 }
 .achat-invalid-desc {
@@ -400,7 +400,7 @@ function goBack() {
 .achat-msg-text {
   font-size: var(--hf-f-base);
   line-height: 1.5;
-  color: rgba(240,232,224,0.9);
+  color: rgba(var(--hf-ink-warm-240-232-224-rgb),0.9);
   margin: 0;
   white-space: pre-wrap;
   word-break: break-word;
@@ -429,7 +429,7 @@ function goBack() {
   border-radius: var(--hf-r-md);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
   background: rgba(var(--accent-rgb), 0.03);
-  color: rgba(240,232,224,0.85);
+  color: rgba(var(--hf-ink-warm-240-232-224-rgb),0.85);
   font-size: var(--hf-f-sm);
   font-family: inherit;
   outline: none;

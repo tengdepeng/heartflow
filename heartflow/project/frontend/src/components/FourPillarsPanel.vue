@@ -82,7 +82,7 @@ function resetBirth() {
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-semibold);
   letter-spacing: 1px;
-  color: rgba(240, 242, 255, 0.92);
+  color: rgba(var(--hf-ink-azure-240-242-255-rgb), 0.92);
 }
 
 .sm-panel-sub {
@@ -121,7 +121,7 @@ function resetBirth() {
   border-radius: var(--hf-r-md);
   border: 1px solid var(--hf-overlay-white-7);
   background: var(--hf-overlay-white-2);
-  color: rgba(240, 242, 255, 0.9);
+  color: rgba(var(--hf-ink-azure-240-242-255-rgb), 0.9);
   outline: none;
 }
 
@@ -185,7 +185,7 @@ function resetBirth() {
 
 .sm-pillar-keyword {
   font-size: var(--hf-f-base);
-  color: rgba(240, 242, 255, 0.92);
+  color: rgba(var(--hf-ink-azure-240-242-255-rgb), 0.92);
 }
 
 .sm-pillar-desc {
@@ -198,7 +198,7 @@ function resetBirth() {
   margin: 0;
   font-size: var(--hf-f-xs);
   line-height: 1.7;
-  color: rgba(240, 242, 255, 0.8);
+  color: rgba(var(--hf-ink-azure-240-242-255-rgb), 0.8);
 }
 
 @media (max-width: 480px) {

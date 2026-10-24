@@ -2421,7 +2421,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
 }
 .lod-badge-full {
   background: rgba(124, 182, 142, 0.15);
-  color: rgba(124, 182, 142, 0.8);
+  color: rgba(var(--hf-ink-sand-124-182-142-rgb), 0.8);
   border: 1px solid rgba(124, 182, 142, 0.2);
 }
 .lod-badge-simplified {
@@ -3871,7 +3871,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   min-width: 34px;
   text-align: right;
 }
-.val-up { color: rgba(124, 182, 142, 0.85); }
+.val-up { color: rgba(var(--hf-ink-sand-124-182-142-rgb), 0.85); }
 .val-down { color: rgba(107, 142, 155, 0.85); }
 
 /* ---- INCR-558：因素关联区块 ---- */

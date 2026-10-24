@@ -197,7 +197,7 @@ onMounted(() => {
 }
 .srp-sub {
   font-size: var(--hf-f-micro);
-  color: rgba(232, 221, 208, 0.4);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.4);
 }
 .srp-stats {
   display: grid;
@@ -221,7 +221,7 @@ onMounted(() => {
 }
 .srp-stat span {
   font-size: var(--hf-f-micro);
-  color: rgba(232, 221, 208, 0.4);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.4);
 }
 .srp-stat--hot b {
   color: var(--warning);
@@ -236,7 +236,7 @@ onMounted(() => {
   display: block;
   font-size: var(--hf-f-xs);
   letter-spacing: 2px;
-  color: rgba(232, 221, 208, 0.5);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.5);
   margin-bottom: var(--hf-s-sm);
 }
 .srp-block--cta {
@@ -249,7 +249,7 @@ onMounted(() => {
 .srp-cta-text {
   margin: 0;
   font-size: var(--hf-f-xs);
-  color: rgba(232, 221, 208, 0.55);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.55);
 }
 .srp-btn {
   padding: var(--hf-s-sm) var(--hf-s-lg);
@@ -271,7 +271,7 @@ onMounted(() => {
 }
 .srp-btn--ghost {
   border-color: rgba(var(--hf-white-rgb), 0.15);
-  color: rgba(232, 221, 208, 0.6);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.6);
   padding: var(--hf-s-xs) var(--hf-s-md);
   font-size: var(--hf-f-xs);
   align-self: flex-start;
@@ -295,7 +295,7 @@ onMounted(() => {
 .srp-empty p {
   margin: 0;
   font-size: var(--hf-f-xs);
-  color: rgba(232, 221, 208, 0.45);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.45);
 }
 .srp-mastery-bar {
   display: flex;
@@ -328,7 +328,7 @@ onMounted(() => {
   align-items: center;
   gap: var(--hf-s-xs);
   font-size: var(--hf-f-micro);
-  color: rgba(232, 221, 208, 0.5);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.5);
 }
 .srp-dot {
   width: 8px;
@@ -395,12 +395,12 @@ onMounted(() => {
 }
 .srp-face-cat {
   font-size: var(--hf-f-micro);
-  color: rgba(232, 221, 208, 0.4);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.4);
 }
 .srp-face-desc {
   margin: 0;
   font-size: var(--hf-f-xs);
-  color: rgba(232, 221, 208, 0.7);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.7);
   line-height: 1.6;
   word-break: break-word;
 }
@@ -434,12 +434,12 @@ onMounted(() => {
 .srp-hint {
   margin: 0;
   font-size: var(--hf-f-xs);
-  color: rgba(232, 221, 208, 0.3);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.3);
 }
 .srp-progress {
   margin: 0;
   font-size: var(--hf-f-xs);
-  color: rgba(232, 221, 208, 0.4);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.4);
 }
 .srp-done {
   margin: 0;
@@ -450,7 +450,7 @@ onMounted(() => {
 .srp-nodue {
   margin: 0;
   font-size: var(--hf-f-xs);
-  color: rgba(232, 221, 208, 0.45);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.45);
   padding: var(--hf-s-sm) 0;
 }
 </style>

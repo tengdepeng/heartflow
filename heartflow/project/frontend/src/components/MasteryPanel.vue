@@ -121,7 +121,7 @@ function stateColor(confidence: number): string {
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-semibold);
   letter-spacing: 1px;
-  color: rgba(240, 242, 255, 0.92);
+  color: rgba(var(--hf-ink-azure-240-242-255-rgb), 0.92);
 }
 .my-panel-sub {
   font-size: var(--hf-f-micro);
@@ -160,7 +160,7 @@ function stateColor(confidence: number): string {
 .my-stat-num {
   font-size: var(--hf-f-lg);
   font-weight: var(--hf-fw-semibold);
-  color: rgba(240, 242, 255, 0.92);
+  color: rgba(var(--hf-ink-azure-240-242-255-rgb), 0.92);
 }
 .my-stat-label {
   font-size: var(--hf-f-micro);
@@ -176,7 +176,7 @@ function stateColor(confidence: number): string {
   border: 1px solid var(--hf-overlay-white-6);
   border-radius: var(--hf-r-sm);
   background: var(--hf-overlay-white-2);
-  color: rgba(240, 242, 255, 0.85);
+  color: rgba(var(--hf-ink-azure-240-242-255-rgb), 0.85);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   outline: none;
@@ -193,7 +193,7 @@ function stateColor(confidence: number): string {
   border: 1px solid var(--hf-overlay-white-6);
   border-radius: var(--hf-r-sm);
   background: var(--hf-overlay-white-2);
-  color: rgba(240, 242, 255, 0.85);
+  color: rgba(var(--hf-ink-azure-240-242-255-rgb), 0.85);
   font-size: var(--hf-f-xs);
   font-family: inherit;
 }
@@ -202,7 +202,7 @@ function stateColor(confidence: number): string {
   border-radius: var(--hf-r-sm);
   border: 1px solid var(--hf-overlay-white-7);
   background: var(--hf-overlay-white-3);
-  color: rgba(240, 242, 255, 0.8);
+  color: rgba(var(--hf-ink-azure-240-242-255-rgb), 0.8);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
@@ -255,7 +255,7 @@ function stateColor(confidence: number): string {
 }
 .my-item-topic {
   font-size: var(--hf-f-xs);
-  color: rgba(240, 242, 255, 0.9);
+  color: rgba(var(--hf-ink-azure-240-242-255-rgb), 0.9);
 }
 .my-chip {
   font-size: var(--hf-f-micro);

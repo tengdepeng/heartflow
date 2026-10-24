@@ -236,40 +236,40 @@ function generate() {
 .hcarch-overall::before { content: ''; position: absolute; inset: 7px; border-radius: 50%; background: rgba(15, 13, 20, 0.92); }
 .hcarch-overall-num { position: relative; font-size: var(--hf-f-lg); font-weight: var(--hf-fw-regular); color: #dce8d8; }
 .hcarch-overall-num i { font-style: normal; font-size: var(--hf-f-micro); opacity: 0.5; }
-.hcarch-overall-label { position: relative; font-size: var(--hf-f-micro); color: rgba(226, 232, 240, 0.5); margin-top: var(--hf-s-xxs); }
+.hcarch-overall-label { position: relative; font-size: var(--hf-f-micro); color: rgba(var(--hf-ink-azure-226-232-240-rgb), 0.5); margin-top: var(--hf-s-xxs); }
 .hcarch-dims { flex: 1; display: flex; flex-direction: column; gap: var(--hf-s-sm); }
 .hcarch-dim { display: flex; align-items: center; gap: var(--hf-s-sm); }
-.hcarch-dim-label { width: 68px; font-size: var(--hf-f-xs); color: rgba(226, 232, 240, 0.55); flex-shrink: 0; }
+.hcarch-dim-label { width: 68px; font-size: var(--hf-f-xs); color: rgba(var(--hf-ink-azure-226-232-240-rgb), 0.55); flex-shrink: 0; }
 .hcarch-dim-bar { flex: 1; height: 6px; border-radius: var(--hf-r-pill); background: var(--bg-card, var(--hf-overlay-white-3)); overflow: hidden; }
 .hcarch-dim-bar i { display: block; height: 100%; border-radius: var(--hf-r-pill); background: linear-gradient(90deg, hsl(150 40% 50%), hsl(160 40% 45%)); }
-.hcarch-dim b { width: 26px; text-align: right; font-size: var(--hf-f-xs); font-weight: var(--hf-fw-medium); color: rgba(226, 232, 240, 0.7); }
-.hcarch-date { margin: var(--hf-s-sm) 0 0; font-size: var(--hf-f-micro); color: rgba(226, 232, 240, 0.35); }
+.hcarch-dim b { width: 26px; text-align: right; font-size: var(--hf-f-xs); font-weight: var(--hf-fw-medium); color: rgba(var(--hf-ink-azure-226-232-240-rgb), 0.7); }
+.hcarch-date { margin: var(--hf-s-sm) 0 0; font-size: var(--hf-f-micro); color: rgba(var(--hf-ink-azure-226-232-240-rgb), 0.35); }
 
-.hcarch-empty { font-size: var(--hf-f-xs); line-height: 1.7; color: rgba(226, 232, 240, 0.5); }
+.hcarch-empty { font-size: var(--hf-f-xs); line-height: 1.7; color: rgba(var(--hf-ink-azure-226-232-240-rgb), 0.5); }
 
 .hcarch-weak { display: flex; flex-wrap: wrap; gap: var(--hf-s-xs); margin-bottom: var(--hf-s-md); }
-.hcarch-weak-title { font-size: var(--hf-f-xs); color: rgba(226, 232, 240, 0.5); padding-top: var(--hf-s-xxs); }
+.hcarch-weak-title { font-size: var(--hf-f-xs); color: rgba(var(--hf-ink-azure-226-232-240-rgb), 0.5); padding-top: var(--hf-s-xxs); }
 .hcarch-weak-chip { font-size: var(--hf-f-xs); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-pill); background: rgba(180, 130, 90, 0.14); color: #d8b89a; }
 
 .hcarch-moods { margin-bottom: var(--hf-s-md); }
-.hcarch-moods-title { display: block; font-size: var(--hf-f-xs); color: rgba(226, 232, 240, 0.5); margin-bottom: var(--hf-s-xs); }
+.hcarch-moods-title { display: block; font-size: var(--hf-f-xs); color: rgba(var(--hf-ink-azure-226-232-240-rgb), 0.5); margin-bottom: var(--hf-s-xs); }
 .hcarch-mood { display: flex; align-items: center; gap: var(--hf-s-sm); padding: var(--hf-s-xxs) 0; }
-.hcarch-mood-name { width: 44px; font-size: var(--hf-f-xs); color: rgba(226, 232, 240, 0.65); }
-.hcarch-mood-organ { width: 56px; font-size: var(--hf-f-xs); color: rgba(226, 232, 240, 0.45); }
+.hcarch-mood-name { width: 44px; font-size: var(--hf-f-xs); color: rgba(var(--hf-ink-azure-226-232-240-rgb), 0.65); }
+.hcarch-mood-organ { width: 56px; font-size: var(--hf-f-xs); color: rgba(var(--hf-ink-azure-226-232-240-rgb), 0.45); }
 .hcarch-mood-bar { flex: 1; height: 5px; border-radius: var(--hf-r-pill); background: var(--bg-card, var(--hf-overlay-white-3)); overflow: hidden; }
 .hcarch-mood-bar i { display: block; height: 100%; border-radius: var(--hf-r-pill); background: rgba(190, 150, 130, 0.6); }
-.hcarch-mood-count { width: 40px; text-align: right; font-size: var(--hf-f-xs); color: rgba(226, 232, 240, 0.5); }
+.hcarch-mood-count { width: 40px; text-align: right; font-size: var(--hf-f-xs); color: rgba(var(--hf-ink-azure-226-232-240-rgb), 0.5); }
 
 .hcarch-advice { list-style: none; margin: 0 0 var(--hf-s-md); padding: var(--hf-s-md) 0 0; border-top: 1px dashed rgba(var(--accent-rgb), 0.14); display: flex; flex-direction: column; gap: var(--hf-s-sm); }
-.hcarch-advice li { font-size: var(--hf-f-xs); line-height: 1.6; color: rgba(226, 232, 240, 0.6); display: flex; gap: var(--hf-s-sm); }
-.hcarch-advice li b { color: rgba(226, 232, 240, 0.8); font-weight: var(--hf-fw-medium); flex-shrink: 0; }
+.hcarch-advice li { font-size: var(--hf-f-xs); line-height: 1.6; color: rgba(var(--hf-ink-azure-226-232-240-rgb), 0.6); display: flex; gap: var(--hf-s-sm); }
+.hcarch-advice li b { color: rgba(var(--hf-ink-azure-226-232-240-rgb), 0.8); font-weight: var(--hf-fw-medium); flex-shrink: 0; }
 .hcarch-advice li.high b { color: #d8b89a; }
 
 .hcarch-history { border-top: 1px dashed rgba(var(--accent-rgb), 0.14); padding-top: var(--hf-s-sm); }
-.hcarch-history summary { font-size: var(--hf-f-xs); color: rgba(226, 232, 240, 0.5); cursor: pointer; margin-bottom: var(--hf-s-xs); }
+.hcarch-history summary { font-size: var(--hf-f-xs); color: rgba(var(--hf-ink-azure-226-232-240-rgb), 0.5); cursor: pointer; margin-bottom: var(--hf-s-xs); }
 .hcarch-history-row { display: flex; align-items: center; gap: var(--hf-s-sm); padding: var(--hf-s-xxs) 0; }
-.hcarch-history-date { width: 72px; font-size: var(--hf-f-xs); color: rgba(226, 232, 240, 0.5); }
-.hcarch-history-score { width: 26px; text-align: right; font-size: var(--hf-f-xs); color: rgba(226, 232, 240, 0.7); }
+.hcarch-history-date { width: 72px; font-size: var(--hf-f-xs); color: rgba(var(--hf-ink-azure-226-232-240-rgb), 0.5); }
+.hcarch-history-score { width: 26px; text-align: right; font-size: var(--hf-f-xs); color: rgba(var(--hf-ink-azure-226-232-240-rgb), 0.7); }
 .hcarch-history-bar { flex: 1; height: 5px; border-radius: var(--hf-r-pill); background: var(--bg-card, var(--hf-overlay-white-3)); overflow: hidden; }
 .hcarch-history-bar i { display: block; height: 100%; border-radius: var(--hf-r-pill); background: rgba(160, 190, 150, 0.6); }
 </style>

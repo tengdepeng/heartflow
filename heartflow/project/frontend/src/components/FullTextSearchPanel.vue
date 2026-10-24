@@ -97,7 +97,7 @@ function formatTime(iso: string) {
 }
 .fts-panel-sub {
   font-size: var(--hf-f-xs);
-  color: rgba(232, 228, 216, 0.55);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.55);
 }
 .fts-block {
   margin-bottom: var(--hf-s-md);
@@ -109,7 +109,7 @@ function formatTime(iso: string) {
 .fts-block-label {
   display: block;
   font-size: var(--hf-f-xs);
-  color: rgba(232, 228, 216, 0.6);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.6);
   margin-bottom: var(--hf-s-sm);
   letter-spacing: 0.05em;
 }
@@ -145,7 +145,7 @@ function formatTime(iso: string) {
 .fts-index-note {
   margin-top: var(--hf-s-sm);
   font-size: var(--hf-f-xs);
-  color: rgba(232, 228, 216, 0.45);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.45);
 }
 .fts-result {
   padding: var(--hf-s-sm) 0;
@@ -166,12 +166,12 @@ function formatTime(iso: string) {
 }
 .fts-result-score {
   font-size: var(--hf-f-xs);
-  color: rgba(138, 154, 122, 0.8);
+  color: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.8);
 }
 .fts-result-snippet {
   margin-top: var(--hf-s-xs);
   font-size: var(--hf-f-sm);
-  color: rgba(232, 228, 216, 0.8);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.8);
 }
 .fts-result-highlight {
   margin-top: var(--hf-s-xs);
@@ -191,10 +191,10 @@ function formatTime(iso: string) {
   display: flex;
   gap: var(--hf-s-md);
   font-size: var(--hf-f-xs);
-  color: rgba(232, 228, 216, 0.4);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.4);
 }
 .fts-hint {
   font-size: var(--hf-f-xs);
-  color: rgba(232, 228, 216, 0.5);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.5);
 }
 </style>

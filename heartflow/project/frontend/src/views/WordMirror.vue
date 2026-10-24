@@ -1319,7 +1319,7 @@ section h3 {
 }
 .card-def {
   font-size: var(--hf-f-xs);
-  color: rgba(232, 221, 208, 0.5);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.5);
   line-height: 1.5;
   margin-bottom: var(--hf-s-xs);
 }
@@ -1351,7 +1351,7 @@ section h3 {
 }
 .card-time {
   font-size: var(--hf-f-micro);
-  color: rgba(232, 221, 208, 0.55);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.55);
   white-space: nowrap;
 }
 .wm-del-btn {

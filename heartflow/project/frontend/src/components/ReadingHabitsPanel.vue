@@ -158,7 +158,7 @@ function priorityLabel(p: string) {
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-semibold);
   letter-spacing: 1px;
-  color: rgba(240, 242, 255, 0.92);
+  color: rgba(var(--hf-ink-azure-240-242-255-rgb), 0.92);
 }
 .rhp-panel-sub {
   font-size: var(--hf-f-micro);
@@ -198,19 +198,19 @@ function priorityLabel(p: string) {
   border: 1px solid var(--hf-overlay-white-6);
   border-radius: var(--hf-r-sm);
   background: var(--hf-overlay-white-2);
-  color: rgba(240, 242, 255, 0.85);
+  color: rgba(var(--hf-ink-azure-240-242-255-rgb), 0.85);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   outline: none;
 }
 .rhp-input { width: 150px; }
-.rhp-select option { background: #14161d; color: rgba(240, 242, 255, 0.85); }
+.rhp-select option { background: #14161d; color: rgba(var(--hf-ink-azure-240-242-255-rgb), 0.85); }
 .rhp-btn {
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-sm);
   border: 1px solid var(--hf-overlay-white-6);
   background: var(--hf-overlay-white-3);
-  color: rgba(240, 242, 255, 0.85);
+  color: rgba(var(--hf-ink-azure-240-242-255-rgb), 0.85);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
@@ -253,7 +253,7 @@ function priorityLabel(p: string) {
   gap: var(--hf-s-sm);
   font-size: var(--hf-f-sm);
 }
-.rhp-habit-name { flex: 1; color: rgba(240, 242, 255, 0.9); }
+.rhp-habit-name { flex: 1; color: rgba(var(--hf-ink-azure-240-242-255-rgb), 0.9); }
 .rhp-habit-meta { font-size: var(--hf-f-xs); color: var(--text-low); }
 .rhp-habit-bar {
   height: 5px;
@@ -322,7 +322,7 @@ function priorityLabel(p: string) {
   justify-content: space-between;
   gap: var(--hf-s-sm);
 }
-.rhp-insight-title { font-size: var(--hf-f-xs); font-weight: var(--hf-fw-semibold); color: rgba(240, 242, 255, 0.9); }
+.rhp-insight-title { font-size: var(--hf-f-xs); font-weight: var(--hf-fw-semibold); color: rgba(var(--hf-ink-azure-240-242-255-rgb), 0.9); }
 .rhp-insight-pri {
   font-size: var(--hf-f-micro);
   padding: var(--hf-s-xxs) var(--hf-s-sm);

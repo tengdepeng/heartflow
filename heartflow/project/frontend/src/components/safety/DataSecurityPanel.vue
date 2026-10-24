@@ -520,14 +520,14 @@ function handleClear() {
   margin: 0;
   font-size: var(--hf-f-md);
   font-weight: var(--hf-fw-medium);
-  color: rgba(245, 232, 210, 0.9);
+  color: rgba(var(--hf-ink-warm-245-232-210-rgb), 0.9);
 }
 
 .modal-warn {
   margin: 0;
   font-size: var(--hf-f-xs);
   line-height: 1.6;
-  color: rgba(245, 232, 210, 0.55);
+  color: rgba(var(--hf-ink-warm-245-232-210-rgb), 0.55);
 }
 
 .modal-input {
@@ -535,7 +535,7 @@ function handleClear() {
   border-radius: var(--hf-r-md);
   border: 1px solid rgba(var(--accent-rgb), 0.22);
   background: rgba(20, 16, 14, 0.5);
-  color: rgba(245, 232, 210, 0.9);
+  color: rgba(var(--hf-ink-warm-245-232-210-rgb), 0.9);
   font-size: var(--hf-f-sm);
   font-family: inherit;
   outline: none;

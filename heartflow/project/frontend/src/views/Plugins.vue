@@ -336,7 +336,7 @@ function uninstall(id: string) {
 .pl-overview-label {
   display: block;
   font-size: var(--hf-f-xs);
-  color: rgba(232, 221, 208, 0.45);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.45);
   margin-top: var(--hf-s-xs);
   letter-spacing: 1px;
 }
@@ -434,7 +434,7 @@ function uninstall(id: string) {
 
 .pl-plugin-version {
   font-size: var(--hf-f-xs);
-  color: rgba(232, 221, 208, 0.35);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.35);
   font-weight: var(--hf-fw-regular);
 }
 
@@ -457,13 +457,13 @@ function uninstall(id: string) {
 
 .pl-plugin-desc {
   font-size: var(--hf-f-xs);
-  color: rgba(232, 221, 208, 0.45);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.45);
   margin-bottom: var(--hf-s-xs);
 }
 
 .plugin-author {
   font-size: var(--hf-f-xs);
-  color: rgba(232, 221, 208, 0.5);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.5);
   margin-bottom: var(--hf-s-xs);
 }
 
@@ -489,7 +489,7 @@ function uninstall(id: string) {
 
 .caps-head-title {
   font-size: var(--hf-f-xs);
-  color: rgba(232, 221, 208, 0.5);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.5);
   letter-spacing: 1px;
 }
 
@@ -536,14 +536,14 @@ function uninstall(id: string) {
 
 .cap-label {
   font-size: var(--hf-f-xs);
-  color: rgba(232, 221, 208, 0.72);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.72);
 }
 
 .cap-state {
   margin-left: auto;
   font-size: var(--hf-f-micro);
   letter-spacing: 0.5px;
-  color: rgba(232, 221, 208, 0.55);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.55);
 }
 
 .cap-state.ready {
@@ -555,7 +555,7 @@ function uninstall(id: string) {
 }
 
 .cap-state.disabled {
-  color: rgba(232, 221, 208, 0.5);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.5);
 }
 
 .perm-head {
@@ -566,7 +566,7 @@ function uninstall(id: string) {
 
 .perm-head-title {
   font-size: var(--hf-f-xs);
-  color: rgba(232, 221, 208, 0.5);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.5);
   letter-spacing: 1px;
 }
 
@@ -598,7 +598,7 @@ function uninstall(id: string) {
   opacity: 0.35;
   cursor: default;
   border-color: rgba(232, 221, 208, 0.12);
-  color: rgba(232, 221, 208, 0.3);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.3);
 }
 
 .perm-list {
@@ -616,7 +616,7 @@ function uninstall(id: string) {
 
 .perm-label {
   font-size: var(--hf-f-xs);
-  color: rgba(232, 221, 208, 0.6);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.6);
 }
 
 /* 权限开关 */
@@ -672,7 +672,7 @@ function uninstall(id: string) {
   padding: var(--hf-s-xxs) var(--hf-s-xs);
   border-radius: var(--hf-r-xs);
   background: rgba(var(--accent-rgb), 0.06);
-  color: rgba(232, 221, 208, 0.55);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.55);
   font-family: var(--font-mono, monospace);
 }
 
@@ -689,7 +689,7 @@ function uninstall(id: string) {
 
 .status-off {
   font-size: var(--hf-f-xs);
-  color: rgba(232, 221, 208, 0.5);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.5);
 }
 
 /* ===== Actions ===== */
@@ -707,7 +707,7 @@ function uninstall(id: string) {
   border-radius: var(--hf-r-xs);
   border: 1px solid rgba(var(--accent-rgb), 0.15);
   background: transparent;
-  color: rgba(232, 221, 208, 0.55);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.55);
   cursor: pointer;
   font-family: inherit;
   transition: all var(--hf-motion-xl);
@@ -731,7 +731,7 @@ function uninstall(id: string) {
   border-radius: var(--hf-r-xs);
   border: 1px solid transparent;
   background: transparent;
-  color: rgba(232, 221, 208, 0.3);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.3);
   cursor: pointer;
   font-size: var(--hf-f-xs);
   display: flex;

@@ -305,7 +305,7 @@ onMounted(() => {
 }
 .dtp-sub {
   font-size: var(--hf-f-micro);
-  color: rgba(232, 221, 208, 0.4);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.4);
 }
 .dtp-stats {
   display: grid;
@@ -329,7 +329,7 @@ onMounted(() => {
 }
 .dtp-stat span {
   font-size: var(--hf-f-micro);
-  color: rgba(232, 221, 208, 0.4);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.4);
 }
 .dtp-stat--hot b {
   color: var(--warning);
@@ -344,7 +344,7 @@ onMounted(() => {
   display: block;
   font-size: var(--hf-f-xs);
   letter-spacing: 2px;
-  color: rgba(232, 221, 208, 0.5);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.5);
   margin-bottom: var(--hf-s-sm);
 }
 .dtp-empty {
@@ -361,7 +361,7 @@ onMounted(() => {
 .dtp-empty p {
   margin: 0;
   font-size: var(--hf-f-xs);
-  color: rgba(232, 221, 208, 0.45);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.45);
 }
 .dtp-create {
   display: flex;
@@ -430,7 +430,7 @@ onMounted(() => {
   border-radius: var(--hf-r-pill);
   border: 1px solid var(--hf-overlay-white-8);
   background: transparent;
-  color: rgba(232, 221, 208, 0.6);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.6);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
@@ -464,7 +464,7 @@ onMounted(() => {
 .dtp-tree-desc {
   margin: var(--hf-s-xs) 0 0;
   font-size: var(--hf-f-xs);
-  color: rgba(232, 221, 208, 0.45);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.45);
   white-space: pre-line;
 }
 .dtp-nodes {
@@ -496,14 +496,14 @@ onMounted(() => {
 .dtp-node-val,
 .dtp-node-prob {
   font-size: var(--hf-f-xs);
-  color: rgba(232, 221, 208, 0.5);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.5);
 }
 .dtp-node-add,
 .dtp-node-del {
   font-size: var(--hf-f-sm);
   cursor: pointer;
   padding: 0 var(--hf-s-xs);
-  color: rgba(232, 221, 208, 0.4);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.4);
 }
 .dtp-node-add:hover {
   color: var(--warning);
@@ -539,7 +539,7 @@ onMounted(() => {
 }
 .dtp-stat-cell span {
   font-size: var(--hf-f-micro);
-  color: rgba(232, 221, 208, 0.4);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.4);
 }
 .dtp-stat-cell--hot b {
   color: var(--warning);
@@ -572,7 +572,7 @@ onMounted(() => {
 .dtp-path-meta {
   margin: var(--hf-s-xs) 0 0;
   font-size: var(--hf-f-xs);
-  color: rgba(232, 221, 208, 0.5);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.5);
 }
 .dtp-report-rec {
   padding: var(--hf-s-sm);
@@ -608,7 +608,7 @@ onMounted(() => {
 .dtp-report-item {
   margin: var(--hf-s-xxs) 0;
   font-size: var(--hf-f-xs);
-  color: rgba(232, 221, 208, 0.65);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.65);
   line-height: 1.6;
 }
 </style>

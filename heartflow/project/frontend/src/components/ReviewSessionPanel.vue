@@ -153,7 +153,7 @@ function fmt(iso: string): string {
 }
 .rs-panel-sub {
   font-size: var(--hf-f-xs);
-  color: rgba(232, 228, 216, 0.55);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.55);
 }
 .rs-block {
   margin-bottom: var(--hf-s-md);
@@ -165,7 +165,7 @@ function fmt(iso: string): string {
 .rs-block-label {
   display: block;
   font-size: var(--hf-f-xs);
-  color: rgba(232, 228, 216, 0.6);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.6);
   margin-bottom: var(--hf-s-sm);
   letter-spacing: 0.05em;
 }
@@ -186,7 +186,7 @@ function fmt(iso: string): string {
 }
 .rs-stat-label {
   font-size: var(--hf-f-xs);
-  color: rgba(232, 228, 216, 0.5);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.5);
 }
 .rs-due-list {
   margin-bottom: var(--hf-s-sm);
@@ -209,7 +209,7 @@ function fmt(iso: string): string {
 }
 .rs-due-def {
   flex: 1;
-  color: rgba(232, 228, 216, 0.6);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.6);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -221,14 +221,14 @@ function fmt(iso: string): string {
 }
 .rs-hint {
   font-size: var(--hf-f-xs);
-  color: rgba(232, 228, 216, 0.5);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.5);
   margin: 0 0 var(--hf-s-sm);
 }
 .rs-btn {
   background: var(--hf-overlay-white-3);
   border: 1px solid rgba(139, 155, 122, 0.25);
   border-radius: var(--hf-r-xs);
-  color: rgba(232, 228, 216, 0.85);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.85);
   font-size: var(--hf-f-xs);
   padding: var(--hf-s-xs) var(--hf-s-md);
   cursor: pointer;
@@ -282,12 +282,12 @@ function fmt(iso: string): string {
 }
 .rs-card-def {
   font-size: var(--hf-f-base);
-  color: rgba(232, 228, 216, 0.75);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.75);
   margin: var(--hf-s-xs) 0;
 }
 .rs-card-meta {
   font-size: var(--hf-f-xs);
-  color: rgba(232, 228, 216, 0.45);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.45);
 }
 .rs-row {
   display: flex;
@@ -297,7 +297,7 @@ function fmt(iso: string): string {
 .rs-session-meta {
   text-align: center;
   font-size: var(--hf-f-xs);
-  color: rgba(232, 228, 216, 0.5);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.5);
   margin: var(--hf-s-sm) 0 0;
 }
 .rs-history-row {
@@ -313,13 +313,13 @@ function fmt(iso: string): string {
 }
 .rs-history-date {
   flex-shrink: 0;
-  color: rgba(232, 228, 216, 0.6);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.6);
 }
 .rs-history-count {
   flex: 1;
-  color: rgba(232, 228, 216, 0.5);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.5);
 }
 .rs-history-result {
-  color: rgba(232, 228, 216, 0.7);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.7);
 }
 </style>

@@ -238,7 +238,7 @@ function formatDate(iso: string | null | undefined): string {
 }
 .trp-ov-cell span {
   font-size: var(--hf-f-micro);
-  color: rgba(232, 221, 208, 0.45);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.45);
 }
 .trp-ov-cell b {
   font-size: var(--hf-f-xl);
@@ -275,7 +275,7 @@ function formatDate(iso: string | null | undefined): string {
   width: 70px;
   flex-shrink: 0;
   font-size: var(--hf-f-xs);
-  color: rgba(232, 221, 208, 0.65);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.65);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -298,7 +298,7 @@ function formatDate(iso: string | null | undefined): string {
   text-align: right;
   flex-shrink: 0;
   font-size: var(--hf-f-xs);
-  color: rgba(232, 221, 208, 0.4);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.4);
 }
 .trp-bucket-row {
   display: grid;
@@ -321,7 +321,7 @@ function formatDate(iso: string | null | undefined): string {
   flex-shrink: 0;
 }
 .trp-bucket-label {
-  color: rgba(232, 221, 208, 0.55);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.55);
 }
 .trp-bucket b {
   color: #e8d8b8;
@@ -329,7 +329,7 @@ function formatDate(iso: string | null | undefined): string {
 }
 .trp-bucket-pct {
   margin-left: auto;
-  color: rgba(232, 221, 208, 0.35);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.35);
   font-size: var(--hf-f-xs);
 }
 .trp-health-main {
@@ -368,7 +368,7 @@ function formatDate(iso: string | null | undefined): string {
   width: 32px;
   flex-shrink: 0;
   font-size: var(--hf-f-xs);
-  color: rgba(232, 221, 208, 0.5);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.5);
 }
 .trp-hbar-track {
   flex: 1;
@@ -387,7 +387,7 @@ function formatDate(iso: string | null | undefined): string {
   text-align: right;
   flex-shrink: 0;
   font-size: var(--hf-f-xs);
-  color: rgba(232, 221, 208, 0.5);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.5);
 }
 .trp-tags {
   display: flex;
@@ -412,6 +412,6 @@ function formatDate(iso: string | null | undefined): string {
 .trp-insights li {
   font-size: var(--hf-f-xs);
   line-height: 1.7;
-  color: rgba(232, 221, 208, 0.55);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.55);
 }
 </style>

@@ -209,7 +209,7 @@ const archive = computed(() => {
   margin: 0;
   font-size: var(--hf-f-sm);
   line-height: 1.8;
-  color: rgba(220, 208, 196, 0.72);
+  color: rgba(var(--hf-ink-warm-220-208-196-rgb), 0.72);
 }
 
 .mvap-block {
@@ -223,7 +223,7 @@ const archive = computed(() => {
   font-size: var(--hf-f-sm);
   font-weight: var(--hf-fw-semibold);
   letter-spacing: 0.05em;
-  color: rgba(220, 208, 196, 0.9);
+  color: rgba(var(--hf-ink-warm-220-208-196-rgb), 0.9);
 }
 
 .mvap-grid {
@@ -252,7 +252,7 @@ const archive = computed(() => {
 
 .mvap-cell span {
   font-size: var(--hf-f-xs);
-  color: rgba(220, 208, 196, 0.6);
+  color: rgba(var(--hf-ink-warm-220-208-196-rgb), 0.6);
 }
 
 .mvap-health {
@@ -282,7 +282,7 @@ const archive = computed(() => {
 
 .mvap-health-score span {
   font-size: var(--hf-f-xs);
-  color: rgba(220, 208, 196, 0.72);
+  color: rgba(var(--hf-ink-warm-220-208-196-rgb), 0.72);
   margin-top: var(--hf-s-xxs);
 }
 
@@ -302,7 +302,7 @@ const archive = computed(() => {
 .mvap-health-label {
   width: 56px;
   font-size: var(--hf-f-xs);
-  color: rgba(220, 208, 196, 0.7);
+  color: rgba(var(--hf-ink-warm-220-208-196-rgb), 0.7);
   flex-shrink: 0;
 }
 
@@ -345,7 +345,7 @@ const archive = computed(() => {
 
 .mvap-type-label {
   width: 96px;
-  color: rgba(220, 208, 196, 0.72);
+  color: rgba(var(--hf-ink-warm-220-208-196-rgb), 0.72);
   flex-shrink: 0;
 }
 
@@ -367,7 +367,7 @@ const archive = computed(() => {
 .mvap-type-val {
   width: 84px;
   text-align: right;
-  color: rgba(220, 208, 196, 0.5);
+  color: rgba(var(--hf-ink-warm-220-208-196-rgb), 0.5);
   font-size: var(--hf-f-xs);
   flex-shrink: 0;
 }
@@ -384,7 +384,7 @@ const archive = computed(() => {
   border-radius: var(--hf-r-pill);
   background: rgba(138, 154, 122, 0.1);
   border: 1px solid rgba(138, 154, 122, 0.18);
-  color: rgba(220, 208, 196, 0.8);
+  color: rgba(var(--hf-ink-warm-220-208-196-rgb), 0.8);
 }
 
 .mvap-companion i {
@@ -408,7 +408,7 @@ const archive = computed(() => {
   align-items: flex-start;
   font-size: var(--hf-f-sm);
   line-height: 1.7;
-  color: rgba(220, 208, 196, 0.82);
+  color: rgba(var(--hf-ink-warm-220-208-196-rgb), 0.82);
 }
 
 .mvap-insight-mark {

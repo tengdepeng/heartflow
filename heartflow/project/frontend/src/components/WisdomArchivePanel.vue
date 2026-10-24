@@ -189,7 +189,7 @@ function formatDate(iso: string | null): string {
   align-items: center;
   gap: var(--hf-s-sm);
   padding: var(--hf-s-lg) 0;
-  color: rgba(236, 232, 224, 0.3);
+  color: rgba(var(--hf-ink-warm-236-232-224-rgb), 0.3);
 }
 .wap-empty-icon {
   font-size: var(--hf-icon-lg);
@@ -239,7 +239,7 @@ function formatDate(iso: string | null): string {
 }
 .wap-ov-cell span {
   font-size: var(--hf-f-micro);
-  color: rgba(236, 232, 224, 0.45);
+  color: rgba(var(--hf-ink-warm-236-232-224-rgb), 0.45);
 }
 .wap-ov-cell b {
   font-size: var(--hf-f-xl);
@@ -276,7 +276,7 @@ function formatDate(iso: string | null): string {
   width: 82px;
   flex-shrink: 0;
   font-size: var(--hf-f-xs);
-  color: rgba(236, 232, 224, 0.65);
+  color: rgba(var(--hf-ink-warm-236-232-224-rgb), 0.65);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -299,7 +299,7 @@ function formatDate(iso: string | null): string {
   text-align: right;
   flex-shrink: 0;
   font-size: var(--hf-f-xs);
-  color: rgba(236, 232, 224, 0.4);
+  color: rgba(var(--hf-ink-warm-236-232-224-rgb), 0.4);
 }
 .wap-rhy-grid {
   display: flex;
@@ -319,7 +319,7 @@ function formatDate(iso: string | null): string {
 }
 .wap-rhy-cell span {
   font-size: var(--hf-f-xs);
-  color: rgba(236, 232, 224, 0.45);
+  color: rgba(var(--hf-ink-warm-236-232-224-rgb), 0.45);
 }
 .wap-rhy-cell b {
   font-size: var(--hf-f-lg);
@@ -363,7 +363,7 @@ function formatDate(iso: string | null): string {
   width: 32px;
   flex-shrink: 0;
   font-size: var(--hf-f-xs);
-  color: rgba(236, 232, 224, 0.5);
+  color: rgba(var(--hf-ink-warm-236-232-224-rgb), 0.5);
 }
 .wap-hbar-track {
   flex: 1;
@@ -382,7 +382,7 @@ function formatDate(iso: string | null): string {
   text-align: right;
   flex-shrink: 0;
   font-size: var(--hf-f-xs);
-  color: rgba(236, 232, 224, 0.5);
+  color: rgba(var(--hf-ink-warm-236-232-224-rgb), 0.5);
 }
 .wap-tags {
   display: flex;
@@ -407,6 +407,6 @@ function formatDate(iso: string | null): string {
 .wap-insights li {
   font-size: var(--hf-f-xs);
   line-height: 1.7;
-  color: rgba(236, 232, 224, 0.55);
+  color: rgba(var(--hf-ink-warm-236-232-224-rgb), 0.55);
 }
 </style>

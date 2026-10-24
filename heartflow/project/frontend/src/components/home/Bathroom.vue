@@ -396,7 +396,7 @@ onMounted(() => {
 
 .orn-wave {
   font-size: var(--hf-f-md);
-  color: rgba(200, 232, 240, 0.4);
+  color: rgba(var(--hf-ink-azure-200-232-240-rgb), 0.4);
   letter-spacing: 2px;
 }
 
@@ -411,7 +411,7 @@ onMounted(() => {
 
 .bathroom-subtitle {
   font-size: var(--hf-f-sm);
-  color: rgba(224, 224, 224, 0.52);
+  color: rgba(var(--hf-ink-gray-224-224-224-rgb), 0.52);
   margin: 0;
   letter-spacing: 1px;
 }
@@ -420,7 +420,7 @@ onMounted(() => {
 .panel-title {
   font-size: var(--hf-f-xs);
   font-weight: var(--hf-fw-medium);
-  color: rgba(224, 224, 224, 0.55);
+  color: rgba(var(--hf-ink-gray-224-224-224-rgb), 0.55);
   margin: 0 0 var(--hf-s-md);
   letter-spacing: 1.5px;
   text-transform: uppercase;
@@ -539,7 +539,7 @@ onMounted(() => {
   margin: 0;
   font-size: var(--hf-f-sm);
   line-height: 1.6;
-  color: rgba(200, 232, 240, 0.7);
+  color: rgba(var(--hf-ink-azure-200-232-240-rgb), 0.7);
   text-align: center;
   letter-spacing: 0.5px;
   font-style: italic;
@@ -547,7 +547,7 @@ onMounted(() => {
 
 .mirror-notes-hint {
   font-size: var(--hf-f-micro);
-  color: rgba(200, 232, 240, 0.4);
+  color: rgba(var(--hf-ink-azure-200-232-240-rgb), 0.4);
   letter-spacing: 1px;
   margin-top: var(--hf-s-xs);
 }
@@ -604,14 +604,14 @@ onMounted(() => {
 
 .relax-time {
   font-size: var(--hf-f-xs);
-  color: rgba(224, 224, 224, 0.5);
+  color: rgba(var(--hf-ink-gray-224-224-224-rgb), 0.5);
   letter-spacing: 0.3px;
 }
 
 .relax-duration {
   font-size: var(--hf-f-sm);
   font-weight: var(--hf-fw-medium);
-  color: rgba(200, 232, 240, 0.5);
+  color: rgba(var(--hf-ink-azure-200-232-240-rgb), 0.5);
   font-variant-numeric: tabular-nums;
   flex-shrink: 0;
 }
@@ -620,7 +620,7 @@ onMounted(() => {
   padding: var(--hf-s-2xl) 0;
   text-align: center;
   font-size: var(--hf-f-xs);
-  color: rgba(224, 224, 224, 0.4);
+  color: rgba(var(--hf-ink-gray-224-224-224-rgb), 0.4);
   letter-spacing: 0.5px;
 }
 
@@ -631,7 +631,7 @@ onMounted(() => {
   border-radius: 50%;
   border: 1px solid rgba(200, 232, 240, 0.12);
   background: var(--hf-overlay-black-8);
-  color: rgba(200, 232, 240, 0.4);
+  color: rgba(var(--hf-ink-azure-200-232-240-rgb), 0.4);
   font-size: var(--hf-f-base);
   line-height: 1;
   cursor: pointer;
@@ -671,7 +671,7 @@ onMounted(() => {
   border-radius: var(--hf-r-pill);
   border: 1px solid rgba(200, 232, 240, 0.1);
   background: var(--hf-overlay-black-7);
-  color: rgba(224, 224, 224, 0.5);
+  color: rgba(var(--hf-ink-gray-224-224-224-rgb), 0.5);
   font-size: var(--hf-f-xs);
   letter-spacing: 0.5px;
   cursor: pointer;
@@ -704,7 +704,7 @@ onMounted(() => {
 
 .relax-add-label {
   font-size: var(--hf-f-xs);
-  color: rgba(224, 224, 224, 0.55);
+  color: rgba(var(--hf-ink-gray-224-224-224-rgb), 0.55);
   letter-spacing: 0.5px;
 }
 
@@ -728,7 +728,7 @@ onMounted(() => {
 
 .relax-add-unit {
   font-size: var(--hf-f-xs);
-  color: rgba(224, 224, 224, 0.55);
+  color: rgba(var(--hf-ink-gray-224-224-224-rgb), 0.55);
 }
 
 .relax-add-btn {
@@ -760,7 +760,7 @@ onMounted(() => {
   text-align: center;
   font-size: var(--hf-f-xs);
   letter-spacing: 0.5px;
-  color: rgba(224, 224, 224, 0.5);
+  color: rgba(var(--hf-ink-gray-224-224-224-rgb), 0.5);
 }
 
 .relax-total b {
@@ -818,7 +818,7 @@ onMounted(() => {
 
 .care-label {
   font-size: var(--hf-f-xs);
-  color: rgba(224, 224, 224, 0.5);
+  color: rgba(var(--hf-ink-gray-224-224-224-rgb), 0.5);
   letter-spacing: 0.3px;
   text-align: center;
 }
@@ -829,12 +829,12 @@ onMounted(() => {
 
 .care-check {
   font-size: var(--hf-f-base);
-  color: rgba(200, 232, 240, 0.15);
+  color: rgba(var(--hf-ink-azure-200-232-240-rgb), 0.15);
   transition: color var(--hf-motion-xl) var(--hf-ease-base);
 }
 
 .care-card--done .care-check {
-  color: rgba(200, 232, 240, 0.6);
+  color: rgba(var(--hf-ink-azure-200-232-240-rgb), 0.6);
 }
 
 /* 进度条 */
@@ -865,7 +865,7 @@ onMounted(() => {
 
 .care-progress-text {
   font-size: var(--hf-f-xs);
-  color: rgba(200, 232, 240, 0.55);
+  color: rgba(var(--hf-ink-azure-200-232-240-rgb), 0.55);
   font-variant-numeric: tabular-nums;
   flex-shrink: 0;
 }
@@ -911,7 +911,7 @@ onMounted(() => {
 .nav-btn-label {
   font-size: var(--hf-f-base);
   letter-spacing: 1px;
-  color: rgba(224, 224, 224, 0.6);
+  color: rgba(var(--hf-ink-gray-224-224-224-rgb), 0.6);
   transition: color var(--hf-motion-xl) var(--hf-ease-base);
 }
 

@@ -237,7 +237,7 @@ onMounted(() => {
   border: 1px solid rgba(200, 180, 160, 0.12);
   border-radius: var(--hf-r-md);
   padding: var(--hf-s-sm) var(--hf-s-md);
-  color: rgba(200, 180, 160, 0.5);
+  color: rgba(var(--hf-ink-warm-200-180-160-rgb), 0.5);
   font-family: inherit;
   font-size: var(--hf-f-xs);
   cursor: pointer;
@@ -247,7 +247,7 @@ onMounted(() => {
 }
 .dingyin-back-btn:hover {
   border-color: rgba(200, 180, 160, 0.25);
-  color: rgba(200, 180, 160, 0.75);
+  color: rgba(var(--hf-ink-warm-200-180-160-rgb), 0.75);
 }
 .back-label {
   letter-spacing: 1px;
@@ -272,12 +272,12 @@ onMounted(() => {
 .dfa-summary-label {
   font-size: var(--hf-f-xs);
   letter-spacing: 2px;
-  color: rgba(200, 180, 160, 0.55);
+  color: rgba(var(--hf-ink-warm-200-180-160-rgb), 0.55);
 }
 .dfa-summary-value {
   font-size: var(--hf-f-md);
   font-weight: var(--hf-fw-semibold);
-  color: rgba(220, 200, 180, 0.8);
+  color: rgba(var(--hf-ink-warm-220-200-180-rgb), 0.8);
   letter-spacing: 1px;
 }
 .dfa-progress-track {
@@ -309,7 +309,7 @@ onMounted(() => {
   border: 1px solid rgba(200, 180, 120, 0.18);
   border-radius: var(--hf-r-md);
   padding: var(--hf-s-sm) var(--hf-s-md);
-  color: rgba(220, 200, 180, 0.8);
+  color: rgba(var(--hf-ink-warm-220-200-180-rgb), 0.8);
   font-family: inherit;
   font-size: var(--hf-f-xs);
   letter-spacing: 1px;
@@ -326,7 +326,7 @@ onMounted(() => {
 }
 .dfa-knock-time {
   font-size: var(--hf-f-xs);
-  color: rgba(200, 180, 160, 0.5);
+  color: rgba(var(--hf-ink-warm-200-180-160-rgb), 0.5);
   letter-spacing: 0.5px;
 }
 
@@ -413,13 +413,13 @@ onMounted(() => {
 .dingyin-act-title {
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-semibold);
-  color: rgba(220, 200, 180, 0.88);
+  color: rgba(var(--hf-ink-warm-220-200-180-rgb), 0.88);
   margin: 0 0 var(--hf-s-xs);
   letter-spacing: 1px;
 }
 .dingyin-act-summary {
   font-size: var(--hf-f-xs);
-  color: rgba(200, 180, 160, 0.45);
+  color: rgba(var(--hf-ink-warm-200-180-160-rgb), 0.45);
   margin: 0;
   line-height: 1.4;
   overflow: hidden;
@@ -429,13 +429,13 @@ onMounted(() => {
 
 /* ---- Chevron ---- */
 .dingyin-act-chevron {
-  color: rgba(200, 180, 160, 0.25);
+  color: rgba(var(--hf-ink-warm-200-180-160-rgb), 0.25);
   transition: transform var(--hf-motion-lg) var(--hf-ease-base);
   flex-shrink: 0;
 }
 .dingyin-act-chevron.open {
   transform: rotate(180deg);
-  color: rgba(200, 180, 160, 0.5);
+  color: rgba(var(--hf-ink-warm-200-180-160-rgb), 0.5);
 }
 
 /* ---- Progress bar ---- */
@@ -467,7 +467,7 @@ onMounted(() => {
   align-items: flex-start;
   gap: var(--hf-s-sm);
   font-size: var(--hf-f-xs);
-  color: rgba(200, 180, 160, 0.55);
+  color: rgba(var(--hf-ink-warm-200-180-160-rgb), 0.55);
   line-height: 1.5;
 }
 .dingyin-detail-bullet {
@@ -563,7 +563,7 @@ onMounted(() => {
 }
 .dfa-iron-law-text {
   font-size: var(--hf-f-sm);
-  color: rgba(200, 180, 160, 0.52);
+  color: rgba(var(--hf-ink-warm-200-180-160-rgb), 0.52);
   letter-spacing: 2px;
   margin: 0;
   text-align: center;

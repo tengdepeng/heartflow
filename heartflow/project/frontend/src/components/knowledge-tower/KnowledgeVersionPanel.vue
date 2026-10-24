@@ -287,7 +287,7 @@ function fmtDate(iso: string): string {
 
 .kvp-sub {
   font-size: var(--hf-f-micro);
-  color: rgba(232, 221, 208, 0.55);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.55);
 }
 
 .kvp-stats {
@@ -315,7 +315,7 @@ function fmtDate(iso: string): string {
 
 .kvp-stat span {
   font-size: var(--hf-f-micro);
-  color: rgba(232, 221, 208, 0.55);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.55);
 }
 
 .kvp-block {
@@ -328,7 +328,7 @@ function fmtDate(iso: string): string {
 .kvp-block-label {
   font-size: var(--hf-f-xs);
   letter-spacing: 2px;
-  color: rgba(232, 221, 208, 0.45);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.45);
   margin-bottom: var(--hf-s-sm);
   display: block;
 }
@@ -347,7 +347,7 @@ function fmtDate(iso: string): string {
 .kvp-empty p,
 .kvp-sub-empty {
   font-size: var(--hf-f-xs);
-  color: rgba(232, 221, 208, 0.55);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.55);
   margin: 0;
   line-height: 1.6;
 }
@@ -363,7 +363,7 @@ function fmtDate(iso: string): string {
 .kvp-group-label {
   font-size: var(--hf-f-micro);
   letter-spacing: 1px;
-  color: rgba(232, 221, 208, 0.52);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.52);
 }
 
 .kvp-chips {
@@ -380,7 +380,7 @@ function fmtDate(iso: string): string {
   border-radius: var(--hf-r-lg);
   border: 1px solid var(--hf-overlay-white-7);
   background: transparent;
-  color: rgba(232, 221, 208, 0.55);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.55);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
@@ -407,7 +407,7 @@ function fmtDate(iso: string): string {
   padding: 0 var(--hf-s-xs);
   border-radius: var(--hf-r-sm);
   background: var(--hf-overlay-white-6);
-  color: rgba(232, 221, 208, 0.6);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.6);
 }
 
 .kvp-node-head {
@@ -443,7 +443,7 @@ function fmtDate(iso: string): string {
 
 .kvp-hint {
   font-size: var(--hf-f-xs);
-  color: rgba(232, 221, 208, 0.45);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.45);
   margin: 0 0 var(--hf-s-sm);
 }
 
@@ -486,7 +486,7 @@ function fmtDate(iso: string): string {
 .kvp-version-desc {
   flex: 1;
   font-size: var(--hf-f-xs);
-  color: rgba(232, 221, 208, 0.6);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.6);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -494,13 +494,13 @@ function fmtDate(iso: string): string {
 
 .kvp-version-date {
   font-size: var(--hf-f-micro);
-  color: rgba(232, 221, 208, 0.52);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.52);
   flex: 0 0 auto;
 }
 
 .kvp-version-caret {
   font-size: var(--hf-f-micro);
-  color: rgba(232, 221, 208, 0.4);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.4);
   flex: 0 0 auto;
 }
 
@@ -522,14 +522,14 @@ function fmtDate(iso: string): string {
 .kvp-snapshot-title {
   font-size: var(--hf-f-xs);
   font-weight: var(--hf-fw-semibold);
-  color: rgba(232, 221, 208, 0.75);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.75);
   margin-bottom: var(--hf-s-xs);
 }
 
 .kvp-snapshot-desc {
   font-size: var(--hf-f-xs);
   line-height: 1.6;
-  color: rgba(232, 221, 208, 0.5);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.5);
   white-space: pre-wrap;
   word-break: break-word;
   margin: 0 0 var(--hf-s-xs);
@@ -542,7 +542,7 @@ function fmtDate(iso: string): string {
   padding: var(--hf-s-xxs) var(--hf-s-xs);
   border-radius: var(--hf-r-xs);
   background: var(--hf-overlay-white-4);
-  color: rgba(232, 221, 208, 0.55);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.55);
 }
 
 .kvp-diff { display: flex; flex-direction: column; gap: var(--hf-s-xs); }
@@ -550,7 +550,7 @@ function fmtDate(iso: string): string {
 .kvp-diff-label {
   font-size: var(--hf-f-micro);
   letter-spacing: 1px;
-  color: rgba(232, 221, 208, 0.55);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.55);
 }
 
 .kvp-diff-fields {
@@ -564,7 +564,7 @@ function fmtDate(iso: string): string {
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-xs);
   background: var(--hf-overlay-white-2);
-  color: rgba(232, 221, 208, 0.4);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.4);
 }
 
 .kvp-diff-field.changed {
@@ -574,7 +574,7 @@ function fmtDate(iso: string): string {
 
 .kvp-diff-summary {
   font-size: var(--hf-f-xs);
-  color: rgba(232, 221, 208, 0.55);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.55);
   margin: 0;
 }
 

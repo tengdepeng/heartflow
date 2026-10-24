@@ -1119,7 +1119,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
   font-size: var(--hf-f-4xl);
   font-weight: var(--hf-fw-medium);
   letter-spacing: 6px;
-  color: rgba(240, 232, 224, 0.9);
+  color: rgba(var(--hf-ink-warm-240-232-224-rgb), 0.9);
   font-family: var(--font-heading-zh);
   margin: 0;
   text-shadow: 0 0 20px rgba(var(--accent-rgb), 0.08), 0 2px 4px var(--hf-overlay-black-9);
@@ -1212,7 +1212,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
 .ov-value {
   font-size: var(--hf-f-xl);
   font-weight: var(--hf-fw-medium);
-  color: rgba(240, 232, 224, 0.88);
+  color: rgba(var(--hf-ink-warm-240-232-224-rgb), 0.88);
   letter-spacing: 0.5px;
 }
 
@@ -1678,7 +1678,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-medium);
   line-height: 1.5;
-  color: rgba(240, 232, 224, 0.92);
+  color: rgba(var(--hf-ink-warm-240-232-224-rgb), 0.92);
 }
 
 .anchor-meta-row {
@@ -1973,7 +1973,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
 .related-text {
   flex: 1;
   font-size: var(--hf-f-base);
-  color: rgba(240, 232, 224, 0.88);
+  color: rgba(var(--hf-ink-warm-240-232-224-rgb), 0.88);
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -2072,7 +2072,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
 }
 
 .crs-signal {
-  color: rgba(240, 232, 224, 0.88);
+  color: rgba(var(--hf-ink-warm-240-232-224-rgb), 0.88);
 }
 
 .crs-detail {
@@ -2154,7 +2154,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
 .year-stat-value {
   font-size: var(--hf-f-xl);
   font-weight: var(--hf-fw-medium);
-  color: rgba(240, 232, 224, 0.88);
+  color: rgba(var(--hf-ink-warm-240-232-224-rgb), 0.88);
   letter-spacing: 0.5px;
 }
 
@@ -2391,7 +2391,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
 .rs-value {
   font-size: var(--hf-f-xl);
   font-weight: var(--hf-fw-medium);
-  color: rgba(240, 232, 224, 0.88);
+  color: rgba(var(--hf-ink-warm-240-232-224-rgb), 0.88);
 }
 
 .rs-value--accent {
@@ -2488,7 +2488,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
 
 .rsc-highlight-date {
   font-size: var(--hf-f-base);
-  color: rgba(240, 232, 224, 0.88);
+  color: rgba(var(--hf-ink-warm-240-232-224-rgb), 0.88);
 }
 
 .rsc-highlight-count {

@@ -131,7 +131,7 @@ onMounted(scoreToday)
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-semibold);
   letter-spacing: 1px;
-  color: rgba(240, 242, 255, 0.92);
+  color: rgba(var(--hf-ink-azure-240-242-255-rgb), 0.92);
 }
 .ob-panel-sub {
   font-size: var(--hf-f-micro);
@@ -176,7 +176,7 @@ onMounted(scoreToday)
   justify-content: center;
   font-size: var(--hf-f-xl);
   font-weight: var(--hf-fw-semibold);
-  color: rgba(240, 242, 255, 0.92);
+  color: rgba(var(--hf-ink-azure-240-242-255-rgb), 0.92);
 }
 .ob-score-info {
   flex: 1;
@@ -199,7 +199,7 @@ onMounted(scoreToday)
   border-radius: var(--hf-r-sm);
   border: 1px solid var(--hf-overlay-white-7);
   background: var(--hf-overlay-white-3);
-  color: rgba(240, 242, 255, 0.8);
+  color: rgba(var(--hf-ink-azure-240-242-255-rgb), 0.8);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
@@ -249,7 +249,7 @@ onMounted(scoreToday)
   justify-content: space-between;
   gap: var(--hf-s-sm);
   font-size: var(--hf-f-xs);
-  color: rgba(240, 242, 255, 0.8);
+  color: rgba(var(--hf-ink-azure-240-242-255-rgb), 0.8);
 }
 .ob-slider-row em {
   font-style: normal;

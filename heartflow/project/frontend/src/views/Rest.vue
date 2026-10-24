@@ -1888,7 +1888,7 @@ const restTips: RestTip[] = [
 .reminder-toggle:hover, .reminder-del:hover { background: var(--hf-overlay-white-6); }
 .reminder-del:hover { color: #c46a5a; }
 .reminder-empty {
-  font-size: var(--hf-f-xs); color: rgba(232, 221, 208, 0.45);
+  font-size: var(--hf-f-xs); color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.45);
   padding: var(--hf-s-md); text-align: center; font-style: italic;
 }
 .reminder-add {

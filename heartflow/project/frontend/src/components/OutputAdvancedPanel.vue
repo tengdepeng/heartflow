@@ -291,7 +291,7 @@ function sizeLabel(bytes: number): string {
 }
 .oa-panel-sub {
   font-size: var(--hf-f-xs);
-  color: rgba(232, 228, 216, 0.55);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.55);
 }
 .oa-block {
   margin-bottom: var(--hf-s-md);
@@ -303,7 +303,7 @@ function sizeLabel(bytes: number): string {
 .oa-block-label {
   display: block;
   font-size: var(--hf-f-xs);
-  color: rgba(232, 228, 216, 0.6);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.6);
   margin-bottom: var(--hf-s-sm);
   letter-spacing: 0.05em;
 }
@@ -333,7 +333,7 @@ function sizeLabel(bytes: number): string {
   outline: none;
 }
 .oa-input::placeholder {
-  color: rgba(232, 228, 216, 0.4);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.4);
 }
 .oa-num {
   width: 64px;
@@ -349,14 +349,14 @@ function sizeLabel(bytes: number): string {
 }
 .oa-sep {
   font-size: var(--hf-f-xs);
-  color: rgba(232, 228, 216, 0.45);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.45);
 }
 .oa-chip {
   font-size: var(--hf-f-xs);
   padding: var(--hf-s-xs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
   border: 1px solid rgba(139, 155, 122, 0.25);
-  color: rgba(232, 228, 216, 0.7);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.7);
   cursor: pointer;
   transition: all var(--hf-motion-md);
 }
@@ -369,7 +369,7 @@ function sizeLabel(bytes: number): string {
   background: var(--hf-overlay-white-3);
   border: 1px solid rgba(139, 155, 122, 0.25);
   border-radius: var(--hf-r-xs);
-  color: rgba(232, 228, 216, 0.85);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.85);
   font-size: var(--hf-f-xs);
   padding: var(--hf-s-xs) var(--hf-s-md);
   cursor: pointer;
@@ -411,7 +411,7 @@ function sizeLabel(bytes: number): string {
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
   border: 1px solid rgba(139, 155, 122, 0.2);
-  color: rgba(232, 228, 216, 0.7);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.7);
   cursor: pointer;
 
   min-height: var(--hf-ctrl-mini);
@@ -423,14 +423,14 @@ function sizeLabel(bytes: number): string {
 .oa-preset-del {
   background: none;
   border: none;
-  color: rgba(232, 228, 216, 0.5);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.5);
   cursor: pointer;
   font-size: var(--hf-f-xs);
   padding: 0;
 }
 .oa-hint {
   font-size: var(--hf-f-xs);
-  color: rgba(232, 228, 216, 0.45);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.45);
   margin: var(--hf-s-xs) 0 0;
 }
 .oa-check {
@@ -438,7 +438,7 @@ function sizeLabel(bytes: number): string {
   align-items: center;
   gap: var(--hf-s-xs);
   font-size: var(--hf-f-xs);
-  color: rgba(232, 228, 216, 0.75);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.75);
   cursor: pointer;
 }
 .oa-select-list {
@@ -466,11 +466,11 @@ function sizeLabel(bytes: number): string {
 .oa-sr-type {
   flex-shrink: 0;
   font-size: var(--hf-f-xs);
-  color: rgba(232, 228, 216, 0.6);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.6);
 }
 .oa-sr-content {
   flex: 1;
-  color: rgba(232, 228, 216, 0.85);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.85);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -478,7 +478,7 @@ function sizeLabel(bytes: number): string {
 .oa-sr-room {
   flex-shrink: 0;
   font-size: var(--hf-f-xs);
-  color: rgba(232, 228, 216, 0.45);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.45);
 }
 .oa-history {
   margin-top: var(--hf-s-sm);
@@ -496,11 +496,11 @@ function sizeLabel(bytes: number): string {
 }
 .oa-history-type {
   flex-shrink: 0;
-  color: rgba(232, 228, 216, 0.8);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.8);
 }
 .oa-history-count {
   flex: 1;
-  color: rgba(232, 228, 216, 0.5);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.5);
 }
 .oa-history-status {
   font-size: var(--hf-f-xs);

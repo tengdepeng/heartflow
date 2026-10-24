@@ -146,7 +146,7 @@ function typeLabel(type: string): string {
 }
 .ag-panel-sub {
   font-size: var(--hf-f-xs);
-  color: rgba(232, 228, 216, 0.55);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.55);
 }
 .ag-block {
   margin-bottom: var(--hf-s-md);
@@ -158,7 +158,7 @@ function typeLabel(type: string): string {
 .ag-block-label {
   display: block;
   font-size: var(--hf-f-xs);
-  color: rgba(232, 228, 216, 0.6);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.6);
   margin-bottom: var(--hf-s-sm);
   letter-spacing: 0.05em;
 }
@@ -171,7 +171,7 @@ function typeLabel(type: string): string {
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(139, 155, 122, 0.3);
   background: rgba(10, 12, 10, 0.5);
-  color: rgba(232, 228, 216, 0.7);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.7);
   font-size: var(--hf-f-sm);
   cursor: pointer;
 }
@@ -197,12 +197,12 @@ function typeLabel(type: string): string {
 }
 .ag-stat-label {
   font-size: var(--hf-f-xs);
-  color: rgba(232, 228, 216, 0.5);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.5);
 }
 .ag-peak-note {
   margin-top: var(--hf-s-sm);
   font-size: var(--hf-f-xs);
-  color: rgba(232, 228, 216, 0.6);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.6);
 }
 .ag-bar-row {
   display: flex;
@@ -213,7 +213,7 @@ function typeLabel(type: string): string {
 .ag-bar-label {
   width: 90px;
   font-size: var(--hf-f-xs);
-  color: rgba(232, 228, 216, 0.75);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.75);
   flex-shrink: 0;
 }
 .ag-bar-track {
@@ -232,7 +232,7 @@ function typeLabel(type: string): string {
   width: 32px;
   text-align: right;
   font-size: var(--hf-f-xs);
-  color: rgba(232, 228, 216, 0.6);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.6);
 }
 .ag-item {
   margin-bottom: var(--hf-s-sm);
@@ -244,11 +244,11 @@ function typeLabel(type: string): string {
 }
 .ag-item-label {
   font-size: var(--hf-f-xs);
-  color: rgba(232, 228, 216, 0.8);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.8);
 }
 .ag-item-count {
   font-size: var(--hf-f-xs);
-  color: rgba(232, 228, 216, 0.45);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.45);
 }
 .ag-item-track {
   height: 6px;
@@ -263,6 +263,6 @@ function typeLabel(type: string): string {
 }
 .ag-hint {
   font-size: var(--hf-f-xs);
-  color: rgba(232, 228, 216, 0.5);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.5);
 }
 </style>

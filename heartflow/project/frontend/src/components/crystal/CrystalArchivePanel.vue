@@ -131,7 +131,7 @@ onMounted(() => {
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-semibold);
   letter-spacing: 1px;
-  color: rgba(240, 242, 255, 0.92);
+  color: rgba(var(--hf-ink-azure-240-242-255-rgb), 0.92);
 }
 
 .cry-panel-sub {
@@ -216,7 +216,7 @@ onMounted(() => {
   border-radius: var(--hf-r-md);
   background: var(--hf-overlay-white-3);
   border: 1px solid var(--hf-overlay-white-4);
-  color: rgba(240, 242, 255, 0.8);
+  color: rgba(var(--hf-ink-azure-240-242-255-rgb), 0.8);
 }
 
 .cry-insights {
@@ -245,6 +245,6 @@ onMounted(() => {
 .cry-insight-text {
   font-size: var(--hf-f-xs);
   line-height: 1.6;
-  color: rgba(240, 242, 255, 0.8);
+  color: rgba(var(--hf-ink-azure-240-242-255-rgb), 0.8);
 }
 </style>

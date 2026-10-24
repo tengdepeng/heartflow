@@ -269,7 +269,7 @@ function removeNode(node: MindNode) {
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-semibold);
   letter-spacing: 1px;
-  color: rgba(240, 242, 255, 0.92);
+  color: rgba(var(--hf-ink-azure-240-242-255-rgb), 0.92);
 }
 .mm-panel-sub {
   font-size: var(--hf-f-micro);
@@ -308,7 +308,7 @@ function removeNode(node: MindNode) {
 .mm-stat-num {
   font-size: var(--hf-f-lg);
   font-weight: var(--hf-fw-semibold);
-  color: rgba(240, 242, 255, 0.92);
+  color: rgba(var(--hf-ink-azure-240-242-255-rgb), 0.92);
 }
 .mm-stat-label {
   font-size: var(--hf-f-micro);
@@ -327,7 +327,7 @@ function removeNode(node: MindNode) {
   border: 1px solid var(--hf-overlay-white-6);
   border-radius: var(--hf-r-sm);
   background: var(--hf-overlay-white-2);
-  color: rgba(240, 242, 255, 0.85);
+  color: rgba(var(--hf-ink-azure-240-242-255-rgb), 0.85);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   outline: none;
@@ -337,7 +337,7 @@ function removeNode(node: MindNode) {
   border-radius: var(--hf-r-sm);
   border: 1px solid var(--hf-overlay-white-7);
   background: var(--hf-overlay-white-3);
-  color: rgba(240, 242, 255, 0.8);
+  color: rgba(var(--hf-ink-azure-240-242-255-rgb), 0.8);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
@@ -369,7 +369,7 @@ function removeNode(node: MindNode) {
   border-radius: var(--hf-r-md);
   border: 1px solid var(--hf-overlay-white-6);
   background: transparent;
-  color: rgba(240, 242, 255, 0.6);
+  color: rgba(var(--hf-ink-azure-240-242-255-rgb), 0.6);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
@@ -445,7 +445,7 @@ function removeNode(node: MindNode) {
   height: 16px;
   border: none;
   background: transparent;
-  color: rgba(240, 242, 255, 0.5);
+  color: rgba(var(--hf-ink-azure-240-242-255-rgb), 0.5);
   font-size: var(--hf-f-xs);
   cursor: pointer;
   flex-shrink: 0;
@@ -458,7 +458,7 @@ function removeNode(node: MindNode) {
 }
 .mm-node-toggle.leaf {
   cursor: default;
-  color: rgba(240, 242, 255, 0.2);
+  color: rgba(var(--hf-ink-azure-240-242-255-rgb), 0.2);
 }
 .mm-node-dot {
   width: 8px;
@@ -472,7 +472,7 @@ function removeNode(node: MindNode) {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  color: rgba(240, 242, 255, 0.85);
+  color: rgba(var(--hf-ink-azure-240-242-255-rgb), 0.85);
 }
 .mm-node-tags {
   display: flex;
@@ -483,7 +483,7 @@ function removeNode(node: MindNode) {
   border-radius: var(--hf-r-hair);
   background: var(--hf-overlay-white-4);
   font-size: var(--hf-f-micro);
-  color: rgba(240, 242, 255, 0.4);
+  color: rgba(var(--hf-ink-azure-240-242-255-rgb), 0.4);
 }
 .mm-node-add,
 .mm-node-del {
@@ -492,7 +492,7 @@ function removeNode(node: MindNode) {
   border: none;
   border-radius: var(--hf-r-xs);
   background: transparent;
-  color: rgba(240, 242, 255, 0.3);
+  color: rgba(var(--hf-ink-azure-240-242-255-rgb), 0.3);
   font-size: var(--hf-f-xs);
   cursor: pointer;
   flex-shrink: 0;

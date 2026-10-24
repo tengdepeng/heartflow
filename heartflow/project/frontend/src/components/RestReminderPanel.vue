@@ -187,7 +187,7 @@ onMounted(() => {
 
 .rrp-sub {
   font-size: var(--hf-f-xs);
-  color: rgba(216, 232, 216, 0.55);
+  color: rgba(var(--hf-ink-moss-216-232-216-rgb), 0.55);
 }
 
 .rrp-badge {
@@ -202,7 +202,7 @@ onMounted(() => {
 }
 
 .rrp-badge-neutral {
-  color: rgba(216, 232, 216, 0.5);
+  color: rgba(var(--hf-ink-moss-216-232-216-rgb), 0.5);
   background: rgba(216, 232, 216, 0.06);
   border-color: rgba(216, 232, 216, 0.1);
 }
@@ -217,14 +217,14 @@ onMounted(() => {
   margin: 0;
   font-size: var(--hf-f-xs);
   font-weight: var(--hf-fw-regular);
-  color: rgba(216, 232, 216, 0.55);
+  color: rgba(var(--hf-ink-moss-216-232-216-rgb), 0.55);
   letter-spacing: 2px;
 }
 
 .rrp-hint {
   margin: 0;
   font-size: var(--hf-f-xs);
-  color: rgba(216, 232, 216, 0.4);
+  color: rgba(var(--hf-ink-moss-216-232-216-rgb), 0.4);
   line-height: 1.5;
 }
 
@@ -243,7 +243,7 @@ onMounted(() => {
 
 .rrp-field-label {
   font-size: var(--hf-f-micro);
-  color: rgba(216, 232, 216, 0.5);
+  color: rgba(var(--hf-ink-moss-216-232-216-rgb), 0.5);
   letter-spacing: 0.5px;
 }
 
@@ -308,13 +308,13 @@ onMounted(() => {
 
 .rrp-sim-desc {
   font-size: var(--hf-f-xs);
-  color: rgba(216, 232, 216, 0.5);
+  color: rgba(var(--hf-ink-moss-216-232-216-rgb), 0.5);
 }
 
 .rrp-sim-none {
   margin: 0;
   font-size: var(--hf-f-xs);
-  color: rgba(216, 232, 216, 0.4);
+  color: rgba(var(--hf-ink-moss-216-232-216-rgb), 0.4);
 }
 
 .rrp-list {
@@ -375,7 +375,7 @@ onMounted(() => {
   cursor: pointer;
   background: transparent;
   border: 1px solid rgba(216, 232, 216, 0.15);
-  color: rgba(216, 232, 216, 0.5);
+  color: rgba(var(--hf-ink-moss-216-232-216-rgb), 0.5);
   transition: all var(--hf-motion-lg) var(--hf-ease-base);
 
   min-height: var(--hf-ctrl-mini);
@@ -390,7 +390,7 @@ onMounted(() => {
 .rrp-card-desc {
   margin: 0;
   font-size: var(--hf-f-xs);
-  color: rgba(216, 232, 216, 0.5);
+  color: rgba(var(--hf-ink-moss-216-232-216-rgb), 0.5);
   line-height: 1.5;
 }
 
@@ -403,7 +403,7 @@ onMounted(() => {
 .rrp-meta-item {
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   font-size: var(--hf-f-micro);
-  color: rgba(216, 232, 216, 0.5);
+  color: rgba(var(--hf-ink-moss-216-232-216-rgb), 0.5);
   background: rgba(216, 232, 216, 0.04);
   border: 1px solid rgba(216, 232, 216, 0.06);
   border-radius: var(--hf-r-xs);
@@ -428,6 +428,6 @@ onMounted(() => {
 
 .rrp-idle {
   font-size: var(--hf-f-micro);
-  color: rgba(216, 232, 216, 0.3);
+  color: rgba(var(--hf-ink-moss-216-232-216-rgb), 0.3);
 }
 </style>

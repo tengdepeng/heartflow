@@ -81,7 +81,7 @@ const insights = computed(() => dreamInsights(props.dreams, new Date()))
   justify-content: space-between;
   margin-bottom: var(--hf-s-sm);
 }
-.drm-title { font-size: var(--hf-f-sm); font-weight: var(--hf-fw-semibold); color: rgba(240, 232, 224, 0.9); }
+.drm-title { font-size: var(--hf-f-sm); font-weight: var(--hf-fw-semibold); color: rgba(var(--hf-ink-warm-240-232-224-rgb), 0.9); }
 .drm-total { font-size: var(--hf-f-xs); color: rgba(var(--accent-rgb), 0.55); }
 
 .drm-stats {
@@ -105,7 +105,7 @@ const insights = computed(() => dreamInsights(props.dreams, new Date()))
 .drm-block { margin-bottom: var(--hf-s-sm); }
 .drm-block-title {
   font-size: var(--hf-f-xs);
-  color: rgba(232, 221, 208, 0.6);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.6);
   margin: 0 0 var(--hf-s-xs);
 }
 .drm-mood-list { display: flex; flex-direction: column; gap: var(--hf-s-xs); }
@@ -125,7 +125,7 @@ const insights = computed(() => dreamInsights(props.dreams, new Date()))
   background: linear-gradient(90deg, rgba(var(--accent-rgb), 0.5), var(--accent));
   transition: width var(--hf-motion-2xl);
 }
-.drm-mood-count { width: 64px; text-align: right; color: rgba(232, 221, 208, 0.55); flex: none; }
+.drm-mood-count { width: 64px; text-align: right; color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.55); flex: none; }
 
 .drm-themes { display: flex; flex-wrap: wrap; gap: var(--hf-s-xs); }
 .drm-theme-chip {
@@ -135,7 +135,7 @@ const insights = computed(() => dreamInsights(props.dreams, new Date()))
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-md);
   background: rgba(var(--accent-rgb), 0.12);
-  color: rgba(232, 221, 208, 0.8);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.8);
   font-size: var(--hf-f-xs);
 }
 .drm-theme-chip b { color: var(--accent); font-weight: var(--hf-fw-semibold); }
@@ -149,7 +149,7 @@ const insights = computed(() => dreamInsights(props.dreams, new Date()))
 }
 .drm-insights li {
   font-size: var(--hf-f-xs);
-  color: rgba(232, 221, 208, 0.55);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.55);
   line-height: 1.7;
 }
 .drm-insights li + li { border-top: 1px dashed rgba(var(--accent-rgb), 0.1); padding-top: var(--hf-s-xs); }

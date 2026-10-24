@@ -1310,7 +1310,7 @@ onUnmounted(() => {
 }
 
 .release-textarea::placeholder {
-  color: rgba(160, 130, 100, 0.25);
+  color: rgba(var(--hf-ink-warm-160-130-100-rgb), 0.25);
 }
 
 .release-actions {
@@ -1659,7 +1659,7 @@ onUnmounted(() => {
 
 .visit-record-duration {
   font-size: var(--hf-f-micro);
-  color: rgba(160, 130, 100, 0.45);
+  color: rgba(var(--hf-ink-warm-160-130-100-rgb), 0.45);
   flex: 1;
   text-align: right;
 }
@@ -1669,7 +1669,7 @@ onUnmounted(() => {
   height: 14px;
   border: none;
   background: transparent;
-  color: rgba(160, 130, 100, 0.38);
+  color: rgba(var(--hf-ink-warm-160-130-100-rgb), 0.38);
   font-size: var(--hf-f-micro);
   cursor: pointer;
   display: flex;

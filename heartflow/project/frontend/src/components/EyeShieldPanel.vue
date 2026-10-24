@@ -105,7 +105,7 @@ function warmthColor(w: number): string {
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-semibold);
   letter-spacing: 1px;
-  color: rgba(240, 242, 255, 0.92);
+  color: rgba(var(--hf-ink-azure-240-242-255-rgb), 0.92);
 }
 .es-panel-sub {
   font-size: var(--hf-f-micro);
@@ -136,7 +136,7 @@ function warmthColor(w: number): string {
 .es-phase {
   font-size: var(--hf-f-sm);
   font-weight: var(--hf-fw-semibold);
-  color: rgba(240, 242, 255, 0.9);
+  color: rgba(var(--hf-ink-azure-240-242-255-rgb), 0.9);
 }
 .es-chip {
   font-size: var(--hf-f-micro);
@@ -179,7 +179,7 @@ function warmthColor(w: number): string {
   justify-content: space-between;
   gap: var(--hf-s-sm);
   font-size: var(--hf-f-xs);
-  color: rgba(240, 242, 255, 0.8);
+  color: rgba(var(--hf-ink-azure-240-242-255-rgb), 0.8);
 }
 .es-slider-row em {
   font-style: normal;
@@ -198,7 +198,7 @@ function warmthColor(w: number): string {
   border-radius: var(--hf-r-sm);
   border: 1px solid var(--hf-overlay-white-7);
   background: var(--hf-overlay-white-2);
-  color: rgba(240, 242, 255, 0.85);
+  color: rgba(var(--hf-ink-azure-240-242-255-rgb), 0.85);
   font-size: var(--hf-f-xs);
   font-family: inherit;
 }

@@ -183,7 +183,7 @@ onMounted(() => {
 .dov-clear {
   font-size: var(--hf-f-xs);
   letter-spacing: 1px;
-  color: rgba(240, 242, 255, 0.7);
+  color: rgba(var(--hf-ink-azure-240-242-255-rgb), 0.7);
   background: transparent;
   border: 1px solid var(--border-light);
   border-radius: var(--hf-r-pill);
@@ -193,7 +193,7 @@ onMounted(() => {
 }
 .dov-clear:hover:not(:disabled) {
   border-color: rgba(196, 160, 184, 0.5);
-  color: rgba(240, 242, 255, 0.92);
+  color: rgba(var(--hf-ink-azure-240-242-255-rgb), 0.92);
 }
 .dov-clear:disabled {
   opacity: 0.35;
@@ -244,7 +244,7 @@ onMounted(() => {
 .dov-channel {
   font-size: var(--hf-f-sm);
   font-weight: var(--hf-fw-semibold);
-  color: rgba(240, 242, 255, 0.85);
+  color: rgba(var(--hf-ink-azure-240-242-255-rgb), 0.85);
 }
 .dov-time {
   font-size: var(--hf-f-xs);

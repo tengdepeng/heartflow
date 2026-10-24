@@ -212,7 +212,7 @@ function domainLabel(domain: string): string {
 }
 .gv-panel-sub {
   font-size: var(--hf-f-xs);
-  color: rgba(232, 228, 216, 0.55);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.55);
 }
 .gv-tabs {
   display: flex;
@@ -225,7 +225,7 @@ function domainLabel(domain: string): string {
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(139, 155, 122, 0.25);
   background: rgba(10, 12, 10, 0.5);
-  color: rgba(232, 228, 216, 0.65);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.65);
   font-size: var(--hf-f-xs);
   cursor: pointer;
 }
@@ -243,7 +243,7 @@ function domainLabel(domain: string): string {
 .gv-block-label {
   display: block;
   font-size: var(--hf-f-xs);
-  color: rgba(232, 228, 216, 0.6);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.6);
   margin-bottom: var(--hf-s-sm);
   letter-spacing: 0.05em;
 }
@@ -270,12 +270,12 @@ function domainLabel(domain: string): string {
 }
 .gv-node-status {
   font-size: var(--hf-f-xs);
-  color: rgba(232, 228, 216, 0.45);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.45);
 }
 .gv-node-progress {
   margin-left: auto;
   font-size: var(--hf-f-xs);
-  color: rgba(138, 154, 122, 0.9);
+  color: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.9);
 }
 .gv-node-track {
   height: 6px;
@@ -297,7 +297,7 @@ function domainLabel(domain: string): string {
 .gv-bar-label {
   width: 70px;
   font-size: var(--hf-f-xs);
-  color: rgba(232, 228, 216, 0.75);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.75);
   flex-shrink: 0;
 }
 .gv-bar-track {
@@ -315,7 +315,7 @@ function domainLabel(domain: string): string {
   width: 44px;
   text-align: right;
   font-size: var(--hf-f-xs);
-  color: rgba(232, 228, 216, 0.6);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.6);
 }
 .gv-tier-grid {
   display: grid;
@@ -333,7 +333,7 @@ function domainLabel(domain: string): string {
 }
 .gv-tier-name {
   font-size: var(--hf-f-xs);
-  color: rgba(232, 228, 216, 0.55);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.55);
 }
 .gv-tier-num {
   font-size: var(--hf-f-xl);
@@ -342,7 +342,7 @@ function domainLabel(domain: string): string {
 }
 .gv-tier-pct {
   font-size: var(--hf-f-xs);
-  color: rgba(138, 154, 122, 0.85);
+  color: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.85);
 }
 .gv-history-head {
   display: flex;
@@ -384,7 +384,7 @@ function domainLabel(domain: string): string {
 }
 .gv-trend-label {
   font-size: var(--hf-f-micro);
-  color: rgba(232, 228, 216, 0.4);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.4);
 }
 .gv-ms-group {
   margin-bottom: var(--hf-s-md);
@@ -392,7 +392,7 @@ function domainLabel(domain: string): string {
 .gv-ms-group-label {
   display: block;
   font-size: var(--hf-f-xs);
-  color: rgba(232, 228, 216, 0.55);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.55);
   margin-bottom: var(--hf-s-xs);
 }
 .gv-ms-row {
@@ -414,15 +414,15 @@ function domainLabel(domain: string): string {
 }
 .gv-ms-goal {
   font-size: var(--hf-f-xs);
-  color: rgba(232, 228, 216, 0.4);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.4);
 }
 .gv-ms-progress {
   margin-left: auto;
   font-size: var(--hf-f-xs);
-  color: rgba(138, 154, 122, 0.85);
+  color: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.85);
 }
 .gv-hint {
   font-size: var(--hf-f-xs);
-  color: rgba(232, 228, 216, 0.5);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.5);
 }
 </style>

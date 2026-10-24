@@ -134,7 +134,7 @@ watch(() => props.records.length, () => {
 }
 .ost-panel-sub {
   font-size: var(--hf-f-xs);
-  color: rgba(232, 228, 216, 0.55);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.55);
 }
 .ost-block {
   margin-bottom: var(--hf-s-md);
@@ -146,7 +146,7 @@ watch(() => props.records.length, () => {
 .ost-block-label {
   display: block;
   font-size: var(--hf-f-xs);
-  color: rgba(232, 228, 216, 0.6);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.6);
   margin-bottom: var(--hf-s-sm);
   letter-spacing: 0.05em;
 }
@@ -167,7 +167,7 @@ watch(() => props.records.length, () => {
 }
 .ost-stat-label {
   font-size: var(--hf-f-xs);
-  color: rgba(232, 228, 216, 0.5);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.5);
 }
 .ost-bar-row {
   display: flex;
@@ -178,7 +178,7 @@ watch(() => props.records.length, () => {
 .ost-bar-label {
   width: 90px;
   font-size: var(--hf-f-xs);
-  color: rgba(232, 228, 216, 0.75);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.75);
   flex-shrink: 0;
 }
 .ost-bar-track {
@@ -197,7 +197,7 @@ watch(() => props.records.length, () => {
   width: 32px;
   text-align: right;
   font-size: var(--hf-f-xs);
-  color: rgba(232, 228, 216, 0.6);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.6);
 }
 .ost-room-row {
   display: flex;
@@ -214,7 +214,7 @@ watch(() => props.records.length, () => {
 }
 .ost-room-count {
   font-size: var(--hf-f-xs);
-  color: rgba(232, 228, 216, 0.5);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.5);
 }
 .ost-trend {
   display: flex;
@@ -238,10 +238,10 @@ watch(() => props.records.length, () => {
 }
 .ost-trend-label {
   font-size: var(--hf-f-micro);
-  color: rgba(232, 228, 216, 0.45);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.45);
 }
 .ost-hint {
   font-size: var(--hf-f-xs);
-  color: rgba(232, 228, 216, 0.5);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.5);
 }
 </style>

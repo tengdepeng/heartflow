@@ -145,7 +145,7 @@ function fmtDate(iso: string): string {
   align-items: center;
   gap: var(--hf-s-sm);
   padding: var(--hf-s-lg) 0;
-  color: rgba(236, 213, 194, 0.35);
+  color: rgba(var(--hf-ink-warm-236-213-194-rgb), 0.35);
 }
 .sanp-empty-icon {
   font-size: var(--hf-icon-lg);
@@ -195,7 +195,7 @@ function fmtDate(iso: string): string {
 }
 .sanp-ov-cell span {
   font-size: var(--hf-f-micro);
-  color: rgba(236, 213, 194, 0.45);
+  color: rgba(var(--hf-ink-warm-236-213-194-rgb), 0.45);
 }
 .sanp-ov-cell b {
   font-size: var(--hf-f-lg);
@@ -224,7 +224,7 @@ function fmtDate(iso: string): string {
 }
 .sanp-rit-cell span {
   font-size: var(--hf-f-micro);
-  color: rgba(236, 213, 194, 0.45);
+  color: rgba(var(--hf-ink-warm-236-213-194-rgb), 0.45);
 }
 .sanp-rit-cell b {
   font-size: var(--hf-f-base);
@@ -239,7 +239,7 @@ function fmtDate(iso: string): string {
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
   background: rgba(196, 138, 90, 0.2);
-  color: rgba(236, 213, 194, 0.8);
+  color: rgba(var(--hf-ink-warm-236-213-194-rgb), 0.8);
 }
 .sanp-growth-head {
   display: flex;
@@ -254,7 +254,7 @@ function fmtDate(iso: string): string {
 }
 .sanp-growth-label {
   font-size: var(--hf-f-sm);
-  color: rgba(236, 213, 194, 0.7);
+  color: rgba(var(--hf-ink-warm-236-213-194-rgb), 0.7);
 }
 .sanp-meters {
   display: flex;
@@ -270,7 +270,7 @@ function fmtDate(iso: string): string {
   display: flex;
   justify-content: space-between;
   font-size: var(--hf-f-xs);
-  color: rgba(236, 213, 194, 0.55);
+  color: rgba(var(--hf-ink-warm-236-213-194-rgb), 0.55);
 }
 .sanp-meter-track {
   height: 8px;
@@ -295,6 +295,6 @@ function fmtDate(iso: string): string {
 .sanp-insights li {
   font-size: var(--hf-f-xs);
   line-height: 1.7;
-  color: rgba(236, 213, 194, 0.55);
+  color: rgba(var(--hf-ink-warm-236-213-194-rgb), 0.55);
 }
 </style>

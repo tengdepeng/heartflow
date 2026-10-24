@@ -346,7 +346,7 @@ function goBack() {
   color: rgba(var(--accent-rgb), 0.4);
 }
 .aar-info-value {
-  color: rgba(232,221,208,0.7);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb),0.7);
   font-weight: var(--hf-fw-medium);
 }
 
@@ -423,7 +423,7 @@ function goBack() {
   line-height: 1;
 }
 .aar-active-name {
-  color: rgba(232,221,208,0.7);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb),0.7);
 }
 
 /* ---- Responsive ---- */

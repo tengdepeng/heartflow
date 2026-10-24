@@ -182,7 +182,7 @@ const emptyText = computed(() =>
 }
 
 .bf-delta { text-align: right; font-size: var(--hf-f-xs); white-space: nowrap; }
-.bf-up { color: rgba(124, 182, 142, 0.95); }
+.bf-up { color: rgba(var(--hf-ink-sand-124-182-142-rgb), 0.95); }
 .bf-down { color: rgba(107, 142, 155, 0.95); }
 .bf-flat { opacity: 0.6; }
 .bf-count { font-size: var(--hf-f-xs); opacity: 0.5; text-align: right; white-space: nowrap; }

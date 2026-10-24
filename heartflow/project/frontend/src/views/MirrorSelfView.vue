@@ -264,7 +264,7 @@ onMounted(() => {
 }
 .msr-climate-signal {
   font-size: var(--hf-f-xs);
-  color: rgba(240, 242, 255, 0.7);
+  color: rgba(var(--hf-ink-azure-240-242-255-rgb), 0.7);
   text-align: right;
 }
 
@@ -299,7 +299,7 @@ onMounted(() => {
   margin-bottom: var(--hf-s-xs);
 }
 .msr-reflect-role.mirror {
-  color: rgba(196, 160, 184, 0.85);
+  color: rgba(var(--hf-ink-rose-196-160-184-rgb), 0.85);
   background: rgba(196, 160, 184, 0.12);
 }
 .msr-reflect-role.user {
@@ -310,7 +310,7 @@ onMounted(() => {
   margin: 0;
   font-size: var(--hf-f-xs);
   line-height: 1.6;
-  color: rgba(240, 242, 255, 0.82);
+  color: rgba(var(--hf-ink-azure-240-242-255-rgb), 0.82);
   word-break: break-word;
   display: -webkit-box;
   -webkit-line-clamp: 3;

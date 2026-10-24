@@ -344,7 +344,7 @@ const hitRows = computed(() =>
 }
 .tls-sub {
   font-size: var(--hf-f-xs);
-  color: rgba(217, 222, 207, 0.5);
+  color: rgba(var(--hf-ink-moss-217-222-207-rgb), 0.5);
 }
 .tls-block {
   padding: var(--hf-s-sm) var(--hf-s-md);
@@ -362,7 +362,7 @@ const hitRows = computed(() =>
 .tls-block-label {
   display: block;
   font-size: var(--hf-f-xs);
-  color: rgba(217, 222, 207, 0.6);
+  color: rgba(var(--hf-ink-moss-217-222-207-rgb), 0.6);
   margin-bottom: var(--hf-s-sm);
 }
 .tls-block-head .tls-block-label {
@@ -401,7 +401,7 @@ const hitRows = computed(() =>
 }
 .tls-opt-label {
   font-size: var(--hf-f-xs);
-  color: rgba(217, 222, 207, 0.5);
+  color: rgba(var(--hf-ink-moss-217-222-207-rgb), 0.5);
   min-width: 48px;
 }
 .tls-chip {
@@ -409,7 +409,7 @@ const hitRows = computed(() =>
   border-radius: var(--hf-r-md);
   border: 1px solid rgba(139, 155, 122, 0.22);
   background: transparent;
-  color: rgba(217, 222, 207, 0.6);
+  color: rgba(var(--hf-ink-moss-217-222-207-rgb), 0.6);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
@@ -491,7 +491,7 @@ const hitRows = computed(() =>
 .tls-hit-title {
   margin: var(--hf-s-xs) 0 0;
   font-size: var(--hf-f-sm);
-  color: rgba(232, 228, 216, 0.85);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.85);
   line-height: 1.5;
 }
 .tls-hit-meta,
@@ -499,7 +499,7 @@ const hitRows = computed(() =>
   display: flex;
   gap: var(--hf-s-md);
   font-size: var(--hf-f-xs);
-  color: rgba(217, 222, 207, 0.45);
+  color: rgba(var(--hf-ink-moss-217-222-207-rgb), 0.45);
 }
 .tls-item {
   display: flex;
@@ -534,7 +534,7 @@ const hitRows = computed(() =>
   border-radius: var(--hf-r-xs);
   border: 1px solid rgba(139, 155, 122, 0.22);
   background: transparent;
-  color: rgba(217, 222, 207, 0.55);
+  color: rgba(var(--hf-ink-moss-217-222-207-rgb), 0.55);
   font-size: var(--hf-f-sm);
   line-height: 1;
   cursor: pointer;

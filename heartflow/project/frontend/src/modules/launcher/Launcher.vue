@@ -402,7 +402,7 @@ function flash(kind: 'ok' | 'warn' | 'err', text: string): void {
   background: var(--hf-overlay-white-2); border: 1px solid var(--hf-overlay-white-6);
   color: var(--text-primary, #e8e0d8); font-size: var(--hf-f-base);
 }
-.search-input::placeholder { color: rgba(233, 224, 208, 0.4); }
+.search-input::placeholder { color: rgba(var(--hf-ink-warm-233-224-208-rgb), 0.4); }
 
 .ln-btn {
   padding: var(--hf-s-sm) var(--hf-s-lg); border-radius: var(--hf-r-md); border: 1px solid transparent;

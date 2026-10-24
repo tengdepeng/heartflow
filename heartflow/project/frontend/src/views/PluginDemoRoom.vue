@@ -70,18 +70,18 @@ const { entranceRef, entranceClass } = useViewEntrance()
 .pdr-meta-label {
   font-size: var(--hf-f-xs);
   letter-spacing: 0.14em;
-  color: rgba(232, 224, 208, 0.5);
+  color: rgba(var(--hf-ink-warm-232-224-208-rgb), 0.5);
 }
 .pdr-meta-value {
   font-size: var(--hf-f-sm);
-  color: rgba(232, 224, 208, 0.85);
+  color: rgba(var(--hf-ink-warm-232-224-208-rgb), 0.85);
   text-align: center;
 }
 
 .pdr-note {
   font-size: var(--hf-f-xs);
   line-height: 1.7;
-  color: rgba(232, 224, 208, 0.55);
+  color: rgba(var(--hf-ink-warm-232-224-208-rgb), 0.55);
   text-align: center;
   padding: var(--hf-s-md) var(--hf-s-lg);
   border-radius: var(--hf-r-md);

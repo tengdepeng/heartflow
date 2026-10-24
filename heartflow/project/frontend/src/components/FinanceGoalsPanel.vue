@@ -242,7 +242,7 @@ function rebuildTimeline() {
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-semibold);
   letter-spacing: 1px;
-  color: rgba(240, 242, 255, 0.92);
+  color: rgba(var(--hf-ink-azure-240-242-255-rgb), 0.92);
 }
 .fg-panel-sub {
   font-size: var(--hf-f-micro);
@@ -276,12 +276,12 @@ function rebuildTimeline() {
   border: 1px solid var(--hf-overlay-white-6);
   border-radius: var(--hf-r-sm);
   background: var(--hf-overlay-white-2);
-  color: rgba(240, 242, 255, 0.85);
+  color: rgba(var(--hf-ink-azure-240-242-255-rgb), 0.85);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   outline: none;
 }
-.fg-select option { background: #14161d; color: rgba(240, 242, 255, 0.85); }
+.fg-select option { background: #14161d; color: rgba(var(--hf-ink-azure-240-242-255-rgb), 0.85); }
 .fg-input { width: 130px; }
 .fg-input-sm { width: 92px; }
 .fg-input-xs { width: 64px; padding: var(--hf-s-xs) var(--hf-s-xs); }
@@ -290,7 +290,7 @@ function rebuildTimeline() {
   border-radius: var(--hf-r-sm);
   border: 1px solid var(--hf-overlay-white-6);
   background: var(--hf-overlay-white-3);
-  color: rgba(240, 242, 255, 0.85);
+  color: rgba(var(--hf-ink-azure-240-242-255-rgb), 0.85);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
@@ -334,7 +334,7 @@ function rebuildTimeline() {
   gap: var(--hf-s-sm);
   font-size: var(--hf-f-sm);
 }
-.fg-goal-name { color: rgba(240, 242, 255, 0.9); }
+.fg-goal-name { color: rgba(var(--hf-ink-azure-240-242-255-rgb), 0.9); }
 .fg-goal-amount { font-size: var(--hf-f-xs); color: var(--text-medium); }
 .fg-goal-bar {
   height: 5px;
@@ -399,7 +399,7 @@ function rebuildTimeline() {
 }
 .fg-event-icon { width: 24px; text-align: center; flex: none; }
 .fg-event-body { flex: 1; display: flex; flex-direction: column; gap: var(--hf-s-xxs); }
-.fg-event-title { font-size: var(--hf-f-xs); color: rgba(240, 242, 255, 0.85); }
+.fg-event-title { font-size: var(--hf-f-xs); color: rgba(var(--hf-ink-azure-240-242-255-rgb), 0.85); }
 .fg-event-desc { font-size: var(--hf-f-xs); color: var(--text-low); }
 .fg-event-amount { font-size: var(--hf-f-xs); color: #8a9a7a; }
 .fg-empty {

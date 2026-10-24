@@ -302,7 +302,7 @@ function clear() {
 
 .nl-create__sub {
   font-size: var(--hf-f-xs);
-  color: rgba(232, 230, 240, 0.55);
+  color: rgba(var(--hf-ink-cool-232-230-240-rgb), 0.55);
 }
 
 .nl-create__row {
@@ -328,7 +328,7 @@ function clear() {
 }
 
 .nl-create__input::placeholder {
-  color: rgba(232, 230, 240, 0.35);
+  color: rgba(var(--hf-ink-cool-232-230-240-rgb), 0.35);
 }
 
 .nl-create__mic {
@@ -340,7 +340,7 @@ function clear() {
   border: 1px solid var(--hf-overlay-white-8);
   border-radius: var(--hf-r-md);
   background: var(--hf-overlay-black-8);
-  color: rgba(232, 230, 240, 0.7);
+  color: rgba(var(--hf-ink-cool-232-230-240-rgb), 0.7);
   font-size: var(--hf-f-base);
   cursor: pointer;
   transition: border-color calc(var(--hf-motion-md) - 20ms) var(--hf-ease-base), color calc(var(--hf-motion-md) - 20ms) var(--hf-ease-base), box-shadow calc(var(--hf-motion-md) - 20ms) var(--hf-ease-base);
@@ -398,7 +398,7 @@ function clear() {
   border-radius: var(--hf-r-md);
   background: var(--hf-overlay-white-2);
   border: 1px solid var(--hf-overlay-white-6);
-  color: rgba(232, 230, 240, 0.7);
+  color: rgba(var(--hf-ink-cool-232-230-240-rgb), 0.7);
 }
 
 .nl-create__preview-dot {
@@ -431,7 +431,7 @@ function clear() {
   font-size: var(--hf-f-xs);
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
-  color: rgba(232, 230, 240, 0.8);
+  color: rgba(var(--hf-ink-cool-232-230-240-rgb), 0.8);
   background: var(--hf-overlay-white-4);
   border: 1px solid var(--hf-overlay-white-7);
   white-space: nowrap;
@@ -466,7 +466,7 @@ function clear() {
 
 .nl-create__override-label {
   font-size: var(--hf-f-xs);
-  color: rgba(232, 230, 240, 0.45);
+  color: rgba(var(--hf-ink-cool-232-230-240-rgb), 0.45);
 }
 
 .nl-create__override-btn {
@@ -478,7 +478,7 @@ function clear() {
   border-radius: var(--hf-r-sm);
   border: 1px solid var(--hf-overlay-white-8);
   background: transparent;
-  color: rgba(232, 230, 240, 0.6);
+  color: rgba(var(--hf-ink-cool-232-230-240-rgb), 0.6);
   font-size: var(--hf-f-xs);
   cursor: pointer;
   font-family: inherit;
@@ -532,7 +532,7 @@ function clear() {
   flex: 1 0 100%;
   font-size: var(--hf-f-xs);
   font-style: italic;
-  color: rgba(232, 230, 240, 0.6);
+  color: rgba(var(--hf-ink-cool-232-230-240-rgb), 0.6);
 }
 
 .nl-create__goto {
@@ -551,7 +551,7 @@ function clear() {
   padding: var(--hf-s-xs) var(--hf-s-sm);
   border: none;
   background: transparent;
-  color: rgba(232, 230, 240, 0.5);
+  color: rgba(var(--hf-ink-cool-232-230-240-rgb), 0.5);
   font-size: var(--hf-f-xs);
   cursor: pointer;
 }

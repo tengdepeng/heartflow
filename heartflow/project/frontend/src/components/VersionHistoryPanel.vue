@@ -500,7 +500,7 @@ function diffText(d: VersionDiff): string {
 }
 
 .vhp-diff--added .vhp-diff-marker { color: #8a9a7a; }
-.vhp-diff--added .vhp-diff-text { color: rgba(138, 154, 122, 0.9); }
+.vhp-diff--added .vhp-diff-text { color: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.9); }
 .vhp-diff--removed .vhp-diff-marker { color: #c46a5a; }
 .vhp-diff--removed .vhp-diff-text { color: rgba(196, 106, 90, 0.85); text-decoration: line-through; }
 .vhp-diff--modified .vhp-diff-marker { color: #d9a441; }

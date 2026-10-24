@@ -362,7 +362,7 @@ function handleClear() {
 }
 .awl-timeline-detail {
   font-size: var(--hf-f-sm);
-  color: rgba(240,232,224,0.8);
+  color: rgba(var(--hf-ink-warm-240-232-224-rgb),0.8);
   line-height: 1.5;
   margin: 0;
 }

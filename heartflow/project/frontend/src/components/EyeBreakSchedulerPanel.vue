@@ -100,7 +100,7 @@ onMounted(() => {
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-semibold);
   letter-spacing: 1px;
-  color: rgba(240, 242, 255, 0.92);
+  color: rgba(var(--hf-ink-azure-240-242-255-rgb), 0.92);
 }
 .gsp-panel-sub {
   font-size: var(--hf-f-micro);
@@ -137,7 +137,7 @@ onMounted(() => {
   font-size: var(--hf-f-6xl);
   font-weight: var(--hf-fw-bold);
   font-variant-numeric: tabular-nums;
-  color: rgba(240, 242, 255, 0.94);
+  color: rgba(var(--hf-ink-azure-240-242-255-rgb), 0.94);
   line-height: 1;
 }
 .gsp-count.due .gsp-count-value {
@@ -164,7 +164,7 @@ onMounted(() => {
   border-radius: var(--hf-r-md);
   border: 1px solid var(--hf-overlay-white-8);
   background: var(--hf-overlay-white-2);
-  color: rgba(240, 242, 255, 0.85);
+  color: rgba(var(--hf-ink-azure-240-242-255-rgb), 0.85);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;

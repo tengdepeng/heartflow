@@ -130,7 +130,7 @@ function formatDate(iso: string | null): string {
   align-items: center;
   gap: var(--hf-s-sm);
   padding: var(--hf-s-lg) 0;
-  color: rgba(232, 221, 208, 0.3);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.3);
 }
 .sap-empty-icon {
   font-size: var(--hf-icon-lg);
@@ -174,7 +174,7 @@ function formatDate(iso: string | null): string {
 }
 .sap-ov-cell span {
   font-size: var(--hf-f-micro);
-  color: rgba(232, 221, 208, 0.45);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.45);
 }
 .sap-ov-cell b {
   font-size: var(--hf-f-xl);
@@ -201,7 +201,7 @@ function formatDate(iso: string | null): string {
   width: 46px;
   flex-shrink: 0;
   font-size: var(--hf-f-xs);
-  color: rgba(232, 221, 208, 0.6);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.6);
 }
 .sap-season-track {
   flex: 1;
@@ -224,7 +224,7 @@ function formatDate(iso: string | null): string {
   text-align: right;
   flex-shrink: 0;
   font-size: var(--hf-f-xs);
-  color: rgba(232, 221, 208, 0.4);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.4);
 }
 .sap-health-main {
   display: flex;
@@ -262,7 +262,7 @@ function formatDate(iso: string | null): string {
   width: 32px;
   flex-shrink: 0;
   font-size: var(--hf-f-xs);
-  color: rgba(232, 221, 208, 0.5);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.5);
 }
 .sap-hbar-track {
   flex: 1;
@@ -281,7 +281,7 @@ function formatDate(iso: string | null): string {
   text-align: right;
   flex-shrink: 0;
   font-size: var(--hf-f-xs);
-  color: rgba(232, 221, 208, 0.5);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.5);
 }
 .sap-insights {
   margin: 0;
@@ -294,6 +294,6 @@ function formatDate(iso: string | null): string {
 .sap-insights li {
   font-size: var(--hf-f-xs);
   line-height: 1.7;
-  color: rgba(232, 221, 208, 0.55);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.55);
 }
 </style>

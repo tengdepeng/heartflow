@@ -1046,7 +1046,7 @@ onMounted(() => {
 .status-time {
   font-size: var(--hf-f-sm);
   font-weight: var(--hf-fw-semibold);
-  color: rgba(232, 221, 208, 0.7);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.7);
   letter-spacing: 0.5px;
 }
 
@@ -1068,13 +1068,13 @@ onMounted(() => {
 
 .lock-date {
   font-size: var(--hf-f-base);
-  color: rgba(232, 221, 208, 0.6);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.6);
   font-weight: var(--hf-fw-regular);
 }
 
 .lock-hint {
   font-size: var(--hf-f-micro);
-  color: rgba(232, 221, 208, 0.25);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.25);
   margin-top: var(--hf-s-md);
   letter-spacing: 0.5px;
 }

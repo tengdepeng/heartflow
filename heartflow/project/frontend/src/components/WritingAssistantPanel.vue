@@ -165,7 +165,7 @@ function fmt(iso: string): string {
 }
 .wa-panel-sub {
   font-size: var(--hf-f-xs);
-  color: rgba(232, 228, 216, 0.55);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.55);
 }
 .wa-block {
   margin-bottom: var(--hf-s-md);
@@ -177,7 +177,7 @@ function fmt(iso: string): string {
 .wa-block-label {
   display: block;
   font-size: var(--hf-f-xs);
-  color: rgba(232, 228, 216, 0.6);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.6);
   margin-bottom: var(--hf-s-sm);
   letter-spacing: 0.05em;
 }
@@ -198,11 +198,11 @@ function fmt(iso: string): string {
 }
 .wa-stat-label {
   font-size: var(--hf-f-xs);
-  color: rgba(232, 228, 216, 0.5);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.5);
 }
 .wa-hint {
   font-size: var(--hf-f-xs);
-  color: rgba(232, 228, 216, 0.55);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.55);
   margin: var(--hf-s-sm) 0 0;
 }
 .wa-prompt {
@@ -216,12 +216,12 @@ function fmt(iso: string): string {
 }
 .wa-prompt-desc {
   font-size: var(--hf-f-xs);
-  color: rgba(232, 228, 216, 0.7);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.7);
   margin: var(--hf-s-xs) 0;
 }
 .wa-prompt-meta {
   font-size: var(--hf-f-xs);
-  color: rgba(232, 228, 216, 0.45);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.45);
 }
 .wa-textarea {
   width: 100%;
@@ -237,7 +237,7 @@ function fmt(iso: string): string {
   font-family: inherit;
 }
 .wa-textarea::placeholder {
-  color: rgba(232, 228, 216, 0.4);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.4);
 }
 .wa-row {
   display: flex;
@@ -259,7 +259,7 @@ function fmt(iso: string): string {
   outline: none;
 }
 .wa-input::placeholder {
-  color: rgba(232, 228, 216, 0.4);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.4);
 }
 .wa-num {
   width: 80px;
@@ -277,7 +277,7 @@ function fmt(iso: string): string {
   background: var(--hf-overlay-white-3);
   border: 1px solid rgba(139, 155, 122, 0.25);
   border-radius: var(--hf-r-xs);
-  color: rgba(232, 228, 216, 0.85);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.85);
   font-size: var(--hf-f-xs);
   padding: var(--hf-s-xs) var(--hf-s-md);
   cursor: pointer;
@@ -304,7 +304,7 @@ function fmt(iso: string): string {
 }
 .wa-record-content {
   font-size: var(--hf-f-sm);
-  color: rgba(232, 228, 216, 0.85);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.85);
   margin: 0 0 var(--hf-s-xs);
 }
 .wa-record-meta {
@@ -314,15 +314,15 @@ function fmt(iso: string): string {
   font-size: var(--hf-f-xs);
 }
 .wa-record-num {
-  color: rgba(232, 228, 216, 0.5);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.5);
 }
 .wa-record-used {
-  color: rgba(138, 154, 122, 0.9);
+  color: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.9);
 }
 .wa-record-new {
   color: rgba(240, 192, 64, 0.9);
 }
 .wa-record-time {
-  color: rgba(232, 228, 216, 0.4);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.4);
 }
 </style>

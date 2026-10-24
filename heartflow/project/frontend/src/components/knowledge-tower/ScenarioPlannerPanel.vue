@@ -352,7 +352,7 @@ onMounted(() => {
 }
 .scp-sub {
   font-size: var(--hf-f-micro);
-  color: rgba(232, 221, 208, 0.4);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.4);
 }
 .scp-stats {
   display: grid;
@@ -376,7 +376,7 @@ onMounted(() => {
 }
 .scp-stat span {
   font-size: var(--hf-f-micro);
-  color: rgba(232, 221, 208, 0.4);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.4);
 }
 .scp-stat--hot b {
   color: var(--warning);
@@ -391,7 +391,7 @@ onMounted(() => {
   display: block;
   font-size: var(--hf-f-xs);
   letter-spacing: 2px;
-  color: rgba(232, 221, 208, 0.5);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.5);
   margin-bottom: var(--hf-s-sm);
 }
 .scp-empty {
@@ -408,7 +408,7 @@ onMounted(() => {
 .scp-empty p {
   margin: 0;
   font-size: var(--hf-f-xs);
-  color: rgba(232, 221, 208, 0.45);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.45);
 }
 .scp-create {
   display: flex;
@@ -481,7 +481,7 @@ onMounted(() => {
   border-radius: var(--hf-r-pill);
   border: 1px solid var(--hf-overlay-white-8);
   background: transparent;
-  color: rgba(232, 221, 208, 0.6);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.6);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
@@ -515,7 +515,7 @@ onMounted(() => {
 .scp-scenario-desc {
   margin: var(--hf-s-xs) 0 0;
   font-size: var(--hf-f-xs);
-  color: rgba(232, 221, 208, 0.45);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.45);
 }
 .scp-sub-block {
   margin-top: var(--hf-s-md);
@@ -524,7 +524,7 @@ onMounted(() => {
   display: block;
   font-size: var(--hf-f-xs);
   letter-spacing: 1px;
-  color: rgba(232, 221, 208, 0.45);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.45);
   margin-bottom: var(--hf-s-sm);
 }
 .scp-drivers,
@@ -555,7 +555,7 @@ onMounted(() => {
 .scp-factor-del {
   font-size: var(--hf-f-xs);
   cursor: pointer;
-  color: rgba(232, 221, 208, 0.35);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.35);
   padding: 0 var(--hf-s-xs);
 }
 .scp-driver-del:hover,
@@ -573,7 +573,7 @@ onMounted(() => {
   align-items: center;
   gap: var(--hf-s-xs);
   font-size: var(--hf-f-micro);
-  color: rgba(232, 221, 208, 0.4);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.4);
 }
 .scp-range {
   width: 80px;
@@ -594,7 +594,7 @@ onMounted(() => {
 }
 .scp-factor-prob {
   font-size: var(--hf-f-micro);
-  color: rgba(232, 221, 208, 0.45);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.45);
 }
 .scp-add-row {
   display: flex;
@@ -620,11 +620,11 @@ onMounted(() => {
 }
 .scp-impact-score small {
   font-size: var(--hf-f-xs);
-  color: rgba(232, 221, 208, 0.4);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.4);
 }
 .scp-impact-label {
   font-size: var(--hf-f-xs);
-  color: rgba(232, 221, 208, 0.5);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.5);
 }
 .scp-impact-dims {
   display: grid;
@@ -643,7 +643,7 @@ onMounted(() => {
 }
 .scp-impact-dim span {
   font-size: var(--hf-f-micro);
-  color: rgba(232, 221, 208, 0.4);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.4);
 }
 .scp-impact-dim b {
   font-size: var(--hf-f-md);
@@ -665,7 +665,7 @@ onMounted(() => {
 .scp-narrative-text {
   margin: 0;
   font-size: var(--hf-f-xs);
-  color: rgba(232, 221, 208, 0.7);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.7);
   line-height: 1.7;
 }
 .scp-matrix {
@@ -687,14 +687,14 @@ onMounted(() => {
 }
 .scp-matrix-row--head .scp-matrix-cell {
   font-size: var(--hf-f-micro);
-  color: rgba(232, 221, 208, 0.4);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.4);
 }
 .scp-matrix-cell {
   padding: var(--hf-s-xs) var(--hf-s-sm);
   border-radius: var(--hf-r-xs);
   background: var(--bg-surface);
   font-size: var(--hf-f-xs);
-  color: rgba(232, 221, 208, 0.7);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.7);
   text-align: center;
 }
 .scp-matrix-cell--name {

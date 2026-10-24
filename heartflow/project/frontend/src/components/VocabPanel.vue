@@ -166,7 +166,7 @@ function statusLabel(s: WordStatus) {
 }
 .vb-panel-sub {
   font-size: var(--hf-f-xs);
-  color: rgba(232, 228, 216, 0.55);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.55);
 }
 .vb-block {
   margin-bottom: var(--hf-s-md);
@@ -178,7 +178,7 @@ function statusLabel(s: WordStatus) {
 .vb-block-label {
   display: block;
   font-size: var(--hf-f-xs);
-  color: rgba(232, 228, 216, 0.6);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.6);
   margin-bottom: var(--hf-s-sm);
   letter-spacing: 0.05em;
 }
@@ -199,7 +199,7 @@ function statusLabel(s: WordStatus) {
 }
 .vb-stat-label {
   font-size: var(--hf-f-xs);
-  color: rgba(232, 228, 216, 0.5);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.5);
 }
 .vb-progress {
   height: 6px;
@@ -217,7 +217,7 @@ function statusLabel(s: WordStatus) {
 }
 .vb-plan-hint {
   font-size: var(--hf-f-xs);
-  color: rgba(232, 228, 216, 0.6);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.6);
 }
 .vb-row {
   display: flex;
@@ -289,7 +289,7 @@ function statusLabel(s: WordStatus) {
 }
 .vb-word-phonetic {
   font-size: var(--hf-f-xs);
-  color: rgba(232, 228, 216, 0.5);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.5);
 }
 .vb-status {
   font-size: var(--hf-f-xs);
@@ -310,18 +310,18 @@ function statusLabel(s: WordStatus) {
   margin-left: auto;
   background: none;
   border: none;
-  color: rgba(232, 228, 216, 0.4);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.4);
   font-size: var(--hf-f-md);
   cursor: pointer;
 }
 .vb-word-def {
   font-size: var(--hf-f-sm);
-  color: rgba(232, 228, 216, 0.75);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.75);
   margin: var(--hf-s-xs) 0;
 }
 .vb-word-ex {
   font-size: var(--hf-f-xs);
-  color: rgba(232, 228, 216, 0.45);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.45);
   font-style: italic;
 }
 .vb-review {
@@ -332,11 +332,11 @@ function statusLabel(s: WordStatus) {
 }
 .vb-review-meta {
   font-size: var(--hf-f-xs);
-  color: rgba(232, 228, 216, 0.4);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.4);
 }
 .vb-insight {
   font-size: var(--hf-f-sm);
-  color: rgba(232, 228, 216, 0.7);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.7);
   margin: var(--hf-s-xs) 0;
 }
 </style>

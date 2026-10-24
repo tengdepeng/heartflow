@@ -820,7 +820,7 @@ function onStickyPin(id: string) {
 .a-name {
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-semibold);
-  color: rgba(255,240,224,0.92);
+  color: rgba(var(--hf-ink-warm-255-240-224-rgb),0.92);
 }
 .a-role {
   font-size: var(--hf-f-xs);
@@ -983,7 +983,7 @@ function onStickyPin(id: string) {
   border: 1px solid rgba(var(--accent-rgb), 0.10);
   border-radius: var(--hf-r-sm);
   background: rgba(var(--accent-rgb), 0.03);
-  color: rgba(255,240,224,0.85);
+  color: rgba(var(--hf-ink-warm-255-240-224-rgb),0.85);
   font-family: inherit;
   font-size: var(--hf-f-base);
   outline: none;
@@ -1009,7 +1009,7 @@ function onStickyPin(id: string) {
   border: 1px solid rgba(var(--accent-rgb), 0.10);
   border-radius: var(--hf-r-sm);
   background: rgba(var(--accent-rgb), 0.03);
-  color: rgba(255,240,224,0.75);
+  color: rgba(var(--hf-ink-warm-255-240-224-rgb),0.75);
   font-size: var(--hf-f-sm);
   font-family: inherit;
   outline: none;
@@ -1158,14 +1158,14 @@ function onStickyPin(id: string) {
   flex: 1;
   font-size: var(--hf-f-sm);
   font-weight: var(--hf-fw-medium);
-  color: rgba(255, 240, 224, 0.85);
+  color: rgba(var(--hf-ink-warm-255-240-224-rgb), 0.85);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 .ah-note-preview {
   font-size: var(--hf-f-xs);
-  color: rgba(255, 240, 224, 0.4);
+  color: rgba(var(--hf-ink-warm-255-240-224-rgb), 0.4);
   margin: var(--hf-s-xs) 0;
   line-height: 1.5;
   display: -webkit-box;
@@ -1250,7 +1250,7 @@ function onStickyPin(id: string) {
   border: 1px solid rgba(var(--accent-rgb), 0.12);
   border-radius: var(--hf-r-md);
   background: rgba(var(--accent-rgb), 0.03);
-  color: rgba(255, 240, 224, 0.85);
+  color: rgba(var(--hf-ink-warm-255-240-224-rgb), 0.85);
   font-size: var(--hf-f-sm);
   font-family: inherit;
   outline: none;
@@ -1331,7 +1331,7 @@ function onStickyPin(id: string) {
 .ah-cmd-intent {
   font-size: var(--hf-f-sm);
   font-weight: var(--hf-fw-semibold);
-  color: rgba(255, 240, 224, 0.9);
+  color: rgba(var(--hf-ink-warm-255-240-224-rgb), 0.9);
 }
 .ah-cmd-advisor {
   font-size: var(--hf-f-xs);
@@ -1349,7 +1349,7 @@ function onStickyPin(id: string) {
 }
 .ah-cmd-progress {
   font-size: var(--hf-f-xs);
-  color: rgba(255, 240, 224, 0.4);
+  color: rgba(var(--hf-ink-warm-255-240-224-rgb), 0.4);
   margin: var(--hf-s-xs) 0 0;
   line-height: 1.5;
 }

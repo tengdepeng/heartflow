@@ -539,7 +539,7 @@ function removeScene(id: string): void {
 
 .rtp-badge--builtin {
   background: rgba(138, 154, 122, 0.15);
-  color: rgba(138, 154, 122, 0.8);
+  color: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.8);
 }
 
 .rtp-badge--active {

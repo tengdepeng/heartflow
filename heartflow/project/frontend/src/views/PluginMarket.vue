@@ -794,7 +794,7 @@ function tierLabel(t: PluginTier): string {
 
 .pm-overview-label {
   font-size: var(--hf-f-xs);
-  color: rgba(237,224,212,0.68);
+  color: rgba(var(--hf-ink-warm-237-224-212-rgb),0.68);
   font-weight: var(--hf-fw-regular);
   position: relative;
 }
@@ -821,7 +821,7 @@ function tierLabel(t: PluginTier): string {
 .pm-section-count {
   font-size: var(--hf-f-micro);
   font-weight: var(--hf-fw-medium);
-  color: rgba(237,224,212,0.68);
+  color: rgba(var(--hf-ink-warm-237-224-212-rgb),0.68);
   background: rgba(var(--accent-rgb), 0.08);
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-md);
@@ -850,7 +850,7 @@ function tierLabel(t: PluginTier): string {
 }
 
 .pm-search::placeholder {
-  color: rgba(237,224,212,0.44);
+  color: rgba(var(--hf-ink-warm-237-224-212-rgb),0.44);
 }
 
 .pm-search:focus {
@@ -870,7 +870,7 @@ function tierLabel(t: PluginTier): string {
   border-radius: var(--hf-r-badge);
   border: 1px solid rgba(var(--accent-rgb), 0.14);
   background: transparent;
-  color: rgba(237,224,212,0.7);
+  color: rgba(var(--hf-ink-warm-237-224-212-rgb),0.7);
   cursor: pointer;
   font-family: inherit;
   transition: all var(--hf-motion-md) var(--hf-ease-base);
@@ -895,7 +895,7 @@ function tierLabel(t: PluginTier): string {
   padding: 0 var(--hf-s-xs);
   border-radius: var(--hf-r-sm);
   background: rgba(237,224,212,0.08);
-  color: rgba(237,224,212,0.55);
+  color: rgba(var(--hf-ink-warm-237-224-212-rgb),0.55);
 }
 
 .pm-chip.active .pm-chip-count {
@@ -912,7 +912,7 @@ function tierLabel(t: PluginTier): string {
 
 .pm-market-stat {
   font-size: var(--hf-f-xs);
-  color: rgba(237,224,212,0.6);
+  color: rgba(var(--hf-ink-warm-237-224-212-rgb),0.6);
   font-family: var(--font-mono, 'SF Mono', 'Fira Code', monospace);
 }
 
@@ -991,7 +991,7 @@ function tierLabel(t: PluginTier): string {
 
 .pm-plugin-version {
   font-size: var(--hf-f-xs);
-  color: rgba(237,224,212,0.6);
+  color: rgba(var(--hf-ink-warm-237-224-212-rgb),0.6);
   font-weight: var(--hf-fw-regular);
 }
 
@@ -1014,14 +1014,14 @@ function tierLabel(t: PluginTier): string {
 
 .pm-plugin-desc {
   font-size: var(--hf-f-xs);
-  color: rgba(237,224,212,0.7);
+  color: rgba(var(--hf-ink-warm-237-224-212-rgb),0.7);
   margin-bottom: var(--hf-s-xs);
   line-height: 1.4;
 }
 
 .pm-plugin-author {
   font-size: var(--hf-f-xs);
-  color: rgba(237,224,212,0.6);
+  color: rgba(var(--hf-ink-warm-237-224-212-rgb),0.6);
   margin-bottom: var(--hf-s-xs);
 }
 
@@ -1036,7 +1036,7 @@ function tierLabel(t: PluginTier): string {
   padding: var(--hf-s-xxs) var(--hf-s-xs);
   border-radius: var(--hf-r-xs);
   background: rgba(var(--accent-rgb), 0.06);
-  color: rgba(237,224,212,0.68);
+  color: rgba(var(--hf-ink-warm-237-224-212-rgb),0.68);
   font-family: var(--font-mono, 'SF Mono', 'Fira Code', monospace);
 }
 
@@ -1056,7 +1056,7 @@ function tierLabel(t: PluginTier): string {
   border-radius: var(--hf-r-xs);
   background: rgba(var(--accent-rgb), 0.05);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
-  color: rgba(237,224,212,0.62);
+  color: rgba(var(--hf-ink-warm-237-224-212-rgb),0.62);
 }
 
 .pm-dep-badge.pm-dep-missing {
@@ -1124,7 +1124,7 @@ function tierLabel(t: PluginTier): string {
 }
 
 .pm-update-arrow {
-  color: rgba(237,224,212,0.5);
+  color: rgba(var(--hf-ink-warm-237-224-212-rgb),0.5);
   padding: 0 var(--hf-s-xxs);
 }
 
@@ -1151,7 +1151,7 @@ function tierLabel(t: PluginTier): string {
   border-radius: var(--hf-r-xs);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
   background: transparent;
-  color: rgba(237,224,212,0.7);
+  color: rgba(var(--hf-ink-warm-237-224-212-rgb),0.7);
   cursor: pointer;
   font-family: inherit;
   transition: all var(--hf-motion-md) var(--hf-ease-base);
@@ -1192,7 +1192,7 @@ function tierLabel(t: PluginTier): string {
   border-radius: var(--hf-r-xs);
   border: 1px solid transparent;
   background: transparent;
-  color: rgba(237,224,212,0.6);
+  color: rgba(var(--hf-ink-warm-237-224-212-rgb),0.6);
   cursor: pointer;
   font-size: var(--hf-f-xs);
   display: flex;
@@ -1266,13 +1266,13 @@ function tierLabel(t: PluginTier): string {
 .pm-sandbox-stat-num em {
   font-size: var(--hf-f-xs);
   font-weight: var(--hf-fw-regular);
-  color: rgba(237,224,212,0.5);
+  color: rgba(var(--hf-ink-warm-237-224-212-rgb),0.5);
   font-style: normal;
 }
 
 .pm-sandbox-stat-label {
   font-size: var(--hf-f-micro);
-  color: rgba(237,224,212,0.6);
+  color: rgba(var(--hf-ink-warm-237-224-212-rgb),0.6);
 }
 
 .pm-sandbox-dot {
@@ -1312,7 +1312,7 @@ function tierLabel(t: PluginTier): string {
   width: 64px;
   flex-shrink: 0;
   font-size: var(--hf-f-xs);
-  color: rgba(237,224,212,0.7);
+  color: rgba(var(--hf-ink-warm-237-224-212-rgb),0.7);
 }
 
 .pm-sandbox-tier-bar {
@@ -1416,12 +1416,12 @@ function tierLabel(t: PluginTier): string {
 .pm-sandbox-tier-badge.tier-L2 { background: rgba(127,209,167,0.16); color: #7fd1a7; }
 .pm-sandbox-tier-badge.tier-L1 { background: rgba(232,184,122,0.16); color: #e8b87a; }
 .pm-sandbox-tier-badge.tier-L0 { background: rgba(138,154,184,0.16); color: #aeb9d4; }
-.pm-sandbox-tier-badge.pending { background: rgba(237,224,212,0.08); color: rgba(237,224,212,0.55); }
+.pm-sandbox-tier-badge.pending { background: rgba(237,224,212,0.08); color: rgba(var(--hf-ink-warm-237-224-212-rgb),0.55); }
 
 .pm-sandbox-desc {
   margin-top: var(--hf-s-xxs);
   font-size: var(--hf-f-xs);
-  color: rgba(237,224,212,0.62);
+  color: rgba(var(--hf-ink-warm-237-224-212-rgb),0.62);
 }
 
 .pm-sandbox-state {
@@ -1430,7 +1430,7 @@ function tierLabel(t: PluginTier): string {
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-badge);
   background: rgba(237,224,212,0.06);
-  color: rgba(237,224,212,0.5);
+  color: rgba(var(--hf-ink-warm-237-224-212-rgb),0.5);
 }
 
 .pm-sandbox-state.on {
@@ -1674,7 +1674,7 @@ function tierLabel(t: PluginTier): string {
 }
 
 .pm-docs-toggle {
-  color: rgba(237, 224, 212, 0.48);
+  color: rgba(var(--hf-ink-warm-237-224-212-rgb), 0.48);
   font-size: var(--hf-f-lg);
   transition: transform var(--hf-motion-lg) var(--hf-ease-base);
   display: inline-block;
@@ -1702,7 +1702,7 @@ function tierLabel(t: PluginTier): string {
   margin: 0 0 var(--hf-s-sm);
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-semibold);
-  color: rgba(237, 224, 212, 0.92);
+  color: rgba(var(--hf-ink-warm-237-224-212-rgb), 0.92);
   letter-spacing: 0.03em;
 }
 
@@ -1710,7 +1710,7 @@ function tierLabel(t: PluginTier): string {
   margin: 0 0 var(--hf-s-sm);
   font-size: var(--hf-f-xs);
   line-height: 1.6;
-  color: rgba(237, 224, 212, 0.6);
+  color: rgba(var(--hf-ink-warm-237-224-212-rgb), 0.6);
 }
 
 /* 文档表格 */
@@ -1729,7 +1729,7 @@ function tierLabel(t: PluginTier): string {
   border-radius: var(--hf-r-xs);
   font-size: var(--hf-f-xs);
   line-height: 1.5;
-  color: rgba(237, 224, 212, 0.72);
+  color: rgba(var(--hf-ink-warm-237-224-212-rgb), 0.72);
 }
 
 .pm-doc-row.pm-doc-head {
@@ -1797,7 +1797,7 @@ function tierLabel(t: PluginTier): string {
 .pm-doc-tier-title {
   font-size: var(--hf-f-sm);
   font-weight: var(--hf-fw-semibold);
-  color: rgba(237, 224, 212, 0.92);
+  color: rgba(var(--hf-ink-warm-237-224-212-rgb), 0.92);
   display: flex;
   align-items: center;
   gap: var(--hf-s-xs);
@@ -1806,7 +1806,7 @@ function tierLabel(t: PluginTier): string {
 .pm-doc-tier-title em {
   font-style: normal;
   font-size: var(--hf-f-micro);
-  color: rgba(237, 224, 212, 0.5);
+  color: rgba(var(--hf-ink-warm-237-224-212-rgb), 0.5);
   border: 1px solid rgba(237, 224, 212, 0.16);
   border-radius: var(--hf-r-pill);
   padding: 0 var(--hf-s-xs);
@@ -1816,12 +1816,12 @@ function tierLabel(t: PluginTier): string {
   margin: var(--hf-s-xs) 0;
   font-size: var(--hf-f-xs);
   line-height: 1.6;
-  color: rgba(237, 224, 212, 0.62);
+  color: rgba(var(--hf-ink-warm-237-224-212-rgb), 0.62);
 }
 
 .pm-doc-tier-meta {
   font-size: var(--hf-f-xs);
-  color: rgba(237, 224, 212, 0.48);
+  color: rgba(var(--hf-ink-warm-237-224-212-rgb), 0.48);
 }
 
 .pm-doc-mapping {
@@ -1832,7 +1832,7 @@ function tierLabel(t: PluginTier): string {
 
 .pm-doc-map-chip {
   font-size: var(--hf-f-xs);
-  color: rgba(237, 224, 212, 0.78);
+  color: rgba(var(--hf-ink-warm-237-224-212-rgb), 0.78);
   background: rgba(237, 224, 212, 0.07);
   border: 1px solid rgba(237, 224, 212, 0.12);
   border-radius: var(--hf-r-pill);
@@ -1866,7 +1866,7 @@ function tierLabel(t: PluginTier): string {
 .pm-doc-api-desc {
   font-size: var(--hf-f-xs);
   line-height: 1.5;
-  color: rgba(237, 224, 212, 0.6);
+  color: rgba(var(--hf-ink-warm-237-224-212-rgb), 0.6);
 }
 
 /* 门控流程 */
@@ -1901,11 +1901,11 @@ function tierLabel(t: PluginTier): string {
 .pm-doc-gate-text {
   font-size: var(--hf-f-xs);
   line-height: 1.6;
-  color: rgba(237, 224, 212, 0.72);
+  color: rgba(var(--hf-ink-warm-237-224-212-rgb), 0.72);
 }
 
 .pm-doc-gate-text strong {
-  color: rgba(237, 224, 212, 0.92);
+  color: rgba(var(--hf-ink-warm-237-224-212-rgb), 0.92);
 }
 
 /* 实时可用能力 */
@@ -1930,7 +1930,7 @@ function tierLabel(t: PluginTier): string {
   height: 22px;
   border-radius: var(--hf-r-xs);
   background: rgba(237, 224, 212, 0.08);
-  color: rgba(237, 224, 212, 0.55);
+  color: rgba(var(--hf-ink-warm-237-224-212-rgb), 0.55);
   font-size: var(--hf-f-xs);
   display: inline-flex;
   align-items: center;
@@ -1945,7 +1945,7 @@ function tierLabel(t: PluginTier): string {
 .pm-doc-live-name {
   font-size: var(--hf-f-sm);
   font-weight: var(--hf-fw-semibold);
-  color: rgba(237, 224, 212, 0.92);
+  color: rgba(var(--hf-ink-warm-237-224-212-rgb), 0.92);
   display: flex;
   align-items: center;
   gap: var(--hf-s-sm);
@@ -1953,7 +1953,7 @@ function tierLabel(t: PluginTier): string {
 
 .pm-doc-live-name code {
   font-size: var(--hf-f-xs);
-  color: rgba(237, 224, 212, 0.5);
+  color: rgba(var(--hf-ink-warm-237-224-212-rgb), 0.5);
   background: rgba(237, 224, 212, 0.06);
   border-radius: var(--hf-r-xs);
   padding: var(--hf-s-xxs) var(--hf-s-xs);
@@ -1963,7 +1963,7 @@ function tierLabel(t: PluginTier): string {
   margin-top: var(--hf-s-xxs);
   font-size: var(--hf-f-xs);
   line-height: 1.5;
-  color: rgba(237, 224, 212, 0.6);
+  color: rgba(var(--hf-ink-warm-237-224-212-rgb), 0.6);
 }
 
 .pm-doc-live-meta {
@@ -1974,7 +1974,7 @@ function tierLabel(t: PluginTier): string {
 
 .pm-doc-live-chip {
   font-size: var(--hf-f-xs);
-  color: rgba(237, 224, 212, 0.72);
+  color: rgba(var(--hf-ink-warm-237-224-212-rgb), 0.72);
   border: 1px solid rgba(237, 224, 212, 0.12);
   border-radius: var(--hf-r-pill);
   padding: var(--hf-s-xxs) var(--hf-s-sm);

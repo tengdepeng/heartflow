@@ -177,7 +177,7 @@ function review(cardId: string, q: Sm2Quality) {
 }
 .fc-panel-sub {
   font-size: var(--hf-f-xs);
-  color: rgba(232, 228, 216, 0.55);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.55);
 }
 .fc-block {
   margin-bottom: var(--hf-s-md);
@@ -189,7 +189,7 @@ function review(cardId: string, q: Sm2Quality) {
 .fc-block-label {
   display: block;
   font-size: var(--hf-f-xs);
-  color: rgba(232, 228, 216, 0.6);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.6);
   margin-bottom: var(--hf-s-sm);
   letter-spacing: 0.05em;
 }
@@ -209,11 +209,11 @@ function review(cardId: string, q: Sm2Quality) {
 }
 .fc-stat-label {
   font-size: var(--hf-f-xs);
-  color: rgba(232, 228, 216, 0.5);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.5);
 }
 .fc-easiness {
   font-size: var(--hf-f-xs);
-  color: rgba(232, 228, 216, 0.6);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.6);
   margin-top: var(--hf-s-sm);
 }
 .fc-input {
@@ -278,7 +278,7 @@ function review(cardId: string, q: Sm2Quality) {
 }
 .fc-card-hint {
   font-size: var(--hf-f-xs);
-  color: rgba(232, 228, 216, 0.35);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.35);
   margin-top: var(--hf-s-xs);
 }
 .fc-card-actions {
@@ -288,7 +288,7 @@ function review(cardId: string, q: Sm2Quality) {
 }
 .fc-empty {
   font-size: var(--hf-f-sm);
-  color: rgba(232, 228, 216, 0.6);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.6);
 }
 .fc-decks {
   display: flex;
@@ -304,7 +304,7 @@ function review(cardId: string, q: Sm2Quality) {
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-md);
   background: rgba(139, 155, 122, 0.15);
-  color: rgba(232, 228, 216, 0.7);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.7);
   border: 1px solid transparent;
   cursor: pointer;
   font-family: inherit;
@@ -352,7 +352,7 @@ function review(cardId: string, q: Sm2Quality) {
 }
 .fc-manage-back {
   font-size: var(--hf-f-xs);
-  color: rgba(232, 228, 216, 0.5);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.5);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -365,14 +365,14 @@ function review(cardId: string, q: Sm2Quality) {
 }
 .fc-manage-deck {
   font-size: var(--hf-f-micro);
-  color: rgba(232, 228, 216, 0.55);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.55);
   padding: var(--hf-s-xxs) var(--hf-s-xs);
   border-radius: var(--hf-r-pill);
   background: rgba(139, 155, 122, 0.15);
 }
 .fc-manage-interval {
   font-size: var(--hf-f-micro);
-  color: rgba(232, 228, 216, 0.4);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.4);
 }
 .fc-del-btn {
   display: inline-flex;
@@ -384,7 +384,7 @@ function review(cardId: string, q: Sm2Quality) {
   border-radius: 50%;
   border: none;
   background: transparent;
-  color: rgba(232, 228, 216, 0.4);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.4);
   font-size: var(--hf-f-base);
   line-height: 1;
   cursor: pointer;

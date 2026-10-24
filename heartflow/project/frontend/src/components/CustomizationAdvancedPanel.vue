@@ -182,7 +182,7 @@ function restoreSnapshot(id: string) {
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-semibold);
   letter-spacing: 1px;
-  color: rgba(240, 242, 255, 0.92);
+  color: rgba(var(--hf-ink-azure-240-242-255-rgb), 0.92);
 }
 .ca-panel-sub {
   font-size: var(--hf-f-micro);
@@ -218,7 +218,7 @@ function restoreSnapshot(id: string) {
   border: 1px solid var(--hf-overlay-white-7);
   background: var(--hf-overlay-white-2);
   font-size: var(--hf-f-xs);
-  color: rgba(240, 242, 255, 0.85);
+  color: rgba(var(--hf-ink-azure-240-242-255-rgb), 0.85);
 }
 .ca-row {
   display: flex;
@@ -233,7 +233,7 @@ function restoreSnapshot(id: string) {
   border: 1px solid var(--hf-overlay-white-6);
   border-radius: var(--hf-r-sm);
   background: var(--hf-overlay-white-2);
-  color: rgba(240, 242, 255, 0.85);
+  color: rgba(var(--hf-ink-azure-240-242-255-rgb), 0.85);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   outline: none;
@@ -250,7 +250,7 @@ function restoreSnapshot(id: string) {
   border-radius: var(--hf-r-sm);
   border: 1px solid var(--hf-overlay-white-7);
   background: var(--hf-overlay-white-3);
-  color: rgba(240, 242, 255, 0.8);
+  color: rgba(var(--hf-ink-azure-240-242-255-rgb), 0.8);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
@@ -294,7 +294,7 @@ function restoreSnapshot(id: string) {
 .ca-item-name {
   flex: 1;
   font-size: var(--hf-f-xs);
-  color: rgba(240, 242, 255, 0.9);
+  color: rgba(var(--hf-ink-azure-240-242-255-rgb), 0.9);
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;

@@ -290,7 +290,7 @@ function fmtTime(iso: string): string {
 }
 .sip-sub {
   font-size: var(--hf-f-xs);
-  color: rgba(230, 230, 220, 0.55);
+  color: rgba(var(--hf-ink-warm-230-230-220-rgb), 0.55);
 }
 .sip-badge {
   display: flex;
@@ -319,7 +319,7 @@ function fmtTime(iso: string): string {
   border: 1px solid rgba(230, 230, 220, 0.14);
   border-radius: var(--hf-r-pill);
   background: transparent;
-  color: rgba(230, 230, 220, 0.6);
+  color: rgba(var(--hf-ink-warm-230-230-220-rgb), 0.6);
   font-size: var(--hf-f-sm);
   cursor: pointer;
 }
@@ -390,7 +390,7 @@ function fmtTime(iso: string): string {
   align-items: center;
   gap: var(--hf-s-xs);
   font-size: var(--hf-f-xs);
-  color: rgba(230, 230, 220, 0.7);
+  color: rgba(var(--hf-ink-warm-230-230-220-rgb), 0.7);
   cursor: pointer;
 }
 .sip-dashboard {
@@ -410,7 +410,7 @@ function fmtTime(iso: string): string {
 }
 .sip-score-label {
   font-size: var(--hf-f-xs);
-  color: rgba(230, 230, 220, 0.55);
+  color: rgba(var(--hf-ink-warm-230-230-220-rgb), 0.55);
 }
 .sip-dash-grid {
   display: grid;
@@ -431,14 +431,14 @@ function fmtTime(iso: string): string {
 }
 .sip-dash-cell span {
   font-size: var(--hf-f-xs);
-  color: rgba(230, 230, 220, 0.5);
+  color: rgba(var(--hf-ink-warm-230-230-220-rgb), 0.5);
 }
 .sip-dist {
   display: flex;
   gap: var(--hf-s-sm);
   flex-wrap: wrap;
   font-size: var(--hf-f-xs);
-  color: rgba(230, 230, 220, 0.7);
+  color: rgba(var(--hf-ink-warm-230-230-220-rgb), 0.7);
 }
 .sip-dist-item {
   display: inline-flex;
@@ -458,7 +458,7 @@ function fmtTime(iso: string): string {
   font-size: var(--hf-f-xs);
 }
 .sip-threats-label {
-  color: rgba(230, 230, 220, 0.55);
+  color: rgba(var(--hf-ink-warm-230-230-220-rgb), 0.55);
 }
 .sip-chip {
   display: inline-block;
@@ -466,7 +466,7 @@ function fmtTime(iso: string): string {
   border-radius: var(--hf-r-pill);
   font-size: var(--hf-f-xs);
   background: rgba(230, 230, 220, 0.08);
-  color: rgba(230, 230, 220, 0.75);
+  color: rgba(var(--hf-ink-warm-230-230-220-rgb), 0.75);
 }
 .sip-list {
   list-style: none;
@@ -494,15 +494,15 @@ function fmtTime(iso: string): string {
   font-weight: var(--hf-fw-semibold);
 }
 .sip-item-desc {
-  color: rgba(230, 230, 220, 0.8);
+  color: rgba(var(--hf-ink-warm-230-230-220-rgb), 0.8);
   flex: 1;
   min-width: 120px;
 }
 .sip-item-src {
-  color: rgba(230, 230, 220, 0.45);
+  color: rgba(var(--hf-ink-warm-230-230-220-rgb), 0.45);
 }
 .sip-item-time {
-  color: rgba(230, 230, 220, 0.4);
+  color: rgba(var(--hf-ink-warm-230-230-220-rgb), 0.4);
   font-size: var(--hf-f-xs);
 }
 .sip-item-res {
@@ -511,7 +511,7 @@ function fmtTime(iso: string): string {
 }
 .sip-empty-hint {
   font-size: var(--hf-f-xs);
-  color: rgba(230, 230, 220, 0.45);
+  color: rgba(var(--hf-ink-warm-230-230-220-rgb), 0.45);
 }
 .sip-detect-grid {
   display: grid;
@@ -523,7 +523,7 @@ function fmtTime(iso: string): string {
   flex-direction: column;
   gap: var(--hf-s-xs);
   font-size: var(--hf-f-xs);
-  color: rgba(230, 230, 220, 0.65);
+  color: rgba(var(--hf-ink-warm-230-230-220-rgb), 0.65);
 }
 .sip-detect-result {
   display: flex;

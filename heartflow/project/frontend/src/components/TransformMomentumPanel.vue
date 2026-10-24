@@ -141,7 +141,7 @@ function levelLabel(level: string): string {
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-medium);
   letter-spacing: 1px;
-  color: rgba(232, 213, 192, 0.85);
+  color: rgba(var(--hf-ink-warm-232-213-192-rgb), 0.85);
 }
 .tmp-sub {
   font-size: var(--hf-f-xs);
@@ -160,7 +160,7 @@ function levelLabel(level: string): string {
 }
 .tmp-empty p {
   font-size: var(--hf-f-sm);
-  color: rgba(232, 213, 192, 0.35);
+  color: rgba(var(--hf-ink-warm-232-213-192-rgb), 0.35);
 }
 
 .tmp-card {
@@ -203,7 +203,7 @@ function levelLabel(level: string): string {
   flex-direction: column;
   gap: var(--hf-s-xxs);
   font-size: var(--hf-f-xs);
-  color: rgba(232, 213, 192, 0.55);
+  color: rgba(var(--hf-ink-warm-232-213-192-rgb), 0.55);
 }
 
 /* 节奏 */
@@ -246,7 +246,7 @@ function levelLabel(level: string): string {
 }
 .tmp-heat-label {
   width: 40px;
-  color: rgba(232, 213, 192, 0.7);
+  color: rgba(var(--hf-ink-warm-232-213-192-rgb), 0.7);
 }
 .tmp-heat-track {
   flex: 1;
@@ -265,7 +265,7 @@ function levelLabel(level: string): string {
   text-align: right;
   font-size: var(--hf-f-xs);
   font-weight: var(--hf-fw-semibold);
-  color: rgba(232, 213, 192, 0.6);
+  color: rgba(var(--hf-ink-warm-232-213-192-rgb), 0.6);
 }
 
 /* 洞察 */
@@ -280,7 +280,7 @@ function levelLabel(level: string): string {
 .tmp-insights li {
   font-size: var(--hf-f-sm);
   line-height: 1.6;
-  color: rgba(232, 213, 192, 0.75);
+  color: rgba(var(--hf-ink-warm-232-213-192-rgb), 0.75);
 }
 
 @media (max-width: 480px) {

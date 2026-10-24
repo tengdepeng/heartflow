@@ -260,7 +260,7 @@ onMounted(() => {
 }
 .da-panel-sub {
   font-size: var(--hf-f-xs);
-  color: rgba(232, 228, 216, 0.55);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.55);
 }
 .da-block {
   margin-bottom: var(--hf-s-md);
@@ -272,7 +272,7 @@ onMounted(() => {
 .da-block-label {
   display: block;
   font-size: var(--hf-f-xs);
-  color: rgba(232, 228, 216, 0.6);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.6);
   margin-bottom: var(--hf-s-sm);
   letter-spacing: 0.05em;
 }
@@ -292,7 +292,7 @@ onMounted(() => {
 }
 .da-stat-label {
   font-size: var(--hf-f-xs);
-  color: rgba(232, 228, 216, 0.5);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.5);
 }
 .da-input {
   width: 100%;
@@ -317,7 +317,7 @@ onMounted(() => {
 .da-score-label {
   flex: 0 0 90px;
   font-size: var(--hf-f-xs);
-  color: rgba(232, 228, 216, 0.7);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.7);
 }
 .da-range {
   flex: 1;
@@ -326,7 +326,7 @@ onMounted(() => {
 .da-score-num {
   flex: 0 0 20px;
   font-size: var(--hf-f-xs);
-  color: rgba(232, 228, 216, 0.6);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.6);
   text-align: right;
 }
 .da-btn {
@@ -391,13 +391,13 @@ onMounted(() => {
   margin-left: auto;
   background: none;
   border: none;
-  color: rgba(232, 228, 216, 0.4);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.4);
   font-size: var(--hf-f-md);
   cursor: pointer;
 }
 .da-strategy-desc {
   font-size: var(--hf-f-xs);
-  color: rgba(232, 228, 216, 0.55);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.55);
   margin: var(--hf-s-xs) 0;
 }
 .da-strategy-actions {
@@ -433,16 +433,16 @@ onMounted(() => {
 .da-swot-title {
   font-size: var(--hf-f-xs);
   font-weight: var(--hf-fw-semibold);
-  color: rgba(232, 228, 216, 0.7);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.7);
 }
 .da-swot-item {
   font-size: var(--hf-f-xs);
-  color: rgba(232, 228, 216, 0.65);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.65);
   margin: var(--hf-s-xxs) 0;
 }
 .da-swot-empty {
   font-size: var(--hf-f-xs);
-  color: rgba(232, 228, 216, 0.3);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.3);
 }
 .da-swot-rec {
   font-size: var(--hf-f-xs);
@@ -461,11 +461,11 @@ onMounted(() => {
 }
 .da-sens-label {
   flex: 0 0 70px;
-  color: rgba(232, 228, 216, 0.7);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.7);
 }
 .da-sens-val {
   flex: 1;
-  color: rgba(232, 228, 216, 0.55);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.55);
 }
 .da-sens-delta {
   color: #c9d6b8;
@@ -482,7 +482,7 @@ onMounted(() => {
 }
 .da-rec-rank {
   font-size: var(--hf-f-xs);
-  color: rgba(232, 228, 216, 0.4);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.4);
 }
 .da-rec-name {
   flex: 1;
@@ -500,7 +500,7 @@ onMounted(() => {
 .da-node-label {
   display: block;
   font-size: var(--hf-f-xs);
-  color: rgba(232, 228, 216, 0.45);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.45);
   margin-bottom: var(--hf-s-xs);
 }
 .da-chips {
@@ -514,7 +514,7 @@ onMounted(() => {
   border-radius: var(--hf-r-pill);
   border: 1px solid rgba(139, 155, 122, 0.25);
   background: transparent;
-  color: rgba(232, 228, 216, 0.6);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.6);
   font-family: inherit;
   cursor: pointer;
 }
@@ -572,7 +572,7 @@ onMounted(() => {
 }
 .da-adv-label {
   font-size: var(--hf-f-xs);
-  color: rgba(232, 228, 216, 0.45);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.45);
   margin-bottom: var(--hf-s-xxs);
 }
 .da-adv-row {
@@ -591,6 +591,6 @@ onMounted(() => {
 }
 .da-adv-best {
   font-size: var(--hf-f-xs);
-  color: rgba(232, 228, 216, 0.55);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.55);
 }
 </style>

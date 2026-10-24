@@ -153,7 +153,7 @@ function go(path: string): void {
 .prs-desc {
   font-size: var(--hf-f-base);
   line-height: 1.8;
-  color: rgba(232, 224, 208, 0.72);
+  color: rgba(var(--hf-ink-warm-232-224-208-rgb), 0.72);
   text-align: center;
   max-width: 520px;
   margin: 0 auto var(--hf-s-2xl);
@@ -181,11 +181,11 @@ function go(path: string): void {
 .prs-meta-label {
   font-size: var(--hf-f-xs);
   letter-spacing: 0.14em;
-  color: rgba(232, 224, 208, 0.5);
+  color: rgba(var(--hf-ink-warm-232-224-208-rgb), 0.5);
 }
 .prs-meta-value {
   font-size: var(--hf-f-sm);
-  color: rgba(232, 224, 208, 0.85);
+  color: rgba(var(--hf-ink-warm-232-224-208-rgb), 0.85);
   text-align: center;
 }
 
@@ -195,7 +195,7 @@ function go(path: string): void {
 .prs-adj-title {
   font-size: var(--hf-f-xs);
   letter-spacing: 0.14em;
-  color: rgba(232, 224, 208, 0.5);
+  color: rgba(var(--hf-ink-warm-232-224-208-rgb), 0.5);
   margin-bottom: var(--hf-s-sm);
   text-align: center;
 }
@@ -214,7 +214,7 @@ function go(path: string): void {
   border-radius: var(--hf-r-pill);
   border: 1px solid rgba(var(--accent-rgb), 0.22);
   background: rgba(var(--accent-rgb), 0.06);
-  color: rgba(232, 224, 208, 0.82);
+  color: rgba(var(--hf-ink-warm-232-224-208-rgb), 0.82);
   font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
@@ -232,7 +232,7 @@ function go(path: string): void {
 .prs-note {
   font-size: var(--hf-f-xs);
   line-height: 1.7;
-  color: rgba(232, 224, 208, 0.55);
+  color: rgba(var(--hf-ink-warm-232-224-208-rgb), 0.55);
   text-align: center;
   padding: var(--hf-s-md) var(--hf-s-lg);
   border-radius: var(--hf-r-md);

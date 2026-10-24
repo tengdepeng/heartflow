@@ -592,7 +592,7 @@ onMounted(() => {
 
 .orn-leaf {
   font-size: var(--hf-f-base);
-  color: rgba(216, 232, 200, 0.5);
+  color: rgba(var(--hf-ink-moss-216-232-200-rgb), 0.5);
   letter-spacing: 2px;
 }
 
@@ -710,13 +710,13 @@ onMounted(() => {
 
 .origin-tree-arrow {
   font-size: var(--hf-f-lg);
-  color: rgba(216, 232, 200, 0.3);
+  color: rgba(var(--hf-ink-moss-216-232-200-rgb), 0.3);
   transition: all var(--hf-motion-xl) var(--hf-ease-base);
   flex-shrink: 0;
 }
 
 .origin-tree-card:hover .origin-tree-arrow {
-  color: rgba(216, 232, 200, 0.6);
+  color: rgba(var(--hf-ink-moss-216-232-200-rgb), 0.6);
   transform: translateX(3px);
 }
 

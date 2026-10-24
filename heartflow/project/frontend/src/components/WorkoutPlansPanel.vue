@@ -157,16 +157,16 @@ function difficultyLabel(d: string) {
 .wpp-title { font-size: var(--hf-f-sm); letter-spacing: 2px; color: var(--text-high, rgba(var(--text-primary-rgb), 0.88)); }
 .wpp-sub { font-size: var(--hf-f-xs); color: rgba(var(--accent-rgb), 0.45); }
 .wpp-tag { font-size: var(--hf-f-xs); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-md); background: rgba(var(--accent-rgb), 0.12); color: #e3c08a; white-space: nowrap; }
-.wpp-block-label { display: block; font-size: var(--hf-f-xs); color: rgba(232, 221, 208, 0.5); letter-spacing: 1px; margin-bottom: var(--hf-s-sm); }
-.wpp-hint { font-size: var(--hf-f-xs); color: rgba(232, 221, 208, 0.4); margin: 0 0 var(--hf-s-md); line-height: 1.7; }
+.wpp-block-label { display: block; font-size: var(--hf-f-xs); color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.5); letter-spacing: 1px; margin-bottom: var(--hf-s-sm); }
+.wpp-hint { font-size: var(--hf-f-xs); color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.4); margin: 0 0 var(--hf-s-md); line-height: 1.7; }
 
 .wpp-today { padding: var(--hf-s-md); border-radius: var(--hf-r-md); background: rgba(var(--accent-rgb), 0.06); margin-bottom: var(--hf-s-md); }
 .wpp-today-item { display: flex; align-items: center; gap: var(--hf-s-sm); padding: var(--hf-s-xs) 0; }
 .wpp-today-icon { font-size: var(--hf-icon-micro); }
-.wpp-today-name { font-size: var(--hf-f-xs); color: rgba(232, 221, 208, 0.7); width: 44px; }
-.wpp-today-meta { font-size: var(--hf-f-xs); color: rgba(232, 221, 208, 0.45); }
+.wpp-today-name { font-size: var(--hf-f-xs); color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.7); width: 44px; }
+.wpp-today-meta { font-size: var(--hf-f-xs); color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.45); }
 .wpp-today-desc { font-size: var(--hf-f-xs); color: rgba(var(--accent-rgb), 0.5); margin-left: auto; }
-.wpp-today-note { margin: var(--hf-s-xs) 0 0; font-size: var(--hf-f-xs); color: rgba(232, 221, 208, 0.4); }
+.wpp-today-note { margin: var(--hf-s-xs) 0 0; font-size: var(--hf-f-xs); color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.4); }
 
 .wpp-list { display: flex; flex-direction: column; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-md); }
 .wpp-plan { padding: var(--hf-s-md); border-radius: var(--hf-r-md); background: var(--bg-card, var(--bg-surface)); border: 1px solid var(--hf-overlay-white-4); }
@@ -175,9 +175,9 @@ function difficultyLabel(d: string) {
 .wpp-plan-icon { font-size: var(--hf-icon-sm); flex-shrink: 0; }
 .wpp-plan-info { flex: 1; display: flex; flex-direction: column; gap: var(--hf-s-xxs); }
 .wpp-plan-name { font-size: var(--hf-f-sm); font-weight: var(--hf-fw-medium); color: var(--text-high, rgba(var(--text-primary-rgb), 0.88)); }
-.wpp-plan-desc { font-size: var(--hf-f-xs); color: rgba(232, 221, 208, 0.4); line-height: 1.5; }
+.wpp-plan-desc { font-size: var(--hf-f-xs); color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.4); line-height: 1.5; }
 .wpp-plan-badge { font-size: var(--hf-f-micro); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-md); background: rgba(var(--accent-rgb), 0.16); color: #e3c08a; white-space: nowrap; flex-shrink: 0; }
-.wpp-plan-meta { display: flex; flex-wrap: wrap; gap: var(--hf-s-xs) var(--hf-s-md); font-size: var(--hf-f-xs); color: rgba(232, 221, 208, 0.45); margin-bottom: var(--hf-s-sm); }
+.wpp-plan-meta { display: flex; flex-wrap: wrap; gap: var(--hf-s-xs) var(--hf-s-md); font-size: var(--hf-f-xs); color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.45); margin-bottom: var(--hf-s-sm); }
 .wpp-plan-actions { display: flex; gap: var(--hf-s-xs); }
 .wpp-btn {
   padding: var(--hf-s-xs) var(--hf-s-md); border-radius: var(--hf-r-sm); border: 1px solid rgba(var(--accent-rgb), 0.3);
@@ -186,7 +186,7 @@ function difficultyLabel(d: string) {
 }
 .wpp-btn:hover { background: rgba(var(--accent-rgb), 0.2); }
 .wpp-btn:disabled { opacity: 0.35; cursor: not-allowed; }
-.wpp-btn--ghost { background: transparent; color: rgba(232, 221, 208, 0.5); }
+.wpp-btn--ghost { background: transparent; color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.5); }
 .wpp-btn--ghost:hover { background: rgba(var(--accent-rgb), 0.08); color: #e3c08a; }
 .wpp-btn--solid { width: 100%; padding: var(--hf-s-sm); }
 
@@ -196,7 +196,7 @@ function difficultyLabel(d: string) {
   flex: 1; padding: var(--hf-s-sm) var(--hf-s-sm); border: 1px solid rgba(var(--accent-rgb), 0.12); border-radius: var(--hf-r-sm);
   background: var(--bg-card, var(--bg-surface)); color: var(--text-high, rgba(var(--text-primary-rgb), 0.88)); font-size: var(--hf-f-xs); font-family: inherit; outline: none;
 }
-.wpp-input::placeholder { color: rgba(232, 221, 208, 0.3); }
+.wpp-input::placeholder { color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.3); }
 .wpp-input:focus { border-color: rgba(var(--accent-rgb), 0.35); }
 .wpp-select {
   flex: 1; padding: var(--hf-s-sm) var(--hf-s-sm); border: 1px solid rgba(var(--accent-rgb), 0.12); border-radius: var(--hf-r-sm);

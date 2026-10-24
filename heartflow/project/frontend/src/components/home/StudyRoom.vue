@@ -696,7 +696,7 @@ onMounted(() => {
 }
 
 .detail-struct__v {
-  color: rgba(240, 242, 255, 0.8);
+  color: rgba(var(--hf-ink-azure-240-242-255-rgb), 0.8);
 }
 
 .detail-struct__v--high {

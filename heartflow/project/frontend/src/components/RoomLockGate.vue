@@ -121,13 +121,13 @@ function submit(): void {
   margin: var(--hf-s-xxs) 0 0;
   font-size: var(--hf-f-lg);
   font-weight: var(--hf-fw-medium);
-  color: rgba(245, 232, 210, 0.92);
+  color: rgba(var(--hf-ink-warm-245-232-210-rgb), 0.92);
 }
 
 .rlg-sub {
   margin: 0;
   font-size: var(--hf-f-sm);
-  color: rgba(245, 232, 210, 0.5);
+  color: rgba(var(--hf-ink-warm-245-232-210-rgb), 0.5);
   line-height: 1.6;
 }
 
@@ -145,7 +145,7 @@ function submit(): void {
   border-radius: var(--hf-r-md);
   border: 1px solid rgba(var(--accent-rgb), 0.22);
   background: rgba(20, 16, 14, 0.5);
-  color: rgba(245, 232, 210, 0.9);
+  color: rgba(var(--hf-ink-warm-245-232-210-rgb), 0.9);
   font-size: var(--hf-f-base);
   font-family: inherit;
   outline: none;
@@ -157,7 +157,7 @@ function submit(): void {
 }
 
 .rlg-input::placeholder {
-  color: rgba(245, 232, 210, 0.32);
+  color: rgba(var(--hf-ink-warm-245-232-210-rgb), 0.32);
 }
 
 .rlg-btn {
@@ -190,7 +190,7 @@ function submit(): void {
 .rlg-hint {
   margin: 0;
   font-size: var(--hf-f-xs);
-  color: rgba(245, 232, 210, 0.4);
+  color: rgba(var(--hf-ink-warm-245-232-210-rgb), 0.4);
 }
 
 .rlg-fade-enter-active,

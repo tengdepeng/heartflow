@@ -236,7 +236,7 @@ async function doReportCopy() {
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-semibold);
   letter-spacing: 1px;
-  color: rgba(240, 242, 255, 0.92);
+  color: rgba(var(--hf-ink-azure-240-242-255-rgb), 0.92);
 }
 .we-panel-sub {
   font-size: var(--hf-f-micro);
@@ -275,7 +275,7 @@ async function doReportCopy() {
 .we-stat-num {
   font-size: var(--hf-f-lg);
   font-weight: var(--hf-fw-semibold);
-  color: rgba(240, 242, 255, 0.92);
+  color: rgba(var(--hf-ink-azure-240-242-255-rgb), 0.92);
 }
 .we-stat-label {
   font-size: var(--hf-f-micro);
@@ -292,7 +292,7 @@ async function doReportCopy() {
   border: 1px solid var(--hf-overlay-white-6);
   border-radius: var(--hf-r-sm);
   background: var(--hf-overlay-white-2);
-  color: rgba(240, 242, 255, 0.85);
+  color: rgba(var(--hf-ink-azure-240-242-255-rgb), 0.85);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   outline: none;
@@ -304,7 +304,7 @@ async function doReportCopy() {
   border: 1px solid var(--hf-overlay-white-6);
   border-radius: var(--hf-r-sm);
   background: var(--hf-overlay-white-2);
-  color: rgba(240, 242, 255, 0.85);
+  color: rgba(var(--hf-ink-azure-240-242-255-rgb), 0.85);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   outline: none;
@@ -328,7 +328,7 @@ async function doReportCopy() {
   border-radius: var(--hf-r-sm);
   border: 1px solid var(--hf-overlay-white-7);
   background: var(--hf-overlay-white-3);
-  color: rgba(240, 242, 255, 0.8);
+  color: rgba(var(--hf-ink-azure-240-242-255-rgb), 0.8);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
@@ -352,7 +352,7 @@ async function doReportCopy() {
   background: var(--hf-overlay-black-8);
   font-size: var(--hf-f-micro);
   line-height: 1.5;
-  color: rgba(240, 242, 255, 0.6);
+  color: rgba(var(--hf-ink-azure-240-242-255-rgb), 0.6);
   white-space: pre-wrap;
   word-break: break-all;
 }

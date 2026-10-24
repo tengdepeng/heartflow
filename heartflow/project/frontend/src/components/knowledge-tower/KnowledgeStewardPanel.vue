@@ -129,7 +129,7 @@ function linkSuggestion(targetId: string) {
 }
 .ksp-sub {
   font-size: var(--hf-f-micro);
-  color: rgba(232, 221, 208, 0.4);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.4);
 }
 .ksp-empty {
   display: flex;
@@ -145,7 +145,7 @@ function linkSuggestion(targetId: string) {
 .ksp-empty p {
   margin: 0;
   font-size: var(--hf-f-xs);
-  color: rgba(232, 221, 208, 0.45);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.45);
 }
 .ksp-pick {
   display: flex;
@@ -155,7 +155,7 @@ function linkSuggestion(targetId: string) {
 .ksp-pick-label {
   font-size: var(--hf-f-xs);
   letter-spacing: 2px;
-  color: rgba(232, 221, 208, 0.5);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.5);
   white-space: nowrap;
 }
 .ksp-select {
@@ -178,13 +178,13 @@ function linkSuggestion(targetId: string) {
   display: block;
   font-size: var(--hf-f-xs);
   letter-spacing: 2px;
-  color: rgba(232, 221, 208, 0.5);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.5);
   margin-bottom: var(--hf-s-sm);
 }
 .ksp-note {
   margin: 0;
   font-size: var(--hf-f-xs);
-  color: rgba(232, 221, 208, 0.45);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.45);
   line-height: 1.6;
 }
 .ksp-suggests,
@@ -232,7 +232,7 @@ function linkSuggestion(targetId: string) {
 }
 .ksp-suggest-reason {
   font-size: var(--hf-f-micro);
-  color: rgba(232, 221, 208, 0.45);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.45);
   word-break: break-word;
 }
 .ksp-link-btn {
@@ -272,7 +272,7 @@ function linkSuggestion(targetId: string) {
 }
 .ksp-q-text {
   font-size: var(--hf-f-xs);
-  color: rgba(232, 221, 208, 0.75);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.75);
   line-height: 1.6;
   word-break: break-word;
 }

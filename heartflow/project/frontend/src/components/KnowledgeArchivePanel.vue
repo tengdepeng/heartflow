@@ -125,7 +125,7 @@ const empty = computed(() => props.nodes.length === 0)
   align-items: center;
   gap: var(--hf-s-sm);
   padding: var(--hf-s-lg) 0;
-  color: rgba(236, 238, 252, 0.3);
+  color: rgba(var(--hf-ink-azure-236-238-252-rgb), 0.3);
 }
 .kap-empty-icon {
   font-size: var(--hf-icon-lg);
@@ -175,7 +175,7 @@ const empty = computed(() => props.nodes.length === 0)
 }
 .kap-ov-cell span {
   font-size: var(--hf-f-micro);
-  color: rgba(236, 238, 252, 0.45);
+  color: rgba(var(--hf-ink-azure-236-238-252-rgb), 0.45);
 }
 .kap-ov-cell b {
   font-size: var(--hf-f-xl);
@@ -216,7 +216,7 @@ const empty = computed(() => props.nodes.length === 0)
 }
 .kap-shape-cell span {
   font-size: var(--hf-f-micro);
-  color: rgba(236, 238, 252, 0.45);
+  color: rgba(var(--hf-ink-azure-236-238-252-rgb), 0.45);
 }
 .kap-shape-cell b {
   font-size: var(--hf-f-xl);
@@ -257,7 +257,7 @@ const empty = computed(() => props.nodes.length === 0)
 }
 .kap-imp-cell span {
   font-size: var(--hf-f-micro);
-  color: rgba(236, 238, 252, 0.45);
+  color: rgba(var(--hf-ink-azure-236-238-252-rgb), 0.45);
 }
 .kap-imp-cell b {
   font-size: var(--hf-f-lg);
@@ -279,7 +279,7 @@ const empty = computed(() => props.nodes.length === 0)
   width: 90px;
   flex-shrink: 0;
   font-size: var(--hf-f-xs);
-  color: rgba(236, 238, 252, 0.65);
+  color: rgba(var(--hf-ink-azure-236-238-252-rgb), 0.65);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -302,7 +302,7 @@ const empty = computed(() => props.nodes.length === 0)
   text-align: right;
   flex-shrink: 0;
   font-size: var(--hf-f-xs);
-  color: rgba(236, 238, 252, 0.4);
+  color: rgba(var(--hf-ink-azure-236-238-252-rgb), 0.4);
 }
 .kap-insights {
   margin: 0;
@@ -315,6 +315,6 @@ const empty = computed(() => props.nodes.length === 0)
 .kap-insights li {
   font-size: var(--hf-f-xs);
   line-height: 1.7;
-  color: rgba(236, 238, 252, 0.55);
+  color: rgba(var(--hf-ink-azure-236-238-252-rgb), 0.55);
 }
 </style>

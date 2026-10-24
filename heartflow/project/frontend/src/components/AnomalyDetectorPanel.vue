@@ -228,7 +228,7 @@ onMounted(() => {
 }
 .adp-sub {
   font-size: var(--hf-f-xs);
-  color: rgba(230, 230, 220, 0.55);
+  color: rgba(var(--hf-ink-warm-230-230-220-rgb), 0.55);
 }
 .adp-badge {
   display: flex;
@@ -257,7 +257,7 @@ onMounted(() => {
   border: 1px solid rgba(230, 230, 220, 0.14);
   border-radius: var(--hf-r-pill);
   background: transparent;
-  color: rgba(230, 230, 220, 0.6);
+  color: rgba(var(--hf-ink-warm-230-230-220-rgb), 0.6);
   font-size: var(--hf-f-sm);
   cursor: pointer;
 }
@@ -340,14 +340,14 @@ onMounted(() => {
 }
 .adp-cell span {
   font-size: var(--hf-f-xs);
-  color: rgba(230, 230, 220, 0.5);
+  color: rgba(var(--hf-ink-warm-230-230-220-rgb), 0.5);
 }
 .adp-dist {
   display: flex;
   gap: var(--hf-s-sm);
   flex-wrap: wrap;
   font-size: var(--hf-f-xs);
-  color: rgba(230, 230, 220, 0.7);
+  color: rgba(var(--hf-ink-warm-230-230-220-rgb), 0.7);
 }
 .adp-dist-item {
   display: inline-flex;
@@ -366,7 +366,7 @@ onMounted(() => {
 }
 .adp-hint {
   font-size: var(--hf-f-xs);
-  color: rgba(230, 230, 220, 0.45);
+  color: rgba(var(--hf-ink-warm-230-230-220-rgb), 0.45);
 }
 .adp-list {
   list-style: none;
@@ -394,12 +394,12 @@ onMounted(() => {
   font-weight: var(--hf-fw-semibold);
 }
 .adp-item-desc {
-  color: rgba(230, 230, 220, 0.8);
+  color: rgba(var(--hf-ink-warm-230-230-220-rgb), 0.8);
   flex: 1;
   min-width: 120px;
 }
 .adp-item-src {
-  color: rgba(230, 230, 220, 0.45);
+  color: rgba(var(--hf-ink-warm-230-230-220-rgb), 0.45);
   font-size: var(--hf-f-xs);
 }
 .adp-item-res {
@@ -412,7 +412,7 @@ onMounted(() => {
   border-radius: var(--hf-r-pill);
   font-size: var(--hf-f-xs);
   background: rgba(230, 230, 220, 0.08);
-  color: rgba(230, 230, 220, 0.75);
+  color: rgba(var(--hf-ink-warm-230-230-220-rgb), 0.75);
 }
 .adp-baseline-grid {
   display: grid;
@@ -434,7 +434,7 @@ onMounted(() => {
 }
 .adp-baseline-meta {
   font-size: var(--hf-f-xs);
-  color: rgba(230, 230, 220, 0.6);
+  color: rgba(var(--hf-ink-warm-230-230-220-rgb), 0.6);
 }
 .adp-config {
   display: flex;
@@ -446,14 +446,14 @@ onMounted(() => {
   flex-direction: column;
   gap: var(--hf-s-xs);
   font-size: var(--hf-f-xs);
-  color: rgba(230, 230, 220, 0.65);
+  color: rgba(var(--hf-ink-warm-230-230-220-rgb), 0.65);
 }
 .adp-check {
   display: inline-flex;
   align-items: center;
   gap: var(--hf-s-xs);
   font-size: var(--hf-f-xs);
-  color: rgba(230, 230, 220, 0.7);
+  color: rgba(var(--hf-ink-warm-230-230-220-rgb), 0.7);
   cursor: pointer;
 }
 </style>

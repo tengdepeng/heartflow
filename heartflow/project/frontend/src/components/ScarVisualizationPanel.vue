@@ -251,7 +251,7 @@ function radarPoints(radar: SeverityRadarData[], scale: number): string {
 .svp-body-icon { font-size: var(--hf-icon-micro); }
 .svp-body-name { font-size: var(--hf-f-xs); color: rgba(240, 210, 210, 0.8); }
 .svp-body-count { font-size: var(--hf-f-micro); color: rgba(196, 106, 90, 0.8); text-align: right; }
-.svp-body-heal { font-size: var(--hf-f-micro); color: rgba(138, 154, 122, 0.8); text-align: right; }
+.svp-body-heal { font-size: var(--hf-f-micro); color: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.8); text-align: right; }
 
 /* 雷达 */
 .svp-radar { display: flex; justify-content: center; }

@@ -150,7 +150,7 @@ onUnmounted(() => {
   margin: 0;
   font-size: var(--hf-f-xs);
   letter-spacing: 0.5px;
-  color: rgba(233, 224, 208, 0.5);
+  color: rgba(var(--hf-ink-warm-233-224-208-rgb), 0.5);
   background: rgba(8, 11, 20, 0.45);
   padding: var(--hf-s-xs) var(--hf-s-md);
   border-radius: var(--hf-r-pill);
