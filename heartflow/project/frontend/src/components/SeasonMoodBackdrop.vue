@@ -20,9 +20,9 @@
       <!-- 季节母题（剪影，随真实季节切换；轻量加法细化意境，不改既有路径结构） -->
       <!-- 春 · 新篁（加竹节与叶簇） -->
       <g v-if="motif === 'bamboo'" class="sm-motif">
-        <path d="M120,1000 L120,560" />
-        <path d="M150,1000 L150,520" />
-        <path d="M180,1000 L180,580" />
+        <path class="sm-sway-item" d="M120,1000 L120,560" />
+        <path class="sm-sway-item" d="M150,1000 L150,520" />
+        <path class="sm-sway-item" d="M180,1000 L180,580" />
         <path d="M120,600 q-26,-14 -44,-6 M120,640 q26,-12 46,-2 M150,560 q-28,-16 -48,-8 M150,600 q28,-12 50,-4 M180,620 q-24,-14 -42,-6" />
         <!-- 竹节 -->
         <path d="M113,640 L127,640 M143,612 L157,612 M173,652 L187,652" />
@@ -38,8 +38,8 @@
         <path d="M0,860 C160,840 240,880 360,852 C470,826 540,866 600,848 L600,1000 L0,1000 Z" />
         <path d="M180,860 q-30,-70 -10,-120 q26,40 10,120 Z" />
         <path d="M300,860 q-26,-86 -6,-150 q28,52 6,150 Z" />
-        <ellipse cx="240" cy="770" rx="34" ry="10" transform="rotate(-12 240 770)" />
-        <ellipse cx="340" cy="800" rx="30" ry="9" transform="rotate(10 340 800)" />
+        <ellipse class="sm-shimmer-item" cx="240" cy="770" rx="34" ry="10" transform="rotate(-12 240 770)" />
+        <ellipse class="sm-shimmer-item" cx="340" cy="800" rx="30" ry="9" transform="rotate(10 340 800)" />
         <!-- 花苞 + 莲蓬 -->
         <ellipse cx="168" cy="724" rx="9" ry="22" transform="rotate(-6 168 724)" />
         <circle cx="294" cy="708" r="11" />
@@ -69,7 +69,7 @@
       <g v-if="termMotif" class="sm-term-motif">
         <!-- 立春 · 新柳 -->
         <template v-if="termMotif === 'willow'">
-          <path d="M110,620 q12,46 -6,96 M142,600 q16,48 4,102 M126,664 q-18,10 -36,2" />
+          <path class="sm-sway-item" d="M110,620 q12,46 -6,96 M142,600 q16,48 4,102 M126,664 q-18,10 -36,2" />
           <ellipse cx="86" cy="712" rx="7" ry="2.4" transform="rotate(-26 86 712)" />
           <ellipse cx="150" cy="700" rx="6" ry="2.2" transform="rotate(20 150 700)" />
         </template>
@@ -317,6 +317,18 @@ const styleVars = computed(() => {
   transform-box: fill-box;
   transform-origin: center;
   animation: sm-fall 9s var(--hf-ease-in-out) infinite;
+}
+
+/* 春柳轻摆（引用全局 sm-sway）：作用于无 transform 表现属性的枝条（竹竿 / 柳丝）；
+   transform-box:fill-box + transform-origin:top ⇒ 顶端固定、梢头摆动，避免 SVG 原点乱飞 */
+.sm-sway-item {
+  transform-box: fill-box;
+  transform-origin: top;
+  animation: sm-sway 8s var(--hf-ease-in-out) infinite;
+}
+/* 夏荷涟漪（引用全局 sm-shimmer）：仅 opacity 明灭，不与荷叶既有 SVG 旋转表现属性冲突 */
+.sm-shimmer-item {
+  animation: sm-shimmer 6s var(--hf-ease-in-out) infinite;
 }
 
 /* 墨晕意境层：随节气主色缓慢晕染扩散（引用全局 sm-ink-bloom 关键帧） */

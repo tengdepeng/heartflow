@@ -512,16 +512,34 @@
   50% { transform: translateY(8px) rotate(6deg); }
   100% { transform: translateY(0) rotate(0deg); }
 }
+/* 节气意境春柳轻摆：春季节气剪影（柳丝 / 新篁竹竿）随风极缓摇曳，赋予「春有生」的专属生命感。
+   仅作用于「无 transform 表现属性」的 SVG 元素——因 CSS transform 动画会覆盖 SVG 旋转表现属性
+   （如荷叶 ellipse 上的 rotate(...)），故柳丝/竹竿这类无 transform 的枝条才安全；
+   配合 .sm-sway-item{transform-box:fill-box;transform-origin:top} 令顶端固定、梢头摆动，避免 SVG 原点乱飞。
+   幅度克制（≤2.5deg），周期 ≥1000ms 保留裸值；带单位避免频闪。 */
+@keyframes sm-sway {
+  0%, 100% { transform: rotate(-2.5deg); }
+  50% { transform: rotate(2.5deg); }
+}
+/* 节气意境夏荷涟漪：夏荷（季节母题的荷叶）随水光极缓明灭，赋予「夏有生」的专属生命感。
+   仅作用于 opacity（不触碰 transform）⇒ 不与荷叶既有 SVG 旋转表现属性冲突，安全套用于带 transform 的 ellipse。
+   周期 ≥1000ms 保留裸值；带单位避免频闪。 */
+@keyframes sm-shimmer {
+  0%, 100% { opacity: 0.88; }
+  50% { opacity: 1; }
+}
 /* 无障碍：尊重系统「减少动态效果」偏好 */
 @media (prefers-reduced-motion: reduce) {
   .ac-traditional.ac-gold .ac-cell-term,
   .ac-traditional.ac-gold .bz-pillar.is-day .bz-pillar-gz { animation: none !important; }
   /* 节气意境墨晕同样尊重「减少动态效果」偏好 */
   .sm-ink { animation: none; }
-  /* 母题呼吸 / 飘落动效同样尊重「减少动态效果」偏好 */
+  /* 母题呼吸 / 飘落 / 摇曳 / 涟漪动效同样尊重「减少动态效果」偏好 */
   .sm-motif,
   .sm-term-motif,
-  .sm-fall-item { animation: none; }
+  .sm-fall-item,
+  .sm-sway-item,
+  .sm-shimmer-item { animation: none; }
 }
 
 /* ---- 全局重置 ---- */
