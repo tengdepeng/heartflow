@@ -272,6 +272,40 @@ describe('RoomTemplatesPanel 房间模板', () => {
     expect(mockCreateScene).toHaveBeenCalledWith('深夜书房', { description: '' })
   })
 
+  it('Esc 关闭契约：三个新建弹窗都能用 Esc 关闭且不落库', async () => {
+    const wrapper = await mountPanel()
+    const pressEsc = async () => {
+      document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
+      await nextTick()
+    }
+
+    // ① 新建模板
+    await wrapper.find('.rtp-actions .rtp-btn').trigger('click')
+    expect(wrapper.find('.rtp-mask').exists()).toBe(true)
+    await pressEsc()
+    expect(wrapper.find('.rtp-mask').exists()).toBe(false)
+
+    // ② 新建布局
+    await wrapper.findAll('.rtp-tab')[1].trigger('click')
+    await wrapper.find('.rtp-actions .rtp-btn').trigger('click')
+    expect(wrapper.find('.rtp-mask').exists()).toBe(true)
+    await pressEsc()
+    expect(wrapper.find('.rtp-mask').exists()).toBe(false)
+
+    // ③ 新建场景
+    await wrapper.findAll('.rtp-tab')[2].trigger('click')
+    await wrapper.find('.rtp-actions .rtp-btn').trigger('click')
+    expect(wrapper.find('.rtp-mask').exists()).toBe(true)
+    await pressEsc()
+    expect(wrapper.find('.rtp-mask').exists()).toBe(false)
+
+    // Esc 一律按「取消」处理 —— 不得触发任何创建
+    expect(mockCreateTemplate).not.toHaveBeenCalled()
+    expect(mockCreateLayout).not.toHaveBeenCalled()
+    expect(mockCreateScene).not.toHaveBeenCalled()
+    wrapper.unmount()
+  })
+
   it('活跃模板高亮', async () => {
     mockActiveTemplateId.value = 'tmpl-deep-work'
     const wrapper = await mountPanel()

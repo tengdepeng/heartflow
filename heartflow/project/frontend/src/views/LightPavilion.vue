@@ -450,7 +450,7 @@
     <!-- 专项规划创建弹窗 -->
     <Teleport to="body"><Transition name="modal">
       <div v-if="showSpecialPlanModal" class="modal-overlay" @click.self="showSpecialPlanModal = false">
-        <div class="modal-card">
+        <div class="modal-card" role="dialog" aria-modal="true" aria-label="新建专项规划">
           <h3>新建专项规划</h3>
           <input v-model="specialPlanForm.title" class="form-input" placeholder="规划名称…" @keyup.enter="saveSpecialPlan" autofocus />
           <input v-model="specialPlanForm.description" class="form-input" placeholder="规划描述（可选）…" />
@@ -476,7 +476,7 @@
     <!-- 创建弹窗 -->
     <Teleport to="body"><Transition name="modal">
       <div v-if="showModal" class="modal-overlay" @click.self="showModal=false">
-        <div class="modal-card">
+        <div class="modal-card" role="dialog" aria-modal="true" :aria-label="`新建${tierLabel(createTier)}`">
           <h3>新建{{tierLabel(createTier)}}</h3>
           <input v-model="form.title" class="form-input" placeholder="名称…" @keyup.enter="saveGoal" autofocus/>
           <div class="domain-pick">
@@ -492,7 +492,7 @@
     <!-- 删除确认弹窗 -->
     <Teleport to="body"><Transition name="modal">
       <div v-if="confirmTarget" class="modal-overlay" @click.self="cancelDelete">
-        <div class="modal-card confirm-dialog">
+        <div class="modal-card confirm-dialog" role="dialog" aria-modal="true" aria-label="确认删除">
           <h3>确认删除</h3>
           <p class="confirm-text">确定要删除目标「<strong>{{ confirmTarget.title }}</strong>」及其所有子计划吗？此操作不可撤销。</p>
           <div class="modal-actions">
@@ -516,6 +516,7 @@ import { DOMAIN_LABELS, DOMAIN_COLORS, STATUS_LABELS } from '../modules/goal/typ
 import type { GoalTier, GoalStatus, Goal } from '../modules/goal/types'
 import type { SpecialPlan } from '../modules/goal/types'
 import { useViewEntrance } from '../composables/useViewEntrance'
+import { useEscapeDismiss } from '../composables/useEscapeDismiss'
 import { useLightPavilionData } from '../modules/light/pavilion-data'
 import GoalGrowthArchivePanel from '../components/GoalGrowthArchivePanel.vue'
 import SpecialPlanArchivePanel from '../components/SpecialPlanArchivePanel.vue'
@@ -631,6 +632,9 @@ function cancelDelete() {
   confirmTarget.value = null
 }
 
+// Esc 关闭契约：删除确认（Esc = 取消删除，绝不触发破坏性操作）
+useEscapeDismiss(() => !!confirmTarget.value, cancelDelete)
+
 // ================================================================
 // 目标关联（相关目标配对）
 // ================================================================
@@ -686,6 +690,9 @@ const form = reactive({ title: '', domain: 'growth' as Domain })
 function openCreate(tier: GoalTier) { createTier.value = tier; form.title = ''; form.domain = 'growth'; showModal.value = true }
 function saveGoal() { if (!form.title.trim()) return; goal.create(form.title, createTier.value, form.domain); showModal.value = false }
 function tierLabel(t: GoalTier) { return t === 'vision' ? '愿景' : t === 'target' ? '目标' : '计划' }
+
+// Esc 关闭契约：目标创建弹窗（Esc = 放弃未填的标题）
+useEscapeDismiss(() => showModal.value, () => { showModal.value = false })
 function statusIcon(s: GoalStatus) { const m: Record<string, string> = { seed: '🌱', sprout: '🌿', growing: '🌳', bloom: '🌸', dormant: '💤' }; return m[s] || '🌱' }
 
 // ================================================================
@@ -775,6 +782,9 @@ function specialPlanProgress(plan: SpecialPlan): number {
 const showSpecialPlanModal = ref(false)
 const specialPlanForm = reactive({ title: '', description: '', selectedGoalIds: [] as string[] })
 const newMilestoneLabel = ref('')
+
+// Esc 关闭契约：专项规划创建弹窗
+useEscapeDismiss(() => showSpecialPlanModal.value, () => { showSpecialPlanModal.value = false })
 
 function openSpecialPlanModal() {
   specialPlanForm.title = ''

@@ -198,7 +198,7 @@
           class="detail-overlay"
           @click="closeDetail"
         >
-          <div class="detail-card" @click.stop>
+          <div class="detail-card" role="dialog" aria-modal="true" aria-label="详情" @click.stop>
             <button class="detail-close" @click="closeDetail" aria-label="关闭">&times;</button>
 
             <!-- 结晶详情 -->
@@ -265,6 +265,7 @@
 <script setup lang="ts">
 import { ref, computed, onMounted } from 'vue'
 import { storage } from '../../engine/storage'
+import { useEscapeDismiss } from '../../composables/useEscapeDismiss'
 import { getHomeRoom } from '../../modules/home/rooms'
 import type { Note, TimeCrystal } from '../../types'
 import NaturalLanguageCreate from '../NaturalLanguageCreate.vue'
@@ -363,6 +364,9 @@ function closeDetail() {
   selectedCrystal.value = null
   selectedBook.value = null
 }
+
+// Esc 关闭契约：时光结晶 / 笔记详情浮层
+useEscapeDismiss(() => !!selectedCrystal.value || !!selectedBook.value, closeDetail)
 
 // ---- 工具函数 ----
 function formatDate(dateStr: string): string {

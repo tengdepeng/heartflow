@@ -260,7 +260,7 @@
       <!-- 编辑弹窗 -->
       <Teleport to="body"><Transition name="modal">
         <div v-if="showModal" class="ah-dialog-overlay" @click.self="showModal = false">
-          <div class="ah-dialog-card">
+          <div class="ah-dialog-card" role="dialog" aria-modal="true" :aria-label="editing ? '编辑幕僚' : '创建幕僚'">
             <h3 class="ah-dialog-title">{{ editing ? '编辑幕僚' : '创建幕僚' }}</h3>
             <input v-model="form.name" placeholder="名字" class="ah-form-input" />
             <div class="ah-form-row">
@@ -326,6 +326,7 @@ import { getNoteStore } from '../modules/note'
 import { useNoteEditor } from '../modules/note/useNoteEditor'
 import type { StickyNote } from '../modules/note/types'
 import { useViewEntrance } from '../composables/useViewEntrance'
+import { useEscapeDismiss } from '../composables/useEscapeDismiss'
 
 const { entranceRef, entranceClass } = useViewEntrance()
 const $router = useRouter()
@@ -580,6 +581,10 @@ function saveAdvisor() {
   }
   showModal.value = false
 }
+
+// Esc 关闭契约：幕僚编辑浮层（Esc = 放弃未保存草稿）
+useEscapeDismiss(() => showModal.value, () => { showModal.value = false })
+
 function toggleDormant(id: string) {
   const a = advisor.advisors.find(x => x.id === id)
   if (!a) return

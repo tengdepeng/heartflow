@@ -55,7 +55,7 @@
     <!-- 展开详情 -->
     <Transition name="point-expand">
       <div v-if="selectedPoint" class="point-detail-overlay" @click="selectedPoint = null">
-        <div class="point-detail" @click.stop>
+        <div class="point-detail" role="dialog" aria-modal="true" aria-label="记忆详情" @click.stop>
           <button class="close-btn" @click="selectedPoint = null" aria-label="关闭">&times;</button>
           <div class="detail-header">
             <span class="detail-type">{{ typeLabel(selectedPoint.type) }}</span>
@@ -73,7 +73,7 @@
     <!-- 手动记忆表单 -->
     <Transition name="point-expand">
       <div v-if="showMemoryForm" class="memory-form-overlay" @click="showMemoryForm = false">
-        <div class="memory-form" @click.stop>
+        <div class="memory-form" role="dialog" aria-modal="true" aria-label="悬挂一段记忆" @click.stop>
           <button class="close-btn" @click="showMemoryForm = false" aria-label="关闭">&times;</button>
           <h3 class="form-title">悬挂一段记忆</h3>
           <input
@@ -113,6 +113,7 @@
 <script setup lang="ts">
 import { ref, computed, onMounted } from 'vue'
 import { storage, trackStorage } from '../../engine/storage'
+import { useEscapeDismiss } from '../../composables/useEscapeDismiss'
 
 const emit = defineEmits<{
   (e: 'navigate', roomId: string): void
@@ -151,6 +152,10 @@ const selectedPoint = ref<MemoryPoint | null>(null)
 const closetMemories = ref<ClosetMemory[]>([])
 const showMemoryForm = ref(false)
 const memoryForm = ref({ title: '', content: '' })
+
+// Esc 关闭契约：详情浮层与记忆表单可叠（表单更晚渲染 ⇒ 处于栈顶）
+useEscapeDismiss(() => !!selectedPoint.value, () => { selectedPoint.value = null })
+useEscapeDismiss(() => showMemoryForm.value, () => { showMemoryForm.value = false })
 
 // ---- 记忆藏量（真实数据联动）----
 // trackStorage() 必须写在 getter 内：loadSchema 不碰任何 ref，

@@ -115,10 +115,10 @@
 
     <!-- 新建模板弹窗 -->
     <div v-if="showCreate" class="rtp-mask" @click.self="showCreate = false">
-      <div class="rtp-modal">
+      <div class="rtp-modal" role="dialog" aria-modal="true" aria-label="新建模板">
         <div class="rtp-modal-head">
           <span>新建模板</span>
-          <button class="rtp-x" @click="showCreate = false">✕</button>
+          <button class="rtp-x" @click="showCreate = false" aria-label="关闭">✕</button>
         </div>
         <div class="rtp-form">
           <label class="rtp-field">
@@ -145,10 +145,10 @@
 
     <!-- 新建布局弹窗 -->
     <div v-if="showCreateLayout" class="rtp-mask" @click.self="showCreateLayout = false">
-      <div class="rtp-modal">
+      <div class="rtp-modal" role="dialog" aria-modal="true" aria-label="新建布局">
         <div class="rtp-modal-head">
           <span>新建布局</span>
-          <button class="rtp-x" @click="showCreateLayout = false">✕</button>
+          <button class="rtp-x" @click="showCreateLayout = false" aria-label="关闭">✕</button>
         </div>
         <div class="rtp-form">
           <label class="rtp-field">
@@ -175,10 +175,10 @@
 
     <!-- 新建场景弹窗 -->
     <div v-if="showCreateScene" class="rtp-mask" @click.self="showCreateScene = false">
-      <div class="rtp-modal">
+      <div class="rtp-modal" role="dialog" aria-modal="true" aria-label="新建场景">
         <div class="rtp-modal-head">
           <span>新建场景</span>
-          <button class="rtp-x" @click="showCreateScene = false">✕</button>
+          <button class="rtp-x" @click="showCreateScene = false" aria-label="关闭">✕</button>
         </div>
         <div class="rtp-form">
           <label class="rtp-field">
@@ -201,6 +201,7 @@
 
 <script setup lang="ts">
 import { ref, computed } from 'vue'
+import { useEscapeDismiss } from '../composables/useEscapeDismiss'
 import { useRoomTemplates, CATEGORY_LABELS } from '../modules/space/room-templates'
 import type { SpaceTemplate, TemplateCategory } from '../modules/space/room-templates'
 
@@ -321,6 +322,12 @@ function createSceneNow(): void {
 function removeScene(id: string): void {
   deleteScene(id)
 }
+
+// Esc 关闭契约：三个新建弹窗各自独立，同一时刻最多一个打开
+// （三者互斥，栈顺序不影响栈顶判定：只有 isOpen() 为真的那个响应）
+useEscapeDismiss(() => showCreate.value, () => { showCreate.value = false })
+useEscapeDismiss(() => showCreateLayout.value, () => { showCreateLayout.value = false })
+useEscapeDismiss(() => showCreateScene.value, () => { showCreateScene.value = false })
 </script>
 
 <style scoped>

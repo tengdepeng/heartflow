@@ -389,7 +389,7 @@
     <!-- ===== 实践编辑弹窗 ===== -->
     <Teleport to="body">
       <div v-if="editingPractice" class="rest-modal-overlay" @click.self="editingPractice = null">
-        <div class="rest-modal">
+        <div class="rest-modal" role="dialog" aria-modal="true" aria-label="编辑休憩方式">
           <h3 class="rest-modal-title">编辑休憩方式</h3>
           <div class="rest-modal-body">
             <div class="rest-modal-field">
@@ -443,6 +443,7 @@
 import { ref, computed, onMounted } from 'vue'
 import { useConfig } from '../resonance/bridges/config'
 import { useViewEntrance } from '../composables/useViewEntrance'
+import { useEscapeDismiss } from '../composables/useEscapeDismiss'
 import { useRest } from '../modules/rest'
 import { saveWithDialog } from '../composables/useDataBackup'
 import { getLocalDateKey } from '../utils/time'
@@ -587,6 +588,9 @@ const newBreak = ref({
 
 // ---- 编辑实践状态 ----
 const editingPractice = ref<RestPractice | null>(null)
+
+// Esc 关闭契约：实践编辑浮层（Esc = 放弃未保存改动）
+useEscapeDismiss(() => !!editingPractice.value, () => { editingPractice.value = null })
 
 // ---- 过滤后的休憩方式 ----
 const practices = computed<RestPractice[]>(() => {

@@ -224,7 +224,7 @@
     <Teleport to="body">
       <Transition name="modal">
         <div v-if="configComp" class="cm-modal-overlay" @click.self="configComp = null">
-          <div class="cm-modal-card">
+          <div class="cm-modal-card" role="dialog" aria-modal="true" :aria-label="`配置 · ${configComp.name}`">
             <h3 class="cm-modal-title">配置 · {{ configComp.name }}</h3>
             <div class="cm-modal-config">
               <div class="cm-config-row">
@@ -301,6 +301,7 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue'
 import { useViewEntrance } from '../composables/useViewEntrance'
+import { useEscapeDismiss } from '../composables/useEscapeDismiss'
 import RoomLayout from '../components/RoomLayout.vue'
 import EmptyState from '../components/EmptyState.vue'
 import { useComponentMarket, type ComponentMarketItem } from '../modules/visualization'
@@ -326,6 +327,9 @@ function toggleComponent(id: string) {
 }
 
 const configComp = ref<ComponentMarketItem | null>(null)
+
+// Esc 关闭契约：配置弹窗打开时才响应（Esc = 放弃未保存的快照）
+useEscapeDismiss(() => !!configComp.value, () => { configComp.value = null })
 
 function openConfig(id: string) {
   // 取快照副本编辑，未保存前不污染注册表

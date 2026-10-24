@@ -59,6 +59,17 @@ describe('StandbyScenePanel', () => {
     w.unmount()
   })
 
+  it('Esc 关闭契约：全屏待机场景可被 Esc 退出（与「轻触任意处返回」同义）', async () => {
+    const w = mount(StandbyScenePanel)
+    await w.find('.sbs-preview').trigger('click')
+    expect(w.find('.sbs-overlay').exists()).toBe(true)
+
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
+    await w.vm.$nextTick()
+    expect(w.find('.sbs-overlay').exists()).toBe(false)
+    w.unmount()
+  })
+
   it('静置超时自动浮现', async () => {
     const w = mount(StandbyScenePanel)
     vi.advanceTimersByTime(DEFAULT_STANDBY.idleSeconds * 1000)

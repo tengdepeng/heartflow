@@ -149,7 +149,7 @@
     <Teleport to="body">
       <Transition name="modal">
         <div v-if="showModal" class="tg-modal-overlay" @click.self="showModal = false">
-          <div class="tg-modal-card">
+          <div class="tg-modal-card" role="dialog" aria-modal="true" aria-label="记录蜕变">
             <h3>记录蜕变</h3>
             <p class="modal-hint">记录你在某个方向上的变化，无论大小</p>
 
@@ -215,6 +215,7 @@
 import { ref, reactive, computed, onMounted } from 'vue'
 import { getLocalMonthKey } from '../utils/time'
 import { useViewEntrance } from '../composables/useViewEntrance'
+import { useEscapeDismiss } from '../composables/useEscapeDismiss'
 import RoomLayout from '../components/RoomLayout.vue'
 import EmptyState from '../components/EmptyState.vue'
 import { useTransformGallery } from '../modules/transform'
@@ -389,6 +390,9 @@ function openCreate() {
   form.duration = 0
   showModal.value = true
 }
+
+// Esc 关闭契约：记录蜕变表单（Esc = 放弃未保存草稿）
+useEscapeDismiss(() => showModal.value, () => { showModal.value = false })
 
 function saveRecord() {
   if (!form.description.trim()) return

@@ -30,6 +30,7 @@ async function pingProvider(providerId: string): Promise<boolean> {
   return mod.aiEngine.checkConnection(providerId)
 }
 import type { AIProviderConfig, AIProviderType } from '../../engine/ai/types'
+import { useEscapeDismiss } from '../../composables/useEscapeDismiss'
 
 interface ProviderRow {
   id: string
@@ -163,6 +164,15 @@ function del(row: ProviderRow): void {
   flash('ok', `已删除「${row.id}」`)
 }
 
+/** 关闭新增/编辑表单（取消按钮 / 遮罩 / Esc 共用出口） */
+function closeForm(): void {
+  showForm.value = false
+  editingId.value = null
+}
+
+// Esc 关闭契约：表单浮层打开时才响应
+useEscapeDismiss(() => showForm.value, closeForm)
+
 function activate(row: ProviderRow): void {
   if (switchActiveProvider(row.id)) {
     reload()
@@ -294,11 +304,11 @@ function patchMemory(patch: { maxRounds?: number; enableSummarization?: boolean 
     </div>
 
     <!-- 新增 / 编辑表单 -->
-    <div v-if="showForm" class="ai-modal-mask" @click.self="showForm = false">
-      <div class="ai-modal" role="dialog" aria-modal="true">
+    <div v-if="showForm" class="ai-modal-mask" @click.self="closeForm">
+      <div class="ai-modal" role="dialog" aria-modal="true" :aria-label="editingId ? '编辑提供商' : '新增提供商'">
         <div class="ai-modal-head">
           <span>{{ editingId ? '编辑提供商' : '新增提供商' }}</span>
-          <button class="ai-x" @click="showForm = false">✕</button>
+          <button class="ai-x" @click="closeForm" aria-label="关闭">✕</button>
         </div>
 
         <div class="ai-form">
@@ -367,7 +377,7 @@ function patchMemory(patch: { maxRounds?: number; enableSummarization?: boolean 
         </div>
 
         <div class="ai-modal-foot">
-          <button class="ai-btn ai-btn--ghost" @click="showForm = false">取消</button>
+          <button class="ai-btn ai-btn--ghost" @click="closeForm">取消</button>
           <button class="ai-btn ai-btn--primary" @click="save">保存</button>
         </div>
       </div>

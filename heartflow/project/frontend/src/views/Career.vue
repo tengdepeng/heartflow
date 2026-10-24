@@ -357,10 +357,10 @@
     <!-- ============================================ -->
     <Teleport to="body">
       <div v-if="contactFormVisible" class="career-modal-overlay" @click.self="closeContactForm">
-        <div class="career-modal">
+        <div class="career-modal" role="dialog" aria-modal="true" :aria-label="editingContactId ? '编辑联系人' : '添加联系人'">
           <div class="career-modal-header">
             <h3 class="career-modal-title">{{ editingContactId ? '编辑联系人' : '添加联系人' }}</h3>
-            <button class="career-modal-close" @click="closeContactForm" title="关闭">✕</button>
+            <button class="career-modal-close" @click="closeContactForm" aria-label="关闭">✕</button>
           </div>
           <div class="career-modal-body hf-stagger">
             <div class="form-group">
@@ -433,10 +433,10 @@
     <!-- ============================================ -->
     <Teleport to="body">
       <div v-if="projectFormVisible" class="career-modal-overlay" @click.self="closeProjectForm">
-        <div class="career-modal">
+        <div class="career-modal" role="dialog" aria-modal="true" :aria-label="editingProjectId ? '编辑项目' : '添加项目'">
           <div class="career-modal-header">
             <h3 class="career-modal-title">{{ editingProjectId ? '编辑项目' : '添加项目' }}</h3>
-            <button class="career-modal-close" @click="closeProjectForm" title="关闭">✕</button>
+            <button class="career-modal-close" @click="closeProjectForm" aria-label="关闭">✕</button>
           </div>
           <div class="career-modal-body hf-stagger">
             <div class="form-group">
@@ -484,6 +484,7 @@ import { computed, ref, reactive, watch, onMounted, nextTick } from 'vue'
 import { getRoom } from '../engine/room-graph'
 import { useRoomNavigation } from '../composables/useRoomNavigation'
 import { useViewEntrance } from '../composables/useViewEntrance'
+import { useEscapeDismiss } from '../composables/useEscapeDismiss'
 import { useCareer, type CareerContact as Contact, type CareerProject, type NodeTypeId, type ProjectStatus } from '../modules/career/career'
 import { useCareerMilestones, useSkillMap, MILESTONE_TYPE_META } from '../modules/career/skill-map'
 import RoomLayout from '../components/RoomLayout.vue'
@@ -750,6 +751,10 @@ function closeProjectForm() {
   projectFormVisible.value = false
   editingProjectId.value = null
 }
+
+// Esc 关闭契约：联系人表单 + 项目表单（Esc = 放弃未保存草稿）
+useEscapeDismiss(() => contactFormVisible.value, closeContactForm)
+useEscapeDismiss(() => projectFormVisible.value, closeProjectForm)
 
 function saveProjectForm() {
   const name = projectForm.name.trim()

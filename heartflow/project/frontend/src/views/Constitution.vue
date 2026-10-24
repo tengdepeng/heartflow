@@ -568,7 +568,7 @@
     <!-- 编辑弹窗 -->
     <Teleport to="body">
       <div v-if="showModal" class="modal-overlay" @click.self="closeModal">
-        <div class="modal-panel">
+        <div class="modal-panel" role="dialog" aria-modal="true" :aria-label="isEditing ? '编辑戒律' : '添加戒律'">
           <div class="modal-panel-ornament">
             <span class="orn-line"></span>
             <span class="orn-diamond">✦</span>
@@ -648,7 +648,7 @@
     <!-- 删除确认 -->
     <Teleport to="body">
       <div v-if="showDeleteConfirm" class="modal-overlay" @click.self="showDeleteConfirm = false">
-        <div class="modal-panel modal-confirm">
+        <div class="modal-panel modal-confirm" role="dialog" aria-modal="true" aria-label="确认删除">
           <div class="modal-panel-ornament">
             <span class="orn-line"></span>
             <span class="orn-diamond">⚠</span>
@@ -680,6 +680,7 @@ import type { MutableRule } from '@/types'
 import { useConstitutionEffect, useRuleEffectPreview } from '@/composables/useConstitutionEffect'
 import { ruleHasRuntimeEffect } from '@/engine/constitution-effects'
 import { useViewEntrance } from '../composables/useViewEntrance'
+import { useEscapeDismiss } from '../composables/useEscapeDismiss'
 // R1: 开机自启守护（对标夜间模式 RECEIVE_BOOT_COMPLETED）
 import { useAutostart } from '../composables/useAutostart'
 import ConstitutionStatusPanel from '@/components/ConstitutionStatusPanel.vue'
@@ -916,6 +917,9 @@ function closeModal(): void {
   resetForm()
 }
 
+// Esc 关闭契约：规则编辑浮层（删除确认在其声明后单独接入，避免闭包捕获早于声明）
+useEscapeDismiss(() => showModal.value, closeModal)
+
 function saveRule(): void {
   if (!form.value.title.trim()) return
 
@@ -956,6 +960,9 @@ function saveRule(): void {
 
 const showDeleteConfirm = ref(false)
 const deletingRule = ref<MutableRule | null>(null)
+
+// Esc 关闭契约：删除确认（Esc = 取消删除）
+useEscapeDismiss(() => showDeleteConfirm.value, () => { showDeleteConfirm.value = false })
 
 function confirmDelete(rule: MutableRule): void {
   deletingRule.value = rule

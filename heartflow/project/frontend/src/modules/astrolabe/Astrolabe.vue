@@ -1,7 +1,7 @@
 <template>
   <Teleport to="body">
     <Transition name="astrolabe-fade">
-      <div v-if="astrolabe.visibility.value.visible" :class="['astrolabe-overlay', 'theme-' + astrolabeTheme.scheme]" @click.self="astrolabe.close()">
+      <div v-if="astrolabe.visibility.value.visible" :class="['astrolabe-overlay', 'theme-' + astrolabeTheme.scheme]" role="dialog" aria-modal="true" aria-label="天星盘" @click.self="astrolabe.close()">
         <!-- 星辰背景 -->
         <div class="star-field" aria-hidden="true">
           <div v-for="n in 80" :key="'star-' + n" class="star" :style="astrolabe.starStyle(n)" />
@@ -238,6 +238,7 @@
 import { ref, watch, inject } from 'vue'
 import { useAstrolabe } from './useAstrolabe'
 import { useAstrolabeTheme } from './useAstrolabeTheme'
+import { useEscapeDismiss } from '../../composables/useEscapeDismiss'
 
 defineProps<{
   visible: boolean
@@ -268,6 +269,9 @@ watch(() => astrolabe.visibility.value.visible, (visible) => {
     emit('close')
   }
 })
+
+// Esc 关闭契约：星盘全屏浮层（与遮罩点击同一出口 astrolabe.close()）
+useEscapeDismiss(() => astrolabe.visibility.value.visible, () => astrolabe.close())
 </script>
 
 <style scoped>

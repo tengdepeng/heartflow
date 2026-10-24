@@ -96,7 +96,7 @@
 
     <!-- 启用加密：设口令模态 -->
     <div v-if="setModalOpen" class="modal-mask" @click.self="setModalOpen = false">
-      <div class="modal-card">
+      <div class="modal-card" role="dialog" aria-modal="true" aria-label="启用本地存储加密">
         <h4 class="modal-title">启用本地存储加密</h4>
         <p class="modal-warn">
           ⚠ 口令将用于加密全部本地数据。忘记口令将无法恢复（本机可用设备兜底解锁）。
@@ -115,7 +115,7 @@
 
     <!-- 修改口令模态 -->
     <div v-if="changeModalOpen" class="modal-mask" @click.self="changeModalOpen = false">
-      <div class="modal-card">
+      <div class="modal-card" role="dialog" aria-modal="true" aria-label="修改存储口令">
         <h4 class="modal-title">修改存储口令</h4>
         <input type="password" v-model="changeOld" class="modal-input" placeholder="当前口令" />
         <input type="password" v-model="changeNew" class="modal-input" placeholder="新口令（≥4 位）" />
@@ -130,7 +130,7 @@
 
     <!-- 关闭加密确认 -->
     <div v-if="disableConfirmOpen" class="modal-mask" @click.self="disableConfirmOpen = false">
-      <div class="modal-card">
+      <div class="modal-card" role="dialog" aria-modal="true" aria-label="关闭本地存储加密">
         <h4 class="modal-title">关闭本地存储加密</h4>
         <p class="modal-warn">关闭后整库将以明文 JSON 落盘，任何能访问本机文件者均可读取。确定继续？</p>
         <div class="modal-actions">
@@ -144,6 +144,7 @@
 
 <script setup lang="ts">
 import { computed, ref } from 'vue'
+import { useEscapeDismiss } from '../../composables/useEscapeDismiss'
 import { useViewEntrance } from '../../composables/useViewEntrance'
 import { useDataSecurity } from '../../modules/safety/composables/useDataSecurity'
 import { getSafetyConfig, updateDataSecurity } from '../../modules/safety'
@@ -176,6 +177,11 @@ const changeError = ref('')
 
 // 关闭加密确认
 const disableConfirmOpen = ref(false)
+
+// Esc 关闭契约：三个模态互斥，Esc 一律按「取消」处理（不落任何破坏性操作）
+useEscapeDismiss(() => setModalOpen.value, () => { setModalOpen.value = false })
+useEscapeDismiss(() => changeModalOpen.value, () => { changeModalOpen.value = false })
+useEscapeDismiss(() => disableConfirmOpen.value, () => { disableConfirmOpen.value = false })
 
 function toggleEncryption(e: Event) {
   const checked = (e.target as HTMLInputElement).checked

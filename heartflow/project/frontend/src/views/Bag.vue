@@ -249,12 +249,12 @@
 
     <!-- ===== 物品编辑模态框 ===== -->
     <div v-if="editingCategory" class="bag-modal-overlay" @click.self="closeModal">
-      <div class="bag-modal">
+      <div class="bag-modal" role="dialog" aria-modal="true" aria-label="编辑物品">
         <div class="bag-modal-header">
           <span class="bag-modal-title">
             {{ editingCategory.icon }} {{ editingCategory.name }} — 编辑物品
           </span>
-          <button class="bag-modal-close" @click="closeModal">✕</button>
+          <button class="bag-modal-close" @click="closeModal" aria-label="关闭">✕</button>
         </div>
         <div class="bag-modal-body">
           <div
@@ -305,10 +305,10 @@
 
     <!-- ===== 添加成长轨迹模态框 ===== -->
     <div v-if="showAddEvolution" class="bag-modal-overlay" @click.self="showAddEvolution = false">
-      <div class="bag-modal bag-modal--evo">
+      <div class="bag-modal bag-modal--evo" role="dialog" aria-modal="true" aria-label="添加成长轨迹">
         <div class="bag-modal-header">
           <span class="bag-modal-title">🌱 添加成长轨迹</span>
-          <button class="bag-modal-close" @click="showAddEvolution = false">✕</button>
+          <button class="bag-modal-close" @click="showAddEvolution = false" aria-label="关闭">✕</button>
         </div>
         <div class="bag-modal-body">
           <div class="bag-evo-form">
@@ -348,6 +348,7 @@
 <script setup lang="ts">
 import { useBagStore } from '../modules/bag'
 import { useViewEntrance } from '../composables/useViewEntrance'
+import { useEscapeDismiss } from '../composables/useEscapeDismiss'
 import BagAnalyticsPanel from '../components/BagAnalyticsPanel.vue'
 import BagBridgePanel from '../components/BagBridgePanel.vue'
 import BagOrganizePanel from '../components/bag/BagOrganizePanel.vue'
@@ -394,6 +395,12 @@ const {
   syncLevelClass,
   addEvolution,
 } = store
+
+// Esc 关闭契约：物品编辑浮层 + 成长轨迹浮层（Esc = 放弃未保存改动）
+// ⚠️ 这里必须用 store.xxx 而非解构出来的同名变量：Pinia setup store 经 reactive
+// 代理，解构会**丢掉响应性**（只剩 setup 时刻的快照），读不到后续开合变化。
+useEscapeDismiss(() => !!store.editingCategory, closeModal)
+useEscapeDismiss(() => store.showAddEvolution, () => { store.showAddEvolution = false })
 </script>
 
 <style scoped>

@@ -10,11 +10,15 @@
 // ============================================================
 import { computed } from 'vue'
 import { useLayerSwitch } from '../composables/useLayerSwitch'
+import { useEscapeDismiss } from '../composables/useEscapeDismiss'
 import { useConfigStore } from '../stores/config'
 import type { WorldShellType, SurfaceState } from '../types'
 
 const { isOpen, close } = useLayerSwitch()
 const configStore = useConfigStore()
+
+// Esc 关闭契约：只有打开中才响应，嵌套时仅最上层响应
+useEscapeDismiss(() => isOpen.value, close)
 
 const shells: { value: WorldShellType; label: string }[] = [
   { value: 'solid', label: '纯色' },
@@ -50,7 +54,7 @@ function pickSurface(v: SurfaceState) {
 <template>
   <transition name="sp-fade">
     <div v-if="isOpen" class="sp-backdrop" @click.self="close">
-      <div class="switch-panel" role="dialog" aria-label="三层空间切换面板">
+      <div class="switch-panel" role="dialog" aria-modal="true" aria-label="三层空间切换面板">
         <header class="sp-head">
           <span class="sp-title">空间切换</span>
           <button class="sp-close" type="button" aria-label="关闭" @click="close">✕</button>

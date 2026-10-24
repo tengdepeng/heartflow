@@ -234,7 +234,7 @@
     <Teleport to="body">
       <Transition name="modal">
         <div v-if="deleteTarget" class="confirm-overlay" @click.self="deleteTarget = null">
-          <div class="confirm-card">
+          <div class="confirm-card" role="dialog" aria-modal="true" aria-label="删除确认">
             <p>删除「{{ deleteTarget.title }}」？</p>
             <div class="confirm-actions">
               <button class="st-btn-cancel" @click="deleteTarget = null">取消</button>
@@ -249,8 +249,8 @@
     <Teleport to="body">
       <Transition name="modal">
         <div v-if="recallNote" class="recall-overlay" @click.self="recallNote = null">
-          <div class="recall-card">
-            <button class="recall-close" @click="recallNote = null" title="关闭">×</button>
+          <div class="recall-card" role="dialog" aria-modal="true" aria-label="随机回顾">
+            <button class="recall-close" @click="recallNote = null" aria-label="关闭">×</button>
             <div class="recall-spine" :style="{ '--spine-color': getSpineColor(recallNote.tags) }" />
             <h3 class="recall-title">{{ recallNote.title || '未命名' }}</h3>
             <p class="recall-content" v-if="recallNote.content">{{ recallNote.content }}</p>
@@ -341,6 +341,7 @@ import MaterialPipelinePanel from '../components/MaterialPipelinePanel.vue'
 import FeynmanPanel from '../components/FeynmanPanel.vue'
 import type { Note } from '../types'
 import { useViewEntrance } from '../composables/useViewEntrance'
+import { useEscapeDismiss } from '../composables/useEscapeDismiss'
 import RoomLayout from '../components/RoomLayout.vue'
 import EmptyState from '../components/EmptyState.vue'
 import { useRoomResonance, ROOM_LABELS } from '../modules/room-resonance'
@@ -470,6 +471,9 @@ const recallNote = ref<Note | null>(null)
 function randomRecall() {
   recallNote.value = pickRandom(cloudNotes.value)
 }
+
+// Esc 关闭契约：随机回顾浮层（删除确认更晚渲染 ⇒ 处于栈顶，先关它）
+useEscapeDismiss(() => !!recallNote.value, () => { recallNote.value = null })
 
 // ---- 双向链接（INCR-229 薄委托化）：宿主从 note-links 引擎取数据，面板纯展示） ----
 const { getBacklinks, getOutgoingLinks } = useNoteLinks()
@@ -618,6 +622,9 @@ function handleCreateNoteFromTemplate(payload: { title: string; content: string;
 
 // 删除
 const deleteTarget = ref<Note | null>(null)
+
+// Esc 关闭契约：删除确认（Esc = 取消删除，绝不触发破坏性操作）
+useEscapeDismiss(() => !!deleteTarget.value, () => { deleteTarget.value = null })
 
 function confirmDelete(note: Note) {
   deleteTarget.value = note

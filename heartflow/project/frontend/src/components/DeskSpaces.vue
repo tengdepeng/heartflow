@@ -119,6 +119,7 @@ import {
   refreshShortcutList,
   hasShortcutFor,
 } from '../modules/desktop-shortcut'
+import { useEscapeDismiss } from '../composables/useEscapeDismiss'
 
 const {
   spaces, candidates, itemsOf, createSpace, renameSpace,
@@ -181,6 +182,9 @@ function close() {
   openId.value = null
   full.value = false
 }
+
+// Esc 关闭契约：全屏空间 / 气泡面板均可用 Esc 退出
+useEscapeDismiss(() => !!current.value, close)
 function create() {
   const s = createSpace()
   open(s.id)

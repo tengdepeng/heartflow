@@ -10,6 +10,7 @@ import type { ExternalAppEntry, EntryInput } from './types'
 import { storage } from '../../engine/storage'
 import { isImageIcon } from '../../utils/icon'
 import { useViewEntrance } from '../../composables/useViewEntrance'
+import { useEscapeDismiss } from '../../composables/useEscapeDismiss'
 import LauncherSpace from './LauncherSpace.vue'
 import LauncherSpaceSettings from './LauncherSpaceSettings.vue'
 import IconPicker from '../../components/IconPicker.vue'
@@ -113,6 +114,15 @@ function del(entry: ExternalAppEntry): void {
   removeEntry(entry.id)
   flash('ok', `已移除「${entry.name}」`)
 }
+
+/** 关闭新增/编辑表单（遮罩点击、取消按钮、Esc 共用一个出口） */
+function closeForm(): void {
+  showForm.value = false
+  editingId.value = null
+}
+
+// Esc 关闭契约：表单浮层打开时才响应
+useEscapeDismiss(() => showForm.value, closeForm)
 
 async function launch(entry: ExternalAppEntry): Promise<void> {
   const res = await launchEntry(entry)
@@ -289,11 +299,11 @@ function flash(kind: 'ok' | 'warn' | 'err', text: string): void {
 
     <!-- 添加 / 编辑表单 -->
     <Transition name="ln-fade">
-      <div v-if="showForm" class="ln-mask" @click.self="showForm = false">
-        <div class="ln-modal" role="dialog" aria-modal="true">
+      <div v-if="showForm" class="ln-mask" @click.self="closeForm">
+        <div class="ln-modal" role="dialog" aria-modal="true" :aria-label="editingId ? '编辑应用' : '添加应用'">
           <div class="ln-modal-head">
             <span>{{ editingId ? '编辑应用' : '添加应用' }}</span>
-            <button class="ln-x" @click="showForm = false">✕</button>
+            <button class="ln-x" @click="closeForm" aria-label="关闭">✕</button>
           </div>
           <div class="ln-form">
             <label class="ln-row">

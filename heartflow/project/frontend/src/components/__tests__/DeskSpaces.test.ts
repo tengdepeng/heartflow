@@ -8,6 +8,7 @@
 
 import { describe, expect, it, beforeEach, vi } from 'vitest'
 import { mount } from '@vue/test-utils'
+import { nextTick } from 'vue'
 import { getAllRooms } from '../../engine/room-graph'
 
 const { store, mockGetKV, mockSetKV, push } = vi.hoisted(() => {
@@ -121,5 +122,19 @@ describe('DeskSpaces · 桌面收纳空间', () => {
     await w.find('.ds-btn-danger').trigger('click')
     expect(w.findAll('.ds-folder').length).toBe(0)
     expect(w.find('.ds-panel').exists()).toBe(false)
+  })
+
+  it('Esc 关闭契约：打开的空间面板可被 Esc 收起', async () => {
+    const w = await prepare()
+    expect(w.find('.ds-panel').exists()).toBe(false)
+
+    await w.find('.ds-new').trigger('click')
+    expect(w.find('.ds-panel').exists()).toBe(true)
+
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
+    await nextTick()
+
+    expect(w.find('.ds-panel').exists()).toBe(false)
+    w.unmount()  // 契约层是模块级栈，不卸载会串扰后续用例
   })
 })

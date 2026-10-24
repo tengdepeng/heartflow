@@ -7,6 +7,7 @@ import {
   MIN_IDLE_SECONDS,
   MAX_IDLE_SECONDS,
 } from '../modules/standby-scene'
+import { useEscapeDismiss } from '../composables/useEscapeDismiss'
 
 const { scene, idleSeconds, enabled, setScene, setIdleSeconds, toggleEnabled, reset } =
   useStandbyScene()
@@ -38,6 +39,10 @@ function onActivity() {
   idleTicks.value = 0
   if (overlay.value) overlay.value = false
 }
+
+// Esc 关闭契约：待机场景全屏遮罩（与「轻触任意处返回」同一出口）
+// 本组件挂载早于页面内弹窗 ⇒ 弹窗在栈顶，Esc 不会被待机层抢走
+useEscapeDismiss(() => overlay.value, onActivity)
 
 function preview() {
   idleTicks.value = 0

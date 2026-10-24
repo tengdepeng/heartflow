@@ -235,7 +235,7 @@
       <!-- 清空确认弹窗 -->
       <Transition name="confirm-fade">
         <div v-if="showClearConfirm" class="confirm-overlay" @click.self="showClearConfirm = false">
-          <div class="confirm-dialog">
+          <div class="confirm-dialog" role="dialog" aria-modal="true" aria-label="清空便签确认">
             <p class="confirm-text">确定清空所有便签吗？</p>
             <p class="confirm-hint">此操作不可撤销</p>
             <div class="confirm-actions">
@@ -285,6 +285,7 @@ import { useDesktopSilentOverlay } from '../modules/sanctuary'
 import SanctuaryArchivePanel from '../components/SanctuaryArchivePanel.vue'
 import SanctuaryBridgePanel from '../components/SanctuaryBridgePanel.vue'
 import { useViewEntrance } from '../composables/useViewEntrance'
+import { useEscapeDismiss } from '../composables/useEscapeDismiss'
 import { navigateToRoom } from '../composables/useRoomNavigation'
 
 const { entranceClass } = useViewEntrance()
@@ -516,6 +517,9 @@ function formatDuration(sec: number): string {
 // 便签管理
 // ============================================================
 const showClearConfirm = ref(false)
+
+// Esc 关闭契约：清空便签确认（Esc = 取消，绝不触发清空）
+useEscapeDismiss(() => showClearConfirm.value, () => { showClearConfirm.value = false })
 
 function confirmClearNotes() {
   showClearConfirm.value = true

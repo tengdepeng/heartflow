@@ -2,7 +2,7 @@
   <Teleport to="body">
     <Transition name="modal">
       <div v-if="visible" class="modal-overlay" @click.self="cancel">
-        <div class="editor-card" @keydown.escape="cancel">
+        <div class="editor-card" role="dialog" aria-modal="true" aria-label="笔记编辑">
           <div class="editor-header">
             <input
               ref="titleRef"
@@ -97,10 +97,10 @@
           <!-- 插入双链 · 笔记选择浮层 -->
           <Transition name="modal">
             <div v-if="showLinkPicker" class="link-picker-overlay" @click.self="closeLinkPicker">
-              <div class="link-picker">
+              <div class="link-picker" role="dialog" aria-modal="true" aria-label="插入双链 · 选择目标笔记">
                 <div class="lp-head">
                   <span>插入双链 · 选择目标笔记</span>
-                  <button class="lp-close" @click="closeLinkPicker">✕</button>
+                  <button class="lp-close" @click="closeLinkPicker" aria-label="关闭">✕</button>
                 </div>
                 <input
                   v-model="linkQuery"
@@ -155,6 +155,7 @@ import { SPINE_COLORS } from '../modules/study/types'
 import { renderMarkdown, countWords, countChars } from '../utils/markdown'
 import { useStudy } from '../modules/study'
 import { resolveTargetId, useNoteLinks } from '../modules/study/note-links'
+import { useEscapeDismiss } from '../composables/useEscapeDismiss'
 import BacklinksPanel from './BacklinksPanel.vue'
 
 const props = defineProps<{
@@ -338,6 +339,12 @@ function save() {
 function cancel() {
   emit('close')
 }
+
+// Esc 关闭契约（替换原 editor-card 上的 @keydown.escape）：
+// 原写法只在焦点落在卡片内时生效，且双链浮层打开时一次 Esc 会「连关两层」。
+// 现在：编辑器先入栈，双链浮层后入栈 ⇒ 一次 Esc 只关最上层（浮层优先）。
+useEscapeDismiss(() => props.visible, cancel)
+useEscapeDismiss(() => showLinkPicker.value, closeLinkPicker)
 
 function chipStyle(tag: string) {
   const hash = tag.split('').reduce((acc, c) => acc + c.charCodeAt(0), 0)

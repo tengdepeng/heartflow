@@ -337,6 +337,7 @@
 import { ref, computed, onMounted, watch } from 'vue'
 import { storage, trackStorage } from '../engine/storage'
 import { useViewEntrance } from '../composables/useViewEntrance'
+import { useEscapeDismiss } from '../composables/useEscapeDismiss'
 import RoomLayout from '../components/RoomLayout.vue'
 import EmptyState from '../components/EmptyState.vue'
 import { useReadingInsights, useReadingSpeed, useReading, useReadingHall, flowHighlightToStudy, getBookContent, parseBookFile, useReadingInbox, useReadingExport, EXCERPT_MARK_COLORS, DEFAULT_EXCERPT_MARK, excerptMarkColor, applyExcerptMark, markDistribution, filterExcerptsByMark, buildAnnotationLayer, annotationMarkMap } from '../modules/reading'
@@ -585,6 +586,9 @@ function closeDialog() {
   pendingText.value = ''
   showAskBook.value = false
 }
+
+// Esc 关闭契约：摘录浮层（Esc 与「取消」同义）
+useEscapeDismiss(() => showDialog.value, closeDialog)
 
 function confirmExcerpt() {
   if (!pendingText.value) return

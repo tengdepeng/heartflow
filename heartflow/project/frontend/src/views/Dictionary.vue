@@ -146,7 +146,7 @@
 
     <!-- 编辑模态框 -->
     <div data-enter v-if="showEditor" class="modal-overlay" @click.self="closeEditor">
-      <div class="modal">
+      <div class="modal" role="dialog" aria-modal="true" :aria-label="editingId ? '编辑词条' : '新词条'">
         <h3>{{ editingId ? '编辑词条' : '新词条' }}</h3>
         <input class="modal-input" v-model="editWord" placeholder="词条名称" />
         <textarea class="modal-textarea" v-model="editDef" placeholder="释义…" rows="4"></textarea>
@@ -179,6 +179,7 @@ import { useDictionaryStore, type DictEntry } from '../stores/dictionary'
 import RoomLayout from '../components/RoomLayout.vue'
 import EmptyState from '../components/EmptyState.vue'
 import { useViewEntrance } from '../composables/useViewEntrance'
+import { useEscapeDismiss } from '../composables/useEscapeDismiss'
 import HanziLookupPanel from '../components/HanziLookupPanel.vue'
 import HandwritingPanel from '../components/HandwritingPanel.vue'
 import CustomHanziPanel from '../components/CustomHanziPanel.vue'
@@ -298,6 +299,9 @@ function closeEditor() {
   editTags.value = []
   editTagInput.value = ''
 }
+
+// Esc 关闭契约：词条编辑浮层（Esc 与「取消」同义，不落库）
+useEscapeDismiss(() => showEditor.value, closeEditor)
 
 function onCollectHanzi(entry: HanziEntry) {
   store.addEntry(
