@@ -64,6 +64,147 @@
         <circle cx="176" cy="494" r="4" />
         <circle cx="192" cy="568" r="4" />
       </g>
+
+      <!-- 节气细分母题（第七波 · 24 节气差异化点晴剪影，随精确节气流转；aria-hidden） -->
+      <g v-if="termMotif" class="sm-term-motif">
+        <!-- 立春 · 新柳 -->
+        <template v-if="termMotif === 'willow'">
+          <path d="M110,620 q12,46 -6,96 M142,600 q16,48 4,102 M126,664 q-18,10 -36,2" />
+          <ellipse cx="86" cy="712" rx="7" ry="2.4" transform="rotate(-26 86 712)" />
+          <ellipse cx="150" cy="700" rx="6" ry="2.2" transform="rotate(20 150 700)" />
+        </template>
+        <!-- 雨水 · 润雨初芽 -->
+        <template v-else-if="termMotif === 'spring-rain'">
+          <path d="M104,600 l-14,30 M134,612 l-14,30 M164,600 l-14,30" />
+          <ellipse cx="140" cy="772" rx="9" ry="3.4" transform="rotate(-8 140 772)" />
+        </template>
+        <!-- 惊蛰 · 启蛰虫醒 -->
+        <template v-else-if="termMotif === 'insect'">
+          <path d="M108,724 q22,-12 44,2 M152,724 q-18,14 -38,10" />
+          <circle cx="120" cy="720" r="3" />
+          <circle cx="150" cy="726" r="3" />
+        </template>
+        <!-- 春分 · 玄鸟 -->
+        <template v-else-if="termMotif === 'swallow'">
+          <path d="M138,648 q-30,-18 -54,-2 q26,6 42,20 M182,648 q30,-18 54,-2 q-26,6 -42,20" />
+        </template>
+        <!-- 清明 · 细雨 -->
+        <template v-else-if="termMotif === 'qingming-rain'">
+          <path d="M108,604 l-12,26 M138,614 l-12,26 M168,604 l-12,26" />
+          <path d="M120,660 q14,30 2,64" />
+        </template>
+        <!-- 谷雨 · 牡丹 -->
+        <template v-else-if="termMotif === 'peony'">
+          <circle cx="160" cy="704" r="13" />
+          <ellipse cx="160" cy="704" rx="20" ry="7" />
+          <ellipse cx="160" cy="704" rx="7" ry="20" />
+        </template>
+        <!-- 立夏 · 新荷尖 -->
+        <template v-else-if="termMotif === 'lotus-tip'">
+          <path d="M260,864 q-8,-44 6,-76 q10,32 -6,76" />
+        </template>
+        <!-- 小满 · 麦穗 -->
+        <template v-else-if="termMotif === 'wheat'">
+          <path d="M300,864 l0,-54 M300,816 l-9,-7 M300,828 l9,-7 M300,840 l-9,-7 M300,852 l9,-7" />
+        </template>
+        <!-- 芒种 · 梅子 -->
+        <template v-else-if="termMotif === 'plum'">
+          <circle cx="324" cy="802" r="10" />
+          <path d="M324,792 l0,-12" />
+        </template>
+        <!-- 夏至 · 日永 -->
+        <template v-else-if="termMotif === 'sun'">
+          <circle cx="300" cy="724" r="20" />
+          <path d="M300,690 v-12 M300,758 v12 M268,724 h-12 M332,724 h12" />
+        </template>
+        <!-- 小暑 · 萤 -->
+        <template v-else-if="termMotif === 'cicada'">
+          <circle cx="276" cy="760" r="3" />
+          <circle cx="304" cy="744" r="3" />
+          <circle cx="332" cy="768" r="3" />
+          <path d="M290,800 q14,-14 30,-4" />
+        </template>
+        <!-- 大暑 · 荷盛 -->
+        <template v-else-if="termMotif === 'lotus-full'">
+          <ellipse cx="300" cy="786" rx="42" ry="12" transform="rotate(-10 300 786)" />
+          <path d="M300,774 q-10,-30 0,-54 q10,24 0,54 Z" />
+        </template>
+        <!-- 立秋 · 梧桐 -->
+        <template v-else-if="termMotif === 'paulownia'">
+          <path d="M430,560 q-32,32 -12,84 M430,604 q32,22 62,10" />
+          <ellipse cx="470" cy="620" rx="10" ry="4" transform="rotate(40 470 620)" />
+        </template>
+        <!-- 处暑 · 云敛 -->
+        <template v-else-if="termMotif === 'cloud'">
+          <path d="M384,560 q30,-22 62,0 q22,-16 46,4 q-10,18 -34,14 q-22,16 -44,-2 q-20,12 -38,-4" />
+        </template>
+        <!-- 白露 · 露 -->
+        <template v-else-if="termMotif === 'dew'">
+          <ellipse cx="456" cy="636" rx="9" ry="6" />
+          <ellipse cx="486" cy="660" rx="7" ry="5" />
+          <ellipse cx="430" cy="668" rx="6" ry="4" />
+        </template>
+        <!-- 秋分 · 丹桂 -->
+        <template v-else-if="termMotif === 'osmanthus'">
+          <path d="M438,604 q-14,-30 4,-58" />
+          <circle cx="432" cy="548" r="3" />
+          <circle cx="446" cy="560" r="3" />
+          <circle cx="440" cy="574" r="3" />
+          <circle cx="452" cy="566" r="3" />
+        </template>
+        <!-- 寒露 · 菊 -->
+        <template v-else-if="termMotif === 'chrys'">
+          <circle cx="462" cy="620" r="10" />
+          <ellipse cx="462" cy="620" rx="18" ry="5" />
+          <ellipse cx="462" cy="620" rx="5" ry="18" />
+          <ellipse cx="462" cy="620" rx="15" ry="6" transform="rotate(45 462 620)" />
+          <ellipse cx="462" cy="620" rx="6" ry="15" transform="rotate(45 462 620)" />
+        </template>
+        <!-- 霜降 · 枫 -->
+        <template v-else-if="termMotif === 'maple'">
+          <path d="M500,584 q-16,8 -24,24 M500,584 q16,8 24,24 M500,560 v-18 M500,584 q-2,22 -2,40" />
+          <ellipse cx="500" cy="566" rx="8" ry="5" />
+        </template>
+        <!-- 立冬 · 枯苇 -->
+        <template v-else-if="termMotif === 'reed'">
+          <path d="M440,560 q-12,42 4,94 M470,560 q12,42 -4,94" />
+          <ellipse cx="442" cy="652" rx="7" ry="3" transform="rotate(-20 442 652)" />
+          <ellipse cx="466" cy="652" rx="7" ry="3" transform="rotate(20 466 652)" />
+        </template>
+        <!-- 小雪 · 初雪 -->
+        <template v-else-if="termMotif === 'light-snow'">
+          <circle cx="416" cy="300" r="3" />
+          <circle cx="448" cy="280" r="3" />
+          <circle cx="436" cy="330" r="3" />
+          <circle cx="464" cy="316" r="3" />
+        </template>
+        <!-- 大雪 · 雪枝 -->
+        <template v-else-if="termMotif === 'snow-branch'">
+          <path d="M428,360 q22,-32 52,-22" />
+          <circle cx="430" cy="358" r="3" />
+          <circle cx="452" cy="344" r="3" />
+          <circle cx="476" cy="340" r="3" />
+        </template>
+        <!-- 冬至 · 数九梅 -->
+        <template v-else-if="termMotif === 'plum-bloom'">
+          <circle cx="440" cy="320" r="16" />
+          <circle cx="440" cy="320" r="5" />
+          <circle cx="424" cy="316" r="3" />
+          <circle cx="456" cy="316" r="3" />
+          <circle cx="440" cy="300" r="3" />
+        </template>
+        <!-- 小寒 · 腊梅 -->
+        <template v-else-if="termMotif === 'wintersweet'">
+          <path d="M448,300 q-18,-22 -2,-50" />
+          <circle cx="446" cy="250" r="4" />
+          <circle cx="432" cy="262" r="4" />
+          <circle cx="458" cy="262" r="4" />
+        </template>
+        <!-- 大寒 · 冰棱 -->
+        <template v-else-if="termMotif === 'ice'">
+          <path d="M420,420 l0,42 M440,420 l0,48 M460,420 l0,38 M420,420 q20,8 40,0" />
+        </template>
+      </g>
     </svg>
     <!-- 墨晕意境层：随节气主色缓慢晕染（aria-hidden，不参与文字盒模型） -->
     <div class="sm-ink" aria-hidden="true"></div>
@@ -75,14 +216,21 @@
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import type { TMotif } from '../modules/almanac/seasonal-mood'
+import { type TMotif, TERM_MOTIF, type TTermMotif } from '../modules/almanac/seasonal-mood'
+import { solarTermOf } from '../modules/almanac/solar-term'
 
 const props = defineProps<{
   /** 主色 RGB 通道，如 "110,156,142" */
   accentRgb: string
   /** 季节母题 */
   motif: TMotif
+  /** 可选：显式指定节气名（覆盖组件内部按「今天」推算）；不传则组件按当天精确节气自算 */
+  termName?: string
 }>()
+
+/** 节气细分母题（第七波）：父传优先，否则按今天精确节气推导 */
+const resolvedTermName = computed(() => props.termName ?? solarTermOf(new Date())?.name ?? '')
+const termMotif = computed<TTermMotif | undefined>(() => TERM_MOTIF[resolvedTermName.value])
 
 /** 墨晕定位：随母题落在意境主体附近（春篁左下 / 夏荷中下 / 秋枯右中 / 冬月右上） */
 const INK_POS: Record<TMotif, { x: string; y: string }> = {
@@ -143,6 +291,19 @@ const styleVars = computed(() => {
 .sm-motif ellipse,
 .sm-motif circle {
   fill: rgba(var(--sm-accent-rgb), 0.13);
+  stroke: none;
+}
+
+/* 节气细分母题（第七波 · 点晴剪影，与季节母题同源描边，略重以显点睛） */
+.sm-term-motif {
+  fill: none;
+  stroke: rgba(var(--sm-accent-rgb), 0.2);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.sm-term-motif ellipse,
+.sm-term-motif circle {
+  fill: rgba(var(--sm-accent-rgb), 0.16);
   stroke: none;
 }
 
