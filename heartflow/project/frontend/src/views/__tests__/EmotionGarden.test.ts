@@ -45,7 +45,7 @@ vi.mock('../../engine/storage', () => ({
       },
     }),
     setConfig: vi.fn(),
-    getKV: () => ({}),
+    getKV: (_k: string, fb?: unknown) => fb,
     setKV: vi.fn(),
   },
 }))

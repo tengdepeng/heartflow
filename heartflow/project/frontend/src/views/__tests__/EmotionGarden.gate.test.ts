@@ -25,7 +25,7 @@ vi.mock('../../engine/storage', () => ({
     setAdvisorMessages: vi.fn(),
     getConfig: () => ({ advisor: { affinityIncrements: {}, messageStorageLimit: 100, dingyinThresholds: {}, witnessLogMax: 100, witnessLogDefaultLimit: 10, affinityMax: 100, bubbleDuration: 5000, advisorResetDate: '' } }),
     setConfig: vi.fn(),
-    getKV: () => ({}),
+    getKV: (_k: string, fb?: unknown) => fb,
     setKV: vi.fn(),
   },
 }))

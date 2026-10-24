@@ -86,7 +86,7 @@
       </div>
     </div>
 
-    <RoomHeader
+    <RoomLayout
       class="garden-room-header"
       data-enter
       :ornament="false"
@@ -115,6 +115,29 @@
           <span class="ov-note">{{ item.note }}</span>
         </article>
       </div>
+
+      <!-- 统计概览 -->
+      <section class="stats-section">
+        <div class="stats-grid">
+          <div class="stat-box">
+            <span class="stat-num">{{ todayEmotions.length }}</span>
+            <span class="stat-desc">今日情绪</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num">{{ weekEmotions.length }}</span>
+            <span class="stat-desc">本周情绪</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num">{{ mostFrequentLabel }}</span>
+            <span class="stat-desc">最常情绪</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num">{{ weekAvg }}</span>
+            <span class="stat-desc">本周均值</span>
+          </div>
+        </div>
+      </section>
+      </template>
 
       <!-- 安全岛光路（蓝图心理安全机制：持续低落时温和引向圣所，不弹窗不推送） -->
       <transition name="safety-fade">
@@ -157,28 +180,6 @@
           <p class="tt-note">只是换个角度看，不评对错。</p>
         </div>
       </transition>
-
-      <!-- 统计概览 -->
-      <section class="stats-section">
-        <div class="stats-grid">
-          <div class="stat-box">
-            <span class="stat-num">{{ todayEmotions.length }}</span>
-            <span class="stat-desc">今日情绪</span>
-          </div>
-          <div class="stat-box">
-            <span class="stat-num">{{ weekEmotions.length }}</span>
-            <span class="stat-desc">本周情绪</span>
-          </div>
-          <div class="stat-box">
-            <span class="stat-num">{{ mostFrequentLabel }}</span>
-            <span class="stat-desc">最常情绪</span>
-          </div>
-          <div class="stat-box">
-            <span class="stat-num">{{ weekAvg }}</span>
-            <span class="stat-desc">本周均值</span>
-          </div>
-        </div>
-      </section>
 
       <!-- 花园状态面板（接线 useEmotionBridge · 图鉴/健康度/季节/品种，任务①体验闭环） -->
       <GardenHealthPanel />
@@ -458,8 +459,7 @@
         </div>
         <span class="env-status-text">{{ envScore >= 70 ? '环境适宜，花朵绽放' : envScore >= 30 ? '环境一般，状态正常' : '环境恶劣，花朵枯萎' }}</span>
       </div>
-      </template>
-    </RoomHeader>
+    </RoomLayout>
 
     <!-- 灵犀标记 -->
     <div class="lingxi-mark" v-if="lingxiVisited" title="灵犀来过">
@@ -914,7 +914,7 @@ import GardenSocialPanel from '../components/GardenSocialPanel.vue'
 import { useViewEntrance } from '../composables/useViewEntrance'
 import { useEffect } from '../modules/constitution/use-effect'
 import { useRoomResonance } from '../modules/room-resonance'
-import RoomHeader from '../components/RoomHeader.vue'
+import RoomLayout from '../components/RoomLayout.vue'
 import EmptyState from '../components/EmptyState.vue'
 import { navigateToRoom } from '../composables/useRoomNavigation'
 
@@ -1793,8 +1793,12 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
 
 /* ============================================================
    头部 - 自然花房氛围
+   ------------------------------------------------------------
+   统一壳层接入后类名挂 RoomLayout 根（壳内无默认槽时历史形态），
+   基础规则经 :deep(.room-header) 重定向至壳层头部——
+   壳层根自身有 .room-layout 样式（同特异性平票，直接混写会互相覆盖）
    ============================================================ */
-.garden-room-header {
+.garden-room-header :deep(.room-header) {
   padding: var(--hf-s-3xl) var(--hf-s-3xl) var(--hf-s-xl);
   flex-shrink: 0;
   position: relative;
@@ -1825,6 +1829,26 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   line-height: 1.8;
   color: rgba(var(--text-primary-rgb), 0.45);
   margin-bottom: var(--hf-s-xl);
+}
+
+/* ============================================================
+   统一房间壳层接入（RoomLayout）
+   ------------------------------------------------------------
+   ① 整壳抬升过 .garden-ambient（fixed z-base）：壳内 body 内容默认无
+      z-index，会落到氛围层之下被盖（TimeCorridorView 同款实证）；
+      壳层头部自身带 z=calc(local-8)、floor 带 z=raised，均在壳内保持原序。
+   ② body 居中 + 零 gap：本房间距由各 section margin 驱动（历史模型），
+      对齐 align-items:center 保留 860px 栏与面板内容宽（ghp/gnp/gsp 无
+      显式宽），gap:0 避免与 margin 双重计距；floor 留壳外（根 flex 子项，
+      flex:1 + overflow-y:auto + 全宽模型原样保持）。
+   ============================================================ */
+.emotion-garden :deep(.room-layout) {
+  position: relative;
+  z-index: var(--hf-z-raised);
+}
+.emotion-garden :deep(.room-layout__body) {
+  align-items: center;
+  gap: 0;
 }
 
 /* 装饰横条 - 仿藤蔓枝叶 */
@@ -3180,7 +3204,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
    响应式
    ============================================================ */
 @media (max-width: 860px) {
-  .garden-room-header { padding: var(--hf-s-2xl) var(--hf-s-lg) var(--hf-s-lg); }
+  .garden-room-header :deep(.room-header) { padding: var(--hf-s-2xl) var(--hf-s-lg) var(--hf-s-lg); }
   .garden-overview { grid-template-columns: 1fr; }
   .garden-title { font-size: var(--hf-f-2xl); }
   .selected-preview { align-items: flex-start; }
@@ -3191,7 +3215,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
 }
 
 @media (max-width: 480px) {
-  .garden-room-header { padding: var(--hf-s-5xl) var(--hf-s-md) var(--hf-s-md); }
+  .garden-room-header :deep(.room-header) { padding: var(--hf-s-5xl) var(--hf-s-md) var(--hf-s-md); }
   .garden-title { font-size: var(--hf-f-xl); letter-spacing: 3px; }
   .garden-kicker { font-size: var(--hf-f-micro); letter-spacing: 2px; }
 
