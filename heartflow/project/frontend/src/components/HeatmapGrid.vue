@@ -135,7 +135,7 @@ function getHeatColor(intensity: number, hasData: boolean): string {
 
 .hour-label {
   font-size: var(--hf-f-micro);
-  color: var(--hf-overlay-white-10);
+  color: var(--hf-ink-strong-1);
   line-height: 1;
 }
 
@@ -170,7 +170,7 @@ function getHeatColor(intensity: number, hasData: boolean): string {
 
 .legend-label {
   font-size: var(--hf-f-micro);
-  color: rgba(var(--hf-white-rgb), 0.45);
+  color: rgba(var(--hf-ink-white-rgb), 0.45);
 }
 
 .legend-swatch {

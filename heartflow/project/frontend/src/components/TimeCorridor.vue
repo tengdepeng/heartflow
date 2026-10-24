@@ -295,7 +295,7 @@ onMounted(() => {
   left: 50%;
   transform: translateX(-50%);
   font-size: var(--hf-f-xs);
-  color: rgba(var(--hf-white-rgb), 0.15);
+  color: rgba(var(--hf-ink-white-rgb), 0.15);
   pointer-events: none;
   white-space: nowrap;
 }

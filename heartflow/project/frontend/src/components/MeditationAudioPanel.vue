@@ -421,7 +421,7 @@ watch(recommendedId, (id) => {
 .custom-upload-meta {
   display: block;
   font-size: 0.68rem;
-  color: var(--text-muted, var(--hf-overlay-white-10));
+  color: var(--text-muted, var(--hf-ink-strong-1));
   margin-top: var(--hf-s-xs);
 }
 .custom-error {
@@ -474,7 +474,7 @@ watch(recommendedId, (id) => {
 .custom-item-meta {
   display: block;
   font-size: 0.66rem;
-  color: var(--text-muted, rgba(var(--hf-white-rgb), 0.38));
+  color: var(--text-muted, rgba(var(--hf-ink-white-rgb), 0.38));
 }
 .custom-del-btn {
   width: 24px;
@@ -482,7 +482,7 @@ watch(recommendedId, (id) => {
   border-radius: 50%;
   border: none;
   background: transparent;
-  color: var(--text-muted, var(--hf-overlay-white-10));
+  color: var(--text-muted, var(--hf-ink-strong-1));
   font-size: 1rem;
   cursor: pointer;
   flex-shrink: 0;
@@ -494,7 +494,7 @@ watch(recommendedId, (id) => {
   padding: var(--hf-s-lg);
   text-align: center;
   font-size: 0.78rem;
-  color: var(--text-muted, var(--hf-overlay-white-10));
+  color: var(--text-muted, var(--hf-ink-strong-1));
 }
 
 .volume-row {

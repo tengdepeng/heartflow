@@ -98,7 +98,7 @@ function open(id: string) {
   margin: 0;
   font-size: var(--hf-f-xs);
   letter-spacing: 1px;
-  color: rgba(var(--hf-white-rgb), 0.35);
+  color: rgba(var(--hf-ink-white-rgb), 0.35);
   font-weight: var(--hf-fw-medium);
 }
 
@@ -116,7 +116,7 @@ function open(id: string) {
   align-items: center;
   gap: var(--hf-s-xs);
   font-size: var(--hf-f-sm);
-  color: var(--hf-overlay-white-12);
+  color: var(--hf-ink-strong-3);
   padding: var(--hf-s-xs) var(--hf-s-sm);
   border-radius: var(--hf-r-xs);
   cursor: pointer;
@@ -136,7 +136,7 @@ function open(id: string) {
 .bl-block {
   margin-left: var(--hf-s-xs);
   font-size: var(--hf-f-xs);
-  color: var(--hf-overlay-white-10);
+  color: var(--hf-ink-strong-1);
   font-style: italic;
 }
 </style>

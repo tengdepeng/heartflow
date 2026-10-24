@@ -131,7 +131,7 @@ function rate(id: string, n: number) {
   border: none;
   padding: 0;
   font-size: var(--hf-f-sm);
-  color: rgba(var(--hf-white-rgb), 0.15);
+  color: rgba(var(--hf-ink-white-rgb), 0.15);
   cursor: pointer;
   transition: color var(--hf-motion-sm);
 }

@@ -138,7 +138,7 @@ function addStop() {
   bottom: 6px;
   font-size: var(--hf-f-xs);
   letter-spacing: 0.08em;
-  color: var(--hf-overlay-white-12);
+  color: var(--hf-ink-strong-3);
   text-shadow: 0 1px 3px var(--hf-overlay-black-13);
 }
 

@@ -161,7 +161,7 @@ function handleDispatch(taskType: string) {
 .as-title {
   font-size: var(--hf-f-sm);
   font-weight: var(--hf-fw-semibold);
-  color: rgba(var(--hf-white-rgb), 0.75);
+  color: rgba(var(--hf-ink-white-rgb), 0.75);
   margin: 0 0 var(--hf-s-md);
   letter-spacing: 0.5px;
 }
@@ -193,13 +193,13 @@ function handleDispatch(taskType: string) {
 .as-card-value {
   font-size: var(--hf-f-lg);
   font-weight: var(--hf-fw-bold);
-  color: rgba(var(--hf-white-rgb), 0.85);
+  color: rgba(var(--hf-ink-white-rgb), 0.85);
   line-height: 1.2;
 }
 
 .as-card-label {
   font-size: var(--hf-f-micro);
-  color: rgba(var(--hf-white-rgb), 0.35);
+  color: rgba(var(--hf-ink-white-rgb), 0.35);
   letter-spacing: 0.3px;
 }
 
@@ -207,7 +207,7 @@ function handleDispatch(taskType: string) {
 .as-section-title {
   font-size: var(--hf-f-xs);
   font-weight: var(--hf-fw-medium);
-  color: rgba(var(--hf-white-rgb), 0.45);
+  color: rgba(var(--hf-ink-white-rgb), 0.45);
   margin: 0 0 var(--hf-s-sm);
   letter-spacing: 0.5px;
 }
@@ -252,7 +252,7 @@ function handleDispatch(taskType: string) {
 .as-dispatch-label {
   font-size: var(--hf-f-xs);
   font-weight: var(--hf-fw-medium);
-  color: rgba(var(--hf-white-rgb), 0.6);
+  color: rgba(var(--hf-ink-white-rgb), 0.6);
 }
 
 .as-dispatch-result {
@@ -276,7 +276,7 @@ function handleDispatch(taskType: string) {
 
 .as-dispatch-hint {
   font-size: var(--hf-f-micro);
-  color: var(--hf-overlay-white-10);
+  color: var(--hf-ink-strong-1);
   margin-top: var(--hf-s-xxs);
 }
 
@@ -301,12 +301,12 @@ function handleDispatch(taskType: string) {
 
 .as-progress-label {
   font-size: var(--hf-f-micro);
-  color: rgba(var(--hf-white-rgb), 0.5);
+  color: rgba(var(--hf-ink-white-rgb), 0.5);
 }
 
 .as-progress-count {
   font-size: var(--hf-f-micro);
-  color: rgba(var(--hf-white-rgb), 0.5);
+  color: rgba(var(--hf-ink-white-rgb), 0.5);
   font-weight: var(--hf-fw-medium);
 }
 

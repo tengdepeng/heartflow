@@ -147,12 +147,12 @@ const heatmapMonthLabel = computed(() => {
 }
 .section-label {
   font-size: var(--hf-f-sm);
-  color: var(--text-secondary, var(--hf-overlay-white-11));
+  color: var(--text-secondary, var(--hf-ink-strong-2));
   font-weight: var(--hf-fw-regular);
 }
 .section-note {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--hf-white-rgb), 0.35);
+  color: rgba(var(--hf-ink-white-rgb), 0.35);
 }
 
 /* ---- 统计卡 ---- */
@@ -179,7 +179,7 @@ const heatmapMonthLabel = computed(() => {
 }
 .ls-stat-label {
   font-size: var(--hf-f-micro);
-  color: var(--hf-overlay-white-10);
+  color: var(--hf-ink-strong-1);
   margin-top: var(--hf-s-xxs);
 }
 
@@ -192,7 +192,7 @@ const heatmapMonthLabel = computed(() => {
 }
 .ls-heatmap-title {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--hf-white-rgb), 0.45);
+  color: rgba(var(--hf-ink-white-rgb), 0.45);
   letter-spacing: 0.05em;
 }
 .ls-heatmap {
@@ -208,7 +208,7 @@ const heatmapMonthLabel = computed(() => {
 }
 .ls-weekday {
   font-size: var(--hf-f-micro);
-  color: rgba(var(--hf-white-rgb), 0.25);
+  color: rgba(var(--hf-ink-white-rgb), 0.25);
   text-align: center;
 }
 .ls-heatmap-row {
@@ -237,7 +237,7 @@ const heatmapMonthLabel = computed(() => {
   gap: var(--hf-s-xs);
   margin-top: var(--hf-s-xs);
   font-size: var(--hf-f-micro);
-  color: rgba(var(--hf-white-rgb), 0.3);
+  color: rgba(var(--hf-ink-white-rgb), 0.3);
 }
 .ls-legend-dots {
   display: flex;
@@ -255,7 +255,7 @@ const heatmapMonthLabel = computed(() => {
 }
 .ls-milestones-title {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--hf-white-rgb), 0.45);
+  color: rgba(var(--hf-ink-white-rgb), 0.45);
   margin-bottom: var(--hf-s-sm);
 }
 .ls-milestone-row {
@@ -289,11 +289,11 @@ const heatmapMonthLabel = computed(() => {
 .ls-milestone-days {
   font-size: var(--hf-f-xs);
   font-weight: var(--hf-fw-medium);
-  color: var(--hf-overlay-white-12);
+  color: var(--hf-ink-strong-3);
 }
 .ls-milestone-name {
   font-size: var(--hf-f-micro);
-  color: rgba(var(--hf-white-rgb), 0.35);
+  color: rgba(var(--hf-ink-white-rgb), 0.35);
   margin-top: var(--hf-s-xxs);
 }
 .ls-milestone.achieved .ls-milestone-name {
@@ -312,6 +312,6 @@ const heatmapMonthLabel = computed(() => {
   text-align: center;
   padding: var(--hf-s-lg);
   font-size: var(--hf-f-xs);
-  color: rgba(var(--hf-white-rgb), 0.35);
+  color: rgba(var(--hf-ink-white-rgb), 0.35);
 }
 </style>

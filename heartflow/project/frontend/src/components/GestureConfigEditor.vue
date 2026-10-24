@@ -149,7 +149,7 @@ function onChange(gesture: GestureType, action: GestureAction) {
 
 .gesture-name {
   font-size: var(--hf-f-sm);
-  color: rgba(var(--hf-white-rgb), 0.76);
+  color: rgba(var(--hf-ink-white-rgb), 0.76);
 }
 
 .gesture-select {

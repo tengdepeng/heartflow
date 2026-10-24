@@ -2428,4 +2428,21 @@ const skillSummary = computed(() => {
     padding: var(--hf-s-xs) var(--hf-s-sm);
   }
 }
+
+/* ---- 浅底适配（W1 第四批）----
+   组件私有色板不随全局令牌翻转 ⇒ 浅底上仍是深底/浅字。
+   本块按语义给出浅底档：深底面板底→浅色面板底、浅色文字→深墨、
+   强调色→保色相深色、装饰辉光→减弱、边框→深墨弱边框。
+   ⚠️ 必须用**后代选择器**（[data-bg="light"] .root）：
+      scoped 会给选择器末尾加 [data-v-xxx]，写成裸 [data-bg="light"] {…}
+      会编译成 [data-bg="light"][data-v-xxx] ⇒ 永不匹配（<html> 无 data-v）。
+   值守恒：仅新增浅底覆写块，深底态取值完全不变。 */
+[data-bg="light"] .career {
+  --career-bg: rgba(255, 255, 255, 0.55);
+  --career-surface: rgba(255, 255, 255, 0.72);
+  --career-surface-hover: rgba(255, 255, 255, 0.88);
+  --career-accent: #4c5742;
+  --career-border: rgba(31, 27, 22, 0.10);
+  --career-border-hover: rgba(31, 27, 22, 0.22);
+}
 </style>

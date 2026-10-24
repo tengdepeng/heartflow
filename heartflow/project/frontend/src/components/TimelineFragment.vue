@@ -345,7 +345,7 @@ function formatTimeShort(iso?: string | null): string {
 .frag-title {
   font-size: var(--hf-f-sm);
   font-weight: var(--hf-fw-medium);
-  color: rgba(var(--hf-white-rgb), 0.8);
+  color: rgba(var(--hf-ink-white-rgb), 0.8);
 }
 
 .text-done {
@@ -384,7 +384,7 @@ function formatTimeShort(iso?: string | null): string {
 
 .frag-excerpt {
   font-size: var(--hf-f-xs);
-  color: var(--hf-overlay-white-10);
+  color: var(--hf-ink-strong-1);
   line-height: 1.4;
   margin-top: var(--hf-s-xxs);
 }
@@ -394,7 +394,7 @@ function formatTimeShort(iso?: string | null): string {
 
 .habit-icon { color: #f59e0b; }
 .frag-difficulty { font-size: var(--hf-f-micro); padding: var(--hf-s-xxs) var(--hf-s-xs); border-radius: var(--hf-r-hair); background: var(--hf-overlay-white-4); }
-.frag-streak { color: rgba(var(--hf-white-rgb), 0.3); }
+.frag-streak { color: rgba(var(--hf-ink-white-rgb), 0.3); }
 
 .movement-icon { color: var(--accent-cyan); }
 .frag-intensity { font-size: var(--hf-f-micro); padding: var(--hf-s-xxs) var(--hf-s-xs); border-radius: var(--hf-r-hair); background: var(--hf-overlay-white-4); }
@@ -418,7 +418,7 @@ function formatTimeShort(iso?: string | null): string {
 }
 
 .done-mark { color: var(--success); }
-.pending-mark { color: rgba(var(--hf-white-rgb), 0.3); }
+.pending-mark { color: rgba(var(--hf-ink-white-rgb), 0.3); }
 .session-icon.completed { color: var(--success); }
 .session-icon.interrupted { color: #f59e0b; }
 </style>

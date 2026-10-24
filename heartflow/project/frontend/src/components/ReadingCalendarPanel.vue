@@ -204,7 +204,7 @@ function cellTitle(cell: MonthCell): string {
 }
 
 :global(.theme-light) .rcp-cell-num {
-  color: rgba(var(--hf-white-rgb), 0.85);
+  color: rgba(var(--hf-ink-white-rgb), 0.85);
 }
 
 .rcp-cell--empty .rcp-cell-num {

@@ -414,7 +414,7 @@ onUnmounted(() => {
   justify-content: center;
   gap: var(--hf-s-sm);
   pointer-events: none;
-  color: rgba(var(--hf-white-rgb), 0.5);
+  color: rgba(var(--hf-ink-white-rgb), 0.5);
 }
 
 .cn-empty p {

@@ -323,7 +323,7 @@ function goBack() {
   font-size: var(--hf-f-xs);
   font-weight: var(--hf-fw-medium);
   background: rgba(160,160,160,0.2);
-  color: rgba(var(--hf-white-rgb), 0.45);
+  color: rgba(var(--hf-ink-white-rgb), 0.45);
   white-space: nowrap;
 }
 

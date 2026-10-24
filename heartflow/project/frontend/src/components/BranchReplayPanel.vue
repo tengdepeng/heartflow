@@ -534,7 +534,7 @@ function fmtTime(iso: string) {
 
 .brp-state--idle {
   background: var(--hf-overlay-white-6);
-  color: var(--hf-overlay-white-12);
+  color: var(--hf-ink-strong-3);
 }
 
 .brp-state--playing {

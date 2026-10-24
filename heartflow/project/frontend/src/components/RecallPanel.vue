@@ -365,7 +365,7 @@ onMounted(() => {
   margin: 0;
   max-width: 80vw;
   font-size: var(--hf-f-sm);
-  color: rgba(var(--hf-white-rgb), 0.8);
+  color: rgba(var(--hf-ink-white-rgb), 0.8);
   text-align: center;
 }
 </style>

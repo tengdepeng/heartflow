@@ -405,4 +405,16 @@ function pathTargetLabel(t: string): string {
   font-size: var(--hf-f-xs);
   color: var(--bbp-mut);
 }
+
+/* ---- 浅底适配（W1 第四批）----
+   组件私有色板不随全局令牌翻转 ⇒ 浅底上仍是深底/浅字。
+   本块按语义给出浅底档：深底面板底→浅色面板底、浅色文字→深墨、
+   强调色→保色相深色、装饰辉光→减弱、边框→深墨弱边框。
+   ⚠️ 必须用**后代选择器**（[data-bg="light"] .root）：
+      scoped 会给选择器末尾加 [data-v-xxx]，写成裸 [data-bg="light"] {…}
+      会编译成 [data-bg="light"][data-v-xxx] ⇒ 永不匹配（<html> 无 data-v）。
+   值守恒：仅新增浅底覆写块，深底态取值完全不变。 */
+[data-bg="light"] .bbp {
+  --bbp-acc: #6b4a58;
+}
 </style>

@@ -138,12 +138,12 @@ onMounted(() => {
 }
 .section-label {
   font-size: var(--hf-f-sm);
-  color: var(--text-secondary, var(--hf-overlay-white-11));
+  color: var(--text-secondary, var(--hf-ink-strong-2));
   font-weight: var(--hf-fw-regular);
 }
 .section-note {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--hf-white-rgb), 0.35);
+  color: rgba(var(--hf-ink-white-rgb), 0.35);
 }
 
 /* ============================================================
@@ -223,7 +223,7 @@ onMounted(() => {
 .lp-featured-prompt {
   font-size: var(--hf-f-base);
   line-height: 1.7;
-  color: var(--text-primary, rgba(var(--hf-white-rgb), 0.85));
+  color: var(--text-primary, rgba(var(--hf-ink-white-rgb), 0.85));
   margin: 0 0 var(--hf-s-md) 0;
 }
 .lp-featured-meta {
@@ -236,7 +236,7 @@ onMounted(() => {
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-md);
   background: var(--hf-overlay-white-3);
-  color: var(--hf-overlay-white-11);
+  color: var(--hf-ink-strong-2);
 }
 
 /* ============================================================
@@ -280,7 +280,7 @@ onMounted(() => {
 .lp-card-label {
   font-size: var(--hf-f-xs);
   font-weight: var(--hf-fw-medium);
-  color: var(--text-primary, rgba(var(--hf-white-rgb), 0.85));
+  color: var(--text-primary, rgba(var(--hf-ink-white-rgb), 0.85));
 }
 .lp-card-check {
   font-size: var(--hf-f-xs);
@@ -296,12 +296,12 @@ onMounted(() => {
 
 .lp-card-period {
   font-size: var(--hf-f-micro);
-  color: rgba(var(--hf-white-rgb), 0.3);
+  color: rgba(var(--hf-ink-white-rgb), 0.3);
   margin-bottom: var(--hf-s-xs);
 }
 .lp-card-desc {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--hf-white-rgb), 0.45);
+  color: rgba(var(--hf-ink-white-rgb), 0.45);
   line-height: 1.5;
   margin-bottom: var(--hf-s-sm);
   min-height: 32px;
@@ -314,7 +314,7 @@ onMounted(() => {
 .lp-type-mini,
 .lp-dur-mini {
   font-size: var(--hf-f-micro);
-  color: var(--hf-overlay-white-10);
+  color: var(--hf-ink-strong-1);
 }
 
 /* ============================================================
@@ -322,7 +322,7 @@ onMounted(() => {
    ============================================================ */
 .lp-quiet-note {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--hf-white-rgb), 0.35);
+  color: rgba(var(--hf-ink-white-rgb), 0.35);
   text-align: center;
   padding: var(--hf-s-md);
   border-radius: var(--hf-r-sm);

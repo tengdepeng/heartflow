@@ -330,14 +330,14 @@ section h3 { font-size: var(--hf-f-base); opacity: 0.7; margin-bottom: var(--hf-
 .action-chip:hover { background: rgba(var(--accent-rgb), 0.12); }
 
 .canvas-stage { min-height: 80px; padding: var(--hf-s-md); display: flex; align-items: center; gap: var(--hf-s-sm); flex-wrap: wrap; }
-.stage-hint { font-size: var(--hf-f-xs); color: rgba(var(--hf-white-rgb), 0.35); font-style: italic; width: 100%; text-align: center; }
+.stage-hint { font-size: var(--hf-f-xs); color: rgba(var(--hf-ink-white-rgb), 0.35); font-style: italic; width: 100%; text-align: center; }
 .flow-step { display: flex; align-items: center; gap: var(--hf-s-xs); padding: var(--hf-s-xs) var(--hf-s-md); border-radius: var(--hf-r-md); border: 1px solid; font-size: var(--hf-f-xs); animation: pulseIn var(--hf-motion-xl) var(--hf-ease-out); }
 @keyframes pulseIn { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 .step-trigger { border-color: rgba(240,192,64,0.3); background: rgba(240,192,64,0.08); color: var(--warning); }
 .step-action { border-color: rgba(var(--accent-rgb), 0.3); background: rgba(var(--accent-rgb), 0.08); color: var(--accent); }
 .step-condition { border-color: rgba(129,199,132,0.3); background: rgba(129,199,132,0.08); color: #81c784; }
 .step-connector { opacity: 0.3; font-size: var(--hf-f-base); }
-.step-del { width: 16px; height: 16px; border-radius: 50%; border: none; background: var(--hf-overlay-white-4); color: rgba(var(--hf-white-rgb), 0.3); cursor: pointer; font-size: var(--hf-f-micro); display: flex; align-items: center; justify-content: center; 
+.step-del { width: 16px; height: 16px; border-radius: 50%; border: none; background: var(--hf-overlay-white-4); color: rgba(var(--hf-ink-white-rgb), 0.3); cursor: pointer; font-size: var(--hf-f-micro); display: flex; align-items: center; justify-content: center; 
   min-height: var(--hf-ctrl-mini);
   min-width: 24px;
 }
@@ -383,7 +383,7 @@ section h3 { font-size: var(--hf-f-base); opacity: 0.7; margin-bottom: var(--hf-
 .rf-name { flex: 1; }
 .rf-status { color: var(--success); animation: pulse 1s infinite; }
 @keyframes pulse { 50% { opacity: 0.5; } }
-.aw-del { width: 18px; height: 18px; border-radius: 50%; border: none; background: var(--hf-overlay-white-4); color: rgba(var(--hf-white-rgb), 0.3); cursor: pointer; font-size: var(--hf-f-micro); display: flex; align-items: center; justify-content: center; 
+.aw-del { width: 18px; height: 18px; border-radius: 50%; border: none; background: var(--hf-overlay-white-4); color: rgba(var(--hf-ink-white-rgb), 0.3); cursor: pointer; font-size: var(--hf-f-micro); display: flex; align-items: center; justify-content: center; 
   min-height: var(--hf-ctrl-mini);
   min-width: 24px;
 }

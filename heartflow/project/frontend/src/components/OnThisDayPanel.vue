@@ -255,7 +255,7 @@ function rollRandom(): void {
   font-variant-numeric: tabular-nums;
   font-size: var(--hf-f-xs);
 }
-.otd-text { flex: 1; color: rgba(var(--hf-white-rgb), 0.72); line-height: 1.5; }
+.otd-text { flex: 1; color: rgba(var(--hf-ink-white-rgb), 0.72); line-height: 1.5; }
 .otd-cat {
   flex-shrink: 0;
   font-size: var(--hf-f-micro);
@@ -268,7 +268,7 @@ function rollRandom(): void {
   flex-shrink: 0;
   border: none;
   background: transparent;
-  color: rgba(var(--hf-white-rgb), 0.18);
+  color: rgba(var(--hf-ink-white-rgb), 0.18);
   font-size: var(--hf-f-base);
   cursor: pointer;
   line-height: 1;

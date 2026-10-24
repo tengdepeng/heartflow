@@ -413,7 +413,7 @@ onUnmounted(() => document.removeEventListener('click', onDocClick, true))
   justify-content: center;
   width: 16px;
   margin: 0 var(--hf-s-xxs);
-  color: rgba(var(--hf-white-rgb), 0.45);
+  color: rgba(var(--hf-ink-white-rgb), 0.45);
   cursor: grab;
   font-size: var(--hf-f-sm);
   letter-spacing: -2px;
@@ -427,7 +427,7 @@ onUnmounted(() => document.removeEventListener('click', onDocClick, true))
 }
 .bar-grip:active { cursor: grabbing; color: #f0d6b8; transform: scale(0.93); }
 .bar-grip:hover { color: #f0d6b8; border-color: rgba(var(--accent-rgb), 0.42); background: rgba(255, 255, 255, calc(0.12 * var(--bar-a, 1))); }
-.floating-nav__drag.is-floating .bar-grip { color: var(--hf-overlay-white-12); }
+.floating-nav__drag.is-floating .bar-grip { color: var(--hf-ink-strong-3); }
 
 /* 自动收缩：空闲收成半透明小条（仅降 opacity，不做 transform: scale，
    否则会把 44px 命中区连同视觉一起缩到 ~34px，违背移动端点击顺畅诉求） */
@@ -558,7 +558,7 @@ onUnmounted(() => document.removeEventListener('click', onDocClick, true))
   border: 1px solid rgba(255, 255, 255, calc(0.14 * var(--bar-a, 1) + 0.04));
   border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, calc(0.06 * var(--bar-a, 1)));
-  color: var(--hf-overlay-white-12);
+  color: var(--hf-ink-strong-3);
   font-size: var(--hf-f-md);
   line-height: 1;
   cursor: pointer;
@@ -600,7 +600,7 @@ onUnmounted(() => document.removeEventListener('click', onDocClick, true))
   border: none;
   border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, calc(0.04 * var(--bar-a, 1)));
-  color: rgba(var(--hf-white-rgb), 0.84);
+  color: rgba(var(--hf-ink-white-rgb), 0.84);
   cursor: pointer;
   font-family: inherit;
   transition: background calc(var(--hf-motion-md) - 20ms) var(--hf-ease-base), transform calc(var(--hf-motion-md) - 20ms) var(--hf-ease-smooth);
@@ -682,7 +682,7 @@ onUnmounted(() => document.removeEventListener('click', onDocClick, true))
   border: 1px solid rgba(255, 255, 255, calc(0.08 * var(--bar-a, 1) + 0.03));
   border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, calc(0.05 * var(--bar-a, 1)));
-  color: var(--hf-overlay-white-12);
+  color: var(--hf-ink-strong-3);
   cursor: pointer;
   font-family: inherit;
   transition: transform calc(var(--hf-motion-md) - 20ms) var(--hf-ease-smooth),
