@@ -1,28 +1,31 @@
 <template>
   <div class="timeline-view view-entrance" :class="entranceClass">
-    <!-- 装饰性头部：时间长廊 -->
-    <div class="timeline-header" data-enter>
-      <div class="header-ornament">
-        <span class="ornament-line"></span>
-        <span class="ornament-diamond">✦</span>
-        <span class="ornament-line"></span>
-      </div>
-      <h1 class="header-title">时间长廊</h1>
-      <p class="header-subtitle">把专注、锚点、情绪和笔记放回同一条时间流里逐日回看</p>
-      <div class="header-stats">
-        <div class="stat-card">
-          <span class="stat-value">{{ riverItems.length }}</span>
-          <span class="stat-label">总记录数</span>
+    <!-- 统一房间壳层：RoomLayout 提供标准化头部（装饰菱形 / 标题 / 副标题 / 眉标），
+         取代原 bespoke .timeline-header（视觉与全局房间一致，仍可被外观编辑器统一调） -->
+    <RoomLayout
+      title="时间长廊"
+      kicker="时间 · 记忆"
+      subtitle="把专注、锚点、情绪和笔记放回同一条时间流里逐日回看"
+      :ornament="true"
+      data-enter
+    >
+      <!-- 概览统计（原 header-stats 上提 RoomHeader #meta 子头位） -->
+      <template #meta>
+        <div class="header-stats">
+          <div class="stat-card">
+            <span class="stat-value">{{ riverItems.length }}</span>
+            <span class="stat-label">总记录数</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value">{{ todayCount }}</span>
+            <span class="stat-label">今日记录</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value">{{ riverFragments.length }}</span>
+            <span class="stat-label">累计天数</span>
+          </div>
         </div>
-        <div class="stat-card">
-          <span class="stat-value">{{ todayCount }}</span>
-          <span class="stat-label">今日记录</span>
-        </div>
-        <div class="stat-card">
-          <span class="stat-value">{{ riverFragments.length }}</span>
-          <span class="stat-label">累计天数</span>
-        </div>
-      </div>
+      </template>
 
       <!-- 时间线枢纽导航 -->
       <div class="hub-nav" data-enter>
@@ -35,87 +38,88 @@
           <span>时间长廊</span>
         </button>
       </div>
-    </div>
 
-    <div class="tab-bar" data-enter>
-      <button v-for="t in subTabs" :key="t.id" :class="['sub-tab',{active:activeSubTab===t.id}]" @click="activeSubTab=t.id">
-        <span class="sub-tab-icon">{{t.icon}}</span><span>{{t.label}}</span>
-      </button>
-    </div>
+      <div class="tab-bar" data-enter>
+        <button v-for="t in subTabs" :key="t.id" :class="['sub-tab',{active:activeSubTab===t.id}]" @click="activeSubTab=t.id">
+          <span class="sub-tab-icon">{{t.icon}}</span><span>{{t.label}}</span>
+        </button>
+      </div>
 
-    <div class="sub-view-container">
-      <Transition name="slide-up" mode="out-in">
-        <!-- 统一时间线 -->
-        <div v-if="activeSubTab==='river'" key="river" class="river-view">
-          <!-- 模式切换 -->
-          <div class="river-filter">
-            <button v-for="f in typeFilters" :key="f.key" :class="['river-filter-btn',{active:activeFilters.includes(f.key)}]" @click="toggleFilter(f.key)">{{f.icon}} {{f.label}}</button>
-            <span style="flex:1"/>
-              <button class="river-filter-btn replay-btn" :class="{active:replayMode}" @click="toggleReplay">{{replayMode?'退出回看':'▶ 逐日回看'}}</button>
-             <button class="river-filter-btn export-btn" @click="dataPort.downloadMarkdown(30)">↓ MD</button>
-             <button class="river-filter-btn export-btn" @click="dataPort.downloadJSON()">↓ JSON</button>
-             <button class="river-filter-btn export-btn" @click="openImportFilePicker">↑ 导入 JSON</button>
-             <input ref="importFileInput" class="import-file-input" type="file" accept="application/json,.json" @change="handleImportFileChange">
-           </div>
-           <div v-if="importFeedback" class="import-feedback" :class="`is-${importFeedback.kind}`" :role="importFeedback.kind==='error'?'alert':'status'">
-             <template v-if="importFeedback.kind==='success'">
-               <span>已从本地文件导入新增数据：</span>
-               <span v-for="entry in importEntries" :key="entry.key" class="import-count-item">{{entry.label}} +{{entry.count}}</span>
-             </template>
-             <span v-else>{{importFeedback.message}}</span>
-           </div>
+      <div class="sub-view-container">
+        <Transition name="slide-up" mode="out-in">
+          <!-- 统一时间线 -->
+          <div v-if="activeSubTab==='river'" key="river" class="river-view">
+            <!-- 模式切换 -->
+            <div class="river-filter">
+              <button v-for="f in typeFilters" :key="f.key" :class="['river-filter-btn',{active:activeFilters.includes(f.key)}]" @click="toggleFilter(f.key)">{{f.icon}} {{f.label}}</button>
+              <span style="flex:1"/>
+                <button class="river-filter-btn replay-btn" :class="{active:replayMode}" @click="toggleReplay">{{replayMode?'退出回看':'▶ 逐日回看'}}</button>
+               <button class="river-filter-btn export-btn" @click="dataPort.downloadMarkdown(30)">↓ MD</button>
+               <button class="river-filter-btn export-btn" @click="dataPort.downloadJSON()">↓ JSON</button>
+               <button class="river-filter-btn export-btn" @click="openImportFilePicker">↑ 导入 JSON</button>
+               <input ref="importFileInput" class="import-file-input" type="file" accept="application/json,.json" @change="handleImportFileChange">
+             </div>
+             <div v-if="importFeedback" class="import-feedback" :class="`is-${importFeedback.kind}`" :role="importFeedback.kind==='error'?'alert':'status'">
+               <template v-if="importFeedback.kind==='success'">
+                 <span>已从本地文件导入新增数据：</span>
+                 <span v-for="entry in importEntries" :key="entry.key" class="import-count-item">{{entry.label}} +{{entry.count}}</span>
+               </template>
+               <span v-else>{{importFeedback.message}}</span>
+             </div>
 
-          <!-- 回看控件 -->
-          <div v-if="replayMode" class="replay-bar">
-            <button @click="replaySlower">⏪</button>
-            <button @click="toggleReplayPause">{{replayPaused?'▶':'⏸'}}</button>
-            <button @click="replayFaster">⏩</button>
-            <span class="replay-speed">×{{replaySpeed}}x</span>
-            <span class="replay-date">{{replayCurrentDate}}</span>
-            <div class="replay-progress"><div class="replay-progress-fill" :style="{width:replayProgress+'%'}"/></div>
+            <!-- 回看控件 -->
+            <div v-if="replayMode" class="replay-bar">
+              <button @click="replaySlower">⏪</button>
+              <button @click="toggleReplayPause">{{replayPaused?'▶':'⏸'}}</button>
+              <button @click="replayFaster">⏩</button>
+              <span class="replay-speed">×{{replaySpeed}}x</span>
+              <span class="replay-date">{{replayCurrentDate}}</span>
+              <div class="replay-progress"><div class="replay-progress-fill" :style="{width:replayProgress+'%'}"/></div>
+            </div>
+
+            <!-- 时间河流 -->
+            <div class="river-scroll hf-stagger" ref="riverScrollRef" v-if="riverFragments.length>0">
+              <template v-for="(group,gi) in riverFragments" :key="gi">
+                <div class="date-separator" :class="{dimmed:group.dimmed}">
+                  <span class="date-line"/>
+                  <span class="date-label">
+                    {{group.label}}
+                    <span v-if="group.date===todayStr" class="now-dot hf-now-pulse" aria-hidden="true"></span>
+                  </span>
+                  <span class="date-line"/>
+                </div>
+                <TimelineFragment v-for="item in group.items" :key="getRiverItemKey(item)"
+                  :type="item.type" :crystal="item.crystal??null" :session="item.session??null"
+                  :note="item.note??null" :emotion="item.emotion??null" :anchor="item.anchor??null"
+                  :body="item.body??null" :habit="item.habit??null"
+                  :movement="item.movement??null" :rest="item.rest??null" :dialogue="item.dialogue??null"
+                  :photo="item.photo??null"
+                  :class="{'frag-highlight':highlightedIds.has(getRiverItemKey(item)), 'frag-dimmed':dimmedIds.has(getRiverItemKey(item))}"
+                  @click="handleFragmentClick(item)"/>
+              </template>
+            </div>
+            <div v-else class="river-empty"><span class="empty-icon">◌</span><p>时间之河还静默着</p></div>
           </div>
 
-          <!-- 时间河流 -->
-          <div class="river-scroll hf-stagger" ref="riverScrollRef" v-if="riverFragments.length>0">
-            <template v-for="(group,gi) in riverFragments" :key="gi">
-              <div class="date-separator" :class="{dimmed:group.dimmed}">
-                <span class="date-line"/>
-                <span class="date-label">
-                  {{group.label}}
-                  <span v-if="group.date===todayStr" class="now-dot hf-now-pulse" aria-hidden="true"></span>
-                </span>
-                <span class="date-line"/>
-              </div>
-              <TimelineFragment v-for="item in group.items" :key="getRiverItemKey(item)"
-                :type="item.type" :crystal="item.crystal??null" :session="item.session??null"
-                :note="item.note??null" :emotion="item.emotion??null" :anchor="item.anchor??null"
-                :body="item.body??null" :habit="item.habit??null"
-                :movement="item.movement??null" :rest="item.rest??null" :dialogue="item.dialogue??null"
-                :photo="item.photo??null"
-                :class="{'frag-highlight':highlightedIds.has(getRiverItemKey(item)), 'frag-dimmed':dimmedIds.has(getRiverItemKey(item))}"
-                @click="handleFragmentClick(item)"/>
-            </template>
-          </div>
-          <div v-else class="river-empty"><span class="empty-icon">◌</span><p>时间之河还静默着</p></div>
-        </div>
-
-        <CalendarView v-else-if="activeSubTab==='calendar'" key="calendar"/>
-        <StatsPanel v-else-if="activeSubTab==='stats'" key="stats"/>
-        <TimeLensPanel v-else-if="activeSubTab==='lens'" key="lens"/>
-        <TimeArchivePanel v-else-if="activeSubTab==='archive'" key="archive"/>
-        <RecordList v-else-if="activeSubTab==='records'" key="records"/>
-        <TimeCorridor v-else-if="activeSubTab==='corridor'" key="corridor" :sessionMap="sessionMap"/>
-        <TimelineRadarPanel v-else-if="activeSubTab==='radar'" key="radar"/>
-        <TimelineSearchPanel v-else-if="activeSubTab==='search'" key="search"/>
-        <TimelineExportPanel v-else-if="activeSubTab==='export'" key="export"/>
-      </Transition>
-    </div>
+          <CalendarView v-else-if="activeSubTab==='calendar'" key="calendar"/>
+          <StatsPanel v-else-if="activeSubTab==='stats'" key="stats"/>
+          <TimeLensPanel v-else-if="activeSubTab==='lens'" key="lens"/>
+          <TimeArchivePanel v-else-if="activeSubTab==='archive'" key="archive"/>
+          <RecordList v-else-if="activeSubTab==='records'" key="records"/>
+          <TimeCorridor v-else-if="activeSubTab==='corridor'" key="corridor" :sessionMap="sessionMap"/>
+          <TimelineRadarPanel v-else-if="activeSubTab==='radar'" key="radar"/>
+          <TimelineSearchPanel v-else-if="activeSubTab==='search'" key="search"/>
+          <TimelineExportPanel v-else-if="activeSubTab==='export'" key="export"/>
+        </Transition>
+      </div>
+    </RoomLayout>
   </div>
 </template>
 
 <script setup lang="ts">
 import { ref, computed, onUnmounted } from 'vue'
 import { useRouter } from 'vue-router'
+import RoomLayout from '../components/RoomLayout.vue'
 import CalendarView from '../components/CalendarView.vue'
 import StatsPanel from '../components/StatsPanel.vue'
 import TimeArchivePanel from '../components/TimeArchivePanel.vue'
@@ -296,11 +300,6 @@ onUnmounted(stopReplay)
   50% { box-shadow: 0 0 10px rgba(var(--accent-rgb), 0.08); }
 }
 
-@keyframes titleGlow {
-  0%, 100% { text-shadow: 0 0 20px rgba(var(--accent-rgb), 0.15), 0 0 40px rgba(var(--accent-rgb), 0.08); }
-  50% { text-shadow: 0 0 35px rgba(var(--accent-rgb), 0.3), 0 0 60px rgba(var(--accent-rgb), 0.15); }
-}
-
 @keyframes staggerIn {
   from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: translateY(0); }
@@ -314,6 +313,16 @@ onUnmounted(stopReplay)
   overflow: hidden;
   position: relative;
   background: transparent;
+}
+
+/* 统一房间壳层接入：保持「定高链」——.timeline-view 高 100% + overflow:hidden，
+   .room-layout / .room-layout__body 必须可收缩（flex:1 1 0 + min-height:0），否则内容增高时整房被裁剪、
+   河流内部滚动（.river-scroll flex:1 + overflow-y:auto）失效。
+   特异性：.timeline-view :deep(x) = (0,3,0) 稳赢 RoomLayout scoped (0,2,0)，无注入顺序依赖 */
+.timeline-view :deep(.room-layout),
+.timeline-view :deep(.room-layout__body) {
+  flex: 1 1 0;
+  min-height: 0;
 }
 
 /* 暖色侧光 — 光从光丝向两侧扩散 */
@@ -340,58 +349,7 @@ onUnmounted(stopReplay)
     radial-gradient(ellipse 120px 80% at 80% 50%, rgba(var(--accent-rgb), 0.025), transparent 60%);
 }
 
-/* 装饰性头部 */
-.timeline-header {
-  position: relative;
-  z-index: var(--hf-z-raised);
-  text-align: center;
-  padding: var(--hf-s-3xl) var(--hf-s-xl) var(--hf-s-lg);
-  flex-shrink: 0;
-}
-
-.header-ornament {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--hf-s-md);
-  margin-bottom: var(--hf-s-md);
-}
-
-.ornament-line {
-  width: 48px;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--accent, #d4a574), transparent);
-  opacity: 0.6;
-}
-
-.ornament-diamond {
-  font-size: var(--hf-f-base);
-  color: var(--accent, #d4a574);
-  opacity: 0.7;
-  text-shadow: 0 0 8px rgba(var(--accent-rgb), 0.3);
-  animation: nodeGlow 3s var(--hf-ease-in-out) infinite;
-}
-
-.header-title {
-  font-family: var(--font-heading-zh);
-  font-size: var(--hf-f-2xl);
-  font-weight: var(--hf-fw-semibold);
-  color: var(--text-primary, #e8e0d8));
-  letter-spacing: 4px;
-  margin: 0 0 var(--hf-s-sm);
-  animation: titleGlow 4s var(--hf-ease-in-out) infinite;
-}
-
-.header-subtitle {
-  font-size: var(--hf-f-sm);
-  line-height: 1.6;
-  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
-  max-width: 480px;
-  margin: 0 auto var(--hf-s-xl);
-  letter-spacing: 0.5px;
-}
-
-/* 概览统计卡片 */
+/* 概览统计卡片（现居 RoomHeader #meta 子头位，随统一房间头呈现） */
 .header-stats {
   display: flex;
   justify-content: center;
@@ -464,7 +422,6 @@ onUnmounted(stopReplay)
 .tab-bar {
   display: flex;
   gap: var(--hf-s-xs);
-  padding: 0 var(--hf-s-xl);
   flex-shrink: 0;
   position: relative;
   z-index: var(--hf-z-raised);
@@ -516,10 +473,11 @@ onUnmounted(stopReplay)
 /* 子视图容器 */
 .sub-view-container {
   flex: 1;
+  min-height: 0;
   overflow: hidden;
   padding: var(--hf-s-lg) var(--hf-s-xl) var(--hf-s-xl);
   background: var(--bg-card, rgba(var(--bg-card-rgb), 0.6));
-  margin: 0 var(--hf-s-lg) var(--hf-s-lg);
+  margin: 0 0 var(--hf-s-lg);
   border-radius: var(--hf-r-md);
   border: 1px solid var(--border-color, rgba(var(--accent-rgb), 0.12));
   position: relative;
