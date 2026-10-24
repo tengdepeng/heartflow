@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { onMounted, onBeforeUnmount } from 'vue'
+import { useEscapeDismiss } from '../../composables/useEscapeDismiss'
 
-withDefaults(
+const props = withDefaults(
   defineProps<{
     modelValue?: boolean
     title?: string
@@ -15,12 +15,10 @@ function close() {
   emit('update:modelValue', false)
 }
 
-function onKey(e: KeyboardEvent) {
-  if (e.key === 'Escape') close()
-}
-
-onMounted(() => document.addEventListener('keydown', onKey))
-onBeforeUnmount(() => document.removeEventListener('keydown', onKey))
+// Esc 关闭：走全站浮层统一契约。
+// 修掉了原实现的缺陷：此前无论浮层开合都会在 Esc 时 emit('update:modelValue', false)，
+// 关闭态也在劫持全局 Esc；现由契约层判定「仅打开时响应」。
+useEscapeDismiss(() => props.modelValue, close)
 </script>
 
 <template>

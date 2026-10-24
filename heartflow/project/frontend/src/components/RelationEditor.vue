@@ -1,6 +1,6 @@
 <template>
   <div class="re-overlay" @click.self="$emit('close')">
-    <div class="re-card">
+    <div class="re-card" role="dialog" aria-modal="true" aria-label="关系编辑">
       <h3 class="re-title">关系编辑</h3>
       <p class="re-subtitle">为「{{ nodeTitle }}」建立与其他节点的联系</p>
 
@@ -54,11 +54,17 @@
 import { reactive, computed } from 'vue'
 import { RELATION_TYPE_META, createRelation, deleteRelation, getNodeRelations, getNodes } from '../modules/knowledge/index'
 import type { RelationType } from '../modules/knowledge/types'
+import { useEscapeDismiss } from '../composables/useEscapeDismiss'
 
 const props = defineProps<{
   nodeId: string
   nodeTitle: string
 }>()
+
+const emit = defineEmits<{ close: [] }>()
+
+// Esc 关闭：本浮层由父级 v-if 控制挂载，挂着即「打开」
+useEscapeDismiss(() => true, () => emit('close'))
 
 const allNodes = computed(() => getNodes())
 const nodeId = props.nodeId

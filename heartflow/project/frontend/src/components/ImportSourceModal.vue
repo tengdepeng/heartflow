@@ -1,6 +1,6 @@
 <template>
   <div class="ism-overlay" @click.self="$emit('close')">
-    <div class="ism-card">
+    <div class="ism-card" role="dialog" aria-modal="true" aria-label="导入内容">
       <h2 class="ism-title">导入内容</h2>
 
       <!-- 导入类型选择 -->
@@ -40,11 +40,15 @@
 import { ref, reactive } from 'vue'
 import { IMPORT_SOURCE_TYPES, createImportSource } from '../modules/knowledge/importer'
 import type { ImportSourceType } from '../modules/knowledge/importer'
+import { useEscapeDismiss } from '../composables/useEscapeDismiss'
 
 const emit = defineEmits<{
   close: []
   import: [source: ReturnType<typeof createImportSource>]
 }>()
+
+// Esc 关闭：本浮层由父级 v-if 控制挂载，挂着即「打开」
+useEscapeDismiss(() => true, () => emit('close'))
 
 const selectedType = ref<ImportSourceType>('book')
 const formTitle = ref('')

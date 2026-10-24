@@ -1,7 +1,12 @@
 <template>
     <Teleport to="body">
       <div v-if="showModal" class="modal-overlay" @click.self="closeModal">
-        <div class="modal-dialog">
+        <div
+          class="modal-dialog"
+          role="dialog"
+          aria-modal="true"
+          :aria-label="isEditing ? '编辑作品' : '新作品'"
+        >
           <div class="modal-header">
             <h3 class="modal-title">{{ isEditing ? '编辑作品' : '新作品' }}</h3>
             <button class="modal-close" type="button" @click="closeModal">✕</button>
@@ -73,8 +78,12 @@
 <script setup lang="ts">
 import { useCraftUi } from '../../modules/craft/useCraftUi'
 import { STATUS_LABEL, TYPE_LABEL } from '../../modules/craft/types'
+import { useEscapeDismiss } from '../../composables/useEscapeDismiss'
 const ui = useCraftUi()
 const { showModal, isEditing, form, closeModal, handleSaveWork, lightForms } = ui
+
+// Esc 关闭（浮层统一契约：仅打开时响应）
+useEscapeDismiss(() => showModal.value, closeModal)
 </script>
 
 <style scoped src="./craft-shared.css"></style>

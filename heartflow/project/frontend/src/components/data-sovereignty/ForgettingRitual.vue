@@ -6,7 +6,13 @@
         <div class="ritual-glow" :style="{ background: `radial-gradient(ellipse at center, ${glowColor}40 0%, transparent 70%)` }"></div>
 
         <!-- 仪式内容 -->
-        <div class="ritual-content" ref="contentRef">
+        <div
+          class="ritual-content"
+          ref="contentRef"
+          role="dialog"
+          aria-modal="true"
+          aria-label="遗忘仪式"
+        >
           <!-- 标题 -->
           <div class="ritual-header">
             <span class="ritual-icon">{{ ritualIcon }}</span>
@@ -74,6 +80,7 @@
 import { ref, computed, watch, onUnmounted, nextTick } from 'vue'
 import type { RitualPhase } from '../../modules/data-sovereignty/types'
 import { FORGET_METHODS } from '../../modules/data-sovereignty'
+import { useEscapeDismiss } from '../../composables/useEscapeDismiss'
 
 const props = defineProps<{
   visible: boolean
@@ -87,6 +94,9 @@ const emit = defineEmits<{
   (e: 'complete'): void
   (e: 'cancel'): void
 }>()
+
+// Esc 关闭：与遮罩点击同动作（handleCancel 内部已重置仪式状态）
+useEscapeDismiss(() => props.visible, () => handleCancel())
 
 // ---- 仪式阶段 ----
 const phases = [

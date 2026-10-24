@@ -2,7 +2,12 @@
     <!-- 编辑弹窗 -->
     <Teleport to="body"><Transition name="modal">
       <div v-if="showModal" class="kt-modal-overlay" @click.self="showModal=false">
-        <div class="kt-modal-card">
+        <div
+          class="kt-modal-card"
+          role="dialog"
+          aria-modal="true"
+          :aria-label="editing ? '编辑节点' : '新建节点'"
+        >
           <h3>{{editing?'编辑':'新建'}}节点</h3>
           <input v-model="form.title" placeholder="标题" class="kt-form-input"/>
           <textarea v-model="form.desc" placeholder="核心内容…" class="kt-form-textarea" rows="3"/>
@@ -20,6 +25,7 @@
 </template>
 <script setup lang="ts">
 import { useKtUi } from '../../modules/knowledge/useKnowledgeTowerUi'
+import { useEscapeDismiss } from '../../composables/useEscapeDismiss'
 const {
   showModal,
   editing,
@@ -27,5 +33,8 @@ const {
   openRelationEditor,
   saveNode,
 } = useKtUi()
+
+// Esc 关闭（浮层统一契约：仅打开时响应）
+useEscapeDismiss(() => showModal.value, () => { showModal.value = false })
 </script>
 <style scoped src="./knowledge-shared.css"></style>
