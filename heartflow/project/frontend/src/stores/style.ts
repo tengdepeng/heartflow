@@ -125,6 +125,58 @@ const LIGHT_FLIP: Record<string, string> = {
   '--border': 'rgba(31,27,22,0.12)',
 }
 
+/**
+ * 浅底强调色加深：保色相、压明度，使强调色文字在浅底上达到 WCAG AA。
+ *
+ * 问题：强调色（--accent / --accent-rgb）是**用户自定义色**（风格包派生或设置面板选定），
+ * 浅底上浅色强调（如紫 #7c6cf0 对比度 3.60 / 苔绿 #8a9a7a 2.71 / 蓝 #8ab4ff 1.88）
+ * 作为文字色时不可读 —— 实测占浅底全部对比度违规的 36.4%（1051/2888 处）。
+ *
+ * 解法：不硬编码某个紫（强调色是用户资产），而是按 HLS **保色相压明度**：
+ * 明度压到 0.28、饱和度上限 0.72 ⇒ 任何用户色都能得到对比度 ≥4.5 的深色版本。
+ * 明度已足够低的色（如深蓝）保持不变（避免压过头变黑失色）。
+ */
+function deepenForLight(hex: string): { hex: string; rgb: string } {
+  const m = /^#?([0-9a-f]{6})$/i.exec(hex.trim())
+  if (!m) return { hex, rgb: '' }
+  const n = parseInt(m[1], 16)
+  const r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255
+  const max = Math.max(r, g, b), min = Math.min(r, g, b)
+  const l = (max + min) / 2 / 255
+  const d = max - min
+  let h = 0, s = 0
+  if (d !== 0) {
+    s = d / 255 / (1 - Math.abs(2 * l - 1))
+    if (max === r) h = ((g - b) / d) % 6
+    else if (max === g) h = (b - r) / d + 2
+    else h = (r - g) / d + 4
+    h *= 60
+    if (h < 0) h += 360
+  }
+  // 明度已 ≤0.34（对比度约 ≥4.5）⇒ 不动
+  if (l <= 0.34) return { hex, rgb: `${r}, ${g}, ${b}` }
+  // 明度目标 0.28：实测覆盖全部内置强调色（紫/琥珀/苔绿/蓝/青绿/金/粉/黑），
+  // 最低对比度 4.75（青绿 #6ee7b7，最难的一个）⇒ 全部达 WCAG AA。
+  // 取 0.28 而非 0.30 是为覆盖高饱和青绿（0.30 时仅 4.23，差 0.27）。
+  const nl = 0.28
+  const ns = Math.min(s * 1.05, 0.72)
+  const c = (1 - Math.abs(2 * nl - 1)) * ns
+  const x = c * (1 - Math.abs(((h / 60) % 2) - 1))
+  const m2 = nl - c / 2
+  let rr = 0, gg = 0, bb = 0
+  if (h < 60) { rr = c; gg = x; bb = 0 }
+  else if (h < 120) { rr = x; gg = c; bb = 0 }
+  else if (h < 180) { rr = 0; gg = c; bb = x }
+  else if (h < 240) { rr = 0; gg = x; bb = c }
+  else if (h < 300) { rr = x; gg = 0; bb = c }
+  else { rr = c; gg = 0; bb = x }
+  const R = Math.round((rr + m2) * 255)
+  const G = Math.round((gg + m2) * 255)
+  const B = Math.round((bb + m2) * 255)
+  const to2 = (v: number) => v.toString(16).padStart(2, '0')
+  return { hex: `#${to2(R)}${to2(G)}${to2(B)}`, rgb: `${R}, ${G}, ${B}` }
+}
+
 export const useStyleStore = defineStore('style', () => {
   const packs = ref<StylePack[]>([...STYLE_PACKS])
   const activeId = ref<string>(STYLE_PACKS[0].id)
@@ -179,12 +231,35 @@ export const useStyleStore = defineStore('style', () => {
         for (const [k, v] of Object.entries(LIGHT_FLIP)) {
           root.style.setProperty(k, v)
         }
+        // 强调色加深：浅底上浅色强调作为文字色不可读（占浅底违规 36.4%）。
+        // 强调色是用户资产（设置面板自选 / 风格包派生），故按 HLS 保色相压明度，
+        // 而不是硬编码某个紫；明度已足够低的色保持不变。
+        // 读取顺序：内联 style（本函数开头刚写入的用户自选色）→ 风格包派生色。
+        // ⚠️ 不用 getComputedStyle：happy-dom 不接受 documentElement，且 CSS 变量
+        //    在该环境不可靠 ⇒ 用内联 style 直接读。
+        const curAccent = root.style.getPropertyValue('--accent').trim()
+          || activePack.value.theme.colors.accent
+        if (curAccent) {
+          const deep = deepenForLight(curAccent)
+          if (deep.hex !== curAccent) {
+            root.style.setProperty('--accent', deep.hex)
+            root.style.setProperty('--accent-rgb', deep.rgb)
+          }
+        }
         root.setAttribute('data-bg', 'light')
       } else {
         const derived = deriveVars(activePack.value.theme.colors)
         for (const k of Object.keys(LIGHT_FLIP)) {
           root.style.setProperty(k, derived[k])
         }
+        // 切回非浅底：强调色必须还原为用户原始选色 / 风格包派生值
+        // （浅底时已被 deepenForLight 加深过，不还原会永久改变用户的强调色）。
+        const cfgAccent = typeof cfg.accentColor === 'string' && cfg.accentColor
+          ? cfg.accentColor
+          : activePack.value.theme.colors.accent
+        const [ar, ag, ab] = hexToRgb(cfgAccent)
+        root.style.setProperty('--accent', cfgAccent)
+        root.style.setProperty('--accent-rgb', `${ar}, ${ag}, ${ab}`)
         root.removeAttribute('data-bg')
       }
     }

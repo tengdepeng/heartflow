@@ -120,4 +120,54 @@ describe('style store', () => {
     expect(de.style.getPropertyValue('--text-primary')).not.toBe('#1f1b16')
     expect(de.style.getPropertyValue('--border-color')).toBe('rgba(255,255,255,0.06)')
   })
+
+  // ---- 浅底强调色加深（W1 第二批）----
+  // 浅底上浅色强调（紫 #7c6cf0 对比度 3.60 / 苔绿 2.71 / 蓝 1.88）作文字色不可读，
+  // 实测占浅底对比度违规 36.4%。解法是按 HLS 保色相压明度，而非硬编码某个紫。
+
+  it('浅底时浅色强调被加深为可读色（保色相）', () => {
+    const store = useStyleStore()
+    store.applyEnvironmentConfig({ background: 'light', accentColor: '#7c6cf0' })
+    const de = (document as any).documentElement
+    const deep = de.style.getPropertyValue('--accent')
+    expect(deep).not.toBe('#7c6cf0')
+    expect(deep).toMatch(/^#[0-9a-f]{6}$/i)
+    // 保色相：紫的蓝分量必须仍是最大通道
+    const n = parseInt(deep.slice(1), 16)
+    const r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255
+    expect(b).toBeGreaterThan(r)
+    expect(b).toBeGreaterThan(g)
+  })
+
+  it('浅底加深后的强调色对比度达 WCAG AA（≥4.5）', () => {
+    const store = useStyleStore()
+    store.applyEnvironmentConfig({ background: 'light', accentColor: '#7c6cf0' })
+    const de = (document as any).documentElement
+    const hex = de.style.getPropertyValue('--accent')
+    const n = parseInt(hex.slice(1), 16)
+    const rgb = [(n >> 16) & 255, (n >> 8) & 255, n & 255]
+    const lum = (c: number) => {
+      const x = c / 255
+      return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4)
+    }
+    const L = 0.2126 * lum(rgb[0]) + 0.7152 * lum(rgb[1]) + 0.0722 * lum(rgb[2])
+    const lb = 0.8969 // 浅底背景 #f5f3ee 的相对亮度
+    expect((Math.max(L, lb) + 0.05) / (Math.min(L, lb) + 0.05)).toBeGreaterThanOrEqual(4.5)
+  })
+
+  it('已足够深的强调色在浅底下保持不变（不压过头失色）', () => {
+    const store = useStyleStore()
+    store.applyEnvironmentConfig({ background: 'light', accentColor: '#1a0a3e' })
+    const de = (document as any).documentElement
+    expect(de.style.getPropertyValue('--accent')).toBe('#1a0a3e')
+  })
+
+  it('切回非浅底时强调色还原为用户原始选色（不永久改变用户资产）', () => {
+    const store = useStyleStore()
+    store.applyEnvironmentConfig({ background: 'light', accentColor: '#7c6cf0' })
+    const deepened = (document as any).documentElement.style.getPropertyValue('--accent')
+    expect(deepened).not.toBe('#7c6cf0')
+    store.applyEnvironmentConfig({ background: 'default', accentColor: '#7c6cf0' })
+    expect((document as any).documentElement.style.getPropertyValue('--accent')).toBe('#7c6cf0')
+  })
 })
