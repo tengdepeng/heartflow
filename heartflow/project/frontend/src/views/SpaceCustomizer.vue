@@ -1,14 +1,20 @@
 <template>
   <div :class="entranceClass" ref="entranceRef" class="view-entrance sc">
-    <div data-enter class="header-ornament">
-      <span class="orn-line"></span>
-      <span class="orn-diamond">&#10026;</span>
-      <span class="orn-line"></span>
-    </div>
-    <p class="header-kicker">自定义你的空间，让它成为你的样子</p>
-    <h1 class="sc-title">空间自定义</h1>
+    <RoomLayout
+      data-enter
+      align="center"
+      title="空间自定义"
+      kicker="自定义你的空间，让它成为你的样子"
+    >
+      <template #ornament>
+        <div class="header-ornament">
+          <span class="orn-line"></span>
+          <span class="orn-diamond">&#10026;</span>
+          <span class="orn-line"></span>
+        </div>
+      </template>
 
-    <!-- 当前活跃配置 -->
+      <!-- 当前活跃配置 -->
     <div data-enter class="sc-active" v-if="activeConfig">
       <span class="sc-active-label">当前配置</span>
       <span class="sc-active-name">{{ activeConfig.name }}</span>
@@ -361,6 +367,7 @@
       <p class="sc-section-desc">撤销重做、装修历史与批量操作</p>
       <PreviewEnginePanel />
     </section>
+    </RoomLayout>
   </div>
 </template>
 
@@ -379,6 +386,7 @@ import CustomizationAdvancedPanel from '../components/CustomizationAdvancedPanel
 import WorkspaceAdvancedPanel from '../components/WorkspaceAdvancedPanel.vue'
 import PreviewEnginePanel from '../components/PreviewEnginePanel.vue'
 import RenovationArchivePanel from '../components/RenovationArchivePanel.vue'
+import RoomLayout from '../components/RoomLayout.vue'
 import { useWallpaperRotator } from '../composables/useWallpaperRotator'
 
 // H14 壁纸轮换
@@ -641,8 +649,37 @@ function sceneLabel(v: string): string {
 .header-ornament { display: flex; align-items: center; justify-content: center; gap: var(--hf-s-md); margin-bottom: var(--hf-s-sm); }
 .orn-line { display: block; width: 60px; height: 1px; background: linear-gradient(90deg, transparent, rgba(var(--accent-rgb), 0.25), transparent); }
 .orn-diamond { font-size: var(--hf-f-micro); color: rgba(var(--accent-rgb), 0.4); }
-.header-kicker { text-align: center; font-size: var(--hf-f-xs); color: rgba(var(--accent-rgb), 0.3); letter-spacing: 4px; margin: 0 0 var(--hf-s-xs); }
-.sc-title { text-align: center; font-family: var(--font-heading-en); font-size: var(--hf-f-3xl); font-weight: var(--hf-fw-regular); color: rgba(var(--accent-rgb), 0.75); letter-spacing: 6px; margin: 0 0 var(--hf-s-xl); }
+/* 统一壳层接入（RoomLayout）：头部居中堆叠，间距由元素自身 margin 驱动以守恒旧布局 */
+.sc :deep(.room-layout__body) {
+  padding: 0;
+  gap: 0;
+  margin-top: var(--hf-s-xl);
+}
+.sc :deep(.rh-main) {
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+.sc :deep(.rh-titles) {
+  gap: 0;
+}
+.sc :deep(.rh-kicker) {
+  text-align: center;
+  text-transform: none;
+  font-size: var(--hf-f-xs);
+  color: rgba(var(--accent-rgb), 0.3);
+  letter-spacing: 4px;
+  margin: 0 0 var(--hf-s-xs);
+}
+.sc :deep(.rh-title) {
+  text-align: center;
+  font-family: var(--font-heading-en);
+  font-size: var(--hf-f-3xl);
+  font-weight: var(--hf-fw-regular);
+  color: rgba(var(--accent-rgb), 0.75);
+  letter-spacing: 6px;
+  margin: 0;
+}
 .sc-active { display: flex; align-items: center; gap: var(--hf-s-sm); padding: var(--hf-s-sm) var(--hf-s-md); border-radius: var(--hf-r-md); background: rgba(var(--accent-rgb), 0.08); border: 1px solid rgba(var(--accent-rgb), 0.15); margin-bottom: var(--hf-s-xl); }
 .sc-active-label { font-size: var(--hf-f-xs); color: rgba(var(--accent-rgb), 0.4); }
 .sc-active-name { font-size: var(--hf-f-base); font-weight: var(--hf-fw-medium); color: var(--accent); flex: 1; }
