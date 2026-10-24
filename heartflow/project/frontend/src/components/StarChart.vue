@@ -1113,7 +1113,7 @@ const enclosures = THREE_ENCLOSURES
   margin-top: var(--hf-s-sm);
 }
 .sc-chip {
-  padding: var(--hf-s-xs) 9px;
+  padding: var(--hf-s-xs) var(--hf-s-sm);
   font-size: var(--hf-f-xs);
   color: var(--text-dim, rgba(232, 224, 216, 0.75));
   background: var(--hf-overlay-white-2);
