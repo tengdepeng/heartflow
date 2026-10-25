@@ -122,7 +122,38 @@ pub fn cmd_sqlite_query(app: AppHandle, query: String) -> Result<String, String>
 ///
 /// 抽出来是为了让**集成测试**能在内存 SQLite 上验证「门控 + 执行」的端到端行为
 /// （cmd_sqlite_query 依赖 AppHandle，测试里无法构造）。
+/// 查询执行期的「只读会话」守卫（纵深防御，INCR-596 补强，2026-10-25）。
+///
+/// 构造时执行 `PRAGMA query_only = ON`，析构时执行 `PRAGMA query_only = OFF`。
+/// 即使 `gate_read_only` 词法门控被某种方式绕过、把写/DDL 语句喂进查询执行，
+/// SQLite 自身也会拒绝（返回 "attempt to write a readonly database"），
+/// 与词法门控构成**双保险**。
+///
+/// 为什么不用独立的 `SQLITE_OPEN_READ_ONLY` 连接：
+///   本模块用**单一共享连接**同时服务查询与写入（见 `DB` 静态变量），
+///   打开只读连接会让写路径失效；`query_only` 是在「同一条连接」上做
+///   会话级只读约束的最简等价物，且由 RAII 保证每次查询结束即恢复可写，
+///   不影响后续写命令。
+struct ReadOnlySession<'a> {
+    conn: &'a Connection,
+}
+impl<'a> ReadOnlySession<'a> {
+    fn enter(conn: &'a Connection) -> Self {
+        // 失败也无所谓：读查询本身走 prepare/query_map；若 PRAGMA 成功则写会被 SQLite 拒绝；
+        // 若 PRAGMA 因故失败（如在事务内），至少词法门控层仍兜住。
+        let _ = conn.execute_batch("PRAGMA query_only = ON;");
+        ReadOnlySession { conn }
+    }
+}
+impl<'a> Drop for ReadOnlySession<'a> {
+    fn drop(&mut self) {
+        let _ = self.conn.execute_batch("PRAGMA query_only = OFF;");
+    }
+}
+
 pub fn query_on_conn(conn: &Connection, query: &str) -> Result<String, String> {
+    // 纵深防御：查询期间连接强制只读（见 ReadOnlySession）。
+    let _ro = ReadOnlySession::enter(conn);
     let mut stmt = conn.prepare(query).map_err(|e| e.to_string())?;
     let col_count = stmt.column_count();
     let col_names: Vec<String> = stmt
@@ -537,6 +568,28 @@ mod sql_gate_integration_tests {
             .query_row("SELECT value FROM kv_store WHERE key='k1'", [], |r| r.get(0))
             .unwrap();
         assert_eq!(v, "v2");
+    }
+
+    #[test]
+    fn defense_in_depth_query_only_blocks_writes() {
+        // 证明 query_on_conn 的纵深防御：即使绕过门控把写语句喂给它，
+        // SQLite 也会因 query_only=ON 而拒绝（"readonly" 错误），表与数据完好。
+        let conn = mem_db();
+        let _ro = ReadOnlySession::enter(&conn);
+        // 模拟「门控被绕过」的最坏情况：DELETE 进入查询执行
+        let res = conn.execute_batch("DELETE FROM kv_store");
+        assert!(res.is_err(), "query_only 必须阻断写操作");
+        let msg = res.unwrap_err().to_string();
+        assert!(
+            msg.to_lowercase().contains("readonly"),
+            "应报只读错误：{msg}"
+        );
+        // 读仍然可用
+        assert_eq!(row_count(&conn), 1, "读不受影响");
+        // 守卫析构后连接恢复可写
+        drop(_ro);
+        conn.execute_batch("DELETE FROM kv_store").unwrap();
+        assert_eq!(row_count(&conn), 0, "守卫释放后写恢复");
     }
 }
 
