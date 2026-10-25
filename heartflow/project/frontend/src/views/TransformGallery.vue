@@ -457,7 +457,7 @@ function remove(id: string) {
   border-radius: var(--hf-r-md);
   border: 1px solid rgba(var(--accent-rgb), 0.3);
   background: rgba(var(--accent-rgb), 0.1);
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
@@ -471,7 +471,7 @@ function remove(id: string) {
 
 .tg-summary {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.5);
+  color: rgba(var(--accent-text-rgb), 0.5);
   letter-spacing: 0.5px;
   margin-top: var(--hf-s-md);
 }
@@ -499,7 +499,7 @@ function remove(id: string) {
 }
 .tg-stat-label {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.4);
+  color: rgba(var(--accent-text-rgb), 0.4);
   letter-spacing: 0.5px;
 }
 .tg-stat-value {
@@ -510,7 +510,7 @@ function remove(id: string) {
 }
 .stat-note {
   font-size: var(--hf-f-micro);
-  color: rgba(var(--accent-rgb), 0.25);
+  color: rgba(var(--accent-text-rgb), 0.25);
 }
 
 /* ===== 类型分组 ===== */
@@ -518,7 +518,7 @@ function remove(id: string) {
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-medium);
   margin-bottom: var(--hf-s-sm);
-  color: rgba(var(--accent-rgb), 0.6);
+  color: rgba(var(--accent-text-rgb), 0.6);
   letter-spacing: 1px;
 }
 .tg-type-section {
@@ -591,7 +591,7 @@ function remove(id: string) {
 }
 .month-count {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.35);
+  color: rgba(var(--accent-text-rgb), 0.35);
 }
 
 .record-list {
@@ -620,7 +620,7 @@ function remove(id: string) {
   border-radius: var(--hf-r-xs);
   border: none;
   background: transparent;
-  color: rgba(var(--accent-rgb), 0.15);
+  color: rgba(var(--accent-text-rgb), 0.15);
   font-size: var(--hf-f-base);
   cursor: pointer;
   opacity: 0;
@@ -662,11 +662,11 @@ function remove(id: string) {
 }
 .record-duration {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.45);
+  color: rgba(var(--accent-text-rgb), 0.45);
 }
 .tg-record-date {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.3);
+  color: rgba(var(--accent-text-rgb), 0.3);
   margin-left: auto;
 }
 
@@ -702,7 +702,7 @@ function remove(id: string) {
 }
 .modal-hint {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.4);
+  color: rgba(var(--accent-text-rgb), 0.4);
   margin-top: -8px;
 }
 .form-group {
@@ -712,7 +712,7 @@ function remove(id: string) {
 }
 .form-label {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.5);
+  color: rgba(var(--accent-text-rgb), 0.5);
 }
 .form-input {
   padding: var(--hf-s-sm);
@@ -748,7 +748,7 @@ input[type="number"].duration-input::-webkit-outer-spin-button {
 }
 .duration-unit {
   font-size: var(--hf-f-sm);
-  color: rgba(var(--accent-rgb), 0.4);
+  color: rgba(var(--accent-text-rgb), 0.4);
 }
 
 .type-pick {
@@ -764,7 +764,7 @@ input[type="number"].duration-input::-webkit-outer-spin-button {
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   background: transparent;
-  color: rgba(var(--accent-rgb), 0.45);
+  color: rgba(var(--accent-text-rgb), 0.45);
   font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
@@ -795,14 +795,14 @@ input[type="number"].duration-input::-webkit-outer-spin-button {
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
   background: transparent;
-  color: rgba(var(--accent-rgb), 0.5);
+  color: rgba(var(--accent-text-rgb), 0.5);
   font-family: inherit;
   cursor: pointer;
   transition: all var(--hf-motion-md);
 }
 .tg-btn-cancel:hover {
   background: var(--card-bg);
-  color: rgba(var(--accent-rgb), 0.7);
+  color: rgba(var(--accent-text-rgb), 0.7);
 }
 .tg-btn-save {
   padding: var(--hf-s-sm) var(--hf-s-lg);

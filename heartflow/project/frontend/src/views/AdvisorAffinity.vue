@@ -374,7 +374,7 @@ function progressStyle(affinity: number): Record<string, string> {
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
   background: none;
-  color: rgba(var(--accent-rgb), 0.55);
+  color: rgba(var(--accent-text-rgb), 0.55);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
@@ -385,7 +385,7 @@ function progressStyle(affinity: number): Record<string, string> {
 }
 
 .af-btn-back:hover {
-  color: var(--accent);
+  color: var(--accent-text);
   border-color: rgba(var(--accent-rgb), 0.25);
 }
 
@@ -415,13 +415,13 @@ function progressStyle(affinity: number): Record<string, string> {
 .af-stat-value {
   font-size: var(--hf-f-xl);
   font-weight: var(--hf-fw-bold);
-  color: var(--accent);
+  color: var(--accent-text);
   line-height: 1.2;
 }
 
 .af-stat-label {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.5);
+  color: rgba(var(--accent-text-rgb), 0.5);
   margin-top: var(--hf-s-xs);
   letter-spacing: 1px;
 }
@@ -497,12 +497,12 @@ function progressStyle(affinity: number): Record<string, string> {
 
 .af-role {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.5);
+  color: rgba(var(--accent-text-rgb), 0.5);
 }
 
 .af-card-pers {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.3);
+  color: rgba(var(--accent-text-rgb), 0.3);
 }
 
 .af-card-tier {
@@ -528,12 +528,12 @@ function progressStyle(affinity: number): Record<string, string> {
 }
 
 .af-card-tier-cur {
-  color: rgba(var(--accent-rgb), 0.7);
+  color: rgba(var(--accent-text-rgb), 0.7);
   font-weight: var(--hf-fw-medium);
 }
 
 .af-card-tier-nxt {
-  color: rgba(var(--accent-rgb), 0.25);
+  color: rgba(var(--accent-text-rgb), 0.25);
   font-size: var(--hf-f-xs);
 }
 
@@ -555,7 +555,7 @@ function progressStyle(affinity: number): Record<string, string> {
   display: flex;
   justify-content: space-between;
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.35);
+  color: rgba(var(--accent-text-rgb), 0.35);
 }
 
 /* ---- Bonded badge ---- */
@@ -564,7 +564,7 @@ function progressStyle(affinity: number): Record<string, string> {
   padding: var(--hf-s-xs) 0;
   font-size: var(--hf-f-sm);
   font-weight: var(--hf-fw-medium);
-  color: var(--accent);
+  color: var(--accent-text);
   border-top: 1px solid rgba(var(--accent-rgb), 0.15);
   letter-spacing: 1px;
 }
@@ -608,7 +608,7 @@ function progressStyle(affinity: number): Record<string, string> {
 }
 .af-meta {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.45);
+  color: rgba(var(--accent-text-rgb), 0.45);
   background: rgba(var(--accent-rgb), 0.04);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   border-radius: var(--hf-r-badge);
@@ -629,7 +629,7 @@ function progressStyle(affinity: number): Record<string, string> {
 }
 /* 小节头装饰菱（与房间头菱形同源，房间头已由 RoomHeader 供给） */
 .orn-diamond {
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: var(--hf-f-xs);
   opacity: 0.7;
 }
@@ -637,11 +637,11 @@ function progressStyle(affinity: number): Record<string, string> {
   font-size: var(--hf-f-lg);
   font-weight: var(--hf-fw-semibold);
   letter-spacing: 2px;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .af-section-sub {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.4);
+  color: rgba(var(--accent-text-rgb), 0.4);
   letter-spacing: 1px;
 }
 
@@ -669,14 +669,14 @@ function progressStyle(affinity: number): Record<string, string> {
 .af-witness-tag {
   flex: 1;
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.65);
+  color: rgba(var(--accent-text-rgb), 0.65);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 .af-witness-time {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.35);
+  color: rgba(var(--accent-text-rgb), 0.35);
   flex-shrink: 0;
 }
 

@@ -1292,7 +1292,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
 
 .pool-hint {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.18);
+  color: rgba(var(--accent-text-rgb), 0.18);
   font-style: italic;
   text-shadow: 0 0 8px rgba(var(--accent-rgb), 0.04);
 }
@@ -2189,7 +2189,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
   font-size: var(--hf-f-xs);
   font-weight: var(--hf-fw-medium);
   letter-spacing: 0.5px;
-  color: rgba(var(--accent-rgb), 0.6);
+  color: rgba(var(--accent-text-rgb), 0.6);
 }
 
 .journal-anchor-text {
@@ -2260,7 +2260,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.2);
   background: rgba(var(--accent-rgb), 0.1);
-  color: rgba(var(--accent-rgb), 0.8);
+  color: rgba(var(--accent-text-rgb), 0.8);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
@@ -2270,7 +2270,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
 .journal-save-btn:hover {
   background: rgba(var(--accent-rgb), 0.18);
   border-color: rgba(var(--accent-rgb), 0.35);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .journal-saved-hint {
@@ -2286,13 +2286,13 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
 
 /* 手札按钮样式 */
 .anchor-action--journal {
-  color: rgba(var(--accent-rgb), 0.3);
+  color: rgba(var(--accent-text-rgb), 0.3);
   border-color: rgba(var(--accent-rgb), 0.04);
   background: transparent;
 }
 
 .anchor-action--journal:hover {
-  color: rgba(var(--accent-rgb), 0.7);
+  color: rgba(var(--accent-text-rgb), 0.7);
   border-color: rgba(var(--accent-rgb), 0.15);
   background: rgba(var(--accent-rgb), 0.08);
 }
@@ -2355,7 +2355,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
 .review-period-btn.active {
   background: rgba(var(--accent-rgb), 0.1);
   border-color: rgba(var(--accent-rgb), 0.25);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .review-body {
@@ -2395,7 +2395,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
 }
 
 .rs-value--accent {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 /* 优先级完成率条 */
@@ -2551,7 +2551,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
 
 .batch-count {
   font-size: var(--hf-f-xs);
-  color: var(--accent);
+  color: var(--accent-text);
   background: rgba(var(--accent-rgb), 0.08);
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
@@ -2577,7 +2577,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
 
 .batch-select-all:hover {
   background: rgba(var(--accent-rgb), 0.08);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .batch-close {
@@ -2625,7 +2625,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
 .batch-action-btn:hover {
   background: rgba(var(--accent-rgb), 0.1);
   border-color: rgba(var(--accent-rgb), 0.2);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .batch-action-btn--danger {
@@ -2771,7 +2771,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
 
 .batch-checkbox-mark {
   font-size: var(--hf-f-xs);
-  color: var(--accent);
+  color: var(--accent-text);
   font-weight: var(--hf-fw-bold);
   line-height: 1;
 }

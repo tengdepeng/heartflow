@@ -667,7 +667,7 @@ function sceneLabel(v: string): string {
   text-align: center;
   text-transform: none;
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.3);
+  color: rgba(var(--accent-text-rgb), 0.3);
   letter-spacing: 4px;
   margin: 0 0 var(--hf-s-xs);
 }
@@ -676,7 +676,7 @@ function sceneLabel(v: string): string {
   font-family: var(--font-heading-en);
   font-size: var(--hf-f-3xl);
   font-weight: var(--hf-fw-regular);
-  color: rgba(var(--accent-rgb), 0.75);
+  color: rgba(var(--accent-text-rgb), 0.75);
   letter-spacing: 6px;
   margin: 0;
 }
@@ -743,7 +743,7 @@ function sceneLabel(v: string): string {
 }
 .dim-icon {
   font-size: var(--hf-icon-sm);
-  color: var(--accent);
+  color: var(--accent-text);
   opacity: 0.6;
 }
 .dim-label {
@@ -757,7 +757,7 @@ function sceneLabel(v: string): string {
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-xs);
   background: rgba(var(--accent-rgb), 0.1);
-  color: rgba(var(--accent-rgb), 0.5);
+  color: rgba(var(--accent-text-rgb), 0.5);
 }
 .dim-body {
   display: flex;
@@ -818,7 +818,7 @@ function sceneLabel(v: string): string {
 .dim-chip.active {
   background: rgba(var(--accent-rgb), 0.12);
   border-color: rgba(var(--accent-rgb), 0.25);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .dim-toggles {
   display: flex;
@@ -860,7 +860,7 @@ function sceneLabel(v: string): string {
 .dim-theme-btn.active {
   background: rgba(var(--accent-rgb), 0.12);
   border-color: rgba(var(--accent-rgb), 0.25);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .dim-slider {
   flex: 1;

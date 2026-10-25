@@ -533,7 +533,7 @@ header {
 }
 .orn-diamond {
   font-size: var(--hf-f-micro);
-  color: var(--accent);
+  color: var(--accent-text);
   opacity: 0.5;
 }
 .kicker {
@@ -569,7 +569,7 @@ header {
   display: block;
   font-size: var(--hf-f-xl);
   font-weight: var(--hf-fw-semibold);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .overview-label {
   font-size: var(--hf-f-xs);
@@ -596,7 +596,7 @@ header {
   display: block;
   font-size: var(--hf-f-lg);
   font-weight: var(--hf-fw-semibold);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .stat-label {
   font-size: var(--hf-f-micro);
@@ -737,7 +737,7 @@ header {
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.3);
   background: rgba(var(--accent-rgb), 0.1);
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
@@ -785,12 +785,12 @@ header {
   overflow: visible;
 }
 .tree-trunk {
-  stroke: rgba(var(--accent-rgb), 0.15);
+  stroke: rgba(var(--accent-text-rgb), 0.15);
   stroke-width: 2;
   stroke-linecap: round;
 }
 .tree-branch {
-  stroke: rgba(var(--accent-rgb), 0.10);
+  stroke: rgba(var(--accent-text-rgb), 0.10);
   stroke-width: 1;
   stroke-linecap: round;
 }
@@ -848,7 +848,7 @@ header {
 }
 .tt-era {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.5);
+  color: rgba(var(--accent-text-rgb), 0.5);
   margin-top: var(--hf-s-xxs);
 }
 .tt-detail {
@@ -883,7 +883,7 @@ header {
   display: block;
   font-size: var(--hf-f-xl);
   font-weight: var(--hf-fw-medium);
-  color: var(--accent);
+  color: var(--accent-text);
   line-height: 1.2;
 }
 
@@ -928,7 +928,7 @@ header {
 .decay-value {
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-medium);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .decay-recs {

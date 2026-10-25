@@ -131,7 +131,7 @@ const polygonPoints = computed(() =>
 
 .sm-astro-coverage {
   font-size: var(--hf-f-micro);
-  fill: rgba(var(--accent-rgb), 0.8);
+  fill: rgba(var(--accent-text-rgb), 0.8);
 }
 
 .sm-legend {

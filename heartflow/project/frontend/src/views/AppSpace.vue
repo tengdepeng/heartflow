@@ -377,13 +377,13 @@ function navigateToEntry(entry: AppSpaceEntry): void {
 .as-stat-value {
   font-size: var(--hf-f-lg);
   font-weight: var(--hf-fw-medium);
-  color: var(--accent);
+  color: var(--accent-text);
   line-height: 1.2;
 }
 
 .as-stat-label {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.35);
+  color: rgba(var(--accent-text-rgb), 0.35);
   letter-spacing: 1px;
 }
 
@@ -399,7 +399,7 @@ function navigateToEntry(entry: AppSpaceEntry): void {
   align-items: center;
   gap: var(--hf-s-sm);
   font-size: var(--hf-f-sm);
-  color: rgba(var(--accent-rgb), 0.5);
+  color: rgba(var(--accent-text-rgb), 0.5);
   letter-spacing: 2px;
   margin-bottom: var(--hf-s-md);
   font-weight: var(--hf-fw-medium);
@@ -411,7 +411,7 @@ function navigateToEntry(entry: AppSpaceEntry): void {
 
 .section-label-count {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.7);
+  color: rgba(var(--accent-text-rgb), 0.7);
   margin-left: auto;
   background: rgba(var(--accent-rgb), 0.06);
   padding: var(--hf-s-xxs) var(--hf-s-sm);
@@ -457,13 +457,13 @@ function navigateToEntry(entry: AppSpaceEntry): void {
   display: block;
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-medium);
-  color: rgba(var(--accent-rgb), 0.8);
+  color: rgba(var(--accent-text-rgb), 0.8);
 }
 
 .as-quick-desc {
   display: block;
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.7);
+  color: rgba(var(--accent-text-rgb), 0.7);
   margin-top: var(--hf-s-xxs);
   white-space: nowrap;
   overflow: hidden;
@@ -472,7 +472,7 @@ function navigateToEntry(entry: AppSpaceEntry): void {
 
 .as-quick-arrow {
   font-size: var(--hf-f-md);
-  color: rgba(var(--accent-rgb), 0.2);
+  color: rgba(var(--accent-text-rgb), 0.2);
   flex-shrink: 0;
 }
 
@@ -527,7 +527,7 @@ function navigateToEntry(entry: AppSpaceEntry): void {
 
 .status--ready {
   background: rgba(108, 156, 245, 0.12);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .status--wip {
@@ -538,13 +538,13 @@ function navigateToEntry(entry: AppSpaceEntry): void {
 .as-entry-name {
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-medium);
-  color: rgba(var(--accent-rgb), 0.8);
+  color: rgba(var(--accent-text-rgb), 0.8);
   margin-bottom: var(--hf-s-xs);
 }
 
 .as-entry-desc {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.7);
+  color: rgba(var(--accent-text-rgb), 0.7);
   line-height: 1.4;
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -569,12 +569,12 @@ function navigateToEntry(entry: AppSpaceEntry): void {
   padding: var(--hf-s-xxs) var(--hf-s-xs);
   border-radius: var(--hf-r-xs);
   background: rgba(var(--accent-rgb), 0.06);
-  color: rgba(var(--accent-rgb), 0.7);
+  color: rgba(var(--accent-text-rgb), 0.7);
 }
 
 .as-entry-count {
   font-size: var(--hf-f-micro);
-  color: rgba(var(--accent-rgb), 0.68);
+  color: rgba(var(--accent-text-rgb), 0.68);
 }
 
 /* ---- 活动列表 ---- */
@@ -601,12 +601,12 @@ function navigateToEntry(entry: AppSpaceEntry): void {
 .as-activity-desc {
   flex: 1;
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.7);
+  color: rgba(var(--accent-text-rgb), 0.7);
 }
 
 .as-activity-time {
   font-size: var(--hf-f-micro);
-  color: rgba(var(--accent-rgb), 0.5);
+  color: rgba(var(--accent-text-rgb), 0.5);
   flex-shrink: 0;
 }
 
@@ -627,7 +627,7 @@ function navigateToEntry(entry: AppSpaceEntry): void {
 .as-compare-name {
   font-size: var(--hf-f-sm);
   font-weight: var(--hf-fw-medium);
-  color: rgba(var(--accent-rgb), 0.7);
+  color: rgba(var(--accent-text-rgb), 0.7);
   margin-bottom: var(--hf-s-xs);
 }
 
@@ -635,7 +635,7 @@ function navigateToEntry(entry: AppSpaceEntry): void {
   display: flex;
   gap: var(--hf-s-sm);
   font-size: var(--hf-f-micro);
-  color: rgba(var(--accent-rgb), 0.35);
+  color: rgba(var(--accent-text-rgb), 0.35);
   margin-bottom: var(--hf-s-xs);
 }
 
@@ -643,7 +643,7 @@ function navigateToEntry(entry: AppSpaceEntry): void {
   display: flex;
   justify-content: space-between;
   font-size: var(--hf-f-micro);
-  color: rgba(var(--accent-rgb), 0.25);
+  color: rgba(var(--accent-text-rgb), 0.25);
 }
 
 /* ---- 本地注意力 · 数字健康（感知层本地壳） ---- */
@@ -660,7 +660,7 @@ function navigateToEntry(entry: AppSpaceEntry): void {
 
 .as-attn-off-desc {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.68);
+  color: rgba(var(--accent-text-rgb), 0.68);
   line-height: 1.6;
   margin: 0 0 var(--hf-s-md);
 }
@@ -675,13 +675,13 @@ function navigateToEntry(entry: AppSpaceEntry): void {
 .as-attn-value {
   font-size: var(--hf-f-4xl);
   font-weight: var(--hf-fw-medium);
-  color: var(--accent);
+  color: var(--accent-text);
   line-height: 1;
 }
 
 .as-attn-level {
   font-size: var(--hf-f-sm);
-  color: rgba(var(--accent-rgb), 0.72);
+  color: rgba(var(--accent-text-rgb), 0.72);
   letter-spacing: 2px;
 }
 
@@ -694,7 +694,7 @@ function navigateToEntry(entry: AppSpaceEntry): void {
 
 .as-attn-metrics span {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.68);
+  color: rgba(var(--accent-text-rgb), 0.68);
 }
 
 .as-attn-signals {
@@ -708,13 +708,13 @@ function navigateToEntry(entry: AppSpaceEntry): void {
 
 .as-attn-signals li {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.72);
+  color: rgba(var(--accent-text-rgb), 0.72);
   line-height: 1.5;
 }
 
 .as-attn-note {
   font-size: var(--hf-f-micro);
-  color: rgba(var(--accent-rgb), 0.68);
+  color: rgba(var(--accent-text-rgb), 0.68);
   margin: 0 0 var(--hf-s-sm);
 }
 
@@ -731,7 +731,7 @@ function navigateToEntry(entry: AppSpaceEntry): void {
 
 .as-attn-bw-title {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.7);
+  color: rgba(var(--accent-text-rgb), 0.7);
 }
 
 .as-attn-bw-chip {
@@ -739,7 +739,7 @@ function navigateToEntry(entry: AppSpaceEntry): void {
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-md);
   background: rgba(var(--accent-rgb), 0.08);
-  color: rgba(var(--accent-rgb), 0.6);
+  color: rgba(var(--accent-text-rgb), 0.6);
 }
 
 .as-attn-toggle {
@@ -747,7 +747,7 @@ function navigateToEntry(entry: AppSpaceEntry): void {
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.18);
   background: transparent;
-  color: rgba(var(--accent-rgb), 0.7);
+  color: rgba(var(--accent-text-rgb), 0.7);
   font-size: var(--hf-f-xs);
   cursor: pointer;
   transition: all var(--hf-motion-md);

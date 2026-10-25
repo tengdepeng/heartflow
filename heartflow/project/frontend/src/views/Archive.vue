@@ -253,7 +253,7 @@ async function handleImportFileChange(event: Event) {
 .overview-count {
   font-size: var(--hf-f-xl);
   font-weight: var(--hf-fw-semibold);
-  color: var(--accent);
+  color: var(--accent-text);
   font-variant-numeric: tabular-nums;
 }
 
@@ -321,7 +321,7 @@ async function handleImportFileChange(event: Event) {
 
 .import-btn {
   border-color: rgba(var(--accent-rgb), 0.25);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .import-btn:hover {
@@ -453,7 +453,7 @@ async function handleImportFileChange(event: Event) {
 .stat-count {
   font-size: var(--hf-f-xl);
   font-weight: var(--hf-fw-semibold);
-  color: var(--accent);
+  color: var(--accent-text);
   font-variant-numeric: tabular-nums;
 }
 

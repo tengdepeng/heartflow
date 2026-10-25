@@ -194,10 +194,10 @@ const ringDashOffset = computed(() =>
 .hf-progress--accent .hf-progress__fill,
 .hf-progress--accent .hf-ring__fill {
   background: var(--accent);
-  stroke: var(--accent);
+  stroke: var(--accent-text);
 }
 .hf-progress--accent .hf-ring__bg {
-  stroke: rgba(var(--accent-rgb), 0.1);
+  stroke: rgba(var(--accent-text-rgb), 0.1);
 }
 /* success 绿 */
 .hf-progress--success .hf-progress__fill,

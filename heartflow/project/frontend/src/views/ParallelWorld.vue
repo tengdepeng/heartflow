@@ -683,7 +683,7 @@ onMounted(() => { pw.load(); loadCapsules(); loadDreams(); parallelWorld.load() 
   display: block;
   font-size: var(--hf-f-xl);
   font-weight: var(--hf-fw-medium);
-  color: var(--accent);
+  color: var(--accent-text);
   line-height: 1.2;
 }
 
@@ -691,7 +691,7 @@ onMounted(() => { pw.load(); loadCapsules(); loadDreams(); parallelWorld.load() 
   display: block;
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-medium);
-  color: var(--accent);
+  color: var(--accent-text);
   line-height: 1.3;
 }
 
@@ -718,7 +718,7 @@ onMounted(() => { pw.load(); loadCapsules(); loadDreams(); parallelWorld.load() 
   display: block;
   font-size: var(--hf-f-3xl);
   font-weight: var(--hf-fw-semibold);
-  color: var(--accent);
+  color: var(--accent-text);
   line-height: 1.15;
 }
 
@@ -740,7 +740,7 @@ section {
 .pw-section-title {
   font-size: var(--hf-f-md);
   font-weight: var(--hf-fw-medium);
-  color: var(--accent);
+  color: var(--accent-text);
   margin: 0 0 var(--hf-s-xs);
   letter-spacing: 2px;
 }
@@ -973,7 +973,7 @@ section {
 }
 
 .pw-fork-path.chosen .pw-fork-path-arrow {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .pw-fork-path.unchosen .pw-fork-path-arrow {
@@ -1049,7 +1049,7 @@ section {
 .pw-fork-gen-btn:hover {
   background: rgba(var(--accent-rgb), 0.08);
   border-color: rgba(var(--accent-rgb), 0.3);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .pw-fork-del {
@@ -1263,7 +1263,7 @@ section {
 
 .pw-capsule-ready-badge {
   font-size: var(--hf-f-micro);
-  color: var(--accent);
+  color: var(--accent-text);
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   background: rgba(var(--accent-rgb), 0.1);
   border: 1px solid rgba(var(--accent-rgb), 0.2);
@@ -1449,7 +1449,7 @@ section {
   display: block;
   margin-top: var(--hf-s-xxs);
   font-size: var(--hf-f-micro);
-  color: rgba(var(--accent-rgb), 0.6);
+  color: rgba(var(--accent-text-rgb), 0.6);
 }
 
 
@@ -1459,7 +1459,7 @@ section {
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.25);
   background: rgba(var(--accent-rgb), 0.08);
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;

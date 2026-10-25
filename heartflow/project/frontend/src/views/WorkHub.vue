@@ -657,7 +657,7 @@ function removeBreak(id: string) {
 .overview-num {
   font-size: var(--hf-f-xl);
   font-weight: var(--hf-fw-semibold);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .overview-label {
   font-size: var(--hf-f-xs);
@@ -685,7 +685,7 @@ function removeBreak(id: string) {
 .stat-num {
   font-size: var(--hf-f-xl);
   font-weight: var(--hf-fw-semibold);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .stat-label {
   font-size: var(--hf-f-xs);
@@ -718,7 +718,7 @@ function removeBreak(id: string) {
 .tab.active {
   background: rgba(var(--accent-rgb), 0.12);
   border-color: rgba(var(--accent-rgb), 0.28);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 /* ---- 区块通用 ---- */
@@ -761,7 +761,7 @@ section h3 {
 .filter-btn.active {
   background: rgba(var(--accent-rgb), 0.10);
   border-color: rgba(var(--accent-rgb), 0.22);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 /* ---- 分组区块 ---- */
@@ -820,7 +820,7 @@ section h3 {
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.25);
   background: rgba(var(--accent-rgb), 0.08);
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
@@ -935,7 +935,7 @@ section h3 {
 .net-summary-count {
   font-size: var(--hf-f-xs);
   font-weight: var(--hf-fw-semibold);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 /* === Entrance Animation === */

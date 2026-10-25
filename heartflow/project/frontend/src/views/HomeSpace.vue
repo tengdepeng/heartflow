@@ -810,7 +810,7 @@ onUnmounted(() => disable3D())
 }
 
 .scene-tab.active {
-  color: var(--atmos-color, var(--accent));
+  color: var(--atmos-color, var(--accent-text));
 }
 
 .scene-tab-icon {
@@ -963,7 +963,7 @@ onUnmounted(() => disable3D())
 }
 
 .status-card:hover .status-value {
-  color: var(--atmos-color, var(--accent));
+  color: var(--atmos-color, var(--accent-text));
 }
 
 .status-label {

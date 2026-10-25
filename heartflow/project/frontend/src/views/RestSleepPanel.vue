@@ -422,7 +422,7 @@ onMounted(() => {
   background: rgba(122, 184, 122, 0.1);
   border: 1px solid rgba(122, 184, 122, 0.2);
   border-radius: var(--hf-r-xs);
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: var(--hf-f-xs);
   cursor: pointer;
   transition: all var(--hf-motion-md) var(--hf-ease-base);
@@ -654,7 +654,7 @@ onMounted(() => {
 .sac-toggle--on {
   background: rgba(122, 184, 122, 0.15);
   border-color: rgba(122, 184, 122, 0.3);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .sac-body {
@@ -731,7 +731,7 @@ onMounted(() => {
 /* ---- 睡眠卫生 ---- */
 .shs-score {
   font-size: var(--hf-f-xs);
-  color: var(--accent);
+  color: var(--accent-text);
   margin-left: var(--hf-s-sm);
   font-weight: var(--hf-fw-light);
 }
@@ -779,7 +779,7 @@ onMounted(() => {
 }
 
 .shy-item--checked .shy-check {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .shy-content {
@@ -827,7 +827,7 @@ onMounted(() => {
 
 .shy-impact--low {
   background: rgba(122, 184, 122, 0.1);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 /* ---- 响应式 ---- */

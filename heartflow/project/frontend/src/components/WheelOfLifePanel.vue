@@ -284,29 +284,29 @@ const ariaScores = computed(() => dims.value.map((d) => `${d.label} ${current.va
 
 .wol-ring {
   fill: none;
-  stroke: rgba(var(--accent-rgb), 0.1);
+  stroke: rgba(var(--accent-text-rgb), 0.1);
   stroke-width: 1;
 }
 
 .wol-axis {
-  stroke: rgba(var(--accent-rgb), 0.12);
+  stroke: rgba(var(--accent-text-rgb), 0.12);
   stroke-width: 1;
 }
 
 .wol-shape {
-  fill: rgba(var(--accent-rgb), 0.16);
-  stroke: var(--accent);
+  fill: rgba(var(--accent-text-rgb), 0.16);
+  stroke: var(--accent-text);
   stroke-width: 1.4;
   stroke-linejoin: round;
 }
 
 .wol-dot {
-  fill: var(--accent);
+  fill: var(--accent-text);
 }
 
 .wol-label {
   font-size: var(--hf-f-micro);
-  fill: rgba(var(--accent-rgb), 0.6);
+  fill: rgba(var(--accent-text-rgb), 0.6);
 }
 
 .wol-dims {

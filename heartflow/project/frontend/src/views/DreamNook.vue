@@ -334,7 +334,7 @@ section h3 {
   display: block;
   font-size: var(--hf-f-xl);
   font-weight: var(--hf-fw-semibold);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .stat-label {
   font-size: var(--hf-f-xs);
@@ -399,7 +399,7 @@ section h3 {
   border-radius: var(--hf-r-xs);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
   background: transparent;
-  color: var(--accent);
+  color: var(--accent-text);
   cursor: pointer;
   font-size: var(--hf-f-base);
   transition: background var(--hf-motion-md);
@@ -418,7 +418,7 @@ section h3 {
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-md);
   background: rgba(var(--accent-rgb), 0.12);
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: var(--hf-f-xs);
   display: inline-flex;
   align-items: center;
@@ -447,7 +447,7 @@ section h3 {
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.3);
   background: rgba(var(--accent-rgb), 0.1);
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
@@ -554,7 +554,7 @@ section h3 {
 }
 .tiny-btn.archive-btn:hover {
   background: rgba(var(--accent-rgb), 0.08);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .tiny-btn.restore-btn {
   border-color: rgba(var(--success-rgb), 0.15);

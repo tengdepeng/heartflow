@@ -778,13 +778,13 @@ watch(() => [hall.books.value.length, hall.sessions.value.length], emitReadingSi
 .overview-num {
   font-size: var(--hf-f-lg);
   font-weight: var(--hf-fw-medium);
-  color: var(--accent);
+  color: var(--accent-text);
   line-height: 1.2;
 }
 
 .overview-label {
   font-size: var(--hf-f-micro);
-  color: rgba(var(--accent-rgb), 0.35);
+  color: rgba(var(--accent-text-rgb), 0.35);
   letter-spacing: 1px;
   white-space: nowrap;
 }
@@ -823,7 +823,7 @@ watch(() => [hall.books.value.length, hall.sessions.value.length], emitReadingSi
 .rh-tab.active {
   background: rgba(var(--accent-rgb), 0.1);
   border-color: rgba(var(--accent-rgb), 0.2);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 /* ---- 面板通用 ---- */
@@ -876,7 +876,7 @@ watch(() => [hall.books.value.length, hall.sessions.value.length], emitReadingSi
   border: 1px solid rgba(var(--accent-rgb), 0.2);
   border-radius: var(--hf-r-sm);
   background: rgba(var(--accent-rgb), 0.08);
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
@@ -989,7 +989,7 @@ watch(() => [hall.books.value.length, hall.sessions.value.length], emitReadingSi
 
 .rh-export-hint {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.5);
+  color: rgba(var(--accent-text-rgb), 0.5);
 }
 
 .rh-export-actions {
@@ -1046,7 +1046,7 @@ watch(() => [hall.books.value.length, hall.sessions.value.length], emitReadingSi
 .rh-excerpt-note {
   font-size: var(--hf-f-sm);
   line-height: 1.5;
-  color: var(--accent);
+  color: var(--accent-text);
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-xs);
   background: rgba(var(--accent-rgb), 0.06);
@@ -1101,7 +1101,7 @@ watch(() => [hall.books.value.length, hall.sessions.value.length], emitReadingSi
 .rh-mark-chip.active {
   border-color: rgba(var(--accent-rgb), 0.45);
   background: rgba(var(--accent-rgb), 0.12);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .rh-mark-dot {
@@ -1172,7 +1172,7 @@ watch(() => [hall.books.value.length, hall.sessions.value.length], emitReadingSi
   display: block;
   font-size: var(--hf-f-2xl);
   font-weight: var(--hf-fw-medium);
-  color: var(--accent);
+  color: var(--accent-text);
   margin-bottom: var(--hf-s-xs);
   line-height: 1.2;
 }
@@ -1191,7 +1191,7 @@ watch(() => [hall.books.value.length, hall.sessions.value.length], emitReadingSi
 .rh-insights-title {
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-medium);
-  color: var(--accent);
+  color: var(--accent-text);
   margin: 0 0 var(--hf-s-sm);
   letter-spacing: 1px;
 }
@@ -1211,7 +1211,7 @@ watch(() => [hall.books.value.length, hall.sessions.value.length], emitReadingSi
   margin: 0 0 var(--hf-s-md);
   font-size: var(--hf-f-base);
   letter-spacing: 2px;
-  color: rgba(var(--accent-rgb), 0.6);
+  color: rgba(var(--accent-text-rgb), 0.6);
 }
 
 
@@ -1233,11 +1233,11 @@ watch(() => [hall.books.value.length, hall.sessions.value.length], emitReadingSi
 
 .climate-room {
   flex: 0 0 72px;
-  color: rgba(var(--accent-rgb), 0.75);
+  color: rgba(var(--accent-text-rgb), 0.75);
 }
 
 .climate-signal {
-  color: rgba(var(--accent-rgb), 0.9);
+  color: rgba(var(--accent-text-rgb), 0.9);
 }
 
 /* ---- 对话框 ---- */
@@ -1389,7 +1389,7 @@ watch(() => [hall.books.value.length, hall.sessions.value.length], emitReadingSi
 
   .flow-btn {
     background: rgba(var(--accent-rgb), 0.16);
-    color: var(--accent);
+    color: var(--accent-text);
     border-color: rgba(var(--accent-rgb), 0.28);
   }
   .flow-hint {

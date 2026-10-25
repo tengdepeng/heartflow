@@ -402,11 +402,11 @@ const donutSegments = computed(() => {
   height: auto;
 }
 .rip-edge {
-  stroke: var(--accent);
+  stroke: var(--accent-text);
   stroke-width: 1;
 }
 .rip-self {
-  fill: var(--accent);
+  fill: var(--accent-text);
   opacity: 0.9;
 }
 .rip-self-label {
@@ -590,22 +590,22 @@ const donutSegments = computed(() => {
 }
 .rip-radar-grid {
   fill: none;
-  stroke: rgba(var(--accent-rgb), 0.14);
+  stroke: rgba(var(--accent-text-rgb), 0.14);
   stroke-width: 0.6;
 }
 .rip-radar-axis {
-  stroke: rgba(var(--accent-rgb), 0.1);
+  stroke: rgba(var(--accent-text-rgb), 0.1);
   stroke-width: 0.6;
   opacity: 0.35;
 }
 .rip-radar-value {
-  fill: rgba(var(--accent-rgb), 0.16);
-  stroke: var(--accent);
+  fill: rgba(var(--accent-text-rgb), 0.16);
+  stroke: var(--accent-text);
   stroke-width: 1.4;
   stroke-linejoin: round;
 }
 .rip-radar-dot {
-  fill: var(--accent);
+  fill: var(--accent-text);
 }
 .rip-radar-dim {
   font-size: var(--hf-f-micro);
@@ -654,7 +654,7 @@ const donutSegments = computed(() => {
 }
 .rip-tier-track {
   fill: none;
-  stroke: rgba(var(--accent-rgb), 0.08);
+  stroke: rgba(var(--accent-text-rgb), 0.08);
   stroke-width: 16;
 }
 .rip-tier-arc {

@@ -169,11 +169,11 @@ function truncate(title: string): string {
 }
 .lvp-halo {
   fill: none;
-  stroke: rgba(var(--accent-rgb), 0.08);
+  stroke: rgba(var(--accent-text-rgb), 0.08);
   stroke-width: 1;
 }
 .lvp-vein {
-  stroke: rgba(var(--accent-rgb), 0.18);
+  stroke: rgba(var(--accent-text-rgb), 0.18);
   stroke-width: 1;
 }
 .lvp-node circle {

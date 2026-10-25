@@ -414,7 +414,7 @@ onMounted(() => {
 
 .orn-diamond {
   font-size: var(--hf-f-xs);
-  color: var(--accent);
+  color: var(--accent-text);
   opacity: 0.7;
 }
 
@@ -444,7 +444,7 @@ onMounted(() => {
 .vt-ov-value {
   font-size: var(--hf-f-xl);
   font-weight: var(--hf-fw-semibold);
-  color: var(--accent);
+  color: var(--accent-text);
   font-variant-numeric: tabular-nums;
 }
 
@@ -611,7 +611,7 @@ onMounted(() => {
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.2);
   background: rgba(var(--accent-rgb), 0.08);
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
@@ -752,7 +752,7 @@ onMounted(() => {
 .vt-asset-value {
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-medium);
-  color: var(--accent);
+  color: var(--accent-text);
   font-variant-numeric: tabular-nums;
 }
 
@@ -820,7 +820,7 @@ onMounted(() => {
 
 .vt-lock-hint {
   font-size: var(--hf-f-xs);
-  color: var(--accent);
+  color: var(--accent-text);
   opacity: 0.85;
   margin: var(--hf-s-xs) 0 var(--hf-s-md);
 }

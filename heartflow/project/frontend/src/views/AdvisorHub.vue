@@ -721,13 +721,13 @@ function onStickyPin(id: string) {
 .ah-overview-value {
   font-size: var(--hf-f-xl);
   font-weight: var(--hf-fw-medium);
-  color: var(--accent);
+  color: var(--accent-text);
   line-height: 1.1;
 }
 .ah-overview-label {
   font-size: var(--hf-f-micro);
   letter-spacing: 1px;
-  color: rgba(var(--accent-rgb), 0.4);
+  color: rgba(var(--accent-text-rgb), 0.4);
 }
 
 /* ---- Advisor grid ---- */
@@ -829,11 +829,11 @@ function onStickyPin(id: string) {
 }
 .a-role {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.45);
+  color: rgba(var(--accent-text-rgb), 0.45);
 }
 .a-personality {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.35);
+  color: rgba(var(--accent-text-rgb), 0.35);
 }
 
 /* ---- Affinity tier badge ---- */
@@ -867,7 +867,7 @@ function onStickyPin(id: string) {
   border: none;
   border-radius: var(--hf-r-xs);
   background: rgba(var(--accent-rgb), 0.08);
-  color: rgba(var(--accent-rgb), 0.45);
+  color: rgba(var(--accent-text-rgb), 0.45);
   cursor: pointer;
   font-size: var(--hf-f-xs);
   display: flex;
@@ -877,7 +877,7 @@ function onStickyPin(id: string) {
 }
 .a-actions button:hover {
   background: rgba(var(--accent-rgb), 0.15);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 /* ---- Action row ---- */
@@ -897,7 +897,7 @@ function onStickyPin(id: string) {
   border-radius: var(--hf-r-md);
   border: 1px dashed rgba(var(--accent-rgb), 0.25);
   background: rgba(var(--accent-rgb), 0.04);
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: var(--hf-f-base);
   font-family: inherit;
   cursor: pointer;
@@ -919,7 +919,7 @@ function onStickyPin(id: string) {
   border-radius: var(--hf-r-md);
   border: 1px solid rgba(var(--accent-rgb), 0.18);
   background: rgba(var(--accent-rgb), 0.04);
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: var(--hf-f-base);
   font-family: inherit;
   cursor: pointer;
@@ -977,7 +977,7 @@ function onStickyPin(id: string) {
 .ah-dialog-title {
   font-size: var(--hf-f-md);
   font-weight: var(--hf-fw-medium);
-  color: var(--accent);
+  color: var(--accent-text);
   letter-spacing: 2px;
   margin: 0;
 }
@@ -995,7 +995,7 @@ function onStickyPin(id: string) {
   transition: border-color var(--hf-motion-md);
 }
 .ah-form-input::placeholder {
-  color: rgba(var(--accent-rgb), 0.20);
+  color: rgba(var(--accent-text-rgb), 0.20);
 }
 .ah-form-input:focus {
   border-color: rgba(var(--accent-rgb), 0.30);
@@ -1037,7 +1037,7 @@ function onStickyPin(id: string) {
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.10);
   background: transparent;
-  color: rgba(var(--accent-rgb), 0.45);
+  color: rgba(var(--accent-text-rgb), 0.45);
   font-family: inherit;
   font-size: var(--hf-f-sm);
   cursor: pointer;
@@ -1045,7 +1045,7 @@ function onStickyPin(id: string) {
 }
 .ah-btn-cancel:hover {
   background: rgba(var(--accent-rgb), 0.06);
-  color: rgba(var(--accent-rgb), 0.65);
+  color: rgba(var(--accent-text-rgb), 0.65);
 }
 
 .ah-btn-save {
@@ -1094,7 +1094,7 @@ function onStickyPin(id: string) {
 }
 .ah-scheduler-heading {
   font-size: var(--hf-f-base);
-  color: rgba(var(--accent-rgb), 0.55);
+  color: rgba(var(--accent-text-rgb), 0.55);
   margin-bottom: var(--hf-s-md);
   letter-spacing: 1px;
 }
@@ -1108,7 +1108,7 @@ function onStickyPin(id: string) {
 .ah-aura-desc {
   font-size: var(--hf-f-xs);
   line-height: 1.6;
-  color: rgba(var(--accent-rgb), 0.38);
+  color: rgba(var(--accent-text-rgb), 0.38);
   margin: -4px 0 var(--hf-s-md);
 }
 
@@ -1186,7 +1186,7 @@ function onStickyPin(id: string) {
 }
 .ah-note-time {
   font-size: var(--hf-f-micro);
-  color: rgba(var(--accent-rgb), 0.3);
+  color: rgba(var(--accent-text-rgb), 0.3);
   margin-left: auto;
 }
 .ah-note-actions {
@@ -1226,7 +1226,7 @@ function onStickyPin(id: string) {
 .ah-sticky-toggle.active {
   background: rgba(var(--accent-rgb), 0.14);
   border-color: rgba(var(--accent-rgb), 0.32);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .ah-sticky-layer {
   position: fixed;
@@ -1262,7 +1262,7 @@ function onStickyPin(id: string) {
   transition: border-color var(--hf-motion-md);
 }
 .ah-command-input::placeholder {
-  color: rgba(var(--accent-rgb), 0.28);
+  color: rgba(var(--accent-text-rgb), 0.28);
 }
 .ah-command-input:focus {
   border-color: rgba(var(--accent-rgb), 0.32);
@@ -1340,11 +1340,11 @@ function onStickyPin(id: string) {
 }
 .ah-cmd-advisor {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.5);
+  color: rgba(var(--accent-text-rgb), 0.5);
 }
 .ah-cmd-status {
   font-size: var(--hf-f-micro);
-  color: rgba(var(--accent-rgb), 0.55);
+  color: rgba(var(--accent-text-rgb), 0.55);
   margin-left: auto;
   animation: cmd-pulse 1.4s var(--hf-ease-in-out) infinite;
 }
@@ -1360,7 +1360,7 @@ function onStickyPin(id: string) {
 }
 .ah-cmd-summary {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.72);
+  color: rgba(var(--accent-text-rgb), 0.72);
   margin: var(--hf-s-xs) 0 0;
   line-height: 1.5;
 }
@@ -1380,7 +1380,7 @@ function onStickyPin(id: string) {
 }
 .ah-cmd-strategy-label {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.5);
+  color: rgba(var(--accent-text-rgb), 0.5);
   letter-spacing: 1px;
 }
 .ah-cmd-strategy-chip {
@@ -1401,7 +1401,7 @@ function onStickyPin(id: string) {
 }
 .ah-cmd-strategy-reason {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.42);
+  color: rgba(var(--accent-text-rgb), 0.42);
   flex: 1 1 100%;
   padding-top: var(--hf-s-xs);
   border-top: 1px dashed rgba(var(--accent-rgb), 0.08);

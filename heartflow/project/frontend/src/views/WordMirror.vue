@@ -809,14 +809,14 @@ function analyzeWriting() {
   background: linear-gradient(90deg, transparent, rgba(var(--accent-rgb), 0.4), transparent);
 }
 .orn-diamond {
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: var(--hf-f-base);
   opacity: 0.6;
 }
 .header-kicker {
   text-align: center;
   font-size: var(--hf-f-xs);
-  color: var(--accent);
+  color: var(--accent-text);
   margin-bottom: var(--hf-s-xs);
   letter-spacing: 4px;
 }
@@ -825,7 +825,7 @@ function analyzeWriting() {
   font-size: var(--hf-f-2xl);
   font-weight: var(--hf-fw-medium);
   letter-spacing: 6px;
-  color: var(--accent);
+  color: var(--accent-text);
   margin-bottom: var(--hf-s-2xl);
 }
 
@@ -858,7 +858,7 @@ function analyzeWriting() {
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.3);
   background: rgba(var(--accent-rgb), 0.1);
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
@@ -900,7 +900,7 @@ section h3 {
   font-weight: var(--hf-fw-medium);
   transition: all var(--hf-motion-md);
   cursor: default;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .wm-star-word:hover {
   transform: scale(1.3);
@@ -929,7 +929,7 @@ section h3 {
   background: var(--card-bg);
   border: 1px solid rgba(var(--accent-rgb), 0.25);
   font-size: var(--hf-f-xs);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 /* ============== 书写节奏 ============== */
@@ -974,13 +974,13 @@ section h3 {
 }
 .evolve-words {
   font-size: var(--hf-f-base);
-  color: var(--accent);
+  color: var(--accent-text);
   letter-spacing: 2px;
 }
 .evolve-arrow {
   opacity: 0.3;
   font-size: var(--hf-f-xl);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 /* ============== 分析历史 ============== */
@@ -998,7 +998,7 @@ section h3 {
 }
 .hist-top {
   flex: 1;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .hist-mood {
   opacity: 0.5;
@@ -1023,7 +1023,7 @@ section h3 {
   font-weight: var(--hf-fw-medium);
   opacity: 0.8;
   letter-spacing: 1px;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .wm-stale-toggle {
   display: inline-block;
@@ -1032,18 +1032,18 @@ section h3 {
   border-radius: var(--hf-r-badge);
   border: 1px solid rgba(var(--accent-rgb), 0.2);
   background: transparent;
-  color: rgba(var(--accent-rgb), 0.5);
+  color: rgba(var(--accent-text-rgb), 0.5);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
   transition: all var(--hf-motion-md);
 }
 .wm-stale-toggle:hover {
-  color: var(--accent);
+  color: var(--accent-text);
   border-color: rgba(var(--accent-rgb), 0.4);
 }
 .wm-stale-toggle.active {
-  color: var(--accent);
+  color: var(--accent-text);
   border-color: rgba(var(--accent-rgb), 0.4);
   background: rgba(var(--accent-rgb), 0.08);
 }
@@ -1075,7 +1075,7 @@ section h3 {
 }
 .wm-review-title {
   font-size: var(--hf-f-sm);
-  color: var(--accent);
+  color: var(--accent-text);
   letter-spacing: 0.5px;
 }
 .wm-review-title b {
@@ -1116,7 +1116,7 @@ section h3 {
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.3);
   background: transparent;
-  color: var(--accent);
+  color: var(--accent-text);
   font-family: inherit;
   cursor: pointer;
   transition: background var(--hf-motion-md), border-color var(--hf-motion-md);
@@ -1145,13 +1145,13 @@ section h3 {
   display: block;
   font-size: var(--hf-f-xl);
   font-weight: var(--hf-fw-semibold);
-  color: var(--accent);
+  color: var(--accent-text);
   line-height: 1.3;
 }
 .wm-stat-label {
   display: block;
   font-size: var(--hf-f-micro);
-  color: rgba(var(--accent-rgb), 0.6);
+  color: rgba(var(--accent-text-rgb), 0.6);
   margin-top: var(--hf-s-xxs);
   opacity: 0.7;
 }
@@ -1181,7 +1181,7 @@ section h3 {
   border-color: rgba(var(--accent-rgb), 0.4);
 }
 .wm-form-input::placeholder {
-  color: rgba(var(--accent-rgb), 0.3);
+  color: rgba(var(--accent-text-rgb), 0.3);
 }
 
 /* ============== 搜索和筛选 ============== */
@@ -1210,7 +1210,7 @@ section h3 {
   border-color: rgba(var(--accent-rgb), 0.4);
 }
 .wm-search-input::placeholder {
-  color: rgba(var(--accent-rgb), 0.3);
+  color: rgba(var(--accent-text-rgb), 0.3);
 }
 .wm-filter-select {
   padding: var(--hf-s-xs) var(--hf-s-sm);
@@ -1262,7 +1262,7 @@ section h3 {
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-md);
   background: rgba(var(--accent-rgb), 0.15);
-  color: var(--accent);
+  color: var(--accent-text);
   min-width: 20px;
   text-align: center;
 }
@@ -1270,7 +1270,7 @@ section h3 {
   font-size: var(--hf-f-xs);
   opacity: 0.4;
   transition: transform var(--hf-motion-md);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .group-body {
   display: flex;
@@ -1315,7 +1315,7 @@ section h3 {
 }
 .fav-badge {
   font-size: var(--hf-f-xs);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .card-def {
   font-size: var(--hf-f-xs);
@@ -1337,14 +1337,14 @@ section h3 {
 }
 .star {
   font-size: var(--hf-f-sm);
-  color: rgba(var(--accent-rgb), 0.15);
+  color: rgba(var(--accent-text-rgb), 0.15);
   transition: color var(--hf-motion-sm);
 }
 .star.filled {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .star-row:hover .star {
-  color: rgba(var(--accent-rgb), 0.4);
+  color: rgba(var(--accent-text-rgb), 0.4);
 }
 .star-row:hover .star.filled {
   color: #e8c39e;
@@ -1363,7 +1363,7 @@ section h3 {
   border-radius: 50%;
   border: none;
   background: rgba(var(--accent-rgb), 0.08);
-  color: rgba(var(--accent-rgb), 0.3);
+  color: rgba(var(--accent-text-rgb), 0.3);
   cursor: pointer;
   font-size: var(--hf-f-xs);
   display: flex;
@@ -1378,17 +1378,17 @@ section h3 {
 .wm-fav-btn {
   background: none;
   border: none;
-  color: rgba(var(--accent-rgb), 0.25);
+  color: rgba(var(--accent-text-rgb), 0.25);
   cursor: pointer;
   font-size: var(--hf-f-base);
   padding: var(--hf-s-xxs) var(--hf-s-xs);
   transition: all var(--hf-motion-md);
 }
 .wm-fav-btn:hover {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .wm-fav-btn.active {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 /* 已迁共享 EmptyState */
 
@@ -1434,7 +1434,7 @@ section h3 {
   border: none;
   border-radius: var(--hf-r-sm);
   background: transparent;
-  color: rgba(var(--accent-rgb), 0.45);
+  color: rgba(var(--accent-text-rgb), 0.45);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
@@ -1442,11 +1442,11 @@ section h3 {
   white-space: nowrap;
 }
 .wm-tab:hover {
-  color: rgba(var(--accent-rgb), 0.7);
+  color: rgba(var(--accent-text-rgb), 0.7);
 }
 .wm-tab.active {
   background: rgba(var(--accent-rgb), 0.12);
-  color: var(--accent);
+  color: var(--accent-text);
   font-weight: var(--hf-fw-medium);
 }
 
@@ -1481,7 +1481,7 @@ section h3 {
   border: 1px solid rgba(var(--accent-rgb), 0.12);
   font-size: var(--hf-f-sm);
   font-weight: var(--hf-fw-medium);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .wm-assoc-node.node-seed {
   border-color: rgba(var(--accent-rgb), 0.35);
@@ -1512,7 +1512,7 @@ section h3 {
   font-size: var(--hf-f-xs);
 }
 .edge-source, .edge-target {
-  color: var(--accent);
+  color: var(--accent-text);
   font-weight: var(--hf-fw-medium);
 }
 .edge-arrow {
@@ -1544,7 +1544,7 @@ section h3 {
 .cluster-center {
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-semibold);
-  color: var(--accent);
+  color: var(--accent-text);
   display: block;
   margin-bottom: var(--hf-s-xxs);
 }
@@ -1564,7 +1564,7 @@ section h3 {
   border-radius: var(--hf-r-xs);
   background: rgba(var(--accent-rgb), 0.08);
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.7);
+  color: rgba(var(--accent-text-rgb), 0.7);
 }
 
 /* ============== 写作增强 ============== */
@@ -1589,7 +1589,7 @@ section h3 {
   display: block;
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-medium);
-  color: var(--accent);
+  color: var(--accent-text);
   margin-bottom: var(--hf-s-xs);
 }
 .tpl-desc {
@@ -1601,7 +1601,7 @@ section h3 {
 }
 .tpl-difficulty {
   font-size: var(--hf-f-micro);
-  color: rgba(var(--accent-rgb), 0.4);
+  color: rgba(var(--accent-text-rgb), 0.4);
 }
 .tpl-detail-desc {
   font-size: var(--hf-f-xs);
@@ -1619,7 +1619,7 @@ section h3 {
   border-radius: var(--hf-r-xs);
   background: rgba(var(--accent-rgb), 0.08);
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.7);
+  color: rgba(var(--accent-text-rgb), 0.7);
 }
 .tpl-prompts {
   display: flex;
@@ -1657,7 +1657,7 @@ section h3 {
 .score-number {
   font-size: var(--hf-f-xl);
   font-weight: var(--hf-fw-bold);
-  color: var(--accent);
+  color: var(--accent-text);
   line-height: 1;
 }
 .score-label {
@@ -1676,7 +1676,7 @@ section h3 {
   align-items: center;
   gap: var(--hf-s-xs);
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.6);
+  color: rgba(var(--accent-text-rgb), 0.6);
 }
 .score-bar {
   flex: 1;
@@ -1722,7 +1722,7 @@ section h3 {
 }
 .sug-type {
   font-weight: var(--hf-fw-medium);
-  color: var(--accent);
+  color: var(--accent-text);
   white-space: nowrap;
 }
 .sug-msg {
@@ -1757,7 +1757,7 @@ section h3 {
   display: block;
   font-size: var(--hf-f-md);
   font-weight: var(--hf-fw-semibold);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .wm-profile-tags {
   display: flex;

@@ -471,7 +471,7 @@ useEscapeDismiss(() => store.showAddEvolution, () => { store.showAddEvolution = 
   width: 100%;
   max-width: 500px;
   height: 100%;
-  color: var(--accent);
+  color: var(--accent-text);
   opacity: 0.5;
 }
 
@@ -546,7 +546,7 @@ useEscapeDismiss(() => store.showAddEvolution, () => { store.showAddEvolution = 
 }
 
 .bc-link:hover {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .bc-sep {
@@ -556,7 +556,7 @@ useEscapeDismiss(() => store.showAddEvolution, () => { store.showAddEvolution = 
 }
 
 .bc-current {
-  color: var(--accent);
+  color: var(--accent-text);
   opacity: 0.8;
   letter-spacing: 0.5px;
 }
@@ -793,7 +793,7 @@ useEscapeDismiss(() => store.showAddEvolution, () => { store.showAddEvolution = 
 .bcc-progress-label {
   font-size: var(--hf-f-xs);
   font-weight: var(--hf-fw-medium);
-  color: var(--accent);
+  color: var(--accent-text);
   flex-shrink: 0;
   min-width: 32px;
   text-align: right;
@@ -837,7 +837,7 @@ useEscapeDismiss(() => store.showAddEvolution, () => { store.showAddEvolution = 
 .bcc-tag-proficiency {
   font-size: var(--hf-f-micro);
   opacity: 0.5;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 
@@ -936,7 +936,7 @@ useEscapeDismiss(() => store.showAddEvolution, () => { store.showAddEvolution = 
 }
 
 .be-level--new {
-  color: var(--accent);
+  color: var(--accent-text);
   background: rgba(160, 124, 140, 0.12);
   border: 1px solid rgba(160, 124, 140, 0.2);
 }
@@ -948,7 +948,7 @@ useEscapeDismiss(() => store.showAddEvolution, () => { store.showAddEvolution = 
   border-radius: var(--hf-r-sm);
   font-size: var(--hf-f-xs);
   font-weight: var(--hf-fw-medium);
-  color: var(--accent);
+  color: var(--accent-text);
   background: rgba(160, 124, 140, 0.1);
   border: 1px solid rgba(160, 124, 140, 0.15);
   cursor: pointer;
@@ -1257,7 +1257,7 @@ useEscapeDismiss(() => store.showAddEvolution, () => { store.showAddEvolution = 
 }
 
 .bag-modal-add-item:hover {
-  color: var(--accent);
+  color: var(--accent-text);
   border-color: rgba(160, 124, 140, 0.25);
   background: rgba(160, 124, 140, 0.08);
 }
@@ -1601,7 +1601,7 @@ select.bef-input {
 }
 
 .bcm-proficiency {
-  color: var(--bcm-color, var(--accent));
+  color: var(--bcm-color, var(--accent-text));
   font-weight: var(--hf-fw-medium);
   opacity: 0.8;
 }

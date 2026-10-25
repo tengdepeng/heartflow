@@ -1080,7 +1080,7 @@ function pct(n: number): number {
   background: linear-gradient(90deg, transparent, rgba(var(--accent-rgb), 0.35), transparent);
 }
 .orn-diamond {
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: var(--hf-f-micro);
   opacity: 0.7;
 }
@@ -1185,7 +1185,7 @@ function pct(n: number): number {
 .tab-btn.active {
   background: rgba(var(--accent-rgb), 0.1);
   border-color: rgba(var(--accent-rgb), 0.2);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 /* ---- 领域筛选 ---- */
@@ -1239,7 +1239,7 @@ function pct(n: number): number {
 .stars-canvas { position: relative; height: 100%; z-index: var(--hf-z-raised); }
 .dome-star {
   position: absolute;
-  color: var(--accent);
+  color: var(--accent-text);
   animation: star-twinkle 3s var(--hf-ease-in-out) infinite;
   cursor: pointer;
   transition: text-shadow var(--hf-motion-xl), transform var(--hf-motion-xl);
@@ -1285,7 +1285,7 @@ function pct(n: number): number {
 }
 .btn-add-sm:hover {
   background: var(--bg-card-hover);
-  color: var(--accent);
+  color: var(--accent-text);
   border-color: rgba(var(--accent-rgb), 0.25);
 }
 
@@ -1504,7 +1504,7 @@ function pct(n: number): number {
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.2);
   background: rgba(var(--accent-rgb), 0.1);
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
@@ -1851,7 +1851,7 @@ function pct(n: number): number {
   border-radius: var(--hf-r-xs);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
   background: rgba(var(--accent-rgb), 0.08);
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
@@ -1984,13 +1984,13 @@ function pct(n: number): number {
   transition: color var(--hf-motion-sm);
 }
 .ms-check:hover {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .ms-check:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
   border-radius: var(--hf-r-xs);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .milestone-row.done .ms-check {
   color: rgba(var(--success-rgb), 0.7);
@@ -2028,7 +2028,7 @@ function pct(n: number): number {
   border-radius: var(--hf-r-xs);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
   background: rgba(var(--accent-rgb), 0.06);
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: var(--hf-f-base);
   cursor: pointer;
   display: flex;

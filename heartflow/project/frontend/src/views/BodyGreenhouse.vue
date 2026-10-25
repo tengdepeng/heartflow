@@ -1072,7 +1072,7 @@ const recentLogs = computed(() =>
   border-radius: var(--hf-r-xs);
   border: 1px solid rgba(var(--accent-rgb), 0.3);
   background: rgba(var(--accent-rgb), 0.1);
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
@@ -1612,7 +1612,7 @@ const recentLogs = computed(() =>
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.2);
   background: transparent;
-  color: rgba(var(--accent-rgb), 0.5);
+  color: rgba(var(--accent-text-rgb), 0.5);
   font-family: inherit;
   cursor: pointer;
   transition: color var(--hf-motion-md), border-color var(--hf-motion-md);
@@ -1620,7 +1620,7 @@ const recentLogs = computed(() =>
   min-height: var(--hf-ctrl-mini);
 }
 .bg-hide:hover {
-  color: var(--accent);
+  color: var(--accent-text);
   border-color: rgba(var(--accent-rgb), 0.4);
 }
 .bg-stage {
@@ -1644,7 +1644,7 @@ const recentLogs = computed(() =>
 .bg-phase {
   position: absolute;
   font-size: var(--hf-f-sm);
-  color: var(--accent);
+  color: var(--accent-text);
   letter-spacing: 2px;
   opacity: 0;
 }

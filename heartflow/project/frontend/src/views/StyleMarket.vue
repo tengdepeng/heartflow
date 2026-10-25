@@ -296,7 +296,7 @@ function handleImport(event: Event) {
 .sm-overview-value {
   font-size: var(--hf-f-2xl);
   font-weight: var(--hf-fw-light);
-  color: var(--accent);
+  color: var(--accent-text);
   line-height: 1.2;
   margin-bottom: var(--hf-s-xs);
 }
@@ -317,7 +317,7 @@ function handleImport(event: Event) {
 .sm-section-title {
   font-size: var(--hf-f-sm);
   font-weight: var(--hf-fw-medium);
-  color: var(--accent);
+  color: var(--accent-text);
   margin: 0 0 var(--hf-s-lg);
   letter-spacing: 2px;
   text-transform: uppercase;

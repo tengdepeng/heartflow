@@ -1135,13 +1135,13 @@ function onThresholdChange(e: Event): void {
 
 .orn-diamond {
   font-size: var(--hf-f-micro);
-  color: var(--accent);
+  color: var(--accent-text);
   opacity: 0.5;
 }
 
 .header-seal {
   font-size: var(--hf-f-5xl);
-  color: var(--accent);
+  color: var(--accent-text);
   opacity: 0.3;
   margin-bottom: var(--hf-s-md);
   animation: float 5s var(--hf-ease-in-out) infinite;
@@ -1161,7 +1161,7 @@ function onThresholdChange(e: Event): void {
   padding: var(--hf-s-xxs) var(--hf-s-md);
   border-radius: var(--hf-r-pill);
   background: rgba(var(--accent-rgb), 0.1);
-  color: var(--accent);
+  color: var(--accent-text);
   border: 1px solid rgba(var(--accent-rgb), 0.15);
   letter-spacing: 1px;
 }
@@ -1264,7 +1264,7 @@ function onThresholdChange(e: Event): void {
 
 .sigil-mark {
   font-size: var(--hf-f-xs);
-  color: var(--accent);
+  color: var(--accent-text);
   opacity: 0.4;
 }
 
@@ -1280,7 +1280,7 @@ function onThresholdChange(e: Event): void {
 
 .section-header-icon {
   font-size: var(--hf-icon-md);
-  color: var(--accent);
+  color: var(--accent-text);
   opacity: 0.5;
   margin-top: var(--hf-s-xxs);
 }
@@ -1387,7 +1387,7 @@ function onThresholdChange(e: Event): void {
 
 .pillar-number {
   font-size: var(--hf-f-xs);
-  color: var(--accent);
+  color: var(--accent-text);
   opacity: 0.5;
   letter-spacing: 2px;
   margin-bottom: var(--hf-s-md);
@@ -1408,7 +1408,7 @@ function onThresholdChange(e: Event): void {
 .pillar-title {
   font-size: var(--hf-f-lg);
   font-weight: var(--hf-fw-semibold);
-  color: var(--accent);
+  color: var(--accent-text);
   margin-bottom: var(--hf-s-sm);
   font-family: var(--font-heading-zh);
 }
@@ -1430,7 +1430,7 @@ function onThresholdChange(e: Event): void {
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-xs);
   background: rgba(var(--accent-rgb), 0.08);
-  color: var(--accent);
+  color: var(--accent-text);
   letter-spacing: 1px;
   opacity: 0.5;
 }
@@ -1533,12 +1533,12 @@ function onThresholdChange(e: Event): void {
 
 .filter-chip:hover {
   border-color: var(--accent);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .filter-chip.active {
   background: rgba(var(--accent-rgb), 0.15);
-  color: var(--accent);
+  color: var(--accent-text);
   border-color: rgba(var(--accent-rgb), 0.3);
 }
 
@@ -1583,7 +1583,7 @@ function onThresholdChange(e: Event): void {
 .scroll-item-number {
   font-size: var(--hf-f-sm);
   font-weight: var(--hf-fw-semibold);
-  color: var(--accent);
+  color: var(--accent-text);
   white-space: nowrap;
   min-width: 65px;
   font-family: var(--font-heading-zh);
@@ -1600,7 +1600,7 @@ function onThresholdChange(e: Event): void {
 
 .type-value {
   background: rgba(var(--accent-rgb), 0.12);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .type-behavior {
   background: rgba(90, 184, 160, 0.12);
@@ -1640,7 +1640,7 @@ function onThresholdChange(e: Event): void {
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
   background: rgba(var(--accent-rgb), 0.1);
-  color: var(--accent);
+  color: var(--accent-text);
   font-weight: var(--hf-fw-medium);
   margin-left: var(--hf-s-xs);
   vertical-align: middle;
@@ -1758,13 +1758,13 @@ function onThresholdChange(e: Event): void {
 
 .stylus-btn-primary {
   background: rgba(var(--accent-rgb), 0.12);
-  color: var(--accent);
+  color: var(--accent-text);
   border-color: rgba(var(--accent-rgb), 0.2);
 }
 
 .stylus-btn-primary:hover {
   background: rgba(var(--accent-rgb), 0.2);
-  color: var(--accent);
+  color: var(--accent-text);
   border-color: rgba(var(--accent-rgb), 0.35);
 }
 
@@ -1807,7 +1807,7 @@ function onThresholdChange(e: Event): void {
 }
 
 .scroll-item-btn.active {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .btn-glow {
@@ -1819,7 +1819,7 @@ function onThresholdChange(e: Event): void {
 }
 
 .scroll-item-btn--edit:hover {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .scroll-item-btn--delete:hover {
@@ -1898,7 +1898,7 @@ function onThresholdChange(e: Event): void {
 }
 
 .confirm-text strong {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 /* ---- 表单 ---- */
@@ -1990,7 +1990,7 @@ function onThresholdChange(e: Event): void {
 .type-option.selected {
   border-color: rgba(var(--accent-rgb), 0.3);
   background: rgba(var(--accent-rgb), 0.1);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .tracking-config {
@@ -2325,7 +2325,7 @@ function onThresholdChange(e: Event): void {
 
 .effect-toggle:hover {
   background: rgba(var(--accent-rgb), 0.06);
-  color: var(--accent);
+  color: var(--accent-text);
   border-color: rgba(var(--accent-rgb), 0.2);
 }
 
@@ -2380,7 +2380,7 @@ function onThresholdChange(e: Event): void {
 
 .badge-adjust {
   background: rgba(var(--accent-rgb), 0.12);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .effect-preview-target {
@@ -2539,7 +2539,7 @@ function onThresholdChange(e: Event): void {
   transition: color var(--hf-motion-md) var(--hf-ease-base);
 }
 .neutral-tag-del:hover {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .neutral-ext-add {
@@ -2574,7 +2574,7 @@ function onThresholdChange(e: Event): void {
   border: 1px solid rgba(var(--accent-rgb), 0.3);
   border-radius: var(--hf-r-sm);
   background: rgba(var(--accent-rgb), 0.1);
-  color: var(--accent);
+  color: var(--accent-text);
   cursor: pointer;
   transition: background var(--hf-motion-md) var(--hf-ease-base);
 }

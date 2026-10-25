@@ -364,15 +364,15 @@ const viewBox = '0 0 260 230'
 }
 .tlr-grid {
   fill: none;
-  stroke: rgba(var(--accent-rgb), 0.18);
+  stroke: rgba(var(--accent-text-rgb), 0.18);
   stroke-width: 1;
 }
 .tlr-axis {
-  stroke: rgba(var(--accent-rgb), 0.12);
+  stroke: rgba(var(--accent-text-rgb), 0.12);
   stroke-width: 1;
 }
 .tlr-value {
-  fill: rgba(var(--accent-rgb), 0.16);
+  fill: rgba(var(--accent-text-rgb), 0.16);
   stroke: var(--tlr-accent);
   stroke-width: 1.5;
   stroke-linejoin: round;

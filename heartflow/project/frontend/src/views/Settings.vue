@@ -1928,7 +1928,7 @@ const astrolabeSearchStyles = ASTROLABE_SEARCH_STYLES
 }
 .tax-grip:hover {
   opacity: 0.95;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .tax-group-row.is-dragging {
   opacity: 0.55;
@@ -1987,7 +1987,7 @@ const astrolabeSearchStyles = ASTROLABE_SEARCH_STYLES
   border: 1px dashed rgba(var(--accent-rgb), 0.35);
   border-radius: var(--hf-r-sm);
   background: transparent;
-  color: var(--accent);
+  color: var(--accent-text);
   cursor: pointer;
   font-size: var(--hf-f-sm);
   transition: all var(--hf-motion-md) var(--hf-ease-base);

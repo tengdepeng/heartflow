@@ -1140,7 +1140,7 @@ section h3 {
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.2);
   background: transparent;
-  color: rgba(var(--accent-rgb), 0.55);
+  color: rgba(var(--accent-text-rgb), 0.55);
   font-family: inherit;
   cursor: pointer;
   transition: all var(--hf-motion-md);

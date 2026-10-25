@@ -339,7 +339,7 @@ function soundscapeLabel(soundscape: string): string {
 .ritual-cat-btn--active {
   background: rgba(122, 184, 122, 0.1);
   border-color: rgba(122, 184, 122, 0.25);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .rcb-icon {
@@ -425,7 +425,7 @@ function soundscapeLabel(soundscape: string): string {
 
 .rc-recovery {
   font-size: var(--hf-f-xs);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .rc-tags {
@@ -454,7 +454,7 @@ function soundscapeLabel(soundscape: string): string {
   background: rgba(122, 184, 122, 0.15);
   border: 1px solid rgba(122, 184, 122, 0.25);
   border-radius: var(--hf-r-xs);
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
@@ -555,7 +555,7 @@ function soundscapeLabel(soundscape: string): string {
 }
 
 .ritual-step--active .rs-action {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .rs-desc {
@@ -701,7 +701,7 @@ function soundscapeLabel(soundscape: string): string {
 }
 
 .cal-day--today {
-  color: var(--accent);
+  color: var(--accent-text);
   font-weight: var(--hf-fw-medium);
 }
 

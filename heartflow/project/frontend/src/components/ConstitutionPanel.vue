@@ -413,7 +413,7 @@ async function restart(): Promise<void> {
   fill: rgba(var(--text-primary-rgb), 0.5);
 }
 .cp-radar-label.primary {
-  fill: var(--accent);
+  fill: var(--accent-text);
   font-weight: var(--hf-fw-semibold);
 }
 

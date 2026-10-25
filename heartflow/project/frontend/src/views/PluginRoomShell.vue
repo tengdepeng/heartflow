@@ -120,7 +120,7 @@ function go(path: string): void {
   background: linear-gradient(90deg, transparent, rgba(var(--accent-rgb), 0.6), transparent);
 }
 .orn-diamond {
-  color: rgba(var(--accent-rgb), 0.85);
+  color: rgba(var(--accent-text-rgb), 0.85);
   font-size: var(--hf-f-xs);
 }
 
@@ -128,7 +128,7 @@ function go(path: string): void {
   text-align: center;
   font-size: var(--hf-f-xs);
   letter-spacing: 0.18em;
-  color: rgba(var(--accent-rgb), 0.65);
+  color: rgba(var(--accent-text-rgb), 0.65);
   margin-bottom: var(--hf-s-sm);
 }
 

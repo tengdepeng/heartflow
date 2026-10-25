@@ -272,14 +272,14 @@ function goBack() {
   border: 1px solid rgba(var(--accent-rgb), 0.12);
   border-radius: var(--hf-r-sm);
   padding: var(--hf-s-xs) var(--hf-s-md);
-  color: rgba(var(--accent-rgb), 0.55);
+  color: rgba(var(--accent-text-rgb), 0.55);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
   transition: all var(--hf-motion-md);
 }
 .achat-back-btn:hover {
-  color: var(--accent);
+  color: var(--accent-text);
   border-color: rgba(var(--accent-rgb), 0.25);
 }
 
@@ -343,7 +343,7 @@ function goBack() {
 }
 .achat-invalid-desc {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.4);
+  color: rgba(var(--accent-text-rgb), 0.4);
   margin: 0;
 }
 .achat-invalid-back {
@@ -352,7 +352,7 @@ function goBack() {
   border-radius: var(--hf-r-md);
   border: 1px solid rgba(var(--accent-rgb), 0.2);
   background: rgba(var(--accent-rgb), 0.1);
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
@@ -408,7 +408,7 @@ function goBack() {
 .achat-msg-time {
   display: block;
   font-size: var(--hf-f-micro);
-  color: rgba(var(--accent-rgb), 0.2);
+  color: rgba(var(--accent-text-rgb), 0.2);
   margin-top: var(--hf-s-xs);
   text-align: right;
 }
@@ -437,7 +437,7 @@ function goBack() {
   transition: border-color var(--hf-motion-md);
 }
 .achat-input::placeholder {
-  color: rgba(var(--accent-rgb), 0.2);
+  color: rgba(var(--accent-text-rgb), 0.2);
 }
 .achat-input:focus {
   border-color: rgba(var(--accent-rgb), 0.25);
@@ -451,7 +451,7 @@ function goBack() {
   border-radius: var(--hf-r-md);
   border: none;
   background: rgba(var(--accent-rgb), 0.15);
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
@@ -470,7 +470,7 @@ function goBack() {
 .achat-personality-hint {
   text-align: center;
   font-size: var(--hf-f-micro);
-  color: rgba(var(--accent-rgb), 0.2);
+  color: rgba(var(--accent-text-rgb), 0.2);
   margin: 0 0 var(--hf-s-md);
   padding: 0;
   position: relative;

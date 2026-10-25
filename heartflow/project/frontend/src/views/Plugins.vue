@@ -329,7 +329,7 @@ function uninstall(id: string) {
   display: block;
   font-size: var(--hf-f-3xl);
   font-weight: var(--hf-fw-bold);
-  color: var(--accent);
+  color: var(--accent-text);
   line-height: 1.2;
 }
 
@@ -447,7 +447,7 @@ function uninstall(id: string) {
 
 .tier-badge.tier-community {
   background: rgba(var(--accent-rgb), 0.12);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .tier-badge.tier-experimental {
@@ -498,7 +498,7 @@ function uninstall(id: string) {
   padding: 0 var(--hf-s-xs);
   border-radius: var(--hf-r-xs);
   background: rgba(var(--accent-rgb), 0.1);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .caps-list {
@@ -722,7 +722,7 @@ function uninstall(id: string) {
 .pl-btn-toggle.active {
   background: rgba(var(--accent-rgb), 0.12);
   border-color: rgba(var(--accent-rgb), 0.35);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .pl-btn-uninstall {

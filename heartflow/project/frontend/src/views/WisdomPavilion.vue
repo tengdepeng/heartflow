@@ -501,13 +501,13 @@ onMounted(() => {
 }
 .orn-diamond {
   font-size: var(--hf-f-micro);
-  color: var(--accent);
+  color: var(--accent-text);
   opacity: 0.6;
 }
 .header-kicker {
   text-align: center;
   font-size: var(--hf-f-xs);
-  color: var(--accent);
+  color: var(--accent-text);
   letter-spacing: 4px;
   margin: 0 0 var(--hf-s-xs) 0;
 }
@@ -516,7 +516,7 @@ onMounted(() => {
   font-size: var(--hf-f-xl);
   font-weight: var(--hf-fw-medium);
   letter-spacing: 6px;
-  color: var(--accent);
+  color: var(--accent-text);
   margin: 0 0 var(--hf-s-2xl) 0;
 }
 
@@ -543,17 +543,17 @@ onMounted(() => {
 .wp-stat-num {
   font-size: var(--hf-f-xl);
   font-weight: var(--hf-fw-medium);
-  color: var(--accent);
+  color: var(--accent-text);
   letter-spacing: 1px;
 }
 .domain-label {
   font-size: var(--hf-f-md);
   font-weight: var(--hf-fw-regular);
-  color: rgba(var(--accent-rgb), 0.7);
+  color: rgba(var(--accent-text-rgb), 0.7);
 }
 .wp-stat-label {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.5);
+  color: rgba(var(--accent-text-rgb), 0.5);
 }
 
 /* ========== 知微珠 ========== */
@@ -621,14 +621,14 @@ onMounted(() => {
   border-color: rgba(var(--accent-rgb), 0.3);
 }
 .wp-input::placeholder {
-  color: rgba(var(--accent-rgb), 0.45);
+  color: rgba(var(--accent-text-rgb), 0.45);
 }
 .wp-btn {
   padding: var(--hf-s-sm) var(--hf-s-lg);
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.25);
   background: rgba(var(--accent-rgb), 0.08);
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
@@ -688,7 +688,7 @@ onMounted(() => {
 }
 .answer-domain {
   font-size: var(--hf-f-micro);
-  color: rgba(var(--accent-rgb), 0.5);
+  color: rgba(var(--accent-text-rgb), 0.5);
   letter-spacing: 2px;
   display: block;
   margin-bottom: var(--hf-s-xs);
@@ -702,7 +702,7 @@ onMounted(() => {
 }
 .answer-nav-hint {
   font-size: var(--hf-f-micro);
-  color: rgba(var(--accent-rgb), 0.35);
+  color: rgba(var(--accent-text-rgb), 0.35);
   display: block;
   margin-top: var(--hf-s-xs);
 }
@@ -715,13 +715,13 @@ section {
 }
 section h3 {
   font-size: var(--hf-f-base);
-  color: rgba(var(--accent-rgb), 0.6);
+  color: rgba(var(--accent-text-rgb), 0.6);
   margin-bottom: var(--hf-s-sm);
   font-weight: var(--hf-fw-regular);
 }
 .hint {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.35);
+  color: rgba(var(--accent-text-rgb), 0.35);
   margin-bottom: var(--hf-s-sm);
 }
 
@@ -754,7 +754,7 @@ section h3 {
 }
 .wp-hammer-act h4 {
   font-size: var(--hf-f-sm);
-  color: var(--accent);
+  color: var(--accent-text);
   margin-bottom: var(--hf-s-xs);
   font-weight: var(--hf-fw-regular);
 }
@@ -833,7 +833,7 @@ section h3 {
 .record-count {
   font-size: var(--hf-f-xs);
   font-weight: var(--hf-fw-regular);
-  color: rgba(var(--accent-rgb), 0.35);
+  color: rgba(var(--accent-text-rgb), 0.35);
 }
 .wp-record-card {
   border-radius: var(--hf-r-md);
@@ -872,12 +872,12 @@ section h3 {
 }
 .record-time {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.4);
+  color: rgba(var(--accent-text-rgb), 0.4);
   white-space: nowrap;
 }
 .expand-icon {
   font-size: var(--hf-f-micro);
-  color: rgba(var(--accent-rgb), 0.3);
+  color: rgba(var(--accent-text-rgb), 0.3);
 }
 .record-card-body {
   padding: 0 var(--hf-s-md) var(--hf-s-md);
@@ -901,7 +901,7 @@ section h3 {
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-xs);
   background: rgba(var(--accent-rgb), 0.1);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .record-actions {
   display: flex;
@@ -919,10 +919,10 @@ section h3 {
   font-size: var(--hf-f-xs);
 }
 .wp-hist-question {
-  color: rgba(var(--accent-rgb), 0.4);
+  color: rgba(var(--accent-text-rgb), 0.4);
 }
 .wp-hist-answer {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 /* === Entrance Animation === */

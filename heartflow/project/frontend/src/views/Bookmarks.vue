@@ -613,7 +613,7 @@ function fmt(iso: string) {
 .overview-num {
   font-size: var(--hf-f-md);
   font-weight: var(--hf-fw-semibold);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .overview-label {
   font-size: var(--hf-f-micro);
@@ -647,7 +647,7 @@ function fmt(iso: string) {
 .view-btn.active {
   background: rgba(var(--accent-rgb), 0.12);
   border-color: rgba(var(--accent-rgb), 0.25);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 /* ===== 工具栏 ===== */
@@ -694,7 +694,7 @@ function fmt(iso: string) {
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.25);
   background: rgba(var(--accent-rgb), 0.1);
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
@@ -964,7 +964,7 @@ function fmt(iso: string) {
   padding: var(--hf-s-xxs) var(--hf-s-xs);
   border-radius: var(--hf-r-xs);
   background: rgba(var(--accent-rgb), 0.1);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .back-actions {
   display: flex;
@@ -1108,7 +1108,7 @@ function fmt(iso: string) {
 }
 .entry-visits {
   font-size: var(--hf-f-micro);
-  color: var(--accent);
+  color: var(--accent-text);
   opacity: 0.6;
 }
 
@@ -1132,7 +1132,7 @@ function fmt(iso: string) {
   justify-content: center;
   
   cursor: pointer;
-  color: var(--accent);
+  color: var(--accent-text);
   transition: all var(--hf-motion-md);
   user-select: none;
   padding: var(--hf-s-xxs) var(--hf-s-xs);

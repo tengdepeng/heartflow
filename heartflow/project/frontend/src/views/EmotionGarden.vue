@@ -2431,7 +2431,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
 }
 .lod-badge-dot {
   background: rgba(var(--accent-rgb), 0.1);
-  color: rgba(var(--accent-rgb), 0.6);
+  color: rgba(var(--accent-text-rgb), 0.6);
   border: 1px solid rgba(var(--accent-rgb), 0.15);
 }
 .lod-badge-blur {
@@ -2586,7 +2586,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   text-align: center;
   padding: var(--hf-s-xs) var(--hf-s-lg);
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.5);
+  color: rgba(var(--accent-text-rgb), 0.5);
   margin-bottom: var(--hf-s-xs);
   display: flex;
   align-items: center;
@@ -2828,7 +2828,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   box-shadow: 0 0 8px rgba(var(--accent-rgb), 0.02);
 }
 .cal-day-today {
-  color: var(--accent);
+  color: var(--accent-text);
   background: rgba(var(--accent-rgb), 0.08);
   border: 1px solid rgba(var(--accent-rgb), 0.15);
   box-shadow: 0 0 12px rgba(var(--accent-rgb), 0.05);
@@ -2839,7 +2839,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
 .cal-day-dot {
   font-size: var(--hf-f-micro);
   line-height: 1;
-  color: var(--accent);
+  color: var(--accent-text);
   opacity: 0.5;
   margin-top: var(--hf-s-xxs);
 }
@@ -3457,7 +3457,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
 }
 .mm-quadrant {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.9);
+  color: rgba(var(--accent-text-rgb), 0.9);
   margin: var(--hf-s-xxs) 0 0;
 }
 .fine-words {
@@ -3652,7 +3652,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
 }
 .fa-icon {
   font-size: var(--hf-icon-md);
-  color: rgba(var(--accent-rgb), 0.6);
+  color: rgba(var(--accent-text-rgb), 0.6);
   line-height: 1.4;
 }
 .fa-body { flex: 1; }
@@ -3686,7 +3686,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.3);
   background: rgba(var(--accent-rgb), 0.12);
-  color: rgba(var(--accent-rgb), 0.9);
+  color: rgba(var(--accent-text-rgb), 0.9);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;

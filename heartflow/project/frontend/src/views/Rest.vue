@@ -828,7 +828,7 @@ const restTips: RestTip[] = [
   width: 100%;
   max-width: 500px;
   height: 100%;
-  color: var(--accent);
+  color: var(--accent-text);
   opacity: 0.5;
 }
 
@@ -904,7 +904,7 @@ const restTips: RestTip[] = [
 
 .orn-diamond {
   font-size: var(--hf-f-micro);
-  color: var(--accent);
+  color: var(--accent-text);
   opacity: 0.4;
 }
 
@@ -926,7 +926,7 @@ const restTips: RestTip[] = [
 }
 
 .bc-link:hover {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .bc-sep {
@@ -977,7 +977,7 @@ const restTips: RestTip[] = [
 
 .rest-tab-btn--active {
   background: rgba(122, 184, 122, 0.1);
-  color: var(--accent);
+  color: var(--accent-text);
   font-weight: var(--hf-fw-regular);
 }
 
@@ -1241,7 +1241,7 @@ const restTips: RestTip[] = [
 .rff-mood-btn--active {
   background: rgba(122, 184, 122, 0.15);
   border-color: rgba(122, 184, 122, 0.3);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .rest-form-actions {
@@ -1263,7 +1263,7 @@ const restTips: RestTip[] = [
 .rfa-btn--primary {
   background: rgba(122, 184, 122, 0.15);
   border-color: rgba(122, 184, 122, 0.25);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .rfa-btn--primary:hover:not(:disabled) {
@@ -1607,7 +1607,7 @@ const restTips: RestTip[] = [
 .rma-btn--primary {
   background: rgba(122, 184, 122, 0.15);
   border-color: rgba(122, 184, 122, 0.25);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .rma-btn--primary:hover {
@@ -1858,7 +1858,7 @@ const restTips: RestTip[] = [
   padding: var(--hf-s-xxs) var(--hf-s-md);
   border-radius: var(--hf-r-pill);
   font-size: var(--hf-f-micro);
-  color: var(--accent);
+  color: var(--accent-text);
   background: rgba(var(--accent-rgb), 0.08);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
   letter-spacing: 1px;

@@ -481,7 +481,7 @@ function navTo(path: string) {
   border-radius: var(--hf-r-sm);
   background: var(--bg-card);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
-  color: rgba(var(--accent-rgb), 0.5);
+  color: rgba(var(--accent-text-rgb), 0.5);
   font-size: var(--hf-f-xs);
   cursor: pointer;
   transition: all var(--hf-motion-md);
@@ -489,7 +489,7 @@ function navTo(path: string) {
 
 .tcv-nav-btn:hover {
   border-color: rgba(var(--accent-rgb), 0.2);
-  color: rgba(var(--accent-rgb), 0.8);
+  color: rgba(var(--accent-text-rgb), 0.8);
 }
 
 .tcv-nav-icon {
@@ -520,13 +520,13 @@ function navTo(path: string) {
 .tcv-stat-value {
   font-size: var(--hf-f-md);
   font-weight: var(--hf-fw-medium);
-  color: var(--accent);
+  color: var(--accent-text);
   line-height: 1.2;
 }
 
 .tcv-stat-label {
   font-size: var(--hf-f-micro);
-  color: rgba(var(--accent-rgb), 0.35);
+  color: rgba(var(--accent-text-rgb), 0.35);
   letter-spacing: 1px;
 }
 
@@ -546,7 +546,7 @@ function navTo(path: string) {
 
 .tcv-focus-head {
   font-size: var(--hf-f-sm);
-  color: rgba(var(--accent-rgb), 0.6);
+  color: rgba(var(--accent-text-rgb), 0.6);
   letter-spacing: 2px;
   margin-bottom: var(--hf-s-sm);
 }
@@ -573,26 +573,26 @@ function navTo(path: string) {
 .tcv-focus-value {
   font-size: var(--hf-f-md);
   font-weight: var(--hf-fw-medium);
-  color: var(--accent);
+  color: var(--accent-text);
   line-height: 1.2;
 }
 
 .tcv-focus-value small {
   font-size: var(--hf-f-micro);
-  color: rgba(var(--accent-rgb), 0.4);
+  color: rgba(var(--accent-text-rgb), 0.4);
   margin-left: var(--hf-s-xxs);
 }
 
 .tcv-focus-label {
   font-size: var(--hf-f-micro);
-  color: rgba(var(--accent-rgb), 0.35);
+  color: rgba(var(--accent-text-rgb), 0.35);
   letter-spacing: 1px;
 }
 
 .tcv-focus-tip {
   margin: var(--hf-s-sm) 0 0;
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.45);
+  color: rgba(var(--accent-text-rgb), 0.45);
   text-align: center;
 }
 
@@ -648,13 +648,13 @@ function navTo(path: string) {
 
 .tcv-capsule-title {
   font-size: var(--hf-f-base);
-  color: rgba(var(--accent-rgb), 0.7);
+  color: rgba(var(--accent-text-rgb), 0.7);
   letter-spacing: 2px;
 }
 
 .tcv-capsule-count {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.4);
+  color: rgba(var(--accent-text-rgb), 0.4);
 }
 
 .tcv-capsule-go {
@@ -664,7 +664,7 @@ function navTo(path: string) {
   
   margin-left: auto;
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.55);
+  color: rgba(var(--accent-text-rgb), 0.55);
   background: transparent;
   border: 1px solid rgba(var(--accent-rgb), 0.15);
   border-radius: var(--hf-r-xs);
@@ -676,7 +676,7 @@ function navTo(path: string) {
 }
 
 .tcv-capsule-go:hover {
-  color: rgba(var(--accent-rgb), 0.85);
+  color: rgba(var(--accent-text-rgb), 0.85);
   border-color: rgba(var(--accent-rgb), 0.3);
 }
 
@@ -701,12 +701,12 @@ function navTo(path: string) {
 }
 
 .tcv-capsule-name {
-  color: rgba(var(--accent-rgb), 0.7);
+  color: rgba(var(--accent-text-rgb), 0.7);
 }
 
 .tcv-capsule-hint {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.35);
+  color: rgba(var(--accent-text-rgb), 0.35);
 }
 
 .tcv-capsule-open {
@@ -716,7 +716,7 @@ function navTo(path: string) {
   
   margin-left: auto;
   font-size: var(--hf-f-xs);
-  color: var(--accent);
+  color: var(--accent-text);
   background: rgba(var(--accent-rgb), 0.08);
   border: 1px solid rgba(var(--accent-rgb), 0.25);
   border-radius: var(--hf-r-xs);
@@ -728,7 +728,7 @@ function navTo(path: string) {
 
 .tcv-capsule-empty {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.35);
+  color: rgba(var(--accent-text-rgb), 0.35);
   margin: 0 0 var(--hf-s-sm);
 }
 
@@ -761,7 +761,7 @@ function navTo(path: string) {
 
 .tcv-capsule-submit {
   font-size: var(--hf-f-xs);
-  color: var(--accent);
+  color: var(--accent-text);
   background: rgba(var(--accent-rgb), 0.1);
   border: 1px solid rgba(var(--accent-rgb), 0.3);
   border-radius: var(--hf-r-xs);
@@ -796,13 +796,13 @@ function navTo(path: string) {
 
 .tcv-perception .section-label {
   font-size: var(--hf-f-sm);
-  color: rgba(var(--accent-rgb), 0.6);
+  color: rgba(var(--accent-text-rgb), 0.6);
   letter-spacing: 2px;
 }
 
 .tcv-perception .section-note {
   font-size: var(--hf-f-micro);
-  color: rgba(var(--accent-rgb), 0.3);
+  color: rgba(var(--accent-text-rgb), 0.3);
   letter-spacing: 1px;
 }
 
@@ -820,13 +820,13 @@ function navTo(path: string) {
 
 .tp-label {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.7);
+  color: rgba(var(--accent-text-rgb), 0.7);
   letter-spacing: 1px;
 }
 
 .tp-note {
   font-size: var(--hf-f-micro);
-  color: rgba(var(--accent-rgb), 0.32);
+  color: rgba(var(--accent-text-rgb), 0.32);
   margin-top: var(--hf-s-xxs);
 }
 
@@ -836,7 +836,7 @@ function navTo(path: string) {
   gap: var(--hf-s-sm) var(--hf-s-md);
   margin-top: var(--hf-s-sm);
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.5);
+  color: rgba(var(--accent-text-rgb), 0.5);
 }
 
 /* #5 24h 启动分布条 */
@@ -870,7 +870,7 @@ function navTo(path: string) {
   left: 50%;
   transform: translateX(-50%);
   font-size: var(--hf-f-micro);
-  color: rgba(var(--accent-rgb), 0.3);
+  color: rgba(var(--accent-text-rgb), 0.3);
 }
 
 /* #61 时长分布条 */
@@ -886,7 +886,7 @@ function navTo(path: string) {
   align-items: center;
   gap: var(--hf-s-sm);
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.5);
+  color: rgba(var(--accent-text-rgb), 0.5);
 }
 
 .tp-dur-bar {
@@ -903,7 +903,7 @@ function navTo(path: string) {
 }
 
 .tp-dur-pct {
-  color: rgba(var(--accent-rgb), 0.4);
+  color: rgba(var(--accent-text-rgb), 0.4);
 }
 
 /* #63 近 14 日条 */
@@ -947,7 +947,7 @@ function navTo(path: string) {
 
 .tp-entropy .entropy-label {
   width: 64px;
-  color: rgba(var(--accent-rgb), 0.55);
+  color: rgba(var(--accent-text-rgb), 0.55);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -971,7 +971,7 @@ function navTo(path: string) {
 .tp-entropy .entropy-pct {
   width: 34px;
   text-align: right;
-  color: rgba(var(--accent-rgb), 0.4);
+  color: rgba(var(--accent-text-rgb), 0.4);
 }
 
 /* ---- 统一房间壳层接入（RoomLayout）----

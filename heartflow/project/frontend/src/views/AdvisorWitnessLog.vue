@@ -203,14 +203,14 @@ function handleClear() {
   border: 1px solid rgba(var(--accent-rgb), 0.12);
   border-radius: var(--hf-r-sm);
   padding: var(--hf-s-xs) var(--hf-s-md);
-  color: rgba(var(--accent-rgb), 0.55);
+  color: rgba(var(--accent-text-rgb), 0.55);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
   transition: all var(--hf-motion-md);
 }
 .awl-back-btn:hover {
-  color: var(--accent);
+  color: var(--accent-text);
   border-color: rgba(var(--accent-rgb), 0.25);
 }
 
@@ -223,7 +223,7 @@ function handleClear() {
 .section-label {
   font-size: var(--hf-f-sm);
   font-weight: var(--hf-fw-medium);
-  color: rgba(var(--accent-rgb), 0.55);
+  color: rgba(var(--accent-text-rgb), 0.55);
   margin: 0 0 var(--hf-s-md);
   letter-spacing: 0.5px;
 }
@@ -254,12 +254,12 @@ function handleClear() {
 }
 .awl-summary-label {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.45);
+  color: rgba(var(--accent-text-rgb), 0.45);
 }
 .awl-summary-value {
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-medium);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 /* ---- Filter Bar ---- */
@@ -273,7 +273,7 @@ function handleClear() {
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   background: rgba(var(--accent-rgb), 0.03);
-  color: rgba(var(--accent-rgb), 0.45);
+  color: rgba(var(--accent-text-rgb), 0.45);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
@@ -282,12 +282,12 @@ function handleClear() {
 .awl-filter-btn:hover {
   background: rgba(var(--accent-rgb), 0.06);
   border-color: rgba(var(--accent-rgb), 0.15);
-  color: rgba(var(--accent-rgb), 0.65);
+  color: rgba(var(--accent-text-rgb), 0.65);
 }
 .awl-filter-btn.active {
   background: rgba(var(--accent-rgb), 0.1);
   border-color: rgba(var(--accent-rgb), 0.25);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 /* ---- Timeline ---- */
@@ -353,12 +353,12 @@ function handleClear() {
 .awl-timeline-type {
   font-size: var(--hf-f-xs);
   font-weight: var(--hf-fw-medium);
-  color: rgba(var(--accent-rgb), 0.5);
+  color: rgba(var(--accent-text-rgb), 0.5);
   letter-spacing: 0.3px;
 }
 .awl-timeline-time {
   font-size: var(--hf-f-micro);
-  color: rgba(var(--accent-rgb), 0.25);
+  color: rgba(var(--accent-text-rgb), 0.25);
 }
 .awl-timeline-detail {
   font-size: var(--hf-f-sm);

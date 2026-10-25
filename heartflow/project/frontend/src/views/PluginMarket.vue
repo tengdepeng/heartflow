@@ -787,7 +787,7 @@ function tierLabel(t: PluginTier): string {
 .pm-overview-number {
   font-size: var(--hf-f-3xl);
   font-weight: var(--hf-fw-bold);
-  color: var(--accent);
+  color: var(--accent-text);
   line-height: 1.1;
   position: relative;
 }
@@ -887,7 +887,7 @@ function tierLabel(t: PluginTier): string {
 .pm-chip.active {
   background: rgba(var(--accent-rgb), 0.14);
   border-color: var(--accent);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .pm-chip-count {
@@ -900,7 +900,7 @@ function tierLabel(t: PluginTier): string {
 
 .pm-chip.active .pm-chip-count {
   background: rgba(var(--accent-rgb), 0.18);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 /* ---- 市场条目附加元信息（下载量 / 评分） ---- */
@@ -1004,7 +1004,7 @@ function tierLabel(t: PluginTier): string {
 
 .pm-tier-badge.pm-tier-community {
   background: rgba(var(--accent-rgb), 0.12);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .pm-tier-badge.pm-tier-experimental {
@@ -1077,7 +1077,7 @@ function tierLabel(t: PluginTier): string {
   border-radius: var(--hf-r-xs);
   border: 1px solid var(--accent);
   background: rgba(var(--accent-rgb), 0.12);
-  color: var(--accent);
+  color: var(--accent-text);
   cursor: pointer;
   font-family: inherit;
   margin-bottom: var(--hf-s-md);
@@ -1118,7 +1118,7 @@ function tierLabel(t: PluginTier): string {
 
 .pm-update-version {
   font-size: var(--hf-f-xs);
-  color: var(--accent);
+  color: var(--accent-text);
   font-weight: var(--hf-fw-regular);
   font-family: var(--font-mono, 'SF Mono', 'Fira Code', monospace);
 }
@@ -1165,7 +1165,7 @@ function tierLabel(t: PluginTier): string {
 .pm-btn-toggle.active {
   background: rgba(var(--accent-rgb), 0.12);
   border-color: var(--accent);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .pm-btn-install {
@@ -1174,7 +1174,7 @@ function tierLabel(t: PluginTier): string {
   border-radius: var(--hf-r-xs);
   border: 1px solid rgba(var(--accent-rgb), 0.2);
   background: rgba(var(--accent-rgb), 0.06);
-  color: var(--accent);
+  color: var(--accent-text);
   cursor: pointer;
   font-family: inherit;
   transition: all var(--hf-motion-md) var(--hf-ease-base);
@@ -1209,7 +1209,7 @@ function tierLabel(t: PluginTier): string {
 
 .pm-installed-label {
   font-size: var(--hf-f-xs);
-  color: var(--accent);
+  color: var(--accent-text);
   opacity: 0.6;
   white-space: nowrap;
 }

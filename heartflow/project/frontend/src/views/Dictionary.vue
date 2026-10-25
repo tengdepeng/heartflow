@@ -445,7 +445,7 @@ function importDict(e: Event) {
 .ov-value {
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-semibold);
-  color: var(--accent);
+  color: var(--accent-text);
   max-width: 100%;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -516,7 +516,7 @@ function importDict(e: Event) {
 }
 .sort-btn.active {
   background: rgba(var(--accent-rgb), 0.12);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .sort-btn + .sort-btn {
   border-left: 1px solid rgba(var(--accent-rgb), 0.12);
@@ -526,7 +526,7 @@ function importDict(e: Event) {
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.2);
   background: rgba(var(--accent-rgb), 0.1);
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
@@ -593,7 +593,7 @@ function importDict(e: Event) {
   padding: var(--hf-s-xxs) var(--hf-s-xs);
   border-radius: var(--hf-r-xs);
   background: rgba(var(--accent-rgb), 0.12);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .entry-def {
   font-size: var(--hf-f-xs);
@@ -724,7 +724,7 @@ function importDict(e: Event) {
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-md);
   background: rgba(var(--accent-rgb), 0.12);
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: var(--hf-f-xs);
   display: inline-flex;
   align-items: center;
@@ -770,7 +770,7 @@ function importDict(e: Event) {
   padding: 0px var(--hf-s-xs);
   border-radius: var(--hf-r-xs);
   background: rgba(var(--accent-rgb), 0.2);
-  color: var(--accent);
+  color: var(--accent-text);
   margin-left: var(--hf-s-xs);
 }
 .entry-badge-archived {
@@ -809,7 +809,7 @@ function importDict(e: Event) {
 }
 .archive-btn:hover {
   border-color: rgba(var(--accent-rgb), 0.2);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .archive-btn.restore-btn:hover {
   border-color: rgba(var(--success-rgb), 0.2);
@@ -878,7 +878,7 @@ function importDict(e: Event) {
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-sm);
   background: rgba(var(--accent-rgb), 0.12);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .shelf-entries {
   border-top: 1px solid rgba(var(--accent-rgb), 0.06);

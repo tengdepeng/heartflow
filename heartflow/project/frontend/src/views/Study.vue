@@ -719,13 +719,13 @@ function toggleArchive(note: Note) {
 .overview-num {
   font-size: var(--hf-f-lg);
   font-weight: var(--hf-fw-medium);
-  color: var(--accent);
+  color: var(--accent-text);
   line-height: 1.2;
 }
 
 .overview-label {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.35);
+  color: rgba(var(--accent-text-rgb), 0.35);
   letter-spacing: 1px;
 }
 
@@ -764,7 +764,7 @@ function toggleArchive(note: Note) {
   border-radius: var(--hf-r-md);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
   background: transparent;
-  color: rgba(var(--accent-rgb), 0.35);
+  color: rgba(var(--accent-text-rgb), 0.35);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
@@ -774,14 +774,14 @@ function toggleArchive(note: Note) {
 }
 
 .filter-chip:hover {
-  color: rgba(var(--accent-rgb), 0.55);
+  color: rgba(var(--accent-text-rgb), 0.55);
   border-color: rgba(var(--accent-rgb), 0.15);
 }
 
 .filter-chip.active {
   background: rgba(var(--accent-rgb), 0.1);
   border-color: rgba(var(--accent-rgb), 0.2);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .st-btn-new {
@@ -789,7 +789,7 @@ function toggleArchive(note: Note) {
   border: 1px solid rgba(var(--accent-rgb), 0.2);
   border-radius: var(--hf-r-sm);
   background: rgba(var(--accent-rgb), 0.08);
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
@@ -860,7 +860,7 @@ function toggleArchive(note: Note) {
 
 .book-excerpt {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.4);
+  color: rgba(var(--accent-text-rgb), 0.4);
   line-height: 1.5;
   flex: 1;
 }
@@ -870,7 +870,7 @@ function toggleArchive(note: Note) {
   justify-content: space-between;
   align-items: center;
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.55);
+  color: rgba(var(--accent-text-rgb), 0.55);
 }
 
 .book-tags {
@@ -893,7 +893,7 @@ function toggleArchive(note: Note) {
   border-radius: 50%;
   border: none;
   background: transparent;
-  color: rgba(var(--accent-rgb), 0.2);
+  color: rgba(var(--accent-text-rgb), 0.2);
   font-size: var(--hf-f-base);
   cursor: pointer;
   display: flex;
@@ -914,7 +914,7 @@ function toggleArchive(note: Note) {
 
 .book-delete:hover {
   background: rgba(var(--accent-rgb), 0.1);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .book-archive {
@@ -926,7 +926,7 @@ function toggleArchive(note: Note) {
   border-radius: 50%;
   border: none;
   background: transparent;
-  color: rgba(var(--accent-rgb), 0.2);
+  color: rgba(var(--accent-text-rgb), 0.2);
   font-size: var(--hf-f-sm);
   cursor: pointer;
   display: flex;
@@ -943,12 +943,12 @@ function toggleArchive(note: Note) {
 
 .book-archive:hover {
   background: rgba(var(--accent-rgb), 0.1);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .archive-toggle.active {
   background: rgba(var(--accent-rgb), 0.18);
-  color: var(--accent);
+  color: var(--accent-text);
   border-color: rgba(var(--accent-rgb), 0.4);
 }
 
@@ -979,7 +979,7 @@ function toggleArchive(note: Note) {
 
 .confirm-card p {
   font-size: var(--hf-f-base);
-  color: rgba(var(--accent-rgb), 0.6);
+  color: rgba(var(--accent-text-rgb), 0.6);
   margin-bottom: var(--hf-s-lg);
 }
 
@@ -1001,14 +1001,14 @@ function toggleArchive(note: Note) {
 .st-btn-cancel {
   border: 1px solid rgba(var(--accent-rgb), 0.1);
   background: transparent;
-  color: rgba(var(--accent-rgb), 0.4);
+  color: rgba(var(--accent-text-rgb), 0.4);
 }
 .st-btn-cancel:hover { background: rgba(var(--accent-rgb), 0.06); }
 
 .st-btn-danger {
   border: none;
   background: rgba(var(--accent-rgb), 0.12);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .st-btn-danger:hover { background: rgba(var(--accent-rgb), 0.2); }
 
@@ -1033,7 +1033,7 @@ function toggleArchive(note: Note) {
 .tag-cloud-title {
   font-size: var(--hf-f-xs);
   letter-spacing: 2px;
-  color: rgba(var(--accent-rgb), 0.4);
+  color: rgba(var(--accent-text-rgb), 0.4);
 }
 
 .tag-cloud-hide {
@@ -1043,7 +1043,7 @@ function toggleArchive(note: Note) {
   
   border: 1px solid rgba(var(--accent-rgb), 0.1);
   background: transparent;
-  color: rgba(var(--accent-rgb), 0.35);
+  color: rgba(var(--accent-text-rgb), 0.35);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   padding: var(--hf-s-xxs) var(--hf-s-sm);
@@ -1055,7 +1055,7 @@ function toggleArchive(note: Note) {
 }
 
 .tag-cloud-hide:hover {
-  color: var(--accent);
+  color: var(--accent-text);
   border-color: rgba(var(--accent-rgb), 0.2);
 }
 
@@ -1070,7 +1070,7 @@ function toggleArchive(note: Note) {
 .cloud-tag {
   border: none;
   background: transparent;
-  color: rgba(var(--accent-rgb), 0.5);
+  color: rgba(var(--accent-text-rgb), 0.5);
   font-family: inherit;
   cursor: pointer;
   padding: 0;
@@ -1078,18 +1078,18 @@ function toggleArchive(note: Note) {
 }
 
 .cloud-tag:hover {
-  color: var(--accent);
+  color: var(--accent-text);
   transform: scale(1.08);
 }
 
 .cloud-tag.active {
-  color: var(--accent);
+  color: var(--accent-text);
   text-shadow: 0 0 12px rgba(var(--accent-rgb), 0.4);
 }
 
 .tag-cloud-empty {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.3);
+  color: rgba(var(--accent-text-rgb), 0.3);
   margin: 0;
 }
 
@@ -1100,7 +1100,7 @@ function toggleArchive(note: Note) {
   align-self: flex-start;
   border: 1px dashed rgba(var(--accent-rgb), 0.15);
   background: transparent;
-  color: rgba(var(--accent-rgb), 0.35);
+  color: rgba(var(--accent-text-rgb), 0.35);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   padding: var(--hf-s-xs) var(--hf-s-md);
@@ -1110,7 +1110,7 @@ function toggleArchive(note: Note) {
 }
 
 .tag-cloud-show:hover {
-  color: var(--accent);
+  color: var(--accent-text);
   border-color: rgba(var(--accent-rgb), 0.3);
 }
 
@@ -1120,7 +1120,7 @@ function toggleArchive(note: Note) {
   border: 1px solid rgba(var(--accent-rgb), 0.2);
   border-radius: var(--hf-r-sm);
   background: rgba(var(--accent-rgb), 0.08);
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
@@ -1176,7 +1176,7 @@ function toggleArchive(note: Note) {
   height: 24px;
   border: none;
   background: transparent;
-  color: rgba(var(--accent-rgb), 0.3);
+  color: rgba(var(--accent-text-rgb), 0.3);
   font-size: var(--hf-f-md);
   cursor: pointer;
   border-radius: 50%;
@@ -1184,7 +1184,7 @@ function toggleArchive(note: Note) {
 }
 
 .recall-close:hover {
-  color: var(--accent);
+  color: var(--accent-text);
   background: rgba(var(--accent-rgb), 0.08);
 }
 
@@ -1199,7 +1199,7 @@ function toggleArchive(note: Note) {
 .recall-content {
   font-size: var(--hf-f-sm);
   line-height: 1.6;
-  color: rgba(var(--accent-rgb), 0.5);
+  color: rgba(var(--accent-text-rgb), 0.5);
   white-space: pre-wrap;
   word-break: break-word;
   margin: 0 0 var(--hf-s-md);
@@ -1216,7 +1216,7 @@ function toggleArchive(note: Note) {
   gap: var(--hf-s-sm);
   align-items: center;
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.3);
+  color: rgba(var(--accent-text-rgb), 0.3);
   margin-bottom: var(--hf-s-lg);
 }
 
@@ -1230,7 +1230,7 @@ function toggleArchive(note: Note) {
   padding: var(--hf-s-xxs) var(--hf-s-xs);
   border-radius: var(--hf-r-xs);
   background: rgba(var(--accent-rgb), 0.08);
-  color: rgba(var(--accent-rgb), 0.5);
+  color: rgba(var(--accent-text-rgb), 0.5);
 }
 
 .recall-actions {
@@ -1251,12 +1251,12 @@ function toggleArchive(note: Note) {
   font-size: var(--hf-f-xs);
   font-weight: var(--hf-fw-semibold);
   letter-spacing: 0.5px;
-  color: rgba(var(--accent-rgb), 0.6);
+  color: rgba(var(--accent-text-rgb), 0.6);
 }
 .recall-links-empty {
   margin: 0;
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.35);
+  color: rgba(var(--accent-text-rgb), 0.35);
 }
 
 .recall-btn {
@@ -1268,18 +1268,18 @@ function toggleArchive(note: Note) {
   transition: all var(--hf-motion-md);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
   background: transparent;
-  color: rgba(var(--accent-rgb), 0.45);
+  color: rgba(var(--accent-text-rgb), 0.45);
 }
 
 .recall-btn:hover {
   background: rgba(var(--accent-rgb), 0.06);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .recall-btn--open {
   border-color: rgba(var(--accent-rgb), 0.2);
   background: rgba(var(--accent-rgb), 0.1);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .recall-btn--open:hover {
@@ -1312,12 +1312,12 @@ function toggleArchive(note: Note) {
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-semibold);
   letter-spacing: 2px;
-  color: rgba(var(--accent-rgb), 0.7);
+  color: rgba(var(--accent-text-rgb), 0.7);
 }
 
 .serendipity-hint {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.3);
+  color: rgba(var(--accent-text-rgb), 0.3);
   flex: 1;
 }
 
@@ -1327,7 +1327,7 @@ function toggleArchive(note: Note) {
   border-radius: 50%;
   border: 1px solid rgba(var(--accent-rgb), 0.12);
   background: transparent;
-  color: rgba(var(--accent-rgb), 0.4);
+  color: rgba(var(--accent-text-rgb), 0.4);
   font-size: var(--hf-f-md);
   font-family: inherit;
   cursor: pointer;
@@ -1340,7 +1340,7 @@ function toggleArchive(note: Note) {
 .serendipity-refresh:hover {
   background: rgba(var(--accent-rgb), 0.08);
   border-color: rgba(var(--accent-rgb), 0.25);
-  color: var(--accent);
+  color: var(--accent-text);
   transform: rotate(90deg);
 }
 
@@ -1389,7 +1389,7 @@ function toggleArchive(note: Note) {
   margin: 0;
   font-size: var(--hf-f-sm);
   font-weight: var(--hf-fw-semibold);
-  color: rgba(var(--accent-rgb), 0.75);
+  color: rgba(var(--accent-text-rgb), 0.75);
   line-height: 1.3;
   display: -webkit-box;
   -webkit-line-clamp: 1;
@@ -1401,7 +1401,7 @@ function toggleArchive(note: Note) {
   margin: 0;
   font-size: var(--hf-f-xs);
   line-height: 1.5;
-  color: rgba(var(--accent-rgb), 0.35);
+  color: rgba(var(--accent-text-rgb), 0.35);
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
@@ -1414,7 +1414,7 @@ function toggleArchive(note: Note) {
   justify-content: space-between;
   gap: var(--hf-s-xs);
   font-size: var(--hf-f-micro);
-  color: rgba(var(--accent-rgb), 0.25);
+  color: rgba(var(--accent-text-rgb), 0.25);
 }
 
 .serendipity-tags {
@@ -1450,12 +1450,12 @@ function toggleArchive(note: Note) {
   margin: 0 0 var(--hf-s-md);
   font-size: var(--hf-f-base);
   letter-spacing: 2px;
-  color: rgba(var(--accent-rgb), 0.6);
+  color: rgba(var(--accent-text-rgb), 0.6);
 }
 .climate-empty {
   margin: 0;
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.4);
+  color: rgba(var(--accent-text-rgb), 0.4);
 }
 .climate-list {
   list-style: none;
@@ -1473,10 +1473,10 @@ function toggleArchive(note: Note) {
 }
 .climate-room {
   flex: 0 0 72px;
-  color: rgba(var(--accent-rgb), 0.75);
+  color: rgba(var(--accent-text-rgb), 0.75);
 }
 .climate-signal {
-  color: rgba(var(--accent-rgb), 0.9);
+  color: rgba(var(--accent-text-rgb), 0.9);
 }
 
 /* ---- 响应式 ---- */

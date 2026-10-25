@@ -212,14 +212,14 @@ function goBack() {
   border: 1px solid rgba(var(--accent-rgb), 0.12);
   border-radius: var(--hf-r-sm);
   padding: var(--hf-s-xs) var(--hf-s-md);
-  color: rgba(var(--accent-rgb), 0.55);
+  color: rgba(var(--accent-text-rgb), 0.55);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
   transition: all var(--hf-motion-md);
 }
 .aar-back-btn:hover {
-  color: var(--accent);
+  color: var(--accent-text);
   border-color: rgba(var(--accent-rgb), 0.25);
 }
 
@@ -246,12 +246,12 @@ function goBack() {
 .aar-overview-value {
   font-size: var(--hf-f-xl);
   font-weight: var(--hf-fw-bold);
-  color: var(--accent);
+  color: var(--accent-text);
   line-height: 1.2;
 }
 .aar-overview-label {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.5);
+  color: rgba(var(--accent-text-rgb), 0.5);
   margin-top: var(--hf-s-xs);
   letter-spacing: 1px;
 }
@@ -315,7 +315,7 @@ function goBack() {
 }
 .aar-role {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.5);
+  color: rgba(var(--accent-text-rgb), 0.5);
 }
 .aar-status-badge {
   padding: var(--hf-s-xs) var(--hf-s-md);
@@ -343,7 +343,7 @@ function goBack() {
   font-size: var(--hf-f-xs);
 }
 .aar-info-label {
-  color: rgba(var(--accent-rgb), 0.4);
+  color: rgba(var(--accent-text-rgb), 0.4);
 }
 .aar-info-value {
   color: rgba(var(--hf-ink-warm-232-221-208-rgb),0.7);
@@ -361,7 +361,7 @@ function goBack() {
   border-radius: var(--hf-r-md);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
   background: rgba(var(--accent-rgb), 0.04);
-  color: rgba(var(--accent-rgb), 0.55);
+  color: rgba(var(--accent-text-rgb), 0.55);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
@@ -370,7 +370,7 @@ function goBack() {
 .aar-btn-witness:hover {
   background: rgba(var(--accent-rgb), 0.08);
   border-color: rgba(var(--accent-rgb), 0.2);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .aar-btn-unretire {
   flex: 1;
@@ -399,7 +399,7 @@ function goBack() {
 .aar-section-label {
   font-size: var(--hf-f-sm);
   font-weight: var(--hf-fw-medium);
-  color: rgba(var(--accent-rgb), 0.45);
+  color: rgba(var(--accent-text-rgb), 0.45);
   margin: 0 0 var(--hf-s-sm);
   letter-spacing: 0.5px;
 }

@@ -481,7 +481,7 @@ function importAll(e: Event) {
 .gw section h3 {
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-medium);
-  color: var(--accent);
+  color: var(--accent-text);
   margin-bottom: var(--hf-s-md);
   letter-spacing: 0.5px;
 }
@@ -509,7 +509,7 @@ function importAll(e: Event) {
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.2);
   background: rgba(var(--accent-rgb), 0.1);
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
@@ -686,7 +686,7 @@ function importAll(e: Event) {
   transition: all var(--hf-motion-md);
 }
 .gw-compass-chip:hover {
-  color: var(--accent);
+  color: var(--accent-text);
   border-color: rgba(var(--accent-rgb), 0.35);
   background: rgba(var(--accent-rgb), 0.06);
 }

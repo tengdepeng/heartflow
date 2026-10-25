@@ -463,7 +463,7 @@ const resultGroups = computed<{ name: string; items: ModelResult[] }[]>(() => {
 }
 .mh-chip.active {
   background: rgba(var(--accent-rgb), 0.14);
-  color: var(--accent);
+  color: var(--accent-text);
   border-color: rgba(var(--accent-rgb), 0.4);
 }
 .mh-chip.ok.active {
@@ -575,7 +575,7 @@ const resultGroups = computed<{ name: string; items: ModelResult[] }[]>(() => {
 }
 .mh-intro--clause {
   margin-top: var(--hf-s-xs);
-  color: rgba(var(--accent-rgb), 0.5);
+  color: rgba(var(--accent-text-rgb), 0.5);
 }
 .mh-clause {
   display: flex;
@@ -583,21 +583,21 @@ const resultGroups = computed<{ name: string; items: ModelResult[] }[]>(() => {
   gap: var(--hf-s-xs);
   margin-top: var(--hf-s-sm);
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.62);
+  color: rgba(var(--accent-text-rgb), 0.62);
 }
 .mh-clause-tag {
   flex: 0 0 auto;
   font-size: var(--hf-f-micro);
   padding: var(--hf-s-xxs) var(--hf-s-xs);
   border-radius: var(--hf-r-xs);
-  color: var(--accent);
+  color: var(--accent-text);
   background: rgba(var(--accent-rgb), 0.10);
   border: 0.5px solid rgba(var(--accent-rgb), 0.28);
 }
 .mh-present {
   font-size: var(--hf-f-xs);
   line-height: 1.6;
-  color: rgba(var(--accent-rgb), 0.5);
+  color: rgba(var(--accent-text-rgb), 0.5);
   margin: var(--hf-s-xs) 0 0;
 }
 
@@ -614,7 +614,7 @@ const resultGroups = computed<{ name: string; items: ModelResult[] }[]>(() => {
   border-color: rgba(var(--accent-rgb), 0.2);
 }
 .mh-badge--app {
-  color: var(--accent);
+  color: var(--accent-text);
   background: rgba(var(--accent-rgb), 0.1);
   border: 0.5px solid rgba(var(--accent-rgb), 0.32);
 }
@@ -657,7 +657,7 @@ const resultGroups = computed<{ name: string; items: ModelResult[] }[]>(() => {
   border-radius: var(--hf-r-md);
   border: 0.5px solid rgba(var(--accent-rgb), 0.4);
   background: rgba(var(--accent-rgb), 0.14);
-  color: var(--accent);
+  color: var(--accent-text);
   cursor: pointer;
 }
 .mh-analyze-btn:disabled {
@@ -682,7 +682,7 @@ const resultGroups = computed<{ name: string; items: ModelResult[] }[]>(() => {
   font-size: var(--hf-f-xs);
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-xs);
-  color: var(--accent);
+  color: var(--accent-text);
   background: rgba(var(--accent-rgb), 0.1);
   border: 0.5px solid rgba(var(--accent-rgb), 0.28);
 }
@@ -700,7 +700,7 @@ const resultGroups = computed<{ name: string; items: ModelResult[] }[]>(() => {
 .mh-composite-num {
   font-size: var(--hf-f-3xl);
   font-weight: var(--hf-fw-semibold);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .mh-composite-label {
   font-size: var(--hf-f-xs);
@@ -709,7 +709,7 @@ const resultGroups = computed<{ name: string; items: ModelResult[] }[]>(() => {
 .mh-composite-note {
   font-size: var(--hf-f-xs);
   line-height: 1.6;
-  color: rgba(var(--accent-rgb), 0.55);
+  color: rgba(var(--accent-text-rgb), 0.55);
   margin: 0 0 var(--hf-s-sm);
 }
 .mh-result-group {
@@ -733,7 +733,7 @@ const resultGroups = computed<{ name: string; items: ModelResult[] }[]>(() => {
 }
 .mh-enable.active {
   background: rgba(var(--accent-rgb), 0.14);
-  color: var(--accent);
+  color: var(--accent-text);
   border-color: rgba(var(--accent-rgb), 0.4);
 }
 </style>

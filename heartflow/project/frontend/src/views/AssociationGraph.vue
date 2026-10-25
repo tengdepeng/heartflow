@@ -509,12 +509,12 @@ onMounted(() => { /* 图数据在 setup 已计算；如需实时刷新可在此�
 .ag-ov-num {
   font-size: var(--hf-f-xl);
   font-weight: var(--hf-fw-medium);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .ag-ov-label {
   font-size: var(--hf-f-micro);
   letter-spacing: 1px;
-  color: rgba(var(--accent-rgb), 0.4);
+  color: rgba(var(--accent-text-rgb), 0.4);
 }
 .ag-boundary-note {
   display: flex;
@@ -522,7 +522,7 @@ onMounted(() => { /* 图数据在 setup 已计算；如需实时刷新可在此�
   align-items: flex-start;
   font-size: var(--hf-f-xs);
   line-height: 1.6;
-  color: rgba(var(--accent-rgb), 0.6);
+  color: rgba(var(--accent-text-rgb), 0.6);
   background: rgba(var(--accent-rgb), 0.05);
   border: 1px dashed rgba(var(--accent-rgb), 0.2);
   border-radius: var(--hf-r-md);
@@ -530,7 +530,7 @@ onMounted(() => { /* 图数据在 setup 已计算；如需实时刷新可在此�
   margin-bottom: var(--hf-s-lg);
 }
 .ag-boundary-note b {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .ag-boundary-icon {
   flex: 0 0 auto;
@@ -559,7 +559,7 @@ onMounted(() => { /* 图数据在 setup 已计算；如需实时刷新可在此�
   align-items: center;
 }
 .ag-legend-title {
-  color: rgba(var(--accent-rgb), 0.45);
+  color: rgba(var(--accent-text-rgb), 0.45);
   margin-right: var(--hf-s-xxs);
 }
 .ag-legend-item {
@@ -611,7 +611,7 @@ onMounted(() => { /* 图数据在 setup 已计算；如需实时刷新可在此�
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.15);
   background: transparent;
-  color: rgba(var(--accent-rgb), 0.6);
+  color: rgba(var(--accent-text-rgb), 0.6);
   font-family: inherit;
   font-size: var(--hf-f-xs);
   cursor: pointer;
@@ -642,7 +642,7 @@ onMounted(() => { /* 图数据在 setup 已计算；如需实时刷新可在此�
   bottom: 10px;
   left: var(--hf-s-md);
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.5);
+  color: rgba(var(--accent-text-rgb), 0.5);
   pointer-events: none;
 }
 .ag-node {
@@ -684,7 +684,7 @@ onMounted(() => { /* 图数据在 setup 已计算；如需实时刷新可在此�
   right: var(--hf-s-sm);
   border: none;
   background: transparent;
-  color: rgba(var(--accent-rgb), 0.5);
+  color: rgba(var(--accent-text-rgb), 0.5);
   font-size: var(--hf-f-md);
   cursor: pointer;
 }
@@ -709,7 +709,7 @@ onMounted(() => { /* 图数据在 setup 已计算；如需实时刷新可在此�
 }
 .ag-raw-list dt {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.45);
+  color: rgba(var(--accent-text-rgb), 0.45);
   white-space: nowrap;
 }
 .ag-raw-list dd {
@@ -723,7 +723,7 @@ onMounted(() => { /* 图数据在 setup 已计算；如需实时刷新可在此�
   margin: var(--hf-s-md) 0 var(--hf-s-xs);
   font-size: var(--hf-f-xs);
   letter-spacing: 1px;
-  color: rgba(var(--accent-rgb), 0.45);
+  color: rgba(var(--accent-text-rgb), 0.45);
 }
 .ag-detail-links ul {
   list-style: none;
@@ -756,7 +756,7 @@ onMounted(() => { /* 图数据在 setup 已计算；如需实时刷新可在此�
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.15);
   background: transparent;
-  color: rgba(var(--accent-rgb), 0.6);
+  color: rgba(var(--accent-text-rgb), 0.6);
   font-family: inherit;
   font-size: var(--hf-f-sm);
   cursor: pointer;

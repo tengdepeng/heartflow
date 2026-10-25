@@ -923,7 +923,7 @@ function navigateToRoom(key: string) {
   flex-wrap: wrap;
   gap: var(--hf-s-sm);
   font-size: var(--hf-f-sm);
-  color: rgba(var(--accent-rgb), 0.7);
+  color: rgba(var(--accent-text-rgb), 0.7);
 }
 .wl-date {
   padding: var(--hf-s-xs) var(--hf-s-sm);
@@ -978,7 +978,7 @@ function navigateToRoom(key: string) {
   border-radius: var(--hf-r-xs);
   border: 1px solid rgba(var(--accent-rgb), 0.3);
   background: rgba(var(--accent-rgb), 0.1);
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
@@ -991,7 +991,7 @@ function navigateToRoom(key: string) {
   align-items: center;
   gap: var(--hf-s-sm);
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.5);
+  color: rgba(var(--accent-text-rgb), 0.5);
 }
 .wl-rate-input {
   width: 70px;
@@ -1073,7 +1073,7 @@ function navigateToRoom(key: string) {
   border-radius: var(--hf-r-md);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
   background: transparent;
-  color: rgba(var(--accent-rgb), 0.5);
+  color: rgba(var(--accent-text-rgb), 0.5);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
@@ -1092,7 +1092,7 @@ function navigateToRoom(key: string) {
   border-radius: var(--hf-r-xs);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
   background: transparent;
-  color: rgba(var(--accent-rgb), 0.5);
+  color: rgba(var(--accent-text-rgb), 0.5);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
@@ -1158,7 +1158,7 @@ function navigateToRoom(key: string) {
   border-left: 3px solid transparent;
   margin-bottom: var(--hf-s-xs);
   font-size: var(--hf-f-sm);
-  color: rgba(var(--accent-rgb), 0.7);
+  color: rgba(var(--accent-text-rgb), 0.7);
   background: var(--card-bg);
   cursor: default;
 }
@@ -1178,7 +1178,7 @@ function navigateToRoom(key: string) {
 .wl-shift-note { font-size: var(--hf-f-xs); cursor: help; }
 .wl-del {
   width: 20px; height: 20px; border-radius: 50%; border: none; background: transparent;
-  color: rgba(var(--accent-rgb), 0.2); cursor: pointer; font-size: var(--hf-f-md); line-height: 1;
+  color: rgba(var(--accent-text-rgb), 0.2); cursor: pointer; font-size: var(--hf-f-md); line-height: 1;
   opacity: 0; transition: all var(--hf-motion-md); display: flex; align-items: center; justify-content: center;
 }
 .wl-shift-item:hover .wl-del { opacity: 1; }
@@ -1232,12 +1232,12 @@ function navigateToRoom(key: string) {
   50% { opacity: 1; }
 }
 .wl-sundial-core {
-  fill: rgba(var(--accent-rgb), 0.6);
+  fill: rgba(var(--accent-text-rgb), 0.6);
   animation: sundial-breathe 3s var(--hf-ease-in-out) infinite;
 }
 .wl-sundial-core-ring {
   fill: none;
-  stroke: rgba(var(--accent-rgb), 0.15);
+  stroke: rgba(var(--accent-text-rgb), 0.15);
   stroke-width: 1;
   animation: coreRingPulse 3s var(--hf-ease-in-out) infinite;
 }

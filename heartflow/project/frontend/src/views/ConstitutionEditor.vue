@@ -281,7 +281,7 @@ async function handleSave() {
 
 .section-header-icon {
   font-size: var(--hf-icon-md);
-  color: var(--accent);
+  color: var(--accent-text);
   opacity: 0.5;
   margin-top: var(--hf-s-xxs);
 }
@@ -359,7 +359,7 @@ async function handleSave() {
 
 .locked-article-number {
   font-size: var(--hf-f-xs);
-  color: var(--accent);
+  color: var(--accent-text);
   opacity: 0.5;
   letter-spacing: 2px;
   font-family: var(--font-heading-zh);
@@ -385,7 +385,7 @@ async function handleSave() {
 .locked-article-title {
   font-size: var(--hf-f-lg);
   font-weight: var(--hf-fw-semibold);
-  color: var(--accent);
+  color: var(--accent-text);
   margin-bottom: var(--hf-s-sm);
   font-family: var(--font-heading-zh);
 }
@@ -433,7 +433,7 @@ async function handleSave() {
 .article-number {
   font-size: var(--hf-f-sm);
   font-weight: var(--hf-fw-semibold);
-  color: var(--accent);
+  color: var(--accent-text);
   white-space: nowrap;
   font-family: var(--font-heading-zh);
   min-width: 65px;
@@ -461,7 +461,7 @@ async function handleSave() {
 }
 
 .runtime-badge.is-active {
-  color: var(--accent);
+  color: var(--accent-text);
   background: rgba(var(--accent-rgb), 0.12);
   border-color: rgba(var(--accent-rgb), 0.25);
 }
@@ -563,13 +563,13 @@ async function handleSave() {
 
 .stylus-btn-primary {
   background: rgba(var(--accent-rgb), 0.12);
-  color: var(--accent);
+  color: var(--accent-text);
   border-color: rgba(var(--accent-rgb), 0.2);
 }
 
 .stylus-btn-primary:hover:not(:disabled) {
   background: rgba(var(--accent-rgb), 0.2);
-  color: var(--accent);
+  color: var(--accent-text);
   border-color: rgba(var(--accent-rgb), 0.35);
 }
 
@@ -609,7 +609,7 @@ async function handleSave() {
   align-items: center;
   gap: var(--hf-s-sm);
   background: rgba(var(--accent-rgb), 0.12);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .stylus-btn-save:hover:not(:disabled) {

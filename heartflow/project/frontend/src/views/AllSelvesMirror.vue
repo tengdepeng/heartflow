@@ -417,7 +417,7 @@ onMounted(() => { loadTalks() })
 .tr-btn.active {
   background: rgba(var(--accent-rgb), 0.12);
   border-color: rgba(var(--accent-rgb), 0.25);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 /* ---- 概览卡片 ---- */
@@ -446,13 +446,13 @@ onMounted(() => { loadTalks() })
 .asm-overview-num {
   font-size: var(--hf-f-lg);
   font-weight: var(--hf-fw-medium);
-  color: var(--accent);
+  color: var(--accent-text);
   line-height: 1.2;
 }
 
 .asm-overview-label {
   font-size: var(--hf-f-micro);
-  color: rgba(var(--accent-rgb), 0.35);
+  color: rgba(var(--accent-text-rgb), 0.35);
   letter-spacing: 1px;
   white-space: nowrap;
 }
@@ -502,7 +502,7 @@ onMounted(() => { loadTalks() })
 .asm-edit-toggle.active {
   background: rgba(var(--accent-rgb), 0.12);
   border-color: rgba(var(--accent-rgb), 0.3);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .asm-toolcards-grid {
@@ -569,7 +569,7 @@ onMounted(() => { loadTalks() })
 }
 .asm-toolcard-remove:hover {
   background: rgba(var(--accent-rgb), 0.15);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .asm-toolcard-remove:focus-visible {
   outline: 2px solid var(--accent);
@@ -603,7 +603,7 @@ onMounted(() => { loadTalks() })
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.2);
   background: rgba(var(--accent-rgb), 0.08);
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
@@ -700,12 +700,12 @@ onMounted(() => { loadTalks() })
   display: block;
   font-size: var(--hf-f-xl);
   font-weight: var(--hf-fw-semibold);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .asm-stat-label {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.35);
+  color: rgba(var(--accent-text-rgb), 0.35);
   margin-top: var(--hf-s-xxs);
   display: block;
 }
@@ -781,7 +781,7 @@ section h3 {
 
 .asm-room-value {
   font-size: var(--hf-f-xs);
-  color: var(--accent);
+  color: var(--accent-text);
   opacity: 0.6;
 }
 
@@ -799,7 +799,7 @@ section h3 {
 .asm-insight-card h4 {
   font-size: var(--hf-f-base);
   margin-bottom: var(--hf-s-sm);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .asm-insight-card p {
@@ -843,7 +843,7 @@ section h3 {
   border-radius: var(--hf-r-xs);
   border: 1px solid rgba(var(--accent-rgb), 0.15);
   background: rgba(var(--accent-rgb), 0.06);
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
@@ -855,7 +855,7 @@ section h3 {
 }
 .asm-freshness {
   font-size: var(--hf-f-micro);
-  color: rgba(var(--accent-rgb), 0.25);
+  color: rgba(var(--accent-text-rgb), 0.25);
   display: block;
   margin-top: var(--hf-s-sm);
 }
@@ -895,7 +895,7 @@ section h3 {
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.2);
   background: rgba(var(--accent-rgb), 0.08);
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
@@ -946,7 +946,7 @@ section h3 {
 }
 
 .asm-talk-context {
-  color: rgba(var(--accent-rgb), 0.4);
+  color: rgba(var(--accent-text-rgb), 0.4);
 }
 
 /* ---- 引用 ---- */
@@ -956,7 +956,7 @@ section h3 {
   text-align: center;
   font-size: var(--hf-f-sm);
   font-style: italic;
-  color: rgba(var(--accent-rgb), 0.3);
+  color: rgba(var(--accent-text-rgb), 0.3);
   margin-top: var(--hf-s-2xl);
 }
 

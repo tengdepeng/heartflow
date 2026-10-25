@@ -381,12 +381,12 @@ function percentage(count: number, total: number): number {
 .ti-nav-label {
   font-size: var(--hf-f-sm);
   font-weight: var(--hf-fw-medium);
-  color: rgba(var(--accent-rgb), 0.8);
+  color: rgba(var(--accent-text-rgb), 0.8);
 }
 
 .ti-nav-desc {
   font-size: var(--hf-f-micro);
-  color: rgba(var(--accent-rgb), 0.3);
+  color: rgba(var(--accent-text-rgb), 0.3);
 }
 /* 窄屏：导航卡换行并弹性平分，避免四卡 min-width 把整行撑出视口（+63px） */
 @media (max-width: 639px) {
@@ -426,13 +426,13 @@ function percentage(count: number, total: number): number {
 .ti-stat-value {
   font-size: var(--hf-f-lg);
   font-weight: var(--hf-fw-medium);
-  color: var(--accent);
+  color: var(--accent-text);
   line-height: 1.2;
 }
 
 .ti-stat-label {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.35);
+  color: rgba(var(--accent-text-rgb), 0.35);
   letter-spacing: 1px;
 }
 
@@ -448,7 +448,7 @@ function percentage(count: number, total: number): number {
   align-items: center;
   gap: var(--hf-s-sm);
   font-size: var(--hf-f-sm);
-  color: rgba(var(--accent-rgb), 0.5);
+  color: rgba(var(--accent-text-rgb), 0.5);
   letter-spacing: 2px;
   margin-bottom: var(--hf-s-md);
   font-weight: var(--hf-fw-medium);
@@ -481,14 +481,14 @@ function percentage(count: number, total: number): number {
 
 .ti-type-name {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.6);
+  color: rgba(var(--accent-text-rgb), 0.6);
   min-width: 32px;
 }
 
 .ti-type-count {
   font-size: var(--hf-f-md);
   font-weight: var(--hf-fw-medium);
-  color: var(--accent);
+  color: var(--accent-text);
   margin-left: auto;
 }
 
@@ -521,7 +521,7 @@ function percentage(count: number, total: number): number {
 
 .ti-gov-label {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.35);
+  color: rgba(var(--accent-text-rgb), 0.35);
 }
 
 .gov-active .ti-gov-num { color: var(--success); }
@@ -544,11 +544,11 @@ function percentage(count: number, total: number): number {
   display: flex;
   justify-content: space-between;
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.5);
+  color: rgba(var(--accent-text-rgb), 0.5);
 }
 
 .ti-cache-row span:last-child {
-  color: rgba(var(--accent-rgb), 0.35);
+  color: rgba(var(--accent-text-rgb), 0.35);
 }
 
 /* ---- 快捷查询 ---- */
@@ -562,7 +562,7 @@ function percentage(count: number, total: number): number {
   border-radius: var(--hf-r-xs);
   background: var(--bg-card);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
-  color: rgba(var(--accent-rgb), 0.6);
+  color: rgba(var(--accent-text-rgb), 0.6);
   font-size: var(--hf-f-xs);
   cursor: pointer;
   transition: all var(--hf-motion-md);
@@ -570,7 +570,7 @@ function percentage(count: number, total: number): number {
 
 .ti-query-btn:hover {
   border-color: rgba(var(--accent-rgb), 0.25);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .ti-query-result {
@@ -579,11 +579,11 @@ function percentage(count: number, total: number): number {
 
 .ti-query-meta {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.35);
+  color: rgba(var(--accent-text-rgb), 0.35);
 }
 
 .ti-query-meta strong {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .ti-query-list {
@@ -608,14 +608,14 @@ function percentage(count: number, total: number): number {
 }
 
 .ti-qi-date {
-  color: rgba(var(--accent-rgb), 0.35);
+  color: rgba(var(--accent-text-rgb), 0.35);
   font-size: var(--hf-f-xs);
   min-width: 80px;
 }
 
 .ti-qi-summary {
   flex: 1;
-  color: rgba(var(--accent-rgb), 0.6);
+  color: rgba(var(--accent-text-rgb), 0.6);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -623,7 +623,7 @@ function percentage(count: number, total: number): number {
 
 .ti-qi-weight {
   font-size: var(--hf-f-micro);
-  color: rgba(var(--accent-rgb), 0.25);
+  color: rgba(var(--accent-text-rgb), 0.25);
   min-width: 36px;
   text-align: right;
 }
@@ -639,7 +639,7 @@ function percentage(count: number, total: number): number {
   border-radius: var(--hf-r-xs);
   background: var(--bg-card);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
-  color: rgba(var(--accent-rgb), 0.5);
+  color: rgba(var(--accent-text-rgb), 0.5);
   font-size: var(--hf-f-xs);
   cursor: pointer;
   transition: all var(--hf-motion-md);
@@ -647,7 +647,7 @@ function percentage(count: number, total: number): number {
 
 .ti-maintain-btn:hover:not(:disabled) {
   border-color: rgba(var(--accent-rgb), 0.25);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .ti-maintain-btn:disabled {
