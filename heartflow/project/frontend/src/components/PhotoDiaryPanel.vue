@@ -2487,4 +2487,14 @@ async function onImport(e: Event) {
 .pd-viewer-tag-input {
   width: calc(var(--hf-s-2xl) * 4);
 }
+
+/* W2 第九批-A：浅底主题对比度收编（深底渲染逐字节不变）
+   真值背景：统计格区 rgb(145,143,145) ⇒ 取最深墨 5.33:1；
+   块标签/提示区 rgb(121,121,126) 属「中间灰」，深墨 4.03:1、恒白 4.33:1，
+   两者均受容器亮度所限到不了 4.5 ⇒ 取不会在浅色区反而变差的深墨（与页面其余深字一致）。 */
+[data-bg="light"] .pd-panel-sub { color: rgb(var(--hf-ink-white-rgb)); } /* 面板副标题：2.67 → 5.33:1 */
+[data-bg="light"] .pd-stat-num { color: rgb(var(--hf-ink-white-rgb)); } /* 统计数字：1.07 → 5.33:1 */
+[data-bg="light"] .pd-stat-label { color: rgb(var(--hf-ink-white-rgb)); } /* 统计标签：2.47 → 5.33:1 */
+[data-bg="light"] .pd-block-label { color: rgb(var(--hf-ink-white-rgb)); } /* 块标签（中间灰底）：1.46 → 4.03:1 */
+[data-bg="light"] .pd-hint { color: rgb(var(--hf-ink-white-rgb)); } /* 提示（中间灰底）：1.19 → 4.03:1 */
 </style>

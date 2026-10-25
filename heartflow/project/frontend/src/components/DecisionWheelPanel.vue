@@ -413,4 +413,18 @@ function onRemove(opt: WheelOption) {
 }
 
 .dw-history-empty { margin: var(--hf-s-sm) 0 0; font-size: var(--hf-f-xs); color: #a8937a; }
+
+/* W2 第九批-A：浅底主题下的对比度收编（深底渲染逐字节不变）。
+   本段仅在浅底生效（data-bg 挂在 documentElement 上，故必须用后代选择器；
+   裸 [data-bg="light"] 会被 Vue scoped 编译成 [data-bg="light"][data-v-x] 而永不匹配）。
+   改前/改后对比度实测值见各条尾注；口径与 probe_light_v5 一致。 */
+[data-bg="light"] .dw-kicker { color: rgb(var(--hf-ink-warm-240-192-64-rgb)); } /* 1.91→6.56（op 0.9） */
+[data-bg="light"] .dw-title { color: rgb(var(--hf-ink-warm-232-221-208-rgb)); } /* 1.05→10.97 */
+[data-bg="light"] .dw-count { color: rgb(var(--hf-ink-warm-240-192-64-rgb)); } /* 1.38→7.66 */
+[data-bg="light"] .dw-add-btn { color: rgb(var(--hf-ink-warm-240-192-64-rgb)); } /* 1.04→5.32 */
+[data-bg="light"] .dw-option-del { color: rgb(var(--hf-ink-warm-196-106-90-rgb)); } /* 1.30→4.06（字形门槛 3:1） */
+[data-bg="light"] .dw-reset { color: rgb(var(--hf-ink-warm-200-180-160-rgb)); } /* 1.96→11.18 */
+[data-bg="light"] .dw-reset:hover { color: rgb(var(--hf-ink-warm-240-192-64-rgb)); } /* hover 同族金，避免浅底 hover 态回退 */
+[data-bg="light"] .dw-history-title { color: rgb(var(--hf-ink-warm-240-192-64-rgb)); } /* 1.84→5.75（op 0.85） */
+[data-bg="light"] .dw-history-empty { color: rgb(var(--hf-ink-warm-200-180-160-rgb)); } /* 2.66→11.18 */
 </style>

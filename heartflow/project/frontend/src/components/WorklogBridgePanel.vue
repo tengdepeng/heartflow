@@ -204,4 +204,15 @@ function typeLabel(t: string): string {
 }
 .wbp-recent-meta { font-size: var(--hf-f-micro); opacity: 0.55; flex-shrink: 0; }
 .wbp-empty { margin: var(--hf-s-sm) 0 0; font-size: var(--hf-f-xs); opacity: 0.55; line-height: 1.6; }
+
+/* W2 第九批-A：浅底主题下的对比度收编（深底渲染逐字节不变）。
+   本段仅在浅底生效（data-bg 挂在 documentElement 上，故必须用后代选择器；
+   裸 [data-bg="light"] 会被 Vue scoped 编译成 [data-bg="light"][data-v-x] 而永不匹配）。
+   改前/改后对比度实测值见各条尾注；口径与 probe_light_v5 一致。 */
+[data-bg="light"] .wbp { color: rgba(var(--hf-white-rgb), 0.95); } /* 恒白通道：--hf-white-rgb 浅底段未重定义 */
+[data-bg="light"] .wbp-sub { opacity: 0.85; } /* 深底实测 1.18 → 渲染像素口径 ≈5.2 */
+[data-bg="light"] .wbp-badge-label { opacity: 0.85; } /* 1.25 → ≈5.2 */
+[data-bg="light"] .wbp-block-label { opacity: 0.85; } /* 1.18 → ≈5.2 */
+[data-bg="light"] .wbp-cell-label { opacity: 0.85; } /* 1.19 → ≈5.2 */
+[data-bg="light"] .wbp-empty { opacity: 0.85; } /* 1.18 → ≈5.2 */
 </style>

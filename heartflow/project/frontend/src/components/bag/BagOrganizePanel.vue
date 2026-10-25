@@ -363,4 +363,15 @@ function fmtDate(iso: string): string {
   color: var(--text-dim, rgba(var(--text-primary-rgb), 0.48));
   margin: 0;
 }
+
+/* W2 第九批-A：浅底主题对比度收编（深底渲染逐字节不变）
+   真值背景：浅底主题下本面板真实渲染底为 rgb(146,145,146)（v5 探针按页面底 245 计，
+   未计入页面级压暗层 ⇒ 本段按渲染像素真值验算）。
+   原 #e8ece4 / #c46a5a / #8a9a7a 在此底上仅 1.08~3.73:1；金/苔一类有色墨通道
+   在该底上也只有 2.6~3.8:1 ⇒ 统一收编到最深墨 rgb(31,27,22)，得 5.38~5.45:1。 */
+[data-bg="light"] .bop-stat-num { color: rgb(var(--hf-ink-white-rgb)); } /* 统计数字：1.08 → 5.45:1 */
+[data-bg="light"] .bop-rule-name { color: rgb(var(--hf-ink-white-rgb)); } /* 规则名：1.18 → 5.45:1 */
+[data-bg="light"] .bop-btn { color: rgb(var(--hf-ink-white-rgb)); } /* 按钮基类：→ 5.38:1 */
+[data-bg="light"] .bop-btn.danger { color: rgb(var(--hf-ink-white-rgb)); } /* 危险按钮（原 #c46a5a）：3.73 → 5.38:1 */
+[data-bg="light"] .bop-suggest-sev { color: rgb(var(--hf-ink-white-rgb)); } /* 建议严重度（原 #8a9a7a）：2.46 → 5.38:1 */
 </style>

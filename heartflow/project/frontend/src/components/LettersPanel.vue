@@ -280,4 +280,18 @@ function bundleRange(b: { messages: { ts: string }[] }): string {
   color: rgb(var(--hf-ink-azure-122-135-156-rgb));
   margin: var(--hf-s-sm) 0 0;
 }
+
+/* W2 第九批-A：浅底主题对比度收编（深底渲染逐字节不变）。
+   真值像素裁定见 _w2_b9_truth3.mjs（抑制 night-dim 后抽样真实渲染像素）：
+   面板区为浅底 rgb(177~186)，.lt-stat 卡片叠加 rgba(20,26,38,.45) 后降到 rgb(108)（深卡）。
+   ⇒ 面板级文字（title/sub/block-label/hint/range-note）在浅底上用恒白仅 1.9~2.1:1（失败），
+     改走深墨通道 --hf-ink-white-rgb（浅底值 rgb(31,27,22)，约 8.2:1，达标）；
+   ⇒ 统计卡为深卡，恒白 4.92:1 达标，保留恒白。 */
+[data-bg="light"] .lt-panel-title { color: rgb(var(--hf-ink-white-rgb)); } /* 面板标题（浅底 177）：白 2.10 → 深墨 8.16:1 ✅ */
+[data-bg="light"] .lt-panel-sub { color: rgb(var(--hf-ink-white-rgb)); } /* 面板副标题（浅底 180）：白 2.05 → 深墨 8.16:1 ✅ */
+[data-bg="light"] .lt-stat-num { color: rgb(var(--hf-white-rgb)); } /* 统计数字（深卡 108）：恒白 4.92:1 ✅ 保留 */
+[data-bg="light"] .lt-stat-label { color: rgb(var(--hf-white-rgb)); } /* 统计标签（深卡 108）：恒白 4.92:1 ✅ 保留 */
+[data-bg="light"] .lt-block-label { color: rgb(var(--hf-ink-white-rgb)); } /* 块标签（浅底 185）：白 1.93 → 深墨 8.16:1 ✅ */
+[data-bg="light"] .lt-hint { color: rgb(var(--hf-ink-white-rgb)); } /* 提示（浅底 186）：白 1.92 → 深墨 8.16:1 ✅ */
+[data-bg="light"] .lt-range-note { color: rgb(var(--hf-ink-white-rgb)); } /* 日期范围（浅底，与面板同级）：深墨达标 */
 </style>

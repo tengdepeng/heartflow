@@ -4012,4 +4012,17 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   .assoc-cols { grid-template-columns: 1fr; }
   .factor-detail { min-width: 100%; }
 }
+
+/* W2 第九批-A：浅底主题下的对比度收编（深底渲染逐字节不变）。
+   本段仅在浅底生效（data-bg 挂在 documentElement 上，故必须用后代选择器；
+   裸 [data-bg="light"] 会被 Vue scoped 编译成 [data-bg="light"][data-v-x] 而永不匹配）。
+   改前/改后对比度实测值见各条尾注；口径与 probe_light_v5 一致。 */
+[data-bg="light"] .weather-btn { color: rgb(var(--hf-ink-white-rgb)); } /* 1.98→8.66（字形门槛 3:1） */
+[data-bg="light"] .plant-btn { color: rgb(var(--hf-ink-white-rgb)); } /* 2.17→7.90（深底保持 --hf-white） */
+[data-bg="light"] .intensity-hint { opacity: 0.75; } /* 4.35→7.11 */
+[data-bg="light"] .weather-hint { opacity: 0.75; } /* 4.35→7.11 */
+[data-bg="light"] .activity-hint { opacity: 0.75; } /* 4.35→7.11 */
+[data-bg="light"] .lod-label { opacity: 0.75; } /* 3.08→6.41 */
+[data-bg="light"] .lod-desc { opacity: 0.75; } /* 2.39→6.55 */
+[data-bg="light"] .lod-count { opacity: 0.75; } /* 2.71→6.48 */
 </style>

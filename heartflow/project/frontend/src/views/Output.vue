@@ -863,4 +863,12 @@ function truncateContent(text: string, maxLen: number): string {
   font-size: 0.85rem;
   color: var(--text-muted, rgba(var(--text-primary-rgb), 0.44));
 }
+
+/* W2 第九批-A：浅底主题下的对比度收编（深底渲染逐字节不变）。
+   本段仅在浅底生效（data-bg 挂在 documentElement 上，故必须用后代选择器；
+   裸 [data-bg="light"] 会被 Vue scoped 编译成 [data-bg="light"][data-v-x] 而永不匹配）。
+   改前/改后对比度实测值见各条尾注；口径与 probe_light_v5 一致。 */
+[data-bg="light"] .stats-panel .stat-pct { color: rgba(var(--hf-white-rgb), 0.75); } /* 1.16→9.90 */
+[data-bg="light"] .stats-panel .stat-label { color: rgba(var(--hf-white-rgb), 0.75); } /* 1.02→9.90（附带修复） */
+[data-bg="light"] .st-btn-export { color: rgba(var(--hf-white-rgb), 0.75); } /* 1.16→9.90 */
 </style>

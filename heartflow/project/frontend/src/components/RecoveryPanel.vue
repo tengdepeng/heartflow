@@ -496,4 +496,15 @@ const recentRecords = computed(() =>
   .rp-record { flex-wrap: wrap; gap: var(--hf-s-xs); }
   .rp-record-remove { margin-left: 0; }
 }
+
+/* W2 第九批-A：浅底主题下的对比度收编（深底渲染逐字节不变）。
+   本段仅在浅底生效（data-bg 挂在 documentElement 上，故必须用后代选择器；
+   裸 [data-bg="light"] 会被 Vue scoped 编译成 [data-bg="light"][data-v-x] 而永不匹配）。
+   改前/改后对比度实测值见各条尾注；口径与 probe_light_v5 一致。 */
+[data-bg="light"] .rp-hint { color: rgb(var(--hf-ink-warm-240-192-64-rgb)); } /* 2.01→7.88 */
+[data-bg="light"] .rp-form-hint { opacity: 0.75; } /* 3.23→7.11 */
+[data-bg="light"] .rp-level-empty { opacity: 0.75; } /* 4.35→7.11（元素 class="rp-level rp-level-empty"） */
+[data-bg="light"] .rp-block-sub { opacity: 0.75; } /* 3.74→7.11 */
+[data-bg="light"] .rp-comp-detail { opacity: 0.75; } /* 3.23→7.11 */
+[data-bg="light"] .rp-empty { opacity: 0.75; } /* 3.69→6.94 */
 </style>
