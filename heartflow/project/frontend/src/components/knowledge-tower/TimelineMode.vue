@@ -3,7 +3,7 @@
     <div data-enter class="kt-panel">
       <div v-for="(group,gid) in timelineGroups" :key="gid" class="kt-timeline-group">
         <span class="kt-tl-date">{{group.label}}</span>
-        <div v-for="n in group.items" :key="n.id" class="kt-tl-item" @click="openEdit(n)">
+        <div v-for="n in group.items" :key="n.id" class="kt-tl-item" role="button" tabindex="0" @click="openEdit(n)" @keydown.enter.prevent="openEdit(n)" @keydown.space.prevent="openEdit(n)">
           <span class="kt-tl-cat">{{catIcon(n.cat)}}</span><span>{{n.title}}</span>
         </div>
       </div>

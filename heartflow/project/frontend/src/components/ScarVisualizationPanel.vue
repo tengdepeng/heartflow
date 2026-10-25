@@ -38,7 +38,7 @@
             </g>
           </svg>
           <div class="svp-body-side">
-            <div v-for="n in data.bodyMap" :key="n.bodyPart" class="svp-body-row" :class="{ 'svp-body-row--sel': selectedPart === n.bodyPart }" @click="selectedPart = selectedPart === n.bodyPart ? null : n.bodyPart">
+            <div v-for="n in data.bodyMap" :key="n.bodyPart" class="svp-body-row" :class="{ 'svp-body-row--sel': selectedPart === n.bodyPart }" role="button" tabindex="0" :aria-pressed="selectedPart === n.bodyPart" :aria-label="BODY_LABEL[n.bodyPart] + '，' + n.count + ' 道伤痕，平均愈合 ' + n.avgHealingProgress + '%'" @click="togglePart(n.bodyPart)" @keydown.enter.prevent="togglePart(n.bodyPart)" @keydown.space.prevent="togglePart(n.bodyPart)">
               <span class="svp-body-icon">{{ BODY_ICON[n.bodyPart] }}</span>
               <span class="svp-body-name">{{ BODY_LABEL[n.bodyPart] }}</span>
               <span class="svp-body-count">{{ n.count }} 道</span>
@@ -137,6 +137,11 @@ const marksStore = useScarMarks()
 const viz = useScarVisualization()
 
 const selectedPart = ref<string | null>(null)
+
+/** 选中/取消选中某身体部位（点击与键盘共用同一出口） */
+function togglePart(part: string): void {
+  selectedPart.value = selectedPart.value === part ? null : part
+}
 
 onMounted(() => marksStore.load())
 
@@ -248,6 +253,7 @@ function radarPoints(radar: SeverityRadarData[], scale: number): string {
 .svp-body-side { flex: 1; display: flex; flex-direction: column; gap: var(--hf-s-xxs); min-width: 150px; }
 .svp-body-row { display: grid; grid-template-columns: 22px 1fr 34px 34px; align-items: center; gap: var(--hf-s-xs); padding: var(--hf-s-xs) var(--hf-s-sm); border-radius: var(--hf-r-sm); cursor: pointer; }
 .svp-body-row:hover, .svp-body-row--sel { background: rgba(196, 106, 90, 0.08); }
+.svp-body-row:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .svp-body-icon { font-size: var(--hf-icon-micro); }
 .svp-body-name { font-size: var(--hf-f-xs); color: rgba(240, 210, 210, 0.8); }
 .svp-body-count { font-size: var(--hf-f-micro); color: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.8); text-align: right; }

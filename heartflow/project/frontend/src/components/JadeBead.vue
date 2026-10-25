@@ -112,8 +112,16 @@
     </svg>
     </div>
 
-    <!-- 计时显示（玉珠下方） -->
-    <div class="bead-timer" @click="$emit('toggle')">
+    <!-- 计时显示（玉珠下方）· 键盘可达：与珠体点击同一出口 -->
+    <div
+      class="bead-timer"
+      role="button"
+      tabindex="0"
+      :aria-label="isRunning || isFocusing ? '暂停专注计时' : '开始专注计时'"
+      @click="$emit('toggle')"
+      @keydown.enter.prevent="$emit('toggle')"
+      @keydown.space.prevent="$emit('toggle')"
+    >
       <span class="bead-time">{{ displayTime }}</span>
     </div>
 
@@ -339,6 +347,12 @@ function particleStyle(i: number) {
 .bead-timer {
   cursor: pointer;
   text-align: center;
+}
+
+.bead-timer:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: var(--hf-r-sm);
 }
 
 .bead-time {

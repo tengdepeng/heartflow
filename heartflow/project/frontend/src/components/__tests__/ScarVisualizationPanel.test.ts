@@ -76,4 +76,23 @@ describe('ScarVisualizationPanel 伤痕可视化', () => {
     expect(wrapper.findAll('.svp-tl-item').length).toBe(2)
     expect(wrapper.findAll('.svp-curve-col').length).toBeGreaterThan(0)
   })
+
+  it('部位行可键盘操作（role=button + aria-pressed 反映选中态）', async () => {
+    const marks = [
+      makeMark({ id: 'a', bodyPart: '臂', severity: 4, at: new Date(Date.now() - 1 * 86400000).toISOString() }),
+      makeMark({ id: 'c', bodyPart: '胸', severity: 5, at: new Date(Date.now() - 2 * 86400000).toISOString() }),
+    ]
+    const wrapper = await mountPanel(marks)
+    const row = wrapper.findAll('.svp-body-row')[0]
+    expect(row.attributes('role')).toBe('button')
+    expect(row.attributes('tabindex')).toBe('0')
+    expect(row.attributes('aria-pressed')).toBe('false')
+    await row.trigger('keydown.enter')
+    await wrapper.vm.$nextTick()
+    expect(wrapper.findAll('.svp-body-row')[0].attributes('aria-pressed')).toBe('true')
+    // 再次按下 ⇒ 取消选中
+    await wrapper.findAll('.svp-body-row')[0].trigger('keydown.space')
+    await wrapper.vm.$nextTick()
+    expect(wrapper.findAll('.svp-body-row')[0].attributes('aria-pressed')).toBe('false')
+  })
 })

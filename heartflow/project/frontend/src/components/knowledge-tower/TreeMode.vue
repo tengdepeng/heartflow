@@ -21,7 +21,7 @@
                 <span class="kt-tree-count">{{ nodesByCat(cat.key).length }}</span>
               </div>
               <div class="kt-tree-leaves">
-                <div v-for="n in nodesByCat(cat.key)" :key="n.id" class="kt-tree-node kt-tree-leaf" @click="openEdit(n)">
+                <div v-for="n in nodesByCat(cat.key)" :key="n.id" class="kt-tree-node kt-tree-leaf" role="button" tabindex="0" @click="openEdit(n)" @keydown.enter.prevent="openEdit(n)" @keydown.space.prevent="openEdit(n)">
                   <span class="kt-tree-leaf-line"></span>
                   <span class="kt-tree-dot" :style="{ background: catColor(cat.key) }"></span>
                   <span class="kt-tree-label">{{ n.title }}</span>

@@ -22,7 +22,7 @@
 
       <!-- 溯源树 — 根脉之庭 -->
       <section class="origin-tree-section">
-        <div class="origin-tree-card" @click="goToRoots">
+        <div class="origin-tree-card" role="link" tabindex="0" aria-label="溯源树：根脉之庭，探索生命根基" @click="goToRoots" @keydown.enter.prevent="goToRoots">
           <!-- SVG 树形 -->
           <div class="tree-svg-container">
             <svg
@@ -157,7 +157,7 @@
       <div class="feature-grid">
         <!-- 习惯树 — 自律工坊 -->
         <section class="feature-card">
-          <div class="feature-card-header" @click="goToHabitTree">
+          <div class="feature-card-header" role="link" tabindex="0" aria-label="习惯树：自律工坊" @click="goToHabitTree" @keydown.enter.prevent="goToHabitTree">
             <div class="feature-icon-wrapper">
               <svg class="feature-icon-svg" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
                 <path d="M12 28 L20 36 L36 16" fill="none" stroke="#f0d5b0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
@@ -188,7 +188,7 @@
 
         <!-- 花园 — 情绪花房 -->
         <section class="feature-card">
-          <div class="feature-card-header" @click="goToGarden">
+          <div class="feature-card-header" role="link" tabindex="0" aria-label="花园：情绪花房" @click="goToGarden" @keydown.enter.prevent="goToGarden">
             <div class="feature-icon-wrapper">
               <svg class="feature-icon-svg" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
                 <circle cx="24" cy="18" r="8" fill="none" stroke="#f0c040" stroke-width="2" />
@@ -229,7 +229,7 @@
 
         <!-- 生命罗盘 — 身体温室 -->
         <section class="feature-card">
-          <div class="feature-card-header" @click="goToLifeCompass">
+          <div class="feature-card-header" role="link" tabindex="0" aria-label="生命罗盘：身体温室" @click="goToLifeCompass" @keydown.enter.prevent="goToLifeCompass">
             <div class="feature-icon-wrapper">
               <svg class="feature-icon-svg" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
                 <circle cx="24" cy="24" r="20" fill="none" stroke="#d4a574" stroke-width="1.5" opacity="0.3" />
@@ -753,6 +753,12 @@ onMounted(() => {
 
 .feature-card-header:hover {
   background: rgba(240, 213, 176, 0.03);
+}
+
+.feature-card-header:focus-visible,
+.origin-tree-card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 .feature-icon-wrapper {

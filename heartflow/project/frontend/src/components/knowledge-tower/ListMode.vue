@@ -10,10 +10,12 @@
         搜索到 {{ filteredNodes.length }} / {{ nodes.length }} 个节点
       </div>
       <div v-if="filteredNodes.length" class="kt-list-area">
-        <div v-for="n in filteredNodes" :key="n.id" class="kt-list-item" @click="openEdit(n)">
-          <span class="kt-list-cat">{{catIcon(n.cat)}}</span>
-          <div class="kt-node-info"><span class="kt-node-title">{{n.title}}</span><span class="kt-node-desc" v-if="n.desc">{{n.desc.slice(0,60)}}</span></div>
-          <button class="kt-del" @click.stop="removeNode(n.id)">×</button>
+        <div v-for="n in filteredNodes" :key="n.id" class="kt-list-item">
+          <button class="kt-item-open" @click="openEdit(n)">
+            <span class="kt-list-cat">{{catIcon(n.cat)}}</span>
+            <div class="kt-node-info"><span class="kt-node-title">{{n.title}}</span><span class="kt-node-desc" v-if="n.desc">{{n.desc.slice(0,60)}}</span></div>
+          </button>
+          <button class="kt-del" @click="removeNode(n.id)">×</button>
         </div>
       </div>
       <div v-else class="kt-empty"><span>🌟</span><p>知识星图等待第一个节点</p></div>

@@ -384,4 +384,20 @@ describe('TimelineFragment', () => {
     await wrapper.find('.fragment').trigger('click')
     expect(wrapper.emitted('click')).toHaveLength(1)
   })
+
+  it('键盘 Enter/Space 激活 fragment（键盘可达）', async () => {
+    const wrapper = mount(TimelineFragment, {
+      props: {
+        type: 'crystal',
+        crystal: mockCrystal,
+        session: mockSession,
+      },
+    })
+    const frag = wrapper.find('.fragment')
+    expect(frag.attributes('role')).toBe('button')
+    expect(frag.attributes('tabindex')).toBe('0')
+    await frag.trigger('keydown.enter')
+    await frag.trigger('keydown.space')
+    expect(wrapper.emitted('click')).toHaveLength(2)
+  })
 })

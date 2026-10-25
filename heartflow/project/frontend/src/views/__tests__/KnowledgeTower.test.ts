@@ -232,8 +232,8 @@ describe('KnowledgeTower 经略阁视图', () => {
       { id: 'kn1', title: '可编辑节点', desc: '可编辑描述', cat: 'concept', links: [] },
     ]
     const wrapper = await getWrapper()
-    // 点击节点卡片触发编辑弹窗
-    const nodeCards = wrapper.findAll('.kt-list-item')
+    // 点击节点卡片触发编辑弹窗（主操作按钮与删除按钮互为兄弟）
+    const nodeCards = wrapper.findAll('.kt-item-open')
     await nodeCards[0].trigger('click')
     await wrapper.vm.$nextTick()
     // Teleport 将弹窗渲染到 body 下
@@ -509,7 +509,7 @@ describe('KnowledgeTower 关系编辑', () => {
       { id: 'kn1', title: '关系节点', desc: '', cat: 'concept', links: [] },
     ]
     const wrapper = await getWrapper()
-    const nodeCards = wrapper.findAll('.kt-list-item')
+    const nodeCards = wrapper.findAll('.kt-item-open')
     await nodeCards[0].trigger('click')
     await wrapper.vm.$nextTick()
     const modalOverlay = document.querySelector('.kt-modal-overlay')

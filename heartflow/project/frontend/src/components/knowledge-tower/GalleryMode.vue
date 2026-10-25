@@ -7,7 +7,7 @@
           <span>知识画廊 · {{ nodes.length }} 幅</span>
         </div>
         <div class="kt-gallery-grid">
-          <div v-for="n in nodes" :key="n.id" class="kt-gallery-card" @click="openEdit(n)">
+          <div v-for="n in nodes" :key="n.id" class="kt-gallery-card" role="button" tabindex="0" @click="openEdit(n)" @keydown.enter.prevent="openEdit(n)" @keydown.space.prevent="openEdit(n)">
             <div class="kt-gallery-frame">
               <div class="kt-gallery-canvas" :style="{ background: catColor(n.cat) + '10', borderColor: catColor(n.cat) + '20' }">
                 <span class="kt-gallery-cat-icon">{{ catIcon(n.cat) }}</span>

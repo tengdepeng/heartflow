@@ -1,5 +1,13 @@
 <template>
-  <div class="fragment" :class="`frag-${type}`" @click="$emit('click')">
+  <div
+    class="fragment"
+    :class="`frag-${type}`"
+    role="button"
+    tabindex="0"
+    @click="$emit('click')"
+    @keydown.enter.prevent="$emit('click')"
+    @keydown.space.prevent="$emit('click')"
+  >
     <!-- 左侧时间线 -->
     <div class="frag-line">
       <div class="frag-dot" :style="{ background: dotColor }" />
@@ -283,6 +291,11 @@ function formatTimeShort(iso?: string | null): string {
 
 .fragment:hover {
   background: var(--bg-surface);
+}
+
+.fragment:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 /* 时间线装饰 */
