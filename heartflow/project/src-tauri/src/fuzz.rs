@@ -27,9 +27,8 @@
 // ================================================================
 
 use crate::crypto::{
-    decrypt_aes_gcm, decrypt_with_passphrase, derive_key_pbkdf2,
-    derive_key_pbkdf2_with_iterations, encrypt_aes_gcm, encrypt_with_passphrase, gen_iv_b64,
-    gen_salt_b64, VaultCipherPayload,
+    decrypt_aes_gcm, decrypt_with_passphrase, derive_key_pbkdf2_with_iterations,
+    encrypt_aes_gcm, gen_iv_b64, gen_salt_b64, VaultCipherPayload,
 };
 use crate::index::tokenize;
 use base64::{engine::general_purpose::STANDARD, Engine as _};

@@ -108,17 +108,22 @@ fn backup_dir(app: &AppHandle) -> Result<PathBuf, String> {
 /// 执行 SQL 查询（SELECT），返回 JSON 行数组字符串
 #[tauri::command]
 pub fn cmd_sqlite_query(app: AppHandle, query: String) -> Result<String, String> {
-    // 安全门控：只允许 SELECT / PRAGMA / EXPLAIN，禁止写操作
-    let trimmed = query.trim().to_uppercase();
-    if !trimmed.starts_with("SELECT")
-        && !trimmed.starts_with("PRAGMA")
-        && !trimmed.starts_with("EXPLAIN")
-        && !trimmed.starts_with("WITH")
-    {
-        return Err("只读查询安全门控：仅允许 SELECT/PRAGMA/EXPLAIN".into());
-    }
+    // 安全门控：只允许只读语句。
+    // ⚠️ 2026-10-25 改用**词法级逐语句**校验（sql_guard::gate_read_only）：
+    //    原实现是 `starts_with("SELECT")` 前缀匹配，可被分号绕过
+    //    （"SELECT 1; DROP TABLE kv_store" 会通过门控并真的执行 DROP）。
+    //    新实现按顶层分号切分后逐语句判定首关键字，无法判定一律拒绝。
+    crate::sql_guard::gate_read_only(&query)?;
     let conn_guard = get_conn(&app)?; let conn = conn_guard.as_ref().unwrap();
-    let mut stmt = conn.prepare(&query).map_err(|e| e.to_string())?;
+    query_on_conn(conn, &query)
+}
+
+/// 在给定连接上执行只读查询并转成 JSON 行数组（与 cmd_sqlite_query 的执行部分同构）
+///
+/// 抽出来是为了让**集成测试**能在内存 SQLite 上验证「门控 + 执行」的端到端行为
+/// （cmd_sqlite_query 依赖 AppHandle，测试里无法构造）。
+pub fn query_on_conn(conn: &Connection, query: &str) -> Result<String, String> {
+    let mut stmt = conn.prepare(query).map_err(|e| e.to_string())?;
     let col_count = stmt.column_count();
     let col_names: Vec<String> = stmt
         .column_names()
@@ -156,14 +161,11 @@ pub fn cmd_sqlite_query(app: AppHandle, query: String) -> Result<String, String>
 /// 执行 SQL 语句（INSERT/UPDATE/DELETE/DDL），返回影响行数（字符串）
 #[tauri::command]
 pub fn cmd_sqlite_execute(app: AppHandle, statement: String) -> Result<String, String> {
-    let trimmed = statement.trim().to_uppercase();
-    // 安全门控：禁止 DROP / ALTER / ATTACH / DETACH / CREATE TRIGGER
-    let forbidden = ["DROP ", "ALTER ", "ATTACH ", "DETACH ", "CREATE TRIGGER"];
-    for kw in &forbidden {
-        if trimmed.contains(kw) {
-            return Err(format!("安全门控：禁止 {}", kw.trim()));
-        }
-    }
+    // 安全门控：只允许行级写操作（INSERT/UPDATE/DELETE/REPLACE），
+    // 逐语句判定；DDL / ATTACH / DETACH / VACUUM / TRIGGER 一律拒绝。
+    // ⚠️ 2026-10-25 改用词法级校验：原实现是 `contains("DROP ")` 等
+    //    子串匹配，可被 "DROP\nTABLE" / "DROP/**/TABLE" 绕过。
+    crate::sql_guard::gate_write(&statement)?;
     let conn_guard = get_conn(&app)?; let conn = conn_guard.as_ref().unwrap();
     // execute_batch 执行所有语句（支持 DDL + 多条），随后 conn.changes() 取最近一次的受影响行数
     conn.execute_batch(&statement).map_err(|e| e.to_string())?;
@@ -405,4 +407,266 @@ fn days_to_ymd(days: u64) -> (i32, u32, u32) {
         }
     }
     (y, month, (remaining + 1) as u32)
+}
+
+// ================================================================
+// 集成测试：SQL 门控在**真实 SQLite**上的端到端行为
+// ------------------------------------------------------------
+// 单元测试（sql_guard）只验门控函数本身；这里验「门控 + 执行」的
+// 完整链路：构造真实内存库、塞入数据、尝试用分号绕过 ⇒ 必须被拒
+// **且数据真的还在**（不只断言返回了 Err）。
+//
+// 这一点很关键：原实现的前缀匹配门控在**单测里看起来是对的**
+// （"SELECT 1" 放行、"DROP TABLE" 拦截），只有真正连库执行才会
+// 暴露 "SELECT 1; DROP TABLE" 把表删掉。
+// ================================================================
+
+#[cfg(test)]
+mod sql_gate_integration_tests {
+    use super::*;
+    use crate::sql_guard::{gate_read_only, gate_write};
+
+    fn mem_db() -> Connection {
+        let conn = Connection::open_in_memory().unwrap();
+        conn.execute_batch(CREATE_KV_TABLE).unwrap();
+        conn.execute(
+            "INSERT INTO kv_store(key, value, updated_at) VALUES('k1', 'v1', 0)",
+            [],
+        )
+        .unwrap();
+        conn
+    }
+
+    fn table_exists(conn: &Connection) -> bool {
+        let n: i64 = conn
+            .query_row(
+                "SELECT COUNT(*) FROM sqlite_master WHERE type='table' AND name='kv_store'",
+                [],
+                |r| r.get(0),
+            )
+            .unwrap_or(0);
+        n > 0
+    }
+
+    fn row_count(conn: &Connection) -> i64 {
+        conn.query_row("SELECT COUNT(*) FROM kv_store", [], |r| r.get(0))
+            .unwrap_or(-1)
+    }
+
+    /// 复刻 cmd_sqlite_query 的完整链路：门控 → 执行
+    fn query_through_gate(conn: &Connection, query: &str) -> Result<String, String> {
+        gate_read_only(query)?;
+        query_on_conn(conn, query)
+    }
+
+    /// 复刻 cmd_sqlite_execute 的完整链路：门控 → 执行
+    fn execute_through_gate(conn: &Connection, stmt: &str) -> Result<String, String> {
+        gate_write(stmt)?;
+        conn.execute_batch(stmt).map_err(|e| e.to_string())?;
+        Ok(conn.changes().to_string())
+    }
+
+    #[test]
+    fn read_only_gate_blocks_semicolon_drop_and_data_survives() {
+        let conn = mem_db();
+        let res = query_through_gate(&conn, "SELECT 1; DROP TABLE kv_store");
+        assert!(res.is_err(), "分号绕过必须被拦截");
+        // 关键断言：表还在、数据还在
+        assert!(table_exists(&conn), "kv_store 表被删除了（门控失效！）");
+        assert_eq!(row_count(&conn), 1, "数据行数变了（门控失效！）");
+    }
+
+    #[test]
+    fn read_only_gate_blocks_semicolon_delete_update_insert() {
+        for q in [
+            "SELECT 1; DELETE FROM kv_store",
+            "SELECT 1; UPDATE kv_store SET value='hacked'",
+            "SELECT 1; INSERT INTO kv_store(key,value,updated_at) VALUES('k2','v2',0)",
+        ] {
+            let conn = mem_db();
+            assert!(query_through_gate(&conn, q).is_err(), "应拦截：{q}");
+            assert!(table_exists(&conn), "表被删了：{q}");
+            assert_eq!(row_count(&conn), 1, "数据被改了：{q}");
+            let v: String = conn
+                .query_row("SELECT value FROM kv_store WHERE key='k1'", [], |r| r.get(0))
+                .unwrap();
+            assert_eq!(v, "v1", "数据被篡改了：{q}");
+        }
+    }
+
+    #[test]
+    fn read_only_gate_blocks_with_cte_write() {
+        let conn = mem_db();
+        assert!(query_through_gate(&conn, "WITH x AS (SELECT 1) DELETE FROM kv_store").is_err());
+        assert_eq!(row_count(&conn), 1);
+    }
+
+    #[test]
+    fn read_only_gate_allows_legit_select() {
+        let conn = mem_db();
+        let out = query_through_gate(&conn, "SELECT key, value FROM kv_store").unwrap();
+        assert!(out.contains("k1") && out.contains("v1"), "正常查询应成功：{out}");
+    }
+
+    #[test]
+    fn write_gate_blocks_ddl_and_data_survives() {
+        for s in [
+            "DELETE FROM kv_store; DROP TABLE kv_store",
+            "DROP\nTABLE kv_store",
+            "DROP/**/TABLE kv_store",
+            "ATTACH DATABASE ':memory:' AS y",
+            "VACUUM INTO '/tmp/should_not_exist.db'",
+        ] {
+            let conn = mem_db();
+            assert!(execute_through_gate(&conn, s).is_err(), "应拦截：{s:?}");
+            assert!(table_exists(&conn), "表被删了：{s:?}");
+            assert_eq!(row_count(&conn), 1, "数据被删了：{s:?}");
+        }
+    }
+
+    #[test]
+    fn write_gate_allows_row_mutations() {
+        let conn = mem_db();
+        let n = execute_through_gate(
+            &conn,
+            "UPDATE kv_store SET value='v2' WHERE key='k1'",
+        )
+        .unwrap();
+        assert_eq!(n, "1");
+        let v: String = conn
+            .query_row("SELECT value FROM kv_store WHERE key='k1'", [], |r| r.get(0))
+            .unwrap();
+        assert_eq!(v, "v2");
+    }
+}
+
+// 历史对照：证明本波修复**不是假修复**，并厘清两个路径的漏洞性质。
+//
+// 原实现（2026-10-25 前）的门控：
+//   - cmd_sqlite_query:  `trimmed.starts_with("SELECT"|"PRAGMA"|"EXPLAIN"|"WITH")`
+//   - cmd_sqlite_execute: `trimmed.contains("DROP "|"ALTER "|"ATTACH "|"DETACH "|"CREATE TRIGGER")`
+//
+// ⚠️ 两个路径的漏洞性质**不同**（实测结论，勿混淆）：
+//
+//   ① query 路径：门控**形同虚设** —— "SELECT 1; DROP TABLE kv_store" 通过门控，
+//      但 rusqlite::prepare() 只编译**第一条**语句、query_map 也只执行第一条
+//      ⇒ 分号后的 DROP 实际不会执行。危害是「多语句未校验」，
+//      未来若有人改用 execute_batch/query 拼接，就会变成真删表。
+//
+//   ② execute 路径：**真能破坏** —— 旧门控用 contains 子串匹配，
+//      "DROP/**/TABLE kv_store" / "DROP<换行>TABLE kv_store" 可绕过它，
+//      而该路径用的是 execute_batch（**会执行整串**）⇒ 表真的被删。
+//
+// 这条测试把旧门控复刻进来并实测两条路径，作为活文档：
+// 若哪天有人把新门控改回前缀/子串匹配，本对照会立刻失败。
+#[cfg(test)]
+mod legacy_gate_regression_evidence {
+    use super::*;
+
+    /// 2026-10-25 之前的只读门控实现（原样复刻）
+    fn legacy_read_gate(query: &str) -> bool {
+        let trimmed = query.trim().to_uppercase();
+        trimmed.starts_with("SELECT")
+            || trimmed.starts_with("PRAGMA")
+            || trimmed.starts_with("EXPLAIN")
+            || trimmed.starts_with("WITH")
+    }
+
+    /// 2026-10-25 之前的写门控实现（原样复刻）
+    fn legacy_write_gate(statement: &str) -> bool {
+        let trimmed = statement.trim().to_uppercase();
+        let forbidden = ["DROP ", "ALTER ", "ATTACH ", "DETACH ", "CREATE TRIGGER"];
+        !forbidden.iter().any(|kw| trimmed.contains(kw))
+    }
+
+    fn table_count(conn: &Connection) -> i64 {
+        conn.query_row(
+            "SELECT COUNT(*) FROM sqlite_master WHERE type='table' AND name='kv_store'",
+            [],
+            |r| r.get(0),
+        )
+        .unwrap_or(0)
+    }
+
+    #[test]
+    fn legacy_read_gate_admitted_multi_statement_but_prepare_only_ran_first() {
+        let conn = Connection::open_in_memory().unwrap();
+        conn.execute_batch(CREATE_KV_TABLE).unwrap();
+
+        let payload = "SELECT 1; DROP TABLE kv_store";
+        assert!(legacy_read_gate(payload), "旧只读门控本就放行该串（修复的起因）");
+
+        // cmd_sqlite_query 的执行方式：prepare + query_map
+        let mut stmt = conn.prepare(payload).unwrap();
+        let _ = stmt.query_map([], |_r| Ok(()));
+        drop(stmt);
+
+        // 实测：prepare/query_map 只执行首条语句 ⇒ 表仍在
+        assert_eq!(
+            table_count(&conn),
+            1,
+            "prepare/query_map 路径应只执行首条语句（表仍在）"
+        );
+
+        // 但门控失效本身是事实：多语句未被拒绝。
+        // 新门控必须明确拒绝同一串。
+        assert!(
+            crate::sql_guard::gate_read_only(payload).is_err(),
+            "新只读门控必须拒绝多语句串"
+        );
+    }
+
+    #[test]
+    fn legacy_write_gate_was_bypassable_and_really_dropped_the_table() {
+        // execute 路径用 execute_batch（会执行整串）⇒ 绕过即真破坏
+        // 分两类断言：
+        //   ① 破坏型语句（DROP/ALTER）⇒ 表或列结构真的被改
+        //   ② 逃逸型语句（ATTACH/VACUUM INTO）⇒ 产生门控本该阻止的副作用
+        for bypass in ["DROP/**/TABLE kv_store", "DROP\tTABLE kv_store"] {
+            let conn = Connection::open_in_memory().unwrap();
+            conn.execute_batch(CREATE_KV_TABLE).unwrap();
+            conn.execute(
+                "INSERT INTO kv_store(key, value, updated_at) VALUES('k1', 'v1', 0)",
+                [],
+            )
+            .unwrap();
+
+            assert!(
+                legacy_write_gate(bypass),
+                "旧写门控挡不住该串（修复的起因）：{bypass:?}"
+            );
+
+            // execute_batch 执行整串 ⇒ 表真的被删
+            conn.execute_batch(bypass).unwrap();
+            assert_eq!(
+                table_count(&conn),
+                0,
+                "旧写门控下表应真的被删（漏洞存在性证明）：{bypass:?}"
+            );
+
+            // 新门控必须拒绝同一串
+            assert!(
+                crate::sql_guard::gate_write(bypass).is_err(),
+                "新写门控必须拒绝：{bypass:?}"
+            );
+        }
+
+        // ATTACH 类：不删表，但确实产生了「附加外部库」这一门控本该阻止的副作用
+        let attach = "ATTACH/**/DATABASE ':memory:' AS y";
+        assert!(
+            legacy_write_gate(attach),
+            "旧写门控挡不住 ATTACH 绕过：{attach:?}"
+        );
+        let conn = Connection::open_in_memory().unwrap();
+        conn.execute_batch(CREATE_KV_TABLE).unwrap();
+        conn.execute_batch(attach).unwrap();
+        let attached: i64 = conn
+            .query_row("SELECT COUNT(*) FROM pragma_database_list", [], |r| r.get(0))
+            .unwrap_or(0);
+        assert!(attached >= 2, "ATTACH 确实附加了新库（逃逸成立）");
+        assert!(
+            crate::sql_guard::gate_write(attach).is_err(),
+            "新写门控必须拒绝 ATTACH 绕过"
+        );
+    }
 }

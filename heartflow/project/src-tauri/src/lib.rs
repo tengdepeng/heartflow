@@ -24,6 +24,7 @@ mod gateway;
 mod graph;
 pub mod index;
 mod sense;
+pub mod sql_guard;
 mod storage;
 mod touchpoints;
 mod window_sense;
