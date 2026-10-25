@@ -416,7 +416,7 @@ onUnmounted(() => {
 
 .orn-diamond {
   font-size: var(--hf-f-micro);
-  color: var(--accent);
+  color: var(--accent-text);
   opacity: 0.4;
 }
 
@@ -536,12 +536,12 @@ onUnmounted(() => {
 }
 
 .mood-btn.active .mood-label {
-  color: var(--mood-color, var(--accent));
+  color: var(--mood-color, var(--accent-text));
 }
 
 .today-mood-status {
   font-size: var(--hf-f-sm);
-  color: var(--accent);
+  color: var(--accent-text);
   margin-top: var(--hf-s-md);
   letter-spacing: 0.3px;
 }
@@ -653,7 +653,7 @@ onUnmounted(() => {
 
 .glimpse-unit {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.4);
+  color: rgba(var(--accent-text-rgb), 0.4);
   margin-top: -2px;
 }
 
@@ -699,7 +699,7 @@ onUnmounted(() => {
 .nav-label {
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-medium);
-  color: var(--accent);
+  color: var(--accent-text);
   letter-spacing: 0.5px;
 }
 

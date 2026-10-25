@@ -126,7 +126,7 @@ function onChange(e: Event) {
 @media (hover: hover) {
   .hf-select:hover:not(:disabled) + .hf-select__arrow,
   .hf-select:focus + .hf-select__arrow {
-    color: var(--accent);
+    color: var(--accent-text);
   }
 }
 

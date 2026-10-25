@@ -177,7 +177,7 @@ function toggleFav(id: string) {
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
   background: rgba(var(--accent-rgb), 0.14);
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: var(--hf-f-micro);
 }
 .poetry-card-title { display: block; font-size: var(--hf-f-xl); color: var(--text-high); margin-bottom: var(--hf-s-xs); }
@@ -215,7 +215,7 @@ function toggleFav(id: string) {
   margin-bottom: var(--hf-s-xxs);
   font-size: var(--hf-f-micro);
   letter-spacing: 2px;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .poetry-block-text { margin: 0; font-size: var(--hf-f-xs); line-height: 1.8; color: var(--text-dim); }
 
@@ -226,7 +226,7 @@ function toggleFav(id: string) {
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.2);
   background: rgba(var(--accent-rgb), 0.1);
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
@@ -295,7 +295,7 @@ function toggleFav(id: string) {
   border-radius: var(--hf-r-pill);
   border: 1px solid rgba(var(--accent-rgb), 0.2);
   background: rgba(var(--accent-rgb), 0.08);
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;

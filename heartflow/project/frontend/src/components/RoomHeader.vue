@@ -101,7 +101,7 @@ defineEmits<{ (e: 'navigate', item: BreadcrumbItem): void }>()
   min-height: var(--hf-ctrl-mini);
 }
 .rh-crumb:hover {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .rh-crumb--current {
   color: var(--text-primary);

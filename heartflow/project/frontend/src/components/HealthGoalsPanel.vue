@@ -253,7 +253,7 @@ function fmt(iso: string): string {
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-md);
   background: rgba(var(--accent-rgb), 0.12);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .hgp-stats {
@@ -272,7 +272,7 @@ function fmt(iso: string): string {
   display: block;
   font-size: var(--hf-f-lg);
   font-weight: var(--hf-fw-semibold);
-  color: var(--accent);
+  color: var(--accent-text);
   line-height: 1.3;
 }
 .hgp-stat span {
@@ -320,7 +320,7 @@ function fmt(iso: string): string {
   min-height: var(--hf-ctrl-mini);
 }
 .hgp-toggle:hover {
-  color: var(--accent);
+  color: var(--accent-text);
   border-color: rgba(var(--accent-rgb), 0.3);
 }
 .hgp-form-row {
@@ -371,7 +371,7 @@ function fmt(iso: string): string {
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.3);
   background: rgba(var(--accent-rgb), 0.1);
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
@@ -421,7 +421,7 @@ function fmt(iso: string): string {
 }
 .hgp-tab.is-active {
   background: rgba(var(--accent-rgb), 0.12);
-  color: var(--accent);
+  color: var(--accent-text);
   font-weight: var(--hf-fw-medium);
 }
 

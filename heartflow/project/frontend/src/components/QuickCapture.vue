@@ -107,7 +107,7 @@ function commit() {
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-md);
   background: rgba(var(--accent-rgb), 0.12);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .qc-hint {
@@ -120,7 +120,7 @@ function commit() {
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.2);
   background: rgba(var(--accent-rgb), 0.1);
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
@@ -145,7 +145,7 @@ function commit() {
   right: var(--hf-s-md);
   bottom: -8px;
   font-size: var(--hf-f-xs);
-  color: var(--accent);
+  color: var(--accent-text);
   background: var(--card-bg);
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-sm);

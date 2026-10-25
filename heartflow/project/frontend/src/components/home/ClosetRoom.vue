@@ -661,7 +661,7 @@ function addMemory() {
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
   background: rgba(var(--accent-rgb), 0.1);
-  color: var(--accent);
+  color: var(--accent-text);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
 }
 
@@ -701,7 +701,7 @@ function addMemory() {
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
   background: rgba(var(--accent-rgb), 0.06);
-  color: rgba(var(--accent-rgb), 0.5);
+  color: rgba(var(--accent-text-rgb), 0.5);
   border: 1px solid rgba(var(--accent-rgb), 0.06);
 }
 
@@ -752,7 +752,7 @@ function addMemory() {
   background: rgba(var(--bg-primary-rgb), 0.85);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: var(--hf-f-xs);
   letter-spacing: 2px;
   cursor: pointer;
@@ -905,7 +905,7 @@ function addMemory() {
 .form-submit {
   border: 1px solid rgba(var(--accent-rgb), 0.3);
   background: rgba(var(--accent-rgb), 0.1);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .form-submit:hover {

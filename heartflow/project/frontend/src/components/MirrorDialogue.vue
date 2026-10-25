@@ -957,7 +957,7 @@ function getActionLabel(action: ExecutionAction): string {
   padding: var(--hf-s-xxs) 0;
   font-size: var(--hf-f-micro);
   font-family: inherit;
-  color: var(--accent);
+  color: var(--accent-text);
   background: transparent;
   border: none;
   cursor: pointer;
@@ -989,7 +989,7 @@ function getActionLabel(action: ExecutionAction): string {
   font-size: var(--hf-f-sm);
   line-height: 1;
   font-family: inherit;
-  color: var(--accent);
+  color: var(--accent-text);
   background: transparent;
   border: none;
   border-radius: var(--hf-r-pill);
@@ -1044,7 +1044,7 @@ function getActionLabel(action: ExecutionAction): string {
   padding: var(--hf-s-xxs) var(--hf-s-xs);
   border-radius: var(--hf-r-pill);
   background: rgba(var(--accent-rgb), 0.14);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .md-source-label {
@@ -1277,7 +1277,7 @@ function getActionLabel(action: ExecutionAction): string {
   border-radius: var(--hf-r-md);
   border: 1px solid var(--glass-border-faint);
   background: linear-gradient(160deg, rgba(var(--accent-rgb), 0.16), rgba(var(--accent-rgb), 0.06));
-  color: var(--accent);
+  color: var(--accent-text);
   cursor: pointer;
   transition: transform var(--hf-motion-sm), background var(--hf-motion-md), border-color var(--hf-motion-md), color var(--hf-motion-md), box-shadow var(--hf-motion-md);
   flex-shrink: 0;
@@ -1285,7 +1285,7 @@ function getActionLabel(action: ExecutionAction): string {
 .md-send-btn:hover:not(:disabled) {
   background: linear-gradient(160deg, rgba(var(--accent-rgb), 0.32), rgba(var(--accent-rgb), 0.18));
   border-color: var(--glass-border);
-  color: var(--accent);
+  color: var(--accent-text);
   box-shadow: 0 0 14px rgba(var(--accent-rgb), 0.36);
 }
 .md-send-btn:active:not(:disabled) {

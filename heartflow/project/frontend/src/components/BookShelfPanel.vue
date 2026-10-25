@@ -521,7 +521,7 @@ void openGoalEditor
 .bsf-btn {
   border: 1px solid rgba(var(--accent-rgb), 0.3);
   background: rgba(var(--accent-rgb), 0.1);
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   padding: var(--hf-s-sm) var(--hf-s-md);

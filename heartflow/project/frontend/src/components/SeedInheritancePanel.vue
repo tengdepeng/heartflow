@@ -320,7 +320,7 @@ function toggleLog(id: string) {
 .type-chip.active {
   background: rgba(var(--accent-rgb), 0.14);
   border-color: rgba(var(--accent-rgb), 0.3);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .granularity-row { display: flex; gap: var(--hf-s-xs); }
 .gran-btn {
@@ -338,7 +338,7 @@ function toggleLog(id: string) {
 .gran-btn.active {
   background: rgba(var(--accent-rgb), 0.14);
   border-color: rgba(var(--accent-rgb), 0.3);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .permanent-toggle {
   display: flex;
@@ -408,7 +408,7 @@ function toggleLog(id: string) {
   border-radius: var(--hf-r-md);
   border: 1px solid rgba(var(--accent-rgb), 0.3);
   background: rgba(var(--accent-rgb), 0.12);
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;

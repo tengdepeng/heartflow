@@ -91,12 +91,12 @@ function onLaunch(category: IntentCategory) {
 .mssc-label {
   font-size: var(--hf-f-sm);
   font-weight: var(--hf-fw-medium);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .mssc-desc {
   font-size: var(--hf-f-micro);
   line-height: 1.3;
-  color: rgba(var(--accent-rgb), 0.4);
+  color: rgba(var(--accent-text-rgb), 0.4);
 }
 </style>

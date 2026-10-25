@@ -204,7 +204,7 @@ function onFinished(payload: { sequenceId: string; minutes: number }) {
 .msq-dur {
   flex: none;
   font-size: var(--hf-f-micro);
-  color: var(--accent);
+  color: var(--accent-text);
   background: rgba(var(--accent-rgb), 0.1);
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
@@ -237,7 +237,7 @@ function onFinished(payload: { sequenceId: string; minutes: number }) {
   height: 18px;
   border-radius: 50%;
   border: 1px solid rgba(var(--accent-rgb), 0.22);
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: var(--hf-f-micro);
   display: flex;
   align-items: center;
@@ -257,7 +257,7 @@ function onFinished(payload: { sequenceId: string; minutes: number }) {
   border-radius: var(--hf-r-pill);
   border: 1px solid rgba(var(--accent-rgb), 0.25);
   background: rgba(var(--accent-rgb), 0.12);
-  color: var(--accent);
+  color: var(--accent-text);
   font-family: inherit;
   font-size: var(--hf-f-xs);
   cursor: pointer;

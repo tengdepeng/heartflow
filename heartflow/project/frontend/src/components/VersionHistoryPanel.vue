@@ -284,7 +284,7 @@ function diffText(d: VersionDiff): string {
   margin: 0;
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-medium);
-  color: var(--accent);
+  color: var(--accent-text);
   letter-spacing: 1px;
 }
 

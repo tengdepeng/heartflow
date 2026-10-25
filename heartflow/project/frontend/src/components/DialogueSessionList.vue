@@ -130,7 +130,7 @@ function fmtDate(iso: string): string {
   border-radius: var(--hf-r-xs);
   border: 1px solid rgba(var(--accent-rgb), 0.2);
   background: rgba(var(--accent-rgb), 0.08);
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;

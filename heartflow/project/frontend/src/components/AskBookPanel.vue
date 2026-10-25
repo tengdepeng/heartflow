@@ -309,6 +309,6 @@ onMounted(() => {
 
 .abk-reset:hover {
   opacity: 1;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 </style>

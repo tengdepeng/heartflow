@@ -113,7 +113,7 @@ function onClear(): void {
 }
 .section-header-icon {
   font-size: var(--hf-icon-sm);
-  color: var(--accent);
+  color: var(--accent-text);
   opacity: 0.7;
 }
 .section-title {
@@ -267,7 +267,7 @@ function onClear(): void {
 .audit-note code {
   font-family: ui-monospace, monospace;
   font-size: var(--hf-f-micro);
-  color: var(--accent);
+  color: var(--accent-text);
   opacity: 0.8;
 }
 

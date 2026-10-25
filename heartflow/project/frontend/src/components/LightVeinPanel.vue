@@ -277,7 +277,7 @@ function truncate(title: string): string {
 }
 .lvp-tier-pct {
   font-size: var(--hf-f-micro);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .lvp-empty {
   font-size: var(--hf-f-xs);

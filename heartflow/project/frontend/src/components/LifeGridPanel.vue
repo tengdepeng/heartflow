@@ -100,13 +100,13 @@ function cellTitle(c: { start: Date; milestone: string | null; isCurrent: boolea
 
 .lgrid-title {
   font-size: var(--hf-f-base);
-  color: rgba(var(--accent-rgb), 0.7);
+  color: rgba(var(--accent-text-rgb), 0.7);
   letter-spacing: 2px;
 }
 
 .lgrid-sub {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.35);
+  color: rgba(var(--accent-text-rgb), 0.35);
   letter-spacing: 1px;
 }
 
@@ -120,7 +120,7 @@ function cellTitle(c: { start: Date; milestone: string | null; isCurrent: boolea
 .lgrid-gran button {
   font-size: var(--hf-f-xs);
   padding: var(--hf-s-xs) var(--hf-s-md);
-  color: rgba(var(--accent-rgb), 0.55);
+  color: rgba(var(--accent-text-rgb), 0.55);
   background: transparent;
   border: none;
   cursor: pointer;
@@ -132,14 +132,14 @@ function cellTitle(c: { start: Date; milestone: string | null; isCurrent: boolea
 }
 
 .lgrid-gran button.active {
-  color: var(--accent);
+  color: var(--accent-text);
   background: rgba(var(--accent-rgb), 0.14);
 }
 
 .lgrid-hint {
   margin: var(--hf-s-sm) 0 0;
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.5);
+  color: rgba(var(--accent-text-rgb), 0.5);
 }
 
 .lgrid-setup {
@@ -156,7 +156,7 @@ function cellTitle(c: { start: Date; milestone: string | null; isCurrent: boolea
   align-items: center;
   gap: var(--hf-s-sm);
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.55);
+  color: rgba(var(--accent-text-rgb), 0.55);
 }
 
 .lgrid-field input {
@@ -170,7 +170,7 @@ function cellTitle(c: { start: Date; milestone: string | null; isCurrent: boolea
 
 .lgrid-summary {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.6);
+  color: rgba(var(--accent-text-rgb), 0.6);
 }
 
 .lgrid-legend {
@@ -179,7 +179,7 @@ function cellTitle(c: { start: Date; milestone: string | null; isCurrent: boolea
   flex-wrap: wrap;
   margin: var(--hf-s-md) 0 var(--hf-s-sm);
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.45);
+  color: rgba(var(--accent-text-rgb), 0.45);
 }
 
 .lgrid-legend span {

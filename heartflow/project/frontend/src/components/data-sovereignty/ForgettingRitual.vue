@@ -396,7 +396,7 @@ onUnmounted(() => {
 }
 
 .ritual-phase.active .phase-label {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .ritual-phase.completed .phase-label {
@@ -433,7 +433,7 @@ onUnmounted(() => {
 
 .complete-icon {
   font-size: var(--hf-f-5xl);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .complete-text {

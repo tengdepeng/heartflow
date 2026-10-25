@@ -287,7 +287,7 @@ function toggle() {
 
 .nav-item.active {
   background: var(--accent-glow);
-  color: var(--accent);
+  color: var(--accent-text);
   /* active 柔光：内描边 + 极淡外晕，区别于普通 hover */
   box-shadow: inset 0 0 0 1px rgba(var(--accent-rgb), 0.16),
     0 1px 10px rgba(var(--accent-rgb), 0.10);
@@ -331,7 +331,7 @@ function toggle() {
 }
 .nav-grip:hover {
   opacity: 0.95;
-  color: var(--accent);
+  color: var(--accent-text);
   background: var(--hf-overlay-white-3);
 }
 .nav-grip:active {
@@ -453,7 +453,7 @@ function toggle() {
 .nav-item.active .nav-pill,
 .nav-item-core:hover .nav-pill {
   border-color: rgba(var(--accent-rgb), 0.2);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .pill-silent {
@@ -470,7 +470,7 @@ function toggle() {
   letter-spacing: 1px;
   /* W2：「基石」是文字标签（非装饰），原 opacity:0.3 合成后仅 1.45:1，
      远低于正文 4.5:1。accent 色本身不透明时在该底色上为 4.87:1，故直接撤掉压暗。 */
-  color: var(--accent);
+  color: var(--accent-text);
   margin-left: var(--hf-s-xxs);
   font-weight: var(--hf-fw-regular);
   white-space: nowrap;
@@ -497,7 +497,7 @@ function toggle() {
 }
 .nav-caret:hover {
   opacity: 0.95;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .nav-caret.open {
   transform: rotate(0deg);

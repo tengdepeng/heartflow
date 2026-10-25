@@ -262,7 +262,7 @@ onMounted(() => {
 }
 .hwp-btn:hover:not(:disabled) {
   border-color: rgba(var(--accent-rgb), 0.35);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .hwp-btn:disabled {
   opacity: 0.35;
@@ -270,7 +270,7 @@ onMounted(() => {
 }
 .hwp-btn-primary {
   background: rgba(var(--accent-rgb), 0.14);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .hwp-btn-primary:hover:not(:disabled) {
   background: rgba(var(--accent-rgb), 0.22);
@@ -311,7 +311,7 @@ onMounted(() => {
 .hwp-stroke-num {
   font-size: var(--hf-f-md);
   font-weight: var(--hf-fw-semibold);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .hwp-dirs {
   font-size: var(--hf-f-xs);
@@ -390,7 +390,7 @@ onMounted(() => {
 }
 .hwp-detail-py {
   font-size: var(--hf-f-base);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .hwp-detail-meta {
   font-size: var(--hf-f-xs);
@@ -403,7 +403,7 @@ onMounted(() => {
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-xs);
   background: rgba(var(--accent-rgb), 0.12);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .hwp-detail-meaning {
   font-size: var(--hf-f-sm);
@@ -422,14 +422,14 @@ onMounted(() => {
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
   background: rgba(var(--accent-rgb), 0.1);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .hwp-collect {
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.2);
   background: rgba(var(--accent-rgb), 0.12);
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;

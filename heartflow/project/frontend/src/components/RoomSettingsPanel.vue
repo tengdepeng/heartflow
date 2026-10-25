@@ -622,7 +622,7 @@ async function toggleRoomShortcut(entry: { room: RoomNode; config: RoomConfig })
 
 .rm-group-badge--gravity {
   background: rgba(var(--accent-rgb), 0.15);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .rm-group-badge--main-path {
@@ -735,7 +735,7 @@ async function toggleRoomShortcut(entry: { room: RoomNode; config: RoomConfig })
 
 .rm-room-group-tag--gravity {
   background: rgba(var(--accent-rgb), 0.12);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .rm-room-group-tag--main-path {
@@ -789,7 +789,7 @@ async function toggleRoomShortcut(entry: { room: RoomNode; config: RoomConfig })
 }
 
 .rm-order-btn:hover {
-  color: var(--accent);
+  color: var(--accent-text);
   border-color: rgba(138, 138, 138, 0.3);
   background: rgba(138, 138, 138, 0.06);
 }

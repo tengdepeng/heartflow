@@ -47,6 +47,12 @@
   --accent-cyan: #5ab8a0;
   --accent-blue: #6b9fc4;
   --accent-purple: #a07c8c;
+  /* 强调色文字专用通道：深底上把强调色向白提亮以达 WCAG AA（≥4.5:1）；
+     浅底上由 JS 翻为加深版（与 --accent 浅底处理一致）。文本/前景专用，
+     边框/底/辉光等仍用 --accent，避免填色被整体提亮。默认值 = --accent，
+     JS（stores/style.ts 的 accentTextRgb）按主题重算。 */
+  --accent-text-rgb: 212, 165, 116;
+  --accent-text: rgb(var(--accent-text-rgb));
   /* 次强调色（暖橙）：chip-action 等二级动作点。与 --accent 同属装饰性强调，
      不随浅底翻转（与 --accent 的处理一致）。 */
   --accent2: #f59e6c;

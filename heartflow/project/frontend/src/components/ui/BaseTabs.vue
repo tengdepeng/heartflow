@@ -213,7 +213,7 @@ const indicatorStyle = computed(() => ({
   box-shadow: 0 2px 12px rgba(var(--accent-rgb), 0.18);
 }
 .hf-tabs--pill .hf-tab.is-active {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 /* 下划线变体：细条贴底，去掉面板填充，适合与内容区分界的场景 */

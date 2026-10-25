@@ -500,7 +500,7 @@ useEscapeDismiss(() => astrolabe.visibility.value.visible, () => astrolabe.close
   position: absolute;
   font-family: var(--font-heading-en);
   font-size: calc(11px * var(--inv-scale, 1));
-  color: rgba(var(--accent-rgb), 0.25);
+  color: rgba(var(--accent-text-rgb), 0.25);
   letter-spacing: 2px;
 }
 
@@ -533,7 +533,7 @@ useEscapeDismiss(() => astrolabe.visibility.value.visible, () => astrolabe.close
   border-radius: 50%;
   border: 1px solid rgba(var(--accent-rgb), 0.25);
   background: rgba(var(--bg-card-rgb), 0.7);
-  color: rgba(var(--accent-rgb), 0.7);
+  color: rgba(var(--accent-text-rgb), 0.7);
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -545,7 +545,7 @@ useEscapeDismiss(() => astrolabe.visibility.value.visible, () => astrolabe.close
 }
 
 .search-launch-btn:hover {
-  color: var(--accent);
+  color: var(--accent-text);
   border-color: rgba(var(--accent-rgb), 0.5);
   box-shadow: 0 0 26px rgba(var(--accent-rgb), 0.22);
   transform: scale(1.06);
@@ -655,7 +655,7 @@ useEscapeDismiss(() => astrolabe.visibility.value.visible, () => astrolabe.close
   border-radius: 50%;
   border: 1px solid rgba(var(--accent-rgb), 0.2);
   background: rgba(var(--bg-card-rgb), 0.6);
-  color: rgba(var(--accent-rgb), 0.6);
+  color: rgba(var(--accent-text-rgb), 0.6);
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -664,7 +664,7 @@ useEscapeDismiss(() => astrolabe.visibility.value.visible, () => astrolabe.close
 }
 
 .search-collapse-btn:hover {
-  color: var(--accent);
+  color: var(--accent-text);
   border-color: rgba(var(--accent-rgb), 0.4);
   background: rgba(var(--accent-rgb), 0.1);
 }
@@ -723,7 +723,7 @@ useEscapeDismiss(() => astrolabe.visibility.value.visible, () => astrolabe.close
 
 .search-result-name :deep(mark) {
   background: rgba(var(--accent-rgb), 0.25);
-  color: var(--accent);
+  color: var(--accent-text);
   border-radius: var(--hf-r-hair);
   padding: 0 var(--hf-s-xxs);
 }
@@ -733,7 +733,7 @@ useEscapeDismiss(() => astrolabe.visibility.value.visible, () => astrolabe.close
   padding: var(--hf-s-xxs) var(--hf-s-xs);
   border-radius: var(--hf-r-xs);
   background: rgba(var(--accent-rgb), 0.1);
-  color: rgba(var(--accent-rgb), 0.6);
+  color: rgba(var(--accent-text-rgb), 0.6);
 }
 
 .search-no-results {
@@ -756,7 +756,7 @@ useEscapeDismiss(() => astrolabe.visibility.value.visible, () => astrolabe.close
   font-size: var(--hf-f-xs);
   text-transform: uppercase;
   letter-spacing: 1px;
-  color: rgba(var(--accent-rgb), 0.4);
+  color: rgba(var(--accent-text-rgb), 0.4);
 }
 
 /* 最近访问可折叠头部 */
@@ -803,7 +803,7 @@ useEscapeDismiss(() => astrolabe.visibility.value.visible, () => astrolabe.close
   border: 1px solid rgba(var(--accent-rgb), 0.15);
   border-radius: 50%;
   background: rgba(var(--bg-card-rgb), 0.5);
-  color: rgba(var(--accent-rgb), 0.5);
+  color: rgba(var(--accent-text-rgb), 0.5);
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -815,7 +815,7 @@ useEscapeDismiss(() => astrolabe.visibility.value.visible, () => astrolabe.close
 
 .astrolabe-close:hover {
   background: rgba(var(--accent-rgb), 0.1);
-  color: var(--accent);
+  color: var(--accent-text);
   border-color: rgba(var(--accent-rgb), 0.3);
 }
 
@@ -872,7 +872,7 @@ useEscapeDismiss(() => astrolabe.visibility.value.visible, () => astrolabe.close
 
 .center-icon {
   font-size: calc(24px * var(--inv-scale, 1));
-  color: var(--accent);
+  color: var(--accent-text);
   filter: drop-shadow(0 0 8px rgba(var(--accent-rgb), 0.3));
 }
 
@@ -907,7 +907,7 @@ useEscapeDismiss(() => astrolabe.visibility.value.visible, () => astrolabe.close
   transform: translateX(-50%);
   white-space: nowrap;
   font-size: calc(11px * var(--inv-scale, 1));
-  color: rgba(var(--accent-rgb), 0.6);
+  color: rgba(var(--accent-text-rgb), 0.6);
   letter-spacing: 2px;
   text-transform: uppercase;
   font-family: var(--font-heading-en);
@@ -920,7 +920,7 @@ useEscapeDismiss(() => astrolabe.visibility.value.visible, () => astrolabe.close
   transform: translateX(-50%);
   white-space: nowrap;
   font-size: calc(10px * var(--inv-scale, 1));
-  color: rgba(var(--accent-rgb), 0.4);
+  color: rgba(var(--accent-text-rgb), 0.4);
   letter-spacing: 0.5px;
   font-family: var(--font-body, inherit);
 }
@@ -1021,7 +1021,7 @@ useEscapeDismiss(() => astrolabe.visibility.value.visible, () => astrolabe.close
 
 .node-label {
   font-size: calc(10px * var(--inv-scale, 1));
-  color: rgba(var(--accent-rgb), 0.62);
+  color: rgba(var(--accent-text-rgb), 0.62);
   white-space: nowrap;
   letter-spacing: 0.5px;
   text-shadow: 0 1px 4px rgba(var(--hf-black-rgb), 0.85);
@@ -1029,11 +1029,11 @@ useEscapeDismiss(() => astrolabe.visibility.value.visible, () => astrolabe.close
 }
 
 .astrolabe-node:hover .node-label {
-  color: rgba(var(--accent-rgb), 0.8);
+  color: rgba(var(--accent-text-rgb), 0.8);
 }
 
 .node-active .node-label {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 /* 紧凑模式（小屏）：隐藏节点标签，消除宽标签互相压住的遮挡；图标仍反向放大可辨，hover 放大 3 倍可查看 */

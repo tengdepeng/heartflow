@@ -132,7 +132,7 @@ const chronoDesc = computed(() => CHRONO_META[analysis.value.chronotype].desc)
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-md);
   background: rgba(var(--accent-rgb), 0.12);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .cap-empty {
@@ -173,7 +173,7 @@ const chronoDesc = computed(() => CHRONO_META[analysis.value.chronotype].desc)
 .cap-chrono-name {
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-semibold);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .cap-chrono-conf {
   font-size: var(--hf-f-micro);

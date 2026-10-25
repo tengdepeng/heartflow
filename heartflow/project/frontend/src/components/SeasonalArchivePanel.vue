@@ -117,11 +117,11 @@ function formatDate(iso: string | null): string {
   font-size: var(--hf-f-md);
   font-weight: var(--hf-fw-medium);
   letter-spacing: 2px;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .sap-sub {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.5);
+  color: rgba(var(--accent-text-rgb), 0.5);
   letter-spacing: 1px;
 }
 .sap-empty {
@@ -155,7 +155,7 @@ function formatDate(iso: string | null): string {
 .sap-card-t {
   font-size: var(--hf-f-xs);
   font-weight: var(--hf-fw-medium);
-  color: rgba(var(--accent-rgb), 0.6);
+  color: rgba(var(--accent-text-rgb), 0.6);
   letter-spacing: 1px;
 }
 .sap-ov-grid {
@@ -179,12 +179,12 @@ function formatDate(iso: string | null): string {
 .sap-ov-cell b {
   font-size: var(--hf-f-xl);
   font-weight: var(--hf-fw-semibold);
-  color: var(--accent);
+  color: var(--accent-text);
   line-height: 1.1;
 }
 .sap-ov-last {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.5);
+  color: rgba(var(--accent-text-rgb), 0.5);
   margin: 0;
 }
 .sap-season-list {
@@ -234,7 +234,7 @@ function formatDate(iso: string | null): string {
 .sap-health-score {
   font-size: var(--hf-f-4xl);
   font-weight: var(--hf-fw-bold);
-  color: var(--accent);
+  color: var(--accent-text);
   line-height: 1;
 }
 .sap-health-label {
@@ -242,7 +242,7 @@ function formatDate(iso: string | null): string {
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
   background: rgba(var(--accent-rgb), 0.1);
-  color: rgba(var(--accent-rgb), 0.7);
+  color: rgba(var(--accent-text-rgb), 0.7);
 }
 .sap-health-label.good {
   background: rgba(124, 184, 255, 0.12);

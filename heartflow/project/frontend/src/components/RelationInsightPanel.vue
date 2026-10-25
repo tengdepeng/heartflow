@@ -488,7 +488,7 @@ const donutSegments = computed(() => {
 }
 .rip-tl-chip.active {
   border-color: var(--accent);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .rip-tl-chip-n {
   font-variant-numeric: tabular-nums;
@@ -572,7 +572,7 @@ const donutSegments = computed(() => {
 }
 .rip-radar-score strong {
   font-size: var(--hf-f-xl);
-  color: var(--accent);
+  color: var(--accent-text);
   font-weight: var(--hf-fw-semibold);
 }
 .rip-radar-score em {

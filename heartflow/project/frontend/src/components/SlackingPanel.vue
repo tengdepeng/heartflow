@@ -143,7 +143,7 @@ onUnmounted(() => {
 .slk-title {
   margin: 0;
   font-size: var(--hf-f-base);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .slk-hint {
   margin: var(--hf-s-xxs) 0 0;
@@ -185,7 +185,7 @@ onUnmounted(() => {
 .slk-num {
   font-size: var(--hf-f-lg);
   font-weight: var(--hf-fw-semibold);
-  color: var(--accent);
+  color: var(--accent-text);
   font-variant-numeric: tabular-nums;
 }
 .slk-label {
@@ -217,7 +217,7 @@ onUnmounted(() => {
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.25);
   background: rgba(var(--accent-rgb), 0.1);
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;

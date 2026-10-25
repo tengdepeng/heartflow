@@ -170,7 +170,7 @@ onMounted(() => {
 
 .rcl-sub {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.4);
+  color: rgba(var(--accent-text-rgb), 0.4);
   letter-spacing: 1px;
 }
 
@@ -193,7 +193,7 @@ onMounted(() => {
 .rcl-mode.active {
   border-color: rgba(var(--accent-rgb), 0.4);
   background: rgba(var(--accent-rgb), 0.12);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .rcl-stats {
@@ -205,7 +205,7 @@ onMounted(() => {
 }
 
 .rcl-stat b {
-  color: var(--accent);
+  color: var(--accent-text);
   font-weight: var(--hf-fw-semibold);
   margin-right: var(--hf-s-xxs);
 }
@@ -261,7 +261,7 @@ onMounted(() => {
 
 .rcl-age {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.55);
+  color: rgba(var(--accent-text-rgb), 0.55);
 }
 
 .rcl-card-title {
@@ -320,7 +320,7 @@ onMounted(() => {
   border-radius: var(--hf-r-pill);
   border: 1px solid rgba(var(--accent-rgb), 0.3);
   background: rgba(var(--accent-rgb), 0.08);
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: var(--hf-f-sm);
   cursor: pointer;
   transition: all calc(var(--hf-motion-md) - 20ms) var(--hf-ease-base);

@@ -242,13 +242,13 @@ function onRemove(id: string): void {
 
 .djl-title {
   font-size: var(--hf-f-base);
-  color: rgba(var(--accent-rgb), 0.7);
+  color: rgba(var(--accent-text-rgb), 0.7);
   letter-spacing: 2px;
 }
 
 .djl-sub {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.35);
+  color: rgba(var(--accent-text-rgb), 0.35);
   letter-spacing: 1px;
 }
 
@@ -261,7 +261,7 @@ function onRemove(id: string): void {
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.18);
   background: transparent;
-  color: rgba(var(--accent-rgb), 0.55);
+  color: rgba(var(--accent-text-rgb), 0.55);
   cursor: pointer;
   transition: background var(--hf-motion-sm) var(--hf-ease-base), color var(--hf-motion-sm) var(--hf-ease-base);
 }
@@ -270,17 +270,17 @@ function onRemove(id: string): void {
 .djl-ghost:hover,
 .djl-del:hover {
   background: rgba(var(--accent-rgb), 0.1);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .djl-toggle.active {
   background: rgba(var(--accent-rgb), 0.14);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .djl-primary {
   background: rgba(var(--accent-rgb), 0.16);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .djl-form {
@@ -298,7 +298,7 @@ function onRemove(id: string): void {
 
 .djl-field > span {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.5);
+  color: rgba(var(--accent-text-rgb), 0.5);
   letter-spacing: 1px;
 }
 
@@ -325,12 +325,12 @@ function onRemove(id: string): void {
   border: none;
   cursor: pointer;
   font-size: var(--hf-f-base);
-  color: rgba(var(--accent-rgb), 0.3);
+  color: rgba(var(--accent-text-rgb), 0.3);
   padding: 0 var(--hf-s-xxs);
 }
 
 .djl-stars button.on {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .djl-error {
@@ -365,11 +365,11 @@ function onRemove(id: string): void {
   align-items: center;
   gap: var(--hf-s-sm);
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.4);
+  color: rgba(var(--accent-text-rgb), 0.4);
 }
 
 .djl-conf {
-  color: rgba(var(--accent-rgb), 0.6);
+  color: rgba(var(--accent-text-rgb), 0.6);
   letter-spacing: 2px;
 }
 
@@ -391,11 +391,11 @@ function onRemove(id: string): void {
   flex-wrap: wrap;
   gap: var(--hf-s-sm);
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.45);
+  color: rgba(var(--accent-text-rgb), 0.45);
 }
 
 .djl-options .chosen {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .djl-chosen,
@@ -410,7 +410,7 @@ function onRemove(id: string): void {
   margin-right: var(--hf-s-xs);
   font-size: var(--hf-f-micro);
   letter-spacing: 1px;
-  color: rgba(var(--accent-rgb), 0.45);
+  color: rgba(var(--accent-text-rgb), 0.45);
 }
 
 .djl-outcome {
@@ -426,7 +426,7 @@ function onRemove(id: string): void {
   border-radius: var(--hf-r-pill);
   font-size: var(--hf-f-micro);
   border: 1px solid rgba(var(--accent-rgb), 0.2);
-  color: rgba(var(--accent-rgb), 0.6);
+  color: rgba(var(--accent-text-rgb), 0.6);
 }
 
 .djl-tag.yes {
@@ -465,19 +465,19 @@ function onRemove(id: string): void {
   border-radius: var(--hf-r-pill);
   border: 1px solid rgba(var(--accent-rgb), 0.16);
   background: transparent;
-  color: rgba(var(--accent-rgb), 0.5);
+  color: rgba(var(--accent-text-rgb), 0.5);
   cursor: pointer;
 }
 
 .djl-matches button.on {
   background: rgba(var(--accent-rgb), 0.16);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .djl-empty {
   margin: var(--hf-s-md) 0 0;
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.4);
+  color: rgba(var(--accent-text-rgb), 0.4);
 }
 
 .djl-review {
@@ -486,7 +486,7 @@ function onRemove(id: string): void {
 
 .djl-review summary {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.5);
+  color: rgba(var(--accent-text-rgb), 0.5);
   cursor: pointer;
   letter-spacing: 1px;
 }
@@ -503,7 +503,7 @@ function onRemove(id: string): void {
   margin: var(--hf-s-xs) 0 0;
   padding-left: var(--hf-s-lg);
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.5);
+  color: rgba(var(--accent-text-rgb), 0.5);
 }
 
 .djl-conf-list li {

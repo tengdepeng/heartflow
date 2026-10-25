@@ -174,7 +174,7 @@ function isFav(id: string): boolean {
   margin: 0;
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-medium);
-  color: var(--accent);
+  color: var(--accent-text);
   letter-spacing: 1px;
 }
 
@@ -286,7 +286,7 @@ function isFav(id: string): boolean {
   border: 1px solid rgba(var(--accent-rgb), 0.3);
   border-radius: var(--hf-r-sm);
   background: rgba(var(--accent-rgb), 0.14);
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;

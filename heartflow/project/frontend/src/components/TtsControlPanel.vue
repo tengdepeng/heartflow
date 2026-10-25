@@ -209,7 +209,7 @@ onBeforeUnmount(() => {
   margin: 0 0 var(--hf-s-xs);
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-medium);
-  color: var(--accent);
+  color: var(--accent-text);
   letter-spacing: 1px;
 }
 
@@ -253,13 +253,13 @@ onBeforeUnmount(() => {
 .ttp-btn-primary {
   background: rgba(var(--accent-rgb), 0.14);
   border-color: rgba(var(--accent-rgb), 0.3);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .ttp-follow-btn.active {
   background: rgba(var(--accent-rgb), 0.14);
   border-color: rgba(var(--accent-rgb), 0.3);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .ttp-rate {
@@ -298,13 +298,13 @@ onBeforeUnmount(() => {
 }
 
 .ttp-rate-btn:hover {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .ttp-rate-btn.active {
   background: rgba(var(--accent-rgb), 0.14);
   border-color: rgba(var(--accent-rgb), 0.3);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .ttp-progress {
@@ -359,7 +359,7 @@ onBeforeUnmount(() => {
 }
 
 .ttp-sentence.is-active {
-  color: var(--accent);
+  color: var(--accent-text);
   background: rgba(var(--accent-rgb), 0.1);
   font-weight: var(--hf-fw-medium);
   transform: scale(1.015);

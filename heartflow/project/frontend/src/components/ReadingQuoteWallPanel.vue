@@ -75,7 +75,7 @@ function formatTime(iso: string): string {
 
 .rqw-sub {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.4);
+  color: rgba(var(--accent-text-rgb), 0.4);
   letter-spacing: 1px;
 }
 
@@ -130,7 +130,7 @@ function formatTime(iso: string): string {
   margin: 0 0 var(--hf-s-sm);
   font-size: var(--hf-f-sm);
   line-height: 1.5;
-  color: var(--accent);
+  color: var(--accent-text);
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-xs);
   background: rgba(var(--accent-rgb), 0.06);

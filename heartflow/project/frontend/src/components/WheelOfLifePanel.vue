@@ -233,13 +233,13 @@ const ariaScores = computed(() => dims.value.map((d) => `${d.label} ${current.va
 
 .wol-title {
   font-size: var(--hf-f-base);
-  color: rgba(var(--accent-rgb), 0.7);
+  color: rgba(var(--accent-text-rgb), 0.7);
   letter-spacing: 2px;
 }
 
 .wol-sub {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.35);
+  color: rgba(var(--accent-text-rgb), 0.35);
   letter-spacing: 1px;
 }
 
@@ -251,7 +251,7 @@ const ariaScores = computed(() => dims.value.map((d) => `${d.label} ${current.va
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.18);
   background: transparent;
-  color: rgba(var(--accent-rgb), 0.55);
+  color: rgba(var(--accent-text-rgb), 0.55);
   cursor: pointer;
   transition: background var(--hf-motion-sm) var(--hf-ease-base), color var(--hf-motion-sm) var(--hf-ease-base);
 }
@@ -260,7 +260,7 @@ const ariaScores = computed(() => dims.value.map((d) => `${d.label} ${current.va
 .wol-x:hover,
 .wol-dim-name:hover {
   background: rgba(var(--accent-rgb), 0.1);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .wol-x {
@@ -348,7 +348,7 @@ const ariaScores = computed(() => dims.value.map((d) => `${d.label} ${current.va
   flex: 0 0 18px;
   font-size: var(--hf-f-xs);
   text-align: right;
-  color: rgba(var(--accent-rgb), 0.6);
+  color: rgba(var(--accent-text-rgb), 0.6);
 }
 
 .wol-add {
@@ -378,7 +378,7 @@ const ariaScores = computed(() => dims.value.map((d) => `${d.label} ${current.va
 .wol-empty {
   margin: var(--hf-s-md) 0 0;
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.4);
+  color: rgba(var(--accent-text-rgb), 0.4);
 }
 
 .wol-review {
@@ -387,7 +387,7 @@ const ariaScores = computed(() => dims.value.map((d) => `${d.label} ${current.va
 
 .wol-review summary {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.5);
+  color: rgba(var(--accent-text-rgb), 0.5);
   cursor: pointer;
   letter-spacing: 1px;
 }
@@ -408,7 +408,7 @@ const ariaScores = computed(() => dims.value.map((d) => `${d.label} ${current.va
   padding: 0;
   list-style: none;
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.5);
+  color: rgba(var(--accent-text-rgb), 0.5);
 }
 
 .wol-deltas li {
@@ -426,7 +426,7 @@ const ariaScores = computed(() => dims.value.map((d) => `${d.label} ${current.va
 }
 
 .wol-d-delta.flat {
-  color: rgba(var(--accent-rgb), 0.35);
+  color: rgba(var(--accent-text-rgb), 0.35);
 }
 
 .wol-snaps li {

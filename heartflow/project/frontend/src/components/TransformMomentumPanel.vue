@@ -146,7 +146,7 @@ function levelLabel(level: string): string {
 .tmp-sub {
   font-size: var(--hf-f-xs);
   letter-spacing: 0.5px;
-  color: rgba(var(--accent-rgb), 0.35);
+  color: rgba(var(--accent-text-rgb), 0.35);
 }
 
 .tmp-empty {
@@ -174,7 +174,7 @@ function levelLabel(level: string): string {
   font-size: var(--hf-f-xs);
   font-weight: var(--hf-fw-medium);
   letter-spacing: 1px;
-  color: rgba(var(--accent-rgb), 0.45);
+  color: rgba(var(--accent-text-rgb), 0.45);
   margin-bottom: var(--hf-s-sm);
 }
 
@@ -189,14 +189,14 @@ function levelLabel(level: string): string {
   font-size: var(--hf-f-6xl);
   font-weight: var(--hf-fw-semibold);
   line-height: 1;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .tmp-level {
   font-size: var(--hf-f-base);
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-sm);
   background: rgba(var(--accent-rgb), 0.14);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .tmp-momentum-facts {
   display: flex;
@@ -219,7 +219,7 @@ function levelLabel(level: string): string {
 }
 .tmp-cad-cell span {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.4);
+  color: rgba(var(--accent-text-rgb), 0.4);
 }
 .tmp-cad-cell b {
   font-size: var(--hf-f-lg);

@@ -94,7 +94,7 @@ const { tours, isCompleted, start, reset } = useGuideTour()
   padding: var(--hf-s-xxs) var(--hf-s-xs);
   border-radius: var(--hf-r-xs);
   background: rgba(var(--accent-rgb), 0.16);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .gtp-desc { font-size: var(--hf-f-xs); line-height: 1.4; color: rgba(var(--text-primary-rgb), 0.45); }
@@ -123,6 +123,6 @@ const { tours, isCompleted, start, reset } = useGuideTour()
 .gtp-btn--primary {
   border-color: rgba(var(--accent-rgb), 0.3);
   background: rgba(var(--accent-rgb), 0.14);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 </style>

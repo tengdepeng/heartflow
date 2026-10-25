@@ -200,7 +200,7 @@ onMounted(() => {
 
 .rdp-sub {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.4);
+  color: rgba(var(--accent-text-rgb), 0.4);
   letter-spacing: 1px;
 }
 
@@ -216,7 +216,7 @@ onMounted(() => {
   margin: 0;
   font-size: var(--hf-f-sm);
   font-weight: var(--hf-fw-medium);
-  color: var(--accent);
+  color: var(--accent-text);
   letter-spacing: 1px;
 }
 
@@ -241,7 +241,7 @@ onMounted(() => {
 .rdp-cell b {
   font-size: var(--hf-f-xl);
   font-weight: var(--hf-fw-medium);
-  color: var(--accent);
+  color: var(--accent-text);
   line-height: 1.2;
 }
 
@@ -410,7 +410,7 @@ onMounted(() => {
 }
 
 .rdp-top-pct {
-  color: var(--accent);
+  color: var(--accent-text);
   font-weight: var(--hf-fw-medium);
   flex-shrink: 0;
 }

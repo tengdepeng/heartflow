@@ -98,7 +98,7 @@ const iconMap: Record<string, string> = {
 .toast--info {
   background-color: color-mix(in srgb, var(--accent) 15%, transparent);
   border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .toast-icon {

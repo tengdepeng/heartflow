@@ -151,7 +151,7 @@ const spotStyle = computed<Record<string, string>>(() => {
 .gt-count {
   font-size: var(--hf-f-xs);
   letter-spacing: 0.1em;
-  color: rgba(var(--accent-rgb), 0.75);
+  color: rgba(var(--accent-text-rgb), 0.75);
 }
 
 .gt-close {
@@ -170,7 +170,7 @@ const spotStyle = computed<Record<string, string>>(() => {
   margin: 0 0 var(--hf-s-xs);
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-semibold);
-  color: var(--accent);
+  color: var(--accent-text);
   letter-spacing: 0.5px;
 }
 
@@ -212,7 +212,7 @@ const spotStyle = computed<Record<string, string>>(() => {
 .gt-btn--primary {
   border-color: rgba(var(--accent-rgb), 0.4);
   background: rgba(var(--accent-rgb), 0.16);
-  color: var(--accent);
+  color: var(--accent-text);
   font-weight: var(--hf-fw-semibold);
 }
 </style>

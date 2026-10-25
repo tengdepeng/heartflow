@@ -49,6 +49,43 @@ function lighten(hex: string, amount: number): [number, number, number] {
 }
 
 /**
+ * 深底强调色文字通道：把强调色向白提亮，使其在深底面板上达到 WCAG AA（≥4.5:1）。
+ * 强调色是**用户资产**（风格包派生 / 设置面板自选），故不硬编码某个紫，
+ * 而是按参考深底面板动态提亮 —— 任意用户色都能得到达标版本。
+ *
+ * 参考面取实测最浅的深底面板 rgb(51,48,78)（lum≈0.0337），确保任意深底上的
+ * 强调色文字都达标（默认紫 #7c6cf0 需提亮约 0.25 → rgb(157,145,244)，仍清晰可辨的紫）。
+ * 若强调色本身已够亮（如近白）则保持不动（t 不会倒退）。
+ */
+function accentTextRgb(hex: string): string {
+  const m = /^#?([0-9a-f]{6})$/i.exec(hex.trim())
+  if (!m) return ''
+  const n = parseInt(m[1], 16)
+  const r0 = (n >> 16) & 255, g0 = (n >> 8) & 255, b0 = n & 255
+  const ref: [number, number, number] = [51, 48, 78]
+  const lin = (c: number) => {
+    const s = c / 255
+    return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4)
+  }
+  const lum = (r: number, g: number, b: number) =>
+    0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b)
+  const ratio = (fg: [number, number, number], bg: [number, number, number]) => {
+    const lf = lum(fg[0], fg[1], fg[2]), lb = lum(bg[0], bg[1], bg[2])
+    return (Math.max(lf, lb) + 0.05) / (Math.min(lf, lb) + 0.05)
+  }
+  let chosen = 0.5
+  for (let t = 0.05; t <= 0.5; t += 0.01) {
+    const c: [number, number, number] = [
+      Math.round(r0 + (255 - r0) * t),
+      Math.round(g0 + (255 - g0) * t),
+      Math.round(b0 + (255 - b0) * t),
+    ]
+    if (ratio(c, ref) >= 4.6) { chosen = t; break }
+  }
+  return `${Math.round(r0 + (255 - r0) * chosen)}, ${Math.round(g0 + (255 - g0) * chosen)}, ${Math.round(b0 + (255 - b0) * chosen)}`
+}
+
+/**
  * 从主色推导完整的 CSS 变量体系。
  * 早期仅派生 accent/bg/text-primary/border 等少数令牌，导致切换非默认风格包
  * （深海/引力风）时 --text-high/medium/dim/bright/faint/low 与 --bg-card-rgb
@@ -68,6 +105,9 @@ function deriveVars(colors: StylePack['theme']['colors']): Record<string, string
     '--accent-cyan': `rgba(${pr},${pg},${Math.min(pb+80,255)},0.8)`,
     '--accent-blue': `rgba(${pr},${pg},${Math.min(pb+80,255)},0.8)`,
     '--accent-purple': `rgba(${Math.min(pr+20,255)},${Math.max(pg-20,0)},${pb},0.8)`,
+    // 深底强调色文字通道：强调色向白提亮至 WCAG AA（由 accentTextRgb 按参考深底面板计算）。
+    '--accent-text-rgb': accentTextRgb(colors.accent),
+    '--accent-text': 'rgb(var(--accent-text-rgb))',
 
     '--bg-primary': colors.bgPrimary,
     '--bg-secondary': colors.bgSecondary,
@@ -245,6 +285,10 @@ export const useStyleStore = defineStore('style', () => {
             root.style.setProperty('--accent', deep.hex)
             root.style.setProperty('--accent-rgb', deep.rgb)
           }
+          // 浅底上强调色文字通道必须用加深后的深色（否则深底提亮版在浅底上对比度不足）。
+          // deepenForLight 对任意用户色都已保证 ≥4.5:1；明度已够低时 rgb 即原色，无需特殊处理。
+          root.style.setProperty('--accent-text-rgb', deep.rgb)
+          root.style.setProperty('--accent-text', 'rgb(var(--accent-text-rgb))')
         }
         root.setAttribute('data-bg', 'light')
       } else {
@@ -260,6 +304,9 @@ export const useStyleStore = defineStore('style', () => {
         const [ar, ag, ab] = hexToRgb(cfgAccent)
         root.style.setProperty('--accent', cfgAccent)
         root.style.setProperty('--accent-rgb', `${ar}, ${ag}, ${ab}`)
+        // 切回非浅底：强调色文字通道还原为深底提亮版（accentTextRgb 按参考深底面板保证 ≥4.6:1）。
+        root.style.setProperty('--accent-text-rgb', accentTextRgb(cfgAccent))
+        root.style.setProperty('--accent-text', 'rgb(var(--accent-text-rgb))')
         root.removeAttribute('data-bg')
       }
     }

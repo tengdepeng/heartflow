@@ -194,7 +194,7 @@ const hasSeeds = computed(() => seeds.value.length > 0)
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.3);
   background: rgba(var(--accent-rgb), 0.12);
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
@@ -283,7 +283,7 @@ const hasSeeds = computed(() => seeds.value.length > 0)
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-xs);
   background: rgba(var(--accent-rgb), 0.14);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .slice-state {
   font-size: var(--hf-f-micro);
@@ -347,7 +347,7 @@ const hasSeeds = computed(() => seeds.value.length > 0)
 .act.plant {
   border-color: rgba(var(--accent-rgb), 0.4);
   background: rgba(var(--accent-rgb), 0.12);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .act.reject { border-color: rgba(var(--error-rgb), 0.3); color: var(--error); }
 .act.remove { border-color: rgba(var(--error-rgb), 0.2); color: var(--error); }

@@ -332,12 +332,12 @@ async function restart(): Promise<void> {
 }
 .cp-opt:hover {
   border-color: rgba(var(--accent-rgb), 0.3);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .cp-opt.on {
   background: rgba(var(--accent-rgb), 0.14);
   border-color: rgba(var(--accent-rgb), 0.35);
-  color: var(--accent);
+  color: var(--accent-text);
   font-weight: var(--hf-fw-medium);
 }
 
@@ -376,7 +376,7 @@ async function restart(): Promise<void> {
   border: 1px solid rgba(var(--accent-rgb), 0.3);
   border-radius: var(--hf-r-md);
   background: rgba(var(--accent-rgb), 0.12);
-  color: var(--accent);
+  color: var(--accent-text);
   cursor: pointer;
   transition: all var(--hf-motion-md) var(--hf-ease-base);
 }
@@ -438,7 +438,7 @@ async function restart(): Promise<void> {
 .cp-primary-name {
   font-size: var(--hf-f-xl);
   font-weight: var(--hf-fw-semibold);
-  color: var(--accent);
+  color: var(--accent-text);
   font-family: var(--font-heading-zh);
 }
 .cp-primary-score {
@@ -585,7 +585,7 @@ async function restart(): Promise<void> {
 }
 .cp-restart:hover {
   border-color: rgba(var(--accent-rgb), 0.3);
-  color: var(--accent);
+  color: var(--accent-text);
   background: rgba(var(--accent-rgb), 0.08);
 }
 

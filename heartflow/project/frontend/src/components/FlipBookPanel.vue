@@ -277,7 +277,7 @@ function fallbackCopy(text: string) {
 
 .fbk-sub {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.4);
+  color: rgba(var(--accent-text-rgb), 0.4);
   letter-spacing: 1px;
 }
 
@@ -299,7 +299,7 @@ function fallbackCopy(text: string) {
   border-radius: 50%;
   border: 1px solid rgba(var(--accent-rgb), 0.15);
   background: rgba(var(--accent-rgb), 0.05);
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: var(--hf-f-base);
   line-height: 1;
   cursor: pointer;
@@ -312,7 +312,7 @@ function fallbackCopy(text: string) {
 
 .fbk-year-val {
   font-size: var(--hf-f-sm);
-  color: var(--accent);
+  color: var(--accent-text);
   letter-spacing: 1px;
   min-width: 34px;
   text-align: center;
@@ -323,7 +323,7 @@ function fallbackCopy(text: string) {
   border-radius: var(--hf-r-md);
   border: 1px solid rgba(var(--accent-rgb), 0.2);
   background: rgba(var(--accent-rgb), 0.06);
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: var(--hf-f-xs);
   letter-spacing: 0.5px;
   cursor: pointer;
@@ -416,7 +416,7 @@ function fallbackCopy(text: string) {
   font-size: var(--hf-f-7xl);
   font-weight: var(--hf-fw-semibold);
   line-height: 1;
-  color: rgba(var(--accent-rgb), 0.22);
+  color: rgba(var(--accent-text-rgb), 0.22);
   letter-spacing: 2px;
 }
 
@@ -424,7 +424,7 @@ function fallbackCopy(text: string) {
   margin: 0;
   font-size: var(--hf-f-xl);
   font-weight: var(--hf-fw-medium);
-  color: var(--accent);
+  color: var(--accent-text);
   letter-spacing: 2px;
 }
 
@@ -439,14 +439,14 @@ function fallbackCopy(text: string) {
   margin-top: auto;
   font-size: var(--hf-f-micro);
   letter-spacing: 2px;
-  color: rgba(var(--accent-rgb), 0.35);
+  color: rgba(var(--accent-text-rgb), 0.35);
 }
 
 .fbk-page-title {
   margin: 0;
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-medium);
-  color: var(--accent);
+  color: var(--accent-text);
   letter-spacing: 1px;
 }
 
@@ -467,7 +467,7 @@ function fallbackCopy(text: string) {
 .fbk-line.lead {
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-sm);
-  color: rgba(var(--accent-rgb), 0.85);
+  color: rgba(var(--accent-text-rgb), 0.85);
   background: rgba(var(--accent-rgb), 0.06);
   border-left: 2px solid rgba(var(--accent-rgb), 0.4);
 }
@@ -491,7 +491,7 @@ function fallbackCopy(text: string) {
 .fbk-chip b {
   font-size: var(--hf-f-xs);
   font-weight: var(--hf-fw-medium);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .fbk-chip i {
@@ -541,7 +541,7 @@ function fallbackCopy(text: string) {
 .fbk-stat-val {
   font-size: var(--hf-f-md);
   font-weight: var(--hf-fw-medium);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .fbk-stat-label {
@@ -554,7 +554,7 @@ function fallbackCopy(text: string) {
   bottom: var(--hf-s-sm);
   right: var(--hf-s-md);
   font-size: var(--hf-f-micro);
-  color: rgba(var(--accent-rgb), 0.3);
+  color: rgba(var(--accent-text-rgb), 0.3);
 }
 
 .fbk-stage.dual .fbk-page.side-left .fbk-folio {
@@ -609,7 +609,7 @@ function fallbackCopy(text: string) {
   border-radius: var(--hf-r-lg);
   border: 1px solid rgba(var(--accent-rgb), 0.2);
   background: rgba(var(--accent-rgb), 0.06);
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: var(--hf-f-xs);
   cursor: pointer;
 }
@@ -661,7 +661,7 @@ function fallbackCopy(text: string) {
   border-radius: var(--hf-r-lg);
   border: 1px solid rgba(var(--accent-rgb), 0.2);
   background: rgba(var(--accent-rgb), 0.08);
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: var(--hf-f-xs);
   letter-spacing: 0.5px;
   cursor: pointer;
@@ -669,7 +669,7 @@ function fallbackCopy(text: string) {
 
 .fbk-copied {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.6);
+  color: rgba(var(--accent-text-rgb), 0.6);
 }
 
 .fbk-meta {

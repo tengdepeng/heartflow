@@ -352,13 +352,13 @@ useEscapeDismiss(() => showCreateScene.value, () => { showCreateScene.value = fa
 
 .rtp-title {
   font-size: var(--hf-f-base);
-  color: rgba(var(--accent-rgb), 0.7);
+  color: rgba(var(--accent-text-rgb), 0.7);
   letter-spacing: 2px;
 }
 
 .rtp-sub {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.35);
+  color: rgba(var(--accent-text-rgb), 0.35);
   letter-spacing: 1px;
 }
 
@@ -373,21 +373,21 @@ useEscapeDismiss(() => showCreateScene.value, () => { showCreateScene.value = fa
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
   background: transparent;
-  color: rgba(var(--accent-rgb), 0.4);
+  color: rgba(var(--accent-text-rgb), 0.4);
   font-size: var(--hf-f-xs);
   cursor: pointer;
   transition: all var(--hf-motion-md);
 }
 
 .rtp-tab:hover {
-  color: rgba(var(--accent-rgb), 0.7);
+  color: rgba(var(--accent-text-rgb), 0.7);
   border-color: rgba(var(--accent-rgb), 0.2);
 }
 
 .rtp-tab.on {
   background: rgba(var(--accent-rgb), 0.1);
   border-color: rgba(var(--accent-rgb), 0.3);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 /* ---- 统计 ---- */
@@ -414,13 +414,13 @@ useEscapeDismiss(() => showCreateScene.value, () => { showCreateScene.value = fa
 .rtp-stat-value {
   font-size: var(--hf-f-lg);
   font-weight: var(--hf-fw-medium);
-  color: var(--accent);
+  color: var(--accent-text);
   line-height: 1.2;
 }
 
 .rtp-stat-label {
   font-size: var(--hf-f-micro);
-  color: rgba(var(--accent-rgb), 0.4);
+  color: rgba(var(--accent-text-rgb), 0.4);
 }
 
 /* ---- 操作区 ---- */
@@ -447,7 +447,7 @@ useEscapeDismiss(() => showCreateScene.value, () => { showCreateScene.value = fa
 
 .rtp-btn {
   font-size: var(--hf-f-xs);
-  color: var(--accent);
+  color: var(--accent-text);
   background: rgba(var(--accent-rgb), 0.1);
   border: 1px solid rgba(var(--accent-rgb), 0.3);
   border-radius: var(--hf-r-xs);
@@ -462,7 +462,7 @@ useEscapeDismiss(() => showCreateScene.value, () => { showCreateScene.value = fa
 
 .rtp-btn--ghost {
   background: transparent;
-  color: rgba(var(--accent-rgb), 0.6);
+  color: rgba(var(--accent-text-rgb), 0.6);
 }
 
 .rtp-btn--small {
@@ -471,7 +471,7 @@ useEscapeDismiss(() => showCreateScene.value, () => { showCreateScene.value = fa
   justify-content: center;
   
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.6);
+  color: rgba(var(--accent-text-rgb), 0.6);
   background: transparent;
   border: 1px solid rgba(var(--accent-rgb), 0.15);
   border-radius: var(--hf-r-xs);
@@ -482,7 +482,7 @@ useEscapeDismiss(() => showCreateScene.value, () => { showCreateScene.value = fa
 }
 
 .rtp-btn--small:hover {
-  color: rgba(var(--accent-rgb), 0.9);
+  color: rgba(var(--accent-text-rgb), 0.9);
   border-color: rgba(var(--accent-rgb), 0.3);
 }
 
@@ -533,7 +533,7 @@ useEscapeDismiss(() => showCreateScene.value, () => { showCreateScene.value = fa
 .rtp-layout-name,
 .rtp-scene-name {
   font-weight: var(--hf-fw-medium);
-  color: rgba(var(--accent-rgb), 0.8);
+  color: rgba(var(--accent-text-rgb), 0.8);
 }
 
 .rtp-badge {
@@ -541,7 +541,7 @@ useEscapeDismiss(() => showCreateScene.value, () => { showCreateScene.value = fa
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-sm);
   background: rgba(var(--accent-rgb), 0.08);
-  color: rgba(var(--accent-rgb), 0.5);
+  color: rgba(var(--accent-text-rgb), 0.5);
 }
 
 .rtp-badge--builtin {
@@ -560,13 +560,13 @@ useEscapeDismiss(() => showCreateScene.value, () => { showCreateScene.value = fa
   gap: var(--hf-s-sm);
   margin: var(--hf-s-xs) 0;
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.4);
+  color: rgba(var(--accent-text-rgb), 0.4);
 }
 
 .rtp-scene-desc {
   margin: var(--hf-s-xs) 0 0;
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.4);
+  color: rgba(var(--accent-text-rgb), 0.4);
 }
 
 .rtp-tpl-actions,
@@ -580,7 +580,7 @@ useEscapeDismiss(() => showCreateScene.value, () => { showCreateScene.value = fa
 .rtp-empty {
   margin: 0;
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.35);
+  color: rgba(var(--accent-text-rgb), 0.35);
 }
 
 /* ---- 弹窗 ---- */
@@ -608,14 +608,14 @@ useEscapeDismiss(() => showCreateScene.value, () => { showCreateScene.value = fa
   justify-content: space-between;
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-medium);
-  color: rgba(var(--accent-rgb), 0.8);
+  color: rgba(var(--accent-text-rgb), 0.8);
   margin-bottom: var(--hf-s-md);
 }
 
 .rtp-x {
   background: none;
   border: none;
-  color: rgba(var(--accent-rgb), 0.5);
+  color: rgba(var(--accent-text-rgb), 0.5);
   cursor: pointer;
   font-size: var(--hf-f-base);
 }
@@ -631,7 +631,7 @@ useEscapeDismiss(() => showCreateScene.value, () => { showCreateScene.value = fa
   flex-direction: column;
   gap: var(--hf-s-xs);
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.55);
+  color: rgba(var(--accent-text-rgb), 0.55);
 }
 
 .rtp-modal-foot {

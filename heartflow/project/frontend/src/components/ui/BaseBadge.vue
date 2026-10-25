@@ -119,12 +119,12 @@ function onClose(e: MouseEvent) {
 .hf-badge--accent {
   background: rgba(var(--accent-rgb), 0.08);
   border-color: rgba(var(--accent-rgb), 0.25);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .hf-badge--accent.is-active {
   background: rgba(var(--accent-rgb), 0.2);
   border-color: rgba(var(--accent-rgb), 0.5);
-  color: var(--accent);
+  color: var(--accent-text);
   box-shadow: 0 0 0 1px rgba(var(--accent-rgb), 0.3);
 }
 

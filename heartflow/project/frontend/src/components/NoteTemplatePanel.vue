@@ -269,13 +269,13 @@ function doDelete(id: string) {
 
 .ntp-title {
   font-size: var(--hf-f-base);
-  color: rgba(var(--accent-rgb), 0.7);
+  color: rgba(var(--accent-text-rgb), 0.7);
   letter-spacing: 2px;
 }
 
 .ntp-sub {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.35);
+  color: rgba(var(--accent-text-rgb), 0.35);
   letter-spacing: 1px;
 }
 
@@ -288,7 +288,7 @@ function doDelete(id: string) {
 
 .ntp-tab {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.55);
+  color: rgba(var(--accent-text-rgb), 0.55);
   background: transparent;
   border: 1px solid rgba(var(--accent-rgb), 0.15);
   border-radius: var(--hf-r-xs);
@@ -302,7 +302,7 @@ function doDelete(id: string) {
 }
 
 .ntp-tab.active {
-  color: var(--accent);
+  color: var(--accent-text);
   border-color: rgba(var(--accent-rgb), 0.4);
   background: rgba(var(--accent-rgb), 0.1);
 }
@@ -326,7 +326,7 @@ function doDelete(id: string) {
   justify-content: center;
   
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.55);
+  color: rgba(var(--accent-text-rgb), 0.55);
   background: transparent;
   border: 1px solid rgba(var(--accent-rgb), 0.12);
   border-radius: var(--hf-r-badge);
@@ -342,14 +342,14 @@ function doDelete(id: string) {
 }
 
 .ntp-chip.active {
-  color: var(--accent);
+  color: var(--accent-text);
   border-color: rgba(var(--accent-rgb), 0.4);
   background: rgba(var(--accent-rgb), 0.1);
 }
 
 .ntp-search {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.75);
+  color: rgba(var(--accent-text-rgb), 0.75);
   background: rgba(var(--accent-rgb), 0.04);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
   border-radius: var(--hf-r-xs);
@@ -401,12 +401,12 @@ function doDelete(id: string) {
 
 .ntp-card-name {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.8);
+  color: rgba(var(--accent-text-rgb), 0.8);
 }
 
 .ntp-card-desc {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.45);
+  color: rgba(var(--accent-text-rgb), 0.45);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -414,13 +414,13 @@ function doDelete(id: string) {
 
 .ntp-card-meta {
   font-size: var(--hf-f-micro);
-  color: rgba(var(--accent-rgb), 0.35);
+  color: rgba(var(--accent-text-rgb), 0.35);
 }
 
 .ntp-empty {
   margin: 0;
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.35);
+  color: rgba(var(--accent-text-rgb), 0.35);
 }
 
 /* ---- 创建 ---- */
@@ -433,7 +433,7 @@ function doDelete(id: string) {
 
 .ntp-create-name {
   font-size: var(--hf-f-sm);
-  color: rgba(var(--accent-rgb), 0.8);
+  color: rgba(var(--accent-text-rgb), 0.8);
 }
 
 .ntp-field {
@@ -444,7 +444,7 @@ function doDelete(id: string) {
 
 .ntp-field-label {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.55);
+  color: rgba(var(--accent-text-rgb), 0.55);
   letter-spacing: 1px;
 }
 
@@ -455,7 +455,7 @@ function doDelete(id: string) {
 
 .ntp-input {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.75);
+  color: rgba(var(--accent-text-rgb), 0.75);
   background: rgba(var(--accent-rgb), 0.04);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
   border-radius: var(--hf-r-xs);
@@ -487,7 +487,7 @@ function doDelete(id: string) {
 
 .ntp-btn {
   font-size: var(--hf-f-xs);
-  color: var(--accent);
+  color: var(--accent-text);
   background: rgba(var(--accent-rgb), 0.1);
   border: 1px solid rgba(var(--accent-rgb), 0.3);
   border-radius: var(--hf-r-xs);
@@ -542,7 +542,7 @@ function doDelete(id: string) {
 
 .ntp-preview-title {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.8);
+  color: rgba(var(--accent-text-rgb), 0.8);
   margin-bottom: var(--hf-s-xs);
 }
 
@@ -550,7 +550,7 @@ function doDelete(id: string) {
   margin: 0;
   font-size: var(--hf-f-xs);
   line-height: 1.6;
-  color: rgba(var(--accent-rgb), 0.6);
+  color: rgba(var(--accent-text-rgb), 0.6);
   white-space: pre-wrap;
   word-break: break-all;
   max-height: 160px;
@@ -560,7 +560,7 @@ function doDelete(id: string) {
 .ntp-preview-tags {
   margin-top: var(--hf-s-xs);
   font-size: var(--hf-f-micro);
-  color: rgba(var(--accent-rgb), 0.4);
+  color: rgba(var(--accent-text-rgb), 0.4);
 }
 
 /* ---- 自定义 ---- */
@@ -577,7 +577,7 @@ function doDelete(id: string) {
 .ntp-block-title {
   margin: 0;
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.7);
+  color: rgba(var(--accent-text-rgb), 0.7);
   letter-spacing: 1px;
 }
 </style>

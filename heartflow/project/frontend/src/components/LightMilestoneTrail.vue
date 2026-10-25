@@ -160,7 +160,7 @@ function shootSnapshot() {
   flex-shrink: 0;
 }
 .lmt-achieved .lmt-dot {
-  color: var(--accent);
+  color: var(--accent-text);
   filter: drop-shadow(0 0 5px rgba(var(--accent-rgb), 0.6));
   animation: lmt-glow 2.6s var(--hf-ease-in-out) infinite;
 }
@@ -237,7 +237,7 @@ function shootSnapshot() {
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.2);
   background: rgba(var(--accent-rgb), 0.1);
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;

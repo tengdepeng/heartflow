@@ -359,12 +359,12 @@ function onAckAll(): void {
 
 .filter-chip:hover {
   border-color: var(--accent);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .filter-chip.active {
   background: rgba(var(--accent-rgb), 0.15);
-  color: var(--accent);
+  color: var(--accent-text);
   border-color: rgba(var(--accent-rgb), 0.3);
 }
 
@@ -373,7 +373,7 @@ function onAckAll(): void {
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
   background: rgba(var(--accent-rgb), 0.1);
-  color: var(--accent);
+  color: var(--accent-text);
   font-weight: var(--hf-fw-semibold);
 }
 
@@ -393,7 +393,7 @@ function onAckAll(): void {
 
 .status-group-icon {
   font-size: var(--hf-icon-sm);
-  color: var(--accent);
+  color: var(--accent-text);
   opacity: 0.6;
 }
 
@@ -410,7 +410,7 @@ function onAckAll(): void {
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
   background: rgba(var(--accent-rgb), 0.08);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 /* ---- 卡片网格 ---- */
@@ -466,7 +466,7 @@ function onAckAll(): void {
 .status-card.is-expanded .status-card-caret {
   transform: rotate(180deg);
   opacity: 0.85;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .status-card-details {
@@ -486,7 +486,7 @@ function onAckAll(): void {
 }
 .stylus-btn.ghost:hover {
   background: rgba(var(--accent-rgb), 0.12);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .status-card-top {
@@ -532,7 +532,7 @@ function onAckAll(): void {
 .status-card-target {
   font-size: var(--hf-f-xs);
   font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace;
-  color: var(--accent);
+  color: var(--accent-text);
   opacity: 0.7;
   letter-spacing: 0.3px;
 }
@@ -642,7 +642,7 @@ function onAckAll(): void {
 .backlog-item-target {
   font-size: var(--hf-f-xs);
   font-family: ui-monospace, monospace;
-  color: var(--accent);
+  color: var(--accent-text);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;

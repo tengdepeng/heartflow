@@ -249,7 +249,7 @@ function removeWish(id: string) {
   margin: 0;
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-medium);
-  color: var(--accent);
+  color: var(--accent-text);
   letter-spacing: 1px;
 }
 
@@ -284,7 +284,7 @@ function removeWish(id: string) {
 }
 
 .wlp-stat-unlocked {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .wlp-stat-label {
@@ -332,7 +332,7 @@ function removeWish(id: string) {
   border: 1px solid rgba(var(--accent-rgb), 0.3);
   border-radius: var(--hf-r-sm);
   background: rgba(var(--accent-rgb), 0.14);
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
@@ -437,7 +437,7 @@ function removeWish(id: string) {
 }
 
 .wlp-status-unlocked {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .wlp-progress-bar {
@@ -479,7 +479,7 @@ function removeWish(id: string) {
 
 .wlp-unlocked-at {
   font-size: var(--hf-f-xs);
-  color: var(--accent);
+  color: var(--accent-text);
   margin-bottom: var(--hf-s-xs);
 }
 
@@ -501,7 +501,7 @@ function removeWish(id: string) {
 }
 
 .wlp-mini:hover {
-  color: var(--accent);
+  color: var(--accent-text);
   border-color: rgba(var(--accent-rgb), 0.3);
 }
 
@@ -511,7 +511,7 @@ function removeWish(id: string) {
 }
 
 .wlp-save {
-  color: var(--accent);
+  color: var(--accent-text);
   border-color: rgba(var(--accent-rgb), 0.3);
 }
 

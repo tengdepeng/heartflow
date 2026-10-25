@@ -354,7 +354,7 @@ onMounted(() => {
 
 .orn-diamond {
   font-size: var(--hf-f-micro);
-  color: var(--accent);
+  color: var(--accent-text);
   opacity: 0.4;
 }
 
@@ -570,7 +570,7 @@ onMounted(() => {
   border-radius: var(--hf-r-pill);
   border: 1px solid rgba(var(--accent-rgb), 0.15);
   background: rgba(var(--accent-rgb), 0.06);
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
@@ -608,7 +608,7 @@ onMounted(() => {
 
 .note-time {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.4);
+  color: rgba(var(--accent-text-rgb), 0.4);
   font-variant-numeric: tabular-nums;
   flex-shrink: 0;
   width: 36px;
@@ -673,7 +673,7 @@ onMounted(() => {
 .meals-count {
   font-size: var(--hf-f-xs);
   font-weight: var(--hf-fw-semibold);
-  color: var(--accent);
+  color: var(--accent-text);
   background: rgba(var(--accent-rgb), 0.1);
   border-radius: var(--hf-r-pill);
   padding: var(--hf-s-xxs) var(--hf-s-sm);
@@ -702,7 +702,7 @@ onMounted(() => {
   font-weight: var(--hf-fw-semibold);
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-xs);
-  color: var(--accent);
+  color: var(--accent-text);
   background: rgba(var(--accent-rgb), 0.12);
 }
 
@@ -782,7 +782,7 @@ onMounted(() => {
   border-radius: var(--hf-r-md);
   border: 1px solid rgba(var(--accent-rgb), 0.2);
   background: rgba(var(--accent-rgb), 0.08);
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
@@ -803,7 +803,7 @@ onMounted(() => {
 }
 
 .dining-week-meals b {
-  color: var(--accent);
+  color: var(--accent-text);
   font-weight: var(--hf-fw-semibold);
   font-variant-numeric: tabular-nums;
 }
@@ -872,7 +872,7 @@ onMounted(() => {
 .nav-label {
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-medium);
-  color: var(--accent);
+  color: var(--accent-text);
   letter-spacing: 0.5px;
 }
 

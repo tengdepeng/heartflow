@@ -280,7 +280,7 @@ onUnmounted(stopCamera)
 .gcap-scene.is-active {
   border-color: var(--accent);
   background: rgba(var(--accent-rgb), 0.1);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .gcap-scene-icon { font-size: var(--hf-icon-sm); }
 
@@ -395,7 +395,7 @@ onUnmounted(stopCamera)
   justify-content: center;
   font-size: var(--hf-f-xs);
   background: rgba(var(--accent-rgb), 0.14);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .gcap-tips { margin: var(--hf-s-sm) 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: var(--hf-s-xxs); }
@@ -417,7 +417,7 @@ onUnmounted(stopCamera)
 .gcap-btn--primary {
   border-color: rgba(var(--accent-rgb), 0.35);
   background: rgba(var(--accent-rgb), 0.12);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .gcap-eval {
@@ -440,7 +440,7 @@ onUnmounted(stopCamera)
   padding: var(--hf-s-xxs) var(--hf-s-xs);
   border-radius: var(--hf-r-xs);
   background: rgba(var(--accent-rgb), 0.12);
-  color: rgba(var(--accent-rgb), 0.8);
+  color: rgba(var(--accent-text-rgb), 0.8);
   align-self: center;
 }
 .gcap-eval-tag.is-issue { background: rgba(207, 126, 126, 0.14); color: #cf7e7e; }

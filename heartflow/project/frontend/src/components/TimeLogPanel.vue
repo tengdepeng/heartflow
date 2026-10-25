@@ -174,13 +174,13 @@ function onAddCat(): void {
 
 .tlp-title {
   font-size: var(--hf-f-base);
-  color: rgba(var(--accent-rgb), 0.7);
+  color: rgba(var(--accent-text-rgb), 0.7);
   letter-spacing: 2px;
 }
 
 .tlp-sub {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.35);
+  color: rgba(var(--accent-text-rgb), 0.35);
   letter-spacing: 1px;
 }
 
@@ -193,7 +193,7 @@ function onAddCat(): void {
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.18);
   background: transparent;
-  color: rgba(var(--accent-rgb), 0.55);
+  color: rgba(var(--accent-text-rgb), 0.55);
   cursor: pointer;
   transition: background var(--hf-motion-sm) var(--hf-ease-base), color var(--hf-motion-sm) var(--hf-ease-base);
 }
@@ -202,17 +202,17 @@ function onAddCat(): void {
 .tlp-x:hover,
 .tlp-chip-x:hover {
   background: rgba(var(--accent-rgb), 0.1);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .tlp-ghost.active {
   background: rgba(var(--accent-rgb), 0.14);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .tlp-primary {
   background: rgba(var(--accent-rgb), 0.16);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .tlp-x,
@@ -243,7 +243,7 @@ function onAddCat(): void {
 
 .tlp-field > span {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.5);
+  color: rgba(var(--accent-text-rgb), 0.5);
   letter-spacing: 1px;
 }
 
@@ -296,7 +296,7 @@ function onAddCat(): void {
 
 .tlp-bar-label {
   flex: 0 0 42px;
-  color: rgba(var(--accent-rgb), 0.55);
+  color: rgba(var(--accent-text-rgb), 0.55);
 }
 
 .tlp-bar-track {
@@ -316,7 +316,7 @@ function onAddCat(): void {
 .tlp-bar-num {
   flex: 0 0 76px;
   text-align: right;
-  color: rgba(var(--accent-rgb), 0.45);
+  color: rgba(var(--accent-text-rgb), 0.45);
 }
 
 .tlp-days {
@@ -334,7 +334,7 @@ function onAddCat(): void {
   display: flex;
   justify-content: space-between;
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.5);
+  color: rgba(var(--accent-text-rgb), 0.5);
 }
 
 .tlp-day-list {
@@ -363,19 +363,19 @@ function onAddCat(): void {
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
   border: 1px solid rgba(var(--accent-rgb), 0.16);
-  color: rgba(var(--accent-rgb), 0.5);
+  color: rgba(var(--accent-text-rgb), 0.5);
 }
 
 .tlp-min {
   flex: 0 0 52px;
   text-align: right;
-  color: rgba(var(--accent-rgb), 0.45);
+  color: rgba(var(--accent-text-rgb), 0.45);
 }
 
 .tlp-empty {
   margin: var(--hf-s-md) 0 0;
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.4);
+  color: rgba(var(--accent-text-rgb), 0.4);
 }
 
 .tlp-cats {
@@ -384,7 +384,7 @@ function onAddCat(): void {
 
 .tlp-cats summary {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.5);
+  color: rgba(var(--accent-text-rgb), 0.5);
   cursor: pointer;
   letter-spacing: 1px;
 }
@@ -404,7 +404,7 @@ function onAddCat(): void {
   padding: var(--hf-s-xxs) var(--hf-s-xs) var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
   border: 1px solid rgba(var(--accent-rgb), 0.16);
-  color: rgba(var(--accent-rgb), 0.55);
+  color: rgba(var(--accent-text-rgb), 0.55);
 }
 
 .tlp-add {

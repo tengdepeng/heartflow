@@ -258,7 +258,7 @@ onUnmounted(() => {
 
 .exit-complete-icon {
   font-size: var(--hf-icon-xl);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .exit-complete-text {

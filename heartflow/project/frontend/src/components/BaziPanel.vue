@@ -94,7 +94,7 @@ const dayMaster = computed(() => `${chart.value.day.stem}${chart.value.day.stemE
 .bz-title {
   margin: 0;
   font-size: 11px;
-  color: var(--ac-gold, var(--accent));
+  color: var(--ac-gold, var(--accent-text));
 }
 .bz-sub {
   margin: 0;

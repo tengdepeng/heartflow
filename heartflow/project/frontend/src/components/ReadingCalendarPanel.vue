@@ -115,7 +115,7 @@ function cellTitle(cell: MonthCell): string {
 
 .rcp-sub {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.4);
+  color: rgba(var(--accent-text-rgb), 0.4);
   letter-spacing: 1px;
 }
 
@@ -132,7 +132,7 @@ function cellTitle(cell: MonthCell): string {
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
   background: rgba(var(--accent-rgb), 0.06);
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: var(--hf-f-lg);
   line-height: 1;
   cursor: pointer;
@@ -256,7 +256,7 @@ function cellTitle(cell: MonthCell): string {
 .rcp-stat b {
   font-size: var(--hf-f-lg);
   font-weight: var(--hf-fw-medium);
-  color: var(--accent);
+  color: var(--accent-text);
   line-height: 1.2;
 }
 
@@ -269,7 +269,7 @@ function cellTitle(cell: MonthCell): string {
 .rcp-best {
   margin: 0;
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.65);
+  color: rgba(var(--accent-text-rgb), 0.65);
   text-align: center;
   letter-spacing: 0.5px;
 }

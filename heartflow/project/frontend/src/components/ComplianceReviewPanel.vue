@@ -147,7 +147,7 @@ function mark(item: ChecklistItem, passed: boolean) {
 }
 .crv-btn-primary:hover:not(:disabled) {
   border-color: var(--accent);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .crv-progress {
   display: flex;
@@ -229,7 +229,7 @@ function mark(item: ChecklistItem, passed: boolean) {
   color: var(--text-secondary);
 }
 .crv-method--auto {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .crv-item-desc {
   margin: 0;
@@ -247,7 +247,7 @@ function mark(item: ChecklistItem, passed: boolean) {
   color: var(--text-secondary);
 }
 .crv-status--pass {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .crv-status--fail {
   color: #d64545;
@@ -274,7 +274,7 @@ function mark(item: ChecklistItem, passed: boolean) {
 }
 .crv-btn-pass:hover {
   border-color: var(--accent);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .crv-btn-fail:hover {
   border-color: #d64545;

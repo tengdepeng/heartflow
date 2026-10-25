@@ -173,7 +173,7 @@ function snapGrowth() {
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-semibold);
   letter-spacing: 2px;
-  color: rgba(var(--accent-rgb), 0.75);
+  color: rgba(var(--accent-text-rgb), 0.75);
 }
 
 .bap-tag {
@@ -181,7 +181,7 @@ function snapGrowth() {
   padding: var(--hf-s-xxs) var(--hf-s-md);
   border-radius: var(--hf-r-md);
   background: rgba(var(--accent-rgb), 0.08);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .bap-block {
@@ -200,7 +200,7 @@ function snapGrowth() {
   justify-content: space-between;
   font-size: var(--hf-f-xs);
   letter-spacing: 2px;
-  color: rgba(var(--accent-rgb), 0.45);
+  color: rgba(var(--accent-text-rgb), 0.45);
   margin-bottom: var(--hf-s-sm);
 }
 
@@ -214,7 +214,7 @@ function snapGrowth() {
   border-radius: var(--hf-r-md);
   border: 1px solid rgba(var(--accent-rgb), 0.15);
   background: rgba(var(--accent-rgb), 0.06);
-  color: rgba(var(--accent-rgb), 0.6);
+  color: rgba(var(--accent-text-rgb), 0.6);
   cursor: pointer;
 
   min-height: var(--hf-ctrl-mini);
@@ -287,7 +287,7 @@ function snapGrowth() {
   align-items: center;
   gap: var(--hf-s-sm);
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.55);
+  color: rgba(var(--accent-text-rgb), 0.55);
 }
 
 .bap-radar-icon { flex: 0 0 18px; text-align: center; }
@@ -305,7 +305,7 @@ function snapGrowth() {
   justify-content: space-between;
   margin-top: var(--hf-s-xs);
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.45);
+  color: rgba(var(--accent-text-rgb), 0.45);
 }
 
 /* 预测 */
@@ -320,7 +320,7 @@ function snapGrowth() {
   align-items: center;
   gap: var(--hf-s-sm);
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.55);
+  color: rgba(var(--accent-text-rgb), 0.55);
 }
 
 .bap-pred-label { flex: 0 0 64px; }
@@ -331,7 +331,7 @@ function snapGrowth() {
 
 .bap-empty {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.35);
+  color: rgba(var(--accent-text-rgb), 0.35);
   margin: 0;
   line-height: 1.6;
 }

@@ -93,7 +93,7 @@ defineEmits<{ (e: 'click', ev: MouseEvent): void }>()
 /* Secondary */
 .hf-btn--secondary {
   background: transparent;
-  color: var(--accent);
+  color: var(--accent-text);
   border-color: var(--border-color);
 }
 .hf-btn--secondary:active:not(:disabled) {

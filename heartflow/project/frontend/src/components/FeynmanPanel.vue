@@ -187,13 +187,13 @@ function onRemove(id: string): void {
 
 .fyn-title {
   font-size: var(--hf-f-base);
-  color: rgba(var(--accent-rgb), 0.7);
+  color: rgba(var(--accent-text-rgb), 0.7);
   letter-spacing: 2px;
 }
 
 .fyn-sub {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.35);
+  color: rgba(var(--accent-text-rgb), 0.35);
   letter-spacing: 1px;
 }
 
@@ -208,7 +208,7 @@ function onRemove(id: string): void {
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.18);
   background: transparent;
-  color: rgba(var(--accent-rgb), 0.55);
+  color: rgba(var(--accent-text-rgb), 0.55);
   cursor: pointer;
   transition: background var(--hf-motion-sm) var(--hf-ease-base), color var(--hf-motion-sm) var(--hf-ease-base);
 }
@@ -219,17 +219,17 @@ function onRemove(id: string): void {
 .fyn-x:hover,
 .fyn-mark:hover {
   background: rgba(var(--accent-rgb), 0.1);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .fyn-toggle.active {
   background: rgba(var(--accent-rgb), 0.14);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .fyn-primary {
   background: rgba(var(--accent-rgb), 0.16);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .fyn-x,
@@ -253,7 +253,7 @@ function onRemove(id: string): void {
 
 .fyn-field > span {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.5);
+  color: rgba(var(--accent-text-rgb), 0.5);
   letter-spacing: 1px;
 }
 
@@ -302,12 +302,12 @@ function onRemove(id: string): void {
   align-items: center;
   gap: var(--hf-s-sm);
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.4);
+  color: rgba(var(--accent-text-rgb), 0.4);
 }
 
 .fyn-concept {
   font-size: var(--hf-f-sm);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .fyn-del {
@@ -337,13 +337,13 @@ function onRemove(id: string): void {
 .fyn-key {
   font-size: var(--hf-f-micro);
   letter-spacing: 1px;
-  color: rgba(var(--accent-rgb), 0.5);
+  color: rgba(var(--accent-text-rgb), 0.5);
 }
 
 .fyn-count,
 .fyn-none {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.35);
+  color: rgba(var(--accent-text-rgb), 0.35);
 }
 
 .fyn-stuck-list {
@@ -362,7 +362,7 @@ function onRemove(id: string): void {
 }
 
 .fyn-stuck-list li.resolved .fyn-stuck-text {
-  color: rgba(var(--accent-rgb), 0.45);
+  color: rgba(var(--accent-text-rgb), 0.45);
   text-decoration: line-through;
   text-decoration-color: rgba(var(--accent-rgb), 0.3);
 }
@@ -392,7 +392,7 @@ function onRemove(id: string): void {
 .fyn-empty {
   margin: var(--hf-s-md) 0 0;
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.4);
+  color: rgba(var(--accent-text-rgb), 0.4);
 }
 
 .fyn-review {
@@ -401,7 +401,7 @@ function onRemove(id: string): void {
 
 .fyn-review summary {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.5);
+  color: rgba(var(--accent-text-rgb), 0.5);
   cursor: pointer;
   letter-spacing: 1px;
 }

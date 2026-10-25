@@ -117,7 +117,7 @@ onBeforeUnmount(() => {
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
   background: rgba(var(--accent-rgb), 0.14);
-  color: rgba(var(--accent-rgb), 0.9);
+  color: rgba(var(--accent-text-rgb), 0.9);
   font-size: var(--hf-f-xs);
   font-weight: var(--hf-fw-semibold);
 }
@@ -156,7 +156,7 @@ onBeforeUnmount(() => {
   font-size: var(--hf-f-7xl);
   font-weight: var(--hf-fw-bold);
   line-height: 1;
-  color: var(--accent);
+  color: var(--accent-text);
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.02em;
 }
@@ -199,7 +199,7 @@ onBeforeUnmount(() => {
   border: none;
   border-radius: var(--hf-r-xs);
   background: transparent;
-  color: rgba(var(--accent-rgb), 0.5);
+  color: rgba(var(--accent-text-rgb), 0.5);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
@@ -217,7 +217,7 @@ onBeforeUnmount(() => {
   border: 1px solid rgba(var(--accent-rgb), 0.24);
   border-radius: var(--hf-r-sm);
   background: none;
-  color: rgba(var(--accent-rgb), 0.7);
+  color: rgba(var(--accent-text-rgb), 0.7);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;

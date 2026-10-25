@@ -144,7 +144,7 @@ function runCheck() {
   border: 1px solid var(--border-color);
 }
 .cgr-badge--healthy {
-  color: var(--accent);
+  color: var(--accent-text);
   border-color: var(--accent);
 }
 .cgr-badge--warning {
@@ -232,7 +232,7 @@ function runCheck() {
 .cgr-score-num {
   font-size: var(--hf-f-4xl);
   font-weight: var(--hf-fw-bold);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .cgr-score--warning .cgr-score-num {
   color: #d98a00;
@@ -260,7 +260,7 @@ function runCheck() {
 }
 .cgr-ok {
   font-size: var(--hf-f-sm);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .cgr-violation {
   display: flex;

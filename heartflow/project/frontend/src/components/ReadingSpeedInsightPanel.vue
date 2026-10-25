@@ -504,7 +504,7 @@ function fmtDate(iso: string): string {
 .rsi-btn {
   padding: var(--hf-s-sm) var(--hf-s-xl); border: 1px solid rgba(var(--accent-rgb), 0.25);
   border-radius: var(--hf-r-sm); background: rgba(var(--accent-rgb), 0.1);
-  color: var(--accent); font-size: var(--hf-f-sm); font-family: inherit; cursor: pointer;
+  color: var(--accent-text); font-size: var(--hf-f-sm); font-family: inherit; cursor: pointer;
   transition: all var(--hf-motion-md);
 }
 .rsi-btn:hover:not(:disabled) { background: rgba(var(--accent-rgb), 0.18); border-color: rgba(var(--accent-rgb), 0.4); }

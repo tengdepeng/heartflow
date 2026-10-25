@@ -152,14 +152,14 @@ onUnmounted(() => {
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
   background: rgba(var(--accent-rgb), 0.10);
-  color: var(--accent);
+  color: var(--accent-text);
   white-space: nowrap;
 }
 .arp-action-desc {
   flex: 1 1 auto;
   font-size: var(--hf-f-xs);
   line-height: 1.4;
-  color: rgba(var(--accent-rgb), 0.45);
+  color: rgba(var(--accent-text-rgb), 0.45);
 }
 .arp-action-state {
   flex: 0 0 auto;
@@ -183,6 +183,6 @@ onUnmounted(() => {
   margin: 0;
   font-size: var(--hf-f-xs);
   line-height: 1.7;
-  color: rgba(var(--accent-rgb), 0.38);
+  color: rgba(var(--accent-text-rgb), 0.38);
 }
 </style>

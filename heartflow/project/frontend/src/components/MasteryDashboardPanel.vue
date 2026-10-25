@@ -132,7 +132,7 @@ function distPct(count: number): string {
 .mdp-title {
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-medium);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .mdp-sub {
   font-size: var(--hf-f-xs);
@@ -168,7 +168,7 @@ function distPct(count: number): string {
   border: 1px solid rgba(var(--accent-rgb), 0.2);
   border-radius: var(--hf-r-sm);
   background: rgba(var(--accent-rgb), 0.1);
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
@@ -202,7 +202,7 @@ function distPct(count: number): string {
 .mdp-conf {
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-semibold);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .mdp-state {
   font-size: var(--hf-f-xs);
@@ -227,7 +227,7 @@ function distPct(count: number): string {
   border-radius: var(--hf-r-xs);
   border: 1px solid rgba(var(--accent-rgb), 0.15);
   background: transparent;
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
@@ -273,7 +273,7 @@ function distPct(count: number): string {
   margin: 0 0 var(--hf-s-sm);
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-medium);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .mdp-metrics {
   display: grid;
@@ -290,7 +290,7 @@ function distPct(count: number): string {
 .mdp-metric b {
   display: block;
   font-size: var(--hf-f-lg);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .mdp-metric span {
   font-size: var(--hf-f-micro);
@@ -351,7 +351,7 @@ function distPct(count: number): string {
   margin-bottom: var(--hf-s-sm);
 }
 .mdp-rhythm b {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .mdp-insights {
   margin: 0;

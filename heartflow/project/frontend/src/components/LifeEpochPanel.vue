@@ -172,20 +172,20 @@ function handleAddMilestone(): void {
 
 .lep-title {
   font-size: var(--hf-f-base);
-  color: rgba(var(--accent-rgb), 0.7);
+  color: rgba(var(--accent-text-rgb), 0.7);
   letter-spacing: 2px;
 }
 
 .lep-sub {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.35);
+  color: rgba(var(--accent-text-rgb), 0.35);
   letter-spacing: 1px;
 }
 
 .lep-subtitle {
   margin: var(--hf-s-md) 0 var(--hf-s-sm);
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.45);
+  color: rgba(var(--accent-text-rgb), 0.45);
   letter-spacing: 2px;
 }
 
@@ -210,13 +210,13 @@ function handleAddMilestone(): void {
 .lep-elapsed-value {
   font-size: var(--hf-f-lg);
   font-weight: var(--hf-fw-medium);
-  color: var(--accent);
+  color: var(--accent-text);
   line-height: 1.2;
 }
 
 .lep-elapsed-label {
   font-size: var(--hf-f-micro);
-  color: rgba(var(--accent-rgb), 0.4);
+  color: rgba(var(--accent-text-rgb), 0.4);
   margin-top: var(--hf-s-xxs);
 }
 
@@ -244,7 +244,7 @@ function handleAddMilestone(): void {
 
 .lep-progress-value {
   font-size: var(--hf-f-xs);
-  color: var(--accent);
+  color: var(--accent-text);
   min-width: 36px;
   text-align: right;
 }
@@ -252,7 +252,7 @@ function handleAddMilestone(): void {
 .lep-remaining {
   margin: var(--hf-s-sm) 0 0;
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.55);
+  color: rgba(var(--accent-text-rgb), 0.55);
 }
 
 /* ---- 里程碑 ---- */
@@ -278,28 +278,28 @@ function handleAddMilestone(): void {
 }
 
 .lep-milestone-name {
-  color: rgba(var(--accent-rgb), 0.75);
+  color: rgba(var(--accent-text-rgb), 0.75);
 }
 
 .lep-milestone-date {
-  color: rgba(var(--accent-rgb), 0.4);
+  color: rgba(var(--accent-text-rgb), 0.4);
   font-size: var(--hf-f-xs);
 }
 
 .lep-milestone-status {
   margin-left: auto;
   font-size: var(--hf-f-micro);
-  color: rgba(var(--accent-rgb), 0.35);
+  color: rgba(var(--accent-text-rgb), 0.35);
 }
 
 .lep-milestone.passed .lep-milestone-status {
-  color: rgba(var(--accent-rgb), 0.5);
+  color: rgba(var(--accent-text-rgb), 0.5);
 }
 
 .lep-empty {
   margin: 0;
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.35);
+  color: rgba(var(--accent-text-rgb), 0.35);
 }
 
 /* ---- 配置 ---- */
@@ -314,7 +314,7 @@ function handleAddMilestone(): void {
   align-items: center;
   gap: var(--hf-s-sm);
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.55);
+  color: rgba(var(--accent-text-rgb), 0.55);
 }
 
 .lep-field input {
@@ -352,7 +352,7 @@ function handleAddMilestone(): void {
 
 .lep-btn {
   font-size: var(--hf-f-xs);
-  color: var(--accent);
+  color: var(--accent-text);
   background: rgba(var(--accent-rgb), 0.1);
   border: 1px solid rgba(var(--accent-rgb), 0.3);
   border-radius: var(--hf-r-xs);
@@ -374,7 +374,7 @@ function handleAddMilestone(): void {
 
 .lep-remove-label {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.35);
+  color: rgba(var(--accent-text-rgb), 0.35);
 }
 
 .lep-btn--small {
@@ -383,7 +383,7 @@ function handleAddMilestone(): void {
   justify-content: center;
   
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.6);
+  color: rgba(var(--accent-text-rgb), 0.6);
   background: transparent;
   border: 1px solid rgba(var(--accent-rgb), 0.15);
   border-radius: var(--hf-r-xs);
@@ -394,7 +394,7 @@ function handleAddMilestone(): void {
 }
 
 .lep-btn--small:hover {
-  color: rgba(var(--accent-rgb), 0.9);
+  color: rgba(var(--accent-text-rgb), 0.9);
   border-color: rgba(var(--accent-rgb), 0.3);
 }
 </style>
