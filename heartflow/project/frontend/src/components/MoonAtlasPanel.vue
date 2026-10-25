@@ -218,9 +218,13 @@ function pick(f: LunarFeature): void {
 }
 .mna-item:hover { background: var(--hf-overlay-white-2); }
 .mna-item.is-active { border-color: rgba(138, 180, 255, 0.4); background: rgba(138, 180, 255, 0.1); }
-.mna-item.is-far { opacity: 0.6; }
+/* W2：远侧条目整行弱化（dot+name+d 一起淡）。原 0.6 × .mna-item-d 自身 0.55 = opTotal 0.33，
+   探针实测深底 2.59:1 / 浅底 2.05:1；连同 .mna-item-d 非远侧态 0.55（浅底 3.74:1）一并不达标。
+   现值 is-far 0.75 × d 自身 0.9：非远侧 opTotal 0.9（深底 13.1 / 浅底 11.2），
+   远侧 opTotal 0.675（深底 7.6 / 浅底 5.3），双主题双态均 ≥4.5，层级弱化语义保留。 */
+.mna-item.is-far { opacity: 0.75; }
 .mna-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; border: 1px solid rgba(214, 208, 190, 0.5); }
 .mna-item-name { flex: 1; }
-.mna-item-d { font-size: var(--hf-f-xs); opacity: 0.55; font-variant-numeric: tabular-nums; }
-.mna-empty { padding: var(--hf-s-lg); text-align: center; font-size: var(--hf-f-sm); opacity: 0.55; }
+.mna-item-d { font-size: var(--hf-f-xs); opacity: 0.9; font-variant-numeric: tabular-nums; }
+.mna-empty { padding: var(--hf-s-lg); text-align: center; font-size: var(--hf-f-sm); opacity: 0.9; }
 </style>

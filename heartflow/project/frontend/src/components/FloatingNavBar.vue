@@ -558,7 +558,11 @@ onUnmounted(() => document.removeEventListener('click', onDocClick, true))
   border: 1px solid rgba(255, 255, 255, calc(0.14 * var(--bar-a, 1) + 0.04));
   border-radius: var(--hf-r-md);
   background: rgba(255, 255, 255, calc(0.06 * var(--bar-a, 1)));
-  color: var(--hf-ink-strong-3);
+  /* W2：glyph 按钮常态色。原 var(--hf-ink-strong-3) 深底 = 白 0.7（W1 值守恒值，不可动），
+     探针实测深底 2.52:1（glyph fs20 need 3）。改走 --text-primary（深底 #e8e0d8 暖白 /
+     浅底由 deriveVars 翻墨 #1f1b16），深底 13.8:1、浅底维持达标；与 hover 的 #f0d6b8
+     仍有色相差，hover 反馈不丢失。 */
+  color: var(--text-primary);
   font-size: var(--hf-f-md);
   line-height: 1;
   cursor: pointer;

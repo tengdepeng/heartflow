@@ -274,7 +274,11 @@ watch(recommendedId, (id) => {
 
 .panel-header { margin-bottom: var(--hf-s-md); }
 .panel-title { font-size: var(--hf-f-md); font-weight: var(--hf-fw-medium); margin: 0 0 var(--hf-s-xs); }
-.panel-subtitle { font-size: var(--hf-f-xs); color: #6b7280; margin: 0; }
+/* W2：.audio-panel 用 var(--glass-bg)（popover-unify.css :root 覆写为暖琥珀深色
+   rgba(36,30,23,.86)，浅底主题下不翻转）——panel-header 位于这块恒深玻璃之内。
+   实测 #6b7280 深底 3.52:1 / 浅底 2.26:1（探针 v3），统一收敛为 MeditationCheckinPanel
+   先例的恒亮范式 rgba(var(--hf-white-rgb),0.72)（浅底实测 10.93:1）。 */
+.panel-subtitle { font-size: var(--hf-f-xs); color: rgba(var(--hf-white-rgb), 0.72); margin: 0; }
 
 .recommend-bar {
   display: flex;
@@ -356,8 +360,12 @@ watch(recommendedId, (id) => {
 
 .sound-icon { font-size: var(--hf-icon-sm); width: 24px; text-align: center; }
 .sound-body { flex: 1; min-width: 0; }
+/* W2：.sound-item 是恒浅卡（--hf-overlay-white-12 覆盖，探针实测深底 rgb(188,187,185)/
+   浅底 rgb(198,196,194) 双态皆浅），同卡 .sound-name 用固定深墨 #1f2937 亦循此范式。
+   原 #9ca3af 实测双底 1.32 / 1.47（探针 v3）→ 收敛为 gray-700 #374151（双态 ≥5.7）。
+   注意：此处不可用主题令牌（--text-muted 等在深底会翻亮），浅卡必须固定深字。 */
 .sound-name { font-size: var(--hf-f-sm); color: #1f2937; display: block; }
-.sound-note { font-size: var(--hf-f-micro); color: #9ca3af; display: block; margin-top: var(--hf-s-xxs); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sound-note { font-size: var(--hf-f-micro); color: #374151; display: block; margin-top: var(--hf-s-xxs); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 .sound-rec-badge {
   font-size: var(--hf-f-micro);

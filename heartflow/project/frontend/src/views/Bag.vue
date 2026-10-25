@@ -836,7 +836,10 @@ useEscapeDismiss(() => store.showAddEvolution, () => { store.showAddEvolution = 
 
 .bcc-tag-proficiency {
   font-size: var(--hf-f-micro);
-  opacity: 0.5;
+  /* W2：熟练度小字「·4」。原 opacity 0.5 把 --accent-text 稀释到 opTotal 0.5，
+     探针实测深底 2.62:1 / 浅底 3.11:1；提至 0.9 后合成色仍保 accent 语义，
+     双主题 ≥5.8（深底）/ ≥10.6（浅底），弱化层级由 micro 字号本身承担。 */
+  opacity: 0.9;
   color: var(--accent-text);
 }
 

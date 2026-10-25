@@ -237,7 +237,11 @@ const leaves = computed(() => {
 
 .panel-header { margin-bottom: var(--hf-s-md); }
 .panel-title { font-size: var(--hf-f-md); font-weight: var(--hf-fw-medium); margin: 0 0 var(--hf-s-xs); }
-.panel-subtitle { font-size: var(--hf-f-xs); color: #6b7280; margin: 0; }
+/* W2：.garden-panel 用 var(--glass-bg)（popover-unify.css :root 覆写为暖琥珀深色
+   rgba(36,30,23,.86)，浅底主题下不翻转）——panel-header 位于这块恒深玻璃之内。
+   实测 #6b7280 深底 3.52:1 / 浅底 2.26:1（探针 v3），统一收敛为 MeditationCheckinPanel
+   先例的恒亮范式 rgba(var(--hf-white-rgb),0.72)（浅底实测 10.93:1）。 */
+.panel-subtitle { font-size: var(--hf-f-xs); color: rgba(var(--hf-white-rgb), 0.72); margin: 0; }
 
 .garden-stats {
   display: grid;
