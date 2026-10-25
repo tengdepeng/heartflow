@@ -107,6 +107,7 @@
       <p class="hz-detail-line">部首 <b>{{ detail.radical }}</b>（{{ detail.radicalStrokes }}画）· 总 {{ detail.strokes }} 画 · 构字 <b>{{ detail.structure }}</b></p>
       <p class="hz-detail-line">释义：{{ detail.meaning }}</p>
       <p class="hz-detail-line" v-if="detail.words.length">组词：{{ detail.words.join('、') }}</p>
+      <StrokeOrderPlayer v-if="detail" :char="detail.char" class="hz-stroke-order" />
     </div>
   </section>
 </template>
@@ -115,6 +116,7 @@
 import { ref, computed } from 'vue'
 import { loadHanziAll, type HanziEntry } from '../modules/hanzi/hanzi-data'
 import { searchHanzi, byPinyin, byRadical, byStrokeRange, listRadicals, strokeBuckets } from '../modules/hanzi/lookup'
+import StrokeOrderPlayer from './StrokeOrderPlayer.vue'
 
 const db = loadHanziAll()
 /** 笔画快捷分桶预设（与 strokeBuckets 的 key 对齐） */
@@ -241,7 +243,7 @@ function toggle(e: HanziEntry) {
 .hz-card-btn.solo .hz-char { font-size: var(--hf-f-xl); width: 34px; }
 
 .hz-results { display: flex; flex-direction: column; gap: var(--hf-s-sm); max-height: 320px; overflow: auto; }
-.hz-card { display: flex; align-items: center; gap: var(--hf-s-md); padding: var(--hf-s-sm) var(--hf-s-md); border-radius: var(--hf-r-md); border: 1px solid rgba(255,255,255,0.07); background: rgba(255,255,255,0.03); cursor: pointer; }
+.hz-card { display: flex; align-items: center; gap: var(--hf-s-md); padding: var(--hf-s-sm) var(--hf-s-md); border-radius: var(--hf-r-md); border: 1px solid rgba(255,255,255,0.07); background: var(--bg-surface); cursor: pointer; }
 .hz-card:hover { background: rgba(var(--accent-rgb), 0.08); }
 .hz-card:active { transform: translateY(1px); }
 .hz-char { font-size: var(--hf-f-3xl); color: #e8dcc8; width: 44px; text-align: center; flex-shrink: 0; }
