@@ -391,6 +391,8 @@
     <SeasonalHealthPanel
       :rituals="srCtx.rituals.value"
     />
+    <!-- 黄历术语词典（第六波：接线 explain-data 孤儿，356 条有释义术语上盘） -->
+    <AlmanacGlossaryPanel />
     </RoomLayout>
   </div>
 </template>
@@ -421,6 +423,7 @@ const termCtx = useSolarTerms()
 import SeasonMoodBackdrop from '../components/SeasonMoodBackdrop.vue'
 import { getKV } from '../engine/storage/kv'
 import { seasonalMoodOf } from '../modules/almanac/seasonal-mood'
+import AlmanacGlossaryPanel from '../components/AlmanacGlossaryPanel.vue'
 const selectedTerm = ref<SolarTerm | null>(null)
 const selectedFestival = ref<Festival | null>(null)
 
