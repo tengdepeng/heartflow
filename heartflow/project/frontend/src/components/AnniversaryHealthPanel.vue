@@ -255,7 +255,7 @@ onMounted(() => {
   margin: 0;
   font-size: var(--hf-f-sm);
   font-weight: var(--hf-fw-semibold);
-  color: #d8ccb8;
+  color: rgb(var(--hf-ink-warm-216-204-184-rgb));
 }
 
 .ahp-grid {

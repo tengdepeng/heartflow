@@ -150,7 +150,7 @@ onMounted(refresh)
 .opp-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--hf-s-md); margin-bottom: var(--hf-s-md); }
 .opp-title-wrap { display: flex; flex-direction: column; gap: var(--hf-s-xxs); }
 .opp-title { font-size: var(--hf-f-sm); letter-spacing: 2px; color: var(--text-high, rgba(var(--text-primary-rgb), 0.88)); }
-.opp-sub { font-size: var(--hf-f-xs); color: rgba(var(--accent-rgb), 0.45); }
+.opp-sub { font-size: var(--hf-f-xs); color: var(--accent-text); }
 .opp-btn {
   display: inline-flex;
   align-items: center;
@@ -182,7 +182,7 @@ onMounted(refresh)
 }
 .opp-phase-head { display: flex; align-items: center; justify-content: space-between; gap: var(--hf-s-sm); }
 .opp-phase-label { font-size: var(--hf-f-xs); color: rgba(var(--hf-ink-warm-232-221-200-rgb), 0.8); }
-.opp-phase-planets { display: flex; flex-wrap: wrap; gap: var(--hf-s-xs); font-size: var(--hf-f-xs); color: #8a9a7a; }
+.opp-phase-planets { display: flex; flex-wrap: wrap; gap: var(--hf-s-xs); font-size: var(--hf-f-xs); color: rgb(var(--hf-ink-moss-138-154-122-rgb)); }
 .opp-planet-chip { cursor: pointer; border-bottom: 1px dashed transparent; }
 .opp-planet-chip.is-sel { color: var(--warning); border-bottom-color: rgba(240, 192, 64, 0.5); }
 

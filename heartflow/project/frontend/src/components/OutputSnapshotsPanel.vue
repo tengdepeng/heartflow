@@ -147,7 +147,7 @@ function formatTime(iso: string) {
 .os-stat-num {
   font-size: var(--hf-f-xl);
   font-weight: var(--hf-fw-bold);
-  color: #c9d6b8;
+  color: rgb(var(--hf-ink-moss-201-214-184-rgb));
 }
 .os-stat-label {
   font-size: var(--hf-f-xs);

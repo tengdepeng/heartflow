@@ -1662,13 +1662,13 @@ async function onImport(e: Event) {
 }
 .pd-panel-sub {
   font-size: var(--hf-f-xs);
-  color: #8a97ad;
+  color: rgb(var(--hf-ink-azure-138-151-173-rgb));
 }
 .pd-block { margin-bottom: var(--hf-s-md); }
 .pd-block-label {
   display: block;
   font-size: var(--hf-f-xs);
-  color: #8a97ad;
+  color: rgb(var(--hf-ink-azure-138-151-173-rgb));
   margin-bottom: var(--hf-s-sm);
 }
 .pd-tip {
@@ -1693,12 +1693,12 @@ async function onImport(e: Event) {
   display: block;
   font-size: var(--hf-f-lg);
   font-weight: var(--hf-fw-semibold);
-  color: #dce4f0;
+  color: rgb(var(--hf-ink-azure-220-228-240-rgb));
 }
 .pd-stat-label {
   display: block;
   font-size: var(--hf-f-xs);
-  color: #8a97ad;
+  color: rgb(var(--hf-ink-azure-138-151-173-rgb));
   margin-top: var(--hf-s-xxs);
 }
 .pd-upload-row {
@@ -1942,7 +1942,7 @@ async function onImport(e: Event) {
 }
 .pd-hint {
   font-size: var(--hf-f-xs);
-  color: #7a879c;
+  color: rgb(var(--hf-ink-azure-122-135-156-rgb));
   margin: var(--hf-s-sm) 0 0;
 }
 .pd-viewer {

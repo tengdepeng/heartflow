@@ -132,17 +132,17 @@ function bundleRange(b: { messages: { ts: string }[] }): string {
 .lt-panel-title {
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-semibold);
-  color: #dce4f0;
+  color: rgb(var(--hf-ink-azure-220-228-240-rgb));
 }
 .lt-panel-sub {
   font-size: var(--hf-f-xs);
-  color: #8a97ad;
+  color: rgb(var(--hf-ink-azure-138-151-173-rgb));
 }
 .lt-block { margin-bottom: var(--hf-s-md); }
 .lt-block-label {
   display: block;
   font-size: var(--hf-f-xs);
-  color: #8a97ad;
+  color: rgb(var(--hf-ink-azure-138-151-173-rgb));
   margin-bottom: var(--hf-s-sm);
 }
 .lt-stats {
@@ -161,12 +161,12 @@ function bundleRange(b: { messages: { ts: string }[] }): string {
   display: block;
   font-size: var(--hf-f-lg);
   font-weight: var(--hf-fw-semibold);
-  color: #dce4f0;
+  color: rgb(var(--hf-ink-azure-220-228-240-rgb));
 }
 .lt-stat-label {
   display: block;
   font-size: var(--hf-f-xs);
-  color: #8a97ad;
+  color: rgb(var(--hf-ink-azure-138-151-173-rgb));
   margin-top: var(--hf-s-xxs);
 }
 .lt-range-note {
@@ -277,7 +277,7 @@ function bundleRange(b: { messages: { ts: string }[] }): string {
 .lt-expand:hover { color: #aab6c9; }
 .lt-hint {
   font-size: var(--hf-f-xs);
-  color: #7a879c;
+  color: rgb(var(--hf-ink-azure-122-135-156-rgb));
   margin: var(--hf-s-sm) 0 0;
 }
 </style>

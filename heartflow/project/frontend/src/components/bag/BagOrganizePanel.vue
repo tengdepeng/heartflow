@@ -218,7 +218,7 @@ function fmtDate(iso: string): string {
 .bop-stat-num {
   font-size: var(--hf-f-lg);
   font-weight: var(--hf-fw-bold);
-  color: var(--text, #e8ece4);
+  color: rgb(var(--hf-ink-warm-232-236-228-rgb));
 }
 .bop-stat-label {
   font-size: var(--hf-f-xs);
@@ -260,7 +260,7 @@ function fmtDate(iso: string): string {
   background: rgba(160, 124, 140, 0.15);
 }
 .bop-btn.danger {
-  color: #c46a5a;
+  color: rgb(var(--hf-ink-warm-196-106-90-rgb));
   border-color: rgba(196, 106, 90, 0.35);
 }
 .bop-rule-list,
@@ -293,7 +293,7 @@ function fmtDate(iso: string): string {
 .bop-rule-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
 .bop-rule-name {
   font-size: var(--hf-f-sm);
-  color: var(--text, #e8ece4);
+  color: rgb(var(--hf-ink-warm-232-236-228-rgb));
   flex: 1;
 }
 .bop-rule-action {
@@ -333,7 +333,7 @@ function fmtDate(iso: string): string {
 }
 .bop-suggest.low .bop-suggest-sev {
   background: rgba(138, 154, 122, 0.2);
-  color: #8a9a7a;
+  color: rgb(var(--hf-ink-moss-138-154-122-rgb));
 }
 .bop-suggest-text {
   color: var(--text-dim, rgba(var(--text-primary-rgb), 0.48));

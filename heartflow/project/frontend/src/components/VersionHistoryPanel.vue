@@ -320,8 +320,9 @@ function diffText(d: VersionDiff): string {
   display: block;
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-semibold);
-  color: #8a9a7a;
+  color: rgb(var(--hf-ink-moss-138-154-122-rgb));
 }
+[data-bg="light"] .vhp-stat-num { color: rgb(34, 38, 30); }
 
 .vhp-stat-label {
   display: block;
