@@ -316,7 +316,9 @@ function applySuggestion(payload: { prefill: string; type: JournalType }) {
 .ajp-stat-value {
   font-size: var(--hf-f-md);
   font-weight: var(--hf-fw-bold);
-  color: var(--warning);
+  /* W2 第八批：--warning 浅底不翻转（浅态恒 #f0c040，本组实测 1.02~1.62）
+     ⇒ 改暖金 ink 通道（深态 = #f0c040 逐字节值守恒；浅态翻保色相深版 #5a4209） */
+  color: rgb(var(--hf-ink-warm-240-192-64-rgb));
 }
 .ajp-stat-label {
   font-size: var(--hf-f-xs);

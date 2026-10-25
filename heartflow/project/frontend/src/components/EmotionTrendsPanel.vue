@@ -215,7 +215,9 @@ function pct(r: number): string {
 
 .etp-trend--improving { color: #8fe0b0; }
 .etp-trend--declining { color: #e08a8a; }
-.etp-trend--stable { color: var(--warning); }
+/* W2 第八批：--warning 浅底不翻转（浅态恒 #f0c040，本组实测 1.02~1.62）
+   ⇒ 改暖金 ink 通道（深态 = #f0c040 逐字节值守恒；浅态翻保色相深版 #5a4209） */
+.etp-trend--stable { color: rgb(var(--hf-ink-warm-240-192-64-rgb)); }
 .etp-trend--volatile { color: #e0a0c0; }
 
 .etp-metrics {

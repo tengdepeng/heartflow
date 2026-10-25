@@ -234,7 +234,9 @@ function rollRandom(): void {
 }
 .otd-clear:hover { color: var(--accent); }
 
-.otd-empty { font-size: var(--hf-f-xs); color: rgba(var(--accent-rgb), 0.4); padding: var(--hf-s-sm) 0; margin: 0; }
+/* W2 第八批：rgba(var(--accent-rgb),0.4) 探针报 4.4 同为高估（字色 alpha 被丢弃），
+   真实深底仅约 1.9 ⇒ 改 --accent-text（深底提亮版实测 6.55 / 浅底加深版）。 */
+.otd-empty { font-size: var(--hf-f-xs); color: var(--accent-text); padding: var(--hf-s-sm) 0; margin: 0; }
 
 .otd-item {
   display: flex;

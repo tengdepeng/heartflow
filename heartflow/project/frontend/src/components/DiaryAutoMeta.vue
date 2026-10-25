@@ -96,7 +96,9 @@ onMounted(() => {
 .zim-branch { font-weight: var(--hf-fw-bold); font-size: var(--hf-f-base); }
 .zim-sub { font-size: var(--hf-f-xs); opacity: 0.7; }
 .zim-element { font-style: normal; font-size: var(--hf-f-xs); color: #a7e3c9; }
-.zim-season { color: var(--warning); }
+/* W2 第八批：--warning 浅底不翻转（浅态恒 #f0c040，本组实测 1.02~1.62）
+   ⇒ 改暖金 ink 通道（深态 = #f0c040 逐字节值守恒；浅态翻保色相深版 #5a4209） */
+.zim-season { color: rgb(var(--hf-ink-warm-240-192-64-rgb)); }
 .zim-picker { display: inline-flex; gap: var(--hf-s-xs); }
 .zim-w { border: none; background: transparent; cursor: pointer; font-size: var(--hf-f-base); opacity: 0.6; }
 .zim-w.active { opacity: 1; transform: scale(1.15); }

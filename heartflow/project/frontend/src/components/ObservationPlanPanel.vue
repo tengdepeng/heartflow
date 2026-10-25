@@ -157,7 +157,9 @@ onMounted(refresh)
   justify-content: center;
   
   flex-shrink: 0; padding: var(--hf-s-xs) var(--hf-s-md); border-radius: var(--hf-r-md); border: 1px solid rgba(240, 192, 64, 0.3);
-  background: rgba(240, 192, 64, 0.08); color: var(--warning); font-size: var(--hf-f-xs); font-family: inherit; cursor: pointer;
+  /* W2 第八批：--warning 浅底不翻转（浅态恒 #f0c040，本组实测 1.02~1.62）
+     ⇒ 改暖金 ink 通道（深态 = #f0c040 逐字节值守恒；浅态翻保色相深版 #5a4209） */
+  background: rgba(240, 192, 64, 0.08); color: rgb(var(--hf-ink-warm-240-192-64-rgb)); font-size: var(--hf-f-xs); font-family: inherit; cursor: pointer;
 
   min-height: var(--hf-ctrl-mini);
 }

@@ -207,8 +207,10 @@ function shortTime(iso: string): string {
   transition: all var(--hf-motion-md);
 }
 .cbp-chip.on {
+  /* W2 第八批：--warning 浅底不翻转（浅态恒 #f0c040，本组实测 1.02~1.62）
+     ⇒ 改暖金 ink 通道（深态 = #f0c040 逐字节值守恒；浅态翻保色相深版 #5a4209） */
   border-color: var(--warning);
-  color: var(--warning);
+  color: rgb(var(--hf-ink-warm-240-192-64-rgb));
   background: rgba(240, 192, 64, 0.08);
 }
 .cbp-stats {
@@ -230,7 +232,7 @@ function shortTime(iso: string): string {
 .cbp-stat-value {
   font-size: var(--hf-f-md);
   font-weight: var(--hf-fw-semibold);
-  color: var(--warning);
+  color: rgb(var(--hf-ink-warm-240-192-64-rgb));
 }
 .cbp-stat-label {
   font-size: var(--hf-f-xs);
@@ -315,7 +317,7 @@ function shortTime(iso: string): string {
   padding: var(--hf-s-xxs) var(--hf-s-xs);
   border-radius: var(--hf-r-xs);
   background: rgba(240, 192, 64, 0.1);
-  color: rgba(240, 192, 64, 0.7);
+  color: rgb(var(--hf-ink-warm-240-192-64-rgb));
 }
 .cbp-btn {
   padding: var(--hf-s-xs) var(--hf-s-md);
@@ -330,11 +332,11 @@ function shortTime(iso: string): string {
 }
 .cbp-btn:hover {
   border-color: rgba(240, 192, 64, 0.4);
-  color: var(--warning);
+  color: rgb(var(--hf-ink-warm-240-192-64-rgb));
 }
 .cbp-btn--primary {
   border-color: var(--warning);
-  color: var(--warning);
+  color: rgb(var(--hf-ink-warm-240-192-64-rgb));
   background: rgba(240, 192, 64, 0.08);
 }
 .cbp-empty {

@@ -392,7 +392,9 @@ function formatTime(ts: string): string {
 }
 .abp-tab.on {
   border-color: var(--warning);
-  color: var(--warning);
+  /* W2 第八批：--warning 浅底不翻转（浅态恒 #f0c040，本组实测 1.02~1.62）
+     ⇒ 改暖金 ink 通道（深态 = #f0c040 逐字节值守恒；浅态翻保色相深版 #5a4209） */
+  color: rgb(var(--hf-ink-warm-240-192-64-rgb));
   background: rgba(240, 192, 64, 0.08);
 }
 .abp-stats {
@@ -414,7 +416,7 @@ function formatTime(ts: string): string {
 .abp-stat-value {
   font-size: var(--hf-f-lg);
   font-weight: var(--hf-fw-semibold);
-  color: var(--warning);
+  color: rgb(var(--hf-ink-warm-240-192-64-rgb));
 }
 .abp-stat-label {
   font-size: var(--hf-f-xs);
@@ -445,7 +447,7 @@ function formatTime(ts: string): string {
   border: 1px solid var(--warning);
   border-radius: var(--hf-r-sm);
   background: rgba(240, 192, 64, 0.08);
-  color: var(--warning);
+  color: rgb(var(--hf-ink-warm-240-192-64-rgb));
   font-size: var(--hf-f-xs);
   cursor: pointer;
 }

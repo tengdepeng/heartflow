@@ -200,7 +200,9 @@ function apply(card: SuggestionCard): void {
   flex-shrink: 0;
   font-size: var(--hf-f-xs);
   font-weight: var(--hf-fw-semibold);
-  color: var(--warning);
+  /* W2 第八批：--warning 浅底不翻转（浅态恒 #f0c040，本组实测 1.02~1.62）
+     ⇒ 改暖金 ink 通道（深态 = #f0c040 逐字节值守恒；浅态翻保色相深版 #5a4209） */
+  color: rgb(var(--hf-ink-warm-240-192-64-rgb));
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
   background: rgba(240, 192, 64, 0.1);
