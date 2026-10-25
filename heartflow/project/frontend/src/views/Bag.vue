@@ -1603,10 +1603,20 @@ select.bef-input {
   opacity: 0.7;
 }
 
+/* W2 第七批：opacity 0.8 把 --accent-text 稀释（浅底实测 2.09），已去除；弱化层级由
+   fw-medium 与字号承担（同 bcc-tag-proficiency 先例）。
+   ⚠ 原批注「双态 ≥5.8 / ≥10.6」失实：--bcm-color 是行内类别数据色（7 色），覆盖
+   fallback 后浅底实测仅 1.56~2.60（深态各类别色够亮故过）。
+   ⇒ 浅底覆写：无 color-mix 支持时统一深墨；有支持时按 45% 混比压深（最浅两类
+   #e8c060 混后实测 4.89、#a0c0d0 5.23，其余 5.8+；均按实测底 rgb(245,243,238) 计算）。
+   值守恒：仅新增浅底覆写，深底态逐字节不变。 */
 .bcm-proficiency {
   color: var(--bcm-color, var(--accent-text));
   font-weight: var(--hf-fw-medium);
-  opacity: 0.8;
+}
+[data-bg="light"] .bcm-proficiency { color: var(--text-primary); }
+@supports (color: color-mix(in srgb, red 50%, blue)) {
+  [data-bg="light"] .bcm-proficiency { color: color-mix(in srgb, var(--bcm-color, var(--accent-text)) 45%, #241f16); }
 }
 
 .bcm-bar {

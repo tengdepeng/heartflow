@@ -716,6 +716,14 @@ function tierLabel(t: PluginTier): string {
   position: relative;
   background: transparent;
   min-height: 100%;
+  /* W2 第七批：本页私有色板集中为局部令牌，深底值为原字面量（值守恒），
+     浅底档见文末 [data-bg="light"] .pm 覆写块。 */
+  --pm-warm: #ede0d4;
+  --pm-experimental: #ffc107;
+  --pm-danger: #e87373;
+  --pm-ok: #7fd1a7;
+  --pm-warn: #e8b87a;
+  --pm-cool: #aeb9d4;
 }
 
 .pm :deep(.room-layout) {
@@ -809,7 +817,7 @@ function tierLabel(t: PluginTier): string {
 .pm-section-title {
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-semibold);
-  color: #ede0d4;
+  color: var(--pm-warm);
   margin-bottom: var(--hf-s-md);
   padding-bottom: var(--hf-s-sm);
   border-bottom: 1px solid rgba(var(--accent-rgb), 0.12);
@@ -841,7 +849,7 @@ function tierLabel(t: PluginTier): string {
   padding: var(--hf-s-sm) var(--hf-s-md);
   font-size: var(--hf-f-sm);
   font-family: inherit;
-  color: #ede0d4;
+  color: var(--pm-warm);
   background: rgba(var(--accent-rgb), 0.05);
   border: 1px solid rgba(var(--accent-rgb), 0.14);
   border-radius: var(--hf-r-sm);
@@ -881,7 +889,7 @@ function tierLabel(t: PluginTier): string {
 
 .pm-chip:hover {
   border-color: rgba(var(--accent-rgb), 0.3);
-  color: #ede0d4;
+  color: var(--pm-warm);
 }
 
 .pm-chip.active {
@@ -982,7 +990,7 @@ function tierLabel(t: PluginTier): string {
 .pm-plugin-name {
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-semibold);
-  color: #ede0d4;
+  color: var(--pm-warm);
   margin-bottom: var(--hf-s-xxs);
   display: flex;
   align-items: center;
@@ -1009,7 +1017,7 @@ function tierLabel(t: PluginTier): string {
 
 .pm-tier-badge.pm-tier-experimental {
   background: rgba(255,193,7,0.12);
-  color: #ffc107;
+  color: var(--pm-experimental);
 }
 
 .pm-plugin-desc {
@@ -1062,7 +1070,7 @@ function tierLabel(t: PluginTier): string {
 .pm-dep-badge.pm-dep-missing {
   background: rgba(232,115,115,0.08);
   border-color: rgba(232,115,115,0.28);
-  color: #e87373;
+  color: var(--pm-danger);
 }
 
 /* ---- 更新管理 ---- */
@@ -1133,7 +1141,7 @@ function tierLabel(t: PluginTier): string {
   padding: var(--hf-s-xxs) var(--hf-s-xs);
   border-radius: var(--hf-r-xs);
   background: rgba(232,115,115,0.14);
-  color: #e87373;
+  color: var(--pm-danger);
   font-weight: var(--hf-fw-medium);
 }
 
@@ -1159,7 +1167,7 @@ function tierLabel(t: PluginTier): string {
 
 .pm-btn-toggle:hover {
   background: rgba(var(--accent-rgb), 0.08);
-  color: #ede0d4;
+  color: var(--pm-warm);
 }
 
 .pm-btn-toggle.active {
@@ -1202,7 +1210,7 @@ function tierLabel(t: PluginTier): string {
 }
 
 .pm-btn-uninstall:hover {
-  color: #e87373;
+  color: var(--pm-danger);
   border-color: rgba(232,115,115,0.25);
   background: rgba(232,115,115,0.06);
 }
@@ -1259,7 +1267,7 @@ function tierLabel(t: PluginTier): string {
 .pm-sandbox-stat-num {
   font-size: var(--hf-f-xl);
   font-weight: var(--hf-fw-semibold);
-  color: #ede0d4;
+  color: var(--pm-warm);
   line-height: 1.1;
 }
 
@@ -1340,7 +1348,7 @@ function tierLabel(t: PluginTier): string {
   flex-shrink: 0;
   text-align: right;
   font-size: var(--hf-f-xs);
-  color: #ede0d4;
+  color: var(--pm-warm);
   font-family: var(--font-mono, 'SF Mono', 'Fira Code', monospace);
 }
 
@@ -1349,8 +1357,10 @@ function tierLabel(t: PluginTier): string {
   width: 100%;
 }
 
+/* W2 第七批：disabled 的 opacity 0.55 把按钮文字稀释过半（深态实测 2.92 / 浅态 3.47）。
+   0.55→0.85 后深态 5.29 / 浅态 8.2（探针模型实算）；停用语义由 cursor + 边框保留。 */
 .pm-btn-guard:disabled {
-  opacity: 0.55;
+  opacity: 0.85;
   cursor: not-allowed;
 }
 
@@ -1401,7 +1411,7 @@ function tierLabel(t: PluginTier): string {
   align-items: center;
   gap: var(--hf-s-xs);
   font-size: var(--hf-f-sm);
-  color: #ede0d4;
+  color: var(--pm-warm);
   font-weight: var(--hf-fw-medium);
 }
 
@@ -1413,9 +1423,9 @@ function tierLabel(t: PluginTier): string {
   letter-spacing: 0.5px;
 }
 
-.pm-sandbox-tier-badge.tier-L2 { background: rgba(127,209,167,0.16); color: #7fd1a7; }
-.pm-sandbox-tier-badge.tier-L1 { background: rgba(232,184,122,0.16); color: #e8b87a; }
-.pm-sandbox-tier-badge.tier-L0 { background: rgba(138,154,184,0.16); color: #aeb9d4; }
+.pm-sandbox-tier-badge.tier-L2 { background: rgba(127,209,167,0.16); color: var(--pm-ok); }
+.pm-sandbox-tier-badge.tier-L1 { background: rgba(232,184,122,0.16); color: var(--pm-warn); }
+.pm-sandbox-tier-badge.tier-L0 { background: rgba(138,154,184,0.16); color: var(--pm-cool); }
 .pm-sandbox-tier-badge.pending { background: rgba(237,224,212,0.08); color: rgba(var(--hf-ink-warm-237-224-212-rgb),0.55); }
 
 .pm-sandbox-desc {
@@ -1435,7 +1445,7 @@ function tierLabel(t: PluginTier): string {
 
 .pm-sandbox-state.on {
   background: rgba(127,209,167,0.14);
-  color: #7fd1a7;
+  color: var(--pm-ok);
 }
 
 
@@ -1740,6 +1750,10 @@ function tierLabel(t: PluginTier): string {
   letter-spacing: 0.05em;
   background: rgba(237, 224, 212, 0.04);
 }
+/* W2 第七批补：表头行原字面量 rgba(200,180,150,0.55) 不随主题翻转，浅态实测 1.80
+   （探针 v4：8 个 pm-doc-cell 继承该色报 1.80）——下方浅底覆写块此前未覆盖它（非变量）。
+   覆写为 --pm-warm 浅底深色版 rgb(64,50,38)（实测 ~9.8）；深底态取值不变（值守恒）。 */
+[data-bg="light"] .pm-doc-row.pm-doc-head { color: var(--pm-warm); }
 
 .pm-doc-cell {
   min-width: 0;
@@ -2009,5 +2023,21 @@ function tierLabel(t: PluginTier): string {
   .pm-doc-live-meta {
     flex-wrap: wrap;
   }
+}
+/* ---- 浅底适配（W2 第七批）----
+   私有色板深底为浅色系设计，浅底卡（--bg-surface 翻转）上不可读：
+   pm-tier-badge 实测 1.23、pm-sandbox-stat-num 1.23、pm-dep-badge 2.59、
+   tier-L2 徽标 1.58（探针 v4 浅底）。
+   覆写为保色相深色版（badge 底为对应色 12~20% 叠加浅卡，均按实测底计算 ≥4.5）。
+   值守恒：仅新增浅底覆写，深底态取值完全不变。
+   注：pm-doc-cell（表头行继承色）1.80 不属本块——其色为字面量非变量，
+       由 .pm-doc-row.pm-doc-head 规则后的专项覆写修复。 */
+[data-bg="light"] .pm {
+  --pm-warm: rgb(64, 50, 38);
+  --pm-experimental: #7d5f00;
+  --pm-danger: #a03030;
+  --pm-ok: #1f6b4a;
+  --pm-warn: #7d5a1c;
+  --pm-cool: #3f5170;
 }
 </style>

@@ -173,8 +173,14 @@ refresh()
 .cap-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--hf-s-md); margin-bottom: var(--hf-s-md); }
 .cap-title-wrap { display: flex; flex-direction: column; gap: var(--hf-s-xxs); }
 .cap-title { font-size: var(--hf-f-sm); letter-spacing: 2px; color: var(--text-high, rgba(var(--text-primary-rgb), 0.88)); }
-.cap-sub { font-size: var(--hf-f-xs); color: rgba(var(--accent-rgb), 0.45); }
+/* W2 第七批：原 rgba(var(--accent-rgb),0.45) 探针报 4.4 但为高估——探针丢弃字色
+   alpha，真实深态仅 1.88（0.45 稀释把强调色拖向卡底）。改 --accent-text（运行时按
+   主题重算：深态提亮版 rgb(157,145,244) 实测 6.55 / 浅态加深版 rgb(32,20,123) 实测 14.0）。 */
+.cap-sub { font-size: var(--hf-f-xs); color: var(--accent-text); }
 .cap-tag { font-size: var(--hf-f-xs); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-md); background: rgba(var(--accent-rgb), 0.12); color: #e0b88a; white-space: nowrap; }
+/* W2 第七批：tag 底 = accent 12% 叠卡（浅态实测 rgb(225,223,234)），#e0b88a 浅态 1.40。
+   深态卡底暗（实测 8.3）不动；浅态覆写为 --text-primary（实测 13.0）。 */
+[data-bg="light"] .cap-tag { color: var(--text-primary); }
 
 .cap-main { display: flex; align-items: center; gap: var(--hf-s-xl); margin-bottom: var(--hf-s-lg); }
 .cap-ring {
@@ -198,8 +204,10 @@ refresh()
 .cap-metric b { font-size: var(--hf-f-base); font-weight: var(--hf-fw-medium); color: var(--text-high, rgba(var(--text-primary-rgb), 0.88)); }
 .cap-metric span { font-size: var(--hf-f-micro); color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.4); }
 
+/* W2 第七批：圈层/亲密度/角色构成的块标签原为 rgba(var(--accent-rgb),0.5)
+   （b3 迁移漏网），收敛为 --accent-text（深底提亮 / 浅底加深）。 */
 .cap-block { display: flex; flex-direction: column; gap: var(--hf-s-xs); margin-bottom: var(--hf-s-md); }
-.cap-block-label { font-size: var(--hf-f-xs); letter-spacing: 1px; color: rgba(var(--accent-rgb), 0.5); margin-bottom: var(--hf-s-xxs); }
+.cap-block-label { font-size: var(--hf-f-xs); letter-spacing: 1px; color: var(--accent-text); margin-bottom: var(--hf-s-xxs); }
 .cap-row { display: flex; align-items: center; gap: var(--hf-s-sm); }
 .cap-row-label { width: 72px; font-size: var(--hf-f-xs); color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.65); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .cap-row-bar { flex: 1; height: 7px; border-radius: var(--hf-r-pill); background: var(--bg-card, var(--hf-overlay-white-3)); overflow: hidden; }

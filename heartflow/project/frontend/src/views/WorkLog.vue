@@ -1033,8 +1033,13 @@ function navigateToRoom(key: string) {
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
 }
 .wl-stat-card:hover::before { opacity: 1; }
-.wl-stat-value { font-size: var(--hf-f-xl); font-weight: var(--hf-fw-medium); color: var(--accent); line-height: 1.2; }
-.wl-stat-label { font-size: var(--hf-f-xs); color: rgba(var(--accent-rgb), 0.5); margin-top: var(--hf-s-xs); }
+/* W2 第七批：原 var(--accent) 深态实测 4.42（差 0.08 惜败）。改 --accent-text
+   （运行时提亮版 rgb(157,145,244) 实测 6.55；浅态为加深版 rgb(32,20,123) 不受影响）。 */
+.wl-stat-value { font-size: var(--hf-f-xl); font-weight: var(--hf-fw-medium); color: var(--accent-text); line-height: 1.2; }
+/* W2 第七批：原 rgba(var(--accent-rgb),0.5) 探针报 4.4 同为高估（alpha 被丢弃），
+   真实深态仅 ~1.98。改 --text-bright（深态卡底实测 7.24 / 浅态卡上 9.01；
+   secondary 档浅态 alpha 0.6 实算仅 4.44 故不取，选档理由同 hmr-sub 批注）。 */
+.wl-stat-label { font-size: var(--hf-f-xs); color: var(--text-bright); margin-top: var(--hf-s-xs); }
 
 /* ===== 筛选栏 ===== */
 .wl-filter-section { margin-bottom: var(--hf-s-xl); position: relative; z-index: var(--hf-z-raised); }
@@ -1301,10 +1306,13 @@ function navigateToRoom(key: string) {
   outline-offset: 1px;
   border-color: rgba(var(--accent-rgb), 0.3);
 }
+/* W2 第七批：跨房间统计的前景强调色（b3 迁移漏网——直接 --accent 与
+   rgba(var(--accent-rgb),x) 两种旧形式）。统一收敛为 --accent-text
+   （深底按参考面板提亮 / 浅底保色相加深），alpha 层级由字号区分。 */
 .wl-cross-icon { font-size: var(--hf-icon-sm); line-height: 1; margin-bottom: var(--hf-s-xs); }
-.wl-cross-value { font-size: var(--hf-f-lg); font-weight: var(--hf-fw-semibold); color: var(--accent); }
-.wl-cross-name { font-size: var(--hf-f-xs); color: rgba(var(--accent-rgb), 0.7); font-weight: var(--hf-fw-medium); }
-.wl-cross-label { font-size: var(--hf-f-micro); color: rgba(var(--accent-rgb), 0.4); }
+.wl-cross-value { font-size: var(--hf-f-lg); font-weight: var(--hf-fw-semibold); color: var(--accent-text); }
+.wl-cross-name { font-size: var(--hf-f-xs); color: var(--accent-text); font-weight: var(--hf-fw-medium); }
+.wl-cross-label { font-size: var(--hf-f-micro); color: var(--accent-text); }
 
 /* === Entrance Animation === */
 @keyframes fade-slide-up { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }

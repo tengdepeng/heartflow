@@ -165,8 +165,11 @@ const breathHint = '跟随光球：胀大时缓缓吸气，缩小时慢慢呼气
   font-weight: var(--hf-fw-semibold);
   color: var(--text-primary, #e8e0d8);
 }
+/* W2 第七批：active 项名原用 --warning（#f0c040 不随浅底翻转），浅态实测 1.59。
+   改暖金 ink 通道 rgb(var(--hf-ink-warm-240-192-64-rgb))：深态 = #f0c040 逐字节值守恒，
+   浅态翻为保色相深版 rgb(132,105,31)（实测 4.88）。 */
 .scp-item.active .scp-item-name {
-  color: var(--warning);
+  color: rgb(var(--hf-ink-warm-240-192-64-rgb));
 }
 .scp-item-ambient {
   font-size: var(--hf-f-xs);
@@ -273,7 +276,9 @@ const breathHint = '跟随光球：胀大时缓缓吸气，缩小时慢慢呼气
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-md);
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
+  /* --text-secondary 深底实测 4.43（差 0.07）⇒ 提亮到主通道 0.7（深底 5.70；
+     浅底 --text-primary-rgb 翻深墨，只降不升，无退步风险） */
+  color: rgba(var(--text-primary-rgb), 0.7);
   background: var(--hf-overlay-white-2);
   border: 1px solid var(--border-color, var(--hf-overlay-white-5));
 }
@@ -295,10 +300,12 @@ const breathHint = '跟随光球：胀大时缓缓吸气，缩小时慢慢呼气
   font-size: var(--hf-f-xs);
   color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
+/* W2 第七批：同 scp-item-name——--warning 不随浅底翻转（浅态实测 1.59）。
+   改暖金 ink 通道：深态逐字节值守恒，浅态 rgb(132,105,31) 实测 4.95。 */
 .scp-volume-value {
   font-size: var(--hf-f-sm);
   font-weight: var(--hf-fw-semibold);
-  color: var(--warning);
+  color: rgb(var(--hf-ink-warm-240-192-64-rgb));
 }
 .scp-volume-bar {
   height: 6px;

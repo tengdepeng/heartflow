@@ -236,7 +236,10 @@ const leaves = computed(() => {
 }
 
 .panel-header { margin-bottom: var(--hf-s-md); }
-.panel-title { font-size: var(--hf-f-md); font-weight: var(--hf-fw-medium); margin: 0 0 var(--hf-s-xs); }
+/* W2 第七批：.garden-panel 是 var(--glass-bg) 恒深玻璃（浅底不翻转，实测 rgb(65,60,53)）。
+   标题原无 color ⇒ 浅态继承 --text-primary #1f1b16 深字，实测 1.57。按 b6 恒深玻璃
+   范式改白 alpha 0.92（浅态实测 9.2；深态由 ~13 变为 13.7，仍过）。 */
+.panel-title { font-size: var(--hf-f-md); font-weight: var(--hf-fw-medium); margin: 0 0 var(--hf-s-xs); color: rgba(var(--hf-white-rgb), 0.92); }
 /* W2：.garden-panel 用 var(--glass-bg)（popover-unify.css :root 覆写为暖琥珀深色
    rgba(36,30,23,.86)，浅底主题下不翻转）——panel-header 位于这块恒深玻璃之内。
    实测 #6b7280 深底 3.52:1 / 浅底 2.26:1（探针 v3），统一收敛为 MeditationCheckinPanel
@@ -262,10 +265,12 @@ const leaves = computed(() => {
   color: #1f2937;
   font-variant-numeric: tabular-nums;
 }
+/* W2 第七批：.gs-item 是 rgba(255,255,255,0.6) 恒浅 chip（深态实测 166 / 浅态 179）。
+   原 #9ca3af 双态 1.02 / 1.19。改深墨 #1f2937（深态实测 5.86 / 浅态 6.80）。 */
 .gs-label {
   display: block;
   font-size: var(--hf-f-micro);
-  color: #9ca3af;
+  color: #1f2937;
   margin-top: var(--hf-s-xxs);
 }
 
@@ -302,6 +307,9 @@ const leaves = computed(() => {
   stroke-linecap: round;
   transition: stroke-dashoffset var(--hf-motion-3xl) var(--hf-ease-base);
 }
+/* W2 第七批：进度环文字在恒深玻璃上（深态实测 rgb(32,27,22) / 浅态 rgb(65,60,53)）。
+   原 #6366f1 双态 3.81 / 2.45。改浅靛 #a5b4fc（深态实测 8.58 / 浅态 5.47），
+   与环形 stroke #6366f1 同色系仅提明度（无对应令牌，硬编码同恒深玻璃先例）。 */
 .ring-text {
   position: absolute;
   inset: 0;
@@ -309,17 +317,20 @@ const leaves = computed(() => {
   align-items: center;
   justify-content: center;
   font-size: var(--hf-f-micro);
-  color: #6366f1;
+  color: #a5b4fc;
   font-weight: var(--hf-fw-medium);
 }
 
+/* W2 第七批：徽标在恒深玻璃上。原 #10b981 浅态实测 4.27（探针因子元素跳过未报，
+   已手算复核）。--success #34d399 双主题同值不翻转（浅态 5.69 / 深态 8.93），
+   与已完成态绿同源。 */
 .canopy-badge {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   font-size: var(--hf-f-micro);
-  color: #10b981;
+  color: var(--success);
   gap: var(--hf-s-xxs);
 }
 .canopy-dot { font-size: var(--hf-f-base); animation: pulse 2s infinite; }
@@ -348,13 +359,20 @@ const leaves = computed(() => {
 }
 .stage-icon { font-size: var(--hf-icon-md); }
 .stage-text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
-.stage-label { font-size: var(--hf-f-sm); font-weight: var(--hf-fw-medium); color: #1f2937; }
-.stage-hint { font-size: var(--hf-f-xs); color: #6b7280; margin-top: var(--hf-s-xxs); }
-.stage-arrow { color: #9ca3af; font-size: var(--hf-f-base); }
-.stage-next { font-size: var(--hf-f-xs); color: #6b7280; }
+/* W2 第七批：stage-info 条带底 = rgba(99,102,241,0.06) 叠恒深玻璃 ⇒ 恒深条带
+   （深态实测 rgb(36,32,35) / 浅态 rgb(67,62,64)），条带内文字须恒浅。
+   原 #1f2937 深墨双态 1.10 / 1.41（设计缺陷：给恒深条带配了深字）。
+   本组 label/hint/arrow/next/canopy-mark 统一改白 alpha（或亮绿），逐条实测见各批注。 */
+.stage-label { font-size: var(--hf-f-sm); font-weight: var(--hf-fw-medium); color: rgba(var(--hf-white-rgb), 0.92); }
+.stage-hint { font-size: var(--hf-f-xs); color: rgba(var(--hf-white-rgb), 0.72); margin-top: var(--hf-s-xxs); } /* 白 0.72：深态 9.0 / 浅态 6.4 */
+.stage-arrow { color: rgba(var(--hf-white-rgb), 0.6); font-size: var(--hf-f-base); } /* → 为字形（need 3）：白 0.6 深态 6.4 / 浅态 4.6 */
+.stage-next { font-size: var(--hf-f-xs); color: rgba(var(--hf-white-rgb), 0.72); } /* 含 emoji 探针跳过（手算复核）：白 0.72 深态 9.0 / 浅态 6.4 */
+/* 同在恒深条带（v-else 全成熟态才渲染，探针当前数据态未报，已手算复核）。
+   原 #047857 深绿双态 2.31 / 1.56。--success #34d399 在 15% 绿底上浅态仅 4.44 不够亮，
+   改亮绿 #4ade80（浅态 4.90 / 深态 7.28，按混色底 rgb(59,81,74)/rgb(33,55,49) 实算）。 */
 .stage-canopy-mark {
   font-size: var(--hf-f-xs);
-  color: #047857;
+  color: #4ade80;
   background: rgba(16, 185, 129, 0.15);
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-md);
@@ -387,9 +405,16 @@ const leaves = computed(() => {
   border-color: rgba(99, 102, 241, 0.35);
   box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.1);
 }
-.ladder-step.future {
-  opacity: 0.35;
-}
+/* W2 第七批：future 态原 opacity 0.7 稀释标签（浅态实测 3.28：白字被拖向浅页），
+   与 hmr off 态同根因——opacity 稀释与「恒深玻璃 + 白字」范式冲突。
+   ⇒ 删除 opacity，视觉降级改由「标签白 0.72→0.60 + 图标 opacity 0.6」承担
+   （future 标签白 0.60 实测：深态 6.91 / 浅态 5.11）。
+   ⚠ 原批注「future 0.70 后标签仍有 4.98」失实（浅态实测 3.28）。 */
+.ladder-step.future .ladder-label { color: rgba(var(--hf-white-rgb), 0.6); }
+.ladder-step.future .ladder-icon { opacity: 0.6; }
 .ladder-icon { font-size: var(--hf-icon-sm); }
-.ladder-label { font-size: var(--hf-f-micro); color: #6b7280; margin-top: var(--hf-s-xxs); }
+/* .garden-panel 是 var(--glass-bg) 恒深玻璃（浅底不翻转）：#6b7280 双态实测
+   3.13 / 2.06，叠 future 的 0.35 后 1.49 / 1.30。按 b6 恒深玻璃范式改白 alpha
+   （深底 8.60 / 浅底 5.63）。 */
+.ladder-label { font-size: var(--hf-f-micro); color: rgba(var(--hf-white-rgb), 0.72); margin-top: var(--hf-s-xxs); }
 </style>

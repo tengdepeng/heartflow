@@ -287,7 +287,7 @@ function sizeLabel(bytes: number): string {
 .oa-panel-title {
   font-size: var(--hf-f-md);
   font-weight: var(--hf-fw-semibold);
-  color: #e8e4d8;
+  color: rgb(var(--hf-ink-warm-232-228-216-rgb));
 }
 .oa-panel-sub {
   font-size: var(--hf-f-xs);
@@ -327,7 +327,7 @@ function sizeLabel(bytes: number): string {
   background: var(--hf-overlay-white-3);
   border: 1px solid rgba(139, 155, 122, 0.2);
   border-radius: var(--hf-r-xs);
-  color: #e8e4d8;
+  color: rgb(var(--hf-ink-warm-232-228-216-rgb));
   font-size: var(--hf-f-xs);
   padding: var(--hf-s-xs) var(--hf-s-sm);
   outline: none;
@@ -342,7 +342,7 @@ function sizeLabel(bytes: number): string {
   background: var(--hf-overlay-white-3);
   border: 1px solid rgba(139, 155, 122, 0.2);
   border-radius: var(--hf-r-xs);
-  color: #e8e4d8;
+  color: rgb(var(--hf-ink-warm-232-228-216-rgb));
   font-size: var(--hf-f-xs);
   padding: var(--hf-s-xs) var(--hf-s-sm);
   outline: none;
@@ -363,7 +363,7 @@ function sizeLabel(bytes: number): string {
 .oa-chip.on {
   background: rgba(138, 154, 122, 0.25);
   border-color: rgba(138, 154, 122, 0.6);
-  color: #e8e4d8;
+  color: rgb(var(--hf-ink-warm-232-228-216-rgb));
 }
 .oa-chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .oa-btn {
@@ -379,14 +379,16 @@ function sizeLabel(bytes: number): string {
 .oa-btn:hover:not(:disabled) {
   background: var(--hf-overlay-white-7);
 }
+/* W2 第七批：disabled 的 opacity 稀释按钮文字（浅底实测 4.39 < 4.5：深墨字被拖向浅底）。
+   0.8→0.85 后实测 4.88（其余 disabled 亦由 4.64 提到 ~4.9）；停用语义由 cursor + 边框保留。 */
 .oa-btn:disabled {
-  opacity: 0.4;
+  opacity: 0.85;
   cursor: not-allowed;
 }
 .oa-btn-primary {
   background: rgba(138, 154, 122, 0.3);
   border-color: rgba(138, 154, 122, 0.6);
-  color: #e8e4d8;
+  color: rgb(var(--hf-ink-warm-232-228-216-rgb));
 }
 .oa-btn-sm {
   display: inline-flex;
@@ -419,7 +421,7 @@ function sizeLabel(bytes: number): string {
 }
 .oa-preset.active {
   background: rgba(138, 154, 122, 0.25);
-  color: #e8e4d8;
+  color: rgb(var(--hf-ink-warm-232-228-216-rgb));
 }
 .oa-preset:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .oa-preset-del {
