@@ -70,7 +70,7 @@
           :key="v.id"
           :class="['kvp-version', { open: expandedId === v.id }]"
         >
-          <div class="kvp-version-head" @click="toggleExpand(v.id)">
+          <div class="kvp-version-head" role="button" tabindex="0" :aria-expanded="expandedId === v.id" :aria-label="'展开/收起版本 v' + v.version" @click="toggleExpand(v.id)" @keydown.enter.prevent="toggleExpand(v.id)" @keydown.space.prevent="toggleExpand(v.id)">
             <span class="kvp-version-num">v{{ v.version }}</span>
             <span class="kvp-version-type" :style="{ color: typeColor(v.changeType) }">{{ typeLabel(v.changeType) }}</span>
             <span class="kvp-version-desc">{{ v.changeDescription }}</span>
@@ -470,6 +470,7 @@ function fmtDate(iso: string): string {
   padding: var(--hf-s-sm) var(--hf-s-sm);
   cursor: pointer;
 }
+.kvp-version-head:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: var(--hf-r-md); }
 
 .kvp-version-num {
   font-size: var(--hf-f-xs);

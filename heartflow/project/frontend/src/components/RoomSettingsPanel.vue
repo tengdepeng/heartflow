@@ -59,7 +59,7 @@
           :class="{ 'rm-room-card--expanded': expandedId === entry.room.id }"
         >
           <!-- Card header (always visible) -->
-          <div class="rm-room-header" @click="toggleExpand(entry.room.id)">
+          <div class="rm-room-header" role="button" tabindex="0" :aria-expanded="expandedId === entry.room.id" :aria-label="'展开/收起房间：' + entry.room.name" @click="toggleExpand(entry.room.id)" @keydown.enter.prevent="toggleExpand(entry.room.id)" @keydown.space.prevent="toggleExpand(entry.room.id)">
             <span class="rm-room-icon" :style="{ color: displayColor(entry) }">
               {{ displayIcon(entry) }}
             </span>
@@ -688,6 +688,7 @@ async function toggleRoomShortcut(entry: { room: RoomNode; config: RoomConfig })
   user-select: none;
   transition: background var(--hf-motion-md);
 }
+.rm-room-header:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: var(--hf-r-lg); }
 
 .rm-room-header:hover {
   background: var(--hf-overlay-white-1);

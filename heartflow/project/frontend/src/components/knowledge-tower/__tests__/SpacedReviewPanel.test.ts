@@ -66,6 +66,24 @@ describe('SpacedReviewPanel 间隔复习', () => {
     expect(wrapper.text()).toContain('今日复习已完成')
   })
 
+  it('复习卡片可键盘激活（role=button + Enter/Space 翻面）', async () => {
+    const wrapper = await mountPanel([makeNode({ title: '认知负荷', desc: '工作记忆有限' })])
+    await wrapper.find('.srp-btn--primary').trigger('click')
+    const card = wrapper.find('.srp-card')
+    expect(card.attributes('role')).toBe('button')
+    expect(card.attributes('tabindex')).toBe('0')
+    expect(card.attributes('aria-pressed')).toBe('false')
+    // 键盘 Enter 翻面
+    await card.trigger('keydown.enter')
+    await wrapper.vm.$nextTick()
+    expect(card.attributes('aria-pressed')).toBe('true')
+    expect(wrapper.text()).toContain('工作记忆有限')
+    // 键盘 Space 翻回
+    await wrapper.find('.srp-card').trigger('keydown.space')
+    await wrapper.vm.$nextTick()
+    expect(wrapper.find('.srp-card').attributes('aria-pressed')).toBe('false')
+  })
+
   it('有历史计划时直接渲染统计与熟练度分布', async () => {
     const today = new Date().toISOString().split('T')[0]
     const plan = {

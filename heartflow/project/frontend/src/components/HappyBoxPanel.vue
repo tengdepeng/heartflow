@@ -10,7 +10,7 @@
       <span class="hb-block-label">收集快乐</span>
       <textarea v-model="text" class="hb-textarea" rows="2" placeholder="今天有什么值得开心的小事？"></textarea>
       <div class="hb-row">
-        <span v-for="t in HAPPY_TAGS" :key="t" class="hb-tag" :class="{ on: selectedTags.includes(t) }" @click="toggleTag(t)">
+        <span v-for="t in HAPPY_TAGS" :key="t" class="hb-tag" :class="{ on: selectedTags.includes(t) }" role="button" tabindex="0" :aria-pressed="selectedTags.includes(t)" :aria-label="'快乐标签：' + t" @click="toggleTag(t)" @keydown.enter.prevent="toggleTag(t)" @keydown.space.prevent="toggleTag(t)">
           {{ t }}
         </span>
       </div>
@@ -178,6 +178,7 @@ function recallNow() {
   color: var(--warning);
   background: rgba(240, 192, 64, 0.1);
 }
+.hb-tag:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .hb-btn {
   padding: var(--hf-s-sm) var(--hf-s-lg);
   border-radius: var(--hf-r-sm);

@@ -122,7 +122,7 @@ function fmtHour(h: number): string {
           class="tcp-meridian"
           :class="{ 'is-expanded': expandedMeridianId === m.id }"
         >
-          <div class="tcp-meridian-head" @click="toggleMeridian(m.id)">
+          <div class="tcp-meridian-head" role="button" tabindex="0" :aria-expanded="expandedMeridianId === m.id" :aria-label="'展开/收起经络：' + m.name" @click="toggleMeridian(m.id)" @keydown.enter.prevent="toggleMeridian(m.id)" @keydown.space.prevent="toggleMeridian(m.id)">
             <span class="tcp-meridian-name">{{ m.name }}</span>
             <span class="tcp-meridian-meta">{{ m.code }} · {{ m.polarity }} · {{ m.element }}<template v-if="m.period !== '—'"> · {{ m.period }}</template></span>
             <span class="tcp-meridian-toggle">{{ expandedMeridianId === m.id ? '▾' : '▸' }}</span>
@@ -344,6 +344,7 @@ function fmtHour(h: number): string {
   padding: var(--hf-s-sm) var(--hf-s-sm);
   cursor: pointer;
 }
+.tcp-meridian-head:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: var(--hf-r-md); }
 
 .tcp-meridian-name {
   font-size: var(--hf-f-sm);

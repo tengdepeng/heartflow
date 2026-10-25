@@ -38,7 +38,7 @@
       </div>
       <div class="mdp-recipe-list">
         <div v-for="r in filtered" :key="r.id" class="mdp-recipe" :class="{ open: expanded === r.id }">
-          <div class="mdp-recipe-head" @click="toggleExpand(r.id)">
+          <div class="mdp-recipe-head" role="button" tabindex="0" :aria-expanded="expanded === r.id" :aria-label="'展开/收起食谱：' + r.name" @click="toggleExpand(r.id)" @keydown.enter.prevent="toggleExpand(r.id)" @keydown.space.prevent="toggleExpand(r.id)">
             <strong class="mdp-recipe-name">{{ r.name }}</strong>
             <span class="mdp-effect-chip">{{ effectMeta[r.effect].icon }} {{ r.effect }}</span>
             <button class="mdp-fav-btn" @click.stop="toggleFav(r.id)">{{ isFav(r.id) ? '★' : '☆' }}</button>
@@ -264,6 +264,7 @@ function toggleExpand(id: string) {
   gap: var(--hf-s-sm);
   cursor: pointer;
 }
+.mdp-recipe-head:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: var(--hf-r-md); }
 .mdp-recipe-name {
   font-size: var(--hf-f-sm);
   color: var(--text, #e8ece4);

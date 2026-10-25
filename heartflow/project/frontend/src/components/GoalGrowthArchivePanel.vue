@@ -95,7 +95,7 @@
                 class="ggap-ms-row"
                 :class="`ms-${m.status}`"
               >
-                <span class="ggap-ms-check" @click="toggleMilestone(m)">{{ m.status === 'achieved' ? '✓' : m.status === 'missed' ? '✕' : '○' }}</span>
+                <span class="ggap-ms-check" role="button" tabindex="0" :aria-label="'切换里程碑状态：' + m.label" @click="toggleMilestone(m)" @keydown.enter.prevent="toggleMilestone(m)" @keydown.space.prevent="toggleMilestone(m)">{{ m.status === 'achieved' ? '✓' : m.status === 'missed' ? '✕' : '○' }}</span>
                 <span class="ggap-ms-label">{{ m.label }}</span>
                 <span class="ggap-ms-date">{{ shortDate(m.date) }}</span>
               </div>
@@ -406,6 +406,7 @@ function shortDate(iso: string): string {
 .ggap-ms-row.ms-achieved .ggap-ms-label { text-decoration: line-through; }
 .ggap-ms-row.ms-missed { opacity: 0.5; }
 .ggap-ms-check { cursor: pointer; width: 16px; text-align: center; color: #c3b06a; }
+.ggap-ms-check:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
 .ggap-ms-label { flex: 1; color: #e0d4ba; }
 .ggap-ms-date { font-size: var(--hf-f-xs); opacity: 0.6; }
 .ggap-ms-empty { font-size: var(--hf-f-xs); opacity: 0.6; }

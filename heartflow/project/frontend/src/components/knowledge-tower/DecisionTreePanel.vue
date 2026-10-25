@@ -71,8 +71,8 @@
             <span v-if="f.node.parentId && parentType(f.node) === 'chance'" class="dtp-node-prob">
               P={{ Math.round(f.node.probability * 100) }}%
             </span>
-            <span v-if="f.node.type !== 'outcome'" class="dtp-node-add" @click="startAdd(f.node.id)">＋</span>
-            <span v-if="f.node.id !== current.rootId" class="dtp-node-del" @click="removeNode(f.node.id)">✕</span>
+            <span v-if="f.node.type !== 'outcome'" class="dtp-node-add" role="button" tabindex="0" aria-label="添加子节点" @click="startAdd(f.node.id)" @keydown.enter.prevent="startAdd(f.node.id)" @keydown.space.prevent="startAdd(f.node.id)">＋</span>
+            <span v-if="f.node.id !== current.rootId" class="dtp-node-del" role="button" tabindex="0" aria-label="删除节点" @click="removeNode(f.node.id)" @keydown.enter.prevent="removeNode(f.node.id)" @keydown.space.prevent="removeNode(f.node.id)">✕</span>
           </div>
 
           <!-- 内联添加子节点 -->
@@ -511,6 +511,8 @@ onMounted(() => {
 .dtp-node-del:hover {
   color: #c46a5a;
 }
+.dtp-node-add:focus-visible,
+.dtp-node-del:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
 .dtp-add-form {
   display: flex;
   gap: var(--hf-s-xs);

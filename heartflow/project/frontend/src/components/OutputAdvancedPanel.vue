@@ -20,7 +20,7 @@
         </button>
       </div>
       <div class="oa-row oa-wrap">
-        <span v-for="t in TYPE_OPTIONS" :key="t.value" class="oa-chip" :class="{ on: search.filter.value.types.includes(t.value) }" @click="toggleType(t.value)">
+        <span v-for="t in TYPE_OPTIONS" :key="t.value" class="oa-chip" :class="{ on: search.filter.value.types.includes(t.value) }" role="button" tabindex="0" :aria-pressed="search.filter.value.types.includes(t.value)" :aria-label="'类型筛选：' + t.label" @click="toggleType(t.value)" @keydown.enter.prevent="toggleType(t.value)" @keydown.space.prevent="toggleType(t.value)">
           {{ t.label }}
         </span>
         <select v-model="search.filter.value.statuses" class="oa-select" multiple size="1">
@@ -49,7 +49,7 @@
         <button class="oa-btn" :disabled="!presetName.trim()" @click="savePreset">保存预设</button>
       </div>
       <div v-if="search.presets.value.length" class="oa-presets">
-        <span v-for="p in search.presets.value" :key="p.id" class="oa-preset" :class="{ active: activePresetId === p.id }" @click="applyPreset(p.id)">
+        <span v-for="p in search.presets.value" :key="p.id" class="oa-preset" :class="{ active: activePresetId === p.id }" role="button" tabindex="0" :aria-pressed="activePresetId === p.id" :aria-label="'应用预设：' + p.name" @click="applyPreset(p.id)" @keydown.enter.prevent="applyPreset(p.id)" @keydown.space.prevent="applyPreset(p.id)">
           {{ p.name }}
           <button class="oa-preset-del" @click.stop="deletePreset(p.id)">×</button>
         </span>
@@ -365,6 +365,7 @@ function sizeLabel(bytes: number): string {
   border-color: rgba(138, 154, 122, 0.6);
   color: #e8e4d8;
 }
+.oa-chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .oa-btn {
   background: var(--hf-overlay-white-3);
   border: 1px solid rgba(139, 155, 122, 0.25);
@@ -420,6 +421,7 @@ function sizeLabel(bytes: number): string {
   background: rgba(138, 154, 122, 0.25);
   color: #e8e4d8;
 }
+.oa-preset:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .oa-preset-del {
   background: none;
   border: none;

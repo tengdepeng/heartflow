@@ -50,7 +50,7 @@
       <!-- 复习区 -->
       <div v-if="currentItem" class="srp-review">
         <button class="srp-btn srp-btn--ghost" @click="createTodayPlan" title="重新构建今日计划">↻ 重载</button>
-        <div class="srp-card" :class="{ flipped: showAnswer }" @click="showAnswer = !showAnswer">
+        <div class="srp-card" :class="{ flipped: showAnswer }" role="button" tabindex="0" :aria-pressed="showAnswer" aria-label="翻转显示答案" @click="showAnswer = !showAnswer" @keydown.enter.prevent="showAnswer = !showAnswer" @keydown.space.prevent="showAnswer = !showAnswer">
           <div class="srp-face srp-front">
             <span class="srp-face-label">复习 {{ currentItem.nodeTitle }}</span>
             <p class="srp-face-title">{{ currentItem.nodeTitle }}</p>
@@ -362,6 +362,7 @@ onMounted(() => {
   position: relative;
   transition: transform var(--hf-motion-xl);
 }
+.srp-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .srp-card.flipped {
   transform: rotateY(180deg);
 }

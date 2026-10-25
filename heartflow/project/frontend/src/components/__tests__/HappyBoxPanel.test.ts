@@ -71,4 +71,24 @@ describe('HappyBoxPanel 快乐盒子', () => {
     expect(wrapper.text()).toContain('盒子还空着')
     expect(kvStore()['hf:happy_box']).toHaveLength(0)
   })
+
+  it('标签可键盘激活（role=button + Enter/Space 切换）', async () => {
+    const wrapper = await mountPanel()
+    const tag = wrapper.findAll('span.hb-tag').find(t => t.text() === '小确幸')!
+    expect(tag.attributes('role')).toBe('button')
+    expect(tag.attributes('tabindex')).toBe('0')
+    expect(tag.attributes('aria-pressed')).toBe('false')
+    // 鼠标点击路径
+    await tag.trigger('click')
+    await wrapper.vm.$nextTick()
+    expect(wrapper.find('span.hb-tag[aria-pressed="true"]').exists()).toBe(true)
+    // 键盘 Enter 取消
+    await wrapper.findAll('span.hb-tag').find(t => t.text() === '小确幸')!.trigger('keydown.enter')
+    await wrapper.vm.$nextTick()
+    expect(wrapper.find('span.hb-tag[aria-pressed="true"]').exists()).toBe(false)
+    // 键盘 Space 再次选中
+    await wrapper.findAll('span.hb-tag').find(t => t.text() === '小确幸')!.trigger('keydown.space')
+    await wrapper.vm.$nextTick()
+    expect(wrapper.find('span.hb-tag[aria-pressed="true"]').exists()).toBe(true)
+  })
 })

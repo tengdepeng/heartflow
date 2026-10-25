@@ -67,7 +67,7 @@
             <div class="scp-driver-head">
               <span class="scp-driver-name">{{ d.name }}</span>
               <span class="scp-driver-unc" :style="{ color: uncColor(d.uncertainty) }">{{ uncLabel(d.uncertainty) }}</span>
-              <span class="scp-driver-del" @click="removeDriver(d.id)">✕</span>
+              <span class="scp-driver-del" role="button" tabindex="0" aria-label="删除驱动" @click="removeDriver(d.id)" @keydown.enter.prevent="removeDriver(d.id)" @keydown.space.prevent="removeDriver(d.id)">✕</span>
             </div>
             <div class="scp-driver-controls">
               <label class="scp-driver-control">
@@ -109,7 +109,7 @@
               <option value="不利">不利</option>
             </select>
             <span class="scp-factor-prob">P={{ Math.round(f.probability * 100) }}%</span>
-            <span class="scp-factor-del" @click="removeFactor(f.id)">✕</span>
+            <span class="scp-factor-del" role="button" tabindex="0" aria-label="删除因素" @click="removeFactor(f.id)" @keydown.enter.prevent="removeFactor(f.id)" @keydown.space.prevent="removeFactor(f.id)">✕</span>
           </div>
         </div>
         <div class="scp-add-row">
@@ -562,6 +562,8 @@ onMounted(() => {
 .scp-factor-del:hover {
   color: #c46a5a;
 }
+.scp-driver-del:focus-visible,
+.scp-factor-del:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
 .scp-driver-controls {
   display: flex;
   gap: var(--hf-s-lg);

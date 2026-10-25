@@ -34,7 +34,7 @@
       <div class="bop-rule-list">
         <div v-for="r in rules" :key="r.id" class="bop-rule" :class="{ off: !r.enabled }">
           <div class="bop-rule-head">
-            <span class="bop-rule-toggle" @click="toggleRule(r.id)">{{ r.enabled ? '✅' : '⬜' }}</span>
+            <span class="bop-rule-toggle" role="button" tabindex="0" :aria-pressed="r.enabled" :aria-label="'切换规则启用：' + r.name" @click="toggleRule(r.id)" @keydown.enter.prevent="toggleRule(r.id)" @keydown.space.prevent="toggleRule(r.id)">{{ r.enabled ? '✅' : '⬜' }}</span>
             <strong class="bop-rule-name">{{ r.name }}</strong>
             <span class="bop-rule-action">{{ ACTION_LABEL[r.action] }}</span>
             <button class="bop-btn" @click="runRule(r.id)">执行</button>
@@ -290,6 +290,7 @@ function fmtDate(iso: string): string {
   cursor: pointer;
   font-size: var(--hf-f-sm);
 }
+.bop-rule-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
 .bop-rule-name {
   font-size: var(--hf-f-sm);
   color: var(--text, #e8ece4);
