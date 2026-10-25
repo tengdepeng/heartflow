@@ -314,4 +314,10 @@ const heatmapMonthLabel = computed(() => {
   font-size: var(--hf-f-xs);
   color: rgba(var(--hf-ink-white-rgb), 0.35);
 }
+/* W2 第八批：浅底主题下的对比度收编（深底渲染逐字节不变）。
+   本面板深底实测 0 违规、浅底全败 ⇒ 本段仅在浅底生效。
+   浅底段改用达标档位（验算值见各条批注）。 */
+[data-bg="light"] .ls-milestone { opacity: 1; } /* 未达成里程碑容器 opacity 0.5→1（浅底 2.82:1）；弱化语义改由字色深浅与边框承担 */
+[data-bg="light"] .ls-section { background: rgba(255, 255, 255, 0.72); } /* .ls-section 底 rgba(var(--bg-card-rgb),.5) 用的是**深色**表面令牌（浅底段未翻转）⇒ 浅底叠出中灰 rgb(144,140,134)，压深墨只剩 3.75:1。浅底段改浅色表面（同 --bg-panel 族）⇒ 12.07:1 */
+[data-bg="light"] .ls-milestone-name { color: rgb(var(--hf-ink-warm-232-221-208-rgb)); } /* 里程碑名浅底翻墨 @0.35（1.99:1）→ 墨色通道不透明（12.07:1） */
 </style>

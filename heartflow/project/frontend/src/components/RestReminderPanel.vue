@@ -187,7 +187,11 @@ onMounted(() => {
 
 .rrp-sub {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--hf-ink-moss-216-232-216-rgb), 0.55);
+  /* W2 第八批：本面板底恒深（rgba(30,42,30,.4) 叠在深色场景上，两态实测 bg rgb(20,23,16)），
+     故内部文字不得用会翻转的令牌 —— --hf-ink-moss-216-232-216-rgb 在浅底翻成深墨
+     rgb(43,59,43)，压恒深底只剩 1.52:1。改恒白通道（--hf-white-rgb 浅底段未重定义，
+     恒 255,255,255）⇒ 两态 ≥9.7:1。 */
+  color: rgba(var(--hf-white-rgb), 0.72);
 }
 
 .rrp-badge {
@@ -202,7 +206,8 @@ onMounted(() => {
 }
 
 .rrp-badge-neutral {
-  color: rgba(var(--hf-ink-moss-216-232-216-rgb), 0.5);
+  /* W2 第八批：恒深容器内文字改恒白通道（详见 .rrp-sub 批注）。 */
+  color: rgba(var(--hf-white-rgb), 0.72);
   background: rgba(216, 232, 216, 0.06);
   border-color: rgba(216, 232, 216, 0.1);
 }
@@ -217,14 +222,16 @@ onMounted(() => {
   margin: 0;
   font-size: var(--hf-f-xs);
   font-weight: var(--hf-fw-regular);
-  color: rgba(var(--hf-ink-moss-216-232-216-rgb), 0.55);
+  /* W2 第八批：恒深容器内文字改恒白通道（详见 .rrp-sub 批注）。 */
+  color: rgba(var(--hf-white-rgb), 0.72);
   letter-spacing: 2px;
 }
 
 .rrp-hint {
   margin: 0;
   font-size: var(--hf-f-xs);
-  color: rgba(var(--hf-ink-moss-216-232-216-rgb), 0.4);
+  /* W2 第八批：恒深容器内文字改恒白通道（详见 .rrp-sub 批注）。 */
+  color: rgba(var(--hf-white-rgb), 0.6);
   line-height: 1.5;
 }
 
@@ -243,7 +250,8 @@ onMounted(() => {
 
 .rrp-field-label {
   font-size: var(--hf-f-micro);
-  color: rgba(var(--hf-ink-moss-216-232-216-rgb), 0.5);
+  /* W2 第八批：恒深容器内文字改恒白通道（详见 .rrp-sub 批注）。 */
+  color: rgba(var(--hf-white-rgb), 0.72);
   letter-spacing: 0.5px;
 }
 
@@ -308,13 +316,15 @@ onMounted(() => {
 
 .rrp-sim-desc {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--hf-ink-moss-216-232-216-rgb), 0.5);
+  /* W2 第八批：恒深容器内文字改恒白通道（详见 .rrp-sub 批注）。 */
+  color: rgba(var(--hf-white-rgb), 0.72);
 }
 
 .rrp-sim-none {
   margin: 0;
   font-size: var(--hf-f-xs);
-  color: rgba(var(--hf-ink-moss-216-232-216-rgb), 0.4);
+  /* W2 第八批：恒深容器内文字改恒白通道（详见 .rrp-sub 批注）。 */
+  color: rgba(var(--hf-white-rgb), 0.6);
 }
 
 .rrp-list {
@@ -375,7 +385,8 @@ onMounted(() => {
   cursor: pointer;
   background: transparent;
   border: 1px solid rgba(216, 232, 216, 0.15);
-  color: rgba(var(--hf-ink-moss-216-232-216-rgb), 0.5);
+  /* W2 第八批：恒深容器内文字改恒白通道（详见 .rrp-sub 批注）。 */
+  color: rgba(var(--hf-white-rgb), 0.72);
   transition: all var(--hf-motion-lg) var(--hf-ease-base);
 
   min-height: var(--hf-ctrl-mini);
@@ -390,7 +401,8 @@ onMounted(() => {
 .rrp-card-desc {
   margin: 0;
   font-size: var(--hf-f-xs);
-  color: rgba(var(--hf-ink-moss-216-232-216-rgb), 0.5);
+  /* W2 第八批：恒深容器内文字改恒白通道（详见 .rrp-sub 批注）。 */
+  color: rgba(var(--hf-white-rgb), 0.72);
   line-height: 1.5;
 }
 
@@ -403,7 +415,8 @@ onMounted(() => {
 .rrp-meta-item {
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   font-size: var(--hf-f-micro);
-  color: rgba(var(--hf-ink-moss-216-232-216-rgb), 0.5);
+  /* W2 第八批：恒深容器内文字改恒白通道（详见 .rrp-sub 批注）。 */
+  color: rgba(var(--hf-white-rgb), 0.72);
   background: rgba(216, 232, 216, 0.04);
   border: 1px solid rgba(216, 232, 216, 0.06);
   border-radius: var(--hf-r-xs);
@@ -428,6 +441,7 @@ onMounted(() => {
 
 .rrp-idle {
   font-size: var(--hf-f-micro);
-  color: rgba(var(--hf-ink-moss-216-232-216-rgb), 0.3);
+  /* W2 第八批：恒深容器内文字改恒白通道（详见 .rrp-sub 批注）。 */
+  color: rgba(var(--hf-white-rgb), 0.55);
 }
 </style>

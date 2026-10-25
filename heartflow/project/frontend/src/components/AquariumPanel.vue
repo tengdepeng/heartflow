@@ -315,4 +315,16 @@ function onAdd() {
   color: #8fb4c6;
   letter-spacing: 0.04em;
 }
+/* W2 第八批：浅底主题下的对比度收编（深底渲染逐字节不变）。
+   本面板底随主题自适应，但文字硬编码深底专用浅色 ⇒ 浅底浅字压浅底
+   （实测 1.0~2.66:1，全不达标；深底实测 0 违规）。
+   浅底段改用墨色通道的深墨值（浅底实测 7.86~13.51:1）。 */
+[data-bg="light"] .aq-title { color: rgb(var(--hf-ink-azure-236-238-252-rgb)); }
+[data-bg="light"] .aq-species-btn { color: rgb(var(--hf-ink-azure-236-238-252-rgb)); }
+[data-bg="light"] .aq-stat-num { color: rgb(var(--hf-ink-azure-236-238-252-rgb)); }
+[data-bg="light"] .aq-btn { color: rgb(var(--hf-ink-azure-226-232-240-rgb)); }
+[data-bg="light"] .aq-count { color: rgb(var(--hf-ink-azure-200-232-240-rgb)); }
+[data-bg="light"] .aq-empty { color: rgb(var(--hf-ink-azure-200-232-240-rgb)); }
+[data-bg="light"] .aq-stat-label { color: rgb(var(--hf-ink-azure-200-232-240-rgb)); }
+[data-bg="light"] .aq-kicker { color: rgb(var(--hf-ink-azure-122-138-184-rgb)); }
 </style>

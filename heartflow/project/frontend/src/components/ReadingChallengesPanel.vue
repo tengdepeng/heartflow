@@ -475,4 +475,24 @@ function onRemove(id: string): void {
   line-height: 1.6;
   color: #a89e90;
 }
+/* W2 第八批：浅底主题下的对比度收编（深底渲染逐字节不变）。
+   本面板底随主题自适应（浅底实测 bg rgb(231,239,236)），但文字硬编码
+   深底专用浅色 ⇒ 浅底浅字压浅底（1.39~2.66:1，全不达标）。
+   浅底段改用对应墨色通道的深墨值（浅底实测 10.29~12.90:1）。 */
+[data-bg="light"] .rcp-title { color: rgb(var(--hf-ink-warm-232-221-208-rgb)); }
+[data-bg="light"] .rcp-sub { color: rgb(var(--hf-ink-warm-200-180-160-rgb)); }
+[data-bg="light"] .rcp-block-title { color: rgb(var(--hf-ink-warm-232-213-192-rgb)); }
+[data-bg="light"] .rcp-cell span { color: rgb(var(--hf-ink-warm-200-180-160-rgb)); }
+[data-bg="light"] .rcp-cell b { color: rgb(var(--hf-ink-azure-200-232-240-rgb)); }
+[data-bg="light"] .rcp-type-btn { color: rgb(var(--hf-ink-warm-200-180-160-rgb)); }
+[data-bg="light"] .rcp-challenge-name { color: rgb(var(--hf-ink-warm-232-221-208-rgb)); }
+[data-bg="light"] .rcp-challenge-status { color: rgb(var(--hf-ink-moss-138-154-122-rgb)); }
+[data-bg="light"] .rcp-challenge-pct { color: rgb(var(--hf-ink-azure-200-232-240-rgb)); }
+[data-bg="light"] .rcp-challenge-desc { color: rgb(var(--hf-ink-warm-200-180-160-rgb)); }
+[data-bg="light"] .rcp-challenge-meta { color: rgb(var(--hf-ink-warm-200-180-160-rgb)); }
+[data-bg="light"] .rcp-challenge-reward { color: rgb(var(--hf-ink-moss-138-154-122-rgb)); }
+[data-bg="light"] .rcp-inc { color: rgb(var(--hf-ink-azure-200-232-240-rgb)); }
+[data-bg="light"] .rcp-finish { color: rgb(var(--hf-ink-moss-138-154-122-rgb)); }
+[data-bg="light"] .rcp-del { color: rgb(var(--hf-ink-warm-196-106-90-rgb)); }
+/* 青色/砖色类令牌：hf-ink-azure-200-232-240-rgb / hf-ink-warm-196-106-90-rgb（深底值与原硬编码色同族，浅底翻为深墨） */
 </style>

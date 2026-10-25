@@ -246,4 +246,12 @@ function barHeight(count: number): string {
   cursor: pointer;
 }
 .srs-btn:hover { background: rgba(107, 159, 196, 0.32); }
+/* W2 第八批：浅底主题下的对比度收编（深底渲染逐字节不变）。
+   本面板深底实测 0 违规、浅底全败 ⇒ 本段仅在浅底生效。
+   浅底段改用达标档位（验算值见各条批注）。 */
+[data-bg="light"] .srs-label { opacity: 0.75; } /* 标签 opacity 0.6→0.75（浅底 4.28→6.88:1） */
+[data-bg="light"] .srs-empty { opacity: 0.75; } /* 空态文案 opacity 0.55→0.75（浅底 3.67→6.88:1） */
+[data-bg="light"] .srs-curve-label { opacity: 0.75; } /* 曲线标签 opacity 0.6→0.75（浅底 4.28→6.88:1） */
+[data-bg="light"] .srs-curve-x { opacity: 0.75; } /* 曲线轴标 opacity 0.5→0.75（浅底 4.28→6.88:1） */
+[data-bg="light"] .srs-num { color: var(--accent-text); } /* 数字用 var(--accent-blue)（固定 #6b9fc4，不随主题翻转，浅底 3.22:1）→ --accent-text 通道 */
 </style>

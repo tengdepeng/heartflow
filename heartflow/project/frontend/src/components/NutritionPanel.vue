@@ -317,4 +317,12 @@ watch([gender, age, weight, height, activityLevel, goal], recalc, { immediate: t
   text-align: right;
   opacity: 0.8;
 }
+/* W2 第八批：浅底主题下的对比度收编（深底渲染逐字节不变）。
+   本面板深底实测 0 违规、浅底全败 ⇒ 本段仅在浅底生效。
+   浅底段改用达标档位（验算值见各条批注）。 */
+[data-bg="light"] .np-sub { opacity: 0.75; } /* 副标题 opacity 0.6→0.75（浅底 4.35→6.88:1） */
+[data-bg="light"] .np-field-name { opacity: 0.75; } /* 字段名 opacity 0.6→0.75（浅底 4.27→6.88:1） */
+[data-bg="light"] .np-energy-label { opacity: 0.75; } /* 能量标签 opacity 0.6→0.75（浅底 4.27→6.88:1） */
+[data-bg="light"] .np-energy-unit { opacity: 0.75; } /* 能量单位 opacity 0.6→0.75（浅底 4.27→6.88:1） */
+[data-bg="light"] .np-macro-meta { opacity: 0.75; } /* 宏量元信息 opacity 0.55→0.75（浅底 3.67→6.88:1） */
 </style>
