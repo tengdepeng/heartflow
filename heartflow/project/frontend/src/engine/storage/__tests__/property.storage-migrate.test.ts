@@ -17,7 +17,7 @@
 
 import { describe, it, expect } from 'vitest'
 import fc from 'fast-check'
-import { migrate, hydrate, SCHEMA_VERSION } from '../core'
+import { migrate, hydrate, SCHEMA_VERSION, DEFAULT_CONFIG } from '../core'
 
 /** 任意 JSON 值（用于生成随机的旧版 schema 片段） */
 const arbJsonValue = (): fc.Arbitrary<unknown> =>
@@ -210,5 +210,20 @@ describe('属性测试 · 存储迁移链不变量（直接驱动真实 migrate�
       ),
       { numRuns: 50 },
     )
+  })
+
+  it('A9 默认值表正确性：migrate({}) 的 config 逐字段等于 DEFAULT_CONFIG', () => {
+    // 项 7（2026-10-25 续作）：此前默认值仅被「既有单测」间接覆盖。
+    // 此处对 DEFAULT_CONFIG 的每个顶层字段做**逐字段断言**，使「默认值表正确」
+    // 成为显式可执行不变量 —— 将来改动 DEFAULT_CONFIG 或 migrate 漏补字段会立刻失败。
+    // 注：migrate 会向 config 额外注入 DEFAULT_CONFIG 没有的字段（如 visualization），
+    // 故用「逐字段保真」而非「整对象深相等」。
+    const result = migrate({} as never)
+    const keys = Object.keys(DEFAULT_CONFIG) as (keyof typeof DEFAULT_CONFIG)[]
+    const cfg = result.config as unknown as Record<string, unknown>
+    const def = DEFAULT_CONFIG as unknown as Record<string, unknown>
+    for (const key of keys) {
+      expect(cfg[key]).toEqual(def[key])
+    }
   })
 })

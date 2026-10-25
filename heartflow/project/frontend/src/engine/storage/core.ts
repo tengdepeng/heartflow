@@ -693,10 +693,12 @@ export function migrate(data: Partial<StorageSchema>): StorageSchema {
   }
 
   if ((data.version ?? 0) < 8) {
+    // 单一事实源：与 DEFAULT_CONFIG.visualization 对齐（2026-10-25 续作修复）。
+    // 此前硬编码 builtinPaletteId:'gold'，与 DEFAULT_CONFIG 的 'default' 不一致，
+    // 导致 version<8 旧数据迁移后 palette 与全新用户不同。改引用 DEFAULT_CONFIG，
+    // 未来调整默认值自动同步，避免再次分裂。
     schema.config.visualization = {
-      activeMetaphor: 'light',
-      builtinPaletteId: 'gold',
-      customPalette: null,
+      ...DEFAULT_CONFIG.visualization,
     }
   }
 
