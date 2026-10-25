@@ -578,7 +578,7 @@ onUnmounted(() => disable3D())
 .preset-chip.active {
   background: rgba(var(--accent-rgb), 0.12);
   border-color: var(--atmos-color, var(--accent));
-  color: var(--accent, #d4a574);
+  color: var(--accent-text, #d4a574);
 }
 
 .preset-scent-row {
@@ -713,7 +713,7 @@ onUnmounted(() => disable3D())
 
 .orn-diamond {
   font-size: var(--hf-f-micro);
-  color: var(--accent, #d4a574);
+  color: var(--accent-text, #d4a574);
   opacity: 0.4;
 }
 
@@ -1040,7 +1040,7 @@ onUnmounted(() => disable3D())
 .guest-btn.active {
   background: rgba(var(--accent-rgb), 0.12);
   border-color: rgba(var(--accent-rgb), 0.3);
-  color: var(--accent, #d4a574);
+  color: var(--accent-text, #d4a574);
 }
 
 .guest-hint {

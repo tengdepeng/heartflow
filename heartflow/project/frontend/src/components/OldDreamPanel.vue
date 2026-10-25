@@ -174,7 +174,7 @@ function statusIcon(s: GoalStatus): string {
 .odp-count {
   font-size: var(--hf-f-xl);
   font-weight: var(--hf-fw-bold);
-  color: var(--accent, #d4a574);
+  color: var(--accent-text, #d4a574);
 }
 
 .odp-toolbar {
@@ -217,7 +217,7 @@ function statusIcon(s: GoalStatus): string {
 
 .odp-chip.on {
   border-color: var(--accent, #d4a574);
-  color: var(--accent, #d4a574);
+  color: var(--accent-text, #d4a574);
 }
 
 .odp-stats {
@@ -323,7 +323,7 @@ function statusIcon(s: GoalStatus): string {
 
 .odp-sunken {
   font-size: var(--hf-f-micro);
-  color: var(--accent, #d4a574);
+  color: var(--accent-text, #d4a574);
   border: 1px solid color-mix(in srgb, var(--accent, #d4a574) 50%, transparent);
   border-radius: var(--hf-r-pill);
   padding: var(--hf-s-xxs) var(--hf-s-sm);
@@ -334,7 +334,7 @@ function statusIcon(s: GoalStatus): string {
   border: 1px solid var(--accent, #d4a574);
   border-radius: var(--hf-r-sm);
   background: transparent;
-  color: var(--accent, #d4a574);
+  color: var(--accent-text, #d4a574);
   font-size: var(--hf-f-xs);
   cursor: pointer;
 }

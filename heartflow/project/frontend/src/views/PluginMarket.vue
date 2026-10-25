@@ -1761,7 +1761,7 @@ function tierLabel(t: PluginTier): string {
 
 .pm-doc-tier {
   font-style: normal;
-  color: var(--accent, #d4a574);
+  color: var(--accent-text, #d4a574);
   font-weight: var(--hf-fw-semibold);
 }
 
@@ -1858,7 +1858,7 @@ function tierLabel(t: PluginTier): string {
 
 .pm-doc-api-name {
   font-size: var(--hf-f-xs);
-  color: var(--accent, #d4a574);
+  color: var(--accent-text, #d4a574);
   white-space: pre-wrap;
   word-break: break-all;
 }
@@ -1890,7 +1890,7 @@ function tierLabel(t: PluginTier): string {
   height: 20px;
   border-radius: var(--hf-r-pill);
   background: rgba(216, 185, 138, 0.16);
-  color: var(--accent, #d4a574);
+  color: var(--accent-text, #d4a574);
   font-size: var(--hf-f-xs);
   font-weight: var(--hf-fw-semibold);
   display: inline-flex;

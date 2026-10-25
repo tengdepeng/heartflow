@@ -850,7 +850,7 @@ function toggleArchive(note: Note) {
 
 .book-atomic {
   font-size: var(--hf-f-xs);
-  color: var(--accent, #d4a574);
+  color: var(--accent-text, #d4a574);
   border: 1px solid rgba(var(--accent-rgb), 0.5);
   border-radius: var(--hf-r-xs);
   padding: 0 var(--hf-s-xs);

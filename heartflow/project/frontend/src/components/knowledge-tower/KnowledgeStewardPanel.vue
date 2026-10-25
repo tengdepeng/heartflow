@@ -241,7 +241,7 @@ function linkSuggestion(targetId: string) {
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(240, 192, 64, 0.3);
   background: rgba(240, 192, 64, 0.1);
-  color: var(--accent, #d4a574);
+  color: var(--accent-text, #d4a574);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;

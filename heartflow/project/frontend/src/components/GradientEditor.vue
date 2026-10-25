@@ -209,7 +209,7 @@ function addStop() {
 
 .ge-stop__remove:hover:not(:disabled) {
   border-color: var(--accent, #d4a574);
-  color: var(--accent, #d4a574);
+  color: var(--accent-text, #d4a574);
 }
 
 .ge-stop__remove:disabled {
@@ -231,7 +231,7 @@ function addStop() {
 
 .ge-add:hover:not(:disabled) {
   border-color: var(--accent, #d4a574);
-  color: var(--accent, #d4a574);
+  color: var(--accent-text, #d4a574);
 }
 
 .ge-add:disabled {

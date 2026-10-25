@@ -452,6 +452,7 @@ function confirmCleanup() {
 
 :root {
   --amber-accent: var(--accent);
+  --amber-accent-text: var(--accent-text);
   --amber-text: var(--text-high);
   --amber-text-secondary: var(--text-secondary);
   --amber-text-muted: var(--text-secondary);
@@ -529,7 +530,7 @@ function confirmCleanup() {
   letter-spacing: 0.5px;
   color: var(--amber-text);
 }
-.stat-card.accent .stat-num { color: var(--amber-accent); }
+.stat-card.accent .stat-num { color: var(--amber-accent-text); }
 .stat-unit { font-size: var(--hf-f-xs); font-weight: var(--hf-fw-regular); opacity: 0.5; margin-left: var(--hf-s-xxs); }
 .stat-label { font-size: var(--hf-f-micro); color: var(--amber-text-secondary); white-space: nowrap; }
 
@@ -559,7 +560,7 @@ section h3 { font-size: var(--hf-f-base); color: var(--amber-text-secondary); ma
 .item-info { flex: 1; display: flex; flex-direction: column; gap: var(--hf-s-xxs); min-width: 0; }
 .item-text { font-size: var(--hf-f-sm); color: var(--amber-text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .item-text.clickable { cursor: pointer; }
-.item-text.clickable:hover { color: var(--amber-accent); }
+.item-text.clickable:hover { color: var(--amber-accent-text); }
 .item-text.clickable:focus-visible {
   outline: 2px solid rgba(var(--accent-rgb), 0.6);
   outline-offset: 1px;
@@ -567,7 +568,7 @@ section h3 { font-size: var(--hf-f-base); color: var(--amber-text-secondary); ma
 }
 .item-note { font-size: var(--hf-f-xs); color: var(--amber-text-muted); }
 .item-note.clickable { cursor: pointer; }
-.item-note.clickable:hover { color: var(--amber-accent); opacity: 0.9; }
+.item-note.clickable:hover { color: var(--amber-accent-text); opacity: 0.9; }
 .item-note.clickable:focus-visible {
   outline: 2px solid rgba(var(--accent-rgb), 0.6);
   outline-offset: 1px;
@@ -582,7 +583,7 @@ section h3 { font-size: var(--hf-f-base); color: var(--amber-text-secondary); ma
   padding: var(--hf-s-xxs) var(--hf-s-xs);
   border-radius: var(--hf-r-xs);
   background: rgba(var(--accent-rgb), 0.08);
-  color: var(--amber-accent);
+  color: var(--amber-accent-text);
   white-space: nowrap;
   opacity: 0.7;
 }
@@ -595,7 +596,7 @@ section h3 { font-size: var(--hf-f-base); color: var(--amber-text-secondary); ma
   border-radius: var(--hf-r-xs);
   border: 1px solid rgba(var(--accent-rgb), 0.2);
   background: rgba(var(--accent-rgb), 0.06);
-  color: var(--amber-accent);
+  color: var(--amber-accent-text);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
@@ -625,7 +626,7 @@ section h3 { font-size: var(--hf-f-base); color: var(--amber-text-secondary); ma
 }
 .status-tag.active {
   background: rgba(var(--accent-rgb), 0.08);
-  color: var(--amber-accent);
+  color: var(--amber-accent-text);
   border: 1px solid rgba(var(--accent-rgb), 0.15);
 }
 .status-tag.paused {
@@ -681,11 +682,11 @@ section h3 { font-size: var(--hf-f-base); color: var(--amber-text-secondary); ma
   min-height: var(--hf-ctrl-mini);
   min-width: 24px;
 }
-.status-toggle:hover { border-color: var(--amber-accent); color: var(--amber-accent); }
+.status-toggle:hover { border-color: var(--amber-accent); color: var(--amber-accent-text); }
 .status-toggle.done {
   background: rgba(var(--accent-rgb), 0.1);
   border-color: rgba(var(--accent-rgb), 0.3);
-  color: var(--amber-accent);
+  color: var(--amber-accent-text);
 }
 
 /* ========== 已完成清单 ========== */
@@ -742,7 +743,7 @@ section h3 { font-size: var(--hf-f-base); color: var(--amber-text-secondary); ma
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.25);
   background: rgba(var(--accent-rgb), 0.08);
-  color: var(--amber-accent);
+  color: var(--amber-accent-text);
   font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
@@ -820,8 +821,8 @@ section h3 { font-size: var(--hf-f-base); color: var(--amber-text-secondary); ma
   min-height: var(--hf-ctrl-mini);
   min-height: var(--hf-ctrl-mini);
 }
-.dot-adopt:hover { background: rgba(232, 211, 162, 0.18); color: var(--amber-accent); }
-.dot-act:hover { background: rgba(var(--accent-rgb), 0.18); color: var(--amber-accent); border-color: rgba(var(--accent-rgb), 0.35); }
+.dot-adopt:hover { background: rgba(232, 211, 162, 0.18); color: var(--amber-accent-text); }
+.dot-act:hover { background: rgba(var(--accent-rgb), 0.18); color: var(--amber-accent-text); border-color: rgba(var(--accent-rgb), 0.35); }
 
 /* 已迁共享 EmptyState */
 
@@ -872,7 +873,7 @@ section h3 { font-size: var(--hf-f-base); color: var(--amber-text-secondary); ma
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.25);
   background: rgba(var(--accent-rgb), 0.08);
-  color: var(--amber-accent);
+  color: var(--amber-accent-text);
   font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;

@@ -575,6 +575,7 @@ onMounted(() => { reflectionsStore.load(); loadWordMirror(); loadWordHistory() }
   --cog-text-secondary: #c4b8a8;
   --cog-text-muted: #8a7e72;
   --cog-accent: var(--accent);
+  --cog-accent-text: var(--accent-text);
   --cog-bg-card: var(--card-bg);
   --cog-border-card: rgba(var(--accent-rgb), 0.08);
   position: relative;
@@ -696,7 +697,7 @@ onMounted(() => { reflectionsStore.load(); loadWordMirror(); loadWordHistory() }
   display: block;
   font-size: var(--hf-f-2xl);
   font-weight: var(--hf-fw-medium);
-  color: var(--cog-accent);
+  color: var(--cog-accent-text);
   line-height: 1.2;
 }
 .cog-overview-label {
@@ -755,20 +756,20 @@ section h3 {
   transition: all var(--hf-motion-md);
 }
 .cog-light-btn:hover {
-  color: var(--cog-accent);
+  color: var(--cog-accent-text);
   border-color: rgba(var(--accent-rgb), 0.25);
 }
 .cog-light-btn.active {
   border-color: var(--cog-accent);
   background: rgba(var(--accent-rgb), 0.13);
-  color: var(--cog-accent);
+  color: var(--cog-accent-text);
 }
 .cog-btn {
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.3);
   background: rgba(var(--accent-rgb), 0.1);
-  color: var(--cog-accent);
+  color: var(--cog-accent-text);
   font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
@@ -871,7 +872,7 @@ section h3 {
 }
 .cog-tiny-btn:hover {
   background: rgba(var(--accent-rgb), 0.15);
-  color: var(--cog-accent);
+  color: var(--cog-accent-text);
 }
 .cog-reflection-body {
   font-size: var(--hf-f-sm);
@@ -922,7 +923,7 @@ section h3 {
 }
 .cog-mirror-tab.active {
   background: rgba(var(--accent-rgb), 0.13);
-  color: var(--cog-accent);
+  color: var(--cog-accent-text);
 }
 .cog-mirror-tab:hover:not(.active) {
   color: var(--cog-text-secondary);
@@ -1024,7 +1025,7 @@ section h3 {
 .cog-word-word {
   font-size: var(--hf-f-md);
   font-weight: var(--hf-fw-medium);
-  color: var(--cog-accent);
+  color: var(--cog-accent-text);
   letter-spacing: 1px;
 }
 .cog-word-count-badge {
@@ -1032,7 +1033,7 @@ section h3 {
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-xs);
   background: rgba(var(--accent-rgb), 0.12);
-  color: var(--cog-accent);
+  color: var(--cog-accent-text);
 }
 .cog-word-meaning {
   font-size: var(--hf-f-xs);
@@ -1147,7 +1148,7 @@ section h3 {
 
   min-height: var(--hf-ctrl-mini);
 }
-.crc-toggle:hover { color: var(--cog-accent); border-color: rgba(var(--accent-rgb), 0.4); }
+.crc-toggle:hover { color: var(--cog-accent-text); border-color: rgba(var(--accent-rgb), 0.4); }
 .crc-list { display: flex; flex-direction: column; gap: var(--hf-s-sm); }
 .crc-item {
   border-radius: var(--hf-r-md);
@@ -1179,7 +1180,7 @@ section h3 {
   height: 18px;
   border-radius: 50%;
   background: rgba(var(--accent-rgb), 0.12);
-  color: var(--cog-accent);
+  color: var(--cog-accent-text);
   font-size: var(--hf-f-micro);
   display: flex;
   align-items: center;

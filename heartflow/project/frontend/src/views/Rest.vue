@@ -1880,7 +1880,7 @@ const restTips: RestTip[] = [
 .reminder-item.disabled { opacity: 0.4; text-decoration: line-through; }
 .reminder-time {
   font-size: var(--hf-f-base); font-weight: var(--hf-fw-semibold); font-variant-numeric: tabular-nums;
-  color: var(--accent, #d4a574);
+  color: var(--accent-text, #d4a574);
   min-width: 42px;
 }
 .reminder-title { flex: 1; font-size: var(--hf-f-sm); color: var(--text-high, var(--text-primary)); }
@@ -1917,7 +1917,7 @@ const restTips: RestTip[] = [
   padding: var(--hf-s-sm) var(--hf-s-lg); border-radius: var(--hf-r-sm);
   background: rgba(var(--accent-rgb, 212,165,116), 0.15);
   border: 1px solid rgba(var(--accent-rgb, 212,165,116), 0.3);
-  color: var(--accent, #d4a574); font-size: var(--hf-f-xs); font-weight: var(--hf-fw-semibold);
+  color: var(--accent-text, #d4a574); font-size: var(--hf-f-xs); font-weight: var(--hf-fw-semibold);
   font-family: inherit; cursor: pointer; transition: all var(--hf-motion-sm);
 }
 .hf-btn-add:hover {

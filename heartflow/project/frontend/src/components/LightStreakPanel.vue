@@ -174,7 +174,7 @@ const heatmapMonthLabel = computed(() => {
 .ls-stat-value {
   font-size: var(--hf-f-xl);
   font-weight: var(--hf-fw-light);
-  color: var(--accent, #c8b48c);
+  color: var(--accent-text, #c8b48c);
   font-variant-numeric: tabular-nums;
 }
 .ls-stat-label {
@@ -297,7 +297,7 @@ const heatmapMonthLabel = computed(() => {
   margin-top: var(--hf-s-xxs);
 }
 .ls-milestone.achieved .ls-milestone-name {
-  color: var(--accent, #c8b48c);
+  color: var(--accent-text, #c8b48c);
 }
 .ls-milestone-check {
   position: absolute;

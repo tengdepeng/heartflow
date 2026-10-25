@@ -487,7 +487,7 @@ function patchMemory(patch: { maxRounds?: number; enableSummarization?: boolean 
 }
 .ai-tag--on {
   background: rgba(var(--accent-rgb), 0.2);
-  color: var(--accent, #d4a574);
+  color: var(--accent-text, #d4a574);
   opacity: 1;
 }
 .ai-tag--warn {
@@ -557,7 +557,7 @@ function patchMemory(patch: { maxRounds?: number; enableSummarization?: boolean 
 }
 .ai-btn--primary {
   background: rgba(var(--accent-rgb), 0.18);
-  color: var(--accent, #d4a574);
+  color: var(--accent-text, #d4a574);
   border-color: rgba(var(--accent-rgb), 0.35);
 }
 .ai-btn--ghost {

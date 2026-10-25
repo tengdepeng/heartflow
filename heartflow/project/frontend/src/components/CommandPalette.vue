@@ -231,7 +231,7 @@ function onSelect(item: CommandItem) {
 }
 
 .cp-search-icon {
-  color: var(--accent, #d4a574);
+  color: var(--accent-text, #d4a574);
   font-size: var(--hf-icon-sm);
 }
 
@@ -287,7 +287,7 @@ function onSelect(item: CommandItem) {
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
   background: rgba(var(--accent-rgb, 212, 165, 116), 0.12);
-  color: var(--accent, #d4a574);
+  color: var(--accent-text, #d4a574);
   min-width: 40px;
   text-align: center;
 }
@@ -299,7 +299,7 @@ function onSelect(item: CommandItem) {
 
 .cp-label :deep(mark) {
   background: transparent;
-  color: var(--accent, #d4a574);
+  color: var(--accent-text, #d4a574);
   font-weight: var(--hf-fw-semibold);
 }
 

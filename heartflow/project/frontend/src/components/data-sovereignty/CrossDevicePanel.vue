@@ -633,7 +633,7 @@ onUnmounted(() => {
   font-size: var(--hf-f-xl);
   letter-spacing: 2px;
   font-weight: var(--hf-fw-semibold);
-  color: var(--accent, #d4a574);
+  color: var(--accent-text, #d4a574);
 }
 .cd-qr-data {
   margin-top: var(--hf-s-sm);

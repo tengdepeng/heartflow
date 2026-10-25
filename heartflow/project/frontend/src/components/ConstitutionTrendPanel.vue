@@ -147,7 +147,7 @@ function fmtDate(iso: string): string {
 .ctp-block-label {
   font-size: var(--hf-f-xs);
   font-weight: var(--hf-fw-semibold);
-  color: var(--accent, #d4a574);
+  color: var(--accent-text, #d4a574);
 }
 .ctp-stability-row,
 .ctp-trend-row {
@@ -228,7 +228,7 @@ function fmtDate(iso: string): string {
   flex: 1;
 }
 .ctp-trend-score {
-  color: var(--accent, #d4a574);
+  color: var(--accent-text, #d4a574);
   min-width: 28px;
   text-align: right;
 }
@@ -273,7 +273,7 @@ function fmtDate(iso: string): string {
   flex: 1;
 }
 .ctp-score-dim-val {
-  color: var(--accent, #d4a574);
+  color: var(--accent-text, #d4a574);
   min-width: 24px;
   text-align: right;
 }

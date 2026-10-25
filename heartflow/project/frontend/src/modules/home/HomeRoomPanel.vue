@@ -287,7 +287,7 @@ function selectRoom(id: string) {
 }
 
 .room-card--active .room-name {
-  color: var(--room-color, var(--accent, #d4a574));
+  color: var(--room-color, var(--accent-text, #d4a574));
 }
 
 .room-dot {
@@ -397,7 +397,7 @@ function selectRoom(id: string) {
   color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
 }
 .today-stat b {
-  color: var(--room-color, var(--accent, #d4a574));
+  color: var(--room-color, var(--accent-text, #d4a574));
   font-weight: var(--hf-fw-semibold);
 }
 

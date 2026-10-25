@@ -374,7 +374,7 @@ onUnmounted(stopReplay)
 .stat-value {
   font-size: var(--hf-f-xl);
   font-weight: var(--hf-fw-bold);
-  color: var(--accent, #d4a574);
+  color: var(--accent-text, #d4a574);
   line-height: 1.2;
   font-variant-numeric: tabular-nums;
 }
@@ -410,7 +410,7 @@ onUnmounted(stopReplay)
 
 .hub-nav-btn:hover {
   border-color: rgba(var(--accent-rgb), 0.25);
-  color: var(--accent, #d4a574);
+  color: var(--accent-text, #d4a574);
   box-shadow: 0 0 12px rgba(var(--accent-rgb), 0.06);
 }
 
@@ -450,7 +450,7 @@ onUnmounted(stopReplay)
 }
 
 .sub-tab.active {
-  color: var(--accent, #d4a574);
+  color: var(--accent-text, #d4a574);
   background: var(--bg-card, rgba(var(--bg-card-rgb), 0.6));
 }
 
@@ -529,12 +529,12 @@ onUnmounted(stopReplay)
 .river-filter-btn.active {
   background: var(--accent-dim, rgba(var(--accent-rgb), 0.2));
   border-color: var(--accent, #d4a574);
-  color: var(--accent, #d4a574);
+  color: var(--accent-text, #d4a574);
 }
 
 .replay-btn {
   border-color: var(--accent-dim, rgba(var(--accent-rgb), 0.2));
-  color: var(--accent, #d4a574);
+  color: var(--accent-text, #d4a574);
 }
 
 .replay-btn.active {
@@ -574,7 +574,7 @@ onUnmounted(stopReplay)
 }
 
 .import-count-item {
-  color: var(--accent, #d4a574);
+  color: var(--accent-text, #d4a574);
   font-weight: var(--hf-fw-medium);
 }
 
@@ -611,7 +611,7 @@ onUnmounted(stopReplay)
 
 .replay-speed {
   font-size: var(--hf-f-xs);
-  color: var(--accent, #d4a574);
+  color: var(--accent-text, #d4a574);
   min-width: 30px;
 }
 
@@ -732,7 +732,7 @@ onUnmounted(stopReplay)
 
 .date-label {
   font-size: var(--hf-f-xs);
-  color: var(--accent, #d4a574);
+  color: var(--accent-text, #d4a574);
   flex-shrink: 0;
   letter-spacing: 1.5px;
   opacity: 0.75;

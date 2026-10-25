@@ -159,7 +159,7 @@ onMounted(() => companion.tickDaily())
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
   background: rgba(var(--accent-rgb), 0.16);
-  color: var(--accent, #d4a574);
+  color: var(--accent-text, #d4a574);
   font-variant-numeric: tabular-nums;
 }
 
@@ -193,7 +193,7 @@ onMounted(() => companion.tickDaily())
 .dcp-form.active {
   border-color: var(--accent, #d4a574);
   background: rgba(var(--accent-rgb), 0.12);
-  color: var(--accent, #d4a574);
+  color: var(--accent-text, #d4a574);
   transform: translateY(-1px);
 }
 .dcp-form-emoji {
@@ -226,7 +226,7 @@ onMounted(() => companion.tickDaily())
   border-radius: var(--hf-r-md);
   border: 1px solid var(--accent, #d4a574);
   background: rgba(var(--accent-rgb), 0.16);
-  color: var(--accent, #d4a574);
+  color: var(--accent-text, #d4a574);
   font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;

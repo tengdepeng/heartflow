@@ -397,7 +397,7 @@ function flash(kind: 'ok' | 'warn' | 'err', text: string): void {
 .vs-btn:hover { background: rgba(var(--accent-rgb), 0.08); }
 .vs-btn.is-on {
   background: rgba(var(--accent-rgb), 0.18);
-  color: var(--accent, #d4a574);
+  color: var(--accent-text, #d4a574);
 }
 
 .space-settings-wrap {

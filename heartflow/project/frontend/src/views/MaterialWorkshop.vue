@@ -800,6 +800,7 @@ function handleSelectMetaphor(type: MetaphorType) {
 /* ---- CSS Variables ---- */
 .material-workshop {
   --mw-accent: var(--accent);
+  --mw-accent-text: var(--accent-text);
   --mw-accent-rgb: var(--accent-rgb);
   --mw-bg: #0a0908;
   --mw-surface: var(--card-bg);
@@ -863,7 +864,7 @@ function handleSelectMetaphor(type: MetaphorType) {
   width: 100%;
   max-width: 500px;
   height: 100%;
-  color: var(--mw-accent);
+  color: var(--mw-accent-text);
   opacity: 0.5;
 }
 
@@ -877,7 +878,7 @@ function handleSelectMetaphor(type: MetaphorType) {
   position: absolute;
   opacity: 0;
   animation: symbol-float 14s var(--hf-ease-in-out) infinite;
-  color: var(--mw-accent);
+  color: var(--mw-accent-text);
 }
 
 .mw-sym-1 { top: 10%; left: 6%; animation-delay: 0s; }
@@ -991,7 +992,7 @@ function handleSelectMetaphor(type: MetaphorType) {
 }
 
 .breadcrumb-link.current {
-  color: var(--mw-accent, #b8a080);
+  color: var(--mw-accent-text, #b8a080);
   cursor: default;
   pointer-events: none;
 }
@@ -1021,7 +1022,7 @@ function handleSelectMetaphor(type: MetaphorType) {
 
 .orn-diamond {
   font-size: var(--hf-f-micro);
-  color: var(--mw-accent, #b8a080);
+  color: var(--mw-accent-text, #b8a080);
   opacity: 0.4;
 }
 
@@ -1277,7 +1278,7 @@ function handleSelectMetaphor(type: MetaphorType) {
 
 .mode-btn.active {
   background: rgba(184, 160, 128, 0.15);
-  color: var(--mw-accent, #b8a080);
+  color: var(--mw-accent-text, #b8a080);
 }
 
 .create-pack-preview {
@@ -1342,7 +1343,7 @@ function handleSelectMetaphor(type: MetaphorType) {
 .mw-btn--primary {
   background: rgba(184, 160, 128, 0.15);
   border-color: rgba(184, 160, 128, 0.2);
-  color: var(--mw-accent, #b8a080);
+  color: var(--mw-accent-text, #b8a080);
 }
 
 .mw-btn--primary:hover:not(:disabled) {
@@ -1610,7 +1611,7 @@ function handleSelectMetaphor(type: MetaphorType) {
 .room-override-toggle.active {
   background: rgba(184, 160, 128, 0.15);
   border-color: rgba(184, 160, 128, 0.3);
-  color: var(--mw-accent, #b8a080);
+  color: var(--mw-accent-text, #b8a080);
 }
 
 .room-override-controls {

@@ -630,7 +630,7 @@ function featureChips(res: ClassicalVerbResolution): Chip[] {
 
 .mc-chip--accent {
   border-color: rgba(var(--accent-rgb), 0.3);
-  color: var(--accent, #d4a574);
+  color: var(--accent-text, #d4a574);
 }
 
 .mc-chip-k {
@@ -683,7 +683,7 @@ function featureChips(res: ClassicalVerbResolution): Chip[] {
 
 .mc-lang {
   font-size: var(--hf-f-xs);
-  color: var(--accent, #d4a574);
+  color: var(--accent-text, #d4a574);
   border: 1px solid rgba(var(--accent-rgb), 0.3);
   border-radius: var(--hf-r-pill);
   padding: var(--hf-s-xxs) var(--hf-s-sm);
@@ -741,7 +741,7 @@ function featureChips(res: ClassicalVerbResolution): Chip[] {
   background: rgba(var(--accent-rgb), 0.1);
   border: 1px solid rgba(var(--accent-rgb), 0.3);
   border-radius: var(--radius-md, 10px);
-  color: var(--accent, #d4a574);
+  color: var(--accent-text, #d4a574);
   padding: var(--hf-s-xs) var(--hf-s-md);
   font-size: var(--hf-f-sm);
   cursor: pointer;
@@ -767,14 +767,14 @@ function featureChips(res: ClassicalVerbResolution): Chip[] {
 
 .mc-add--ghost:hover:not(:disabled) {
   background: rgba(var(--accent-rgb), 0.1);
-  color: var(--accent, #d4a574);
+  color: var(--accent-text, #d4a574);
 }
 
 .mc-vocab-mini {
   background: rgba(var(--accent-rgb), 0.08);
   border: 1px solid rgba(var(--accent-rgb), 0.2);
   border-radius: var(--radius-sm, 6px);
-  color: var(--accent, #d4a574);
+  color: var(--accent-text, #d4a574);
   padding: var(--hf-s-xs) var(--hf-s-sm);
   font-size: var(--hf-f-xs);
   cursor: pointer;
@@ -811,7 +811,7 @@ function featureChips(res: ClassicalVerbResolution): Chip[] {
 
 .mc-vocab-count {
   font-size: var(--hf-f-xs);
-  color: var(--accent, #d4a574);
+  color: var(--accent-text, #d4a574);
   border: 1px solid rgba(var(--accent-rgb), 0.3);
   border-radius: var(--hf-r-pill);
   padding: var(--hf-s-xxs) var(--hf-s-sm);
@@ -855,7 +855,7 @@ function featureChips(res: ClassicalVerbResolution): Chip[] {
 }
 
 .mc-vocab-form:hover {
-  color: var(--accent, #d4a574);
+  color: var(--accent-text, #d4a574);
 }
 
 .mc-vocab-del {

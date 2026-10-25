@@ -322,7 +322,7 @@ function formatTime(ts: string): string {
 .sop-stat-value {
   font-size: var(--hf-f-lg);
   font-weight: var(--hf-fw-semibold);
-  color: var(--accent, #d4a574);
+  color: var(--accent-text, #d4a574);
 }
 .sop-stat-label {
   font-size: var(--hf-f-xs);
@@ -331,7 +331,7 @@ function formatTime(ts: string): string {
 .sop-subtitle {
   font-size: var(--hf-f-xs);
   font-weight: var(--hf-fw-semibold);
-  color: var(--accent, #d4a574);
+  color: var(--accent-text, #d4a574);
   margin: var(--hf-s-xs) 0 0;
 }
 .sop-list {
@@ -378,7 +378,7 @@ function formatTime(ts: string): string {
 }
 .sop-chip.st-active {
   background: rgba(138, 154, 122, 0.18);
-  color: var(--accent, #d4a574);
+  color: var(--accent-text, #d4a574);
 }
 .sop-chip.st-error {
   background: rgba(196, 106, 90, 0.18);
@@ -492,7 +492,7 @@ function formatTime(ts: string): string {
 }
 .sop-dep-status.st-active {
   background: rgba(138, 154, 122, 0.18);
-  color: var(--accent, #d4a574);
+  color: var(--accent-text, #d4a574);
 }
 .sop-dep-status.st-error {
   background: rgba(196, 106, 90, 0.18);
@@ -510,7 +510,7 @@ function formatTime(ts: string): string {
   color: var(--text-dim, rgba(var(--text-primary-rgb), 0.48));
 }
 .sop-dep-chain-label {
-  color: var(--accent, #d4a574);
+  color: var(--accent-text, #d4a574);
 }
 .sop-dep-actions {
   display: flex;
@@ -523,7 +523,7 @@ function formatTime(ts: string): string {
   color: #c46a5a;
 }
 .sop-dep-result.ok {
-  color: var(--accent, #d4a574);
+  color: var(--accent-text, #d4a574);
 }
 .sop-snapshot {
   display: flex;
@@ -543,7 +543,7 @@ function formatTime(ts: string): string {
   font-size: var(--hf-f-xs);
 }
 .sop-snapshot-active {
-  color: var(--accent, #d4a574);
+  color: var(--accent-text, #d4a574);
   font-size: var(--hf-f-xs);
 }
 .sop-empty {

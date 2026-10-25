@@ -199,7 +199,7 @@ function fmtDate(iso: string): string {
 .bop-block-label {
   font-size: var(--hf-f-xs);
   font-weight: var(--hf-fw-semibold);
-  color: var(--accent, #d4a574);
+  color: var(--accent-text, #d4a574);
 }
 .bop-stats {
   display: flex;
@@ -251,7 +251,7 @@ function fmtDate(iso: string): string {
   border: 1px solid rgba(160, 124, 140, 0.35);
   border-radius: var(--hf-r-sm);
   background: transparent;
-  color: var(--accent, #d4a574);
+  color: var(--accent-text, #d4a574);
   font-size: var(--hf-f-xs);
   cursor: pointer;
   white-space: nowrap;
@@ -353,7 +353,7 @@ function fmtDate(iso: string): string {
   flex: 1;
 }
 .bop-result-count {
-  color: var(--accent, #d4a574);
+  color: var(--accent-text, #d4a574);
 }
 .bop-result-date {
   color: var(--text-dim, rgba(var(--text-primary-rgb), 0.48));

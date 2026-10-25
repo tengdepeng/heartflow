@@ -530,7 +530,7 @@ function addTerm(id: string) {
 }
 
 .pl-detail li b {
-  color: var(--accent, #d4a574);
+  color: var(--accent-text, #d4a574);
   margin-right: 0.4rem;
 }
 
@@ -578,7 +578,7 @@ function addTerm(id: string) {
 
 .g-term {
   flex: 0 0 34%;
-  color: var(--accent, #d4a574);
+  color: var(--accent-text, #d4a574);
   font-weight: var(--hf-fw-semibold);
 }
 

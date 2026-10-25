@@ -1897,6 +1897,9 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
 }
 .orn-diamond {
   font-size: var(--hf-f-micro);
+  /* W2 回滚保护区（b4 定、b5 曾误迁已再回滚）：本字形所在花园面板偏亮，
+     提亮后的 --accent-text 对比度 2.89 反而低于原强调色（探针 garden +1 根因）。
+     装饰字形非可读文本，保持 var(--accent)；后续迁移波次勿再改此行使。 */
   color: var(--accent);
   opacity: 0.3;
   animation: orn-breathe 4s var(--hf-ease-in-out) infinite;

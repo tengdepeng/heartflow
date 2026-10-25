@@ -371,7 +371,7 @@ function clearBackground(): void {
   font-size: var(--hf-f-sm);
   cursor: pointer;
   background: rgba(var(--accent-rgb), 0.16);
-  color: var(--accent, #d4a574);
+  color: var(--accent-text, #d4a574);
   border: 1px solid rgba(var(--accent-rgb), 0.3);
 }
 .sp-btn:disabled {

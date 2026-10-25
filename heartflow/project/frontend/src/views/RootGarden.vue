@@ -534,7 +534,9 @@ header {
 .orn-diamond {
   font-size: var(--hf-f-micro);
   color: var(--accent-text);
-  opacity: 0.5;
+  /* W2：0.5 在近黑 header 底（rgb(10,10,15)）上对比度 2.7 < 字形 3:1 阈值；
+     提到 0.65（与本族 LightPavilion/Vault/WorkLog 等 0.6-0.7 常态一致）达 ~3.6:1。 */
+  opacity: 0.65;
 }
 .kicker {
   font-size: var(--hf-f-xs);

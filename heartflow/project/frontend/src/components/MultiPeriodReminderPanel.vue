@@ -192,7 +192,7 @@ onUnmounted(() => {
 .mpr-title {
   margin: 0;
   font-size: var(--hf-f-base);
-  color: var(--accent, #d4a574);
+  color: var(--accent-text, #d4a574);
 }
 .mpr-sub {
   margin: var(--hf-s-xxs) 0 0;
@@ -214,7 +214,7 @@ onUnmounted(() => {
 }
 .mpr-clock-next {
   font-size: var(--hf-f-xs);
-  color: var(--accent, #d4a574);
+  color: var(--accent-text, #d4a574);
 }
 .mpr-clock-none {
   color: rgba(var(--text-primary-rgb, 232, 224, 216), 0.4);
@@ -333,7 +333,7 @@ onUnmounted(() => {
 }
 .mpr-badge--next {
   background: rgba(var(--accent-rgb), 0.22);
-  color: var(--accent, #d4a574);
+  color: var(--accent-text, #d4a574);
 }
 .mpr-badge--passed {
   background: rgba(138, 154, 122, 0.2);
@@ -366,7 +366,7 @@ onUnmounted(() => {
 }
 .mpr-toggle.is-on {
   border-color: rgba(var(--accent-rgb), 0.5);
-  color: var(--accent, #d4a574);
+  color: var(--accent-text, #d4a574);
   background: rgba(var(--accent-rgb), 0.12);
 }
 .mpr-del {
@@ -446,7 +446,7 @@ onUnmounted(() => {
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.5);
   background: rgba(var(--accent-rgb), 0.14);
-  color: var(--accent, #d4a574);
+  color: var(--accent-text, #d4a574);
   cursor: pointer;
   transition: all var(--hf-motion-md);
 }

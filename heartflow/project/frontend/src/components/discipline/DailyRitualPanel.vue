@@ -213,7 +213,7 @@ function formatDate(dateStr: string): string {
   border-radius: var(--hf-r-xs);
   border: 1px solid rgba(var(--accent-rgb, 212, 165, 116), 0.4);
   background: transparent;
-  color: var(--accent, #d4a574);
+  color: var(--accent-text, #d4a574);
   font-size: 0.75rem;
   font-weight: var(--hf-fw-semibold);
   cursor: pointer;
@@ -224,7 +224,7 @@ function formatDate(dateStr: string): string {
 .drp-plan-msg {
   margin: 0.4rem 0 0.2rem;
   font-size: 0.8rem;
-  color: var(--accent, #d4a574);
+  color: var(--accent-text, #d4a574);
 }
 .drp-block-sub { font-size: 0.78rem; color: var(--text-muted, rgba(var(--text-primary-rgb), 0.44)); }
 
@@ -256,7 +256,7 @@ function formatDate(dateStr: string): string {
 .drp-add-btn {
   padding: 0.35rem 0.85rem; border-radius: var(--hf-r-sm); cursor: pointer;
   border: 1px solid var(--accent, #d4a574); background: transparent;
-  color: var(--accent, #d4a574); font-size: 0.8rem; font-weight: var(--hf-fw-semibold);
+  color: var(--accent-text, #d4a574); font-size: 0.8rem; font-weight: var(--hf-fw-semibold);
   transition: all var(--hf-motion-md); white-space: nowrap;
 }
 .drp-add-btn:hover { background: rgba(var(--accent-rgb, 212, 165, 116), 0.16); }
@@ -309,7 +309,7 @@ function formatDate(dateStr: string): string {
 .drp-done-btn {
   padding: 0.4rem 0.9rem; border-radius: var(--hf-r-sm); cursor: pointer;
   border: 1px solid var(--accent, #d4a574); background: transparent;
-  color: var(--accent, #d4a574); font-size: 0.82rem; font-weight: var(--hf-fw-semibold);
+  color: var(--accent-text, #d4a574); font-size: 0.82rem; font-weight: var(--hf-fw-semibold);
   transition: all var(--hf-motion-md); white-space: nowrap;
 }
 .drp-done-btn:hover:not(:disabled) { background: rgba(var(--accent-rgb, 212, 165, 116), 0.16); }

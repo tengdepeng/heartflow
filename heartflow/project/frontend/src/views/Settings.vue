@@ -2039,7 +2039,7 @@ const astrolabeSearchStyles = ASTROLABE_SEARCH_STYLES
   width: 14px;
   text-align: center;
   font-size: var(--hf-f-xs);
-  color: var(--accent, #d4a574);
+  color: var(--accent-text, #d4a574);
   transition: transform var(--hf-motion-md) var(--hf-ease-base);
 }
 .sub-group__heading {
@@ -2554,7 +2554,7 @@ const astrolabeSearchStyles = ASTROLABE_SEARCH_STYLES
 .seg-btn.active {
   background: rgba(var(--accent-rgb), 0.22);
   border-color: rgba(var(--accent-rgb), 0.5);
-  color: var(--accent, #d4a574);
+  color: var(--accent-text, #d4a574);
 }
 
 .sr-only {

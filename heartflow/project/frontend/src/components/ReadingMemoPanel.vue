@@ -146,7 +146,7 @@ function formatTime(iso: string): string {
 }
 .rm-sub {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb, 212, 165, 116), 0.5);
+  color: rgba(var(--accent-text-rgb, 212, 165, 116), 0.5);
 }
 .rm-export {
   margin-left: auto;
@@ -198,7 +198,7 @@ function formatTime(iso: string): string {
 }
 .rm-linked {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb, 212, 165, 116), 0.6);
+  color: rgba(var(--accent-text-rgb, 212, 165, 116), 0.6);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -211,7 +211,7 @@ function formatTime(iso: string): string {
   align-items: center;
   gap: var(--hf-s-xs);
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb, 212, 165, 116), 0.7);
+  color: rgba(var(--accent-text-rgb, 212, 165, 116), 0.7);
   cursor: pointer;
 }
 .rm-list {
@@ -238,21 +238,21 @@ function formatTime(iso: string): string {
   align-items: center;
   gap: var(--hf-s-sm);
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb, 212, 165, 116), 0.45);
+  color: rgba(var(--accent-text-rgb, 212, 165, 116), 0.45);
   flex-wrap: wrap;
 }
 .rm-book-chip {
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
   border: 1px solid rgba(var(--accent-rgb, 212, 165, 116), 0.3);
-  color: rgba(var(--accent-rgb, 212, 165, 116), 0.85);
+  color: rgba(var(--accent-text-rgb, 212, 165, 116), 0.85);
   max-width: 180px;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 .rm-time {
-  color: rgba(var(--accent-rgb, 212, 165, 116), 0.45);
+  color: rgba(var(--accent-text-rgb, 212, 165, 116), 0.45);
 }
 .rm-item-actions {
   margin-left: auto;
@@ -264,7 +264,7 @@ function formatTime(iso: string): string {
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb, 212, 165, 116), 0.22);
   background: rgba(var(--accent-rgb, 212, 165, 116), 0.1);
-  color: var(--accent, #d4a574);
+  color: var(--accent-text, #d4a574);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
@@ -279,7 +279,7 @@ function formatTime(iso: string): string {
 }
 .rm-ghost {
   background: transparent;
-  color: rgba(var(--accent-rgb, 212, 165, 116), 0.6);
+  color: rgba(var(--accent-text-rgb, 212, 165, 116), 0.6);
 }
 .rm-del {
   color: #ff9b8a;
@@ -290,7 +290,7 @@ function formatTime(iso: string): string {
 }
 .rm-empty {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb, 212, 165, 116), 0.5);
+  color: rgba(var(--accent-text-rgb, 212, 165, 116), 0.5);
   margin: var(--hf-s-sm) 0 0;
 }
 </style>

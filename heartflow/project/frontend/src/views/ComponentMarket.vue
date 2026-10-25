@@ -429,7 +429,7 @@ function saveConfig() {
 .cm-overview-value {
   font-size: var(--hf-f-2xl);
   font-weight: var(--hf-fw-light);
-  color: var(--accent, #d4a574);
+  color: var(--accent-text, #d4a574);
   line-height: 1.2;
   margin-bottom: var(--hf-s-xs);
 }

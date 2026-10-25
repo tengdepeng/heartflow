@@ -1026,8 +1026,8 @@ const enclosures = THREE_ENCLOSURES
 }
 .sc-star:hover { fill: var(--accent, #d4a574); }
 .sc-star.is-sel {
-  fill: var(--accent, #d4a574);
-  stroke: var(--accent, #d4a574);
+  fill: var(--accent-text, #d4a574);
+  stroke: var(--accent-text, #d4a574);
   stroke-width: 1;
 }
 
@@ -1092,7 +1092,7 @@ const enclosures = THREE_ENCLOSURES
 .sc-d-sub {
   margin: var(--hf-s-xs) 0 0;
   font-size: var(--hf-f-micro);
-  color: var(--accent, #d4a574);
+  color: var(--accent-text, #d4a574);
   opacity: 0.85;
 }
 
@@ -1122,7 +1122,7 @@ const enclosures = THREE_ENCLOSURES
   cursor: pointer;
 }
 .sc-chip.is-on {
-  color: var(--accent, #d4a574);
+  color: var(--accent-text, #d4a574);
   border-color: rgba(212, 165, 116, 0.45);
 }
 

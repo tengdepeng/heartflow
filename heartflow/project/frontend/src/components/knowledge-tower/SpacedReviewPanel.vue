@@ -256,7 +256,7 @@ onMounted(() => {
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(240, 192, 64, 0.25);
   background: transparent;
-  color: var(--accent, #d4a574);
+  color: var(--accent-text, #d4a574);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
@@ -279,7 +279,7 @@ onMounted(() => {
 }
 .srp-btn--ghost:hover {
   border-color: rgba(240, 192, 64, 0.4);
-  color: var(--accent, #d4a574);
+  color: var(--accent-text, #d4a574);
 }
 .srp-empty {
   display: flex;

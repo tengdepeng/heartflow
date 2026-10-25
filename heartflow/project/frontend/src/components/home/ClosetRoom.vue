@@ -484,7 +484,7 @@ function addMemory() {
 }
 
 .summary-item b {
-  color: var(--accent, #d4a574);
+  color: var(--accent-text, #d4a574);
   font-weight: var(--hf-fw-semibold);
   font-variant-numeric: tabular-nums;
 }

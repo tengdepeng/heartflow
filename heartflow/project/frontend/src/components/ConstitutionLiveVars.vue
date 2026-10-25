@@ -105,7 +105,7 @@ watch(
   margin: 0;
   font-size: var(--hf-f-md);
   font-weight: var(--hf-fw-semibold);
-  color: var(--accent, #d4a574);
+  color: var(--accent-text, #d4a574);
   letter-spacing: 0.04em;
 }
 .lv-sub {
@@ -145,13 +145,13 @@ watch(
 }
 .lv-var {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb, 212, 165, 116), 0.7);
+  color: rgba(var(--accent-text-rgb, 212, 165, 116), 0.7);
   font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
 }
 .lv-value {
   font-size: var(--hf-f-2xl);
   font-weight: var(--hf-fw-bold);
-  color: var(--accent, #d4a574);
+  color: var(--accent-text, #d4a574);
   line-height: 1.1;
   font-variant-numeric: tabular-nums;
   text-shadow: 0 0 14px rgba(var(--accent-rgb, 212, 165, 116), 0.35);

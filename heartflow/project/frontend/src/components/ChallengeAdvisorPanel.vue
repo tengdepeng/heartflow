@@ -207,7 +207,7 @@ function diffColor(d: keyof typeof HABIT_DIFFICULTY_META): string {
   padding: var(--hf-s-xs) var(--hf-s-md); border-radius: var(--hf-r-sm);
   border: 1px solid rgba(245, 158, 11, 0.3);
   background: rgba(245, 158, 11, 0.1);
-  color: var(--accent, #d4a574);
+  color: var(--accent-text, #d4a574);
   font-size: var(--hf-f-xs); font-family: inherit; cursor: pointer;
   transition: all var(--hf-motion-md);
 }

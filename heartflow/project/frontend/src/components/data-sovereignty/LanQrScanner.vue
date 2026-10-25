@@ -254,7 +254,7 @@ onUnmounted(stop)
 }
 .lqs-idle-icon {
   font-size: var(--hf-icon-xl);
-  color: var(--accent, #d4a574);
+  color: var(--accent-text, #d4a574);
   opacity: 0.85;
 }
 .lqs-idle-title {

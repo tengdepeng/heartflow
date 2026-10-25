@@ -185,7 +185,7 @@ onMounted(() => {
 }
 .lp-featured-badge {
   font-size: var(--hf-f-xs);
-  color: var(--accent, #c8b48c);
+  color: var(--accent-text, #c8b48c);
   display: flex;
   align-items: center;
   gap: var(--hf-s-xs);
@@ -208,7 +208,7 @@ onMounted(() => {
   border-radius: var(--hf-r-md);
   border: 1px solid rgba(var(--accent-rgb, 200, 180, 140), 0.3);
   background: rgba(var(--accent-rgb, 200, 180, 140), 0.08);
-  color: var(--accent, #c8b48c);
+  color: var(--accent-text, #c8b48c);
   cursor: pointer;
   transition: all var(--hf-motion-md);
 }

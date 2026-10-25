@@ -1095,7 +1095,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
 
 .orn-diamond {
   font-size: var(--hf-f-micro);
-  color: var(--accent, #d4a574);
+  color: var(--accent-text, #d4a574);
   opacity: 0.45;
   text-shadow: 0 0 6px rgba(var(--accent-rgb), 0.2);
   animation: diamondPulse 3s var(--hf-ease-in-out) infinite;
@@ -1400,7 +1400,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
 
 .pool-btn.can {
   border-color: rgba(var(--accent-rgb), 0.3);
-  color: var(--accent, #d4a574);
+  color: var(--accent-text, #d4a574);
   background: rgba(var(--accent-rgb), 0.06);
   text-shadow: 0 0 4px rgba(var(--accent-rgb), 0.08);
 }
@@ -1453,7 +1453,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
   border-radius: var(--hf-r-md);
   border: 1px solid rgba(var(--accent-rgb), 0.2);
   background: rgba(var(--accent-rgb), 0.08);
-  color: var(--accent, #d4a574);
+  color: var(--accent-text, #d4a574);
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-medium);
   font-family: inherit;
@@ -1532,7 +1532,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
 .scale-tab.active {
   background: rgba(var(--accent-rgb), 0.1);
   border-color: rgba(var(--accent-rgb), 0.25);
-  color: var(--accent, #d4a574);
+  color: var(--accent-text, #d4a574);
   text-shadow: 0 0 6px rgba(var(--accent-rgb), 0.15);
   box-shadow: 0 0 12px rgba(var(--accent-rgb), 0.06), inset 0 0 8px rgba(var(--accent-rgb), 0.04);
 }
@@ -2066,7 +2066,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
 .crs-room {
   flex-shrink: 0;
   font-size: var(--hf-f-xs);
-  color: var(--accent, #d4a574);
+  color: var(--accent-text, #d4a574);
   letter-spacing: 0.3px;
   text-shadow: 0 0 6px rgba(var(--accent-rgb), 0.12);
 }
@@ -2905,7 +2905,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
 
 .tt-tag {
   font-size: var(--hf-f-xs);
-  color: var(--accent, #d4a574);
+  color: var(--accent-text, #d4a574);
   width: 88px;
   flex-shrink: 0;
   overflow: hidden;

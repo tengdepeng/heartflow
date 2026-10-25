@@ -359,7 +359,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
   transition: all var(--hf-motion-md) var(--hf-ease-base);
 }
 .rap-close:hover {
-  color: var(--accent, #d4a574);
+  color: var(--accent-text, #d4a574);
   border-color: rgba(var(--accent-rgb, 212, 165, 116), 0.4);
   background: rgba(var(--accent-rgb, 212, 165, 116), 0.08);
 }
@@ -570,7 +570,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb, 212, 165, 116), 0.3);
   background: rgba(var(--accent-rgb, 212, 165, 116), 0.1);
-  color: var(--accent, #d4a574);
+  color: var(--accent-text, #d4a574);
   font-size: var(--hf-f-xs);
   cursor: pointer;
   transition: all var(--hf-motion-md) var(--hf-ease-base);

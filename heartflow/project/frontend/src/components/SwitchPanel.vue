@@ -133,7 +133,7 @@ function pickSurface(v: SurfaceState) {
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-semibold);
   letter-spacing: 0.04em;
-  color: var(--accent, #d4a574);
+  color: var(--accent-text, #d4a574);
 }
 
 .sp-close {
@@ -150,7 +150,7 @@ function pickSurface(v: SurfaceState) {
 }
 .sp-close:hover {
   background: rgba(var(--accent-rgb), 0.18);
-  color: var(--accent, #d4a574);
+  color: var(--accent-text, #d4a574);
 }
 
 .sp-group + .sp-group {

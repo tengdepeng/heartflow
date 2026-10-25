@@ -129,7 +129,7 @@ function open(id: string) {
 }
 
 .bl-dir {
-  color: var(--accent, #d4a574);
+  color: var(--accent-text, #d4a574);
   font-weight: var(--hf-fw-semibold);
 }
 

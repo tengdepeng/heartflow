@@ -278,7 +278,7 @@ function trendArrow(t: string): string {
 .mvp-block-label {
   font-size: var(--hf-f-xs);
   font-weight: var(--hf-fw-semibold);
-  color: var(--accent, #d4a574);
+  color: var(--accent-text, #d4a574);
 }
 .mvp-block-label--gap {
   margin-top: var(--hf-s-xs);
@@ -580,7 +580,7 @@ function trendArrow(t: string): string {
   background: var(--accent, #d4a574);
 }
 .mvp-trend-rate {
-  color: var(--accent, #d4a574);
+  color: var(--accent-text, #d4a574);
   min-width: 36px;
   text-align: right;
   font-variant-numeric: tabular-nums;

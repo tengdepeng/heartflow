@@ -264,6 +264,7 @@ const viewBox = '0 0 260 230'
 <style scoped>
 :root {
   --tlr-accent: var(--accent, #d4a574);
+  --tlr-accent-text: var(--accent-text, #d4a574);
   --tlr-border: var(--border-color, rgba(var(--accent-rgb), 0.12));
   --tlr-card: var(--bg-card, rgba(var(--bg-card-rgb), 0.6));
 }
@@ -282,7 +283,7 @@ const viewBox = '0 0 260 230'
   font-size: var(--hf-f-md);
   font-weight: var(--hf-fw-semibold);
   letter-spacing: 1px;
-  color: var(--tlr-accent);
+  color: var(--tlr-accent-text);
 }
 .tlr-sub {
   font-size: var(--hf-f-xs);
@@ -330,7 +331,7 @@ const viewBox = '0 0 260 230'
 .tlr-ov-cell b {
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-semibold);
-  color: var(--tlr-accent);
+  color: var(--tlr-accent-text);
 }
 
 .tlr-card {
@@ -373,7 +374,7 @@ const viewBox = '0 0 260 230'
 }
 .tlr-value {
   fill: rgba(var(--accent-text-rgb), 0.16);
-  stroke: var(--tlr-accent);
+  stroke: var(--tlr-accent-text);
   stroke-width: 1.5;
   stroke-linejoin: round;
 }
@@ -422,7 +423,7 @@ const viewBox = '0 0 260 230'
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
   background: var(--accent-dim, rgba(var(--accent-rgb), 0.2));
-  color: var(--tlr-accent);
+  color: var(--tlr-accent-text);
 }
 .tlr-emo-item {
   font-size: var(--hf-f-xs);
@@ -431,7 +432,7 @@ const viewBox = '0 0 260 230'
 .tlr-emo-item b { margin-left: var(--hf-s-xxs); }
 .tlr-emo-item b.is-rising { color: #8a9a7a; }
 .tlr-emo-item b.is-falling { color: #c46a5a; }
-.tlr-emo-item b.is-stable { color: var(--tlr-accent); }
+.tlr-emo-item b.is-stable { color: var(--tlr-accent-text); }
 .tlr-emo-rows { display: flex; flex-direction: column; gap: var(--hf-s-xs); }
 .tlr-emo-row {
   display: flex;
