@@ -19,7 +19,7 @@ vi.mock('../../../engine/storage', () => ({
   },
 }))
 
-import { useEyeCare, EYE_PRESETS } from '../eye-care'
+import { useEyeCare, EYE_PRESETS, isInWindow, useEyeCareScheduler } from '../eye-care'
 import { useWhiteNoise, NOISE_SCENES } from '../white-noise'
 
 describe('护眼模式 eye-care', () => {
@@ -151,5 +151,95 @@ describe('白噪音 white-noise', () => {
     api.stopAll()
     expect(api.playing.value).toBe(false)
     expect(api.currentSceneId.value).toBeNull()
+  })
+})
+
+// ============================================================
+// 第10类安全护眼借鉴点④：定时启停（自定义时间窗口）
+// 对照借鉴文档「定时启停（自定义/日出日落）」——本实现为本地纯计算窗口。
+// ============================================================
+describe('护眼定时启停', () => {
+  let schedHandle: { stop: () => void } | null = null
+
+  describe('isInWindow 纯函数', () => {
+    const mk = (h: number, m = 0) => new Date(2026, 5, 15, h, m)
+    it('同日窗口 [09:00,17:00)：起含止不含', () => {
+      expect(isInWindow(mk(8, 59), '09:00', '17:00')).toBe(false)
+      expect(isInWindow(mk(9, 0), '09:00', '17:00')).toBe(true)
+      expect(isInWindow(mk(12, 0), '09:00', '17:00')).toBe(true)
+      expect(isInWindow(mk(17, 0), '09:00', '17:00')).toBe(false)
+      expect(isInWindow(mk(18, 0), '09:00', '17:00')).toBe(false)
+    })
+    it('跨午夜窗口 [22:00,07:00]：自动识别次日', () => {
+      expect(isInWindow(mk(21, 59), '22:00', '07:00')).toBe(false)
+      expect(isInWindow(mk(22, 0), '22:00', '07:00')).toBe(true)
+      expect(isInWindow(mk(23, 30), '22:00', '07:00')).toBe(true)
+      expect(isInWindow(mk(0, 30), '22:00', '07:00')).toBe(true)
+      expect(isInWindow(mk(6, 59), '22:00', '07:00')).toBe(true)
+      expect(isInWindow(mk(7, 0), '22:00', '07:00')).toBe(false)
+      expect(isInWindow(mk(12, 0), '22:00', '07:00')).toBe(false)
+    })
+    it('起止相同视为关闭（避免常开）', () => {
+      expect(isInWindow(mk(0, 0), '08:00', '08:00')).toBe(false)
+    })
+  })
+
+  describe('定时启停 API 与自动开关', () => {
+    beforeEach(() => {
+      vi.useFakeTimers()
+      vi.setSystemTime(new Date(2026, 5, 15, 23, 30))
+    })
+    afterEach(() => {
+      // 必停全局调度器，避免模块级单例 interval 泄漏到其它用例
+      schedHandle?.stop()
+      schedHandle = null
+      vi.useRealTimers()
+    })
+
+    it('setSchedule* 持久化，且窗口内自动开启护眼', () => {
+      const api = useEyeCare()
+      api.reset()
+      api.setScheduleEnabled(true)
+      api.setScheduleStart('22:00')
+      api.setScheduleEnd('07:00')
+      expect(api.scheduleEnabled.value).toBe(true)
+      expect(api.scheduleStart.value).toBe('22:00')
+      expect(api.scheduleEnd.value).toBe('07:00')
+      expect(store['hf:eye_care_schedule']).toMatchObject({ enabled: true, start: '22:00', end: '07:00' })
+      // 23:30 落在 22:00–07:00 窗口内 → 自动开启
+      expect(api.enabled.value).toBe(true)
+    })
+
+    it('窗口外不自动开启（保持关闭）', () => {
+      vi.setSystemTime(new Date(2026, 5, 15, 12, 0))
+      const api = useEyeCare()
+      api.reset()
+      api.setScheduleEnabled(true)
+      api.setScheduleStart('22:00')
+      api.setScheduleEnd('07:00')
+      expect(api.enabled.value).toBe(false)
+    })
+
+    it('关闭定时则不改动 enabled', () => {
+      const api = useEyeCare()
+      api.reset()
+      api.setScheduleEnabled(false)
+      api.setScheduleStart('22:00')
+      api.setScheduleEnd('07:00')
+      // scheduleEnabled=false → tick 早退，enabled 维持 reset 后的 false
+      expect(api.enabled.value).toBe(false)
+    })
+
+    it('useEyeCareScheduler 返回可停止句柄且单例安全', () => {
+      schedHandle = useEyeCareScheduler()
+      expect(typeof schedHandle.stop).toBe('function')
+      // 再次调用不应抛错（模块级 schedTimer 已非 null，单例保护）
+      expect(() => useEyeCareScheduler()).not.toThrow()
+      schedHandle.stop()
+      schedHandle = null
+      // 停止后可安全重启
+      const h2 = useEyeCareScheduler()
+      h2.stop()
+    })
   })
 })

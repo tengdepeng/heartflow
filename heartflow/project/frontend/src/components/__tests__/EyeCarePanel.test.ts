@@ -76,4 +76,20 @@ describe('EyeCarePanel 护眼模式', () => {
     expect(wrapper.text()).toContain('60')
     expect(kvStore()['hf:eye_care'].blueLight).toBe(60)
   })
+
+  it('定时启停块渲染并勾选持久化（第10类借鉴点④）', async () => {
+    const wrapper = await mountPanel()
+    // 标题与说明可见
+    expect(wrapper.text()).toContain('定时启停')
+    expect(wrapper.text()).toContain('本地计算，不联网')
+    // 启用复选框 + 起止两个时间输入存在
+    const checkbox = wrapper.find('input[type="checkbox"]')
+    expect(checkbox.exists()).toBe(true)
+    const times = wrapper.findAll('input[type="time"]')
+    expect(times).toHaveLength(2)
+    // 勾选启用 → 持久化到 hf:eye_care_schedule
+    await checkbox.setValue(true)
+    await wrapper.vm.$nextTick()
+    expect(kvStore()['hf:eye_care_schedule']).toMatchObject({ enabled: true })
+  })
 })

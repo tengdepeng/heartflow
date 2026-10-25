@@ -351,6 +351,7 @@ import { useDigitalSabbath } from './composables/useDigitalSabbath'
 import { useLongDormancy } from './composables/useLongDormancy'
 import { useRustShortcutEvents } from './composables/useRustShortcutEvents'
 import { useNotificationScheduler } from './composables/useNotificationScheduler'
+import { useEyeCareScheduler } from './modules/guard/eye-care'
 import { initAppearance } from './modules/customization/useAppearance'
 import { ROUTE_TRANSITION_DONE_KEY } from './composables/useViewEntrance'
 import { useConfig } from './resonance/bridges/config'
@@ -384,6 +385,8 @@ const nightOverride = ref(false)
 useRustShortcutEvents()
 // H12: 定时桌面提醒调度器（宪法门控 isOsNotificationBlocked() 默认 true，用户显式开启后才发）
 useNotificationScheduler()
+// 第10类安全护眼借鉴点④：护眼定时启停调度器（本地计算零网络，守宪法第1条本地私有）
+useEyeCareScheduler()
 // 监听 html.night-dim-override class 变化 → 同步到 Vue 响应式
 let _nightOverrideMo: MutationObserver | null = null
 if (typeof document !== 'undefined') {

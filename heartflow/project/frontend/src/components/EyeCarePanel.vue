@@ -44,6 +44,24 @@
         <span class="ec-slider-val">{{ brightness }}</span>
       </div>
     </div>
+
+    <div class="ec-block">
+      <span class="ec-block-label">定时启停（自定义时间窗口）</span>
+      <div class="ec-row ec-wrap">
+        <label class="ec-check">
+          <input type="checkbox" :checked="scheduleEnabled" @change="onSchedEnabled" />
+          启用定时
+        </label>
+        <span class="ec-slider-label">起</span>
+        <input type="time" :value="scheduleStart" @input="onSchedStart" />
+        <span class="ec-slider-label">止</span>
+        <input type="time" :value="scheduleEnd" @input="onSchedEnd" />
+      </div>
+      <p class="ec-hint">
+        窗口内自动开启护眼（本地计算，不联网，守宪法第1条本地私有）。例如 22:00–07:00
+        覆盖夜间；跨午夜窗口自动识别。护眼强度由上方微调决定。
+      </p>
+    </div>
   </section>
 </template>
 
@@ -56,6 +74,9 @@ const {
   blueLight,
   grayscale,
   brightness,
+  scheduleEnabled,
+  scheduleStart,
+  scheduleEnd,
   load,
   toggleEnabled,
   setBlueLight,
@@ -63,6 +84,9 @@ const {
   setBrightness,
   applyPreset,
   reset,
+  setScheduleEnabled,
+  setScheduleStart,
+  setScheduleEnd,
 } = useEyeCare()
 
 onMounted(() => load())
@@ -75,6 +99,15 @@ function onGrayscale(e: Event) {
 }
 function onBrightness(e: Event) {
   setBrightness(Number((e.target as HTMLInputElement).value))
+}
+function onSchedEnabled(e: Event) {
+  setScheduleEnabled((e.target as HTMLInputElement).checked)
+}
+function onSchedStart(e: Event) {
+  setScheduleStart((e.target as HTMLInputElement).value)
+}
+function onSchedEnd(e: Event) {
+  setScheduleEnd((e.target as HTMLInputElement).value)
 }
 </script>
 
@@ -199,5 +232,42 @@ function onBrightness(e: Event) {
   font-size: var(--hf-f-sm);
   color: var(--text-high);
   font-variant-numeric: tabular-nums;
+}
+/* 定时启停块样式 */
+.ec-check {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--hf-s-xs);
+  font-size: var(--hf-f-xs);
+  color: var(--text-medium);
+  cursor: pointer;
+}
+.ec-check input[type='checkbox'] {
+  accent-color: var(--accent);
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  cursor: pointer;
+}
+.ec-row input[type='time'] {
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
+  border: 1px solid var(--border);
+  background: var(--bg-surface);
+  color: var(--text-high);
+  font-size: var(--hf-f-xs);
+  cursor: pointer;
+}
+.ec-hint {
+  margin: var(--hf-s-sm) 0 0;
+  font-size: var(--hf-f-xxs);
+  line-height: 1.6;
+  color: var(--text-dim);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ec-chip,
+  .ec-btn {
+    transition: none;
+  }
 }
 </style>
