@@ -99,7 +99,7 @@ function applyCustom() {
 }
 .csp-head { margin-bottom: var(--hf-s-md); }
 .csp-title { margin: 0; font-size: var(--hf-f-md); }
-.csp-sub { margin: var(--hf-s-xxs) 0 0; font-size: var(--hf-f-xs); color: var(--hf-text-muted); }
+.csp-sub { margin: var(--hf-s-xxs) 0 0; font-size: var(--hf-f-xs); color: var(--text-bright); }
 .csp-current { display: flex; align-items: center; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-md); font-size: var(--hf-f-sm); }
 .csp-current-label { color: var(--hf-text-muted); }
 .csp-current-value { font-weight: var(--hf-fw-semibold); color: var(--hf-primary); }

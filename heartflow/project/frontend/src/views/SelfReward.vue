@@ -340,7 +340,7 @@ onMounted(() => { evaluate() })
 .sr-stat-num--pending { color: #8a857a; }
 .sr-stat-num--ready { color: #e8c060; }
 .sr-stat-num--done { color: #8a9a7a; }
-.sr-stat-label { font-size: 0.72rem; color: var(--text-muted, rgba(var(--text-primary-rgb), 0.44)); letter-spacing: 0.08em; }
+.sr-stat-label { font-size: 0.72rem; color: var(--text-bright); letter-spacing: 0.08em; }
 
 .sr-new-entry { margin-bottom: 2rem; }
 .sr-toggle-btn { display: flex; align-items: center; gap: 0.5rem; margin: 0 auto; padding: 0.6rem 1.4rem; background: rgba(232,192,96,0.08); border: 1px solid rgba(232,192,96,0.25); border-radius: var(--hf-r-pill); color: var(--accent, #d4a574); font-size: 0.88rem; cursor: pointer; transition: all var(--hf-motion-md); }

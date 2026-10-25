@@ -154,7 +154,7 @@ refresh()
 .cvp-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--hf-s-md); margin-bottom: var(--hf-s-md); }
 .cvp-title-wrap { display: flex; flex-direction: column; gap: var(--hf-s-xxs); }
 .cvp-title { font-size: var(--hf-f-sm); letter-spacing: 2px; color: var(--text-high, rgba(var(--text-primary-rgb), 0.88)); }
-.cvp-sub { font-size: var(--hf-f-xs); color: rgba(var(--accent-rgb), 0.45); }
+.cvp-sub { font-size: var(--hf-f-xs); color: var(--text-bright); }
 .cvp-tag { font-size: var(--hf-f-xs); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-md); white-space: nowrap; }
 
 .cvp-empty { padding: var(--hf-s-sm) 0 var(--hf-s-xs); }
