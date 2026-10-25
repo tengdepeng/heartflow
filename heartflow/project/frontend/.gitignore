@@ -39,3 +39,7 @@ pnpm-debug.log*
 
 # tauri
 src-tauri/target/
+
+# 跨端 wire format 验证的临时产物（esbuild 打包前端实现供 Node 侧 import）
+audit/vault_cipher_probe.mjs
+audit/_*.json
