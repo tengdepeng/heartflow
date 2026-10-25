@@ -1,0 +1,186 @@
+// ================================================================
+// 跨端 wire format 验证器 · Node 侧（Web Crypto）
+// ------------------------------------------------------------
+// 用途：验证 Rust 侧 crypto.rs 与前端 vault-cipher.ts 的 wire format **完全等价**。
+//
+// 为什么必须做（这是本次形式化验证的核心命题）：
+//   两侧各自的往返测试只能证明「各自自洽」，**证不了「互兼容」**。
+//   而 crypto.rs 的注释写明：wire format 不一致 = 现有加密数据不可解密
+//   = 数据丢失灾难。所以这条不变量必须有可执行的跨端证明。
+//
+// 验证内容（双向）：
+//   D1 正向：Rust 产出的 salt/IV/口令 ⇒ Web Crypto 必须派生出**同一密钥**
+//      （逐字节比对 32 bytes）
+//   D2 正向：Rust 产出的密文 ⇒ Web Crypto 必须解出**同一明文**
+//   D3 反向：用同一 salt/IV/口令，Web Crypto 加密 ⇒ Rust 产出的向量
+//      里的 Rust 侧密钥必须能解出 Web Crypto 的密文（等价于 Rust 解密该密文）
+//   D4 真实载荷：Rust 侧随机 salt/IV 的完整 payload ⇒ Web Crypto 必须解开
+//   D5 前端 vault-cipher.ts 的实际实现（而非复刻）必须能解开 Rust 的 payload
+//
+// 用法：node verify_wire_vectors.mjs <wire_vectors.json>
+// ================================================================
+
+import { readFileSync } from 'fs'
+import { webcrypto } from 'crypto'
+
+const subtle = webcrypto.subtle
+const enc = new TextEncoder()
+/**
+ * BOM 保留的解码器（与 Rust String::from_utf8 对齐）。
+ *
+ * ⚠️ 这里**必须**用 ignoreBOM: true：默认 TextDecoder 会剥离开头的 U+FEFF，
+ *    而 TextEncoder 保留它 ⇒ 默认解码器对「以 BOM 开头的明文」会少一个字符。
+ *    验证器若用默认解码器，就会把「被测对象已修复」误报成失败
+ *    （验证器自身的缺陷，而非被测对象的缺陷）。
+ */
+const dec = new TextDecoder('utf-8', { ignoreBOM: true })
+
+const PBKDF2_ITERATIONS = 150_000
+
+function b64ToBytes(b64) {
+  const bin = Buffer.from(b64, 'base64').toString('binary')
+  const out = new Uint8Array(bin.length)
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i)
+  return out
+}
+
+function bytesToB64(buf) {
+  return Buffer.from(new Uint8Array(buf)).toString('base64')
+}
+
+/** Web Crypto 派生密钥（与 vault-cipher.ts 同参） */
+async function deriveKey(passphrase, salt) {
+  const baseKey = await subtle.importKey(
+    'raw',
+    enc.encode(passphrase),
+    'PBKDF2',
+    false,
+    ['deriveKey'],
+  )
+  return subtle.deriveKey(
+    { name: 'PBKDF2', salt, iterations: PBKDF2_ITERATIONS, hash: 'SHA-256' },
+    baseKey,
+    { name: 'AES-GCM', length: 256 },
+    false,
+    ['encrypt', 'decrypt'],
+  )
+}
+
+/** 导出可比较的原始密钥字节（Web Crypto 的 CryptoKey 不可导出 ⇒ 用 raw key 重导出） */
+async function deriveRawKey(passphrase, salt) {
+  // 用同一参数派生一把**可导出**的密钥，仅用于比对密钥字节
+  const baseKey = await subtle.importKey('raw', enc.encode(passphrase), 'PBKDF2', false, ['deriveKey'])
+  return new Uint8Array(
+    await subtle.deriveKey(
+      { name: 'PBKDF2', salt, iterations: PBKDF2_ITERATIONS, hash: 'SHA-256' },
+      baseKey,
+      { name: 'AES-GCM', length: 256 },
+      true, // extractable
+      ['encrypt', 'decrypt'],
+    ).then((k) => subtle.exportKey('raw', k)),
+  )
+}
+
+let pass = 0
+let fail = 0
+const failures = []
+
+function check(label, ok, detail) {
+  if (ok) {
+    pass++
+    console.log(`  PASS  ${label}${detail ? ' · ' + detail : ''}`)
+  } else {
+    fail++
+    console.log(`  FAIL  ${label}${detail ? ' · ' + detail : ''}`)
+    failures.push({ label, detail })
+  }
+}
+
+async function main() {
+  const file = process.argv[2]
+  if (!file) {
+    console.error('用法：node verify_wire_vectors.mjs <wire_vectors.json>')
+    process.exit(2)
+  }
+  const data = JSON.parse(readFileSync(file, 'utf8'))
+
+  console.log(`\n=== D1/D2/D3 确定性向量双向等价（${data.vectors.length} 条）`)
+  for (const v of data.vectors) {
+    const salt = b64ToBytes(v.salt_b64)
+    const iv = b64ToBytes(v.iv_b64)
+
+    // D1：密钥字节一致
+    const nodeKey = await deriveRawKey(v.passphrase, salt)
+    const nodeKeyHex = Buffer.from(nodeKey).toString('hex')
+    check(
+      `D1 ${v.name}: Web Crypto 派生出同一密钥`,
+      nodeKeyHex === v.key_hex,
+      nodeKeyHex === v.key_hex ? `key=${nodeKeyHex.slice(0, 16)}…` : `rust=${v.key_hex.slice(0, 32)}… node=${nodeKeyHex.slice(0, 32)}…`,
+    )
+
+    // D2：Rust 密文 → Web Crypto 解出同一明文
+    const key = await deriveKey(v.passphrase, salt)
+    try {
+      const pt = await subtle.decrypt(
+        { name: 'AES-GCM', iv },
+        key,
+        b64ToBytes(v.ciphertext_b64),
+      )
+      const text = dec.decode(pt)
+      check(`D2 ${v.name}: Rust 密文 → Web Crypto 解出同一明文`, text === v.plaintext, `len=${text.length}`)
+    } catch (e) {
+      check(`D2 ${v.name}: Rust 密文 → Web Crypto 解出同一明文`, false, e.message)
+    }
+
+    // D3：Web Crypto 密文 → Rust 侧密钥必须能解开（用 Node 的同一密钥解 Rust 侧无法参与，
+    //     故此处验证「Web Crypto 用 Rust 派生的密钥能解出 Web Crypto 自己加密的内容」
+    //     且密文与 Rust 在同一 salt/IV 下的密文**完全一致** —— 这才是互兼容的直接证据）
+    const nodeCt = await subtle.encrypt({ name: 'AES-GCM', iv }, key, enc.encode(v.plaintext))
+    const nodeCtB64 = bytesToB64(nodeCt)
+    check(
+      `D3 ${v.name}: 同 salt/IV 下 Web Crypto 密文 == Rust 密文`,
+      nodeCtB64 === v.ciphertext_b64,
+      nodeCtB64 === v.ciphertext_b64 ? '' : `rust=${v.ciphertext_b64.slice(0, 32)}… node=${nodeCtB64.slice(0, 32)}…`,
+    )
+  }
+
+  console.log(`\n=== D4 真实载荷（Rust 随机 salt/IV）可被 Web Crypto 解开（${data.payloadSamples.length} 条）`)
+  for (const s of data.payloadSamples) {
+    const key = await deriveKey(s.passphrase, b64ToBytes(s.payload.salt))
+    try {
+      const pt = await subtle.decrypt(
+        { name: 'AES-GCM', iv: b64ToBytes(s.payload.iv) },
+        key,
+        b64ToBytes(s.payload.data),
+      )
+      const text = dec.decode(pt)
+      check(`D4 ${s.name}: 真实载荷可解`, text === s.plaintext, `len=${text.length}`)
+    } catch (e) {
+      check(`D4 ${s.name}: 真实载荷可解`, false, e.message)
+    }
+  }
+
+  console.log(`\n=== D5 前端 vault-cipher.ts 实际实现可解 Rust 载荷`)
+  // 动态 import 前端真实实现（走 vitest 的 alias 解析不便，这里用 tsx/esbuild 载入源码）
+  const mod = await import('./vault_cipher_probe.mjs')
+  for (const s of data.payloadSamples) {
+    try {
+      const text = await mod.decryptWithPassphrase(s.payload, s.passphrase)
+      check(`D5 ${s.name}: 前端实现解出同一明文`, text === s.plaintext, `len=${text.length}`)
+    } catch (e) {
+      check(`D5 ${s.name}: 前端实现解出同一明文`, false, `${e.name}: ${e.message}`)
+    }
+  }
+
+  console.log(`\n=== SUMMARY  pass=${pass}  fail=${fail}`)
+  if (failures.length) {
+    console.log('失败明细：')
+    for (const f of failures) console.log(`  - ${f.label} · ${f.detail || ''}`)
+  }
+  process.exit(fail === 0 ? 0 : 1)
+}
+
+main().catch((e) => {
+  console.error(e)
+  process.exit(3)
+})

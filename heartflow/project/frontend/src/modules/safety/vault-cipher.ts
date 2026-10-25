@@ -10,6 +10,10 @@
 // 也与 crypto-guard 的 Web Crypto 封装保持同处。
 // ============================================================
 
+// BOM 保留语义的 UTF-8 解码（跨端 fuzz 验证发现：默认 TextDecoder 会剥离 BOM，
+// 导致以 BOM 开头的文本在加密→解密往返中静默丢首字符，且与 Rust 侧不一致）
+import { decodeUtf8PreservingBom } from './utf8-codec'
+
 const PBKDF2_ITERATIONS = 150_000
 const SALT_BYTES = 16
 const IV_BYTES = 12
@@ -41,6 +45,23 @@ function b64ToBytes(b64: string): Uint8Array {
   const out = new Uint8Array(bin.length)
   for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i)
   return out
+}
+
+/**
+ * 安全解码 base64：非法输入时抛 VaultDecryptError（而非 atob 的 DOMException）。
+ *
+ * ⚠️ 错误面契约（跨端 fuzz 验证，2026-10-25）：
+ *   Rust 侧 decrypt_with_passphrase 对**任何**失败统一返回 "VAULT_DECRYPT_FAILED"，
+ *   前端必须同构——否则跨端调用方（备份恢复、跨端配对）无法用统一方式判失败：
+ *   畸形 base64 若抛 DOMException('Invalid character')，既与 Rust 不一致，
+ *   也泄漏了底层实现细节。
+ */
+function b64ToBytesSafe(b64: string): Uint8Array {
+  try {
+    return b64ToBytes(b64)
+  } catch {
+    throw new VaultDecryptError()
+  }
 }
 
 async function deriveKey(passphrase: string, salt: Uint8Array): Promise<CryptoKey> {
@@ -89,14 +110,14 @@ export async function decryptWithPassphrase(
   payload: VaultCipherPayload,
   passphrase: string,
 ): Promise<string> {
-  const key = await deriveKey(passphrase, b64ToBytes(payload.salt))
+  const key = await deriveKey(passphrase, b64ToBytesSafe(payload.salt))
   try {
     const plaintext = await crypto.subtle.decrypt(
-      { name: 'AES-GCM', iv: b64ToBytes(payload.iv) },
+      { name: 'AES-GCM', iv: b64ToBytesSafe(payload.iv) },
       key,
-      b64ToBytes(payload.data),
+      b64ToBytesSafe(payload.data),
     )
-    return new TextDecoder().decode(plaintext)
+    return decodeUtf8PreservingBom(plaintext)
   } catch {
     throw new VaultDecryptError()
   }

@@ -15,6 +15,9 @@ import {
   decryptWithPassphrase,
   VaultCipherPayload,
 } from './vault-cipher'
+// BOM 保留语义的 UTF-8 解码（跨端 fuzz 验证：默认 TextDecoder 剥离 BOM，
+// 会让以 BOM 开头的明文在往返中静默丢首字符，且与 Rust 侧不一致）
+import { decodeUtf8PreservingBom } from './utf8-codec'
 
 const SALT_BYTES = 16
 const IV_BYTES = 12
@@ -58,7 +61,7 @@ export async function decryptWithDeviceKey(payload: VaultCipherPayload, key: Cry
     key,
     b64ToBytes(payload.data),
   )
-  return new TextDecoder().decode(pt)
+  return decodeUtf8PreservingBom(pt)
 }
 
 /** 整库加密：同一明文同时用口令（primary）与设备密钥（device）加密，落盘为信封。 */

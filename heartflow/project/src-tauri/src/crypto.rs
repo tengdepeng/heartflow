@@ -68,12 +68,27 @@ pub fn gen_iv_b64() -> String {
 }
 
 /// PBKDF2-SHA256 派生密钥（32 bytes），与前端 deriveKey 行为一致
-pub fn derive_key_pbkdf2(passphrase: &str, salt_b64: &str) -> Result<[u8; KEY_BYTES], String> {
-    let salt = STANDARD.decode(salt_b64).map_err(|e| format!("salt base64 解码失败: {}", e))?;
+///
+/// `iterations` 参数仅供测试/模糊测试降低开销使用；
+/// 生产路径一律走下方固定 150_000 的 `derive_key_pbkdf2`，
+/// 以保证与前端 vault-cipher.ts 的 wire format 严格一致。
+pub fn derive_key_pbkdf2_with_iterations(
+    passphrase: &str,
+    salt_b64: &str,
+    iterations: u32,
+) -> Result<[u8; KEY_BYTES], String> {
+    let salt = STANDARD
+        .decode(salt_b64)
+        .map_err(|e| format!("salt base64 解码失败: {}", e))?;
     let mut key = [0u8; KEY_BYTES];
     // pbkdf2_hmac 返回 ()，不返回 Result（HMAC 派生不会失败）
-    pbkdf2::pbkdf2_hmac::<Sha256>(passphrase.as_bytes(), &salt, PBKDF2_ITERATIONS, &mut key);
+    pbkdf2::pbkdf2_hmac::<Sha256>(passphrase.as_bytes(), &salt, iterations, &mut key);
     Ok(key)
+}
+
+/// PBKDF2-SHA256 派生密钥（32 bytes），与前端 deriveKey 行为一致（150K 迭代）
+pub fn derive_key_pbkdf2(passphrase: &str, salt_b64: &str) -> Result<[u8; KEY_BYTES], String> {
+    derive_key_pbkdf2_with_iterations(passphrase, salt_b64, PBKDF2_ITERATIONS)
 }
 
 /// AES-GCM-256 加密（密钥 32 bytes, IV 12 bytes, 明文 UTF-8 字符串）
@@ -104,6 +119,44 @@ pub fn decrypt_aes_gcm(key: &[u8; KEY_BYTES], iv_b64: &str, ciphertext_b64: &str
     String::from_utf8(pt).map_err(|_| "VAULT_DECRYPT_FAILED".to_string())
 }
 
+/// 跨端 wire format 验证向量（确定性）。
+///
+/// 固定 salt / IV / 口令 ⇒ 固定密钥 ⇒ 固定密文。前端 vault-cipher.ts 用
+/// Web Crypto（PBKDF2-SHA256 + AES-GCM-256）必须解出**完全相同**的明文；
+/// 反向（前端加密 → Rust 解密）亦然。
+///
+/// 这是「Rust 与前端加密数据完全兼容」这条不变量的可执行表述 ——
+/// 注释里写明「不一致 = 现有加密数据不可解密 = 数据丢失灾难」，
+/// 光靠两侧各自的往返测试**证不了**它（两侧可以各自自洽却互不兼容）。
+///
+/// 字段：
+///   - salt_b64 / iv_b64：固定（供前端复现同一密钥与非）
+///   - key_hex：Rust 侧 PBKDF2 派生出的密钥（前端应派生出同一密钥）
+///   - ciphertext_b64：Rust 侧 AES-GCM 密文（前端应解出 plaintext）
+///   - plaintext：明文
+pub struct WireVector {
+    pub salt_b64: String,
+    pub iv_b64: String,
+    pub key_hex: String,
+    pub ciphertext_b64: String,
+    pub plaintext: String,
+    pub passphrase: String,
+}
+
+/// 生成一条确定性 wire format 验证向量（生产参数：PBKDF2 150K 迭代）。
+pub fn wire_vector(passphrase: &str, salt_b64: &str, iv_b64: &str, plaintext: &str) -> Result<WireVector, String> {
+    let key = derive_key_pbkdf2(passphrase, salt_b64)?;
+    let ciphertext_b64 = encrypt_aes_gcm(&key, iv_b64, plaintext)?;
+    Ok(WireVector {
+        salt_b64: salt_b64.to_string(),
+        iv_b64: iv_b64.to_string(),
+        key_hex: key.iter().map(|b| format!("{:02x}", b)).collect(),
+        ciphertext_b64,
+        plaintext: plaintext.to_string(),
+        passphrase: passphrase.to_string(),
+    })
+}
+
 /// 完整的口令加密流程（与前端 encryptWithPassphrase 等价）
 pub fn encrypt_with_passphrase(plaintext: &str, passphrase: &str) -> Result<VaultCipherPayload, String> {
     let salt_b64 = gen_salt_b64();
@@ -119,8 +172,17 @@ pub fn encrypt_with_passphrase(plaintext: &str, passphrase: &str) -> Result<Vaul
 }
 
 /// 完整的口令解密流程（与前端 decryptWithPassphrase 等价）
+///
+/// ⚠️ 错误面契约（fuzz 发现并修复，2026-10-25）：
+///   任何失败（含 salt/iv/密文畸形、口令错误、密文被篡改）**必须**统一返回
+///   "VAULT_DECRYPT_FAILED"，与前端 VaultDecryptError 完全同构。
+///   此前 derive_key_pbkdf2 的 base64 解码错误会直接冒泡成
+///   "salt base64 解码失败: Invalid symbol 61, offset 5." —— 既泄漏了
+///   内部错误细节（base64 解码器的 offset），又与前端错误面不一致
+///   （前端抛 VaultDecryptError('VAULT_DECRYPT_FAILED')），
+///   跨端调用方无法用统一方式判失败。
 pub fn decrypt_with_passphrase(payload: &VaultCipherPayload, passphrase: &str) -> Result<String, String> {
-    let key = derive_key_pbkdf2(passphrase, &payload.salt)?;
+    let key = derive_key_pbkdf2(passphrase, &payload.salt).map_err(|_| "VAULT_DECRYPT_FAILED".to_string())?;
     decrypt_aes_gcm(&key, &payload.iv, &payload.data)
 }
 

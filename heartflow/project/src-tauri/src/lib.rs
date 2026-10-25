@@ -19,16 +19,22 @@ use tauri_plugin_autostart::MacosLauncher;
 
 mod backup;
 mod batch;
-mod crypto;
+pub mod crypto;
 mod gateway;
 mod graph;
-mod index;
+pub mod index;
 mod sense;
 mod storage;
 mod touchpoints;
 mod window_sense;
 #[cfg(desktop)]
 mod shortcuts;
+
+// 模糊测试 harness（仅测试构建；生产二进制不含此模块）
+// 目标：对「不可信输入 → 纯函数」的边界做确定性随机探索，断言安全与契约不变量。
+// 见 src/fuzz.rs 顶部说明（为何零外部依赖、为何不用 cargo-fuzz/proptest）。
+#[cfg(test)]
+mod fuzz;
 
 /// 退出主窗时是否缩小为 aura 美化层（保活）。由前端 aura:exit-to-aura
 /// 经 set_exit_to_aura 命令同步；默认 true（与前端 KV 默认值一致）。

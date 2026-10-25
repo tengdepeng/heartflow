@@ -12,9 +12,21 @@ export function getLocalDateKey(date: Date = new Date()): string {
   // 与同文件 getLocalMonthKey 的 NaN 防御保持一致。
   if (!(date instanceof Date) || Number.isNaN(date.getTime())) return ''
   const year = date.getFullYear()
+  // 年份必须落在 [1, 9999]：日期键是**定长 4 位**的 'YYYY-MM-DD'，
+  // 消费方大量依赖它的字典序 == 时间序（timeline-index / guided-meditation /
+  // productivity-prediction / Timeline.vue 等直接 .sort()）。
+  //   - 公元 999 年 → getFullYear() 返回 999 → '999-12-31'（3 位），
+  //     变长字典序下 '999-12-31' > '1000-01-01' ⇒ 排序错乱。
+  //   - 公元 10000 年 → '10000-01-01'（5 位），同样破坏定长与排序。
+  //   - 负年份（公元前）→ '-00001'，带符号更无法与定长键比较。
+  // 这些都在业务日期区间之外，故与 Invalid Date 同构地「显式失效」返回空串，
+  // 而不是产出一个会静默错排的键。
+  // ⚠️ 不可改成补零到更长宽度：那会让存量 4 位键（'2026-10-25'）与新键
+  //    宽度不一致，字典序依旧错，且历史数据全部失配。
+  if (year < 1 || year > 9999) return ''
   const month = String(date.getMonth() + 1).padStart(2, '0')
   const day = String(date.getDate()).padStart(2, '0')
-  return `${year}-${month}-${day}`
+  return `${String(year).padStart(4, '0')}-${month}-${day}`
 }
 
 /**
@@ -34,7 +46,11 @@ export function getLocalMonthKey(input: Date | string | number = new Date()): st
   if (input === null || input === undefined || input === '') return ''
   const d = input instanceof Date ? input : new Date(input)
   if (Number.isNaN(d.getTime())) return ''
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`
+  // 年份必须落在 [1, 9999]：月份键是定长 'YYYY-MM'，消费方（BudgetPanel 等）
+  // 依赖其字典序 == 时间序；区间外显式失效（理由同 getLocalDateKey）。
+  const year = d.getFullYear()
+  if (year < 1 || year > 9999) return ''
+  return `${String(year).padStart(4, '0')}-${String(d.getMonth() + 1).padStart(2, '0')}`
 }
 
 /**
