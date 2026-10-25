@@ -101,6 +101,20 @@ describe('DeskSpaces · 桌面收纳空间', () => {
     expect(w.find('.ds-empty').exists()).toBe(true)
   })
 
+  it('移除按钮是打开按钮的兄弟节点，而非嵌套其中（避免非法 button>button）', async () => {
+    const w = await prepare()
+    await w.find('.ds-new').trigger('click')
+    await w.findAll('.ds-pick')[0].trigger('click')
+    expect(w.findAll('.ds-item').length).toBe(1)
+
+    // 移除按钮（.ds-item-out）不能是 .ds-item 的子元素
+    expect(w.find('.ds-item').find('.ds-item-out').exists()).toBe(false)
+    // 二者应是同一 .ds-cell-wrap 下的兄弟
+    const wrap = w.find('.ds-item').element.parentElement
+    expect(wrap?.classList.contains('ds-cell-wrap')).toBe(true)
+    expect(wrap?.querySelector('.ds-item-out') !== null).toBe(true)
+  })
+
   it('改名与换图标即时生效，删除空间回到空桌面', async () => {
     const w = await prepare()
     await w.find('.ds-new').trigger('click')

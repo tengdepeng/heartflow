@@ -43,11 +43,13 @@
         </header>
 
         <div class="ds-grid">
-          <button v-for="it in items" :key="it.id" class="ds-item" :title="it.name" @click="go(it)">
-            <span class="ds-item-icon" :style="{ '--c': it.color }">{{ it.icon }}</span>
-            <span class="ds-item-name">{{ it.name }}</span>
-            <span class="ds-item-out" title="移出空间" @click.stop="takeOut(it)">✕</span>
-          </button>
+          <div v-for="it in items" :key="it.id" class="ds-cell-wrap">
+            <button class="ds-item" :title="it.name" @click="go(it)">
+              <span class="ds-item-icon" :style="{ '--c': it.color }">{{ it.icon }}</span>
+              <span class="ds-item-name">{{ it.name }}</span>
+            </button>
+            <button class="ds-item-out" :title="`移出「${it.name}」`" @click="takeOut(it)">✕</button>
+          </div>
           <p v-if="!items.length" class="ds-empty">
             这个空间还空着，点下面「收纳」，把常用的房间或电脑/手机里已装的 App 收进来。
           </p>
@@ -387,8 +389,9 @@ watch(() => route.query.desk, (id) => {
 .ds-grid {
   display: grid; grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); gap: var(--hf-s-sm);
 }
+.ds-cell-wrap { position: relative; }
 .ds-item {
-  position: relative; padding: var(--hf-s-md) var(--hf-s-xs) var(--hf-s-sm); border-radius: var(--hf-r-lg);
+  position: relative; width: 100%; padding: var(--hf-s-md) var(--hf-s-xs) var(--hf-s-sm); border-radius: var(--hf-r-lg);
   border: 1px solid rgba(150, 170, 210, .14); background: rgba(var(--hf-white-rgb), .035);
   color: inherit; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: var(--hf-s-xs);
   transition: transform calc(var(--hf-motion-sm) - 30ms) var(--hf-ease-base), border-color calc(var(--hf-motion-sm) - 30ms) var(--hf-ease-base), background calc(var(--hf-motion-sm) - 30ms) var(--hf-ease-base);
@@ -409,7 +412,7 @@ watch(() => route.query.desk, (id) => {
   position: absolute; top: 3px; right: var(--hf-s-xs); width: 18px; height: 18px; border-radius: var(--hf-r-xs);
   display: grid; place-items: center; font-size: var(--hf-f-micro); color: #8a94ad; opacity: 0;
 }
-.ds-item:hover .ds-item-out { opacity: 1; }
+.ds-cell-wrap:hover .ds-item-out { opacity: 1; }
 .ds-item-out:hover { background: rgba(220, 90, 90, .25); color: #ff9f9f; }
 .ds-empty { grid-column: 1 / -1; margin: var(--hf-s-md) 0; font-size: var(--hf-f-sm); opacity: .6; text-align: center; }
 /* 快捷方式创建失败的行内提示（不弹 toast，贴在面板里更易对照） */
