@@ -546,6 +546,26 @@ export const DEFAULT_CONFIG: AppConfig = {
   worldShell: structuredClone(DEFAULT_WORLDSHELL_CONFIG),
 }
 
+/**
+ * 顶层数组字段清单（迁移时需做类型归一）
+ *
+ * ⚠️ 用途：见 migrate() 末尾的「数组类型归一」注释 ——
+ *    `{...createDefaultSchema(), ...data}` 会用脏值覆盖默认的 `[]`，
+ *    任何非数组值都应在迁移出口归一为空数组。
+ *    新增数组型顶层字段时**必须**同步登记到这里，否则脏数据会漏过。
+ */
+const ARRAY_FIELDS = [
+  'sessions',
+  'crystals',
+  'carriers',
+  'advisors',
+  'emotions',
+  'notes',
+  'anchors',
+  'goals',
+  'scenePresets',
+] as const
+
 /** 默认存储结构 */
 function createDefaultSchema(): StorageSchema {
   return {
@@ -590,8 +610,15 @@ function ensureConfigDefaults(config: AppConfig): void {
   }
 }
 
-/** 版本迁移 */
-function migrate(data: Partial<StorageSchema>): StorageSchema {
+/**
+ * 版本迁移
+ *
+ * ⚠️ 导出供「形式化模型检查」使用（audit/model_check.mjs + 本文件的属性测试）：
+ *    迁移链的不变量（幂等性 / 版本单调 / 键集不减 / 数据保全）需要被**穷举**验证，
+ *    而 migrate 原本是模块私有的，外部无法驱动。
+ *    导出是纯增量，不改变任何既有调用路径（调用方仍走 hydrate）。
+ */
+export function migrate(data: Partial<StorageSchema>): StorageSchema {
   let schema = { ...createDefaultSchema(), ...data }
 
   // 合并配置（属性级），确保旧存储合入新字段（如 advisorResetDate、astrolabe、lifecycle、advisor）
@@ -626,8 +653,14 @@ function migrate(data: Partial<StorageSchema>): StorageSchema {
   }
 
   // v1 → v2: 移除结晶数据中的 position 字段
-  if ((data.version ?? 0) < 2 && schema.crystals) {
+  //
+  // ⚠️ 属性测试发现并修复（2026-10-25）：原实现是 `if (version < 2 && schema.crystals)`
+  //    后直接 `.map()` —— 若存储里的 crystals 不是数组（文件被外部改坏 / 跨端同步
+  //    写入脏数据 / 手工编辑），会抛 `TypeError: schema.crystals.map is not a function`。
+  //    迁移是**读**用户存储的入口，一旦抛错 ⇒ 整个应用启动失败（白屏）。
+  if ((data.version ?? 0) < 2 && Array.isArray(schema.crystals)) {
     schema.crystals = schema.crystals.map(c => {
+      if (!c || typeof c !== 'object') return c
       const { position, ...rest } = c as any
       return rest
     })
@@ -701,6 +734,21 @@ function migrate(data: Partial<StorageSchema>): StorageSchema {
   // 无条件执行，覆盖已等于 SCHEMA_VERSION 但未经历迁移的存量数据。
   ensureConfigDefaults(schema.config)
 
+  // ---- 数组类型归一（无条件，与版本规则无关）----
+  //
+  // ⚠️ 属性测试发现并修复（2026-10-25）：`{...createDefaultSchema(), ...data}` 中
+  //    `...data` 会用**脏值覆盖**默认的 `[]`（如 crystals 被写成字符串）。
+  //    归一放在此处（所有版本规则之后）而非某条版本规则里，理由：
+  //    ① 这是**类型安全**问题，不是版本演进问题 —— 任何版本号的脏数据都该被归一；
+  //    ② 归一而非保留原值，避免畸形值被带进后续的存储写入（污染会固化）。
+  //    坏数据不该让应用起不来（白屏），也不该污染存储。
+  for (const key of ARRAY_FIELDS) {
+    const v = (schema as Record<string, unknown>)[key]
+    if (v !== undefined && v !== null && !Array.isArray(v)) {
+      ;(schema as Record<string, unknown>)[key] = []
+    }
+  }
+
   schema.version = SCHEMA_VERSION
   return schema as StorageSchema
 }
@@ -708,8 +756,10 @@ function migrate(data: Partial<StorageSchema>): StorageSchema {
 /**
  * 把原始（可能旧版本）schema 规范化为当前版本的可信 schema。
  * loadSchema 与解锁流程共用，保证解密出的明文（可能是旧版本密文）也经历迁移。
+ *
+ * ⚠️ 导出供形式化模型检查使用（与 migrate 同理，纯增量）。
  */
-function hydrate(raw: Partial<StorageSchema>): StorageSchema {
+export function hydrate(raw: Partial<StorageSchema>): StorageSchema {
   if (raw.version !== SCHEMA_VERSION) {
     return migrate(raw)
   }
