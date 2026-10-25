@@ -130,7 +130,7 @@
           <div v-for="log in visitLogs.slice(0, 10)" :key="log.id" class="visit-row">
             <span class="visit-time">{{ log.at.slice(0, 16) }}</span>
             <span class="visit-action">{{ log.action }}</span>
-            <button class="guard-del" @click="clearVisitLog(log.id)">×</button>
+            <button class="guard-del" @click="clearVisitLog(log.id)" aria-label="删除这条访问记录">×</button>
           </div>
         </div>
         <p v-else class="setting-hint">还没有访问记录</p>
@@ -214,7 +214,7 @@
                   ? `已遗忘，释放 ${forgetCtrl.formatBytes(forgetCtrl.lastForgetResult.value.freedBytes)}，影响 ${forgetCtrl.lastForgetResult.value.affectedCount} 项数据`
                   : `遗忘失败: ${forgetCtrl.lastForgetResult.value.error}` }}
               </span>
-              <button class="guard-del" @click="forgetCtrl.clearResult()">×</button>
+              <button class="guard-del" @click="forgetCtrl.clearResult()" aria-label="关闭遗忘结果">×</button>
             </div>
           </div>
           <!-- 遗忘记录（P1·INCR-467：按模块筛选下钻） -->

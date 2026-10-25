@@ -33,7 +33,7 @@
           <div class="pp-item-head">
             <span class="pp-item-time">{{ fmtTime(c.capturedAt) }}</span>
             <span class="pp-item-len">{{ c.length }} 字</span>
-            <button type="button" class="pp-item-del" @click="remove(c.id)">✕</button>
+            <button type="button" class="pp-item-del" @click="remove(c.id)" aria-label="删除这条感知记录">✕</button>
           </div>
           <p class="pp-item-text">{{ c.text }}</p>
           <div v-if="c.entityTypes.length" class="pp-item-tags">

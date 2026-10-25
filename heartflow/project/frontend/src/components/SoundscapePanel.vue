@@ -71,10 +71,10 @@
         <div class="scp-volume-fill" :style="{ width: `${Math.round(masterVolume * 100)}%` }"></div>
       </div>
       <div class="scp-volume-btns">
-        <button class="scp-btn" @click="setVolume(masterVolume - 0.1)">−</button>
+        <button class="scp-btn" @click="setVolume(masterVolume - 0.1)" aria-label="减小音量">−</button>
         <button class="scp-btn" @click="setVolume(0)">静音</button>
         <button class="scp-btn" @click="setVolume(1)">最大</button>
-        <button class="scp-btn" @click="setVolume(masterVolume + 0.1)">+</button>
+        <button class="scp-btn" @click="setVolume(masterVolume + 0.1)" aria-label="增大音量">+</button>
       </div>
     </div>
   </section>

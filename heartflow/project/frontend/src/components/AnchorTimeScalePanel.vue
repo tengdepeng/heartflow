@@ -10,9 +10,9 @@
     </header>
 
     <div class="ats-nav">
-      <button class="ats-nav-btn" @click="goPrev">‹</button>
+      <button class="ats-nav-btn" @click="goPrev" aria-label="上一时间段">‹</button>
       <button class="ats-nav-label" @click="resetToday">{{ rangeLabel }}</button>
-      <button class="ats-nav-btn" @click="goNext" :disabled="!canGoNext">›</button>
+      <button class="ats-nav-btn" @click="goNext" :disabled="!canGoNext" aria-label="下一时间段">›</button>
     </div>
 
     <!-- 统计摘要 -->

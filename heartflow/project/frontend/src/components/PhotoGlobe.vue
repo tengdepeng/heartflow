@@ -31,9 +31,9 @@
     </svg>
 
     <div class="pgb-controls">
-      <button type="button" class="pgb-btn" data-test="pgb-rotate-left" @click="rotate(-20)">◀</button>
+      <button type="button" class="pgb-btn" data-test="pgb-rotate-left" @click="rotate(-20)" aria-label="向左旋转">◀</button>
       <button type="button" class="pgb-btn pgb-btn--wide" data-test="pgb-recenter" @click="recenter">回到数据</button>
-      <button type="button" class="pgb-btn" data-test="pgb-rotate-right" @click="rotate(20)">▶</button>
+      <button type="button" class="pgb-btn" data-test="pgb-rotate-right" @click="rotate(20)" aria-label="向右旋转">▶</button>
     </div>
   </div>
 </template>

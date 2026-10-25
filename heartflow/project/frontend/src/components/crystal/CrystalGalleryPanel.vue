@@ -31,7 +31,7 @@
             <span v-if="c.tags.length" class="cry-gem-tags">{{ c.tags.slice(0, 3).join(' · ') }}</span>
             <span v-if="c.insight" class="cry-gem-insight">{{ c.insight }}</span>
           </div>
-          <button class="cry-btn danger" @click="removeCrystal(c.id)">×</button>
+          <button class="cry-btn danger" @click="removeCrystal(c.id)" aria-label="删除这颗结晶">×</button>
         </div>
       </div>
     </div>

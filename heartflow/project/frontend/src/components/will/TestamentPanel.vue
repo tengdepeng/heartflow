@@ -89,7 +89,7 @@
             <span class="will-item-meta">{{ c.content }}</span>
           </span>
           <span class="will-chip">{{ TESTAMENT_TYPE_ICONS[c.type] }}</span>
-          <button class="will-btn danger" @click="removeClause(expanded.id, c.id)">×</button>
+          <button class="will-btn danger" @click="removeClause(expanded.id, c.id)" aria-label="删除这条遗嘱条款">×</button>
         </li>
       </ul>
       <EmptyState
@@ -114,7 +114,7 @@
             <span class="will-item-meta">{{ b.relationship }} · 优先级 {{ b.priority }}</span>
           </span>
           <span v-if="b.received" class="will-chip">已接收</span>
-          <button class="will-btn danger" @click="removeBeneficiary(expanded.id, b.id)">×</button>
+          <button class="will-btn danger" @click="removeBeneficiary(expanded.id, b.id)" aria-label="删除这位受益人">×</button>
         </li>
       </ul>
       <EmptyState

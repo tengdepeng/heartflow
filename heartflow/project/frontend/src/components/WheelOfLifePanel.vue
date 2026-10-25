@@ -83,7 +83,7 @@
 
         <div class="wol-add">
           <input v-model="newLabel" type="text" placeholder="加一个维度…" @keyup.enter="onAdd" />
-          <button type="button" class="wol-ghost" @click="onAdd">+</button>
+          <button type="button" class="wol-ghost" @click="onAdd" aria-label="添加一个维度">+</button>
         </div>
         <p v-if="error" class="wol-error">{{ error }}</p>
       </div>

@@ -34,7 +34,7 @@
           <div class="hb-item-foot">
             <span class="hb-item-date">{{ dayOf(item.createdAt) }}</span>
             <span class="hb-item-tags">{{ item.tags.join(' · ') }}</span>
-            <button class="hb-del" @click="remove(item.id)">×</button>
+            <button class="hb-del" @click="remove(item.id)" aria-label="删除这件快乐">×</button>
           </div>
         </li>
       </ul>

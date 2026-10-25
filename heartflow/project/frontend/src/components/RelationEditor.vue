@@ -14,7 +14,7 @@
           <span class="re-rel-arrow">→</span>
           <span class="re-rel-target">{{ getNodeTitle(rel.targetId === nodeId ? rel.sourceId : rel.targetId) }}</span>
           <span class="re-rel-desc" v-if="rel.label">「{{ rel.label }}」</span>
-          <button class="re-del-btn" @click="removeRelation(rel.id)">×</button>
+          <button class="re-del-btn" @click="removeRelation(rel.id)" aria-label="删除这条关系">×</button>
         </div>
       </div>
 

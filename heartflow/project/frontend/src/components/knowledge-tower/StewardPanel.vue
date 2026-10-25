@@ -8,7 +8,7 @@
             <path d="M12 16v-4M12 8h.01" />
           </svg>
           <span>AI管家 · 知识洞察</span>
-          <button class="steward-close" @click="showSteward=false">✕</button>
+          <button class="steward-close" @click="showSteward=false" aria-label="关闭 AI 管家">✕</button>
         </div>
         <div class="steward-body">
           <div class="steward-section">

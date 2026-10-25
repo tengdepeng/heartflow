@@ -35,7 +35,7 @@
           <span class="wa-item-name">{{ t.name }}</span>
           <span class="wa-item-meta">{{ t.palette.primary }}</span>
           <button class="wa-mini" @click="activateTheme(t.id)">启用</button>
-          <button class="wa-mini" @click="removeTheme(t.id)">×</button>
+          <button class="wa-mini" @click="removeTheme(t.id)" aria-label="删除这套主题">×</button>
         </li>
       </ul>
     </div>

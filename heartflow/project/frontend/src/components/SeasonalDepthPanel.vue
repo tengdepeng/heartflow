@@ -43,7 +43,7 @@
             @click="onAdvance(c.id, next)"
           >→ {{ stageLabel(next) }}</button>
           <button v-if="c.stage !== 'gestating'" class="sdp-regress" @click="onRegress(c.id)">↺ 回退</button>
-          <button class="sdp-del" @click="onRemove(c.id)">×</button>
+          <button class="sdp-del" @click="onRemove(c.id)" aria-label="删除这一层深度">×</button>
         </div>
       </div>
       <p v-if="cocoons.length === 0" class="sdp-empty">还没有光茧，记录一个正在成长的蜕变目标</p>

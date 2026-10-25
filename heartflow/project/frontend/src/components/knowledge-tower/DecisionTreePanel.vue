@@ -85,8 +85,8 @@
             </select>
             <input v-if="addType === 'outcome'" v-model="addValue" class="dtp-input dtp-input--sm" placeholder="结果值" type="number" />
             <input v-else v-model="addProb" class="dtp-input dtp-input--sm" placeholder="概率 0-1" type="number" min="0" max="1" step="0.1" />
-            <button class="dtp-btn dtp-btn--primary" @click="confirmAdd">✓</button>
-            <button class="dtp-btn" @click="addingTo = null">✕</button>
+            <button class="dtp-btn dtp-btn--primary" @click="confirmAdd" aria-label="确认添加节点">✓</button>
+            <button class="dtp-btn" @click="addingTo = null" aria-label="取消添加节点">✕</button>
           </div>
         </div>
       </div>

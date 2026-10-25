@@ -106,7 +106,7 @@
               <span class="mv-move-date">{{ fmt(m.at) }}</span>
             </div>
             <span v-if="m.isMoment" class="mv-moment-badge">🌟 运动时刻</span>
-            <button class="mv-del" @click="removeMove(m.id)">×</button>
+            <button class="mv-del" @click="removeMove(m.id)" aria-label="删除这条运动记录">×</button>
           </div>
           <div class="mv-move-details" v-if="m.withWhom || m.location || m.note">
             <span v-if="m.withWhom" class="mv-move-detail">👤 {{ m.withWhom }}</span>

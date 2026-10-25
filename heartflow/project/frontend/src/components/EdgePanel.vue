@@ -14,7 +14,7 @@
         <div class="panel-card">
           <div class="panel-header">
             <span class="panel-title">侧边入口</span>
-            <button class="panel-close" @click="$emit('close')">✕</button>
+            <button class="panel-close" @click="$emit('close')" aria-label="关闭侧边入口">✕</button>
           </div>
 
           <!-- 相邻房间（基于 room-graph 动态数据） -->

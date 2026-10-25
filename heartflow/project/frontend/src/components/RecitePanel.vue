@@ -30,7 +30,7 @@
             <span class="rc-chip">最佳 {{ c.bestAccuracy }}%</span>
             <span class="rc-chip">练习 {{ c.attempts }} 次</span>
             <button class="rc-btn rc-btn-sm" @click="togglePractice(c.id)">{{ practiceId === c.id ? '收起' : '背诵' }}</button>
-            <button class="rc-del" @click="remove(c.id)">×</button>
+            <button class="rc-del" @click="remove(c.id)" aria-label="删除这条练习">×</button>
           </div>
           <div v-if="practiceId === c.id" class="rc-practice">
             <div class="rc-masked">{{ maskedText(c) }}</div>

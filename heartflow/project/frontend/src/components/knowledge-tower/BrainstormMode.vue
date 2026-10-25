@@ -8,7 +8,7 @@
       </div>
       <div class="kt-input-row">
         <input v-model="stormInput" placeholder="快速输入想法…" @keyup.enter="addStorm" class="kt-input"/>
-        <button @click="addStorm" class="kt-btn">→</button>
+        <button @click="addStorm" class="kt-btn" aria-label="加入想法清单">→</button>
         <button @click="convertStormToNodes" class="kt-btn" :disabled="!stormItems.length">转为节点</button>
       </div>
     </div>

@@ -29,7 +29,7 @@
           <span class="ca-item-name">{{ t.name }}</span>
           <span class="ca-item-meta">{{ t.isDark ? '暗' : '亮' }}</span>
           <button class="ca-mini" @click="activateTheme(t.id)">启用</button>
-          <button class="ca-mini" @click="removeTheme(t.id)">×</button>
+          <button class="ca-mini" @click="removeTheme(t.id)" aria-label="删除这套主题">×</button>
         </li>
       </ul>
       <p v-else class="ca-empty">还没有主题，创建一个开始定制。</p>
@@ -85,7 +85,7 @@
           <span class="ca-item-name">{{ s.name }}</span>
           <span class="ca-item-meta">{{ dayOf(s.createdAt) }}</span>
           <button class="ca-mini" @click="restoreSnapshot(s.id)">恢复</button>
-          <button class="ca-mini" @click="removeSnapshot(s.id)">×</button>
+          <button class="ca-mini" @click="removeSnapshot(s.id)" aria-label="删除这个快照">×</button>
         </li>
       </ul>
     </div>

@@ -64,7 +64,7 @@
         <div class="da-strategy-head">
           <span class="da-strategy-name">{{ s.name }}</span>
           <span :class="['da-grade', gradeClass(evalResult(s).grade)]">{{ evalResult(s).grade }} · {{ evalResult(s).totalScore }}</span>
-          <button class="da-strategy-del" @click="removeStrategy(s.id)">×</button>
+          <button class="da-strategy-del" @click="removeStrategy(s.id)" aria-label="删除这条策略">×</button>
         </div>
         <p v-if="s.description" class="da-strategy-desc">{{ s.description }}</p>
         <div class="da-strategy-actions">

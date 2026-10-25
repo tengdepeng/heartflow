@@ -20,9 +20,9 @@
 
         <!-- 导航按钮 -->
         <div class="hr-nav">
-          <button class="hr-nav__btn" :disabled="isTransitioning" @click="navPrev">◀</button>
+          <button class="hr-nav__btn" :disabled="isTransitioning" @click="navPrev" aria-label="上一个">◀</button>
           <span class="hr-nav__count">{{ roomIndex + 1 }} / {{ roomList.length }}</span>
-          <button class="hr-nav__btn" :disabled="isTransitioning" @click="navNext">▶</button>
+          <button class="hr-nav__btn" :disabled="isTransitioning" @click="navNext" aria-label="下一个">▶</button>
         </div>
 
         <!-- 房间列表 -->

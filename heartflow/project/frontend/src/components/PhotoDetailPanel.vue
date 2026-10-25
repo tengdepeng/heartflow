@@ -2,7 +2,7 @@
   <aside class="pd-detail" data-test="pd-detail" @click.stop>
     <div class="pd-detail-head">
       <p class="pd-detail-title">照片详情</p>
-      <button class="pd-detail-close" data-test="pd-detail-close" @click="emit('close')">✕</button>
+      <button class="pd-detail-close" data-test="pd-detail-close" @click="emit('close')" aria-label="关闭照片详情">✕</button>
     </div>
 
     <!-- 尺寸需运行时解码，加载前占位，解码失败/无法解码显「未知」 -->

@@ -7,7 +7,7 @@
 
     <div class="nsearch-inputbox">
       <input v-model="q" class="nsearch-input" type="text" placeholder="在思绪书房的全部笔记中查找…" />
-      <button v-if="q" class="nsearch-clear" @click="q = ''">✕</button>
+      <button v-if="q" class="nsearch-clear" @click="q = ''" aria-label="清空搜索">✕</button>
     </div>
 
     <!-- 建议 -->

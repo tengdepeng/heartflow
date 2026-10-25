@@ -99,7 +99,7 @@
         <div class="note-detail">
           <div class="detail-header">
             <span class="detail-type">归档旧物</span>
-            <button class="detail-close" @click="closeNote">×</button>
+            <button class="detail-close" @click="closeNote" aria-label="关闭旧物详情">×</button>
           </div>
           <h3 class="detail-title">{{ selectedNote.title || '无标题的旧物' }}</h3>
           <p class="detail-date">{{ fmtDate(selectedNote.createdAt) }}</p>

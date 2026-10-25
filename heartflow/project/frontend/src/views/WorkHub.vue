@@ -79,7 +79,7 @@
                 <span>{{ m.part }}</span>
                 <span class="mark-desc">{{ m.desc }}</span>
                 <span class="mark-date">{{ fmt(m.at) }}</span>
-                <button class="wh-del" @click="removeMark(m.id)">×</button>
+                <button class="wh-del" @click="removeMark(m.id)" aria-label="删除这条身体印记">×</button>
               </div>
             </div>
           </div>
@@ -102,7 +102,7 @@
             <option value="moderate">中等</option>
             <option value="severe">严重</option>
           </select>
-          <button @click="addMark" class="wh-btn">+</button>
+          <button @click="addMark" class="wh-btn" aria-label="添加身体印记">+</button>
         </div>
       </section>
     </div>
@@ -140,7 +140,7 @@
           <div v-for="v in filteredValues" :key="v.id" class="val-card">
             <span :class="v.type==='gain'?'gain':'loss'">{{ v.type==='gain' ? '+' : '-' }}</span>
             <span>{{ v.text }}</span>
-            <button class="wh-del" @click="removeVal(v.id)">×</button>
+            <button class="wh-del" @click="removeVal(v.id)" aria-label="删除这个价值">×</button>
           </div>
         </div>
         <EmptyState
@@ -159,7 +159,7 @@
             <option value="gain">获得</option>
             <option value="loss">损失</option>
           </select>
-          <button @click="addValue" class="wh-btn">+</button>
+          <button @click="addValue" class="wh-btn" aria-label="添加价值">+</button>
         </div>
       </section>
     </div>
@@ -181,7 +181,7 @@
                 <p>{{ w.desc }}</p>
               </div>
               <span class="work-date">{{ fmt(w.at) }}</span>
-              <button class="wh-del" @click="removeWork(w.id)">×</button>
+              <button class="wh-del" @click="removeWork(w.id)" aria-label="删除这项成果">×</button>
             </div>
           </div>
         </div>
@@ -198,7 +198,7 @@
         <div class="add-row">
           <input v-model="workForm.title" placeholder="成果名称" class="wh-input" />
           <input v-model="workForm.desc" placeholder="描述" class="wh-input" />
-          <button @click="addWork" class="wh-btn">+</button>
+          <button @click="addWork" class="wh-btn" aria-label="添加成果">+</button>
         </div>
       </section>
     </div>
@@ -223,7 +223,7 @@
             </div>
             <div v-for="n in rg.items" :key="n.id" :class="['net-card',`role-${n.role}`]">
               {{ roleIcon(n.role) }} {{ n.name }} · {{ roleLabel(n.role) }}
-              <button class="wh-del" @click="removeNet(n.id)">×</button>
+              <button class="wh-del" @click="removeNet(n.id)" aria-label="删除这段关系">×</button>
             </div>
           </div>
         </div>
@@ -245,7 +245,7 @@
             <option value="boss">上级</option>
             <option value="client">客户</option>
           </select>
-          <button @click="addNet" class="wh-btn">+</button>
+          <button @click="addNet" class="wh-btn" aria-label="添加关系">+</button>
         </div>
       </section>
     </div>
@@ -263,7 +263,7 @@
             <div v-for="s in lg.items" :key="s.id" class="skill-row">
               <span class="skill-dots">{{ '●'.repeat(s.level) }}{{ '○'.repeat(3 - s.level) }}</span>
               <span>{{ s.name }}</span>
-              <button class="wh-del" @click="removeSkill(s.id)">×</button>
+              <button class="wh-del" @click="removeSkill(s.id)" aria-label="删除这项技能">×</button>
             </div>
           </div>
         </div>
@@ -284,7 +284,7 @@
             <option value="2">掌握</option>
             <option value="1">学习中</option>
           </select>
-          <button @click="addSkill" class="wh-btn">+</button>
+          <button @click="addSkill" class="wh-btn" aria-label="添加技能">+</button>
         </div>
       </section>
     </div>
@@ -303,7 +303,7 @@
               <span>☕</span>
               <span>{{ b.text }}</span>
               <span class="break-date">{{ fmt(b.at) }}</span>
-              <button class="wh-del" @click="removeBreak(b.id)">×</button>
+              <button class="wh-del" @click="removeBreak(b.id)" aria-label="删除这次间歇">×</button>
             </div>
           </div>
         </div>
@@ -326,7 +326,7 @@
             <option value="vacation">年假</option>
             <option value="other">其他</option>
           </select>
-          <button @click="addBreak" class="wh-btn">+</button>
+          <button @click="addBreak" class="wh-btn" aria-label="添加间歇">+</button>
         </div>
       </section>
     </div>

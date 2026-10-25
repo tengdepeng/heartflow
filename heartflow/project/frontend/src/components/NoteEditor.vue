@@ -11,7 +11,7 @@
               placeholder="笔记标题…"
               autofocus
             />
-            <button class="close-btn" @click="cancel">✕</button>
+            <button class="close-btn" @click="cancel" aria-label="关闭笔记编辑器">✕</button>
           </div>
 
           <!-- 标签 -->

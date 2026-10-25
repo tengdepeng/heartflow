@@ -17,7 +17,7 @@
         >
           <span class="cv-book-title">{{ b.title }}</span>
           <span class="cv-book-meta">{{ b.author }} · {{ b.dynasty }} · {{ b.annotations.length }} 注</span>
-          <button class="cv-book-del" @click.stop="removeBook(b.id)">×</button>
+          <button class="cv-book-del" @click.stop="removeBook(b.id)" aria-label="删除这本书">×</button>
         </div>
       </div>
       <p v-else class="cv-hint">还没有古籍。录入一部，即可竖排阅读。</p>
@@ -82,7 +82,7 @@
           <div v-for="a in g.items" :key="a.id" class="cv-ann-item">
             <span class="cv-ann-annotator">{{ a.annotator }}</span>
             <span class="cv-ann-content">{{ a.content }}</span>
-            <button class="cv-ann-del" @click="removeAnnotation(a.id)">×</button>
+            <button class="cv-ann-del" @click="removeAnnotation(a.id)" aria-label="删除这条注释">×</button>
           </div>
         </div>
         <div class="cv-ann-add">

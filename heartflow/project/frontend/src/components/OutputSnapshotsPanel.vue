@@ -38,7 +38,7 @@
         <div class="os-snap-head">
           <span class="os-snap-label">{{ s.label }}</span>
           <span class="os-snap-count">{{ s.recordCount }} 条</span>
-          <button class="os-snap-del" @click="removeSnapshot(s.id)">×</button>
+          <button class="os-snap-del" @click="removeSnapshot(s.id)" aria-label="删除这个快照">×</button>
         </div>
         <span class="os-snap-time">{{ formatTime(s.createdAt) }}</span>
         <div class="os-snap-actions">

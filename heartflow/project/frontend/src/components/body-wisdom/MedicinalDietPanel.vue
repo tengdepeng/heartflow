@@ -64,7 +64,7 @@
         <div v-for="r in favoriteRecipes" :key="r.id" class="mdp-fav">
           <span class="mdp-fav-name">{{ r.name }}</span>
           <span class="mdp-effect-chip">{{ effectMeta[r.effect].icon }} {{ r.effect }}</span>
-          <button class="mdp-fav-btn" @click="toggleFav(r.id)">✕</button>
+          <button class="mdp-fav-btn" @click="toggleFav(r.id)" aria-label="取消收藏这条食疗方">✕</button>
         </div>
       </div>
       <p v-else class="mdp-empty">还没有收藏的药膳，点击 ☆ 收藏喜欢的食谱。</p>

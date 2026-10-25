@@ -42,7 +42,7 @@
           <span class="bc-rec-cat">{{ label(r.category) }}</span>
           <span class="bc-rec-amt" :class="r.type">{{ r.type === 'income' ? '+' : '-' }}{{ fmt(r.amount) }}</span>
           <span class="bc-rec-desc">{{ r.description }}</span>
-          <button class="bc-del" @click="removeRec(r.id)">✕</button>
+          <button class="bc-del" @click="removeRec(r.id)" aria-label="删除这条补录记录">✕</button>
         </li>
       </ul>
       <p v-if="!selectedRecords.length" class="bc-empty">这一天还没有记录。</p>

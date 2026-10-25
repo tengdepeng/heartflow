@@ -131,7 +131,7 @@
           <button :class="['rv-kind-btn', { on: heat === 'income' }]" @click="heat = 'income'">收入强度</button>
         </div>
         <div class="rv-year-nav">
-          <button class="rv-year-btn" @click="shiftYear(-1)">‹</button>
+          <button class="rv-year-btn" @click="shiftYear(-1)" aria-label="上一年">‹</button>
           <span class="rv-year-val">{{ heatYear }} 年</span>
           <button class="rv-year-btn" @click="shiftYear(1)" :disabled="heatYear >= currentYear">›</button>
         </div>
