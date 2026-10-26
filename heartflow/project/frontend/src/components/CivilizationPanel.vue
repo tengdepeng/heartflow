@@ -331,7 +331,7 @@ pickToday()
   cursor: pointer;
   white-space: nowrap;
 }
-.cv-btn--danger { border-color: rgba(224, 108, 138, 0.35); color: #e06c8a; }
+.cv-btn--danger { border-color: rgba(224, 108, 138, 0.35); color: var(--cv-btn-danger-fg, #e06c8a); }
 
 .cv-chips { display: flex; flex-wrap: wrap; gap: var(--hf-s-xs); margin-bottom: var(--hf-s-sm); }
 .cv-chip {
@@ -347,7 +347,7 @@ pickToday()
 .cv-chip.is-on { background: rgba(var(--accent-rgb), 0.16); border-color: var(--cv-gold); color: var(--cv-gold-text); }
 
 .cv-meta { margin: 0 0 var(--hf-s-sm); font-size: var(--hf-f-xs); color: var(--cv-dim); }
-.cv-note { margin: var(--hf-s-sm) 0 0; font-size: var(--hf-f-micro); line-height: 1.7; color: rgba(var(--text-primary-rgb), 0.4); }
+.cv-note { margin: var(--hf-s-sm) 0 0; font-size: var(--hf-f-micro); line-height: 1.7; color: rgba(var(--text-primary-rgb), var(--cv-note-a, 0.4)); }
 
 .cv-list { list-style: none; margin: 0; padding: 0; max-height: 340px; overflow-y: auto; }
 .cv-xg { padding: var(--hf-s-xs) 0; border-bottom: 1px solid var(--cv-line); }
@@ -397,4 +397,12 @@ pickToday()
    覆写必须用后代选择器 [data-bg="light"] .cv-xg-coord —— data-bg 挂在 documentElement 上，
    裸选择器 .cv-xg-coord[data-bg="light"] 会要求元素自身带 data-bg，在 scoped 编译后永不匹配。 */
 [data-bg="light"] .cv-xg-coord { --cv-xg-coord-a: 0.8; }
+
+/* W2 第十批-C 补：同文件另外两类（探针未计入本批工作单，一并收编）。
+   .cv-note 同为写死 alpha 的弱化文字，浅底需提到 0.8（约 8.7:1）。
+   .cv-btn--danger 的 #e06c8a 是深底用玫瑰色，浅底落浅卡仅 ≈2.84:1，
+   浅底改用同色相深版 #a23a59（与第九批-B 经期阶段色同值，实测 ≈5.8:1）。
+   两处均以组件级令牌承载，fallback 即原值 ⇒ 深底逐字节不变。 */
+[data-bg="light"] .cv-note { --cv-note-a: 0.8; }
+[data-bg="light"] .cv-btn--danger { --cv-btn-danger-fg: #a23a59; }
 </style>
