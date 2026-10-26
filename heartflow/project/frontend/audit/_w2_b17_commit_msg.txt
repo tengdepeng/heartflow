@@ -1,0 +1,21 @@
+W2 深色对比度·第十七批：ReadingDashboardPanel 强调紫/中性灰低 alpha 稀释 → 不透明令牌
+
+根因（探针实测深底）：
+- .rdp-sub 颜色 rgba(157,145,244,0.4)（强调紫深底值，0.4 alpha 稀释）→ 实测 2.11:1
+- .rdp-dist-label/.rdp-trend-label/.rdp-chip-label/.rdp-top-title/.rdp-empty-hint
+  消费中性令牌 --text-low 深底值 rgba(232,224,216,0.48) → 实测 4.24:1（< 4.5）
+
+修法（沿用十五/十六批「组件级令牌 + 浅底后代选择器」范式，值守恒）：
+- .rdp-sub：fallback 由 rgba(var(--accent-text-rgb),0.4) → var(--accent-text)（深底 5.58:1，保紫色相）
+- 其余 5 类：--text-low → 组件级 --w2-rdp-*-fg fallback = var(--text-secondary)
+  （深底 rgba(232,224,216,0.55) ≈ 4.9:1，合规）
+- 新增 5 条 [data-bg="light"] 后代选择器覆写，--w2-rdp-*-fg 精确回置浅底原值
+  rgba(31,27,22,0.82) ⇒ 浅底像素逐字节不变
+
+验证：
+- vue-tsc --noEmit：0 错误
+- ReadingDashboardPanel 单测：7/7 通过
+- 深底探针：rdp-* 20 处全归零（深底总 1560→1540）
+- 浅底探针：rdp-* 0 新增 WCAG 失败（浅底总 975 不变）
+
+仅改本组件，766 并发脏文件未触碰；未 push。
