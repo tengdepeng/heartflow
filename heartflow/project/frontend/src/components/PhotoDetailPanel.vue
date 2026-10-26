@@ -150,6 +150,15 @@ const editText = computed(() => {
   overflow-y: auto;
   z-index: calc(var(--hf-z-local) - 5);
 }
+/* 窄屏（≤640px）：并排布局会把查看器内容区压成 40px 残条 ⇒ 抽屉全屏接管。
+   配套：PhotoDiaryPanel.vue 同步取消 .pd-viewer.has-detail 的 padding-right。 */
+@media (max-width: 640px) {
+  .pd-detail {
+    width: 100%;
+    border-left: none;
+    background: rgba(20, 18, 15, 0.98);
+  }
+}
 .pd-detail-head {
   display: flex;
   align-items: center;

@@ -1967,6 +1967,22 @@ async function onImport(e: Event) {
 .pd-viewer.has-detail {
   padding-right: min(380px, 92vw);
 }
+/* 窄屏（≤640px）：抽屉改为全屏接管（见 PhotoDetailPanel.vue），
+   此时再让出右侧空间会把画面/工具条压成 ~40px 残条 ⇒ 取消右侧让位。
+   ⚠️ 全屏接管后抽屉（z = var(--hf-z-local) - 5）会盖住工具条 ⇒ 把工具条提到抽屉之上；
+   .pd-btn 本身 background: transparent，浮在详情正文上不可辨识 ⇒ 补与查看器同色底衬。 */
+@media (max-width: 640px) {
+  .pd-viewer.has-detail {
+    padding-right: 0;
+  }
+  .pd-viewer.has-detail .pd-viewer-bar {
+    position: relative;
+    z-index: var(--hf-z-local);
+    padding: var(--hf-s-xs);
+    border-radius: var(--hf-r-sm);
+    background: rgba(8, 10, 14, 0.92);
+  }
+}
 .pd-viewer-stage {
   position: relative;
   display: flex;
