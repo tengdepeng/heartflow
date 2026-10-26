@@ -5,7 +5,7 @@
 
 import { storage } from '@/engine/storage'
 import type {
-  RewardRecord, RewardMilestone, Budget, RewardStats,
+  WorkRewardRecord, RewardMilestone, Budget, RewardStats,
   IncomeCategory, ExpenseCategory, RewardType,
 } from './types'
 import {
@@ -24,7 +24,7 @@ import { roundMoney, sumMoney } from './money'
  * 提取为纯函数便于单测（无需 storage 依赖）。
  */
 export function computeMilestoneValue(
-  records: RewardRecord[],
+  records: WorkRewardRecord[],
   milestone: RewardMilestone,
   now: Date = new Date()
 ): number {
@@ -97,13 +97,13 @@ export function computeMilestoneValue(
  * 劳酬里程碑引擎
  */
 export function useRewardMilestones() {
-  const records = ref<RewardRecord[]>([])
+  const records = ref<WorkRewardRecord[]>([])
   const milestones = ref<RewardMilestone[]>([])
   const budgets = ref<Budget[]>([])
 
   async function load(): Promise<void> {
     const [savedRecords, savedMilestones, savedBudgets] = await Promise.all([
-      storage.getKV<RewardRecord[]>(REWARD_STORAGE_KEYS.RECORDS, []),
+      storage.getKV<WorkRewardRecord[]>(REWARD_STORAGE_KEYS.RECORDS, []),
       storage.getKV<RewardMilestone[]>(REWARD_STORAGE_KEYS.MILESTONES, []),
       storage.getKV<Budget[]>(REWARD_STORAGE_KEYS.BUDGETS, []),
     ])
@@ -122,8 +122,8 @@ export function useRewardMilestones() {
     description: string,
     projectId?: string,
     worklogId?: string
-  ): Promise<RewardRecord> {
-    const record: RewardRecord = {
+  ): Promise<WorkRewardRecord> {
+    const record: WorkRewardRecord = {
       id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
       type,
       category,

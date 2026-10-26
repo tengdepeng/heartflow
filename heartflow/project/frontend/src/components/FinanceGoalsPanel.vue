@@ -122,10 +122,10 @@
 import { ref, reactive, onMounted } from 'vue'
 import { useFinanceGoals, useInvestmentTracker, useFinanceHealth, useFinanceTimeline, GOAL_TYPE_META, GOAL_TERM_META, INVESTMENT_TYPE_META, HEALTH_GRADE_META } from '../modules/reward/finance-goals'
 import type { FinanceGoal, FinanceGoalType, GoalTerm, InvestmentType, FinanceTimelineEvent, FinanceHealthScore } from '../modules/reward/finance-goals'
-import type { RewardRecord } from '../modules/reward/types'
+import type { WorkRewardRecord } from '../modules/reward/types'
 
 const props = defineProps<{
-  records?: RewardRecord[]
+  records?: WorkRewardRecord[]
 }>()
 
 const financeGoals = useFinanceGoals()

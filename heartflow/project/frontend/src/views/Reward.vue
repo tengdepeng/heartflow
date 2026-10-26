@@ -533,7 +533,7 @@ import EmptyState from '../components/EmptyState.vue'
 import { useRewardBridge } from '../modules/reward/reward-bridge'
 import { useBudgetOptimizer } from '../modules/reward/budget-optimizer'
 import { useFinancialForecast } from '../modules/reward/financial-forecast'
-import type { RewardRecord as RewardRecordBridge, Budget, RewardStats, IncomeCategory, ExpenseCategory } from '../modules/reward/types'
+import type { WorkRewardRecord, Budget, RewardStats, IncomeCategory, ExpenseCategory } from '../modules/reward/types'
 import { useReward, type RewardRecord } from '../modules/reward/reward-list'
 import { useAccounts } from '../modules/reward/accounts'
 import FinanceGoalsPanel from '../components/FinanceGoalsPanel.vue'
@@ -848,7 +848,7 @@ const trendMax = computed(() => {
 })
 
 // ---- 适配现有 records 为 composable 格式 ----
-const adaptedRecords = computed<RewardRecordBridge[]>(() =>
+const adaptedRecords = computed<WorkRewardRecord[]>(() =>
   records.value.map(r => ({
     id: r.id,
     type: r.type,

@@ -9,7 +9,7 @@ import { useFinanceGoals, useFinanceHealth, useFinanceTimeline } from './finance
 import { useFinanceFilter, usePeriodicAnalysis, useChartData } from './finance-analysis'
 import { useBudgetOptimizer } from './budget-optimizer'
 import { useFinancialForecast } from './financial-forecast'
-import type { RewardRecord, RewardType, IncomeCategory, ExpenseCategory, RewardMilestone, Budget, RewardStats } from './types'
+import type { WorkRewardRecord, RewardType, IncomeCategory, ExpenseCategory, RewardMilestone, Budget, RewardStats } from './types'
 import { INCOME_CATEGORY_META, EXPENSE_CATEGORY_META, REWARD_STORAGE_KEYS } from './types'
 import type { BudgetOptimizationReport, OverspendAlert, SavingsStrategy } from './budget-optimizer'
 import type { FinancialForecast, FinanceHealthCheck, IncomeSourceAnalysis } from './financial-forecast'
@@ -22,7 +22,7 @@ import { getLocalDateKey, getLocalMonthKey } from '../../utils/time'
 /** 桥接层返回的完整状态 */
 export interface RewardBridgeState {
   /** 记录列表 */
-  records: RewardRecord[]
+  records: WorkRewardRecord[]
   /** 统计 */
   stats: RewardStats
   /** 里程碑 */
@@ -54,7 +54,7 @@ export interface RewardQuickStats {
   /** 总里程碑数 */
   totalMilestones: number
   /** 最近记录 */
-  recentRecords: RewardRecord[]
+  recentRecords: WorkRewardRecord[]
 }
 
 // ============================================================
@@ -82,13 +82,13 @@ export function useRewardBridge() {
 
   // ---- 初始化 ----
 
-  function initialize(existingRecords?: RewardRecord[]): void {
+  function initialize(existingRecords?: WorkRewardRecord[]): void {
     if (existingRecords && existingRecords.length > 0) {
       refreshAll(existingRecords)
     }
   }
 
-  function refreshAll(records: RewardRecord[]): void {
+  function refreshAll(records: WorkRewardRecord[]): void {
     // 更新里程碑（checkMilestones 内部使用 milestones.records.value，无需传参）
     milestones.checkMilestones().catch((e) => console.error('[reward-bridge] 里程碑检查失败：', e))
 
@@ -117,8 +117,8 @@ export function useRewardBridge() {
     description: string
     projectId?: string
     worklogId?: string
-  }): RewardRecord {
-    const record: RewardRecord = {
+  }): WorkRewardRecord {
+    const record: WorkRewardRecord = {
       id: `rw_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
       type: params.type,
       category: params.category,
@@ -135,7 +135,7 @@ export function useRewardBridge() {
   // 快捷统计
   // ============================================================
 
-  function computeStats(records: RewardRecord[]): RewardStats {
+  function computeStats(records: WorkRewardRecord[]): RewardStats {
     const now = new Date()
     const currentMonth = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`
 
@@ -264,6 +264,6 @@ export function useRewardBridge() {
 // ============================================================
 
 export { INCOME_CATEGORY_META, EXPENSE_CATEGORY_META, REWARD_STORAGE_KEYS }
-export type { RewardRecord, RewardType, IncomeCategory, ExpenseCategory, RewardMilestone, Budget, RewardStats }
+export type { WorkRewardRecord, RewardType, IncomeCategory, ExpenseCategory, RewardMilestone, Budget, RewardStats }
 export type { BudgetOptimizationReport, OverspendAlert, SavingsStrategy }
 export type { FinancialForecast, FinanceHealthCheck, IncomeSourceAnalysis }

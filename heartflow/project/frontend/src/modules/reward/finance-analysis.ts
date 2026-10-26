@@ -5,7 +5,7 @@
 
 import { ref } from 'vue'
 import { storage } from '../../engine/storage'
-import type { RewardRecord, RewardType, IncomeCategory, ExpenseCategory } from './types'
+import type { WorkRewardRecord, RewardType, IncomeCategory, ExpenseCategory } from './types'
 import { getLocalDateKey, getLocalMonthKey } from '../../utils/time'
 
 // ---- 筛选类型 ----
@@ -40,7 +40,7 @@ export interface PaginationConfig {
 }
 
 export interface FilteredResult {
-  records: RewardRecord[]
+  records: WorkRewardRecord[]
   total: number
   page: number
   pageSize: number
@@ -146,7 +146,7 @@ export interface FilterPreset {
 // 高级筛选与分页
 // ============================================================
 
-export function useFinanceFilter(getRecords: () => RewardRecord[]) {
+export function useFinanceFilter(getRecords: () => WorkRewardRecord[]) {
   const filter = ref<FinanceFilter>({ ...DEFAULT_FILTER })
   const pagination = ref<PaginationConfig>({ ...DEFAULT_PAGINATION })
   const presets = ref<FilterPreset[]>(loadPresets())
@@ -301,7 +301,7 @@ export function useFinanceFilter(getRecords: () => RewardRecord[]) {
 // 周期性收支分析
 // ============================================================
 
-export function usePeriodicAnalysis(getRecords: () => RewardRecord[]) {
+export function usePeriodicAnalysis(getRecords: () => WorkRewardRecord[]) {
   const periodType = ref<PeriodType>('monthly')
   const analysis = ref<PeriodicAnalysis | null>(null)
 
@@ -444,7 +444,7 @@ const EXPENSE_COLORS: Record<string, string> = {
   'other-expense': '#94a3b8',
 }
 
-export function useChartData(getRecords: () => RewardRecord[]) {
+export function useChartData(getRecords: () => WorkRewardRecord[]) {
   /**
    * 获取收入类别分布（饼图/环形图数据）
    */

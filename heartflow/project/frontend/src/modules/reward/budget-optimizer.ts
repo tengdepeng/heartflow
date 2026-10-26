@@ -4,7 +4,7 @@
 // ============================================================
 
 import { ref } from 'vue'
-import type { RewardRecord, ExpenseCategory, Budget, RewardStats } from './types'
+import type { WorkRewardRecord, ExpenseCategory, Budget, RewardStats } from './types'
 import { EXPENSE_CATEGORY_META } from './types'
 import { categoryLabelAny } from './custom-category'
 import { getLocalMonthKey } from '../../utils/time'
@@ -215,7 +215,7 @@ export function useBudgetOptimizer() {
    * 计算预算分配建议
    */
   function calculateAllocations(
-    records: RewardRecord[],
+    records: WorkRewardRecord[],
     totalBudget: number,
     templateId?: string,
   ): BudgetAllocation[] {
@@ -279,7 +279,7 @@ export function useBudgetOptimizer() {
    * 检测超支情况
    */
   function detectOverspends(
-    records: RewardRecord[],
+    records: WorkRewardRecord[],
     budgets: Budget[],
   ): OverspendAlert[] {
     const now = new Date()
@@ -345,7 +345,7 @@ export function useBudgetOptimizer() {
    * 生成储蓄策略
    */
   function generateSavingsStrategy(
-    records: RewardRecord[],
+    records: WorkRewardRecord[],
     stats: RewardStats,
   ): SavingsStrategy {
     const currentRate = stats.totalIncome > 0
@@ -403,7 +403,7 @@ export function useBudgetOptimizer() {
    * 生成预算优化报告
    */
   function generateReport(
-    records: RewardRecord[],
+    records: WorkRewardRecord[],
     stats: RewardStats,
     budgets: Budget[],
     totalBudget: number,

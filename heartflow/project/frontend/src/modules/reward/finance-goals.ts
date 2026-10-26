@@ -9,7 +9,7 @@
 
 import { ref, computed } from 'vue'
 import { storage } from '@/engine/storage'
-import type { RewardRecord, RewardMilestone } from './types'
+import type { WorkRewardRecord, RewardMilestone } from './types'
 import { getLocalDateKey } from '../../utils/time'
 
 // ---- 财务目标 ----
@@ -389,7 +389,7 @@ export function useFinanceHealth() {
 
   /** 计算财务健康评分 */
   function calculateHealthScore(
-    records: RewardRecord[],
+    records: WorkRewardRecord[],
     monthlyIncome: number,
     totalSavings: number,
     totalDebt: number,
@@ -507,7 +507,7 @@ export function useFinanceTimeline() {
 
   /** 从记录和里程碑生成时间线 */
   function buildTimeline(
-    records: RewardRecord[],
+    records: WorkRewardRecord[],
     milestones: RewardMilestone[],
     goals: FinanceGoal[],
   ): FinanceTimelineEvent[] {

@@ -1,16 +1,16 @@
 import { describe, it, expect, vi } from 'vitest'
 import { computeMilestoneValue } from '../milestones'
 import { roundMoney, sumMoney } from '../money'
-import type { RewardRecord, RewardMilestone } from '../types'
+import type { WorkRewardRecord, RewardMilestone } from '../types'
 
-function rec(partial: Partial<RewardRecord> & { amount: number; type: 'income' | 'expense' }): RewardRecord {
+function rec(partial: Partial<WorkRewardRecord> & { amount: number; type: 'income' | 'expense' }): WorkRewardRecord {
   return {
     id: Math.random().toString(36).slice(2),
     category: partial.type === 'income' ? 'salary' : 'tools',
     description: 't',
     recordedAt: new Date().toISOString(),
     ...partial,
-  } as RewardRecord
+  } as WorkRewardRecord
 }
 
 function ms(partial: Partial<RewardMilestone> & { triggerType: RewardMilestone['triggerType']; threshold: number }): RewardMilestone {

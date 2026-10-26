@@ -20,7 +20,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { getLocalDateKey, getLocalMonthKey } from '../../../utils/time'
 import { monthActivity } from '../daily-reminder'
 import { useRewardMilestones } from '../milestones'
-import type { RewardRecord as LedgerRecord } from '../types'
+import type { WorkRewardRecord } from '../types'
 import { categorizeExpense } from '../budget-alert'
 import { buildExportRows } from '../export'
 import { monthStatement } from '../statement'
@@ -45,7 +45,7 @@ function rec(at: string, over: Partial<RewardRecord> = {}): RewardRecord {
   } as RewardRecord
 }
 
-function recLedger(recordedAt: string, over: Partial<LedgerRecord> = {}): LedgerRecord {
+function recLedger(recordedAt: string, over: Partial<WorkRewardRecord> = {}): WorkRewardRecord {
   return {
     id: `l-${recordedAt}`,
     type: 'expense',
@@ -54,7 +54,7 @@ function recLedger(recordedAt: string, over: Partial<LedgerRecord> = {}): Ledger
     description: '凌晨记账',
     recordedAt,
     ...over,
-  } as LedgerRecord
+  } as WorkRewardRecord
 }
 
 describe('月键 · 本地日历月口径', () => {

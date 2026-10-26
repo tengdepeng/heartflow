@@ -7,14 +7,14 @@ import { describe, expect, it, beforeEach } from 'vitest'
 import { useBudgetOptimizer } from '../budget-optimizer'
 import { useFinancialForecast } from '../financial-forecast'
 import { useRewardBridge } from '../reward-bridge'
-import type { RewardRecord, Budget, RewardStats } from '../types'
+import type { WorkRewardRecord, Budget, RewardStats } from '../types'
 import type { IncomeCategory, ExpenseCategory } from '../types'
 
 // ============================================================
 // 测试辅助函数
 // ============================================================
 
-function makeRecord(overrides: Partial<RewardRecord> = {}): RewardRecord {
+function makeRecord(overrides: Partial<WorkRewardRecord> = {}): WorkRewardRecord {
   return {
     id: `rec_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
     type: 'income',
@@ -75,7 +75,7 @@ function makeBasicStats(overrides: Partial<RewardStats> = {}): RewardStats {
 
 describe('useBudgetOptimizer', () => {
   let optimizer: ReturnType<typeof useBudgetOptimizer>
-  let records: RewardRecord[]
+  let records: WorkRewardRecord[]
 
   beforeEach(() => {
     optimizer = useBudgetOptimizer()
@@ -208,7 +208,7 @@ describe('useBudgetOptimizer', () => {
 
 describe('useFinancialForecast', () => {
   let forecast: ReturnType<typeof useFinancialForecast>
-  let records: RewardRecord[]
+  let records: WorkRewardRecord[]
 
   beforeEach(() => {
     forecast = useFinancialForecast()
@@ -275,7 +275,7 @@ describe('useFinancialForecast', () => {
 
     it('高储蓄率应获得优秀评级', () => {
       // 使用高收入低支出的记录，以获得优秀评级
-      const highSaveRecords: RewardRecord[] = [
+      const highSaveRecords: WorkRewardRecord[] = [
         makeRecord({ type: 'income', category: 'salary' as IncomeCategory, amount: 10000, recordedAt: daysAgo(0) }),
         makeRecord({ type: 'income', category: 'salary' as IncomeCategory, amount: 10000, recordedAt: daysAgo(30) }),
         makeRecord({ type: 'income', category: 'salary' as IncomeCategory, amount: 10000, recordedAt: daysAgo(60) }),
@@ -386,7 +386,7 @@ describe('useRewardBridge', () => {
 
   describe('initialize', () => {
     it('应该支持初始化', () => {
-      const existingRecords: RewardRecord[] = [
+      const existingRecords: WorkRewardRecord[] = [
         makeRecord({ type: 'income', category: 'freelance' as IncomeCategory, amount: 1000 }),
       ]
       // 不应抛出异常

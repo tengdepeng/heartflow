@@ -13,7 +13,7 @@ export type IncomeCategory = 'salary' | 'freelance' | 'investment' | 'gift' | 'o
 export type ExpenseCategory = 'tools' | 'learning' | 'health' | 'social' | 'other-expense'
 
 /** 记录条目 */
-export interface RewardRecord {
+export interface WorkRewardRecord {
   id: string
   type: RewardType
   category: IncomeCategory | ExpenseCategory

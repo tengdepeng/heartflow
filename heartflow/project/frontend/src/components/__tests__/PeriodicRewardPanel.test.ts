@@ -3,18 +3,18 @@
 // ============================================================
 import { describe, it, expect } from 'vitest'
 import { mount } from '@vue/test-utils'
-import type { RewardRecord } from '../../modules/reward/types'
+import type { WorkRewardRecord } from '../../modules/reward/types'
 
 function rec(o: Record<string, any> = {}) {
   const { type, category, amount, description, recordedAt } = o
   return {
     id: o.id ?? `r${Math.random().toString(36).slice(2, 7)}`,
     type: (type ?? 'income') as 'income' | 'expense',
-    category: (category ?? 'salary') as RewardRecord['category'],
+    category: (category ?? 'salary') as WorkRewardRecord['category'],
     amount: amount ?? 0,
     description: description ?? '',
     recordedAt: recordedAt ?? '2026-07-10T08:00:00.000Z',
-  } as RewardRecord
+  } as WorkRewardRecord
 }
 
 const records = [

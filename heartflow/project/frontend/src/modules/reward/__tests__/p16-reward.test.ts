@@ -24,7 +24,7 @@ import { useRewardMilestones } from '../milestones'
 import { useFinanceGoals, useInvestmentTracker, useFinanceHealth, useFinanceTimeline } from '../finance-goals'
 import { useFinanceFilter, usePeriodicAnalysis, useChartData, DEFAULT_FILTER, DEFAULT_PAGINATION } from '../finance-analysis'
 import { useWorklogRewardBridge, DEFAULT_BRIDGE_CONFIG, LOG_TYPE_TO_INCOME, MOOD_MULTIPLIER } from '../worklog-bridge'
-import type { RewardRecord, RewardMilestone, IncomeCategory } from '../types'
+import type { WorkRewardRecord, RewardMilestone, IncomeCategory } from '../types'
 import type { LogEntry, LogEntryType, MoodTone } from '../../worklog/types'
 import type { FinanceGoal, FinanceGoalType, GoalTerm } from '../finance-goals'
 
@@ -32,7 +32,7 @@ import type { FinanceGoal, FinanceGoalType, GoalTerm } from '../finance-goals'
 // 测试辅助函数
 // ============================================================
 
-function createTestRecord(overrides: Partial<RewardRecord> = {}): RewardRecord {
+function createTestRecord(overrides: Partial<WorkRewardRecord> = {}): WorkRewardRecord {
   return {
     id: 'rec_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
     type: 'income',
@@ -374,7 +374,7 @@ describe('useFinanceHealth', () => {
   })
 
   it('应正确计算财务健康评分', () => {
-    const records: RewardRecord[] = [
+    const records: WorkRewardRecord[] = [
       createTestRecord({ type: 'income', category: 'salary', amount: 5000 }),
       createTestRecord({ type: 'income', category: 'freelance', amount: 3000 }),
       createTestRecord({ type: 'income', category: 'investment', amount: 2000 }),
@@ -391,7 +391,7 @@ describe('useFinanceHealth', () => {
   })
 
   it('无负债时负债率评分应为满分', () => {
-    const records: RewardRecord[] = [
+    const records: WorkRewardRecord[] = [
       createTestRecord({ type: 'income', category: 'salary', amount: 5000 }),
     ]
     const score = health.calculateHealthScore(records, 5000, 30000, 0, 3000)
@@ -399,7 +399,7 @@ describe('useFinanceHealth', () => {
   })
 
   it('应生成改进建议', () => {
-    const records: RewardRecord[] = []
+    const records: WorkRewardRecord[] = []
     const score = health.calculateHealthScore(records, 0, 0, 0, 0)
     expect(score.suggestions.length).toBeGreaterThan(0)
   })
@@ -419,7 +419,7 @@ describe('useFinanceHealth', () => {
 describe('useFinanceTimeline', () => {
   it('应正确构建时间线', () => {
     const timeline = useFinanceTimeline()
-    const records: RewardRecord[] = [
+    const records: WorkRewardRecord[] = [
       createTestRecord({ type: 'income', category: 'freelance', amount: 1000, description: '最新收入' }),
     ]
     const milestones: RewardMilestone[] = [
@@ -441,7 +441,7 @@ describe('useFinanceTimeline', () => {
 
   it('应按时间倒序排列', () => {
     const timeline = useFinanceTimeline()
-    const records: RewardRecord[] = [
+    const records: WorkRewardRecord[] = [
       createTestRecord({ type: 'income', category: 'freelance', amount: 1000 }),
     ]
     const ms: RewardMilestone[] = [
@@ -468,7 +468,7 @@ describe('useFinanceTimeline', () => {
 // ============================================================
 
 describe('useFinanceFilter', () => {
-  let records: RewardRecord[]
+  let records: WorkRewardRecord[]
   let filter: ReturnType<typeof useFinanceFilter>
 
   beforeEach(() => {
@@ -540,7 +540,7 @@ describe('useFinanceFilter', () => {
 // ============================================================
 
 describe('usePeriodicAnalysis', () => {
-  let records: RewardRecord[]
+  let records: WorkRewardRecord[]
 
   beforeEach(() => {
     records = [
@@ -585,7 +585,7 @@ describe('usePeriodicAnalysis', () => {
 // ============================================================
 
 describe('useChartData', () => {
-  let records: RewardRecord[]
+  let records: WorkRewardRecord[]
 
   beforeEach(() => {
     records = [
@@ -645,7 +645,7 @@ describe('useChartData', () => {
 
 describe('useWorklogRewardBridge', () => {
   let entries: LogEntry[]
-  let rewardRecords: RewardRecord[]
+  let rewardRecords: WorkRewardRecord[]
   let bridge: ReturnType<typeof useWorklogRewardBridge>
 
   beforeEach(() => {
@@ -654,7 +654,7 @@ describe('useWorklogRewardBridge', () => {
     bridge = useWorklogRewardBridge(
       () => entries,
       async (type, category, amount, description, projectId, worklogId) => {
-        const record: RewardRecord = {
+        const record: WorkRewardRecord = {
           id: 'br_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
           type,
           category,
@@ -667,7 +667,6 @@ describe('useWorklogRewardBridge', () => {
         rewardRecords.push(record)
         return record
       },
-      () => rewardRecords,
     )
     bridge.mappings.value = []
     bridge.resetConfig()

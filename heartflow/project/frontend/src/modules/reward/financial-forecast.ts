@@ -4,7 +4,7 @@
 // ============================================================
 
 import { ref } from 'vue'
-import type { RewardRecord, RewardStats } from './types'
+import type { WorkRewardRecord, RewardStats } from './types'
 import { getLocalMonthKey } from '../../utils/time'
 
 // ============================================================
@@ -125,7 +125,7 @@ export function useFinancialForecast() {
    * 预测未来财务状况
    */
   function predictFinances(
-    records: RewardRecord[],
+    records: WorkRewardRecord[],
     monthsAhead: number = 3,
   ): FinancialForecast {
     // 按月份聚合历史数据
@@ -199,7 +199,7 @@ export function useFinancialForecast() {
    * 执行财务健康检查
    */
   function checkFinanceHealth(
-    records: RewardRecord[],
+    records: WorkRewardRecord[],
     stats: RewardStats,
   ): FinanceHealthCheck {
     const details: HealthCheckDetail[] = []
@@ -284,9 +284,9 @@ export function useFinancialForecast() {
   /**
    * 分析收入来源
    */
-  function analyzeIncomeSources(records: RewardRecord[]): IncomeSourceAnalysis[] {
+  function analyzeIncomeSources(records: WorkRewardRecord[]): IncomeSourceAnalysis[] {
     const incomeRecords = records.filter(r => r.type === 'income')
-    const categoryMap = new Map<string, RewardRecord[]>()
+    const categoryMap = new Map<string, WorkRewardRecord[]>()
 
     for (const r of incomeRecords) {
       const list = categoryMap.get(r.category) ?? []
@@ -350,7 +350,7 @@ export function useFinancialForecast() {
 // 辅助函数
 // ============================================================
 
-function aggregateMonthlyData(records: RewardRecord[]): { month: string; income: number; expense: number }[] {
+function aggregateMonthlyData(records: WorkRewardRecord[]): { month: string; income: number; expense: number }[] {
   const map = new Map<string, { income: number; expense: number }>()
 
   for (const r of records) {
@@ -401,7 +401,7 @@ function getFutureMonth(monthsAhead: number): string {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`
 }
 
-function calculateIncomeStability(records: RewardRecord[]): number {
+function calculateIncomeStability(records: WorkRewardRecord[]): number {
   const incomeRecords = records.filter(r => r.type === 'income')
   if (incomeRecords.length < 3) return 50
 
@@ -416,7 +416,7 @@ function calculateIncomeStability(records: RewardRecord[]): number {
   return Math.max(0, Math.min(100, Math.round((1 - cv) * 100)))
 }
 
-function calculateExpenseControl(records: RewardRecord[]): number {
+function calculateExpenseControl(records: WorkRewardRecord[]): number {
   const expenseRecords = records.filter(r => r.type === 'expense')
   if (expenseRecords.length < 5) return 60
 
@@ -439,7 +439,7 @@ function calculateExpenseControl(records: RewardRecord[]): number {
   return Math.max(0, Math.min(100, score))
 }
 
-function calculateGrowthPotential(records: RewardRecord[]): number {
+function calculateGrowthPotential(records: WorkRewardRecord[]): number {
   const incomeRecords = records.filter(r => r.type === 'income')
   if (incomeRecords.length < 3) return 50
 
@@ -457,7 +457,7 @@ function calculateGrowthPotential(records: RewardRecord[]): number {
   return Math.max(0, Math.min(100, score))
 }
 
-function calculateMonthlyAmounts(records: RewardRecord[]): Record<string, number> {
+function calculateMonthlyAmounts(records: WorkRewardRecord[]): Record<string, number> {
   const map: Record<string, number> = {}
   for (const r of records) {
     const month = getLocalMonthKey(r.recordedAt)

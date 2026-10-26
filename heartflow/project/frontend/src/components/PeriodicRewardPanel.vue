@@ -72,9 +72,9 @@
 import { computed, ref } from 'vue'
 import { usePeriodicAnalysis, useChartData } from '../modules/reward/finance-analysis'
 import type { PeriodType } from '../modules/reward/finance-analysis'
-import type { RewardRecord } from '../modules/reward/types'
+import type { WorkRewardRecord } from '../modules/reward/types'
 
-const props = defineProps<{ records: RewardRecord[] }>()
+const props = defineProps<{ records: WorkRewardRecord[] }>()
 
 const periodOptions: { key: PeriodType; label: string }[] = [
   { key: 'daily', label: '日' },

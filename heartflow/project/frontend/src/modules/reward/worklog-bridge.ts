@@ -5,7 +5,7 @@
 
 import { ref, computed } from 'vue'
 import type { LogEntry, LogEntryType, MoodTone } from '../worklog/types'
-import type { RewardRecord, IncomeCategory } from './types'
+import type { WorkRewardRecord, IncomeCategory } from './types'
 import { getLocalDateKey, getLocalMonthKey } from '../../utils/time'
 
 // ---- 收入映射配置 ----
@@ -121,9 +121,7 @@ export function useWorklogRewardBridge(
     description: string,
     projectId?: string,
     worklogId?: string
-  ) => Promise<RewardRecord>,
-  /** 获取已有收入记录的回调（预留，供未来去重扩展） */
-  _getRewardRecords: () => RewardRecord[]
+  ) => Promise<WorkRewardRecord>,
 ) {
   const config = ref<WorklogRewardConfig>({ ...DEFAULT_BRIDGE_CONFIG })
   const mappings = ref<BridgeMapping[]>(loadMappings())
