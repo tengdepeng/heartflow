@@ -195,8 +195,9 @@ export function useRestNotificationBridge() {
    * 委托给 isNowSilent（touch-channels.ts 单一事实来源），
    * 消除重复的跨午夜/排他上界判断逻辑；rest 模块保留 HH:mm preference
    * 只作为 SilentHours.startHour/endHour 的来源
+   * @param now 可选时间注入（单测使用），缺省为当前时间
    */
-  function isInQuietHours(): boolean {
+  function isInQuietHours(now?: Date): boolean {
     const [startH] = preference.value.quietHoursStart.split(':').map(Number)
     const [endH] = preference.value.quietHoursEnd.split(':').map(Number)
     const silentHours: SilentHours = {
@@ -204,7 +205,7 @@ export function useRestNotificationBridge() {
       startHour: startH,
       endHour: endH,
     }
-    return isNowSilent(silentHours, DEFAULT_SILENT_EXEMPTION)
+    return isNowSilent(silentHours, DEFAULT_SILENT_EXEMPTION, now)
   }
 
   // ---- 每日计数重置 ----

@@ -865,7 +865,8 @@ describe('useRestNotificationBridge', () => {
 
     it('可自定义静默时段', () => {
       bridge.updatePreference({ quietHoursStart: '00:00', quietHoursEnd: '23:59' })
-      expect(bridge.isInQuietHours()).toBe(true)
+      // 注入确定时间（10 点，必然在 0-23 的排他上界范围内），让测试不依赖当前时间
+      expect(bridge.isInQuietHours(new Date('2026-10-26T10:00:00'))).toBe(true)
     })
   })
 

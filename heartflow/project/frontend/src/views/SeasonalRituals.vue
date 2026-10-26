@@ -451,7 +451,10 @@ function syncTradState(): void {
   tradPalette.value = getKV<string>('hf:almanac:trad-palette', 'vermilion')
 }
 onMounted(() => window.addEventListener('storage', syncTradState))
-onBeforeUnmount(() => window.removeEventListener('storage', syncTradState))
+onBeforeUnmount(() => {
+  window.removeEventListener('storage', syncTradState)
+  clearCocoonTimers()
+})
 
 // ---- 节气/节日选中状态 ----
 const selectedTerm = ref<SolarTerm | null>(null)
@@ -561,6 +564,22 @@ function handleAddLifeRitual(): void {
 const cocoonState = ref<'idle' | 'cocooning' | 'hatching' | 'emerged'>('idle')
 const hatchingRitualId = ref<string | null>(null)
 
+// 保存 timer ID 用于卸载时清理，防止组件销毁后异步回调触发 Vue patch 到已分离 DOM
+let cocoonTimers: ReturnType<typeof setTimeout>[] = []
+
+function clearCocoonTimers(): void {
+  for (const t of cocoonTimers) clearTimeout(t)
+  cocoonTimers = []
+}
+
+function scheduleCocoonTransition(fn: () => void, delay: number): void {
+  const id = setTimeout(() => {
+    cocoonTimers = cocoonTimers.filter(t => t !== id)
+    fn()
+  }, delay)
+  cocoonTimers.push(id)
+}
+
 const cocoonStateLabel = computed(() => {
   const labels: Record<string, string> = {
     cocooning: '蜕变中...',
@@ -577,13 +596,16 @@ function handleCompleteLifeRitual(id: string): void {
   // 标记为已完成
   prCtx.completeLifeRitual(id)
 
+  // 清掉上一轮未完成的动画 timer（防止连续触发时叠加）
+  clearCocoonTimers()
+
   // 触发光茧动画序列
   hatchingRitualId.value = id
   cocoonState.value = 'cocooning'
 
-  setTimeout(() => { cocoonState.value = 'hatching' }, 1000)
-  setTimeout(() => { cocoonState.value = 'emerged' }, 2000)
-  setTimeout(() => {
+  scheduleCocoonTransition(() => { cocoonState.value = 'hatching' }, 1000)
+  scheduleCocoonTransition(() => { cocoonState.value = 'emerged' }, 2000)
+  scheduleCocoonTransition(() => {
     cocoonState.value = 'idle'
     hatchingRitualId.value = null
   }, 3000)
