@@ -161,7 +161,7 @@ onMounted(() => {
 
 .rfl-sub {
   font-size: var(--hf-f-xs);
-  opacity: 0.65;
+  opacity: 0.65;  color: var(--w2-rfl-sub-fg, rgb(216, 232, 216));
 }
 
 .rfl-badge {
@@ -170,7 +170,7 @@ onMounted(() => {
   padding: var(--hf-s-xs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
   background: rgba(138, 154, 122, 0.22);
-  color: #8a9a7a;
+  color: var(--w2-rfl-badge-fg, #8a9a7a);
 }
 
 .rfl-badge-low {
@@ -193,7 +193,7 @@ onMounted(() => {
 .rfl-hint {
   font-size: var(--hf-f-xs);
   opacity: 0.6;
-  margin-bottom: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-sm);  color: var(--w2-rfl-hint-fg, rgb(216, 232, 216));
 }
 
 .rfl-sim,
@@ -212,7 +212,7 @@ onMounted(() => {
 
 .rfl-field-label {
   font-size: var(--hf-f-xs);
-  opacity: 0.65;
+  opacity: 0.65;  color: var(--w2-rfl-field-label-fg, rgb(216, 232, 216));
 }
 
 .rfl-input {
@@ -311,6 +311,17 @@ onMounted(() => {
 .rfl-empty {
   font-size: var(--hf-f-sm);
   opacity: 0.6;
-  padding: var(--hf-s-sm) 0;
+  padding: var(--hf-s-sm) 0;  color: var(--w2-rfl-empty-fg, rgb(216, 232, 216));
 }
+
+
+/* W2 第十批-D：浅底提亮/加深（深底逐字节不变）。
+   失败类经真机探针实测浅底 ratio<4.5 且底色 lum<0.6（深底深字/中灰底深字），
+   改用组件级令牌 + 浅底后代选择器调整文字；fallback 取原值 ⇒ 深底渲染不变；
+   覆写用 [data-bg="light"] 后代选择器（data-bg 挂 documentElement）。 */
+[data-bg="light"] .rfl-sub { --w2-rfl-sub-fg: rgb(216, 232, 216); }
+[data-bg="light"] .rfl-badge { --w2-rfl-badge-fg: rgb(204, 127, 113); }
+[data-bg="light"] .rfl-hint { --w2-rfl-hint-fg: rgb(236, 244, 236); }
+[data-bg="light"] .rfl-field-label { --w2-rfl-field-label-fg: rgb(216, 232, 216); }
+[data-bg="light"] .rfl-empty { --w2-rfl-empty-fg: rgb(236, 244, 236); }
 </style>

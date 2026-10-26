@@ -87,7 +87,7 @@ function onCta() {
 .hf-empty__title {
   font-size: var(--hf-f-base);
   /* 主文案上提一档（α0.55 → α0.7），与下方引导语拉开清晰层级 */
-  color: var(--text-bright);
+  color: var(--w2-hf-empty-title-fg, var(--text-bright));
   margin: 0 0 var(--spacing-xs);
 }
 .hf-empty__hint {
@@ -149,4 +149,11 @@ function onCta() {
    失败类经真机探针实测浅底 ratio<4.5，改用组件级令牌 + 浅底后代选择器翻深；
    fallback 取原值 ⇒ 深底渲染不变；覆写用 [data-bg="light"] 后代选择器（data-bg 挂 documentElement）。 */
 [data-bg="light"] .hf-empty__icon { color: rgba(31, 27, 22, 0.9); }
+
+
+/* W2 第十批-D：浅底提亮/加深（深底逐字节不变）。
+   失败类经真机探针实测浅底 ratio<4.5 且底色 lum<0.6（深底深字/中灰底深字），
+   改用组件级令牌 + 浅底后代选择器调整文字；fallback 取原值 ⇒ 深底渲染不变；
+   覆写用 [data-bg="light"] 后代选择器（data-bg 挂 documentElement）。 */
+[data-bg="light"] .hf-empty__title { --w2-hf-empty-title-fg: rgba(31, 27, 22, 1.00); }
 </style>

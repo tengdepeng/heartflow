@@ -1292,7 +1292,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
 
 .pool-hint {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.18);
+  color: var(--w2-pool-hint-fg, rgba(var(--accent-text-rgb), 0.18));
   font-style: italic;
   text-shadow: 0 0 8px rgba(var(--accent-rgb), 0.04);
 }
@@ -1485,7 +1485,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
   border-radius: var(--hf-r-pill);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   background: rgba(var(--bg-card-rgb), 0.3);
-  color: rgba(var(--text-primary-rgb), 0.45);
+  color: var(--w2-quick-pill-fg, rgba(var(--text-primary-rgb), 0.45));
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
@@ -3014,4 +3014,12 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
    fallback 取原值 ⇒ 深底渲染不变；覆写用 [data-bg="light"] 后代选择器（data-bg 挂 documentElement）。 */
 [data-bg="light"] .anchor-desc { --w2-anchor-desc-fg: rgba(31, 27, 22, 0.9); }
 [data-bg="light"] .scale-tab { --w2-scale-tab-fg: rgba(31, 27, 22, 0.9); }
+
+
+/* W2 第十批-D：浅底提亮/加深（深底逐字节不变）。
+   失败类经真机探针实测浅底 ratio<4.5 且底色 lum<0.6（深底深字/中灰底深字），
+   改用组件级令牌 + 浅底后代选择器调整文字；fallback 取原值 ⇒ 深底渲染不变；
+   覆写用 [data-bg="light"] 后代选择器（data-bg 挂 documentElement）。 */
+[data-bg="light"] .pool-hint { --w2-pool-hint-fg: rgba(32, 20, 123, 0.98); }
+[data-bg="light"] .quick-pill { --w2-quick-pill-fg: rgba(31, 27, 22, 0.98); }
 </style>

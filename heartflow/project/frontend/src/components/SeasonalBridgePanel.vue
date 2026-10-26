@@ -351,7 +351,7 @@ function priLabel(p: SeasonalRecommendation['priority']): string {
   font-size: var(--hf-f-micro);
   padding: var(--hf-s-xxs) var(--hf-s-xs);
   border-radius: var(--hf-r-xs);
-  margin-top: var(--hf-s-xxs);
+  margin-top: var(--hf-s-xxs);  color: var(--w2-sbp-rec-pri-fg, rgb(196, 106, 90));
 }
 .sbp-rec-pri--high {
   background: rgba(196, 106, 90, 0.25);
@@ -385,4 +385,11 @@ function priLabel(p: SeasonalRecommendation['priority']): string {
   font-size: var(--hf-f-xs);
   opacity: 0.8;
 }
+
+
+/* W2 第十批-D：浅底提亮/加深（深底逐字节不变）。
+   失败类经真机探针实测浅底 ratio<4.5 且底色 lum<0.6（深底深字/中灰底深字），
+   改用组件级令牌 + 浅底后代选择器调整文字；fallback 取原值 ⇒ 深底渲染不变；
+   覆写用 [data-bg="light"] 后代选择器（data-bg 挂 documentElement）。 */
+[data-bg="light"] .sbp-rec-pri { --w2-sbp-rec-pri-fg: rgb(101, 55, 46); }
 </style>

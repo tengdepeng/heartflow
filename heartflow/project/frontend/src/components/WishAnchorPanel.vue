@@ -114,7 +114,7 @@ function fmtDate(d: string): string {
 .wa-panel-sub {
   font-size: var(--hf-f-micro);
   letter-spacing: 1px;
-  color: var(--text-low);
+  color: var(--w2-wa-panel-sub-fg, var(--text-low));
 }
 .wa-block {
   display: flex;
@@ -285,4 +285,11 @@ function fmtDate(d: string): string {
   color: var(--text-low);
   text-align: center;
 }
+
+
+/* W2 第十批-D：浅底提亮/加深（深底逐字节不变）。
+   失败类经真机探针实测浅底 ratio<4.5 且底色 lum<0.6（深底深字/中灰底深字），
+   改用组件级令牌 + 浅底后代选择器调整文字；fallback 取原值 ⇒ 深底渲染不变；
+   覆写用 [data-bg="light"] 后代选择器（data-bg 挂 documentElement）。 */
+[data-bg="light"] .wa-panel-sub { --w2-wa-panel-sub-fg: rgba(31, 27, 22, 1.00); }
 </style>

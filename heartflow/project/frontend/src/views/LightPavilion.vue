@@ -1504,7 +1504,7 @@ function pct(n: number): number {
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.2);
   background: rgba(var(--accent-rgb), 0.1);
-  color: var(--accent-text);
+  color: var(--w2-lp-btn-fg, var(--accent-text));
   font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
@@ -1840,7 +1840,7 @@ function pct(n: number): number {
 }
 .section-count {
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary);
+  color: var(--w2-section-count-fg, var(--text-secondary));
   background: rgba(var(--accent-rgb), 0.08);
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-sm);
@@ -1851,7 +1851,7 @@ function pct(n: number): number {
   border-radius: var(--hf-r-xs);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
   background: rgba(var(--accent-rgb), 0.08);
-  color: var(--accent-text);
+  color: var(--w2-section-add-btn-fg, var(--accent-text));
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
@@ -2284,4 +2284,13 @@ function pct(n: number): number {
   color: var(--text-low);
   margin: var(--hf-s-sm) 0 0;
 }
+
+
+/* W2 第十批-D：浅底提亮/加深（深底逐字节不变）。
+   失败类经真机探针实测浅底 ratio<4.5 且底色 lum<0.6（深底深字/中灰底深字），
+   改用组件级令牌 + 浅底后代选择器调整文字；fallback 取原值 ⇒ 深底渲染不变；
+   覆写用 [data-bg="light"] 后代选择器（data-bg 挂 documentElement）。 */
+[data-bg="light"] .lp-btn { --w2-lp-btn-fg: rgb(18, 11, 68); }
+[data-bg="light"] .section-count { --w2-section-count-fg: rgba(31, 27, 22, 1.00); }
+[data-bg="light"] .section-add-btn { --w2-section-add-btn-fg: rgb(20, 12, 75); }
 </style>

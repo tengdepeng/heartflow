@@ -276,7 +276,8 @@ function onSelectType(t: MeditationType) {
 .mt-type-btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
 .mt-type-icon { font-size: var(--hf-icon-micro); }
-.mt-type-name { font-weight: var(--hf-fw-regular); }
+.mt-type-name { font-weight: var(--hf-fw-regular);  color: var(--w2-mt-type-name-fg, rgba(31, 27, 22, 0.65));
+}
 
 /* ============================================================
    时长预设
@@ -290,14 +291,14 @@ function onSelectType(t: MeditationType) {
 }
 .mt-duration-label {
   font-size: var(--hf-f-xs);
-  color: var(--hf-ink-strong-1);
+  color: var(--w2-mt-duration-label-fg, var(--hf-ink-strong-1));
 }
 .mt-dur-btn {
   padding: var(--hf-s-xs) var(--hf-s-sm);
   border-radius: var(--hf-r-md);
   border: 1px solid var(--hf-overlay-white-7);
   background: var(--hf-overlay-white-2);
-  color: var(--hf-ink-strong-3);
+  color: var(--w2-mt-dur-btn-fg, var(--hf-ink-strong-3));
   font-size: var(--hf-f-xs);
   cursor: pointer;
   transition: all var(--hf-motion-md);
@@ -368,7 +369,7 @@ function onSelectType(t: MeditationType) {
 }
 .mt-state-label {
   font-size: var(--hf-f-micro);
-  color: var(--hf-ink-strong-1);
+  color: var(--w2-mt-state-label-fg, var(--hf-ink-strong-1));
   letter-spacing: 0.1em;
 }
 
@@ -387,7 +388,7 @@ function onSelectType(t: MeditationType) {
   border: 1px solid transparent;
   font-size: var(--hf-f-sm);
   cursor: pointer;
-  transition: all var(--hf-motion-md);
+  transition: all var(--hf-motion-md);  color: var(--w2-mt-btn-fg, rgb(32, 20, 123));
 }
 .mt-btn-primary {
   background: linear-gradient(180deg, rgba(var(--accent-rgb, 200, 180, 140), 0.2), rgba(var(--accent-rgb, 200, 180, 140), 0.12));
@@ -532,4 +533,15 @@ function onSelectType(t: MeditationType) {
   border-color: var(--accent, #c8b48c);
   color: var(--accent, #c8b48c);
 }
+
+
+/* W2 第十批-D：浅底提亮/加深（深底逐字节不变）。
+   失败类经真机探针实测浅底 ratio<4.5 且底色 lum<0.6（深底深字/中灰底深字），
+   改用组件级令牌 + 浅底后代选择器调整文字；fallback 取原值 ⇒ 深底渲染不变；
+   覆写用 [data-bg="light"] 后代选择器（data-bg 挂 documentElement）。 */
+[data-bg="light"] .mt-type-name { --w2-mt-type-name-fg: rgba(31, 27, 22, 0.96); }
+[data-bg="light"] .mt-duration-label { --w2-mt-duration-label-fg: rgba(31, 27, 22, 1.00); }
+[data-bg="light"] .mt-dur-btn { --w2-mt-dur-btn-fg: rgb(32, 20, 123); }
+[data-bg="light"] .mt-state-label { --w2-mt-state-label-fg: rgba(31, 27, 22, 1.00); }
+[data-bg="light"] .mt-btn { --w2-mt-btn-fg: rgb(26, 16, 100); }
 </style>

@@ -163,9 +163,9 @@ watch(() => reward.records.value, () => {
 }
 .wrp-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--hf-s-md); margin-bottom: var(--hf-s-md); }
 .wrp-title-wrap { display: flex; flex-direction: column; gap: var(--hf-s-xxs); }
-.wrp-title { font-size: var(--hf-f-base); color: rgba(255, 246, 224, 0.92); letter-spacing: 2px; font-weight: var(--hf-fw-semibold); }
-.wrp-sub { font-size: var(--hf-f-xs); color: rgba(232, 192, 96, 0.5); letter-spacing: 0.5px; }
-.wrp-tag { font-size: var(--hf-f-micro); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-md); background: rgba(138, 154, 122, 0.15); color: #8a9a7a; white-space: nowrap; }
+.wrp-title { font-size: var(--hf-f-base); color: var(--w2-wrp-title-fg, rgba(255, 246, 224, 0.92)); letter-spacing: 2px; font-weight: var(--hf-fw-semibold); }
+.wrp-sub { font-size: var(--hf-f-xs); color: var(--w2-wrp-sub-fg, rgba(232, 192, 96, 0.5)); letter-spacing: 0.5px; }
+.wrp-tag { font-size: var(--hf-f-micro); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-md); background: rgba(138, 154, 122, 0.15); color: var(--w2-wrp-tag-fg, #8a9a7a); white-space: nowrap; }
 .wrp-tag.off { background: rgba(196, 106, 90, 0.15); color: #c46a5a; }
 
 .wrp-stats { display: flex; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-md); }
@@ -173,16 +173,16 @@ watch(() => reward.records.value, () => {
 .wrp-stat b { font-size: var(--hf-f-base); font-weight: var(--hf-fw-semibold); color: #e8c060; font-variant-numeric: tabular-nums; }
 .wrp-stat span { font-size: var(--hf-f-micro); color: rgba(255, 246, 224, 0.4); }
 
-.wrp-block-label { font-size: var(--hf-f-micro); color: rgba(255, 246, 224, 0.45); letter-spacing: 1px; }
+.wrp-block-label { font-size: var(--hf-f-micro); color: var(--w2-wrp-block-label-fg, rgba(255, 246, 224, 0.45)); letter-spacing: 1px; }
 
 .wrp-bridge { display: flex; align-items: center; gap: var(--hf-s-md); padding: var(--hf-s-md); border-radius: var(--hf-r-md); background: rgba(232, 192, 96, 0.04); border: 1px solid rgba(232, 192, 96, 0.08); margin-bottom: var(--hf-s-md); }
 .wrp-bridge-info { flex: 1; display: flex; flex-direction: column; gap: var(--hf-s-xxs); }
-.wrp-bridge-estimate { font-size: var(--hf-f-xs); color: rgba(232, 192, 96, 0.6); }
+.wrp-bridge-estimate { font-size: var(--hf-f-xs); color: var(--w2-wrp-bridge-estimate-fg, rgba(232, 192, 96, 0.6)); }
 
 .wrp-btn {
   border: 1px solid rgba(232, 192, 96, 0.3);
   background: rgba(232, 192, 96, 0.1);
-  color: #e8c060;
+  color: var(--w2-wrp-btn-fg, #e8c060);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   padding: var(--hf-s-sm) var(--hf-s-md);
@@ -204,7 +204,7 @@ watch(() => reward.records.value, () => {
 
 .wrp-config { display: flex; flex-direction: column; gap: var(--hf-s-xs); padding: var(--hf-s-md); border-radius: var(--hf-r-md); background: var(--bg-surface); border: 1px solid rgba(232, 192, 96, 0.08); margin-bottom: var(--hf-s-md); }
 .wrp-config-row { display: flex; align-items: center; justify-content: space-between; }
-.wrp-config-label { font-size: var(--hf-f-xs); color: rgba(255, 246, 224, 0.55); }
+.wrp-config-label { font-size: var(--hf-f-xs); color: var(--w2-wrp-config-label-fg, rgba(255, 246, 224, 0.55)); }
 .wrp-config-row b { font-size: var(--hf-f-xs); color: rgba(255, 246, 224, 0.85); font-weight: var(--hf-fw-medium); }
 .wrp-config-actions { display: flex; justify-content: flex-end; margin-top: var(--hf-s-xs); }
 
@@ -216,4 +216,17 @@ watch(() => reward.records.value, () => {
 .wrp-mapping-meta { font-size: var(--hf-f-micro); color: rgba(255, 246, 224, 0.4); }
 .wrp-mapping-amount { font-size: var(--hf-f-sm); font-weight: var(--hf-fw-semibold); font-variant-numeric: tabular-nums; }
 .wrp-mapping-amount.pos { color: #8a9a7a; }
+
+
+/* W2 第十批-D：浅底提亮/加深（深底逐字节不变）。
+   失败类经真机探针实测浅底 ratio<4.5 且底色 lum<0.6（深底深字/中灰底深字），
+   改用组件级令牌 + 浅底后代选择器调整文字；fallback 取原值 ⇒ 深底渲染不变；
+   覆写用 [data-bg="light"] 后代选择器（data-bg 挂 documentElement）。 */
+[data-bg="light"] .wrp-title { --w2-wrp-title-fg: rgb(255, 255, 255); }
+[data-bg="light"] .wrp-sub { --w2-wrp-sub-fg: rgb(255, 255, 255); }
+[data-bg="light"] .wrp-tag { --w2-wrp-tag-fg: rgb(138, 154, 122); }
+[data-bg="light"] .wrp-block-label { --w2-wrp-block-label-fg: rgb(255, 255, 255); }
+[data-bg="light"] .wrp-bridge-estimate { --w2-wrp-bridge-estimate-fg: rgb(255, 255, 255); }
+[data-bg="light"] .wrp-config-label { --w2-wrp-config-label-fg: rgb(70, 67, 61); }
+[data-bg="light"] .wrp-btn { --w2-wrp-btn-fg: rgb(80, 66, 33); }
 </style>

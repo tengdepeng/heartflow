@@ -373,7 +373,7 @@ function shortTime(ts: number): string {
 
 .gsp-add, .gsp-visit-form, .gsp-gift-form, .gsp-search-row { display: flex; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-sm); flex-wrap: wrap; }
 .gsp-input, .gsp-select { flex: 1; min-width: 110px; padding: var(--hf-s-sm) var(--hf-s-sm); border-radius: var(--hf-r-sm); border: 1px solid rgba(var(--accent-rgb, 212, 165, 116), 0.25); background: var(--hf-white); font-size: 0.82rem; color: var(--text, #2b2b35); }
-.gsp-btn { padding: var(--hf-s-sm) var(--hf-s-md); border: none; border-radius: var(--hf-r-sm); background: var(--accent, #d4a574); color: var(--hf-white); font-size: 0.82rem; cursor: pointer; }
+.gsp-btn { padding: var(--hf-s-sm) var(--hf-s-md); border: none; border-radius: var(--hf-r-sm); background: var(--accent, #d4a574); color: var(--w2-gsp-btn-fg, var(--hf-white)); font-size: 0.82rem; cursor: pointer; }
 .gsp-btn:disabled { opacity: 0.5; cursor: not-allowed; }
 .gsp-mini { padding: var(--hf-s-xs) var(--hf-s-sm); border-radius: var(--hf-r-xs); border: 1px solid rgba(var(--accent-rgb, 212, 165, 116),0.25); background: transparent; font-size: 0.76rem; color: var(--accent, #d4a574); cursor: pointer; }
 .gsp-mini--ok { border-color: #3aa06a; color: #3aa06a; }
@@ -437,4 +437,11 @@ function shortTime(ts: number): string {
 .gsp-act-body { min-width: 0; }
 .gsp-act-desc { font-size: 0.82rem; color: var(--text-dim, rgba(var(--text-primary-rgb), 0.48)); margin: 0; }
 .gsp-act-time { font-size: 0.68rem; color: var(--text-dim, rgba(var(--text-primary-rgb), 0.48)); }
+
+
+/* W2 第十批-D：浅底提亮/加深（深底逐字节不变）。
+   失败类经真机探针实测浅底 ratio<4.5 且底色 lum<0.6（深底深字/中灰底深字），
+   改用组件级令牌 + 浅底后代选择器调整文字；fallback 取原值 ⇒ 深底渲染不变；
+   覆写用 [data-bg="light"] 后代选择器（data-bg 挂 documentElement）。 */
+[data-bg="light"] .gsp-btn { --w2-gsp-btn-fg: rgb(59, 59, 59); }
 </style>

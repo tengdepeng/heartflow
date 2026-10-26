@@ -138,12 +138,12 @@ onMounted(() => {
 }
 .section-label {
   font-size: var(--hf-f-sm);
-  color: var(--text-secondary, var(--hf-ink-strong-2));
+  color: var(--w2-section-label-fg, var(--text-secondary, var(--hf-ink-strong-2)));
   font-weight: var(--hf-fw-regular);
 }
 .section-note {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--hf-ink-white-rgb), 0.35);
+  color: var(--w2-section-note-fg, rgba(var(--hf-ink-white-rgb), 0.35));
 }
 
 /* ============================================================
@@ -208,7 +208,7 @@ onMounted(() => {
   border-radius: var(--hf-r-md);
   border: 1px solid rgba(var(--accent-rgb, 200, 180, 140), 0.3);
   background: rgba(var(--accent-rgb, 200, 180, 140), 0.08);
-  color: var(--accent-text, #c8b48c);
+  color: var(--w2-lp-mark-done-fg, var(--accent-text, #c8b48c));
   cursor: pointer;
   transition: all var(--hf-motion-md);
 }
@@ -236,7 +236,7 @@ onMounted(() => {
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-md);
   background: var(--hf-overlay-white-3);
-  color: var(--hf-ink-strong-2);
+  color: var(--w2-lp-duration-chip-fg, var(--hf-ink-strong-2));
 }
 
 /* ============================================================
@@ -296,12 +296,12 @@ onMounted(() => {
 
 .lp-card-period {
   font-size: var(--hf-f-micro);
-  color: rgba(var(--hf-ink-white-rgb), 0.3);
+  color: var(--w2-lp-card-period-fg, rgba(var(--hf-ink-white-rgb), 0.3));
   margin-bottom: var(--hf-s-xs);
 }
 .lp-card-desc {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--hf-ink-white-rgb), 0.45);
+  color: var(--w2-lp-card-desc-fg, rgba(var(--hf-ink-white-rgb), 0.45));
   line-height: 1.5;
   margin-bottom: var(--hf-s-sm);
   min-height: 32px;
@@ -314,7 +314,7 @@ onMounted(() => {
 .lp-type-mini,
 .lp-dur-mini {
   font-size: var(--hf-f-micro);
-  color: var(--hf-ink-strong-1);
+  color: var(--w2-lp-dur-mini-fg, var(--w2-lp-type-mini-fg, var(--hf-ink-strong-1)));
 }
 
 /* ============================================================
@@ -329,4 +329,18 @@ onMounted(() => {
   background: var(--hf-overlay-white-1);
   border: 1px dashed var(--hf-overlay-white-6);
 }
+
+
+/* W2 第十批-D：浅底提亮/加深（深底逐字节不变）。
+   失败类经真机探针实测浅底 ratio<4.5 且底色 lum<0.6（深底深字/中灰底深字），
+   改用组件级令牌 + 浅底后代选择器调整文字；fallback 取原值 ⇒ 深底渲染不变；
+   覆写用 [data-bg="light"] 后代选择器（data-bg 挂 documentElement）。 */
+[data-bg="light"] .section-note { --w2-section-note-fg: rgba(31, 27, 22, 1.00); }
+[data-bg="light"] .lp-mark-done { --w2-lp-mark-done-fg: rgb(20, 12, 75); }
+[data-bg="light"] .lp-duration-chip { --w2-lp-duration-chip-fg: rgba(31, 27, 22, 1.00); }
+[data-bg="light"] .lp-card-period { --w2-lp-card-period-fg: rgba(31, 27, 22, 0.96); }
+[data-bg="light"] .lp-card-desc { --w2-lp-card-desc-fg: rgba(31, 27, 22, 0.96); }
+[data-bg="light"] .lp-type-mini { --w2-lp-type-mini-fg: rgba(31, 27, 22, 0.96); }
+[data-bg="light"] .lp-dur-mini { --w2-lp-dur-mini-fg: rgba(31, 27, 22, 0.96); }
+[data-bg="light"] .section-label { --w2-section-label-fg: rgba(31, 27, 22, 1.00); }
 </style>

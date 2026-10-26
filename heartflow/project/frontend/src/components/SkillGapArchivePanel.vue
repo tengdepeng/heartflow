@@ -186,7 +186,7 @@ function gapWidth(g: { gapSize: number }): string {
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
   font-size: var(--hf-f-micro);
-  border: 1px solid;
+  border: 1px solid;  color: var(--w2-sgp-badge-fg, rgba(31, 27, 22, 0.85));
 }
 
 .sgp-badge-neutral {
@@ -211,7 +211,7 @@ function gapWidth(g: { gapSize: number }): string {
   margin: 0;
   font-size: var(--hf-f-xs);
   line-height: 1.7;
-  color: var(--text-secondary);
+  color: var(--w2-sgp-empty-fg, var(--text-secondary));
 }
 
 .sgp-block {
@@ -469,4 +469,12 @@ function gapWidth(g: { gapSize: number }): string {
     grid-template-columns: repeat(2, 1fr);
   }
 }
+
+
+/* W2 第十批-D：浅底提亮/加深（深底逐字节不变）。
+   失败类经真机探针实测浅底 ratio<4.5 且底色 lum<0.6（深底深字/中灰底深字），
+   改用组件级令牌 + 浅底后代选择器调整文字；fallback 取原值 ⇒ 深底渲染不变；
+   覆写用 [data-bg="light"] 后代选择器（data-bg 挂 documentElement）。 */
+[data-bg="light"] .sgp-badge { --w2-sgp-badge-fg: rgba(31, 27, 22, 1.00); }
+[data-bg="light"] .sgp-empty { --w2-sgp-empty-fg: rgba(31, 27, 22, 1.00); }
 </style>

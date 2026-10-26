@@ -725,9 +725,9 @@ onUnmounted(() => {
 }
 .clp-head { display: flex; flex-direction: column; gap: var(--hf-s-xxs); }
 .clp-title { font-size: var(--hf-f-md); font-weight: var(--hf-fw-semibold); letter-spacing: 1px; color: var(--text-primary); }
-.clp-sub { font-size: var(--hf-f-xs); color: var(--text-secondary); }
+.clp-sub { font-size: var(--hf-f-xs); color: var(--w2-clp-sub-fg, var(--text-secondary)); }
 .clp-block { display: flex; flex-direction: column; gap: var(--hf-s-sm); padding-top: var(--hf-s-xs); }
-.clp-block-label { font-size: var(--hf-f-xs); letter-spacing: 1px; color: var(--text-secondary); }
+.clp-block-label { font-size: var(--hf-f-xs); letter-spacing: 1px; color: var(--w2-clp-block-label-fg, var(--text-secondary)); }
 
 .clp-state { display: flex; align-items: center; gap: var(--hf-s-lg); }
 .clp-state-ring {
@@ -740,7 +740,7 @@ onUnmounted(() => {
 .clp-state-core { font-size: var(--hf-f-xl); }
 .clp-state-meta { flex: 1; display: flex; flex-direction: column; gap: var(--hf-s-xs); }
 .clp-state-row { display: flex; justify-content: space-between; font-size: var(--hf-f-xs); }
-.clp-state-name { color: var(--text-secondary); }
+.clp-state-name { color: var(--w2-clp-state-name-fg, var(--text-secondary)); }
 .clp-state-val { color: var(--text-primary); font-variant-numeric: tabular-nums; }
 
 .clp-running, .clp-start { display: flex; align-items: center; gap: var(--hf-s-sm); }
@@ -758,7 +758,7 @@ onUnmounted(() => {
 .clp-tabs { display: flex; gap: var(--hf-s-xs); }
 .clp-tab {
   padding: var(--hf-s-xs) var(--hf-s-md); border-radius: var(--hf-r-pill); font-size: var(--hf-f-xs); cursor: pointer;
-  border: 1px solid rgba(var(--accent-rgb), 0.1); background: transparent; color: var(--text-secondary);
+  border: 1px solid rgba(var(--accent-rgb), 0.1); background: transparent; color: var(--w2-clp-tab-fg, var(--text-secondary));
 }
 .clp-tab.active { background: rgba(var(--accent-rgb), 0.14); color: var(--accent); border-color: rgba(var(--accent-rgb), 0.3); }
 
@@ -773,7 +773,7 @@ onUnmounted(() => {
 
 .clp-bars { display: flex; flex-direction: column; gap: var(--hf-s-xs); }
 .clp-bar-row { display: flex; align-items: center; gap: var(--hf-s-sm); font-size: var(--hf-f-xs); }
-.clp-bar-name { width: 64px; flex-shrink: 0; color: var(--text-secondary); }
+.clp-bar-name { width: 64px; flex-shrink: 0; color: var(--w2-clp-bar-name-fg, var(--text-secondary)); }
 .clp-bar-track { flex: 1; height: 6px; border-radius: var(--hf-r-hair); background: rgba(255, 255, 255, 0.05); overflow: hidden; }
 .clp-bar-fill { display: block; height: 100%; border-radius: var(--hf-r-hair); transition: width var(--hf-motion-2xl) var(--hf-ease-base); }
 .clp-bar-val { width: 52px; text-align: right; color: var(--text-primary); font-variant-numeric: tabular-nums; }
@@ -806,7 +806,7 @@ onUnmounted(() => {
 
 .clp-btn {
   padding: var(--hf-s-xs) var(--hf-s-md); border-radius: var(--hf-r-sm); font-size: var(--hf-f-xs); cursor: pointer;
-  border: 1px solid rgba(var(--accent-rgb), 0.15); background: rgba(255, 255, 255, 0.04); color: var(--text-secondary);
+  border: 1px solid rgba(var(--accent-rgb), 0.15); background: rgba(255, 255, 255, 0.04); color: var(--w2-clp-btn-fg, var(--text-secondary));
 }
 .clp-btn:hover:not(:disabled) { background: rgba(var(--accent-rgb), 0.12); color: var(--text-primary); }
 .clp-btn:disabled { opacity: 0.4; cursor: not-allowed; }
@@ -829,7 +829,7 @@ onUnmounted(() => {
 .clp-record-meta { font-size: var(--hf-f-micro); color: var(--text-secondary); }
 .clp-record-note { font-size: var(--hf-f-xs); color: var(--text-secondary); }
 
-.clp-empty { font-size: var(--hf-f-xs); color: var(--text-secondary); text-align: center; padding: var(--hf-s-md) 0; }
+.clp-empty { font-size: var(--hf-f-xs); color: var(--w2-clp-empty-fg, var(--text-secondary)); text-align: center; padding: var(--hf-s-md) 0; }
 
 /* ---- 专注块 · 计划 vs 实际专注（INCR-425） ---- */
 .clp-fvp-rows { display: flex; flex-direction: column; gap: var(--hf-s-sm); }
@@ -945,7 +945,7 @@ onUnmounted(() => {
 .clp-cat-pct { color: var(--text-primary); font-weight: var(--hf-fw-semibold); min-width: 42px; text-align: right; }
 
 .clp-goal-set { display: flex; align-items: center; gap: var(--hf-s-sm); margin-top: var(--hf-s-sm); }
-.clp-goal-set-label { font-size: var(--hf-f-xs); color: var(--text-secondary); flex: 0 0 auto; }
+.clp-goal-set-label { font-size: var(--hf-f-xs); color: var(--w2-clp-goal-set-label-fg, var(--text-secondary)); flex: 0 0 auto; }
 .clp-goal-body { margin-top: var(--hf-s-sm); }
 .clp-goal-track { height: 8px; border-radius: var(--hf-r-xs); background: rgba(255,255,255,0.08); overflow: hidden; }
 .clp-goal-fill { height: 100%; border-radius: var(--hf-r-xs); background: linear-gradient(90deg, rgba(240,185,90,0.85), rgba(196,106,90,0.85)); transition: width var(--hf-motion-xl) var(--hf-ease-base); }
@@ -967,4 +967,18 @@ onUnmounted(() => {
   from { transform: rotate(0deg); }
   to { transform: rotate(360deg); }
 }
+
+
+/* W2 第十批-D：浅底提亮/加深（深底逐字节不变）。
+   失败类经真机探针实测浅底 ratio<4.5 且底色 lum<0.6（深底深字/中灰底深字），
+   改用组件级令牌 + 浅底后代选择器调整文字；fallback 取原值 ⇒ 深底渲染不变；
+   覆写用 [data-bg="light"] 后代选择器（data-bg 挂 documentElement）。 */
+[data-bg="light"] .clp-sub { --w2-clp-sub-fg: rgba(31, 27, 22, 1.00); }
+[data-bg="light"] .clp-block-label { --w2-clp-block-label-fg: rgba(31, 27, 22, 1.00); }
+[data-bg="light"] .clp-state-name { --w2-clp-state-name-fg: rgba(31, 27, 22, 1.00); }
+[data-bg="light"] .clp-btn { --w2-clp-btn-fg: rgb(15, 9, 56); }
+[data-bg="light"] .clp-tab { --w2-clp-tab-fg: rgb(15, 9, 56); }
+[data-bg="light"] .clp-bar-name { --w2-clp-bar-name-fg: rgba(31, 27, 22, 1.00); }
+[data-bg="light"] .clp-goal-set-label { --w2-clp-goal-set-label-fg: rgba(31, 27, 22, 1.00); }
+[data-bg="light"] .clp-empty { --w2-clp-empty-fg: rgba(31, 27, 22, 1.00); }
 </style>

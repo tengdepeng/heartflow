@@ -125,7 +125,7 @@ function shootSnapshot() {
 }
 .lmt-sub {
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary);
+  color: var(--w2-lmt-sub-fg, var(--text-secondary));
 }
 .lmt-group {
   margin-bottom: var(--hf-s-md);
@@ -133,7 +133,7 @@ function shootSnapshot() {
 .lmt-group-label {
   display: block;
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary);
+  color: var(--w2-lmt-group-label-fg, var(--text-secondary));
   margin-bottom: var(--hf-s-sm);
   letter-spacing: 0.5px;
 }
@@ -186,7 +186,7 @@ function shootSnapshot() {
 }
 .lmt-empty {
   font-size: var(--hf-f-xs);
-  color: var(--text-dim);
+  color: var(--w2-lmt-empty-fg, var(--text-dim));
   margin: var(--hf-s-xs) 0 var(--hf-s-md);
 }
 .lmt-history {
@@ -225,7 +225,7 @@ function shootSnapshot() {
 }
 .lmt-empty-sm {
   font-size: var(--hf-f-xs);
-  color: var(--text-faint);
+  color: var(--w2-lmt-empty-sm-fg, var(--text-faint));
 }
 .lmt-actions {
   margin-top: var(--hf-s-md);
@@ -237,7 +237,7 @@ function shootSnapshot() {
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.2);
   background: rgba(var(--accent-rgb), 0.1);
-  color: var(--accent-text);
+  color: var(--w2-lmt-btn-fg, var(--accent-text));
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
@@ -248,4 +248,15 @@ function shootSnapshot() {
   background: rgba(var(--accent-rgb), 0.18);
   border-color: rgba(var(--accent-rgb), 0.3);
 }
+
+
+/* W2 第十批-D：浅底提亮/加深（深底逐字节不变）。
+   失败类经真机探针实测浅底 ratio<4.5 且底色 lum<0.6（深底深字/中灰底深字），
+   改用组件级令牌 + 浅底后代选择器调整文字；fallback 取原值 ⇒ 深底渲染不变；
+   覆写用 [data-bg="light"] 后代选择器（data-bg 挂 documentElement）。 */
+[data-bg="light"] .lmt-sub { --w2-lmt-sub-fg: rgba(31, 27, 22, 1.00); }
+[data-bg="light"] .lmt-empty { --w2-lmt-empty-fg: rgba(31, 27, 22, 1.00); }
+[data-bg="light"] .lmt-group-label { --w2-lmt-group-label-fg: rgba(31, 27, 22, 1.00); }
+[data-bg="light"] .lmt-btn { --w2-lmt-btn-fg: rgb(18, 11, 68); }
+[data-bg="light"] .lmt-empty-sm { --w2-lmt-empty-sm-fg: rgba(31, 27, 22, 1.00); }
 </style>

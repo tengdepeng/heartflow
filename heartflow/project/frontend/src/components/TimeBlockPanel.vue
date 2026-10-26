@@ -978,7 +978,7 @@ function blockTimeLabel(b: { startMin: number; durationMin: number }): string {
 }
 .tbp-head { display: flex; flex-direction: column; gap: var(--hf-s-xxs); }
 .tbp-title { font-size: var(--hf-f-md); font-weight: var(--hf-fw-semibold); letter-spacing: 1px; color: var(--text-primary); }
-.tbp-sub { font-size: var(--hf-f-xs); color: var(--text-secondary); }
+.tbp-sub { font-size: var(--hf-f-xs); color: var(--w2-tbp-sub-fg, var(--text-secondary)); }
 
 .tbp-datebar { display: flex; align-items: center; justify-content: center; gap: var(--hf-s-sm); }
 .tbp-nav {
@@ -988,7 +988,7 @@ function blockTimeLabel(b: { startMin: number; durationMin: number }): string {
 .tbp-nav:hover { background: rgba(var(--accent-rgb), 0.12); color: var(--text-primary); }
 .tbp-today {
   padding: var(--hf-s-xs) var(--hf-s-md); border-radius: var(--hf-r-pill); cursor: pointer; font-size: var(--hf-f-sm);
-  border: 1px solid rgba(var(--accent-rgb), 0.15); background: rgba(var(--accent-rgb), 0.08); color: var(--accent);
+  border: 1px solid rgba(var(--accent-rgb), 0.15); background: rgba(var(--accent-rgb), 0.08); color: var(--w2-tbp-today-fg, var(--accent));
 }
 .tbp-today:hover { background: rgba(var(--accent-rgb), 0.16); }
 
@@ -1024,7 +1024,7 @@ function blockTimeLabel(b: { startMin: number; durationMin: number }): string {
 }
 .tbp-task-del:hover { color: #c46a5a; }
 
-.tbp-empty, .tbp-timeline-empty { font-size: var(--hf-f-xs); color: var(--text-secondary); text-align: center; padding: var(--hf-s-sm) 0; }
+.tbp-empty, .tbp-timeline-empty { font-size: var(--hf-f-xs); color: var(--w2-tbp-empty-fg, var(--text-secondary)); text-align: center; padding: var(--hf-s-sm) 0; }
 .tbp-auto-note { font-size: var(--hf-f-xs); color: var(--accent); text-align: center; }
 
 .tbp-btn {
@@ -1052,7 +1052,7 @@ function blockTimeLabel(b: { startMin: number; durationMin: number }): string {
   border-top: 1px dashed rgba(var(--accent-rgb), 0.08);
 }
 .tbp-gridlabel {
-  position: absolute; left: 6px; top: 1px; font-size: var(--hf-f-micro); color: rgba(var(--accent-rgb), 0.35);
+  position: absolute; left: 6px; top: 1px; font-size: var(--hf-f-micro); color: var(--w2-tbp-gridlabel-fg, rgba(var(--accent-rgb), 0.35));
   font-variant-numeric: tabular-nums;
 }
 .tbp-block {
@@ -1121,7 +1121,7 @@ function blockTimeLabel(b: { startMin: number; durationMin: number }): string {
 }
 
 .tbp-manual { display: flex; flex-direction: column; gap: var(--hf-s-sm); }
-.tbp-manual-head { font-size: var(--hf-f-xs); color: var(--text-secondary); letter-spacing: 1px; }
+.tbp-manual-head { font-size: var(--hf-f-xs); color: var(--w2-tbp-manual-head-fg, var(--text-secondary)); letter-spacing: 1px; }
 .tbp-manual-row { display: flex; gap: var(--hf-s-xs); flex-wrap: wrap; }
 .tbp-form-error { font-size: var(--hf-f-xs); color: #c46a5a; }
 
@@ -1187,7 +1187,7 @@ function blockTimeLabel(b: { startMin: number; durationMin: number }): string {
 .tbp-modebar { display: flex; gap: var(--hf-s-xs); justify-content: center; }
 .tbp-mode {
   padding: var(--hf-s-xs) var(--hf-s-xl); border-radius: var(--hf-r-pill); cursor: pointer; font-size: var(--hf-f-sm); letter-spacing: 1px;
-  border: 1px solid rgba(var(--accent-rgb), 0.15); background: rgba(255, 255, 255, 0.04); color: var(--text-secondary);
+  border: 1px solid rgba(var(--accent-rgb), 0.15); background: rgba(255, 255, 255, 0.04); color: var(--w2-tbp-mode-fg, var(--text-secondary));
 }
 .tbp-mode--active { background: rgba(var(--accent-rgb), 0.16); color: var(--accent); border-color: rgba(var(--accent-rgb), 0.35); }
 
@@ -1283,4 +1283,16 @@ function blockTimeLabel(b: { startMin: number; durationMin: number }): string {
   border-color: rgba(var(--accent-rgb), 0.9);
 }
 .tbp-btn--focus-end:hover:not(:disabled) { background: var(--accent); }
+
+
+/* W2 第十批-D：浅底提亮/加深（深底逐字节不变）。
+   失败类经真机探针实测浅底 ratio<4.5 且底色 lum<0.6（深底深字/中灰底深字），
+   改用组件级令牌 + 浅底后代选择器调整文字；fallback 取原值 ⇒ 深底渲染不变；
+   覆写用 [data-bg="light"] 后代选择器（data-bg 挂 documentElement）。 */
+[data-bg="light"] .tbp-sub { --w2-tbp-sub-fg: rgba(31, 27, 22, 1.00); }
+[data-bg="light"] .tbp-mode { --w2-tbp-mode-fg: rgb(11, 7, 41); }
+[data-bg="light"] .tbp-today { --w2-tbp-today-fg: rgb(22, 13, 83); }
+[data-bg="light"] .tbp-empty { --w2-tbp-empty-fg: rgba(31, 27, 22, 1.00); }
+[data-bg="light"] .tbp-gridlabel { --w2-tbp-gridlabel-fg: rgba(32, 20, 123, 1.00); }
+[data-bg="light"] .tbp-manual-head { --w2-tbp-manual-head-fg: rgba(31, 27, 22, 1.00); }
 </style>

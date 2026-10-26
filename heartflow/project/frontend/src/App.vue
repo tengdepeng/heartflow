@@ -2403,7 +2403,7 @@ watch(() => nav.currentRoomId.value, () => {
   padding: var(--hf-s-xxs) var(--hf-s-xs);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
   border-radius: var(--hf-r-xs);
-  color: rgba(var(--accent-rgb), 0.4);
+  color: var(--w2-hint-key-fg, rgba(var(--accent-rgb), 0.4));
   font-family: monospace;
   letter-spacing: 0.5px;
   line-height: 1.4;
@@ -2897,4 +2897,11 @@ watch(() => nav.currentRoomId.value, () => {
    桌面端 docked 导航（navMode = docked）：顶部固定栏 + 底部固定栏
    与悬浮双浮岛互斥；移动/平板端不使用（其响应式顶/底栏独立承载）。
    ============================================================ */
+
+
+/* W2 第十批-D：浅底提亮/加深（深底逐字节不变）。
+   失败类经真机探针实测浅底 ratio<4.5 且底色 lum<0.6（深底深字/中灰底深字），
+   改用组件级令牌 + 浅底后代选择器调整文字；fallback 取原值 ⇒ 深底渲染不变；
+   覆写用 [data-bg="light"] 后代选择器（data-bg 挂 documentElement）。 */
+[data-bg="light"] .hint-key { --w2-hint-key-fg: rgba(32, 20, 123, 1.00); }
 </style>

@@ -273,12 +273,13 @@ watch(recommendedId, (id) => {
 }
 
 .panel-header { margin-bottom: var(--hf-s-md); }
-.panel-title { font-size: var(--hf-f-md); font-weight: var(--hf-fw-medium); margin: 0 0 var(--hf-s-xs); }
+.panel-title { font-size: var(--hf-f-md); font-weight: var(--hf-fw-medium); margin: 0 0 var(--hf-s-xs);  color: var(--w2-panel-title-fg, rgb(31, 27, 22));
+}
 /* W2：.audio-panel 用 var(--glass-bg)（popover-unify.css :root 覆写为暖琥珀深色
    rgba(36,30,23,.86)，浅底主题下不翻转）——panel-header 位于这块恒深玻璃之内。
    实测 #6b7280 深底 3.52:1 / 浅底 2.26:1（探针 v3），统一收敛为 MeditationCheckinPanel
    先例的恒亮范式 rgba(var(--hf-white-rgb),0.72)（浅底实测 10.93:1）。 */
-.panel-subtitle { font-size: var(--hf-f-xs); color: rgba(var(--hf-white-rgb), 0.72); margin: 0; }
+.panel-subtitle { font-size: var(--hf-f-xs); color: var(--w2-panel-subtitle-fg, rgba(var(--hf-white-rgb), 0.72)); margin: 0; }
 
 .recommend-bar {
   display: flex;
@@ -321,7 +322,7 @@ watch(recommendedId, (id) => {
   font-size: var(--hf-f-xs);
   border: 1px solid var(--hf-overlay-black-1);
   background: rgba(var(--hf-white-rgb), 0.6);
-  color: #6b7280;
+  color: var(--w2-cat-tab-fg, #6b7280);
   cursor: pointer;
 }
 .cat-tab.active {
@@ -516,4 +517,13 @@ watch(recommendedId, (id) => {
 .vol-label { font-size: var(--hf-f-xs); color: #6b7280; width: 32px; }
 .vol-range { flex: 1; accent-color: #6366f1; }
 .vol-val { font-size: var(--hf-f-xs); color: #6b7280; width: 36px; text-align: right; }
+
+
+/* W2 第十批-D：浅底提亮/加深（深底逐字节不变）。
+   失败类经真机探针实测浅底 ratio<4.5 且底色 lum<0.6（深底深字/中灰底深字），
+   改用组件级令牌 + 浅底后代选择器调整文字；fallback 取原值 ⇒ 深底渲染不变；
+   覆写用 [data-bg="light"] 后代选择器（data-bg 挂 documentElement）。 */
+[data-bg="light"] .panel-title { --w2-panel-title-fg: rgb(177, 175, 173); }
+[data-bg="light"] .cat-tab { --w2-cat-tab-fg: rgb(183, 179, 244); }
+[data-bg="light"] .panel-subtitle { --w2-panel-subtitle-fg: rgb(172, 176, 183); }
 </style>

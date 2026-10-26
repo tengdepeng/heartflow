@@ -180,7 +180,7 @@ function formatTime(iso: string) {
 }
 .jn-panel-sub {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.55);
+  color: var(--w2-jn-panel-sub-fg, rgba(var(--hf-ink-warm-232-228-216-rgb), 0.55));
 }
 .jn-block {
   margin-bottom: var(--hf-s-md);
@@ -379,4 +379,11 @@ function formatTime(iso: string) {
 [data-bg="light"] .jn-stat-num { --w2-jn-stat-num-fg: #5e7042; }
 [data-bg="light"] .jn-stat-label { --w2-jn-stat-label-fg: rgba(59, 55, 43, 0.9); }
 [data-bg="light"] .jn-prompt-hint { --w2-jn-prompt-hint-fg: rgba(59, 55, 43, 0.9); }
+
+
+/* W2 第十批-D：浅底提亮/加深（深底逐字节不变）。
+   失败类经真机探针实测浅底 ratio<4.5 且底色 lum<0.6（深底深字/中灰底深字），
+   改用组件级令牌 + 浅底后代选择器调整文字；fallback 取原值 ⇒ 深底渲染不变；
+   覆写用 [data-bg="light"] 后代选择器（data-bg 挂 documentElement）。 */
+[data-bg="light"] .jn-panel-sub { --w2-jn-panel-sub-fg: rgba(59, 55, 43, 1.00); }
 </style>

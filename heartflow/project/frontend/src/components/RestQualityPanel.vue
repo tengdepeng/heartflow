@@ -333,7 +333,7 @@ async function onRecord(): Promise<void> {
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
   background: rgba(138, 154, 122, 0.14);
-  color: #c8ccb8;
+  color: var(--w2-rqp-freq-badge-fg, #c8ccb8);
   border: 1px solid rgba(138, 154, 122, 0.3);
 }
 
@@ -477,4 +477,11 @@ async function onRecord(): Promise<void> {
   line-height: 1.6;
   color: #9aa090;
 }
+
+
+/* W2 第十批-D：浅底提亮/加深（深底逐字节不变）。
+   失败类经真机探针实测浅底 ratio<4.5 且底色 lum<0.6（深底深字/中灰底深字），
+   改用组件级令牌 + 浅底后代选择器调整文字；fallback 取原值 ⇒ 深底渲染不变；
+   覆写用 [data-bg="light"] 后代选择器（data-bg 挂 documentElement）。 */
+[data-bg="light"] .rqp-freq-badge { --w2-rqp-freq-badge-fg: rgb(201, 118, 103); }
 </style>

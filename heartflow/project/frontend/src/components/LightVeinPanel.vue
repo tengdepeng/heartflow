@@ -155,7 +155,7 @@ function truncate(title: string): string {
 }
 .lvp-sub {
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary);
+  color: var(--w2-lvp-sub-fg, var(--text-secondary));
 }
 .lvp-radial-wrap {
   display: flex;
@@ -268,7 +268,7 @@ function truncate(title: string): string {
 }
 .lvp-tier-name {
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary);
+  color: var(--w2-lvp-tier-name-fg, var(--text-secondary));
 }
 .lvp-tier-num {
   font-size: var(--hf-f-md);
@@ -277,12 +277,22 @@ function truncate(title: string): string {
 }
 .lvp-tier-pct {
   font-size: var(--hf-f-micro);
-  color: var(--accent-text);
+  color: var(--w2-lvp-tier-pct-fg, var(--accent-text));
 }
 .lvp-empty {
   font-size: var(--hf-f-xs);
-  color: var(--text-dim);
+  color: var(--w2-lvp-empty-fg, var(--text-dim));
   margin-top: var(--hf-s-sm);
   text-align: center;
 }
+
+
+/* W2 第十批-D：浅底提亮/加深（深底逐字节不变）。
+   失败类经真机探针实测浅底 ratio<4.5 且底色 lum<0.6（深底深字/中灰底深字），
+   改用组件级令牌 + 浅底后代选择器调整文字；fallback 取原值 ⇒ 深底渲染不变；
+   覆写用 [data-bg="light"] 后代选择器（data-bg 挂 documentElement）。 */
+[data-bg="light"] .lvp-sub { --w2-lvp-sub-fg: rgba(31, 27, 22, 1.00); }
+[data-bg="light"] .lvp-tier-name { --w2-lvp-tier-name-fg: rgba(31, 27, 22, 1.00); }
+[data-bg="light"] .lvp-tier-pct { --w2-lvp-tier-pct-fg: rgb(23, 14, 88); }
+[data-bg="light"] .lvp-empty { --w2-lvp-empty-fg: rgba(31, 27, 22, 1.00); }
 </style>

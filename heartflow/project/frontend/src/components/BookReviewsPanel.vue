@@ -304,15 +304,15 @@ onMounted(() => {
 }
 .brv-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-md); }
 .brv-title-wrap { display: flex; flex-direction: column; gap: var(--hf-s-xxs); }
-.brv-title { font-size: var(--hf-f-base); color: rgba(255, 246, 230, 0.92); letter-spacing: 2px; font-weight: var(--hf-fw-semibold); }
-.brv-sub { font-size: var(--hf-f-xs); color: rgba(138, 122, 106, 0.6); letter-spacing: 0.5px; }
-.brv-count { font-size: var(--hf-f-xs); color: rgba(138, 122, 106, 0.7); white-space: nowrap; padding-top: var(--hf-s-xxs); }
+.brv-title { font-size: var(--hf-f-base); color: var(--w2-brv-title-fg, rgba(255, 246, 230, 0.92)); letter-spacing: 2px; font-weight: var(--hf-fw-semibold); }
+.brv-sub { font-size: var(--hf-f-xs); color: var(--w2-brv-sub-fg, rgba(138, 122, 106, 0.6)); letter-spacing: 0.5px; }
+.brv-count { font-size: var(--hf-f-xs); color: var(--w2-brv-count-fg, rgba(138, 122, 106, 0.7)); white-space: nowrap; padding-top: var(--hf-s-xxs); }
 
 .brv-tabs { display: flex; gap: var(--hf-s-xs); flex-wrap: wrap; margin-bottom: var(--hf-s-md); }
 .brv-tab {
   border: 1px solid rgba(138, 122, 106, 0.15);
   background: transparent;
-  color: rgba(255, 246, 230, 0.5);
+  color: var(--w2-brv-tab-fg, rgba(255, 246, 230, 0.5));
   font-size: var(--hf-f-xs);
   font-family: inherit;
   padding: var(--hf-s-xs) var(--hf-s-md);
@@ -333,8 +333,8 @@ onMounted(() => {
 .brv-stat b { font-size: var(--hf-f-base); font-weight: var(--hf-fw-semibold); color: #b8a088; font-variant-numeric: tabular-nums; }
 .brv-stat span { font-size: var(--hf-f-micro); color: rgba(255, 246, 230, 0.4); }
 .brv-block { display: flex; flex-direction: column; gap: var(--hf-s-sm); }
-.brv-block-label { font-size: var(--hf-f-micro); color: rgba(255, 246, 230, 0.45); letter-spacing: 1px; }
-.brv-empty { margin: var(--hf-s-sm) 0; font-size: var(--hf-f-xs); color: rgba(255, 246, 230, 0.45); text-align: center; padding: var(--hf-s-lg) 0; }
+.brv-block-label { font-size: var(--hf-f-micro); color: var(--w2-brv-block-label-fg, rgba(255, 246, 230, 0.45)); letter-spacing: 1px; }
+.brv-empty { margin: var(--hf-s-sm) 0; font-size: var(--hf-f-xs); color: var(--w2-brv-empty-fg, rgba(255, 246, 230, 0.45)); text-align: center; padding: var(--hf-s-lg) 0; }
 
 /* 分布 */
 .brv-dist-row { display: flex; align-items: center; gap: var(--hf-s-sm); }
@@ -350,7 +350,7 @@ onMounted(() => {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-   border: none; background: transparent; color: rgba(138, 122, 106, 0.7); font-size: var(--hf-f-xs); font-family: inherit; cursor: pointer; padding: var(--hf-s-xxs) var(--hf-s-xs); 
+   border: none; background: transparent; color: var(--w2-brv-toggle-fg, rgba(138, 122, 106, 0.7)); font-size: var(--hf-f-xs); font-family: inherit; cursor: pointer; padding: var(--hf-s-xxs) var(--hf-s-xs); 
   min-height: var(--hf-ctrl-mini);
 }
 .brv-toggle:hover { color: #b8a088; }
@@ -445,4 +445,17 @@ onMounted(() => {
 .brv-note-meta { font-size: var(--hf-f-micro); color: rgba(255, 246, 230, 0.4); }
 .brv-note-content { margin: 0; font-size: var(--hf-f-xs); color: rgba(255, 246, 230, 0.7); line-height: 1.6; }
 .brv-note-date { font-size: var(--hf-f-micro); color: rgba(255, 246, 230, 0.35); }
+
+
+/* W2 第十批-D：浅底提亮/加深（深底逐字节不变）。
+   失败类经真机探针实测浅底 ratio<4.5 且底色 lum<0.6（深底深字/中灰底深字），
+   改用组件级令牌 + 浅底后代选择器调整文字；fallback 取原值 ⇒ 深底渲染不变；
+   覆写用 [data-bg="light"] 后代选择器（data-bg 挂 documentElement）。 */
+[data-bg="light"] .brv-title { --w2-brv-title-fg: rgb(255, 255, 255); }
+[data-bg="light"] .brv-sub { --w2-brv-sub-fg: rgb(255, 255, 255); }
+[data-bg="light"] .brv-count { --w2-brv-count-fg: rgb(255, 255, 255); }
+[data-bg="light"] .brv-tab { --w2-brv-tab-fg: rgb(255, 255, 255); }
+[data-bg="light"] .brv-block-label { --w2-brv-block-label-fg: rgb(255, 255, 255); }
+[data-bg="light"] .brv-toggle { --w2-brv-toggle-fg: rgb(255, 255, 255); }
+[data-bg="light"] .brv-empty { --w2-brv-empty-fg: rgb(255, 255, 255); }
 </style>

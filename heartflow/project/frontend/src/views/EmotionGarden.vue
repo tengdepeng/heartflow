@@ -2121,7 +2121,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   border-radius: var(--hf-r-pill);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   background: rgba(var(--bg-card-rgb), 0.3);
-  color: var(--text-dim);
+  color: var(--w2-filter-pill-fg, var(--text-dim));
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
@@ -2420,7 +2420,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   border-radius: var(--hf-r-pill);
   font-size: var(--hf-f-micro);
   font-weight: var(--hf-fw-medium);
-  letter-spacing: 0.5px;
+  letter-spacing: 0.5px;  color: var(--w2-lod-level-fg, rgba(42, 60, 48, 0.8));
 }
 .lod-badge-full {
   background: rgba(124, 182, 142, 0.15);
@@ -3931,7 +3931,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   border-radius: var(--hf-r-pill);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
   background: rgba(var(--bg-card-rgb), 0.3);
-  color: rgba(var(--text-primary-rgb), 0.5);
+  color: var(--w2-yp-toggle-fg, rgba(var(--text-primary-rgb), 0.5));
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
@@ -4037,4 +4037,13 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
 [data-bg="light"] .trend-bar-date { --w2-trend-bar-date-fg: rgba(31, 27, 22, 0.9); }
 [data-bg="light"] .cal-nav-title { --w2-cal-nav-title-fg: rgba(31, 27, 22, 0.9); }
 [data-bg="light"] .yp-empty { --w2-yp-empty-fg: rgba(31, 27, 22, 0.9); }
+
+
+/* W2 第十批-D：浅底提亮/加深（深底逐字节不变）。
+   失败类经真机探针实测浅底 ratio<4.5 且底色 lum<0.6（深底深字/中灰底深字），
+   改用组件级令牌 + 浅底后代选择器调整文字；fallback 取原值 ⇒ 深底渲染不变；
+   覆写用 [data-bg="light"] 后代选择器（data-bg 挂 documentElement）。 */
+[data-bg="light"] .filter-pill { --w2-filter-pill-fg: rgba(31, 27, 22, 1.00); }
+[data-bg="light"] .lod-level { --w2-lod-level-fg: rgba(42, 60, 48, 1.00); }
+[data-bg="light"] .yp-toggle { --w2-yp-toggle-fg: rgba(31, 27, 22, 0.98); }
 </style>

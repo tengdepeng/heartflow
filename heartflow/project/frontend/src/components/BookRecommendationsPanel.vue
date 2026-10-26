@@ -211,14 +211,14 @@ onMounted(() => {
 }
 .brp-head { margin-bottom: var(--hf-s-md); }
 .brp-title-wrap { display: flex; flex-direction: column; gap: var(--hf-s-xxs); }
-.brp-title { font-size: var(--hf-f-base); color: rgba(255, 246, 230, 0.92); letter-spacing: 2px; font-weight: var(--hf-fw-semibold); }
-.brp-sub { font-size: var(--hf-f-xs); color: rgba(138, 122, 106, 0.6); letter-spacing: 0.5px; }
+.brp-title { font-size: var(--hf-f-base); color: var(--w2-brp-title-fg, rgba(255, 246, 230, 0.92)); letter-spacing: 2px; font-weight: var(--hf-fw-semibold); }
+.brp-sub { font-size: var(--hf-f-xs); color: var(--w2-brp-sub-fg, rgba(138, 122, 106, 0.6)); letter-spacing: 0.5px; }
 
 .brp-tabs { display: flex; gap: var(--hf-s-xs); flex-wrap: wrap; margin-bottom: var(--hf-s-md); }
 .brp-tab {
   border: 1px solid rgba(138, 122, 106, 0.15);
   background: transparent;
-  color: rgba(255, 246, 230, 0.5);
+  color: var(--w2-brp-tab-fg, rgba(255, 246, 230, 0.5));
   font-size: var(--hf-f-xs);
   font-family: inherit;
   padding: var(--hf-s-xs) var(--hf-s-md);
@@ -249,8 +249,8 @@ onMounted(() => {
 }
 .brp-btn:hover:not(:disabled) { background: rgba(138, 122, 106, 0.18); border-color: rgba(138, 122, 106, 0.45); }
 .brp-btn:disabled { opacity: 0.35; cursor: not-allowed; }
-.brp-hint { font-size: var(--hf-f-micro); color: rgba(255, 246, 230, 0.4); }
-.brp-empty { margin: var(--hf-s-sm) 0; font-size: var(--hf-f-xs); color: rgba(255, 246, 230, 0.45); text-align: center; padding: var(--hf-s-lg) 0; }
+.brp-hint { font-size: var(--hf-f-micro); color: var(--w2-brp-hint-fg, rgba(255, 246, 230, 0.4)); }
+.brp-empty { margin: var(--hf-s-sm) 0; font-size: var(--hf-f-xs); color: var(--w2-brp-empty-fg, rgba(255, 246, 230, 0.45)); text-align: center; padding: var(--hf-s-lg) 0; }
 .brp-block-label { font-size: var(--hf-f-micro); color: rgba(255, 246, 230, 0.45); letter-spacing: 1px; }
 
 .brp-summary { display: flex; gap: var(--hf-s-sm); }
@@ -299,4 +299,15 @@ onMounted(() => {
   display: inline-flex; align-items: center; gap: var(--hf-s-xs); font-size: var(--hf-f-xs); padding: var(--hf-s-xs) var(--hf-s-sm); border-radius: var(--hf-r-sm); background: rgba(196, 106, 90, 0.1); border: 1px solid rgba(196, 106, 90, 0.2); color: rgba(255, 246, 230, 0.7); }
 .brp-exclusion-x { border: none; background: transparent; color: rgba(255, 246, 230, 0.4); cursor: pointer; font-size: var(--hf-f-micro); padding: 0; }
 .brp-exclusion-x:hover { color: #c46a5a; }
+
+
+/* W2 第十批-D：浅底提亮/加深（深底逐字节不变）。
+   失败类经真机探针实测浅底 ratio<4.5 且底色 lum<0.6（深底深字/中灰底深字），
+   改用组件级令牌 + 浅底后代选择器调整文字；fallback 取原值 ⇒ 深底渲染不变；
+   覆写用 [data-bg="light"] 后代选择器（data-bg 挂 documentElement）。 */
+[data-bg="light"] .brp-title { --w2-brp-title-fg: rgb(255, 255, 255); }
+[data-bg="light"] .brp-sub { --w2-brp-sub-fg: rgb(255, 255, 255); }
+[data-bg="light"] .brp-tab { --w2-brp-tab-fg: rgb(255, 255, 255); }
+[data-bg="light"] .brp-hint { --w2-brp-hint-fg: rgb(255, 255, 255); }
+[data-bg="light"] .brp-empty { --w2-brp-empty-fg: rgb(255, 255, 255); }
 </style>

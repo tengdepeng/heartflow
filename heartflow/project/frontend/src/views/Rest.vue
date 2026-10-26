@@ -1858,7 +1858,7 @@ const restTips: RestTip[] = [
   padding: var(--hf-s-xxs) var(--hf-s-md);
   border-radius: var(--hf-r-pill);
   font-size: var(--hf-f-micro);
-  color: var(--accent-text);
+  color: var(--w2-rest-season-badge-fg, var(--accent-text));
   background: rgba(var(--accent-rgb), 0.08);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
   letter-spacing: 1px;
@@ -1892,7 +1892,7 @@ const restTips: RestTip[] = [
 .reminder-toggle:hover, .reminder-del:hover { background: var(--hf-overlay-white-6); }
 .reminder-del:hover { color: #c46a5a; }
 .reminder-empty {
-  font-size: var(--hf-f-xs); color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.45);
+  font-size: var(--hf-f-xs); color: var(--w2-reminder-empty-fg, rgba(var(--hf-ink-warm-232-221-208-rgb), 0.45));
   padding: var(--hf-s-md); text-align: center; font-style: italic;
 }
 .reminder-add {
@@ -1917,11 +1917,20 @@ const restTips: RestTip[] = [
   padding: var(--hf-s-sm) var(--hf-s-lg); border-radius: var(--hf-r-sm);
   background: rgba(var(--accent-rgb, 212,165,116), 0.15);
   border: 1px solid rgba(var(--accent-rgb, 212,165,116), 0.3);
-  color: var(--accent-text, #d4a574); font-size: var(--hf-f-xs); font-weight: var(--hf-fw-semibold);
+  color: var(--w2-hf-btn-add-fg, var(--accent-text, #d4a574)); font-size: var(--hf-f-xs); font-weight: var(--hf-fw-semibold);
   font-family: inherit; cursor: pointer; transition: all var(--hf-motion-sm);
 }
 .hf-btn-add:hover {
   background: rgba(var(--accent-rgb, 212,165,116), 0.25);
   border-color: rgba(var(--accent-rgb, 212,165,116), 0.5);
 }
+
+
+/* W2 第十批-D：浅底提亮/加深（深底逐字节不变）。
+   失败类经真机探针实测浅底 ratio<4.5 且底色 lum<0.6（深底深字/中灰底深字），
+   改用组件级令牌 + 浅底后代选择器调整文字；fallback 取原值 ⇒ 深底渲染不变；
+   覆写用 [data-bg="light"] 后代选择器（data-bg 挂 documentElement）。 */
+[data-bg="light"] .rest-season-badge { --w2-rest-season-badge-fg: rgb(134, 127, 183); }
+[data-bg="light"] .reminder-empty { --w2-reminder-empty-fg: rgb(134, 127, 120); }
+[data-bg="light"] .hf-btn-add { --w2-hf-btn-add-fg: rgb(141, 135, 188); }
 </style>

@@ -161,7 +161,7 @@ function handleDispatch(taskType: string) {
 .as-title {
   font-size: var(--hf-f-sm);
   font-weight: var(--hf-fw-semibold);
-  color: rgba(var(--hf-ink-white-rgb), 0.75);
+  color: var(--w2-as-title-fg, rgba(var(--hf-ink-white-rgb), 0.75));
   margin: 0 0 var(--hf-s-md);
   letter-spacing: 0.5px;
 }
@@ -193,13 +193,13 @@ function handleDispatch(taskType: string) {
 .as-card-value {
   font-size: var(--hf-f-lg);
   font-weight: var(--hf-fw-bold);
-  color: rgba(var(--hf-ink-white-rgb), 0.85);
+  color: var(--w2-as-card-value-fg, rgba(var(--hf-ink-white-rgb), 0.85));
   line-height: 1.2;
 }
 
 .as-card-label {
   font-size: var(--hf-f-micro);
-  color: rgba(var(--hf-ink-white-rgb), 0.35);
+  color: var(--w2-as-card-label-fg, rgba(var(--hf-ink-white-rgb), 0.35));
   letter-spacing: 0.3px;
 }
 
@@ -207,7 +207,7 @@ function handleDispatch(taskType: string) {
 .as-section-title {
   font-size: var(--hf-f-xs);
   font-weight: var(--hf-fw-medium);
-  color: rgba(var(--hf-ink-white-rgb), 0.45);
+  color: var(--w2-as-section-title-fg, rgba(var(--hf-ink-white-rgb), 0.45));
   margin: 0 0 var(--hf-s-sm);
   letter-spacing: 0.5px;
 }
@@ -252,7 +252,7 @@ function handleDispatch(taskType: string) {
 .as-dispatch-label {
   font-size: var(--hf-f-xs);
   font-weight: var(--hf-fw-medium);
-  color: rgba(var(--hf-ink-white-rgb), 0.6);
+  color: var(--w2-as-dispatch-label-fg, rgba(var(--hf-ink-white-rgb), 0.6));
 }
 
 .as-dispatch-result {
@@ -276,7 +276,7 @@ function handleDispatch(taskType: string) {
 
 .as-dispatch-hint {
   font-size: var(--hf-f-micro);
-  color: var(--hf-ink-strong-1);
+  color: var(--w2-as-dispatch-hint-fg, var(--hf-ink-strong-1));
   margin-top: var(--hf-s-xxs);
 }
 
@@ -301,12 +301,12 @@ function handleDispatch(taskType: string) {
 
 .as-progress-label {
   font-size: var(--hf-f-micro);
-  color: rgba(var(--hf-ink-white-rgb), 0.5);
+  color: var(--w2-as-progress-label-fg, rgba(var(--hf-ink-white-rgb), 0.5));
 }
 
 .as-progress-count {
   font-size: var(--hf-f-micro);
-  color: rgba(var(--hf-ink-white-rgb), 0.5);
+  color: var(--w2-as-progress-count-fg, rgba(var(--hf-ink-white-rgb), 0.5));
   font-weight: var(--hf-fw-medium);
 }
 
@@ -339,4 +339,18 @@ function handleDispatch(taskType: string) {
 .as-progress-anchors {
   background: linear-gradient(90deg, rgba(192, 124, 240, 0.4), rgba(192, 124, 240, 0.7));
 }
+
+
+/* W2 第十批-D：浅底提亮/加深（深底逐字节不变）。
+   失败类经真机探针实测浅底 ratio<4.5 且底色 lum<0.6（深底深字/中灰底深字），
+   改用组件级令牌 + 浅底后代选择器调整文字；fallback 取原值 ⇒ 深底渲染不变；
+   覆写用 [data-bg="light"] 后代选择器（data-bg 挂 documentElement）。 */
+[data-bg="light"] .as-title { --w2-as-title-fg: rgb(146, 144, 142); }
+[data-bg="light"] .as-card-value { --w2-as-card-value-fg: rgba(31, 27, 22, 1.00); }
+[data-bg="light"] .as-card-label { --w2-as-card-label-fg: rgba(31, 27, 22, 1.00); }
+[data-bg="light"] .as-section-title { --w2-as-section-title-fg: rgb(146, 144, 142); }
+[data-bg="light"] .as-dispatch-label { --w2-as-dispatch-label-fg: rgb(146, 144, 142); }
+[data-bg="light"] .as-dispatch-hint { --w2-as-dispatch-hint-fg: rgb(146, 144, 142); }
+[data-bg="light"] .as-progress-label { --w2-as-progress-label-fg: rgb(146, 144, 142); }
+[data-bg="light"] .as-progress-count { --w2-as-progress-count-fg: rgb(146, 144, 142); }
 </style>

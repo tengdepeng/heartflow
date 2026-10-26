@@ -222,7 +222,7 @@ function formatRange(range: { start: string; end: string }): string {
 .hrp-periods { display: flex; gap: var(--hf-s-xs); }
 .hrp-period {
   padding: var(--hf-s-xs) var(--hf-s-md); font-size: var(--hf-f-xs); border: 1px solid rgba(107, 159, 196, 0.4);
-  border-radius: var(--hf-r-pill); background: transparent; color: #4a5a6a; cursor: pointer;
+  border-radius: var(--hf-r-pill); background: transparent; color: var(--w2-hrp-period-fg, #4a5a6a); cursor: pointer;
 }
 .hrp-period.active { background: var(--accent-blue); border-color: var(--accent-blue); color: #fff; }
 .hrp-gen-btn {
@@ -296,4 +296,11 @@ function formatRange(range: { start: string; end: string }): string {
   font-size: var(--hf-f-xs); line-height: 1.6; color: #3a4a5a; background: rgba(26, 26, 46, 0.05);
   border-radius: var(--hf-r-sm); white-space: pre-wrap; font-family: inherit;
 }
+
+
+/* W2 第十批-D：浅底提亮/加深（深底逐字节不变）。
+   失败类经真机探针实测浅底 ratio<4.5 且底色 lum<0.6（深底深字/中灰底深字），
+   改用组件级令牌 + 浅底后代选择器调整文字；fallback 取原值 ⇒ 深底渲染不变；
+   覆写用 [data-bg="light"] 后代选择器（data-bg 挂 documentElement）。 */
+[data-bg="light"] .hrp-period { --w2-hrp-period-fg: rgb(40, 40, 40); }
 </style>
