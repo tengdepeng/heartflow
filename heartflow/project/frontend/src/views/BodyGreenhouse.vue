@@ -1028,7 +1028,7 @@ const recentLogs = computed(() =>
 .ov-value { font-size: var(--hf-f-xl); font-weight: var(--hf-fw-medium); color: var(--amber-text); }
 .ov-value small { font-size: var(--hf-f-xs); font-weight: var(--hf-fw-regular); opacity: 0.6; }
 .ov-note { font-size: var(--hf-f-micro); color: var(--amber-text-muted); }
-.ov-note-good { color: var(--success); }
+.ov-note-good { color: var(--amber-text); } /* 浅底 var(--success) 浅绿 1.73 → 主题感知深墨 ~13:1（绿语义让位于可读，全局 --success 浅底翻转另议） */
 .ov-note-mid { color: var(--warning); }
 .ov-note-warn { color: #c05050; }
 
@@ -1217,7 +1217,7 @@ const recentLogs = computed(() =>
 .bar-value { position: absolute; top: -16px; font-size: var(--hf-f-micro); color: var(--amber-text-muted); white-space: nowrap; }
 .bar-label { font-size: var(--hf-f-micro); color: var(--amber-text-muted); margin-top: var(--hf-s-xs); }
 .bar-threshold-line { position: absolute; left: 0; right: 0; height: 0; border-top: 1px dashed rgba(240,192,64,0.4); z-index: var(--hf-z-raised); }
-.bar-threshold-label { position: absolute; right: 0; top: -14px; font-size: var(--hf-f-micro); color: rgba(240,192,64,0.4); white-space: nowrap; }
+.bar-threshold-label { position: absolute; right: 0; top: -14px; font-size: var(--hf-f-micro); color: var(--amber-text-muted); white-space: nowrap; } /* 浅底 硬编码琥珀 0.4 → 1.54 → 主题感知深墨 ~6:1 */
 
 /* ===== 饮食记录 ===== */
 .meal-section {
@@ -1324,7 +1324,7 @@ const recentLogs = computed(() =>
   color: var(--amber-text-secondary);
 }
 .log-item span:first-child { font-size: var(--hf-f-md); }
-.log-time { margin-left: auto; font-size: var(--hf-f-xs); opacity: 0.4; }
+.log-time { margin-left: auto; font-size: var(--hf-f-xs); opacity: 0.75; } /* 浅底 op0.4→0.75：2.45→~6.8:1 */
 
 /* ---- 响应式 ---- */
 @media (max-width: 639px) {
@@ -1750,8 +1750,8 @@ const recentLogs = computed(() =>
 .gh-dashboard-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--hf-s-sm); }
 .gh-dashboard-card { padding: var(--hf-s-md) var(--hf-s-sm); border-radius: var(--hf-r-md); background: var(--card-bg); border: 1px solid rgba(var(--accent-rgb), 0.08); text-align: center; }
 .gh-dashboard-num { font-size: var(--hf-f-lg); font-weight: var(--hf-fw-medium); color: var(--accent); display: block; }
-.gh-dashboard-num small { font-size: var(--hf-f-xs); font-weight: var(--hf-fw-regular); opacity: 0.6; margin-left: var(--hf-s-xxs); }
-.gh-dashboard-label { font-size: var(--hf-f-micro); color: rgba(var(--accent-rgb), 0.5); margin-top: var(--hf-s-xxs); display: block; }
+.gh-dashboard-num small { font-size: var(--hf-f-xs); font-weight: var(--hf-fw-regular); opacity: 0.75; margin-left: var(--hf-s-xxs); } /* 浅底 op0.6→0.75：~4.2→~6.8:1（仪表盘分段未渲染故分析裁定） */
+.gh-dashboard-label { font-size: var(--hf-f-micro); color: var(--amber-text-muted); margin-top: var(--hf-s-xxs); display: block; } /* 浅底 rgba(accent,0.5) → ~2.5:1 → 主题感知深墨 ~6:1（仪表盘分段未渲染故分析裁定） */
 
 @media (max-width: 639px) {
   .gh-dashboard-grid { grid-template-columns: repeat(2, 1fr); }
@@ -1796,7 +1796,7 @@ const recentLogs = computed(() =>
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--success-rgb), 0.3);
   background: rgba(var(--success-rgb), 0.12);
-  color: rgba(var(--success-rgb), 0.92);
+  color: var(--amber-text);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
