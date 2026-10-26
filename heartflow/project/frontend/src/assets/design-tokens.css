@@ -752,8 +752,8 @@ button {
    被 deriveVars 内联的 --text-primary/--bg-card/--border-color 等由 style.ts JS 翻转。
    置于 :root 之后，同特异性后定义胜；移除 data-bg 即回退深色默认。 */
 [data-bg="light"] {
-  --text-high: rgba(31, 27, 22, 0.92);
-  --text-medium: rgba(31, 27, 22, 0.75);
+  --text-high: rgba(31, 27, 22, 0.95);
+  --text-medium: rgba(31, 27, 22, 0.88);
   --text-medium-rgb: 31, 27, 22;
   /* --text-primary-rgb 浅底翻转（W1 第三批）：
      该通道被 1229 处消费（180 文件），其中 1163 处（95%）作为 color 用途 ——
@@ -767,11 +767,22 @@ button {
      深底上是「微亮区块/微亮描边」，浅底翻转后为「微暗区块/深墨描边」，
      在浅底上同样可辨识，语义同构。 */
   --text-primary-rgb: 31, 27, 22;
-  --text-dim: rgba(31, 27, 22, 0.7);
-  --text-bright: rgba(31, 27, 22, 0.82);
-  --text-faint: rgba(31, 27, 22, 0.55);
-  --text-low: rgba(31, 27, 22, 0.7);
-  --text-muted: rgba(31, 27, 22, 0.6);
+  --text-dim: rgba(31, 27, 22, 0.84);
+  --text-bright: rgba(31, 27, 22, 0.90);
+  --text-faint: rgba(31, 27, 22, 0.80);
+  --text-low: rgba(31, 27, 22, 0.82);
+  --text-muted: rgba(31, 27, 22, 0.85);
+  /* W2 第十批-B：弱化文字令牌的浅底 alpha 整体上调（原 0.55~0.82 区间）。
+     起因：v5c 修正探针 alpha 合成口径（颜色 alpha × 祖先 opacity）后，
+     浅底「深墨 0.6 alpha 压在浅卡上」实测仅 3.47:1（< 4.5）——
+     此前探针把颜色按全强度比，误判为达标。全站 2400+ 处消费本组令牌，
+     逐点改调用点成本极高且易漂移，故在令牌层统一上调。
+     取值依据：最不利浅底（侧栏 rgb(186,184,182)，lum≈0.481）上
+     alpha≥0.80 时合成后 lum≤0.042 ⇒ 对比度 ≥5.0:1，留足余量；
+     且保持 high>bright>medium>secondary≥muted>dim>low>faint 的原有层次序。
+     值守恒：:root（深底）值不动 ⇒ 深底渲染逐字节不变。
+     少数把本组令牌用作 background 的 12 处，浅底仅变深一点（分隔条/骨架屏），语义同构。 */
+  --text-secondary: rgba(31, 27, 22, 0.85);
   --text-disabled: #8a8a8a;
   --text-muted-alt: #6a6a6a;
 

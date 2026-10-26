@@ -147,16 +147,20 @@ function deriveVars(colors: StylePack['theme']['colors']): Record<string, string
  */
 const LIGHT_FLIP: Record<string, string> = {
   '--text-primary': '#1f1b16',
-  '--text-secondary': 'rgba(31,27,22,0.6)',
-  '--text-muted': 'rgba(31,27,22,0.6)',
-  '--text-high': 'rgba(31,27,22,0.92)',
-  '--text-medium': 'rgba(31,27,22,0.75)',
+  // W2 第十批-B：弱化文字令牌浅底 alpha 上调（与 design-tokens.css [data-bg="light"] 段保持同值）。
+  // 起因：v5c 修正探针 alpha 合成口径后，浅底「深墨 0.6 alpha 压浅卡」实测仅 3.47:1；
+  // 本组令牌全站 2400+ 处消费（--text-secondary 单项即 1199 处作 color 用），
+  // 故在令牌层统一上调而非逐点改调用点。取值依据与层次序说明见 design-tokens.css 同名注释。
+  '--text-secondary': 'rgba(31,27,22,0.85)',
+  '--text-muted': 'rgba(31,27,22,0.85)',
+  '--text-high': 'rgba(31,27,22,0.95)',
+  '--text-medium': 'rgba(31,27,22,0.88)',
   '--text-medium-rgb': '31, 27, 22',
   '--bg-input': 'rgba(31,27,22,0.04)',
-  '--text-dim': 'rgba(31,27,22,0.7)',
-  '--text-bright': 'rgba(31,27,22,0.82)',
-  '--text-faint': 'rgba(31,27,22,0.55)',
-  '--text-low': 'rgba(31,27,22,0.7)',
+  '--text-dim': 'rgba(31,27,22,0.84)',
+  '--text-bright': 'rgba(31,27,22,0.90)',
+  '--text-faint': 'rgba(31,27,22,0.80)',
+  '--text-low': 'rgba(31,27,22,0.82)',
   '--bg-secondary': 'rgba(0,0,0,0.03)',
   '--bg-card': 'rgba(255,255,255,0.65)',
   '--bg-card-hover': 'rgba(255,255,255,0.9)',
