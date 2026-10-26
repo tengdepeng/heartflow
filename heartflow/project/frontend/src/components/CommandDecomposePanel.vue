@@ -138,7 +138,7 @@ function collectAll(): void {
 .cdp-head-titles { display: flex; flex-direction: column; }
 .cdp-title { font-size: 1.05rem; font-weight: var(--hf-fw-bold); color: var(--text, #2b2b35); }
 .cdp-sub { font-size: 0.78rem; color: var(--text-dim, rgba(var(--text-primary-rgb), 0.48)); margin-top: var(--hf-s-xxs); }
-.cdp-badge { font-size: 0.7rem; font-weight: var(--hf-fw-semibold); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-pill); background: rgba(138, 154, 122, 0.2); color: #8a9a7a; }
+.cdp-badge { font-size: 0.7rem; font-weight: var(--hf-fw-semibold); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-pill); background: rgba(138, 154, 122, 0.2); color: var(--w2-cdp-badge-fg, #8a9a7a); }
 
 .cdp-card { margin-top: var(--hf-s-md); padding: var(--hf-s-md); border-radius: var(--hf-r-md); background: var(--hf-overlay-white-11); border: 1px solid rgba(138, 154, 122, 0.25); }
 .cdp-input-row { display: flex; gap: var(--hf-s-sm); flex-wrap: wrap; }
@@ -175,4 +175,10 @@ function collectAll(): void {
 .cdp-summary { margin-top: var(--hf-s-sm); padding: var(--hf-s-sm) var(--hf-s-md); border-radius: var(--hf-r-md); background: rgba(138, 154, 122, 0.12); border: 1px solid rgba(138, 154, 122, 0.3); }
 .cdp-summary-label { font-size: 0.72rem; font-weight: var(--hf-fw-bold); color: #5f7a52; letter-spacing: 1px; }
 .cdp-summary-text { font-size: 0.84rem; color: var(--text, #2b2b35); margin: var(--hf-s-xs) 0 0; line-height: 1.6; }
+
+
+/* W2 第十批-C：浅底对比度收编（深底逐字节不变）。
+   失败类经真机探针实测浅底 ratio<4.5，改用组件级令牌 + 浅底后代选择器翻深；
+   fallback 取原值 ⇒ 深底渲染不变；覆写用 [data-bg="light"] 后代选择器（data-bg 挂 documentElement）。 */
+[data-bg="light"] .cdp-badge { --w2-cdp-badge-fg: #5a6647; }
 </style>

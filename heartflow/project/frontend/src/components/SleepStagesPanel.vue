@@ -279,7 +279,7 @@ function commitGoal() {
   border-radius: var(--hf-r-pill);
   border: 1px solid var(--hf-overlay-white-8);
   background: transparent;
-  color: inherit;
+  color: var(--w2-sp-win-btn-fg, inherit);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
@@ -376,4 +376,11 @@ function commitGoal() {
   .sp-legend { grid-template-columns: 1fr; }
   .sp-reg-grid { grid-template-columns: 1fr; gap: var(--hf-s-sm); }
 }
+
+
+/* W2 第十批-C：浅底对比度收编（深底逐字节不变）。
+   失败类经真机探针实测浅底 ratio<4.5，改用组件级令牌 + 浅底后代选择器翻深；
+   fallback 取原值 ⇒ 深底渲染不变；覆写用 [data-bg="light"] 后代选择器（data-bg 挂 documentElement）。 */
+[data-bg="light"] .sp-win-btn { --w2-sp-win-btn-fg: #2f5fc0; }
+[data-bg="light"] .sp-goal-unit { color: rgba(31, 27, 22, 0.9); }
 </style>

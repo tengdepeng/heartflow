@@ -241,7 +241,7 @@ function barHeight(count: number): string {
   border-radius: var(--hf-r-sm);
   border: none;
   background: rgba(107, 159, 196, 0.2);
-  color: #cfe0ff;
+  color: var(--w2-srs-btn-fg, #cfe0ff);
   font-size: var(--hf-f-sm);
   cursor: pointer;
 }
@@ -254,4 +254,10 @@ function barHeight(count: number): string {
 [data-bg="light"] .srs-curve-label { opacity: 0.75; } /* 曲线标签 opacity 0.6→0.75（浅底 4.28→6.88:1） */
 [data-bg="light"] .srs-curve-x { opacity: 0.75; } /* 曲线轴标 opacity 0.5→0.75（浅底 4.28→6.88:1） */
 [data-bg="light"] .srs-num { color: var(--accent-text); } /* 数字用 var(--accent-blue)（固定 #6b9fc4，不随主题翻转，浅底 3.22:1）→ --accent-text 通道 */
+
+
+/* W2 第十批-C：浅底对比度收编（深底逐字节不变）。
+   失败类经真机探针实测浅底 ratio<4.5，改用组件级令牌 + 浅底后代选择器翻深；
+   fallback 取原值 ⇒ 深底渲染不变；覆写用 [data-bg="light"] 后代选择器（data-bg 挂 documentElement）。 */
+[data-bg="light"] .srs-btn { --w2-srs-btn-fg: #2f5fc0; }
 </style>

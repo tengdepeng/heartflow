@@ -189,7 +189,7 @@ function buildInsights(plans: SpecialPlan[], now: number): string[] {
 .spp-title {
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-semibold);
-  color: #e6d8c4;
+  color: var(--w2-spp-title-fg, #e6d8c4);
 }
 
 .spp-badge {
@@ -197,7 +197,7 @@ function buildInsights(plans: SpecialPlan[], now: number): string[] {
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
   background: rgba(232, 192, 96, 0.16);
-  color: #e8c060;
+  color: var(--w2-spp-badge-fg, #e8c060);
   border: 1px solid rgba(232, 192, 96, 0.3);
 }
 
@@ -372,4 +372,11 @@ function buildInsights(plans: SpecialPlan[], now: number): string[] {
   color: #e8c060;
   flex: 0 0 auto;
 }
+
+
+/* W2 第十批-C：浅底对比度收编（深底逐字节不变）。
+   失败类经真机探针实测浅底 ratio<4.5，改用组件级令牌 + 浅底后代选择器翻深；
+   fallback 取原值 ⇒ 深底渲染不变；覆写用 [data-bg="light"] 后代选择器（data-bg 挂 documentElement）。 */
+[data-bg="light"] .spp-title { --w2-spp-title-fg: #8a6a3a; }
+[data-bg="light"] .spp-badge { --w2-spp-badge-fg: #5e6b54; }
 </style>

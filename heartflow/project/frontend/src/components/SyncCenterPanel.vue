@@ -246,11 +246,11 @@ function formatBytes(n: number) {
 }
 .syc-head { margin-bottom: var(--hf-s-md); }
 .syc-title { margin: 0; font-size: var(--hf-f-md); }
-.syc-sub { margin: var(--hf-s-xxs) 0 0; font-size: var(--hf-f-xs); color: var(--hf-text-muted); }
+.syc-sub { margin: var(--hf-s-xxs) 0 0; font-size: var(--hf-f-xs); color: var(--w2-syc-sub-fg, var(--hf-text-muted)); }
 .syc-tabs { display: flex; gap: var(--hf-s-xs); margin-bottom: var(--hf-s-md); flex-wrap: wrap; }
 .syc-tab {
   background: transparent; border: 1px solid var(--hf-border);
-  color: var(--hf-text-muted); border-radius: var(--hf-r-pill);
+  color: var(--w2-syc-tab-fg, var(--hf-text-muted)); border-radius: var(--hf-r-pill);
   padding: var(--hf-s-xs) var(--hf-s-md); font-size: var(--hf-f-xs); cursor: pointer;
 }
 .syc-tab--active { background: var(--hf-primary); color: var(--hf-white); border-color: var(--hf-primary); }
@@ -260,7 +260,7 @@ function formatBytes(n: number) {
   border-radius: var(--hf-radius); padding: var(--hf-s-sm); text-align: center;
 }
 .syc-stat-n { display: block; font-size: var(--hf-f-lg); font-weight: var(--hf-fw-semibold); color: var(--hf-primary); }
-.syc-stat-l { font-size: var(--hf-f-xs); color: var(--hf-text-muted); }
+.syc-stat-l { font-size: var(--hf-f-xs); color: var(--w2-syc-stat-l-fg, var(--hf-text-muted)); }
 .syc-card { background: var(--hf-bg); border: 1px solid var(--hf-border); border-radius: var(--hf-radius); padding: var(--hf-s-sm); margin-bottom: var(--hf-s-sm); }
 .syc-card-h { margin: 0 0 var(--hf-s-sm); font-size: var(--hf-f-sm); }
 .syc-field { display: flex; flex-direction: column; gap: var(--hf-s-xxs); font-size: var(--hf-f-xs); color: var(--hf-text-muted); margin-bottom: var(--hf-s-sm); }
@@ -292,8 +292,17 @@ function formatBytes(n: number) {
 .syc-badge--conflict { color: #e5c07b; border-color: #e5c07b; }
 .syc-muted { font-size: var(--hf-f-xs); color: var(--hf-text-muted); }
 .syc-resolved { font-size: var(--hf-f-xs); color: var(--hf-text-muted); }
-.syc-empty { font-size: var(--hf-f-xs); color: var(--hf-text-muted); text-align: center; padding: var(--hf-s-md); }
+.syc-empty { font-size: var(--hf-f-xs); color: var(--w2-syc-empty-fg, var(--hf-text-muted)); text-align: center; padding: var(--hf-s-md); }
 .syc-progress { height: 4px; background: var(--hf-border); border-radius: var(--hf-r-pill); overflow: hidden; margin-top: var(--hf-s-sm); }
 .syc-progress-bar { height: 100%; background: var(--hf-primary); transition: width var(--hf-motion-md) var(--hf-ease-base); }
 .syc-error { color: #e06c75; font-size: var(--hf-f-xs); margin: var(--hf-s-sm) 0 0; }
+
+
+/* W2 第十批-C：浅底对比度收编（深底逐字节不变）。
+   失败类经真机探针实测浅底 ratio<4.5，改用组件级令牌 + 浅底后代选择器翻深；
+   fallback 取原值 ⇒ 深底渲染不变；覆写用 [data-bg="light"] 后代选择器（data-bg 挂 documentElement）。 */
+[data-bg="light"] .syc-sub { --w2-syc-sub-fg: rgba(31, 27, 22, 0.9); }
+[data-bg="light"] .syc-tab { --w2-syc-tab-fg: rgba(31, 27, 22, 0.9); }
+[data-bg="light"] .syc-stat-l { --w2-syc-stat-l-fg: rgba(31, 27, 22, 0.9); }
+[data-bg="light"] .syc-empty { --w2-syc-empty-fg: rgba(31, 27, 22, 0.9); }
 </style>

@@ -118,13 +118,13 @@ function downloadResult() {
 }
 .ce-panel-sub {
   font-size: var(--hf-f-xs);
-  color: #8a97ad;
+  color: var(--w2-ce-panel-sub-fg, #8a97ad);
 }
 .ce-block { margin-bottom: var(--hf-s-md); }
 .ce-block-label {
   display: block;
   font-size: var(--hf-f-xs);
-  color: #8a97ad;
+  color: var(--w2-ce-block-label-fg, #8a97ad);
   margin-bottom: var(--hf-s-sm);
 }
 .ce-row {
@@ -192,4 +192,11 @@ function downloadResult() {
   word-break: break-all;
   margin: 0 0 var(--hf-s-sm);
 }
+
+
+/* W2 第十批-C：浅底对比度收编（深底逐字节不变）。
+   失败类经真机探针实测浅底 ratio<4.5，改用组件级令牌 + 浅底后代选择器翻深；
+   fallback 取原值 ⇒ 深底渲染不变；覆写用 [data-bg="light"] 后代选择器（data-bg 挂 documentElement）。 */
+[data-bg="light"] .ce-panel-sub { --w2-ce-panel-sub-fg: #4a5a8c; }
+[data-bg="light"] .ce-block-label { --w2-ce-block-label-fg: #4a5a8c; }
 </style>

@@ -311,7 +311,7 @@ function shortDate(iso: string): string {
   border-radius: var(--hf-r-pill);
   background: rgba(196, 106, 90, 0.18);
   border: 1px solid rgba(196, 106, 90, 0.5);
-  color: #d98c7a;
+  color: var(--w2-ggap-badge-fg, #d98c7a);
   font-size: var(--hf-f-xs);
 }
 .ggap-badge-neutral { background: rgba(148, 145, 138, 0.12); border-color: rgba(148, 145, 138, 0.4); color: #a09b91; }
@@ -437,4 +437,10 @@ function shortDate(iso: string): string {
 .ggap-log-event { font-size: var(--hf-f-xs); color: #e0d4ba; }
 .ggap-log-detail { font-size: var(--hf-f-xs); opacity: 0.62; }
 .ggap-log-time { font-size: var(--hf-f-xs); opacity: 0.55; }
+
+
+/* W2 第十批-C：浅底对比度收编（深底逐字节不变）。
+   失败类经真机探针实测浅底 ratio<4.5，改用组件级令牌 + 浅底后代选择器翻深；
+   fallback 取原值 ⇒ 深底渲染不变；覆写用 [data-bg="light"] 后代选择器（data-bg 挂 documentElement）。 */
+[data-bg="light"] .ggap-badge { --w2-ggap-badge-fg: #6b6256; }
 </style>

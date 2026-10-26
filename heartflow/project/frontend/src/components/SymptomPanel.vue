@@ -283,7 +283,7 @@ function submit() {
   border-radius: var(--hf-r-sm);
   border: 1px solid var(--hf-overlay-white-9);
   background: transparent;
-  color: inherit;
+  color: var(--w2-sp-sev-fg, inherit);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
@@ -459,4 +459,13 @@ function submit() {
   .sp-selected { white-space: normal; }
   .sp-bars { gap: var(--hf-s-xxs); }
 }
+
+
+/* W2 第十批-C：浅底对比度收编（深底逐字节不变）。
+   失败类经真机探针实测浅底 ratio<4.5，改用组件级令牌 + 浅底后代选择器翻深；
+   fallback 取原值 ⇒ 深底渲染不变；覆写用 [data-bg="light"] 后代选择器（data-bg 挂 documentElement）。 */
+[data-bg="light"] .sp-sev { --w2-sp-sev-fg: #1f8f63; }
+[data-bg="light"] .sp-selected { color: rgba(31, 27, 22, 0.9); }
+[data-bg="light"] .sp-corr-insufficient { color: rgba(31, 27, 22, 0.9); }
+[data-bg="light"] .sp-corr-hint { color: rgba(31, 27, 22, 0.9); }
 </style>

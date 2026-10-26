@@ -240,7 +240,7 @@ function threadTypeLabel(type: AnchorThread['type']): string {
 .atl-sub { font-size: var(--hf-f-xs); color: var(--text-bright); }
 [data-bg="light"] .atl-sub { color: rgba(var(--accent-rgb), 0.45); }
 [data-bg="light"] .atl-empty { color: rgba(var(--accent-rgb), 0.4); }
-.atl-tag { font-size: var(--hf-f-xs); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-md); background: rgba(var(--accent-rgb), 0.12); color: #b9b0e8; white-space: nowrap; }
+.atl-tag { font-size: var(--hf-f-xs); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-md); background: rgba(var(--accent-rgb), 0.12); color: var(--w2-atl-tag-fg, #b9b0e8); white-space: nowrap; }
 
 .atl-kpis { display: flex; gap: var(--hf-s-md); margin-bottom: var(--hf-s-lg); flex-wrap: wrap; }
 .atl-kpi {
@@ -279,4 +279,10 @@ function threadTypeLabel(type: AnchorThread['type']): string {
 .atl-empty {
   font-size: var(--hf-f-xs); color: var(--text-bright); padding: var(--hf-s-lg) 0 var(--hf-s-sm); text-align: center;
 }
+
+
+/* W2 第十批-C：浅底对比度收编（深底逐字节不变）。
+   失败类经真机探针实测浅底 ratio<4.5，改用组件级令牌 + 浅底后代选择器翻深；
+   fallback 取原值 ⇒ 深底渲染不变；覆写用 [data-bg="light"] 后代选择器（data-bg 挂 documentElement）。 */
+[data-bg="light"] .atl-tag { --w2-atl-tag-fg: #4a3fb0; }
 </style>

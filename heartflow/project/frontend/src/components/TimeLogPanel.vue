@@ -180,7 +180,7 @@ function onAddCat(): void {
 
 .tlp-sub {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.35);
+  color: var(--w2-tlp-sub-fg, rgba(var(--accent-text-rgb), 0.35));
   letter-spacing: 1px;
 }
 
@@ -193,7 +193,7 @@ function onAddCat(): void {
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.18);
   background: transparent;
-  color: rgba(var(--accent-text-rgb), 0.55);
+  color: var(--w2-tlp-chip-x-fg, var(--w2-tlp-ghost-fg, rgba(var(--accent-text-rgb), 0.55)));
   cursor: pointer;
   transition: background var(--hf-motion-sm) var(--hf-ease-base), color var(--hf-motion-sm) var(--hf-ease-base);
 }
@@ -375,7 +375,7 @@ function onAddCat(): void {
 .tlp-empty {
   margin: var(--hf-s-md) 0 0;
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.4);
+  color: var(--w2-tlp-empty-fg, rgba(var(--accent-text-rgb), 0.4));
 }
 
 .tlp-cats {
@@ -426,4 +426,13 @@ function onAddCat(): void {
     transition: none;
   }
 }
+
+
+/* W2 第十批-C：浅底对比度收编（深底逐字节不变）。
+   失败类经真机探针实测浅底 ratio<4.5，改用组件级令牌 + 浅底后代选择器翻深；
+   fallback 取原值 ⇒ 深底渲染不变；覆写用 [data-bg="light"] 后代选择器（data-bg 挂 documentElement）。 */
+[data-bg="light"] .tlp-sub { --w2-tlp-sub-fg: rgba(32, 20, 123, 0.9); }
+[data-bg="light"] .tlp-ghost { --w2-tlp-ghost-fg: rgba(32, 20, 123, 0.9); }
+[data-bg="light"] .tlp-empty { --w2-tlp-empty-fg: rgba(32, 20, 123, 0.9); }
+[data-bg="light"] .tlp-chip-x { --w2-tlp-chip-x-fg: #624ecb; }
 </style>

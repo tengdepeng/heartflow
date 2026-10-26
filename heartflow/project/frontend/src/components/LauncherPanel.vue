@@ -234,7 +234,7 @@ function shortTime(iso: string): string {
 }
 .lcp-sub {
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
+  color: var(--w2-lcp-sub-fg, var(--text-secondary, rgba(var(--text-primary-rgb), 0.55)));
 }
 .lcp-form {
   display: flex;
@@ -394,8 +394,15 @@ function shortTime(iso: string): string {
 }
 .lcp-empty {
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
+  color: var(--w2-lcp-empty-fg, var(--text-secondary, rgba(var(--text-primary-rgb), 0.55)));
   padding: var(--hf-s-lg) 0;
   text-align: center;
 }
+
+
+/* W2 第十批-C：浅底对比度收编（深底逐字节不变）。
+   失败类经真机探针实测浅底 ratio<4.5，改用组件级令牌 + 浅底后代选择器翻深；
+   fallback 取原值 ⇒ 深底渲染不变；覆写用 [data-bg="light"] 后代选择器（data-bg 挂 documentElement）。 */
+[data-bg="light"] .lcp-sub { --w2-lcp-sub-fg: rgba(31, 27, 22, 0.9); }
+[data-bg="light"] .lcp-empty { --w2-lcp-empty-fg: rgba(31, 27, 22, 0.9); }
 </style>

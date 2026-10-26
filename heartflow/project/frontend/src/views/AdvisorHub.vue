@@ -727,7 +727,7 @@ function onStickyPin(id: string) {
 .ah-overview-label {
   font-size: var(--hf-f-micro);
   letter-spacing: 1px;
-  color: rgba(var(--accent-text-rgb), 0.4);
+  color: var(--w2-ah-overview-label-fg, rgba(var(--accent-text-rgb), 0.4));
 }
 
 /* ---- Advisor grid ---- */
@@ -829,11 +829,11 @@ function onStickyPin(id: string) {
 }
 .a-role {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.45);
+  color: var(--w2-a-role-fg, rgba(var(--accent-text-rgb), 0.45));
 }
 .a-personality {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.35);
+  color: var(--w2-a-personality-fg, rgba(var(--accent-text-rgb), 0.35));
 }
 
 /* ---- Affinity tier badge ---- */
@@ -1424,4 +1424,15 @@ function onStickyPin(id: string) {
   .ah-notes-new,
   .ah-sticky-toggle { flex: 1 1 auto; min-width: 0; }
 }
+
+
+/* W2 第十批-C：浅底对比度收编（深底逐字节不变）。
+   失败类经真机探针实测浅底 ratio<4.5，改用组件级令牌 + 浅底后代选择器翻深；
+   fallback 取原值 ⇒ 深底渲染不变；覆写用 [data-bg="light"] 后代选择器（data-bg 挂 documentElement）。 */
+[data-bg="light"] .ah-overview-label { --w2-ah-overview-label-fg: rgba(32, 20, 123, 0.9); }
+[data-bg="light"] .a-role { --w2-a-role-fg: rgba(32, 20, 123, 0.9); }
+[data-bg="light"] .a-personality { --w2-a-personality-fg: rgba(32, 20, 123, 0.9); }
+
+/* W2 第十批-C（补）：白色继承文本在浅底不可读，浅底改深墨 */
+[data-bg="light"] .a-affinity-tier { color: var(--text-secondary); }
 </style>

@@ -192,7 +192,7 @@ function formatTime(iso: string) {
 .jn-block-label {
   display: block;
   font-size: var(--hf-f-xs);
-  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.6);
+  color: var(--w2-jn-block-label-fg, rgba(var(--hf-ink-warm-232-228-216-rgb), 0.6));
   margin-bottom: var(--hf-s-sm);
   letter-spacing: 0.05em;
 }
@@ -208,11 +208,11 @@ function formatTime(iso: string) {
 .jn-stat-num {
   font-size: var(--hf-f-xl);
   font-weight: var(--hf-fw-bold);
-  color: #c9d6b8;
+  color: var(--w2-jn-stat-num-fg, #c9d6b8);
 }
 .jn-stat-label {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.5);
+  color: var(--w2-jn-stat-label-fg, rgba(var(--hf-ink-warm-232-228-216-rgb), 0.5));
 }
 .jn-row {
   display: flex;
@@ -264,7 +264,7 @@ function formatTime(iso: string) {
 }
 .jn-prompt-hint {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.45);
+  color: var(--w2-jn-prompt-hint-fg, rgba(var(--hf-ink-warm-232-228-216-rgb), 0.45));
 }
 .jn-prompt {
   font-size: var(--hf-f-xs);
@@ -370,4 +370,13 @@ function formatTime(iso: string) {
   color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.6);
   margin-top: var(--hf-s-xs);
 }
+
+
+/* W2 第十批-C：浅底对比度收编（深底逐字节不变）。
+   失败类经真机探针实测浅底 ratio<4.5，改用组件级令牌 + 浅底后代选择器翻深；
+   fallback 取原值 ⇒ 深底渲染不变；覆写用 [data-bg="light"] 后代选择器（data-bg 挂 documentElement）。 */
+[data-bg="light"] .jn-block-label { --w2-jn-block-label-fg: rgba(59, 55, 43, 0.9); }
+[data-bg="light"] .jn-stat-num { --w2-jn-stat-num-fg: #5e7042; }
+[data-bg="light"] .jn-stat-label { --w2-jn-stat-label-fg: rgba(59, 55, 43, 0.9); }
+[data-bg="light"] .jn-prompt-hint { --w2-jn-prompt-hint-fg: rgba(59, 55, 43, 0.9); }
 </style>

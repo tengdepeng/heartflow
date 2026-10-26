@@ -161,7 +161,7 @@ const deviations = computed(() =>
   margin-bottom: var(--hf-s-xs);
 }
 .bln-title { font-size: var(--hf-f-base); font-weight: var(--hf-fw-semibold); }
-.bln-hint { font-size: var(--hf-f-xs); color: #c8a24a; }
+.bln-hint { font-size: var(--hf-f-xs); color: var(--w2-bln-hint-fg, #c8a24a); }
 .bln-note {
   margin: 0 0 var(--hf-s-md);
   font-size: var(--hf-f-xs);
@@ -265,4 +265,11 @@ const deviations = computed(() =>
   .bln-row-accum { grid-template-columns: 52px 1fr; }
   .bln-row-accum .bln-count { display: inline; grid-column: 2 / 3; text-align: left; }
 }
+
+
+/* W2 第十批-C：浅底对比度收编（深底逐字节不变）。
+   失败类经真机探针实测浅底 ratio<4.5，改用组件级令牌 + 浅底后代选择器翻深；
+   fallback 取原值 ⇒ 深底渲染不变；覆写用 [data-bg="light"] 后代选择器（data-bg 挂 documentElement）。 */
+[data-bg="light"] .bln-hint { --w2-bln-hint-fg: #806527; }
+[data-bg="light"] .bln-empty { color: rgba(31, 27, 22, 0.9); }
 </style>

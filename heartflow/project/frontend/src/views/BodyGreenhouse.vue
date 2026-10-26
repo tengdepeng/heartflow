@@ -1626,7 +1626,7 @@ const recentLogs = computed(() =>
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.2);
   background: transparent;
-  color: rgba(var(--accent-text-rgb), 0.5);
+  color: var(--w2-bg-hide-fg, rgba(var(--accent-text-rgb), 0.5));
   font-family: inherit;
   cursor: pointer;
   transition: color var(--hf-motion-md), border-color var(--hf-motion-md);
@@ -1865,4 +1865,10 @@ const recentLogs = computed(() =>
   color: var(--amber-text-muted);
   font-style: italic;
 }
+
+
+/* W2 第十批-C：浅底对比度收编（深底逐字节不变）。
+   失败类经真机探针实测浅底 ratio<4.5，改用组件级令牌 + 浅底后代选择器翻深；
+   fallback 取原值 ⇒ 深底渲染不变；覆写用 [data-bg="light"] 后代选择器（data-bg 挂 documentElement）。 */
+[data-bg="light"] .bg-hide { --w2-bg-hide-fg: rgba(32, 20, 123, 0.9); }
 </style>

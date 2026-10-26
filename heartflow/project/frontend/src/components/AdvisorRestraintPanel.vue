@@ -159,7 +159,7 @@ onUnmounted(() => {
   flex: 1 1 auto;
   font-size: var(--hf-f-xs);
   line-height: 1.4;
-  color: rgba(var(--accent-text-rgb), 0.45);
+  color: var(--w2-arp-action-desc-fg, rgba(var(--accent-text-rgb), 0.45));
 }
 .arp-action-state {
   flex: 0 0 auto;
@@ -169,7 +169,7 @@ onUnmounted(() => {
   border-radius: var(--hf-r-sm);
 }
 .arp-action-state {
-  color: var(--success, #5ab8a0);
+  color: var(--w2-arp-action-state-fg, var(--success, #5ab8a0));
   background: rgba(var(--success-rgb, 90, 184, 160), 0.12);
 }
 /* 克制关闭时，列表整体呈「放行」暖红提示 */
@@ -185,4 +185,12 @@ onUnmounted(() => {
   line-height: 1.7;
   color: rgba(var(--accent-text-rgb), 0.38);
 }
+
+
+/* W2 第十批-C：浅底对比度收编（深底逐字节不变）。
+   失败类经真机探针实测浅底 ratio<4.5，改用组件级令牌 + 浅底后代选择器翻深；
+   fallback 取原值 ⇒ 深底渲染不变；覆写用 [data-bg="light"] 后代选择器（data-bg 挂 documentElement）。 */
+[data-bg="light"] .arp-status-text { color: #1f8f63; }
+[data-bg="light"] .arp-action-desc { --w2-arp-action-desc-fg: rgba(32, 20, 123, 0.9); }
+[data-bg="light"] .arp-action-state { --w2-arp-action-state-fg: #1f8f63; }
 </style>

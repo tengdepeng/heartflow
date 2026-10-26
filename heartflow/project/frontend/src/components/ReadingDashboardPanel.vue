@@ -200,7 +200,7 @@ onMounted(() => {
 
 .rdp-sub {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.4);
+  color: var(--w2-rdp-sub-fg, rgba(var(--accent-text-rgb), 0.4));
   letter-spacing: 1px;
 }
 
@@ -443,4 +443,10 @@ onMounted(() => {
     font-size: var(--hf-f-md);
   }
 }
+
+
+/* W2 第十批-C：浅底对比度收编（深底逐字节不变）。
+   失败类经真机探针实测浅底 ratio<4.5，改用组件级令牌 + 浅底后代选择器翻深；
+   fallback 取原值 ⇒ 深底渲染不变；覆写用 [data-bg="light"] 后代选择器（data-bg 挂 documentElement）。 */
+[data-bg="light"] .rdp-sub { --w2-rdp-sub-fg: rgba(32, 20, 123, 0.9); }
 </style>

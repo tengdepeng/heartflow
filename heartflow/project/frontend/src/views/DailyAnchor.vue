@@ -1147,7 +1147,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
   max-width: 560px;
   font-size: var(--hf-f-sm);
   line-height: 1.8;
-  color: rgba(var(--text-primary-rgb), 0.45);
+  color: var(--w2-anchor-desc-fg, rgba(var(--text-primary-rgb), 0.45));
   text-shadow: 0 0 6px rgba(var(--accent-rgb), 0.04);
 }
 
@@ -1515,7 +1515,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
   border-radius: var(--hf-r-pill);
   border: 1px solid rgba(var(--accent-rgb), 0.06);
   background: transparent;
-  color: rgba(var(--text-primary-rgb), 0.25);
+  color: var(--w2-scale-tab-fg, rgba(var(--text-primary-rgb), 0.25));
   font-size: var(--hf-f-xs);
   letter-spacing: 0.5px;
   font-family: inherit;
@@ -3007,4 +3007,11 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
   .atl-kpis { flex-wrap: wrap; }
 }
 
+
+
+/* W2 第十批-C：浅底对比度收编（深底逐字节不变）。
+   失败类经真机探针实测浅底 ratio<4.5，改用组件级令牌 + 浅底后代选择器翻深；
+   fallback 取原值 ⇒ 深底渲染不变；覆写用 [data-bg="light"] 后代选择器（data-bg 挂 documentElement）。 */
+[data-bg="light"] .anchor-desc { --w2-anchor-desc-fg: rgba(31, 27, 22, 0.9); }
+[data-bg="light"] .scale-tab { --w2-scale-tab-fg: rgba(31, 27, 22, 0.9); }
 </style>

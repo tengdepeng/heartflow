@@ -208,7 +208,7 @@ function pick(f: LunarFeature): void {
 .mna-chips { display: flex; flex-wrap: wrap; gap: var(--hf-s-xs); margin-bottom: var(--hf-s-sm); }
 .mna-chip {
   padding: var(--hf-s-xxs) var(--hf-s-sm); font-size: var(--hf-f-xs); border: 1px solid rgba(148, 163, 184, 0.25);
-  border-radius: var(--hf-r-pill); background: transparent; color: inherit; cursor: pointer; transition: all calc(var(--hf-motion-sm) + 10ms);
+  border-radius: var(--hf-r-pill); background: transparent; color: var(--w2-mna-chip-fg, inherit); cursor: pointer; transition: all calc(var(--hf-motion-sm) + 10ms);
 }
 .mna-chip.is-active { border-color: #8ab4ff; color: #8ab4ff; background: rgba(138, 180, 255, 0.12); }
 .mna-list { list-style: none; margin: 0; padding: 0; max-height: 320px; overflow-y: auto; display: grid; gap: var(--hf-s-xs); }
@@ -227,4 +227,10 @@ function pick(f: LunarFeature): void {
 .mna-item-name { flex: 1; }
 .mna-item-d { font-size: var(--hf-f-xs); opacity: 0.9; font-variant-numeric: tabular-nums; }
 .mna-empty { padding: var(--hf-s-lg); text-align: center; font-size: var(--hf-f-sm); opacity: 0.9; }
+
+
+/* W2 第十批-C：浅底对比度收编（深底逐字节不变）。
+   失败类经真机探针实测浅底 ratio<4.5，改用组件级令牌 + 浅底后代选择器翻深；
+   fallback 取原值 ⇒ 深底渲染不变；覆写用 [data-bg="light"] 后代选择器（data-bg 挂 documentElement）。 */
+[data-bg="light"] .mna-chip { --w2-mna-chip-fg: #2f5fc0; }
 </style>

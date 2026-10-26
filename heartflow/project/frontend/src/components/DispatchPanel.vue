@@ -227,7 +227,7 @@ function removeRecord(id: string) {
   padding: var(--hf-s-xs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
   background: rgba(138, 154, 122, 0.22);
-  color: #8a9a7a;
+  color: var(--w2-dsp-badge-fg, #8a9a7a);
 }
 
 .dsp-block {
@@ -454,4 +454,12 @@ function removeRecord(id: string) {
   opacity: 0.6;
   padding: var(--hf-s-sm) 0;
 }
+
+
+/* W2 第十批-C：浅底对比度收编（深底逐字节不变）。
+   失败类经真机探针实测浅底 ratio<4.5，改用组件级令牌 + 浅底后代选择器翻深；
+   fallback 取原值 ⇒ 深底渲染不变；覆写用 [data-bg="light"] 后代选择器（data-bg 挂 documentElement）。 */
+[data-bg="light"] .dsp-badge { --w2-dsp-badge-fg: #5a6647; }
+[data-bg="light"] .dsp-hint { color: rgba(31, 27, 22, 0.9); }
+[data-bg="light"] .dsp-empty { color: rgba(31, 27, 22, 0.9); }
 </style>

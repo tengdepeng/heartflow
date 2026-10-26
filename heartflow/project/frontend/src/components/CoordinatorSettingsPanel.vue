@@ -101,9 +101,9 @@ function applyCustom() {
 .csp-title { margin: 0; font-size: var(--hf-f-md); }
 .csp-sub { margin: var(--hf-s-xxs) 0 0; font-size: var(--hf-f-xs); color: var(--text-bright); }
 .csp-current { display: flex; align-items: center; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-md); font-size: var(--hf-f-sm); }
-.csp-current-label { color: var(--hf-text-muted); }
+.csp-current-label { color: var(--w2-csp-current-label-fg, var(--hf-text-muted)); }
 .csp-current-value { font-weight: var(--hf-fw-semibold); color: var(--hf-primary); }
-.csp-current-role { font-size: var(--hf-f-xs); color: var(--hf-text-muted); margin-left: var(--hf-s-xs); }
+.csp-current-role { font-size: var(--hf-f-xs); color: var(--w2-csp-current-role-fg, var(--hf-text-muted)); margin-left: var(--hf-s-xs); }
 .csp-current-value--none { color: var(--hf-text-muted); font-style: italic; }
 .csp-modes { display: flex; flex-direction: column; gap: var(--hf-s-sm); }
 .csp-mode {
@@ -117,4 +117,11 @@ function applyCustom() {
 .csp-custom { margin-top: var(--hf-s-sm); }
 .csp-field { display: flex; flex-direction: column; gap: var(--hf-s-xxs); font-size: var(--hf-f-xs); color: var(--hf-text-muted); }
 .csp-input { background: var(--hf-surface); border: 1px solid var(--hf-border); border-radius: var(--hf-r-xs); padding: var(--hf-s-xs) var(--hf-s-sm); color: var(--hf-text); font-size: var(--hf-f-sm); }
+
+
+/* W2 第十批-C：浅底对比度收编（深底逐字节不变）。
+   失败类经真机探针实测浅底 ratio<4.5，改用组件级令牌 + 浅底后代选择器翻深；
+   fallback 取原值 ⇒ 深底渲染不变；覆写用 [data-bg="light"] 后代选择器（data-bg 挂 documentElement）。 */
+[data-bg="light"] .csp-current-label { --w2-csp-current-label-fg: rgba(31, 27, 22, 0.9); }
+[data-bg="light"] .csp-current-role { --w2-csp-current-role-fg: rgba(31, 27, 22, 0.9); }
 </style>

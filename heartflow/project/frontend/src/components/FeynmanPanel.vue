@@ -193,7 +193,7 @@ function onRemove(id: string): void {
 
 .fyn-sub {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.35);
+  color: var(--w2-fyn-sub-fg, rgba(var(--accent-text-rgb), 0.35));
   letter-spacing: 1px;
 }
 
@@ -208,7 +208,7 @@ function onRemove(id: string): void {
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.18);
   background: transparent;
-  color: rgba(var(--accent-text-rgb), 0.55);
+  color: var(--w2-fyn-toggle-fg, rgba(var(--accent-text-rgb), 0.55));
   cursor: pointer;
   transition: background var(--hf-motion-sm) var(--hf-ease-base), color var(--hf-motion-sm) var(--hf-ease-base);
 }
@@ -392,7 +392,7 @@ function onRemove(id: string): void {
 .fyn-empty {
   margin: var(--hf-s-md) 0 0;
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.4);
+  color: var(--w2-fyn-empty-fg, rgba(var(--accent-text-rgb), 0.4));
 }
 
 .fyn-review {
@@ -426,4 +426,12 @@ function onRemove(id: string): void {
     transition: none;
   }
 }
+
+
+/* W2 第十批-C：浅底对比度收编（深底逐字节不变）。
+   失败类经真机探针实测浅底 ratio<4.5，改用组件级令牌 + 浅底后代选择器翻深；
+   fallback 取原值 ⇒ 深底渲染不变；覆写用 [data-bg="light"] 后代选择器（data-bg 挂 documentElement）。 */
+[data-bg="light"] .fyn-sub { --w2-fyn-sub-fg: rgba(32, 20, 123, 0.9); }
+[data-bg="light"] .fyn-toggle { --w2-fyn-toggle-fg: rgba(32, 20, 123, 0.9); }
+[data-bg="light"] .fyn-empty { --w2-fyn-empty-fg: rgba(32, 20, 123, 0.9); }
 </style>

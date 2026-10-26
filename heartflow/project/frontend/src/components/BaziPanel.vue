@@ -136,7 +136,7 @@ const dayMaster = computed(() => `${chart.value.day.stem}${chart.value.day.stemE
 .bz-pillar-nayin {
   margin: 1px 0 0;
   font-size: 10px;
-  color: rgba(var(--text-primary-rgb), 0.45);
+  color: var(--w2-bz-pillar-nayin-fg, rgba(var(--text-primary-rgb), 0.45));
 }
 .bz-elements { margin-top: var(--hf-s-sm); }
 .bz-el-label {
@@ -172,7 +172,7 @@ const dayMaster = computed(() => `${chart.value.day.stem}${chart.value.day.stemE
   margin: 0 0 3px;
   font-size: 10px;
   line-height: 1.6;
-  color: rgba(var(--text-primary-rgb), 0.42);
+  color: var(--w2-bz-note-fg, rgba(var(--text-primary-rgb), 0.42));
 }
 
 /* ---- 中式氛围（.ac-traditional 门控 · 超级自定义 · 默认开）----
@@ -192,4 +192,11 @@ const dayMaster = computed(() => `${chart.value.day.stem}${chart.value.day.stemE
 .ac-traditional.ac-gold .bz-pillar.is-day .bz-pillar-gz {
   animation: ac-gold-breathe var(--ac-trad-shine, 5s) var(--hf-ease-base) infinite;
 }
+
+
+/* W2 第十批-C：浅底对比度收编（深底逐字节不变）。
+   失败类经真机探针实测浅底 ratio<4.5，改用组件级令牌 + 浅底后代选择器翻深；
+   fallback 取原值 ⇒ 深底渲染不变；覆写用 [data-bg="light"] 后代选择器（data-bg 挂 documentElement）。 */
+[data-bg="light"] .bz-pillar-nayin { --w2-bz-pillar-nayin-fg: rgba(31, 27, 22, 0.9); }
+[data-bg="light"] .bz-note { --w2-bz-note-fg: rgba(31, 27, 22, 0.9); }
 </style>

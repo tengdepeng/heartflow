@@ -526,7 +526,7 @@ function navTo(path: string) {
 
 .tcv-stat-label {
   font-size: var(--hf-f-micro);
-  color: rgba(var(--accent-text-rgb), 0.35);
+  color: var(--w2-tcv-stat-label-fg, rgba(var(--accent-text-rgb), 0.35));
   letter-spacing: 1px;
 }
 
@@ -546,7 +546,7 @@ function navTo(path: string) {
 
 .tcv-focus-head {
   font-size: var(--hf-f-sm);
-  color: rgba(var(--accent-text-rgb), 0.6);
+  color: var(--w2-tcv-focus-head-fg, rgba(var(--accent-text-rgb), 0.6));
   letter-spacing: 2px;
   margin-bottom: var(--hf-s-sm);
 }
@@ -585,7 +585,7 @@ function navTo(path: string) {
 
 .tcv-focus-label {
   font-size: var(--hf-f-micro);
-  color: rgba(var(--accent-text-rgb), 0.35);
+  color: var(--w2-tcv-focus-label-fg, rgba(var(--accent-text-rgb), 0.35));
   letter-spacing: 1px;
 }
 
@@ -654,7 +654,7 @@ function navTo(path: string) {
 
 .tcv-capsule-count {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.4);
+  color: var(--w2-tcv-capsule-count-fg, rgba(var(--accent-text-rgb), 0.4));
 }
 
 .tcv-capsule-go {
@@ -664,7 +664,7 @@ function navTo(path: string) {
   
   margin-left: auto;
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.55);
+  color: var(--w2-tcv-capsule-go-fg, rgba(var(--accent-text-rgb), 0.55));
   background: transparent;
   border: 1px solid rgba(var(--accent-rgb), 0.15);
   border-radius: var(--hf-r-xs);
@@ -728,7 +728,7 @@ function navTo(path: string) {
 
 .tcv-capsule-empty {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.35);
+  color: var(--w2-tcv-capsule-empty-fg, rgba(var(--accent-text-rgb), 0.35));
   margin: 0 0 var(--hf-s-sm);
 }
 
@@ -985,4 +985,15 @@ function navTo(path: string) {
   z-index: var(--hf-z-raised);
   flex: 1 1 auto;
 }
+
+
+/* W2 第十批-C：浅底对比度收编（深底逐字节不变）。
+   失败类经真机探针实测浅底 ratio<4.5，改用组件级令牌 + 浅底后代选择器翻深；
+   fallback 取原值 ⇒ 深底渲染不变；覆写用 [data-bg="light"] 后代选择器（data-bg 挂 documentElement）。 */
+[data-bg="light"] .tcv-stat-label { --w2-tcv-stat-label-fg: rgba(32, 20, 123, 0.9); }
+[data-bg="light"] .tcv-focus-head { --w2-tcv-focus-head-fg: rgba(32, 20, 123, 0.9); }
+[data-bg="light"] .tcv-focus-label { --w2-tcv-focus-label-fg: rgba(32, 20, 123, 0.9); }
+[data-bg="light"] .tcv-capsule-count { --w2-tcv-capsule-count-fg: rgba(32, 20, 123, 0.9); }
+[data-bg="light"] .tcv-capsule-go { --w2-tcv-capsule-go-fg: rgba(32, 20, 123, 0.9); }
+[data-bg="light"] .tcv-capsule-empty { --w2-tcv-capsule-empty-fg: rgba(32, 20, 123, 0.9); }
 </style>

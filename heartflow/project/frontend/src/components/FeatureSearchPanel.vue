@@ -85,7 +85,7 @@ function onChip(entry: { route: string }) {
 .fs-hint {
   margin: 0 0 var(--hf-s-sm);
   font-size: var(--hf-f-xs);
-  color: var(--hf-text-muted);
+  color: var(--w2-fs-hint-fg, var(--hf-text-muted));
 }
 .fs-input {
   width: 100%;
@@ -156,4 +156,10 @@ function onChip(entry: { route: string }) {
   font-size: var(--hf-f-sm);
   color: var(--hf-text-muted);
 }
+
+
+/* W2 第十批-C：浅底对比度收编（深底逐字节不变）。
+   失败类经真机探针实测浅底 ratio<4.5，改用组件级令牌 + 浅底后代选择器翻深；
+   fallback 取原值 ⇒ 深底渲染不变；覆写用 [data-bg="light"] 后代选择器（data-bg 挂 documentElement）。 */
+[data-bg="light"] .fs-hint { --w2-fs-hint-fg: rgba(31, 27, 22, 0.9); }
 </style>

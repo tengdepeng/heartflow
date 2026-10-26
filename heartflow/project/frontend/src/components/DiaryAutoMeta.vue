@@ -95,7 +95,7 @@ onMounted(() => {
 .zim-chip-btn { border: none; background: transparent; color: inherit; cursor: pointer; font-size: var(--hf-f-sm); }
 .zim-branch { font-weight: var(--hf-fw-bold); font-size: var(--hf-f-base); }
 .zim-sub { font-size: var(--hf-f-xs); opacity: 0.7; }
-.zim-element { font-style: normal; font-size: var(--hf-f-xs); color: #a7e3c9; }
+.zim-element { font-style: normal; font-size: var(--hf-f-xs); color: var(--w2-zim-element-fg, #a7e3c9); }
 /* W2 第八批：--warning 浅底不翻转（浅态恒 #f0c040，本组实测 1.02~1.62）
    ⇒ 改暖金 ink 通道（深态 = #f0c040 逐字节值守恒；浅态翻保色相深版 #5a4209） */
 .zim-season { color: rgb(var(--hf-ink-warm-240-192-64-rgb)); }
@@ -104,4 +104,10 @@ onMounted(() => {
 .zim-w.active { opacity: 1; transform: scale(1.15); }
 .zim-refresh { margin-top: var(--hf-s-sm); padding: var(--hf-s-xs) var(--hf-s-md); border-radius: var(--hf-r-sm); border: 1px dashed rgba(var(--hf-white-rgb), 0.18); background: transparent; color: inherit; cursor: pointer; font-size: var(--hf-f-xs); }
 .zim-refresh:hover { background: var(--hf-overlay-white-4); }
+
+
+/* W2 第十批-C：浅底对比度收编（深底逐字节不变）。
+   失败类经真机探针实测浅底 ratio<4.5，改用组件级令牌 + 浅底后代选择器翻深；
+   fallback 取原值 ⇒ 深底渲染不变；覆写用 [data-bg="light"] 后代选择器（data-bg 挂 documentElement）。 */
+[data-bg="light"] .zim-element { --w2-zim-element-fg: #267653; }
 </style>

@@ -178,14 +178,14 @@ function handleAddMilestone(): void {
 
 .lep-sub {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.35);
+  color: var(--w2-lep-sub-fg, rgba(var(--accent-text-rgb), 0.35));
   letter-spacing: 1px;
 }
 
 .lep-subtitle {
   margin: var(--hf-s-md) 0 var(--hf-s-sm);
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.45);
+  color: var(--w2-lep-subtitle-fg, rgba(var(--accent-text-rgb), 0.45));
   letter-spacing: 2px;
 }
 
@@ -216,7 +216,7 @@ function handleAddMilestone(): void {
 
 .lep-elapsed-label {
   font-size: var(--hf-f-micro);
-  color: rgba(var(--accent-text-rgb), 0.4);
+  color: var(--w2-lep-elapsed-label-fg, rgba(var(--accent-text-rgb), 0.4));
   margin-top: var(--hf-s-xxs);
 }
 
@@ -252,7 +252,7 @@ function handleAddMilestone(): void {
 .lep-remaining {
   margin: var(--hf-s-sm) 0 0;
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.55);
+  color: var(--w2-lep-remaining-fg, rgba(var(--accent-text-rgb), 0.55));
 }
 
 /* ---- 里程碑 ---- */
@@ -278,18 +278,18 @@ function handleAddMilestone(): void {
 }
 
 .lep-milestone-name {
-  color: rgba(var(--accent-text-rgb), 0.75);
+  color: var(--w2-lep-milestone-name-fg, rgba(var(--accent-text-rgb), 0.75));
 }
 
 .lep-milestone-date {
-  color: rgba(var(--accent-text-rgb), 0.4);
+  color: var(--w2-lep-milestone-date-fg, rgba(var(--accent-text-rgb), 0.4));
   font-size: var(--hf-f-xs);
 }
 
 .lep-milestone-status {
   margin-left: auto;
   font-size: var(--hf-f-micro);
-  color: rgba(var(--accent-text-rgb), 0.35);
+  color: var(--w2-lep-milestone-status-fg, rgba(var(--accent-text-rgb), 0.35));
 }
 
 .lep-milestone.passed .lep-milestone-status {
@@ -374,7 +374,7 @@ function handleAddMilestone(): void {
 
 .lep-remove-label {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.35);
+  color: var(--w2-lep-remove-label-fg, rgba(var(--accent-text-rgb), 0.35));
 }
 
 .lep-btn--small {
@@ -383,7 +383,7 @@ function handleAddMilestone(): void {
   justify-content: center;
   
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.6);
+  color: var(--w2-lep-btn-small-fg, rgba(var(--accent-text-rgb), 0.6));
   background: transparent;
   border: 1px solid rgba(var(--accent-rgb), 0.15);
   border-radius: var(--hf-r-xs);
@@ -397,4 +397,18 @@ function handleAddMilestone(): void {
   color: rgba(var(--accent-text-rgb), 0.9);
   border-color: rgba(var(--accent-rgb), 0.3);
 }
+
+
+/* W2 第十批-C：浅底对比度收编（深底逐字节不变）。
+   失败类经真机探针实测浅底 ratio<4.5，改用组件级令牌 + 浅底后代选择器翻深；
+   fallback 取原值 ⇒ 深底渲染不变；覆写用 [data-bg="light"] 后代选择器（data-bg 挂 documentElement）。 */
+[data-bg="light"] .lep-sub { --w2-lep-sub-fg: rgba(32, 20, 123, 0.9); }
+[data-bg="light"] .lep-subtitle { --w2-lep-subtitle-fg: rgba(32, 20, 123, 0.9); }
+[data-bg="light"] .lep-elapsed-label { --w2-lep-elapsed-label-fg: rgba(32, 20, 123, 0.9); }
+[data-bg="light"] .lep-remaining { --w2-lep-remaining-fg: rgba(32, 20, 123, 0.9); }
+[data-bg="light"] .lep-milestone-name { --w2-lep-milestone-name-fg: rgba(32, 20, 123, 0.9); }
+[data-bg="light"] .lep-milestone-date { --w2-lep-milestone-date-fg: rgba(32, 20, 123, 0.9); }
+[data-bg="light"] .lep-milestone-status { --w2-lep-milestone-status-fg: rgba(32, 20, 123, 0.9); }
+[data-bg="light"] .lep-remove-label { --w2-lep-remove-label-fg: rgba(32, 20, 123, 0.9); }
+[data-bg="light"] .lep-btn--small { --w2-lep-btn-small-fg: rgba(32, 20, 123, 0.9); }
 </style>

@@ -303,7 +303,7 @@ function sizeLabel(bytes: number): string {
 .oa-block-label {
   display: block;
   font-size: var(--hf-f-xs);
-  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.6);
+  color: var(--w2-oa-block-label-fg, rgba(var(--hf-ink-warm-232-228-216-rgb), 0.6));
   margin-bottom: var(--hf-s-sm);
   letter-spacing: 0.05em;
 }
@@ -349,14 +349,14 @@ function sizeLabel(bytes: number): string {
 }
 .oa-sep {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.45);
+  color: var(--w2-oa-sep-fg, rgba(var(--hf-ink-warm-232-228-216-rgb), 0.45));
 }
 .oa-chip {
   font-size: var(--hf-f-xs);
   padding: var(--hf-s-xs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
   border: 1px solid rgba(139, 155, 122, 0.25);
-  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.7);
+  color: var(--w2-oa-chip-fg, rgba(var(--hf-ink-warm-232-228-216-rgb), 0.7));
   cursor: pointer;
   transition: all var(--hf-motion-md);
 }
@@ -434,7 +434,7 @@ function sizeLabel(bytes: number): string {
 }
 .oa-hint {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.45);
+  color: var(--w2-oa-hint-fg, rgba(var(--hf-ink-warm-232-228-216-rgb), 0.45));
   margin: var(--hf-s-xs) 0 0;
 }
 .oa-check {
@@ -519,4 +519,13 @@ function sizeLabel(bytes: number): string {
   background: rgba(196, 106, 90, 0.2);
   color: #d98c7a;
 }
+
+
+/* W2 第十批-C：浅底对比度收编（深底逐字节不变）。
+   失败类经真机探针实测浅底 ratio<4.5，改用组件级令牌 + 浅底后代选择器翻深；
+   fallback 取原值 ⇒ 深底渲染不变；覆写用 [data-bg="light"] 后代选择器（data-bg 挂 documentElement）。 */
+[data-bg="light"] .oa-block-label { --w2-oa-block-label-fg: rgba(59, 55, 43, 0.9); }
+[data-bg="light"] .oa-chip { --w2-oa-chip-fg: rgba(59, 55, 43, 0.9); }
+[data-bg="light"] .oa-sep { --w2-oa-sep-fg: rgba(59, 55, 43, 0.9); }
+[data-bg="light"] .oa-hint { --w2-oa-hint-fg: rgba(59, 55, 43, 0.9); }
 </style>

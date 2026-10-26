@@ -201,7 +201,7 @@ const statsText = computed(() => `累计 ${stats.value.totalHours}h · 最长 ${
   margin-bottom: var(--hf-s-xs);
 }
 .fast-title { font-size: var(--hf-f-base); font-weight: var(--hf-fw-semibold); }
-.fast-hint { font-size: var(--hf-f-xs); color: #c8a24a; }
+.fast-hint { font-size: var(--hf-f-xs); color: var(--w2-fast-hint-fg, #c8a24a); }
 .fast-note {
   margin: 0 0 var(--hf-s-md);
   font-size: var(--hf-f-xs);
@@ -372,4 +372,12 @@ const statsText = computed(() => `累计 ${stats.value.totalHours}h · 最长 ${
   .fast-entry-head { grid-template-columns: 56px 1fr 24px; row-gap: var(--hf-s-xs); }
   .fast-entry-hours { grid-column: 2 / 4; }
 }
+
+
+/* W2 第十批-C：浅底对比度收编（深底逐字节不变）。
+   失败类经真机探针实测浅底 ratio<4.5，改用组件级令牌 + 浅底后代选择器翻深；
+   fallback 取原值 ⇒ 深底渲染不变；覆写用 [data-bg="light"] 后代选择器（data-bg 挂 documentElement）。 */
+[data-bg="light"] .fast-hint { --w2-fast-hint-fg: #806527; }
+[data-bg="light"] .fast-preset-desc { color: rgba(31, 27, 22, 0.9); }
+[data-bg="light"] .fast-empty { color: rgba(31, 27, 22, 0.9); }
 </style>

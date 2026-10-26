@@ -146,7 +146,7 @@ watch(() => props.records.length, () => {
 .ost-block-label {
   display: block;
   font-size: var(--hf-f-xs);
-  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.6);
+  color: var(--w2-ost-block-label-fg, rgba(var(--hf-ink-warm-232-228-216-rgb), 0.6));
   margin-bottom: var(--hf-s-sm);
   letter-spacing: 0.05em;
 }
@@ -167,7 +167,7 @@ watch(() => props.records.length, () => {
 }
 .ost-stat-label {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.5);
+  color: var(--w2-ost-stat-label-fg, rgba(var(--hf-ink-warm-232-228-216-rgb), 0.5));
 }
 .ost-bar-row {
   display: flex;
@@ -244,4 +244,11 @@ watch(() => props.records.length, () => {
   font-size: var(--hf-f-xs);
   color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.5);
 }
+
+
+/* W2 第十批-C：浅底对比度收编（深底逐字节不变）。
+   失败类经真机探针实测浅底 ratio<4.5，改用组件级令牌 + 浅底后代选择器翻深；
+   fallback 取原值 ⇒ 深底渲染不变；覆写用 [data-bg="light"] 后代选择器（data-bg 挂 documentElement）。 */
+[data-bg="light"] .ost-block-label { --w2-ost-block-label-fg: rgba(59, 55, 43, 0.9); }
+[data-bg="light"] .ost-stat-label { --w2-ost-stat-label-fg: rgba(59, 55, 43, 0.9); }
 </style>

@@ -802,7 +802,7 @@ function tierLabel(t: PluginTier): string {
 
 .pm-overview-label {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--hf-ink-warm-237-224-212-rgb),0.68);
+  color: var(--w2-pm-overview-label-fg, rgba(var(--hf-ink-warm-237-224-212-rgb),0.68));
   font-weight: var(--hf-fw-regular);
   position: relative;
 }
@@ -829,7 +829,7 @@ function tierLabel(t: PluginTier): string {
 .pm-section-count {
   font-size: var(--hf-f-micro);
   font-weight: var(--hf-fw-medium);
-  color: rgba(var(--hf-ink-warm-237-224-212-rgb),0.68);
+  color: var(--w2-pm-section-count-fg, rgba(var(--hf-ink-warm-237-224-212-rgb),0.68));
   background: rgba(var(--accent-rgb), 0.08);
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-md);
@@ -903,7 +903,7 @@ function tierLabel(t: PluginTier): string {
   padding: 0 var(--hf-s-xs);
   border-radius: var(--hf-r-sm);
   background: rgba(237,224,212,0.08);
-  color: rgba(var(--hf-ink-warm-237-224-212-rgb),0.55);
+  color: var(--w2-pm-chip-count-fg, rgba(var(--hf-ink-warm-237-224-212-rgb),0.55));
 }
 
 .pm-chip.active .pm-chip-count {
@@ -920,7 +920,7 @@ function tierLabel(t: PluginTier): string {
 
 .pm-market-stat {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--hf-ink-warm-237-224-212-rgb),0.6);
+  color: var(--w2-pm-market-stat-fg, rgba(var(--hf-ink-warm-237-224-212-rgb),0.6));
   font-family: var(--font-mono, 'SF Mono', 'Fira Code', monospace);
 }
 
@@ -999,7 +999,7 @@ function tierLabel(t: PluginTier): string {
 
 .pm-plugin-version {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--hf-ink-warm-237-224-212-rgb),0.6);
+  color: var(--w2-pm-plugin-version-fg, rgba(var(--hf-ink-warm-237-224-212-rgb),0.6));
   font-weight: var(--hf-fw-regular);
 }
 
@@ -1029,7 +1029,7 @@ function tierLabel(t: PluginTier): string {
 
 .pm-plugin-author {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--hf-ink-warm-237-224-212-rgb),0.6);
+  color: var(--w2-pm-plugin-author-fg, rgba(var(--hf-ink-warm-237-224-212-rgb),0.6));
   margin-bottom: var(--hf-s-xs);
 }
 
@@ -1044,7 +1044,7 @@ function tierLabel(t: PluginTier): string {
   padding: var(--hf-s-xxs) var(--hf-s-xs);
   border-radius: var(--hf-r-xs);
   background: rgba(var(--accent-rgb), 0.06);
-  color: rgba(var(--hf-ink-warm-237-224-212-rgb),0.68);
+  color: var(--w2-pm-perm-badge-fg, rgba(var(--hf-ink-warm-237-224-212-rgb),0.68));
   font-family: var(--font-mono, 'SF Mono', 'Fira Code', monospace);
 }
 
@@ -1064,7 +1064,7 @@ function tierLabel(t: PluginTier): string {
   border-radius: var(--hf-r-xs);
   background: rgba(var(--accent-rgb), 0.05);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
-  color: rgba(var(--hf-ink-warm-237-224-212-rgb),0.62);
+  color: var(--w2-pm-dep-badge-fg, rgba(var(--hf-ink-warm-237-224-212-rgb),0.62));
 }
 
 .pm-dep-badge.pm-dep-missing {
@@ -1280,7 +1280,7 @@ function tierLabel(t: PluginTier): string {
 
 .pm-sandbox-stat-label {
   font-size: var(--hf-f-micro);
-  color: rgba(var(--hf-ink-warm-237-224-212-rgb),0.6);
+  color: var(--w2-pm-sandbox-stat-label-fg, rgba(var(--hf-ink-warm-237-224-212-rgb),0.6));
 }
 
 .pm-sandbox-dot {
@@ -1431,7 +1431,7 @@ function tierLabel(t: PluginTier): string {
 .pm-sandbox-desc {
   margin-top: var(--hf-s-xxs);
   font-size: var(--hf-f-xs);
-  color: rgba(var(--hf-ink-warm-237-224-212-rgb),0.62);
+  color: var(--w2-pm-sandbox-desc-fg, rgba(var(--hf-ink-warm-237-224-212-rgb),0.62));
 }
 
 .pm-sandbox-state {
@@ -1684,7 +1684,7 @@ function tierLabel(t: PluginTier): string {
 }
 
 .pm-docs-toggle {
-  color: rgba(var(--hf-ink-warm-237-224-212-rgb), 0.48);
+  color: var(--w2-pm-docs-toggle-fg, rgba(var(--hf-ink-warm-237-224-212-rgb), 0.48));
   font-size: var(--hf-f-lg);
   transition: transform var(--hf-motion-lg) var(--hf-ease-base);
   display: inline-block;
@@ -1720,7 +1720,7 @@ function tierLabel(t: PluginTier): string {
   margin: 0 0 var(--hf-s-sm);
   font-size: var(--hf-f-xs);
   line-height: 1.6;
-  color: rgba(var(--hf-ink-warm-237-224-212-rgb), 0.6);
+  color: var(--w2-pm-doc-lead-fg, rgba(var(--hf-ink-warm-237-224-212-rgb), 0.6));
 }
 
 /* 文档表格 */
@@ -1830,12 +1830,12 @@ function tierLabel(t: PluginTier): string {
   margin: var(--hf-s-xs) 0;
   font-size: var(--hf-f-xs);
   line-height: 1.6;
-  color: rgba(var(--hf-ink-warm-237-224-212-rgb), 0.62);
+  color: var(--w2-pm-doc-tier-desc-fg, rgba(var(--hf-ink-warm-237-224-212-rgb), 0.62));
 }
 
 .pm-doc-tier-meta {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--hf-ink-warm-237-224-212-rgb), 0.48);
+  color: var(--w2-pm-doc-tier-meta-fg, rgba(var(--hf-ink-warm-237-224-212-rgb), 0.48));
 }
 
 .pm-doc-mapping {
@@ -1880,7 +1880,7 @@ function tierLabel(t: PluginTier): string {
 .pm-doc-api-desc {
   font-size: var(--hf-f-xs);
   line-height: 1.5;
-  color: rgba(var(--hf-ink-warm-237-224-212-rgb), 0.6);
+  color: var(--w2-pm-doc-api-desc-fg, rgba(var(--hf-ink-warm-237-224-212-rgb), 0.6));
 }
 
 /* 门控流程 */
@@ -1944,7 +1944,7 @@ function tierLabel(t: PluginTier): string {
   height: 22px;
   border-radius: var(--hf-r-xs);
   background: rgba(237, 224, 212, 0.08);
-  color: rgba(var(--hf-ink-warm-237-224-212-rgb), 0.55);
+  color: var(--w2-pm-doc-live-no-fg, rgba(var(--hf-ink-warm-237-224-212-rgb), 0.55));
   font-size: var(--hf-f-xs);
   display: inline-flex;
   align-items: center;
@@ -1977,7 +1977,7 @@ function tierLabel(t: PluginTier): string {
   margin-top: var(--hf-s-xxs);
   font-size: var(--hf-f-xs);
   line-height: 1.5;
-  color: rgba(var(--hf-ink-warm-237-224-212-rgb), 0.6);
+  color: var(--w2-pm-doc-live-desc-fg, rgba(var(--hf-ink-warm-237-224-212-rgb), 0.6));
 }
 
 .pm-doc-live-meta {
@@ -2040,4 +2040,26 @@ function tierLabel(t: PluginTier): string {
   --pm-warn: #7d5a1c;
   --pm-cool: #3f5170;
 }
+
+
+/* W2 第十批-C：浅底对比度收编（深底逐字节不变）。
+   失败类经真机探针实测浅底 ratio<4.5，改用组件级令牌 + 浅底后代选择器翻深；
+   fallback 取原值 ⇒ 深底渲染不变；覆写用 [data-bg="light"] 后代选择器（data-bg 挂 documentElement）。 */
+[data-bg="light"] .pm-overview-label { --w2-pm-overview-label-fg: rgba(64, 50, 38, 0.9); }
+[data-bg="light"] .pm-section-count { --w2-pm-section-count-fg: rgba(64, 50, 38, 0.9); }
+[data-bg="light"] .pm-plugin-version { --w2-pm-plugin-version-fg: rgba(64, 50, 38, 0.9); }
+[data-bg="light"] .pm-plugin-author { --w2-pm-plugin-author-fg: rgba(64, 50, 38, 0.9); }
+[data-bg="light"] .pm-sandbox-stat-label { --w2-pm-sandbox-stat-label-fg: rgba(64, 50, 38, 0.9); }
+[data-bg="light"] .pm-sandbox-desc { --w2-pm-sandbox-desc-fg: rgba(64, 50, 38, 0.9); }
+[data-bg="light"] .pm-chip-count { --w2-pm-chip-count-fg: rgba(64, 50, 38, 0.9); }
+[data-bg="light"] .pm-market-stat { --w2-pm-market-stat-fg: rgba(64, 50, 38, 0.9); }
+[data-bg="light"] .pm-perm-badge { --w2-pm-perm-badge-fg: rgba(64, 50, 38, 0.9); }
+[data-bg="light"] .pm-dep-badge { --w2-pm-dep-badge-fg: rgba(64, 50, 38, 0.9); }
+[data-bg="light"] .pm-docs-toggle { --w2-pm-docs-toggle-fg: rgba(64, 50, 38, 0.9); }
+[data-bg="light"] .pm-doc-lead { --w2-pm-doc-lead-fg: rgba(64, 50, 38, 0.9); }
+[data-bg="light"] .pm-doc-tier-desc { --w2-pm-doc-tier-desc-fg: rgba(64, 50, 38, 0.9); }
+[data-bg="light"] .pm-doc-tier-meta { --w2-pm-doc-tier-meta-fg: rgba(64, 50, 38, 0.9); }
+[data-bg="light"] .pm-doc-api-desc { --w2-pm-doc-api-desc-fg: rgba(64, 50, 38, 0.9); }
+[data-bg="light"] .pm-doc-live-no { --w2-pm-doc-live-no-fg: rgba(64, 50, 38, 0.9); }
+[data-bg="light"] .pm-doc-live-desc { --w2-pm-doc-live-desc-fg: rgba(64, 50, 38, 0.9); }
 </style>

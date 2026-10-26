@@ -2379,7 +2379,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   border-radius: var(--hf-r-pill);
   background: rgba(var(--accent-rgb), 0.06);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
-  color: rgba(var(--text-primary-rgb), 0.6);
+  color: var(--w2-preview-intensity-fg, rgba(var(--text-primary-rgb), 0.6));
 }
 
 /* ---- 汇总 ---- */
@@ -2688,7 +2688,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
 }
 .trend-y-label {
   font-size: var(--hf-f-micro);
-  color: rgba(var(--text-primary-rgb), 0.15);
+  color: var(--w2-trend-y-label-fg, rgba(var(--text-primary-rgb), 0.15));
   text-align: right;
 }
 .trend-bars {
@@ -2739,7 +2739,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
 }
 .trend-bar-date {
   font-size: var(--hf-f-micro);
-  color: rgba(var(--text-primary-rgb), 0.15);
+  color: var(--w2-trend-bar-date-fg, rgba(var(--text-primary-rgb), 0.15));
 }
 .trend-legend {
   display: flex;
@@ -2793,7 +2793,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
 .cal-nav-title {
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-medium);
-  color: rgba(var(--text-primary-rgb), 0.45);
+  color: var(--w2-cal-nav-title-fg, rgba(var(--text-primary-rgb), 0.45));
   min-width: 120px;
   text-align: center;
 }
@@ -3622,7 +3622,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
 }
 .coping-hint {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--text-primary-rgb), 0.45);
+  color: var(--w2-coping-hint-fg, rgba(var(--text-primary-rgb), 0.45));
   letter-spacing: 0.5px;
 }
 .coping-list {
@@ -3636,7 +3636,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   border-radius: var(--hf-r-pill);
   background: rgba(var(--accent-rgb), 0.06);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
-  color: rgba(var(--text-primary-rgb), 0.6);
+  color: var(--w2-coping-chip-fg, rgba(var(--text-primary-rgb), 0.6));
   font-size: var(--hf-f-xs);
   line-height: 1.4;
 }
@@ -3960,7 +3960,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
 .yp-empty {
   text-align: center;
   font-size: var(--hf-f-xs);
-  color: rgba(var(--text-primary-rgb), 0.35);
+  color: var(--w2-yp-empty-fg, rgba(var(--text-primary-rgb), 0.35));
   margin-bottom: var(--hf-s-md);
 }
 .yp-grid-wrap {
@@ -4025,4 +4025,16 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
 [data-bg="light"] .lod-label { opacity: 0.75; } /* 3.08→6.41 */
 [data-bg="light"] .lod-desc { opacity: 0.75; } /* 2.39→6.55 */
 [data-bg="light"] .lod-count { opacity: 0.75; } /* 2.71→6.48 */
+
+
+/* W2 第十批-C：浅底对比度收编（深底逐字节不变）。
+   失败类经真机探针实测浅底 ratio<4.5，改用组件级令牌 + 浅底后代选择器翻深；
+   fallback 取原值 ⇒ 深底渲染不变；覆写用 [data-bg="light"] 后代选择器（data-bg 挂 documentElement）。 */
+[data-bg="light"] .coping-hint { --w2-coping-hint-fg: rgba(31, 27, 22, 0.9); }
+[data-bg="light"] .coping-chip { --w2-coping-chip-fg: rgba(31, 27, 22, 0.9); }
+[data-bg="light"] .preview-intensity { --w2-preview-intensity-fg: rgba(31, 27, 22, 0.9); }
+[data-bg="light"] .trend-y-label { --w2-trend-y-label-fg: rgba(31, 27, 22, 0.9); }
+[data-bg="light"] .trend-bar-date { --w2-trend-bar-date-fg: rgba(31, 27, 22, 0.9); }
+[data-bg="light"] .cal-nav-title { --w2-cal-nav-title-fg: rgba(31, 27, 22, 0.9); }
+[data-bg="light"] .yp-empty { --w2-yp-empty-fg: rgba(31, 27, 22, 0.9); }
 </style>

@@ -170,14 +170,14 @@ function doDownload(): void {
 
 .mdx-sub {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.35);
+  color: var(--w2-mdx-sub-fg, rgba(var(--accent-text-rgb), 0.35));
   letter-spacing: 1px;
 }
 
 .mdx-subtitle {
   margin: var(--hf-s-md) 0 var(--hf-s-sm);
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.45);
+  color: var(--w2-mdx-subtitle-fg, rgba(var(--accent-text-rgb), 0.45));
   letter-spacing: 2px;
 }
 
@@ -233,7 +233,7 @@ function doDownload(): void {
 .mdx-empty {
   margin: 0;
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.35);
+  color: var(--w2-mdx-empty-fg, rgba(var(--accent-text-rgb), 0.35));
 }
 
 /* ---- 格式与选项 ---- */
@@ -245,7 +245,7 @@ function doDownload(): void {
 
 .mdx-fmt {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.6);
+  color: var(--w2-mdx-fmt-fg, rgba(var(--accent-text-rgb), 0.6));
   background: transparent;
   border: 1px solid rgba(var(--accent-rgb), 0.15);
   border-radius: var(--hf-r-xs);
@@ -372,4 +372,13 @@ function doDownload(): void {
   max-height: 220px;
   overflow-y: auto;
 }
+
+
+/* W2 第十批-C：浅底对比度收编（深底逐字节不变）。
+   失败类经真机探针实测浅底 ratio<4.5，改用组件级令牌 + 浅底后代选择器翻深；
+   fallback 取原值 ⇒ 深底渲染不变；覆写用 [data-bg="light"] 后代选择器（data-bg 挂 documentElement）。 */
+[data-bg="light"] .mdx-sub { --w2-mdx-sub-fg: rgba(32, 20, 123, 0.9); }
+[data-bg="light"] .mdx-subtitle { --w2-mdx-subtitle-fg: rgba(32, 20, 123, 0.9); }
+[data-bg="light"] .mdx-empty { --w2-mdx-empty-fg: rgba(32, 20, 123, 0.9); }
+[data-bg="light"] .mdx-fmt { --w2-mdx-fmt-fg: rgba(32, 20, 123, 0.9); }
 </style>

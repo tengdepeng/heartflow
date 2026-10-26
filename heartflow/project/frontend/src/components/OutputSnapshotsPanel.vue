@@ -131,7 +131,7 @@ function formatTime(iso: string) {
 .os-block-label {
   display: block;
   font-size: var(--hf-f-xs);
-  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.6);
+  color: var(--w2-os-block-label-fg, rgba(var(--hf-ink-warm-232-228-216-rgb), 0.6));
   margin-bottom: var(--hf-s-sm);
   letter-spacing: 0.05em;
 }
@@ -151,7 +151,7 @@ function formatTime(iso: string) {
 }
 .os-stat-label {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.5);
+  color: var(--w2-os-stat-label-fg, rgba(var(--hf-ink-warm-232-228-216-rgb), 0.5));
 }
 .os-row {
   display: flex;
@@ -191,7 +191,7 @@ function formatTime(iso: string) {
 }
 .os-hint {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.5);
+  color: var(--w2-os-hint-fg, rgba(var(--hf-ink-warm-232-228-216-rgb), 0.5));
   margin-top: var(--hf-s-sm);
 }
 .os-snap {
@@ -230,4 +230,12 @@ function formatTime(iso: string) {
 .os-snap-actions {
   margin-top: var(--hf-s-xs);
 }
+
+
+/* W2 第十批-C：浅底对比度收编（深底逐字节不变）。
+   失败类经真机探针实测浅底 ratio<4.5，改用组件级令牌 + 浅底后代选择器翻深；
+   fallback 取原值 ⇒ 深底渲染不变；覆写用 [data-bg="light"] 后代选择器（data-bg 挂 documentElement）。 */
+[data-bg="light"] .os-block-label { --w2-os-block-label-fg: rgba(59, 55, 43, 0.9); }
+[data-bg="light"] .os-stat-label { --w2-os-stat-label-fg: rgba(59, 55, 43, 0.9); }
+[data-bg="light"] .os-hint { --w2-os-hint-fg: rgba(59, 55, 43, 0.9); }
 </style>

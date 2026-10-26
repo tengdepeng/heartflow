@@ -192,7 +192,7 @@ const heatmapMonthLabel = computed(() => {
 }
 .ls-heatmap-title {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--hf-ink-white-rgb), 0.45);
+  color: var(--w2-ls-heatmap-title-fg, rgba(var(--hf-ink-white-rgb), 0.45));
   letter-spacing: 0.05em;
 }
 .ls-heatmap {
@@ -208,7 +208,7 @@ const heatmapMonthLabel = computed(() => {
 }
 .ls-weekday {
   font-size: var(--hf-f-micro);
-  color: rgba(var(--hf-ink-white-rgb), 0.25);
+  color: var(--w2-ls-weekday-fg, rgba(var(--hf-ink-white-rgb), 0.25));
   text-align: center;
 }
 .ls-heatmap-row {
@@ -255,7 +255,7 @@ const heatmapMonthLabel = computed(() => {
 }
 .ls-milestones-title {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--hf-ink-white-rgb), 0.45);
+  color: var(--w2-ls-milestones-title-fg, rgba(var(--hf-ink-white-rgb), 0.45));
   margin-bottom: var(--hf-s-sm);
 }
 .ls-milestone-row {
@@ -312,7 +312,7 @@ const heatmapMonthLabel = computed(() => {
   text-align: center;
   padding: var(--hf-s-lg);
   font-size: var(--hf-f-xs);
-  color: rgba(var(--hf-ink-white-rgb), 0.35);
+  color: var(--w2-ls-empty-note-fg, rgba(var(--hf-ink-white-rgb), 0.35));
 }
 /* W2 第八批：浅底主题下的对比度收编（深底渲染逐字节不变）。
    本面板深底实测 0 违规、浅底全败 ⇒ 本段仅在浅底生效。
@@ -320,4 +320,13 @@ const heatmapMonthLabel = computed(() => {
 [data-bg="light"] .ls-milestone { opacity: 1; } /* 未达成里程碑容器 opacity 0.5→1（浅底 2.82:1）；弱化语义改由字色深浅与边框承担 */
 [data-bg="light"] .ls-section { background: rgba(255, 255, 255, 0.72); } /* .ls-section 底 rgba(var(--bg-card-rgb),.5) 用的是**深色**表面令牌（浅底段未翻转）⇒ 浅底叠出中灰 rgb(144,140,134)，压深墨只剩 3.75:1。浅底段改浅色表面（同 --bg-panel 族）⇒ 12.07:1 */
 [data-bg="light"] .ls-milestone-name { color: rgb(var(--hf-ink-warm-232-221-208-rgb)); } /* 里程碑名浅底翻墨 @0.35（1.99:1）→ 墨色通道不透明（12.07:1） */
+
+
+/* W2 第十批-C：浅底对比度收编（深底逐字节不变）。
+   失败类经真机探针实测浅底 ratio<4.5，改用组件级令牌 + 浅底后代选择器翻深；
+   fallback 取原值 ⇒ 深底渲染不变；覆写用 [data-bg="light"] 后代选择器（data-bg 挂 documentElement）。 */
+[data-bg="light"] .ls-heatmap-title { --w2-ls-heatmap-title-fg: rgba(31, 27, 22, 0.9); }
+[data-bg="light"] .ls-weekday { --w2-ls-weekday-fg: rgba(31, 27, 22, 0.9); }
+[data-bg="light"] .ls-milestones-title { --w2-ls-milestones-title-fg: rgba(31, 27, 22, 0.9); }
+[data-bg="light"] .ls-empty-note { --w2-ls-empty-note-fg: rgba(31, 27, 22, 0.9); }
 </style>

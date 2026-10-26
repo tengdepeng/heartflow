@@ -106,7 +106,7 @@ function cellTitle(c: { start: Date; milestone: string | null; isCurrent: boolea
 
 .lgrid-sub {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.35);
+  color: var(--w2-lgrid-sub-fg, rgba(var(--accent-text-rgb), 0.35));
   letter-spacing: 1px;
 }
 
@@ -139,7 +139,7 @@ function cellTitle(c: { start: Date; milestone: string | null; isCurrent: boolea
 .lgrid-hint {
   margin: var(--hf-s-sm) 0 0;
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.5);
+  color: var(--w2-lgrid-hint-fg, rgba(var(--accent-text-rgb), 0.5));
 }
 
 .lgrid-setup {
@@ -170,7 +170,7 @@ function cellTitle(c: { start: Date; milestone: string | null; isCurrent: boolea
 
 .lgrid-summary {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.6);
+  color: var(--w2-lgrid-summary-fg, rgba(var(--accent-text-rgb), 0.6));
 }
 
 .lgrid-legend {
@@ -255,4 +255,12 @@ function cellTitle(c: { start: Date; milestone: string | null; isCurrent: boolea
     transition: none;
   }
 }
+
+
+/* W2 第十批-C：浅底对比度收编（深底逐字节不变）。
+   失败类经真机探针实测浅底 ratio<4.5，改用组件级令牌 + 浅底后代选择器翻深；
+   fallback 取原值 ⇒ 深底渲染不变；覆写用 [data-bg="light"] 后代选择器（data-bg 挂 documentElement）。 */
+[data-bg="light"] .lgrid-sub { --w2-lgrid-sub-fg: rgba(32, 20, 123, 0.9); }
+[data-bg="light"] .lgrid-hint { --w2-lgrid-hint-fg: rgba(32, 20, 123, 0.9); }
+[data-bg="light"] .lgrid-summary { --w2-lgrid-summary-fg: rgba(32, 20, 123, 0.9); }
 </style>

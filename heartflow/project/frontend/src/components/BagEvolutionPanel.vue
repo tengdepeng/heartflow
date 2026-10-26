@@ -241,7 +241,7 @@ function evolve(p: EvolutionPath) {
 }
 .bep-sub {
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
+  color: var(--w2-bep-sub-fg, var(--text-secondary, rgba(var(--text-primary-rgb), 0.55)));
 }
 .bep-block {
   display: flex;
@@ -329,7 +329,7 @@ function evolve(p: EvolutionPath) {
 }
 .bep-stat-label {
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
+  color: var(--w2-bep-stat-label-fg, var(--text-secondary, rgba(var(--text-primary-rgb), 0.55)));
 }
 .bep-dist {
   display: flex;
@@ -362,7 +362,7 @@ function evolve(p: EvolutionPath) {
   width: 18px;
   text-align: right;
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
+  color: var(--w2-bep-dist-count-fg, var(--text-secondary, rgba(var(--text-primary-rgb), 0.55)));
 }
 .bep-avail-list {
   display: flex;
@@ -515,6 +515,15 @@ function evolve(p: EvolutionPath) {
 }
 .bep-empty {
   font-size: var(--hf-f-xs);
-  color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55));
+  color: var(--w2-bep-empty-fg, var(--text-secondary, rgba(var(--text-primary-rgb), 0.55)));
 }
+
+
+/* W2 第十批-C：浅底对比度收编（深底逐字节不变）。
+   失败类经真机探针实测浅底 ratio<4.5，改用组件级令牌 + 浅底后代选择器翻深；
+   fallback 取原值 ⇒ 深底渲染不变；覆写用 [data-bg="light"] 后代选择器（data-bg 挂 documentElement）。 */
+[data-bg="light"] .bep-sub { --w2-bep-sub-fg: rgba(31, 27, 22, 0.9); }
+[data-bg="light"] .bep-stat-label { --w2-bep-stat-label-fg: rgba(31, 27, 22, 0.9); }
+[data-bg="light"] .bep-dist-count { --w2-bep-dist-count-fg: rgba(31, 27, 22, 0.9); }
+[data-bg="light"] .bep-empty { --w2-bep-empty-fg: rgba(31, 27, 22, 0.9); }
 </style>
