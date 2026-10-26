@@ -43,7 +43,7 @@
       <h3 class="section-title">📊 健康仪表盘</h3>
       <div class="gh-dashboard-grid">
         <div class="gh-dashboard-card">
-          <span class="gh-dashboard-num" :style="{ color: dashboardSummary.overallScore >= 80 ? '#34d399' : dashboardSummary.overallScore >= 60 ? '#6b9fc4' : dashboardSummary.overallScore >= 40 ? '#f59e0b' : '#ef4444' }">{{ dashboardSummary.overallScore }}</span>
+          <span class="gh-dashboard-num" :class="scoreClass(dashboardSummary.overallScore)">{{ dashboardSummary.overallScore }}</span>
           <span class="gh-dashboard-label">综合评分</span>
         </div>
         <div class="gh-dashboard-card">
@@ -353,7 +353,7 @@
       <p class="cycle-disclaimer">{{ cycleDisclaimer }}</p>
 
       <div class="cycle-phase-row" v-if="cyclePhaseInfo.hasData">
-        <span class="cycle-phase-tag" :style="{ borderColor: phaseColor, color: phaseColor }">
+        <span class="cycle-phase-tag" :class="'phase-' + cyclePhaseInfo.phase">
           {{ cyclePhaseInfo.label }}
         </span>
         <span class="cycle-phase-day">周期第 {{ cyclePhaseInfo.dayInCycle }} 天 · 参考周期 {{ cyclePhaseInfo.cycleLength }} 天</span>
@@ -427,7 +427,7 @@ import { useEmotion } from '../resonance/bridges/emotion'
 import { useViewEntrance } from '../composables/useViewEntrance'
 import RoomLayout from '../components/RoomLayout.vue'
 import EmptyState from '../components/EmptyState.vue'
-import { useHealthDashboard, useBodyGreenhouse, learnCycleLength, predictNextPeriod, fertileWindow, cyclePhaseAt, cycleDeviation, CYCLE_PHASE_META, CYCLE_DISCLAIMER, SYMPTOM_SEVERITY_META, sleepSamplesFromLogs } from '../modules/body'
+import { useHealthDashboard, useBodyGreenhouse, learnCycleLength, predictNextPeriod, fertileWindow, cyclePhaseAt, cycleDeviation, CYCLE_DISCLAIMER, SYMPTOM_SEVERITY_META, sleepSamplesFromLogs } from '../modules/body'
 import type { MedicationItemInput, MedicationDoseInput, SideEffectInput, BodyFactorEntry, BodySelfRating, FastingPresetKey } from '../modules/body'
 import { getAllSessions } from '../modules/timer'
 import { EMOTION_VALENCE } from '../modules/emotion'
@@ -768,7 +768,7 @@ const sleepPlantIcon = computed(() => {
 })
 const sleepPlantStyle = computed(() => {
   const a = sleepAvgNum.value
-  return { opacity: a <= 0 ? 0.5 : 0.6 + Math.min(a / 10, 0.4), filter: a > 0 && a < 5 ? 'saturate(0.5)' : 'none' }
+  return { opacity: a <= 0 ? 0.75 : 0.75 + Math.min(a / 10, 0.25), filter: a > 0 && a < 5 ? 'saturate(0.5)' : 'none' }
 })
 
 // ---- 运动 ----
@@ -809,7 +809,7 @@ const exercisePlantIcon = computed(() => {
   const w = exerciseWeek.value
   if (w >= 150) return '🌿'; if (w >= 60) return '🌱'; return '🪴'
 })
-const exercisePlantStyle = computed(() => ({ opacity: 0.5 + Math.min(exerciseWeek.value / 300, 0.5) }))
+const exercisePlantStyle = computed(() => ({ opacity: 0.75 + Math.min(exerciseWeek.value / 300, 0.25) }))
 
 // ---- 饮食 ----
 const mealLogs = computed(() => logs.value.filter(l => l.type === 'meal'))
@@ -848,7 +848,7 @@ const mealPlantIcon = computed(() => {
   const c = mealCount.value
   if (c > 20) return '🌻'; if (c > 5) return '🌱'; return '🪴'
 })
-const mealPlantStyle = computed(() => ({ opacity: 0.5 + Math.min(mealCount.value / 40, 0.5) }))
+const mealPlantStyle = computed(() => ({ opacity: 0.75 + Math.min(mealCount.value / 40, 0.25) }))
 
 // ---- 周期 ----
 // 周期预测（INCR-593）：以本地日历日推算，纯函数引擎，非医疗口径
@@ -858,7 +858,9 @@ const cycleFertile = computed(() => cyclePrediction.value ? fertileWindow(cycleP
 const cyclePhaseInfo = computed(() => cyclePhaseAt(getLocalDateKey(), cycleRecord.value.history, cycleStats.value))
 const cycleDeviationText = computed(() => cycleDeviation(cycleStats.value))
 const cycleDisclaimer = CYCLE_DISCLAIMER
-const phaseColor = computed(() => CYCLE_PHASE_META[cyclePhaseInfo.value.phase].color)
+function scoreClass(s: number) {
+  return s >= 80 ? 'score-good' : s >= 60 ? 'score-info' : s >= 40 ? 'score-ok' : 'score-poor'
+}
 const lastCycleDuration = computed(() => {
   const h = cycleRecord.value.history
   if (!h.length) return cycleRecord.value.lastDuration || 5
@@ -880,8 +882,8 @@ const cyclePhase = computed(() => {
   return info.label
 })
 const cyclePlantStyle = computed(() => {
-  if (!cycleRecord.value.lastStart) return { opacity: 0.5 }
-  return { opacity: 0.7 }
+  if (!cycleRecord.value.lastStart) return { opacity: 0.75 }
+  return { opacity: 0.75 }
 })
 
 const sortedCycleHistory = computed(() => {
@@ -1029,8 +1031,9 @@ const recentLogs = computed(() =>
 .ov-value small { font-size: var(--hf-f-xs); font-weight: var(--hf-fw-regular); opacity: 0.6; }
 .ov-note { font-size: var(--hf-f-micro); color: var(--amber-text-muted); }
 .ov-note-good { color: var(--amber-text); } /* 浅底 var(--success) 浅绿 1.73 → 主题感知深墨 ~13:1（绿语义让位于可读，全局 --success 浅底翻转另议） */
-.ov-note-mid { color: var(--warning); }
-.ov-note-warn { color: #c05050; }
+.ov-note-mid { color: var(--amber-text-muted); } /* 浅底 --warning 偏亮 → 主题感知深墨 ~6:1 */
+.ov-note-warn { color: var(--note-danger, #c05050); } /* 深底红(原值)，浅底深红~5:1 */
+[data-bg="light"] .ov-note-warn { --note-danger: #a83232; }
 
 /* ===== 快速记录 (bh- 前缀) ===== */
 .quick-log {
@@ -1291,7 +1294,18 @@ const recentLogs = computed(() =>
   border: 1px solid currentColor;
   font-size: var(--hf-f-xs);
   font-weight: var(--hf-fw-semibold);
+  color: var(--phase-color, currentColor);
 }
+.cycle-phase-tag.phase-menstrual { --phase-color: #e06c8a; } /* 深底(原值)，浅底深粉~5:1 */
+.cycle-phase-tag.phase-follicular { --phase-color: #6b9fc4; } /* 深底(原值)，浅底深蓝~6:1 */
+.cycle-phase-tag.phase-ovulation { --phase-color: #c8a24a; } /* 深底(原值)，浅底深琥珀~5:1 */
+.cycle-phase-tag.phase-luteal { --phase-color: #8a7bd6; } /* 深底(原值)，浅底深紫~5:1 */
+.cycle-phase-tag.phase-unknown { --phase-color: #8a8f98; } /* 深底(原值)，浅底深灰~5:1 */
+[data-bg="light"] .cycle-phase-tag.phase-menstrual { --phase-color: #a23a59; }
+[data-bg="light"] .cycle-phase-tag.phase-follicular { --phase-color: #1e4078; }
+[data-bg="light"] .cycle-phase-tag.phase-ovulation { --phase-color: #6b5415; }
+[data-bg="light"] .cycle-phase-tag.phase-luteal { --phase-color: #4a3d8a; }
+[data-bg="light"] .cycle-phase-tag.phase-unknown { --phase-color: #5a5f68; }
 .cycle-phase-day { font-size: var(--hf-f-xs); color: var(--amber-text-muted); }
 .cycle-predict-grid {
   display: grid;
@@ -1751,6 +1765,14 @@ const recentLogs = computed(() =>
 .gh-dashboard-card { padding: var(--hf-s-md) var(--hf-s-sm); border-radius: var(--hf-r-md); background: var(--card-bg); border: 1px solid rgba(var(--accent-rgb), 0.08); text-align: center; }
 .gh-dashboard-num { font-size: var(--hf-f-lg); font-weight: var(--hf-fw-medium); color: var(--accent); display: block; }
 .gh-dashboard-num small { font-size: var(--hf-f-xs); font-weight: var(--hf-fw-regular); opacity: 0.75; margin-left: var(--hf-s-xxs); } /* 浅底 op0.6→0.75：~4.2→~6.8:1（仪表盘分段未渲染故分析裁定） */
+.gh-dashboard-num.score-good { color: var(--gh-score-good, #34d399); } /* 深底绿(原值)，浅底深绿~5:1 */
+.gh-dashboard-num.score-info { color: var(--gh-score-info, #6b9fc4); } /* 深底蓝(原值)，浅底深蓝~6:1 */
+.gh-dashboard-num.score-ok   { color: var(--gh-score-ok,   #f59e0b); } /* 深底琥珀(原值)，浅底深琥珀~5:1 */
+.gh-dashboard-num.score-poor { color: var(--gh-score-poor, #ef4444); } /* 深底红(原值)，浅底深红~5:1 */
+[data-bg="light"] .gh-dashboard-num.score-good { --gh-score-good: #137a3a; }
+[data-bg="light"] .gh-dashboard-num.score-info { --gh-score-info: #1e4078; }
+[data-bg="light"] .gh-dashboard-num.score-ok   { --gh-score-ok:   #8a5209; }
+[data-bg="light"] .gh-dashboard-num.score-poor { --gh-score-poor: #b91c1c; }
 .gh-dashboard-label { font-size: var(--hf-f-micro); color: var(--amber-text-muted); margin-top: var(--hf-s-xxs); display: block; } /* 浅底 rgba(accent,0.5) → ~2.5:1 → 主题感知深墨 ~6:1（仪表盘分段未渲染故分析裁定） */
 
 @media (max-width: 639px) {
