@@ -1,0 +1,8 @@
+heartflow/project/frontend/src/components/DirectionCompass.vue
+heartflow/project/frontend/src/components/ObservationPlanPanel.vue
+heartflow/project/frontend/src/components/PhotoDailyStrip.vue
+heartflow/project/frontend/src/components/PhotoEditToolbar.vue
+heartflow/project/frontend/src/components/PhotoRitualCard.vue
+heartflow/project/frontend/src/components/PhotoSlideshowOverlay.vue
+heartflow/project/frontend/src/components/PhotoStatsView.vue
+heartflow/project/frontend/src/components/StarChart.vue

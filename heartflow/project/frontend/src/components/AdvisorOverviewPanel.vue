@@ -146,29 +146,31 @@ function witnessLabel(type: string): string {
 .aop-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--hf-s-md); }
 .aop-head-text { display: flex; flex-direction: column; gap: var(--hf-s-xxs); }
 .aop-title { margin: 0; font-size: var(--hf-f-md); font-weight: var(--hf-fw-bold); color: #4a3b28; letter-spacing: .5px; }
-.aop-sub { margin: 0; font-size: var(--hf-f-xs); color: #8b7a63; }
+/* W2 第七批：.aop 恒浅米卡（白 82% + radial 微染，双态实测皆浅），原深棕字
+   深态 2.67 / 浅态 3.95，收敛为加深版（深态 ≥4.9 / 浅态 ≥7，双态通用）。 */
+.aop-sub { margin: 0; font-size: var(--hf-f-xs); color: #5c4a30; }
 .aop-block { margin-top: var(--hf-s-md); padding-top: var(--hf-s-md); border-top: 1px dashed rgba(180, 140, 96, 0.25); }
-.aop-block-label { font-size: var(--hf-f-xs); font-weight: var(--hf-fw-semibold); letter-spacing: 2px; color: #a0804f; text-transform: uppercase; }
+.aop-block-label { font-size: var(--hf-f-xs); font-weight: var(--hf-fw-semibold); letter-spacing: 2px; color: #6b4f22; text-transform: uppercase; }
 .aop-network-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--hf-s-sm); margin-top: var(--hf-s-sm); }
 .aop-stat { background: rgba(244, 235, 220, 0.6); border: 1px solid rgba(180, 140, 96, 0.18); border-radius: var(--hf-r-md); padding: var(--hf-s-sm); display: flex; flex-direction: column; gap: var(--hf-s-xxs); align-items: center; }
 .aop-stat-num { font-size: var(--hf-f-xl); font-weight: var(--hf-fw-bold); color: #4a3b28; }
-.aop-stat-label { font-size: var(--hf-f-xs); color: #9c8b75; }
+.aop-stat-label { font-size: var(--hf-f-xs); color: #5f5038; }
 .aop-bond { margin-top: var(--hf-s-sm); display: flex; align-items: center; gap: var(--hf-s-sm); font-size: var(--hf-f-sm); }
 .aop-bond-label { color: #a0804f; font-weight: var(--hf-fw-semibold); }
 .aop-bond-pair { color: #7a5a2e; font-weight: var(--hf-fw-semibold); }
 .aop-bond-w { color: #9c8b75; }
 .aop-tiers { margin-top: var(--hf-s-sm); display: flex; flex-direction: column; gap: var(--hf-s-sm); }
 .aop-tier { display: grid; grid-template-columns: 42px 1fr 26px; align-items: center; gap: var(--hf-s-sm); font-size: var(--hf-f-xs); }
-.aop-tier-name { color: #7a6c55; }
+.aop-tier-name { color: #54462e; }
 .aop-tier-bar { height: 8px; background: rgba(180, 140, 96, 0.14); border-radius: var(--hf-r-device); overflow: hidden; }
 .aop-tier-fill { height: 100%; border-radius: var(--hf-r-device); }
 .aop-tier-count { text-align: right; color: #4a3b28; font-weight: var(--hf-fw-semibold); }
 .aop-scene-list { margin-top: var(--hf-s-sm); display: flex; flex-direction: column; gap: var(--hf-s-sm); }
 .aop-scene { display: grid; grid-template-columns: 84px 1fr 52px; align-items: center; gap: var(--hf-s-sm); font-size: var(--hf-f-xs); }
-.aop-scene-name { color: #7a6c55; }
+.aop-scene-name { color: #54462e; }
 .aop-scene-bar { height: 8px; background: rgba(180, 140, 96, 0.14); border-radius: var(--hf-r-device); overflow: hidden; }
 .aop-scene-fill { height: 100%; border-radius: var(--hf-r-device); background: linear-gradient(90deg, #d0b269, #c46a5a); }
-.aop-scene-num { text-align: right; color: #9c8b75; }
+.aop-scene-num { text-align: right; color: #5f5038; }
 .aop-ritual-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--hf-s-sm); margin-top: var(--hf-s-sm); }
 .aop-witness-head { display: flex; align-items: center; gap: var(--hf-s-sm); margin-top: var(--hf-s-sm); font-size: var(--hf-f-xs); color: #9c8b75; }
 .aop-witness-unviewed { color: #c46a5a; font-weight: var(--hf-fw-semibold); }
@@ -179,5 +181,5 @@ function witnessLabel(type: string): string {
 .aop-witness-icon { font-size: var(--hf-icon-micro); }
 .aop-witness-title { color: #4a3b28; font-weight: var(--hf-fw-medium); flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .aop-witness-meta { color: #b3a690; font-size: var(--hf-f-xs); }
-.aop-empty { margin: var(--hf-s-md) 0 0; font-size: var(--hf-f-sm); color: #9c8b75; }
+.aop-empty { margin: var(--hf-s-md) 0 0; font-size: var(--hf-f-sm); color: #5f5038; }
 </style>

@@ -295,8 +295,8 @@ function barPct(p: number): string {
 .cbp-hist-tag--approved { background: rgba(90, 184, 160, 0.12); color: #8a9a7a; }
 .cbp-hist-tag--rejected { background: rgba(200, 120, 100, 0.12); color: #c46a5a; }
 .cbp-hist-tag--draft { background: rgba(148, 163, 184, 0.14); color: #94a3b8; }
-.cbp-hist-tag--in_review { background: rgba(212, 180, 100, 0.12); color: #f0c040; }
-.cbp-hist-tag--submitted { background: rgba(107, 159, 196, 0.14); color: #6b9fc4; }
+.cbp-hist-tag--in_review { background: rgba(212, 180, 100, 0.12); color: var(--warning); }
+.cbp-hist-tag--submitted { background: rgba(107, 159, 196, 0.14); color: var(--accent-blue); }
 .cbp-hist-tag--needs_revision { background: rgba(245, 158, 11, 0.14); color: #f59e0b; }
 .cbp-hist-meta {
   color: var(--text-secondary);

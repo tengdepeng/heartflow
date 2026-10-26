@@ -205,7 +205,7 @@ onMounted(() => {
 .aip-add-btn:disabled { opacity: 0.35; cursor: not-allowed; }
 
 .aip-list { display: flex; flex-direction: column; gap: var(--hf-s-sm); }
-.aip-rel { padding: var(--hf-s-md) var(--hf-s-md); border-radius: var(--hf-r-md); background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.05); }
+.aip-rel { padding: var(--hf-s-md) var(--hf-s-md); border-radius: var(--hf-r-md); background: var(--bg-surface); border: 1px solid rgba(255,255,255,0.05); }
 .aip-rel-head { display: flex; align-items: center; justify-content: space-between; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-sm); }
 .aip-rel-names { font-size: var(--hf-f-sm); font-weight: var(--hf-fw-semibold); color: var(--text-high, rgba(232, 224, 216, 0.88)); }
 .aip-rel-names i { font-style: normal; color: rgba(var(--accent-rgb), 0.5); margin: 0 var(--hf-s-xs); }

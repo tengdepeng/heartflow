@@ -184,6 +184,7 @@ import { useViewEntrance } from '../composables/useViewEntrance'
 import { useTimeCapsule, type CapsuleItemRef, type CapsuleItemType } from '../modules/capsule'
 import { getNoteStore } from '../modules/note'
 import { usePhotoDiary } from '../modules/anchor/photo-diary'
+import { resolvePhotoRef } from '../modules/anchor/photo-diary-ref'
 import CapsuleArchivePanel from '../components/CapsuleArchivePanel.vue'
 import CapsuleVaultPanel from '../components/CapsuleVaultPanel.vue'
 import LinkedItemsPanel from '../components/LinkedItemsPanel.vue'
@@ -307,14 +308,15 @@ function removeItem(id: string, type: CapsuleItemType, itemId: string) {
 
 function photoThumbOf(it: CapsuleItemRef): string {
   if (it.type !== 'photo' || !it.photoRef) return ''
-  const entry = diary.getByDate(it.photoRef.date)
-  if (!entry) return ''
-  return entry.thumbs[it.photoRef.index] || entry.images[it.photoRef.index] || ''
+  // 抗下标漂移：优先按 imageKey 精确命中，找不到才退回 index（越界钳制）
+  const hit = resolvePhotoRef(diary.entries.value, it.photoRef)
+  return hit ? hit.thumb || hit.image : ''
 }
 
 function photoFullOf(it: CapsuleItemRef): string {
   if (it.type !== 'photo' || !it.photoRef) return ''
-  return diary.getByDate(it.photoRef.date)?.images[it.photoRef.index] || ''
+  const hit = resolvePhotoRef(diary.entries.value, it.photoRef)
+  return hit ? hit.image : ''
 }
 
 const photoViewer = reactive({ open: false, src: '' })
@@ -338,7 +340,7 @@ function formatDate(iso: string | null): string {
 .capsule-room {
   min-height: 100%;
   background: transparent;
-  color: rgba(255, 255, 255, 0.85);
+  color: var(--bg-elevated);
 }
   .capsule-room :deep(.room-layout){position:relative;z-index: var(--hf-z-raised)}
 
@@ -441,7 +443,7 @@ function formatDate(iso: string | null): string {
   font-size: var(--hf-f-base);
 }
 .cap-btn-cancel { background: rgba(255, 255, 255, 0.08); color: rgba(255, 255, 255, 0.7); }
-.cap-btn-save { background: #a07c8c; color: #fff; }
+.cap-btn-save { background: var(--accent-purple); color: #fff; }
 .cap-btn-save:disabled { opacity: 0.4; cursor: not-allowed; }
 
 .capsule-section { max-width: 640px; margin: 0 auto var(--hf-s-2xl); }
@@ -484,7 +486,7 @@ function formatDate(iso: string | null): string {
   color: rgba(255, 255, 255, 0.55);
 }
 .cap-countdown { color: rgba(255, 255, 255, 0.55); }
-.cap-countdown.ready { color: #34d399; }
+.cap-countdown.ready { color: var(--success); }
 
 .cap-btn-open {
   margin-top: var(--hf-s-md);
@@ -492,7 +494,7 @@ function formatDate(iso: string | null): string {
   padding: var(--hf-s-sm);
   border: none;
   border-radius: var(--hf-r-sm);
-  background: #a07c8c;
+  background: var(--accent-purple);
   color: #fff;
   cursor: pointer;
   font-size: var(--hf-f-base);
@@ -504,7 +506,7 @@ function formatDate(iso: string | null): string {
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: var(--hf-r-xs);
   background: transparent;
-  color: rgba(255, 255, 255, 0.6);
+  color: var(--hf-surface);
   cursor: pointer;
   font-size: var(--hf-f-xs);
 }
@@ -528,7 +530,7 @@ function formatDate(iso: string | null): string {
   color: rgba(255, 255, 255, 0.7);
   padding: var(--hf-s-xs) var(--hf-s-sm);
   border-radius: var(--hf-r-xs);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
 }
 .cap-item-title { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .cap-item-remove {
@@ -556,7 +558,7 @@ function formatDate(iso: string | null): string {
   aspect-ratio: 1 / 1;
   transition: border-color var(--hf-motion-sm);
 }
-.cap-photo-chip.selected { border-color: #a07c8c; }
+.cap-photo-chip.selected { border-color: var(--accent-purple); }
 .cap-photo-chip:hover { border-color: rgba(160, 124, 140, 0.5); }
 .cap-photo-thumb { width: 100%; height: 100%; object-fit: cover; display: block; }
 

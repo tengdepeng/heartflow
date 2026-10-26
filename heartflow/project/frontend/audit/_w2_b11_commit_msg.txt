@@ -1,0 +1,17 @@
+W2 深色对比度·第十一批：深底 accent 半透明次要文字 → 翻转令牌 --text-bright
+
+收编深底上 accent 紫半透明文字（探针因丢弃字色 alpha 误报 4.4 边界，真实对比度
+仅约 2.1；accent 紫即使不透明在深底亦仅 4.39，必须改用中性亮灰而非提 alpha）。
+
+两处干净修复（非 dirty 文件、单文件、浅底零回归）：
+- OnThisDayPanel.vue `.otd-kicker`：rgba(var(--accent-rgb),0.5) → var(--text-bright)
+- SeasonalHealthPanel.vue `.shp-sub`：rgba(var(--accent-rgb),0.45) → var(--text-bright)
+
+验证：vue-tsc 0 错误；OnThisDayPanel 单测 6 全绿；深底定向 otd-kicker 1→0、
+shp-sub 1→0；浅底定向两者 before=0→after=0 无退化（默认浅底主题外观不变）。
+
+本批排除项（严守非己勿动 / 值守恒）：
+- AlmanacGlossaryPanel.vue `.agp-chip-num`：元素自带 opacity:0.6 稀释 --text-bright
+  alpha，浅底退化为中灰仍失败且改变默认主题深靛蓝外观 → 回退，留待专用 [data-bg] 覆写批。
+- adp-btn / clp-btn：失败实例位于并发脏文件 AdvisorDailyLifePanel / ClepsydraPanel → 排除。
+- SolarTermPanel.vue stp-*：采样后文件被并发执行体改写（类名已不存在）→ 排除。

@@ -17,7 +17,6 @@ import {
   dayYiJi,
   dayNaYin,
   dayLuminary,
-  SEVEN_LUMINARIES,
   type AlmanacDay,
 } from './index'
 import { toLunarDate, type LunarDate } from './lunar'
@@ -160,19 +159,70 @@ export function buildMonthGrid(year: number, month: number): CalendarCell[] {
   return cells
 }
 
-/** 表头：七曜（日月火水木金土），周一为首列时顺序为 月火水木金土日 */
-export function weekHeaderMondayFirst(): readonly string[] {
-  return ['一', '二', '三', '四', '五', '六', '日']
+/**
+ * 日历表头项：七曜全名 + 括号内的星期几。
+ *
+ * 例：{ luminary: '月曜日', weekday: '（星期一）', dow: 1, isRest: false }
+ *
+ * ⚠️ 七曜与星期的对应是**可实测的事实**（日曜=周日 … 土曜=周六），
+ *    不是民俗判断 —— 详见 seven-luminary.ts 的 SEVEN_LUMINARIES_ORDER。
+ */
+export interface CalendarWeekHeader {
+  /** 七曜全名（曜日），如 月曜日 */
+  luminary: string
+  /** 括号内的星期几，如 （星期一） */
+  weekday: string
+  /** 星期几的序号（0=周日 … 6=周六），用于周末淡化等判定 */
+  dow: number
+  /** 是否周末（周六/周日） */
+  isRest: boolean
 }
 
-/** 表头：七曜（周日起始的传统顺序） */
-export function weekHeaderSundayFirst(): readonly string[] {
-  return ['日', '一', '二', '三', '四', '五', '六']
+/** 七曜全名（日月火水木金土 → 日曜日…土曜日） */
+const LUMINARY_FULL_NAMES = [
+  '日曜日',
+  '月曜日',
+  '火曜日',
+  '水曜日',
+  '木曜日',
+  '金曜日',
+  '土曜日',
+] as const
+
+/** 星期几（与 dow 同序，0=周日） */
+const WEEKDAY_NAMES = [
+  '（星期日）',
+  '（星期一）',
+  '（星期二）',
+  '（星期三）',
+  '（星期四）',
+  '（星期五）',
+  '（星期六）',
+] as const
+
+/** 构造某一列的表头项（dow 为星期几序号，0=周日） */
+function weekHeaderItem(dow: number): CalendarWeekHeader {
+  return {
+    luminary: LUMINARY_FULL_NAMES[dow] ?? '',
+    weekday: WEEKDAY_NAMES[dow] ?? '',
+    dow,
+    isRest: dow === 0 || dow === 6,
+  }
+}
+
+/** 表头：七曜全名，周一为首列时顺序为 月火水木金土日 */
+export function weekHeaderMondayFirst(): readonly CalendarWeekHeader[] {
+  return [1, 2, 3, 4, 5, 6, 0].map(weekHeaderItem)
+}
+
+/** 表头：七曜全名，周日起始的传统顺序（日月火水木金土） */
+export function weekHeaderSundayFirst(): readonly CalendarWeekHeader[] {
+  return [0, 1, 2, 3, 4, 5, 6].map(weekHeaderItem)
 }
 
 /** 七曜全名（用于 tooltip / 无障碍标签） */
 export function luminaryFullName(index: number): string {
-  return SEVEN_LUMINARIES[index] ?? ''
+  return LUMINARY_FULL_NAMES[index] ?? ''
 }
 
 /** 某日完整摘要（详情面板用） */

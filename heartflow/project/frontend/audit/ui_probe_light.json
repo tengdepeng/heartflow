@@ -1,0 +1,1482 @@
+[
+  {
+    "name": "home",
+    "route": "/",
+    "light": {
+      "bgAttr": "light",
+      "bodyBg": "rgb(245, 243, 238)",
+      "lowContrastCount": 36,
+      "lowContrast": [
+        {
+          "t": "数字安息日 · 今日不扰",
+          "ratio": 1.32,
+          "need": 4.5,
+          "cls": "sabbath-label"
+        },
+        {
+          "t": "✦",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "brand-emblem"
+        },
+        {
+          "t": "◧",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "pos-btn"
+        },
+        {
+          "t": "⊙",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "nav-icon"
+        },
+        {
+          "t": "心流",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "nav-label"
+        },
+        {
+          "t": "静默",
+          "ratio": 1.11,
+          "need": 4.5,
+          "cls": "nav-pill"
+        },
+        {
+          "t": "基石",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "constitution-foundation-seal"
+        },
+        {
+          "t": "Ctrl+K",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "hint-key"
+        },
+        {
+          "t": "long-press",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "hint-key"
+        },
+        {
+          "t": "让今天先安静落下来。",
+          "ratio": 1.13,
+          "need": 3,
+          "cls": "focus-title"
+        }
+      ],
+      "hOverflow": 0
+    },
+    "errCount": 0,
+    "errs": []
+  },
+  {
+    "name": "garden",
+    "route": "/garden",
+    "light": {
+      "bgAttr": "light",
+      "bodyBg": "rgb(245, 243, 238)",
+      "lowContrastCount": 192,
+      "lowContrast": [
+        {
+          "t": "数字安息日 · 今日不扰",
+          "ratio": 1.32,
+          "need": 4.5,
+          "cls": "sabbath-label"
+        },
+        {
+          "t": "✦",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "brand-emblem"
+        },
+        {
+          "t": "◧",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "pos-btn"
+        },
+        {
+          "t": "◇",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "nav-icon"
+        },
+        {
+          "t": "情绪花房",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "nav-label"
+        },
+        {
+          "t": "静默",
+          "ratio": 1.11,
+          "need": 4.5,
+          "cls": "nav-pill"
+        },
+        {
+          "t": "基石",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "constitution-foundation-seal"
+        },
+        {
+          "t": "Ctrl+K",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "hint-key"
+        },
+        {
+          "t": "long-press",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "hint-key"
+        },
+        {
+          "t": "每一种情绪都先有位置，再谈理解。你不需要解释自己",
+          "ratio": 1.18,
+          "need": 4.5,
+          "cls": "rh-subtitle"
+        }
+      ],
+      "hOverflow": 0
+    },
+    "errCount": 0,
+    "errs": []
+  },
+  {
+    "name": "settings",
+    "route": "/settings",
+    "light": {
+      "bgAttr": "light",
+      "bodyBg": "rgb(245, 243, 238)",
+      "lowContrastCount": 52,
+      "lowContrast": [
+        {
+          "t": "数字安息日 · 今日不扰",
+          "ratio": 1.32,
+          "need": 4.5,
+          "cls": "sabbath-label"
+        },
+        {
+          "t": "✦",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "brand-emblem"
+        },
+        {
+          "t": "◧",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "pos-btn"
+        },
+        {
+          "t": "静默",
+          "ratio": 1.11,
+          "need": 4.5,
+          "cls": "nav-pill"
+        },
+        {
+          "t": "基石",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "constitution-foundation-seal"
+        },
+        {
+          "t": "⚙️",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "nav-icon"
+        },
+        {
+          "t": "殿堂设置",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "nav-label"
+        },
+        {
+          "t": "Ctrl+K",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "hint-key"
+        },
+        {
+          "t": "long-press",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "hint-key"
+        },
+        {
+          "t": "CONTROL PANEL",
+          "ratio": 3.11,
+          "need": 4.5,
+          "cls": "rh-kicker"
+        }
+      ],
+      "hOverflow": 0
+    },
+    "errCount": 0,
+    "errs": []
+  },
+  {
+    "name": "anchor",
+    "route": "/anchor",
+    "light": {
+      "bgAttr": "light",
+      "bodyBg": "rgb(245, 243, 238)",
+      "lowContrastCount": 201,
+      "lowContrast": [
+        {
+          "t": "数字安息日 · 今日不扰",
+          "ratio": 1.32,
+          "need": 4.5,
+          "cls": "sabbath-label"
+        },
+        {
+          "t": "✦",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "brand-emblem"
+        },
+        {
+          "t": "◧",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "pos-btn"
+        },
+        {
+          "t": "⚓",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "nav-icon"
+        },
+        {
+          "t": "逐日心锚",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "nav-label"
+        },
+        {
+          "t": "静默",
+          "ratio": 1.11,
+          "need": 4.5,
+          "cls": "nav-pill"
+        },
+        {
+          "t": "基石",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "constitution-foundation-seal"
+        },
+        {
+          "t": "Ctrl+K",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "hint-key"
+        },
+        {
+          "t": "long-press",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "hint-key"
+        },
+        {
+          "t": "✦",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "orn-diamond"
+        }
+      ],
+      "hOverflow": 0
+    },
+    "errCount": 0,
+    "errs": []
+  },
+  {
+    "name": "relations",
+    "route": "/relations",
+    "light": {
+      "bgAttr": "light",
+      "bodyBg": "rgb(245, 243, 238)",
+      "lowContrastCount": 38,
+      "lowContrast": [
+        {
+          "t": "数字安息日 · 今日不扰",
+          "ratio": 1.32,
+          "need": 4.5,
+          "cls": "sabbath-label"
+        },
+        {
+          "t": "✦",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "brand-emblem"
+        },
+        {
+          "t": "◧",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "pos-btn"
+        },
+        {
+          "t": "👥",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "nav-icon"
+        },
+        {
+          "t": "羁绊之厅",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "nav-label"
+        },
+        {
+          "t": "静默",
+          "ratio": 1.11,
+          "need": 4.5,
+          "cls": "nav-pill"
+        },
+        {
+          "t": "基石",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "constitution-foundation-seal"
+        },
+        {
+          "t": "Ctrl+K",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "hint-key"
+        },
+        {
+          "t": "long-press",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "hint-key"
+        },
+        {
+          "t": "💝 纪念日与羁绊健康",
+          "ratio": 1.18,
+          "need": 4.5,
+          "cls": "ahp-title"
+        }
+      ],
+      "hOverflow": 0
+    },
+    "errCount": 0,
+    "errs": []
+  },
+  {
+    "name": "seasonal",
+    "route": "/seasonal",
+    "light": {
+      "bgAttr": "light",
+      "bodyBg": "rgb(245, 243, 238)",
+      "lowContrastCount": 790,
+      "lowContrast": [
+        {
+          "t": "数字安息日 · 今日不扰",
+          "ratio": 1.32,
+          "need": 4.5,
+          "cls": "sabbath-label"
+        },
+        {
+          "t": "✦",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "brand-emblem"
+        },
+        {
+          "t": "◧",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "pos-btn"
+        },
+        {
+          "t": "🎋",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "nav-icon"
+        },
+        {
+          "t": "岁时阁",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "nav-label"
+        },
+        {
+          "t": "静默",
+          "ratio": 1.11,
+          "need": 4.5,
+          "cls": "nav-pill"
+        },
+        {
+          "t": "基石",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "constitution-foundation-seal"
+        },
+        {
+          "t": "Ctrl+K",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "hint-key"
+        },
+        {
+          "t": "long-press",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "hint-key"
+        },
+        {
+          "t": "总仪式",
+          "ratio": 3.99,
+          "need": 4.5,
+          "cls": "sr-stat-label"
+        }
+      ],
+      "hOverflow": 0
+    },
+    "errCount": 0,
+    "errs": []
+  },
+  {
+    "name": "time-corridor",
+    "route": "/time-corridor",
+    "light": {
+      "bgAttr": "light",
+      "bodyBg": "rgb(245, 243, 238)",
+      "lowContrastCount": 270,
+      "lowContrast": [
+        {
+          "t": "数字安息日 · 今日不扰",
+          "ratio": 1.32,
+          "need": 4.5,
+          "cls": "sabbath-label"
+        },
+        {
+          "t": "✦",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "brand-emblem"
+        },
+        {
+          "t": "◧",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "pos-btn"
+        },
+        {
+          "t": "静默",
+          "ratio": 1.11,
+          "need": 4.5,
+          "cls": "nav-pill"
+        },
+        {
+          "t": "基石",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "constitution-foundation-seal"
+        },
+        {
+          "t": "Ctrl+K",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "hint-key"
+        },
+        {
+          "t": "long-press",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "hint-key"
+        },
+        {
+          "t": "0",
+          "ratio": 3.99,
+          "need": 4.5,
+          "cls": "tcv-stat-value"
+        },
+        {
+          "t": "总结晶",
+          "ratio": 3.99,
+          "need": 4.5,
+          "cls": "tcv-stat-label"
+        },
+        {
+          "t": "1",
+          "ratio": 3.99,
+          "need": 4.5,
+          "cls": "tcv-stat-value"
+        }
+      ],
+      "hOverflow": 0
+    },
+    "errCount": 0,
+    "errs": []
+  },
+  {
+    "name": "advisors",
+    "route": "/advisors",
+    "light": {
+      "bgAttr": "light",
+      "bodyBg": "rgb(245, 243, 238)",
+      "lowContrastCount": 204,
+      "lowContrast": [
+        {
+          "t": "数字安息日 · 今日不扰",
+          "ratio": 1.32,
+          "need": 4.5,
+          "cls": "sabbath-label"
+        },
+        {
+          "t": "✦",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "brand-emblem"
+        },
+        {
+          "t": "◧",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "pos-btn"
+        },
+        {
+          "t": "静默",
+          "ratio": 1.11,
+          "need": 4.5,
+          "cls": "nav-pill"
+        },
+        {
+          "t": "基石",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "constitution-foundation-seal"
+        },
+        {
+          "t": "Ctrl+K",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "hint-key"
+        },
+        {
+          "t": "long-press",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "hint-key"
+        },
+        {
+          "t": "6",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "ah-overview-value"
+        },
+        {
+          "t": "幕僚总数",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "ah-overview-label"
+        },
+        {
+          "t": "6",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "ah-overview-value"
+        }
+      ],
+      "hOverflow": 0
+    },
+    "errCount": 0,
+    "errs": []
+  },
+  {
+    "name": "goals",
+    "route": "/goals",
+    "light": {
+      "bgAttr": "light",
+      "bodyBg": "rgb(245, 243, 238)",
+      "lowContrastCount": 193,
+      "lowContrast": [
+        {
+          "t": "数字安息日 · 今日不扰",
+          "ratio": 1.32,
+          "need": 4.5,
+          "cls": "sabbath-label"
+        },
+        {
+          "t": "✦",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "brand-emblem"
+        },
+        {
+          "t": "◧",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "pos-btn"
+        },
+        {
+          "t": "静默",
+          "ratio": 1.11,
+          "need": 4.5,
+          "cls": "nav-pill"
+        },
+        {
+          "t": "基石",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "constitution-foundation-seal"
+        },
+        {
+          "t": "Ctrl+K",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "hint-key"
+        },
+        {
+          "t": "long-press",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "hint-key"
+        },
+        {
+          "t": "全部",
+          "ratio": 3.99,
+          "need": 4.5,
+          "cls": "tab-btn"
+        },
+        {
+          "t": "0%",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "lvp-tier-pct"
+        },
+        {
+          "t": "0%",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "lvp-tier-pct"
+        }
+      ],
+      "hOverflow": 0
+    },
+    "errCount": 0,
+    "errs": []
+  },
+  {
+    "name": "reading",
+    "route": "/reading",
+    "light": {
+      "bgAttr": "light",
+      "bodyBg": "rgb(245, 243, 238)",
+      "lowContrastCount": 119,
+      "lowContrast": [
+        {
+          "t": "数字安息日 · 今日不扰",
+          "ratio": 1.32,
+          "need": 4.5,
+          "cls": "sabbath-label"
+        },
+        {
+          "t": "✦",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "brand-emblem"
+        },
+        {
+          "t": "◧",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "pos-btn"
+        },
+        {
+          "t": "📖",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "nav-icon"
+        },
+        {
+          "t": "阅览殿",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "nav-label"
+        },
+        {
+          "t": "静默",
+          "ratio": 1.11,
+          "need": 4.5,
+          "cls": "nav-pill"
+        },
+        {
+          "t": "基石",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "constitution-foundation-seal"
+        },
+        {
+          "t": "Ctrl+K",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "hint-key"
+        },
+        {
+          "t": "long-press",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "hint-key"
+        },
+        {
+          "t": "0",
+          "ratio": 3.99,
+          "need": 4.5,
+          "cls": "overview-num"
+        }
+      ],
+      "hOverflow": 0
+    },
+    "errCount": 0,
+    "errs": []
+  },
+  {
+    "name": "worklog",
+    "route": "/worklog",
+    "light": {
+      "bgAttr": "light",
+      "bodyBg": "rgb(245, 243, 238)",
+      "lowContrastCount": 104,
+      "lowContrast": [
+        {
+          "t": "数字安息日 · 今日不扰",
+          "ratio": 1.32,
+          "need": 4.5,
+          "cls": "sabbath-label"
+        },
+        {
+          "t": "✦",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "brand-emblem"
+        },
+        {
+          "t": "◧",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "pos-btn"
+        },
+        {
+          "t": "静默",
+          "ratio": 1.11,
+          "need": 4.5,
+          "cls": "nav-pill"
+        },
+        {
+          "t": "基石",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "constitution-foundation-seal"
+        },
+        {
+          "t": "Ctrl+K",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "hint-key"
+        },
+        {
+          "t": "long-press",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "hint-key"
+        },
+        {
+          "t": "▶ 开始计时",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "clp-btn"
+        },
+        {
+          "t": "今日",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "clp-tab"
+        },
+        {
+          "t": "今日",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "clp-tab"
+        }
+      ],
+      "hOverflow": 0
+    },
+    "errCount": 0,
+    "errs": []
+  },
+  {
+    "name": "bag",
+    "route": "/bag",
+    "light": {
+      "bgAttr": "light",
+      "bodyBg": "rgb(245, 243, 238)",
+      "lowContrastCount": 195,
+      "lowContrast": [
+        {
+          "t": "数字安息日 · 今日不扰",
+          "ratio": 1.32,
+          "need": 4.5,
+          "cls": "sabbath-label"
+        },
+        {
+          "t": "✦",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "brand-emblem"
+        },
+        {
+          "t": "◧",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "pos-btn"
+        },
+        {
+          "t": "静默",
+          "ratio": 1.11,
+          "need": 4.5,
+          "cls": "nav-pill"
+        },
+        {
+          "t": "基石",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "constitution-foundation-seal"
+        },
+        {
+          "t": "Ctrl+K",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "hint-key"
+        },
+        {
+          "t": "long-press",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "hint-key"
+        },
+        {
+          "t": "行囊",
+          "ratio": 3.91,
+          "need": 4.5,
+          "cls": "bc-current"
+        },
+        {
+          "t": "65%",
+          "ratio": 3.91,
+          "need": 4.5,
+          "cls": "bcc-progress-label"
+        },
+        {
+          "t": "·4",
+          "ratio": 3.91,
+          "need": 4.5,
+          "cls": "bcc-tag-proficiency"
+        }
+      ],
+      "hOverflow": 0
+    },
+    "errCount": 0,
+    "errs": []
+  },
+  {
+    "name": "rest",
+    "route": "/rest",
+    "light": {
+      "bgAttr": "light",
+      "bodyBg": "rgb(245, 243, 238)",
+      "lowContrastCount": 282,
+      "lowContrast": [
+        {
+          "t": "数字安息日 · 今日不扰",
+          "ratio": 1.32,
+          "need": 4.5,
+          "cls": "sabbath-label"
+        },
+        {
+          "t": "✦",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "brand-emblem"
+        },
+        {
+          "t": "◧",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "pos-btn"
+        },
+        {
+          "t": "静默",
+          "ratio": 1.11,
+          "need": 4.5,
+          "cls": "nav-pill"
+        },
+        {
+          "t": "基石",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "constitution-foundation-seal"
+        },
+        {
+          "t": "Ctrl+K",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "hint-key"
+        },
+        {
+          "t": "long-press",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "hint-key"
+        },
+        {
+          "t": "家",
+          "ratio": 1.15,
+          "need": 4.5,
+          "cls": "bc-link"
+        },
+        {
+          "t": "→",
+          "ratio": 1.15,
+          "need": 4.5,
+          "cls": "bc-sep"
+        },
+        {
+          "t": "更漏",
+          "ratio": 1.15,
+          "need": 4.5,
+          "cls": "bc-link"
+        }
+      ],
+      "hOverflow": 0
+    },
+    "errCount": 0,
+    "errs": []
+  },
+  {
+    "name": "career",
+    "route": "/career",
+    "light": {
+      "bgAttr": "light",
+      "bodyBg": "rgb(245, 243, 238)",
+      "lowContrastCount": 183,
+      "lowContrast": [
+        {
+          "t": "数字安息日 · 今日不扰",
+          "ratio": 1.32,
+          "need": 4.5,
+          "cls": "sabbath-label"
+        },
+        {
+          "t": "✦",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "brand-emblem"
+        },
+        {
+          "t": "◧",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "pos-btn"
+        },
+        {
+          "t": "静默",
+          "ratio": 1.11,
+          "need": 4.5,
+          "cls": "nav-pill"
+        },
+        {
+          "t": "基石",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "constitution-foundation-seal"
+        },
+        {
+          "t": "Ctrl+K",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "hint-key"
+        },
+        {
+          "t": "long-press",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "hint-key"
+        },
+        {
+          "t": "🌐",
+          "ratio": 2.71,
+          "need": 4.5,
+          "cls": "breadcrumb-icon"
+        },
+        {
+          "t": "业脉",
+          "ratio": 2.71,
+          "need": 4.5,
+          "cls": ""
+        },
+        {
+          "t": "✦",
+          "ratio": 2.71,
+          "need": 4.5,
+          "cls": "orn-diamond"
+        }
+      ],
+      "hOverflow": 0
+    },
+    "errCount": 0,
+    "errs": []
+  },
+  {
+    "name": "study",
+    "route": "/study",
+    "light": {
+      "bgAttr": "light",
+      "bodyBg": "rgb(245, 243, 238)",
+      "lowContrastCount": 143,
+      "lowContrast": [
+        {
+          "t": "数字安息日 · 今日不扰",
+          "ratio": 1.32,
+          "need": 4.5,
+          "cls": "sabbath-label"
+        },
+        {
+          "t": "✦",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "brand-emblem"
+        },
+        {
+          "t": "◧",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "pos-btn"
+        },
+        {
+          "t": "静默",
+          "ratio": 1.11,
+          "need": 4.5,
+          "cls": "nav-pill"
+        },
+        {
+          "t": "基石",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "constitution-foundation-seal"
+        },
+        {
+          "t": "Ctrl+K",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "hint-key"
+        },
+        {
+          "t": "long-press",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "hint-key"
+        },
+        {
+          "t": "0",
+          "ratio": 3.99,
+          "need": 4.5,
+          "cls": "overview-num"
+        },
+        {
+          "t": "总笔记",
+          "ratio": 3.99,
+          "need": 4.5,
+          "cls": "overview-label"
+        },
+        {
+          "t": "0",
+          "ratio": 3.99,
+          "need": 4.5,
+          "cls": "overview-num"
+        }
+      ],
+      "hOverflow": 0
+    },
+    "errCount": 0,
+    "errs": []
+  },
+  {
+    "name": "material-workshop",
+    "route": "/material-workshop",
+    "light": {
+      "bgAttr": "light",
+      "bodyBg": "rgb(245, 243, 238)",
+      "lowContrastCount": 18,
+      "lowContrast": [
+        {
+          "t": "数字安息日 · 今日不扰",
+          "ratio": 1.32,
+          "need": 4.5,
+          "cls": "sabbath-label"
+        },
+        {
+          "t": "✦",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "brand-emblem"
+        },
+        {
+          "t": "◧",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "pos-btn"
+        },
+        {
+          "t": "静默",
+          "ratio": 1.11,
+          "need": 4.5,
+          "cls": "nav-pill"
+        },
+        {
+          "t": "基石",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "constitution-foundation-seal"
+        },
+        {
+          "t": "Ctrl+K",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "hint-key"
+        },
+        {
+          "t": "long-press",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "hint-key"
+        },
+        {
+          "t": "材质工坊",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": ""
+        },
+        {
+          "t": "78",
+          "ratio": 3.99,
+          "need": 4.5,
+          "cls": "mlp-chip-count"
+        },
+        {
+          "t": "◆",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "orn-diamond"
+        }
+      ],
+      "hOverflow": 0
+    },
+    "errCount": 0,
+    "errs": []
+  },
+  {
+    "name": "craft",
+    "route": "/craft",
+    "light": {
+      "bgAttr": "light",
+      "bodyBg": "rgb(245, 243, 238)",
+      "lowContrastCount": 80,
+      "lowContrast": [
+        {
+          "t": "数字安息日 · 今日不扰",
+          "ratio": 1.32,
+          "need": 4.5,
+          "cls": "sabbath-label"
+        },
+        {
+          "t": "✦",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "brand-emblem"
+        },
+        {
+          "t": "◧",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "pos-btn"
+        },
+        {
+          "t": "静默",
+          "ratio": 1.11,
+          "need": 4.5,
+          "cls": "nav-pill"
+        },
+        {
+          "t": "基石",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "constitution-foundation-seal"
+        },
+        {
+          "t": "Ctrl+K",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "hint-key"
+        },
+        {
+          "t": "long-press",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "hint-key"
+        },
+        {
+          "t": "0",
+          "ratio": 2.51,
+          "need": 3,
+          "cls": "stat-value"
+        },
+        {
+          "t": "0",
+          "ratio": 2.51,
+          "need": 3,
+          "cls": "stat-value"
+        },
+        {
+          "t": "0%",
+          "ratio": 2.51,
+          "need": 3,
+          "cls": "stat-value"
+        }
+      ],
+      "hOverflow": 0
+    },
+    "errCount": 0,
+    "errs": []
+  },
+  {
+    "name": "wisdom",
+    "route": "/wisdom",
+    "light": {
+      "bgAttr": "light",
+      "bodyBg": "rgb(245, 243, 238)",
+      "lowContrastCount": 125,
+      "lowContrast": [
+        {
+          "t": "数字安息日 · 今日不扰",
+          "ratio": 1.32,
+          "need": 4.5,
+          "cls": "sabbath-label"
+        },
+        {
+          "t": "✦",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "brand-emblem"
+        },
+        {
+          "t": "◧",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "pos-btn"
+        },
+        {
+          "t": "🔮",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "nav-icon"
+        },
+        {
+          "t": "知微阁",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "nav-label"
+        },
+        {
+          "t": "静默",
+          "ratio": 1.11,
+          "need": 4.5,
+          "cls": "nav-pill"
+        },
+        {
+          "t": "基石",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "constitution-foundation-seal"
+        },
+        {
+          "t": "Ctrl+K",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "hint-key"
+        },
+        {
+          "t": "long-press",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "hint-key"
+        },
+        {
+          "t": "0",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "wp-stat-num"
+        }
+      ],
+      "hOverflow": 0
+    },
+    "errCount": 0,
+    "errs": []
+  },
+  {
+    "name": "knowledge",
+    "route": "/knowledge",
+    "light": {
+      "bgAttr": "light",
+      "bodyBg": "rgb(245, 243, 238)",
+      "lowContrastCount": 134,
+      "lowContrast": [
+        {
+          "t": "数字安息日 · 今日不扰",
+          "ratio": 1.32,
+          "need": 4.5,
+          "cls": "sabbath-label"
+        },
+        {
+          "t": "✦",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "brand-emblem"
+        },
+        {
+          "t": "◧",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "pos-btn"
+        },
+        {
+          "t": "🌟",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "nav-icon"
+        },
+        {
+          "t": "经略阁",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "nav-label"
+        },
+        {
+          "t": "静默",
+          "ratio": 1.11,
+          "need": 4.5,
+          "cls": "nav-pill"
+        },
+        {
+          "t": "基石",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "constitution-foundation-seal"
+        },
+        {
+          "t": "Ctrl+K",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "hint-key"
+        },
+        {
+          "t": "long-press",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "hint-key"
+        },
+        {
+          "t": "AI管家",
+          "ratio": 1.11,
+          "need": 4.5,
+          "cls": "steward-label"
+        }
+      ],
+      "hOverflow": 0
+    },
+    "errCount": 0,
+    "errs": []
+  },
+  {
+    "name": "discipline-workshop",
+    "route": "/discipline-workshop",
+    "light": {
+      "bgAttr": "light",
+      "bodyBg": "rgb(245, 243, 238)",
+      "lowContrastCount": 35,
+      "lowContrast": [
+        {
+          "t": "数字安息日 · 今日不扰",
+          "ratio": 1.32,
+          "need": 4.5,
+          "cls": "sabbath-label"
+        },
+        {
+          "t": "✦",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "brand-emblem"
+        },
+        {
+          "t": "◧",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "pos-btn"
+        },
+        {
+          "t": "静默",
+          "ratio": 1.11,
+          "need": 4.5,
+          "cls": "nav-pill"
+        },
+        {
+          "t": "基石",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "constitution-foundation-seal"
+        },
+        {
+          "t": "Ctrl+K",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "hint-key"
+        },
+        {
+          "t": "long-press",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "hint-key"
+        },
+        {
+          "t": "📋",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "tab-icon"
+        },
+        {
+          "t": "今日打卡",
+          "ratio": 3.6,
+          "need": 4.5,
+          "cls": "tab-label"
+        },
+        {
+          "t": "⚙ 成长维度",
+          "ratio": 1,
+          "need": 4.5,
+          "cls": "gsp-title"
+        }
+      ],
+      "hOverflow": 0
+    },
+    "errCount": 0,
+    "errs": []
+  }
+]

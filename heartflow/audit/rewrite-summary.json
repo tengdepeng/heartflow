@@ -1,0 +1,605 @@
+{
+  "dry": false,
+  "fileChanged": 89,
+  "declChanged": 7921,
+  "perFile": [
+    {
+      "file": "EmotionGarden.vue",
+      "edits": 395
+    },
+    {
+      "file": "RelationHall.vue",
+      "edits": 291
+    },
+    {
+      "file": "DailyAnchor.vue",
+      "edits": 275
+    },
+    {
+      "file": "PluginMarket.vue",
+      "edits": 235
+    },
+    {
+      "file": "LightPavilion.vue",
+      "edits": 233
+    },
+    {
+      "file": "Constitution.vue",
+      "edits": 219
+    },
+    {
+      "file": "WordMirror.vue",
+      "edits": 208
+    },
+    {
+      "file": "BodyGreenhouse.vue",
+      "edits": 203
+    },
+    {
+      "file": "Career.vue",
+      "edits": 183
+    },
+    {
+      "file": "Study.vue",
+      "edits": 178
+    },
+    {
+      "file": "PlayGallery.vue",
+      "edits": 162
+    },
+    {
+      "file": "Rest.vue",
+      "edits": 157
+    },
+    {
+      "file": "Bag.vue",
+      "edits": 151
+    },
+    {
+      "file": "Settings.vue",
+      "edits": 149
+    },
+    {
+      "file": "WorkLog.vue",
+      "edits": 147
+    },
+    {
+      "file": "ReadingHall.vue",
+      "edits": 146
+    },
+    {
+      "file": "Scar.vue",
+      "edits": 139
+    },
+    {
+      "file": "Reward.vue",
+      "edits": 132
+    },
+    {
+      "file": "CognitionHall.vue",
+      "edits": 126
+    },
+    {
+      "file": "MaterialWorkshop.vue",
+      "edits": 124
+    },
+    {
+      "file": "AdvisorHub.vue",
+      "edits": 122
+    },
+    {
+      "file": "ParallelWorld.vue",
+      "edits": 121
+    },
+    {
+      "file": "SeasonalRituals.vue",
+      "edits": 117
+    },
+    {
+      "file": "Bookmarks.vue",
+      "edits": 116
+    },
+    {
+      "file": "Timeline.vue",
+      "edits": 113
+    },
+    {
+      "file": "Sanctuary.vue",
+      "edits": 112
+    },
+    {
+      "file": "TimeCorridorView.vue",
+      "edits": 105
+    },
+    {
+      "file": "HomeSpace.vue",
+      "edits": 99
+    },
+    {
+      "file": "AllSelvesMirror.vue",
+      "edits": 98
+    },
+    {
+      "file": "RestRitualPanel.vue",
+      "edits": 97
+    },
+    {
+      "file": "TransformGallery.vue",
+      "edits": 93
+    },
+    {
+      "file": "Dictionary.vue",
+      "edits": 91
+    },
+    {
+      "file": "RootGarden.vue",
+      "edits": 90
+    },
+    {
+      "file": "WisdomPavilion.vue",
+      "edits": 88
+    },
+    {
+      "file": "BodyWisdom.vue",
+      "edits": 87
+    },
+    {
+      "file": "Vault.vue",
+      "edits": 87
+    },
+    {
+      "file": "AppSpace.vue",
+      "edits": 84
+    },
+    {
+      "file": "HomeReplicaView.vue",
+      "edits": 82
+    },
+    {
+      "file": "MovementRoom.vue",
+      "edits": 78
+    },
+    {
+      "file": "Touchpoints.vue",
+      "edits": 78
+    },
+    {
+      "file": "AdvisorAffinity.vue",
+      "edits": 76
+    },
+    {
+      "file": "MathHall.vue",
+      "edits": 76
+    },
+    {
+      "file": "UnfinishedGarden.vue",
+      "edits": 76
+    },
+    {
+      "file": "GrowthGarden.vue",
+      "edits": 74
+    },
+    {
+      "file": "WorkHub.vue",
+      "edits": 74
+    },
+    {
+      "file": "RestSleepPanel.vue",
+      "edits": 72
+    },
+    {
+      "file": "MorphologyAnalysis.vue",
+      "edits": 70
+    },
+    {
+      "file": "Plugins.vue",
+      "edits": 70
+    },
+    {
+      "file": "SpaceCustomizer.vue",
+      "edits": 69
+    },
+    {
+      "file": "Capsule.vue",
+      "edits": 65
+    },
+    {
+      "file": "TimelineIndex.vue",
+      "edits": 63
+    },
+    {
+      "file": "CarrierEditor.vue",
+      "edits": 62
+    },
+    {
+      "file": "DreamNook.vue",
+      "edits": 57
+    },
+    {
+      "file": "MapRoom.vue",
+      "edits": 56
+    },
+    {
+      "file": "AdvisorArchive.vue",
+      "edits": 55
+    },
+    {
+      "file": "AssociationGraph.vue",
+      "edits": 55
+    },
+    {
+      "file": "StyleMarket.vue",
+      "edits": 55
+    },
+    {
+      "file": "AutomationWorkshop.vue",
+      "edits": 54
+    },
+    {
+      "file": "InteractionConfig.vue",
+      "edits": 54
+    },
+    {
+      "file": "TemplateMarket.vue",
+      "edits": 54
+    },
+    {
+      "file": "DataAsset.vue",
+      "edits": 51
+    },
+    {
+      "file": "ComponentMarket.vue",
+      "edits": 50
+    },
+    {
+      "file": "ConstitutionEditor.vue",
+      "edits": 50
+    },
+    {
+      "file": "Output.vue",
+      "edits": 49
+    },
+    {
+      "file": "Archive.vue",
+      "edits": 48
+    },
+    {
+      "file": "DingyinFourActs.vue",
+      "edits": 48
+    },
+    {
+      "file": "AdvisorChat.vue",
+      "edits": 44
+    },
+    {
+      "file": "WorldLife.vue",
+      "edits": 43
+    },
+    {
+      "file": "DecorationWorkshop.vue",
+      "edits": 42
+    },
+    {
+      "file": "AdvisorWitnessLog.vue",
+      "edits": 41
+    },
+    {
+      "file": "Traditions.vue",
+      "edits": 41
+    },
+    {
+      "file": "PluginRoomShell.vue",
+      "edits": 32
+    },
+    {
+      "file": "Visitor.vue",
+      "edits": 32
+    },
+    {
+      "file": "DataOutflowView.vue",
+      "edits": 29
+    },
+    {
+      "file": "Home.vue",
+      "edits": 28
+    },
+    {
+      "file": "MirrorSelfView.vue",
+      "edits": 28
+    },
+    {
+      "file": "DesktopWidgetView.vue",
+      "edits": 25
+    },
+    {
+      "file": "DisciplineWorkshop.vue",
+      "edits": 24
+    },
+    {
+      "file": "VisualizationStudio.vue",
+      "edits": 23
+    },
+    {
+      "file": "SceneEditor.vue",
+      "edits": 17
+    },
+    {
+      "file": "EnvironmentEditor.vue",
+      "edits": 13
+    },
+    {
+      "file": "ExternalRoom.vue",
+      "edits": 13
+    },
+    {
+      "file": "PluginDemoRoom.vue",
+      "edits": 11
+    },
+    {
+      "file": "GuardRoom.vue",
+      "edits": 10
+    },
+    {
+      "file": "KnowledgeGraph.vue",
+      "edits": 9
+    },
+    {
+      "file": "StarMapView.vue",
+      "edits": 9
+    },
+    {
+      "file": "SelfReward.vue",
+      "edits": 7
+    },
+    {
+      "file": "Crystal.vue",
+      "edits": 5
+    },
+    {
+      "file": "WidgetsManage.vue",
+      "edits": 1
+    }
+  ],
+  "samples": [
+    {
+      "file": "AdvisorAffinity.vue",
+      "line": 324,
+      "before": "padding: 40px 32px 80px;",
+      "after": "padding: var(--hf-s-4xl) var(--hf-s-3xl) 80px;"
+    },
+    {
+      "file": "AdvisorAffinity.vue",
+      "line": 370,
+      "before": "margin-bottom: 36px;",
+      "after": "margin-bottom: var(--hf-s-3xl);"
+    },
+    {
+      "file": "AdvisorAffinity.vue",
+      "line": 379,
+      "before": "gap: 12px;",
+      "after": "gap: var(--hf-s-md);"
+    },
+    {
+      "file": "AdvisorAffinity.vue",
+      "line": 380,
+      "before": "margin-bottom: 16px;",
+      "after": "margin-bottom: var(--hf-s-lg);"
+    },
+    {
+      "file": "AdvisorAffinity.vue",
+      "line": 396,
+      "before": "font-size: 12px;",
+      "after": "font-size: var(--hf-f-xs);"
+    },
+    {
+      "file": "AdvisorAffinity.vue",
+      "line": 401,
+      "before": "font-size: 12px;",
+      "after": "font-size: var(--hf-f-xs);"
+    },
+    {
+      "file": "AdvisorAffinity.vue",
+      "line": 404,
+      "before": "margin-bottom: 8px;",
+      "after": "margin-bottom: var(--hf-s-sm);"
+    },
+    {
+      "file": "AdvisorAffinity.vue",
+      "line": 409,
+      "before": "font-size: 24px;",
+      "after": "font-size: var(--hf-f-2xl);"
+    },
+    {
+      "file": "AdvisorAffinity.vue",
+      "line": 419,
+      "before": "gap: 12px;",
+      "after": "gap: var(--hf-s-md);"
+    },
+    {
+      "file": "AdvisorAffinity.vue",
+      "line": 420,
+      "before": "margin-bottom: 32px;",
+      "after": "margin-bottom: var(--hf-s-3xl);"
+    },
+    {
+      "file": "AdvisorAffinity.vue",
+      "line": 426,
+      "before": "padding: 16px 12px;",
+      "after": "padding: var(--hf-s-lg) var(--hf-s-md);"
+    },
+    {
+      "file": "AdvisorAffinity.vue",
+      "line": 428,
+      "before": "border-radius: 12px;",
+      "after": "border-radius: var(--hf-r-md);"
+    },
+    {
+      "file": "AdvisorAffinity.vue",
+      "line": 440,
+      "before": "font-size: 22px;",
+      "after": "font-size: var(--hf-f-xl);"
+    },
+    {
+      "file": "AdvisorAffinity.vue",
+      "line": 447,
+      "before": "font-size: 11px;",
+      "after": "font-size: var(--hf-f-xs);"
+    },
+    {
+      "file": "AdvisorAffinity.vue",
+      "line": 449,
+      "before": "margin-top: 4px;",
+      "after": "margin-top: var(--hf-s-xs);"
+    },
+    {
+      "file": "AdvisorAffinity.vue",
+      "line": 457,
+      "before": "gap: 16px;",
+      "after": "gap: var(--hf-s-lg);"
+    },
+    {
+      "file": "AdvisorAffinity.vue",
+      "line": 458,
+      "before": "margin-bottom: 24px;",
+      "after": "margin-bottom: var(--hf-s-2xl);"
+    },
+    {
+      "file": "AdvisorAffinity.vue",
+      "line": 465,
+      "before": "padding: 20px;",
+      "after": "padding: var(--hf-s-xl);"
+    },
+    {
+      "file": "AdvisorAffinity.vue",
+      "line": 466,
+      "before": "border-radius: 16px;",
+      "after": "border-radius: var(--hf-r-lg);"
+    },
+    {
+      "file": "AdvisorAffinity.vue",
+      "line": 472,
+      "before": "gap: 16px;",
+      "after": "gap: var(--hf-s-lg);"
+    },
+    {
+      "file": "AdvisorAffinity.vue",
+      "line": 491,
+      "before": "gap: 14px;",
+      "after": "gap: var(--hf-s-md);"
+    },
+    {
+      "file": "AdvisorAffinity.vue",
+      "line": 506,
+      "before": "font-size: 22px;",
+      "after": "font-size: var(--hf-f-xl);"
+    },
+    {
+      "file": "AdvisorAffinity.vue",
+      "line": 513,
+      "before": "gap: 2px;",
+      "after": "gap: var(--hf-s-xxs);"
+    },
+    {
+      "file": "AdvisorAffinity.vue",
+      "line": 517,
+      "before": "font-size: 16px;",
+      "after": "font-size: var(--hf-f-md);"
+    },
+    {
+      "file": "AdvisorAffinity.vue",
+      "line": 523,
+      "before": "font-size: 12px;",
+      "after": "font-size: var(--hf-f-xs);"
+    },
+    {
+      "file": "AdvisorAffinity.vue",
+      "line": 528,
+      "before": "font-size: 11px;",
+      "after": "font-size: var(--hf-f-xs);"
+    },
+    {
+      "file": "AdvisorAffinity.vue",
+      "line": 533,
+      "before": "padding: 4px 12px;",
+      "after": "padding: var(--hf-s-xs) var(--hf-s-md);"
+    },
+    {
+      "file": "AdvisorAffinity.vue",
+      "line": 534,
+      "before": "border-radius: 20px;",
+      "after": "border-radius: var(--hf-r-badge);"
+    },
+    {
+      "file": "AdvisorAffinity.vue",
+      "line": 535,
+      "before": "font-size: 12px;",
+      "after": "font-size: var(--hf-f-xs);"
+    },
+    {
+      "file": "AdvisorAffinity.vue",
+      "line": 544,
+      "before": "gap: 8px;",
+      "after": "gap: var(--hf-s-sm);"
+    },
+    {
+      "file": "AdvisorAffinity.vue",
+      "line": 550,
+      "before": "gap: 8px;",
+      "after": "gap: var(--hf-s-sm);"
+    },
+    {
+      "file": "AdvisorAffinity.vue",
+      "line": 551,
+      "before": "font-size: 12px;",
+      "after": "font-size: var(--hf-f-xs);"
+    },
+    {
+      "file": "AdvisorAffinity.vue",
+      "line": 561,
+      "before": "font-size: 11px;",
+      "after": "font-size: var(--hf-f-xs);"
+    },
+    {
+      "file": "AdvisorAffinity.vue",
+      "line": 567,
+      "before": "border-radius: 4px;",
+      "after": "border-radius: var(--hf-r-xs);"
+    },
+    {
+      "file": "AdvisorAffinity.vue",
+      "line": 574,
+      "before": "border-radius: 4px;",
+      "after": "border-radius: var(--hf-r-xs);"
+    },
+    {
+      "file": "AdvisorAffinity.vue",
+      "line": 581,
+      "before": "font-size: 11px;",
+      "after": "font-size: var(--hf-f-xs);"
+    },
+    {
+      "file": "AdvisorAffinity.vue",
+      "line": 588,
+      "before": "padding: 6px 0;",
+      "after": "padding: var(--hf-s-xs) 0;"
+    },
+    {
+      "file": "AdvisorAffinity.vue",
+      "line": 589,
+      "before": "font-size: 13px;",
+      "after": "font-size: var(--hf-f-sm);"
+    },
+    {
+      "file": "AdvisorAffinity.vue",
+      "line": 601,
+      "before": "padding: 12px;",
+      "after": "padding: var(--hf-s-md);"
+    },
+    {
+      "file": "AdvisorAffinity.vue",
+      "line": 602,
+      "before": "border-radius: 12px;",
+      "after": "border-radius: var(--hf-r-md);"
+    }
+  ]
+}

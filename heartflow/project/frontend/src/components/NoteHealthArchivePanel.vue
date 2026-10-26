@@ -279,7 +279,7 @@ function pct(v: number): string {
 }
 .nhap-badge-excellent { background: #4c8a5a; color: #fff; }
 .nhap-badge-good { background: #8a9a7a; color: #fff; }
-.nhap-badge-fair { background: #f0c040; color: #4a4234; }
+.nhap-badge-fair { background: var(--warning); color: #4a4234; }
 .nhap-badge-poor { background: #e08a4a; color: #fff; }
 .nhap-badge-critical { background: #c46a5a; color: #fff; }
 .nhap-badge-neutral { background: #e6ddca; color: #6b6353; }
@@ -335,7 +335,7 @@ function pct(v: number): string {
 .nhap-grade-seg { height: 100%; }
 .seg-excellent { background: #4c8a5a; }
 .seg-good { background: #8a9a7a; }
-.seg-fair { background: #f0c040; }
+.seg-fair { background: var(--warning); }
 .seg-poor { background: #e08a4a; }
 .seg-critical { background: #c46a5a; }
 .nhap-grade-legend {
@@ -359,7 +359,7 @@ function pct(v: number): string {
 }
 .dot-excellent { background: #4c8a5a; }
 .dot-good { background: #8a9a7a; }
-.dot-fair { background: #f0c040; }
+.dot-fair { background: var(--warning); }
 .dot-poor { background: #e08a4a; }
 .dot-critical { background: #c46a5a; }
 .nhap-attention {
@@ -437,7 +437,7 @@ function pct(v: number): string {
 }
 .nhap-dist-fill {
   height: 100%;
-  background: linear-gradient(90deg, #f0c040, #c49a3a);
+  background: linear-gradient(90deg, var(--warning), #c49a3a);
   border-radius: var(--hf-r-xs);
 }
 .nhap-dist-count {

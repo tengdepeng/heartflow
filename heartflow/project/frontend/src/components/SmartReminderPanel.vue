@@ -190,7 +190,7 @@ function fmtTime(iso: string) {
   border-radius: var(--hf-r-xs);
   background: rgba(140, 160, 190, 0.12);
 }
-.sr-rule-prio.prio-high { color: #c46a5a; }
+.sr-rule-prio.prio-high { color: #d87e6e; }
 .sr-rule-prio.prio-medium { color: #e0a96d; }
 .sr-rule-prio.prio-low { color: #8a9a7a; }
 .sr-toggle {
@@ -244,5 +244,15 @@ function fmtTime(iso: string) {
   font-size: var(--hf-f-xs);
   color: #7a879c;
   margin: var(--hf-s-sm) 0 0;
+}
+/* 夜蓝面板的浅底实底化：.sr-panel 原是半透明深蓝渐变（0.35/0.25 alpha），
+   浅底主题下合成到 rgb(144,145,148) 中灰 —— 整套浅色文字（#aab6c9/#dce4f0/
+   #8a97ad…）实测 1.03~2.66 共 29 处不可读。本面板是刻意的「夜空」设计语言
+   （深蓝渐变 + 浅蓝灰文字 + 金/琥珀强调），故浅底下实底化为不透明深青而非
+   翻转文字色（翻转需同时改 RULE_TYPE_META 内联色，且中灰底上深字也仅 2.93）。
+   色值按最暗文字 #7a879c 反推：渐变最浅色标 ≤ rgb(28,31,36) 才达 4.5，
+   取 #141920（实测 4.85）。深底下本段不生效 ⇒ 渲染逐字节不变。 */
+[data-bg="light"] .sr-panel {
+  background: linear-gradient(135deg, #141920, #10141b);
 }
 </style>

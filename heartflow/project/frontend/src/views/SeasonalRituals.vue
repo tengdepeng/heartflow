@@ -262,7 +262,7 @@
           <span>{{f.icon}}</span>
           <div><strong>{{f.name}}</strong> · {{f.date}}</div>
         </div>
-        <div v-if="selectedFestival" class="sr-custom-card" style="margin-top:8px">
+        <div v-if="selectedFestival" class="sr-custom-card" style="margin-top:var(--hf-s-sm)">
           <p>{{ getFestivalInfo(selectedFestival.name) }}</p>
         </div>
       </div>
@@ -380,6 +380,12 @@
     <!-- 季节日志 -->
     <JournalPanel />
 
+    <!-- 黄历月历（本地静态推算：干支 / 农历 / 值神 / 建除 / 冲煞 / 神煞 / 彭祖 / 胎神 / 时辰宜忌，只呈现不评判） -->
+    <AlmanacCalendar />
+
+    <!-- 文明根系（星盘 / 星官表 / 历朝年表 / 择吉 / 家谱 / 财喜罗盘；本地静态数据） -->
+    <CivilizationPanel />
+
     <!-- 年度俯瞰（seasonal/overview 引擎：月度分布热力/年度对比/温和洞察，INCR-196） -->
     <SeasonalYearOverviewPanel
       :rituals="srCtx.rituals.value"
@@ -391,6 +397,7 @@
     <SeasonalHealthPanel
       :rituals="srCtx.rituals.value"
     />
+
     <!-- 黄历术语词典（第六波：接线 explain-data 孤儿，356 条有释义术语上盘） -->
     <AlmanacGlossaryPanel />
 
@@ -408,6 +415,8 @@ import { SOLAR_TERMS, SEASON_META, getTermCustoms, getFestivalInfo } from '../mo
 import type { SolarTerm, Festival } from '../modules/seasonal/types'
 import { useViewEntrance } from '../composables/useViewEntrance'
 import JournalPanel from '../components/JournalPanel.vue'
+import AlmanacCalendar from '../components/AlmanacCalendar.vue'
+import CivilizationPanel from '../components/CivilizationPanel.vue'
 import DiaryAutoMeta from '../components/DiaryAutoMeta.vue'
 import SeasonalArchivePanel from '../components/SeasonalArchivePanel.vue'
 import SeasonalYearOverviewPanel from '../components/SeasonalYearOverviewPanel.vue'
@@ -415,6 +424,11 @@ import SeasonalHealthPanel from '../components/SeasonalHealthPanel.vue'
 import SeasonalBridgePanel from '../components/SeasonalBridgePanel.vue'
 import EmptyState from '../components/EmptyState.vue'
 import RoomLayout from '../components/RoomLayout.vue'
+import SeasonMoodBackdrop from '../components/SeasonMoodBackdrop.vue'
+import { getKV } from '../engine/storage/kv'
+import { seasonalMoodOf } from '../modules/almanac/seasonal-mood'
+import AlmanacGlossaryPanel from '../components/AlmanacGlossaryPanel.vue'
+import SolarTermPanel from '../components/SolarTermPanel.vue'
 
 // ---- 模块化 composables ----
 const { entranceRef, entranceClass } = useViewEntrance()
@@ -422,19 +436,6 @@ const srCtx = useSeasonalRituals()
 const prCtx = usePrivateRituals()
 const termCtx = useSolarTerms()
 
-// ---- 节气/节日选中状态 ----
-import SeasonMoodBackdrop from '../components/SeasonMoodBackdrop.vue'
-import { getKV } from '../engine/storage/kv'
-import { seasonalMoodOf } from '../modules/almanac/seasonal-mood'
-import AlmanacGlossaryPanel from '../components/AlmanacGlossaryPanel.vue'
-import SolarTermPanel from '../components/SolarTermPanel.vue'
-const selectedTerm = ref<SolarTerm | null>(null)
-const selectedFestival = ref<Festival | null>(null)
-
-// ---- 四季仪式表单 ----
-const form = reactive({
-  name: '',
-  season: 'spring' as 'spring' | 'summer' | 'autumn' | 'winter',
 // ---- 中式氛围 · 节气意境背景（第五波，与四包正交、零强制） ----
 const showTraditional = ref(getKV<boolean>('hf:almanac:trad-on', true))
 const showSeasonMood = ref(getKV<boolean>('hf:almanac:trad-mood', true))
@@ -452,6 +453,14 @@ function syncTradState(): void {
 onMounted(() => window.addEventListener('storage', syncTradState))
 onBeforeUnmount(() => window.removeEventListener('storage', syncTradState))
 
+// ---- 节气/节日选中状态 ----
+const selectedTerm = ref<SolarTerm | null>(null)
+const selectedFestival = ref<Festival | null>(null)
+
+// ---- 四季仪式表单 ----
+const form = reactive({
+  name: '',
+  season: 'spring' as 'spring' | 'summer' | 'autumn' | 'winter',
   description: '',
 })
 
@@ -604,7 +613,7 @@ const srStats = srCtx.stats
   position: fixed;
   inset: 0;
   pointer-events: none;
-  z-index: 0;
+  z-index: var(--hf-z-base);
   overflow: hidden;
 }
 
@@ -637,7 +646,7 @@ const srStats = srCtx.stats
 .sr-svg-decor {
   position: absolute;
   inset: 0;
-  z-index: 0;
+  z-index: var(--hf-z-base);
   overflow: hidden;
 }
 .sr-svg-decor svg {
@@ -720,24 +729,24 @@ const srStats = srCtx.stats
 
 /* 统计概览 */
 .sr-stats-section {
-  margin-bottom: 24px;
+  margin-bottom: var(--hf-s-2xl);
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 
 .sr-stats-row {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 
 .sr-stat-card {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
-  padding: 16px 10px;
-  border-radius: 16px;
+  gap: var(--hf-s-xs);
+  padding: var(--hf-s-lg) var(--hf-s-sm);
+  border-radius: var(--hf-r-lg);
   background: var(--card-bg);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   text-align: center;
@@ -749,19 +758,19 @@ const srStats = srCtx.stats
   content: '';
   position: absolute;
   inset: 0;
-  border-radius: 16px;
+  border-radius: var(--hf-r-lg);
   background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.05) 0%, transparent 50%);
   pointer-events: none;
 }
 
 .sr-stat-label {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.5);
   letter-spacing: 1px;
 }
 
 .sr-stat-value {
-  font-size: 24px;
+  font-size: var(--hf-f-2xl);
   font-weight: 600;
   color: var(--accent);
   line-height: 1.2;
@@ -769,7 +778,7 @@ const srStats = srCtx.stats
 }
 
 .sr-stat-note {
-  font-size: 9px;
+  font-size: var(--hf-f-micro);
   color: rgba(232, 221, 208, 0.45);
 }
 
@@ -777,9 +786,9 @@ const srStats = srCtx.stats
 .sr-ring-container {
   display: flex;
   justify-content: center;
-  margin-bottom: 20px;
+  margin-bottom: var(--hf-s-xl);
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 
 .sr-season-ring {
@@ -804,7 +813,7 @@ const srStats = srCtx.stats
   align-items: center;
   justify-content: center;
 
-  min-height: 24px;
+  min-height: var(--hf-ctrl-mini);
   min-width: 24px;
 }
 
@@ -837,7 +846,7 @@ const srStats = srCtx.stats
 
 .sr-rn-label {
   position: absolute;
-  font-size: 9px;
+  font-size: var(--hf-f-micro);
   white-space: nowrap;
   top: -14px;
   opacity: 0.5;
@@ -850,7 +859,7 @@ const srStats = srCtx.stats
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 36px;
+  font-size: var(--hf-f-5xl);
   border-radius: 50%;
   background: rgba(var(--bg-card-rgb), 0.3);
   border: 1px solid rgba(var(--accent-rgb), 0.06);
@@ -860,49 +869,49 @@ const srStats = srCtx.stats
 .sr-current-term {
   display: flex;
   align-items: center;
-  gap: 14px;
-  padding: 16px;
-  border-radius: 14px;
+  gap: var(--hf-s-md);
+  padding: var(--hf-s-lg);
+  border-radius: var(--hf-r-lg);
   background: var(--card-bg);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
-  margin-bottom: 24px;
+  margin-bottom: var(--hf-s-2xl);
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 
 .sr-term-icon {
-  font-size: 28px;
+  font-size: var(--hf-icon-xl);
 }
 
 .sr-term-desc {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(232, 221, 208, 0.45);
-  margin-top: 4px;
+  margin-top: var(--hf-s-xs);
 }
 
 /* 四季仪式 */
 .sr-rituals-section {
-  margin-bottom: 24px;
+  margin-bottom: var(--hf-s-2xl);
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 
 /* 此刻时令 */
 .sr-zeitgeist-section {
-  margin-bottom: 24px;
+  margin-bottom: var(--hf-s-2xl);
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 .sr-zeitgeist-desc {
-  margin: 4px 0 12px;
-  font-size: 12px;
+  margin: var(--hf-s-xs) 0 var(--hf-s-md);
+  font-size: var(--hf-f-xs);
   opacity: 0.62;
 }
 
 .sr-season-tabs {
   display: flex;
-  gap: 6px;
-  margin-bottom: 14px;
+  gap: var(--hf-s-xs);
+  margin-bottom: var(--hf-s-md);
 }
 
 .sr-season-tab {
@@ -910,13 +919,13 @@ const srStats = srCtx.stats
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  padding: 10px 6px;
-  border-radius: 12px;
+  gap: var(--hf-s-xs);
+  padding: var(--hf-s-sm) var(--hf-s-xs);
+  border-radius: var(--hf-r-md);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   background: var(--card-bg);
   color: rgba(232, 221, 208, 0.5);
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
   transition: all 0.2s;
@@ -934,14 +943,14 @@ const srStats = srCtx.stats
 }
 
 .sr-season-tab-icon {
-  font-size: 16px;
+  font-size: var(--hf-icon-sm);
 }
 
 .sr-season-tab-count {
   margin-left: auto;
-  font-size: 10px;
-  padding: 1px 6px;
-  border-radius: 999px;
+  font-size: var(--hf-f-micro);
+  padding: var(--hf-s-xxs) var(--hf-s-xs);
+  border-radius: var(--hf-r-pill);
   background: rgba(var(--accent-rgb), 0.06);
   color: rgba(232, 221, 208, 0.35);
 }
@@ -954,13 +963,13 @@ const srStats = srCtx.stats
 .sr-ritual-cards {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .sr-ritual-card {
   position: relative;
-  padding: 14px 14px 14px 16px;
-  border-radius: 14px;
+  padding: var(--hf-s-md) var(--hf-s-md) var(--hf-s-md) var(--hf-s-lg);
+  border-radius: var(--hf-r-lg);
   background: var(--card-bg);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   border-left: 2px solid rgba(var(--accent-rgb), 0.15);
@@ -989,13 +998,13 @@ const srStats = srCtx.stats
   background: transparent;
   color: rgba(232, 221, 208, 0.15);
   cursor: pointer;
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   opacity: 0;
   transition: all 0.2s;
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 
 .sr-ritual-card:hover .sr-ritual-card-del {
@@ -1010,25 +1019,25 @@ const srStats = srCtx.stats
 .sr-ritual-card-body {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .sr-ritual-card-top {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 
 .sr-ritual-card-name {
-  font-size: 15px;
+  font-size: var(--hf-f-base);
   font-weight: 500;
   color: var(--text-primary);
 }
 
 .sr-season-tag {
-  font-size: 10px;
-  padding: 2px 8px;
-  border-radius: 999px;
+  font-size: var(--hf-f-micro);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
   font-weight: 500;
 }
 
@@ -1055,12 +1064,12 @@ const srStats = srCtx.stats
 .sr-ritual-card-meta {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--hf-s-md);
   flex-wrap: wrap;
 }
 
 .sr-ritual-count {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(232, 221, 208, 0.5);
 }
 
@@ -1069,7 +1078,7 @@ const srStats = srCtx.stats
 }
 
 .sr-ritual-last {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--accent-rgb), 0.5);
 }
 
@@ -1078,7 +1087,7 @@ const srStats = srCtx.stats
 }
 
 .sr-ritual-desc {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   line-height: 1.6;
   color: rgba(232, 221, 208, 0.45);
   margin: 0;
@@ -1087,13 +1096,13 @@ const srStats = srCtx.stats
 .sr-ritual-complete-btn {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  padding: 6px 14px;
-  border-radius: 999px;
+  gap: var(--hf-s-xs);
+  padding: var(--hf-s-xs) var(--hf-s-md);
+  border-radius: var(--hf-r-pill);
   border: 1px solid rgba(var(--accent-rgb), 0.2);
   background: rgba(var(--accent-rgb), 0.08);
   color: var(--accent);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
   transition: all 0.2s;
@@ -1107,24 +1116,24 @@ const srStats = srCtx.stats
 }
 
 .sr-complete-icon {
-  font-size: 13px;
+  font-size: var(--hf-icon-micro);
   font-weight: 700;
 }
 
 
 /* 添加仪式表单 */
 .sr-add-section {
-  margin-bottom: 24px;
+  margin-bottom: var(--hf-s-2xl);
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 
 .sr-add-form {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 16px;
-  border-radius: 14px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-lg);
+  border-radius: var(--hf-r-lg);
   background: var(--card-bg);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
 }
@@ -1141,24 +1150,24 @@ const srStats = srCtx.stats
 
 /* 通用卡片 */
 .sr-custom-card {
-  padding: 14px;
-  border-radius: 10px;
+  padding: var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: var(--card-bg);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
-  margin-top: 8px;
+  margin-top: var(--hf-s-sm);
 }
 
 .sr-custom-card p {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   line-height: 1.7;
   margin: 0;
   color: var(--text-primary);
 }
 
 .sr-custom-source {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   opacity: 0.25;
-  margin-top: 6px;
+  margin-top: var(--hf-s-xs);
   display: block;
   text-align: right;
   color: rgba(232, 221, 208, 0.5);
@@ -1166,15 +1175,15 @@ const srStats = srCtx.stats
 
 /* 通用 section 标题 */
 section {
-  margin-bottom: 24px;
+  margin-bottom: var(--hf-s-2xl);
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 
 section h3 {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   color: rgba(232, 221, 208, 0.7);
-  margin-bottom: 10px;
+  margin-bottom: var(--hf-s-sm);
   font-weight: 500;
 }
 
@@ -1182,19 +1191,19 @@ section h3 {
 .sr-festival-list {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 
 .sr-festival-card {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 10px;
-  border-radius: 8px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
   background: var(--card-bg);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   cursor: pointer;
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   transition: all 0.2s;
   color: var(--text-primary);
 }
@@ -1213,25 +1222,25 @@ section h3 {
 .sr-ritual-list {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  margin-bottom: 10px;
+  gap: var(--hf-s-xs);
+  margin-bottom: var(--hf-s-sm);
 }
 
 .sr-ritual-info {
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--hf-s-xxs);
 }
 
 .sr-ritual-name {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-weight: 500;
   color: var(--text-primary);
 }
 
 .sr-ritual-date {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(232, 221, 208, 0.4);
 }
 
@@ -1245,7 +1254,7 @@ section h3 {
   color: rgba(232, 221, 208, 0.15);
   cursor: pointer;
   opacity: 0;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1262,7 +1271,7 @@ section h3 {
 /* 添加行 */
 .sr-add-row {
   display: flex;
-  gap: 6px;
+  gap: var(--hf-s-xs);
   flex-wrap: wrap;
 }
 
@@ -1270,12 +1279,12 @@ section h3 {
 .sr-input {
   flex: 1;
   min-width: 80px;
-  padding: 8px 10px;
+  padding: var(--hf-s-sm) var(--hf-s-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   background: var(--card-bg);
   color: var(--text-primary);
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-family: inherit;
   outline: none;
   transition: border-color 0.2s;
@@ -1290,12 +1299,12 @@ section h3 {
 }
 
 .sr-select {
-  padding: 8px;
+  padding: var(--hf-s-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   background: var(--card-bg);
   color: var(--text-primary);
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-family: inherit;
   outline: none;
   transition: border-color 0.2s;
@@ -1306,12 +1315,12 @@ section h3 {
 }
 
 .sr-btn {
-  padding: 8px 14px;
-  border-radius: 8px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.3);
   background: rgba(var(--accent-rgb), 0.1);
   color: var(--accent);
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
   white-space: nowrap;
@@ -1369,20 +1378,20 @@ section h3 {
 /* ===== 排序按钮 ===== */
 .sr-sort-bar {
   display: flex;
-  gap: 6px;
-  margin-bottom: 10px;
+  gap: var(--hf-s-xs);
+  margin-bottom: var(--hf-s-sm);
 }
 
 .sr-sort-btn {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  padding: 6px 12px;
-  border-radius: 8px;
+  gap: var(--hf-s-xs);
+  padding: var(--hf-s-xs) var(--hf-s-md);
+  border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   background: var(--card-bg);
   color: rgba(232, 221, 208, 0.45);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
   transition: all 0.25s ease;
@@ -1401,25 +1410,25 @@ section h3 {
 }
 
 .sr-sort-arrow {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   opacity: 0.7;
   transition: transform 0.2s ease;
 }
 
 /* ===== 搜索栏 ===== */
 .sr-search-bar {
-  margin-bottom: 12px;
+  margin-bottom: var(--hf-s-md);
 }
 
 .sr-search-input {
   width: 100%;
   box-sizing: border-box;
-  padding: 9px 12px;
-  border-radius: 10px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   background: var(--card-bg);
   color: var(--text-primary);
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-family: inherit;
   outline: none;
   transition: border-color 0.25s ease, box-shadow 0.25s ease;
@@ -1438,9 +1447,9 @@ section h3 {
 .sr-distribution-bar {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 14px;
-  border-radius: 14px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-md);
+  border-radius: var(--hf-r-lg);
   background: var(--card-bg);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
 }
@@ -1448,12 +1457,12 @@ section h3 {
 .sr-dist-item {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--hf-s-sm);
 }
 
 .sr-dist-label {
   width: 48px;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(232, 221, 208, 0.6);
   flex-shrink: 0;
 }
@@ -1461,14 +1470,14 @@ section h3 {
 .sr-dist-track {
   flex: 1;
   height: 8px;
-  border-radius: 999px;
+  border-radius: var(--hf-r-pill);
   background: var(--bg-card);
   overflow: hidden;
 }
 
 .sr-dist-fill {
   height: 100%;
-  border-radius: 999px;
+  border-radius: var(--hf-r-pill);
   transition: width 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
   min-width: 4px;
 }
@@ -1492,7 +1501,7 @@ section h3 {
 .sr-dist-count {
   width: 24px;
   text-align: right;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-weight: 500;
   color: rgba(232, 221, 208, 0.5);
   flex-shrink: 0;
@@ -1557,7 +1566,7 @@ section h3 {
 .sr-life-actions {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 
 .sr-life-complete-btn {
@@ -1568,7 +1577,7 @@ section h3 {
   background: rgba(var(--accent-rgb), 0.1);
   color: var(--accent);
   cursor: pointer;
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1585,7 +1594,7 @@ section h3 {
 }
 
 .sr-life-done-badge {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   color: rgba(var(--accent-rgb), 0.5);
   letter-spacing: 1px;
   white-space: nowrap;
@@ -1603,7 +1612,7 @@ section h3 {
   background: rgba(0, 0, 0, 0.55);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
-  z-index: 9999;
+  z-index: calc(var(--hf-z-toast) - 1);
   animation: cocoon-overlay-in 0.4s ease-out;
 }
 
@@ -1616,7 +1625,7 @@ section h3 {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 16px;
+  gap: var(--hf-s-lg);
 }
 
 .cocoon-svg {
@@ -1764,7 +1773,7 @@ section h3 {
 
 /* === 状态标签 === */
 .cocoon-state-label {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   color: var(--accent);
   letter-spacing: 2px;
   text-shadow: 0 0 20px rgba(var(--accent-rgb), 0.3);
@@ -1830,17 +1839,17 @@ section h3 {
 }
 
 @media (max-width: 860px) {
-  .sr { padding: 0 0 64px; }
-  .sr-stats-row { grid-template-columns: repeat(2, 1fr); gap: 8px; }
-  .sr-ritual-card-body { gap: 6px; }
+  .sr { padding: 0 0 var(--hf-s-6xl); }
+  .sr-stats-row { grid-template-columns: repeat(2, 1fr); gap: var(--hf-s-sm); }
+  .sr-ritual-card-body { gap: var(--hf-s-xs); }
 }
 
 @media (max-width: 639px) {
-  .sr { padding: 0 0 56px; }
-  .sr-stats-row { grid-template-columns: 1fr; gap: 8px; }
+  .sr { padding: 0 0 var(--hf-s-5xl); }
+  .sr-stats-row { grid-template-columns: 1fr; gap: var(--hf-s-sm); }
   .sr-season-tabs { flex-wrap: wrap; }
   .sr-season-tab { flex: 1 1 calc(50% - 4px); min-width: 0; }
   .sr-ritual-card-top { flex-direction: row; align-items: center; }
-  .sr-ritual-card-meta { flex-direction: row; gap: 8px; }
+  .sr-ritual-card-meta { flex-direction: row; gap: var(--hf-s-sm); }
 }
 </style>

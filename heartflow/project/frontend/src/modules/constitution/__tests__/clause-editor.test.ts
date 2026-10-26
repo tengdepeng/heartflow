@@ -136,7 +136,7 @@ describe('useClauseEditor 宪法条款编辑器', () => {
     const stats = editor.getClauseStats()
     expect(stats.total).toBe(6)
     expect(stats.byType.user).toBe(1)
-    expect(stats.byType.core).toBe(5)
+    expect(stats.byType.core).toBe(2)
     expect(stats.totalAmendments).toBe(0)
   })
 

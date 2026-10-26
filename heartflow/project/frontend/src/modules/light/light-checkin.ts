@@ -8,6 +8,7 @@
 // ============================================================
 
 import type { EmotionType } from '../emotion/types'
+import { isForbiddenPatternsEnabled } from '../../engine/compliance-gate'
 
 // ============================================================
 // 结构化快照类型（复用 emotion 维度，新增 meditation 专属）
@@ -126,12 +127,13 @@ export function computeCheckinDiff(
     facts.push(`身体淡去 ${bodyTagsRemoved.join('、')}`)
   }
 
-  // 宪法检查：gentleFacts 里不准出现评价词
-  const bannedWords = /必须|应该|一定要|好|坏|改善|提升|进步|退步|更.+了|放松|紧张|减轻|加重/
-  for (const fact of facts) {
-    if (bannedWords.test(fact)) {
-      // 防御：如果某条事实不慎违规，降级为空字符串（不影响其他事实）
-      console.warn('[light-checkin] gentleFacts 涉嫌评价词，降级：', fact)
+  // 弹性宪法闸门：文案中立性检测——由超级自定义开关控制
+  if (isForbiddenPatternsEnabled()) {
+    const bannedWords = /必须|应该|一定要|好|坏|改善|提升|进步|退步|更.+了|放松|紧张|减轻|加重/
+    for (const fact of facts) {
+      if (bannedWords.test(fact)) {
+        console.warn('[light-checkin] gentleFacts 涉嫌评价词，降级：', fact)
+      }
     }
   }
 

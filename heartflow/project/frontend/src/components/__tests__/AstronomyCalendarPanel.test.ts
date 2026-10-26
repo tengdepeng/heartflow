@@ -50,6 +50,18 @@ describe('INCR-125 AstronomyCalendarPanel 月相历', () => {
     wrapper.unmount()
   })
 
+  it('星期表头为七曜全名 + 括号内星期几（周日起始）', async () => {
+    const wrapper = await getWrapper()
+    const cells = wrapper.findAll('.acld-week-cell')
+    expect(cells.map((c) => c.find('.acld-week-luminary').text())).toEqual([
+      '日曜日', '月曜日', '火曜日', '水曜日', '木曜日', '金曜日', '土曜日',
+    ])
+    expect(cells.map((c) => c.find('.acld-week-weekday').text())).toEqual([
+      '（星期日）', '（星期一）', '（星期二）', '（星期三）', '（星期四）', '（星期五）', '（星期六）',
+    ])
+    wrapper.unmount()
+  })
+
   it('当前月渲染 28~31 个不空日用格，且含有效月相图标', async () => {
     const wrapper = await getWrapper()
     const dayCells = wrapper.findAll('.acld-day:not(.blank)')

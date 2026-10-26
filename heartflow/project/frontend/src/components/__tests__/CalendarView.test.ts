@@ -61,12 +61,16 @@ describe('CalendarView', () => {
     expect(navBtns[1].attributes('title')).toBe('下个月')
   })
 
-  it('渲染星期表头（日一三四五六）', async () => {
+  it('渲染星期表头（七曜全名 + 括号内星期几）', async () => {
     const wrapper = await getWrapper()
     const cells = wrapper.findAll('.weekday-cell')
     expect(cells).toHaveLength(7)
-    const labels = cells.map(c => c.text())
-    expect(labels).toEqual(['日', '一', '二', '三', '四', '五', '六'])
+    expect(cells.map((c) => c.find('.weekday-luminary').text())).toEqual([
+      '日曜日', '月曜日', '火曜日', '水曜日', '木曜日', '金曜日', '土曜日',
+    ])
+    expect(cells.map((c) => c.find('.weekday-weekday').text())).toEqual([
+      '（星期日）', '（星期一）', '（星期二）', '（星期三）', '（星期四）', '（星期五）', '（星期六）',
+    ])
   })
 
   it('渲染日期网格', async () => {

@@ -160,3 +160,49 @@ describe('ClauseEditorPanel 立法厅·用户条款编辑器', () => {
     expect(wrapper.text()).toContain('暂无未决冲突')
   })
 })
+
+// ============================================================
+// 内核条款判据必须与引擎同源（防止口径分裂回归）
+//
+// 引擎 `clause-editor.ts` 的 updateClause / removeClause 都以
+// `KERNEL_CLAUSE_NUMBERS`（编号 1-2）为准。面板若自用另一套判据，
+// 就会出现「界面能点、引擎静默拒绝」——用户点了没反应且无从得知原因。
+// ============================================================
+describe('内核条款判据与引擎同源', () => {
+  it('编号 1-2 的条款被标为内核：不给编辑/删除按钮，并显示「内核」标记', async () => {
+    const w = await mountPanel()
+    const kernelBadges = w.findAll('.cep-clause-system')
+    // SEED 前两条即编号 1 / 2
+    expect(kernelBadges.length).toBe(2)
+
+    for (const c of w.findAll('.cep-clause')) {
+      const num = c.find('.cep-clause-number').text()
+      const isKernelRow = Boolean(c.find('.cep-clause-system').exists())
+      if (num === '第1条' || num === '第2条') {
+        expect(isKernelRow).toBe(true)
+        // 内核条款不得出现编辑 / 删除 / 废止入口
+        const labels = c.findAll('button').map((b: any) => b.text())
+        expect(labels).not.toContain('编辑')
+        expect(labels).not.toContain('删除')
+      } else {
+        expect(isKernelRow).toBe(false)
+      }
+    }
+  })
+
+  it('非内核条款（编号 3+）仍可编辑与删除', async () => {
+    const w = await mountPanel()
+    const third = w.findAll('.cep-clause').find((c: any) => c.find('.cep-clause-number').text() === '第3条')
+    expect(third).toBeTruthy()
+    const labels = third!.findAll('button').map((b: any) => b.text())
+    expect(labels).toContain('编辑')
+    expect(labels).toContain('删除')
+  })
+
+  it('判据随引擎常量走，而非硬编码 type/severity', async () => {
+    const { KERNEL_CLAUSE_NUMBERS } = await import('../../modules/constitution/clause-editor')
+    // 引擎常量当前是编号 1-2；面板的「内核」数量必须与之一致
+    const w = await mountPanel()
+    expect(w.findAll('.cep-clause-system')).toHaveLength(KERNEL_CLAUSE_NUMBERS.size)
+  })
+})

@@ -141,20 +141,20 @@ onMounted(() => {
 .awp-add-btn:disabled { opacity: 0.35; cursor: not-allowed; }
 
 .awp-stats { display: flex; flex-wrap: wrap; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-md); }
-.awp-stat { flex: 1; min-width: 80px; display: flex; flex-direction: column; align-items: center; gap: var(--hf-s-xxs); padding: var(--hf-s-sm) var(--hf-s-xs); border-radius: var(--hf-r-md); background: rgba(255,255,255,0.03); }
+.awp-stat { flex: 1; min-width: 80px; display: flex; flex-direction: column; align-items: center; gap: var(--hf-s-xxs); padding: var(--hf-s-sm) var(--hf-s-xs); border-radius: var(--hf-r-md); background: var(--bg-surface); }
 .awp-stat b { font-size: var(--hf-f-md); font-weight: var(--hf-fw-semibold); color: var(--text-high, rgba(232, 224, 216, 0.88)); }
 .awp-stat span { font-size: var(--hf-f-micro); color: rgba(232, 221, 208, 0.4); }
 
 .awp-list { display: flex; flex-direction: column; gap: var(--hf-s-sm); }
-.awp-item { padding: var(--hf-s-md) var(--hf-s-md); border-radius: var(--hf-r-md); background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.05); cursor: pointer; transition: all var(--hf-motion-md); }
+.awp-item { padding: var(--hf-s-md) var(--hf-s-md); border-radius: var(--hf-r-md); background: var(--bg-surface); border: 1px solid rgba(255,255,255,0.05); cursor: pointer; transition: all var(--hf-motion-md); }
 .awp-item:hover { border-color: rgba(var(--accent-rgb), 0.25); }
-.awp-item.unviewed { border-left: 2px solid #f0c040; }
+.awp-item.unviewed { border-left: 2px solid var(--warning); }
 .awp-item-head { display: flex; align-items: center; gap: var(--hf-s-sm); flex-wrap: wrap; margin-bottom: var(--hf-s-xs); }
 .awp-item-icon { font-size: var(--hf-icon-micro); }
 .awp-item-name { font-size: var(--hf-f-sm); font-weight: var(--hf-fw-semibold); color: var(--text-high, rgba(232, 224, 216, 0.88)); }
 .awp-item-type { font-size: var(--hf-f-xs); color: rgba(var(--accent-rgb), 0.7); }
 .awp-item-date { margin-left: auto; font-size: var(--hf-f-micro); color: rgba(232, 221, 208, 0.35); }
-.awp-unviewed-dot { width: 8px; height: 8px; border-radius: 50%; background: #f0c040; }
+.awp-unviewed-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--warning); }
 .awp-item-title { font-size: var(--hf-f-xs); color: rgba(232, 221, 208, 0.75); margin: 0 0 var(--hf-s-xs); line-height: 1.5; }
 .awp-reaction { font-size: var(--hf-f-xs); color: rgba(var(--accent-rgb), 0.65); margin: 0; font-style: italic; }
 

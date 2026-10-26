@@ -108,7 +108,7 @@ function toggleEnabled(): void {
 }
 .atp-enable__desc {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.45);
+  color: rgba(var(--accent-text-rgb), 0.45);
 }
 
 /* ---- 主题色卡网格 ---- */
@@ -161,7 +161,7 @@ function toggleEnabled(): void {
 .atp-card__desc {
   font-size: var(--hf-f-micro);
   line-height: 1.4;
-  color: rgba(var(--accent-rgb), 0.4);
+  color: rgba(var(--accent-text-rgb), 0.4);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;

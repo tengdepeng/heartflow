@@ -1,0 +1,35 @@
+W2 深色对比度·第七批（收尾）：8 文件 28 处 WCAG 违规收编
+
+深底 367→321（−46）、浅底 1086→1054（−32）。计数维度复核：深底唯一上升项
+reading|bar-btn 为禁用态控件（op=0.28 精确匹配 .bar-btn:disabled 规则，WCAG 1.4.3
+对 inactive component 豁免）；浅底 5 项为动态文本键漂移（月龄/时间戳），计数维度 0 上升。
+
+值守恒：深底态取值逐字节不变，仅新增浅底覆写块与运行时不翻转处的显式深浅双版取值。
+
+修复要点
+- HealthRemindersPanel：.hmr-sub 改 --text-bright（secondary/medium 档基线以卡片底为参照，
+  落到页面深底会跌破 4.5）；.hmr-item.off 删 opacity 改 filter: saturate(0.55)
+  （opacity 稀释与「恒浅卡 + 深墨字」范式根本冲突，α=0.97 时 toggle 仍仅 4.38；
+  saturate 保 luminance ⇒ 对比度数学不变）；标题/空态/重置按钮等改主题翻转令牌
+- LightGardenPanel：.panel-title / .stage-* / .ladder-* 按「恒深玻璃/恒深条带须恒浅」
+  范式改白 alpha；.gs-label 深墨、.ring-text 浅靛（恒深玻璃）；.ladder-step.future
+  删 opacity 改标签白 0.60 + 图标 0.6
+- CareerArchivePanel：.cap-sub / .cap-block-label 收敛为 --accent-text
+- SoundscapePanel：--warning 不随浅底翻转 ⇒ 改暖金 ink 通道 rgb(var(--hf-ink-warm-240-192-64-rgb))
+  （深态 = #f0c040 逐字节守恒，浅态翻保色相深版）
+- WorkLog：.wl-stat-* / .wl-cross-* 收敛为 --accent-text / --text-bright
+- PluginMarket：私有色板收敛为局部令牌（--pm-*）+ 浅底覆写块；.pm-btn-guard:disabled
+  opacity 0.55→0.85；.pm-doc-row.pm-doc-head 浅底专项覆写
+- Bag.vue：.bcm-proficiency 浅底覆写（--bcm-color 是行内类别数据色，覆盖 fallback）
+- OutputAdvancedPanel：.oa-btn:disabled opacity 0.8→0.85
+
+修正三处失实批注（注释声称与探针实测不符）
+- Bag.vue .bcm-proficiency「双态 ≥5.8/10.6」→ 实测浅底 1.56~2.60
+- LightGardenPanel .ladder-label「future 0.70 后仍有 4.98」→ 实测浅底 3.28
+- PluginMarket 浅底块「pm-doc-cell 1.80 已覆盖」→ 实则未覆盖（色为字面量非变量）
+
+探针盲区补充：探针对 emoji 整元素跳过、rgba 字色 alpha 丢弃（高估），本批多处
+手算复核（hmr-title 1.16 / hmr-reset 1.80 / stage-next 等探针未报项）。
+
+验证：vue-tsc 零错误；单测 6 文件 82 用例全绿；双主题探针同 server 会话内复测。
+lint：新增色值均为既有令牌非同值替代，未引入可令牌化增量。

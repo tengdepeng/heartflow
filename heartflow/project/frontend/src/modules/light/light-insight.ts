@@ -18,6 +18,7 @@ import type { MeditationRecord, MeditationType } from './types'
 import { MEDITATION_TYPE_META } from './types'
 import { computeStreakSnapshot, type StreakSnapshot } from './light-streak'
 import { computeGrowthMetrics, type GrowthMetrics } from './light-garden'
+import { isForbiddenPatternsEnabled } from '../../engine/compliance-gate'
 
 // ============================================================
 // 通用工具
@@ -169,8 +170,9 @@ export interface InsightSummary {
 /**
  * 一次调用拿全量洞察数据。视图层单次 computed 消费。
  * 无记录时各字段返回零值/空数组，不抛错。
+ * @param today 可选的"今天"日期（测试时用，生产环境传 undefined = 实际时间）
  */
-export function computeInsightSummary(records: MeditationRecord[]): InsightSummary {
+export function computeInsightSummary(records: MeditationRecord[], today?: Date): InsightSummary {
   const active = activeRecords(records)
   const totalSessions = active.length
   const totalMinutes = active.reduce((s, r) => s + Math.max(0, r.duration), 0)
@@ -205,7 +207,7 @@ export function computeInsightSummary(records: MeditationRecord[]): InsightSumma
     typeDistribution: computeTypeDistribution(active),
     trend30d: computeDurationTrend(active, 30),
     trend7d: computeDurationTrend(active, 7),
-    streak: computeStreakSnapshot(active),
+    streak: computeStreakSnapshot(active, today),
     growth: computeGrowthMetrics(active),
   }
 }
@@ -258,7 +260,10 @@ export function generateInsightFacts(summary: InsightSummary): string[] {
     facts.push(`光之庭：${growth.stageMeta.label}，✦ 已满`)
   }
 
-  // 宪法闸门：逐条扫 banned words
+  // 弹性宪法闸门：逐条扫 banned words ——由超级自定义开关控制
+  if (!isForbiddenPatternsEnabled()) {
+    return facts // 规则关闭 → 直接返回
+  }
   return facts.filter(f => !GENTLE_BANNED.test(f))
 }
 

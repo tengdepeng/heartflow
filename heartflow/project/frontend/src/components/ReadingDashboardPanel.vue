@@ -200,7 +200,7 @@ onMounted(() => {
 
 .rdp-sub {
   font-size: var(--hf-f-xs);
-  color: var(--w2-rdp-sub-fg, rgba(var(--accent-text-rgb), 0.4));
+  color: var(--w2-rdp-sub-fg, var(--accent-text));
   letter-spacing: 1px;
 }
 
@@ -282,7 +282,7 @@ onMounted(() => {
 
 .rdp-dist-label {
   font-size: var(--hf-f-xs);
-  color: var(--text-low);
+  color: var(--w2-rdp-dist-label-fg, var(--text-secondary));
   letter-spacing: 0.5px;
 }
 
@@ -349,7 +349,7 @@ onMounted(() => {
 
 .rdp-trend-label {
   font-size: var(--hf-f-micro);
-  color: var(--text-low);
+  color: var(--w2-rdp-trend-label-fg, var(--text-secondary));
 }
 
 .rdp-chip-row {
@@ -361,7 +361,7 @@ onMounted(() => {
 
 .rdp-chip-label {
   font-size: var(--hf-f-xs);
-  color: var(--text-low);
+  color: var(--w2-rdp-chip-label-fg, var(--text-secondary));
   margin-right: var(--hf-s-xxs);
 }
 
@@ -387,7 +387,7 @@ onMounted(() => {
 
 .rdp-top-title {
   font-size: var(--hf-f-xs);
-  color: var(--text-low);
+  color: var(--w2-rdp-top-title-fg, var(--text-secondary));
   letter-spacing: 0.5px;
 }
 
@@ -430,7 +430,7 @@ onMounted(() => {
 
 .rdp-empty-hint {
   font-size: var(--hf-f-xs);
-  color: var(--text-low);
+  color: var(--w2-rdp-empty-hint-fg, var(--text-secondary));
 }
 
 @media (max-width: 480px) {
@@ -449,4 +449,9 @@ onMounted(() => {
    失败类经真机探针实测浅底 ratio<4.5，改用组件级令牌 + 浅底后代选择器翻深；
    fallback 取原值 ⇒ 深底渲染不变；覆写用 [data-bg="light"] 后代选择器（data-bg 挂 documentElement）。 */
 [data-bg="light"] .rdp-sub { --w2-rdp-sub-fg: rgba(32, 20, 123, 0.9); }
+[data-bg="light"] .rdp-dist-label { --w2-rdp-dist-label-fg: rgba(31, 27, 22, 0.82); }
+[data-bg="light"] .rdp-trend-label { --w2-rdp-trend-label-fg: rgba(31, 27, 22, 0.82); }
+[data-bg="light"] .rdp-chip-label { --w2-rdp-chip-label-fg: rgba(31, 27, 22, 0.82); }
+[data-bg="light"] .rdp-top-title { --w2-rdp-top-title-fg: rgba(31, 27, 22, 0.82); }
+[data-bg="light"] .rdp-empty-hint { --w2-rdp-empty-hint-fg: rgba(31, 27, 22, 0.82); }
 </style>

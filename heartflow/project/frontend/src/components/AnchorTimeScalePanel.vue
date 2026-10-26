@@ -28,7 +28,7 @@
       <span v-for="d in dist.dailyInWeek" :key="d.date"
         class="ats-dist-cell"
         :title="`${d.date} · ${d.count} 条`"
-        :style="{ opacity: cellOpacity(d.count) }">
+        :style="{ '--ats-cell-a': cellOpacity(d.count) }">
         {{ d.date.slice(5).replace('-', '/') }}
       </span>
     </div>
@@ -108,10 +108,13 @@ const groups = computed(() => {
 function goPrev() { cursor.value = nav.value.goPrev(cursor.value) }
 function goNext() { if (canGoNext.value) cursor.value = nav.value.goNext(cursor.value) }
 
+/** 分布热条的背景 alpha（热度编码）。空日 0.12（近乎无填充），有量日 0.25→0.65；
+ *  上限 0.65 而非 1.0：深底下 accent 满不透明度底（lum .21）上浅字仅 3.26，
+ *  压到 0.65（底 lum .10）后浅字 5.70、浅底深字 6.73，双态达标。 */
 function cellOpacity(count: number): string {
   if (!count) return '0.12'
   const max = Math.max(1, ...dist.value.dailyInWeek.map((d) => d.count))
-  return String(0.25 + (count / max) * 0.75)
+  return String(0.25 + (count / max) * 0.4)
 }
 function doneCls(a: Anchor) { return a.done ? 'done' : '' }
 function prioCls(a: Anchor) { return a.priority || 'can' }
@@ -136,14 +139,19 @@ function prioLabel(a: Anchor) {
 
 .ats-nav { display: flex; align-items: center; gap: var(--hf-s-xs); margin-bottom: var(--hf-s-sm); }
 .ats-nav-btn { width: 26px; height: 26px; border-radius: var(--hf-r-sm); border: 1px solid var(--hf-overlay-white-8); background: transparent; color: inherit; cursor: pointer; }
-.ats-nav-btn:disabled { opacity: 0.3; cursor: default; }
+.ats-nav-btn:disabled { opacity: 0.5; cursor: default; }
 .ats-nav-label { flex: 1; text-align: center; font-size: var(--hf-f-sm); color: #e8dcc8; padding: var(--hf-s-xs); cursor: pointer; }
 
 .ats-summary { display: flex; gap: var(--hf-s-sm); flex-wrap: wrap; margin-bottom: var(--hf-s-sm); }
 .ats-chip { font-size: var(--hf-f-xs); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-pill); background: var(--hf-overlay-white-3); border: 1px solid var(--hf-overlay-white-6); opacity: 0.8; }
 
 .ats-dist { display: flex; gap: var(--hf-s-xs); margin-bottom: var(--hf-s-md); }
-.ats-dist-cell { flex: 1; text-align: center; font-size: var(--hf-f-micro); padding: var(--hf-s-xxs) 0; border-radius: var(--hf-r-xs); background: rgba(var(--accent-rgb), 0.5); color: #201a14; }
+/* 分布热条单元格：热度改走背景 alpha 通道（--ats-cell-a），不再用元素 opacity
+   —— 原先 opacity 连文字一起稀释，空日 0.12 时日期标签实测 1.01/1.27 不可读；
+   且深底下 #201a14 深字压在 rgba(accent,.5) 中紫底上仅 1.91，故文字色改走
+   --text-primary（深底浅字 / 浅底深墨，双态均达 4.5+）。alpha 上限 0.65：
+   深底最热格底 rgb(87,77,167)（lum .10），浅字实测 5.70。 */
+.ats-dist-cell { flex: 1; text-align: center; font-size: var(--hf-f-micro); padding: var(--hf-s-xxs) 0; border-radius: var(--hf-r-xs); background: rgba(var(--accent-rgb), var(--ats-cell-a, 0.12)); color: var(--text-primary); }
 
 .ats-groups { display: flex; flex-direction: column; gap: var(--hf-s-sm); }
 .ats-group-head { display: flex; align-items: center; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-xs); }
@@ -156,5 +164,5 @@ function prioLabel(a: Anchor) {
 .ats-anchor.done { opacity: 0.45; }
 .ats-anchor-text { font-size: var(--hf-f-xs); }
 .ats-anchor-meta { font-size: var(--hf-f-micro); opacity: 0.5; }
-.ats-empty { font-size: var(--hf-f-xs); opacity: 0.5; padding: var(--hf-s-sm) 0; }
+.ats-empty { font-size: var(--hf-f-xs); opacity: 0.7; padding: var(--hf-s-sm) 0; }
 </style>

@@ -1,0 +1,776 @@
+[
+  {
+    "route": "/",
+    "sw": 1440,
+    "cw": 1440,
+    "sh": 900,
+    "ch": 900,
+    "hOverflow": false,
+    "vScroll": false
+  },
+  {
+    "route": "/advisors",
+    "sw": 1440,
+    "cw": 1440,
+    "sh": 900,
+    "ch": 900,
+    "hOverflow": false,
+    "vScroll": false
+  },
+  {
+    "route": "/advisors/affinity",
+    "sw": 1440,
+    "cw": 1440,
+    "sh": 900,
+    "ch": 900,
+    "hOverflow": false,
+    "vScroll": false
+  },
+  {
+    "route": "/all-selves",
+    "sw": 1440,
+    "cw": 1440,
+    "sh": 900,
+    "ch": 900,
+    "hOverflow": false,
+    "vScroll": false
+  },
+  {
+    "route": "/anchor",
+    "sw": 1440,
+    "cw": 1440,
+    "sh": 900,
+    "ch": 900,
+    "hOverflow": false,
+    "vScroll": false
+  },
+  {
+    "route": "/app-space",
+    "sw": 1440,
+    "cw": 1440,
+    "sh": 900,
+    "ch": 900,
+    "hOverflow": false,
+    "vScroll": false
+  },
+  {
+    "route": "/archive",
+    "sw": 1440,
+    "cw": 1440,
+    "sh": 900,
+    "ch": 900,
+    "hOverflow": false,
+    "vScroll": false
+  },
+  {
+    "route": "/association-graph",
+    "sw": 1440,
+    "cw": 1440,
+    "sh": 900,
+    "ch": 900,
+    "hOverflow": false,
+    "vScroll": false
+  },
+  {
+    "route": "/automation",
+    "sw": 1440,
+    "cw": 1440,
+    "sh": 900,
+    "ch": 900,
+    "hOverflow": false,
+    "vScroll": false
+  },
+  {
+    "route": "/bag",
+    "sw": 1440,
+    "cw": 1440,
+    "sh": 900,
+    "ch": 900,
+    "hOverflow": false,
+    "vScroll": false
+  },
+  {
+    "route": "/body",
+    "sw": 1440,
+    "cw": 1440,
+    "sh": 900,
+    "ch": 900,
+    "hOverflow": false,
+    "vScroll": false
+  },
+  {
+    "route": "/body-wisdom",
+    "sw": 1440,
+    "cw": 1440,
+    "sh": 900,
+    "ch": 900,
+    "hOverflow": false,
+    "vScroll": false
+  },
+  {
+    "route": "/bookmarks",
+    "sw": 1440,
+    "cw": 1440,
+    "sh": 900,
+    "ch": 900,
+    "hOverflow": false,
+    "vScroll": false
+  },
+  {
+    "route": "/capsule",
+    "sw": 1440,
+    "cw": 1440,
+    "sh": 900,
+    "ch": 900,
+    "hOverflow": false,
+    "vScroll": false
+  },
+  {
+    "route": "/career",
+    "sw": 1440,
+    "cw": 1440,
+    "sh": 900,
+    "ch": 900,
+    "hOverflow": false,
+    "vScroll": false
+  },
+  {
+    "route": "/carrier-editor",
+    "sw": 1440,
+    "cw": 1440,
+    "sh": 900,
+    "ch": 900,
+    "hOverflow": false,
+    "vScroll": false
+  },
+  {
+    "route": "/cognition",
+    "sw": 1440,
+    "cw": 1440,
+    "sh": 900,
+    "ch": 900,
+    "hOverflow": false,
+    "vScroll": false
+  },
+  {
+    "route": "/component-market",
+    "sw": 1440,
+    "cw": 1440,
+    "sh": 900,
+    "ch": 900,
+    "hOverflow": false,
+    "vScroll": false
+  },
+  {
+    "route": "/constitution",
+    "sw": 1440,
+    "cw": 1440,
+    "sh": 900,
+    "ch": 900,
+    "hOverflow": false,
+    "vScroll": false
+  },
+  {
+    "route": "/constitution/editor",
+    "sw": 1440,
+    "cw": 1440,
+    "sh": 900,
+    "ch": 900,
+    "hOverflow": false,
+    "vScroll": false
+  },
+  {
+    "route": "/craft",
+    "sw": 1440,
+    "cw": 1440,
+    "sh": 900,
+    "ch": 900,
+    "hOverflow": false,
+    "vScroll": false
+  },
+  {
+    "route": "/crystal",
+    "sw": 1440,
+    "cw": 1440,
+    "sh": 900,
+    "ch": 900,
+    "hOverflow": false,
+    "vScroll": false
+  },
+  {
+    "route": "/data-asset",
+    "sw": 1440,
+    "cw": 1440,
+    "sh": 900,
+    "ch": 900,
+    "hOverflow": false,
+    "vScroll": false
+  },
+  {
+    "route": "/data-outflow",
+    "sw": 1440,
+    "cw": 1440,
+    "sh": 900,
+    "ch": 900,
+    "hOverflow": false,
+    "vScroll": false
+  },
+  {
+    "route": "/decoration-workshop",
+    "sw": 1440,
+    "cw": 1440,
+    "sh": 900,
+    "ch": 900,
+    "hOverflow": false,
+    "vScroll": false
+  },
+  {
+    "route": "/dictionary",
+    "sw": 1440,
+    "cw": 1440,
+    "sh": 900,
+    "ch": 900,
+    "hOverflow": false,
+    "vScroll": false
+  },
+  {
+    "route": "/dingyin-four-acts",
+    "sw": 1440,
+    "cw": 1440,
+    "sh": 900,
+    "ch": 900,
+    "hOverflow": false,
+    "vScroll": false
+  },
+  {
+    "route": "/discipline-workshop",
+    "sw": 1440,
+    "cw": 1440,
+    "sh": 900,
+    "ch": 900,
+    "hOverflow": false,
+    "vScroll": false
+  },
+  {
+    "route": "/dream-nook",
+    "sw": 1440,
+    "cw": 1440,
+    "sh": 900,
+    "ch": 900,
+    "hOverflow": false,
+    "vScroll": false
+  },
+  {
+    "route": "/environment-editor",
+    "sw": 1440,
+    "cw": 1440,
+    "sh": 900,
+    "ch": 900,
+    "hOverflow": false,
+    "vScroll": false
+  },
+  {
+    "route": "/external",
+    "sw": 1440,
+    "cw": 1440,
+    "sh": 900,
+    "ch": 900,
+    "hOverflow": false,
+    "vScroll": false
+  },
+  {
+    "route": "/garden",
+    "sw": 1440,
+    "cw": 1440,
+    "sh": 900,
+    "ch": 900,
+    "hOverflow": false,
+    "vScroll": false
+  },
+  {
+    "route": "/goals",
+    "sw": 1440,
+    "cw": 1440,
+    "sh": 900,
+    "ch": 900,
+    "hOverflow": false,
+    "vScroll": false
+  },
+  {
+    "route": "/growth-garden",
+    "sw": 1440,
+    "cw": 1440,
+    "sh": 900,
+    "ch": 900,
+    "hOverflow": false,
+    "vScroll": false
+  },
+  {
+    "route": "/guard",
+    "sw": 1440,
+    "cw": 1440,
+    "sh": 900,
+    "ch": 900,
+    "hOverflow": false,
+    "vScroll": false
+  },
+  {
+    "route": "/home-replica",
+    "sw": 1440,
+    "cw": 1440,
+    "sh": 900,
+    "ch": 900,
+    "hOverflow": false,
+    "vScroll": false
+  },
+  {
+    "route": "/home-space",
+    "sw": 1440,
+    "cw": 1440,
+    "sh": 900,
+    "ch": 900,
+    "hOverflow": false,
+    "vScroll": false
+  },
+  {
+    "route": "/interaction-config",
+    "sw": 1440,
+    "cw": 1440,
+    "sh": 900,
+    "ch": 900,
+    "hOverflow": false,
+    "vScroll": false
+  },
+  {
+    "route": "/knowledge",
+    "sw": 1440,
+    "cw": 1440,
+    "sh": 900,
+    "ch": 900,
+    "hOverflow": false,
+    "vScroll": false
+  },
+  {
+    "route": "/knowledge-graph",
+    "sw": 1440,
+    "cw": 1440,
+    "sh": 900,
+    "ch": 900,
+    "hOverflow": false,
+    "vScroll": false
+  },
+  {
+    "route": "/launcher",
+    "sw": 1440,
+    "cw": 1440,
+    "sh": 900,
+    "ch": 900,
+    "hOverflow": false,
+    "vScroll": false
+  },
+  {
+    "route": "/map",
+    "sw": 1440,
+    "cw": 1440,
+    "sh": 900,
+    "ch": 900,
+    "hOverflow": false,
+    "vScroll": false
+  },
+  {
+    "route": "/material-workshop",
+    "sw": 1440,
+    "cw": 1440,
+    "sh": 900,
+    "ch": 900,
+    "hOverflow": false,
+    "vScroll": false
+  },
+  {
+    "route": "/math-hall",
+    "sw": 1440,
+    "cw": 1440,
+    "sh": 900,
+    "ch": 900,
+    "hOverflow": false,
+    "vScroll": false
+  },
+  {
+    "route": "/mirror-self",
+    "sw": 1440,
+    "cw": 1440,
+    "sh": 900,
+    "ch": 900,
+    "hOverflow": false,
+    "vScroll": false
+  },
+  {
+    "route": "/morphology",
+    "sw": 1440,
+    "cw": 1440,
+    "sh": 900,
+    "ch": 900,
+    "hOverflow": false,
+    "vScroll": false
+  },
+  {
+    "route": "/movement",
+    "sw": 1440,
+    "cw": 1440,
+    "sh": 900,
+    "ch": 900,
+    "hOverflow": false,
+    "vScroll": false
+  },
+  {
+    "route": "/output",
+    "sw": 1440,
+    "cw": 1440,
+    "sh": 900,
+    "ch": 900,
+    "hOverflow": false,
+    "vScroll": false
+  },
+  {
+    "route": "/parallel",
+    "sw": 1440,
+    "cw": 1440,
+    "sh": 900,
+    "ch": 900,
+    "hOverflow": false,
+    "vScroll": false
+  },
+  {
+    "route": "/play",
+    "sw": 1440,
+    "cw": 1440,
+    "sh": 900,
+    "ch": 900,
+    "hOverflow": false,
+    "vScroll": false
+  },
+  {
+    "route": "/plugin-market",
+    "sw": 1440,
+    "cw": 1440,
+    "sh": 900,
+    "ch": 900,
+    "hOverflow": false,
+    "vScroll": false
+  },
+  {
+    "route": "/plugins",
+    "sw": 1440,
+    "cw": 1440,
+    "sh": 900,
+    "ch": 900,
+    "hOverflow": false,
+    "vScroll": false
+  },
+  {
+    "route": "/reading",
+    "sw": 1440,
+    "cw": 1440,
+    "sh": 900,
+    "ch": 900,
+    "hOverflow": false,
+    "vScroll": false
+  },
+  {
+    "route": "/relations",
+    "sw": 1440,
+    "cw": 1440,
+    "sh": 900,
+    "ch": 900,
+    "hOverflow": false,
+    "vScroll": false
+  },
+  {
+    "route": "/rest",
+    "sw": 1440,
+    "cw": 1440,
+    "sh": 900,
+    "ch": 900,
+    "hOverflow": false,
+    "vScroll": false
+  },
+  {
+    "route": "/reward",
+    "sw": 1440,
+    "cw": 1440,
+    "sh": 900,
+    "ch": 900,
+    "hOverflow": false,
+    "vScroll": false
+  },
+  {
+    "route": "/room-manager",
+    "sw": 1440,
+    "cw": 1440,
+    "sh": 900,
+    "ch": 900,
+    "hOverflow": false,
+    "vScroll": false
+  },
+  {
+    "route": "/roots",
+    "sw": 1440,
+    "cw": 1440,
+    "sh": 900,
+    "ch": 900,
+    "hOverflow": false,
+    "vScroll": false
+  },
+  {
+    "route": "/sanctuary",
+    "sw": 1440,
+    "cw": 1440,
+    "sh": 900,
+    "ch": 900,
+    "hOverflow": false,
+    "vScroll": false
+  },
+  {
+    "route": "/scar",
+    "sw": 1440,
+    "cw": 1440,
+    "sh": 900,
+    "ch": 900,
+    "hOverflow": false,
+    "vScroll": false
+  },
+  {
+    "route": "/scene-editor",
+    "sw": 1440,
+    "cw": 1440,
+    "sh": 900,
+    "ch": 900,
+    "hOverflow": false,
+    "vScroll": false
+  },
+  {
+    "route": "/seasonal",
+    "sw": 1440,
+    "cw": 1440,
+    "sh": 900,
+    "ch": 900,
+    "hOverflow": false,
+    "vScroll": false
+  },
+  {
+    "route": "/self-reward",
+    "sw": 1440,
+    "cw": 1440,
+    "sh": 900,
+    "ch": 900,
+    "hOverflow": false,
+    "vScroll": false
+  },
+  {
+    "route": "/settings",
+    "sw": 1440,
+    "cw": 1440,
+    "sh": 900,
+    "ch": 900,
+    "hOverflow": false,
+    "vScroll": false
+  },
+  {
+    "route": "/space-customizer",
+    "sw": 1440,
+    "cw": 1440,
+    "sh": 900,
+    "ch": 900,
+    "hOverflow": false,
+    "vScroll": false
+  },
+  {
+    "route": "/star-map",
+    "sw": 1440,
+    "cw": 1440,
+    "sh": 900,
+    "ch": 900,
+    "hOverflow": false,
+    "vScroll": false
+  },
+  {
+    "route": "/study",
+    "sw": 1440,
+    "cw": 1440,
+    "sh": 900,
+    "ch": 900,
+    "hOverflow": false,
+    "vScroll": false
+  },
+  {
+    "route": "/style-market",
+    "sw": 1440,
+    "cw": 1440,
+    "sh": 900,
+    "ch": 900,
+    "hOverflow": false,
+    "vScroll": false
+  },
+  {
+    "route": "/template-market",
+    "sw": 1440,
+    "cw": 1440,
+    "sh": 900,
+    "ch": 900,
+    "hOverflow": false,
+    "vScroll": false
+  },
+  {
+    "route": "/time-corridor",
+    "sw": 1440,
+    "cw": 1440,
+    "sh": 900,
+    "ch": 900,
+    "hOverflow": false,
+    "vScroll": false
+  },
+  {
+    "route": "/timeline",
+    "sw": 1440,
+    "cw": 1440,
+    "sh": 900,
+    "ch": 900,
+    "hOverflow": false,
+    "vScroll": false
+  },
+  {
+    "route": "/timeline-index",
+    "sw": 1440,
+    "cw": 1440,
+    "sh": 900,
+    "ch": 900,
+    "hOverflow": false,
+    "vScroll": false
+  },
+  {
+    "route": "/touchpoints",
+    "sw": 1440,
+    "cw": 1440,
+    "sh": 900,
+    "ch": 900,
+    "hOverflow": false,
+    "vScroll": false
+  },
+  {
+    "route": "/traditions",
+    "sw": 1440,
+    "cw": 1440,
+    "sh": 900,
+    "ch": 900,
+    "hOverflow": false,
+    "vScroll": false
+  },
+  {
+    "route": "/transform-gallery",
+    "sw": 1440,
+    "cw": 1440,
+    "sh": 900,
+    "ch": 900,
+    "hOverflow": false,
+    "vScroll": false
+  },
+  {
+    "route": "/unfinished",
+    "sw": 1440,
+    "cw": 1440,
+    "sh": 900,
+    "ch": 900,
+    "hOverflow": false,
+    "vScroll": false
+  },
+  {
+    "route": "/vault",
+    "sw": 1440,
+    "cw": 1440,
+    "sh": 900,
+    "ch": 900,
+    "hOverflow": false,
+    "vScroll": false
+  },
+  {
+    "route": "/visitor",
+    "sw": 1440,
+    "cw": 1440,
+    "sh": 900,
+    "ch": 900,
+    "hOverflow": false,
+    "vScroll": false
+  },
+  {
+    "route": "/visualization-studio",
+    "sw": 1440,
+    "cw": 1440,
+    "sh": 900,
+    "ch": 900,
+    "hOverflow": false,
+    "vScroll": false
+  },
+  {
+    "route": "/widgets",
+    "sw": 1440,
+    "cw": 1440,
+    "sh": 900,
+    "ch": 900,
+    "hOverflow": false,
+    "vScroll": false
+  },
+  {
+    "route": "/will",
+    "sw": 1440,
+    "cw": 1440,
+    "sh": 900,
+    "ch": 900,
+    "hOverflow": false,
+    "vScroll": false
+  },
+  {
+    "route": "/wisdom",
+    "sw": 1440,
+    "cw": 1440,
+    "sh": 900,
+    "ch": 900,
+    "hOverflow": false,
+    "vScroll": false
+  },
+  {
+    "route": "/word-mirror",
+    "sw": 1440,
+    "cw": 1440,
+    "sh": 900,
+    "ch": 900,
+    "hOverflow": false,
+    "vScroll": false
+  },
+  {
+    "route": "/workhub",
+    "sw": 1440,
+    "cw": 1440,
+    "sh": 900,
+    "ch": 900,
+    "hOverflow": false,
+    "vScroll": false
+  },
+  {
+    "route": "/worklog",
+    "sw": 1440,
+    "cw": 1440,
+    "sh": 900,
+    "ch": 900,
+    "hOverflow": false,
+    "vScroll": false
+  },
+  {
+    "route": "/world-life",
+    "sw": 1440,
+    "cw": 1440,
+    "sh": 900,
+    "ch": 900,
+    "hOverflow": false,
+    "vScroll": false
+  }
+]

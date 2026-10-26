@@ -1,0 +1,188 @@
+%% 照片日记相册 · 增量架构关键调用时序
+%% 配套文档：docs/system_design.md
+%% 覆盖：初始化加载 / 筛选贯通三视图 / 编辑写回 / 软删↔还原 / 幻灯片放映 / 跨房间留影 / 导出
+
+sequenceDiagram
+  autonumber
+  participant U as 用户
+  participant P as PhotoDiaryPanel.vue
+  participant D as usePhotoDiary [数据层]
+  participant A as photo-diary-analytics [纯函数]
+  participant E as photo-edit [纯函数]
+  participant R as photo-diary-edit [canvas 壳]
+  participant X as photo-diary-export [IO]
+  participant B as photo-diary-bridge
+  participant S as storage [KV]
+
+  %% ============ 4.1 初始化 + 筛选贯通三视图 ============
+  rect rgb(255, 245, 230)
+    Note over U,S: 序列一 · 初始化加载 + 筛选贯通三视图
+    U->>P: 打开逐日心锚
+    P->>D: load()
+    D->>S: getKV(PHOTO_DIARY_KEY / PHOTO_ALBUMS_KEY / PHOTO_TRASH_KEY)
+    S-->>D: 原始 JSON
+    D->>D: alignEntry(e) 归一化<br/>tags 缺失位补 [] / edits 补 null / dailyPick 校验
+    D->>D: loadTrash() → purgeExpiredTrash() 清理 30 天前
+    D-->>P: entries / albums / trash
+    P->>A: buildPhotoSlides(entries)
+    A-->>P: IPhotoSlide[]（日期倒序，日内序升）
+    U->>P: 输入关键词 / 选起止日期 / 选相册 / 只看最爱
+    P->>A: filterPhotoSlides(slides, filter)
+    A-->>P: 命中 slides（空 filter 返回同引用）
+    P->>A: filterPhotoEntries(entries, filter)
+    A-->>P: 命中天数
+    P->>A: groupEntriesByMonth(hitEntries)
+    A-->>P: 分组（长廊 / 收藏册 / 按月共用）
+    Note over P,A: 筛选只作用于长廊·按月·收藏册<br/>地图与日历保持全量
+  end
+
+  %% ============ 4.2 编辑（参数式 + 缩略图重烘） ============
+  rect rgb(235, 245, 255)
+    Note over U,S: 序列二 · 基础编辑（旋转/翻转/滤镜，写回 images+thumbs）
+    U->>P: 查看器点「✎ 编辑」
+    P->>R: 编辑工具条打开，预览原图
+    U->>P: 点「旋转 90°」
+    P->>E: normalizeEdit(entry.edits[index])
+    E-->>P: 合法编辑态（null → 默认态）
+    P->>E: rotateEdit(cur)
+    E-->>P: next（rotateTurns + 1 mod 4）
+    P->>E: planDraw(next, srcW, srcH)
+    E-->>P: IPhotoDrawPlan（90° 时宽高互换）
+    P->>E: filterToCssFilter(next.filter)
+    E-->>P: canvas ctx.filter 字符串
+    P->>D: applyImageEdit(date, index, 'rotate')
+    D->>D: canWrite() 容量预检
+    D->>D: edits[index] = next；save()
+    D-->>P: true
+    P->>R: void rebakeThumb(entry.images[index], next)
+    R->>R: loadImage(dataUrl)
+    R->>R: canvas 按 plan 摆位 + drawImage
+    R->>R: 若 'filter' in ctx 则设 ctx.filter<br/>（happy-dom stub 无 filter，必须能力探测）
+    R->>R: toDataURL(image/jpeg, 0.72) → thumbDataUrl
+    Note over R: 解码失败静默返回原串，不抛
+    R-->>P: thumbDataUrl
+    P->>D: refreshThumb(date, index, thumbDataUrl)
+    D->>D: thumbs[index] = thumbDataUrl；save()
+    Note over D: 编辑参数永久保留 ⇒ 可逆<br/>resetImageEdit 清空即恢复原图朝向
+    U->>P: 点「重置」
+    P->>E: normalizeEdit + setFilter('none') + rotate 归零
+    P->>D: resetImageEdit(date, index)
+    P->>R: void rebakeThumb(...) 同步重烘回原朝向
+  end
+
+  %% ============ 4.3 软删 ↔ 还原（陷阱） ============
+  rect rgb(255, 240, 240)
+    Note over U,S: 序列三 · 软删除 ↔ 还原（新字段完整回来）
+    U->>P: 长廊批量选中第 4 张 → 删除
+    P->>P: 选中项索引从大到小排序（避免漂移）
+    P->>D: trashImage(date, 3)
+    Note over D: ⚠️ 陷阱：直接 alignEntry({...e, images:[e.images[3]]})<br/>会把 tags[0]/edits[0] 当成被删那张的元数据<br/>⇒ 必须显式切片 tags:[e.tags[3]||[]]、edits:[e.edits[3]??null]
+    D->>D: removed = alignEntry(显式切片后)
+    D->>D: remaining = alignEntry(images/thumbs/captions/tags/edits 全 filter)
+    alt remaining.images.length === 0
+      D->>D: 整条移除，转整条回收
+    else
+      D->>D: 原地替换该天
+      alt dailyPick === 3
+        D->>D: dailyPick = null（降级取 index 0）
+      end
+    end
+    D->>D: makeTrashItem(...) 携带 images/thumbs/captions/tags/edits/caption/albumId/audio/dailyPick
+    D->>D: clearDanglingCovers(date, {3})
+    D->>S: save() + saveTrash()
+    U->>P: 回收站点「恢复」
+    P->>D: restoreTrashItem(trashId)
+    alt originalIndex 为数字（单图）
+      D->>D: at = min(originalIndex, len)
+      D->>D: 五数组同步 spliceIn：<br/>images / thumbs / captions / tags / edits
+    else undefined（整条）
+      D->>D: 无同日则整条重建（含 dailyPick / favorite）
+      D->>D: 有同日则合并，caption/albumId/audio 取已有优先
+    end
+    D->>S: save() + saveTrash()
+    Note over D: 还原后 tags / edits / 朝向 / 最爱 全部回来
+  end
+
+  %% ============ 4.4 幻灯片放映 ============
+  rect rgb(242, 240, 255)
+    Note over U,S: 序列四 · 幻灯片放映（定时器零泄漏）
+    U->>P: 点「▶ 放映」
+    P->>A: buildSlideshowPlaylist(entries, source, filter)
+    A-->>P: IPhotoSlide[]（按当前视图顺序，不跨视图拼接）
+    P->>P: Teleport 打开 PhotoSlideshowOverlay(open=true)
+    P->>P: playing = true；arm() 调度 setTimeout(intervalMs)
+    loop 每 intervalMs（默认 5s，可选 2/5/10/20）
+      P->>P: tick() → idx = (idx+1) % len
+      P->>P: 重置进度起点；arm() 重新调度
+    end
+    U->>P: 空格 / 点暂停
+    P->>P: playing = false；clearTimeout()（幂等）
+    P->>P: slideProgress(elapsed, interval) 纯函数算进度条宽度
+    U->>P: 关闭放映 / 组件卸载
+    P->>P: watch(open=false) → stopTimer()<br/>onUnmounted → stopTimer()<br/>双清理 ⇒ 零泄漏
+    Note over P: 抄既有 stopRecTimer 模式<br/>（PhotoDiaryPanel.vue:862-874）
+  end
+
+  %% ============ 4.5 导出 zip / 打印 PDF ============
+  rect rgb(240, 255, 240)
+    Note over U,X: 序列五 · 导出（零新增依赖）
+    U->>P: 相册头点「⬇ 导出 zip」
+    P->>A: buildPhotoSlides(entries) + 按 albumId 过滤
+    A-->>P: slides
+    P->>X: buildAlbumZip(album, slides)
+    X->>X: buildAlbumManifest() → metadata.json
+    X->>X: dataUrlToBytes(image) → bytes
+    X->>X: await import('jszip') 动态加载（已有依赖）
+    X->>X: zip.file('README.txt' / 'photos/YYYY-MM-DD_01.jpg' / 'metadata.json')
+    X->>X: generateAsync({ type: 'blob' })
+    X-->>P: Blob
+    P->>X: downloadBlob(blob, `${album.name}.zip`)
+    U->>P: 点「🖨 导出 PDF」
+    P->>X: buildPrintHtml(album, slides)
+    X-->>P: 自包含 HTML（内联 CSS + dataURL 图）
+    P->>X: openPrintWindow(html)
+    alt 弹窗被拦截（返回 null）
+      X-->>P: false
+      P->>P: UI 降级提示「请允许弹窗后重试」
+    else 正常
+      X-->>P: true（浏览器打印对话框 → 另存为 PDF）
+    end
+  end
+
+  %% ============ 4.6 跨房间留影 ============
+  rect rgb(255, 250, 235)
+    Note over U,B: 序列六 · 跨房间联动（不改 pinia store）
+    U->>P: 专注房间完成一次番茄
+    P->>B: requestFocusMoment('专注 25 分钟')
+    Note over B: 仅入队，不 import stores/timer.ts<br/>避免侵入 pinia 与其专测
+    B-->>P: IFocusMomentRequest
+    U->>P: 切回逐日心锚
+    P->>D: load()（必须主动载入，抄 flip-book.ts:287）
+    P->>B: onFocusMomentRequest(cb)
+    B-->>P: pendingFocusMoments()
+    P->>P: 顶部温柔提示「要留下这一刻吗？」
+    U->>P: 选图上传
+    P->>D: addImages(date, fulls, caption, thumbs)
+    D->>S: canWrite() → save()
+    P->>B: consumeFocusMoment(id)
+    Note over P,B: 悬浮入口 PhotoDiaryDock 同理：<br/>App.vue 挂载 + 主动 load()
+  end
+
+  %% ============ 4.7 photoRef 漂移修复 ============
+  rect rgb(250, 240, 245)
+    Note over U,A: 序列七 · 修复照片指针下标漂移（既有缺陷）
+    U->>P: 删除某天中间一张照片
+    P->>D: trashImage(date, 1)
+    D->>D: 该日后续图 index 全部前移
+    Note over A: ⚠️ 既有缺陷：photoRef 是 {date,index} 下标指针<br/>胶囊 / 手札照片必然错位或空白
+    U->>P: 打开时光胶囊回看
+    P->>A: resolvePhotoRef(entries, {date, index, imageKey})
+    alt imageKey 命中
+      A-->>P: 正确的 IResolvedPhotoRef
+    else 未命中，退回 index
+      A->>A: index 越界钳制
+      A-->>P: 尽力解析结果
+    else 全不命中
+      A-->>P: null（UI 优雅降级，不显示破图）
+    end
+  end

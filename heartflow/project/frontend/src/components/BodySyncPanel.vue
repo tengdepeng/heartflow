@@ -17,10 +17,10 @@ const props = defineProps<{
   records: MeditationRecord[]
 }>()
 
-const healthStore = useHealthStore()
-
 // ---- 桥接：身体记录 → BodySignalRecord[] ----
+// ⚠️ Pinia store 必须惰性访问（不能在顶层，getActivePinia 会在 mount 前调用失败）
 const bodySignals = computed(() => {
+  const healthStore = useHealthStore()
   const resting = (healthStore.restingHrRecords ?? []) as { date: string; bpm: number; hrv?: number }[]
   return resting.map(r => ({
     date: r.date,

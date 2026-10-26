@@ -47,3 +47,30 @@ export function isExternalLinkBlocked(): boolean {
     return true
   }
 }
+
+/**
+ * 弹性宪法（默认启用）：文案中立性检测是否启用。
+ *
+ * 覆盖 gentleFacts / 旅程 prompt / 引擎输出文案中的：
+ *   评价词（好/坏/改善/提升/更…了/放松/紧张）
+ *   因果词（导致/因为/降低/帮助/影响/造成）
+ *   命令式（应该/必须/你需要/一定要/请你）
+ *
+ * 对应 complianceOverride.forbiddenPatterns 字段：
+ *   - 字段语义是"用户关闭了检测" → true = 检测被关闭
+ *   - 规则是否启用 = !override.forbiddenPatterns
+ *
+ * 默认规则开启（温和文案）。用户在宪法编辑器关闭后，所有引擎层的正则
+ * 闸门会被跳过——让超级自定义生效。
+ *
+ * 配置读取异常 → fail-open（不拦），运行期 config 必在，极少触发。
+ */
+export function isForbiddenPatternsEnabled(): boolean {
+  try {
+    const override = useConfigStore().config?.complianceOverride
+    // 用户显式关闭检测（forbiddenPatterns=true）→ 规则关闭 → 返回 false
+    return !(override?.forbiddenPatterns ?? false)
+  } catch {
+    return false // fail-open
+  }
+}

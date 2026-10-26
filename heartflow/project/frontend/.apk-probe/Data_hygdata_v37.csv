@@ -1,0 +1,1 @@
+{"ok":false,"data":null,"error":{"code":"INVALID_ARGUMENT","message":"Missing parameters: workspaceId, editSessionId","severity":"warning","recoverable":true,"retrySameArguments":false,"argument":"parameters","badValue":null,"badValueType":null,"allowedValues":["workspaceId","editSessionId"],"example":"{}","diagnostics":{"suggestedLocator":null}},"nextActions":[]}

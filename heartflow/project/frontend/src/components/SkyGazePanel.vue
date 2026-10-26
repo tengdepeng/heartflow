@@ -197,7 +197,7 @@ function hoverSeasonLabel(c: Constellation): string {
 .sg-seasons { display: flex; gap: var(--hf-s-sm); }
 .sg-season {
   display: inline-flex; align-items: center; gap: var(--hf-s-xxs); padding: var(--hf-s-xs) var(--hf-s-sm); font-size: var(--hf-f-xs);
-  border: 1px solid rgba(148, 163, 184, 0.25); border-radius: var(--hf-r-pill); background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(148, 163, 184, 0.25); border-radius: var(--hf-r-pill); background: var(--bg-surface);
   color: inherit; cursor: pointer; transition: all calc(var(--hf-motion-sm) + 10ms);
 }
 .sg-season.active { border-color: #8ab4ff; color: #8ab4ff; background: rgba(138, 180, 255, 0.12); }

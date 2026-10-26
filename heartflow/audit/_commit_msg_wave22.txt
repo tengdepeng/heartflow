@@ -1,0 +1,28 @@
+refactor(tokens): 第二十二波——相册 T06 回潮收敛 43 处 + bg-surface 翻转雷区回滚与脚本加固（5 文件）
+
+收敛他人已提交文件（相册 T06 四件套 d7519e20 等）带入的回潮，值守恒：
+- 颜色 34：--hf-overlay-white-2/3/4/5/6/9 ×27、--hf-overlay-black-7/9/13 ×4、
+  --hf-white ×2（含 fallback 内 var(--hf-text, #fff)→var(--hf-text, var(--hf-white))
+  安全替换 1 处，首参名不同、计算值不变）
+- 间距 8：--hf-s-xs ×7 + --hf-s-xxs ×1（PhotoDiaryPanel）
+- 缓动 1：--hf-ease-in-out（SeasonMoodBackdrop）
+
+实战发现并处置 --bg-surface 翻转雷区（本波核心）：
+- 该令牌 :root 定义 rgba(255,255,255,0.03)，但 style.ts deriveVars 内联
+  colors.bgSecondary（默认包 #141218）、浅底包硬编码 rgba(255,255,255,0.5)
+  ⇒ 三条运行时路径全不守恒 ⇒ 颜色脚本误收 7 处，全部回滚保留字面量
+  （对齐第十九波「三查」结论：deriveVars/LIGHT_FLIP 翻转且值不同 ⇒ 字面量永久保留）
+
+脚本加固（防复发）：
+- rewrite-color-tokens.cjs：新增 buildFlippedTokens() 运行时推导 style.ts
+  翻转集并过滤 VALUE_MAP（可用同值色值 50→38，翻转排除 23 个令牌）
+- rewrite-ease-tokens.cjs：移植颜色脚本 enclosingVarName 自引用保护，
+  防 var(--hf-ease-base, var(--hf-ease-base)) 循环引用（BaziPanel 1 处已恢复 HEAD 原样）
+
+验证链：独立核验器 _verify_wave22.py（var() 展开 + 结构化 canonical 逐 token
+值守恒比对）43/43 行对全过、0 孤儿、0 自引用、0 未归一；numstat(minimal)
++43/-43；花括号/行数守恒；eslint 0 error；三门禁（循环/接线/UTC）全过。
+
+警示（未动，非己勿动）：他人 158 个并发 dirty 文件中有 107 处新增
+var(--bg-surface)（63 处由 rgba(255,255,255,0.03) 换得），一旦提交将造成
+默认主题叠加混合丢失与浅底包 3%→50% 的视觉变化，建议后续波次统一回滚。

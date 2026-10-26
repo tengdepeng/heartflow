@@ -70,21 +70,21 @@
           v-for="clause in clausesByChapter(chapter)"
           :key="clause.id"
           class="cep-clause"
-          :class="{ 'is-system': isSystem(clause), 'is-repealed': clause.status === 'repealed' }"
+          :class="{ 'is-system': isKernel(clause), 'is-repealed': clause.status === 'repealed' }"
         >
           <div class="cep-clause-head">
             <span class="cep-clause-number">第{{ clause.number }}条</span>
             <span class="cep-clause-status" :class="`st-${clause.status}`">{{ statusLabel(clause.status) }}</span>
             <span class="cep-clause-severity" :class="`sv-${clause.severity}`">{{ severityLabel(clause.severity) }}</span>
-            <span v-if="isSystem(clause)" class="cep-clause-system">系统</span>
+            <span v-if="isKernel(clause)" class="cep-clause-system">内核</span>
             <div class="cep-clause-actions">
-              <button v-if="!isSystem(clause)" class="cep-btn cep-btn-sm" @click="startEdit(clause)">编辑</button>
+              <button v-if="!isKernel(clause)" class="cep-btn cep-btn-sm" @click="startEdit(clause)">编辑</button>
               <button
-                v-if="!isSystem(clause) && clause.status !== 'repealed'"
+                v-if="!isKernel(clause) && clause.status !== 'repealed'"
                 class="cep-btn cep-btn-sm cep-btn-warn"
                 @click="handleRepeal(clause.id)"
               >废止</button>
-              <button v-if="!isSystem(clause)" class="cep-btn cep-btn-sm cep-btn-danger" @click="handleRemove(clause.id)">删除</button>
+              <button v-if="!isKernel(clause)" class="cep-btn cep-btn-sm cep-btn-danger" @click="handleRemove(clause.id)">删除</button>
             </div>
           </div>
           <div class="cep-clause-title">{{ clause.title }}</div>
@@ -174,7 +174,7 @@
 
 <script setup lang="ts">
 import { ref, computed } from 'vue'
-import { useClauseEditor } from '../modules/constitution/clause-editor'
+import { useClauseEditor, KERNEL_CLAUSE_NUMBERS } from '../modules/constitution/clause-editor'
 import type { Clause, ClauseSeverity } from '../modules/constitution/clause-editor'
 
 const {
@@ -240,8 +240,17 @@ function clausesByChapter(chapter: string): Clause[] {
   return clauses.value.filter((c) => c.chapter === chapter).sort((a, b) => a.order - b.order)
 }
 
-function isSystem(c: Clause): boolean {
-  return c.type === 'core' && c.severity === 'constitutional'
+/**
+ * 是否内核条款（不可编辑 / 删除）。
+ *
+ * ⚠️ 判据必须与引擎 `clause-editor.ts` 的保护逻辑**同源**：
+ * 引擎的 `updateClause` / `removeClause` 都以 `KERNEL_CLAUSE_NUMBERS`（编号 1-2）为准。
+ * 若这里改用 `type === 'core' && severity === 'constitutional'` 自成一套，
+ * 就会出现「界面允许点编辑、引擎静默拒绝」的口径分裂（用户点了没反应也不知道原因），
+ * 反之也可能把引擎保护不了的条款误标成内核。故直接复用同一常量。
+ */
+function isKernel(c: Clause): boolean {
+  return KERNEL_CLAUSE_NUMBERS.has(c.number)
 }
 
 // ---- 编辑 ----
@@ -353,20 +362,20 @@ function conflictSeverityLabel(s: string): string {
 
 <style scoped>
 .cep-panel {
-  margin-top: 40px;
-  padding: 20px 22px;
-  border-radius: 16px;
+  margin-top: var(--hf-s-4xl);
+  padding: var(--hf-s-xl) var(--hf-s-xl);
+  border-radius: var(--hf-r-lg);
   border: 1px solid rgba(var(--accent-rgb), 0.14);
   background: rgba(var(--bg-card-rgb), 0.35);
 }
 
 .cep-header {
-  margin-bottom: 16px;
+  margin-bottom: var(--hf-s-lg);
 }
 
 .cep-title {
-  margin: 0 0 4px;
-  font-size: 16px;
+  margin: 0 0 var(--hf-s-xs);
+  font-size: var(--hf-f-md);
   font-weight: 600;
   color: var(--accent);
   font-family: var(--font-heading-zh);
@@ -374,7 +383,7 @@ function conflictSeverityLabel(s: string): string {
 }
 
 .cep-subtitle {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--text-primary-rgb), 0.45);
 }
 
@@ -382,15 +391,15 @@ function conflictSeverityLabel(s: string): string {
 .cep-stats {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-  margin-bottom: 16px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-lg);
 }
 
 .cep-stat {
   flex: 1;
   min-width: 90px;
-  padding: 12px 10px;
-  border-radius: 10px;
+  padding: var(--hf-s-md) var(--hf-s-sm);
+  border-radius: var(--hf-r-md);
   background: rgba(var(--accent-rgb), 0.05);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
   text-align: center;
@@ -398,7 +407,7 @@ function conflictSeverityLabel(s: string): string {
 
 .cep-stat-num {
   display: block;
-  font-size: 20px;
+  font-size: var(--hf-f-xl);
   font-weight: 600;
   color: var(--accent);
   font-variant-numeric: tabular-nums;
@@ -406,8 +415,8 @@ function conflictSeverityLabel(s: string): string {
 
 .cep-stat-label {
   display: block;
-  margin-top: 4px;
-  font-size: 11px;
+  margin-top: var(--hf-s-xs);
+  font-size: var(--hf-f-xs);
   color: rgba(var(--text-primary-rgb), 0.5);
 }
 
@@ -419,17 +428,17 @@ function conflictSeverityLabel(s: string): string {
 /* ---- 选项卡 ---- */
 .cep-tabs {
   display: flex;
-  gap: 4px;
-  margin-bottom: 16px;
+  gap: var(--hf-s-xs);
+  margin-bottom: var(--hf-s-lg);
   border-bottom: 1px solid rgba(var(--accent-rgb), 0.1);
 }
 
 .cep-tab {
-  padding: 8px 18px;
+  padding: var(--hf-s-sm) var(--hf-s-lg);
   border: none;
   background: transparent;
   color: rgba(var(--text-primary-rgb), 0.5);
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
   border-bottom: 2px solid transparent;
@@ -449,17 +458,17 @@ function conflictSeverityLabel(s: string): string {
 .cep-add-form {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  margin-bottom: 20px;
-  padding: 14px;
-  border-radius: 12px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-xl);
+  padding: var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(var(--accent-rgb), 0.04);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
 }
 
 .cep-form-row {
   display: flex;
-  gap: 8px;
+  gap: var(--hf-s-sm);
   flex-wrap: wrap;
   align-items: center;
 }
@@ -467,10 +476,10 @@ function conflictSeverityLabel(s: string): string {
 .cep-input,
 .cep-textarea {
   font-family: inherit;
-  font-size: 13px;
-  padding: 8px 12px;
+  font-size: var(--hf-f-sm);
+  padding: var(--hf-s-sm) var(--hf-s-md);
   border: 1px solid rgba(var(--accent-rgb), 0.15);
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   background: var(--card-bg);
   color: var(--text-primary);
   outline: none;
@@ -492,10 +501,10 @@ function conflictSeverityLabel(s: string): string {
 /* ---- 按钮 ---- */
 .cep-btn {
   font-family: inherit;
-  font-size: 12px;
-  padding: 7px 14px;
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-sm) var(--hf-s-md);
   border: 1px solid rgba(var(--accent-rgb), 0.18);
-  border-radius: 8px;
+  border-radius: var(--hf-r-sm);
   background: transparent;
   color: rgba(var(--text-primary-rgb), 0.7);
   cursor: pointer;
@@ -542,43 +551,43 @@ function conflictSeverityLabel(s: string): string {
   align-items: center;
   justify-content: center;
   
-  padding: 4px 10px;
-  font-size: 11px;
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  font-size: var(--hf-f-xs);
 
-  min-height: 26px;
+  min-height: var(--hf-ctrl-mini);
 }
 
 /* ---- 章节 ---- */
 .cep-chapter {
-  margin-bottom: 16px;
+  margin-bottom: var(--hf-s-lg);
 }
 
 .cep-chapter-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 8px;
+  margin-bottom: var(--hf-s-sm);
 }
 
 .cep-chapter-name {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-weight: 600;
   color: var(--text-primary);
   font-family: var(--font-heading-zh);
 }
 
 .cep-chapter-count {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--text-primary-rgb), 0.45);
 }
 
 /* ---- 条款卡片 ---- */
 .cep-clause {
-  padding: 12px 14px;
-  border-radius: 10px;
+  padding: var(--hf-s-md) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(var(--bg-card-rgb), 0.3);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
-  margin-bottom: 8px;
+  margin-bottom: var(--hf-s-sm);
   transition: all 0.2s;
 }
 
@@ -598,12 +607,12 @@ function conflictSeverityLabel(s: string): string {
 .cep-clause-head {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--hf-s-sm);
   flex-wrap: wrap;
 }
 
 .cep-clause-number {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-weight: 600;
   color: var(--accent);
   font-family: var(--font-heading-zh);
@@ -611,9 +620,9 @@ function conflictSeverityLabel(s: string): string {
 
 .cep-clause-status,
 .cep-clause-severity {
-  font-size: 10px;
-  padding: 2px 8px;
-  border-radius: 999px;
+  font-size: var(--hf-f-micro);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
   letter-spacing: 0.3px;
 }
 
@@ -628,9 +637,9 @@ function conflictSeverityLabel(s: string): string {
 .cep-clause-severity.sv-guideline { background: rgba(180, 180, 190, 0.1); color: #9a9aa6; }
 
 .cep-clause-system {
-  font-size: 10px;
-  padding: 2px 8px;
-  border-radius: 999px;
+  font-size: var(--hf-f-micro);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
   background: rgba(212, 180, 100, 0.12);
   color: #d4b464;
   border: 1px solid rgba(212, 180, 100, 0.2);
@@ -639,20 +648,20 @@ function conflictSeverityLabel(s: string): string {
 .cep-clause-actions {
   margin-left: auto;
   display: flex;
-  gap: 4px;
+  gap: var(--hf-s-xs);
 }
 
 .cep-clause-title {
-  margin: 8px 0 0;
-  font-size: 14px;
+  margin: var(--hf-s-sm) 0 0;
+  font-size: var(--hf-f-base);
   font-weight: 600;
   color: var(--text-primary);
   font-family: var(--font-heading-zh);
 }
 
 .cep-clause-content {
-  margin: 4px 0 0;
-  font-size: 13px;
+  margin: var(--hf-s-xs) 0 0;
+  font-size: var(--hf-f-sm);
   line-height: 1.7;
   color: rgba(var(--text-primary-rgb), 0.75);
 }
@@ -660,39 +669,39 @@ function conflictSeverityLabel(s: string): string {
 .cep-edit-form {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  margin-top: 10px;
-  padding: 10px;
-  border-radius: 8px;
+  gap: var(--hf-s-sm);
+  margin-top: var(--hf-s-sm);
+  padding: var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
   background: rgba(var(--accent-rgb), 0.04);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
 }
 
 /* ---- 修订案 ---- */
 .cep-amendment {
-  padding: 12px 14px;
-  border-radius: 10px;
+  padding: var(--hf-s-md) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(var(--bg-card-rgb), 0.3);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
-  margin-bottom: 8px;
+  margin-bottom: var(--hf-s-sm);
 }
 
 .cep-amendment-head {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .cep-amendment-title {
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   font-weight: 500;
   color: var(--text-primary);
 }
 
 .cep-amendment-status {
-  font-size: 10px;
-  padding: 2px 8px;
-  border-radius: 999px;
+  font-size: var(--hf-f-micro);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
   letter-spacing: 0.3px;
 }
 
@@ -704,46 +713,46 @@ function conflictSeverityLabel(s: string): string {
 .cep-amendment-status.st-enacted { background: rgba(138, 154, 122, 0.14); color: #8a9a7a; }
 
 .cep-amendment-desc {
-  margin: 8px 0 0;
-  font-size: 12px;
+  margin: var(--hf-s-sm) 0 0;
+  font-size: var(--hf-f-xs);
   line-height: 1.6;
   color: rgba(var(--text-primary-rgb), 0.65);
 }
 
 .cep-amendment-meta {
   display: flex;
-  gap: 14px;
-  margin-top: 6px;
-  font-size: 11px;
+  gap: var(--hf-s-md);
+  margin-top: var(--hf-s-xs);
+  font-size: var(--hf-f-xs);
   color: rgba(var(--text-primary-rgb), 0.45);
 }
 
 .cep-amendment-actions {
   display: flex;
-  gap: 6px;
-  margin-top: 10px;
+  gap: var(--hf-s-xs);
+  margin-top: var(--hf-s-sm);
 }
 
 /* ---- 冲突 ---- */
 .cep-conflict {
-  padding: 12px 14px;
-  border-radius: 10px;
+  padding: var(--hf-s-md) var(--hf-s-md);
+  border-radius: var(--hf-r-md);
   background: rgba(200, 120, 100, 0.04);
   border: 1px solid rgba(200, 120, 100, 0.12);
-  margin-bottom: 8px;
+  margin-bottom: var(--hf-s-sm);
 }
 
 .cep-conflict-head {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 
 .cep-conflict-type,
 .cep-conflict-severity {
-  font-size: 10px;
-  padding: 2px 8px;
-  border-radius: 999px;
+  font-size: var(--hf-f-micro);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
   letter-spacing: 0.3px;
 }
 
@@ -756,26 +765,26 @@ function conflictSeverityLabel(s: string): string {
 .cep-conflict-severity.cs-minor { background: rgba(138, 154, 122, 0.12); color: #8a9a7a; }
 
 .cep-conflict-desc {
-  margin: 8px 0 0;
-  font-size: 13px;
+  margin: var(--hf-s-sm) 0 0;
+  font-size: var(--hf-f-sm);
   line-height: 1.6;
   color: rgba(var(--text-primary-rgb), 0.75);
 }
 
 .cep-conflict-suggestion {
-  margin: 4px 0 0;
-  font-size: 12px;
+  margin: var(--hf-s-xs) 0 0;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--text-primary-rgb), 0.5);
 }
 
 /* ---- 空状态 ---- */
 .cep-empty {
   text-align: center;
-  padding: 24px 12px;
-  font-size: 12px;
+  padding: var(--hf-s-2xl) var(--hf-s-md);
+  font-size: var(--hf-f-xs);
   color: rgba(var(--text-primary-rgb), 0.4);
   border: 1px dashed rgba(var(--accent-rgb), 0.12);
-  border-radius: 10px;
+  border-radius: var(--hf-r-md);
 }
 
 .cep-empty-ok {
@@ -785,7 +794,7 @@ function conflictSeverityLabel(s: string): string {
 
 @media (max-width: 639px) {
   .cep-stats {
-    gap: 6px;
+    gap: var(--hf-s-xs);
   }
   .cep-stat {
     min-width: 70px;

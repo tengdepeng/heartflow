@@ -1,0 +1,578 @@
+ M heartflow/project/frontend/src/App.vue
+ M heartflow/project/frontend/src/assets/layout-contract.css
+ M heartflow/project/frontend/src/components/AdvisorCelebrationPanel.vue
+ M heartflow/project/frontend/src/components/AdvisorDailyLifePanel.vue
+ M heartflow/project/frontend/src/components/AdvisorInteractionPanel.vue
+ M heartflow/project/frontend/src/components/AdvisorWitnessPanel.vue
+ M heartflow/project/frontend/src/components/AlmanacCalendar.vue
+ M heartflow/project/frontend/src/components/AnchorJournalRetroPanel.vue
+ M heartflow/project/frontend/src/components/AssociationArchivePanel.vue
+ M heartflow/project/frontend/src/components/Astrolabe.vue
+ M heartflow/project/frontend/src/components/AstronomyCalendarPanel.vue
+ M heartflow/project/frontend/src/components/AstronomyPanel.vue
+ M heartflow/project/frontend/src/components/AuditTimelinePanel.vue
+ M heartflow/project/frontend/src/components/BaziPanel.vue
+ M heartflow/project/frontend/src/components/BookRecommendationsPanel.vue
+ M heartflow/project/frontend/src/components/BookReviewsPanel.vue
+ M heartflow/project/frontend/src/components/BudgetPanel.vue
+ M heartflow/project/frontend/src/components/CalendarDisplayPrefsPanel.vue
+ M heartflow/project/frontend/src/components/CalendarView.vue
+ M heartflow/project/frontend/src/components/CapsuleArchivePanel.vue
+ M heartflow/project/frontend/src/components/CareerArchivePanel.vue
+ M heartflow/project/frontend/src/components/CareerSimulatorPanel.vue
+ M heartflow/project/frontend/src/components/CareerVisualizationPanel.vue
+ M heartflow/project/frontend/src/components/ClarionStatsPanel.vue
+ M heartflow/project/frontend/src/components/ClauseEditorPanel.vue
+ M heartflow/project/frontend/src/components/ClepsydraPanel.vue
+ M heartflow/project/frontend/src/components/ConstitutionBridgePanel.vue
+ M heartflow/project/frontend/src/components/ConstitutionPanel.vue
+ M heartflow/project/frontend/src/components/CraftBridgePanel.vue
+ M heartflow/project/frontend/src/components/CreditCardPanel.vue
+ M heartflow/project/frontend/src/components/CrystalDetail.vue
+ M heartflow/project/frontend/src/components/CustomHanziPanel.vue
+ M heartflow/project/frontend/src/components/DailyRecommendationPanel.vue
+ M heartflow/project/frontend/src/components/DailyWordPanel.vue
+ M heartflow/project/frontend/src/components/DecisionWheelPanel.vue
+ M heartflow/project/frontend/src/components/DeskSpaces.vue
+ M heartflow/project/frontend/src/components/EtymologyNetworkPanel.vue
+ M heartflow/project/frontend/src/components/EventLinkagePanel.vue
+ M heartflow/project/frontend/src/components/ExerciseTrackerPanel.vue
+ M heartflow/project/frontend/src/components/FinanceAnalysisPanel.vue
+ M heartflow/project/frontend/src/components/FlipBookPanel.vue
+ M heartflow/project/frontend/src/components/GardenHealthPanel.vue
+ M heartflow/project/frontend/src/components/GardenNarrativePanel.vue
+ M heartflow/project/frontend/src/components/GlobalDropDrawer.vue
+ M heartflow/project/frontend/src/components/Globe3D.vue
+ M heartflow/project/frontend/src/components/GoalGrowthStateMachinePanel.vue
+ M heartflow/project/frontend/src/components/GoalProgressPanel.vue
+ M heartflow/project/frontend/src/components/GradientEditor.vue
+ M heartflow/project/frontend/src/components/GreetingWidgetPanel.vue
+ M heartflow/project/frontend/src/components/GuardArchivePanel.vue
+ M heartflow/project/frontend/src/components/HabitPredictArchivePanel.vue
+ M heartflow/project/frontend/src/components/HabitPredictorPanel.vue
+ M heartflow/project/frontend/src/components/HabitReviewPanel.vue
+ M heartflow/project/frontend/src/components/HanziLookupPanel.vue
+ M heartflow/project/frontend/src/components/HealthAnalysisPanel.vue
+ M heartflow/project/frontend/src/components/HealthReportPanel.vue
+ M heartflow/project/frontend/src/components/ImmersiveReaderPanel.vue
+ M heartflow/project/frontend/src/components/InfluenceAnalysisPanel.vue
+ M heartflow/project/frontend/src/components/InvestmentPanel.vue
+ M heartflow/project/frontend/src/components/LanguageSettingsPanel.vue
+ M heartflow/project/frontend/src/components/LearningPathPanel.vue
+ M heartflow/project/frontend/src/components/LightGardenPanel.vue
+ M heartflow/project/frontend/src/components/LightStreakPanel.vue
+ M heartflow/project/frontend/src/components/LinkedItemsPanel.vue
+ M heartflow/project/frontend/src/components/LoanPanel.vue
+ M heartflow/project/frontend/src/components/LongPressSpeedPanel.vue
+ M heartflow/project/frontend/src/components/MedicationPanel.vue
+ M heartflow/project/frontend/src/components/MemoryArchivePanel.vue
+ M heartflow/project/frontend/src/components/MeridianCheckPanel.vue
+ M heartflow/project/frontend/src/components/MetricTrendsPanel.vue
+ M heartflow/project/frontend/src/components/MirrorDeepPanel.vue
+ M heartflow/project/frontend/src/components/MirrorDialogue.vue
+ M heartflow/project/frontend/src/components/MirrorSelf.vue
+ M heartflow/project/frontend/src/components/NetAssetPanel.vue
+ M heartflow/project/frontend/src/components/NoteHealthArchivePanel.vue
+ M heartflow/project/frontend/src/components/NoteSearchPanel.vue
+ M heartflow/project/frontend/src/components/OrchestrationPanel.vue
+ M heartflow/project/frontend/src/components/PerceptionCompliancePanel.vue
+ M heartflow/project/frontend/src/components/PersonalSafetyPanel.vue
+ M heartflow/project/frontend/src/components/PersonalityModelPanel.vue
+ M heartflow/project/frontend/src/components/PhotoDiaryPanel.vue
+ M heartflow/project/frontend/src/components/PhotoTile.vue
+ M heartflow/project/frontend/src/components/PlayArchivePanel.vue
+ M heartflow/project/frontend/src/components/PlayBridgePanel.vue
+ M heartflow/project/frontend/src/components/PrivacyDashboardPanel.vue
+ M heartflow/project/frontend/src/components/PublishPipelinePanel.vue
+ M heartflow/project/frontend/src/components/QuickCapture.vue
+ M heartflow/project/frontend/src/components/QuickEntryPanel.vue
+ M heartflow/project/frontend/src/components/ReadingCalendarPanel.vue
+ M heartflow/project/frontend/src/components/ReadingChallengesPanel.vue
+ M heartflow/project/frontend/src/components/RecoveryOptimizerPanel.vue
+ M heartflow/project/frontend/src/components/RenovationArchivePanel.vue
+ M heartflow/project/frontend/src/components/RewardLedgerPanel.vue
+ M heartflow/project/frontend/src/components/RoomAppearancePopover.vue
+ M heartflow/project/frontend/src/components/RoomSettingsPanel.vue
+ M heartflow/project/frontend/src/components/RootNarrativeArchivePanel.vue
+ M heartflow/project/frontend/src/components/RootVisualizationPanel.vue
+ M heartflow/project/frontend/src/components/SavingPlanPanel.vue
+ M heartflow/project/frontend/src/components/SeasonalBridgePanel.vue
+ M heartflow/project/frontend/src/components/SeasonalHealthPanel.vue
+ M heartflow/project/frontend/src/components/SeasonalYearOverviewPanel.vue
+ M heartflow/project/frontend/src/components/SensorIntegrationPanel.vue
+ M heartflow/project/frontend/src/components/ShelfGridPanel.vue
+ M heartflow/project/frontend/src/components/ShichenYiJiPanel.vue
+ M heartflow/project/frontend/src/components/SkillGapArchivePanel.vue
+ M heartflow/project/frontend/src/components/SkillGapVisualizationPanel.vue
+ M heartflow/project/frontend/src/components/SkyGazePanel.vue
+ M heartflow/project/frontend/src/components/StandbyScenePanel.vue
+ M heartflow/project/frontend/src/components/StarChart.vue
+ M heartflow/project/frontend/src/components/StargazingSpotsPanel.vue
+ M heartflow/project/frontend/src/components/TimeBlockPanel.vue
+ M heartflow/project/frontend/src/components/TimeCorridor.vue
+ M heartflow/project/frontend/src/components/TimeLensPanel.vue
+ M heartflow/project/frontend/src/components/TimerControls.vue
+ M heartflow/project/frontend/src/components/TransitionRecommendPanel.vue
+ M heartflow/project/frontend/src/components/WellnessPlanPanel.vue
+ M heartflow/project/frontend/src/components/WidgetCard.vue
+ M heartflow/project/frontend/src/components/WorkRhythmPanel.vue
+ M heartflow/project/frontend/src/components/WorklogRewardPanel.vue
+ M heartflow/project/frontend/src/components/__tests__/AlmanacCalendar.test.ts
+ M heartflow/project/frontend/src/components/__tests__/AstronomyCalendarPanel.test.ts
+ M heartflow/project/frontend/src/components/__tests__/CalendarDisplayPrefsPanel.test.ts
+ M heartflow/project/frontend/src/components/__tests__/CalendarView.test.ts
+ M heartflow/project/frontend/src/components/__tests__/ClauseEditorPanel.test.ts
+ M heartflow/project/frontend/src/components/__tests__/GlowOverlay.test.ts
+ M heartflow/project/frontend/src/components/__tests__/MedicationPanel.test.ts
+ M heartflow/project/frontend/src/components/__tests__/PhotoDiaryPanel.test.ts
+ M heartflow/project/frontend/src/components/__tests__/SymptomPanel.test.ts
+ M heartflow/project/frontend/src/components/craft/craft-shared.css
+ M heartflow/project/frontend/src/components/data-sovereignty/HallExitTransition.vue
+ M heartflow/project/frontend/src/components/external-room/AIModelSettings.vue
+ M heartflow/project/frontend/src/components/external-room/CloudSync.vue
+ M heartflow/project/frontend/src/components/external-room/PromptTemplates.vue
+ M heartflow/project/frontend/src/components/external-room/RankChannel.vue
+ M heartflow/project/frontend/src/components/external-room/SkillChannel.vue
+ M heartflow/project/frontend/src/components/home/Bedroom.vue
+ M heartflow/project/frontend/src/components/home/ClosetRoom.vue
+ M heartflow/project/frontend/src/components/home/DiningRoom.vue
+ M heartflow/project/frontend/src/components/home/Hallway.vue
+ M heartflow/project/frontend/src/components/home/LivingRoom.vue
+ M heartflow/project/frontend/src/components/home/StorageRoom.vue
+ M heartflow/project/frontend/src/components/knowledge-tower/knowledge-shared.css
+ M heartflow/project/frontend/src/components/knowledge/StarMap3D.vue
+ M heartflow/project/frontend/src/components/safety/UnlockGate.vue
+ M heartflow/project/frontend/src/components/ui/BaseTabs.vue
+ M heartflow/project/frontend/src/engine/__tests__/constitution-effects.test.ts
+ M heartflow/project/frontend/src/engine/__tests__/tauri-bridge.test.ts
+ M heartflow/project/frontend/src/engine/automation.ts
+ M heartflow/project/frontend/src/engine/compliance-gate.ts
+ M heartflow/project/frontend/src/engine/constitution-effect.ts
+ M heartflow/project/frontend/src/engine/constitution-effects.ts
+ M heartflow/project/frontend/src/engine/storage/advisor.ts
+ M heartflow/project/frontend/src/engine/storage/carrier.ts
+ M heartflow/project/frontend/src/engine/storage/crystal.ts
+ M heartflow/project/frontend/src/engine/storage/session.ts
+ M heartflow/project/frontend/src/modules/almanac/__tests__/calendar.test.ts
+ M heartflow/project/frontend/src/modules/almanac/calendar.ts
+ M heartflow/project/frontend/src/modules/anchor/__tests__/journal-context.test.ts
+ M heartflow/project/frontend/src/modules/anchor/__tests__/photo-diary-analytics.test.ts
+ M heartflow/project/frontend/src/modules/anchor/__tests__/photo-diary.test.ts
+ M heartflow/project/frontend/src/modules/anchor/index.ts
+ M heartflow/project/frontend/src/modules/anchor/photo-diary-analytics.ts
+ M heartflow/project/frontend/src/modules/anchor/photo-diary.ts
+ M heartflow/project/frontend/src/modules/astrolabe/Astrolabe.vue
+ M heartflow/project/frontend/src/modules/astrolabe/useAstrolabe.ts
+ M heartflow/project/frontend/src/modules/calendar-prefs/__tests__/calendar-prefs.test.ts
+ M heartflow/project/frontend/src/modules/calendar-prefs/calendar-prefs.ts
+ M heartflow/project/frontend/src/modules/canvas/components/CanvasCarrier.vue
+ M heartflow/project/frontend/src/modules/canvas/crystalMotifs.ts
+ M heartflow/project/frontend/src/modules/constitution/__tests__/clause-editor.test.ts
+ M heartflow/project/frontend/src/modules/constitution/__tests__/effect-consumer-map.test.ts
+ M heartflow/project/frontend/src/modules/constitution/__tests__/p25-constitution.test.ts
+ M heartflow/project/frontend/src/modules/constitution/clause-editor.ts
+ M heartflow/project/frontend/src/modules/constitution/compliance-baseline.ts
+ M heartflow/project/frontend/src/modules/data-sovereignty/__tests__/useCrossDevice.test.ts
+ M heartflow/project/frontend/src/modules/home/HomeRoomPanel.vue
+ M heartflow/project/frontend/src/modules/launcher/Launcher.vue
+ M heartflow/project/frontend/src/modules/launcher/LauncherSpace.vue
+ M heartflow/project/frontend/src/modules/light/__tests__/light-insight.test.ts
+ M heartflow/project/frontend/src/modules/light/light-body-sync.ts
+ M heartflow/project/frontend/src/modules/light/light-checkin.ts
+ M heartflow/project/frontend/src/modules/light/light-insight.ts
+ M heartflow/project/frontend/src/modules/light/light-journey.ts
+ M heartflow/project/frontend/src/modules/recall/__tests__/recall.test.ts
+ M heartflow/project/frontend/src/modules/study/__tests__/index.test.ts
+ M heartflow/project/frontend/src/modules/study/index.ts
+ M heartflow/project/frontend/src/modules/timeline/river.test.ts
+ M heartflow/project/frontend/src/stores/advisor.ts
+ M heartflow/project/frontend/src/stores/timer.ts
+ M heartflow/project/frontend/src/utils/image.ts
+ M heartflow/project/frontend/src/utils/markdown.ts
+ M heartflow/project/frontend/src/views/AssociationGraph.vue
+ M heartflow/project/frontend/src/views/BodyGreenhouse.vue
+ M heartflow/project/frontend/src/views/BodyWisdom.vue
+ M heartflow/project/frontend/src/views/Capsule.vue
+ M heartflow/project/frontend/src/views/Career.vue
+ M heartflow/project/frontend/src/views/CarrierEditor.vue
+ M heartflow/project/frontend/src/views/Constitution.vue
+ M heartflow/project/frontend/src/views/DailyAnchor.vue
+ M heartflow/project/frontend/src/views/DataAsset.vue
+ M heartflow/project/frontend/src/views/Dictionary.vue
+ M heartflow/project/frontend/src/views/DisciplineWorkshop.vue
+ M heartflow/project/frontend/src/views/EmotionGarden.vue
+ M heartflow/project/frontend/src/views/Home.vue
+ M heartflow/project/frontend/src/views/HomeSpace.vue
+ M heartflow/project/frontend/src/views/InteractionConfig.vue
+ M heartflow/project/frontend/src/views/MaterialWorkshop.vue
+ M heartflow/project/frontend/src/views/ParallelWorld.vue
+ M heartflow/project/frontend/src/views/PlayGallery.vue
+ M heartflow/project/frontend/src/views/PluginMarket.vue
+ M heartflow/project/frontend/src/views/Plugins.vue
+ M heartflow/project/frontend/src/views/RelationHall.vue
+ M heartflow/project/frontend/src/views/RootGarden.vue
+ M heartflow/project/frontend/src/views/Sanctuary.vue
+ M heartflow/project/frontend/src/views/SeasonalRituals.vue
+ M heartflow/project/frontend/src/views/Settings.vue
+ M heartflow/project/frontend/src/views/Study.vue
+ M heartflow/project/frontend/src/views/Timeline.vue
+ M heartflow/project/frontend/src/views/Touchpoints.vue
+ M heartflow/project/frontend/src/views/TransformGallery.vue
+ M heartflow/project/frontend/src/views/Visitor.vue
+ M heartflow/project/frontend/src/views/WordMirror.vue
+ M heartflow/project/frontend/src/views/WorkLog.vue
+ M heartflow/project/frontend/src/views/WorldLife.vue
+ M heartflow/project/frontend/src/views/__tests__/SeasonalRituals.test.ts
+ M heartflow/project/src-tauri/Cargo.lock
+?? heartflow/audit/
+?? heartflow/project/frontend/.apk-probe/CalendarDB.db
+?? heartflow/project/frontend/.apk-probe/ConstellationDatabase.csv
+?? heartflow/project/frontend/.apk-probe/Data_Asteroid.csv
+?? heartflow/project/frontend/.apk-probe/Data_Asteroid_Priority.csv
+?? heartflow/project/frontend/.apk-probe/Data_Constellation_Content.csv
+?? heartflow/project/frontend/.apk-probe/Data_Constellation_Line_hygdata.csv
+?? heartflow/project/frontend/.apk-probe/Data_GreekLetter.csv
+?? heartflow/project/frontend/.apk-probe/Data_HygStarDescription.csv
+?? heartflow/project/frontend/.apk-probe/Data_HygStarMyth.csv
+?? heartflow/project/frontend/.apk-probe/Data_Name_SPEC.csv
+?? heartflow/project/frontend/.apk-probe/Data_Repetitive_ID.csv
+?? heartflow/project/frontend/.apk-probe/Data_SolarSystem.csv
+?? heartflow/project/frontend/.apk-probe/Data_SolarTerm.csv
+?? heartflow/project/frontend/.apk-probe/Data_Xingguan.csv
+?? heartflow/project/frontend/.apk-probe/Data_XingguanDescription.csv
+?? heartflow/project/frontend/.apk-probe/Data_XingguanMyth.csv
+?? heartflow/project/frontend/.apk-probe/Data_XingguanOLD.csv
+?? heartflow/project/frontend/.apk-probe/Data_Xingxiu.csv
+?? heartflow/project/frontend/.apk-probe/Data_XxStar.csv
+?? heartflow/project/frontend/.apk-probe/Data_XxStarDescription.csv
+?? heartflow/project/frontend/.apk-probe/Data_XxStarMyth.csv
+?? heartflow/project/frontend/.apk-probe/Data_XxStarXiugai.csv
+?? heartflow/project/frontend/.apk-probe/Data_hygdata_v37.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__1.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__10.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__100.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__101.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__102.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__103.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__104.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__105.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__106.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__107.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__11.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__110.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__111.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__112.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__113.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__114.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__115.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__116.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__117.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__118.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__119.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__12.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__120.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__125.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__126.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__127.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__128.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__129.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__130.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__131.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__132.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__133.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__134.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__135.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__138.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__139.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__14.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__140.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__141.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__142.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__143.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__147.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__148.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__149.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__15.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__150.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__151.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__152.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__153.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__154.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__155.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__156.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__157.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__158.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__159.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__16.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__162.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__163.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__164.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__165.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__166.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__167.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__168.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__169.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__17.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__170.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__172.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__174.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__175.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__176.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__177.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__18.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__180.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__181.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__182.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__183.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__185.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__186.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__187.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__188.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__19.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__190.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__192.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__194.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__195.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__196.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__197.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__199.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__2.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__20.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__200.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__201.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__202.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__203.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__205.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__206.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__207.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__208.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__21.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__212.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__213.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__214.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__217.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__218.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__219.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__22.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__220.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__223.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__224.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__226.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__227.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__229.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__230.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__231.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__232.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__233.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__234.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__235.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__236.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__237.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__238.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__239.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__240.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__241.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__243.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__245.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__248.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__249.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__25.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__251.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__252.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__253.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__255.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__256.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__257.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__258.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__259.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__26.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__263.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__265.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__266.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__267.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__268.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__269.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__27.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__270.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__271.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__272.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__273.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__274.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__275.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__276.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__277.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__278.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__279.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__280.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__283.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__284.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__285.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__286.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__287.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__288.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__289.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__29.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__290.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__291.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__292.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__293.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__294.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__295.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__296.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__297.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__298.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__299.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__3.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__30.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__300.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__301.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__302.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__303.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__304.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__305.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__306.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__307.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__308.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__309.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__31.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__310.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__311.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__312.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__313.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__33.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__34.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__35.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__37.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__38.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__39.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__4.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__40.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__41.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__43.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__46.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__48.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__49.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__50.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__51.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__52.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__53.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__54.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__55.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__56.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__58.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__59.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__6.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__60.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__61.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__62.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__63.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__64.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__65.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__66.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__67.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__68.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__69.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__7.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__70.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__71.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__72.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__73.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__74.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__75.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__76.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__77.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__78.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__79.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__8.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__80.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__81.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__82.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__83.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__84.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__85.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__86.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__87.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__88.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__89.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__9.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__90.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__91.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__92.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__93.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__94.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__95.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__96.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__97.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__98.csv
+?? heartflow/project/frontend/.apk-probe/Xingguan_Line__99.csv
+?? heartflow/project/frontend/.apk-probe/_dbg_asteroid.test.ts
+?? heartflow/project/frontend/.apk-probe/_zip_entries.json
+?? heartflow/project/frontend/.apk-probe/_zip_entries_new.json
+?? heartflow/project/frontend/.apk-probe/analyze.py
+?? heartflow/project/frontend/.apk-probe/analyze_desc.py
+?? heartflow/project/frontend/.apk-probe/apks.json
+?? heartflow/project/frontend/.apk-probe/ar_XingguanDescription.csv
+?? heartflow/project/frontend/.apk-probe/ar_XingguanMyth.csv
+?? heartflow/project/frontend/.apk-probe/ar_Xingxiu.csv
+?? heartflow/project/frontend/.apk-probe/ar_open.json
+?? heartflow/project/frontend/.apk-probe/ar_zip.json
+?? heartflow/project/frontend/.apk-probe/asteroid_full.png
+?? heartflow/project/frontend/.apk-probe/asteroid_on.png
+?? heartflow/project/frontend/.apk-probe/build_asteroids.py
+?? heartflow/project/frontend/.apk-probe/build_stars.py
+?? heartflow/project/frontend/.apk-probe/build_western_content.py
+?? heartflow/project/frontend/.apk-probe/dbhead.json
+?? heartflow/project/frontend/.apk-probe/dex.json
+?? heartflow/project/frontend/.apk-probe/diag.py
+?? heartflow/project/frontend/.apk-probe/diag2.py
+?? heartflow/project/frontend/.apk-probe/diag3.py
+?? heartflow/project/frontend/.apk-probe/diag4.py
+?? heartflow/project/frontend/.apk-probe/diag5.py
+?? heartflow/project/frontend/.apk-probe/diag_xg_mapping.py
+?? heartflow/project/frontend/.apk-probe/explain_all.json
+?? heartflow/project/frontend/.apk-probe/fetch_assets.py
+?? heartflow/project/frontend/.apk-probe/fetch_big.py
+?? heartflow/project/frontend/.apk-probe/fetch_db.py
+?? heartflow/project/frontend/.apk-probe/fetch_missing.py
+?? heartflow/project/frontend/.apk-probe/gen_civ.py
+?? heartflow/project/frontend/.apk-probe/gen_explain.py
+?? heartflow/project/frontend/.apk-probe/gen_explain2.py
+?? heartflow/project/frontend/.apk-probe/gen_explain3.py
+?? heartflow/project/frontend/.apk-probe/litepal.json
+?? heartflow/project/frontend/.apk-probe/m1.json
+?? heartflow/project/frontend/.apk-probe/mcp_probe.py
+?? heartflow/project/frontend/.apk-probe/mine_apk.py
+?? heartflow/project/frontend/.apk-probe/solarterm.json
+?? heartflow/project/frontend/.apk-probe/tools_list.json
+?? heartflow/project/frontend/.apk-probe/western_content_on.png
+?? heartflow/project/frontend/.apk-probe/western_content_on_panel.png
+?? heartflow/project/frontend/.apk-probe/western_on.png
+?? heartflow/project/frontend/.apk-probe/wnl_chinaHistoryEvent.json
+?? heartflow/project/frontend/.apk-probe/wnl_data.json
+?? heartflow/project/frontend/.apk-probe/wnl_shiChenHealth.json
+?? heartflow/project/frontend/.apk-probe/xingguan.json
+?? heartflow/project/frontend/.lunar-src/
+?? heartflow/project/frontend/.probe-layout-real.report.json
+?? heartflow/project/frontend/.probe-real.report.json
+?? heartflow/project/frontend/.probe-visible.report.json
+?? heartflow/project/frontend/docs/class-diagram.mermaid
+?? heartflow/project/frontend/docs/sequence-diagram.mermaid
+?? heartflow/project/frontend/docs/system_design.md
+?? "heartflow/project/frontend/docs/\347\233\270\345\206\214\346\250\241\345\235\227\345\274\200\345\217\221\350\277\233\345\272\246-2026-10-22.md"
+?? heartflow/project/frontend/src/components/PhotoDetailPanel.vue
+?? heartflow/project/frontend/src/components/PhotoDiaryDock.vue
+?? heartflow/project/frontend/src/components/PhotoDuplicatesView.vue
+?? heartflow/project/frontend/src/components/PhotoStorageView.vue
+?? heartflow/project/frontend/src/components/__tests__/StarChart.asteroid.test.ts
+?? heartflow/project/frontend/src/components/__tests__/StarChart.western-content.test.ts
+?? heartflow/project/frontend/src/modules/anchor/__tests__/qa-w1-adversarial.test.ts
+?? heartflow/project/frontend/src/modules/anchor/__tests__/t062-qa-verify.test.ts
+?? heartflow/project/frontend/src/modules/canvas/__tests__/crystal-motifs-security.test.ts
+?? heartflow/project/frontend/src/modules/civilization/__tests__/asteroid-data.test.ts
+?? heartflow/project/frontend/src/modules/civilization/__tests__/western-constellation-content.test.ts
+?? heartflow/project/frontend/src/modules/civilization/asteroid-data.ts
+?? heartflow/project/frontend/src/modules/civilization/western-constellation-content.ts
+?? heartflow/project/frontend/src/utils/__tests__/html.test.ts
+?? heartflow/project/frontend/src/utils/__tests__/markdown-security.test.ts
+?? heartflow/project/frontend/src/utils/html.ts

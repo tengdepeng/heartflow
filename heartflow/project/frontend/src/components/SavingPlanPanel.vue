@@ -291,14 +291,14 @@ function onRemove(id: string): void {
   background: #101310; border: 1px solid #2b3129; border-radius: var(--hf-r-xs);
   font-size: var(--hf-f-micro); color: #6b7563; cursor: pointer;
 }
-.sv-week.on { background: #6b9fc4; color: #0d1216; border-color: #6b9fc4; }
+.sv-week.on { background: var(--accent-blue); color: #0d1216; border-color: var(--accent-blue); }
 .sv-week.next { border-color: #e8c060; color: #e8c060; font-weight: var(--hf-fw-bold); }
 .sv-week:hover:not(.on) { border-color: #4a5243; }
 
 .sv-deposit { display: flex; gap: var(--hf-s-sm); margin-top: var(--hf-s-xs); flex-wrap: wrap; }
 .sv-logs { margin-top: var(--hf-s-sm); font-size: var(--hf-f-xs); }
 .sv-logs-t { color: #8a9a7a; margin-right: var(--hf-s-xs); }
-.sv-log-toggle { background: none; border: none; color: #6b9fc4; cursor: pointer; font-size: var(--hf-f-xs); padding: 0; }
+.sv-log-toggle { background: none; border: none; color: var(--accent-blue); cursor: pointer; font-size: var(--hf-f-xs); padding: 0; }
 .sv-log-list { margin: var(--hf-s-xs) 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: var(--hf-s-xxs); }
 .sv-log-list li { display: flex; gap: var(--hf-s-sm); font-size: var(--hf-f-xs); color: #b7c0a8; }
 .sv-log-list b { color: #e8c060; width: 90px; text-align: right; }

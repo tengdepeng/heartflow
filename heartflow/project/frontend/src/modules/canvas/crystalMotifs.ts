@@ -183,8 +183,18 @@ export const PIXELS: PixelDef[] = [
 ]
 
 // ---- 公共：替换占位符 ----
+/**
+ * 颜色白名单：只放行十六进制色值。
+ * ⚠️ fill() / pixelSvg() 的输出会经 `v-html` 注入 SVG，颜色可能来自导入数据，
+ * 直接拼进 `fill="..."` 就能被闭合注入属性。
+ */
+function safeColor(color: string): string {
+  const c = (color || '').trim()
+  return /^#(?:[0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$/i.test(c) ? c : '#aab4ff'
+}
+
 function fill(raw: string, color: string): string {
-  const c = color || '#aab4ff'
+  const c = safeColor(color)
   return raw
     .replace(/__C__/g, c)
     .replace(/__CA__/g, withAlpha(c, 0.5))
@@ -202,7 +212,7 @@ export function motifSvg(key: string, color: string, strong: boolean): string {
 /** 像素角色 SVG 内层标记 */
 export function pixelSvg(key: string, color: string, strong: boolean): string {
   const def = PIXELS.find((p) => p.key === key) ?? PIXELS[0]
-  const c = color || '#aab4ff'
+  const c = safeColor(color)
   const pal: Record<string, string> = {
     B: c,
     D: shade(c, -0.3),

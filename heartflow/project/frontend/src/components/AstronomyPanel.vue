@@ -79,7 +79,7 @@ const eclipses = computed(() => getUpcomingEclipses(now, 3))
 .astro-moon {
   display: flex; align-items: center; gap: var(--hf-s-md);
   padding: var(--hf-s-md) var(--hf-s-md); border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.07);
+  background: var(--bg-surface); border: 1px solid rgba(255, 255, 255, 0.07);
   margin-bottom: var(--hf-s-md);
 }
 .astro-moon-icon { font-size: var(--hf-icon-2xl); line-height: 1; }

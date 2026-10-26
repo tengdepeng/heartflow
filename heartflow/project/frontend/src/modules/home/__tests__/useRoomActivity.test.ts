@@ -34,7 +34,7 @@ describe('useRoomActivity', () => {
       { id: '3', roomId: 'bedroom', updatedAt: isoToday(0), createdAt: isoToday(1), archived: false, deletedAt: null },
       { id: '4', roomId: 'study', createdAt: isoToday(1), archived: false, deletedAt: null },
       { id: '5', roomId: 'kitchen', createdAt: isoToday(0), archived: true },
-      { id: '6', roomId: 'balcony', createdAt: isoToday(0), deletedAt: '2026-01-01' },
+      { id: '6', roomId: 'balcony', createdAt: isoToday(0), deletedAt: isoToday(1) },
       { id: '7', roomId: undefined, createdAt: isoToday(0) },
     )
     const { roomNotesToday } = useRoomActivity()

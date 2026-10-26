@@ -134,7 +134,7 @@ const SAMPLE_EN = 'Mind in flow'
 .flp-sample-en {
   font-size: var(--hf-f-xs);
   letter-spacing: 0.04em;
-  color: rgba(var(--accent-rgb), 0.6);
+  color: rgba(var(--accent-text-rgb), 0.6);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -152,7 +152,7 @@ const SAMPLE_EN = 'Mind in flow'
   font-style: normal;
   font-size: var(--hf-f-micro);
   font-weight: var(--hf-fw-regular);
-  color: rgba(var(--accent-rgb), 0.55);
+  color: rgba(var(--accent-text-rgb), 0.55);
 }
 
 .flp-tags { display: flex; flex-wrap: wrap; gap: var(--hf-s-xs); margin-top: var(--hf-s-xxs); }
@@ -162,7 +162,7 @@ const SAMPLE_EN = 'Mind in flow'
   padding: var(--hf-s-xxs) var(--hf-s-xs);
   border-radius: var(--hf-r-xs);
   background: rgba(var(--accent-rgb), 0.1);
-  color: rgba(var(--accent-rgb), 0.7);
+  color: rgba(var(--accent-text-rgb), 0.7);
 }
 
 .flp-foot {

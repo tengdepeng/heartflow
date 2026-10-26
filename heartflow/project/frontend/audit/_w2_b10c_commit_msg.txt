@@ -1,0 +1,19 @@
+W2 第十批-C（G1+G2+G3）：59 文件浅底对比度收编（169 自动 + 2 手处，深底逐字节不变）
+
+前三批（10-A / 10-B / G0）后，浅底违规剩 951 元素分布在 77 文件。
+G0（CivilizationPanel，312 处）已单独提交；G1/G2/G3 三个并行 worker
+因 429 额度耗尽未能落盘，由 team lead 直接收口。
+
+本批覆盖 G1+G2+G3 共 76 文件中实际产生改动的 59 文件：
+- 169 处自动修复：确定性探针数据驱动修复器 audit/_w2_applyfix.cjs，
+  暗墨类改为 `color: var(--w2-X-fg, <原值>)` + 浅底
+  `[data-bg="light"] .X { --w2-X-fg: rgba(...,0.9) }`；
+  语义色类（绿/蓝/琥珀/紫）按真实浅底底（--bg-primary #f5f3ee）翻深版；
+  无 color 声明类与 opacity 稀释类用浅底直接覆写（深底继承不变）。
+- 2 处手处：白色继承文本（BodyRingsPanel .feeling-btn /
+  AdvisorHub .a-affinity-tier）在浅底改 var(--text-primary)/var(--text-secondary)。
+- 68 处跳过：深底深字（lum<0.6 的中性灰/深色卡）另立提亮批处理，本批不碰。
+
+铁律：fallback 取原值 ⇒ 深底渲染逐字节不变；只改浅底；不动全局令牌 / :root。
+逐文件 SFC(@vue/compiler-sfc) 编译校验 59/59 通过；
+diff 经脚本复核全部为 W2 专属变更，未夹带并发改动（隔离于 819 个并发脏文件之外）。

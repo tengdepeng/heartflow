@@ -108,7 +108,7 @@ const displayList = computed<typeof CURATED_SPOTS>(() =>
 }
 .sgs-item {
   padding: var(--hf-s-md) var(--hf-s-md); border: 1px solid rgba(148, 163, 184, 0.22); border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.03); transition: border-color calc(var(--hf-motion-sm) + 10ms), background calc(var(--hf-motion-sm) + 10ms);
+  background: var(--bg-surface); transition: border-color calc(var(--hf-motion-sm) + 10ms), background calc(var(--hf-motion-sm) + 10ms);
 }
 .sgs-item.active { border-color: #8ab4ff; background: rgba(138, 180, 255, 0.12); }
 .sgs-row { display: flex; align-items: center; gap: var(--hf-s-sm); }
@@ -119,9 +119,9 @@ const displayList = computed<typeof CURATED_SPOTS>(() =>
   border: 1px solid rgba(148, 163, 184, 0.3); opacity: 0.85; white-space: nowrap;
 }
 .sgs-bortle[data-b="1"], .sgs-bortle[data-b="2"] { color: #6ee7b7; border-color: rgba(110, 231, 183, 0.5); }
-.sgs-bortle[data-b="3"], .sgs-bortle[data-b="4"] { color: #f0c040; border-color: rgba(240, 192, 64, 0.5); }
+.sgs-bortle[data-b="3"], .sgs-bortle[data-b="4"] { color: var(--warning); border-color: rgba(240, 192, 64, 0.5); }
 .sgs-bortle[data-b="5"], .sgs-bortle[data-b="6"] { color: #f59e0b; border-color: rgba(245, 158, 11, 0.5); }
-.sgs-bortle[data-b="7"], .sgs-bortle[data-b="8"], .sgs-bortle[data-b="9"] { color: #ef4444; border-color: rgba(239, 68, 68, 0.5); }
+.sgs-bortle[data-b="7"], .sgs-bortle[data-b="8"], .sgs-bortle[data-b="9"] { color: var(--error); border-color: rgba(239, 68, 68, 0.5); }
 .sgs-desc { margin: var(--hf-s-sm) 0 var(--hf-s-xs); font-size: var(--hf-f-xs); line-height: 1.5; opacity: 0.82; }
 .sgs-meta { margin: 0 0 var(--hf-s-sm); font-size: var(--hf-f-xs); opacity: 0.6; }
 .sgs-pick {

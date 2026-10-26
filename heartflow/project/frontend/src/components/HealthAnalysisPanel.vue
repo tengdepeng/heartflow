@@ -270,7 +270,7 @@ function priorityLabel(p: string): string { return PRIORITY_LABEL[p] ?? p }
 .ha-actions {
   display: flex; align-items: center; justify-content: space-between; gap: var(--hf-s-sm);
   padding: var(--hf-s-md) var(--hf-s-md); border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.06);
+  background: var(--bg-surface); border: 1px solid rgba(255, 255, 255, 0.06);
   margin-bottom: var(--hf-s-lg); flex-wrap: wrap;
 }
 .ha-source { display: flex; align-items: center; gap: var(--hf-s-sm); font-size: var(--hf-f-xs); opacity: 0.7; }
@@ -291,7 +291,7 @@ function priorityLabel(p: string): string { return PRIORITY_LABEL[p] ?? p }
 .ha-verdict {
   display: flex; align-items: center; gap: var(--hf-s-lg);
   padding: var(--hf-s-lg); border-radius: var(--hf-r-lg); border: 1px solid;
-  background: rgba(255, 255, 255, 0.03); margin-bottom: var(--hf-s-md);
+  background: var(--bg-surface); margin-bottom: var(--hf-s-md);
 }
 .ha-verdict-score {
   font-size: var(--hf-f-6xl); font-weight: var(--hf-fw-semibold); line-height: 1; min-width: 84px; text-align: center;
@@ -307,7 +307,7 @@ function priorityLabel(p: string): string { return PRIORITY_LABEL[p] ?? p }
 .ha-score-card {
   display: flex; flex-direction: column; gap: var(--hf-s-xs);
   padding: var(--hf-s-md); border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.06);
+  background: var(--bg-surface); border: 1px solid rgba(255, 255, 255, 0.06);
 }
 .ha-score-label { font-size: var(--hf-f-xs); opacity: 0.7; }
 .ha-score-num { font-size: var(--hf-f-2xl); font-weight: var(--hf-fw-semibold); }
@@ -318,7 +318,7 @@ function priorityLabel(p: string): string { return PRIORITY_LABEL[p] ?? p }
 .ha-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: var(--hf-s-md); }
 .ha-card {
   padding: var(--hf-s-lg); border-radius: var(--hf-r-lg);
-  background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.06);
+  background: var(--bg-surface); border: 1px solid rgba(255, 255, 255, 0.06);
 }
 .ha-card-title { margin: 0 0 var(--hf-s-md); font-size: var(--hf-f-base); letter-spacing: 1px; color: var(--text-high, rgba(232, 224, 216, 0.88)); }
 .ha-muted { font-size: var(--hf-f-xs); opacity: 0.5; }
@@ -332,7 +332,7 @@ function priorityLabel(p: string): string { return PRIORITY_LABEL[p] ?? p }
 .ha-merid-rate { margin-left: auto; font-size: var(--hf-f-sm); font-weight: var(--hf-fw-semibold); }
 .trend-up { color: #8a9a7a; }
 .trend-down { color: #c46a5a; }
-.trend-mid { color: #f0c040; }
+.trend-mid { color: var(--warning); }
 .ha-merid-advice { margin: var(--hf-s-xs) 0 0; font-size: var(--hf-f-xs); opacity: 0.55; line-height: 1.6; }
 
 /* 情绪 */

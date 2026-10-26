@@ -124,12 +124,12 @@ function sizeLabel(variety: FlowerVariety | null): string {
   padding: var(--hf-s-xs) var(--hf-s-md);
   border-radius: var(--hf-r-pill);
   font-size: var(--hf-f-sm);
-  color: rgba(255, 255, 255, 0.85);
+  color: var(--bg-elevated);
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.1);
 }
 .ghp-season--spring { color: #f3a6c0; }
-.ghp-season--summer { color: #f0c040; }
+.ghp-season--summer { color: var(--warning); }
 .ghp-season--autumn { color: #e08a4a; }
 .ghp-season--winter { color: #9fc6e0; }
 .ghp-metrics {
@@ -144,7 +144,7 @@ function sizeLabel(variety: FlowerVariety | null): string {
   gap: var(--hf-s-xxs);
   padding: var(--hf-s-md) var(--hf-s-md);
   border-radius: var(--hf-r-lg);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
   border: 1px solid rgba(255, 255, 255, 0.06);
 }
 .ghp-metric-num {
@@ -161,7 +161,7 @@ function sizeLabel(variety: FlowerVariety | null): string {
 }
 .ghp-metric-label {
   font-size: var(--hf-f-xs);
-  color: rgba(255, 255, 255, 0.65);
+  color: var(--card-bg);
 }
 .ghp-metric-sub {
   font-size: var(--hf-f-xs);
@@ -214,10 +214,10 @@ function sizeLabel(variety: FlowerVariety | null): string {
   padding: var(--hf-s-xxs) var(--hf-s-xs);
   border-radius: var(--hf-r-xs);
   background: rgba(255, 255, 255, 0.08);
-  color: rgba(255, 255, 255, 0.6);
+  color: var(--hf-surface);
 }
 .ghp-rarity--rare .ghp-rarity-tag { color: #9fc6ff; background: rgba(159, 198, 255, 0.14); }
-.ghp-rarity--legendary .ghp-rarity-tag { color: #f0c040; background: rgba(240, 192, 64, 0.16); }
+.ghp-rarity--legendary .ghp-rarity-tag { color: var(--warning); background: rgba(240, 192, 64, 0.16); }
 .ghp-rarity--uncommon .ghp-rarity-tag { color: #8fe0b0; background: rgba(143, 224, 176, 0.14); }
 .ghp-var-empty {
   font-size: var(--hf-f-xs);

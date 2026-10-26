@@ -406,7 +406,7 @@ onMounted(() => {
   flex: 1;
   padding: var(--hf-s-md) var(--hf-s-md);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
   border: 1px solid rgba(184, 168, 144, 0.12);
   color: var(--text-primary);
   font-family: inherit;
@@ -573,7 +573,7 @@ onMounted(() => {
   max-width: 440px;
   padding: var(--hf-s-2xl);
   border-radius: var(--hf-r-lg);
-  background: linear-gradient(160deg, #1a1612 0%, #12100c 100%);
+  background: linear-gradient(160deg, var(--bg-panel) 0%, #12100c 100%);
   border: 1px solid rgba(184, 168, 144, 0.16);
   box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5);
 }

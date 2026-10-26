@@ -1,0 +1,31 @@
+refactor(tokens): 第十六波——真太阳时/观测计划新提交引入的基色与字重令牌化（2 文件 / 8 处）
+
+背景：第十五波收口后，c397ed74（真太阳时跨房间联动）与 062b3c3a（太阳系档案接入观测计划）
+两个新提交再次引入「硬编码的令牌引用」类缺陷——A 类同值 rgba 基色 5 处 + 刻度内裸字重 3 处。
+这印证第十五波结论：他人功能提交会周期性重新引入同值硬编码，治理是常态循环而非一次清零。
+
+改动（均为值守恒替换，计算值逐字相等）：
+- SolarClockBar.vue（7 处）：
+  · rgba 基色维 4 处——rgba(232,224,216,0.5/0.75/0.45) → rgba(var(--text-primary-rgb), …)；
+    rgba(212,165,116,0.18) → rgba(var(--accent-rgb), 0.18)（位于 var(--glass-border, …) fallback 内，
+    外围令牌名与拟引入令牌不同名 ⇒ 无自引用循环，第十二波实证安全）
+  · 字重 3 处——600→var(--hf-fw-semibold)、500→var(--hf-fw-medium)、400→var(--hf-fw-regular)
+    （令牌定义实值为 600/500/400，精确守恒）
+- ObservationPlanPanel.vue（1 处）：var(--text-high, rgba(232,224,216,0.88)) 的 fallback 基色
+  → var(--text-high, rgba(var(--text-primary-rgb), 0.88))（enclosing=--text-high ≠ 引入令牌，安全）
+
+顺带修复审计工具缺陷（audit/ 不入库）：
+- rewrite-font-weight-tokens.cjs 的并发排除是 wave6 硬编码 SKIP_CONCURRENT 集，已随时间腐烂——
+  AlmanacCalendar.vue / AstronomyCalendarPanel.vue 在 wave6 时 clean、现已被他人并发改写，
+  硬编码口径会把在途文件误判为可收（dry 曾报 3 文件/10 处，其中 7 处属他人在途）⇒ 违反「非己勿动」。
+  改为实时 git status 口径（与 rewrite-color-tokens.cjs / rewrite-rgba-base-tokens.cjs 一致），
+  修复后 dry 正确收敛为 1 文件/3 处、110 个并发文件全部实时排除。
+
+验证链：
+- 值守恒+纯度 6/6 行（_verify_wave16.py：解析 design-tokens.css 令牌真实定义后求值比对；
+  颜色多重集 + 字重多重集两侧相等；剥离颜色/字重表达后行文本逐字一致）
+- 幂等：两文件裸字重/裸 rgba 残留 0；全树颜色 dry 仍 0 文件/0 处
+- 花括号 703/703 配平
+- lint --strict --scope=all --skip-dirty 违规 0（含工作区口径我方 2 文件零违规）
+- vitest：我方 2 文件零测试 import（纯 CSS 值变更），无新增回归
+- 收口：status 快照差集生成我方清单（2 文件）→ 逐文件精确 add → 暂存反选终检 → commit -F

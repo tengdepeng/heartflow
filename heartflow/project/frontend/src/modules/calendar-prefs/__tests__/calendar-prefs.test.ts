@@ -9,6 +9,7 @@ import {
   useCalendarPrefs,
   reloadCalendarPrefs,
   weekdaysFor,
+  weekHeadersFor,
   buildMonthGrid,
   DEFAULT_CALENDAR_PREFS,
 } from '../calendar-prefs'
@@ -66,6 +67,41 @@ describe('calendar-prefs · 日历显示偏好', () => {
   it('weekdaysFor 随首日切换', () => {
     expect(weekdaysFor(0)).toEqual(['日', '一', '二', '三', '四', '五', '六'])
     expect(weekdaysFor(1)).toEqual(['一', '二', '三', '四', '五', '六', '日'])
+  })
+
+  it('weekHeadersFor：七曜全名 + 括号内星期几（周日起始）', () => {
+    const h = weekHeadersFor(0)
+    expect(h).toHaveLength(7)
+    expect(h.map((x) => x.luminary)).toEqual([
+      '日曜日', '月曜日', '火曜日', '水曜日', '木曜日', '金曜日', '土曜日',
+    ])
+    expect(h.map((x) => x.weekday)).toEqual([
+      '（星期日）', '（星期一）', '（星期二）', '（星期三）', '（星期四）', '（星期五）', '（星期六）',
+    ])
+  })
+
+  it('weekHeadersFor：周一起始时首列为月曜（星期一）', () => {
+    const h = weekHeadersFor(1)
+    expect(h[0].luminary).toBe('月曜日')
+    expect(h[0].weekday).toBe('（星期一）')
+    expect(h[0].dow).toBe(1)
+    expect(h[6].luminary).toBe('日曜日')
+    expect(h[6].weekday).toBe('（星期日）')
+  })
+
+  it('weekHeadersFor：简称是七曜单字（日月火水木金土）', () => {
+    expect(weekHeadersFor(0).map((x) => x.short)).toEqual(['日', '月', '火', '水', '木', '金', '土'])
+  })
+
+  it('weekHeadersFor：周末标记（周六/周日）', () => {
+    expect(weekHeadersFor(0).filter((x) => x.isRest).map((x) => x.dow)).toEqual([0, 6])
+  })
+
+  it('weekHeadersFor：七曜与星期严格一一对应', () => {
+    for (const x of weekHeadersFor(0)) {
+      expect(x.weekday).toBe(`（星期${'日一二三四五六'[x.dow]}）`)
+      expect(x.luminary).toBe(`${'日月火水木金土'[x.dow]}曜日`)
+    }
   })
 
   it('buildMonthGrid 默认与 getMonthDays 完全等价', () => {

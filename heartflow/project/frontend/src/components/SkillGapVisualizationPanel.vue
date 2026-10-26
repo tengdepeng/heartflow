@@ -361,7 +361,7 @@ onMounted(refresh)
 .sgv-role-icon { font-size: var(--hf-icon-micro); }
 
 .sgv-metrics { display: flex; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-sm); }
-.sgv-metric { flex: 1; display: flex; flex-direction: column; align-items: center; gap: var(--hf-s-xxs); padding: var(--hf-s-sm) var(--hf-s-xs); border-radius: var(--hf-r-md); background: rgba(255,255,255,0.03); }
+.sgv-metric { flex: 1; display: flex; flex-direction: column; align-items: center; gap: var(--hf-s-xxs); padding: var(--hf-s-sm) var(--hf-s-xs); border-radius: var(--hf-r-md); background: var(--bg-surface); }
 .sgv-metric b { font-size: var(--hf-f-md); font-weight: var(--hf-fw-semibold); color: var(--text-high, rgba(232, 224, 216, 0.88)); }
 .sgv-metric span { font-size: var(--hf-f-micro); color: rgba(232, 221, 208, 0.4); }
 
@@ -397,7 +397,7 @@ onMounted(refresh)
 .sgv-matrix-ann em.is-critical { background: rgba(196,106,90,0.16); color: #c46a5a; }
 .sgv-matrix-ann em.is-warning { background: rgba(216,154,90,0.16); color: #d89a5a; }
 .sgv-matrix-ann em.is-success { background: rgba(138,154,122,0.16); color: #8a9a7a; }
-.sgv-matrix-ann em.is-info { background: rgba(107,159,196,0.16); color: #6b9fc4; }
+.sgv-matrix-ann em.is-info { background: rgba(107,159,196,0.16); color: var(--accent-blue); }
 
 .sgv-insights { list-style: none; margin: var(--hf-s-xs) 0 0; padding: var(--hf-s-sm) 0 0; border-top: 1px dashed rgba(var(--accent-rgb), 0.14); display: flex; flex-direction: column; gap: var(--hf-s-xs); }
 .sgv-insights li { font-size: var(--hf-f-xs); color: rgba(232, 221, 208, 0.55); }
@@ -406,7 +406,7 @@ onMounted(refresh)
 /* Roadmap */
 .sgv-advice { font-size: var(--hf-f-xs); color: rgba(232, 221, 208, 0.65); margin: 0 0 var(--hf-s-sm); line-height: 1.5; }
 .sgv-road { display: flex; flex-direction: column; gap: var(--hf-s-sm); }
-.sgv-phase { padding: var(--hf-s-md) var(--hf-s-md); border-radius: var(--hf-r-md); background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06); }
+.sgv-phase { padding: var(--hf-s-md) var(--hf-s-md); border-radius: var(--hf-r-md); background: var(--bg-surface); border: 1px solid rgba(255,255,255,0.06); }
 .sgv-phase-head { display: flex; align-items: center; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-xs); }
 .sgv-phase-num { width: 24px; height: 24px; border-radius: 50%; background: var(--phase-num-bg, rgba(138,154,122,0.14)); display: flex; align-items: center; justify-content: center; font-size: var(--hf-f-xs); color: var(--text-high); flex-shrink: 0; }
 .sgv-phase-title-wrap { display: flex; flex-direction: column; }
@@ -424,7 +424,7 @@ onMounted(refresh)
 .sgv-mstone-item { display: flex; align-items: center; gap: var(--hf-s-sm); position: relative; margin-left: var(--hf-s-sm); }
 .sgv-mstone-item::before { content: ''; position: absolute; left: 4px; top: 18px; bottom: -20px; width: 1px; background: rgba(var(--accent-rgb), 0.14); }
 .sgv-mstone-item:last-child::before { display: none; }
-.sgv-mstone-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--mweek-pct) linear-gradient(135deg, #8a9a7a, #6b9fc4); flex-shrink: 0; box-shadow: 0 0 6px rgba(138,154,122,0.2); }
+.sgv-mstone-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--mweek-pct) linear-gradient(135deg, #8a9a7a, var(--accent-blue)); flex-shrink: 0; box-shadow: 0 0 6px rgba(138,154,122,0.2); }
 .sgv-mstone-body { display: flex; flex-direction: column; gap: var(--hf-s-xxs); }
 .sgv-mstone-body b { font-size: var(--hf-f-xs); color: var(--text-high, rgba(232, 224, 216, 0.88)); font-weight: var(--hf-fw-medium); }
 .sgv-mstone-body span { font-size: var(--hf-f-micro); color: rgba(232, 221, 208, 0.45); }
@@ -432,7 +432,7 @@ onMounted(refresh)
 .sgv-note { font-size: var(--hf-f-micro); color: rgba(232, 221, 208, 0.35); margin: var(--hf-s-xs) 0 0; }
 
 /* Comparison */
-.sgv-cmp-head { display: flex; align-items: center; gap: var(--hf-s-md); justify-content: space-around; margin-bottom: var(--hf-s-md); padding: var(--hf-s-sm); border-radius: var(--hf-r-md); background: rgba(255,255,255,0.03); }
+.sgv-cmp-head { display: flex; align-items: center; gap: var(--hf-s-md); justify-content: space-around; margin-bottom: var(--hf-s-md); padding: var(--hf-s-sm); border-radius: var(--hf-r-md); background: var(--bg-surface); }
 .sgv-cmp-stat { display: flex; flex-direction: column; align-items: center; gap: var(--hf-s-xxs); }
 .sgv-cmp-stat b { font-size: var(--hf-f-xl); font-weight: var(--hf-fw-medium); color: var(--text-high, rgba(232, 224, 216, 0.88)); }
 .sgv-cmp-stat span { font-size: var(--hf-f-micro); color: rgba(232, 221, 208, 0.45); }

@@ -356,7 +356,7 @@ function handleClear() {
   padding: var(--hf-s-sm) 0 0;
   font-size: var(--hf-f-xs);
   line-height: 1.5;
-  color: rgba(var(--accent-rgb), 0.7);
+  color: rgba(var(--accent-text-rgb), 0.7);
 }
 
 .backup-stats {

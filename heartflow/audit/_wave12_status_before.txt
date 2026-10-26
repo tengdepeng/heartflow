@@ -1,0 +1,192 @@
+ M "heartflow/project/frontend/docs/\351\273\204\345\216\206\346\250\241\345\235\227\345\274\200\345\217\221\350\277\233\345\272\246-2026-10-22.md"
+ M heartflow/project/frontend/src/App.vue
+ M heartflow/project/frontend/src/components/AdvisorCelebrationPanel.vue
+ M heartflow/project/frontend/src/components/AdvisorDailyLifePanel.vue
+ M heartflow/project/frontend/src/components/AdvisorInteractionPanel.vue
+ M heartflow/project/frontend/src/components/AdvisorWitnessPanel.vue
+ M heartflow/project/frontend/src/components/AlmanacCalendar.vue
+ M heartflow/project/frontend/src/components/Astrolabe.vue
+ M heartflow/project/frontend/src/components/AstronomyCalendarPanel.vue
+ M heartflow/project/frontend/src/components/AstronomyPanel.vue
+ M heartflow/project/frontend/src/components/AuditTimelinePanel.vue
+ M heartflow/project/frontend/src/components/BookRecommendationsPanel.vue
+ M heartflow/project/frontend/src/components/BookReviewsPanel.vue
+ M heartflow/project/frontend/src/components/BudgetPanel.vue
+ M heartflow/project/frontend/src/components/CalendarDisplayPrefsPanel.vue
+ M heartflow/project/frontend/src/components/CalendarView.vue
+ M heartflow/project/frontend/src/components/CareerSimulatorPanel.vue
+ M heartflow/project/frontend/src/components/CareerVisualizationPanel.vue
+ M heartflow/project/frontend/src/components/ClarionStatsPanel.vue
+ M heartflow/project/frontend/src/components/ClauseEditorPanel.vue
+ M heartflow/project/frontend/src/components/ClepsydraPanel.vue
+ M heartflow/project/frontend/src/components/ConstitutionBridgePanel.vue
+ M heartflow/project/frontend/src/components/CraftBridgePanel.vue
+ M heartflow/project/frontend/src/components/CreditCardPanel.vue
+ M heartflow/project/frontend/src/components/CrystalDetail.vue
+ M heartflow/project/frontend/src/components/CustomHanziPanel.vue
+ M heartflow/project/frontend/src/components/DailyRecommendationPanel.vue
+ M heartflow/project/frontend/src/components/DailyWordPanel.vue
+ M heartflow/project/frontend/src/components/EtymologyNetworkPanel.vue
+ M heartflow/project/frontend/src/components/EventLinkagePanel.vue
+ M heartflow/project/frontend/src/components/ExerciseTrackerPanel.vue
+ M heartflow/project/frontend/src/components/FinanceAnalysisPanel.vue
+ M heartflow/project/frontend/src/components/GardenHealthPanel.vue
+ M heartflow/project/frontend/src/components/GardenNarrativePanel.vue
+ M heartflow/project/frontend/src/components/GoalGrowthStateMachinePanel.vue
+ M heartflow/project/frontend/src/components/GoalProgressPanel.vue
+ M heartflow/project/frontend/src/components/HabitPredictorPanel.vue
+ M heartflow/project/frontend/src/components/HanziLookupPanel.vue
+ M heartflow/project/frontend/src/components/HealthAnalysisPanel.vue
+ M heartflow/project/frontend/src/components/HealthReportPanel.vue
+ M heartflow/project/frontend/src/components/InfluenceAnalysisPanel.vue
+ M heartflow/project/frontend/src/components/InvestmentPanel.vue
+ M heartflow/project/frontend/src/components/LearningPathPanel.vue
+ M heartflow/project/frontend/src/components/LinkedItemsPanel.vue
+ M heartflow/project/frontend/src/components/LoanPanel.vue
+ M heartflow/project/frontend/src/components/MedicationPanel.vue
+ M heartflow/project/frontend/src/components/MemoryArchivePanel.vue
+ M heartflow/project/frontend/src/components/MeridianCheckPanel.vue
+ M heartflow/project/frontend/src/components/MetricTrendsPanel.vue
+ M heartflow/project/frontend/src/components/MirrorDeepPanel.vue
+ M heartflow/project/frontend/src/components/MirrorSelf.vue
+ M heartflow/project/frontend/src/components/NetAssetPanel.vue
+ M heartflow/project/frontend/src/components/NoteHealthArchivePanel.vue
+ M heartflow/project/frontend/src/components/NoteSearchPanel.vue
+ M heartflow/project/frontend/src/components/ObservationPlanPanel.vue
+ M heartflow/project/frontend/src/components/OrchestrationPanel.vue
+ M heartflow/project/frontend/src/components/PersonalSafetyPanel.vue
+ M heartflow/project/frontend/src/components/PersonalityModelPanel.vue
+ M heartflow/project/frontend/src/components/PhotoDiaryPanel.vue
+ M heartflow/project/frontend/src/components/PhotoTile.vue
+ M heartflow/project/frontend/src/components/PlayArchivePanel.vue
+ M heartflow/project/frontend/src/components/PlayBridgePanel.vue
+ M heartflow/project/frontend/src/components/PrivacyDashboardPanel.vue
+ M heartflow/project/frontend/src/components/PublishPipelinePanel.vue
+ M heartflow/project/frontend/src/components/QuickEntryPanel.vue
+ M heartflow/project/frontend/src/components/RecoveryOptimizerPanel.vue
+ M heartflow/project/frontend/src/components/RenovationArchivePanel.vue
+ M heartflow/project/frontend/src/components/RewardLedgerPanel.vue
+ M heartflow/project/frontend/src/components/RootNarrativeArchivePanel.vue
+ M heartflow/project/frontend/src/components/RootVisualizationPanel.vue
+ M heartflow/project/frontend/src/components/SavingPlanPanel.vue
+ M heartflow/project/frontend/src/components/SeasonalBridgePanel.vue
+ M heartflow/project/frontend/src/components/SeasonalYearOverviewPanel.vue
+ M heartflow/project/frontend/src/components/SensorIntegrationPanel.vue
+ M heartflow/project/frontend/src/components/ShichenYiJiPanel.vue
+ M heartflow/project/frontend/src/components/SkillGapArchivePanel.vue
+ M heartflow/project/frontend/src/components/SkillGapVisualizationPanel.vue
+ M heartflow/project/frontend/src/components/SkyGazePanel.vue
+ M heartflow/project/frontend/src/components/StarChart.vue
+ M heartflow/project/frontend/src/components/StargazingSpotsPanel.vue
+ M heartflow/project/frontend/src/components/TimeBlockPanel.vue
+ M heartflow/project/frontend/src/components/TimeLensPanel.vue
+ M heartflow/project/frontend/src/components/TransitionRecommendPanel.vue
+ M heartflow/project/frontend/src/components/WellnessPlanPanel.vue
+ M heartflow/project/frontend/src/components/WidgetCard.vue
+ M heartflow/project/frontend/src/components/WorkRhythmPanel.vue
+ M heartflow/project/frontend/src/components/WorklogRewardPanel.vue
+ M heartflow/project/frontend/src/components/__tests__/AlmanacCalendar.test.ts
+ M heartflow/project/frontend/src/components/__tests__/AstronomyCalendarPanel.test.ts
+ M heartflow/project/frontend/src/components/__tests__/CalendarDisplayPrefsPanel.test.ts
+ M heartflow/project/frontend/src/components/__tests__/CalendarView.test.ts
+ M heartflow/project/frontend/src/components/__tests__/ClauseEditorPanel.test.ts
+ M heartflow/project/frontend/src/components/__tests__/GlowOverlay.test.ts
+ M heartflow/project/frontend/src/components/__tests__/MedicationPanel.test.ts
+ M heartflow/project/frontend/src/components/__tests__/PhotoDiaryPanel.test.ts
+ M heartflow/project/frontend/src/components/__tests__/SymptomPanel.test.ts
+ M heartflow/project/frontend/src/components/external-room/CloudSync.vue
+ M heartflow/project/frontend/src/components/external-room/PromptTemplates.vue
+ M heartflow/project/frontend/src/components/external-room/RankChannel.vue
+ M heartflow/project/frontend/src/components/external-room/SkillChannel.vue
+ M heartflow/project/frontend/src/components/home/StorageRoom.vue
+ M heartflow/project/frontend/src/components/safety/UnlockGate.vue
+ M heartflow/project/frontend/src/engine/__tests__/constitution-effects.test.ts
+ M heartflow/project/frontend/src/engine/__tests__/tauri-bridge.test.ts
+ M heartflow/project/frontend/src/engine/automation.ts
+ M heartflow/project/frontend/src/engine/compliance-gate.ts
+ M heartflow/project/frontend/src/engine/constitution-effect.ts
+ M heartflow/project/frontend/src/engine/constitution-effects.ts
+ M heartflow/project/frontend/src/modules/almanac/__tests__/calendar.test.ts
+ M heartflow/project/frontend/src/modules/almanac/calendar.ts
+ M heartflow/project/frontend/src/modules/anchor/__tests__/journal-context.test.ts
+ M heartflow/project/frontend/src/modules/anchor/__tests__/photo-diary-analytics.test.ts
+ M heartflow/project/frontend/src/modules/anchor/__tests__/photo-diary.test.ts
+ M heartflow/project/frontend/src/modules/anchor/__tests__/photo-map.test.ts
+ M heartflow/project/frontend/src/modules/anchor/index.ts
+ M heartflow/project/frontend/src/modules/anchor/photo-diary-analytics.ts
+ M heartflow/project/frontend/src/modules/anchor/photo-diary.ts
+ M heartflow/project/frontend/src/modules/astrolabe/useAstrolabe.ts
+ M heartflow/project/frontend/src/modules/calendar-prefs/__tests__/calendar-prefs.test.ts
+ M heartflow/project/frontend/src/modules/calendar-prefs/calendar-prefs.ts
+ M heartflow/project/frontend/src/modules/canvas/crystalMotifs.ts
+ M heartflow/project/frontend/src/modules/civilization/__tests__/__fixtures__/apk-Data_Xingguan.csv
+ M heartflow/project/frontend/src/modules/civilization/starchart.ts
+ M heartflow/project/frontend/src/modules/civilization/xingguan-data.ts
+ M heartflow/project/frontend/src/modules/constitution/__tests__/clause-editor.test.ts
+ M heartflow/project/frontend/src/modules/constitution/__tests__/effect-consumer-map.test.ts
+ M heartflow/project/frontend/src/modules/constitution/__tests__/p25-constitution.test.ts
+ M heartflow/project/frontend/src/modules/constitution/clause-editor.ts
+ M heartflow/project/frontend/src/modules/constitution/compliance-baseline.ts
+ M heartflow/project/frontend/src/modules/constitution/effect-consumer-map.ts
+ M heartflow/project/frontend/src/modules/data-sovereignty/__tests__/useCrossDevice.test.ts
+ M heartflow/project/frontend/src/modules/light/__tests__/light-insight.test.ts
+ M heartflow/project/frontend/src/modules/light/light-body-sync.ts
+ M heartflow/project/frontend/src/modules/light/light-checkin.ts
+ M heartflow/project/frontend/src/modules/light/light-insight.ts
+ M heartflow/project/frontend/src/modules/light/light-journey.ts
+ M heartflow/project/frontend/src/modules/recall/__tests__/recall.test.ts
+ M heartflow/project/frontend/src/modules/study/__tests__/index.test.ts
+ M heartflow/project/frontend/src/modules/study/index.ts
+ M heartflow/project/frontend/src/modules/timeline/river.test.ts
+ M heartflow/project/frontend/src/stores/constitution.ts
+ M heartflow/project/frontend/src/stores/timer.ts
+ M heartflow/project/frontend/src/utils/markdown.ts
+ M heartflow/project/frontend/src/views/BodyWisdom.vue
+ M heartflow/project/frontend/src/views/Capsule.vue
+ M heartflow/project/frontend/src/views/DataAsset.vue
+ M heartflow/project/frontend/src/views/DisciplineWorkshop.vue
+ M heartflow/project/frontend/src/views/Home.vue
+ M heartflow/project/frontend/src/views/InteractionConfig.vue
+ M heartflow/project/frontend/src/views/PlayGallery.vue
+ M heartflow/project/frontend/src/views/RelationHall.vue
+ M heartflow/project/frontend/src/views/SeasonalRituals.vue
+ M heartflow/project/frontend/src/views/Visitor.vue
+ M heartflow/project/frontend/src/views/WorldLife.vue
+ M heartflow/project/frontend/src/views/__tests__/SeasonalRituals.test.ts
+ M heartflow/project/src-tauri/Cargo.lock
+?? heartflow/audit/
+?? heartflow/project/frontend/.apk-probe/
+?? heartflow/project/frontend/.lunar-src/
+?? heartflow/project/frontend/.probe-layout-real.report.json
+?? heartflow/project/frontend/.probe-real.report.json
+?? heartflow/project/frontend/.probe-visible.report.json
+?? heartflow/project/frontend/docs/class-diagram.mermaid
+?? heartflow/project/frontend/docs/sequence-diagram.mermaid
+?? heartflow/project/frontend/docs/system_design.md
+?? "heartflow/project/frontend/docs/\347\233\270\345\206\214\346\250\241\345\235\227\345\274\200\345\217\221\350\277\233\345\272\246-2026-10-22.md"
+?? heartflow/project/frontend/src/components/SolarClockBar.vue
+?? heartflow/project/frontend/src/components/__tests__/StarChart.individual.test.ts
+?? heartflow/project/frontend/src/components/__tests__/StarChart.stardesc.test.ts
+?? heartflow/project/frontend/src/modules/anchor/__tests__/photo-diary-ref.test.ts
+?? heartflow/project/frontend/src/modules/anchor/__tests__/photo-edit.test.ts
+?? heartflow/project/frontend/src/modules/anchor/__tests__/probe.test.ts
+?? heartflow/project/frontend/src/modules/anchor/__tests__/qa-w1-adversarial.test.ts
+?? heartflow/project/frontend/src/modules/anchor/photo-diary-ref.ts
+?? heartflow/project/frontend/src/modules/anchor/photo-edit.ts
+?? heartflow/project/frontend/src/modules/canvas/__tests__/crystal-motifs-security.test.ts
+?? heartflow/project/frontend/src/modules/civilization/__tests__/__fixtures__/apk-Data_HygStarDescription.csv
+?? heartflow/project/frontend/src/modules/civilization/__tests__/__fixtures__/apk-Data_HygStarMyth.csv
+?? heartflow/project/frontend/src/modules/civilization/__tests__/__fixtures__/apk-Data_XingguanMyth.csv
+?? heartflow/project/frontend/src/modules/civilization/__tests__/__fixtures__/apk-Data_XxStar.csv
+?? heartflow/project/frontend/src/modules/civilization/__tests__/__fixtures__/apk-Data_XxStarDescription.csv
+?? heartflow/project/frontend/src/modules/civilization/__tests__/__fixtures__/apk-Data_XxStarMyth.csv
+?? heartflow/project/frontend/src/modules/civilization/__tests__/xingguan-star-desc.test.ts
+?? heartflow/project/frontend/src/modules/civilization/__tests__/xingguan-star-hyg.test.ts
+?? heartflow/project/frontend/src/modules/civilization/xingguan-myth.ts
+?? heartflow/project/frontend/src/modules/civilization/xingguan-star-desc.ts
+?? heartflow/project/frontend/src/modules/civilization/xingguan-star-hyg.ts
+?? heartflow/project/frontend/src/modules/civilization/xingguan-stars.ts
+?? heartflow/project/frontend/src/modules/solar-time/
+?? heartflow/project/frontend/src/utils/__tests__/html.test.ts
+?? heartflow/project/frontend/src/utils/__tests__/markdown-security.test.ts
+?? heartflow/project/frontend/src/utils/html.ts

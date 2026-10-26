@@ -6,6 +6,7 @@
 // ============================================================
 
 import { describe, expect, it, beforeEach, vi } from 'vitest'
+import { KERNEL_CLAUSE_NUMBERS } from '../clause-editor'
 
 // ---- 类型桩（避免导入完整类型） ----
 
@@ -322,10 +323,14 @@ describe('P25-3 useClauseEditor', () => {
       expect(editor.clauses.value.length).toBe(5)
     })
 
-    it('系统条款类型均为 core', async () => {
+    it('内核条款(编号1-2)为 core，弹性条款(编号3+)为 system', async () => {
       const editor = await importClauseEditor()
       for (const c of editor.clauses.value) {
-        expect(c.type).toBe('core')
+        if (KERNEL_CLAUSE_NUMBERS.has(c.number)) {
+          expect(c.type).toBe('core')
+        } else {
+          expect(c.type).toBe('system')
+        }
       }
     })
 
@@ -441,11 +446,18 @@ describe('P25-3 useClauseEditor', () => {
       expect(editor.clauses.value.length).toBe(5)
     })
 
-    it('不允许删除核心条款', async () => {
+    it('不允许删除内核条款（编号 1-2）', async () => {
       const editor = await importClauseEditor()
-      const coreClause = editor.clauses.value.find(c => c.number === '3')!
+      const coreClause = editor.clauses.value.find(c => c.number === '1')!
       const result = editor.removeClause(coreClause.id)
       expect(result).toBe(false)
+    })
+
+    it('弹性条款（编号 3+）可由用户删除', async () => {
+      const editor = await importClauseEditor()
+      const elasticClause = editor.clauses.value.find(c => c.number === '3')!
+      const result = editor.removeClause(elasticClause.id)
+      expect(result).toBe(true)
     })
 
     it('不存在的条款返回 false', async () => {
@@ -632,7 +644,7 @@ describe('P25-3 useClauseEditor', () => {
       const stats = editor.getClauseStats()
       expect(stats.total).toBe(5)
       expect(stats.enabled).toBe(5)
-      expect(stats.byType.core).toBe(5)
+      expect(stats.byType.core).toBe(2)
       expect(stats.byType.user).toBe(0)
       expect(stats.byStatus.enacted).toBe(5)
       expect(stats.totalAmendments).toBe(0)

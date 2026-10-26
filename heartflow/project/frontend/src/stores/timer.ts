@@ -131,12 +131,12 @@ export const useTimerStore = defineStore('timer', () => {
     session.value = { ...createSession(safeMode, safeMinutes * 60 * 1000), overflow: overflowEnabled.value }
     elapsed.value = 0
 
-    // 宪法门控（A2 · focus:auto-start，disable 型，elastic-exploration 默认启用）：
-    // 默认约束生效（isTargetActive=true）→ 专注需用户手动开始；
-    // 用户关闭该约束（isTargetActive=false）→ 选择专注模式即自动开始计时。
-    // 初始化前回落 defaultActiveTargets 仍含此目标，故不会在引擎就绪前误触发。
-    // 番茄/倒计时/正计时不自动开始，交由用户手动启动。
-    if (safeMode === 'focus' && !isTargetActive('focus:auto-start')) {
+    // 宪法门控（双重校验）：
+    //   ① focus:auto-start：elastic-exploration disable 型默认约束
+    //   ② complianceOverride.autoStartOverwrite：用户显式勾选的超级自定义开关
+    // 两者任一放行（!isTargetActive === true 或 override === true）→ 自动开始。
+    const co = storage.getConfig().complianceOverride
+    if (safeMode === 'focus' && (!isTargetActive('focus:auto-start') || co.autoStartOverwrite)) {
       start()
     }
   }

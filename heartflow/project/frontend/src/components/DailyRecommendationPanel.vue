@@ -155,7 +155,7 @@ function complete(): void {
 .drp-word { display: flex; flex-direction: column; gap: var(--hf-s-xs); }
 .drp-word-main { display: flex; align-items: baseline; gap: var(--hf-s-md); }
 .drp-word-char {
-  font-size: var(--hf-f-4xl); font-weight: var(--hf-fw-bold); color: #f0c040; line-height: 1;
+  font-size: var(--hf-f-4xl); font-weight: var(--hf-fw-bold); color: var(--warning); line-height: 1;
 }
 .drp-word-def { color: #dfe7da; }
 .drp-meta { margin: 0; font-size: var(--hf-f-sm); color: #a8b0a4; }
@@ -163,7 +163,7 @@ function complete(): void {
 .drp-list-label { color: #a8b0a4; font-size: var(--hf-f-sm); }
 .drp-chip {
   padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-xs); font-size: var(--hf-f-sm);
-  background: color-mix(in srgb, #6b9fc4 18%, transparent); color: #dfe7da;
+  background: color-mix(in srgb, var(--accent-blue) 18%, transparent); color: #dfe7da;
 }
 .drp-tip { margin: 0; font-size: var(--hf-f-sm); color: #e0a96d; }
 .drp-done { color: #8a9a7a; font-size: var(--hf-f-sm); }

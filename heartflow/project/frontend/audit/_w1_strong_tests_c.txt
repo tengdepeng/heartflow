@@ -1,0 +1,8 @@
+src/components/__tests__/BacklinksPanel.test.ts
+src/components/__tests__/BranchReplayPanel.test.ts
+src/components/__tests__/GuidedCapturePanel.test.ts
+src/components/__tests__/HeatmapGrid.test.ts
+src/components/__tests__/NoteEditor.test.ts
+src/components/__tests__/TimelineFragment.test.ts
+src/views/__tests__/Settings.test.ts
+src/views/__tests__/WorkLog.test.ts

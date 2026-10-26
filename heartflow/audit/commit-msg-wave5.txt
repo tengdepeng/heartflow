@@ -1,0 +1,15 @@
+feat(design-tokens): 第五波 motion+color 令牌化治理
+
+motion：424 文件 2109 处 transition 时长字面量收敛为 --hf-motion-* 派生令牌
+（值守恒：0.3s→xl / 0.4s→2xl / 0.2s→md / 0.25s→lg，all/ease 保留，CRLF 保持）。
+基名 --hf-duration-* 经设计令牌面板可调，派生名 = calc(基名 ÷ --hf-animate-speed)；
+宪法「动画速度」倍率由派生层统一消费（此前注入 :root 但零消费、形同虚设）。
+
+color：语义色别名收敛 var(--green/yellow/red) → var(--success/warning/error)；
+令牌层补齐 --text-medium / --text-medium-rgb / --bg-input / --accent2。
+
+脚本：rewrite-motion-tokens.cjs 全量改写 + SKIP_CONCURRENT 排除并发他人文件；
+verify-purity.cjs 扩展 motion/color 纯度规则，辅助区分我方令牌化与并发他人改动。
+
+验证：check-braces 691/691；lint --strict --scope=all 违规 0；
+vitest 8 主力 view 307 全过；verify-purity 我方纯净，排除并发他人文件未入库。

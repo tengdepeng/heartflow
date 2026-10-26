@@ -258,7 +258,7 @@ onMounted(() => {
 .lpp-tag { font-size: var(--hf-f-xs); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-md); background: rgba(var(--accent-rgb), 0.12); color: rgba(var(--accent-rgb), 0.7); white-space: nowrap; }
 
 .lpp-metrics { display: flex; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-lg); }
-.lpp-metric { flex: 1; display: flex; flex-direction: column; align-items: center; gap: var(--hf-s-xxs); padding: var(--hf-s-sm) var(--hf-s-xs); border-radius: var(--hf-r-md); background: rgba(255,255,255,0.03); }
+.lpp-metric { flex: 1; display: flex; flex-direction: column; align-items: center; gap: var(--hf-s-xxs); padding: var(--hf-s-sm) var(--hf-s-xs); border-radius: var(--hf-r-md); background: var(--bg-surface); }
 .lpp-metric b { font-size: var(--hf-f-lg); font-weight: var(--hf-fw-semibold); color: var(--text-high, rgba(232, 224, 216, 0.88)); font-variant-numeric: tabular-nums; }
 .lpp-metric span { font-size: var(--hf-f-micro); color: rgba(232, 221, 208, 0.4); }
 
@@ -339,7 +339,7 @@ onMounted(() => {
 .lpp-chip-x:hover { color: rgba(232, 221, 208, 0.85); }
 .lpp-hint { font-size: var(--hf-f-micro); color: rgba(232, 221, 208, 0.35); margin: 0; }
 
-.lpp-gaps { display: flex; flex-direction: column; gap: var(--hf-s-sm); padding: var(--hf-s-md) var(--hf-s-md); border-radius: var(--hf-r-md); background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06); }
+.lpp-gaps { display: flex; flex-direction: column; gap: var(--hf-s-sm); padding: var(--hf-s-md) var(--hf-s-md); border-radius: var(--hf-r-md); background: var(--bg-surface); border: 1px solid rgba(255,255,255,0.06); }
 .lpp-gap { display: flex; flex-direction: column; gap: var(--hf-s-xs); }
 .lpp-gap-head { display: flex; align-items: center; gap: var(--hf-s-sm); }
 .lpp-gap-name { font-size: var(--hf-f-xs); color: var(--text-high, rgba(232, 224, 216, 0.88)); flex: 1; }
@@ -353,7 +353,7 @@ onMounted(() => {
 .lpp-path {
   padding: var(--hf-s-md) var(--hf-s-lg);
   border-radius: var(--hf-r-md);
-  background: rgba(255,255,255,0.03);
+  background: var(--bg-surface);
   border: 1px solid rgba(255,255,255,0.06);
   display: flex;
   flex-direction: column;

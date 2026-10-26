@@ -224,12 +224,12 @@ function del(id: string): void {
 }
 .rc-switch.is-on .rc-knob { transform: translateX(20px); background: var(--accent, #d4a574); }
 
-.rc-empty { font-size: var(--hf-f-sm); opacity: 0.55; padding: var(--hf-s-md) var(--hf-s-md); border-radius: var(--hf-r-md); background: rgba(255, 255, 255, 0.03); }
+.rc-empty { font-size: var(--hf-f-sm); opacity: 0.55; padding: var(--hf-s-md) var(--hf-s-md); border-radius: var(--hf-r-md); background: var(--bg-surface); }
 .rc-list { display: flex; flex-direction: column; gap: var(--hf-s-sm); }
 .rc-card {
   display: flex; align-items: center; justify-content: space-between; gap: var(--hf-s-sm);
   padding: var(--hf-s-md) var(--hf-s-md); border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--bg-surface); border: 1px solid rgba(255, 255, 255, 0.08);
 }
 .rc-card-main { display: flex; flex-direction: column; gap: var(--hf-s-xxs); min-width: 0; }
 .rc-name { font-size: var(--hf-f-sm); font-weight: var(--hf-fw-medium); }

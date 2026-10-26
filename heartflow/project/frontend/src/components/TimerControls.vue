@@ -84,6 +84,13 @@
           type="button"
           @click="$emit('finish')"
         >结束记录</button>
+        <button
+          v-if="showFinish"
+          class="btn btn-secondary"
+          type="button"
+          data-test="timer-capture-moment"
+          @click="$emit('captureMoment')"
+        >📷 完成并留影</button>
         <button class="btn btn-secondary" type="button" :disabled="!canReset" @click="$emit('reset')">
           归零
         </button>
@@ -146,6 +153,8 @@ const emit = defineEmits<{
   switchMode: [mode: string, minutes?: number]
   toggleOverflow: []
   finish: []
+  /** 完成并留影：通知宿主发一个本地「留影意图」，由相册 Dock / 面板响应 */
+  captureMoment: []
 }>()
 
 const mainModes = [

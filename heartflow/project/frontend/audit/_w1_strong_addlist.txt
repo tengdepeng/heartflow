@@ -1,0 +1,16 @@
+src/components/AdvisorScheduler.vue
+src/components/BacklinksPanel.vue
+src/components/BranchReplayPanel.vue
+src/components/EmotionTrendsPanel.vue
+src/components/FloatingNavBar.vue
+src/components/GradientEditor.vue
+src/components/GuidedCapturePanel.vue
+src/components/HeatmapGrid.vue
+src/components/LightPracticePanel.vue
+src/components/LightStreakPanel.vue
+src/components/MeditationAudioPanel.vue
+src/components/MeditationTimerPanel.vue
+src/components/NoteEditor.vue
+src/components/TimelineFragment.vue
+src/views/Settings.vue
+src/views/WorkLog.vue

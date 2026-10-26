@@ -388,7 +388,7 @@ function syncReminders() {
 .mp-form {
   padding: var(--hf-s-md) var(--hf-s-md);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
   border: 1px solid rgba(255, 255, 255, 0.06);
   margin-bottom: var(--hf-s-md);
 }
@@ -477,7 +477,7 @@ function syncReminders() {
 .mp-today {
   padding: var(--hf-s-md) var(--hf-s-md);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
   border: 1px solid rgba(255, 255, 255, 0.06);
   margin-bottom: var(--hf-s-md);
 }
@@ -526,7 +526,7 @@ function syncReminders() {
 .mp-items {
   padding: var(--hf-s-md) var(--hf-s-md);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
   border: 1px solid rgba(255, 255, 255, 0.06);
   margin-bottom: var(--hf-s-md);
 }
@@ -558,7 +558,7 @@ function syncReminders() {
   font-family: inherit;
   cursor: pointer;
 }
-.mp-item-toggle.on { border-color: rgba(90, 184, 160, 0.5); color: #5ab8a0; }
+.mp-item-toggle.on { border-color: rgba(90, 184, 160, 0.5); color: var(--accent-cyan); }
 .mp-item-remove {
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-sm);
@@ -586,7 +586,7 @@ function syncReminders() {
 .mp-days {
   padding: var(--hf-s-md) var(--hf-s-md);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
   border: 1px solid rgba(255, 255, 255, 0.06);
   margin-bottom: var(--hf-s-md);
 }
@@ -623,7 +623,7 @@ function syncReminders() {
 .mp-se {
   padding: var(--hf-s-md) var(--hf-s-md);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
   border: 1px solid rgba(255, 255, 255, 0.06);
 }
 .mp-chips { display: flex; flex-wrap: wrap; gap: var(--hf-s-xs); margin-bottom: var(--hf-s-sm); }

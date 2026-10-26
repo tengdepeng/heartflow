@@ -1,0 +1,5 @@
+docs(W2报告)：补第十四节 · 第九批-A 浅底文本令牌收编（8 组件，commit fc390db8）
+
+记录 night-dim 时控压暗层对像素基线的污染（必须抑制后测真值）、
+两争议面板裁决（WorklogBridgePanel 深卡恒白 / LettersPanel 面板级深墨+深卡恒白）、
+真值像素验证结果与 v5 背景链局限。

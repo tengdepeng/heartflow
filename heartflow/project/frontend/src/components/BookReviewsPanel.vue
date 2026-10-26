@@ -418,12 +418,12 @@ onMounted(() => {
 
 /* 书评列表 */
 .brv-reviews { display: flex; flex-direction: column; gap: var(--hf-s-sm); }
-.brv-review { display: flex; flex-direction: column; gap: var(--hf-s-xs); padding: var(--hf-s-md); border-radius: var(--hf-r-md); background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(138, 122, 106, 0.1); }
+.brv-review { display: flex; flex-direction: column; gap: var(--hf-s-xs); padding: var(--hf-s-md); border-radius: var(--hf-r-md); background: var(--bg-surface); border: 1px solid rgba(138, 122, 106, 0.1); }
 .brv-review-head { display: flex; align-items: flex-start; gap: var(--hf-s-sm); }
 .brv-review-title-wrap { flex: 1; display: flex; flex-direction: column; gap: var(--hf-s-xxs); min-width: 0; }
 .brv-review-book { font-size: var(--hf-f-sm); color: rgba(255, 246, 230, 0.9); }
 .brv-review-title { font-size: var(--hf-f-xs); color: rgba(138, 122, 106, 0.7); }
-.brv-review-rating { font-size: var(--hf-f-xs); color: #f0c040; letter-spacing: 1px; flex-shrink: 0; }
+.brv-review-rating { font-size: var(--hf-f-xs); color: var(--warning); letter-spacing: 1px; flex-shrink: 0; }
 .brv-review-content { margin: 0; font-size: var(--hf-f-xs); color: rgba(255, 246, 230, 0.7); line-height: 1.6; }
 .brv-review-meta { display: flex; align-items: center; gap: var(--hf-s-sm); flex-wrap: wrap; }
 .brv-spoiler { font-size: var(--hf-f-micro); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-pill); background: rgba(196, 106, 90, 0.12); color: #c46a5a; }
@@ -437,7 +437,7 @@ onMounted(() => {
 
 /* 笔记列表 */
 .brv-notes { display: flex; flex-direction: column; gap: var(--hf-s-sm); }
-.brv-note { display: flex; flex-direction: column; gap: var(--hf-s-xs); padding: var(--hf-s-md); border-radius: var(--hf-r-md); background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(138, 122, 106, 0.1); border-left: 3px solid #6b9fc4; }
+.brv-note { display: flex; flex-direction: column; gap: var(--hf-s-xs); padding: var(--hf-s-md); border-radius: var(--hf-r-md); background: var(--bg-surface); border: 1px solid rgba(138, 122, 106, 0.1); border-left: 3px solid var(--accent-blue); }
 .brv-note-head { display: flex; align-items: center; gap: var(--hf-s-sm); }
 .brv-note-icon { font-size: var(--hf-icon-micro); }
 .brv-note-title-wrap { flex: 1; display: flex; flex-direction: column; gap: var(--hf-s-xxs); min-width: 0; }

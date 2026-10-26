@@ -230,7 +230,7 @@ function duplicate(b: AIPromptTemplate): void {
   gap: var(--hf-s-sm);
   padding: var(--hf-s-md) var(--hf-s-md);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
   border: 1px solid rgba(255, 255, 255, 0.08);
 }
 .pt-card--mine { background: rgba(212, 165, 116, 0.06); border-color: rgba(212, 165, 116, 0.28); }
@@ -243,7 +243,7 @@ function duplicate(b: AIPromptTemplate): void {
 .pt-tag--cnt { background: rgba(212, 165, 116, 0.16); color: var(--accent, #d4a574); opacity: 1; }
 .pt-card-meta { margin: 0; font-size: var(--hf-f-xs); opacity: 0.45; line-height: 1.5; word-break: break-all; }
 .pt-card-actions { display: flex; gap: var(--hf-s-sm); }
-.pt-empty { font-size: var(--hf-f-sm); opacity: 0.55; line-height: 1.7; padding: var(--hf-s-md); border-radius: var(--hf-r-md); background: rgba(255, 255, 255, 0.03); }
+.pt-empty { font-size: var(--hf-f-sm); opacity: 0.55; line-height: 1.7; padding: var(--hf-s-md); border-radius: var(--hf-r-md); background: var(--bg-surface); }
 
 .pt-btn {
   padding: var(--hf-s-sm) var(--hf-s-lg); border-radius: var(--hf-r-sm); font-size: var(--hf-f-sm); cursor: pointer;
@@ -276,7 +276,7 @@ function duplicate(b: AIPromptTemplate): void {
   color: var(--text-primary, #e8e0d8); font-family: inherit;
 }
 .pt-area { resize: vertical; line-height: 1.6; }
-.pt-vars { display: flex; flex-direction: column; gap: var(--hf-s-sm); padding: var(--hf-s-sm) var(--hf-s-md); border-radius: var(--hf-r-md); background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.06); }
+.pt-vars { display: flex; flex-direction: column; gap: var(--hf-s-sm); padding: var(--hf-s-sm) var(--hf-s-md); border-radius: var(--hf-r-md); background: var(--bg-surface); border: 1px solid rgba(255, 255, 255, 0.06); }
 .pt-var { display: flex; align-items: center; gap: var(--hf-s-sm); }
 .pt-var-name { font-size: var(--hf-f-xs); opacity: 0.7; min-width: 72px; font-family: var(--font-mono, ui-monospace, monospace); }
 

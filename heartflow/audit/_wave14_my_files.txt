@@ -1,0 +1,3 @@
+heartflow/project/frontend/src/components/DeskSpaces.vue
+heartflow/project/frontend/src/components/FloatingNavBar.vue
+heartflow/project/frontend/src/views/Traditions.vue

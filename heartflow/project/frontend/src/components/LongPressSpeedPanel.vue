@@ -226,7 +226,7 @@ function onReset() {
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
   background: var(--hf-overlay-black-9);
-  color: rgba(var(--accent-rgb), 0.85);
+  color: rgba(var(--accent-text-rgb), 0.85);
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-semibold);
   transition: background var(--hf-motion-md) var(--hf-ease-base), transform var(--hf-motion-md) var(--hf-ease-base);
@@ -239,7 +239,7 @@ function onReset() {
   left: 14px;
   bottom: var(--hf-s-md);
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.7);
+  color: rgba(var(--accent-text-rgb), 0.7);
   opacity: 0;
   transition: opacity var(--hf-motion-md) var(--hf-ease-base);
 }
@@ -279,7 +279,7 @@ function onReset() {
   border: 1px solid rgba(var(--accent-rgb), 0.24);
   border-radius: var(--hf-r-sm);
   background: none;
-  color: rgba(var(--accent-rgb), 0.7);
+  color: rgba(var(--accent-text-rgb), 0.7);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;

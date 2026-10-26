@@ -1,0 +1,15 @@
+src/components/__tests__/FullTextSearchPanel.test.ts
+src/components/__tests__/IntentFeedbackPanel.test.ts
+src/components/__tests__/KnowledgeArchivePanel.test.ts
+src/components/__tests__/ObservationPlanPanel.test.ts
+src/components/__tests__/ReviewSessionPanel.test.ts
+src/components/__tests__/RoomTemplatesPanel.test.ts
+src/components/__tests__/ScarVisualizationPanel.test.ts
+src/components/__tests__/StarChart.test.ts
+src/components/__tests__/TraditionsArchivePanel.test.ts
+src/components/__tests__/VersionHistoryPanel.test.ts
+src/components/__tests__/WisdomArchivePanel.test.ts
+src/components/__tests__/WritingAssistantPanel.test.ts
+src/views/__tests__/DailyAnchor.test.ts
+src/views/__tests__/DingyinFourActs.test.ts
+src/views/__tests__/Sanctuary.test.ts

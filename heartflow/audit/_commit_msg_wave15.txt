@@ -1,0 +1,28 @@
+refactor(tokens): 第十五波——他人新提交引入的同值色与裸缓动收敛（8 文件 / 18+2 处）
+
+背景：第十四波收口后，HEAD 前进 9 个提交（almanac/相册/天文功能向），
+新代码重新引入了 18 处「与令牌完全同值」的硬编码色与 2 处裸缓动关键字，
+已提交口径 lint 由 0 违规变为 2 违规。本波将其收敛，门禁回绿。
+
+改动：
+- 颜色 A 类同值收敛 18 处（8 文件）：ObservationPlanPanel(5) /
+  DirectionCompass(3) / StarChart(3) / PhotoSlideshowOverlay(2) /
+  PhotoStatsView(2) / PhotoDailyStrip(1) / PhotoEditToolbar(1) /
+  PhotoRitualCard(1)。含 rgba(255,255,255,0.03)→var(--bg-surface) 等。
+- 裸缓动 2 处：PhotoEditToolbar.vue `transition: transform 0.15s ease`
+  → var(--hf-ease-base)（= cubic-bezier(0.25,0.1,0.25,1)，CSS 规范等价）；
+  PhotoSlideshowOverlay.vue `transition: width 100ms linear`
+  → var(--hf-ease-linear)（令牌定义即 linear，等价）。
+
+值守恒与纯度（_verify_wave15.py，实解析 design-tokens.css 令牌定义）：
+- 颜色 18 行：移除 rgba/#hex 多重集 == 新增 var(--token) 求值多重集；
+  剥离全部值表达后两侧文本逐字一致。
+- 缓动 2 行：拟引入令牌定义值与裸关键字语义等价（ease≡--hf-ease-base、
+  linear≡--hf-ease-linear）。
+- 其他：幂等 0 残留（全树 dry）｜花括号 703/703 配平｜
+  lint 已提交口径违规 0（注：提交前 --skip-dirty 的 0 为「跳过在途文件」
+  的假 0，提交后复跑真口径确认）｜vitest 无新增回归。
+
+工程说明：8 个目标文件均为已提交 clean 状态（与他人在途 155 文件取交集为空，
+逐文件 git status 复核），按「非己勿动」未触碰任何他人未提交改动。
+audit/ 目录为 untracked（治理工具链，按惯例不入库）。

@@ -1,0 +1,42 @@
+feat(design): 第八波 · 护栏加固 + 存量收尾（裸缓动/裸字重纳入 lint 护栏）
+
+一、CI 护栏加固（audit/lint-design-tokens.cjs；本地审计工具，按项目惯例不入库）
+· C1 裸 timing-function 关键字（ease/ease-in/ease-out/ease-in-out/linear）⇒ 违规级
+  判定收紧为「值位置」（前空白/(/,，后空白/;,)/}/行尾），避免误伤 .ease 类选择器、
+  linear-gradient()、--ease-x 自定义属性名；先遮蔽注释（.vue <style> 内跨行注释
+  此前从未被遮蔽）再剥离 var(--hf-*) 引用（令牌名本身含 'ease' 字样）。
+· C2 cubic-bezier 参数与某刻度完全相同 ⇒ 违规级（可令牌化）；
+  参数不在刻度内的冷门艺术曲线按值守恒保留字面量，静默放过。
+· C3 裸 font-weight ⇒ 提示级（刻度内可令牌化 / 档外保留字面量）。
+  设提示级而非违规级：存量含他人并发文件 7 处（ClauseEditorPanel/CrystalDetail，
+  其未提交改动须整体跳过），设违规级会破坏「HEAD 下 0 违规」基线。
+· 新增 --skip-dirty：跳过有未提交改动的文件，只对已提交状态做门禁
+  （沿用既有 UNTRACKED 豁免的同一哲学：他人提交前擅改会冲突，提交后自动纳入检查）。
+
+二、存量收尾（值守恒：改写后计算值与原值逐字一致）
+· 第六波字重收尾：黄历模块已被他人提交（672111a2），此前因并发被排除的文件解锁 ——
+  DirectionCompass 4 处、CivilizationPanel 3 处、ShichenYiJiPanel 1 处，
+  600→var(--hf-fw-semibold) / 700→var(--hf-fw-bold)。
+  档外值 450×2、650×2 保留字面量（font-weight 不支持 calc()，无法用偏移表达）。
+· legacy 裸缓动收敛：design-tokens.css「--transition: 0.25s cubic-bezier(0.4,0,0.2,1)」
+  → 0.25s var(--hf-ease-soft)（0.4,0,0.2,1 恰为 soft 档，逐字相同）；
+  stores/style.ts 内联 '0.2s ease'/'0.3s ease' → var(--hf-ease-base)（时长口径不变）。
+  该别名实证零消费者（var(--transition) 全仓 0 引用），且无 JS 解析其字符串形态。
+· 本波触及文件的尺寸 lint 清零：DirectionCompass 7 处（12/13/8/4/4px 为刻度精确值；
+  15px→calc(var(--hf-f-base) + 1px)、6px→calc(var(--hf-s-xs) + 2px)）；
+  9/10/11px 属刻意保留（源码注释已说明），不动。
+
+三、验证
+· 花括号 693/693 配平 ✅
+· lint 新检查：裸缓动在我方与干净文件 0 违规 ✅；裸字重刻度内 0 ✅
+· vitest 17148 通过 / 25 失败（LightPavilion 24 = getActivePinia 未装配、
+  SeasonalRituals 1 = 日期依赖，均既有失败）⇒ 0 新增回归 ✅
+
+四、遗留（已实证，不在本波处置）
+· 70 处裸缓动预存债务：SeasonalRituals 36 / Astrolabe 23 / CrystalDetail 6，
+  HEAD 与工作区完全一致 ⇒ 属已提交债务，位于他人活跃编辑的 3 个文件（非己勿动）；
+  真 CI 干净检出会由新护栏报出，待其提交后单独治理。
+· 11 处裸 px（BaziPanel.vue，尺寸域预存债务，此前因未跟踪豁免未显现）。
+· 96 处裸投影层（艺术光晕 / inset 发丝线）待后续波次。
+
+未 push（待用户授权）。

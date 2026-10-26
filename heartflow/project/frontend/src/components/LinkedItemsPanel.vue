@@ -117,21 +117,21 @@ function onSelectAll() {
   padding: var(--hf-s-xs) var(--hf-s-sm);
   border: 1px solid transparent;
   border-radius: var(--hf-r-xs);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
   font-size: var(--hf-f-sm);
   color: rgba(255, 255, 255, 0.7);
   cursor: pointer;
   transition: border-color var(--hf-motion-sm), background var(--hf-motion-sm);
 }
 .lip-item:hover { background: rgba(255, 255, 255, 0.06); }
-.lip-item.selected { border-color: #a07c8c; background: rgba(160, 124, 140, 0.14); }
+.lip-item.selected { border-color: var(--accent-purple); background: rgba(160, 124, 140, 0.14); }
 
 .lip-badge {
   flex-shrink: 0;
   padding: var(--hf-s-xxs) var(--hf-s-xs);
   border-radius: var(--hf-r-xs);
   font-size: var(--hf-f-xs);
-  color: rgba(255, 255, 255, 0.6);
+  color: var(--hf-surface);
   background: rgba(124, 108, 240, 0.16);
 }
 .lip-item[data-relation='self'] .lip-badge { background: rgba(52, 211, 153, 0.18); }

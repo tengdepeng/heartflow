@@ -266,12 +266,12 @@ function handleDispatch(taskType: string) {
 .as-result-name {
   font-size: var(--hf-f-micro);
   font-weight: var(--hf-fw-semibold);
-  color: rgba(var(--accent-rgb), 0.8);
+  color: rgba(var(--accent-text-rgb), 0.8);
 }
 
 .as-result-affinity {
   font-size: var(--hf-f-micro);
-  color: rgba(var(--accent-rgb), 0.5);
+  color: rgba(var(--accent-text-rgb), 0.5);
 }
 
 .as-dispatch-hint {

@@ -1,0 +1,102 @@
+[
+  {
+    "name": "home",
+    "route": "/",
+    "error": "net::ERR_CONNECTION_REFUSED at http://localhost:1024/#/"
+  },
+  {
+    "name": "garden",
+    "route": "/garden",
+    "error": "net::ERR_CONNECTION_REFUSED at http://localhost:1024/#/garden"
+  },
+  {
+    "name": "career",
+    "route": "/career",
+    "error": "net::ERR_CONNECTION_REFUSED at http://localhost:1024/#/career"
+  },
+  {
+    "name": "seasonal",
+    "route": "/seasonal",
+    "error": "net::ERR_CONNECTION_REFUSED at http://localhost:1024/#/seasonal"
+  },
+  {
+    "name": "rest",
+    "route": "/rest",
+    "error": "net::ERR_CONNECTION_REFUSED at http://localhost:1024/#/rest"
+  },
+  {
+    "name": "time-corridor",
+    "route": "/time-corridor",
+    "error": "net::ERR_CONNECTION_REFUSED at http://localhost:1024/#/time-corridor"
+  },
+  {
+    "name": "advisors",
+    "route": "/advisors",
+    "error": "net::ERR_CONNECTION_REFUSED at http://localhost:1024/#/advisors"
+  },
+  {
+    "name": "goals",
+    "route": "/goals",
+    "error": "net::ERR_CONNECTION_REFUSED at http://localhost:1024/#/goals"
+  },
+  {
+    "name": "plugin-market",
+    "route": "/plugin-market",
+    "error": "net::ERR_CONNECTION_REFUSED at http://localhost:1024/#/plugin-market"
+  },
+  {
+    "name": "discipline-workshop",
+    "route": "/discipline-workshop",
+    "error": "net::ERR_CONNECTION_REFUSED at http://localhost:1024/#/discipline-workshop"
+  },
+  {
+    "name": "body",
+    "route": "/body",
+    "error": "net::ERR_CONNECTION_REFUSED at http://localhost:1024/#/body"
+  },
+  {
+    "name": "worklog",
+    "route": "/worklog",
+    "error": "net::ERR_CONNECTION_REFUSED at http://localhost:1024/#/worklog"
+  },
+  {
+    "name": "reading",
+    "route": "/reading",
+    "error": "net::ERR_CONNECTION_REFUSED at http://localhost:1024/#/reading"
+  },
+  {
+    "name": "study",
+    "route": "/study",
+    "error": "net::ERR_CONNECTION_REFUSED at http://localhost:1024/#/study"
+  },
+  {
+    "name": "bag",
+    "route": "/bag",
+    "error": "net::ERR_CONNECTION_REFUSED at http://localhost:1024/#/bag"
+  },
+  {
+    "name": "career-sim",
+    "route": "/career",
+    "error": "net::ERR_CONNECTION_REFUSED at http://localhost:1024/#/career"
+  },
+  {
+    "name": "settings",
+    "route": "/settings",
+    "error": "net::ERR_CONNECTION_REFUSED at http://localhost:1024/#/settings"
+  },
+  {
+    "name": "relations",
+    "route": "/relations",
+    "error": "net::ERR_CONNECTION_REFUSED at http://localhost:1024/#/relations"
+  },
+  {
+    "name": "anchor",
+    "route": "/anchor",
+    "error": "net::ERR_CONNECTION_REFUSED at http://localhost:1024/#/anchor"
+  },
+  {
+    "name": "output",
+    "route": "/output",
+    "error": "net::ERR_CONNECTION_REFUSED at http://localhost:1024/#/output"
+  }
+]

@@ -125,7 +125,11 @@ export class AutomationEngine {
   private persistHistory() {
     try {
       storage.setKV('hf:automation_history', this.history.slice(0, 100))
-    } catch {}
+    } catch (e) {
+      // 历史记录属附属数据：写失败不应阻断主流程，但必须留痕，
+      // 否则配额超限 / 序列化失败会表现为「历史莫名丢失」而无法排查。
+      console.warn('[AutomationEngine] 历史记录持久化失败：', e)
+    }
   }
 
   /** 执行一个流程 */

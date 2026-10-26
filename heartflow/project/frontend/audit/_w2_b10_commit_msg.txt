@@ -1,0 +1,18 @@
+W2 深色对比度·第十批：深底 secondary 文字 → --text-bright 翻转令牌（4 文件 4 处）
+
+收编深底上 accent 半透明 / text-muted 次要文字的 WCAG 对比度不足：
+- AnchorThreadsPanel .atl-kpi-label：rgba(var(--accent-rgb),0.55) → var(--text-bright)
+- CapsuleVaultPanel .cvp-sub：rgba(var(--accent-rgb),0.45) → var(--text-bright)
+- CoordinatorSettingsPanel .csp-sub：var(--hf-text-muted) → var(--text-bright)
+- SelfReward .sr-stat-label：var(--text-muted, …) → var(--text-bright)
+
+根因：运行时 accent 为紫色(124,108,240)，rgba(…,0.45~0.55) 在深底真实对比度仅约 2.1；
+探针因丢弃 alpha 误报 4.4（边界）。改用已验证的翻转令牌 --text-bright
+（深底 rgba(232,224,216,0.7) / 浅底 rgba(31,27,22,0.82)，两主题均合规），
+语义即“次要亮文字”，且浅底不退化。
+
+严守：仅改非 dirty 文件；脏文件(CareerVisualizationPanel/CareerSimulatorPanel/
+SeasonalRituals)中同名 cls 由并行执行体负责，未触碰。
+
+验证：vue-tsc 0 错误；4 组件单测 22 全绿；深底 anchor 路由 atl-kpi-label 4→0；
+全局残留全位于脏文件同名 cls。

@@ -265,7 +265,8 @@ describe('createRiverItems', () => {
         photoEntries: [
           {
             id: 'ph-1', date: '2026-07-17', images: ['data:image/jpeg;base64,AAA'],
-            thumbs: ['data:image/jpeg;base64,BBB'], captions: ['日落'], createdAt: '2026-07-17T20:00:00.000Z',
+            thumbs: ['data:image/jpeg;base64,BBB'], captions: ['日落'], tags: [[]], edits: [null],
+            createdAt: '2026-07-17T20:00:00.000Z',
           },
         ],
       },
@@ -286,7 +287,7 @@ describe('createRiverItems', () => {
         photoEntries: [
           {
             id: 'ph-1', date: '2026-07-17', images: ['data:image/jpeg;base64,AAA'],
-            thumbs: [], captions: [], createdAt: '2026-07-17T20:00:00.000Z',
+            thumbs: [], captions: [], tags: [[]], edits: [null], createdAt: '2026-07-17T20:00:00.000Z',
           },
         ],
       },

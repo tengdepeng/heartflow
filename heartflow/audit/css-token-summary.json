@@ -1,0 +1,153 @@
+{
+  "dry": false,
+  "fileChanged": 6,
+  "declChanged": 927,
+  "perFile": [
+    {
+      "file": "components/knowledge-tower/knowledge-shared.css",
+      "edits": 360
+    },
+    {
+      "file": "components/guard-room/guard-shared.css",
+      "edits": 290
+    },
+    {
+      "file": "components/craft/craft-shared.css",
+      "edits": 227
+    },
+    {
+      "file": "components/will/will-shared.css",
+      "edits": 40
+    },
+    {
+      "file": "assets/room-adaptive.css",
+      "edits": 6
+    },
+    {
+      "file": "assets/states.css",
+      "edits": 4
+    }
+  ],
+  "samples": [
+    {
+      "file": "assets/room-adaptive.css",
+      "line": 22,
+      "before": "gap: 12px;",
+      "after": "gap: var(--hf-s-md);"
+    },
+    {
+      "file": "assets/room-adaptive.css",
+      "line": 27,
+      "before": "gap: 10px;",
+      "after": "gap: var(--hf-s-sm);"
+    },
+    {
+      "file": "assets/room-adaptive.css",
+      "line": 32,
+      "before": "gap: 14px;",
+      "after": "gap: var(--hf-s-md);"
+    },
+    {
+      "file": "assets/room-adaptive.css",
+      "line": 38,
+      "before": "gap: 12px;",
+      "after": "gap: var(--hf-s-md);"
+    },
+    {
+      "file": "assets/room-adaptive.css",
+      "line": 43,
+      "before": "gap: 12px;",
+      "after": "gap: var(--hf-s-md);"
+    },
+    {
+      "file": "assets/room-adaptive.css",
+      "line": 139,
+      "before": "（如 RoomSettingsPanel 的 .rm-room-card 带 margin-bottom:8px）  */",
+      "after": "（如 RoomSettingsPanel 的 .rm-room-card 带 margin-bottom:var(--hf-s-sm)）  */"
+    },
+    {
+      "file": "assets/states.css",
+      "line": 104,
+      "before": "font-size: 13px;",
+      "after": "font-size: var(--hf-f-sm);"
+    },
+    {
+      "file": "assets/states.css",
+      "line": 135,
+      "before": "font-size: 12px;",
+      "after": "font-size: var(--hf-f-xs);"
+    },
+    {
+      "file": "assets/states.css",
+      "line": 148,
+      "before": "padding: 4px 10px;",
+      "after": "padding: var(--hf-s-xs) var(--hf-s-sm);"
+    },
+    {
+      "file": "assets/states.css",
+      "line": 154,
+      "before": "font-size: 12px;",
+      "after": "font-size: var(--hf-f-xs);"
+    },
+    {
+      "file": "components/craft/craft-shared.css",
+      "line": 22,
+      "before": "padding: 48px 32px 100px;",
+      "after": "padding: var(--hf-s-5xl) var(--hf-s-3xl) 100px;"
+    },
+    {
+      "file": "components/craft/craft-shared.css",
+      "line": 26,
+      "before": "gap: 40px;",
+      "after": "gap: var(--hf-s-4xl);"
+    },
+    {
+      "file": "components/craft/craft-shared.css",
+      "line": 84,
+      "before": "font-size: 20px;",
+      "after": "font-size: var(--hf-f-xl);"
+    },
+    {
+      "file": "components/craft/craft-shared.css",
+      "line": 179,
+      "before": "gap: 8px;",
+      "after": "gap: var(--hf-s-sm);"
+    },
+    {
+      "file": "components/craft/craft-shared.css",
+      "line": 180,
+      "before": "margin-bottom: 16px;",
+      "after": "margin-bottom: var(--hf-s-lg);"
+    },
+    {
+      "file": "components/craft/craft-shared.css",
+      "line": 181,
+      "before": "font-size: 12px;",
+      "after": "font-size: var(--hf-f-xs);"
+    },
+    {
+      "file": "components/craft/craft-shared.css",
+      "line": 187,
+      "before": "gap: 4px;",
+      "after": "gap: var(--hf-s-xs);"
+    },
+    {
+      "file": "components/craft/craft-shared.css",
+      "line": 192,
+      "before": "padding: 4px 8px;",
+      "after": "padding: var(--hf-s-xs) var(--hf-s-sm);"
+    },
+    {
+      "file": "components/craft/craft-shared.css",
+      "line": 193,
+      "before": "border-radius: 6px;",
+      "after": "border-radius: var(--hf-r-xs);"
+    },
+    {
+      "file": "components/craft/craft-shared.css",
+      "line": 196,
+      "before": "font-size: 12px;",
+      "after": "font-size: var(--hf-f-xs);"
+    }
+  ]
+}

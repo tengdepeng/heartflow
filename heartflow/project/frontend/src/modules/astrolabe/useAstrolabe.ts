@@ -9,6 +9,7 @@ import type { AstrolabeConfig, AstrolabeVisibility, AstrolabeSearchState } from 
 import { DEFAULT_ASTROLABE_CONFIG } from './types'
 import { getRoom, getAllRooms, getRoomByPath, getMainPath, type RoomNode } from '../../engine/room-graph'
 import { storage } from '../../engine/storage'
+import { highlightMatchHtml } from '../../utils/html'
 
 // ---- 最近访问 localStorage 键名 ----
 const RECENT_ROOMS_KEY = 'heartflow:astrolabe:recent'
@@ -220,11 +221,9 @@ export function useAstrolabe(opts?: {
 
   /** 高亮匹配文本（基于防抖后的查询） */
   function highlightMatch(text: string): string {
-    const q = debouncedQuery.value.trim().toLowerCase()
-    if (!q) return text
-    const idx = text.toLowerCase().indexOf(q)
-    if (idx === -1) return text
-    return text.slice(0, idx) + '<mark>' + text.slice(idx, idx + q.length) + '</mark>' + text.slice(idx + q.length)
+    // ⚠️ 房间名可为用户自定义（config.customName），结果经 v-html 注入，
+    // 必须走统一转义实现（utils/html.highlightMatchHtml）。
+    return highlightMatchHtml(text, debouncedQuery.value)
   }
 
   // ---- 星盘打开/关闭 ----

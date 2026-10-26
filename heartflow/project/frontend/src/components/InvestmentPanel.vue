@@ -218,6 +218,6 @@ function onRemove(id: string): void {
 .iv-rmeta b { color: #b7c0a8; font-weight: var(--hf-fw-semibold); }
 .iv-rmeta.iv-pos b { color: #8aca70; }
 .iv-rmeta.iv-neg b { color: #c46a5a; }
-.iv-edit-price { background: none; border: 1px solid #4a5243; color: #6b9fc4; border-radius: var(--hf-r-xs); font-size: var(--hf-f-micro); padding: 0 var(--hf-s-xs); cursor: pointer; width: fit-content; }
+.iv-edit-price { background: none; border: 1px solid #4a5243; color: var(--accent-blue); border-radius: var(--hf-r-xs); font-size: var(--hf-f-micro); padding: 0 var(--hf-s-xs); cursor: pointer; width: fit-content; }
 .iv-empty { font-size: var(--hf-f-xs); color: #6b7563; }
 </style>

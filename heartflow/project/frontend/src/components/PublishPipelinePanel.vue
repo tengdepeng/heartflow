@@ -390,7 +390,7 @@ function formatDuration(ms: number) {
 .ppl-panel {
   border: 1px solid var(--border-color, rgba(255, 255, 255, 0.08));
   border-radius: var(--hf-r-lg);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.01));
+  background: linear-gradient(180deg, var(--bg-surface), rgba(255, 255, 255, 0.01));
   padding: var(--hf-s-lg);
   margin-bottom: var(--hf-s-lg);
 }
@@ -506,7 +506,7 @@ function formatDuration(ms: number) {
 
 .ppl-item.active {
   border-color: rgba(255, 255, 255, 0.25);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
 }
 
 .ppl-item-top {
@@ -657,7 +657,7 @@ function formatDuration(ms: number) {
 
 .ppl-version-pct {
   font-size: var(--hf-f-xs);
-  color: #f0c040;
+  color: var(--warning);
 }
 
 .ppl-version-time {

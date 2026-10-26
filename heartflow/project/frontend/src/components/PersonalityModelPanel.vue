@@ -555,7 +555,7 @@ function runPredict() {
   border-radius: var(--hf-r-pill);
   font-size: var(--hf-f-xs);
   background: rgba(240, 192, 64, 0.12);
-  color: #f0c040;
+  color: var(--warning);
   border: 1px solid rgba(240, 192, 64, 0.25);
 }
 .pmp-empty {
@@ -636,7 +636,7 @@ function runPredict() {
   font-size: var(--hf-f-xs);
 }
 .pmp-score-tone.good { color: #8a9a7a; }
-.pmp-score-tone.mid { color: #f0c040; }
+.pmp-score-tone.mid { color: var(--warning); }
 .pmp-score-tone.low { color: #c46a5a; }
 .pmp-tabs {
   display: flex;
@@ -660,7 +660,7 @@ function runPredict() {
 }
 .pmp-tab.active {
   background: rgba(240, 192, 64, 0.14);
-  color: #f0c040;
+  color: var(--warning);
 }
 .pmp-body {
   display: flex;
@@ -678,7 +678,7 @@ function runPredict() {
   border: none;
   border-radius: var(--hf-r-sm);
   background: rgba(240, 192, 64, 0.16);
-  color: #f0c040;
+  color: var(--warning);
   font-size: var(--hf-f-sm);
   cursor: pointer;
 }
@@ -712,7 +712,7 @@ function runPredict() {
 }
 .pmp-chip-core {
   background: rgba(240, 192, 64, 0.16);
-  color: #f0c040;
+  color: var(--warning);
   border-color: rgba(240, 192, 64, 0.35);
 }
 .pmp-block {
@@ -754,10 +754,10 @@ function runPredict() {
   display: block;
   height: 100%;
   border-radius: var(--hf-r-xs);
-  background: linear-gradient(90deg, #8a9a7a, #f0c040);
+  background: linear-gradient(90deg, #8a9a7a, var(--warning));
 }
 .pmp-fill-core {
-  background: linear-gradient(90deg, #f0c040, #c46a5a);
+  background: linear-gradient(90deg, var(--warning), #c46a5a);
 }
 .pmp-bar-val {
   flex: 0 0 40px;

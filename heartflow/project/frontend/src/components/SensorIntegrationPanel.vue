@@ -170,7 +170,7 @@ function severityLabel(sev: SafetyAlert['severity']) {
   gap: var(--hf-s-sm);
   padding: var(--hf-s-md);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
   border: 1px solid rgba(255, 255, 255, 0.05);
 }
 .si-block-label {
@@ -314,7 +314,7 @@ function severityLabel(sev: SafetyAlert['severity']) {
   background: rgba(255, 255, 255, 0.08);
 }
 .si-lv-critical .si-alert-sev { background: rgba(224, 122, 106, 0.22); color: #e07a6a; }
-.si-lv-high .si-alert-sev { background: rgba(240, 192, 64, 0.18); color: #f0c040; }
+.si-lv-high .si-alert-sev { background: rgba(240, 192, 64, 0.18); color: var(--warning); }
 .si-lv-medium .si-alert-sev { background: rgba(138, 154, 122, 0.18); color: #b8c4a0; }
 .si-lv-low .si-alert-sev { background: rgba(255, 255, 255, 0.08); color: var(--text-low); }
 .si-alert-desc {

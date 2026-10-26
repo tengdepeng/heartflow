@@ -1,0 +1,5 @@
+src/components/FloatingNavBar.vue
+src/components/LightGardenPanel.vue
+src/components/MeditationAudioPanel.vue
+src/components/MoonAtlasPanel.vue
+src/views/Bag.vue

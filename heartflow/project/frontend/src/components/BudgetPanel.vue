@@ -159,7 +159,7 @@ function fmtSigned(n: number): string {
 .ba2-card-title { font-size: var(--hf-f-sm); color: #b7c0a8; font-weight: var(--hf-fw-semibold); }
 .ba2-rule { font-size: var(--hf-f-xs); padding: var(--hf-s-xxs) var(--hf-s-xs); border-radius: var(--hf-r-xs); }
 .ba2-rule.ok { background: #8a9a7a; color: #171a15; }
-.ba2-rule.warn { background: #f0c040; color: #171a15; }
+.ba2-rule.warn { background: var(--warning); color: #171a15; }
 .ba2-rule.over { background: #c46a5a; color: #171a15; }
 .ba2-toggle { margin-left: auto; font-size: var(--hf-f-xs); color: #8a9a7a; display: flex; align-items: center; gap: var(--hf-s-xs); }
 .ba2-toggle input { accent-color: #8a9a7a; }
@@ -173,10 +173,10 @@ function fmtSigned(n: number): string {
 .ba2-bar { background: #11140f; border-radius: var(--hf-r-xs); height: 10px; overflow: hidden; margin-bottom: var(--hf-s-xs); }
 .ba2-fill { display: block; height: 100%; border-radius: var(--hf-r-xs); }
 .ba2-fill.ok { background: #8a9a7a; }
-.ba2-fill.warn { background: #f0c040; }
+.ba2-fill.warn { background: var(--warning); }
 .ba2-fill.over { background: #c46a5a; }
-.ba2-hint { font-size: var(--hf-f-xs); color: #f0c040; margin-bottom: var(--hf-s-sm); }
-.ba2-hint b { color: #f0c040; }
+.ba2-hint { font-size: var(--hf-f-xs); color: var(--warning); margin-bottom: var(--hf-s-sm); }
+.ba2-hint b { color: var(--warning); }
 .ba2-daily { display: flex; gap: var(--hf-s-md); margin-bottom: var(--hf-s-sm); }
 .ba2-daily-item { flex: 1; background: #11140f; border-radius: var(--hf-r-sm); padding: var(--hf-s-sm) var(--hf-s-sm); }
 .ba2-daily-label { display: block; font-size: var(--hf-f-xs); color: #8a9a7a; }

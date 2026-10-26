@@ -245,11 +245,11 @@ function savePlan(id: string): void {
 .ccd-sum-label { font-size: var(--hf-f-xs); color: #8a9a7a; }
 .ccd-sum-val { font-weight: var(--hf-fw-bold); font-size: var(--hf-f-sm); }
 .ccd-sum-val--debt { color: #c46a5a; }
-.ccd-sum-val--credit { color: #6b9fc4; }
+.ccd-sum-val--credit { color: var(--accent-blue); }
 .ccd-sum-alert { display: flex; gap: var(--hf-s-xs); margin-left: auto; }
 .ccd-alert-tag { font-size: var(--hf-f-xs); border-radius: var(--hf-r-xs); padding: var(--hf-s-xxs) var(--hf-s-xs); }
 .ccd-alert-tag--overdue { color: #c46a5a; border: 1px solid #7a4538; }
-.ccd-alert-tag--soon { color: #f0c040; border: 1px solid #7a6a2a; }
+.ccd-alert-tag--soon { color: var(--warning); border: 1px solid #7a6a2a; }
 
 .ccd-tabs { display: flex; gap: var(--hf-s-xs); margin-bottom: var(--hf-s-sm); }
 .ccd-tab {
@@ -271,7 +271,7 @@ function savePlan(id: string): void {
 .ccd-bal { font-weight: var(--hf-fw-semibold); }
 .ccd-bal.zero { color: #8a9a7a; text-decoration: line-through; }
 .ccd-bal.overdue { color: #c46a5a; }
-.ccd-avail { color: #6b9fc4; }
+.ccd-avail { color: var(--accent-blue); }
 .ccd-due { color: #8a9a7a; font-size: var(--hf-f-xs); }
 .ccd-due-date { font-size: var(--hf-f-xs); }
 .ccd-due-date.overdue { color: #c46a5a; font-weight: var(--hf-fw-semibold); }

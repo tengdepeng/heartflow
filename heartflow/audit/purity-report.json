@@ -1,0 +1,500 @@
+{
+  "total": 301,
+  "pure": 263,
+  "infra": 6,
+  "blocks": 1168,
+  "impure": [
+    {
+      "file": "heartflow/project/frontend/src/components/Astrolabe.vue",
+      "reason": "行数不等",
+      "del": 0,
+      "add": 1
+    },
+    {
+      "file": "heartflow/project/frontend/src/components/Astrolabe.vue",
+      "reason": "行数不等",
+      "del": 5,
+      "add": 3
+    },
+    {
+      "file": "heartflow/project/frontend/src/components/ClauseEditorPanel.vue",
+      "reason": "非尺寸替换",
+      "del": ":class=\"{ 'is-system': isSystem(clause), 'is-repealed': clause.status === 'repealed' }\"",
+      "add": ":class=\"{ 'is-system': isKernel(clause), 'is-repealed': clause.status === 'repealed' }\""
+    },
+    {
+      "file": "heartflow/project/frontend/src/components/CrystalDetail.vue",
+      "reason": "行数不等",
+      "del": 0,
+      "add": 1
+    },
+    {
+      "file": "heartflow/project/frontend/src/components/CrystalDetail.vue",
+      "reason": "非尺寸替换",
+      "del": "return `<image href=\"${c.image}\" x=\"6\" y=\"6\" width=\"36\" height=\"36\" preserveAspectRatio=\"xMidYMid sl",
+      "add": "return `<image href=\"${escapeHtml(c.image)}\" x=\"6\" y=\"6\" width=\"36\" height=\"36\" preserveAspectRatio="
+    },
+    {
+      "file": "heartflow/project/frontend/src/components/PhotoDiaryPanel.vue",
+      "reason": "行数不等",
+      "del": 5,
+      "add": 87
+    },
+    {
+      "file": "heartflow/project/frontend/src/components/PhotoDiaryPanel.vue",
+      "reason": "行数不等",
+      "del": 0,
+      "add": 8
+    },
+    {
+      "file": "heartflow/project/frontend/src/components/PhotoDiaryPanel.vue",
+      "reason": "行数不等",
+      "del": 0,
+      "add": 2
+    },
+    {
+      "file": "heartflow/project/frontend/src/components/PhotoDiaryPanel.vue",
+      "reason": "行数不等",
+      "del": 1,
+      "add": 101
+    },
+    {
+      "file": "heartflow/project/frontend/src/components/PhotoDiaryPanel.vue",
+      "reason": "行数不等",
+      "del": 0,
+      "add": 12
+    },
+    {
+      "file": "heartflow/project/frontend/src/components/PhotoDiaryPanel.vue",
+      "reason": "行数不等",
+      "del": 2,
+      "add": 5
+    },
+    {
+      "file": "heartflow/project/frontend/src/components/PhotoDiaryPanel.vue",
+      "reason": "非尺寸替换",
+      "del": "diary.removeEntry(entry.id)",
+      "add": "diary.trashEntry(entry.id)"
+    },
+    {
+      "file": "heartflow/project/frontend/src/components/__tests__/ClauseEditorPanel.test.ts",
+      "reason": "行数不等",
+      "del": 0,
+      "add": 46
+    },
+    {
+      "file": "heartflow/project/frontend/src/components/__tests__/GlowOverlay.test.ts",
+      "reason": "行数不等",
+      "del": 0,
+      "add": 10
+    },
+    {
+      "file": "heartflow/project/frontend/src/components/__tests__/MedicationPanel.test.ts",
+      "reason": "非尺寸替换",
+      "del": "await w.find('.mp-select-freq').setValue('weekly')",
+      "add": "await w.find('[aria-label=\"频率\"] select').setValue('weekly')"
+    },
+    {
+      "file": "heartflow/project/frontend/src/components/__tests__/PhotoDiaryPanel.test.ts",
+      "reason": "行数不等",
+      "del": 0,
+      "add": 116
+    },
+    {
+      "file": "heartflow/project/frontend/src/components/__tests__/SymptomPanel.test.ts",
+      "reason": "非尺寸替换",
+      "del": "const chips = w.findAll('.sp-chip')",
+      "add": "const chips = w.findAll('.sp-chips .hf-badge')"
+    },
+    {
+      "file": "heartflow/project/frontend/src/engine/__tests__/tauri-bridge.test.ts",
+      "reason": "行数不等",
+      "del": 1,
+      "add": 5
+    },
+    {
+      "file": "heartflow/project/frontend/src/engine/__tests__/tauri-bridge.test.ts",
+      "reason": "行数不等",
+      "del": 9,
+      "add": 5
+    },
+    {
+      "file": "heartflow/project/frontend/src/engine/__tests__/tauri-bridge.test.ts",
+      "reason": "非尺寸替换",
+      "del": "it('逐个调用 cmd_sqlite_get_kv 获取多个键值', async () => {",
+      "add": "it('单次调用 cmd_sqlite_get_kv_batch 并解析返回的 JSON 映射', async () => {"
+    },
+    {
+      "file": "heartflow/project/frontend/src/engine/automation.ts",
+      "reason": "行数不等",
+      "del": 1,
+      "add": 5
+    },
+    {
+      "file": "heartflow/project/frontend/src/engine/compliance-gate.ts",
+      "reason": "行数不等",
+      "del": 0,
+      "add": 27
+    },
+    {
+      "file": "heartflow/project/frontend/src/modules/anchor/__tests__/journal-context.test.ts",
+      "reason": "行数不等",
+      "del": 0,
+      "add": 2
+    },
+    {
+      "file": "heartflow/project/frontend/src/modules/anchor/__tests__/photo-diary-analytics.test.ts",
+      "reason": "行数不等",
+      "del": 0,
+      "add": 14
+    },
+    {
+      "file": "heartflow/project/frontend/src/modules/anchor/__tests__/photo-diary-analytics.test.ts",
+      "reason": "行数不等",
+      "del": 0,
+      "add": 2
+    },
+    {
+      "file": "heartflow/project/frontend/src/modules/anchor/__tests__/photo-diary-analytics.test.ts",
+      "reason": "行数不等",
+      "del": 0,
+      "add": 323
+    },
+    {
+      "file": "heartflow/project/frontend/src/modules/anchor/__tests__/photo-diary.test.ts",
+      "reason": "行数不等",
+      "del": 0,
+      "add": 762
+    },
+    {
+      "file": "heartflow/project/frontend/src/modules/anchor/__tests__/photo-map.test.ts",
+      "reason": "行数不等",
+      "del": 0,
+      "add": 2
+    },
+    {
+      "file": "heartflow/project/frontend/src/modules/anchor/index.ts",
+      "reason": "行数不等",
+      "del": 0,
+      "add": 47
+    },
+    {
+      "file": "heartflow/project/frontend/src/modules/anchor/photo-diary-analytics.ts",
+      "reason": "行数不等",
+      "del": 1,
+      "add": 9
+    },
+    {
+      "file": "heartflow/project/frontend/src/modules/anchor/photo-diary-analytics.ts",
+      "reason": "行数不等",
+      "del": 0,
+      "add": 411
+    },
+    {
+      "file": "heartflow/project/frontend/src/modules/anchor/photo-diary.ts",
+      "reason": "行数不等",
+      "del": 0,
+      "add": 17
+    },
+    {
+      "file": "heartflow/project/frontend/src/modules/anchor/photo-diary.ts",
+      "reason": "行数不等",
+      "del": 0,
+      "add": 36
+    },
+    {
+      "file": "heartflow/project/frontend/src/modules/anchor/photo-diary.ts",
+      "reason": "行数不等",
+      "del": 0,
+      "add": 21
+    },
+    {
+      "file": "heartflow/project/frontend/src/modules/anchor/photo-diary.ts",
+      "reason": "行数不等",
+      "del": 0,
+      "add": 8
+    },
+    {
+      "file": "heartflow/project/frontend/src/modules/anchor/photo-diary.ts",
+      "reason": "行数不等",
+      "del": 0,
+      "add": 2
+    },
+    {
+      "file": "heartflow/project/frontend/src/modules/anchor/photo-diary.ts",
+      "reason": "行数不等",
+      "del": 9,
+      "add": 142
+    },
+    {
+      "file": "heartflow/project/frontend/src/modules/anchor/photo-diary.ts",
+      "reason": "行数不等",
+      "del": 0,
+      "add": 1
+    },
+    {
+      "file": "heartflow/project/frontend/src/modules/anchor/photo-diary.ts",
+      "reason": "行数不等",
+      "del": 0,
+      "add": 9
+    },
+    {
+      "file": "heartflow/project/frontend/src/modules/anchor/photo-diary.ts",
+      "reason": "行数不等",
+      "del": 0,
+      "add": 33
+    },
+    {
+      "file": "heartflow/project/frontend/src/modules/anchor/photo-diary.ts",
+      "reason": "行数不等",
+      "del": 1,
+      "add": 2
+    },
+    {
+      "file": "heartflow/project/frontend/src/modules/anchor/photo-diary.ts",
+      "reason": "非尺寸替换",
+      "del": "if (!hasRoomFor(prevChars, JSON.stringify(next).length)) {",
+      "add": "if (!canWrite(next)) {"
+    },
+    {
+      "file": "heartflow/project/frontend/src/modules/astrolabe/useAstrolabe.ts",
+      "reason": "行数不等",
+      "del": 0,
+      "add": 1
+    },
+    {
+      "file": "heartflow/project/frontend/src/modules/astrolabe/useAstrolabe.ts",
+      "reason": "行数不等",
+      "del": 5,
+      "add": 3
+    },
+    {
+      "file": "heartflow/project/frontend/src/modules/canvas/crystalMotifs.ts",
+      "reason": "行数不等",
+      "del": 1,
+      "add": 11
+    },
+    {
+      "file": "heartflow/project/frontend/src/modules/canvas/crystalMotifs.ts",
+      "reason": "非尺寸替换",
+      "del": "const c = color || '#aab4ff'",
+      "add": "const c = safeColor(color)"
+    },
+    {
+      "file": "heartflow/project/frontend/src/modules/constitution/__tests__/clause-editor.test.ts",
+      "reason": "非尺寸替换",
+      "del": "expect(stats.byType.core).toBe(5)",
+      "add": "expect(stats.byType.core).toBe(2)"
+    },
+    {
+      "file": "heartflow/project/frontend/src/modules/constitution/__tests__/p25-constitution.test.ts",
+      "reason": "行数不等",
+      "del": 0,
+      "add": 1
+    },
+    {
+      "file": "heartflow/project/frontend/src/modules/constitution/__tests__/p25-constitution.test.ts",
+      "reason": "行数不等",
+      "del": 2,
+      "add": 6
+    },
+    {
+      "file": "heartflow/project/frontend/src/modules/constitution/__tests__/p25-constitution.test.ts",
+      "reason": "行数不等",
+      "del": 2,
+      "add": 9
+    },
+    {
+      "file": "heartflow/project/frontend/src/modules/constitution/__tests__/p25-constitution.test.ts",
+      "reason": "非尺寸替换",
+      "del": "expect(stats.byType.core).toBe(5)",
+      "add": "expect(stats.byType.core).toBe(2)"
+    },
+    {
+      "file": "heartflow/project/frontend/src/modules/constitution/clause-editor.ts",
+      "reason": "行数不等",
+      "del": 0,
+      "add": 3
+    },
+    {
+      "file": "heartflow/project/frontend/src/modules/constitution/clause-editor.ts",
+      "reason": "非尺寸替换",
+      "del": "type: 'core',",
+      "add": "type: 'system',"
+    },
+    {
+      "file": "heartflow/project/frontend/src/modules/constitution/compliance-baseline.ts",
+      "reason": "行数不等",
+      "del": 0,
+      "add": 2
+    },
+    {
+      "file": "heartflow/project/frontend/src/modules/constitution/compliance-baseline.ts",
+      "reason": "行数不等",
+      "del": 0,
+      "add": 2
+    },
+    {
+      "file": "heartflow/project/frontend/src/modules/constitution/compliance-baseline.ts",
+      "reason": "非尺寸替换",
+      "del": "coreValue.id === 'local-private' ? 'critical' :",
+      "add": "coreValue.kernel ? 'critical' :"
+    },
+    {
+      "file": "heartflow/project/frontend/src/modules/light/__tests__/light-insight.test.ts",
+      "reason": "非尺寸替换",
+      "del": "const s = computeInsightSummary(records)",
+      "add": "const s = computeInsightSummary(records, new Date('2026-10-20'))"
+    },
+    {
+      "file": "heartflow/project/frontend/src/modules/light/light-body-sync.ts",
+      "reason": "行数不等",
+      "del": 0,
+      "add": 1
+    },
+    {
+      "file": "heartflow/project/frontend/src/modules/light/light-body-sync.ts",
+      "reason": "行数不等",
+      "del": 5,
+      "add": 7
+    },
+    {
+      "file": "heartflow/project/frontend/src/modules/light/light-checkin.ts",
+      "reason": "行数不等",
+      "del": 0,
+      "add": 1
+    },
+    {
+      "file": "heartflow/project/frontend/src/modules/light/light-checkin.ts",
+      "reason": "行数不等",
+      "del": 6,
+      "add": 7
+    },
+    {
+      "file": "heartflow/project/frontend/src/modules/light/light-insight.ts",
+      "reason": "行数不等",
+      "del": 0,
+      "add": 1
+    },
+    {
+      "file": "heartflow/project/frontend/src/modules/light/light-insight.ts",
+      "reason": "行数不等",
+      "del": 1,
+      "add": 2
+    },
+    {
+      "file": "heartflow/project/frontend/src/modules/light/light-insight.ts",
+      "reason": "非尺寸替换",
+      "del": "streak: computeStreakSnapshot(active),",
+      "add": "streak: computeStreakSnapshot(active, today),"
+    },
+    {
+      "file": "heartflow/project/frontend/src/modules/light/light-journey.ts",
+      "reason": "行数不等",
+      "del": 0,
+      "add": 1
+    },
+    {
+      "file": "heartflow/project/frontend/src/modules/light/light-journey.ts",
+      "reason": "行数不等",
+      "del": 0,
+      "add": 4
+    },
+    {
+      "file": "heartflow/project/frontend/src/modules/recall/__tests__/recall.test.ts",
+      "reason": "行数不等",
+      "del": 0,
+      "add": 2
+    },
+    {
+      "file": "heartflow/project/frontend/src/modules/study/__tests__/index.test.ts",
+      "reason": "行数不等",
+      "del": 0,
+      "add": 1
+    },
+    {
+      "file": "heartflow/project/frontend/src/modules/study/__tests__/index.test.ts",
+      "reason": "行数不等",
+      "del": 0,
+      "add": 65
+    },
+    {
+      "file": "heartflow/project/frontend/src/modules/study/index.ts",
+      "reason": "行数不等",
+      "del": 0,
+      "add": 1
+    },
+    {
+      "file": "heartflow/project/frontend/src/modules/study/index.ts",
+      "reason": "行数不等",
+      "del": 7,
+      "add": 20
+    },
+    {
+      "file": "heartflow/project/frontend/src/modules/timeline/river.test.ts",
+      "reason": "行数不等",
+      "del": 1,
+      "add": 2
+    },
+    {
+      "file": "heartflow/project/frontend/src/modules/timeline/river.test.ts",
+      "reason": "非尺寸替换",
+      "del": "thumbs: [], captions: [], createdAt: '2026-07-17T20:00:00.000Z',",
+      "add": "thumbs: [], captions: [], tags: [[]], edits: [null], createdAt: '2026-07-17T20:00:00.000Z',"
+    },
+    {
+      "file": "heartflow/project/frontend/src/stores/timer.ts",
+      "reason": "非尺寸替换",
+      "del": "if (safeMode === 'focus' && !isTargetActive('focus:auto-start')) {",
+      "add": "if (safeMode === 'focus' && (!isTargetActive('focus:auto-start') || co.autoStartOverwrite)) {"
+    },
+    {
+      "file": "heartflow/project/frontend/src/utils/markdown.ts",
+      "reason": "行数不等",
+      "del": 0,
+      "add": 4
+    },
+    {
+      "file": "heartflow/project/frontend/src/utils/markdown.ts",
+      "reason": "行数不等",
+      "del": 5,
+      "add": 8
+    },
+    {
+      "file": "heartflow/project/frontend/src/utils/markdown.ts",
+      "reason": "行数不等",
+      "del": 1,
+      "add": 7
+    },
+    {
+      "file": "heartflow/project/frontend/src/utils/markdown.ts",
+      "reason": "行数不等",
+      "del": 5,
+      "add": 20
+    },
+    {
+      "file": "heartflow/project/frontend/src/views/SeasonalRituals.vue",
+      "reason": "行数不等",
+      "del": 0,
+      "add": 6
+    },
+    {
+      "file": "heartflow/project/frontend/src/views/SeasonalRituals.vue",
+      "reason": "行数不等",
+      "del": 0,
+      "add": 2
+    },
+    {
+      "file": "heartflow/project/frontend/src/views/__tests__/SeasonalRituals.test.ts",
+      "reason": "行数不等",
+      "del": 0,
+      "add": 16
+    },
+    {
+      "file": "heartflow/project/frontend/src/views/__tests__/SeasonalRituals.test.ts",
+      "reason": "非尺寸替换",
+      "del": "expect(wrapper.text()).toContain('踏青')",
+      "add": "expect(srText(wrapper)).toContain('踏青')"
+    }
+  ]
+}

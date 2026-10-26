@@ -1067,8 +1067,8 @@ const collectionSeeds = computed<CollectionSeed[]>(() => {
   font-weight: var(--hf-fw-semibold);
 }
 .dist-badge--lt10 { background: rgba(52, 211, 153, 0.15); color: var(--success); }
-.dist-badge--10to50 { background: rgba(107, 159, 196, 0.15); color: #6b9fc4; }
-.dist-badge--50to100 { background: rgba(240, 192, 64, 0.15); color: #f0c040; }
+.dist-badge--10to50 { background: rgba(107, 159, 196, 0.15); color: var(--accent-blue); }
+.dist-badge--50to100 { background: rgba(240, 192, 64, 0.15); color: var(--warning); }
 .dist-badge--100p { background: rgba(239, 68, 68, 0.15); color: var(--error); }
 .dist-count {
   font-size: var(--hf-f-md);
@@ -1093,7 +1093,7 @@ const collectionSeeds = computed<CollectionSeed[]>(() => {
   border-left: 3px solid var(--accent);
 }
 .game-card:hover {
-  background: rgba(55, 48, 40, 0.7);
+  background: var(--bg-card-hover);
 }
 .game-icon { font-size: var(--hf-icon-md); }
 .game-info { flex: 1; }
@@ -1188,7 +1188,7 @@ const collectionSeeds = computed<CollectionSeed[]>(() => {
   border: 1px solid rgba(var(--accent-rgb), 0.12);
 }
 .item-card:hover {
-  background: rgba(55, 48, 40, 0.7);
+  background: var(--bg-card-hover);
 }
 .item-icon { font-size: var(--hf-icon-md); }
 .item-info { flex: 1; }
@@ -1214,9 +1214,9 @@ const collectionSeeds = computed<CollectionSeed[]>(() => {
   white-space: nowrap;
 }
 .value-tag--mint { background: rgba(52, 211, 153, 0.15); color: var(--success); }
-.value-tag--light { background: rgba(107, 159, 196, 0.15); color: #6b9fc4; }
-.value-tag--used { background: rgba(240, 192, 64, 0.15); color: #f0c040; }
-.value-tag--display { background: rgba(160, 124, 140, 0.15); color: #a07c8c; }
+.value-tag--light { background: rgba(107, 159, 196, 0.15); color: var(--accent-blue); }
+.value-tag--used { background: rgba(240, 192, 64, 0.15); color: var(--warning); }
+.value-tag--display { background: rgba(160, 124, 140, 0.15); color: var(--accent-purple); }
 
 /* ===== 收藏状态标签 ===== */
 .status-badge {
@@ -1227,8 +1227,8 @@ const collectionSeeds = computed<CollectionSeed[]>(() => {
   white-space: nowrap;
 }
 .status-badge--sealed { background: rgba(52, 211, 153, 0.15); color: var(--success); }
-.status-badge--display { background: rgba(160, 124, 140, 0.15); color: #a07c8c; }
-.status-badge--opened { background: rgba(240, 192, 64, 0.15); color: #f0c040; }
+.status-badge--display { background: rgba(160, 124, 140, 0.15); color: var(--accent-purple); }
+.status-badge--opened { background: rgba(240, 192, 64, 0.15); color: var(--warning); }
 
 /* ===== 类别标签 ===== */
 .cat-tag {
@@ -1288,7 +1288,7 @@ const collectionSeeds = computed<CollectionSeed[]>(() => {
   background: var(--bg-card);
 }
 .recent-item:hover {
-  background: rgba(55, 48, 40, 0.7);
+  background: var(--bg-card-hover);
 }
 .recent-icon { font-size: var(--hf-icon-sm); }
 .recent-name {
@@ -1455,7 +1455,7 @@ const collectionSeeds = computed<CollectionSeed[]>(() => {
 }
 .mood-btn:hover {
   border-color: rgba(var(--accent-rgb), 0.3);
-  background: rgba(55, 48, 40, 0.7);
+  background: var(--bg-card-hover);
 }
 .mood-btn.active {
   border-color: var(--accent);
@@ -1475,7 +1475,7 @@ const collectionSeeds = computed<CollectionSeed[]>(() => {
   transition: border-color var(--hf-motion-md);
 }
 .seed-card:hover {
-  background: rgba(55, 48, 40, 0.7);
+  background: var(--bg-card-hover);
 }
 /* 阶段边框颜色 */
 .seed-card.seed-stage--seed { border-left: 2px solid rgba(139, 115, 85, 0.3); }

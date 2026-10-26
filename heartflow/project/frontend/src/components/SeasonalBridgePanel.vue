@@ -228,7 +228,7 @@ function priLabel(p: SeasonalRecommendation['priority']): string {
 .sbp-track-fill {
   height: 100%;
   border-radius: var(--hf-r-pill);
-  background: linear-gradient(90deg, #8a9a7a, #f0c040);
+  background: linear-gradient(90deg, #8a9a7a, var(--warning));
   transition: width var(--hf-motion-2xl) var(--hf-ease-base);
 }
 .sbp-term {
@@ -359,7 +359,7 @@ function priLabel(p: SeasonalRecommendation['priority']): string {
 }
 .sbp-rec-pri--medium {
   background: rgba(240, 192, 64, 0.2);
-  color: #f0c040;
+  color: var(--warning);
 }
 .sbp-rec-pri--low {
   background: rgba(138, 154, 122, 0.25);

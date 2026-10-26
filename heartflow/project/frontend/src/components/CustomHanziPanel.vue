@@ -149,7 +149,7 @@ onMounted(() => {
 .chp-add-btn:disabled { opacity: 0.35; cursor: not-allowed; }
 
 .chp-list { display: flex; flex-direction: column; gap: var(--hf-s-sm); }
-.chp-item { display: flex; align-items: flex-start; gap: var(--hf-s-md); padding: var(--hf-s-md) var(--hf-s-md); border-radius: var(--hf-r-md); background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.05); }
+.chp-item { display: flex; align-items: flex-start; gap: var(--hf-s-md); padding: var(--hf-s-md) var(--hf-s-md); border-radius: var(--hf-r-md); background: var(--bg-surface); border: 1px solid rgba(255,255,255,0.05); }
 .chp-char-big { font-size: var(--hf-f-3xl); font-weight: var(--hf-fw-semibold); color: var(--text-high, rgba(232, 224, 216, 0.88)); line-height: 1; flex-shrink: 0; }
 .chp-item-body { flex: 1; min-width: 0; }
 .chp-item-head { display: flex; align-items: baseline; gap: var(--hf-s-sm); flex-wrap: wrap; }

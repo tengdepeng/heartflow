@@ -222,7 +222,7 @@ describe('generateInsightFacts', () => {
     for (let i = 0; i < 5; i++) {
       records.push(mk({ type: 'breath', date: `2026-10-${String(16 + i).padStart(2, '0')}`, duration: 10 }))
     }
-    const s = computeInsightSummary(records)
+    const s = computeInsightSummary(records, new Date('2026-10-20'))
     const facts = generateInsightFacts(s)
     const streakFacts = facts.filter(f => f.includes('连续'))
     expect(streakFacts.length).toBeGreaterThanOrEqual(1)

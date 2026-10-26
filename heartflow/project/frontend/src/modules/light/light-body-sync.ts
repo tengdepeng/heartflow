@@ -6,7 +6,7 @@
 //   - 严禁因果断言（"冥想降低了心率" / "冥想改善了睡眠" 是医疗声明）
 //   - 纯函数：接受 meditation 数组 + bodyRecord 数组作为参数，零副作用
 //   - 不 import body 模块的 composable（避免循环依赖 + 测试困难）
-//   - 温和呈现，不评价好坏（同 INCR-654 gentleFacts 宪法闸门）
+//   - 温和呈现，不评价好坏（同 INCR-654 gentleFacts 弹性宪法闸门）
 //
 // 架构：
 //   - 输入：MeditationRecord[] + BodySignalRecord[]（轻量结构，零 import body 类型）
@@ -15,6 +15,7 @@
 // ============================================================
 
 import type { MeditationRecord } from './types'
+import { isForbiddenPatternsEnabled } from '../../engine/compliance-gate'
 
 // ============================================================
 // 输入类型（轻量镜像，不 import body 模块避免循环依赖）
@@ -200,11 +201,13 @@ function buildGentleFacts(
     )
   }
 
-  // 宪法闸门：拒绝因果断言
-  const BANNED = /导致|因为|降低|提升|改善|提高|帮助|影响|造成|使.*更/
-  for (const fact of facts) {
-    if (BANNED.test(fact)) {
-      console.warn('[light-body-sync] gentleFacts 涉嫌因果断言，降级：', fact)
+  // 弹性宪法闸门：拒绝因果断言——由超级自定义开关控制
+  if (isForbiddenPatternsEnabled()) {
+    const BANNED = /导致|因为|降低|提升|改善|提高|帮助|影响|造成|使.*更/
+    for (const fact of facts) {
+      if (BANNED.test(fact)) {
+        console.warn('[light-body-sync] gentleFacts 涉嫌因果断言，降级：', fact)
+      }
     }
   }
 

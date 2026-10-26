@@ -1,0 +1,19 @@
+W2 深色对比度·第十三批：深底 accent 紫次要文字（含 is-active）→ --text-bright
+
+范围：2 文件 4 处（默认态 + .is-active 态）
+- AnchorThreadsPanel.vue `.atl-empty`：深底 rgba(var(--accent-rgb),0.4) → var(--text-bright)；浅底加 [data-bg="light"] 覆写保值守恒
+- OnThisDayPanel.vue `.otd-chip` 默认态与 `.otd-chip.is-active` 态：深底 → var(--text-bright)；浅底 [data-bg="light"] 覆写保值守恒
+
+根因：运行时 accent 被持久化为紫(124,108,240)，其半透明在深底真实对比度仅约 2.1（探针因丢弃字色 alpha 误报 4.4 边界）；accent 紫即使不透明在深底也仅 4.39，不达标。此类次要文字必须改中性亮灰翻转令牌 --text-bright（深底浅灰 / 浅底深墨，双主题合规）。
+
+验证全绿：
+- vue-tsc 0 错误（NODE_OPTIONS=--max-old-space-size=8192）
+- 单测 13 全绿（OnThisDayPanel 6 + AnchorThreadsPanel 7）
+- 深底定向：time-corridor|otd-chip 1→0（含 is-active 态）、anchor|atl-empty 1→0
+- 浅底定向：2 选择器均为 0→0 零退化
+
+纪律：
+- 实时排除并发脏文件：AdvisorCelebrationPanel/AdvisorDailyLifePanel 的 acp-sub/adp-sub 失败实例落于脏文件，排除；SolarTermPanel stp-* 归因不清，排除
+- 探针 route|cls 聚合混淆同名 cls：otd-chip 失败实例实为 .otd-chip.is-active（紫字 on 紫背景），已补修 is-active 态
+- 非己勿动：全局深底退化的 time-corridor|bar-room-name 0→1 定义在 FloatingNavBar.vue（非我方文件），属探针/并发噪声，不处理；精确 git add 2 文件，其余并发脏文件未触碰
+- 已 commit 未 push

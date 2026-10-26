@@ -1,0 +1,26 @@
+W2 深色对比度·第十二批：otd-title/otd-date/atl-sub 深底 accent 紫文字收编
+
+范围：2 个非 dirty 文件、3 处深底 accent 紫次要文字 → 翻转令牌 --text-bright
+- OnThisDayPanel.vue  .otd-title  `var(--accent)`(紫) → `var(--text-bright)`
+- OnThisDayPanel.vue  .otd-date  `rgba(var(--accent-rgb),0.55)` → `var(--text-bright)`
+- AnchorThreadsPanel.vue  .atl-sub `rgba(var(--accent-rgb),0.45)` → `var(--text-bright)`
+- 三者均补 `[data-bg="light"]` 还原默认(浅底)外观，满足值守恒
+
+根因（同第十/十一批）：运行时 accent 被持久化为紫色 (124,108,240)，其
+rgba(…,0.45~0.55) 在深底真实对比度仅 ~2.1（探针丢弃字色 alpha 误报 4.4 边界）；
+accent 紫即使不透明在深底也仅 4.39 不达标，须改中性亮灰令牌 --text-bright
+（深底浅灰/浅底深墨，双主题合规）。
+
+验证链：
+- vue-tsc 0 错误（NODE_OPTIONS=--max-old-space-size=8192）
+- 单测 13 全绿（OnThisDayPanel 6 + AnchorThreadsPanel 7）
+- 探针 route|cls 定向：深底 time-corridor|otd-title 1→0、time-corridor|otd-date
+  1→0、anchor|atl-sub 1→0；浅底 3 选择器 0→0 零退化
+- 全局深底退化的 garden|weather-btn(0→3)、anchor|ats-nav-label(0→1) 均落在
+  未编辑文件（EmotionGarden.vue / AnchorTimeScalePanel.vue），非本批所致，不碰。
+
+纪律：
+- 同名 cls 混淆排查：hpp-sub 同名存在于 HealingPredictionPanel 与 HabitPredictorPanel，
+  探针实测失败实例属后者(tan-on-cream)，排除 HealingPredictionPanel 避免改错文件。
+- 非己勿动：仅精确 git add 这 2 文件；其余 ~719 并发脏文件未触碰。
+（已 commit，未 push）

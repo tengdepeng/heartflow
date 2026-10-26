@@ -144,7 +144,7 @@ function barH(v: number): string {
 .na-dash--asset { color: #8a9a7a; }
 .na-dash--liab { color: #c46a5a; }
 .na-dash-alert { display: flex; gap: var(--hf-s-xs); margin-left: auto; }
-.na-alert-tag { font-size: var(--hf-f-xs); color: #f0c040; border: 1px solid #7a6a2a; border-radius: var(--hf-r-xs); padding: var(--hf-s-xxs) var(--hf-s-xs); }
+.na-alert-tag { font-size: var(--hf-f-xs); color: var(--warning); border: 1px solid #7a6a2a; border-radius: var(--hf-r-xs); padding: var(--hf-s-xxs) var(--hf-s-xs); }
 
 .na-cols { display: grid; grid-template-columns: 1fr 1fr; gap: var(--hf-s-md); margin-bottom: var(--hf-s-md); }
 @media (max-width: 639px) { .na-cols { grid-template-columns: 1fr; } }

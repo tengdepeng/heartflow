@@ -115,6 +115,7 @@ import {
 } from '../modules/anchor/anchor-journals'
 import type { AnchorJournal } from '../modules/anchor/anchor-journals'
 import { usePhotoDiary } from '../modules/anchor/photo-diary'
+import { resolvePhotoRef } from '../modules/anchor/photo-diary-ref'
 import {
   JOURNAL_TEMPLATES,
   journalTemplateName,
@@ -133,13 +134,14 @@ const photoJournals = computed(() =>
 )
 function thumbOf(j: AnchorJournal): string {
   const ref = j.photoRef![0]
-  const entry = diary.getByDate(ref.date)
-  if (!entry) return ''
-  return entry.thumbs[ref.index] || entry.images[ref.index] || ''
+  // 抗下标漂移：优先按 imageKey 精确命中，找不到才退回 index（越界钳制）
+  const hit = resolvePhotoRef(diary.entries.value, ref)
+  return hit ? hit.thumb || hit.image : ''
 }
 function fullOf(j: AnchorJournal): string {
   const ref = j.photoRef![0]
-  return diary.getByDate(ref.date)?.images[ref.index] || ''
+  const hit = resolvePhotoRef(diary.entries.value, ref)
+  return hit ? hit.image : ''
 }
 const photoViewer = reactive({ open: false, src: '' })
 function openPhoto(src: string) {

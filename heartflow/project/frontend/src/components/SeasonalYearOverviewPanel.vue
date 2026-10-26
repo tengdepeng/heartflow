@@ -160,9 +160,9 @@ function cmpWidth(value: number, all: number[]): string {
   border: 1px solid;
 }
 .syo-badge-gold {
-  color: #f0c040;
-  border-color: color-mix(in srgb, #f0c040 45%, transparent);
-  background: color-mix(in srgb, #f0c040 12%, transparent);
+  color: var(--warning);
+  border-color: color-mix(in srgb, var(--warning) 45%, transparent);
+  background: color-mix(in srgb, var(--warning) 12%, transparent);
 }
 .syo-badge-neutral {
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
@@ -192,9 +192,9 @@ function cmpWidth(value: number, all: number[]): string {
   transition: all var(--hf-motion-md);
 }
 .syo-year-chip.active {
-  color: #f0c040;
-  border-color: color-mix(in srgb, #f0c040 45%, transparent);
-  background: color-mix(in srgb, #f0c040 12%, transparent);
+  color: var(--warning);
+  border-color: color-mix(in srgb, var(--warning) 45%, transparent);
+  background: color-mix(in srgb, var(--warning) 12%, transparent);
 }
 .syo-overview {
   display: grid;
@@ -219,7 +219,7 @@ function cmpWidth(value: number, all: number[]): string {
 .syo-ov-cell b {
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-semibold);
-  color: #f0c040;
+  color: var(--warning);
 }
 .syo-card {
   padding: var(--hf-s-md) var(--hf-s-md);
@@ -287,13 +287,13 @@ function cmpWidth(value: number, all: number[]): string {
 .syo-cmp-fill {
   height: 100%;
   border-radius: var(--hf-r-pill);
-  background: linear-gradient(90deg, #8a9a7a, #f0c040);
+  background: linear-gradient(90deg, #8a9a7a, var(--warning));
   transition: width var(--hf-motion-xl);
 }
 .syo-cmp-count {
   width: 28px;
   font-size: var(--hf-f-xs);
-  color: #f0c040;
+  color: var(--warning);
   text-align: right;
   flex-shrink: 0;
 }
@@ -316,7 +316,7 @@ function cmpWidth(value: number, all: number[]): string {
   color: var(--text-primary, #e8e0d8);
 }
 .syo-insight-mark {
-  color: #f0c040;
+  color: var(--warning);
   flex-shrink: 0;
 }
 </style>

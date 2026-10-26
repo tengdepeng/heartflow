@@ -137,7 +137,7 @@ onMounted(() => { tick.value++ })
 .rlp-redeemed-msg { font-size: var(--hf-f-xs); color: #e8c060; }
 
 .rlp-stats { display: flex; gap: var(--hf-s-sm); flex-wrap: wrap; }
-.rlp-stat { flex: 1; min-width: 90px; display: flex; flex-direction: column; align-items: center; gap: var(--hf-s-xxs); padding: var(--hf-s-sm); border-radius: var(--hf-r-md); background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07); }
+.rlp-stat { flex: 1; min-width: 90px; display: flex; flex-direction: column; align-items: center; gap: var(--hf-s-xxs); padding: var(--hf-s-sm); border-radius: var(--hf-r-md); background: var(--bg-surface); border: 1px solid rgba(255,255,255,0.07); }
 .rlp-stat b { font-size: var(--hf-f-lg); font-weight: var(--hf-fw-semibold); color: var(--text-high); font-variant-numeric: tabular-nums; }
 .rlp-stat span { font-size: var(--hf-f-xs); color: var(--text-secondary); }
 

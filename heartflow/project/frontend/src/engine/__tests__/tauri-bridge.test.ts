@@ -308,8 +308,12 @@ describe('Tauri Bridge — 触角系统命令', () => {
 })
 
 describe('Tauri Bridge — 批量操作', () => {
+  // INCR-597：前端与 Rust 后端已改为「单次 IPC 批量命令」
+  // （Rust storage.rs 的 cmd_sqlite_set_kv_batch / cmd_sqlite_get_kv_batch，
+  //   set 侧单事务 + get 侧单次 Mutex 锁共享连接）。
+  // 原先断言「逐个 key 各调一次单条命令」是旧实现的契约，已随改造腐化 → 订正为批量语义。
   describe('sqliteSetKvBatch', () => {
-    it('逐个调用 cmd_sqlite_set_kv 写入多个键值', async () => {
+    it('单次调用 cmd_sqlite_set_kv_batch 写入多个键值', async () => {
       mockInvoke.mockResolvedValue(undefined)
       const entries = [
         { key: 'k1', value: 'v1' },
@@ -318,17 +322,13 @@ describe('Tauri Bridge — 批量操作', () => {
       ]
       const result = await tauriBridge.sqliteSetKvBatch(entries)
       expect(result.success).toBe(true)
-      expect(mockInvoke).toHaveBeenCalledTimes(3)
-      expect(mockInvoke).toHaveBeenNthCalledWith(1, 'cmd_sqlite_set_kv', { key: 'k1', value: 'v1' })
-      expect(mockInvoke).toHaveBeenNthCalledWith(2, 'cmd_sqlite_set_kv', { key: 'k2', value: 'v2' })
-      expect(mockInvoke).toHaveBeenNthCalledWith(3, 'cmd_sqlite_set_kv', { key: 'k3', value: 'v3' })
+      // 批量语义：3 条键值只应产生 1 次 IPC round-trip
+      expect(mockInvoke).toHaveBeenCalledTimes(1)
+      expect(mockInvoke).toHaveBeenCalledWith('cmd_sqlite_set_kv_batch', { entries })
     })
 
-    it('部分失败时返回错误', async () => {
-      mockInvoke
-        .mockResolvedValueOnce(undefined)
-        .mockRejectedValueOnce(new Error('Write failed'))
-        .mockResolvedValueOnce(undefined)
+    it('批量命令失败时返回错误', async () => {
+      mockInvoke.mockRejectedValueOnce(new Error('Write failed'))
 
       const entries = [
         { key: 'k1', value: 'v1' },
@@ -342,14 +342,14 @@ describe('Tauri Bridge — 批量操作', () => {
   })
 
   describe('sqliteGetKvBatch', () => {
-    it('逐个调用 cmd_sqlite_get_kv 获取多个键值', async () => {
-      mockInvoke
-        .mockResolvedValueOnce('v1')
-        .mockResolvedValueOnce('v2')
-        .mockRejectedValueOnce(new Error('Not found'))
+    it('单次调用 cmd_sqlite_get_kv_batch 并解析返回的 JSON 映射', async () => {
+      // Rust 侧返回 JSON 字符串：{ key: value_or_null }
+      mockInvoke.mockResolvedValueOnce(JSON.stringify({ k1: 'v1', k2: 'v2', k3: null }))
 
       const result = await tauriBridge.sqliteGetKvBatch(['k1', 'k2', 'k3'])
       expect(result.success).toBe(true)
+      expect(mockInvoke).toHaveBeenCalledTimes(1)
+      expect(mockInvoke).toHaveBeenCalledWith('cmd_sqlite_get_kv_batch', { keys: ['k1', 'k2', 'k3'] })
       expect(result.data).toEqual({
         k1: 'v1',
         k2: 'v2',

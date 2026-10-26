@@ -11,6 +11,7 @@
  */
 
 import type { MeditationRecord } from './types'
+import { isForbiddenPatternsEnabled } from '../../engine/compliance-gate'
 
 /** 旅程单天 */
 export interface JourneyDay {
@@ -104,6 +105,10 @@ export function computeJourneySnapshot(
 export const JOURNEY_BANNED = /应该|必须|你需要|你得|你应该|一定要|请你/
 
 export function checkJourneyCompliance(): { day: number; prompt: string; ok: boolean }[] {
+  // 弹性宪法闸门：规则关闭时 ok 全部为 true（用户不关心命令式）
+  if (!isForbiddenPatternsEnabled()) {
+    return JOURNEY_DAYS.map(d => ({ day: d.day, prompt: d.prompt, ok: true }))
+  }
   return JOURNEY_DAYS.map(d => ({
     day: d.day,
     prompt: d.prompt,

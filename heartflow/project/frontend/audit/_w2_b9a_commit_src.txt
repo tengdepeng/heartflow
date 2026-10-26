@@ -1,0 +1,15 @@
+W2 第九批-A：浅底主题文本令牌收编（8 组件）
+
+对未被「冻结色批」覆盖的文本类补 [data-bg="light"] 后代选择器覆写：
+- DecisionWheelPanel / BagOrganizePanel / EmotionGarden / RecoveryPanel /
+  PhotoDiaryPanel / Output.vue：暖墨/深墨通道或提 opacity 到 0.75
+- WorklogBridgePanel：深卡恒白 0.95（卡片底为半透明深渐变，双主题恒深）
+- LettersPanel：面板级文字改深墨 ink-white，.lt-stat 深卡保留恒白
+
+关键裁定：像素真值须抑制 night-dim 时控压暗层（宪法第53条，22:00–05:00 自动启用
+径向压暗罩）。否则浅底 rgb(177~186) 被压到 rgb(105~119)，白字误判达标。
+深底零变化（全部覆写仅匹配浅底主题）。
+
+验证：_w2_b9_truth3.mjs 真值像素（抑制 night-dim）全类 ≥4.5:1（大字 ≥3:1）；
+LettersPanel/WorklogBridgePanel 单测 9/9 绿；实际 CSS 声明零硬编码色。
+未触碰工作区其余并发脏文件；未 push。

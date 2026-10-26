@@ -114,12 +114,50 @@ describe('月份偏移', () => {
   })
 })
 
-describe('周表头', () => {
+describe('周表头（七曜 + 星期几）', () => {
   it('周一起始与周日起始各 7 项', () => {
     expect(weekHeaderMondayFirst()).toHaveLength(7)
     expect(weekHeaderSundayFirst()).toHaveLength(7)
-    expect(weekHeaderMondayFirst()[0]).toBe('一')
-    expect(weekHeaderSundayFirst()[0]).toBe('日')
-    expect(weekHeaderMondayFirst()[6]).toBe('日')
+  })
+
+  it('周一起始：首列为月曜（星期一），末列为日曜（星期日）', () => {
+    expect(weekHeaderMondayFirst()[0].luminary).toBe('月曜日')
+    expect(weekHeaderMondayFirst()[0].weekday).toBe('（星期一）')
+    expect(weekHeaderMondayFirst()[6].luminary).toBe('日曜日')
+    expect(weekHeaderMondayFirst()[6].weekday).toBe('（星期日）')
+  })
+
+  it('周日起始：首列为日曜（星期日），末列为土曜（星期六）', () => {
+    expect(weekHeaderSundayFirst()[0].luminary).toBe('日曜日')
+    expect(weekHeaderSundayFirst()[0].weekday).toBe('（星期日）')
+    expect(weekHeaderSundayFirst()[6].luminary).toBe('土曜日')
+    expect(weekHeaderSundayFirst()[6].weekday).toBe('（星期六）')
+  })
+
+  it('七曜全名顺序为 日月火水木金土（周日起始时）', () => {
+    expect(weekHeaderSundayFirst().map((h) => h.luminary)).toEqual([
+      '日曜日', '月曜日', '火曜日', '水曜日', '木曜日', '金曜日', '土曜日',
+    ])
+  })
+
+  it('七曜与星期严格一一对应（dow 0=周日→日曜）', () => {
+    for (const h of weekHeaderSundayFirst()) {
+      expect(h.dow).toBeGreaterThanOrEqual(0)
+      expect(h.dow).toBeLessThanOrEqual(6)
+      expect(h.weekday).toBe(`（星期${'日一二三四五六'[h.dow]}）`)
+      expect(h.luminary).toBe(`${'日月火水木金土'[h.dow]}曜日`)
+    }
+  })
+
+  it('周末标记正确（周六/周日为 isRest）', () => {
+    const rest = weekHeaderSundayFirst().filter((h) => h.isRest).map((h) => h.dow)
+    expect(rest).toEqual([0, 6])
+  })
+
+  it('星期几带中文括号', () => {
+    for (const h of weekHeaderSundayFirst()) {
+      expect(h.weekday.startsWith('（')).toBe(true)
+      expect(h.weekday.endsWith('）')).toBe(true)
+    }
   })
 })

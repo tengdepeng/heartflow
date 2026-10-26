@@ -1131,4 +1131,17 @@ const enclosures = THREE_ENCLOSURES
   font-size: var(--hf-f-xs);
   color: var(--text-dim, var(--text-secondary));
 }
+/* 恒深玻璃面板的文字通道恢复：.sc 用 var(--glass-bg)（popover-unify.css :root
+   rgba(36,30,23,.86)，浅底不翻转）⇒ 浅底主题下 --text-* / --accent-text 被
+   applyEnvironmentConfig 翻成深墨/深紫，在这块深玻璃上实测 1.32~1.59 全不可读
+   （17 处）。按 b6 恒深玻璃范式在浅底段把文字令牌本地恢复为白 alpha 通道
+   （自定义属性沿子树继承，SVG fill/stroke 同通道一并覆盖）；深底下本段不生效，
+   渲染逐字节不变。is-on 与基础态的区分由边框 + 0.92/0.72 明度差承担。 */
+[data-bg="light"] .sc {
+  --text-primary: rgba(var(--hf-white-rgb), 0.92);
+  --text-dim: rgba(var(--hf-white-rgb), 0.72);
+  --text-secondary: rgba(var(--hf-white-rgb), 0.72);
+  --text-bright: rgba(var(--hf-white-rgb), 0.82);
+  --accent-text: rgba(var(--hf-white-rgb), 0.92);
+}
 </style>

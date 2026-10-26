@@ -195,7 +195,7 @@ function edgeLabel(from: GoalStatus, to: GoalStatus): string {
   margin-top: var(--hf-s-xl);
   border-radius: var(--hf-r-lg);
   border: 1px solid rgba(255, 255, 255, 0.07);
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.01));
+  background: linear-gradient(160deg, var(--bg-surface), rgba(255, 255, 255, 0.01));
 }
 .gsm-head { margin-bottom: var(--hf-s-lg); }
 .gsm-title { margin: 0 0 var(--hf-s-xs); font-size: var(--hf-f-md); color: rgba(232, 221, 208, 0.92); letter-spacing: 0.02em; }
@@ -204,7 +204,7 @@ function edgeLabel(from: GoalStatus, to: GoalStatus): string {
 /* ① 生命周期导览 */
 .gsm-map { display: flex; flex-direction: column; gap: var(--hf-s-sm); padding: var(--hf-s-md); border-radius: var(--hf-r-md); background: rgba(0, 0, 0, 0.18); }
 .gsm-lane { display: flex; align-items: center; flex-wrap: wrap; gap: var(--hf-s-xs); }
-.gsm-stage { display: flex; align-items: center; gap: var(--hf-s-sm); padding: var(--hf-s-xs) var(--hf-s-md); border-radius: var(--hf-r-pill); border: 1px solid rgba(255, 255, 255, 0.08); background: rgba(255, 255, 255, 0.03); }
+.gsm-stage { display: flex; align-items: center; gap: var(--hf-s-sm); padding: var(--hf-s-xs) var(--hf-s-md); border-radius: var(--hf-r-pill); border: 1px solid rgba(255, 255, 255, 0.08); background: var(--bg-surface); }
 .gsm-stage--active { border-color: var(--gsm-accent); background: rgba(var(--accent-rgb, 212, 165, 116), 0.14); }
 .gsm-stage-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gsm-accent); opacity: 0.85; }
 .gsm-stage--active .gsm-stage-dot { box-shadow: 0 0 8px var(--gsm-accent); }
@@ -234,7 +234,7 @@ function edgeLabel(from: GoalStatus, to: GoalStatus): string {
 .gsm-detail-domain { font-size: var(--hf-f-xs); color: rgba(232, 221, 208, 0.6); }
 .gsm-detail-lum { margin-left: auto; width: 14px; height: 14px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.15); }
 
-.gsm-block { padding: var(--hf-s-md); border-radius: var(--hf-r-md); background: rgba(255, 255, 255, 0.03); margin-top: var(--hf-s-sm); }
+.gsm-block { padding: var(--hf-s-md); border-radius: var(--hf-r-md); background: var(--bg-surface); margin-top: var(--hf-s-sm); }
 .gsm-block-title { font-size: var(--hf-f-xs); font-weight: var(--hf-fw-semibold); color: rgba(232, 221, 208, 0.85); margin-bottom: var(--hf-s-sm); }
 .gsm-block-title--row { display: flex; align-items: center; gap: var(--hf-s-sm); }
 .gsm-transitions { display: flex; flex-wrap: wrap; gap: var(--hf-s-sm); }
@@ -247,13 +247,13 @@ function edgeLabel(from: GoalStatus, to: GoalStatus): string {
 
 .gsm-health-level { font-size: var(--hf-f-xs); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-pill); }
 .gsm-health-level--healthy { color: #8a9a7a; background: rgba(138, 154, 122, 0.16); }
-.gsm-health-level--warning { color: #f0c040; background: rgba(240, 192, 64, 0.16); }
+.gsm-health-level--warning { color: var(--warning); background: rgba(240, 192, 64, 0.16); }
 .gsm-health-level--critical { color: #c46a5a; background: rgba(196, 106, 90, 0.16); }
 .gsm-health-score { font-size: var(--hf-f-xs); font-weight: var(--hf-fw-bold); color: rgba(232, 221, 208, 0.9); }
 .gsm-bar { height: 6px; border-radius: var(--hf-r-pill); background: rgba(255, 255, 255, 0.08); overflow: hidden; }
 .gsm-bar-fill { display: block; height: 100%; border-radius: var(--hf-r-pill); }
 .gsm-bar-fill--healthy { background: linear-gradient(90deg, #8a9a7a, #a8b68f); }
-.gsm-bar-fill--warning { background: linear-gradient(90deg, #f0b040, #f0c040); }
+.gsm-bar-fill--warning { background: linear-gradient(90deg, #f0b040, var(--warning)); }
 .gsm-bar-fill--critical { background: linear-gradient(90deg, #c46a5a, #d9927a); }
 .gsm-suggest { margin: var(--hf-s-sm) 0 0; padding: 0; list-style: none; }
 .gsm-suggest-item { position: relative; padding-left: var(--hf-s-md); font-size: var(--hf-f-xs); color: rgba(232, 221, 208, 0.75); margin-top: var(--hf-s-xs); }

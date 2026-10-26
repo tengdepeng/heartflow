@@ -163,7 +163,7 @@ function removeRule(ruleId: string) {
 .panel-title {
   font-size: var(--hf-f-xs);
   font-weight: var(--hf-fw-medium);
-  color: rgba(var(--accent-rgb), 0.5);
+  color: rgba(var(--accent-text-rgb), 0.5);
   letter-spacing: 1px;
   margin-bottom: var(--hf-s-sm);
 }
@@ -181,7 +181,7 @@ function removeRule(ruleId: string) {
   align-items: center;
   gap: var(--hf-s-xs);
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.4);
+  color: rgba(var(--accent-text-rgb), 0.4);
 }
 
 .setting-item input[type="checkbox"] {
@@ -197,7 +197,7 @@ function removeRule(ruleId: string) {
 
 .setting-val {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.3);
+  color: rgba(var(--accent-text-rgb), 0.3);
   min-width: 40px;
 }
 
@@ -218,7 +218,7 @@ function removeRule(ruleId: string) {
   padding: var(--hf-s-xl);
   text-align: center;
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.25);
+  color: rgba(var(--accent-text-rgb), 0.25);
 }
 
 .rule-item {
@@ -241,7 +241,7 @@ function removeRule(ruleId: string) {
 .rule-name {
   font-size: var(--hf-f-sm);
   font-weight: var(--hf-fw-medium);
-  color: rgba(var(--accent-rgb), 0.6);
+  color: rgba(var(--accent-text-rgb), 0.6);
 }
 
 .rule-actions { display: flex; align-items: center; gap: var(--hf-s-xxs); }
@@ -259,7 +259,7 @@ function removeRule(ruleId: string) {
   display: flex;
   align-items: center;
   justify-content: center;
-  color: rgba(var(--accent-rgb), 0.25);
+  color: rgba(var(--accent-text-rgb), 0.25);
 }
 
 .rule-toggle.on { color: var(--success); }
@@ -271,7 +271,7 @@ function removeRule(ruleId: string) {
   border: none;
   border-radius: var(--hf-r-xs);
   background: transparent;
-  color: rgba(var(--accent-rgb), 0.2);
+  color: rgba(var(--accent-text-rgb), 0.2);
   font-size: var(--hf-f-xs);
   cursor: pointer;
   transition: all var(--hf-motion-md);
@@ -301,18 +301,18 @@ function removeRule(ruleId: string) {
 
 .rule-arrow {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.2);
+  color: rgba(var(--accent-text-rgb), 0.2);
 }
 
 .rule-target {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.35);
+  color: rgba(var(--accent-text-rgb), 0.35);
   font-family: monospace;
 }
 
 .rule-priority {
   font-size: var(--hf-f-micro);
-  color: rgba(var(--accent-rgb), 0.25);
+  color: rgba(var(--accent-text-rgb), 0.25);
   margin-left: auto;
 }
 
@@ -327,7 +327,7 @@ function removeRule(ruleId: string) {
   padding: var(--hf-s-xxs) var(--hf-s-xs);
   border-radius: var(--hf-r-hair);
   background: rgba(var(--accent-rgb), 0.05);
-  color: rgba(var(--accent-rgb), 0.3);
+  color: rgba(var(--accent-text-rgb), 0.3);
 }
 
 /* 冲突面板：在 BaseCard 外壳上叠加警告色调 */
@@ -360,7 +360,7 @@ function removeRule(ruleId: string) {
 
 .conflict-rule-name {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.4);
+  color: rgba(var(--accent-text-rgb), 0.4);
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-xs);
   background: rgba(var(--accent-rgb), 0.04);
@@ -368,7 +368,7 @@ function removeRule(ruleId: string) {
 
 .conflict-vs {
   font-size: var(--hf-f-micro);
-  color: rgba(var(--accent-rgb), 0.2);
+  color: rgba(var(--accent-text-rgb), 0.2);
 }
 
 /* 适配紧凑面板：微调 BaseButton 尺寸，消费共享基类同时保持克制 */

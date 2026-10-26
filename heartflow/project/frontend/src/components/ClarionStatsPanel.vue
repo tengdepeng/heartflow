@@ -295,7 +295,7 @@ function typeIcon(t: MeditationType): string {
 }
 
 .cstp-badge-positive {
-  color: #f0c040;
+  color: var(--warning);
   border-color: rgba(240, 192, 64, 0.35);
   background: rgba(240, 192, 64, 0.12);
 }
@@ -411,7 +411,7 @@ function typeIcon(t: MeditationType): string {
 .cstp-release-num {
   font-size: var(--hf-f-2xl);
   font-weight: var(--hf-fw-bold);
-  color: #f0c040;
+  color: var(--warning);
 }
 
 .cstp-release-num small {
@@ -434,7 +434,7 @@ function typeIcon(t: MeditationType): string {
 .cstp-release-fill {
   height: 100%;
   border-radius: var(--hf-r-xs);
-  background: linear-gradient(90deg, #8a9a7a, #f0c040);
+  background: linear-gradient(90deg, #8a9a7a, var(--warning));
 }
 
 /* ---- 冥想类型分布 ---- */
@@ -473,7 +473,7 @@ function typeIcon(t: MeditationType): string {
 .cstp-type-fill {
   height: 100%;
   border-radius: var(--hf-r-hair);
-  background: linear-gradient(90deg, #8a9a7a, #f0c040);
+  background: linear-gradient(90deg, #8a9a7a, var(--warning));
 }
 
 .cstp-type-num {
@@ -505,7 +505,7 @@ function typeIcon(t: MeditationType): string {
 }
 
 .cstp-trend-fill--light {
-  background: linear-gradient(180deg, #f0c040, #8a9a7a);
+  background: linear-gradient(180deg, var(--warning), #8a9a7a);
   opacity: 0.8;
 }
 
@@ -551,7 +551,7 @@ function typeIcon(t: MeditationType): string {
 }
 
 .cstp-insight-mark {
-  color: #f0c040;
+  color: var(--warning);
   flex-shrink: 0;
 }
 

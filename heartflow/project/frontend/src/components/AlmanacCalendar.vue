@@ -343,11 +343,16 @@ watch([year, month], () => {
         <div class="ac-week" role="row">
           <span
             v-for="(h, i) in headers"
-            :key="h + i"
+            :key="h.luminary + i"
             class="ac-week-cell"
-            :class="{ 'is-rest': h === '日' || h === '六' }"
+            :class="{ 'is-rest': h.isRest }"
             role="columnheader"
-          >{{ h }}</span>
+            :aria-label="`${h.luminary} ${h.weekday}`"
+            :title="`${h.luminary} ${h.weekday}`"
+          >
+            <b class="ac-week-luminary">{{ h.luminary }}</b>
+            <i class="ac-week-weekday">{{ h.weekday }}</i>
+          </span>
         </div>
 
         <div class="ac-grid" role="grid">
@@ -689,10 +694,30 @@ watch([year, month], () => {
   margin-bottom: var(--hf-s-xs);
 }
 .ac-week-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   text-align: center;
   font-size: var(--hf-f-xs);
   color: var(--ac-dim);
   padding: var(--hf-s-xs) 0;
+}
+/* 七曜名（第一行，醒目） */
+.ac-week-luminary {
+  font-weight: 600;
+  font-size: var(--hf-f-xs);
+  letter-spacing: 0.02em;
+  line-height: 1.25;
+}
+/* 括号内星期几（第二行，小字次要）
+   ⚠️ 9px 而非 10px：容器压到项目声明的最小宽 320px 时列宽仅 45px，
+   「（星期三）」在 10px 下正好 50px（零余量），9px 为 45px 留 5px 余量。 */
+.ac-week-weekday {
+  font-style: normal;
+  font-size: 9px;
+  line-height: 1.2;
+  opacity: 0.72;
+  white-space: nowrap;
 }
 .ac-week-cell.is-rest { color: rgba(232, 224, 216, 0.4); }
 

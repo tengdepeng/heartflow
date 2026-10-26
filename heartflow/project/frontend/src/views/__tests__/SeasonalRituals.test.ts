@@ -22,6 +22,22 @@ async function createWrapper() {
   return mount(SeasonalRituals, { attachTo: document.body })
 }
 
+/**
+ * 岁时阁**自身**的文本：整板文本剔除内嵌的黄历月历面板（`.almanac-cal`）。
+ *
+ * ⚠️ 为什么剔除：本视图内嵌了 `AlmanacCalendar`（黄历月历）。黄历在「展开传统释义」
+ *   区（`.ac-d-more`）**引述传统通书原文**，例如建除十二神「危」的释义含「喜登山踏青」。
+ *   按项目既有口径（见 `components/__tests__/AlmanacCalendar.test.ts` 的 `surfaceText`：
+ *   引述传统文本属「呈现传统口径」，合规），该文本本身没问题；但它会污染本视图级的
+ *   `wrapper.text()` 断言——季节标签切换只关乎岁时阁自身，不应被子面板文本决定成败。
+ *   故本视图的「显示 / 不显示某仪式名」断言只看岁时阁自身区域。
+ */
+function srText(wrapper: { element: Element }): string {
+  const clone = (wrapper.element as HTMLElement).cloneNode(true) as HTMLElement
+  clone.querySelectorAll('.almanac-cal').forEach((el) => el.remove())
+  return clone.textContent ?? ''
+}
+
 function makeRitual(overrides: Record<string, any> = {}) {
   return {
     id: `sr_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
@@ -66,15 +82,15 @@ describe('SeasonalRituals 岁时阁视图', () => {
     const wrapper = await createWrapper()
     await wrapper.vm.$nextTick()
     // 默认 activeSeason 是 'spring'，显示春仪式
-    expect(wrapper.text()).toContain('踏青')
-    expect(wrapper.text()).not.toContain('游泳')
+    expect(srText(wrapper)).toContain('踏青')
+    expect(srText(wrapper)).not.toContain('游泳')
     // 点击夏标签
     const tabs = wrapper.findAll('.sr-season-tab')
     expect(tabs.length).toBe(4)
     await tabs[1].trigger('click')
     await wrapper.vm.$nextTick()
-    expect(wrapper.text()).toContain('游泳')
-    expect(wrapper.text()).not.toContain('踏青')
+    expect(srText(wrapper)).toContain('游泳')
+    expect(srText(wrapper)).not.toContain('踏青')
   })
 
   // ------- 添加仪式后显示 -------

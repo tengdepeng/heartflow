@@ -301,7 +301,7 @@ onMounted(() => {
 }
 
 .rna-mode--active {
-  color: #f0c040;
+  color: var(--warning);
   border-color: rgba(240, 192, 64, 0.35);
   background: rgba(240, 192, 64, 0.08);
 }
@@ -402,14 +402,14 @@ onMounted(() => {
 .rna-paragraph-fill {
   height: 100%;
   border-radius: var(--hf-r-pill);
-  background: linear-gradient(90deg, #8B6F47, #f0c040);
+  background: linear-gradient(90deg, #8B6F47, var(--warning));
 }
 
 /* ---- 情感色调 ---- */
 .rna-tone--positive { border-left-color: #8a9a7a; }
 .rna-tone--neutral { border-left-color: var(--text-dim); }
-.rna-tone--reflective { border-left-color: #6b9fc4; }
-.rna-tone--nostalgic { border-left-color: #f0c040; }
+.rna-tone--reflective { border-left-color: var(--accent-blue); }
+.rna-tone--nostalgic { border-left-color: var(--warning); }
 .rna-tone--challenging { border-left-color: #c46a5a; }
 
 /* ---- 关键人物 ---- */
@@ -500,8 +500,8 @@ onMounted(() => {
 
 .rna-curve-dot.rna-tone--positive { background: #8a9a7a; }
 .rna-curve-dot.rna-tone--neutral { background: var(--text-dim); }
-.rna-curve-dot.rna-tone--reflective { background: #6b9fc4; }
-.rna-curve-dot.rna-tone--nostalgic { background: #f0c040; }
+.rna-curve-dot.rna-tone--reflective { background: var(--accent-blue); }
+.rna-curve-dot.rna-tone--nostalgic { background: var(--warning); }
 .rna-curve-dot.rna-tone--challenging { background: #c46a5a; }
 
 /* ---- 温和洞察 ---- */
@@ -526,7 +526,7 @@ onMounted(() => {
 
 .rna-insight-mark {
   flex-shrink: 0;
-  color: #f0c040;
+  color: var(--warning);
   font-size: var(--hf-f-xs);
   line-height: 1.6;
 }

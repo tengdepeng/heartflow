@@ -165,7 +165,7 @@ const idleLabel = computed(() => `${idleSeconds.value}s`)
   border: 1px solid rgba(var(--accent-rgb), 0.3);
   border-radius: var(--hf-r-pill);
   background: var(--hf-overlay-black-7);
-  color: rgba(var(--accent-rgb), 0.7);
+  color: rgba(var(--accent-text-rgb), 0.7);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
@@ -232,7 +232,7 @@ const idleLabel = computed(() => `${idleSeconds.value}s`)
   position: absolute;
   bottom: 26px;
   font-size: var(--hf-f-md);
-  color: rgba(var(--accent-rgb), 0.7);
+  color: rgba(var(--accent-text-rgb), 0.7);
   animation: sbs-caret 1.1s steps(1) infinite;
 }
 
@@ -278,7 +278,7 @@ const idleLabel = computed(() => `${idleSeconds.value}s`)
   border: 1px solid rgba(var(--accent-rgb), 0.24);
   border-radius: var(--hf-r-pill);
   background: var(--hf-overlay-black-6);
-  color: rgba(var(--accent-rgb), 0.7);
+  color: rgba(var(--accent-text-rgb), 0.7);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
@@ -309,7 +309,7 @@ const idleLabel = computed(() => `${idleSeconds.value}s`)
   border: 1px solid rgba(var(--accent-rgb), 0.24);
   border-radius: var(--hf-r-sm);
   background: none;
-  color: rgba(var(--accent-rgb), 0.7);
+  color: rgba(var(--accent-text-rgb), 0.7);
   font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;

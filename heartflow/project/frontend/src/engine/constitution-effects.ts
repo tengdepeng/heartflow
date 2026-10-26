@@ -56,6 +56,10 @@ export type EffectTarget =
   | 'perception:enabled'        // 感知逐项授权（第43条·感知的边界）
   | 'advisor:restraint'         // 幕僚克制：不代用户决策/发送/交易（第44条）
   | 'data:forget'               // 遗忘四态：老化/封存/释放/冬眠（第45条）
+  | 'time:solar-clock'          // 真太阳时·共享时钟条（跨房间常驻读数）
+  | 'time:solar-timeline'       // 真太阳时·读数入时间线记录
+  | 'time:solar-rebucket'       // 真太阳时·时段记录重切
+  | 'time:solar-shichen'        // 真太阳时·对照十二时辰
 
 /** 效果类型 */
 export type EffectType = 'enable' | 'disable' | 'reduce' | 'increase' | 'set'
@@ -736,6 +740,39 @@ export const DEFAULT_EFFECT_MAP: ConstitutionEffect[] = [
     description: '黄历中性呈现：只呈现不评判，不写吉/凶字样，启用后隐去黄道吉日淡点',
     scope: 'components/AlmanacCalendar.vue 黄道吉日淡点显隐；默认关闭保持现有呈现',
   },
+
+  // === 真太阳时四形态（弹性条款第4条「数据驱动自我探索」· 超级自定义的延伸）===
+  // 四形态**各自独立开关**，用户可只用其中一两个，互不牵连。
+  // 全部 default-off：关闭时各房间界面与数据呈现与改造前逐字节一致（零行为变化）。
+  // 共用 modules/solar-time 的纯函数与共享位置（modules/solar-time/geo.ts）。
+  {
+    ruleId: 'elastic-solar-time',
+    target: 'time:solar-clock',
+    type: 'enable',
+    description: '真太阳时·共享时钟条：在各房间顶部显示钟表时与真太阳时双读数及差值',
+    scope: 'components/SolarClockBar.vue 跨房间常驻；默认关闭不渲染任何读数',
+  },
+  {
+    ruleId: 'elastic-solar-time',
+    target: 'time:solar-timeline',
+    type: 'enable',
+    description: '真太阳时·读数入时间线：把真太阳时读数作为可回溯的时间线条目',
+    scope: 'modules/solar-time/use-solar-time.ts 记入时间线；默认关闭不产生新条目',
+  },
+  {
+    ruleId: 'elastic-solar-time',
+    target: 'time:solar-rebucket',
+    type: 'enable',
+    description: '真太阳时·时段重切：按真太阳时重新归类时段记录（符合当地日照）',
+    scope: 'modules/solar-time/use-solar-time.ts 时段统计口径；默认关闭仍用钟表时',
+  },
+  {
+    ruleId: 'elastic-solar-time',
+    target: 'time:solar-shichen',
+    type: 'enable',
+    description: '真太阳时·对照时辰：真太阳时对应的十二时辰，与黄历时辰口径打通',
+    scope: 'modules/solar-time/use-solar-time.ts 时辰对照；默认关闭不做时辰换算',
+  },
 ]
 
 // ---- 效果查询 ----
@@ -821,6 +858,14 @@ export const CONSUMED_TARGETS: ReadonlySet<EffectTarget> = new Set<EffectTarget>
   'emotion:visualization',
   'relation:auto-analyze',
   'behavior:reminder',
+  // 真太阳时四形态（2026-10-22）：均经 isTargetActive 运行时门控，
+  // 默认由 elastic-solar-time（enabled:false）关闭 ⇒ 零行为变化。
+  // time:solar-clock 经 App.vue v-if 门控 + SolarClockBar.vue；其余三条经
+  // modules/solar-time/use-solar-time.ts 的模块级门控（与账本 module-gate 分类同源）。
+  'time:solar-clock',
+  'time:solar-timeline',
+  'time:solar-rebucket',
+  'time:solar-shichen',
   // data:auto-archive：任务②落地——自动归档引擎（modules/archive/auto-archive.ts）
   // 经 isTargetActive 运行时门控；默认由 elastic-eternal disable 规则关闭，零动作。
   // 归入真实消费集，与 effect-consumer-map 的 module-gate 分类保持一致（反漂移同源）。

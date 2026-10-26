@@ -131,7 +131,7 @@ function fmtTime(iso: string): string {
 .mc-actions {
   display: flex; align-items: center; justify-content: space-between; gap: var(--hf-s-sm);
   padding: var(--hf-s-md) var(--hf-s-md); border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.06);
+  background: var(--bg-surface); border: 1px solid rgba(255, 255, 255, 0.06);
   margin-bottom: var(--hf-s-lg); flex-wrap: wrap;
 }
 .mc-source { display: flex; align-items: center; gap: var(--hf-s-sm); font-size: var(--hf-f-xs); opacity: 0.7; }
@@ -152,7 +152,7 @@ function fmtTime(iso: string): string {
 .mc-verdict {
   display: flex; align-items: center; gap: var(--hf-s-lg);
   padding: var(--hf-s-lg); border-radius: var(--hf-r-lg); border: 1px solid;
-  background: rgba(255, 255, 255, 0.03); margin-bottom: var(--hf-s-md);
+  background: var(--bg-surface); margin-bottom: var(--hf-s-md);
 }
 .mc-verdict-score {
   font-size: var(--hf-f-6xl); font-weight: var(--hf-fw-semibold); line-height: 1; min-width: 84px; text-align: center;
@@ -163,7 +163,7 @@ function fmtTime(iso: string): string {
 
 .mc-card {
   padding: var(--hf-s-lg); border-radius: var(--hf-r-lg);
-  background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.06);
+  background: var(--bg-surface); border: 1px solid rgba(255, 255, 255, 0.06);
   margin-top: var(--hf-s-md);
 }
 .mc-card-title { margin: 0 0 var(--hf-s-md); font-size: var(--hf-f-base); letter-spacing: 1px; color: var(--text-high, rgba(232, 224, 216, 0.88)); display: flex; align-items: center; gap: var(--hf-s-xs); }
@@ -180,12 +180,12 @@ function fmtTime(iso: string): string {
 /* 问题清单 */
 .mc-issue {
   padding: var(--hf-s-md); border-radius: var(--hf-r-md); margin-bottom: var(--hf-s-sm);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
   border-left: 3px solid;
 }
 .mc-issue:last-child { margin-bottom: 0; }
 .mc-issue-severe { border-left-color: #c46a5a; }
-.mc-issue-moderate { border-left-color: #f0c040; }
+.mc-issue-moderate { border-left-color: var(--warning); }
 .mc-issue-mild { border-left-color: #8a9a7a; }
 .mc-issue-top { display: flex; align-items: center; gap: var(--hf-s-sm); }
 .mc-issue-organ { font-size: var(--hf-f-base); font-weight: var(--hf-fw-semibold); color: var(--text-high, rgba(232, 224, 216, 0.88)); }
@@ -197,7 +197,7 @@ function fmtTime(iso: string): string {
 .mc-issue-mild .mc-issue-sev { background: rgba(138, 154, 122, 0.16); color: #8a9a7a; }
 .mc-issue-desc { margin: var(--hf-s-xs) 0 0; font-size: var(--hf-f-xs); opacity: 0.75; line-height: 1.6; }
 .mc-issue-remedy { margin: var(--hf-s-xs) 0 0; font-size: var(--hf-f-xs); opacity: 0.7; line-height: 1.7; }
-.mc-issue-remedy b, .mc-issue-emotion b { color: #f0c040; font-weight: var(--hf-fw-semibold); }
+.mc-issue-remedy b, .mc-issue-emotion b { color: var(--warning); font-weight: var(--hf-fw-semibold); }
 .mc-issue-emotion { margin: var(--hf-s-xs) 0 0; font-size: var(--hf-f-xs); opacity: 0.55; }
 
 /* 建议 */

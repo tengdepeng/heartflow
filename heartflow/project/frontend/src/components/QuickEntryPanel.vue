@@ -131,9 +131,9 @@ function commit(): void {
 .qep-acc, .qep-date { color: #6b7563; }
 .qep-row--desc { justify-content: space-between; }
 .qep-desc { font-size: var(--hf-f-xs); color: #b7c0a8; }
-.qep-conf { font-size: var(--hf-f-xs); color: #f0c040; }
+.qep-conf { font-size: var(--hf-f-xs); color: var(--warning); }
 .qep-row--issues { gap: var(--hf-s-sm); }
-.qep-issue { font-size: var(--hf-f-xs); color: #f0c040; background: rgba(240, 192, 64, 0.08); border-radius: var(--hf-r-xs); padding: var(--hf-s-xxs) var(--hf-s-sm); }
+.qep-issue { font-size: var(--hf-f-xs); color: var(--warning); background: rgba(240, 192, 64, 0.08); border-radius: var(--hf-r-xs); padding: var(--hf-s-xxs) var(--hf-s-sm); }
 .qep-btn { border: none; border-radius: var(--hf-r-sm); cursor: pointer; font-family: inherit; font-weight: var(--hf-fw-semibold); }
 .qep-btn--primary {
   align-self: flex-start;

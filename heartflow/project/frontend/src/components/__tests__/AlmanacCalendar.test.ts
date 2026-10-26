@@ -65,6 +65,23 @@ describe('AlmanacCalendar 渲染', () => {
     expect(w.findAll('.ac-week-cell')).toHaveLength(7)
   })
 
+  it('表头为七曜全名 + 括号内星期几（周一起始）', () => {
+    const w = mountCal()
+    const cells = w.findAll('.ac-week-cell')
+    expect(cells.map((c) => c.find('.ac-week-luminary').text())).toEqual([
+      '月曜日', '火曜日', '水曜日', '木曜日', '金曜日', '土曜日', '日曜日',
+    ])
+    expect(cells.map((c) => c.find('.ac-week-weekday').text())).toEqual([
+      '（星期一）', '（星期二）', '（星期三）', '（星期四）', '（星期五）', '（星期六）', '（星期日）',
+    ])
+  })
+
+  it('表头列有 aria-label（七曜 + 星期，便于无障碍与 tooltip）', () => {
+    const w = mountCal()
+    const c = w.findAll('.ac-week-cell')[0]
+    expect(c.attributes('aria-label')).toBe('月曜日 （星期一）')
+  })
+
   it('标题显示初始化年月', () => {
     const w = mountCal()
     expect(w.find('[data-test="ac-title"]').text()).toContain('2024')
@@ -202,12 +219,16 @@ describe('AlmanacCalendar 超级自定义开关', () => {
     expect(w.find('[data-test="ac-yiji"]').exists()).toBe(false)
   })
 
-  it('切换周起始日后表头首项变化', async () => {
+  it('切换周起始日后表头首项变化（七曜 + 星期几）', async () => {
     const w = mountCal()
-    expect(w.findAll('.ac-week-cell')[0].text()).toBe('一')
+    const first = w.findAll('.ac-week-cell')[0]
+    expect(first.find('.ac-week-luminary').text()).toBe('月曜日')
+    expect(first.find('.ac-week-weekday').text()).toBe('（星期一）')
     const box = w.findAll('label').find((l) => l.text().includes('周一起始'))!
     await box.find('input').setValue(false)
-    expect(w.findAll('.ac-week-cell')[0].text()).toBe('日')
+    const first2 = w.findAll('.ac-week-cell')[0]
+    expect(first2.find('.ac-week-luminary').text()).toBe('日曜日')
+    expect(first2.find('.ac-week-weekday').text()).toBe('（星期日）')
   })
 
   it('关闭「黄道标记」后日期格去掉 is-auspicious', async () => {

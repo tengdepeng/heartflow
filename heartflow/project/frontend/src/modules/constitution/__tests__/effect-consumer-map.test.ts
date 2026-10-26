@@ -13,10 +13,13 @@ import {
 import { CONSUMED_TARGETS, DEFAULT_EFFECT_MAP } from '../../../engine/constitution-effects'
 
 describe('消费账本完整性', () => {
-  it('枚举全部 46 个 EffectTarget 且无重复（含 almanac:neutral 黄历中性呈现）', () => {
-    expect(EFFECT_CONSUMER_MAP.length).toBe(46)
+  it('枚举全部 50 个 EffectTarget 且无重复（含真太阳时四形态）', () => {
+    // 2026-10-22：新增真太阳时四形态（time:solar-clock / solar-timeline /
+    // solar-rebucket / solar-shichen）⇒ 46 → 50。四者均为运行时真实消费，
+    // 故 runtime 数同步 33 → 37，declared 仍是 13（未变）。
+    expect(EFFECT_CONSUMER_MAP.length).toBe(50)
     const uniq = new Set(EFFECT_CONSUMER_MAP.map(c => c.target))
-    expect(uniq.size).toBe(46)
+    expect(uniq.size).toBe(50)
   })
 
   it('每条记录 label 由引擎 getTargetLabel 提供（非空、非 target 本身）', () => {
@@ -38,15 +41,17 @@ describe('与 CONSUMED_TARGETS 的真实消费语义一致', () => {
     }
   })
 
-  it('已解析 46 个、待接线 0 个（33 运行时真实消费 + 13 诚实声明式 declared）', () => {
+  it('已解析 50 个、待接线 0 个（37 运行时真实消费 + 13 诚实声明式 declared）', () => {
+    // 2026-10-22：真太阳时四形态接入 ⇒ resolved 46→50、runtime 33→37，
+    // declared 仍 13（那批「诚实审计确认无门控可接」的目标未变）。
     const resolved = EFFECT_CONSUMER_MAP.filter(c => c.consumed)
-    expect(resolved.length).toBe(46)
+    expect(resolved.length).toBe(50)
     // 无待接线目标（全部 consumed:true，pending 计数归零，由账本头注释诚实声明）
     expect(EFFECT_CONSUMER_MAP.filter(c => !c.consumed)).toHaveLength(0)
     const declared = EFFECT_CONSUMER_MAP.filter(c => c.mechanism === 'declared')
     expect(declared.length).toBe(13)
     const runtime = EFFECT_CONSUMER_MAP.filter(c => c.consumed && c.mechanism !== 'declared')
-    expect(runtime.length).toBe(33)
+    expect(runtime.length).toBe(37)
   })
 
   it('已消费条目 mechanism 不得为 pending', () => {

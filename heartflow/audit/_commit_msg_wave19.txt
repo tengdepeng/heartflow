@@ -1,0 +1,23 @@
+refactor(tokens): 第十九波——白/success/amber-700 基色通道令牌化 + DENY 测试文件修复（116 文件 / 333+1 处）
+
+量化定位：22 个实色令牌缺 -rgb 伴生 ⇒ rgba 字面量 822 处 / 9 令牌（clean 口径）。
+三类雷区实证排除（同第十七波纪律）：
+- --warning ×227：#f0c040 是真实用户数据色（stores/advisor.ts:543 关系人配色池），
+  DENY 正确保留——映射会把用户可选配色锁死，违「超级自定义」
+- --accent-blue/cyan/purple ×173：deriveVars 按风格包内联派生值（stores/style.ts:68-70），
+  非默认包下运行时值与 CSS :root 默认不同 ⇒ 映射会改视觉
+- --text-disabled/--text-muted-alt ×78：浅底段 [data-bg="light"] 异值重定义
+  （#8a8a8a / #6a6a6a），深底伴生在浅底不跟随 ⇒ 保留字面量
+
+收敛（五查全清后）：--hf-white-rgb ×274 / --success-rgb ×58 / --amber-700-rgb ×1，
+共 333 处 rgba 基色令牌化；另颜色脚本 1 处（Output.vue
+var(--green, #34d399) → var(--green, var(--success))，wave13 既定 fallback 内
+同值替换模式；--green 全树零定义、未暴露于自定义面板 ⇒ 值守恒）。
+
+脚本缺陷修复：两个改写脚本的 DENY（用户数据色池）均把 .test.ts 测试夹具色
+当用户数据（34 色 vs 真实 27 色；#34d399 仅存于 advisor.test.ts 夹具，
+致 --success 被过度屏蔽）。改为排除 .test/.spec.ts，与「用户数据色」语义对齐。
+
+核验：值守恒 321/321（多重集：移除 rgba 集 == 令牌实解析值集）、纯度 0 不符、
+自引用 0、幂等三域 dry 全 0、花括号 703/703、design-tokens.css 纯附加 5 行
+（3 条伴生定义 + 2 注释，零删除）。

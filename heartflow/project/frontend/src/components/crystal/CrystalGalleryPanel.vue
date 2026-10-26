@@ -253,7 +253,7 @@ onMounted(load)
   border-radius: var(--hf-r-md);
   border: 1px solid rgba(var(--accent-rgb), 0.35);
   background: rgba(var(--accent-rgb), 0.12);
-  color: rgba(var(--accent-rgb), 0.9);
+  color: rgba(var(--accent-text-rgb), 0.9);
   cursor: pointer;
 
   min-height: var(--hf-ctrl-mini);

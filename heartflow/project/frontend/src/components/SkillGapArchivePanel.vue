@@ -196,7 +196,7 @@ function gapWidth(g: { gapSize: number }): string {
 }
 
 .sgp-badge-warn {
-  color: #f0c040;
+  color: var(--warning);
   border-color: rgba(240, 192, 64, 0.3);
   background: rgba(240, 192, 64, 0.08);
 }
@@ -301,8 +301,8 @@ function gapWidth(g: { gapSize: number }): string {
 }
 
 .sgp-priority--urgent { color: #c46a5a; border-color: rgba(196, 106, 90, 0.3); background: rgba(196, 106, 90, 0.08); }
-.sgp-priority--high { color: #f0c040; border-color: rgba(240, 192, 64, 0.3); background: rgba(240, 192, 64, 0.08); }
-.sgp-priority--medium { color: #6b9fc4; border-color: rgba(107, 159, 196, 0.3); background: rgba(107, 159, 196, 0.08); }
+.sgp-priority--high { color: var(--warning); border-color: rgba(240, 192, 64, 0.3); background: rgba(240, 192, 64, 0.08); }
+.sgp-priority--medium { color: var(--accent-blue); border-color: rgba(107, 159, 196, 0.3); background: rgba(107, 159, 196, 0.08); }
 .sgp-priority--low { color: var(--text-secondary); border-color: rgba(var(--accent-rgb), 0.2); background: rgba(var(--accent-rgb), 0.06); }
 
 .sgp-gap-meta {
@@ -320,7 +320,7 @@ function gapWidth(g: { gapSize: number }): string {
 .sgp-gap-fill {
   height: 100%;
   border-radius: var(--hf-r-pill);
-  background: linear-gradient(90deg, #c46a5a, #f0c040);
+  background: linear-gradient(90deg, #c46a5a, var(--warning));
 }
 
 .sgp-roadmap {
@@ -350,7 +350,7 @@ function gapWidth(g: { gapSize: number }): string {
   font-size: var(--hf-f-xs);
   font-weight: var(--hf-fw-semibold);
   color: var(--bg-card);
-  background: linear-gradient(135deg, #6b9fc4, #8a9a7a);
+  background: linear-gradient(135deg, var(--accent-blue), #8a9a7a);
 }
 
 .sgp-stage-body {
@@ -441,7 +441,7 @@ function gapWidth(g: { gapSize: number }): string {
 
 .sgp-insight-mark {
   flex-shrink: 0;
-  color: #f0c040;
+  color: var(--warning);
   font-size: var(--hf-f-xs);
   line-height: 1.6;
 }

@@ -28,7 +28,16 @@
 
     <!-- 星期表头 -->
     <div class="weekday-header">
-      <span v-for="(w, i) in weekdays" :key="i" class="weekday-cell">{{ w }}</span>
+      <span
+        v-for="(w, i) in weekdays"
+        :key="w.luminary + i"
+        class="weekday-cell"
+        :aria-label="`${w.luminary} ${w.weekday}`"
+        :title="`${w.luminary} ${w.weekday}`"
+      >
+        <b class="weekday-luminary">{{ w.luminary }}</b>
+        <i class="weekday-weekday">{{ w.weekday }}</i>
+      </span>
     </div>
 
     <!-- 日期网格 -->
@@ -94,7 +103,7 @@ import type { FocusSession } from '../types'
 import { storage } from '../engine/storage'
 import { formatDuration, formatClockTime as formatTime } from '../utils/time'
 import { CRYSTAL_COLORS, hexToRgba } from '../utils/colors'
-import { useCalendarPrefs, weekdaysFor, buildMonthGrid } from '../modules/calendar-prefs/calendar-prefs'
+import { useCalendarPrefs, weekHeadersFor, buildMonthGrid } from '../modules/calendar-prefs/calendar-prefs'
 import CalendarDisplayPrefsPanel from './CalendarDisplayPrefsPanel.vue'
 
 // ---- 数据适配：将 FocusSession 转为组件需要的记录格式 ----
@@ -125,7 +134,7 @@ function sessionsToRecords(sessions: FocusSession[]): RecordItem[] {
 const { prefs } = useCalendarPrefs()
 const showPrefs = ref(false)
 
-const weekdays = computed(() => weekdaysFor(prefs.value.weekStart))
+const weekdays = computed(() => weekHeadersFor(prefs.value.weekStart))
 
 const now = new Date()
 const year = ref(now.getFullYear())
@@ -362,11 +371,28 @@ function tagStyle(tag: string) {
 }
 
 .weekday-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   text-align: center;
   font-size: var(--hf-f-xs);
   color: var(--text-secondary);
   padding: var(--hf-s-xs) 0;
+}
+/* 七曜名（第一行，醒目） */
+.weekday-luminary {
   font-weight: var(--hf-fw-medium);
+  font-size: var(--hf-f-xs);
+  line-height: 1.25;
+}
+/* 括号内星期几（第二行，小字次要）
+   ⚠️ 9px：容器最窄时 7 等分列宽约 45px，「（星期三）」在 10px 下正好 50px 会溢出。 */
+.weekday-weekday {
+  font-style: normal;
+  font-size: 9px;
+  line-height: 1.2;
+  opacity: 0.72;
+  white-space: nowrap;
 }
 
 /* ── Day Grid ── */

@@ -467,7 +467,7 @@ watch(() => records.value.length, () => regenerate())
   border-left: 3px solid transparent;
 }
 .gnp-story--milestone {
-  border-left-color: #f0c040;
+  border-left-color: var(--warning);
   background: rgba(240, 192, 64, 0.08);
 }
 .gnp-badge {
@@ -505,7 +505,7 @@ watch(() => records.value.length, () => regenerate())
   color: var(--text-muted, rgba(232, 224, 216, 0.44));
 }
 .gnp-milestone {
-  color: #f0c040;
+  color: var(--warning);
   font-size: var(--hf-f-xs);
   font-weight: var(--hf-fw-semibold);
 }
@@ -530,7 +530,7 @@ watch(() => records.value.length, () => regenerate())
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-badge);
 }
-.gnp-mood--sunny { background: rgba(240, 192, 64, 0.2); color: #f0c040; }
+.gnp-mood--sunny { background: rgba(240, 192, 64, 0.2); color: var(--warning); }
 .gnp-mood--cloudy { background: rgba(140, 150, 165, 0.2); color: #aab4c2; }
 .gnp-mood--rainy { background: rgba(144, 128, 184, 0.2); color: #a89ac8; }
 .gnp-mood--stormy { background: rgba(232, 112, 48, 0.2); color: #e8a070; }
@@ -683,8 +683,8 @@ watch(() => records.value.length, () => regenerate())
   transition: all var(--hf-motion-md);
 }
 .gnp-tab.active {
-  border-color: #f0c040;
-  color: #f0c040;
+  border-color: var(--warning);
+  color: var(--warning);
   background: rgba(240, 192, 64, 0.1);
 }
 

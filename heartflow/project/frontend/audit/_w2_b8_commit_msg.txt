@@ -1,0 +1,44 @@
+W2 深色对比度·第八批：--warning 系统性模式收编（14 文件 20 处）
+
+`--warning` 不随浅底翻转 ⇒ 浅底恒为 #f0c040，浅卡上实测 1.02~1.62。
+本批把「落在底色随主题翻浅处」的 `--warning` 文字色统一迁到暖金 ink 通道
+`rgb(var(--hf-ink-warm-240-192-64-rgb))`：
+  深态 = #f0c040 与 var(--warning) 逐字节相同 ⇒ 深底零视觉变化（值守恒）；
+  浅态翻保色相深版。通道浅底值由 132,105,31 调深为 90,66,9（#5a4209）：
+  原值在最深的目标底 rgb(206,200,185) 上仅 3.13、rgb(224,222,217) 上仅 3.88、
+  rgb(236,234,229) 上仅 4.34（均 < 4.5）；新值全项余量 ≥5.68。
+
+迁移范围（20 处）：design-tokens.css 通道浅底值 + EmotionTrendsPanel .etp-trend--stable /
+HappyBoxPanel .hb-count / VisitorFootprintsPanel .vfp-stat-value / FlowerHybridPanel
+（.cbp-chip.on · .cbp-stat-value · .cbp-recipe-tag · .cbp-btn:hover · .cbp-btn--primary）/
+DiaryAutoMeta .zim-season / ObservationPlanPanel .opp-btn / WorklogExportPanel
+.we-btn-primary / BagEvolutionPanel .bep-stat-value / ABTestPanel（.abp-tab.on ·
+.abp-stat-value · .abp-btn）/ AnchorJournalPanel .ajp-stat-value / JournalContextPanel
+.jcp-card-cta / ZeitgeistPanel .zgp-ring-item.on / OnThisDayPanel .otd-empty。
+
+判据与排除（绝不按文件批量替换）：
+- 只迁「浅底探针实测 color=rgb(240,192,64) 且 wcagFail」的 34 条实例。
+  全库 `color: var(--warning)` 共 302 处，其余未动——它们落在恒深底上，
+  浅态 #f0c040 本来就达标，改深反而会造成回归。
+- 排除 6 条 op<1 项（vfp-btn / mm-btn / wa-btn / bep-btn / lcp-btn / ajp-btn 的
+  :disabled，opacity 0.35~0.4）：WCAG 1.4.3 对 inactive component 明示豁免。
+- 排除并发 DIRTY 文件（非己勿动）：StargazingSpotsPanel（sgs-bortle 27，最大头）、
+  InfluenceAnalysisPanel（iap-rank-idx 3）、SeasonalBridgePanel（sbp-rec-pri 2）、
+  ConstitutionBridgePanel。待其 clean 后收编。
+
+补修 .otd-empty：rgba(var(--accent-rgb),0.4) 探针报 4.4 同为高估（字色 alpha 被丢弃），
+真实深底约 1.9 ⇒ 改 --accent-text（深底提亮版实测 6.55）。
+
+踩坑（本批新加）：批量替换的 old 子串 `color: var(--warning);` 会误匹配
+`border-color: var(--warning);`（前者是后者的子串）⇒ 行号推算偏差时静默改错边框。
+已用「全局核查 border-/background- 是否被误改」兜住并当场修正 .cbp-chip.on 一处。
+⇒ 收口铁律：替换子串须前置界的（如 `\bcolor:` 且排除 `border-color`），或按行号
+替换时先断言该行不含 border/background。
+
+验证：
+- vue-tsc --noEmit 0 错误；单测 11 文件 82 条全绿
+- 浅底探针：我方 18 个目标选择器 34 条失败**全部归零**，且**全局计数上升 0 项**（零回归）
+- 深底探针：我方目标（含 otd-empty）**零变化**（值守恒成立）；全局上升项全部为
+  bar-* 全局导航栏（FloatingNavBar 不在改动范围），其中 bar-btn ‹ › 的 op=0.28 精确
+  匹配 .bar-btn:disabled ⇒ 禁用态，WCAG inactive 豁免
+- 前后对比沿用 route|cls 计数维度（集合维度会把跨天/动态文本键漂移误报为新增）

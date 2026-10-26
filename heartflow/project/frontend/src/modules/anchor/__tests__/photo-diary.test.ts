@@ -1457,7 +1457,9 @@ describe('photo-diary T06-3 photoStorageDetail', () => {
       images: [IMG],
       thumbs: [THUMB],
       captions: [''],
-      deletedAt: '2026-09-25T08:00:00.000Z',
+      // ⚠️ 必须用相对当前时间：写死历史日期会在 PHOTO_TRASH_RETENTION_DAYS(30) 到期后
+      //    被 load() 里的 purgeExpiredTrash()「正确地」清退 ⇒ 该断言会周期性变红（日期定时炸弹）。
+      deletedAt: new Date().toISOString(),
     },
   ]
 

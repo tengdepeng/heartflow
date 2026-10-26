@@ -1850,7 +1850,7 @@ function savePerson() {
 }
 
 .cadence-overdue {
-  color: #f0c040;
+  color: var(--warning);
   background: rgba(240, 192, 64, 0.1);
   border-color: rgba(240, 192, 64, 0.22);
 }
@@ -1862,7 +1862,7 @@ function savePerson() {
 }
 
 .cadence-ok {
-  color: #6b9fc4;
+  color: var(--accent-blue);
   background: rgba(107, 159, 196, 0.08);
   border-color: rgba(107, 159, 196, 0.18);
 }
@@ -2659,7 +2659,7 @@ function savePerson() {
   border-radius: var(--hf-r-xs);
   flex-shrink: 0;
 }
-.rd-merge-tag.keep { background: rgba(52, 211, 153, 0.15); color: #34d399; }
+.rd-merge-tag.keep { background: rgba(52, 211, 153, 0.15); color: var(--success); }
 .rd-merge-tag.drop { background: rgba(148, 163, 184, 0.15); color: #94a3b8; }
 .rd-merge-name { color: var(--text-primary); }
 .rd-merge-note { margin-left: auto; font-size: var(--hf-f-xs); color: var(--text-dim); }
@@ -2877,7 +2877,7 @@ function savePerson() {
 .ql-saved {
   margin-right: auto;
   font-size: var(--hf-f-xs);
-  color: #34d399;
+  color: var(--success);
 }
 
 .ql-recent {

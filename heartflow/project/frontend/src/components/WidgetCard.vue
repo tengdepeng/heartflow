@@ -356,7 +356,7 @@ void props
 .wwd-num { font-size: var(--hf-f-2xl); font-weight: var(--hf-fw-bold); color: #6bb8d8; font-variant-numeric: tabular-nums; }
 .wwd-target { font-size: var(--hf-f-xs); color: #8a94ad; }
 .wwd-bar { height: 8px; border-radius: var(--hf-r-pill); background: rgba(90, 150, 200, 0.16); overflow: hidden; }
-.wwd-fill { display: block; height: 100%; border-radius: var(--hf-r-pill); background: linear-gradient(90deg, #5ab8d8, #6b9fc4); transition: width var(--hf-motion-lg) var(--hf-ease-base); }
+.wwd-fill { display: block; height: 100%; border-radius: var(--hf-r-pill); background: linear-gradient(90deg, #5ab8d8, var(--accent-blue)); transition: width var(--hf-motion-lg) var(--hf-ease-base); }
 .wwd-actions { display: flex; gap: var(--hf-s-sm); }
 .wwd-btn { padding: var(--hf-s-xs) var(--hf-s-md); border-radius: var(--hf-r-pill); border: 1px solid rgba(140, 160, 200, 0.24); background: rgba(90, 160, 200, 0.14); color: #c6d0e8; font-size: var(--hf-f-xs); font-family: inherit; cursor: pointer; }
 .wwd-btn:hover { background: rgba(90, 160, 200, 0.26); color: #fff; }

@@ -451,7 +451,7 @@ function formatTime(iso:string):string {
   --accent-dim: rgba(var(--accent-rgb), 0.15);
   --accent-border: rgba(var(--accent-rgb), 0.3);
   --accent-glow: rgba(var(--accent-rgb), 0.04);
-  --text-primary: rgba(255, 255, 255, 0.85);
+  --text-primary: var(--bg-elevated);
   --text-secondary: rgba(255, 255, 255, 0.55);
   --text-muted: rgba(255, 255, 255, 0.3);
   --card-bg: var(--card-bg);
@@ -568,7 +568,7 @@ function formatTime(iso:string):string {
   transition: all var(--hf-motion-lg);
 }
 .bw-tab:hover {
-  color: rgba(255, 255, 255, 0.6);
+  color: var(--hf-surface);
   border-color: rgba(var(--accent-rgb), 0.15);
 }
 .bw-tab.active {
@@ -648,7 +648,7 @@ section h3 {
   font-size: var(--hf-f-xl); cursor: pointer;
   transition: all var(--hf-motion-md); font-family: inherit; min-width: 56px;
 }
-.bw-mood-btn:hover { background: rgba(255, 255, 255, 0.05); color: rgba(255, 255, 255, 0.65); }
+.bw-mood-btn:hover { background: rgba(255, 255, 255, 0.05); color: var(--card-bg); }
 .bw-mood-btn.selected {
   background: rgba(var(--accent-rgb), 0.1);
   border-color: var(--accent);

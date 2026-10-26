@@ -825,7 +825,7 @@ onUnmounted(() => {
 .mirror-self:focus-visible :deep(.ms-name),
 .mirror-self--active :deep(.ms-name) {
   opacity: 1;
-  color: rgba(255, 255, 255, 0.85);
+  color: var(--bg-elevated);
 }
 
 /* 常驻操作钮（ℹ/✕）已并入流星径向菜单 */
@@ -996,7 +996,7 @@ onUnmounted(() => {
 }
 .ms-timeline-count {
   font-size: var(--hf-f-micro);
-  color: rgba(255, 255, 255, 0.85);
+  color: var(--bg-elevated);
   transform: translateY(-12px);
   font-weight: var(--hf-fw-medium);
 }
@@ -1219,7 +1219,7 @@ onUnmounted(() => {
   width: 20px;
   height: 20px;
   border-radius: 50%;
-  background: radial-gradient(circle at 38% 34%, #fffdf8 0%, #f6e6cf 44%, #d4a574 100%);
+  background: radial-gradient(circle at 38% 34%, #fffdf8 0%, #f6e6cf 44%, var(--accent) 100%);
   box-shadow: 0 0 11px rgba(255, 255, 255, 0.95), 0 0 26px rgba(212, 165, 116, 0.82), 0 0 50px rgba(180, 130, 80, 0.48);
   animation: ms-head-pulse 3.2s var(--hf-ease-in-out) infinite;
   transition: transform var(--hf-motion-lg), box-shadow var(--hf-motion-lg);

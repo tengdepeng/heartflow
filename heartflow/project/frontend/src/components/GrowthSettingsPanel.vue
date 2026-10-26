@@ -76,13 +76,21 @@ const GATED: Row[] = [
   border: 1px solid var(--hf-border); border-radius: var(--hf-r-pill);
   background: transparent; color: inherit;
 }
-.gsp-sub { margin: var(--hf-s-xs) 0 var(--hf-s-md); font-size: var(--hf-f-xs); opacity: 0.55; line-height: 1.6; }
+.gsp-sub { margin: var(--hf-s-xs) 0 var(--hf-s-md); font-size: var(--hf-f-xs); opacity: 0.7; line-height: 1.6; }
 .gsp-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--hf-s-sm); }
 .gsp-row { display: flex; flex-direction: column; gap: var(--hf-s-xxs); }
 .gsp-label { display: flex; align-items: center; gap: var(--hf-s-sm); cursor: pointer; }
 .gsp-name { font-size: var(--hf-f-sm); }
-.gsp-flag { font-size: var(--hf-f-micro); opacity: 0.7; }
-.gsp-hint { margin: 0 0 0 var(--hf-s-2xl); font-size: var(--hf-f-xs); opacity: 0.45; }
-.gsp-gated-title { margin: var(--hf-s-md) 0 var(--hf-s-sm); font-size: var(--hf-f-xs); opacity: 0.6; letter-spacing: 1px; }
+.gsp-flag { font-size: var(--hf-f-micro); opacity: 0.85; }
+.gsp-hint { margin: 0 0 0 var(--hf-s-2xl); font-size: var(--hf-f-xs); opacity: 0.7; }
+.gsp-gated-title { margin: var(--hf-s-md) 0 var(--hf-s-sm); font-size: var(--hf-f-xs); opacity: 0.75; letter-spacing: 1px; }
 .gsp-row--gated .gsp-name { opacity: 0.85; }
+/* 宿主 DisciplineWorkshop 的 .dw-advice 提供硬编码深值 shim（--hf-surface: #1b1b21 /
+   --hf-border: #3a3f4d），浅底主题下不翻转 ⇒ 深卡 + 浅底深墨字（实测 1.00:1）。
+   该宿主文件正被并发修改，故在本组件内做浅底局部翻转（深底下本段不生效，
+   渲染逐字节不变）。 */
+[data-bg="light"] .gsp {
+  background: var(--bg-card);
+  border-color: var(--border-color);
+}
 </style>

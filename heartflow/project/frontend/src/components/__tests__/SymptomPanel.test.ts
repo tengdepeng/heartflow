@@ -54,7 +54,7 @@ describe('SymptomPanel', () => {
 
   it('多选预设症状后提交触发 add（共用同一严重度）', async () => {
     const w = mountPanel()
-    const chips = w.findAll('.sp-chip')
+    const chips = w.findAll('.sp-chips .hf-badge')
     await chips[0].trigger('click') // 头痛
     await chips[2].trigger('click') // 疲劳
     await w.find('.sp-submit').trigger('click')
@@ -65,16 +65,16 @@ describe('SymptomPanel', () => {
 
   it('取消选中已选症状', async () => {
     const w = mountPanel()
-    const chip = w.findAll('.sp-chip')[0]
+    const chip = w.findAll('.sp-chips .hf-badge')[0]
     await chip.trigger('click')
-    expect(chip.classes()).toContain('is-on')
+    expect(chip.classes()).toContain('is-active')
     await chip.trigger('click')
-    expect(chip.classes()).not.toContain('is-on')
+    expect(chip.classes()).not.toContain('is-active')
   })
 
   it('严重度切换生效并随提交透传', async () => {
     const w = mountPanel()
-    await w.findAll('.sp-chip')[0].trigger('click')
+    await w.findAll('.sp-chips .hf-badge')[0].trigger('click')
     await w.findAll('.sp-sev')[3].trigger('click') // 明显 = 3
     await w.find('.sp-submit').trigger('click')
     expect(w.emitted('add')![0][0]).toEqual({ names: ['头痛'], severity: 3 })
@@ -92,13 +92,13 @@ describe('SymptomPanel', () => {
   it('未选择症状时记录按钮禁用', async () => {
     const w = mountPanel()
     expect(w.find('.sp-submit').attributes('disabled')).toBeDefined()
-    await w.findAll('.sp-chip')[0].trigger('click')
+    await w.findAll('.sp-chips .hf-badge')[0].trigger('click')
     expect(w.find('.sp-submit').attributes('disabled')).toBeUndefined()
   })
 
   it('提交后清空已选', async () => {
     const w = mountPanel()
-    await w.findAll('.sp-chip')[0].trigger('click')
+    await w.findAll('.sp-chips .hf-badge')[0].trigger('click')
     await w.find('.sp-submit').trigger('click')
     expect(w.text()).toContain('请选择或输入症状')
   })

@@ -8,6 +8,7 @@ import { notes, loadNotesState, persistNotesState } from '../../engine/storage/n
 import { syncLinksForNote, removeLinksForNote } from './note-links'
 import { tagFrequencies, pickRandom } from './explore'
 import { useNote } from '../note'
+import { getLocalDateKey } from '../../utils/time'
 
 // ---- 就地写作助手（INCR-366：本地规则式 续写/扩写/总结/改语气） ----
 export { aiAssist } from './ai-assist'
@@ -23,21 +24,34 @@ export { tagFrequencies, pickRandom }
  * 纯函数，不依赖 store，方便 useTrayBadge 直接调。
  */
 export function computeStudyStreak(notes: Note[]): number {
-  // 收集所有 active 笔记的 YYYY-MM-DD 集合
+  // 收集所有 active 笔记的本地日历日（YYYY-MM-DD）集合
   const active = notes.filter(n => !n.archived)
   const days = new Set<string>()
   for (const n of active) {
-    if (n.createdAt) days.add(n.createdAt.slice(0, 10))
-    if (n.updatedAt) days.add(n.updatedAt.slice(0, 10))
+    // ⚠️ 必须按 GetLocalDateKey 归日（TZ-DAYKEY 纪律）：createdAt/updatedAt 是 UTC ISO 串，
+    // 直接 `slice(0, 10)` 取到的是 **UTC 日期**；在 UTC+8 的 00:00–07:59 期间，
+    // 本地「今天」会被记成 UTC「昨天」→ 连续天数整体错位一天（凌晨写作当天归零）。
+    if (n.createdAt) {
+      const key = getLocalDateKey(new Date(n.createdAt))
+      if (key) days.add(key)
+    }
+    if (n.updatedAt) {
+      const key = getLocalDateKey(new Date(n.updatedAt))
+      if (key) days.add(key)
+    }
   }
   if (days.size === 0) return 0
 
-  const streakDate = (d: Date): string => d.toISOString().slice(0, 10)
-  let d = new Date()
+  const cursor = new Date()
+  // 契约（见函数注释）：今天还没写不算断，从昨天起算；今天与昨天都没有才算断。
+  if (!days.has(getLocalDateKey(cursor))) {
+    cursor.setDate(cursor.getDate() - 1)
+    if (!days.has(getLocalDateKey(cursor))) return 0
+  }
   let streak = 0
-  while (days.has(streakDate(d))) {
+  while (days.has(getLocalDateKey(cursor))) {
     streak++
-    d.setDate(d.getDate() - 1)
+    cursor.setDate(cursor.getDate() - 1)
   }
   return streak
 }

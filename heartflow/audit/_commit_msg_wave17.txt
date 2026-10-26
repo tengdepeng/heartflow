@@ -1,0 +1,53 @@
+refactor(tokens): 第十七波——实色令牌 -rgb 伴生补全 + 带 alpha 变体收敛（65 文件 / 244 处）
+
+背景（先量化再定性）：
+第十六波后三个自主域 dry 全 0（A 类同值色 / rgba 基色 / 裸字重）。
+_survey_wave17.py 四维交叉量化剩余 7815 处裸色（基色 × alpha × 令牌归属 ×
+数据色冲突）：
+  ① 基色=实色令牌值但缺 -rgb 伴生：22 基色 / 419 处 → 本波收敛
+  ② 基色=用户数据色（#8a9a7a 等 10 个 / 1985 处）→ 保留字面量（宪法第二条）
+  ③ 基色两不命中（972 个 / 5405 处，多为既有令牌 1-5 RGB 单位的近邻变体）
+     → 需新建语义令牌，属设计决策，不擅自处置
+  ⓪ 基色已有 -rgb 伴生仅剩 6 处（5 处在 drop-shadow 内，按约定归投影刻度）
+
+安全排除（逐条实证）：
+  - --text-disabled / --text-muted-alt：浅底段 [data-bg="light"] 重定义为
+    不同值（#8a8a8a / #6a6a6a），替换会改浅底视觉（第十波教训）
+  - --bg-card 的 #2a241e 单处：--bg-card-rgb 被 style.ts deriveVars 按风格包
+    内联派生（默认包为 47,47,51 ≠ 42,36,30），转换会改视觉 ⇒ 保留字面量
+  - #000000 88 处：无对应语义基色令牌（命中项实为 overlay-black 族），
+    且 alpha 多为刻度外值（.22/.34/.55）⇒ 维持字面量待设计决策
+  - 12 个候选令牌经 style.ts（deriveVars + LIGHT_FLIP）/ CSS 浅底段 /
+    setProperty 全树 grep 实证：无任何运行时翻转 ⇒ 伴生令牌静态、值守恒
+
+建造（design-tokens.css :root，纯附加 15 行）：
+  --error-rgb(239,68,68) / --danger-rgb(255,107,107) /
+  --success-light-rgb(106,186,122) / --bg-panel-rgb(26,22,18) /
+  --bg-deep-rgb(20,16,11) / --bg-deepest-rgb(10,8,6) /
+  --accent2-rgb(245,158,108) / --bg-card-hover-rgb(55,48,40) /
+  --amber-50-rgb(253,232,200) / --amber-300-rgb(219,170,88) /
+  --amber-500-rgb(194,129,48) / --amber-900-rgb(82,48,16)
+  沿用项目既有约定 rgba(var(--x-rgb), a)（299 文件在用）；基色维与
+  alpha 维解耦，零新增档位（第十二波思路的延续）。
+
+实改（64 文件 / 244 处，rewrite-rgba-base-tokens.cjs 自动识别新伴生）：
+  rgba(55,48,40,0.5) → rgba(var(--bg-card-hover-rgb), 0.5) 等；
+  含 var(--x, <fallback>) 内替换（自引用门控：实测跳过 0 处）；
+  box-shadow / drop-shadow 声明内不替换（归投影刻度约定）；
+  排除 ?? 未跟踪与他人并发 M/A（实时 git status，110+ 文件）。
+
+核验链（全绿）：
+  值守恒 241/241 行（行级多重集：移除 rgba 集 == 新增 var() 令牌值集，
+    design-tokens.css 实解析求值，不接受人工推算；伴生↔基色通道一致性 OK）
+  纯度 0 不符（剥离颜色/var() 后文本逐字一致）
+  自引用 var(--x, var(--x)) = 0；幂等 dry = 0
+  花括号 703/703；lint --skip-dirty 违规 0（提交后复跑真口径）
+  vitest 17371 通过 / 26 失败（基线 17365/30，失败数降 4）：
+    ① 触及我方文件的 7 个测试文件定向复跑 116/116 全绿
+    ② LightPavilion 24 失败为既有 getActivePinia() 基线（独立复现）
+    ⇒ 0 新增回归
+
+顺带记录（未擅改，非本波范围）：
+  KitchenDining.vue L486 存在他人已提交的既有潜在缺陷
+  --amber-50: var(--amber-50) 自引用（CSS 规范下计算值失效，
+  因该变量仅注释引用故无视觉影响），留待其作者处置。

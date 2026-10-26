@@ -4,6 +4,7 @@
 
 import { describe, expect, it, beforeEach } from 'vitest'
 import { createMockStorage } from '../../../engine/storage/__tests__/test-utils'
+import type { Note } from '../types'
 
 describe('study 模块', () => {
   beforeEach(async () => {
@@ -126,5 +127,70 @@ describe('study 模块', () => {
     api.update(note.id, { isAtomic: true })
     const found = api.notes.value.find((n: any) => n.id === note.id)
     expect(found?.isAtomic).toBe(true)
+  })
+})
+
+// ============================================================
+// computeStudyStreak · 连续活跃天数
+// ⚠️ 每条用例都用「本地时刻」构造数据（禁用写死 UTC 串），
+//    否则在非 UTC+8 的机器上会得出与时区相关的假绿/假红。
+// ============================================================
+describe('computeStudyStreak', () => {
+  /** 构造一条 createdAt/updatedAt 落在「本地 N 天前 hh:mm」的笔记 */
+  function noteAt(dayOffset: number, hour = 12, minute = 0, archived = false): Note {
+    const d = new Date()
+    d.setHours(hour, minute, 0, 0)
+    d.setDate(d.getDate() - dayOffset)
+    const iso = d.toISOString()
+    return {
+      id: `n_${dayOffset}_${hour}_${minute}_${archived ? 'a' : 'n'}`,
+      title: 't',
+      content: 'c',
+      tags: [],
+      createdAt: iso,
+      updatedAt: iso,
+      ...(archived ? { archived: true } : {}),
+    } as Note
+  }
+
+  async function streak(notes: Note[]): Promise<number> {
+    const mod = await import('../index')
+    return mod.computeStudyStreak(notes)
+  }
+
+  it('无笔记返回 0', async () => {
+    expect(await streak([])).toBe(0)
+  })
+
+  it('今天写过返回 1', async () => {
+    expect(await streak([noteAt(0)])).toBe(1)
+  })
+
+  it('连续三天（含今天）返回 3', async () => {
+    expect(await streak([noteAt(0), noteAt(1), noteAt(2)])).toBe(3)
+  })
+
+  it('今天没写但昨天写过返回 1（契约：今天未写不算断）', async () => {
+    expect(await streak([noteAt(1)])).toBe(1)
+  })
+
+  it('今天没写、昨天与前天都写过返回 2', async () => {
+    expect(await streak([noteAt(1), noteAt(2)])).toBe(2)
+  })
+
+  it('今天与昨天都没写则返回 0（断档即停）', async () => {
+    expect(await streak([noteAt(2)])).toBe(0)
+  })
+
+  it('已归档笔记不计入连续天数', async () => {
+    expect(await streak([noteAt(0, 12, 0, true)])).toBe(0)
+  })
+
+  it('按本地日历日归日：本地凌晨写作不被算到 UTC 前一天', async () => {
+    // 造「本地今天 00:30」+「本地前天 12:00」，本地昨天无记录（中间断档一天）。
+    // 本地口径：今天命中 → 数到 1，昨天断档即停 → 1。
+    // 若误用 UTC 切日：那条凌晨笔记的 UTC 日期是「昨天」，UTC 的今天落空 →
+    //   补偿逻辑退到 UTC 昨天，于是「昨天 + 前天」连成 2 天 → 多算一天。
+    expect(await streak([noteAt(0, 0, 30), noteAt(2, 12, 0)])).toBe(1)
   })
 })

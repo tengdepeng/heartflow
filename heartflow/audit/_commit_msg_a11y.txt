@@ -1,0 +1,40 @@
+feat(a11y): 交互语义补齐 — 键盘可达性 + 可访问名（10 文件）
+
+新排查维度：此前 UI 排查两篇只覆盖「视觉 / 对比度」，ARIA / 键盘语义仅两处浅层计数。
+本波补做该维度并修掉其中的真实缺陷（审计脚本：audit/aria_defect_hunt.py）。
+
+工具先修正再采信（三次假阳性教训）：
+- A 类「aria-hidden 覆盖可聚焦元素」：初版把「装饰图标 aria-hidden」误判为「覆盖了后面的
+  button」——根因是 tag_at 找不到配对闭合标签时回退 4000 字符窗口，吞进了后续元素。
+  修正为同名标签深度配对 + 找不到就只报开标签（宁漏不误）。
+- C 类「无可访问名」：初版把「<span>{{ b.label }}</span>」的插值当空文本清掉 ⇒ 471 假阳性；
+  改为保留插值后真值降到 13。
+- B 类细分：真实缺陷（B1 键盘完全无法触发）/ 冗余便利点击（B2）/ 背景幕关闭（B3）分离。
+
+修复（10 文件）：
+- 键盘不可达（B1）：PhotoDiaryPanel 长廊 / 收藏 / 标签相册 / 相册卡 / 标签 chip；
+  BranchReplayPanel 回放项 / 时间线 / 决策点 / 标记 / 删除；BacklinksPanel 引用项；
+  NavTreeNode 分组头（补 role="button" + aria-expanded + Enter/Space）。
+- 无可访问名（C）：CustomCategoryPanel 色板（aria-label + aria-pressed）、
+  MirrorDialogue 发送键、LivingRoom 访客开关、Touchpoints 色板（中文色名 + aria-pressed）、
+  Settings 5 处开关、PhotoDiaryPanel 日期 / 文件 / 筛选控件。
+- 装饰性开关去焦点：AuraThemePicker + Settings 的 5 处开关原本是「可聚焦但无名字、
+  点击无反应」的重复按钮（真控件是外层 role="switch" 的 div）⇒ 改为纯装饰 <span> +
+  aria-hidden，并补 display:inline-block 补偿（<span> 默认 inline 不吃 width/height，
+  否则开关盒塌陷成一条线；真机实测 44×24 与 40×22 均未塌陷）。
+- 全屏查看器补 dialog 语义：此前浮层无 role="dialog" / aria-modal，读屏不知弹出了模态，
+  且打开时焦点仍停在背景缩略图上 ⇒ 补 role / aria-modal / aria-label + 打开时焦点移入、
+  关闭时归还给触发元素。另补 Esc 行为（对齐 T06-1 规格「Esc/切图/关闭 ⇒ 复位」：
+  有缩放先复位、未缩放才关闭；此前规格注释写了 Esc 复位，但组件并无任何 Esc 处理）。
+
+验证：
+- vue-tsc --noEmit：0 error
+- vitest（24 个受影响测试文件）：474 passed（新增 5 条键盘 / 可访问名用例）
+- 真机探针 probe_a11y_semantics（真实 Chrome + CDP AX 树取浏览器实际计算的可访问名）：
+  22/22 PASS（含「装饰开关盒宽未塌陷」与「色板可访问名为中文色名」）
+
+数据（工具实测）：C 类 13→2（clean 文件清零）、A1 1→0、B1 100→86（clean 78→56）。
+未动的同类项（他人并发占用，或结构复杂需重构，如 DeskSpaces 嵌套按钮、
+NoteEditor v-html 内 wikilink 点击）已记入待办。
+
+未 push。

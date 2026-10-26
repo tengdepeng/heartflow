@@ -3,6 +3,7 @@
 // ============================================================
 import { describe, expect, it, vi, beforeEach } from 'vitest'
 import { mount } from '@vue/test-utils'
+import { createPinia } from 'pinia'
 
 let savedGoals: any[] = []
 const mockGetGoals = vi.fn(() => savedGoals)
@@ -18,8 +19,6 @@ const mockSetKV = vi.fn((key: string, value: any) => {
 })
 
 vi.mock('../../engine/storage', () => ({
-  // trackStorage：被测链路上的 computed 用它建立存储依赖边（见 engine/storage.ts）。
-  // mock 掉 storage 后无需真实依赖边，但导出必须存在，否则 import 拿到 undefined。
   trackStorage: () => {},
   storage: {
     getGoals: (...args: any[]) => (mockGetGoals as any)(...args),
@@ -29,8 +28,7 @@ vi.mock('../../engine/storage', () => ({
   },
 }))
 
-// INCR-442：光之脉络 / 成就路线 薄委托面板在集成测试中 stub，避免 goal-visualization 引擎单例串扰
-// 注意：本测试文件位于 src/views/__tests__/，组件在 src/components/，故路径为 ../../components/...
+// INCR-442：光之脉络 / 成就路线 薄委托面板在集成测试中 stub
 vi.mock('../../components/LightVeinPanel.vue', () => ({
   default: { template: '<section data-test="light-vein-panel" />' },
 }))
@@ -42,9 +40,13 @@ async function getWrapper() {
   const { default: LightPavilion } = await import('../LightPavilion.vue')
   return mount(LightPavilion, {
     global: {
+      plugins: [createPinia()],
       stubs: {
         Teleport: true,
         Transition: true,
+        // RouterLink/RouterView 可能被组件树使用
+        RouterLink: { template: '<a><slot /></a>' },
+        RouterView: { template: '<div />' },
       },
     },
   })

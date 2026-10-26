@@ -1,0 +1,35 @@
+feat(a11y): 浮层 Esc 关闭契约 + 对话框语义（9 文件）
+
+承接上一波的交互语义线：此前「Esc 关闭」这个行为被复制成 N 份手写监听，29 处手写
+遮罩里多数根本没写 ⇒ 键盘用户打开浮层后只能去点遮罩才能退出。
+
+- 新增 `composables/useEscapeDismiss.ts`：把「Esc 关闭」抽成**行为层单一事实源**。
+  只抽行为、不碰视觉，故既有浮层可零破版接入（直接换壳成 BaseModal 会改外观，违反值守恒）。
+  契约四条：
+  ① 仅「打开中」的浮层响应 Esc（关闭态不劫持全局 Esc）
+  ② 嵌套时只关最上层（栈顶判定）
+  ③ 一次 Esc 只触发一次关闭动作 —— 全局只挂一个 document 监听
+  ④ 卸载出栈、末位卸载即摘监听，不泄漏
+- `components/ui/BaseModal.vue` 改用该契约。它本已实现 Esc 关闭，但**采纳率为 0**
+  （正是补充篇点名的「基线建好了没人用」），且原实现无论开合都会在 Esc 时
+  emit('update:modelValue', false) ⇒ 关闭态也在劫持全局 Esc；现由契约层判定。
+- 接入 6 处真浮层（均为 clean 文件、非并发占用）：CornerGrowModal / ImportSourceModal /
+  RelationEditor / craft·WorkFormModal / knowledge-tower·NodeEditModal /
+  data-sovereignty·ForgettingRitual。
+- 顺带给其中 5 处补对话框语义（此前只有 CornerGrowModal 有）：
+  role="dialog" + aria-modal="true" + aria-label —— 读屏不再「不知弹出了模态」。
+
+自测抓到自身缺陷：新版 composable 初稿让**每个浮层各挂一个 document 监听**，
+N 个浮层会把同一次 Esc 处理 N 次（关闭动作被触发多次）—— 单测「嵌套时只关最上层」
+用例直接暴露；改为全局单监听 + 浮层栈后修复。
+
+验证：
+- vue-tsc --noEmit：0 error
+- vitest：新增 6 条契约用例（仅打开时响应 / 嵌套只关上层 / 上层关闭态时回落 /
+  卸载不泄漏 / 非 Esc 不触发）全绿；相关组件既有测试 25 passed
+- 真机探针 probe_escape_dismiss（真实 Chrome + CDP 真实 Esc 键）：9/9 PASS
+  （造物工坊「新建作品」弹窗：role=dialog、aria-modal、aria-label="新作品"；
+    真实 Esc 关闭成功；Esc 未误关房间本体；console/pageerror 0）
+- 审计复测：B3（遮罩无 Esc）clean 41 → 34
+
+未 push。

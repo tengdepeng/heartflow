@@ -4,6 +4,10 @@
 // 增强版：任务列表、删除线、表格、图片、代码块语言标注
 // ============================================================
 
+// 转义统一走 utils/html：那里是单一的 HTML 安全实现（含引号转义），
+// 避免各模块各写一份（曾因两份 highlightMatch 各自漏转义而留下注入面）。
+import { escapeHtml } from './html'
+
 /** 将 Markdown 文本渲染为安全 HTML */
 export function renderMarkdown(text: string): string {
   // 先处理多行块级结构（表格可能在多行中被分割，需要特殊处理）
@@ -157,18 +161,21 @@ function renderInline(text: string): string {
   })
 
   // 图片 ![alt](url)
+  // ⚠️ URL 必须过协议白名单：本函数输出直接进 v-html，而 `$2` 会被拼进 src 属性。
+  // 不安全（javascript:/vbscript:/data:text/html 等）时降级为纯文本，不丢用户内容。
   result = result.replace(
     /!\[([^\]]*)\]\(([^)]+)\)/g,
-    '<img src="$2" alt="$1" loading="lazy">'
+    (_whole: string, alt: string, url: string) => {
+      const safe = sanitizeUrl(url)
+      return safe ? `<img src="${safe}" alt="${alt}" loading="lazy">` : `<span>${alt}</span>`
+    }
   )
 
   // 双向链接 [[token]] → 可点击锚点（token 可为目标笔记 id / 标题 / 标题#块锚点）
   result = result.replace(/\[\[([^\]]+)\]\]/g, (_, token: string) => {
+    // ⚠️ token 已由上面的 escapeHtml 统一转义（含 & " < >），此处**不可**再转一次，
+    // 否则 `&quot;` 会被二次编码成 `&amp;quot;`（页面上直接显示成 &quot;）。
     const safe = token
-      .replace(/&/g, '&amp;')
-      .replace(/"/g, '&quot;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
     const hashIdx = safe.indexOf('#')
     const target = hashIdx === -1 ? safe : safe.slice(0, hashIdx)
     const blockId = hashIdx === -1 ? '' : safe.slice(hashIdx + 1)
@@ -177,9 +184,15 @@ function renderInline(text: string): string {
   })
 
   // 链接 [text](url)
+  // 同上：href 来自用户内容，必须拦掉可执行协议；不安全时降级为纯文本。
   result = result.replace(
     /\[([^\]]+)\]\(([^)]+)\)/g,
-    '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>'
+    (_whole: string, text: string, url: string) => {
+      const safe = sanitizeUrl(url)
+      return safe
+        ? `<a href="${safe}" target="_blank" rel="noopener noreferrer">${text}</a>`
+        : text
+    }
   )
 
   // 删除线 ~~text~~
@@ -200,11 +213,26 @@ function renderInline(text: string): string {
   return result
 }
 
-function escapeHtml(text: string): string {
-  return text
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
+/** 允许的 URL 协议白名单（其余一律拒绝） */
+const SAFE_URL_SCHEMES = new Set(['http', 'https', 'mailto', 'asset'])
+
+/**
+ * URL 协议白名单校验。
+ * 放行：无 scheme 的相对路径/锚点/查询串、http(s)、mailto、Tauri 的 asset、
+ *       以及 data:image/*（笔记里贴内嵌图）。
+ * 拒绝：javascript:、vbscript:、data:text/html 等一切可执行协议。
+ * 注意先去空白与控制字符，避免 `  javascript:` 这类绕过。
+ */
+function sanitizeUrl(raw: string): string | null {
+  const url = raw.trim().replace(/[\u0000-\u001f\u007f]/g, '')
+  if (!url) return null
+  const matched = /^([a-z][a-z0-9+.-]*):/i.exec(url)
+  // 无 scheme → 相对路径 / 锚点 / 查询串，浏览器不会当脚本执行
+  if (!matched) return url
+  const scheme = matched[1].toLowerCase()
+  if (SAFE_URL_SCHEMES.has(scheme)) return url
+  if (scheme === 'data' && /^data:image\//i.test(url)) return url
+  return null
 }
 
 /** 获取纯文本（去除 Markdown 标记，用于预览） */

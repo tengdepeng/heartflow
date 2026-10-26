@@ -1,0 +1,451 @@
+{
+  "rows": [
+    {
+      "v": -1,
+      "n": 6,
+      "tier": "base",
+      "sems": {
+        "base": 4,
+        "glow": 2
+      },
+      "samples": [
+        "Astrolabe.vue:1105 height: calc(26px * var(--inv-scale, 1) * var(--world-node-s",
+        "DailyAnchor.vue:1546 .scale-tab.active::before {"
+      ]
+    },
+    {
+      "v": 0,
+      "n": 133,
+      "tier": "base",
+      "sems": {
+        "base": 130,
+        "badge": 1,
+        "glow": 2
+      },
+      "samples": [
+        "App.vue:1705 .canvas-room {",
+        "App.vue:1720 .app-base-bg {"
+      ]
+    },
+    {
+      "v": 1,
+      "n": 404,
+      "tier": "raised",
+      "sems": {
+        "raised": 393,
+        "dialog": 2,
+        "badge": 3,
+        "ritual": 4,
+        "overlay": 1,
+        "glow": 1
+      },
+      "samples": [
+        "App.vue:1730 .ambient-layer {",
+        "App.vue:1870 .nav-drawer-close {"
+      ]
+    },
+    {
+      "v": 2,
+      "n": 37,
+      "tier": "local",
+      "sems": {
+        "local": 35,
+        "popover": 2
+      },
+      "samples": [
+        "App.vue:2116 left: 0;",
+        "Astrolabe.vue:791 background: radial-gradient(circle at 40% 35%, rgba(var(--ac"
+      ]
+    },
+    {
+      "v": 3,
+      "n": 11,
+      "tier": "local",
+      "sems": {
+        "local": 11
+      },
+      "samples": [
+        "DecisionWheelPanel.vue:244 width: 0;",
+        "GuideTourOverlay.vue:134 .gt-bubble {"
+      ]
+    },
+    {
+      "v": 5,
+      "n": 22,
+      "tier": "local",
+      "sems": {
+        "local": 22
+      },
+      "samples": [
+        "Astrolabe.vue:772 height: calc(var(--astro-size) * 0.171);",
+        "Astrolabe.vue:860 position: absolute;"
+      ]
+    },
+    {
+      "v": 6,
+      "n": 7,
+      "tier": "local",
+      "sems": {
+        "sticky": 1,
+        "local": 6
+      },
+      "samples": [
+        "room-adaptive.css:51 .hf-room-sticky {",
+        "Astrolabe.vue:868 .astrolabe-node:hover {"
+      ]
+    },
+    {
+      "v": 10,
+      "n": 20,
+      "tier": "local",
+      "sems": {
+        "local": 20
+      },
+      "samples": [
+        "animations.css:186 rgba(var(--accent-rgb), 0.05) 70%,",
+        "animations.css:205 rgba(var(--accent-rgb), 0.05) 70%,"
+      ]
+    },
+    {
+      "v": 20,
+      "n": 3,
+      "tier": "local",
+      "sems": {
+        "overlay": 2,
+        "local": 1
+      },
+      "samples": [
+        "ClosetRoom.vue:603 .point-detail-overlay {",
+        "StorageRoom.vue:561 .note-overlay {"
+      ]
+    },
+    {
+      "v": 30,
+      "n": 1,
+      "tier": "local",
+      "sems": {
+        "overlay": 1
+      },
+      "samples": [
+        "ClosetRoom.vue:819 .memory-form-overlay {"
+      ]
+    },
+    {
+      "v": 40,
+      "n": 1,
+      "tier": "local",
+      "sems": {
+        "overlay": 1
+      },
+      "samples": [
+        "StudyRoom.vue:1157 .detail-overlay {"
+      ]
+    },
+    {
+      "v": 50,
+      "n": 3,
+      "tier": "local",
+      "sems": {
+        "local": 2,
+        "overlay": 1
+      },
+      "samples": [
+        "HomeRoomPanel.vue:114 .home-room-panel {",
+        "Sanctuary.vue:686 .exit-btn {"
+      ]
+    },
+    {
+      "v": 60,
+      "n": 3,
+      "tier": "local",
+      "sems": {
+        "local": 2,
+        "sticky": 1
+      },
+      "samples": [
+        "App.vue:2680 .app-shell.rail-three.sidebar-rail .nav-bar:hover {",
+        "MiniPlayerBar.vue:45 .mpb-bar {"
+      ]
+    },
+    {
+      "v": 80,
+      "n": 1,
+      "tier": "local",
+      "sems": {
+        "local": 1
+      },
+      "samples": [
+        "CornerGrowModal.vue:86 .cgm-mask {"
+      ]
+    },
+    {
+      "v": 90,
+      "n": 6,
+      "tier": "local",
+      "sems": {
+        "sticky": 5,
+        "local": 1
+      },
+      "samples": [
+        "layout-contract.css:38 .hf-fixed-floating {",
+        "layout-contract.css:46 .hf-float-top-right {"
+      ]
+    },
+    {
+      "v": 99,
+      "n": 1,
+      "tier": "local",
+      "sems": {
+        "local": 1
+      },
+      "samples": [
+        "knowledge-shared.css:1374 .kt-steward-panel {"
+      ]
+    },
+    {
+      "v": 100,
+      "n": 7,
+      "tier": "panel",
+      "sems": {
+        "panel": 6,
+        "overlay": 1
+      },
+      "samples": [
+        "knowledge-shared.css:1333 .kt-steward-btn {",
+        "ReaderWordPopup.vue:124 .rwp {"
+      ]
+    },
+    {
+      "v": 120,
+      "n": 2,
+      "tier": "panel",
+      "sems": {
+        "panel": 2
+      },
+      "samples": [
+        "DeskSpaces.vue:347 .ds-mask {",
+        "DreamNook.vue:585 .dn-flash {"
+      ]
+    },
+    {
+      "v": 200,
+      "n": 8,
+      "tier": "panel",
+      "sems": {
+        "panel": 4,
+        "overlay": 3,
+        "ritual": 1
+      },
+      "samples": [
+        "App.vue:2722 background: #241d15;",
+        "AIModelSettings.vue:605 .ai-modal-mask {"
+      ]
+    },
+    {
+      "v": 210,
+      "n": 5,
+      "tier": "panel",
+      "sems": {
+        "panel": 4,
+        "toast": 1
+      },
+      "samples": [
+        "AIModelSettings.vue:655 left: 50%;",
+        "CloudSync.vue:311 .cs-notice {"
+      ]
+    },
+    {
+      "v": 300,
+      "n": 1,
+      "tier": "panel",
+      "sems": {
+        "panel": 1
+      },
+      "samples": [
+        "NoteLayer.vue:40 .note-layer {"
+      ]
+    },
+    {
+      "v": 900,
+      "n": 1,
+      "tier": "panel",
+      "sems": {
+        "panel": 1
+      },
+      "samples": [
+        "RelationHall.vue:2711 .ql-fab {"
+      ]
+    },
+    {
+      "v": 1000,
+      "n": 21,
+      "tier": "dialog",
+      "sems": {
+        "overlay": 7,
+        "dialog": 14
+      },
+      "samples": [
+        "craft-shared.css:905 .modal-overlay {",
+        "CrystalDetail.vue:281 inset: 0;"
+      ]
+    },
+    {
+      "v": 1100,
+      "n": 1,
+      "tier": "dialog",
+      "sems": {
+        "dialog": 1
+      },
+      "samples": [
+        "NoteEditor.vue:519 position: fixed;"
+      ]
+    },
+    {
+      "v": 1500,
+      "n": 2,
+      "tier": "dialog",
+      "sems": {
+        "dialog": 1,
+        "overlay": 1
+      },
+      "samples": [
+        "EdgePanel.vue:287 .edge-panel {",
+        "MobileSilentOverlay.vue:66 .mobile-silent-overlay {"
+      ]
+    },
+    {
+      "v": 1999,
+      "n": 1,
+      "tier": "dialog",
+      "sems": {
+        "overlay": 1
+      },
+      "samples": [
+        "SanctuaryOverlay.vue:143 .sanctuary-overlay {"
+      ]
+    },
+    {
+      "v": 2000,
+      "n": 1,
+      "tier": "overlay",
+      "sems": {
+        "overlay": 1
+      },
+      "samples": [
+        "Sanctuary.vue:595 --border-subtle: rgba(var(--accent-rgb), 0.1);"
+      ]
+    },
+    {
+      "v": 3000,
+      "n": 2,
+      "tier": "overlay",
+      "sems": {
+        "overlay": 2
+      },
+      "samples": [
+        "AnchorJournalRetroPanel.vue:383 .ajr-photo-viewer {",
+        "PhotoDiaryPanel.vue:1127 .pd-viewer {"
+      ]
+    },
+    {
+      "v": 9000,
+      "n": 1,
+      "tier": "overlay",
+      "sems": {
+        "overlay": 1
+      },
+      "samples": [
+        "PendingActionsTray.vue:120 .pat-stack {"
+      ]
+    },
+    {
+      "v": 9999,
+      "n": 8,
+      "tier": "overlay",
+      "sems": {
+        "overlay": 7,
+        "ritual": 1
+      },
+      "samples": [
+        "AnchorCelebration.vue:172 .celeb-layer {",
+        "Astrolabe.vue:403 .astrolabe-overlay {"
+      ]
+    },
+    {
+      "v": 10000,
+      "n": 1,
+      "tier": "toast",
+      "sems": {
+        "ritual": 1
+      },
+      "samples": [
+        "ForgettingRitual.vue:294 .ritual-overlay {"
+      ]
+    },
+    {
+      "v": 10001,
+      "n": 1,
+      "tier": "toast",
+      "sems": {
+        "route": 1
+      },
+      "samples": [
+        "RouteProgress.vue:73 .rp-container {"
+      ]
+    }
+  ],
+  "violations": 0,
+  "stat": {
+    "base": 139,
+    "raised": 404,
+    "local": 116,
+    "panel": 24,
+    "dialog": 25,
+    "overlay": 12,
+    "toast": 2
+  },
+  "TIERS": [
+    {
+      "key": "base",
+      "varName": "--hf-z-base",
+      "label": "层级 · 基础内容",
+      "def": 0
+    },
+    {
+      "key": "raised",
+      "varName": "--hf-z-raised",
+      "label": "层级 · 浮起（卡片内装饰）",
+      "def": 1
+    },
+    {
+      "key": "local",
+      "varName": "--hf-z-local",
+      "label": "层级 · 局部叠层",
+      "def": 10
+    },
+    {
+      "key": "panel",
+      "varName": "--hf-z-panel",
+      "label": "层级 · 面板/抽屉",
+      "def": 100
+    },
+    {
+      "key": "dialog",
+      "varName": "--hf-z-dialog",
+      "label": "层级 · 弹层/下拉",
+      "def": 1000
+    },
+    {
+      "key": "overlay",
+      "varName": "--hf-z-overlay",
+      "label": "层级 · 全屏遮罩",
+      "def": 2000
+    },
+    {
+      "key": "toast",
+      "varName": "--hf-z-toast",
+      "label": "层级 · 通知/强制",
+      "def": 10000
+    }
+  ]
+}

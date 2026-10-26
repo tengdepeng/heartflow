@@ -302,7 +302,7 @@ function doExport() {
   border-radius: var(--hf-r-pill);
   font-size: var(--hf-f-xs);
   background: rgba(240, 192, 64, 0.12);
-  color: #f0c040;
+  color: var(--warning);
   border: 1px solid rgba(240, 192, 64, 0.25);
 }
 .atp-empty {
@@ -340,7 +340,7 @@ function doExport() {
 }
 .atp-tab.active {
   background: rgba(240, 192, 64, 0.14);
-  color: #f0c040;
+  color: var(--warning);
 }
 .atp-config {
   display: flex;
@@ -495,7 +495,7 @@ function doExport() {
   display: block;
   height: 100%;
   border-radius: var(--hf-r-xs);
-  background: linear-gradient(90deg, #8a9a7a, #f0c040);
+  background: linear-gradient(90deg, #8a9a7a, var(--warning));
 }
 .atp-agg-count {
   flex: 0 0 74px;
@@ -542,7 +542,7 @@ function doExport() {
 .atp-trend-bar {
   width: 14px;
   border-radius: var(--hf-r-hair) var(--hf-r-hair) 0 0;
-  background: linear-gradient(180deg, #f0c040, #8a9a7a);
+  background: linear-gradient(180deg, var(--warning), #8a9a7a);
 }
 .atp-trend-col-label {
   margin-top: var(--hf-s-xs);
@@ -589,7 +589,7 @@ function doExport() {
   border: none;
   border-radius: var(--hf-r-sm);
   background: rgba(240, 192, 64, 0.16);
-  color: #f0c040;
+  color: var(--warning);
   font-size: var(--hf-f-sm);
   cursor: pointer;
 }

@@ -1,0 +1,15 @@
+fix(tokens): 收口后真口径 lint 暴露的 2 处违称号归零（BaziPanel fallback 裸 ease + PhotoDetailPanel 裸 z-index 回潮）
+
+第二十二波收口复跑 lint 真口径（提交后 --skip-dirty 不再遮蔽已提交文件）暴露 2 处，
+均为存量/他人回潮经 dirty 遮蔽解除后现形，非 ed20da3f 本波代码引入：
+
+1. BaziPanel.vue:193 `var(--hf-ease-base, ease)` —— fallback 内裸 ease（第七波产物，
+   长期被他人并发 dirty 文件遮蔽，既往「0 告警」为假 0）。--hf-ease-base 在
+   design-tokens.css :root 恒定定义且 style.ts 无翻转路径 ⇒ 去 fallback 值守恒。
+2. PhotoDetailPanel.vue:151 `z-index: 5` —— 他人 d7519e20（相册 T06）引入的裸层级
+   回潮（--hf-z-* 历史已全站令牌化 748 处，ZINDEX_KEEP 仅保留 10001）。按既有的
+   「层内次序用 calc(档位±偏移) 保序」范式收敛为 calc(var(--hf-z-local) - 5)
+   （10-5=5，值守恒；档外值不放宽 lint 口径，回归违规级）。
+
+复跑：lint --strict --scope=all --skip-dirty 违规 0；相关测试
+（PhotoDiaryPanel/t062-qa-verify/t0634-qa-verify）137/137 全绿。

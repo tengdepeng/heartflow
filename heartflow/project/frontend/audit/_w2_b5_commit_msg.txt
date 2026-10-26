@@ -1,0 +1,26 @@
+W2 第五批：补上带 CSS fallback 的强调色前景形式 + 别名间接层
+
+b3/b4 的迁移是精确串替换 var(--accent)，匹配不到 var(--accent, #d4a574)
+这类带 fallback 的写法——全站约 130+ 个干净文件前景行因此漏网
+（bop-btn rgba(144,88,240,0.8) 4.29:1 即此根因：运行时 accent 是用户存档紫，
+fallback 形式没走 accent-text 通道）。
+
+- 迁移：前景属性行上 var(--accent, <fb> / var(--accent-rgb, <fb> 两种 fallback
+  形式补迁为 accent-text 通道（保留原 fallback 值），精确形式一并保留（幂等）
+- 别名间接层：--cv-gold / --tlr-accent / --amber-accent / --cog-accent / --mw-accent
+  五个文件本地别名各新增 *-text 姊妹指向 --accent-text，只切 color/fill/stroke
+  用法（40 处），border-color/background 保留原别名；混合行用负回顾
+  (?<![-\w]) 保护，border-color: var(--X) 不被误切
+- 回滚再应用：EmotionGarden .orn-diamond 装饰字形（b4 曾回滚为 var(--accent)）
+  被本批精确形式替换误迁回 accent-text，已再次回滚并加保护区注释——
+  **教训：精确形式替换会撤销此前的故意回滚，迁移脚本必须排除回滚行**
+
+实证（dev server 重启后同态隔离，stash 仅本批 56 文件）：
+- 深底 WCAG 554 -> 526（-28），5 路由改善；garden orn-diamond 回归已消除
+- 浅底 WCAG 1562 -> 1549（-13），2 路由改善、0 回退
+- seasonal 表观 +3 系 FloatingNavBar bar-idle 淡出与采样竞速（白色墨非 accent、
+  该文件本批未碰、深底复现不稳定），剔除后该路由实为 -4（4 个 accent 筹码修复）
+- vue-tsc --noEmit 0 错误；覆盖 56 文件的 65 个测试文件 951 条全绿
+
+另记：旧 dev server 长时间 HMR 后存在漏报（garden orn-diamond 在 b4 态实测
+不违规、新 server 同代码即违规），前后对比基线必须在测量时的 server 状态下复测。

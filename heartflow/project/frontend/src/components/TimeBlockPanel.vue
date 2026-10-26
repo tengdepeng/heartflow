@@ -1007,7 +1007,7 @@ function blockTimeLabel(b: { startMin: number; durationMin: number }): string {
 .tbp-pool-list { display: flex; flex-direction: column; gap: var(--hf-s-xs); }
 .tbp-task {
   display: flex; align-items: center; gap: var(--hf-s-sm); padding: var(--hf-s-sm) var(--hf-s-sm);
-  border-radius: var(--hf-r-md); background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: var(--hf-r-md); background: var(--bg-surface); border: 1px solid rgba(255, 255, 255, 0.05);
 }
 .tbp-task--done { opacity: 0.5; }
 .tbp-task-icon { font-size: var(--hf-icon-sm); }
@@ -1126,7 +1126,7 @@ function blockTimeLabel(b: { startMin: number; durationMin: number }): string {
 .tbp-form-error { font-size: var(--hf-f-xs); color: #c46a5a; }
 
 /* INCR-530 · 未完成回查 */
-.tbp-replan { display: flex; flex-direction: column; gap: var(--hf-s-sm); padding: var(--hf-s-md); border-radius: var(--hf-r-md); background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(var(--accent-rgb), 0.12); }
+.tbp-replan { display: flex; flex-direction: column; gap: var(--hf-s-sm); padding: var(--hf-s-md); border-radius: var(--hf-r-md); background: var(--bg-surface); border: 1px solid rgba(var(--accent-rgb), 0.12); }
 .tbp-replan-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--hf-s-sm); }
 .tbp-replan-title { font-size: var(--hf-f-sm); font-weight: var(--hf-fw-semibold); color: var(--text-primary); }
 .tbp-replan-sub { font-size: var(--hf-f-xs); color: var(--text-secondary); }
@@ -1140,11 +1140,11 @@ function blockTimeLabel(b: { startMin: number; durationMin: number }): string {
 .tbp-btn--ghost:hover { background: rgba(var(--accent-rgb), 0.1); color: var(--accent); }
 .tbp-btn--danger { background: transparent; color: #c46a5a; border-color: rgba(196, 106, 90, 0.35); }
 .tbp-btn--danger:hover { background: rgba(196, 106, 90, 0.12); color: #d97b68; }
-.tbp-report { display: flex; flex-direction: column; gap: var(--hf-s-sm); padding: var(--hf-s-md); border-radius: var(--hf-r-md); background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(var(--accent-rgb), 0.12); }
+.tbp-report { display: flex; flex-direction: column; gap: var(--hf-s-sm); padding: var(--hf-s-md); border-radius: var(--hf-r-md); background: var(--bg-surface); border: 1px solid rgba(var(--accent-rgb), 0.12); }
 .tbp-report-head { display: flex; align-items: center; justify-content: space-between; font-size: var(--hf-f-sm); color: var(--text-primary); letter-spacing: 1px; }
 .tbp-report-scope { font-size: var(--hf-f-xs); color: var(--text-secondary); }
 .tbp-report-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--hf-s-sm); }
-.tbp-report-card { display: flex; flex-direction: column; align-items: center; gap: var(--hf-s-xxs); padding: var(--hf-s-sm) var(--hf-s-xs); border-radius: var(--hf-r-sm); background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.05); }
+.tbp-report-card { display: flex; flex-direction: column; align-items: center; gap: var(--hf-s-xxs); padding: var(--hf-s-sm) var(--hf-s-xs); border-radius: var(--hf-r-sm); background: var(--bg-surface); border: 1px solid rgba(255, 255, 255, 0.05); }
 .tbp-report-card-val { font-size: var(--hf-f-md); font-weight: var(--hf-fw-semibold); color: var(--text-primary); font-variant-numeric: tabular-nums; }
 .tbp-report-card-label { font-size: var(--hf-f-micro); color: var(--text-secondary); letter-spacing: 1px; }
 .tbp-report-val--over { color: #8fc99a; }
@@ -1167,7 +1167,7 @@ function blockTimeLabel(b: { startMin: number; durationMin: number }): string {
 .tbp-template-list { display: flex; flex-direction: column; gap: var(--hf-s-xs); }
 .tbp-template {
   display: flex; align-items: center; justify-content: space-between; gap: var(--hf-s-sm); padding: var(--hf-s-sm) var(--hf-s-sm);
-  border-radius: var(--hf-r-md); background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: var(--hf-r-md); background: var(--bg-surface); border: 1px solid rgba(255, 255, 255, 0.05);
 }
 .tbp-template-info { display: flex; flex-direction: column; gap: var(--hf-s-xxs); min-width: 0; }
 .tbp-template-name { font-size: var(--hf-f-sm); color: var(--text-primary); }

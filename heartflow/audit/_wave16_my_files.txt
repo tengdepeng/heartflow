@@ -1,0 +1,2 @@
+heartflow/project/frontend/src/components/ObservationPlanPanel.vue
+heartflow/project/frontend/src/components/SolarClockBar.vue

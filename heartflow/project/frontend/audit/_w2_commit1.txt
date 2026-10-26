@@ -1,0 +1,26 @@
+feat(ui): 深色模式对比度 W2 第一批 · 主导航弱化档达标（NavTreeNode）
+
+问题：侧栏主导航用 opacity 充当「弱化档」，在深底上把功能性控件压到不可辨——
+拖拽把手 ⠿ 1.90:1、展开箭头 ▾ 2.33:1、子项数量 2.84:1、「基石」标签 1.45:1；
+空分组的整组 opacity:0.6 还会累乘到组内每个子元素（提示文案 1.85:1、图标 1.38:1）。
+
+改动（NavTreeNode.vue 6 处声明，纯 CSS 值，无结构变化）：
+- .nav-grip                    opacity 0.4  → 0.66 （非文本控件 3:1，实测 3.21:1）
+- .nav-caret                   opacity 0.5  → 0.66 （实测 3.21:1）
+- .nav-child-count             opacity 0.6  → 撤掉（文本，5.55:1）
+- .constitution-foundation-seal opacity 0.3 → 撤掉（accent 不透明时 4.87:1）
+- .nav-empty-hint              opacity 0.65 → 0.85
+- .nav-item.is-empty-group     0.6/0.9      → 撤掉：空组的弱化改由虚线边框 +
+  「空 · 拖到此处」文案表达，不再靠压暗整组（那会把文字一起压没）
+
+验收（真机探针 audit/probe_deep_v3.mjs，1440×1000，20 页两次采样数值完全一致）：
+- 深底 WCAG 违规 19 页合计 2104 → 850（−59.6%）；19 页全部下降，
+  零页上升、零新增违规类名
+- 浅底同口径 2658 → 1666（−37.3%）：不退步，反而同步改善（提亮对浅底同效）
+- NavTreeNode 单测 10/10；vue-tsc --noEmit 0 错误
+
+已知残留：8 处 .nav-label（4.49 vs 需 4.5）——active 项的 accent 文字落在
+accent 渐变底上，属强调色文字的系统性问题，留待 W2-B 的 --accent-text 令牌批次统一解决。
+
+全量单测 34 失败经单独复跑确认属既有基线（touch-context.test.ts 单独跑即失败 7 条），
+与本批无关；唯一引用 NavTreeNode 的测试全绿。

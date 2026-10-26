@@ -113,7 +113,7 @@ function variantOf(kindId: string) {
   border-radius: var(--hf-r-xs);
   background: rgba(var(--accent-rgb), 0.18);
   font-size: var(--hf-f-micro);
-  color: rgba(var(--accent-rgb), 0.85);
+  color: rgba(var(--accent-text-rgb), 0.85);
 }
 
 .wsp-variants { display: flex; gap: var(--hf-s-xs); }
@@ -124,7 +124,7 @@ function variantOf(kindId: string) {
   border: none;
   border-radius: var(--hf-r-xs);
   background: var(--hf-overlay-black-7);
-  color: rgba(var(--accent-rgb), 0.55);
+  color: rgba(var(--accent-text-rgb), 0.55);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
@@ -137,7 +137,7 @@ function variantOf(kindId: string) {
   align-self: flex-end;
   border: none;
   background: none;
-  color: rgba(var(--accent-rgb), 0.5);
+  color: rgba(var(--accent-text-rgb), 0.5);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
@@ -152,7 +152,7 @@ function variantOf(kindId: string) {
   border: 1px solid rgba(var(--accent-rgb), 0.24);
   border-radius: var(--hf-r-sm);
   background: none;
-  color: rgba(var(--accent-rgb), 0.7);
+  color: rgba(var(--accent-text-rgb), 0.7);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;

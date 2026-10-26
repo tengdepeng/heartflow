@@ -293,7 +293,7 @@ function pct(v: number): string {
 }
 .hpp-dim-fill {
   height: 100%;
-  background: linear-gradient(90deg, #8a9a7a, #6b9fc4);
+  background: linear-gradient(90deg, #8a9a7a, var(--accent-blue));
   border-radius: var(--hf-r-hair);
 }
 .hpp-improve {
@@ -386,7 +386,7 @@ function pct(v: number): string {
 .hpp-rate-pred {
   font-size: var(--hf-f-md);
   font-weight: var(--hf-fw-bold);
-  color: #6b9fc4;
+  color: var(--accent-blue);
 }
 .hpp-arrow {
   color: #b5ab97;
@@ -500,7 +500,7 @@ small {
 }
 .dir-improving { color: #4c8a5a; }
 .dir-declining { color: #c46a5a; }
-.dir-stable { color: #6b9fc4; }
+.dir-stable { color: var(--accent-blue); }
 .dir-volatile { color: #b08020; }
 .hpp-trend-desc {
   color: #6b6353;
@@ -530,6 +530,6 @@ small {
 }
 .hpp-turning-prob {
   font-weight: var(--hf-fw-bold);
-  color: #6b9fc4;
+  color: var(--accent-blue);
 }
 </style>

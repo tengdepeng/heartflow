@@ -249,7 +249,7 @@ function useTemplate(type: DialogueTemplateType): void {
   font-size: var(--hf-f-micro);
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-md);
-  color: rgba(var(--accent-rgb), 0.75);
+  color: rgba(var(--accent-text-rgb), 0.75);
   background: rgba(var(--accent-rgb), 0.1);
 }
 /* 模板详情（回收自 mirror/ 影子版） */

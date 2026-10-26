@@ -386,9 +386,13 @@ function pathTargetLabel(t: string): string {
   font-size: var(--hf-f-xs);
 }
 
-.bbp-rec-prio--high { background: rgba(196, 106, 90, 0.2); color: #c46a5a; }
-.bbp-rec-prio--medium { background: rgba(232, 192, 96, 0.18); color: #e8c060; }
-.bbp-rec-prio--low { background: rgba(138, 154, 122, 0.2); color: #8a9a7a; }
+/* W2 第七批：三个优先级徽标色原为深底设计字面量，浅底徽章底（深色 20% 叠浅卡）
+   上不可读（medium 实测 1.51:1）。改用 W1  ink 通道（深底值逐字节相等、值守恒；
+   浅底为保色相深色版）：#e8c060→warm-232-192-96、#c46a5a→warm-196-106-90、
+   #8a9a7a→moss-138-154-122。 */
+.bbp-rec-prio--high { background: rgba(196, 106, 90, 0.2); color: rgba(var(--hf-ink-warm-196-106-90-rgb), 1); }
+.bbp-rec-prio--medium { background: rgba(232, 192, 96, 0.18); color: rgba(var(--hf-ink-warm-232-192-96-rgb), 1); }
+.bbp-rec-prio--low { background: rgba(138, 154, 122, 0.2); color: rgba(var(--hf-ink-moss-138-154-122-rgb), 1); }
 
 .bbp-rec-body {
   display: flex;
@@ -406,7 +410,7 @@ function pathTargetLabel(t: string): string {
   color: var(--bbp-mut);
 }
 
-/* ---- 浅底适配（W1 第四批）----
+/* ---- 浅底适配（W1 第四批 + W2 第七批补 --bbp-mut）----
    组件私有色板不随全局令牌翻转 ⇒ 浅底上仍是深底/浅字。
    本块按语义给出浅底档：深底面板底→浅色面板底、浅色文字→深墨、
    强调色→保色相深色、装饰辉光→减弱、边框→深墨弱边框。
@@ -416,5 +420,9 @@ function pathTargetLabel(t: string): string {
    值守恒：仅新增浅底覆写块，深底态取值完全不变。 */
 [data-bg="light"] .bbp {
   --bbp-acc: #6b4a58;
+  /* W2 第七批：--bbp-mut 原是白 60%（--hf-white-rgb 浅底恒 255），.bbp-card 用
+     --bg-surface 翻转令牌 ⇒ 浅底卡实测 rgb(250,249,247)，白字 1.05:1。
+     覆写为暖墨 0.7（浅底卡实测 ≈5.8:1）；深底态不动。 */
+  --bbp-mut: rgba(31, 27, 22, 0.7);
 }
 </style>

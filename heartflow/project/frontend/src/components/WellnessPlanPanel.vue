@@ -122,7 +122,7 @@ function fmtTime(iso: string): string {
 .wp-chip {
   text-align: left; padding: var(--hf-s-sm) var(--hf-s-md); border-radius: var(--hf-r-md);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
   font-family: inherit; color: var(--text-high, rgba(232, 224, 216, 0.88));
   cursor: pointer; transition: all var(--hf-motion-lg); display: flex; flex-direction: column; gap: var(--hf-s-xxs);
 }
@@ -135,13 +135,13 @@ function fmtTime(iso: string): string {
 .wp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--hf-s-md); margin-top: var(--hf-s-lg); }
 .wp-card {
   padding: var(--hf-s-lg); border-radius: var(--hf-r-lg);
-  background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.06);
+  background: var(--bg-surface); border: 1px solid rgba(255, 255, 255, 0.06);
 }
 .wp-card-title { margin: 0 0 var(--hf-s-md); font-size: var(--hf-f-base); letter-spacing: 1px; color: var(--text-high, rgba(232, 224, 216, 0.88)); }
 .wp-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: var(--hf-s-sm); }
 .wp-list li { font-size: var(--hf-f-sm); opacity: 0.85; line-height: 1.7; padding-left: var(--hf-s-md); position: relative; }
 .wp-list li::before { content: '·'; position: absolute; left: 0; color: #8a9a7a; font-weight: var(--hf-fw-bold); }
-.wp-season { color: #f0c040; font-weight: var(--hf-fw-semibold); }
+.wp-season { color: var(--warning); font-weight: var(--hf-fw-semibold); }
 
 .wp-acu { margin-bottom: var(--hf-s-sm); }
 .wp-acu:last-child { margin-bottom: 0; }

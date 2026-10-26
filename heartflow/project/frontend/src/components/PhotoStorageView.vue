@@ -281,7 +281,7 @@ function saveBudget() {
   font-weight: var(--hf-fw-medium);
 }
 .pd-storage-overview.is-safe .pd-storage-level {
-  color: rgba(var(--accent-rgb), 0.95);
+  color: rgba(var(--accent-text-rgb), 0.95);
 }
 .pd-storage-overview.is-notice .pd-storage-level {
   color: rgba(212, 165, 116, 0.95);
@@ -356,7 +356,7 @@ function saveBudget() {
 }
 .pd-storage-budget-ok {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.95);
+  color: rgba(var(--accent-text-rgb), 0.95);
 }
 .pd-storage-guide {
   display: flex;

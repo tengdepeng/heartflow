@@ -20,7 +20,16 @@
 
     <!-- 星期表头 -->
     <div class="acld-week">
-      <span v-for="w in WEEKDAYS" :key="w" class="acld-week-cell">{{ w }}</span>
+      <span
+        v-for="(w, i) in WEEKDAYS"
+        :key="w.luminary + i"
+        class="acld-week-cell"
+        :aria-label="`${w.luminary} ${w.weekday}`"
+        :title="`${w.luminary} ${w.weekday}`"
+      >
+        <b class="acld-week-luminary">{{ w.luminary }}</b>
+        <i class="acld-week-weekday">{{ w.weekday }}</i>
+      </span>
     </div>
 
     <!-- 月相格子 -->
@@ -71,8 +80,10 @@
 import { computed, ref } from 'vue'
 import { getMonthPhases, getMeteorShowersInMonth } from '../modules/timeline/astronomy'
 import type { MoonPhaseName, MeteorShower } from '../modules/timeline/astronomy'
+import { weekHeaderSundayFirst } from '../modules/almanac/calendar'
 
-const WEEKDAYS = ['日', '一', '二', '三', '四', '五', '六']
+/** 星期表头：七曜全名 + 括号内星期几（周日起始，与黄历月历同一口径） */
+const WEEKDAYS = weekHeaderSundayFirst()
 
 /** 月相图例展示顺序 */
 const PHASE_ORDER_FULL_LOCAL: MoonPhaseName[] = [
@@ -208,7 +219,16 @@ function gotoToday() {
 }
 
 .acld-week { display: grid; grid-template-columns: repeat(7, 1fr); gap: var(--hf-s-xs); margin-bottom: var(--hf-s-xs); }
-.acld-week-cell { text-align: center; font-size: var(--hf-f-xs); opacity: 0.45; }
+.acld-week-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  font-size: var(--hf-f-xs);
+  opacity: 0.45;
+}
+.acld-week-luminary { font-weight: 600; font-size: var(--hf-f-xs); line-height: 1.25; }
+.acld-week-weekday { font-style: normal; font-size: 9px; line-height: 1.2; opacity: 0.72; white-space: nowrap; }
 
 .acld-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: var(--hf-s-xs); }
 .acld-day {

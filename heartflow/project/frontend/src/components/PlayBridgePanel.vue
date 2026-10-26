@@ -268,7 +268,7 @@ function priLabel(p: PlayRecommendation['priority']): string {
 .pbp-heat-bar {
   width: 22px;
   border-radius: var(--hf-r-xs) var(--hf-r-xs) 0 0;
-  background: linear-gradient(180deg, #f0c040, #c46a5a);
+  background: linear-gradient(180deg, var(--warning), #c46a5a);
 }
 .pbp-heat-label {
   font-size: var(--hf-f-micro);
@@ -333,7 +333,7 @@ function priLabel(p: PlayRecommendation['priority']): string {
 }
 .pbp-rec-pri--medium {
   background: rgba(240, 192, 64, 0.2);
-  color: #f0c040;
+  color: var(--warning);
 }
 .pbp-rec-pri--low {
   background: rgba(138, 154, 122, 0.25);

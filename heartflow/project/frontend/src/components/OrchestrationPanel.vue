@@ -396,8 +396,8 @@ function formatTime(ts: string): string {
   cursor: pointer;
 }
 .ocp-tab.on {
-  border-color: #f0c040;
-  color: #f0c040;
+  border-color: var(--warning);
+  color: var(--warning);
   background: rgba(240, 192, 64, 0.08);
 }
 .ocp-subtitle {
@@ -420,7 +420,7 @@ function formatTime(ts: string): string {
 .ocp-scene-type {
   font-size: var(--hf-f-md);
   font-weight: var(--hf-fw-semibold);
-  color: #f0c040;
+  color: var(--warning);
 }
 .ocp-scene-name {
   flex: 1;
@@ -445,7 +445,7 @@ function formatTime(ts: string): string {
 .ocp-layout {
   padding: var(--hf-s-md) var(--hf-s-md);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
   border: 1px solid var(--border-color, rgba(255, 255, 255, 0.06));
 }
 .ocp-layout.on {
@@ -474,7 +474,7 @@ function formatTime(ts: string): string {
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-xs);
   background: rgba(107, 159, 196, 0.14);
-  color: #6b9fc4;
+  color: var(--accent-blue);
   flex-shrink: 0;
 }
 .ocp-rule-trigger {
@@ -486,7 +486,7 @@ function formatTime(ts: string): string {
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-xs);
   background: rgba(240, 192, 64, 0.14);
-  color: #f0c040;
+  color: var(--warning);
   flex-shrink: 0;
 }
 .ocp-preset-desc {
@@ -534,10 +534,10 @@ function formatTime(ts: string): string {
 }
 .ocp-btn {
   padding: var(--hf-s-xs) var(--hf-s-md);
-  border: 1px solid #f0c040;
+  border: 1px solid var(--warning);
   border-radius: var(--hf-r-sm);
   background: rgba(240, 192, 64, 0.08);
-  color: #f0c040;
+  color: var(--warning);
   font-size: var(--hf-f-xs);
   cursor: pointer;
 }
@@ -558,7 +558,7 @@ function formatTime(ts: string): string {
 }
 .ocp-btn--small:hover {
   border-color: rgba(240, 192, 64, 0.4);
-  color: #f0c040;
+  color: var(--warning);
 }
 .ocp-toggle {
   position: relative;
@@ -614,7 +614,7 @@ function formatTime(ts: string): string {
 .ocp-stat-value {
   font-size: var(--hf-f-lg);
   font-weight: var(--hf-fw-semibold);
-  color: #f0c040;
+  color: var(--warning);
 }
 .ocp-stat-label {
   font-size: var(--hf-f-xs);
@@ -626,7 +626,7 @@ function formatTime(ts: string): string {
   gap: var(--hf-s-sm);
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-sm);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
 }
 .ocp-type-name {
   width: 64px;
@@ -643,7 +643,7 @@ function formatTime(ts: string): string {
 .ocp-type-fill {
   height: 100%;
   border-radius: var(--hf-r-xs);
-  background: linear-gradient(90deg, #f0c040, #8a9a7a);
+  background: linear-gradient(90deg, var(--warning), #8a9a7a);
 }
 .ocp-type-num {
   width: 110px;
@@ -654,7 +654,7 @@ function formatTime(ts: string): string {
 .ocp-perf {
   padding: var(--hf-s-md) var(--hf-s-md);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
   border: 1px solid var(--border-color, rgba(255, 255, 255, 0.06));
 }
 .ocp-perf-meta {

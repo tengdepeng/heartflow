@@ -233,7 +233,7 @@ import {
 import type {
   IncomeCategory,
   ExpenseCategory,
-  RewardRecord as TypeRecord,
+  WorkRewardRecord as TypeRecord,
 } from '../modules/reward/types'
 import type { PeriodType } from '../modules/reward'
 import type { RewardRecord as ListRecord } from '../modules/reward/reward-list'
@@ -486,14 +486,14 @@ watch(adaptedRecords, () => {
 }
 
 .fap-presets { display: flex; flex-direction: column; gap: var(--hf-s-xs); }
-.fap-preset { display: flex; align-items: center; gap: var(--hf-s-sm); padding: var(--hf-s-sm) var(--hf-s-sm); border-radius: var(--hf-r-md); background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(232, 192, 96, 0.08); }
+.fap-preset { display: flex; align-items: center; gap: var(--hf-s-sm); padding: var(--hf-s-sm) var(--hf-s-sm); border-radius: var(--hf-r-md); background: var(--bg-surface); border: 1px solid rgba(232, 192, 96, 0.08); }
 .fap-preset-name { flex: 1; font-size: var(--hf-f-xs); color: rgba(255, 246, 224, 0.85); }
 .fap-preset-actions { display: flex; gap: var(--hf-s-xs); }
 
 .fap-result-head { display: flex; align-items: center; justify-content: space-between; }
 .fap-result-count { font-size: var(--hf-f-xs); color: rgba(232, 192, 96, 0.5); }
 .fap-results { display: flex; flex-direction: column; gap: var(--hf-s-xs); }
-.fap-result { display: flex; align-items: center; gap: var(--hf-s-sm); padding: var(--hf-s-sm) var(--hf-s-sm); border-radius: var(--hf-r-md); background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(232, 192, 96, 0.06); }
+.fap-result { display: flex; align-items: center; gap: var(--hf-s-sm); padding: var(--hf-s-sm) var(--hf-s-sm); border-radius: var(--hf-r-md); background: var(--bg-surface); border: 1px solid rgba(232, 192, 96, 0.06); }
 .fap-result-icon { font-size: var(--hf-icon-micro); }
 .fap-result-info { flex: 1; display: flex; flex-direction: column; gap: var(--hf-s-xxs); min-width: 0; }
 .fap-result-cat { font-size: var(--hf-f-xs); color: rgba(255, 246, 224, 0.85); }
@@ -526,7 +526,7 @@ watch(adaptedRecords, () => {
 .fap-stat span { font-size: var(--hf-f-micro); color: rgba(255, 246, 224, 0.4); }
 
 .fap-period-highlight { display: flex; gap: var(--hf-s-sm); }
-.fap-highlight-item { flex: 1; display: flex; flex-direction: column; align-items: center; gap: var(--hf-s-xxs); padding: var(--hf-s-sm); border-radius: var(--hf-r-md); background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(232, 192, 96, 0.08); }
+.fap-highlight-item { flex: 1; display: flex; flex-direction: column; align-items: center; gap: var(--hf-s-xxs); padding: var(--hf-s-sm); border-radius: var(--hf-r-md); background: var(--bg-surface); border: 1px solid rgba(232, 192, 96, 0.08); }
 .fap-highlight-label { font-size: var(--hf-f-micro); color: rgba(255, 246, 224, 0.45); }
 .fap-highlight-item b { font-size: var(--hf-f-md); font-weight: var(--hf-fw-semibold); font-variant-numeric: tabular-nums; }
 .fap-highlight-item b.pos { color: #8a9a7a; }
@@ -534,7 +534,7 @@ watch(adaptedRecords, () => {
 .fap-highlight-period { font-size: var(--hf-f-micro); color: rgba(255, 246, 224, 0.4); }
 
 .fap-periods { display: flex; flex-direction: column; gap: var(--hf-s-sm); }
-.fap-period { display: flex; flex-direction: column; gap: var(--hf-s-xs); padding: var(--hf-s-sm); border-radius: var(--hf-r-md); background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(232, 192, 96, 0.06); }
+.fap-period { display: flex; flex-direction: column; gap: var(--hf-s-xs); padding: var(--hf-s-sm); border-radius: var(--hf-r-md); background: var(--bg-surface); border: 1px solid rgba(232, 192, 96, 0.06); }
 .fap-period-head { display: flex; align-items: center; justify-content: space-between; }
 .fap-period-name { font-size: var(--hf-f-xs); color: rgba(255, 246, 224, 0.85); }
 .fap-period-balance { font-size: var(--hf-f-xs); font-weight: var(--hf-fw-semibold); font-variant-numeric: tabular-nums; }

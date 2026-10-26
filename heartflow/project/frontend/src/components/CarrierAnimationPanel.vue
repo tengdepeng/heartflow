@@ -434,7 +434,7 @@ function copyKeyframes() {
   padding: var(--hf-s-sm) var(--hf-s-md); border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
   background: rgba(var(--bg-card-rgb), 0.3);
-  color: rgba(var(--accent-rgb), 0.55);
+  color: rgba(var(--accent-text-rgb), 0.55);
   font-size: var(--hf-f-xs); font-family: inherit; cursor: pointer;
   transition: all var(--hf-motion-md);
 }

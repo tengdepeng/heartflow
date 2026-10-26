@@ -165,7 +165,7 @@ function nodeY(id: string): number {
 .rvp-vitality-info { display: flex; flex-direction: column; gap: var(--hf-s-xs); }
 .rvp-vitality-rating { font-size: var(--hf-f-sm); font-weight: var(--hf-fw-semibold); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-sm); width: fit-content; }
 .rvp-vitality-rating.vr-excellent { background: rgba(138,154,122,0.2); color: #8a9a7a; }
-.rvp-vitality-rating.vr-good { background: rgba(107,159,196,0.2); color: #6b9fc4; }
+.rvp-vitality-rating.vr-good { background: rgba(107,159,196,0.2); color: var(--accent-blue); }
 .rvp-vitality-rating.vr-fair { background: rgba(232,182,76,0.2); color: #e8b64c; }
 .rvp-vitality-rating.vr-poor, .rvp-vitality-rating.vr-critical { background: rgba(196,106,90,0.2); color: #c46a5a; }
 .rvp-vitality-weak { font-size: var(--hf-f-micro); color: rgba(138,154,122,0.6); }
@@ -175,7 +175,7 @@ function nodeY(id: string): number {
 .rvp-layer-track { height: 6px; border-radius: var(--hf-r-hair); background: rgba(138,154,122,0.12); overflow: hidden; }
 .rvp-layer-track i { display: block; height: 100%; transition: width var(--hf-motion-2xl); }
 .rvp-layer-track .lb-soil { background: #8a9a7a; }
-.rvp-layer-track .lb-era { background: #6b9fc4; }
+.rvp-layer-track .lb-era { background: var(--accent-blue); }
 .rvp-layer-track .lb-branch { background: #cf8b6b; }
 .rvp-layer-val { font-size: var(--hf-f-micro); color: rgba(138,154,122,0.6); text-align: right; }
 

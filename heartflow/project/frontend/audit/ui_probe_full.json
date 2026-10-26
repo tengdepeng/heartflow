@@ -1,0 +1,7298 @@
+[
+  {
+    "name": "home",
+    "route": "/",
+    "desk": {
+      "hOverflow": 0,
+      "smallTargets": [
+        "button.bar-grip=16x21"
+      ],
+      "smallTargetCount": 1,
+      "ariaMissing": 0,
+      "nativeCtlCount": 0,
+      "nativeCtlUnstyled": 0,
+      "lowContrast": [
+        {
+          "t": "25:00",
+          "ratio": 1.54,
+          "need": 3,
+          "fs": 48,
+          "cls": "bead-time"
+        }
+      ],
+      "lowContrastCount": 1,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 1440,
+      "containerWidths": [
+        939,
+        864,
+        720,
+        452,
+        400,
+        374,
+        319,
+        284
+      ],
+      "scrollH": 1000,
+      "title": "让今天先安静落下来。"
+    },
+    "mob": {
+      "hOverflow": 0,
+      "smallTargets": [],
+      "smallTargetCount": 0,
+      "ariaMissing": 0,
+      "nativeCtlCount": 0,
+      "nativeCtlUnstyled": 0,
+      "lowContrast": [
+        {
+          "t": "25:00",
+          "ratio": 1.54,
+          "need": 3,
+          "fs": 32,
+          "cls": "bead-time"
+        }
+      ],
+      "lowContrastCount": 1,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 390,
+      "containerWidths": [
+        780,
+        558,
+        546,
+        394,
+        390,
+        382,
+        358,
+        300
+      ],
+      "scrollH": 844,
+      "title": "让今天先安静落下来。"
+    },
+    "errs": [],
+    "errCount": 0
+  },
+  {
+    "name": "home-space",
+    "route": "/home-space",
+    "desk": {
+      "hOverflow": 0,
+      "smallTargets": [
+        "button.bar-grip=16x21"
+      ],
+      "smallTargetCount": 1,
+      "ariaMissing": 0,
+      "nativeCtlCount": 1,
+      "nativeCtlUnstyled": 1,
+      "lowContrast": [
+        {
+          "t": "🍊",
+          "ratio": 3.27,
+          "need": 4.5,
+          "fs": 14,
+          "cls": "amb-sig-emoji"
+        },
+        {
+          "t": "柑橘清晨",
+          "ratio": 3.27,
+          "need": 4.5,
+          "fs": 13,
+          "cls": "amb-sig-name"
+        },
+        {
+          "t": "明亮·开启",
+          "ratio": 3.27,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "amb-sig-mood"
+        },
+        {
+          "t": "点按换一种",
+          "ratio": 3.27,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "amb-sig-hint"
+        },
+        {
+          "t": "🏠 家·桥接总览",
+          "ratio": 1.47,
+          "need": 4.5,
+          "fs": 15,
+          "cls": "hbp-title"
+        },
+        {
+          "t": "健康度 · 房间热力 · 活动节律 · 装饰留痕 · 归",
+          "ratio": 1.47,
+          "need": 4.5,
+          "fs": 11,
+          "cls": "hbp-sub"
+        },
+        {
+          "t": "家健康度",
+          "ratio": 1.47,
+          "need": 4.5,
+          "fs": 10,
+          "cls": "hbp-block-label"
+        },
+        {
+          "t": "房间覆盖",
+          "ratio": 1.47,
+          "need": 4.5,
+          "fs": 10,
+          "cls": "hbp-dim-name"
+        }
+      ],
+      "lowContrastCount": 131,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 1440,
+      "containerWidths": [
+        1152,
+        927,
+        864,
+        860,
+        796,
+        770,
+        754,
+        732
+      ],
+      "scrollH": 1000,
+      "title": "家"
+    },
+    "mob": {
+      "hOverflow": 0,
+      "smallTargets": [],
+      "smallTargetCount": 0,
+      "ariaMissing": 0,
+      "nativeCtlCount": 1,
+      "nativeCtlUnstyled": 1,
+      "lowContrast": [
+        {
+          "t": "🍊",
+          "ratio": 3.27,
+          "need": 4.5,
+          "fs": 14,
+          "cls": "amb-sig-emoji"
+        },
+        {
+          "t": "柑橘清晨",
+          "ratio": 3.27,
+          "need": 4.5,
+          "fs": 13,
+          "cls": "amb-sig-name"
+        },
+        {
+          "t": "明亮·开启",
+          "ratio": 3.27,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "amb-sig-mood"
+        },
+        {
+          "t": "点按换一种",
+          "ratio": 3.27,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "amb-sig-hint"
+        },
+        {
+          "t": "🏠 家·桥接总览",
+          "ratio": 1.47,
+          "need": 4.5,
+          "fs": 15,
+          "cls": "hbp-title"
+        },
+        {
+          "t": "健康度 · 房间热力 · 活动节律 · 装饰留痕 · 归",
+          "ratio": 1.47,
+          "need": 4.5,
+          "fs": 11,
+          "cls": "hbp-sub"
+        },
+        {
+          "t": "家健康度",
+          "ratio": 1.47,
+          "need": 4.5,
+          "fs": 10,
+          "cls": "hbp-block-label"
+        },
+        {
+          "t": "房间覆盖",
+          "ratio": 1.47,
+          "need": 4.5,
+          "fs": 10,
+          "cls": "hbp-dim-name"
+        }
+      ],
+      "lowContrastCount": 131,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 390,
+      "containerWidths": [
+        780,
+        562,
+        546,
+        393,
+        391,
+        390,
+        366,
+        342
+      ],
+      "scrollH": 844,
+      "title": "家"
+    },
+    "errs": [],
+    "errCount": 0
+  },
+  {
+    "name": "home-replica",
+    "route": "/home-replica",
+    "desk": {
+      "hOverflow": 0,
+      "smallTargets": [
+        "input.hr-import__input=227x23",
+        "button.bar-grip=16x21"
+      ],
+      "smallTargetCount": 2,
+      "ariaMissing": 0,
+      "nativeCtlCount": 2,
+      "nativeCtlUnstyled": 1,
+      "lowContrast": [],
+      "lowContrastCount": 0,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 1440,
+      "containerWidths": [
+        1030,
+        920,
+        878,
+        864,
+        328,
+        244,
+        228,
+        226
+      ],
+      "scrollH": 1000,
+      "title": "玄关"
+    },
+    "mob": {
+      "hOverflow": 0,
+      "smallTargets": [],
+      "smallTargetCount": 0,
+      "ariaMissing": 0,
+      "nativeCtlCount": 2,
+      "nativeCtlUnstyled": 1,
+      "lowContrast": [],
+      "lowContrastCount": 0,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 390,
+      "containerWidths": [
+        780,
+        546,
+        528,
+        392,
+        390,
+        384,
+        366,
+        340
+      ],
+      "scrollH": 844,
+      "title": "玄关"
+    },
+    "errs": [],
+    "errCount": 0
+  },
+  {
+    "name": "timeline",
+    "route": "/timeline",
+    "desk": {
+      "hOverflow": 0,
+      "smallTargets": [
+        "button.bar-grip=16x21"
+      ],
+      "smallTargetCount": 1,
+      "ariaMissing": 0,
+      "nativeCtlCount": 0,
+      "nativeCtlUnstyled": 0,
+      "lowContrast": [],
+      "lowContrastCount": 0,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 1440,
+      "containerWidths": [
+        1392,
+        1354,
+        1350,
+        940,
+        864,
+        302,
+        244,
+        228
+      ],
+      "scrollH": 1000,
+      "title": "时间长廊"
+    },
+    "mob": {
+      "hOverflow": 0,
+      "smallTargets": [],
+      "smallTargetCount": 0,
+      "ariaMissing": 0,
+      "nativeCtlCount": 0,
+      "nativeCtlUnstyled": 0,
+      "lowContrast": [],
+      "lowContrastCount": 0,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 390,
+      "containerWidths": [
+        780,
+        558,
+        546,
+        394,
+        390,
+        358,
+        350,
+        332
+      ],
+      "scrollH": 844,
+      "title": "时间长廊"
+    },
+    "errs": [],
+    "errCount": 0
+  },
+  {
+    "name": "timeline-index",
+    "route": "/timeline-index",
+    "desk": {
+      "hOverflow": 0,
+      "smallTargets": [
+        "button.bar-grip=16x21"
+      ],
+      "smallTargetCount": 1,
+      "ariaMissing": 0,
+      "nativeCtlCount": 1,
+      "nativeCtlUnstyled": 1,
+      "lowContrast": [],
+      "lowContrastCount": 0,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 1440,
+      "containerWidths": [
+        1398,
+        1376,
+        1372,
+        1350,
+        940,
+        864,
+        500,
+        338
+      ],
+      "scrollH": 1000,
+      "title": "时间线索引"
+    },
+    "mob": {
+      "hOverflow": 0,
+      "smallTargets": [],
+      "smallTargetCount": 0,
+      "ariaMissing": 0,
+      "nativeCtlCount": 1,
+      "nativeCtlUnstyled": 1,
+      "lowContrast": [],
+      "lowContrastCount": 0,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 390,
+      "containerWidths": [
+        780,
+        558,
+        546,
+        500,
+        394,
+        390,
+        356,
+        348
+      ],
+      "scrollH": 844,
+      "title": "时间线索引"
+    },
+    "errs": [],
+    "errCount": 0
+  },
+  {
+    "name": "time-corridor",
+    "route": "/time-corridor",
+    "desk": {
+      "hOverflow": 0,
+      "smallTargets": [
+        "span.opp-planet-chip=33x20",
+        "span.opp-planet-chip=33x20",
+        "span.opp-planet-chip=39x20",
+        "span.opp-planet-chip=36x20",
+        "span.opp-planet-chip=33x20",
+        "button.otd-chip=42x23",
+        "button.otd-chip=42x23",
+        "button.otd-chip=42x23"
+      ],
+      "smallTargetCount": 21,
+      "ariaMissing": 0,
+      "nativeCtlCount": 14,
+      "nativeCtlUnstyled": 14,
+      "lowContrast": [],
+      "lowContrastCount": 0,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 1440,
+      "containerWidths": [
+        1392,
+        1366,
+        1358,
+        1354,
+        1314,
+        1310,
+        1302,
+        1276
+      ],
+      "scrollH": 1000,
+      "title": "时间长廊"
+    },
+    "mob": {
+      "hOverflow": 0,
+      "smallTargets": [
+        "input.sg-range=130x16"
+      ],
+      "smallTargetCount": 1,
+      "ariaMissing": 0,
+      "nativeCtlCount": 14,
+      "nativeCtlUnstyled": 14,
+      "lowContrast": [],
+      "lowContrastCount": 0,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 390,
+      "containerWidths": [
+        780,
+        562,
+        546,
+        500,
+        392,
+        390,
+        358,
+        332
+      ],
+      "scrollH": 844,
+      "title": "时间长廊"
+    },
+    "errs": [],
+    "errCount": 0
+  },
+  {
+    "name": "crystal",
+    "route": "/crystal",
+    "desk": {
+      "hOverflow": 0,
+      "smallTargets": [
+        "button.bar-grip=16x21"
+      ],
+      "smallTargetCount": 1,
+      "ariaMissing": 0,
+      "nativeCtlCount": 0,
+      "nativeCtlUnstyled": 0,
+      "lowContrast": [],
+      "lowContrastCount": 0,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 1440,
+      "containerWidths": [
+        1360,
+        1358,
+        1354,
+        1008,
+        946,
+        864,
+        486,
+        460
+      ],
+      "scrollH": 1000,
+      "title": "结晶阁"
+    },
+    "mob": {
+      "hOverflow": 0,
+      "smallTargets": [],
+      "smallTargetCount": 0,
+      "ariaMissing": 0,
+      "nativeCtlCount": 0,
+      "nativeCtlUnstyled": 0,
+      "lowContrast": [],
+      "lowContrastCount": 0,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 390,
+      "containerWidths": [
+        780,
+        556,
+        546,
+        394,
+        390,
+        326,
+        324,
+        304
+      ],
+      "scrollH": 844,
+      "title": "结晶阁"
+    },
+    "errs": [],
+    "errCount": 0
+  },
+  {
+    "name": "will",
+    "route": "/will",
+    "desk": {
+      "hOverflow": 0,
+      "smallTargets": [
+        "button.bar-grip=16x21"
+      ],
+      "smallTargetCount": 1,
+      "ariaMissing": 0,
+      "nativeCtlCount": 4,
+      "nativeCtlUnstyled": 4,
+      "lowContrast": [],
+      "lowContrastCount": 0,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 1440,
+      "containerWidths": [
+        1392,
+        1354,
+        946,
+        864,
+        486,
+        460,
+        281,
+        244
+      ],
+      "scrollH": 1000,
+      "title": "遗志堂"
+    },
+    "mob": {
+      "hOverflow": 0,
+      "smallTargets": [],
+      "smallTargetCount": 0,
+      "ariaMissing": 0,
+      "nativeCtlCount": 4,
+      "nativeCtlUnstyled": 4,
+      "lowContrast": [],
+      "lowContrastCount": 0,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 390,
+      "containerWidths": [
+        780,
+        556,
+        546,
+        394,
+        390,
+        358,
+        324,
+        304
+      ],
+      "scrollH": 844,
+      "title": "遗志堂"
+    },
+    "errs": [],
+    "errCount": 0
+  },
+  {
+    "name": "world-life",
+    "route": "/world-life",
+    "desk": {
+      "hOverflow": 0,
+      "smallTargets": [
+        "button.breadcrumb-link=36x23",
+        "input.wl-range=694x16",
+        "button.bar-grip=16x21"
+      ],
+      "smallTargetCount": 3,
+      "ariaMissing": 0,
+      "nativeCtlCount": 1,
+      "nativeCtlUnstyled": 1,
+      "lowContrast": [],
+      "lowContrastCount": 0,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 1440,
+      "containerWidths": [
+        948,
+        864,
+        860,
+        770,
+        420,
+        380,
+        295,
+        292
+      ],
+      "scrollH": 1000,
+      "title": "世界生命"
+    },
+    "mob": {
+      "hOverflow": 0,
+      "smallTargets": [
+        "input.wl-range=240x16"
+      ],
+      "smallTargetCount": 1,
+      "ariaMissing": 0,
+      "nativeCtlCount": 1,
+      "nativeCtlUnstyled": 1,
+      "lowContrast": [],
+      "lowContrastCount": 0,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 390,
+      "containerWidths": [
+        780,
+        556,
+        546,
+        420,
+        394,
+        390,
+        380,
+        316
+      ],
+      "scrollH": 844,
+      "title": "世界生命"
+    },
+    "errs": [],
+    "errCount": 0
+  },
+  {
+    "name": "visitor",
+    "route": "/visitor",
+    "desk": {
+      "hOverflow": 0,
+      "smallTargets": [
+        "button.breadcrumb-link=36x23",
+        "input.=13x13",
+        "button.bar-grip=16x21"
+      ],
+      "smallTargetCount": 3,
+      "ariaMissing": 1,
+      "nativeCtlCount": 8,
+      "nativeCtlUnstyled": 8,
+      "lowContrast": [],
+      "lowContrastCount": 0,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 1440,
+      "containerWidths": [
+        940,
+        864,
+        860,
+        820,
+        786,
+        778,
+        420,
+        380
+      ],
+      "scrollH": 1000,
+      "title": "访客中心"
+    },
+    "mob": {
+      "hOverflow": 0,
+      "smallTargets": [
+        "input.=13x13"
+      ],
+      "smallTargetCount": 1,
+      "ariaMissing": 1,
+      "nativeCtlCount": 8,
+      "nativeCtlUnstyled": 8,
+      "lowContrast": [],
+      "lowContrastCount": 0,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 390,
+      "containerWidths": [
+        780,
+        558,
+        546,
+        420,
+        394,
+        390,
+        380,
+        366
+      ],
+      "scrollH": 844,
+      "title": "访客中心"
+    },
+    "errs": [],
+    "errCount": 0
+  },
+  {
+    "name": "anchor",
+    "route": "/anchor",
+    "desk": {
+      "hOverflow": 0,
+      "smallTargets": [
+        "input.=13x13",
+        "button.bar-grip=16x21"
+      ],
+      "smallTargetCount": 2,
+      "ariaMissing": 1,
+      "nativeCtlCount": 17,
+      "nativeCtlUnstyled": 15,
+      "lowContrast": [
+        {
+          "t": "10/18",
+          "ratio": 1.15,
+          "need": 4.5,
+          "fs": 8,
+          "cls": "ats-dist-cell"
+        },
+        {
+          "t": "10/19",
+          "ratio": 1.15,
+          "need": 4.5,
+          "fs": 8,
+          "cls": "ats-dist-cell"
+        },
+        {
+          "t": "10/20",
+          "ratio": 1.15,
+          "need": 4.5,
+          "fs": 8,
+          "cls": "ats-dist-cell"
+        },
+        {
+          "t": "10/21",
+          "ratio": 1.15,
+          "need": 4.5,
+          "fs": 8,
+          "cls": "ats-dist-cell"
+        },
+        {
+          "t": "10/22",
+          "ratio": 1.15,
+          "need": 4.5,
+          "fs": 8,
+          "cls": "ats-dist-cell"
+        },
+        {
+          "t": "10/23",
+          "ratio": 1.15,
+          "need": 4.5,
+          "fs": 8,
+          "cls": "ats-dist-cell"
+        },
+        {
+          "t": "10/24",
+          "ratio": 1.15,
+          "need": 4.5,
+          "fs": 8,
+          "cls": "ats-dist-cell"
+        }
+      ],
+      "lowContrastCount": 7,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 1440,
+      "containerWidths": [
+        1152,
+        1040,
+        992,
+        966,
+        958,
+        950,
+        948,
+        940
+      ],
+      "scrollH": 1000,
+      "title": "逐日心锚"
+    },
+    "mob": {
+      "hOverflow": 0,
+      "smallTargets": [
+        "input.=13x13"
+      ],
+      "smallTargetCount": 1,
+      "ariaMissing": 1,
+      "nativeCtlCount": 17,
+      "nativeCtlUnstyled": 15,
+      "lowContrast": [
+        {
+          "t": "10/18",
+          "ratio": 1.15,
+          "need": 4.5,
+          "fs": 8,
+          "cls": "ats-dist-cell"
+        },
+        {
+          "t": "10/19",
+          "ratio": 1.15,
+          "need": 4.5,
+          "fs": 8,
+          "cls": "ats-dist-cell"
+        },
+        {
+          "t": "10/20",
+          "ratio": 1.15,
+          "need": 4.5,
+          "fs": 8,
+          "cls": "ats-dist-cell"
+        },
+        {
+          "t": "10/21",
+          "ratio": 1.15,
+          "need": 4.5,
+          "fs": 8,
+          "cls": "ats-dist-cell"
+        },
+        {
+          "t": "10/22",
+          "ratio": 1.15,
+          "need": 4.5,
+          "fs": 8,
+          "cls": "ats-dist-cell"
+        },
+        {
+          "t": "10/23",
+          "ratio": 1.15,
+          "need": 4.5,
+          "fs": 8,
+          "cls": "ats-dist-cell"
+        },
+        {
+          "t": "10/24",
+          "ratio": 1.15,
+          "need": 4.5,
+          "fs": 8,
+          "cls": "ats-dist-cell"
+        }
+      ],
+      "lowContrastCount": 7,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 390,
+      "containerWidths": [
+        780,
+        562,
+        546,
+        393,
+        392,
+        390,
+        358,
+        332
+      ],
+      "scrollH": 844,
+      "title": "逐日心锚"
+    },
+    "errs": [],
+    "errCount": 0
+  },
+  {
+    "name": "garden",
+    "route": "/garden",
+    "desk": {
+      "hOverflow": 0,
+      "smallTargets": [
+        "input.mm-slider=298x16",
+        "input.mm-slider=298x16",
+        "button.env-btn=20x20",
+        "button.env-btn=20x20",
+        "button.env-btn=20x20",
+        "button.env-btn=20x20",
+        "button.env-btn=20x20",
+        "button.env-btn=20x20"
+      ],
+      "smallTargetCount": 9,
+      "ariaMissing": 0,
+      "nativeCtlCount": 12,
+      "nativeCtlUnstyled": 12,
+      "lowContrast": [
+        {
+          "t": "图鉴收藏",
+          "ratio": 1.39,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "ghp-metric-label"
+        },
+        {
+          "t": "花园健康度",
+          "ratio": 1.39,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "ghp-metric-label"
+        },
+        {
+          "t": "需要灌溉",
+          "ratio": 3.99,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "ghp-metric-sub"
+        },
+        {
+          "t": "🌸 花园社交",
+          "ratio": 1.41,
+          "need": 4.5,
+          "fs": 15,
+          "cls": "gsp-title"
+        },
+        {
+          "t": "0 位",
+          "ratio": 1.22,
+          "need": 4.5,
+          "fs": 10,
+          "cls": "gsp-card-count"
+        },
+        {
+          "t": "添加",
+          "ratio": 2.23,
+          "need": 4.5,
+          "fs": 11,
+          "cls": "gsp-btn"
+        },
+        {
+          "t": "还没有花园好友。添加第一位好友，让花园热闹起来。",
+          "ratio": 1.22,
+          "need": 4.5,
+          "fs": 11,
+          "cls": "gsp-empty"
+        },
+        {
+          "t": "0 未读 / 送 0 · 收 0",
+          "ratio": 1.22,
+          "need": 4.5,
+          "fs": 10,
+          "cls": "gsp-card-count"
+        }
+      ],
+      "lowContrastCount": 10,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 1440,
+      "containerWidths": [
+        1398,
+        1396,
+        1388,
+        1376,
+        1336,
+        1334,
+        1295,
+        956
+      ],
+      "scrollH": 1000,
+      "title": "情绪花房"
+    },
+    "mob": {
+      "hOverflow": 0,
+      "smallTargets": [
+        "input.mm-slider=296x16",
+        "input.mm-slider=296x16"
+      ],
+      "smallTargetCount": 2,
+      "ariaMissing": 0,
+      "nativeCtlCount": 12,
+      "nativeCtlUnstyled": 12,
+      "lowContrast": [
+        {
+          "t": "图鉴收藏",
+          "ratio": 1.39,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "ghp-metric-label"
+        },
+        {
+          "t": "花园健康度",
+          "ratio": 1.39,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "ghp-metric-label"
+        },
+        {
+          "t": "需要灌溉",
+          "ratio": 3.99,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "ghp-metric-sub"
+        },
+        {
+          "t": "🌸 花园社交",
+          "ratio": 1.41,
+          "need": 4.5,
+          "fs": 15,
+          "cls": "gsp-title"
+        },
+        {
+          "t": "0 位",
+          "ratio": 1.22,
+          "need": 4.5,
+          "fs": 10,
+          "cls": "gsp-card-count"
+        },
+        {
+          "t": "添加",
+          "ratio": 2.23,
+          "need": 4.5,
+          "fs": 11,
+          "cls": "gsp-btn"
+        },
+        {
+          "t": "还没有花园好友。添加第一位好友，让花园热闹起来。",
+          "ratio": 1.22,
+          "need": 4.5,
+          "fs": 11,
+          "cls": "gsp-empty"
+        },
+        {
+          "t": "0 未读 / 送 0 · 收 0",
+          "ratio": 1.22,
+          "need": 4.5,
+          "fs": 10,
+          "cls": "gsp-card-count"
+        }
+      ],
+      "lowContrastCount": 10,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 390,
+      "containerWidths": [
+        780,
+        560,
+        546,
+        394,
+        391,
+        390,
+        366,
+        364
+      ],
+      "scrollH": 844,
+      "title": "情绪花房"
+    },
+    "errs": [],
+    "errCount": 0
+  },
+  {
+    "name": "sanctuary",
+    "route": "/sanctuary",
+    "desk": {
+      "hOverflow": 0,
+      "smallTargets": [
+        "button.form-seg__item=66x21",
+        "button.form-seg__item=66x21",
+        "button.form-seg__item=66x21",
+        "input.doc-range=110x4",
+        "button.bar-grip=16x21"
+      ],
+      "smallTargetCount": 5,
+      "ariaMissing": 0,
+      "nativeCtlCount": 1,
+      "nativeCtlUnstyled": 0,
+      "lowContrast": [],
+      "lowContrastCount": 0,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 1440,
+      "containerWidths": [
+        1008,
+        864,
+        846,
+        820,
+        276,
+        244,
+        230,
+        228
+      ],
+      "scrollH": 1000,
+      "title": null
+    },
+    "mob": {
+      "hOverflow": 0,
+      "smallTargets": [
+        "input.doc-range=110x4"
+      ],
+      "smallTargetCount": 1,
+      "ariaMissing": 0,
+      "nativeCtlCount": 1,
+      "nativeCtlUnstyled": 0,
+      "lowContrast": [],
+      "lowContrastCount": 0,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 390,
+      "containerWidths": [
+        780,
+        546,
+        390,
+        356,
+        330,
+        300,
+        299,
+        283
+      ],
+      "scrollH": 844,
+      "title": null
+    },
+    "errs": [],
+    "errCount": 0
+  },
+  {
+    "name": "goals",
+    "route": "/goals",
+    "desk": {
+      "hOverflow": 0,
+      "smallTargets": [
+        "input.=13x13",
+        "input.=13x13",
+        "input.=13x13",
+        "button.body-chip=54x23",
+        "button.body-chip=42x23",
+        "button.body-chip=54x23",
+        "button.body-chip=54x23",
+        "button.body-chip=42x23"
+      ],
+      "smallTargetCount": 43,
+      "ariaMissing": 3,
+      "nativeCtlCount": 6,
+      "nativeCtlUnstyled": 6,
+      "lowContrast": [
+        {
+          "t": "Web Audio 纯合成 · 零外部文件 · 根据冥想",
+          "ratio": 3.41,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "panel-subtitle"
+        },
+        {
+          "t": "全部",
+          "ratio": 2.62,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "cat-tab"
+        },
+        {
+          "t": "🎚️",
+          "ratio": 1,
+          "need": 4.5,
+          "fs": 16,
+          "cls": "sound-icon"
+        },
+        {
+          "t": "平坦宽频，覆盖环境杂音",
+          "ratio": 2.54,
+          "need": 4.5,
+          "fs": 8,
+          "cls": "sound-note"
+        },
+        {
+          "t": "🌸",
+          "ratio": 1,
+          "need": 4.5,
+          "fs": 16,
+          "cls": "sound-icon"
+        },
+        {
+          "t": "舒缓温和，助睡常客",
+          "ratio": 2.54,
+          "need": 4.5,
+          "fs": 8,
+          "cls": "sound-note"
+        },
+        {
+          "t": "🐻",
+          "ratio": 1,
+          "need": 4.5,
+          "fs": 16,
+          "cls": "sound-icon"
+        },
+        {
+          "t": "低沉的轰鸣，深沉放松",
+          "ratio": 2.54,
+          "need": 4.5,
+          "fs": 8,
+          "cls": "sound-note"
+        }
+      ],
+      "lowContrastCount": 75,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 1440,
+      "containerWidths": [
+        927,
+        864,
+        560,
+        512,
+        500,
+        486,
+        480,
+        478
+      ],
+      "scrollH": 1000,
+      "title": "留光阁"
+    },
+    "mob": {
+      "hOverflow": 0,
+      "smallTargets": [
+        "input.=13x13",
+        "input.=13x13",
+        "input.=13x13"
+      ],
+      "smallTargetCount": 3,
+      "ariaMissing": 3,
+      "nativeCtlCount": 6,
+      "nativeCtlUnstyled": 6,
+      "lowContrast": [
+        {
+          "t": "Web Audio 纯合成 · 零外部文件 · 根据冥想",
+          "ratio": 3.41,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "panel-subtitle"
+        },
+        {
+          "t": "全部",
+          "ratio": 2.62,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "cat-tab"
+        },
+        {
+          "t": "🎚️",
+          "ratio": 1,
+          "need": 4.5,
+          "fs": 16,
+          "cls": "sound-icon"
+        },
+        {
+          "t": "平坦宽频，覆盖环境杂音",
+          "ratio": 2.54,
+          "need": 4.5,
+          "fs": 8,
+          "cls": "sound-note"
+        },
+        {
+          "t": "🌸",
+          "ratio": 1,
+          "need": 4.5,
+          "fs": 16,
+          "cls": "sound-icon"
+        },
+        {
+          "t": "舒缓温和，助睡常客",
+          "ratio": 2.54,
+          "need": 4.5,
+          "fs": 8,
+          "cls": "sound-note"
+        },
+        {
+          "t": "🐻",
+          "ratio": 1,
+          "need": 4.5,
+          "fs": 16,
+          "cls": "sound-icon"
+        },
+        {
+          "t": "低沉的轰鸣，深沉放松",
+          "ratio": 2.54,
+          "need": 4.5,
+          "fs": 8,
+          "cls": "sound-note"
+        }
+      ],
+      "lowContrastCount": 75,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 390,
+      "containerWidths": [
+        780,
+        562,
+        546,
+        500,
+        400,
+        392,
+        391,
+        390
+      ],
+      "scrollH": 844,
+      "title": "留光阁"
+    },
+    "errs": [],
+    "errCount": 0
+  },
+  {
+    "name": "reading",
+    "route": "/reading",
+    "desk": {
+      "hOverflow": 0,
+      "smallTargets": [
+        "input.rcp-num=60x20",
+        "button.bar-grip=16x21"
+      ],
+      "smallTargetCount": 2,
+      "ariaMissing": 0,
+      "nativeCtlCount": 14,
+      "nativeCtlUnstyled": 14,
+      "lowContrast": [],
+      "lowContrastCount": 0,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 1440,
+      "containerWidths": [
+        937,
+        864,
+        600,
+        552,
+        518,
+        514,
+        510,
+        502
+      ],
+      "scrollH": 1000,
+      "title": "阅览殿"
+    },
+    "mob": {
+      "hOverflow": 0,
+      "smallTargets": [],
+      "smallTargetCount": 0,
+      "ariaMissing": 0,
+      "nativeCtlCount": 14,
+      "nativeCtlUnstyled": 14,
+      "lowContrast": [],
+      "lowContrastCount": 0,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 390,
+      "containerWidths": [
+        780,
+        562,
+        546,
+        392,
+        391,
+        390,
+        358,
+        324
+      ],
+      "scrollH": 844,
+      "title": "阅览殿"
+    },
+    "errs": [],
+    "errCount": 0
+  },
+  {
+    "name": "relations",
+    "route": "/relations",
+    "desk": {
+      "hOverflow": 0,
+      "smallTargets": [
+        "input.=13x13",
+        "input.ahp-num=48x20",
+        "button.bar-grip=16x21"
+      ],
+      "smallTargetCount": 3,
+      "ariaMissing": 1,
+      "nativeCtlCount": 6,
+      "nativeCtlUnstyled": 6,
+      "lowContrast": [],
+      "lowContrastCount": 0,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 1440,
+      "containerWidths": [
+        932,
+        864,
+        640,
+        592,
+        576,
+        566,
+        558,
+        554
+      ],
+      "scrollH": 1000,
+      "title": "羁绊之厅"
+    },
+    "mob": {
+      "hOverflow": 0,
+      "smallTargets": [
+        "input.=13x13"
+      ],
+      "smallTargetCount": 1,
+      "ariaMissing": 1,
+      "nativeCtlCount": 6,
+      "nativeCtlUnstyled": 6,
+      "lowContrast": [],
+      "lowContrastCount": 0,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 390,
+      "containerWidths": [
+        780,
+        560,
+        546,
+        394,
+        391,
+        390,
+        358,
+        332
+      ],
+      "scrollH": 844,
+      "title": "羁绊之厅"
+    },
+    "errs": [],
+    "errCount": 0
+  },
+  {
+    "name": "body",
+    "route": "/body",
+    "desk": {
+      "hOverflow": 0,
+      "smallTargets": [
+        "button.sp-win-btn=39x23",
+        "button.sp-win-btn=46x23",
+        "span.hf-badge=42x23",
+        "span.hf-badge=42x23",
+        "span.hf-badge=42x23",
+        "span.hf-badge=42x23",
+        "span.hf-badge=42x23",
+        "span.hf-badge=42x23"
+      ],
+      "smallTargetCount": 23,
+      "ariaMissing": 0,
+      "nativeCtlCount": 34,
+      "nativeCtlUnstyled": 31,
+      "lowContrast": [
+        {
+          "t": "距150分还差150分",
+          "ratio": 4.24,
+          "need": 4.5,
+          "fs": 8,
+          "cls": "ov-note"
+        },
+        {
+          "t": "不足",
+          "ratio": 4.24,
+          "need": 4.5,
+          "fs": 8,
+          "cls": "ov-note"
+        },
+        {
+          "t": "⏰ 健康提醒",
+          "ratio": 1.16,
+          "need": 4.5,
+          "fs": 14,
+          "cls": "hmr-title"
+        },
+        {
+          "t": "生效提醒",
+          "ratio": 3.01,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "hmr-stat-label"
+        },
+        {
+          "t": "今日触发",
+          "ratio": 3.01,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "hmr-stat-label"
+        },
+        {
+          "t": "此刻生效",
+          "ratio": 3.01,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "hmr-stat-label"
+        },
+        {
+          "t": "💧",
+          "ratio": 1.22,
+          "need": 4.5,
+          "fs": 16,
+          "cls": "hmr-item-icon"
+        },
+        {
+          "t": "喝水",
+          "ratio": 3.22,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "hmr-item-type"
+        }
+      ],
+      "lowContrastCount": 46,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 1440,
+      "containerWidths": [
+        928,
+        864,
+        500,
+        452,
+        426,
+        420,
+        418,
+        414
+      ],
+      "scrollH": 1000,
+      "title": "身体温室"
+    },
+    "mob": {
+      "hOverflow": 0,
+      "smallTargets": [],
+      "smallTargetCount": 0,
+      "ariaMissing": 0,
+      "nativeCtlCount": 34,
+      "nativeCtlUnstyled": 31,
+      "lowContrast": [
+        {
+          "t": "⏰ 健康提醒",
+          "ratio": 1.16,
+          "need": 4.5,
+          "fs": 14,
+          "cls": "hmr-title"
+        },
+        {
+          "t": "生效提醒",
+          "ratio": 3.01,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "hmr-stat-label"
+        },
+        {
+          "t": "今日触发",
+          "ratio": 3.01,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "hmr-stat-label"
+        },
+        {
+          "t": "此刻生效",
+          "ratio": 3.01,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "hmr-stat-label"
+        },
+        {
+          "t": "💧",
+          "ratio": 1.22,
+          "need": 4.5,
+          "fs": 16,
+          "cls": "hmr-item-icon"
+        },
+        {
+          "t": "喝水",
+          "ratio": 3.22,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "hmr-item-type"
+        },
+        {
+          "t": "启用",
+          "ratio": 4.19,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "hmr-toggle"
+        },
+        {
+          "t": "每 60 分钟",
+          "ratio": 3.01,
+          "need": 4.5,
+          "fs": 12,
+          "cls": ""
+        }
+      ],
+      "lowContrastCount": 44,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 390,
+      "containerWidths": [
+        780,
+        562,
+        546,
+        393,
+        392,
+        390,
+        366,
+        334
+      ],
+      "scrollH": 844,
+      "title": "身体温室"
+    },
+    "errs": [],
+    "errCount": 0
+  },
+  {
+    "name": "worklog",
+    "route": "/worklog",
+    "desk": {
+      "hOverflow": 0,
+      "smallTargets": [
+        "button.tlp-chip-x=22x18",
+        "button.tlp-chip-x=22x18",
+        "button.tlp-chip-x=22x18",
+        "button.tlp-chip-x=22x18",
+        "button.tlp-chip-x=22x18",
+        "button.tlp-chip-x=22x18",
+        "input.=13x13",
+        "input.=13x13"
+      ],
+      "smallTargetCount": 9,
+      "ariaMissing": 2,
+      "nativeCtlCount": 30,
+      "nativeCtlUnstyled": 30,
+      "lowContrast": [],
+      "lowContrastCount": 0,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 1440,
+      "containerWidths": [
+        931,
+        864,
+        600,
+        552,
+        518,
+        516,
+        514,
+        510
+      ],
+      "scrollH": 1000,
+      "title": "更漏"
+    },
+    "mob": {
+      "hOverflow": 0,
+      "smallTargets": [
+        "input.=13x13",
+        "input.=13x13"
+      ],
+      "smallTargetCount": 2,
+      "ariaMissing": 2,
+      "nativeCtlCount": 30,
+      "nativeCtlUnstyled": 30,
+      "lowContrast": [],
+      "lowContrastCount": 0,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 390,
+      "containerWidths": [
+        780,
+        562,
+        546,
+        400,
+        392,
+        390,
+        366,
+        350
+      ],
+      "scrollH": 844,
+      "title": "更漏"
+    },
+    "errs": [],
+    "errCount": 0
+  },
+  {
+    "name": "play",
+    "route": "/play",
+    "desk": {
+      "hOverflow": 0,
+      "smallTargets": [
+        "input.=13x13",
+        "button.bar-grip=16x21"
+      ],
+      "smallTargetCount": 2,
+      "ariaMissing": 1,
+      "nativeCtlCount": 5,
+      "nativeCtlUnstyled": 5,
+      "lowContrast": [],
+      "lowContrastCount": 0,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 1440,
+      "containerWidths": [
+        933,
+        864,
+        520,
+        500,
+        472,
+        454,
+        450,
+        438
+      ],
+      "scrollH": 1000,
+      "title": "逸趣阁"
+    },
+    "mob": {
+      "hOverflow": 0,
+      "smallTargets": [
+        "input.=13x13"
+      ],
+      "smallTargetCount": 1,
+      "ariaMissing": 1,
+      "nativeCtlCount": 5,
+      "nativeCtlUnstyled": 5,
+      "lowContrast": [],
+      "lowContrastCount": 0,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 390,
+      "containerWidths": [
+        780,
+        560,
+        546,
+        500,
+        450,
+        394,
+        391,
+        390
+      ],
+      "scrollH": 844,
+      "title": "逸趣阁"
+    },
+    "errs": [],
+    "errCount": 0
+  },
+  {
+    "name": "map",
+    "route": "/map",
+    "desk": {
+      "hOverflow": 0,
+      "smallTargets": [
+        "input.jap-config-range=346x16",
+        "input.=200x16",
+        "input.=13x13",
+        "button.bar-grip=16x21"
+      ],
+      "smallTargetCount": 4,
+      "ariaMissing": 1,
+      "nativeCtlCount": 20,
+      "nativeCtlUnstyled": 20,
+      "lowContrast": [
+        {
+          "t": "0",
+          "ratio": 3.85,
+          "need": 4.5,
+          "fs": 14,
+          "cls": "ta-score-num"
+        },
+        {
+          "t": "步履未发",
+          "ratio": 3.85,
+          "need": 4.5,
+          "fs": 14,
+          "cls": "ta-score-label"
+        }
+      ],
+      "lowContrastCount": 2,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 1440,
+      "containerWidths": [
+        928,
+        864,
+        576,
+        560,
+        512,
+        510,
+        504,
+        478
+      ],
+      "scrollH": 1000,
+      "title": "地图室"
+    },
+    "mob": {
+      "hOverflow": 0,
+      "smallTargets": [
+        "input.jap-config-range=192x16",
+        "input.=200x16",
+        "input.=13x13"
+      ],
+      "smallTargetCount": 3,
+      "ariaMissing": 1,
+      "nativeCtlCount": 20,
+      "nativeCtlUnstyled": 20,
+      "lowContrast": [
+        {
+          "t": "0",
+          "ratio": 3.85,
+          "need": 4.5,
+          "fs": 14,
+          "cls": "ta-score-num"
+        },
+        {
+          "t": "步履未发",
+          "ratio": 3.85,
+          "need": 4.5,
+          "fs": 14,
+          "cls": "ta-score-label"
+        }
+      ],
+      "lowContrastCount": 2,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 390,
+      "containerWidths": [
+        780,
+        561,
+        546,
+        393,
+        391,
+        390,
+        358,
+        356
+      ],
+      "scrollH": 844,
+      "title": "地图室"
+    },
+    "errs": [],
+    "errCount": 0
+  },
+  {
+    "name": "bookmarks",
+    "route": "/bookmarks",
+    "desk": {
+      "hOverflow": 0,
+      "smallTargets": [
+        "button.bar-grip=16x21"
+      ],
+      "smallTargetCount": 1,
+      "ariaMissing": 0,
+      "nativeCtlCount": 4,
+      "nativeCtlUnstyled": 4,
+      "lowContrast": [],
+      "lowContrastCount": 0,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 1440,
+      "containerWidths": [
+        955,
+        864,
+        720,
+        672,
+        638,
+        634,
+        612,
+        444
+      ],
+      "scrollH": 1000,
+      "title": "书签入口架"
+    },
+    "mob": {
+      "hOverflow": 0,
+      "smallTargets": [],
+      "smallTargetCount": 0,
+      "ariaMissing": 0,
+      "nativeCtlCount": 4,
+      "nativeCtlUnstyled": 4,
+      "lowContrast": [],
+      "lowContrastCount": 0,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 390,
+      "containerWidths": [
+        780,
+        555,
+        546,
+        394,
+        390,
+        366,
+        334,
+        300
+      ],
+      "scrollH": 844,
+      "title": "书签入口架"
+    },
+    "errs": [],
+    "errCount": 0
+  },
+  {
+    "name": "touchpoints",
+    "route": "/touchpoints",
+    "desk": {
+      "hOverflow": 0,
+      "smallTargets": [
+        "button.channel-btn=31x23",
+        "button.channel-btn=31x23",
+        "input.=13x13",
+        "button.rdm-chip-del=18x18",
+        "button.rdm-chip-del=18x18",
+        "button.rdm-chip-del=18x18",
+        "button.rdm-chip-del=18x18",
+        "button.rdm-chip-del=18x18"
+      ],
+      "smallTargetCount": 31,
+      "ariaMissing": 13,
+      "nativeCtlCount": 43,
+      "nativeCtlUnstyled": 43,
+      "lowContrast": [
+        {
+          "t": "＋",
+          "ratio": 1.21,
+          "need": 3,
+          "fs": 24,
+          "cls": "rdm-fab-glyph"
+        }
+      ],
+      "lowContrastCount": 1,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 1440,
+      "containerWidths": [
+        928,
+        864,
+        600,
+        552,
+        526,
+        518,
+        510,
+        508
+      ],
+      "scrollH": 1000,
+      "title": "殿堂触角"
+    },
+    "mob": {
+      "hOverflow": 0,
+      "smallTargets": [
+        "input.=13x13",
+        "input.vmq-range=198x16",
+        "input.=13x13",
+        "input.=13x13",
+        "input.sbs-range=316x16",
+        "input.=13x13",
+        "input.=13x13",
+        "input.lps-range=150x16"
+      ],
+      "smallTargetCount": 12,
+      "ariaMissing": 13,
+      "nativeCtlCount": 43,
+      "nativeCtlUnstyled": 43,
+      "lowContrast": [
+        {
+          "t": "＋",
+          "ratio": 1.21,
+          "need": 3,
+          "fs": 24,
+          "cls": "rdm-fab-glyph"
+        }
+      ],
+      "lowContrastCount": 1,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 390,
+      "containerWidths": [
+        780,
+        561,
+        546,
+        393,
+        391,
+        390,
+        358,
+        332
+      ],
+      "scrollH": 844,
+      "title": "殿堂触角"
+    },
+    "errs": [],
+    "errCount": 0
+  },
+  {
+    "name": "vault",
+    "route": "/vault",
+    "desk": {
+      "hOverflow": 0,
+      "smallTargets": [
+        "button.bar-grip=16x21"
+      ],
+      "smallTargetCount": 1,
+      "ariaMissing": 0,
+      "nativeCtlCount": 2,
+      "nativeCtlUnstyled": 2,
+      "lowContrast": [],
+      "lowContrastCount": 0,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 1440,
+      "containerWidths": [
+        946,
+        864,
+        600,
+        536,
+        380,
+        330,
+        281,
+        244
+      ],
+      "scrollH": 1000,
+      "title": "创建保险库口令"
+    },
+    "mob": {
+      "hOverflow": 0,
+      "smallTargets": [],
+      "smallTargetCount": 0,
+      "ariaMissing": 0,
+      "nativeCtlCount": 2,
+      "nativeCtlUnstyled": 2,
+      "lowContrast": [],
+      "lowContrastCount": 0,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 390,
+      "containerWidths": [
+        780,
+        556,
+        546,
+        394,
+        390,
+        366,
+        326,
+        299
+      ],
+      "scrollH": 844,
+      "title": "创建保险库口令"
+    },
+    "errs": [],
+    "errCount": 0
+  },
+  {
+    "name": "guard",
+    "route": "/guard",
+    "desk": {
+      "hOverflow": 0,
+      "smallTargets": [
+        "input.ssp-range=330x16",
+        "input.ssp-range=330x16",
+        "input.ssp-toggle=13x13",
+        "input.ssp-toggle=13x13",
+        "select.ssp-select=45x19",
+        "select.ssp-select=49x19",
+        "input.=156x16",
+        "input.=156x16"
+      ],
+      "smallTargetCount": 25,
+      "ariaMissing": 9,
+      "nativeCtlCount": 60,
+      "nativeCtlUnstyled": 60,
+      "lowContrast": [
+        {
+          "t": "开启护眼",
+          "ratio": 3.27,
+          "need": 4.5,
+          "fs": 13,
+          "cls": "ec-btn"
+        },
+        {
+          "t": "开启自动启停",
+          "ratio": 3.27,
+          "need": 4.5,
+          "fs": 13,
+          "cls": "ss-btn"
+        },
+        {
+          "t": "🔍 检测",
+          "ratio": 1.04,
+          "need": 4.5,
+          "fs": 13,
+          "cls": "panel-btn"
+        },
+        {
+          "t": "📞 触发假来电",
+          "ratio": 1.04,
+          "need": 4.5,
+          "fs": 13,
+          "cls": "panel-btn"
+        }
+      ],
+      "lowContrastCount": 4,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 1440,
+      "containerWidths": [
+        1152,
+        934,
+        864,
+        600,
+        536,
+        488,
+        462,
+        454
+      ],
+      "scrollH": 1000,
+      "title": "守护室"
+    },
+    "mob": {
+      "hOverflow": 0,
+      "smallTargets": [
+        "input.ssp-range=168x16",
+        "input.ssp-range=168x16",
+        "input.ssp-toggle=13x13",
+        "input.ssp-toggle=13x13",
+        "input.=138x16",
+        "input.=138x16",
+        "input.=138x16",
+        "input.=232x16"
+      ],
+      "smallTargetCount": 18,
+      "ariaMissing": 9,
+      "nativeCtlCount": 60,
+      "nativeCtlUnstyled": 60,
+      "lowContrast": [
+        {
+          "t": "开启护眼",
+          "ratio": 3.27,
+          "need": 4.5,
+          "fs": 13,
+          "cls": "ec-btn"
+        },
+        {
+          "t": "开启自动启停",
+          "ratio": 3.27,
+          "need": 4.5,
+          "fs": 13,
+          "cls": "ss-btn"
+        },
+        {
+          "t": "🔍 检测",
+          "ratio": 1.04,
+          "need": 4.5,
+          "fs": 13,
+          "cls": "panel-btn"
+        },
+        {
+          "t": "📞 触发假来电",
+          "ratio": 1.04,
+          "need": 4.5,
+          "fs": 13,
+          "cls": "panel-btn"
+        }
+      ],
+      "lowContrastCount": 4,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 390,
+      "containerWidths": [
+        780,
+        562,
+        546,
+        392,
+        391,
+        390,
+        358,
+        326
+      ],
+      "scrollH": 844,
+      "title": "守护室"
+    },
+    "errs": [],
+    "errCount": 0
+  },
+  {
+    "name": "word-mirror",
+    "route": "/word-mirror",
+    "desk": {
+      "hOverflow": 0,
+      "smallTargets": [
+        "button.bar-grip=16x21"
+      ],
+      "smallTargetCount": 1,
+      "ariaMissing": 0,
+      "nativeCtlCount": 11,
+      "nativeCtlUnstyled": 11,
+      "lowContrast": [],
+      "lowContrastCount": 0,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 1440,
+      "containerWidths": [
+        942,
+        864,
+        600,
+        552,
+        526,
+        518,
+        514,
+        508
+      ],
+      "scrollH": 1000,
+      "title": "字镜阁"
+    },
+    "mob": {
+      "hOverflow": 0,
+      "smallTargets": [],
+      "smallTargetCount": 0,
+      "ariaMissing": 0,
+      "nativeCtlCount": 11,
+      "nativeCtlUnstyled": 11,
+      "lowContrast": [],
+      "lowContrastCount": 0,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 390,
+      "containerWidths": [
+        780,
+        557,
+        546,
+        394,
+        390,
+        366,
+        334,
+        308
+      ],
+      "scrollH": 844,
+      "title": "字镜阁"
+    },
+    "errs": [],
+    "errCount": 0
+  },
+  {
+    "name": "seasonal",
+    "route": "/seasonal",
+    "desk": {
+      "hOverflow": 0,
+      "smallTargets": [
+        "input.=13x13",
+        "button.zim-chip-btn=47x17",
+        "button.ac-upcoming-item=120x24",
+        "button.ac-upcoming-item=126x24",
+        "button.ac-upcoming-item=115x24",
+        "input.=13x13",
+        "input.=13x13",
+        "input.=13x13"
+      ],
+      "smallTargetCount": 64,
+      "ariaMissing": 18,
+      "nativeCtlCount": 36,
+      "nativeCtlUnstyled": 36,
+      "lowContrast": [
+        {
+          "t": "朱砂墨韵",
+          "ratio": 3.9,
+          "need": 4.5,
+          "fs": 11,
+          "cls": "ac-palette-name"
+        },
+        {
+          "t": "国庆节",
+          "ratio": 3.9,
+          "need": 4.5,
+          "fs": 9,
+          "cls": "ac-cell-festival"
+        },
+        {
+          "t": "重阳",
+          "ratio": 3.9,
+          "need": 4.5,
+          "fs": 9,
+          "cls": "ac-cell-festival"
+        },
+        {
+          "t": "神煞",
+          "ratio": 3.9,
+          "need": 4.5,
+          "fs": 11,
+          "cls": "ac-d-shensha-title"
+        },
+        {
+          "t": "四柱排盘",
+          "ratio": 3.67,
+          "need": 4.5,
+          "fs": 11,
+          "cls": "bz-title"
+        },
+        {
+          "t": "参考圈",
+          "ratio": 4.13,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "sc-chip"
+        },
+        {
+          "t": "宿界连线",
+          "ratio": 4.13,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "sc-chip"
+        }
+      ],
+      "lowContrastCount": 7,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 1440,
+      "containerWidths": [
+        1374,
+        932,
+        864,
+        600,
+        552,
+        526,
+        518,
+        510
+      ],
+      "scrollH": 1000,
+      "title": "岁时阁"
+    },
+    "mob": {
+      "hOverflow": 0,
+      "smallTargets": [
+        "input.=13x13",
+        "input.=13x13",
+        "input.=13x13",
+        "input.=13x13",
+        "input.=13x13",
+        "input.=13x13",
+        "input.=13x13",
+        "input.=13x13"
+      ],
+      "smallTargetCount": 21,
+      "ariaMissing": 18,
+      "nativeCtlCount": 36,
+      "nativeCtlUnstyled": 36,
+      "lowContrast": [
+        {
+          "t": "朱砂墨韵",
+          "ratio": 3.9,
+          "need": 4.5,
+          "fs": 11,
+          "cls": "ac-palette-name"
+        },
+        {
+          "t": "国庆节",
+          "ratio": 3.9,
+          "need": 4.5,
+          "fs": 9,
+          "cls": "ac-cell-festival"
+        },
+        {
+          "t": "重阳",
+          "ratio": 3.9,
+          "need": 4.5,
+          "fs": 9,
+          "cls": "ac-cell-festival"
+        },
+        {
+          "t": "神煞",
+          "ratio": 3.9,
+          "need": 4.5,
+          "fs": 11,
+          "cls": "ac-d-shensha-title"
+        },
+        {
+          "t": "四柱排盘",
+          "ratio": 3.67,
+          "need": 4.5,
+          "fs": 11,
+          "cls": "bz-title"
+        },
+        {
+          "t": "参考圈",
+          "ratio": 4.13,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "sc-chip"
+        },
+        {
+          "t": "宿界连线",
+          "ratio": 4.13,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "sc-chip"
+        }
+      ],
+      "lowContrastCount": 7,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 390,
+      "containerWidths": [
+        780,
+        600,
+        562,
+        546,
+        500,
+        425,
+        392,
+        391
+      ],
+      "scrollH": 844,
+      "title": "岁时阁"
+    },
+    "errs": [],
+    "errCount": 0
+  },
+  {
+    "name": "unfinished",
+    "route": "/unfinished",
+    "desk": {
+      "hOverflow": 0,
+      "smallTargets": [
+        "button.bar-grip=16x21"
+      ],
+      "smallTargetCount": 1,
+      "ariaMissing": 0,
+      "nativeCtlCount": 4,
+      "nativeCtlUnstyled": 4,
+      "lowContrast": [],
+      "lowContrastCount": 0,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 1440,
+      "containerWidths": [
+        949,
+        864,
+        500,
+        452,
+        414,
+        309,
+        244,
+        228
+      ],
+      "scrollH": 1000,
+      "title": "未完成花园"
+    },
+    "mob": {
+      "hOverflow": 0,
+      "smallTargets": [],
+      "smallTargetCount": 0,
+      "ariaMissing": 0,
+      "nativeCtlCount": 4,
+      "nativeCtlUnstyled": 4,
+      "lowContrast": [],
+      "lowContrastCount": 0,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 390,
+      "containerWidths": [
+        780,
+        556,
+        546,
+        394,
+        390,
+        358,
+        304,
+        299
+      ],
+      "scrollH": 844,
+      "title": "未完成花园"
+    },
+    "errs": [],
+    "errCount": 0
+  },
+  {
+    "name": "movement",
+    "route": "/movement",
+    "desk": {
+      "hOverflow": 0,
+      "smallTargets": [
+        "input.=14x14",
+        "button.bar-grip=16x21"
+      ],
+      "smallTargetCount": 2,
+      "ariaMissing": 1,
+      "nativeCtlCount": 16,
+      "nativeCtlUnstyled": 16,
+      "lowContrast": [],
+      "lowContrastCount": 0,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 1440,
+      "containerWidths": [
+        938,
+        864,
+        600,
+        552,
+        526,
+        518,
+        514,
+        510
+      ],
+      "scrollH": 1000,
+      "title": "动律之间"
+    },
+    "mob": {
+      "hOverflow": 0,
+      "smallTargets": [
+        "input.=14x14"
+      ],
+      "smallTargetCount": 1,
+      "ariaMissing": 1,
+      "nativeCtlCount": 16,
+      "nativeCtlUnstyled": 16,
+      "lowContrast": [],
+      "lowContrastCount": 0,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 390,
+      "containerWidths": [
+        780,
+        558,
+        546,
+        394,
+        390,
+        358,
+        332,
+        324
+      ],
+      "scrollH": 844,
+      "title": "动律之间"
+    },
+    "errs": [],
+    "errCount": 0
+  },
+  {
+    "name": "roots",
+    "route": "/roots",
+    "desk": {
+      "hOverflow": 0,
+      "smallTargets": [
+        "button.bar-grip=16x21"
+      ],
+      "smallTargetCount": 1,
+      "ariaMissing": 0,
+      "nativeCtlCount": 4,
+      "nativeCtlUnstyled": 4,
+      "lowContrast": [],
+      "lowContrastCount": 0,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 1440,
+      "containerWidths": [
+        949,
+        864,
+        520,
+        472,
+        438,
+        434,
+        430,
+        404
+      ],
+      "scrollH": 1000,
+      "title": "根脉之庭"
+    },
+    "mob": {
+      "hOverflow": 0,
+      "smallTargets": [],
+      "smallTargetCount": 0,
+      "ariaMissing": 0,
+      "nativeCtlCount": 4,
+      "nativeCtlUnstyled": 4,
+      "lowContrast": [],
+      "lowContrastCount": 0,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 390,
+      "containerWidths": [
+        780,
+        556,
+        546,
+        394,
+        390,
+        366,
+        334,
+        300
+      ],
+      "scrollH": 844,
+      "title": "根脉之庭"
+    },
+    "errs": [],
+    "errCount": 0
+  },
+  {
+    "name": "wisdom",
+    "route": "/wisdom",
+    "desk": {
+      "hOverflow": 0,
+      "smallTargets": [
+        "button.bar-grip=16x21"
+      ],
+      "smallTargetCount": 1,
+      "ariaMissing": 0,
+      "nativeCtlCount": 15,
+      "nativeCtlUnstyled": 15,
+      "lowContrast": [],
+      "lowContrastCount": 0,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 1440,
+      "containerWidths": [
+        946,
+        864,
+        600,
+        552,
+        518,
+        514,
+        510,
+        492
+      ],
+      "scrollH": 1000,
+      "title": "知微阁"
+    },
+    "mob": {
+      "hOverflow": 0,
+      "smallTargets": [],
+      "smallTargetCount": 0,
+      "ariaMissing": 0,
+      "nativeCtlCount": 15,
+      "nativeCtlUnstyled": 15,
+      "lowContrast": [],
+      "lowContrastCount": 0,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 390,
+      "containerWidths": [
+        780,
+        557,
+        546,
+        394,
+        390,
+        366,
+        334,
+        300
+      ],
+      "scrollH": 844,
+      "title": "知微阁"
+    },
+    "errs": [],
+    "errCount": 0
+  },
+  {
+    "name": "dictionary",
+    "route": "/dictionary",
+    "desk": {
+      "hOverflow": 0,
+      "smallTargets": [
+        "button.bar-grip=16x21"
+      ],
+      "smallTargetCount": 1,
+      "ariaMissing": 0,
+      "nativeCtlCount": 17,
+      "nativeCtlUnstyled": 17,
+      "lowContrast": [],
+      "lowContrastCount": 0,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 1440,
+      "containerWidths": [
+        941,
+        864,
+        600,
+        552,
+        518,
+        514,
+        510,
+        508
+      ],
+      "scrollH": 1000,
+      "title": "殿堂辞典"
+    },
+    "mob": {
+      "hOverflow": 0,
+      "smallTargets": [],
+      "smallTargetCount": 0,
+      "ariaMissing": 0,
+      "nativeCtlCount": 17,
+      "nativeCtlUnstyled": 17,
+      "lowContrast": [],
+      "lowContrastCount": 0,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 390,
+      "containerWidths": [
+        780,
+        559,
+        546,
+        394,
+        391,
+        390,
+        358,
+        332
+      ],
+      "scrollH": 844,
+      "title": "殿堂辞典"
+    },
+    "errs": [],
+    "errCount": 0
+  },
+  {
+    "name": "knowledge",
+    "route": "/knowledge",
+    "desk": {
+      "hOverflow": 0,
+      "smallTargets": [
+        "input.da-range=294x16",
+        "input.da-range=294x16",
+        "input.da-range=294x16",
+        "input.da-range=294x16",
+        "input.da-range=294x16",
+        "input.da-range=294x16",
+        "input.da-range=294x16",
+        "button.fc-deck-chip=50x23"
+      ],
+      "smallTargetCount": 9,
+      "ariaMissing": 0,
+      "nativeCtlCount": 21,
+      "nativeCtlUnstyled": 21,
+      "lowContrast": [],
+      "lowContrastCount": 0,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 1440,
+      "containerWidths": [
+        992,
+        864,
+        600,
+        536,
+        500,
+        488,
+        454,
+        450
+      ],
+      "scrollH": 1000,
+      "title": "经略阁"
+    },
+    "mob": {
+      "hOverflow": 0,
+      "smallTargets": [
+        "input.da-range=140x16",
+        "input.da-range=140x16",
+        "input.da-range=140x16",
+        "input.da-range=140x16",
+        "input.da-range=140x16",
+        "input.da-range=140x16",
+        "input.da-range=140x16"
+      ],
+      "smallTargetCount": 7,
+      "ariaMissing": 0,
+      "nativeCtlCount": 21,
+      "nativeCtlUnstyled": 21,
+      "lowContrast": [],
+      "lowContrastCount": 0,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 390,
+      "containerWidths": [
+        780,
+        557,
+        546,
+        500,
+        450,
+        393,
+        390,
+        385
+      ],
+      "scrollH": 844,
+      "title": "经略阁"
+    },
+    "errs": [],
+    "errCount": 0
+  },
+  {
+    "name": "knowledge-graph",
+    "route": "/knowledge-graph",
+    "desk": {
+      "hOverflow": 0,
+      "smallTargets": [
+        "button.bar-grip=16x21"
+      ],
+      "smallTargetCount": 1,
+      "ariaMissing": 0,
+      "nativeCtlCount": 0,
+      "nativeCtlUnstyled": 0,
+      "lowContrast": [],
+      "lowContrastCount": 0,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 1440,
+      "containerWidths": [
+        1392,
+        1206,
+        958,
+        864,
+        354,
+        244,
+        228
+      ],
+      "scrollH": 1000,
+      "title": "经略阁 · 关系图谱"
+    },
+    "mob": {
+      "hOverflow": 0,
+      "smallTargets": [],
+      "smallTargetCount": 0,
+      "ariaMissing": 0,
+      "nativeCtlCount": 0,
+      "nativeCtlUnstyled": 0,
+      "lowContrast": [],
+      "lowContrastCount": 0,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 390,
+      "containerWidths": [
+        780,
+        554,
+        546,
+        394,
+        390,
+        358,
+        299,
+        283
+      ],
+      "scrollH": 844,
+      "title": "经略阁 · 关系图谱"
+    },
+    "errs": [],
+    "errCount": 0
+  },
+  {
+    "name": "math-hall",
+    "route": "/math-hall",
+    "desk": {
+      "hOverflow": 0,
+      "smallTargets": [
+        "button.mh-badge=122x23",
+        "button.mh-badge=122x23",
+        "button.mh-badge=122x23",
+        "button.mh-badge=122x23",
+        "button.mh-badge=122x23",
+        "button.mh-badge=122x23",
+        "button.mh-badge=122x23",
+        "button.mh-badge=122x23"
+      ],
+      "smallTargetCount": 219,
+      "ariaMissing": 0,
+      "nativeCtlCount": 1,
+      "nativeCtlUnstyled": 1,
+      "lowContrast": [],
+      "lowContrastCount": 0,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 1440,
+      "containerWidths": [
+        934,
+        864,
+        560,
+        528,
+        480,
+        446,
+        442,
+        290
+      ],
+      "scrollH": 1000,
+      "title": "数学殿堂"
+    },
+    "mob": {
+      "hOverflow": 0,
+      "smallTargets": [],
+      "smallTargetCount": 0,
+      "ariaMissing": 0,
+      "nativeCtlCount": 1,
+      "nativeCtlUnstyled": 1,
+      "lowContrast": [],
+      "lowContrastCount": 0,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 390,
+      "containerWidths": [
+        780,
+        560,
+        546,
+        394,
+        391,
+        390,
+        358,
+        326
+      ],
+      "scrollH": 844,
+      "title": "数学殿堂"
+    },
+    "errs": [],
+    "errCount": 0
+  },
+  {
+    "name": "carrier-editor",
+    "route": "/carrier-editor",
+    "desk": {
+      "hOverflow": 0,
+      "smallTargets": [
+        "input.ce-size-slider=508x4",
+        "button.bar-grip=16x21"
+      ],
+      "smallTargetCount": 2,
+      "ariaMissing": 8,
+      "nativeCtlCount": 3,
+      "nativeCtlUnstyled": 1,
+      "lowContrast": [],
+      "lowContrastCount": 0,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 1440,
+      "containerWidths": [
+        934,
+        864,
+        600,
+        552,
+        514,
+        304,
+        291,
+        244
+      ],
+      "scrollH": 1000,
+      "title": "载体编辑器"
+    },
+    "mob": {
+      "hOverflow": 0,
+      "smallTargets": [
+        "input.ce-size-slider=314x4"
+      ],
+      "smallTargetCount": 1,
+      "ariaMissing": 8,
+      "nativeCtlCount": 3,
+      "nativeCtlUnstyled": 1,
+      "lowContrast": [],
+      "lowContrastCount": 0,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 390,
+      "containerWidths": [
+        780,
+        560,
+        546,
+        394,
+        391,
+        390,
+        358,
+        304
+      ],
+      "scrollH": 844,
+      "title": "载体编辑器"
+    },
+    "errs": [],
+    "errCount": 0
+  },
+  {
+    "name": "cognition",
+    "route": "/cognition",
+    "desk": {
+      "hOverflow": 0,
+      "smallTargets": [
+        "input.wol-range=108x16",
+        "button.wol-x=30x18",
+        "input.wol-range=108x16",
+        "button.wol-x=30x18",
+        "input.wol-range=108x16",
+        "button.wol-x=30x18",
+        "input.wol-range=108x16",
+        "button.wol-x=30x18"
+      ],
+      "smallTargetCount": 17,
+      "ariaMissing": 0,
+      "nativeCtlCount": 13,
+      "nativeCtlUnstyled": 13,
+      "lowContrast": [
+        {
+          "t": "○",
+          "ratio": 2.65,
+          "need": 4.5,
+          "fs": 14,
+          "cls": "crc-icon"
+        },
+        {
+          "t": "微弱 · 0",
+          "ratio": 2.65,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "crc-level"
+        }
+      ],
+      "lowContrastCount": 2,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 1440,
+      "containerWidths": [
+        931,
+        864,
+        600,
+        552,
+        526,
+        518,
+        514,
+        510
+      ],
+      "scrollH": 1000,
+      "title": "释光阁"
+    },
+    "mob": {
+      "hOverflow": 0,
+      "smallTargets": [
+        "input.wol-range=184x16",
+        "input.wol-range=184x16",
+        "input.wol-range=184x16",
+        "input.wol-range=184x16",
+        "input.wol-range=184x16",
+        "input.wol-range=184x16",
+        "input.wol-range=184x16",
+        "input.wol-range=184x16"
+      ],
+      "smallTargetCount": 8,
+      "ariaMissing": 0,
+      "nativeCtlCount": 13,
+      "nativeCtlUnstyled": 13,
+      "lowContrast": [
+        {
+          "t": "○",
+          "ratio": 2.65,
+          "need": 4.5,
+          "fs": 14,
+          "cls": "crc-icon"
+        },
+        {
+          "t": "微弱 · 0",
+          "ratio": 2.65,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "crc-level"
+        }
+      ],
+      "lowContrastCount": 2,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 390,
+      "containerWidths": [
+        780,
+        561,
+        546,
+        450,
+        400,
+        394,
+        391,
+        390
+      ],
+      "scrollH": 844,
+      "title": "释光阁"
+    },
+    "errs": [],
+    "errCount": 0
+  },
+  {
+    "name": "body-wisdom",
+    "route": "/body-wisdom",
+    "desk": {
+      "hOverflow": 0,
+      "smallTargets": [
+        "button.mdp-fav-btn=20x26",
+        "button.mdp-fav-btn=20x26",
+        "button.mdp-fav-btn=20x26",
+        "button.mdp-fav-btn=20x26",
+        "button.mdp-fav-btn=20x26",
+        "button.mdp-fav-btn=20x26",
+        "button.mdp-fav-btn=20x26",
+        "button.mdp-fav-btn=20x26"
+      ],
+      "smallTargetCount": 19,
+      "ariaMissing": 0,
+      "nativeCtlCount": 5,
+      "nativeCtlUnstyled": 5,
+      "lowContrast": [
+        {
+          "t": "藏象阁",
+          "ratio": 1.19,
+          "need": 3,
+          "fs": 30,
+          "cls": "rh-title"
+        },
+        {
+          "t": "🕐 子午流注钟",
+          "ratio": 1.19,
+          "need": 4.5,
+          "fs": 14,
+          "cls": ""
+        },
+        {
+          "t": "肝",
+          "ratio": 1.19,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "bw-mer-organ"
+        },
+        {
+          "t": "肺",
+          "ratio": 1.19,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "bw-mer-organ"
+        },
+        {
+          "t": "大肠",
+          "ratio": 1.19,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "bw-mer-organ"
+        },
+        {
+          "t": "胃",
+          "ratio": 1.19,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "bw-mer-organ"
+        },
+        {
+          "t": "脾",
+          "ratio": 1.19,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "bw-mer-organ"
+        },
+        {
+          "t": "心",
+          "ratio": 1.19,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "bw-mer-organ"
+        }
+      ],
+      "lowContrastCount": 67,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 1440,
+      "containerWidths": [
+        927,
+        864,
+        600,
+        552,
+        526,
+        518,
+        516,
+        514
+      ],
+      "scrollH": 1000,
+      "title": "藏象阁"
+    },
+    "mob": {
+      "hOverflow": 0,
+      "smallTargets": [],
+      "smallTargetCount": 0,
+      "ariaMissing": 0,
+      "nativeCtlCount": 5,
+      "nativeCtlUnstyled": 5,
+      "lowContrast": [
+        {
+          "t": "藏象阁",
+          "ratio": 1.19,
+          "need": 4.5,
+          "fs": 20,
+          "cls": "rh-title"
+        },
+        {
+          "t": "🕐 子午流注钟",
+          "ratio": 1.19,
+          "need": 4.5,
+          "fs": 14,
+          "cls": ""
+        },
+        {
+          "t": "肝",
+          "ratio": 1.19,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "bw-mer-organ"
+        },
+        {
+          "t": "肺",
+          "ratio": 1.19,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "bw-mer-organ"
+        },
+        {
+          "t": "大肠",
+          "ratio": 1.19,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "bw-mer-organ"
+        },
+        {
+          "t": "胃",
+          "ratio": 1.19,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "bw-mer-organ"
+        },
+        {
+          "t": "脾",
+          "ratio": 1.19,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "bw-mer-organ"
+        },
+        {
+          "t": "心",
+          "ratio": 1.19,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "bw-mer-organ"
+        }
+      ],
+      "lowContrastCount": 67,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 390,
+      "containerWidths": [
+        780,
+        562,
+        546,
+        393,
+        391,
+        390,
+        358,
+        332
+      ],
+      "scrollH": 844,
+      "title": "藏象阁"
+    },
+    "errs": [],
+    "errCount": 0
+  },
+  {
+    "name": "discipline-workshop",
+    "route": "/discipline-workshop",
+    "desk": {
+      "hOverflow": 0,
+      "smallTargets": [
+        "button.gsp-reset=66x23",
+        "input.=13x13",
+        "input.=13x13",
+        "input.=13x13",
+        "input.=13x13",
+        "input.=13x13",
+        "input.=13x13",
+        "button.bar-grip=16x21"
+      ],
+      "smallTargetCount": 8,
+      "ariaMissing": 6,
+      "nativeCtlCount": 6,
+      "nativeCtlUnstyled": 6,
+      "lowContrast": [
+        {
+          "t": "习惯健康度",
+          "ratio": 1.99,
+          "need": 4.5,
+          "fs": 14,
+          "cls": "hpp-name"
+        },
+        {
+          "t": "连续性",
+          "ratio": 3.32,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "hpp-dim-label"
+        },
+        {
+          "t": "0",
+          "ratio": 1.99,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "hpp-dim-value"
+        },
+        {
+          "t": "完成率",
+          "ratio": 3.32,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "hpp-dim-label"
+        },
+        {
+          "t": "0",
+          "ratio": 1.99,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "hpp-dim-value"
+        },
+        {
+          "t": "多样性",
+          "ratio": 3.32,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "hpp-dim-label"
+        },
+        {
+          "t": "0",
+          "ratio": 1.99,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "hpp-dim-value"
+        },
+        {
+          "t": "成长性",
+          "ratio": 3.32,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "hpp-dim-label"
+        }
+      ],
+      "lowContrastCount": 12,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 1440,
+      "containerWidths": [
+        932,
+        900,
+        864,
+        852,
+        818,
+        796,
+        701,
+        640
+      ],
+      "scrollH": 1000,
+      "title": "自律工坊"
+    },
+    "mob": {
+      "hOverflow": 0,
+      "smallTargets": [
+        "input.=13x13",
+        "input.=13x13",
+        "input.=13x13",
+        "input.=13x13",
+        "input.=13x13",
+        "input.=13x13"
+      ],
+      "smallTargetCount": 6,
+      "ariaMissing": 6,
+      "nativeCtlCount": 6,
+      "nativeCtlUnstyled": 6,
+      "lowContrast": [
+        {
+          "t": "习惯健康度",
+          "ratio": 1.99,
+          "need": 4.5,
+          "fs": 14,
+          "cls": "hpp-name"
+        },
+        {
+          "t": "连续性",
+          "ratio": 3.32,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "hpp-dim-label"
+        },
+        {
+          "t": "0",
+          "ratio": 1.99,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "hpp-dim-value"
+        },
+        {
+          "t": "完成率",
+          "ratio": 3.32,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "hpp-dim-label"
+        },
+        {
+          "t": "0",
+          "ratio": 1.99,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "hpp-dim-value"
+        },
+        {
+          "t": "多样性",
+          "ratio": 3.32,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "hpp-dim-label"
+        },
+        {
+          "t": "0",
+          "ratio": 1.99,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "hpp-dim-value"
+        },
+        {
+          "t": "成长性",
+          "ratio": 3.32,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "hpp-dim-label"
+        }
+      ],
+      "lowContrastCount": 12,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 390,
+      "containerWidths": [
+        780,
+        560,
+        546,
+        394,
+        391,
+        390,
+        358,
+        334
+      ],
+      "scrollH": 844,
+      "title": "自律工坊"
+    },
+    "errs": [],
+    "errCount": 0
+  },
+  {
+    "name": "archive",
+    "route": "/archive",
+    "desk": {
+      "hOverflow": 0,
+      "smallTargets": [
+        "button.bar-grip=16x21"
+      ],
+      "smallTargetCount": 1,
+      "ariaMissing": 0,
+      "nativeCtlCount": 2,
+      "nativeCtlUnstyled": 1,
+      "lowContrast": [
+        {
+          "t": "书房未启",
+          "ratio": 4.4,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "nhap-badge"
+        },
+        {
+          "t": "📖",
+          "ratio": 1.18,
+          "need": 3,
+          "fs": 28,
+          "cls": "nhap-empty-icon"
+        },
+        {
+          "t": "书房还空着。写下第一篇笔记，健康档案会为每篇思绪把脉——",
+          "ratio": 3.72,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "nhap-empty-desc"
+        }
+      ],
+      "lowContrastCount": 3,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 1440,
+      "containerWidths": [
+        931,
+        864,
+        600,
+        514,
+        510,
+        484,
+        302,
+        245
+      ],
+      "scrollH": 1000,
+      "title": "数据档案馆"
+    },
+    "mob": {
+      "hOverflow": 0,
+      "smallTargets": [],
+      "smallTargetCount": 0,
+      "ariaMissing": 0,
+      "nativeCtlCount": 2,
+      "nativeCtlUnstyled": 1,
+      "lowContrast": [
+        {
+          "t": "书房未启",
+          "ratio": 4.4,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "nhap-badge"
+        },
+        {
+          "t": "📖",
+          "ratio": 1.18,
+          "need": 3,
+          "fs": 28,
+          "cls": "nhap-empty-icon"
+        },
+        {
+          "t": "书房还空着。写下第一篇笔记，健康档案会为每篇思绪把脉——",
+          "ratio": 3.72,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "nhap-empty-desc"
+        }
+      ],
+      "lowContrastCount": 3,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 390,
+      "containerWidths": [
+        780,
+        560,
+        546,
+        394,
+        391,
+        390,
+        366,
+        299
+      ],
+      "scrollH": 844,
+      "title": "数据档案馆"
+    },
+    "errs": [],
+    "errCount": 0
+  },
+  {
+    "name": "data-asset",
+    "route": "/data-asset",
+    "desk": {
+      "hOverflow": 0,
+      "smallTargets": [
+        "button.breadcrumb-link=36x23",
+        "button.bar-grip=16x21"
+      ],
+      "smallTargetCount": 2,
+      "ariaMissing": 0,
+      "nativeCtlCount": 0,
+      "nativeCtlUnstyled": 0,
+      "lowContrast": [],
+      "lowContrastCount": 0,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 1440,
+      "containerWidths": [
+        953,
+        864,
+        860,
+        774,
+        770,
+        744,
+        468,
+        420
+      ],
+      "scrollH": 1000,
+      "title": "数据资产"
+    },
+    "mob": {
+      "hOverflow": 0,
+      "smallTargets": [],
+      "smallTargetCount": 0,
+      "ariaMissing": 0,
+      "nativeCtlCount": 0,
+      "nativeCtlUnstyled": 0,
+      "lowContrast": [],
+      "lowContrastCount": 0,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 390,
+      "containerWidths": [
+        780,
+        556,
+        546,
+        420,
+        394,
+        390,
+        380,
+        316
+      ],
+      "scrollH": 844,
+      "title": "数据资产"
+    },
+    "errs": [],
+    "errCount": 0
+  },
+  {
+    "name": "all-selves",
+    "route": "/all-selves",
+    "desk": {
+      "hOverflow": 0,
+      "smallTargets": [
+        "button.bar-grip=16x21"
+      ],
+      "smallTargetCount": 1,
+      "ariaMissing": 0,
+      "nativeCtlCount": 2,
+      "nativeCtlUnstyled": 2,
+      "lowContrast": [],
+      "lowContrastCount": 0,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 1440,
+      "containerWidths": [
+        937,
+        864,
+        600,
+        552,
+        510,
+        486,
+        471,
+        468
+      ],
+      "scrollH": 1000,
+      "title": "众生象"
+    },
+    "mob": {
+      "hOverflow": 0,
+      "smallTargets": [],
+      "smallTargetCount": 0,
+      "ariaMissing": 0,
+      "nativeCtlCount": 2,
+      "nativeCtlUnstyled": 2,
+      "lowContrast": [],
+      "lowContrastCount": 0,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 390,
+      "containerWidths": [
+        780,
+        559,
+        546,
+        394,
+        391,
+        390,
+        358,
+        324
+      ],
+      "scrollH": 844,
+      "title": "众生象"
+    },
+    "errs": [],
+    "errCount": 0
+  },
+  {
+    "name": "parallel",
+    "route": "/parallel",
+    "desk": {
+      "hOverflow": 0,
+      "smallTargets": [
+        "input.=13x13",
+        "input.bwp-slider=374x16",
+        "select.bwp-select=62x22",
+        "button.bar-grip=16x21"
+      ],
+      "smallTargetCount": 4,
+      "ariaMissing": 1,
+      "nativeCtlCount": 27,
+      "nativeCtlUnstyled": 27,
+      "lowContrast": [],
+      "lowContrastCount": 0,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 1440,
+      "containerWidths": [
+        932,
+        864,
+        600,
+        552,
+        518,
+        514,
+        510,
+        492
+      ],
+      "scrollH": 1000,
+      "title": "平行世界"
+    },
+    "mob": {
+      "hOverflow": 0,
+      "smallTargets": [
+        "input.=13x13",
+        "input.bwp-slider=172x16"
+      ],
+      "smallTargetCount": 2,
+      "ariaMissing": 1,
+      "nativeCtlCount": 27,
+      "nativeCtlUnstyled": 27,
+      "lowContrast": [],
+      "lowContrastCount": 0,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 390,
+      "containerWidths": [
+        780,
+        562,
+        546,
+        392,
+        391,
+        390,
+        358,
+        324
+      ],
+      "scrollH": 844,
+      "title": "平行世界"
+    },
+    "errs": [],
+    "errCount": 0
+  },
+  {
+    "name": "plugin-market",
+    "route": "/plugin-market",
+    "desk": {
+      "hOverflow": 0,
+      "smallTargets": [
+        "button.bar-grip=16x21"
+      ],
+      "smallTargetCount": 1,
+      "ariaMissing": 0,
+      "nativeCtlCount": 1,
+      "nativeCtlUnstyled": 1,
+      "lowContrast": [],
+      "lowContrastCount": 0,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 1440,
+      "containerWidths": [
+        938,
+        864,
+        600,
+        552,
+        526,
+        518,
+        514,
+        428
+      ],
+      "scrollH": 1000,
+      "title": "插件市场"
+    },
+    "mob": {
+      "hOverflow": 0,
+      "smallTargets": [],
+      "smallTargetCount": 0,
+      "ariaMissing": 0,
+      "nativeCtlCount": 1,
+      "nativeCtlUnstyled": 1,
+      "lowContrast": [],
+      "lowContrastCount": 0,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 390,
+      "containerWidths": [
+        780,
+        559,
+        546,
+        394,
+        391,
+        390,
+        366,
+        334
+      ],
+      "scrollH": 844,
+      "title": "插件市场"
+    },
+    "errs": [],
+    "errCount": 0
+  },
+  {
+    "name": "workhub",
+    "route": "/workhub",
+    "desk": {
+      "hOverflow": 0,
+      "smallTargets": [
+        "button.bar-grip=16x21"
+      ],
+      "smallTargetCount": 1,
+      "ariaMissing": 0,
+      "nativeCtlCount": 6,
+      "nativeCtlUnstyled": 6,
+      "lowContrast": [
+        {
+          "t": "¥270.00",
+          "ratio": 3.34,
+          "need": 4.5,
+          "fs": 18,
+          "cls": "slk-num"
+        },
+        {
+          "t": "00:00:00",
+          "ratio": 3.34,
+          "need": 4.5,
+          "fs": 18,
+          "cls": "slk-num"
+        },
+        {
+          "t": "00:00:00",
+          "ratio": 3.34,
+          "need": 4.5,
+          "fs": 18,
+          "cls": "slk-num"
+        }
+      ],
+      "lowContrastCount": 3,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 1440,
+      "containerWidths": [
+        949,
+        864,
+        520,
+        472,
+        438,
+        295,
+        252,
+        244
+      ],
+      "scrollH": 1000,
+      "title": "工作中心"
+    },
+    "mob": {
+      "hOverflow": 0,
+      "smallTargets": [],
+      "smallTargetCount": 0,
+      "ariaMissing": 0,
+      "nativeCtlCount": 6,
+      "nativeCtlUnstyled": 6,
+      "lowContrast": [
+        {
+          "t": "¥270.00",
+          "ratio": 3.34,
+          "need": 4.5,
+          "fs": 18,
+          "cls": "slk-num"
+        },
+        {
+          "t": "00:00:00",
+          "ratio": 3.34,
+          "need": 4.5,
+          "fs": 18,
+          "cls": "slk-num"
+        },
+        {
+          "t": "00:00:00",
+          "ratio": 3.34,
+          "need": 4.5,
+          "fs": 18,
+          "cls": "slk-num"
+        }
+      ],
+      "lowContrastCount": 3,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 390,
+      "containerWidths": [
+        780,
+        556,
+        546,
+        394,
+        390,
+        358,
+        324,
+        299
+      ],
+      "scrollH": 844,
+      "title": "工作中心"
+    },
+    "errs": [],
+    "errCount": 0
+  },
+  {
+    "name": "advisors",
+    "route": "/advisors",
+    "desk": {
+      "hOverflow": 0,
+      "smallTargets": [
+        "button.dw-option-del=18x18",
+        "button.dw-option-del=18x18",
+        "button.dw-option-del=18x18",
+        "button.dw-option-del=18x18",
+        "button.dw-option-del=18x18",
+        "button.dw-option-del=18x18",
+        "button.switch=40x22",
+        "button.bar-grip=16x21"
+      ],
+      "smallTargetCount": 8,
+      "ariaMissing": 1,
+      "nativeCtlCount": 25,
+      "nativeCtlUnstyled": 25,
+      "lowContrast": [
+        {
+          "t": "🧩 跨域任务拆解",
+          "ratio": 1.41,
+          "need": 4.5,
+          "fs": 15,
+          "cls": "cdp-title"
+        },
+        {
+          "t": "拆解",
+          "ratio": 3.01,
+          "need": 4.5,
+          "fs": 11,
+          "cls": "cdp-btn"
+        },
+        {
+          "t": "转一转",
+          "ratio": 1.21,
+          "need": 4.5,
+          "fs": 14,
+          "cls": "dw-spin"
+        },
+        {
+          "t": "关系网络 · 场景 · 仪式 · 见证 — 四面聚合，一",
+          "ratio": 3.99,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "aop-sub"
+        },
+        {
+          "t": "关系网络",
+          "ratio": 3.55,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "aop-block-label"
+        },
+        {
+          "t": "关系数",
+          "ratio": 2.79,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "aop-stat-label"
+        },
+        {
+          "t": "互动次数",
+          "ratio": 2.79,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "aop-stat-label"
+        },
+        {
+          "t": "平均亲密度",
+          "ratio": 2.79,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "aop-stat-label"
+        }
+      ],
+      "lowContrastCount": 19,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 1440,
+      "containerWidths": [
+        929,
+        864,
+        600,
+        536,
+        488,
+        470,
+        454,
+        450
+      ],
+      "scrollH": 1000,
+      "title": "幕僚阁"
+    },
+    "mob": {
+      "hOverflow": 0,
+      "smallTargets": [],
+      "smallTargetCount": 0,
+      "ariaMissing": 1,
+      "nativeCtlCount": 25,
+      "nativeCtlUnstyled": 25,
+      "lowContrast": [
+        {
+          "t": "🧩 跨域任务拆解",
+          "ratio": 1.41,
+          "need": 4.5,
+          "fs": 15,
+          "cls": "cdp-title"
+        },
+        {
+          "t": "拆解",
+          "ratio": 3.01,
+          "need": 4.5,
+          "fs": 11,
+          "cls": "cdp-btn"
+        },
+        {
+          "t": "转一转",
+          "ratio": 1.21,
+          "need": 4.5,
+          "fs": 14,
+          "cls": "dw-spin"
+        },
+        {
+          "t": "关系网络 · 场景 · 仪式 · 见证 — 四面聚合，一",
+          "ratio": 3.99,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "aop-sub"
+        },
+        {
+          "t": "关系网络",
+          "ratio": 3.55,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "aop-block-label"
+        },
+        {
+          "t": "关系数",
+          "ratio": 2.79,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "aop-stat-label"
+        },
+        {
+          "t": "互动次数",
+          "ratio": 2.79,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "aop-stat-label"
+        },
+        {
+          "t": "平均亲密度",
+          "ratio": 2.79,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "aop-stat-label"
+        }
+      ],
+      "lowContrastCount": 19,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 390,
+      "containerWidths": [
+        780,
+        561,
+        546,
+        394,
+        391,
+        390,
+        366,
+        334
+      ],
+      "scrollH": 844,
+      "title": "幕僚阁"
+    },
+    "errs": [],
+    "errCount": 0
+  },
+  {
+    "name": "advisors-affinity",
+    "route": "/advisors/affinity",
+    "desk": {
+      "hOverflow": 0,
+      "smallTargets": [
+        "button.bar-grip=16x21"
+      ],
+      "smallTargetCount": 1,
+      "ariaMissing": 0,
+      "nativeCtlCount": 0,
+      "nativeCtlUnstyled": 0,
+      "lowContrast": [],
+      "lowContrastCount": 0,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 1440,
+      "containerWidths": [
+        948,
+        864,
+        600,
+        536,
+        488,
+        450,
+        446,
+        326
+      ],
+      "scrollH": 1000,
+      "title": "好感度"
+    },
+    "mob": {
+      "hOverflow": 0,
+      "smallTargets": [],
+      "smallTargetCount": 0,
+      "ariaMissing": 0,
+      "nativeCtlCount": 0,
+      "nativeCtlUnstyled": 0,
+      "lowContrast": [],
+      "lowContrastCount": 0,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 390,
+      "containerWidths": [
+        780,
+        556,
+        546,
+        394,
+        390,
+        366,
+        334,
+        324
+      ],
+      "scrollH": 844,
+      "title": "好感度"
+    },
+    "errs": [],
+    "errCount": 0
+  },
+  {
+    "name": "advisors-archive",
+    "route": "/advisors/archive",
+    "desk": {
+      "hOverflow": 0,
+      "smallTargets": [
+        "button.bar-grip=16x21"
+      ],
+      "smallTargetCount": 1,
+      "ariaMissing": 0,
+      "nativeCtlCount": 0,
+      "nativeCtlUnstyled": 0,
+      "lowContrast": [],
+      "lowContrastCount": 0,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 1440,
+      "containerWidths": [
+        954,
+        864,
+        600,
+        536,
+        488,
+        450,
+        326,
+        262
+      ],
+      "scrollH": 1000,
+      "title": "幕僚 · 荣休录"
+    },
+    "mob": {
+      "hOverflow": 0,
+      "smallTargets": [],
+      "smallTargetCount": 0,
+      "ariaMissing": 0,
+      "nativeCtlCount": 0,
+      "nativeCtlUnstyled": 0,
+      "lowContrast": [],
+      "lowContrastCount": 0,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 390,
+      "containerWidths": [
+        780,
+        555,
+        546,
+        394,
+        390,
+        366,
+        334,
+        299
+      ],
+      "scrollH": 844,
+      "title": "幕僚 · 荣休录"
+    },
+    "errs": [],
+    "errCount": 0
+  },
+  {
+    "name": "style-market",
+    "route": "/style-market",
+    "desk": {
+      "hOverflow": 0,
+      "smallTargets": [
+        "input.sr-only=1x1",
+        "button.bar-grip=16x21"
+      ],
+      "smallTargetCount": 2,
+      "ariaMissing": 0,
+      "nativeCtlCount": 2,
+      "nativeCtlUnstyled": 1,
+      "lowContrast": [],
+      "lowContrastCount": 0,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 1440,
+      "containerWidths": [
+        943,
+        864,
+        600,
+        552,
+        514,
+        502,
+        309,
+        244
+      ],
+      "scrollH": 1000,
+      "title": "风格工坊"
+    },
+    "mob": {
+      "hOverflow": 0,
+      "smallTargets": [
+        "input.sr-only=1x1"
+      ],
+      "smallTargetCount": 1,
+      "ariaMissing": 0,
+      "nativeCtlCount": 2,
+      "nativeCtlUnstyled": 1,
+      "lowContrast": [],
+      "lowContrastCount": 0,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 390,
+      "containerWidths": [
+        780,
+        558,
+        546,
+        394,
+        390,
+        366,
+        334,
+        299
+      ],
+      "scrollH": 844,
+      "title": "风格工坊"
+    },
+    "errs": [],
+    "errCount": 0
+  },
+  {
+    "name": "template-market",
+    "route": "/template-market",
+    "desk": {
+      "hOverflow": 0,
+      "smallTargets": [
+        "input.tm-sr-only=1x1",
+        "button.bar-grip=16x21"
+      ],
+      "smallTargetCount": 2,
+      "ariaMissing": 0,
+      "nativeCtlCount": 1,
+      "nativeCtlUnstyled": 0,
+      "lowContrast": [],
+      "lowContrastCount": 0,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 1440,
+      "containerWidths": [
+        943,
+        864,
+        600,
+        552,
+        514,
+        295,
+        244,
+        236
+      ],
+      "scrollH": 1000,
+      "title": "模板市场"
+    },
+    "mob": {
+      "hOverflow": 0,
+      "smallTargets": [
+        "input.tm-sr-only=1x1"
+      ],
+      "smallTargetCount": 1,
+      "ariaMissing": 0,
+      "nativeCtlCount": 1,
+      "nativeCtlUnstyled": 0,
+      "lowContrast": [],
+      "lowContrastCount": 0,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 390,
+      "containerWidths": [
+        780,
+        558,
+        546,
+        394,
+        390,
+        366,
+        334,
+        299
+      ],
+      "scrollH": 844,
+      "title": "模板市场"
+    },
+    "errs": [],
+    "errCount": 0
+  },
+  {
+    "name": "scar",
+    "route": "/scar",
+    "desk": {
+      "hOverflow": 0,
+      "smallTargets": [
+        "button.bar-grip=16x21"
+      ],
+      "smallTargetCount": 1,
+      "ariaMissing": 0,
+      "nativeCtlCount": 8,
+      "nativeCtlUnstyled": 7,
+      "lowContrast": [
+        {
+          "t": "故事",
+          "ratio": 3.99,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "snw-tab"
+        },
+        {
+          "t": "书写新故事",
+          "ratio": 3.99,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "snw-btn"
+        }
+      ],
+      "lowContrastCount": 2,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 1440,
+      "containerWidths": [
+        934,
+        864,
+        640,
+        600,
+        592,
+        558,
+        554,
+        550
+      ],
+      "scrollH": 1000,
+      "title": "工痕"
+    },
+    "mob": {
+      "hOverflow": 0,
+      "smallTargets": [],
+      "smallTargetCount": 0,
+      "ariaMissing": 0,
+      "nativeCtlCount": 8,
+      "nativeCtlUnstyled": 7,
+      "lowContrast": [
+        {
+          "t": "故事",
+          "ratio": 3.99,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "snw-tab"
+        },
+        {
+          "t": "书写新故事",
+          "ratio": 3.99,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "snw-btn"
+        }
+      ],
+      "lowContrastCount": 2,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 390,
+      "containerWidths": [
+        780,
+        600,
+        560,
+        546,
+        400,
+        394,
+        391,
+        390
+      ],
+      "scrollH": 844,
+      "title": "工痕"
+    },
+    "errs": [],
+    "errCount": 0
+  },
+  {
+    "name": "reward",
+    "route": "/reward",
+    "desk": {
+      "hOverflow": 0,
+      "smallTargets": [
+        "input.=13x13",
+        "input.=13x13",
+        "input.=13x13",
+        "button.ccp-del=11x19",
+        "button.ccp-del=11x19",
+        "button.ccp-del=11x19",
+        "button.ccp-del=11x19",
+        "button.ccp-del=11x19"
+      ],
+      "smallTargetCount": 10,
+      "ariaMissing": 12,
+      "nativeCtlCount": 91,
+      "nativeCtlUnstyled": 90,
+      "lowContrast": [
+        {
+          "t": "剩 7 天",
+          "ratio": 3.85,
+          "need": 4.5,
+          "fs": 8,
+          "cls": "ba2-daily-sub"
+        },
+        {
+          "t": "已 24 天",
+          "ratio": 3.85,
+          "need": 4.5,
+          "fs": 8,
+          "cls": "ba2-daily-sub"
+        },
+        {
+          "t": "没有符合条件的记录。",
+          "ratio": 3.26,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "rmp-empty"
+        },
+        {
+          "t": "该月份暂无记录。",
+          "ratio": 3.26,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "msp-empty"
+        },
+        {
+          "t": "✕",
+          "ratio": 3.26,
+          "need": 4.5,
+          "fs": 13,
+          "cls": "ccp-del"
+        },
+        {
+          "t": "✕",
+          "ratio": 3.26,
+          "need": 4.5,
+          "fs": 13,
+          "cls": "ccp-del"
+        },
+        {
+          "t": "✕",
+          "ratio": 3.26,
+          "need": 4.5,
+          "fs": 13,
+          "cls": "ccp-del"
+        },
+        {
+          "t": "✕",
+          "ratio": 3.26,
+          "need": 4.5,
+          "fs": 13,
+          "cls": "ccp-del"
+        }
+      ],
+      "lowContrastCount": 32,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 1440,
+      "containerWidths": [
+        940,
+        864,
+        640,
+        600,
+        592,
+        566,
+        558,
+        556
+      ],
+      "scrollH": 1000,
+      "title": "劳酬"
+    },
+    "mob": {
+      "hOverflow": 0,
+      "smallTargets": [
+        "input.=13x13",
+        "input.=13x13",
+        "input.=13x13",
+        "input.=13x13"
+      ],
+      "smallTargetCount": 4,
+      "ariaMissing": 12,
+      "nativeCtlCount": 91,
+      "nativeCtlUnstyled": 90,
+      "lowContrast": [
+        {
+          "t": "剩 7 天",
+          "ratio": 3.85,
+          "need": 4.5,
+          "fs": 8,
+          "cls": "ba2-daily-sub"
+        },
+        {
+          "t": "已 24 天",
+          "ratio": 3.85,
+          "need": 4.5,
+          "fs": 8,
+          "cls": "ba2-daily-sub"
+        },
+        {
+          "t": "没有符合条件的记录。",
+          "ratio": 3.26,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "rmp-empty"
+        },
+        {
+          "t": "该月份暂无记录。",
+          "ratio": 3.26,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "msp-empty"
+        },
+        {
+          "t": "✕",
+          "ratio": 3.26,
+          "need": 4.5,
+          "fs": 13,
+          "cls": "ccp-del"
+        },
+        {
+          "t": "✕",
+          "ratio": 3.26,
+          "need": 4.5,
+          "fs": 13,
+          "cls": "ccp-del"
+        },
+        {
+          "t": "✕",
+          "ratio": 3.26,
+          "need": 4.5,
+          "fs": 13,
+          "cls": "ccp-del"
+        },
+        {
+          "t": "✕",
+          "ratio": 3.26,
+          "need": 4.5,
+          "fs": 13,
+          "cls": "ccp-del"
+        }
+      ],
+      "lowContrastCount": 32,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 390,
+      "containerWidths": [
+        780,
+        600,
+        562,
+        546,
+        400,
+        392,
+        390,
+        358
+      ],
+      "scrollH": 844,
+      "title": "劳酬"
+    },
+    "errs": [],
+    "errCount": 0
+  },
+  {
+    "name": "self-reward",
+    "route": "/self-reward",
+    "desk": {
+      "hOverflow": 0,
+      "smallTargets": [
+        "a.bc-link=11x17",
+        "a.bc-link=22x17",
+        "a.bc-link=22x17",
+        "button.bar-grip=16x21"
+      ],
+      "smallTargetCount": 4,
+      "ariaMissing": 0,
+      "nativeCtlCount": 0,
+      "nativeCtlUnstyled": 0,
+      "lowContrast": [],
+      "lowContrastCount": 0,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 1440,
+      "containerWidths": [
+        1354,
+        937,
+        864,
+        576,
+        504,
+        418,
+        384,
+        267
+      ],
+      "scrollH": 1000,
+      "title": "自我奖励"
+    },
+    "mob": {
+      "hOverflow": 0,
+      "smallTargets": [],
+      "smallTargetCount": 0,
+      "ariaMissing": 0,
+      "nativeCtlCount": 0,
+      "nativeCtlUnstyled": 0,
+      "lowContrast": [],
+      "lowContrastCount": 0,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 390,
+      "containerWidths": [
+        780,
+        559,
+        546,
+        394,
+        391,
+        390,
+        358,
+        304
+      ],
+      "scrollH": 844,
+      "title": "自我奖励"
+    },
+    "errs": [],
+    "errCount": 0
+  },
+  {
+    "name": "craft",
+    "route": "/craft",
+    "desk": {
+      "hOverflow": 0,
+      "smallTargets": [
+        "button.mat-qty-btn=11x23",
+        "button.mat-qty-btn=11x23",
+        "button.mat-qty-btn=11x23",
+        "button.mat-qty-btn=11x23",
+        "button.mat-qty-btn=11x23",
+        "button.mat-qty-btn=11x23",
+        "button.mat-qty-btn=11x23",
+        "button.mat-qty-btn=11x23"
+      ],
+      "smallTargetCount": 17,
+      "ariaMissing": 0,
+      "nativeCtlCount": 13,
+      "nativeCtlUnstyled": 12,
+      "lowContrast": [
+        {
+          "t": "匠庐健康度",
+          "ratio": 3.71,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "crbp-block-label"
+        },
+        {
+          "t": "工坊仪表",
+          "ratio": 3.71,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "crbp-block-label"
+        },
+        {
+          "t": "作品指引",
+          "ratio": 3.71,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "crbp-block-label"
+        },
+        {
+          "t": "−",
+          "ratio": 1.04,
+          "need": 4.5,
+          "fs": 13,
+          "cls": "mat-qty-btn"
+        },
+        {
+          "t": "−",
+          "ratio": 1.04,
+          "need": 4.5,
+          "fs": 13,
+          "cls": "mat-qty-btn"
+        },
+        {
+          "t": "−",
+          "ratio": 1.04,
+          "need": 4.5,
+          "fs": 13,
+          "cls": "mat-qty-btn"
+        },
+        {
+          "t": "−",
+          "ratio": 1.04,
+          "need": 4.5,
+          "fs": 13,
+          "cls": "mat-qty-btn"
+        },
+        {
+          "t": "−",
+          "ratio": 1.04,
+          "need": 4.5,
+          "fs": 13,
+          "cls": "mat-qty-btn"
+        }
+      ],
+      "lowContrastCount": 11,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 1440,
+      "containerWidths": [
+        1152,
+        931,
+        864,
+        860,
+        796,
+        748,
+        720,
+        714
+      ],
+      "scrollH": 1000,
+      "title": "匠庐"
+    },
+    "mob": {
+      "hOverflow": 0,
+      "smallTargets": [],
+      "smallTargetCount": 0,
+      "ariaMissing": 0,
+      "nativeCtlCount": 13,
+      "nativeCtlUnstyled": 12,
+      "lowContrast": [
+        {
+          "t": "匠庐健康度",
+          "ratio": 3.71,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "crbp-block-label"
+        },
+        {
+          "t": "工坊仪表",
+          "ratio": 3.71,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "crbp-block-label"
+        },
+        {
+          "t": "作品指引",
+          "ratio": 3.71,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "crbp-block-label"
+        },
+        {
+          "t": "−",
+          "ratio": 1.04,
+          "need": 4.5,
+          "fs": 13,
+          "cls": "mat-qty-btn"
+        },
+        {
+          "t": "−",
+          "ratio": 1.04,
+          "need": 4.5,
+          "fs": 13,
+          "cls": "mat-qty-btn"
+        },
+        {
+          "t": "−",
+          "ratio": 1.04,
+          "need": 4.5,
+          "fs": 13,
+          "cls": "mat-qty-btn"
+        },
+        {
+          "t": "−",
+          "ratio": 1.04,
+          "need": 4.5,
+          "fs": 13,
+          "cls": "mat-qty-btn"
+        },
+        {
+          "t": "−",
+          "ratio": 1.04,
+          "need": 4.5,
+          "fs": 13,
+          "cls": "mat-qty-btn"
+        }
+      ],
+      "lowContrastCount": 11,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 390,
+      "containerWidths": [
+        780,
+        600,
+        560,
+        546,
+        394,
+        391,
+        390,
+        366
+      ],
+      "scrollH": 844,
+      "title": "匠庐"
+    },
+    "errs": [],
+    "errCount": 0
+  },
+  {
+    "name": "material-workshop",
+    "route": "/material-workshop",
+    "desk": {
+      "hOverflow": 0,
+      "smallTargets": [
+        "button.bar-grip=16x21"
+      ],
+      "smallTargetCount": 1,
+      "ariaMissing": 0,
+      "nativeCtlCount": 29,
+      "nativeCtlUnstyled": 28,
+      "lowContrast": [],
+      "lowContrastCount": 0,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 1440,
+      "containerWidths": [
+        1152,
+        941,
+        864,
+        860,
+        812,
+        778,
+        774,
+        770
+      ],
+      "scrollH": 1000,
+      "title": "材质工坊"
+    },
+    "mob": {
+      "hOverflow": 0,
+      "smallTargets": [],
+      "smallTargetCount": 0,
+      "ariaMissing": 0,
+      "nativeCtlCount": 29,
+      "nativeCtlUnstyled": 28,
+      "lowContrast": [],
+      "lowContrastCount": 0,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 390,
+      "containerWidths": [
+        780,
+        600,
+        558,
+        546,
+        394,
+        390,
+        358,
+        356
+      ],
+      "scrollH": 844,
+      "title": "材质工坊"
+    },
+    "errs": [],
+    "errCount": 0
+  },
+  {
+    "name": "component-market",
+    "route": "/component-market",
+    "desk": {
+      "hOverflow": 0,
+      "smallTargets": [
+        "button.bar-grip=16x21"
+      ],
+      "smallTargetCount": 1,
+      "ariaMissing": 0,
+      "nativeCtlCount": 0,
+      "nativeCtlUnstyled": 0,
+      "lowContrast": [],
+      "lowContrastCount": 0,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 1440,
+      "containerWidths": [
+        955,
+        864,
+        720,
+        672,
+        634,
+        328,
+        296,
+        290
+      ],
+      "scrollH": 1000,
+      "title": "组件市场"
+    },
+    "mob": {
+      "hOverflow": 0,
+      "smallTargets": [],
+      "smallTargetCount": 0,
+      "ariaMissing": 0,
+      "nativeCtlCount": 0,
+      "nativeCtlUnstyled": 0,
+      "lowContrast": [],
+      "lowContrastCount": 0,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 390,
+      "containerWidths": [
+        780,
+        555,
+        546,
+        394,
+        390,
+        366,
+        334,
+        332
+      ],
+      "scrollH": 844,
+      "title": "组件市场"
+    },
+    "errs": [],
+    "errCount": 0
+  },
+  {
+    "name": "career",
+    "route": "/career",
+    "desk": {
+      "hOverflow": 0,
+      "smallTargets": [
+        "button.bar-grip=16x21"
+      ],
+      "smallTargetCount": 1,
+      "ariaMissing": 0,
+      "nativeCtlCount": 6,
+      "nativeCtlUnstyled": 6,
+      "lowContrast": [],
+      "lowContrastCount": 0,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 1440,
+      "containerWidths": [
+        1152,
+        940,
+        864,
+        860,
+        812,
+        778,
+        770,
+        720
+      ],
+      "scrollH": 1000,
+      "title": "业脉"
+    },
+    "mob": {
+      "hOverflow": 0,
+      "smallTargets": [],
+      "smallTargetCount": 0,
+      "ariaMissing": 0,
+      "nativeCtlCount": 6,
+      "nativeCtlUnstyled": 6,
+      "lowContrast": [],
+      "lowContrastCount": 0,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 390,
+      "containerWidths": [
+        780,
+        600,
+        558,
+        546,
+        394,
+        390,
+        358,
+        350
+      ],
+      "scrollH": 844,
+      "title": "业脉"
+    },
+    "errs": [],
+    "errCount": 0
+  },
+  {
+    "name": "bag",
+    "route": "/bag",
+    "desk": {
+      "hOverflow": 0,
+      "smallTargets": [
+        "a.bc-link=13x19",
+        "a.bc-link=25x19",
+        "input.bag-search-input=759x19",
+        "input.=13x13",
+        "button.bar-grip=16x21"
+      ],
+      "smallTargetCount": 5,
+      "ariaMissing": 1,
+      "nativeCtlCount": 11,
+      "nativeCtlUnstyled": 11,
+      "lowContrast": [
+        {
+          "t": "整理概览",
+          "ratio": 4.29,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "bop-block-label"
+        },
+        {
+          "t": "排序策略",
+          "ratio": 4.29,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "bop-block-label"
+        },
+        {
+          "t": "↕ 倒序",
+          "ratio": 4.29,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "bop-btn"
+        },
+        {
+          "t": "整理规则 · 4",
+          "ratio": 4.29,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "bop-block-label"
+        },
+        {
+          "t": "执行",
+          "ratio": 4.29,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "bop-btn"
+        },
+        {
+          "t": "执行",
+          "ratio": 4.29,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "bop-btn"
+        },
+        {
+          "t": "执行",
+          "ratio": 4.29,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "bop-btn"
+        },
+        {
+          "t": "执行",
+          "ratio": 4.29,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "bop-btn"
+        }
+      ],
+      "lowContrastCount": 12,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 1440,
+      "containerWidths": [
+        1152,
+        941,
+        864,
+        860,
+        812,
+        786,
+        778,
+        774
+      ],
+      "scrollH": 1000,
+      "title": "🎒 行囊"
+    },
+    "mob": {
+      "hOverflow": 0,
+      "smallTargets": [
+        "input.=13x13"
+      ],
+      "smallTargetCount": 1,
+      "ariaMissing": 1,
+      "nativeCtlCount": 11,
+      "nativeCtlUnstyled": 11,
+      "lowContrast": [
+        {
+          "t": "整理概览",
+          "ratio": 4.29,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "bop-block-label"
+        },
+        {
+          "t": "排序策略",
+          "ratio": 4.29,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "bop-block-label"
+        },
+        {
+          "t": "↕ 倒序",
+          "ratio": 4.29,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "bop-btn"
+        },
+        {
+          "t": "整理规则 · 4",
+          "ratio": 4.29,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "bop-block-label"
+        },
+        {
+          "t": "执行",
+          "ratio": 4.29,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "bop-btn"
+        },
+        {
+          "t": "执行",
+          "ratio": 4.29,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "bop-btn"
+        },
+        {
+          "t": "执行",
+          "ratio": 4.29,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "bop-btn"
+        },
+        {
+          "t": "执行",
+          "ratio": 4.29,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "bop-btn"
+        }
+      ],
+      "lowContrastCount": 12,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 390,
+      "containerWidths": [
+        780,
+        600,
+        558,
+        546,
+        394,
+        390,
+        358,
+        350
+      ],
+      "scrollH": 844,
+      "title": "🎒 行囊"
+    },
+    "errs": [],
+    "errCount": 0
+  },
+  {
+    "name": "rest",
+    "route": "/rest",
+    "desk": {
+      "hOverflow": 0,
+      "smallTargets": [
+        "a.bc-link=13x19",
+        "a.bc-link=25x19",
+        "button.rrp-link=78x11",
+        "button.btn-primary=105x23",
+        "button.bar-grip=16x21"
+      ],
+      "smallTargetCount": 5,
+      "ariaMissing": 0,
+      "nativeCtlCount": 11,
+      "nativeCtlUnstyled": 11,
+      "lowContrast": [],
+      "lowContrastCount": 0,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 1440,
+      "containerWidths": [
+        1152,
+        932,
+        864,
+        860,
+        812,
+        778,
+        774,
+        770
+      ],
+      "scrollH": 1000,
+      "title": "息壤"
+    },
+    "mob": {
+      "hOverflow": 0,
+      "smallTargets": [],
+      "smallTargetCount": 0,
+      "ariaMissing": 0,
+      "nativeCtlCount": 11,
+      "nativeCtlUnstyled": 11,
+      "lowContrast": [],
+      "lowContrastCount": 0,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 390,
+      "containerWidths": [
+        780,
+        600,
+        560,
+        546,
+        394,
+        391,
+        390,
+        358
+      ],
+      "scrollH": 844,
+      "title": "息壤"
+    },
+    "errs": [],
+    "errCount": 0
+  },
+  {
+    "name": "constitution",
+    "route": "/constitution",
+    "desk": {
+      "hOverflow": 0,
+      "smallTargets": [
+        "button.effect-toggle=60x18",
+        "button.effect-toggle=60x18",
+        "button.effect-toggle=60x18",
+        "button.effect-toggle=60x18",
+        "button.effect-toggle=60x18",
+        "button.effect-toggle=60x18",
+        "button.effect-toggle=60x18",
+        "button.effect-toggle=60x18"
+      ],
+      "smallTargetCount": 61,
+      "ariaMissing": 0,
+      "nativeCtlCount": 16,
+      "nativeCtlUnstyled": 16,
+      "lowContrast": [
+        {
+          "t": "运行合规检查",
+          "ratio": 3.99,
+          "need": 4.5,
+          "fs": 14,
+          "cls": "cgr-btn-primary"
+        }
+      ],
+      "lowContrastCount": 1,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 1440,
+      "containerWidths": [
+        1106,
+        1008,
+        928,
+        864,
+        840,
+        792,
+        790,
+        758
+      ],
+      "scrollH": 1000,
+      "title": "心流宪法v1.0.0"
+    },
+    "mob": {
+      "hOverflow": 0,
+      "smallTargets": [],
+      "smallTargetCount": 0,
+      "ariaMissing": 0,
+      "nativeCtlCount": 16,
+      "nativeCtlUnstyled": 16,
+      "lowContrast": [
+        {
+          "t": "运行合规检查",
+          "ratio": 3.99,
+          "need": 4.5,
+          "fs": 14,
+          "cls": "cgr-btn-primary"
+        }
+      ],
+      "lowContrastCount": 1,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 390,
+      "containerWidths": [
+        780,
+        562,
+        546,
+        498,
+        393,
+        391,
+        390,
+        358
+      ],
+      "scrollH": 844,
+      "title": "心流宪法v1.0.0"
+    },
+    "errs": [],
+    "errCount": 0
+  },
+  {
+    "name": "constitution-editor",
+    "route": "/constitution/editor",
+    "desk": {
+      "hOverflow": 0,
+      "smallTargets": [
+        "button.bar-grip=16x21"
+      ],
+      "smallTargetCount": 1,
+      "ariaMissing": 0,
+      "nativeCtlCount": 116,
+      "nativeCtlUnstyled": 116,
+      "lowContrast": [],
+      "lowContrastCount": 0,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 1440,
+      "containerWidths": [
+        1008,
+        945,
+        864,
+        840,
+        792,
+        758,
+        754,
+        750
+      ],
+      "scrollH": 1000,
+      "title": "宪法编辑器"
+    },
+    "mob": {
+      "hOverflow": 0,
+      "smallTargets": [],
+      "smallTargetCount": 0,
+      "ariaMissing": 0,
+      "nativeCtlCount": 116,
+      "nativeCtlUnstyled": 116,
+      "lowContrast": [],
+      "lowContrastCount": 0,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 390,
+      "containerWidths": [
+        780,
+        557,
+        546,
+        394,
+        390,
+        358,
+        324,
+        316
+      ],
+      "scrollH": 844,
+      "title": "宪法编辑器"
+    },
+    "errs": [],
+    "errCount": 0
+  },
+  {
+    "name": "plugins",
+    "route": "/plugins",
+    "desk": {
+      "hOverflow": 0,
+      "smallTargets": [
+        "button.bar-grip=16x21"
+      ],
+      "smallTargetCount": 1,
+      "ariaMissing": 0,
+      "nativeCtlCount": 0,
+      "nativeCtlUnstyled": 0,
+      "lowContrast": [
+        {
+          "t": "概览 · 沙箱 · 调度 · 市场 · 权限 — 一眼总",
+          "ratio": 3.22,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "pep-sub"
+        },
+        {
+          "t": "80 · 健康",
+          "ratio": 4.14,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "pep-health"
+        },
+        {
+          "t": "生态概览",
+          "ratio": 3.54,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "pep-block-label"
+        },
+        {
+          "t": "插件总数",
+          "ratio": 2.34,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "pep-stat-label"
+        },
+        {
+          "t": "已启用",
+          "ratio": 2.34,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "pep-stat-label"
+        },
+        {
+          "t": "已加载",
+          "ratio": 2.34,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "pep-stat-label"
+        },
+        {
+          "t": "核心",
+          "ratio": 2.34,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "pep-stat-label"
+        },
+        {
+          "t": "社区",
+          "ratio": 2.34,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "pep-stat-label"
+        }
+      ],
+      "lowContrastCount": 35,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 1440,
+      "containerWidths": [
+        951,
+        864,
+        600,
+        552,
+        510,
+        401,
+        370,
+        350
+      ],
+      "scrollH": 1000,
+      "title": "插件管理"
+    },
+    "mob": {
+      "hOverflow": 0,
+      "smallTargets": [],
+      "smallTargetCount": 0,
+      "ariaMissing": 0,
+      "nativeCtlCount": 0,
+      "nativeCtlUnstyled": 0,
+      "lowContrast": [
+        {
+          "t": "概览 · 沙箱 · 调度 · 市场 · 权限 — 一眼总",
+          "ratio": 3.22,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "pep-sub"
+        },
+        {
+          "t": "80 · 健康",
+          "ratio": 4.14,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "pep-health"
+        },
+        {
+          "t": "生态概览",
+          "ratio": 3.54,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "pep-block-label"
+        },
+        {
+          "t": "插件总数",
+          "ratio": 2.34,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "pep-stat-label"
+        },
+        {
+          "t": "已启用",
+          "ratio": 2.34,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "pep-stat-label"
+        },
+        {
+          "t": "已加载",
+          "ratio": 2.34,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "pep-stat-label"
+        },
+        {
+          "t": "核心",
+          "ratio": 2.34,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "pep-stat-label"
+        },
+        {
+          "t": "社区",
+          "ratio": 2.34,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "pep-stat-label"
+        }
+      ],
+      "lowContrastCount": 35,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 390,
+      "containerWidths": [
+        780,
+        556,
+        546,
+        394,
+        390,
+        366,
+        324,
+        299
+      ],
+      "scrollH": 844,
+      "title": "插件管理"
+    },
+    "errs": [],
+    "errCount": 0
+  },
+  {
+    "name": "settings",
+    "route": "/settings",
+    "desk": {
+      "hOverflow": 0,
+      "smallTargets": [
+        "input.sr-only=1x1",
+        "input.sr-only=1x1",
+        "button.bar-grip=16x21"
+      ],
+      "smallTargetCount": 3,
+      "ariaMissing": 0,
+      "nativeCtlCount": 107,
+      "nativeCtlUnstyled": 95,
+      "lowContrast": [
+        {
+          "t": "目标 · 同步",
+          "ratio": 3.99,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "syc-tab"
+        },
+        {
+          "t": "添加",
+          "ratio": 3.99,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "syc-btn"
+        },
+        {
+          "t": "当前",
+          "ratio": 3.99,
+          "need": 4.5,
+          "fs": 8,
+          "cls": "lsp-card-on"
+        }
+      ],
+      "lowContrastCount": 3,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 1440,
+      "containerWidths": [
+        1000,
+        952,
+        935,
+        864,
+        708,
+        666,
+        664,
+        644
+      ],
+      "scrollH": 1000,
+      "title": "殿堂设置"
+    },
+    "mob": {
+      "hOverflow": 0,
+      "smallTargets": [
+        "input.sr-only=1x1",
+        "input.sr-only=1x1"
+      ],
+      "smallTargetCount": 2,
+      "ariaMissing": 0,
+      "nativeCtlCount": 107,
+      "nativeCtlUnstyled": 95,
+      "lowContrast": [
+        {
+          "t": "目标 · 同步",
+          "ratio": 3.99,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "syc-tab"
+        },
+        {
+          "t": "添加",
+          "ratio": 3.99,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "syc-btn"
+        },
+        {
+          "t": "当前",
+          "ratio": 3.99,
+          "need": 4.5,
+          "fs": 8,
+          "cls": "lsp-card-on"
+        }
+      ],
+      "lowContrastCount": 3,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 390,
+      "containerWidths": [
+        780,
+        631,
+        559,
+        546,
+        394,
+        391,
+        390,
+        358
+      ],
+      "scrollH": 844,
+      "title": "殿堂设置"
+    },
+    "errs": [],
+    "errCount": 0
+  },
+  {
+    "name": "widgets",
+    "route": "/widgets",
+    "desk": {
+      "hOverflow": 0,
+      "smallTargets": [
+        "button.bar-grip=16x21"
+      ],
+      "smallTargetCount": 1,
+      "ariaMissing": 0,
+      "nativeCtlCount": 0,
+      "nativeCtlUnstyled": 0,
+      "lowContrast": [],
+      "lowContrastCount": 0,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 1440,
+      "containerWidths": [
+        1000,
+        962,
+        960,
+        864,
+        262,
+        244,
+        228
+      ],
+      "scrollH": 1000,
+      "title": null
+    },
+    "mob": {
+      "hOverflow": 0,
+      "smallTargets": [],
+      "smallTargetCount": 0,
+      "ariaMissing": 0,
+      "nativeCtlCount": 0,
+      "nativeCtlUnstyled": 0,
+      "lowContrast": [],
+      "lowContrastCount": 0,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 390,
+      "containerWidths": [
+        780,
+        553,
+        546,
+        393,
+        390,
+        350,
+        299,
+        283
+      ],
+      "scrollH": 844,
+      "title": null
+    },
+    "errs": [],
+    "errCount": 0
+  },
+  {
+    "name": "room-manager",
+    "route": "/room-manager",
+    "desk": {
+      "hOverflow": 0,
+      "smallTargets": [
+        "input.rm-search-input=611x20",
+        "button.bar-grip=16x21"
+      ],
+      "smallTargetCount": 2,
+      "ariaMissing": 0,
+      "nativeCtlCount": 82,
+      "nativeCtlUnstyled": 82,
+      "lowContrast": [],
+      "lowContrastCount": 0,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 1440,
+      "containerWidths": [
+        932,
+        864,
+        720,
+        672,
+        670,
+        646,
+        638,
+        634
+      ],
+      "scrollH": 1000,
+      "title": "房间管理器"
+    },
+    "mob": {
+      "hOverflow": 0,
+      "smallTargets": [],
+      "smallTargetCount": 0,
+      "ariaMissing": 0,
+      "nativeCtlCount": 82,
+      "nativeCtlUnstyled": 82,
+      "lowContrast": [],
+      "lowContrastCount": 0,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 390,
+      "containerWidths": [
+        780,
+        632,
+        560,
+        546,
+        394,
+        391,
+        390,
+        358
+      ],
+      "scrollH": 844,
+      "title": "房间管理器"
+    },
+    "errs": [],
+    "errCount": 0
+  },
+  {
+    "name": "dingyin-four-acts",
+    "route": "/dingyin-four-acts",
+    "desk": {
+      "hOverflow": 0,
+      "smallTargets": [
+        "button.bar-grip=16x21"
+      ],
+      "smallTargetCount": 1,
+      "ariaMissing": 0,
+      "nativeCtlCount": 0,
+      "nativeCtlUnstyled": 0,
+      "lowContrast": [],
+      "lowContrastCount": 0,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 1440,
+      "containerWidths": [
+        958,
+        864,
+        600,
+        552,
+        550,
+        514,
+        510,
+        500
+      ],
+      "scrollH": 1000,
+      "title": "定音锤"
+    },
+    "mob": {
+      "hOverflow": 0,
+      "smallTargets": [],
+      "smallTargetCount": 0,
+      "ariaMissing": 0,
+      "nativeCtlCount": 0,
+      "nativeCtlUnstyled": 0,
+      "lowContrast": [],
+      "lowContrastCount": 0,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 390,
+      "containerWidths": [
+        780,
+        554,
+        546,
+        500,
+        394,
+        390,
+        358,
+        356
+      ],
+      "scrollH": 844,
+      "title": "定音锤"
+    },
+    "errs": [],
+    "errCount": 0
+  },
+  {
+    "name": "space-customizer",
+    "route": "/space-customizer",
+    "desk": {
+      "hOverflow": 0,
+      "smallTargets": [
+        "input.=13x13",
+        "button.bar-grip=16x21"
+      ],
+      "smallTargetCount": 2,
+      "ariaMissing": 1,
+      "nativeCtlCount": 10,
+      "nativeCtlUnstyled": 10,
+      "lowContrast": [],
+      "lowContrastCount": 0,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 1440,
+      "containerWidths": [
+        949,
+        864,
+        680,
+        616,
+        582,
+        486,
+        460,
+        309
+      ],
+      "scrollH": 1000,
+      "title": "空间自定义"
+    },
+    "mob": {
+      "hOverflow": 0,
+      "smallTargets": [
+        "input.=13x13"
+      ],
+      "smallTargetCount": 1,
+      "ariaMissing": 1,
+      "nativeCtlCount": 10,
+      "nativeCtlUnstyled": 10,
+      "lowContrast": [],
+      "lowContrastCount": 0,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 390,
+      "containerWidths": [
+        780,
+        556,
+        546,
+        394,
+        390,
+        326,
+        299,
+        292
+      ],
+      "scrollH": 844,
+      "title": "空间自定义"
+    },
+    "errs": [],
+    "errCount": 0
+  },
+  {
+    "name": "scene-editor",
+    "route": "/scene-editor",
+    "desk": {
+      "hOverflow": 0,
+      "smallTargets": [
+        "button.bar-grip=16x21"
+      ],
+      "smallTargetCount": 1,
+      "ariaMissing": 0,
+      "nativeCtlCount": 0,
+      "nativeCtlUnstyled": 0,
+      "lowContrast": [],
+      "lowContrastCount": 0,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 1440,
+      "containerWidths": [
+        960,
+        864,
+        600,
+        552,
+        514,
+        262,
+        244,
+        228
+      ],
+      "scrollH": 1000,
+      "title": "场景编辑器"
+    },
+    "mob": {
+      "hOverflow": 0,
+      "smallTargets": [],
+      "smallTargetCount": 0,
+      "ariaMissing": 0,
+      "nativeCtlCount": 0,
+      "nativeCtlUnstyled": 0,
+      "lowContrast": [],
+      "lowContrastCount": 0,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 390,
+      "containerWidths": [
+        780,
+        553,
+        546,
+        393,
+        390,
+        358,
+        304,
+        299
+      ],
+      "scrollH": 844,
+      "title": "场景编辑器"
+    },
+    "errs": [],
+    "errCount": 0
+  },
+  {
+    "name": "environment-editor",
+    "route": "/environment-editor",
+    "desk": {
+      "hOverflow": 0,
+      "smallTargets": [
+        "button.bar-grip=16x21"
+      ],
+      "smallTargetCount": 1,
+      "ariaMissing": 0,
+      "nativeCtlCount": 4,
+      "nativeCtlUnstyled": 4,
+      "lowContrast": [],
+      "lowContrastCount": 0,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 1440,
+      "containerWidths": [
+        960,
+        864,
+        600,
+        552,
+        514,
+        262,
+        244,
+        228
+      ],
+      "scrollH": 1000,
+      "title": "环境编辑器"
+    },
+    "mob": {
+      "hOverflow": 0,
+      "smallTargets": [],
+      "smallTargetCount": 0,
+      "ariaMissing": 0,
+      "nativeCtlCount": 4,
+      "nativeCtlUnstyled": 4,
+      "lowContrast": [],
+      "lowContrastCount": 0,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 390,
+      "containerWidths": [
+        780,
+        553,
+        546,
+        393,
+        390,
+        358,
+        304,
+        299
+      ],
+      "scrollH": 844,
+      "title": "环境编辑器"
+    },
+    "errs": [],
+    "errCount": 0
+  },
+  {
+    "name": "decoration-workshop",
+    "route": "/decoration-workshop",
+    "desk": {
+      "hOverflow": 0,
+      "smallTargets": [
+        "button.cva-copy=50x21",
+        "input.=13x13",
+        "input.=13x13",
+        "input.cva-range=160x16",
+        "button.bar-grip=16x21"
+      ],
+      "smallTargetCount": 5,
+      "ariaMissing": 2,
+      "nativeCtlCount": 10,
+      "nativeCtlUnstyled": 10,
+      "lowContrast": [],
+      "lowContrastCount": 0,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 1440,
+      "containerWidths": [
+        1376,
+        1342,
+        1316,
+        1218,
+        949,
+        864,
+        664,
+        661
+      ],
+      "scrollH": 1000,
+      "title": "殿堂装修工坊"
+    },
+    "mob": {
+      "hOverflow": 0,
+      "smallTargets": [
+        "input.=13x13",
+        "input.=13x13",
+        "input.cva-range=160x16"
+      ],
+      "smallTargetCount": 3,
+      "ariaMissing": 2,
+      "nativeCtlCount": 10,
+      "nativeCtlUnstyled": 10,
+      "lowContrast": [],
+      "lowContrastCount": 0,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 390,
+      "containerWidths": [
+        780,
+        600,
+        556,
+        546,
+        394,
+        390,
+        326,
+        308
+      ],
+      "scrollH": 844,
+      "title": "殿堂装修工坊"
+    },
+    "errs": [],
+    "errCount": 0
+  },
+  {
+    "name": "app-space",
+    "route": "/app-space",
+    "desk": {
+      "hOverflow": 0,
+      "smallTargets": [
+        "input.=13x13",
+        "input.=13x13",
+        "button.bar-grip=16x21"
+      ],
+      "smallTargetCount": 3,
+      "ariaMissing": 2,
+      "nativeCtlCount": 4,
+      "nativeCtlUnstyled": 4,
+      "lowContrast": [],
+      "lowContrastCount": 0,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 1440,
+      "containerWidths": [
+        1354,
+        1328,
+        1302,
+        1276,
+        1241,
+        952,
+        864,
+        600
+      ],
+      "scrollH": 1000,
+      "title": "应用空间"
+    },
+    "mob": {
+      "hOverflow": 0,
+      "smallTargets": [
+        "input.=13x13",
+        "input.=13x13"
+      ],
+      "smallTargetCount": 2,
+      "ariaMissing": 2,
+      "nativeCtlCount": 4,
+      "nativeCtlUnstyled": 4,
+      "lowContrast": [],
+      "lowContrastCount": 0,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 390,
+      "containerWidths": [
+        780,
+        600,
+        556,
+        546,
+        394,
+        390,
+        304,
+        299
+      ],
+      "scrollH": 844,
+      "title": "应用空间"
+    },
+    "errs": [],
+    "errCount": 0
+  },
+  {
+    "name": "launcher",
+    "route": "/launcher",
+    "desk": {
+      "hOverflow": 0,
+      "smallTargets": [
+        "button.bar-grip=16x21"
+      ],
+      "smallTargetCount": 1,
+      "ariaMissing": 0,
+      "nativeCtlCount": 1,
+      "nativeCtlUnstyled": 1,
+      "lowContrast": [
+        {
+          "t": "+ 添加应用",
+          "ratio": 4.46,
+          "need": 4.5,
+          "fs": 13,
+          "cls": "ln-btn"
+        },
+        {
+          "t": "添加第一个应用",
+          "ratio": 4.46,
+          "need": 4.5,
+          "fs": 13,
+          "cls": "ln-btn"
+        }
+      ],
+      "lowContrastCount": 2,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 1440,
+      "containerWidths": [
+        960,
+        912,
+        872,
+        864,
+        281,
+        244,
+        228
+      ],
+      "scrollH": 1000,
+      "title": "启动器"
+    },
+    "mob": {
+      "hOverflow": 0,
+      "smallTargets": [],
+      "smallTargetCount": 0,
+      "ariaMissing": 0,
+      "nativeCtlCount": 1,
+      "nativeCtlUnstyled": 1,
+      "lowContrast": [
+        {
+          "t": "+ 添加应用",
+          "ratio": 4.46,
+          "need": 4.5,
+          "fs": 13,
+          "cls": "ln-btn"
+        },
+        {
+          "t": "添加第一个应用",
+          "ratio": 4.46,
+          "need": 4.5,
+          "fs": 13,
+          "cls": "ln-btn"
+        }
+      ],
+      "lowContrastCount": 2,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 390,
+      "containerWidths": [
+        780,
+        554,
+        546,
+        393,
+        390,
+        342,
+        302,
+        299
+      ],
+      "scrollH": 844,
+      "title": "启动器"
+    },
+    "errs": [],
+    "errCount": 0
+  },
+  {
+    "name": "interaction-config",
+    "route": "/interaction-config",
+    "desk": {
+      "hOverflow": 0,
+      "smallTargets": [
+        "button.bar-grip=16x21"
+      ],
+      "smallTargetCount": 1,
+      "ariaMissing": 0,
+      "nativeCtlCount": 0,
+      "nativeCtlUnstyled": 0,
+      "lowContrast": [],
+      "lowContrastCount": 0,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 1440,
+      "containerWidths": [
+        1376,
+        952,
+        864,
+        600,
+        262,
+        244,
+        228
+      ],
+      "scrollH": 1000,
+      "title": "交互配置"
+    },
+    "mob": {
+      "hOverflow": 0,
+      "smallTargets": [],
+      "smallTargetCount": 0,
+      "ariaMissing": 0,
+      "nativeCtlCount": 0,
+      "nativeCtlUnstyled": 0,
+      "lowContrast": [],
+      "lowContrastCount": 0,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 390,
+      "containerWidths": [
+        780,
+        600,
+        555,
+        546,
+        394,
+        390,
+        326,
+        299
+      ],
+      "scrollH": 844,
+      "title": "交互配置"
+    },
+    "errs": [],
+    "errCount": 0
+  },
+  {
+    "name": "output",
+    "route": "/output",
+    "desk": {
+      "hOverflow": 0,
+      "smallTargets": [
+        "input.=13x13",
+        "button.bar-grip=16x21"
+      ],
+      "smallTargetCount": 2,
+      "ariaMissing": 1,
+      "nativeCtlCount": 17,
+      "nativeCtlUnstyled": 17,
+      "lowContrast": [
+        {
+          "t": "0%",
+          "ratio": 4.21,
+          "need": 4.5,
+          "fs": 11,
+          "cls": "stat-pct"
+        },
+        {
+          "t": "0%",
+          "ratio": 4.21,
+          "need": 4.5,
+          "fs": 11,
+          "cls": "stat-pct"
+        },
+        {
+          "t": "0%",
+          "ratio": 4.21,
+          "need": 4.5,
+          "fs": 11,
+          "cls": "stat-pct"
+        },
+        {
+          "t": "0%",
+          "ratio": 4.21,
+          "need": 4.5,
+          "fs": 11,
+          "cls": "stat-pct"
+        },
+        {
+          "t": "0%",
+          "ratio": 4.21,
+          "need": 4.5,
+          "fs": 11,
+          "cls": "stat-pct"
+        },
+        {
+          "t": "JSON",
+          "ratio": 4.21,
+          "need": 4.5,
+          "fs": 11,
+          "cls": "st-btn-export"
+        },
+        {
+          "t": "CSV",
+          "ratio": 4.21,
+          "need": 4.5,
+          "fs": 11,
+          "cls": "st-btn-export"
+        },
+        {
+          "t": "MD",
+          "ratio": 4.21,
+          "need": 4.5,
+          "fs": 11,
+          "cls": "st-btn-export"
+        }
+      ],
+      "lowContrastCount": 8,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 1440,
+      "containerWidths": [
+        960,
+        943,
+        912,
+        878,
+        874,
+        872,
+        870,
+        864
+      ],
+      "scrollH": 1000,
+      "title": "输出管理"
+    },
+    "mob": {
+      "hOverflow": 0,
+      "smallTargets": [
+        "input.=13x13"
+      ],
+      "smallTargetCount": 1,
+      "ariaMissing": 1,
+      "nativeCtlCount": 17,
+      "nativeCtlUnstyled": 17,
+      "lowContrast": [
+        {
+          "t": "0%",
+          "ratio": 4.21,
+          "need": 4.5,
+          "fs": 11,
+          "cls": "stat-pct"
+        },
+        {
+          "t": "0%",
+          "ratio": 4.21,
+          "need": 4.5,
+          "fs": 11,
+          "cls": "stat-pct"
+        },
+        {
+          "t": "0%",
+          "ratio": 4.21,
+          "need": 4.5,
+          "fs": 11,
+          "cls": "stat-pct"
+        },
+        {
+          "t": "0%",
+          "ratio": 4.21,
+          "need": 4.5,
+          "fs": 11,
+          "cls": "stat-pct"
+        },
+        {
+          "t": "0%",
+          "ratio": 4.21,
+          "need": 4.5,
+          "fs": 11,
+          "cls": "stat-pct"
+        },
+        {
+          "t": "JSON",
+          "ratio": 4.21,
+          "need": 4.5,
+          "fs": 11,
+          "cls": "st-btn-export"
+        },
+        {
+          "t": "CSV",
+          "ratio": 4.21,
+          "need": 4.5,
+          "fs": 11,
+          "cls": "st-btn-export"
+        },
+        {
+          "t": "MD",
+          "ratio": 4.21,
+          "need": 4.5,
+          "fs": 11,
+          "cls": "st-btn-export"
+        }
+      ],
+      "lowContrastCount": 8,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 390,
+      "containerWidths": [
+        780,
+        557,
+        546,
+        394,
+        390,
+        358,
+        324,
+        318
+      ],
+      "scrollH": 844,
+      "title": "输出管理"
+    },
+    "errs": [],
+    "errCount": 0
+  },
+  {
+    "name": "study",
+    "route": "/study",
+    "desk": {
+      "hOverflow": 0,
+      "smallTargets": [
+        "input.=13x13",
+        "input.=13x13",
+        "input.=13x13",
+        "input.=13x13",
+        "button.btn-ghost=31x23",
+        "input.=1329x24",
+        "button.=31x23",
+        "button.bar-grip=16x21"
+      ],
+      "smallTargetCount": 8,
+      "ariaMissing": 4,
+      "nativeCtlCount": 18,
+      "nativeCtlUnstyled": 18,
+      "lowContrast": [],
+      "lowContrastCount": 0,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 1440,
+      "containerWidths": [
+        1392,
+        1388,
+        1366,
+        1365,
+        1358,
+        1354,
+        1328,
+        1298
+      ],
+      "scrollH": 1000,
+      "title": "思绪书房"
+    },
+    "mob": {
+      "hOverflow": 0,
+      "smallTargets": [
+        "input.=13x13",
+        "input.=13x13",
+        "input.=13x13",
+        "input.=13x13"
+      ],
+      "smallTargetCount": 4,
+      "ariaMissing": 4,
+      "nativeCtlCount": 18,
+      "nativeCtlUnstyled": 18,
+      "lowContrast": [],
+      "lowContrastCount": 0,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 390,
+      "containerWidths": [
+        780,
+        556,
+        546,
+        394,
+        390,
+        358,
+        354,
+        334
+      ],
+      "scrollH": 844,
+      "title": "思绪书房"
+    },
+    "errs": [],
+    "errCount": 0
+  },
+  {
+    "name": "capsule",
+    "route": "/capsule",
+    "desk": {
+      "hOverflow": 0,
+      "smallTargets": [
+        "button.bar-grip=16x21"
+      ],
+      "smallTargetCount": 1,
+      "ariaMissing": 0,
+      "nativeCtlCount": 0,
+      "nativeCtlUnstyled": 0,
+      "lowContrast": [],
+      "lowContrastCount": 0,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 1440,
+      "containerWidths": [
+        1354,
+        958,
+        864,
+        588,
+        351,
+        295,
+        244,
+        239
+      ],
+      "scrollH": 1000,
+      "title": "时光胶囊"
+    },
+    "mob": {
+      "hOverflow": 0,
+      "smallTargets": [],
+      "smallTargetCount": 0,
+      "ariaMissing": 0,
+      "nativeCtlCount": 0,
+      "nativeCtlUnstyled": 0,
+      "lowContrast": [],
+      "lowContrastCount": 0,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 390,
+      "containerWidths": [
+        780,
+        554,
+        546,
+        394,
+        390,
+        316,
+        304,
+        299
+      ],
+      "scrollH": 844,
+      "title": "时光胶囊"
+    },
+    "errs": [],
+    "errCount": 0
+  },
+  {
+    "name": "dream-nook",
+    "route": "/dream-nook",
+    "desk": {
+      "hOverflow": 0,
+      "smallTargets": [
+        "button.bar-grip=16x21"
+      ],
+      "smallTargetCount": 1,
+      "ariaMissing": 0,
+      "nativeCtlCount": 8,
+      "nativeCtlUnstyled": 8,
+      "lowContrast": [],
+      "lowContrastCount": 0,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 1440,
+      "containerWidths": [
+        939,
+        864,
+        520,
+        472,
+        438,
+        434,
+        295,
+        244
+      ],
+      "scrollH": 1000,
+      "title": "梦乡小筑"
+    },
+    "mob": {
+      "hOverflow": 0,
+      "smallTargets": [],
+      "smallTargetCount": 0,
+      "ariaMissing": 0,
+      "nativeCtlCount": 8,
+      "nativeCtlUnstyled": 8,
+      "lowContrast": [],
+      "lowContrastCount": 0,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 390,
+      "containerWidths": [
+        780,
+        558,
+        546,
+        394,
+        390,
+        358,
+        324,
+        304
+      ],
+      "scrollH": 844,
+      "title": "梦乡小筑"
+    },
+    "errs": [],
+    "errCount": 0
+  },
+  {
+    "name": "growth-garden",
+    "route": "/growth-garden",
+    "desk": {
+      "hOverflow": 0,
+      "smallTargets": [
+        "button.bar-grip=16x21"
+      ],
+      "smallTargetCount": 1,
+      "ariaMissing": 0,
+      "nativeCtlCount": 12,
+      "nativeCtlUnstyled": 12,
+      "lowContrast": [
+        {
+          "t": "孕育光茧",
+          "ratio": 3.99,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "sdp-submit"
+        },
+        {
+          "t": "留下一篇日志",
+          "ratio": 3.99,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "sdp-submit"
+        }
+      ],
+      "lowContrastCount": 2,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 1440,
+      "containerWidths": [
+        939,
+        864,
+        600,
+        552,
+        518,
+        514,
+        510,
+        486
+      ],
+      "scrollH": 1000,
+      "title": "成长庭院"
+    },
+    "mob": {
+      "hOverflow": 0,
+      "smallTargets": [],
+      "smallTargetCount": 0,
+      "ariaMissing": 0,
+      "nativeCtlCount": 12,
+      "nativeCtlUnstyled": 12,
+      "lowContrast": [
+        {
+          "t": "孕育光茧",
+          "ratio": 3.99,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "sdp-submit"
+        },
+        {
+          "t": "留下一篇日志",
+          "ratio": 3.99,
+          "need": 4.5,
+          "fs": 12,
+          "cls": "sdp-submit"
+        }
+      ],
+      "lowContrastCount": 2,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 390,
+      "containerWidths": [
+        780,
+        558,
+        546,
+        394,
+        390,
+        358,
+        356,
+        324
+      ],
+      "scrollH": 844,
+      "title": "成长庭院"
+    },
+    "errs": [],
+    "errCount": 0
+  },
+  {
+    "name": "automation",
+    "route": "/automation",
+    "desk": {
+      "hOverflow": 0,
+      "smallTargets": [
+        "button.bar-grip=16x21"
+      ],
+      "smallTargetCount": 1,
+      "ariaMissing": 0,
+      "nativeCtlCount": 0,
+      "nativeCtlUnstyled": 0,
+      "lowContrast": [],
+      "lowContrastCount": 0,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 1440,
+      "containerWidths": [
+        956,
+        864,
+        600,
+        552,
+        550,
+        526,
+        514,
+        470
+      ],
+      "scrollH": 1000,
+      "title": "自动化工坊"
+    },
+    "mob": {
+      "hOverflow": 0,
+      "smallTargets": [],
+      "smallTargetCount": 0,
+      "ariaMissing": 0,
+      "nativeCtlCount": 0,
+      "nativeCtlUnstyled": 0,
+      "lowContrast": [],
+      "lowContrastCount": 0,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 390,
+      "containerWidths": [
+        780,
+        555,
+        546,
+        394,
+        390,
+        366,
+        334,
+        332
+      ],
+      "scrollH": 844,
+      "title": "自动化工坊"
+    },
+    "errs": [],
+    "errCount": 0
+  },
+  {
+    "name": "transform-gallery",
+    "route": "/transform-gallery",
+    "desk": {
+      "hOverflow": 0,
+      "smallTargets": [
+        "button.bar-grip=16x21"
+      ],
+      "smallTargetCount": 1,
+      "ariaMissing": 0,
+      "nativeCtlCount": 2,
+      "nativeCtlUnstyled": 2,
+      "lowContrast": [],
+      "lowContrastCount": 0,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 1440,
+      "containerWidths": [
+        959,
+        864,
+        600,
+        552,
+        518,
+        514,
+        295,
+        244
+      ],
+      "scrollH": 1000,
+      "title": "蜕变回廊"
+    },
+    "mob": {
+      "hOverflow": 0,
+      "smallTargets": [],
+      "smallTargetCount": 0,
+      "ariaMissing": 0,
+      "nativeCtlCount": 2,
+      "nativeCtlUnstyled": 2,
+      "lowContrast": [],
+      "lowContrastCount": 0,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 390,
+      "containerWidths": [
+        780,
+        554,
+        546,
+        393,
+        390,
+        358,
+        324,
+        304
+      ],
+      "scrollH": 844,
+      "title": "蜕变回廊"
+    },
+    "errs": [],
+    "errCount": 0
+  },
+  {
+    "name": "mirror-self",
+    "route": "/mirror-self",
+    "desk": {
+      "hOverflow": 0,
+      "smallTargets": [
+        "button.sm-star=13x19",
+        "button.sm-star=13x19",
+        "button.sm-star=13x19",
+        "button.sm-star=13x19",
+        "button.sm-star=13x19",
+        "button.sm-star=13x19",
+        "button.sm-star=13x19",
+        "button.sm-star=13x19"
+      ],
+      "smallTargetCount": 61,
+      "ariaMissing": 0,
+      "nativeCtlCount": 7,
+      "nativeCtlUnstyled": 7,
+      "lowContrast": [
+        {
+          "t": "月柱 · 情绪底色",
+          "ratio": 3.17,
+          "need": 4.5,
+          "fs": 8,
+          "cls": "sm-pillar-label"
+        },
+        {
+          "t": "时柱 · 志向倾向",
+          "ratio": 3.17,
+          "need": 4.5,
+          "fs": 8,
+          "cls": "sm-pillar-label"
+        },
+        {
+          "t": "未评估",
+          "ratio": 3.85,
+          "need": 4.5,
+          "fs": 13,
+          "cls": "sm-balance-label"
+        }
+      ],
+      "lowContrastCount": 3,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 1440,
+      "containerWidths": [
+        937,
+        864,
+        568,
+        520,
+        486,
+        482,
+        478,
+        460
+      ],
+      "scrollH": 1000,
+      "title": "镜我"
+    },
+    "mob": {
+      "hOverflow": 0,
+      "smallTargets": [],
+      "smallTargetCount": 0,
+      "ariaMissing": 0,
+      "nativeCtlCount": 7,
+      "nativeCtlUnstyled": 7,
+      "lowContrast": [
+        {
+          "t": "月柱 · 情绪底色",
+          "ratio": 3.17,
+          "need": 4.5,
+          "fs": 8,
+          "cls": "sm-pillar-label"
+        },
+        {
+          "t": "时柱 · 志向倾向",
+          "ratio": 3.17,
+          "need": 4.5,
+          "fs": 8,
+          "cls": "sm-pillar-label"
+        },
+        {
+          "t": "未评估",
+          "ratio": 3.85,
+          "need": 4.5,
+          "fs": 13,
+          "cls": "sm-balance-label"
+        }
+      ],
+      "lowContrastCount": 3,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 390,
+      "containerWidths": [
+        780,
+        559,
+        546,
+        394,
+        391,
+        390,
+        332,
+        324
+      ],
+      "scrollH": 844,
+      "title": "镜我"
+    },
+    "errs": [],
+    "errCount": 0
+  },
+  {
+    "name": "visualization-studio",
+    "route": "/visualization-studio",
+    "desk": {
+      "hOverflow": 0,
+      "smallTargets": [
+        "button.tpp-step-toggle=24x17",
+        "button.tpp-step-remove=14x14",
+        "button.tpp-step-toggle=24x17",
+        "button.tpp-step-remove=14x14",
+        "button.tpp-step-toggle=24x17",
+        "button.tpp-step-remove=14x14",
+        "input.dmp-slider=582x16",
+        "input.=13x13"
+      ],
+      "smallTargetCount": 13,
+      "ariaMissing": 2,
+      "nativeCtlCount": 8,
+      "nativeCtlUnstyled": 8,
+      "lowContrast": [],
+      "lowContrastCount": 0,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 1440,
+      "containerWidths": [
+        1392,
+        1358,
+        1354,
+        1350,
+        1332,
+        943,
+        864,
+        800
+      ],
+      "scrollH": 1000,
+      "title": "数据视觉工坊"
+    },
+    "mob": {
+      "hOverflow": 0,
+      "smallTargets": [
+        "input.dmp-slider=292x16",
+        "input.=13x13",
+        "input.=13x13"
+      ],
+      "smallTargetCount": 3,
+      "ariaMissing": 2,
+      "nativeCtlCount": 8,
+      "nativeCtlUnstyled": 8,
+      "lowContrast": [],
+      "lowContrastCount": 0,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 390,
+      "containerWidths": [
+        780,
+        557,
+        546,
+        394,
+        390,
+        358,
+        324,
+        316
+      ],
+      "scrollH": 844,
+      "title": "数据视觉工坊"
+    },
+    "errs": [],
+    "errCount": 0
+  },
+  {
+    "name": "star-map",
+    "route": "/star-map",
+    "desk": {
+      "hOverflow": 0,
+      "smallTargets": [
+        "button.bar-grip=16x21"
+      ],
+      "smallTargetCount": 1,
+      "ariaMissing": 0,
+      "nativeCtlCount": 0,
+      "nativeCtlUnstyled": 0,
+      "lowContrast": [],
+      "lowContrastCount": 0,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 1440,
+      "containerWidths": [
+        1354,
+        960,
+        864,
+        385,
+        287,
+        244,
+        228
+      ],
+      "scrollH": 1000,
+      "title": "知识星图"
+    },
+    "mob": {
+      "hOverflow": 0,
+      "smallTargets": [],
+      "smallTargetCount": 0,
+      "ariaMissing": 0,
+      "nativeCtlCount": 0,
+      "nativeCtlUnstyled": 0,
+      "lowContrast": [],
+      "lowContrastCount": 0,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 390,
+      "containerWidths": [
+        780,
+        553,
+        546,
+        393,
+        390,
+        358,
+        304,
+        299
+      ],
+      "scrollH": 844,
+      "title": "知识星图"
+    },
+    "errs": [],
+    "errCount": 0
+  },
+  {
+    "name": "association-graph",
+    "route": "/association-graph",
+    "desk": {
+      "hOverflow": 0,
+      "smallTargets": [
+        "input.ag-range=120x16",
+        "button.bar-grip=16x21"
+      ],
+      "smallTargetCount": 2,
+      "ariaMissing": 0,
+      "nativeCtlCount": 2,
+      "nativeCtlUnstyled": 2,
+      "lowContrast": [],
+      "lowContrastCount": 0,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 1440,
+      "containerWidths": [
+        960,
+        912,
+        870,
+        864,
+        758,
+        718,
+        654,
+        369
+      ],
+      "scrollH": 1000,
+      "title": "共鸣图谱"
+    },
+    "mob": {
+      "hOverflow": 0,
+      "smallTargets": [
+        "input.ag-range=120x16"
+      ],
+      "smallTargetCount": 1,
+      "ariaMissing": 0,
+      "nativeCtlCount": 2,
+      "nativeCtlUnstyled": 2,
+      "lowContrast": [],
+      "lowContrastCount": 0,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 390,
+      "containerWidths": [
+        780,
+        554,
+        546,
+        393,
+        390,
+        358,
+        316,
+        301
+      ],
+      "scrollH": 844,
+      "title": "共鸣图谱"
+    },
+    "errs": [],
+    "errCount": 0
+  },
+  {
+    "name": "traditions",
+    "route": "/traditions",
+    "desk": {
+      "hOverflow": 0,
+      "smallTargets": [
+        "button.bar-grip=16x21"
+      ],
+      "smallTargetCount": 1,
+      "ariaMissing": 0,
+      "nativeCtlCount": 1,
+      "nativeCtlUnstyled": 1,
+      "lowContrast": [],
+      "lowContrastCount": 0,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 1440,
+      "containerWidths": [
+        1358,
+        1354,
+        1332,
+        953,
+        864,
+        594,
+        524,
+        295
+      ],
+      "scrollH": 1000,
+      "title": "文明根系"
+    },
+    "mob": {
+      "hOverflow": 0,
+      "smallTargets": [],
+      "smallTargetCount": 0,
+      "ariaMissing": 0,
+      "nativeCtlCount": 1,
+      "nativeCtlUnstyled": 1,
+      "lowContrast": [],
+      "lowContrastCount": 0,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 390,
+      "containerWidths": [
+        780,
+        555,
+        546,
+        394,
+        390,
+        358,
+        324,
+        304
+      ],
+      "scrollH": 844,
+      "title": "文明根系"
+    },
+    "errs": [],
+    "errCount": 0
+  },
+  {
+    "name": "data-outflow",
+    "route": "/data-outflow",
+    "desk": {
+      "hOverflow": 0,
+      "smallTargets": [
+        "button.bar-grip=16x21"
+      ],
+      "smallTargetCount": 1,
+      "ariaMissing": 0,
+      "nativeCtlCount": 0,
+      "nativeCtlUnstyled": 0,
+      "lowContrast": [],
+      "lowContrastCount": 0,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 1440,
+      "containerWidths": [
+        962,
+        864,
+        640,
+        606,
+        560,
+        323,
+        253,
+        244
+      ],
+      "scrollH": 1000,
+      "title": "数据流出日志"
+    },
+    "mob": {
+      "hOverflow": 0,
+      "smallTargets": [],
+      "smallTargetCount": 0,
+      "ariaMissing": 0,
+      "nativeCtlCount": 0,
+      "nativeCtlUnstyled": 0,
+      "lowContrast": [],
+      "lowContrastCount": 0,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 390,
+      "containerWidths": [
+        780,
+        553,
+        546,
+        393,
+        390,
+        366,
+        332,
+        328
+      ],
+      "scrollH": 844,
+      "title": "数据流出日志"
+    },
+    "errs": [],
+    "errCount": 0
+  },
+  {
+    "name": "morphology",
+    "route": "/morphology",
+    "desk": {
+      "hOverflow": 0,
+      "smallTargets": [
+        "button.active=54x23",
+        "button.=64x23",
+        "button.fc-deck-chip=50x23",
+        "button.bar-grip=16x21"
+      ],
+      "smallTargetCount": 4,
+      "ariaMissing": 0,
+      "nativeCtlCount": 16,
+      "nativeCtlUnstyled": 16,
+      "lowContrast": [],
+      "lowContrastCount": 0,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 1440,
+      "containerWidths": [
+        1366,
+        1354,
+        1350,
+        1324,
+        954,
+        864,
+        760,
+        726
+      ],
+      "scrollH": 1000,
+      "title": "古典语引"
+    },
+    "mob": {
+      "hOverflow": 0,
+      "smallTargets": [],
+      "smallTargetCount": 0,
+      "ariaMissing": 0,
+      "nativeCtlCount": 16,
+      "nativeCtlUnstyled": 16,
+      "lowContrast": [],
+      "lowContrastCount": 0,
+      "focusStyleDefined": true,
+      "rootCls": "main-content",
+      "rootWidth": 390,
+      "containerWidths": [
+        780,
+        555,
+        546,
+        394,
+        390,
+        358,
+        332,
+        324
+      ],
+      "scrollH": 844,
+      "title": "古典语引"
+    },
+    "errs": [],
+    "errCount": 0
+  }
+]

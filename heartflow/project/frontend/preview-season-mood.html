@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>节气意境背景 · 预览</title>
+<style>
+  :root{
+    --bg:#1a1714; --ink:#0f0d0b;
+    --rice:rgba(245,238,224,0.04); --rice-line:rgba(245,238,224,0.06);
+    --txt:#efe6d6; --txt-dim:rgba(239,230,214,0.55);
+    --seal:#c5402e; --gold:#caa85a;
+    --font-cn:"Songti SC","STSong","SimSun","KaiTi",serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{background:var(--bg);color:var(--txt);font-family:var(--font-cn);overflow:hidden}
+  /* ===== 意境背景层（固定，置于内容之后）===== */
+  #mood{position:fixed;inset:0;z-index:0;transition:opacity .6s ease;pointer-events:none}
+  #mood.off{opacity:0}
+  #mood svg{width:100%;height:100%;display:block}
+  .aura{transition:fill .8s ease,opacity .8s ease}
+  .ridge{transition:fill .8s ease,opacity .8s ease}
+  .motif{transition:stroke .8s ease,opacity .8s ease}
+  @keyframes drift{0%{transform:translateX(0)}50%{transform:translateX(-18px)}100%{transform:translateX(0)}}
+  #mood .mist{animation:drift 26s ease-in-out infinite}
+  @media (prefers-reduced-motion: reduce){ #mood .mist{animation:none} }
+
+  /* ===== 内容舞台 ===== */
+  .stage{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;padding:24px}
+  .card{
+    width:min(420px,86vw);border-radius:18px;padding:26px 28px;
+    background:rgba(28,24,20,0.72);backdrop-filter:blur(2px);
+    border:1px solid rgba(245,238,224,0.10);
+    box-shadow:0 18px 50px rgba(0,0,0,0.45);
+    position:relative;overflow:hidden;transition:background .5s ease,border-color .5s ease;
+  }
+  .card .paper{position:absolute;inset:0;z-index:0;opacity:0;transition:opacity .5s ease;
+    background-image:radial-gradient(rgba(245,238,224,0.05) 1px,transparent 1px);background-size:4px 4px;
+    background-color:rgba(245,238,224,0.03);}
+  .card .paper.on{opacity:1}
+  .card .seal{position:absolute;top:16px;right:16px;width:42px;height:42px;border-radius:6px;
+    background:var(--seal);color:#f5eee0;display:flex;align-items:center;justify-content:center;
+    font-size:13px;line-height:1.05;text-align:center;writing-mode:vertical-rl;letter-spacing:1px;
+    box-shadow:0 0 14px rgba(197,64,46,0.35);opacity:0;transition:opacity .4s ease;transform:scale(.6) rotate(-4deg)}
+  .card .seal.on{opacity:1;transform:scale(1) rotate(-4deg)}
+  .card .body{position:relative;z-index:1}
+  .term{font-size:15px;color:var(--gold);letter-spacing:3px;text-shadow:0 0 10px rgba(202,168,90,0.35);opacity:0;transition:opacity .4s}
+  .term.on{opacity:1}
+  .date{font-size:46px;font-weight:600;margin:6px 0 2px;letter-spacing:2px}
+  .ganzhi{font-size:13px;color:var(--txt-dim);letter-spacing:2px}
+  .yi{margin-top:14px;font-size:13px;color:var(--txt-dim);line-height:1.7}
+  .yi b{color:var(--txt);font-weight:500}
+
+  /* ===== 控制条 ===== */
+  .panel{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;flex-wrap:wrap;gap:14px 22px;
+    justify-content:center;padding:14px 18px;background:rgba(15,13,11,0.82);backdrop-filter:blur(8px);
+    border-top:1px solid rgba(245,238,224,0.08);font-size:13px}
+  .grp{display:flex;align-items:center;gap:8px}
+  .grp>span{color:var(--txt-dim);margin-right:2px}
+  button{font-family:var(--font-cn);background:transparent;color:var(--txt);border:1px solid rgba(245,238,224,0.18);
+    border-radius:999px;padding:5px 13px;cursor:pointer;transition:.2s;font-size:13px}
+  button:hover{border-color:var(--gold);color:var(--gold)}
+  button.active{background:var(--gold);color:#1a1714;border-color:var(--gold);font-weight:600}
+  .swatch{width:11px;height:11px;border-radius:50%;display:inline-block;margin-right:5px;vertical-align:-1px}
+  label.chk{display:flex;align-items:center;gap:6px;cursor:pointer;color:var(--txt-dim)}
+  label.chk input{accent-color:var(--gold)}
+  .hint{position:fixed;top:14px;left:0;right:0;text-align:center;z-index:5;color:var(--txt-dim);font-size:12px;letter-spacing:1px}
+</style>
+</head>
+<body>
+<div id="mood"><svg id="moodSvg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="gAura" cx="50%" cy="38%" r="60%">
+      <stop offset="0%" stop-color="#fff" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect id="aura" class="aura" x="0" y="0" width="1200" height="800" fill="url(#gAura)" opacity="0.12"/>
+  <g class="mist">
+    <path id="ridge1" class="ridge" d="" fill="#fff" opacity="0.05"/>
+    <path id="ridge2" class="ridge" d="" fill="#fff" opacity="0.08"/>
+    <path id="ridge3" class="ridge" d="" fill="#fff" opacity="0.11"/>
+  </g>
+  <g id="motifG"><path id="motif" class="motif" d="" fill="none" stroke="#fff" stroke-width="2" opacity="0.12" stroke-linecap="round"/></g>
+</svg></div>
+
+<div class="hint">节气意境背景预览 · 切换季节 / 调色板 / 分层，确认视觉方向后据此编码</div>
+
+<div class="stage">
+  <div class="card" id="card">
+    <div class="paper" id="paper"></div>
+    <div class="seal" id="seal">心流<br>时至</div>
+    <div class="body">
+      <div class="term" id="term">霜降 · 秋</div>
+      <div class="date">廿四</div>
+      <div class="ganzhi">丙戌月 · 庚寅日</div>
+      <div class="yi"><b>宜</b>　祈福 出行 纳财　　<b>忌</b>　动土 词讼</div>
+    </div>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="grp"><span>季节</span>
+    <button data-season="spring">春·竹青</button>
+    <button data-season="summer">夏·石榴</button>
+    <button data-season="autumn" class="active">秋·赭金</button>
+    <button data-season="winter">冬·靛青</button>
+  </div>
+  <div class="grp"><span>调色板</span>
+    <button data-pal="season" class="active"><span class="swatch" style="background:#b07a3c"></span>随节气</button>
+    <button data-pal="vermilion"><span class="swatch" style="background:#c5402e"></span>朱砂</button>
+    <button data-pal="jade"><span class="swatch" style="background:#6e9c8e"></span>青绿</button>
+    <button data-pal="gold"><span class="swatch" style="background:#b07a3c"></span>金碧</button>
+    <button data-pal="moon"><span class="swatch" style="background:#5c84a0"></span>月白</button>
+  </div>
+  <div class="grp"><span>分层</span>
+    <label class="chk"><input type="checkbox" id="cMood" checked>意境</label>
+    <label class="chk"><input type="checkbox" id="cPaper">纸底</label>
+    <label class="chk"><input type="checkbox" id="cSeal" checked>钤印</label>
+    <label class="chk"><input type="checkbox" id="cGold" checked>描金</label>
+  </div>
+</div>
+
+<script>
+const SEASON = {
+  spring:{label:'春',accent:'#6e9c8e',rgb:'110,156,142'},
+  summer:{label:'夏',accent:'#c9563c',rgb:'201,86,60'},
+  autumn:{label:'秋',accent:'#b07a3c',rgb:'176,122,60'},
+  winter:{label:'冬',accent:'#5c84a0',rgb:'92,132,160'},
+};
+const PAL = {
+  vermilion:'#c5402e', jade:'#6e9c8e', gold:'#b07a3c', moon:'#5c84a0', season:null
+};
+let curSeason='autumn', curPal='season';
+
+// 三层远山轮廓（平滑贝塞尔山脊），按季节微调形态
+function ridgePath(baseY, amp, seed){
+  let d=`M0 ${baseY}`;
+  let x=0, y=baseY;
+  while(x<1200){
+    const nx=x+180+ (seed%3)*20;
+    const ny=baseY - (Math.sin((x+seed*53)/220)*amp) - ((seed*37+x)%70)/7;
+    const cx=x+(nx-x)/2;
+    d+=` Q ${cx} ${y-amp*0.6} ${nx} ${ny}`;
+    x=nx; y=ny;
+  }
+  d+=` L1200 800 L0 800 Z`;
+  return d;
+}
+// 季节母题：竹/荷/枯枝/寒月
+function motifPath(season){
+  switch(season){
+    case 'spring': // 新篁：几竿竹 + 叶点
+      return 'M880 760 L884 470 M884 560 q26 -10 30 -34 M884 600 q-26 -10 -30 -34 M884 520 q24 -8 28 -30';
+    case 'summer': // 荷：弧纹涟漪 + 一茎
+      return 'M820 700 q60 -120 4 -230 M824 560 q40 14 70 0 M824 610 q54 18 96 2 M824 520 q34 12 60 0';
+    case 'autumn': // 枯枝落叶
+      return 'M860 760 L866 520 M866 560 q40 -16 70 -54 M866 600 q-34 -18 -58 -52 M866 540 q30 -10 52 -40';
+    case 'winter': // 寒枝 + 月（月用单独圆）
+      return 'M840 760 L846 540 M846 580 q44 -20 76 -60 M846 620 q-36 -20 -64 -58';
+  }
+}
+function apply(){
+  const s = SEASON[curSeason];
+  const tint = (curPal==='season') ? s.accent : PAL[curPal];
+  const rgb  = (curPal==='season') ? s.rgb     : hexToRgb(tint);
+  // 光晕
+  const aura=document.getElementById('aura');
+  aura.setAttribute('fill', `rgba(${rgb},1)`);
+  aura.setAttribute('opacity', 0.13);
+  // 远山（近大远小、近浓远淡）
+  const r1=document.getElementById('ridge1'), r2=document.getElementById('ridge2'), r3=document.getElementById('ridge3');
+  r1.setAttribute('d', ridgePath(560, 60, 1)); r1.setAttribute('fill',`rgba(${rgb},1)`); r1.setAttribute('opacity',0.05);
+  r2.setAttribute('d', ridgePath(640, 80, 3)); r2.setAttribute('fill',`rgba(${rgb},1)`); r2.setAttribute('opacity',0.08);
+  r3.setAttribute('d', ridgePath(720,100, 5)); r3.setAttribute('fill',`rgba(${rgb},1)`); r3.setAttribute('opacity',0.12);
+  // 母题
+  const m=document.getElementById('motif');
+  m.setAttribute('d', motifPath(curSeason)); m.setAttribute('stroke',`rgba(${rgb},1)`); m.setAttribute('opacity',0.14);
+  // 冬加月
+  let moon=document.getElementById('moon');
+  if(curSeason==='winter'){ if(!moon){moon=document.createElementNS('http://www.w3.org/2000/svg','circle');moon.id='moon';moon.setAttribute('cx',930);moon.setAttribute('cy',180);moon.setAttribute('r',46);moon.setAttribute('fill',`rgba(${rgb},1)`);moon.setAttribute('opacity','0.10');moon.setAttribute('class','motif');document.getElementById('motifG').appendChild(moon);} moon.setAttribute('fill',`rgba(${rgb},1)`);}
+  else if(moon){moon.remove();}
+  // 文案
+  const labelMap={spring:'春',summer:'夏',autumn:'秋',winter:'冬'};
+  const termMap={spring:'清明',summer:'夏至',autumn:'霜降',winter:'大雪'};
+  document.getElementById('term').textContent = `${termMap[curSeason]} · ${labelMap[curSeason]}`;
+}
+function hexToRgb(h){const n=parseInt(h.slice(1),16);return `${(n>>16)&255}, ${(n>>8)&255}, ${n&255}`;}
+
+// 事件
+document.querySelectorAll('[data-season]').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('[data-season]').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active'); curSeason=b.dataset.season; apply();
+});
+document.querySelectorAll('[data-pal]').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('[data-pal]').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active'); curPal=b.dataset.pal; apply();
+});
+document.getElementById('cMood').onchange=e=>document.getElementById('mood').classList.toggle('off',!e.target.checked);
+document.getElementById('cPaper').onchange=e=>document.getElementById('paper').classList.toggle('on',e.target.checked);
+document.getElementById('cSeal').onchange=e=>document.getElementById('seal').classList.toggle('on',e.target.checked);
+document.getElementById('cGold').onchange=e=>document.getElementById('term').classList.toggle('on',e.target.checked);
+apply();
+</script>
+</body>
+</html>

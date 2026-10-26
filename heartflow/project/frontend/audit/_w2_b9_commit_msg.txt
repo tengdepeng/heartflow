@@ -1,0 +1,53 @@
+W2 深色对比度·第九批：面板骨架冻结色 → ink 通道收编（9 文件 22 处）
+
+主题：一批「深底档浅色被写死、浅底主题不跟随」的面板骨架文字色。
+这批色值（#dce4f0 / #8a97ad / #7a879c / #c9d6b8 / #d8ccb8 / #e8ece4 /
+#c46a5a / #8a9a7a）在浅底主题下实测仅 1.01~3.73:1，属灾难级。
+
+修法（值守恒）：新建/复用 ink 通道，深底值 = 原值（逐字节相同 ⇒
+默认主题零视觉变化），浅底值 = 保色相深版（按各通道**最深的目标底**定）。
+
+新增 6 个 ink 通道（design-tokens.css，深/浅两档各 6 行）：
+  azure-220-228-240  (#dce4f0) 深 220,228,240 / 浅 27,36,54
+  azure-138-151-173  (#8a97ad) 深 138,151,173 / 浅 31,39,52
+  azure-122-135-156  (#7a879c) 深 122,135,156 / 浅 74,84,100
+  moss-201-214-184   (#c9d6b8) 深 201,214,184 / 浅 63,74,48
+  warm-216-204-184   (#d8ccb8) 深 216,204,184 / 浅 90,79,63
+  warm-232-236-228   (#e8ece4) 深 232,236,228 / 浅 47,51,44
+复用既有通道：moss-138-154-122(#8a9a7a)、warm-196-106-90(#c46a5a)。
+
+迁移清单（20 处 / 8 组件）：
+  PhotoDiaryPanel      .pd-panel-sub/.pd-block-label/.pd-stat-num/.pd-stat-label/.pd-hint
+  LettersPanel         .lt-panel-title/.lt-panel-sub/.lt-block-label/.lt-stat-num/.lt-stat-label/.lt-hint
+  bag/BagOrganizePanel .bop-stat-num/.bop-rule-name/.bop-btn.danger/.bop-suggest.low .bop-suggest-sev
+  OutputStatsPanel     .ost-stat-num
+  OutputSnapshotsPanel .os-stat-num
+  AnniversaryHealthPanel .ahp-block-title
+  ObservationPlanPanel .opp-phase-planets（父元素，一处覆盖 5 条 chip）
+                       .opp-sub（rgba(--accent-rgb,0.45) 探针高估 4.4，真实约 1.9 → --accent-text）
+  VersionHistoryPanel  .vhp-stat-num
+
+两处需单独处置（不套用通道）：
+  · .vhp-stat-num：其容器在浅底主题下仍合成出中灰 rgb(154,155,151)，
+    既有通道浅底值 51,55,47 在该底上仅 4.35 ⇒ 单独 [data-bg="light"] 覆写
+    rgb(34,38,30)（5.50:1）。既有通道牵连 12+ 使用方（含并行执行体文件），故不调值。
+  · .bop-btn：失败项实为 .danger 变体（#c46a5a），基类用 --accent-text 未动。
+
+判据：只认探针 v5 实测 wcagFail 的实例；同值但当前未采样的其余选择器
+（如 .pd-album-title 等 20 余处同值行）保持不动 —— 它们可能落在恒深底上，
+盲改会造成回归，留作后续批次的采样候选。
+
+验证（v5 口径，同 server 会话）：
+  · 浅底：我方 20 个目标选择器 54 条失败**全部归零**，残留 0，
+    **全局计数上升 0 项**（零回归）
+  · 深底：.opp-sub 1→0，其余目标**零变化**（值守恒成立）；
+    全局上升 4 项全为 bar-* 全局导航栏，op=0.091 属过渡态采样
+    （FloatingNavBar 为 CLEAN，不在改动范围）
+  · vue-tsc --noEmit：0 错误
+  · 单测 7 文件 118 条全绿
+  · 铁律核查：全局 grep 确认无误改 border-color / background
+  · CRLF 行尾完整保留（4 个 CRLF 文件行数与 CRLF 计数均与 HEAD 一致）
+
+注意：工作区存在并行执行体「第九批-A」对 LettersPanel / PhotoDiaryPanel /
+BagOrganizePanel 的同文件改动，已用 hunk 级暂存（update-index 重建索引）
+只提交我方改动，他人改动完整留在工作区未动。

@@ -1,0 +1,31 @@
+feat(almanac): 空态引导·安全试点 — 6 处面板空态统一复用共享 EmptyState
+
+线程 3「空态引导」收尾的安全试点：把 6 个「非并发(clean)」面板的 ad-hoc 空态
+（手写 <p class="xxx-empty">）迁到共享 EmptyState 组件，并把原本揉在一句话里的
+「暂无X」与「下一步引导语」拆成 title + hint 两层，补齐空态的引导语义。
+
+组件（6）：ABTestPanel(3) / AnchorJournalPanel(3) / AnniversaryHealthPanel(2) /
+ConstitutionTrendPanel(4) / CreditCardPanel(1) / AutoArchivePanel(1)，共 14 处空态。
+连带删除 6 个 bespoke 空态样式类（含 2 处硬编码色 #a89e90 / #8a9a7a）。
+
+EmptyState.vue：新增 prefers-reduced-motion 守卫（.hf-empty__glow { animation: none }）。
+依据：全局 states.css 的 reduced-motion 守卫只归零 animation-duration/iteration-count，
+从不重置 animation-name ⇒ 呼吸光晕此前在 reduced-motion 下仍处于「有动画名」状态。
+
+显式 import 依赖：EmptyState 既无全局注册也无自动导入插件（97 个消费文件均显式
+import），本波 6 个文件补 `import EmptyState from './EmptyState.vue'`。
+
+验证：
+- vue-tsc --noEmit：0 error
+- vitest（7 个受影响测试文件）：167 passed
+- 真机探针 probe_empty_state（真实 Chrome）：15/15 PASS
+  （#/anchor 面板内 3 处、#/relations 面板内 2 处共享 EmptyState；面板内无手写 <p>
+    残留；默认态 animationName=hf-empty-breathe-*，reduced-motion 下=none；
+    console/pageerror 均 0）
+- 令牌 lint：改动文件无新增违规
+
+并发纪律：CreditCardPanel.vue 同时被他人令牌化流改写（3 处颜色令牌化），本波只把
+自己 3 个 hunk 精确写入暂存区（git apply --cached --unidiff-zero --recount），
+他人 3 个 hunk 仍留在工作区未暂存，未裹入本提交。
+
+未 push。

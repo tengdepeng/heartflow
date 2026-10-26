@@ -259,7 +259,7 @@ onMounted(() => {
 .brp-summary-metric span { font-size: var(--hf-f-micro); color: rgba(255, 246, 230, 0.4); }
 
 .brp-recs { display: flex; flex-direction: column; gap: var(--hf-s-sm); }
-.brp-rec { display: flex; flex-direction: column; gap: var(--hf-s-xs); padding: var(--hf-s-md); border-radius: var(--hf-r-md); background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(138, 122, 106, 0.1); }
+.brp-rec { display: flex; flex-direction: column; gap: var(--hf-s-xs); padding: var(--hf-s-md); border-radius: var(--hf-r-md); background: var(--bg-surface); border: 1px solid rgba(138, 122, 106, 0.1); }
 .brp-rec-head { display: flex; align-items: center; gap: var(--hf-s-sm); }
 .brp-rec-title-wrap { flex: 1; display: flex; flex-direction: column; gap: var(--hf-s-xxs); min-width: 0; }
 .brp-rec-title { font-size: var(--hf-f-sm); color: rgba(255, 246, 230, 0.9); }

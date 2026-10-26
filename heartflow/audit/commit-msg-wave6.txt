@@ -1,0 +1,9 @@
+feat(design-tokens): 第六波 font-weight 字重令牌化治理
+
+- schema.ts 新增 weight 组 7 档：--hf-fw-thin/light/regular/medium/semibold/bold/extrabold（200-800，无单位，面板可调不固定）
+- design-tokens.css 补静态缺省块（JS 启动前兜底）
+- 563 文件 / 2120 处 font-weight 数值字面量 → var(--hf-fw-*)，值守恒
+- 离群 450/650 各 2 处（RelationHall/GardenNarrativePanel 可变字体微调）保留字面量
+- .ts 导出模板（data-port-converter/markdown-export/health-report）不改写：外部浏览器无令牌上下文，改写会静默丢字重
+- 验证链：花括号 691/691；lint --strict --scope=all 违规 0；vitest 9 文件 349 测试全过；verify-purity 我方全放行
+- 排除他人并发：4 个活跃改写文件（SeasonalRituals/ClauseEditorPanel/Astrolabe/CrystalDetail）+ use-constitution-status.ts 等注释类并发，增删数与治理前逐字一致

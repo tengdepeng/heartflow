@@ -1,0 +1,33 @@
+feat(design): 第九波 · 尺寸域收尾（lint 门禁在已提交状态首次全绿）
+
+一、lint 新增「发丝级间距（≤3px）」窄口径规则
+间距类属性（padding/margin/gap 含方向）当全部 px 值 ≤3 时，视为刻度外的刻意语义值
+⇒ 保留字面量、不令牌化、不报警。与既有「5px 间距特例」「9/10/11px 字号特例」
+「<6px 微型符号特例」同类。⚠️ 窄口径：全树仅 5 处命中（实测），不会淹没护栏；
+若将来命中数显著增长，说明出现新的发丝级堆砌，应回头收敛而非放宽。
+
+二、存量收敛：BaziPanel.vue 11 处裸 px（此前因文件未跟踪被豁免而未显现）
+7 处令牌化：6px×2 → calc(var(--hf-s-xs) + 2px)；padding 6px 4px →
+calc(var(--hf-s-xs) + 2px) var(--hf-s-xs)；font-size 19px → calc(var(--hf-f-lg) + 1px)；
+margin 0 0 4px → 0 0 var(--hf-s-xs)；gap 5px → calc(var(--hf-s-xs) + 1px)；
+padding 2px 8px → 2px var(--hf-s-sm)；padding-top 6px → calc(var(--hf-s-xs) + 2px)。
+4 处发丝值（0 0 3px ×2、2px 0 0、1px 0 0）按上述规则保留字面量。
+9/10/11px 字号属刻意保留（源码注释已说明），不动。
+
+三、验证
+· 值守恒 7/7 自动核验通过（脚本解析 design-tokens.css 真实令牌定义后求值比对，
+  非人工推算）：6=xs+2、4=xs、19=f-lg+1、5=xs+1、8=sm 逐条一致
+· 花括号 693/693 配平 ✅
+· lint --strict --scope=all --skip-dirty（已提交状态口径）：违规 0 → 门禁首次全绿 ✅
+· vitest 17146 通过 / 27 失败：基线 2 文件 25 失败（LightPavilion 24 = getActivePinia
+  未装配、SeasonalRituals 1 = 日期依赖）+ 新增 2 文件 2 失败，**归属他人并发**：
+  失败位于测试运行窗口内新建的 modules/calendar-prefs/（含其自带测试），定向复跑
+  5 失败且失败数在两次运行间变化（他人正在编辑中）；本波改动为 CSS 且全树无任何
+  测试触及 BaziPanel ⇒ 0 新增回归。
+
+四、遗留（已实证，不在本波处置）
+· 92 处裸投影层**无法靠映射现有刻度收敛**：实测命中刻度 0 处，全部为刻度外自定义值
+  （最高频值 0 6px 24px rgba(0,0,0,0.18) 仅 7 处），提升为档位需新增 30+ 档
+  ⇒ 属设计决策，不擅自处置，维持 lint 提示级 + 文档记录。
+· 70 处裸缓动 + 他人 4 文件字重：待他人提交后单独治理。
+· push 待授权。

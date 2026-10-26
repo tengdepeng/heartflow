@@ -1,0 +1,22 @@
+W2 第四批：前景强调色迁移收口至全 src 树（accent-text 令牌补全）
+
+第三批只覆盖 components/modules 两目录，遗留 views/layouts 等 104 个干净文件
+的前景色仍用 var(--accent)（深底上 4.39-4.95:1，部分不达 WCAG AA）。本批把
+迁移扩展到整个 src 树的全部干净 .vue 文件。
+
+- 迁移范围：color / -webkit-text-fill-color / fill / stroke / caret-color
+  五种前景属性中的 var(--accent) -> var(--accent-text)、
+  rgba(var(--accent-rgb), a) -> rgba(var(--accent-text-rgb), a)
+- 62 个文件 591 处，字节级读写 + 逐行保留 CRLF，幂等；实时 dirty 集排除
+  并发文件（非己勿动），diff 经校验 591/591 行全部含 accent 且均属前景属性
+- EmotionGarden.vue 的 .orn-diamond 装饰字形回滚为 var(--accent)：该字形
+  所在花园面板偏亮，提亮后的 accent-text 对比度 2.89 反而低于原强调色
+  （探针 garden 路由 +1 违规的根因，本批唯一回滚）
+
+实证（probe_deep_v3 / probe_light_v3，stash 同态隔离前后对比）：
+- 深底 WCAG 违规 638 -> 559（-79），7 路由改善、0 回退
+- 浅底 WCAG 违规 1568 -> 1557（-11），2 路由改善、0 回退
+- 深底两次采样 559 完全一致（确定性）；浅底复跑 1557（首跑 1562 的
+  home +5 系 FloatingNavBar bar-idle 0.45 淡出与采样竞速的探针抖动，
+  复跑 zero 复现，与本批无关——该文件未被本批触碰）
+- vue-tsc --noEmit 0 错误；覆盖 62 文件的 87 个测试文件全绿

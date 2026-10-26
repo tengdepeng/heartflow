@@ -83,6 +83,7 @@
               @switchMode="switchMode"
               @toggleOverflow="toggleOverflow"
               @finish="finishFocusSession"
+              @captureMoment="captureMoment"
             />
           </div>
         </div>
@@ -158,6 +159,7 @@ import FocusStats from '../components/FocusStats.vue'
 import DeskSpaces from '../components/DeskSpaces.vue'
 import { useAdvisor } from '../resonance/bridges/advisor'
 import { useViewEntrance } from '../composables/useViewEntrance'
+import { requestPhotoCapture } from '../modules/anchor/photo-diary-bridge'
 
 const { entranceClass } = useViewEntrance()
 
@@ -234,6 +236,11 @@ const focusElapsedSeconds = computed(() =>
 
 function finishFocusSession() {
   timer.finish()
+}
+
+/** 完成并留影：发本地「留影意图」，由相册 Dock 跳转 / 面板打开当天录入区（本地私有，零网络） */
+function captureMoment() {
+  requestPhotoCapture()
 }
 
 function enterSafeIsland() {
@@ -523,7 +530,7 @@ watch(() => timer.isCompleted, (done) => {
   font-size: var(--hf-f-7xl);
   color: #26324a;
   opacity: 1;
-  text-shadow: 0 1px 3px rgba(255, 255, 255, 0.85), 0 0 22px rgba(200, 222, 252, 0.75);
+  text-shadow: 0 1px 3px var(--bg-elevated), 0 0 22px rgba(200, 222, 252, 0.75);
 }
 
 /* 悬停舞台：玉珠 + 控件共享同一 hover 区；控件收起时仍属此区，

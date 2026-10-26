@@ -1,0 +1,298 @@
+%% 照片日记相册 · 增量架构类图
+%% 配套文档：docs/system_design.md
+%% 实读基准：photo-diary.ts(728行) / photo-diary-analytics.ts(232行) / PhotoDiaryPanel.vue(1766行)
+
+classDiagram
+  direction LR
+
+  class PhotoEntry {
+    +string id
+    +string date
+    +string[] images
+    +string[] thumbs
+    +string[] captions
+    +string caption
+    +string albumId
+    +string audio
+    +boolean favorite
+    +string[] tags  %% 实为 string[][]，与 images 同序
+    +IPhotoImageEdit[] edits
+    +number dailyPick
+    +string createdAt
+  }
+
+  class IPhotoImageEdit {
+    +number rotateTurns
+    +boolean flipped
+    +string filter
+  }
+
+  class PhotoTrashItem {
+    +string id
+    +string date
+    +number originalIndex
+    +string[] images
+    +string[] thumbs
+    +string[] captions
+    +string[] tags  %% 实为 string[][]，与 images 同序
+    +IPhotoImageEdit[] edits
+    +number dailyPick
+    +boolean favorite
+    +string deletedAt
+  }
+
+  class PhotoAlbum {
+    +string id
+    +string name
+    +string coverDate
+    +number coverIndex
+    +string createdAt
+  }
+
+  class IPhotoSlide {
+    +string key
+    +string date
+    +number index
+    +string image
+    +string thumb
+    +string caption
+    +string entryCaption
+    +string albumId
+    +string[] tags
+    +boolean favorite
+  }
+
+  class IPhotoFilter {
+    +string keyword
+    +string dateFrom
+    +string dateTo
+    +string albumId
+    +string[] tags
+    +boolean favoriteOnly
+  }
+
+  class IPhotoDailyMoment {
+    +string date
+    +number index
+    +string image
+    +string thumb
+    +string caption
+    +boolean picked
+  }
+
+  class IPhotoRitualCue {
+    +string kind
+    +string icon
+    +string title
+    +string body
+  }
+
+  class IPhotoDrawPlan {
+    +number srcW
+    +number srcH
+    +number dstW
+    +number dstH
+    +boolean swapped
+    +number sx
+    +number sy
+    +number sw
+    +number sh
+  }
+
+  class IResolvedPhotoRef {
+    +string image
+    +string thumb
+    +string caption
+    +string date
+    +number index
+  }
+
+  class IAlbumExportManifest {
+    +object album
+    +string exportedAt
+    +number count
+    +IAlbumExportItem[] items
+  }
+
+  class IAlbumExportItem {
+    +string file
+    +string date
+    +number index
+    +string caption
+    +string entryCaption
+    +string[] tags
+    +boolean favorite
+    +IPhotoImageEdit edit
+  }
+
+  class IFocusMomentRequest {
+    +string id
+    +string date
+    +string label
+    +string requestedAt
+  }
+
+  class PhotoRef {
+    +string date
+    +number index
+    +string imageKey
+  }
+
+  %% ---- 服务类（纯函数层 / IO 层 / 桥层） ----
+
+  class usePhotoDiary {
+    <<store>>
+    +entries
+    +albums
+    +trash
+    +load()
+    +addImages()
+    +trashImage()
+    +trashEntry()
+    +restoreTrashItem()
+    +moveImage()
+    +setImageCaption()
+    +toggleFavorite()
+    +setImageTags()
+    +toggleImageTag()
+    +allTags()
+    +applyImageEdit()
+    +resetImageEdit()
+    +setDailyPick()
+    +filteredEntries()
+    +exportJson()
+    +importJson()
+  }
+
+  class AnalyticsPure {
+    <<pure>>
+    +buildPhotoSlides()
+    +matchesPhotoFilter()
+    +filterPhotoSlides()
+    +filterPhotoEntries()
+    +collectPhotoTags()
+    +buildTagGroups()
+    +buildSlideshowPlaylist()
+    +buildDailyMoments()
+    +dailyRitualCue()
+    +groupEntriesByMonth()
+    +computePhotoStreak()
+    +buildPhotoMonthGrid()
+    +buildPhotoHeatmap()
+    +findPhotosOnThisDay()
+  }
+
+  class PhotoEditPure {
+    <<pure>>
+    +normalizeEdit()
+    +isEditEmpty()
+    +rotateEdit()
+    +flipEdit()
+    +setFilter()
+    +planDraw()
+    +filterToCssFilter()
+  }
+
+  class PhotoDiaryRef {
+    <<pure>>
+    +resolvePhotoRef()
+  }
+
+  class PhotoDiaryEditIO {
+    <<io>>
+    +applyEditToDataUrl()
+    +rebakeThumb()
+  }
+
+  class PhotoDiaryExportIO {
+    <<io>>
+    +dataUrlToBytes()
+    +buildAlbumManifest()
+    +buildAlbumZip()
+    +buildPrintHtml()
+    +openPrintWindow()
+    +downloadBlob()
+  }
+
+  class PhotoDiaryBridge {
+    <<bridge>>
+    +onFocusMomentRequest()
+    +requestFocusMoment()
+    +pendingFocusMoments()
+    +consumeFocusMoment()
+  }
+
+  %% ---- UI 组件 ----
+
+  class PhotoDiaryPanel {
+    <<vue>>
+    +viewMode
+    +filter
+    +openViewer()
+  }
+
+  class PhotoRitualCard {
+    <<vue>>
+  }
+  class PhotoDailyStrip {
+    <<vue>>
+  }
+  class PhotoEditToolbar {
+    <<vue>>
+  }
+  class PhotoSlideshowOverlay {
+    <<vue>>
+  }
+  class PhotoDiaryDock {
+    <<vue>>
+  }
+  class PhotoTile {
+    <<vue>>
+  }
+
+  %% ---- 宿主 / 跨房间组件 ----
+  class AppVue {
+    <<vue>>
+  }
+  class TimerControls {
+    <<vue>>
+  }
+  class CapsuleVue {
+    <<vue>>
+  }
+  class AnchorJournalRetroPanel {
+    <<vue>>
+  }
+
+  %% ---- 关系：数据聚合 ----
+  PhotoEntry "1" o-- "n" IPhotoImageEdit : edits（同序）
+  PhotoEntry "1" --> "n" IPhotoSlide : buildPhotoSlides（按图展开）
+  PhotoEntry "1" --> "0..1" PhotoTrashItem : trashImage / trashEntry
+  PhotoAlbum "1" o-- "n" PhotoEntry : albumId
+  IAlbumExportManifest "1" *-- "n" IAlbumExportItem
+  IPhotoImageEdit --> IPhotoDrawPlan : planDraw
+  IFocusMomentRequest --> PhotoEntry : 消费后入库
+
+  %% ---- 关系：服务依赖 ----
+  PhotoDiaryPanel ..> usePhotoDiary : 读写
+  PhotoDiaryPanel ..> AnalyticsPure : 筛选/分组/播放列表
+  PhotoDiaryPanel ..> PhotoEditPure : 编辑纯函数
+  PhotoDiaryPanel ..> PhotoDiaryEditIO : canvas 壳
+  PhotoDiaryPanel ..> PhotoDiaryExportIO : 导出
+  PhotoDiaryPanel ..> PhotoDiaryBridge : 消费留影请求
+  PhotoDiaryEditIO ..> PhotoEditPure : planDraw / filterToCssFilter
+  PhotoDiaryExportIO ..> AnalyticsPure : IPhotoSlide 入参
+
+  %% ---- 关系：组件组合 ----
+  PhotoDiaryPanel *-- PhotoRitualCard
+  PhotoDiaryPanel *-- PhotoDailyStrip
+  PhotoDiaryPanel *-- PhotoEditToolbar
+  PhotoDiaryPanel --> PhotoSlideshowOverlay : Teleport to=body
+  PhotoDiaryPanel *-- PhotoTile : 所有图片展示位
+  AppVue ..> PhotoDiaryDock : 全局悬浮入口
+
+  %% ---- 跨房间 ----
+  TimerControls ..> PhotoDiaryBridge : 完成并留影
+  CapsuleVue ..> PhotoDiaryRef : resolvePhotoRef
+  AnchorJournalRetroPanel ..> PhotoDiaryRef : resolvePhotoRef
+  PhotoRef ..> IResolvedPhotoRef : imageKey 优先 / index 兜底

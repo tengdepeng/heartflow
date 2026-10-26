@@ -1,0 +1,40 @@
+W2 第六批：恒深面板副标题 / 恒浅卡注脚 / opacity 拖累三级收敛（5 文件）
+
+承第五批（fallback 补迁 + 别名手术）。本批按探针 v3 口径逐类解剖后精准收编三类
+「非前景强调色」残留：恒深玻璃上的灰阶副标题、恒浅卡上的次级注脚、以及被
+opacity 稀释拖垮的文字层。5 个文件全部为 CLEAN（并发 --bg-surface 注入波及
+StargazingSpotsPanel 令牌化波、AlmanacCalendar 102/77 并发大改、BodySyncPanel
+Pinia 惰性访问修复均已排除）。
+
+1. 恒深玻璃副标题（MeditationCheckinPanel 先例范式推广）：
+   LightGardenPanel / MeditationAudioPanel 的 .panel-subtitle 位于 var(--glass-bg)
+   恒深玻璃（popover-unify.css :root rgba(36,30,23,.86)，浅底不翻转）之内，
+   #6b7280 实测深底 3.52 / 浅底 2.26 → rgba(var(--hf-white-rgb), 0.72)（浅底 10.93）。
+   BodySyncPanel 同款因并发真实修改（Pinia 惰性访问）排除，留待后续批。
+2. 恒浅卡注脚：MeditationAudioPanel .sound-note 所在的 .sound-item 是 --hf-overlay-white-12
+   恒浅卡（探针实测深底 rgb(188,187,185) / 浅底 rgb(198,196,194) 双态皆浅，同卡
+   .sound-name 固定深墨 #1f2937 亦循此范式），#9ca3af 双底 1.32 / 1.47 → gray-700
+   #374151（双态 5.36 / 5.95）。浅卡必须固定深字，主题令牌在深底会翻亮，不可用。
+3. opacity 稀释层（探针 opTotal 字段定位）：
+   - MoonAtlasPanel：.mna-item-d 自身 0.55 × .is-far 0.6 = opTotal 0.33，深底 2.59 /
+     浅底 2.05；非远侧态 0.55 浅底 3.74。收敛为 is-far 0.75 × d 0.9：非远侧 opTotal 0.9
+     （深底 13.1 / 浅底 11.2）、远侧 0.675（深底 7.6 / 浅底 5.3），弱化层级语义保留。
+     .mna-empty 同族 0.55 → 0.9 保持一致。
+   - Bag.vue .bcc-tag-proficiency：opacity 0.5 把 --accent-text 稀释至 2.62 / 3.11 →
+     0.9（双底 ≥5.8 / ≥10.6），弱化层级由 micro 字号承担。
+   - FloatingNavBar .bar-btn：原 var(--hf-ink-strong-3) 深底 = 白 0.7（W1 值守恒值
+     不可动）导致 glyph 2.52（need 3）→ 改走 --text-primary（深底 #e8e0d8 / 浅底
+     deriveVars 翻墨），常态 31 处全消，与 hover #f0d6b8 仍保持色相差。
+
+探针实证（v3 口径，同态隔离：stash 本批 5 文件起 before 态 dev server，pop 后
+起 after 态 server，双底各测）：
+- 深底 WCAG 527 → 465（首测）/ 480（复测），净减 47~62
+- 浅底 WCAG 1544 → 1457（复测逐页一致：time-corridor -46 / goals -13 / bag -28），净减 87
+- reading 页 after 首测 +7 表观波动经复跑证实为 bar-idle 4.5s 淡出与采样竞速
+  （opTotal 0.032/0.115 特征，三态 5/12/7 跳变），非代码回归
+- 目标类：sound-note 22 处、mna-item-d 46 处、bcc-tag-proficiency 56 处、bar-btn
+  常态 31 处全数达标；panel-subtitle 6 → 2（BodySyncPanel 并发排除项）
+
+验证：vue-tsc --noEmit 0 error（8GB 堆，2GB 堆会 OOM——与本次纯 CSS 改动无关）；
+相关单测 MoonAtlasPanel/Bag/LightPavilion/NavTreeNode 65/65 全绿；
+CRLF 全文件守恒（395/519/230/1655/740 行逐行核验）。

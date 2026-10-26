@@ -188,7 +188,7 @@ function onCanvasUp() {
   align-items: center;
   justify-content: center;
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.45);
+  color: rgba(var(--accent-text-rgb), 0.45);
 }
 
 .whz-toolbar { display: flex; gap: var(--hf-s-sm); margin-top: var(--hf-s-md); }

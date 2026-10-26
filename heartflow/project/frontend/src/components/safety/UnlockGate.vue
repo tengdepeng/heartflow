@@ -114,7 +114,7 @@ async function useDevice() {
   width: 52px;
   height: 52px;
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #f4d9a8, #d4a574 55%, #9c6b3f 100%);
+  background: radial-gradient(circle at 35% 30%, #f4d9a8, var(--accent) 55%, #9c6b3f 100%);
   box-shadow: 0 0 26px rgba(212, 165, 116, 0.55), inset 0 2px 6px rgba(255, 255, 255, 0.4);
   animation: unlock-float 4s var(--hf-ease-in-out) infinite;
 }

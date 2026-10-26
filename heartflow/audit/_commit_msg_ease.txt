@@ -1,0 +1,29 @@
+feat(design): 缓动函数令牌化 · 裸 timing-function 收敛为 --hf-ease-* 刻度
+
+第七波：新增「动效缓动」刻度族。裸 ease / ease-in / ease-out / ease-in-out / linear
+及高频 cubic-bezier 收敛为 --hf-ease-* 令牌引用，共 273 文件 / 1596 处引用。
+
+令牌定义（design-tokens.css 静态 CSS 层，不进 schema/面板：缓动为固定设计决策）
+  --hf-ease-linear / base / in / out / in-out / smooth / spring / soft / expo / sine / out-soft
+  keyword 与 cubic-bezier 精确守恒：替换后计算值与浏览器关键字规范值逐字一致
+  （--hf-ease-base = cubic-bezier(0.25,0.1,0.25,1) 即 ease 关键字规范值）
+
+改写脚本 audit/rewrite-ease-tokens.cjs
+  · 范围：.vue <style> 块 + .css（不含 .ts：运行时动态值无令牌上下文）
+  · 排除：令牌源 design-tokens.css（防递归）、git 未跟踪 ??、他人并发 M/A 文件
+  · 行级处理、CRLF 保持、注释块跟踪、括号感知；改前 --dry 试跑
+  · 罕见 cubic-bezier 冷门值按值守恒保留字面量
+
+收口
+  · 精确暂存 273 文件（272 纯缓动改写 + design-tokens.css 令牌源），禁 -A
+  · 排除他人并发文件（StarChart.vue 165 行非缓动改动）→ 留待其提交后单独治理
+  · 验证：花括号 693/693 配平｜lint --strict --scope=all 41 违规全为他人并发裸 px、
+    0 违规涉及 ease｜暂存区损坏签名 0｜vitest 17133 通过 / 25 失败
+    （LightPavilion 24 = getActivePinia 未装配 + SeasonalRituals 1 日期依赖，均为既有失败）
+
+修复脚本字符类 bug（重要）
+  字符类 [\\w-] 双反斜杠误把「反斜杠/w/连字符」当排除集，致 release / increase / released
+  等标识符内的 "ease" 被当关键字替换 → 损坏 5 文件 6 处类名。已改为 [a-zA-Z0-9_-]
+  并逐处还原标识符；修复后 vitest 由 11 个失败文件降为 2 个（恢复 9 文件 / 13 测试）。
+
+未 push（待用户授权）。

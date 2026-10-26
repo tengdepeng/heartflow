@@ -1,0 +1,17 @@
+W2 第三批：强调色文字专用通道 --accent-text（深底提亮 / 浅底加深）
+
+新增 --accent-text / --accent-text-rgb 令牌，专供文本/前景使用，与边框/底/辉光用的 --accent 解耦。
+
+- style.ts: 新增 accentTextRgb()（深底按参考面板 rgb(51,48,78) 动态提亮至 ≥4.6:1）与
+  deepenForLight()（浅底保色相压明度至 l=0.28）；deriveVars 及 applyEnvironmentConfig 的
+  light/dark 两分支均按主题重算 --accent-text。强调色作为用户资产（风格包派生 / 设置面板自选）
+  一律动态计算，不硬编码某紫。
+- 迁移 81 个干净 .vue 文件的前景 accent 用法（color / -webkit-text-fill-color /
+  rgba(var(--accent-rgb)…)）为 --accent-text；背景/边框的 --accent 用法不动。
+  脚本字节读写、CRLF 守恒、幂等；跳过含前景 accent 的并发脏文件，零误触。
+
+探针实证（v3 口径，20 路由 × 2 采样一致）：
+- 深底 WCAG 总违规 805 → 638（净减 167）
+- 浅底 WCAG 总违规 1601 → 1568（净减 33，无回退）
+
+验证：vue-tsc --noEmit 通过；src/stores/style.test.ts 13/13 通过。

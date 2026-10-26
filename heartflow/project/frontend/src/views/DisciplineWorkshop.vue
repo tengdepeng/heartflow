@@ -894,7 +894,7 @@ onMounted(() => {
 .habit-strength-mini { color: var(--text-muted, rgba(232, 224, 216, 0.58)); }
 .habit-strength-mini b { color: var(--text-primary, #e8e0d8); font-weight: var(--hf-fw-semibold); }
 .trend { font-size: 0.72rem; font-weight: var(--hf-fw-bold); margin-left: 0.15rem; }
-.trend-up { color: #34d399; }
+.trend-up { color: var(--success); }
 .trend-down { color: #f87171; }
 .trend-flat { color: var(--text-muted, rgba(232, 224, 216, 0.5)); }
 .strength-note { font-size: 0.68rem; color: var(--text-muted, rgba(232, 224, 216, 0.38)); font-style: italic; }
@@ -949,8 +949,8 @@ onMounted(() => {
 }
 .ch-difficulty.easy { background: rgba(16, 185, 129, 0.2); color: #10b981; }
 .ch-difficulty.medium { background: rgba(245, 158, 11, 0.2); color: #f59e0b; }
-.ch-difficulty.hard { background: rgba(239, 68, 68, 0.2); color: #ef4444; }
-.ch-difficulty.extreme { background: rgba(160, 124, 140, 0.2); color: #a07c8c; }
+.ch-difficulty.hard { background: rgba(239, 68, 68, 0.2); color: var(--error); }
+.ch-difficulty.extreme { background: rgba(160, 124, 140, 0.2); color: var(--accent-purple); }
 .ch-progress { margin-bottom: 0.5rem; }
 .progress-bar { height: 6px; background: rgba(100, 116, 139, 0.2); border-radius: var(--hf-r-hair); overflow: hidden; margin-bottom: 0.35rem; }
 .progress-fill { height: 100%; background: var(--accent, #d4a574); border-radius: var(--hf-r-hair); transition: width calc(var(--hf-motion-2xl) + 100ms) var(--hf-ease-base); }
@@ -1070,7 +1070,7 @@ onMounted(() => {
 .dw-ladder-step {
   font-size: 0.68rem; padding: 0.15rem 0.45rem; border-radius: 0.5rem;
   border: 1px solid transparent; opacity: 0.45;
-  background: rgba(255,255,255,0.03);
+  background: var(--bg-surface);
 }
 .dw-ladder-step.dw-ladder--reached { opacity: 1; background: rgba(255,255,255,0.06); }
 

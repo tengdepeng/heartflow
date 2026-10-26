@@ -84,7 +84,7 @@ import { useWorklog } from '../modules/worklog/entries'
 import { getLocalDateKey } from '../utils/time'
 import { useReward } from '../modules/reward/reward-list'
 import { useWorklogRewardBridge, LOG_TYPE_TO_INCOME } from '../modules/reward/worklog-bridge'
-import type { IncomeCategory, ExpenseCategory, RewardRecord as TypeRewardRecord } from '../modules/reward/types'
+import type { IncomeCategory, ExpenseCategory } from '../modules/reward/types'
 import type { LogEntryType } from '../modules/worklog/types'
 import { INCOME_CATEGORY_META, EXPENSE_CATEGORY_META } from '../modules/reward/types'
 
@@ -106,7 +106,6 @@ const bridge = useWorklogRewardBridge(
     reward.save([...reward.records.value, record])
     return { ...record, recordedAt: record.at, projectId, worklogId }
   },
-  () => reward.records.value as unknown as TypeRewardRecord[],
 )
 
 const stats = computed(() => bridge.bridgeStats.value)
@@ -203,14 +202,14 @@ watch(() => reward.records.value, () => {
 }
 .wrp-btn--ghost { background: transparent; border-color: rgba(232, 192, 96, 0.15); }
 
-.wrp-config { display: flex; flex-direction: column; gap: var(--hf-s-xs); padding: var(--hf-s-md); border-radius: var(--hf-r-md); background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(232, 192, 96, 0.08); margin-bottom: var(--hf-s-md); }
+.wrp-config { display: flex; flex-direction: column; gap: var(--hf-s-xs); padding: var(--hf-s-md); border-radius: var(--hf-r-md); background: var(--bg-surface); border: 1px solid rgba(232, 192, 96, 0.08); margin-bottom: var(--hf-s-md); }
 .wrp-config-row { display: flex; align-items: center; justify-content: space-between; }
 .wrp-config-label { font-size: var(--hf-f-xs); color: rgba(255, 246, 224, 0.55); }
 .wrp-config-row b { font-size: var(--hf-f-xs); color: rgba(255, 246, 224, 0.85); font-weight: var(--hf-fw-medium); }
 .wrp-config-actions { display: flex; justify-content: flex-end; margin-top: var(--hf-s-xs); }
 
 .wrp-mappings { display: flex; flex-direction: column; gap: var(--hf-s-xs); }
-.wrp-mapping { display: flex; align-items: center; gap: var(--hf-s-sm); padding: var(--hf-s-sm) var(--hf-s-sm); border-radius: var(--hf-r-md); background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(232, 192, 96, 0.06); }
+.wrp-mapping { display: flex; align-items: center; gap: var(--hf-s-sm); padding: var(--hf-s-sm) var(--hf-s-sm); border-radius: var(--hf-r-md); background: var(--bg-surface); border: 1px solid rgba(232, 192, 96, 0.06); }
 .wrp-mapping-icon { font-size: var(--hf-icon-micro); }
 .wrp-mapping-info { flex: 1; display: flex; flex-direction: column; gap: var(--hf-s-xxs); min-width: 0; }
 .wrp-mapping-title { font-size: var(--hf-f-xs); color: rgba(255, 246, 224, 0.85); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

@@ -190,7 +190,7 @@ function del(id: string): void {
 .sc-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--hf-s-sm); }
 .sc-stat {
   padding: var(--hf-s-sm) var(--hf-s-md); border-radius: var(--hf-r-sm);
-  background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--bg-surface); border: 1px solid rgba(255, 255, 255, 0.1);
   display: flex; flex-direction: column; gap: var(--hf-s-xxs);
 }
 .sc-stat .num { font-size: var(--hf-f-xl); font-weight: var(--hf-fw-medium); color: var(--accent, #d4a574); }
@@ -202,7 +202,7 @@ function del(id: string): void {
 .sc-row {
   display: flex; align-items: center; gap: var(--hf-s-md);
   padding: var(--hf-s-sm) var(--hf-s-md); border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--bg-surface); border: 1px solid rgba(255, 255, 255, 0.08);
 }
 .sc-row.off { opacity: 0.5; }
 .sc-ic { font-size: var(--hf-f-lg); flex: none; }

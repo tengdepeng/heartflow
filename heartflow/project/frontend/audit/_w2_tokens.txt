@@ -1,0 +1,23 @@
+/*DEEP*/
+  --hf-tone-gray-500: #8d95a4;
+  --hf-tone-gray-600: #7d8b9e;
+  --hf-tone-warm-600: #9c8b6d;
+  --hf-tone-azure-600: #7b8b9c;
+  --hf-tone-rose-600: #c86a5a;
+  --hf-tone-navy-900: #8a8ab8;
+  --hf-tone-gray-800: #7d8ea8;
+  --hf-tone-brown-900: #a87c4c;
+  --hf-tone-brown-700: #a2845c;
+  --hf-tone-moss-900: #8a9478;
+
+/*LIGHT*/
+  --hf-tone-gray-500: #6b7280;
+  --hf-tone-gray-600: #4b5563;
+  --hf-tone-warm-600: #7a6c55;
+  --hf-tone-azure-600: #4a5a6a;
+  --hf-tone-rose-600: #b04a3a;
+  --hf-tone-navy-900: #1a1a2e;
+  --hf-tone-gray-800: #1f2937;
+  --hf-tone-brown-900: #2a1d10;
+  --hf-tone-brown-700: #4a3b28;
+  --hf-tone-moss-900: #171a15;

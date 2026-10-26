@@ -114,7 +114,7 @@ function contentHtml(r: SearchResult): string {
 .nsearch-sug-meta { font-size: var(--hf-f-micro); opacity: 0.45; }
 
 .nsearch-results { margin-top: var(--hf-s-md); display: flex; flex-direction: column; gap: var(--hf-s-sm); }
-.nsearch-result { padding: var(--hf-s-sm) var(--hf-s-md); border-radius: var(--hf-r-md); border: 1px solid rgba(255,255,255,0.07); background: rgba(255,255,255,0.03); cursor: pointer; }
+.nsearch-result { padding: var(--hf-s-sm) var(--hf-s-md); border-radius: var(--hf-r-md); border: 1px solid rgba(255,255,255,0.07); background: var(--bg-surface); cursor: pointer; }
 .nsearch-result:hover { background: rgba(var(--accent-rgb), 0.08); }
 .nsearch-result-title { font-size: var(--hf-f-sm); color: #e8dcc8; }
 .nsearch-result-title :deep(mark) { background: rgba(240,192,64,0.3); color: inherit; border-radius: var(--hf-r-hair); }

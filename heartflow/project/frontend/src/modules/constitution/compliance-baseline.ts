@@ -24,6 +24,8 @@ interface CoreValue {
   description: string
   /** 与此价值冲突的关键词 */
   conflictingKeywords: string[]
+  /** 是否内核条款（蓝图第1-2条，不可变；违犯即 critical） */
+  kernel?: boolean
 }
 
 const CORE_VALUES: CoreValue[] = [
@@ -31,12 +33,14 @@ const CORE_VALUES: CoreValue[] = [
     id: 'local-private',
     name: '本地私有',
     description: '所有数据仅存储于用户本地设备，不上传任何云端',
+    kernel: true,
     conflictingKeywords: ['云端', '上传', '同步服务器', '云存储', '在线', '联网', '分享到', '发布到'],
   },
   {
     id: 'super-custom',
     name: '超级自定义',
     description: '所有规则、界面、交互方式均可由用户自定义',
+    kernel: true,
     conflictingKeywords: ['固定', '不可修改', '强制', '必须', '自动决定', '系统推荐'],
   },
   {
@@ -172,7 +176,7 @@ export function useComplianceBaseline() {
       for (const keyword of coreValue.conflictingKeywords) {
         if (text.includes(keyword)) {
           const severity: 'critical' | 'major' | 'minor' =
-            coreValue.id === 'local-private' ? 'critical' :
+            coreValue.kernel ? 'critical' :
             coreValue.id === 'flow-first' ? 'major' :
             'minor'
 

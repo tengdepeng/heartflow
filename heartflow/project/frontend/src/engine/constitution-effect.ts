@@ -489,6 +489,10 @@ export function getTargetLabel(target: EffectTarget): string {
     'perception:enabled': '感知逐项授权',
     'advisor:restraint': '幕僚克制',
     'data:forget': '遗忘四态',
+    'time:solar-clock': '真太阳时·共享时钟条',
+    'time:solar-timeline': '真太阳时·读数入时间线',
+    'time:solar-rebucket': '真太阳时·时段重切',
+    'time:solar-shichen': '真太阳时·对照时辰',
   }
   return labels[target] ?? target
 }

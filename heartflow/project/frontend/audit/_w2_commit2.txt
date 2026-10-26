@@ -1,0 +1,36 @@
+feat(ui): 深色模式对比度 W2 第二批 · 冥想打卡面板的浅底设计值收敛（2 文件）
+
+问题：MeditationCheckinPanel 是「恒深玻璃面板 + 浅色快照卡片」的混合语境组件，
+两套底色共存，原先一律套用 Tailwind 灰阶：
+
+- .snapshot-card 内（背景 --hf-overlay-white-12 = 白 .7 叠加，实测 rgb(188,187,185)，
+  跨主题恒浅）：#9ca3af 1.34:1、#6b7280 2.56:1、#4b5563 3.98:1、
+  .slider-dot.active 的 #6366f1 1.89:1，全不达正文 4.5:1；
+  .current 是反色，白字在 #6366f1 上 4.48:1，差 0.02。
+- 卡片之外的玻璃面板本体（--glass-bg = rgba(36,30,23,.86)，深底 rgb(32,27,22)、
+  浅底 rgb(65,60,53)，两态皆深）：#6b7280 深底 3.52:1、浅底 2.26:1。
+
+改动：
+- SnapshotInputs.vue（浅卡片语境 → 用固定深灰，因卡片恒浅，主题令牌会给出浅色而失效）
+  #9ca3af / #4b5563 / #6b7280 → #374151（5.42:1）；.snapshot-title → #1f2937（7.73:1）
+  .slider-dot.active #6366f1 → #312e81（4.80:1）
+  .slider-dot.current 底 #6366f1 → #4f46e5（白字 6.29:1）
+  .emo-chip.active #4f46e5 → #312e81；.body-chip.active #047857 → #065f46（5.40:1）
+- MeditationCheckinPanel.vue（恒深语境 → 用 --hf-white-rgb 恒白通道）
+  .panel-subtitle / .btn-ghost / .fact-list li / .diff-empty → rgba(var(--hf-white-rgb), .72)
+  .diff-heading → rgba(var(--hf-white-rgb), .85)；.snapshot-title → #1f2937
+  .btn-primary 底 #6366f1 → #4f46e5（白字 6.29:1）
+
+⚠️ 关键教训（本批实测踩到并已修正）：--glass-bg 在浅底段不翻转，
+--hf-overlay-white-12 实为白 .7 —— 两者让同一个组件内出现「恒深面板 + 恒浅卡片」。
+先按主题令牌（--text-secondary）改过一次，结果浅底下令牌翻成墨色、落在恒深面板上
+只剩 1.57:1，反而比原值更差；改 --hf-white-rgb（浅底段未重定义，恒白）后两态皆达标。
+结论：凡「背景不随主题翻转」的容器，其内部文字一律不能用会翻转的令牌。
+
+验收（同口径真机探针 audit/probe_deep_v3.mjs / probe_light_v3.mjs）：
+- 深底 850 → 774（−76）；浅底 1666 → 1589（−77）
+- 两态均零页上升、零新增违规类名
+- vue-tsc --noEmit 0 错误；相关单测 35/35 绿（NavTreeNode + 3 个冥想/快照面板）
+
+残留：3 处 .panel-subtitle 属 MeditationAudioPanel / LightGardenPanel / BodySyncPanel
+的同名类（同一 Tailwind 灰问题，各 #6b7280），留第三批统一处理。

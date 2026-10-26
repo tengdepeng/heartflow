@@ -308,7 +308,7 @@ function threatLabel(l: string): string {
 }
 
 .pdp-badge-warn {
-  color: #f0c040;
+  color: var(--warning);
   border-color: rgba(240, 192, 64, 0.35);
   background: rgba(240, 192, 64, 0.12);
 }
@@ -367,7 +367,7 @@ function threatLabel(l: string): string {
 .pdp-score-num {
   font-size: var(--hf-f-6xl);
   font-weight: var(--hf-fw-bold);
-  color: #f0c040;
+  color: var(--warning);
   line-height: 1;
 }
 
@@ -409,7 +409,7 @@ function threatLabel(l: string): string {
 .pdp-dim-fill {
   height: 100%;
   border-radius: var(--hf-r-hair);
-  background: linear-gradient(90deg, #8a9a7a, #f0c040);
+  background: linear-gradient(90deg, #8a9a7a, var(--warning));
 }
 
 /* ---- 统计格 ---- */
@@ -493,7 +493,7 @@ function threatLabel(l: string): string {
 
 .pdp-status--exposed,
 .pdp-status--at_risk {
-  color: #f0c040;
+  color: var(--warning);
   background: rgba(240, 192, 64, 0.14);
 }
 
@@ -512,7 +512,7 @@ function threatLabel(l: string): string {
 .pdp-risk-fill {
   height: 100%;
   border-radius: var(--hf-r-hair);
-  background: linear-gradient(90deg, #8a9a7a, #f0c040, #c46a5a);
+  background: linear-gradient(90deg, #8a9a7a, var(--warning), #c46a5a);
 }
 
 .pdp-exposure-score {
@@ -543,7 +543,7 @@ function threatLabel(l: string): string {
   content: '·';
   position: absolute;
   left: 2px;
-  color: #f0c040;
+  color: var(--warning);
 }
 
 /* ---- 泄露预警 ---- */
@@ -618,7 +618,7 @@ function threatLabel(l: string): string {
 }
 
 .pdp-lock-status--on {
-  color: #f0c040;
+  color: var(--warning);
 }
 
 .pdp-btn {
@@ -627,7 +627,7 @@ function threatLabel(l: string): string {
   border-radius: var(--hf-r-pill);
   border: 1px solid rgba(240, 192, 64, 0.4);
   background: rgba(240, 192, 64, 0.14);
-  color: #f0c040;
+  color: var(--warning);
   cursor: pointer;
   transition: opacity var(--hf-motion-md);
 }
@@ -662,7 +662,7 @@ function threatLabel(l: string): string {
 }
 
 .pdp-insight-mark {
-  color: #f0c040;
+  color: var(--warning);
   flex-shrink: 0;
 }
 

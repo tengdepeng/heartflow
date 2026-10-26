@@ -1,0 +1,5 @@
+src/views/__tests__/Career.test.ts
+src/views/__tests__/MaterialWorkshop.test.ts
+src/views/__tests__/RoomManager.test.ts
+src/views/__tests__/Settings.test.ts
+src/components/__tests__/BagBridgePanel.test.ts

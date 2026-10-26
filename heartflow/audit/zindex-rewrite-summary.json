@@ -1,0 +1,23 @@
+{
+  "dry": true,
+  "fileChanged": 1,
+  "declChanged": 1,
+  "valueMap": {
+    "5": "calc(var(--hf-z-local) - 5)"
+  },
+  "perFile": [
+    {
+      "file": "components/PhotoDetailPanel.vue",
+      "edits": 1
+    }
+  ],
+  "samples": [
+    {
+      "file": "components/PhotoDetailPanel.vue",
+      "line": 139,
+      "from": 5,
+      "to": "calc(var(--hf-z-local) - 5)",
+      "sel": "gap: var(--hf-s-sm);"
+    }
+  ]
+}

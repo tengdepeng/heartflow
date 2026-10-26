@@ -766,7 +766,7 @@ onUnmounted(() => {
 .clp-summary-stat {
   display: flex; flex-direction: column; align-items: center; gap: var(--hf-s-xxs);
   padding: var(--hf-s-sm) var(--hf-s-xs); border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.05);
+  background: var(--bg-surface); border: 1px solid rgba(255, 255, 255, 0.05);
 }
 .clp-summary-val { font-size: var(--hf-f-base); font-weight: var(--hf-fw-semibold); color: var(--text-primary); font-variant-numeric: tabular-nums; }
 .clp-summary-label { font-size: var(--hf-f-micro); color: var(--text-secondary); }
@@ -790,7 +790,7 @@ onUnmounted(() => {
 .clp-cd-list { display: flex; flex-direction: column; gap: var(--hf-s-sm); }
 .clp-cd {
   display: flex; align-items: center; gap: var(--hf-s-sm); padding: var(--hf-s-sm) var(--hf-s-md);
-  border-radius: var(--hf-r-md); background: rgba(255, 255, 255, 0.03);
+  border-radius: var(--hf-r-md); background: var(--bg-surface);
   border: 1px solid rgba(255, 255, 255, 0.05);
 }
 .clp-cd--running { border-color: rgba(var(--accent-rgb), 0.25); background: rgba(var(--accent-rgb), 0.05); }
@@ -835,7 +835,7 @@ onUnmounted(() => {
 .clp-fvp-rows { display: flex; flex-direction: column; gap: var(--hf-s-sm); }
 .clp-fvp {
   display: flex; flex-direction: column; gap: var(--hf-s-xs); padding: var(--hf-s-sm) var(--hf-s-md);
-  border-radius: var(--hf-r-md); background: rgba(255, 255, 255, 0.03);
+  border-radius: var(--hf-r-md); background: var(--bg-surface);
   border: 1px solid rgba(255, 255, 255, 0.05);
   border-left: 3px solid rgba(var(--accent-rgb), 0.35);
 }

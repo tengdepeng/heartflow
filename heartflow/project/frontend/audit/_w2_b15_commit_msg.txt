@@ -1,0 +1,16 @@
+W2 深色对比度·第十五批：强调紫文字(--accent-text)低 alpha 稀释 → 不透明令牌
+
+范围：2 个 CLEAN 文件、11 处强调色文字收编
+- NoteTemplatePanel.vue：ntp-sub / ntp-tab / ntp-chip / ntp-card-name / ntp-card-desc / ntp-card-meta
+- BagAnalyticsPanel.vue：bap-block-title / bap-snap-btn / bap-empty + .bap-radar-row / .bap-pred-row
+  （bap-radar-label/val、bap-pred-label/val 自身无 color，失败源于父行 color，改父即修子，继承生效）
+
+根因：组件用 --accent-text（强调紫 深底 rgb(157,145,244) / 浅底 rgb(32,20,123)）携带自定义低 alpha（0.35~0.8）承载文字层级，深底仅 1.9~4.4:1、浅底 2.1~4.3:1，均不达标。
+
+修法：把组件级令牌 fallback 由 rgba(var(--accent-text-rgb), A) 改为不透明 var(--accent-text)（深底 5.58 / 浅底 8.75 双达标，保紫色相语义）。浅底覆写 [data-bg="light"] .cls 仍设 rgba(32,20,123,0.9)（本就达标，作冗余双保险，不依赖其是否生效）。刻意不改非 fail cls（ntp-title/ntp-search/ntp-empty、bap-chart-meta 等）——这些紫带 alpha 探针未标 fail，保持原样即浅底零退化。
+
+新增认知：强调紫 + 深底对比度上限约 5.58（不透明 --accent-text），用低 alpha 稀释必不达标；辅助/次要文字若用强调紫，必须近不透明。若需"淡"层级，应改用中性灰令牌（--text-medium/--text-secondary）而非稀释强调紫。
+
+验证：vue-tsc 0 错误；vitest 11 全绿（NoteTemplatePanel）；深底定向 13 cls 64→0（深底总 1665→1606，-59）；浅底定向 13 cls 56→0（浅底总 1409→980，-429，其余为并发体浅底修复）；全局退化 bar-*(FloatingNavBar)、sp-sev(SymptomPanel) 均非我方文件，探针/并发噪声，未处理。
+
+非己勿动：CivilizationPanel 深底 312 处 cv-xg-coord 仍 fail，但属并发体十批-C 认领文件（其仅做了浅底），本批避让；LifeEpochPanel 的 lep-milestone-* 叠加祖先 opacity:0.55 稀释，需专项处理，留待下批。

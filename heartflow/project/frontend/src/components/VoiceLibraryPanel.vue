@@ -170,7 +170,7 @@ const currentRate = computed(() => rateScale.value.toFixed(2))
   padding: var(--hf-s-xxs) var(--hf-s-xs);
   border-radius: var(--hf-r-xs);
   background: rgba(var(--accent-rgb), 0.1);
-  color: rgba(var(--accent-rgb), 0.7);
+  color: rgba(var(--accent-text-rgb), 0.7);
 }
 
 .vlp-foot {
@@ -208,6 +208,6 @@ const currentRate = computed(() => rateScale.value.toFixed(2))
 .vlp-current {
   margin: var(--hf-s-sm) 0 0;
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.7);
+  color: rgba(var(--accent-text-rgb), 0.7);
 }
 </style>

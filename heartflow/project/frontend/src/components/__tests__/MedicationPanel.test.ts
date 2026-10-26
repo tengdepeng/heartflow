@@ -83,7 +83,7 @@ describe('MedicationPanel', () => {
   it('每周频率展开服药日选择', async () => {
     const w = mountPanel()
     expect(w.find('.mp-weekdays').exists()).toBe(false)
-    await w.find('.mp-select-freq').setValue('weekly')
+    await w.find('[aria-label="频率"] select').setValue('weekly')
     expect(w.find('.mp-weekdays').exists()).toBe(true)
     expect(w.findAll('.mp-weekday').length).toBe(7)
   })

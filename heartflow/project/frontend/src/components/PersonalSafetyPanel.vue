@@ -185,7 +185,7 @@ function fmtTime(ts: number) {
   gap: var(--hf-s-sm);
   padding: var(--hf-s-md);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
   border: 1px solid rgba(255, 255, 255, 0.05);
 }
 .ps-block-head {
@@ -245,7 +245,7 @@ function fmtTime(ts: number) {
 .ps-btn-cancel {
   background: rgba(240, 192, 64, 0.16);
   border-color: rgba(240, 192, 64, 0.3);
-  color: #f0c040;
+  color: var(--warning);
 }
 .ps-btn-sm { padding: var(--hf-s-xs) var(--hf-s-sm); font-size: var(--hf-f-xs); }
 .ps-status {
@@ -256,7 +256,7 @@ function fmtTime(ts: number) {
   color: var(--text-medium);
 }
 .ps-status-sent { background: rgba(196, 106, 90, 0.2); color: #e0a090; }
-.ps-status-counting { background: rgba(240, 192, 64, 0.18); color: #f0c040; }
+.ps-status-counting { background: rgba(240, 192, 64, 0.18); color: var(--warning); }
 .ps-config {
   display: flex;
   align-items: center;

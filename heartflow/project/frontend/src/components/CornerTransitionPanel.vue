@@ -158,7 +158,7 @@ function onReset(): void {
   border-radius: var(--hf-r-md);
   border: 1px solid rgba(var(--accent-rgb), 0.3);
   background: rgba(var(--accent-rgb), 0.1);
-  color: rgba(var(--accent-rgb), 0.9);
+  color: rgba(var(--accent-text-rgb), 0.9);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
@@ -176,7 +176,7 @@ function onReset(): void {
   top: 50%;
   transform: translate(-50%, -50%);
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.45);
+  color: rgba(var(--accent-text-rgb), 0.45);
   white-space: nowrap;
 }
 
@@ -202,7 +202,7 @@ function onReset(): void {
   border: 1px solid rgba(var(--accent-rgb), 0.24);
   border-radius: var(--hf-r-sm);
   background: none;
-  color: rgba(var(--accent-rgb), 0.7);
+  color: rgba(var(--accent-text-rgb), 0.7);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;

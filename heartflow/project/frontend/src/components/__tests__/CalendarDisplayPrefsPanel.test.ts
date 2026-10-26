@@ -29,9 +29,13 @@ describe('CalendarDisplayPrefsPanel · 日历显示偏好', () => {
 
   it('切换「周一开头」后表头以周一打头并落盘', async () => {
     const w = mount(CalendarDisplayPrefsPanel)
+    // 预览为缩略图（列宽仅 ~29px），用七曜简称「日月火水木金土」；
+    // 完整名与星期几在 aria-label / title 上。
     expect(w.findAll('.calp-preview-wd')[0].text()).toBe('日')
+    expect(w.findAll('.calp-preview-wd')[0].attributes('aria-label')).toBe('日曜日 （星期日）')
     await w.findAll('.calp-seg-btn')[1].trigger('click')
-    expect(w.findAll('.calp-preview-wd')[0].text()).toBe('一')
+    expect(w.findAll('.calp-preview-wd')[0].text()).toBe('月')
+    expect(w.findAll('.calp-preview-wd')[0].attributes('aria-label')).toBe('月曜日 （星期一）')
     expect(storage.getKV(KEY, null)).toMatchObject({ weekStart: 1 })
   })
 

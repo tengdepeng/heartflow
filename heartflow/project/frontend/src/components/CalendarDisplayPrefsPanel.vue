@@ -8,13 +8,13 @@
 // ============================================================
 import { computed } from 'vue'
 import { useCalendarPrefs } from '../modules/calendar-prefs/calendar-prefs'
-import { weekdaysFor, buildMonthGrid } from '../modules/calendar-prefs/calendar-prefs'
+import { weekHeadersFor, buildMonthGrid } from '../modules/calendar-prefs/calendar-prefs'
 import { getLocalDateKey } from '../utils/time'
 import { useNow } from '../utils/clock'
 
 const { prefs, setPref, reset } = useCalendarPrefs()
 
-const weekdays = computed(() => weekdaysFor(prefs.value.weekStart))
+const weekdays = computed(() => weekHeadersFor(prefs.value.weekStart))
 
 const now = useNow()
 
@@ -94,7 +94,13 @@ const TOGGLES: ToggleItem[] = [
 
       <div class="calp-preview" :class="{ 'is-compact': prefs.compact }">
         <div class="calp-preview-head">
-          <span v-for="(w, i) in weekdays" :key="i" class="calp-preview-wd">{{ w }}</span>
+          <span
+            v-for="(w, i) in weekdays"
+            :key="w.luminary + i"
+            class="calp-preview-wd"
+            :aria-label="`${w.luminary} ${w.weekday}`"
+            :title="`${w.luminary} ${w.weekday}`"
+          >{{ w.short }}</span>
         </div>
         <div class="calp-preview-grid">
           <div

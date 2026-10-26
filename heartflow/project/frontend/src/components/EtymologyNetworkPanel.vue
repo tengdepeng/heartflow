@@ -160,14 +160,14 @@ onMounted(() => {
 .enp-go:disabled { opacity: 0.35; cursor: not-allowed; }
 
 .enp-results { display: flex; flex-direction: column; gap: var(--hf-s-xs); margin-bottom: var(--hf-s-sm); }
-.enp-result { display: flex; align-items: center; gap: var(--hf-s-sm); padding: var(--hf-s-sm) var(--hf-s-md); border-radius: var(--hf-r-sm); border: 1px solid transparent; background: rgba(255,255,255,0.03); color: inherit; text-align: left; font-family: inherit; cursor: pointer; transition: all var(--hf-motion-md); }
+.enp-result { display: flex; align-items: center; gap: var(--hf-s-sm); padding: var(--hf-s-sm) var(--hf-s-md); border-radius: var(--hf-r-sm); border: 1px solid transparent; background: var(--bg-surface); color: inherit; text-align: left; font-family: inherit; cursor: pointer; transition: all var(--hf-motion-md); }
 .enp-result:hover { background: rgba(var(--accent-rgb), 0.08); }
 .enp-result.active { border-color: rgba(var(--accent-rgb), 0.4); background: rgba(var(--accent-rgb), 0.1); }
 .enp-result-word { font-size: var(--hf-f-base); color: var(--text-high, rgba(232, 224, 216, 0.88)); flex-shrink: 0; }
 .enp-result-origin { font-size: var(--hf-f-xs); color: rgba(232, 221, 208, 0.5); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .enp-none { font-size: var(--hf-f-xs); color: rgba(232, 221, 208, 0.45); margin: var(--hf-s-xs) 0 var(--hf-s-sm); }
 
-.enp-detail { padding: var(--hf-s-lg); border-radius: var(--hf-r-md); background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06); }
+.enp-detail { padding: var(--hf-s-lg); border-radius: var(--hf-r-md); background: var(--bg-surface); border: 1px solid rgba(255,255,255,0.06); }
 .enp-detail-head { display: flex; align-items: center; gap: var(--hf-s-md); margin-bottom: var(--hf-s-sm); }
 .enp-word { font-size: var(--hf-f-3xl); font-weight: var(--hf-fw-semibold); color: var(--text-high, rgba(232, 224, 216, 0.88)); letter-spacing: 6px; }
 .enp-lang { font-size: var(--hf-f-xs); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-md); background: rgba(var(--accent-rgb), 0.14); color: rgba(var(--accent-rgb), 0.8); }
@@ -178,7 +178,7 @@ onMounted(() => {
 .enp-chips { display: flex; flex-wrap: wrap; gap: var(--hf-s-xs); }
 .enp-chip { font-size: var(--hf-f-xs); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-sm); background: rgba(var(--accent-rgb), 0.12); color: rgba(var(--accent-rgb), 0.8); }
 .enp-cognates { display: flex; flex-wrap: wrap; gap: var(--hf-s-xs); }
-.enp-cognate { font-size: var(--hf-f-xs); padding: var(--hf-s-xs) var(--hf-s-md); border-radius: var(--hf-r-sm); border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.03); color: var(--text-high, rgba(232, 224, 216, 0.88)); font-family: inherit; cursor: pointer; transition: all var(--hf-motion-md); }
+.enp-cognate { font-size: var(--hf-f-xs); padding: var(--hf-s-xs) var(--hf-s-md); border-radius: var(--hf-r-sm); border: 1px solid rgba(255,255,255,0.1); background: var(--bg-surface); color: var(--text-high, rgba(232, 224, 216, 0.88)); font-family: inherit; cursor: pointer; transition: all var(--hf-motion-md); }
 .enp-cognate:hover { border-color: rgba(var(--accent-rgb), 0.4); background: rgba(var(--accent-rgb), 0.08); }
 
 .enp-relatives { display: flex; flex-direction: column; gap: var(--hf-s-xs); }
@@ -191,7 +191,7 @@ onMounted(() => {
 .enp-lang-row { display: flex; align-items: center; gap: var(--hf-s-sm); }
 .enp-lang-name { width: 52px; font-size: var(--hf-f-xs); color: rgba(232, 221, 208, 0.6); flex-shrink: 0; }
 .enp-lang-bar { flex: 1; height: 7px; border-radius: var(--hf-r-pill); background: rgba(255,255,255,0.05); overflow: hidden; }
-.enp-lang-bar i { display: block; height: 100%; border-radius: var(--hf-r-pill); background: linear-gradient(90deg, #8a9a7a, #6b9fc4); }
+.enp-lang-bar i { display: block; height: 100%; border-radius: var(--hf-r-pill); background: linear-gradient(90deg, #8a9a7a, var(--accent-blue)); }
 .enp-lang-count { width: 30px; text-align: right; font-size: var(--hf-f-xs); color: rgba(232, 221, 208, 0.5); font-variant-numeric: tabular-nums; }
 
 @media (max-width: 639px) {

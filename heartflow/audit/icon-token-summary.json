@@ -1,0 +1,22 @@
+{
+  "dry": false,
+  "fileChanged": 1,
+  "declChanged": 1,
+  "perFile": [
+    {
+      "file": "DesignTokenPanel.vue",
+      "edits": 1
+    }
+  ],
+  "samples": [
+    {
+      "file": "DesignTokenPanel.vue",
+      "line": 397,
+      "sel": ".dt-scope-icon { font-size: var(--hf-f-md, 16px); }",
+      "before": "font-size: var(--hf-f-md, 16px)",
+      "after": "font-size: var(--hf-icon-sm)",
+      "px": 16,
+      "exact": true
+    }
+  ]
+}

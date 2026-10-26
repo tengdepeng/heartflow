@@ -195,7 +195,7 @@ function pctOf(part: number, full: number): number {
 }
 
 .pap-badge-gold {
-  color: #f0c040;
+  color: var(--warning);
   border-color: rgba(240, 192, 64, 0.35);
   background: rgba(240, 192, 64, 0.12);
 }
@@ -306,7 +306,7 @@ function pctOf(part: number, full: number): number {
 .pap-row-fill {
   height: 100%;
   border-radius: var(--hf-r-hair);
-  background: linear-gradient(90deg, #8a9a7a, #f0c040);
+  background: linear-gradient(90deg, #8a9a7a, var(--warning));
 }
 
 .pap-row-num {
@@ -383,7 +383,7 @@ function pctOf(part: number, full: number): number {
 .pap-health-num {
   font-size: var(--hf-f-4xl);
   font-weight: var(--hf-fw-bold);
-  color: #f0c040;
+  color: var(--warning);
   line-height: 1;
 }
 
@@ -422,15 +422,15 @@ function pctOf(part: number, full: number): number {
 .pap-hbar-fill {
   height: 100%;
   border-radius: var(--hf-r-hair);
-  background: linear-gradient(90deg, #8a9a7a, #f0c040);
+  background: linear-gradient(90deg, #8a9a7a, var(--warning));
 }
 
 .pap-hbar-fill--deep {
-  background: linear-gradient(90deg, #c46a5a, #f0c040);
+  background: linear-gradient(90deg, #c46a5a, var(--warning));
 }
 
 .pap-hbar-fill--cont {
-  background: linear-gradient(90deg, #a08a7a, #f0c040);
+  background: linear-gradient(90deg, #a08a7a, var(--warning));
 }
 
 .pap-hbar-num {
@@ -458,7 +458,7 @@ function pctOf(part: number, full: number): number {
 }
 
 .pap-insight-mark {
-  color: #f0c040;
+  color: var(--warning);
   flex-shrink: 0;
 }
 

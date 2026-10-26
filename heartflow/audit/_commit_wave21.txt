@@ -1,0 +1,21 @@
+refactor(tokens): 第二十一波——动效时长令牌化补全（animation + 长形式 + 回潮收敛，70 文件 / 211 处）
+
+缘起：第五波（color + motion）只治理了 transition 简写（脚本注释明示「animation 后续波次」即本波），其后他人功能提交又回潮引入 10 处裸 transition 时长。本次为动效域收口：animation 简写 111 处 + transition/animation 的 duration/delay 长形式 77 处 + transition 回潮 10 处 = 211 处 / 70 文件（实时 git 排除 76 个他人并发文件）。
+
+脚本改造（audit/rewrite-motion-tokens.cjs，八项）：
+1. 幂等修复：保护 calc(...)-with-var(...) 既有组合跨度——第五波产物 calc(var(--hf-motion-xs) - 50ms) 内的裸 50ms 位于 var 跨度之外，会被二次包裹成 calc(calc(...))；
+2. 覆盖面扩展：animation 简写 + transition/animation 的 duration/delay 长形式；
+3. 一行多声明：每行全局匹配所有属性声明、从右向左逐处处理（非末声明单行回写「前缀+新声明+行尾剩余」，行末声明才 splice）——修复 Scar.vue 粒子规则 { duration; delay } 同行只改前者的漏改；
+4. 动画名误匹配防护：时长数字前加负向前查 (?<![\w.])；
+5. 并发排除实时化：弃用硬编码 SKIP_CONCURRENT 快照（第十六波教训），实时 git status --porcelain 全量推导；
+6. 偏移表按「出现即收录」方法论（与第五波建表同构）补收 40/60/80（xs 侧）/340/380/440/480（xl/2xl 侧）共 7 档；
+7. .vue <style> 内注释跟踪（与 .css 一致）；
+8. 内置「还原恒等」自校验：每处改写前后 canonical 化（令牌表达式与裸字面量统一归一为 @毫秒@ 标记）比对，不等即全局中止、不落盘。
+
+值守恒论证（与第二十波 --hf-s-* 同构）：--hf-motion-* = calc(基名 ÷ --hf-animate-speed)，后者唯一运行时写入点 = 宪法「动画速度」倍率（constitution-effect.ts:430，注释明示条款未启用时保持基准 1）⇒ 默认态 var(--hf-motion-K) 与字面量等值；偏离仅发生在用户主动启用该条款时，即令牌化意图（消费端早已全量迁至 --hf-motion-*，本次收敛尾部 straggler；animations.css 手写范式 calc(Xms / var(--hf-animate-speed, 1)) 亦印证）。五查全清：浅底段不重定义 / deriveVars 不内联 / LIGHT_FLIP 无 / setProperty 仅 animate-speed 一处 / density 类整窗缩放不涉及。
+
+主动保留（字面量）：≥1000ms 氛围/电影级时序（336 处，艺术方向）、负延迟（41 处，动画中途起始）、0/1ms（24 处，reduced-motion 兜底）、30/70ms（Scar 粒子单发艺术值，偏移表未收录）、900ms（3xl+300 超出 ±100 窗口）、var() 兜底与 calc-with-var 既有组合（16 处，含 --hf-page-td 用户设置兜底）。
+
+顺带修复既有缺陷（非本次引入）：schema.test.ts「刻度族齐全」期望值停留在第六波之前的 6 族——第五/六波向 schema.ts 增加 motion/weight 族时未同步该测试 ⇒ 常驻 1 失败。更新为当前 8 族（单独复跑 22/22 全过）。
+
+验证：值守恒 200/200 行（动效声明段 canonical 化逐段比对；他人同行动作颜色改动正确识别排除）；净引入令牌 211 处全部为 --hf-motion-*；结构守恒（花括号配对/行数/行尾形态逐文件）；幂等（内置自校验 + 提交后 dry 复跑）；eslint 67 个 .vue --quiet 0 告警；vitest 全量 17393 通过 / 25 失败（LightPavilion 24 = 已知 Pinia 基线 + schema 1 = 本提交修复项；SeasonalRituals 日期依赖本轮通过）⇒ 我方 0 新增回归。未 push（待授权）。

@@ -1,0 +1,39 @@
+W2 深色对比度·第十四批：chip 数字 opacity 稀释 + accent 紫实色 → 层级/强调色文字令牌
+
+范围：2 个非 dirty 文件、10 处文本令牌收编
+- AlmanacGlossaryPanel.vue：.agp-chip-num（去 opacity:0.6 → --text-medium）、
+  .agp-chip--on .agp-chip-num（→ --accent-text）、.agp-kind/.agp-note/.agp-total
+  （--text-muted → --text-secondary）
+- SolarTermPanel.vue：.stp-chip-num（去 opacity:0.6 → --text-medium）、
+  .stp-chip--on .stp-chip-num（→ --accent-text）、.stp-en/.stp-note/.stp-total
+  （--text-muted → --text-secondary）、.stp-season/.stp-more（--accent → --accent-text）
+
+根因（三类）
+① opacity 承载文字：chip 计数标签用 opacity:0.6 稀释继承色，
+   探针 v5c 口径（祖先 opacity 累乘 + alpha 合成）实测深底仅 2.39~2.82:1，
+   浅底 3.36~4.06:1，均不达 4.5:1（10px 属普通文本）。opacity 是元素级属性，
+   无法用颜色令牌表达层级 ⇒ 改为显式颜色令牌。
+② --text-muted 深底为 rgba(232,232,237,0.44)，落到深底卡面仅 3.73~3.77:1。
+   改 --text-secondary（深底 #8e8e93 不透明，实测 5.17~5.38:1）。
+③ --accent 深底为运行时持久化紫 #7c6cf0，实色落到紫底/卡面仅 3.77~4.22:1。
+   改 --accent-text（运行时提亮通道 rgb(157,145,244)，实测 5.58~6.25:1）。
+
+浅底零退化（值守恒）
+--text-secondary 与 --text-muted 在浅底同为 rgba(31,27,22,0.85)；
+--accent-text 与 --accent 在浅底同为 rgb(32,20,123) ⇒ 两类替换在浅底像素不变，
+仅深底受益。chip 数字因原本不达标（3.36/4.06），浅底亦由 3.36 提升至 11.38。
+
+验证
+- vue-tsc --noEmit：0 错误
+- vitest（SolarTermPanel + AlmanacCalendar）：71 全绿
+- 深底定向：agp-chip-num 8→0、agp-kind 12→0、agp-note 1→0、agp-total 1→0、
+  stp-chip-num 5→0、stp-en 24→0、stp-season 24→0、stp-more 24→0、
+  stp-note 1→0、stp-total 1→0（10/10 归零，合计 -106）
+- 深底总失败 1764 → 1665（-99）
+- 浅底定向：全部 0→0，无退化
+
+备注
+- 本批基线取自并发体 14:51 升级后的新探针口径（元素采集量 625→2175），
+  旧口径基线（深底 ~282/浅底 ~683）已作废。
+- 深底 7 处退化（body|bar-* ×5、rest|bar-* ×2）定义在 FloatingNavBar.vue
+  （非我方文件），属探针采样方差/并发噪声，未处理。

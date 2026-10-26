@@ -581,7 +581,7 @@ function saveRule() {
 
 .ic-btn-danger {
   padding: var(--hf-s-sm) var(--hf-s-xl); border: none; border-radius: var(--hf-r-sm);
-  background: rgba(239, 68, 68, 0.15); color: #ef4444;
+  background: rgba(239, 68, 68, 0.15); color: var(--error);
   font-size: var(--hf-f-sm); font-family: inherit; cursor: pointer; transition: all var(--hf-motion-md);
 }
 
@@ -652,7 +652,7 @@ function saveRule() {
 }
 
 .config-btn:hover { background: rgba(var(--accent-rgb), 0.1); color: rgba(var(--accent-rgb), 0.6); }
-.config-btn-del:hover { color: #ef4444; }
+.config-btn-del:hover { color: var(--error); }
 
 .expand-icon { font-size: var(--hf-icon-micro); color: rgba(var(--accent-rgb), 0.3); margin-left: var(--hf-s-xs); }
 

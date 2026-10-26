@@ -152,15 +152,16 @@ import { useHealthStore } from '../stores/health'
 import { probeBluetooth, getLatestBaselineBpm, resolveHeartRateDisplay } from '../modules/light/light-heart-realtime'
 
 const timer = useMeditationTimer()
-const healthStore = useHealthStore()
 
 // ---- INCR-661 · 心率显示桥接 ----
+// ⚠️ Pinia store 必须在组件 setup 激活后访问，放顶层会导致 mount 前报错（getActivePinia 无实例）
 const hrProbe = probeBluetooth()
-const baselineBpm = computed(() =>
-  getLatestBaselineBpm(
+const baselineBpm = computed(() => {
+  const healthStore = useHealthStore()
+  return getLatestBaselineBpm(
     (healthStore.restingHrRecords ?? [] as { bpm: number }[]).map((r: { bpm: number }) => r.bpm),
-  ),
-)
+  )
+})
 const hrDisplay = computed(() =>
   resolveHeartRateDisplay(null, baselineBpm.value, hrProbe),
 )

@@ -130,6 +130,9 @@ const CLAUSE_STORAGE_KEYS = {
   CONFLICTS: 'hf:constitution:conflicts',
 } as const
 
+// ---- 内核条款编号（蓝图实锤：仅第 1-2 条为不可变内核，其余为弹性条款，用户可自由增删改/开关） ----
+export const KERNEL_CLAUSE_NUMBERS = new Set(['1', '2'])
+
 // ---- 预设系统条款（不可删除） ----
 
 const SYSTEM_CLAUSES: Omit<Clause, 'id' | 'createdAt' | 'updatedAt'>[] = [
@@ -169,13 +172,13 @@ const SYSTEM_CLAUSES: Omit<Clause, 'id' | 'createdAt' | 'updatedAt'>[] = [
     number: '3',
     title: '心流第一',
     content: '系统设计以保护用户心流体验为最高优先级，任何打断需经用户许可。',
-    type: 'core',
+    type: 'system',
     status: 'enacted',
-    severity: 'constitutional',
+    severity: 'statutory',
     chapter: '第一章·基本原则',
     order: 3,
     enabled: true,
-    tags: ['心流', '体验', '核心价值'],
+    tags: ['心流', '体验'],
     versions: [],
     currentVersion: 1,
     relatedClauses: [],
@@ -185,13 +188,13 @@ const SYSTEM_CLAUSES: Omit<Clause, 'id' | 'createdAt' | 'updatedAt'>[] = [
     number: '4',
     title: '数据驱动自我探索',
     content: '系统提供数据分析和洞察，但最终解释权和决策权归用户所有。',
-    type: 'core',
+    type: 'system',
     status: 'enacted',
-    severity: 'constitutional',
+    severity: 'statutory',
     chapter: '第一章·基本原则',
     order: 4,
     enabled: true,
-    tags: ['数据', '洞察', '核心价值'],
+    tags: ['数据', '洞察'],
     versions: [],
     currentVersion: 1,
     relatedClauses: [],
@@ -201,13 +204,13 @@ const SYSTEM_CLAUSES: Omit<Clause, 'id' | 'createdAt' | 'updatedAt'>[] = [
     number: '5',
     title: '中性呈现',
     content: '系统以中性、客观的方式呈现信息和数据，避免引导性设计或算法偏见。',
-    type: 'core',
+    type: 'system',
     status: 'enacted',
-    severity: 'constitutional',
+    severity: 'statutory',
     chapter: '第一章·基本原则',
     order: 5,
     enabled: true,
-    tags: ['中性', '客观', '核心价值'],
+    tags: ['中性', '客观'],
     versions: [],
     currentVersion: 1,
     relatedClauses: [],
@@ -321,8 +324,8 @@ export function useClauseEditor() {
 
     const clause = clauses.value[idx]
 
-    // 不允许修改系统核心条款（编号 1-5）
-    if (clause.type === 'core' && clause.severity === 'constitutional') {
+    // 不允许修改内核条款（编号 1-2）
+    if (KERNEL_CLAUSE_NUMBERS.has(clause.number)) {
       return undefined
     }
 
@@ -365,8 +368,8 @@ export function useClauseEditor() {
 
     const clause = clauses.value[idx]
 
-    // 不允许废止核心条款
-    if (clause.type === 'core' && clause.severity === 'constitutional') {
+    // 不允许废止内核条款
+    if (KERNEL_CLAUSE_NUMBERS.has(clause.number)) {
       return undefined
     }
 
@@ -394,8 +397,8 @@ export function useClauseEditor() {
     const clause = clauses.value.find((c) => c.id === clauseId)
     if (!clause) return false
 
-    // 不允许删除核心条款
-    if (clause.type === 'core' && clause.severity === 'constitutional') {
+    // 不允许删除内核条款
+    if (KERNEL_CLAUSE_NUMBERS.has(clause.number)) {
       return false
     }
 

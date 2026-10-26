@@ -140,6 +140,7 @@
 import { computed, ref, watch, nextTick, onMounted, onUnmounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { safePush } from '@/utils/router-safe'
+import { highlightMatchHtml } from '../utils/html'
 import { useRoomNavigation } from '../composables/useRoomNavigation'
 import { getMainPath, getAllRooms, getRoom, type RoomNode } from '../engine/room-graph'
 
@@ -176,11 +177,9 @@ const searchResults = computed(() => {
 
 /** 高亮匹配文本 */
 function highlightMatch(text: string): string {
-  const q = searchQuery.value.trim().toLowerCase()
-  if (!q) return text
-  const idx = text.toLowerCase().indexOf(q)
-  if (idx === -1) return text
-  return text.slice(0, idx) + '<mark>' + text.slice(idx, idx + q.length) + '</mark>' + text.slice(idx + q.length)
+  // ⚠️ 房间名可为用户自定义（RoomSettingsPanel 写入 config.customName），
+  // 且此结果经 v-html 注入 → 必须走统一转义实现，不能直接拼 <mark>。
+  return highlightMatchHtml(text, searchQuery.value)
 }
 
 // ---- 最近访问 ----
@@ -401,7 +400,7 @@ function close() {
   --tick-radius: calc(var(--astro-size) * 0.461);
   position: fixed;
   inset: 0;
-  z-index: 9999;
+  z-index: calc(var(--hf-z-toast) - 1);
   background: radial-gradient(ellipse at center, rgba(8, 6, 4, 0.92) 0%, rgba(4, 3, 2, 0.96) 100%);
   backdrop-filter: blur(20px);
   display: flex;
@@ -416,7 +415,7 @@ function close() {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  z-index: 0;
+  z-index: var(--hf-z-base);
 }
 
 .star {
@@ -440,7 +439,7 @@ function close() {
   left: 50%;
   transform: translate(-50%, -50%);
   pointer-events: none;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 
 .ring {
@@ -455,7 +454,7 @@ function close() {
 .ring-degrees {
   width: calc(var(--astro-size) * 0.946);
   height: calc(var(--astro-size) * 0.946);
-  z-index: 0;
+  z-index: var(--hf-z-base);
 }
 
 .deg-tick {
@@ -500,18 +499,18 @@ function close() {
   top: 32px;
   left: 50%;
   transform: translateX(-50%);
-  z-index: 10;
+  z-index: var(--hf-z-local);
   pointer-events: auto;
 }
 
 .search-input {
   width: 200px;
-  padding: 8px 14px;
+  padding: var(--hf-s-sm) var(--hf-s-md);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
-  border-radius: 999px;
+  border-radius: var(--hf-r-pill);
   background: rgba(13, 11, 9, 0.8);
   color: var(--text-primary);
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   font-family: inherit;
   outline: none;
   transition: all 0.3s ease;
@@ -543,7 +542,7 @@ function close() {
   overflow-y: auto;
   background: rgba(10, 8, 6, 0.95);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
-  border-radius: 10px;
+  border-radius: var(--hf-r-md);
   backdrop-filter: blur(12px);
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
   pointer-events: auto;
@@ -552,8 +551,8 @@ function close() {
 .search-result-item {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px 14px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-sm) var(--hf-s-md);
   cursor: pointer;
   transition: all 0.15s ease;
   border-bottom: 1px solid rgba(var(--accent-rgb), 0.04);
@@ -569,7 +568,7 @@ function close() {
 }
 
 .search-result-icon {
-  font-size: 14px;
+  font-size: var(--hf-icon-micro);
   width: 20px;
   text-align: center;
   flex-shrink: 0;
@@ -583,7 +582,7 @@ function close() {
 
 .search-result-name {
   flex: 1;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   color: var(--text-primary, #e8e0d8);
   letter-spacing: 0.3px;
   min-width: 0;
@@ -595,14 +594,14 @@ function close() {
 .search-result-name :deep(mark) {
   background: rgba(var(--accent-rgb), 0.2);
   color: var(--accent);
-  padding: 0 2px;
-  border-radius: 2px;
+  padding: 0 var(--hf-s-xxs);
+  border-radius: var(--hf-r-hair);
 }
 
 .search-result-badge {
-  font-size: 8px;
-  padding: 1px 6px;
-  border-radius: 999px;
+  font-size: var(--hf-f-micro);
+  padding: var(--hf-s-xxs) var(--hf-s-xs);
+  border-radius: var(--hf-r-pill);
   border: 1px solid rgba(255, 255, 255, 0.06);
   color: rgba(255, 255, 255, 0.5);
   letter-spacing: 0.5px;
@@ -619,15 +618,15 @@ function close() {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  padding: 20px;
-  font-size: 11px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-xl);
+  font-size: var(--hf-f-xs);
   color: var(--text-secondary);
   letter-spacing: 0.5px;
 }
 
 .search-no-icon {
-  font-size: 14px;
+  font-size: var(--hf-icon-micro);
   opacity: 0.4;
 }
 
@@ -640,7 +639,7 @@ function close() {
   width: 200px;
   background: rgba(10, 8, 6, 0.95);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
-  border-radius: 10px;
+  border-radius: var(--hf-r-md);
   backdrop-filter: blur(12px);
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
   pointer-events: auto;
@@ -648,8 +647,8 @@ function close() {
 }
 
 .recent-title {
-  padding: 8px 14px 4px;
-  font-size: 8px;
+  padding: var(--hf-s-sm) var(--hf-s-md) var(--hf-s-xs);
+  font-size: var(--hf-f-micro);
   letter-spacing: 2px;
   text-transform: uppercase;
   color: rgba(var(--text-primary-rgb), 0.25);
@@ -664,8 +663,8 @@ function close() {
 .recent-item {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 6px 14px;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-xs) var(--hf-s-md);
   cursor: pointer;
   transition: all 0.15s ease;
 }
@@ -675,7 +674,7 @@ function close() {
 }
 
 .recent-icon {
-  font-size: 12px;
+  font-size: var(--hf-icon-micro);
   width: 18px;
   text-align: center;
   opacity: 0.6;
@@ -683,7 +682,7 @@ function close() {
 }
 
 .recent-name {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   color: rgba(var(--text-primary-rgb), 0.6);
   letter-spacing: 0.3px;
 }
@@ -695,7 +694,7 @@ function close() {
   left: 50%;
   background: rgba(var(--accent-rgb), 0.04);
   transform-origin: center;
-  z-index: 0;
+  z-index: var(--hf-z-base);
 }
 
 .axis-h {
@@ -717,7 +716,7 @@ function close() {
   font-family: var(--font-heading-en);
   color: rgba(var(--accent-rgb), 0.15);
   letter-spacing: 1px;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 
 .mark-n { top: 12px; left: 50%; transform: translateX(-50%); }
@@ -736,9 +735,9 @@ function close() {
   border-radius: 50%;
   background: rgba(var(--accent-rgb), 0.04);
   color: var(--accent);
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   cursor: pointer;
-  z-index: 10;
+  z-index: var(--hf-z-local);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -770,7 +769,7 @@ function close() {
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  z-index: 5;
+  z-index: calc(var(--hf-z-local) - 5);
   transition: transform 0.4s ease;
   animation: center-appear 0.6s ease-out;
 }
@@ -789,7 +788,7 @@ function close() {
   align-items: center;
   justify-content: center;
   position: relative;
-  z-index: 2;
+  z-index: calc(var(--hf-z-local) - 8);
 }
 
 .center-icon {
@@ -808,7 +807,7 @@ function close() {
   border: 1px solid rgba(var(--accent-rgb), 0.1);
   transform: translate(-50%, -50%);
   animation: center-pulse 3s ease-in-out infinite;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
 }
 
 .center-ring-pulse.ring-2 {
@@ -833,7 +832,7 @@ function close() {
   font-family: var(--font-heading-en);
   color: var(--accent);
   opacity: 0.5;
-  margin-top: 8px;
+  margin-top: var(--hf-s-sm);
   letter-spacing: 2px;
   text-transform: uppercase;
 }
@@ -847,7 +846,7 @@ function close() {
   height: calc(var(--astro-size) * 0.893);
   transform: translate(-50%, -50%);
   pointer-events: none;
-  z-index: 2;
+  z-index: calc(var(--hf-z-local) - 8);
 }
 
 /* ---- 星盘节点 ---- */
@@ -858,7 +857,7 @@ function close() {
   flex-direction: column;
   align-items: center;
   cursor: pointer;
-  z-index: 5;
+  z-index: calc(var(--hf-z-local) - 5);
   transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.35s ease;
   opacity: 0;
   animation: node-appear 0.5s ease-out var(--node-delay, 0.2s) forwards;
@@ -866,7 +865,7 @@ function close() {
 
 .astrolabe-node:hover {
   transform: translate(-50%, -50%) scale(1.18);
-  z-index: 6;
+  z-index: calc(var(--hf-z-local) - 4);
 }
 
 .astrolabe-node:active {
@@ -912,9 +911,9 @@ function close() {
 .node-icon {
   font-size: clamp(11px, calc(var(--astro-size) * 0.029), 16px);
   line-height: 1;
-  margin-bottom: 3px;
+  margin-bottom: var(--hf-s-xxs);
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   filter: drop-shadow(0 0 4px rgba(var(--accent-rgb), 0.15));
   transition: filter 0.3s ease;
 }
@@ -931,7 +930,7 @@ function close() {
   letter-spacing: 0.8px;
   opacity: 0.7;
   position: relative;
-  z-index: 1;
+  z-index: var(--hf-z-raised);
   transition: color 0.3s ease;
 }
 
@@ -1040,8 +1039,8 @@ function close() {
 
   .search-input {
     width: 160px;
-    font-size: 11px;
-    padding: 6px 12px;
+    font-size: var(--hf-f-xs);
+    padding: var(--hf-s-xs) var(--hf-s-md);
   }
 
   .search-input:focus {
@@ -1053,7 +1052,7 @@ function close() {
     right: 16px;
     width: 36px;
     height: 36px;
-    font-size: 12px;
+    font-size: var(--hf-f-xs);
   }
 
   .mark-n { top: 8px; }

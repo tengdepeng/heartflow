@@ -1,0 +1,4656 @@
+{
+  "career": [
+    {
+      "sel": "div > div.app-shell.sidebar-collapsed > div.sabbath-overlay > span.sabbath-label",
+      "text": "数字安息日 · 今日不扰",
+      "ratio": 1.32,
+      "need": 4.5,
+      "color": "rgba(200, 214, 240, 0.82)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "div.app-shell.sidebar-collapsed > nav.nav-bar.collapsed > div.nav-brand.drag-handle > div.brand-emblem",
+      "text": "✦",
+      "ratio": 3.6,
+      "need": 4.5,
+      "color": "rgb(124, 108, 240)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 20
+    },
+    {
+      "sel": "div.app-shell.sidebar-collapsed > nav.nav-bar.collapsed > div.sidebar-pos > button.pos-btn.hf-press",
+      "text": "◧",
+      "ratio": 3.6,
+      "need": 4.5,
+      "color": "rgb(124, 108, 240)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 14
+    },
+    {
+      "sel": "div.nav-tree-node > div.nav-item.nav-item-core > a.nav-link-row > span.nav-pill.pill-silent",
+      "text": "静默",
+      "ratio": 1.11,
+      "need": 4.5,
+      "color": "rgba(255, 255, 255, 0.38)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 8
+    },
+    {
+      "sel": "div.nav-tree-node > div.nav-item.nav-item-core > a.nav-link-row > span.constitution-foundation-seal",
+      "text": "基石",
+      "ratio": 3.6,
+      "need": 4.5,
+      "color": "rgb(124, 108, 240)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 8
+    },
+    {
+      "sel": "div.app-shell.sidebar-collapsed > nav.nav-bar.collapsed > div.nav-shortcut-hint > span.hint-key",
+      "text": "Ctrl+K",
+      "ratio": 3.6,
+      "need": 4.5,
+      "color": "rgba(124, 108, 240, 0.4)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 8
+    },
+    {
+      "sel": "div.app-shell.sidebar-collapsed > nav.nav-bar.collapsed > div.nav-shortcut-hint > span.hint-key",
+      "text": "long-press",
+      "ratio": 3.6,
+      "need": 4.5,
+      "color": "rgba(124, 108, 240, 0.4)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 8
+    },
+    {
+      "sel": "header.room-header.room-header--left > div.breadcrumb-row > span.breadcrumb-link.current > span.breadcrumb-icon",
+      "text": "🌐",
+      "ratio": 2.71,
+      "need": 4.5,
+      "color": "rgb(138, 154, 122)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 14
+    },
+    {
+      "sel": "header.room-header.room-header--left > div.breadcrumb-row > span.breadcrumb-link.current > span",
+      "text": "业脉",
+      "ratio": 2.71,
+      "need": 4.5,
+      "color": "rgb(138, 154, 122)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "header.room-header.room-header--left > div.rh-main > div.career-header-ornament > span.orn-diamond",
+      "text": "✦",
+      "ratio": 2.71,
+      "need": 4.5,
+      "color": "rgb(138, 154, 122)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 8
+    },
+    {
+      "sel": "div.room-layout__body > section.career-section > div.section-label-row > button.career-add-btn",
+      "text": "＋",
+      "ratio": 2.71,
+      "need": 4.5,
+      "color": "rgb(138, 154, 122)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 16
+    },
+    {
+      "sel": "section.career-section > div.career-search-bar > div.career-tier-filters > button.tier-filter-btn.hf-press",
+      "text": "全部",
+      "ratio": 2.71,
+      "need": 4.5,
+      "color": "rgb(138, 154, 122)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "div.room-layout__body > section.career-section > div.section-label-row > button.career-add-btn",
+      "text": "＋",
+      "ratio": 2.71,
+      "need": 4.5,
+      "color": "rgb(138, 154, 122)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 16
+    },
+    {
+      "sel": "div.career-projects > div.project-card.hf-press > div.project-card-header > span.project-status.active",
+      "text": "进行中",
+      "ratio": 2.05,
+      "need": 4.5,
+      "color": "rgb(138, 184, 122)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 8
+    },
+    {
+      "sel": "div.career-projects > div.project-card.hf-press > div.project-card-header > span.project-status.completed",
+      "text": "已完成",
+      "ratio": 2.12,
+      "need": 4.5,
+      "color": "rgb(106, 186, 122)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 8
+    },
+    {
+      "sel": "div.career-projects > div.project-card.hf-press > div.project-card-header > span.project-status.active",
+      "text": "进行中",
+      "ratio": 2.05,
+      "need": 4.5,
+      "color": "rgb(138, 184, 122)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 8
+    },
+    {
+      "sel": "div.career-projects > div.project-card.hf-press > div.project-card-header > span.project-status.completed",
+      "text": "已完成",
+      "ratio": 2.12,
+      "need": 4.5,
+      "color": "rgb(106, 186, 122)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 8
+    },
+    {
+      "sel": "div.career-projects > div.project-card.hf-press > div.project-card-header > span.project-status.paused",
+      "text": "暂停",
+      "ratio": 2.61,
+      "need": 4.5,
+      "color": "rgb(138, 154, 168)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 8
+    },
+    {
+      "sel": "div.career-projects > div.project-card.hf-press > div.project-card-header > span.project-status.planning",
+      "text": "规划中",
+      "ratio": 1.56,
+      "need": 4.5,
+      "color": "rgb(232, 192, 96)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 8
+    },
+    {
+      "sel": "section.cvp > div.cvp-head > div.cvp-title-wrap > span.cvp-sub",
+      "text": "把技能与职业路径画成图形，让结构一目了然",
+      "ratio": 3.99,
+      "need": 4.5,
+      "color": "rgba(124, 108, 240, 0.45)",
+      "bgFrom": "cvp",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 12
+    },
+    {
+      "sel": "section.career-section.cvp-section > section.cvp > div.cvp-empty > p.cvp-empty-text",
+      "text": "先在技能图谱中录入技能，才能生成能力雷达",
+      "ratio": 1.34,
+      "need": 4.5,
+      "color": "rgba(232, 221, 208, 0.5)",
+      "bgFrom": "cvp",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 12
+    },
+    {
+      "sel": "section.cap > div.cap-head > div.cap-title-wrap > span.cap-sub",
+      "text": "每一根关系的线，都是职业这棵树的根",
+      "ratio": 3.99,
+      "need": 4.5,
+      "color": "rgba(124, 108, 240, 0.45)",
+      "bgFrom": "cap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 12
+    },
+    {
+      "sel": "section.career-section.cap-section > section.cap > div.cap-head > span.cap-tag",
+      "text": "枝繁叶茂",
+      "ratio": 1.84,
+      "need": 4.5,
+      "color": "rgb(224, 184, 138)",
+      "bgFrom": "cap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 12
+    },
+    {
+      "sel": "div.cap-main > div.cap-axes > div.cap-axis > span.cap-axis-label",
+      "text": "广度",
+      "ratio": 1.34,
+      "need": 4.5,
+      "color": "rgba(232, 221, 208, 0.55)",
+      "bgFrom": "cap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 12
+    },
+    {
+      "sel": "div.cap-main > div.cap-axes > div.cap-axis > span.cap-axis-label",
+      "text": "深度",
+      "ratio": 1.34,
+      "need": 4.5,
+      "color": "rgba(232, 221, 208, 0.55)",
+      "bgFrom": "cap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 12
+    },
+    {
+      "sel": "div.cap-main > div.cap-axes > div.cap-axis > span.cap-axis-label",
+      "text": "活力",
+      "ratio": 1.34,
+      "need": 4.5,
+      "color": "rgba(232, 221, 208, 0.55)",
+      "bgFrom": "cap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 12
+    },
+    {
+      "sel": "section.cap > div.cap-metrics > div.cap-metric > span",
+      "text": "联系人",
+      "ratio": 1.34,
+      "need": 4.5,
+      "color": "rgba(232, 221, 208, 0.4)",
+      "bgFrom": "cap-metric",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 8
+    },
+    {
+      "sel": "section.cap > div.cap-metrics > div.cap-metric > span",
+      "text": "核心圈",
+      "ratio": 1.34,
+      "need": 4.5,
+      "color": "rgba(232, 221, 208, 0.4)",
+      "bgFrom": "cap-metric",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 8
+    },
+    {
+      "sel": "section.cap > div.cap-metrics > div.cap-metric > span",
+      "text": "在途项目",
+      "ratio": 1.34,
+      "need": 4.5,
+      "color": "rgba(232, 221, 208, 0.4)",
+      "bgFrom": "cap-metric",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 8
+    },
+    {
+      "sel": "section.cap > div.cap-metrics > div.cap-metric > span",
+      "text": "均亲密度",
+      "ratio": 1.34,
+      "need": 4.5,
+      "color": "rgba(232, 221, 208, 0.4)",
+      "bgFrom": "cap-metric",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 8
+    },
+    {
+      "sel": "section.cap > div.cap-metrics > div.cap-metric > span",
+      "text": "连接",
+      "ratio": 1.34,
+      "need": 4.5,
+      "color": "rgba(232, 221, 208, 0.4)",
+      "bgFrom": "cap-metric",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 8
+    },
+    {
+      "sel": "section.career-section.cap-section > section.cap > div.cap-block > span.cap-block-label",
+      "text": "圈层分布",
+      "ratio": 3.99,
+      "need": 4.5,
+      "color": "rgba(124, 108, 240, 0.5)",
+      "bgFrom": "cap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 12
+    },
+    {
+      "sel": "section.cap > div.cap-block > div.cap-row > span.cap-row-label",
+      "text": "核心圈",
+      "ratio": 1.34,
+      "need": 4.5,
+      "color": "rgba(232, 221, 208, 0.65)",
+      "bgFrom": "cap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 12
+    },
+    {
+      "sel": "section.cap > div.cap-block > div.cap-row > span.cap-row-count",
+      "text": "3",
+      "ratio": 1.34,
+      "need": 4.5,
+      "color": "rgba(232, 221, 208, 0.5)",
+      "bgFrom": "cap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 12
+    },
+    {
+      "sel": "section.cap > div.cap-block > div.cap-row > span.cap-row-label",
+      "text": "活跃圈",
+      "ratio": 1.34,
+      "need": 4.5,
+      "color": "rgba(232, 221, 208, 0.65)",
+      "bgFrom": "cap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 12
+    },
+    {
+      "sel": "section.cap > div.cap-block > div.cap-row > span.cap-row-count",
+      "text": "4",
+      "ratio": 1.34,
+      "need": 4.5,
+      "color": "rgba(232, 221, 208, 0.5)",
+      "bgFrom": "cap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 12
+    },
+    {
+      "sel": "section.cap > div.cap-block > div.cap-row > span.cap-row-label",
+      "text": "扩展圈",
+      "ratio": 1.34,
+      "need": 4.5,
+      "color": "rgba(232, 221, 208, 0.65)",
+      "bgFrom": "cap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 12
+    },
+    {
+      "sel": "section.cap > div.cap-block > div.cap-row > span.cap-row-count",
+      "text": "5",
+      "ratio": 1.34,
+      "need": 4.5,
+      "color": "rgba(232, 221, 208, 0.5)",
+      "bgFrom": "cap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 12
+    },
+    {
+      "sel": "section.cap > div.cap-block > div.cap-row > span.cap-row-label",
+      "text": "边缘圈",
+      "ratio": 1.34,
+      "need": 4.5,
+      "color": "rgba(232, 221, 208, 0.65)",
+      "bgFrom": "cap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 12
+    },
+    {
+      "sel": "section.cap > div.cap-block > div.cap-row > span.cap-row-count",
+      "text": "0",
+      "ratio": 1.34,
+      "need": 4.5,
+      "color": "rgba(232, 221, 208, 0.5)",
+      "bgFrom": "cap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 12
+    },
+    {
+      "sel": "section.career-section.cap-section > section.cap > div.cap-block > span.cap-block-label",
+      "text": "亲密度分档",
+      "ratio": 3.99,
+      "need": 4.5,
+      "color": "rgba(124, 108, 240, 0.5)",
+      "bgFrom": "cap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 12
+    },
+    {
+      "sel": "section.cap > div.cap-block > div.cap-row > span.cap-row-label",
+      "text": "亲密",
+      "ratio": 1.34,
+      "need": 4.5,
+      "color": "rgba(232, 221, 208, 0.65)",
+      "bgFrom": "cap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 12
+    },
+    {
+      "sel": "section.cap > div.cap-block > div.cap-row > span.cap-row-count",
+      "text": "3",
+      "ratio": 1.34,
+      "need": 4.5,
+      "color": "rgba(232, 221, 208, 0.5)",
+      "bgFrom": "cap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 12
+    },
+    {
+      "sel": "section.cap > div.cap-block > div.cap-row > span.cap-row-label",
+      "text": "熟络",
+      "ratio": 1.34,
+      "need": 4.5,
+      "color": "rgba(232, 221, 208, 0.65)",
+      "bgFrom": "cap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 12
+    },
+    {
+      "sel": "section.cap > div.cap-block > div.cap-row > span.cap-row-count",
+      "text": "5",
+      "ratio": 1.34,
+      "need": 4.5,
+      "color": "rgba(232, 221, 208, 0.5)",
+      "bgFrom": "cap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 12
+    },
+    {
+      "sel": "section.cap > div.cap-block > div.cap-row > span.cap-row-label",
+      "text": "疏淡",
+      "ratio": 1.34,
+      "need": 4.5,
+      "color": "rgba(232, 221, 208, 0.65)",
+      "bgFrom": "cap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 12
+    },
+    {
+      "sel": "section.cap > div.cap-block > div.cap-row > span.cap-row-count",
+      "text": "4",
+      "ratio": 1.34,
+      "need": 4.5,
+      "color": "rgba(232, 221, 208, 0.5)",
+      "bgFrom": "cap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 12
+    },
+    {
+      "sel": "section.career-section.cap-section > section.cap > div.cap-block > span.cap-block-label",
+      "text": "角色构成",
+      "ratio": 3.99,
+      "need": 4.5,
+      "color": "rgba(124, 108, 240, 0.5)",
+      "bgFrom": "cap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 12
+    },
+    {
+      "sel": "section.cap > div.cap-block > div.cap-row > span.cap-row-label",
+      "text": "👥 同事",
+      "ratio": 1.34,
+      "need": 4.5,
+      "color": "rgba(232, 221, 208, 0.65)",
+      "bgFrom": "cap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 12
+    },
+    {
+      "sel": "section.cap > div.cap-block > div.cap-row > span.cap-row-count",
+      "text": "5",
+      "ratio": 1.34,
+      "need": 4.5,
+      "color": "rgba(232, 221, 208, 0.5)",
+      "bgFrom": "cap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 12
+    },
+    {
+      "sel": "section.cap > div.cap-block > div.cap-row > span.cap-row-label",
+      "text": "👆 上级",
+      "ratio": 1.34,
+      "need": 4.5,
+      "color": "rgba(232, 221, 208, 0.65)",
+      "bgFrom": "cap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 12
+    },
+    {
+      "sel": "section.cap > div.cap-block > div.cap-row > span.cap-row-count",
+      "text": "2",
+      "ratio": 1.34,
+      "need": 4.5,
+      "color": "rgba(232, 221, 208, 0.5)",
+      "bgFrom": "cap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 12
+    },
+    {
+      "sel": "section.cap > div.cap-block > div.cap-row > span.cap-row-label",
+      "text": "👤 同行",
+      "ratio": 1.34,
+      "need": 4.5,
+      "color": "rgba(232, 221, 208, 0.65)",
+      "bgFrom": "cap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 12
+    },
+    {
+      "sel": "section.cap > div.cap-block > div.cap-row > span.cap-row-count",
+      "text": "2",
+      "ratio": 1.34,
+      "need": 4.5,
+      "color": "rgba(232, 221, 208, 0.5)",
+      "bgFrom": "cap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 12
+    },
+    {
+      "sel": "section.cap > div.cap-block > div.cap-row > span.cap-row-label",
+      "text": "⭐ 导师",
+      "ratio": 1.34,
+      "need": 4.5,
+      "color": "rgba(232, 221, 208, 0.65)",
+      "bgFrom": "cap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 12
+    },
+    {
+      "sel": "section.cap > div.cap-block > div.cap-row > span.cap-row-count",
+      "text": "1",
+      "ratio": 1.34,
+      "need": 4.5,
+      "color": "rgba(232, 221, 208, 0.5)",
+      "bgFrom": "cap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 12
+    },
+    {
+      "sel": "section.cap > div.cap-block > div.cap-row > span.cap-row-label",
+      "text": "🤝 客户",
+      "ratio": 1.34,
+      "need": 4.5,
+      "color": "rgba(232, 221, 208, 0.65)",
+      "bgFrom": "cap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 12
+    },
+    {
+      "sel": "section.cap > div.cap-block > div.cap-row > span.cap-row-count",
+      "text": "1",
+      "ratio": 1.34,
+      "need": 4.5,
+      "color": "rgba(232, 221, 208, 0.5)",
+      "bgFrom": "cap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 12
+    },
+    {
+      "sel": "section.cap > div.cap-block > div.cap-row > span.cap-row-label",
+      "text": "🔗 合作",
+      "ratio": 1.34,
+      "need": 4.5,
+      "color": "rgba(232, 221, 208, 0.65)",
+      "bgFrom": "cap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 12
+    },
+    {
+      "sel": "section.cap > div.cap-block > div.cap-row > span.cap-row-count",
+      "text": "1",
+      "ratio": 1.34,
+      "need": 4.5,
+      "color": "rgba(232, 221, 208, 0.5)",
+      "bgFrom": "cap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 12
+    },
+    {
+      "sel": "section.career-section.cap-section > section.cap > div.cap-block > span.cap-block-label",
+      "text": "项目状态",
+      "ratio": 3.99,
+      "need": 4.5,
+      "color": "rgba(124, 108, 240, 0.5)",
+      "bgFrom": "cap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 12
+    },
+    {
+      "sel": "section.cap > div.cap-block > div.cap-row > span.cap-row-label",
+      "text": "进行中",
+      "ratio": 1.34,
+      "need": 4.5,
+      "color": "rgba(232, 221, 208, 0.65)",
+      "bgFrom": "cap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 12
+    },
+    {
+      "sel": "section.cap > div.cap-block > div.cap-row > span.cap-row-count",
+      "text": "2",
+      "ratio": 1.34,
+      "need": 4.5,
+      "color": "rgba(232, 221, 208, 0.5)",
+      "bgFrom": "cap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 12
+    },
+    {
+      "sel": "section.cap > div.cap-block > div.cap-row > span.cap-row-label",
+      "text": "已完成",
+      "ratio": 1.34,
+      "need": 4.5,
+      "color": "rgba(232, 221, 208, 0.65)",
+      "bgFrom": "cap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 12
+    },
+    {
+      "sel": "section.cap > div.cap-block > div.cap-row > span.cap-row-count",
+      "text": "2",
+      "ratio": 1.34,
+      "need": 4.5,
+      "color": "rgba(232, 221, 208, 0.5)",
+      "bgFrom": "cap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 12
+    },
+    {
+      "sel": "section.cap > div.cap-block > div.cap-row > span.cap-row-label",
+      "text": "暂停",
+      "ratio": 1.34,
+      "need": 4.5,
+      "color": "rgba(232, 221, 208, 0.65)",
+      "bgFrom": "cap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 12
+    },
+    {
+      "sel": "section.cap > div.cap-block > div.cap-row > span.cap-row-count",
+      "text": "1",
+      "ratio": 1.34,
+      "need": 4.5,
+      "color": "rgba(232, 221, 208, 0.5)",
+      "bgFrom": "cap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 12
+    },
+    {
+      "sel": "section.cap > div.cap-block > div.cap-row > span.cap-row-label",
+      "text": "规划中",
+      "ratio": 1.34,
+      "need": 4.5,
+      "color": "rgba(232, 221, 208, 0.65)",
+      "bgFrom": "cap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 12
+    },
+    {
+      "sel": "section.cap > div.cap-block > div.cap-row > span.cap-row-count",
+      "text": "1",
+      "ratio": 1.34,
+      "need": 4.5,
+      "color": "rgba(232, 221, 208, 0.5)",
+      "bgFrom": "cap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 12
+    },
+    {
+      "sel": "section.career-section.cap-section > section.cap > div.cap-block > span.cap-block-label",
+      "text": "连接类型",
+      "ratio": 3.99,
+      "need": 4.5,
+      "color": "rgba(124, 108, 240, 0.5)",
+      "bgFrom": "cap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 12
+    },
+    {
+      "sel": "section.cap > div.cap-block > div.cap-row > span.cap-row-label",
+      "text": "🧿 紧密",
+      "ratio": 1.34,
+      "need": 4.5,
+      "color": "rgba(232, 221, 208, 0.65)",
+      "bgFrom": "cap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 12
+    },
+    {
+      "sel": "section.cap > div.cap-block > div.cap-row > span.cap-row-count",
+      "text": "2",
+      "ratio": 1.34,
+      "need": 4.5,
+      "color": "rgba(232, 221, 208, 0.5)",
+      "bgFrom": "cap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 12
+    },
+    {
+      "sel": "section.cap > div.cap-block > div.cap-row > span.cap-row-label",
+      "text": "🕸 稳定",
+      "ratio": 1.34,
+      "need": 4.5,
+      "color": "rgba(232, 221, 208, 0.65)",
+      "bgFrom": "cap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 12
+    },
+    {
+      "sel": "section.cap > div.cap-block > div.cap-row > span.cap-row-count",
+      "text": "2",
+      "ratio": 1.34,
+      "need": 4.5,
+      "color": "rgba(232, 221, 208, 0.5)",
+      "bgFrom": "cap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 12
+    },
+    {
+      "sel": "section.cap > div.cap-block > div.cap-row > span.cap-row-label",
+      "text": "🌫 弱连接",
+      "ratio": 1.34,
+      "need": 4.5,
+      "color": "rgba(232, 221, 208, 0.65)",
+      "bgFrom": "cap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 12
+    },
+    {
+      "sel": "section.cap > div.cap-block > div.cap-row > span.cap-row-count",
+      "text": "1",
+      "ratio": 1.34,
+      "need": 4.5,
+      "color": "rgba(232, 221, 208, 0.5)",
+      "bgFrom": "cap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 12
+    },
+    {
+      "sel": "section.cap > div.cap-block > div.cap-row > span.cap-row-label",
+      "text": "🤝 协作",
+      "ratio": 1.34,
+      "need": 4.5,
+      "color": "rgba(232, 221, 208, 0.65)",
+      "bgFrom": "cap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 12
+    },
+    {
+      "sel": "section.cap > div.cap-block > div.cap-row > span.cap-row-count",
+      "text": "3",
+      "ratio": 1.34,
+      "need": 4.5,
+      "color": "rgba(232, 221, 208, 0.5)",
+      "bgFrom": "cap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 12
+    },
+    {
+      "sel": "section.cap > div.cap-block > div.cap-row > span.cap-row-label",
+      "text": "🔗 引荐",
+      "ratio": 1.34,
+      "need": 4.5,
+      "color": "rgba(232, 221, 208, 0.65)",
+      "bgFrom": "cap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 12
+    },
+    {
+      "sel": "section.cap > div.cap-block > div.cap-row > span.cap-row-count",
+      "text": "1",
+      "ratio": 1.34,
+      "need": 4.5,
+      "color": "rgba(232, 221, 208, 0.5)",
+      "bgFrom": "cap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 12
+    },
+    {
+      "sel": "section.cap > div.cap-block > div.cap-row > span.cap-row-label",
+      "text": "📖 指导",
+      "ratio": 1.34,
+      "need": 4.5,
+      "color": "rgba(232, 221, 208, 0.65)",
+      "bgFrom": "cap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 12
+    },
+    {
+      "sel": "section.cap > div.cap-block > div.cap-row > span.cap-row-count",
+      "text": "1",
+      "ratio": 1.34,
+      "need": 4.5,
+      "color": "rgba(232, 221, 208, 0.5)",
+      "bgFrom": "cap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 12
+    },
+    {
+      "sel": "section.career-section.cap-section > section.cap > ul.cap-insights > li",
+      "text": "4 位联系人亲密度偏低，一次轻松的联系或",
+      "ratio": 1.34,
+      "need": 4.5,
+      "color": "rgba(232, 221, 208, 0.6)",
+      "bgFrom": "cap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 12
+    },
+    {
+      "sel": "section.career-section.cap-section > section.cap > ul.cap-insights > li",
+      "text": "当前有 2 个进行中的项目，正是枝繁叶茂",
+      "ratio": 1.34,
+      "need": 4.5,
+      "color": "rgba(232, 221, 208, 0.6)",
+      "bgFrom": "cap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 12
+    },
+    {
+      "sel": "section.career-section.cap-section > section.cap > ul.cap-insights > li",
+      "text": "人脉多聚在扩展圈，向核心圈再聚拢一些会更",
+      "ratio": 1.34,
+      "need": 4.5,
+      "color": "rgba(232, 221, 208, 0.6)",
+      "bgFrom": "cap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 12
+    },
+    {
+      "sel": "section.career-section.cap-section > section.cap > ul.cap-insights > li",
+      "text": "近期业脉沉淀为「枝繁叶茂」。",
+      "ratio": 1.34,
+      "need": 4.5,
+      "color": "rgba(232, 221, 208, 0.6)",
+      "bgFrom": "cap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 12
+    },
+    {
+      "sel": "section.csp > div.csp-head > div.csp-title-wrap > span.csp-sub",
+      "text": "在行动之前，先看一步棋的路况与岔口",
+      "ratio": 3.99,
+      "need": 4.5,
+      "color": "rgba(124, 108, 240, 0.45)",
+      "bgFrom": "csp",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 12
+    },
+    {
+      "sel": "div.csp-scenarios > button.csp-scenario > div.csp-scn-body > span.csp-scn-desc",
+      "text": "在当前公司争取高级职位或管理岗位",
+      "ratio": 1.34,
+      "need": 4.5,
+      "color": "rgba(232, 221, 208, 0.5)",
+      "bgFrom": "csp",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 8
+    },
+    {
+      "sel": "div.csp-scenarios > button.csp-scenario > div.csp-scn-body > em.csp-scn-type",
+      "text": "晋升",
+      "ratio": 3.01,
+      "need": 4.5,
+      "color": "rgb(138, 154, 122)",
+      "bgFrom": "csp",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 8
+    },
+    {
+      "sel": "div.csp-scenarios > button.csp-scenario > div.csp-scn-body > span.csp-scn-desc",
+      "text": "从当前技术栈转向新兴技术领域",
+      "ratio": 1.34,
+      "need": 4.5,
+      "color": "rgba(232, 221, 208, 0.5)",
+      "bgFrom": "csp",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 8
+    },
+    {
+      "sel": "div.csp-scenarios > button.csp-scenario > div.csp-scn-body > em.csp-scn-type",
+      "text": "转型",
+      "ratio": 2.84,
+      "need": 4.5,
+      "color": "rgb(107, 159, 196)",
+      "bgFrom": "csp",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 8
+    },
+    {
+      "sel": "div.csp-scenarios > button.csp-scenario > div.csp-scn-body > span.csp-scn-desc",
+      "text": "从技术岗转向管理岗的路径模拟",
+      "ratio": 1.34,
+      "need": 4.5,
+      "color": "rgba(232, 221, 208, 0.5)",
+      "bgFrom": "csp",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 8
+    },
+    {
+      "sel": "div.csp-scenarios > button.csp-scenario > div.csp-scn-body > em.csp-scn-type",
+      "text": "转型",
+      "ratio": 2.84,
+      "need": 4.5,
+      "color": "rgb(107, 159, 196)",
+      "bgFrom": "csp",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 8
+    },
+    {
+      "sel": "div.csp-scenarios > button.csp-scenario > div.csp-scn-body > span.csp-scn-desc",
+      "text": "评估创业的可行性和风险",
+      "ratio": 1.34,
+      "need": 4.5,
+      "color": "rgba(232, 221, 208, 0.5)",
+      "bgFrom": "csp",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 8
+    },
+    {
+      "sel": "div.csp-scenarios > button.csp-scenario > div.csp-scn-body > em.csp-scn-type",
+      "text": "创业",
+      "ratio": 2.09,
+      "need": 4.5,
+      "color": "rgb(224, 169, 109)",
+      "bgFrom": "csp",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 8
+    },
+    {
+      "sel": "div.csp-scenarios > button.csp-scenario > div.csp-scn-body > span.csp-scn-desc",
+      "text": "评估成为自由职业者的前景",
+      "ratio": 1.34,
+      "need": 4.5,
+      "color": "rgba(232, 221, 208, 0.5)",
+      "bgFrom": "csp",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 8
+    },
+    {
+      "sel": "div.csp-scenarios > button.csp-scenario > div.csp-scn-body > em.csp-scn-type",
+      "text": "自由职业",
+      "ratio": 3.77,
+      "need": 4.5,
+      "color": "rgb(181, 112, 122)",
+      "bgFrom": "csp",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 8
+    },
+    {
+      "sel": "div.csp-scenarios > button.csp-scenario > div.csp-scn-body > span.csp-scn-desc",
+      "text": "评估深造对职业发展的影响",
+      "ratio": 1.34,
+      "need": 4.5,
+      "color": "rgba(232, 221, 208, 0.5)",
+      "bgFrom": "csp",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 8
+    },
+    {
+      "sel": "div.csp-scenarios > button.csp-scenario > div.csp-scn-body > em.csp-scn-type",
+      "text": "进修",
+      "ratio": 2.63,
+      "need": 4.5,
+      "color": "rgb(217, 140, 122)",
+      "bgFrom": "csp",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 8
+    },
+    {
+      "sel": "div.room-layout__body > section.career-section.csp-section > section.csp > p.csp-hint",
+      "text": "点击场景，基于当前技能与人脉模拟决策路径",
+      "ratio": 1.34,
+      "need": 4.5,
+      "color": "rgba(232, 221, 208, 0.35)",
+      "bgFrom": "csp",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 8
+    },
+    {
+      "sel": "section.career-section.csp-section > section.csp > div.csp-empty > p",
+      "text": "选择一个场景开始模拟，据此预演你的职业选",
+      "ratio": 1.34,
+      "need": 4.5,
+      "color": "rgba(232, 221, 208, 0.5)",
+      "bgFrom": "csp",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 12
+    },
+    {
+      "sel": "section.career-section.trp-section > section.trp-panel > header.trp-head > span.trp-title",
+      "text": "◈ 转业 · 转型推荐",
+      "ratio": 2.71,
+      "need": 4.5,
+      "color": "rgba(138, 154, 122, 0.85)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 14
+    },
+    {
+      "sel": "section.career-section.trp-section > section.trp-panel > div.trp-console > button.trp-run",
+      "text": "✦ 生成推荐",
+      "ratio": 2.71,
+      "need": 4.5,
+      "color": "rgb(138, 154, 122)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 13
+    },
+    {
+      "sel": "section.sgv > div.sgv-head > div.sgv-title-wrap > span.sgv-sub",
+      "text": "把距离拆成颜色与步数，让成长有迹可循",
+      "ratio": 3.99,
+      "need": 4.5,
+      "color": "rgba(124, 108, 240, 0.45)",
+      "bgFrom": "sgv",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 12
+    },
+    {
+      "sel": "section.career-section.sgv-section > section.sgv > div.sgv-empty > p.sgv-empty-text",
+      "text": "先在技能图谱中录入技能，才能对照目标角色",
+      "ratio": 1.34,
+      "need": 4.5,
+      "color": "rgba(232, 221, 208, 0.5)",
+      "bgFrom": "sgv",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 12
+    },
+    {
+      "sel": "section.lpp > div.lpp-head > div.lpp-title-wrap > span.lpp-sub",
+      "text": "把技能缺口拆成可执行的路径，一步步走完",
+      "ratio": 3.99,
+      "need": 4.5,
+      "color": "rgba(124, 108, 240, 0.45)",
+      "bgFrom": "lpp",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 12
+    },
+    {
+      "sel": "section.lpp > div.lpp-metrics > div.lpp-metric > span",
+      "text": "路径总数",
+      "ratio": 1.34,
+      "need": 4.5,
+      "color": "rgba(232, 221, 208, 0.4)",
+      "bgFrom": "lpp",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 8
+    },
+    {
+      "sel": "section.lpp > div.lpp-metrics > div.lpp-metric > span",
+      "text": "进行中",
+      "ratio": 1.34,
+      "need": 4.5,
+      "color": "rgba(232, 221, 208, 0.4)",
+      "bgFrom": "lpp",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 8
+    },
+    {
+      "sel": "section.lpp > div.lpp-metrics > div.lpp-metric > span",
+      "text": "已完成",
+      "ratio": 1.34,
+      "need": 4.5,
+      "color": "rgba(232, 221, 208, 0.4)",
+      "bgFrom": "lpp",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 8
+    },
+    {
+      "sel": "section.lpp > div.lpp-metrics > div.lpp-metric > span",
+      "text": "平均进度",
+      "ratio": 1.34,
+      "need": 4.5,
+      "color": "rgba(232, 221, 208, 0.4)",
+      "bgFrom": "lpp",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 8
+    },
+    {
+      "sel": "section.career-section.lpp-section > section.lpp > div.lpp-block > span.lpp-block-label",
+      "text": "技能缺口分析",
+      "ratio": 3.99,
+      "need": 4.5,
+      "color": "rgba(124, 108, 240, 0.5)",
+      "bgFrom": "lpp",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 12
+    },
+    {
+      "sel": "div.lpp-block > div.lpp-form > div.lpp-form-row > button.lpp-btn",
+      "text": "分析缺口",
+      "ratio": 3.99,
+      "need": 4.5,
+      "color": "rgba(124, 108, 240, 0.8)",
+      "bgFrom": "lpp",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 12
+    },
+    {
+      "sel": "div.lpp-block > div.lpp-form > div.lpp-req-row > button.lpp-btn.lpp-btn--ghost",
+      "text": "＋ 添加",
+      "ratio": 1.34,
+      "need": 4.5,
+      "color": "rgba(232, 221, 208, 0.6)",
+      "bgFrom": "lpp",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 12
+    },
+    {
+      "sel": "section.lpp > div.lpp-block > div.lpp-form > p.lpp-hint",
+      "text": "添加目标技能与期望熟练度，对照现有技能图",
+      "ratio": 1.34,
+      "need": 4.5,
+      "color": "rgba(232, 221, 208, 0.35)",
+      "bgFrom": "lpp",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 8
+    },
+    {
+      "sel": "section.career-section.lpp-section > section.lpp > div.lpp-block > span.lpp-block-label",
+      "text": "路径列表",
+      "ratio": 3.99,
+      "need": 4.5,
+      "color": "rgba(124, 108, 240, 0.5)",
+      "bgFrom": "lpp",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 12
+    },
+    {
+      "sel": "section.iap > div.iap-head > div.iap-title-wrap > span.iap-sub",
+      "text": "谁在连接里举足轻重，一眼看清网络的脉搏",
+      "ratio": 3.99,
+      "need": 4.5,
+      "color": "rgba(124, 108, 240, 0.45)",
+      "bgFrom": "iap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 12
+    },
+    {
+      "sel": "section.career-section.iap-section > section.iap > div.iap-head > span.iap-tag",
+      "text": "健康度 84",
+      "ratio": 3.01,
+      "need": 4.5,
+      "color": "rgb(138, 154, 122)",
+      "bgFrom": "iap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 12
+    },
+    {
+      "sel": "section.career-section.iap-section > section.iap > div.iap-block > span.iap-block-label",
+      "text": "网络健康度",
+      "ratio": 3.99,
+      "need": 4.5,
+      "color": "rgba(124, 108, 240, 0.5)",
+      "bgFrom": "iap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 12
+    },
+    {
+      "sel": "div.iap-block > div.iap-health > div.iap-health-ring > span",
+      "text": "综合",
+      "ratio": 1.34,
+      "need": 4.5,
+      "color": "rgba(232, 221, 208, 0.5)",
+      "bgFrom": "iap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 8
+    },
+    {
+      "sel": "div.iap-health > div.iap-health-grid > div.iap-health-item > span",
+      "text": "网络密度",
+      "ratio": 1.34,
+      "need": 4.5,
+      "color": "rgba(232, 221, 208, 0.45)",
+      "bgFrom": "iap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 8
+    },
+    {
+      "sel": "div.iap-health > div.iap-health-grid > div.iap-health-item > span",
+      "text": "聚类系数",
+      "ratio": 1.34,
+      "need": 4.5,
+      "color": "rgba(232, 221, 208, 0.45)",
+      "bgFrom": "iap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 8
+    },
+    {
+      "sel": "div.iap-health > div.iap-health-grid > div.iap-health-item > span",
+      "text": "连通分量",
+      "ratio": 1.34,
+      "need": 4.5,
+      "color": "rgba(232, 221, 208, 0.45)",
+      "bgFrom": "iap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 8
+    },
+    {
+      "sel": "div.iap-health > div.iap-health-grid > div.iap-health-item > span",
+      "text": "最大分量",
+      "ratio": 1.34,
+      "need": 4.5,
+      "color": "rgba(232, 221, 208, 0.45)",
+      "bgFrom": "iap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 8
+    },
+    {
+      "sel": "div.iap-health > div.iap-health-grid > div.iap-health-item > span",
+      "text": "网络直径",
+      "ratio": 1.34,
+      "need": 4.5,
+      "color": "rgba(232, 221, 208, 0.45)",
+      "bgFrom": "iap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 8
+    },
+    {
+      "sel": "div.iap-health > div.iap-health-grid > div.iap-health-item > span",
+      "text": "平均路径",
+      "ratio": 1.34,
+      "need": 4.5,
+      "color": "rgba(232, 221, 208, 0.45)",
+      "bgFrom": "iap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 8
+    },
+    {
+      "sel": "section.career-section.iap-section > section.iap > div.iap-block > span.iap-block-label",
+      "text": "影响力排行",
+      "ratio": 3.99,
+      "need": 4.5,
+      "color": "rgba(124, 108, 240, 0.5)",
+      "bgFrom": "iap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 12
+    },
+    {
+      "sel": "div.iap-block > div.iap-rank > div.iap-rank-row > span.iap-rank-idx.top",
+      "text": "1",
+      "ratio": 1.7,
+      "need": 4.5,
+      "color": "rgb(240, 192, 64)",
+      "bgFrom": "iap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 12
+    },
+    {
+      "sel": "div.iap-rank-row > div.iap-rank-body > div.iap-rank-head > span.iap-rank-trend.is-declining",
+      "text": "下降",
+      "ratio": 3.78,
+      "need": 4.5,
+      "color": "rgb(196, 106, 90)",
+      "bgFrom": "iap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 8
+    },
+    {
+      "sel": "div.iap-rank-row > div.iap-rank-body > div.iap-rank-head > span.iap-rank-score",
+      "text": "67",
+      "ratio": 1.41,
+      "need": 4.5,
+      "color": "rgb(236, 214, 181)",
+      "bgFrom": "iap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 14
+    },
+    {
+      "sel": "div.iap-rank-row > div.iap-rank-body > div.iap-rank-meta > span",
+      "text": "网络 66",
+      "ratio": 1.34,
+      "need": 4.5,
+      "color": "rgba(232, 221, 208, 0.4)",
+      "bgFrom": "iap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 8
+    },
+    {
+      "sel": "div.iap-rank-row > div.iap-rank-body > div.iap-rank-meta > span",
+      "text": "知识 100",
+      "ratio": 1.34,
+      "need": 4.5,
+      "color": "rgba(232, 221, 208, 0.4)",
+      "bgFrom": "iap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 8
+    },
+    {
+      "sel": "div.iap-rank-row > div.iap-rank-body > div.iap-rank-meta > span",
+      "text": "社交 40",
+      "ratio": 1.34,
+      "need": 4.5,
+      "color": "rgba(232, 221, 208, 0.4)",
+      "bgFrom": "iap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 8
+    },
+    {
+      "sel": "div.iap-block > div.iap-rank > div.iap-rank-row > span.iap-rank-idx.top",
+      "text": "2",
+      "ratio": 1.7,
+      "need": 4.5,
+      "color": "rgb(240, 192, 64)",
+      "bgFrom": "iap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 12
+    },
+    {
+      "sel": "div.iap-rank-row > div.iap-rank-body > div.iap-rank-head > span.iap-rank-trend.is-declining",
+      "text": "下降",
+      "ratio": 3.78,
+      "need": 4.5,
+      "color": "rgb(196, 106, 90)",
+      "bgFrom": "iap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 8
+    },
+    {
+      "sel": "div.iap-rank-row > div.iap-rank-body > div.iap-rank-head > span.iap-rank-score",
+      "text": "60",
+      "ratio": 1.41,
+      "need": 4.5,
+      "color": "rgb(236, 214, 181)",
+      "bgFrom": "iap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 14
+    },
+    {
+      "sel": "div.iap-rank-row > div.iap-rank-body > div.iap-rank-meta > span",
+      "text": "网络 58",
+      "ratio": 1.34,
+      "need": 4.5,
+      "color": "rgba(232, 221, 208, 0.4)",
+      "bgFrom": "iap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 8
+    },
+    {
+      "sel": "div.iap-rank-row > div.iap-rank-body > div.iap-rank-meta > span",
+      "text": "知识 84",
+      "ratio": 1.34,
+      "need": 4.5,
+      "color": "rgba(232, 221, 208, 0.4)",
+      "bgFrom": "iap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 8
+    },
+    {
+      "sel": "div.iap-rank-row > div.iap-rank-body > div.iap-rank-meta > span",
+      "text": "社交 40",
+      "ratio": 1.34,
+      "need": 4.5,
+      "color": "rgba(232, 221, 208, 0.4)",
+      "bgFrom": "iap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 8
+    },
+    {
+      "sel": "div.iap-block > div.iap-rank > div.iap-rank-row > span.iap-rank-idx.top",
+      "text": "3",
+      "ratio": 1.7,
+      "need": 4.5,
+      "color": "rgb(240, 192, 64)",
+      "bgFrom": "iap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 12
+    },
+    {
+      "sel": "div.iap-rank-row > div.iap-rank-body > div.iap-rank-head > span.iap-rank-trend.is-declining",
+      "text": "下降",
+      "ratio": 3.78,
+      "need": 4.5,
+      "color": "rgb(196, 106, 90)",
+      "bgFrom": "iap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 8
+    },
+    {
+      "sel": "div.iap-rank-row > div.iap-rank-body > div.iap-rank-head > span.iap-rank-score",
+      "text": "55",
+      "ratio": 1.41,
+      "need": 4.5,
+      "color": "rgb(236, 214, 181)",
+      "bgFrom": "iap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 14
+    },
+    {
+      "sel": "div.iap-rank-row > div.iap-rank-body > div.iap-rank-meta > span",
+      "text": "网络 61",
+      "ratio": 1.34,
+      "need": 4.5,
+      "color": "rgba(232, 221, 208, 0.4)",
+      "bgFrom": "iap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 8
+    },
+    {
+      "sel": "div.iap-rank-row > div.iap-rank-body > div.iap-rank-meta > span",
+      "text": "知识 67",
+      "ratio": 1.34,
+      "need": 4.5,
+      "color": "rgba(232, 221, 208, 0.4)",
+      "bgFrom": "iap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 8
+    },
+    {
+      "sel": "div.iap-rank-row > div.iap-rank-body > div.iap-rank-meta > span",
+      "text": "社交 40",
+      "ratio": 1.34,
+      "need": 4.5,
+      "color": "rgba(232, 221, 208, 0.4)",
+      "bgFrom": "iap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 8
+    },
+    {
+      "sel": "div.iap-block > div.iap-rank > div.iap-rank-row > span.iap-rank-idx",
+      "text": "4",
+      "ratio": 1.34,
+      "need": 4.5,
+      "color": "rgba(232, 221, 208, 0.6)",
+      "bgFrom": "iap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 12
+    },
+    {
+      "sel": "div.iap-rank-row > div.iap-rank-body > div.iap-rank-head > span.iap-rank-trend.is-declining",
+      "text": "下降",
+      "ratio": 3.78,
+      "need": 4.5,
+      "color": "rgb(196, 106, 90)",
+      "bgFrom": "iap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 8
+    },
+    {
+      "sel": "div.iap-rank-row > div.iap-rank-body > div.iap-rank-head > span.iap-rank-score",
+      "text": "53",
+      "ratio": 1.41,
+      "need": 4.5,
+      "color": "rgb(236, 214, 181)",
+      "bgFrom": "iap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 14
+    },
+    {
+      "sel": "div.iap-rank-row > div.iap-rank-body > div.iap-rank-meta > span",
+      "text": "网络 53",
+      "ratio": 1.34,
+      "need": 4.5,
+      "color": "rgba(232, 221, 208, 0.4)",
+      "bgFrom": "iap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 8
+    },
+    {
+      "sel": "div.iap-rank-row > div.iap-rank-body > div.iap-rank-meta > span",
+      "text": "知识 81",
+      "ratio": 1.34,
+      "need": 4.5,
+      "color": "rgba(232, 221, 208, 0.4)",
+      "bgFrom": "iap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 8
+    },
+    {
+      "sel": "div.iap-rank-row > div.iap-rank-body > div.iap-rank-meta > span",
+      "text": "社交 30",
+      "ratio": 1.34,
+      "need": 4.5,
+      "color": "rgba(232, 221, 208, 0.4)",
+      "bgFrom": "iap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 8
+    },
+    {
+      "sel": "div.iap-block > div.iap-rank > div.iap-rank-row > span.iap-rank-idx",
+      "text": "5",
+      "ratio": 1.34,
+      "need": 4.5,
+      "color": "rgba(232, 221, 208, 0.6)",
+      "bgFrom": "iap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 12
+    },
+    {
+      "sel": "div.iap-rank-row > div.iap-rank-body > div.iap-rank-head > span.iap-rank-trend.is-declining",
+      "text": "下降",
+      "ratio": 3.78,
+      "need": 4.5,
+      "color": "rgb(196, 106, 90)",
+      "bgFrom": "iap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 8
+    },
+    {
+      "sel": "div.iap-rank-row > div.iap-rank-body > div.iap-rank-head > span.iap-rank-score",
+      "text": "48",
+      "ratio": 1.41,
+      "need": 4.5,
+      "color": "rgb(236, 214, 181)",
+      "bgFrom": "iap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 14
+    },
+    {
+      "sel": "div.iap-rank-row > div.iap-rank-body > div.iap-rank-meta > span",
+      "text": "网络 55",
+      "ratio": 1.34,
+      "need": 4.5,
+      "color": "rgba(232, 221, 208, 0.4)",
+      "bgFrom": "iap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 8
+    },
+    {
+      "sel": "div.iap-rank-row > div.iap-rank-body > div.iap-rank-meta > span",
+      "text": "知识 61",
+      "ratio": 1.34,
+      "need": 4.5,
+      "color": "rgba(232, 221, 208, 0.4)",
+      "bgFrom": "iap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 8
+    },
+    {
+      "sel": "div.iap-rank-row > div.iap-rank-body > div.iap-rank-meta > span",
+      "text": "社交 30",
+      "ratio": 1.34,
+      "need": 4.5,
+      "color": "rgba(232, 221, 208, 0.4)",
+      "bgFrom": "iap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 8
+    },
+    {
+      "sel": "div.iap-block > div.iap-rank > div.iap-rank-row > span.iap-rank-idx",
+      "text": "6",
+      "ratio": 1.34,
+      "need": 4.5,
+      "color": "rgba(232, 221, 208, 0.6)",
+      "bgFrom": "iap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 12
+    },
+    {
+      "sel": "div.iap-rank-row > div.iap-rank-body > div.iap-rank-head > span.iap-rank-trend.is-declining",
+      "text": "下降",
+      "ratio": 3.78,
+      "need": 4.5,
+      "color": "rgb(196, 106, 90)",
+      "bgFrom": "iap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 8
+    },
+    {
+      "sel": "div.iap-rank-row > div.iap-rank-body > div.iap-rank-head > span.iap-rank-score",
+      "text": "45",
+      "ratio": 1.41,
+      "need": 4.5,
+      "color": "rgb(236, 214, 181)",
+      "bgFrom": "iap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 14
+    },
+    {
+      "sel": "div.iap-rank-row > div.iap-rank-body > div.iap-rank-meta > span",
+      "text": "网络 50",
+      "ratio": 1.34,
+      "need": 4.5,
+      "color": "rgba(232, 221, 208, 0.4)",
+      "bgFrom": "iap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 8
+    },
+    {
+      "sel": "div.iap-rank-row > div.iap-rank-body > div.iap-rank-meta > span",
+      "text": "知识 58",
+      "ratio": 1.34,
+      "need": 4.5,
+      "color": "rgba(232, 221, 208, 0.4)",
+      "bgFrom": "iap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 8
+    },
+    {
+      "sel": "div.iap-rank-row > div.iap-rank-body > div.iap-rank-meta > span",
+      "text": "社交 30",
+      "ratio": 1.34,
+      "need": 4.5,
+      "color": "rgba(232, 221, 208, 0.4)",
+      "bgFrom": "iap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 8
+    },
+    {
+      "sel": "div.iap-block > div.iap-rank > div.iap-rank-row > span.iap-rank-idx",
+      "text": "7",
+      "ratio": 1.34,
+      "need": 4.5,
+      "color": "rgba(232, 221, 208, 0.6)",
+      "bgFrom": "iap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 12
+    },
+    {
+      "sel": "div.iap-rank-row > div.iap-rank-body > div.iap-rank-head > span.iap-rank-trend.is-declining",
+      "text": "下降",
+      "ratio": 3.78,
+      "need": 4.5,
+      "color": "rgb(196, 106, 90)",
+      "bgFrom": "iap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 8
+    },
+    {
+      "sel": "div.iap-rank-row > div.iap-rank-body > div.iap-rank-head > span.iap-rank-score",
+      "text": "42",
+      "ratio": 1.41,
+      "need": 4.5,
+      "color": "rgb(236, 214, 181)",
+      "bgFrom": "iap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 14
+    },
+    {
+      "sel": "div.iap-rank-row > div.iap-rank-body > div.iap-rank-meta > span",
+      "text": "网络 41",
+      "ratio": 1.34,
+      "need": 4.5,
+      "color": "rgba(232, 221, 208, 0.4)",
+      "bgFrom": "iap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 8
+    },
+    {
+      "sel": "div.iap-rank-row > div.iap-rank-body > div.iap-rank-meta > span",
+      "text": "知识 58",
+      "ratio": 1.34,
+      "need": 4.5,
+      "color": "rgba(232, 221, 208, 0.4)",
+      "bgFrom": "iap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 8
+    },
+    {
+      "sel": "div.iap-rank-row > div.iap-rank-body > div.iap-rank-meta > span",
+      "text": "社交 30",
+      "ratio": 1.34,
+      "need": 4.5,
+      "color": "rgba(232, 221, 208, 0.4)",
+      "bgFrom": "iap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 8
+    },
+    {
+      "sel": "div.iap-block > div.iap-rank > div.iap-rank-row > span.iap-rank-idx",
+      "text": "8",
+      "ratio": 1.34,
+      "need": 4.5,
+      "color": "rgba(232, 221, 208, 0.6)",
+      "bgFrom": "iap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 12
+    },
+    {
+      "sel": "div.iap-rank-row > div.iap-rank-body > div.iap-rank-head > span.iap-rank-trend.is-declining",
+      "text": "下降",
+      "ratio": 3.78,
+      "need": 4.5,
+      "color": "rgb(196, 106, 90)",
+      "bgFrom": "iap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 8
+    },
+    {
+      "sel": "div.iap-rank-row > div.iap-rank-body > div.iap-rank-head > span.iap-rank-score",
+      "text": "35",
+      "ratio": 1.41,
+      "need": 4.5,
+      "color": "rgb(236, 214, 181)",
+      "bgFrom": "iap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 14
+    },
+    {
+      "sel": "div.iap-rank-row > div.iap-rank-body > div.iap-rank-meta > span",
+      "text": "网络 35",
+      "ratio": 1.34,
+      "need": 4.5,
+      "color": "rgba(232, 221, 208, 0.4)",
+      "bgFrom": "iap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 8
+    },
+    {
+      "sel": "div.iap-rank-row > div.iap-rank-body > div.iap-rank-meta > span",
+      "text": "知识 52",
+      "ratio": 1.34,
+      "need": 4.5,
+      "color": "rgba(232, 221, 208, 0.4)",
+      "bgFrom": "iap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 8
+    },
+    {
+      "sel": "div.iap-rank-row > div.iap-rank-body > div.iap-rank-meta > span",
+      "text": "社交 20",
+      "ratio": 1.34,
+      "need": 4.5,
+      "color": "rgba(232, 221, 208, 0.4)",
+      "bgFrom": "iap",
+      "bgColor": "rgba(255, 255, 255, 0.65)",
+      "fs": 8
+    },
+    {
+      "sel": "div.room-layout__body > footer.career-colophon > div.colophon-ornament > span.orn-diamond",
+      "text": "✦",
+      "ratio": 2.71,
+      "need": 4.5,
+      "color": "rgb(138, 154, 122)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 8
+    },
+    {
+      "sel": "div.floating-nav > div.floating-nav__drag > div.bar-cluster.bar-cluster--left > button.bar-grip",
+      "text": "⠿",
+      "ratio": 1.11,
+      "need": 4.5,
+      "color": "rgba(255, 255, 255, 0.45)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 13
+    },
+    {
+      "sel": "div.floating-nav__drag > div.bar-cluster.bar-cluster--left > button.bar-room > span.bar-room-icon",
+      "text": "🌐",
+      "ratio": 1.11,
+      "need": 4.5,
+      "color": "rgba(255, 255, 255, 0.84)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 14
+    },
+    {
+      "sel": "div.floating-nav__drag > div.bar-cluster.bar-cluster--left > button.bar-room > span.bar-room-name",
+      "text": "业脉",
+      "ratio": 1.11,
+      "need": 4.5,
+      "color": "rgba(255, 255, 255, 0.84)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 13
+    },
+    {
+      "sel": "div.floating-nav__drag > div.bar-cluster.bar-cluster--left > div.bar-nav-cluster > button.bar-btn",
+      "text": "‹",
+      "ratio": 1.11,
+      "need": 4.5,
+      "color": "rgba(255, 255, 255, 0.7)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 20
+    },
+    {
+      "sel": "div.floating-nav__drag > div.bar-cluster.bar-cluster--left > div.bar-nav-cluster > button.bar-btn",
+      "text": "›",
+      "ratio": 1.11,
+      "need": 4.5,
+      "color": "rgba(255, 255, 255, 0.7)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 20
+    },
+    {
+      "sel": "div.floating-nav__drag > div.bar-cluster.bar-cluster--left > button.bar-btn.bar-astro > span.bar-astro-icon",
+      "text": "✦",
+      "ratio": 1.11,
+      "need": 4.5,
+      "color": "rgba(255, 255, 255, 0.7)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 16
+    },
+    {
+      "sel": "div.floating-nav__drag > div.bar-cluster.bar-cluster--right > button.bar-btn.bar-back > span.bar-back-icon",
+      "text": "↩",
+      "ratio": 1.11,
+      "need": 4.5,
+      "color": "rgba(255, 255, 255, 0.7)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 16
+    },
+    {
+      "sel": "div.bar-cluster.bar-cluster--right > div.bar-add-wrap > button.bar-btn.bar-add > span.bar-add-icon",
+      "text": "＋",
+      "ratio": 1.11,
+      "need": 4.5,
+      "color": "rgba(255, 255, 255, 0.7)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 20
+    }
+  ],
+  "rest": [
+    {
+      "sel": "div > div.app-shell.sidebar-collapsed > div.sabbath-overlay > span.sabbath-label",
+      "text": "数字安息日 · 今日不扰",
+      "ratio": 1.32,
+      "need": 4.5,
+      "color": "rgba(200, 214, 240, 0.82)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "div.app-shell.sidebar-collapsed > nav.nav-bar.collapsed > div.nav-brand.drag-handle > div.brand-emblem",
+      "text": "✦",
+      "ratio": 3.6,
+      "need": 4.5,
+      "color": "rgb(124, 108, 240)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 20
+    },
+    {
+      "sel": "div.app-shell.sidebar-collapsed > nav.nav-bar.collapsed > div.sidebar-pos > button.pos-btn.hf-press",
+      "text": "◧",
+      "ratio": 3.6,
+      "need": 4.5,
+      "color": "rgb(124, 108, 240)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 14
+    },
+    {
+      "sel": "div.nav-tree-node > div.nav-item.nav-item-core > a.nav-link-row > span.nav-pill.pill-silent",
+      "text": "静默",
+      "ratio": 1.11,
+      "need": 4.5,
+      "color": "rgba(255, 255, 255, 0.38)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 8
+    },
+    {
+      "sel": "div.nav-tree-node > div.nav-item.nav-item-core > a.nav-link-row > span.constitution-foundation-seal",
+      "text": "基石",
+      "ratio": 3.6,
+      "need": 4.5,
+      "color": "rgb(124, 108, 240)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 8
+    },
+    {
+      "sel": "div.app-shell.sidebar-collapsed > nav.nav-bar.collapsed > div.nav-shortcut-hint > span.hint-key",
+      "text": "Ctrl+K",
+      "ratio": 3.6,
+      "need": 4.5,
+      "color": "rgba(124, 108, 240, 0.4)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 8
+    },
+    {
+      "sel": "div.app-shell.sidebar-collapsed > nav.nav-bar.collapsed > div.nav-shortcut-hint > span.hint-key",
+      "text": "long-press",
+      "ratio": 3.6,
+      "need": 4.5,
+      "color": "rgba(124, 108, 240, 0.4)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 8
+    },
+    {
+      "sel": "div.room-layout.room-layout--default > header.room-header.room-header--left > nav.rest-breadcrumb > a.bc-link",
+      "text": "家",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.55)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "div.room-layout.room-layout--default > header.room-header.room-header--left > nav.rest-breadcrumb > span.bc-sep",
+      "text": "→",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.55)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 8
+    },
+    {
+      "sel": "div.room-layout.room-layout--default > header.room-header.room-header--left > nav.rest-breadcrumb > a.bc-link",
+      "text": "更漏",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.55)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "div.room-layout.room-layout--default > header.room-header.room-header--left > nav.rest-breadcrumb > span.bc-sep",
+      "text": "→",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.55)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 8
+    },
+    {
+      "sel": "div.room-layout.room-layout--default > header.room-header.room-header--left > nav.rest-breadcrumb > span.bc-current",
+      "text": "息壤",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.55)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "header.room-header.room-header--left > div.rh-main > div.rh-titles > h1.rh-title",
+      "text": "息壤",
+      "ratio": 1.15,
+      "need": 3,
+      "color": "rgb(216, 232, 216)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 30
+    },
+    {
+      "sel": "header.room-header.room-header--left > div.rh-main > div.rh-titles > p.rh-subtitle",
+      "text": "在奔忙的日常中，留一片滋养身心的休憩之地",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.55)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 13
+    },
+    {
+      "sel": "div.room-layout.room-layout--default > div.room-layout__body > div.rest-season-indicator > span.rest-season-badge",
+      "text": "秋季",
+      "ratio": 2.96,
+      "need": 4.5,
+      "color": "rgb(192, 128, 64)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 8
+    },
+    {
+      "sel": "div.room-layout.room-layout--default > div.room-layout__body > nav.rest-tabs > button.rest-tab-btn.rest-tab-btn--active",
+      "text": "🌿 休憩",
+      "ratio": 2.96,
+      "need": 4.5,
+      "color": "rgb(192, 128, 64)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 13
+    },
+    {
+      "sel": "div.room-layout.room-layout--default > div.room-layout__body > nav.rest-tabs > button.rest-tab-btn",
+      "text": "🌙 睡眠",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.55)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 13
+    },
+    {
+      "sel": "div.room-layout.room-layout--default > div.room-layout__body > nav.rest-tabs > button.rest-tab-btn",
+      "text": "🕯️ 仪式",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.55)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 13
+    },
+    {
+      "sel": "section.rest-section > div.rest-overview > div.rest-overview-stat > span.ros-value",
+      "text": "30",
+      "ratio": 1.15,
+      "need": 3,
+      "color": "rgb(216, 232, 216)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 32
+    },
+    {
+      "sel": "section.rest-section > div.rest-overview > div.rest-overview-stat > span.ros-label",
+      "text": "休息日",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.55)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "div.rest-overview > div.rest-overview-stat > span.ros-value > span.ros-unit",
+      "text": "%",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgb(216, 232, 216)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 14
+    },
+    {
+      "sel": "section.rest-section > div.rest-overview > div.rest-overview-stat > span.ros-label",
+      "text": "平均恢复度",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.55)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "section.rest-section > div.rest-overview > div.rest-overview-stat > span.ros-value",
+      "text": "0",
+      "ratio": 1.15,
+      "need": 3,
+      "color": "rgb(216, 232, 216)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 32
+    },
+    {
+      "sel": "section.rest-section > div.rest-overview > div.rest-overview-stat > span.ros-label",
+      "text": "小憩次数",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.55)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "section.rest-section > div.rest-stroll-area > button.rest-stroll-btn > span.rest-stroll-icon",
+      "text": "🌿",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.55)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 20
+    },
+    {
+      "sel": "section.rest-section > div.rest-stroll-area > button.rest-stroll-btn > span.rest-stroll-text",
+      "text": "漫步 · 随机休憩",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.55)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 14
+    },
+    {
+      "sel": "div.room-layout__body > section.rest-section > button.rest-form-toggle > span.rft-icon",
+      "text": "+",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.55)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 16
+    },
+    {
+      "sel": "div.room-layout__body > section.rest-section > button.rest-form-toggle > span.rft-text",
+      "text": "记录休憩",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.55)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "div.room-layout.room-layout--default > div.room-layout__body > section.rest-section > h3.section-label",
+      "text": "休憩方式",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.55)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 14
+    },
+    {
+      "sel": "div.rest-practices-grid > div.rest-practice-card > div.rpc-header > span.rpc-name",
+      "text": "冥想",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgb(216, 232, 216)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 13
+    },
+    {
+      "sel": "div.rest-practices-grid > div.rest-practice-card > div.rpc-vegetation > span.rpc-veg-icon",
+      "text": "🪷",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.55)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 14
+    },
+    {
+      "sel": "div.rest-practices-grid > div.rest-practice-card > div.rpc-vegetation > span.rpc-veg-name",
+      "text": "莲花",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.55)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "section.rest-section > div.rest-practices-grid > div.rest-practice-card > p.rpc-desc",
+      "text": "静坐冥想，观察呼吸与思绪",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.55)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "div.rest-practices-grid > div.rest-practice-card > div.rpc-recovery > span.rpc-recovery-label",
+      "text": "85% 恢复力",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.55)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 8
+    },
+    {
+      "sel": "div.rest-practices-grid > div.rest-practice-card > div.rpc-tags > span.rpc-tag",
+      "text": "身心",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.55)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 8
+    },
+    {
+      "sel": "div.rest-practices-grid > div.rest-practice-card > div.rpc-tags > span.rpc-tag",
+      "text": "专注",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.55)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 8
+    },
+    {
+      "sel": "div.rest-practices-grid > div.rest-practice-card > div.rpc-header > span.rpc-name",
+      "text": "小憩",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgb(216, 232, 216)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 13
+    },
+    {
+      "sel": "div.rest-practices-grid > div.rest-practice-card > div.rpc-vegetation > span.rpc-veg-icon",
+      "text": "🌿",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.55)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 14
+    },
+    {
+      "sel": "div.rest-practices-grid > div.rest-practice-card > div.rpc-vegetation > span.rpc-veg-name",
+      "text": "含羞草",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.55)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "section.rest-section > div.rest-practices-grid > div.rest-practice-card > p.rpc-desc",
+      "text": "短暂休息，为大脑充电",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.55)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "div.rest-practices-grid > div.rest-practice-card > div.rpc-recovery > span.rpc-recovery-label",
+      "text": "70% 恢复力",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.55)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 8
+    },
+    {
+      "sel": "div.rest-practices-grid > div.rest-practice-card > div.rpc-tags > span.rpc-tag",
+      "text": "恢复",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.55)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 8
+    },
+    {
+      "sel": "div.rest-practices-grid > div.rest-practice-card > div.rpc-tags > span.rpc-tag",
+      "text": "精力",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.55)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 8
+    },
+    {
+      "sel": "div.rest-practices-grid > div.rest-practice-card > div.rpc-header > span.rpc-name",
+      "text": "散步",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgb(216, 232, 216)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 13
+    },
+    {
+      "sel": "div.rest-practices-grid > div.rest-practice-card > div.rpc-vegetation > span.rpc-veg-icon",
+      "text": "🌼",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.55)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 14
+    },
+    {
+      "sel": "div.rest-practices-grid > div.rest-practice-card > div.rpc-vegetation > span.rpc-veg-name",
+      "text": "蒲公英",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.55)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "section.rest-section > div.rest-practices-grid > div.rest-practice-card > p.rpc-desc",
+      "text": "户外漫步，亲近自然",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.55)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "div.rest-practices-grid > div.rest-practice-card > div.rpc-recovery > span.rpc-recovery-label",
+      "text": "75% 恢复力",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.55)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 8
+    },
+    {
+      "sel": "div.rest-practices-grid > div.rest-practice-card > div.rpc-tags > span.rpc-tag",
+      "text": "运动",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.55)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 8
+    },
+    {
+      "sel": "div.rest-practices-grid > div.rest-practice-card > div.rpc-tags > span.rpc-tag",
+      "text": "户外",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.55)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 8
+    },
+    {
+      "sel": "div.rest-practices-grid > div.rest-practice-card > div.rpc-header > span.rpc-name",
+      "text": "听音乐",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgb(216, 232, 216)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 13
+    },
+    {
+      "sel": "div.rest-practices-grid > div.rest-practice-card > div.rpc-vegetation > span.rpc-veg-icon",
+      "text": "🔔",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.55)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 14
+    },
+    {
+      "sel": "div.rest-practices-grid > div.rest-practice-card > div.rpc-vegetation > span.rpc-veg-name",
+      "text": "风铃草",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.55)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "section.rest-section > div.rest-practices-grid > div.rest-practice-card > p.rpc-desc",
+      "text": "沉浸于旋律，放松心情",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.55)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "div.rest-practices-grid > div.rest-practice-card > div.rpc-recovery > span.rpc-recovery-label",
+      "text": "65% 恢复力",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.55)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 8
+    },
+    {
+      "sel": "div.rest-practices-grid > div.rest-practice-card > div.rpc-tags > span.rpc-tag",
+      "text": "艺术",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.55)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 8
+    },
+    {
+      "sel": "div.rest-practices-grid > div.rest-practice-card > div.rpc-tags > span.rpc-tag",
+      "text": "放松",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.55)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 8
+    },
+    {
+      "sel": "div.rest-practices-grid > div.rest-practice-card > div.rpc-header > span.rpc-name",
+      "text": "闲读",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgb(216, 232, 216)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 13
+    },
+    {
+      "sel": "div.rest-practices-grid > div.rest-practice-card > div.rpc-vegetation > span.rpc-veg-icon",
+      "text": "🌳",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.55)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 14
+    },
+    {
+      "sel": "div.rest-practices-grid > div.rest-practice-card > div.rpc-vegetation > span.rpc-veg-name",
+      "text": "橡树",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.55)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "section.rest-section > div.rest-practices-grid > div.rest-practice-card > p.rpc-desc",
+      "text": "轻松阅读，不做笔记",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.55)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "div.rest-practices-grid > div.rest-practice-card > div.rpc-recovery > span.rpc-recovery-label",
+      "text": "60% 恢复力",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.55)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 8
+    },
+    {
+      "sel": "div.rest-practices-grid > div.rest-practice-card > div.rpc-tags > span.rpc-tag",
+      "text": "学习",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.55)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 8
+    },
+    {
+      "sel": "div.rest-practices-grid > div.rest-practice-card > div.rpc-tags > span.rpc-tag",
+      "text": "休闲",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.55)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 8
+    },
+    {
+      "sel": "div.rest-practices-grid > div.rest-practice-card > div.rpc-header > span.rpc-name",
+      "text": "品茶",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgb(216, 232, 216)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 13
+    },
+    {
+      "sel": "div.rest-practices-grid > div.rest-practice-card > div.rpc-vegetation > span.rpc-veg-icon",
+      "text": "🍵",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.55)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 14
+    },
+    {
+      "sel": "div.rest-practices-grid > div.rest-practice-card > div.rpc-vegetation > span.rpc-veg-name",
+      "text": "茶树",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.55)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "section.rest-section > div.rest-practices-grid > div.rest-practice-card > p.rpc-desc",
+      "text": "一杯热茶，慢慢品味",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.55)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "div.rest-practices-grid > div.rest-practice-card > div.rpc-recovery > span.rpc-recovery-label",
+      "text": "55% 恢复力",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.55)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 8
+    },
+    {
+      "sel": "div.rest-practices-grid > div.rest-practice-card > div.rpc-tags > span.rpc-tag",
+      "text": "仪式",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.55)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 8
+    },
+    {
+      "sel": "div.rest-practices-grid > div.rest-practice-card > div.rpc-tags > span.rpc-tag",
+      "text": "慢生活",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.55)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 8
+    },
+    {
+      "sel": "div.rest-practices-grid > div.rest-practice-card > div.rpc-header > span.rpc-name",
+      "text": "拉伸",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgb(216, 232, 216)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 13
+    },
+    {
+      "sel": "div.rest-practices-grid > div.rest-practice-card > div.rpc-vegetation > span.rpc-veg-icon",
+      "text": "🎋",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.55)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 14
+    },
+    {
+      "sel": "div.rest-practices-grid > div.rest-practice-card > div.rpc-vegetation > span.rpc-veg-name",
+      "text": "竹子",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.55)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "section.rest-section > div.rest-practices-grid > div.rest-practice-card > p.rpc-desc",
+      "text": "舒展身体，缓解久坐疲劳",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.55)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "div.rest-practices-grid > div.rest-practice-card > div.rpc-recovery > span.rpc-recovery-label",
+      "text": "80% 恢复力",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.55)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 8
+    },
+    {
+      "sel": "div.rest-practices-grid > div.rest-practice-card > div.rpc-tags > span.rpc-tag",
+      "text": "运动",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.55)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 8
+    },
+    {
+      "sel": "div.rest-practices-grid > div.rest-practice-card > div.rpc-tags > span.rpc-tag",
+      "text": "身体",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.55)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 8
+    },
+    {
+      "sel": "div.rest-practices-grid > div.rest-practice-card > div.rpc-header > span.rpc-name",
+      "text": "休假",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgb(216, 232, 216)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 13
+    },
+    {
+      "sel": "div.rest-practices-grid > div.rest-practice-card > div.rpc-vegetation > span.rpc-veg-icon",
+      "text": "☁️",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.55)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 14
+    },
+    {
+      "sel": "div.rest-practices-grid > div.rest-practice-card > div.rpc-vegetation > span.rpc-veg-name",
+      "text": "云朵",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.55)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "section.rest-section > div.rest-practices-grid > div.rest-practice-card > p.rpc-desc",
+      "text": "完整的一天彻底放松",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.55)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "div.rest-practices-grid > div.rest-practice-card > div.rpc-recovery > span.rpc-recovery-label",
+      "text": "95% 恢复力",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.55)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 8
+    },
+    {
+      "sel": "div.rest-practices-grid > div.rest-practice-card > div.rpc-tags > span.rpc-tag",
+      "text": "长假",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.55)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 8
+    },
+    {
+      "sel": "div.rest-practices-grid > div.rest-practice-card > div.rpc-tags > span.rpc-tag",
+      "text": "身心",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.55)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 8
+    },
+    {
+      "sel": "div.rest-practices-grid > div.rest-practice-card > div.rpc-header > span.rpc-name",
+      "text": "深呼吸",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgb(216, 232, 216)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 13
+    },
+    {
+      "sel": "div.rest-practices-grid > div.rest-practice-card > div.rpc-vegetation > span.rpc-veg-icon",
+      "text": "🌲",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.55)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 14
+    },
+    {
+      "sel": "div.rest-practices-grid > div.rest-practice-card > div.rpc-vegetation > span.rpc-veg-name",
+      "text": "松树",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.55)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "section.rest-section > div.rest-practices-grid > div.rest-practice-card > p.rpc-desc",
+      "text": "4-7-8 呼吸法，平复心绪",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.55)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "div.rest-practices-grid > div.rest-practice-card > div.rpc-recovery > span.rpc-recovery-label",
+      "text": "75% 恢复力",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.55)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 8
+    },
+    {
+      "sel": "div.rest-practices-grid > div.rest-practice-card > div.rpc-tags > span.rpc-tag",
+      "text": "身心",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.55)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 8
+    },
+    {
+      "sel": "div.rest-practices-grid > div.rest-practice-card > div.rpc-tags > span.rpc-tag",
+      "text": "专注",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.55)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 8
+    },
+    {
+      "sel": "div.rest-practices-grid > div.rest-practice-card > div.rpc-header > span.rpc-name",
+      "text": "日记",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgb(216, 232, 216)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 13
+    },
+    {
+      "sel": "div.rest-practices-grid > div.rest-practice-card > div.rpc-vegetation > span.rpc-veg-icon",
+      "text": "🌸",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.55)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 14
+    },
+    {
+      "sel": "div.rest-practices-grid > div.rest-practice-card > div.rpc-vegetation > span.rpc-veg-name",
+      "text": "勿忘我",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.55)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "section.rest-section > div.rest-practices-grid > div.rest-practice-card > p.rpc-desc",
+      "text": "写下今日思绪，释放内心",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.55)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "div.rest-practices-grid > div.rest-practice-card > div.rpc-recovery > span.rpc-recovery-label",
+      "text": "60% 恢复力",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.55)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 8
+    },
+    {
+      "sel": "div.rest-practices-grid > div.rest-practice-card > div.rpc-tags > span.rpc-tag",
+      "text": "表达",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.55)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 8
+    },
+    {
+      "sel": "div.rest-practices-grid > div.rest-practice-card > div.rpc-tags > span.rpc-tag",
+      "text": "内省",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.55)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 8
+    },
+    {
+      "sel": "div.rest-practices-grid > div.rest-practice-card > div.rpc-header > span.rpc-name",
+      "text": "园艺",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgb(216, 232, 216)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 13
+    },
+    {
+      "sel": "div.rest-practices-grid > div.rest-practice-card > div.rpc-vegetation > span.rpc-veg-icon",
+      "text": "🌻",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.55)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 14
+    },
+    {
+      "sel": "div.rest-practices-grid > div.rest-practice-card > div.rpc-vegetation > span.rpc-veg-name",
+      "text": "向日葵",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.55)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "section.rest-section > div.rest-practices-grid > div.rest-practice-card > p.rpc-desc",
+      "text": "照料植物，感受生命生长",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.55)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "div.rest-practices-grid > div.rest-practice-card > div.rpc-recovery > span.rpc-recovery-label",
+      "text": "70% 恢复力",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.55)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 8
+    },
+    {
+      "sel": "div.rest-practices-grid > div.rest-practice-card > div.rpc-tags > span.rpc-tag",
+      "text": "户外",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.55)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 8
+    },
+    {
+      "sel": "div.rest-practices-grid > div.rest-practice-card > div.rpc-tags > span.rpc-tag",
+      "text": "自然",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.55)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 8
+    },
+    {
+      "sel": "div.rest-practices-grid > div.rest-practice-card > div.rpc-header > span.rpc-name",
+      "text": "社交",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgb(216, 232, 216)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 13
+    },
+    {
+      "sel": "div.rest-practices-grid > div.rest-practice-card > div.rpc-vegetation > span.rpc-veg-icon",
+      "text": "🌿",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.55)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 14
+    },
+    {
+      "sel": "div.rest-practices-grid > div.rest-practice-card > div.rpc-vegetation > span.rpc-veg-name",
+      "text": "藤蔓",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.55)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "section.rest-section > div.rest-practices-grid > div.rest-practice-card > p.rpc-desc",
+      "text": "与朋友轻松交谈，享受陪伴",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.55)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "div.rest-practices-grid > div.rest-practice-card > div.rpc-recovery > span.rpc-recovery-label",
+      "text": "65% 恢复力",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.55)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 8
+    },
+    {
+      "sel": "div.rest-practices-grid > div.rest-practice-card > div.rpc-tags > span.rpc-tag",
+      "text": "连接",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.55)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 8
+    },
+    {
+      "sel": "div.rest-practices-grid > div.rest-practice-card > div.rpc-tags > span.rpc-tag",
+      "text": "情绪",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.55)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 8
+    },
+    {
+      "sel": "div.room-layout.room-layout--default > div.room-layout__body > section.rest-section > h3.section-label",
+      "text": "近期休憩",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.55)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 14
+    },
+    {
+      "sel": "div.rest-recent > div.rest-recent-card > div.rrc-content > span.rrc-title",
+      "text": "午间冥想",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgb(216, 232, 216)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 13
+    },
+    {
+      "sel": "div.rest-recent > div.rest-recent-card > div.rrc-content > span.rrc-meta",
+      "text": "15 分钟 · 今天",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.55)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "section.rest-section > div.rest-recent > div.rest-recent-card > span.rrc-mood",
+      "text": "平静 😌",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.55)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "div.rest-recent > div.rest-recent-card > div.rrc-content > span.rrc-title",
+      "text": "公园散步",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgb(216, 232, 216)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 13
+    },
+    {
+      "sel": "div.rest-recent > div.rest-recent-card > div.rrc-content > span.rrc-meta",
+      "text": "30 分钟 · 昨天",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.55)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "section.rest-section > div.rest-recent > div.rest-recent-card > span.rrc-mood",
+      "text": "舒畅 🌿",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.55)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "div.rest-recent > div.rest-recent-card > div.rrc-content > span.rrc-title",
+      "text": "下午茶时光",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgb(216, 232, 216)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 13
+    },
+    {
+      "sel": "div.rest-recent > div.rest-recent-card > div.rrc-content > span.rrc-meta",
+      "text": "20 分钟 · 前天",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.55)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "section.rest-section > div.rest-recent > div.rest-recent-card > span.rrc-mood",
+      "text": "温暖 ☕",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.55)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "div.rest-recent > div.rest-recent-card > div.rrc-content > span.rrc-title",
+      "text": "午后小憩",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgb(216, 232, 216)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 13
+    },
+    {
+      "sel": "div.rest-recent > div.rest-recent-card > div.rrc-content > span.rrc-meta",
+      "text": "25 分钟 · 3 天前",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.55)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "section.rest-section > div.rest-recent > div.rest-recent-card > span.rrc-mood",
+      "text": "恢复 ⚡",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.55)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "div.rest-recent > div.rest-recent-card > div.rrc-content > span.rrc-title",
+      "text": "听古典乐",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgb(216, 232, 216)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 13
+    },
+    {
+      "sel": "div.rest-recent > div.rest-recent-card > div.rrc-content > span.rrc-meta",
+      "text": "40 分钟 · 4 天前",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.55)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "section.rest-section > div.rest-recent > div.rest-recent-card > span.rrc-mood",
+      "text": "沉浸 🎻",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.55)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "div.room-layout.room-layout--default > div.room-layout__body > section.rest-section > h3.section-label",
+      "text": "休憩建议",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.55)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 14
+    },
+    {
+      "sel": "div.rest-tips > div.rest-tip-card > div.rtc-content > span.rtc-title",
+      "text": "番茄工作法",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgb(216, 232, 216)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "div.rest-tips > div.rest-tip-card > div.rtc-content > p.rtc-desc",
+      "text": "每 25 分钟专注后，安排 5 分钟小憩",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.55)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "div.rest-tips > div.rest-tip-card > div.rtc-content > span.rtc-title",
+      "text": "自然接触",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgb(216, 232, 216)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "div.rest-tips > div.rest-tip-card > div.rtc-content > p.rtc-desc",
+      "text": "每天至少 15 分钟户外时间，接触自然光",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.55)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "div.rest-tips > div.rest-tip-card > div.rtc-content > span.rtc-title",
+      "text": "补水提醒",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgb(216, 232, 216)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "div.rest-tips > div.rest-tip-card > div.rtc-content > p.rtc-desc",
+      "text": "工作间隙别忘了喝水，脱水会导致疲劳感加重",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.55)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "div.rest-tips > div.rest-tip-card > div.rtc-content > span.rtc-title",
+      "text": "呼吸调节",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgb(216, 232, 216)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "div.rest-tips > div.rest-tip-card > div.rtc-content > p.rtc-desc",
+      "text": "4-7-8 呼吸法：吸气 4 秒，屏息 ",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.55)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "div.rest-tips > div.rest-tip-card > div.rtc-content > span.rtc-title",
+      "text": "数字排毒",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgb(216, 232, 216)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "div.rest-tips > div.rest-tip-card > div.rtc-content > p.rtc-desc",
+      "text": "每工作 2 小时，远离屏幕 10 分钟，",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.55)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "div.rest-tips > div.rest-tip-card > div.rtc-content > span.rtc-title",
+      "text": "睡眠规律",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgb(216, 232, 216)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "div.rest-tips > div.rest-tip-card > div.rtc-content > p.rtc-desc",
+      "text": "保持固定的作息时间，高质量的睡眠是最好的",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.55)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "section.mwf-panel > header.mwf-head > div.mwf-head-text > span.mwf-kicker",
+      "text": "息壤 · 静心",
+      "ratio": 2.06,
+      "need": 4.5,
+      "color": "rgb(212, 163, 90)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "section.mwf-panel > header.mwf-head > div.mwf-head-text > h3.mwf-title",
+      "text": "电子木鱼 · 功德计数器",
+      "ratio": 1.06,
+      "need": 4.5,
+      "color": "rgb(246, 236, 217)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 16
+    },
+    {
+      "sel": "div.room-layout__body > section.mwf-panel > header.mwf-head > button.mwf-sound",
+      "text": "🔊",
+      "ratio": 1.11,
+      "need": 4.5,
+      "color": "rgb(255, 255, 255)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 16
+    },
+    {
+      "sel": "div.room-layout__body > section.mwf-panel > button.mwf-fish > span.mwf-fish-caption",
+      "text": "轻点木鱼",
+      "ratio": 1.53,
+      "need": 4.5,
+      "color": "rgb(217, 196, 164)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 13
+    },
+    {
+      "sel": "section.mwf-panel > div.mwf-stats > div.mwf-stat > span.mwf-stat-num",
+      "text": "0",
+      "ratio": 1.06,
+      "need": 3,
+      "color": "rgb(246, 236, 217)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 24
+    },
+    {
+      "sel": "section.mwf-panel > div.mwf-stats > div.mwf-stat > span.mwf-stat-label",
+      "text": "累计功德",
+      "ratio": 1.82,
+      "need": 4.5,
+      "color": "rgb(201, 180, 143)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "section.mwf-panel > div.mwf-stats > div.mwf-stat > span.mwf-stat-num",
+      "text": "0",
+      "ratio": 1.06,
+      "need": 3,
+      "color": "rgb(246, 236, 217)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 24
+    },
+    {
+      "sel": "section.mwf-panel > div.mwf-stats > div.mwf-stat > span.mwf-stat-label",
+      "text": "今日敲击",
+      "ratio": 1.82,
+      "need": 4.5,
+      "color": "rgb(201, 180, 143)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "div.room-layout.room-layout--default > div.room-layout__body > section.mwf-panel > p.mwf-guide",
+      "text": "轻点木鱼，静心积福。",
+      "ratio": 1.7,
+      "need": 4.5,
+      "color": "rgb(205, 187, 150)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 13
+    },
+    {
+      "sel": "section.rrp-panel > div.rrp-head > div.rrp-head-left > span.rrp-title",
+      "text": "⏰ 休息提醒",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgb(216, 232, 216)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 14
+    },
+    {
+      "sel": "section.rrp-panel > div.rrp-head > div.rrp-head-left > span.rrp-sub",
+      "text": "5 条启用 · 5 条提醒",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.55)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "div.room-layout__body > section.rrp-panel > div.rrp-head > span.rrp-badge",
+      "text": "全部启用",
+      "ratio": 2.71,
+      "need": 4.5,
+      "color": "rgb(138, 154, 122)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 8
+    },
+    {
+      "sel": "div.room-layout__body > section.rrp-panel > div.rrp-block > h3.rrp-block-title",
+      "text": "模拟触发",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.55)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "div.room-layout__body > section.rrp-panel > div.rrp-block > p.rrp-hint",
+      "text": "输入当前专注分钟与时间，预览此刻会触发的",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.4)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "div.rrp-block > div.rrp-sim > label.rrp-field > span.rrp-field-label",
+      "text": "专注分钟",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.5)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 8
+    },
+    {
+      "sel": "div.rrp-block > div.rrp-sim > label.rrp-field > span.rrp-field-label",
+      "text": "当前时间",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.5)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 8
+    },
+    {
+      "sel": "section.rrp-panel > div.rrp-block > div.rrp-sim > button.rrp-btn",
+      "text": "模拟检测",
+      "ratio": 2.11,
+      "need": 4.5,
+      "color": "rgb(122, 184, 122)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "div.rrp-block > div.rrp-sim-result > div.rrp-sim-item > span.rrp-sim-name",
+      "text": "番茄钟休息",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgb(216, 232, 216)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "div.rrp-block > div.rrp-sim-result > div.rrp-sim-item > span.rrp-sim-desc",
+      "text": "你已经专注一段时间了，休息一下吧",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.5)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "div.room-layout__body > section.rrp-panel > div.rrp-block > h3.rrp-block-title",
+      "text": "提醒规则",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.55)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "div.rrp-list > div.rrp-card > div.rrp-card-top > span.rrp-type-chip",
+      "text": "🍅 番茄钟",
+      "ratio": 1.99,
+      "need": 4.5,
+      "color": "rgb(232, 160, 64)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 8
+    },
+    {
+      "sel": "div.rrp-list > div.rrp-card > div.rrp-card-top > span.rrp-card-title",
+      "text": "番茄钟休息",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgb(216, 232, 216)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 13
+    },
+    {
+      "sel": "div.rrp-list > div.rrp-card > div.rrp-card-top > button.rrp-toggle.rrp-toggle--on",
+      "text": "启用",
+      "ratio": 2.11,
+      "need": 4.5,
+      "color": "rgb(122, 184, 122)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 8
+    },
+    {
+      "sel": "div.rrp-block > div.rrp-list > div.rrp-card > p.rrp-card-desc",
+      "text": "你已经专注一段时间了，休息一下吧",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.5)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "div.rrp-list > div.rrp-card > div.rrp-card-meta > span.rrp-meta-item",
+      "text": "🎯 连续专注 25 分钟",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.5)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 8
+    },
+    {
+      "sel": "div.rrp-list > div.rrp-card > div.rrp-card-meta > span.rrp-meta-item",
+      "text": "拉伸 · 5 分钟",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.5)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 8
+    },
+    {
+      "sel": "div.rrp-list > div.rrp-card > div.rrp-card-meta > span.rrp-meta-item",
+      "text": "⏳ 冷却 20 分钟",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.5)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 8
+    },
+    {
+      "sel": "div.rrp-list > div.rrp-card > div.rrp-card-actions > button.rrp-link",
+      "text": "重置冷却（1 分钟前）",
+      "ratio": 2.11,
+      "need": 4.5,
+      "color": "rgb(122, 184, 122)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 8
+    },
+    {
+      "sel": "div.rrp-list > div.rrp-card > div.rrp-card-top > span.rrp-type-chip",
+      "text": "🍅 番茄钟",
+      "ratio": 1.99,
+      "need": 4.5,
+      "color": "rgb(232, 160, 64)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 8
+    },
+    {
+      "sel": "div.rrp-list > div.rrp-card > div.rrp-card-top > span.rrp-card-title",
+      "text": "长专注休息",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgb(216, 232, 216)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 13
+    },
+    {
+      "sel": "div.rrp-list > div.rrp-card > div.rrp-card-top > button.rrp-toggle.rrp-toggle--on",
+      "text": "启用",
+      "ratio": 2.11,
+      "need": 4.5,
+      "color": "rgb(122, 184, 122)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 8
+    },
+    {
+      "sel": "div.rrp-block > div.rrp-list > div.rrp-card > p.rrp-card-desc",
+      "text": "长时间专注后需要充分休息",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.5)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "div.rrp-list > div.rrp-card > div.rrp-card-meta > span.rrp-meta-item",
+      "text": "🎯 连续专注 90 分钟",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.5)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 8
+    },
+    {
+      "sel": "div.rrp-list > div.rrp-card > div.rrp-card-meta > span.rrp-meta-item",
+      "text": "散步 · 15 分钟",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.5)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 8
+    },
+    {
+      "sel": "div.rrp-list > div.rrp-card > div.rrp-card-meta > span.rrp-meta-item",
+      "text": "⏳ 冷却 60 分钟",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.5)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 8
+    },
+    {
+      "sel": "div.rrp-list > div.rrp-card > div.rrp-card-actions > span.rrp-idle",
+      "text": "尚未触发",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.3)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 8
+    },
+    {
+      "sel": "div.rrp-list > div.rrp-card > div.rrp-card-top > span.rrp-type-chip",
+      "text": "⏰ 定时",
+      "ratio": 2.71,
+      "need": 4.5,
+      "color": "rgb(138, 154, 122)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 8
+    },
+    {
+      "sel": "div.rrp-list > div.rrp-card > div.rrp-card-top > span.rrp-card-title",
+      "text": "午间休息",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgb(216, 232, 216)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 13
+    },
+    {
+      "sel": "div.rrp-list > div.rrp-card > div.rrp-card-top > button.rrp-toggle.rrp-toggle--on",
+      "text": "启用",
+      "ratio": 2.11,
+      "need": 4.5,
+      "color": "rgb(122, 184, 122)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 8
+    },
+    {
+      "sel": "div.rrp-block > div.rrp-list > div.rrp-card > p.rrp-card-desc",
+      "text": "午饭后适合小憩或散步",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.5)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "div.rrp-list > div.rrp-card > div.rrp-card-meta > span.rrp-meta-item",
+      "text": "🎯 定时 13:00",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.5)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 8
+    },
+    {
+      "sel": "div.rrp-list > div.rrp-card > div.rrp-card-meta > span.rrp-meta-item",
+      "text": "小憩 · 20 分钟",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.5)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 8
+    },
+    {
+      "sel": "div.rrp-list > div.rrp-card > div.rrp-card-meta > span.rrp-meta-item",
+      "text": "⏳ 冷却 120 分钟",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.5)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 8
+    },
+    {
+      "sel": "div.rrp-list > div.rrp-card > div.rrp-card-actions > span.rrp-idle",
+      "text": "尚未触发",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.3)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 8
+    },
+    {
+      "sel": "div.rrp-list > div.rrp-card > div.rrp-card-top > span.rrp-type-chip",
+      "text": "⏰ 定时",
+      "ratio": 2.71,
+      "need": 4.5,
+      "color": "rgb(138, 154, 122)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 8
+    },
+    {
+      "sel": "div.rrp-list > div.rrp-card > div.rrp-card-top > span.rrp-card-title",
+      "text": "下午茶时间",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgb(216, 232, 216)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 13
+    },
+    {
+      "sel": "div.rrp-list > div.rrp-card > div.rrp-card-top > button.rrp-toggle.rrp-toggle--on",
+      "text": "启用",
+      "ratio": 2.11,
+      "need": 4.5,
+      "color": "rgb(122, 184, 122)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 8
+    },
+    {
+      "sel": "div.rrp-block > div.rrp-list > div.rrp-card > p.rrp-card-desc",
+      "text": "下午容易疲劳，喝杯茶放松一下",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.5)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "div.rrp-list > div.rrp-card > div.rrp-card-meta > span.rrp-meta-item",
+      "text": "🎯 定时 15:30",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.5)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 8
+    },
+    {
+      "sel": "div.rrp-list > div.rrp-card > div.rrp-card-meta > span.rrp-meta-item",
+      "text": "品茶 · 15 分钟",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.5)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 8
+    },
+    {
+      "sel": "div.rrp-list > div.rrp-card > div.rrp-card-meta > span.rrp-meta-item",
+      "text": "⏳ 冷却 120 分钟",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.5)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 8
+    },
+    {
+      "sel": "div.rrp-list > div.rrp-card > div.rrp-card-actions > span.rrp-idle",
+      "text": "尚未触发",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.3)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 8
+    },
+    {
+      "sel": "div.rrp-list > div.rrp-card > div.rrp-card-top > span.rrp-type-chip",
+      "text": "🧍 姿势",
+      "ratio": 2.57,
+      "need": 4.5,
+      "color": "rgb(107, 159, 196)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 8
+    },
+    {
+      "sel": "div.rrp-list > div.rrp-card > div.rrp-card-top > span.rrp-card-title",
+      "text": "姿势提醒",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgb(216, 232, 216)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 13
+    },
+    {
+      "sel": "div.rrp-list > div.rrp-card > div.rrp-card-top > button.rrp-toggle.rrp-toggle--on",
+      "text": "启用",
+      "ratio": 2.11,
+      "need": 4.5,
+      "color": "rgb(122, 184, 122)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 8
+    },
+    {
+      "sel": "div.rrp-block > div.rrp-list > div.rrp-card > p.rrp-card-desc",
+      "text": "坐久了记得站起来活动一下",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.5)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "div.rrp-list > div.rrp-card > div.rrp-card-meta > span.rrp-meta-item",
+      "text": "🎯 连续专注 45 分钟",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.5)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 8
+    },
+    {
+      "sel": "div.rrp-list > div.rrp-card > div.rrp-card-meta > span.rrp-meta-item",
+      "text": "拉伸 · 3 分钟",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.5)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 8
+    },
+    {
+      "sel": "div.rrp-list > div.rrp-card > div.rrp-card-meta > span.rrp-meta-item",
+      "text": "⏳ 冷却 45 分钟",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.5)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 8
+    },
+    {
+      "sel": "div.rrp-list > div.rrp-card > div.rrp-card-actions > span.rrp-idle",
+      "text": "尚未触发",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.3)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 8
+    },
+    {
+      "sel": "section.rfl-panel > div.rfl-head > div.rfl-head-left > span.rfl-title",
+      "text": "🔗 专注联动",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgb(216, 232, 216)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 16
+    },
+    {
+      "sel": "section.rfl-panel > div.rfl-head > div.rfl-head-left > span.rfl-sub",
+      "text": "0 条关联 · 0 条待休息",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgb(216, 232, 216)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "div.room-layout__body > section.rfl-panel > div.rfl-head > span.rfl-badge.rfl-badge-low",
+      "text": "执行率 0%",
+      "ratio": 3.41,
+      "need": 4.5,
+      "color": "rgb(196, 106, 90)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "div.room-layout__body > section.rfl-panel > div.rfl-block > h3.rfl-block-title",
+      "text": "休息建议",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgb(216, 232, 216)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 14
+    },
+    {
+      "sel": "div.room-layout__body > section.rfl-panel > div.rfl-block > p.rfl-hint",
+      "text": "输入专注时长，预览建议的休息安排。",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgb(216, 232, 216)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "div.rfl-block > div.rfl-sim > label.rfl-field > span.rfl-field-label",
+      "text": "专注分钟",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgb(216, 232, 216)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "section.rfl-panel > div.rfl-block > div.rfl-sim > button.rfl-btn",
+      "text": "预览建议",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgb(216, 232, 216)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 13
+    },
+    {
+      "sel": "section.rfl-panel > div.rfl-block > div.rfl-suggestion > span.rfl-sug-icon",
+      "text": "🤸",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgb(216, 232, 216)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 16
+    },
+    {
+      "sel": "div.rfl-block > div.rfl-suggestion > span.rfl-sug-text > strong",
+      "text": "5",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgb(216, 232, 216)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 13
+    },
+    {
+      "sel": "div.room-layout__body > section.rfl-panel > div.rfl-block > h3.rfl-block-title",
+      "text": "新建关联",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgb(216, 232, 216)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 14
+    },
+    {
+      "sel": "div.room-layout__body > section.rfl-panel > div.rfl-block > p.rfl-hint",
+      "text": "记录一次专注会话，并生成对应的休息建议。",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgb(216, 232, 216)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "div.rfl-block > div.rfl-create > label.rfl-field > span.rfl-field-label",
+      "text": "会话标识",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgb(216, 232, 216)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "div.rfl-block > div.rfl-create > label.rfl-field > span.rfl-field-label",
+      "text": "专注分钟",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgb(216, 232, 216)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "section.rfl-panel > div.rfl-block > div.rfl-create > button.rfl-btn.rfl-btn--primary",
+      "text": "创建关联",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgb(216, 232, 216)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 13
+    },
+    {
+      "sel": "div.room-layout__body > section.rfl-panel > div.rfl-block > h3.rfl-block-title",
+      "text": "待休息",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgb(216, 232, 216)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 14
+    },
+    {
+      "sel": "div.room-layout__body > section.rfl-panel > div.rfl-block > p.rfl-empty",
+      "text": "没有待休息的关联，专注与休息已平衡。",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgb(216, 232, 216)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 13
+    },
+    {
+      "sel": "div.room-layout__body > section.rqp-panel > div.rqp-head > span.rqp-title",
+      "text": "🌿 息壤质量",
+      "ratio": 1.26,
+      "need": 4.5,
+      "color": "rgb(216, 220, 208)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 14
+    },
+    {
+      "sel": "div.room-layout__body > section.rqp-panel > div.rqp-head > span.rqp-badge",
+      "text": "秋 · 容平",
+      "ratio": 1.56,
+      "need": 4.5,
+      "color": "rgb(232, 192, 96)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "div.room-layout__body > section.rqp-panel > div.rqp-block > h3.rqp-block-title",
+      "text": "统计摘要",
+      "ratio": 1.48,
+      "need": 4.5,
+      "color": "rgb(200, 204, 184)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 13
+    },
+    {
+      "sel": "div.rqp-block > div.rqp-grid > div.rqp-cell > span",
+      "text": "总休憩",
+      "ratio": 2.43,
+      "need": 4.5,
+      "color": "rgb(154, 160, 144)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "div.rqp-block > div.rqp-grid > div.rqp-cell > span",
+      "text": "总时长(分)",
+      "ratio": 2.43,
+      "need": 4.5,
+      "color": "rgb(154, 160, 144)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "div.rqp-block > div.rqp-grid > div.rqp-cell > span",
+      "text": "平均心情",
+      "ratio": 2.43,
+      "need": 4.5,
+      "color": "rgb(154, 160, 144)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "div.rqp-block > div.rqp-grid > div.rqp-cell > span",
+      "text": "植物",
+      "ratio": 2.43,
+      "need": 4.5,
+      "color": "rgb(154, 160, 144)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "div.room-layout__body > section.rqp-panel > div.rqp-block > h3.rqp-block-title",
+      "text": "记录休憩",
+      "ratio": 1.48,
+      "need": 4.5,
+      "color": "rgb(200, 204, 184)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 13
+    },
+    {
+      "sel": "div.rqp-block > div.rqp-form > div.rqp-mood > button.rqp-mood-btn",
+      "text": "1",
+      "ratio": 2.43,
+      "need": 4.5,
+      "color": "rgb(154, 160, 144)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "div.rqp-block > div.rqp-form > div.rqp-mood > button.rqp-mood-btn",
+      "text": "2",
+      "ratio": 2.43,
+      "need": 4.5,
+      "color": "rgb(154, 160, 144)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "div.rqp-block > div.rqp-form > div.rqp-mood > button.rqp-mood-btn.rqp-mood-btn--on",
+      "text": "3",
+      "ratio": 1.56,
+      "need": 4.5,
+      "color": "rgb(232, 192, 96)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "div.rqp-block > div.rqp-form > div.rqp-mood > button.rqp-mood-btn",
+      "text": "4",
+      "ratio": 2.43,
+      "need": 4.5,
+      "color": "rgb(154, 160, 144)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "div.rqp-block > div.rqp-form > div.rqp-mood > button.rqp-mood-btn",
+      "text": "5",
+      "ratio": 2.43,
+      "need": 4.5,
+      "color": "rgb(154, 160, 144)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "section.rqp-panel > div.rqp-block > div.rqp-form > button.rqp-save",
+      "text": "记录",
+      "ratio": 1.56,
+      "need": 4.5,
+      "color": "rgb(232, 192, 96)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "div.room-layout__body > section.rqp-panel > div.rqp-block > h3.rqp-block-title",
+      "text": "本周质量",
+      "ratio": 1.48,
+      "need": 4.5,
+      "color": "rgb(200, 204, 184)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 13
+    },
+    {
+      "sel": "div.rqp-block > div.rqp-grid > div.rqp-cell > span",
+      "text": "本周次数",
+      "ratio": 2.43,
+      "need": 4.5,
+      "color": "rgb(154, 160, 144)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "div.rqp-block > div.rqp-grid > div.rqp-cell > span",
+      "text": "平均恢复",
+      "ratio": 2.43,
+      "need": 4.5,
+      "color": "rgb(154, 160, 144)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "div.rqp-block > div.rqp-grid > div.rqp-cell > span",
+      "text": "平均心情",
+      "ratio": 2.43,
+      "need": 4.5,
+      "color": "rgb(154, 160, 144)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "div.rqp-block > div.rqp-grid > div.rqp-cell > span",
+      "text": "多样性",
+      "ratio": 2.43,
+      "need": 4.5,
+      "color": "rgb(154, 160, 144)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "section.rqp-panel > div.rqp-block > div.rqp-freq > span.rqp-freq-badge.rqp-freq-badge--insufficient",
+      "text": "休息偏少",
+      "ratio": 3.41,
+      "need": 4.5,
+      "color": "rgb(196, 106, 90)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "section.rqp-panel > div.rqp-block > div.rqp-freq > span.rqp-freq-text",
+      "text": "连续 0 天 · 理想间隔 4 小时",
+      "ratio": 2.43,
+      "need": 4.5,
+      "color": "rgb(154, 160, 144)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "div.rqp-block > ul.rqp-suggestions > li.rqp-suggestion > span.rqp-suggestion-mark",
+      "text": "✦",
+      "ratio": 1.56,
+      "need": 4.5,
+      "color": "rgb(232, 192, 96)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "div.rqp-block > ul.rqp-suggestions > li.rqp-suggestion > span.rqp-suggestion-text",
+      "text": "本周休息次数偏少，建议每天至少安排一次短",
+      "ratio": 1.75,
+      "need": 4.5,
+      "color": "rgb(184, 188, 168)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "div.rqp-block > ul.rqp-suggestions > li.rqp-suggestion > span.rqp-suggestion-mark",
+      "text": "✦",
+      "ratio": 1.56,
+      "need": 4.5,
+      "color": "rgb(232, 192, 96)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "div.rqp-block > ul.rqp-suggestions > li.rqp-suggestion > span.rqp-suggestion-text",
+      "text": "休息方式较单一，尝试不同的活动能让身心获",
+      "ratio": 1.75,
+      "need": 4.5,
+      "color": "rgb(184, 188, 168)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "div.rqp-block > ul.rqp-suggestions > li.rqp-suggestion > span.rqp-suggestion-mark",
+      "text": "✦",
+      "ratio": 1.56,
+      "need": 4.5,
+      "color": "rgb(232, 192, 96)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "div.rqp-block > ul.rqp-suggestions > li.rqp-suggestion > span.rqp-suggestion-text",
+      "text": "近期休息时心情偏低，建议选择能带来愉悦感",
+      "ratio": 1.75,
+      "need": 4.5,
+      "color": "rgb(184, 188, 168)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "div.rqp-block > ul.rqp-suggestions > li.rqp-suggestion > span.rqp-suggestion-mark",
+      "text": "✦",
+      "ratio": 1.56,
+      "need": 4.5,
+      "color": "rgb(232, 192, 96)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "div.rqp-block > ul.rqp-suggestions > li.rqp-suggestion > span.rqp-suggestion-text",
+      "text": "休息恢复效果不佳，可以尝试延长休息时间或",
+      "ratio": 1.75,
+      "need": 4.5,
+      "color": "rgb(184, 188, 168)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "div.room-layout__body > section.rqp-panel > div.rqp-block > h3.rqp-block-title",
+      "text": "植被养成",
+      "ratio": 1.48,
+      "need": 4.5,
+      "color": "rgb(200, 204, 184)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 13
+    },
+    {
+      "sel": "div.room-layout__body > section.rqp-panel > div.rqp-block > p.rqp-empty",
+      "text": "记录休憩后，关联的植物将在此萌芽生长。",
+      "ratio": 2.43,
+      "need": 4.5,
+      "color": "rgb(154, 160, 144)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "div.room-layout__body > section.rqp-panel > div.rqp-block > h3.rqp-block-title",
+      "text": "季节推荐",
+      "ratio": 1.48,
+      "need": 4.5,
+      "color": "rgb(200, 204, 184)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 13
+    },
+    {
+      "sel": "section.rqp-panel > div.rqp-block > div.rqp-seasonal > span.rqp-seasonal-chip",
+      "text": "🧘 冥想",
+      "ratio": 1.48,
+      "need": 4.5,
+      "color": "rgb(200, 204, 184)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "section.rqp-panel > div.rqp-block > div.rqp-seasonal > span.rqp-seasonal-chip",
+      "text": "😴 小憩",
+      "ratio": 1.48,
+      "need": 4.5,
+      "color": "rgb(200, 204, 184)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "section.rqp-panel > div.rqp-block > div.rqp-seasonal > span.rqp-seasonal-chip",
+      "text": "🚶 散步",
+      "ratio": 1.48,
+      "need": 4.5,
+      "color": "rgb(200, 204, 184)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "section.rqp-panel > div.rqp-block > div.rqp-seasonal > span.rqp-seasonal-chip",
+      "text": "🎵 音乐",
+      "ratio": 1.48,
+      "need": 4.5,
+      "color": "rgb(200, 204, 184)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "section.rqp-panel > div.rqp-block > div.rqp-seasonal > span.rqp-seasonal-chip",
+      "text": "📖 闲读",
+      "ratio": 1.48,
+      "need": 4.5,
+      "color": "rgb(200, 204, 184)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "section.rqp-panel > div.rqp-block > div.rqp-seasonal > span.rqp-seasonal-chip",
+      "text": "🍵 品茶",
+      "ratio": 1.48,
+      "need": 4.5,
+      "color": "rgb(200, 204, 184)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "section.rqp-panel > div.rqp-block > div.rqp-seasonal > span.rqp-seasonal-chip",
+      "text": "🤸 拉伸",
+      "ratio": 1.48,
+      "need": 4.5,
+      "color": "rgb(200, 204, 184)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "section.rqp-panel > div.rqp-block > div.rqp-seasonal > span.rqp-seasonal-chip",
+      "text": "🌬️ 深呼吸",
+      "ratio": 1.48,
+      "need": 4.5,
+      "color": "rgb(200, 204, 184)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "section.rqp-panel > div.rqp-block > div.rqp-seasonal > span.rqp-seasonal-chip",
+      "text": "✍️ 日记",
+      "ratio": 1.48,
+      "need": 4.5,
+      "color": "rgb(200, 204, 184)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "section.rqp-panel > div.rqp-block > div.rqp-seasonal > span.rqp-seasonal-chip",
+      "text": "💬 社交",
+      "ratio": 1.48,
+      "need": 4.5,
+      "color": "rgb(200, 204, 184)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "div.room-layout__body > section.rap-panel > div.rap-head > span.rap-title",
+      "text": "🌿 休憩档案",
+      "ratio": 1.26,
+      "need": 4.5,
+      "color": "rgb(216, 220, 208)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 14
+    },
+    {
+      "sel": "div.room-layout__body > section.rap-panel > div.rap-head > span.rap-badge.rap-badge-neutral",
+      "text": "息壤未耕",
+      "ratio": 2.02,
+      "need": 4.5,
+      "color": "rgb(168, 176, 160)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "section.ratp-panel > div.ratp-head > div.ratp-head-left > span.ratp-title",
+      "text": "🏅 休憩成就与趋势",
+      "ratio": 3.41,
+      "need": 4.5,
+      "color": "rgb(196, 106, 90)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 14
+    },
+    {
+      "sel": "section.ratp-panel > div.ratp-head > div.ratp-head-left > span.ratp-sub",
+      "text": "0 连续天数 · 已解锁 1/15",
+      "ratio": 2.43,
+      "need": 4.5,
+      "color": "rgb(154, 160, 144)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "div.room-layout__body > section.ratp-panel > div.ratp-head > span.ratp-badge",
+      "text": "渐入佳境",
+      "ratio": 1.56,
+      "need": 4.5,
+      "color": "rgb(232, 192, 96)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "section.rest-section > div.rest-footer-nav > a.rest-nav-link > span.rnl-text",
+      "text": "返回更漏",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.55)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "section.rest-section > div.rest-footer-nav > a.rest-nav-link > span.rnl-text",
+      "text": "回到家的",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.55)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "section.rest-section > div.rest-footer-nav > a.rest-nav-link > span.rnl-text",
+      "text": "匠庐",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.55)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "section.rest-section > div.rest-footer-nav > a.rest-nav-link > span.rnl-text",
+      "text": "行囊",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.55)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "div.room-layout__body > footer.rest-colophon > div.colophon-ornament > span.orn-diamond",
+      "text": "✦",
+      "ratio": 2.96,
+      "need": 4.5,
+      "color": "rgb(192, 128, 64)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 8
+    },
+    {
+      "sel": "div.room-layout.room-layout--default > div.room-layout__body > footer.rest-colophon > p.colophon-text",
+      "text": "息者 · 养也",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.55)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "div.room-layout.room-layout--default > div.room-layout__body > section.rest-section > h3.section-label",
+      "text": "🔔 定时提醒",
+      "ratio": 1.15,
+      "need": 4.5,
+      "color": "rgba(216, 232, 216, 0.55)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 14
+    },
+    {
+      "sel": "div.room-layout__body > section.rest-section > div.reminder-list > div.reminder-empty",
+      "text": "暂无定时提醒 · 宪法门控默认静默",
+      "ratio": 1.21,
+      "need": 4.5,
+      "color": "rgba(232, 221, 208, 0.45)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "div.room-layout__body > section.rest-section > div.reminder-add > button.hf-btn-add.hf-touch-target",
+      "text": "+ 添加",
+      "ratio": 2.96,
+      "need": 4.5,
+      "color": "rgb(192, 128, 64)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 12
+    },
+    {
+      "sel": "div.floating-nav > div.floating-nav__drag > div.bar-cluster.bar-cluster--left > button.bar-grip",
+      "text": "⠿",
+      "ratio": 1.11,
+      "need": 4.5,
+      "color": "rgba(255, 255, 255, 0.45)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 13
+    },
+    {
+      "sel": "div.floating-nav__drag > div.bar-cluster.bar-cluster--left > button.bar-room > span.bar-room-icon",
+      "text": "🌱",
+      "ratio": 1.11,
+      "need": 4.5,
+      "color": "rgba(255, 255, 255, 0.84)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 14
+    },
+    {
+      "sel": "div.floating-nav__drag > div.bar-cluster.bar-cluster--left > button.bar-room > span.bar-room-name",
+      "text": "息壤",
+      "ratio": 1.11,
+      "need": 4.5,
+      "color": "rgba(255, 255, 255, 0.84)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 13
+    },
+    {
+      "sel": "div.floating-nav__drag > div.bar-cluster.bar-cluster--left > div.bar-nav-cluster > button.bar-btn",
+      "text": "‹",
+      "ratio": 1.11,
+      "need": 4.5,
+      "color": "rgba(255, 255, 255, 0.7)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 20
+    },
+    {
+      "sel": "div.floating-nav__drag > div.bar-cluster.bar-cluster--left > div.bar-nav-cluster > button.bar-btn",
+      "text": "›",
+      "ratio": 1.11,
+      "need": 4.5,
+      "color": "rgba(255, 255, 255, 0.7)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 20
+    },
+    {
+      "sel": "div.floating-nav__drag > div.bar-cluster.bar-cluster--left > button.bar-btn.bar-astro > span.bar-astro-icon",
+      "text": "✦",
+      "ratio": 1.11,
+      "need": 4.5,
+      "color": "rgba(255, 255, 255, 0.7)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 16
+    },
+    {
+      "sel": "div.floating-nav__drag > div.bar-cluster.bar-cluster--right > button.bar-btn.bar-back > span.bar-back-icon",
+      "text": "↩",
+      "ratio": 1.11,
+      "need": 4.5,
+      "color": "rgba(255, 255, 255, 0.7)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 16
+    },
+    {
+      "sel": "div.bar-cluster.bar-cluster--right > div.bar-add-wrap > button.bar-btn.bar-add > span.bar-add-icon",
+      "text": "＋",
+      "ratio": 1.11,
+      "need": 4.5,
+      "color": "rgba(255, 255, 255, 0.7)",
+      "bgFrom": "app-shell",
+      "bgColor": "rgb(245, 243, 238)",
+      "fs": 20
+    }
+  ]
+}

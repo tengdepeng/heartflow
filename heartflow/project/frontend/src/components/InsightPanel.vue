@@ -31,7 +31,6 @@ const props = defineProps<{
   records: MeditationRecord[]
 }>()
 
-const healthStore = useHealthStore()
 const { getPracticeHistory } = useLightPractice()
 
 // ---- 一次 computed 拿全量 ----
@@ -39,7 +38,9 @@ const summary = computed(() => computeInsightSummary(props.records))
 const facts = computed(() => generateInsightFacts(summary.value))
 
 // ---- 身体信号（桥接 health store → BodySignalRecord[]）----
+// ⚠️ healthStore 惰性访问（Pinia 顶层调用会炸 getActivePinia）
 const bodySignals = computed(() => {
+  const healthStore = useHealthStore()
   const resting = (healthStore.restingHrRecords ?? []) as { date: string; bpm: number; hrv?: number }[]
   return resting.map(r => ({ date: r.date, bpm: r.bpm, hrv: r.hrv }))
 })

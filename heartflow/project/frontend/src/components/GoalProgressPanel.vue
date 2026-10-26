@@ -500,7 +500,7 @@ const PHASE_META: Record<GoalStatus, { icon: string; label: string; color: strin
 .gp-trend-bar {
   width: 70%;
   border-radius: var(--hf-r-hair) var(--hf-r-hair) 0 0;
-  background: linear-gradient(180deg, #9fc4e8, #6b9fc4);
+  background: linear-gradient(180deg, #9fc4e8, var(--accent-blue));
 }
 .gp-trend-label {
   font-size: var(--hf-f-micro);
@@ -594,7 +594,7 @@ const PHASE_META: Record<GoalStatus, { icon: string; label: string; color: strin
 .gp-compare-rate {
   font-size: var(--hf-f-xs);
 }
-.gp-rate--up { color: #34d399; }
+.gp-rate--up { color: var(--success); }
 .gp-rate--down { color: #d98c7a; }
 .gp-rate--flat { color: #7a879c; }
 .gp-compare-meta {

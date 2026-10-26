@@ -50,6 +50,67 @@ export function weekdaysFor(weekStart: 0 | 1): string[] {
     : [...WEEKDAY_LABELS]
 }
 
+// ------------------------------------------------------------
+// 七曜表头（与黄历月历同口径）
+// ------------------------------------------------------------
+
+/** 七曜全名（日曜…土曜），与星期一一对应：日曜=周日 … 土曜=周六 */
+const LUMINARY_FULL_NAMES = [
+  '日曜日',
+  '月曜日',
+  '火曜日',
+  '水曜日',
+  '木曜日',
+  '金曜日',
+  '土曜日',
+] as const
+
+/** 星期几（带中文括号），与 dow 同序（0=周日） */
+const WEEKDAY_PARENTHESIZED = [
+  '（星期日）',
+  '（星期一）',
+  '（星期二）',
+  '（星期三）',
+  '（星期四）',
+  '（星期五）',
+  '（星期六）',
+] as const
+
+/** 日历表头项：七曜全名 + 括号内星期几 */
+export interface CalendarWeekHeader {
+  /** 七曜全名，如 月曜日 */
+  luminary: string
+  /** 括号内的星期几，如 （星期一） */
+  weekday: string
+  /** 七曜简称（单字，日月火水木金土）—— 窄容器（如缩略预览）用 */
+  short: string
+  /** 星期几序号（0=周日 … 6=周六） */
+  dow: number
+  /** 是否周末（周六/周日） */
+  isRest: boolean
+}
+
+function weekHeaderItem(dow: number): CalendarWeekHeader {
+  return {
+    luminary: LUMINARY_FULL_NAMES[dow] ?? '',
+    weekday: WEEKDAY_PARENTHESIZED[dow] ?? '',
+    // 七曜简称 = 全名首字（日月火水木金土），供窄容器（缩略预览）使用
+    short: (LUMINARY_FULL_NAMES[dow] ?? '').charAt(0),
+    dow,
+    isRest: dow === 0 || dow === 6,
+  }
+}
+
+/**
+ * 纯函数：按每周首日返回七曜表头（周日起始或周一起始）。
+ * 与 almanac/calendar.ts 的 weekHeaderSundayFirst / MondayFirst 同口径。
+ */
+export function weekHeadersFor(weekStart: 0 | 1): CalendarWeekHeader[] {
+  return weekStart === 1
+    ? [1, 2, 3, 4, 5, 6, 0].map(weekHeaderItem)
+    : [0, 1, 2, 3, 4, 5, 6].map(weekHeaderItem)
+}
+
 export interface GridCell {
   date: Date
   isCurrentMonth: boolean

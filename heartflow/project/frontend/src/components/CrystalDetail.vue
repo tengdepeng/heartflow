@@ -132,6 +132,7 @@
 import { computed, ref } from 'vue'
 import type { TimeCrystal, FocusSession } from '../types'
 import { formatDate, formatDuration } from '../utils/time'
+import { escapeHtml } from '../utils/html'
 import { updateCrystal } from '../engine/storage/crystal'
 // 接线结晶视觉孤儿 getCrystalVisuals（INCR-437：详情弹窗暴露 complexity 繁度）
 import { getCrystalVisuals } from '../modules/crystal'
@@ -233,7 +234,7 @@ const customDisplay = computed(() => {
   const c = crystal.value
   if (!c) return ''
   if (c.image) {
-    return `<image href="${c.image}" x="6" y="6" width="36" height="36" preserveAspectRatio="xMidYMid slice" clip-path="url(#cd-img-clip)"/>`
+    return `<image href="${escapeHtml(c.image)}" x="6" y="6" width="36" height="36" preserveAspectRatio="xMidYMid slice" clip-path="url(#cd-img-clip)"/>`
   }
   if (c.motif) return motifSvg(c.motif, c.color, true)
   if (c.pixel) return pixelSvg(c.pixel, c.color, true)
@@ -277,7 +278,7 @@ function clearCustom() {
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 1000;
+  z-index: var(--hf-z-dialog);
 }
 
 .modal-card {
@@ -286,8 +287,8 @@ function clearCustom() {
   max-width: 90vw;
   background: var(--bg-surface, rgba(255, 255, 255, 0.03));
   border: 1px solid var(--border, var(--glass-border));
-  border-radius: 24px;
-  padding: 32px;
+  border-radius: var(--hf-r-badge);
+  padding: var(--hf-s-3xl);
   max-height: 86vh;
   overflow-y: auto;
   backdrop-filter: blur(24px);
@@ -299,11 +300,11 @@ function clearCustom() {
   display: flex;
   flex-direction: column;
   align-items: center;
-  margin-bottom: 24px;
+  margin-bottom: var(--hf-s-2xl);
 }
 
 .crystal-icon {
-  margin-bottom: 12px;
+  margin-bottom: var(--hf-s-md);
   filter: drop-shadow(0 0 20px currentColor);
 }
 
@@ -324,20 +325,20 @@ function clearCustom() {
   width: 160px;
   height: 4px;
   background: rgba(255,255,255,0.1);
-  border-radius: 2px;
+  border-radius: var(--hf-r-hair);
   overflow: hidden;
 }
 
 .intensity-fill {
   height: 100%;
-  border-radius: 2px;
+  border-radius: var(--hf-r-hair);
   transition: width 0.6s ease;
 }
 
 .intensity-label {
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   opacity: 0.5;
-  margin-top: 4px;
+  margin-top: var(--hf-s-xs);
   display: block;
   text-align: center;
 }
@@ -346,15 +347,15 @@ function clearCustom() {
 .crystal-info {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  margin-bottom: 16px;
+  gap: var(--hf-s-sm);
+  margin-bottom: var(--hf-s-lg);
 }
 
 .info-row {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  font-size: 14px;
+  font-size: var(--hf-f-base);
 }
 
 .info-label {
@@ -368,52 +369,52 @@ function clearCustom() {
 
 .tags-row {
   flex-direction: column;
-  gap: 4px;
+  gap: var(--hf-s-xs);
 }
 
 .tags-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--hf-s-xs);
 }
 
 .tag {
-  padding: 2px 8px;
-  border-radius: 4px;
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-xs);
   border: 1px solid;
-  font-size: 12px;
+  font-size: var(--hf-f-xs);
   opacity: 0.8;
 }
 
 /* 形象定制 */
 .crystal-custom {
-  margin-bottom: 16px;
+  margin-bottom: var(--hf-s-lg);
   border-top: 1px solid var(--border, rgba(255, 255, 255, 0.08));
-  padding-top: 14px;
+  padding-top: var(--hf-s-md);
 }
 .custom-title {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-weight: 600;
-  margin-bottom: 10px;
+  margin-bottom: var(--hf-s-sm);
   opacity: 0.85;
 }
 .custom-sub {
-  font-size: 11px;
+  font-size: var(--hf-f-xs);
   opacity: 0.45;
-  margin: 8px 0 6px;
+  margin: var(--hf-s-sm) 0 var(--hf-s-xs);
 }
 .custom-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
+  gap: var(--hf-s-sm);
 }
 .custom-cell {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2px;
-  padding: 8px 4px 6px;
-  border-radius: 12px;
+  gap: var(--hf-s-xxs);
+  padding: var(--hf-s-sm) var(--hf-s-xs) var(--hf-s-xs);
+  border-radius: var(--hf-r-md);
   border: 1px solid var(--border, rgba(255, 255, 255, 0.1));
   background: rgba(255, 255, 255, 0.03);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
@@ -427,22 +428,22 @@ function clearCustom() {
   background: rgba(255, 255, 255, 0.1);
 }
 .custom-cell span {
-  font-size: 10px;
+  font-size: var(--hf-f-micro);
   opacity: 0.7;
 }
 .custom-actions {
   display: flex;
-  gap: 8px;
-  margin-top: 12px;
+  gap: var(--hf-s-sm);
+  margin-top: var(--hf-s-md);
 }
 .custom-btn {
   flex: 1;
-  padding: 8px 0;
-  border-radius: 10px;
+  padding: var(--hf-s-sm) 0;
+  border-radius: var(--hf-r-md);
   border: none;
   background: rgba(255, 255, 255, 0.1);
   color: var(--text-primary, #e8e0d8);
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   cursor: pointer;
   transition: all 0.18s ease;
 }
@@ -463,13 +464,13 @@ function clearCustom() {
 /* 感悟 */
 .crystal-insight {
   background: rgba(255,255,255,0.04);
-  border-radius: 12px;
-  padding: 16px;
-  margin-bottom: 8px;
+  border-radius: var(--hf-r-md);
+  padding: var(--hf-s-lg);
+  margin-bottom: var(--hf-s-sm);
 }
 
 .insight-text {
-  font-size: 13px;
+  font-size: var(--hf-f-sm);
   font-style: italic;
   line-height: 1.6;
   opacity: 0.8;
@@ -486,7 +487,7 @@ function clearCustom() {
   border: none;
   background: rgba(255,255,255,0.06);
   color: var(--text-secondary, rgba(232, 224, 216, 0.55));
-  font-size: 14px;
+  font-size: var(--hf-f-base);
   cursor: pointer;
   display: flex;
   align-items: center;

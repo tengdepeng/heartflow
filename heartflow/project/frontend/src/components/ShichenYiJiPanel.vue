@@ -232,7 +232,7 @@ function sameLocalDay(a: Date, b: Date): boolean {
   padding: var(--hf-s-xs) var(--hf-s-sm);
   border: 1px solid var(--sx-line2);
   border-radius: var(--hf-r-sm);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface);
   font-size: var(--hf-f-xs);
 }
 .sx-item.is-now {
@@ -277,7 +277,7 @@ function sameLocalDay(a: Date, b: Date): boolean {
   font-size: 10px;
   line-height: 16px;
 }
-.sx-track.is-lucky { color: #e8e0d8; background: rgba(212, 165, 116, 0.28); }
+.sx-track.is-lucky { color: var(--text-primary); background: rgba(212, 165, 116, 0.28); }
 .sx-track.is-unlucky { color: rgba(232, 224, 216, 0.62); background: rgba(255, 255, 255, 0.05); }
 
 .sx-empty {

@@ -1,0 +1,60 @@
+{
+  "dry": false,
+  "scope": "components",
+  "fileChanged": 2,
+  "declChanged": 7,
+  "perFile": [
+    {
+      "file": "components/AlmanacCalendar.vue",
+      "edits": 5
+    },
+    {
+      "file": "components/ShichenYiJiPanel.vue",
+      "edits": 2
+    }
+  ],
+  "samples": [
+    {
+      "file": "components/AlmanacCalendar.vue",
+      "line": 381,
+      "before": "font-size: 9px;",
+      "after": "font-size: var(--hf-f-micro);"
+    },
+    {
+      "file": "components/AlmanacCalendar.vue",
+      "line": 393,
+      "before": "font-size: 10px;",
+      "after": "font-size: var(--hf-f-micro);"
+    },
+    {
+      "file": "components/AlmanacCalendar.vue",
+      "line": 400,
+      "before": "font-size: 11px;",
+      "after": "font-size: var(--hf-f-xs);"
+    },
+    {
+      "file": "components/AlmanacCalendar.vue",
+      "line": 405,
+      "before": ".ac-cell-lunar { font-size: 10px; color: var(--ac-dim); line-height: 1.2; white-space: nowrap; }",
+      "after": ".ac-cell-lunar { font-size: var(--hf-f-micro); color: var(--ac-dim); line-height: 1.2; white-space: "
+    },
+    {
+      "file": "components/AlmanacCalendar.vue",
+      "line": 406,
+      "before": ".ac-cell-gz { font-size: 10px; color: rgba(232, 224, 216, 0.45); line-height: 1.2; white-space: nowr",
+      "after": ".ac-cell-gz { font-size: var(--hf-f-micro); color: rgba(232, 224, 216, 0.45); line-height: 1.2; whit"
+    },
+    {
+      "file": "components/ShichenYiJiPanel.vue",
+      "line": 181,
+      "before": "padding: 0 5px;",
+      "after": "padding: 0 var(--hf-s-xs);"
+    },
+    {
+      "file": "components/ShichenYiJiPanel.vue",
+      "line": 183,
+      "before": "font-size: 10px;",
+      "after": "font-size: var(--hf-f-micro);"
+    }
+  ]
+}

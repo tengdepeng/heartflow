@@ -196,7 +196,7 @@ function formatTime(ts: string): string {
 }
 
 .rnp-badge-warn {
-  color: #f0c040;
+  color: var(--warning);
   border-color: rgba(240, 192, 64, 0.3);
   background: rgba(240, 192, 64, 0.08);
 }
@@ -255,7 +255,7 @@ function formatTime(ts: string): string {
 .rnp-health-score b {
   font-size: var(--hf-f-2xl);
   font-weight: var(--hf-fw-semibold);
-  color: #f0c040;
+  color: var(--warning);
   line-height: 1;
 }
 
@@ -275,7 +275,7 @@ function formatTime(ts: string): string {
 .rnp-health-fill {
   height: 100%;
   border-radius: var(--hf-r-pill);
-  background: linear-gradient(90deg, #c4956a, #f0c040);
+  background: linear-gradient(90deg, #c4956a, var(--warning));
   transition: width var(--hf-motion-2xl) var(--hf-ease-base);
 }
 
@@ -412,7 +412,7 @@ function formatTime(ts: string): string {
 
 .rnp-insight-mark {
   flex-shrink: 0;
-  color: #f0c040;
+  color: var(--warning);
   font-size: var(--hf-f-xs);
   line-height: 1.6;
 }

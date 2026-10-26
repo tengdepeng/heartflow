@@ -210,7 +210,7 @@ function roomLabel(room: string): string {
 .el-chain-fill {
   height: 100%;
   border-radius: var(--hf-r-hair);
-  background: linear-gradient(90deg, #6b9fc4, #9fc4e8);
+  background: linear-gradient(90deg, var(--accent-blue), #9fc4e8);
 }
 .el-chain-meta, .el-cluster-meta {
   display: flex;

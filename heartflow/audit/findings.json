@@ -1,0 +1,2240 @@
+{
+  "ranked": [
+    {
+      "file": "src/views\\EmotionGarden.vue",
+      "radii": 10,
+      "fonts": 18,
+      "offR": 18,
+      "offF": 38,
+      "offS": 20,
+      "btn": 0,
+      "total": 560,
+      "btnDevs": 9
+    },
+    {
+      "file": "src/views\\RelationHall.vue",
+      "radii": 7,
+      "fonts": 11,
+      "offR": 21,
+      "offF": 19,
+      "offS": 20,
+      "btn": 0,
+      "total": 373,
+      "btnDevs": 3
+    },
+    {
+      "file": "src/views\\Constitution.vue",
+      "radii": 9,
+      "fonts": 16,
+      "offR": 12,
+      "offF": 12,
+      "offS": 22,
+      "btn": 0,
+      "total": 287,
+      "btnDevs": 5
+    },
+    {
+      "file": "src/views\\PluginMarket.vue",
+      "radii": 7,
+      "fonts": 13,
+      "offR": 4,
+      "offF": 21,
+      "offS": 24,
+      "btn": 0,
+      "total": 302,
+      "btnDevs": 1
+    },
+    {
+      "file": "src/views\\DailyAnchor.vue",
+      "radii": 9,
+      "fonts": 13,
+      "offR": 8,
+      "offF": 17,
+      "offS": 15,
+      "btn": 0,
+      "total": 373,
+      "btnDevs": 2
+    },
+    {
+      "file": "src/views\\BodyGreenhouse.vue",
+      "radii": 8,
+      "fonts": 14,
+      "offR": 1,
+      "offF": 22,
+      "offS": 6,
+      "btn": 0,
+      "total": 274,
+      "btnDevs": 0
+    },
+    {
+      "file": "src/views\\LightPavilion.vue",
+      "radii": 8,
+      "fonts": 10,
+      "offR": 0,
+      "offF": 11,
+      "offS": 13,
+      "btn": 0,
+      "total": 303,
+      "btnDevs": 5
+    },
+    {
+      "file": "src/views\\PlayGallery.vue",
+      "radii": 7,
+      "fonts": 9,
+      "offR": 3,
+      "offF": 17,
+      "offS": 5,
+      "btn": 0,
+      "total": 208,
+      "btnDevs": 4
+    },
+    {
+      "file": "src/views\\Study.vue",
+      "radii": 7,
+      "fonts": 9,
+      "offR": 0,
+      "offF": 10,
+      "offS": 16,
+      "btn": 0,
+      "total": 256,
+      "btnDevs": 3
+    },
+    {
+      "file": "src/views\\Sanctuary.vue",
+      "radii": 9,
+      "fonts": 9,
+      "offR": 6,
+      "offF": 16,
+      "offS": 2,
+      "btn": 0,
+      "total": 161,
+      "btnDevs": 3
+    },
+    {
+      "file": "src/views\\Career.vue",
+      "radii": 10,
+      "fonts": 13,
+      "offR": 3,
+      "offF": 10,
+      "offS": 9,
+      "btn": 0,
+      "total": 246,
+      "btnDevs": 2
+    },
+    {
+      "file": "src/views\\MathHall.vue",
+      "radii": 6,
+      "fonts": 9,
+      "offR": 2,
+      "offF": 4,
+      "offS": 17,
+      "btn": 0,
+      "total": 89,
+      "btnDevs": 0
+    },
+    {
+      "file": "src/views\\WorkLog.vue",
+      "radii": 9,
+      "fonts": 12,
+      "offR": 4,
+      "offF": 11,
+      "offS": 4,
+      "btn": 0,
+      "total": 279,
+      "btnDevs": 4
+    },
+    {
+      "file": "src/views\\ParallelWorld.vue",
+      "radii": 10,
+      "fonts": 10,
+      "offR": 8,
+      "offF": 7,
+      "offS": 6,
+      "btn": 0,
+      "total": 161,
+      "btnDevs": 1
+    },
+    {
+      "file": "src/views\\Scar.vue",
+      "radii": 8,
+      "fonts": 11,
+      "offR": 4,
+      "offF": 8,
+      "offS": 5,
+      "btn": 0,
+      "total": 236,
+      "btnDevs": 4
+    },
+    {
+      "file": "src/views\\WordMirror.vue",
+      "radii": 9,
+      "fonts": 12,
+      "offR": 1,
+      "offF": 12,
+      "offS": 7,
+      "btn": 0,
+      "total": 257,
+      "btnDevs": 1
+    },
+    {
+      "file": "src/views\\Timeline.vue",
+      "radii": 5,
+      "fonts": 13,
+      "offR": 3,
+      "offF": 10,
+      "offS": 4,
+      "btn": 0,
+      "total": 171,
+      "btnDevs": 3
+    },
+    {
+      "file": "src/views\\Bag.vue",
+      "radii": 11,
+      "fonts": 13,
+      "offR": 1,
+      "offF": 6,
+      "offS": 10,
+      "btn": 0,
+      "total": 212,
+      "btnDevs": 2
+    },
+    {
+      "file": "src/views\\MaterialWorkshop.vue",
+      "radii": 6,
+      "fonts": 9,
+      "offR": 1,
+      "offF": 7,
+      "offS": 8,
+      "btn": 0,
+      "total": 178,
+      "btnDevs": 3
+    },
+    {
+      "file": "src/views\\Dictionary.vue",
+      "radii": 6,
+      "fonts": 7,
+      "offR": 0,
+      "offF": 5,
+      "offS": 8,
+      "btn": 0,
+      "total": 126,
+      "btnDevs": 5
+    },
+    {
+      "file": "src/views\\Settings.vue",
+      "radii": 9,
+      "fonts": 9,
+      "offR": 2,
+      "offF": 2,
+      "offS": 8,
+      "btn": 0,
+      "total": 199,
+      "btnDevs": 5
+    },
+    {
+      "file": "src/views\\UnfinishedGarden.vue",
+      "radii": 4,
+      "fonts": 7,
+      "offR": 0,
+      "offF": 5,
+      "offS": 8,
+      "btn": 0,
+      "total": 110,
+      "btnDevs": 4
+    },
+    {
+      "file": "src/views\\SeasonalRituals.vue",
+      "radii": 6,
+      "fonts": 11,
+      "offR": 5,
+      "offF": 7,
+      "offS": 3,
+      "btn": 0,
+      "total": 157,
+      "btnDevs": 1
+    },
+    {
+      "file": "src/views\\WorldLife.vue",
+      "radii": 5,
+      "fonts": 9,
+      "offR": 3,
+      "offF": 8,
+      "offS": 3,
+      "btn": 0,
+      "total": 88,
+      "btnDevs": 2
+    },
+    {
+      "file": "src/views\\HomeSpace.vue",
+      "radii": 4,
+      "fonts": 14,
+      "offR": 7,
+      "offF": 5,
+      "offS": 3,
+      "btn": 0,
+      "total": 124,
+      "btnDevs": 0
+    },
+    {
+      "file": "src/views\\Touchpoints.vue",
+      "radii": 11,
+      "fonts": 9,
+      "offR": 2,
+      "offF": 6,
+      "offS": 4,
+      "btn": 0,
+      "total": 124,
+      "btnDevs": 3
+    },
+    {
+      "file": "src/views\\Bookmarks.vue",
+      "radii": 5,
+      "fonts": 8,
+      "offR": 0,
+      "offF": 7,
+      "offS": 4,
+      "btn": 0,
+      "total": 162,
+      "btnDevs": 3
+    },
+    {
+      "file": "src/views\\Plugins.vue",
+      "radii": 5,
+      "fonts": 8,
+      "offR": 1,
+      "offF": 5,
+      "offS": 4,
+      "btn": 0,
+      "total": 101,
+      "btnDevs": 4
+    },
+    {
+      "file": "src/views\\TimeCorridorView.vue",
+      "radii": 6,
+      "fonts": 8,
+      "offR": 4,
+      "offF": 7,
+      "offS": 3,
+      "btn": 0,
+      "total": 147,
+      "btnDevs": 0
+    },
+    {
+      "file": "src/views\\CognitionHall.vue",
+      "radii": 5,
+      "fonts": 9,
+      "offR": 0,
+      "offF": 6,
+      "offS": 3,
+      "btn": 0,
+      "total": 168,
+      "btnDevs": 3
+    }
+  ],
+  "radiusEx": [
+    {
+      "file": "src/views\\AssociationGraph.vue",
+      "line": 598,
+      "selector": ".ag-select",
+      "value": 7,
+      "suggest": 8
+    },
+    {
+      "file": "src/views\\AssociationGraph.vue",
+      "line": 611,
+      "selector": ".ag-reset-zoom",
+      "value": 7,
+      "suggest": 8
+    },
+    {
+      "file": "src/views\\CarrierEditor.vue",
+      "line": 1106,
+      "selector": ".ce-toggle-track",
+      "value": 9,
+      "suggest": 8
+    },
+    {
+      "file": "src/views\\Constitution.vue",
+      "line": 2551,
+      "selector": ".neutral-ext-input",
+      "value": 9,
+      "suggest": 8
+    },
+    {
+      "file": "src/views\\Constitution.vue",
+      "line": 2568,
+      "selector": ".neutral-ext-add-btn",
+      "value": 9,
+      "suggest": 8
+    },
+    {
+      "file": "src/views\\DesktopWidgetView.vue",
+      "line": 185,
+      "selector": ".dw-card-btn",
+      "value": 5,
+      "suggest": 8
+    },
+    {
+      "file": "src/views\\HomeSpace.vue",
+      "line": 1066,
+      "selector": ".home-mantra",
+      "value": 40,
+      "suggest": 16
+    },
+    {
+      "file": "src/views\\MathHall.vue",
+      "line": 679,
+      "selector": ".mh-report-flag",
+      "value": 5,
+      "suggest": 8
+    },
+    {
+      "file": "src/views\\ParallelWorld.vue",
+      "line": 929,
+      "selector": ".pw-fork-branch-decision-date",
+      "value": 5,
+      "suggest": 8
+    },
+    {
+      "file": "src/views\\ParallelWorld.vue",
+      "line": 955,
+      "selector": ".pw-fork-path",
+      "value": 7,
+      "suggest": 8
+    },
+    {
+      "file": "src/views\\ParallelWorld.vue",
+      "line": 1133,
+      "selector": ".pw-capsule-card.ready::before",
+      "value": 15,
+      "suggest": 16
+    },
+    {
+      "file": "src/views\\ParallelWorld.vue",
+      "line": 1358,
+      "selector": ".pw-self-origin",
+      "value": 5,
+      "suggest": 8
+    },
+    {
+      "file": "src/views\\ParallelWorld.vue",
+      "line": 1459,
+      "selector": ".pw-btn",
+      "value": 9,
+      "suggest": 8
+    },
+    {
+      "file": "src/views\\ParallelWorld.vue",
+      "line": 1490,
+      "selector": ".pw-input",
+      "value": 9,
+      "suggest": 8
+    },
+    {
+      "file": "src/views\\PlayGallery.vue",
+      "line": 1559,
+      "selector": ".seed-progress-bar",
+      "value": 7,
+      "suggest": 8
+    },
+    {
+      "file": "src/views\\PlayGallery.vue",
+      "line": 1565,
+      "selector": ".seed-progress-fill",
+      "value": 7,
+      "suggest": 8
+    },
+    {
+      "file": "src/views\\PlayGallery.vue",
+      "line": 1575,
+      "selector": ".seed-progress-fill::after",
+      "value": 7,
+      "suggest": 8
+    },
+    {
+      "file": "src/views\\Sanctuary.vue",
+      "line": 831,
+      "selector": ".form-seg__item",
+      "value": 9,
+      "suggest": 8
+    },
+    {
+      "file": "src/views\\Scar.vue",
+      "line": 1027,
+      "selector": ".sc-body-bar-wrap",
+      "value": 5,
+      "suggest": 8
+    },
+    {
+      "file": "src/views\\Scar.vue",
+      "line": 1031,
+      "selector": ".sc-body-bar",
+      "value": 5,
+      "suggest": 8
+    },
+    {
+      "file": "src/views\\Scar.vue",
+      "line": 1052,
+      "selector": ".sc-type-bar-bg",
+      "value": 5,
+      "suggest": 8
+    },
+    {
+      "file": "src/views\\Scar.vue",
+      "line": 1056,
+      "selector": ".sc-type-bar-fill",
+      "value": 5,
+      "suggest": 8
+    },
+    {
+      "file": "src/views\\Touchpoints.vue",
+      "line": 851,
+      "selector": ".toggle-track",
+      "value": 11,
+      "suggest": 10
+    },
+    {
+      "file": "src/views\\WordMirror.vue",
+      "line": 1435,
+      "selector": ".wm-tab",
+      "value": 9,
+      "suggest": 8
+    }
+  ],
+  "radiusCommon": [
+    {
+      "file": "src/views\\AdvisorAffinity.vue",
+      "line": 567,
+      "selector": ".af-bar",
+      "value": 4,
+      "suggest": 6
+    },
+    {
+      "file": "src/views\\AdvisorAffinity.vue",
+      "line": 574,
+      "selector": ".af-fill",
+      "value": 4,
+      "suggest": 6
+    },
+    {
+      "file": "src/views\\AdvisorChat.vue",
+      "line": 407,
+      "selector": ".achat-bubble--advisor",
+      "value": 4,
+      "suggest": 6
+    },
+    {
+      "file": "src/views\\AdvisorChat.vue",
+      "line": 412,
+      "selector": ".achat-bubble--user",
+      "value": 4,
+      "suggest": 6
+    },
+    {
+      "file": "src/views\\AdvisorHub.vue",
+      "line": 782,
+      "selector": ".ah-advisor-card",
+      "value": 14,
+      "suggest": 16
+    },
+    {
+      "file": "src/views\\AdvisorHub.vue",
+      "line": 796,
+      "selector": ".ah-advisor-card::before",
+      "value": 14,
+      "suggest": 16
+    },
+    {
+      "file": "src/views\\AdvisorHub.vue",
+      "line": 989,
+      "selector": ".ah-dialog-card",
+      "value": 14,
+      "suggest": 16
+    },
+    {
+      "file": "src/views\\AdvisorHub.vue",
+      "line": 1009,
+      "selector": ".ah-dialog-card::before",
+      "value": 14,
+      "suggest": 16
+    },
+    {
+      "file": "src/views\\AdvisorHub.vue",
+      "line": 1009,
+      "selector": ".ah-dialog-card::before",
+      "value": 14,
+      "suggest": 16
+    },
+    {
+      "file": "src/views\\AdvisorHub.vue",
+      "line": 1241,
+      "selector": ".ah-note-actions button",
+      "value": 4,
+      "suggest": 6
+    },
+    {
+      "file": "src/views\\AppSpace.vue",
+      "line": 570,
+      "selector": ".as-tag",
+      "value": 4,
+      "suggest": 6
+    },
+    {
+      "file": "src/views\\Archive.vue",
+      "line": 423,
+      "selector": ".import-count-item",
+      "value": 4,
+      "suggest": 6
+    },
+    {
+      "file": "src/views\\AutomationWorkshop.vue",
+      "line": 319,
+      "selector": ".aw-canvas-area",
+      "value": 14,
+      "suggest": 16
+    },
+    {
+      "file": "src/views\\AutomationWorkshop.vue",
+      "line": 345,
+      "selector": ".cond-badge",
+      "value": 4,
+      "suggest": 6
+    },
+    {
+      "file": "src/views\\AutomationWorkshop.vue",
+      "line": 408,
+      "selector": ".aw-history-item",
+      "value": 4,
+      "suggest": 6
+    },
+    {
+      "file": "src/views\\Bag.vue",
+      "line": 679,
+      "selector": ".bag-search-clear",
+      "value": 4,
+      "suggest": 6
+    },
+    {
+      "file": "src/views\\Bag.vue",
+      "line": 762,
+      "selector": ".bcc-proficiency:focus-visible",
+      "value": 4,
+      "suggest": 6
+    },
+    {
+      "file": "src/views\\Bag.vue",
+      "line": 808,
+      "selector": ".bcc-tag",
+      "value": 4,
+      "suggest": 6
+    },
+    {
+      "file": "src/views\\Bag.vue",
+      "line": 973,
+      "selector": ".bag-nav-link",
+      "value": 14,
+      "suggest": 16
+    },
+    {
+      "file": "src/views\\Bag.vue",
+      "line": 1532,
+      "selector": ".bcm-card",
+      "value": 14,
+      "suggest": 16
+    },
+    {
+      "file": "src/views\\BodyGreenhouse.vue",
+      "line": 1014,
+      "selector": ".overview-card",
+      "value": 14,
+      "suggest": 16
+    },
+    {
+      "file": "src/views\\BodyGreenhouse.vue",
+      "line": 1042,
+      "selector": ".quick-log",
+      "value": 14,
+      "suggest": 16
+    },
+    {
+      "file": "src/views\\BodyGreenhouse.vue",
+      "line": 1134,
+      "selector": ".plant-card",
+      "value": 14,
+      "suggest": 16
+    },
+    {
+      "file": "src/views\\BodyGreenhouse.vue",
+      "line": 1173,
+      "selector": ".chart-section",
+      "value": 14,
+      "suggest": 16
+    },
+    {
+      "file": "src/views\\BodyGreenhouse.vue",
+      "line": 1200,
+      "selector": ".bar-fill",
+      "value": 4,
+      "suggest": 6
+    },
+    {
+      "file": "src/views\\BodyGreenhouse.vue",
+      "line": 1200,
+      "selector": ".bar-fill",
+      "value": 4,
+      "suggest": 6
+    },
+    {
+      "file": "src/views\\BodyGreenhouse.vue",
+      "line": 1226,
+      "selector": ".meal-section",
+      "value": 14,
+      "suggest": 16
+    },
+    {
+      "file": "src/views\\BodyGreenhouse.vue",
+      "line": 1246,
+      "selector": ".cycle-section",
+      "value": 14,
+      "suggest": 16
+    },
+    {
+      "file": "src/views\\BodyGreenhouse.vue",
+      "line": 1270,
+      "selector": ".cycle-predict-section",
+      "value": 14,
+      "suggest": 16
+    },
+    {
+      "file": "src/views\\BodyGreenhouse.vue",
+      "line": 1590,
+      "selector": ".breath-guide",
+      "value": 14,
+      "suggest": 16
+    }
+  ],
+  "fontEx": [
+    {
+      "file": "src/views\\AdvisorArchive.vue",
+      "line": 259,
+      "selector": ".aar-title",
+      "value": 26,
+      "suggest": 24
+    },
+    {
+      "file": "src/views\\AdvisorChat.vue",
+      "line": 425,
+      "selector": ".achat-msg-time",
+      "value": 9,
+      "suggest": 12
+    },
+    {
+      "file": "src/views\\AdvisorHub.vue",
+      "line": 718,
+      "selector": ".ah-title",
+      "value": 26,
+      "suggest": 24
+    },
+    {
+      "file": "src/views\\AdvisorWitnessLog.vue",
+      "line": 251,
+      "selector": ".awl-title",
+      "value": 26,
+      "suggest": 24
+    },
+    {
+      "file": "src/views\\AppSpace.vue",
+      "line": 676,
+      "selector": ".as-attn-value",
+      "value": 34,
+      "suggest": 32
+    },
+    {
+      "file": "src/views\\Archive.vue",
+      "line": 490,
+      "selector": ".stat-label",
+      "value": 9,
+      "suggest": 12
+    },
+    {
+      "file": "src/views\\AssociationGraph.vue",
+      "line": 655,
+      "selector": ".ag-node-label",
+      "value": 9,
+      "suggest": 12
+    },
+    {
+      "file": "src/views\\AutomationWorkshop.vue",
+      "line": 345,
+      "selector": ".cond-badge",
+      "value": 9,
+      "suggest": 12
+    },
+    {
+      "file": "src/views\\Bag.vue",
+      "line": 831,
+      "selector": ".bcc-tag-proficiency",
+      "value": 9,
+      "suggest": 12
+    },
+    {
+      "file": "src/views\\BodyGreenhouse.vue",
+      "line": 1184,
+      "selector": ".bar-chart-yaxis",
+      "value": 9,
+      "suggest": 12
+    },
+    {
+      "file": "src/views\\BodyGreenhouse.vue",
+      "line": 1217,
+      "selector": ".bar-value",
+      "value": 9,
+      "suggest": 12
+    },
+    {
+      "file": "src/views\\BodyGreenhouse.vue",
+      "line": 1373,
+      "selector": ".ov-label",
+      "value": 9,
+      "suggest": 12
+    },
+    {
+      "file": "src/views\\BodyGreenhouse.vue",
+      "line": 1451,
+      "selector": ".bar-label",
+      "value": 9,
+      "suggest": 12
+    },
+    {
+      "file": "src/views\\BodyGreenhouse.vue",
+      "line": 1570,
+      "selector": ".plant-stat",
+      "value": 9,
+      "suggest": 12
+    },
+    {
+      "file": "src/views\\Career.vue",
+      "line": 1276,
+      "selector": ".orn-diamond",
+      "value": 9,
+      "suggest": 12
+    },
+    {
+      "file": "src/views\\ComponentMarket.vue",
+      "line": 706,
+      "selector": ".cm-title",
+      "value": 26,
+      "suggest": 24
+    },
+    {
+      "file": "src/views\\Constitution.vue",
+      "line": 1432,
+      "selector": ".seal-icon",
+      "value": 9,
+      "suggest": 12
+    },
+    {
+      "file": "src/views\\Constitution.vue",
+      "line": 2168,
+      "selector": ".scroll-title",
+      "value": 26,
+      "suggest": 24
+    },
+    {
+      "file": "src/views\\Constitution.vue",
+      "line": 2356,
+      "selector": ".effect-preview-badge",
+      "value": 9,
+      "suggest": 12
+    },
+    {
+      "file": "src/views\\DailyAnchor.vue",
+      "line": 2785,
+      "selector": ".anchor-room-header :deep(.rh-title)",
+      "value": 26,
+      "suggest": 24
+    },
+    {
+      "file": "src/views\\DailyAnchor.vue",
+      "line": 2822,
+      "selector": ".anchor-stat-label",
+      "value": 9,
+      "suggest": 12
+    },
+    {
+      "file": "src/views\\DailyAnchor.vue",
+      "line": 2861,
+      "selector": ".anchor-action",
+      "value": 9,
+      "suggest": 12
+    },
+    {
+      "file": "src/views\\DailyAnchor.vue",
+      "line": 2876,
+      "selector": ".pool-item-btn",
+      "value": 9,
+      "suggest": 12
+    },
+    {
+      "file": "src/views\\DailyAnchor.vue",
+      "line": 2973,
+      "selector": ".heat-label",
+      "value": 9,
+      "suggest": 12
+    },
+    {
+      "file": "src/views\\DataAsset.vue",
+      "line": 332,
+      "selector": ".da-ov-value",
+      "value": 19,
+      "suggest": 18
+    },
+    {
+      "file": "src/views\\DataOutflowView.vue",
+      "line": 160,
+      "selector": ".dov-title",
+      "value": 26,
+      "suggest": 24
+    },
+    {
+      "file": "src/views\\EmotionGarden.vue",
+      "line": 1900,
+      "selector": ".garden-kicker::after",
+      "value": 9,
+      "suggest": 12
+    },
+    {
+      "file": "src/views\\EmotionGarden.vue",
+      "line": 2663,
+      "selector": ".trend-y-label",
+      "value": 9,
+      "suggest": 12
+    },
+    {
+      "file": "src/views\\EmotionGarden.vue",
+      "line": 2714,
+      "selector": ".trend-bar-date",
+      "value": 9,
+      "suggest": 12
+    },
+    {
+      "file": "src/views\\EmotionGarden.vue",
+      "line": 3185,
+      "selector": ".garden-title",
+      "value": 26,
+      "suggest": 24
+    },
+    {
+      "file": "src/views\\EmotionGarden.vue",
+      "line": 3205,
+      "selector": ".garden-stat-label",
+      "value": 9,
+      "suggest": 12
+    },
+    {
+      "file": "src/views\\EmotionGarden.vue",
+      "line": 3210,
+      "selector": ".stat-label",
+      "value": 9,
+      "suggest": 12
+    },
+    {
+      "file": "src/views\\EmotionGarden.vue",
+      "line": 3214,
+      "selector": ".cal-day",
+      "value": 9,
+      "suggest": 12
+    },
+    {
+      "file": "src/views\\EmotionGarden.vue",
+      "line": 3234,
+      "selector": ".emotion-label",
+      "value": 9,
+      "suggest": 12
+    },
+    {
+      "file": "src/views\\EmotionGarden.vue",
+      "line": 3239,
+      "selector": ".filter-btn",
+      "value": 9,
+      "suggest": 12
+    },
+    {
+      "file": "src/views\\EmotionGarden.vue",
+      "line": 3570,
+      "selector": ".dyn-value",
+      "value": 17,
+      "suggest": 16
+    },
+    {
+      "file": "src/views\\EmotionGarden.vue",
+      "line": 3722,
+      "selector": ".sc-disclaimer",
+      "value": 11.5,
+      "suggest": 12
+    },
+    {
+      "file": "src/views\\EmotionGarden.vue",
+      "line": 3949,
+      "selector": ".yp-month",
+      "value": 9,
+      "suggest": 12
+    },
+    {
+      "file": "src/views\\HomeReplicaView.vue",
+      "line": 430,
+      "selector": ".hr-rooms__desc",
+      "value": 11.5,
+      "suggest": 12
+    },
+    {
+      "file": "src/views\\HomeSpace.vue",
+      "line": 715,
+      "selector": ".orn-diamond",
+      "value": 9,
+      "suggest": 12
+    },
+    {
+      "file": "src/views\\LightPavilion.vue",
+      "line": 2263,
+      "selector": ".mr-science .science-tag",
+      "value": 9,
+      "suggest": 12
+    },
+    {
+      "file": "src/views\\MaterialWorkshop.vue",
+      "line": 1023,
+      "selector": ".orn-diamond",
+      "value": 9,
+      "suggest": 12
+    },
+    {
+      "file": "src/views\\MathHall.vue",
+      "line": 557,
+      "selector": ".mh-formula",
+      "value": 12.5,
+      "suggest": 12
+    },
+    {
+      "file": "src/views\\MathHall.vue",
+      "line": 618,
+      "selector": ".mh-origin",
+      "value": 10.5,
+      "suggest": 12
+    },
+    {
+      "file": "src/views\\MathHall.vue",
+      "line": 677,
+      "selector": ".mh-report-flag",
+      "value": 10.5,
+      "suggest": 12
+    },
+    {
+      "file": "src/views\\ParallelWorld.vue",
+      "line": 741,
+      "selector": ".pw-section-title",
+      "value": 17,
+      "suggest": 16
+    },
+    {
+      "file": "src/views\\PlayGallery.vue",
+      "line": 1037,
+      "selector": ".bar-label",
+      "value": 9,
+      "suggest": 12
+    },
+    {
+      "file": "src/views\\PlayGallery.vue",
+      "line": 1041,
+      "selector": ".bar-val",
+      "value": 9,
+      "suggest": 12
+    },
+    {
+      "file": "src/views\\PlayGallery.vue",
+      "line": 1064,
+      "selector": ".dist-badge",
+      "value": 9,
+      "suggest": 12
+    },
+    {
+      "file": "src/views\\PlayGallery.vue",
+      "line": 1583,
+      "selector": ".seed-progress-text",
+      "value": 9,
+      "suggest": 12
+    }
+  ],
+  "spacingEx": [
+    {
+      "file": "src/views\\AdvisorAffinity.vue",
+      "line": 662,
+      "selector": ".af-meta",
+      "value": 3,
+      "suggest": 4
+    },
+    {
+      "file": "src/views\\AdvisorWitnessLog.vue",
+      "line": 313,
+      "selector": ".awl-filter-btn",
+      "value": 5,
+      "suggest": 4
+    },
+    {
+      "file": "src/views\\AllSelvesMirror.vue",
+      "line": 486,
+      "selector": ".asm-edit-toggle",
+      "value": 3,
+      "suggest": 4
+    },
+    {
+      "file": "src/views\\AllSelvesMirror.vue",
+      "line": 588,
+      "selector": ".asm-toolcard-select",
+      "value": 7,
+      "suggest": 8
+    },
+    {
+      "file": "src/views\\AllSelvesMirror.vue",
+      "line": 602,
+      "selector": ".asm-toolcard-add-btn",
+      "value": 7,
+      "suggest": 8
+    },
+    {
+      "file": "src/views\\AllSelvesMirror.vue",
+      "line": 842,
+      "selector": ".asm-link-btn",
+      "value": 5,
+      "suggest": 4
+    },
+    {
+      "file": "src/views\\AppSpace.vue",
+      "line": 417,
+      "selector": ".section-label-count",
+      "value": 1,
+      "suggest": 4
+    },
+    {
+      "file": "src/views\\AppSpace.vue",
+      "line": 569,
+      "selector": ".as-tag",
+      "value": 1,
+      "suggest": 4
+    },
+    {
+      "file": "src/views\\AssociationGraph.vue",
+      "line": 568,
+      "selector": ".ag-legend-item",
+      "value": 5,
+      "suggest": 4
+    },
+    {
+      "file": "src/views\\AssociationGraph.vue",
+      "line": 597,
+      "selector": ".ag-select",
+      "value": 5,
+      "suggest": 4
+    },
+    {
+      "file": "src/views\\AutomationWorkshop.vue",
+      "line": 345,
+      "selector": ".cond-badge",
+      "value": 1,
+      "suggest": 4
+    },
+    {
+      "file": "src/views\\AutomationWorkshop.vue",
+      "line": 345,
+      "selector": ".cond-badge",
+      "value": 5,
+      "suggest": 4
+    },
+    {
+      "file": "src/views\\AutomationWorkshop.vue",
+      "line": 368,
+      "selector": ".tpl-apply",
+      "value": 3,
+      "suggest": 4
+    },
+    {
+      "file": "src/views\\Bag.vue",
+      "line": 409,
+      "selector": ".bag-view",
+      "value": 100,
+      "suggest": 64
+    },
+    {
+      "file": "src/views\\Bag.vue",
+      "line": 807,
+      "selector": ".bcc-tag",
+      "value": 3,
+      "suggest": 4
+    },
+    {
+      "file": "src/views\\Bag.vue",
+      "line": 906,
+      "selector": ".be-level",
+      "value": 3,
+      "suggest": 4
+    },
+    {
+      "file": "src/views\\Bag.vue",
+      "line": 940,
+      "selector": ".bag-evo-add-btn",
+      "value": 5,
+      "suggest": 4
+    },
+    {
+      "file": "src/views\\Bag.vue",
+      "line": 1192,
+      "selector": ".bmir-note",
+      "value": 5,
+      "suggest": 4
+    },
+    {
+      "file": "src/views\\Bag.vue",
+      "line": 1311,
+      "selector": ".bef-field",
+      "value": 5,
+      "suggest": 4
+    },
+    {
+      "file": "src/views\\Bag.vue",
+      "line": 1355,
+      "selector": ".bag-view",
+      "value": 100,
+      "suggest": 64
+    },
+    {
+      "file": "src/views\\Bag.vue",
+      "line": 1393,
+      "selector": ".bag-view",
+      "value": 90,
+      "suggest": 64
+    },
+    {
+      "file": "src/views\\BodyGreenhouse.vue",
+      "line": 1289,
+      "selector": ".cycle-phase-tag",
+      "value": 3,
+      "suggest": 4
+    },
+    {
+      "file": "src/views\\BodyGreenhouse.vue",
+      "line": 1304,
+      "selector": ".cycle-predict-item",
+      "value": 3,
+      "suggest": 4
+    },
+    {
+      "file": "src/views\\BodyGreenhouse.vue",
+      "line": 1401,
+      "selector": ".bh-btn",
+      "value": 5,
+      "suggest": 4
+    },
+    {
+      "file": "src/views\\BodyGreenhouse.vue",
+      "line": 1552,
+      "selector": ".bh-input",
+      "value": 3,
+      "suggest": 4
+    },
+    {
+      "file": "src/views\\BodyGreenhouse.vue",
+      "line": 1552,
+      "selector": ".bh-input",
+      "value": 5,
+      "suggest": 4
+    },
+    {
+      "file": "src/views\\BodyGreenhouse.vue",
+      "line": 1611,
+      "selector": ".bg-hide",
+      "value": 3,
+      "suggest": 4
+    },
+    {
+      "file": "src/views\\BodyWisdom.vue",
+      "line": 560,
+      "selector": ".bw-tab",
+      "value": 7,
+      "suggest": 8
+    },
+    {
+      "file": "src/views\\BodyWisdom.vue",
+      "line": 593,
+      "selector": ".bw-mer-row",
+      "value": 5,
+      "suggest": 4
+    },
+    {
+      "file": "src/views\\Bookmarks.vue",
+      "line": 693,
+      "selector": ".bm-btn",
+      "value": 7,
+      "suggest": 8
+    },
+    {
+      "file": "src/views\\Bookmarks.vue",
+      "line": 964,
+      "selector": ".back-tag",
+      "value": 1,
+      "suggest": 4
+    },
+    {
+      "file": "src/views\\Bookmarks.vue",
+      "line": 1035,
+      "selector": ".bm-folder",
+      "value": 1,
+      "suggest": 4
+    },
+    {
+      "file": "src/views\\Bookmarks.vue",
+      "line": 1159,
+      "selector": ".cloud-tag-count",
+      "value": 1,
+      "suggest": 4
+    },
+    {
+      "file": "src/views\\Career.vue",
+      "line": 1068,
+      "selector": ".career",
+      "value": 100,
+      "suggest": 64
+    },
+    {
+      "file": "src/views\\Career.vue",
+      "line": 1403,
+      "selector": ".tier-filter-btn",
+      "value": 5,
+      "suggest": 4
+    },
+    {
+      "file": "src/views\\Career.vue",
+      "line": 1533,
+      "selector": ".career-legend-item",
+      "value": 3,
+      "suggest": 4
+    },
+    {
+      "file": "src/views\\Career.vue",
+      "line": 1638,
+      "selector": ".tier-contact-tag",
+      "value": 3,
+      "suggest": 4
+    },
+    {
+      "file": "src/views\\Career.vue",
+      "line": 1762,
+      "selector": ".project-status",
+      "value": 3,
+      "suggest": 4
+    },
+    {
+      "file": "src/views\\Career.vue",
+      "line": 2187,
+      "selector": ".form-btn",
+      "value": 9,
+      "suggest": 8
+    },
+    {
+      "file": "src/views\\Career.vue",
+      "line": 2229,
+      "selector": ".career",
+      "value": 100,
+      "suggest": 64
+    },
+    {
+      "file": "src/views\\Career.vue",
+      "line": 2271,
+      "selector": ".career",
+      "value": 90,
+      "suggest": 64
+    },
+    {
+      "file": "src/views\\Career.vue",
+      "line": 2310,
+      "selector": ".breadcrumb-link",
+      "value": 3,
+      "suggest": 4
+    },
+    {
+      "file": "src/views\\CognitionHall.vue",
+      "line": 1032,
+      "selector": ".cog-word-count-badge",
+      "value": 7,
+      "suggest": 8
+    },
+    {
+      "file": "src/views\\CognitionHall.vue",
+      "line": 1063,
+      "selector": ".cog-word-conn-tag",
+      "value": 1,
+      "suggest": 4
+    },
+    {
+      "file": "src/views\\CognitionHall.vue",
+      "line": 1082,
+      "selector": ".cog-plain-list",
+      "value": 1,
+      "suggest": 4
+    },
+    {
+      "file": "src/views\\ComponentMarket.vue",
+      "line": 448,
+      "selector": ".cm-filter-btn",
+      "value": 7,
+      "suggest": 8
+    },
+    {
+      "file": "src/views\\ComponentMarket.vue",
+      "line": 539,
+      "selector": ".cm-tag",
+      "value": 3,
+      "suggest": 4
+    },
+    {
+      "file": "src/views\\ComponentMarket.vue",
+      "line": 559,
+      "selector": ".cm-card-btn",
+      "value": 7,
+      "suggest": 8
+    },
+    {
+      "file": "src/views\\Constitution.vue",
+      "line": 1154,
+      "selector": ".scroll-version",
+      "value": 3,
+      "suggest": 4
+    },
+    {
+      "file": "src/views\\Constitution.vue",
+      "line": 1423,
+      "selector": ".pillar-seal",
+      "value": 3,
+      "suggest": 4
+    }
+  ],
+  "btnHeightEx": [
+    {
+      "file": "src/views\\AdvisorHub.vue",
+      "line": 901,
+      "selector": ".a-actions button",
+      "prop": "height",
+      "value": 24,
+      "suggest": 40
+    },
+    {
+      "file": "src/views\\AdvisorHub.vue",
+      "line": 1239,
+      "selector": ".ah-note-actions button",
+      "prop": "height",
+      "value": 24,
+      "suggest": 40
+    },
+    {
+      "file": "src/views\\AllSelvesMirror.vue",
+      "line": 411,
+      "selector": ".tr-btn",
+      "prop": "min-height",
+      "value": 26,
+      "suggest": 40
+    },
+    {
+      "file": "src/views\\AllSelvesMirror.vue",
+      "line": 496,
+      "selector": ".asm-edit-toggle",
+      "prop": "min-height",
+      "value": 26,
+      "suggest": 40
+    },
+    {
+      "file": "src/views\\Bag.vue",
+      "line": 682,
+      "selector": ".bag-search-clear",
+      "prop": "min-height",
+      "value": 26,
+      "suggest": 40
+    },
+    {
+      "file": "src/views\\Bag.vue",
+      "line": 817,
+      "selector": ".bcc-tag",
+      "prop": "min-height",
+      "value": 26,
+      "suggest": 40
+    },
+    {
+      "file": "src/views\\BodyWisdom.vue",
+      "line": 606,
+      "selector": ".bw-feeling-btn",
+      "prop": "height",
+      "value": 22,
+      "suggest": 40
+    },
+    {
+      "file": "src/views\\BodyWisdom.vue",
+      "line": 614,
+      "selector": ".bw-feeling-btn",
+      "prop": "min-height",
+      "value": 24,
+      "suggest": 40
+    },
+    {
+      "file": "src/views\\Bookmarks.vue",
+      "line": 724,
+      "selector": ".bm-btn-sm",
+      "prop": "min-height",
+      "value": 26,
+      "suggest": 40
+    },
+    {
+      "file": "src/views\\Bookmarks.vue",
+      "line": 1126,
+      "selector": ".tag-cloud",
+      "prop": "min-height",
+      "value": 80,
+      "suggest": 40
+    },
+    {
+      "file": "src/views\\Bookmarks.vue",
+      "line": 1141,
+      "selector": ".cloud-tag",
+      "prop": "min-height",
+      "value": 26,
+      "suggest": 40
+    },
+    {
+      "file": "src/views\\Career.vue",
+      "line": 1345,
+      "selector": ".career-add-btn",
+      "prop": "height",
+      "value": 28,
+      "suggest": 40
+    },
+    {
+      "file": "src/views\\Career.vue",
+      "line": 2065,
+      "selector": ".form-textarea",
+      "prop": "min-height",
+      "value": 60,
+      "suggest": 40
+    },
+    {
+      "file": "src/views\\CarrierEditor.vue",
+      "line": 1105,
+      "selector": ".ce-toggle-track",
+      "prop": "height",
+      "value": 18,
+      "suggest": 40
+    },
+    {
+      "file": "src/views\\CarrierEditor.vue",
+      "line": 1123,
+      "selector": ".ce-toggle-thumb",
+      "prop": "height",
+      "value": 12,
+      "suggest": 40
+    },
+    {
+      "file": "src/views\\CognitionHall.vue",
+      "line": 857,
+      "selector": ".cog-tiny-btn",
+      "prop": "height",
+      "value": 22,
+      "suggest": 40
+    },
+    {
+      "file": "src/views\\CognitionHall.vue",
+      "line": 869,
+      "selector": ".cog-tiny-btn",
+      "prop": "min-height",
+      "value": 24,
+      "suggest": 40
+    },
+    {
+      "file": "src/views\\CognitionHall.vue",
+      "line": 1148,
+      "selector": ".crc-toggle",
+      "prop": "min-height",
+      "value": 26,
+      "suggest": 40
+    },
+    {
+      "file": "src/views\\Constitution.vue",
+      "line": 1709,
+      "selector": ".track-btn",
+      "prop": "height",
+      "value": 20,
+      "suggest": 40
+    },
+    {
+      "file": "src/views\\Constitution.vue",
+      "line": 1781,
+      "selector": ".scroll-item-btn",
+      "prop": "height",
+      "value": 30,
+      "suggest": 40
+    },
+    {
+      "file": "src/views\\Constitution.vue",
+      "line": 1940,
+      "selector": ".form-textarea",
+      "prop": "min-height",
+      "value": 72,
+      "suggest": 40
+    },
+    {
+      "file": "src/views\\Constitution.vue",
+      "line": 2068,
+      "selector": ".toggle-switch",
+      "prop": "height",
+      "value": 24,
+      "suggest": 40
+    },
+    {
+      "file": "src/views\\Constitution.vue",
+      "line": 2094,
+      "selector": ".toggle-thumb",
+      "prop": "height",
+      "value": 18,
+      "suggest": 40
+    },
+    {
+      "file": "src/views\\ConstitutionEditor.vue",
+      "line": 506,
+      "selector": ".article-textarea",
+      "prop": "min-height",
+      "value": 80,
+      "suggest": 40
+    },
+    {
+      "file": "src/views\\DailyAnchor.vue",
+      "line": 1323,
+      "selector": ".pool-item::before",
+      "prop": "height",
+      "value": 1,
+      "suggest": 40
+    },
+    {
+      "file": "src/views\\DailyAnchor.vue",
+      "line": 2238,
+      "selector": ".journal-textarea",
+      "prop": "min-height",
+      "value": 80,
+      "suggest": 40
+    },
+    {
+      "file": "src/views\\DesktopWidgetView.vue",
+      "line": 185,
+      "selector": ".dw-card-btn",
+      "prop": "height",
+      "value": 20,
+      "suggest": 40
+    },
+    {
+      "file": "src/views\\Dictionary.vue",
+      "line": 511,
+      "selector": ".sort-btn",
+      "prop": "min-height",
+      "value": 26,
+      "suggest": 40
+    },
+    {
+      "file": "src/views\\Dictionary.vue",
+      "line": 604,
+      "selector": ".del-btn",
+      "prop": "height",
+      "value": 20,
+      "suggest": 40
+    },
+    {
+      "file": "src/views\\Dictionary.vue",
+      "line": 616,
+      "selector": ".del-btn",
+      "prop": "min-height",
+      "value": 24,
+      "suggest": 40
+    },
+    {
+      "file": "src/views\\Dictionary.vue",
+      "line": 731,
+      "selector": ".tag-remove",
+      "prop": "height",
+      "value": 14,
+      "suggest": 40
+    },
+    {
+      "file": "src/views\\Dictionary.vue",
+      "line": 804,
+      "selector": ".archive-btn",
+      "prop": "min-height",
+      "value": 26,
+      "suggest": 40
+    },
+    {
+      "file": "src/views\\DreamNook.vue",
+      "line": 429,
+      "selector": ".tag-remove",
+      "prop": "height",
+      "value": 14,
+      "suggest": 40
+    },
+    {
+      "file": "src/views\\DreamNook.vue",
+      "line": 546,
+      "selector": ".tiny-btn",
+      "prop": "min-height",
+      "value": 26,
+      "suggest": 40
+    },
+    {
+      "file": "src/views\\EmotionGarden.vue",
+      "line": 2193,
+      "selector": ".intensity-btn",
+      "prop": "height",
+      "value": 28,
+      "suggest": 40
+    },
+    {
+      "file": "src/views\\EmotionGarden.vue",
+      "line": 2249,
+      "selector": ".weather-btn",
+      "prop": "height",
+      "value": 30,
+      "suggest": 40
+    },
+    {
+      "file": "src/views\\EmotionGarden.vue",
+      "line": 2457,
+      "selector": ".env-btn",
+      "prop": "height",
+      "value": 20,
+      "suggest": 40
+    },
+    {
+      "file": "src/views\\EmotionGarden.vue",
+      "line": 2521,
+      "selector": ".lod-simplified .flower-item::before",
+      "prop": "height",
+      "value": 50,
+      "suggest": 40
+    },
+    {
+      "file": "src/views\\EmotionGarden.vue",
+      "line": 2533,
+      "selector": ".lod-dot .flower-item::before",
+      "prop": "height",
+      "value": 24,
+      "suggest": 40
+    },
+    {
+      "file": "src/views\\EmotionGarden.vue",
+      "line": 2550,
+      "selector": ".lod-blur .flower-item::before",
+      "prop": "height",
+      "value": 16,
+      "suggest": 40
+    }
+  ],
+  "iconEx": [
+    {
+      "file": "src/views\\AdvisorAffinity.vue",
+      "line": 495,
+      "selector": ".af-avatar",
+      "prop": "width",
+      "value": 48,
+      "suggest": 32
+    },
+    {
+      "file": "src/views\\AdvisorAffinity.vue",
+      "line": 496,
+      "selector": ".af-avatar",
+      "prop": "height",
+      "value": 48,
+      "suggest": 32
+    },
+    {
+      "file": "src/views\\AdvisorAffinity.vue",
+      "line": 506,
+      "selector": ".af-card-icon",
+      "prop": "font-size",
+      "value": 22,
+      "suggest": 20
+    },
+    {
+      "file": "src/views\\AdvisorAffinity.vue",
+      "line": 740,
+      "selector": ".af-tl-dot",
+      "prop": "width",
+      "value": 10,
+      "suggest": 16
+    },
+    {
+      "file": "src/views\\AdvisorAffinity.vue",
+      "line": 741,
+      "selector": ".af-tl-dot",
+      "prop": "height",
+      "value": 10,
+      "suggest": 16
+    },
+    {
+      "file": "src/views\\AdvisorArchive.vue",
+      "line": 333,
+      "selector": ".aar-avatar",
+      "prop": "width",
+      "value": 48,
+      "suggest": 32
+    },
+    {
+      "file": "src/views\\AdvisorArchive.vue",
+      "line": 334,
+      "selector": ".aar-avatar",
+      "prop": "height",
+      "value": 48,
+      "suggest": 32
+    },
+    {
+      "file": "src/views\\AdvisorArchive.vue",
+      "line": 344,
+      "selector": ".aar-icon",
+      "prop": "font-size",
+      "value": 22,
+      "suggest": 20
+    },
+    {
+      "file": "src/views\\AdvisorArchive.vue",
+      "line": 364,
+      "selector": ".aar-status-badge",
+      "prop": "font-size",
+      "value": 11,
+      "suggest": 16
+    },
+    {
+      "file": "src/views\\AdvisorArchive.vue",
+      "line": 463,
+      "selector": ".aar-active-icon",
+      "prop": "font-size",
+      "value": 14,
+      "suggest": 16
+    },
+    {
+      "file": "src/views\\AdvisorChat.vue",
+      "line": 289,
+      "selector": ".achat-avatar",
+      "prop": "width",
+      "value": 44,
+      "suggest": 32
+    },
+    {
+      "file": "src/views\\AdvisorChat.vue",
+      "line": 290,
+      "selector": ".achat-avatar",
+      "prop": "height",
+      "value": 44,
+      "suggest": 32
+    },
+    {
+      "file": "src/views\\AdvisorChat.vue",
+      "line": 299,
+      "selector": ".achat-avatar-icon",
+      "prop": "font-size",
+      "value": 22,
+      "suggest": 20
+    },
+    {
+      "file": "src/views\\AdvisorChat.vue",
+      "line": 320,
+      "selector": ".achat-affinity-badge",
+      "prop": "font-size",
+      "value": 11,
+      "suggest": 16
+    },
+    {
+      "file": "src/views\\AdvisorChat.vue",
+      "line": 350,
+      "selector": ".achat-invalid-icon",
+      "prop": "font-size",
+      "value": 36,
+      "suggest": 32
+    },
+    {
+      "file": "src/views\\AdvisorHub.vue",
+      "line": 820,
+      "selector": ".a-avatar",
+      "prop": "width",
+      "value": 48,
+      "suggest": 32
+    },
+    {
+      "file": "src/views\\AdvisorHub.vue",
+      "line": 821,
+      "selector": ".a-avatar",
+      "prop": "height",
+      "value": 48,
+      "suggest": 32
+    },
+    {
+      "file": "src/views\\AdvisorHub.vue",
+      "line": 830,
+      "selector": ".a-icon",
+      "prop": "font-size",
+      "value": 24,
+      "suggest": 24
+    },
+    {
+      "file": "src/views\\AdvisorWitnessLog.vue",
+      "line": 293,
+      "selector": ".awl-summary-icon",
+      "prop": "font-size",
+      "value": 16,
+      "suggest": 16
+    },
+    {
+      "file": "src/views\\AdvisorWitnessLog.vue",
+      "line": 364,
+      "selector": ".awl-timeline-dot",
+      "prop": "width",
+      "value": 22,
+      "suggest": 20
+    },
+    {
+      "file": "src/views\\AdvisorWitnessLog.vue",
+      "line": 365,
+      "selector": ".awl-timeline-dot",
+      "prop": "height",
+      "value": 22,
+      "suggest": 20
+    },
+    {
+      "file": "src/views\\AllSelvesMirror.vue",
+      "line": 541,
+      "selector": ".asm-toolcard-icon",
+      "prop": "font-size",
+      "value": 20,
+      "suggest": 20
+    },
+    {
+      "file": "src/views\\AllSelvesMirror.vue",
+      "line": 762,
+      "selector": ".asm-room-icon",
+      "prop": "font-size",
+      "value": 20,
+      "suggest": 20
+    },
+    {
+      "file": "src/views\\AppSpace.vue",
+      "line": 409,
+      "selector": ".section-label-icon",
+      "prop": "font-size",
+      "value": 16,
+      "suggest": 16
+    },
+    {
+      "file": "src/views\\AppSpace.vue",
+      "line": 447,
+      "selector": ".as-quick-icon",
+      "prop": "font-size",
+      "value": 24,
+      "suggest": 24
+    },
+    {
+      "file": "src/views\\AppSpace.vue",
+      "line": 513,
+      "selector": ".as-entry-icon",
+      "prop": "font-size",
+      "value": 22,
+      "suggest": 20
+    },
+    {
+      "file": "src/views\\AppSpace.vue",
+      "line": 597,
+      "selector": ".as-activity-icon",
+      "prop": "font-size",
+      "value": 14,
+      "suggest": 16
+    },
+    {
+      "file": "src/views\\Archive.vue",
+      "line": 333,
+      "selector": ".btn-icon",
+      "prop": "font-size",
+      "value": 16,
+      "suggest": 16
+    },
+    {
+      "file": "src/views\\AutomationWorkshop.vue",
+      "line": 310,
+      "selector": ".ov-icon",
+      "prop": "font-size",
+      "value": 20,
+      "suggest": 20
+    },
+    {
+      "file": "src/views\\AutomationWorkshop.vue",
+      "line": 364,
+      "selector": ".tpl-icon",
+      "prop": "font-size",
+      "value": 20,
+      "suggest": 20
+    },
+    {
+      "file": "src/views\\AutomationWorkshop.vue",
+      "line": 401,
+      "selector": ".sf-icon",
+      "prop": "font-size",
+      "value": 20,
+      "suggest": 20
+    },
+    {
+      "file": "src/views\\AutomationWorkshop.vue",
+      "line": 432,
+      "selector": ".timer-icon",
+      "prop": "font-size",
+      "value": 13,
+      "suggest": 16
+    },
+    {
+      "file": "src/views\\Bag.vue",
+      "line": 646,
+      "selector": ".bag-search-icon",
+      "prop": "font-size",
+      "value": 14,
+      "suggest": 16
+    },
+    {
+      "file": "src/views\\Bag.vue",
+      "line": 739,
+      "selector": ".bcc-icon",
+      "prop": "font-size",
+      "value": 24,
+      "suggest": 24
+    },
+    {
+      "file": "src/views\\Bag.vue",
+      "line": 875,
+      "selector": ".be-icon",
+      "prop": "font-size",
+      "value": 20,
+      "suggest": 20
+    },
+    {
+      "file": "src/views\\Bag.vue",
+      "line": 988,
+      "selector": ".bnl-icon",
+      "prop": "font-size",
+      "value": 22,
+      "suggest": 20
+    },
+    {
+      "file": "src/views\\Bag.vue",
+      "line": 1413,
+      "selector": ".bcc-icon",
+      "prop": "font-size",
+      "value": 20,
+      "suggest": 20
+    },
+    {
+      "file": "src/views\\Bag.vue",
+      "line": 1457,
+      "selector": ".be-icon",
+      "prop": "font-size",
+      "value": 16,
+      "suggest": 16
+    },
+    {
+      "file": "src/views\\Bag.vue",
+      "line": 1489,
+      "selector": ".bnl-icon",
+      "prop": "font-size",
+      "value": 18,
+      "suggest": 16
+    },
+    {
+      "file": "src/views\\Bag.vue",
+      "line": 1572,
+      "selector": ".bcm-icon",
+      "prop": "font-size",
+      "value": 20,
+      "suggest": 20
+    }
+  ],
+  "counts": {
+    "radiusOff": 24,
+    "radiusCommon": 203,
+    "fontOff": 98,
+    "spacingOff": 338,
+    "btnHeightDev": 113,
+    "iconOff": 304,
+    "flaggedTotal": 952
+  },
+  "distributions": {
+    "radius": {
+      "1": 12,
+      "2": 47,
+      "3": 39,
+      "4": 115,
+      "5": 8,
+      "6": 164,
+      "7": 6,
+      "8": 319,
+      "9": 7,
+      "10": 211,
+      "11": 1,
+      "12": 148,
+      "14": 88,
+      "15": 1,
+      "16": 50,
+      "18": 3,
+      "20": 15,
+      "22": 1,
+      "24": 1,
+      "32": 1,
+      "40": 1,
+      "999": 114
+    },
+    "fontsize": {
+      "6": 2,
+      "7": 3,
+      "8": 13,
+      "9": 72,
+      "10": 329,
+      "11": 591,
+      "12": 567,
+      "13": 396,
+      "14": 232,
+      "15": 47,
+      "16": 98,
+      "17": 2,
+      "18": 70,
+      "19": 1,
+      "20": 59,
+      "22": 59,
+      "24": 27,
+      "26": 16,
+      "28": 19,
+      "30": 4,
+      "32": 7,
+      "34": 1,
+      "36": 3,
+      "40": 4,
+      "48": 1,
+      "11.5": 2,
+      "12.5": 2,
+      "10.5": 2,
+      "13.5": 1
+    },
+    "spacing": {
+      "0": 2,
+      "1": 71,
+      "2": 217,
+      "3": 95,
+      "4": 473,
+      "5": 51,
+      "6": 632,
+      "7": 59,
+      "8": 959,
+      "9": 28,
+      "10": 788,
+      "11": 4,
+      "12": 664,
+      "13": 2,
+      "14": 384,
+      "15": 3,
+      "16": 405,
+      "18": 119,
+      "20": 214,
+      "22": 15,
+      "24": 179,
+      "26": 7,
+      "28": 71,
+      "30": 1,
+      "32": 81,
+      "34": 1,
+      "36": 17,
+      "38": 1,
+      "40": 38,
+      "42": 1,
+      "44": 1,
+      "48": 18,
+      "56": 31,
+      "60": 6,
+      "64": 26,
+      "72": 4,
+      "78": 1,
+      "80": 21,
+      "88": 2,
+      "90": 4,
+      "96": 1,
+      "100": 7,
+      "110": 1,
+      "140": 1,
+      "-4": 4,
+      "-1": 4,
+      "-8": 3,
+      "-16": 2,
+      "-6": 1,
+      "-18": 1,
+      "-10": 1,
+      "-2": 1
+    },
+    "btnHeight": {
+      "1": 2,
+      "2": 1,
+      "4": 2,
+      "5": 1,
+      "8": 1,
+      "12": 1,
+      "14": 6,
+      "16": 3,
+      "18": 5,
+      "20": 7,
+      "22": 5,
+      "24": 14,
+      "26": 37,
+      "28": 9,
+      "30": 5,
+      "32": 2,
+      "34": 2,
+      "36": 1,
+      "40": 3,
+      "48": 1,
+      "50": 1,
+      "60": 2,
+      "64": 2,
+      "70": 1,
+      "72": 1,
+      "80": 3
+    },
+    "iconSize": {
+      "4": 2,
+      "5": 4,
+      "6": 14,
+      "7": 8,
+      "8": 44,
+      "9": 4,
+      "10": 10,
+      "11": 4,
+      "12": 2,
+      "14": 6,
+      "15": 2,
+      "16": 12,
+      "18": 4,
+      "20": 2,
+      "22": 8,
+      "24": 4,
+      "28": 4,
+      "30": 2,
+      "32": 2,
+      "34": 2,
+      "36": 2,
+      "38": 4,
+      "40": 4,
+      "42": 4,
+      "44": 4,
+      "48": 6
+    }
+  }
+}
