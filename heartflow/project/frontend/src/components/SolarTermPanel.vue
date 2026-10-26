@@ -144,7 +144,7 @@ function toggle(name: string): void {
   margin-left: var(--hf-s-xs);
   font-style: normal;
   font-size: 0.75rem;
-  color: var(--text-muted);
+  color: var(--text-secondary);
 }
 
 .stp-toggle {
@@ -197,8 +197,13 @@ function toggle(name: string): void {
 }
 
 .stp-chip-num {
-  opacity: 0.6;
+  color: var(--text-medium);
   font-size: 0.6875rem;
+}
+
+/* 选中态：数字继承强调色，深底强调色实色不足 4.5:1 ⇒ 用提亮后的强调色文字通道 */
+.stp-chip--on .stp-chip-num {
+  color: var(--accent-text);
 }
 
 .stp-list {
@@ -236,13 +241,13 @@ function toggle(name: string): void {
 .stp-en {
   flex: none;
   font-size: 0.6875rem;
-  color: var(--text-muted);
+  color: var(--text-secondary);
 }
 
 .stp-season {
   margin-left: auto;
   font-size: 0.6875rem;
-  color: var(--accent);
+  color: var(--accent-text);
   background: rgba(var(--accent-rgb), 0.1);
   border-radius: var(--hf-r-pill);
   padding: 0 var(--hf-s-xs);
@@ -269,7 +274,7 @@ function toggle(name: string): void {
   padding: 0;
   border: 0;
   background: transparent;
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: 0.75rem;
   cursor: pointer;
 }
@@ -297,7 +302,7 @@ function toggle(name: string): void {
 
 .stp-note {
   margin: var(--hf-s-sm) 0 0;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   font-size: 0.6875rem;
   line-height: 1.5;
 }

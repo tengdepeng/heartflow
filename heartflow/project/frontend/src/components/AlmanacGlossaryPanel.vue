@@ -129,7 +129,7 @@ function toggle(term: string): void {
   margin-left: var(--hf-s-xs);
   font-style: normal;
   font-size: 0.75rem;
-  color: var(--text-muted);
+  color: var(--text-secondary);
 }
 
 .agp-toggle {
@@ -182,8 +182,13 @@ function toggle(term: string): void {
 }
 
 .agp-chip-num {
-  opacity: 0.6;
+  color: var(--text-medium);
   font-size: 0.6875rem;
+}
+
+/* 选中态：数字继承强调色，深底强调色实色不足 4.5:1 ⇒ 用提亮后的强调色文字通道 */
+.agp-chip--on .agp-chip-num {
+  color: var(--accent-text);
 }
 
 .agp-list {
@@ -218,7 +223,7 @@ function toggle(term: string): void {
   flex: none;
   margin-left: var(--hf-s-sm);
   font-size: 0.6875rem;
-  color: var(--text-muted);
+  color: var(--text-secondary);
 }
 
 .agp-text {
@@ -240,7 +245,7 @@ function toggle(term: string): void {
 
 .agp-note {
   margin: var(--hf-s-sm) 0 0;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   font-size: 0.6875rem;
   line-height: 1.5;
 }
