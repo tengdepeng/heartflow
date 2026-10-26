@@ -1,0 +1,13 @@
+W2 深色对比度·第十六批：LifeEpochPanel 强调紫低 alpha 稀释 → 不透明令牌
+
+- lep-sub / lep-subtitle / lep-elapsed-label / lep-remaining / lep-milestone-date /
+  lep-milestone-status / lep-empty / lep-field / lep-remove-label：
+  低 alpha 强调紫 rgba(var(--accent-text-rgb), X) 稀释 <4.5:1
+  → 中性灰 --text-secondary（4.9:1），保层级、不稀释强调紫。
+- lep-milestone-name / lep-btn--small：强调紫文字 → 不透明 --accent-text（5.58:1）。
+- lep-milestone.passed 整块 opacity:0.55 稀释整块文字（即便不透明紫也 <4.5:1）
+  → 改为底色/描边弱化；done 状态由「已过」文案区分，文字保持满对比度。
+- 值守恒：仅改 var(--w2-lep-*-fg) 的 fallback（深底取值），浅底仍走
+  [data-bg="light"] 覆写 ⇒ 浅底像素不变。探针实测：深底 lep-* 37 处全归零
+  （1599→1560）、浅底 lep-* 0 新增。
+- 验证：vue-tsc 0 错误；LifeEpochPanel 单测 11/11；深/浅底探针 lep-* 定向归零且浅底零退化。

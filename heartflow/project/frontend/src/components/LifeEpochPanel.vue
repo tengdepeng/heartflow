@@ -178,14 +178,14 @@ function handleAddMilestone(): void {
 
 .lep-sub {
   font-size: var(--hf-f-xs);
-  color: var(--w2-lep-sub-fg, rgba(var(--accent-text-rgb), 0.35));
+  color: var(--w2-lep-sub-fg, var(--text-secondary));
   letter-spacing: 1px;
 }
 
 .lep-subtitle {
   margin: var(--hf-s-md) 0 var(--hf-s-sm);
   font-size: var(--hf-f-xs);
-  color: var(--w2-lep-subtitle-fg, rgba(var(--accent-text-rgb), 0.45));
+  color: var(--w2-lep-subtitle-fg, var(--text-secondary));
   letter-spacing: 2px;
 }
 
@@ -216,7 +216,7 @@ function handleAddMilestone(): void {
 
 .lep-elapsed-label {
   font-size: var(--hf-f-micro);
-  color: var(--w2-lep-elapsed-label-fg, rgba(var(--accent-text-rgb), 0.4));
+  color: var(--w2-lep-elapsed-label-fg, var(--text-secondary));
   margin-top: var(--hf-s-xxs);
 }
 
@@ -252,7 +252,7 @@ function handleAddMilestone(): void {
 .lep-remaining {
   margin: var(--hf-s-sm) 0 0;
   font-size: var(--hf-f-xs);
-  color: var(--w2-lep-remaining-fg, rgba(var(--accent-text-rgb), 0.55));
+  color: var(--w2-lep-remaining-fg, var(--text-secondary));
 }
 
 /* ---- 里程碑 ---- */
@@ -274,32 +274,32 @@ function handleAddMilestone(): void {
 }
 
 .lep-milestone.passed {
-  opacity: 0.55;
+  background: rgba(var(--accent-rgb), 0.015);
+  border-color: rgba(var(--accent-rgb), 0.04);
 }
 
 .lep-milestone-name {
-  color: var(--w2-lep-milestone-name-fg, rgba(var(--accent-text-rgb), 0.75));
+  color: var(--w2-lep-milestone-name-fg, var(--accent-text));
 }
 
 .lep-milestone-date {
-  color: var(--w2-lep-milestone-date-fg, rgba(var(--accent-text-rgb), 0.4));
+  color: var(--w2-lep-milestone-date-fg, var(--text-secondary));
   font-size: var(--hf-f-xs);
 }
 
 .lep-milestone-status {
   margin-left: auto;
   font-size: var(--hf-f-micro);
-  color: var(--w2-lep-milestone-status-fg, rgba(var(--accent-text-rgb), 0.35));
+  color: var(--w2-lep-milestone-status-fg, var(--text-secondary));
 }
 
-.lep-milestone.passed .lep-milestone-status {
-  color: rgba(var(--accent-text-rgb), 0.5);
-}
+/* passed 状态由 .lep-milestone-status 文案「已过」区分；文字保持满对比度（WCAG AA），
+   不再用整块 opacity 稀释（稀释后即便不透明紫也 <4.5:1）。done 视觉由底色/描边弱化表达。 */
 
 .lep-empty {
   margin: 0;
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.35);
+  color: var(--text-secondary);
 }
 
 /* ---- 配置 ---- */
@@ -314,7 +314,7 @@ function handleAddMilestone(): void {
   align-items: center;
   gap: var(--hf-s-sm);
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.55);
+  color: var(--text-secondary);
 }
 
 .lep-field input {
@@ -374,16 +374,16 @@ function handleAddMilestone(): void {
 
 .lep-remove-label {
   font-size: var(--hf-f-xs);
-  color: var(--w2-lep-remove-label-fg, rgba(var(--accent-text-rgb), 0.35));
+  color: var(--w2-lep-remove-label-fg, var(--text-secondary));
 }
 
 .lep-btn--small {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  
+
   font-size: var(--hf-f-xs);
-  color: var(--w2-lep-btn-small-fg, rgba(var(--accent-text-rgb), 0.6));
+  color: var(--w2-lep-btn-small-fg, var(--accent-text));
   background: transparent;
   border: 1px solid rgba(var(--accent-rgb), 0.15);
   border-radius: var(--hf-r-xs);
