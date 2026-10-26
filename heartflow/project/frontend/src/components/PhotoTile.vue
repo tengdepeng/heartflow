@@ -27,7 +27,7 @@ withDefaults(
 </script>
 
 <template>
-  <figure class="hf-photo" :class="rounded === 'md' ? 'hf-photo--md' : 'hf-photo--sm'">
+  <figure class="hf-photo" :class="rounded === 'md' ? 'hf-photo--md' : 'hf-photo--sm'" data-test="hf-photo">
     <img
       class="hf-photo__img"
       :src="src"

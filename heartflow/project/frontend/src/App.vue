@@ -193,9 +193,9 @@
     <!-- 主内容区（就地绑定单房间覆盖的 CSS 变量，不污染侧栏/壳层） -->
     <main class="main-content" :style="mainStyleVars">
       <!--
-        真太阳时 · 共享时铱条（形态① · time:solar-clock）
+        真太阳时 · 共享时钟条（形态① · time:solar-clock）
         挂在此处而非各房间内部 ⇒ **一处改动、全房间生效**，这正是「跨房间联动」的落法。
-        默认关闭（宮法 elastic-solar-time 默认 enabled:false）⇒ 关闭时不渲染任何内容，
+        默认关闭（宪法 elastic-solar-time 默认 enabled:false）⇒ 关闭时不渲染任何内容，
         界面与改造前逐字节一致。room-name 仅用于读数入时间线时标记来源。
       -->
       <SolarClockBar v-if="solarClockOn" :room-name="currentRoomId" />
@@ -249,6 +249,10 @@
       :centered="false"
       :home-centered="homeCentered"
     />
+
+    <!-- 照片日记悬浮 Dock（每页常驻）：今日缩略图 + 记此刻 + 相册跳转。
+         本地私有（不落盘 intent、不发网络）；仅在有照片时出现，极简单元素不抢主界面。 -->
+    <PhotoDiaryDock />
 
     <!-- 全局下拉抽屉（每页常驻）：屏幕左上 / 右上各一个把手，向下拉或点击均可唤出同一面板。
          内容为通用插槽 —— 留空时走中性占位说明，接业务时替换默认插槽即可。
@@ -329,6 +333,7 @@ import NoteLayer from './components/NoteLayer.vue'
 import SolarClockBar from './components/SolarClockBar.vue'
 import { useEffect } from './modules/constitution/use-effect'
 import MirrorSelf from './components/MirrorSelf.vue'
+import PhotoDiaryDock from './components/PhotoDiaryDock.vue'
 import RoomLockGate from './components/RoomLockGate.vue'
 import GlobalDropDrawer from './components/GlobalDropDrawer.vue'
 import FloatingNavBar from './components/FloatingNavBar.vue'
@@ -1290,11 +1295,11 @@ const effectiveBackground = computed<BackgroundMediaConfig>(() => {
 
 // ---- 房间数据 ----
 const currentRoomId = computed(() => nav.currentRoomId.value)
-// ---- 真太阳时 · 共享时铱条门控（形态① · 弹性条款默认关闭）----
+
+// ---- 真太阳时 · 共享时钟条门控（形态① · 弹性条款默认关闭）----
 // ⚠️ 这里用 v-if 提前短路：关闭时连组件都不挂载（而非挂载后自我隐藏），
 //    确保「关闭 = 零开销 + 零 DOM」，是弹性条款的正确落法。
 const { active: solarClockOn } = useEffect('time:solar-clock')
-
 
 // ---- 侧栏细节交互：激活项滑动指示条 + 列表边缘渐隐 ----
 const navScrollRef = ref<HTMLElement | null>(null)
