@@ -163,6 +163,8 @@ function rollRandom(): void {
 .otd-date { font-size: var(--hf-f-xs); color: var(--text-bright); font-variant-numeric: tabular-nums; }
 [data-bg="light"] .otd-title { color: var(--accent); }
 [data-bg="light"] .otd-date { color: rgba(var(--accent-rgb), 0.55); }
+[data-bg="light"] .otd-chip { color: rgba(var(--accent-text-rgb), 0.6); }
+[data-bg="light"] .otd-chip.is-active { color: var(--accent); }
 
 .otd-controls { display: flex; flex-wrap: wrap; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-sm); }
 .otd-select {
@@ -194,14 +196,14 @@ function rollRandom(): void {
   border-radius: var(--hf-r-badge);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
   background: transparent;
-  color: rgba(var(--accent-text-rgb), 0.6);
+  color: var(--text-bright);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
   transition: all var(--hf-motion-md);
 }
 .otd-chip:hover { border-color: rgba(var(--accent-rgb), 0.3); }
-.otd-chip.is-active { background: rgba(var(--accent-rgb), 0.12); border-color: var(--accent); color: var(--accent); }
+.otd-chip.is-active { background: rgba(var(--accent-rgb), 0.12); border-color: var(--accent); color: var(--text-bright); }
 
 .otd-search {
   width: 100%;

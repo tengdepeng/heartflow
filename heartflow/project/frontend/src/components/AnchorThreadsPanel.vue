@@ -239,6 +239,7 @@ function threadTypeLabel(type: AnchorThread['type']): string {
 .atl-title { font-size: var(--hf-f-sm); letter-spacing: 2px; color: var(--text-high, rgba(var(--text-primary-rgb), 0.88)); }
 .atl-sub { font-size: var(--hf-f-xs); color: var(--text-bright); }
 [data-bg="light"] .atl-sub { color: rgba(var(--accent-rgb), 0.45); }
+[data-bg="light"] .atl-empty { color: rgba(var(--accent-rgb), 0.4); }
 .atl-tag { font-size: var(--hf-f-xs); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-md); background: rgba(var(--accent-rgb), 0.12); color: #b9b0e8; white-space: nowrap; }
 
 .atl-kpis { display: flex; gap: var(--hf-s-md); margin-bottom: var(--hf-s-lg); flex-wrap: wrap; }
@@ -276,6 +277,6 @@ function threadTypeLabel(type: AnchorThread['type']): string {
 .atl-strength-num { font-size: var(--hf-f-micro); color: rgba(var(--accent-rgb), 0.55); width: 32px; text-align: right; }
 .atl-item-flat { align-items: flex-start; }
 .atl-empty {
-  font-size: var(--hf-f-xs); color: rgba(var(--accent-rgb), 0.4); padding: var(--hf-s-lg) 0 var(--hf-s-sm); text-align: center;
+  font-size: var(--hf-f-xs); color: var(--text-bright); padding: var(--hf-s-lg) 0 var(--hf-s-sm); text-align: center;
 }
 </style>
