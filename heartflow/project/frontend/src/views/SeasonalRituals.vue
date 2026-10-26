@@ -393,6 +393,9 @@
     />
     <!-- 黄历术语词典（第六波：接线 explain-data 孤儿，356 条有释义术语上盘） -->
     <AlmanacGlossaryPanel />
+
+    <!-- 节气知识（第七波：接线 solar-term-data 孤儿，24 节气精确科普上盘） -->
+    <SolarTermPanel />
     </RoomLayout>
   </div>
 </template>
@@ -424,6 +427,7 @@ import SeasonMoodBackdrop from '../components/SeasonMoodBackdrop.vue'
 import { getKV } from '../engine/storage/kv'
 import { seasonalMoodOf } from '../modules/almanac/seasonal-mood'
 import AlmanacGlossaryPanel from '../components/AlmanacGlossaryPanel.vue'
+import SolarTermPanel from '../components/SolarTermPanel.vue'
 const selectedTerm = ref<SolarTerm | null>(null)
 const selectedFestival = ref<Festival | null>(null)
 

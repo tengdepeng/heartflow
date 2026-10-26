@@ -1,0 +1,311 @@
+<template>
+  <section class="stp" data-enter>
+    <header class="stp-head">
+      <h3>节气知识 <em class="stp-total">{{ total }}</em></h3>
+      <label class="stp-toggle">
+        <input v-model="enabled" type="checkbox" data-test="stp-toggle" />
+        {{ enabled ? '收起' : '展开' }}
+      </label>
+    </header>
+
+    <div v-if="enabled" class="stp-body">
+      <input
+        v-model="query"
+        class="stp-search"
+        type="search"
+        placeholder="搜索节气 / 释义 / 民俗"
+        aria-label="搜索节气知识"
+        data-test="stp-search"
+      />
+
+      <div class="stp-chips" role="group" aria-label="按季节筛选">
+        <button
+          v-for="c in chips"
+          :key="c.id"
+          type="button"
+          class="stp-chip"
+          :class="{ 'stp-chip--on': active === c.id }"
+          :aria-pressed="active === c.id"
+          :data-test="'stp-season-' + c.id"
+          @click="active = c.id"
+        >
+          {{ c.label }}<span class="stp-chip-num">{{ c.count }}</span>
+        </button>
+      </div>
+
+      <ul v-if="shown.length" class="stp-list">
+        <li v-for="t in shown" :key="t.name" class="stp-item">
+          <div class="stp-top">
+            <span class="stp-name">{{ t.name }}</span>
+            <span class="stp-en">{{ t.en }}</span>
+            <span class="stp-season">{{ SEASON_LABEL[seasonOf(t.order)] }}</span>
+          </div>
+          <div class="stp-meta">
+            <span>交节 {{ fmt(t.rangeStart) }}–{{ fmt(t.rangeEnd) }}</span>
+            <span>黄经 {{ t.solarLongitude }}°</span>
+            <span>赤经 {{ t.ra }}° · 赤纬 {{ t.dec }}°</span>
+          </div>
+          <p class="stp-desc">{{ t.desc }}</p>
+          <button
+            type="button"
+            class="stp-more"
+            :aria-expanded="opened === t.name"
+            :data-test="'stp-more-' + t.name"
+            @click="toggle(t.name)"
+          >
+            {{ opened === t.name ? '收起民俗要点' : '民俗要点' }}
+          </button>
+          <p v-if="opened === t.name" class="stp-custom">{{ t.custom }}</p>
+        </li>
+      </ul>
+      <p v-else class="stp-empty">没有匹配的节气</p>
+
+      <p class="stp-note">
+        数据为现代科普转述（非古籍原文），源自第三方黄历表，仅作知识呈现，不作判断依据。
+      </p>
+    </div>
+    <p v-else class="stp-off">节气知识已收起，勾选右上「展开」可重新展开。</p>
+  </section>
+</template>
+
+<script setup lang="ts">
+import { computed, ref, watch } from 'vue'
+import { getKV, setKV } from '../engine/storage/kv'
+import {
+  SOLAR_TERMS_BY_ORDER,
+  seasonOf,
+  SEASON_LABEL,
+  termsBySeason,
+  seasonCounts,
+  searchTerms,
+  type TSeason,
+} from '../modules/almanac/solar-term-knowledge'
+
+const KEY = 'hf:almanac:term-on'
+
+const enabled = ref(getKV<boolean>(KEY, true))
+watch(enabled, (v) => setKV(KEY, v))
+
+const total = computed(() => SOLAR_TERMS_BY_ORDER.length)
+const counts = computed(() => seasonCounts())
+
+type TChipId = TSeason | 'all'
+
+const chips = computed<{ id: TChipId; label: string; count: number }[]>(() => [
+  { id: 'all', label: '全部', count: total.value },
+  ...(Object.keys(SEASON_LABEL) as TSeason[]).map((k) => ({
+    id: k as TChipId,
+    label: SEASON_LABEL[k],
+    count: counts.value[k],
+  })),
+])
+
+const active = ref<TChipId>('all')
+const query = ref('')
+const opened = ref<string | null>(null)
+
+const shown = computed(() => {
+  if (query.value.trim()) return searchTerms(query.value)
+  return termsBySeason(active.value)
+})
+
+function fmt(d: { month: number; day: number }): string {
+  return `${d.month}月${d.day}日`
+}
+
+function toggle(name: string): void {
+  opened.value = opened.value === name ? null : name
+}
+</script>
+
+<style scoped>
+.stp {
+  margin: var(--hf-s-md) 0;
+  padding: var(--hf-s-md);
+  border-radius: var(--hf-r-md);
+  background: var(--bg-card);
+  border: 1px solid rgba(var(--accent-rgb), 0.1);
+}
+
+.stp-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--hf-s-sm);
+}
+
+.stp-head h3 {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--text-primary);
+}
+
+.stp-total {
+  margin-left: var(--hf-s-xs);
+  font-style: normal;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.stp-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--hf-s-xxs);
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.stp-body {
+  margin-top: var(--hf-s-sm);
+}
+
+.stp-search {
+  width: 100%;
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
+  border: 1px solid rgba(var(--accent-rgb), 0.16);
+  background: rgba(var(--accent-rgb), 0.04);
+  color: var(--text-primary);
+  font-size: 0.875rem;
+}
+
+.stp-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--hf-s-xs);
+  margin-top: var(--hf-s-sm);
+}
+
+.stp-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--hf-s-xxs);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-pill);
+  border: 1px solid rgba(var(--accent-rgb), 0.14);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.stp-chip--on {
+  border-color: rgba(var(--accent-rgb), 0.5);
+  color: var(--accent);
+  background: rgba(var(--accent-rgb), 0.1);
+}
+
+.stp-chip-num {
+  opacity: 0.6;
+  font-size: 0.6875rem;
+}
+
+.stp-list {
+  list-style: none;
+  margin: var(--hf-s-sm) 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--hf-s-sm);
+}
+
+.stp-item {
+  padding: var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
+  background: rgba(var(--accent-rgb), 0.04);
+  border: 1px solid transparent;
+}
+
+.stp-item:hover {
+  border-color: rgba(var(--accent-rgb), 0.22);
+}
+
+.stp-top {
+  display: flex;
+  align-items: baseline;
+  gap: var(--hf-s-xs);
+}
+
+.stp-name {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.stp-en {
+  flex: none;
+  font-size: 0.6875rem;
+  color: var(--text-muted);
+}
+
+.stp-season {
+  margin-left: auto;
+  font-size: 0.6875rem;
+  color: var(--accent);
+  background: rgba(var(--accent-rgb), 0.1);
+  border-radius: var(--hf-r-pill);
+  padding: 0 var(--hf-s-xs);
+}
+
+.stp-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--hf-s-xs) var(--hf-s-sm);
+  margin-top: var(--hf-s-xxs);
+  font-size: 0.6875rem;
+  color: var(--text-muted);
+}
+
+.stp-desc {
+  margin: var(--hf-s-xs) 0 0;
+  color: var(--text-secondary);
+  font-size: 0.8125rem;
+  line-height: 1.65;
+}
+
+.stp-more {
+  margin-top: var(--hf-s-xs);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.stp-more:hover {
+  text-decoration: underline;
+}
+
+.stp-custom {
+  margin: var(--hf-s-xs) 0 0;
+  padding: var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
+  background: rgba(var(--accent-rgb), 0.05);
+  color: var(--text-secondary);
+  font-size: 0.8125rem;
+  line-height: 1.7;
+}
+
+.stp-empty,
+.stp-off {
+  margin: var(--hf-s-sm) 0 0;
+  color: var(--text-muted);
+  font-size: 0.8125rem;
+}
+
+.stp-note {
+  margin: var(--hf-s-sm) 0 0;
+  color: var(--text-muted);
+  font-size: 0.6875rem;
+  line-height: 1.5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stp-chip,
+  .stp-more {
+    transition: none;
+  }
+}
+</style>
