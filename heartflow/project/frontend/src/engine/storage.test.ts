@@ -270,6 +270,7 @@ describe('storage 模块 · Config 读写', () => {
       operationMode: DEFAULT_CONFIG.operationMode,
       appBrandIcon: null,
       worldShell: structuredClone(DEFAULT_CONFIG.worldShell),
+      tts: { ...DEFAULT_CONFIG.tts },
       overrideUserTouched: [],
     }
     storage.setConfig(newConfig)
@@ -326,6 +327,7 @@ describe('storage 模块 · Config 读写', () => {
       operationMode: DEFAULT_CONFIG.operationMode,
       appBrandIcon: null,
       worldShell: structuredClone(DEFAULT_CONFIG.worldShell),
+      tts: { ...DEFAULT_CONFIG.tts },
       overrideUserTouched: [],
     }
     storage.setConfig(newConfig)

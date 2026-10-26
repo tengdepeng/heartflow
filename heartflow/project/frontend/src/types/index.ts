@@ -562,6 +562,28 @@ export interface AppConfig {
    * 图片型为 data-uri 或 url；字形型为单个 emoji/字符。null = 沿用默认 ✦。
    */
   appBrandIcon: string | null
+  /** 语音合成（TTS）配置：默认 Web Speech，Breeze TTS 2 为可选本地大模型语音（需用户自跑本地服务且接受其研究/非商用许可） */
+  tts: TtsConfig
+}
+
+/** Breeze TTS 2 本地推理服务配置（可选，默认关闭） */
+export interface BreezeTtsConfig {
+  /** 本地推理服务地址；默认 http://127.0.0.1:7860 */
+  endpoint: string
+  /** 自然语言音色描述（声音设计）；中文文本配中文描述 */
+  instruction: string
+  /** CFG 强度：1=纯克隆，4=强化指令遵循（默认 4） */
+  cfgScale: number
+  /** 用户已确认接受 Breeze TTS 2 研究/非商用许可（BreezeBlue Research and Non-Commercial License） */
+  acceptedNonCommercial: boolean
+}
+
+/** 语音合成（TTS）配置单一真源 */
+export interface TtsConfig {
+  /** 当前激活 provider；默认 web-speech（浏览器内置，零依赖）。'breeze-tts2' 为可选本地大模型语音 */
+  activeProvider: 'web-speech' | 'breeze-tts2'
+  /** Breeze TTS 2 可选本地大模型语音配置 */
+  breeze: BreezeTtsConfig
 }
 
 /** 标签分类节点（树形结构） */

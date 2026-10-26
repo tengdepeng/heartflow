@@ -402,6 +402,17 @@ const DEFAULT_WORLDSHELL_CONFIG: WorldShellConfig = {
   switchTrigger: { key: 'long-press', longPressMs: 1500 },
 }
 
+/** 默认 TTS 配置：默认 Web Speech，Breeze 可选且默认关闭（需用户自跑本地服务 + 接受非商用许可） */
+export const DEFAULT_TTS_CONFIG: AppConfig['tts'] = {
+  activeProvider: 'web-speech',
+  breeze: {
+    endpoint: 'http://127.0.0.1:7860',
+    instruction: '一位温柔沉静的年轻女性，声音清晰，语气亲切自然。',
+    cfgScale: 4,
+    acceptedNonCommercial: false,
+  },
+}
+
 export const DEFAULT_CONFIG: AppConfig = {
   theme: 'dark',
   activeStylePack: 'default-gravity',
@@ -544,6 +555,8 @@ export const DEFAULT_CONFIG: AppConfig = {
   appBrandIcon: null,
   /** 世界壳（三层空间）配置单一真源 */
   worldShell: structuredClone(DEFAULT_WORLDSHELL_CONFIG),
+  /** 语音合成（TTS）配置单一真源 */
+  tts: structuredClone(DEFAULT_TTS_CONFIG),
 }
 
 /**
@@ -607,6 +620,15 @@ function ensureConfigDefaults(config: AppConfig): void {
   config.craft = {
     ...DEFAULT_CRAFT_CONFIG,
     ...(config as any).craft,
+  }
+  // TTS 配置补齐最新嵌套字段（含 acceptedNonCommercial 等 fail-closed 默认）
+  config.tts = {
+    ...DEFAULT_TTS_CONFIG,
+    ...(config as any).tts,
+    breeze: {
+      ...DEFAULT_TTS_CONFIG.breeze,
+      ...(config as any).tts?.breeze,
+    },
   }
 }
 

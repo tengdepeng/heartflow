@@ -54,6 +54,8 @@
       <h2 class="section-title">超级自定义</h2>
       <p class="section-desc">统一调校你的心流工坊环境、动效与界面显隐，打造只属于你的沉浸空间。</p>
 
+      <TtsSettingsPanel />
+
       <div class="sub-group" :class="sectionClass('bg')" :data-section="'bg'">
         <div class="sub-group__head" role="button" tabindex="0" @click="toggleSection('bg')" @keydown.enter="toggleSection('bg')" @keydown.space.prevent="toggleSection('bg')">
           <span class="sub-group__chevron">{{ openSections.bg ? '▾' : '▸' }}</span>
@@ -965,6 +967,7 @@ import FontLibraryPanel from '../components/FontLibraryPanel.vue'
 import IconPicker from '../components/IconPicker.vue'
 import DesktopIconWizard from '../components/DesktopIconWizard.vue'
 import RoomHeader from '../components/RoomHeader.vue'
+import TtsSettingsPanel from '../components/TtsSettingsPanel.vue'
 import { useConfigStore } from '../stores/config'
 import { useRoomTaxonomy } from '../modules/room-taxonomy'
 import type { GestureAction } from '../modules/gesture/contracts'

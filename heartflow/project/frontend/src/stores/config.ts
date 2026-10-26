@@ -198,6 +198,19 @@ export const useConfigStore = defineStore('config', () => {
     config.value.worldShell.floatingLayers = config.value.worldShell.floatingLayers.filter((l) => l.id !== id)
   }
 
+  /** TTS 顶层偏好（当前激活 provider） */
+  function updateTts(updates: Partial<AppConfig['tts']>) {
+    config.value.tts = { ...config.value.tts, ...updates }
+  }
+
+  /** TTS · Breeze 子配置（endpoint / 音色 / CFG / 授权） */
+  function updateTtsBreeze(updates: Partial<AppConfig['tts']['breeze']>) {
+    config.value.tts = {
+      ...config.value.tts,
+      breeze: { ...config.value.tts.breeze, ...updates },
+    }
+  }
+
   return {
     config,
     updateTheme,
@@ -225,5 +238,7 @@ export const useConfigStore = defineStore('config', () => {
     setActiveShell,
     setFloatingLayer,
     removeFloatingLayer,
+    updateTts,
+    updateTtsBreeze,
   }
 })

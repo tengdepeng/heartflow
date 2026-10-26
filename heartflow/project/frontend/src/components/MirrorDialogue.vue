@@ -61,6 +61,7 @@
 
           <div class="md-msg-body">
             <div class="md-msg-tools">
+              <button class="md-msg-tool" type="button" v-if="ttsSupported" @click="speakText(entry.text)" title="朗读">朗读</button>
               <button class="md-msg-tool" type="button" @click="copyText(entry.text, entry.id)">{{ copiedId === entry.id ? '已复制' : '复制' }}</button>
               <button v-if="entry.role === 'user'" class="md-msg-tool" type="button" @click="regenerate(entry.text, { roomId: props.activeRoomId })">重新生成</button>
             </div>
@@ -214,6 +215,7 @@ import { extractStructured } from '../modules/mirror/nl-create'
 import { formatClockTime as formatTime } from '../utils/time'
 import { ADVISOR_CONFIRM_EXECUTE_EVENT } from '../modules/operation-mode/gate'
 import { useAppearance } from '../modules/customization/useAppearance'
+import { speakText, isTtsSupported } from '../modules/tts'
 
 const props = defineProps<{
   visible: boolean
@@ -243,6 +245,9 @@ const {
 const voice = useVoiceInput()
 const voiceSupported = voice.isSupported
 const isListening = voice.isListening
+
+// ---- 语音输出（TTS 抽象层，默认 Web Speech；Breeze 等本地模型为可选扩展） ----
+const ttsSupported = isTtsSupported()
 
 function toggleVoice() {
   if (isListening.value) {

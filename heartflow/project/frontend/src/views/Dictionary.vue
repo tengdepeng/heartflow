@@ -70,6 +70,7 @@
           <div class="entry-actions">
             <button class="archive-btn" v-if="e.status !== 'archived'" @click.stop="archiveEntry(e.id)">归档</button>
             <button class="archive-btn restore-btn" v-else @click.stop="unarchiveEntry(e.id)">恢复</button>
+            <button class="tts-btn" v-if="ttsSupported" @click.stop="speakEntry(e)" :aria-label="'朗读 ' + e.word" title="朗读">🔊</button>
             <button class="del-btn" @click.stop="deleteEntry(e.id)">×</button>
           </div>
         </div>
@@ -102,6 +103,7 @@
             >
               <span class="entry-word">{{ e.word }}</span>
               <span class="entry-def-preview">{{ e.definition.slice(0, 60) }}{{ e.definition.length > 60 ? '…' : '' }}</span>
+              <button class="tts-btn tts-btn--mini" v-if="ttsSupported" @click.stop="speakEntry(e)" :aria-label="'朗读 ' + e.word" title="朗读">🔊</button>
             </div>
           </div>
         </div>
@@ -176,6 +178,7 @@
 import { ref, computed } from 'vue'
 import { getLocalDateKey } from '../utils/time'
 import { useDictionaryStore, type DictEntry } from '../stores/dictionary'
+import { speakText, isTtsSupported } from '../modules/tts'
 import RoomLayout from '../components/RoomLayout.vue'
 import EmptyState from '../components/EmptyState.vue'
 import { useViewEntrance } from '../composables/useViewEntrance'
@@ -220,6 +223,12 @@ const editTags = ref<string[]>([])
 const editTagInput = ref('')
 const importInput = ref<HTMLInputElement>()
 const expandedShelf = ref('')
+
+// 语音朗读（TTS Provider 抽象层，默认 Web Speech；Breeze 等本地模型为可选扩展）
+const ttsSupported = isTtsSupported()
+function speakEntry(e: DictEntry) {
+  speakText(`${e.word}。${e.definition}`)
+}
 
 // 7种预置暖色（根据分类名哈希分配）
 const CAT_COLORS = [
@@ -814,6 +823,31 @@ function importDict(e: Event) {
 .archive-btn.restore-btn:hover {
   border-color: rgba(var(--success-rgb), 0.2);
   color: var(--success);
+}
+
+/* 朗读按钮（TTS 抽象层接入，默认 Web Speech） */
+.tts-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-xs);
+  border: 1px solid rgba(var(--text-primary-rgb), 0.08);
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: var(--hf-f-micro);
+  cursor: pointer;
+  transition: color var(--hf-motion-md), border-color var(--hf-motion-md);
+}
+.tts-btn:hover {
+  color: var(--accent-text);
+  border-color: rgba(var(--accent-rgb), 0.2);
+}
+.tts-btn--mini {
+  flex-shrink: 0;
+  align-self: center;
+  padding: 2px 6px;
 }
 
 /* 归档切换行 */
