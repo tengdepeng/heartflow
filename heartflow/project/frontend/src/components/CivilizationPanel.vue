@@ -354,7 +354,7 @@ pickToday()
 .cv-xg-head { display: flex; gap: var(--hf-s-sm); align-items: baseline; flex-wrap: wrap; }
 .cv-xg-name { font-size: var(--hf-f-sm); font-weight: var(--hf-fw-semibold); }
 .cv-xg-mansion { font-size: var(--hf-f-xs); color: var(--cv-gold-text); }
-.cv-xg-coord { font-size: var(--hf-f-micro); color: rgba(var(--text-primary-rgb), 0.35); }
+.cv-xg-coord { font-size: var(--hf-f-micro); color: rgba(var(--text-primary-rgb), var(--cv-xg-coord-a, 0.35)); }
 .cv-xg-desc { margin: var(--hf-s-xxs) 0 0; font-size: var(--hf-f-xs); line-height: 1.7; color: var(--cv-dim); }
 
 .cv-ev, .cv-lucky, .cv-fm { display: flex; gap: var(--hf-s-sm); padding: var(--hf-s-xs) 0; border-bottom: 1px solid var(--cv-line); align-items: baseline; }
@@ -387,4 +387,14 @@ pickToday()
 .cv-detail { margin-top: var(--hf-s-sm); padding: var(--hf-s-sm); border-radius: var(--hf-r-md); background: var(--bg-surface); border: 1px solid var(--cv-line); }
 .cv-rel { list-style: none; margin: 0 0 var(--hf-s-sm); padding: 0; }
 .cv-rel li { font-size: var(--hf-f-xs); line-height: 1.8; color: var(--cv-dim); }
+
+/* W2 第十批-C：浅底对比度收编（深底逐字节不变）。
+   .cv-xg-coord 原用 rgba(var(--text-primary-rgb), 0.35) 写死 alpha，
+   浅底合成后为 rgb(173,171,168)，对底 rgb(250,249,247) 仅 2.17:1（门槛 4.5，本类 312 处违规）。
+   改为组件级令牌 --cv-xg-coord-a，fallback 仍取原值 0.35：
+   深底下该令牌未定义 ⇒ 回退 0.35 ⇒ 深底渲染逐字节不变；
+   浅底覆写 0.8 ⇒ 合成 rgb(75,71,67)，对比度约 8.75:1，达 WCAG AA。
+   覆写必须用后代选择器 [data-bg="light"] .cv-xg-coord —— data-bg 挂在 documentElement 上，
+   裸选择器 .cv-xg-coord[data-bg="light"] 会要求元素自身带 data-bg，在 scoped 编译后永不匹配。 */
+[data-bg="light"] .cv-xg-coord { --cv-xg-coord-a: 0.8; }
 </style>
