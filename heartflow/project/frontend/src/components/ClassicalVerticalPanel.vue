@@ -190,13 +190,13 @@ function removeAnnotation(id: string) {
 }
 .cv-panel-sub {
   font-size: var(--hf-f-xs);
-  color: #8a97ad;
+  color: var(--cv-panel-sub, #8a97ad);
 }
 .cv-block { margin-bottom: var(--hf-s-md); }
 .cv-block-label {
   display: block;
   font-size: var(--hf-f-xs);
-  color: #8a97ad;
+  color: var(--cv-block-label, #8a97ad);
   margin-bottom: var(--hf-s-sm);
 }
 .cv-book-list {
@@ -453,7 +453,14 @@ function removeAnnotation(id: string) {
 }
 .cv-hint {
   font-size: var(--hf-f-xs);
-  color: #7a879c;
+  color: var(--cv-hint, #7a879c);
   margin: var(--hf-s-sm) 0 0;
 }
+
+/* W2 第十批-A：浅底对比度收编（深底逐字节不变）。
+   cv-* 副文本在深底用浅 slate #8a97ad / #7a879c 高对比；浅底同值落浅卡不足 4.5:1，
+   故浅底翻深 slate #5a6678（页面底 #f5f3ee 实测 ≈5.3:1）。 */
+[data-bg="light"] .cv-panel-sub { --cv-panel-sub: #5a6678; }
+[data-bg="light"] .cv-block-label { --cv-block-label: #5a6678; }
+[data-bg="light"] .cv-hint { --cv-hint: #5a6678; }
 </style>
