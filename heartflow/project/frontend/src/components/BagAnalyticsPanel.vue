@@ -200,7 +200,7 @@ function snapGrowth() {
   justify-content: space-between;
   font-size: var(--hf-f-xs);
   letter-spacing: 2px;
-  color: rgba(var(--accent-text-rgb), 0.45);
+  color: var(--w2-bap-block-title-fg, var(--accent-text));
   margin-bottom: var(--hf-s-sm);
 }
 
@@ -214,7 +214,7 @@ function snapGrowth() {
   border-radius: var(--hf-r-md);
   border: 1px solid rgba(var(--accent-rgb), 0.15);
   background: rgba(var(--accent-rgb), 0.06);
-  color: rgba(var(--accent-text-rgb), 0.6);
+  color: var(--w2-bap-snap-btn-fg, var(--accent-text));
   cursor: pointer;
 
   min-height: var(--hf-ctrl-mini);
@@ -287,7 +287,7 @@ function snapGrowth() {
   align-items: center;
   gap: var(--hf-s-sm);
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.55);
+  color: var(--accent-text);
 }
 
 .bap-radar-icon { flex: 0 0 18px; text-align: center; }
@@ -320,7 +320,7 @@ function snapGrowth() {
   align-items: center;
   gap: var(--hf-s-sm);
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.55);
+  color: var(--accent-text);
 }
 
 .bap-pred-label { flex: 0 0 64px; }
@@ -331,7 +331,7 @@ function snapGrowth() {
 
 .bap-empty {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.35);
+  color: var(--w2-bap-empty-fg, var(--accent-text));
   margin: 0;
   line-height: 1.6;
 }
@@ -341,4 +341,16 @@ function snapGrowth() {
   .bap-health-grid { flex-direction: column; align-items: stretch; }
   .bap-health-ring { align-self: center; }
 }
+
+
+/* W2 第十批-C：浅底对比度收编（深底逐字节不变）。
+   失败类经真机探针实测浅底 ratio<4.5，改用组件级令牌 + 浅底后代选择器翻深；
+   fallback 取原值 ⇒ 深底渲染不变；覆写用 [data-bg="light"] 后代选择器（data-bg 挂 documentElement）。 */
+[data-bg="light"] .bap-block-title { --w2-bap-block-title-fg: rgba(32, 20, 123, 0.9); }
+[data-bg="light"] .bap-radar-label { color: rgba(32, 20, 123, 0.9); }
+[data-bg="light"] .bap-radar-val { color: rgba(32, 20, 123, 0.9); }
+[data-bg="light"] .bap-snap-btn { --w2-bap-snap-btn-fg: rgba(32, 20, 123, 0.9); }
+[data-bg="light"] .bap-empty { --w2-bap-empty-fg: rgba(32, 20, 123, 0.9); }
+[data-bg="light"] .bap-pred-label { color: rgba(32, 20, 123, 0.9); }
+[data-bg="light"] .bap-pred-val { color: rgba(32, 20, 123, 0.9); }
 </style>

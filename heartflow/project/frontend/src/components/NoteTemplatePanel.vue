@@ -275,7 +275,7 @@ function doDelete(id: string) {
 
 .ntp-sub {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.35);
+  color: var(--w2-ntp-sub-fg, var(--accent-text));
   letter-spacing: 1px;
 }
 
@@ -288,7 +288,7 @@ function doDelete(id: string) {
 
 .ntp-tab {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.55);
+  color: var(--w2-ntp-tab-fg, var(--accent-text));
   background: transparent;
   border: 1px solid rgba(var(--accent-rgb), 0.15);
   border-radius: var(--hf-r-xs);
@@ -326,7 +326,7 @@ function doDelete(id: string) {
   justify-content: center;
   
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.55);
+  color: var(--w2-ntp-chip-fg, var(--accent-text));
   background: transparent;
   border: 1px solid rgba(var(--accent-rgb), 0.12);
   border-radius: var(--hf-r-badge);
@@ -401,12 +401,12 @@ function doDelete(id: string) {
 
 .ntp-card-name {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.8);
+  color: var(--accent-text);
 }
 
 .ntp-card-desc {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.45);
+  color: var(--w2-ntp-card-desc-fg, var(--accent-text));
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -414,7 +414,7 @@ function doDelete(id: string) {
 
 .ntp-card-meta {
   font-size: var(--hf-f-micro);
-  color: rgba(var(--accent-text-rgb), 0.35);
+  color: var(--w2-ntp-card-meta-fg, var(--accent-text));
 }
 
 .ntp-empty {
@@ -580,4 +580,14 @@ function doDelete(id: string) {
   color: rgba(var(--accent-text-rgb), 0.7);
   letter-spacing: 1px;
 }
+
+
+/* W2 第十批-C：浅底对比度收编（深底逐字节不变）。
+   失败类经真机探针实测浅底 ratio<4.5，改用组件级令牌 + 浅底后代选择器翻深；
+   fallback 取原值 ⇒ 深底渲染不变；覆写用 [data-bg="light"] 后代选择器（data-bg 挂 documentElement）。 */
+[data-bg="light"] .ntp-sub { --w2-ntp-sub-fg: rgba(32, 20, 123, 0.9); }
+[data-bg="light"] .ntp-tab { --w2-ntp-tab-fg: rgba(32, 20, 123, 0.9); }
+[data-bg="light"] .ntp-chip { --w2-ntp-chip-fg: rgba(32, 20, 123, 0.9); }
+[data-bg="light"] .ntp-card-desc { --w2-ntp-card-desc-fg: rgba(32, 20, 123, 0.9); }
+[data-bg="light"] .ntp-card-meta { --w2-ntp-card-meta-fg: rgba(32, 20, 123, 0.9); }
 </style>
