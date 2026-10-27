@@ -114,7 +114,7 @@ const CIPHERTEXT_SOFT_LIMIT_CHARS = 4_200_000
  * 外加信封固定包裹 `{__hf_enc:1, primary, device}`。
  * 经验值 ≈ 2.67×n + ~220。仅用于容量预估，无需逐字节精确。
  */
-function estimateEnvelopeLen(plaintextChars: number): number {
+export function estimateEnvelopeLen(plaintextChars: number): number {
   const perPayload = (n: number) =>
     Math.ceil((n + 16) / 3) * 4 /* data b64 */ +
     24 /* salt 16B → base64 */ +

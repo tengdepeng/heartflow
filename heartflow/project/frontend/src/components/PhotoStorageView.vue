@@ -16,7 +16,7 @@
     <!-- 总览进度条 -->
     <div class="pd-storage-overview" :class="levelClass" data-test="pd-storage-overview">
       <div class="pd-storage-usage-row">
-        <span class="pd-storage-used" data-test="pd-storage-used">{{ formatPhotoBytes(usage.totalChars) }}</span>
+        <span class="pd-storage-used" data-test="pd-storage-used">{{ formatPhotoBytes(usedChars) }}</span>
         <span class="pd-storage-sep">/</span>
         <span class="pd-storage-budget-label" data-test="pd-storage-budget">预算 {{ formatPhotoBytes(budgetChars) }}</span>
         <span class="pd-storage-pct" data-test="pd-storage-pct">{{ Math.round(pct * 100) }}%</span>
@@ -32,14 +32,14 @@
     <!-- 分项拆解 -->
     <div class="pd-storage-breakdown" data-test="pd-storage-breakdown">
       <div class="pd-storage-segments">
-        <div class="pd-storage-seg" :style="{ width: segWidth('images') }" :title="`原图 ${formatPhotoBytes(usage.imagesChars)}`" />
-        <div class="pd-storage-seg thumb" :style="{ width: segWidth('thumbs') }" :title="`缩略图 ${formatPhotoBytes(usage.thumbsChars)}`" />
-        <div class="pd-storage-seg meta" :style="{ width: segWidth('meta') }" :title="`其它 ${formatPhotoBytes(usage.metaChars)}`" />
+        <div class="pd-storage-seg" :style="{ width: segWidth('images') }" :title="`原图 ${formatPhotoBytes(partChars('images'))}`" />
+        <div class="pd-storage-seg thumb" :style="{ width: segWidth('thumbs') }" :title="`缩略图 ${formatPhotoBytes(partChars('thumbs'))}`" />
+        <div class="pd-storage-seg meta" :style="{ width: segWidth('meta') }" :title="`其它 ${formatPhotoBytes(partChars('meta'))}`" />
       </div>
       <ul class="pd-storage-legend">
-        <li><span class="pd-storage-dot" />原图 {{ formatPhotoBytes(usage.imagesChars) }} · {{ pctOf('images') }}%</li>
-        <li><span class="pd-storage-dot thumb" />缩略图 {{ formatPhotoBytes(usage.thumbsChars) }} · {{ pctOf('thumbs') }}%</li>
-        <li><span class="pd-storage-dot meta" />其它 {{ formatPhotoBytes(usage.metaChars) }} · {{ pctOf('meta') }}%</li>
+        <li><span class="pd-storage-dot" />原图 {{ formatPhotoBytes(partChars('images')) }} · {{ pctOf('images') }}%</li>
+        <li><span class="pd-storage-dot thumb" />缩略图 {{ formatPhotoBytes(partChars('thumbs')) }} · {{ pctOf('thumbs') }}%</li>
+        <li><span class="pd-storage-dot meta" />其它 {{ formatPhotoBytes(partChars('meta')) }} · {{ pctOf('meta') }}%</li>
       </ul>
     </div>
 
@@ -98,7 +98,12 @@ import {
   formatPhotoBytes,
   type IPhotoUsageBreakdown,
 } from '../modules/anchor/photo-diary-analytics'
-import { PHOTO_SOFT_LIMIT_CHARS, type IPhotoStorageDetail } from '../modules/anchor/photo-diary'
+import {
+  PHOTO_SOFT_LIMIT_CHARS,
+  estimateEnvelopeLen,
+  type IPhotoStorageDetail,
+} from '../modules/anchor/photo-diary'
+import { encryptionActive } from '../engine/storage/unlock-state'
 
 const props = defineProps<{
   usage: IPhotoUsageBreakdown
@@ -146,10 +151,26 @@ const budgetMB = ref(readBudget())
 const budgetSaved = ref(false)
 
 const budgetChars = computed(() => Math.round(budgetMB.value * MB))
-const pct = computed(() => (budgetChars.value > 0 ? props.usage.totalChars / budgetChars.value : 1))
+
+/**
+ * 加密态 UI 容量口径对齐（P2-1）。
+ * usage.totalChars 是**明文**字符数；但 localStorage 后端加密用户的 `heartflow:storage`
+ * 落盘的是密文信封，实测膨胀 ≈2.667×。若进度条直接拿明文比预算，加密用户会在磁盘
+ * 已 ~95% 时仍显示 ~34%，与底层 canWrite 在 ~37% 拒写自相矛盾（QA 实测）。
+ * 故 UI 展示与比例一律用「密文投影」口径，与底层拦截点（PHOTO_SOFT_LIMIT_CHARS，
+ * 同量级密文字符）对齐。
+ */
+const usedChars = computed(() =>
+  encryptionActive.value ? estimateEnvelopeLen(props.usage.totalChars) : props.usage.totalChars,
+)
+/** 明→密 线性缩放因子，用于分项拆解在两种口径下都精确求和回 usedChars */
+const cipherFactor = computed(() =>
+  props.usage.totalChars > 0 ? usedChars.value / props.usage.totalChars : 1,
+)
+const pct = computed(() => (budgetChars.value > 0 ? usedChars.value / budgetChars.value : 1))
 const barWidth = computed(() => `${Math.min(100, pct.value * 100)}%`)
 
-const level = computed(() => photoUsageLevel(props.usage.totalChars, budgetChars.value))
+const level = computed(() => photoUsageLevel(usedChars.value, budgetChars.value))
 const levelLabel = computed(() => {
   switch (level.value) {
     case 'safe':
@@ -185,6 +206,11 @@ function pctOf(part: 'images' | 'thumbs' | 'meta'): string {
   if (props.usage.totalChars <= 0) return '0'
   const map = { images: props.usage.imagesChars, thumbs: props.usage.thumbsChars, meta: props.usage.metaChars }
   return Math.round((map[part] / props.usage.totalChars) * 100).toString()
+}
+/** 分项绝对字节：随密文投影口径缩放，使明细求和与总览 usedChars 一致 */
+function partChars(part: 'images' | 'thumbs' | 'meta'): number {
+  const map = { images: props.usage.imagesChars, thumbs: props.usage.thumbsChars, meta: props.usage.metaChars }
+  return Math.round(map[part] * cipherFactor.value)
 }
 
 function saveBudget() {
