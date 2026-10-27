@@ -449,4 +449,35 @@ describe('MirrorDialogue', () => {
     await btn!.trigger('click')
     expect(mockRegenerate).toHaveBeenCalledWith('开始专注 25 分钟', expect.objectContaining({}))
   })
+
+  // ---- 空态滚动守卫（回归防护）----
+  //
+  // 缺陷（真机实测，2026-10-27）：面板打开时无条件 scrollTop = scrollHeight。
+  // 空态下内容（球 + 标题 + 引导语 + 场景卡）高于 .md-messages 可视区，
+  // 滚到底会把「与镜我对话」标题与「想做点什么？」引导语整体裁出视口顶部，
+  // 裁出部分上溢进 .md-header ⇒ 引导语与标题栏文字真实压字（相交 8.6px）。
+  // 修复：空态（dialogue 为空）时 scrollTop 归 0，不追尾。
+  it('空态时不滚动到底（避免标题/引导语上溢进 header 造成压字）', async () => {
+    dialogueRef.value = []
+    // ⚠️ 必须以 visible=false 挂载后再置 true：watch(() => props.visible) 只在值变化时触发
+    const wrapper = await getWrapper(false)
+    await wrapper.setProps({ visible: true })
+    const list = wrapper.find('.md-messages').element as HTMLElement
+    // 模拟真实浏览器：内容高于容器时 scrollHeight > clientHeight
+    Object.defineProperty(list, 'scrollHeight', { value: 800, configurable: true })
+    Object.defineProperty(list, 'clientHeight', { value: 360, configurable: true })
+    await new Promise((r) => setTimeout(r, 0))
+    expect(list.scrollTop).toBe(0)
+  })
+
+  it('有对话时仍滚动到底（追最新消息）', async () => {
+    dialogueRef.value = [makeUserEntry(), makeMirrorEntry()]
+    const wrapper = await getWrapper(false)
+    await wrapper.setProps({ visible: true })
+    const list = wrapper.find('.md-messages').element as HTMLElement
+    Object.defineProperty(list, 'scrollHeight', { value: 800, configurable: true })
+    Object.defineProperty(list, 'clientHeight', { value: 360, configurable: true })
+    await new Promise((r) => setTimeout(r, 0))
+    expect(list.scrollTop).toBe(800)
+  })
 })

@@ -325,9 +325,17 @@ const sceneGroups = computed(() => {
 // ---- 自动滚动到底部 ----
 async function scrollToBottom() {
   await nextTick()
-  if (messageListRef.value) {
-    messageListRef.value.scrollTop = messageListRef.value.scrollHeight
+  const el = messageListRef.value
+  if (!el) return
+  // ⚠️ 空态（尚无对话）时不可滚到底：空态内容（球 + 标题 + 引导语 + 场景卡列表）高于
+  //    可视区，滚到底会把「与镜我对话」标题与「想做点什么？」引导语整体裁出视口顶部，
+  //    裁出部分上溢进 .md-header 区域 ⇒ 引导语与标题栏文字重叠（真机实测相交 8.6px）。
+  //    空态本无新消息要追，故回到顶部；场景卡过多时由用户自行滚动查看。
+  if (dialogue.value.length === 0) {
+    el.scrollTop = 0
+    return
   }
+  el.scrollTop = el.scrollHeight
 }
 
 watch(() => dialogue.value.length, () => {
