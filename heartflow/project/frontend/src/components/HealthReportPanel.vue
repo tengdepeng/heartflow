@@ -302,5 +302,5 @@ function formatRange(range: { start: string; end: string }): string {
    失败类经真机探针实测浅底 ratio<4.5 且底色 lum<0.6（深底深字/中灰底深字），
    改用组件级令牌 + 浅底后代选择器调整文字；fallback 取原值 ⇒ 深底渲染不变；
    覆写用 [data-bg="light"] 后代选择器（data-bg 挂 documentElement）。 */
-[data-bg="light"] .hrp-period { --w2-hrp-period-fg: rgb(40, 40, 40); }
+[data-bg="light"] .hrp-period { --w2-hrp-period-fg: rgb(40,40,40); }
 </style>

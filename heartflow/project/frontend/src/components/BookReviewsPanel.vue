@@ -320,11 +320,11 @@ onMounted(() => {
   cursor: pointer;
   transition: all var(--hf-motion-md);
 }
-.brv-tab:hover { color: rgba(255, 246, 230, 0.8); }
+.brv-tab:hover { color: var(--w2-brv-tab-fg, rgba(255, 246, 230, 0.8)); }
 .brv-tab.is-active {
   background: rgba(138, 122, 106, 0.14);
   border-color: rgba(138, 122, 106, 0.3);
-  color: #b8a088;
+  color: var(--w2-brv-tab-fg, #b8a088);
 }
 
 .brv-body { display: flex; flex-direction: column; gap: var(--hf-s-md); }
@@ -454,7 +454,7 @@ onMounted(() => {
 [data-bg="light"] .brv-title { --w2-brv-title-fg: rgb(255, 255, 255); }
 [data-bg="light"] .brv-sub { --w2-brv-sub-fg: rgb(255, 255, 255); }
 [data-bg="light"] .brv-count { --w2-brv-count-fg: rgb(255, 255, 255); }
-[data-bg="light"] .brv-tab { --w2-brv-tab-fg: rgb(255, 255, 255); }
+[data-bg="light"] .brv-tab { --w2-brv-tab-fg: rgb(60,52,40); }
 [data-bg="light"] .brv-block-label { --w2-brv-block-label-fg: rgb(255, 255, 255); }
 [data-bg="light"] .brv-toggle { --w2-brv-toggle-fg: rgb(255, 255, 255); }
 [data-bg="light"] .brv-empty { --w2-brv-empty-fg: rgb(255, 255, 255); }

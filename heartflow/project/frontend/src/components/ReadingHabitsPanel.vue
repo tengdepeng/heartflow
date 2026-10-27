@@ -220,7 +220,7 @@ function priorityLabel(p: string) {
 .rhp-btn-primary {
   background: rgba(138, 154, 122, 0.18);
   border-color: rgba(138, 154, 122, 0.35);
-  color: #b8c4a0;
+  color: var(--w2-rhp-btn-fg, #b8c4a0);
 }
 .rhp-btn-sm {
   display: inline-flex;
@@ -229,7 +229,7 @@ function priorityLabel(p: string) {
    padding: var(--hf-s-xs) var(--hf-s-sm); font-size: var(--hf-f-xs); 
   min-height: var(--hf-ctrl-mini);
 }
-.rhp-btn-del:hover { border-color: rgba(196, 106, 90, 0.35); color: #e0a090; }
+.rhp-btn-del:hover { border-color: rgba(196, 106, 90, 0.35); color: var(--w2-rhp-btn-fg, #e0a090); }
 .rhp-list {
   list-style: none;
   margin: 0;
@@ -347,5 +347,5 @@ function priorityLabel(p: string) {
    改用组件级令牌 + 浅底后代选择器调整文字；fallback 取原值 ⇒ 深底渲染不变；
    覆写用 [data-bg="light"] 后代选择器（data-bg 挂 documentElement）。 */
 [data-bg="light"] .rhp-panel-sub { --w2-rhp-panel-sub-fg: rgba(31, 27, 22, 1.00); }
-[data-bg="light"] .rhp-btn { --w2-rhp-btn-fg: rgb(70, 74, 61); }
+[data-bg="light"] .rhp-btn { --w2-rhp-btn-fg: rgb(40,44,55); }
 </style>

@@ -190,19 +190,19 @@ function gapWidth(g: { gapSize: number }): string {
 }
 
 .sgp-badge-neutral {
-  color: var(--text-secondary);
+  color: var(--w2-sgp-badge-fg, var(--text-secondary));
   border-color: rgba(var(--accent-rgb), 0.18);
   background: rgba(var(--accent-rgb), 0.06);
 }
 
 .sgp-badge-warn {
-  color: var(--warning);
+  color: var(--w2-sgp-badge-fg, var(--warning));
   border-color: rgba(240, 192, 64, 0.3);
   background: rgba(240, 192, 64, 0.08);
 }
 
 .sgp-badge-positive {
-  color: #8a9a7a;
+  color: var(--w2-sgp-badge-fg, #8a9a7a);
   border-color: rgba(138, 154, 122, 0.3);
   background: rgba(138, 154, 122, 0.08);
 }
@@ -475,6 +475,6 @@ function gapWidth(g: { gapSize: number }): string {
    失败类经真机探针实测浅底 ratio<4.5 且底色 lum<0.6（深底深字/中灰底深字），
    改用组件级令牌 + 浅底后代选择器调整文字；fallback 取原值 ⇒ 深底渲染不变；
    覆写用 [data-bg="light"] 后代选择器（data-bg 挂 documentElement）。 */
-[data-bg="light"] .sgp-badge { --w2-sgp-badge-fg: rgba(31, 27, 22, 1.00); }
+[data-bg="light"] .sgp-badge { --w2-sgp-badge-fg: rgba(31,27,22,1.00); }
 [data-bg="light"] .sgp-empty { --w2-sgp-empty-fg: rgba(31, 27, 22, 1.00); }
 </style>

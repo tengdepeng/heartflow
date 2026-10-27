@@ -175,7 +175,7 @@ onMounted(() => {
 
 .rfl-badge-low {
   background: rgba(196, 106, 90, 0.22);
-  color: #c46a5a;
+  color: var(--w2-rfl-badge-fg, #c46a5a);
 }
 
 .rfl-block {
@@ -319,9 +319,9 @@ onMounted(() => {
    失败类经真机探针实测浅底 ratio<4.5 且底色 lum<0.6（深底深字/中灰底深字），
    改用组件级令牌 + 浅底后代选择器调整文字；fallback 取原值 ⇒ 深底渲染不变；
    覆写用 [data-bg="light"] 后代选择器（data-bg 挂 documentElement）。 */
-[data-bg="light"] .rfl-sub { --w2-rfl-sub-fg: rgb(216, 232, 216); }
-[data-bg="light"] .rfl-badge { --w2-rfl-badge-fg: rgb(204, 127, 113); }
-[data-bg="light"] .rfl-hint { --w2-rfl-hint-fg: rgb(236, 244, 236); }
-[data-bg="light"] .rfl-field-label { --w2-rfl-field-label-fg: rgb(216, 232, 216); }
-[data-bg="light"] .rfl-empty { --w2-rfl-empty-fg: rgb(236, 244, 236); }
+[data-bg="light"] .rfl-sub { --w2-rfl-sub-fg: rgb(45,62,48); opacity: 1; }
+[data-bg="light"] .rfl-badge { --w2-rfl-badge-fg: rgb(45,62,48); }
+[data-bg="light"] .rfl-hint { --w2-rfl-hint-fg: rgb(45,62,48); opacity: 1; }
+[data-bg="light"] .rfl-field-label { --w2-rfl-field-label-fg: rgb(45,62,48); opacity: 1; }
+[data-bg="light"] .rfl-empty { --w2-rfl-empty-fg: rgb(45,62,48); opacity: 1; }
 </style>

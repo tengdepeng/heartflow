@@ -226,11 +226,11 @@ onMounted(() => {
   cursor: pointer;
   transition: all var(--hf-motion-md);
 }
-.brp-tab:hover { color: rgba(255, 246, 230, 0.8); }
+.brp-tab:hover { color: var(--w2-brp-tab-fg, rgba(255, 246, 230, 0.8)); }
 .brp-tab.is-active {
   background: rgba(138, 122, 106, 0.14);
   border-color: rgba(138, 122, 106, 0.3);
-  color: #b8a088;
+  color: var(--w2-brp-tab-fg, #b8a088);
 }
 
 .brp-body { display: flex; flex-direction: column; gap: var(--hf-s-md); }
@@ -307,7 +307,7 @@ onMounted(() => {
    覆写用 [data-bg="light"] 后代选择器（data-bg 挂 documentElement）。 */
 [data-bg="light"] .brp-title { --w2-brp-title-fg: rgb(255, 255, 255); }
 [data-bg="light"] .brp-sub { --w2-brp-sub-fg: rgb(255, 255, 255); }
-[data-bg="light"] .brp-tab { --w2-brp-tab-fg: rgb(255, 255, 255); }
+[data-bg="light"] .brp-tab { --w2-brp-tab-fg: rgb(60,52,40); }
 [data-bg="light"] .brp-hint { --w2-brp-hint-fg: rgb(255, 255, 255); }
 [data-bg="light"] .brp-empty { --w2-brp-empty-fg: rgb(255, 255, 255); }
 </style>

@@ -2129,12 +2129,12 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
 }
 .filter-pill:hover {
   background: rgba(var(--bg-card-hover-rgb), 0.5);
-  color: rgba(var(--text-primary-rgb), 0.65);
+  color: var(--w2-filter-pill-fg, rgba(var(--text-primary-rgb), 0.65));
   border-color: rgba(var(--accent-rgb), 0.12);
 }
 .filter-pill.active {
   background: rgba(var(--bg-card-rgb), 0.5);
-  color: rgba(var(--text-primary-rgb), 0.85);
+  color: var(--w2-filter-pill-fg, rgba(var(--text-primary-rgb), 0.85));
   border-color: rgba(var(--accent-rgb), 0.2);
   box-shadow: 0 0 8px rgba(var(--accent-rgb), 0.03);
 }
@@ -4043,7 +4043,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
    失败类经真机探针实测浅底 ratio<4.5 且底色 lum<0.6（深底深字/中灰底深字），
    改用组件级令牌 + 浅底后代选择器调整文字；fallback 取原值 ⇒ 深底渲染不变；
    覆写用 [data-bg="light"] 后代选择器（data-bg 挂 documentElement）。 */
-[data-bg="light"] .filter-pill { --w2-filter-pill-fg: rgba(31, 27, 22, 1.00); }
-[data-bg="light"] .lod-level { --w2-lod-level-fg: rgba(42, 60, 48, 1.00); }
+[data-bg="light"] .filter-pill { --w2-filter-pill-fg: rgba(31,27,22,1.00); }
+[data-bg="light"] .lod-level { --w2-lod-level-fg: rgba(20,38,28,1.00); opacity: 1; }
 [data-bg="light"] .yp-toggle { --w2-yp-toggle-fg: rgba(31, 27, 22, 0.98); }
 </style>

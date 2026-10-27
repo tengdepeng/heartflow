@@ -523,7 +523,7 @@ watch(recommendedId, (id) => {
    失败类经真机探针实测浅底 ratio<4.5 且底色 lum<0.6（深底深字/中灰底深字），
    改用组件级令牌 + 浅底后代选择器调整文字；fallback 取原值 ⇒ 深底渲染不变；
    覆写用 [data-bg="light"] 后代选择器（data-bg 挂 documentElement）。 */
-[data-bg="light"] .panel-title { --w2-panel-title-fg: rgb(177, 175, 173); }
-[data-bg="light"] .cat-tab { --w2-cat-tab-fg: rgb(183, 179, 244); }
-[data-bg="light"] .panel-subtitle { --w2-panel-subtitle-fg: rgb(172, 176, 183); }
+[data-bg="light"] .panel-title { --w2-panel-title-fg: rgb(40,38,36); }
+[data-bg="light"] .cat-tab { --w2-cat-tab-fg: rgb(45,45,55); }
+[data-bg="light"] .panel-subtitle { --w2-panel-subtitle-fg: rgb(45,48,55); }
 </style>

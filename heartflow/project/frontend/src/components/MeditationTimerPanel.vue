@@ -305,7 +305,7 @@ function onSelectType(t: MeditationType) {
 }
 .mt-dur-btn:hover {
   border-color: rgba(var(--accent-rgb, 200, 180, 140), 0.3);
-  color: rgba(var(--hf-ink-white-rgb), 0.9);
+  color: var(--w2-mt-dur-btn-fg, rgba(var(--hf-ink-white-rgb), 0.9));
 }
 .mt-dur-btn.active {
   background: rgba(var(--accent-rgb, 200, 180, 140), 0.2);
@@ -402,7 +402,7 @@ function onSelectType(t: MeditationType) {
 .mt-btn-ghost {
   background: var(--hf-overlay-white-2);
   border-color: var(--hf-overlay-white-6);
-  color: rgba(var(--hf-ink-white-rgb), 0.65);
+  color: var(--w2-mt-btn-fg, rgba(var(--hf-ink-white-rgb), 0.65));
 }
 .mt-btn-ghost:hover {
   background: var(--hf-overlay-white-6);
@@ -541,7 +541,7 @@ function onSelectType(t: MeditationType) {
    覆写用 [data-bg="light"] 后代选择器（data-bg 挂 documentElement）。 */
 [data-bg="light"] .mt-type-name { --w2-mt-type-name-fg: rgba(31, 27, 22, 0.96); }
 [data-bg="light"] .mt-duration-label { --w2-mt-duration-label-fg: rgba(31, 27, 22, 1.00); }
-[data-bg="light"] .mt-dur-btn { --w2-mt-dur-btn-fg: rgb(32, 20, 123); }
+[data-bg="light"] .mt-dur-btn { --w2-mt-dur-btn-fg: rgb(32,20,123); }
 [data-bg="light"] .mt-state-label { --w2-mt-state-label-fg: rgba(31, 27, 22, 1.00); }
-[data-bg="light"] .mt-btn { --w2-mt-btn-fg: rgb(26, 16, 100); }
+[data-bg="light"] .mt-btn { --w2-mt-btn-fg: rgb(26,16,100); }
 </style>

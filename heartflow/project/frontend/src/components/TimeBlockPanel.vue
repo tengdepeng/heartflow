@@ -1290,7 +1290,7 @@ function blockTimeLabel(b: { startMin: number; durationMin: number }): string {
    改用组件级令牌 + 浅底后代选择器调整文字；fallback 取原值 ⇒ 深底渲染不变；
    覆写用 [data-bg="light"] 后代选择器（data-bg 挂 documentElement）。 */
 [data-bg="light"] .tbp-sub { --w2-tbp-sub-fg: rgba(31, 27, 22, 1.00); }
-[data-bg="light"] .tbp-mode { --w2-tbp-mode-fg: rgb(11, 7, 41); }
+[data-bg="light"] .tbp-mode { --w2-tbp-mode-fg: rgb(11,7,41); }
 [data-bg="light"] .tbp-today { --w2-tbp-today-fg: rgb(22, 13, 83); }
 [data-bg="light"] .tbp-empty { --w2-tbp-empty-fg: rgba(31, 27, 22, 1.00); }
 [data-bg="light"] .tbp-gridlabel { --w2-tbp-gridlabel-fg: rgba(32, 20, 123, 1.00); }

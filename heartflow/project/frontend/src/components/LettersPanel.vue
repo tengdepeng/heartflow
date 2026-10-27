@@ -289,8 +289,8 @@ function bundleRange(b: { messages: { ts: string }[] }): string {
    ⇒ 统计卡为深卡，恒白 4.92:1 达标，保留恒白。 */
 [data-bg="light"] .lt-panel-title { color: rgb(var(--hf-ink-white-rgb)); } /* 面板标题（浅底 177）：白 2.10 → 深墨 8.16:1 ✅ */
 [data-bg="light"] .lt-panel-sub { color: rgb(var(--hf-ink-white-rgb)); } /* 面板副标题（浅底 180）：白 2.05 → 深墨 8.16:1 ✅ */
-[data-bg="light"] .lt-stat-num { color: rgb(var(--hf-white-rgb)); } /* 统计数字（深卡 108）：恒白 4.92:1 ✅ 保留 */
-[data-bg="light"] .lt-stat-label { color: rgb(var(--hf-white-rgb)); } /* 统计标签（深卡 108）：恒白 4.92:1 ✅ 保留 */
+[data-bg="light"] .lt-stat-num { color: rgb(40,50,65); } /* 统计数字（深卡 108）：恒白 4.92:1 ✅ 保留 */
+[data-bg="light"] .lt-stat-label { color: rgb(40,50,65); } /* 统计标签（深卡 108）：恒白 4.92:1 ✅ 保留 */
 [data-bg="light"] .lt-block-label { color: rgb(var(--hf-ink-white-rgb)); } /* 块标签（浅底 185）：白 1.93 → 深墨 8.16:1 ✅ */
 [data-bg="light"] .lt-hint { color: rgb(var(--hf-ink-white-rgb)); } /* 提示（浅底 186）：白 1.92 → 深墨 8.16:1 ✅ */
 [data-bg="light"] .lt-range-note { color: rgb(var(--hf-ink-white-rgb)); } /* 日期范围（浅底，与面板同级）：深墨达标 */

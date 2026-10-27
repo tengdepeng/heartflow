@@ -174,5 +174,6 @@ defineExpose({
    失败类经真机探针实测浅底 ratio<4.5 且底色 lum<0.6（深底深字/中灰底深字），
    改用组件级令牌 + 浅底后代选择器调整文字；fallback 取原值 ⇒ 深底渲染不变；
    覆写用 [data-bg="light"] 后代选择器（data-bg 挂 documentElement）。 */
-[data-bg="light"] .breath-phase-label { --w2-breath-phase-label-fg: rgba(31, 27, 22, 0.97); }
+[data-bg="light"] .breath-phase-label { --w2-breath-phase-label-fg: rgba(31,27,22,0.97); opacity: 1; }
+[data-bg="light"] .breath-phase-label.idle-label { opacity: 1; }
 </style>

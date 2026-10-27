@@ -339,13 +339,13 @@ async function onRecord(): Promise<void> {
 
 .rqp-freq-badge--insufficient {
   background: rgba(196, 106, 90, 0.16);
-  color: #c46a5a;
+  color: var(--w2-rqp-freq-badge-fg, #c46a5a);
   border-color: rgba(196, 106, 90, 0.35);
 }
 
 .rqp-freq-badge--excellent {
   background: rgba(138, 154, 122, 0.2);
-  color: #8a9a7a;
+  color: var(--w2-rqp-freq-badge-fg, #8a9a7a);
   border-color: rgba(138, 154, 122, 0.4);
 }
 
@@ -483,5 +483,5 @@ async function onRecord(): Promise<void> {
    失败类经真机探针实测浅底 ratio<4.5 且底色 lum<0.6（深底深字/中灰底深字），
    改用组件级令牌 + 浅底后代选择器调整文字；fallback 取原值 ⇒ 深底渲染不变；
    覆写用 [data-bg="light"] 后代选择器（data-bg 挂 documentElement）。 */
-[data-bg="light"] .rqp-freq-badge { --w2-rqp-freq-badge-fg: rgb(201, 118, 103); }
+[data-bg="light"] .rqp-freq-badge { --w2-rqp-freq-badge-fg: rgb(60,70,55); }
 </style>
