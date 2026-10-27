@@ -85,6 +85,13 @@
     <!-- 统一房间头 + 统一内容区（RoomLayout） -->
     <RoomLayout title="岁时阁" kicker="岁时有序，仪式长存" align="center" data-enter>
 
+    <!-- 今日历面速览：把「七曜 / 二十八宿」作为每日联动卡挂到岁时阁顶部，
+         复用 useLuminary()（跨房 composable），证明黄历核心字段可作为共享时序数据被其他房间消费。
+         详情面板的「值宿双体系对照」仍保留，此处只放速览。 -->
+    <section data-enter class="sr-daily" aria-label="今日历面速览">
+      <DailyAlmanacChip />
+    </section>
+
     <!-- 统计概览 -->
     <section data-enter class="sr-stats-section">
       <div class="sr-stats-row">
@@ -429,6 +436,7 @@ import { getKV } from '../engine/storage/kv'
 import { seasonalMoodOf } from '../modules/almanac/seasonal-mood'
 import AlmanacGlossaryPanel from '../components/AlmanacGlossaryPanel.vue'
 import SolarTermPanel from '../components/SolarTermPanel.vue'
+import DailyAlmanacChip from '../components/DailyAlmanacChip.vue'
 
 // ---- 模块化 composables ----
 const { entranceRef, entranceClass } = useViewEntrance()
@@ -752,6 +760,13 @@ const srStats = srCtx.stats
 /* 统计概览 */
 .sr-stats-section {
   margin-bottom: var(--hf-s-2xl);
+  position: relative;
+  z-index: var(--hf-z-raised);
+}
+
+/* 今日历面速览：放在房间头与统计区之间，独立 section 不侵入任何既有块 */
+.sr-daily {
+  margin: 0 0 var(--hf-s-lg);
   position: relative;
   z-index: var(--hf-z-raised);
 }

@@ -94,6 +94,14 @@ const showBazi = ref(true)
 const showFestival = ref(true)
 
 /**
+ * 超级自定义：二十八宿值日（月格逐日显示，复用详情同款的体系 A 宿值）。
+ * 默认展开 —— 七曜/宿本就是黄历核心字段，与「干支」同列；可关、持久化、零强制。
+ * 注：详情面板仍有完整「二十八宿 + 双体系对照」，此处只在月格铺一行速览，点击前即可见。
+ */
+const showMansion = ref(getKV<boolean>('hf:almanac:mansion', true))
+watch(showMansion, (v) => setKV('hf:almanac:mansion', v))
+
+/**
  * 超级自定义：中式氛围（暗底墨韵 · 朱砂点睛 · 描金辅）。
  * 默认开启 —— 用户已确认该视觉方向；关闭则回退到中性原样式（零强制）。
  * 仅经 .ac-traditional 门控消费 --hf-c-* 令牌，不写死任何外观。
@@ -310,6 +318,7 @@ watch([year, month], () => {
       <label class="ac-opt"><input v-model="showYiJi" type="checkbox" />宜忌</label>
       <label class="ac-opt"><input v-model="showMoon" type="checkbox" data-test="ac-opt-moon" />月相</label>
       <label class="ac-opt"><input v-model="showTerm" type="checkbox" data-test="ac-opt-term" />节气</label>
+      <label class="ac-opt"><input v-model="showMansion" type="checkbox" data-test="ac-opt-mansion" />值宿</label>
       <label class="ac-opt"><input v-model="showMansionDual" type="checkbox" data-test="ac-opt-mansion-dual" />值宿异说</label>
       <label class="ac-opt"><input v-model="showCompass" type="checkbox" data-test="ac-opt-compass" />方位罗盘</label>
       <label class="ac-opt"><input v-model="showShensha" type="checkbox" data-test="ac-opt-shensha" />神煞</label>
@@ -375,6 +384,7 @@ watch([year, month], () => {
             <span class="ac-cell-day">{{ c.day }}</span>
             <span v-if="showLunar" class="ac-cell-lunar">{{ c.lunarDayLabel }}</span>
             <span v-if="showGanZhi" class="ac-cell-gz">{{ c.ganzhi }}</span>
+            <span v-if="showMansion" class="ac-cell-mansion" :title="`值宿 ${c.mansionDual.formula}`">{{ c.mansionDual.formula }}</span>
             <span v-if="showTerm && c.isTermDay" class="ac-cell-term" :title="`交节 · ${c.term?.rangeText}`">{{ c.term?.name }}</span>
             <span
               v-if="showFestival && c.festivals.length"
@@ -736,8 +746,11 @@ watch([year, month], () => {
      的 9px 小字，而干支（.ac-cell-gz）是流内最后一行——格子内容撑满时两者会压字
      （真机实测「国庆/万圣夜/药师诞」3 格各相交 4.8px）。
      内容区 = 64 - 4(top) - 12(bottom) = 48px，与改造前的 56 - 4 - 4 = 48px 完全相等，
-     故正文排版零变化，只是格子外框增高 8px 把角标让出来。 */
-  min-height: 64px;
+     故正文排版零变化，只是格子外框增高 8px 把角标让出来。
+     ⚠️ 新增「值宿」速览行后，宽屏流内变为 日/农历/干支/值宿 共 4 行（约 57.6px），
+     故 min-height 由 64 抬到 78（内容区 62px ≥ 57.6px，留 ~4px 余量），确保值宿行不侵入
+     底部 12px 节日角标预留位 ⇒ 零重叠；窄屏干支隐去，流内仍为 3 行，min-height 维持 48。 */
+  min-height: 78px;
   padding: var(--hf-s-xs) var(--hf-s-xs) 12px;
   border-radius: var(--hf-r-md);
   border: 1px solid transparent;
@@ -916,6 +929,9 @@ watch([year, month], () => {
 .ac-cell-day { font-size: var(--hf-f-base); font-weight: 500; line-height: 1.2; white-space: nowrap; }
 .ac-cell-lunar { font-size: 10px; color: var(--ac-dim); line-height: 1.2; white-space: nowrap; }
 .ac-cell-gz { font-size: 10px; color: rgba(232, 224, 216, 0.45); line-height: 1.2; white-space: nowrap; }
+/* 值宿（二十八宿值日）：月格速览行，9px 小字与干支同列；点击前即可见，完整双体系在详情。
+   窄屏（<719px）干支已隐，此处随同为第 3 行，不影响底部节日角标预留位（12px）⇒ 零重叠。 */
+.ac-cell-mansion { font-size: 9px; color: rgba(232, 224, 216, 0.4); line-height: 1.2; white-space: nowrap; }
 /* 黄道标记：仅一枚淡点，不写吉凶字样。
    淡点显隐另受弹性条款 almanac:neutral 门控（默认关闭→保留淡点，与改造前一致零变化；
    用户在宪法面板开启→隐去淡点，只呈现不评判）。 */
