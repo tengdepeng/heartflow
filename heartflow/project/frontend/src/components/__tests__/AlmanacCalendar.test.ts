@@ -717,7 +717,13 @@ describe('近期节日横条', () => {
 
   it('近期节日按日期升序', () => {
     const w = mountCal()
-    const dates = w.findAll('.ac-upcoming-item').map((b) => b.find('.ac-upcoming-date').text())
+    // ⚠️ 必须用 title 里的**完整 YYYY-MM-DD** 判升序，不能用 .ac-upcoming-date 文本：
+    //    该文本只有 MM-DD，跨年（如 12-24 → 次年 01-01）时 MM-DD 字符串排序会把
+    //    '01-01' 排到 '12-24' 之前 ⇒ 每年 12 月必然假红。
+    //    组件本身排序是对的（nextFestivals 按完整 dateKey 升序），错的是断言方法。
+    const dates = w.findAll('.ac-upcoming-item').map((b) => (b.attributes('title') ?? '').slice(0, 10))
+    expect(dates.length).toBe(3)
+    expect(dates.every((d) => /^\d{4}-\d{2}-\d{2}$/.test(d))).toBe(true)
     expect([...dates].sort()).toEqual(dates)
   })
 

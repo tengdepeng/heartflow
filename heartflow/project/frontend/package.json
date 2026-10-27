@@ -10,6 +10,7 @@
     "preview": "vite preview --host",
     "test": "vitest run",
     "test:watch": "vitest",
+    "test:date-shift": "node scripts/gates/check-date-shift.mjs",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "check:circular": "node scripts/gates/check-circular-deps.mjs",

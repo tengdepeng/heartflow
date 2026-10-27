@@ -7,6 +7,7 @@ import { describe, expect, it, vi, beforeEach } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { nextTick } from 'vue'
 import { setActivePinia, createPinia } from 'pinia'
+import { getLocalDateKey } from '../../utils/time'
 
 const CATEGORIES_KEY = 'bag:categories'
 const TREND_KEY = 'hf:bag:growth_trend'
@@ -149,11 +150,20 @@ function makeCategories(): any[] {
   ]
 }
 
-/** 两日点趋势：日增长率 (51-45)/30 = 0.2/天 */
+/**
+ * 两日点趋势：日增长率 (51-45)/30 = 0.2/天
+ * ⚠️ 日期必须是**相对今天**的（-60 / -30 天），不能写死绝对日期：
+ *    面板只渲染「近 90 天」窗口内的点（bag-analytics.getGrowthTrend(90)，
+ *    cutoff = 今天 - 90 天），写死的绝对日期会随日历推移滑出窗口 ⇒
+ *    趋势行消失、断言假红（实测墙上时钟 +45 天即炸）。
+ *    两点仍间隔 30 天 ⇒ dailyGrowthRate 恒为 0.2 ⇒ 预测 275/75 天不变。
+ *    日期用本地日键（getLocalDateKey），与组件 cutoff 同一把尺子（禁 UTC）。
+ */
 function makeTrend(): any[] {
+  const dayKey = (daysAgo: number) => getLocalDateKey(new Date(Date.now() - daysAgo * 86_400_000))
   return [
-    { date: '2026-08-21', totalProficiency: 315, avgProficiency: 45, newItems: 10, masteredItems: 0 },
-    { date: '2026-09-20', totalProficiency: 357, avgProficiency: 51, newItems: 17, masteredItems: 1 },
+    { date: dayKey(60), totalProficiency: 315, avgProficiency: 45, newItems: 10, masteredItems: 0 },
+    { date: dayKey(30), totalProficiency: 357, avgProficiency: 51, newItems: 17, masteredItems: 1 },
   ]
 }
 

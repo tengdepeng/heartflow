@@ -96,6 +96,21 @@ function seedLightData(options: { meditations?: any[]; releases?: any[] } = {}) 
   }
 }
 
+/**
+ * 相对今天的 ISO 时间戳（days 天前）。
+ * ⚠️ 自动归档阈值 90 天是相对**真实今天**判定的（auto-archive.selectInactive →
+ *    daysSince(iso, now)），故种子日期必须相对今天，不能写死绝对日期：
+ *    写死的「近期项」会随日历推移滑过 90 天阈值变成超期项 ⇒ 归档条数变、断言假红
+ *    （实测墙上时钟 +45 天即炸：2026-09-10 的项滑过阈值，归档数 3 → 4）。
+ */
+function daysAgoIso(days: number): string {
+  return new Date(Date.now() - days * 86_400_000).toISOString()
+}
+/** 相对今天的 YYYY-MM-DD（配合 daysAgoIso 使用） */
+function daysAgoDate(days: number): string {
+  return daysAgoIso(days).slice(0, 10)
+}
+
 async function getWrapper() {
   const { default: Archive } = await import('../Archive.vue')
   return mount(Archive, {
@@ -279,11 +294,11 @@ describe('Archive 数据档案馆视图', () => {
   it('自动归档台触发一轮归档：门控关闭时零动作（skipped）', async () => {
     mockIsTargetActive.mockReturnValue(false)
     seedLightData({
-      meditations: [{ id: 'm1', type: 'breath', duration: 10, date: '2026-01-01', timestamp: '2026-01-01T00:00:00Z', archived: false }],
-      releases: [{ id: 'r1', content: '旧释怀', method: 'write', date: '2026-01-01' }],
+      meditations: [{ id: 'm1', type: 'breath', duration: 10, date: daysAgoDate(200), timestamp: daysAgoIso(200), archived: false }],
+      releases: [{ id: 'r1', content: '旧释怀', method: 'write', date: daysAgoDate(200) }],
     })
     mockGetNotes.mockReturnValue([
-      { id: 'n1', title: '旧笔记', content: '', tags: [], createdAt: '2026-01-01', updatedAt: '2026-01-01' },
+      { id: 'n1', title: '旧笔记', content: '', tags: [], createdAt: daysAgoIso(200), updatedAt: daysAgoIso(200) },
     ] as any)
     const wrapper = await getWrapper()
     const runBtn = wrapper.find('.aap-run-btn')
@@ -299,17 +314,17 @@ describe('Archive 数据档案馆视图', () => {
     mockIsTargetActive.mockReturnValue(true)
     seedLightData({
       meditations: [
-        { id: 'm1', type: 'breath', duration: 10, stateBefore: '', stateAfter: '', date: '2026-01-01', timestamp: '2026-01-01T00:00:00Z', archived: false },
-        { id: 'm2', type: 'silent', duration: 20, stateBefore: '', stateAfter: '', date: '2026-09-10', timestamp: '2026-09-10T00:00:00Z', archived: false },
+        { id: 'm1', type: 'breath', duration: 10, stateBefore: '', stateAfter: '', date: daysAgoDate(200), timestamp: daysAgoIso(200), archived: false },
+        { id: 'm2', type: 'silent', duration: 20, stateBefore: '', stateAfter: '', date: daysAgoDate(10), timestamp: daysAgoIso(10), archived: false },
       ],
-      releases: [{ id: 'r1', content: '旧释怀', method: 'write', date: '2026-01-01' }],
+      releases: [{ id: 'r1', content: '旧释怀', method: 'write', date: daysAgoDate(200) }],
     })
     mockGetNotes.mockReturnValue([
-      { id: 'n1', title: '旧笔记', content: '', tags: [], createdAt: '2026-01-01', updatedAt: '2026-01-01' },
+      { id: 'n1', title: '旧笔记', content: '', tags: [], createdAt: daysAgoIso(200), updatedAt: daysAgoIso(200) },
     ] as any)
     const wrapper = await getWrapper()
     await wrapper.find('.aap-run-btn').trigger('click')
-    // 归档汇总：m1（超阈值）+ r1（超阈值）+ n1（超阈值）= 3 条
+    // 归档汇总：m1（超阈值）+ r1（超阈值）+ n1（超阈值）= 3 条；m2（10 天前）未超阈值不动
     expect(wrapper.text()).toContain('归档 3 条')
     expect(wrapper.text()).toContain('已归档 · 可还原')
     expect(wrapper.text()).toContain('呼吸')
@@ -321,7 +336,7 @@ describe('Archive 数据档案馆视图', () => {
     mockIsTargetActive.mockReturnValue(true)
     seedLightData({
       meditations: [
-        { id: 'm1', type: 'breath', duration: 10, stateBefore: '', stateAfter: '', date: '2026-01-01', timestamp: '2026-01-01T00:00:00Z', archived: true },
+        { id: 'm1', type: 'breath', duration: 10, stateBefore: '', stateAfter: '', date: daysAgoDate(200), timestamp: daysAgoIso(200), archived: true },
       ],
     })
     const wrapper = await getWrapper()
