@@ -458,7 +458,16 @@ function toggle() {
 
 .pill-silent {
   border-color: var(--hf-overlay-white-4);
-  color: rgba(var(--hf-ink-white-rgb), 0.38);
+  /* W2 第十九批：收编到 .nav-pill 的组件级令牌。
+     原为裸 rgba(var(--hf-ink-white-rgb), 0.38)，因本类选择器比 .nav-pill 更具体
+     （同为单类但后定义 ⇒ 同特异性后者胜），绕过了 --w2-nav-pill-fg，
+     导致浅底覆写 rgba(31,27,22,0.98) 完全失效。
+     实测（真机探针，全站 86 路由各 1 处）：
+       深底 0.38 → 合成 rgb(107,107,110) 对底 rgb(17,16,21) 仅 3.56:1（门槛 4.5）；
+       浅底 0.38 → 合成 rgb(128,125,122) 对侧栏底 rgb(187,185,183) 仅 2.09:1。
+     改为消费 --w2-nav-pill-fg（fallback 取深底达标值 0.55 ⇒ 合成 rgb(148,147,150)
+     对底 6.22:1），浅底由既有 [data-bg="light"] 覆写 0.98 接管（8.45:1）。 */
+  color: var(--w2-nav-pill-fg, rgba(var(--hf-ink-white-rgb), 0.55));
 }
 
 .nav-item-constitution {
