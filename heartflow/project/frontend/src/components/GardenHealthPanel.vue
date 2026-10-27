@@ -231,4 +231,12 @@ function sizeLabel(variety: FlowerVariety | null): string {
   color: rgba(255, 255, 255, 0.4);
   flex-shrink: 0;
 }
+/* W2 第十三批：浅底对比度翻深（深底基准色不变，覆写限定 [data-bg="light"]） */
+[data-bg="light"] .ghp-title { color: var(--text-primary); }
+[data-bg="light"] .ghp-var-label { color: var(--text-secondary); }
+[data-bg="light"] .ghp-var-empty { color: var(--text-secondary); }
+[data-bg="light"] .ghp-metric-sub { color: var(--text-secondary); }
+[data-bg="light"] .ghp-metric-label { color: var(--text-secondary); }
+[data-bg="light"] .ghp-metric-num { color: var(--text-primary); }
+[data-bg="light"] .ghp-metric-num i { color: var(--text-secondary); }
 </style>

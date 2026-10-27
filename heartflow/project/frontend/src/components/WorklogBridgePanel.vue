@@ -210,9 +210,9 @@ function typeLabel(t: string): string {
    裸 [data-bg="light"] 会被 Vue scoped 编译成 [data-bg="light"][data-v-x] 而永不匹配）。
    改前/改后对比度实测值见各条尾注；口径与 probe_light_v5 一致。 */
 [data-bg="light"] .wbp { color: rgba(var(--hf-white-rgb), 0.95); } /* 恒白通道：--hf-white-rgb 浅底段未重定义 */
-[data-bg="light"] .wbp-sub { opacity: 0.85; } /* 深底实测 1.18 → 渲染像素口径 ≈5.2 */
-[data-bg="light"] .wbp-badge-label { opacity: 0.85; } /* 1.25 → ≈5.2 */
-[data-bg="light"] .wbp-block-label { opacity: 0.85; } /* 1.18 → ≈5.2 */
-[data-bg="light"] .wbp-cell-label { opacity: 0.85; } /* 1.19 → ≈5.2 */
-[data-bg="light"] .wbp-empty { opacity: 0.85; } /* 1.18 → ≈5.2 */
+[data-bg="light"] .wbp-sub { opacity: 1; color: var(--text-secondary); } /* 深底白字→浅底深字，零变化 */
+[data-bg="light"] .wbp-badge-label { opacity: 1; color: var(--text-secondary); }
+[data-bg="light"] .wbp-block-label { opacity: 1; color: var(--text-secondary); }
+[data-bg="light"] .wbp-cell-label { opacity: 1; color: var(--text-secondary); }
+[data-bg="light"] .wbp-empty { opacity: 1; color: var(--text-secondary); }
 </style>

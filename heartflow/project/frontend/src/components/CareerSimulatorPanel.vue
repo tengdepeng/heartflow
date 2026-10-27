@@ -331,4 +331,9 @@ const scoreRing = computed(() => {
   .csp-scenarios { grid-template-columns: 1fr; }
   .csp { padding: var(--hf-s-md) var(--hf-s-md); }
 }
+/* W2 第十三批：浅底对比度翻深（深底基准色不变，覆写限定 [data-bg="light"]） */
+[data-bg="light"] .csp-sub { color: var(--accent-text, #1a4fb0); }
+[data-bg="light"] .csp-scn-desc { color: var(--text-secondary); }
+[data-bg="light"] .csp-scn-type { color: #3f5a35; }
+[data-bg="light"] .csp-hint { color: var(--text-secondary); }
 </style>

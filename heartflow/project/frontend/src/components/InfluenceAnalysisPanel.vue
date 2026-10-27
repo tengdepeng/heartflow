@@ -302,4 +302,13 @@ const healthRing = computed(() => {
   .iap-health-grid { width: 100%; grid-template-columns: repeat(3, 1fr); }
   .iap-centrality { grid-template-columns: repeat(3, 1fr); }
 }
+/* W2 第十三批：浅底对比度翻深（深底基准色不变，覆写限定 [data-bg="light"]） */
+[data-bg="light"] .iap-sub { color: var(--accent-text, #1a4fb0); }
+[data-bg="light"] .iap-block-label { color: var(--accent-text, #1a4fb0); }
+[data-bg="light"] .iap-rank-idx { color: var(--text-secondary); }
+[data-bg="light"] .iap-rank-idx.top { color: #8a6200; }
+[data-bg="light"] .iap-rank-trend.is-rising { color: #3f5a35; }
+[data-bg="light"] .iap-rank-trend.is-declining { color: #8a3a2a; }
+[data-bg="light"] .iap-rank-trend.is-stable { color: #2f4a5a; }
+[data-bg="light"] .iap-rank-score { color: #6b5415; }
 </style>
