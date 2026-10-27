@@ -454,9 +454,12 @@ function formatTime(iso:string):string {
   --accent-dim: rgba(var(--accent-rgb), 0.15);
   --accent-border: rgba(var(--accent-rgb), 0.3);
   --accent-glow: rgba(var(--accent-rgb), 0.04);
-  --text-primary: var(--bg-elevated);
-  --text-secondary: rgba(255, 255, 255, 0.55);
-  --text-muted: rgba(255, 255, 255, 0.3);
+  /* W2 第23批：本块原将 --text-primary 赋为 var(--bg-elevated)（「背景令牌当文字色」反模式），
+     并把 --text-secondary/--text-muted 写死成 rgba(255,255,255,*)（白字不随主题翻转）。
+     自定义属性沿 DOM 继承 ⇒ 这三行污染了本视图内所有后代面板（ConstitutionPanel / TcmPanel 等）：
+     深底变暗字（cp-q-text 1.08）、浅底变白字（1.8），大量文字几近不可读。
+     现已移除，使其回落到 deriveVars / LIGHT_FLIP 的主题化且已 WCAG 调校值。
+     ⚠️ 勿再在此重定义 --text-* 语义文字令牌（它们是全站共享契约）。 */
   --card-bg: var(--card-bg);
   --card-border: rgba(var(--accent-rgb), 0.08);
   position: relative;
@@ -564,7 +567,7 @@ function formatTime(iso:string):string {
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(255, 255, 255, 0.06);
   background: transparent;
-  color: rgba(255, 255, 255, 0.35);
+  color: var(--text-dim);
   font-size: var(--hf-f-sm);
   cursor: pointer;
   font-family: inherit;
@@ -602,15 +605,15 @@ section h3 {
 .bw-mer-row.active {
   background: rgba(var(--accent-rgb), 0.08);
 }
-.bw-mer-time { opacity: 0.55; width: 40px; flex-shrink: 0; color: var(--text-secondary); }
+.bw-mer-time { width: 40px; flex-shrink: 0; color: var(--text-secondary); }
 .bw-mer-organ { font-weight: var(--hf-fw-semibold); width: 40px; flex-shrink: 0; color: var(--text-primary); }
-.bw-mer-name { opacity: 0.5; flex-shrink: 0; color: var(--text-secondary); }
+.bw-mer-name { flex-shrink: 0; color: var(--text-secondary); }
 .bw-mer-feelings { display: flex; gap: var(--hf-s-xxs); margin-left: auto; }
 .bw-feeling-btn {
   width: 22px; height: 22px; border-radius: 50%;
   border: 1px solid rgba(255, 255, 255, 0.06);
   background: rgba(255, 255, 255, 0.02);
-  color: rgba(255, 255, 255, 0.2);
+  color: var(--text-dim);
   font-size: var(--hf-f-micro); cursor: pointer;
   display: flex; align-items: center; justify-content: center;
   transition: all var(--hf-motion-md); font-family: inherit; padding: 0; line-height: 1;
@@ -635,7 +638,7 @@ section h3 {
   border: 1px solid var(--card-border);
 }
 .bw-summary-item { display: flex; flex-direction: column; align-items: center; gap: var(--hf-s-xxs); }
-.bw-summary-label { font-size: var(--hf-f-xs); opacity: 0.55; color: var(--text-secondary); }
+.bw-summary-label { font-size: var(--hf-f-xs); color: var(--text-secondary); }
 .bw-summary-val { font-size: var(--hf-f-base); font-weight: var(--hf-fw-medium); color: rgba(255, 255, 255, 0.55); }
 .bw-summary-val.good { color: #7ecf7e; }
 .bw-summary-val.ok { color: #d4b872; }
@@ -648,7 +651,7 @@ section h3 {
   padding: var(--hf-s-sm) var(--hf-s-md); border-radius: var(--hf-r-md);
   border: 1px solid rgba(255, 255, 255, 0.06);
   background: rgba(255, 255, 255, 0.02);
-  color: rgba(255, 255, 255, 0.45);
+  color: var(--text-dim);
   font-size: var(--hf-f-xl); cursor: pointer;
   transition: all var(--hf-motion-md); font-family: inherit; min-width: 56px;
 }
@@ -670,7 +673,7 @@ section h3 {
   box-sizing: border-box; transition: border-color var(--hf-motion-md); line-height: 1.6;
 }
 .bw-text-input:focus { outline: none; border-color: rgba(var(--accent-rgb), 0.3); }
-.bw-text-input::placeholder { color: rgba(255, 255, 255, 0.15); }
+.bw-text-input::placeholder { color: var(--text-dim); }
 
 /* 保存按钮 */
 .bw-save-btn {
@@ -688,7 +691,7 @@ section h3 {
   padding: var(--hf-s-xs) var(--hf-s-lg); border-radius: var(--hf-r-xs);
   border: 1px solid rgba(255, 255, 255, 0.06);
   background: transparent;
-  color: rgba(255, 255, 255, 0.35);
+  color: var(--text-dim);
   font-size: var(--hf-f-xs); cursor: pointer; font-family: inherit;
   transition: all var(--hf-motion-md); margin-top: var(--hf-s-xs);
 }
@@ -703,9 +706,9 @@ section h3 {
 }
 .bw-history-header { display: flex; align-items: center; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-xxs); }
 .bw-history-mood { font-size: var(--hf-f-lg); }
-.bw-history-time { font-size: var(--hf-f-xs); opacity: 0.52; color: var(--text-secondary); }
+.bw-history-time { font-size: var(--hf-f-xs); color: var(--text-secondary); }
 .bw-history-sutra { font-size: var(--hf-f-sm); font-weight: var(--hf-fw-medium); color: rgba(255, 255, 255, 0.55); }
-.bw-history-insight { font-size: var(--hf-f-xs); color: rgba(255, 255, 255, 0.4); line-height: 1.5; margin: var(--hf-s-xs) 0 0; }
+.bw-history-insight { font-size: var(--hf-f-xs); color: var(--text-dim); line-height: 1.5; margin: var(--hf-s-xs) 0 0; }
 
 /* 护持层 - 经书卡片 */
 .bw-sutra-list { display: flex; flex-direction: column; gap: var(--hf-s-xs); }
@@ -736,7 +739,7 @@ section h3 {
   font-size: var(--hf-f-xs); color: var(--accent);
   font-variant-numeric: tabular-nums;
 }
-.bw-sutra-read-count { font-size: var(--hf-f-xs); opacity: 0.5; color: var(--text-secondary); }
+.bw-sutra-read-count { font-size: var(--hf-f-xs); color: var(--text-secondary); }
 .bw-sutra-text { font-style: italic; line-height: 1.8 !important; color: var(--text-primary); }
 .bw-excerpt-area { margin-top: var(--hf-s-sm); }
 
@@ -745,11 +748,11 @@ section h3 {
   display: block; width: 100%; padding: var(--hf-s-sm); border-radius: var(--hf-r-sm);
   border: 1px dashed rgba(255, 255, 255, 0.06);
   background: transparent;
-  color: rgba(255, 255, 255, 0.4);
+  color: var(--text-dim);
   font-size: var(--hf-f-xs); cursor: pointer; font-family: inherit;
   transition: all var(--hf-motion-md); margin-top: var(--hf-s-xs);
 }
-.bw-note-btn:hover { color: rgba(255, 255, 255, 0.4); border-color: rgba(var(--accent-rgb), 0.15); }
+.bw-note-btn:hover { color: var(--text-dim); border-color: rgba(var(--accent-rgb), 0.15); }
 
 /* 笔记列表项 */
 .bw-note-item {
@@ -794,7 +797,7 @@ section h3 {
   margin-top: var(--hf-s-sm); white-space: pre-line;
 }
 .bw-answer-card p { font-size: var(--hf-f-sm); line-height: 1.7; margin: 0; color: var(--text-primary); }
-.bw-empty { font-size: var(--hf-f-sm); color: rgba(255, 255, 255, 0.35); padding: var(--hf-s-sm) 0; }
+.bw-empty { font-size: var(--hf-f-sm); color: var(--text-dim); padding: var(--hf-s-sm) 0; }
 
 /* 被动意象（#86） */
 .bw-imagery-list { display: flex; flex-direction: column; gap: var(--hf-s-sm); }
@@ -805,7 +808,7 @@ section h3 {
 }
 .bw-imagery-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--hf-s-xs); }
 .bw-imagery-key { font-size: var(--hf-f-sm); font-weight: var(--hf-fw-medium); color: var(--accent); }
-.bw-imagery-val { font-size: var(--hf-f-xs); color: rgba(255, 255, 255, 0.4); font-variant-numeric: tabular-nums; }
+.bw-imagery-val { font-size: var(--hf-f-xs); color: var(--text-dim); font-variant-numeric: tabular-nums; }
 .bw-imagery-summary { font-size: var(--hf-f-xs); color: rgba(255, 255, 255, 0.5); line-height: 1.6; margin: 0 0 var(--hf-s-sm); }
 .bw-imagery-bar { height: 4px; border-radius: var(--hf-r-hair); background: rgba(255, 255, 255, 0.06); overflow: hidden; }
 .bw-imagery-fill { display: block; height: 100%; border-radius: var(--hf-r-hair); background: rgba(var(--accent-rgb), 0.5); transition: width var(--hf-motion-2xl) var(--hf-ease-base); }
@@ -833,4 +836,16 @@ section h3 {
   .bw-overview { flex-direction: column; gap: var(--hf-s-xs); }
   .bw-mood-btns { gap: var(--hf-s-xs); }
 }
+/* ── W2 第23批：浅底适配（深底值守恒版） ──────────────────────────────
+   下列类在深底用写死白字 rgba(255,255,255,0.5~0.9)，深底本已达标（≈5~15:1）
+   ⇒ base 值原样保留，不动深底。但白色不随主题翻转 ⇒ 浅底近白字压浅卡
+   （bw-title/overview-label 等实测 1.02~1.18）⇒ 此处仅 [data-bg="light"] 翻深墨。 */
+[data-bg="light"] .bw-title,
+[data-bg="light"] .bw-overview-label,
+[data-bg="light"] .bw-summary-val,
+[data-bg="light"] .bw-history-sutra,
+[data-bg="light"] .bw-note-item,
+[data-bg="light"] .bw-imagery-summary,
+[data-bg="light"] .bw-feeling-btn:hover,
+[data-bg="light"] .bw-cancel-btn:hover { color: var(--text-primary); }
 </style>
