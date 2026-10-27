@@ -22,6 +22,11 @@
       </div>
       </template>
 
+    <!-- 今日历面速览（跨房联动：七曜 / 二十八宿，经 useLuminary 取当日值；宪法：只呈现不评判） -->
+    <section data-enter class="rg-daily">
+      <DailyAlmanacChip />
+    </section>
+
     <!-- 统计概览 -->
     <div data-enter class="stats-row">
       <div class="stat-item"><span class="stat-num">{{ roots.length }}</span><span class="stat-label">总记录</span></div>
@@ -302,6 +307,7 @@ import type { Root } from '../modules/roots/roots-garden'
 import VisualTreePanel from '../components/VisualTreePanel.vue'
 import RootVisualizationPanel from '../components/RootVisualizationPanel.vue'
 import RootNarrativeArchivePanel from '../components/RootNarrativeArchivePanel.vue'
+import DailyAlmanacChip from '../components/DailyAlmanacChip.vue'
 
 const { entranceRef, entranceClass } = useViewEntrance()
 const rootGarden = useRootGarden()
