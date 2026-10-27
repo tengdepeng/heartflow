@@ -181,9 +181,7 @@
       </div>
 
       <!-- 今日历面 · 传统时序（与上方西式天文日历/星图并置对照：当日七曜 + 二十八宿） -->
-      <section data-enter class="tcv-almanac-day">
-        <DailyAlmanacChip />
-      </section>
+      <DailyAlmanacChip margin="0 auto" />
 
       <!-- 历史上的今天 · 公共历史事件库（on-this-day 引擎，INCR-510） -->
       <div data-enter class="tcv-otd">
@@ -622,15 +620,6 @@ function navTo(path: string) {
   position: relative;
   z-index: var(--hf-z-raised);
   margin: 0;
-}
-
-/* ---- 今日历面 · 传统时序（B2 联动：与上方西式天文日历对照） ---- */
-.tcv-almanac-day {
-  position: relative;
-  z-index: var(--hf-z-raised);
-  margin: 0;
-  display: flex;
-  justify-content: center;
 }
 
 /* ---- 生命刻度（INCR-211） ---- */

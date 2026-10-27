@@ -23,9 +23,7 @@
       </template>
 
     <!-- 今日历面速览（跨房联动：七曜 / 二十八宿，经 useLuminary 取当日值；宪法：只呈现不评判） -->
-    <section data-enter class="rg-daily">
-      <DailyAlmanacChip />
-    </section>
+    <DailyAlmanacChip margin="0 auto" />
 
     <!-- 统计概览 -->
     <div data-enter class="stats-row">

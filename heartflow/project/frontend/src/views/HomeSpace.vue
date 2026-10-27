@@ -22,9 +22,7 @@
     </header>
 
     <!-- 今日历面速览（跨房联动：七曜 / 二十八宿，经 useLuminary 取当日值；宪法：只呈现不评判） -->
-    <section data-enter class="home-daily-almanac">
-      <DailyAlmanacChip />
-    </section>
+    <DailyAlmanacChip margin="0 auto" />
 
     <!-- 场景切换栏 -->
     <section data-enter class="scene-tabs">
@@ -658,11 +656,6 @@ onUnmounted(() => disable3D())
 }
 
 /* ---- 头部入场动画 ---- */
-.home-daily-almanac {
-  display: flex;
-  justify-content: center;
-}
-
 .home-header {
   text-align: center;
   position: relative;

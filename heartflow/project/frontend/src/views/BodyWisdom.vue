@@ -87,9 +87,7 @@
       <!-- 节气养生（solar-term 模块） -->
       <SolarTermPanel />
       <!-- 今日历面 · 传统时序（B2 联动：与上方节气养生对照当日七曜/二十八宿） -->
-      <section data-enter class="bw-almanac-day">
-        <DailyAlmanacChip />
-      </section>
+      <DailyAlmanacChip margin="var(--hf-s-2xl) auto" />
       <!-- 药膳食谱（medicinal-diet 模块） -->
       <MedicinalDietPanel />
       <!-- 健康档案（health-analysis 引擎） -->
@@ -584,12 +582,6 @@ function formatTime(iso:string):string {
 
 section { margin-bottom: var(--hf-s-2xl); }
 
-/* 今日历面 · 传统时序（B2 联动：与上方节气养生对照当日七曜/二十八宿） */
-.bw-almanac-day {
-  display: flex;
-  justify-content: center;
-  margin-top: var(--hf-s-2xl);
-}
 section h3 {
   font-size: var(--hf-f-base);
   opacity: 0.7;

@@ -11,6 +11,7 @@
 // ============================================================
 import { computed, ref } from 'vue'
 import { useLuminary } from '../modules/almanac/use-luminary'
+import { useAlmanacDayCardEnabled } from '../modules/almanac/use-almanac-prefs'
 
 const props = withDefaults(
   defineProps<{
@@ -20,19 +21,27 @@ const props = withDefaults(
     showDual?: boolean
     /** 紧凑模式（更小字号，适合走廊/侧栏） */
     compact?: boolean
+    /** 外边距（默认上下留白 + 水平居中；各房可传自己的间距语义） */
+    margin?: string
   }>(),
-  { date: undefined, showDual: false, compact: false },
+  { date: undefined, showDual: false, compact: false, margin: 'var(--hf-s-2xl) auto' },
 )
 
 const dateRef = computed(() => props.date)
 const info = useLuminary(dateRef)
 const expanded = ref(props.showDual)
+
+/** 超级自定义：今日历面总开关（组件级门控 —— 一处开关管住全部跨房接入点） */
+const dayCardEnabled = useAlmanacDayCardEnabled()
 </script>
 
 <template>
   <section
+    v-if="dayCardEnabled"
     class="daily-luminary"
     :class="{ 'is-compact': compact }"
+    :style="{ margin }"
+    data-enter
     data-test="daily-luminary"
     :aria-label="`${info.luminary}曜 · 值宿${info.mansion}`"
   >
@@ -77,7 +86,11 @@ const expanded = ref(props.showDual)
   --dl-dim: var(--text-medium, rgba(232, 224, 216, 0.6));
   --dl-gold: var(--accent, #d4a574);
   --dl-line: rgba(232, 224, 216, 0.12);
-  display: inline-flex;
+  position: relative;
+  z-index: var(--hf-z-raised);
+  display: flex;
+  width: fit-content;
+  margin: var(--hf-s-2xl) auto;
   flex-direction: column;
   gap: 6px;
   padding: var(--hf-s-sm) 12px;

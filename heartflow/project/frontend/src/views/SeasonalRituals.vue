@@ -88,9 +88,7 @@
     <!-- 今日历面速览：把「七曜 / 二十八宿」作为每日联动卡挂到岁时阁顶部，
          复用 useLuminary()（跨房 composable），证明黄历核心字段可作为共享时序数据被其他房间消费。
          详情面板的「值宿双体系对照」仍保留，此处只放速览。 -->
-    <section data-enter class="sr-daily" aria-label="今日历面速览">
-      <DailyAlmanacChip />
-    </section>
+    <DailyAlmanacChip margin="0 auto var(--hf-s-lg)" />
 
     <!-- 统计概览 -->
     <section data-enter class="sr-stats-section">
@@ -765,12 +763,6 @@ const srStats = srCtx.stats
 }
 
 /* 今日历面速览：放在房间头与统计区之间，独立 section 不侵入任何既有块 */
-.sr-daily {
-  margin: 0 0 var(--hf-s-lg);
-  position: relative;
-  z-index: var(--hf-z-raised);
-}
-
 .sr-stats-row {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
