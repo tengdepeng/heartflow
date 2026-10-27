@@ -10,6 +10,8 @@
           <div class="md-header-meta">
             <span class="md-header-title">镜我</span>
             <span class="md-header-sub">{{ phaseLabel }} · 随时陪你</span>
+            <!-- 今日历面 · 传统时序（B2 跨房联动：与黄历/岁时阁同源，仅呈现不评判） -->
+            <span class="md-header-almanac">今日七曜 {{ todayAlmanac.luminary }} · 值宿 {{ todayAlmanac.mansion }}</span>
           </div>
           <span v-if="isProcessing" class="md-processing-dot" />
         </div>
@@ -216,6 +218,10 @@ import { formatClockTime as formatTime } from '../utils/time'
 import { ADVISOR_CONFIRM_EXECUTE_EVENT } from '../modules/operation-mode/gate'
 import { useAppearance } from '../modules/customization/useAppearance'
 import { speakText, isTtsSupported } from '../modules/tts'
+import { useAlmanacToday } from '../modules/almanac/use-luminary'
+
+/** 今日历面（跨房联动：与黄历/岁时阁同源的当日七曜 + 值宿，仅呈现不评判） */
+const todayAlmanac = useAlmanacToday()
 
 const props = defineProps<{
   visible: boolean
@@ -604,6 +610,14 @@ function getActionLabel(action: ExecutionAction): string {
   font-size: var(--hf-f-micro);
   color: var(--text-muted);
   letter-spacing: 0.3px;
+}
+
+/* 今日历面 · 传统时序（B2 跨房联动：与黄历/岁时阁同源的当日七曜 + 值宿） */
+.md-header-almanac {
+  font-size: var(--hf-f-micro);
+  color: var(--text-secondary);
+  letter-spacing: 0.3px;
+  white-space: nowrap;
 }
 
 .md-processing-dot {
