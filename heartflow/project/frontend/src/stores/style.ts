@@ -92,6 +92,9 @@ function accentTextRgb(hex: string): string {
  * 仍停留在暖琥珀 CSS 默认值，出现「蓝主色 + 暖棕卡片/暖白次级文字」的不一致。
  * 现补齐完整文本阶（alpha 与 design-tokens.css 默认值同构，保证暖琥珀默认零回归）
  * 与主题化卡片底，使任意风格包视觉自洽。
+ * W2 第二十批：弱化令牌 alpha 在深底上调至 ≥4.5:1（WCAG AA）——low/dim 0.48→0.60、
+ * muted 0.44→0.58、faint 0.34→0.52、medium 0.53→0.64。仅改深底派生值，
+ * 浅底由 LIGHT_FLIP 同色系接管（不在此处），浅底值守恒零影响。
  */
 function deriveVars(colors: StylePack['theme']['colors']): Record<string, string> {
   const [pr, pg, pb] = hexToRgb(colors.accent)
@@ -119,13 +122,13 @@ function deriveVars(colors: StylePack['theme']['colors']): Record<string, string
     '--text-primary': colors.textPrimary,
     '--text-secondary': colors.textSecondary,
     '--text-high': `rgba(${tr},${tg},${tb},0.88)`,
-    '--text-medium': `rgba(${tr},${tg},${tb},0.53)`,
+    '--text-medium': `rgba(${tr},${tg},${tb},0.64)`,
     '--text-medium-rgb': `${tr}, ${tg}, ${tb}`,
-    '--text-dim': `rgba(${tr},${tg},${tb},0.48)`,
+    '--text-dim': `rgba(${tr},${tg},${tb},0.60)`,
     '--text-bright': `rgba(${tr},${tg},${tb},0.7)`,
-    '--text-faint': `rgba(${tr},${tg},${tb},0.34)`,
-    '--text-low': `rgba(${tr},${tg},${tb},0.48)`,
-    '--text-muted': `rgba(${tr},${tg},${tb},0.44)`,
+    '--text-faint': `rgba(${tr},${tg},${tb},0.52)`,
+    '--text-low': `rgba(${tr},${tg},${tb},0.60)`,
+    '--text-muted': `rgba(${tr},${tg},${tb},0.58)`,
 
     '--border-color': colors.border,
     '--border': colors.border,
