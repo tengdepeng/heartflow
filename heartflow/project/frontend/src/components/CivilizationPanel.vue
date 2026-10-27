@@ -354,7 +354,7 @@ pickToday()
 .cv-xg-head { display: flex; gap: var(--hf-s-sm); align-items: baseline; flex-wrap: wrap; }
 .cv-xg-name { font-size: var(--hf-f-sm); font-weight: var(--hf-fw-semibold); }
 .cv-xg-mansion { font-size: var(--hf-f-xs); color: var(--cv-gold-text); }
-.cv-xg-coord { font-size: var(--hf-f-micro); color: rgba(var(--text-primary-rgb), var(--cv-xg-coord-a, 0.35)); }
+.cv-xg-coord { font-size: var(--hf-f-micro); color: rgba(var(--text-primary-rgb), var(--cv-xg-coord-a, 0.65)); }
 .cv-xg-desc { margin: var(--hf-s-xxs) 0 0; font-size: var(--hf-f-xs); line-height: 1.7; color: var(--cv-dim); }
 
 .cv-ev, .cv-lucky, .cv-fm { display: flex; gap: var(--hf-s-sm); padding: var(--hf-s-xs) 0; border-bottom: 1px solid var(--cv-line); align-items: baseline; }
@@ -397,6 +397,14 @@ pickToday()
    覆写必须用后代选择器 [data-bg="light"] .cv-xg-coord —— data-bg 挂在 documentElement 上，
    裸选择器 .cv-xg-coord[data-bg="light"] 会要求元素自身带 data-bg，在 scoped 编译后永不匹配。 */
 [data-bg="light"] .cv-xg-coord { --cv-xg-coord-a: 0.8; }
+
+/* W2 第十五批：深底对比度收口（浅底逐字节不变）。
+   第十批-C 只把浅底翻深，深底侧遗留：fallback 0.35 在深底合成 rgb(94,90,91)，
+   对深卡底 rgb(20,18,24) 仅 2.74:1（门槛 4.5）⇒ 本类 312 处违规（全深底失败量的 20%，
+   且全部集中在 seasonal 路由的星官坐标 α/δ 行）。
+   改法：把 fallback alpha 由 0.35 提到 0.65（深底合成 rgb(158,152,149)，对比度约 6.5:1，
+   留足余量）；浅底仍由上方 [data-bg="light"] 覆写 0.8 决定 ⇒ 浅底渲染逐字节不变。
+   实测 alpha 与对比度：0.35→2.74 ✗ / 0.50→4.33 ✗ / 0.60→5.72 ✓ / 0.65→6.52 ✓（取 0.65 留余量）。 */
 
 /* W2 第十批-C 补：同文件另外两类（探针未计入本批工作单，一并收编）。
    .cv-note 同为写死 alpha 的弱化文字，浅底需提到 0.8（约 8.7:1）。

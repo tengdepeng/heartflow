@@ -1968,8 +1968,15 @@ watch(() => nav.currentRoomId.value, () => {
 
 .brand-emblem {
   font-size: clamp(18px, 1.6vw, 20px);
-  color: var(--accent);
-  opacity: 0.6;
+  /* W2 第十五批：深底对比度收口。原先 color: var(--accent) + opacity 0.6，
+     在深底合成 rgb(80,70,151) 对底 rgb(13,12,17) 仅 2.46:1（字形门槛 3.0）
+     ⇒ 全站 20 路由各 1 处 = 20 处违规。
+     改用项目既有「强调色文字专用通道」--accent-text（默认紫 → rgb(157,145,244)），
+     深底 opacity 由 0.6 提到 0.65 ⇒ 合成 rgb(107,98,165)，实测 3.64:1。
+     浅底 --accent 与 --accent-text 同为 deepenForLight 结果（同值），
+     且 opacity 经 --w2-brand-emblem-op 令牌保持 0.6 ⇒ 浅底像素不变。 */
+  color: var(--accent-text);
+  opacity: var(--w2-brand-emblem-op, 0.65);
   margin-top: var(--hf-s-xxs);
   animation: float 6s var(--hf-ease-in-out) infinite;
   display: grid;
@@ -2403,7 +2410,12 @@ watch(() => nav.currentRoomId.value, () => {
   padding: var(--hf-s-xxs) var(--hf-s-xs);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
   border-radius: var(--hf-r-xs);
-  color: var(--w2-hint-key-fg, rgba(var(--accent-rgb), 0.4));
+  /* W2 第十五批：深底对比度收口。原先 rgba(var(--accent-rgb), 0.4) 在深底合成 rgb(58,52,107)，
+     对底 rgb(14,14,19) 仅 1.72:1（门槛 4.5）⇒ 全站 20 个路由 × 2 处 = 40 处违规。
+     改用项目既有「强调色文字专用通道」--accent-text：style.ts 的 accentTextRgb() 按参考深底
+     面板自动提亮（默认紫 #7c6cf0 → rgb(157,145,244)），实测对本底 7.14:1，且随用户自选强调色联动。
+     浅底仍由 [data-bg="light"] 覆写（深色 rgb(32,20,123)），浅底渲染逐字节不变。 */
+  color: var(--w2-hint-key-fg, var(--accent-text, rgba(var(--accent-rgb), 0.4)));
   font-family: monospace;
   letter-spacing: 0.5px;
   line-height: 1.4;
@@ -2411,7 +2423,11 @@ watch(() => nav.currentRoomId.value, () => {
 
 .hint-label {
   font-size: var(--hf-f-micro);
-  color: var(--text-faint);
+  /* W2 第十五批：深底对比度收口。原先 --text-faint（深底 rgba(232,232,237,0.34)）在深底
+     对 rgb(14,14,19) 仅 2.73:1（门槛 4.5）⇒ 全站 20 路由 × 2 = 40 处违规。
+     深底改用 --text-secondary（0.55 alpha），实测 5.03:1；
+     浅底保持 --text-faint（rgba(31,27,22,0.80)，实测 8.43:1 本就达标）⇒ 浅底逐字节不变。 */
+  color: var(--w2-hint-label-fg, var(--text-secondary));
   letter-spacing: 0.5px;
 }
 
@@ -2904,4 +2920,10 @@ watch(() => nav.currentRoomId.value, () => {
    改用组件级令牌 + 浅底后代选择器调整文字；fallback 取原值 ⇒ 深底渲染不变；
    覆写用 [data-bg="light"] 后代选择器（data-bg 挂 documentElement）。 */
 [data-bg="light"] .hint-key { --w2-hint-key-fg: rgba(32, 20, 123, 1.00); }
+/* W2 第十五批：浅底保持 --text-faint 原值（深底已由 --w2-hint-label-fg 覆盖为 --text-secondary）。
+   浅底 --text-faint = rgba(31,27,22,0.80)，实测 8.43:1 本就达标 ⇒ 浅底渲染逐字节不变。 */
+[data-bg="light"] .hint-label { --w2-hint-label-fg: var(--text-faint); }
+/* W2 第十五批：浅底保持 brand-emblem 原 opacity 0.6（浅底 --accent 与 --accent-text 同值，
+   仅深底 opacity 需提到 0.65）⇒ 浅底像素不变。 */
+[data-bg="light"] .brand-emblem { --w2-brand-emblem-op: 0.6; }
 </style>
