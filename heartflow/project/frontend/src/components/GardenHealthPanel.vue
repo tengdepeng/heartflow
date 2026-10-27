@@ -17,7 +17,11 @@
       <div class="ghp-metric">
         <span class="ghp-metric-num">{{ health.score }}</span>
         <span class="ghp-metric-label">花园健康度</span>
-        <span class="ghp-metric-sub" :style="{ color: health.level.color }">{{ health.level.label }}</span>
+        <span
+          class="ghp-level"
+          :class="`ghp-level--${health.level.key}`"
+          :style="{ '--ghp-level-src': health.level.color }"
+        >{{ health.level.label }}</span>
       </div>
     </div>
 
@@ -231,6 +235,23 @@ function sizeLabel(variety: FlowerVariety | null): string {
   color: rgba(255, 255, 255, 0.4);
   flex-shrink: 0;
 }
+/* W2 第十四批：健康度等级色改由「语义类 + CSS 令牌」承载。
+   原实现用 :style="{ color: health.level.color }" 内联注入色值 —— 内联样式优先级高于
+   任何作者样式表规则，导致浅底无法翻深；且 5 档等级色在浅底真实卡底（#faf9f7）上
+   实测对比度 1.62~4.43，全部不达 WCAG AA 4.5:1（探针只捕到当前档「需要灌溉」4.44）。
+   改法：
+     · 深底色值仍由模块内联注入 --ghp-level-src（保留单一真源，深底渲染逐字节不变）；
+     · 浅底按档给同色相翻深版（HSL 压明度，色相不变），实测 ≥5.0:1（#faf9f7 卡底）。
+   令牌 --w2-ghp-level-fg 为浅底专用；未定义时回落到深底内联值。 */
+.ghp-level {
+  font-size: var(--hf-f-xs);
+  color: var(--w2-ghp-level-fg, var(--ghp-level-src, #95a5a6));
+}
+[data-bg="light"] .ghp-level--sunny   { --w2-ghp-level-fg: #87650b; }
+[data-bg="light"] .ghp-level--breeze  { --w2-ghp-level-fg: #34728d; }
+[data-bg="light"] .ghp-level--cloudy  { --w2-ghp-level-fg: #735fa6; }
+[data-bg="light"] .ghp-level--thirsty { --w2-ghp-level-fg: #b94343; }
+[data-bg="light"] .ghp-level--sowing  { --w2-ghp-level-fg: #5e6f70; }
 /* W2 第十三批：浅底对比度翻深（深底基准色不变，覆写限定 [data-bg="light"]） */
 [data-bg="light"] .ghp-title { color: var(--text-primary); }
 [data-bg="light"] .ghp-var-label { color: var(--text-secondary); }

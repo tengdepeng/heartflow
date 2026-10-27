@@ -14,9 +14,19 @@
     <div class="chp-block" data-test="chp-health">
       <div class="chp-health-grid">
         <div class="chp-health-score">
-          <b class="chp-health-num" :style="{ color: health.level.color }">{{ health.score }}</b>
+          <b
+            class="chp-health-num"
+            :class="`chp-health-num--${levelKey}`"
+            :style="{ '--chp-level-src': health.level.color }"
+          >{{ health.score }}</b>
           <span class="chp-health-max">/ 100</span>
-          <div class="chp-bar"><div class="chp-bar-fill" :style="{ width: barPct(health.score), background: health.level.color }"></div></div>
+          <div class="chp-bar">
+            <div
+              class="chp-bar-fill"
+              :class="`chp-bar-fill--${levelKey}`"
+              :style="{ width: barPct(health.score), '--chp-level-src': health.level.color }"
+            ></div>
+          </div>
         </div>
         <div class="chp-health-meta">
           <div class="chp-health-meta-row">
@@ -185,6 +195,15 @@ function barPct(p: number): string {
 .chp-level--growing { color: #f0b03a; background: #f0b03a22; }
 .chp-level--starting { color: #e0955a; background: #e0955a22; }
 .chp-level--idle { color: #95a5a6; background: #95a5a622; }
+/* W2 第十四批：浅底翻深（深底基准色不变，覆写限定 [data-bg="light"]）。
+   徽章 12px 文字，浅底真实底色 = 自身 0x22 alpha 底色叠卡底 = rgb(232,233,228)，
+   原色 2.09~3.00 全部不达 4.5:1 ⇒ 同色相翻深（HSL 压明度，色相不变），实测 ≥4.8:1。
+   徽章底色维持原 alpha 底色（纯装饰浅底），故实测底色不变、结论可直接复核。 */
+[data-bg="light"] .chp-level--excellence { color: #1a733f; }
+[data-bg="light"] .chp-level--good { color: #1c699d; }
+[data-bg="light"] .chp-level--growing { color: #885c0a; }
+[data-bg="light"] .chp-level--starting { color: #97521c; }
+[data-bg="light"] .chp-level--idle { color: #576768; }
 .chp-block { margin-top: var(--hf-s-lg); }
 .chp-block-label {
   display: block;
@@ -201,6 +220,25 @@ function barPct(p: number): string {
 }
 .chp-health-score { text-align: left; }
 .chp-health-num { font-size: var(--hf-f-6xl); line-height: 1; font-weight: var(--hf-fw-bold); }
+/* W2 第十四批：分数与进度条改由「语义类 + CSS 令牌」承载。
+   原实现用 :style 内联注入 color/background —— 内联样式优先级高于任何作者样式表规则，
+   浅底无法翻深；且模块 5 档等级色在浅底实测 2.08~3.00 全部不达标（该路由不在主探针
+   覆盖范围 ⇒ 此前一直隐形）。改法：深底色值仍由模块内联注入 --chp-level-src
+   （保留单一真源，深底渲染逐字节不变），浅底按档给同色相翻深版。 */
+.chp-health-num { color: var(--w2-chp-level-fg, var(--chp-level-src, #95a5a6)); }
+.chp-bar-fill { background: var(--w2-chp-bar-fg, var(--chp-level-src, #95a5a6)); }
+/* 分数 40px 粗体（WCAG 大字阈值 3:1），实测留余量 ≥4.2:1；底色 = 卡底 rgb(245,243,238) */
+[data-bg="light"] .chp-health-num--excellence { --w2-chp-level-fg: #1e8449; }
+[data-bg="light"] .chp-health-num--good { --w2-chp-level-fg: #2079b4; }
+[data-bg="light"] .chp-health-num--growing { --w2-chp-level-fg: #a36708; }
+[data-bg="light"] .chp-health-num--starting { --w2-chp-level-fg: #b25e14; }
+[data-bg="light"] .chp-health-num--idle { --w2-chp-level-fg: #657779; }
+/* 进度条填充为非文本图形（WCAG 1.4.11 阈值 3:1，对轨道底 rgb(246,244,239)），留余量 ≥3.4:1 */
+[data-bg="light"] .chp-bar-fill--excellence { --w2-chp-bar-fg: #229653; }
+[data-bg="light"] .chp-bar-fill--good { --w2-chp-bar-fg: #258ace; }
+[data-bg="light"] .chp-bar-fill--growing { --w2-chp-bar-fg: #b97509; }
+[data-bg="light"] .chp-bar-fill--starting { --w2-chp-bar-fg: #c96a17; }
+[data-bg="light"] .chp-bar-fill--idle { --w2-chp-bar-fg: #738889; }
 .chp-health-max { font-size: var(--hf-f-xs); opacity: 0.55; }
 .chp-bar {
   margin-top: var(--hf-s-sm);

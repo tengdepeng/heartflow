@@ -111,6 +111,16 @@ export { EMOTION_OPTIONS, EMOTION_FLOWERS, FLOWER_VARIETIES }
 
 // ---- 情绪健康度 ----
 
+/**
+ * 情绪健康等级语义键。
+ *
+ * 用途：让 UI 层用「语义类」而非「内联色值」承载等级色。
+ * 内联 :style 的 color 无法被任何 CSS 规则覆盖（含 !important 之外的一切），
+ * 故浅底翻深无处落脚；而各档色值在浅底上（真实卡底 #faf9f7）实测全部不足 4.5:1。
+ * key 只表达「哪一档」，具体色值交由组件 CSS 按主题给（深底取模块原色，浅底取同色相翻深版）。
+ */
+export type HealthLevelKey = 'sunny' | 'breeze' | 'cloudy' | 'thirsty' | 'sowing'
+
 export interface EmotionHealth {
   /** 综合评分 0-100 */
   score: number
@@ -127,7 +137,7 @@ export interface EmotionHealth {
   /** 最近情绪趋势 */
   recentTrend: 'improving' | 'stable' | 'declining'
   /** 健康等级 */
-  level: { label: string; color: string }
+  level: { label: string; color: string; key: HealthLevelKey }
   /** 改善建议 */
   suggestions: string[]
 }
@@ -291,12 +301,12 @@ export function useEmotionBridge() {
       positiveRatio * 40 + diversity * 30 + (recentTrend === 'improving' ? 20 : recentTrend === 'stable' ? 10 : 0) + 10
     )
 
-    let level: { label: string; color: string }
-    if (score >= 80) level = { label: '阳光明媚', color: '#f0c040' }
-    else if (score >= 60) level = { label: '微风和煦', color: '#80b8d0' }
-    else if (score >= 40) level = { label: '多云转晴', color: '#9080b8' }
-    else if (score >= 20) level = { label: '需要灌溉', color: '#c05050' }
-    else level = { label: '待播种', color: '#95a5a6' }
+    let level: { label: string; color: string; key: HealthLevelKey }
+    if (score >= 80) level = { label: '阳光明媚', color: '#f0c040', key: 'sunny' }
+    else if (score >= 60) level = { label: '微风和煦', color: '#80b8d0', key: 'breeze' }
+    else if (score >= 40) level = { label: '多云转晴', color: '#9080b8', key: 'cloudy' }
+    else if (score >= 20) level = { label: '需要灌溉', color: '#c05050', key: 'thirsty' }
+    else level = { label: '待播种', color: '#95a5a6', key: 'sowing' }
 
     const suggestions: string[] = []
     if (records.length === 0) {
