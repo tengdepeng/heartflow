@@ -238,14 +238,14 @@ function fmtHour(h: number): string {
 .tcp-subtitle {
   margin: var(--hf-s-xxs) 0 0;
   font-size: var(--hf-f-xs);
-  color: rgba(var(--text-primary-rgb), 0.45);
+  color: var(--text-dim);
 }
 
 .tcp-block-label {
   display: block;
   margin-bottom: var(--hf-s-xs);
   font-size: var(--hf-f-xs);
-  color: rgba(var(--text-primary-rgb), 0.5);
+  color: var(--text-dim);
 }
 
 .tcp-clock {
@@ -266,7 +266,7 @@ function fmtHour(h: number): string {
 .tcp-clock-period {
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-semibold);
-  color: #8a9a7a;
+  color: #9fb38c;
 }
 
 .tcp-clock-meridian {
@@ -277,7 +277,7 @@ function fmtHour(h: number): string {
 .tcp-clock-hours {
   margin-left: auto;
   font-size: var(--hf-f-xs);
-  color: rgba(var(--text-primary-rgb), 0.45);
+  color: var(--text-dim);
 }
 
 .tcp-clock-list {
@@ -292,13 +292,13 @@ function fmtHour(h: number): string {
   border: 1px solid rgba(var(--accent-rgb), 0.12);
   background: rgba(var(--bg-card-rgb), 0.4);
   font-size: var(--hf-f-xs);
-  color: rgba(var(--text-primary-rgb), 0.55);
+  color: var(--text-dim);
 }
 
 .tcp-clock-slot.is-active {
   border-color: rgba(138, 154, 122, 0.45);
   background: rgba(138, 154, 122, 0.16);
-  color: #8a9a7a;
+  color: #9fb38c;
   font-weight: var(--hf-fw-semibold);
 }
 
@@ -353,13 +353,13 @@ function fmtHour(h: number): string {
 
 .tcp-meridian-meta {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--text-primary-rgb), 0.4);
+  color: var(--text-medium);
 }
 
 .tcp-meridian-toggle {
   margin-left: auto;
   font-size: var(--hf-f-xs);
-  color: rgba(var(--text-primary-rgb), 0.4);
+  color: var(--text-medium);
 }
 
 .tcp-meridian-detail {
@@ -466,13 +466,13 @@ function fmtHour(h: number): string {
 
 .tcp-result-meta {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--text-primary-rgb), 0.4);
+  color: var(--text-medium);
 }
 
 .tcp-result-fav {
   margin-left: auto;
   font-size: var(--hf-f-xs);
-  color: rgba(var(--text-primary-rgb), 0.35);
+  color: var(--text-medium);
 }
 
 .tcp-result-fav.is-fav {
@@ -482,7 +482,7 @@ function fmtHour(h: number): string {
 .tcp-hint {
   margin: var(--hf-s-xs) 0 0;
   font-size: var(--hf-f-xs);
-  color: rgba(var(--text-primary-rgb), 0.4);
+  color: var(--text-dim);
 }
 
 .tcp-detail {
@@ -515,7 +515,7 @@ function fmtHour(h: number): string {
 
 .tcp-detail-meta {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--text-primary-rgb), 0.45);
+  color: var(--text-dim);
 }
 
 .tcp-fav {
@@ -524,7 +524,7 @@ function fmtHour(h: number): string {
   border: 1px solid rgba(var(--accent-rgb), 0.18);
   border-radius: var(--hf-r-pill);
   background: transparent;
-  color: rgba(var(--text-primary-rgb), 0.6);
+  color: var(--text-medium);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
@@ -593,7 +593,7 @@ function fmtHour(h: number): string {
   margin: 0;
   font-size: var(--hf-f-xs);
   line-height: 1.7;
-  color: rgba(var(--text-primary-rgb), 0.5);
+  color: var(--text-dim);
 }
 
 .tcp-songs {
@@ -612,7 +612,7 @@ function fmtHour(h: number): string {
   margin: 0 0 var(--hf-s-xs);
   font-size: var(--hf-f-xs);
   font-weight: var(--hf-fw-semibold);
-  color: #8a9a7a;
+  color: #9fb38c;
 }
 
 .tcp-song-content {
@@ -626,6 +626,31 @@ function fmtHour(h: number): string {
   margin: 0;
   font-size: var(--hf-f-xs);
   line-height: 1.6;
-  color: rgba(var(--text-primary-rgb), 0.45);
+  color: var(--text-dim);
 }
+
+/* ── W2 第22批：浅底适配 ──────────────────────────────────────────────
+   根因：组件用 rgba(var(--bg-card-rgb), X) 作卡背景，而 --bg-card-rgb 在浅底
+   未翻转（仍是暗色 rgb）→ 浅底渲染成中灰块，暗色低 alpha 文字全部崩。
+   此处仅对 [data-bg="light"] 显式翻浅，深底(base)零改动、浅底值守恒。
+   实色点缀（绿/金/红）在浅底加深以满足 WCAG AA。 */
+[data-bg="light"] .tcp-panel { background: rgba(255, 255, 255, 0.7); }
+[data-bg="light"] .tcp-clock-active { background: rgba(138, 154, 122, 0.18); }
+[data-bg="light"] .tcp-clock-slot { background: rgba(255, 255, 255, 0.6); }
+[data-bg="light"] .tcp-clock-slot.is-active { color: #4d5a3e; }
+[data-bg="light"] .tcp-insights { background: rgba(217, 164, 65, 0.12); }
+[data-bg="light"] .tcp-meridian { background: rgba(255, 255, 255, 0.6); }
+[data-bg="light"] .tcp-input { background: rgba(255, 255, 255, 0.85); }
+[data-bg="light"] .tcp-result.is-active { background: rgba(var(--accent-rgb), 0.14); }
+[data-bg="light"] .tcp-detail { background: rgba(var(--accent-rgb), 0.1); }
+[data-bg="light"] .tcp-excerpt { background: rgba(255, 255, 255, 0.6); }
+[data-bg="light"] .tcp-song { background: rgba(138, 154, 122, 0.16); }
+/* 实色点缀：浅底加深 */
+[data-bg="light"] .tcp-clock-period,
+[data-bg="light"] .tcp-song-title { color: #4d5a3e; }
+[data-bg="light"] .tcp-excerpt-head,
+[data-bg="light"] .tcp-detail-label { color: #7a540c; }
+[data-bg="light"] .tcp-result-fav.is-fav,
+[data-bg="light"] .tcp-fav.is-fav,
+[data-bg="light"] .tcp-fav:hover { color: #a8432f; }
 </style>
