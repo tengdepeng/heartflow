@@ -21,6 +21,11 @@
       </div>
     </header>
 
+    <!-- 今日历面速览（跨房联动：七曜 / 二十八宿，经 useLuminary 取当日值；宪法：只呈现不评判） -->
+    <section data-enter class="home-daily-almanac">
+      <DailyAlmanacChip />
+    </section>
+
     <!-- 场景切换栏 -->
     <section data-enter class="scene-tabs">
       <div class="scene-tabs-track">
@@ -267,6 +272,7 @@ import { aggregateTodayRoomStats } from '../modules/home/today-room-stats'
 import type { TodayRoomStats } from '../modules/home/today-room-stats'
 import HomeBridgePanel from '../components/HomeBridgePanel.vue'
 import DesktopCompanionPanel from '../components/DesktopCompanionPanel.vue'
+import DailyAlmanacChip from '../components/DailyAlmanacChip.vue'
 import PetHatchPanel from '../components/PetHatchPanel.vue'
 
 const { entranceRef, entranceClass } = useViewEntrance()
@@ -652,6 +658,11 @@ onUnmounted(() => disable3D())
 }
 
 /* ---- 头部入场动画 ---- */
+.home-daily-almanac {
+  display: flex;
+  justify-content: center;
+}
+
 .home-header {
   text-align: center;
   position: relative;
