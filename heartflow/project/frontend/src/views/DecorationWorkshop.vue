@@ -392,7 +392,7 @@ function navTo(path: string) {
 
 .overview-label {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.35);
+  color: rgba(var(--accent-text-rgb), 0.85);
   letter-spacing: 1px;
 }
 
@@ -408,7 +408,7 @@ function navTo(path: string) {
   align-items: center;
   gap: var(--hf-s-sm);
   font-size: var(--hf-f-sm);
-  color: rgba(var(--accent-text-rgb), 0.5);
+  color: rgba(var(--accent-text-rgb), 0.85);
   letter-spacing: 2px;
   margin-bottom: var(--hf-s-md);
   font-weight: var(--hf-fw-medium);
@@ -466,13 +466,13 @@ function navTo(path: string) {
 .tool-name {
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-medium);
-  color: rgba(var(--accent-text-rgb), 0.8);
+  color: rgba(var(--accent-text-rgb), 0.85);
   margin-bottom: var(--hf-s-xxs);
 }
 
 .tool-desc {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.3);
+  color: rgba(var(--accent-text-rgb), 0.85);
   line-height: 1.4;
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -498,12 +498,12 @@ function navTo(path: string) {
 
 .status-text {
   font-size: var(--hf-f-micro);
-  color: rgba(var(--accent-text-rgb), 0.3);
+  color: rgba(var(--accent-text-rgb), 0.85);
 }
 
 .tool-arrow {
   font-size: var(--hf-f-md);
-  color: rgba(var(--accent-text-rgb), 0.2);
+  color: rgba(var(--accent-text-rgb), 0.85);
   flex-shrink: 0;
 }
 
@@ -545,17 +545,17 @@ function navTo(path: string) {
 
 .history-action {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.5);
+  color: rgba(var(--accent-text-rgb), 0.85);
 }
 
 .history-detail {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.25);
+  color: rgba(var(--accent-text-rgb), 0.85);
 }
 
 .history-time {
   font-size: var(--hf-f-micro);
-  color: rgba(var(--accent-text-rgb), 0.2);
+  color: rgba(var(--accent-text-rgb), 0.85);
   flex-shrink: 0;
 }
 
@@ -574,7 +574,7 @@ function navTo(path: string) {
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
   background: rgba(var(--accent-rgb), 0.05);
-  color: rgba(var(--accent-text-rgb), 0.55);
+  color: rgba(var(--accent-text-rgb), 0.85);
   font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;

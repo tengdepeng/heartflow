@@ -767,7 +767,7 @@ onMounted(() => {
 
 .overview-label {
   font-size: var(--hf-f-micro);
-  color: rgba(var(--accent-text-rgb), 0.5);
+  color: rgba(var(--accent-text-rgb), 0.85);
   letter-spacing: 0.5px;
 }
 
@@ -823,7 +823,7 @@ onMounted(() => {
 
 .tp-section-desc {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.45);
+  color: rgba(var(--accent-text-rgb), 0.85);
 }
 
 .setting-controls {
@@ -897,7 +897,7 @@ onMounted(() => {
   border: 1px solid rgba(var(--accent-rgb), 0.15);
   border-radius: var(--hf-r-xs);
   background: rgba(var(--accent-rgb), 0.06);
-  color: rgba(var(--accent-text-rgb), 0.6);
+  color: rgba(var(--accent-text-rgb), 0.85);
   cursor: pointer;
   transition: all var(--hf-motion-lg) var(--hf-ease-base);
 
@@ -927,14 +927,14 @@ onMounted(() => {
   border: none;
   border-radius: var(--hf-r-xs);
   background: transparent;
-  color: rgba(var(--accent-text-rgb), 0.4);
+  color: rgba(var(--accent-text-rgb), 0.85);
   cursor: pointer;
   transition: all var(--hf-motion-lg) var(--hf-ease-base);
   white-space: nowrap;
 }
 
 .tp-seg-option:hover {
-  color: rgba(var(--accent-text-rgb), 0.7);
+  color: rgba(var(--accent-text-rgb), 0.85);
 }
 
 .tp-seg-option.active {
@@ -955,7 +955,7 @@ onMounted(() => {
 
 .color-picker-label {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.45);
+  color: rgba(var(--accent-text-rgb), 0.85);
   white-space: nowrap;
 }
 
@@ -1004,7 +1004,7 @@ onMounted(() => {
 
 .preview-label {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.45);
+  color: rgba(var(--accent-text-rgb), 0.85);
   display: block;
   margin-bottom: var(--hf-s-sm);
 }
@@ -1149,7 +1149,7 @@ onMounted(() => {
 
 .preview-hint {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.4);
+  color: rgba(var(--accent-text-rgb), 0.85);
   margin-top: var(--hf-s-sm);
   position: relative;
   z-index: var(--hf-z-raised);
