@@ -167,7 +167,7 @@ watch(() => props.records.length, () => {
 }
 .ost-stat-label {
   font-size: var(--hf-f-xs);
-  color: var(--w2-ost-stat-label-fg, rgba(var(--hf-ink-warm-232-228-216-rgb), 0.5));
+  color: var(--w2-ost-stat-label-fg, rgba(var(--hf-ink-warm-232-228-216-rgb), 0.6));
 }
 .ost-bar-row {
   display: flex;
@@ -214,7 +214,7 @@ watch(() => props.records.length, () => {
 }
 .ost-room-count {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.5);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.6);
 }
 .ost-trend {
   display: flex;
@@ -238,11 +238,11 @@ watch(() => props.records.length, () => {
 }
 .ost-trend-label {
   font-size: var(--hf-f-micro);
-  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.45);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.6);
 }
 .ost-hint {
   font-size: var(--hf-f-xs);
-  color: var(--w2-ost-hint-fg, rgba(var(--hf-ink-warm-232-228-216-rgb), 0.5));
+  color: var(--w2-ost-hint-fg, rgba(var(--hf-ink-warm-232-228-216-rgb), 0.6));
 }
 
 

@@ -1,0 +1,43 @@
+W2 深色对比度：第二十五批（OutputSnapshotsPanel + OutputStatsPanel）
+
+问题
+- 真机探针（probe_deep_v5，端口 1025）实测 output 路由 os-stat-label / os-hint /
+  ost-stat-label / ost-hint 共 9 处失败，ratio 4.42~4.43，低于 WCAG AA 门槛 4.5。
+- 失败色值统一为 rgba(var(--hf-ink-warm-232-228-216-rgb), 0.5)：暖白墨色通道被
+  0.5 alpha 稀释，恰好卡在门槛线下方（差 0.08）。
+- 另有 4 处同源隐患未被探针捕获（组件未渲染到该状态）：os-snap-count 0.45、
+  os-snap-del 0.4、os-snap-time 0.35、ost-room-count 0.5、ost-trend-label 0.45。
+
+根因判定（本批关键决策依据）
+- 墨色通道 --hf-ink-warm-232-228-216-rgb 是「会翻转」的令牌：
+  design-tokens.css:144 深底 = 232,228,216（浅暖白）
+  design-tokens.css:872 浅底 = 59,55,43（深墨，位于 :851 的 [data-bg="light"] 块内）
+  且 stores/style.ts 无 JS 运行时覆盖。
+- 因此提 alpha 对深/浅双底同向受益：深底浅暖白更实 ⇒ 对比升；浅底深墨更实 ⇒ 对比亦升。
+  这与第二十三批「低明度紫族靠提 alpha 永远救不了」形成对照 —— 提 alpha 前必须先判色族。
+
+修复
+- 将两文件中该令牌的全部低 alpha（0.35/0.4/0.45/0.5）统一提至 0.6，共 9 处：
+  OutputSnapshotsPanel.vue —— os-stat-label、os-hint、os-snap-count、
+                              os-snap-del、os-snap-time
+  OutputStatsPanel.vue     —— ost-stat-label、ost-hint、ost-room-count、
+                              ost-trend-label
+- 0.6 取该文件中既有已达标值（os-block-label / ost-block-label 同为 0.6），
+  保持同一视觉层次的语言一致。
+- 浅底覆写 [data-bg="light"] .os-* / .ost-* 原样未动 ⇒ 浅底像素零变化。
+
+验证（真机探针实测，非估算）
+- 深底 WCAG 总违规 664 → 650；os-* / ost-* 深底失败 0 处。
+- 浅底 WCAG 总违规 578 → 580（+2 为并行执行体改动与 ±5 测量噪声，分散于多个无关路由）；
+  os-* / ost-* 浅底失败 0 处，本批零退化。
+- vue-tsc --noEmit：3 个 TS2554 错误，全部位于并行执行体脏文件
+  src/modules/safety/__tests__/property.vault-cipher.test.ts（60/85/100 行），
+  与本批纯 CSS 改动无关，属既有失败，非本批引入。
+
+工程备注
+- 9 处替换用一次性 Node 脚本 audit/_fix_output.mjs 落地，脚本带「期望命中数校验」
+  （OutputSnapshots 5 / OutputStats 4），命中不符即中止写入，防静默漏替换；
+  规避「同消息多次 Edit 同一文件仅 1 处落盘」坑。
+- 脚本初版取值正则 /0\.\d+$/ 因末尾为 ) 而失配抛 TypeError；因校验在写入前中止，
+  文件未被改动；修正为 /0\.\d+(?=\))/ 后成功。
+- 本批未触碰任何并行执行体脏文件；仅精确 add 本组件 2 文件 + 本说明文件；不 push。

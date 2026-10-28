@@ -151,7 +151,7 @@ function formatTime(iso: string) {
 }
 .os-stat-label {
   font-size: var(--hf-f-xs);
-  color: var(--w2-os-stat-label-fg, rgba(var(--hf-ink-warm-232-228-216-rgb), 0.5));
+  color: var(--w2-os-stat-label-fg, rgba(var(--hf-ink-warm-232-228-216-rgb), 0.6));
 }
 .os-row {
   display: flex;
@@ -191,7 +191,7 @@ function formatTime(iso: string) {
 }
 .os-hint {
   font-size: var(--hf-f-xs);
-  color: var(--w2-os-hint-fg, rgba(var(--hf-ink-warm-232-228-216-rgb), 0.5));
+  color: var(--w2-os-hint-fg, rgba(var(--hf-ink-warm-232-228-216-rgb), 0.6));
   margin-top: var(--hf-s-sm);
 }
 .os-snap {
@@ -213,19 +213,19 @@ function formatTime(iso: string) {
 }
 .os-snap-count {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.45);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.6);
 }
 .os-snap-del {
   margin-left: auto;
   background: none;
   border: none;
-  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.4);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.6);
   font-size: var(--hf-f-md);
   cursor: pointer;
 }
 .os-snap-time {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.35);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.6);
 }
 .os-snap-actions {
   margin-top: var(--hf-s-xs);
