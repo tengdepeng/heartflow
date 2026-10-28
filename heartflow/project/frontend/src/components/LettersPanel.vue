@@ -151,7 +151,7 @@ function bundleRange(b: { messages: { ts: string }[] }): string {
 }
 .lt-stat {
   flex: 1;
-  background: rgba(20, 26, 38, 0.45);
+  background: rgba(20, 26, 38, 0.62);
   border: 1px solid rgba(140, 160, 190, 0.12);
   border-radius: var(--hf-r-md);
   padding: var(--hf-s-sm);
@@ -283,7 +283,8 @@ function bundleRange(b: { messages: { ts: string }[] }): string {
 
 /* W2 第九批-A：浅底主题对比度收编（深底渲染逐字节不变）。
    真值像素裁定见 _w2_b9_truth3.mjs（抑制 night-dim 后抽样真实渲染像素）：
-   面板区为浅底 rgb(177~186)，.lt-stat 卡片叠加 rgba(20,26,38,.45) 后降到 rgb(108)（深卡）。
+   面板区为浅底 rgb(177~186)，.lt-stat 卡片叠加 rgba(20,26,38,.62) 后降到 rgb(81)（深卡）；
+   study 路由卡片落在更浅父卡（有效底 ~rgb(144)），白字仅 3.14 失败 ⇒ 提卡底不透明度 0.45→0.62 使有效底降到 ~rgb(105)，白字 5.5:1 达标（深底不变）。
    ⇒ 面板级文字（title/sub/block-label/hint/range-note）在浅底上用恒白仅 1.9~2.1:1（失败），
      改走深墨通道 --hf-ink-white-rgb（浅底值 rgb(31,27,22)，约 8.2:1，达标）；
    ⇒ 统计卡为深卡，恒白 4.92:1 达标，保留恒白。 */

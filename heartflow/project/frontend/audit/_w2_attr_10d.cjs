@@ -25,7 +25,6 @@ if (!realDirtyPaths.length) {
 }
 const status = realDirtyPaths
 const dirty = new Set(status.map(f => f.replace('heartflow/project/frontend/src/', '')).filter(Boolean).map(p => p.replace(/\\/g, '/')))
-const dirty = new Set(status.map(f => f.replace('heartflow/project/frontend/src/', '')).filter(Boolean).map(p => p.replace(/\\/g, '/')))
 
 // ---- 亮度工具 ----
 const lin = c => { c /= 255; return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4) }
@@ -37,26 +36,31 @@ const parseRGBA = s => { const m = String(s).match(/rgba?\(([^)]+)\)/); if (!m) 
 const mix = (b, t, tgt) => [b[0] + (tgt[0] - b[0]) * t, b[1] + (tgt[1] - b[1]) * t, b[2] + (tgt[2] - b[2]) * t]
 
 // 给定底色 bg / 文字基色 base / alpha / 目标 need，给出建议色与方向
+// 方向判定以「白字能否达标」为准：whiteRatio=(1+0.05)/(Lbg+0.05)；≥need 才可提亮，否则必须加深/提 alpha
 function suggest(base, alpha, bgRGB, need) {
   const Lbg = lumArr(bgRGB), Lraw = lumArr(base)
   const target = need + 0.5 // 安全余量
-  const dir = Lbg < 0.35 ? 'light' : 'dark'
-  const Lt = dir === 'light' ? target * (Lbg + 0.05) - 0.05 : (Lbg + 0.05) / target - 0.05
-  // 中灰底 + 文字被 alpha 稀释（raw 比底暗）→ 直接提高 alpha 即可加深
-  if (dir === 'dark' && alpha < 1 && Lraw < Lbg) {
-    let a = (Lt - Lbg) / (Lraw - Lbg) // a*Lraw+(1-a)*Lbg = Lt
+  const whiteRatio = (1.0 + 0.05) / (Lbg + 0.05) // 文字全白时能达到的最大对比度
+  if (whiteRatio >= need) {
+    // 底色够暗 ⇒ 提亮文字（向白）即可达标
+    const Lt = Math.min(1, target * (Lbg + 0.05) - 0.05)
+    const tgt = [255, 255, 255]; let lo = 0, hi = 1, best = 1
+    for (let i = 0; i < 40; i++) { const t = (lo + hi) / 2; const L = lumArr(mix(base, t, tgt)); if (L >= Lt) { best = t; hi = t } else lo = t }
+    const c = mix(base, best, tgt).map(Math.round)
+    return { val: `rgb(${c[0]}, ${c[1]}, ${c[2]})`, dir: 'light', Lt: +Lt.toFixed(3) }
+  }
+  // 底色不够暗（白字也不达标）→ 必须加深 / 提 alpha
+  if (alpha < 1 && Lraw < Lbg) {
+    const LtTarget = (Lbg + 0.05) / target - 0.05
+    let a = (LtTarget - Lbg) / (Lraw - Lbg) // a*Lraw+(1-a)*Lbg = LtTarget
     a = Math.min(1, Math.max(0.01, a * 1.08))
-    return { val: `rgba(${base[0]}, ${base[1]}, ${base[2]}, ${a.toFixed(2)})`, dir: 'darken(raise alpha)', Lt: +Lt.toFixed(3) }
+    return { val: `rgba(${base[0]}, ${base[1]}, ${base[2]}, ${a.toFixed(2)})`, dir: 'darken(raise alpha)', Lt: +LtTarget.toFixed(3) }
   }
-  const tgt = dir === 'light' ? [255, 255, 255] : [0, 0, 0]
-  let lo = 0, hi = 1, best = dir === 'light' ? 1 : 0
-  for (let i = 0; i < 40; i++) {
-    const t = (lo + hi) / 2
-    const L = lumArr(mix(base, t, tgt))
-    if (dir === 'light') { if (L >= Lt) { best = t; hi = t } else lo = t } else { if (L <= Lt) { best = t; hi = t } else lo = t }
-  }
+  const Lt = (Lbg + 0.05) / target - 0.05
+  const tgt = [0, 0, 0]; let lo = 0, hi = 1, best = 0
+  for (let i = 0; i < 40; i++) { const t = (lo + hi) / 2; const L = lumArr(mix(base, t, tgt)); if (L <= Lt) { best = t; hi = t } else lo = t }
   const c = mix(base, best, tgt).map(Math.round)
-  return { val: `rgb(${c[0]}, ${c[1]}, ${c[2]})`, dir, Lt: +Lt.toFixed(3) }
+  return { val: `rgb(${c[0]}, ${c[1]}, ${c[2]})`, dir: 'dark', Lt: +Lt.toFixed(3) }
 }
 
 // ---- 收集 10-D 候选类 ----
@@ -138,10 +142,21 @@ md += '> 建议色由脚本按「目标比 need+0.5 余量、保持色相」算�
 
 for (const f of list) {
   const recs = fileMap[f]
-  md += '## ' + f + (recs[0].isDirty ? '   ⚠️（并发脏文件，暂不改）' : '') + '   （' + recs.length + ' 元素）' + nl + nl
-  md += '| 类名 | 路由 | 当前 color | 底色 bgColor (lum) | ratio/need | 方向 | 建议色 | 文本 |' + nl
+  // 按类聚合：每类一行
+  const byCls = {}
+  for (const r of recs) {
+    const a = byCls[r.cls] || (byCls[r.cls] = { count: 0, routes: new Set(), sample: null, dirty: false })
+    a.count++; a.routes.add(r.route); a.dirty = a.dirty || r.isDirty; if (!a.sample) a.sample = r
+  }
+  const clsKeys = Object.keys(byCls).sort()
+  md += '## ' + f + (recs[0].isDirty ? '   ⚠️（并发脏文件，暂不改）' : '') + '   （' + recs.length + ' 实例 / ' + clsKeys.length + ' 类）' + nl + nl
+  md += '| 类名 | 实例数 | 路由 | 当前 color | 底色 bgColor (lum) | ratio/need | 方向 | 建议色 |' + nl
   md += '|---|---|---|---|---|---|---|---|' + nl
-  for (const r of recs) md += '| `.`' + r.cls + '` | ' + r.route + ' | `' + r.color + '` | `' + r.bgColor + '` (' + r.bgLum + ') | ' + r.ratio + '/' + r.need + ' | ' + r.suggestDir + ' | `' + r.suggestVal + '` | ' + (r.text || '').slice(0, 12) + ' |' + nl
+  for (const c of clsKeys) {
+    const a = byCls[c]; const r = a.sample
+    const routes = a.routes.size >= 19 ? '全部 19 路由' : [...a.routes].join(', ')
+    md += '| `' + '.' + c + '` | ' + a.count + ' | ' + routes + ' | `' + r.color + '` | `' + r.bgColor + '` (' + r.bgLum + ') | ' + r.ratio + '/' + r.need + ' | ' + r.suggestDir + ' | `' + r.suggestVal + '` |' + nl
+  }
   md += nl
 }
 fs.writeFileSync(ROOT + '/audit/_w2_worklist_10D.md', md)
