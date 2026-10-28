@@ -347,6 +347,12 @@ describe('宪法合规 · 数据主权 （第1条）', () => {
       // 入参被 `dataUri.startsWith('data:')` 硬前置校验，非 data: 直接 return null，
       // **不可能外联**；闸门为纯文本匹配 fetch( 看不穿该前置条件，属扫描器误伤（实证 2026-10-13）。
       'modules/desktop-shortcut/icon.ts',
+      // Breeze TTS 2：用户自跑的**本地大模型推理服务**（可选 provider，默认不激活）。
+      // 请求目标恒为用户配置的 endpoint，且每次 speak() 调用前先经 isLocalBoundaryUrl 硬校验
+      // （仅放行 localhost/127.0.0.1/::1/私有 IPv4 段/.local/.lan/.home），非本地边界直接抛错
+      // 并降级到系统内置语音 ⇒ fail-closed by construction，与 modules/sync/transport.ts
+      // 同一守卫范式，守第1条本地私有。
+      'modules/tts/breeze-tts2-provider.ts',
     ]
 
     const violations: string[] = []

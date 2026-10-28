@@ -10,6 +10,8 @@
 // ============================================================
 import type { TtsProvider, TtsSpeakOptions } from './tts-provider'
 import { WebSpeechTtsProvider } from './web-speech-provider'
+// 宪法第1条（本地私有）：TTS 端点必须落在本地边界，复用 sync 传输层同一套硬校验
+import { isLocalBoundaryUrl } from '../sync/transport'
 
 interface BreezeConfig {
   endpoint: string
@@ -99,6 +101,11 @@ export class BreezeTTS2Provider implements TtsProvider {
 
     void (async () => {
       try {
+        // 宪法第1条（本地私有）：端点恒为用户自跑的本地推理服务，先经本地边界硬校验，
+        // 非本地一律拒绝 ⇒ 不可能外发到公网（fail-closed）。与 modules/sync/transport.ts 同范式。
+        if (!isLocalBoundaryUrl(this.endpoint)) {
+          throw new Error(`拒绝非本地 TTS 端点（违反宪法第1条本地私有）：${this.endpoint}`)
+        }
         const resp = await fetch(`${this.endpoint}/v1/audio/speech`, {
           method: 'POST',
           body: form,
