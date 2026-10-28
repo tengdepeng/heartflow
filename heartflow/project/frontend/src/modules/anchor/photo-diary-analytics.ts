@@ -959,7 +959,13 @@ export function findDuplicatePhotos(entries: PhotoEntry[]): IPhotoDuplicateGroup
 //   >=100% 已超预算 / >=85% 即将写满 / >=60% 接近上限 / 其余安全
 // ============================================================
 
-/** 照片日记存储占用分项（字符数口径，dataURL 全 ASCII ⇒ 字符数=字节数） */
+/** UTF-8 字节长度。AES-GCM 加密按字节计密文，而 JS 字符串 .length 是 UTF-16 码元数；
+ *  中文等码点 >1 字节 ⇒ 字符数 ≠ 字节数。容量投影必须对齐字节（P3-1）。 */
+export function utf8Len(s: string): number {
+  return new TextEncoder().encode(s).length
+}
+
+/** 照片日记存储占用分项。Chars = JS 字符数（展示/守恒断言用）；Bytes = UTF-8 字节数（加密态密文投影用）。 */
 export interface IPhotoUsageBreakdown {
   /** 所有 entry.images 非空串 length 之和 */
   imagesChars: number
@@ -969,6 +975,11 @@ export interface IPhotoUsageBreakdown {
   metaChars: number
   /** JSON.stringify(entries).length（与 canWrite 的字符口径一致） */
   totalChars: number
+  /** 各项的 UTF-8 字节镜像：imagesBytes/thumbsBytes/metaBytes/totalBytes */
+  imagesBytes: number
+  thumbsBytes: number
+  metaBytes: number
+  totalBytes: number
 }
 
 /**
@@ -982,16 +993,23 @@ export interface IPhotoUsageBreakdown {
 export function photoDiaryUsage(entries: PhotoEntry[]): IPhotoUsageBreakdown {
   let imagesChars = 0
   let thumbsChars = 0
+  let imagesBytes = 0
+  let thumbsBytes = 0
   for (const e of entries) {
-    for (const img of e.images ?? []) if (img) imagesChars += img.length
-    for (const th of e.thumbs ?? []) if (th) thumbsChars += th.length
+    for (const img of e.images ?? []) if (img) { imagesChars += img.length; imagesBytes += utf8Len(img) }
+    for (const th of e.thumbs ?? []) if (th) { thumbsChars += th.length; thumbsBytes += utf8Len(th) }
   }
   const totalChars = entries.length ? JSON.stringify(entries).length : 0
+  const totalBytes = entries.length ? utf8Len(JSON.stringify(entries)) : 0
   return {
     imagesChars,
     thumbsChars,
     metaChars: Math.max(0, totalChars - imagesChars - thumbsChars),
     totalChars,
+    imagesBytes,
+    thumbsBytes,
+    metaBytes: Math.max(0, totalBytes - imagesBytes - thumbsBytes),
+    totalBytes,
   }
 }
 

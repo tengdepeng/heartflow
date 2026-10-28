@@ -726,7 +726,16 @@ describe('photoDiaryUsage 存储占用分项', () => {
   })
 
   it('空 entries ⇒ 全 0（空库特化：否则 "[]" 的 2 字符会让空态永不触发）', () => {
-    expect(photoDiaryUsage([])).toEqual({ imagesChars: 0, thumbsChars: 0, metaChars: 0, totalChars: 0 })
+    expect(photoDiaryUsage([])).toEqual({
+      imagesChars: 0,
+      thumbsChars: 0,
+      metaChars: 0,
+      totalChars: 0,
+      imagesBytes: 0,
+      thumbsBytes: 0,
+      metaBytes: 0,
+      totalBytes: 0,
+    })
   })
 })
 

@@ -9,7 +9,7 @@
 //
 // 攻击面：
 //  V1  加密关闭 ⇒ 显示百分比 = 明文 totalChars / 预算
-//  V2  加密开启 ⇒ 显示百分比 = estimateEnvelopeLen(totalChars) / 预算（应显著更高）
+//  V2  加密开启 ⇒ 显示百分比 = estimateEnvelopeLen(totalBytes) / 预算（应显著更高）
 //  V3  临界复现：明文 ~36% 的区间，加密态应显示 ≥90%（矛盾消除）
 //  V4  分项明细绝对字节随密文投影缩放（images/thumbs/meta 求和 ≈ 总览 usedChars）
 //  V5  分档（level）随投影口径走，加密临界的「已超预算」与非加密对齐
@@ -28,15 +28,22 @@ const MB = 1_048_576
 const DEFAULT_BUDGET_MB = Math.round((PHOTO_SOFT_LIMIT_CHARS / MB) * 10000) / 10000
 const budgetChars = Math.round(DEFAULT_BUDGET_MB * MB)
 
-/** 造一份 usage：images/thumbs/meta 占比 80/10/10，便于校验分项求和 */
-function usage(totalChars: number): any {
+/** 造一份 usage：images/thumbs/meta 占比 80/10/10，便于校验分项求和。
+ *  byteMult 模拟「字符数→UTF-8 字节」倍数：ASCII=1（字符=字节），纯中文=3（P3-1 中文低估回归）。 */
+function usage(totalChars: number, byteMult = 1): any {
   const images = Math.round(totalChars * 0.8)
   const thumbs = Math.round(totalChars * 0.1)
+  const meta = Math.max(0, totalChars - images - thumbs)
+  const mk = (c: number) => Math.round(c * byteMult)
   return {
     imagesChars: images,
     thumbsChars: thumbs,
-    metaChars: Math.max(0, totalChars - images - thumbs),
+    metaChars: meta,
     totalChars,
+    imagesBytes: mk(images),
+    thumbsBytes: mk(thumbs),
+    metaBytes: mk(meta),
+    totalBytes: mk(totalChars),
   }
 }
 
@@ -69,16 +76,16 @@ describe('PhotoStorageView · P2-1 加密态容量口径', () => {
     encryptionActive.value = true
     const u = usage(1_000_000)
     const wrapper = mount(PhotoStorageView, { props: { usage: u, detail: detail(), trashCount: 0 } })
-    const used = estimateEnvelopeLen(u.totalChars)
+    const used = estimateEnvelopeLen(u.totalBytes)
     const expected = Math.round((used / budgetChars) * 100)
     const shown = pctText(wrapper)
     expect(shown).toBe(expected)
     // 核心修复：加密态应远高于明文口径
     const plain = Math.round((u.totalChars / budgetChars) * 100)
     expect(shown).toBeGreaterThan(plain + 30)
-    // 分项明细绝对字节随密文投影缩放（images 段 = imagesChars * cipherFactor）
-    const cipherFactor = used / u.totalChars
-    const expectedImages = Math.round(u.imagesChars * cipherFactor)
+    // 分项明细绝对字节随密文投影缩放（images 段 = imagesBytes * cipherFactor）
+    const cipherFactor = used / u.totalBytes
+    const expectedImages = Math.round(u.imagesBytes * cipherFactor)
     expect(wrapper.text()).toContain(formatPhotoBytes(expectedImages))
   })
 
@@ -102,10 +109,10 @@ describe('PhotoStorageView · P2-1 加密态容量口径', () => {
   it('V4 分项明细求和 ≈ 总览 usedChars（加密态）', () => {
     encryptionActive.value = true
     const u = usage(1_200_000)
-    const used = estimateEnvelopeLen(u.totalChars)
-    const cipherFactor = used / u.totalChars
-    const sumParts = Math.round(u.imagesChars * cipherFactor) + Math.round(u.thumbsChars * cipherFactor) + Math.round(u.metaChars * cipherFactor)
-    // 因 +220 常数分摊，分项求和与 usedChars 允许 ±1 项常量级误差，但不应差出量级
+    const used = estimateEnvelopeLen(u.totalBytes)
+    const cipherFactor = used / u.totalBytes
+    const sumParts = Math.round(u.imagesBytes * cipherFactor) + Math.round(u.thumbsBytes * cipherFactor) + Math.round(u.metaBytes * cipherFactor)
+    // 因常量分摊，分项求和与 usedChars 允许 ±1 项常量级误差，但不应差出量级
     expect(Math.abs(sumParts - used)).toBeLessThan(400)
   })
 
@@ -119,11 +126,25 @@ describe('PhotoStorageView · P2-1 加密态容量口径', () => {
 
     encryptionActive.value = true
     const enc = mount(PhotoStorageView, { props: { usage: u, detail: detail(), trashCount: 0 } })
-    const used = estimateEnvelopeLen(u.totalChars)
+    const used = estimateEnvelopeLen(u.totalBytes)
     const encLevel = photoUsageLevel(used, budgetChars)
     // 投影后必然比明文（safe）更严；渲染分档与纯函数一致
     expect(['notice', 'warning', 'critical']).toContain(encLevel)
     const labelMap: Record<string, string> = { safe: '安全', notice: '接近上限', warning: '即将写满', critical: '已超预算' }
     expect(enc.get('[data-test="pd-storage-level"]').text()).toBe(labelMap[encLevel])
+  })
+
+  it('V6 加密态 UTF-8 口径：中文等字节>字符的内容不再被低估（P3-1）', () => {
+    // 极端场景：纯中文明文，字符数 100 万但 UTF-8 字节 300 万（3 字节/字符）。
+    // 旧口径（按 .length 字符数投影）会严重低估密文体积 ⇒ 进度条虚低、与 canWrite 矛盾。
+    const u = usage(1_000_000, 3)
+    encryptionActive.value = true
+    const encWrapper = mount(PhotoStorageView, { props: { usage: u, detail: detail(), trashCount: 0 } })
+    const encPct = pctText(encWrapper)
+    // 组件必须按字节投影（totalBytes），而非按字符（totalChars，旧口径）
+    const expectedByBytes = Math.round((estimateEnvelopeLen(u.totalBytes) / budgetChars) * 100)
+    const expectedByChars = Math.round((estimateEnvelopeLen(u.totalChars) / budgetChars) * 100)
+    expect(encPct).toBe(expectedByBytes)
+    expect(encPct).toBeGreaterThan(expectedByChars) // 字节口径 > 字符口径，证明不再低估
   })
 })

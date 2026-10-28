@@ -153,19 +153,24 @@ const budgetSaved = ref(false)
 const budgetChars = computed(() => Math.round(budgetMB.value * MB))
 
 /**
- * 加密态 UI 容量口径对齐（P2-1）。
+ * 加密态 UI 容量口径对齐（P2-1 + P3-1）。
  * usage.totalChars 是**明文**字符数；但 localStorage 后端加密用户的 `heartflow:storage`
- * 落盘的是密文信封，实测膨胀 ≈2.667×。若进度条直接拿明文比预算，加密用户会在磁盘
+ * 落盘的是密文信封，实测膨胀 ≈2.69×。若进度条直接拿明文比预算，加密用户会在磁盘
  * 已 ~95% 时仍显示 ~34%，与底层 canWrite 在 ~37% 拒写自相矛盾（QA 实测）。
- * 故 UI 展示与比例一律用「密文投影」口径，与底层拦截点（PHOTO_SOFT_LIMIT_CHARS，
- * 同量级密文字符）对齐。
+ * 故加密态 UI 展示与比例一律用「密文投影」口径（estimateEnvelopeLen(明文 UTF-8 字节)），
+ * 与底层拦截点（CIPHERTEXT_SOFT_LIMIT_CHARS，同量级密文字符）对齐。
+ * 非加密态沿用明文字符数（零行为变化）；中文等内容用 UTF-8 字节口径，不再低估（P3-1）。
  */
 const usedChars = computed(() =>
-  encryptionActive.value ? estimateEnvelopeLen(props.usage.totalChars) : props.usage.totalChars,
+  encryptionActive.value ? estimateEnvelopeLen(props.usage.totalBytes) : props.usage.totalChars,
 )
-/** 明→密 线性缩放因子，用于分项拆解在两种口径下都精确求和回 usedChars */
+/** 明→密 线性缩放因子，加密态用于分项拆解精确求和回 usedChars；非加密态恒为 1 */
 const cipherFactor = computed(() =>
-  props.usage.totalChars > 0 ? usedChars.value / props.usage.totalChars : 1,
+  encryptionActive.value
+    ? props.usage.totalBytes > 0
+      ? usedChars.value / props.usage.totalBytes
+      : 1
+    : 1,
 )
 const pct = computed(() => (budgetChars.value > 0 ? usedChars.value / budgetChars.value : 1))
 const barWidth = computed(() => `${Math.min(100, pct.value * 100)}%`)
@@ -197,19 +202,38 @@ const barColor = computed(() => {
   }
 })
 
+/** 分项口径映射：加密态用 UTF-8 字节（随密文投影），非加密态用明文字符（零行为变化） */
+function usageParts(): { images: number; thumbs: number; meta: number; total: number } {
+  if (encryptionActive.value) {
+    return {
+      images: props.usage.imagesBytes,
+      thumbs: props.usage.thumbsBytes,
+      meta: props.usage.metaBytes,
+      total: props.usage.totalBytes,
+    }
+  }
+  return {
+    images: props.usage.imagesChars,
+    thumbs: props.usage.thumbsChars,
+    meta: props.usage.metaChars,
+    total: props.usage.totalChars,
+  }
+}
 function segWidth(part: 'images' | 'thumbs' | 'meta'): string {
-  if (props.usage.totalChars <= 0) return '0%'
-  const map = { images: props.usage.imagesChars, thumbs: props.usage.thumbsChars, meta: props.usage.metaChars }
-  return `${(map[part] / props.usage.totalChars) * 100}%`
+  const { total } = usageParts()
+  if (total <= 0) return '0%'
+  const map = usageParts()
+  return `${(map[part] / total) * 100}%`
 }
 function pctOf(part: 'images' | 'thumbs' | 'meta'): string {
-  if (props.usage.totalChars <= 0) return '0'
-  const map = { images: props.usage.imagesChars, thumbs: props.usage.thumbsChars, meta: props.usage.metaChars }
-  return Math.round((map[part] / props.usage.totalChars) * 100).toString()
+  const { total } = usageParts()
+  if (total <= 0) return '0'
+  const map = usageParts()
+  return Math.round((map[part] / total) * 100).toString()
 }
-/** 分项绝对字节：随密文投影口径缩放，使明细求和与总览 usedChars 一致 */
+/** 分项绝对字节：加密态随密文投影口径缩放，使明细求和与总览 usedChars 一致；非加密态原样 */
 function partChars(part: 'images' | 'thumbs' | 'meta'): number {
-  const map = { images: props.usage.imagesChars, thumbs: props.usage.thumbsChars, meta: props.usage.metaChars }
+  const map = usageParts()
   return Math.round(map[part] * cipherFactor.value)
 }
 

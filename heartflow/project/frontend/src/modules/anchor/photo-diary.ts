@@ -41,7 +41,7 @@ import { storage } from '../../engine/storage'
 import { encryptionActive } from '../../engine/storage/unlock-state'
 import { getLocalDateKey } from '../../utils/time'
 import { flipEdit, isEditEmpty, normalizeEdit, rotateEdit, setFilter } from './photo-edit'
-import { collectPhotoTags, filterPhotoEntries } from './photo-diary-analytics'
+import { collectPhotoTags, filterPhotoEntries, utf8Len } from './photo-diary-analytics'
 import type { IPhotoFilter, IPhotoDuplicateGroup } from './photo-diary-analytics'
 
 export const PHOTO_DIARY_KEY = 'hf:anchor:photo_diary'
@@ -107,20 +107,24 @@ export const PHOTO_SOFT_LIMIT_CHARS = 4_200_000
 const CIPHERTEXT_SOFT_LIMIT_CHARS = 4_200_000
 
 /**
- * 明文 n 字符在加密信封中的密文长度投影（RA1 容量预检单位对齐用）。
+ * 明文 n 个 UTF-8 字节在加密信封中的密文长度投影（RA1 容量预检单位对齐用）。
  *
  * 信封含 primary + device 两份完整 AES-GCM-256 密文，每份 =
  *   base64(salt 16B) + base64(iv 12B) + base64(data(n+16B 认证标签)) + JSON 包裹开销；
  * 外加信封固定包裹 `{__hf_enc:1, primary, device}`。
- * 经验值 ≈ 2.67×n + ~220。仅用于容量预估，无需逐字节精确。
+ * 与真实 `JSON.stringify(encryptEnvelope(...)).length` 逐字节对齐（PAYLOAD 包裹 35 + 信封包裹 35）。
+ * 经验值 ≈ 2·(4/3·(n+16)) + 185。仅用于容量预估，无需逐字节精确。
+ *
+ * ⚠️ n 必须是 **UTF-8 字节数**，不是 JS 字符串 .length（UTF-16 码元）。
+ *   中文等码点 >1 字节，调用方务必传 `utf8Len(明文)`，否则会低估密文体积（P3-1 修复点）。
  */
-export function estimateEnvelopeLen(plaintextChars: number): number {
+export function estimateEnvelopeLen(plaintextBytes: number): number {
   const perPayload = (n: number) =>
     Math.ceil((n + 16) / 3) * 4 /* data b64 */ +
     24 /* salt 16B → base64 */ +
     16 /* iv 12B → base64 */ +
-    30 /* 单 payload JSON 包裹 {v,salt,iv,data} */
-  return 2 * perPayload(plaintextChars) + 40 /* 信封 JSON 包裹 __hf_enc+primary+device */
+    35 /* 单 payload JSON 包裹 {v,salt,iv,data} */
+  return 2 * perPayload(plaintextBytes) + 35 /* 信封 JSON 包裹 __hf_enc+primary+device */
 }
 
 /** 展示图最长边 / 缩略图最长边 */
@@ -436,8 +440,8 @@ function lsBackendActive(): boolean {
   }
 }
 
-/** 预估写入后主库字符数是否仍在软上限内（RA1：加密态下统一为密文单位） */
-function hasRoomFor(prevChars: number, nextChars: number): boolean {
+/** 预估写入后主库字节数是否仍在软上限内（RA1：加密态下统一为密文/UTF-8 字节单位） */
+function hasRoomFor(prevBytes: number, nextBytes: number): boolean {
   if (!lsBackendActive()) return true
   let total = 0
   try {
@@ -445,15 +449,16 @@ function hasRoomFor(prevChars: number, nextChars: number): boolean {
   } catch {
     return true
   }
-  // RA1：加密态下 total 是密文信封长度，prev/next 是明文长度，单位必须统一。
+  // RA1：加密态下 total 是密文信封长度（base64 全 ASCII ⇒ 字符数=字节数），
+  // prev/next 是明文 UTF-8 字节数，单位必须统一（P3-1：改传 utf8Len，不再用 .length）。
   // 非加密态：total/prev/next 同为明文 JSON，沿用旧比较（零行为变化）。
   if (encryptionActive.value) {
     return (
-      total - estimateEnvelopeLen(prevChars) + estimateEnvelopeLen(nextChars) <=
+      total - estimateEnvelopeLen(prevBytes) + estimateEnvelopeLen(nextBytes) <=
       CIPHERTEXT_SOFT_LIMIT_CHARS
     )
   }
-  return total - prevChars + nextChars <= PHOTO_SOFT_LIMIT_CHARS
+  return total - prevBytes + nextBytes <= PHOTO_SOFT_LIMIT_CHARS
 }
 
 /**
@@ -461,8 +466,8 @@ function hasRoomFor(prevChars: number, nextChars: number): boolean {
  * @param next 写入后的 entries 快照
  */
 function canWrite(next: PhotoEntry[]): boolean {
-  const prevChars = JSON.stringify(entries.value).length
-  return hasRoomFor(prevChars, JSON.stringify(next).length)
+  const prevBytes = utf8Len(JSON.stringify(entries.value))
+  return hasRoomFor(prevBytes, utf8Len(JSON.stringify(next)))
 }
 
 /** 某日期已用张数 */
