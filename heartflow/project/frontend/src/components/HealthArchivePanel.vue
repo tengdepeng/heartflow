@@ -217,7 +217,7 @@ function generate() {
 .hcarch-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--hf-s-md); margin-bottom: var(--hf-s-md); }
 .hcarch-title-wrap { display: flex; flex-direction: column; gap: var(--hf-s-xxs); }
 .hcarch-title { font-size: var(--hf-f-sm); letter-spacing: 2px; color: var(--text-high, rgba(var(--text-primary-rgb), 0.88)); }
-.hcarch-sub { font-size: var(--hf-f-xs); color: rgba(var(--accent-rgb), 0.45); }
+.hcarch-sub { font-size: var(--hf-f-xs); color: var(--accent-text, rgba(var(--accent-rgb), 0.85)); }
 .hcarch-gen {
   display: inline-flex;
   align-items: center;
@@ -245,7 +245,7 @@ function generate() {
 .hcarch-dim b { width: 26px; text-align: right; font-size: var(--hf-f-xs); font-weight: var(--hf-fw-medium); color: rgba(var(--hf-ink-azure-226-232-240-rgb), 0.7); }
 .hcarch-date { margin: var(--hf-s-sm) 0 0; font-size: var(--hf-f-micro); color: rgba(var(--hf-ink-azure-226-232-240-rgb), 0.35); }
 
-.hcarch-empty { font-size: var(--hf-f-xs); line-height: 1.7; color: rgba(var(--hf-ink-azure-226-232-240-rgb), 0.5); }
+.hcarch-empty { font-size: var(--hf-f-xs); line-height: 1.7; color: rgba(var(--hf-ink-azure-226-232-240-rgb), 0.72); }
 
 .hcarch-weak { display: flex; flex-wrap: wrap; gap: var(--hf-s-xs); margin-bottom: var(--hf-s-md); }
 .hcarch-weak-title { font-size: var(--hf-f-xs); color: rgba(var(--hf-ink-azure-226-232-240-rgb), 0.5); padding-top: var(--hf-s-xxs); }
@@ -272,4 +272,28 @@ function generate() {
 .hcarch-history-score { width: 26px; text-align: right; font-size: var(--hf-f-xs); color: rgba(var(--hf-ink-azure-226-232-240-rgb), 0.7); }
 .hcarch-history-bar { flex: 1; height: 5px; border-radius: var(--hf-r-pill); background: var(--bg-card, var(--hf-overlay-white-3)); overflow: hidden; }
 .hcarch-history-bar i { display: block; height: 100%; border-radius: var(--hf-r-pill); background: rgba(160, 190, 150, 0.6); }
+
+/* W2 第26批：.hcarch 卡片在浅底被 .bw 的 --card-bg 自引用架空 → 恒用 base fallback
+   rgba(15,13,20,0.6)（深色半透明）叠浅底页面 → 合成中灰块 rgb(107,105,107)，
+   卡内文字全面崩；中灰块上暗字无解（需近白 L>=0.841 才达 4.5），故翻卡片底色。
+   深底 base 逐字节零改动，以下全部限定 [data-bg="light"]。 */
+[data-bg="light"] .hcarch {
+  background: rgba(255, 255, 255, 0.65);
+}
+[data-bg="light"] .hcarch-date,
+[data-bg="light"] .hcarch-dim-label,
+[data-bg="light"] .hcarch-weak-title,
+[data-bg="light"] .hcarch-moods-title,
+[data-bg="light"] .hcarch-mood-name,
+[data-bg="light"] .hcarch-mood-organ,
+[data-bg="light"] .hcarch-mood-count,
+[data-bg="light"] .hcarch-advice li,
+[data-bg="light"] .hcarch-history summary,
+[data-bg="light"] .hcarch-history-date {
+  color: rgba(var(--hf-ink-azure-226-232-240-rgb), 0.72);
+}
+[data-bg="light"] .hcarch-gen { color: #3e5c33; }
+[data-bg="light"] .hcarch-weak-chip { color: #6b5014; }
+[data-bg="light"] .hcarch-advice li.high b { color: #6b5014; }
+[data-bg="light"] .hcarch-overall-label { color: rgba(226, 232, 240, 0.75); }
 </style>
