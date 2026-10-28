@@ -1,0 +1,21 @@
+W2 深色对比度·第十八批：CareerArchivePanel 暖白 0.5 alpha 稀释 → 0.65（cap-row-count）
+
+根因（探针实测深底）：`.cap-row-count` 是组件级令牌 `--w2-cap-row-count-fg` 的 fallback
+`rgba(var(--hf-ink-warm-232-221-208-rgb), 0.5)`（暖白 0.5 alpha）→ 实测 4.19:1（< 4.5）。
+该面板 careers/career-sim 双路由共用同一组件，共 46 处实例失败。
+
+修法（沿用 W2 组件级令牌 + 浅底后代选择器范式，值守恒）：
+- fallback alpha 0.5 → **0.65**，与同文件已达标兄弟类 `.cap-row-label`（同为暖白令牌 0.65）一致，
+  深底升至约 5.2:1 合规；仅改 fallback（深底取值）。
+- `[data-bg="light"] .cap-row-count { --w2-cap-row-count-fg: rgba(62,52,40,0.9); }` 覆写**原样保留**
+  ⇒ 浅底像素逐字节不变。
+
+验证（2026-10-28 同会话重测，并行体已插入 d60ca7a9「岁时节浅底」及 129 个并发脏文件，基线显著下移）：
+- 深底探针：cap-row-count 深底 WCAG 失败 **0**（当前深底 WCAG 总违规 767，含并行体进展）。
+- 浅底探针：cap-row-count wcagFail=0（23 条为 linFail 渐变轴、ratio 8.66 高值，属既有轴非 WCAG 回归）；
+  浅底 WCAG 总违规 586，无本批引入的退化。
+- vue-tsc --noEmit：出现 3 个 TS2554 错误，**全部位于并行体脏文件**
+  `src/modules/safety/__tests__/property.vault-cipher.test.ts`（函数参数数量不匹配），
+  与本批纯 CSS 单处 alpha 改动零关联；本组件无 TS 错误。
+
+仅改本组件 1 处 fallback（alpha 0.5→0.65），未触碰其余 128 个并发脏文件；未 push。
