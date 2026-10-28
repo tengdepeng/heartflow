@@ -1,0 +1,22 @@
+W2 深色对比度·第二十批（深底 lane）：SolarTermPanel 节气强调令牌陶土红过暗 → 组件内提亮同色相（值守恒）
+
+根因（探针实测深底，/seasonal 路由）：3 个类共 49 处全用全局节气强调令牌
+`--sr-accent-text`（陶土红 rgb(206,95,79)），深底暖背景上 4.03~4.37 略低于 4.5：
+- stp-season 24 处（4.03）、stp-more 24 处（4.37）、stp-chip-num（chip--on 态，4.17）。
+
+纪律约束：① `--sr-accent-text` 是「中式氛围线」全局节气令牌（记忆：已收口稳定），
+**不可改全局值**以免波及整条氛围线；② 浅底 lane 归并行体，本批须严格值守恒。
+
+修法（组件级令牌 + 浅底后代选择器，值守恒）：
+- 新增组件级令牌 `--w2-stp-accent-fg`：深底 fallback 取**更亮同色相陶土红** `rgb(235,135,112)`（过 4.5 且保节气色相）；
+  浅底由 `[data-bg="light"]` 覆写精确回置原实测值 `rgb(185,60,43)`，像素逐字节不变。
+- stp-season / stp-more / stp-chip--on .stp-chip-num 三处 `var(--sr-accent-text,...)` → `var(--w2-stp-accent-fg, rgb(235,135,112))`。
+
+验证（同会话重测；并行 HEAD=083a12d7）：
+- 深底探针：stp-* 49 处全归零（深底 WCAG 总违规 741→687）。
+- 浅底探针：stp-* 像素精确保留 `rgb(185,60,43)`；其中 stp-season 浅底 4.46 为**改前既存**失败
+  （并行 lane 浅底职责，非本批引入），浅底总违规 586 无本批新增退化。
+- vue-tsc：3 个 TS2554 错误全在并行脏文件 `property.vault-cipher.test.ts`，与本批纯 CSS 改动零关联。
+
+仅改本组件；未触碰并发脏文件；未 push。
+（文件名刻意加 `_solarterm` 后缀避让并行 lane 复用的 `_w2_bNN_commit_msg.txt` 同名批次号。）

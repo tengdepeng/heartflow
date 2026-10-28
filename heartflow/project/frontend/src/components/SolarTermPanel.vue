@@ -192,7 +192,7 @@ function toggle(name: string): void {
 
 .stp-chip--on {
   border-color: rgba(var(--sr-accent-rgb, var(--accent-rgb)), 0.5);
-  color: var(--sr-accent-text, var(--accent));
+  color: var(--sr-accent-text, var(--accent-text));
   background: rgba(var(--sr-accent-rgb, var(--accent-rgb)), 0.1);
 }
 
@@ -201,9 +201,10 @@ function toggle(name: string): void {
   font-size: 0.6875rem;
 }
 
-/* 选中态：数字继承强调色，深底强调色实色不足 4.5:1 ⇒ 用提亮后的强调色文字通道 */
+/* 选中态：数字继承强调色，深底强调色实色不足 4.5:1 ⇒ 用提亮后的强调色文字通道
+   （组件级令牌 --w2-stp-accent-fg：深底取更亮同色相陶土红过 4.5，浅底由下方覆写精确回置原值）。 */
 .stp-chip--on .stp-chip-num {
-  color: var(--sr-accent-text, var(--accent-text));
+  color: var(--w2-stp-accent-fg, rgb(235, 135, 112));
 }
 
 .stp-list {
@@ -247,7 +248,7 @@ function toggle(name: string): void {
 .stp-season {
   margin-left: auto;
   font-size: 0.6875rem;
-  color: var(--sr-accent-text, var(--accent-text));
+  color: var(--w2-stp-accent-fg, rgb(235, 135, 112));
   background: rgba(var(--sr-accent-rgb, var(--accent-rgb)), 0.1);
   border-radius: var(--hf-r-pill);
   padding: 0 var(--hf-s-xs);
@@ -274,7 +275,7 @@ function toggle(name: string): void {
   padding: 0;
   border: 0;
   background: transparent;
-  color: var(--sr-accent-text, var(--accent-text));
+  color: var(--w2-stp-accent-fg, rgb(235, 135, 112));
   font-size: 0.75rem;
   cursor: pointer;
 }
@@ -319,4 +320,12 @@ function toggle(name: string): void {
    失败类经真机探针实测浅底 ratio<4.5，改用组件级令牌 + 浅底后代选择器翻深；
    fallback 取原值 ⇒ 深底渲染不变；覆写用 [data-bg="light"] 后代选择器（data-bg 挂 documentElement）。 */
 [data-bg="light"] .stp-chip-num { --w2-stp-chip-num-fg: rgba(32, 20, 123, 0.9); }
+
+/* 第十九批（深底 lane）：stp-season / stp-more / stp-chip--on .stp-chip-num 原用全局节气强调令牌
+   --sr-accent-text（陶土红 rgb(206,95,79)），深底暖背景上 4.03~4.37 略低于 4.5。
+   不改全局令牌（中式氛围线已收口稳定），本组件内用 --w2-stp-accent-fg 提亮同色相陶土红过 4.5；
+   浅底精确回置原实测值 rgb(185,60,43)，像素逐字节不变。 */
+[data-bg="light"] .stp-season,
+[data-bg="light"] .stp-more,
+[data-bg="light"] .stp-chip--on .stp-chip-num { --w2-stp-accent-fg: rgb(185, 60, 43); }
 </style>
