@@ -187,13 +187,13 @@ function onRemove(id: string): void {
 
 .fyn-title {
   font-size: var(--hf-f-base);
-  color: rgba(var(--accent-text-rgb), 0.7);
+  color: var(--accent-text);
   letter-spacing: 2px;
 }
 
 .fyn-sub {
   font-size: var(--hf-f-xs);
-  color: var(--w2-fyn-sub-fg, rgba(var(--accent-text-rgb), 0.35));
+  color: var(--w2-fyn-sub-fg, var(--text-primary));
   letter-spacing: 1px;
 }
 
@@ -208,7 +208,7 @@ function onRemove(id: string): void {
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.18);
   background: transparent;
-  color: var(--w2-fyn-toggle-fg, rgba(var(--accent-text-rgb), 0.55));
+  color: var(--w2-fyn-toggle-fg, var(--accent-text));
   cursor: pointer;
   transition: background var(--hf-motion-sm) var(--hf-ease-base), color var(--hf-motion-sm) var(--hf-ease-base);
 }
@@ -253,7 +253,7 @@ function onRemove(id: string): void {
 
 .fyn-field > span {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.5);
+  color: var(--text-primary);
   letter-spacing: 1px;
 }
 
@@ -302,7 +302,7 @@ function onRemove(id: string): void {
   align-items: center;
   gap: var(--hf-s-sm);
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.4);
+  color: var(--text-primary);
 }
 
 .fyn-concept {
@@ -337,13 +337,13 @@ function onRemove(id: string): void {
 .fyn-key {
   font-size: var(--hf-f-micro);
   letter-spacing: 1px;
-  color: rgba(var(--accent-text-rgb), 0.5);
+  color: var(--text-primary);
 }
 
 .fyn-count,
 .fyn-none {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.35);
+  color: var(--text-primary);
 }
 
 .fyn-stuck-list {
@@ -362,7 +362,7 @@ function onRemove(id: string): void {
 }
 
 .fyn-stuck-list li.resolved .fyn-stuck-text {
-  color: rgba(var(--accent-text-rgb), 0.45);
+  color: var(--text-primary);
   text-decoration: line-through;
   text-decoration-color: rgba(var(--accent-rgb), 0.3);
 }
@@ -392,7 +392,7 @@ function onRemove(id: string): void {
 .fyn-empty {
   margin: var(--hf-s-md) 0 0;
   font-size: var(--hf-f-xs);
-  color: var(--w2-fyn-empty-fg, rgba(var(--accent-text-rgb), 0.4));
+  color: var(--w2-fyn-empty-fg, var(--text-primary));
 }
 
 .fyn-review {
@@ -401,7 +401,7 @@ function onRemove(id: string): void {
 
 .fyn-review summary {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.5);
+  color: var(--accent-text);
   cursor: pointer;
   letter-spacing: 1px;
 }

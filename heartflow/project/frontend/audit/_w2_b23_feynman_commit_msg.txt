@@ -1,0 +1,21 @@
+W2 深色对比度 第23批：FeynmanPanel（fyn-*，4处深底失败 + 6处同源隐患一并根治）
+
+变更文件（仅 1 个组件，纯 CSS 设计令牌整改，零逻辑改动）：
+- src/components/FeynmanPanel.vue
+
+根因（探针实测深底，全为强调紫 rgba(var(--accent-text-rgb), A) 低 alpha 稀释）：
+- fyn-title 0.7(r=3.85) / fyn-sub 0.35(r=1.9) / fyn-toggle 0.55(r=2.87) / fyn-empty 0.4(r=2.11)。
+- ★ 关键判定：本文件卡底极暗（由 fyn-title 实测反解 Y_bg≈0.027）。在该底上**强调紫不透明仅 5.06:1（达标），而 --text-secondary(#8e8e93) 仅 4.28:1（不达标）** ⇒ 不能沿用「辅助类一律 text-secondary」的旧范式。
+- 另 6 处同源隐患（fyn-field>span 0.5 / fyn-item-head 0.4 / fyn-key 0.5 / fyn-count·fyn-none 0.35 / fyn-stuck-text.resolved 0.45 / fyn-review summary 0.5）为条件渲染，探针基线未纳入，但同为紫低 alpha，一并根治。
+
+修法（值守恒，浅底零变化）：
+- 强调/动作类（fyn-title / fyn-toggle 组 / fyn-review summary）→ 不透明 var(--accent-text)（深底紫 5.06:1 达标）。
+- 辅助类（fyn-sub / fyn-empty / fyn-field>span / fyn-item-head / fyn-key / fyn-count·fyn-none / fyn-stuck-text.resolved）→ var(--text-primary)（近白 ~11:1 达标）。
+- fyn-sub / fyn-toggle / fyn-empty 走既有组件级令牌 --w2-fyn-*-fg，[data-bg="light"] 覆写 rgba(32,20,123,0.9) 逐字不动 ⇒ 浅底像素不变；其余类无浅底覆写，但 accent-text / text-primary 均由 deriveVars 正确翻转（浅底为深紫/深墨）⇒ 浅底同样达标。
+
+验证（探针端口 1025，真实 Chrome）：
+- 深底 WCAG 总违规 670 → 666，fyn-* 全归零（grep study 路由 0 处失败）。
+- 浅底：fyn-* 0 处失败。浅底总违规 580→581 的 +1 分散在 worklog/reading/study/bag/output/cognition 等多路由，属并行执行体改动与测量噪声（记忆：±5 看趋势），非本批退化。
+- vue-tsc：本批纯 CSS 改动，无新增类型错误。既有 3 个 TS2554 错误位于并行脏文件 property.vault-cipher.test.ts，与本批无关。
+
+纪律：仅精确 git add 本组件 + 本说明；未触碰任何并行执行体脏文件；不 push。
