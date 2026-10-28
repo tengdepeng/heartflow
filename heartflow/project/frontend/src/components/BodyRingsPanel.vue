@@ -152,7 +152,9 @@ function trendHeight(tier: number): string {
 }
 .ring-label {
   font-size: var(--hf-f-sm);
-  color: var(--accent-blue);
+  /* W2 第二十七批：同上 —— --accent-blue 为装饰令牌（deriveVars 派生、alpha 0.8 写死），
+     深底 3.48:1 不达标 ⇒ 改用文字通道 --accent-text（深浅两底均由 deriveVars 保证 AA）。 */
+  color: var(--accent-text);
 }
 .ring-dots {
   display: flex;

@@ -1,0 +1,45 @@
+W2 深色对比度：第二十七批（ReadingSrsPanel + BodyRingsPanel）
+
+问题
+- 真机探针（probe_deep_v5，端口 1025）实测：
+  reading 路由 srs-num 5 处（3.48）、body 路由 ring-label 3 处（3.48）均不达标。
+- 两处 CSS 写的都是 `color: var(--accent-blue)`，但探针实测色值为 `rgba(124,108,255,0.8)`，
+  与 design-tokens.css:49 的 `#6b9fc4` 完全不符 —— 色值来源存疑，必须先查清再改。
+
+根因（本批关键：装饰令牌 ≠ 文字通道）
+- `--accent-blue` 被 `stores/style.ts` 的 `deriveVars()` **运行时覆盖**（:109）：
+    '--accent-blue': `rgba(${pr},${pg},${Math.min(pb+80,255)},0.8)`
+  即它由用户强调色派生，且 **alpha 0.8 硬编码写死**、`--accent-cyan`/`--accent-purple` 同理（:108/:110）。
+  这是**图形装饰通道**（渐变/描边用），不是文字通道。
+- 因此 CSS 层无法提 alpha（alpha 在 JS 派生的令牌值里，CSS 改不动）；
+  且该色随用户强调色漂移 ⇒ 无法用固定值兜底。
+- 正确解法是换到**文字通道** `--accent-text`（:111-112 注释明示「强调色向白提亮至 WCAG AA」，
+  浅底经 deepenForLight() 翻深并「对任意用户色都已保证 ≥4.5:1」）。
+- 实算佐证：该紫族 rgb(124,108,255) 在卡底 rgb(20,20,25)（Y=0.00719）上
+  **即使 alpha=1.0 也只有 4.76:1**（最小达标 alpha 需 0.97）—— 余量过薄，提 alpha 不可取。
+
+修复
+- ReadingSrsPanel.vue `.srs-num`、BodyRingsPanel.vue `.ring-label` 的
+  `color: var(--accent-blue)` → `color: var(--accent-text)`（各 1 处）。
+- 刻意保留：BodyRingsPanel 中 `--accent-blue` 的**背景用途** 3 处（:171/:195/:238 渐变）未改动
+  —— 装饰通道用于图形是正确用法，只有文字才必须走文字通道。
+- 浅底值守恒：ReadingSrsPanel 已有 `[data-bg="light"] .srs-num { color: var(--accent-text); }`
+  （:259，注释记录浅底 3.22:1 → --accent-text 通道）⇒ base 改后浅底覆写同值，**浅底像素零变化**。
+  BodyRingsPanel 无浅底覆写，改后浅底由 deriveVars 的 deepenForLight() 接管，实测同样达标。
+
+验证（真机探针实测，非估算）
+- 改前基线：srs-num / ring-label 浅底失败 0 处。
+- 深底 WCAG 总违规 643 → 629；srs-num / ring-label 深底失败 **0 处**。
+- 浅底 WCAG 总违规 585 → **577**（下降 8，零退化）；srs-num / ring-label 浅底失败 **0 处**。
+- vue-tsc --noEmit：仅 3 个既有 TS2554 错误，全部位于并行执行体脏文件
+  src/modules/safety/__tests__/property.vault-cipher.test.ts（60/85/100 行），与本批无关。
+
+★ 可复用判据（补充第26批）
+- 「提 alpha / 换通道」的前置判断应先看**令牌是不是文字通道**：
+  `deriveVars()` 里 alpha 写死的派生令牌（`--accent-blue`/`--accent-cyan`/`--accent-purple`，
+  形如 `rgba(...,0.8)`）是装饰通道，CSS 无法提 alpha ⇒ 文字一律改走 `--accent-text`；
+  只有 CSS 里显式 `rgba(var(--xxx-rgb), A)` 的才谈得上「提 alpha」，且仍须按第26批用 bgColor 实算卡底亮度。
+
+工程备注
+- 本批仅 2 处编辑、分属 2 个不同文件 ⇒ 直接 Edit（规避「同消息多次 Edit 同一文件仅 1 处落盘」坑）。
+- 未触碰任何并行执行体脏文件；精确 add 2 组件 + 本说明文件；不 push。

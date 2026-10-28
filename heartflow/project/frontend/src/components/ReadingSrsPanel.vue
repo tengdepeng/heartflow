@@ -120,7 +120,10 @@ function barHeight(count: number): string {
 .srs-num {
   font-size: var(--hf-f-lg);
   font-weight: var(--hf-fw-bold);
-  color: var(--accent-blue);
+  /* W2 第二十七批：--accent-blue 是 deriveVars 派生的装饰令牌（alpha 0.8 写死、随用户强调色漂移），
+     深底实测 3.48:1 不达标 ⇒ 改用文字通道 --accent-text（深底提亮至 AA，浅底经 deepenForLight 翻深）。
+     浅底已有 [data-bg="light"] .srs-num { color: var(--accent-text) } ⇒ 浅底像素零变化。 */
+  color: var(--accent-text);
 }
 .srs-label {
   font-size: var(--hf-f-xs);
