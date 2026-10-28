@@ -58,6 +58,8 @@
 
       <AlmanacDayCardSettingsPanel />
 
+      <AlmanacDisplaySettingsPanel />
+
       <div class="sub-group" :class="sectionClass('bg')" :data-section="'bg'">
         <div class="sub-group__head" role="button" tabindex="0" @click="toggleSection('bg')" @keydown.enter="toggleSection('bg')" @keydown.space.prevent="toggleSection('bg')">
           <span class="sub-group__chevron">{{ openSections.bg ? '▾' : '▸' }}</span>
@@ -961,6 +963,7 @@ import { useAstrolabeTheme, ASTROLABE_SCHEMES, ASTROLABE_SEARCH_STYLES } from '.
 import GestureConfigEditor from '../components/GestureConfigEditor.vue'
 import DataCleanupPanel from '../components/DataCleanupPanel.vue'
 import AlmanacDayCardSettingsPanel from '../components/AlmanacDayCardSettingsPanel.vue'
+import AlmanacDisplaySettingsPanel from '../components/AlmanacDisplaySettingsPanel.vue'
 import SyncCenterPanel from '../components/SyncCenterPanel.vue'
 import ABTestPanel from '../components/ABTestPanel.vue'
 import AuraThemePicker from '../modules/aura/AuraThemePicker.vue'
