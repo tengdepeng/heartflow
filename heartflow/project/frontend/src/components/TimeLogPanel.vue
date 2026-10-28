@@ -174,13 +174,13 @@ function onAddCat(): void {
 
 .tlp-title {
   font-size: var(--hf-f-base);
-  color: rgba(var(--accent-text-rgb), 0.7);
+  color: var(--w2-tlp-title-fg, var(--accent-text));
   letter-spacing: 2px;
 }
 
 .tlp-sub {
   font-size: var(--hf-f-xs);
-  color: var(--w2-tlp-sub-fg, rgba(var(--accent-text-rgb), 0.35));
+  color: var(--w2-tlp-sub-fg, var(--text-secondary));
   letter-spacing: 1px;
 }
 
@@ -193,7 +193,7 @@ function onAddCat(): void {
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.18);
   background: transparent;
-  color: var(--w2-tlp-chip-x-fg, var(--w2-tlp-ghost-fg, rgba(var(--accent-text-rgb), 0.55)));
+  color: var(--w2-tlp-chip-x-fg, var(--w2-tlp-ghost-fg, var(--accent-text)));
   cursor: pointer;
   transition: background var(--hf-motion-sm) var(--hf-ease-base), color var(--hf-motion-sm) var(--hf-ease-base);
 }
@@ -375,7 +375,7 @@ function onAddCat(): void {
 .tlp-empty {
   margin: var(--hf-s-md) 0 0;
   font-size: var(--hf-f-xs);
-  color: var(--w2-tlp-empty-fg, rgba(var(--accent-text-rgb), 0.4));
+  color: var(--w2-tlp-empty-fg, var(--text-secondary));
 }
 
 .tlp-cats {
@@ -435,4 +435,6 @@ function onAddCat(): void {
 [data-bg="light"] .tlp-ghost { --w2-tlp-ghost-fg: rgba(32, 20, 123, 0.9); }
 [data-bg="light"] .tlp-empty { --w2-tlp-empty-fg: rgba(32, 20, 123, 0.9); }
 [data-bg="light"] .tlp-chip-x { --w2-tlp-chip-x-fg: #624ecb; }
+/* 标题深底走 --w2-tlp-title-fg fallback 不透明强调紫；浅底精确回置探针实测原值 rgba(32,20,123,0.7)，像素不变 */
+[data-bg="light"] .tlp-title { --w2-tlp-title-fg: rgba(32, 20, 123, 0.7); }
 </style>

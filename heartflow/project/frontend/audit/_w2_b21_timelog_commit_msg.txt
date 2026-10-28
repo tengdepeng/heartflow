@@ -1,0 +1,16 @@
+W2 深色对比度 第21批：TimeLogPanel（tlp-*，11处）
+
+变更文件（仅 1 个组件，纯 CSS 设计令牌整改，零逻辑改动）：
+- src/components/TimeLogPanel.vue
+
+根因与修复（值守恒，浅底像素零变化）：
+- 强调/动作类（tlp-title / tlp-ghost / tlp-chip-x / 删除×）原用强调紫 rgba(157,145,244,A) 低 alpha 稀释（tlp-sub 0.35→最差 1.90 未达标）→ 改不透明 var(--accent-text)（深底 rgb(157,145,244) 提亮≥4.5、浅底随翻转加深）。
+- 辅助类（tlp-sub / tlp-empty）原 --text-low 0.48 灰字 → 改 var(--text-secondary) 深底灰 #8e8e93 达标。
+- 引入组件级令牌 --w2-tlp-*-fg + [data-bg="light"] 覆写，浅底精确回置探针实测原值（tlp-sub/ghost/empty rgba(32,20,123,0.9)、tlp-title rgba(32,20,123,0.7)、tlp-chip-x #624ecb），像素不变。
+
+验证（探针端口 1025，真实 Chrome）：
+- 深底 WCAG 总违规 687 → 681，tlp-* 全归零（grep scope 确认 0 处 tlp- 失败）。
+- 浅底 WCAG 总违规 586 → 580，tlp-* 全归零（含 tlp-chip-x 浅底 2.6 既存失败已被不透明 #624ecb 覆写消除），无新增退化。
+- vue-tsc：本批纯 CSS 改动，无新增类型错误。既有 3 个 TS2554 错误位于并行脏文件 property.vault-cipher.test.ts，与本批无关。
+
+纪律：仅精确 git add 本组件 + 本说明；未触碰任何并行执行体脏文件；不 push。
