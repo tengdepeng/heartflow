@@ -1,0 +1,37 @@
+W2 深色对比度：第二十八批（LifeGridPanel）
+
+问题
+- 真机探针（probe_deep_v5，端口 1025）实测 time-corridor 路由 6 处失败：
+  lgrid-title 0.7(3.85) / lgrid-sub 0.35(1.90) / lgrid-gran button 0.55(2.87) /
+  lgrid-hint 0.5(2.59) / lgrid-field span 0.55(2.87) / lgrid-summary 0.6(3.17)
+- 另有 1 处同源隐患未被捕获：.lgrid-legend span 0.45（图例，aria-hidden 装饰件，探针可能跳过）。
+- 全部为低明度紫族 rgba(var(--accent-text-rgb), A)，卡底统一 rgb(25,25,29)。
+
+根因判定（沿用第26批范式：用探针 bgColor 实算，不套用上批结论）
+- 卡底 rgb(25,25,29)（Y=0.00991）。模型两点反校验：
+    a=0.70 → 3.84（实测 lgrid-title 3.85）
+    a=0.35 → 1.90（实测 lgrid-sub 1.90）
+  吻合 ⇒ 模型可信；该底紫族最小达标 alpha 0.79 ⇒ 统一取 **0.85（5.05:1）**，留余量不贴门槛。
+- 类名归属已核验：lgrid-* 全部唯一定义于本文件（grep 全仓仅此一处），无 scope 串味。
+- 文件名不属中式氛围线、非共享件，且经 git status 确认未被并行执行体认领。
+
+修复
+- 本文件 7 处 rgba(var(--accent-text-rgb), A) 全部提至 0.85：
+  lgrid-title / lgrid-sub / lgrid-gran button / lgrid-hint /
+  lgrid-field / lgrid-summary / lgrid-legend span。
+- 既有 [data-bg="light"] .lgrid-sub / .lgrid-hint / .lgrid-summary 三条覆写（→rgba(32,20,123,0.9)）
+  优先级更高，逐字不动 ⇒ 浅底像素零变化。
+- 未令牌化的 4 处（title / gran button / field / legend span）依赖 --accent-text-rgb 自身的
+  浅底翻转（deriveVars deepenForLight，注释明示「对任意用户色保证 ≥4.5:1」）⇒ 提 alpha 浅底同样受益。
+
+验证（真机探针实测，非估算）
+- 深底：lgrid-* 失败 **0 处**（总违规 629→630，+1 系并行执行体同时在新增，非本批退化）。
+- 浅底：WCAG 总违规 577→**575**（下降，零退化）；lgrid-* 浅底失败 **0 处**。
+- vue-tsc --noEmit：仅 3 个既有 TS2554 错误，全部位于并行执行体脏文件
+  src/modules/safety/__tests__/property.vault-cipher.test.ts（60/85/100 行），与本批纯 CSS 改动无关。
+
+工程备注
+- ★ 新增**通用提 alpha 脚本** `audit/_fix_alpha.mjs`（CLI：文件 / 令牌名 / 目标alpha / 期望命中数），
+  取代此前每批写一个专用脚本的做法；校验仍在 writeFileSync 之前，命中不符即中止、文件零改动。
+- 规避「同消息多次 Edit 同一文件仅 1 处落盘」坑；本仓 .mjs 为 ESM。
+- 本批未触碰任何并行执行体脏文件；精确 add 组件 + 本说明文件；不 push。
