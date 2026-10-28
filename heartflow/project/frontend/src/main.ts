@@ -3,6 +3,10 @@ import { createPinia } from 'pinia'
 import App from './App.vue'
 import router from './router'
 import './assets/design-tokens.css'
+// 岁时阁房间级强调色轴（--sr-* 族）。作用域限定在 .room-seasonal 子树，
+// 该 class 目前尚未挂载到任何视图 ⇒ 本导入零影响；Step 2 挂类后仅在岁时阁生效，
+// 全局 --accent（紫）与其它房间不受影响。
+import './assets/seasonal-room.css'
 import './assets/animations.css'
 import './assets/popover-unify.css'
 import './assets/layout-contract.css'

@@ -143,7 +143,7 @@ function sameLocalDay(a: Date, b: Date): boolean {
 .sx {
   --sx-ink: var(--text-primary, #e8e0d8);
   --sx-dim: var(--text-medium, rgba(232, 224, 216, 0.6));
-  --sx-gold: var(--accent, #d4a574);
+  --sx-gold: var(--sr-gold, var(--accent, #d4a574));
   --sx-line: rgba(232, 224, 216, 0.12);
   --sx-line2: rgba(212, 165, 116, 0.18);
 

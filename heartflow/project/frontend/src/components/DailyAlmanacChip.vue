@@ -84,7 +84,7 @@ const dayCardEnabled = useAlmanacDayCardEnabled()
 .daily-luminary {
   --dl-ink: var(--text-primary, #e8e0d8);
   --dl-dim: var(--text-medium, rgba(232, 224, 216, 0.6));
-  --dl-gold: var(--accent, #d4a574);
+  --dl-gold: var(--sr-gold, var(--accent, #d4a574));
   --dl-line: rgba(232, 224, 216, 0.12);
   position: relative;
   z-index: var(--hf-z-raised);

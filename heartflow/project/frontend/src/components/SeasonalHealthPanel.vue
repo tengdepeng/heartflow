@@ -95,7 +95,7 @@ watch(
 const ringStyle = computed(() => {
   const s = health.value.score
   const hue = s >= 80 ? 168 : s >= 60 ? 150 : s >= 40 ? 38 : 20
-  return `conic-gradient(hsl(${hue} 55% 55%) ${s * 3.6}deg, rgba(var(--accent-rgb), 0.08) ${s * 3.6}deg)`
+  return `conic-gradient(hsl(${hue} 55% 55%) ${s * 3.6}deg, rgba(var(--sr-accent-rgb, var(--accent-rgb)), 0.08) ${s * 3.6}deg)`
 })
 
 refresh()
@@ -113,7 +113,7 @@ refresh()
 .shp-title-wrap { display: flex; flex-direction: column; gap: var(--hf-s-xxs); }
 .shp-title { font-size: var(--hf-f-sm); letter-spacing: 2px; color: var(--text-high, rgba(var(--text-primary-rgb), 0.88)); }
 .shp-sub { font-size: var(--hf-f-xs); color: var(--text-bright); }
-.shp-tag { font-size: var(--hf-f-xs); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-md); background: rgba(var(--accent-rgb), 0.12); color: var(--w2-shp-tag-fg, #e0b88a); white-space: nowrap; }
+.shp-tag { font-size: var(--hf-f-xs); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-md); background: rgba(var(--sr-accent-rgb, var(--accent-rgb)), 0.12); color: var(--w2-shp-tag-fg, #e0b88a); white-space: nowrap; }
 
 .shp-main { display: flex; align-items: center; gap: var(--hf-s-xl); margin-bottom: var(--hf-s-lg); }
 .shp-ring {
@@ -145,9 +145,9 @@ refresh()
 .shp-season-bar i { display: block; height: 100%; border-radius: var(--hf-r-pill); background: linear-gradient(90deg, hsl(150 50% 55%), hsl(168 55% 60%)); transition: width var(--hf-motion-3xl) var(--hf-ease-spring); }
 .shp-season-count { width: 44px; text-align: right; font-size: var(--hf-f-xs); color: var(--w2-shp-season-count-fg, rgba(var(--hf-ink-warm-232-221-208-rgb), 0.5)); }
 
-.shp-insights { list-style: none; margin: 0; padding: var(--hf-s-md) 0 0; border-top: 1px dashed rgba(var(--accent-rgb), 0.14); display: flex; flex-direction: column; gap: var(--hf-s-sm); }
+.shp-insights { list-style: none; margin: 0; padding: var(--hf-s-md) 0 0; border-top: 1px dashed rgba(var(--sr-accent-rgb, var(--accent-rgb)), 0.14); display: flex; flex-direction: column; gap: var(--hf-s-sm); }
 .shp-insights li { font-size: var(--hf-f-xs); line-height: 1.65; color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.6); }
-.shp-insights li::before { content: '· '; color: rgba(var(--accent-rgb), 0.5); }
+.shp-insights li::before { content: '· '; color: rgba(var(--sr-accent-rgb, var(--accent-rgb)), 0.5); }
 
 
 /* W2 第十批-C：浅底对比度收编（深底逐字节不变）。
@@ -157,4 +157,11 @@ refresh()
 [data-bg="light"] .shp-axis-label { --w2-shp-axis-label-fg: rgba(62, 52, 40, 0.9); }
 [data-bg="light"] .shp-season-label { --w2-shp-season-label-fg: rgba(62, 52, 40, 0.9); }
 [data-bg="light"] .shp-season-count { --w2-shp-season-count-fg: rgba(62, 52, 40, 0.9); }
+
+
+/* ==== 浅底可读性覆写（只动浅底；深底逐字节不变）==== */
+[data-bg='light'] .shp-metric > span,
+[data-bg='light'] .shp-insights > li {
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.74);
+}
 </style>

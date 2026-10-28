@@ -105,8 +105,8 @@ function formatDate(iso: string | null): string {
   margin-bottom: var(--hf-s-2xl);
   padding: var(--hf-s-lg) var(--hf-s-lg) var(--hf-s-xl);
   border-radius: var(--hf-r-lg);
-  background: rgba(var(--accent-rgb), 0.04);
-  border: 1px solid rgba(var(--accent-rgb), 0.1);
+  background: rgba(var(--sr-accent-rgb, var(--accent-rgb)), 0.04);
+  border: 1px solid rgba(var(--sr-accent-rgb, var(--accent-rgb)), 0.1);
 }
 .sap-head {
   display: flex;
@@ -117,11 +117,11 @@ function formatDate(iso: string | null): string {
   font-size: var(--hf-f-md);
   font-weight: var(--hf-fw-medium);
   letter-spacing: 2px;
-  color: var(--accent-text);
+  color: var(--sr-accent-text, var(--accent-text));
 }
 .sap-sub {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.5);
+  color: rgba(var(--sr-accent-text-rgb, var(--accent-text-rgb)), 0.5);
   letter-spacing: 1px;
 }
 .sap-empty {
@@ -147,7 +147,7 @@ function formatDate(iso: string | null): string {
   padding: var(--hf-s-md);
   border-radius: var(--hf-r-md);
   background: var(--card-bg);
-  border: 1px solid rgba(var(--accent-rgb), 0.08);
+  border: 1px solid rgba(var(--sr-accent-rgb, var(--accent-rgb)), 0.08);
   display: flex;
   flex-direction: column;
   gap: var(--hf-s-sm);
@@ -155,7 +155,7 @@ function formatDate(iso: string | null): string {
 .sap-card-t {
   font-size: var(--hf-f-xs);
   font-weight: var(--hf-fw-medium);
-  color: rgba(var(--accent-text-rgb), 0.6);
+  color: rgba(var(--sr-accent-text-rgb, var(--accent-text-rgb)), 0.6);
   letter-spacing: 1px;
 }
 .sap-ov-grid {
@@ -170,7 +170,7 @@ function formatDate(iso: string | null): string {
   gap: var(--hf-s-xs);
   padding: var(--hf-s-sm) var(--hf-s-xs);
   border-radius: var(--hf-r-md);
-  background: rgba(var(--accent-rgb), 0.05);
+  background: rgba(var(--sr-accent-rgb, var(--accent-rgb)), 0.05);
 }
 .sap-ov-cell span {
   font-size: var(--hf-f-micro);
@@ -179,12 +179,12 @@ function formatDate(iso: string | null): string {
 .sap-ov-cell b {
   font-size: var(--hf-f-xl);
   font-weight: var(--hf-fw-semibold);
-  color: var(--accent-text);
+  color: var(--sr-accent-text, var(--accent-text));
   line-height: 1.1;
 }
 .sap-ov-last {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.5);
+  color: rgba(var(--sr-accent-text-rgb, var(--accent-text-rgb)), 0.5);
   margin: 0;
 }
 .sap-season-list {
@@ -215,10 +215,10 @@ function formatDate(iso: string | null): string {
   border-radius: var(--hf-r-pill);
   min-width: 4px;
 }
-.sap-season-fill.spring { background: linear-gradient(90deg, rgba(var(--accent-rgb), 0.6), rgba(var(--accent-rgb), 0.35)); }
-.sap-season-fill.summer { background: linear-gradient(90deg, rgba(var(--danger-rgb), 0.6), rgba(var(--danger-rgb), 0.35)); }
-.sap-season-fill.autumn { background: linear-gradient(90deg, rgba(251, 146, 60, 0.6), rgba(251, 146, 60, 0.35)); }
-.sap-season-fill.winter { background: linear-gradient(90deg, rgba(124, 184, 255, 0.6), rgba(124, 184, 255, 0.35)); }
+.sap-season-fill.spring { background: linear-gradient(90deg, rgba(var(--sr-season-spring-rgb, var(--accent-rgb)), 0.6), rgba(var(--sr-season-spring-rgb, var(--accent-rgb)), 0.35)); }
+.sap-season-fill.summer { background: linear-gradient(90deg, rgba(var(--sr-season-summer-rgb, var(--danger-rgb)), 0.6), rgba(var(--sr-season-summer-rgb, var(--danger-rgb)), 0.35)); }
+.sap-season-fill.autumn { background: linear-gradient(90deg, rgba(var(--sr-season-autumn-rgb, 251, 146, 60), 0.6), rgba(var(--sr-season-autumn-rgb, 251, 146, 60), 0.35)); }
+.sap-season-fill.winter { background: linear-gradient(90deg, rgba(var(--sr-season-winter-rgb, 124, 184, 255), 0.6), rgba(var(--sr-season-winter-rgb, 124, 184, 255), 0.35)); }
 .sap-season-meta {
   width: 74px;
   text-align: right;
@@ -234,15 +234,15 @@ function formatDate(iso: string | null): string {
 .sap-health-score {
   font-size: var(--hf-f-4xl);
   font-weight: var(--hf-fw-bold);
-  color: var(--accent-text);
+  color: var(--sr-accent-text, var(--accent-text));
   line-height: 1;
 }
 .sap-health-label {
   font-size: var(--hf-f-sm);
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
-  background: rgba(var(--accent-rgb), 0.1);
-  color: rgba(var(--accent-text-rgb), 0.7);
+  background: rgba(var(--sr-accent-rgb, var(--accent-rgb)), 0.1);
+  color: rgba(var(--sr-accent-text-rgb, var(--accent-text-rgb)), 0.7);
 }
 .sap-health-label.good {
   background: rgba(124, 184, 255, 0.12);
@@ -274,7 +274,7 @@ function formatDate(iso: string | null): string {
 .sap-hbar-fill {
   height: 100%;
   border-radius: var(--hf-r-pill);
-  background: rgba(var(--accent-rgb), 0.5);
+  background: rgba(var(--sr-accent-rgb, var(--accent-rgb)), 0.5);
 }
 .sap-hbar b {
   width: 26px;
@@ -295,5 +295,26 @@ function formatDate(iso: string | null): string {
   font-size: var(--hf-f-xs);
   line-height: 1.7;
   color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.55);
+}
+
+
+/* ==== 浅底可读性覆写（只动浅底；深底逐字节不变）==== */
+[data-bg='light'] .sap-empty-icon,
+[data-bg='light'] .sap-empty p {
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.74);
+}
+
+/* 副标题：原 α0.5 朱砂 ⇒ 浅底 2.05:1；改实色文字通道 ⇒ 4.33:1。
+   ⚠️ 仍低于 4.5：根因是 composable 的 BG_LIGHT=#f7f6f2 比本卡片实际底色
+   (243,236,230) 更亮，ensureContrast 推出的文字偏浅。属四包色值级问题，另行决策。 */
+[data-bg='light'] .sap-sub {
+  color: var(--sr-accent-text, var(--accent-text));
+}
+
+
+/* 空态图标：opacity:0.5 属「用 opacity 稀释文字/图标」反模式，浅底把 emoji 洗成 1.97:1。
+   弱化应交由颜色 alpha 承担 ⇒ 浅底取消 opacity 稀释。 */
+[data-bg='light'] .sap-empty-icon {
+  opacity: 1;
 }
 </style>

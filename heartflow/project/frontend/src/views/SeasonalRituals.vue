@@ -1,5 +1,12 @@
 <template>
-  <div :class="entranceClass" ref="entranceRef" class="view-entrance sr">
+  <!-- room-seasonal：房间级强调色轴作用域根。accentVars 只注 --sr-*-deep/light 数据属性，
+       真正的取值交给 assets/seasonal-room.css 的 [data-bg="light"] 选择器（内联不得压过样式表） -->
+  <div
+    :class="entranceClass"
+    ref="entranceRef"
+    class="view-entrance sr room-seasonal"
+    :style="accentVars"
+  >
     <!-- 氛围背景层：岁时阁 · 四季轮回 -->
     <div data-enter class="sr-ambient" aria-hidden="true">
       <div class="sr-glow sr-glow--top"></div>
@@ -9,8 +16,8 @@
         <svg viewBox="0 0 600 800" fill="none" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <radialGradient id="srCoreGlow" cx="50%" cy="30%" r="50%">
-              <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.06"/>
-              <stop offset="100%" stop-color="var(--accent)" stop-opacity="0"/>
+              <stop offset="0%" stop-color="var(--sr-accent)" stop-opacity="0.06"/>
+              <stop offset="100%" stop-color="var(--sr-accent)" stop-opacity="0"/>
             </radialGradient>
             <filter id="srStarGlow">
               <feGaussianBlur stdDeviation="1" result="blur"/>
@@ -20,7 +27,7 @@
           <!-- 中心光晕 -->
           <circle cx="300" cy="250" r="280" fill="url(#srCoreGlow)"/>
           <!-- 岁时环装饰 -->
-          <g opacity="0.04" stroke="var(--accent)" stroke-width="0.6" fill="none" class="sr-ring-decor">
+          <g opacity="0.04" stroke="var(--sr-accent)" stroke-width="0.6" fill="none" class="sr-ring-decor">
             <circle cx="300" cy="300" r="180"/>
             <circle cx="300" cy="300" r="140"/>
             <circle cx="300" cy="300" r="100"/>
@@ -30,7 +37,7 @@
             <line x1="173" y1="427" x2="427" y2="173"/>
           </g>
           <!-- 星辰光点 -->
-          <g fill="var(--accent)" opacity="0.06" filter="url(#srStarGlow)" class="sr-stars">
+          <g fill="var(--sr-accent)" opacity="0.06" filter="url(#srStarGlow)" class="sr-stars">
             <circle cx="80" cy="120" r="1.5" class="sr-star sr-star--1"/>
             <circle cx="520" cy="100" r="2" class="sr-star sr-star--2"/>
             <circle cx="150" cy="250" r="1.2" class="sr-star sr-star--3"/>
@@ -43,23 +50,23 @@
             <circle cx="350" cy="520" r="1.1" class="sr-star sr-star--10"/>
           </g>
           <!-- 春枝 -->
-          <g opacity="0.04" stroke="var(--accent)" stroke-width="0.7" fill="none" class="sr-season-branch sr-branch--spring">
+          <g opacity="0.04" stroke="var(--sr-accent)" stroke-width="0.7" fill="none" class="sr-season-branch sr-branch--spring">
             <path d="M50,150 Q60,130 70,140 Q80,150 75,165"/>
             <path d="M70,140 Q85,125 95,135"/>
             <path d="M75,165 Q90,170 100,160"/>
-            <ellipse cx="60" cy="145" rx="4" ry="2.5" fill="var(--accent)" transform="rotate(-20 60 145)"/>
-            <ellipse cx="95" cy="130" rx="3.5" ry="2" fill="var(--accent)" transform="rotate(15 95 130)"/>
-            <ellipse cx="100" cy="155" rx="3" ry="2" fill="var(--accent)" transform="rotate(-10 100 155)"/>
+            <ellipse cx="60" cy="145" rx="4" ry="2.5" fill="var(--sr-accent)" transform="rotate(-20 60 145)"/>
+            <ellipse cx="95" cy="130" rx="3.5" ry="2" fill="var(--sr-accent)" transform="rotate(15 95 130)"/>
+            <ellipse cx="100" cy="155" rx="3" ry="2" fill="var(--sr-accent)" transform="rotate(-10 100 155)"/>
           </g>
           <!-- 秋叶 -->
-          <g opacity="0.04" stroke="var(--accent)" stroke-width="0.7" fill="none" class="sr-season-branch sr-branch--autumn">
+          <g opacity="0.04" stroke="var(--sr-accent)" stroke-width="0.7" fill="none" class="sr-season-branch sr-branch--autumn">
             <path d="M550,200 Q540,180 530,190 Q520,200 525,215"/>
             <path d="M530,190 Q515,175 505,185"/>
-            <ellipse cx="535" cy="195" rx="4" ry="2.5" fill="var(--accent)" transform="rotate(20 535 195)"/>
-            <ellipse cx="505" cy="180" rx="3.5" ry="2" fill="var(--accent)" transform="rotate(-15 505 180)"/>
+            <ellipse cx="535" cy="195" rx="4" ry="2.5" fill="var(--sr-accent)" transform="rotate(20 535 195)"/>
+            <ellipse cx="505" cy="180" rx="3.5" ry="2" fill="var(--sr-accent)" transform="rotate(-15 505 180)"/>
           </g>
           <!-- 风雪粒子 -->
-          <g fill="var(--accent)" opacity="0.03" class="sr-snow-particles">
+          <g fill="var(--sr-accent)" opacity="0.03" class="sr-snow-particles">
             <circle cx="180" cy="550" r="2" class="sr-snow sr-snow--1"/>
             <circle cx="420" cy="580" r="1.5" class="sr-snow sr-snow--2"/>
             <circle cx="300" cy="620" r="1.8" class="sr-snow sr-snow--3"/>
@@ -67,7 +74,7 @@
             <circle cx="450" cy="670" r="2" class="sr-snow sr-snow--5"/>
           </g>
           <!-- 夏萤 -->
-          <g fill="var(--accent)" opacity="0.04" class="sr-fireflies">
+          <g fill="var(--sr-accent)" opacity="0.04" class="sr-fireflies">
             <circle cx="250" cy="350" r="1.5" class="sr-firefly sr-firefly--1"/>
             <circle cx="380" cy="380" r="1.2" class="sr-firefly sr-firefly--2"/>
             <circle cx="320" cy="420" r="1.8" class="sr-firefly sr-firefly--3"/>
@@ -113,7 +120,7 @@
 
     <!-- 季节完成统计 -->
     <section data-enter class="sr-season-stats-section">
-      <h3>📊 季节完成统计</h3>
+      <h2 class="sr-h2">📊 季节完成统计</h2>
       <div class="sr-distribution-bar">
         <div v-for="sd in seasonDistribution" :key="sd.season" class="sr-dist-item">
           <span class="sr-dist-label">{{ sd.icon }} {{ sd.label }}</span>
@@ -166,14 +173,14 @@
 
     <!-- 此刻时令 · 自动记录时辰/节气/天气/季节（zeitgeist 引擎，INCR-304 补挂载孤儿组件 DiaryAutoMeta：零 props 自持读桥，宿主内 zeitgeist 无第二消费方） -->
     <section data-enter class="sr-zeitgeist-section">
-      <h3>⏱ 此刻时令</h3>
+      <h2 class="sr-h2">⏱ 此刻时令</h2>
       <p class="sr-zeitgeist-desc">为日志自动附上时令上下文：时辰、节气、天气与季节，一笔记下。</p>
       <DiaryAutoMeta />
     </section>
 
     <!-- 四季仪式 -->
     <section data-enter class="sr-rituals-section">
-      <h3>🌿 四季仪式</h3>
+      <h2 class="sr-h2">🌿 四季仪式</h2>
 
       <!-- 季节分类标签 -->
       <div class="sr-season-tabs">
@@ -238,7 +245,7 @@
 
     <!-- 添加仪式表单 -->
     <section data-enter class="sr-add-section">
-      <h3>✚ 添加仪式</h3>
+      <h2 class="sr-h2">✚ 添加仪式</h2>
       <div class="sr-add-form">
         <input v-model="form.name" placeholder="仪式名称" class="sr-input" />
         <select v-model="form.season" class="sr-select">
@@ -253,7 +260,7 @@
     </section>
 
     <!-- 节日卡片 -->
-    <section data-enter v-if="selectedTerm"><h3>📋 {{selectedTerm.name}} · 传统习俗</h3>
+    <section data-enter v-if="selectedTerm"><h2 class="sr-h2">📋 {{selectedTerm.name}} · 传统习俗</h2>
       <div class="sr-custom-card">
         <p>{{ getTermCustoms(selectedTerm.name) }}</p>
         <span class="sr-custom-source">—— 岁时阁 · 民俗文化</span>
@@ -261,7 +268,7 @@
     </section>
 
     <!-- 最近节日 -->
-    <section data-enter><h3>🎋 最近节日</h3>
+    <section data-enter><h2 class="sr-h2">🎋 最近节日</h2>
       <div class="sr-festival-list" v-if="termCtx.upcomingFestivals.value.length">
         <div v-for="f in termCtx.upcomingFestivals.value" :key="f.name" class="sr-festival-card" role="button" tabindex="0" :aria-label="'查看节日 ' + f.name + ' 详情'" @click="selectedFestival=f" @keydown.enter.prevent="selectedFestival=f" @keydown.space.prevent="selectedFestival=f">
           <span>{{f.icon}}</span>
@@ -274,7 +281,7 @@
     </section>
 
     <!-- 人生仪礼 -->
-    <section data-enter><h3>🕯 人生仪礼</h3>
+    <section data-enter><h2 class="sr-h2">🕯 人生仪礼</h2>
       <div v-if="prCtx.lifeRituals.value.length" class="sr-ritual-list">
         <div v-for="r in prCtx.lifeRituals.value" :key="r.id" class="sr-ritual-card">
           <span>{{r.icon||'🕯'}}</span>
@@ -296,18 +303,24 @@
 
     <!-- 蜕变光茧动画 -->
     <Teleport to="body">
-      <div v-if="cocoonState !== 'idle'" class="cocoon-overlay" @click="cocoonState = 'idle'; hatchingRitualId = null">
+      <!-- Teleport 后该浮层脱离 .room-seasonal 子树，必须单独绑同一份 accentVars -->
+      <div
+        v-if="cocoonState !== 'idle'"
+        class="cocoon-overlay room-seasonal"
+        :style="accentVars"
+        @click="cocoonState = 'idle'; hatchingRitualId = null"
+      >
         <div class="cocoon-container" @click.stop>
           <svg viewBox="0 0 200 200" class="cocoon-svg">
             <defs>
               <radialGradient id="cocoon-bg" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stop-color="rgba(var(--accent-rgb), 0.5)" />
-                <stop offset="100%" stop-color="rgba(var(--accent-rgb), 0)" />
+                <stop offset="0%" stop-color="rgba(var(--sr-accent-rgb), 0.5)" />
+                <stop offset="100%" stop-color="rgba(var(--sr-accent-rgb), 0)" />
               </radialGradient>
               <radialGradient id="cocoon-hatch" cx="50%" cy="50%" r="50%">
                 <stop offset="0%" stop-color="rgba(255,220,150,0.8)" />
-                <stop offset="60%" stop-color="rgba(var(--accent-rgb), 0.3)" />
-                <stop offset="100%" stop-color="rgba(var(--accent-rgb), 0)" />
+                <stop offset="60%" stop-color="rgba(var(--sr-accent-rgb), 0.3)" />
+                <stop offset="100%" stop-color="rgba(var(--sr-accent-rgb), 0)" />
               </radialGradient>
               <filter id="sparkleBlur">
                 <feGaussianBlur stdDeviation="1.5" result="blur"/>
@@ -367,7 +380,7 @@
     </Teleport>
 
     <!-- 私人仪式 -->
-    <section data-enter><h3>🕯 私人仪式</h3>
+    <section data-enter><h2 class="sr-h2">🕯 私人仪式</h2>
       <div v-if="prCtx.rituals.value.length" class="sr-ritual-list">
         <div v-for="r in prCtx.rituals.value" :key="r.id" class="sr-ritual-card" role="button" tabindex="0" :aria-label="'编辑仪式 ' + r.name" @click="handleEditRitual(r)" @keydown.enter.prevent="handleEditRitual(r)" @keydown.space.prevent="handleEditRitual(r)">
           <span>{{r.icon||'🕯'}}</span>
@@ -432,6 +445,9 @@ import RoomLayout from '../components/RoomLayout.vue'
 import SeasonMoodBackdrop from '../components/SeasonMoodBackdrop.vue'
 import { getKV } from '../engine/storage/kv'
 import { seasonalMoodOf } from '../modules/almanac/seasonal-mood'
+// 强调色轴单一真源（房间级 --sr-* 族）：中式氛围开关与调色板不再由本视图自行读 KV，
+// 消除「本视图读一份 + AlmanacCalendar 读一份」的双重事实源与「切包要刷新」问题。
+import { useSeasonalAccent } from '../modules/almanac/use-seasonal-accent'
 import AlmanacGlossaryPanel from '../components/AlmanacGlossaryPanel.vue'
 import SolarTermPanel from '../components/SolarTermPanel.vue'
 import DailyAlmanacChip from '../components/DailyAlmanacChip.vue'
@@ -443,18 +459,19 @@ const prCtx = usePrivateRituals()
 const termCtx = useSolarTerms()
 
 // ---- 中式氛围 · 节气意境背景（第五波，与四包正交、零强制） ----
-const showTraditional = ref(getKV<boolean>('hf:almanac:trad-on', true))
+// showTraditional / tradPalette 与 accentVars 均来自单一真源 composable（持久化 +
+// 跨标签页同步都在那里做），此处只保留本房间独有的「意境背景」开关。
+const { tradOn: showTraditional, palette: tradPalette, accentVars } = useSeasonalAccent()
 const showSeasonMood = ref(getKV<boolean>('hf:almanac:trad-mood', true))
-const tradPalette = ref(getKV<string>('hf:almanac:trad-palette', 'vermilion'))
 
 // 随令意境：调色板选中「随节气」→ 主色跟随真实节气；固定调色板 → 跟随该色；母题恒按真实季节
 const mood = computed(() => seasonalMoodOf(new Date(), tradPalette.value))
 
-// kv 走 schema 单键存储，同标签页 setKV 不触发 storage 事件；跨标签页可同步，切换后刷新岁时节生效
+// kv 走 schema 单键存储，同标签页 setKV 不触发 storage 事件；跨标签页可同步。
+// 注：trad-on / trad-palette 的跨标签页同步已由 use-seasonal-accent 模块级监听接管，
+//     这里只同步本房间独有的 trad-mood，避免重复读取。
 function syncTradState(): void {
-  showTraditional.value = getKV<boolean>('hf:almanac:trad-on', true)
   showSeasonMood.value = getKV<boolean>('hf:almanac:trad-mood', true)
-  tradPalette.value = getKV<string>('hf:almanac:trad-palette', 'vermilion')
 }
 onMounted(() => window.addEventListener('storage', syncTradState))
 onBeforeUnmount(() => {
@@ -658,7 +675,7 @@ const srStats = srCtx.stats
   transform: translateX(-50%);
   width: 600px;
   height: 400px;
-  background: radial-gradient(ellipse at center, rgba(var(--accent-rgb), 0.08) 0%, transparent 70%);
+  background: radial-gradient(ellipse at center, rgba(var(--sr-accent-rgb), 0.08) 0%, transparent 70%);
 }
 
 .sr-glow--bottom {
@@ -667,7 +684,7 @@ const srStats = srCtx.stats
   transform: translateX(-50%);
   width: 500px;
   height: 300px;
-  background: radial-gradient(ellipse at center, rgba(var(--accent-rgb), 0.05) 0%, transparent 70%);
+  background: radial-gradient(ellipse at center, rgba(var(--sr-accent-rgb), 0.05) 0%, transparent 70%);
 }
 
 /* SVG 装饰层 */
@@ -777,7 +794,7 @@ const srStats = srCtx.stats
   padding: var(--hf-s-lg) var(--hf-s-sm);
   border-radius: var(--hf-r-lg);
   background: var(--card-bg);
-  border: 1px solid rgba(var(--accent-rgb), 0.08);
+  border: 1px solid rgba(var(--sr-accent-rgb), 0.08);
   text-align: center;
   position: relative;
   overflow: hidden;
@@ -788,27 +805,27 @@ const srStats = srCtx.stats
   position: absolute;
   inset: 0;
   border-radius: var(--hf-r-lg);
-  background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.05) 0%, transparent 50%);
+  background: linear-gradient(135deg, rgba(var(--sr-accent-rgb), 0.05) 0%, transparent 50%);
   pointer-events: none;
 }
 
 .sr-stat-label {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.5);
+  color: rgba(var(--sr-accent-rgb), 0.5);
   letter-spacing: 1px;
 }
 
 .sr-stat-value {
   font-size: var(--hf-f-2xl);
   font-weight: 600;
-  color: var(--accent);
+  color: var(--sr-accent-text);
   line-height: 1.2;
-  text-shadow: 0 0 20px rgba(var(--accent-rgb), 0.2);
+  text-shadow: 0 0 20px rgba(var(--sr-accent-rgb), 0.2);
 }
 
 .sr-stat-note {
   font-size: var(--hf-f-micro);
-  color: rgba(232, 221, 208, 0.45);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.45);
 }
 
 /* 岁时环 */
@@ -825,7 +842,7 @@ const srStats = srCtx.stats
   width: 220px;
   height: 220px;
   border-radius: 50%;
-  border: 1px solid rgba(var(--accent-rgb), 0.1);
+  border: 1px solid rgba(var(--sr-accent-rgb), 0.1);
   background: rgba(var(--bg-card-rgb), 0.2);
 }
 
@@ -851,25 +868,25 @@ const srStats = srCtx.stats
 }
 
 .sr-ring-node:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--sr-accent);
   outline-offset: 1px;
   border-radius: 50%;
 }
 
 .sr-ring-node.active .sr-rn-dot {
-  background: var(--accent);
-  box-shadow: 0 0 10px rgba(var(--accent-rgb), 0.5);
+  background: var(--sr-accent);
+  box-shadow: 0 0 10px rgba(var(--sr-accent-rgb), 0.5);
 }
 
 .sr-ring-node.upcoming .sr-rn-dot {
-  background: rgba(var(--accent-rgb), 0.4);
+  background: rgba(var(--sr-accent-rgb), 0.4);
 }
 
 .sr-rn-dot {
   width: 5px;
   height: 5px;
   border-radius: 50%;
-  background: rgba(var(--accent-rgb), 0.15);
+  background: rgba(var(--sr-accent-rgb), 0.15);
   display: block;
 }
 
@@ -891,7 +908,7 @@ const srStats = srCtx.stats
   font-size: var(--hf-f-5xl);
   border-radius: 50%;
   background: rgba(var(--bg-card-rgb), 0.3);
-  border: 1px solid rgba(var(--accent-rgb), 0.06);
+  border: 1px solid rgba(var(--sr-accent-rgb), 0.06);
 }
 
 /* 当前节气 */
@@ -902,7 +919,7 @@ const srStats = srCtx.stats
   padding: var(--hf-s-lg);
   border-radius: var(--hf-r-lg);
   background: var(--card-bg);
-  border: 1px solid rgba(var(--accent-rgb), 0.08);
+  border: 1px solid rgba(var(--sr-accent-rgb), 0.08);
   margin-bottom: var(--hf-s-2xl);
   position: relative;
   z-index: var(--hf-z-raised);
@@ -914,7 +931,7 @@ const srStats = srCtx.stats
 
 .sr-term-desc {
   font-size: var(--hf-f-xs);
-  color: rgba(232, 221, 208, 0.45);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.45);
   margin-top: var(--hf-s-xs);
 }
 
@@ -951,9 +968,9 @@ const srStats = srCtx.stats
   gap: var(--hf-s-xs);
   padding: var(--hf-s-sm) var(--hf-s-xs);
   border-radius: var(--hf-r-md);
-  border: 1px solid rgba(var(--accent-rgb), 0.08);
+  border: 1px solid rgba(var(--sr-accent-rgb), 0.08);
   background: var(--card-bg);
-  color: rgba(232, 221, 208, 0.5);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.5);
   font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
@@ -962,13 +979,13 @@ const srStats = srCtx.stats
 
 .sr-season-tab:hover {
   background: var(--bg-card);
-  color: rgba(232, 221, 208, 0.7);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.7);
 }
 
 .sr-season-tab.active {
-  background: rgba(var(--accent-rgb), 0.12);
-  border-color: rgba(var(--accent-rgb), 0.25);
-  color: var(--accent);
+  background: rgba(var(--sr-accent-rgb), 0.12);
+  border-color: rgba(var(--sr-accent-rgb), 0.25);
+  color: var(--sr-accent-text);
 }
 
 .sr-season-tab-icon {
@@ -980,13 +997,13 @@ const srStats = srCtx.stats
   font-size: var(--hf-f-micro);
   padding: var(--hf-s-xxs) var(--hf-s-xs);
   border-radius: var(--hf-r-pill);
-  background: rgba(var(--accent-rgb), 0.06);
-  color: rgba(232, 221, 208, 0.35);
+  background: rgba(var(--sr-accent-rgb), 0.06);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.35);
 }
 
 .sr-season-tab.active .sr-season-tab-count {
-  background: rgba(var(--accent-rgb), 0.15);
-  color: var(--accent);
+  background: rgba(var(--sr-accent-rgb), 0.15);
+  color: var(--sr-accent-text);
 }
 
 .sr-ritual-cards {
@@ -1000,18 +1017,18 @@ const srStats = srCtx.stats
   padding: var(--hf-s-md) var(--hf-s-md) var(--hf-s-md) var(--hf-s-lg);
   border-radius: var(--hf-r-lg);
   background: var(--card-bg);
-  border: 1px solid rgba(var(--accent-rgb), 0.08);
-  border-left: 2px solid rgba(var(--accent-rgb), 0.15);
+  border: 1px solid rgba(var(--sr-accent-rgb), 0.08);
+  border-left: 2px solid rgba(var(--sr-accent-rgb), 0.15);
   transition: all 0.2s;
 }
 
 .sr-ritual-card:hover {
   background: var(--bg-card);
-  border-color: rgba(var(--accent-rgb), 0.15);
-  border-left-color: rgba(var(--accent-rgb), 0.3);
+  border-color: rgba(var(--sr-accent-rgb), 0.15);
+  border-left-color: rgba(var(--sr-accent-rgb), 0.3);
 }
 .sr-ritual-card:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--sr-accent);
   outline-offset: 1px;
   background: var(--bg-card);
 }
@@ -1025,7 +1042,7 @@ const srStats = srCtx.stats
   border-radius: 50%;
   border: none;
   background: transparent;
-  color: rgba(232, 221, 208, 0.15);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.15);
   cursor: pointer;
   font-size: var(--hf-f-base);
   opacity: 0;
@@ -1041,7 +1058,7 @@ const srStats = srCtx.stats
 }
 
 .sr-ritual-card-del:hover {
-  background: rgba(255, 107, 107, 0.15);
+  background: rgba(var(--danger-rgb), 0.15);
   color: var(--danger);
 }
 
@@ -1070,24 +1087,26 @@ const srStats = srCtx.stats
   font-weight: 500;
 }
 
+/* 季节标记：全部走 --sr-season-* 语义位（D6 白名单）。
+   修正前：春吃强调色、夏借 --danger、秋硬编码 #cf8b6b、冬用天蓝 #7cb8ff —— 四处语义错误。 */
 .sr-season-tag.spring {
-  background: rgba(var(--accent-rgb), 0.12);
-  color: var(--accent);
+  background: rgba(var(--sr-season-spring-rgb), 0.12);
+  color: var(--sr-season-spring);
 }
 
 .sr-season-tag.summer {
-  background: rgba(255, 107, 107, 0.12);
-  color: var(--danger);
+  background: rgba(var(--sr-season-summer-rgb), 0.12);
+  color: var(--sr-season-summer);
 }
 
 .sr-season-tag.autumn {
-  background: rgba(251, 146, 60, 0.12);
-  color: #cf8b6b;
+  background: rgba(var(--sr-season-autumn-rgb), 0.12);
+  color: var(--sr-season-autumn);
 }
 
 .sr-season-tag.winter {
-  background: rgba(124, 184, 255, 0.12);
-  color: #7cb8ff;
+  background: rgba(var(--sr-season-winter-rgb), 0.12);
+  color: var(--sr-season-winter);
 }
 
 .sr-ritual-card-meta {
@@ -1099,26 +1118,26 @@ const srStats = srCtx.stats
 
 .sr-ritual-count {
   font-size: var(--hf-f-xs);
-  color: rgba(232, 221, 208, 0.5);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.5);
 }
 
 .sr-ritual-count strong {
-  color: var(--accent);
+  color: var(--sr-accent-text);
 }
 
 .sr-ritual-last {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.5);
+  color: rgba(var(--sr-accent-rgb), 0.5);
 }
 
 .sr-ritual-last.never {
-  color: rgba(232, 221, 208, 0.25);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.25);
 }
 
 .sr-ritual-desc {
   font-size: var(--hf-f-xs);
   line-height: 1.6;
-  color: rgba(232, 221, 208, 0.45);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.45);
   margin: 0;
 }
 
@@ -1128,9 +1147,9 @@ const srStats = srCtx.stats
   gap: var(--hf-s-xs);
   padding: var(--hf-s-xs) var(--hf-s-md);
   border-radius: var(--hf-r-pill);
-  border: 1px solid rgba(var(--accent-rgb), 0.2);
-  background: rgba(var(--accent-rgb), 0.08);
-  color: var(--accent);
+  border: 1px solid rgba(var(--sr-accent-rgb), 0.2);
+  background: rgba(var(--sr-accent-rgb), 0.08);
+  color: var(--sr-accent-text);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
@@ -1139,9 +1158,10 @@ const srStats = srCtx.stats
 }
 
 .sr-ritual-complete-btn:hover {
-  background: rgba(var(--accent-rgb), 0.15);
-  border-color: rgba(var(--accent-rgb), 0.35);
-  color: #f0ddd0;
+  background: rgba(var(--sr-accent-rgb), 0.15);
+  border-color: rgba(var(--sr-accent-rgb), 0.35);
+  /* 原为硬编码暖白 #f0ddd0：浅底下几乎不可读 ⇒ 改走主题主文本色，深浅两底均达标 */
+  color: var(--text-primary);
 }
 
 .sr-complete-icon {
@@ -1164,7 +1184,7 @@ const srStats = srCtx.stats
   padding: var(--hf-s-lg);
   border-radius: var(--hf-r-lg);
   background: var(--card-bg);
-  border: 1px solid rgba(var(--accent-rgb), 0.08);
+  border: 1px solid rgba(var(--sr-accent-rgb), 0.08);
 }
 
 .sr-add-form .sr-input,
@@ -1182,7 +1202,7 @@ const srStats = srCtx.stats
   padding: var(--hf-s-md);
   border-radius: var(--hf-r-md);
   background: var(--card-bg);
-  border: 1px solid rgba(var(--accent-rgb), 0.08);
+  border: 1px solid rgba(var(--sr-accent-rgb), 0.08);
   margin-top: var(--hf-s-sm);
 }
 
@@ -1199,7 +1219,7 @@ const srStats = srCtx.stats
   margin-top: var(--hf-s-xs);
   display: block;
   text-align: right;
-  color: rgba(232, 221, 208, 0.5);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.5);
 }
 
 /* 通用 section 标题 */
@@ -1209,12 +1229,11 @@ section {
   z-index: var(--hf-z-raised);
 }
 
-section h3 {
-  font-size: var(--hf-f-base);
-  color: rgba(232, 221, 208, 0.7);
-  margin-bottom: var(--hf-s-sm);
-  font-weight: 500;
-}
+/* 原标题规则 `section h3` 已移除：
+   ① h3 已升为 h2（页面此前无 h1/h2，标题层级从 h3 起跳，语义越级）；
+   ② 旧规则用裸 rgba(232,221,208,0.7)，浅底下近乎不可读；
+   ③ 标题样式改由全局 .sr-h2 承担（方案 §2.7：描金竖线 + var(--text-primary)），
+      深浅两底均达标，且与岁时阁房间级令牌同源。 */
 
 /* 节日列表 */
 .sr-festival-list {
@@ -1230,7 +1249,7 @@ section h3 {
   padding: var(--hf-s-sm);
   border-radius: var(--hf-r-sm);
   background: var(--card-bg);
-  border: 1px solid rgba(var(--accent-rgb), 0.08);
+  border: 1px solid rgba(var(--sr-accent-rgb), 0.08);
   cursor: pointer;
   font-size: var(--hf-f-base);
   transition: all 0.2s;
@@ -1239,10 +1258,10 @@ section h3 {
 
 .sr-festival-card:hover {
   background: var(--bg-card);
-  border-color: rgba(var(--accent-rgb), 0.15);
+  border-color: rgba(var(--sr-accent-rgb), 0.15);
 }
 .sr-festival-card:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--sr-accent);
   outline-offset: 1px;
   background: var(--bg-card);
 }
@@ -1270,7 +1289,7 @@ section h3 {
 
 .sr-ritual-date {
   font-size: var(--hf-f-xs);
-  color: rgba(232, 221, 208, 0.4);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.4);
 }
 
 /* 删除按钮 */
@@ -1280,7 +1299,7 @@ section h3 {
   border-radius: 50%;
   border: none;
   background: transparent;
-  color: rgba(232, 221, 208, 0.15);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.15);
   cursor: pointer;
   opacity: 0;
   font-size: var(--hf-f-xs);
@@ -1309,7 +1328,7 @@ section h3 {
   flex: 1;
   min-width: 80px;
   padding: var(--hf-s-sm) var(--hf-s-sm);
-  border: 1px solid rgba(var(--accent-rgb), 0.1);
+  border: 1px solid rgba(var(--sr-accent-rgb), 0.1);
   border-radius: var(--hf-r-sm);
   background: var(--card-bg);
   color: var(--text-primary);
@@ -1320,16 +1339,16 @@ section h3 {
 }
 
 .sr-input:focus {
-  border-color: rgba(var(--accent-rgb), 0.25);
+  border-color: rgba(var(--sr-accent-rgb), 0.25);
 }
 
 .sr-input::placeholder {
-  color: rgba(232, 221, 208, 0.25);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.25);
 }
 
 .sr-select {
   padding: var(--hf-s-sm);
-  border: 1px solid rgba(var(--accent-rgb), 0.1);
+  border: 1px solid rgba(var(--sr-accent-rgb), 0.1);
   border-radius: var(--hf-r-sm);
   background: var(--card-bg);
   color: var(--text-primary);
@@ -1340,15 +1359,15 @@ section h3 {
 }
 
 .sr-select:focus {
-  border-color: rgba(var(--accent-rgb), 0.25);
+  border-color: rgba(var(--sr-accent-rgb), 0.25);
 }
 
 .sr-btn {
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-sm);
-  border: 1px solid rgba(var(--accent-rgb), 0.3);
-  background: rgba(var(--accent-rgb), 0.1);
-  color: var(--accent);
+  border: 1px solid rgba(var(--sr-accent-rgb), 0.3);
+  background: rgba(var(--sr-accent-rgb), 0.1);
+  color: var(--sr-accent-text);
   font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
@@ -1357,8 +1376,8 @@ section h3 {
 }
 
 .sr-btn:hover:not(:disabled) {
-  background: rgba(var(--accent-rgb), 0.18);
-  border-color: rgba(var(--accent-rgb), 0.45);
+  background: rgba(var(--sr-accent-rgb), 0.18);
+  border-color: rgba(var(--sr-accent-rgb), 0.45);
 }
 
 .sr-btn:disabled {
@@ -1378,8 +1397,8 @@ section h3 {
 }
 
 @keyframes ring-pulse {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(var(--accent-rgb), 0.05); }
-  50% { box-shadow: 0 0 20px 4px rgba(var(--accent-rgb), 0.08); }
+  0%, 100% { box-shadow: 0 0 0 0 rgba(var(--sr-accent-rgb), 0.05); }
+  50% { box-shadow: 0 0 20px 4px rgba(var(--sr-accent-rgb), 0.08); }
 }
 
 .sr-stat-card {
@@ -1417,9 +1436,9 @@ section h3 {
   gap: var(--hf-s-xs);
   padding: var(--hf-s-xs) var(--hf-s-md);
   border-radius: var(--hf-r-sm);
-  border: 1px solid rgba(var(--accent-rgb), 0.08);
+  border: 1px solid rgba(var(--sr-accent-rgb), 0.08);
   background: var(--card-bg);
-  color: rgba(232, 221, 208, 0.45);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.45);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
@@ -1428,14 +1447,14 @@ section h3 {
 
 .sr-sort-btn:hover {
   background: var(--bg-card);
-  color: rgba(232, 221, 208, 0.7);
-  border-color: rgba(var(--accent-rgb), 0.15);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.7);
+  border-color: rgba(var(--sr-accent-rgb), 0.15);
 }
 
 .sr-sort-btn.active {
-  background: rgba(var(--accent-rgb), 0.12);
-  border-color: rgba(var(--accent-rgb), 0.25);
-  color: var(--accent);
+  background: rgba(var(--sr-accent-rgb), 0.12);
+  border-color: rgba(var(--sr-accent-rgb), 0.25);
+  color: var(--sr-accent-text);
 }
 
 .sr-sort-arrow {
@@ -1454,7 +1473,7 @@ section h3 {
   box-sizing: border-box;
   padding: var(--hf-s-sm) var(--hf-s-md);
   border-radius: var(--hf-r-md);
-  border: 1px solid rgba(var(--accent-rgb), 0.08);
+  border: 1px solid rgba(var(--sr-accent-rgb), 0.08);
   background: var(--card-bg);
   color: var(--text-primary);
   font-size: var(--hf-f-sm);
@@ -1464,12 +1483,12 @@ section h3 {
 }
 
 .sr-search-input:focus {
-  border-color: rgba(var(--accent-rgb), 0.25);
-  box-shadow: 0 0 12px rgba(var(--accent-rgb), 0.06);
+  border-color: rgba(var(--sr-accent-rgb), 0.25);
+  box-shadow: 0 0 12px rgba(var(--sr-accent-rgb), 0.06);
 }
 
 .sr-search-input::placeholder {
-  color: rgba(232, 221, 208, 0.2);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.2);
 }
 
 /* ===== 季节分布柱状图 ===== */
@@ -1480,7 +1499,7 @@ section h3 {
   padding: var(--hf-s-md);
   border-radius: var(--hf-r-lg);
   background: var(--card-bg);
-  border: 1px solid rgba(var(--accent-rgb), 0.08);
+  border: 1px solid rgba(var(--sr-accent-rgb), 0.08);
 }
 
 .sr-dist-item {
@@ -1492,7 +1511,7 @@ section h3 {
 .sr-dist-label {
   width: 48px;
   font-size: var(--hf-f-xs);
-  color: rgba(232, 221, 208, 0.6);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.6);
   flex-shrink: 0;
 }
 
@@ -1512,19 +1531,19 @@ section h3 {
 }
 
 .sr-dist-fill.spring {
-  background: linear-gradient(90deg, rgba(var(--accent-rgb), 0.6), rgba(var(--accent-rgb), 0.4));
+  background: linear-gradient(90deg, rgba(var(--sr-season-spring-rgb, var(--sr-accent-rgb)), 0.6), rgba(var(--sr-season-spring-rgb, var(--sr-accent-rgb)), 0.4));
 }
 
 .sr-dist-fill.summer {
-  background: linear-gradient(90deg, rgba(255, 107, 107, 0.6), rgba(255, 107, 107, 0.4));
+  background: linear-gradient(90deg, rgba(var(--sr-season-summer-rgb, 255, 107, 107), 0.6), rgba(var(--sr-season-summer-rgb, 255, 107, 107), 0.4));
 }
 
 .sr-dist-fill.autumn {
-  background: linear-gradient(90deg, rgba(251, 146, 60, 0.6), rgba(251, 146, 60, 0.4));
+  background: linear-gradient(90deg, rgba(var(--sr-season-autumn-rgb, 251, 146, 60), 0.6), rgba(var(--sr-season-autumn-rgb, 251, 146, 60), 0.4));
 }
 
 .sr-dist-fill.winter {
-  background: linear-gradient(90deg, rgba(124, 184, 255, 0.6), rgba(124, 184, 255, 0.4));
+  background: linear-gradient(90deg, rgba(var(--sr-season-winter-rgb, 124, 184, 255), 0.6), rgba(var(--sr-season-winter-rgb, 124, 184, 255), 0.4));
 }
 
 .sr-dist-count {
@@ -1532,7 +1551,7 @@ section h3 {
   text-align: right;
   font-size: var(--hf-f-xs);
   font-weight: 500;
-  color: rgba(232, 221, 208, 0.5);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.5);
   flex-shrink: 0;
 }
 
@@ -1543,8 +1562,8 @@ section h3 {
 
 .sr-ritual-card:hover {
   background: var(--bg-card);
-  border-color: rgba(var(--accent-rgb), 0.15);
-  border-left-color: rgba(var(--accent-rgb), 0.3);
+  border-color: rgba(var(--sr-accent-rgb), 0.15);
+  border-left-color: rgba(var(--sr-accent-rgb), 0.3);
   transform: translateY(-1px);
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
 }
@@ -1564,12 +1583,12 @@ section h3 {
 }
 
 @keyframes node-pulse {
-  0%, 100% { box-shadow: 0 0 4px rgba(var(--accent-rgb), 0.4); }
-  50% { box-shadow: 0 0 12px rgba(var(--accent-rgb), 0.7); }
+  0%, 100% { box-shadow: 0 0 4px rgba(var(--sr-accent-rgb), 0.4); }
+  50% { box-shadow: 0 0 12px rgba(var(--sr-accent-rgb), 0.7); }
 }
 
 .sr-ring-node:hover .sr-rn-dot {
-  box-shadow: 0 0 8px rgba(var(--accent-rgb), 0.4);
+  box-shadow: 0 0 8px rgba(var(--sr-accent-rgb), 0.4);
 }
 
 /* ===== 仪式卡片过渡 ===== */
@@ -1602,9 +1621,9 @@ section h3 {
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  border: 1px solid rgba(var(--accent-rgb), 0.25);
-  background: rgba(var(--accent-rgb), 0.1);
-  color: var(--accent);
+  border: 1px solid rgba(var(--sr-accent-rgb), 0.25);
+  background: rgba(var(--sr-accent-rgb), 0.1);
+  color: var(--sr-accent-text);
   cursor: pointer;
   font-size: var(--hf-f-base);
   display: flex;
@@ -1616,15 +1635,15 @@ section h3 {
 }
 
 .sr-life-complete-btn:hover {
-  background: rgba(var(--accent-rgb), 0.2);
-  border-color: rgba(var(--accent-rgb), 0.5);
+  background: rgba(var(--sr-accent-rgb), 0.2);
+  border-color: rgba(var(--sr-accent-rgb), 0.5);
   transform: scale(1.15);
-  box-shadow: 0 0 16px rgba(var(--accent-rgb), 0.2);
+  box-shadow: 0 0 16px rgba(var(--sr-accent-rgb), 0.2);
 }
 
 .sr-life-done-badge {
   font-size: var(--hf-f-micro);
-  color: rgba(var(--accent-rgb), 0.5);
+  color: rgba(var(--sr-accent-rgb), 0.5);
   letter-spacing: 1px;
   white-space: nowrap;
 }
@@ -1719,21 +1738,21 @@ section h3 {
 }
 
 .cocoon-body {
-  fill: rgba(var(--accent-rgb), 0.12);
-  stroke: rgba(var(--accent-rgb), 0.5);
+  fill: rgba(var(--sr-accent-rgb), 0.12);
+  stroke: rgba(var(--sr-accent-rgb), 0.5);
   stroke-width: 1.5;
-  filter: drop-shadow(0 0 8px rgba(var(--accent-rgb), 0.15));
+  filter: drop-shadow(0 0 8px rgba(var(--sr-accent-rgb), 0.15));
 }
 
 .cocoon-line {
   fill: none;
-  stroke: rgba(var(--accent-rgb), 0.15);
+  stroke: rgba(var(--sr-accent-rgb), 0.15);
   stroke-width: 0.8;
 }
 
 .cocoon-thread {
   fill: none;
-  stroke: rgba(var(--accent-rgb), 0.2);
+  stroke: rgba(var(--sr-accent-rgb), 0.2);
   stroke-width: 1;
 }
 
@@ -1757,8 +1776,8 @@ section h3 {
 }
 
 .butterfly-wing {
-  fill: rgba(var(--accent-rgb), 0.55);
-  stroke: rgba(var(--accent-rgb), 0.7);
+  fill: rgba(var(--sr-accent-rgb), 0.55);
+  stroke: rgba(var(--sr-accent-rgb), 0.7);
   stroke-width: 0.8;
   transform-origin: 100px 98px;
 }
@@ -1790,12 +1809,12 @@ section h3 {
 }
 
 .butterfly-body {
-  fill: rgba(var(--accent-rgb), 0.85);
+  fill: rgba(var(--sr-accent-rgb), 0.85);
 }
 
 .butterfly-antenna {
   fill: none;
-  stroke: rgba(var(--accent-rgb), 0.6);
+  stroke: rgba(var(--sr-accent-rgb), 0.6);
   stroke-width: 0.8;
   stroke-linecap: round;
 }
@@ -1803,9 +1822,9 @@ section h3 {
 /* === 状态标签 === */
 .cocoon-state-label {
   font-size: var(--hf-f-sm);
-  color: var(--accent);
+  color: var(--sr-accent-text);
   letter-spacing: 2px;
-  text-shadow: 0 0 20px rgba(var(--accent-rgb), 0.3);
+  text-shadow: 0 0 20px rgba(var(--sr-accent-rgb), 0.3);
   animation: cocoon-label-in 0.4s ease-out;
 }
 @keyframes cocoon-label-in {
@@ -1880,5 +1899,33 @@ section h3 {
   .sr-season-tab { flex: 1 1 calc(50% - 4px); min-width: 0; }
   .sr-ritual-card-top { flex-direction: row; align-items: center; }
   .sr-ritual-card-meta { flex-direction: row; gap: var(--hf-s-sm); }
+}
+
+
+/* ==== 浅底可读性覆写（只动浅底；深底逐字节不变）====
+ * 二分反解：暖墨 62,52,40 压浅卡底达 4.6:1 需 alpha ≥ 0.712 ⇒ 统一 0.72。
+ * 依据探针 audit/_hf_seasonal_light_alpha_solve.mjs，勿凭观感调值。 */
+[data-bg='light'] .sr-stat-note,
+[data-bg='light'] .sr-dist-label,
+[data-bg='light'] .sr-dist-count,
+[data-bg='light'] .sr-term-desc,
+[data-bg='light'] .sr-season-tab-icon,
+[data-bg='light'] .sr-season-tab-label,
+[data-bg='light'] .sr-season-tab-count,
+[data-bg='light'] .sr-sort-btn > span {
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.74);
+}
+
+/* 统计标签：原以「边框/底纹通道 --sr-accent-rgb」作文字色且带 0.5 alpha ⇒ 浅底 2.14:1。
+   文字应走文字通道：改为实色 --sr-accent-text ⇒ 浅底 4.89:1。 */
+[data-bg='light'] .sr-stat-label {
+  color: var(--sr-accent-text, var(--accent-text));
+}
+
+
+/* 排序箭头：自身 opacity:0.7 会把 alpha 折减 ⇒ 0.74 仍只有 2.66:1。
+   反解 alpha=1 时（opacity 折减后）可达 4.6:1 ⇒ 浅底用实色。 */
+[data-bg='light'] .sr-sort-btn > .sr-sort-arrow {
+  opacity: 1;
 }
 </style>

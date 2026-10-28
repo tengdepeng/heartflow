@@ -117,7 +117,7 @@ function onCta() {
 @media (hover: hover) {
   .hf-empty__cta:hover:not(:disabled) {
     background: var(--accent-dim);
-    border-color: var(--accent);
+    border-color: var(--sr-accent, var(--accent));
     transform: translateY(-1px);
   }
 }

@@ -124,7 +124,7 @@ function toggle(name: string): void {
   padding: var(--hf-s-md);
   border-radius: var(--hf-r-md);
   background: var(--bg-card);
-  border: 1px solid rgba(var(--accent-rgb), 0.1);
+  border: 1px solid rgba(var(--sr-accent-rgb, var(--accent-rgb)), 0.1);
 }
 
 .stp-head {
@@ -164,8 +164,8 @@ function toggle(name: string): void {
   width: 100%;
   padding: var(--hf-s-xs) var(--hf-s-sm);
   border-radius: var(--hf-r-sm);
-  border: 1px solid rgba(var(--accent-rgb), 0.16);
-  background: rgba(var(--accent-rgb), 0.04);
+  border: 1px solid rgba(var(--sr-accent-rgb, var(--accent-rgb)), 0.16);
+  background: rgba(var(--sr-accent-rgb, var(--accent-rgb)), 0.04);
   color: var(--text-primary);
   font-size: 0.875rem;
 }
@@ -183,7 +183,7 @@ function toggle(name: string): void {
   gap: var(--hf-s-xxs);
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
-  border: 1px solid rgba(var(--accent-rgb), 0.14);
+  border: 1px solid rgba(var(--sr-accent-rgb, var(--accent-rgb)), 0.14);
   background: transparent;
   color: var(--text-secondary);
   font-size: 0.75rem;
@@ -191,9 +191,9 @@ function toggle(name: string): void {
 }
 
 .stp-chip--on {
-  border-color: rgba(var(--accent-rgb), 0.5);
-  color: var(--accent);
-  background: rgba(var(--accent-rgb), 0.1);
+  border-color: rgba(var(--sr-accent-rgb, var(--accent-rgb)), 0.5);
+  color: var(--sr-accent-text, var(--accent));
+  background: rgba(var(--sr-accent-rgb, var(--accent-rgb)), 0.1);
 }
 
 .stp-chip-num {
@@ -203,7 +203,7 @@ function toggle(name: string): void {
 
 /* 选中态：数字继承强调色，深底强调色实色不足 4.5:1 ⇒ 用提亮后的强调色文字通道 */
 .stp-chip--on .stp-chip-num {
-  color: var(--accent-text);
+  color: var(--sr-accent-text, var(--accent-text));
 }
 
 .stp-list {
@@ -218,12 +218,12 @@ function toggle(name: string): void {
 .stp-item {
   padding: var(--hf-s-sm);
   border-radius: var(--hf-r-sm);
-  background: rgba(var(--accent-rgb), 0.04);
+  background: rgba(var(--sr-accent-rgb, var(--accent-rgb)), 0.04);
   border: 1px solid transparent;
 }
 
 .stp-item:hover {
-  border-color: rgba(var(--accent-rgb), 0.22);
+  border-color: rgba(var(--sr-accent-rgb, var(--accent-rgb)), 0.22);
 }
 
 .stp-top {
@@ -247,8 +247,8 @@ function toggle(name: string): void {
 .stp-season {
   margin-left: auto;
   font-size: 0.6875rem;
-  color: var(--accent-text);
-  background: rgba(var(--accent-rgb), 0.1);
+  color: var(--sr-accent-text, var(--accent-text));
+  background: rgba(var(--sr-accent-rgb, var(--accent-rgb)), 0.1);
   border-radius: var(--hf-r-pill);
   padding: 0 var(--hf-s-xs);
 }
@@ -274,7 +274,7 @@ function toggle(name: string): void {
   padding: 0;
   border: 0;
   background: transparent;
-  color: var(--accent-text);
+  color: var(--sr-accent-text, var(--accent-text));
   font-size: 0.75rem;
   cursor: pointer;
 }
@@ -287,7 +287,7 @@ function toggle(name: string): void {
   margin: var(--hf-s-xs) 0 0;
   padding: var(--hf-s-sm);
   border-radius: var(--hf-r-sm);
-  background: rgba(var(--accent-rgb), 0.05);
+  background: rgba(var(--sr-accent-rgb, var(--accent-rgb)), 0.05);
   color: var(--text-secondary);
   font-size: 0.8125rem;
   line-height: 1.7;

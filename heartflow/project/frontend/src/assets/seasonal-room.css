@@ -1,0 +1,111 @@
+/* =============================================================================
+ * 岁时阁 · 房间级强调色轴令牌（全局，非 scoped）
+ *
+ * 目的：让「岁时阁」房间在不改动全局 --accent（紫，79 房共用）的前提下，
+ *       承载一条中式语境强调色轴 --sr-*，且中式氛围关闭即回落全局紫。
+ *
+ * 决策锁定（详见 project/docs/seasonal-accent-token-plan.md）：
+ *   D1 主色 = 中式色取代紫；关掉中式氛围回落全局紫
+ *   D5 苔绿 = 降级中性墨绿，不计色相族
+ *   D6 方位/年方 = 数据编码色白名单（只许在语义位，不外溢）
+ *   D7 accent 分离 = --sr-accent 与 --sr-accent-text 两值，深浅底各自达标
+ *
+ * ★★ 实施修正（关键，务必遵守）★★
+ *   方案 §2.3 原写「房间根 :style 注 --sr-accent，CSS 再 [data-bg="light"] 覆写」。
+ *   但**内联样式优先级恒胜任何样式表规则** → 浅底覆盖块会被内联的深底值压死，
+ *   浅底翻转失效。
+ *   ⇒ 正确写法：调用方（use-seasonal-accent）**只注入 --sr-*-deep / --sr-*-light
+ *     两类「数据属性」**，真正的 --sr-accent / --sr-accent-text 由本文件用 var()
+ *     引用；浅底切换交给下方的 [data-bg="light"] 选择器 —— 纯 CSS，
+ *     不依赖任何响应式深底态源（本项目的 data-bg 是 documentElement 上的 attribute）。
+ *   ⇒ 未注入（中式氛围关闭）时，全部回落 var(--accent) / var(--accent-rgb) /
+ *     var(--accent-text)，即全局紫 —— 零强制、零残留。
+ * ========================================================================== */
+
+/* ---- 房间作用域：深底（默认） ---- */
+.room-seasonal {
+  /* 主强调：引用注入的 deep 数据属性；未注入则回落全局紫 */
+  --sr-accent: var(--sr-accent-deep, var(--accent));
+  --sr-accent-rgb: var(--sr-accent-rgb-deep, var(--accent-rgb));
+  --sr-accent-text: var(--sr-accent-text-deep, var(--accent-text));
+  --sr-accent-text-rgb: var(--sr-accent-text-rgb-deep, var(--accent-rgb));
+
+  /* 弱底纹 / 选中态 / 光晕（由主强调派生） */
+  --sr-accent-dim: rgba(var(--sr-accent-rgb), 0.12);
+  --sr-accent-glow: rgba(var(--sr-accent-rgb), 0.2);
+
+  /* 描金辅助（唯一语义辅助，固定值） */
+  --sr-gold: #d4a574;
+  --sr-gold-rgb: 212, 165, 116;
+
+  /* 苔绿（D5）：降级中性墨绿，仅借明度/饱和区分，不计色相族 */
+  --sr-moss: #8a9a7a;
+
+  /* 季节标记（非强调；与四包同源但不作强调，走 D6 白名单语义位） */
+  --sr-season-spring: #6e9c8e;
+  --sr-season-summer: #c9563c;
+  --sr-season-autumn: #b07a3c;
+  --sr-season-winter: #5c84a0;
+  /* 季节标记 rgb 通道（供 rgba() 弱底纹组合；与上方 hex 值逐一同源） */
+  --sr-season-spring-rgb: 110, 156, 142;
+  --sr-season-summer-rgb: 201, 86, 60;
+  --sr-season-autumn-rgb: 176, 122, 60;
+  --sr-season-winter-rgb: 92, 132, 160;
+
+  /* 派生族同步：避免边框仍吃紫（作用域内改写，不影响其它房间） */
+  --border-color: rgba(var(--sr-accent-rgb), 0.14);
+  --card-border: rgba(var(--sr-accent-rgb), 0.1);
+
+  /* ★ 全局派生令牌重定向（零循环，可安全覆写）
+     --accent-dim / --accent-glow 是全局弱底纹/光晕，被 EmptyState 等 100+ 处共享组件消费。
+     它们的 --sr-* 对应项只依赖 --sr-accent-rgb（源自注入或 --accent-rgb），
+     不反向依赖 --accent-dim/--accent-glow ⇒ 此处覆写不产生自引用循环。
+     ⇒ 共享组件无需改一行代码，房间内自动吃中式弱底纹；房间外仍走全局紫。 */
+  --accent-dim: var(--sr-accent-dim);
+  --accent-glow: var(--sr-accent-glow);
+}
+
+/* ---- 房间作用域：浅底（覆盖块；仅切换取值，不新增变量名） ---- */
+[data-bg='light'] .room-seasonal {
+  /* 浅底取 light 数据属性；未注入时回落当前 --accent（已由 JS 翻转为浅底值） */
+  --sr-accent: var(--sr-accent-light, var(--accent));
+  --sr-accent-rgb: var(--sr-accent-rgb-light, var(--accent-rgb));
+  /* ★ 浅底文字通道：用「对真实卡片底色达标」的 --sr-accent-text-light-card（composable 基于
+     房间浅底真实卡片色 #f0e8e0 推导，补偿 BG_LIGHT #f7f6f2 偏亮 7% 导致的跌落；
+     实测 #c5402e 压真实卡片仅 ~4.03:1）。注入的是普通 hex（非 color-mix），getComputedStyle 稳定。 */
+  --sr-accent-text: var(--sr-accent-text-light-card, var(--accent-text));
+  --sr-accent-text-rgb: var(--sr-accent-text-rgb-light-card, var(--accent-rgb));
+
+  --sr-accent-dim: rgba(var(--sr-accent-rgb), 0.1);
+  --sr-accent-glow: rgba(var(--sr-accent-rgb), 0.14);
+
+  --sr-gold: #886a4a;
+  --sr-gold-rgb: 136, 106, 74;
+
+  /* 苔绿浅底压深（原 #8a9a7a 在浅卡底仅约 2.9:1，作文字不可读） */
+  --sr-moss: #5f6b52;
+
+  /* 季节标记浅底压深版（实测均 ≥4.6:1；与 accent-contrast 推导值同源） */
+  --sr-season-spring: #54766c;
+  --sr-season-summer: #b84f37;
+  --sr-season-autumn: #946632;
+  --sr-season-winter: #50738c;
+  --sr-season-spring-rgb: 84, 118, 108;
+  --sr-season-summer-rgb: 184, 79, 55;
+  --sr-season-autumn-rgb: 148, 102, 50;
+  --sr-season-winter-rgb: 80, 115, 140;
+
+  --border-color: rgba(var(--sr-accent-rgb), 0.18);
+  --card-border: rgba(var(--sr-accent-rgb), 0.14);
+}
+
+/* ---- H2 章节标题（方案 §2.7：回归 .section-title 惯例 + 描金竖线） ---- */
+.sr-h2 {
+  font-size: var(--hf-f-md, 16px);
+  font-weight: var(--hf-fw-medium, 500);
+  color: var(--text-primary);
+  letter-spacing: 0.02em;
+  margin: 0 0 var(--hf-s-xs, 4px);
+  padding-left: var(--hf-s-sm, 8px);
+  border-left: 2px solid var(--sr-gold, var(--accent));
+}

@@ -162,3 +162,32 @@ if (typeof window !== 'undefined' && typeof window.matchMedia === 'undefined') {
 // try/catch 回退路径（回退程序化家具等）走真实逻辑；各测试文件自有的 fetch mock 优先级更高。
 const networkError = new DOMException('NetworkError', 'NetworkError')
 vi.stubGlobal('fetch', vi.fn((_input: unknown, _init?: unknown) => Promise.reject(networkError)))
+
+// happy-dom 不把 localStorage 自动暴露到 Node global 作用域（部分版本仅挂在 window.localStorage）。
+// KV 模块（getKV/setKV）依赖全局 localStorage，测试里直接调 localStorage.clear() 会
+// ReferenceError: localStorage is not defined。这里桥接 window.localStorage 到 globalThis，
+// 缺失时降级为内存 stub（每测试文件由 setupFiles 重新执行，天然隔离）。
+if (typeof globalThis.localStorage === 'undefined') {
+  const w = typeof window !== 'undefined' ? (window as unknown as { localStorage?: Storage }) : undefined
+  if (w && w.localStorage) {
+    Object.defineProperty(globalThis, 'localStorage', {
+      value: w.localStorage,
+      configurable: true,
+      writable: true,
+    })
+  } else {
+    const store = new Map<string, string>()
+    Object.defineProperty(globalThis, 'localStorage', {
+      configurable: true,
+      writable: true,
+      value: {
+        getItem: (k: string) => (store.has(k) ? (store.get(k) as string) : null),
+        setItem: (k: string, v: string) => { store.set(k, String(v)) },
+        removeItem: (k: string) => { store.delete(k) },
+        clear: () => store.clear(),
+        key: (i: number) => Array.from(store.keys())[i] ?? null,
+        get length() { return store.size },
+      } as unknown as Storage,
+    })
+  }
+}

@@ -286,8 +286,8 @@ pickToday()
   --cv-ink: var(--text-primary, #e8e0d8);
   --cv-dim: var(--text-medium, rgba(var(--text-primary-rgb), 0.6));
   --cv-line: rgba(var(--text-primary-rgb), 0.12);
-  --cv-gold: var(--accent, #d4a574);
-  --cv-gold-text: var(--accent-text, #d4a574);
+  --cv-gold: var(--sr-gold, var(--accent, #d4a574));
+  --cv-gold-text: var(--sr-gold, var(--accent-text, #d4a574));
   padding: var(--hf-s-md);
   border-radius: var(--hf-r-lg);
   background: var(--bg-surface);
@@ -306,7 +306,7 @@ pickToday()
   font-family: inherit;
   cursor: pointer;
 }
-.cv-tab.is-on { background: rgba(var(--accent-rgb), 0.14); border-color: var(--cv-gold); color: var(--cv-gold-text); }
+.cv-tab.is-on { background: rgba(var(--sr-accent-rgb, var(--accent-rgb)), 0.14); border-color: var(--cv-gold); color: var(--cv-gold-text); }
 
 .cv-row { display: flex; gap: var(--hf-s-xs); flex-wrap: wrap; margin-bottom: var(--hf-s-md); }
 .cv-input, .cv-select {
@@ -344,7 +344,7 @@ pickToday()
   font-family: inherit;
   cursor: pointer;
 }
-.cv-chip.is-on { background: rgba(var(--accent-rgb), 0.16); border-color: var(--cv-gold); color: var(--cv-gold-text); }
+.cv-chip.is-on { background: rgba(var(--sr-accent-rgb, var(--accent-rgb)), 0.16); border-color: var(--cv-gold); color: var(--cv-gold-text); }
 
 .cv-meta { margin: 0 0 var(--hf-s-sm); font-size: var(--hf-f-xs); color: var(--cv-dim); }
 .cv-note { margin: var(--hf-s-sm) 0 0; font-size: var(--hf-f-micro); line-height: 1.7; color: rgba(var(--text-primary-rgb), var(--cv-note-a, 0.4)); }
@@ -361,7 +361,7 @@ pickToday()
 .cv-ev-date, .cv-lucky-date { color: var(--cv-gold-text); font-size: var(--hf-f-xs); min-width: 96px; }
 .cv-ev-text, .cv-lucky-lunar { color: var(--cv-dim); font-size: var(--hf-f-xs); }
 .cv-lucky-gz, .cv-lucky-b { font-size: var(--hf-f-xs); }
-.cv-lucky-dot { width: 5px; height: 5px; border-radius: 50%; background: rgba(var(--accent-rgb), 0.75); }
+.cv-lucky-dot { width: 5px; height: 5px; border-radius: 50%; background: rgba(var(--sr-accent-rgb, var(--accent-rgb)), 0.75); }
 
 /* 择吉：宜/忌双列表的分段 */
 .cv-sub { margin-top: var(--hf-s-md); }
@@ -380,7 +380,7 @@ pickToday()
 .cv-dyn-ev-date { color: var(--cv-gold-text); margin-right: var(--hf-s-xs); }
 
 .cv-fm { cursor: pointer; }
-.cv-fm.is-on { background: rgba(var(--accent-rgb), 0.1); }
+.cv-fm.is-on { background: rgba(var(--sr-accent-rgb, var(--accent-rgb)), 0.1); }
 .cv-fm-name { flex: 1; font-size: var(--hf-f-xs); }
 .cv-fm-birth { font-size: var(--hf-f-xs); color: var(--cv-dim); }
 

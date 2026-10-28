@@ -38,6 +38,10 @@ import {
 import { todayLunar } from '../modules/almanac/lunar'
 import { festivalsOf, nextFestivals, daysUntil } from '../modules/almanac/festival'
 import { seasonalThemeOf } from '../modules/almanac/seasonal-theme'
+// 强调色轴单一真源：中式氛围开关与调色板不再由本组件自行读写 KV（此前读/写分离，
+// 与岁时阁各持一份 ⇒ 切包要刷新）。改由 composable 统一持久化与跨标签页同步。
+import { useSeasonalAccent } from '../modules/almanac/use-seasonal-accent'
+import type { TSeasonalPalette } from '../modules/almanac/use-seasonal-accent'
 import { getKV, setKV } from '../engine/storage/kv'
 
 const props = withDefaults(
@@ -106,11 +110,15 @@ watch(showMansion, (v) => setKV('hf:almanac:mansion', v))
  * 默认开启 —— 用户已确认该视觉方向；关闭则回退到中性原样式（零强制）。
  * 仅经 .ac-traditional 门控消费 --hf-c-* 令牌，不写死任何外观。
  */
-const showTraditional = ref(getKV<boolean>('hf:almanac:trad-on', true))
-const traditionalPalette = ref(getKV<string>('hf:almanac:trad-palette', 'vermilion'))
+const {
+  tradOn: showTraditional,
+  palette: traditionalPalette,
+  accentHex,
+  accentRgb,
+} = useSeasonalAccent()
 /** 包4 · 随令变：当前节气主题（纯函数，节气缺失时按月份兜底，恒有值） */
 const seasonal = computed(() => seasonalThemeOf(new Date()))
-const tradPalettes = [
+const tradPalettes: Array<{ id: TSeasonalPalette; name: string; swatch: string }> = [
   { id: 'vermilion', name: '朱砂墨韵', swatch: '#c5402e' },
   { id: 'jade', name: '青绿山水', swatch: '#6e9c8e' },
   { id: 'gold', name: '金碧辉煌', swatch: '#b07a3c' },
@@ -118,10 +126,13 @@ const tradPalettes = [
   // 随节气：色卡与名称随当前节气实时变化（如「霜降·秋」）
   { id: 'season', name: '', swatch: '' },
 ]
-/** 选中「随节气」时，主色由当前节气动态注入（内联样式优先级高于 .ac-pal-* 类） */
+/**
+ * 主色由单一真源注入：固定包与「随节气」走同一条路径（composable 已按真实节气解析），
+ * 内联样式优先级高于 .ac-pal-* 类 ⇒ 无需再靠预设类区分，色值只有一处来源。
+ */
 const tradStyle = computed(() =>
-  showTraditional.value && traditionalPalette.value === 'season'
-    ? { '--ac-trad-accent': seasonal.value.accent, '--ac-trad-accent-rgb': seasonal.value.accentRgb }
+  showTraditional.value
+    ? { '--ac-trad-accent': accentHex.value, '--ac-trad-accent-rgb': accentRgb.value }
     : {}
 )
 /** 「随节气」项的展示名与色卡（随节气实时变） */
@@ -135,8 +146,8 @@ const showPaperTexture = ref(getKV<boolean>('hf:almanac:trad-texture', true))
 const showSeal = ref(getKV<boolean>('hf:almanac:trad-seal', true))
 /** 描金楷宋（包3）：独立开关，默认开、可关、持久化；关掉回系统字体与静态描金。 */
 const showGoldType = ref(getKV<boolean>('hf:almanac:trad-gold', true))
-watch(showTraditional, (v) => setKV('hf:almanac:trad-on', v))
-watch(traditionalPalette, (v) => setKV('hf:almanac:trad-palette', v))
+// 注：trad-on / trad-palette 的持久化已由 use-seasonal-accent 的 setter 承担，
+//     此处不再重复 watch 写入（避免两处写同一键、互相覆盖）。
 watch(showPaperTexture, (v) => setKV('hf:almanac:trad-texture', v))
 watch(showSeal, (v) => setKV('hf:almanac:trad-seal', v))
 watch(showGoldType, (v) => setKV('hf:almanac:trad-gold', v))
@@ -567,7 +578,7 @@ watch([year, month], () => {
   --ac-ink: var(--text-primary, #e8e0d8);
   --ac-dim: var(--text-medium, rgba(232, 224, 216, 0.6));
   --ac-line: rgba(232, 224, 216, 0.12);
-  --ac-gold: var(--accent, #d4a574);
+  --ac-gold: var(--sr-gold, var(--accent, #d4a574));
   --ac-surface: rgba(255, 255, 255, 0.04);
   padding: var(--hf-s-lg);
   border-radius: var(--hf-r-lg);
@@ -773,7 +784,7 @@ watch([year, month], () => {
   left: 3px;
   font-size: 9px;
   line-height: 1;
-  color: var(--accent, #d4a574);
+  color: var(--sr-gold, var(--accent, #d4a574));
   white-space: nowrap;
   pointer-events: none;
 }
@@ -859,7 +870,7 @@ watch([year, month], () => {
   white-space: nowrap;
   pointer-events: none;
 }
-.ac-cell-festival.is-major { color: var(--accent, #d4a574); }
+.ac-cell-festival.is-major { color: var(--sr-gold, var(--accent, #d4a574)); }
 
 /* 详情面板节日块 */
 .ac-d-festival {
@@ -1186,5 +1197,31 @@ watch([year, month], () => {
   height: 12px;
   border-radius: 50%;
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+}
+
+
+/* ==== 浅底可读性覆写（只动浅底；深底逐字节不变）====
+ * 依据 audit/_hf_ac_cluster.mjs 与 audit/_hf_ac_cells.mjs 实测：
+ *   .ac-cell-mansion  暖白 α0.4 压白格 = 1.11:1
+ *   .ac-cell-gz(传统)  靛青 α0.85    = 4.16:1
+ *   .ac-cell-term 等   金 #d4a574    = 1.23:1
+ */
+[data-bg='light'] .ac-cell-mansion,
+[data-bg='light'] .ac-cell-gz,
+[data-bg='light'] .ac-week-cell.is-rest,
+[data-bg='light'] .ac-cell-festival,
+[data-bg='light'] .ac-d-note {
+  color: rgba(var(--hf-ink-warm-232-224-216-rgb), 0.74);
+}
+
+/* 干支：传统口径用靛青数据编码色，α0.85 在浅底仅 4.16:1 ⇒ 实色化（实测 ~5.5:1） */
+[data-bg='light'] .ac-traditional .ac-cell-gz {
+  color: rgba(var(--hf-c-indigo-rgb), 1);
+}
+
+/* 节气/更多：金在浅底需压深，改显式取 --sr-gold（浅底 #886a4a） */
+[data-bg='light'] .ac-cell-term,
+[data-bg='light'] .ac-d-more-sum {
+  color: var(--sr-gold, var(--accent, #d4a574));
 }
 </style>
