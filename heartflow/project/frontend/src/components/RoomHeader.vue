@@ -189,5 +189,7 @@ defineEmits<{ (e: 'navigate', item: BreadcrumbItem): void }>()
    失败类经真机探针实测浅底 ratio<4.5 且底色 lum<0.6（深底深字/中灰底深字），
    改用组件级令牌 + 浅底后代选择器调整文字；fallback 取原值 ⇒ 深底渲染不变；
    覆写用 [data-bg="light"] 后代选择器（data-bg 挂 documentElement）。 */
-[data-bg="light"] .rh-kicker { --w2-rh-kicker-fg: rgb(90,88,85); }
+/* 浅底下 rh-kicker 仍落在深色壳(rgb14,10,6)上；d6625217 误设深灰 rgb(90,88,85) 致 2.78 失败。
+   浅底应改浅色文字 rgb(170,168,166) ⇒ 8.3+ 达标。 */
+[data-bg="light"] .rh-kicker { --w2-rh-kicker-fg: rgb(170,168,166); }
 </style>

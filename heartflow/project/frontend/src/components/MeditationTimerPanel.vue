@@ -541,7 +541,14 @@ function onSelectType(t: MeditationType) {
    覆写用 [data-bg="light"] 后代选择器（data-bg 挂 documentElement）。 */
 [data-bg="light"] .mt-type-name { --w2-mt-type-name-fg: rgba(31, 27, 22, 0.96); }
 [data-bg="light"] .mt-duration-label { --w2-mt-duration-label-fg: rgba(31, 27, 22, 1.00); }
-[data-bg="light"] .mt-dur-btn { --w2-mt-dur-btn-fg: rgb(32,20,123); }
+/* 浅底按钮底为中性灰(rgb139,138,137/144,143,142)，原深蓝 rgb(32,20,123)/(26,16,100)
+   仅 4.21/4.48 未达 4.5；加深至近黑藏蓝 rgb(12,8,52) ⇒ 5.5+/5.9+ 达标。 */
+[data-bg="light"] .mt-dur-btn { --w2-mt-dur-btn-fg: rgb(12,8,52); }
 [data-bg="light"] .mt-state-label { --w2-mt-state-label-fg: rgba(31, 27, 22, 1.00); }
-[data-bg="light"] .mt-btn { --w2-mt-btn-fg: rgb(26,16,100); }
+/* mt-btn 实际以变体出现：.mt-btn-primary 用 var(--accent)，浅底翻为深靛 rgb(32,20,123)，
+   在中性灰按钮底(rgb144,143,142)仅 4.48 失败。变体直接写 color 绕过 base 令牌，
+   故浅底单独覆写 .mt-btn-primary 为更深藏蓝 rgb(12,8,52) ⇒ 5.9+ 达标。
+   base 兜底令牌同步加深，覆盖纯 .mt-btn（无变体）情形。 */
+[data-bg="light"] .mt-btn { --w2-mt-btn-fg: rgb(12,8,52); }
+[data-bg="light"] .mt-btn-primary { color: rgb(12,8,52); }
 </style>

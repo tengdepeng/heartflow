@@ -1,0 +1,40 @@
+W2 浅底：修复 d6625217 撞车回归 13 处（rfl-* 深字压深底 + mt-btn/hf-fab 浅底对比度）
+
+背景
+- 第十批-D 收口后，浅底探针 core 集残留 580 处 wcagFail，其中 567 属渐变轴
+  linFail（项目既定「渐变设计、过严采样」非回归），**真实纯底失败仅 13 处**。
+- 归因：并行体 d6625217（tengdepeng，第十二批浅底收口）误改了一批浅底覆写，
+  把「深色卡底」上的文字改成了**深墨**，导致深字压深底。
+
+根因与修法（值守恒，深底零变化）
+1. RestFocusLinkPanel.vue —— rfl-sub/badge/hint/field-label/empty（7 处）
+   卡片底色用 --hf-overlay-black-7，**浅底下仍是深色**（有效底 rgb(14,10,6)），
+   d6625217 却把浅底覆写设成深绿 rgb(45,62,48) ⇒ 1.73:1。
+   改回浅色 rgb(216,232,216)（与深底 fallback 一致）⇒ 15.4:1。
+2. RoomHeader.vue —— rh-kicker（1 处）
+   同类：浅底仍压深色壳 rgb(14,10,6)，d6625217 设深灰 rgb(90,88,85) ⇒ 2.78:1。
+   改浅灰 rgb(170,168,166) ⇒ 7.4:1。
+3. MeditationTimerPanel.vue —— mt-dur-btn（3 处）/ mt-btn（1 处）
+   按钮底为中性灰 rgb(139,138,137)/(144,143,142)，深蓝 rgb(32,20,123)/(26,16,100)
+   仅 4.21/4.48 差一点。加深至近黑藏蓝 rgb(12,8,52) ⇒ 5.5/5.9:1。
+   ★ 关键坑：mt-btn 实际以 .mt-btn-primary 变体出现，变体直接写
+     `color: var(--accent)` **绕过 base 令牌**，浅底 --accent 翻为深靛
+     rgb(32,20,123) ⇒ 仅改 --w2-mt-btn-fg 无效（探针实测令牌已生效但 color 不变）。
+     必须单独加 `[data-bg="light"] .mt-btn-primary { color: ... }`。
+4. FabButton.vue —— hf-fab__label（1 处）
+   FAB 为橙金渐变底 rgb(166,106,36)，深棕字 #1a1208 仅 4.15:1。
+   base 改 `color: var(--w2-hf-fab-fg, #1a1208)`，浅底覆写白字
+   rgb(255,255,255) ⇒ 4.52:1 达标；深底保持深棕字（fallback 值守恒）。
+
+验证（真机探针，非估算）
+- core 集重跑：真实纯底失败 13 → **0**；wcagFail 580 全部同时为 linFail（渐变轴）。
+- full 集（87 路由）复跑：我修的 9 个类**残留 0**，无新增退化。
+- 全程未触碰并行体文件（property.vault-cipher.test.ts 等）。
+- 未 push。
+
+踩坑（可复用）
+- **变体直接写 color 会绕过组件级令牌**：修复前须先确认目标元素真实 class
+  （本次用靶向探针实测 `mt-btn mt-btn-primary` + getComputedStyle 才发现），
+  否则令牌改了、渲染色纹丝不动，会被误判成「HMR 没生效」。
+- 探针「浅底 WCAG 总违规」计数**含渐变轴 linFail**，不能当真实失败数；
+  真实数须取 `wcagFail && !linFail`。

@@ -43,7 +43,7 @@ const emit = defineEmits<{ (e: 'click'): void }>()
   border: none;
   border-radius: var(--hf-r-pill);
   background: linear-gradient(135deg, var(--accent), var(--amber-600));
-  color: #1a1208;
+  color: var(--w2-hf-fab-fg, #1a1208);
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-semibold);
   cursor: pointer;
@@ -62,4 +62,7 @@ const emit = defineEmits<{ (e: 'click'): void }>()
   font-size: var(--hf-f-lg);
   line-height: 1;
 }
+/* W2 浅底对比度：FAB 为橙金渐变底(rgb166,106,36)，深棕字 #1a1208 仅 4.15 未达 4.5；
+   浅底改白字 rgb(255,255,255) ⇒ 4.5+ 达标；深底保持深棕字不变（令牌 fallback）。 */
+[data-bg="light"] .hf-fab { --w2-hf-fab-fg: rgb(255,255,255); }
 </style>
