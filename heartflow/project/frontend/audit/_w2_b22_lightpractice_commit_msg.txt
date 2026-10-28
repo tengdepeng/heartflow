@@ -1,0 +1,20 @@
+W2 深色对比度 第22批：LightPracticePanel（lp-* / section-note / lp-quiet-note，11处）
+
+变更文件（仅 1 个组件，纯 CSS 设计令牌整改，零逻辑改动）：
+- src/components/LightPracticePanel.vue
+
+背景：本文件已由「第十批-D」预置组件级令牌 --w2-*-fg + [data-bg="light"] 覆写骨架，但深底 fallback 残留低 alpha，导致深底 11 处 WCAG 失败。本批仅抬高深底 fallback，浅底覆写逐字不动（值守恒）。
+
+根因与修复（探针实测深底，全为白字 rgba(255,255,255,A) 低 alpha 稀释）：
+- .section-note：白 0.35(ratio 3.22) → 0.6
+- .lp-card-period：白 0.3(ratio 2.68) → 0.65
+- .lp-card-desc：白 0.45(ratio 4.28) → 0.6
+- .lp-type-mini / .lp-dur-mini：原 fallback var(--hf-ink-strong-1)(白 0.4, ratio 3.83) → rgba(var(--hf-ink-white-rgb), 0.6)
+- .lp-quiet-note（条件渲染，浅底探针不渲染故未纳入基线）：原硬编码白 0.35(ratio 3.19) → 组件令牌 --w2-lp-quiet-note-fg 深底 fallback 0.6；并补 [data-bg="light"] 覆写 rgba(31,27,22,0.9)（其 --hf-overlay-white-1 浅底翻深墨，渲染时白字会崩，属隐患性补强，非退化）。
+
+验证（探针端口 1025，真实 Chrome）：
+- 深底 WCAG 总违规 681 → 670，lp-*/section-note/lp-quiet-note 全归零（grep goals 路由 0 处失败）。
+- 浅底 WCAG 总违规 580 → 580（零退化）；lp-* 浅底 0 失败；新增 lp-quiet-note 浅底覆写仅在其渲染时生效且为可达标深墨，不引入新失败。
+- vue-tsc：本批纯 CSS 改动，无新增类型错误。既有 3 个 TS2554 错误位于并行脏文件 property.vault-cipher.test.ts，与本批无关。
+
+纪律：仅精确 git add 本组件 + 本说明；未触碰任何并行执行体脏文件；不 push。
