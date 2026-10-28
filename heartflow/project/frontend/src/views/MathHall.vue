@@ -575,7 +575,7 @@ const resultGroups = computed<{ name: string; items: ModelResult[] }[]>(() => {
 }
 .mh-intro--clause {
   margin-top: var(--hf-s-xs);
-  color: rgba(var(--accent-text-rgb), 0.5);
+  color: rgba(var(--accent-text-rgb), 0.85);
 }
 .mh-clause {
   display: flex;
@@ -583,7 +583,7 @@ const resultGroups = computed<{ name: string; items: ModelResult[] }[]>(() => {
   gap: var(--hf-s-xs);
   margin-top: var(--hf-s-sm);
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.62);
+  color: rgba(var(--accent-text-rgb), 0.85);
 }
 .mh-clause-tag {
   flex: 0 0 auto;
@@ -597,7 +597,7 @@ const resultGroups = computed<{ name: string; items: ModelResult[] }[]>(() => {
 .mh-present {
   font-size: var(--hf-f-xs);
   line-height: 1.6;
-  color: rgba(var(--accent-text-rgb), 0.5);
+  color: rgba(var(--accent-text-rgb), 0.85);
   margin: var(--hf-s-xs) 0 0;
 }
 
@@ -709,7 +709,7 @@ const resultGroups = computed<{ name: string; items: ModelResult[] }[]>(() => {
 .mh-composite-note {
   font-size: var(--hf-f-xs);
   line-height: 1.6;
-  color: rgba(var(--accent-text-rgb), 0.55);
+  color: rgba(var(--accent-text-rgb), 0.85);
   margin: 0 0 var(--hf-s-sm);
 }
 .mh-result-group {
@@ -735,5 +735,10 @@ const resultGroups = computed<{ name: string; items: ModelResult[] }[]>(() => {
   background: rgba(var(--accent-rgb), 0.14);
   color: var(--accent-text);
   border-color: rgba(var(--accent-rgb), 0.4);
+}
+
+/* W2 第28批：实色绿徽章在浅底压浅绿卡仅 2.66:1 ⇒ 浅底加深（深底已达标，base 值守恒） */
+[data-bg="light"] .mh-badge--ok {
+  color: #2f6b4a;
 }
 </style>
