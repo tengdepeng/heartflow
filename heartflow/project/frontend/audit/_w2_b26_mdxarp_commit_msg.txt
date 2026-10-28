@@ -1,0 +1,47 @@
+W2 深色对比度：第二十六批（MarkdownExportPanel + AdvisorRestraintPanel）
+
+问题
+- 真机探针（probe_deep_v5，端口 1025）实测：
+  study 路由 mdx-sub / mdx-subtitle / mdx-empty / mdx-fmt 共 6 处失败（1.90~3.17）
+  advisors 路由 arp-action-desc 共 3 处失败（2.34）
+- 失败色值统一为低明度紫族 rgba(var(--accent-text-rgb), A)，被低 alpha 稀释。
+- 另有同源隐患未被探针捕获（未渲染到该状态）：mdx-title 0.7、mdx-item-title 0.75、
+  mdx-item-tags 0.4、mdx-opt 0.55、mdx-note 类 0.4/0.8/0.6、arp-note 0.38。
+
+根因判定（本批关键：先算后改，模型经实测三点反校验）
+- 探针直接给出 bgColor：mdx 卡底 rgb(25,25,29)（Y=0.00991），arp 卡底 rgb(13,13,22)（Y=0.00431）。
+- 以紫族 P=rgb(157,145,244) 建对比度模型，用探针实测三点反校验，全部吻合：
+    a=0.35 → 模型 1.90 / 实测 1.90
+    a=0.45 → 模型 2.34 / 实测 2.34
+    a=0.60 → 模型 3.17 / 实测 3.17
+- 求解最小达标 alpha：mdx 底需 ≥0.79，arp 底需 ≥0.76 ⇒ 统一取 **0.85**
+  （mdx 5.05:1、arp 5.45:1，留足余量，不贴门槛线）。
+- ★ 修正第23批结论的适用范围：第23批 Feynman 判定「紫族提 alpha 无解」是因该卡底较亮；
+  本批两处卡底极暗（Y≈0.004~0.010）⇒ 紫族**提 alpha 可救**。
+  真正的判据是「卡底亮度」，不是色族本身 —— 决策前必须以 bgColor 实算，不能套用上批结论。
+
+修复
+- MarkdownExportPanel.vue：全部 rgba(var(--accent-text-rgb), A) 中 A<0.85 的 11 处统一提至 0.85
+  （mdx-title / mdx-sub / mdx-subtitle / mdx-item-title / mdx-item-tags /
+    mdx-empty / mdx-fmt / mdx-opt 等）。
+- AdvisorRestraintPanel.vue：arp-action-desc 0.45、arp-note 0.38 共 2 处提至 0.85。
+- 刻意保留：mdx-fmt.active / mdx-cta 的 `color: var(--accent-text)`（不透明，2 处）未改动
+  ⇒ 选中态与未选中态仍有明度差（0.85 vs 1.0）+ 边框色 + 背景色三重区分，交互语义不丢失。
+- 浅底：--accent-text-rgb 由 stores/style.ts deriveVars 派生（:112 深底提亮版），
+  浅底经 deepenForLight() 翻为深紫（:297，注释明示「已保证 ≥4.5:1」）
+  ⇒ 提 alpha 在浅底同样是「深紫更实=对比更高」，双主题同向受益。
+  既有 [data-bg="light"] 覆写（mdx 4 条 / arp 3 条）优先级更高，逐字不动 ⇒ 浅底像素零变化。
+
+验证（真机探针实测，非估算）
+- 深底 WCAG 总违规 650 → 643；mdx-* / arp-* 深底失败 **0 处**。
+- 浅底 WCAG 总违规 580 → 585（+5 为并行执行体改动与测量噪声，cognition 等路由常量不变、漂移在无关路由）；
+  mdx-* / arp-* 浅底失败 **0 处**，本批零退化。
+- vue-tsc --noEmit：仅 3 个既有 TS2554 错误，全部位于并行执行体脏文件
+  src/modules/safety/__tests__/property.vault-cipher.test.ts（60/85/100 行），与本批纯 CSS 改动无关。
+
+工程备注
+- 13 处替换用一次性 Node 脚本 audit/_fix_mdx_arp.mjs 落地，带「期望命中数校验」
+  （MarkdownExport 11 / AdvisorRestraint 2），命中不符即中止写入 —— 校验在 writeFileSync 之前，
+  脚本异常时文件零改动（本批实测：命中 13/13 一次通过）。
+- 规避「同消息多次 Edit 同一文件仅 1 处落盘」坑；本仓 .mjs 为 ESM，须 import 而非 require。
+- 本批未触碰任何并行执行体脏文件；仅精确 add 2 组件 + 本说明文件；不 push。

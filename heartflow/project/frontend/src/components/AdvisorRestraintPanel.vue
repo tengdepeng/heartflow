@@ -159,7 +159,7 @@ onUnmounted(() => {
   flex: 1 1 auto;
   font-size: var(--hf-f-xs);
   line-height: 1.4;
-  color: var(--w2-arp-action-desc-fg, rgba(var(--accent-text-rgb), 0.45));
+  color: var(--w2-arp-action-desc-fg, rgba(var(--accent-text-rgb), 0.85));
 }
 .arp-action-state {
   flex: 0 0 auto;
@@ -183,7 +183,7 @@ onUnmounted(() => {
   margin: 0;
   font-size: var(--hf-f-xs);
   line-height: 1.7;
-  color: rgba(var(--accent-text-rgb), 0.38);
+  color: rgba(var(--accent-text-rgb), 0.85);
 }
 
 

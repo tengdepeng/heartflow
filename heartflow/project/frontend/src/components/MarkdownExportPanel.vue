@@ -164,20 +164,20 @@ function doDownload(): void {
 
 .mdx-title {
   font-size: var(--hf-f-base);
-  color: rgba(var(--accent-text-rgb), 0.7);
+  color: rgba(var(--accent-text-rgb), 0.85);
   letter-spacing: 2px;
 }
 
 .mdx-sub {
   font-size: var(--hf-f-xs);
-  color: var(--w2-mdx-sub-fg, rgba(var(--accent-text-rgb), 0.35));
+  color: var(--w2-mdx-sub-fg, rgba(var(--accent-text-rgb), 0.85));
   letter-spacing: 1px;
 }
 
 .mdx-subtitle {
   margin: var(--hf-s-md) 0 var(--hf-s-sm);
   font-size: var(--hf-f-xs);
-  color: var(--w2-mdx-subtitle-fg, rgba(var(--accent-text-rgb), 0.45));
+  color: var(--w2-mdx-subtitle-fg, rgba(var(--accent-text-rgb), 0.85));
   letter-spacing: 2px;
 }
 
@@ -217,7 +217,7 @@ function doDownload(): void {
 }
 
 .mdx-item-title {
-  color: rgba(var(--accent-text-rgb), 0.75);
+  color: rgba(var(--accent-text-rgb), 0.85);
   flex: 1;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -226,14 +226,14 @@ function doDownload(): void {
 
 .mdx-item-tags {
   font-size: var(--hf-f-micro);
-  color: rgba(var(--accent-text-rgb), 0.4);
+  color: rgba(var(--accent-text-rgb), 0.85);
   flex-shrink: 0;
 }
 
 .mdx-empty {
   margin: 0;
   font-size: var(--hf-f-xs);
-  color: var(--w2-mdx-empty-fg, rgba(var(--accent-text-rgb), 0.35));
+  color: var(--w2-mdx-empty-fg, rgba(var(--accent-text-rgb), 0.85));
 }
 
 /* ---- 格式与选项 ---- */
@@ -245,7 +245,7 @@ function doDownload(): void {
 
 .mdx-fmt {
   font-size: var(--hf-f-xs);
-  color: var(--w2-mdx-fmt-fg, rgba(var(--accent-text-rgb), 0.6));
+  color: var(--w2-mdx-fmt-fg, rgba(var(--accent-text-rgb), 0.85));
   background: transparent;
   border: 1px solid rgba(var(--accent-rgb), 0.15);
   border-radius: var(--hf-r-xs);
@@ -276,7 +276,7 @@ function doDownload(): void {
   align-items: center;
   gap: var(--hf-s-xs);
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.55);
+  color: rgba(var(--accent-text-rgb), 0.85);
   cursor: pointer;
 }
 
@@ -346,7 +346,7 @@ function doDownload(): void {
 
 .mdx-result-name {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.8);
+  color: rgba(var(--accent-text-rgb), 0.85);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -354,7 +354,7 @@ function doDownload(): void {
 
 .mdx-result-meta {
   font-size: var(--hf-f-micro);
-  color: rgba(var(--accent-text-rgb), 0.4);
+  color: rgba(var(--accent-text-rgb), 0.85);
 }
 
 /* ---- 预览 ---- */
@@ -366,7 +366,7 @@ function doDownload(): void {
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   font-size: var(--hf-f-xs);
   line-height: 1.6;
-  color: rgba(var(--accent-text-rgb), 0.6);
+  color: rgba(var(--accent-text-rgb), 0.85);
   white-space: pre-wrap;
   word-break: break-all;
   max-height: 220px;
