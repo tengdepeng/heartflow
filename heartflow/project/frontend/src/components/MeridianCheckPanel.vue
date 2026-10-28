@@ -126,7 +126,7 @@ function fmtTime(iso: string): string {
 .mc-head { display: flex; align-items: flex-start; gap: var(--hf-s-md); margin-bottom: var(--hf-s-md); }
 .mc-icon { font-size: var(--hf-icon-lg); line-height: 1; }
 .mc-title { margin: 0; font-size: var(--hf-f-lg); letter-spacing: 2px; color: var(--text-high, rgba(232, 224, 216, 0.88)); }
-.mc-desc { margin: var(--hf-s-xs) 0 0; font-size: var(--hf-f-xs); opacity: 0.6; line-height: 1.6; }
+.mc-desc { margin: var(--hf-s-xs) 0 0; font-size: var(--hf-f-xs); color: var(--text-dim); line-height: 1.6; }
 
 .mc-actions {
   display: flex; align-items: center; justify-content: space-between; gap: var(--hf-s-sm);
@@ -146,7 +146,7 @@ function fmtTime(iso: string): string {
 }
 .mc-btn:hover:not(:disabled) { background: rgba(196, 106, 90, 0.24); }
 .mc-btn:disabled { opacity: 0.4; cursor: not-allowed; }
-.mc-empty { font-size: var(--hf-f-sm); opacity: 0.55; line-height: 1.8; }
+.mc-empty { font-size: var(--hf-f-sm); color: var(--text-dim); line-height: 1.8; }
 
 /* 综合评分 */
 .mc-verdict {

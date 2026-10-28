@@ -265,7 +265,7 @@ function priorityLabel(p: string): string { return PRIORITY_LABEL[p] ?? p }
 .ha-head { display: flex; align-items: flex-start; gap: var(--hf-s-md); margin-bottom: var(--hf-s-md); }
 .ha-icon { font-size: var(--hf-icon-lg); line-height: 1; }
 .ha-title { margin: 0; font-size: var(--hf-f-lg); letter-spacing: 2px; color: var(--text-high, rgba(232, 224, 216, 0.88)); }
-.ha-desc { margin: var(--hf-s-xs) 0 0; font-size: var(--hf-f-xs); opacity: 0.6; line-height: 1.6; }
+.ha-desc { margin: var(--hf-s-xs) 0 0; font-size: var(--hf-f-xs); color: var(--text-dim); line-height: 1.6; }
 
 .ha-actions {
   display: flex; align-items: center; justify-content: space-between; gap: var(--hf-s-sm);
@@ -285,7 +285,7 @@ function priorityLabel(p: string): string { return PRIORITY_LABEL[p] ?? p }
 }
 .ha-btn:hover:not(:disabled) { background: rgba(138, 154, 122, 0.24); }
 .ha-btn:disabled { opacity: 0.4; cursor: not-allowed; }
-.ha-empty { font-size: var(--hf-f-sm); opacity: 0.55; line-height: 1.8; }
+.ha-empty { font-size: var(--hf-f-sm); color: var(--text-dim); line-height: 1.8; }
 
 /* 综合评级 */
 .ha-verdict {

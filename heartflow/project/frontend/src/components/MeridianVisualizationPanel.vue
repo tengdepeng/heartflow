@@ -605,6 +605,6 @@ function trendArrow(t: string): string {
 }
 [data-bg="light"] .mvp-hour-item.current .mvp-hour-tag,
 [data-bg="light"] .mvp-tab.on {
-  color: #5e6b40;
+  color: #3e4a28;
 }
 </style>

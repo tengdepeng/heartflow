@@ -157,7 +157,7 @@ function acknowledge(id: string) { acknowledgeAlert(id) }
 .mtp-sub { margin: 0; font-size: var(--hf-f-xs); color: #7a8a9a; }
 .mtp-insights { margin: var(--hf-s-sm) 0; }
 .mtp-insight {
-  margin: var(--hf-s-xs) 0; padding: var(--hf-s-xs) var(--hf-s-sm); font-size: var(--hf-f-xs); color: #4a5a6a;
+  margin: var(--hf-s-xs) 0; padding: var(--hf-s-xs) var(--hf-s-sm); font-size: var(--hf-f-xs); color: var(--text-secondary);
   background: var(--hf-surface); border-radius: var(--hf-r-sm); border-left: 3px solid var(--accent-cyan);
 }
 .mtp-empty { padding: var(--hf-s-xl); text-align: center; color: #8a9a7a; font-size: var(--hf-f-sm); }
@@ -214,4 +214,7 @@ function acknowledge(id: string) { acknowledgeAlert(id) }
 .mtp-alert-ack:hover { background: rgba(107, 159, 196, 0.1); }
 .mtp-alert-desc { margin: var(--hf-s-xs) 0 0; font-size: var(--hf-f-xs); color: #4a5a6a; }
 .mtp-alert-sug { margin: var(--hf-s-xxs) 0 0; font-size: var(--hf-f-xs); color: #8a9a7a; }
+
+/* W2 第25批：mtp-sub 浅底翻深（深底 #7a8a9a 零变化，值守恒） */
+[data-bg="light"] .mtp-sub { color: #46627d; }
 </style>

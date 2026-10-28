@@ -255,9 +255,9 @@ onUnmounted(stopCamera)
 }
 
 .gcap-head { margin-bottom: var(--hf-s-md); }
-.gcap-kicker { font-size: var(--hf-f-xs); letter-spacing: 0.14em; color: rgba(var(--accent-rgb), 0.6); }
+.gcap-kicker { font-size: var(--hf-f-xs); letter-spacing: 0.14em; color: var(--accent-text); }
 .gcap-title { margin: var(--hf-s-xxs) 0 0; font-size: var(--hf-f-base); font-weight: var(--hf-fw-medium); color: var(--accent); letter-spacing: 1px; }
-.gcap-sub { margin: var(--hf-s-xs) 0 0; font-size: var(--hf-f-xs); color: rgba(var(--hf-ink-white-rgb), 0.42); }
+.gcap-sub { margin: var(--hf-s-xs) 0 0; font-size: var(--hf-f-xs); color: rgba(var(--hf-ink-white-rgb), 0.6); }
 
 .gcap-scenes { display: flex; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-md); }
 .gcap-scene {
@@ -353,8 +353,8 @@ onUnmounted(stopCamera)
   background: var(--hf-overlay-black-12);
 }
 .gcap-idle-icon { font-size: var(--hf-icon-xl); }
-.gcap-idle-title { margin: 0; font-size: var(--hf-f-sm); color: rgba(var(--hf-ink-white-rgb), 0.85); }
-.gcap-idle-sub { margin: 0; font-size: var(--hf-f-xs); color: rgba(var(--hf-ink-white-rgb), 0.45); }
+.gcap-idle-title { margin: 0; font-size: var(--hf-f-sm); color: rgba(255, 255, 255, 0.9); }
+.gcap-idle-sub { margin: 0; font-size: var(--hf-f-xs); color: rgba(255, 255, 255, 0.55); }
 
 .gcap-result-overlay {
   position: absolute;
@@ -480,4 +480,9 @@ onUnmounted(stopCamera)
 .gcap-history-score.is-fair { color: #d4b872; }
 .gcap-history-score.is-poor { color: #cf7e7e; }
 .gcap-history-time { margin-left: auto; font-size: var(--hf-f-xs); color: rgba(var(--hf-ink-white-rgb), 0.32); }
+
+/* W2 第25批：gcap 浅底翻深（深底 base 值零变化，值守恒） */
+[data-bg="light"] .gcap-sub { color: rgba(31, 27, 22, 0.72); }
+[data-bg="light"] .gcap-scene { color: rgba(31, 27, 22, 0.72); border-color: rgba(31, 27, 22, 0.14); }
+[data-bg="light"] .gcap-scene:hover { color: rgba(31, 27, 22, 0.85); }
 </style>
