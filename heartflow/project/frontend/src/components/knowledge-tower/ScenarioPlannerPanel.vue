@@ -703,4 +703,9 @@ onMounted(() => {
   text-align: left;
   color: var(--text-high, rgba(var(--text-primary-rgb), 0.88));
 }
+
+/* W2 浅底对比度：.scp-btn 用 var(--accent-text)（浅底同样解析为深靛 rgb(32,20,123)），
+   压 rgb(145,136,117) 仅 4.13:1。浅底覆写更深藏蓝 rgb(15,9,56) ⇒ 5.3+:1；深底不动（值守恒）。
+   注：.scp-btn--primary 只改背景/描边、不设 color ⇒ 覆写基类即可覆盖变体。 */
+[data-bg="light"] .scp-btn { color: rgb(15,9,56); }
 </style>

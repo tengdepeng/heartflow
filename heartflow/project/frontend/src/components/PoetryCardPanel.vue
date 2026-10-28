@@ -434,4 +434,8 @@ function isFav(id: string): boolean {
   flex-direction: column;
   gap: var(--hf-s-xs);
 }
+
+/* W2 浅底对比度：.pcp-btn 用 var(--accent-text)（浅底解析为深靛 rgb(32,20,123)），
+   压 rgb(139,136,150) 仅 4.18:1。浅底覆写更深藏蓝 rgb(15,9,56) ⇒ 5.3+:1；深底不动（值守恒）。 */
+[data-bg="light"] .pcp-btn { color: rgb(15,9,56); }
 </style>

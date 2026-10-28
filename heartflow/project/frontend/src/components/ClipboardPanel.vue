@@ -351,6 +351,14 @@ function fmtTime(iso: string): string {
   border-color: rgba(196, 106, 90, 0.3);
 }
 
+/* W2 浅底对比度：本组件 .clp-btn 用 var(--accent-text)，浅底解析为深靛 rgb(32,20,123)，
+   压自身 rgba(accent,0.14) 叠加后的底 rgb(139,136,150) 仅 4.18:1。
+   浅底覆写更深藏蓝 rgb(15,9,56) ⇒ 5.3+:1；深底不动（值守恒）。
+   ★ 用 :not() 排除 .clp-btn-primary / .clp-btn-clean 两个变体 ——
+     它们走赭红 #c46a5a 且本就达标；若不排除，本覆写特异性(0,2,1)高于变体(0,1,1)，
+     会把变体的赭红也一并改成藏蓝（误伤）。 */
+[data-bg="light"] .clp-btn:not(.clp-btn-primary):not(.clp-btn-clean) { color: rgb(15,9,56); }
+
 .clp-block-label {
   display: block;
   margin-bottom: var(--hf-s-xs);

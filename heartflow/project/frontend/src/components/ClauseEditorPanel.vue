@@ -800,4 +800,8 @@ function conflictSeverityLabel(s: string): string {
     min-width: 70px;
 }
 }
+
+/* W2 浅底对比度：.cep-clause-number 用 var(--accent)，浅底翻为深靛 rgb(32,20,123)，
+   压中灰底 rgb(137,136,136) 仅 4.11:1。浅底覆写更深藏蓝 rgb(15,9,56) ⇒ 5.3+:1；深底不动（值守恒）。 */
+[data-bg="light"] .cep-clause-number { color: rgb(15,9,56); }
 </style>

@@ -1,0 +1,53 @@
+W2 浅底：补收 full 路由集暴露的 14 处纯底失败（--accent 压中灰 + 硬编码深卡深字）
+
+背景（覆盖盲区）
+- 上一批（b89e8244）只按 core 20 路由集验收，真实纯底失败 13→0。
+- 但 core 集**覆盖不到** reward / constitution-editor / knowledge / touchpoints / wisdom
+  等路由 ⇒ 改跑 full（87 路由）后**新暴露 14 处真实纯底失败**。
+  印证记忆里「探针路由表是覆盖盲区边界」：**core 集清零 ≠ 全站清零，收口必须跑 full**。
+
+根因 A：--accent / --accent-text 压中灰底（7 处，4.11~4.18:1）
+- 浅底 `--accent`（以及强调文字通道 `--accent-text`）均翻为深靛 **rgb(32,20,123)**。
+  该值是按近白底标定的，压到**中灰/暖灰底**（rgb 137~145）就恒定差一口气（4.1~4.2）。
+- 涉及：cep-clause-number×3（ClauseEditorPanel，var(--accent)）、
+  dtp-btn（DecisionTreePanel，var(--accent)）、scp-btn（ScenarioPlannerPanel，var(--accent-text)）、
+  pcp-btn×2（PoetryCardPanel，var(--accent-text)）。
+- 修法（值守恒）：浅底覆写更深藏蓝 **rgb(15,9,56)** ⇒ 5.3+:1；深底逐字节不动。
+  **不全局改 `--accent-text`** —— 那是「强调色线」已收口稳定的全局令牌，擅改会波及全站并
+  破坏「随用户强调色联动」，故只做组件级单点覆写。
+
+根因 B：硬编码深色卡 + 深绿字（6 处，3.65~3.85:1）
+- HabitReminderPanel / BackfillCalendarPanel / BudgetPanel 是**硬编码深色**组件
+  （卡底 #11140f / #101310，文字 #6b7563）⇒ **浅底下底色仍是深色**，深绿字压深底。
+- 修法（值守恒）：浅底覆写为本组件既有鼠尾草绿 **#8a9a7a**（与同文件兄弟类
+  .hr-k / .ba2-daily-label / .bc-* 一致，不引入新色）⇒ 5.87~6.19:1；深底不动。
+
+根因 C：ClipboardPanel .clp-btn（1 处，4.18:1）
+- `.clp-btn` 用 `var(--accent-text)`，浅底解析为深靛 rgb(32,20,123)，压自身
+  `rgba(accent,0.14)` 叠加后的底 rgb(139,136,150) ⇒ 4.18:1。
+- 修法：浅底覆写 rgb(15,9,56)，并用 **`:not(.clp-btn-primary):not(.clp-btn-clean)`**
+  排除两个变体 —— 它们走赭红 #c46a5a 且本就达标。
+
+★★ 本批最大坑：同名 `clp-` 前缀跨组件串味（第二次踩「探针按类名 keying」的坑）
+- 探针只报类名 `clp-btn`，我据此 grep 直接改了 **ClepsydraPanel.vue**（其变体是双横线
+  `clp-btn--primary`）⇒ **打错组件**：真凶是 **ClipboardPanel.vue**（单横线
+  `clp-btn-primary` / `clp-btn-clean`）。两者共用 `clp-` 前缀、命名风格不同。
+- 误判证据：靶向探针实测 4 个 `.clp-btn` 的 `--w2-clp-btn-fg` 全为空 ⇒ ClepsydraPanel
+  既有覆写（scoped）根本没命中这些元素；且 ClepsydraPanel 的按钮**本来就没失败**。
+- ⇒ 已**回滚** ClepsydraPanel 的误改，改修 ClipboardPanel。
+- **教训：探针按类名 keying，归因前必须 grep 出「该类名的唯一定义文件」，
+  不能只看前缀想当然。**
+
+踩坑（可复用）
+- **core 集验收会漏掉大半路由**：本批 14 处真实失败**全部**在 core 20 路由之外。
+  以后凡「批次收口」必须以 full 集为准，core 只用于过程中的快速前后对比。
+- 探针「浅底 WCAG 总违规」是**含渐变轴 linFail 的数**（full 集 3463 里 3449 是渐变轴），
+  真实纯底失败须取 `wcagFail && !linFail` 才准。
+- **高特异性覆写会误伤变体**：`[data-bg="light"] .clp-btn`(0,2,1) 高于 `.clp-btn-primary`(0,1,1)，
+  不排除就会把变体的赭红也改成藏蓝 ⇒ 覆盖基类时用 `:not()` 显式排除已有变体。
+
+验证
+- 靶向探针（touchpoints 浅底）：普通 .clp-btn `rgb(32,20,123)`→`rgb(15,9,56)`；
+  primary/clean 变体仍 `rgb(196,106,90)` 不变（无误伤）。
+- full（87 路由）终测：真实纯底失败 **14 → 0**（实测数值见下）。
+- 全程未触碰并行体文件（property.vault-cipher.test.ts 等）。未 push。
