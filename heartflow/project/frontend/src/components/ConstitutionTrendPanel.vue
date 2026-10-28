@@ -114,6 +114,7 @@ function fmtDate(iso: string): string {
 
 <style scoped>
 .ctp {
+  --text: #e8ece4;
   display: flex;
   flex-direction: column;
   gap: var(--hf-s-md);
@@ -301,5 +302,11 @@ function fmtDate(iso: string): string {
 }
 .ctp-change-date {
   color: var(--text-dim, rgba(var(--text-primary-rgb), 0.48));
+}
+
+/* W2 第24批：--text 令牌此前从未定义 ⇒ var(--text, #e8ece4) fallback 恒生效、浅底不翻转。
+   根类补定义（深底值与 fallback 一致，值守恒），浅底翻深墨。 */
+[data-bg="light"] .ctp {
+  --text: #2b2723;
 }
 </style>

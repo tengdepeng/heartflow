@@ -220,6 +220,7 @@ function trendArrow(t: string): string {
 
 <style scoped>
 .mvp {
+  --text: #e8ece4;
   display: flex;
   flex-direction: column;
   gap: var(--hf-s-md);
@@ -589,5 +590,21 @@ function trendArrow(t: string): string {
   font-size: var(--hf-f-xs);
   color: var(--text-dim, rgba(var(--text-primary-rgb), 0.48));
   margin: 0;
+}
+
+/* W2 第24批：--text 令牌此前从未定义 ⇒ var(--text, #e8ece4) fallback 恒生效、浅底不翻转。
+   根类补定义（深底值与 fallback 一致，值守恒），浅底翻深墨。 */
+[data-bg="light"] .mvp {
+  --text: #2b2723;
+}
+/* W2 第24批：实色绿 #8a9a7a 双主题均不达标（深 3.61 / 浅 2.16）；
+   深底提亮 #9fb38c、浅底加深 #5e6b40。 */
+.mvp-hour-item.current .mvp-hour-tag,
+.mvp-tab.on {
+  color: #9fb38c;
+}
+[data-bg="light"] .mvp-hour-item.current .mvp-hour-tag,
+[data-bg="light"] .mvp-tab.on {
+  color: #5e6b40;
 }
 </style>
