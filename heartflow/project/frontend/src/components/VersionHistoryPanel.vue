@@ -291,14 +291,14 @@ function diffText(d: VersionDiff): string {
 .vhp-subtitle {
   margin: var(--hf-s-xxs) 0 0;
   font-size: var(--hf-f-xs);
-  color: var(--w2-vhp-subtitle-fg, rgba(var(--text-primary-rgb), 0.45));
+  color: var(--w2-vhp-subtitle-fg, rgba(var(--text-primary-rgb), 0.6));
 }
 
 .vhp-block-label {
   display: block;
   margin-bottom: var(--hf-s-xs);
   font-size: var(--hf-f-xs);
-  color: var(--w2-vhp-block-label-fg, rgba(var(--text-primary-rgb), 0.5));
+  color: var(--w2-vhp-block-label-fg, rgba(var(--text-primary-rgb), 0.65));
 }
 
 .vhp-stats {
@@ -328,7 +328,7 @@ function diffText(d: VersionDiff): string {
   display: block;
   margin-top: var(--hf-s-xxs);
   font-size: var(--hf-f-micro);
-  color: var(--w2-vhp-stat-label-fg, rgba(var(--text-primary-rgb), 0.45));
+  color: var(--w2-vhp-stat-label-fg, rgba(var(--text-primary-rgb), 0.6));
 }
 
 .vhp-pick {
@@ -422,7 +422,7 @@ function diffText(d: VersionDiff): string {
 .vhp-version-meta {
   margin-left: auto;
   font-size: var(--hf-f-xs);
-  color: rgba(var(--text-primary-rgb), 0.4);
+  color: rgba(var(--text-primary-rgb), 0.6);
 }
 
 .vhp-badge {
@@ -482,7 +482,7 @@ function diffText(d: VersionDiff): string {
 .vhp-diff-summary {
   margin: 0 0 var(--hf-s-xs);
   font-size: var(--hf-f-xs);
-  color: rgba(var(--text-primary-rgb), 0.5);
+  color: rgba(var(--text-primary-rgb), 0.65);
 }
 
 .vhp-diff-line {
@@ -506,12 +506,12 @@ function diffText(d: VersionDiff): string {
 .vhp-diff--removed .vhp-diff-text { color: rgba(var(--hf-ink-warm-196-106-90-rgb), 0.85); text-decoration: line-through; }
 .vhp-diff--modified .vhp-diff-marker { color: #d9a441; }
 .vhp-diff--modified .vhp-diff-text { color: rgba(217, 164, 65, 0.9); }
-.vhp-diff--unchanged .vhp-diff-text { color: rgba(var(--text-primary-rgb), 0.45); }
+.vhp-diff--unchanged .vhp-diff-text { color: rgba(var(--text-primary-rgb), 0.6); }
 
 .vhp-hint {
   margin: 0;
   font-size: var(--hf-f-xs);
-  color: rgba(var(--text-primary-rgb), 0.45);
+  color: rgba(var(--text-primary-rgb), 0.6);
 }
 
 .vhp-config {
@@ -522,7 +522,7 @@ function diffText(d: VersionDiff): string {
   padding: var(--hf-s-xs) 0;
   border: none;
   background: transparent;
-  color: var(--w2-vhp-config-toggle-fg, rgba(var(--text-primary-rgb), 0.5));
+  color: var(--w2-vhp-config-toggle-fg, rgba(var(--text-primary-rgb), 0.65));
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;

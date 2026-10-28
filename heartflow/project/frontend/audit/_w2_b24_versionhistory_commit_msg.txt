@@ -1,0 +1,24 @@
+W2 深色对比度 第24批：VersionHistoryPanel（vhp-*，7处深底失败 + 4处同源隐患）
+
+变更文件（仅 1 个组件，纯 CSS 设计令牌整改，零逻辑改动）：
+- src/components/VersionHistoryPanel.vue
+
+背景：本文件已由「第十批-D」预置组件级令牌 --w2-vhp-*-fg + [data-bg="light"] 覆写（第 576-579 行，逐字不动），但深底 fallback 残留低 alpha。本批仅抬深底 fallback。
+
+根因（探针实测深底，全为暖白 rgba(var(--text-primary-rgb), A) 低 alpha 稀释）：
+- vhp-subtitle 0.45(r=3.69) / vhp-stat-label 0.45(r=3.56) / vhp-block-label 0.5(r=4.25) / vhp-config-toggle 0.5(r=4.25)。
+- 该卡底约 Y=0.057；暖白(232,224,216) alpha 0.6≈4.9:1、0.65≈5.2:1 达标，0.45/0.5 不达标。
+- 另 4 处同源隐患（条件渲染，探针基线未纳入）一并根治：0.4 / 0.5 / 0.45(diff 未变更文本) / 0.45。
+
+修法（值守恒，浅底零变化）：
+- 0.45×4 → 0.6；0.5×3 → 0.65；0.4×1 → 0.6（共 8 处）。
+- 既有 [data-bg="light"] 覆写（vhp-subtitle/stat-label/block-label/config-toggle → rgba(31,27,22,1.00)）逐字不动 ⇒ 浅底像素不变。
+- 未动已达标高 alpha 项（0.6/0.7/0.8/0.85）。
+- ★ --text-primary-rgb 浅底正确翻为深墨 ⇒ 提 alpha 在浅底同样是「深墨更实=对比更高」，双主题同向受益，无退化风险。
+
+验证（探针端口 1025，真实 Chrome）：
+- 深底 WCAG 总违规 666 → 664，vhp-* 全归零（grep study 路由 0 处失败）。（同轮 cognition 47→52 为并行执行体改动/噪声，非本批。）
+- 浅底 WCAG 总违规 581 → 578（下降，零退化）；vhp-* 浅底 0 处失败。
+- vue-tsc：本批纯 CSS 改动，无新增类型错误。既有 TS2554 错误位于并行脏文件 property.vault-cipher.test.ts，与本批无关。
+
+纪律：仅精确 git add 本组件 + 本说明；未触碰任何并行执行体脏文件；不 push。
