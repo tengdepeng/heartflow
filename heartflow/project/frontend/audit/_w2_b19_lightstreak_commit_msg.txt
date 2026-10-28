@@ -1,0 +1,27 @@
+W2 深色对比度·第十九批（深底 lane）：LightStreakPanel 白字低 alpha 稀释 + 里程碑整块 opacity 稀释 → 提亮/去稀释
+
+根因（探针实测深底，/goals 路由）：8 个 ls-* 类全为白字 `rgba(255,255,255, A)` 低 alpha 稀释，
+且 `.ls-milestone` 祖先 `opacity:0.5` 整块稀释（与第十六批 LifeEpochPanel 同型）。明细：
+- ls-stat-label 白 0.4→3.83；ls-heatmap-title / ls-milestones-title 白 0.45→4.43；
+- ls-weekday 白 0.25→2.28；ls-empty-note 白 0.35→3.22；
+- ls-milestone-days 白 0.7×祖先0.5→3.22；ls-milestone-name 白 0.35×祖先0.5→1.71（最差）。
+
+修法（沿用组件级令牌 + 浅底后代选择器范式，值守恒）：
+- ls-heatmap-title / ls-milestones-title fallback 白 alpha 0.45→0.6；ls-weekday 0.25→0.65；
+  ls-empty-note 0.35→0.6（浅底既有 `[data-bg="light"]` 覆写 rgba(31,27,22,0.9) 原样保留，像素不变）。
+- ls-stat-label：全局令牌 `--hf-ink-strong-1` → 组件级 `--w2-ls-stat-label-fg` 白 0.6；
+  新增浅底覆写精确回置实测值 rgba(31,27,22,0.61)，像素不变。
+- ls-milestone-name：硬编码白 0.35 → 组件级 `--w2-ls-milestone-name-fg` 白 0.65；
+  浅底由既有 `[data-bg="light"] .ls-milestone-name` 直接色值保（warm ink 不透明）。
+- ls-milestone-days：不动其颜色规则（`--hf-ink-strong-3` 深底白 0.7，去祖先 opacity 后即达标；
+  浅底该令牌原值 rgba(31,27,22,0.85) 自动保留）。
+- **`.ls-milestone { opacity: 0.5 }` 整块稀释移除**：未达成里程碑的「弱化」改由既有的
+  `--hf-overlay-white-1` 浅底背景 + 细边框表达，文字保满对比度（achieved 态仍有强调紫背景区分）。
+
+验证（2026-10-28 同会话重测；并行体 083a12d7 + 129 并发脏文件基线）：
+- 深底探针：ls-* 25→26 处全归零（深底 WCAG 总违规 767→741）。
+- 浅底探针：ls-* wcagFail=0（9 条为 linFail 渐变轴、非 WCAG 回归）；浅底总违规 586 无本批退化。
+- vue-tsc --noEmit：3 个 TS2554 错误全在并行脏文件 `property.vault-cipher.test.ts`，与本批纯 CSS 改动零关联。
+
+仅改本组件；未触碰其余并发脏文件；未 push。
+（注：并行 lane 另有一份 `_w2_b19_commit_msg.txt` 关于 NavTreeNode/HomeBridgePanel，本批文件名刻意避让以防误覆盖。）

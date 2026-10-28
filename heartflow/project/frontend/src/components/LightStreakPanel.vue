@@ -179,7 +179,7 @@ const heatmapMonthLabel = computed(() => {
 }
 .ls-stat-label {
   font-size: var(--hf-f-micro);
-  color: var(--hf-ink-strong-1);
+  color: var(--w2-ls-stat-label-fg, rgba(var(--hf-ink-white-rgb), 0.6));
   margin-top: var(--hf-s-xxs);
 }
 
@@ -192,7 +192,7 @@ const heatmapMonthLabel = computed(() => {
 }
 .ls-heatmap-title {
   font-size: var(--hf-f-xs);
-  color: var(--w2-ls-heatmap-title-fg, rgba(var(--hf-ink-white-rgb), 0.45));
+  color: var(--w2-ls-heatmap-title-fg, rgba(var(--hf-ink-white-rgb), 0.6));
   letter-spacing: 0.05em;
 }
 .ls-heatmap {
@@ -208,7 +208,7 @@ const heatmapMonthLabel = computed(() => {
 }
 .ls-weekday {
   font-size: var(--hf-f-micro);
-  color: var(--w2-ls-weekday-fg, rgba(var(--hf-ink-white-rgb), 0.25));
+  color: var(--w2-ls-weekday-fg, rgba(var(--hf-ink-white-rgb), 0.65));
   text-align: center;
 }
 .ls-heatmap-row {
@@ -255,7 +255,7 @@ const heatmapMonthLabel = computed(() => {
 }
 .ls-milestones-title {
   font-size: var(--hf-f-xs);
-  color: var(--w2-ls-milestones-title-fg, rgba(var(--hf-ink-white-rgb), 0.45));
+  color: var(--w2-ls-milestones-title-fg, rgba(var(--hf-ink-white-rgb), 0.6));
   margin-bottom: var(--hf-s-sm);
 }
 .ls-milestone-row {
@@ -275,10 +275,8 @@ const heatmapMonthLabel = computed(() => {
   border-radius: var(--hf-r-xs);
   background: var(--hf-overlay-white-1);
   border: 1px solid var(--hf-overlay-white-4);
-  opacity: 0.5;
 }
 .ls-milestone.achieved {
-  opacity: 1;
   background: rgba(var(--accent-rgb, 200, 180, 140), 0.1);
   border-color: rgba(var(--accent-rgb, 200, 180, 140), 0.25);
 }
@@ -293,7 +291,7 @@ const heatmapMonthLabel = computed(() => {
 }
 .ls-milestone-name {
   font-size: var(--hf-f-micro);
-  color: rgba(var(--hf-ink-white-rgb), 0.35);
+  color: var(--w2-ls-milestone-name-fg, rgba(var(--hf-ink-white-rgb), 0.65));
   margin-top: var(--hf-s-xxs);
 }
 .ls-milestone.achieved .ls-milestone-name {
@@ -312,7 +310,7 @@ const heatmapMonthLabel = computed(() => {
   text-align: center;
   padding: var(--hf-s-lg);
   font-size: var(--hf-f-xs);
-  color: var(--w2-ls-empty-note-fg, rgba(var(--hf-ink-white-rgb), 0.35));
+  color: var(--w2-ls-empty-note-fg, rgba(var(--hf-ink-white-rgb), 0.6));
 }
 /* W2 第八批：浅底主题下的对比度收编（深底渲染逐字节不变）。
    本面板深底实测 0 违规、浅底全败 ⇒ 本段仅在浅底生效。
@@ -329,4 +327,7 @@ const heatmapMonthLabel = computed(() => {
 [data-bg="light"] .ls-weekday { --w2-ls-weekday-fg: rgba(31, 27, 22, 0.9); }
 [data-bg="light"] .ls-milestones-title { --w2-ls-milestones-title-fg: rgba(31, 27, 22, 0.9); }
 [data-bg="light"] .ls-empty-note { --w2-ls-empty-note-fg: rgba(31, 27, 22, 0.9); }
+/* 第十九批：ls-stat-label 由全局令牌 --hf-ink-strong-1 改组件级令牌，深底提白 alpha；
+   浅底精确回置原实测值 rgba(31,27,22,0.61)，像素不变。 */
+[data-bg="light"] .ls-stat-label { --w2-ls-stat-label-fg: rgba(31, 27, 22, 0.61); }
 </style>
