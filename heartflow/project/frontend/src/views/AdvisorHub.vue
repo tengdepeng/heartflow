@@ -727,7 +727,7 @@ function onStickyPin(id: string) {
 .ah-overview-label {
   font-size: var(--hf-f-micro);
   letter-spacing: 1px;
-  color: var(--w2-ah-overview-label-fg, rgba(var(--accent-text-rgb), 0.4));
+  color: var(--w2-ah-overview-label-fg, rgba(var(--accent-text-rgb), 0.85));
 }
 
 /* ---- Advisor grid ---- */
@@ -829,11 +829,11 @@ function onStickyPin(id: string) {
 }
 .a-role {
   font-size: var(--hf-f-xs);
-  color: var(--w2-a-role-fg, rgba(var(--accent-text-rgb), 0.45));
+  color: var(--w2-a-role-fg, rgba(var(--accent-text-rgb), 0.85));
 }
 .a-personality {
   font-size: var(--hf-f-xs);
-  color: var(--w2-a-personality-fg, rgba(var(--accent-text-rgb), 0.35));
+  color: var(--w2-a-personality-fg, rgba(var(--accent-text-rgb), 0.85));
 }
 
 /* ---- Affinity tier badge ---- */

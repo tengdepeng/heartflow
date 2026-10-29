@@ -1,0 +1,31 @@
+W2·GENERIC-P37｜AdvisorHub 3类紫族fallback alpha→0.85（值守恒，纯底15→0）
+
+== 背景 ==
+GENERIC 最难簇按路由/组件聚类逐小批收。post30b 交叉定位 advisors 路由
+AdvisorHub.vue 为最大最集中干净候选（15处/3类），且 3 令牌全部已有浅底
+[data-bg="light"] 覆写(深墨 rgba(32,20,123,0.9), line1432-1434) ⇒
+改深底 fallback 对浅底像素零影响，值守恒天然成立（最安全子簇范式，同 P36）。
+
+== 根因（改前真机探针 /advisors 逐字节吻合 post30b）==
+深底纯底失败 15处，全为 3 类令牌的紫族 --accent-text-rgb(157,145,244) 低 alpha fallback：
+  ah-overview-label×3  0.4  bg=rgb(15,14,24) r=2.09 need4.5
+  a-role×6             0.45 bg=rgb(13,13,22) r=2.34 need4.5
+  a-personality×6      0.35 bg=rgb(13,13,22) r=1.87 need4.5
+紫族压极暗底(Y≈0.005) ⇒ 提 alpha 可救（W2 第26批"卡底亮度"判据）。
+
+== 修复（值守恒·设计一致）==
+3 处深底 fallback alpha 0.4/0.45/0.35 → 统一 0.85
+  · 0.85 为 W2 第30批确立的紫族标准值，且与本文件内其它紫族文字
+    (line870/1040/1097/1343... 均已 0.85) 视觉一致
+  · 建模(合成后WCAG亮度，经改前 2.09/2.34/1.87 三点精确校验)：
+    0.85 → 5.41~5.45:1，过 4.5，裕度充足
+  · 浅底令牌已定义⇒fallback不生效，浅底零变化；脚本含浅底覆写存在性护栏
+  · .active/:hover 独立 color 规则、文件内其它紫族(0.85/0.85...)均未触碰
+
+== 真机验证（dev 127.0.0.1:1025 / Chrome）==
+  · 深底纯底失败 46→31（目标3类 15→0，全归零）；深底总 wcag 67→52
+  · 浅底纯底失败 0（零回归）；浅底总 wcag 54 不变
+  · 零 console error；vue-tsc exit 0
+  · CLEAN 文件；single-file scoped 类名，无跨文件污染
+
+未推送（push 需本机执行）。
