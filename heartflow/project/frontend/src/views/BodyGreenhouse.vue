@@ -1626,7 +1626,7 @@ const recentLogs = computed(() =>
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.2);
   background: transparent;
-  color: var(--w2-bg-hide-fg, rgba(var(--accent-text-rgb), 0.5));
+  color: var(--w2-bg-hide-fg, rgba(var(--accent-text-rgb), 0.85));
   font-family: inherit;
   cursor: pointer;
   transition: color var(--hf-motion-md), border-color var(--hf-motion-md);

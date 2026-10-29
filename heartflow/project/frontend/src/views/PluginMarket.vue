@@ -1835,7 +1835,7 @@ function tierLabel(t: PluginTier): string {
 
 .pm-doc-tier-meta {
   font-size: var(--hf-f-xs);
-  color: var(--w2-pm-doc-tier-meta-fg, rgba(var(--hf-ink-warm-237-224-212-rgb), 0.48));
+  color: var(--w2-pm-doc-tier-meta-fg, rgba(var(--hf-ink-warm-237-224-212-rgb), 0.6));
 }
 
 .pm-doc-mapping {

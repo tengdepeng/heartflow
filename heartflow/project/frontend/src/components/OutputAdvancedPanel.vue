@@ -349,7 +349,7 @@ function sizeLabel(bytes: number): string {
 }
 .oa-sep {
   font-size: var(--hf-f-xs);
-  color: var(--w2-oa-sep-fg, rgba(var(--hf-ink-warm-232-228-216-rgb), 0.45));
+  color: var(--w2-oa-sep-fg, rgba(var(--hf-ink-warm-232-228-216-rgb), 0.6));
 }
 .oa-chip {
   font-size: var(--hf-f-xs);
@@ -434,7 +434,7 @@ function sizeLabel(bytes: number): string {
 }
 .oa-hint {
   font-size: var(--hf-f-xs);
-  color: var(--w2-oa-hint-fg, rgba(var(--hf-ink-warm-232-228-216-rgb), 0.45));
+  color: var(--w2-oa-hint-fg, rgba(var(--hf-ink-warm-232-228-216-rgb), 0.6));
   margin: var(--hf-s-xs) 0 0;
 }
 .oa-check {

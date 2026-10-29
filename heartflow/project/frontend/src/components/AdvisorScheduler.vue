@@ -199,7 +199,7 @@ function handleDispatch(taskType: string) {
 
 .as-card-label {
   font-size: var(--hf-f-micro);
-  color: var(--w2-as-card-label-fg, rgba(var(--hf-ink-white-rgb), 0.35));
+  color: var(--w2-as-card-label-fg, rgba(var(--hf-ink-white-rgb), 0.6));
   letter-spacing: 0.3px;
 }
 

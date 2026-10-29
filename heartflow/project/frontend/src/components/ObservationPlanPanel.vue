@@ -175,7 +175,7 @@ onMounted(refresh)
 .opp-cell span:last-child { font-size: var(--hf-f-micro); color: rgba(var(--hf-ink-warm-232-221-200-rgb), 0.4); }
 
 .opp-block { display: flex; flex-direction: column; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-md); }
-.opp-block-title { font-size: var(--hf-f-xs); color: var(--w2-opp-block-title-fg, rgba(var(--hf-ink-warm-232-221-200-rgb), 0.5)); }
+.opp-block-title { font-size: var(--hf-f-xs); color: var(--w2-opp-block-title-fg, rgba(var(--hf-ink-warm-232-221-200-rgb), 0.6)); }
 .opp-phase {
   display: flex; flex-direction: column; gap: var(--hf-s-xs); padding: var(--hf-s-sm) var(--hf-s-sm); border-radius: var(--hf-r-sm);
   background: var(--bg-card, var(--bg-surface));

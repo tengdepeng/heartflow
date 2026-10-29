@@ -1,0 +1,24 @@
+W2 第38批 · GENERIC 最安全子簇批量：6文件/11类深底fallback alpha收编（值守恒）
+
+## 背景
+GENERIC 最难簇（post30b 深底纯底 793处/282类/67路由）按「最安全子簇」范式
+批量推进：只收编已具备 W2 令牌骨架 + 浅底 [data-bg="light"] 令牌覆写的类，
+仅提深底 fallback alpha —— 浅底令牌覆写已定义故 fallback 不生效，浅底像素
+零变化（值守恒天然成立）。
+
+## 改动（6文件/11类/16处探针失败）
+白/暖白族 → 统一 0.6（建模经探针多点校验，改后 4.85~8.3:1 全过 4.5）：
+- AdvisorScheduler.vue .as-card-label: 0.35→0.6（白族，r 3.21）
+- ObservationPlanPanel.vue .opp-block-title: 0.5→0.6（暖白，r 4.18）
+- PluginMarket.vue .pm-doc-tier-meta: 0.48→0.6（暖白，r 4.06）
+- EmotionGarden.vue .coping-hint/.cal-nav-title: 0.45→0.6（r 3.71）
+- EmotionGarden.vue .yp-toggle: 0.5→0.6（r 4.31）；.yp-empty: 0.35→0.6（r 2.67）
+- Rest.vue .reminder-empty: 0.45→0.6（暖白，r 3.65）
+- OutputAdvancedPanel.vue .oa-sep/.oa-hint: 0.45→0.6（r 3.81）
+紫族 → 0.85（第30批标准值，改后 ≈5.4:1）：
+- BodyGreenhouse.vue .bg-hide: 0.5→0.85（accent-text-rgb，r 2.6）
+
+## 验证
+- 7路由深/浅靶向探针：目标11类深底失败 16→0 全归零；浅底 pureBg = 0（零回归）
+- 11条浅底覆写护栏脚本校验通过；零 console error
+- 改前探针基线：3.21/4.18/4.06/3.71/4.31/2.67/3.65/3.81/2.6 全部与 post30b 交叉一致
