@@ -52,6 +52,25 @@ export interface DataSourceConfig {
   autoConnect?: boolean
 }
 
+/**
+ * 凭证是否随本次请求发出（宪法第1条·本地私有·fail-closed）。
+ * 仅当三者同时成立：① 用户配置了 authToken；② source.source 是绝对 http(s) URL；
+ * ③ 解析后的请求主机 === 用户配置的数据源主机。
+ * 相对路径（解析到本机 origin 的本地数据源）或跨源重定向落点一律不发凭证，
+ * 杜绝 Bearer Token 被带往用户未预期的主机。
+ */
+export function isTokenScopeMatch(source: DataSourceConfig, url: URL): boolean {
+  if (!source.authToken) return false
+  if (!/^https?:\/\//i.test(source.source)) return false
+  let configuredHost: string | null = null
+  try {
+    configuredHost = new URL(source.source).host
+  } catch {
+    return false
+  }
+  return url.host === configuredHost
+}
+
 /** 数据变换操作类型 */
 export type TransformOperation =
   | 'filter'
@@ -860,7 +879,10 @@ export function useDataSourceConnector() {
         'Accept': 'application/json',
         ...source.headers,
       }
-      if (source.authToken) {
+      // 凭证安全（宪法第1条·本地私有·fail-closed）：
+      // Bearer Token 仅随请求发往「用户配置的数据源主机」本身，
+      // 相对路径（解析到本机 origin 的本地数据源）或跨源落点一律不发，防凭证外泄。
+      if (isTokenScopeMatch(source, url)) {
         headers['Authorization'] = `Bearer ${source.authToken}`
       }
 
