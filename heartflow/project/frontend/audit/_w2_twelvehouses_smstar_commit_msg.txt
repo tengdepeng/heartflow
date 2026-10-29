@@ -1,0 +1,12 @@
+W2 第31批（本线）· TwelveHousesGrid `.sm-star` 双主题对比度收口
+
+- 根因：`.sm-star` 用 `rgba(var(--hf-ink-white-rgb), 0.15)` 白字极低 alpha 稀释（该通道浅底已翻深墨 31,27,22）；
+  浅底实测 bg=rgb(201,201,202) 中灰，深/浅仅 1.55/1.33:1（need=3，glyph 阈值）。
+- 修复（值守恒）：alpha 0.15 → 0.85，深底白 0.85 压暗底≈13.8:1、浅底深墨 0.85 压中灰≈7.2:1，双主题达标
+  （`--hf-ink-white-rgb` 浅底自动翻深墨，无需额外浅底覆写）。
+- `.sm-star.on` 选中态：深底 `--warning` 金压暗底 11.59:1 达标；浅底金压白/中灰≈1:1 不可见
+  → 加 `[data-bg="light"] .sm-star.on { color: #7a5916 }`（深金 5.79:1 达标），深底 `--warning` 不动（值守恒）。
+- 验证（真机靶向探针，dev 127.0.0.1:1025 / Chrome）：基础态深/浅各 60 处失败归 0；`.on` 态专项探针
+  深底 3 处金 11.59:1、浅底 3 处深金 5.79:1，全 60+60 fail=0、零 console。
+- 纪律：仅 add TwelveHousesGrid.vue + 本说明；未碰并行脏文件（BackfillCalendarPanel/BudgetPanel/HabitReminderPanel）、
+  未提交临时探针 `_probe_smstar_on.mjs`；不 push。
