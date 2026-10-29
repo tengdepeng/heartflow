@@ -9,7 +9,7 @@ import {
   faviconUrl,
   EMPTY_CLIP,
   isExternalClipAllowed,
-  clipTargetHost,
+  clipTargetOrigin,
 } from '../clip'
 
 function setClipConsent(value: boolean): void {
@@ -141,16 +141,25 @@ describe('clip · 第1条 显式同意闸（breeze 范式）', () => {
   })
 })
 
-describe('clipTargetHost · 目标主机解析（供 UI 明示）', () => {
-  it('公网 URL ⇒ 返回域名', () => {
-    expect(clipTargetHost('example.com/article')).toBe('example.com')
-    expect(clipTargetHost('https://news.example.org/x')).toBe('news.example.org')
+describe('clipTargetOrigin · 目标 origin 解析（供 UI 明示 + 确认粒度）', () => {
+  it('公网 URL ⇒ 返回 origin（含 scheme，默认端口省略）', () => {
+    expect(clipTargetOrigin('example.com/article')).toBe('https://example.com')
+    expect(clipTargetOrigin('https://news.example.org/x')).toBe('https://news.example.org')
   })
-  it('环回/本机 ⇒ 返回对应主机', () => {
-    expect(clipTargetHost('http://127.0.0.1:8080/x')).toBe('127.0.0.1')
-    expect(clipTargetHost('http://localhost:3000')).toBe('localhost')
+  it('⚠️ 非默认端口必须保留（只取 host 会让 :8443 被 https://A 的确认免掉）', () => {
+    expect(clipTargetOrigin('https://example.com:8443/other')).toBe('https://example.com:8443')
+  })
+  it('⚠️ scheme 必须保留（https → http 明文降级须重新确认）', () => {
+    expect(clipTargetOrigin('http://example.com/plain')).toBe('http://example.com')
+    expect(clipTargetOrigin('http://example.com/plain')).not.toBe(
+      clipTargetOrigin('https://example.com/x'),
+    )
+  })
+  it('环回/本机 ⇒ 返回对应 origin', () => {
+    expect(clipTargetOrigin('http://127.0.0.1:8080/x')).toBe('http://127.0.0.1:8080')
+    expect(clipTargetOrigin('http://localhost:3000')).toBe('http://localhost:3000')
   })
   it('畸形输入 ⇒ 返回空串（不抛错）', () => {
-    expect(clipTargetHost('http://%%%bad')).toBe('')
+    expect(clipTargetOrigin('http://%%%bad')).toBe('')
   })
 })

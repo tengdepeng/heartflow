@@ -201,6 +201,55 @@ describe('ClipPanel · 外部抓取明示确认', () => {
     expect(wrapper.text()).toContain('b.example.org')
   })
 
+  it('⚠️ 确认可跨越端口复用？不可：确认 https://A 后抓 https://A:8443 须重新明示', async () => {
+    const fetchMock = vi.fn().mockResolvedValue(new Response(SAMPLE_HTML, { status: 200, headers: { 'Content-Type': 'text/html' } }))
+    vi.stubGlobal('fetch', fetchMock)
+    const wrapper = await mountPanel({})
+    await wrapper.find('input.cl-input').setValue('https://example.com/x')
+    await clickFetch(wrapper)
+    await confirmIfShown(wrapper)
+    await wrapper.vm.$nextTick()
+    expect(fetchMock).toHaveBeenCalledTimes(1)
+
+    // 换到同主机不同端口（= 不同 origin / 不同服务）⇒ 必须重新明示
+    await wrapper.find('input.cl-input').setValue('https://example.com:8443/other')
+    await clickFetch(wrapper)
+    expect(fetchMock).toHaveBeenCalledTimes(1)
+    expect(wrapper.text()).toContain('确认抓取')
+    expect(wrapper.text()).toContain('https://example.com:8443')
+  })
+
+  it('⚠️ 确认可跨越协议复用？不可：确认 https://A 后抓 http://A（明文降级）须重新明示', async () => {
+    const fetchMock = vi.fn().mockResolvedValue(new Response(SAMPLE_HTML, { status: 200, headers: { 'Content-Type': 'text/html' } }))
+    vi.stubGlobal('fetch', fetchMock)
+    const wrapper = await mountPanel({})
+    await wrapper.find('input.cl-input').setValue('https://example.com/x')
+    await clickFetch(wrapper)
+    await confirmIfShown(wrapper)
+    await wrapper.vm.$nextTick()
+    expect(fetchMock).toHaveBeenCalledTimes(1)
+
+    await wrapper.find('input.cl-input').setValue('http://example.com/plain')
+    await clickFetch(wrapper)
+    expect(fetchMock).toHaveBeenCalledTimes(1)
+    expect(wrapper.text()).toContain('确认抓取')
+    expect(wrapper.text()).toContain('http://example.com')
+  })
+
+  it('修改输入框后，待确认横幅立即作废（不显示陈旧目标）', async () => {
+    const fetchMock = vi.fn()
+    vi.stubGlobal('fetch', fetchMock)
+    const wrapper = await mountPanel({})
+    await wrapper.find('input.cl-input').setValue('https://a.example.com/x')
+    await clickFetch(wrapper)
+    expect(wrapper.text()).toContain('a.example.com')
+
+    await wrapper.find('input.cl-input').setValue('https://b.example.org/y')
+    await wrapper.vm.$nextTick()
+    expect(wrapper.text()).not.toContain('确认抓取')
+    expect(fetchMock).not.toHaveBeenCalled()
+  })
+
   it('同意闸关闭 ⇒ 零请求并给出提示', async () => {
     const fetchMock = vi.fn()
     vi.stubGlobal('fetch', fetchMock)

@@ -46,10 +46,17 @@ export function isExternalClipAllowed(): boolean {
   }
 }
 
-/** 解析剪藏目标主机名（供 UI 在请求前明示），解析失败返回空串。 */
-export function clipTargetHost(input: string): string {
+/**
+ * 解析剪藏目标 **origin**（scheme://host:port），供 UI 在请求前明示、并作为确认粒度。
+ *
+ * ⚠️ 必须用 origin，不能只取 hostname：只取 hostname 会让「确认 https://example.com」
+ *    被复用到 https://example.com:8443（跨端口 = 不同服务）与 http://example.com
+ *    （明文降级，把 URL 与本机 UA/IP 暴露在链路上）⇒ 明示承诺在 origin 粒度上失效。
+ * 解析失败返回空串。
+ */
+export function clipTargetOrigin(input: string): string {
   try {
-    return new URL(normalizeUrl(input)).hostname
+    return new URL(normalizeUrl(input)).origin
   } catch {
     return ''
   }

@@ -13,8 +13,8 @@
           {{ fetching ? '抓取中…' : '抓取元信息' }}
         </button>
       </div>
-      <div v-if="pendingHost" class="cl-confirm" role="alert">
-        <span class="cl-confirm-text">将向非本机地址 <strong>{{ pendingHost }}</strong> 发起请求，确认抓取该网页元信息？</span>
+      <div v-if="pendingOrigin" class="cl-confirm" role="alert">
+        <span class="cl-confirm-text">将向非本机地址 <strong>{{ pendingOrigin }}</strong> 发起请求，确认抓取该网页元信息？</span>
         <div class="cl-row cl-confirm-actions">
           <button class="cl-btn cl-btn-primary" @click="confirmFetch">确认抓取</button>
           <button class="cl-btn" @click="cancelFetch">取消</button>
@@ -47,8 +47,8 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed } from 'vue'
-import { fetchClipMeta, faviconUrl, normalizeUrl, isExternalClipAllowed, clipTargetHost } from '../modules/bookmarks/clip'
+import { ref, computed, watch } from 'vue'
+import { fetchClipMeta, faviconUrl, normalizeUrl, isExternalClipAllowed, clipTargetOrigin } from '../modules/bookmarks/clip'
 import { isLocalBoundaryUrl } from '../modules/sync/transport'
 import { useBookmarks } from '../modules/bookmarks'
 import type { Bookmark } from '../modules/bookmarks'
@@ -64,10 +64,15 @@ const clip = ref<ClipMeta | null>(null)
 const normalizedUrl = computed(() => normalizeUrl(urlInput.value))
 const favicon = computed(() => (clip.value ? faviconUrl(normalizedUrl.value) : ''))
 
-/** 待用户确认的非本机目标主机（'' = 无待确认） */
-const pendingHost = ref('')
-/** 用户已确认过的非本机目标主机（同主机后续抓取不再重复询问；换主机须重新确认） */
-const confirmedHost = ref('')
+/** 待用户确认的非本机目标 origin（'' = 无待确认） */
+const pendingOrigin = ref('')
+/** 用户已确认过的非本机目标 origin（同 origin 后续抓取不再重复询问；换 origin 须重新确认） */
+const confirmedOrigin = ref('')
+
+// 输入变化即作废待确认横幅，避免横幅显示的是上一次输入的旧目标
+watch(urlInput, () => {
+  pendingOrigin.value = ''
+})
 
 const TYPE_LABEL: Record<ClipMeta['contentType'], string> = {
   article: '文章',
@@ -89,15 +94,17 @@ async function doFetch() {
     fetchMsg.value = '外部网页剪藏已关闭（宪法·本地私有设置）'
     return
   }
-  const host = clipTargetHost(url)
-  // 非本机地址：请求前先明示目标域名，取得用户确认后再发（不硬拒、保留功能）
-  // ⚠️ 判据用 confirmedHost（已确认过的目标），不是 pendingHost（待确认目标）：
-  //    用 pendingHost 会导致「确认」动作清空 pendingHost 后又走进本分支 → 死循环、永不发起。
-  if (host && !isLocalBoundaryUrl(url) && confirmedHost.value !== host) {
-    pendingHost.value = host
+  const origin = clipTargetOrigin(url)
+  // 非本机地址：请求前先明示目标 origin，取得用户确认后再发（不硬拒、保留功能）
+  // ⚠️ 判据用 confirmedOrigin（已确认过的目标），不是 pendingOrigin（待确认目标）：
+  //    用 pendingOrigin 会导致「确认」动作清空它后又走进本分支 → 死循环、永不发起。
+  // ⚠️ 粒度必须是 origin（scheme+host+port），不能只到 host：
+  //    否则 https→http 明文降级、跨越端口到另一服务都会被上一次确认免掉。
+  if (origin && !isLocalBoundaryUrl(url) && confirmedOrigin.value !== origin) {
+    pendingOrigin.value = origin
     return
   }
-  pendingHost.value = ''
+  pendingOrigin.value = ''
   fetching.value = true
   fetchMsg.value = ''
   try {
@@ -110,18 +117,18 @@ async function doFetch() {
   }
 }
 
-/** 用户在明示横幅上确认：向该非本机主机发起抓取 */
+/** 用户在明示横幅上确认：向该非本机 origin 发起抓取 */
 function confirmFetch() {
-  const host = pendingHost.value
-  if (!host) return
-  confirmedHost.value = host
-  pendingHost.value = ''
+  const origin = pendingOrigin.value
+  if (!origin) return
+  confirmedOrigin.value = origin
+  pendingOrigin.value = ''
   doFetch()
 }
 
 /** 用户取消：放弃本次抓取 */
 function cancelFetch() {
-  pendingHost.value = ''
+  pendingOrigin.value = ''
 }
 
 function saveClip() {
