@@ -480,6 +480,23 @@
 
         <div class="override-card override-card--gate">
           <div class="override-info">
+            <span class="override-label">允许网页剪藏抓取</span>
+            <span class="override-desc">宪法第 I 条·本地私有。允许剪藏公网网页的元信息（标题 / 描述 / 预览图）；每次抓取非本机地址前都会明示目标域名并请你确认。本机地址（127.0.0.1 / localhost / 私有网段）始终可剪藏，无需开启。默认开启（剪藏是用户粘贴 URL 后主动触发的取数动作，与「本地数据外发」不同）；关闭后零请求发出，剪藏功能不可用。</span>
+          </div>
+          <label class="toggle-switch">
+            <input
+              type="checkbox"
+              :checked="configStore.config.complianceOverride.allowExternalClipFetch"
+              @change="configStore.updateComplianceOverride('allowExternalClipFetch', ($event.target as HTMLInputElement).checked)"
+            />
+            <span class="toggle-track">
+              <span class="toggle-thumb"></span>
+            </span>
+          </label>
+        </div>
+
+        <div class="override-card override-card--gate">
+          <div class="override-info">
             <span class="override-label">守护室·开机自启</span>
             <span class="override-desc">对标夜间模式 RECEIVE_BOOT_COMPLETED / OpenWrite 开机自启恢复。开启后系统启动时自动拉起 Heartflow 并进入守护室模式（护眼层 + 白噪音，跳过主界面）。Windows 写注册表 HKCU\...\Run，macOS 写 launchd plist。默认关闭，零侵入。</span>
           </div>
