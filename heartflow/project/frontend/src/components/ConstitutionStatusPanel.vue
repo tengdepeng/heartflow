@@ -460,7 +460,7 @@ function onAckAll(): void {
   font-size: var(--hf-f-sm);
   line-height: 1;
   color: var(--text-secondary);
-  opacity: 0.5;
+  opacity: 0.75;
   transition: transform var(--hf-motion-md) var(--hf-ease-base);
 }
 .status-card.is-expanded .status-card-caret {

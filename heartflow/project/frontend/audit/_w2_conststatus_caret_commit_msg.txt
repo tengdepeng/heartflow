@@ -1,0 +1,7 @@
+W2 第33批 · ConstitutionStatusPanel .status-card-caret 深底对比度收口
+
+根因：`.status-card-caret` 基础态 `color: var(--text-secondary); opacity: 0.5;`，深底 `--text-secondary`(#8e8e93) 本身≈5.8:1 达标，但被 `opacity:0.5` 稀释到 2.33:1（need=3，glyph）。探针实测：深底 bg=rgb(16,16,20) ratio=2.33，x50 处纯底失败；浅底 `--text-secondary` 翻深墨、纯底失败=0（全站 const/settings 路由浅底纯底失败均=0，余为渐变轴 linFail 不计）。
+
+修复（值守恒）：基础态 `opacity: 0.5 → 0.75`（深底 glyph 升至≈3.76:1，留裕度；浅底 --text-secondary 翻深墨、提 opacity 只增对比，安全）。展开态 `opacity:0.85; color:var(--accent-text)` 已达标不动。仅此一规则块，类名 .status-card-caret 唯一归属本组件，CLEAN 文件。
+
+验证：_probe_route 针对 /constitution 过滤 status-card-caret：深底 50→0（总元素251）、浅底 0（总元素685），零 console；vue-tsc 0 error。
