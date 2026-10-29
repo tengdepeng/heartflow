@@ -1,0 +1,18 @@
+W2 深底对比度·第34批：Constitution.vue 7 类元素级 opacity 收编
+
+scope：仅 src/views/Constitution.vue 的 scoped 元素级 opacity 稀释（深底纯底失败 80→18，其中本批 7 类 64 处全归零）。
+类名经 scoped 隔离 + 全项目 grep 确认唯一归属本组件，无跨文件污染；值守恒——所改均为 opacity，浅底由 --accent-text/--text-secondary 令牌翻转 + 提 opacity 只增对比，浅底 pureBg 实测仍 = 0。
+
+修复（深底 glyph need=3，pillar-number 为文本 need=4.5）：
+- .drag-handle opacity 0.25→0.75（hover 0.6→0.9，避免 hover 反弱）
+- .section-header-icon / .orn-diamond / .header-seal / .sigil-mark 0.5/0.5/0.3/0.4 → 0.7
+- .pillar-number 0.5→0.85（文本阈值需 4.5）
+- .meta-dot 0.3→0.7（稀释自父级 .scroll-meta 继承的 --text-secondary）
+
+排除（移出本批，归属第35批祖先/禁用态专项）：
+- .effect-summary-text / .cbp-empty：紫色/灰色在本文件无任何定义，属外部继承色，改本文件 CSS 风险高；
+- .drag-handle 残留 2 处：位于 .scroll-item--disabled(opacity:0.45) 容器内，opTotal=0.338，属祖先稀释的禁用态簇；
+- scroll-item-btn / seal-icon / span / scroll-item-number / effect-toggle-*：均 opSelf=1，稀释源自父容器祖先 opacity，需改父级。
+
+验证：/constitution 路由深/浅双主题探针，7 类纯底失败均 0；浅底 pureBg=0；零 console error；vue-tsc 0 error。
+未推送（网络隔离）。

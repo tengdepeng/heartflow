@@ -1153,13 +1153,13 @@ function onThresholdChange(e: Event): void {
 .orn-diamond {
   font-size: var(--hf-f-micro);
   color: var(--accent-text);
-  opacity: 0.5;
+  opacity: 0.7;
 }
 
 .header-seal {
   font-size: var(--hf-f-5xl);
   color: var(--accent-text);
-  opacity: 0.3;
+  opacity: 0.7;
   margin-bottom: var(--hf-s-md);
   animation: float 5s var(--hf-ease-in-out) infinite;
 }
@@ -1197,7 +1197,7 @@ function onThresholdChange(e: Event): void {
 
 .meta-dot {
   margin: 0 var(--hf-s-sm);
-  opacity: 0.3;
+  opacity: 0.7;
 }
 
 /* ---- 羊皮卷序言 ---- */
@@ -1282,7 +1282,7 @@ function onThresholdChange(e: Event): void {
 .sigil-mark {
   font-size: var(--hf-f-xs);
   color: var(--accent-text);
-  opacity: 0.4;
+  opacity: 0.7;
 }
 
 /* ---- 通用 section ---- */
@@ -1298,7 +1298,7 @@ function onThresholdChange(e: Event): void {
 .section-header-icon {
   font-size: var(--hf-icon-md);
   color: var(--accent-text);
-  opacity: 0.5;
+  opacity: 0.7;
   margin-top: var(--hf-s-xxs);
 }
 
@@ -1405,7 +1405,7 @@ function onThresholdChange(e: Event): void {
 .pillar-number {
   font-size: var(--hf-f-xs);
   color: var(--accent-text);
-  opacity: 0.5;
+  opacity: 0.85;
   letter-spacing: 2px;
   margin-bottom: var(--hf-s-md);
   font-family: var(--font-heading-zh);
@@ -1848,7 +1848,7 @@ function onThresholdChange(e: Event): void {
   cursor: grab;
   font-size: var(--hf-f-base);
   color: var(--text-secondary);
-  opacity: 0.25;
+  opacity: 0.75;
   user-select: none;
   transition: opacity var(--hf-motion-md) var(--hf-ease-base);
   padding: var(--hf-s-xxs);
@@ -1856,7 +1856,7 @@ function onThresholdChange(e: Event): void {
 }
 
 .drag-handle:hover {
-  opacity: 0.6;
+  opacity: 0.9;
 }
 
 
