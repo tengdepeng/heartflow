@@ -138,11 +138,15 @@ function fmtDate(iso: string): string {
 <style scoped>
 .stp {
   --text: #e8ece4;
+  /* Step3 纯字面量收编：本地 RGB 通道，alpha 写在使用处；深底取值=原字面量 ⇒ 零视觉变化 */
+  --st-sage-rgb: 138, 154, 122;
+  --st-sage-dark-rgb: 120, 140, 120;
+  --st-terra-rgb: 196, 106, 90;
   display: flex;
   flex-direction: column;
   gap: var(--hf-s-md);
   padding: var(--hf-s-lg);
-  border: 1px solid var(--border, rgba(120, 140, 120, 0.25));
+  border: 1px solid var(--border, rgba(var(--st-sage-dark-rgb), 0.25));
   border-radius: var(--hf-r-md);
   background: var(--bg-surface, rgba(var(--hf-white-rgb), 0.03));
 }
@@ -203,8 +207,9 @@ function fmtDate(iso: string): string {
 }
 .stp-transition {
   font-size: var(--hf-f-xs);
-  color: #c46a5a;
+  color: rgb(var(--st-terra-rgb));
 }
+[data-bg='light'] .stp { --st-terra-rgb: 156, 74, 60; }
 .stp-highlights {
   display: flex;
   flex-wrap: wrap;
@@ -214,7 +219,7 @@ function fmtDate(iso: string): string {
   font-size: var(--hf-f-xs);
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
-  background: rgba(138, 154, 122, 0.15);
+  background: rgba(var(--st-sage-rgb), 0.15);
   color: var(--text-dim, rgba(var(--text-primary-rgb), 0.48));
 }
 .stp-advice {
@@ -251,7 +256,7 @@ function fmtDate(iso: string): string {
 }
 .stp-checkin-btn {
   padding: var(--hf-s-xs) var(--hf-s-md);
-  border: 1px solid rgba(138, 154, 122, 0.4);
+  border: 1px solid rgba(var(--st-sage-rgb), 0.4);
   border-radius: var(--hf-r-sm);
   background: transparent;
   color: var(--accent-text, #d4a574);
@@ -259,13 +264,13 @@ function fmtDate(iso: string): string {
   cursor: pointer;
 }
 .stp-checkin-btn.done {
-  border-color: rgba(138, 154, 122, 0.6);
-  background: rgba(138, 154, 122, 0.15);
+  border-color: rgba(var(--st-sage-rgb), 0.6);
+  background: rgba(var(--st-sage-rgb), 0.15);
 }
 .stp-input {
   flex: 1;
   padding: var(--hf-s-xs) var(--hf-s-sm);
-  border: 1px solid rgba(120, 140, 120, 0.25);
+  border: 1px solid rgba(var(--st-sage-dark-rgb), 0.25);
   border-radius: var(--hf-r-sm);
   background: var(--hf-overlay-black-7);
   color: var(--text, #e8ece4);

@@ -288,6 +288,7 @@ pickToday()
   --cv-line: rgba(var(--text-primary-rgb), 0.12);
   --cv-gold: var(--sr-gold, var(--accent, #d4a574));
   --cv-gold-text: var(--sr-gold, var(--accent-text, #d4a574));
+  --cv-danger-rgb: 224, 108, 138;
   padding: var(--hf-s-md);
   border-radius: var(--hf-r-lg);
   background: var(--bg-surface);
@@ -331,7 +332,7 @@ pickToday()
   cursor: pointer;
   white-space: nowrap;
 }
-.cv-btn--danger { border-color: rgba(224, 108, 138, 0.35); color: var(--cv-btn-danger-fg, #e06c8a); }
+.cv-btn--danger { border-color: rgba(var(--cv-danger-rgb), 0.35); color: var(--cv-btn-danger-fg, #e06c8a); }
 
 .cv-chips { display: flex; flex-wrap: wrap; gap: var(--hf-s-xs); margin-bottom: var(--hf-s-sm); }
 .cv-chip {
@@ -412,5 +413,5 @@ pickToday()
    浅底改用同色相深版 #a23a59（与第九批-B 经期阶段色同值，实测 ≈5.8:1）。
    两处均以组件级令牌承载，fallback 即原值 ⇒ 深底逐字节不变。 */
 [data-bg="light"] .cv-note { --cv-note-a: 0.8; }
-[data-bg="light"] .cv-btn--danger { --cv-btn-danger-fg: #a23a59; }
+[data-bg="light"] .cv-btn--danger { --cv-btn-danger-fg: #a23a59; --cv-danger-rgb: 162, 58, 89; }
 </style>

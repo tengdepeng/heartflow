@@ -238,6 +238,8 @@ function formatDate(iso: string | null): string {
   line-height: 1;
 }
 .sap-health-label {
+  --sap-good-rgb: 124, 184, 255;
+  --sap-good-fg: #8fbeff;
   font-size: var(--hf-f-sm);
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
@@ -245,8 +247,8 @@ function formatDate(iso: string | null): string {
   color: rgba(var(--sr-accent-text-rgb, var(--accent-text-rgb)), 0.7);
 }
 .sap-health-label.good {
-  background: rgba(124, 184, 255, 0.12);
-  color: #8fbeff;
+  background: rgba(var(--sap-good-rgb), 0.12);
+  color: var(--sap-good-fg, #8fbeff);
 }
 .sap-health-bars {
   display: flex;
@@ -316,5 +318,9 @@ function formatDate(iso: string | null): string {
    弱化应交由颜色 alpha 承担 ⇒ 浅底取消 opacity 稀释。 */
 [data-bg='light'] .sap-empty-icon {
   opacity: 1;
+}
+[data-bg='light'] .sap-health-label.good {
+  --sap-good-rgb: 58, 110, 165;
+  --sap-good-fg: #2e5a8f;
 }
 </style>

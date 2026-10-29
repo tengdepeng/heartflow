@@ -318,7 +318,7 @@
                 <stop offset="100%" stop-color="rgba(var(--sr-accent-rgb), 0)" />
               </radialGradient>
               <radialGradient id="cocoon-hatch" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stop-color="rgba(255,220,150,0.8)" />
+                <stop offset="0%" stop-color="rgba(var(--sr-glow-rgb),0.8)" />
                 <stop offset="60%" stop-color="rgba(var(--sr-accent-rgb), 0.3)" />
                 <stop offset="100%" stop-color="rgba(var(--sr-accent-rgb), 0)" />
               </radialGradient>
@@ -1834,7 +1834,7 @@ section {
 
 /* 丝线光点 */
 .cocoon-thread-spark {
-  fill: rgba(255, 220, 150, 0.8);
+  fill: rgba(var(--sr-glow-rgb), 0.8);
   animation: thread-sparkle 1s ease-in-out infinite;
 }
 @keyframes thread-sparkle {
@@ -1865,7 +1865,7 @@ section {
 }
 
 .sparkle {
-  fill: rgba(255, 220, 150, 0.9);
+  fill: rgba(var(--sr-glow-rgb), 0.9);
   animation: sparkle-twinkle 0.8s ease-in-out infinite;
 }
 .sparkle--1 { animation-delay: 0s; }
