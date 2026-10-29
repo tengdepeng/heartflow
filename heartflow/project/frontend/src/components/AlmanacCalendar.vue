@@ -574,12 +574,27 @@ watch([year, month], () => {
 </template>
 
 <style scoped>
+/* ---- 颜色通道（本组件私有）----
+   把剩余纯字面量收进三条 RGB 通道，alpha 仍写在使用处 ⇒ 同一色相的全部 alpha 档
+   共享一次翻转，不必逐元素写浅底覆写。
+   值守恒：三条通道的深底取值都等于原字面量三元组（逐字节相等），
+   故深底计算值 rgba(var(--x-rgb), α) 与原 rgba(R,G,B,α) 完全等价 ⇒ 深底零视觉变化。
+   ⚠️ 不用 color-mix()：它在 getComputedStyle 链里不展开为 rgb，消费元素会解析成 undefined。 */
 .almanac-cal {
   --ac-ink: var(--text-primary, #e8e0d8);
-  --ac-dim: var(--text-medium, rgba(232, 224, 216, 0.6));
-  --ac-line: rgba(232, 224, 216, 0.12);
+  --ac-dim: var(--text-medium, rgba(var(--ac-ink-rgb), 0.6));
+  --ac-line: rgba(var(--ac-ink-rgb), 0.12);
   --ac-gold: var(--sr-gold, var(--accent, #d4a574));
-  --ac-surface: rgba(255, 255, 255, 0.04);
+  --ac-surface: rgba(var(--ac-paper-rgb), 0.04);
+  /* 暖墨通道：深底 232,224,216；[data-bg='light'] 段自动翻 59,51,43（同色相压暗）
+     ⇒ 描边/小字的「墨」语义在浅底反向保留，且浅底对比度由 1.02 → 达标。 */
+  --ac-ink-rgb: var(--hf-ink-warm-232-224-216-rgb, 232, 224, 216);
+  /* 白叠加通道：深底纯白（景深微叠加）；浅底翻暖墨 31,27,22，与 --hf-overlay-white-*
+     刻度同构 —— 白叠加压在浅底上会「发灰」（实测对比度 1.00）而丢失景深。 */
+  --ac-paper-rgb: var(--hf-white-rgb, 255, 255, 255);
+  /* 赭金通道：跟随中式四包（.ac-pal-vermilion/jade/gold/moon）切换 --ac-trad-gold-rgb，
+     深底默认朱砂包 = 212,165,116（逐字节守恒）⇒ 切四包时日历不再「不变色」。 */
+  --ac-gold-rgb: var(--ac-trad-gold-rgb, 212, 165, 116);
   padding: var(--hf-s-lg);
   border-radius: var(--hf-r-lg);
   background: var(--ac-surface);
@@ -666,7 +681,7 @@ watch([year, month], () => {
   gap: 5px;
   padding: 2px 8px;
   border-radius: var(--hf-r-hair);
-  border: 1px solid rgba(232, 224, 216, 0.14);
+  border: 1px solid rgba(var(--ac-ink-rgb), 0.14);
   background: transparent;
   color: var(--ac-ink);
   font-family: inherit;
@@ -740,7 +755,7 @@ watch([year, month], () => {
   opacity: 0.72;
   white-space: nowrap;
 }
-.ac-week-cell.is-rest { color: rgba(232, 224, 216, 0.4); }
+.ac-week-cell.is-rest { color: rgba(var(--ac-ink-rgb), 0.4); }
 
 .ac-grid {
   display: grid;
@@ -765,16 +780,16 @@ watch([year, month], () => {
   padding: var(--hf-s-xs) var(--hf-s-xs) 12px;
   border-radius: var(--hf-r-md);
   border: 1px solid transparent;
-  background: rgba(255, 255, 255, 0.02);
+  background: rgba(var(--ac-paper-rgb), 0.02);
   color: inherit;
   font-family: inherit;
   cursor: pointer;
   transition: background-color 0.18s var(--hf-ease-base), border-color 0.18s var(--hf-ease-base);
 }
-.ac-cell:hover { background: rgba(255, 255, 255, 0.06); border-color: var(--ac-line); }
+.ac-cell:hover { background: rgba(var(--ac-paper-rgb), 0.06); border-color: var(--ac-line); }
 .ac-cell.is-out { opacity: 0.32; }
-.ac-cell.is-today { border-color: rgba(212, 165, 116, 0.5); }
-.ac-cell.is-selected { background: rgba(212, 165, 116, 0.14); border-color: var(--ac-gold); }
+.ac-cell.is-today { border-color: rgba(var(--ac-gold-rgb), 0.5); }
+.ac-cell.is-selected { background: rgba(var(--ac-gold-rgb), 0.14); border-color: var(--ac-gold); }
 /* 日期格内文本：格宽仅约 40px，令牌化把 10px 压到 8px 后「初一/廿九」会折行，
    故保留 10px 语义值并显式 nowrap（--hf-f-micro 8px 只用于更宽松的场景）。 */
 /* 交节角标：贴在左上，不占正文空间 */
@@ -816,8 +831,8 @@ watch([year, month], () => {
   margin: 8px 0 0;
   padding: 8px 10px;
   border-radius: var(--hf-r-sm);
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(212, 165, 116, 0.14);
+  background: rgba(var(--ac-paper-rgb), 0.03);
+  border: 1px solid rgba(var(--ac-gold-rgb), 0.14);
 }
 .ac-d-dual-title {
   margin: 0 0 6px;
@@ -834,7 +849,7 @@ watch([year, month], () => {
 .ac-d-dual-tag {
   font-size: 10px;
   color: var(--ac-dim);
-  border: 1px solid rgba(232, 224, 216, 0.16);
+  border: 1px solid rgba(var(--ac-ink-rgb), 0.16);
   border-radius: var(--hf-r-hair);
   padding: 0 4px;
   white-space: nowrap;
@@ -866,7 +881,7 @@ watch([year, month], () => {
   left: 3px;
   font-size: 9px;
   line-height: 1;
-  color: rgba(232, 224, 216, 0.55);
+  color: rgba(var(--ac-ink-rgb), 0.55);
   white-space: nowrap;
   pointer-events: none;
 }
@@ -877,13 +892,13 @@ watch([year, month], () => {
   margin: 0 0 var(--hf-s-md);
   padding: var(--hf-s-sm) 10px;
   border-radius: var(--hf-r-sm);
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(212, 165, 116, 0.14);
+  background: rgba(var(--ac-paper-rgb), 0.03);
+  border: 1px solid rgba(var(--ac-gold-rgb), 0.14);
 }
 .ac-d-fes-item + .ac-d-fes-item {
   margin-top: 6px;
   padding-top: 6px;
-  border-top: 1px solid rgba(232, 224, 216, 0.08);
+  border-top: 1px solid rgba(var(--ac-ink-rgb), 0.08);
 }
 .ac-d-fes-name {
   font-size: 12px;
@@ -893,13 +908,13 @@ watch([year, month], () => {
 .ac-d-fes-name.is-major { color: var(--ac-gold, #d4a574); }
 .ac-d-fes-meta {
   font-size: 10px;
-  color: var(--ac-dim, rgba(232, 224, 216, 0.6));
+  color: var(--ac-dim, rgba(var(--ac-ink-rgb), 0.6));
 }
 .ac-d-fes-desc {
   margin: 3px 0 0;
   font-size: 11px;
   line-height: 1.65;
-  color: var(--ac-dim, rgba(232, 224, 216, 0.6));
+  color: var(--ac-dim, rgba(var(--ac-ink-rgb), 0.6));
 }
 
 /* 神煞三层区块 */
@@ -907,8 +922,8 @@ watch([year, month], () => {
   margin: 0 0 var(--hf-s-md);
   padding: var(--hf-s-sm) 10px;
   border-radius: var(--hf-r-sm);
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(212, 165, 116, 0.14);
+  background: rgba(var(--ac-paper-rgb), 0.03);
+  border: 1px solid rgba(var(--ac-gold-rgb), 0.14);
 }
 .ac-d-shensha-title {
   margin: 0 0 var(--hf-s-sm);
@@ -932,17 +947,17 @@ watch([year, month], () => {
   line-height: 1.5;
   padding: 2px 8px;
   border-radius: var(--hf-r-hair);
-  border: 1px solid rgba(232, 224, 216, 0.14);
+  border: 1px solid rgba(var(--ac-ink-rgb), 0.14);
   color: var(--ac-ink);
   white-space: nowrap;
 }
 
 .ac-cell-day { font-size: var(--hf-f-base); font-weight: 500; line-height: 1.2; white-space: nowrap; }
 .ac-cell-lunar { font-size: 10px; color: var(--ac-dim); line-height: 1.2; white-space: nowrap; }
-.ac-cell-gz { font-size: 10px; color: rgba(232, 224, 216, 0.45); line-height: 1.2; white-space: nowrap; }
+.ac-cell-gz { font-size: 10px; color: rgba(var(--ac-ink-rgb), 0.45); line-height: 1.2; white-space: nowrap; }
 /* 值宿（二十八宿值日）：月格速览行，9px 小字与干支同列；点击前即可见，完整双体系在详情。
    窄屏（<719px）干支已隐，此处随同为第 3 行，不影响底部节日角标预留位（12px）⇒ 零重叠。 */
-.ac-cell-mansion { font-size: 9px; color: rgba(232, 224, 216, 0.4); line-height: 1.2; white-space: nowrap; }
+.ac-cell-mansion { font-size: 9px; color: rgba(var(--ac-ink-rgb), 0.4); line-height: 1.2; white-space: nowrap; }
 /* 黄道标记：仅一枚淡点，不写吉凶字样。
    淡点显隐另受弹性条款 almanac:neutral 门控（默认关闭→保留淡点，与改造前一致零变化；
    用户在宪法面板开启→隐去淡点，只呈现不评判）。 */
@@ -955,7 +970,7 @@ watch([year, month], () => {
   border-radius: 50%;
   background: transparent;
 }
-.ac-cell.is-auspicious .ac-cell-dot { background: rgba(212, 165, 116, 0.75); }
+.ac-cell.is-auspicious .ac-cell-dot { background: rgba(var(--ac-gold-rgb), 0.75); }
 
 /* 详情 */
 .ac-detail {
@@ -963,7 +978,7 @@ watch([year, month], () => {
   min-width: 220px;
   padding: var(--hf-s-md);
   border-radius: var(--hf-r-md);
-  background: rgba(255, 255, 255, 0.03);
+  background: rgba(var(--ac-paper-rgb), 0.03);
   border: 1px solid var(--ac-line);
 }
 .ac-d-summary {
@@ -990,8 +1005,8 @@ watch([year, month], () => {
   font-size: var(--hf-f-xs);
   font-weight: 600;
 }
-.ac-yiji-tag.is-yi { background: rgba(212, 165, 116, 0.16); color: var(--ac-gold); }
-.ac-yiji-tag.is-ji { background: rgba(255, 255, 255, 0.06); color: var(--ac-dim); }
+.ac-yiji-tag.is-yi { background: rgba(var(--ac-gold-rgb), 0.16); color: var(--ac-gold); }
+.ac-yiji-tag.is-ji { background: rgba(var(--ac-paper-rgb), 0.06); color: var(--ac-dim); }
 .ac-yiji-text { font-size: var(--hf-f-xs); line-height: 1.7; color: var(--ac-dim); }
 
 .ac-d-taishen {
@@ -1021,7 +1036,7 @@ watch([year, month], () => {
   margin: 0;
   font-size: 10px;
   line-height: 1.7;
-  color: rgba(232, 224, 216, 0.4);
+  color: rgba(var(--ac-ink-rgb), 0.4);
 }
 
 @media (max-width: 719px) {
@@ -1125,7 +1140,7 @@ watch([year, month], () => {
 .ac-traditional.ac-seal .ac-cell.is-today .ac-cell-day {
   display: inline-block;
   padding: 0 3px;
-  border-radius: 2px;
+  border-radius: var(--hf-r-hair); /* 原字面 2px → 等值令牌 --hf-r-hair(2px)，零视觉变化 */
   background: linear-gradient(
     180deg,
     rgba(var(--ac-trad-accent-rgb), 0.95) 0%,
@@ -1139,13 +1154,13 @@ watch([year, month], () => {
    ⇒ 印面视觉完整但**盒子纵向零增长、横向仅 +2px**，不侵入相邻角标与日期数字。 */
 .ac-traditional.ac-seal .ac-cell-term {
   padding: 0 1px;
-  border-radius: 2px;
+  border-radius: var(--hf-r-hair); /* 原字面 2px → 等值令牌 --hf-r-hair(2px)，零视觉变化 */
   background: rgba(var(--ac-trad-gold-rgb), 0.12);
   box-shadow: inset 0 0 0 1px rgba(var(--ac-trad-gold-rgb), 0.7);
 }
 .ac-traditional.ac-seal .ac-cell-festival.is-major {
   padding: 0 1px;
-  border-radius: 2px;
+  border-radius: var(--hf-r-hair); /* 原字面 2px → 等值令牌 --hf-r-hair(2px)，零视觉变化 */
   background: rgba(var(--ac-trad-accent-rgb), 0.14);
   box-shadow: inset 0 0 0 1px rgba(var(--ac-trad-accent-rgb), 0.8);
 }
@@ -1174,8 +1189,8 @@ watch([year, month], () => {
   align-items: center;
   gap: 5px;
   padding: 2px 9px 2px 6px;
-  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.12));
-  border-radius: 999px;
+  border: 1px solid var(--border-color, rgba(var(--ac-paper-rgb), 0.12));
+  border-radius: var(--hf-r-pill); /* 原字面 999px → 等值令牌 --hf-r-pill(999px)，零视觉变化 */
   background: transparent;
   color: var(--text-secondary, rgba(232, 232, 237, 0.6));
   font-size: 11px;
@@ -1196,7 +1211,7 @@ watch([year, month], () => {
   width: 12px;
   height: 12px;
   border-radius: 50%;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+  box-shadow: inset 0 0 0 1px rgba(var(--ac-paper-rgb), 0.25);
 }
 
 
@@ -1206,6 +1221,15 @@ watch([year, month], () => {
  *   .ac-cell-gz(传统)  靛青 α0.85    = 4.16:1
  *   .ac-cell-term 等   金 #d4a574    = 1.23:1
  */
+
+/* 通道层翻转：白叠加通道深底是纯白，压在浅底上实测对比度 1.00（audit/_ac_token_before.json
+   中「白叠加·*」4 项全为 1.00~1.01）⇒ 景深分层在浅底整体消失、观感发灰。
+   翻为暖墨 31,27,22 —— 与全局 --hf-overlay-white-* 刻度在浅底的取值同构，
+   α 档不变 ⇒ 只换「墨/白」方向，景深语义保留。 */
+[data-bg='light'] .almanac-cal {
+  --ac-paper-rgb: 31, 27, 22;
+}
+
 [data-bg='light'] .ac-cell-mansion,
 [data-bg='light'] .ac-cell-gz,
 [data-bg='light'] .ac-week-cell.is-rest,
