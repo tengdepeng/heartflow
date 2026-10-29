@@ -115,7 +115,7 @@ watch(
   border: 1px solid rgba(var(--accent-rgb), 0.28);
   border-radius: var(--hf-r-pill);
   background: none;
-  color: rgba(var(--accent-text-rgb), 0.8);
+  color: rgba(var(--accent-text-rgb), 0.85);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;

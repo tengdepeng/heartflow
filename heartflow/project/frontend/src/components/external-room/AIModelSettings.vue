@@ -464,7 +464,7 @@ function patchMemory(patch: { maxRounds?: number; enableSummarization?: boolean 
   border-color: rgba(var(--accent-rgb), 0.28);
 }
 .ai-card.is-active {
-  border-color: rgba(var(--accent-rgb), 0.5);
+  border-color: rgba(var(--accent-rgb), 0.85);
   background: rgba(var(--accent-rgb), 0.06);
 }
 

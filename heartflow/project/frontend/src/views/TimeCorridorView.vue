@@ -485,7 +485,7 @@ function navTo(path: string) {
   border-radius: var(--hf-r-sm);
   background: var(--bg-card);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
-  color: rgba(var(--accent-text-rgb), 0.5);
+  color: rgba(var(--accent-text-rgb), 0.85);
   font-size: var(--hf-f-xs);
   cursor: pointer;
   transition: all var(--hf-motion-md);
@@ -493,7 +493,7 @@ function navTo(path: string) {
 
 .tcv-nav-btn:hover {
   border-color: rgba(var(--accent-rgb), 0.2);
-  color: rgba(var(--accent-text-rgb), 0.8);
+  color: rgba(var(--accent-text-rgb), 0.85);
 }
 
 .tcv-nav-icon {
@@ -583,7 +583,7 @@ function navTo(path: string) {
 
 .tcv-focus-value small {
   font-size: var(--hf-f-micro);
-  color: rgba(var(--accent-text-rgb), 0.4);
+  color: rgba(var(--accent-text-rgb), 0.85);
   margin-left: var(--hf-s-xxs);
 }
 
@@ -596,7 +596,7 @@ function navTo(path: string) {
 .tcv-focus-tip {
   margin: var(--hf-s-sm) 0 0;
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.45);
+  color: rgba(var(--accent-text-rgb), 0.85);
   text-align: center;
 }
 
@@ -652,7 +652,7 @@ function navTo(path: string) {
 
 .tcv-capsule-title {
   font-size: var(--hf-f-base);
-  color: rgba(var(--accent-text-rgb), 0.7);
+  color: rgba(var(--accent-text-rgb), 0.85);
   letter-spacing: 2px;
 }
 
@@ -705,7 +705,7 @@ function navTo(path: string) {
 }
 
 .tcv-capsule-name {
-  color: rgba(var(--accent-text-rgb), 0.7);
+  color: rgba(var(--accent-text-rgb), 0.85);
 }
 
 .tcv-capsule-hint {
@@ -800,7 +800,7 @@ function navTo(path: string) {
 
 .tcv-perception .section-label {
   font-size: var(--hf-f-sm);
-  color: rgba(var(--accent-text-rgb), 0.6);
+  color: rgba(var(--accent-text-rgb), 0.85);
   letter-spacing: 2px;
 }
 
@@ -824,7 +824,7 @@ function navTo(path: string) {
 
 .tp-label {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.7);
+  color: rgba(var(--accent-text-rgb), 0.85);
   letter-spacing: 1px;
 }
 
@@ -840,7 +840,7 @@ function navTo(path: string) {
   gap: var(--hf-s-sm) var(--hf-s-md);
   margin-top: var(--hf-s-sm);
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.5);
+  color: rgba(var(--accent-text-rgb), 0.85);
 }
 
 /* #5 24h 启动分布条 */
@@ -890,7 +890,7 @@ function navTo(path: string) {
   align-items: center;
   gap: var(--hf-s-sm);
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.5);
+  color: rgba(var(--accent-text-rgb), 0.85);
 }
 
 .tp-dur-bar {
@@ -907,7 +907,7 @@ function navTo(path: string) {
 }
 
 .tp-dur-pct {
-  color: rgba(var(--accent-text-rgb), 0.4);
+  color: rgba(var(--accent-text-rgb), 0.85);
 }
 
 /* #63 近 14 日条 */
@@ -951,7 +951,7 @@ function navTo(path: string) {
 
 .tp-entropy .entropy-label {
   width: 64px;
-  color: rgba(var(--accent-text-rgb), 0.55);
+  color: rgba(var(--accent-text-rgb), 0.85);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -975,7 +975,7 @@ function navTo(path: string) {
 .tp-entropy .entropy-pct {
   width: 34px;
   text-align: right;
-  color: rgba(var(--accent-text-rgb), 0.4);
+  color: rgba(var(--accent-text-rgb), 0.85);
 }
 
 /* ---- 统一房间壳层接入（RoomLayout）----

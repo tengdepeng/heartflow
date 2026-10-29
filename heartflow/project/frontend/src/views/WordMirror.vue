@@ -868,7 +868,7 @@ function analyzeWriting() {
 }
 .wm-btn:hover:not(:disabled) {
   background: rgba(var(--accent-rgb), 0.18);
-  border-color: rgba(var(--accent-rgb), 0.45);
+  border-color: rgba(var(--accent-rgb), 0.85);
 }
 .wm-btn:disabled {
   opacity: 0.35;
@@ -1032,7 +1032,7 @@ section h3 {
   border-radius: var(--hf-r-badge);
   border: 1px solid rgba(var(--accent-rgb), 0.2);
   background: transparent;
-  color: rgba(var(--accent-text-rgb), 0.5);
+  color: rgba(var(--accent-text-rgb), 0.85);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
@@ -1040,11 +1040,11 @@ section h3 {
 }
 .wm-stale-toggle:hover {
   color: var(--accent-text);
-  border-color: rgba(var(--accent-rgb), 0.4);
+  border-color: rgba(var(--accent-rgb), 0.85);
 }
 .wm-stale-toggle.active {
   color: var(--accent-text);
-  border-color: rgba(var(--accent-rgb), 0.4);
+  border-color: rgba(var(--accent-rgb), 0.85);
   background: rgba(var(--accent-rgb), 0.08);
 }
 
@@ -1123,7 +1123,7 @@ section h3 {
 }
 .wm-review-btn:hover {
   background: rgba(var(--accent-rgb), 0.12);
-  border-color: rgba(var(--accent-rgb), 0.5);
+  border-color: rgba(var(--accent-rgb), 0.85);
 }
 
 /* ============== 统计概览 ============== */
@@ -1151,7 +1151,7 @@ section h3 {
 .wm-stat-label {
   display: block;
   font-size: var(--hf-f-micro);
-  color: rgba(var(--accent-text-rgb), 0.6);
+  color: rgba(var(--accent-text-rgb), 0.85);
   margin-top: var(--hf-s-xxs);
   opacity: 0.7;
 }
@@ -1178,7 +1178,7 @@ section h3 {
   transition: border-color var(--hf-motion-md);
 }
 .wm-form-input:focus {
-  border-color: rgba(var(--accent-rgb), 0.4);
+  border-color: rgba(var(--accent-rgb), 0.85);
 }
 .wm-form-input::placeholder {
   color: rgba(var(--accent-text-rgb), 0.3);
@@ -1207,7 +1207,7 @@ section h3 {
   transition: border-color var(--hf-motion-md);
 }
 .wm-search-input:focus {
-  border-color: rgba(var(--accent-rgb), 0.4);
+  border-color: rgba(var(--accent-rgb), 0.85);
 }
 .wm-search-input::placeholder {
   color: rgba(var(--accent-text-rgb), 0.3);
@@ -1225,7 +1225,7 @@ section h3 {
   transition: border-color var(--hf-motion-md);
 }
 .wm-filter-select:focus {
-  border-color: rgba(var(--accent-rgb), 0.4);
+  border-color: rgba(var(--accent-rgb), 0.85);
 }
 
 /* ============== 词汇分组 ============== */
@@ -1344,7 +1344,7 @@ section h3 {
   color: var(--accent-text);
 }
 .star-row:hover .star {
-  color: rgba(var(--accent-text-rgb), 0.4);
+  color: rgba(var(--accent-text-rgb), 0.85);
 }
 .star-row:hover .star.filled {
   color: #e8c39e;
@@ -1434,7 +1434,7 @@ section h3 {
   border: none;
   border-radius: var(--hf-r-sm);
   background: transparent;
-  color: rgba(var(--accent-text-rgb), 0.45);
+  color: rgba(var(--accent-text-rgb), 0.85);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
@@ -1442,7 +1442,7 @@ section h3 {
   white-space: nowrap;
 }
 .wm-tab:hover {
-  color: rgba(var(--accent-text-rgb), 0.7);
+  color: rgba(var(--accent-text-rgb), 0.85);
 }
 .wm-tab.active {
   background: rgba(var(--accent-rgb), 0.12);
@@ -1564,7 +1564,7 @@ section h3 {
   border-radius: var(--hf-r-xs);
   background: rgba(var(--accent-rgb), 0.08);
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.7);
+  color: rgba(var(--accent-text-rgb), 0.85);
 }
 
 /* ============== 写作增强 ============== */
@@ -1601,7 +1601,7 @@ section h3 {
 }
 .tpl-difficulty {
   font-size: var(--hf-f-micro);
-  color: rgba(var(--accent-text-rgb), 0.4);
+  color: rgba(var(--accent-text-rgb), 0.85);
 }
 .tpl-detail-desc {
   font-size: var(--hf-f-xs);
@@ -1619,7 +1619,7 @@ section h3 {
   border-radius: var(--hf-r-xs);
   background: rgba(var(--accent-rgb), 0.08);
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.7);
+  color: rgba(var(--accent-text-rgb), 0.85);
 }
 .tpl-prompts {
   display: flex;
@@ -1676,7 +1676,7 @@ section h3 {
   align-items: center;
   gap: var(--hf-s-xs);
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.6);
+  color: rgba(var(--accent-text-rgb), 0.85);
 }
 .score-bar {
   flex: 1;

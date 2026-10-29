@@ -1012,7 +1012,7 @@ onUnmounted(() => {
 }
 
 .stat-item:hover .stat-label {
-  color: rgba(var(--accent-text-rgb), 0.5);
+  color: rgba(var(--accent-text-rgb), 0.85);
 }
 
 /* ================================================================
@@ -1156,7 +1156,7 @@ onUnmounted(() => {
   align-items: center;
   justify-content: center;
   font-size: var(--hf-f-xl);
-  color: rgba(var(--accent-text-rgb), 0.6);
+  color: rgba(var(--accent-text-rgb), 0.85);
   text-shadow: 0 0 12px rgba(var(--accent-rgb), 0.2);
   animation: heart-beat calc(var(--hf-motion-3xl) + 200ms) var(--hf-ease-in-out) infinite;
   z-index: calc(var(--hf-z-local) - 8);

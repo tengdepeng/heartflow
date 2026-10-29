@@ -152,7 +152,7 @@ const { entranceRef, entranceClass } = useViewEntrance()
   border-color: rgba(var(--accent-rgb), 0.3);
 }
 .tab.is-on {
-  border-color: rgba(var(--accent-rgb), 0.55);
+  border-color: rgba(var(--accent-rgb), 0.85);
   background: rgba(var(--accent-rgb), 0.12);
 }
 .tab-dot {

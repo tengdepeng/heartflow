@@ -989,7 +989,7 @@ watch(() => [hall.books.value.length, hall.sessions.value.length], emitReadingSi
 
 .rh-export-hint {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.5);
+  color: rgba(var(--accent-text-rgb), 0.85);
 }
 
 .rh-export-actions {
@@ -1099,7 +1099,7 @@ watch(() => [hall.books.value.length, hall.sessions.value.length], emitReadingSi
 }
 
 .rh-mark-chip.active {
-  border-color: rgba(var(--accent-rgb), 0.45);
+  border-color: rgba(var(--accent-rgb), 0.85);
   background: rgba(var(--accent-rgb), 0.12);
   color: var(--accent-text);
 }
@@ -1211,7 +1211,7 @@ watch(() => [hall.books.value.length, hall.sessions.value.length], emitReadingSi
   margin: 0 0 var(--hf-s-md);
   font-size: var(--hf-f-base);
   letter-spacing: 2px;
-  color: rgba(var(--accent-text-rgb), 0.6);
+  color: rgba(var(--accent-text-rgb), 0.85);
 }
 
 
@@ -1233,7 +1233,7 @@ watch(() => [hall.books.value.length, hall.sessions.value.length], emitReadingSi
 
 .climate-room {
   flex: 0 0 72px;
-  color: rgba(var(--accent-text-rgb), 0.75);
+  color: rgba(var(--accent-text-rgb), 0.85);
 }
 
 .climate-signal {

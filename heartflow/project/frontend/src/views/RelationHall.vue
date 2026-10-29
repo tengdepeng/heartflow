@@ -1503,7 +1503,7 @@ function savePerson() {
 
 .nt-closeness {
   font-size: var(--hf-f-micro);
-  color: rgba(var(--accent-rgb), 0.6);
+  color: rgba(var(--accent-rgb), 0.85);
 }
 
 .net-node {
@@ -2785,7 +2785,7 @@ function savePerson() {
 }
 
 .ql-person.active {
-  border-color: rgba(var(--accent-rgb), 0.4);
+  border-color: rgba(var(--accent-rgb), 0.85);
   background: rgba(var(--accent-rgb), 0.12);
   color: var(--accent);
 }
@@ -2840,7 +2840,7 @@ function savePerson() {
 }
 
 .ql-kind.active {
-  border-color: rgba(var(--accent-rgb), 0.4);
+  border-color: rgba(var(--accent-rgb), 0.85);
   background: rgba(var(--accent-rgb), 0.12);
   color: var(--accent);
 }

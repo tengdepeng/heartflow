@@ -274,7 +274,7 @@ onMounted(() => {
 
 .nrp-title {
   font-size: var(--hf-f-base);
-  color: rgba(var(--accent-text-rgb), 0.7);
+  color: rgba(var(--accent-text-rgb), 0.85);
   letter-spacing: 2px;
 }
 
@@ -287,7 +287,7 @@ onMounted(() => {
 .nrp-subtitle {
   margin: var(--hf-s-md) 0 var(--hf-s-sm);
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.45);
+  color: rgba(var(--accent-text-rgb), 0.85);
   letter-spacing: 2px;
 }
 
@@ -319,7 +319,7 @@ onMounted(() => {
   justify-content: center;
   
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.6);
+  color: rgba(var(--accent-text-rgb), 0.85);
   background: transparent;
   border: 1px solid rgba(var(--accent-rgb), 0.15);
   border-radius: var(--hf-r-xs);
@@ -367,7 +367,7 @@ onMounted(() => {
 }
 
 .nrp-item-title {
-  color: rgba(var(--accent-text-rgb), 0.75);
+  color: rgba(var(--accent-text-rgb), 0.85);
   flex: 1;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -376,7 +376,7 @@ onMounted(() => {
 
 .nrp-item-type {
   font-size: var(--hf-f-micro);
-  color: rgba(var(--accent-text-rgb), 0.4);
+  color: rgba(var(--accent-text-rgb), 0.85);
   flex-shrink: 0;
 }
 
@@ -402,19 +402,19 @@ onMounted(() => {
 
 .nrp-detail-title {
   font-size: var(--hf-f-sm);
-  color: rgba(var(--accent-text-rgb), 0.8);
+  color: rgba(var(--accent-text-rgb), 0.85);
 }
 
 .nrp-detail-range {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.4);
+  color: rgba(var(--accent-text-rgb), 0.85);
 }
 
 .nrp-summary {
   margin: 0;
   font-size: var(--hf-f-xs);
   line-height: 1.7;
-  color: rgba(var(--accent-text-rgb), 0.65);
+  color: rgba(var(--accent-text-rgb), 0.85);
 }
 
 /* ---- 统计 ---- */
@@ -448,7 +448,7 @@ onMounted(() => {
 
 .nrp-stat-label {
   font-size: var(--hf-f-micro);
-  color: rgba(var(--accent-text-rgb), 0.4);
+  color: rgba(var(--accent-text-rgb), 0.85);
 }
 
 /* ---- 叙事段落 ---- */
@@ -474,19 +474,19 @@ onMounted(() => {
 
 .nrp-segment-label {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.8);
+  color: rgba(var(--accent-text-rgb), 0.85);
 }
 
 .nrp-segment-highlight {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.5);
+  color: rgba(var(--accent-text-rgb), 0.85);
 }
 
 .nrp-segment-emotion,
 .nrp-segment-insight {
   margin: var(--hf-s-xs) 0 0;
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.5);
+  color: rgba(var(--accent-text-rgb), 0.85);
 }
 
 .nrp-segment-items {
@@ -500,14 +500,14 @@ onMounted(() => {
 
 .nrp-segment-item {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.55);
+  color: rgba(var(--accent-text-rgb), 0.85);
 }
 
 /* ---- 通用块 ---- */
 .nrp-block-title {
   margin: 0 0 var(--hf-s-sm);
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.45);
+  color: rgba(var(--accent-text-rgb), 0.85);
   letter-spacing: 2px;
 }
 
@@ -530,12 +530,12 @@ onMounted(() => {
 
 .nrp-trend-date {
   font-size: var(--hf-f-micro);
-  color: rgba(var(--accent-text-rgb), 0.4);
+  color: rgba(var(--accent-text-rgb), 0.85);
 }
 
 .nrp-trend-dominant {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.7);
+  color: rgba(var(--accent-text-rgb), 0.85);
 }
 
 .nrp-milestones {
@@ -560,13 +560,13 @@ onMounted(() => {
 }
 
 .nrp-milestone-title {
-  color: rgba(var(--accent-text-rgb), 0.8);
+  color: rgba(var(--accent-text-rgb), 0.85);
   flex-shrink: 0;
 }
 
 .nrp-milestone-desc {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.45);
+  color: rgba(var(--accent-text-rgb), 0.85);
 }
 
 .nrp-suggestions {
@@ -587,7 +587,7 @@ onMounted(() => {
 
 .nrp-suggestion-title {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.8);
+  color: rgba(var(--accent-text-rgb), 0.85);
 }
 
 .nrp-suggestion--high {
@@ -596,7 +596,7 @@ onMounted(() => {
 
 .nrp-suggestion-desc {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.5);
+  color: rgba(var(--accent-text-rgb), 0.85);
 }
 
 .nrp-cloud {
@@ -626,6 +626,6 @@ onMounted(() => {
 
 .nrp-export-name {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.5);
+  color: rgba(var(--accent-text-rgb), 0.85);
 }
 </style>

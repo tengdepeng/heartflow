@@ -269,7 +269,7 @@ function doDelete(id: string) {
 
 .ntp-title {
   font-size: var(--hf-f-base);
-  color: rgba(var(--accent-text-rgb), 0.7);
+  color: rgba(var(--accent-text-rgb), 0.85);
   letter-spacing: 2px;
 }
 
@@ -303,7 +303,7 @@ function doDelete(id: string) {
 
 .ntp-tab.active {
   color: var(--accent-text);
-  border-color: rgba(var(--accent-rgb), 0.4);
+  border-color: rgba(var(--accent-rgb), 0.85);
   background: rgba(var(--accent-rgb), 0.1);
 }
 
@@ -343,13 +343,13 @@ function doDelete(id: string) {
 
 .ntp-chip.active {
   color: var(--accent-text);
-  border-color: rgba(var(--accent-rgb), 0.4);
+  border-color: rgba(var(--accent-rgb), 0.85);
   background: rgba(var(--accent-rgb), 0.1);
 }
 
 .ntp-search {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.75);
+  color: rgba(var(--accent-text-rgb), 0.85);
   background: rgba(var(--accent-rgb), 0.04);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
   border-radius: var(--hf-r-xs);
@@ -433,7 +433,7 @@ function doDelete(id: string) {
 
 .ntp-create-name {
   font-size: var(--hf-f-sm);
-  color: rgba(var(--accent-text-rgb), 0.8);
+  color: rgba(var(--accent-text-rgb), 0.85);
 }
 
 .ntp-field {
@@ -444,7 +444,7 @@ function doDelete(id: string) {
 
 .ntp-field-label {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.55);
+  color: rgba(var(--accent-text-rgb), 0.85);
   letter-spacing: 1px;
 }
 
@@ -455,7 +455,7 @@ function doDelete(id: string) {
 
 .ntp-input {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.75);
+  color: rgba(var(--accent-text-rgb), 0.85);
   background: rgba(var(--accent-rgb), 0.04);
   border: 1px solid rgba(var(--accent-rgb), 0.12);
   border-radius: var(--hf-r-xs);
@@ -542,7 +542,7 @@ function doDelete(id: string) {
 
 .ntp-preview-title {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.8);
+  color: rgba(var(--accent-text-rgb), 0.85);
   margin-bottom: var(--hf-s-xs);
 }
 
@@ -550,7 +550,7 @@ function doDelete(id: string) {
   margin: 0;
   font-size: var(--hf-f-xs);
   line-height: 1.6;
-  color: rgba(var(--accent-text-rgb), 0.6);
+  color: rgba(var(--accent-text-rgb), 0.85);
   white-space: pre-wrap;
   word-break: break-all;
   max-height: 160px;
@@ -560,7 +560,7 @@ function doDelete(id: string) {
 .ntp-preview-tags {
   margin-top: var(--hf-s-xs);
   font-size: var(--hf-f-micro);
-  color: rgba(var(--accent-text-rgb), 0.4);
+  color: rgba(var(--accent-text-rgb), 0.85);
 }
 
 /* ---- 自定义 ---- */
@@ -577,7 +577,7 @@ function doDelete(id: string) {
 .ntp-block-title {
   margin: 0;
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.7);
+  color: rgba(var(--accent-text-rgb), 0.85);
   letter-spacing: 1px;
 }
 

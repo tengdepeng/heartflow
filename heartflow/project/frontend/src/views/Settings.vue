@@ -2189,7 +2189,7 @@ const astrolabeSearchStyles = ASTROLABE_SEARCH_STYLES
 }
 .switch.on {
   background: rgba(124, 92, 252, 0.35);
-  border-color: rgba(var(--accent-rgb), 0.5);
+  border-color: rgba(var(--accent-rgb), 0.85);
 }
 .switch.on .switch-knob {
   transform: translateX(20px);
@@ -2562,7 +2562,7 @@ const astrolabeSearchStyles = ASTROLABE_SEARCH_STYLES
 
 .seg-btn.active {
   background: rgba(var(--accent-rgb), 0.22);
-  border-color: rgba(var(--accent-rgb), 0.5);
+  border-color: rgba(var(--accent-rgb), 0.85);
   color: var(--accent-text, #d4a574);
 }
 

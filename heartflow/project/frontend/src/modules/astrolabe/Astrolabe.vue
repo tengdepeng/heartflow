@@ -533,7 +533,7 @@ useEscapeDismiss(() => astrolabe.visibility.value.visible, () => astrolabe.close
   border-radius: 50%;
   border: 1px solid rgba(var(--accent-rgb), 0.25);
   background: rgba(var(--bg-card-rgb), 0.7);
-  color: rgba(var(--accent-text-rgb), 0.7);
+  color: rgba(var(--accent-text-rgb), 0.85);
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -546,7 +546,7 @@ useEscapeDismiss(() => astrolabe.visibility.value.visible, () => astrolabe.close
 
 .search-launch-btn:hover {
   color: var(--accent-text);
-  border-color: rgba(var(--accent-rgb), 0.5);
+  border-color: rgba(var(--accent-rgb), 0.85);
   box-shadow: 0 0 26px rgba(var(--accent-rgb), 0.22);
   transform: scale(1.06);
 }
@@ -582,7 +582,7 @@ useEscapeDismiss(() => astrolabe.visibility.value.visible, () => astrolabe.close
 }
 
 .search-input:focus {
-  border-color: rgba(var(--accent-rgb), 0.6);
+  border-color: rgba(var(--accent-rgb), 0.85);
   background: rgba(var(--hf-white-rgb), 0.11);
   box-shadow: 0 0 22px rgba(var(--accent-rgb), 0.18), 0 8px 24px rgba(0, 0, 0, 0.35);
 }
@@ -603,7 +603,7 @@ useEscapeDismiss(() => astrolabe.visibility.value.visible, () => astrolabe.close
 /* 霓虹：发光描边，强化赛博/极光等主题的氛围 */
 .astrolabe-search.search-neon .search-input {
   background: rgba(var(--accent-rgb), 0.06);
-  border-color: rgba(var(--accent-rgb), 0.55);
+  border-color: rgba(var(--accent-rgb), 0.85);
   border-radius: var(--hf-r-md);
   color: var(--text-bright);
   box-shadow: 0 0 18px rgba(var(--accent-rgb), 0.32), inset 0 0 2px rgba(var(--accent-rgb), 0.5);
@@ -655,7 +655,7 @@ useEscapeDismiss(() => astrolabe.visibility.value.visible, () => astrolabe.close
   border-radius: 50%;
   border: 1px solid rgba(var(--accent-rgb), 0.2);
   background: rgba(var(--bg-card-rgb), 0.6);
-  color: rgba(var(--accent-text-rgb), 0.6);
+  color: rgba(var(--accent-text-rgb), 0.85);
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -665,7 +665,7 @@ useEscapeDismiss(() => astrolabe.visibility.value.visible, () => astrolabe.close
 
 .search-collapse-btn:hover {
   color: var(--accent-text);
-  border-color: rgba(var(--accent-rgb), 0.4);
+  border-color: rgba(var(--accent-rgb), 0.85);
   background: rgba(var(--accent-rgb), 0.1);
 }
 
@@ -733,7 +733,7 @@ useEscapeDismiss(() => astrolabe.visibility.value.visible, () => astrolabe.close
   padding: var(--hf-s-xxs) var(--hf-s-xs);
   border-radius: var(--hf-r-xs);
   background: rgba(var(--accent-rgb), 0.1);
-  color: rgba(var(--accent-text-rgb), 0.6);
+  color: rgba(var(--accent-text-rgb), 0.85);
 }
 
 .search-no-results {
@@ -756,7 +756,7 @@ useEscapeDismiss(() => astrolabe.visibility.value.visible, () => astrolabe.close
   font-size: var(--hf-f-xs);
   text-transform: uppercase;
   letter-spacing: 1px;
-  color: rgba(var(--accent-text-rgb), 0.4);
+  color: rgba(var(--accent-text-rgb), 0.85);
 }
 
 /* 最近访问可折叠头部 */
@@ -803,7 +803,7 @@ useEscapeDismiss(() => astrolabe.visibility.value.visible, () => astrolabe.close
   border: 1px solid rgba(var(--accent-rgb), 0.15);
   border-radius: 50%;
   background: rgba(var(--bg-card-rgb), 0.5);
-  color: rgba(var(--accent-text-rgb), 0.5);
+  color: rgba(var(--accent-text-rgb), 0.85);
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -907,7 +907,7 @@ useEscapeDismiss(() => astrolabe.visibility.value.visible, () => astrolabe.close
   transform: translateX(-50%);
   white-space: nowrap;
   font-size: calc(11px * var(--inv-scale, 1));
-  color: rgba(var(--accent-text-rgb), 0.6);
+  color: rgba(var(--accent-text-rgb), 0.85);
   letter-spacing: 2px;
   text-transform: uppercase;
   font-family: var(--font-heading-en);
@@ -920,7 +920,7 @@ useEscapeDismiss(() => astrolabe.visibility.value.visible, () => astrolabe.close
   transform: translateX(-50%);
   white-space: nowrap;
   font-size: calc(10px * var(--inv-scale, 1));
-  color: rgba(var(--accent-text-rgb), 0.4);
+  color: rgba(var(--accent-text-rgb), 0.85);
   letter-spacing: 0.5px;
   font-family: var(--font-body, inherit);
 }
@@ -1021,7 +1021,7 @@ useEscapeDismiss(() => astrolabe.visibility.value.visible, () => astrolabe.close
 
 .node-label {
   font-size: calc(10px * var(--inv-scale, 1));
-  color: rgba(var(--accent-text-rgb), 0.62);
+  color: rgba(var(--accent-text-rgb), 0.85);
   white-space: nowrap;
   letter-spacing: 0.5px;
   text-shadow: 0 1px 4px rgba(var(--hf-black-rgb), 0.85);
@@ -1029,7 +1029,7 @@ useEscapeDismiss(() => astrolabe.visibility.value.visible, () => astrolabe.close
 }
 
 .astrolabe-node:hover .node-label {
-  color: rgba(var(--accent-text-rgb), 0.8);
+  color: rgba(var(--accent-text-rgb), 0.85);
 }
 
 .node-active .node-label {
@@ -1112,7 +1112,7 @@ useEscapeDismiss(() => astrolabe.visibility.value.visible, () => astrolabe.close
 
 .astrolabe-node:hover .node-world:not(.node-sanctuary)::after {
   background: radial-gradient(circle at 32% 28%, rgba(var(--hf-white-rgb), 0.5), rgba(var(--accent-rgb), 0.22) 42%, rgba(var(--accent-rgb), 0.04) 72%);
-  border-color: rgba(var(--accent-rgb), 0.4);
+  border-color: rgba(var(--accent-rgb), 0.85);
 }
 
 .node-sanctuary .node-glow {

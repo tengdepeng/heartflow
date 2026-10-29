@@ -653,7 +653,7 @@ onUnmounted(() => {
 
 .glimpse-unit {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.4);
+  color: rgba(var(--accent-text-rgb), 0.85);
   margin-top: -2px;
 }
 

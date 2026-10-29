@@ -108,7 +108,7 @@ function intensityColor(i: string) { return MOVEMENT_INTENSITY_META[i as keyof t
 .rap-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--hf-s-md); margin-bottom: var(--hf-s-md); }
 .rap-title-wrap { display: flex; flex-direction: column; gap: var(--hf-s-xxs); }
 .rap-title { font-size: var(--hf-f-sm); letter-spacing: 2px; color: var(--text-high, rgba(var(--text-primary-rgb), 0.88)); }
-.rap-sub { font-size: var(--hf-f-xs); color: rgba(var(--accent-rgb), 0.45); }
+.rap-sub { font-size: var(--hf-f-xs); color: rgba(var(--accent-rgb), 0.85); }
 .rap-tag { font-size: var(--hf-f-xs); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-md); background: rgba(var(--accent-rgb), 0.12); color: #e3c08a; white-space: nowrap; }
 
 .rap-scores { display: flex; flex-direction: column; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-md); }
@@ -138,5 +138,5 @@ function intensityColor(i: string) { return MOVEMENT_INTENSITY_META[i as keyof t
 
 .rap-advice { padding: var(--hf-s-sm) var(--hf-s-md); border-radius: var(--hf-r-md); background: var(--bg-card, var(--bg-surface)); }
 .rap-advice-line { margin: 0; font-size: var(--hf-f-xs); line-height: 1.7; color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.6); }
-.rap-advice-next { color: rgba(var(--accent-rgb), 0.6); margin-top: var(--hf-s-xs); }
+.rap-advice-next { color: rgba(var(--accent-rgb), 0.85); margin-top: var(--hf-s-xs); }
 </style>

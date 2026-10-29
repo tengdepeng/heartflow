@@ -56,7 +56,7 @@
 
 .orn-diamond {
   font-size: var(--hf-f-micro);
-  color: rgba(var(--accent-rgb), 0.4);
+  color: rgba(var(--accent-rgb), 0.85);
 }
 
 .header-kicker {
@@ -76,7 +76,7 @@
   font-family: var(--font-heading-en);
   font-size: var(--hf-f-3xl);
   font-weight: var(--hf-fw-regular);
-  color: rgba(var(--accent-rgb), 0.75);
+  color: rgba(var(--accent-rgb), 0.85);
   letter-spacing: 6px;
   margin: 0 0 var(--hf-s-xl);
 }
@@ -171,13 +171,13 @@
 }
 .kt-mh-sub {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.45);
+  color: rgba(var(--accent-rgb), 0.85);
   line-height: 1.4;
 }
 .kt-mh-arrow {
   flex: 0 0 auto;
   font-size: var(--hf-f-md);
-  color: rgba(var(--accent-rgb), 0.55);
+  color: rgba(var(--accent-rgb), 0.85);
 }
 
 /* ---- 模式选项卡 ---- */
@@ -845,7 +845,7 @@
 
 .kt-import-meta {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.4);
+  color: rgba(var(--accent-rgb), 0.85);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -1036,7 +1036,7 @@
   margin: 0;
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-semibold);
-  color: rgba(var(--accent-rgb), 0.75);
+  color: rgba(var(--accent-rgb), 0.85);
   letter-spacing: 1px;
 }
 
@@ -1067,7 +1067,7 @@
 }
 
 .kt-lc-icon {
-  color: rgba(var(--accent-rgb), 0.55);
+  color: rgba(var(--accent-rgb), 0.85);
   font-size: var(--hf-f-base);
 }
 
@@ -1186,7 +1186,7 @@
 }
 
 .kt-lc-hedge-icon {
-  color: rgba(var(--accent-rgb), 0.5);
+  color: rgba(var(--accent-rgb), 0.85);
   flex-shrink: 0;
   line-height: 1.7;
 }
@@ -1878,7 +1878,7 @@
 
 .kl-letter-source {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.7);
+  color: rgba(var(--accent-rgb), 0.85);
   font-weight: var(--hf-fw-medium);
 }
 
@@ -2039,7 +2039,7 @@
 
 .kt-tape-duration {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.7);
+  color: rgba(var(--accent-rgb), 0.85);
   font-weight: var(--hf-fw-medium);
   padding: var(--hf-s-xxs) var(--hf-s-xs);
   background: rgba(var(--accent-rgb), 0.08);
@@ -2143,7 +2143,7 @@
 
 .kt-tree-count {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.4);
+  color: rgba(var(--accent-rgb), 0.85);
   font-family: 'JetBrains Mono', monospace;
 }
 
@@ -2407,7 +2407,7 @@
 
 .kt-gallery-links {
   font-size: var(--hf-f-micro);
-  color: rgba(var(--accent-rgb), 0.4);
+  color: rgba(var(--accent-rgb), 0.85);
 }
 
 /* ============================================================

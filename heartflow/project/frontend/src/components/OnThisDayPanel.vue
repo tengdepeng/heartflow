@@ -162,8 +162,8 @@ function rollRandom(): void {
 .otd-title { margin: var(--hf-s-xxs) 0 0; font-size: var(--hf-f-base); font-weight: var(--hf-fw-medium); color: var(--text-bright); letter-spacing: 1px; }
 .otd-date { font-size: var(--hf-f-xs); color: var(--text-bright); font-variant-numeric: tabular-nums; }
 [data-bg="light"] .otd-title { color: var(--accent); }
-[data-bg="light"] .otd-date { color: rgba(var(--accent-rgb), 0.55); }
-[data-bg="light"] .otd-chip { color: rgba(var(--accent-text-rgb), 0.6); }
+[data-bg="light"] .otd-date { color: rgba(var(--accent-rgb), 0.85); }
+[data-bg="light"] .otd-chip { color: rgba(var(--accent-text-rgb), 0.85); }
 [data-bg="light"] .otd-chip.is-active { color: var(--accent); }
 
 .otd-controls { display: flex; flex-wrap: wrap; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-sm); }
@@ -281,7 +281,7 @@ function rollRandom(): void {
   padding: 0 var(--hf-s-xxs);
   transition: color var(--hf-motion-md);
 }
-.otd-star:hover { color: rgba(var(--accent-rgb), 0.6); }
+.otd-star:hover { color: rgba(var(--accent-rgb), 0.85); }
 .otd-star.is-on { color: #d4b872; }
 
 .otd-favs { display: flex; flex-direction: column; }

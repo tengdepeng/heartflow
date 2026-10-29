@@ -217,7 +217,7 @@ function polyPoints(kind: 'current' | 'target') {
 .cvp-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--hf-s-md); margin-bottom: var(--hf-s-md); }
 .cvp-title-wrap { display: flex; flex-direction: column; gap: var(--hf-s-xxs); }
 .cvp-title { font-size: var(--hf-f-sm); letter-spacing: 2px; color: var(--text-high, rgba(232, 224, 216, 0.88)); }
-.cvp-sub { font-size: var(--hf-f-xs); color: rgba(var(--accent-rgb), 0.45); }
+.cvp-sub { font-size: var(--hf-f-xs); color: rgba(var(--accent-rgb), 0.85); }
 .cvp-tag { font-size: var(--hf-f-xs); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-md); background: rgba(var(--accent-rgb), 0.12); color: #e0b88a; white-space: nowrap; }
 
 .cvp-empty { display: flex; flex-direction: column; align-items: center; gap: var(--hf-s-sm); padding: var(--hf-s-3xl) 0; text-align: center; }
@@ -225,7 +225,7 @@ function polyPoints(kind: 'current' | 'target') {
 .cvp-empty-text { font-size: var(--hf-f-xs); color: rgba(232, 221, 208, 0.5); margin: 0; }
 
 .cvp-block { display: flex; flex-direction: column; gap: var(--hf-s-md); margin-bottom: var(--hf-s-lg); padding-top: var(--hf-s-md); border-top: 1px solid rgba(var(--accent-rgb), 0.1); }
-.cvp-block-label { font-size: var(--hf-f-xs); letter-spacing: 1px; color: rgba(var(--accent-rgb), 0.5); }
+.cvp-block-label { font-size: var(--hf-f-xs); letter-spacing: 1px; color: rgba(var(--accent-rgb), 0.85); }
 
 .cvp-radar-wrap { display: flex; flex-direction: column; align-items: center; gap: var(--hf-s-sm); }
 .cvp-radar { width: 100%; max-width: 300px; height: auto; }

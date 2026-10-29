@@ -368,7 +368,7 @@ function toggle() {
      「空 · 拖到此处」文案表达，不再靠压暗整组（那会把文字一起压没）。 */
 }
 .nav-item.is-empty-group:hover {
-  border-color: rgba(var(--accent-rgb), 0.4);
+  border-color: rgba(var(--accent-rgb), 0.85);
   background: rgba(var(--accent-rgb), 0.04);
 }
 .nav-empty-hint {

@@ -210,10 +210,10 @@ onMounted(() => {
 }
 .cgb-create { background: rgba(var(--accent-rgb), 0.14); color: var(--accent); }
 .cgb-create:hover { background: rgba(var(--accent-rgb), 0.22); }
-.cgb-breed { background: transparent; color: rgba(var(--accent-rgb), 0.7); }
+.cgb-breed { background: transparent; color: rgba(var(--accent-rgb), 0.85); }
 .cgb-breed:hover:not(:disabled) { background: rgba(var(--accent-rgb), 0.1); }
 .cgb-breed:disabled { opacity: 0.4; cursor: not-allowed; }
-.cgb-reset { background: transparent; color: rgba(var(--accent-rgb), 0.4); }
+.cgb-reset { background: transparent; color: rgba(var(--accent-rgb), 0.85); }
 .cgb-reset:hover { background: rgba(var(--accent-rgb), 0.08); }
 
 .cgb-genes { display: flex; flex-direction: column; gap: var(--hf-s-sm); }
@@ -247,24 +247,24 @@ onMounted(() => {
 .cgb-gene-icon { line-height: 1; }
 
 .cgb-gene-info { grid-area: info; display: flex; align-items: center; gap: var(--hf-s-sm); }
-.cgb-gene-name { font-size: var(--hf-f-sm); font-weight: var(--hf-fw-medium); color: rgba(var(--accent-rgb), 0.8); }
+.cgb-gene-name { font-size: var(--hf-f-sm); font-weight: var(--hf-fw-medium); color: rgba(var(--accent-rgb), 0.85); }
 .cgb-chip {
   font-size: var(--hf-f-micro); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-badge);
-  background: rgba(var(--accent-rgb), 0.1); color: rgba(var(--accent-rgb), 0.55);
+  background: rgba(var(--accent-rgb), 0.1); color: rgba(var(--accent-rgb), 0.85);
 }
 .cgb-chip--color { width: 12px; height: 12px; padding: 0; border: 1px solid transparent; }
 
 .cgb-gene-traits { display: grid; grid-template-columns: auto 1fr auto; gap: var(--hf-s-xs); align-items: center; }
-.cgb-trait-label { font-size: var(--hf-f-micro); color: rgba(var(--accent-rgb), 0.4); }
+.cgb-trait-label { font-size: var(--hf-f-micro); color: rgba(var(--accent-rgb), 0.85); }
 .cgb-trait-bar { height: 5px; border-radius: var(--hf-r-hair); background: rgba(var(--accent-rgb), 0.08); overflow: hidden; }
 .cgb-trait-fill { display: block; height: 100%; border-radius: var(--hf-r-hair); }
-.cgb-trait-num { font-size: var(--hf-f-micro); color: rgba(var(--accent-rgb), 0.45); min-width: 30px; text-align: right; }
+.cgb-trait-num { font-size: var(--hf-f-micro); color: rgba(var(--accent-rgb), 0.85); min-width: 30px; text-align: right; }
 
 .cgb-gene-meta { grid-area: meta; display: flex; gap: var(--hf-s-sm); flex-wrap: wrap; }
 
 .cgb-lineage-note {
   display: flex; align-items: center; gap: var(--hf-s-sm);
-  font-size: var(--hf-f-xs); color: rgba(var(--accent-rgb), 0.45);
+  font-size: var(--hf-f-xs); color: rgba(var(--accent-rgb), 0.85);
   padding: var(--hf-s-sm) var(--hf-s-md); border-radius: var(--hf-r-sm);
   background: rgba(var(--bg-card-rgb), 0.2);
 }

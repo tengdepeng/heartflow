@@ -1083,7 +1083,7 @@ const recentLogs = computed(() =>
 }
 .bh-btn:hover {
   background: rgba(var(--accent-rgb), 0.18);
-  border-color: rgba(var(--accent-rgb), 0.45);
+  border-color: rgba(var(--accent-rgb), 0.85);
 }
 .bh-btn-ghost {
   border-color: var(--amber-border);
@@ -1263,7 +1263,7 @@ const recentLogs = computed(() =>
 .cycle-h-date { color: var(--amber-text-secondary); min-width: 80px;
 }
 .cycle-h-duration { color: var(--amber-text-muted); }
-.cycle-h-interval { margin-left: auto; font-size: var(--hf-f-xs); color: rgba(var(--accent-rgb), 0.5); }
+.cycle-h-interval { margin-left: auto; font-size: var(--hf-f-xs); color: rgba(var(--accent-rgb), 0.85); }
 .cycle-insight { margin-top: var(--hf-s-sm); padding-top: var(--hf-s-sm); border-top: 1px solid rgba(var(--accent-rgb), 0.06); font-size: var(--hf-f-xs); color: rgba(var(--success-rgb), 0.6); }
 
 /* ===== 周期预测（INCR-593） ===== */
@@ -1635,7 +1635,7 @@ const recentLogs = computed(() =>
 }
 .bg-hide:hover {
   color: var(--accent-text);
-  border-color: rgba(var(--accent-rgb), 0.4);
+  border-color: rgba(var(--accent-rgb), 0.85);
 }
 .bg-stage {
   display: flex;

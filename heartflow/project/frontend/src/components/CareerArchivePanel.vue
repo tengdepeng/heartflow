@@ -216,7 +216,7 @@ refresh()
 
 .cap-insights { list-style: none; margin: 0; padding: var(--hf-s-md) 0 0; border-top: 1px dashed rgba(var(--accent-rgb), 0.14); display: flex; flex-direction: column; gap: var(--hf-s-sm); }
 .cap-insights li { font-size: var(--hf-f-xs); line-height: 1.65; color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.6); }
-.cap-insights li::before { content: '· '; color: rgba(var(--accent-rgb), 0.5); }
+.cap-insights li::before { content: '· '; color: rgba(var(--accent-rgb), 0.85); }
 
 
 /* W2 第十批-C：浅底对比度收编（深底逐字节不变）。

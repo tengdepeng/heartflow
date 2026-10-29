@@ -381,7 +381,7 @@ function percentage(count: number, total: number): number {
 .ti-nav-label {
   font-size: var(--hf-f-sm);
   font-weight: var(--hf-fw-medium);
-  color: rgba(var(--accent-text-rgb), 0.8);
+  color: rgba(var(--accent-text-rgb), 0.85);
 }
 
 .ti-nav-desc {
@@ -448,7 +448,7 @@ function percentage(count: number, total: number): number {
   align-items: center;
   gap: var(--hf-s-sm);
   font-size: var(--hf-f-sm);
-  color: rgba(var(--accent-text-rgb), 0.5);
+  color: rgba(var(--accent-text-rgb), 0.85);
   letter-spacing: 2px;
   margin-bottom: var(--hf-s-md);
   font-weight: var(--hf-fw-medium);
@@ -481,7 +481,7 @@ function percentage(count: number, total: number): number {
 
 .ti-type-name {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.6);
+  color: rgba(var(--accent-text-rgb), 0.85);
   min-width: 32px;
 }
 
@@ -544,7 +544,7 @@ function percentage(count: number, total: number): number {
   display: flex;
   justify-content: space-between;
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.5);
+  color: rgba(var(--accent-text-rgb), 0.85);
 }
 
 .ti-cache-row span:last-child {
@@ -562,7 +562,7 @@ function percentage(count: number, total: number): number {
   border-radius: var(--hf-r-xs);
   background: var(--bg-card);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
-  color: rgba(var(--accent-text-rgb), 0.6);
+  color: rgba(var(--accent-text-rgb), 0.85);
   font-size: var(--hf-f-xs);
   cursor: pointer;
   transition: all var(--hf-motion-md);
@@ -615,7 +615,7 @@ function percentage(count: number, total: number): number {
 
 .ti-qi-summary {
   flex: 1;
-  color: rgba(var(--accent-text-rgb), 0.6);
+  color: rgba(var(--accent-text-rgb), 0.85);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -639,7 +639,7 @@ function percentage(count: number, total: number): number {
   border-radius: var(--hf-r-xs);
   background: var(--bg-card);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
-  color: rgba(var(--accent-text-rgb), 0.5);
+  color: rgba(var(--accent-text-rgb), 0.85);
   font-size: var(--hf-f-xs);
   cursor: pointer;
   transition: all var(--hf-motion-md);

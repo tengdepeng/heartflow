@@ -704,7 +704,7 @@ function progressStyle(affinity: number): Record<string, string> {
 }
 .af-tl-who { font-size:var(--hf-f-sm); font-weight: var(--hf-fw-semibold); color: var(--text-primary); flex-shrink: 0; }
 .af-tl-tier { font-size: var(--hf-f-sm); color: var(--accent); flex-shrink: 0; }
-.af-tl-time { font-size: var(--hf-f-xs); color: rgba(var(--accent-rgb), 0.4); margin-left: auto; flex-shrink: 0; }
+.af-tl-time { font-size: var(--hf-f-xs); color: rgba(var(--accent-rgb), 0.85); margin-left: auto; flex-shrink: 0; }
 
 /* === Entrance Animation === */
 @keyframes fade-slide-up {

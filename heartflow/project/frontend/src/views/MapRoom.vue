@@ -578,7 +578,7 @@ onBeforeUnmount(() => {
   background: rgba(var(--bg-card-hover-rgb), 0.45);
 }
 .place-card.focused {
-  border-color: rgba(var(--accent-rgb), 0.4);
+  border-color: rgba(var(--accent-rgb), 0.85);
   background: rgba(var(--accent-rgb), 0.06);
 }
 .place-card-header {

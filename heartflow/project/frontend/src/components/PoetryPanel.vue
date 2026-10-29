@@ -199,7 +199,7 @@ function toggleFav(id: string) {
 
   min-height: var(--hf-ctrl-mini);
 }
-.poetry-fav.on { background: rgba(var(--accent-rgb), 0.15); color: var(--accent); border-color: rgba(var(--accent-rgb), 0.4); }
+.poetry-fav.on { background: rgba(var(--accent-rgb), 0.15); color: var(--accent); border-color: rgba(var(--accent-rgb), 0.85); }
 
 .poetry-lines { margin-bottom: var(--hf-s-sm); }
 .poetry-line {

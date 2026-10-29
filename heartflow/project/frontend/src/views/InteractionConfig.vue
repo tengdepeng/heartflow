@@ -499,7 +499,7 @@ function saveRule() {
   background: linear-gradient(90deg, transparent, rgba(var(--accent-rgb), 0.25), transparent);
 }
 
-.orn-diamond { font-size: var(--hf-f-micro); color: rgba(var(--accent-rgb), 0.4); }
+.orn-diamond { font-size: var(--hf-f-micro); color: rgba(var(--accent-rgb), 0.85); }
 
 .header-kicker {
   position: relative; z-index: var(--hf-z-raised);
@@ -511,7 +511,7 @@ function saveRule() {
   position: relative; z-index: var(--hf-z-raised);
   text-align: center; font-family: var(--font-heading-en);
   font-size: var(--hf-f-3xl); font-weight: var(--hf-fw-regular);
-  color: rgba(var(--accent-rgb), 0.75); letter-spacing: 6px; margin-top: var(--hf-s-xs);
+  color: rgba(var(--accent-rgb), 0.85); letter-spacing: 6px; margin-top: var(--hf-s-xs);
 }
 
 /* ---- 概览卡片 ---- */
@@ -555,16 +555,16 @@ function saveRule() {
 .ic-btn-ghost {
   padding: var(--hf-s-sm) var(--hf-s-md); border: 1px solid rgba(var(--accent-rgb), 0.1);
   border-radius: var(--hf-r-sm); background: transparent;
-  color: rgba(var(--accent-rgb), 0.4); font-size: var(--hf-f-xs);
+  color: rgba(var(--accent-rgb), 0.85); font-size: var(--hf-f-xs);
   font-family: inherit; cursor: pointer; transition: all var(--hf-motion-md);
 }
 
-.ic-btn-ghost:hover { background: rgba(var(--accent-rgb), 0.08); color: rgba(var(--accent-rgb), 0.6); }
+.ic-btn-ghost:hover { background: rgba(var(--accent-rgb), 0.08); color: rgba(var(--accent-rgb), 0.85); }
 
 .ic-btn-sm {
   padding: var(--hf-s-xs) var(--hf-s-md); border: 1px solid rgba(var(--accent-rgb), 0.15);
   border-radius: var(--hf-r-xs); background: transparent;
-  color: rgba(var(--accent-rgb), 0.4); font-size: var(--hf-f-xs);
+  color: rgba(var(--accent-rgb), 0.85); font-size: var(--hf-f-xs);
   font-family: inherit; cursor: pointer; transition: all var(--hf-motion-md);
 }
 
@@ -573,7 +573,7 @@ function saveRule() {
 .ic-btn-cancel {
   padding: var(--hf-s-sm) var(--hf-s-xl); border: 1px solid rgba(var(--accent-rgb), 0.1);
   border-radius: var(--hf-r-sm); background: transparent;
-  color: rgba(var(--accent-rgb), 0.4); font-size: var(--hf-f-sm);
+  color: rgba(var(--accent-rgb), 0.85); font-size: var(--hf-f-sm);
   font-family: inherit; cursor: pointer; transition: all var(--hf-motion-md);
 }
 
@@ -623,7 +623,7 @@ function saveRule() {
 .config-info { flex: 1; min-width: 0; }
 
 .config-name {
-  font-size: var(--hf-f-base); font-weight: var(--hf-fw-medium); color: rgba(var(--accent-rgb), 0.8);
+  font-size: var(--hf-f-base); font-weight: var(--hf-fw-medium); color: rgba(var(--accent-rgb), 0.85);
   margin-bottom: var(--hf-s-xxs);
 }
 
@@ -651,7 +651,7 @@ function saveRule() {
   display: flex; align-items: center; justify-content: center;
 }
 
-.config-btn:hover { background: rgba(var(--accent-rgb), 0.1); color: rgba(var(--accent-rgb), 0.6); }
+.config-btn:hover { background: rgba(var(--accent-rgb), 0.1); color: rgba(var(--accent-rgb), 0.85); }
 .config-btn-del:hover { color: var(--error); }
 
 .expand-icon { font-size: var(--hf-icon-micro); color: rgba(var(--accent-rgb), 0.3); margin-left: var(--hf-s-xs); }
@@ -689,7 +689,7 @@ function saveRule() {
 
 .modal-title {
   font-size: var(--hf-f-md); font-weight: var(--hf-fw-medium);
-  color: rgba(var(--accent-rgb), 0.7); margin-bottom: var(--hf-s-lg);
+  color: rgba(var(--accent-rgb), 0.85); margin-bottom: var(--hf-s-lg);
 }
 
 .modal-body { display: flex; flex-direction: column; gap: var(--hf-s-md); }
@@ -704,7 +704,7 @@ function saveRule() {
   padding: var(--hf-s-sm) var(--hf-s-md); border-radius: var(--hf-r-xs);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
   background: rgba(var(--accent-rgb), 0.04);
-  color: rgba(var(--accent-rgb), 0.7);
+  color: rgba(var(--accent-rgb), 0.85);
   font-size: var(--hf-f-sm); font-family: inherit;
   outline: none; transition: border-color var(--hf-motion-md);
 }
@@ -723,7 +723,7 @@ function saveRule() {
 }
 
 .confirm-text {
-  font-size: var(--hf-f-base); color: rgba(var(--accent-rgb), 0.5);
+  font-size: var(--hf-f-base); color: rgba(var(--accent-rgb), 0.85);
   text-align: center; margin-bottom: var(--hf-s-sm);
 }
 

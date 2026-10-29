@@ -608,7 +608,7 @@ onMounted(() => {
 
 .note-time {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.4);
+  color: rgba(var(--accent-text-rgb), 0.85);
   font-variant-numeric: tabular-nums;
   flex-shrink: 0;
   width: 36px;

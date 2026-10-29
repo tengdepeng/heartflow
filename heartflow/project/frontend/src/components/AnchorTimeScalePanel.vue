@@ -126,7 +126,7 @@ function prioLabel(a: Anchor) {
 <style scoped>
 .ats-panel { padding: var(--hf-s-lg); border-radius: var(--hf-r-md); background: var(--bg-card); border: 1px solid rgba(var(--accent-rgb), 0.08); }
 .ats-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-sm); }
-.ats-title { font-size: var(--hf-f-base); letter-spacing: 2px; color: rgba(var(--accent-rgb), 0.75); }
+.ats-title { font-size: var(--hf-f-base); letter-spacing: 2px; color: rgba(var(--accent-rgb), 0.85); }
 .ats-scales { display: flex; gap: var(--hf-s-xs); }
 .ats-scale {
   display: inline-flex;
@@ -135,7 +135,7 @@ function prioLabel(a: Anchor) {
    padding: var(--hf-s-xxs) var(--hf-s-md); border-radius: var(--hf-r-pill); border: 1px solid var(--hf-overlay-white-9); background: transparent; color: inherit; font-size: var(--hf-f-xs); cursor: pointer; 
   min-height: var(--hf-ctrl-mini);
 }
-.ats-scale.on { background: rgba(var(--accent-rgb), 0.22); border-color: rgba(var(--accent-rgb), 0.5); }
+.ats-scale.on { background: rgba(var(--accent-rgb), 0.22); border-color: rgba(var(--accent-rgb), 0.85); }
 
 .ats-nav { display: flex; align-items: center; gap: var(--hf-s-xs); margin-bottom: var(--hf-s-sm); }
 .ats-nav-btn { width: 26px; height: 26px; border-radius: var(--hf-r-sm); border: 1px solid var(--hf-overlay-white-8); background: transparent; color: inherit; cursor: pointer; }
@@ -155,7 +155,7 @@ function prioLabel(a: Anchor) {
 
 .ats-groups { display: flex; flex-direction: column; gap: var(--hf-s-sm); }
 .ats-group-head { display: flex; align-items: center; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-xs); }
-.ats-group-label { font-size: var(--hf-f-xs); color: rgba(var(--accent-rgb), 0.7); }
+.ats-group-label { font-size: var(--hf-f-xs); color: rgba(var(--accent-rgb), 0.85); }
 .ats-group-count { font-size: var(--hf-f-xs); opacity: 0.4; }
 .ats-group-items { display: flex; flex-wrap: wrap; gap: var(--hf-s-xs); }
 .ats-anchor { display: flex; align-items: center; gap: var(--hf-s-sm); padding: var(--hf-s-xs) var(--hf-s-sm); border-radius: var(--hf-r-sm); background: var(--hf-overlay-white-2); border: 1px solid var(--hf-overlay-white-5); }

@@ -504,7 +504,7 @@ function flash(kind: 'ok' | 'warn' | 'err', text: string): void {
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
 }
 .ln-toast--ok { border-color: rgba(90, 184, 160, 0.4); }
-.ln-toast--warn { border-color: rgba(var(--accent-rgb), 0.5); }
+.ln-toast--warn { border-color: rgba(var(--accent-rgb), 0.85); }
 .ln-toast--err { border-color: rgba(224, 122, 106, 0.5); }
 
 .ln-fade-enter-active, .ln-fade-leave-active { transition: opacity var(--hf-motion-md) var(--hf-ease-base); }

@@ -102,7 +102,7 @@ function contentHtml(r: SearchResult): string {
 <style scoped>
 .nsearch-panel { padding: var(--hf-s-lg); border-radius: var(--hf-r-md); background: var(--bg-card); border: 1px solid rgba(var(--accent-rgb), 0.08); }
 .nsearch-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--hf-s-md); }
-.nsearch-title { font-size: var(--hf-f-base); letter-spacing: 2px; color: rgba(var(--accent-rgb), 0.75); }
+.nsearch-title { font-size: var(--hf-f-base); letter-spacing: 2px; color: rgba(var(--accent-rgb), 0.85); }
 .nsearch-stats { font-size: var(--hf-f-xs); opacity: 0.45; }
 
 .nsearch-inputbox { position: relative; }
@@ -121,7 +121,7 @@ function contentHtml(r: SearchResult): string {
 .nsearch-result-snippet { margin-top: var(--hf-s-xs); font-size: var(--hf-f-xs); opacity: 0.65; line-height: 1.6; }
 .nsearch-result-snippet :deep(mark) { background: rgba(240,192,64,0.2); color: inherit; }
 .nsearch-result-meta { display: flex; gap: var(--hf-s-sm); align-items: center; margin-top: var(--hf-s-xs); font-size: var(--hf-f-micro); opacity: 0.5; }
-.nsearch-result-tag { color: rgba(var(--accent-rgb), 0.7); }
+.nsearch-result-tag { color: rgba(var(--accent-rgb), 0.85); }
 .nsearch-results-count { font-size: var(--hf-f-xs); opacity: 0.4; text-align: right; }
 .nsearch-empty { font-size: var(--hf-f-xs); opacity: 0.5; margin-top: var(--hf-s-md); }
 </style>

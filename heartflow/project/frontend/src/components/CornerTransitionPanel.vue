@@ -140,9 +140,9 @@ function onReset(): void {
 }
 
 .ctp-head { margin-bottom: var(--hf-s-md); }
-.ctp-kicker { font-size: var(--hf-f-xs); letter-spacing: 0.12em; color: rgba(var(--accent-rgb), 0.7); }
+.ctp-kicker { font-size: var(--hf-f-xs); letter-spacing: 0.12em; color: rgba(var(--accent-rgb), 0.85); }
 .ctp-title { margin: var(--hf-s-xxs) 0 0; font-size: var(--hf-f-md); font-weight: var(--hf-fw-semibold); }
-.ctp-sub { margin: var(--hf-s-xs) 0 0; font-size: var(--hf-f-xs); color: rgba(var(--accent-rgb), 0.55); }
+.ctp-sub { margin: var(--hf-s-xs) 0 0; font-size: var(--hf-f-xs); color: rgba(var(--accent-rgb), 0.85); }
 
 .ctp-canvas {
   position: relative;
@@ -176,14 +176,14 @@ function onReset(): void {
   top: 50%;
   transform: translate(-50%, -50%);
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.45);
+  color: rgba(var(--accent-text-rgb), 0.85);
   white-space: nowrap;
 }
 
 .ctp-controls { display: flex; flex-wrap: wrap; gap: var(--hf-s-lg); margin-top: var(--hf-s-md); }
 .ctp-field { flex: 1; min-width: 140px; display: flex; flex-direction: column; gap: var(--hf-s-xs); }
 .ctp-field-row { flex-direction: row; align-items: center; justify-content: space-between; }
-.ctp-label { font-size: var(--hf-f-xs); color: rgba(var(--accent-rgb), 0.6); }
+.ctp-label { font-size: var(--hf-f-xs); color: rgba(var(--accent-rgb), 0.85); }
 .ctp-range { width: 100%; accent-color: var(--accent); }
 .ctp-select {
   padding: var(--hf-s-xs) var(--hf-s-sm);
@@ -202,7 +202,7 @@ function onReset(): void {
   border: 1px solid rgba(var(--accent-rgb), 0.24);
   border-radius: var(--hf-r-sm);
   background: none;
-  color: rgba(var(--accent-text-rgb), 0.7);
+  color: rgba(var(--accent-text-rgb), 0.85);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
@@ -210,5 +210,5 @@ function onReset(): void {
 .ctp-reset:hover { color: var(--text-primary); }
 
 .ctp-modal-title { margin: 0 0 var(--hf-s-sm); font-size: var(--hf-f-base); font-weight: var(--hf-fw-semibold); }
-.ctp-modal-text { margin: 0; font-size: var(--hf-f-xs); line-height: 1.7; color: rgba(var(--accent-rgb), 0.7); }
+.ctp-modal-text { margin: 0; font-size: var(--hf-f-xs); line-height: 1.7; color: rgba(var(--accent-rgb), 0.85); }
 </style>

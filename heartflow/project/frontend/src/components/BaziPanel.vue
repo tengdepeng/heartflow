@@ -114,7 +114,7 @@ const dayMaster = computed(() => `${chart.value.day.stem}${chart.value.day.stemE
   background: var(--hf-overlay-white-1);
 }
 .bz-pillar.is-day {
-  border-color: rgba(var(--accent-rgb), 0.45);
+  border-color: rgba(var(--accent-rgb), 0.85);
   background: rgba(var(--accent-rgb), 0.08);
 }
 .bz-pillar-label {

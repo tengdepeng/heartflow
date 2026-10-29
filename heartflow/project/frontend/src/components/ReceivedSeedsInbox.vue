@@ -249,7 +249,7 @@ const hasSeeds = computed(() => seeds.value.length > 0)
 .seed-slice .ring-inner {
   width: 90px; height: 90px;
   top: -25px; right: -15px;
-  border-color: rgba(var(--accent-rgb), 0.4);
+  border-color: rgba(var(--accent-rgb), 0.85);
 }
 /* 种下后：双圈光纹显现（发送方 + 传递方） */
 .seed-slice.planted .ring-outer,
@@ -345,7 +345,7 @@ const hasSeeds = computed(() => seeds.value.length > 0)
 }
 .act:hover { background: rgba(var(--accent-rgb), 0.1); color: var(--text-high); }
 .act.plant {
-  border-color: rgba(var(--accent-rgb), 0.4);
+  border-color: rgba(var(--accent-rgb), 0.85);
   background: rgba(var(--accent-rgb), 0.12);
   color: var(--accent-text);
 }

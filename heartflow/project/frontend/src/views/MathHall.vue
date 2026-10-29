@@ -458,13 +458,13 @@ const resultGroups = computed<{ name: string; items: ModelResult[] }[]>(() => {
   transition: all var(--hf-motion-md) var(--hf-ease-base);
 }
 .mh-chip:hover {
-  border-color: rgba(var(--accent-rgb), 0.5);
+  border-color: rgba(var(--accent-rgb), 0.85);
   color: var(--text-high);
 }
 .mh-chip.active {
   background: rgba(var(--accent-rgb), 0.14);
   color: var(--accent-text);
-  border-color: rgba(var(--accent-rgb), 0.4);
+  border-color: rgba(var(--accent-rgb), 0.85);
 }
 .mh-chip.ok.active {
   background: rgba(15, 110, 86, 0.16);
@@ -649,7 +649,7 @@ const resultGroups = computed<{ name: string; items: ModelResult[] }[]>(() => {
   outline: none;
 }
 .mh-query-input:focus {
-  border-color: rgba(var(--accent-rgb), 0.5);
+  border-color: rgba(var(--accent-rgb), 0.85);
 }
 .mh-analyze-btn {
   font-size: var(--hf-f-sm);
@@ -734,7 +734,7 @@ const resultGroups = computed<{ name: string; items: ModelResult[] }[]>(() => {
 .mh-enable.active {
   background: rgba(var(--accent-rgb), 0.14);
   color: var(--accent-text);
-  border-color: rgba(var(--accent-rgb), 0.4);
+  border-color: rgba(var(--accent-rgb), 0.85);
 }
 
 /* W2 第28批：实色绿徽章在浅底压浅绿卡仅 2.66:1 ⇒ 浅底加深（深底已达标，base 值守恒） */

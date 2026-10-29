@@ -1225,7 +1225,7 @@ function blockTimeLabel(b: { startMin: number; durationMin: number }): string {
   border-radius: 0 0 var(--hf-r-sm) var(--hf-r-sm); background: linear-gradient(to top, rgba(var(--accent-rgb), 0.45), transparent);
 }
 .tbp-block--create {
-  border-color: rgba(var(--accent-rgb), 0.7);
+  border-color: rgba(var(--accent-rgb), 0.85);
   border-style: dashed;
   background: rgba(var(--accent-rgb), 0.12);
   pointer-events: none;

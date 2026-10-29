@@ -197,7 +197,7 @@ function pct(r: number): string {
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-semibold);
   letter-spacing: 2px;
-  color: rgba(var(--accent-text-rgb), 0.75);
+  color: rgba(var(--accent-text-rgb), 0.85);
 }
 
 .nap-tag {
@@ -221,7 +221,7 @@ function pct(r: number): string {
 .nap-block-title {
   font-size: var(--hf-f-xs);
   letter-spacing: 2px;
-  color: rgba(var(--accent-text-rgb), 0.45);
+  color: rgba(var(--accent-text-rgb), 0.85);
   margin-bottom: var(--hf-s-sm);
 }
 
@@ -249,7 +249,7 @@ function pct(r: number): string {
 
 .nap-metric span {
   font-size: var(--hf-f-micro);
-  color: rgba(var(--accent-text-rgb), 0.4);
+  color: rgba(var(--accent-text-rgb), 0.85);
 }
 
 /* 字数分布 */
@@ -265,7 +265,7 @@ function pct(r: number): string {
   align-items: center;
   gap: var(--hf-s-sm);
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.5);
+  color: rgba(var(--accent-text-rgb), 0.85);
 }
 
 .nap-bar-label { flex: 0 0 64px; }
@@ -319,7 +319,7 @@ function pct(r: number): string {
 }
 
 .nap-ring-inner b { font-size: var(--hf-f-xl); font-weight: var(--hf-fw-semibold); color: var(--accent); }
-.nap-ring-inner span { font-size: var(--hf-f-micro); color: rgba(var(--accent-rgb), 0.4); }
+.nap-ring-inner span { font-size: var(--hf-f-micro); color: rgba(var(--accent-rgb), 0.85); }
 
 .nap-grade-list { flex: 1; display: flex; flex-direction: column; gap: var(--hf-s-xs); }
 
@@ -328,7 +328,7 @@ function pct(r: number): string {
   align-items: center;
   gap: var(--hf-s-sm);
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.55);
+  color: rgba(var(--accent-text-rgb), 0.85);
 }
 
 .nap-grade-dot { width: 8px; height: 8px; border-radius: 50%; }
@@ -342,7 +342,7 @@ function pct(r: number): string {
 
 .nap-attention-title {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.45);
+  color: rgba(var(--accent-text-rgb), 0.85);
   margin-bottom: var(--hf-s-sm);
 }
 
@@ -364,7 +364,7 @@ function pct(r: number): string {
 
 .nap-health-item-title {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.75);
+  color: rgba(var(--accent-text-rgb), 0.85);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -384,7 +384,7 @@ function pct(r: number): string {
 
 .nap-health-suggest-item {
   font-size: var(--hf-f-micro);
-  color: rgba(var(--accent-text-rgb), 0.4);
+  color: rgba(var(--accent-text-rgb), 0.85);
   line-height: 1.5;
 }
 
@@ -401,7 +401,7 @@ function pct(r: number): string {
   display: inline-flex;
   align-items: center;
   gap: var(--hf-s-xs);
-  color: rgba(var(--accent-text-rgb), 0.55);
+  color: rgba(var(--accent-text-rgb), 0.85);
 }
 
 .nap-tag-count {
@@ -409,7 +409,7 @@ function pct(r: number): string {
   padding: var(--hf-s-xxs) var(--hf-s-xs);
   border-radius: var(--hf-r-sm);
   background: rgba(var(--accent-rgb), 0.08);
-  color: rgba(var(--accent-text-rgb), 0.5);
+  color: rgba(var(--accent-text-rgb), 0.85);
 }
 
 .nap-tag-meta {
@@ -417,7 +417,7 @@ function pct(r: number): string {
   gap: var(--hf-s-md);
   margin-top: var(--hf-s-sm);
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.4);
+  color: rgba(var(--accent-text-rgb), 0.85);
 }
 
 .nap-empty {

@@ -235,7 +235,7 @@ onUnmounted(() => {
 
 .indicator-icon {
   font-size: var(--hf-f-3xl);
-  color: rgba(var(--accent-text-rgb), 0.5);
+  color: rgba(var(--accent-text-rgb), 0.85);
   animation: icon-float 4s var(--hf-ease-in-out) infinite;
   filter: drop-shadow(0 0 12px rgba(var(--accent-rgb), 0.15));
 }

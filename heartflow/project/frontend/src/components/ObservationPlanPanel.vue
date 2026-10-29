@@ -215,7 +215,7 @@ onMounted(refresh)
 
 .opp-insights { list-style: none; margin: 0; padding: var(--hf-s-md) 0 0; border-top: 1px dashed rgba(var(--accent-rgb), 0.14); display: flex; flex-direction: column; gap: var(--hf-s-sm); }
 .opp-insights li { font-size: var(--hf-f-xs); line-height: 1.65; color: rgba(var(--hf-ink-warm-232-221-200-rgb), 0.6); }
-.opp-insights li::before { content: '· '; color: rgba(var(--accent-rgb), 0.5); }
+.opp-insights li::before { content: '· '; color: rgba(var(--accent-rgb), 0.85); }
 
 .opp-empty { margin: 0; font-size: var(--hf-f-xs); color: rgba(var(--hf-ink-warm-232-221-200-rgb), 0.45); text-align: center; padding: var(--hf-s-sm) 0; }
 

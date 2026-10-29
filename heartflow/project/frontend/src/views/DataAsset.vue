@@ -365,10 +365,10 @@ onMounted(() => {
 .da-export-meta { font-size: var(--hf-f-xs); color: rgba(232, 221, 208, 0.5); }
 .da-export-ctrl { display: flex; gap: var(--hf-s-sm); }
 .da-btn { padding: var(--hf-s-sm) var(--hf-s-lg); border-radius: var(--hf-r-sm); border: 1px solid rgba(var(--accent-rgb), 0.3); background: rgba(var(--accent-rgb), 0.1); color: var(--accent, #d4a574); font-size: var(--hf-f-xs); font-family: inherit; cursor: pointer; transition: all var(--hf-motion-md); }
-.da-btn:hover:not(:disabled) { background: rgba(var(--accent-rgb), 0.18); border-color: rgba(var(--accent-rgb), 0.5); }
+.da-btn:hover:not(:disabled) { background: rgba(var(--accent-rgb), 0.18); border-color: rgba(var(--accent-rgb), 0.85); }
 .da-btn:disabled { opacity: 0.35; cursor: not-allowed; }
 .da-btn--ghost { background: transparent; border-color: rgba(255,255,255,0.15); color: rgba(232, 221, 208, 0.6); }
-.da-btn--ghost:hover { border-color: rgba(var(--accent-rgb), 0.4); color: var(--accent, #d4a574); background: rgba(var(--accent-rgb), 0.08); }
+.da-btn--ghost:hover { border-color: rgba(var(--accent-rgb), 0.85); color: var(--accent, #d4a574); background: rgba(var(--accent-rgb), 0.08); }
 
 .da-recs { display: flex; flex-direction: column; gap: var(--hf-s-sm); }
 .da-rec { display: flex; align-items: flex-start; gap: var(--hf-s-sm); padding: var(--hf-s-sm) var(--hf-s-md); border-radius: var(--hf-r-md); background: var(--bg-surface); }

@@ -326,7 +326,7 @@ async function handleImportFileChange(event: Event) {
 
 .import-btn:hover {
   background: rgba(var(--accent-rgb), 0.08);
-  border-color: rgba(var(--accent-rgb), 0.4);
+  border-color: rgba(var(--accent-rgb), 0.85);
 }
 
 .btn-icon {

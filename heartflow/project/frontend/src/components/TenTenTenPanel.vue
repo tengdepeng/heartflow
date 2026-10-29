@@ -188,7 +188,7 @@ function onRemove(id: string): void {
 
 .ttt-title {
   font-size: var(--hf-f-base);
-  color: rgba(var(--accent-text-rgb), 0.7);
+  color: rgba(var(--accent-text-rgb), 0.85);
   letter-spacing: 2px;
 }
 
@@ -207,7 +207,7 @@ function onRemove(id: string): void {
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.18);
   background: transparent;
-  color: rgba(var(--accent-text-rgb), 0.55);
+  color: rgba(var(--accent-text-rgb), 0.85);
   cursor: pointer;
   transition: background var(--hf-motion-sm) var(--hf-ease-base), color var(--hf-motion-sm) var(--hf-ease-base);
 }
@@ -245,7 +245,7 @@ function onRemove(id: string): void {
 
 .ttt-field > span {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.5);
+  color: rgba(var(--accent-text-rgb), 0.85);
   letter-spacing: 1px;
 }
 
@@ -264,7 +264,7 @@ function onRemove(id: string): void {
 .ttt-hint {
   margin: 0;
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.4);
+  color: rgba(var(--accent-text-rgb), 0.85);
 }
 
 .ttt-error {
@@ -299,7 +299,7 @@ function onRemove(id: string): void {
   align-items: center;
   gap: var(--hf-s-sm);
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.4);
+  color: rgba(var(--accent-text-rgb), 0.85);
 }
 
 .ttt-del {
@@ -336,7 +336,7 @@ function onRemove(id: string): void {
 .ttt-scale-key {
   font-size: var(--hf-f-micro);
   letter-spacing: 1px;
-  color: rgba(var(--accent-text-rgb), 0.5);
+  color: rgba(var(--accent-text-rgb), 0.85);
 }
 
 .ttt-scale-val {
@@ -357,7 +357,7 @@ function onRemove(id: string): void {
 .ttt-empty {
   margin: var(--hf-s-md) 0 0;
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.4);
+  color: rgba(var(--accent-text-rgb), 0.85);
 }
 
 .ttt-review {
@@ -366,7 +366,7 @@ function onRemove(id: string): void {
 
 .ttt-review summary {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.5);
+  color: rgba(var(--accent-text-rgb), 0.85);
   cursor: pointer;
   letter-spacing: 1px;
 }
@@ -385,7 +385,7 @@ function onRemove(id: string): void {
   margin: var(--hf-s-xs) 0 0;
   padding-left: var(--hf-s-lg);
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.5);
+  color: rgba(var(--accent-text-rgb), 0.85);
 }
 
 .ttt-scale-list li {

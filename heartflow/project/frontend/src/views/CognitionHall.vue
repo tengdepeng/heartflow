@@ -1141,14 +1141,14 @@ section h3 {
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.2);
   background: transparent;
-  color: rgba(var(--accent-text-rgb), 0.55);
+  color: rgba(var(--accent-text-rgb), 0.85);
   font-family: inherit;
   cursor: pointer;
   transition: all var(--hf-motion-md);
 
   min-height: var(--hf-ctrl-mini);
 }
-.crc-toggle:hover { color: var(--cog-accent-text); border-color: rgba(var(--accent-rgb), 0.4); }
+.crc-toggle:hover { color: var(--cog-accent-text); border-color: rgba(var(--accent-rgb), 0.85); }
 .crc-list { display: flex; flex-direction: column; gap: var(--hf-s-sm); }
 .crc-item {
   border-radius: var(--hf-r-md);
@@ -1212,14 +1212,14 @@ section h3 {
 }
 /* ===== 冥想分析（模块集成） ===== */
 .cog-meditation-section { margin-bottom: var(--hf-s-2xl); position: relative; z-index: var(--hf-z-raised); }
-.cog-meditation-section h3 { font-size: var(--hf-f-base); font-weight: var(--hf-fw-regular); color: rgba(var(--accent-rgb), 0.6); letter-spacing: 1px; margin-bottom: var(--hf-s-sm); }
+.cog-meditation-section h3 { font-size: var(--hf-f-base); font-weight: var(--hf-fw-regular); color: rgba(var(--accent-rgb), 0.85); letter-spacing: 1px; margin-bottom: var(--hf-s-sm); }
 .cog-meditation-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--hf-s-sm); }
 .cog-med-stat { padding: var(--hf-s-md) var(--hf-s-sm); border-radius: var(--hf-r-md); background: var(--card-bg); border: 1px solid rgba(var(--accent-rgb), 0.08); text-align: center; }
 .cog-med-num { font-size: var(--hf-f-lg); font-weight: var(--hf-fw-medium); color: var(--accent); display: block; }
 .cog-med-num small { font-size: var(--hf-f-xs); font-weight: var(--hf-fw-regular); opacity: 0.6; margin-left: var(--hf-s-xxs); }
-.cog-med-label { font-size: var(--hf-f-micro); color: rgba(var(--accent-rgb), 0.5); margin-top: var(--hf-s-xxs); display: block; }
+.cog-med-label { font-size: var(--hf-f-micro); color: rgba(var(--accent-rgb), 0.85); margin-top: var(--hf-s-xxs); display: block; }
 .cog-med-mood { margin-top: var(--hf-s-sm); padding: var(--hf-s-sm) var(--hf-s-md); border-radius: var(--hf-r-sm); background: rgba(var(--accent-rgb), 0.04); display: flex; justify-content: space-between; align-items: center; }
-.cog-med-mood-label { font-size: var(--hf-f-xs); color: rgba(var(--accent-rgb), 0.5); }
+.cog-med-mood-label { font-size: var(--hf-f-xs); color: rgba(var(--accent-rgb), 0.85); }
 .cog-med-mood-value { font-size: var(--hf-f-base); font-weight: var(--hf-fw-medium); }
 .cog-med-mood-value.positive { color: var(--success); }
 .cog-med-mood-value.negative { color: var(--error); }

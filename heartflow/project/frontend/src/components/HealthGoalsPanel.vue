@@ -342,7 +342,7 @@ function fmt(iso: string): string {
   transition: border-color var(--hf-motion-md);
 }
 .hgp-input:focus {
-  border-color: rgba(var(--accent-rgb), 0.4);
+  border-color: rgba(var(--accent-rgb), 0.85);
 }
 .hgp-input::placeholder {
   color: var(--text-faint);
@@ -380,7 +380,7 @@ function fmt(iso: string): string {
 }
 .hgp-btn:hover:not(:disabled) {
   background: rgba(var(--accent-rgb), 0.18);
-  border-color: rgba(var(--accent-rgb), 0.45);
+  border-color: rgba(var(--accent-rgb), 0.85);
 }
 .hgp-btn:disabled {
   opacity: 0.35;

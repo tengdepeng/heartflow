@@ -152,7 +152,7 @@ function fallbackCopy(text: string) {
 
 .rdn-sub {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.4);
+  color: rgba(var(--accent-text-rgb), 0.85);
   letter-spacing: 1px;
 }
 
@@ -318,7 +318,7 @@ function fallbackCopy(text: string) {
   display: flex;
   gap: var(--hf-s-sm);
   font-size: var(--hf-f-micro);
-  color: rgba(var(--accent-text-rgb), 0.6);
+  color: rgba(var(--accent-text-rgb), 0.85);
 }
 
 .rdn-highlights {
@@ -371,7 +371,7 @@ function fallbackCopy(text: string) {
 
 .rdn-copied {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.6);
+  color: rgba(var(--accent-text-rgb), 0.85);
 }
 
 @media (max-width: 480px) {

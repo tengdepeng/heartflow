@@ -229,7 +229,7 @@ function rowPct(count: number): string {
 }
 .hgp-char b { font-size: var(--hf-f-lg); font-weight: var(--hf-fw-medium); }
 .hgp-char span { font-size: var(--hf-f-micro); color: var(--text-faint); }
-.hgp-char.active { border-color: rgba(var(--accent-rgb), 0.4); background: rgba(var(--accent-rgb), 0.14); }
+.hgp-char.active { border-color: rgba(var(--accent-rgb), 0.85); background: rgba(var(--accent-rgb), 0.14); }
 
 .hgp-radical-grid { display: flex; flex-wrap: wrap; gap: var(--hf-s-xs); margin-bottom: var(--hf-s-sm); }
 .hgp-radical {

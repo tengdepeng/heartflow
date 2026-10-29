@@ -260,7 +260,7 @@ function doDownload(): void {
 
 .mdx-fmt.active {
   color: var(--accent-text);
-  border-color: rgba(var(--accent-rgb), 0.4);
+  border-color: rgba(var(--accent-rgb), 0.85);
   background: rgba(var(--accent-rgb), 0.1);
 }
 

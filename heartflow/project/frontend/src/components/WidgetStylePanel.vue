@@ -58,9 +58,9 @@ function variantOf(kindId: string) {
 }
 
 .wsp-head { margin-bottom: var(--hf-s-md); }
-.wsp-kicker { font-size: var(--hf-f-xs); letter-spacing: 0.12em; color: rgba(var(--accent-rgb), 0.7); }
+.wsp-kicker { font-size: var(--hf-f-xs); letter-spacing: 0.12em; color: rgba(var(--accent-rgb), 0.85); }
 .wsp-title { margin: var(--hf-s-xxs) 0 0; font-size: var(--hf-f-md); font-weight: var(--hf-fw-semibold); }
-.wsp-sub { margin: var(--hf-s-xs) 0 0; font-size: var(--hf-f-xs); color: rgba(var(--accent-rgb), 0.55); }
+.wsp-sub { margin: var(--hf-s-xs) 0 0; font-size: var(--hf-f-xs); color: rgba(var(--accent-rgb), 0.85); }
 
 .wsp-grid {
   display: grid;
@@ -124,7 +124,7 @@ function variantOf(kindId: string) {
   border: none;
   border-radius: var(--hf-r-xs);
   background: var(--hf-overlay-black-7);
-  color: rgba(var(--accent-text-rgb), 0.55);
+  color: rgba(var(--accent-text-rgb), 0.85);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
@@ -137,7 +137,7 @@ function variantOf(kindId: string) {
   align-self: flex-end;
   border: none;
   background: none;
-  color: rgba(var(--accent-text-rgb), 0.5);
+  color: rgba(var(--accent-text-rgb), 0.85);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
@@ -152,7 +152,7 @@ function variantOf(kindId: string) {
   border: 1px solid rgba(var(--accent-rgb), 0.24);
   border-radius: var(--hf-r-sm);
   background: none;
-  color: rgba(var(--accent-text-rgb), 0.7);
+  color: rgba(var(--accent-text-rgb), 0.85);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;

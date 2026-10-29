@@ -265,7 +265,7 @@ function clearBackground(): void {
 .sp-preset.is-on,
 .sp-layout.is-on,
 .sp-tab.is-on {
-  border-color: rgba(var(--accent-rgb), 0.6);
+  border-color: rgba(var(--accent-rgb), 0.85);
   background: rgba(var(--accent-rgb), 0.12);
 }
 .sp-preset-dot {

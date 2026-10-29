@@ -128,7 +128,7 @@ function go(path: string): void {
   text-align: center;
   font-size: var(--hf-f-xs);
   letter-spacing: 0.18em;
-  color: rgba(var(--accent-text-rgb), 0.65);
+  color: rgba(var(--accent-text-rgb), 0.85);
   margin-bottom: var(--hf-s-sm);
 }
 
@@ -221,7 +221,7 @@ function go(path: string): void {
   transition: all var(--hf-motion-md) var(--hf-ease-base);
 }
 .prs-adj-link:hover {
-  border-color: rgba(var(--accent-rgb), 0.45);
+  border-color: rgba(var(--accent-rgb), 0.85);
   background: rgba(var(--accent-rgb), 0.12);
   color: var(--hf-white);
 }

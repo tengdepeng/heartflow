@@ -150,7 +150,7 @@ function onTint(e: Event) {
   transition: all calc(var(--hf-motion-md) - 20ms);
 }
 .cp-geom:hover {
-  border-color: rgba(var(--accent-rgb), 0.4);
+  border-color: rgba(var(--accent-rgb), 0.85);
   background: rgba(var(--accent-rgb), 0.06);
 }
 .cp-geom.active {
@@ -165,7 +165,7 @@ function onTint(e: Event) {
 .cp-label {
   font-size: var(--hf-f-xs);
   letter-spacing: 1px;
-  color: rgba(var(--accent-text-rgb), 0.75);
+  color: rgba(var(--accent-text-rgb), 0.85);
 }
 .cp-import {
   justify-content: center;
@@ -198,7 +198,7 @@ function onTint(e: Event) {
   flex-direction: column;
   gap: var(--hf-s-xs);
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.7);
+  color: rgba(var(--accent-text-rgb), 0.85);
 }
 .cp-label-input input {
   padding: var(--hf-s-sm) var(--hf-s-sm);
@@ -215,7 +215,7 @@ function onTint(e: Event) {
 }
 .cp-hint {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.5);
+  color: rgba(var(--accent-text-rgb), 0.85);
   line-height: 1.5;
 }
 
@@ -234,7 +234,7 @@ function onTint(e: Event) {
   flex-direction: column;
   gap: var(--hf-s-xs);
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.75);
+  color: rgba(var(--accent-text-rgb), 0.85);
 }
 .cp-range-label {
   display: flex;
@@ -259,7 +259,7 @@ function onTint(e: Event) {
   justify-content: space-between;
   gap: var(--hf-s-sm);
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.75);
+  color: rgba(var(--accent-text-rgb), 0.85);
 }
 .cp-color input[type='color'] {
   width: 40px;

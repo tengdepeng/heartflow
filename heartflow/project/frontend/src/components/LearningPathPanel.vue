@@ -254,8 +254,8 @@ onMounted(() => {
 .lpp-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--hf-s-md); margin-bottom: var(--hf-s-md); }
 .lpp-title-wrap { display: flex; flex-direction: column; gap: var(--hf-s-xxs); }
 .lpp-title { font-size: var(--hf-f-sm); letter-spacing: 2px; color: var(--text-high, rgba(232, 224, 216, 0.88)); }
-.lpp-sub { font-size: var(--hf-f-xs); color: rgba(var(--accent-rgb), 0.45); }
-.lpp-tag { font-size: var(--hf-f-xs); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-md); background: rgba(var(--accent-rgb), 0.12); color: rgba(var(--accent-rgb), 0.7); white-space: nowrap; }
+.lpp-sub { font-size: var(--hf-f-xs); color: rgba(var(--accent-rgb), 0.85); }
+.lpp-tag { font-size: var(--hf-f-xs); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-md); background: rgba(var(--accent-rgb), 0.12); color: rgba(var(--accent-rgb), 0.85); white-space: nowrap; }
 
 .lpp-metrics { display: flex; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-lg); }
 .lpp-metric { flex: 1; display: flex; flex-direction: column; align-items: center; gap: var(--hf-s-xxs); padding: var(--hf-s-sm) var(--hf-s-xs); border-radius: var(--hf-r-md); background: var(--bg-surface); }
@@ -263,7 +263,7 @@ onMounted(() => {
 .lpp-metric span { font-size: var(--hf-f-micro); color: rgba(232, 221, 208, 0.4); }
 
 .lpp-block { display: flex; flex-direction: column; gap: var(--hf-s-sm); padding-top: var(--hf-s-md); border-top: 1px solid rgba(var(--accent-rgb), 0.1); }
-.lpp-block-label { font-size: var(--hf-f-xs); letter-spacing: 1px; color: rgba(var(--accent-rgb), 0.5); }
+.lpp-block-label { font-size: var(--hf-f-xs); letter-spacing: 1px; color: rgba(var(--accent-rgb), 0.85); }
 
 .lpp-form { display: flex; flex-direction: column; gap: var(--hf-s-sm); }
 .lpp-form-row { display: flex; gap: var(--hf-s-sm); }
@@ -302,7 +302,7 @@ onMounted(() => {
   border-radius: var(--hf-r-md);
   border: 1px solid var(--border, rgba(255,255,255,0.1));
   background: rgba(var(--accent-rgb), 0.1);
-  color: rgba(var(--accent-rgb), 0.8);
+  color: rgba(var(--accent-rgb), 0.85);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
@@ -344,7 +344,7 @@ onMounted(() => {
 .lpp-gap-head { display: flex; align-items: center; gap: var(--hf-s-sm); }
 .lpp-gap-name { font-size: var(--hf-f-xs); color: var(--text-high, rgba(232, 224, 216, 0.88)); flex: 1; }
 .lpp-gap-level { font-size: var(--hf-f-micro); color: rgba(232, 221, 208, 0.5); }
-.lpp-gap-hours { font-size: var(--hf-f-micro); color: rgba(var(--accent-rgb), 0.6); font-variant-numeric: tabular-nums; }
+.lpp-gap-hours { font-size: var(--hf-f-micro); color: rgba(var(--accent-rgb), 0.85); font-variant-numeric: tabular-nums; }
 .lpp-gap-bar { height: 5px; border-radius: var(--hf-r-pill); background: rgba(255,255,255,0.05); overflow: hidden; }
 .lpp-gap-bar i { display: block; height: 100%; border-radius: var(--hf-r-pill); background: linear-gradient(90deg, #8a9a7a, #c46a5a); }
 .lpp-gen-row { display: flex; gap: var(--hf-s-sm); align-items: center; justify-content: flex-end; margin-top: var(--hf-s-xs); }
@@ -373,7 +373,7 @@ onMounted(() => {
   background: none;
   padding: 0;
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.6);
+  color: rgba(var(--accent-rgb), 0.85);
   cursor: pointer;
   font-family: inherit;
 }

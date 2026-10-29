@@ -549,11 +549,11 @@ onMounted(() => {
 .domain-label {
   font-size: var(--hf-f-md);
   font-weight: var(--hf-fw-regular);
-  color: rgba(var(--accent-text-rgb), 0.7);
+  color: rgba(var(--accent-text-rgb), 0.85);
 }
 .wp-stat-label {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.5);
+  color: rgba(var(--accent-text-rgb), 0.85);
 }
 
 /* ========== 知微珠 ========== */
@@ -621,7 +621,7 @@ onMounted(() => {
   border-color: rgba(var(--accent-rgb), 0.3);
 }
 .wp-input::placeholder {
-  color: rgba(var(--accent-text-rgb), 0.45);
+  color: rgba(var(--accent-text-rgb), 0.85);
 }
 .wp-btn {
   padding: var(--hf-s-sm) var(--hf-s-lg);
@@ -637,7 +637,7 @@ onMounted(() => {
 }
 .wp-btn:hover:not(:disabled) {
   background: rgba(var(--accent-rgb), 0.15);
-  border-color: rgba(var(--accent-rgb), 0.4);
+  border-color: rgba(var(--accent-rgb), 0.85);
 }
 .wp-btn:disabled {
   opacity: 0.3;
@@ -688,7 +688,7 @@ onMounted(() => {
 }
 .answer-domain {
   font-size: var(--hf-f-micro);
-  color: rgba(var(--accent-text-rgb), 0.5);
+  color: rgba(var(--accent-text-rgb), 0.85);
   letter-spacing: 2px;
   display: block;
   margin-bottom: var(--hf-s-xs);
@@ -715,7 +715,7 @@ section {
 }
 section h3 {
   font-size: var(--hf-f-base);
-  color: rgba(var(--accent-text-rgb), 0.6);
+  color: rgba(var(--accent-text-rgb), 0.85);
   margin-bottom: var(--hf-s-sm);
   font-weight: var(--hf-fw-regular);
 }
@@ -872,7 +872,7 @@ section h3 {
 }
 .record-time {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.4);
+  color: rgba(var(--accent-text-rgb), 0.85);
   white-space: nowrap;
 }
 .expand-icon {
@@ -919,7 +919,7 @@ section h3 {
   font-size: var(--hf-f-xs);
 }
 .wp-hist-question {
-  color: rgba(var(--accent-text-rgb), 0.4);
+  color: rgba(var(--accent-text-rgb), 0.85);
 }
 .wp-hist-answer {
   color: var(--accent-text);

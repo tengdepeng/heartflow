@@ -75,7 +75,7 @@ function formatTime(iso: string): string {
 
 .rqw-sub {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.4);
+  color: rgba(var(--accent-text-rgb), 0.85);
   letter-spacing: 1px;
 }
 

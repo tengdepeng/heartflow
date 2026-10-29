@@ -611,7 +611,7 @@ function close() {
 
 .search-result-item.active .search-result-badge {
   border-color: rgba(var(--accent-rgb), 0.15);
-  color: rgba(var(--accent-rgb), 0.6);
+  color: rgba(var(--accent-rgb), 0.85);
 }
 
 .search-no-results {

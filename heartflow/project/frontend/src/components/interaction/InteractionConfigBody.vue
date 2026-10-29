@@ -163,7 +163,7 @@ function removeRule(ruleId: string) {
 .panel-title {
   font-size: var(--hf-f-xs);
   font-weight: var(--hf-fw-medium);
-  color: rgba(var(--accent-text-rgb), 0.5);
+  color: rgba(var(--accent-text-rgb), 0.85);
   letter-spacing: 1px;
   margin-bottom: var(--hf-s-sm);
 }
@@ -181,7 +181,7 @@ function removeRule(ruleId: string) {
   align-items: center;
   gap: var(--hf-s-xs);
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.4);
+  color: rgba(var(--accent-text-rgb), 0.85);
 }
 
 .setting-item input[type="checkbox"] {
@@ -241,7 +241,7 @@ function removeRule(ruleId: string) {
 .rule-name {
   font-size: var(--hf-f-sm);
   font-weight: var(--hf-fw-medium);
-  color: rgba(var(--accent-text-rgb), 0.6);
+  color: rgba(var(--accent-text-rgb), 0.85);
 }
 
 .rule-actions { display: flex; align-items: center; gap: var(--hf-s-xxs); }
@@ -280,7 +280,7 @@ function removeRule(ruleId: string) {
   justify-content: center;
 }
 
-.rule-btn:hover { background: rgba(var(--accent-rgb), 0.08); color: rgba(var(--accent-rgb), 0.5); }
+.rule-btn:hover { background: rgba(var(--accent-rgb), 0.08); color: rgba(var(--accent-rgb), 0.85); }
 .rule-btn-del:hover { color: var(--error); }
 
 .rule-detail {
@@ -360,7 +360,7 @@ function removeRule(ruleId: string) {
 
 .conflict-rule-name {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.4);
+  color: rgba(var(--accent-text-rgb), 0.85);
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-xs);
   background: rgba(var(--accent-rgb), 0.04);

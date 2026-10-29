@@ -579,7 +579,7 @@ onMounted(() => {
 
 .ce-ov-label {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.45);
+  color: rgba(var(--accent-text-rgb), 0.85);
   letter-spacing: 0.5px;
 }
 
@@ -661,7 +661,7 @@ onMounted(() => {
 
 .ce-preview-shape-label {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.4);
+  color: rgba(var(--accent-text-rgb), 0.85);
   letter-spacing: 1px;
 }
 
@@ -892,7 +892,7 @@ onMounted(() => {
 
 .ce-field-label {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.6);
+  color: rgba(var(--accent-text-rgb), 0.85);
   letter-spacing: 0.5px;
   display: flex;
   align-items: center;
@@ -967,7 +967,7 @@ onMounted(() => {
   border-radius: var(--hf-r-md);
   border: 1px solid rgba(var(--accent-rgb), 0.06);
   background: var(--card-bg);
-  color: rgba(var(--accent-text-rgb), 0.45);
+  color: rgba(var(--accent-text-rgb), 0.85);
   cursor: pointer;
   transition: all var(--hf-motion-md);
   font-family: inherit;
@@ -1133,7 +1133,7 @@ onMounted(() => {
 
 .ce-effect-label {
   font-size: var(--hf-f-sm);
-  color: rgba(var(--accent-text-rgb), 0.55);
+  color: rgba(var(--accent-text-rgb), 0.85);
 }
 
 /* 操作按钮 */
@@ -1174,7 +1174,7 @@ onMounted(() => {
   border: 1px solid rgba(var(--accent-rgb), 0.1);
   border-radius: var(--hf-r-md);
   background: transparent;
-  color: rgba(var(--accent-text-rgb), 0.5);
+  color: rgba(var(--accent-text-rgb), 0.85);
   font-size: var(--hf-f-base);
   font-family: inherit;
   cursor: pointer;
@@ -1198,7 +1198,7 @@ onMounted(() => {
 .ce-carriers-title {
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-medium);
-  color: rgba(var(--accent-text-rgb), 0.55);
+  color: rgba(var(--accent-text-rgb), 0.85);
   margin-bottom: var(--hf-s-md);
   display: flex;
   align-items: center;

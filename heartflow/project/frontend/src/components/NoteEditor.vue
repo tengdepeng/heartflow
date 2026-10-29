@@ -511,7 +511,7 @@ function chipStyle(tag: string) {
 
 .tool-btn.active {
   background: rgba(var(--accent-rgb), 0.16);
-  border-color: rgba(var(--accent-rgb), 0.5);
+  border-color: rgba(var(--accent-rgb), 0.85);
   color: var(--accent, #d4a574);
 }
 

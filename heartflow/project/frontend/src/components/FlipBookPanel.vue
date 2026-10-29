@@ -277,7 +277,7 @@ function fallbackCopy(text: string) {
 
 .fbk-sub {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.4);
+  color: rgba(var(--accent-text-rgb), 0.85);
   letter-spacing: 1px;
 }
 
@@ -669,7 +669,7 @@ function fallbackCopy(text: string) {
 
 .fbk-copied {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.6);
+  color: rgba(var(--accent-text-rgb), 0.85);
 }
 
 .fbk-meta {

@@ -115,7 +115,7 @@ function cellTitle(cell: MonthCell): string {
 
 .rcp-sub {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.4);
+  color: rgba(var(--accent-text-rgb), 0.85);
   letter-spacing: 1px;
 }
 
@@ -269,7 +269,7 @@ function cellTitle(cell: MonthCell): string {
 .rcp-best {
   margin: 0;
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.65);
+  color: rgba(var(--accent-text-rgb), 0.85);
   text-align: center;
   letter-spacing: 0.5px;
 }

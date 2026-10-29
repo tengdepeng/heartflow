@@ -445,7 +445,7 @@ const note = computed(() => {
 .vcp-chip.is-active {
   background: rgba(var(--accent-rgb), 0.2);
   color: var(--text-primary, #e8e0d8);
-  border-color: rgba(var(--accent-rgb), 0.5);
+  border-color: rgba(var(--accent-rgb), 0.85);
 }
 
 .vcp-check {

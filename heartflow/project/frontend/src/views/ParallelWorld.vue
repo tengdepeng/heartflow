@@ -1179,7 +1179,7 @@ section {
 /* 脉冲光效 — 可开启状态 */
 .pw-capsule-orb.pulse {
   background: rgba(var(--accent-rgb), 0.1);
-  border-color: rgba(var(--accent-rgb), 0.4);
+  border-color: rgba(var(--accent-rgb), 0.85);
   animation: orb-pulse 2s var(--hf-ease-in-out) infinite;
 }
 
@@ -1449,7 +1449,7 @@ section {
   display: block;
   margin-top: var(--hf-s-xxs);
   font-size: var(--hf-f-micro);
-  color: rgba(var(--accent-text-rgb), 0.6);
+  color: rgba(var(--accent-text-rgb), 0.85);
 }
 
 
@@ -1470,7 +1470,7 @@ section {
 
 .pw-btn:hover {
   background: rgba(var(--accent-rgb), 0.14);
-  border-color: rgba(var(--accent-rgb), 0.4);
+  border-color: rgba(var(--accent-rgb), 0.85);
 }
 
 .pw-btn:active {

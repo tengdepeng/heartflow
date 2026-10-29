@@ -131,7 +131,7 @@ function formatTime(iso: string): string {
 
 .rin-head { display: flex; align-items: flex-start; gap: var(--hf-s-sm); flex-wrap: wrap; }
 .rin-title { font-size: var(--hf-f-md); font-weight: var(--hf-fw-medium); color: rgba(var(--text-primary-rgb), 0.85); letter-spacing: 1px; }
-.rin-sub { font-size: var(--hf-f-xs); color: rgba(var(--accent-rgb), 0.4); letter-spacing: 0.5px; }
+.rin-sub { font-size: var(--hf-f-xs); color: rgba(var(--accent-rgb), 0.85); letter-spacing: 0.5px; }
 
 /* 录入 */
 .rin-add { display: flex; flex-direction: column; gap: var(--hf-s-sm); }
@@ -146,7 +146,7 @@ function formatTime(iso: string): string {
   font-family: inherit;
   box-sizing: border-box;
 }
-.rin-input:focus { outline: none; border-color: rgba(var(--accent-rgb), 0.4); }
+.rin-input:focus { outline: none; border-color: rgba(var(--accent-rgb), 0.85); }
 .rin-textarea {
   width: 100%;
   padding: var(--hf-s-sm);
@@ -160,7 +160,7 @@ function formatTime(iso: string): string {
   resize: vertical;
   box-sizing: border-box;
 }
-.rin-textarea:focus { outline: none; border-color: rgba(var(--accent-rgb), 0.4); }
+.rin-textarea:focus { outline: none; border-color: rgba(var(--accent-rgb), 0.85); }
 .rin-add-row { display: flex; gap: var(--hf-s-sm); }
 .rin-input--sm { flex: 1; min-width: 0; }
 .rin-actions { display: flex; gap: var(--hf-s-sm); flex-wrap: wrap; }
@@ -177,7 +177,7 @@ function formatTime(iso: string): string {
   transition: all var(--hf-motion-md);
   white-space: nowrap;
 }
-.rin-btn:hover:not(:disabled) { background: rgba(var(--accent-rgb), 0.18); border-color: rgba(var(--accent-rgb), 0.45); }
+.rin-btn:hover:not(:disabled) { background: rgba(var(--accent-rgb), 0.18); border-color: rgba(var(--accent-rgb), 0.85); }
 .rin-btn:disabled { opacity: 0.35; cursor: not-allowed; }
 
 /* 列表 */
@@ -206,7 +206,7 @@ function formatTime(iso: string): string {
 .rin-badge { padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-xs); font-size: var(--hf-f-micro); }
 .rin-badge.pending { background: rgba(var(--accent-rgb), 0.14); color: var(--accent); }
 .rin-badge.read { background: rgba(var(--text-primary-rgb), 0.12); color: rgba(var(--text-primary-rgb), 0.5); }
-.rin-tags { color: rgba(var(--accent-rgb), 0.55); }
+.rin-tags { color: rgba(var(--accent-rgb), 0.85); }
 
 .rin-item-side { display: flex; align-items: center; gap: var(--hf-s-sm); flex-wrap: wrap; }
 .rin-link { border: none; background: transparent; color: var(--accent); font-size: var(--hf-f-xs); font-family: inherit; cursor: pointer; padding: var(--hf-s-xs) var(--hf-s-xs); border-radius: var(--hf-r-xs); white-space: nowrap; }

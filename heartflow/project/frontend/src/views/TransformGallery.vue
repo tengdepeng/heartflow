@@ -466,12 +466,12 @@ function remove(id: string) {
 }
 .tg-btn-new:hover {
   background: rgba(var(--accent-rgb), 0.18);
-  border-color: rgba(var(--accent-rgb), 0.45);
+  border-color: rgba(var(--accent-rgb), 0.85);
 }
 
 .tg-summary {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.5);
+  color: rgba(var(--accent-text-rgb), 0.85);
   letter-spacing: 0.5px;
   margin-top: var(--hf-s-md);
 }
@@ -499,7 +499,7 @@ function remove(id: string) {
 }
 .tg-stat-label {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.4);
+  color: rgba(var(--accent-text-rgb), 0.85);
   letter-spacing: 0.5px;
 }
 .tg-stat-value {
@@ -518,7 +518,7 @@ function remove(id: string) {
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-medium);
   margin-bottom: var(--hf-s-sm);
-  color: rgba(var(--accent-text-rgb), 0.6);
+  color: rgba(var(--accent-text-rgb), 0.85);
   letter-spacing: 1px;
 }
 .tg-type-section {
@@ -662,7 +662,7 @@ function remove(id: string) {
 }
 .record-duration {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.45);
+  color: rgba(var(--accent-text-rgb), 0.85);
 }
 .tg-record-date {
   font-size: var(--hf-f-xs);
@@ -702,7 +702,7 @@ function remove(id: string) {
 }
 .modal-hint {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.4);
+  color: rgba(var(--accent-text-rgb), 0.85);
   margin-top: -8px;
 }
 .form-group {
@@ -712,7 +712,7 @@ function remove(id: string) {
 }
 .form-label {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.5);
+  color: rgba(var(--accent-text-rgb), 0.85);
 }
 .form-input {
   padding: var(--hf-s-sm);
@@ -748,7 +748,7 @@ input[type="number"].duration-input::-webkit-outer-spin-button {
 }
 .duration-unit {
   font-size: var(--hf-f-sm);
-  color: rgba(var(--accent-text-rgb), 0.4);
+  color: rgba(var(--accent-text-rgb), 0.85);
 }
 
 .type-pick {
@@ -764,7 +764,7 @@ input[type="number"].duration-input::-webkit-outer-spin-button {
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   background: transparent;
-  color: rgba(var(--accent-text-rgb), 0.45);
+  color: rgba(var(--accent-text-rgb), 0.85);
   font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;
@@ -795,14 +795,14 @@ input[type="number"].duration-input::-webkit-outer-spin-button {
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
   background: transparent;
-  color: rgba(var(--accent-text-rgb), 0.5);
+  color: rgba(var(--accent-text-rgb), 0.85);
   font-family: inherit;
   cursor: pointer;
   transition: all var(--hf-motion-md);
 }
 .tg-btn-cancel:hover {
   background: var(--card-bg);
-  color: rgba(var(--accent-text-rgb), 0.7);
+  color: rgba(var(--accent-text-rgb), 0.85);
 }
 .tg-btn-save {
   padding: var(--hf-s-sm) var(--hf-s-lg);
@@ -854,7 +854,7 @@ input[type="number"].duration-input::-webkit-outer-spin-button {
 .cocoon-driving { font-size: var(--hf-f-xs); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-xs); }
 .cocoon-depth,
 .cocoon-texture,
-.cocoon-related { font-size: var(--hf-f-xs); color: rgba(var(--accent-rgb), 0.4); }
+.cocoon-related { font-size: var(--hf-f-xs); color: rgba(var(--accent-rgb), 0.85); }
 .cocoon-date { font-size: var(--hf-f-xs); color: rgba(var(--accent-rgb), 0.3); margin-top: var(--hf-s-xs); }
 /* 已迁共享 EmptyState */
 
@@ -883,7 +883,7 @@ input[type="number"].duration-input::-webkit-outer-spin-button {
 .tg-controls { display: flex; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-xl); }
 .tg-search-input { flex: 1; padding: var(--hf-s-sm) var(--hf-s-md); border: 1px solid rgba(var(--accent-rgb), 0.12); border-radius: var(--hf-r-sm); background: var(--card-bg); color: var(--text-primary); font-size: var(--hf-f-sm); font-family: inherit; outline: none; }
 .tg-search-input:focus { border-color: rgba(var(--accent-rgb), 0.3); }
-.tg-sort-select { padding: var(--hf-s-sm) var(--hf-s-md); border: 1px solid rgba(var(--accent-rgb), 0.12); border-radius: var(--hf-r-sm); background: var(--card-bg); color: rgba(var(--accent-rgb), 0.6); font-size: var(--hf-f-xs); font-family: inherit; outline: none; cursor: pointer; }
+.tg-sort-select { padding: var(--hf-s-sm) var(--hf-s-md); border: 1px solid rgba(var(--accent-rgb), 0.12); border-radius: var(--hf-r-sm); background: var(--card-bg); color: rgba(var(--accent-rgb), 0.85); font-size: var(--hf-f-xs); font-family: inherit; outline: none; cursor: pointer; }
 .tg-sort-select:focus { border-color: rgba(var(--accent-rgb), 0.3); }
 .tg-distribution { margin-bottom: var(--hf-s-2xl); padding: var(--hf-s-lg); border-radius: var(--hf-r-md); background: var(--card-bg); border: 1px solid rgba(var(--accent-rgb), 0.08); }
 .tg-dist-row { display: flex; align-items: center; gap: var(--hf-s-sm); padding: var(--hf-s-xs) 0; font-size: var(--hf-f-sm); }

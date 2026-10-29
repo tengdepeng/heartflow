@@ -135,7 +135,7 @@ function removeRelation(id: string) {
   margin-bottom: var(--hf-s-xs); font-size: var(--hf-f-sm); color: rgba(var(--text-primary-rgb), 0.78);
 }
 .re-rel-icon { font-size: var(--hf-icon-sm); }
-.re-rel-label { font-size: var(--hf-f-xs); color: rgba(var(--accent-rgb), 0.5); }
+.re-rel-label { font-size: var(--hf-f-xs); color: rgba(var(--accent-rgb), 0.85); }
 .re-rel-arrow { color: var(--text-secondary); margin: 0 var(--hf-s-xs); }
 .re-rel-target { flex: 1; }
 .re-rel-desc { font-size: var(--hf-f-xs); color: rgba(var(--accent-rgb), 0.35); }

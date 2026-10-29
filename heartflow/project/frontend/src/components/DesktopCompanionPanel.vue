@@ -329,7 +329,7 @@ onMounted(() => companion.tickDaily())
   transition: all var(--hf-motion-lg) var(--hf-ease-base);
 }
 .dcp-act:hover {
-  border-color: rgba(var(--accent-rgb), 0.4);
+  border-color: rgba(var(--accent-rgb), 0.85);
   color: var(--text-primary, #e8e0d8);
   transform: translateY(-1px);
 }

@@ -407,7 +407,7 @@ const resultTableColumns: string[] = ['date', 'domain', 'duration', 'score']
   background: rgba(var(--accent-rgb), 0.08); color: var(--text-primary, #e8e0d8); font-size: var(--hf-f-xs); cursor: pointer;
   transition: all var(--hf-motion-md) var(--hf-ease-base);
 }
-.tpp-btn--primary { background: rgba(var(--accent-rgb), 0.22); border-color: rgba(var(--accent-rgb), 0.55); }
+.tpp-btn--primary { background: rgba(var(--accent-rgb), 0.22); border-color: rgba(var(--accent-rgb), 0.85); }
 .tpp-btn:hover { background: rgba(var(--accent-rgb), 0.3); }
 .tpp-run-hint { font-size: var(--hf-f-xs); color: var(--text-secondary, rgba(var(--text-primary-rgb), 0.55)); }
 

@@ -514,7 +514,7 @@ function formatTime(iso:string):string {
 .header-kicker {
   text-align: center;
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-rgb), 0.5);
+  color: rgba(var(--accent-rgb), 0.85);
   letter-spacing: 3px;
   margin: 0 0 var(--hf-s-xs);
 }
@@ -728,7 +728,7 @@ section h3 {
 .bw-sutra-card:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 1px;
-  border-left-color: rgba(var(--accent-rgb), 0.5);
+  border-left-color: rgba(var(--accent-rgb), 0.85);
 }
 .bw-sutra-card.bw-reading {
   background: rgba(var(--accent-rgb), 0.06);
@@ -775,7 +775,7 @@ section h3 {
 }
 .bw-note-dialog-title {
   font-size: var(--hf-f-base); font-weight: var(--hf-fw-medium); margin: 0 0 var(--hf-s-md);
-  color: rgba(var(--accent-rgb), 0.7);
+  color: rgba(var(--accent-rgb), 0.85);
 }
 .bw-note-actions { display: flex; gap: var(--hf-s-sm); justify-content: flex-end; }
 

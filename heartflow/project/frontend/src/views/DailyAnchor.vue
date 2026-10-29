@@ -1404,7 +1404,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
   background: rgba(var(--accent-rgb), 0.06);
   text-shadow: 0 0 4px rgba(var(--accent-rgb), 0.08);
 }
-.pool-btn.can:hover { background: rgba(var(--accent-rgb), 0.14); border-color: rgba(var(--accent-rgb), 0.4); }
+.pool-btn.can:hover { background: rgba(var(--accent-rgb), 0.14); border-color: rgba(var(--accent-rgb), 0.85); }
 
 .pool-btn.float {
   border-color: rgba(var(--text-primary-rgb), 0.08);
@@ -1649,7 +1649,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
 }
 
 .anchor-card.prio-can:hover {
-  border-left-color: rgba(var(--accent-rgb), 0.55);
+  border-left-color: rgba(var(--accent-rgb), 0.85);
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12), 0 0 16px rgba(var(--accent-rgb), 0.06);
 }
 
@@ -2059,7 +2059,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
 
 .crs-item:hover {
   background: rgba(var(--bg-card-hover-rgb), 0.5);
-  border-left-color: rgba(var(--accent-rgb), 0.5);
+  border-left-color: rgba(var(--accent-rgb), 0.85);
   transform: translateX(2px);
 }
 
@@ -2189,7 +2189,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
   font-size: var(--hf-f-xs);
   font-weight: var(--hf-fw-medium);
   letter-spacing: 0.5px;
-  color: rgba(var(--accent-text-rgb), 0.6);
+  color: rgba(var(--accent-text-rgb), 0.85);
 }
 
 .journal-anchor-text {
@@ -2260,7 +2260,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.2);
   background: rgba(var(--accent-rgb), 0.1);
-  color: rgba(var(--accent-text-rgb), 0.8);
+  color: rgba(var(--accent-text-rgb), 0.85);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
@@ -2292,7 +2292,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
 }
 
 .anchor-action--journal:hover {
-  color: rgba(var(--accent-text-rgb), 0.7);
+  color: rgba(var(--accent-text-rgb), 0.85);
   border-color: rgba(var(--accent-rgb), 0.15);
   background: rgba(var(--accent-rgb), 0.08);
 }
@@ -2765,7 +2765,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
 }
 
 .batch-checkbox:hover {
-  border-color: rgba(var(--accent-rgb), 0.5);
+  border-color: rgba(var(--accent-rgb), 0.85);
   background: rgba(var(--accent-rgb), 0.06);
 }
 

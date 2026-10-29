@@ -1905,7 +1905,7 @@ const restTips: RestTip[] = [
   color: var(--text-high, var(--text-primary)); font-size: var(--hf-f-sm);
   font-family: inherit; outline: none;
 }
-.hf-input-title:focus { border-color: rgba(var(--accent-rgb), 0.4); }
+.hf-input-title:focus { border-color: rgba(var(--accent-rgb), 0.85); }
 .hf-input-min {
   width: 72px; padding: var(--hf-s-sm) var(--hf-s-sm); border-radius: var(--hf-r-sm);
   background: var(--hf-overlay-white-2);

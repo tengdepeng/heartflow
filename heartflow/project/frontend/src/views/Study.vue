@@ -774,7 +774,7 @@ function toggleArchive(note: Note) {
 }
 
 .filter-chip:hover {
-  color: rgba(var(--accent-text-rgb), 0.55);
+  color: rgba(var(--accent-text-rgb), 0.85);
   border-color: rgba(var(--accent-rgb), 0.15);
 }
 
@@ -860,7 +860,7 @@ function toggleArchive(note: Note) {
 
 .book-excerpt {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.4);
+  color: rgba(var(--accent-text-rgb), 0.85);
   line-height: 1.5;
   flex: 1;
 }
@@ -870,7 +870,7 @@ function toggleArchive(note: Note) {
   justify-content: space-between;
   align-items: center;
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.55);
+  color: rgba(var(--accent-text-rgb), 0.85);
 }
 
 .book-tags {
@@ -949,7 +949,7 @@ function toggleArchive(note: Note) {
 .archive-toggle.active {
   background: rgba(var(--accent-rgb), 0.18);
   color: var(--accent-text);
-  border-color: rgba(var(--accent-rgb), 0.4);
+  border-color: rgba(var(--accent-rgb), 0.85);
 }
 
 
@@ -979,7 +979,7 @@ function toggleArchive(note: Note) {
 
 .confirm-card p {
   font-size: var(--hf-f-base);
-  color: rgba(var(--accent-text-rgb), 0.6);
+  color: rgba(var(--accent-text-rgb), 0.85);
   margin-bottom: var(--hf-s-lg);
 }
 
@@ -1001,7 +1001,7 @@ function toggleArchive(note: Note) {
 .st-btn-cancel {
   border: 1px solid rgba(var(--accent-rgb), 0.1);
   background: transparent;
-  color: rgba(var(--accent-text-rgb), 0.4);
+  color: rgba(var(--accent-text-rgb), 0.85);
 }
 .st-btn-cancel:hover { background: rgba(var(--accent-rgb), 0.06); }
 
@@ -1070,7 +1070,7 @@ function toggleArchive(note: Note) {
 .cloud-tag {
   border: none;
   background: transparent;
-  color: rgba(var(--accent-text-rgb), 0.5);
+  color: rgba(var(--accent-text-rgb), 0.85);
   font-family: inherit;
   cursor: pointer;
   padding: 0;
@@ -1199,7 +1199,7 @@ function toggleArchive(note: Note) {
 .recall-content {
   font-size: var(--hf-f-sm);
   line-height: 1.6;
-  color: rgba(var(--accent-text-rgb), 0.5);
+  color: rgba(var(--accent-text-rgb), 0.85);
   white-space: pre-wrap;
   word-break: break-word;
   margin: 0 0 var(--hf-s-md);
@@ -1230,7 +1230,7 @@ function toggleArchive(note: Note) {
   padding: var(--hf-s-xxs) var(--hf-s-xs);
   border-radius: var(--hf-r-xs);
   background: rgba(var(--accent-rgb), 0.08);
-  color: rgba(var(--accent-text-rgb), 0.5);
+  color: rgba(var(--accent-text-rgb), 0.85);
 }
 
 .recall-actions {
@@ -1251,7 +1251,7 @@ function toggleArchive(note: Note) {
   font-size: var(--hf-f-xs);
   font-weight: var(--hf-fw-semibold);
   letter-spacing: 0.5px;
-  color: rgba(var(--accent-text-rgb), 0.6);
+  color: rgba(var(--accent-text-rgb), 0.85);
 }
 .recall-links-empty {
   margin: 0;
@@ -1268,7 +1268,7 @@ function toggleArchive(note: Note) {
   transition: all var(--hf-motion-md);
   border: 1px solid rgba(var(--accent-rgb), 0.1);
   background: transparent;
-  color: rgba(var(--accent-text-rgb), 0.45);
+  color: rgba(var(--accent-text-rgb), 0.85);
 }
 
 .recall-btn:hover {
@@ -1312,7 +1312,7 @@ function toggleArchive(note: Note) {
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-semibold);
   letter-spacing: 2px;
-  color: rgba(var(--accent-text-rgb), 0.7);
+  color: rgba(var(--accent-text-rgb), 0.85);
 }
 
 .serendipity-hint {
@@ -1327,7 +1327,7 @@ function toggleArchive(note: Note) {
   border-radius: 50%;
   border: 1px solid rgba(var(--accent-rgb), 0.12);
   background: transparent;
-  color: rgba(var(--accent-text-rgb), 0.4);
+  color: rgba(var(--accent-text-rgb), 0.85);
   font-size: var(--hf-f-md);
   font-family: inherit;
   cursor: pointer;
@@ -1389,7 +1389,7 @@ function toggleArchive(note: Note) {
   margin: 0;
   font-size: var(--hf-f-sm);
   font-weight: var(--hf-fw-semibold);
-  color: rgba(var(--accent-text-rgb), 0.75);
+  color: rgba(var(--accent-text-rgb), 0.85);
   line-height: 1.3;
   display: -webkit-box;
   -webkit-line-clamp: 1;
@@ -1450,7 +1450,7 @@ function toggleArchive(note: Note) {
   margin: 0 0 var(--hf-s-md);
   font-size: var(--hf-f-base);
   letter-spacing: 2px;
-  color: rgba(var(--accent-text-rgb), 0.6);
+  color: rgba(var(--accent-text-rgb), 0.85);
 }
 .climate-empty {
   margin: 0;
@@ -1473,7 +1473,7 @@ function toggleArchive(note: Note) {
 }
 .climate-room {
   flex: 0 0 72px;
-  color: rgba(var(--accent-text-rgb), 0.75);
+  color: rgba(var(--accent-text-rgb), 0.85);
 }
 .climate-signal {
   color: rgba(var(--accent-text-rgb), 0.9);

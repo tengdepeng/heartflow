@@ -200,7 +200,7 @@ function toggle(e: HanziEntry) {
 <style scoped>
 .hz-panel { padding: var(--hf-s-lg); border-radius: var(--hf-r-md); background: var(--bg-card); border: 1px solid rgba(var(--accent-rgb), 0.08); }
 .hz-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--hf-s-md); }
-.hz-title { font-size: var(--hf-f-base); letter-spacing: 2px; color: rgba(var(--accent-rgb), 0.75); }
+.hz-title { font-size: var(--hf-f-base); letter-spacing: 2px; color: rgba(var(--accent-rgb), 0.85); }
 .hz-count { font-size: var(--hf-f-xs); opacity: 0.45; }
 
 .hz-modes { display: flex; gap: var(--hf-s-xs); margin-bottom: var(--hf-s-md); flex-wrap: wrap; }
@@ -211,14 +211,14 @@ function toggle(e: HanziEntry) {
    padding: var(--hf-s-xxs) var(--hf-s-md); border-radius: var(--hf-r-pill); border: 1px solid rgba(255,255,255,0.14); background: transparent; color: inherit; font-size: var(--hf-f-xs); cursor: pointer; 
   min-height: var(--hf-ctrl-mini);
 }
-.hz-mode.on { background: rgba(var(--accent-rgb), 0.22); border-color: rgba(var(--accent-rgb), 0.5); }
+.hz-mode.on { background: rgba(var(--accent-rgb), 0.22); border-color: rgba(var(--accent-rgb), 0.85); }
 
 .hz-inputbox { margin-bottom: var(--hf-s-md); }
 .hz-input { width: 100%; padding: var(--hf-s-sm) var(--hf-s-md); border-radius: var(--hf-r-md); border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.04); color: inherit; font-size: var(--hf-f-sm); }
 
 .hz-ox { display: flex; flex-wrap: wrap; gap: var(--hf-s-xs); margin-bottom: var(--hf-s-md); }
 .hz-o { padding: var(--hf-s-xs) var(--hf-s-sm); border-radius: var(--hf-r-pill); border: 1px solid rgba(255,255,255,0.1); background: transparent; color: inherit; font-size: var(--hf-f-sm); cursor: pointer; }
-.hz-o.on { background: rgba(var(--accent-rgb), 0.2); border-color: rgba(var(--accent-rgb), 0.5); }
+.hz-o.on { background: rgba(var(--accent-rgb), 0.2); border-color: rgba(var(--accent-rgb), 0.85); }
 .hz-o-c { font-size: var(--hf-f-micro); opacity: 0.5; margin-left: var(--hf-s-xxs); }
 
 .hz-stroke { margin-bottom: var(--hf-s-md); }
@@ -237,7 +237,7 @@ function toggle(e: HanziEntry) {
 /* 拼音组内卡片：按钮态、单行紧凑，聚焦/选中态明确 */
 .hz-card-btn { width: 100%; text-align: left; font: inherit; color: inherit; }
 .hz-card-btn .hz-info { display: flex; flex-direction: column; gap: var(--hf-s-xxs); }
-.hz-card-btn.on { border-color: rgba(var(--accent-rgb), 0.5); background: rgba(var(--accent-rgb), 0.1); }
+.hz-card-btn.on { border-color: rgba(var(--accent-rgb), 0.85); background: rgba(var(--accent-rgb), 0.1); }
 /* 单字组视觉减重，避免前缀查询时一堆单字组刷屏 */
 .hz-card-btn.solo { padding: var(--hf-s-xs) var(--hf-s-sm); }
 .hz-card-btn.solo .hz-char { font-size: var(--hf-f-xl); width: 34px; }
@@ -256,6 +256,6 @@ function toggle(e: HanziEntry) {
 
 .hz-detail { margin-top: var(--hf-s-md); padding: var(--hf-s-md); border-radius: var(--hf-r-md); border: 1px solid rgba(var(--accent-rgb), 0.15); background: rgba(var(--accent-rgb), 0.05); }
 .hz-detail-char { font-size: var(--hf-f-4xl); color: #e8dcc8; }
-.hz-detail-py { font-size: var(--hf-f-base); color: rgba(var(--accent-rgb), 0.8); margin-left: var(--hf-s-sm); }
+.hz-detail-py { font-size: var(--hf-f-base); color: rgba(var(--accent-rgb), 0.85); margin-left: var(--hf-s-sm); }
 .hz-detail-line { margin: var(--hf-s-xs) 0; font-size: var(--hf-f-sm); line-height: 1.8; opacity: 0.8; }
 </style>

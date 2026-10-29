@@ -259,7 +259,7 @@ onMounted(() => {
 .msr-climate-room {
   font-size: var(--hf-f-xs);
   font-weight: var(--hf-fw-medium);
-  color: rgba(var(--accent-text-rgb), 0.7);
+  color: rgba(var(--accent-text-rgb), 0.85);
   flex-shrink: 0;
 }
 .msr-climate-signal {
@@ -303,7 +303,7 @@ onMounted(() => {
   background: rgba(196, 160, 184, 0.12);
 }
 .msr-reflect-role.user {
-  color: rgba(var(--accent-text-rgb), 0.7);
+  color: rgba(var(--accent-text-rgb), 0.85);
   background: rgba(var(--accent-rgb), 0.1);
 }
 .msr-reflect-text {

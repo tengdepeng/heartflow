@@ -431,7 +431,7 @@ section h3 { font-size: var(--hf-f-base); opacity: 0.7; margin-bottom: var(--hf-
 .timer-label { display: flex; align-items: center; gap: var(--hf-s-xs); margin-left: auto; font-size: var(--hf-f-xs); opacity: 0.6; }
 .timer-icon { font-size: var(--hf-icon-micro); }
 .timer-input { width: 44px; padding: var(--hf-s-xs) var(--hf-s-xs); border-radius: var(--hf-r-xs); border: 1px solid rgba(var(--accent-rgb), 0.1); background: rgba(var(--accent-rgb), 0.04); color: inherit; font-size: var(--hf-f-xs); font-family: inherit; text-align: center; outline: none; }
-.timer-input:focus { border-color: rgba(var(--accent-rgb), 0.4); }
+.timer-input:focus { border-color: rgba(var(--accent-rgb), 0.85); }
 .timer-unit { white-space: nowrap; font-size: var(--hf-f-xs); }
 
 /* ===== Rules ===== */

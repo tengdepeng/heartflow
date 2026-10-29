@@ -138,7 +138,7 @@ const { entranceRef, entranceClass } = useViewEntrance()
   display: flex;
   align-items: center;
   gap: var(--hf-s-sm);
-  color: rgba(var(--accent-text-rgb), 0.5);
+  color: rgba(var(--accent-text-rgb), 0.85);
 }
 
 .crystal-orn-line {
@@ -164,7 +164,7 @@ const { entranceRef, entranceClass } = useViewEntrance()
 .crystal-colophon-text {
   font-size: var(--hf-f-xs);
   letter-spacing: 4px;
-  color: rgba(var(--accent-text-rgb), 0.4);
+  color: rgba(var(--accent-text-rgb), 0.85);
   margin: 0;
 }
 </style>

@@ -2434,7 +2434,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
 }
 .lod-badge-dot {
   background: rgba(var(--accent-rgb), 0.1);
-  color: rgba(var(--accent-text-rgb), 0.6);
+  color: rgba(var(--accent-text-rgb), 0.85);
   border: 1px solid rgba(var(--accent-rgb), 0.15);
 }
 .lod-badge-blur {
@@ -2589,7 +2589,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   text-align: center;
   padding: var(--hf-s-xs) var(--hf-s-lg);
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.5);
+  color: rgba(var(--accent-text-rgb), 0.85);
   margin-bottom: var(--hf-s-xs);
   display: flex;
   align-items: center;
@@ -3033,7 +3033,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   color: var(--text-bright);
 }
 .toggle-btn.active {
-  border-color: rgba(var(--accent-rgb), 0.4);
+  border-color: rgba(var(--accent-rgb), 0.85);
   background: rgba(var(--accent-rgb), 0.1);
   color: rgba(var(--text-primary-rgb), 0.9);
 }
@@ -3655,7 +3655,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
 }
 .fa-icon {
   font-size: var(--hf-icon-md);
-  color: rgba(var(--accent-text-rgb), 0.6);
+  color: rgba(var(--accent-text-rgb), 0.85);
   line-height: 1.4;
 }
 .fa-body { flex: 1; }
@@ -3733,7 +3733,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   cursor: pointer; transition: all var(--hf-motion-sm);
 }
 .sc-opt:hover { background: var(--hf-overlay-white-6); color: var(--fg, #c4c4c4); }
-.sc-opt.is-sel { background: rgba(var(--accent-rgb), 0.18); border-color: rgba(var(--accent-rgb), 0.4); color: #e0c89a; }
+.sc-opt.is-sel { background: rgba(var(--accent-rgb), 0.18); border-color: rgba(var(--accent-rgb), 0.85); color: #e0c89a; }
 .sc-actions { display: flex; gap: var(--hf-s-sm); margin-top: var(--hf-s-lg); justify-content: flex-end; }
 .sc-submit { padding: var(--hf-s-sm) var(--hf-s-lg); border-radius: var(--hf-r-md); background: rgba(var(--accent-rgb), 0.22); border: 1px solid rgba(var(--accent-rgb), 0.4); color: #e0c89a; font-size: var(--hf-f-sm); cursor: pointer; }
 .sc-submit:hover { background: rgba(var(--accent-rgb), 0.32); }

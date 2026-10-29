@@ -632,7 +632,7 @@ onUnmounted(() => {
 }
 .hr-import__text:focus {
   outline: none;
-  border-color: rgba(var(--accent-rgb), 0.4);
+  border-color: rgba(var(--accent-rgb), 0.85);
 }
 .hr-import__actions {
   display: flex;

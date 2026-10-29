@@ -342,7 +342,7 @@ function remove(id: string) {
   font-family: inherit;
   cursor: pointer;
 }
-.ex-zones-toggle:hover { color: var(--accent); border-color: rgba(var(--accent-rgb), 0.45); }
+.ex-zones-toggle:hover { color: var(--accent); border-color: rgba(var(--accent-rgb), 0.85); }
 .ex-zones-body {
   margin-top: var(--hf-s-sm);
   padding: var(--hf-s-sm) var(--hf-s-md);

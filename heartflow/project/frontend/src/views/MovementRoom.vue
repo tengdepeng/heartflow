@@ -316,7 +316,7 @@ section {
 section h3 {
   font-size: var(--hf-f-sm);
   font-weight: var(--hf-fw-regular);
-  color: rgba(var(--accent-text-rgb), 0.55);
+  color: rgba(var(--accent-text-rgb), 0.85);
   letter-spacing: 2px;
   margin-bottom: var(--hf-s-sm);
 }
@@ -462,7 +462,7 @@ section h3 {
 }
 .mv-moment-label {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.45);
+  color: rgba(var(--accent-text-rgb), 0.85);
 }
 .mv-btn {
   padding: var(--hf-s-sm) var(--hf-s-md);
@@ -513,7 +513,7 @@ section h3 {
 }
 .mv-stat-label {
   font-size: var(--hf-f-micro);
-  color: rgba(var(--accent-text-rgb), 0.4);
+  color: rgba(var(--accent-text-rgb), 0.85);
   margin-top: var(--hf-s-xxs);
   display: block;
   letter-spacing: 1px;
@@ -533,7 +533,7 @@ section h3 {
 }
 .mv-type-label {
   width: 80px;
-  color: rgba(var(--accent-text-rgb), 0.6);
+  color: rgba(var(--accent-text-rgb), 0.85);
   flex-shrink: 0;
 }
 .mv-type-bar {
@@ -560,7 +560,7 @@ section h3 {
 .mv-type-pct {
   width: 40px;
   text-align: right;
-  color: rgba(var(--accent-text-rgb), 0.4);
+  color: rgba(var(--accent-text-rgb), 0.85);
   font-size: var(--hf-f-xs);
   flex-shrink: 0;
 }
@@ -600,7 +600,7 @@ section h3 {
   font-size: var(--hf-f-sm);
   font-weight: var(--hf-fw-medium);
   display: block;
-  color: rgba(var(--accent-text-rgb), 0.8);
+  color: rgba(var(--accent-text-rgb), 0.85);
 }
 .mv-move-date {
   font-size: var(--hf-f-xs);
@@ -608,7 +608,7 @@ section h3 {
 }
 .mv-moment-badge {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.5);
+  color: rgba(var(--accent-text-rgb), 0.85);
   white-space: nowrap;
   flex-shrink: 0;
 }
@@ -644,12 +644,12 @@ section h3 {
 }
 .mv-move-detail {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.4);
+  color: rgba(var(--accent-text-rgb), 0.85);
 }
 .mv-move-note {
   font-size: var(--hf-f-xs);
   line-height: 1.5;
-  color: rgba(var(--accent-text-rgb), 0.5);
+  color: rgba(var(--accent-text-rgb), 0.85);
   margin: var(--hf-s-xs) 0 0;
   width: 100%;
 }
@@ -710,7 +710,7 @@ section h3 {
   border-radius: var(--hf-r-xs);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   background: transparent;
-  color: rgba(var(--accent-text-rgb), 0.45);
+  color: rgba(var(--accent-text-rgb), 0.85);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
@@ -727,7 +727,7 @@ section h3 {
   border-radius: var(--hf-r-xs);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   background: transparent;
-  color: rgba(var(--accent-text-rgb), 0.45);
+  color: rgba(var(--accent-text-rgb), 0.85);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;

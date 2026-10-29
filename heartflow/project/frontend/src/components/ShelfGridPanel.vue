@@ -294,7 +294,7 @@ function openReading(b: Book): void {
 
 .sgp-stat {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.5);
+  color: rgba(var(--accent-text-rgb), 0.85);
   white-space: nowrap;
 }
 
@@ -321,7 +321,7 @@ function openReading(b: Book): void {
 
 .sgp-sec-count {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.5);
+  color: rgba(var(--accent-text-rgb), 0.85);
 }
 
 .sgp-empty {
@@ -505,13 +505,13 @@ function openReading(b: Book): void {
 
 .sgp-tag-input:focus {
   outline: none;
-  border-color: rgba(var(--accent-rgb), 0.5);
+  border-color: rgba(var(--accent-rgb), 0.85);
 }
 
 .sgp-tag-add {
   border: 1px dashed rgba(var(--accent-rgb), 0.35);
   background: transparent;
-  color: rgba(var(--accent-text-rgb), 0.6);
+  color: rgba(var(--accent-text-rgb), 0.85);
   cursor: pointer;
   font-size: var(--hf-f-xs);
   line-height: 1;
@@ -520,7 +520,7 @@ function openReading(b: Book): void {
 }
 
 .sgp-tag-add:hover {
-  border-color: rgba(var(--accent-rgb), 0.6);
+  border-color: rgba(var(--accent-rgb), 0.85);
   color: var(--accent-text);
 }
 
@@ -538,7 +538,7 @@ function openReading(b: Book): void {
 
 .sgp-tag-quick:hover:not(:disabled) {
   background: rgba(var(--accent-rgb), 0.18);
-  border-color: rgba(var(--accent-rgb), 0.5);
+  border-color: rgba(var(--accent-rgb), 0.85);
 }
 
 .sgp-tag-quick:disabled {
@@ -581,7 +581,7 @@ function openReading(b: Book): void {
 
 .sgp-read:hover {
   background: rgba(var(--accent-rgb), 0.2);
-  border-color: rgba(var(--accent-rgb), 0.45);
+  border-color: rgba(var(--accent-rgb), 0.85);
 }
 
 .sgp-hidden-note {

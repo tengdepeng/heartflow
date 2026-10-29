@@ -218,7 +218,7 @@ onMounted(renderToCanvas)
 .studio-tab.is-active {
   background: rgba(var(--accent-rgb), 0.18);
   color: var(--text-primary, #e8e0d8);
-  border-color: rgba(var(--accent-rgb), 0.5);
+  border-color: rgba(var(--accent-rgb), 0.85);
 }
 
 .studio-control {
@@ -253,7 +253,7 @@ onMounted(renderToCanvas)
 
 .studio-control__textarea:focus {
   outline: none;
-  border-color: rgba(var(--accent-rgb), 0.55);
+  border-color: rgba(var(--accent-rgb), 0.85);
 }
 
 .studio-control__actions {
@@ -275,7 +275,7 @@ onMounted(renderToCanvas)
 
 .studio-btn--primary {
   background: rgba(var(--accent-rgb), 0.22);
-  border-color: rgba(var(--accent-rgb), 0.55);
+  border-color: rgba(var(--accent-rgb), 0.85);
 }
 
 .studio-btn:hover {

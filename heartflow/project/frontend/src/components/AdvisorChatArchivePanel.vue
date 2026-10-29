@@ -103,7 +103,7 @@ const tierColor = computed(() => {
   background: var(--hf-overlay-black-6);
 }
 .dap-stat-n { font-size: var(--hf-f-md); font-weight: var(--hf-fw-semibold); color: var(--accent); }
-.dap-stat-l { font-size: var(--hf-f-micro); color: rgba(var(--accent-rgb), 0.5); }
+.dap-stat-l { font-size: var(--hf-f-micro); color: rgba(var(--accent-rgb), 0.85); }
 
 .dap-affinity { margin-bottom: var(--hf-s-sm); }
 .dap-affinity-row {

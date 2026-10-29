@@ -854,7 +854,7 @@ header {
 }
 .tt-era {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.5);
+  color: rgba(var(--accent-text-rgb), 0.85);
   margin-top: var(--hf-s-xxs);
 }
 .tt-detail {

@@ -401,7 +401,7 @@ onUnmounted(stopReplay)
   border-radius: var(--hf-r-sm);
   background: var(--bg-card, rgba(var(--bg-card-rgb), 0.6));
   border: 1px solid rgba(var(--accent-rgb), 0.1);
-  color: rgba(var(--accent-text-rgb), 0.55);
+  color: rgba(var(--accent-text-rgb), 0.85);
   font-size: var(--hf-f-xs);
   cursor: pointer;
   transition: all var(--hf-motion-md);

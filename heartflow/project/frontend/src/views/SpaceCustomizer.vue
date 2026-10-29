@@ -648,7 +648,7 @@ function sceneLabel(v: string): string {
 }
 .header-ornament { display: flex; align-items: center; justify-content: center; gap: var(--hf-s-md); margin-bottom: var(--hf-s-sm); }
 .orn-line { display: block; width: 60px; height: 1px; background: linear-gradient(90deg, transparent, rgba(var(--accent-rgb), 0.25), transparent); }
-.orn-diamond { font-size: var(--hf-f-micro); color: rgba(var(--accent-rgb), 0.4); }
+.orn-diamond { font-size: var(--hf-f-micro); color: rgba(var(--accent-rgb), 0.85); }
 /* 统一壳层接入（RoomLayout）：头部居中堆叠，间距由元素自身 margin 驱动以守恒旧布局 */
 .sc :deep(.room-layout__body) {
   padding: 0;
@@ -676,14 +676,14 @@ function sceneLabel(v: string): string {
   font-family: var(--font-heading-en);
   font-size: var(--hf-f-3xl);
   font-weight: var(--hf-fw-regular);
-  color: rgba(var(--accent-text-rgb), 0.75);
+  color: rgba(var(--accent-text-rgb), 0.85);
   letter-spacing: 6px;
   margin: 0;
 }
 .sc-active { display: flex; align-items: center; gap: var(--hf-s-sm); padding: var(--hf-s-sm) var(--hf-s-md); border-radius: var(--hf-r-md); background: rgba(var(--accent-rgb), 0.08); border: 1px solid rgba(var(--accent-rgb), 0.15); margin-bottom: var(--hf-s-xl); }
-.sc-active-label { font-size: var(--hf-f-xs); color: rgba(var(--accent-rgb), 0.4); }
+.sc-active-label { font-size: var(--hf-f-xs); color: rgba(var(--accent-rgb), 0.85); }
 .sc-active-name { font-size: var(--hf-f-base); font-weight: var(--hf-fw-medium); color: var(--accent); flex: 1; }
-.sc-active-badge { font-size: var(--hf-f-micro); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-xs); background: rgba(var(--accent-rgb), 0.1); color: rgba(var(--accent-rgb), 0.5); }
+.sc-active-badge { font-size: var(--hf-f-micro); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-xs); background: rgba(var(--accent-rgb), 0.1); color: rgba(var(--accent-rgb), 0.85); }
 .sc-section { margin-bottom: var(--hf-s-2xl); }
 .sc-section-title { font-size: var(--hf-f-base); font-weight: var(--hf-fw-medium); color: rgba(var(--text-primary-rgb), 0.8); margin: 0 0 var(--hf-s-xs); }
 .sc-section-desc { font-size: var(--hf-f-xs); color: var(--text-low); margin: 0 0 var(--hf-s-md); }
@@ -757,7 +757,7 @@ function sceneLabel(v: string): string {
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-xs);
   background: rgba(var(--accent-rgb), 0.1);
-  color: rgba(var(--accent-text-rgb), 0.5);
+  color: rgba(var(--accent-text-rgb), 0.85);
 }
 .dim-body {
   display: flex;

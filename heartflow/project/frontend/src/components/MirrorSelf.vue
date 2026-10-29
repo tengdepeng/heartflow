@@ -1084,7 +1084,7 @@ onUnmounted(() => {
 }
 .ms-room-switch-btn:hover:not(:disabled) {
   background: rgba(var(--accent-rgb), 0.16);
-  border-color: rgba(var(--accent-rgb), 0.4);
+  border-color: rgba(var(--accent-rgb), 0.85);
   color: var(--accent);
 }
 .ms-room-switch-btn:disabled { opacity: 0.3; cursor: default; }

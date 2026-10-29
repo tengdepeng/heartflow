@@ -243,7 +243,7 @@ function onAddCat(): void {
 
 .tlp-field > span {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.5);
+  color: rgba(var(--accent-text-rgb), 0.85);
   letter-spacing: 1px;
 }
 
@@ -296,7 +296,7 @@ function onAddCat(): void {
 
 .tlp-bar-label {
   flex: 0 0 42px;
-  color: rgba(var(--accent-text-rgb), 0.55);
+  color: rgba(var(--accent-text-rgb), 0.85);
 }
 
 .tlp-bar-track {
@@ -316,7 +316,7 @@ function onAddCat(): void {
 .tlp-bar-num {
   flex: 0 0 76px;
   text-align: right;
-  color: rgba(var(--accent-text-rgb), 0.45);
+  color: rgba(var(--accent-text-rgb), 0.85);
 }
 
 .tlp-days {
@@ -334,7 +334,7 @@ function onAddCat(): void {
   display: flex;
   justify-content: space-between;
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.5);
+  color: rgba(var(--accent-text-rgb), 0.85);
 }
 
 .tlp-day-list {
@@ -363,13 +363,13 @@ function onAddCat(): void {
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
   border: 1px solid rgba(var(--accent-rgb), 0.16);
-  color: rgba(var(--accent-text-rgb), 0.5);
+  color: rgba(var(--accent-text-rgb), 0.85);
 }
 
 .tlp-min {
   flex: 0 0 52px;
   text-align: right;
-  color: rgba(var(--accent-text-rgb), 0.45);
+  color: rgba(var(--accent-text-rgb), 0.85);
 }
 
 .tlp-empty {
@@ -384,7 +384,7 @@ function onAddCat(): void {
 
 .tlp-cats summary {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.5);
+  color: rgba(var(--accent-text-rgb), 0.85);
   cursor: pointer;
   letter-spacing: 1px;
 }
@@ -404,7 +404,7 @@ function onAddCat(): void {
   padding: var(--hf-s-xxs) var(--hf-s-xs) var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
   border: 1px solid rgba(var(--accent-rgb), 0.16);
-  color: rgba(var(--accent-text-rgb), 0.55);
+  color: rgba(var(--accent-text-rgb), 0.85);
 }
 
 .tlp-add {

@@ -654,7 +654,7 @@ function uninstall(id: string) {
 
 .perm-switch.on {
   background: rgba(var(--accent-rgb), 0.35);
-  border-color: rgba(var(--accent-rgb), 0.5);
+  border-color: rgba(var(--accent-rgb), 0.85);
 }
 
 .perm-switch.on .perm-knob {

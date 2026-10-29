@@ -153,7 +153,7 @@ function submit(): void {
 }
 
 .rlg-input:focus {
-  border-color: rgba(var(--accent-rgb), 0.5);
+  border-color: rgba(var(--accent-rgb), 0.85);
 }
 
 .rlg-input::placeholder {

@@ -382,7 +382,7 @@ async function restart(): Promise<void> {
 }
 .cp-submit:hover:not(:disabled) {
   background: rgba(var(--accent-rgb), 0.2);
-  border-color: rgba(var(--accent-rgb), 0.45);
+  border-color: rgba(var(--accent-rgb), 0.85);
 }
 .cp-submit:disabled {
   opacity: 0.4;

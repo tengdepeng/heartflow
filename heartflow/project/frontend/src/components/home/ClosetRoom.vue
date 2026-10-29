@@ -701,7 +701,7 @@ function addMemory() {
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
   background: rgba(var(--accent-rgb), 0.06);
-  color: rgba(var(--accent-text-rgb), 0.5);
+  color: rgba(var(--accent-text-rgb), 0.85);
   border: 1px solid rgba(var(--accent-rgb), 0.06);
 }
 

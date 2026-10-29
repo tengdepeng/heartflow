@@ -347,7 +347,7 @@ function intentLabel(i: TaskIntent): string {
   font-size: var(--hf-f-sm);
   font-family: inherit;
 }
-.mdp-input:focus { outline: none; border-color: rgba(var(--accent-rgb), 0.4); }
+.mdp-input:focus { outline: none; border-color: rgba(var(--accent-rgb), 0.85); }
 .mdp-btn {
   align-self: flex-start;
   border: 1px solid rgba(var(--accent-rgb), 0.25);
@@ -406,7 +406,7 @@ function intentLabel(i: TaskIntent): string {
 
   min-height: var(--hf-ctrl-mini);
 }
-.mdp-chip.is-on { background: rgba(var(--accent-rgb), 0.14); border-color: rgba(var(--accent-rgb), 0.4); color: var(--accent); }
+.mdp-chip.is-on { background: rgba(var(--accent-rgb), 0.14); border-color: rgba(var(--accent-rgb), 0.85); color: var(--accent); }
 .mdp-dispatch-actions { display: flex; align-items: center; gap: var(--hf-s-md); }
 .mdp-strategy { font-size: var(--hf-f-xs); color: rgba(255, 255, 255, 0.5); }
 .mdp-dispatch-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--hf-s-sm); }

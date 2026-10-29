@@ -548,7 +548,7 @@ function saveConfig() {
   border: 1px solid rgba(var(--accent-rgb), 0.08);
 }
 .cm-tag--meta {
-  color: rgba(var(--accent-text-rgb), 0.5);
+  color: rgba(var(--accent-text-rgb), 0.85);
   border-color: rgba(var(--accent-rgb), 0.12);
 }
 

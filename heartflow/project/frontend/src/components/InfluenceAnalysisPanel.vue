@@ -244,7 +244,7 @@ const healthRing = computed(() => {
 .iap-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--hf-s-md); margin-bottom: var(--hf-s-md); }
 .iap-title-wrap { display: flex; flex-direction: column; gap: var(--hf-s-xxs); }
 .iap-title { font-size: var(--hf-f-sm); letter-spacing: 2px; color: var(--text-high, rgba(232, 224, 216, 0.88)); }
-.iap-sub { font-size: var(--hf-f-xs); color: rgba(var(--accent-rgb), 0.45); }
+.iap-sub { font-size: var(--hf-f-xs); color: rgba(var(--accent-rgb), 0.85); }
 .iap-tag { font-size: var(--hf-f-xs); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-md); background: rgba(var(--accent-rgb), 0.12); white-space: nowrap; }
 
 .iap-empty { display: flex; flex-direction: column; align-items: center; gap: var(--hf-s-sm); padding: var(--hf-s-3xl) 0; text-align: center; }
@@ -252,7 +252,7 @@ const healthRing = computed(() => {
 .iap-empty-text { font-size: var(--hf-f-xs); color: rgba(232, 221, 208, 0.5); margin: 0; }
 
 .iap-block { display: flex; flex-direction: column; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-lg); padding-top: var(--hf-s-md); border-top: 1px solid rgba(var(--accent-rgb), 0.1); }
-.iap-block-label { font-size: var(--hf-f-xs); letter-spacing: 1px; color: rgba(var(--accent-rgb), 0.5); }
+.iap-block-label { font-size: var(--hf-f-xs); letter-spacing: 1px; color: rgba(var(--accent-rgb), 0.85); }
 
 .iap-health { display: flex; align-items: center; gap: var(--hf-s-xl); padding: var(--hf-s-md); border-radius: var(--hf-r-md); background: var(--bg-surface); }
 .iap-health-ring { width: 84px; height: 84px; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; flex-shrink: 0; }
@@ -294,7 +294,7 @@ const healthRing = computed(() => {
 .iap-paths { display: flex; flex-direction: column; gap: var(--hf-s-xs); margin-top: var(--hf-s-xs); }
 .iap-paths-label { font-size: var(--hf-f-micro); color: rgba(232, 221, 208, 0.4); }
 .iap-path { display: flex; flex-wrap: wrap; align-items: center; gap: var(--hf-s-xs); font-size: var(--hf-f-xs); color: rgba(232, 221, 208, 0.6); }
-.iap-path-node em { color: rgba(var(--accent-rgb), 0.5); margin: 0 var(--hf-s-xxs); font-style: normal; }
+.iap-path-node em { color: rgba(var(--accent-rgb), 0.85); margin: 0 var(--hf-s-xxs); font-style: normal; }
 
 @media (max-width: 639px) {
   .iap { padding: var(--hf-s-md) var(--hf-s-md); }

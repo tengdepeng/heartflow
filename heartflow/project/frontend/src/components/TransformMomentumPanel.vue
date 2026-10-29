@@ -174,7 +174,7 @@ function levelLabel(level: string): string {
   font-size: var(--hf-f-xs);
   font-weight: var(--hf-fw-medium);
   letter-spacing: 1px;
-  color: rgba(var(--accent-text-rgb), 0.45);
+  color: rgba(var(--accent-text-rgb), 0.85);
   margin-bottom: var(--hf-s-sm);
 }
 
@@ -219,7 +219,7 @@ function levelLabel(level: string): string {
 }
 .tmp-cad-cell span {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.4);
+  color: rgba(var(--accent-text-rgb), 0.85);
 }
 .tmp-cad-cell b {
   font-size: var(--hf-f-lg);

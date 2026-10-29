@@ -109,7 +109,7 @@ onBeforeUnmount(() => {
   margin-bottom: var(--hf-s-md);
 }
 
-.fcl-kicker { font-size: var(--hf-f-xs); letter-spacing: 0.12em; color: rgba(var(--accent-rgb), 0.7); }
+.fcl-kicker { font-size: var(--hf-f-xs); letter-spacing: 0.12em; color: rgba(var(--accent-rgb), 0.85); }
 .fcl-title { margin: var(--hf-s-xxs) 0 0; font-size: var(--hf-f-md); font-weight: var(--hf-fw-semibold); }
 
 .fcl-meridiem {
@@ -161,7 +161,7 @@ onBeforeUnmount(() => {
   letter-spacing: 0.02em;
 }
 
-.fcl-colon { font-size: var(--hf-f-6xl); font-weight: var(--hf-fw-bold); color: rgba(var(--accent-rgb), 0.5); }
+.fcl-colon { font-size: var(--hf-f-6xl); font-weight: var(--hf-fw-bold); color: rgba(var(--accent-rgb), 0.85); }
 
 .fcl-flip-enter-active { animation: fcl-flip-in calc(var(--hf-motion-2xl) + 100ms) var(--hf-ease-smooth); }
 .fcl-flip-leave-active { animation: fcl-flip-out calc(var(--hf-motion-2xl) + 100ms) var(--hf-ease-smooth); }
@@ -176,7 +176,7 @@ onBeforeUnmount(() => {
   to { transform: rotateX(90deg); opacity: 0; }
 }
 
-.fcl-date { font-size: var(--hf-f-xs); color: rgba(var(--accent-rgb), 0.6); letter-spacing: 0.04em; }
+.fcl-date { font-size: var(--hf-f-xs); color: rgba(var(--accent-rgb), 0.85); letter-spacing: 0.04em; }
 
 .fcl-controls {
   display: flex;
@@ -190,7 +190,7 @@ onBeforeUnmount(() => {
 .fcl-field { display: flex; flex-direction: column; gap: var(--hf-s-xs); }
 .fcl-field-checks { flex-direction: row; gap: var(--hf-s-lg); }
 
-.fcl-label { font-size: var(--hf-f-xs); color: rgba(var(--accent-rgb), 0.6); }
+.fcl-label { font-size: var(--hf-f-xs); color: rgba(var(--accent-rgb), 0.85); }
 
 .fcl-seg { display: inline-flex; gap: var(--hf-s-xxs); padding: var(--hf-s-xxs); border-radius: var(--hf-r-sm); background: var(--hf-overlay-black-7); }
 
@@ -199,7 +199,7 @@ onBeforeUnmount(() => {
   border: none;
   border-radius: var(--hf-r-xs);
   background: transparent;
-  color: rgba(var(--accent-text-rgb), 0.5);
+  color: rgba(var(--accent-text-rgb), 0.85);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
@@ -217,7 +217,7 @@ onBeforeUnmount(() => {
   border: 1px solid rgba(var(--accent-rgb), 0.24);
   border-radius: var(--hf-r-sm);
   background: none;
-  color: rgba(var(--accent-text-rgb), 0.7);
+  color: rgba(var(--accent-text-rgb), 0.85);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;

@@ -184,7 +184,7 @@ function onPrune() {
 
 /* 紧迫度只用色差表达，不加评价性图标/徽章 */
 .gd-item[data-urgency='overdue'] { border-color: rgba(181, 113, 90, 0.4); }
-.gd-item[data-urgency='today'] { border-color: rgba(var(--accent-rgb), 0.55); }
+.gd-item[data-urgency='today'] { border-color: rgba(var(--accent-rgb), 0.85); }
 .gd-item[data-urgency='soon'] { border-color: rgba(var(--accent-rgb), 0.3); }
 
 .gd-goal {

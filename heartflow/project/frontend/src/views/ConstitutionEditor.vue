@@ -614,7 +614,7 @@ async function handleSave() {
 
 .stylus-btn-save:hover:not(:disabled) {
   background: rgba(var(--accent-rgb), 0.2);
-  border-color: rgba(var(--accent-rgb), 0.4);
+  border-color: rgba(var(--accent-rgb), 0.85);
   box-shadow: 0 0 20px rgba(var(--accent-rgb), 0.08);
 }
 

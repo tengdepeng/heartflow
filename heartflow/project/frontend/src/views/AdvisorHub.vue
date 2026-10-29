@@ -867,7 +867,7 @@ function onStickyPin(id: string) {
   border: none;
   border-radius: var(--hf-r-xs);
   background: rgba(var(--accent-rgb), 0.08);
-  color: rgba(var(--accent-text-rgb), 0.45);
+  color: rgba(var(--accent-text-rgb), 0.85);
   cursor: pointer;
   font-size: var(--hf-f-xs);
   display: flex;
@@ -1037,7 +1037,7 @@ function onStickyPin(id: string) {
   border-radius: var(--hf-r-sm);
   border: 1px solid rgba(var(--accent-rgb), 0.10);
   background: transparent;
-  color: rgba(var(--accent-text-rgb), 0.45);
+  color: rgba(var(--accent-text-rgb), 0.85);
   font-family: inherit;
   font-size: var(--hf-f-sm);
   cursor: pointer;
@@ -1045,7 +1045,7 @@ function onStickyPin(id: string) {
 }
 .ah-btn-cancel:hover {
   background: rgba(var(--accent-rgb), 0.06);
-  color: rgba(var(--accent-text-rgb), 0.65);
+  color: rgba(var(--accent-text-rgb), 0.85);
 }
 
 .ah-btn-save {
@@ -1094,7 +1094,7 @@ function onStickyPin(id: string) {
 }
 .ah-scheduler-heading {
   font-size: var(--hf-f-base);
-  color: rgba(var(--accent-text-rgb), 0.55);
+  color: rgba(var(--accent-text-rgb), 0.85);
   margin-bottom: var(--hf-s-md);
   letter-spacing: 1px;
 }
@@ -1340,11 +1340,11 @@ function onStickyPin(id: string) {
 }
 .ah-cmd-advisor {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.5);
+  color: rgba(var(--accent-text-rgb), 0.85);
 }
 .ah-cmd-status {
   font-size: var(--hf-f-micro);
-  color: rgba(var(--accent-text-rgb), 0.55);
+  color: rgba(var(--accent-text-rgb), 0.85);
   margin-left: auto;
   animation: cmd-pulse 1.4s var(--hf-ease-in-out) infinite;
 }
@@ -1360,7 +1360,7 @@ function onStickyPin(id: string) {
 }
 .ah-cmd-summary {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.72);
+  color: rgba(var(--accent-text-rgb), 0.85);
   margin: var(--hf-s-xs) 0 0;
   line-height: 1.5;
 }
@@ -1380,7 +1380,7 @@ function onStickyPin(id: string) {
 }
 .ah-cmd-strategy-label {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.5);
+  color: rgba(var(--accent-text-rgb), 0.85);
   letter-spacing: 1px;
 }
 .ah-cmd-strategy-chip {
@@ -1401,7 +1401,7 @@ function onStickyPin(id: string) {
 }
 .ah-cmd-strategy-reason {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.42);
+  color: rgba(var(--accent-text-rgb), 0.85);
   flex: 1 1 100%;
   padding-top: var(--hf-s-xs);
   border-top: 1px dashed rgba(var(--accent-rgb), 0.08);

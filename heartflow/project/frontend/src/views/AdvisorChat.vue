@@ -272,7 +272,7 @@ function goBack() {
   border: 1px solid rgba(var(--accent-rgb), 0.12);
   border-radius: var(--hf-r-sm);
   padding: var(--hf-s-xs) var(--hf-s-md);
-  color: rgba(var(--accent-text-rgb), 0.55);
+  color: rgba(var(--accent-text-rgb), 0.85);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
@@ -343,7 +343,7 @@ function goBack() {
 }
 .achat-invalid-desc {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.4);
+  color: rgba(var(--accent-text-rgb), 0.85);
   margin: 0;
 }
 .achat-invalid-back {

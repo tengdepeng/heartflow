@@ -156,7 +156,7 @@ const idleLabel = computed(() => `${idleSeconds.value}s`)
   margin-bottom: var(--hf-s-md);
 }
 
-.sbs-kicker { font-size: var(--hf-f-xs); letter-spacing: 0.12em; color: rgba(var(--accent-rgb), 0.7); }
+.sbs-kicker { font-size: var(--hf-f-xs); letter-spacing: 0.12em; color: rgba(var(--accent-rgb), 0.85); }
 .sbs-title { margin: var(--hf-s-xxs) 0 0; font-size: var(--hf-f-md); font-weight: var(--hf-fw-semibold); }
 
 .sbs-enable {
@@ -165,7 +165,7 @@ const idleLabel = computed(() => `${idleSeconds.value}s`)
   border: 1px solid rgba(var(--accent-rgb), 0.3);
   border-radius: var(--hf-r-pill);
   background: var(--hf-overlay-black-7);
-  color: rgba(var(--accent-text-rgb), 0.7);
+  color: rgba(var(--accent-text-rgb), 0.85);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
@@ -232,7 +232,7 @@ const idleLabel = computed(() => `${idleSeconds.value}s`)
   position: absolute;
   bottom: 26px;
   font-size: var(--hf-f-md);
-  color: rgba(var(--accent-text-rgb), 0.7);
+  color: rgba(var(--accent-text-rgb), 0.85);
   animation: sbs-caret 1.1s steps(1) infinite;
 }
 
@@ -278,7 +278,7 @@ const idleLabel = computed(() => `${idleSeconds.value}s`)
   border: 1px solid rgba(var(--accent-rgb), 0.24);
   border-radius: var(--hf-r-pill);
   background: var(--hf-overlay-black-6);
-  color: rgba(var(--accent-text-rgb), 0.7);
+  color: rgba(var(--accent-text-rgb), 0.85);
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
@@ -288,7 +288,7 @@ const idleLabel = computed(() => `${idleSeconds.value}s`)
 .sbs-scene-btn.is-active { border-color: var(--accent); color: var(--text-primary); box-shadow: 0 0 0 1px var(--accent) inset; }
 
 .sbs-idle { display: flex; flex-direction: column; gap: var(--hf-s-xs); margin-top: var(--hf-s-lg); }
-.sbs-label { font-size: var(--hf-f-xs); color: rgba(var(--accent-rgb), 0.6); }
+.sbs-label { font-size: var(--hf-f-xs); color: rgba(var(--accent-rgb), 0.85); }
 .sbs-range { width: 100%; accent-color: var(--accent); }
 
 .sbs-actions { display: flex; gap: var(--hf-s-sm); margin-top: var(--hf-s-md); }
@@ -309,7 +309,7 @@ const idleLabel = computed(() => `${idleSeconds.value}s`)
   border: 1px solid rgba(var(--accent-rgb), 0.24);
   border-radius: var(--hf-r-sm);
   background: none;
-  color: rgba(var(--accent-text-rgb), 0.7);
+  color: rgba(var(--accent-text-rgb), 0.85);
   font-size: var(--hf-f-sm);
   font-family: inherit;
   cursor: pointer;

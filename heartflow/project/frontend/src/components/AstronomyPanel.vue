@@ -73,7 +73,7 @@ const eclipses = computed(() => getUpcomingEclipses(now, 3))
   border: 1px solid rgba(var(--accent-rgb), 0.08);
 }
 .astro-head { margin-bottom: var(--hf-s-md); }
-.astro-title { margin: 0; font-size: var(--hf-f-base); letter-spacing: 2px; color: rgba(var(--accent-rgb), 0.75); }
+.astro-title { margin: 0; font-size: var(--hf-f-base); letter-spacing: 2px; color: rgba(var(--accent-rgb), 0.85); }
 .astro-hint { margin: var(--hf-s-xs) 0 0; font-size: var(--hf-f-xs); opacity: 0.5; }
 
 .astro-moon {
@@ -90,7 +90,7 @@ const eclipses = computed(() => getUpcomingEclipses(now, 3))
 .astro-moon-sub { font-size: var(--hf-f-xs); opacity: 0.55; }
 
 .astro-block { margin-top: var(--hf-s-md); }
-.astro-block-title { margin: 0 0 var(--hf-s-sm); font-size: var(--hf-f-xs); letter-spacing: 1px; color: rgba(var(--accent-rgb), 0.6); }
+.astro-block-title { margin: 0 0 var(--hf-s-sm); font-size: var(--hf-f-xs); letter-spacing: 1px; color: rgba(var(--accent-rgb), 0.85); }
 .astro-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--hf-s-xs); }
 .astro-item {
   display: flex; align-items: center; gap: var(--hf-s-sm); padding: var(--hf-s-sm) var(--hf-s-md);

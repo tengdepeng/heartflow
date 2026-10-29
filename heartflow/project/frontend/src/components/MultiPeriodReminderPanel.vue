@@ -297,7 +297,7 @@ onUnmounted(() => {
   border: 1px solid var(--hf-overlay-white-4);
 }
 .mpr-item--next {
-  border-color: rgba(var(--accent-rgb), 0.4);
+  border-color: rgba(var(--accent-rgb), 0.85);
   background: rgba(var(--accent-rgb), 0.08);
 }
 .mpr-item--off {
@@ -365,7 +365,7 @@ onUnmounted(() => {
   transition: all var(--hf-motion-md);
 }
 .mpr-toggle.is-on {
-  border-color: rgba(var(--accent-rgb), 0.5);
+  border-color: rgba(var(--accent-rgb), 0.85);
   color: var(--accent-text, #d4a574);
   background: rgba(var(--accent-rgb), 0.12);
 }
@@ -436,7 +436,7 @@ onUnmounted(() => {
 }
 .mpr-icon-btn.is-on {
   opacity: 1;
-  border-color: rgba(var(--accent-rgb), 0.5);
+  border-color: rgba(var(--accent-rgb), 0.85);
   background: rgba(var(--accent-rgb), 0.12);
 }
 .mpr-add-btn {
