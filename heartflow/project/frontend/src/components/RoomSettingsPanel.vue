@@ -60,7 +60,7 @@
         >
           <!-- Card header (always visible) -->
           <div class="rm-room-header" role="button" tabindex="0" :aria-expanded="expandedId === entry.room.id" :aria-label="'展开/收起房间：' + entry.room.name" @click="toggleExpand(entry.room.id)" @keydown.enter.prevent="toggleExpand(entry.room.id)" @keydown.space.prevent="toggleExpand(entry.room.id)">
-            <span class="rm-room-icon" :style="{ color: displayColor(entry) }">
+            <span class="rm-room-icon" :style="{ '--rm-icon-color': displayColor(entry) }">
               {{ displayIcon(entry) }}
             </span>
             <div class="rm-room-info">
@@ -699,6 +699,10 @@ async function toggleRoomShortcut(entry: { room: RoomNode; config: RoomConfig })
   width: 28px;
   text-align: center;
   flex-shrink: 0;
+  /* W2 对比度：图标色来自用户自选房色（内联注入），深底天然达标；
+     浅底须压暗以保证 ≥3:1。内联 color 无法被 CSS 覆盖 ⇒ 改走 --rm-icon-color 变量，
+     浅底用 color-mix 向黑压 60%（保色相），深底沿用原值（值守恒）。 */
+  color: var(--rm-icon-color);
 }
 
 .rm-room-info {
@@ -752,6 +756,22 @@ async function toggleRoomShortcut(entry: { room: RoomNode; config: RoomConfig })
 .rm-room-group-tag--system {
   background: rgba(138, 138, 138, 0.12);
   color: var(--text-muted-alt);
+}
+
+/* ── W2 对比度 · 浅底覆写（深底保持原值，值守恒）──
+   分组标签文字在浅底卡片上压浅底仅 1.9~4.2:1，须压暗。
+   用 color-mix 向黑压 40%~60%（保色相），深底不进入此分支 ⇒ 渲染不变。 */
+[data-bg="light"] .rm-room-icon {
+  color: color-mix(in srgb, var(--rm-icon-color) 40%, #000);
+}
+[data-bg="light"] .rm-room-group-tag--main-path {
+  color: color-mix(in srgb, #c4a060 40%, #000);
+}
+[data-bg="light"] .rm-room-group-tag--world {
+  color: color-mix(in srgb, #8a9a7a 40%, #000);
+}
+[data-bg="light"] .rm-room-group-tag--system {
+  color: color-mix(in srgb, var(--text-muted-alt) 60%, #000);
 }
 
 .rm-room-color-dot {
