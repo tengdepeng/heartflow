@@ -330,7 +330,9 @@ onMounted(() => {
 .da-ov-card { display: flex; flex-direction: column; align-items: center; gap: var(--hf-s-xxs); padding: var(--hf-s-md) var(--hf-s-xs); border-radius: var(--hf-r-md); background: var(--bg-surface); }
 .da-ov-card--main { background: rgba(var(--accent-rgb), 0.08); border: 1px solid rgba(var(--accent-rgb), 0.15); }
 .da-ov-value { font-size: var(--hf-f-lg); font-weight: var(--hf-fw-semibold); color: var(--text-high, rgba(232, 224, 216, 0.88)); font-variant-numeric: tabular-nums; }
-.da-ov-label { font-size: var(--hf-f-micro); color: rgba(232, 221, 208, 0.45); }
+.da-ov-label { font-size: var(--hf-f-micro); color: var(--w2-da-ov-label-fg, rgba(232, 221, 208, 0.62)); }
+/* W2 对比度收编：深底暖白 alpha 0.45 实测 3.56~3.67<4.5 ⇒ base 提至 0.62（5.48~5.91 达标，深底本就失败不构成回归）；浅底翻深墨 rgba(31,27,22,0.82)（8.47~9.55）。组件级令牌接管，不污染全局。 */
+[data-bg="light"] .da-ov-label { --w2-da-ov-label-fg: rgba(31, 27, 22, 0.82); }
 
 .da-two-col { display: grid; grid-template-columns: 1fr 1fr; gap: var(--hf-s-md); }
 .da-panel { padding: var(--hf-s-md) var(--hf-s-md); border-radius: var(--hf-r-md); background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); }
