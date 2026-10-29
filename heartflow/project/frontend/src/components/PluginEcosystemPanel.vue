@@ -215,23 +215,23 @@ function catPct(count: number): string {
 .pep-stat-num { font-size: var(--hf-f-xl); font-weight: var(--hf-fw-bold); color: #2f4550; }
 .pep-num--risk { color: #b04a2f; }
 .pep-num--mid { color: #b07a1f; }
-.pep-stat-label { font-size: var(--hf-f-xs); color: #8aa0a8; }
+.pep-stat-label { font-size: var(--hf-f-xs); color: #344850; }
 .pep-tiers { display: flex; flex-wrap: wrap; gap: var(--hf-s-xs); margin-top: var(--hf-s-sm); }
 .pep-chip { background: rgba(120, 180, 200, 0.14); border: 1px solid rgba(96, 150, 160, 0.2); border-radius: var(--hf-r-device); padding: var(--hf-s-xxs) var(--hf-s-sm); font-size: var(--hf-f-xs); color: #2f6a78; }
 .pep-chip--warn { background: rgba(200, 140, 60, 0.16); border-color: rgba(190, 130, 50, 0.3); color: #a06a20; }
-.pep-empty { margin: var(--hf-s-md) 0 0; font-size: var(--hf-f-sm); color: #8aa0a8; }
+.pep-empty { margin: var(--hf-s-md) 0 0; font-size: var(--hf-f-sm); color: #344850; }
 .pep-cat-list { margin-top: var(--hf-s-sm); display: flex; flex-direction: column; gap: var(--hf-s-sm); }
 .pep-cat { display: grid; grid-template-columns: 64px 1fr 80px; align-items: center; gap: var(--hf-s-sm); font-size: var(--hf-f-xs); }
 .pep-cat-name { color: #52707c; }
 .pep-cat-bar { height: 8px; background: rgba(96, 150, 160, 0.14); border-radius: var(--hf-r-device); overflow: hidden; }
 .pep-cat-fill { height: 100%; border-radius: var(--hf-r-device); background: linear-gradient(90deg, #5bb7c7, #3f8fa0); }
 .pep-cat-count { text-align: right; color: #52707c; font-weight: var(--hf-fw-semibold); }
-.pep-cat-count i { font-style: normal; font-weight: var(--hf-fw-regular); color: #8aa0a8; }
+.pep-cat-count i { font-style: normal; font-weight: var(--hf-fw-regular); color: #344850; }
 .pep-sandbox-row { display: flex; align-items: center; gap: var(--hf-s-md); margin-top: var(--hf-s-sm); font-size: var(--hf-f-xs); }
 .pep-guard { font-weight: var(--hf-fw-semibold); }
 .pep-guard.is-on { color: #2f8a5a; }
 .pep-guard.is-off { color: #b04a2f; }
-.pep-guard-config { color: #8aa0a8; }
+.pep-guard-config { color: #344850; }
 .pep-violation-list { margin: var(--hf-s-sm) 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: var(--hf-s-xs); }
 .pep-violation-item { display: flex; gap: var(--hf-s-sm); font-size: var(--hf-f-xs); }
 .pep-violation-plugin { color: #b04a2f; font-weight: var(--hf-fw-semibold); min-width: 90px; }
