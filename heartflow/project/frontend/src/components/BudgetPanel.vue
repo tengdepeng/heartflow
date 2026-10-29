@@ -181,7 +181,7 @@ function fmtSigned(n: number): string {
 .ba2-daily-item { flex: 1; background: #11140f; border-radius: var(--hf-r-sm); padding: var(--hf-s-sm) var(--hf-s-sm); }
 .ba2-daily-label { display: block; font-size: var(--hf-f-xs); color: #8a9a7a; }
 .ba2-daily-val { display: block; font-size: var(--hf-f-lg); font-weight: var(--hf-fw-bold); color: #d9decf; }
-.ba2-daily-sub { font-size: var(--hf-f-micro); color: #6b7563; }
+.ba2-daily-sub { font-size: var(--hf-f-micro); color: #8a9a7a; }
 .ba2-form { display: flex; gap: var(--hf-s-xs); align-items: center; }
 .ba2-input {
   background: #11140f; border: 1px solid #374136; border-radius: var(--hf-r-sm);
@@ -192,8 +192,4 @@ function fmtSigned(n: number): string {
   padding: var(--hf-s-xs) var(--hf-s-md); cursor: pointer; font-weight: var(--hf-fw-semibold); flex-shrink: 0;
 }
 .ba2-btn:disabled { opacity: 0.4; cursor: not-allowed; }
-
-/* W2 浅底对比度：本组件为硬编码深色卡 #11140f，浅底下底色仍深 rgb(17,20,15)；
-   .ba2-daily-sub 深绿 #6b7563 压深底仅 3.85:1。浅底改本组件既有鼠尾草绿 #8a9a7a ⇒ 6.19:1；深底不动（值守恒）。 */
-[data-bg="light"] .ba2-daily-sub { color: #8a9a7a; }
 </style>

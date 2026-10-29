@@ -245,7 +245,7 @@ function addRecord(): void {
 .bc-rec-desc { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #6b7563; }
 .bc-del { background: none; border: none; color: #6b7563; cursor: pointer; }
 .bc-del:hover { color: #c46a5a; }
-.bc-empty { font-size: var(--hf-f-xs); color: #6b7563; margin: 0 0 var(--hf-s-sm); }
+.bc-empty { font-size: var(--hf-f-xs); color: #8a9a7a; margin: 0 0 var(--hf-s-sm); }
 
 .bc-form { display: flex; flex-direction: column; gap: var(--hf-s-sm); border-top: 1px solid #2b3129; padding-top: var(--hf-s-sm); }
 .bc-form-row { display: flex; gap: var(--hf-s-xs); align-items: center; flex-wrap: wrap; }
@@ -260,8 +260,4 @@ function addRecord(): void {
 .bc-desc { flex: 2; }
 .bc-save { background: #8a9a7a; color: #171a15; border: none; border-radius: var(--hf-r-sm); padding: var(--hf-s-xs) var(--hf-s-md); font-weight: var(--hf-fw-semibold); cursor: pointer; font-size: var(--hf-f-xs); }
 .bc-save:disabled { opacity: 0.4; cursor: not-allowed; }
-
-/* W2 浅底对比度：本组件为硬编码深色卡（#101310 等），浅底下底色仍深 rgb(22,26,21)；
-   .bc-empty 深绿 #6b7563 压深底仅 3.65:1。浅底改鼠尾草绿 #8a9a7a ⇒ 5.87:1；深底不动（值守恒）。 */
-[data-bg="light"] .bc-empty { color: #8a9a7a; }
 </style>

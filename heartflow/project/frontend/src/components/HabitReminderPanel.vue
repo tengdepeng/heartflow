@@ -142,7 +142,7 @@ function scrollToForm(): void {
 .hr-k { font-size: var(--hf-f-xs); color: #8a9a7a; }
 .hr-emoji { font-size: var(--hf-icon-md); }
 .hr-big { font-size: var(--hf-f-md); font-weight: var(--hf-fw-semibold); color: #e8c060; }
-.hr-tip { font-size: var(--hf-f-micro); color: #6b7563; }
+.hr-tip { font-size: var(--hf-f-micro); color: #8a9a7a; }
 
 .hr-remind { display: flex; align-items: center; gap: var(--hf-s-sm); flex-wrap: wrap; margin-top: var(--hf-s-xs); }
 .hr-switch { display: inline-flex; align-items: center; gap: var(--hf-s-sm); font-size: var(--hf-f-xs); cursor: pointer; }
@@ -163,8 +163,4 @@ function scrollToForm(): void {
 @media (max-width: 639px) {
   .hr-grid { grid-template-columns: 1fr; }
 }
-
-/* W2 浅底对比度：本组件为硬编码深色卡（#11140f 等），浅底下底色仍深 rgb(22,26,21)；
-   .hr-tip 深绿 #6b7563 压深底仅 3.65:1。浅底改本组件既有鼠尾草绿 #8a9a7a ⇒ 5.87:1；深底不动（值守恒）。 */
-[data-bg="light"] .hr-tip { color: #8a9a7a; }
 </style>
