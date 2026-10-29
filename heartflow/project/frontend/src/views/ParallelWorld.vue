@@ -1578,4 +1578,9 @@ section {
   .pw-fork-branch-card { margin-left: var(--hf-s-lg); }
 }
 :deep(.room-layout){position:relative;z-index: var(--hf-z-raised)}
+
+/* W2 对比度：.pw 局部把 --text-faint 压到 rgba(232,213,192,0.25)（继承污染基准 .rh-kicker）。
+   kicker 走全局 .rh-kicker，此处按 .pw 作用域单独接管：深底 8.0:1 / 浅底 8.9:1。 */
+.pw :deep(.rh-kicker) { color: rgba(232, 224, 216, 0.72); }
+[data-bg="light"] .pw :deep(.rh-kicker) { color: rgba(31, 27, 22, 0.82); }
 </style>

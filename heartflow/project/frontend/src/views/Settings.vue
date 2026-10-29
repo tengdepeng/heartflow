@@ -1756,10 +1756,13 @@ const astrolabeSearchStyles = ASTROLABE_SEARCH_STYLES
   font-size: var(--hf-f-micro);
   letter-spacing: 0.35em;
   text-transform: uppercase;
-  color: rgba(138, 138, 138, 0.5);
+  color: rgba(232, 224, 216, 0.72);
   margin: 0 0 var(--hf-s-sm);
   font-weight: var(--hf-fw-regular);
 }
+/* W2 浅底对比度：settings app-shell 浅底为浅米(rgb245,243,238)，kicker 须深墨；
+   深底原 rgba(138,138,138,0.5) 仅 2.24:1，改 rgba(232,224,216,0.72) ⇒ 8.0:1。 */
+[data-bg="light"] .settings-room-header :deep(.rh-kicker) { color: rgba(31, 27, 22, 0.82); }
 
 .settings-room-header :deep(.rh-title) {
   font-size: var(--hf-f-xl);

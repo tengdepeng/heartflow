@@ -667,7 +667,7 @@ function sceneLabel(v: string): string {
   text-align: center;
   text-transform: none;
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.3);
+  color: rgba(var(--accent-text-rgb), 0.85);
   letter-spacing: 4px;
   margin: 0 0 var(--hf-s-xs);
 }

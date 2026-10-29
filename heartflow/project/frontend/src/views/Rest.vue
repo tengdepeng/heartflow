@@ -787,6 +787,9 @@ const restTips: RestTip[] = [
   position: relative;
   z-index: var(--hf-z-raised);
 }
+/* W2 对比度：rest 用四季深渐变壳，深浅两主题底色都为深(rgb14,10,6)，
+   rh-kicker 须浅色文字（全局浅底覆写会把它改成深墨 ⇒ 1.12:1 失败）。 */
+.rest :deep(.rh-kicker) { color: rgba(232, 224, 216, 0.72); }
 
 /* ---- 氛围背景层 ---- */
 .rest-ambient {
