@@ -1147,7 +1147,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
   max-width: 560px;
   font-size: var(--hf-f-sm);
   line-height: 1.8;
-  color: var(--w2-anchor-desc-fg, rgba(var(--text-primary-rgb), 0.45));
+  color: var(--w2-anchor-desc-fg, rgba(var(--text-primary-rgb), 0.6));
   text-shadow: 0 0 6px rgba(var(--accent-rgb), 0.04);
 }
 
@@ -1485,7 +1485,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
   border-radius: var(--hf-r-pill);
   border: 1px solid rgba(var(--accent-rgb), 0.08);
   background: rgba(var(--bg-card-rgb), 0.3);
-  color: var(--w2-quick-pill-fg, rgba(var(--text-primary-rgb), 0.45));
+  color: var(--w2-quick-pill-fg, rgba(var(--text-primary-rgb), 0.6));
   font-size: var(--hf-f-xs);
   font-family: inherit;
   cursor: pointer;
@@ -1515,7 +1515,7 @@ function groupedDoneTimeLabel(iso?: string): string { const time = doneTime(iso)
   border-radius: var(--hf-r-pill);
   border: 1px solid rgba(var(--accent-rgb), 0.06);
   background: transparent;
-  color: var(--w2-scale-tab-fg, rgba(var(--text-primary-rgb), 0.25));
+  color: var(--w2-scale-tab-fg, rgba(var(--text-primary-rgb), 0.6));
   font-size: var(--hf-f-xs);
   letter-spacing: 0.5px;
   font-family: inherit;

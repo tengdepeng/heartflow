@@ -1,0 +1,31 @@
+W2·GENERIC-P36｜DailyAnchor 3类深底fallback alpha提权（值守恒，纯底8→0）
+
+== 背景 ==
+GENERIC 最难簇（post30b 全量深底 pureBg 793处/282类/67路由）极分散。
+本批挑「已具备 W2 令牌骨架」的最安全子簇：DailyAnchor.vue 第十批-C/D
+已为 anchor-desc/quick-pill/scale-tab 建组件级令牌 --w2-*-fg + [data-bg="light"]
+浅底覆写(深墨0.9/0.98)，但深底 fallback 的低 alpha 从未提过，post30b 深底仍失败。
+
+== 根因（探针实测 /anchor）==
+深底纯底失败 8处，全为 3 类令牌的深底 fallback：
+  quick-pill×4  rgba(232,224,216,0.45) bg=rgb(21,21,26) ratio=3.73 need4.5
+  scale-tab×3   rgba(232,224,216,0.25) bg=rgb(10,10,15) ratio=1.91 need4.5
+  anchor-desc×1 rgba(232,224,216,0.45) bg=rgb(10,10,15) ratio=3.71 need4.5
+前景暖白 --text-primary-rgb(232,224,216)，alpha 稀释压深底不达标。
+
+== 修复（值守恒·天然成立）==
+仅提深底 fallback alpha：0.45/0.45/0.25 → 统一 0.6
+  · 建模(合成后WCAG亮度，经改前3.71/3.73两点精确校验)：
+    bg(10,10,15):0.6→5.82:1  bg(21,21,26):0.6→5.68:1  均过4.5，裕度充足
+  · 浅底已有 [data-bg="light"] 令牌覆写(深墨0.9/0.98)，令牌已定义⇒fallback不生效
+    ⇒ 改 fallback 对浅底像素零影响（值守恒天然成立，无需额外护栏）
+  · .scale-tab.active / .quick-pill:hover / .scale-tab:hover 为独立 color 规则，不走令牌，不受影响
+  · pool-hint(accent-text-rgb 0.18) 本次未判失败，未触碰
+
+== 真机验证（dev 127.0.0.1:1025 / Chrome）==
+  · 深底纯底失败 8→0（3类全归零，无其它纯底失败类）；深底总 wcag 15→7
+  · 浅底纯底失败 0（零回归）；浅底总 wcag 21 不变（全为渐变 linFail）
+  · 零 console error；vue-tsc exit 0
+  · CLEAN 文件；single-file scoped 类名，无跨文件污染
+
+未推送（push 需本机执行）。
