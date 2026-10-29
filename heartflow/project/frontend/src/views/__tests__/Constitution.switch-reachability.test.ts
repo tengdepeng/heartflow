@@ -51,11 +51,14 @@ describe('宪法页 · 合规开关可达性契约', () => {
   })
 
   it('每个合规开关在宪法页都有 UI 绑定与变更事件（用户可操作）', () => {
+    // ⚠️ 判据必须用**词边界正则**，不能用 includes 子串匹配：
+    //    `complianceOverride.allowXxx` 会被 `complianceOverride.allowXxxMUT` 之类的
+    //    更长标识符命中 → 假绿（实测突变校验抓出过一次）。
     const missing = switches
       .filter((name) => !ENGINE_MANAGED_NO_UI.has(name))
       .filter(
         (name) =>
-          !CONSTITUTION.includes(`complianceOverride.${name}`) ||
+          !new RegExp(`complianceOverride\\.${name}\\b`).test(CONSTITUTION) ||
           !CONSTITUTION.includes(`updateComplianceOverride('${name}'`),
       )
     expect(
@@ -69,7 +72,7 @@ describe('宪法页 · 合规开关可达性契约', () => {
   it('白名单里的字段确实没有 UI 入口（白名单不得陈旧）', () => {
     for (const name of ENGINE_MANAGED_NO_UI) {
       expect(
-        CONSTITUTION.includes(`complianceOverride.${name}`),
+        new RegExp(`complianceOverride\\.${name}\\b`).test(CONSTITUTION),
         `白名单字段 ${name} 已出现 UI 入口，请从 ENGINE_MANAGED_NO_UI 移除。`,
       ).toBe(false)
     }
@@ -77,7 +80,7 @@ describe('宪法页 · 合规开关可达性契约', () => {
 
   it('四个外发类开关全部在宪法页可达', () => {
     for (const name of ['allowExternalAI', 'allowRemoteFonts', 'allowExternalLinks', 'allowExternalClipFetch']) {
-      expect(CONSTITUTION).toContain(`complianceOverride.${name}`)
+      expect(new RegExp(`complianceOverride\\.${name}\\b`).test(CONSTITUTION)).toBe(true)
       expect(CONSTITUTION).toContain(`updateComplianceOverride('${name}'`)
     }
   })
