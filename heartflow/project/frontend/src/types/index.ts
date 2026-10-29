@@ -543,6 +543,14 @@ export interface AppConfig {
      */
     allowExternalLinks: boolean
     /**
+     * 第1条「本地私有」网页剪藏显式同意闸：true = 允许向公网 URL 抓取页面元信息
+     * （标题/描述/预览图）。默认 true（**不硬拒**：剪藏是用户显式粘贴 URL 后主动触发
+     * 的取数动作，与「本地数据外发」语义不同；但每次抓取非本机地址前，UI 必须明示
+     * 目标域名并取得用户确认）。置 false 即 fail-closed：fetchClipMeta 直接返回空结果，
+     * 零请求发出。配合 ClipPanel 的「首次请求前明示目标域名 + 用户确认」共同守第1条。
+     */
+    allowExternalClipFetch: boolean
+    /**
      * 守护室·开机自启：true = 系统启动时自动拉起 Heartflow 并进入守护室模式
      * （传递 --guardian-mode 参数，跳过主界面直接启动护眼层 + 白噪音）。
      * 对标夜间模式 RECEIVE_BOOT_COMPLETED / OpenWrite 开机自启恢复。

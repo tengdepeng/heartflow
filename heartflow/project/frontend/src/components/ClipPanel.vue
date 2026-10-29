@@ -13,6 +13,13 @@
           {{ fetching ? '抓取中…' : '抓取元信息' }}
         </button>
       </div>
+      <div v-if="pendingHost" class="cl-confirm" role="alert">
+        <span class="cl-confirm-text">将向非本机地址 <strong>{{ pendingHost }}</strong> 发起请求，确认抓取该网页元信息？</span>
+        <div class="cl-row cl-confirm-actions">
+          <button class="cl-btn cl-btn-primary" @click="confirmFetch">确认抓取</button>
+          <button class="cl-btn" @click="cancelFetch">取消</button>
+        </div>
+      </div>
       <p v-if="fetchMsg" class="cl-msg">{{ fetchMsg }}</p>
     </div>
 
@@ -41,7 +48,8 @@
 
 <script setup lang="ts">
 import { ref, computed } from 'vue'
-import { fetchClipMeta, faviconUrl, normalizeUrl } from '../modules/bookmarks/clip'
+import { fetchClipMeta, faviconUrl, normalizeUrl, isExternalClipAllowed, clipTargetHost } from '../modules/bookmarks/clip'
+import { isLocalBoundaryUrl } from '../modules/sync/transport'
 import { useBookmarks } from '../modules/bookmarks'
 import type { Bookmark } from '../modules/bookmarks'
 import type { ClipMeta } from '../modules/bookmarks/clip'
@@ -55,6 +63,9 @@ const clip = ref<ClipMeta | null>(null)
 
 const normalizedUrl = computed(() => normalizeUrl(urlInput.value))
 const favicon = computed(() => (clip.value ? faviconUrl(normalizedUrl.value) : ''))
+
+/** 待用户确认的非本机目标主机（'' = 无待确认） */
+const pendingHost = ref('')
 
 const TYPE_LABEL: Record<ClipMeta['contentType'], string> = {
   article: '文章',
@@ -71,6 +82,18 @@ function typeLabel(t: ClipMeta['contentType']) {
 async function doFetch() {
   const url = normalizeUrl(urlInput.value)
   if (!url || fetching.value) return
+  // 第1条·本地私有：显式同意闸关闭 ⇒ 零请求
+  if (!isExternalClipAllowed()) {
+    fetchMsg.value = '外部网页剪藏已关闭（宪法·本地私有设置）'
+    return
+  }
+  const host = clipTargetHost(url)
+  // 非本机地址：请求前先明示目标域名，取得用户确认后再发（不硬拒、保留功能）
+  if (host && !isLocalBoundaryUrl(url) && pendingHost.value !== host) {
+    pendingHost.value = host
+    return
+  }
+  pendingHost.value = ''
   fetching.value = true
   fetchMsg.value = ''
   try {
@@ -81,6 +104,18 @@ async function doFetch() {
   } finally {
     fetching.value = false
   }
+}
+
+/** 用户在明示横幅上确认：向该非本机主机发起抓取 */
+function confirmFetch() {
+  const host = pendingHost.value
+  pendingHost.value = ''
+  if (host) doFetch()
+}
+
+/** 用户取消：放弃本次抓取 */
+function cancelFetch() {
+  pendingHost.value = ''
 }
 
 function saveClip() {
@@ -272,5 +307,25 @@ function saveClip() {
 .cl-hint {
   font-size: var(--hf-f-xs);
   color: var(--text-low);
+}
+.cl-confirm {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hf-s-sm);
+  padding: var(--hf-s-md);
+  border-radius: var(--hf-r-md);
+  border: 1px solid var(--hf-overlay-white-8);
+  background: rgba(180, 120, 90, 0.10);
+}
+.cl-confirm-text {
+  font-size: var(--hf-f-xs);
+  line-height: 1.6;
+  color: var(--text-medium);
+}
+.cl-confirm-text strong {
+  color: rgba(var(--hf-ink-azure-240-242-255-rgb), 0.95);
+}
+.cl-confirm-actions {
+  justify-content: flex-end;
 }
 </style>

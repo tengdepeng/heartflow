@@ -1,8 +1,22 @@
 // ============================================================
 // 网页剪藏服务测试（clip.ts）
 // ============================================================
-import { describe, expect, it, vi, afterEach } from 'vitest'
-import { fetchClipMeta, normalizeUrl, faviconUrl, EMPTY_CLIP } from '../clip'
+import { describe, expect, it, vi, afterEach, beforeEach } from 'vitest'
+import { loadSchema, saveSchema } from '../../../engine/storage/core'
+import {
+  fetchClipMeta,
+  normalizeUrl,
+  faviconUrl,
+  EMPTY_CLIP,
+  isExternalClipAllowed,
+  clipTargetHost,
+} from '../clip'
+
+function setClipConsent(value: boolean): void {
+  const schema = loadSchema()
+  schema.config.complianceOverride.allowExternalClipFetch = value
+  saveSchema(schema)
+}
 
 const SAMPLE_HTML = `<!DOCTYPE html>
 <html>
@@ -91,5 +105,52 @@ describe('fetchClipMeta', () => {
     stubFetchOk(`<html><head><meta property="og:type" content="video.other" /></head><body></body></html>`)
     const meta = await fetchClipMeta('https://example.com/video')
     expect(meta.contentType).toBe('video')
+  })
+})
+
+// ============================================================
+// 第1条·本地私有 显式同意闸回归（breeze 范式）
+// 盯着 isExternalClipAllowed 守卫本身：置 false ⇒ fetchClipMeta 零请求。
+// ============================================================
+describe('clip · 第1条 显式同意闸（breeze 范式）', () => {
+  beforeEach(() => setClipConsent(true))
+  afterEach(() => setClipConsent(true))
+
+  it('默认开启 ⇒ 同意闸为 true（不硬拒，保留剪藏功能）', () => {
+    expect(isExternalClipAllowed()).toBe(true)
+  })
+
+  it('开启 ⇒ 向目标发起抓取（阳性对照）', async () => {
+    const fetchMock = vi.fn().mockResolvedValue({
+      ok: true,
+      text: () => Promise.resolve('<html><head><title>示例</title></head><body>正文</body></html>'),
+    })
+    vi.stubGlobal('fetch', fetchMock)
+    const meta = await fetchClipMeta('example.com/article')
+    expect(fetchMock).toHaveBeenCalledTimes(1)
+    expect(meta.title).toBe('示例')
+  })
+
+  it('关闭 ⇒ 零请求发出（fail-closed），返回空结果', async () => {
+    setClipConsent(false)
+    const fetchMock = vi.fn()
+    vi.stubGlobal('fetch', fetchMock)
+    const meta = await fetchClipMeta('example.com/article')
+    expect(fetchMock).not.toHaveBeenCalled()
+    expect(meta).toEqual(EMPTY_CLIP)
+  })
+})
+
+describe('clipTargetHost · 目标主机解析（供 UI 明示）', () => {
+  it('公网 URL ⇒ 返回域名', () => {
+    expect(clipTargetHost('example.com/article')).toBe('example.com')
+    expect(clipTargetHost('https://news.example.org/x')).toBe('news.example.org')
+  })
+  it('环回/本机 ⇒ 返回对应主机', () => {
+    expect(clipTargetHost('http://127.0.0.1:8080/x')).toBe('127.0.0.1')
+    expect(clipTargetHost('http://localhost:3000')).toBe('localhost')
+  })
+  it('畸形输入 ⇒ 返回空串（不抛错）', () => {
+    expect(clipTargetHost('http://%%%bad')).toBe('')
   })
 })

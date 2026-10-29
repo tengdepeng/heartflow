@@ -4,6 +4,8 @@
 // 站点禁止跨域读取（CORS）时优雅降级为空结果，交由用户手动填写。
 // ============================================================
 
+import { loadSchema } from '@/engine/storage/core'
+
 export interface ClipMeta {
   title: string
   description: string
@@ -27,6 +29,30 @@ export function normalizeUrl(input: string): string {
   if (!url) return ''
   if (!/^https?:\/\//i.test(url)) url = 'https://' + url
   return url
+}
+
+/**
+ * 用户是否已显式同意网页剪藏向公网抓取元信息（第1条·本地私有·可关）。
+ * 默认 true（不硬拒：剪藏是用户主动触发、显式粘贴 URL 的取数动作，与「本地数据外发」
+ * 语义不同）；任何存储异常回落 true 以保留既有功能。置 false ⇒ fetchClipMeta 直接返回
+ * 空结果（fail-closed，零请求发出）。
+ */
+export function isExternalClipAllowed(): boolean {
+  try {
+    const co = loadSchema().config.complianceOverride
+    return co?.allowExternalClipFetch !== false
+  } catch {
+    return true
+  }
+}
+
+/** 解析剪藏目标主机名（供 UI 在请求前明示），解析失败返回空串。 */
+export function clipTargetHost(input: string): string {
+  try {
+    return new URL(normalizeUrl(input)).hostname
+  } catch {
+    return ''
+  }
 }
 
 function pickMeta(doc: Document, selectors: string[]): string {
@@ -59,6 +85,8 @@ function detectContentType(doc: Document): ClipMeta['contentType'] {
 export async function fetchClipMeta(input: string): Promise<ClipMeta> {
   const url = normalizeUrl(input)
   if (!url) return { ...EMPTY_CLIP }
+  // 第1条·本地私有：显式同意闸。关闭 ⇒ 零请求发出（fail-closed）。
+  if (!isExternalClipAllowed()) return { ...EMPTY_CLIP }
   const controller = new AbortController()
   const timer = setTimeout(() => controller.abort(), 8000)
   try {
