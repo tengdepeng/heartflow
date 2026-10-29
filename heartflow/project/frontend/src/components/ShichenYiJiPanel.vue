@@ -278,7 +278,7 @@ function sameLocalDay(a: Date, b: Date): boolean {
   line-height: 16px;
 }
 .sx-track.is-lucky { color: var(--text-primary); background: rgba(var(--sr-gold-rgb), 0.28); }
-.sx-track.is-unlucky { color: rgba(var(--hf-ink-warm-232-224-216-rgb), 0.62); background: rgba(var(--hf-white-rgb), 0.05); }
+.sx-track.is-unlucky { color: var(--sx-unlucky-fg, rgba(var(--hf-ink-warm-232-224-216-rgb), 0.62)); background: rgba(var(--hf-white-rgb), 0.05); }
 
 .sx-empty {
   margin: var(--hf-s-sm) 0 0;
@@ -293,4 +293,10 @@ function sameLocalDay(a: Date, b: Date): boolean {
   color: var(--sx-dim);
   opacity: 0.8;
 }
+
+/* 浅底：凶徽标文字 alpha 0.62 → 0.72。
+   暖墨通道浅底值 59,51,43 压在白叠加底（实测合成 rgb(243,242,240)）上，
+   alpha 0.62 实测仅 3.72:1（need 4.5）；提至 0.72 后实测达标。
+   深底走 var() fallback（232,224,216 @0.62）⇒ 逐字节不变。 */
+[data-bg='light'] .sx-track.is-unlucky { --sx-unlucky-fg: rgba(var(--hf-ink-warm-232-224-216-rgb), 0.72); }
 </style>
