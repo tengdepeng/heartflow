@@ -66,6 +66,8 @@ const favicon = computed(() => (clip.value ? faviconUrl(normalizedUrl.value) : '
 
 /** 待用户确认的非本机目标主机（'' = 无待确认） */
 const pendingHost = ref('')
+/** 用户已确认过的非本机目标主机（同主机后续抓取不再重复询问；换主机须重新确认） */
+const confirmedHost = ref('')
 
 const TYPE_LABEL: Record<ClipMeta['contentType'], string> = {
   article: '文章',
@@ -89,7 +91,9 @@ async function doFetch() {
   }
   const host = clipTargetHost(url)
   // 非本机地址：请求前先明示目标域名，取得用户确认后再发（不硬拒、保留功能）
-  if (host && !isLocalBoundaryUrl(url) && pendingHost.value !== host) {
+  // ⚠️ 判据用 confirmedHost（已确认过的目标），不是 pendingHost（待确认目标）：
+  //    用 pendingHost 会导致「确认」动作清空 pendingHost 后又走进本分支 → 死循环、永不发起。
+  if (host && !isLocalBoundaryUrl(url) && confirmedHost.value !== host) {
     pendingHost.value = host
     return
   }
@@ -109,8 +113,10 @@ async function doFetch() {
 /** 用户在明示横幅上确认：向该非本机主机发起抓取 */
 function confirmFetch() {
   const host = pendingHost.value
+  if (!host) return
+  confirmedHost.value = host
   pendingHost.value = ''
-  if (host) doFetch()
+  doFetch()
 }
 
 /** 用户取消：放弃本次抓取 */

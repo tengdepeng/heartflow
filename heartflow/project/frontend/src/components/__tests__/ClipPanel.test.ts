@@ -19,7 +19,7 @@ const SAMPLE_HTML = `<!DOCTYPE html>
   <p>这里是正文内容，介绍类型系统、泛型与装饰器。</p>
 </body></html>`
 
-async function mountPanel(kv: Record<string, any> = {}) {
+async function mountPanel(kv: Record<string, any> = {}, config?: Record<string, any>) {
   vi.resetModules()
   const storageMock = createMockStorage()
   storageMock.setItem('heartflow:storage', JSON.stringify({
@@ -27,6 +27,7 @@ async function mountPanel(kv: Record<string, any> = {}) {
     kvStore: kv,
     sessions: [],
     crystals: [],
+    ...(config ? { config } : {}),
   }))
   ;(globalThis as any).localStorage = storageMock
   invalidateCache()
@@ -34,6 +35,21 @@ async function mountPanel(kv: Record<string, any> = {}) {
   const wrapper = mount(mod.default)
   await wrapper.vm.$nextTick()
   return wrapper
+}
+
+/** 点「抓取元信息」 */
+async function clickFetch(wrapper: any) {
+  await wrapper.findAll('button.cl-btn-primary').find((b: any) => b.text() === '抓取元信息')!.trigger('click')
+  await wrapper.vm.$nextTick()
+}
+
+/** 若出现「确认抓取」横幅则确认（外部地址需两步，本机地址一步到位） */
+async function confirmIfShown(wrapper: any) {
+  const btn = wrapper.findAll('button').find((b: any) => b.text() === '确认抓取')
+  if (btn) {
+    await btn.trigger('click')
+    await wrapper.vm.$nextTick()
+  }
 }
 
 function readKv() {
@@ -56,7 +72,8 @@ describe('ClipPanel 网页剪藏', () => {
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response(SAMPLE_HTML, { status: 200, headers: { 'Content-Type': 'text/html' } })))
     const wrapper = await mountPanel({})
     await wrapper.find('input.cl-input').setValue('https://example.com/article')
-    await wrapper.findAll('button.cl-btn-primary').find(b => b.text() === '抓取元信息')!.trigger('click')
+    await clickFetch(wrapper)
+    await confirmIfShown(wrapper)
     await wrapper.vm.$nextTick()
     await wrapper.vm.$nextTick()
 
@@ -69,7 +86,8 @@ describe('ClipPanel 网页剪藏', () => {
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response(SAMPLE_HTML, { status: 200, headers: { 'Content-Type': 'text/html' } })))
     const wrapper = await mountPanel({})
     await wrapper.find('input.cl-input').setValue('example.com/article')
-    await wrapper.findAll('button.cl-btn-primary').find(b => b.text() === '抓取元信息')!.trigger('click')
+    await clickFetch(wrapper)
+    await confirmIfShown(wrapper)
     await wrapper.vm.$nextTick()
     await wrapper.vm.$nextTick()
 
@@ -89,7 +107,8 @@ describe('ClipPanel 网页剪藏', () => {
     vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new TypeError('Failed to fetch')))
     const wrapper = await mountPanel({})
     await wrapper.find('input.cl-input').setValue('https://blocked.example.com')
-    await wrapper.findAll('button.cl-btn-primary').find(b => b.text() === '抓取元信息')!.trigger('click')
+    await clickFetch(wrapper)
+    await confirmIfShown(wrapper)
     await wrapper.vm.$nextTick()
     await wrapper.vm.$nextTick()
 
@@ -101,7 +120,8 @@ describe('ClipPanel 网页剪藏', () => {
     vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new TypeError('Failed to fetch')))
     const wrapper = await mountPanel({})
     await wrapper.find('input.cl-input').setValue('https://blocked.example.com')
-    await wrapper.findAll('button.cl-btn-primary').find(b => b.text() === '抓取元信息')!.trigger('click')
+    await clickFetch(wrapper)
+    await confirmIfShown(wrapper)
     await wrapper.vm.$nextTick()
     await wrapper.vm.$nextTick()
 
@@ -113,5 +133,83 @@ describe('ClipPanel 网页剪藏', () => {
     expect(bookmarks).toHaveLength(1)
     expect(bookmarks[0].url).toBe('https://blocked.example.com')
     expect(bookmarks[0].title).toBe('https://blocked.example.com')
+  })
+})
+
+// ============================================================
+// 第1条·本地私有 · 外部抓取明示确认流程（breeze 范式）
+// ⚠️ 这组用例是「确认后必须真正发起请求」的判别力测试：
+//    若确认动作清空了待确认标记导致再次回到确认分支 ⇒ 永远抓不到 ⇒ 本组必红。
+// ============================================================
+describe('ClipPanel · 外部抓取明示确认', () => {
+  beforeEach(() => {
+    vi.restoreAllMocks()
+  })
+
+  it('非本机地址：确认前零请求，且明示目标域名', async () => {
+    const fetchMock = vi.fn()
+    vi.stubGlobal('fetch', fetchMock)
+    const wrapper = await mountPanel({})
+    await wrapper.find('input.cl-input').setValue('https://example.com/article')
+    await clickFetch(wrapper)
+
+    expect(fetchMock).not.toHaveBeenCalled()
+    expect(wrapper.text()).toContain('example.com')
+    expect(wrapper.text()).toContain('确认抓取')
+  })
+
+  it('点「确认抓取」后真正发起请求（判别力：确认不能是死循环）', async () => {
+    const fetchMock = vi.fn().mockResolvedValue(new Response(SAMPLE_HTML, { status: 200, headers: { 'Content-Type': 'text/html' } }))
+    vi.stubGlobal('fetch', fetchMock)
+    const wrapper = await mountPanel({})
+    await wrapper.find('input.cl-input').setValue('https://example.com/article')
+    await clickFetch(wrapper)
+    await confirmIfShown(wrapper)
+    await wrapper.vm.$nextTick()
+    await wrapper.vm.$nextTick()
+
+    expect(fetchMock).toHaveBeenCalledTimes(1)
+    expect(String(fetchMock.mock.calls[0][0])).toContain('example.com')
+    expect(wrapper.text()).toContain('深入浅出 TypeScript')
+  })
+
+  it('本机地址（127.0.0.1）：单击直接抓取，无确认横幅', async () => {
+    const fetchMock = vi.fn().mockResolvedValue(new Response(SAMPLE_HTML, { status: 200, headers: { 'Content-Type': 'text/html' } }))
+    vi.stubGlobal('fetch', fetchMock)
+    const wrapper = await mountPanel({})
+    await wrapper.find('input.cl-input').setValue('http://127.0.0.1:7860/article')
+    await clickFetch(wrapper)
+    await wrapper.vm.$nextTick()
+
+    expect(fetchMock).toHaveBeenCalledTimes(1)
+    expect(wrapper.text()).not.toContain('确认抓取')
+  })
+
+  it('换到另一个主机须重新确认（确认不跨主机复用）', async () => {
+    const fetchMock = vi.fn().mockResolvedValue(new Response(SAMPLE_HTML, { status: 200, headers: { 'Content-Type': 'text/html' } }))
+    vi.stubGlobal('fetch', fetchMock)
+    const wrapper = await mountPanel({})
+    await wrapper.find('input.cl-input').setValue('https://a.example.com/x')
+    await clickFetch(wrapper)
+    await confirmIfShown(wrapper)
+    expect(fetchMock).toHaveBeenCalledTimes(1)
+
+    // 换成另一主机 → 必须重新明示
+    await wrapper.find('input.cl-input').setValue('https://b.example.org/y')
+    await clickFetch(wrapper)
+    expect(fetchMock).toHaveBeenCalledTimes(1)
+    expect(wrapper.text()).toContain('b.example.org')
+  })
+
+  it('同意闸关闭 ⇒ 零请求并给出提示', async () => {
+    const fetchMock = vi.fn()
+    vi.stubGlobal('fetch', fetchMock)
+    const wrapper = await mountPanel({}, { complianceOverride: { allowExternalClipFetch: false } })
+    await wrapper.find('input.cl-input').setValue('https://example.com/article')
+    await clickFetch(wrapper)
+    await wrapper.vm.$nextTick()
+
+    expect(fetchMock).not.toHaveBeenCalled()
+    expect(wrapper.text()).toContain('外部网页剪藏已关闭')
   })
 })
