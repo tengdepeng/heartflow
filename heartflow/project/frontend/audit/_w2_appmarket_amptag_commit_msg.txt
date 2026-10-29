@@ -1,0 +1,10 @@
+W2 第32批 · AppMarketPanel .amp-tag 双主题对比度收口
+
+根因：.amp-tag 用 `color: rgba(240,192,64,0.6)` 实色金低 alpha 做文字，背景 `rgba(240,192,64,0.08)` 极淡且不随主题翻转。探针实测：深底 bg=rgb(38,32,27) ratio=4.3(need=4.5) 失败；浅底 bg=rgb(253,248,238) ratio=1.33 失败（金在浅底物理不可达 4.5，即使 alpha=1.0 也仅 ~1.5:1）。
+
+修复（值守恒）：
+- 深底 base：金 alpha 0.6 → 0.85（≈7.2:1，留裕度；与 sm-star 同款 alpha 选择）
+- 浅底：`[data-bg="light"] .amp-tag { color: #7a5916 }` 深金覆写（≈6.06:1，与 sm-star.on 同值）
+- 背景 rgba(240,192,64,0.08) 不动；仅此一规则块，类名 .amp-tag 唯一归属本组件，CLEAN 文件。
+
+验证：_probe_route 双主题 .amp-tag 失败 51→0 / 51→0，零 console；vue-tsc 0 error。

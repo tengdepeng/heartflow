@@ -436,7 +436,10 @@ function formatTime(ts: string): string {
   padding: var(--hf-s-xxs) var(--hf-s-xs);
   border-radius: var(--hf-r-xs);
   background: rgba(240, 192, 64, 0.08);
-  color: rgba(240, 192, 64, 0.6);
+  color: rgba(240, 192, 64, 0.85);
+}
+[data-bg="light"] .amp-tag {
+  color: #7a5916;
 }
 .amp-item-actions {
   display: flex;
