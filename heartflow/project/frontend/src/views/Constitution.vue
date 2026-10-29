@@ -1449,11 +1449,11 @@ function onThresholdChange(e: Event): void {
   background: rgba(var(--accent-rgb), 0.08);
   color: var(--accent-text);
   letter-spacing: 1px;
-  opacity: 0.5;
 }
 
 .seal-icon {
   font-size: var(--hf-f-micro);
+  opacity: 0.6;
 }
 
 .pillar-base {
@@ -1586,7 +1586,17 @@ function onThresholdChange(e: Event): void {
 }
 
 .scroll-item--disabled {
-  opacity: 0.45;
+  opacity: 0.7;
+}
+
+/* 禁用态：容器 opacity 稀释整块，故禁用项内文字改用近白幽灵色，
+   经 0.7 稀释后仍 ≥8:1 达标；启用态为彩色(紫/灰)、禁用态为幽灵白，状态区分更清晰 */
+.scroll-item--disabled .scroll-item-number,
+.scroll-item--disabled .scroll-item-btn,
+.scroll-item--disabled .effect-toggle-label,
+.scroll-item--disabled .effect-toggle-icon,
+.scroll-item--disabled .drag-handle {
+  color: var(--text-primary);
 }
 
 .scroll-item-left {

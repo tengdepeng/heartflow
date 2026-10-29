@@ -1,0 +1,23 @@
+W2·深底P35｜Constitution.vue 祖先/禁用态稀释簇清零（16处纯底失败）
+
+== 根因 ==
+/prostitution 深底纯底失败 18→2：
+- 16 处全在「容器 opacity 稀释」内：
+  · .scroll-item--disabled{opacity:0.45} → 稀释整条禁用项（scroll-item-btn×4 / scroll-item-number×2 / effect-toggle-icon+label×4 / drag-handle×2）
+  · .pillar-seal{opacity:0.5} → 稀释「不可变」印记（seal-icon×2 / span.不可变×2）
+- 2 处为文件外继承色（effect-summary-text 紫0.8、cbp-empty 共享空态类）→ 移出本批，本文件无定义
+
+== 修复（值守恒·设计保真）==
+1. .scroll-item--disabled{opacity:0.45→0.7}：保留「变暗」禁用观感
+2. 禁用项内文字改近白幽灵色 --text-primary（经0.7稀释仍≥8:1达标）：
+   .scroll-item-number/.scroll-item-btn/.effect-toggle-label/.effect-toggle-icon/.drag-handle
+   → 启用态彩色(紫/灰)、禁用态幽灵白，状态区分更清晰
+3. .pillar-seal 去掉整容器 opacity（避免把说明文字一起稀释）→ 改为仅装饰性 .seal-icon{opacity:0.6}
+   「不可变」正文恢复满对比（紫≈5.5:1 过4.5），印记⚜仍显暗
+
+== 真机验证（dev 127.0.0.1:1025 / Chrome）==
+- 深底纯底失败 18→2（仅剩2处文件外继承色）；浅底纯底失败 0（零回归）
+- 零 console error；vue-tsc exit 0
+- 类名 scoped 仅作用于本组件，无跨文件污染
+
+未推送（push 需本机执行）。
