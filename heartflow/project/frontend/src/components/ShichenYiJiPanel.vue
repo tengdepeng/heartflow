@@ -144,8 +144,8 @@ function sameLocalDay(a: Date, b: Date): boolean {
   --sx-ink: var(--text-primary, #e8e0d8);
   --sx-dim: var(--text-medium, rgba(232, 224, 216, 0.6));
   --sx-gold: var(--sr-gold, var(--accent, #d4a574));
-  --sx-line: rgba(232, 224, 216, 0.12);
-  --sx-line2: rgba(212, 165, 116, 0.18);
+  --sx-line: rgba(var(--hf-ink-warm-232-224-216-rgb), 0.12);
+  --sx-line2: rgba(var(--sr-gold-rgb), 0.18);
 
   margin-top: var(--hf-s-md);
   padding-top: var(--hf-s-md);
@@ -184,7 +184,7 @@ function sameLocalDay(a: Date, b: Date): boolean {
   position: relative;
   height: 6px;
   border-radius: var(--hf-r-pill);
-  background: rgba(255, 255, 255, 0.06);
+  background: rgba(var(--hf-white-rgb), 0.06);
 }
 .sx-now-fill {
   position: absolute;
@@ -192,7 +192,7 @@ function sameLocalDay(a: Date, b: Date): boolean {
   top: 0;
   bottom: 0;
   border-radius: var(--hf-r-pill);
-  background: linear-gradient(90deg, rgba(212, 165, 116, 0.3), var(--sx-gold));
+  background: linear-gradient(90deg, rgba(var(--sr-gold-rgb), 0.3), var(--sx-gold));
 }
 .sx-now-dot {
   position: absolute;
@@ -202,7 +202,7 @@ function sameLocalDay(a: Date, b: Date): boolean {
   margin-left: -5px;
   border-radius: 50%;
   background: var(--sx-gold);
-  box-shadow: 0 0 6px rgba(212, 165, 116, 0.55);
+  box-shadow: 0 0 6px rgba(var(--sr-gold-rgb), 0.55);
   transform: translateY(-50%);
 }
 .sx-now-text {
@@ -237,7 +237,7 @@ function sameLocalDay(a: Date, b: Date): boolean {
 }
 .sx-item.is-now {
   border-color: var(--sx-gold);
-  box-shadow: 0 0 0 1px rgba(212, 165, 116, 0.25) inset;
+  box-shadow: 0 0 0 1px rgba(var(--sr-gold-rgb), 0.25) inset;
 }
 
 .sx-branch {
@@ -277,8 +277,8 @@ function sameLocalDay(a: Date, b: Date): boolean {
   font-size: 10px;
   line-height: 16px;
 }
-.sx-track.is-lucky { color: var(--text-primary); background: rgba(212, 165, 116, 0.28); }
-.sx-track.is-unlucky { color: rgba(232, 224, 216, 0.62); background: rgba(255, 255, 255, 0.05); }
+.sx-track.is-lucky { color: var(--text-primary); background: rgba(var(--sr-gold-rgb), 0.28); }
+.sx-track.is-unlucky { color: rgba(var(--hf-ink-warm-232-224-216-rgb), 0.62); background: rgba(var(--hf-white-rgb), 0.05); }
 
 .sx-empty {
   margin: var(--hf-s-sm) 0 0;

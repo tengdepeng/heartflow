@@ -85,7 +85,7 @@ const dayCardEnabled = useAlmanacDayCardEnabled()
   --dl-ink: var(--text-primary, #e8e0d8);
   --dl-dim: var(--text-medium, rgba(232, 224, 216, 0.6));
   --dl-gold: var(--sr-gold, var(--accent, #d4a574));
-  --dl-line: rgba(232, 224, 216, 0.12);
+  --dl-line: rgba(var(--hf-ink-warm-232-224-216-rgb), 0.12);
   position: relative;
   z-index: var(--hf-z-raised);
   display: flex;
@@ -96,7 +96,7 @@ const dayCardEnabled = useAlmanacDayCardEnabled()
   padding: var(--hf-s-sm) 12px;
   border-radius: var(--hf-r-md);
   border: 1px solid var(--dl-line);
-  background: rgba(255, 255, 255, 0.03);
+  background: rgba(var(--hf-white-rgb), 0.03);
   color: var(--dl-ink);
   max-width: 240px;
 }
@@ -157,7 +157,7 @@ const dayCardEnabled = useAlmanacDayCardEnabled()
 .dl-dual-tag {
   font-size: 10px;
   color: var(--dl-dim);
-  border: 1px solid rgba(232, 224, 216, 0.16);
+  border: 1px solid rgba(var(--hf-ink-warm-232-224-216-rgb), 0.16);
   border-radius: var(--hf-r-hair);
   padding: 0 4px;
   white-space: nowrap;
