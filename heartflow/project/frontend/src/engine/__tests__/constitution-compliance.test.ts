@@ -353,9 +353,30 @@ describe('宪法合规 · 数据主权 （第1条）', () => {
       // 并降级到系统内置语音 ⇒ fail-closed by construction，与 modules/sync/transport.ts
       // 同一守卫范式，守第1条本地私有。
       'modules/tts/breeze-tts2-provider.ts',
+      // 远程字体：按用户显式授权（allowRemoteFonts）在 <head> 注入 Google Fonts 的
+      // <link>（document.createElement('link')），属「同意开关」型出网，非裸外联。
+      // 守卫由 useRemoteFonts.test.ts 盯着（未授权 ⇒ 零注入，fail-closed），与下方
+      // 第1条纯文本扫描互补——本文件进白名单仅豁免「createElement('link')」字面量，
+      // 真正的 fail-closed 由该回归测试保证。
+      'modules/guard/useRemoteFonts.ts',
     ]
 
     const violations: string[] = []
+
+    // 第1条出网通道识别：覆盖 fetch 之外的外联手段。
+    // 纯文本扫描无法区分「本地边界校验」与「裸外联」，故命中后仍需 SANCTIONED_NETWORK_FILES
+    // 声明 + 该文件确有对应守卫（由 breeze-boundary 范式回归测试单独盯着守卫本身）。
+    const NETWORK_CALL_RE = [
+      /\bfetch\(/,
+      /new\s+WebSocket\s*\(/,
+      /new\s+EventSource\s*\(/,
+      /navigator\.sendBeacon\s*\(/,
+      /XMLHttpRequest/,
+      // 硬编外部 URL 的窗口/系统打开（内部路由跳转用 '/' 开头，不匹配）
+      /(?:window\.open|openUrl)\(\s*['"]https?:\/\/(?!localhost|127\.0\.0\.1|\[::1\]|0\.0\.0\.0|10\.|192\.168\.|172\.(?:1[6-9]|2\d|3[01])\.|169\.254\.)/i,
+      // DOM 注入外链资源（link/script），useRemoteFonts 已声明且受守卫
+      /createElement\(\s*['"](?:link|script)['"]\s*\)/,
+    ]
 
     for (const file of srcFiles) {
       // 测试文件非发布网络代码，且内部常含 fetch( 字面量（如本测试），跳过
@@ -363,13 +384,14 @@ describe('宪法合规 · 数据主权 （第1条）', () => {
 
       const lines = readFileSync(file, 'utf-8').split('\n')
       lines.forEach((line, idx) => {
-        if (!line.includes('fetch(')) return
-        // 注释行豁免
-        if (line.trim().startsWith('//')) return
+        // 注释行豁免（// 行与 JSDoc 续行 * ）
+        if (line.trim().startsWith('//') || /^\s*\*/.test(line)) return
         // 测试 mock / 字符串字面量豁免
         if (line.includes('vi.fn') || line.includes('mock')) return
         // 函数名/标识符里的 prefetch( 子串豁免（如 prefetchRooms、useRoutePrefetch）
         if (/(?:prefetch|refetch)\s*\(/i.test(line)) return
+        const hit = NETWORK_CALL_RE.some(re => re.test(line))
+        if (!hit) return
 
         const normalized = file.replace(/\\/g, '/')
         const isSanctioned = SANCTIONED_NETWORK_FILES.some(f => normalized.endsWith(f))
@@ -381,7 +403,7 @@ describe('宪法合规 · 数据主权 （第1条）', () => {
 
     if (violations.length > 0) {
       expect.fail(
-        `第1条（本地私有）：发现未声明的网络请求（裸 fetch）：\n${violations
+        `第1条（本地私有）：发现未声明的网络请求（fetch / WebSocket / EventSource / sendBeacon / XMLHttpRequest / 硬编外链打开 / DOM 注入外链）：\n${violations
           .map(v => `  - ${v}`)
           .join('\n')}\n若确为必要网络能力，请将其纳入 SANCTIONED_NETWORK_FILES 并附合规说明。`,
       )
