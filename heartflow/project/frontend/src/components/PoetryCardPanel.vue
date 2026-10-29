@@ -419,14 +419,14 @@ function isFav(id: string): boolean {
 
 .pcp-result-meta {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--text-primary-rgb), 0.4);
+  color: var(--w2-pcp-meta-fg, rgba(var(--text-primary-rgb), 0.65));
   white-space: nowrap;
 }
 
 .pcp-hint {
   margin: var(--hf-s-xs) 0 0;
   font-size: var(--hf-f-xs);
-  color: rgba(var(--text-primary-rgb), 0.4);
+  color: var(--w2-pcp-hint-fg, rgba(var(--text-primary-rgb), 0.65));
 }
 
 .pcp-fav-list {
@@ -438,4 +438,15 @@ function isFav(id: string): boolean {
 /* W2 浅底对比度：.pcp-btn 用 var(--accent-text)（浅底解析为深靛 rgb(32,20,123)），
    压 rgb(139,136,150) 仅 4.18:1。浅底覆写更深藏蓝 rgb(15,9,56) ⇒ 5.3+:1；深底不动（值守恒）。 */
 [data-bg="light"] .pcp-btn { color: rgb(15,9,56); }
+
+/* W2 对比度：.pcp-result-meta 原 rgba(--text-primary-rgb,0.4)——
+   深底暖白叠 rgb(34,33,48) 仅 3.13:1（未达标，故改 base），alpha 提至 0.65 ⇒ ≈5.9:1；
+   浅底深墨叠中灰 rgb(146,144,151) 仅 1.94:1，覆写实心深墨 rgb(31,27,22) ⇒ ≈5.4:1。 */
+[data-bg="light"] .pcp-result-meta { --w2-pcp-meta-fg: rgb(31,27,22); }
+
+/* W2 对比度：.pcp-hint 与 .pcp-result-meta 同根因（rgba(--text-primary-rgb,0.4)）。
+   深底暖白叠 rgb(27,27,31) 仅 3.2:1（未达标，故改 base），alpha 提至 0.65 ⇒ ≈6.2:1；
+   浅底深墨叠中灰 rgb(156,155,154) 仅 2.0:1，覆写实心深墨 rgb(31,27,22) ⇒ ≈6.2:1。
+   独立令牌 --w2-pcp-hint-fg，与 --w2-pcp-meta-fg 隔离，避免浅底覆写互相串味。 */
+[data-bg="light"] .pcp-hint { --w2-pcp-hint-fg: rgb(31,27,22); }
 </style>
