@@ -1,0 +1,28 @@
+W2 第39批 · GENERIC 子簇批量2：10文件/15类深底对比度收编（值守恒）
+
+## 背景
+接第38批「最安全子簇」范式，对 7 路由深底 pureBg 剩余 71 处中的
+15 类（10 文件）批量收编。浅底 13+2 类 pureBg=0 已实测 ⇒ 新增浅底
+覆写一律锁原值（像素零变化）；已有浅底覆写的类只改深底 fallback。
+
+## 改动（10文件/17+1处编辑/约50处探针失败）
+- AdvisorDailyLifePanel: adp-scene-occ/desc/empty 令牌化 0.65 + 浅底锁原值（新骨架）
+- AdvisorScheduler: as-dispatch-hint fallback var(--hf-ink-strong-1)(白0.4) → 白0.6
+- AdvisorHub: ah-aura-desc 紫0.38 令牌化 0.85 + 浅底锁原值
+- AstronomyPanel: astro-item-note opacity 0.4→0.65（浅底覆写已存在）
+- EmotionGarden: trend-bar-label 0.25 令牌化 0.6 + 浅底锁原值；
+  activity/weather/intensity-hint×3 opacity 0.6→0.85（浅底0.75覆写已存在）
+- BodyGreenhouse: ov-note-warn 深底红 #c05050→#d06868（浅底#a83232覆写已存在）
+- WellnessPlanPanel: wp-acu-pos opacity 0.55→0.65 + 浅底锁原值
+- HealthReportPanel: hrp-period fallback #4a5a6a → 亮蓝灰 rgba(168,196,222,0.9)
+- PluginMarket: pm-doc-tier-title em + pm-sandbox-stat-num em 暖白0.5→0.65
+  令牌化 + 浅底锁原值
+- Bag + Rest: bc-sep（同构同名类）opacity 0.3→0.8（浅底深墨提opacity只增对比）
+
+## 建模校验（探针多点校验模型）
+改后 3.5(glyph)~9:1，全过各自门槛（文本4.5/glyph3）。
+
+## 验证
+- 7路由深/浅靶向探针：本批15类深底失败全归零；深底 pureBg 71→20；
+  浅底 pureBg=0（零回归）；零 console error
+- 脚本护栏（5条浅底覆写存在性）+ 命中数校验全部通过

@@ -130,10 +130,14 @@ onMounted(() => {
 .adp-scene.active { border-color: rgba(var(--accent-rgb), 0.25); }
 .adp-scene-head { display: flex; align-items: center; justify-content: space-between; gap: var(--hf-s-sm); }
 .adp-scene-name { font-size: var(--hf-f-xs); font-weight: var(--hf-fw-semibold); color: var(--text-high, rgba(232, 224, 216, 0.88)); }
-.adp-scene-occ { font-size: var(--hf-f-micro); color: rgba(232, 221, 208, 0.4); }
-.adp-scene-desc { font-size: var(--hf-f-micro); color: rgba(232, 221, 208, 0.45); margin: var(--hf-s-xs) 0; line-height: 1.4; }
+.adp-scene-occ { font-size: var(--hf-f-micro); color: var(--w2-adp-scene-occ-fg, rgba(232, 221, 208, 0.65)); }
+.adp-scene-desc { font-size: var(--hf-f-micro); color: var(--w2-adp-scene-desc-fg, rgba(232, 221, 208, 0.65)); margin: var(--hf-s-xs) 0; line-height: 1.4; }
 .adp-scene-acts { display: flex; flex-wrap: wrap; gap: var(--hf-s-xs); }
-.adp-scene-empty { font-size: var(--hf-f-micro); color: rgba(232, 221, 208, 0.45); }
+.adp-scene-empty { font-size: var(--hf-f-micro); color: var(--w2-adp-scene-empty-fg, rgba(232, 221, 208, 0.65)); }
+/* W2 第39批：浅底覆写锁原值（深底 fallback 已提权，浅底像素零变化） */
+[data-bg="light"] .adp-scene-occ { --w2-adp-scene-occ-fg: rgba(232, 221, 208, 0.4); }
+[data-bg="light"] .adp-scene-desc { --w2-adp-scene-desc-fg: rgba(232, 221, 208, 0.45); }
+[data-bg="light"] .adp-scene-empty { --w2-adp-scene-empty-fg: rgba(232, 221, 208, 0.45); }
 
 .adp-list { display: flex; flex-direction: column; gap: var(--hf-s-sm); }
 .adp-item { padding: var(--hf-s-md) var(--hf-s-md); border-radius: var(--hf-r-md); background: var(--bg-surface); border: 1px solid rgba(255,255,255,0.05); }

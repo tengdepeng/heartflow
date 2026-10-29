@@ -2210,7 +2210,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   color: var(--text-low);
   letter-spacing: 0.5px;
   margin-right: var(--hf-s-xxs);
-  opacity: 0.6;
+  opacity: 0.85;
 }
 .intensity-btn {
   display: inline-flex;
@@ -2266,7 +2266,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   color: var(--text-low);
   letter-spacing: 0.5px;
   margin-right: var(--hf-s-xxs);
-  opacity: 0.6;
+  opacity: 0.85;
 }
 .weather-btn {
   display: inline-flex;
@@ -2735,7 +2735,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
 }
 .trend-bar-label {
   font-size: var(--hf-f-micro);
-  color: rgba(var(--text-primary-rgb), 0.25);
+  color: var(--w2-trend-bar-label-fg, rgba(var(--text-primary-rgb), 0.6));
 }
 .trend-bar-date {
   font-size: var(--hf-f-micro);
@@ -3397,7 +3397,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   color: var(--text-low);
   letter-spacing: 0.5px;
   margin-right: var(--hf-s-xxs);
-  opacity: 0.6;
+  opacity: 0.85;
 }
 .activity-btn {
   display: inline-flex;
@@ -4046,4 +4046,5 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
 [data-bg="light"] .filter-pill { --w2-filter-pill-fg: rgba(31,27,22,1.00); }
 [data-bg="light"] .lod-level { --w2-lod-level-fg: rgba(20,38,28,1.00); opacity: 1; }
 [data-bg="light"] .yp-toggle { --w2-yp-toggle-fg: rgba(31, 27, 22, 0.98); }
+[data-bg="light"] .trend-bar-label { --w2-trend-bar-label-fg: rgba(var(--text-primary-rgb), 0.25); } /* W2 第39批锁原值 */
 </style>

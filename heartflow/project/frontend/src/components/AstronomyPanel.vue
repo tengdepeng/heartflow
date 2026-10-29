@@ -100,7 +100,7 @@ const eclipses = computed(() => getUpcomingEclipses(now, 3))
 .astro-item-main { flex: 1; display: flex; flex-direction: column; gap: var(--hf-s-xxs); min-width: 0; }
 .astro-item-name { font-size: var(--hf-f-xs); color: #e8dcc8; }
 .astro-item-sub { font-size: var(--hf-f-xs); opacity: 0.5; }
-.astro-item-note { font-size: var(--hf-f-xs); opacity: 0.4; max-width: 40%; text-align: right; }
+.astro-item-note { font-size: var(--hf-f-xs); opacity: 0.65; max-width: 40%; text-align: right; }
 .astro-empty { margin: 0; font-size: var(--hf-f-xs); opacity: 0.5; }
 /* W2 第十三批：浅底对比度翻深（深底基准色不变，覆写限定 [data-bg="light"]） */
 [data-bg="light"] .astro-item-name { color: var(--text-secondary); }

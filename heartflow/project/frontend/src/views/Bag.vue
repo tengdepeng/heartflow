@@ -551,7 +551,7 @@ useEscapeDismiss(() => store.showAddEvolution, () => { store.showAddEvolution = 
 
 .bc-sep {
   color: var(--text-secondary);
-  opacity: 0.3;
+  opacity: 0.8;
   font-size: var(--hf-f-micro);
 }
 

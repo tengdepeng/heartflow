@@ -1032,7 +1032,7 @@ const recentLogs = computed(() =>
 .ov-note { font-size: var(--hf-f-micro); color: var(--amber-text-muted); }
 .ov-note-good { color: var(--amber-text); } /* 浅底 var(--success) 浅绿 1.73 → 主题感知深墨 ~13:1（绿语义让位于可读，全局 --success 浅底翻转另议） */
 .ov-note-mid { color: var(--amber-text-muted); } /* 浅底 --warning 偏亮 → 主题感知深墨 ~6:1 */
-.ov-note-warn { color: var(--note-danger, #c05050); } /* 深底红(原值)，浅底深红~5:1 */
+.ov-note-warn { color: var(--note-danger, #d06868); } /* 深底红(原值)，浅底深红~5:1 */
 [data-bg="light"] .ov-note-warn { --note-danger: #a83232; }
 
 /* ===== 快速记录 (bh- 前缀) ===== */

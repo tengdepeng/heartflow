@@ -276,7 +276,7 @@ function handleDispatch(taskType: string) {
 
 .as-dispatch-hint {
   font-size: var(--hf-f-micro);
-  color: var(--w2-as-dispatch-hint-fg, var(--hf-ink-strong-1));
+  color: var(--w2-as-dispatch-hint-fg, rgba(var(--hf-ink-white-rgb), 0.6));
   margin-top: var(--hf-s-xxs);
 }
 

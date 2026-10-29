@@ -146,7 +146,8 @@ function fmtTime(iso: string): string {
 .wp-acu { margin-bottom: var(--hf-s-sm); }
 .wp-acu:last-child { margin-bottom: 0; }
 .wp-acu-name { font-size: var(--hf-f-sm); color: var(--text-high, rgba(232, 224, 216, 0.88)); display: flex; align-items: baseline; gap: var(--hf-s-xs); flex-wrap: wrap; }
-.wp-acu-pos { font-size: var(--hf-f-xs); opacity: 0.55; font-weight: var(--hf-fw-regular); }
+.wp-acu-pos { font-size: var(--hf-f-xs); opacity: 0.65; font-weight: var(--hf-fw-regular); }
+[data-bg="light"] .wp-acu-pos { opacity: 0.55; } /* W2 第39批浅底锁原值 */
 .wp-acu-tech { margin: var(--hf-s-xs) 0 0; font-size: var(--hf-f-xs); opacity: 0.7; }
 
 .wp-tea { display: flex; flex-wrap: wrap; gap: var(--hf-s-sm); }

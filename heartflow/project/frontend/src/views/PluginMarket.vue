@@ -1273,9 +1273,7 @@ function tierLabel(t: PluginTier): string {
 
 .pm-sandbox-stat-num em {
   font-size: var(--hf-f-xs);
-  font-weight: var(--hf-fw-regular);
-  color: rgba(var(--hf-ink-warm-237-224-212-rgb),0.5);
-  font-style: normal;
+  color: var(--w2-pm-sandbox-stat-num-em-fg, rgba(var(--hf-ink-warm-237-224-212-rgb), 0.65));
 }
 
 .pm-sandbox-stat-label {
@@ -1820,7 +1818,7 @@ function tierLabel(t: PluginTier): string {
 .pm-doc-tier-title em {
   font-style: normal;
   font-size: var(--hf-f-micro);
-  color: rgba(var(--hf-ink-warm-237-224-212-rgb), 0.5);
+  color: var(--w2-pm-doc-tier-title-em-fg, rgba(var(--hf-ink-warm-237-224-212-rgb), 0.65));
   border: 1px solid rgba(237, 224, 212, 0.16);
   border-radius: var(--hf-r-pill);
   padding: 0 var(--hf-s-xs);
@@ -2059,6 +2057,8 @@ function tierLabel(t: PluginTier): string {
 [data-bg="light"] .pm-doc-lead { --w2-pm-doc-lead-fg: rgba(64, 50, 38, 0.9); }
 [data-bg="light"] .pm-doc-tier-desc { --w2-pm-doc-tier-desc-fg: rgba(64, 50, 38, 0.9); }
 [data-bg="light"] .pm-doc-tier-meta { --w2-pm-doc-tier-meta-fg: rgba(64, 50, 38, 0.9); }
+[data-bg="light"] .pm-doc-tier-title em { --w2-pm-doc-tier-title-em-fg: rgba(var(--hf-ink-warm-237-224-212-rgb), 0.5); } /* W2 第39批锁原值 */
+[data-bg="light"] .pm-sandbox-stat-num em { --w2-pm-sandbox-stat-num-em-fg: rgba(var(--hf-ink-warm-237-224-212-rgb), 0.5); } /* W2 第39批锁原值 */
 [data-bg="light"] .pm-doc-api-desc { --w2-pm-doc-api-desc-fg: rgba(64, 50, 38, 0.9); }
 [data-bg="light"] .pm-doc-live-no { --w2-pm-doc-live-no-fg: rgba(64, 50, 38, 0.9); }
 [data-bg="light"] .pm-doc-live-desc { --w2-pm-doc-live-desc-fg: rgba(64, 50, 38, 0.9); }

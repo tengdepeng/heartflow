@@ -1108,7 +1108,7 @@ function onStickyPin(id: string) {
 .ah-aura-desc {
   font-size: var(--hf-f-xs);
   line-height: 1.6;
-  color: rgba(var(--accent-text-rgb), 0.38);
+  color: var(--w2-ah-aura-desc-fg, rgba(var(--accent-text-rgb), 0.85));
   margin: -4px 0 var(--hf-s-md);
 }
 
@@ -1432,6 +1432,7 @@ function onStickyPin(id: string) {
 [data-bg="light"] .ah-overview-label { --w2-ah-overview-label-fg: rgba(32, 20, 123, 0.9); }
 [data-bg="light"] .a-role { --w2-a-role-fg: rgba(32, 20, 123, 0.9); }
 [data-bg="light"] .a-personality { --w2-a-personality-fg: rgba(32, 20, 123, 0.9); }
+[data-bg="light"] .ah-aura-desc { --w2-ah-aura-desc-fg: rgba(var(--accent-text-rgb), 0.38); } /* W2 第39批锁原值 */
 
 /* W2 第十批-C（补）：白色继承文本在浅底不可读，浅底改深墨 */
 [data-bg="light"] .a-affinity-tier { color: var(--text-secondary); }

@@ -222,7 +222,7 @@ function formatRange(range: { start: string; end: string }): string {
 .hrp-periods { display: flex; gap: var(--hf-s-xs); }
 .hrp-period {
   padding: var(--hf-s-xs) var(--hf-s-md); font-size: var(--hf-f-xs); border: 1px solid rgba(107, 159, 196, 0.4);
-  border-radius: var(--hf-r-pill); background: transparent; color: var(--w2-hrp-period-fg, #4a5a6a); cursor: pointer;
+  border-radius: var(--hf-r-pill); background: transparent; color: var(--w2-hrp-period-fg, rgba(168, 196, 222, 0.9)); cursor: pointer;
 }
 .hrp-period.active { background: var(--accent-blue); border-color: var(--accent-blue); color: #fff; }
 .hrp-gen-btn {
