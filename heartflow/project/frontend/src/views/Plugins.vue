@@ -452,7 +452,7 @@ function uninstall(id: string) {
 
 .tier-badge.tier-experimental {
   background: rgba(255, 193, 7, 0.12);
-  color: #ffc107;
+  color: var(--w2-fg-warn, #ffc107);
 }
 
 .pl-plugin-desc {
@@ -543,15 +543,15 @@ function uninstall(id: string) {
   margin-left: auto;
   font-size: var(--hf-f-micro);
   letter-spacing: 0.5px;
-  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.55);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.8);
 }
 
 .cap-state.ready {
-  color: #a5d6a7;
+  color: var(--w2-fg-ok, #a5d6a7);
 }
 
 .cap-state.unauthorized {
-  color: #ffc107;
+  color: var(--w2-fg-warn, #ffc107);
 }
 
 .cap-state.disabled {
@@ -580,7 +580,7 @@ function uninstall(id: string) {
   border-radius: var(--hf-r-xs);
   border: 1px solid rgba(239, 154, 154, 0.25);
   background: transparent;
-  color: rgba(239, 154, 154, 0.8);
+  color: var(--w2-fg-danger, rgba(239, 154, 154, 0.8));
   cursor: pointer;
   font-family: inherit;
   transition: all var(--hf-motion-lg);
@@ -591,7 +591,7 @@ function uninstall(id: string) {
 .perm-revoke-all:hover:not(:disabled) {
   background: rgba(239, 154, 154, 0.1);
   border-color: rgba(239, 154, 154, 0.45);
-  color: #ef9a9a;
+  color: var(--w2-fg-danger, #ef9a9a);
 }
 
 .perm-revoke-all:disabled {
@@ -616,7 +616,7 @@ function uninstall(id: string) {
 
 .perm-label {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.6);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.8);
 }
 
 /* 权限开关 */
@@ -672,7 +672,7 @@ function uninstall(id: string) {
   padding: var(--hf-s-xxs) var(--hf-s-xs);
   border-radius: var(--hf-r-xs);
   background: rgba(var(--accent-rgb), 0.06);
-  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.55);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.8);
   font-family: var(--font-mono, monospace);
 }
 
@@ -684,12 +684,12 @@ function uninstall(id: string) {
 
 .status-on {
   font-size: var(--hf-f-xs);
-  color: #a5d6a7;
+  color: var(--w2-fg-ok, #a5d6a7);
 }
 
 .status-off {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.5);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.8);
 }
 
 /* ===== Actions ===== */
@@ -707,7 +707,7 @@ function uninstall(id: string) {
   border-radius: var(--hf-r-xs);
   border: 1px solid rgba(var(--accent-rgb), 0.15);
   background: transparent;
-  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.55);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.8);
   cursor: pointer;
   font-family: inherit;
   transition: all var(--hf-motion-xl);
@@ -780,4 +780,17 @@ function uninstall(id: string) {
    通道在浅底已自动翻深墨 ⇒ 提 alpha 在双主题上同向提升对比度，故深浅统一取值，
    无需 [data-bg="light"] 覆写（实测深底 9.15、浅底 6.30~8.55）。
    ⚠️ 令牌只放 alpha 数值：var() 位于 rgba() 的 alpha 位，写成完整 rgba() 会嵌套失效。 */
+/* W2 第43批：语义状态色的浅底覆写。
+   就绪绿 #a5d6a7 / 警告琥珀 #ffc107 / 危险粉 #ef9a9a 都是为「深底」设计的高明度彩色，
+   压到浅底(250,249,247 / 251,242,218)上实测仅 1.46~1.76 ⇒ 必须翻同色相的深版。
+   fallback 一律写原字面量 ⇒ 深底逐字节守恒；浅底令牌挂在视图根 .pl，
+   由 .status-on / .cap-state.* / .tier-badge.tier-experimental / .perm-revoke-all
+   （含其 :hover）继承，避免逐类覆写，也不与 .基类--变体 抢优先级。
+   ⚠️ 禁用态（.cap-state.disabled、.perm-revoke-all:disabled）按 WCAG 1.4.3
+   对「非激活组件」豁免，保持低 alpha 不变。 */
+[data-bg="light"] .pl {
+  --w2-fg-ok: #2f6b3a;
+  --w2-fg-warn: #7a5a14;
+  --w2-fg-danger: #a32c2c;
+}
 </style>
