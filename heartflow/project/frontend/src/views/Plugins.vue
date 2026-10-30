@@ -336,7 +336,7 @@ function uninstall(id: string) {
 .pl-overview-label {
   display: block;
   font-size: var(--hf-f-xs);
-  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.45);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), var(--w2-pl-overview-label-fg, 0.8));
   margin-top: var(--hf-s-xs);
   letter-spacing: 1px;
 }
@@ -434,7 +434,7 @@ function uninstall(id: string) {
 
 .pl-plugin-version {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.35);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), var(--w2-pl-plugin-version-fg, 0.8));
   font-weight: var(--hf-fw-regular);
 }
 
@@ -457,13 +457,13 @@ function uninstall(id: string) {
 
 .pl-plugin-desc {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.45);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), var(--w2-pl-plugin-desc-fg, 0.8));
   margin-bottom: var(--hf-s-xs);
 }
 
 .plugin-author {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.5);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), var(--w2-plugin-author-fg, 0.8));
   margin-bottom: var(--hf-s-xs);
 }
 
@@ -489,7 +489,7 @@ function uninstall(id: string) {
 
 .caps-head-title {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.5);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), var(--w2-caps-head-title-fg, 0.8));
   letter-spacing: 1px;
 }
 
@@ -566,7 +566,7 @@ function uninstall(id: string) {
 
 .perm-head-title {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.5);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), var(--w2-perm-head-title-fg, 0.8));
   letter-spacing: 1px;
 }
 
@@ -731,7 +731,7 @@ function uninstall(id: string) {
   border-radius: var(--hf-r-xs);
   border: 1px solid transparent;
   background: transparent;
-  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.3);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), var(--w2-pl-btn-uninstall-fg, 0.7));
   cursor: pointer;
   font-size: var(--hf-f-xs);
   display: flex;
@@ -771,4 +771,13 @@ function uninstall(id: string) {
   .pl-overview { flex-direction: column; gap: var(--hf-s-xs); }
   .pl-section-title { font-size: var(--hf-f-sm); }
 }
+
+/* W2 第42批：暖墨通道低 alpha 簇（/plugins 路由深底 wcagFail 30 条 + 浅底同源失败）。
+   本簇 7 类共用 --hf-ink-warm-232-221-208-rgb，alpha 0.3~0.5 在深底(bg 20,18,24)与
+   浅底(bg 250,249,247，通道自动翻 62,52,40) 两侧均不达标：
+     深底 2.7 / 3.67 / 4.25 / 2.3(glyph)
+     浅底 1.96 / 2.46 / 2.77 / 1.76(glyph)
+   通道在浅底已自动翻深墨 ⇒ 提 alpha 在双主题上同向提升对比度，故深浅统一取值，
+   无需 [data-bg="light"] 覆写（实测深底 9.15、浅底 6.30~8.55）。
+   ⚠️ 令牌只放 alpha 数值：var() 位于 rgba() 的 alpha 位，写成完整 rgba() 会嵌套失效。 */
 </style>
