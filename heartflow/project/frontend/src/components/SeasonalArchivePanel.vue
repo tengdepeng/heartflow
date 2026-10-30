@@ -243,8 +243,12 @@ function formatDate(iso: string | null): string {
   font-size: var(--hf-f-sm);
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
-  background: rgba(var(--sr-accent-rgb, var(--accent-rgb)), 0.1);
-  color: rgba(var(--sr-accent-text-rgb, var(--accent-text-rgb)), 0.7);
+  /* W2 对比度（2026-10-30 实测）：基础态 label 真实压在 .sap-card 中灰块上（background: var(--card-bg)）。
+     原 color alpha 0.7 + 红底 0.1 ⇒ 深 2.69 / 浅 2.89 双不达标。
+     提前景 alpha 至 1.0；深底把自身底压暗到 rgba(0,0,0,0.18)（中灰块上暗字无解，只能翻底色），
+     浅底还原红底 0.1（见下方 [data-bg='light'] .sap-health-label:not(.good)）。 */
+  background: rgba(0, 0, 0, 0.18);
+  color: rgba(var(--sr-accent-text-rgb, var(--accent-text-rgb)), 1);
 }
 .sap-health-label.good {
   background: rgba(var(--sap-good-rgb), 0.12);
@@ -318,6 +322,9 @@ function formatDate(iso: string | null): string {
    弱化应交由颜色 alpha 承担 ⇒ 浅底取消 opacity 稀释。 */
 [data-bg='light'] .sap-empty-icon {
   opacity: 1;
+}
+[data-bg='light'] .sap-health-label:not(.good) {
+  background: rgba(var(--sr-accent-rgb, var(--accent-rgb)), 0.1);
 }
 [data-bg='light'] .sap-health-label.good {
   --sap-good-rgb: 58, 110, 165;
