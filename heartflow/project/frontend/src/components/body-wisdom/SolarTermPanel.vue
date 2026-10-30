@@ -146,7 +146,7 @@ function fmtDate(iso: string): string {
   flex-direction: column;
   gap: var(--hf-s-md);
   padding: var(--hf-s-lg);
-  border: 1px solid var(--border, rgba(var(--st-sage-dark-rgb), 0.25));
+  border: 1px solid var(--border);
   border-radius: var(--hf-r-md);
   background: var(--bg-surface, rgba(var(--hf-white-rgb), 0.03));
 }
