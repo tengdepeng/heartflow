@@ -424,12 +424,15 @@ onMounted(() => {
 .mlp-chip--active {
   background: rgba(184, 160, 128, 0.15);
   border-color: rgba(184, 160, 128, 0.3);
-  color: var(--mw-accent, #b8a080);
+  /* W2 第45批：原 --mw-accent（= var(--accent) 强调色原色）作文字色在深底不可读
+     （探针强制紫 rgb(124,108,240) 实测 3.03）⇒ 改用同文件既有的 --mw-accent-text
+     （= var(--accent-text)，向白提亮保 AA，实测 5.04）。强调色联动性保留。 */
+  color: var(--mw-accent-text, var(--accent-text, #b8a080));
 }
 
 .mlp-chip-count {
   font-size: var(--hf-f-micro);
-  opacity: 0.6;
+  opacity: 0.95;
   font-variant-numeric: tabular-nums;
 }
 

@@ -305,7 +305,7 @@ const posResult = computed(() => result.value.value as { normalized: number; coo
 
 .dmp-item-range {
   font-size: var(--hf-f-xs);
-  opacity: 0.45;
+  opacity: 0.75;
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }

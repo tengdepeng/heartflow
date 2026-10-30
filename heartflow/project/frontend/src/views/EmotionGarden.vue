@@ -2739,7 +2739,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
 }
 .trend-bar-date {
   font-size: var(--hf-f-micro);
-  color: var(--w2-trend-bar-date-fg, rgba(var(--text-primary-rgb), 0.15));
+  color: var(--w2-trend-bar-date-fg, rgba(var(--text-primary-rgb), 0.85));
 }
 .trend-legend {
   display: flex;

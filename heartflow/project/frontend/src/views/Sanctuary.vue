@@ -585,8 +585,8 @@ onUnmounted(() => {
   --bg-deep: #0d0a08;
   --bg-warm: #120e0a;
   --text-primary: rgba(220, 200, 180, 0.8);
-  --text-secondary: rgba(200, 180, 160, 0.6);
-  --text-muted: rgba(160, 130, 100, 0.4);
+  --text-secondary: rgba(200, 180, 160, 0.85);
+  --text-muted: rgba(160, 130, 100, 0.9);
   --glow-soft: 0 0 20px rgba(var(--accent-rgb), 0.12);
   --glow-medium: 0 0 40px rgba(var(--accent-rgb), 0.18);
   --glow-strong: 0 0 60px rgba(var(--accent-rgb), 0.25);
@@ -1963,5 +1963,17 @@ onUnmounted(() => {
   .doc-desc {
     font-size: var(--hf-f-micro);
   }
+}
+/* W2 第45批：.sanctuary 局部文字令牌此前**无浅底覆写**，导致深底暖墨值
+   （rgba(200,180,160,.6) / rgba(160,130,100,.4)）在浅底原样生效 ⇒ 浅底 doc-title 1.74 / doc-desc 1.13。
+   此处按浅底语义改用全局深墨版；深底取值由上方的局部令牌定义控制，两者互不影响。 */
+[data-bg="light"] .sanctuary {
+  --text-secondary: rgba(31, 27, 22, 0.85);
+  --text-muted: rgba(31, 27, 22, 0.85);
+  /* 全局 --bg-deepest-rgb 浅底未翻转（仍 10,8,6）⇒ 卡片底 rgba(10,8,6,0.55) 压浅底成中灰
+     rgb(116,114,110)，深墨压中灰仅 3.57（物理无解）。此处局部翻成近白：三处
+     rgba(var(--bg-deepest-rgb),α) 自动跟随 ⇒ 浅底卡片底变浅色面板，深墨文字达标；
+     深底取值由上方 .sanctuary 定义控制 ⇒ 深底逐像素不变。 */
+  --bg-deepest-rgb: 255, 255, 255;
 }
 </style>

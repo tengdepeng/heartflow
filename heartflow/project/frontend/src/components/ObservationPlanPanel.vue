@@ -211,7 +211,7 @@ onMounted(refresh)
 .opp-best-info { display: flex; flex-direction: column; gap: var(--hf-s-xxs); min-width: 0; }
 .opp-best-name { font-size: var(--hf-f-xs); color: rgba(var(--hf-ink-warm-232-221-200-rgb), 0.8); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .opp-best-name em { font-style: normal; font-size: var(--hf-f-micro); color: rgba(var(--hf-ink-warm-232-221-200-rgb), 0.4); margin-left: var(--hf-s-xs); }
-.opp-best-meta { font-size: var(--hf-f-micro); color: var(--w2-opp-best-meta-fg, rgba(var(--hf-ink-warm-232-221-200-rgb), 0.45)); }
+.opp-best-meta { font-size: var(--hf-f-micro); color: var(--w2-opp-best-meta-fg, rgba(var(--hf-ink-warm-232-221-200-rgb), 0.8)); }
 
 .opp-insights { list-style: none; margin: 0; padding: var(--hf-s-md) 0 0; border-top: 1px dashed rgba(var(--accent-rgb), 0.14); display: flex; flex-direction: column; gap: var(--hf-s-sm); }
 .opp-insights li { font-size: var(--hf-f-xs); line-height: 1.65; color: rgba(var(--hf-ink-warm-232-221-200-rgb), 0.6); }

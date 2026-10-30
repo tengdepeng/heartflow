@@ -546,7 +546,7 @@ useEscapeDismiss(() => showCreateScene.value, () => { showCreateScene.value = fa
 
 .rtp-badge--builtin {
   background: rgba(138, 154, 122, 0.15);
-  color: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.8);
+  color: var(--w2-rtp-badge-builtin-fg, rgb(147, 163, 131));
 }
 
 .rtp-badge--active {
@@ -639,5 +639,10 @@ useEscapeDismiss(() => showCreateScene.value, () => { showCreateScene.value = fa
   justify-content: flex-end;
   gap: var(--hf-s-sm);
   margin-top: var(--hf-s-md);
+}
+/* W2 第45批：.rtp-badge--builtin 深底提亮（同色相 rgb(147,163,131)，实测 4.88）；
+   浅底沿用全局 moss 通道浅底值 51,55,47@0.8（实测 5.54，已达标 ⇒ 浅底逐像素不变）。 */
+[data-bg="light"] .rtp-badge--builtin {
+  --w2-rtp-badge-builtin-fg: rgba(var(--hf-ink-moss-138-154-122-rgb), 0.8);
 }
 </style>
