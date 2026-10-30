@@ -692,4 +692,9 @@ function syncReminders() {
   .mp-input-name { min-width: 100px; }
   .mp-bars { gap: var(--hf-s-xxs); }
 }
+
+/* W2 第41批：浅底金族文字收编（深底逐字节不变）。
+   .mp-hint 深底 #c8a24a 实测 7.64 达标；浅底 2.18 不达标 ⇒
+   沿用 RecoveryPanel 范式复用全局暖金通道，浅底自动翻 #5a4209。 */
+[data-bg="light"] .mp-hint { color: rgb(var(--hf-ink-warm-240-192-64-rgb)); } /* 2.18→7.88 */
 </style>

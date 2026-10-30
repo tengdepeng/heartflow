@@ -383,4 +383,5 @@ function commitGoal() {
    fallback 取原值 ⇒ 深底渲染不变；覆写用 [data-bg="light"] 后代选择器（data-bg 挂 documentElement）。 */
 [data-bg="light"] .sp-win-btn { --w2-sp-win-btn-fg: #2f5fc0; }
 [data-bg="light"] .sp-goal-unit { color: rgba(31, 27, 22, 0.9); }
+[data-bg="light"] .sp-hint { color: rgb(var(--hf-ink-warm-240-192-64-rgb)); } /* 2.51→7.88 与 rp-hint 同通道 */
 </style>

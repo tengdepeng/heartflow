@@ -468,4 +468,5 @@ function submit() {
 [data-bg="light"] .sp-selected { color: rgba(31, 27, 22, 0.9); }
 [data-bg="light"] .sp-corr-insufficient { color: rgba(31, 27, 22, 0.9); }
 [data-bg="light"] .sp-corr-hint { color: rgba(31, 27, 22, 0.9); }
+[data-bg="light"] .sp-hint { color: rgb(var(--hf-ink-warm-240-192-64-rgb)); } /* 2.01→7.88 与 rp-hint 同通道 */
 </style>
