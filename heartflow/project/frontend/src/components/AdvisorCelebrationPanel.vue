@@ -218,7 +218,8 @@ onMounted(() => {
 .acp-btn--ghost { background: transparent; border-color: rgba(255,255,255,0.15); color: rgba(232, 221, 208, 0.6); }
 .acp-btn--ghost:hover { border-color: rgba(196,106,90,0.4); color: #c46a5a; background: rgba(196,106,90,0.08); }
 
-.acp-none { font-size: var(--hf-f-xs); color: rgba(232, 221, 208, 0.45); text-align: center; padding: var(--hf-s-lg) 0; margin: 0; }
+.acp-none { font-size: var(--hf-f-xs); color: var(--w2-acp-none-fg, rgba(232, 221, 208, 0.6)); text-align: center; padding: var(--hf-s-lg) 0; margin: 0; }
+[data-bg="light"] .acp-none { --w2-acp-none-fg: rgba(232, 221, 208, 0.45); }
 
 .acp-retire { padding: var(--hf-s-md) var(--hf-s-md); border-radius: var(--hf-r-md); background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); }
 .acp-retire-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--hf-s-sm); margin-bottom: var(--hf-s-sm); }

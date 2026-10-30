@@ -254,7 +254,7 @@ function gotoToday() {
 }
 .acld-showers-name { font-size: var(--hf-f-xs); color: #e8dcc8; }
 .acld-showers-meta { font-size: var(--hf-f-xs); opacity: 0.55; }
-.acld-showers-note { font-size: var(--hf-f-xs); opacity: 0.4; max-width: 45%; text-align: right; }
+.acld-showers-note { font-size: var(--hf-f-xs); opacity: 0.65; max-width: 45%; text-align: right; }
 
 .acld-legend { display: flex; flex-wrap: wrap; gap: var(--hf-s-sm); margin-top: var(--hf-s-md); padding-top: var(--hf-s-sm); border-top: 1px solid rgba(255, 255, 255, 0.07); }
 .acld-legend-item {

@@ -908,7 +908,7 @@ const restTips: RestTip[] = [
 .orn-diamond {
   font-size: var(--hf-f-micro);
   color: var(--accent-text);
-  opacity: 0.4;
+  opacity: 0.8;
 }
 
 /* ---- 面包屑 ---- */
@@ -1687,7 +1687,7 @@ const restTips: RestTip[] = [
   font-size: var(--hf-f-xs);
   color: var(--text-secondary);
   letter-spacing: 3px;
-  opacity: 0.6;
+  opacity: 1;
 }
 
 /* =============================================================

@@ -247,6 +247,7 @@ function sizeLabel(variety: FlowerVariety | null): string {
   font-size: var(--hf-f-xs);
   color: var(--w2-ghp-level-fg, var(--ghp-level-src, #95a5a6));
 }
+.ghp-level--thirsty { --w2-ghp-level-fg: #d06868; }
 [data-bg="light"] .ghp-level--sunny   { --w2-ghp-level-fg: #87650b; }
 [data-bg="light"] .ghp-level--breeze  { --w2-ghp-level-fg: #34728d; }
 [data-bg="light"] .ghp-level--cloudy  { --w2-ghp-level-fg: #735fa6; }

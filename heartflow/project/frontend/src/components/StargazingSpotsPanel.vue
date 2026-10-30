@@ -116,7 +116,7 @@ const displayList = computed<typeof CURATED_SPOTS>(() =>
 .sgs-prov { font-size: var(--hf-f-xs); opacity: 0.6; }
 .sgs-bortle {
   margin-left: auto; font-size: var(--hf-f-xs); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-pill);
-  border: 1px solid rgba(148, 163, 184, 0.3); opacity: 0.85; white-space: nowrap; color: var(--w2-sgs-bortle-fg, inherit);
+  border: 1px solid rgba(148, 163, 184, 0.3); opacity: 1; white-space: nowrap; color: var(--w2-sgs-bortle-fg, inherit);
 }
 .sgs-bortle[data-b="1"], .sgs-bortle[data-b="2"] { color: var(--w2-sgs-bortle-fg, #6ee7b7); border-color: rgba(110, 231, 183, 0.5); }
 .sgs-bortle[data-b="3"], .sgs-bortle[data-b="4"] { color: var(--w2-sgs-bortle-fg, var(--warning)); border-color: rgba(240, 192, 64, 0.5); }

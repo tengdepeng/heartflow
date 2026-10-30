@@ -839,8 +839,9 @@ onUnmounted(stopReplay)
 
 .river-empty .empty-icon {
   font-size: var(--hf-f-6xl);
-  opacity: 0.4;
+  opacity: var(--w2-river-empty-icon-op, 1);
 }
+[data-bg="light"] .river-empty .empty-icon { --w2-river-empty-icon-op: 0.4; }
 
 .river-empty p {
   font-size: var(--hf-f-base);

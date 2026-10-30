@@ -215,9 +215,10 @@ function formatRange(range: { start: string; end: string }): string {
 .hrp-sub { margin: 0; font-size: var(--hf-f-xs); color: #7a8a9a; }
 .hrp-insights { margin: var(--hf-s-sm) 0; }
 .hrp-insight {
-  margin: var(--hf-s-xs) 0; padding: var(--hf-s-xs) var(--hf-s-sm); font-size: var(--hf-f-xs); color: #4a5a6a;
+  margin: var(--hf-s-xs) 0; padding: var(--hf-s-xs) var(--hf-s-sm); font-size: var(--hf-f-xs); color: var(--w2-hrp-insight-fg, #7a8a9a);
   background: var(--hf-surface); border-radius: var(--hf-r-sm); border-left: 3px solid var(--accent-blue);
 }
+[data-bg="light"] .hrp-insight { --w2-hrp-insight-fg: #4a5a6a; }
 .hrp-gen { display: flex; align-items: center; gap: var(--hf-s-sm); margin: var(--hf-s-sm) 0; flex-wrap: wrap; }
 .hrp-periods { display: flex; gap: var(--hf-s-xs); }
 .hrp-period {

@@ -304,7 +304,7 @@ function submit() {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.sp-selected-empty { opacity: 0.42; }
+.sp-selected-empty { opacity: 0.85; }
 .sp-submit {
   padding: var(--hf-s-xs) var(--hf-s-lg);
   border-radius: var(--hf-r-sm);
@@ -419,7 +419,7 @@ function submit() {
 .sp-corr-delta { font-size: var(--hf-f-xs); opacity: 0.7; }
 .sp-corr-delta.is-up { color: #e06c8a; }
 .sp-corr-delta.is-down { color: var(--accent-blue); }
-.sp-corr-insufficient { opacity: 0.45; font-size: var(--hf-f-xs); }
+.sp-corr-insufficient { opacity: 0.85; font-size: var(--hf-f-xs); }
 .sp-corr-hint {
   margin: var(--hf-s-sm) 0 0;
   font-size: var(--hf-f-xs);

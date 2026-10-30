@@ -1827,7 +1827,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   text-align: center;
   font-size: var(--hf-f-sm);
   line-height: 1.8;
-  color: rgba(var(--text-primary-rgb), 0.45);
+  color: rgba(var(--text-primary-rgb), 0.7);
   margin-bottom: var(--hf-s-xl);
 }
 
@@ -2354,7 +2354,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   flex-wrap: wrap;
   margin-bottom: var(--hf-s-md);
   font-size: var(--hf-f-xs);
-  color: rgba(var(--text-primary-rgb), 0.45);
+  color: rgba(var(--text-primary-rgb), 0.7);
 }
 .preview-dot {
   width: 8px;
@@ -2413,7 +2413,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   backdrop-filter: blur(4px);
 }
 .lod-label {
-  opacity: 0.5;
+  opacity: 0.9;
 }
 .lod-level {
   padding: var(--hf-s-xxs) var(--hf-s-sm);
@@ -2443,10 +2443,10 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
   border: 1px solid rgba(160, 140, 120, 0.12);
 }
 .lod-desc {
-  opacity: 0.4;
+  opacity: 0.9;
 }
 .lod-count {
-  opacity: 0.45;
+  opacity: 0.9;
   font-size: var(--hf-f-micro);
 }
 
@@ -3489,7 +3489,7 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
 .mm-hint {
   font-size: var(--hf-f-micro);
   color: var(--text-low);
-  opacity: 0.6;
+  opacity: 1;
   margin: var(--hf-s-xxs) 0 0;
   text-align: center;
 }

@@ -337,10 +337,11 @@ function pct(r: number): string {
 
 .etp-empty {
   font-size: var(--hf-f-xs);
-  color: var(--hf-ink-strong-1);
+  color: var(--w2-etp-empty-fg, rgba(255, 255, 255, 0.6));
   margin: 0;
   line-height: 1.6;
 }
+[data-bg="light"] .etp-empty { --w2-etp-empty-fg: var(--hf-ink-strong-1); }
 
 @media (max-width: 639px) {
   .etp-metrics { grid-template-columns: repeat(2, 1fr); }

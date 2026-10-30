@@ -158,7 +158,8 @@ onMounted(() => {
 .awp-item-title { font-size: var(--hf-f-xs); color: rgba(232, 221, 208, 0.75); margin: 0 0 var(--hf-s-xs); line-height: 1.5; }
 .awp-reaction { font-size: var(--hf-f-xs); color: rgba(var(--accent-rgb), 0.85); margin: 0; font-style: italic; }
 
-.awp-none { font-size: var(--hf-f-xs); color: rgba(232, 221, 208, 0.45); text-align: center; padding: var(--hf-s-lg) 0; margin: 0; }
+.awp-none { font-size: var(--hf-f-xs); color: var(--w2-awp-none-fg, rgba(232, 221, 208, 0.6)); text-align: center; padding: var(--hf-s-lg) 0; margin: 0; }
+[data-bg="light"] .awp-none { --w2-awp-none-fg: rgba(232, 221, 208, 0.45); }
 
 @media (max-width: 639px) {
   .awp { padding: var(--hf-s-md) var(--hf-s-md); }
