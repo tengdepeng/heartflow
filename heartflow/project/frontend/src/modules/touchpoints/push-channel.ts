@@ -36,7 +36,9 @@ async function openExternal(url: string): Promise<void> {
     const { openUrl } = await import('@tauri-apps/plugin-opener')
     await openUrl(url)
   } catch {
-    window.open(url, '_blank')
+    // noopener：新窗口拿不到 window.opener，避免打开的外链页面反向操纵本页（tabnabbing）。
+    // 本项目其余 window.open 调用点均已带 noopener，此处的 fallback 是唯一遗漏。
+    window.open(url, '_blank', 'noopener')
   }
 }
 

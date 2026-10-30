@@ -5,6 +5,7 @@
 
 import { ref, computed } from 'vue'
 import type { ChartSize } from './types'
+import { escapeHtml } from '../../utils/html'
 
 // ============================================================
 // 类型定义
@@ -682,20 +683,29 @@ export function useChartInteraction() {
     for (const anno of annotations.value) {
       const { id, type, x, y, color, opacity, fontSize, text } = anno
 
+      // SVG 由 exportAsSvg 经 innerHTML 注入，所有字符串必须先 XML 转义：
+      // 未转义的 text/label 里含 `<` 会截断标签结构，含 `</text><script>` 更可直接注入脚本。
+      // escapeHtml 转义 & < > " ' 五字符，与 XML 要求完全一致，可直接复用于 SVG。
+      // color/id 同样转义——它们落在 fill="..." / id="..." 属性里，未转义可闭合引号注入新属性。
+      const eId = escapeHtml(String(id ?? ''))
+      const eColor = escapeHtml(String(color ?? ''))
+      const eText = text != null ? escapeHtml(String(text)) : ''
+      const eLabel = anno.label != null ? escapeHtml(String(anno.label)) : ''
+
       switch (type) {
         case 'text':
           parts.push(
-            `<text id="${id}" x="${x}" y="${y}" fill="${color}" opacity="${opacity}" font-size="${fontSize ?? annotationStyle.value.defaultFontSize}" font-family="sans-serif">${text ?? ''}</text>`,
+            `<text id="${eId}" x="${x}" y="${y}" fill="${eColor}" opacity="${opacity}" font-size="${fontSize ?? annotationStyle.value.defaultFontSize}" font-family="sans-serif">${eText}</text>`,
           )
           break
 
         case 'marker':
           parts.push(
-            `<circle id="${id}" cx="${x}" cy="${y}" r="${markerSize}" fill="${color}" opacity="${opacity}" />`,
+            `<circle id="${eId}" cx="${x}" cy="${y}" r="${markerSize}" fill="${eColor}" opacity="${opacity}" />`,
           )
-          if (text) {
+          if (eText) {
             parts.push(
-              `<text x="${x}" y="${y - markerSize - 4}" fill="${color}" opacity="${opacity}" font-size="${fontSize ?? annotationStyle.value.defaultFontSize}" text-anchor="middle" font-family="sans-serif">${text}</text>`,
+              `<text x="${x}" y="${y - markerSize - 4}" fill="${eColor}" opacity="${opacity}" font-size="${fontSize ?? annotationStyle.value.defaultFontSize}" text-anchor="middle" font-family="sans-serif">${eText}</text>`,
             )
           }
           break
@@ -703,10 +713,10 @@ export function useChartInteraction() {
         case 'arrow':
           if (anno.endX !== undefined && anno.endY !== undefined) {
             parts.push(
-              `<line id="${id}" x1="${x}" y1="${y}" x2="${anno.endX}" y2="${anno.endY}" stroke="${color}" opacity="${opacity}" stroke-width="1.5" marker-end="url(#arrowhead_${id})" />`,
+              `<line id="${eId}" x1="${x}" y1="${y}" x2="${anno.endX}" y2="${anno.endY}" stroke="${eColor}" opacity="${opacity}" stroke-width="1.5" marker-end="url(#arrowhead_${eId})" />`,
             )
             parts.push(
-              `<defs><marker id="arrowhead_${id}" markerWidth="${arrowSize}" markerHeight="${arrowSize}" refX="${arrowSize}" refY="${arrowSize / 2}" orient="auto"><polygon points="0 0, ${arrowSize} ${arrowSize / 2}, 0 ${arrowSize}" fill="${color}" /></marker></defs>`,
+              `<defs><marker id="arrowhead_${eId}" markerWidth="${arrowSize}" markerHeight="${arrowSize}" refX="${arrowSize}" refY="${arrowSize / 2}" orient="auto"><polygon points="0 0, ${arrowSize} ${arrowSize / 2}, 0 ${arrowSize}" fill="${eColor}" /></marker></defs>`,
             )
           }
           break
@@ -714,30 +724,30 @@ export function useChartInteraction() {
         case 'rect':
           if (anno.width !== undefined && anno.height !== undefined) {
             parts.push(
-              `<rect id="${id}" x="${x}" y="${y}" width="${anno.width}" height="${anno.height}" fill="none" stroke="${color}" opacity="${opacity}" stroke-width="1.5" stroke-dasharray="4,3" rx="2" />`,
+              `<rect id="${eId}" x="${x}" y="${y}" width="${anno.width}" height="${anno.height}" fill="none" stroke="${eColor}" opacity="${opacity}" stroke-width="1.5" stroke-dasharray="4,3" rx="2" />`,
             )
           }
           break
 
         case 'circle':
           parts.push(
-            `<circle id="${id}" cx="${x}" cy="${y}" r="${anno.radius ?? 20}" fill="none" stroke="${color}" opacity="${opacity}" stroke-width="1.5" stroke-dasharray="4,3" />`,
+            `<circle id="${eId}" cx="${x}" cy="${y}" r="${anno.radius ?? 20}" fill="none" stroke="${eColor}" opacity="${opacity}" stroke-width="1.5" stroke-dasharray="4,3" />`,
           )
           break
 
         case 'line':
           if (anno.lineEndX !== undefined && anno.lineEndY !== undefined) {
             parts.push(
-              `<line id="${id}" x1="${x}" y1="${y}" x2="${anno.lineEndX}" y2="${anno.lineEndY}" stroke="${color}" opacity="${opacity}" stroke-width="1.5" />`,
+              `<line id="${eId}" x1="${x}" y1="${y}" x2="${anno.lineEndX}" y2="${anno.lineEndY}" stroke="${eColor}" opacity="${opacity}" stroke-width="1.5" />`,
             )
           }
           break
       }
 
       // 标签
-      if (anno.label) {
+      if (eLabel) {
         parts.push(
-          `<text x="${x}" y="${y + 18}" fill="${color}" opacity="0.7" font-size="10" text-anchor="middle" font-family="sans-serif">${anno.label}</text>`,
+          `<text x="${x}" y="${y + 18}" fill="${eColor}" opacity="0.7" font-size="10" text-anchor="middle" font-family="sans-serif">${eLabel}</text>`,
         )
       }
     }

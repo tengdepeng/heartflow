@@ -429,7 +429,13 @@ fn cmd_save_storage(app: tauri::AppHandle, data: String) -> Result<(), String> {
     let dir = app.path().app_data_dir().map_err(|e| e.to_string())?;
     fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
     let path = dir.join(STORAGE_FILE_NAME);
-    fs::write(&path, data).map_err(|e| e.to_string())
+    // 原子写：先写同分区 .tmp 再 rename。
+    // 直接 fs::write 覆盖时若进程崩溃/断电，文件会停在半截状态（JSON 截断）
+    // → 整库不可解析、用户数据全损；rename 在同一分区是原子操作，
+    // 结果要么是旧文件要么是新文件，不存在中间态。
+    let tmp_path = dir.join(format!("{STORAGE_FILE_NAME}.tmp"));
+    fs::write(&tmp_path, data).map_err(|e| e.to_string())?;
+    fs::rename(&tmp_path, &path).map_err(|e| e.to_string())
 }
 
 /// 清空存储（删除文件）。文件不存在视为已清空，返回成功。
