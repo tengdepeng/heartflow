@@ -705,7 +705,9 @@ onMounted(() => { loadTalks() })
 
 .asm-stat-label {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--accent-text-rgb), 0.35);
+  /* W2 第46批：alpha 0.35 ⇒ 深底 1.90 / 浅底 2.14；提到 0.85（实测深 5.05 / 浅 9.42）。
+     accent-text-rgb 浅底自动翻深墨 ⇒ 双主题同向提升，无需浅底覆写。 */
+  color: rgba(var(--accent-text-rgb), 0.85);
   margin-top: var(--hf-s-xxs);
   display: block;
 }
@@ -782,7 +784,8 @@ section h3 {
 .asm-room-value {
   font-size: var(--hf-f-xs);
   color: var(--accent-text);
-  opacity: 0.6;
+  /* W2 第46批：opacity 0.6 ⇒ 深底 3.23；提到 0.85（实测 5.28）。 */
+  opacity: 0.85;
 }
 
 /* ---- 镜像回响 (Insight Card) ---- */

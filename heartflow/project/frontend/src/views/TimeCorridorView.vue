@@ -589,7 +589,8 @@ function navTo(path: string) {
 
 .tcv-focus-label {
   font-size: var(--hf-f-micro);
-  color: var(--w2-tcv-focus-label-fg, rgba(var(--accent-text-rgb), 0.35));
+  /* W2 第46批：alpha 0.35 ⇒ 深底 1.88；提到 0.85（实测 4.65）。浅底已有覆写 ⇒ 零变化。 */
+  color: var(--w2-tcv-focus-label-fg, rgba(var(--accent-text-rgb), 0.85));
   letter-spacing: 1px;
 }
 

@@ -474,7 +474,10 @@ function formatTime(ts: string): string {
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-xs);
   background: rgba(107, 159, 196, 0.14);
-  color: var(--accent-blue);
+  /* W2 第46批：原 var(--accent-blue)（deriveVars 由强调色派生的 rgba(r,g,b+80,0.8) 原色）
+     作文字色双主题皆不可读（深底 3.03 / 浅底 2.58）⇒ 改走「强调色文字专用通道」
+     --accent-text（向白提亮保 AA；深底 5.64、浅底 deriveVars 加深后 12.61）。 */
+  color: var(--accent-text);
   flex-shrink: 0;
 }
 .ocp-rule-trigger {

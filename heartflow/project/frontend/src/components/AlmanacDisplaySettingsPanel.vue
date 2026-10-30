@@ -106,7 +106,9 @@ function onToggle(key: TAlmanacDisplayKey, e: Event) {
 }
 .almanac-display-toggle__hint {
   font-size: 11.5px;
-  color: var(--hf-text-tertiary, #7c7c7c);
+  /* W2 第46批：--hf-text-tertiary 全站未定义 ⇒ 恒用回退灰 #7c7c7c，
+     该灰深底 4.32（差 0.18）、浅底 3.62，两主题皆不达标。改为显式令牌。 */
+  color: var(--w2-almanac-toggle-hint-fg, rgb(165, 165, 165));
 }
 .almanac-display-toggle input {
   width: 18px;
@@ -120,5 +122,10 @@ function onToggle(key: TAlmanacDisplayKey, e: Event) {
   font-size: 11.5px;
   line-height: 1.6;
   color: var(--hf-text-tertiary, #7c7c7c);
+}
+/* W2 第46批：.almanac-display-toggle__hint 浅底改用深灰 rgb(90,90,90)（实测 6.00）；
+   深底 rgb(165,165,165)（实测 7.32）由基础规则控制 ⇒ 深浅互不影响。 */
+[data-bg="light"] .almanac-display-toggle__hint {
+  --w2-almanac-toggle-hint-fg: rgb(90, 90, 90);
 }
 </style>
