@@ -292,19 +292,29 @@ pub fn cmd_sqlite_get_kv_batch(
     }
     let conn_guard = get_conn(&app)?;
     let conn = conn_guard.as_ref().unwrap();
-    // 逐条 query_row 但共享同一个 MutexGuard（单次锁）
-    for key in &keys {
-        let result: Result<String, _> = conn.query_row(
-            "SELECT value FROM kv_store WHERE key = ?1",
-            params![key],
-            |row| row.get::<_, String>(0),
+    // 一次查询替代 N 次 query_row（N 个 key = 1 次 SQL 编译 + 1 次查询）。
+    // 按 500 分片：SQLite 变量数上限常见为 999，避免超 SQLITE_MAX_VARIABLE_NUMBER。
+    for chunk in keys.chunks(500) {
+        let placeholders: Vec<String> = (0..chunk.len()).map(|i| format!("?{}", i + 1)).collect();
+        let sql = format!(
+            "SELECT key, value FROM kv_store WHERE key IN ({})",
+            placeholders.join(",")
         );
-        match result {
-            Ok(v) => { map.insert(key.clone(), serde_json::Value::String(v)); }
-            Err(rusqlite::Error::QueryReturnedNoRows) => {
-                map.insert(key.clone(), serde_json::Value::Null);
-            }
-            Err(e) => return Err(e.to_string()),
+        let mut stmt = conn.prepare(&sql).map_err(|e| e.to_string())?;
+        let mut rows = stmt
+            .query(rusqlite::params_from_iter(chunk.iter().map(|s| s.as_str())))
+            .map_err(|e| e.to_string())?;
+        while let Some(row) = rows.next().map_err(|e| e.to_string())? {
+            let k: String = row.get(0).map_err(|e| e.to_string())?;
+            let v: String = row.get(1).map_err(|e| e.to_string())?;
+            map.insert(k, serde_json::Value::String(v));
+        }
+    }
+    // 查不到的 key 补 Null，与逐条查询语义一致。
+    // （serde_json::Map 未开启 preserve_order，本身即按 key 排序的 BTreeMap，输出顺序不变）
+    for key in &keys {
+        if !map.contains_key(key) {
+            map.insert(key.clone(), serde_json::Value::Null);
         }
     }
     serde_json::to_string(&serde_json::Value::Object(map)).map_err(|e| e.to_string())

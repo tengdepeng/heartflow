@@ -257,8 +257,11 @@ pub fn cmd_index_search(app: AppHandle, query: String, limit: Option<i64>) -> Re
         .map_err(|e| e.to_string())?;
 
     // 构造 JSON 结果
+    // 只取摘要所需的前 200 字符：SQLite substr 对 TEXT 按**字符**计数，
+    // 与原先「取整条 value 再 chars().take(200)」完全等价，但避免把整条
+    // （可能几十 KB 的）value 读进内存后再丢弃。
     let mut kw_store = conn
-        .prepare("SELECT value FROM kv_store WHERE key = ?1")
+        .prepare("SELECT substr(value, 1, 200) FROM kv_store WHERE key = ?1")
         .map_err(|e| e.to_string())?;
 
     let mut results: Vec<serde_json::Value> = Vec::new();
@@ -270,7 +273,7 @@ pub fn cmd_index_search(app: AppHandle, query: String, limit: Option<i64>) -> Re
         results.push(serde_json::json!({
             "doc_key": doc_key,
             "score": score,
-            "snippet": snippet.chars().take(200).collect::<String>()
+            "snippet": snippet
         }));
     }
 

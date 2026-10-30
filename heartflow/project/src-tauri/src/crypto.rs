@@ -161,14 +161,17 @@ pub fn wire_vector(passphrase: &str, salt_b64: &str, iv_b64: &str, plaintext: &s
 pub fn encrypt_with_passphrase(plaintext: &str, passphrase: &str) -> Result<VaultCipherPayload, String> {
     let salt_b64 = gen_salt_b64();
     let iv_b64 = gen_iv_b64();
-    let key = derive_key_pbkdf2(passphrase, &salt_b64)?;
-    let data_b64 = encrypt_aes_gcm(&key, &iv_b64, plaintext)?;
-    Ok(VaultCipherPayload {
+    let mut key = derive_key_pbkdf2(passphrase, &salt_b64)?;
+    // 派生密钥用完即清零：避免密钥材料长期驻留进程内存/崩溃转储。
+    // 先算出结果再 zeroize，保证 `?` 提前返回路径同样清零（返回值不含密钥）。
+    let result = encrypt_aes_gcm(&key, &iv_b64, plaintext).map(|data_b64| VaultCipherPayload {
         v: 1,
-        salt: salt_b64,
-        iv: iv_b64,
+        salt: salt_b64.clone(),
+        iv: iv_b64.clone(),
         data: data_b64,
-    })
+    });
+    zeroize::Zeroize::zeroize(&mut key);
+    result
 }
 
 /// 完整的口令解密流程（与前端 decryptWithPassphrase 等价）
@@ -182,39 +185,54 @@ pub fn encrypt_with_passphrase(plaintext: &str, passphrase: &str) -> Result<Vaul
 ///   （前端抛 VaultDecryptError('VAULT_DECRYPT_FAILED')），
 ///   跨端调用方无法用统一方式判失败。
 pub fn decrypt_with_passphrase(payload: &VaultCipherPayload, passphrase: &str) -> Result<String, String> {
-    let key = derive_key_pbkdf2(passphrase, &payload.salt).map_err(|_| "VAULT_DECRYPT_FAILED".to_string())?;
-    decrypt_aes_gcm(&key, &payload.iv, &payload.data)
+    let mut key = derive_key_pbkdf2(passphrase, &payload.salt).map_err(|_| "VAULT_DECRYPT_FAILED".to_string())?;
+    let out = decrypt_aes_gcm(&key, &payload.iv, &payload.data);
+    // 同上：口令派生出的密钥用完即清零
+    zeroize::Zeroize::zeroize(&mut key);
+    out
 }
 
 /// 用原始 32-byte 密钥加密（对应 device-key 兜底路径）
 pub fn encrypt_with_raw_key(key_b64: &str, plaintext: &str) -> Result<VaultCipherPayload, String> {
-    let key_bytes = STANDARD.decode(key_b64).map_err(|e| format!("key base64 解码失败: {}", e))?;
+    let mut key_bytes = STANDARD.decode(key_b64).map_err(|e| format!("key base64 解码失败: {}", e))?;
     if key_bytes.len() != KEY_BYTES {
+        // 即使长度非法（可能是误传的部分密钥材料）也清零后再报错
+        zeroize::Zeroize::zeroize(&mut key_bytes);
         return Err(format!("密钥必须是 {} 字节（base64 解码后）", KEY_BYTES));
     }
     let mut key = [0u8; KEY_BYTES];
     key.copy_from_slice(&key_bytes);
-    let iv_b64 = gen_iv_b64();
-    let data_b64 = encrypt_aes_gcm(&key, &iv_b64, plaintext)?;
-    // device-key 路径不需要 salt（密钥已预派生），但 VaultCipherPayload 结构需要
-    let empty_salt = STANDARD.encode([0u8; SALT_BYTES]);
-    Ok(VaultCipherPayload {
-        v: 1,
-        salt: empty_salt,
-        iv: iv_b64,
-        data: data_b64,
-    })
+    // 闭包隔离：内部 `?` 提前返回也不会跳过下面的 zeroize
+    let result = (|| -> Result<VaultCipherPayload, String> {
+        let iv_b64 = gen_iv_b64();
+        let data_b64 = encrypt_aes_gcm(&key, &iv_b64, plaintext)?;
+        // device-key 路径不需要 salt（密钥已预派生），但 VaultCipherPayload 结构需要
+        let empty_salt = STANDARD.encode([0u8; SALT_BYTES]);
+        Ok(VaultCipherPayload {
+            v: 1,
+            salt: empty_salt,
+            iv: iv_b64,
+            data: data_b64,
+        })
+    })();
+    zeroize::Zeroize::zeroize(&mut key);
+    zeroize::Zeroize::zeroize(&mut key_bytes);
+    result
 }
 
 /// 用原始 32-byte 密钥解密（对应 device-key 兜底路径）
 pub fn decrypt_with_raw_key(key_b64: &str, payload: &VaultCipherPayload) -> Result<String, String> {
-    let key_bytes = STANDARD.decode(key_b64).map_err(|_| "VAULT_DECRYPT_FAILED".to_string())?;
+    let mut key_bytes = STANDARD.decode(key_b64).map_err(|_| "VAULT_DECRYPT_FAILED".to_string())?;
     if key_bytes.len() != KEY_BYTES {
+        zeroize::Zeroize::zeroize(&mut key_bytes);
         return Err("VAULT_DECRYPT_FAILED".to_string());
     }
     let mut key = [0u8; KEY_BYTES];
     key.copy_from_slice(&key_bytes);
-    decrypt_aes_gcm(&key, &payload.iv, &payload.data)
+    let out = decrypt_aes_gcm(&key, &payload.iv, &payload.data);
+    zeroize::Zeroize::zeroize(&mut key);
+    zeroize::Zeroize::zeroize(&mut key_bytes);
+    out
 }
 
 // ============================================================

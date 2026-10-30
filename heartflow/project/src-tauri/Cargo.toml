@@ -32,6 +32,7 @@ zip = { version = "2", default-features = false, features = ["deflate"] }
 pbkdf2 = "0.12"
 sha2 = "0.10"
 aes-gcm = "0.10"
+zeroize = "1"
 base64 = "0.22"
 tauri-plugin-shell = "2"
 # 系统通知（跨桌面+移动）：镜我 P0-3 简化版 / 守护室睡眠提醒 / 思绪书房摘录推送
