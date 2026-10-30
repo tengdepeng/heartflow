@@ -318,7 +318,9 @@ function createPlan() {
 }
 .map2-plan-meta {
   font-size: var(--hf-f-micro);
-  color: rgba(var(--accent-text-rgb, 212, 165, 116), 0.35);
+  /* W2 第47批：alpha 0.35 ⇒ 深底 1.87 / 浅底 2.14；提到 0.85（实测深 4.54 / 浅 9.37）。
+     accent-text-rgb 浅底自动翻深墨 ⇒ 双主题同向提升。 */
+  color: rgba(var(--accent-text-rgb, 212, 165, 116), 0.85);
 }
 .map2-plan-active {
   font-size: var(--hf-f-xs);
@@ -422,7 +424,15 @@ function createPlan() {
 .map2-ach.unlocked {
   border-left: 3px solid rgba(var(--accent-rgb, 212, 165, 116), 0.3);
 }
+/* W2 第47批：原 .map2-ach.locked { opacity: 0.7 } 稀释全部子元素文字
+   ⇒ map2-ach-name 3.07 / map2-ach-desc 1.65 / map2-ach-progress-text 1.65。
+   容器 opacity 与 4.5:1 正文数学互斥（即使 alpha=1，经 0.7 稀释后深底仅 3.72）⇒ 无法靠提 alpha 根治。
+   改为：去容器 opacity，未解锁的视觉区分交由「无 border-left + 图标弱化」承担；
+   文字自身 alpha 提到 0.85（实测 name/desc 深 4.82、浅 9.25）。 */
 .map2-ach.locked {
+  border-left: 3px solid transparent;
+}
+.map2-ach.locked .map2-ach-icon {
   opacity: 0.7;
 }
 .map2-ach-icon {
@@ -436,11 +446,14 @@ function createPlan() {
 .map2-ach-name {
   display: block;
   font-size: var(--hf-f-xs);
+  /* W2 第47批：alpha 0.85 经容器 opacity 0.7 稀释后仅 3.07；
+     去容器稀释后 0.85 即 4.82（浅 9.25）。 */
   color: rgba(var(--accent-text-rgb, 212, 165, 116), 0.85);
 }
 .map2-ach-desc {
   font-size: var(--hf-f-micro);
-  color: rgba(var(--accent-text-rgb, 212, 165, 116), 0.4);
+  /* W2 第47批：alpha 0.4 ⇒ 1.65；去容器稀释后提到 0.85（实测深 4.82 / 浅 9.25）。 */
+  color: rgba(var(--accent-text-rgb, 212, 165, 116), 0.85);
 }
 .map2-ach-tier {
   font-size: var(--hf-f-micro);
@@ -466,7 +479,8 @@ function createPlan() {
 }
 .map2-ach-progress-text {
   font-size: var(--hf-f-micro);
-  color: rgba(var(--accent-text-rgb, 212, 165, 116), 0.4);
+  /* W2 第47批：alpha 0.4 ⇒ 1.65；去容器稀释后提到 0.85（实测深 4.82 / 浅 9.25）。 */
+  color: rgba(var(--accent-text-rgb, 212, 165, 116), 0.85);
   flex-shrink: 0;
 }
 .map2-score-row {

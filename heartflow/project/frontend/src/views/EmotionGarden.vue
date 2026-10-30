@@ -2688,7 +2688,8 @@ function adjustParam(param: 'temperature' | 'humidity' | 'light', delta: number)
 }
 .trend-y-label {
   font-size: var(--hf-f-micro);
-  color: var(--w2-trend-y-label-fg, rgba(var(--text-primary-rgb), 0.15));
+  /* W2 第47批：alpha 0.15 ⇒ 深底 1.39；提到 0.75（实测 8.65）。浅底已有覆写 ⇒ 零变化。 */
+  color: var(--w2-trend-y-label-fg, rgba(var(--text-primary-rgb), 0.75));
   text-align: right;
 }
 .trend-bars {

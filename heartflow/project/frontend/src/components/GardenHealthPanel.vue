@@ -225,7 +225,8 @@ function sizeLabel(variety: FlowerVariety | null): string {
 .ghp-rarity--uncommon .ghp-rarity-tag { color: #8fe0b0; background: rgba(143, 224, 176, 0.14); }
 .ghp-var-empty {
   font-size: var(--hf-f-xs);
-  color: rgba(255, 255, 255, 0.35);
+  /* W2 第47批：alpha 0.35 ⇒ 深底 3.22；提到 0.75（实测深 10.21）。 */
+  color: rgba(255, 255, 255, 0.75);
   font-style: italic;
 }
 .ghp-var-size {

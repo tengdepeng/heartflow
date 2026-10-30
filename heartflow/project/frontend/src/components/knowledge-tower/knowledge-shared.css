@@ -1113,7 +1113,9 @@
   margin: 0;
   font-size: var(--hf-f-xs);
   line-height: 1.6;
-  color: rgba(var(--text-primary-rgb), 0.42);
+  /* W2 第47批：alpha 0.42 ⇒ 深底 3.40 / 浅底 2.62；提到 0.75（实测深 8.01 / 浅 7.39）。
+     text-primary-rgb 浅底自动翻深墨 ⇒ 双主题同向提升。 */
+  color: rgba(var(--text-primary-rgb), 0.75);
 }
 
 /* #85 / #89 双栏 */
