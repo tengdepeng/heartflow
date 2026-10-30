@@ -172,7 +172,7 @@ function typeLabel(t: string): string {
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-semibold);
 }
-.wbp-cell-value i { font-size: var(--hf-f-micro); font-style: normal; opacity: 0.6; margin-left: var(--hf-s-xxs); }
+.wbp-cell-value i { font-size: var(--hf-f-micro); font-style: normal; opacity: 0.8; margin-left: var(--hf-s-xxs); } /* W2 第九批-A：原 0.6 → 0.8（同上，值守恒例外；深底 4.02 → ~6.1:1） */
 .wbp-cell-value.is-hot { color: #d0b269; }
 .wbp-cell-label {
   font-size: var(--hf-f-micro);
@@ -202,7 +202,7 @@ function typeLabel(t: string): string {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.wbp-recent-meta { font-size: var(--hf-f-micro); opacity: 0.55; flex-shrink: 0; }
+.wbp-recent-meta { font-size: var(--hf-f-micro); opacity: 0.8; flex-shrink: 0; } /* W2 第九批-A：原 0.55 → 0.8（同上，值守恒例外；当前 n=0 不渲染，属推算+同模式预防性收编） */
 .wbp-empty { margin: var(--hf-s-sm) 0 0; font-size: var(--hf-f-xs); opacity: 0.8; line-height: 1.6; } /* W2 第九批-A：原 0.55 → 0.8（同上，值守恒例外） */
 
 /* W2 第九批-A：浅底主题下的对比度收编。
