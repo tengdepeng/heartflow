@@ -235,6 +235,8 @@ export async function createProceduralHomeScene(
     : (manifestIds.length ? manifestIds : getAllRoomIds())
 
   const roomGroups = new Map<string, THREE.Group>()
+  // 各房间的媒体（model / image / plan）并行加载：串行 await 会让 5 个模型逐个排队
+  const mediaTasks: Array<Promise<void>> = []
 
   for (const roomId of roomIds) {
     const homeRoom = HOME_ROOMS.find(r => r.id === roomId)
@@ -274,9 +276,16 @@ export async function createProceduralHomeScene(
     scene.add(group)
     roomGroups.set(roomId, group)
 
-    // 异步加载 manifest 媒体（model / image / plan），不阻塞场景返回
-    await addRoomMedia(THREE, group, asset, worldPos, roomId, homeRoom?.atmosphereColor ?? '#8a7d6b', disposables)
+    // 收集媒体加载任务，循环结束后统一并发执行
+    mediaTasks.push(
+      addRoomMedia(THREE, group, asset, worldPos, roomId, homeRoom?.atmosphereColor ?? '#8a7d6b', disposables)
+        // addRoomMedia 内部已逐 kind 兜底并回退程序化家具；这里仅防止单个失败击穿 Promise.all
+        .catch(() => {}),
+    )
   }
+
+  // 并发加载全部房间媒体。此处刻意 await：让场景返回时资产已就位，避免「空房间闪现」。
+  await Promise.all(mediaTasks)
 
   // ---- 连廊与漫游可行走盒 ----
   const roomBoxes: THREE.Box3[] = []
