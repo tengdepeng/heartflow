@@ -335,6 +335,11 @@ fn parse_timestamp_ms(s: Option<&str>) -> i64 {
 // 极简 ISO → ms 解析，不依赖 chrono crate
 fn parse_iso_ms(s: &str) -> i64 {
     // 格式: 2025-10-19T12:34:56.789Z 或 2025-10-19T12:34:56Z 或 2025-10-19 12:34:56
+    // 防御：字节下标切片要求每个分界点都是合法 char boundary。非 ASCII 字符串（如
+    // "2025年10月19日"）会让 s[5..7] 落在汉字字节中间 → "byte index N is not a char boundary"
+    // panic（且本函数常在持 DB 锁的命令里被调，panic 会毒化全局锁）。先用 is_ascii() 把关，
+    // ASCII 下每一字节都是边界，原切片逻辑安全；非 ASCII 直接回退 0（无法解析即视为无时间戳）。
+    if !s.is_ascii() { return 0 }
     let bytes = s.as_bytes();
     if bytes.len() < 16 { return 0 }
     let y: i64 = s[0..4].parse().unwrap_or(0);

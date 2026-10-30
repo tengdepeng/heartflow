@@ -128,8 +128,44 @@ pub fn cmd_backup_create(
     let now = now_str();
 
     // 2. 确定目标路径
+    // 安全：save_path 来自前端（Tauri command 可被 invoke 直接传入任意字符串），
+    // 必须防范路径穿越与任意文件覆盖。
+    //   - 只取文件名并强制 .zip 后缀，前端无法借机覆盖 .exe/.dll/.db 等关键文件；
+    //   - 父目录 canonicalize 解析 .. 与符号链接，且禁止落在应用安装目录内。
     let target = if let Some(p) = save_path {
-        PathBuf::from(&p)
+        let raw = PathBuf::from(&p);
+        let file_name = raw
+            .file_name()
+            .and_then(|n| n.to_str())
+            .ok_or_else(|| "无效的备份文件名".to_string())?
+            .to_string();
+        let file_name = if file_name.ends_with(".zip") {
+            file_name
+        } else {
+            format!("{file_name}.zip")
+        };
+        let parent = raw
+            .parent()
+            .filter(|pp| !pp.as_os_str().is_empty())
+            .map(|pp| pp.to_path_buf())
+            .unwrap_or_else(|| auto_backup_dir(&app).expect("备份目录可用"));
+        let canon_parent = parent
+            .canonicalize()
+            .or_else(|_| {
+                std::fs::create_dir_all(&parent).map_err(|e| e.to_string())?;
+                parent.canonicalize().map_err(|e| e.to_string())
+            })?;
+        // 禁止写入应用自身所在目录（防误覆盖 .exe/.dll 导致应用损坏）
+        if let Ok(exe) = std::env::current_exe() {
+            if let Some(exe_dir) = exe.parent() {
+                if let Ok(canon_exe) = exe_dir.canonicalize() {
+                    if canon_parent.starts_with(&canon_exe) {
+                        return Err("不允许将备份写入应用安装目录".to_string());
+                    }
+                }
+            }
+        }
+        canon_parent.join(file_name)
     } else {
         let auto = auto_backup_dir(&app)?;
         auto.join(format!("heartflow_{now}.zip"))

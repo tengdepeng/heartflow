@@ -131,8 +131,11 @@ pub fn cmd_index_rebuild(app: AppHandle) -> Result<String, String> {
     // 清空旧索引（全量重建）
     conn.execute_batch("DELETE FROM inverted_index;").map_err(|e| e.to_string())?;
 
-    // 事务包裹重建
-    conn.execute_batch("BEGIN IMMEDIATE;").map_err(|e| e.to_string())?;
+    // 事务包裹重建。用 unchecked_transaction 替代手写 BEGIN/COMMIT：
+    // 原实现在循环内 ? 提前返回时会留下悬挂的写事务，使共享连接上的
+    // ReadOnlySession(PRAGMA query_only) 纵深防御失效；RAII 的 Transaction 在
+    // 提前返回/异常时自动 ROLLBACK，杜绝悬挂事务。
+    let tx = conn.unchecked_transaction().map_err(|e| e.to_string())?;
 
     // 扫描 kv_store 所有条目
     let mut stmt = conn
@@ -142,6 +145,12 @@ pub fn cmd_index_rebuild(app: AppHandle) -> Result<String, String> {
         .query_map([], |row| {
             Ok((row.get::<_, String>(0)?, row.get::<_, String>(1)?))
         })
+        .map_err(|e| e.to_string())?;
+
+    // prepare 提到循环外：原实现在 for 内每次都重新编译 INSERT（N 篇文档 = N 次编译），
+    // 重建耗时成倍放大，且全程占着 DB 锁。现在编译一次复用。
+    let mut insert_stmt = tx
+        .prepare("INSERT OR REPLACE INTO inverted_index(term, doc_key, positions) VALUES(?1, ?2, ?3)")
         .map_err(|e| e.to_string())?;
 
     let mut doc_count = 0u64;
@@ -161,9 +170,6 @@ pub fn cmd_index_rebuild(app: AppHandle) -> Result<String, String> {
         if tokens.is_empty() { continue }
 
         doc_count += 1;
-        let mut insert_stmt = conn.prepare(
-            "INSERT OR REPLACE INTO inverted_index(term, doc_key, positions) VALUES(?1, ?2, ?3)"
-        ).map_err(|e| e.to_string())?;
         for (term, positions) in &tokens {
             let pos_json = serde_json::to_string(positions).map_err(|e| e.to_string())?;
             insert_stmt.execute(params![term, key, pos_json]).map_err(|e| e.to_string())?;
@@ -174,12 +180,14 @@ pub fn cmd_index_rebuild(app: AppHandle) -> Result<String, String> {
     // 写入重建时间
     let now = std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH).unwrap_or_default().as_millis() as i64;
-    let _ = conn.execute(
+    let _ = tx.execute(
         "INSERT OR REPLACE INTO index_meta(key, value) VALUES('last_rebuild', ?1)",
         params![now.to_string()],
     );
 
-    conn.execute_batch("COMMIT;").map_err(|e| e.to_string())?;
+    // insert_stmt 借用 tx，commit 需要移动 tx，故先显式 drop 释放借用
+    drop(insert_stmt);
+    tx.commit().map_err(|e| e.to_string())?;
 
     Ok(format!(
         "重建完成: {} 个文档 / {} 个 term / {} 行索引",

@@ -56,7 +56,11 @@ export class SQLiteStorageBackend implements StorageBackend {
   private _cache: StorageSchema | null = null
   private _initialized = false
   private _loadedData = false
-  private _pendingPersist: Promise<void> | null = null
+  // 写串行化队列 + 防抖（与 PlaintextFileStorageBackend 同款修复：避免批量写乱序覆盖旧数据）
+  private _writeChain: Promise<void> = Promise.resolve()
+  private _saveTimer: ReturnType<typeof setTimeout> | null = null
+  private _saveSeq = 0
+  private _dirty = false
 
   /**
    * 同步读取缓存。如果尚未初始化，返回 null 触发异步加载。
@@ -81,7 +85,29 @@ export class SQLiteStorageBackend implements StorageBackend {
    */
   save(schema: StorageSchema): void {
     this._cache = schema
-    this._pendingPersist = this._persist(schema)
+    this._dirty = true
+    this._schedulePersist()
+  }
+
+  /** 防抖：300ms 内的多次 save 合并为一次落盘，降低主线程与磁盘 IO 压力 */
+  private _schedulePersist(): void {
+    if (this._saveTimer !== null) clearTimeout(this._saveTimer)
+    this._saveTimer = setTimeout(() => {
+      this._saveTimer = null
+      void this._flushNow()
+    }, 300)
+  }
+
+  /** 把当前缓存排入串行写队列，返回队列尾部 promise（供 flush 等待） */
+  private _flushNow(): Promise<void> {
+    this._dirty = false
+    const seq = ++this._saveSeq
+    const snapshot = this._cache
+    this._writeChain = this._writeChain.then(async () => {
+      if (seq !== this._saveSeq) return
+      await this._persist(snapshot)
+    })
+    return this._writeChain
   }
 
   /**
@@ -89,7 +115,12 @@ export class SQLiteStorageBackend implements StorageBackend {
    */
   clear(): void {
     this._cache = null
-    this._pendingPersist = this._removeFromSqlite()
+    this._dirty = false
+    if (this._saveTimer !== null) {
+      clearTimeout(this._saveTimer)
+      this._saveTimer = null
+    }
+    this._writeChain = this._writeChain.then(() => this._removeFromSqlite())
   }
 
   // ---- 内部实现 ----
@@ -177,9 +208,14 @@ export class SQLiteStorageBackend implements StorageBackend {
 
   /** 等待挂起的持久化完成（应用关闭前调用，避免数据丢失） */
   async flush(): Promise<void> {
-    if (this._pendingPersist) {
-      await this._pendingPersist
-      this._pendingPersist = null
+    if (this._saveTimer !== null) {
+      clearTimeout(this._saveTimer)
+      this._saveTimer = null
+      await this._flushNow()
+    } else if (this._dirty) {
+      await this._flushNow()
+    } else {
+      await this._writeChain
     }
   }
 

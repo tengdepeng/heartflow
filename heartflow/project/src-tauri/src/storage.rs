@@ -51,14 +51,15 @@ static APP_DATA_DIR: Mutex<Option<PathBuf>> = Mutex::new(None);
 /// 获取（或初始化）全局 DB 连接
 pub fn get_conn(app: &AppHandle) -> Result<std::sync::MutexGuard<'static, Option<Connection>>, String> {
     // 注入 app_data_dir（供 db_path / close_connection / backup 用）
-    if let Ok(mut dir_guard) = APP_DATA_DIR.lock() {
+    {
+        let mut dir_guard = APP_DATA_DIR.lock().unwrap_or_else(|e| e.into_inner());
         if dir_guard.is_none() {
             let dir = app.path().app_data_dir().map_err(|e| e.to_string())?;
             *dir_guard = Some(dir.clone());
         }
     }
 
-    let mut guard = DB.lock().map_err(|e| e.to_string())?;
+    let mut guard = DB.lock().unwrap_or_else(|e| e.into_inner());
     if guard.is_none() {
         let dir = app
             .path()
@@ -78,19 +79,18 @@ pub fn get_conn(app: &AppHandle) -> Result<std::sync::MutexGuard<'static, Option
 /// SQLite 数据库文件完整路径（供 backup 模块使用）
 #[allow(dead_code)]
 pub fn db_path() -> Option<PathBuf> {
-    APP_DATA_DIR.lock().ok().and_then(|g| g.as_ref().map(|d| d.join(DB_FILE_NAME)))
+    APP_DATA_DIR.lock().unwrap_or_else(|e| e.into_inner()).as_ref().map(|d| d.join(DB_FILE_NAME))
 }
 
 /// 关闭 SQLite 连接（恢复前必须调，否则文件被锁无法原子替换）。
 /// 下次 get_conn() 自动重新建表 + WAL。
 pub fn close_connection() {
-    if let Some(mut guard) = DB.lock().ok() {
-        // WAL checkpoint：把 WAL 数据刷入主 DB，避免 .db-wal 残留
-        if let Some(ref conn) = *guard {
-            let _ = conn.execute_batch("PRAGMA wal_checkpoint(TRUNCATE);");
-        }
-        *guard = None;
+    let mut guard = DB.lock().unwrap_or_else(|e| e.into_inner());
+    // WAL checkpoint：把 WAL 数据刷入主 DB，避免 .db-wal 残留
+    if let Some(ref conn) = *guard {
+        let _ = conn.execute_batch("PRAGMA wal_checkpoint(TRUNCATE);");
     }
+    *guard = None;
 }
 
 /// app_data_dir 下的备份目录
@@ -376,18 +376,31 @@ pub fn cmd_sqlite_restore(app: AppHandle, backup_path: String) -> Result<(), Str
         return Err(format!("备份文件不存在: {backup_path}"));
     }
     let dir = app.path().app_data_dir().map_err(|e| e.to_string())?;
+    // 路径穿越防护：要求 src 规范化后落在 app_data_dir 内（备份应存于此）。
+    // canonicalize 会解析符号链接与 . / ..，再比对前缀，避免通过 ../ 读取任意文件冒充备份。
+    let canonical_src = src
+        .canonicalize()
+        .map_err(|e| format!("备份文件路径无效：{e}"))?;
+    if !canonical_src.starts_with(&dir) {
+        return Err("备份文件不在应用数据目录内，拒绝恢复（路径穿越防护）".to_string());
+    }
+
+    // 1. 关闭现有连接（否则 Windows 上文件被锁，rename 会失败；且旧 inode 连接会指向改名文件 → 静默丢数据）
+    close_connection();
+
     let db_path = dir.join(DB_FILE_NAME);
     let tmp_path = dir.join(format!("{DB_FILE_NAME}.restore_tmp"));
     let bak_path = dir.join(format!("{DB_FILE_NAME}.bak"));
 
-    // 1. 当前 DB 备份一份（.bak）
+    // 2. 当前 DB 备份一份（.bak），便于失败回滚
     if db_path.exists() {
         std::fs::copy(&db_path, &bak_path).map_err(|e| e.to_string())?;
     }
-    // 2. 复制备份文件到 tmp
-    std::fs::copy(&src, &tmp_path).map_err(|e| e.to_string())?;
-    // 3. 原子 rename
+    // 3. 复制备份文件到 tmp，再原子 rename
+    std::fs::copy(&canonical_src, &tmp_path).map_err(|e| e.to_string())?;
     std::fs::rename(&tmp_path, &db_path).map_err(|e| e.to_string())?;
+    // 4. 重建连接（下次 get_conn 也会自动重建，这里显式确保后续命令可用）
+    drop(get_conn(&app));
     Ok(())
 }
 

@@ -103,8 +103,13 @@ class PlaintextFileStorageBackend implements StorageBackend {
 
   private _cache: StorageSchema | null = null
   private _loadedData = false
-  private _pendingPersist: Promise<void> | null = null
   private _rawCache: string | null = null
+  // 写串行化队列：每次落盘接到链尾，保证顺序且不并发（避免全量写乱序覆盖旧数据）
+  private _writeChain: Promise<void> = Promise.resolve()
+  // 防抖：高频 save 合并为一次落盘，降低全量 JSON.stringify + IPC 写盘开销
+  private _saveTimer: ReturnType<typeof setTimeout> | null = null
+  private _saveSeq = 0
+  private _dirty = false
 
   load(): StorageSchema | null {
     // 有缓存返回缓存；否则触发异步加载（结果稍后落入 _cache），本次返回 null
@@ -140,8 +145,31 @@ class PlaintextFileStorageBackend implements StorageBackend {
   save(schema: StorageSchema): void {
     this._cache = schema
     this._loadedData = true
-    // 同步更新缓存，异步持久化（持有 pending 以便 flush 等待落盘）
-    this._pendingPersist = this._persist(schema)
+    this._dirty = true
+    // 同步更新缓存；异步持久化走防抖 + 串行队列（见 _schedulePersist）
+    this._schedulePersist()
+  }
+
+  /** 防抖：300ms 内的多次 save 合并为一次落盘，降低主线程与磁盘 IO 压力 */
+  private _schedulePersist(): void {
+    if (this._saveTimer !== null) clearTimeout(this._saveTimer)
+    this._saveTimer = setTimeout(() => {
+      this._saveTimer = null
+      void this._flushNow()
+    }, 300)
+  }
+
+  /** 把当前缓存排入串行写队列，返回队列尾部 promise（供 flush 等待）。 */
+  private _flushNow(): Promise<void> {
+    this._dirty = false
+    const seq = ++this._saveSeq
+    const snapshot = this._cache
+    this._writeChain = this._writeChain.then(async () => {
+      // 已有更新的写排在后面 → 本写已过期，丢弃，避免把旧数据重新落盘覆盖新数据
+      if (seq !== this._saveSeq) return
+      await this._persist(snapshot)
+    })
+    return this._writeChain
   }
 
   private async _persist(schema: StorageSchema): Promise<void> {
@@ -158,7 +186,12 @@ class PlaintextFileStorageBackend implements StorageBackend {
   clear(): void {
     this._cache = null
     this._loadedData = false
-    this._pendingPersist = this._removeFromDisk()
+    this._dirty = false
+    if (this._saveTimer !== null) {
+      clearTimeout(this._saveTimer)
+      this._saveTimer = null
+    }
+    this._writeChain = this._writeChain.then(() => this._removeFromDisk())
   }
 
   private async _removeFromDisk(): Promise<void> {
@@ -170,9 +203,14 @@ class PlaintextFileStorageBackend implements StorageBackend {
 
   /** localStorage 之外，等待挂起写入完成（关闭前调用，避免数据丢失） */
   async flush(): Promise<void> {
-    if (this._pendingPersist) {
-      await this._pendingPersist
-      this._pendingPersist = null
+    if (this._saveTimer !== null) {
+      clearTimeout(this._saveTimer)
+      this._saveTimer = null
+      await this._flushNow()
+    } else if (this._dirty) {
+      await this._flushNow()
+    } else {
+      await this._writeChain
     }
   }
 

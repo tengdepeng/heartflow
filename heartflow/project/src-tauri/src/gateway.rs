@@ -208,8 +208,8 @@ struct KvQuery {
 
 async fn handler_kv_get(State(st): State<GatewayState>, Query(q): Query<KvQuery>) -> Response {
     match storage::cmd_sqlite_get_kv(st.app.clone(), q.key) {
-        Ok(v) => json_response(StatusCode::OK, &format!("{{\"value\":{v}}}")),
-        Err(e) => json_response(StatusCode::INTERNAL_SERVER_ERROR, &format!("{{\"error\":\"{e}\"}}")),
+        Ok(v) => json_value(StatusCode::OK, serde_json::json!({ "value": v })),
+        Err(e) => json_value(StatusCode::INTERNAL_SERVER_ERROR, serde_json::json!({ "error": e })),
     }
 }
 
@@ -238,7 +238,7 @@ async fn handler_kv_set(
     }
     match storage::cmd_sqlite_set_kv(st.app.clone(), parsed.key, parsed.value) {
         Ok(_) => json_response(StatusCode::OK, "{\"ok\":true}"),
-        Err(e) => json_response(StatusCode::INTERNAL_SERVER_ERROR, &format!("{{\"error\":\"{e}\"}}")),
+        Err(e) => json_value(StatusCode::INTERNAL_SERVER_ERROR, serde_json::json!({ "error": e })),
     }
 }
 
@@ -261,7 +261,7 @@ async fn handler_search(
     }
     match index::cmd_index_search(st.app.clone(), q.q, q.limit) {
         Ok(v) => json_response(StatusCode::OK, &v),
-        Err(e) => json_response(StatusCode::INTERNAL_SERVER_ERROR, &format!("{{\"error\":\"{e}\"}}")),
+        Err(e) => json_value(StatusCode::INTERNAL_SERVER_ERROR, serde_json::json!({ "error": e })),
     }
 }
 
@@ -281,7 +281,7 @@ async fn handler_graph(
     let domain = q.domain.unwrap_or_else(|| "schema:note".to_string());
     match graph::cmd_compute_graph_metrics(st.app.clone(), domain) {
         Ok(v) => json_response(StatusCode::OK, &v),
-        Err(e) => json_response(StatusCode::INTERNAL_SERVER_ERROR, &format!("{{\"error\":\"{e}\"}}")),
+        Err(e) => json_value(StatusCode::INTERNAL_SERVER_ERROR, serde_json::json!({ "error": e })),
     }
 }
 
@@ -292,7 +292,7 @@ async fn handler_graph(
 async fn handler_backup_create(State(st): State<GatewayState>) -> Response {
     match backup::cmd_backup_create(st.app.clone(), None) {
         Ok(v) => json_response(StatusCode::OK, &v),
-        Err(e) => json_response(StatusCode::INTERNAL_SERVER_ERROR, &format!("{{\"error\":\"{e}\"}}")),
+        Err(e) => json_value(StatusCode::INTERNAL_SERVER_ERROR, serde_json::json!({ "error": e })),
     }
 }
 
@@ -303,7 +303,7 @@ async fn handler_backup_create(State(st): State<GatewayState>) -> Response {
 async fn handler_system(State(st): State<GatewayState>) -> Response {
     match sense::cmd_get_system_state(st.app.clone()) {
         Ok(v) => json_response(StatusCode::OK, &v),
-        Err(e) => json_response(StatusCode::INTERNAL_SERVER_ERROR, &format!("{{\"error\":\"{e}\"}}")),
+        Err(e) => json_value(StatusCode::INTERNAL_SERVER_ERROR, serde_json::json!({ "error": e })),
     }
 }
 
@@ -325,6 +325,14 @@ fn json_response(status: StatusCode, text: &str) -> Response {
         .header(header::CONTENT_TYPE, "application/json")
         .body(Body::from(text.to_string()))
         .unwrap_or_else(|_| Response::new(Body::empty()))
+}
+
+/// 把任意 serde_json::Value 序列化为 JSON 响应。
+/// 用 serde 转义，取代手写 `format!("{{\"value\":{v}}}")` —— 后者在 v 含 `"`/换行时
+/// 会产出非法 JSON 或注入任意字段（KV 值、错误串都来自外部/内部不可信文本）。
+fn json_value(status: StatusCode, value: serde_json::Value) -> Response {
+    let body = serde_json::to_string(&value).unwrap_or_else(|_| "{}".to_string());
+    json_response(status, &body)
 }
 
 // ============================================================
