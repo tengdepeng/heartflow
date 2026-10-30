@@ -17,7 +17,7 @@ import './assets/glass-fallback.css'
 import './assets/states.css'
 import { useStyleStore } from './stores/style'
 import { initStorage, flushStorage } from './engine/storage'
-import { initPlatform } from './utils/platform'
+import { initPlatform, isTauriRuntime } from './utils/platform'
 import { getPerception } from './modules/perception/usePerception'
 import { getRuntimeStateBridge } from './resonance/bridges/runtime'
 import { useRuntimeStore } from './stores/runtime'
@@ -50,6 +50,32 @@ async function bootstrap() {
   window.addEventListener('pagehide', flush)
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'hidden') void flushStorage()
+  })
+
+  // 2.2 Tauri 桌面端：拦截窗口关闭，先落盘再退出。
+  //     ⚠️ 上面的 beforeunload/pagehide 是 fire-and-forget：页面卸载后异步写盘
+  //        基本无法完成（进程直接终止）；而桌面端窗口的 visibilityState 恒为
+  //        'visible' ⇒ visibilitychange 的 hidden 兜底**不生效**。
+  //        ⇒ 必须用 Tauri 的 onCloseRequested（可 preventDefault + await）。
+  //     超时兜底：flush 最多等 1.5s，避免 IPC 卡死导致窗口关不掉。
+  await safe('closeFlush', async () => {
+    if (!isTauriRuntime()) return
+    const mod = await import('@tauri-apps/api/window')
+    const win = mod.getCurrentWindow()
+    await win.onCloseRequested(async (event) => {
+      event.preventDefault()
+      try {
+        await Promise.race([
+          flushStorage(),
+          new Promise<void>((resolve) => setTimeout(resolve, 1500)),
+        ])
+      } catch (e) {
+        console.error('[bootstrap] 关闭前落盘失败（仍继续退出）:', e)
+      } finally {
+        // destroy() 不再触发 close-requested，无死循环风险
+        try { await win.destroy() } catch { /* 窗口可能已销毁 */ }
+      }
+    })
   })
 
   const app = createApp(App)

@@ -258,6 +258,19 @@ export function isTauri(): boolean {
 }
 
 /**
+ * Tauri runtime 是否真的存在（确定性判定）。
+ *
+ * ⚠️ 不要用上面的 isTauri() 代替：它是基于 UA 的「设备形态」判断，
+ * 在真实 Tauri WebView 下也可能返回 false；且 getPlatform() 依赖
+ * initPlatform() 异步初始化，未 await 前可能是 web 默认值。
+ * 任何「要不要调 Tauri 专属 API」的判断都应用本函数
+ * （与 launcher/spaceMedia.ts 的 isTauriRuntime() 同口径）。
+ */
+export function isTauriRuntime(): boolean {
+  return typeof window !== 'undefined' && '__TAURI_INTERNALS__' in window
+}
+
+/**
  * 授权 fs 插件访问指定路径 —— **release 构建下必需**。
  *
  * ⚠️ Tauri v2 fs 插件的两层校验：capabilities 里的 `fs:allow-*` 只声明

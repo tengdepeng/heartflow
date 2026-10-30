@@ -133,8 +133,10 @@ describe('SQLiteStorageBackend', () => {
 
       backend.save(schema)
 
-      // 等待异步写入
-      await new Promise(r => setTimeout(r, 50))
+      // 等待异步写入。
+      // ⚠️ 不可用固定 sleep：save() 走防抖（300ms 窗口 + 2s maxWait），
+      //    睡眠时长依赖实现时序会随机失败。flush() 是确定性等待。
+      await backend.flush()
 
       // 验证 KV 存储中的值
       expect(mockKvStore['schema:sessions']).toBe(JSON.stringify(schema.sessions))
@@ -196,7 +198,7 @@ describe('SQLiteStorageBackend', () => {
         kvStore: {},
       } as any)
 
-      await new Promise(r => setTimeout(r, 50))
+      await backend.flush()
 
       // 第二次写入（覆盖）
       backend.save({
@@ -219,10 +221,74 @@ describe('SQLiteStorageBackend', () => {
         kvStore: {},
       } as any)
 
-      await new Promise(r => setTimeout(r, 50))
+      await backend.flush()
 
       expect(mockKvStore['schema:sessions']).toBe(JSON.stringify([{ id: 's2' }, { id: 's3' }]))
       expect(mockKvStore['schema:config']).toBe(JSON.stringify({ theme: 'light' }))
+    })
+  })
+
+  describe('防抖与 maxWait（防数据丢失）', () => {
+    const mkSchema = (id: string) => ({
+      version: 10,
+      sessions: [{ id }],
+      crystals: [],
+      carriers: [],
+      constitution: null,
+      advisors: [],
+      config: { theme: 'dark' },
+      emotions: [],
+      notes: [],
+      anchors: [],
+      goals: [],
+      relations: [],
+      advisorMessages: [],
+      ledger: [],
+      tagCategories: [],
+      scenePresets: [],
+      kvStore: {},
+    } as any)
+
+    it('持续 save 时 maxWait 保证在窗口内落盘（不被无限推迟）', async () => {
+      vi.useFakeTimers()
+      try {
+        const backend = new SQLiteStorageBackend()
+        await backend.init()
+
+        // 模拟持续输入：每 200ms 一次（< 300ms 防抖窗口）
+        // ⇒ 纯 debounce 会一直重置定时器 ⇒ 一次都不落盘（崩溃/断电即丢全部输入）
+        for (let i = 0; i < 15; i++) {
+          backend.save(mkSchema(`s${i}`))
+          await vi.advanceTimersByTimeAsync(200)
+        }
+
+        // maxWait = 2s ⇒ 期间必然已落盘过至少一次
+        expect(mockKvStore['schema:sessions']).toBeDefined()
+        expect(JSON.parse(mockKvStore['schema:sessions'])).toHaveLength(1)
+      } finally {
+        vi.useRealTimers()
+      }
+    })
+
+    it('防抖窗口内的连续 save 合并为一次落盘', async () => {
+      vi.useFakeTimers()
+      try {
+        const backend = new SQLiteStorageBackend()
+        await backend.init()
+
+        backend.save(mkSchema('a'))
+        await vi.advanceTimersByTimeAsync(100)
+        backend.save(mkSchema('b'))
+        await vi.advanceTimersByTimeAsync(100)
+        backend.save(mkSchema('c'))
+        // 窗口内尚未到 300ms ⇒ 不应落盘
+        expect(mockKvStore['schema:sessions']).toBeUndefined()
+        // 窗口过后落盘，且只写最后一次的内容
+        await vi.advanceTimersByTimeAsync(300)
+        expect(JSON.parse(mockKvStore['schema:sessions'])[0].id).toBe('c')
+      } finally {
+        vi.useRealTimers()
+      }
     })
   })
 
@@ -305,7 +371,7 @@ describe('SQLiteStorageBackend', () => {
         kvStore: {},
       } as any)
 
-      await new Promise(r => setTimeout(r, 50))
+      await backend.flush()
 
       // 空数组也应该被写入（express empty state）
       expect(mockKvStore['schema:sessions']).toBeDefined()

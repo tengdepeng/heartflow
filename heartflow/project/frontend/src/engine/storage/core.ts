@@ -7,6 +7,7 @@ import type { StorageSchema, AppConfig, WorldShellConfig } from '../../types'
 import { ref } from 'vue'
 import { isTauri } from '../../utils/platform'
 import { SQLiteStorageBackend } from './sqlite-backend'
+import { STORAGE_DEBOUNCE_MS, STORAGE_MAX_WAIT_MS } from './persist-policy'
 import { DEFAULT_GESTURE_BINDINGS } from '../../modules/gesture/defaultBindings'
 import {
   encryptEnvelope,
@@ -29,6 +30,9 @@ import {
 export type { StorageSchema }
 
 const STORAGE_KEY = 'heartflow:storage'
+
+// 持久化节流参数（与 sqlite-backend.ts 共用同一口径，见 persist-policy.ts）
+export { STORAGE_DEBOUNCE_MS, STORAGE_MAX_WAIT_MS } from './persist-policy'
 export const SCHEMA_VERSION = 10
 
 // ---- 存储后端接口 ----
@@ -108,6 +112,10 @@ class PlaintextFileStorageBackend implements StorageBackend {
   private _writeChain: Promise<void> = Promise.resolve()
   // 防抖：高频 save 合并为一次落盘，降低全量 JSON.stringify + IPC 写盘开销
   private _saveTimer: ReturnType<typeof setTimeout> | null = null
+  // ★ maxWait 锚点：记录「首次待写」的时刻。
+  //   纯 debounce 在持续输入下会被无限重置 ⇒ 可能一次都不落盘（崩溃/断电即丢全部输入）。
+  //   有了它，距首次待写超过 MAX_WAIT_MS 时强制落盘，与 lodash debounce 的 maxWait 同义。
+  private _firstScheduleAt = 0
   private _saveSeq = 0
   private _dirty = false
 
@@ -150,13 +158,22 @@ class PlaintextFileStorageBackend implements StorageBackend {
     this._schedulePersist()
   }
 
-  /** 防抖：300ms 内的多次 save 合并为一次落盘，降低主线程与磁盘 IO 压力 */
+  /** 防抖：300ms 内的多次 save 合并为一次落盘，降低主线程与磁盘 IO 压力。
+   *  ★ 同时带 maxWait（2s）：纯 debounce 在持续输入（每次间隔 < 300ms）下会被无限重置，
+   *    导致「一次都没落盘」——此时崩溃/断电会丢掉全部输入。加 maxWait 后，
+   *    距首次待写超过 2s 即强制落盘，最坏数据丢失窗口从「无限」压到 2s。 */
   private _schedulePersist(): void {
+    const now = Date.now()
+    if (this._saveTimer === null) this._firstScheduleAt = now
     if (this._saveTimer !== null) clearTimeout(this._saveTimer)
+    // 剩余 maxWait 预算；预算耗尽时 delay=0 ⇒ 立即落盘
+    const remaining = STORAGE_MAX_WAIT_MS - (now - this._firstScheduleAt)
+    const delay = Math.max(0, Math.min(STORAGE_DEBOUNCE_MS, remaining))
     this._saveTimer = setTimeout(() => {
       this._saveTimer = null
+      this._firstScheduleAt = 0
       void this._flushNow()
-    }, 300)
+    }, delay)
   }
 
   /** 把当前缓存排入串行写队列，返回队列尾部 promise（供 flush 等待）。 */
@@ -189,6 +206,7 @@ class PlaintextFileStorageBackend implements StorageBackend {
     this._cache = null
     this._loadedData = false
     this._dirty = false
+    this._firstScheduleAt = 0
     if (this._saveTimer !== null) {
       clearTimeout(this._saveTimer)
       this._saveTimer = null
@@ -208,6 +226,7 @@ class PlaintextFileStorageBackend implements StorageBackend {
     if (this._saveTimer !== null) {
       clearTimeout(this._saveTimer)
       this._saveTimer = null
+      this._firstScheduleAt = 0
       await this._flushNow()
     } else if (this._dirty) {
       await this._flushNow()

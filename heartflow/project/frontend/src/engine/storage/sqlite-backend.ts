@@ -12,6 +12,7 @@
 // ============================================================
 
 import type { StorageBackend, StorageSchema } from './core'
+import { STORAGE_DEBOUNCE_MS, STORAGE_MAX_WAIT_MS } from './persist-policy'
 import {
   sqliteGetKvBatch,
   sqliteSetKvBatch,
@@ -59,6 +60,9 @@ export class SQLiteStorageBackend implements StorageBackend {
   // 写串行化队列 + 防抖（与 PlaintextFileStorageBackend 同款修复：避免批量写乱序覆盖旧数据）
   private _writeChain: Promise<void> = Promise.resolve()
   private _saveTimer: ReturnType<typeof setTimeout> | null = null
+  // ★ maxWait 锚点：记录「首次待写」的时刻，防止持续输入下 debounce 被无限重置
+  //   （那样会一次都不落盘，崩溃/断电即丢全部输入）。口径见 persist-policy.ts。
+  private _firstScheduleAt = 0
   private _saveSeq = 0
   private _dirty = false
 
@@ -89,13 +93,19 @@ export class SQLiteStorageBackend implements StorageBackend {
     this._schedulePersist()
   }
 
-  /** 防抖：300ms 内的多次 save 合并为一次落盘，降低主线程与磁盘 IO 压力 */
+  /** 防抖：300ms 内的多次 save 合并为一次落盘，降低主线程与磁盘 IO 压力。
+   *  ★ 同时带 maxWait（2s）：纯 debounce 在持续输入下会被无限重置 ⇒ 可能一次都不落盘。 */
   private _schedulePersist(): void {
+    const now = Date.now()
+    if (this._saveTimer === null) this._firstScheduleAt = now
     if (this._saveTimer !== null) clearTimeout(this._saveTimer)
+    const remaining = STORAGE_MAX_WAIT_MS - (now - this._firstScheduleAt)
+    const delay = Math.max(0, Math.min(STORAGE_DEBOUNCE_MS, remaining))
     this._saveTimer = setTimeout(() => {
       this._saveTimer = null
+      this._firstScheduleAt = 0
       void this._flushNow()
-    }, 300)
+    }, delay)
   }
 
   /** 把当前缓存排入串行写队列，返回队列尾部 promise（供 flush 等待） */
@@ -118,6 +128,7 @@ export class SQLiteStorageBackend implements StorageBackend {
   clear(): void {
     this._cache = null
     this._dirty = false
+    this._firstScheduleAt = 0
     if (this._saveTimer !== null) {
       clearTimeout(this._saveTimer)
       this._saveTimer = null
@@ -213,6 +224,7 @@ export class SQLiteStorageBackend implements StorageBackend {
     if (this._saveTimer !== null) {
       clearTimeout(this._saveTimer)
       this._saveTimer = null
+      this._firstScheduleAt = 0
       await this._flushNow()
     } else if (this._dirty) {
       await this._flushNow()
