@@ -875,22 +875,68 @@ export function useDataSourceConnector() {
       const controller = new AbortController()
       const timeoutId = setTimeout(() => controller.abort(), timeout)
 
-      const headers: Record<string, string> = {
-        'Accept': 'application/json',
-        ...source.headers,
-      }
-      // 凭证安全（宪法第1条·本地私有·fail-closed）：
-      // Bearer Token 仅随请求发往「用户配置的数据源主机」本身，
-      // 相对路径（解析到本机 origin 的本地数据源）或跨源落点一律不发，防凭证外泄。
-      if (isTokenScopeMatch(source, url)) {
-        headers['Authorization'] = `Bearer ${source.authToken}`
+      // configuredHost：用户配置的数据源主机（仅绝对 http(s) 才有意义）。
+      // 用于 D6 跨源重定向判定；为 null 表示相对/非 http 源（本地数据源，无凭证）。
+      let configuredHost: string | null = null
+      try {
+        if (/^https?:\/\//i.test(source.source)) {
+          configuredHost = new URL(source.source).host
+        }
+      } catch {
+        configuredHost = null
       }
 
-      const response = await fetch(url.toString(), {
-        method: 'GET',
-        headers,
-        signal: controller.signal,
-      })
+      // D5：凭证唯一出口是下方 isTokenScopeMatch 守卫（authToken 字段）。
+      // 先剔除 source.headers 中可能直接注入的 Authorization（Header 名大小写不敏感），
+      // 杜绝绕过守卫的第二个出口。
+      const buildRequestHeaders = (target: URL): Record<string, string> => {
+        const h: Record<string, string> = { Accept: 'application/json' }
+        for (const [k, v] of Object.entries(source.headers ?? {})) {
+          if (k.toLowerCase() === 'authorization') continue
+          h[k] = v
+        }
+        // 凭证安全（宪法第1条·本地私有·fail-closed）：
+        // Bearer Token 仅随请求发往「用户配置的数据源主机」本身。
+        // 相对路径（解析到本机 origin 的本地数据源）或跨源落点一律不发，防凭证外泄。
+        // D6：每一跳按实际落点 host 重新裁决，重定向亦然。
+        if (isTokenScopeMatch(source, target)) {
+          h['Authorization'] = `Bearer ${source.authToken}`
+        }
+        return h
+      }
+
+      // D6：禁用 fetch 自动跟随，应用层复查落点 host。跨源重定向 fail-closed 拒绝，
+      // 杜绝默认跟随把 Bearer Token 带往用户未预期的主机。每一跳都用守卫按落点 host 裁决。
+      let currentUrl = url.toString()
+      let response!: Response
+      let hops = 0
+      const MAX_REDIRECTS = 5
+      while (true) {
+        response = await fetch(currentUrl, {
+          method: 'GET',
+          headers: buildRequestHeaders(new URL(currentUrl)),
+          signal: controller.signal,
+          redirect: 'manual',
+        })
+        // 跨源重定向且无法检视落点（opaqueredirect）：不盲跟（凭证已只发往 configuredHost）。
+        if (response.type === 'opaqueredirect') {
+          throw new Error('跨源重定向无法安全跟随，已拒绝（凭证不外泄）')
+        }
+        if (response.status < 300 || response.status >= 400) break
+        if (++hops > MAX_REDIRECTS) {
+          throw new Error(`重定向次数超过上限 ${MAX_REDIRECTS}`)
+        }
+        const loc = response.headers.get('Location')
+        if (!loc) throw new Error('重定向响应缺少 Location')
+        const target = new URL(loc, currentUrl)
+        // 跨源落点 ⇒ 不携凭证跟进（防 Bearer 外泄），直接拒绝跟随。
+        if (configuredHost && target.host !== configuredHost) {
+          throw new Error(
+            `跨源重定向被拒绝：${configuredHost} → ${target.host}（凭证不外泄）`,
+          )
+        }
+        currentUrl = target.toString()
+      }
 
       clearTimeout(timeoutId)
 

@@ -34,15 +34,19 @@ export function normalizeUrl(input: string): string {
 /**
  * 用户是否已显式同意网页剪藏向公网抓取元信息（第1条·本地私有·可关）。
  * 默认 true（不硬拒：剪藏是用户主动触发、显式粘贴 URL 的取数动作，与「本地数据外发」
- * 语义不同）；任何存储异常回落 true 以保留既有功能。置 false ⇒ fetchClipMeta 直接返回
- * 空结果（fail-closed，零请求发出）。
+ * 语义不同）；键缺省（co 为 undefined 或 allowExternalClipFetch 未设置）回落 true 以保留
+ * 既有功能。
+ * ⚠️ 存储异常（loadSchema 抛错）回落 **false**（fail-closed）：无法确认同意 ⇒ 不出网，
+ * 而非 fail-open 的 true（D7 已修——fail-open 等于任何存储抖动都放行出网）。
+ * 置 false ⇒ fetchClipMeta 直接返回空结果（fail-closed，零请求发出）。
  */
 export function isExternalClipAllowed(): boolean {
   try {
     const co = loadSchema().config.complianceOverride
     return co?.allowExternalClipFetch !== false
   } catch {
-    return true
+    // D7：无法读取合规配置 ⇒ 无法确认同意 ⇒ fail-closed 拒绝出网。
+    return false
   }
 }
 

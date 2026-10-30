@@ -1,9 +1,20 @@
 // ============================================================
 // 镜我 · 语音输入模块（P16-13）
 // 基于 Web Speech API 的语音识别与实时转录
+//
+// ⚠️ 宪法第 1 条（本地私有）：Web Speech API 由浏览器厂商托管识别服务，
+// 在 Chrome / Edge 中音频会被送到云端识别（非本地端点）。因此本模块属
+// **出网路径**，必须经出口闸（engine/ai/external-gate）显式同意才可启动，
+// 默认 fail-closed——未同意时 start() 直接拒绝并给出可见原因。
+// 只想「录音不出网」的场景请走 modules/audio-note（本地 MediaRecorder）。
 // ============================================================
 
 import { ref, computed } from 'vue'
+import { useExternalAIConsent } from '../../engine/ai/external-gate'
+
+/** 未获出口闸同意时的门控提示（用户可见） */
+export const VOICE_GATE_MESSAGE =
+  '语音识别会把声音送到云端：需先在宪法页开启「允许远程 AI 端点」。只录音不出网请用思绪书房·录音笔记。'
 
 // ============================================================
 // Web Speech API 类型声明（TypeScript 内置类型不完整）
@@ -113,7 +124,7 @@ export interface VoiceSession {
 
 /** 语音识别错误 */
 export interface VoiceError {
-  type: 'not-supported' | 'not-allowed' | 'no-speech' | 'audio-capture' | 'network' | 'aborted' | 'timeout' | 'unknown'
+  type: 'not-supported' | 'not-allowed' | 'no-speech' | 'audio-capture' | 'network' | 'aborted' | 'timeout' | 'gate-blocked' | 'unknown'
   message: string
   timestamp: number
 }
@@ -205,8 +216,16 @@ export function useVoiceInput(config?: Partial<VoiceInputConfig>) {
     ) / 100
   })
 
+  /** 出口闸同意态（响应式，宪法第1条：默认 false 即拦截） */
+  const consented = useExternalAIConsent()
+  const gateBlocked = computed(() => !consented.value)
+
   const canStart = computed(() => {
-    return isSupported.value && (status.value === 'idle' || status.value === 'error')
+    return (
+      isSupported.value &&
+      consented.value &&
+      (status.value === 'idle' || status.value === 'error')
+    )
   })
 
   // ============================================================
@@ -369,6 +388,12 @@ export function useVoiceInput(config?: Partial<VoiceInputConfig>) {
 
   /** 开始录音 */
   function start(): boolean {
+    // 宪法第 1 条 fail-closed：未获出口闸同意，一律不启动云端识别
+    if (!consented.value) {
+      addError('gate-blocked', VOICE_GATE_MESSAGE)
+      setStatus('error')
+      return false
+    }
     if (!canStart.value) return false
 
     try {
@@ -624,6 +649,8 @@ export function useVoiceInput(config?: Partial<VoiceInputConfig>) {
 
     // 派生状态
     isSupported,
+    consented,
+    gateBlocked,
     sessionCount,
     totalListeningTime,
     averageConfidence,

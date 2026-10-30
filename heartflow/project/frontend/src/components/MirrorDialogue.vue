@@ -180,10 +180,11 @@
           <button
             v-if="voiceSupported"
             class="md-mic-btn"
-            :class="{ on: isListening }"
+            :class="{ on: isListening, 'is-gated': voiceGateBlocked }"
             type="button"
-            :title="isListening ? '点击停止录音' : '语音输入'"
-            :aria-label="isListening ? '停止录音' : '语音输入'"
+            :disabled="voiceGateBlocked"
+            :title="voiceGateBlocked ? VOICE_GATE_MESSAGE : (isListening ? '点击停止录音' : '语音输入')"
+            :aria-label="voiceGateBlocked ? '语音输入已被出口闸拦截' : (isListening ? '停止录音' : '语音输入')"
             @click="toggleVoice"
           >
             <span class="md-mic-glyph">{{ isListening ? '◉' : '◌' }}</span>
@@ -212,7 +213,7 @@ import { useMirrorDialogue } from '../modules/mirror/useMirrorDialogue'
 import { INTENT_INFO } from '../modules/mirror/intents'
 import type { IntentCategory, ExecutionAction, DialogueEntry } from '../modules/mirror/types'
 import { variantCount, activeVariantIndex, variantSummary, switchVariant } from '../modules/mirror/dialogue-branches'
-import { useVoiceInput } from '../modules/mirror/voice-input'
+import { useVoiceInput, VOICE_GATE_MESSAGE } from '../modules/mirror/voice-input'
 import { extractStructured } from '../modules/mirror/nl-create'
 import { formatClockTime as formatTime } from '../utils/time'
 import { ADVISOR_CONFIRM_EXECUTE_EVENT } from '../modules/operation-mode/gate'
@@ -254,6 +255,8 @@ const {
 const voice = useVoiceInput()
 const voiceSupported = voice.isSupported
 const isListening = voice.isListening
+// 宪法第 1 条：语音识别属出网路径，未获出口闸同意时禁用麦克风按钮（fail-closed）
+const voiceGateBlocked = voice.gateBlocked
 
 // ---- 语音输出（TTS 抽象层，默认 Web Speech；Breeze 等本地模型为可选扩展） ----
 const ttsSupported = isTtsSupported()
@@ -1239,6 +1242,10 @@ function getActionLabel(action: ExecutionAction): string {
   color: #ff9a9a;
   background: rgba(255, 120, 120, 0.08);
   animation: md-mic-pulse 1.1s var(--hf-ease-in-out) infinite;
+}
+.md-mic-btn.is-gated:disabled {
+  opacity: 0.4;
+  cursor: default;
 }
 .md-mic-glyph {
   font-size: var(--hf-icon-micro);

@@ -37,9 +37,10 @@
       <button
         v-if="voiceSupported"
         class="nl-create__mic"
-        :class="{ on: isListening }"
+        :class="{ on: isListening, 'is-gated': voiceGateBlocked }"
         type="button"
-        :title="isListening ? '点击停止录音' : '语音输入'"
+        :disabled="voiceGateBlocked"
+        :title="voiceGateBlocked ? VOICE_GATE_MESSAGE : (isListening ? '点击停止录音' : '语音输入')"
         @click="toggleVoice"
       >
         <span class="nl-create__mic-glyph">{{ isListening ? '◉' : '◌' }}</span>
@@ -113,7 +114,7 @@ import {
   type NLKind,
   type StructuredIntent,
 } from '../modules/mirror/nl-create'
-import { useVoiceInput } from '../modules/mirror/voice-input'
+import { useVoiceInput, VOICE_GATE_MESSAGE } from '../modules/mirror/voice-input'
 
 const props = withDefaults(defineProps<{
   compact?: boolean
@@ -165,6 +166,8 @@ const OVERRIDES: { kind: Exclude<NLKind, 'unsupported'>; label: string }[] = [
 const voice = useVoiceInput()
 const voiceSupported = voice.isSupported
 const isListening = voice.isListening
+// 宪法第 1 条：语音识别属出网路径，未获出口闸同意时禁用麦克风按钮（fail-closed）
+const voiceGateBlocked = voice.gateBlocked
 
 // ---- 实时意图预览（方案 6 + 房间感知 11） ----
 const preview = computed<NLIntentPreview>(() =>
