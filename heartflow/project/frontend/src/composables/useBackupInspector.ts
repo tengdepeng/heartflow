@@ -8,11 +8,17 @@
 // 扫描用户指定目录（默认桌面）下所有 .json / .md 备份文件
 // 返回 { path, size, modifiedAt } 列表 + 总占用
 //
-// 零联网。scope 由用户 dialog 选路径自动解锁（与 H10/H11 同源）。
+// 零联网。
+//
+// ⚠️ 原注释「scope 由用户 dialog 选路径自动解锁」是**错误假设**（2026-10-30 修正）：
+// Tauri v2 中只有 macOS 的 security-scoped resource 会自动解锁，Windows/Linux
+// 必须显式 allow_directory。而 fs 插件的路径校验在 **release 构建**才生效
+// （debug 构建不返回 PathForbidden）⇒ 开发期一切正常、打包后静默失败。
+// 故 pickAndScan() 里 dialog 选完目录后必须先 grantFsPath()。
 // ============================================================
 
 import { ref } from 'vue'
-import { isTauri } from '../utils/platform'
+import { isTauri, grantFsPath } from '../utils/platform'
 
 export interface BackupFile {
   path: string
@@ -183,6 +189,8 @@ export function useBackupInspector() {
       const { open } = await import('@tauri-apps/plugin-dialog')
       const selected = await open({ directory: true, multiple: false })
       if (!selected) return // 用户取消
+      // release 构建下必须先授权该目录，否则 readDir/stat/readTextFile 全被拒
+      await grantFsPath(selected as string)
       lastDir.value = selected as string
       scanning.value = true
       error.value = null

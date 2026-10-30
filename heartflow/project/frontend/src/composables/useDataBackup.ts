@@ -14,6 +14,7 @@
 import { exportAllJSON, exportTimelineMarkdown, exportData, importData, getImportCountEntries } from '../engine/data-port'
 import type { ImportCounts, ImportDomains } from '../engine/data-port'
 import { getLocalDateKey } from '../utils/time'
+import { grantFsPath } from '../utils/platform'
 
 const EXT_MAP: Record<string, string> = {
   json: 'json', md: 'md', markdown: 'md',
@@ -46,6 +47,9 @@ export async function saveWithDialog(
       filters: [{ name: 'Heartflow Backup', extensions }],
     })
     if (!filePath) return null
+    // release 构建下 fs 插件按运行时 scope 校验路径，dialog 选出的路径不会自动解锁
+    // （Windows/Linux 必须显式授权），未授权会被 PathForbidden 拒绝 → 静默失败
+    await grantFsPath(filePath)
     await writeTextFile(filePath, content)
     return filePath
   } catch (e) {
@@ -98,6 +102,8 @@ export async function restoreFromBackup(domains?: ImportDomains): Promise<{ coun
       }],
     })
     if (!filePath) return null
+    // 同上：先授权 dialog 选出的路径，再交给 plugin-fs 读取
+    await grantFsPath(filePath)
     const content = await readTextFile(filePath)
     // 按扩展名推断格式兜底 JSON
     const ext = filePath.split('.').pop()?.toLowerCase() || 'json'

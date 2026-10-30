@@ -14,7 +14,7 @@
 // Tauri 由 Rust 侧注入模块、浏览器由底层 API 提供，缺失则 .catch → null。
 // ============================================================
 
-import { isTauri } from '../../utils/platform'
+import { isTauri, grantFsPath } from '../../utils/platform'
 
 /** 同步目标（目录）的两种形态 + 不支持 */
 export type SyncTarget =
@@ -77,6 +77,9 @@ export async function writeSyncFile(target: SyncTarget, text: string): Promise<v
     const spec = '@tauri-apps/plugin-fs' as string
     const mod: any = await import(/* @vite-ignore */ spec).catch(() => null)
     if (!mod?.writeTextFile) throw new SyncFsUnavailableError()
+    // 同步目录是用户自选的（常在同步盘/其他盘符）—— release 构建下 scope 未覆盖，
+    // 必须先授权该目录，否则 writeTextFile 被 PathForbidden 静默拒绝
+    await grantFsPath(target.path)
     await mod.writeTextFile({ path: joinPath(target.path, SYNC_FILENAME), contents: text })
     return
   }
@@ -100,6 +103,8 @@ export async function readSyncFile(target: SyncTarget): Promise<string | null> {
     const spec = '@tauri-apps/plugin-fs' as string
     const mod: any = await import(/* @vite-ignore */ spec).catch(() => null)
     if (!mod?.readTextFile) throw new SyncFsUnavailableError()
+    // 同上：先授权目录再读
+    await grantFsPath(target.path)
     try {
       return await mod.readTextFile(joinPath(target.path, SYNC_FILENAME))
     } catch {

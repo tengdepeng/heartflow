@@ -449,6 +449,38 @@ fn cmd_clear_storage(app: tauri::AppHandle) -> Result<(), String> {
     Ok(())
 }
 
+/// 授权 fs 插件访问**用户通过系统对话框显式选择**的路径。
+///
+/// ⚠️ 背景（2026-10-30 审查发现，属 release 版独有缺陷）：
+/// capabilities 里的 `fs:allow-*` 只声明"命令可被调用"，路径是否放行由运行时
+/// scope 决定。未授权路径在 **release 构建**下会被 tauri-plugin-fs 以
+/// `PathForbidden` 拒绝（commands.rs 的 `#[cfg(not(debug_assertions))]` 分支才会
+/// 返回该错误）——**debug 构建不校验 ⇒ 开发期永远测不出来**，表现为数据导出/导入
+/// 静默失败（前端 catch 后 return null，用户只看到"没反应"）。
+/// 静态 scope（capabilities 里的 $DESKTOP/$DOCUMENT/$DOWNLOAD…）覆盖不到用户自选的
+/// 任意盘符目录，故此处提供运行时授权：先弹 dialog 让用户选，再授权该路径。
+///
+/// 门控（fail-closed）：
+/// - 路径必须已存在且可 canonicalize（不存在/符号链接环 → 拒绝）
+/// - 选到文件时只授权其所在目录，不做递归（最小权限）
+#[tauri::command]
+fn cmd_fs_grant_path(app: tauri::AppHandle, path: String) -> Result<(), String> {
+    use tauri_plugin_fs::FsExt;
+    let p = std::path::PathBuf::from(&path);
+    let target = if p.is_dir() {
+        p
+    } else {
+        p.parent().map(|x| x.to_path_buf()).unwrap_or(p)
+    };
+    // canonicalize：解析符号链接得到真实路径，同时拒绝不存在的路径
+    let canonical =
+        std::fs::canonicalize(&target).map_err(|_| "路径不存在或无法访问".to_string())?;
+    app.fs_scope()
+        .allow_directory(&canonical, false)
+        .map_err(|e| e.to_string())?;
+    Ok(())
+}
+
 // ============================================================
 // 深链直达辅助（识典古籍 DeepLinkHandlerActivity 对标）
 // heartflow:///morphology → /morphology
@@ -797,6 +829,8 @@ pub fn run() {
             gateway::cmd_api_gateway_status,
             // INCR-605：IPC 批量通道（异构命令混合，一次 IPC round-trip）
             batch::cmd_batch_invoke,
+            // fs 插件运行时路径授权（release 下 scope 未覆盖用户自选目录时使用）
+            cmd_fs_grant_path,
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");

@@ -258,6 +258,36 @@ export function isTauri(): boolean {
 }
 
 /**
+ * 授权 fs 插件访问指定路径 —— **release 构建下必需**。
+ *
+ * ⚠️ Tauri v2 fs 插件的两层校验：capabilities 里的 `fs:allow-*` 只声明
+ * 「命令可被调用」，路径是否放行由**运行时 scope** 决定。未授权路径在
+ * **release 构建**下会被 `PathForbidden` 拒绝（plugin 源码中该错误分支带
+ * `#[cfg(not(debug_assertions))]`）⇒ **debug 一切正常、打包后静默失败**。
+ *
+ * ⚠️ **dialog 选出的路径不会自动解锁 scope**（仅 macOS 的 security-scoped
+ * resource 会自动解锁；Windows/Linux 必须显式 allow_directory）。因此凡是
+ * 「dialog 选路径 → plugin-fs 读写」的链路，读写前必须先调本函数。
+ *
+ * @returns 授权成功返回 true；非 Tauri / 空路径 / 授权失败返回 false
+ *          （失败不抛错：调用方应自行处理后续读写失败）
+ */
+export async function grantFsPath(path: string): Promise<boolean> {
+  // ⚠️ 这里**不能**用上面的 isTauri()：它是基于 UA 的「设备形态」判断，
+  // 在真实 Tauri WebView 下也可能返回 false。授权与否只看 Tauri runtime 是否真的
+  // 存在 —— 与 launcher/spaceMedia.ts 的 isTauriRuntime() 同口径。
+  if (typeof window === 'undefined' || !('__TAURI_INTERNALS__' in window)) return false
+  if (!path) return false
+  try {
+    const { invoke } = await import('@tauri-apps/api/core')
+    await invoke('cmd_fs_grant_path', { path })
+    return true
+  } catch {
+    return false
+  }
+}
+
+/**
  * @deprecated 此函数仅表征「设备形态」（基于 UA），不参与布局决策。
  * 布局断点请用 useBreakpoint()（视口 640/1024 真源）。
  */

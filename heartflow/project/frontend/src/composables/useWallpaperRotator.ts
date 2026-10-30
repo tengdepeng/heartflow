@@ -15,6 +15,7 @@
 
 import { ref, onMounted, onUnmounted, computed } from 'vue'
 import { resolveAssetUrl, isTauriRuntime } from '../modules/launcher/spaceMedia'
+import { grantFsPath } from '../utils/platform'
 
 const IMAGE_EXTS = ['.png', '.jpg', '.jpeg', '.webp', '.gif', '.bmp']
 const STORAGE_KEY = 'hf:wallpaper_rotator'
@@ -40,6 +41,9 @@ export async function scanImages(dirPath: string): Promise<string[]> {
   if (!isTauriRuntime()) return []
   try {
     const { readDir } = await import('@tauri-apps/plugin-fs')
+    // 目录由 dialog.open({directory:true}) 选出 —— release 构建下必须先授权，
+    // 否则 readDir 被 PathForbidden 拒绝（debug 构建不校验 ⇒ 开发期测不出来）
+    await grantFsPath(dirPath)
     const entries = await readDir(dirPath)
     const images: string[] = []
     for (const entry of entries) {
