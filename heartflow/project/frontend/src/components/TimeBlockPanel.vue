@@ -1052,7 +1052,7 @@ function blockTimeLabel(b: { startMin: number; durationMin: number }): string {
   border-top: 1px dashed rgba(var(--accent-rgb), 0.08);
 }
 .tbp-gridlabel {
-  position: absolute; left: 6px; top: 1px; font-size: var(--hf-f-micro); color: var(--w2-tbp-gridlabel-fg, rgba(var(--accent-rgb), 0.35));
+  position: absolute; left: 6px; top: 1px; font-size: var(--hf-f-micro); color: var(--w2-tbp-gridlabel-fg, var(--accent-text));
   font-variant-numeric: tabular-nums;
 }
 .tbp-block {

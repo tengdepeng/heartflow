@@ -467,7 +467,7 @@ async function handleSave() {
 }
 
 .runtime-badge.is-declarative {
-  color: var(--text-secondary);
+  color: var(--w2-runtime-badge-fg, rgba(232, 224, 216, 0.85));
   background: rgba(var(--bg-card-rgb), 0.4);
   border-color: var(--border-color);
   opacity: 0.8;
@@ -662,5 +662,11 @@ async function handleSave() {
   opacity: 1;
   transform: translateY(0);
   transition: opacity calc(var(--hf-motion-2xl) + 100ms) var(--hf-ease-out), transform calc(var(--hf-motion-2xl) + 100ms) var(--hf-ease-out);
+}
+/* W2 第44批：.runtime-badge.is-declarative 浅底翻卡片底色（--bg-elevated 近白），
+   消除 rgba(var(--bg-card-rgb),0.4) 未翻转导致的中灰块；文字改深墨 rgba(31,27,22,0.85)。 */
+[data-bg="light"] .runtime-badge.is-declarative {
+  --w2-runtime-badge-fg: rgba(31, 27, 22, 0.85);
+  background: var(--bg-elevated);
 }
 </style>

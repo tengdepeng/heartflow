@@ -223,7 +223,7 @@ function priLabel(p: string): string {
 }
 .snb-cell-label {
   font-size: var(--hf-f-micro);
-  opacity: 0.6;
+  opacity: 0.85;
 }
 .snb-rec-list, .snb-history-list {
   list-style: none;

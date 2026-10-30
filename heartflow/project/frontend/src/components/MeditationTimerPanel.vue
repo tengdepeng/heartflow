@@ -276,7 +276,7 @@ function onSelectType(t: MeditationType) {
 .mt-type-btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
 .mt-type-icon { font-size: var(--hf-icon-micro); }
-.mt-type-name { font-weight: var(--hf-fw-regular);  color: var(--w2-mt-type-name-fg, rgba(31, 27, 22, 0.65));
+.mt-type-name { font-weight: var(--hf-fw-regular);  color: var(--w2-mt-type-name-fg, rgba(var(--hf-ink-warm-232-224-216-rgb), 0.65));
 }
 
 /* ============================================================

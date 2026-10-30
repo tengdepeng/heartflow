@@ -482,7 +482,7 @@ function threatLabel(l: string): string {
 }
 
 .pdp-status--safe {
-  color: #8a9a7a;
+  color: var(--w2-pdp-status-safe-fg, rgb(147, 163, 131));
   background: rgba(138, 154, 122, 0.14);
 }
 
@@ -675,5 +675,9 @@ function threatLabel(l: string): string {
 .pdp-insight-text b {
   color: var(--text-primary, #e8e0d8);
   font-weight: var(--hf-fw-semibold);
+}
+/* W2 第44批：.pdp-status--safe 状态色浅底加深（moss 通道浅底值），深底令牌化提亮。 */
+[data-bg="light"] .pdp-status--safe {
+  --w2-pdp-status-safe-fg: rgb(var(--hf-ink-moss-138-154-122-rgb));
 }
 </style>
