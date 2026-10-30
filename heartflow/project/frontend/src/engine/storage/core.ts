@@ -162,8 +162,10 @@ class PlaintextFileStorageBackend implements StorageBackend {
   /** 把当前缓存排入串行写队列，返回队列尾部 promise（供 flush 等待）。 */
   private _flushNow(): Promise<void> {
     this._dirty = false
-    const seq = ++this._saveSeq
     const snapshot = this._cache
+    // 已 clear / 尚无缓存 → 无数据可落盘（清除走 _removeFromDisk，不经过 _persist）
+    if (snapshot === null) return this._writeChain
+    const seq = ++this._saveSeq
     this._writeChain = this._writeChain.then(async () => {
       // 已有更新的写排在后面 → 本写已过期，丢弃，避免把旧数据重新落盘覆盖新数据
       if (seq !== this._saveSeq) return

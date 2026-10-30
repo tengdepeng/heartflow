@@ -101,8 +101,10 @@ export class SQLiteStorageBackend implements StorageBackend {
   /** 把当前缓存排入串行写队列，返回队列尾部 promise（供 flush 等待） */
   private _flushNow(): Promise<void> {
     this._dirty = false
-    const seq = ++this._saveSeq
     const snapshot = this._cache
+    // 已 clear / 尚无缓存 → 无数据可落盘（清除走 _removeFromSqlite，不经过 _persist）
+    if (snapshot === null) return this._writeChain
+    const seq = ++this._saveSeq
     this._writeChain = this._writeChain.then(async () => {
       if (seq !== this._saveSeq) return
       await this._persist(snapshot)
