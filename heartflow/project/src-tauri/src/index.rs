@@ -122,7 +122,7 @@ fn aggregate(tokens: Vec<(String, usize)>) -> HashMap<String, Vec<usize>> {
 #[tauri::command]
 pub fn cmd_index_rebuild(app: AppHandle) -> Result<String, String> {
     let guard = crate::storage::get_conn(&app)?;
-    let conn = guard.as_ref().unwrap();
+    let conn = crate::storage::conn_of(&guard)?;
 
     // 确保倒排索引表存在
     conn.execute_batch(CREATE_INDEX_TABLE).map_err(|e| e.to_string())?;
@@ -203,7 +203,7 @@ pub fn cmd_index_search(app: AppHandle, query: String, limit: Option<i64>) -> Re
         return Ok("[]".to_string())
     }
     let guard = crate::storage::get_conn(&app)?;
-    let conn = guard.as_ref().unwrap();
+    let conn = crate::storage::conn_of(&guard)?;
 
     // 确保表存在（可能没 rebuild 过）
     let exists: i64 = conn
@@ -284,7 +284,7 @@ pub fn cmd_index_search(app: AppHandle, query: String, limit: Option<i64>) -> Re
 #[tauri::command]
 pub fn cmd_index_stats(app: AppHandle) -> Result<String, String> {
     let guard = crate::storage::get_conn(&app)?;
-    let conn = guard.as_ref().unwrap();
+    let conn = crate::storage::conn_of(&guard)?;
 
     let mut result = serde_json::Map::new();
 

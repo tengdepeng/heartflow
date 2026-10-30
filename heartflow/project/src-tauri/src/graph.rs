@@ -378,7 +378,7 @@ fn parse_iso_ms(s: &str) -> i64 {
 #[tauri::command]
 pub fn cmd_compute_graph_metrics(app: AppHandle, domain: String) -> Result<String, String> {
     let guard = crate::storage::get_conn(&app)?;
-    let conn = guard.as_ref().unwrap();
+    let conn = crate::storage::conn_of(&guard)?;
 
     // 确定要搜索的 key：domain 本身 or schema:domain（兼容前端两种命名）
     let possible_keys = [

@@ -90,7 +90,9 @@ pub async fn start_gateway(
     let (tx, rx) = tokio::sync::oneshot::channel::<()>();
 
     // 默认 127.0.0.1（永不对外暴露）
-    let bind_addr: SocketAddr = format!("127.0.0.1:{}", port).parse().unwrap();
+    let bind_addr: SocketAddr = format!("127.0.0.1:{}", port)
+        .parse()
+        .map_err(|e| format!("绑定地址 {port} 非法：{e}"))?;
     let tcp = tokio::net::TcpListener::bind(bind_addr)
         .await
         .map_err(|e| format!("绑定 {bind_addr} 失败：{e}"))?;

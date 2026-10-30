@@ -61,10 +61,12 @@ pub fn get_conn(app: &AppHandle) -> Result<std::sync::MutexGuard<'static, Option
 
     let mut guard = DB.lock().unwrap_or_else(|e| e.into_inner());
     if guard.is_none() {
+        // ⚠️ 此处原为 .expect("app_data_dir 必须可用")：它在持有 DB 全局锁的状态下 panic，
+        //    会毒化 Mutex 导致此后所有 cmd_sqlite_* 永久失败。改为正常 Err 返回。
         let dir = app
             .path()
             .app_data_dir()
-            .expect("app_data_dir 必须可用");
+            .map_err(|e| format!("app_data_dir 不可用：{e}"))?;
         let _ = std::fs::create_dir_all(&dir);
         let path = dir.join(DB_FILE_NAME);
         let conn = Connection::open(&path).map_err(|e| e.to_string())?;
@@ -74,6 +76,19 @@ pub fn get_conn(app: &AppHandle) -> Result<std::sync::MutexGuard<'static, Option
         *guard = Some(conn);
     }
     Ok(guard)
+}
+
+/// 从 get_conn 返回的 guard 中取出连接引用。
+///
+/// 原实现为 `conn_of(&conn_guard)?`：虽然 get_conn 已保证连接存在，
+/// 但 unwrap 属 panic 路径——一旦触发会在持有全局 DB 锁时 panic，毒化 Mutex
+/// 并使整个存储层永久失效。改为返回正常 Err。
+pub(crate) fn conn_of<'a>(
+    guard: &'a std::sync::MutexGuard<'static, Option<Connection>>,
+) -> Result<&'a Connection, String> {
+    guard
+        .as_ref()
+        .ok_or_else(|| "SQLite 连接未初始化".to_string())
 }
 
 /// SQLite 数据库文件完整路径（供 backup 模块使用）
@@ -114,7 +129,7 @@ pub fn cmd_sqlite_query(app: AppHandle, query: String) -> Result<String, String>
     //    （"SELECT 1; DROP TABLE kv_store" 会通过门控并真的执行 DROP）。
     //    新实现按顶层分号切分后逐语句判定首关键字，无法判定一律拒绝。
     crate::sql_guard::gate_read_only(&query)?;
-    let conn_guard = get_conn(&app)?; let conn = conn_guard.as_ref().unwrap();
+    let conn_guard = get_conn(&app)?; let conn = conn_of(&conn_guard)?;
     query_on_conn(conn, &query)
 }
 
@@ -197,7 +212,7 @@ pub fn cmd_sqlite_execute(app: AppHandle, statement: String) -> Result<String, S
     // ⚠️ 2026-10-25 改用词法级校验：原实现是 `contains("DROP ")` 等
     //    子串匹配，可被 "DROP\nTABLE" / "DROP/**/TABLE" 绕过。
     crate::sql_guard::gate_write(&statement)?;
-    let conn_guard = get_conn(&app)?; let conn = conn_guard.as_ref().unwrap();
+    let conn_guard = get_conn(&app)?; let conn = conn_of(&conn_guard)?;
     // execute_batch 执行所有语句（支持 DDL + 多条），随后 conn.changes() 取最近一次的受影响行数
     conn.execute_batch(&statement).map_err(|e| e.to_string())?;
     let affected = conn.changes();
@@ -207,7 +222,7 @@ pub fn cmd_sqlite_execute(app: AppHandle, statement: String) -> Result<String, S
 /// 获取单个 KV
 #[tauri::command]
 pub fn cmd_sqlite_get_kv(app: AppHandle, key: String) -> Result<String, String> {
-    let conn_guard = get_conn(&app)?; let conn = conn_guard.as_ref().unwrap();
+    let conn_guard = get_conn(&app)?; let conn = conn_of(&conn_guard)?;
     let result: Result<String, _> = conn.query_row(
         "SELECT value FROM kv_store WHERE key = ?1",
         params![key],
@@ -223,7 +238,7 @@ pub fn cmd_sqlite_get_kv(app: AppHandle, key: String) -> Result<String, String> 
 /// 设置 KV（upsert）
 #[tauri::command]
 pub fn cmd_sqlite_set_kv(app: AppHandle, key: String, value: String) -> Result<(), String> {
-    let conn_guard = get_conn(&app)?; let conn = conn_guard.as_ref().unwrap();
+    let conn_guard = get_conn(&app)?; let conn = conn_of(&conn_guard)?;
     let now = std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)
         .unwrap_or_default()
@@ -240,7 +255,7 @@ pub fn cmd_sqlite_set_kv(app: AppHandle, key: String, value: String) -> Result<(
 /// 删除 KV
 #[tauri::command]
 pub fn cmd_sqlite_delete_kv(app: AppHandle, key: String) -> Result<(), String> {
-    let conn_guard = get_conn(&app)?; let conn = conn_guard.as_ref().unwrap();
+    let conn_guard = get_conn(&app)?; let conn = conn_of(&conn_guard)?;
     conn.execute("DELETE FROM kv_store WHERE key = ?1", params![key])
         .map_err(|e| e.to_string())?;
     Ok(())
@@ -260,7 +275,7 @@ pub fn cmd_sqlite_set_kv_batch(
 ) -> Result<(), String> {
     if entries.is_empty() { return Ok(()) }
     let conn_guard = get_conn(&app)?;
-    let conn = conn_guard.as_ref().unwrap();
+    let conn = conn_of(&conn_guard)?;
     // BEGIN IMMEDIATE：立即获取写锁，避免死锁
     conn.execute_batch("BEGIN IMMEDIATE;").map_err(|e| e.to_string())?;
     let now = std::time::SystemTime::now()
@@ -291,7 +306,7 @@ pub fn cmd_sqlite_get_kv_batch(
         return serde_json::to_string(&serde_json::Value::Object(map)).map_err(|e| e.to_string());
     }
     let conn_guard = get_conn(&app)?;
-    let conn = conn_guard.as_ref().unwrap();
+    let conn = conn_of(&conn_guard)?;
     // 一次查询替代 N 次 query_row（N 个 key = 1 次 SQL 编译 + 1 次查询）。
     // 按 500 分片：SQLite 变量数上限常见为 999，避免超 SQLITE_MAX_VARIABLE_NUMBER。
     for chunk in keys.chunks(500) {
@@ -328,7 +343,7 @@ pub fn cmd_sqlite_delete_kv_batch(
 ) -> Result<(), String> {
     if keys.is_empty() { return Ok(()) }
     let conn_guard = get_conn(&app)?;
-    let conn = conn_guard.as_ref().unwrap();
+    let conn = conn_of(&conn_guard)?;
     conn.execute_batch("BEGIN IMMEDIATE;").map_err(|e| e.to_string())?;
     for key in &keys {
         let r = conn.execute("DELETE FROM kv_store WHERE key = ?1", params![key]);
@@ -344,7 +359,7 @@ pub fn cmd_sqlite_delete_kv_batch(
 /// 获取所有 KV（按 key 排序），返回 JSON { key: value, ... }
 #[tauri::command]
 pub fn cmd_sqlite_get_all_kv(app: AppHandle) -> Result<String, String> {
-    let conn_guard = get_conn(&app)?; let conn = conn_guard.as_ref().unwrap();
+    let conn_guard = get_conn(&app)?; let conn = conn_of(&conn_guard)?;
     let mut stmt = conn
         .prepare("SELECT key, value FROM kv_store ORDER BY key")
         .map_err(|e| e.to_string())?;
