@@ -124,7 +124,7 @@ function typeLabel(t: string): string {
 .wbp-sub {
   margin: var(--hf-s-xxs) 0 0;
   font-size: var(--hf-f-xs);
-  opacity: 0.55;
+  opacity: 0.8; /* W2 第九批-A：原 0.55 在近黑卡上被稀释至约 3.6:1 → 抬至 0.8（值守恒例外，深/浅双主题同受益） */
 }
 .wbp-badge {
   display: flex;
@@ -151,7 +151,7 @@ function typeLabel(t: string): string {
   font-size: var(--hf-f-micro);
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  opacity: 0.55;
+  opacity: 0.8; /* W2 第九批-A：原 0.55 → 0.8（同上，值守恒例外） */
   margin-bottom: var(--hf-s-sm);
 }
 .wbp-grid {
@@ -176,7 +176,7 @@ function typeLabel(t: string): string {
 .wbp-cell-value.is-hot { color: #d0b269; }
 .wbp-cell-label {
   font-size: var(--hf-f-micro);
-  opacity: 0.6;
+  opacity: 0.8; /* W2 第九批-A：原 0.6 → 0.8（同上，值守恒例外） */
 }
 .wbp-recent-list {
   list-style: none;
@@ -203,16 +203,23 @@ function typeLabel(t: string): string {
   white-space: nowrap;
 }
 .wbp-recent-meta { font-size: var(--hf-f-micro); opacity: 0.55; flex-shrink: 0; }
-.wbp-empty { margin: var(--hf-s-sm) 0 0; font-size: var(--hf-f-xs); opacity: 0.55; line-height: 1.6; }
+.wbp-empty { margin: var(--hf-s-sm) 0 0; font-size: var(--hf-f-xs); opacity: 0.8; line-height: 1.6; } /* W2 第九批-A：原 0.55 → 0.8（同上，值守恒例外） */
 
-/* W2 第九批-A：浅底主题下的对比度收编（深底渲染逐字节不变）。
+/* W2 第九批-A：浅底主题下的对比度收编。
    本段仅在浅底生效（data-bg 挂在 documentElement 上，故必须用后代选择器；
    裸 [data-bg="light"] 会被 Vue scoped 编译成 [data-bg="light"][data-v-x] 而永不匹配）。
-   改前/改后对比度实测值见各条尾注；口径与 probe_light_v5 一致。 */
-[data-bg="light"] .wbp { color: rgba(var(--hf-white-rgb), 0.95); } /* 恒白通道：--hf-white-rgb 浅底段未重定义 */
-[data-bg="light"] .wbp-sub { opacity: 1; color: var(--text-secondary); } /* 深底白字→浅底深字，零变化 */
-[data-bg="light"] .wbp-badge-label { opacity: 1; color: var(--text-secondary); }
-[data-bg="light"] .wbp-block-label { opacity: 1; color: var(--text-secondary); }
-[data-bg="light"] .wbp-cell-label { opacity: 1; color: var(--text-secondary); }
-[data-bg="light"] .wbp-empty { opacity: 1; color: var(--text-secondary); }
+
+   ⚠️【硬约束 · 禁止再引入深字覆写】
+   .wbp 卡片的「暗」来自 background-image 渐变
+   （linear-gradient(165deg, rgba(26,24,30,.9), rgba(14,13,18,.94))），
+   其 backgroundColor 恒为 rgba(0,0,0,0)，且该渐变在深/浅两个主题下完全一致
+   ⇒ 卡片在深底与浅底都是近黑 ⇒ 卡片内文字在两个主题下都必须保持「亮字」，禁止翻成深墨。
+   另注：v5 探针只读 backgroundColor、读不到渐变，会误落到页面底，
+        因此历史上任何在 .wbp 内部算出的对比度比值一律作废、不得据此改色。
+
+   2026-10-30 修正：删除 5 条把文字翻成深墨的错误覆写
+   （.wbp-sub / .wbp-badge-label / .wbp-block-label / .wbp-cell-label / .wbp-empty）——
+   它们继承的亮字本是正确的，对比度不足的真正原因是基础 opacity 稀释，
+   故改为抬高基础 opacity（双主题同时改善，适用「值守恒」例外）。 */
+[data-bg="light"] .wbp { color: rgba(var(--hf-white-rgb), 0.95); } /* 恒白通道：卡片为硬编码深色，浅底同样须白字 */
 </style>
