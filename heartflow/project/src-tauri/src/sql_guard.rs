@@ -235,6 +235,50 @@ const DANGEROUS_PRAGMAS: &[&str] = &[
     "DETACH",
 ];
 
+/// 只读查询下**允许**的 PRAGMA（白名单，fail-closed）
+///
+/// 由来：原实现只用 DANGEROUS_PRAGMAS 黑名单，未列举的一律放行，于是
+/// `PRAGMA journal_mode=DELETE`、`PRAGMA optimize`（会写 sqlite_stat1）、
+/// `PRAGMA temp_store_directory=/tmp` 都能穿过只读门控，并在共享写连接上执行。
+/// 改为白名单：只放行纯「读元信息」的 PRAGMA；配合下面的「含 `=` 即拒」，
+/// 写形式的 PRAGMA 一律拦下。
+const SAFE_READ_PRAGMAS: &[&str] = &[
+    "TABLE_INFO",
+    "TABLE_LIST",
+    "INDEX_LIST",
+    "INDEX_INFO",
+    "INDEX_XINFO",
+    "DATABASE_LIST",
+    "FOREIGN_KEY_LIST",
+    "FUNCTION_LIST",
+    "MODULE_LIST",
+    "PRAGMA_LIST",
+    "COMPILE_OPTIONS",
+    "COLLATION_LIST",
+];
+
+/// 取 PRAGMA 名：`PRAGMA [schema.]name[(args)]` → NAME（大写，无参数/无 schema 前缀）。
+/// 取不到返回 None，由调用方保守拒绝。
+///
+/// 全程用 strip_prefix / split / filter，不做字节下标切片 —— 非 ASCII 输入下
+/// `first[..6]` 这类写法会 panic（"not a char boundary"）。
+fn pragma_name(stmt: &str) -> Option<String> {
+    let mut toks = stmt.split_whitespace();
+    let first = toks.next()?.to_ascii_uppercase();
+    let rest = match first.strip_prefix("PRAGMA") {
+        Some(after) if !after.is_empty() => after.to_string(), // `PRAGMA/**/name(...)` 紧贴写法
+        Some(_) => toks.next()?.to_string(),                   // 常规 `PRAGMA name(...)`
+        None => return None,
+    };
+    let no_args = rest.split(['(', ',', ';']).next().unwrap_or(&rest);
+    let name = no_args.rsplit('.').next().unwrap_or(no_args); // 去 schema 前缀 main.xxx
+    let name: String = name
+        .chars()
+        .filter(|c| c.is_ascii_alphanumeric() || *c == '_')
+        .collect();
+    if name.is_empty() { None } else { Some(name.to_ascii_uppercase()) }
+}
+
 /// 写路径下禁止出现的危险子句（即使首关键字是合法的 INSERT/UPDATE/DELETE）
 ///
 /// 这些子句能让「表面是写操作」的语句做别的事：
@@ -290,9 +334,28 @@ pub fn gate_read_only(sql: &str) -> Result<(), String> {
         })?;
         match kind {
             StmtKind::ReadOnly => {
-                // PRAGMA 需单独把关：只有「读信息」的 PRAGMA 允许
+                // PRAGMA 需单独把关：白名单 + 禁止赋值形式（fail-closed）
                 if first_keyword(stmt).as_deref() == Some("PRAGMA") {
-                    if let Some(bad) = has_dangerous_clause(&strip_noise(stmt).to_ascii_uppercase()) {
+                    let s = strip_noise(stmt);
+                    // 任何 `=` 都是写形式（journal_mode=DELETE / user_version=9 / …）
+                    if s.contains('=') {
+                        return Err(format!(
+                            "只读查询安全门控：禁止写形式的 PRAGMA（含赋值）：{:.60}",
+                            stmt
+                        ));
+                    }
+                    let name = pragma_name(stmt).ok_or_else(|| {
+                        format!(
+                            "只读查询安全门控：无法判定 PRAGMA 名（保守拒绝）：{:.60}",
+                            stmt
+                        )
+                    })?;
+                    if !SAFE_READ_PRAGMAS.contains(&name.as_str()) {
+                        return Err(format!(
+                            "只读查询安全门控：PRAGMA {name} 不在只读白名单内（只允许读元信息的 PRAGMA）"
+                        ));
+                    }
+                    if let Some(bad) = has_dangerous_clause(&s.to_ascii_uppercase()) {
                         return Err(format!("只读查询安全门控：禁止 PRAGMA {}", bad));
                     }
                 }
@@ -392,7 +455,18 @@ mod tests {
             "PRAGMA user_version=9",
             "PRAGMA schema_version=1",
             "SELECT 1; PRAGMA writable_schema=1",
+            // 以下 3 条是「黑名单漏网」的典型：不在 DANGEROUS_PRAGMAS 里，
+            // 却能在共享写连接上真的改动库/写文件。改白名单后必须被拦。
+            "PRAGMA journal_mode=DELETE",
+            "PRAGMA optimize",
+            "PRAGMA temp_store_directory='/tmp'",
+            "PRAGMA main.table_info(kv_store)", // 白名单内但带 schema 前缀：仍应放行
         ] {
+            // 白名单内的 table_info 例外：断言放行
+            if q.contains("table_info") {
+                assert!(gate_read_only(q).is_ok(), "应放行：{q}");
+                continue;
+            }
             assert!(gate_read_only(q).is_err(), "应拦截：{q}");
         }
     }
