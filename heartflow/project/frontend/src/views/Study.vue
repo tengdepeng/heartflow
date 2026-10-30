@@ -90,6 +90,13 @@
     <!-- 就地写作助手（study/ai-assist 引擎：本地续写/扩写/总结/改语气，INCR-366 补挂载孤儿引擎） -->
     <StudyAiAssistPanel />
 
+    <!-- 录音笔记（audio-note：本地 MediaRecorder → IndexedDB，打点 + 回放；宪法第1条零出网。
+         录音器抽自 PhotoDiaryPanel 内联实现，使其可复用并支持打点） -->
+    <AudioNotePanel />
+
+    <!-- PDF 批注（pdf-annotate：本地 pdfjs-dist 渲染页面 + 矩形高亮/便签，字节→IndexedDB、批注→KV，零出网） -->
+    <PdfAnnotatePanel />
+
     <!-- 学科中枢（study/subjects 引擎：OCTA 对标候选 A+B——本地资料导入 + 学科文件夹分组，纯本地不联网） -->
     <StudySubjectsPanel />
 
@@ -336,6 +343,8 @@ import VersionHistoryPanel from '../components/VersionHistoryPanel.vue'
 import MarkdownExportPanel from '../components/MarkdownExportPanel.vue'
 import NoteTemplatePanel from '../components/NoteTemplatePanel.vue'
 import StudyAiAssistPanel from '../components/StudyAiAssistPanel.vue'
+import AudioNotePanel from '../components/AudioNotePanel.vue'
+import PdfAnnotatePanel from '../components/PdfAnnotatePanel.vue'
 import StudySubjectsPanel from '../components/StudySubjectsPanel.vue'
 import MaterialPipelinePanel from '../components/MaterialPipelinePanel.vue'
 import FeynmanPanel from '../components/FeynmanPanel.vue'

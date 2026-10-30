@@ -1,0 +1,479 @@
+<script setup lang="ts">
+// ============================================================
+// 录音笔记面板 · 本地录音 / 打点 / 回放
+//
+// 宪法第 1 条（本地私有）：MediaRecorder 只在本机采集，Blob 只进 IndexedDB，
+// 零网络端点。与 modules/mirror/voice-input 的云端识别是两条互斥路径——
+// 后者必须经出口闸同意才可用。
+//
+// 复用：录音器抽自 PhotoDiaryPanel.vue 的内联实现（原先绑定「按日」条目、
+// 无法复用、无打点），此处上盘为独立可管理的录音笔记。
+// ============================================================
+import { ref, computed, onBeforeUnmount } from 'vue'
+import {
+  useLocalRecorder,
+  listNotes,
+  saveNote,
+  deleteNote,
+  renameNote,
+  removeMark,
+  getNoteUrl,
+  formatDuration,
+  formatBytes,
+  type AudioNoteMeta,
+} from '../modules/audio-note'
+
+const rec = useLocalRecorder()
+const notes = ref<AudioNoteMeta[]>(listNotes())
+const titleInput = ref('')
+const notice = ref<{ kind: 'ok' | 'err'; text: string } | null>(null)
+const playingId = ref<string | null>(null)
+const playUrl = ref<string | null>(null)
+const audioEl = ref<HTMLAudioElement | null>(null)
+const editingId = ref<string | null>(null)
+const editingTitle = ref('')
+
+const isBusy = computed(() => rec.status.value !== 'idle')
+const elapsed = computed(() => formatDuration(rec.elapsedMs.value))
+const totalSize = computed(() => formatBytes(notes.value.reduce((s, n) => s + n.sizeBytes, 0)))
+
+let noticeTimer: ReturnType<typeof setTimeout> | undefined
+function flash(kind: 'ok' | 'err', text: string): void {
+  notice.value = { kind, text }
+  if (noticeTimer) clearTimeout(noticeTimer)
+  noticeTimer = setTimeout(() => (notice.value = null), 3600)
+}
+
+function reload(): void {
+  notes.value = listNotes()
+}
+
+async function onStart(): Promise<void> {
+  const ok = await rec.start()
+  if (!ok) flash('err', rec.error.value || '无法开始录音')
+}
+
+async function onStop(): Promise<void> {
+  const out = await rec.stop()
+  if (!out) {
+    flash('err', '录音为空或未开始')
+    return
+  }
+  const saved = await saveNote(out, titleInput.value)
+  if (!saved) {
+    flash('err', '保存失败：本地音频存储不可用')
+    return
+  }
+  titleInput.value = ''
+  reload()
+  flash('ok', `已保存「${saved.title}」`)
+}
+
+function onCancel(): void {
+  rec.cancel()
+  flash('ok', '已放弃本次录音')
+}
+
+function releaseUrl(): void {
+  if (playUrl.value) {
+    try {
+      URL.revokeObjectURL(playUrl.value)
+    } catch {
+      /* 忽略 */
+    }
+  }
+  playUrl.value = null
+  playingId.value = null
+}
+
+async function play(n: AudioNoteMeta): Promise<void> {
+  if (playingId.value === n.id) {
+    releaseUrl()
+    return
+  }
+  releaseUrl()
+  const url = await getNoteUrl(n.id)
+  if (!url) {
+    flash('err', '音频已丢失，可能已被清理')
+    return
+  }
+  playUrl.value = url
+  playingId.value = n.id
+}
+
+function seek(tMs: number): void {
+  if (audioEl.value) audioEl.value.currentTime = tMs / 1000
+}
+
+async function del(n: AudioNoteMeta): Promise<void> {
+  await deleteNote(n.id)
+  if (playingId.value === n.id) releaseUrl()
+  reload()
+  flash('ok', `已删除「${n.title}」`)
+}
+
+function startEdit(n: AudioNoteMeta): void {
+  editingId.value = n.id
+  editingTitle.value = n.title
+}
+
+function commitEdit(n: AudioNoteMeta): void {
+  if (editingId.value !== n.id) return
+  renameNote(n.id, editingTitle.value)
+  editingId.value = null
+  reload()
+}
+
+function dropMark(n: AudioNoteMeta, index: number): void {
+  removeMark(n.id, index)
+  reload()
+}
+
+function fmtTime(ts: number): string {
+  if (!ts) return '—'
+  const d = new Date(ts)
+  const p = (x: number) => String(x).padStart(2, '0')
+  return `${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`
+}
+
+onBeforeUnmount(() => {
+  releaseUrl()
+  rec.cancel()
+})
+</script>
+
+<template>
+  <div class="anp">
+    <div class="anp-head">
+      <span class="anp-title">录音笔记</span>
+      <span class="anp-privacy">本地采集 · 仅存本机 · 零出网</span>
+    </div>
+
+    <p v-if="!rec.supported.value" class="anp-hint anp-hint--warn">
+      当前环境不支持录音（需要麦克风权限与 MediaRecorder）。
+    </p>
+
+    <!-- 录制中 -->
+    <div v-if="isBusy" class="anp-live">
+      <div class="anp-live-row">
+        <span class="anp-dot" :class="{ 'is-paused': rec.status.value === 'paused' }"></span>
+        <span class="anp-timer">{{ elapsed }}</span>
+        <span class="anp-state">{{ rec.status.value === 'paused' ? '已暂停' : '录制中' }}</span>
+      </div>
+      <input v-model="titleInput" class="anp-input" placeholder="给这段录音起个名（可选）" />
+      <div class="anp-actions">
+        <button v-if="rec.status.value === 'recording'" class="anp-btn" @click="rec.pause()">暂停</button>
+        <button v-else class="anp-btn" @click="rec.resume()">继续</button>
+        <button class="anp-btn" :disabled="rec.status.value === 'paused'" @click="rec.mark('')">打点</button>
+        <button class="anp-btn anp-btn--primary" @click="onStop">停止并保存</button>
+        <button class="anp-btn anp-btn--ghost" @click="onCancel">放弃</button>
+      </div>
+      <div v-if="rec.marks.value.length" class="anp-marks">
+        <span v-for="(m, i) in rec.marks.value" :key="i" class="anp-mark">
+          {{ formatDuration(m.tMs) }}
+        </span>
+      </div>
+    </div>
+
+    <!-- 空闲 -->
+    <div v-else class="anp-actions">
+      <button class="anp-btn anp-btn--primary" :disabled="!rec.supported.value" @click="onStart">
+        开始录音
+      </button>
+      <span class="anp-hint">
+        录音中可随时「打点」，回放时点击标记即可跳到那一刻。
+      </span>
+    </div>
+
+    <!-- 列表 -->
+    <div v-if="notes.length" class="anp-list">
+      <div
+        v-for="n in notes"
+        :key="n.id"
+        class="anp-card"
+        :class="{ 'is-playing': playingId === n.id }"
+      >
+        <div class="anp-card-head">
+          <input
+            v-if="editingId === n.id"
+            v-model="editingTitle"
+            class="anp-input anp-input--title"
+            @blur="commitEdit(n)"
+            @keyup.enter="commitEdit(n)"
+          />
+          <span v-else class="anp-name" @dblclick="startEdit(n)">{{ n.title }}</span>
+          <span class="anp-meta">
+            {{ formatDuration(n.durationMs) }} · {{ formatBytes(n.sizeBytes) }} · {{ fmtTime(n.createdAt) }}
+          </span>
+        </div>
+
+        <div v-if="n.marks.length" class="anp-marks">
+          <button
+            v-for="(m, i) in n.marks"
+            :key="i"
+            class="anp-mark anp-mark--btn"
+            :title="m.label || '跳转到该打点'"
+            @click="seek(m.tMs)"
+            @contextmenu.prevent="dropMark(n, i)"
+          >
+            {{ formatDuration(m.tMs) }}
+          </button>
+        </div>
+
+        <div class="anp-card-actions">
+          <button class="anp-btn anp-btn--sm" @click="play(n)">
+            {{ playingId === n.id ? '收起' : '播放' }}
+          </button>
+          <button class="anp-btn anp-btn--sm anp-btn--ghost" @click="startEdit(n)">重命名</button>
+          <button class="anp-btn anp-btn--sm anp-btn--danger" @click="del(n)">删除</button>
+        </div>
+      </div>
+      <div class="anp-foot">共 {{ notes.length }} 条 · 合计 {{ totalSize }}</div>
+    </div>
+
+    <!-- 单一播放器：不放进 v-for，避免模板 ref 被收集成数组导致 seek 失效 -->
+    <div v-if="playUrl" class="anp-player">
+      <audio ref="audioEl" controls :src="playUrl" class="anp-audio" />
+      <span class="anp-hint">点上方标记可跳到对应时刻；右键标记可删除该打点。</span>
+    </div>
+    <p v-else class="anp-hint">还没有录音。点「开始录音」，声音只留在这台设备上。</p>
+
+    <Transition name="anp-fade">
+      <span v-if="notice" class="anp-notice" :class="`anp-notice--${notice.kind}`">{{ notice.text }}</span>
+    </Transition>
+  </div>
+</template>
+
+<style scoped>
+.anp {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  color: var(--text-primary, #e9e0d0);
+}
+.anp-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+.anp-title {
+  font-size: 13px;
+  letter-spacing: 1px;
+  opacity: 0.75;
+}
+.anp-privacy {
+  font-size: 11px;
+  opacity: 0.45;
+}
+
+.anp-hint {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.6;
+  opacity: 0.5;
+}
+.anp-hint--warn {
+  color: #e0a06a;
+  opacity: 0.85;
+}
+
+.anp-live {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(212, 165, 116, 0.06);
+  border: 1px solid rgba(212, 165, 116, 0.22);
+}
+.anp-live-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.anp-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #e08a7a;
+  flex: none;
+}
+.anp-dot.is-paused {
+  background: rgba(255, 255, 255, 0.35);
+}
+.anp-timer {
+  font-size: 20px;
+  font-variant-numeric: tabular-nums;
+}
+.anp-state {
+  font-size: 11px;
+  opacity: 0.5;
+}
+
+.anp-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.anp-btn {
+  padding: 7px 15px;
+  border-radius: 9px;
+  font-size: 13px;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-primary, #e9e0d0);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+.anp-btn:hover:not(:disabled) {
+  border-color: rgba(212, 165, 116, 0.35);
+}
+.anp-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.anp-btn--primary {
+  background: rgba(212, 165, 116, 0.18);
+  color: var(--accent, #d4a574);
+  border-color: rgba(212, 165, 116, 0.35);
+}
+.anp-btn--ghost {
+  background: transparent;
+}
+.anp-btn--danger {
+  color: #e08a7a;
+}
+.anp-btn--sm {
+  padding: 5px 12px;
+  font-size: 12px;
+}
+
+.anp-input {
+  flex: 1 1 200px;
+  min-width: 0;
+  padding: 8px 11px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-family: inherit;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--text-primary, #e9e0d0);
+}
+.anp-input::placeholder {
+  opacity: 0.4;
+}
+.anp-input--title {
+  flex: 1 1 auto;
+  font-size: 13px;
+  padding: 4px 8px;
+}
+
+.anp-marks {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.anp-mark {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  font-variant-numeric: tabular-nums;
+}
+.anp-mark--btn {
+  cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--text-primary, #e9e0d0);
+}
+.anp-mark--btn:hover {
+  border-color: rgba(212, 165, 116, 0.4);
+}
+
+.anp-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.anp-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  transition: border-color 0.2s ease;
+}
+.anp-card:hover {
+  border-color: rgba(212, 165, 116, 0.28);
+}
+.anp-card.is-playing {
+  border-color: rgba(212, 165, 116, 0.5);
+  background: rgba(212, 165, 116, 0.06);
+}
+.anp-card-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.anp-name {
+  font-size: 14px;
+  cursor: text;
+}
+.anp-meta {
+  font-size: 11px;
+  opacity: 0.45;
+}
+.anp-audio {
+  width: 100%;
+  height: 34px;
+}
+.anp-player {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(212, 165, 116, 0.06);
+  border: 1px solid rgba(212, 165, 116, 0.22);
+}
+.anp-card-actions {
+  display: flex;
+  gap: 8px;
+}
+.anp-foot {
+  font-size: 11px;
+  opacity: 0.45;
+}
+
+.anp-notice {
+  position: fixed;
+  left: 50%;
+  bottom: 64px;
+  transform: translateX(-50%);
+  padding: 9px 18px;
+  border-radius: 999px;
+  font-size: 13px;
+  z-index: 210;
+  background: #211b15;
+  border: 1px solid rgba(212, 165, 116, 0.35);
+}
+.anp-notice--ok {
+  color: #7fd0bb;
+}
+.anp-notice--err {
+  color: #e08a7a;
+}
+
+.anp-fade-enter-active,
+.anp-fade-leave-active {
+  transition: opacity 0.2s ease;
+}
+.anp-fade-enter-from,
+.anp-fade-leave-to {
+  opacity: 0;
+}
+</style>
