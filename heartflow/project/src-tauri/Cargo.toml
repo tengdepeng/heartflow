@@ -17,7 +17,12 @@ tauri-build = { version = "2", features = [] }
 tauri = { version = "2", features = ["tray-icon", "image-png"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
-tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "sync"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "sync", "time"] }
+# 订阅源解析层：quick-xml 做 RSS/Atom 解析（encoding 支持 GB2312 等声明编码，
+# escape-html 支持 &nbsp;/&mdash; 等 HTML5 实体）；chrono 做时间解析。
+# ⚠️ chrono 必须关掉默认 feature（默认含 clock → iana-time-zone），离线环境不可用。
+chrono = { version = "0.4", default-features = false, features = ["std", "alloc"] }
+quick-xml = { version = "0.41", features = ["encoding", "escape-html"] }
 axum = { version = "0.7" }
 rand = "0.8"
 # SQLite 本地数据库（INCR-596）：bundled 特征自动编译 libsqlite3，

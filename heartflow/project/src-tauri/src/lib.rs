@@ -21,6 +21,7 @@ mod backup;
 mod batch;
 pub mod crypto;
 mod fetcher;
+mod feed_parser;
 mod gateway;
 mod graph;
 pub mod index;
