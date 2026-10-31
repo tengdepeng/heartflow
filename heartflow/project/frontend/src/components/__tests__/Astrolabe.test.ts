@@ -259,4 +259,47 @@ describe('Astrolabe 星盘导航组件', () => {
     expect(transform).toContain('var(--tick-radius)')
     wrapper.unmount()
   })
+
+  it('主链路/世界节点图标经 RoomGlyph 统一渲染（保留 .node-icon 排版类）', async () => {
+    const wrapper = mount(Astrolabe, {
+      global: { plugins: [router] },
+      props: { visible: true },
+      attachTo: document.body,
+    })
+    await nextTick()
+    // 节点图标容器现由 RoomGlyph 承载，同时保留 .node-icon 类用于尺寸/辉光排版
+    const nodeGlyphs = document.body.querySelectorAll('.node-icon.room-glyph')
+    expect(nodeGlyphs.length).toBeGreaterThan(0)
+    wrapper.unmount()
+  })
+
+  it('中心心流核心图标经 RoomGlyph 渲染（home 矢量字形，含 .center-icon 类）', async () => {
+    const wrapper = mount(Astrolabe, {
+      global: { plugins: [router] },
+      props: { visible: true },
+      attachTo: document.body,
+    })
+    await nextTick()
+    const centerGlyph = document.body.querySelector('.astrolabe-center .center-icon.room-glyph')
+    expect(centerGlyph).toBeTruthy()
+    wrapper.unmount()
+  })
+
+  it('搜索结果图标经 RoomGlyph 渲染（保留 .search-result-icon 类）', async () => {
+    const wrapper = mount(Astrolabe, {
+      global: { plugins: [router] },
+      props: { visible: true },
+      attachTo: document.body,
+    })
+    await nextTick()
+    const input = document.body.querySelector('.search-input') as HTMLInputElement
+    expect(input).toBeTruthy()
+    // 'a' 命中大量房间 id/path，确保搜索结果列表渲染
+    input.value = 'a'
+    input.dispatchEvent(new Event('input'))
+    await nextTick()
+    const searchGlyph = document.body.querySelector('.search-result-icon.room-glyph')
+    expect(searchGlyph).toBeTruthy()
+    wrapper.unmount()
+  })
 })

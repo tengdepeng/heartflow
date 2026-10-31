@@ -461,6 +461,8 @@ const commandItems = computed<CommandItem[]>(() => {
     label: r.name,
     keywords: r.id + ' ' + r.path,
     hint: r.path,
+    roomId: r.id,
+    icon: r.icon,
     run: () => safePush(router, r.path),
   }))
   const pages: CommandItem[] = router

@@ -13,6 +13,14 @@ export interface CommandItem {
   keywords?: string
   /** 右侧辅助信息（如路由 path、快捷键），可选 */
   hint?: string
+  /**
+   * 房间类命令对应的房间 id（超级自定义 · 图标可定制）。
+   * 传入后命令面板可在该条目前渲染 RoomGlyph（矢量字形 / 原 emoji 兜底），
+   * 与星盘、侧栏树保持统一图标渲染入口。仅 room 类需要。
+   */
+  roomId?: string
+  /** 房间原 emoji 兜底（无内置矢量字形时显示），可选 */
+  icon?: string
   /** 选中并回车 / 点击时执行 */
   run: () => void
 }

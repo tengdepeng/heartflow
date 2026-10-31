@@ -6,6 +6,7 @@
 // ============================================================
 import { ref, computed, watch, nextTick } from 'vue'
 import type { CommandItem, CommandKind } from '../modules/command-palette/types'
+import RoomGlyph from './RoomGlyph.vue'
 
 const props = defineProps<{
   visible: boolean
@@ -175,6 +176,12 @@ function onSelect(item: CommandItem) {
               @mousemove="selectedIndex = idx"
               @click="onSelect(item)"
             >
+              <RoomGlyph
+                v-if="item.kind === 'room' && item.roomId"
+                class="cp-icon"
+                :room-id="item.roomId"
+                :fallback="item.icon"
+              />
               <span class="cp-kind" :data-kind="item.kind">{{ KIND_LABEL[item.kind] }}</span>
               <span class="cp-label" v-html="highlight(item.label)"></span>
               <span v-if="item.hint" class="cp-hint">{{ item.hint }}</span>
@@ -279,6 +286,14 @@ function onSelect(item: CommandItem) {
 .cp-item.is-active {
   background: rgba(var(--accent-rgb, 212, 165, 116), 0.16);
   color: var(--text-primary, #e8e0d8);
+}
+
+.cp-icon {
+  flex: none;
+  font-size: var(--hf-icon-sm);
+  width: 20px;
+  text-align: center;
+  opacity: 0.85;
 }
 
 .cp-kind {

@@ -47,7 +47,7 @@
               @click="goTo(room.id)"
               @mouseenter="selectedIndex = i"
             >
-              <span class="search-result-icon">{{ room.icon }}</span>
+              <RoomGlyph class="search-result-icon" :room-id="room.id" :fallback="room.icon" />
               <span class="search-result-name" v-html="highlightMatch(room.name)"></span>
               <span class="search-result-badge">{{ room.group === 'main-path' ? '核心' : '分支' }}</span>
             </div>
@@ -66,7 +66,7 @@
                 class="recent-item"
                 @click="goTo(room.id)"
               >
-                <span class="recent-icon">{{ room.icon }}</span>
+                <RoomGlyph class="recent-icon" :room-id="room.id" :fallback="room.icon" />
                 <span class="recent-name">{{ room.name }}</span>
               </div>
             </div>
@@ -81,7 +81,7 @@
         <!-- 中心：心流（核心） -->
         <div class="astrolabe-center" @click="goTo('home')">
           <div class="center-core">
-            <span class="center-icon">⊙</span>
+            <RoomGlyph class="center-icon" room-id="home" fallback="⊙" />
           </div>
           <div class="center-ring-pulse" />
           <div class="center-ring-pulse ring-2" />
@@ -98,7 +98,7 @@
           @click="goTo(room.id)"
         >
           <span class="node-glow" />
-          <span class="node-icon">{{ room.icon }}</span>
+          <RoomGlyph class="node-icon" :room-id="room.id" :fallback="room.icon" size="15px" />
           <span class="node-label">{{ room.name }}</span>
         </div>
 
@@ -128,7 +128,7 @@
           @click="goTo(room.id)"
         >
           <span class="node-glow" />
-          <span class="node-icon">{{ room.icon }}</span>
+          <RoomGlyph class="node-icon" :room-id="room.id" :fallback="room.icon" size="15px" />
           <span class="node-label">{{ room.name }}</span>
         </div>
       </div>
@@ -143,6 +143,7 @@ import { safePush } from '@/utils/router-safe'
 import { highlightMatchHtml } from '../utils/html'
 import { useRoomNavigation } from '../composables/useRoomNavigation'
 import { getMainPath, getAllRooms, getRoom, type RoomNode } from '../engine/room-graph'
+import RoomGlyph from './RoomGlyph.vue'
 
 const props = defineProps<{
   visible: boolean

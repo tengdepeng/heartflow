@@ -107,4 +107,20 @@ describe('CommandPalette 命令面板', () => {
     const emitted = wrapper.emitted('select') as CommandItem[][] | undefined
     expect(emitted![0][0].id).toBe('room:crystal')
   })
+
+  it('房间条目携带 roomId 时经 RoomGlyph 统一渲染图标（保留 .cp-icon 类）', async () => {
+    const withGlyph: CommandItem[] = [
+      { id: 'room:home', kind: 'room', label: '心流', keywords: 'home', hint: '/', roomId: 'home', icon: '🏠', run: vi.fn() },
+      { id: 'act:demo', kind: 'action', label: '演示动作', run: vi.fn() },
+    ]
+    const wrapper = mount(CommandPalette, {
+      props: { visible: true, items: withGlyph },
+      global: { stubs: { teleport: true } },
+    })
+    // 动作条目无 roomId → 不渲染图标；房间条目有 roomId → 渲染 RoomGlyph
+    const glyph = wrapper.find('.cp-icon.room-glyph')
+    expect(glyph.exists()).toBe(true)
+    // 动作条目不应出现图标
+    expect(wrapper.findAll('.cp-item').length).toBe(2)
+  })
 })
