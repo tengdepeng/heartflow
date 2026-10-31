@@ -20,7 +20,7 @@
     "check:no-bare-utcdates:update": "node scripts/gates/check-no-bare-utcdates.mjs --update-baseline",
     "check:constitution-targets": "node scripts/gates/check-constitution-targets.mjs",
     "check:constitution-targets:update": "node scripts/gates/check-constitution-targets.mjs --update-baseline",
-    "guard": "vue-tsc --noEmit && eslint . --quiet && node scripts/gates/check-circular-deps.mjs && node scripts/gates/check-room-wiring.mjs && node scripts/gates/check-no-bare-utcdates.mjs && node scripts/gates/check-constitution-targets.mjs && node audit/model_check.mjs && vitest run --no-file-parallelism && vite build --outDir node_modules/.hf-guard-dist",
+    "guard": "vue-tsc --noEmit && eslint . --quiet && node scripts/gates/check-circular-deps.mjs && node scripts/gates/check-room-wiring.mjs && node scripts/gates/check-no-bare-utcdates.mjs && node scripts/gates/check-constitution-targets.mjs && node scripts/gates/check-doc-sql-executable.mjs && node audit/model_check.mjs && vitest run --no-file-parallelism && vite build --outDir node_modules/.hf-guard-dist",
     "tauri": "cd ../ && tauri",
     "tauri:dev": "node ../scripts/tauri-dev.mjs",
     "tauri:build": "cd ../ && tauri build"
