@@ -1,0 +1,58 @@
+// ============================================================
+// RoomGlyph 单测
+// ----------------------------------------------------------
+// 验证「房间图标单点解析」三件事：
+//   1. 命中内置表 → 渲染矢量 SVG（随主题色，非 emoji）；
+//   2. 未命中 → 退化到传入 emoji 兜底（零破坏，旧房间照常显示）；
+//   3. 运行时覆盖层（超级自定义）可注入个性化字形并即时生效。
+// ============================================================
+import { describe, expect, it, afterEach } from 'vitest'
+import { mount } from '@vue/test-utils'
+import RoomGlyph from '../RoomGlyph.vue'
+import { setRoomGlyphOverride, clearRoomGlyphOverride } from '../roomGlyphs'
+
+afterEach(() => {
+  clearRoomGlyphOverride('__test_room__')
+})
+
+describe('RoomGlyph', () => {
+  it('命中内置字形时渲染 SVG path（非 emoji）', () => {
+    const w = mount(RoomGlyph, { props: { roomId: 'home' } })
+    const svg = w.find('svg.room-glyph')
+    expect(svg.exists()).toBe(true)
+    expect(svg.find('path').attributes('d')).toContain('a8 8')
+    expect(w.find('.room-glyph--emoji').exists()).toBe(false)
+  })
+
+  it('未命中内置表时退化到 emoji 兜底，零破坏', () => {
+    const w = mount(RoomGlyph, { props: { roomId: 'nonexistent-room-xyz', fallback: '🪴' } })
+    expect(w.find('svg').exists()).toBe(false)
+    expect(w.find('.room-glyph--emoji').text()).toBe('🪴')
+  })
+
+  it('缺省兜底为占位星 ✦', () => {
+    const w = mount(RoomGlyph, { props: { roomId: 'zzz' } })
+    expect(w.find('.room-glyph--emoji').text()).toBe('✦')
+  })
+
+  it('glyph 显式传 emoji 时直接渲染该 emoji，忽略查表', () => {
+    const w = mount(RoomGlyph, { props: { roomId: 'home', glyph: '🔥' } })
+    expect(w.find('svg').exists()).toBe(false)
+    expect(w.find('.room-glyph--emoji').text()).toBe('🔥')
+  })
+
+  it('运行时覆盖层可注入 SVG path 并即时生效', () => {
+    setRoomGlyphOverride('__test_room__', 'M3 3h18v18H3z')
+    const w = mount(RoomGlyph, { props: { roomId: '__test_room__' } })
+    const svg = w.find('svg.room-glyph')
+    expect(svg.exists()).toBe(true)
+    expect(svg.find('path').attributes('d')).toBe('M3 3h18v18H3z')
+  })
+
+  it('运行时覆盖层可注入 emoji 字形', () => {
+    setRoomGlyphOverride('__test_room__', '🌟')
+    const w = mount(RoomGlyph, { props: { roomId: '__test_room__' } })
+    expect(w.find('svg').exists()).toBe(false)
+    expect(w.find('.room-glyph--emoji').text()).toBe('🌟')
+  })
+})

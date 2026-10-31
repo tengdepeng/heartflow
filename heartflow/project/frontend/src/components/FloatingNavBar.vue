@@ -23,7 +23,12 @@
 
       <!-- 当前房间：图标 + 名，点击回引力场 -->
       <button class="bar-room" @click="nav.goHome()" :title="`${currentRoom?.name ?? '心流工坊'} · 返回引力场`">
-        <span class="bar-room-icon">{{ currentRoom?.icon ?? '✦' }}</span>
+        <RoomGlyph
+          class="bar-room-icon"
+          :room-id="currentRoom?.id"
+          :fallback="currentRoom?.icon ?? '✦'"
+          :size="'1.05em'"
+        />
         <span class="bar-room-name">{{ currentRoom?.name ?? '心流工坊' }}</span>
       </button>
 
@@ -159,6 +164,7 @@
 <script setup lang="ts">
 import { ref, computed, inject, onMounted, onUnmounted, type Ref } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
+import RoomGlyph from './RoomGlyph.vue'
 import { useRoomNavigation } from '../composables/useRoomNavigation'
 import { useCanvasRoom } from '../modules/canvas'
 import { useAppearance } from '../modules/customization/useAppearance'

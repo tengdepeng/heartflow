@@ -10,15 +10,8 @@
     <!-- 家 · 房间氛围层 -->
     <HomeRoomAtmosphere :room="currentRoom" :showParticles="true" />
 
-    <!-- 引力场氛围光晕（固定铺底，保留不动） -->
-    <div class="home-atmosphere">
-      <div class="atmos-glow-gold"></div>
-      <div class="atmos-glow-warm"></div>
-    </div>
-
-    <!-- 引力透镜环 + 流光线（固定铺底，保留不动） -->
-    <div class="gravity-lens-rings"></div>
-    <div class="gravity-streamers"></div>
+    <!-- 引力场氛围光晕（固定铺底）：去 AI 味后仅一处静态暖晕 + 两层非同步极淡呼吸 -->
+    <div class="home-atmosphere"></div>
 
     <!-- 月下抚琴：月色远山剪影（极淡装饰，不参与遮挡，仅留一丝轮廓意象） -->
     <div class="moonlight-hills" aria-hidden="true">
@@ -457,12 +450,13 @@ watch(() => timer.isCompleted, (done) => {
   font-size: clamp(18px, 2vw, 24px);
   font-weight: var(--hf-fw-regular);
   line-height: 1.2;
-  color: #dfe6f2;
+  /* 消费设计令牌（原硬编码冷蓝 #dfe6f2：用户换主题不跟随，违反宪法第2条） */
+  color: var(--text-primary);
   /* 让出幕僚珠列的纵向空间（珠列由 App.vue 绝对定位在视口中线偏上，
      标题不留白会被实心珠压住） */
   margin: 0 0 var(--hf-s-4xl);
-  opacity: 0.42;
-  text-shadow: 0 0 20px rgba(120, 150, 200, 0.18);
+  /* 0.42 → 0.55：满足 DESIGN.md 对比度纪律（承载信息文字 ≥ 0.5） */
+  opacity: 0.55;
 }
 
 
@@ -487,30 +481,30 @@ watch(() => timer.isCompleted, (done) => {
   justify-content: center;
 }
 
-/* 玉盘：280px 原生 SVG，冷调月光 */
+/* 玉盘：280px 原生 SVG，暖琥珀（跟随 --accent，用户换主题即跟随） */
 .focus-orb :deep(.bead-svg) {
   width: 280px;
   height: 280px;
-  filter: drop-shadow(0 0 30px rgba(165, 195, 235, 0.45));
+  filter: drop-shadow(0 0 18px rgba(var(--accent-rgb), 0.22));
 }
 
 /* 注：珠体/白核透明度现由 JadeBead 的 translucent prop 在组件内部处理（:deep 覆盖会被子组件 scoped 样式压过，不生效） */
 
-/* 外光晕：清冷月华（对调后由它承担大珠的「光晕」主体） */
+/* 外光晕：暖琥珀（原清冷月华冷蓝，已令牌化） */
 .focus-orb :deep(.bead-aura) {
-  inset: -72px;
-  background: radial-gradient(circle at 50% 50%, rgba(216, 232, 252, 0.3) 0%, rgba(188, 212, 248, 0.13) 40%, rgba(164, 196, 242, 0.05) 62%, transparent 80%);
+  inset: -48px;
+  background: radial-gradient(circle at 50% 50%, rgba(var(--accent-rgb), 0.12) 0%, rgba(var(--accent-rgb), 0.05) 40%, rgba(var(--accent-rgb), 0.02) 62%, transparent 80%);
 }
 
-/* 呼吸环 / 进度弧改为冷调 */
+/* 呼吸环 / 进度弧：暖琥珀 */
 .focus-orb :deep(.bead-ring),
 .focus-orb :deep(.bead-progress) {
-  stroke: rgba(200, 220, 245, 0.5);
+  stroke: rgba(var(--accent-rgb), 0.5);
 }
 
-/* 微珠粒子冷调 */
+/* 微珠粒子：暖琥珀 */
 .focus-orb :deep(.bead-particle) {
-  background: rgba(195, 215, 240, 0.6);
+  background: rgba(var(--accent-rgb), 0.55);
 }
 
 /* 时间藏入珠内：绝对定位居中覆盖在玉盘上 */
@@ -528,9 +522,10 @@ watch(() => timer.isCompleted, (done) => {
 
 .focus-orb :deep(.bead-time) {
   font-size: var(--hf-f-7xl);
-  color: #26324a;
+  /* 暖琥珀玻璃上的深褐（原冷蓝 #26324a），跟随主题 */
+  color: #2a1c08;
   opacity: 1;
-  text-shadow: 0 1px 3px var(--bg-elevated), 0 0 22px rgba(200, 222, 252, 0.75);
+  text-shadow: 0 1px 3px rgba(255, 240, 210, 0.6), 0 0 16px rgba(var(--accent-rgb), 0.3);
 }
 
 /* 悬停舞台：玉珠 + 控件共享同一 hover 区；控件收起时仍属此区，
@@ -654,24 +649,23 @@ watch(() => timer.isCompleted, (done) => {
   border: 0;
 }
 
-/* ---- 引力场氛围光晕（固定铺底，全部保留不动） ---- */
+/* ---- 引力场氛围光晕（去 AI 味：仅一处静态暖晕 + 两层非同步极淡呼吸） ---- */
 .home-atmosphere {
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: var(--hf-z-base);
   overflow: hidden;
+  background: radial-gradient(circle at 50% 38%, rgba(var(--accent-rgb), 0.05) 0%, transparent 55%);
 }
 
 .home-atmosphere::before {
   content: '';
   position: absolute;
   inset: 0;
-  background:
-    radial-gradient(circle at 50% 46%, rgba(var(--accent-rgb), 0.10) 0%, rgba(var(--accent-rgb), 0.04) 12%, transparent 36%),
-    radial-gradient(circle at 50% 46%, rgba(var(--accent-rgb), 0.05) 0%, transparent 52%),
-    radial-gradient(circle at 50% 46%, rgba(var(--accent-rgb), 0.018) 0%, transparent 80%);
-  animation: gravity-pulse 8s var(--hf-ease-in-out) infinite;
+  background: radial-gradient(circle at 50% 42%, rgba(var(--accent-rgb), 0.04) 0%, transparent 42%);
+  animation: breath-a 7.3s var(--hf-ease-in-out) infinite;
+  animation-delay: -2.4s;
   will-change: opacity;
 }
 
@@ -679,156 +673,21 @@ watch(() => timer.isCompleted, (done) => {
   content: '';
   position: absolute;
   inset: 0;
-  background:
-    radial-gradient(ellipse at 50% 46%, transparent 26%, rgba(var(--accent-rgb), 0.02) 28%, transparent 34%),
-    radial-gradient(ellipse at 50% 46%, transparent 44%, rgba(var(--accent-rgb), 0.012) 46%, transparent 56%);
-  animation: lens-shimmer 12s var(--hf-ease-in-out) infinite;
+  background: radial-gradient(ellipse at 50% 42%, transparent 30%, rgba(var(--accent-rgb), 0.018) 33%, transparent 40%);
+  animation: breath-b 11.7s var(--hf-ease-in-out) infinite;
+  animation-delay: -5.1s;
   will-change: opacity;
 }
 
-.atmos-glow-gold {
-  position: absolute;
-  top: -15%;
-  left: 10%;
-  width: 60%;
-  height: 70%;
-  background: radial-gradient(
-    ellipse at 30% 40%,
-    rgba(var(--accent-rgb), 0.06) 0%,
-    transparent 60%
-  );
-  animation: breathe 7s var(--hf-ease-in-out) infinite;
+/* 周期 / 相位 / 幅度三者均错开，视觉上「各自在呼吸」而非齐步脉冲 */
+@keyframes breath-a {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
 }
 
-.atmos-glow-warm {
-  position: absolute;
-  bottom: -10%;
-  right: 10%;
-  width: 50%;
-  height: 50%;
-  background: radial-gradient(
-    ellipse at center,
-    rgba(90, 184, 160, 0.03) 0%,
-    transparent 60%
-  );
-  animation: breathe 9s var(--hf-ease-in-out) infinite 2s;
-}
-
-@keyframes breathe {
-  0%, 100% { opacity: 0.72; }
-  50% { opacity: 0.95; }
-}
-
-@keyframes gravity-pulse {
-  0%, 100% { opacity: 0.45; }
-  50% { opacity: 0.62; }
-}
-
-@keyframes lens-shimmer {
+@keyframes breath-b {
   0%, 100% { opacity: 0.35; }
-  33% { opacity: 0.52; }
-  66% { opacity: 0.42; }
-}
-
-@keyframes streamer-pulse {
-  0%, 100% { opacity: 0.12; }
-  50% { opacity: 0.28; }
-}
-
-@keyframes lens-ring-expand {
-  0%, 100% { transform: translate(-50%, -50%) scale(0.94); opacity: 0.28; }
-  50% { transform: translate(-50%, -50%) scale(1.06); opacity: 0.55; }
-}
-
-@keyframes glow-text {
-  0%, 100% { text-shadow: 0 0 8px rgba(var(--accent-rgb), 0); }
-  50% { text-shadow: 0 0 14px rgba(var(--accent-rgb), 0.14), 0 0 32px rgba(var(--accent-rgb), 0.05); }
-}
-
-/* ---- 引力透镜环 ---- */
-.gravity-lens-rings {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: var(--hf-z-raised);
-  overflow: hidden;
-}
-
-.gravity-lens-rings::before {
-  content: '';
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 120vmin;
-  height: 120vmin;
-  transform: translate(-50%, -50%);
-  border-radius: 50%;
-  border: 1px solid rgba(var(--accent-rgb), 0.032);
-  animation: lens-ring-expand 8s var(--hf-ease-in-out) infinite;
-  /* 120vmin 的超大圆环 + scale 动画：不提升合成层会每帧重新光栅化近整屏区域 */
-  will-change: transform;
-}
-
-.gravity-lens-rings::after {
-  content: '';
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 80vmin;
-  height: 80vmin;
-  transform: translate(-50%, -50%);
-  border-radius: 50%;
-  border: 1px solid rgba(var(--accent-rgb), 0.018);
-  animation: lens-ring-expand 8s var(--hf-ease-in-out) infinite 2s;
-  /* 80vmin 超大圆环 + scale 动画：同上，提升合成层避免每帧重新光栅化 */
-  will-change: transform;
-}
-
-/* ---- 引力流光线 ---- */
-.gravity-streamers {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: var(--hf-z-raised);
-  overflow: hidden;
-}
-
-.gravity-streamers::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 50%;
-  width: 1px;
-  height: 100%;
-  background: linear-gradient(
-    180deg,
-    transparent 0%,
-    rgba(var(--accent-rgb), 0.008) 20%,
-    rgba(var(--accent-rgb), 0.018) 50%,
-    rgba(var(--accent-rgb), 0.008) 80%,
-    transparent 100%
-  );
-  animation: streamer-pulse 4s var(--hf-ease-in-out) infinite;
-  will-change: opacity;
-}
-
-.gravity-streamers::after {
-  content: '';
-  position: absolute;
-  top: 50%;
-  left: 0;
-  width: 100%;
-  height: 1px;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(var(--accent-rgb), 0.008) 20%,
-    rgba(var(--accent-rgb), 0.018) 50%,
-    rgba(var(--accent-rgb), 0.008) 80%,
-    transparent 100%
-  );
-  animation: streamer-pulse 4s var(--hf-ease-in-out) infinite 1s;
-  will-change: opacity;
+  50% { opacity: 0.8; }
 }
 
 /* ---- 响应式 ---- */
@@ -865,12 +724,6 @@ watch(() => timer.isCompleted, (done) => {
     font-size: var(--hf-f-lg);
   }
 
-  .atmos-glow-gold { opacity: 0.4; }
-  .atmos-glow-warm { opacity: 0.2; }
-  .gravity-lens-rings { opacity: 0.35; }
-  .gravity-streamers { opacity: 0.3; }
-  .home-atmosphere::before { opacity: 0.5; }
-  .home-atmosphere::after { opacity: 0.3; }
   .moonlight-hills { height: 30vh; min-height: 160px; opacity: 0.8; }
 }
 </style>
