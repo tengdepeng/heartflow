@@ -146,58 +146,84 @@ CREATE INDEX IF NOT EXISTS idx_anno_article ON article_annotations(article_id, s
 /// v3：订阅源自动跟进（T13）。
 /// 迁移入口：MIGRATIONS 追加 (3, LIB_SCHEMA_V3)，CURRENT_SCHEMA_VERSION 改 3。
 ///
-/// ⚠️ `articles.source_kind` 沿用 `'web'`：该字段的 CHECK 约束写死在建表语句里，
-///    SQLite 不支持 `ALTER TABLE ADD CONSTRAINT`，加 `'feed'` 必须重建 articles 表
+/// ⚠️ `articles.source_kind` **不动**：CHECK 约束写死在建表语句里，
+///    SQLite 不支持 `ALTER TABLE ADD CONSTRAINT`，加 'feed' 必须重建 articles 表
 ///    （4 索引 + 1 UNIQUE + 被 article_collections / article_index 外键引用）→ 迁移风险高。
-///    订阅归属改由 `feed_entries` 关联表承载，前端 LEFT JOIN 即可区分来源。
+///    ⇒ 订阅文章沿用 `source_kind='web'`，来源区分由 `articles.feed_id` 承担。
 ///
 /// ⚠️ IPC 通道禁止 DDL（见 sql_guard.rs 拦截 CREATE/ALTER/DROP），
 ///    建表只能走 Rust 侧 `migrate()`，绝不能让前端调 `cmd_sqlite_exec` 建表。
 pub const LIB_SCHEMA_V3: &str = r#"
--- 订阅源
+-- v3：订阅源自动跟进（T13）
+-- ⚠️ source_kind 不动：CHECK 约束写死在建表语句里，SQLite 不支持
+--    ALTER TABLE ADD CONSTRAINT，加 'feed' 必须重建 articles 表
+--    ⇒ 订阅文章沿用 source_kind='web'，来源区分由 articles.feed_id 承担
+
 CREATE TABLE IF NOT EXISTS feeds (
   id                  TEXT PRIMARY KEY,
   feed_url            TEXT NOT NULL,
   feed_url_canonical  TEXT NOT NULL DEFAULT '',
-  title               TEXT NOT NULL DEFAULT '',   -- feed 自带 <title>
-  site_name           TEXT NOT NULL DEFAULT '',   -- 站点名（RSS channel/title 或 Atom feed title）
-  site_url            TEXT NOT NULL DEFAULT '',   -- 站点主页
+  title               TEXT NOT NULL DEFAULT '',
+  site_name           TEXT NOT NULL DEFAULT '',
+  site_url            TEXT NOT NULL DEFAULT '',
   kind                TEXT NOT NULL DEFAULT 'rss' CHECK (kind IN ('rss','atom')),
   enabled             INTEGER NOT NULL DEFAULT 1,
-  fetch_interval_min  INTEGER NOT NULL DEFAULT 30,
-  last_fetch_at       INTEGER,                    -- 上次发起拉取（用于到期间隔判断）
-  last_success_at     INTEGER,                    -- 上次成功（展示 + 失败退避基准）
-  etag                TEXT NOT NULL DEFAULT '',   -- HTTP ETag 原样存（含引号/W- 前缀）
-  last_modified       TEXT NOT NULL DEFAULT '',   -- HTTP Last-Modified 原样存
-  consecutive_failures INTEGER NOT NULL DEFAULT 0,
-  last_error          TEXT NOT NULL DEFAULT '',
-  new_count           INTEGER NOT NULL DEFAULT 0, -- 自上次成功后新增条目数
-  entry_count         INTEGER NOT NULL DEFAULT 0, -- 累计条目数
+  status              TEXT NOT NULL DEFAULT 'pending'
+                      CHECK (status IN ('ok','error','paused','pending')),
+  target_collection_id TEXT NOT NULL DEFAULT '',   -- 空 = 收件箱（不写关联行）
+  content_strategy    TEXT NOT NULL DEFAULT 'auto'
+                      CHECK (content_strategy IN ('auto', 'feed_only', 'fetch_full')),
+  poll_interval_min   INTEGER NOT NULL DEFAULT 30,
+  next_fetch_at       INTEGER,                     -- 下次应拉时间（轮询 + 错峰都用它）
+  last_fetched_at     INTEGER,
+  last_success_at     INTEGER,
+  etag                TEXT NOT NULL DEFAULT '',    -- HTTP ETag 原样存（含引号/W- 前缀）
+  last_modified       TEXT NOT NULL DEFAULT '',    -- HTTP Last-Modified 原样存
+  fail_count          INTEGER NOT NULL DEFAULT 0,
+  last_error          TEXT NOT NULL DEFAULT '',    -- 脱敏后的简短中文描述
+  last_error_code     TEXT NOT NULL DEFAULT '',    -- net/parse/http4xx/http5xx/not_feed
+  entry_count         INTEGER NOT NULL DEFAULT 0,
   created_at          INTEGER NOT NULL,
   updated_at          INTEGER NOT NULL,
   metadata_json       TEXT NOT NULL DEFAULT '{}'
 );
 CREATE UNIQUE INDEX IF NOT EXISTS idx_feeds_urlc
   ON feeds(feed_url_canonical) WHERE feed_url_canonical <> '';
-CREATE INDEX IF NOT EXISTS idx_feeds_due
-  ON feeds(enabled, last_fetch_at);
+CREATE INDEX IF NOT EXISTS idx_feeds_due ON feeds(enabled, next_fetch_at);
 
--- 订阅条目 ↔ 文章 关联（与 article_collections 同构的 M:N 归属模型）
-CREATE TABLE IF NOT EXISTS feed_entries (
-  feed_id      TEXT NOT NULL,
-  article_id   TEXT NOT NULL,
-  entry_guid   TEXT NOT NULL DEFAULT '',   -- feed 内 <guid>/<id> 原值
-  entry_link   TEXT NOT NULL DEFAULT '',   -- feed 内 <link>/link@href 原值
-  dedup_key    TEXT NOT NULL DEFAULT '',   -- 归一化去重键（见架构 §1.3）
-  content_hash TEXT NOT NULL DEFAULT '',   -- 正文哈希（辅助校验，不单独作 key）
-  fetched_at   INTEGER NOT NULL,
-  added_at     INTEGER NOT NULL,
-  PRIMARY KEY (feed_id, dedup_key),
-  FOREIGN KEY (feed_id)    REFERENCES feeds(id)    ON DELETE CASCADE,
-  FOREIGN KEY (article_id) REFERENCES articles(id) ON DELETE CASCADE
+-- 条目台账：去重 + 「哪个源报的这条」↔「库里哪篇」的映射
+CREATE TABLE IF NOT EXISTS feed_items (
+  feed_id        TEXT NOT NULL,
+  item_key       TEXT NOT NULL,          -- sha256(feed_id|首选键)
+  article_id     TEXT,                   -- 入库后回填；未入库/已删除为 NULL
+  guid           TEXT NOT NULL DEFAULT '',
+  link           TEXT NOT NULL DEFAULT '',
+  title          TEXT NOT NULL DEFAULT '',
+  published_at   INTEGER,
+  content_hash   TEXT NOT NULL DEFAULT '',
+  content_source TEXT NOT NULL DEFAULT 'feed'
+                 CHECK (content_source IN ('feed', 'fetched', 'feed_summary')),
+  fetch_state    TEXT NOT NULL DEFAULT 'pending'
+                 CHECK (fetch_state IN ('pending','ok','failed','skipped')),
+  fetch_error    TEXT NOT NULL DEFAULT '',
+  discovered_at  INTEGER NOT NULL,
+  added_at       INTEGER,
+  PRIMARY KEY (feed_id, item_key),
+  FOREIGN KEY (feed_id)   REFERENCES feeds(id)    ON DELETE CASCADE,
+  FOREIGN KEY (article_id) REFERENCES articles(id) ON DELETE SET NULL
 ) WITHOUT ROWID;
-CREATE INDEX IF NOT EXISTS idx_fe_article ON feed_entries(article_id);
-CREATE INDEX IF NOT EXISTS idx_fe_feed    ON feed_entries(feed_id, added_at DESC);
+CREATE UNIQUE INDEX IF NOT EXISTS idx_fitems_key  ON feed_items(feed_id, item_key);
+CREATE INDEX IF NOT EXISTS idx_fitems_feed        ON feed_items(feed_id, discovered_at DESC);
+CREATE INDEX IF NOT EXISTS idx_fitems_article     ON feed_items(article_id);
+
+-- articles 加 2 列：⚠️ 实测 ALTER TABLE ADD COLUMN 在含 CHECK 约束的表上完全安全
+--    （既有行 feed_id=''，CHECK 仍有效，source_kind='feed' 仍被拒）
+-- ⚠️ articles.feed_id = **first-seen 语义**：记录「首次发现该文章的 feed」，
+--    后续 feed 推送同一篇时**不得覆盖**（否则按源统计的未读数会随最后一次推送漂移）；
+--    完整归属关系看 feed_items 台账表。
+ALTER TABLE articles ADD COLUMN feed_id      TEXT NOT NULL DEFAULT '';
+ALTER TABLE articles ADD COLUMN feed_item_id TEXT NOT NULL DEFAULT '';
+CREATE INDEX IF NOT EXISTS idx_articles_feed ON articles(feed_id, read_status);
 "#;
 
 /// 内置文集固定 id（前端据此识别收件箱 / 全部文章视图）
@@ -218,13 +244,83 @@ pub fn migrate(conn: &Connection) -> Result<(), String> {
         }
         // 单事务执行整段 DDL；失败整条回滚（WITHOUT ROWID / FK 在建表块内一并建好）
         let tx = conn.unchecked_transaction().map_err(|e| e.to_string())?;
-        tx.execute_batch(sql).map_err(|e| e.to_string())?;
+        tx.execute_batch(&skip_applied_alter_columns(conn, sql))
+            .map_err(|e| e.to_string())?;
         tx.commit().map_err(|e| e.to_string())?;
         // ⚠️ PRAGMA user_version 在事务内不生效，必须 COMMIT 之后单独设置
         conn.execute_batch(&format!("PRAGMA user_version = {target};"))
             .map_err(|e| e.to_string())?;
     }
     Ok(())
+}
+
+/// 剔除「目标列已存在」的 `ALTER TABLE ... ADD COLUMN` 语句。
+///
+/// 背景：v3 给 `articles` 加 `feed_id` / `feed_item_id` 两列，而 SQLite **不支持**
+/// `ALTER TABLE ADD COLUMN IF NOT EXISTS` ⇒ 该语句不幂等。而 `migrate()` 是
+/// 「先 COMMIT 整段 DDL，再单独写 PRAGMA user_version」，两者之间存在窗口：
+/// 若进程在该窗口崩溃、或 user_version 写入失败（SQLITE_BUSY 等），
+/// 下次启动会因 `user_version` 仍为旧值而重跑 v3 ⇒ 撞上
+/// `duplicate column name: feed_id` ⇒ 整条迁移失败，**应用再也无法打开数据库**。
+///
+/// 处理：执行前先探测目标列是否已存在，存在则跳过该 ALTER 语句。
+/// 其余语句本身都带 `IF NOT EXISTS`，天然幂等，不受影响。
+///
+/// 只解析 `ALTER TABLE <表> ADD COLUMN <列>` 这一种形态（本项目 DDL 的全部用法），
+/// 不做通用 SQL 解析；无法识别的行原样保留。
+fn skip_applied_alter_columns(conn: &Connection, sql: &str) -> String {
+    let mut out = String::with_capacity(sql.len());
+    for line in sql.lines() {
+        match parse_alter_add_column(line) {
+            Some((table, column)) => {
+                if column_exists(conn, &table, &column) {
+                    // 列已存在 ⇒ 上次迁移的 DDL 已提交，跳过本条 ALTER
+                    continue;
+                }
+                out.push_str(line);
+                out.push('\n');
+            }
+            None => {
+                out.push_str(line);
+                out.push('\n');
+            }
+        }
+    }
+    out
+}
+
+/// 解析 `ALTER TABLE <表> ADD COLUMN <列>` 行，返回 (表名, 列名)；不匹配返回 None。
+///
+/// 仅识别本项目 DDL 用到的形态：`ALTER TABLE x ADD COLUMN y ...`（关键字大小写不敏感）。
+/// 按空白切词后取固定位置，不做通用 SQL 解析。
+fn parse_alter_add_column(line: &str) -> Option<(String, String)> {
+    let trimmed = line.trim().trim_end_matches(';').trim();
+    let tokens: Vec<&str> = trimmed.split_whitespace().collect();
+    // ALTER TABLE <table> ADD COLUMN <column> ...
+    if tokens.len() < 6 {
+        return None;
+    }
+    if !tokens[0].eq_ignore_ascii_case("ALTER")
+        || !tokens[1].eq_ignore_ascii_case("TABLE")
+        || !tokens[3].eq_ignore_ascii_case("ADD")
+        || !tokens[4].eq_ignore_ascii_case("COLUMN")
+    {
+        return None;
+    }
+    let table = tokens[2].trim_matches(|c: char| c == '"' || c == '`' || c == '[' || c == ']');
+    let column = tokens[5].trim_matches(|c: char| c == '"' || c == '`' || c == '[' || c == ']');
+    if table.is_empty() || column.is_empty() {
+        return None;
+    }
+    Some((table.to_ascii_lowercase(), column.to_ascii_lowercase()))
+}
+
+/// 探测表是否已有某列
+fn column_exists(conn: &Connection, table: &str, column: &str) -> bool {
+    let sql = "SELECT COUNT(*) FROM pragma_table_info(?1) WHERE name = ?2";
+    conn.query_row(sql, params![table, column], |r| r.get::<_, i64>(0))
+        .unwrap_or(0)
+        > 0
 }
 
 // ============================================================
@@ -2341,7 +2437,7 @@ mod tests {
             "article_index",
             "article_annotations",
             "feeds",
-            "feed_entries",
+            "feed_items",
         ] {
             let n: i64 = conn
                 .query_row(
@@ -2385,6 +2481,80 @@ mod tests {
     }
 
     #[test]
+    fn migrate_v3_recovers_from_interrupted_migration() {
+        // 模拟崩溃窗口：v3 的 DDL 已提交，但 user_version 仍停留在 2
+        // （migrate() 是「先 COMMIT DDL、再单独写 PRAGMA user_version」）
+        let conn = mem_v2();
+        conn.execute_batch(LIB_SCHEMA_V3).unwrap();
+        // user_version 仍是 2 ⇒ 下次启动会重跑 v3
+        let v: u32 = conn
+            .query_row("PRAGMA user_version", [], |r| r.get(0))
+            .unwrap();
+        assert_eq!(v, 2);
+
+        // 重跑必须成功（不能撞 duplicate column name）
+        migrate(&conn).unwrap();
+        let v2: u32 = conn
+            .query_row("PRAGMA user_version", [], |r| r.get(0))
+            .unwrap();
+        assert_eq!(v2, 3, "重跑应把 user_version 推到 3");
+        // 列没被重复添加
+        for col in ["feed_id", "feed_item_id"] {
+            let n: i64 = conn
+                .query_row(
+                    "SELECT COUNT(*) FROM pragma_table_info('articles') WHERE name=?1",
+                    params![col],
+                    |r| r.get(0),
+                )
+                .unwrap();
+            assert_eq!(n, 1, "articles.{col} 应只存在一列");
+        }
+        // 表 / 索引不重复
+        assert_eq!(master_count(&conn, "table", "feeds"), 1);
+        assert_eq!(master_count(&conn, "table", "feed_items"), 1);
+        assert_eq!(master_count(&conn, "index", "idx_fitems_key"), 1);
+    }
+
+    #[test]
+    fn migrate_v3_add_columns_are_idempotent_on_replay() {
+        // 直接重跑 v3 整段 DDL（不经 migrate 的版本短路），也不应报错
+        let conn = Connection::open_in_memory().unwrap();
+        conn.execute_batch("PRAGMA foreign_keys=ON;").unwrap();
+        conn.execute_batch(LIB_SCHEMA_V1).unwrap();
+        conn.execute_batch(LIB_SCHEMA_V2).unwrap();
+        conn.execute_batch(LIB_SCHEMA_V3).unwrap();
+        // 再跑一次：skip_applied_alter_columns 应剔除已存在的两列
+        conn.execute_batch(&skip_applied_alter_columns(&conn, LIB_SCHEMA_V3))
+            .unwrap();
+        for col in ["feed_id", "feed_item_id"] {
+            let n: i64 = conn
+                .query_row(
+                    "SELECT COUNT(*) FROM pragma_table_info('articles') WHERE name=?1",
+                    params![col],
+                    |r| r.get(0),
+                )
+                .unwrap();
+            assert_eq!(n, 1, "articles.{col} 应只存在一列");
+        }
+    }
+
+    #[test]
+    fn parse_alter_add_column_recognizes_only_alter_shape() {
+        assert_eq!(
+            parse_alter_add_column("ALTER TABLE articles ADD COLUMN feed_id      TEXT NOT NULL DEFAULT '';"),
+            Some(("articles".to_string(), "feed_id".to_string()))
+        );
+        assert_eq!(
+            parse_alter_add_column("alter table articles add column feed_item_id text"),
+            Some(("articles".to_string(), "feed_item_id".to_string()))
+        );
+        // 非 ALTER 行一律不解析
+        assert_eq!(parse_alter_add_column("CREATE TABLE IF NOT EXISTS feeds ("), None);
+        assert_eq!(parse_alter_add_column("-- ALTER TABLE x ADD COLUMN y"), None);
+        assert_eq!(parse_alter_add_column(""), None);
+    }
+
+    #[test]
     fn migrate_v3_creates_feed_tables_and_is_idempotent() {
         let conn = Connection::open_in_memory().unwrap();
         conn.execute_batch("PRAGMA foreign_keys=ON;").unwrap();
@@ -2400,16 +2570,30 @@ mod tests {
         // 两张新表各存在一次
         assert_eq!(master_count(&conn, "table", "feeds"), 1, "feeds 表应存在");
         assert_eq!(
-            master_count(&conn, "table", "feed_entries"),
+            master_count(&conn, "table", "feed_items"),
             1,
-            "feed_entries 表应存在"
+            "feed_items 台账表应存在"
         );
 
-        // 四个索引都建好（idx_feeds_urlc 为部分唯一索引）
+        // 索引都建好（idx_feeds_urlc 为部分唯一索引）
         assert_eq!(master_count(&conn, "index", "idx_feeds_urlc"), 1);
         assert_eq!(master_count(&conn, "index", "idx_feeds_due"), 1);
-        assert_eq!(master_count(&conn, "index", "idx_fe_article"), 1);
-        assert_eq!(master_count(&conn, "index", "idx_fe_feed"), 1);
+        assert_eq!(master_count(&conn, "index", "idx_fitems_key"), 1);
+        assert_eq!(master_count(&conn, "index", "idx_fitems_feed"), 1);
+        assert_eq!(master_count(&conn, "index", "idx_fitems_article"), 1);
+        assert_eq!(master_count(&conn, "index", "idx_articles_feed"), 1);
+
+        // articles 新增 2 列（ALTER TABLE ADD COLUMN）
+        for col in ["feed_id", "feed_item_id"] {
+            let n: i64 = conn
+                .query_row(
+                    "SELECT COUNT(*) FROM pragma_table_info('articles') WHERE name=?1",
+                    params![col],
+                    |r| r.get(0),
+                )
+                .unwrap();
+            assert_eq!(n, 1, "articles 应新增列 {col}");
+        }
 
         // 重复执行 migrate() 无副作用：user_version 不变、表 / 索引不重复
         migrate(&conn).unwrap();
@@ -2420,11 +2604,13 @@ mod tests {
         assert_eq!(v2, 3, "重复迁移 user_version 不应变化");
         for (kind, name) in [
             ("table", "feeds"),
-            ("table", "feed_entries"),
+            ("table", "feed_items"),
             ("index", "idx_feeds_urlc"),
             ("index", "idx_feeds_due"),
-            ("index", "idx_fe_article"),
-            ("index", "idx_fe_feed"),
+            ("index", "idx_fitems_key"),
+            ("index", "idx_fitems_feed"),
+            ("index", "idx_fitems_article"),
+            ("index", "idx_articles_feed"),
         ] {
             assert_eq!(
                 master_count(&conn, kind, name),
@@ -2445,20 +2631,20 @@ mod tests {
         )
         .unwrap();
         conn.execute(
-            "INSERT INTO feed_entries(feed_id, article_id, dedup_key, fetched_at, added_at)
-             VALUES('f1','a1','l:abc',0,0)",
+            "INSERT INTO feed_items(feed_id, item_key, article_id, discovered_at)
+             VALUES('f1','k1','a1',0)",
             [],
         )
         .unwrap();
-        // 主键 (feed_id, dedup_key) 去重
+        // 主键 (feed_id, item_key) 去重
         let dup = conn.execute(
-            "INSERT OR IGNORE INTO feed_entries(feed_id, article_id, dedup_key, fetched_at, added_at)
-             VALUES('f1','a1','l:abc',0,0)",
+            "INSERT OR IGNORE INTO feed_items(feed_id, item_key, article_id, discovered_at)
+             VALUES('f1','k1','a1',0)",
             [],
         );
-        assert_eq!(dup.unwrap(), 0, "同 (feed_id, dedup_key) 应被忽略");
+        assert_eq!(dup.unwrap(), 0, "同 (feed_id, item_key) 应被忽略");
         let cnt: i64 = conn
-            .query_row("SELECT COUNT(*) FROM feed_entries", [], |r| r.get(0))
+            .query_row("SELECT COUNT(*) FROM feed_items", [], |r| r.get(0))
             .unwrap();
         assert_eq!(cnt, 1);
         // kind 的 CHECK 约束生效
@@ -2466,6 +2652,30 @@ mod tests {
             .execute(
                 "INSERT INTO feeds(id, feed_url, kind, created_at, updated_at)
                  VALUES('f2','https://x.com/g.xml','rss2',0,0)",
+                [],
+            )
+            .is_err());
+        // status / content_strategy 的 CHECK 约束生效
+        assert!(conn
+            .execute(
+                "INSERT INTO feeds(id, feed_url, status, created_at, updated_at)
+                 VALUES('f3','https://x.com/h.xml','bogus',0,0)",
+                [],
+            )
+            .is_err());
+        // fetch_state 的 CHECK 约束生效
+        assert!(conn
+            .execute(
+                "INSERT INTO feed_items(feed_id, item_key, fetch_state, discovered_at)
+                 VALUES('f1','k2','bogus',0)",
+                [],
+            )
+            .is_err());
+        // source_kind 的 CHECK 约束仍拒绝 'feed'（v3 不动 source_kind）
+        assert!(conn
+            .execute(
+                "INSERT INTO articles(id, source_kind, title, created_at, updated_at)
+                 VALUES('a2','feed','t',0,0)",
                 [],
             )
             .is_err());
@@ -2481,7 +2691,7 @@ mod tests {
             .unwrap();
         assert_eq!(v, 2);
         assert_eq!(master_count(&conn, "table", "feeds"), 0);
-        assert_eq!(master_count(&conn, "table", "feed_entries"), 0);
+        assert_eq!(master_count(&conn, "table", "feed_items"), 0);
 
         // 放一条历史数据，验证升级不破坏老表
         conn.execute(
@@ -2500,20 +2710,34 @@ mod tests {
         assert_eq!(v2, 3, "user_version 应从 2 升到 3");
         assert_eq!(master_count(&conn, "table", "feeds"), 1, "feeds 表应新建");
         assert_eq!(
-            master_count(&conn, "table", "feed_entries"),
+            master_count(&conn, "table", "feed_items"),
             1,
-            "feed_entries 表应新建"
+            "feed_items 台账表应新建"
         );
         assert_eq!(master_count(&conn, "index", "idx_feeds_urlc"), 1);
         assert_eq!(master_count(&conn, "index", "idx_feeds_due"), 1);
-        assert_eq!(master_count(&conn, "index", "idx_fe_article"), 1);
-        assert_eq!(master_count(&conn, "index", "idx_fe_feed"), 1);
+        assert_eq!(master_count(&conn, "index", "idx_fitems_key"), 1);
+        assert_eq!(master_count(&conn, "index", "idx_fitems_feed"), 1);
+        assert_eq!(master_count(&conn, "index", "idx_fitems_article"), 1);
+        assert_eq!(master_count(&conn, "index", "idx_articles_feed"), 1);
 
-        // 老数据仍在
+        // 老数据仍在，且新增列取默认值（既有行 feed_id=''）
         let ac: i64 = conn
             .query_row("SELECT COUNT(*) FROM articles WHERE id='a1'", [], |r| r.get(0))
             .unwrap();
         assert_eq!(ac, 1, "历史文章不应丢失");
+        let fid: String = conn
+            .query_row("SELECT feed_id FROM articles WHERE id='a1'", [], |r| r.get(0))
+            .unwrap();
+        assert_eq!(fid, "", "既有行的 feed_id 应为默认空串");
+        // 旧行升级后 source_kind 的 CHECK 仍然有效
+        assert!(conn
+            .execute(
+                "INSERT INTO articles(id, source_kind, title, created_at, updated_at)
+                 VALUES('a2','feed','t',0,0)",
+                [],
+            )
+            .is_err());
 
         // 再迁移一次仍幂等
         migrate(&conn).unwrap();
