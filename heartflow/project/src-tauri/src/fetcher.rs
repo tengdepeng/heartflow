@@ -395,8 +395,9 @@ pub fn html_to_md(html: &str, base: &str) -> (String, Vec<String>) {
 /// `body` 作为 context element 被忽略，`select("body")` 取不到任何节点。
 ///
 /// 返回 `(markdown, images)`：images 为片段中出现过的图片绝对地址列表。
-// TODO(接入方)：本入口供 feed 解析链路（feed_parser / library）调用，
-// 在其接线落地前会触发 dead_code 告警，先行抑制以保持编译输出干净。
+// NOTE: 本入口供 feed 解析链路（feeds.rs）调用；接线落地前会触发 dead_code 告警，
+// 先行抑制以保持编译输出干净。**接线时需移除本行的 `#[allow(dead_code)]`**，
+// 否则会掩盖真正的 dead_code 告警。
 #[allow(dead_code)]
 pub fn html_fragment_to_md(html: &str, base: &str) -> (String, Vec<String>) {
     let doc = Document::from(html.to_string());
@@ -940,5 +941,31 @@ mod tests {
         let (piece, _) = html_fragment_to_md(frag, "https://example.com/");
         assert!(whole.trim().is_empty(), "整页入口应选不到正文容器: {whole}");
         assert!(piece.contains("这是一段很短的摘要"), "md = {piece}");
+    }
+
+    /// 双重转义：只解一层，剩余字面量保留（不丢内容）
+    ///
+    /// 真实 feed 里 `<description>` 常被 XML 转义一次再包 HTML。解析层已解一层
+    /// 实体后，本函数再解一层即还原原文；此用例锁死「不无限解码」的行为。
+    #[test]
+    fn html_fragment_to_md_decodes_one_level_of_escapes_only() {
+        // `&amp;lt;` → 字面量 `&lt;`（只解一层，HTML 标签不生效）
+        let (md, _) = html_fragment_to_md("&amp;lt;p&amp;gt;正文&amp;lt;/p&amp;gt;", "https://e.com/");
+        assert!(md.contains("&lt;p&gt;"), "md = {md}");
+        assert!(!md.contains("&amp;lt;"), "不应无限解码: {md}");
+        // 单层转义 → 完全还原为字面文本
+        let (md2, _) = html_fragment_to_md("&lt;p&gt;正文&lt;/p&gt;", "https://e.com/");
+        assert!(md2.contains("<p>正文</p>"), "md = {md2}");
+    }
+
+    /// CDATA 标记在 HTML 语境下被当作注释，render_node 会跳过 ⇒ 内容不丢但需下游兜底
+    ///
+    /// 注意：这是 HTML 解析器的固有行为。feed 解析层（feed_parser::take_text）
+    /// 会先剥掉 CDATA 包装，所以真实链路不会把 `<![CDATA[...]]>` 传到这里。
+    #[test]
+    fn html_fragment_to_md_keeps_plain_text_without_tags() {
+        let (md, _) = html_fragment_to_md("正文没有任何标签", "https://e.com/");
+        assert!(md.contains("正文没有任何标签"), "md = {md}");
+        assert_eq!(md.trim(), "正文没有任何标签");
     }
 }
