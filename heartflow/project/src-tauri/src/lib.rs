@@ -813,6 +813,27 @@ pub fn run() {
             window_sense::cmd_list_dropped_files,
             // INCR-604：窗口焦点查询
             window_sense::cmd_get_window_focus_state,
+            // INCR-6xx：书架式文章收藏（文集 / 文章 / 关联 / 检索）
+            library::cmd_lib_list_collections,
+            library::cmd_lib_create_collection,
+            library::cmd_lib_update_collection,
+            library::cmd_lib_delete_collection,
+            library::cmd_lib_reorder_collections,
+            library::cmd_lib_add_article,
+            library::cmd_lib_update_article,
+            library::cmd_lib_delete_article,
+            library::cmd_lib_restore_article,
+            library::cmd_lib_purge_article,
+            library::cmd_lib_list_articles,
+            library::cmd_lib_attach_article,
+            library::cmd_lib_detach_article,
+            library::cmd_lib_copy_article_to,
+            library::cmd_lib_move_article_to,
+            library::cmd_lib_reorder_articles,
+            library::cmd_lib_list_article_collections,
+            library::cmd_lib_reindex,
+            library::cmd_lib_index_article,
+            library::cmd_lib_search,
             // 桌面快捷方式（仅 Windows 桌面端可用，移动端命令不存在）
             // ⚠️ mod shortcuts 被 #[cfg(desktop)] 门控（lib.rs:17），移动端编译该模块不存在，
             //    故这四条命令必须同步门控，否则 Android 构建 E0433 use of unresolved module。
