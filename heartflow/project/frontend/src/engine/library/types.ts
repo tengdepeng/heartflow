@@ -1,0 +1,105 @@
+// ============================================================
+// 书架式文章收藏 · 前端类型层（架构文档 C-2）
+// 后端 Rust 命令返回 snake_case JSON；本层集中做 snake → camel 映射。
+// ============================================================
+
+export type SourceKind = 'wechat' | 'web' | 'note'
+export type FetchStatus = 'pending' | 'ok' | 'partial' | 'failed'
+export type ReadStatus = 'unread' | 'reading' | 'read'
+export type CollectionKind = 'inbox' | 'all' | 'collection'
+export type ArticleScope = 'collection' | 'inbox' | 'all' | 'trash'
+export type ArticleSort = 'custom' | 'added_at' | 'last_read_at' | 'published_at'
+
+/** 文章（相对路径字段均为相对 library/ 的 POSIX 相对路径） */
+export interface Article {
+  id: string
+  sourceKind: SourceKind
+  sourceAccount: string
+  author: string
+  title: string
+  url: string
+  urlCanonical: string
+  publishedAt: number | null
+  contentMdPath: string
+  contentTextPath: string
+  excerpt: string
+  wordCount: number
+  coverPath: string
+  fetchStatus: FetchStatus
+  fetchError: string
+  assetsPartial: boolean
+  fetchedAt: number | null
+  contentHash: string
+  readStatus: ReadStatus
+  progress: number
+  lastReadAt: number | null
+  trashed: boolean
+  trashedAt: number | null
+  createdAt: number
+  updatedAt: number
+  metadata: Record<string, unknown>
+  collectionCount?: number // 列表附加：所属文集数
+  sortOrder?: number // 文集内附加：该集排序号
+  addedAt?: number // 文集内附加：加入时间
+}
+
+/** 文集 */
+export interface Collection {
+  id: string
+  kind: CollectionKind
+  title: string
+  subtitle: string
+  coverPath: string
+  spineColor: string
+  sortOrder: number
+  pinned: boolean
+  private: boolean
+  builtin: boolean
+  createdAt: number
+  updatedAt: number
+  metadata: Record<string, unknown>
+  articleCount?: number // 附加：文章总数
+  unreadCount?: number // 附加：未读数
+}
+
+export interface AddArticleInput {
+  sourceKind: SourceKind
+  title: string
+  author?: string
+  sourceAccount?: string
+  url?: string
+  publishedAt?: number | null
+  markdown?: string
+  excerpt?: string
+}
+
+export interface ArticleQuery {
+  scope: ArticleScope
+  collectionId?: string
+  filter?: {
+    readStatus?: ReadStatus
+    sourceKind?: SourceKind
+    fetchStatus?: FetchStatus
+    keyword?: string
+  }
+  sort?: ArticleSort
+  offset?: number
+  limit?: number
+}
+
+export interface SearchHit {
+  articleId: string
+  title: string
+  excerpt: string
+  score: number
+  snippet: string
+}
+
+export interface DetachResult {
+  remainingCollections: number
+}
+
+export interface AddArticleResult {
+  article: Article
+  duplicated: boolean
+}

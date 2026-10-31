@@ -76,7 +76,7 @@ async function getInvoke() {
 /**
  * 安全调用 Tauri 命令，自动处理异常
  */
-async function safeInvoke<T>(cmd: string, args?: Record<string, unknown>): Promise<CommandResult<T>> {
+export async function safeInvoke<T>(cmd: string, args?: Record<string, unknown>): Promise<CommandResult<T>> {
   try {
     const invoke = await getInvoke()
     if (!invoke) {
