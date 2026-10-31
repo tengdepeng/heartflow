@@ -178,6 +178,30 @@ export async function resolveLibraryAsset(relPath: string): Promise<string> {
   }
 }
 
+/**
+ * 把渲染结果 HTML 中的相对图片地址改写为可加载的本地 asset URL。
+ * 仅处理 src="..." 且不带协议的相对地址（库内 assets/xxx.jpg），
+ * http/https/data/blob 保持原样。
+ */
+export async function resolveHtmlAssets(html: string): Promise<string> {
+  if (!html) return html
+  const matches = Array.from(html.matchAll(/src="([^"]+)"/g))
+  if (!matches.length) return html
+  const map = new Map<string, string>()
+  for (const m of matches) {
+    const url = m[1]
+    if (!url || map.has(url)) continue
+    if (/^(data|blob|https?|asset|file):/i.test(url)) continue
+    map.set(url, await resolveLibraryAsset(url))
+  }
+  if (!map.size) return html
+  let out = html
+  for (const [raw, resolved] of map) {
+    out = out.split(`src="${raw}"`).join(`src="${resolved}"`)
+  }
+  return out
+}
+
 /** 从 Markdown 抽取纯文本（本地摘要兜底，去常见语法） */
 export function markdownToText(md: string): string {
   if (!md) return ''

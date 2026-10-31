@@ -16,7 +16,7 @@
 use rand::Rng;
 use rusqlite::{params, Connection};
 use serde::Deserialize;
-use tauri::AppHandle;
+use tauri::{AppHandle, Manager};
 
 // ============================================================
 // 迁移：按 user_version 递增执行
@@ -1289,6 +1289,56 @@ pub fn cmd_lib_search(app: AppHandle, query: String, limit: Option<i64>) -> Resu
 }
 
 // ============================================================
+// 正文文件读写（离线缓存落盘位置：<app_data_dir>/library/）
+// 正文不塞进 SQLite（架构 §A3）：SQLite 只存相对路径，
+// 这里提供最小读写通道，路径穿越一律拒绝。
+// ============================================================
+
+/// 库根目录：<app_data_dir>/library
+fn library_root(app: &AppHandle) -> Result<std::path::PathBuf, String> {
+    let dir = app.path().app_data_dir().map_err(|e| e.to_string())?;
+    Ok(dir.join("library"))
+}
+
+/// 相对路径 → 绝对路径；阻断路径穿越（绝对路径 / .. / 前缀成分）
+fn resolve_library_path(root: &std::path::Path, rel: &str) -> Result<std::path::PathBuf, String> {
+    let rel = rel.trim();
+    if rel.is_empty() {
+        return Err("正文路径为空".into());
+    }
+    let p = std::path::Path::new(rel);
+    if p.is_absolute() {
+        return Err("正文路径必须是库内相对路径".into());
+    }
+    for comp in p.components() {
+        match comp {
+            std::path::Component::Normal(_) | std::path::Component::CurDir => {}
+            _ => return Err("正文路径含非法成分".into()),
+        }
+    }
+    Ok(root.join(p))
+}
+
+/// 读取落盘的 Markdown 正文
+#[tauri::command]
+pub fn cmd_lib_read_markdown(app: AppHandle, path: String) -> Result<String, String> {
+    let root = library_root(&app)?;
+    let abs = resolve_library_path(&root, &path)?;
+    std::fs::read_to_string(&abs).map_err(|e| format!("读取正文失败：{e}"))
+}
+
+/// 写入 Markdown 正文（自动建父目录）
+#[tauri::command]
+pub fn cmd_lib_write_markdown(app: AppHandle, path: String, content: String) -> Result<(), String> {
+    let root = library_root(&app)?;
+    let abs = resolve_library_path(&root, &path)?;
+    if let Some(parent) = abs.parent() {
+        std::fs::create_dir_all(parent).map_err(|e| format!("创建正文目录失败：{e}"))?;
+    }
+    std::fs::write(&abs, content).map_err(|e| format!("写入正文失败：{e}"))
+}
+
+// ============================================================
 // 单测：内存库直接调核心函数（不依赖 AppHandle）
 // 覆盖：迁移幂等 / 一文多集独立排序 / 删文集回流收件箱 /
 //       detach 计数 / 软删三态 / content_hash 去重
@@ -1305,6 +1355,18 @@ mod tests {
         conn.execute_batch("PRAGMA foreign_keys=ON;").unwrap();
         migrate(&conn).unwrap();
         conn
+    }
+
+    #[test]
+    fn resolve_library_path_blocks_traversal() {
+        let root = std::path::Path::new("/tmp/library");
+        // 相对路径正常放行
+        assert!(resolve_library_path(root, "a/b.md").is_ok());
+        // 路径穿越 / 绝对路径 / 空路径一律拒绝
+        assert!(resolve_library_path(root, "../evil.md").is_err());
+        assert!(resolve_library_path(root, "a/../../evil.md").is_err());
+        assert!(resolve_library_path(root, "/etc/passwd").is_err());
+        assert!(resolve_library_path(root, "").is_err());
     }
 
     #[test]

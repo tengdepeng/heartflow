@@ -247,6 +247,18 @@ export function listArticleCollections(articleId: string): Promise<CommandResult
   })
 }
 
+// ───────────────────────── 正文文件（离线读写） ─────────────────────────
+
+/** 读取落盘的 Markdown 正文（相对 library/ 的路径，Rust 侧做路径穿越防护） */
+export function readMarkdown(path: string): Promise<CommandResult<string>> {
+  return safeInvoke<string>('cmd_lib_read_markdown', { path })
+}
+
+/** 写入 Markdown 正文（相对 library/ 的路径，Rust 侧自动建父目录） */
+export function writeMarkdown(path: string, content: string): Promise<CommandResult<void>> {
+  return safeInvoke<void>('cmd_lib_write_markdown', { path, content })
+}
+
 // ───────────────────────── 检索 ─────────────────────────
 
 export function reindexArticles(): Promise<CommandResult<string>> {
