@@ -27,6 +27,7 @@ mod graph;
 pub mod index;
 mod library;
 mod library_bundle;
+mod library_feed;
 mod library_markdown;
 mod sense;
 pub mod sql_guard;
