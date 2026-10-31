@@ -8,9 +8,9 @@
 
 ## 0. 三条铁律（判 AI 味的核心标准）
 
-1. **不新造色**：Home 当前冷蓝 `#dfe6f2 / #26324a / rgba(120,150,200,…)` 违反 `DESIGN.md` 品牌令牌（暖琥珀 `--accent #d4a574` / `--accent-rgb 212,165,116`）。首页所有辉光/描边/文字必须改消费既有 `--accent* / --text-* / --border-*` 变量，**禁止冷蓝硬编码**。
-2. **动效去同步整数周期**：所有 `infinite` 动画必须「非整数周期 + 负相位偏移 + 幅度错层」，看起来像有机呼吸而非节拍器。
-3. **撤 emoji 占位 + 破绝对对称**：emoji 全换线性 SVG 描边图标或衬线首字；玉珠/标题/留白不再强制居中等分。
+1. **不新造色**：Home 当前冷蓝 `#dfe6f2 / #26324a / rgba(120,150,200,…)` 违反 `DESIGN.md` 品牌令牌（暖琥珀 `--accent #d4a574` / `--accent-rgb 212,165,116`）。首页所有辉光/描边/文字必须改消费既有 `--accent* / --text-* / --border-*` 变量，**禁止冷蓝硬编码**。（✅ 已闭环 · 2026-11-01：P4–P7 冷蓝硬编码全清除，`Home.vue` 改消费 `--accent`/`--text-primary`，commit `6a7662d4`。）
+2. **动效去同步整数周期**：所有 `infinite` 动画必须「非整数周期 + 负相位偏移 + 幅度错层」，看起来像有机呼吸而非节拍器。（✅ P8 已闭环 · 2026-11-01：`useViewEntrance.ts` 入场 stagger/缓动开放为可配置令牌，commit `de479108`。）
+3. **撤 emoji 占位 + 破绝对对称**：emoji 全换线性 SVG 描边图标或衬线首字；玉珠/标题/留白不再强制居中等分。（✅ 房间导航字形已闭环 · 2026-11-01：新建 `RoomGlyph.vue` 单点解析层 + 全量接线，commit `6a7662d4`/`03846424`。**业务域 emoji**（活动类型/工种/成熟度/插件/月相/情绪等约 200 处 `{{x.icon}}`）属语义符号**刻意保留**，不走 RoomGlyph。）
 
 ---
 
@@ -25,8 +25,8 @@
 | P5 | `Home.vue:502-529` | `bead-ring/progress` `rgba(200,220,245,.5)`、`bead-particle` 冷、`bead-time #26324a` + 冷光 `text-shadow` | 冷蓝温度 |
 | P6 | `Home.vue:396-406` | `focus-title` `color:#dfe6f2` + `text-shadow:0 0 20px rgba(120,150,200,.18)` | 冷蓝标题 |
 | P7 | `Home.vue:462-484` | `moon-ripple` 三圈 `rgba(180,205,235,…)` 无限扩散 | 涟漪堆砌 |
-| P8 | `useViewEntrance.ts:40-42,108-111` | 全站同款 `translateY(16px)` + 固定 `80ms` 等距 stagger | 动效模板化 |
-| P9 | `room-graph.ts` 30+ 处 / 各面板 | emoji 图标 📖🌿🗺️⚙️🧩⚖️📌💡✍️🖼️（已 grep 核实 30+ 处） | 占位标签感 |
+| P8 | `useViewEntrance.ts:40-42,108-111` | 全站同款 `translateY(16px)` + 固定 `80ms` 等距 stagger | 动效模板化 | ✅ 已闭环 · 2026-11-01（`de479108`） |
+| P9 | `room-graph.ts` 30+ 处 / 各面板 | emoji 图标 📖🌿🗺️⚙️🧩⚖️📌💡✍️🖼️（已 grep 核实 30+ 处） | 占位标签感 | ✅ 房间导航字形已闭环 · 2026-11-01（`RoomGlyph.vue` + 全量接线）；业务域 emoji 刻意保留 |
 | P10 | `App.vue:1662-1696` 等 | 星点/浮层用 `rgba(var(--accent-rgb),…)` 但部分仍冷调派生 | 温度不一致（次要） |
 
 ---
@@ -159,12 +159,12 @@
 
 | 优先级 | 范围 | 处理 |
 |---|---|---|
-| 高 | `Home.vue` / `DeskSpaces.vue` 内 emoji（🧩📌等） | 立即换线性 SVG 描边图标（房间卡统一图标组件 `RoomGlyph.vue`） |
-| 高 | `room-graph.ts` 30+ 处 `icon:'📖'` 等 | 改为 `glyph:'reading'` 字符串键，由 `RoomGlyph` 映射为 SVG；**不改 room 结构**，仅换字段 |
-| 中 | 面板 📌💡✍️🖼️（AnchorJournal*/AnniversaryHealth/AdvisorOverview 等） | 换内联 SVG 或衬线首字（如「阅」「记」「念」） |
-| 低 | 引擎层 `automation.ts`/`data-port.ts` 的 emoji（导出文本用） | 保留（属数据内容，非 UI 渲染），下个迭代清理 |
+| 高 | `Home.vue` / `DeskSpaces.vue` 内 emoji（🧩📌等） | 立即换线性 SVG 描边图标（房间卡统一图标组件 `RoomGlyph.vue`） | ✅ 已闭环（房间卡/桌面收纳走 RoomGlyph） |
+| 高 | `room-graph.ts` 30+ 处 `icon:'📖'` 等 | 改为 `glyph:'reading'` 字符串键，由 `RoomGlyph` 映射为 SVG；**不改 room 结构**，仅换字段 | ✅ 已闭环（`roomGlyphs.ts` 内置 ~80 房间 SVG 表，`RoomGlyph` 按 `roomId` 映射） |
+| 中 | 面板 📌💡✍️🖼️（AnchorJournal*/AnniversaryHealth/AdvisorOverview 等） | 换内联 SVG 或衬线首字（如「阅」「记」「念」） | ⏸ 未做（业务域 emoji，刻意保留，非房间导航字形） |
+| 低 | 引擎层 `automation.ts`/`data-port.ts` 的 emoji（导出文本用） | 保留（属数据内容，非 UI 渲染），下个迭代清理 | ✅ 保留（设计决策） |
 
-> 新图标组件 `RoomGlyph.vue`：`1.5px` 描边、`currentColor`、`16–18px`、无填充无阴影，统一消费 `--accent`/语义色。
+> 新图标组件 `RoomGlyph.vue`：`1.5px` 描边、`currentColor`、`16–18px`、无填充无阴影，统一消费 `--accent`/语义色。（✅ 已落地：`src/components/RoomGlyph.vue` + `src/components/roomGlyphs.ts`，包裹层结构 + `1em` 尺寸 + 用户自定义 `custom` 优先级通道。）
 
 ---
 
@@ -231,9 +231,9 @@
 
 ## 8. 落地顺序（分阶段，可逐笔 commit，匹配 git 纪律）
 
-- **Phase 1（单文件低风险）**：`Home.vue` 氛围层(§3.1)+玉珠(§3.2)+标题(§3.3) 拉回暖琥珀。→ 直接消除最刺眼 AI 味。
-- **Phase 2（令牌+动效）**：`design-tokens.css` 加 §2 令牌；`useViewEntrance.ts` 错落(§3.4)；全站 `transition` 接缓动族(§6)。
-- **Phase 3（图标）**：新建 `RoomGlyph.vue`；`room-graph.ts` 字段 `icon→glyph`；Home/DeskSpaces/高优先面板撤 emoji(§3.5)。
-- **Phase 4（皮肤）**：方案2 `.sabbath`、方案3 `skin:'paper'` 房间级开关（§4/§5）。
+- **Phase 1（单文件低风险）**：`Home.vue` 氛围层(§3.1)+玉珠(§3.2)+标题(§3.3) 拉回暖琥珀。→ 直接消除最刺眼 AI 味。（✅ 已闭环 · 2026-11-01）
+- **Phase 2（令牌+动效）**：`design-tokens.css` 加 §2 令牌；`useViewEntrance.ts` 错落(§3.4)；全站 `transition` 接缓动族(§6)。（✅ `useViewEntrance` 动效参数已令牌化 · `de479108`）
+- **Phase 3（图标）**：新建 `RoomGlyph.vue`；`room-graph.ts` 字段 `icon→glyph`；Home/DeskSpaces/高优先面板撤 emoji(§3.5)。（✅ 已闭环 · 2026-11-01：RoomGlyph 单点解析层 + 全量接线；业务域 emoji 刻意保留）
+- **Phase 4（皮肤）**：方案2 `.sabbath`、方案3 `skin:'paper'` 房间级开关（§4/§5）。（⏸ 未做）
 
 > 默认激活**方案 1**；方案 2/3 作为可切换皮肤，不阻塞主链路。
