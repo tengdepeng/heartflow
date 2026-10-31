@@ -117,7 +117,11 @@ pub(crate) fn parse_pubdate(raw: &str) -> Option<i64> {
 /// feed 条目（RSS item / Atom entry 归一化后的统一形态）
 #[derive(Debug, Clone, Default)]
 pub struct FeedEntry {
-    /// RSS `<guid>` / Atom `<id>` —— 去重主键来源（对齐 `feed_items.item_id`）
+    /// RSS `<guid>` / Atom `<id>` 的**原值**。
+    ///
+    /// ⚠️ 入库映射：`feed_items.guid` 存本字段；去重主键是
+    ///    `feed_items.item_key` = `sha256(feed_id | 首选键)`，**入库时另算**，
+    ///    不是本字段。本字段为空时由下游用 `link` 等兜底。
     pub item_id: String,
     pub title: String,
     pub link: String,
@@ -651,6 +655,7 @@ mod tests {
         let f = parse_feed(xml).unwrap();
         assert_eq!(f.site_url, "https://site.example/");
     }
+
 
     #[test]
     fn parses_rss_sample() {
