@@ -99,8 +99,8 @@ provide(CRAFT_UI_KEY, ui)
 const { entranceRef, entranceClass, nav, roomData } = ui
 
 const breadcrumb = computed<BreadcrumbItem[]>(() => [
-  { label: '家', icon: '🏠', to: 'home-space' },
-  { label: roomData.value?.name ?? '', icon: roomData.value?.icon },
+  { label: '家', icon: '🏠', to: 'home-space', roomId: 'home-space' },
+  { label: roomData.value?.name ?? '', icon: roomData.value?.icon, roomId: roomData.value?.id },
 ])
 
 function onCrumb(item: BreadcrumbItem) {

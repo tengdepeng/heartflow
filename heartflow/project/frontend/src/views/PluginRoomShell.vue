@@ -9,7 +9,7 @@
     <div class="header-kicker" data-enter>插件贡献房间</div>
 
     <div class="prs-title-row" data-enter>
-      <span class="prs-icon">{{ room?.icon ?? '🧩' }}</span>
+      <RoomGlyph class="prs-icon" :room-id="room?.id" :fallback="room?.icon ?? '🧩'" />
       <h1 class="prs-title">{{ room?.name ?? '插件房间' }}</h1>
     </div>
 

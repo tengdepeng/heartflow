@@ -9,11 +9,11 @@
           class="rh-crumb"
           @click="$emit('navigate', b)"
         >
-          <span v-if="b.icon" class="rh-crumb-icon" aria-hidden="true">{{ b.icon }}</span
+          <span v-if="b.icon" class="rh-crumb-icon" aria-hidden="true"><RoomGlyph v-if="b.roomId" :room-id="b.roomId" :fallback="b.icon" /><template v-else>{{ b.icon }}</template></span
           ><span>{{ b.label }}</span>
         </button>
         <span v-else class="rh-crumb rh-crumb--current"
-          ><span v-if="b.icon" class="rh-crumb-icon" aria-hidden="true">{{ b.icon }}</span
+          ><span v-if="b.icon" class="rh-crumb-icon" aria-hidden="true"><RoomGlyph v-if="b.roomId" :room-id="b.roomId" :fallback="b.icon" /><template v-else>{{ b.icon }}</template></span
           ><span>{{ b.label }}</span></span
         >
         <span v-if="i < breadcrumb.length - 1" class="rh-crumb-sep" aria-hidden="true">›</span>
@@ -50,10 +50,17 @@
 </template>
 
 <script setup lang="ts">
+import RoomGlyph from './RoomGlyph.vue'
 export interface BreadcrumbItem {
   label: string
   to?: string
   icon?: string
+  /**
+   * 超级自定义 · 图标可定制：图标对应的房间 id。
+   * 传入时图标经 RoomGlyph 统一渲染（内置矢量字形优先，icon 作为 emoji 兜底）；
+   * 省略则按普通字符图标渲染。
+   */
+  roomId?: string
 }
 
 withDefaults(

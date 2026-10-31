@@ -1,0 +1,39 @@
+// ============================================================
+// RoomHeader 单测 · 面包屑图标统一渲染
+// ----------------------------------------------------------
+// 超级自定义 · 图标可定制：面包屑项带 roomId 时图标经 RoomGlyph 渲染
+// （内置矢量字形优先，icon 字段作为 emoji 兜底）；不带 roomId 的
+// 普通字符图标保持原样（不套 RoomGlyph，避免查表未命中丢语义）。
+// ============================================================
+import { describe, expect, it } from 'vitest'
+import { mount } from '@vue/test-utils'
+import RoomHeader from '../RoomHeader.vue'
+
+describe('RoomHeader · 面包屑图标', () => {
+  it('带 roomId 的面包屑图标经 RoomGlyph 渲染（内置矢量字形优先）', () => {
+    const w = mount(RoomHeader, {
+      props: {
+        breadcrumb: [{ label: '家', icon: '🏠', to: 'home-space', roomId: 'home-space' }],
+      },
+    })
+    expect(w.find('.rh-crumb-icon .room-glyph').exists()).toBe(true)
+    expect(w.find('.rh-crumb-icon svg.room-glyph__svg').exists()).toBe(true)
+  })
+
+  it('无 roomId 的面包屑图标保持普通字符渲染（不套 RoomGlyph）', () => {
+    const w = mount(RoomHeader, {
+      props: { breadcrumb: [{ label: '任意', icon: '📖' }] },
+    })
+    expect(w.find('.rh-crumb-icon .room-glyph').exists()).toBe(false)
+    expect(w.find('.rh-crumb-icon').text()).toBe('📖')
+  })
+
+  it('当前项（无 to）同样支持 RoomGlyph', () => {
+    const w = mount(RoomHeader, {
+      props: {
+        breadcrumb: [{ label: '匠庐', icon: '🔨', roomId: 'craft' }],
+      },
+    })
+    expect(w.find('.rh-crumb--current .rh-crumb-icon .room-glyph').exists()).toBe(true)
+  })
+})
