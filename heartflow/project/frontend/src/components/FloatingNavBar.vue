@@ -26,6 +26,7 @@
         <RoomGlyph
           class="bar-room-icon"
           :room-id="currentRoom?.id"
+          :custom="currentCustomIcon"
           :fallback="currentRoom?.icon ?? '✦'"
           :size="'1.05em'"
         />
@@ -166,6 +167,7 @@ import { ref, computed, inject, onMounted, onUnmounted, type Ref } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import RoomGlyph from './RoomGlyph.vue'
 import { useRoomNavigation } from '../composables/useRoomNavigation'
+import { useRoomManager } from '../modules/room-manager'
 import { useCanvasRoom } from '../modules/canvas'
 import { useAppearance } from '../modules/customization/useAppearance'
 import { clampNavFloat } from '../modules/customization/floatReanchor'
@@ -176,6 +178,8 @@ defineEmits<{ (e: 'toggle-sidebar'): void }>()
 const router = useRouter()
 const route = useRoute()
 const nav = useRoomNavigation()
+// 房间管理器（模块级单例）——读取用户为房间设定的自定义图标
+const rm = useRoomManager()
 const { state: canvasState, canvasCrystals, toggleLayout: toggleCanvasLayout } = useCanvasRoom()
 const { canvasAlpha, setCanvasAlpha, edgeBarAlpha, barBreathEnabled, barBreathSpeed, navFloatPos, setNavFloatPos } = useAppearance()
 
@@ -315,6 +319,10 @@ function cycleSurface() {
 const astrolabe = inject<{ open: (src?: string) => void }>('astrolabe', { open: () => {} })
 
 const currentRoom = computed(() => nav.currentRoom.value)
+// 超级自定义 · 图标可定制：当前房间若被用户改过图标，浮岛按钮同步显示该图标
+const currentCustomIcon = computed(
+  () => rm.getRoomConfig(nav.currentRoomId.value)?.customIcon ?? null,
+)
 
 // 上下文判定：心流页（'/' 月下抚琴极简沉浸）= true → 仅保留极简三键
 const isFocus = computed(() => route.path === '/')

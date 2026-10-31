@@ -39,7 +39,7 @@
 
       <router-link v-if="node.path" :to="node.path" class="nav-link-row" @click="onNavClick">
         <span v-if="isImageIcon(node.icon)" class="nav-icon nav-icon-img"><img :src="node.icon" :alt="node.name" /></span>
-        <RoomGlyph v-else class="nav-icon" :room-id="node.id" :fallback="node.icon" />
+        <RoomGlyph v-else class="nav-icon" :room-id="node.id" :custom="node.customIcon" :fallback="node.icon" />
         <span class="nav-label">{{ node.name }}</span>
         <span v-if="node.id === 'sanctuary'" class="nav-pill pill-silent">静默</span>
         <span v-else-if="node.id === 'constitution'" class="constitution-foundation-seal">基石</span>
@@ -56,7 +56,7 @@
         @keydown.space.prevent="hasChildren && toggle()"
       >
         <span v-if="isImageIcon(node.icon)" class="nav-icon nav-icon-img"><img :src="node.icon" :alt="node.name" /></span>
-        <RoomGlyph v-else class="nav-icon" :room-id="node.id" :fallback="node.icon" />
+        <RoomGlyph v-else class="nav-icon" :room-id="node.id" :custom="node.customIcon" :fallback="node.icon" />
         <span class="nav-label">{{ node.name }}</span>
         <span v-if="hasChildren && !isOpen" class="nav-child-count">{{ node.children.length }}</span>
         <!-- 空分组占位：分组头必须保留可命中的高度，否则房间被全部移走后
@@ -95,6 +95,8 @@ export interface NavTreeNodeData {
   id: string
   name: string
   icon: string
+  /** 超级自定义 · 图标可定制：用户在房间管理器里为该房间选定的图标（字形） */
+  customIcon?: string | null
   color: string
   path: string
   group: string

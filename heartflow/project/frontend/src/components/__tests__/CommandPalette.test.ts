@@ -123,4 +123,17 @@ describe('CommandPalette 命令面板', () => {
     // 动作条目不应出现图标
     expect(wrapper.findAll('.cp-item').length).toBe(2)
   })
+
+  it('房间条目携带 customIcon 时优先显示用户选定图标（图标可定制生效）', async () => {
+    const withCustom: CommandItem[] = [
+      { id: 'room:home', kind: 'room', label: '心流', roomId: 'home', icon: '🏠', customIcon: '📖', run: vi.fn() },
+    ]
+    const wrapper = mount(CommandPalette, {
+      props: { visible: true, items: withCustom },
+      global: { stubs: { teleport: true } },
+    })
+    const glyph = wrapper.find('.cp-icon.room-glyph')
+    expect(glyph.exists()).toBe(true)
+    expect(glyph.text()).toBe('📖')
+  })
 })

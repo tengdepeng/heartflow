@@ -21,6 +21,11 @@ export interface CommandItem {
   roomId?: string
   /** 房间原 emoji 兜底（无内置矢量字形时显示），可选 */
   icon?: string
+  /**
+   * 超级自定义 · 图标可定制：用户在房间管理器里为该房间选定的图标（字形）。
+   * 传入后命令面板优先显示它，而非内置矢量字形 / 默认 emoji。
+   */
+  customIcon?: string
   /** 选中并回车 / 点击时执行 */
   run: () => void
 }

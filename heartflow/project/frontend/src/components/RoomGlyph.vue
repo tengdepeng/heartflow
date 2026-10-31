@@ -37,6 +37,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { getRoomGlyph, isSvgGlyph } from './roomGlyphs'
+import { isImageIcon } from '../utils/icon'
 
 const props = withDefaults(
   defineProps<{
@@ -49,6 +50,13 @@ const props = withDefaults(
      * 传入时忽略 roomId 查表，便于个别视图强制某字形。
      */
     glyph?: string
+    /**
+     * 用户自定义图标（房间管理器「自定义图标」里选定的字形）。
+     * 优先级**高于内置矢量表** —— 这是「图标可定制」真正生效的通道：
+     * 用户的选择永远压过默认外观。图片型图标（data-uri / url）不由本组件渲染
+     * （会退化到内置字形），由宿主自行走 <img> 分支，见 utils/icon.ts isImageIcon。
+     */
+    custom?: string | null
     /**
      * 矢量字形渲染尺寸（CSS 长度）。
      * 默认 1em —— 即宿主 font-size，与 emoji 兜底的视觉尺寸完全一致（字号由宿主掌控）。
@@ -65,9 +73,11 @@ const props = withDefaults(
   },
 )
 
-// 解析优先级：显式 glyph > 房间覆盖层/内置表 > 无
+// 解析优先级：显式 glyph > 用户自定义 > 运行时覆盖层/内置表 > 房间默认 emoji
+// 用户自定义压过内置表，是「图标可定制」生效的关键（否则用户选了图标却被默认外观盖掉）。
 const resolved = computed<string | undefined>(() => {
   if (props.glyph) return props.glyph
+  if (props.custom && !isImageIcon(props.custom)) return props.custom
   if (props.roomId) {
     const g = getRoomGlyph(props.roomId)
     if (g) return g

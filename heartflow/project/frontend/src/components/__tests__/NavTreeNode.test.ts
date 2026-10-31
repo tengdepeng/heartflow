@@ -15,6 +15,8 @@ interface NavTreeNodeData {
   id: string
   name: string
   icon: string
+  /** 超级自定义 · 图标可定制：房间管理器里选定的图标（字形） */
+  customIcon?: string | null
   color: string
   path: string
   group: string
@@ -53,6 +55,21 @@ function mountNode(node: NavTreeNodeData, expandedIds: string[] = [], draggable 
     },
   })
 }
+
+describe('NavTreeNode · 图标可定制', () => {
+  it('未自定义图标时命中内置矢量字形（默认外观）', () => {
+    const wrapper = mountNode(room('home', '心流', '/', '🏠'))
+    expect(wrapper.find('.nav-icon.room-glyph svg.room-glyph__svg').exists()).toBe(true)
+  })
+
+  it('用户自定义图标优先于内置矢量字形（不再被默认外观盖掉）', () => {
+    const wrapper = mountNode({ ...room('home', '心流', '/', '🏠'), customIcon: '📖' })
+    const glyph = wrapper.find('.nav-icon.room-glyph')
+    expect(glyph.exists()).toBe(true)
+    expect(glyph.text()).toBe('📖')
+    expect(glyph.find('svg.room-glyph__svg').exists()).toBe(false)
+  })
+})
 
 describe('NavTreeNode · 空分组头', () => {
   it('空分组头照常渲染，且带 data-node-id（拖拽落点存在）', () => {

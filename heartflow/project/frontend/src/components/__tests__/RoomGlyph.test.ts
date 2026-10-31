@@ -72,4 +72,21 @@ describe('RoomGlyph', () => {
     expect(root.find('svg.room-glyph__svg').exists()).toBe(true)
     expect(w.find('span.room-glyph > svg').exists()).toBe(true)
   })
+
+  it('用户自定义图标优先于内置矢量字形（图标可定制真正生效）', () => {
+    // home 命中内置矢量表；用户选定 📖 时必须压过默认外观
+    const w = mount(RoomGlyph, { props: { roomId: 'home', custom: '📖' } })
+    expect(w.find('svg').exists()).toBe(false)
+    expect(w.find('.room-glyph--emoji').text()).toBe('📖')
+  })
+
+  it('自定义图标是图片地址时忽略（交由宿主 img 分支），退回内置字形', () => {
+    const w = mount(RoomGlyph, { props: { roomId: 'home', custom: 'data:image/png;base64,AAA' } })
+    expect(w.find('svg.room-glyph__svg').exists()).toBe(true)
+  })
+
+  it('无自定义时仍走内置矢量字形（默认外观不被破坏）', () => {
+    const w = mount(RoomGlyph, { props: { roomId: 'home' } })
+    expect(w.find('svg.room-glyph__svg').exists()).toBe(true)
+  })
 })

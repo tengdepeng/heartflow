@@ -455,6 +455,8 @@ useGlobalFileDrop()
 
 const commandItems = computed<CommandItem[]>(() => {
   const roomPaths = new Set(getAllRooms().map((r) => r.path))
+  // 房间配置（用户自定义图标/名称）一次性建索引，避免逐房 find 造成 O(n²)
+  const cfgById = new Map(rm.getAllRoomConfigs().map((c) => [c.roomId, c]))
   const rooms: CommandItem[] = getAllRooms().map((r) => ({
     id: 'room:' + r.id,
     kind: 'room',
@@ -463,6 +465,7 @@ const commandItems = computed<CommandItem[]>(() => {
     hint: r.path,
     roomId: r.id,
     icon: r.icon,
+    customIcon: cfgById.get(r.id)?.customIcon ?? undefined,
     run: () => safePush(router, r.path),
   }))
   const pages: CommandItem[] = router
@@ -1365,6 +1368,8 @@ interface NavNode {
   id: string
   name: string
   icon: string
+  /** 超级自定义 · 图标可定制：用户在房间管理器里为该房间选定的图标（字形），为空表示用默认 */
+  customIcon?: string | null
   color: string
   path: string
   group: string
@@ -1538,6 +1543,7 @@ function roomToNode(r: RoomNode): NavNode {
     id: r.id,
     name: cfg?.customName ?? r.name,
     icon: cfg?.customIcon ?? r.icon,
+    customIcon: cfg?.customIcon ?? null,
     color: cfg?.customColor ?? r.color,
     path: r.path,
     group: r.group,

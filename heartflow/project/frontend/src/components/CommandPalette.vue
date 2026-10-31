@@ -180,6 +180,7 @@ function onSelect(item: CommandItem) {
                 v-if="item.kind === 'room' && item.roomId"
                 class="cp-icon"
                 :room-id="item.roomId"
+                :custom="item.customIcon"
                 :fallback="item.icon"
               />
               <span class="cp-kind" :data-kind="item.kind">{{ KIND_LABEL[item.kind] }}</span>
