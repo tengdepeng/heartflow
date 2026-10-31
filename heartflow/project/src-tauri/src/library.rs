@@ -153,6 +153,15 @@ CREATE INDEX IF NOT EXISTS idx_anno_article ON article_annotations(article_id, s
 ///
 /// ⚠️ IPC 通道禁止 DDL（见 sql_guard.rs 拦截 CREATE/ALTER/DROP），
 ///    建表只能走 Rust 侧 `migrate()`，绝不能让前端调 `cmd_sqlite_exec` 建表。
+///
+/// ⚠️ **本段 DDL 的书写规约（扩展本段时务必遵守）**：
+///    1. 列定义后面**紧跟表级 CHECK 约束**时，该列定义结尾**不可带逗号**
+///       —— 否则 SQLite 会把 `CHECK (...)` 当成下一列的起点，报
+///       `near "<下一列名>": syntax error` ⇒ 整段 DDL 执行失败 ⇒ 建表失败
+///       ⇒ 应用打不开自己的库。正确写法见下方 `content_source` / `fetch_state` 两列。
+///    2. 其余列之间用逗号分隔是正常的；仅「列定义 + 紧跟 CHECK」这一处不能带逗号。
+///    3. `lib_schema_v3_ddl_is_executable_sql` 单测会**直接执行整段 DDL**，
+///       上面这类笔误一改错立刻测试变红 ⇒ 扩展 DDL 后请跑一次该测试。
 pub const LIB_SCHEMA_V3: &str = r#"
 -- v3：订阅源自动跟进（T13）
 -- ⚠️ source_kind 不动：CHECK 约束写死在建表语句里，SQLite 不支持
@@ -2433,7 +2442,7 @@ mod tests {
         let v: u32 = conn
             .query_row("PRAGMA user_version", [], |r| r.get(0))
             .unwrap();
-        assert_eq!(v, 3);
+        assert_eq!(v, CURRENT_SCHEMA_VERSION);
         for t in [
             "articles",
             "collections",
@@ -2494,14 +2503,14 @@ mod tests {
         let v: u32 = conn
             .query_row("PRAGMA user_version", [], |r| r.get(0))
             .unwrap();
-        assert_eq!(v, 2);
+        assert_eq!(v, 2, "崩溃窗口：user_version 仍应是 v2");
 
         // 重跑必须成功（不能撞 duplicate column name）
         migrate(&conn).unwrap();
         let v2: u32 = conn
             .query_row("PRAGMA user_version", [], |r| r.get(0))
             .unwrap();
-        assert_eq!(v2, 3, "重跑应把 user_version 推到 3");
+        assert_eq!(v2, CURRENT_SCHEMA_VERSION, "重跑应把 user_version 推到最新版本");
         // 列没被重复添加
         for col in ["feed_id", "feed_item_id"] {
             let n: i64 = conn
@@ -2604,7 +2613,6 @@ mod tests {
             .query_row("PRAGMA user_version", [], |r| r.get(0))
             .unwrap();
         assert_eq!(v, CURRENT_SCHEMA_VERSION, "user_version 应为 3");
-        assert_eq!(CURRENT_SCHEMA_VERSION, 3);
 
         // 两张新表各存在一次
         assert_eq!(master_count(&conn, "table", "feeds"), 1, "feeds 表应存在");
@@ -2640,7 +2648,7 @@ mod tests {
         let v2: u32 = conn
             .query_row("PRAGMA user_version", [], |r| r.get(0))
             .unwrap();
-        assert_eq!(v2, 3, "重复迁移 user_version 不应变化");
+        assert_eq!(v2, CURRENT_SCHEMA_VERSION, "重复迁移 user_version 不应变化");
         for (kind, name) in [
             ("table", "feeds"),
             ("table", "feed_items"),
@@ -2728,7 +2736,7 @@ mod tests {
         let v: u32 = conn
             .query_row("PRAGMA user_version", [], |r| r.get(0))
             .unwrap();
-        assert_eq!(v, 2);
+        assert_eq!(v, 2, "老库初始 user_version 应为 2");
         assert_eq!(master_count(&conn, "table", "feeds"), 0);
         assert_eq!(master_count(&conn, "table", "feed_items"), 0);
 
@@ -2746,7 +2754,7 @@ mod tests {
         let v2: u32 = conn
             .query_row("PRAGMA user_version", [], |r| r.get(0))
             .unwrap();
-        assert_eq!(v2, 3, "user_version 应从 2 升到 3");
+        assert_eq!(v2, CURRENT_SCHEMA_VERSION, "user_version 应从 2 升到 3");
         assert_eq!(master_count(&conn, "table", "feeds"), 1, "feeds 表应新建");
         assert_eq!(
             master_count(&conn, "table", "feed_items"),
@@ -2783,7 +2791,7 @@ mod tests {
         let v3: u32 = conn
             .query_row("PRAGMA user_version", [], |r| r.get(0))
             .unwrap();
-        assert_eq!(v3, 3);
+        assert_eq!(v3, CURRENT_SCHEMA_VERSION, "再迁移一次 user_version 不应变化");
     }
 
     #[test]
