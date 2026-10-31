@@ -848,6 +848,8 @@ pub fn run() {
             library::cmd_lib_add_annotation,
             library::cmd_lib_update_annotation,
             library::cmd_lib_delete_annotation,
+            // 书架式文章收藏：文章标签（存 metadata_json.tags，不建标签表）
+            library::cmd_lib_set_article_tags,
             // 书架式文章收藏：库内容打包 / 还原（zip bundle，含正文与离线图）
             library_bundle::cmd_lib_export_bundle,
             library_bundle::cmd_lib_import_bundle,

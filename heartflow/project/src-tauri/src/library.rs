@@ -1358,6 +1358,59 @@ pub fn cmd_lib_delete_annotation(app: AppHandle, id: String) -> Result<(), Strin
     delete_annotation_json(conn, &id)
 }
 
+// ---- 文章标签（写入 metadata_json.tags，不建 tags 表） ----
+
+/// 设置文章标签：去空白、去重、保持顺序。
+/// 刻意不建 tags 表（架构 §B）：为后续「个人知识库底座」预留——等标签需要
+/// 反向查询/统计时再裂表，届时 metadata_json 里的数据可直接回填。
+fn set_article_tags_json(
+    conn: &Connection,
+    article_id: &str,
+    tags_json: &str,
+) -> Result<(), String> {
+    let raw: Vec<String> =
+        serde_json::from_str(tags_json).map_err(|e| format!("标签参数解析失败：{e}"))?;
+    let mut seen = std::collections::HashSet::new();
+    let mut list: Vec<String> = Vec::new();
+    for t in raw {
+        let t = t.trim().to_string();
+        if t.is_empty() || !seen.insert(t.clone()) {
+            continue;
+        }
+        list.push(t);
+    }
+    let old: String = conn
+        .query_row(
+            "SELECT metadata_json FROM articles WHERE id = ?1",
+            params![article_id],
+            |r| r.get(0),
+        )
+        .map_err(|_| "文章不存在".to_string())?;
+    let mut meta: serde_json::Value =
+        serde_json::from_str(&old).unwrap_or_else(|_| serde_json::json!({}));
+    if !meta.is_object() {
+        meta = serde_json::json!({});
+    }
+    meta["tags"] = serde_json::json!(list);
+    conn.execute(
+        "UPDATE articles SET metadata_json = ?1, updated_at = ?2 WHERE id = ?3",
+        params![meta.to_string(), now_ms(), article_id],
+    )
+    .map_err(|e| e.to_string())?;
+    Ok(())
+}
+
+#[tauri::command]
+pub fn cmd_lib_set_article_tags(
+    app: AppHandle,
+    article_id: String,
+    tags: String,
+) -> Result<(), String> {
+    let guard = crate::storage::get_conn(&app)?;
+    let conn = crate::storage::conn_of(&guard)?;
+    set_article_tags_json(conn, &article_id, &tags)
+}
+
 // ============================================================
 // 正文文件读写（离线缓存落盘位置：<app_data_dir>/library/）
 // 正文不塞进 SQLite（架构 §A3）：SQLite 只存相对路径，
@@ -1597,6 +1650,44 @@ mod tests {
         conn.execute_batch("PRAGMA foreign_keys=ON;").unwrap();
         migrate(&conn).unwrap();
         conn
+    }
+
+    #[test]
+    fn set_article_tags_normalizes_and_writes_metadata() {
+        let conn = mem();
+        conn.execute(
+            "INSERT INTO articles(id, source_kind, title, created_at, updated_at) VALUES('a1','web','测试',0,0)",
+            [],
+        )
+        .unwrap();
+
+        // 去空白 + 去重 + 保序
+        set_article_tags_json(&conn, "a1", r#"["设计"," 设计 ","","产品","设计"]"#).unwrap();
+        let raw: String = conn
+            .query_row(
+                "SELECT metadata_json FROM articles WHERE id = 'a1'",
+                [],
+                |r| r.get(0),
+            )
+            .unwrap();
+        let v: serde_json::Value = serde_json::from_str(&raw).unwrap();
+        assert_eq!(v["tags"], serde_json::json!(["设计", "产品"]));
+
+        // 覆盖写（不残留旧标签）
+        set_article_tags_json(&conn, "a1", r#"["读书"]"#).unwrap();
+        let raw2: String = conn
+            .query_row(
+                "SELECT metadata_json FROM articles WHERE id = 'a1'",
+                [],
+                |r| r.get(0),
+            )
+            .unwrap();
+        let v2: serde_json::Value = serde_json::from_str(&raw2).unwrap();
+        assert_eq!(v2["tags"], serde_json::json!(["读书"]));
+
+        // 非法参数 / 文章不存在 → 报错
+        assert!(set_article_tags_json(&conn, "a1", "不是JSON").is_err());
+        assert!(set_article_tags_json(&conn, "nope", r#"["x"]"#).is_err());
     }
 
     #[test]
