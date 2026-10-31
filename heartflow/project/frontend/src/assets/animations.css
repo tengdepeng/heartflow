@@ -301,10 +301,12 @@
 
 .view-entrance > [data-enter] {
   opacity: 0;
-  transform: translateY(16px);
-  /* 宪法视觉接线：--hf-animate-speed（默认1，启用0.9更从容）以除法缩放全局入场时长 */
-  transition: opacity calc(calc(var(--hf-motion-2xl) + 100ms) / var(--hf-animate-speed, 1)) var(--hf-ease-smooth),
-              transform calc(calc(var(--hf-motion-2xl) + 100ms) / var(--hf-animate-speed, 1)) var(--hf-ease-smooth);
+  /* G3：位移距离开放为令牌（默认 16px），可在「设计令牌」面板按三层作用域调整 */
+  transform: translateY(var(--hf-enter-distance, 16px));
+  /* 宪法视觉接线：--hf-animate-speed（默认1，启用0.9更从容）以除法缩放全局入场时长；
+     入场时长亦开放为令牌 --hf-enter-duration（默认 500ms，即原 --hf-motion-2xl+100ms） */
+  transition: opacity calc(var(--hf-enter-duration, 500ms) / var(--hf-animate-speed, 1)) var(--hf-ease-smooth),
+              transform calc(var(--hf-enter-duration, 500ms) / var(--hf-animate-speed, 1)) var(--hf-ease-smooth);
   transition-delay: calc((var(--enter-delay) + 0ms) / var(--hf-animate-speed, 1));
 }
 
@@ -314,14 +316,30 @@
   transform: none;
 }
 
+/* G3：分段间隔开放为令牌 --hf-enter-stagger（默认 60ms），第 n 段延迟 = (n-1) × 间隔，
+   在「设计令牌」面板调整即时生效（覆盖全部 172 处 data-enter 视图，无需逐视图改造）。 */
 .view-entrance.enter-to > [data-enter]:nth-child(1) { transition-delay: calc((var(--enter-delay) + 0ms) / var(--hf-animate-speed, 1)); }
-.view-entrance.enter-to > [data-enter]:nth-child(2) { transition-delay: calc((var(--enter-delay) + 60ms) / var(--hf-animate-speed, 1)); }
-.view-entrance.enter-to > [data-enter]:nth-child(3) { transition-delay: calc((var(--enter-delay) + 120ms) / var(--hf-animate-speed, 1)); }
-.view-entrance.enter-to > [data-enter]:nth-child(4) { transition-delay: calc((var(--enter-delay) + 180ms) / var(--hf-animate-speed, 1)); }
-.view-entrance.enter-to > [data-enter]:nth-child(5) { transition-delay: calc((var(--enter-delay) + 240ms) / var(--hf-animate-speed, 1)); }
-.view-entrance.enter-to > [data-enter]:nth-child(6) { transition-delay: calc((var(--enter-delay) + 300ms) / var(--hf-animate-speed, 1)); }
-.view-entrance.enter-to > [data-enter]:nth-child(7) { transition-delay: calc((var(--enter-delay) + 360ms) / var(--hf-animate-speed, 1)); }
-.view-entrance.enter-to > [data-enter]:nth-child(8) { transition-delay: calc((var(--enter-delay) + 420ms) / var(--hf-animate-speed, 1)); }
+.view-entrance.enter-to > [data-enter]:nth-child(2) { transition-delay: calc((var(--enter-delay) + (var(--hf-enter-stagger, 60ms) * 1)) / var(--hf-animate-speed, 1)); }
+.view-entrance.enter-to > [data-enter]:nth-child(3) { transition-delay: calc((var(--enter-delay) + (var(--hf-enter-stagger, 60ms) * 2)) / var(--hf-animate-speed, 1)); }
+.view-entrance.enter-to > [data-enter]:nth-child(4) { transition-delay: calc((var(--enter-delay) + (var(--hf-enter-stagger, 60ms) * 3)) / var(--hf-animate-speed, 1)); }
+.view-entrance.enter-to > [data-enter]:nth-child(5) { transition-delay: calc((var(--enter-delay) + (var(--hf-enter-stagger, 60ms) * 4)) / var(--hf-animate-speed, 1)); }
+.view-entrance.enter-to > [data-enter]:nth-child(6) { transition-delay: calc((var(--enter-delay) + (var(--hf-enter-stagger, 60ms) * 5)) / var(--hf-animate-speed, 1)); }
+.view-entrance.enter-to > [data-enter]:nth-child(7) { transition-delay: calc((var(--enter-delay) + (var(--hf-enter-stagger, 60ms) * 6)) / var(--hf-animate-speed, 1)); }
+.view-entrance.enter-to > [data-enter]:nth-child(8) { transition-delay: calc((var(--enter-delay) + (var(--hf-enter-stagger, 60ms) * 7)) / var(--hf-animate-speed, 1)); }
+
+/* 无障碍：系统开启「减少动态效果」时，入场直接到位（零位移/零延迟/零过渡），
+   不再有位移与错峰浮现。与宪法「零强制 · 可关」一致，亦避免前庭敏感用户不适。 */
+@media (prefers-reduced-motion: reduce) {
+  .view-entrance > [data-enter],
+  .view-entrance.enter-to > [data-enter] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .view-entrance.enter-to > [data-enter].enter-float {
+    animation: none;
+  }
+}
 
 /* 空闲 / 应用切后台时暂停常驻装饰动画：降低功耗，避免屏幕长期 120Hz 满帧重绘
    引发系统省电策略介入、进而产生观感闪动。由 useChromeAutoHide 挂载 html.idle-anim。

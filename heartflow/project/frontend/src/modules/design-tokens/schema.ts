@@ -137,6 +137,15 @@ export const TOKEN_DEFS: TokenDef[] = [
   { group: 'motion', key: '2xl', varName: '--hf-duration-2xl', label: '动效 · 2xl', default: 400, unit: 'ms' },
   { group: 'motion', key: '3xl', varName: '--hf-duration-3xl', label: '动效 · 3xl', default: 600, unit: 'ms', max: 5000 },
 
+  // ---- 视图入场（data-enter 分段入场）专属刻度 · 用户可调（超级自定义 · G3）----
+  // 此前位移距离 / 分段间隔硬编码于 animations.css（translateY(16px) / 60ms 等距），
+  // 用户改主题、布局、速度都动不了「入场节奏」→ 第2条消费层断点。
+  // 开放为令牌后，可在「设计令牌」面板按 全局 / 分组 / 房间 三层作用域调整、即时生效。
+  // 时长沿用 --hf-animate-speed（宪法速度条款）合成，不另立倍率，避免双源漂移。
+  { group: 'motion', key: 'enterDist', varName: '--hf-enter-distance', label: '入场 · 位移距离', default: 16, unit: 'px' },
+  { group: 'motion', key: 'enterStagger', varName: '--hf-enter-stagger', label: '入场 · 分段间隔', default: 60, unit: 'ms', max: 5000 },
+  { group: 'motion', key: 'enterDur', varName: '--hf-enter-duration', label: '入场 · 时长', default: 500, unit: 'ms', max: 5000 },
+
   // ---- 字重（font-weight）· 无单位 ----
   // 治理前全仓约 2290 处数值字重（600 独占约 1165 处、500 约 636、700 约 241）。
   // 档位取 CSS 标准关键字数值 200-800；命名用 CSS 关键字（thin/light/regular/

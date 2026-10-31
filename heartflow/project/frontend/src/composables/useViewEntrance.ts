@@ -56,8 +56,14 @@ export function useViewEntrance(options: EntranceOptions = {}) {
   /** 注入路由过渡完成状态（由 App.vue 提供） */
   const routeTransitionDone = inject(ROUTE_TRANSITION_DONE_KEY, null)
 
+  // 无障碍：系统开启「减少动态效果」时，入场立即到位（与 animations.css
+  // 的 prefers-reduced-motion 块双保险，避免任何位移/错峰闪现）。
+  const prefersReducedMotion = (): boolean =>
+    typeof window !== 'undefined' && typeof window.matchMedia === 'function'
+      && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
   function triggerEntrance() {
-    if (!enabled) {
+    if (!enabled || prefersReducedMotion()) {
       entranceClass.value = 'enter-to'
       entered.value = true
       return
