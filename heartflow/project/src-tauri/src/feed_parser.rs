@@ -656,7 +656,6 @@ mod tests {
         assert_eq!(f.site_url, "https://site.example/");
     }
 
-
     #[test]
     fn parses_rss_sample() {
         let f = parse_feed(RSS_SAMPLE).unwrap();
