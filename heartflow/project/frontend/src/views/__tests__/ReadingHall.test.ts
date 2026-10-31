@@ -60,6 +60,15 @@ async function getWrapper() {
   })
 }
 
+/** 按 label 文本查找 tab 按钮并点击，避免依赖硬编码索引（新 tab 插入时不会断） */
+async function clickTabByLabel(wrapper: any, label: string) {
+  const tabs = wrapper.findAll('.rh-tab')
+  const tab = tabs.find((t: any) => t.text().includes(label))
+  if (!tab) throw new Error(`未找到 label 含 "${label}" 的 tab，当前共 ${tabs.length} 个`)
+  await tab.trigger('click')
+  await wrapper.vm.$nextTick()
+}
+
 describe('ReadingHall 阅览殿', () => {
   beforeEach(() => {
     vi.clearAllMocks()
@@ -80,62 +89,53 @@ describe('ReadingHall 阅览殿', () => {
     expect(wrapper.text()).toContain('结晶数')
   })
 
-  it('显示十三个标签页（书卷/摘录集/回顾/待读箱/人生之书/书架/日历/金句/报告/叙事/成书/读书便签/速度·洞察）', async () => {
+  it('显示十四个标签页（书卷/摘录集/回顾/待读箱/人生之书/书架/藏书阁/日历/金句/报告/叙事/成书/读书便签/速度·洞察）', async () => {
     const wrapper = await getWrapper()
     const tabs = wrapper.findAll('.rh-tab')
-    expect(tabs.length).toBe(13)
+    expect(tabs.length).toBe(14)
     expect(tabs[0].text()).toContain('书卷')
     expect(tabs[1].text()).toContain('摘录集')
     expect(tabs[2].text()).toContain('回顾')
     expect(tabs[3].text()).toContain('待读箱')
     expect(tabs[4].text()).toContain('人生之书')
     expect(tabs[5].text()).toContain('书架')
-    expect(tabs[6].text()).toContain('日历')
-    expect(tabs[7].text()).toContain('金句')
-    expect(tabs[8].text()).toContain('报告')
-    expect(tabs[9].text()).toContain('叙事')
-    expect(tabs[10].text()).toContain('成书')
-    expect(tabs[11].text()).toContain('读书便签')
-    expect(tabs[12].text()).toContain('速度·洞察')
+    expect(tabs[6].text()).toContain('藏书阁')
+    expect(tabs[7].text()).toContain('日历')
+    expect(tabs[8].text()).toContain('金句')
+    expect(tabs[9].text()).toContain('报告')
+    expect(tabs[10].text()).toContain('叙事')
+    expect(tabs[11].text()).toContain('成书')
+    expect(tabs[12].text()).toContain('读书便签')
+    expect(tabs[13].text()).toContain('速度·洞察')
   })
 
   it('挂载可翻阅成书面板 FlipBookPanel', async () => {
     const wrapper = await getWrapper()
-    const tabs = wrapper.findAll('.rh-tab')
-    await tabs[10].trigger('click') // 成书
-    await wrapper.vm.$nextTick()
+    await clickTabByLabel(wrapper, '成书')
     expect(wrapper.find('flip-book-panel-stub').exists()).toBe(true)
   })
 
   it('挂载读书便签面板 ReadingMemoPanel', async () => {
     const wrapper = await getWrapper()
-    const tabs = wrapper.findAll('.rh-tab')
-    await tabs[11].trigger('click') // 读书便签
-    await wrapper.vm.$nextTick()
+    await clickTabByLabel(wrapper, '读书便签')
     expect(wrapper.find('reading-memo-panel-stub').exists()).toBe(true)
   })
 
   it('挂载年度叙事面板 ReadingNarrativePanel', async () => {
     const wrapper = await getWrapper()
-    const tabs = wrapper.findAll('.rh-tab')
-    await tabs[9].trigger('click') // 叙事
-    await wrapper.vm.$nextTick()
+    await clickTabByLabel(wrapper, '叙事')
     expect(wrapper.find('reading-narrative-panel-stub').exists()).toBe(true)
   })
 
   it('挂载待读箱面板 ReadingInboxPanel', async () => {
     const wrapper = await getWrapper()
-    const tabs = wrapper.findAll('.rh-tab')
-    await tabs[3].trigger('click') // 待读箱
-    await wrapper.vm.$nextTick()
+    await clickTabByLabel(wrapper, '待读箱')
     expect(wrapper.find('reading-inbox-panel-stub').exists()).toBe(true)
   })
 
   it('挂载人生之书面板 LifeBookPanel', async () => {
     const wrapper = await getWrapper()
-    const tabs = wrapper.findAll('.rh-tab')
-    await tabs[4].trigger('click') // 人生之书
-    await wrapper.vm.$nextTick()
+    await clickTabByLabel(wrapper, '人生之书')
     expect(wrapper.find('life-book-panel-stub').exists()).toBe(true)
   })
 
@@ -173,16 +173,13 @@ describe('ReadingHall 阅览殿', () => {
 
   it('摘录集标签显示空状态', async () => {
     const wrapper = await getWrapper()
-    const tabs = wrapper.findAll('.rh-tab')
-    await tabs[1].trigger('click')
-    await wrapper.vm.$nextTick()
+    await clickTabByLabel(wrapper, '摘录集')
     expect(wrapper.findComponent({ name: 'EmptyState' }).exists()).toBe(true)
   })
 
   it('回顾标签显示统计', async () => {
     const wrapper = await getWrapper()
-    const tabs = wrapper.findAll('.rh-tab')
-    await tabs[2].trigger('click')
+    await clickTabByLabel(wrapper, '回顾')
     expect(wrapper.text()).toContain('笔记数')
     expect(wrapper.text()).toContain('情绪记录数')
   })
