@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import RoomGlyph from './RoomGlyph.vue'
 /**
  * 外观定制 · 设计令牌面板
  * ------------------------------------------------------------
@@ -275,7 +276,7 @@ function roomGroups(roomId: string): string[] {
               :checked="isInGroup(activeGroupId, r.id)"
               @change="toggleGroupRoom(activeGroupId, r.id)"
             />
-            <span class="dt-room-icon">{{ r.icon }}</span>
+            <RoomGlyph class="dt-room-icon" :room-id="r.id" :fallback="r.icon" />
             <span class="dt-room-name">{{ r.name }}</span>
           </label>
         </div>

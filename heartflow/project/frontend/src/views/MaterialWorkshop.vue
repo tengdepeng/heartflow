@@ -467,7 +467,7 @@
         >
           <div class="room-override-head">
             <div class="room-override-id">
-              <span class="room-override-icon">{{ room.icon }}</span>
+              <RoomGlyph class="room-override-icon" :room-id="room.id" :fallback="room.icon" />
               <span class="room-override-name">{{ room.name }}</span>
             </div>
             <button
@@ -590,6 +590,7 @@
 </template>
 
 <script setup lang="ts">
+import RoomGlyph from '../components/RoomGlyph.vue'
 import { computed, ref, reactive } from 'vue'
 import { getRoom, getAllRooms } from '../engine/room-graph'
 import { useRoomNavigation } from '../composables/useRoomNavigation'

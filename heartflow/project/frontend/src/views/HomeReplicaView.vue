@@ -8,7 +8,7 @@
       <aside class="hr-rooms">
         <!-- 当前房间信息 -->
         <div class="hr-rooms__current">
-          <span class="hr-rooms__current-icon">{{ currentRoomInfo?.icon }}</span>
+          <RoomGlyph class="hr-rooms__current-icon" :room-id="currentRoomId" :fallback="currentRoomInfo?.icon" />
           <div class="hr-rooms__current-text">
             <h2 class="hr-rooms__title">{{ currentRoomInfo?.name }}</h2>
             <p class="hr-rooms__desc">{{ currentRoomInfo?.description }}</p>
@@ -34,7 +34,7 @@
             :class="{ active: r.id === currentRoomId }"
             @click="onRoomClick(r.id)"
           >
-            <span class="hr-rooms__item-icon">{{ r.icon }}</span>
+            <RoomGlyph class="hr-rooms__item-icon" :room-id="r.id" :fallback="r.icon" />
             <span class="hr-rooms__item-name">{{ r.name }}</span>
             <span class="hr-rooms__item-dot" :style="{ background: r.color }"></span>
           </li>
@@ -105,6 +105,7 @@
 </template>
 
 <script setup lang="ts">
+import RoomGlyph from '../components/RoomGlyph.vue'
 import { onMounted, onUnmounted, ref, computed, nextTick } from 'vue'
 import { useViewEntrance } from '../composables/useViewEntrance'
 import {

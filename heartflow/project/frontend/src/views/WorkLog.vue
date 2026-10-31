@@ -337,7 +337,7 @@
           @keydown.enter.prevent="navigateToRoom(room.key)"
           @keydown.space.prevent="navigateToRoom(room.key)"
         >
-          <span class="wl-cross-icon">{{ room.icon }}</span>
+          <RoomGlyph class="wl-cross-icon" :room-id="room.key" :fallback="room.icon" />
           <span class="wl-cross-value">{{ room.value }}</span>
           <span class="wl-cross-name">{{ room.name }}</span>
           <span class="wl-cross-label">{{ room.label }}</span>
@@ -449,6 +449,7 @@
 </template>
 
 <script setup lang="ts">
+import RoomGlyph from '../components/RoomGlyph.vue'
 import RoomLayout from '../components/RoomLayout.vue'
 import { ref, computed, onMounted } from 'vue'
 import { getLocalDateKey, getLocalMonthKey } from '../utils/time'

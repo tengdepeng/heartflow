@@ -33,7 +33,7 @@
             @click="selectRoom(room.id)"
             :title="room.description"
           >
-            <span class="room-icon">{{ room.icon }}</span>
+            <RoomGlyph class="room-icon" :room-id="room.id" :fallback="room.icon" />
             <span class="room-name">{{ room.name }}</span>
             <span class="room-dot"></span>
             <span
@@ -69,6 +69,7 @@
 </template>
 
 <script setup lang="ts">
+import RoomGlyph from '../../components/RoomGlyph.vue'
 import { ref, computed } from 'vue'
 import { HOME_ROOMS, DEFAULT_HOME_ROOM, getHomeRoom } from './rooms'
 import type { HomeRoom } from './rooms'

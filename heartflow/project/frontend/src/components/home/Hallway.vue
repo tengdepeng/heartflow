@@ -42,7 +42,7 @@
           <div class="door-glow" :class="{ 'door-glow--lit': room.id === currentRoomId }"></div>
         </div>
         <div class="door-icon-wrapper">
-          <span class="door-icon">{{ room.icon }}</span>
+          <RoomGlyph class="door-icon" :room-id="room.id" :fallback="room.icon" />
         </div>
         <div class="door-label">{{ room.name }}</div>
         <div
@@ -63,6 +63,7 @@
 </template>
 
 <script setup lang="ts">
+import RoomGlyph from '../RoomGlyph.vue'
 import { useRoomActivity } from '../../modules/home/useRoomActivity'
 defineProps<{
   currentRoomId: string

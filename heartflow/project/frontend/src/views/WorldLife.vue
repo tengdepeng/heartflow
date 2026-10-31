@@ -29,12 +29,12 @@
       <template #breadcrumb>
         <div class="breadcrumb-row">
           <button class="breadcrumb-link" @click="nav.enterRoom('home-space')">
-            <span class="breadcrumb-home-icon">🏠</span>
+            <RoomGlyph class="breadcrumb-home-icon" room-id="home-space" fallback="🏠" />
             <span>家</span>
           </button>
           <span class="breadcrumb-sep">›</span>
           <span class="breadcrumb-link current">
-            <span class="breadcrumb-icon">{{ roomData?.icon }}</span>
+            <RoomGlyph class="breadcrumb-icon" room-id="world-life" :fallback="roomData?.icon" />
             <span>{{ roomData?.name }}</span>
           </span>
         </div>
@@ -192,6 +192,7 @@
 </template>
 
 <script setup lang="ts">
+import RoomGlyph from '../components/RoomGlyph.vue'
 import { computed, onMounted, onUnmounted } from 'vue'
 import { useViewEntrance } from '../composables/useViewEntrance'
 import { useRoomNavigation } from '../composables/useRoomNavigation'

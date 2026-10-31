@@ -46,7 +46,7 @@
           role="link"
           @click="go(r.path)"
         >
-          <span class="prs-adj-icon">{{ r.icon }}</span>
+          <RoomGlyph class="prs-adj-icon" :room-id="r.id" :fallback="r.icon" />
           <span>{{ r.name }}</span>
         </button>
       </div>
@@ -60,6 +60,7 @@
 </template>
 
 <script setup lang="ts">
+import RoomGlyph from '../components/RoomGlyph.vue'
 import { computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { getRoom, getAdjacentRooms } from '../engine/room-graph'

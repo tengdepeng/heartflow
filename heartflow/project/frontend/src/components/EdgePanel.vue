@@ -27,7 +27,7 @@
                 class="adjacent-room-btn"
                 @click="goToRoom(room.id)"
               >
-                <span class="adjacent-icon">{{ room.icon }}</span>
+                <RoomGlyph class="adjacent-icon" :room-id="room.id" :fallback="room.icon" />
                 <div class="adjacent-info">
                   <span class="adjacent-name">{{ room.name }}</span>
                   <span class="adjacent-desc">{{ room.description }}</span>
@@ -77,6 +77,7 @@
 </template>
 
 <script setup lang="ts">
+import RoomGlyph from './RoomGlyph.vue'
 import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
 import { useRoomNavigation, navigateToRoom } from '../composables/useRoomNavigation'
 import { useTimer } from '../resonance/bridges/timer'
