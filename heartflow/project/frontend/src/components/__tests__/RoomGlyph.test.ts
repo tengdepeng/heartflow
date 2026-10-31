@@ -10,6 +10,7 @@ import { describe, expect, it, afterEach } from 'vitest'
 import { mount } from '@vue/test-utils'
 import RoomGlyph from '../RoomGlyph.vue'
 import { setRoomGlyphOverride, clearRoomGlyphOverride } from '../roomGlyphs'
+import { useRoomManager } from '../../modules/room-manager'
 
 afterEach(() => {
   clearRoomGlyphOverride('__test_room__')
@@ -88,5 +89,40 @@ describe('RoomGlyph', () => {
   it('无自定义时仍走内置矢量字形（默认外观不被破坏）', () => {
     const w = mount(RoomGlyph, { props: { roomId: 'home' } })
     expect(w.find('svg.room-glyph__svg').exists()).toBe(true)
+  })
+
+  // ---- 2026-11-01 补强：仅传 roomId 的表面（面包屑/相邻房/星盘/门厅/收藏阁…）也须继承用户自定义图标 ----
+  describe('按 roomId 自动读取用户自定义图标（多端生效兜底）', () => {
+    const RID = 'home'
+    afterEach(() => {
+      useRoomManager().updateRoomConfig(RID, { customIcon: null })
+    })
+
+    it('仅传 roomId、不传 custom 时，自动继承用户在房间管理器选的自定义图标', () => {
+      useRoomManager().updateRoomConfig(RID, { customIcon: '🪐' })
+      const w = mount(RoomGlyph, { props: { roomId: RID } })
+      // home 命中内置矢量字形；设了自定义图标后应渲染 emoji 而非 SVG（覆盖内置表）
+      expect(w.find('svg').exists()).toBe(false)
+      expect(w.find('.room-glyph--emoji').text()).toBe('🪐')
+    })
+
+    it('显式 custom 仍优先于按 roomId 自动读取', () => {
+      useRoomManager().updateRoomConfig(RID, { customIcon: '🪐' })
+      const w = mount(RoomGlyph, { props: { roomId: RID, custom: '🔮' } })
+      expect(w.find('.room-glyph--emoji').text()).toBe('🔮')
+    })
+
+    it('自定义图标为图片地址时忽略，退回内置矢量字形', () => {
+      useRoomManager().updateRoomConfig(RID, { customIcon: 'data:image/png;base64,AAA' })
+      const w = mount(RoomGlyph, { props: { roomId: RID } })
+      expect(w.find('svg.room-glyph__svg').exists()).toBe(true)
+    })
+
+    it('自定义图标清空后回到内置矢量字形', () => {
+      useRoomManager().updateRoomConfig(RID, { customIcon: '🪐' })
+      expect(mount(RoomGlyph, { props: { roomId: RID } }).find('.room-glyph--emoji').exists()).toBe(true)
+      useRoomManager().updateRoomConfig(RID, { customIcon: null })
+      expect(mount(RoomGlyph, { props: { roomId: RID } }).find('svg.room-glyph__svg').exists()).toBe(true)
+    })
   })
 })
