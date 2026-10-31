@@ -28,6 +28,11 @@ export interface DeskItem {
   id: string
   name: string
   icon: string
+  /**
+   * 超级自定义 · 图标可定制：用户在房间管理器里为该房间选定的图标（字形）。
+   * 仅 kind==='room' 有值；渲染时优先于内置矢量字形。
+   */
+  customIcon?: string | null
   color: string
   /** 房间路由路径；系统应用无此项 */
   path?: string

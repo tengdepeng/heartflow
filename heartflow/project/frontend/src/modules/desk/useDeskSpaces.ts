@@ -63,6 +63,7 @@ export function useDeskSpaces() {
       id: r.id,
       name: cfg?.customName || r.name,
       icon: cfg?.customIcon || r.icon,
+      customIcon: cfg?.customIcon ?? null,
       color: cfg?.customColor || r.color,
       path: r.path,
       kind: 'room',

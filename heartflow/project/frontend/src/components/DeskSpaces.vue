@@ -6,7 +6,10 @@
         :style="{ '--ds-accent': s.accent }" :title="`打开「${s.name}」`"
         @click="open(s.id)">
         <span class="ds-folder-grid">
-          <span v-for="it in previewOf(s)" :key="it.id" class="ds-cell">{{ it.icon }}</span>
+          <span v-for="it in previewOf(s)" :key="it.id" class="ds-cell">
+            <RoomGlyph v-if="it.kind === 'room'" :room-id="it.id" :custom="it.customIcon" :fallback="it.icon" />
+            <template v-else>{{ it.icon }}</template>
+          </span>
           <span v-for="i in Math.max(0, 4 - previewOf(s).length)" :key="`e${i}`" class="ds-cell ds-cell-empty" />
         </span>
         <span class="ds-folder-name">{{ s.name }}</span>
@@ -45,7 +48,10 @@
         <div class="ds-grid">
           <div v-for="it in items" :key="it.id" class="ds-cell-wrap">
             <button class="ds-item" :title="it.name" @click="go(it)">
-              <span class="ds-item-icon" :style="{ '--c': it.color }">{{ it.icon }}</span>
+              <span class="ds-item-icon" :style="{ '--c': it.color }">
+                <RoomGlyph v-if="it.kind === 'room'" :room-id="it.id" :custom="it.customIcon" :fallback="it.icon" />
+                <template v-else>{{ it.icon }}</template>
+              </span>
               <span class="ds-item-name">{{ it.name }}</span>
             </button>
             <button class="ds-item-out" :title="`移出「${it.name}」`" @click="takeOut(it)">✕</button>
@@ -74,7 +80,10 @@
           <div class="ds-pick-grid">
             <button v-for="c in visiblePicks" :key="c.id" class="ds-pick"
               :class="{ 'is-in': has(c) }" @click="toggle(c)" :title="c.kind === 'app' ? `启动 ${c.name}` : c.name">
-              <span class="ds-pick-icon">{{ c.icon }}</span>
+              <span class="ds-pick-icon">
+                <RoomGlyph v-if="c.kind === 'room'" :room-id="c.id" :custom="c.customIcon" :fallback="c.icon" />
+                <template v-else>{{ c.icon }}</template>
+              </span>
               <span class="ds-pick-name">{{ c.name }}</span>
               <span v-if="c.kind === 'app'" class="ds-pick-tag">App</span>
               <span v-if="has(c)" class="ds-pick-flag">✓</span>
@@ -111,6 +120,7 @@
 // ============================================================
 import { computed, ref, onMounted, onUnmounted, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
+import RoomGlyph from './RoomGlyph.vue'
 import { useDeskSpaces, DESK_ICON_PRESETS, DESK_ACCENT_PRESETS } from '../modules/desk'
 import type { DeskItem, DeskSpace } from '../modules/desk'
 import { launchExec } from '../modules/launcher/open'
