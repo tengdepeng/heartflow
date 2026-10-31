@@ -149,6 +149,58 @@ const searching = ref(false)
 const searchHits = ref<SearchHit[]>([])
 const searchMsg = ref('')
 
+/** 按查询词把文本切成片段（命中片段 hit=true），模板用 v-for 渲染；
+ *  全程不依赖 v-html，由 Vue 自动转义，杜绝 XSS。 */
+interface HighlightPart {
+  text: string
+  hit: boolean
+}
+function highlightParts(text: string, query: string): HighlightPart[] {
+  const terms = query
+    .trim()
+    .split(/\s+/)
+    .filter((t) => t.length > 0)
+  if (terms.length === 0) return [{ text, hit: false }]
+  // 长词优先，避免短词把长词中间包掉造成重复嵌套
+  terms.sort((a, b) => b.length - a.length)
+  const lower = text.toLowerCase()
+  const intervals: Array<[number, number]> = []
+  for (const t of terms) {
+    const tl = t.toLowerCase()
+    let from = 0
+    while (true) {
+      const idx = lower.indexOf(tl, from)
+      if (idx < 0) break
+      intervals.push([idx, idx + t.length])
+      from = idx + t.length
+    }
+  }
+  if (intervals.length === 0) return [{ text, hit: false }]
+  intervals.sort((a, b) => a[0] - b[0])
+  const merged: Array<[number, number]> = []
+  for (const iv of intervals) {
+    if (merged.length === 0) {
+      merged.push(iv)
+    } else {
+      const last = merged[merged.length - 1]
+      if (iv[0] <= last[1]) {
+        last[1] = Math.max(last[1], iv[1])
+      } else {
+        merged.push(iv)
+      }
+    }
+  }
+  const parts: HighlightPart[] = []
+  let cursor = 0
+  for (const [s, e] of merged) {
+    if (s > cursor) parts.push({ text: text.slice(cursor, s), hit: false })
+    parts.push({ text: text.slice(s, e), hit: true })
+    cursor = e
+  }
+  if (cursor < text.length) parts.push({ text: text.slice(cursor), hit: false })
+  return parts
+}
+
 /** 检索：走后端倒排索引（title 权重 3 / author 2 / body 1） */
 async function doSearch(): Promise<void> {
   const kw = searchKeyword.value.trim()
@@ -569,8 +621,14 @@ function initials(title: string): string {
           type="button"
           @click="openSearchHit(h)"
         >
-          <span class="asp-hit-title">{{ h.title }}</span>
-          <span class="asp-hit-snippet">{{ h.snippet }}</span>
+          <span class="asp-hit-title"><template
+            v-for="(p, i) in highlightParts(h.title, searchKeyword)"
+            :key="i"
+          ><mark v-if="p.hit" class="asp-hit-mark">{{ p.text }}</mark><template v-else>{{ p.text }}</template></template></span>
+          <span class="asp-hit-snippet"><template
+            v-for="(p, i) in highlightParts(h.snippet, searchKeyword)"
+            :key="i"
+          ><mark v-if="p.hit" class="asp-hit-mark">{{ p.text }}</mark><template v-else>{{ p.text }}</template></template></span>
         </button>
       </div>
       <p v-if="searchMsg" class="asp-msg">{{ searchMsg }}</p>
@@ -1131,5 +1189,14 @@ function initials(title: string): string {
     grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
     gap: var(--hf-s-sm);
   }
+}
+
+/* 检索命中词高亮（片段渲染的 <mark>，由 Vue 自动转义，scoped 直接生效） */
+.asp-hit-mark {
+  background: rgba(var(--accent-rgb), 0.85);
+  color: var(--accent-text);
+  border-radius: var(--hf-r-xs);
+  padding: 0 0.12em;
+  font-weight: var(--hf-fw-medium);
 }
 </style>

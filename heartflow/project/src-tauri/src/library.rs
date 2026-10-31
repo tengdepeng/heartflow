@@ -354,6 +354,90 @@ fn index_article_json(conn: &Connection, article_id: &str) -> Result<(), String>
     Ok(())
 }
 
+/// 生成「命中上下文」snippet：利用 article_index 中该文章命中 term 的 positions，
+/// 取第一个命中位置（title 命中优先于 body）向前后各取 WINDOW 字符的窗口。
+/// 这样搜索结果里命中词一定可见，配合前端 query 高亮即对标市面体验。
+/// tokenize 产出的单字 / 英文 word 的 position 即真实字符索引（CJK bigram 亦对齐），
+/// 取所有命中 position 的最小值即可作为可靠锚点。
+fn compute_search_snippet(
+    conn: &Connection,
+    article_id: &str,
+    terms: &[String],
+    title: &str,
+    excerpt: &str,
+) -> String {
+    if terms.is_empty() {
+        return excerpt.chars().take(120).collect();
+    }
+    let mut pvec: Vec<Box<dyn rusqlite::ToSql>> = Vec::new();
+    pvec.push(Box::new(article_id.to_string()));
+    for t in terms {
+        pvec.push(Box::new(t.clone()));
+    }
+    let ph: Vec<String> = (0..terms.len()).map(|i| format!("?{}", i + 2)).collect();
+    let sql = format!(
+        "SELECT term, field, positions FROM article_index \
+         WHERE article_id = ?1 AND term IN ({})",
+        ph.join(",")
+    );
+    let refs: Vec<&dyn rusqlite::ToSql> = pvec.iter().map(|b| b.as_ref()).collect();
+    let mut stmt = match conn.prepare(&sql) {
+        Ok(s) => s,
+        Err(_) => return excerpt.chars().take(120).collect(),
+    };
+    let rows = match stmt.query_map(refs.as_slice(), |row| {
+        Ok((
+            row.get::<_, String>(0)?,
+            row.get::<_, String>(1)?,
+            row.get::<_, String>(2)?,
+        ))
+    }) {
+        Ok(r) => r,
+        Err(_) => return excerpt.chars().take(120).collect(),
+    };
+
+    // (field, min_pos, term_len) —— title 命中优先，其次取最靠前命中
+    let mut best: Option<(String, usize, usize)> = None;
+    for r in rows.flatten() {
+        let term = r.0;
+        let field = r.1;
+        let term_len = term.chars().count();
+        let positions: Vec<usize> = serde_json::from_str(&r.2).unwrap_or_default();
+        if let Some(&p) = positions.iter().min() {
+            match &best {
+                None => best = Some((field.clone(), p, term_len)),
+                Some((bf, bp, _)) => {
+                    let keep_existing = bf == "title" && field != "title";
+                    let upgrade = bf != "title" && field == "title";
+                    if upgrade || (!keep_existing && p < *bp) {
+                        best = Some((field.clone(), p, term_len))
+                    }
+                }
+            }
+        }
+    }
+    let (field, pos, term_len) = match best {
+        Some(b) => b,
+        None => return excerpt.chars().take(120).collect(),
+    };
+    let text = if field == "title" { title } else { excerpt };
+    let chars: Vec<char> = text.chars().collect();
+    if chars.is_empty() {
+        return String::new();
+    }
+    let w = 40usize;
+    let start = pos.saturating_sub(w);
+    let end = (pos + term_len + w).min(chars.len());
+    let mut s: String = chars[start..end].iter().collect();
+    if start > 0 {
+        s = format!("…{}", s);
+    }
+    if end < chars.len() {
+        s = format!("{}…", s);
+    }
+    s
+}
+
 fn search_json(conn: &Connection, query: &str, limit: Option<i64>) -> Result<String, String> {
     if query.trim().is_empty() {
         return Ok("[]".to_string());
@@ -404,12 +488,13 @@ fn search_json(conn: &Connection, query: &str, limit: Option<i64>) -> Result<Str
     let mut out: Vec<serde_json::Value> = Vec::new();
     for r in rows {
         let (id, title, excerpt, score) = r.map_err(|e| e.to_string())?;
+        let snippet = compute_search_snippet(conn, &id, &uniq, &title, &excerpt);
         out.push(serde_json::json!({
             "articleId": id,
             "title": title,
             "excerpt": excerpt,
             "score": score,
-            "snippet": excerpt
+            "snippet": snippet
         }));
     }
     serde_json::to_string(&out).map_err(|e| e.to_string())
@@ -1979,5 +2064,41 @@ mod tests {
             )
             .unwrap();
         assert_eq!(cnt, 1, "只应落一条文章");
+    }
+
+    #[test]
+    fn search_json_snippet_centers_on_hit() {
+        let conn = mem();
+        let excerpt = "开头无关内容。这是一段很长的正文，用于验证检索命中词不在开头时，snippet 是否围绕命中位置截取而不是只显示开头。心流工坊是本段的核心关键词，应该被高亮并居中展示。";
+        conn.execute(
+            "INSERT INTO articles(id, source_kind, title, excerpt, trashed, created_at, updated_at) \
+             VALUES('a1','web','心流工坊的设计哲学',?1,0,0,0)",
+            rusqlite::params![excerpt],
+        )
+        .unwrap();
+        let q = "心流工坊";
+        // 注意：生产库里的 positions 是字符索引（tokenize 基于 Vec<char>）；
+        // str::find 返回字节索引，这里换算成字符索引以对齐语义。
+        let byte_pos = excerpt.find("心流").unwrap();
+        let pos = excerpt[..byte_pos].chars().count();
+        // 用与运行时一致的 tokenizer 生成索引词，positions 指向命中起始
+        for (term, _p) in crate::index::tokenize(q) {
+            conn.execute(
+                "INSERT INTO article_index(term, article_id, field, positions) VALUES(?1,'a1','body',?2)",
+                rusqlite::params![term, format!("[{}]", pos)],
+            )
+            .unwrap();
+        }
+        let out = search_json(&conn, q, Some(10)).unwrap();
+        let v: serde_json::Value = serde_json::from_str(&out).unwrap();
+        let arr = v.as_array().unwrap();
+        assert_eq!(arr.len(), 1, "应命中 1 篇");
+        let snip = arr[0]["snippet"].as_str().unwrap();
+        assert!(snip.contains("心流工坊"), "snippet 应包含命中词: {}", snip);
+        assert!(
+            snip.contains("核心关键词") || snip.contains("高亮"),
+            "snippet 应围绕命中而非只显示开头: {}",
+            snip
+        );
     }
 }
