@@ -20,6 +20,7 @@ import type {
   ImportBundleResult,
   MarkdownExportScope,
   MarkdownExportSummary,
+  RelatedArticle,
   SearchHit,
 } from './types'
 
@@ -395,6 +396,17 @@ export function searchArticles(query: string, limit?: number): Promise<CommandRe
   return safeInvoke<string>('cmd_lib_search', { query, limit }).then((res) => {
     if (!res.success || !res.data) return { success: false, error: res.error ?? 'unknown' }
     return { success: true, data: tryParse<SearchHit[]>(res.data, []) }
+  })
+}
+
+/** 相似文章推荐（基于 article_index 共现 term 的加权 Jaccard） */
+export function relatedArticles(
+  articleId: string,
+  limit?: number,
+): Promise<CommandResult<RelatedArticle[]>> {
+  return safeInvoke<string>('cmd_lib_related_articles', { articleId, limit }).then((res) => {
+    if (!res.success || !res.data) return { success: false, error: res.error ?? 'unknown' }
+    return { success: true, data: tryParse<RelatedArticle[]>(res.data, []) }
   })
 }
 

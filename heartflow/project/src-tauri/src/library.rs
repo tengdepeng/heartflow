@@ -500,6 +500,127 @@ fn search_json(conn: &Connection, query: &str, limit: Option<i64>) -> Result<Str
     serde_json::to_string(&out).map_err(|e| e.to_string())
 }
 
+/// 相似文章推荐：基于 article_index 的共现 term 算**加权 Jaccard** 相似度。
+/// - 每篇每 term 权重 = positions 长度 ×（title 命中 ×3，否则 ×1），与检索口径一致
+/// - 相似度 = Σmin(wt, wc) / Σmax(wt, wc)，∈ [0,1]，越高越相似
+/// - 返回完整 Article JSON（camelCase）并额外附 score 字段，便于前端直接打开
+fn related_articles_json(
+    conn: &Connection,
+    article_id: &str,
+    limit: Option<i64>,
+) -> Result<String, String> {
+    // 1. 目标文章的 term → 权重
+    let mut target: std::collections::HashMap<String, f64> = std::collections::HashMap::new();
+    {
+        let mut stmt = conn
+            .prepare("SELECT term, field, positions FROM article_index WHERE article_id = ?1")
+            .map_err(|e| e.to_string())?;
+        let rows = stmt
+            .query_map(params![article_id], |row| {
+                Ok((
+                    row.get::<_, String>(0)?,
+                    row.get::<_, String>(1)?,
+                    row.get::<_, String>(2)?,
+                ))
+            })
+            .map_err(|e| e.to_string())?;
+        for r in rows {
+            let (term, field, pos_json) = r.map_err(|e| e.to_string())?;
+            let cnt: usize = serde_json::from_str::<Vec<usize>>(&pos_json)
+                .map(|v| v.len())
+                .unwrap_or(0);
+            let w = cnt as f64 * if field == "title" { 3.0 } else { 1.0 };
+            *target.entry(term).or_insert(0.0) += w;
+        }
+    }
+    if target.is_empty() {
+        return Ok("[]".to_string());
+    }
+
+    let limit = limit.unwrap_or(6).clamp(1, 50);
+
+    // 2. 一次性取所有候选（与目标共现 term 的其他文章）
+    let terms: Vec<&String> = target.keys().collect();
+    let placeholders: Vec<String> = (0..terms.len()).map(|i| format!("?{}", i + 2)).collect();
+    let sql = format!(
+        "SELECT article_id, term, field, positions FROM article_index \
+         WHERE term IN ({}) AND article_id != ?1",
+        placeholders.join(",")
+    );
+    let mut params_vec: Vec<Box<dyn rusqlite::ToSql>> = Vec::new();
+    params_vec.push(Box::new(article_id.to_string()));
+    for t in &terms {
+        params_vec.push(Box::new((**t).clone()));
+    }
+    let refs: Vec<&dyn rusqlite::ToSql> = params_vec.iter().map(|b| b.as_ref()).collect();
+
+    // 3. 内存聚合候选文章 term → 权重
+    let mut cand: std::collections::HashMap<String, std::collections::HashMap<String, f64>> =
+        std::collections::HashMap::new();
+    {
+        let mut stmt = conn.prepare(&sql).map_err(|e| e.to_string())?;
+        let rows = stmt
+            .query_map(refs.as_slice(), |row| {
+                Ok((
+                    row.get::<_, String>(0)?,
+                    row.get::<_, String>(1)?,
+                    row.get::<_, String>(2)?,
+                    row.get::<_, String>(3)?,
+                ))
+            })
+            .map_err(|e| e.to_string())?;
+        for r in rows {
+            let (aid, term, field, pos_json) = r.map_err(|e| e.to_string())?;
+            let cnt: usize = serde_json::from_str::<Vec<usize>>(&pos_json)
+                .map(|v| v.len())
+                .unwrap_or(0);
+            let w = cnt as f64 * if field == "title" { 3.0 } else { 1.0 };
+            cand.entry(aid.clone())
+                .or_default()
+                .entry(term)
+                .and_modify(|e| *e += w)
+                .or_insert(w);
+        }
+    }
+    if cand.is_empty() {
+        return Ok("[]".to_string());
+    }
+
+    // 4. 算加权 Jaccard
+    let mut scored: Vec<(String, f64)> = Vec::new();
+    for (aid, cw) in &cand {
+        let mut inter = 0.0;
+        let mut union = 0.0;
+        for (term, wt) in &target {
+            let wc = cw.get(term).copied().unwrap_or(0.0);
+            inter += wt.min(wc);
+            union += wt.max(wc);
+        }
+        for (term, wc) in cw {
+            if !target.contains_key(term) {
+                union += *wc;
+            }
+        }
+        let score = if union > 0.0 { inter / union } else { 0.0 };
+        if score > 0.0 {
+            scored.push((aid.clone(), score));
+        }
+    }
+    scored.sort_by(|a, b| b.1.partial_cmp(&a.1).unwrap_or(std::cmp::Ordering::Equal));
+    scored.truncate(limit as usize);
+
+    // 5. 组装完整 Article JSON（+score）
+    let mut out: Vec<serde_json::Value> = Vec::new();
+    for (aid, score) in scored {
+        let mut art = select_article_json(conn, &aid)?;
+        if let serde_json::Value::Object(ref mut map) = art {
+            map.insert("score".to_string(), serde_json::json!(score));
+        }
+        out.push(art);
+    }
+    serde_json::to_string(&out).map_err(|e| e.to_string())
+}
+
 // ============================================================
 // 文集 CRUD
 // ============================================================
@@ -1392,6 +1513,17 @@ pub fn cmd_lib_search(app: AppHandle, query: String, limit: Option<i64>) -> Resu
     search_json(conn, &query, limit)
 }
 
+#[tauri::command]
+pub fn cmd_lib_related_articles(
+    app: AppHandle,
+    article_id: String,
+    limit: Option<i64>,
+) -> Result<String, String> {
+    let guard = crate::storage::get_conn(&app)?;
+    let conn = crate::storage::conn_of(&guard)?;
+    related_articles_json(conn, &article_id, limit)
+}
+
 // ---- 文章级划线 / 想法 ----
 
 #[tauri::command]
@@ -2100,5 +2232,36 @@ mod tests {
             "snippet 应围绕命中而非只显示开头: {}",
             snip
         );
+    }
+
+    #[test]
+    fn related_articles_ranks_shared_terms_higher() {
+        let conn = mem();
+        // 三篇正文：a1/a2 共享两个关键词，a3 与 a1 无交集
+        let body_a = "心流工坊 产品设计 本地优先 隐私";
+        let body_b = "心流工坊 产品设计 异步协作";
+        let body_c = "股票交易 量化风控 回测";
+        for (id, body) in [("a1", body_a), ("a2", body_b), ("a3", body_c)] {
+            conn.execute(
+                "INSERT INTO articles(id, source_kind, title, excerpt, trashed, created_at, updated_at) \
+                 VALUES(?1,'web',?2,?3,0,0,0)",
+                rusqlite::params![id, id, body],
+            )
+            .unwrap();
+            for (term, _p) in crate::index::tokenize(body) {
+                conn.execute(
+                    "INSERT INTO article_index(term, article_id, field, positions) VALUES(?1,?2,'body',?3)",
+                    rusqlite::params![term, id, "[0]"],
+                )
+                .unwrap();
+            }
+        }
+        let out = related_articles_json(&conn, "a1", Some(5)).unwrap();
+        let v: serde_json::Value = serde_json::from_str(&out).unwrap();
+        let arr = v.as_array().unwrap();
+        let ids: Vec<&str> = arr.iter().map(|x| x["id"].as_str().unwrap()).collect();
+        assert!(ids.contains(&"a2"), "a2 应因共享关键词入选: {:?}", ids);
+        assert!(!ids.contains(&"a3"), "a3 无交集不应入选: {:?}", ids);
+        assert!(!ids.is_empty(), "至少有一篇相关文章");
     }
 }

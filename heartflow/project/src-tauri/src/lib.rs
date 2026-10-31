@@ -837,6 +837,7 @@ pub fn run() {
             library::cmd_lib_reindex,
             library::cmd_lib_index_article,
             library::cmd_lib_search,
+            library::cmd_lib_related_articles,
             // 书架式文章收藏：正文文件读写（离线缓存落 <app_data_dir>/library/）
             library::cmd_lib_read_markdown,
             library::cmd_lib_write_markdown,

@@ -97,6 +97,12 @@ export interface SearchHit {
   snippet: string
 }
 
+/** 相似文章推荐（基于 article_index 共现 term 的加权 Jaccard，∈ [0,1]） */
+export interface RelatedArticle extends Article {
+  /** 相似度，越高越相似 */
+  score: number
+}
+
 export interface DetachResult {
   remainingCollections: number
 }

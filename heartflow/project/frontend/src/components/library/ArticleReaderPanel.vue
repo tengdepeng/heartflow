@@ -22,7 +22,7 @@ import {
 import { useArticleShelf } from '../../engine/library/useArticleShelf'
 import { useReadingTts } from '../../modules/reading/tts'
 import * as api from '../../engine/library/api'
-import type { Article, ArticleAnnotation } from '../../engine/library/types'
+import type { Article, ArticleAnnotation, RelatedArticle } from '../../engine/library/types'
 
 const props = defineProps<{
   article: Article
@@ -107,6 +107,7 @@ async function loadContent(a: Article): Promise<void> {
   await loadPlainText(a)
   await loadAnnotations()
   await refreshHighlights()
+  await loadRelated()
 }
 
 /** 把渲染结果里的相对图片地址改写为可加载的本地 asset URL */
@@ -125,6 +126,28 @@ async function loadPlainText(a: Article): Promise<void> {
     }
   }
   plainText.value = markdownToText(rawMd.value)
+}
+
+// ───────────────── 相似文章推荐 ─────────────────
+
+const related = ref<RelatedArticle[]>([])
+const relatedBusy = ref(false)
+const relatedError = ref('')
+
+async function loadRelated(): Promise<void> {
+  related.value = []
+  relatedError.value = ''
+  relatedBusy.value = true
+  try {
+    const r = await api.relatedArticles(props.article.id, 6)
+    if (r.success && r.data) {
+      related.value = r.data
+    } else if (!r.success) {
+      relatedError.value = r.error ?? '相关阅读加载失败'
+    }
+  } finally {
+    relatedBusy.value = false
+  }
 }
 
 // ───────────────── 划线 / 想法 ─────────────────
@@ -553,6 +576,26 @@ onBeforeUnmount(() => {
         >移出本书</button>
       </div>
     </div>
+    <!-- 相似文章推荐 -->
+    <div v-if="related.length || relatedBusy" class="arp-related">
+      <div class="arp-related-head">相关阅读 · {{ related.length }}</div>
+      <div v-if="relatedBusy" class="arp-related-loading">正在计算相似文章…</div>
+      <ul v-else class="arp-related-list">
+        <li v-for="r in related" :key="r.id" class="arp-related-item">
+          <button
+            class="arp-related-btn"
+            type="button"
+            :title="r.title"
+            @click="emit('open-article', r)"
+          >
+            <span class="arp-related-title">{{ r.title || '（无标题）' }}</span>
+            <span class="arp-related-score">{{ Math.round(r.score * 100) }}%</span>
+          </button>
+          <p v-if="r.excerpt" class="arp-related-excerpt">{{ r.excerpt }}</p>
+        </li>
+      </ul>
+      <p v-if="relatedError" class="arp-error">{{ relatedError }}</p>
+    </div>
   </section>
 </template>
 
@@ -939,5 +982,82 @@ onBeforeUnmount(() => {
   border: 1px solid rgba(var(--accent-rgb), 0.25);
   background: var(--hf-overlay-black-7);
   color: var(--text-high);
+}
+
+.arp-related {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hf-s-xxs);
+  padding-top: var(--hf-s-sm);
+  border-top: 1px solid rgba(var(--accent-rgb), 0.08);
+}
+
+.arp-related-head {
+  font-size: var(--hf-f-micro);
+  color: rgba(var(--accent-text-rgb), 0.85);
+}
+
+.arp-related-loading {
+  font-size: var(--hf-f-micro);
+  color: var(--text-secondary);
+}
+
+.arp-related-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--hf-s-xxs);
+}
+
+.arp-related-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--hf-s-xxs) var(--hf-s-xs);
+  border-radius: var(--hf-r-xs);
+  background: rgba(var(--accent-rgb), 0.05);
+}
+
+.arp-related-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--hf-s-xs);
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: var(--hf-f-micro);
+  color: var(--accent-text);
+  cursor: pointer;
+  text-align: left;
+  padding: 0;
+}
+
+.arp-related-btn:hover {
+  text-decoration: underline;
+}
+
+.arp-related-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.arp-related-score {
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--hf-f-micro);
+  color: var(--text-secondary);
+}
+
+.arp-related-excerpt {
+  margin: 0;
+  font-size: var(--hf-f-micro);
+  color: var(--text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 </style>
