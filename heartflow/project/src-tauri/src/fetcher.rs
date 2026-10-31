@@ -232,7 +232,7 @@ fn is_block_tag(tag: &str) -> bool {
 }
 
 /// 渲染单个节点到 Markdown
-fn render_node(node: &NodeRef, base: &str, images: &mut Vec<String>, out: &mut String) {
+pub(crate) fn render_node(node: &NodeRef, base: &str, images: &mut Vec<String>, out: &mut String) {
     if node.is_text() {
         let t = text_of(node);
         let t = t.trim();
@@ -353,7 +353,7 @@ fn render_node(node: &NodeRef, base: &str, images: &mut Vec<String>, out: &mut S
 }
 
 /// 归一化 Markdown：连续空行压成两行
-fn normalize_md(s: &str) -> String {
+pub(crate) fn normalize_md(s: &str) -> String {
     let mut out = String::with_capacity(s.len());
     let mut blank = 0usize;
     for line in s.lines() {
@@ -380,6 +380,30 @@ pub fn html_to_md(html: &str, base: &str) -> (String, Vec<String>) {
     let mut out = String::new();
     if let Some(root) = pick_content(&doc) {
         for c in root.children() {
+            render_node(&c, base, &mut images, &mut out);
+        }
+    }
+    (normalize_md(&out), images)
+}
+
+/// feed 摘要片段 → Markdown（绕过 pick_content，直接遍历 body 的 children）
+///
+/// 背景：html_to_md 依赖 pick_content() 选正文容器（需 CONTENT_SELECTORS 或
+/// >200 字符的 div），而 feed 的 <description> 常是裸 <p> 摘要片段 ⇒ 返回空串。
+///
+/// 注意：这里必须用 `Document::from` 而不是 `Document::fragment`——后者解析时
+/// `body` 作为 context element 被忽略，`select("body")` 取不到任何节点。
+///
+/// 返回 `(markdown, images)`：images 为片段中出现过的图片绝对地址列表。
+// TODO(接入方)：本入口供 feed 解析链路（feed_parser / library）调用，
+// 在其接线落地前会触发 dead_code 告警，先行抑制以保持编译输出干净。
+#[allow(dead_code)]
+pub fn html_fragment_to_md(html: &str, base: &str) -> (String, Vec<String>) {
+    let doc = Document::from(html.to_string());
+    let mut images = Vec::new();
+    let mut out = String::new();
+    for body in doc.select("body").nodes().into_iter() {
+        for c in body.children().into_iter() {
             render_node(&c, base, &mut images, &mut out);
         }
     }
@@ -862,5 +886,59 @@ mod tests {
         let ex = extract(SAMPLE, "https://mp.weixin.qq.com/s/abc");
         assert_eq!(ex.title, "小标题");
         assert!(ex.markdown.contains("第一段"));
+    }
+
+    // --------------------------------------------------------
+    // feed 摘要片段 → Markdown（绕过 pick_content）
+    // --------------------------------------------------------
+
+    #[test]
+    fn html_fragment_to_md_handles_bare_paragraph() {
+        let (md, imgs) = html_fragment_to_md("<p>这是一段很短的摘要。</p>", "https://example.com/");
+        assert!(md.contains("这是一段很短的摘要"), "md = {md}");
+        assert!(imgs.is_empty());
+    }
+
+    #[test]
+    fn html_fragment_to_md_keeps_multiple_paragraphs() {
+        let (md, _) = html_fragment_to_md("<p>第一段</p><p>第二段</p>", "https://example.com/");
+        assert!(md.contains("第一段"), "md = {md}");
+        assert!(md.contains("第二段"), "md = {md}");
+        // 不应出现重复（"第一段第一段"）
+        assert!(!md.contains("第一段第一段"), "文本不应重复: {md}");
+    }
+
+    #[test]
+    fn html_fragment_to_md_decodes_entities() {
+        let (md, _) = html_fragment_to_md("&lt;已转义&gt; &amp; 实体", "https://example.com/");
+        assert!(md.contains("<已转义>"), "md = {md}");
+        assert!(md.contains("&"), "md = {md}");
+    }
+
+    #[test]
+    fn html_fragment_to_md_handles_plain_text() {
+        let (md, _) = html_fragment_to_md("纯文本没有标签", "https://example.com/");
+        assert!(md.contains("纯文本没有标签"), "md = {md}");
+    }
+
+    #[test]
+    fn html_fragment_to_md_collects_images() {
+        let (md, imgs) = html_fragment_to_md(
+            "<p>看图</p><img src=\"https://example.com/a.jpg\"/>",
+            "https://example.com/",
+        );
+        assert_eq!(imgs.len(), 1, "应收集到 1 张图片: {imgs:?}");
+        assert!(imgs[0].contains("a.jpg"), "img = {}", imgs[0]);
+        assert!(md.contains("看图"), "md = {md}");
+    }
+
+    /// 片段入口对裸 <p> 必须能出内容，而整页入口 pick_content 对同一片段会失败
+    #[test]
+    fn html_fragment_to_md_beats_html_to_md_on_bare_paragraph() {
+        let frag = "<p>这是一段很短的摘要。</p>";
+        let (whole, _) = html_to_md(frag, "https://example.com/");
+        let (piece, _) = html_fragment_to_md(frag, "https://example.com/");
+        assert!(whole.trim().is_empty(), "整页入口应选不到正文容器: {whole}");
+        assert!(piece.contains("这是一段很短的摘要"), "md = {piece}");
     }
 }
