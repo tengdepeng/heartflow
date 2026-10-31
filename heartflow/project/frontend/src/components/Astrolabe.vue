@@ -98,7 +98,7 @@
           @click="goTo(room.id)"
         >
           <span class="node-glow" />
-          <RoomGlyph class="node-icon" :room-id="room.id" :fallback="room.icon" size="15px" />
+          <RoomGlyph class="node-icon" :room-id="room.id" :fallback="room.icon" size="1em" />
           <span class="node-label">{{ room.name }}</span>
         </div>
 
@@ -128,7 +128,7 @@
           @click="goTo(room.id)"
         >
           <span class="node-glow" />
-          <RoomGlyph class="node-icon" :room-id="room.id" :fallback="room.icon" size="15px" />
+          <RoomGlyph class="node-icon" :room-id="room.id" :fallback="room.icon" size="1em" />
           <span class="node-label">{{ room.name }}</span>
         </div>
       </div>

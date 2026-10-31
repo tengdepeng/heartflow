@@ -18,7 +18,7 @@ afterEach(() => {
 describe('RoomGlyph', () => {
   it('命中内置字形时渲染 SVG path（非 emoji）', () => {
     const w = mount(RoomGlyph, { props: { roomId: 'home' } })
-    const svg = w.find('svg.room-glyph')
+    const svg = w.find('svg.room-glyph__svg')
     expect(svg.exists()).toBe(true)
     expect(svg.find('path').attributes('d')).toContain('a8 8')
     expect(w.find('.room-glyph--emoji').exists()).toBe(false)
@@ -44,7 +44,7 @@ describe('RoomGlyph', () => {
   it('运行时覆盖层可注入 SVG path 并即时生效', () => {
     setRoomGlyphOverride('__test_room__', 'M3 3h18v18H3z')
     const w = mount(RoomGlyph, { props: { roomId: '__test_room__' } })
-    const svg = w.find('svg.room-glyph')
+    const svg = w.find('svg.room-glyph__svg')
     expect(svg.exists()).toBe(true)
     expect(svg.find('path').attributes('d')).toBe('M3 3h18v18H3z')
   })
@@ -54,5 +54,22 @@ describe('RoomGlyph', () => {
     const w = mount(RoomGlyph, { props: { roomId: '__test_room__' } })
     expect(w.find('svg').exists()).toBe(false)
     expect(w.find('.room-glyph--emoji').text()).toBe('🌟')
+  })
+
+  it('默认尺寸为 1em（跟随宿主 font-size，与 emoji 兜底同尺寸）', () => {
+    const w = mount(RoomGlyph, { props: { roomId: 'home' } })
+    const style = w.find('svg.room-glyph__svg').attributes('style') || ''
+    expect(style).toContain('width: 1em')
+    expect(style).toContain('height: 1em')
+  })
+
+  it('根节点恒为 span 包裹层（承载宿主排版类），矢量 svg 为内层元素', () => {
+    const w = mount(RoomGlyph, { props: { roomId: 'home', class: 'nav-icon' } })
+    const root = w.find('span.room-glyph')
+    expect(root.exists()).toBe(true)
+    expect(root.classes()).toContain('nav-icon')
+    // 矢量 svg 在包裹层内部，不占据根节点
+    expect(root.find('svg.room-glyph__svg').exists()).toBe(true)
+    expect(w.find('span.room-glyph > svg').exists()).toBe(true)
   })
 })

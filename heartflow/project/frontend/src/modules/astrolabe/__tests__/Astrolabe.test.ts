@@ -180,6 +180,40 @@ describe('Astrolabe.vue 渲染', () => {
     wrapper.unmount()
     host.unmount()
   })
+
+  it('房间节点图标经 RoomGlyph 统一渲染（矢量优先 + 尺寸跟随宿主 font-size）', async () => {
+    const { api, host, router } = createAstrolabe()
+    const wrapper = mount(Astrolabe, {
+      global: { plugins: [router], provide: { astrolabe: api } },
+      props: { visible: true },
+    })
+    api.open()
+    await nextTick()
+
+    // 节点图标容器由 RoomGlyph 承载（宿主排版类 .node-icon 保留在根节点上）
+    const nodeGlyphs = Array.from(document.body.querySelectorAll('.node-icon.room-glyph'))
+    expect(nodeGlyphs.length).toBeGreaterThan(0)
+
+    // 命中内置字形的房间渲染内层矢量 svg，且尺寸按 1em（= 宿主 font-size，与 emoji 兜底同尺寸）
+    const withSvg = nodeGlyphs.filter((el) => el.querySelector('svg.room-glyph__svg'))
+    expect(withSvg.length).toBeGreaterThan(0)
+    const svg = withSvg[0].querySelector('svg.room-glyph__svg') as HTMLElement
+    expect(svg.style.width).toBe('1em')
+    expect(svg.style.height).toBe('1em')
+
+    // 家（home-space）节点也走同一入口
+    expect(document.body.querySelector('.node-home-space .room-glyph')).toBeTruthy()
+
+    // 搜索结果图标同样走 RoomGlyph（搜索框默认收起，需先展开才会渲染结果面板）
+    api.expandSearch()
+    await nextTick()
+    api.search.value.query = '地图'
+    await new Promise((r) => setTimeout(r, 300))
+    expect(document.body.querySelector('.search-result-icon.room-glyph')).toBeTruthy()
+
+    wrapper.unmount()
+    host.unmount()
+  })
 })
 
 describe('useAstrolabe 资源泄漏守卫', () => {

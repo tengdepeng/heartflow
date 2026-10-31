@@ -39,7 +39,7 @@
 
       <router-link v-if="node.path" :to="node.path" class="nav-link-row" @click="onNavClick">
         <span v-if="isImageIcon(node.icon)" class="nav-icon nav-icon-img"><img :src="node.icon" :alt="node.name" /></span>
-        <RoomGlyph v-else class="nav-icon" :room-id="node.id" :fallback="node.icon" size="20px" />
+        <RoomGlyph v-else class="nav-icon" :room-id="node.id" :fallback="node.icon" />
         <span class="nav-label">{{ node.name }}</span>
         <span v-if="node.id === 'sanctuary'" class="nav-pill pill-silent">静默</span>
         <span v-else-if="node.id === 'constitution'" class="constitution-foundation-seal">基石</span>
@@ -56,7 +56,7 @@
         @keydown.space.prevent="hasChildren && toggle()"
       >
         <span v-if="isImageIcon(node.icon)" class="nav-icon nav-icon-img"><img :src="node.icon" :alt="node.name" /></span>
-        <RoomGlyph v-else class="nav-icon" :room-id="node.id" :fallback="node.icon" size="20px" />
+        <RoomGlyph v-else class="nav-icon" :room-id="node.id" :fallback="node.icon" />
         <span class="nav-label">{{ node.name }}</span>
         <span v-if="hasChildren && !isOpen" class="nav-child-count">{{ node.children.length }}</span>
         <!-- 空分组占位：分组头必须保留可命中的高度，否则房间被全部移走后

@@ -101,7 +101,7 @@
             >
               <span class="node-glow" />
               <div class="node-content">
-                <span class="node-icon">{{ room.icon }}</span>
+                <RoomGlyph class="node-icon" :room-id="room.id" :fallback="room.icon" size="1em" />
                 <span class="node-label">{{ room.name }}</span>
               </div>
             </div>
@@ -124,7 +124,7 @@
             >
               <span class="node-glow" />
               <div class="node-content">
-                <span class="node-icon">{{ room.icon }}</span>
+                <RoomGlyph class="node-icon" :room-id="room.id" :fallback="room.icon" size="1em" />
                 <span class="node-label">{{ room.name }}</span>
               </div>
             </div>
@@ -146,7 +146,7 @@
             >
               <span class="node-glow" />
               <div class="node-content">
-                <span class="node-icon">{{ astrolabe.homeSpaceRoom.value.icon }}</span>
+                <RoomGlyph class="node-icon" room-id="home-space" :fallback="astrolabe.homeSpaceRoom.value.icon" size="1em" />
                 <span class="node-label">{{ astrolabe.homeSpaceRoom.value.name }}</span>
               </div>
             </div>
@@ -190,7 +190,7 @@
                 @click="astrolabe.goTo(room.id)"
                 @mouseenter="astrolabe.search.value.selectedIndex = i"
               >
-                <span class="search-result-icon">{{ room.icon }}</span>
+                <RoomGlyph class="search-result-icon" :room-id="room.id" :fallback="room.icon" />
                 <span class="search-result-name" v-html="astrolabe.highlightMatch(room.name)"></span>
                 <span class="search-result-badge">{{ room.group === 'main-path' ? '核心' : '分支' }}</span>
               </div>
@@ -217,7 +217,7 @@
                   @keydown.enter.prevent="astrolabe.goTo(room.id)"
                   @keydown.space.prevent="astrolabe.goTo(room.id)"
                 >
-                  <span class="recent-icon">{{ room.icon }}</span>
+                  <RoomGlyph class="recent-icon" :room-id="room.id" :fallback="room.icon" />
                   <span class="recent-name">{{ room.name }}</span>
                 </div>
               </div>
@@ -239,6 +239,7 @@ import { ref, watch, inject } from 'vue'
 import { useAstrolabe } from './useAstrolabe'
 import { useAstrolabeTheme } from './useAstrolabeTheme'
 import { useEscapeDismiss } from '../../composables/useEscapeDismiss'
+import RoomGlyph from '../../components/RoomGlyph.vue'
 
 defineProps<{
   visible: boolean

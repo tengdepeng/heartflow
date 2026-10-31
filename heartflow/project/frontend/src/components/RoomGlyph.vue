@@ -3,32 +3,35 @@
     房间图标单点解析组件（超级自定义 · 图标可定制）。
     - 命中内置/覆盖 SVG path → 渲染矢量线描（吃 currentColor，随主题变化）。
     - 未命中 → 退化到传入的 emoji 兜底（零破坏：所有未迁移房间照常显示原图标）。
-    尺寸默认 1.15em，跟随父级 font-size，方便在导航条 / 侧栏树里直接复用 .nav-icon 等现成排版。
+    结构说明（关键）：
+      根节点恒为 <span class="room-glyph">，**承载宿主组件的排版类**（宽度盒 / 字号 / 透明度 / 悬停动效）。
+      矢量 SVG 作为**内层**元素，尺寸按 1em（即宿主 font-size，正是 emoji 原本的视觉尺寸），
+      并用 margin:auto 在宿主的宽度盒里水平居中 —— 这样 CSS 里写了 width 的宿主
+      （如 .adjacent-icon 36px 方块）不会把字形撑大，且矢量与 emoji 两种形态尺寸保持一致。
   -->
-  <svg
-    v-if="svgPath"
-    class="room-glyph"
-    :class="rootClass"
-    viewBox="0 0 24 24"
-    :width="size"
-    :height="size"
-    fill="none"
-    stroke="currentColor"
-    :stroke-width="strokeWidth"
-    stroke-linecap="round"
-    stroke-linejoin="round"
-    :aria-label="title || undefined"
-    :role="title ? 'img' : undefined"
-  >
-    <path :d="svgPath" />
-  </svg>
   <span
-    v-else
-    class="room-glyph room-glyph--emoji"
-    :class="rootClass"
+    class="room-glyph"
+    :class="[rootClass, { 'room-glyph--emoji': !svgPath }]"
     :title="title || undefined"
-    aria-hidden="true"
-  >{{ displayEmoji }}</span>
+    :aria-hidden="svgPath ? undefined : 'true'"
+  >
+    <svg
+      v-if="svgPath"
+      class="room-glyph__svg"
+      viewBox="0 0 24 24"
+      :style="{ width: size, height: size }"
+      fill="none"
+      stroke="currentColor"
+      :stroke-width="strokeWidth"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      :aria-label="title || undefined"
+      :role="title ? 'img' : undefined"
+    >
+      <path :d="svgPath" />
+    </svg>
+    <template v-else>{{ displayEmoji }}</template>
+  </span>
 </template>
 
 <script setup lang="ts">
@@ -46,7 +49,10 @@ const props = withDefaults(
      * 传入时忽略 roomId 查表，便于个别视图强制某字形。
      */
     glyph?: string
-    /** 渲染尺寸（CSS 长度），默认跟随父级字号 */
+    /**
+     * 矢量字形渲染尺寸（CSS 长度）。
+     * 默认 1em —— 即宿主 font-size，与 emoji 兜底的视觉尺寸完全一致（字号由宿主掌控）。
+     */
     size?: string
     /** 线描粗细，默认 1.6 */
     strokeWidth?: number
@@ -54,7 +60,7 @@ const props = withDefaults(
     title?: string
   }>(),
   {
-    size: '1.15em',
+    size: '1em',
     strokeWidth: 1.6,
   },
 )
@@ -87,13 +93,14 @@ const rootClass = computed(() => ({
 <style scoped>
 .room-glyph {
   display: inline-block;
-  vertical-align: middle;
   flex-shrink: 0;
   line-height: 1;
 }
 .room-glyph--emoji {
-  font-size: inherit;
-  width: 1em;
   text-align: center;
+}
+.room-glyph__svg {
+  display: block;
+  margin: 0 auto;
 }
 </style>
