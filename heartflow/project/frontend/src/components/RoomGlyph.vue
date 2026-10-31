@@ -38,6 +38,7 @@
 import { computed } from 'vue'
 import { getRoomGlyph, isSvgGlyph } from './roomGlyphs'
 import { isImageIcon } from '../utils/icon'
+import { useRoomManager } from '../modules/room-manager'
 
 const props = withDefaults(
   defineProps<{
@@ -73,11 +74,19 @@ const props = withDefaults(
   },
 )
 
-// 解析优先级：显式 glyph > 用户自定义 > 运行时覆盖层/内置表 > 房间默认 emoji
+// 解析优先级：显式 glyph > 显式 custom（调用方传入）> 用户在房间管理器选的自定义图标
+// （按 roomId 从房间管理器单例读取，覆盖所有「仅传 room-id」的渲染点：面包屑/相邻房/星盘/门厅/收藏阁…）
+// > 运行时覆盖层/内置表 > 房间默认 emoji。
 // 用户自定义压过内置表，是「图标可定制」生效的关键（否则用户选了图标却被默认外观盖掉）。
+// 注：显式 custom 与按 roomId 自动读取取自同一份房间管理器配置，值一致；此处两段并列是为
+// 保证「调用方显式传入」在前、自动读取兜底在后，语义无二义。
 const resolved = computed<string | undefined>(() => {
   if (props.glyph) return props.glyph
   if (props.custom && !isImageIcon(props.custom)) return props.custom
+  if (props.roomId) {
+    const cust = useRoomManager().getRoomConfig(props.roomId)?.customIcon
+    if (cust && !isImageIcon(cust)) return cust
+  }
   if (props.roomId) {
     const g = getRoomGlyph(props.roomId)
     if (g) return g
