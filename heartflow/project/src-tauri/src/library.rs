@@ -22,7 +22,7 @@ use tauri::{AppHandle, Manager};
 // 迁移：按 user_version 递增执行
 // ============================================================
 
-pub const CURRENT_SCHEMA_VERSION: u32 = 1;
+pub const CURRENT_SCHEMA_VERSION: u32 = 2;
 
 /// 三表 + 关联表 + 文章倒排索引（见架构文档 §B 完整 DDL）
 pub const LIB_SCHEMA_V1: &str = r#"
@@ -118,7 +118,26 @@ INSERT OR IGNORE INTO collections(id, kind, title, subtitle, cover_path, spine_c
 "#;
 
 /// 迁移脚本：按 user_version 递增执行。每条 = (目标版本号, SQL)
-pub const MIGRATIONS: &[(u32, &str)] = &[(1, LIB_SCHEMA_V1)];
+pub const MIGRATIONS: &[(u32, &str)] = &[(1, LIB_SCHEMA_V1), (2, LIB_SCHEMA_V2)];
+
+/// v2：文章级划线 / 想法（阅读层 TTS+划线增量）。
+/// 锚点用「纯文本字符偏移」而非 DOM 路径：文章正文渲染成 HTML 后 DOM 结构会变，
+/// 字符偏移 + quoted_text 双重校验更稳（回放时文本对不上就跳过并上报）。
+pub const LIB_SCHEMA_V2: &str = r#"
+CREATE TABLE IF NOT EXISTS article_annotations (
+  id            TEXT PRIMARY KEY,
+  article_id    TEXT NOT NULL,
+  start_offset  INTEGER NOT NULL,
+  end_offset    INTEGER NOT NULL,
+  quoted_text   TEXT NOT NULL,
+  color         TEXT NOT NULL DEFAULT 'mark',
+  note          TEXT NOT NULL DEFAULT '',
+  created_at    INTEGER NOT NULL,
+  updated_at    INTEGER NOT NULL,
+  FOREIGN KEY (article_id) REFERENCES articles(id) ON DELETE CASCADE
+);
+CREATE INDEX IF NOT EXISTS idx_anno_article ON article_annotations(article_id, start_offset);
+"#;
 
 /// 内置文集固定 id（前端据此识别收件箱 / 全部文章视图）
 pub const BUILTIN_INBOX_ID: &str = "inbox";
@@ -1288,6 +1307,57 @@ pub fn cmd_lib_search(app: AppHandle, query: String, limit: Option<i64>) -> Resu
     search_json(conn, &query, limit)
 }
 
+// ---- 文章级划线 / 想法 ----
+
+#[tauri::command]
+pub fn cmd_lib_list_annotations(app: AppHandle, article_id: String) -> Result<String, String> {
+    let guard = crate::storage::get_conn(&app)?;
+    let conn = crate::storage::conn_of(&guard)?;
+    list_annotations_json(conn, &article_id)
+}
+
+#[tauri::command]
+pub fn cmd_lib_add_annotation(
+    app: AppHandle,
+    article_id: String,
+    start_offset: i64,
+    end_offset: i64,
+    quoted_text: String,
+    color: Option<String>,
+    note: Option<String>,
+) -> Result<String, String> {
+    let guard = crate::storage::get_conn(&app)?;
+    let conn = crate::storage::conn_of(&guard)?;
+    add_annotation_json(
+        conn,
+        &article_id,
+        start_offset,
+        end_offset,
+        &quoted_text,
+        color.as_deref(),
+        note.as_deref(),
+    )
+}
+
+#[tauri::command]
+pub fn cmd_lib_update_annotation(
+    app: AppHandle,
+    id: String,
+    color: Option<String>,
+    note: Option<String>,
+) -> Result<(), String> {
+    let guard = crate::storage::get_conn(&app)?;
+    let conn = crate::storage::conn_of(&guard)?;
+    update_annotation_json(conn, &id, color.as_deref(), note.as_deref())
+}
+
+#[tauri::command]
+pub fn cmd_lib_delete_annotation(app: AppHandle, id: String) -> Result<(), String> {
+    let guard = crate::storage::get_conn(&app)?;
+    let conn = crate::storage::conn_of(&guard)?;
+    delete_annotation_json(conn, &id)
+}
+
 // ============================================================
 // 正文文件读写（离线缓存落盘位置：<app_data_dir>/library/）
 // 正文不塞进 SQLite（架构 §A3）：SQLite 只存相对路径，
@@ -1394,6 +1464,123 @@ pub(crate) fn lib_resolve_path(
 }
 
 // ============================================================
+// 文章级划线 / 想法（阅读层增量）
+// 锚点：纯文本字符偏移 [start_offset, end_offset) + quoted_text 双重校验
+// ============================================================
+
+/// 列出一篇文章的全部划线（按起始偏移升序）
+fn list_annotations_json(conn: &Connection, article_id: &str) -> Result<String, String> {
+    let mut stmt = conn
+        .prepare(
+            "SELECT id, article_id, start_offset, end_offset, quoted_text, color, note, created_at, updated_at
+             FROM article_annotations WHERE article_id = ?1 ORDER BY start_offset ASC",
+        )
+        .map_err(|e| e.to_string())?;
+    let col_names: Vec<String> = stmt.column_names().iter().map(|s| s.to_string()).collect();
+    let rows = stmt
+        .query_map(params![article_id], |row| row_to_json(row, &col_names))
+        .map_err(|e| e.to_string())?;
+    let mut out: Vec<serde_json::Value> = Vec::new();
+    for r in rows {
+        out.push(r.map_err(|e| e.to_string())?);
+    }
+    serde_json::to_string(&out).map_err(|e| e.to_string())
+}
+
+/// 新增一条划线（非法区间 / 空引文 / 文章不存在一律拒绝，避免脏锚点）
+fn add_annotation_json(
+    conn: &Connection,
+    article_id: &str,
+    start_offset: i64,
+    end_offset: i64,
+    quoted_text: &str,
+    color: Option<&str>,
+    note: Option<&str>,
+) -> Result<String, String> {
+    let quoted = quoted_text.trim();
+    if quoted.is_empty() {
+        return Err("划线内容为空".into());
+    }
+    if start_offset < 0 || end_offset <= start_offset {
+        return Err("划线区间非法".into());
+    }
+    let exists: i64 = conn
+        .query_row(
+            "SELECT COUNT(*) FROM articles WHERE id = ?1",
+            params![article_id],
+            |r| r.get(0),
+        )
+        .map_err(|e| e.to_string())?;
+    if exists == 0 {
+        return Err("文章不存在".into());
+    }
+    let id = gen_id("anno");
+    let now = now_ms();
+    conn.execute(
+        "INSERT INTO article_annotations(id, article_id, start_offset, end_offset, quoted_text, color, note, created_at, updated_at)
+         VALUES(?1,?2,?3,?4,?5,?6,?7,?8,?9)",
+        params![
+            id,
+            article_id,
+            start_offset,
+            end_offset,
+            quoted,
+            color.unwrap_or("mark"),
+            note.unwrap_or(""),
+            now,
+            now
+        ],
+    )
+    .map_err(|e| e.to_string())?;
+    let mut stmt = conn
+        .prepare(
+            "SELECT id, article_id, start_offset, end_offset, quoted_text, color, note, created_at, updated_at
+             FROM article_annotations WHERE id = ?1",
+        )
+        .map_err(|e| e.to_string())?;
+    let col_names: Vec<String> = stmt.column_names().iter().map(|s| s.to_string()).collect();
+    let mut rows = stmt
+        .query_map(params![id], |row| row_to_json(row, &col_names))
+        .map_err(|e| e.to_string())?;
+    match rows.next() {
+        Some(row) => serde_json::to_string(&row.map_err(|e| e.to_string())?).map_err(|e| e.to_string()),
+        None => Err("划线写入失败".into()),
+    }
+}
+
+/// 更新划线的颜色 / 想法
+fn update_annotation_json(
+    conn: &Connection,
+    id: &str,
+    color: Option<&str>,
+    note: Option<&str>,
+) -> Result<(), String> {
+    let now = now_ms();
+    if let Some(c) = color {
+        conn.execute(
+            "UPDATE article_annotations SET color=?1, updated_at=?2 WHERE id=?3",
+            params![c, now, id],
+        )
+        .map_err(|e| e.to_string())?;
+    }
+    if let Some(n) = note {
+        conn.execute(
+            "UPDATE article_annotations SET note=?1, updated_at=?2 WHERE id=?3",
+            params![n, now, id],
+        )
+        .map_err(|e| e.to_string())?;
+    }
+    Ok(())
+}
+
+/// 删除一条划线
+fn delete_annotation_json(conn: &Connection, id: &str) -> Result<(), String> {
+    conn.execute("DELETE FROM article_annotations WHERE id=?1", params![id])
+        .map_err(|e| e.to_string())?;
+    Ok(())
+}
+
+// ============================================================
 // 单测：内存库直接调核心函数（不依赖 AppHandle）
 // 覆盖：迁移幂等 / 一文多集独立排序 / 删文集回流收件箱 /
 //       detach 计数 / 软删三态 / content_hash 去重
@@ -1410,6 +1597,56 @@ mod tests {
         conn.execute_batch("PRAGMA foreign_keys=ON;").unwrap();
         migrate(&conn).unwrap();
         conn
+    }
+
+    #[test]
+    fn annotation_crud_and_guards() {
+        let conn = mem();
+        conn.execute(
+            "INSERT INTO articles(id, source_kind, title, created_at, updated_at) VALUES('a1','web','测试',0,0)",
+            [],
+        )
+        .unwrap();
+
+        // 正常新增 → 返回带 id 的 JSON
+        let out = add_annotation_json(&conn, "a1", 10, 20, "这是一段引文", Some("mark"), Some("想法")).unwrap();
+        let v: serde_json::Value = serde_json::from_str(&out).unwrap();
+        let id = v["id"].as_str().unwrap().to_string();
+        assert_eq!(v["start_offset"].as_i64(), Some(10));
+        assert_eq!(v["quoted_text"].as_str(), Some("这是一段引文"));
+
+        // 列表按偏移升序
+        add_annotation_json(&conn, "a1", 0, 5, "更早的引文", None, None).unwrap();
+        let list: serde_json::Value =
+            serde_json::from_str(&list_annotations_json(&conn, "a1").unwrap()).unwrap();
+        let arr = list.as_array().unwrap();
+        assert_eq!(arr.len(), 2);
+        assert_eq!(arr[0]["start_offset"].as_i64(), Some(0));
+
+        // 更新想法 / 颜色
+        update_annotation_json(&conn, &id, Some("green"), Some("改过的想法")).unwrap();
+        let one: serde_json::Value =
+            serde_json::from_str(&list_annotations_json(&conn, "a1").unwrap()).unwrap();
+        let target = one
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|a| a["id"].as_str() == Some(id.as_str()))
+            .unwrap();
+        assert_eq!(target["color"].as_str(), Some("green"));
+        assert_eq!(target["note"].as_str(), Some("改过的想法"));
+
+        // 删除
+        delete_annotation_json(&conn, &id).unwrap();
+        let after: serde_json::Value =
+            serde_json::from_str(&list_annotations_json(&conn, "a1").unwrap()).unwrap();
+        assert_eq!(after.as_array().unwrap().len(), 1);
+
+        // 守卫：空引文 / 非法区间 / 负偏移 / 文章不存在
+        assert!(add_annotation_json(&conn, "a1", 0, 5, "   ", None, None).is_err());
+        assert!(add_annotation_json(&conn, "a1", 5, 5, "x", None, None).is_err());
+        assert!(add_annotation_json(&conn, "a1", -1, 5, "x", None, None).is_err());
+        assert!(add_annotation_json(&conn, "nope", 0, 5, "x", None, None).is_err());
     }
 
     #[test]
@@ -1433,12 +1670,13 @@ mod tests {
         let v: u32 = conn
             .query_row("PRAGMA user_version", [], |r| r.get(0))
             .unwrap();
-        assert_eq!(v, 1);
+        assert_eq!(v, 2);
         for t in [
             "articles",
             "collections",
             "article_collections",
             "article_index",
+            "article_annotations",
         ] {
             let n: i64 = conn
                 .query_row(

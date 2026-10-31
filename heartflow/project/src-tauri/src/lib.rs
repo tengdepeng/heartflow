@@ -843,6 +843,11 @@ pub fn run() {
             fetcher::cmd_lib_fetch_url,
             fetcher::cmd_lib_retry_fetch,
             fetcher::cmd_lib_add_note,
+            // 书架式文章收藏：文章级划线 / 想法（阅读层）
+            library::cmd_lib_list_annotations,
+            library::cmd_lib_add_annotation,
+            library::cmd_lib_update_annotation,
+            library::cmd_lib_delete_annotation,
             // 书架式文章收藏：库内容打包 / 还原（zip bundle，含正文与离线图）
             library_bundle::cmd_lib_export_bundle,
             library_bundle::cmd_lib_import_bundle,
