@@ -13,6 +13,7 @@ const apiMock = vi.hoisted(() => ({
   deleteArticle: vi.fn(),
   copyArticleTo: vi.fn(),
   attachArticle: vi.fn(),
+  setArticleTags: vi.fn(),
   createCollection: vi.fn(),
   deleteCollection: vi.fn(),
   reorderCollections: vi.fn(),
@@ -137,6 +138,23 @@ describe('文集内层 ArticleCollectionPanel', () => {
     expect(q.collectionId).toBeUndefined()
     expect(wrapper.findAll('button').find((b: any) => b.text() === '移出本书')).toBeUndefined()
     expect(wrapper.findAll('button').find((b: any) => b.text() === '删除')).toBeUndefined()
+  })
+
+  it('显示标签并可添加标签（写入 metadata_json.tags）', async () => {
+    apiMock.listArticles.mockResolvedValue({
+      success: true,
+      data: [article({ tags: ['设计'] })],
+    })
+    apiMock.setArticleTags.mockResolvedValue({ success: true, data: undefined })
+    const wrapper = await mountPanel()
+    expect(wrapper.text()).toContain('设计')
+    await wrapper.find('.acp-tag-add').trigger('click')
+    const input = wrapper.find('.acp-tag-input')
+    expect(input.exists()).toBe(true)
+    await input.setValue('产品')
+    await input.trigger('keyup.enter')
+    await flushPromises()
+    expect(apiMock.setArticleTags).toHaveBeenCalledWith('a1', ['设计', '产品'])
   })
 
   it('首条目的上移按钮禁用', async () => {

@@ -5,8 +5,11 @@
 import { describe, it, expect } from 'vitest'
 import {
   applyHighlights,
+  applyLiveHighlight,
+  clearLiveHighlight,
   computeRangeOffsets,
   currentSelectionOffsets,
+  locateText,
   restoreHighlights,
   textBetweenOffsets,
   type HighlightTarget,
@@ -111,5 +114,41 @@ describe('highlight.ts', () => {
     const el = makeContainer('<p>第一段</p>')
     window.getSelection()?.removeAllRanges()
     expect(currentSelectionOffsets(el)).toBeNull()
+  })
+
+  it('locateText 从游标往后定位句块', () => {
+    const el = makeContainer('<p>第一段</p><p>第一段</p>')
+    // 第一次应命中第一处
+    expect(locateText(el, '第一段')).toEqual({ start: 0, end: 3 })
+    // 带游标时应命中第二处
+    expect(locateText(el, '第一段', 3)).toEqual({ start: 3, end: 6 })
+    // 定位不到返回 null
+    expect(locateText(el, '不存在的句子')).toBeNull()
+  })
+
+  it('applyLiveHighlight 标出当前朗读句块且文字不变', () => {
+    const el = makeContainer('<p>第一段</p><p>第二段</p>')
+    const ok = applyLiveHighlight(el, 3, 6)
+    expect(ok).toBe(true)
+    const live = el.querySelector('mark[data-live="1"]')
+    expect(live).not.toBeNull()
+    expect(live!.textContent).toBe('第二段')
+    expect(el.textContent).toBe('第一段第二段')
+  })
+
+  it('clearLiveHighlight 移除活动高亮但保留文字', () => {
+    const el = makeContainer('<p>第一段</p><p>第二段</p>')
+    applyLiveHighlight(el, 3, 6)
+    clearLiveHighlight(el)
+    expect(el.querySelector('mark[data-live="1"]')).toBeNull()
+    expect(el.textContent).toBe('第一段第二段')
+  })
+
+  it('活动高亮不影响划线高亮共存', () => {
+    const el = makeContainer('<p>第一段</p><p>第二段</p>')
+    applyHighlights(el, [target()])
+    applyLiveHighlight(el, 3, 6)
+    expect(el.querySelectorAll('mark').length).toBe(2)
+    expect(el.textContent).toBe('第一段第二段')
   })
 })

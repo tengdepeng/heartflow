@@ -38,6 +38,8 @@ export interface Article {
   createdAt: number
   updatedAt: number
   metadata: Record<string, unknown>
+  /** 标签（存于 metadata.tags，刻意不建标签表——为知识库底座预留） */
+  tags?: string[]
   collectionCount?: number // 列表附加：所属文集数
   sortOrder?: number // 文集内附加：该集排序号
   addedAt?: number // 文集内附加：加入时间

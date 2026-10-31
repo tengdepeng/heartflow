@@ -20,6 +20,8 @@ const props = defineProps<{
   collectionTitle?: string
   /** 列表口径：collection=某个文集；inbox=未归架；all=全部；trash=回收站 */
   scope?: 'collection' | 'inbox' | 'all' | 'trash'
+  /** 标签筛选（书架层点标签进来时用） */
+  tagFilter?: string
 }>()
 
 const emit = defineEmits<{
@@ -33,6 +35,14 @@ const { articles, collections, loading, error, loadArticles, moveArticle, detach
 const listScope = computed(() => props.scope ?? 'collection')
 /** 是否为「真实文集」视图：决定能否移出/删除/排序（收件箱与全部文章是视图，不是容器） */
 const isCollectionScope = computed(() => listScope.value === 'collection')
+/** 标签筛选后的可见列表 */
+const visibleArticles = computed(() =>
+  props.tagFilter
+    ? articles.value.filter((a) => (a.tags ?? []).includes(props.tagFilter as string))
+    : articles.value,
+)
+/** 排序仅在「真实文集 + 无标签筛选」时可用：筛选态下下标与库内顺序不对应 */
+const canSort = computed(() => isCollectionScope.value && !props.tagFilter)
 
 function reload(): Promise<void> {
   return loadArticles({
@@ -57,6 +67,34 @@ watch(
 const targetCollections = computed(() =>
   collections.value.filter((c) => c.id !== props.collectionId && c.kind === 'collection'),
 )
+
+// ───────────────── 标签（对标 Cubox / 印象笔记的标签体系） ─────────────────
+
+const tagEditingId = ref('')
+const tagDraft = ref('')
+
+function startTagEdit(id: string): void {
+  tagEditingId.value = id
+  tagDraft.value = ''
+}
+
+async function commitTag(a: Article): Promise<void> {
+  const t = tagDraft.value.trim()
+  tagEditingId.value = ''
+  if (!t) return
+  const next = [...(a.tags ?? [])]
+  if (!next.includes(t)) next.push(t)
+  await api.setArticleTags(a.id, next)
+  await reload()
+}
+
+async function removeTag(a: Article, t: string): Promise<void> {
+  await api.setArticleTags(
+    a.id,
+    (a.tags ?? []).filter((x) => x !== t),
+  )
+  await reload()
+}
 
 // ───────────────── 拖拽排序 ─────────────────
 
@@ -154,28 +192,28 @@ function sourceLabel(a: Article): string {
     <p v-if="error" class="acp-error">{{ error }}</p>
 
     <EmptyState
-      v-if="!loading && !articles.length"
-      icon="📖"
-      title="这本书还空着。"
-      hint="去收件箱挑几篇归入本书，或粘贴链接收藏"
+      v-if="!loading && !visibleArticles.length"
+      :icon="tagFilter ? '🏷' : '📖'"
+      :title="tagFilter ? `没有带「${tagFilter}」标签的文章。` : '这本书还空着。'"
+      :hint="tagFilter ? '换个标签，或给文章加上这个标签' : '去收件箱挑几篇归入本书，或粘贴链接收藏'"
       cta-label=""
       :glow="false"
     />
 
     <ul v-else class="acp-list">
       <li
-        v-for="(a, i) in articles"
+        v-for="(a, i) in visibleArticles"
         :key="a.id"
         class="acp-item"
         :class="{ 'is-over': overIndex === i, 'is-dragging': dragIndex === i }"
-        draggable="true"
+        :draggable="canSort"
         @dragstart="onDragStart(i, $event)"
         @dragover="onDragOver(i, $event)"
         @dragleave="overIndex = null"
         @drop="onDrop(i, $event)"
         @dragend="dragIndex = null; overIndex = null"
       >
-        <span class="acp-handle" title="拖拽排序">⠿</span>
+        <span v-if="canSort" class="acp-handle" title="拖拽排序">⠿</span>
         <button class="acp-main" type="button" @click="emit('open-article', a)">
           <div class="acp-title-line">
             <span class="acp-article-title" :title="a.title">{{ a.title || '（无标题）' }}</span>
@@ -193,6 +231,31 @@ function sourceLabel(a: Article): string {
           </div>
           <p v-if="a.excerpt" class="acp-excerpt">{{ a.excerpt }}</p>
         </button>
+
+        <!-- 标签（点击 × 移除；＋ 添加） -->
+        <div class="acp-tags">
+          <span v-for="t in a.tags ?? []" :key="t" class="acp-tag">
+            {{ t }}
+            <button class="acp-tag-x" type="button" title="移除标签" @click.stop="removeTag(a, t)">×</button>
+          </span>
+          <input
+            v-if="tagEditingId === a.id"
+            v-model="tagDraft"
+            class="acp-tag-input"
+            type="text"
+            placeholder="标签，回车"
+            aria-label="添加标签"
+            @keyup.enter="commitTag(a)"
+            @blur="commitTag(a)"
+          />
+          <button
+            v-else
+            class="acp-tag-add"
+            type="button"
+            title="添加标签"
+            @click.stop="startTagEdit(a.id)"
+          >＋</button>
+        </div>
 
         <div class="acp-actions">
           <!-- 排序与两种删除语义只在真实文集视图可用 -->
@@ -409,6 +472,69 @@ function sourceLabel(a: Article): string {
   line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
+}
+
+/* 标签 */
+.acp-tags {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--hf-s-xxs);
+}
+
+.acp-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: var(--hf-f-micro);
+  padding: 0 4px;
+  border-radius: var(--hf-r-xs);
+  background: rgba(var(--accent-rgb), 0.12);
+  color: rgba(var(--accent-text-rgb), 0.9);
+  white-space: nowrap;
+}
+
+.acp-tag-x {
+  border: none;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font-size: var(--hf-f-micro);
+  line-height: 1;
+  padding: 0;
+  opacity: 0.55;
+}
+
+.acp-tag-x:hover {
+  opacity: 1;
+  color: #c46a5a;
+}
+
+.acp-tag-input {
+  width: 68px;
+  font-size: var(--hf-f-micro);
+  font-family: inherit;
+  padding: 0 4px;
+  border-radius: var(--hf-r-xs);
+  border: 1px solid rgba(var(--accent-rgb), 0.3);
+  background: var(--hf-overlay-black-7);
+  color: var(--text-high);
+}
+
+.acp-tag-add {
+  border: 1px dashed rgba(var(--accent-rgb), 0.35);
+  background: transparent;
+  color: rgba(var(--accent-text-rgb), 0.85);
+  cursor: pointer;
+  font-size: var(--hf-f-micro);
+  line-height: 1;
+  padding: 0 4px;
+  border-radius: var(--hf-r-xs);
+}
+
+.acp-tag-add:hover {
+  border-color: rgba(var(--accent-rgb), 0.85);
+  color: var(--accent-text);
 }
 
 .acp-actions {

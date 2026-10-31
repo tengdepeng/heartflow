@@ -13,7 +13,10 @@ import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { markdownToText, renderMarkdown, resolveHtmlAssets } from '../../engine/library/markdown'
 import {
   applyHighlights,
+  applyLiveHighlight,
+  clearLiveHighlight,
   currentSelectionOffsets,
+  locateText,
   type HighlightTarget,
 } from '../../engine/library/highlight'
 import { useArticleShelf } from '../../engine/library/useArticleShelf'
@@ -140,6 +143,8 @@ async function refreshHighlights(): Promise<void> {
   await nextTick()
   const el = contentEl.value
   if (!el) return
+  // 朗读文本 = 渲染后的可见文本（与画面一致，句块因此是渲染文本的子串）
+  renderedText.value = el.textContent ?? ''
   const targets: HighlightTarget[] = annotations.value.map((a) => ({
     id: a.id,
     startOffset: a.startOffset,
@@ -236,10 +241,43 @@ function scrollToHighlight(a: ArticleAnnotation): void {
   }
 }
 
-// ───────────────── TTS 朗读 ─────────────────
+// ───────────────── TTS 朗读 + 跟读高亮 ─────────────────
 
 /** 上次写回进度的句块下标（避免每块都写库） */
 let lastSavedChunk = -1
+
+/** 渲染后的可见文本（喂给 TTS，保证朗读内容与所见完全一致） */
+const renderedText = ref('')
+/** 跟读游标：记录已朗读到的文本位置，避免重复定位同一句 */
+const liveCursor = ref(0)
+
+/** 朗读文本：优先渲染文本（与画面一致），无正文时退回纯文本 */
+function readAloudText(): string {
+  return renderedText.value.trim() || plainText.value.trim()
+}
+
+/** 跟读高亮：把当前朗读句块在正文里标出来并滚动到视野中央 */
+function syncLiveHighlight(): void {
+  const el = contentEl.value
+  if (!el) return
+  if (tts.state.value === 'idle') {
+    clearLiveHighlight(el)
+    liveCursor.value = 0
+    return
+  }
+  if (tts.state.value !== 'playing') return
+  const idx = tts.progress.value.index
+  const chunk = tts.sentences.value[idx]
+  if (!chunk) return
+  const found = locateText(el, chunk, liveCursor.value)
+  if (!found) return
+  if (!applyLiveHighlight(el, found.start, found.end)) return
+  liveCursor.value = found.end
+  const mark = el.querySelector('mark[data-live="1"]') as HTMLElement | null
+  if (mark && typeof mark.scrollIntoView === 'function') {
+    mark.scrollIntoView({ block: 'center', behavior: 'smooth' })
+  }
+}
 
 watch(
   () => tts.progress.value.index,
@@ -253,6 +291,15 @@ watch(
         readStatus: 'reading',
       })
     }
+    syncLiveHighlight()
+  },
+)
+
+watch(
+  () => tts.state.value,
+  () => {
+    if (tts.state.value === 'idle') liveCursor.value = 0
+    syncLiveHighlight()
   },
 )
 
@@ -265,8 +312,10 @@ function toggleSpeak(): void {
     tts.resume()
     return
   }
-  if (!plainText.value.trim()) return
-  tts.speak(plainText.value)
+  const text = readAloudText()
+  if (!text) return
+  liveCursor.value = 0
+  tts.speak(text)
 }
 
 function stopSpeak(): void {
@@ -660,6 +709,15 @@ onBeforeUnmount(() => {
 .arp-content :deep(code) {
   font-family: var(--hf-font-mono, monospace);
   font-size: 0.9em;
+}
+
+/* 跟读高亮：当前正在朗读的句块 */
+.arp-content :deep(mark.arp-hl-live) {
+  background: rgba(var(--accent-rgb), 0.28);
+  color: inherit;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px rgba(var(--accent-rgb), 0.45);
+  padding: 0 1px;
 }
 
 /* 划线高亮（回放时由 highlight.ts 注入 <mark>） */

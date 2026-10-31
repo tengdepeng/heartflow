@@ -30,6 +30,7 @@ const selected = computed(() => collections.value.find((c) => c.id === selectedI
 
 onMounted(() => {
   void refreshCollections()
+  void loadAllArticles()
 })
 
 // ───────────────── 新建文集 ─────────────────
@@ -274,6 +275,88 @@ async function doImport(): Promise<void> {
   }
 }
 
+// ───────────────── 本地笔记（个人笔记统一进书架） ─────────────────
+
+const noteOpen = ref(false)
+const noteTitle = ref('')
+const noteBody = ref('')
+const noteErr = ref('')
+
+function openNote(): void {
+  noteOpen.value = true
+  noteTitle.value = ''
+  noteBody.value = ''
+  noteErr.value = ''
+}
+
+async function saveNote(): Promise<void> {
+  const body = noteBody.value.trim()
+  if (!body) {
+    noteErr.value = '笔记内容为空'
+    return
+  }
+  noteErr.value = ''
+  const r = await api.addNote(noteTitle.value.trim() || '未命名笔记', body)
+  if (!r.success) {
+    noteErr.value = r.error ?? '保存笔记失败'
+    return
+  }
+  noteOpen.value = false
+  noteTitle.value = ''
+  noteBody.value = ''
+  await loadAllArticles()
+  await refreshCollections()
+}
+
+// ───────────────── 剪贴板一键采集（对标浏览器扩展的本地替代） ─────────────────
+
+const clipMsg = ref('')
+
+async function pasteFromClipboard(): Promise<void> {
+  clipMsg.value = ''
+  try {
+    const text = await navigator.clipboard.readText()
+    const m = text.match(/https?:\/\/\S+/)
+    if (!m) {
+      clipMsg.value = '剪贴板里没有找到链接'
+      return
+    }
+    captureUrl.value = m[0]
+    clipMsg.value = '已从剪贴板取到链接，回车即可收藏'
+  } catch {
+    clipMsg.value = '读取剪贴板失败（可能未授权），请手动粘贴链接'
+  }
+}
+
+// ───────────────── 标签（对标 Cubox / 印象笔记） ─────────────────
+
+const allArticles = ref<Article[]>([])
+const activeTag = ref('')
+
+/** 全部文章的标签聚合（按篇数倒序） */
+const allTags = computed(() => {
+  const map = new Map<string, number>()
+  for (const a of allArticles.value) {
+    for (const t of a.tags ?? []) map.set(t, (map.get(t) ?? 0) + 1)
+  }
+  return [...map.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+})
+
+async function loadAllArticles(): Promise<void> {
+  const r = await api.listArticles({ scope: 'all' })
+  allArticles.value = r.success && r.data ? r.data : []
+}
+
+/** 点标签 → 在「全部文章」视图里按该标签筛选（再点一次取消） */
+function filterByTag(t: string): void {
+  activeTag.value = activeTag.value === t ? '' : t
+  const all = collections.value.find((c) => c.kind === 'all')
+  if (all) {
+    readingArticle.value = null
+    selectedId.value = all.id
+  }
+}
+
 // ───────────────── 下钻 ─────────────────
 function openCollection(c: Collection): void {
   readingArticle.value = null
@@ -337,8 +420,17 @@ function initials(title: string): string {
         <button class="asp-capture-btn" type="button" :disabled="capturing" @click="doCapture">
           {{ capturing ? '抓取中…' : '收藏这篇' }}
         </button>
+        <button
+          class="asp-capture-btn"
+          type="button"
+          title="从剪贴板取链接（对标浏览器扩展的一键收藏）"
+          @click="pasteFromClipboard"
+        >
+          📋 剪贴板
+        </button>
       </div>
       <p v-if="captureMsg" class="asp-msg">{{ captureMsg }}</p>
+      <p v-if="clipMsg" class="asp-msg">{{ clipMsg }}</p>
       <p v-if="captureErr" class="asp-error">{{ captureErr }}</p>
 
       <div class="asp-tools">
@@ -357,7 +449,46 @@ function initials(title: string): string {
           <button class="asp-act" type="button" :disabled="searching" @click="doSearch">
             {{ searching ? '检索中…' : '检索' }}
           </button>
+          <button class="asp-note-btn" type="button" title="写一条本地笔记" @click="openNote">
+            ✎ 写笔记
+          </button>
           <button class="asp-new" type="button" @click="startCreate">＋ 新建文集</button>
+        </div>
+      </div>
+
+      <!-- 标签栏：点标签在「全部文章」里筛选（对标 Cubox / 印象笔记的标签体系） -->
+      <div v-if="allTags.length" class="asp-tagbar">
+        <span class="asp-tagbar-label">标签</span>
+        <button
+          v-for="[t, n] in allTags"
+          :key="t"
+          class="asp-tagbar-chip"
+          :class="{ on: activeTag === t }"
+          type="button"
+          @click="filterByTag(t)"
+        >{{ t }}<em>{{ n }}</em></button>
+      </div>
+
+      <!-- 本地笔记录入（个人笔记也进书架） -->
+      <div v-if="noteOpen" class="asp-note">
+        <input
+          v-model="noteTitle"
+          class="asp-input asp-input--title"
+          type="text"
+          placeholder="笔记标题（可空）"
+          aria-label="笔记标题"
+        />
+        <textarea
+          v-model="noteBody"
+          class="asp-textarea"
+          rows="6"
+          placeholder="写点什么…（支持 Markdown）"
+          aria-label="笔记正文"
+        />
+        <p v-if="noteErr" class="asp-error">{{ noteErr }}</p>
+        <div class="asp-create-actions">
+          <button class="asp-act asp-act--primary" type="button" @click="saveNote">存下</button>
+          <button class="asp-act" type="button" @click="noteOpen = false">取消</button>
         </div>
       </div>
 
@@ -498,6 +629,7 @@ function initials(title: string): string {
       :collection-id="selected.id"
       :collection-title="selected.title"
       :scope="selected.kind === 'inbox' ? 'inbox' : selected.kind === 'all' ? 'all' : 'collection'"
+      :tag-filter="activeTag"
       @back="backToShelf"
       @open-article="openArticle"
     />
@@ -519,6 +651,76 @@ function initials(title: string): string {
   display: flex;
   flex-direction: column;
   gap: var(--hf-s-md);
+}
+
+/* 标签栏 */
+.asp-tagbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--hf-s-xs);
+  padding-top: var(--hf-s-xs);
+  border-top: 1px solid rgba(var(--accent-rgb), 0.08);
+}
+
+.asp-tagbar-label {
+  font-size: var(--hf-f-micro);
+  color: rgba(var(--accent-text-rgb), 0.75);
+}
+
+.asp-tagbar-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  border: 1px solid rgba(var(--accent-rgb), 0.25);
+  background: rgba(var(--accent-rgb), 0.08);
+  color: rgba(var(--accent-text-rgb), 0.9);
+  font-size: var(--hf-f-micro);
+  font-family: inherit;
+  padding: 0 5px;
+  border-radius: var(--hf-r-xs);
+  cursor: pointer;
+}
+
+.asp-tagbar-chip em {
+  font-style: normal;
+  opacity: 0.6;
+  font-variant-numeric: tabular-nums;
+}
+
+.asp-tagbar-chip.on {
+  background: rgba(var(--accent-rgb), 0.25);
+  border-color: rgba(var(--accent-rgb), 0.85);
+  color: var(--accent-text);
+}
+
+/* 笔记面板 */
+.asp-note {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hf-s-xs);
+  padding: var(--hf-s-md);
+  border-radius: var(--hf-r-md);
+  background: rgba(var(--bg-card-rgb), 0.45);
+  border: 1px solid rgba(var(--accent-rgb), 0.12);
+}
+
+.asp-textarea {
+  width: 100%;
+  font-size: var(--hf-f-xs);
+  font-family: inherit;
+  line-height: 1.6;
+  padding: var(--hf-s-xs);
+  border-radius: var(--hf-r-xs);
+  border: 1px solid rgba(var(--accent-rgb), 0.25);
+  background: var(--hf-overlay-black-7);
+  color: var(--text-high);
+  resize: vertical;
+}
+
+.asp-textarea:focus {
+  outline: none;
+  border-color: rgba(var(--accent-rgb), 0.85);
 }
 
 .asp-tools {
@@ -626,6 +828,7 @@ function initials(title: string): string {
 }
 
 .asp-new,
+.asp-note-btn,
 .asp-capture-btn {
   border: 1px solid rgba(var(--accent-rgb), 0.3);
   background: rgba(var(--accent-rgb), 0.12);
@@ -639,6 +842,7 @@ function initials(title: string): string {
 }
 
 .asp-new:hover,
+.asp-note-btn:hover,
 .asp-capture-btn:hover:not(:disabled) {
   background: rgba(var(--accent-rgb), 0.2);
   border-color: rgba(var(--accent-rgb), 0.85);

@@ -36,6 +36,11 @@ function parseJsonMeta(raw: unknown): Record<string, unknown> {
 
 /** 后端 articles 行（snake_case + metadata_json 字符串）→ Article */
 function mapArticle(raw: Record<string, unknown>): Article {
+  const meta = parseJsonMeta(raw.metadata_json)
+  const rawTags = meta.tags
+  const tags = Array.isArray(rawTags)
+    ? rawTags.filter((t): t is string => typeof t === 'string')
+    : []
   return {
     id: raw.id as string,
     sourceKind: raw.source_kind as Article['sourceKind'],
@@ -62,7 +67,8 @@ function mapArticle(raw: Record<string, unknown>): Article {
     trashedAt: (raw.trashed_at as number | null) ?? null,
     createdAt: (raw.created_at as number) ?? 0,
     updatedAt: (raw.updated_at as number) ?? 0,
-    metadata: parseJsonMeta(raw.metadata_json),
+    metadata: meta,
+    tags,
     collectionCount: raw.collection_count as number | undefined,
     sortOrder: raw.sort_order as number | undefined,
     addedAt: raw.added_at as number | undefined,
@@ -367,6 +373,14 @@ export function updateAnnotation(
 /** 删除一条划线 */
 export function deleteAnnotation(id: string): Promise<CommandResult<void>> {
   return safeInvoke<void>('cmd_lib_delete_annotation', { id })
+}
+
+/** 设置文章标签（存 metadata_json.tags；后端去空白去重） */
+export function setArticleTags(articleId: string, tags: string[]): Promise<CommandResult<void>> {
+  return safeInvoke<void>('cmd_lib_set_article_tags', {
+    articleId,
+    tags: JSON.stringify(tags),
+  })
 }
 
 // ───────────────────────── 检索 ─────────────────────────
