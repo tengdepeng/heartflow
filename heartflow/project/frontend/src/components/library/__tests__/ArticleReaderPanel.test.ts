@@ -1,0 +1,109 @@
+// ============================================================
+// 书架式文章收藏 · 阅读层测试（T07）
+// 覆盖：Markdown 渲染 / 读取失败回退摘要 / 上下篇导航
+// ============================================================
+import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { mount, flushPromises } from '@vue/test-utils'
+
+const apiMock = vi.hoisted(() => ({
+  readMarkdown: vi.fn(),
+  updateArticle: vi.fn(),
+  copyArticleTo: vi.fn(),
+  detachArticle: vi.fn(),
+  listCollections: vi.fn(),
+  listArticles: vi.fn(),
+}))
+
+vi.mock('../../../engine/library/api', () => apiMock)
+
+function article(overrides: Record<string, any> = {}) {
+  return {
+    id: 'a1',
+    sourceKind: 'wechat' as const,
+    sourceAccount: '某公众号',
+    author: '作者甲',
+    title: '一篇长文',
+    url: 'https://mp.weixin.qq.com/s/xxx',
+    urlCanonical: 'https://mp.weixin.qq.com/s/xxx',
+    publishedAt: null,
+    contentMdPath: 'md/a1.md',
+    contentTextPath: '',
+    excerpt: '这是摘要',
+    wordCount: 1200,
+    coverPath: '',
+    fetchStatus: 'ok' as const,
+    fetchError: '',
+    assetsPartial: false,
+    fetchedAt: 0,
+    contentHash: 'h1',
+    readStatus: 'unread' as const,
+    progress: 0,
+    lastReadAt: null,
+    trashed: false,
+    trashedAt: null,
+    createdAt: 0,
+    updatedAt: 0,
+    metadata: {},
+    collectionCount: 1,
+    ...overrides,
+  }
+}
+
+async function mountPanel(props: Record<string, any> = {}) {
+  vi.resetModules()
+  const mod = await import('../ArticleReaderPanel.vue')
+  const wrapper = mount(mod.default, {
+    props: { article: article(), ...props },
+  })
+  await flushPromises()
+  return wrapper
+}
+
+describe('阅读层 ArticleReaderPanel', () => {
+  beforeEach(() => {
+    vi.clearAllMocks()
+    apiMock.readMarkdown.mockResolvedValue({
+      success: true,
+      data: '# 正文标题\n\n这是第一段正文。',
+    })
+    apiMock.listCollections.mockResolvedValue({ success: true, data: [] })
+  })
+
+  it('把落盘 Markdown 渲染为 HTML', async () => {
+    const wrapper = await mountPanel()
+    expect(apiMock.readMarkdown).toHaveBeenCalledWith('md/a1.md')
+    expect(wrapper.html()).toContain('<h1>')
+    expect(wrapper.text()).toContain('正文标题')
+    expect(wrapper.text()).toContain('这是第一段正文。')
+  })
+
+  it('正文读取失败时回退到摘要，不白屏', async () => {
+    apiMock.readMarkdown.mockResolvedValue({ success: false, error: '文件不存在' })
+    const wrapper = await mountPanel()
+    expect(wrapper.text()).toContain('文件不存在')
+    expect(wrapper.text()).toContain('这是摘要')
+  })
+
+  it('无正文文件时直接展示摘要', async () => {
+    apiMock.readMarkdown.mockResolvedValue({ success: true, data: '' })
+    const wrapper = await mountPanel({ article: article({ contentMdPath: '', excerpt: '只有摘要' }) })
+    expect(wrapper.text()).toContain('只有摘要')
+  })
+
+  it('上/下篇按文集顺序切换', async () => {
+    const siblings = [article(), article({ id: 'a2', title: '第二篇' })]
+    const wrapper = await mountPanel({ siblings })
+    expect(wrapper.text()).toContain('1 / 2')
+    const nextBtn = wrapper.findAll('button').find((b) => b.text().includes('下一篇'))
+    await nextBtn!.trigger('click')
+    const emitted = wrapper.emitted('open-article')
+    expect(emitted).toBeTruthy()
+    expect((emitted![0][0] as any).id).toBe('a2')
+  })
+
+  it('首篇的「上一篇」禁用', async () => {
+    const wrapper = await mountPanel({ siblings: [article(), article({ id: 'a2' })] })
+    const prevBtn = wrapper.findAll('button').find((b) => b.text().includes('上一篇'))
+    expect(prevBtn!.attributes('disabled')).toBeDefined()
+  })
+})
