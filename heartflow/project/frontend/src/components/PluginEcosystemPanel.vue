@@ -181,7 +181,6 @@ const REC_TYPE_META: Record<string, string> = {
   discovery: '发现',
   usage: '使用',
 }
-function recoType(t: string): string { return REC_TYPE_META[t] ?? t }
 function recoLabel(t: string): string { return REC_TYPE_META[t] ?? t }
 
 function catPct(count: number): string {
