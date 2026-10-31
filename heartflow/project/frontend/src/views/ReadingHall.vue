@@ -219,6 +219,11 @@
       <BookShelfPanel @open-reading="openBookForReading" />
     </div>
 
+    <!-- ========== 藏书阁（书架式文章收藏：文集 / 一文多归属 / 拖拽排序，T05–T07） ========== -->
+    <div data-enter v-if="activeTab === 'library'" class="rh-panel rh-library-panel">
+      <ArticleShelfPanel />
+    </div>
+
     <!-- ========== 待读箱（乙-3：本地 content_snapshot，打开阅读 / 转正书架） ========== -->
     <div data-enter v-if="activeTab === 'inbox'" class="rh-panel rh-inbox-panel">
       <ReadingInboxPanel @open-item="openInboxItem" />
@@ -366,6 +371,7 @@ import RecallPanel from '../components/RecallPanel.vue'
 import ReadingSpeedInsightPanel from '../components/ReadingSpeedInsightPanel.vue'
 import AskBookPanel from '../components/AskBookPanel.vue'
 import FlipBookPanel from '../components/FlipBookPanel.vue'
+import ArticleShelfPanel from '../components/library/ArticleShelfPanel.vue'
 
 // ---- 选项卡 ----
 const { entranceRef, entranceClass } = useViewEntrance()
@@ -378,6 +384,7 @@ const tabs = [
   { key: 'inbox', label: '待读箱' },
   { key: 'lifebook', label: '人生之书' },
   { key: 'shelf', label: '书架' },
+  { key: 'library', label: '藏书阁' },
   { key: 'calendar', label: '日历' },
   { key: 'quote', label: '金句' },
   { key: 'report', label: '报告' },
@@ -386,7 +393,7 @@ const tabs = [
   { key: 'memo', label: '读书便签' },
   { key: 'speed', label: '速度·洞察' },
 ] as const
-const activeTab = ref<'book' | 'excerpts' | 'review' | 'inbox' | 'lifebook' | 'shelf' | 'calendar' | 'quote' | 'report' | 'narrative' | 'flipbook' | 'memo' | 'speed'>('book')
+const activeTab = ref<'book' | 'excerpts' | 'review' | 'inbox' | 'lifebook' | 'shelf' | 'library' | 'calendar' | 'quote' | 'report' | 'narrative' | 'flipbook' | 'memo' | 'speed'>('book')
 
 // ---- 阅读文本 ----
 const reading = useReading()

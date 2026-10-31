@@ -1,0 +1,568 @@
+<!--
+  书架式文章收藏 · 书架层（T05）
+  顶层视图：卡片 = 一本文集（bookshelf 意义上的「书」），可新建 / 删除 / 拖拽排序。
+  文集内文章列表与阅读器分别由 ArticleCollectionPanel / ArticleReaderPanel 承接，
+  三层在同一个阅览殿页签内下钻，避免为子视图新增路由（不触发 room-wiring 闸门）。
+-->
+<script setup lang="ts">
+import { computed, onMounted, ref } from 'vue'
+import EmptyState from '../EmptyState.vue'
+import ArticleCollectionPanel from './ArticleCollectionPanel.vue'
+import ArticleReaderPanel from './ArticleReaderPanel.vue'
+import { useArticleShelf } from '../../engine/library/useArticleShelf'
+import * as api from '../../engine/library/api'
+import type { Article, Collection } from '../../engine/library/types'
+
+const { collections, loading, error, refreshCollections, createCollection } = useArticleShelf()
+
+/** 下钻状态：null = 书架层；有值 = 文集内层 */
+const selectedId = ref<string | null>(null)
+/** 阅读层打开的文章 */
+const readingArticle = ref<Article | null>(null)
+/** 阅读层的上/下篇依据：当前文集内按 sort_order 排好的文章 */
+const readingSiblings = ref<Article[]>([])
+
+/** 内置容器（收件箱 / 全部文章）永远置顶，不参与拖拽排序 */
+const builtinCollections = computed(() => collections.value.filter((c) => c.kind !== 'collection'))
+/** 用户自建文集 */
+const userCollections = computed(() => collections.value.filter((c) => c.kind === 'collection'))
+const selected = computed(() => collections.value.find((c) => c.id === selectedId.value) ?? null)
+
+onMounted(() => {
+  void refreshCollections()
+})
+
+// ───────────────── 新建文集 ─────────────────
+
+const creating = ref(false)
+const draftTitle = ref('')
+const draftSubtitle = ref('')
+const draftColor = ref('')
+
+/** 备选书脊色（玻璃拟态下用低饱和金属色） */
+const SPINE_COLORS = ['#c49a5a', '#7a9bb5', '#a8798f', '#7fa07a', '#b58b6b', '#8b86c4'] as const
+
+function startCreate(): void {
+  creating.value = true
+  draftTitle.value = ''
+  draftSubtitle.value = ''
+  draftColor.value = SPINE_COLORS[0]
+}
+
+function cancelCreate(): void {
+  creating.value = false
+}
+
+async function submitCreate(): Promise<void> {
+  const title = draftTitle.value.trim()
+  if (!title) return
+  await createCollection({ title, subtitle: draftSubtitle.value.trim(), spineColor: draftColor.value })
+  creating.value = false
+}
+
+// ───────────────── 删除文集（两步确认，明确「文章保留」） ─────────────────
+
+const confirmDeleteId = ref<string | null>(null)
+
+function askDelete(id: string): void {
+  confirmDeleteId.value = id
+}
+
+function cancelDelete(): void {
+  confirmDeleteId.value = null
+}
+
+async function doDelete(c: Collection): Promise<void> {
+  confirmDeleteId.value = null
+  await api.deleteCollection(c.id)
+  await refreshCollections()
+}
+
+// ───────────────── 拖拽排序（自研 HTML5 drag，零第三方依赖） ─────────────────
+
+const dragIndex = ref<number | null>(null)
+const overIndex = ref<number | null>(null)
+
+function onDragStart(index: number, e: DragEvent): void {
+  dragIndex.value = index
+  if (e.dataTransfer) {
+    e.dataTransfer.effectAllowed = 'move'
+    // Firefox 需要设置数据才会触发 drag
+    e.dataTransfer.setData('text/plain', String(index))
+  }
+}
+
+function onDragOver(index: number, e: DragEvent): void {
+  e.preventDefault()
+  overIndex.value = index
+}
+
+function onDragLeave(): void {
+  overIndex.value = null
+}
+
+async function onDrop(index: number, e: DragEvent): Promise<void> {
+  e.preventDefault()
+  const from = dragIndex.value
+  dragIndex.value = null
+  overIndex.value = null
+  if (from === null || from === index) return
+  const next = userCollections.value.slice()
+  const [moved] = next.splice(from, 1)
+  if (!moved) return
+  next.splice(index, 0, moved)
+  // 内置容器固定在前，整体 id 顺序一次性提交
+  const orderedIds = [...builtinCollections.value.map((c) => c.id), ...next.map((c) => c.id)]
+  await api.reorderCollections(orderedIds)
+  await refreshCollections()
+}
+
+// ───────────────── 下钻 ─────────────────
+
+function openCollection(c: Collection): void {
+  readingArticle.value = null
+  selectedId.value = c.id
+}
+
+function backToShelf(): void {
+  readingArticle.value = null
+  selectedId.value = null
+}
+
+function openArticle(a: Article): void {
+  readingArticle.value = a
+  // 上/下篇依据：当前文集内按 sort_order 排好的文章列表
+  const cid = selectedId.value
+  if (!cid) {
+    readingSiblings.value = []
+    return
+  }
+  void api
+    .listArticles({ scope: 'collection', collectionId: cid, sort: 'custom' })
+    .then((r) => {
+      readingSiblings.value = r.success && r.data ? r.data : []
+    })
+}
+
+// ───────────────── 视觉辅助 ─────────────────
+
+/** 无封面时按标题派生确定性渐变 + 首字（与既有 ShelfGridPanel 同思路） */
+function coverStyle(title: string, spineColor: string): Record<string, string> {
+  if (spineColor) {
+    return { background: `linear-gradient(135deg, ${spineColor}, rgba(0,0,0,0.55))` }
+  }
+  let h = 0
+  for (let i = 0; i < title.length; i++) h = (h * 31 + title.charCodeAt(i)) >>> 0
+  const hue = h % 360
+  return { background: `linear-gradient(135deg, hsl(${hue} 30% 36%), hsl(${(hue + 42) % 360} 28% 22%))` }
+}
+
+function initials(title: string): string {
+  const t = title.trim()
+  if (!t) return '集'
+  return t.slice(0, 2)
+}
+</script>
+
+<template>
+  <section class="asp" aria-label="文章书架">
+    <!-- ========== 书架层 ========== -->
+    <template v-if="!selected">
+      <div class="asp-tools">
+        <div class="asp-stats">
+          <span class="asp-stat">共 {{ userCollections.length }} 本文集</span>
+        </div>
+        <button class="asp-new" type="button" @click="startCreate">＋ 新建文集</button>
+      </div>
+
+      <p v-if="error" class="asp-error">{{ error }}</p>
+
+      <!-- 内置容器 -->
+      <div v-if="builtinCollections.length" class="asp-builtin">
+        <button
+          v-for="c in builtinCollections"
+          :key="c.id"
+          class="asp-chip"
+          type="button"
+          @click="openCollection(c)"
+        >
+          {{ c.kind === 'inbox' ? '📥 收件箱' : '📚 全部文章' }}
+        </button>
+      </div>
+
+      <!-- 新建表单 -->
+      <div v-if="creating" class="asp-create">
+        <input
+          v-model="draftTitle"
+          class="asp-input"
+          type="text"
+          placeholder="文集名，如「设计随笔」"
+          aria-label="文集名"
+        />
+        <input
+          v-model="draftSubtitle"
+          class="asp-input asp-input--sub"
+          type="text"
+          placeholder="副标题（可空）"
+          aria-label="副标题"
+        />
+        <div class="asp-colors">
+          <button
+            v-for="c in SPINE_COLORS"
+            :key="c"
+            class="asp-color"
+            :class="{ on: draftColor === c }"
+            type="button"
+            :style="{ background: c }"
+            :aria-label="`书脊色 ${c}`"
+            @click="draftColor = c"
+          />
+        </div>
+        <div class="asp-create-actions">
+          <button class="asp-act asp-act--primary" type="button" @click="submitCreate">建好</button>
+          <button class="asp-act" type="button" @click="cancelCreate">取消</button>
+        </div>
+      </div>
+
+      <!-- 空态：复用共享 EmptyState -->
+      <EmptyState
+        v-if="!loading && !userCollections.length && !creating"
+        icon="📚"
+        title="书架还空着。"
+        hint="新建一本文集，把收藏的文章归架成册"
+        cta-label="新建文集"
+        :glow="false"
+        @cta="startCreate"
+      />
+
+      <div v-else class="asp-grid">
+        <article
+          v-for="(c, i) in userCollections"
+          :key="c.id"
+          class="asp-card"
+          :class="{ 'is-over': overIndex === i, 'is-dragging': dragIndex === i }"
+          draggable="true"
+          @dragstart="onDragStart(i, $event)"
+          @dragover="onDragOver(i, $event)"
+          @dragleave="onDragLeave"
+          @drop="onDrop(i, $event)"
+          @dragend="dragIndex = null; overIndex = null"
+        >
+          <button
+            class="asp-cover"
+            type="button"
+            :title="`打开《${c.title}》`"
+            @click="openCollection(c)"
+          >
+            <span class="asp-cover-ph" :style="coverStyle(c.title, c.spineColor)">
+              {{ initials(c.title) }}
+            </span>
+            <span class="asp-count">{{ c.articleCount ?? 0 }} 篇</span>
+          </button>
+          <div class="asp-meta">
+            <div class="asp-name" :title="c.title">{{ c.title }}</div>
+            <div v-if="c.subtitle" class="asp-sub" :title="c.subtitle">{{ c.subtitle }}</div>
+          </div>
+          <div class="asp-actions">
+            <template v-if="confirmDeleteId === c.id">
+              <span class="asp-confirm-tip">原文保留，回到收件箱</span>
+              <button class="asp-act asp-act--danger" type="button" @click="doDelete(c)">确认删除</button>
+              <button class="asp-act" type="button" @click="cancelDelete">取消</button>
+            </template>
+            <template v-else>
+              <span class="asp-handle" title="拖拽排序">⠿</span>
+              <button class="asp-act asp-act--danger" type="button" @click="askDelete(c.id)">删除</button>
+            </template>
+          </div>
+        </article>
+      </div>
+    </template>
+
+    <!-- ========== 文集内层 ========== -->
+    <ArticleCollectionPanel
+      v-else
+      :collection-id="selected.id"
+      :collection-title="selected.title"
+      @back="backToShelf"
+      @open-article="openArticle"
+    />
+
+    <!-- ========== 阅读层 ========== -->
+    <ArticleReaderPanel
+      v-if="readingArticle"
+      :article="readingArticle"
+      :collection-id="selected?.id ?? null"
+      :siblings="readingSiblings"
+      @close="readingArticle = null"
+      @open-article="openArticle"
+    />
+  </section>
+</template>
+
+<style scoped>
+.asp {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hf-s-md);
+}
+
+.asp-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--hf-s-md);
+}
+
+.asp-stats {
+  display: flex;
+  gap: var(--hf-s-sm);
+}
+
+.asp-stat {
+  font-size: var(--hf-f-xs);
+  color: rgba(var(--accent-text-rgb), 0.85);
+  white-space: nowrap;
+}
+
+.asp-new {
+  border: 1px solid rgba(var(--accent-rgb), 0.3);
+  background: rgba(var(--accent-rgb), 0.12);
+  color: var(--accent-text);
+  font-size: var(--hf-f-xs);
+  font-family: inherit;
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-md);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.asp-new:hover {
+  background: rgba(var(--accent-rgb), 0.2);
+  border-color: rgba(var(--accent-rgb), 0.85);
+}
+
+.asp-error {
+  margin: 0;
+  font-size: var(--hf-f-xs);
+  color: #c46a5a;
+}
+
+.asp-builtin {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--hf-s-xs);
+}
+
+.asp-chip {
+  border: 1px dashed rgba(var(--accent-rgb), 0.3);
+  background: transparent;
+  color: rgba(var(--accent-text-rgb), 0.85);
+  font-size: var(--hf-f-xs);
+  font-family: inherit;
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
+  cursor: pointer;
+}
+
+.asp-chip:hover {
+  border-color: rgba(var(--accent-rgb), 0.85);
+  color: var(--accent-text);
+}
+
+.asp-create {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hf-s-xs);
+  padding: var(--hf-s-md);
+  border-radius: var(--hf-r-md);
+  background: rgba(var(--bg-card-rgb), 0.45);
+  border: 1px solid rgba(var(--accent-rgb), 0.12);
+}
+
+.asp-input {
+  width: 100%;
+  font-size: var(--hf-f-xs);
+  padding: var(--hf-s-xxs) var(--hf-s-xs);
+  border-radius: var(--hf-r-xs);
+  border: 1px solid rgba(var(--accent-rgb), 0.25);
+  background: var(--hf-overlay-black-7);
+  color: var(--text-high);
+  font-family: inherit;
+}
+
+.asp-input:focus {
+  outline: none;
+  border-color: rgba(var(--accent-rgb), 0.85);
+}
+
+.asp-colors {
+  display: flex;
+  gap: var(--hf-s-xxs);
+}
+
+.asp-color {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1px solid rgba(var(--accent-rgb), 0.25);
+  cursor: pointer;
+  padding: 0;
+}
+
+.asp-color.on {
+  box-shadow: 0 0 0 2px rgba(var(--accent-rgb), 0.85);
+}
+
+.asp-create-actions {
+  display: flex;
+  gap: var(--hf-s-xs);
+}
+
+.asp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+  gap: var(--hf-s-md);
+}
+
+.asp-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hf-s-xs);
+  padding: var(--hf-s-sm);
+  border-radius: var(--hf-r-md);
+  background: rgba(var(--bg-card-rgb), 0.45);
+  border: 1px solid rgba(var(--accent-rgb), 0.08);
+  transition: border-color var(--hf-motion-md), transform var(--hf-motion-sm);
+}
+
+.asp-card:hover {
+  border-color: rgba(var(--accent-rgb), 0.25);
+  transform: translateY(-2px);
+}
+
+.asp-card.is-over {
+  border-color: rgba(var(--accent-rgb), 0.85);
+  border-style: dashed;
+}
+
+.asp-card.is-dragging {
+  opacity: 0.45;
+}
+
+.asp-cover {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  padding: 0;
+  border: none;
+  border-radius: var(--hf-r-sm);
+  overflow: hidden;
+  cursor: pointer;
+  background: var(--hf-overlay-black-8);
+}
+
+.asp-cover-ph {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  font-size: var(--hf-f-xl);
+  font-weight: var(--hf-fw-medium);
+  color: rgba(var(--hf-ink-white-rgb), 0.82);
+  letter-spacing: 2px;
+}
+
+.asp-count {
+  position: absolute;
+  right: var(--hf-s-xs);
+  bottom: var(--hf-s-xs);
+  font-size: var(--hf-f-micro);
+  font-variant-numeric: tabular-nums;
+  color: rgba(var(--hf-ink-white-rgb), 0.9);
+  background: rgba(0, 0, 0, 0.35);
+  padding: 1px 4px;
+  border-radius: var(--hf-r-xs);
+}
+
+.asp-meta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hf-s-xxs);
+  min-width: 0;
+}
+
+.asp-name {
+  font-size: var(--hf-f-xs);
+  color: rgba(var(--text-primary-rgb), 0.9);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.asp-sub {
+  font-size: var(--hf-f-micro);
+  color: rgba(var(--text-primary-rgb), 0.4);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.asp-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--hf-s-xxs);
+  flex-wrap: wrap;
+}
+
+.asp-handle {
+  cursor: grab;
+  font-size: var(--hf-f-xs);
+  color: rgba(var(--text-primary-rgb), 0.35);
+  line-height: 1;
+}
+
+.asp-confirm-tip {
+  font-size: var(--hf-f-micro);
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.asp-act {
+  border: 1px solid rgba(var(--accent-rgb), 0.3);
+  background: transparent;
+  color: rgba(var(--accent-text-rgb), 0.85);
+  font-size: var(--hf-f-micro);
+  font-family: inherit;
+  padding: var(--hf-s-xxs) var(--hf-s-xs);
+  border-radius: var(--hf-r-xs);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.asp-act:hover {
+  background: rgba(var(--accent-rgb), 0.12);
+}
+
+.asp-act--primary {
+  background: rgba(var(--accent-rgb), 0.16);
+  color: var(--accent-text);
+}
+
+.asp-act--danger {
+  border-color: rgba(196, 106, 90, 0.4);
+  color: #c46a5a;
+}
+
+.asp-act--danger:hover {
+  background: rgba(196, 106, 90, 0.14);
+}
+
+@media (max-width: 480px) {
+  .asp-grid {
+    grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
+    gap: var(--hf-s-sm);
+  }
+}
+</style>
