@@ -490,6 +490,7 @@ const commandItems = computed<CommandItem[]>(() => {
     { id: 'act:switch-view', kind: 'action', label: '切换 2D/3D 视图', keywords: 'switch 2d 3d view 视图 三维 二维 切换', run: () => openLayerSwitch() },
     { id: 'act:settings', kind: 'action', label: '打开设置', keywords: 'settings 设置 偏好 配置', hint: '/settings', run: () => safePush(router, '/settings') },
     { id: 'act:room-shell', kind: 'action', label: '房间外观设置', keywords: 'room shell appearance 房间 外观 统一 壳层 排版 设置', hint: '悬浮窗', run: () => { roomShellOpen.value = true } },
+    { id: 'act:edge-panel', kind: 'action', label: '打开边缘面板', keywords: 'edge panel 边缘 相邻 房间 adjacent 导航', hint: '相邻房', run: () => { panelVisible.value = true } },
     { id: 'act:home', kind: 'action', label: '回到首页', keywords: 'home 首页 心流', hint: '/', run: () => safePush(router, '/') },
   ]
   return [...actions, ...rooms, ...pages]

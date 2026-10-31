@@ -60,6 +60,22 @@
         <span class="bar-astro-icon">✦</span>
       </button>
 
+      <!-- 边缘面板：相邻房间 / 快捷操作 / 风格（常驻左浮岛，与侧栏、星盘同源；App 已 provide edgePanelVisible） -->
+      <button
+        v-if="!isFocus"
+        class="bar-btn bar-edge"
+        :class="{ 'is-on': edgePanelVisible }"
+        @click="toggleEdgePanel"
+        :title="edgePanelVisible ? '关闭侧边入口' : '打开侧边入口（相邻房间 / 快捷操作 / 风格）'"
+        :aria-label="edgePanelVisible ? '关闭侧边入口' : '打开侧边入口'"
+        :aria-pressed="edgePanelVisible"
+      >
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="16" rx="2" />
+          <line x1="14" y1="4" x2="14" y2="20" />
+        </svg>
+      </button>
+
       <!-- 画布控制：仅在「首页」或「已有结晶」的语境下出现，避免常驻按键过多 -->
       <div v-if="showCanvasControls" class="bar-canvas-controls">
         <button
@@ -366,6 +382,13 @@ function cycleCanvasAlpha() {
 // ---- 添加弹层 ----
 const showAdd = ref(false)
 const noteBoardVisible = inject<Ref<boolean>>('noteBoardVisible', ref(false))
+// 边缘面板（App 已 provide）：相邻房间 / 快捷操作 / 风格 入口。
+// 此前 panelVisible 仅在 App 内被 :visible 绑定 + provide，全仓无可达开关注册（死触发）；
+// 这里消费注入的 ref，给浮岛一个常驻可见的开关，让面板真正可打开。
+const edgePanelVisible = inject<Ref<boolean>>('edgePanelVisible', ref(false))
+function toggleEdgePanel() {
+  edgePanelVisible.value = !edgePanelVisible.value
+}
 function quickNote() {
   noteBoardVisible.value = !noteBoardVisible.value
   showAdd.value = false
@@ -672,6 +695,14 @@ onUnmounted(() => document.removeEventListener('click', onDocClick, true))
   color: #f0d6b8;
   border-color: rgba(var(--accent-rgb), 0.85);
   background: rgba(var(--accent-rgb), 0.16);
+}
+
+/* 边缘面板开关：激活态描金（与 .bar-add.is-on / .bar-mode.is-3d 同源） */
+.bar-edge.is-on {
+  color: #f0d6b8;
+  border-color: rgba(var(--accent-rgb), 0.85);
+  background: rgba(var(--accent-rgb), 0.16);
+  box-shadow: 0 0 14px rgba(212, 165, 116, 0.14);
 }
 
 /* 添加弹层 */
