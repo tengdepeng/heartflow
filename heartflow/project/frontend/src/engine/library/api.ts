@@ -12,8 +12,10 @@ import type {
   ArticleQuery,
   AddArticleInput,
   AddArticleResult,
+  BundleMode,
   Collection,
   DetachResult,
+  ImportBundleResult,
   SearchHit,
 } from './types'
 
@@ -305,5 +307,53 @@ export function searchArticles(query: string, limit?: number): Promise<CommandRe
   return safeInvoke<string>('cmd_lib_search', { query, limit }).then((res) => {
     if (!res.success || !res.data) return { success: false, error: res.error ?? 'unknown' }
     return { success: true, data: tryParse<SearchHit[]>(res.data, []) }
+  })
+}
+
+// ───────────────────────── 导入导出（T08） ─────────────────────────
+
+/**
+ * 导出整个书库为 bundle（zip：manifest + 三张表 + 正文 + 离线图片）。
+ *
+ * @param savePath 用户经系统保存对话框选定的目标路径。
+ *                 传了则后端**直接写到该路径**（不经 fs 插件，规避 scope 授权问题）；
+ *                 不传则后端写到 <app_data_dir>/exports/library-export-<ts>.zip 并返回该路径。
+ * @returns 写出的 zip 绝对路径
+ */
+export function exportBundle(savePath?: string): Promise<CommandResult<string>> {
+  return safeInvoke<string>('cmd_lib_export_bundle', { savePath: savePath ?? null })
+}
+
+/**
+ * 导入 bundle。
+ *
+ * @param path bundle 文件的绝对路径（由系统文件对话框选出）
+ * @param mode merge = 跳过已存在；replace = 先清空 articles/collections/关联再导入
+ */
+export function importBundle(
+  path: string,
+  mode: BundleMode = 'merge',
+): Promise<CommandResult<ImportBundleResult>> {
+  return safeInvoke<string>('cmd_lib_import_bundle', { path, mode }).then((res) => {
+    if (!res.success || !res.data) return { success: false, error: res.error ?? 'unknown' }
+    const r = tryParse<Record<string, unknown>>(res.data, {})
+    const num = (v: unknown): number => {
+      const n = typeof v === 'number' ? v : Number(v ?? 0)
+      return Number.isFinite(n) ? n : 0
+    }
+    return {
+      success: true,
+      data: {
+        mode: typeof r.mode === 'string' ? r.mode : mode,
+        articlesAdded: num(r.articlesAdded),
+        articlesSkipped: num(r.articlesSkipped),
+        collectionsAdded: num(r.collectionsAdded),
+        collectionsSkipped: num(r.collectionsSkipped),
+        linksAdded: num(r.linksAdded),
+        linksSkipped: num(r.linksSkipped),
+        bodyFiles: num(r.bodyFiles),
+        assetFiles: num(r.assetFiles),
+      },
+    }
   })
 }

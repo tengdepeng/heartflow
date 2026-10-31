@@ -103,3 +103,30 @@ export interface AddArticleResult {
   article: Article
   duplicated: boolean
 }
+
+/** 导入模式：merge = 跳过已存在（按 id / url_canonical / content_hash 判定）；replace = 先清空再导入 */
+export type BundleMode = 'merge' | 'replace'
+
+/** bundle 清单（与 Rust 端 manifest.json 字段一致，snake_case） */
+export interface BundleManifest {
+  schema_version: number
+  exported_at: number
+  articles: number
+  collections: number
+  links: number
+  body_files: number
+  asset_files: number
+}
+
+/** 导入结果摘要（Rust 端 camelCase 序列化） */
+export interface ImportBundleResult {
+  mode: string
+  articlesAdded: number
+  articlesSkipped: number
+  collectionsAdded: number
+  collectionsSkipped: number
+  linksAdded: number
+  linksSkipped: number
+  bodyFiles: number
+  assetFiles: number
+}

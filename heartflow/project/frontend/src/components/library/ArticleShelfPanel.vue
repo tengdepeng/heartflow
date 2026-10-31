@@ -11,7 +11,7 @@ import ArticleCollectionPanel from './ArticleCollectionPanel.vue'
 import ArticleReaderPanel from './ArticleReaderPanel.vue'
 import { useArticleShelf } from '../../engine/library/useArticleShelf'
 import * as api from '../../engine/library/api'
-import type { Article, Collection } from '../../engine/library/types'
+import type { Article, Collection, SearchHit } from '../../engine/library/types'
 
 const { collections, loading, error, refreshCollections, createCollection } = useArticleShelf()
 
@@ -141,8 +141,140 @@ async function doCapture(): Promise<void> {
   await refreshCollections()
 }
 
-// ───────────────── 下钻 ─────────────────
+// ───────────────── 检索（T08） ─────────────────
 
+const searchKeyword = ref('')
+const searching = ref(false)
+const searchHits = ref<SearchHit[]>([])
+const searchMsg = ref('')
+
+/** 检索：走后端倒排索引（title 权重 3 / author 2 / body 1） */
+async function doSearch(): Promise<void> {
+  const kw = searchKeyword.value.trim()
+  if (!kw) {
+    searchHits.value = []
+    searchMsg.value = ''
+    return
+  }
+  searching.value = true
+  searchMsg.value = ''
+  const r = await api.searchArticles(kw)
+  searching.value = false
+  if (!r.success) {
+    searchHits.value = []
+    searchMsg.value = r.error ?? '检索失败'
+    return
+  }
+  searchHits.value = r.data ?? []
+  if (!searchHits.value.length) {
+    searchMsg.value = '没有命中任何文章'
+  }
+}
+
+/** 打开检索命中的文章：先取完整 Article 对象再进阅读层 */
+async function openSearchHit(h: SearchHit): Promise<void> {
+  searchMsg.value = ''
+  const r = await api.listArticles({ scope: 'all' })
+  if (!r.success || !r.data) {
+    searchMsg.value = r.error ?? '打开文章失败'
+    return
+  }
+  const found = r.data.find((a) => a.id === h.articleId)
+  if (!found) {
+    searchMsg.value = '未找到这篇文章的完整信息'
+    return
+  }
+  openArticle(found)
+}
+
+// ───────────────── 导入 / 导出（T08） ─────────────────
+
+const bundleBusy = ref(false)
+const bundleMsg = ref('')
+const bundleErr = ref('')
+
+/** 让用户选保存位置；返回路径，取消或对话框不可用返回 null */
+async function pickSavePath(defaultName: string): Promise<string | null> {
+  try {
+    // 函数内 dynamic import —— 顶层 import 会让 vitest happy-dom 加载崩
+    const { save } = await import('@tauri-apps/plugin-dialog')
+    const p = await save({
+      defaultPath: defaultName,
+      filters: [{ name: 'Zip 打包', extensions: ['zip'] }],
+    })
+    return typeof p === 'string' && p ? p : null
+  } catch (e) {
+    console.error('[library] 打开保存对话框失败:', e)
+    return null
+  }
+}
+
+/** 让用户选要导入的 zip；取消或对话框不可用返回 null */
+async function pickOpenPath(): Promise<string | null> {
+  try {
+    const { open } = await import('@tauri-apps/plugin-dialog')
+    const p = await open({
+      multiple: false,
+      filters: [{ name: 'Zip 打包', extensions: ['zip'] }],
+    })
+    return typeof p === 'string' && p ? p : null
+  } catch (e) {
+    console.error('[library] 打开文件对话框失败:', e)
+    return null
+  }
+}
+
+/**
+ * 导出书库。
+ * 优先让用户选保存位置——后端直接写到该路径（不经 fs 插件，规避 scope 授权）；
+ * 对话框不可用时退回后端默认路径，并把路径明说出来，不静默失败。
+ */
+async function doExport(): Promise<void> {
+  if (bundleBusy.value) return
+  bundleBusy.value = true
+  bundleMsg.value = ''
+  bundleErr.value = ''
+  try {
+    const chosen = await pickSavePath(`library-export-${Date.now()}.zip`)
+    const r = await api.exportBundle(chosen ?? undefined)
+    if (!r.success || !r.data) {
+      bundleErr.value = r.error ?? '导出失败'
+      return
+    }
+    bundleMsg.value = chosen
+      ? `已导出到 ${r.data}`
+      : `已导出到 ${r.data}（未能打开保存对话框，请自行拷贝该文件）`
+  } finally {
+    bundleBusy.value = false
+  }
+}
+
+/** 导入书库（merge：已存在的文章跳过，不产生副本） */
+async function doImport(): Promise<void> {
+  if (bundleBusy.value) return
+  bundleBusy.value = true
+  bundleMsg.value = ''
+  bundleErr.value = ''
+  try {
+    const chosen = await pickOpenPath()
+    if (!chosen) {
+      bundleMsg.value = '已取消导入'
+      return
+    }
+    const r = await api.importBundle(chosen, 'merge')
+    if (!r.success || !r.data) {
+      bundleErr.value = r.error ?? '导入失败'
+      return
+    }
+    const d = r.data
+    bundleMsg.value = `导入完成：新增 ${d.articlesAdded} 篇，跳过 ${d.articlesSkipped} 篇，正文 ${d.bodyFiles} 个，离线图 ${d.assetFiles} 张`
+    await refreshCollections()
+  } finally {
+    bundleBusy.value = false
+  }
+}
+
+// ───────────────── 下钻 ─────────────────
 function openCollection(c: Collection): void {
   readingArticle.value = null
   selectedId.value = c.id
@@ -213,8 +345,49 @@ function initials(title: string): string {
         <div class="asp-stats">
           <span class="asp-stat">共 {{ userCollections.length }} 本文集</span>
         </div>
-        <button class="asp-new" type="button" @click="startCreate">＋ 新建文集</button>
+        <div class="asp-tools-right">
+          <input
+            v-model="searchKeyword"
+            class="asp-input asp-input--search"
+            type="search"
+            placeholder="检索标题 / 作者 / 摘要"
+            aria-label="检索文章"
+            @keyup.enter="doSearch"
+          />
+          <button class="asp-act" type="button" :disabled="searching" @click="doSearch">
+            {{ searching ? '检索中…' : '检索' }}
+          </button>
+          <button class="asp-new" type="button" @click="startCreate">＋ 新建文集</button>
+        </div>
       </div>
+
+      <!-- 导入导出 -->
+      <div class="asp-bundle">
+        <button class="asp-act" type="button" :disabled="bundleBusy" @click="doExport">
+          导出书库
+        </button>
+        <button class="asp-act" type="button" :disabled="bundleBusy" @click="doImport">
+          导入书库
+        </button>
+        <span v-if="bundleMsg" class="asp-msg">{{ bundleMsg }}</span>
+        <span v-if="bundleErr" class="asp-error">{{ bundleErr }}</span>
+      </div>
+
+      <!-- 检索结果 -->
+      <div v-if="searchHits.length" class="asp-hits">
+        <p class="asp-hits-head">命中 {{ searchHits.length }} 篇</p>
+        <button
+          v-for="h in searchHits"
+          :key="h.articleId"
+          class="asp-hit"
+          type="button"
+          @click="openSearchHit(h)"
+        >
+          <span class="asp-hit-title">{{ h.title }}</span>
+          <span class="asp-hit-snippet">{{ h.snippet }}</span>
+        </button>
+      </div>
+      <p v-if="searchMsg" class="asp-msg">{{ searchMsg }}</p>
 
       <p v-if="error" class="asp-error">{{ error }}</p>
 
@@ -374,6 +547,76 @@ function initials(title: string): string {
 .asp-stats {
   display: flex;
   gap: var(--hf-s-sm);
+}
+
+.asp-tools-right {
+  display: flex;
+  align-items: center;
+  gap: var(--hf-s-xs);
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.asp-input--search {
+  width: 180px;
+}
+
+.asp-bundle {
+  display: flex;
+  align-items: center;
+  gap: var(--hf-s-xs);
+  flex-wrap: wrap;
+}
+
+.asp-hits {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hf-s-xxs);
+  padding: var(--hf-s-sm);
+  border-radius: var(--hf-r-md);
+  background: rgba(var(--bg-card-rgb), 0.45);
+  border: 1px solid rgba(var(--accent-rgb), 0.12);
+}
+
+.asp-hits-head {
+  margin: 0 0 var(--hf-s-xxs);
+  font-size: var(--hf-f-xs);
+  color: rgba(var(--accent-text-rgb), 0.85);
+}
+
+.asp-hit {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+  text-align: left;
+  padding: var(--hf-s-xxs) var(--hf-s-xs);
+  border: 1px solid transparent;
+  border-radius: var(--hf-r-xs);
+  background: transparent;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.asp-hit:hover {
+  background: rgba(var(--accent-rgb), 0.12);
+  border-color: rgba(var(--accent-rgb), 0.35);
+}
+
+.asp-hit-title {
+  font-size: var(--hf-f-xs);
+  color: rgba(var(--text-primary-rgb), 0.92);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.asp-hit-snippet {
+  font-size: var(--hf-f-micro);
+  color: var(--text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .asp-stat {
