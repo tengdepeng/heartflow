@@ -201,10 +201,14 @@ CREATE TABLE IF NOT EXISTS feed_items (
   title          TEXT NOT NULL DEFAULT '',
   published_at   INTEGER,
   content_hash   TEXT NOT NULL DEFAULT '',
+  -- ⚠️ 此处刻意**不写尾逗号**：`content_source TEXT NOT NULL DEFAULT 'feed',` + 换行
+  --    `CHECK (...)` 是**非法 SQLite**（列定义后的逗号会让解析器把 CHECK 当成下一列的起点，
+  --    报 `near "fetch_state": syntax error`）。架构文档 §1.1 代码块里那一行带尾逗号，
+  --    直接照抄会导致整段 v3 DDL 执行失败 ⇒ 建表失败 ⇒ 应用打不开库。
   content_source TEXT NOT NULL DEFAULT 'feed'
                  CHECK (content_source IN ('feed', 'fetched', 'feed_summary')),
   fetch_state    TEXT NOT NULL DEFAULT 'pending'
-                 CHECK (fetch_state IN ('pending','ok','failed','skipped')),
+                  CHECK (fetch_state IN ('pending','ok','failed','skipped')),
   fetch_error    TEXT NOT NULL DEFAULT '',
   discovered_at  INTEGER NOT NULL,
   added_at       INTEGER,
@@ -2552,6 +2556,41 @@ mod tests {
         assert_eq!(parse_alter_add_column("CREATE TABLE IF NOT EXISTS feeds ("), None);
         assert_eq!(parse_alter_add_column("-- ALTER TABLE x ADD COLUMN y"), None);
         assert_eq!(parse_alter_add_column(""), None);
+    }
+
+    #[test]
+    fn lib_schema_v3_ddl_is_executable_sql() {
+        // 回归护栏：架构文档 §1.1 代码块里 `content_source TEXT NOT NULL DEFAULT 'feed',`
+        // 那行带尾逗号，照抄会让整段 DDL 报 `near "fetch_state": syntax error` ⇒ 建表失败
+        // ⇒ 应用打不开库。此处直接执行整段 DDL，确保它永远可执行。
+        let conn = Connection::open_in_memory().unwrap();
+        conn.execute_batch("PRAGMA foreign_keys=ON;").unwrap();
+        conn.execute_batch(LIB_SCHEMA_V1).unwrap();
+        conn.execute_batch(LIB_SCHEMA_V2).unwrap();
+        conn.execute_batch(LIB_SCHEMA_V3).unwrap();
+        // 两张新表都在
+        assert_eq!(master_count(&conn, "table", "feeds"), 1);
+        assert_eq!(master_count(&conn, "table", "feed_items"), 1);
+        // feed_items 的 CHECK 约束真实生效（不是被跳过解析）
+        conn.execute(
+            "INSERT INTO feeds(id, feed_url, created_at, updated_at) VALUES('f1','https://x/f.xml',0,0)",
+            [],
+        )
+        .unwrap();
+        assert!(conn
+            .execute(
+                "INSERT INTO feed_items(feed_id, item_key, content_source, discovered_at)
+                 VALUES('f1','k1','bogus',0)",
+                [],
+            )
+            .is_err());
+        assert!(conn
+            .execute(
+                "INSERT INTO feed_items(feed_id, item_key, fetch_state, discovered_at)
+                 VALUES('f1','k2','bogus',0)",
+                [],
+            )
+            .is_err());
     }
 
     #[test]
