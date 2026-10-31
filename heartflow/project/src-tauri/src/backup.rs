@@ -16,6 +16,7 @@
 //   heartflow_storage.json （明文 JSON 全库，如存在）
 //   widget_data.json       （桌面小组件快照，如存在）
 //   device_secret.txt      （设备密钥，如存在）
+//   library/...            （书架式文章收藏：md/ txt/ assets/<article_id>/ 三层目录树）
 //   backup.meta.json       （元数据：版本/时间戳/文件清单/大小）
 // ============================================================
 
@@ -60,6 +61,66 @@ fn collect_backup_files(dir: &Path) -> Vec<(PathBuf, String)> {
         }
     }
     out
+}
+
+/// 收集 <app_data_dir>/library 下的全部文件（书架式文章收藏的正文与离线图片）。
+///
+/// 库目录结构（见 library.rs / fetcher.rs）：
+///   library/md/<article_id>.md          —— Markdown 正文
+///   library/txt/<article_id>.txt        —— 纯文本正文
+///   library/assets/<article_id>/...     —— 离线图片
+///
+/// 三层都要进 zip，故此处递归收集。返回 (绝对路径, zip 内条目名 "library/<相对路径>")。
+fn collect_library_files(dir: &Path) -> Vec<(PathBuf, String)> {
+    let root = dir.join("library");
+    let mut out = Vec::new();
+    collect_tree(&root, "library", &mut out, 0);
+    out
+}
+
+/// 递归收集目录下的文件（深度上限 8 层，防符号链接环导致无限递归）
+fn collect_tree(dir: &Path, prefix: &str, out: &mut Vec<(PathBuf, String)>, depth: usize) {
+    if depth > 8 {
+        return;
+    }
+    let entries = match fs::read_dir(dir) {
+        Ok(e) => e,
+        Err(_) => return,
+    };
+    for entry in entries.flatten() {
+        let path = entry.path();
+        let name = entry.file_name().to_string_lossy().into_owned();
+        // 文件名含分隔符 / 隐藏控制字符 → 跳过（避免 zip 内出现异常条目名）
+        if name.is_empty() || name == "." || name == ".." || name.contains('/') || name.contains('\\') {
+            continue;
+        }
+        let rel = format!("{prefix}/{name}");
+        if path.is_dir() {
+            collect_tree(&path, &rel, out, depth + 1);
+        } else if path.is_file() {
+            out.push((path, rel));
+        }
+    }
+}
+
+/// zip 条目名安全校验（zip slip 防护）。
+/// 拒绝：空名 / 反斜杠（Windows 分隔符伪装）/ 绝对路径 / 盘符前缀 / 任一 `..` 段。
+/// 允许含 `/` 的相对路径（library/ 子树需要）。
+fn safe_backup_entry_name(name: &str) -> bool {
+    if name.is_empty() {
+        return false;
+    }
+    if name.contains('\\') {
+        return false;
+    }
+    if name.starts_with('/') {
+        return false;
+    }
+    let bytes = name.as_bytes();
+    if bytes.len() >= 2 && bytes[1] == b':' {
+        return false;
+    }
+    !name.split('/').any(|seg| seg == "..")
 }
 
 /// 时间戳字符串 20261019_143052
@@ -171,9 +232,14 @@ pub fn cmd_backup_create(
         auto.join(format!("heartflow_{now}.zip"))
     };
 
-    // 3. 收集要备份的文件
+    // 3. 收集要备份的文件（顶层文件 + library/ 整棵目录树）
     let files = collect_backup_files(&dir);
-    let total_size: u64 = files.iter().filter_map(|(p, _)| fs::metadata(p).ok().map(|m| m.len())).sum();
+    let library_files = collect_library_files(&dir);
+    let total_size: u64 = files
+        .iter()
+        .chain(library_files.iter())
+        .filter_map(|(p, _)| fs::metadata(p).ok().map(|m| m.len()))
+        .sum();
 
     // 4. 构建 zip（BufWriter 提高 IO 性能）
     let file = File::create(&target).map_err(|e| e.to_string())?;
@@ -182,9 +248,9 @@ pub fn cmd_backup_create(
     let options = SimpleFileOptions::default().compression_method(CompressionMethod::Deflated);
 
     let mut file_count = 0u32;
-    for (path, name_in_zip) in &files {
-        // 安全门控：拒绝路径穿越（虽然 name_in_zip 是固定白名单）
-        if name_in_zip.contains("..") || name_in_zip.contains('/') || name_in_zip.contains('\\') {
+    for (path, name_in_zip) in files.iter().chain(library_files.iter()) {
+        // 安全门控：拒绝路径穿越（zip slip）
+        if !safe_backup_entry_name(name_in_zip) {
             continue;
         }
         zip.start_file(name_in_zip, options).map_err(|e| e.to_string())?;
@@ -202,7 +268,7 @@ pub fn cmd_backup_create(
         "file_count": file_count,
         "total_bytes": total_size,
         "engine": "zip+deflate",
-        "items": files.iter().map(|(_, n)| n).collect::<Vec<_>>()
+        "items": files.iter().chain(library_files.iter()).map(|(_, n)| n).collect::<Vec<_>>()
     });
     let meta_json = serde_json::to_string_pretty(&meta).map_err(|e| e.to_string())?;
     zip.start_file(BACKUP_META_FILE, options).map_err(|e| e.to_string())?;
@@ -237,7 +303,7 @@ pub fn cmd_backup_restore(app: AppHandle, zip_path: String) -> Result<String, St
         let mut entry = archive.by_index(i).map_err(|e| e.to_string())?;
         let name = entry.name().to_string();
         // 安全门控：拒绝路径穿越（zip slip 攻击）
-        if name.contains("..") || name.starts_with('/') || name.contains('\\') {
+        if !safe_backup_entry_name(&name) {
             return Err(format!("备份文件内存在非法路径: {name}"));
         }
         let out_path = tmp_dir.join(&name);
@@ -290,13 +356,48 @@ pub fn cmd_backup_restore(app: AppHandle, zip_path: String) -> Result<String, St
         }
     }
 
-    // 4. 清理临时目录
+    // 4. 还原 library/ 目录树（书架式文章收藏的正文与离线图片）。
+    //    仅当备份内确实含 library 条目时才写盘——旧备份（没有 library/）不得
+    //    抹掉用户现有书库。逐文件覆盖写，不删除目标侧的旧文件（避免误删）。
+    let mut lib_count = 0usize;
+    let tmp_library = tmp_dir.join("library");
+    if tmp_library.is_dir() {
+        let mut lib_items = Vec::new();
+        collect_tree(&tmp_library, "library", &mut lib_items, 0);
+        for (path, rel) in &lib_items {
+            // 条目名已在解压阶段过 safe_backup_entry_name，这里再兜一层
+            if !safe_backup_entry_name(rel) {
+                continue;
+            }
+            let target = dir.join(rel);
+            if let Some(parent) = target.parent() {
+                let _ = fs::create_dir_all(parent);
+            }
+            let _ = fs::copy(path, &target);
+            lib_count += 1;
+        }
+    }
+
+    // 5. 清理临时目录
     let _ = fs::remove_dir_all(&tmp_dir);
 
-    // 5. 重开 SQLite 连接（get_conn 自动 init）
+    // 6. 重开 SQLite 连接（get_conn 自动 init）
     let _unused = crate::storage::get_conn(&app);
 
-    Ok(format!("恢复完成，已覆盖 {} 个文件: {}", applied.len(), applied.join(", ")))
+    Ok(format!(
+        "恢复完成，已覆盖 {} 个文件{}{}",
+        applied.len(),
+        if applied.is_empty() {
+            String::new()
+        } else {
+            format!(": {}", applied.join(", "))
+        },
+        if lib_count > 0 {
+            format!("，另有 library/ 下 {} 个文件", lib_count)
+        } else {
+            String::new()
+        }
+    ))
 }
 
 /// 列出 app_data_dir/backups/ 下所有自动备份（返回 JSON 数组）
@@ -329,4 +430,68 @@ pub fn cmd_backup_list(app: AppHandle) -> Result<String, String> {
     // 按创建时间倒序
     items.sort_by(|a, b| b["created_at"].as_u64().unwrap_or(0).cmp(&a["created_at"].as_u64().unwrap_or(0)));
     serde_json::to_string(&items).map_err(|e| e.to_string())
+}
+
+// ============================================================
+// 单测：library/ 目录树收集 + zip slip 条目名校验
+// ============================================================
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// 唯一临时目录（避免并行测试互相干扰）
+    fn temp_dir(tag: &str) -> PathBuf {
+        let nanos = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .map(|d| d.as_nanos())
+            .unwrap_or(0);
+        let dir = std::env::temp_dir().join(format!("hf-backup-{tag}-{nanos}"));
+        fs::create_dir_all(&dir).unwrap();
+        dir
+    }
+
+    #[test]
+    fn collect_library_files_walks_three_levels() {
+        let root = temp_dir("collect");
+        let lib = root.join("library");
+        fs::create_dir_all(lib.join("md")).unwrap();
+        fs::create_dir_all(lib.join("txt")).unwrap();
+        fs::create_dir_all(lib.join("assets").join("a1")).unwrap();
+        fs::write(lib.join("md").join("a1.md"), "# x").unwrap();
+        fs::write(lib.join("txt").join("a1.txt"), "x").unwrap();
+        fs::write(lib.join("assets").join("a1").join("p.png"), b"png").unwrap();
+
+        let files = collect_library_files(&root);
+        let names: Vec<&str> = files.iter().map(|(_, n)| n.as_str()).collect();
+        assert_eq!(files.len(), 3, "md + txt + assets 三层都应被收集");
+        assert!(names.contains(&"library/md/a1.md"));
+        assert!(names.contains(&"library/txt/a1.txt"));
+        assert!(names.contains(&"library/assets/a1/p.png"));
+
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn collect_library_files_is_empty_when_no_library() {
+        let root = temp_dir("nolib");
+        let files = collect_library_files(&root);
+        assert!(files.is_empty(), "没有 library 目录时应为空");
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn safe_backup_entry_name_blocks_zip_slip() {
+        // 正常相对路径（含 / 的 library 子树）
+        assert!(safe_backup_entry_name("heartflow.db"));
+        assert!(safe_backup_entry_name("library/md/a1.md"));
+        assert!(safe_backup_entry_name("library/assets/a1/p.png"));
+        // 路径穿越 / 绝对路径 / 反斜杠 / 盘符前缀 一律拒绝
+        assert!(!safe_backup_entry_name(""));
+        assert!(!safe_backup_entry_name("../evil"));
+        assert!(!safe_backup_entry_name("library/../../evil"));
+        assert!(!safe_backup_entry_name("/etc/passwd"));
+        assert!(!safe_backup_entry_name("library\\..\\evil"));
+        assert!(!safe_backup_entry_name("C:/evil"));
+    }
 }
