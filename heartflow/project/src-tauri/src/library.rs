@@ -1339,6 +1339,56 @@ pub fn cmd_lib_write_markdown(app: AppHandle, path: String, content: String) -> 
 }
 
 // ============================================================
+// 内部工具（供抓取层 fetcher.rs 复用，避免去重/哈希/落盘规则出现第二套实现）
+// ============================================================
+
+pub(crate) fn lib_now_ms() -> i64 {
+    now_ms()
+}
+
+pub(crate) fn lib_gen_id(prefix: &str) -> String {
+    gen_id(prefix)
+}
+
+pub(crate) fn lib_sha256_hex(input: &str) -> String {
+    sha256_hex(input)
+}
+
+pub(crate) fn lib_normalize_url(u: &str) -> String {
+    normalize_url(u)
+}
+
+pub(crate) fn lib_normalize_text(s: &str) -> String {
+    normalize_text(s)
+}
+
+pub(crate) fn lib_derive_excerpt(md: &str) -> String {
+    derive_excerpt(md)
+}
+
+pub(crate) fn lib_select_article(
+    conn: &Connection,
+    id: &str,
+) -> Result<serde_json::Value, String> {
+    select_article_json(conn, id)
+}
+
+pub(crate) fn lib_index_article(conn: &Connection, id: &str) -> Result<(), String> {
+    index_article_json(conn, id)
+}
+
+pub(crate) fn lib_root(app: &AppHandle) -> Result<std::path::PathBuf, String> {
+    library_root(app)
+}
+
+pub(crate) fn lib_resolve_path(
+    root: &std::path::Path,
+    rel: &str,
+) -> Result<std::path::PathBuf, String> {
+    resolve_library_path(root, rel)
+}
+
+// ============================================================
 // 单测：内存库直接调核心函数（不依赖 AppHandle）
 // 覆盖：迁移幂等 / 一文多集独立排序 / 删文集回流收件箱 /
 //       detach 计数 / 软删三态 / content_hash 去重

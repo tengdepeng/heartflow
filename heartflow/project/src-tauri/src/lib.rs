@@ -20,6 +20,7 @@ use tauri_plugin_autostart::MacosLauncher;
 mod backup;
 mod batch;
 pub mod crypto;
+mod fetcher;
 mod gateway;
 mod graph;
 pub mod index;
@@ -837,6 +838,10 @@ pub fn run() {
             // 书架式文章收藏：正文文件读写（离线缓存落 <app_data_dir>/library/）
             library::cmd_lib_read_markdown,
             library::cmd_lib_write_markdown,
+            // 书架式文章收藏：抓取层（抓正文 → 去广告 → Markdown → 落盘 → 入库）
+            fetcher::cmd_lib_fetch_url,
+            fetcher::cmd_lib_retry_fetch,
+            fetcher::cmd_lib_add_note,
             // 桌面快捷方式（仅 Windows 桌面端可用，移动端命令不存在）
             // ⚠️ mod shortcuts 被 #[cfg(desktop)] 门控（lib.rs:17），移动端编译该模块不存在，
             //    故这四条命令必须同步门控，否则 Android 构建 E0433 use of unresolved module。

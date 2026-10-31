@@ -42,8 +42,14 @@ tauri-plugin-opener = "2"
 # 深链直达（跨桌面+移动）：识典古籍 DeepLinkHandlerActivity 对标
 # Windows/Linux 用 register_all 在运行时注册 heartflow:// scheme
 tauri-plugin-deep-link = "2.6.2"
-# 第09类时光序：全量数据导出备份（让用户选保存路径 + 写本地文件）
-# dialog = 系统保存对话框（选路径）；fs = writeTextFile 写文件
+# 书架式文章收藏抓取层（T03）：HTTP 客户端 + HTML 解析底座。
+# TLS 走 rustls（纯 Rust，Android 交叉编译不依赖 openssl）；crypto provider 选 ring，
+# 不用 aws-lc-rs（需要 cmake，离线环境不可用）。
+reqwest = { version = "0.13", default-features = false, features = ["rustls-no-provider", "charset", "http2"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12", "logging"] }
+# HTML 解析（正文抽取 / 去广告 / 转 Markdown 的底座），纯 Rust 依赖树
+dom_query = "0.28"
+# 第09类时光序：全量数据导出备份（让用户选保存路径 + 写本地文件）# dialog = 系统保存对话框（选路径）；fs = writeTextFile 写文件
 # 两者均支持 Android（dialog 用 SAF，fs 用应用内部存储），不可放在桌面条件编译下
 tauri-plugin-dialog = "2"
 tauri-plugin-fs = "2"

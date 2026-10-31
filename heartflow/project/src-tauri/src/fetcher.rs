@@ -1,0 +1,866 @@
+// ============================================================
+// Heartflow Rust 侧 · 书架式文章收藏 · 抓取层（T03）
+//
+// 职责：
+//   1. 抓取网页 / 公众号文章 HTML（HTTP 客户端，纯本地发起，不经任何第三方服务）
+//   2. 正文抽取 + 去广告（dom_query 解析）
+//   3. HTML → Markdown（自研转换器，零第三方 crate）
+//   4. 图片离线缓存（落 <app_data>/library/assets/）与正文落盘
+//   5. 入库：articles + 倒排索引（去重按 content_hash / url_canonical）
+//
+// 设计要点：
+//   - 传输层（http_get）与解析层（extract / html_to_md）解耦：
+//     解析层是纯函数，可离线单测；换传输实现不影响抽取逻辑。
+//   - 正文不塞进 SQLite，只存相对路径（架构 §A3）。
+//   - 抓取失败不写半成品：解析不出正文即报错，库里不留垃圾行。
+//   - 任何 await 之前必须释放 SQLite 全局锁守卫（MutexGuard 非 Send），
+//     故取库与写库分成两个独立作用域。
+// ============================================================
+
+use dom_query::{Document, NodeRef};
+use rusqlite::Connection;
+use std::path::Path;
+use tauri::AppHandle;
+
+const UA_DESKTOP: &str = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36";
+const UA_WECHAT: &str = "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 MicroMessenger/8.0.49(0x18002929) NetType/WIFI Language/zh_CN";
+
+/// 单篇最多离线缓存的图片数（超过则保留远程地址并标记 assets_partial）
+const MAX_ASSETS: usize = 12;
+/// 单张图片最大字节数
+const MAX_ASSET_BYTES: u64 = 5 * 1024 * 1024;
+
+/// 正文容器候选选择器（按优先级）
+const CONTENT_SELECTORS: &[&str] = &[
+    "#js_content",
+    "#page-content",
+    ".rich_media_content",
+    "[itemprop='articleBody']",
+    "article",
+    "main",
+    ".entry-content",
+    ".post-content",
+    ".article-content",
+    ".content-body",
+    ".rich_text",
+];
+
+/// 噪声元素标签（渲染时直接跳过）
+const NOISE_TAGS: &[&str] = &[
+    "script", "style", "noscript", "iframe", "svg", "form", "button", "input", "select",
+    "textarea", "nav", "footer", "header", "aside", "ins",
+];
+
+/// 噪声 class/id 关键词（含其一即跳过）
+const NOISE_KEYS: &[&str] = &[
+    "advert", "adsbygoogle", "ad-container", "ad_", "_ad", "banner", "promo", "sponsor",
+    "qrcode", "copyright", "related-", "recommend", "comment-", "share-", "like-bar",
+];
+
+/// 抽取结果
+struct Extracted {
+    title: String,
+    author: String,
+    source_account: String,
+    published_at: Option<i64>,
+    markdown: String,
+    text: String,
+    cover: String,
+    images: Vec<String>,
+}
+
+// ============================================================
+// dom_query 取值小工具（dom_query 的文本/属性都是 StrTendril，统一转 String）
+// ============================================================
+
+fn name_of(el: &NodeRef) -> String {
+    el.node_name().map(|s| s.to_string()).unwrap_or_default()
+}
+
+fn attr_of(el: &NodeRef, name: &str) -> String {
+    el.attr(name).map(|s| s.to_string()).unwrap_or_default()
+}
+
+fn text_of(el: &NodeRef) -> String {
+    el.text().to_string()
+}
+
+// ============================================================
+// 传输层
+// ============================================================
+
+/// rustls crypto provider 只装一次（reqwest 走 rustls-no-provider，需要应用侧安装）
+fn ensure_crypto_provider() {
+    let _ = rustls::crypto::ring::default_provider().install_default();
+}
+
+fn build_client(ua: &str) -> Result<reqwest::Client, String> {
+    ensure_crypto_provider();
+    reqwest::Client::builder()
+        .timeout(std::time::Duration::from_secs(25))
+        .connect_timeout(std::time::Duration::from_secs(10))
+        .user_agent(ua)
+        .build()
+        .map_err(|e| format!("HTTP 客户端初始化失败：{e}"))
+}
+
+/// 抓取 HTML（纯本地直连目标站点）
+async fn http_get(url: &str, ua: &str) -> Result<String, String> {
+    let client = build_client(ua)?;
+    let resp = client
+        .get(url)
+        .send()
+        .await
+        .map_err(|e| format!("网络请求失败：{e}"))?;
+    let status = resp.status();
+    if !status.is_success() {
+        return Err(format!("目标站点返回 HTTP {}", status.as_u16()));
+    }
+    resp.text().await.map_err(|e| format!("读取响应正文失败：{e}"))
+}
+
+// ============================================================
+// URL 工具
+// ============================================================
+
+fn origin_of(base: &str) -> String {
+    match base.find("://") {
+        Some(i) => {
+            let rest = &base[i + 3..];
+            let end = rest.find('/').unwrap_or(rest.len());
+            format!("{}://{}", &base[..i], &rest[..end])
+        }
+        None => base.to_string(),
+    }
+}
+
+/// 相对地址 → 绝对地址（用于图片与链接）
+fn abs_url(base: &str, href: &str) -> String {
+    let href = href.trim();
+    if href.is_empty() || href.starts_with('#') {
+        return String::new();
+    }
+    if href.starts_with("http://") || href.starts_with("https://") || href.starts_with("data:") {
+        return href.to_string();
+    }
+    if let Some(rest) = href.strip_prefix("//") {
+        let scheme = base.split("://").next().unwrap_or("https");
+        return format!("{scheme}://{rest}");
+    }
+    if href.starts_with('/') {
+        return format!("{}{}", origin_of(base), href);
+    }
+    let dir = match base.rfind('/') {
+        Some(i) => &base[..i],
+        None => base,
+    };
+    let mut out = format!("{dir}/{href}");
+    // 归一化 ../ 与 ./
+    while let Some(p) = out.find("/../") {
+        let head = &out[..p];
+        let cut = head.rfind('/').unwrap_or(0);
+        out = format!("{}{}", &out[..cut], &out[p + 3..]);
+    }
+    while out.contains("/./") {
+        out = out.replace("/./", "/");
+    }
+    out
+}
+
+/// 补全协议头（用户只贴了 mp.weixin.qq.com/s/xxx 这种裸地址时）
+fn normalize_fetch_url(raw: &str) -> String {
+    let u = raw.trim();
+    if u.is_empty() {
+        return String::new();
+    }
+    if u.starts_with("http://") || u.starts_with("https://") {
+        return u.to_string();
+    }
+    if u.starts_with("//") {
+        return format!("https:{u}");
+    }
+    if u.contains("mp.weixin.qq.com") {
+        return format!("https://{u}");
+    }
+    format!("https://{u}")
+}
+
+fn is_wechat(url: &str) -> bool {
+    url.contains("mp.weixin.qq.com")
+}
+
+// ============================================================
+// 解析层（纯函数，可离线单测）
+// ============================================================
+
+fn is_noise(el: &NodeRef) -> bool {
+    let tag = name_of(el).to_ascii_lowercase();
+    if NOISE_TAGS.contains(&tag.as_str()) {
+        return true;
+    }
+    let cls = attr_of(el, "class").to_ascii_lowercase();
+    let id = attr_of(el, "id").to_ascii_lowercase();
+    NOISE_KEYS.iter().any(|k| cls.contains(k) || id.contains(k))
+}
+
+fn is_block_tag(tag: &str) -> bool {
+    matches!(
+        tag,
+        "p" | "div"
+            | "section"
+            | "article"
+            | "main"
+            | "blockquote"
+            | "li"
+            | "ul"
+            | "ol"
+            | "table"
+            | "tr"
+            | "figure"
+            | "figcaption"
+            | "h1"
+            | "h2"
+            | "h3"
+            | "h4"
+            | "h5"
+            | "h6"
+            | "hr"
+            | "pre"
+            | "dd"
+            | "dt"
+    )
+}
+
+/// 渲染单个节点到 Markdown
+fn render_node(node: &NodeRef, base: &str, images: &mut Vec<String>, out: &mut String) {
+    if node.is_text() {
+        let t = text_of(node);
+        let t = t.trim();
+        if !t.is_empty() {
+            out.push_str(t);
+            out.push(' ');
+        }
+        return;
+    }
+    if node.is_comment() || !node.is_element() {
+        return;
+    }
+    if is_noise(node) {
+        return;
+    }
+    let tag = name_of(node).to_ascii_lowercase();
+    match tag.as_str() {
+        "br" => {
+            out.push('\n');
+            return;
+        }
+        "hr" => {
+            out.push_str("\n\n---\n\n");
+            return;
+        }
+        "img" => {
+            // 公众号正文图在 data-src 上
+            let src = {
+                let a = attr_of(node, "data-src");
+                if a.is_empty() {
+                    attr_of(node, "src")
+                } else {
+                    a
+                }
+            };
+            let abs = abs_url(base, src.trim());
+            if !abs.is_empty() && !abs.starts_with("data:") {
+                images.push(abs.clone());
+                let alt = attr_of(node, "alt");
+                out.push_str(&format!("![{alt}]({abs}) "));
+            }
+            return;
+        }
+        "a" => {
+            let href = attr_of(node, "href");
+            let abs = abs_url(base, href.trim());
+            let text = text_of(node).trim().to_string();
+            if abs.is_empty() || abs.starts_with("javascript:") {
+                out.push_str(&text);
+            } else {
+                out.push_str(&format!("[{text}]({abs})"));
+            }
+            out.push(' ');
+            return;
+        }
+        "pre" => {
+            out.push_str("\n\n```\n");
+            out.push_str(text_of(node).trim_end());
+            out.push_str("\n```\n\n");
+            return;
+        }
+        "code" => {
+            out.push('`');
+            out.push_str(text_of(node).trim());
+            out.push('`');
+            out.push(' ');
+            return;
+        }
+        "strong" | "b" => {
+            let mut inner = String::new();
+            for c in node.children() {
+                render_node(&c, base, images, &mut inner);
+            }
+            out.push_str("**");
+            out.push_str(inner.trim());
+            out.push_str("** ");
+            return;
+        }
+        "em" | "i" => {
+            let mut inner = String::new();
+            for c in node.children() {
+                render_node(&c, base, images, &mut inner);
+            }
+            out.push('*');
+            out.push_str(inner.trim());
+            out.push_str("* ");
+            return;
+        }
+        _ => {}
+    }
+    // 标题
+    if let Some(level) = tag.strip_prefix('h').and_then(|l| l.parse::<u8>().ok()) {
+        if (1..=6).contains(&level) {
+            out.push_str("\n\n");
+            for _ in 0..level {
+                out.push('#');
+            }
+            out.push(' ');
+            for c in node.children() {
+                render_node(&c, base, images, out);
+            }
+            out.push_str("\n\n");
+            return;
+        }
+    }
+    // 列表项 / 引用
+    if tag == "li" {
+        out.push_str("\n- ");
+    } else if tag == "blockquote" {
+        out.push_str("\n\n> ");
+    }
+    for c in node.children() {
+        render_node(&c, base, images, out);
+    }
+    if is_block_tag(&tag) {
+        out.push_str("\n\n");
+    }
+}
+
+/// 归一化 Markdown：连续空行压成两行
+fn normalize_md(s: &str) -> String {
+    let mut out = String::with_capacity(s.len());
+    let mut blank = 0usize;
+    for line in s.lines() {
+        let t = line.trim_end();
+        if t.trim().is_empty() {
+            blank += 1;
+            if blank > 1 {
+                continue;
+            }
+            out.push('\n');
+        } else {
+            blank = 0;
+            out.push_str(t);
+            out.push('\n');
+        }
+    }
+    out.trim().to_string()
+}
+
+/// HTML → Markdown（纯函数）
+pub fn html_to_md(html: &str, base: &str) -> (String, Vec<String>) {
+    let doc = Document::from(html.to_string());
+    let mut images: Vec<String> = Vec::new();
+    let mut out = String::new();
+    if let Some(root) = pick_content(&doc) {
+        for c in root.children() {
+            render_node(&c, base, &mut images, &mut out);
+        }
+    }
+    (normalize_md(&out), images)
+}
+
+/// 选正文容器：优先已知选择器，否则取文本最长的 div
+fn pick_content(doc: &Document) -> Option<NodeRef<'_>> {
+    for sel in CONTENT_SELECTORS {
+        if let Some(nodes) = doc.select(sel).nodes().into_iter().next() {
+            if text_of(nodes).trim().len() > 40 {
+                return Some(nodes.clone());
+            }
+        }
+    }
+    let mut best: Option<(usize, NodeRef<'_>)> = None;
+    for el in doc.select("div").nodes() {
+        if is_noise(el) {
+            continue;
+        }
+        let len = text_of(el).trim().len();
+        if len > 200 && best.as_ref().map(|(l, _)| len > *l).unwrap_or(true) {
+            best = Some((len, el.clone()));
+        }
+    }
+    best.map(|(_, e)| e)
+}
+
+/// 取第一个非空的文本 / meta 内容
+fn pick_text(doc: &Document, selectors: &[&str]) -> String {
+    for sel in selectors {
+        if let Some(nodes) = doc.select(sel).nodes().into_iter().next() {
+            let v = if sel.starts_with("meta") {
+                attr_of(nodes, "content")
+            } else {
+                text_of(nodes).trim().to_string()
+            };
+            if !v.is_empty() {
+                return v;
+            }
+        }
+    }
+    String::new()
+}
+
+/// 公众号正文里的发布时间戳：var ct = "1712345678";
+fn pick_wechat_ct(html: &str) -> Option<i64> {
+    let idx = html.find("var ct = \"")?;
+    let rest = &html[idx + 11..];
+    let end = rest.find('"')?;
+    rest[..end].parse::<i64>().ok()
+}
+
+/// 从 HTML 抽取正文与元信息
+pub fn extract(html: &str, url: &str) -> Extracted {
+    let doc = Document::from(html.to_string());
+    // 标题优先级：og:title（分享卡口径，最干净）> 公众号 #activity-name > h1 > <title>
+    let title = pick_text(
+        &doc,
+        &[
+            "meta[property='og:title']",
+            "#activity-name",
+            "h1",
+            "title",
+        ],
+    );
+    let author = pick_text(
+        &doc,
+        &[
+            "#js_name",
+            "meta[name='author']",
+            ".author",
+            ".post-author",
+            ".article-author",
+        ],
+    );
+    let source_account = if is_wechat(url) {
+        let a = pick_text(&doc, &["#js_name", ".profile_nickname"]);
+        if a.is_empty() {
+            author.clone()
+        } else {
+            a
+        }
+    } else {
+        author.clone()
+    };
+    let published_at = pick_wechat_ct(html);
+    let cover = {
+        let c = pick_text(&doc, &["meta[property='og:image']"]);
+        if c.is_empty() {
+            String::new()
+        } else {
+            abs_url(url, &c)
+        }
+    };
+    let (markdown, images) = html_to_md(html, url);
+    let text = markdown
+        .lines()
+        .map(|l| l.trim_start_matches('#').trim())
+        .filter(|l| !l.is_empty())
+        .collect::<Vec<_>>()
+        .join("\n");
+    Extracted {
+        title,
+        author,
+        source_account,
+        published_at,
+        markdown,
+        text,
+        cover,
+        images,
+    }
+}
+
+// ============================================================
+// 落盘与入库
+// ============================================================
+
+/// 图片扩展名推断
+fn asset_ext(url: &str) -> &'static str {
+    let path = url.split('?').next().unwrap_or(url);
+    let lower = path.to_ascii_lowercase();
+    if lower.ends_with(".png") {
+        "png"
+    } else if lower.ends_with(".gif") {
+        "gif"
+    } else if lower.ends_with(".webp") {
+        "webp"
+    } else if lower.ends_with(".svg") {
+        "svg"
+    } else {
+        "jpg"
+    }
+}
+
+/// 下载并缓存图片，返回 (远程地址 → 库内相对路径) 映射
+async fn cache_assets(
+    client: &reqwest::Client,
+    images: &[String],
+    article_id: &str,
+    root: &Path,
+) -> (Vec<(String, String)>, bool) {
+    let mut map: Vec<(String, String)> = Vec::new();
+    let mut partial = false;
+    if images.is_empty() {
+        return (map, false);
+    }
+    let dir = root.join("assets").join(article_id);
+    for (i, url) in images.iter().take(MAX_ASSETS).enumerate() {
+        let resp = match client.get(url).send().await {
+            Ok(r) => r,
+            Err(_) => {
+                partial = true;
+                continue;
+            }
+        };
+        if !resp.status().is_success() {
+            partial = true;
+            continue;
+        }
+        let bytes = match resp.bytes().await {
+            Ok(b) => b,
+            Err(_) => {
+                partial = true;
+                continue;
+            }
+        };
+        if bytes.len() as u64 > MAX_ASSET_BYTES {
+            partial = true;
+            continue;
+        }
+        let name = format!("{i}.{}", asset_ext(url));
+        let rel = format!("assets/{article_id}/{name}");
+        if std::fs::create_dir_all(&dir).is_err() {
+            partial = true;
+            continue;
+        }
+        if std::fs::write(dir.join(&name), &bytes).is_err() {
+            partial = true;
+            continue;
+        }
+        map.push((url.clone(), rel));
+    }
+    if images.len() > MAX_ASSETS {
+        partial = true;
+    }
+    (map, partial)
+}
+
+/// 把 Markdown 里的远程图片地址改写为库内相对路径
+fn rewrite_assets(md: &str, map: &[(String, String)]) -> String {
+    let mut out = md.to_string();
+    for (remote, rel) in map {
+        out = out.replace(remote.as_str(), rel.as_str());
+    }
+    out
+}
+
+/// 查库：同 URL 是否已存在（返回 article_id）
+fn lookup_existing(conn: &Connection, url_canonical: &str) -> Option<String> {
+    conn.query_row(
+        "SELECT id FROM articles WHERE url_canonical = ?1 AND trashed = 0 LIMIT 1",
+        rusqlite::params![url_canonical],
+        |r| r.get(0),
+    )
+    .ok()
+}
+
+/// 抓取并入库一篇网页 / 公众号文章
+async fn fetch_and_store(app: &AppHandle, raw_url: &str) -> Result<String, String> {
+    let url = normalize_fetch_url(raw_url);
+    if url.is_empty() {
+        return Err("链接为空".into());
+    }
+    let ua = if is_wechat(&url) { UA_WECHAT } else { UA_DESKTOP };
+    let html = http_get(&url, ua).await?;
+    let ex = extract(&html, &url);
+    if ex.markdown.trim().len() < 20 {
+        return Err("未能抽取到正文（页面可能需要登录或为动态渲染）".into());
+    }
+
+    let root = crate::library::lib_root(app)?;
+    let content_hash =
+        crate::library::lib_sha256_hex(&crate::library::lib_normalize_text(&ex.markdown));
+    let url_canonical = crate::library::lib_normalize_url(&url);
+
+    // 作用域 1：只读查询（结束即释放全局锁，MutexGuard 不可跨 await）
+    let existing = {
+        let guard = crate::storage::get_conn(app)?;
+        let conn = crate::storage::conn_of(&guard)?;
+        lookup_existing(conn, &url_canonical)
+    };
+    let existed = existing.is_some();
+    let article_id = match existing {
+        Some(id) => id,
+        None => crate::library::lib_gen_id("art"),
+    };
+
+    // 图片离线缓存（网络 IO，不持锁）
+    let client = build_client(ua)?;
+    let (asset_map, assets_partial) = cache_assets(&client, &ex.images, &article_id, &root).await;
+    let markdown = rewrite_assets(&ex.markdown, &asset_map);
+
+    // 正文落盘
+    let md_rel = format!("md/{article_id}.md");
+    let txt_rel = format!("txt/{article_id}.txt");
+    let md_abs = crate::library::lib_resolve_path(&root, &md_rel)?;
+    let txt_abs = crate::library::lib_resolve_path(&root, &txt_rel)?;
+    if let Some(p) = md_abs.parent() {
+        let _ = std::fs::create_dir_all(p);
+    }
+    if let Some(p) = txt_abs.parent() {
+        let _ = std::fs::create_dir_all(p);
+    }
+    std::fs::write(&md_abs, &markdown).map_err(|e| format!("写入正文失败：{e}"))?;
+    std::fs::write(&txt_abs, &ex.text).map_err(|e| format!("写入纯文本失败：{e}"))?;
+
+    let now = crate::library::lib_now_ms();
+    let excerpt = crate::library::lib_derive_excerpt(&markdown);
+    let word_count = markdown.chars().filter(|c| !c.is_whitespace()).count() as i64;
+    let source_kind = if is_wechat(&url) { "wechat" } else { "web" };
+
+    // 作用域 2：写库
+    let art = {
+        let guard = crate::storage::get_conn(app)?;
+        let conn = crate::storage::conn_of(&guard)?;
+        if existed {
+            conn.execute(
+                "UPDATE articles SET title=?1, author=?2, source_account=?3,
+                    published_at=COALESCE(?4, published_at),
+                    content_md_path=?5, content_text_path=?6, excerpt=?7, word_count=?8,
+                    cover_path=?9, fetch_status='ok', fetch_error='', assets_partial=?10,
+                    fetched_at=?11, content_hash=?12, url=?13, url_canonical=?14, updated_at=?15
+                 WHERE id=?16",
+                rusqlite::params![
+                    ex.title,
+                    ex.author,
+                    ex.source_account,
+                    ex.published_at,
+                    md_rel,
+                    txt_rel,
+                    excerpt,
+                    word_count,
+                    ex.cover,
+                    if assets_partial { 1 } else { 0 },
+                    now,
+                    content_hash,
+                    url,
+                    url_canonical,
+                    now,
+                    article_id
+                ],
+            )
+            .map_err(|e| e.to_string())?;
+        } else {
+            conn.execute(
+                "INSERT INTO articles(
+                    id, source_kind, source_account, author, title, url, url_canonical, published_at,
+                    content_md_path, content_text_path, excerpt, word_count, cover_path,
+                    fetch_status, fetch_error, assets_partial, fetched_at, content_hash,
+                    read_status, progress, last_read_at, trashed, trashed_at, created_at, updated_at, metadata_json
+                 ) VALUES(?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12,?13,'ok','',?14,?15,?16,'unread',0,NULL,0,NULL,?17,?18,'{}')",
+                rusqlite::params![
+                    article_id,
+                    source_kind,
+                    ex.source_account,
+                    ex.author,
+                    ex.title,
+                    url,
+                    url_canonical,
+                    ex.published_at,
+                    md_rel,
+                    txt_rel,
+                    excerpt,
+                    word_count,
+                    ex.cover,
+                    if assets_partial { 1 } else { 0 },
+                    now,
+                    content_hash,
+                    now,
+                    now
+                ],
+            )
+            .map_err(|e| e.to_string())?;
+        }
+        // 建倒排索引（搜索立即可用）
+        let _ = crate::library::lib_index_article(conn, &article_id);
+        crate::library::lib_select_article(conn, &article_id)?
+    };
+
+    Ok(serde_json::json!({ "article": art, "duplicated": existed }).to_string())
+}
+
+// ============================================================
+// Tauri Command 包装层
+// ============================================================
+
+/// 抓取一个链接并入库（返回 { article, duplicated }）
+#[tauri::command]
+pub async fn cmd_lib_fetch_url(app: AppHandle, url: String) -> Result<String, String> {
+    fetch_and_store(&app, &url).await
+}
+
+/// 重新抓取已存在的文章（按库里的原链接）
+#[tauri::command]
+pub async fn cmd_lib_retry_fetch(app: AppHandle, article_id: String) -> Result<String, String> {
+    let url = {
+        let guard = crate::storage::get_conn(&app)?;
+        let conn = crate::storage::conn_of(&guard)?;
+        conn.query_row(
+            "SELECT url FROM articles WHERE id = ?1",
+            rusqlite::params![article_id],
+            |r| r.get::<_, String>(0),
+        )
+        .ok()
+    };
+    let url = url.ok_or_else(|| "文章不存在或没有原链接".to_string())?;
+    if url.trim().is_empty() {
+        return Err("该文章没有原链接，无法重新抓取".into());
+    }
+    fetch_and_store(&app, &url).await
+}
+
+/// 写入一条本地笔记（source_kind = note）
+#[tauri::command]
+pub fn cmd_lib_add_note(app: AppHandle, title: String, markdown: String) -> Result<String, String> {
+    let root = crate::library::lib_root(&app)?;
+    let md = markdown.trim().to_string();
+    if md.is_empty() {
+        return Err("笔记内容为空".into());
+    }
+    let article_id = crate::library::lib_gen_id("art");
+    let md_rel = format!("md/{article_id}.md");
+    let txt_rel = format!("txt/{article_id}.txt");
+    let md_abs = crate::library::lib_resolve_path(&root, &md_rel)?;
+    let txt_abs = crate::library::lib_resolve_path(&root, &txt_rel)?;
+    if let Some(p) = md_abs.parent() {
+        let _ = std::fs::create_dir_all(p);
+    }
+    if let Some(p) = txt_abs.parent() {
+        let _ = std::fs::create_dir_all(p);
+    }
+    std::fs::write(&md_abs, &md).map_err(|e| format!("写入笔记失败：{e}"))?;
+    let text: String = md
+        .lines()
+        .map(|l| l.trim_start_matches('#').trim())
+        .filter(|l| !l.is_empty())
+        .collect::<Vec<_>>()
+        .join("\n");
+    std::fs::write(&txt_abs, &text).map_err(|e| format!("写入纯文本失败：{e}"))?;
+
+    let now = crate::library::lib_now_ms();
+    let content_hash = crate::library::lib_sha256_hex(&crate::library::lib_normalize_text(&md));
+    let excerpt = crate::library::lib_derive_excerpt(&md);
+    let word_count = md.chars().filter(|c| !c.is_whitespace()).count() as i64;
+    let art = {
+        let guard = crate::storage::get_conn(&app)?;
+        let conn = crate::storage::conn_of(&guard)?;
+        conn.execute(
+            "INSERT INTO articles(
+                id, source_kind, source_account, author, title, url, url_canonical, published_at,
+                content_md_path, content_text_path, excerpt, word_count, cover_path,
+                fetch_status, fetch_error, assets_partial, fetched_at, content_hash,
+                read_status, progress, last_read_at, trashed, trashed_at, created_at, updated_at, metadata_json
+             ) VALUES(?1,'note','','',?2,'','',NULL,?3,?4,?5,?6,'','ok','',0,?7,?8,'unread',0,NULL,0,NULL,?9,?9,'{}')",
+            rusqlite::params![
+                article_id,
+                title.trim(),
+                md_rel,
+                txt_rel,
+                excerpt,
+                word_count,
+                now,
+                content_hash,
+                now
+            ],
+        )
+        .map_err(|e| e.to_string())?;
+        let _ = crate::library::lib_index_article(conn, &article_id);
+        crate::library::lib_select_article(conn, &article_id)?
+    };
+    Ok(serde_json::json!({ "article": art, "duplicated": false }).to_string())
+}
+
+// ============================================================
+// 单测（解析层纯函数，离线可跑）
+// ============================================================
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    const SAMPLE: &str = r#"<html><head><title>标题页</title>
+      <meta property="og:title" content="小标题"/></head><body>
+      <div class="ad-slot">广告</div>
+      <div id="js_content"><h2>小标题</h2><p>第一段<strong>重点</strong>。</p>
+      <img data-src="https://mmbiz.qpic.cn/a.jpg" alt="图"/>
+      <script>var x=1;</script></div>
+      <footer>页脚</footer></body></html>"#;
+
+    #[test]
+    fn abs_url_resolves_relative() {
+        assert_eq!(
+            abs_url("https://a.com/x/y.html", "/p.jpg"),
+            "https://a.com/p.jpg"
+        );
+        assert_eq!(
+            abs_url("https://a.com/x/y.html", "p.jpg"),
+            "https://a.com/x/p.jpg"
+        );
+        assert_eq!(
+            abs_url("https://a.com/x/y.html", "//cdn.com/p.jpg"),
+            "https://cdn.com/p.jpg"
+        );
+    }
+
+    #[test]
+    fn normalize_fetch_url_adds_scheme() {
+        assert_eq!(
+            normalize_fetch_url("mp.weixin.qq.com/s/abc"),
+            "https://mp.weixin.qq.com/s/abc"
+        );
+        assert_eq!(normalize_fetch_url("https://x.com"), "https://x.com");
+    }
+
+    #[test]
+    fn html_to_md_extracts_body_and_drops_ads() {
+        let (md, images) = html_to_md(SAMPLE, "https://mp.weixin.qq.com/s/abc");
+        assert!(md.contains("小标题"), "md = {md}");
+        assert!(md.contains("第一段"), "md = {md}");
+        assert!(md.contains("**重点**"), "md = {md}");
+        assert!(!md.contains("广告"), "md = {md}");
+        assert!(!md.contains("页脚"), "md = {md}");
+        assert_eq!(images.len(), 1);
+        assert!(images[0].contains("mmbiz.qpic.cn"));
+    }
+
+    #[test]
+    fn extract_picks_title_and_markdown() {
+        let ex = extract(SAMPLE, "https://mp.weixin.qq.com/s/abc");
+        assert_eq!(ex.title, "小标题");
+        assert!(ex.markdown.contains("第一段"));
+    }
+}
