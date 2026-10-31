@@ -124,6 +124,21 @@ describe('文集内层 ArticleCollectionPanel', () => {
     expect(args[1]).toEqual(['a2', 'a1'])
   })
 
+  it('收件箱视图：按 inbox 口径取数，且不提供移出/删除（视图不是容器）', async () => {
+    vi.resetModules()
+    const mod = await import('../ArticleCollectionPanel.vue')
+    const wrapper = mount(mod.default, {
+      props: { collectionId: 'inbox', collectionTitle: '收件箱', scope: 'inbox' },
+    })
+    await flushPromises()
+    expect(apiMock.listArticles).toHaveBeenCalled()
+    const q = apiMock.listArticles.mock.calls[0][0]
+    expect(q.scope).toBe('inbox')
+    expect(q.collectionId).toBeUndefined()
+    expect(wrapper.findAll('button').find((b: any) => b.text() === '移出本书')).toBeUndefined()
+    expect(wrapper.findAll('button').find((b: any) => b.text() === '删除')).toBeUndefined()
+  })
+
   it('首条目的上移按钮禁用', async () => {
     const wrapper = await mountPanel()
     const upButtons = wrapper.findAll('button').filter((b: any) => b.text() === '↑')

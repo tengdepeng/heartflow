@@ -18,6 +18,8 @@ import type { Article } from '../../engine/library/types'
 const props = defineProps<{
   collectionId: string
   collectionTitle?: string
+  /** 列表口径：collection=某个文集；inbox=未归架；all=全部；trash=回收站 */
+  scope?: 'collection' | 'inbox' | 'all' | 'trash'
 }>()
 
 const emit = defineEmits<{
@@ -28,14 +30,26 @@ const emit = defineEmits<{
 const { articles, collections, loading, error, loadArticles, moveArticle, detach, remove } =
   useArticleShelf()
 
+const listScope = computed(() => props.scope ?? 'collection')
+/** 是否为「真实文集」视图：决定能否移出/删除/排序（收件箱与全部文章是视图，不是容器） */
+const isCollectionScope = computed(() => listScope.value === 'collection')
+
+function reload(): Promise<void> {
+  return loadArticles({
+    scope: listScope.value,
+    collectionId: listScope.value === 'collection' ? props.collectionId : undefined,
+    sort: 'custom',
+  })
+}
+
 onMounted(() => {
-  void loadArticles({ scope: 'collection', collectionId: props.collectionId, sort: 'custom' })
+  void reload()
 })
 
 watch(
-  () => props.collectionId,
-  (id) => {
-    void loadArticles({ scope: 'collection', collectionId: id, sort: 'custom' })
+  () => [props.collectionId, listScope.value],
+  () => {
+    void reload()
   },
 )
 
@@ -117,7 +131,7 @@ async function copyTo(articleId: string): Promise<void> {
   if (!target) return
   await api.copyArticleTo(articleId, target)
   copyTarget.value = ''
-  await loadArticles({ scope: 'collection', collectionId: props.collectionId, sort: 'custom' })
+  await reload()
 }
 
 function sourceLabel(a: Article): string {
@@ -181,37 +195,40 @@ function sourceLabel(a: Article): string {
         </button>
 
         <div class="acp-actions">
-          <!-- 移动端降级排序 -->
-          <button
-            class="acp-act"
-            type="button"
-            title="上移"
-            :disabled="!canMoveUp(i)"
-            @click="shift(i, -1)"
-          >↑</button>
-          <button
-            class="acp-act"
-            type="button"
-            title="下移"
-            :disabled="!canMoveDown(i, articles.length)"
-            @click="shift(i, 1)"
-          >↓</button>
+          <!-- 排序与两种删除语义只在真实文集视图可用 -->
+          <template v-if="isCollectionScope">
+            <!-- 移动端降级排序 -->
+            <button
+              class="acp-act"
+              type="button"
+              title="上移"
+              :disabled="!canMoveUp(i)"
+              @click="shift(i, -1)"
+            >↑</button>
+            <button
+              class="acp-act"
+              type="button"
+              title="下移"
+              :disabled="!canMoveDown(i, articles.length)"
+              @click="shift(i, 1)"
+            >↓</button>
 
-          <!-- 两步确认：移出本书 vs 删除 -->
-          <template v-if="pending && pending.id === a.id">
-            <span class="acp-confirm-tip">
-              {{ pending.kind === 'detach' ? '原文保留，回到收件箱' : '移入回收站，可还原' }}
-            </span>
-            <button class="acp-act acp-act--primary" type="button" @click="confirmPending">确认</button>
-            <button class="acp-act" type="button" @click="cancelPending">取消</button>
-          </template>
-          <template v-else>
-            <button class="acp-act" type="button" title="只移出本书，原文保留" @click="askDetach(a.id)">
-              移出本书
-            </button>
-            <button class="acp-act acp-act--danger" type="button" title="移入回收站" @click="askDelete(a.id)">
-              删除
-            </button>
+            <!-- 两步确认：移出本书 vs 删除 -->
+            <template v-if="pending && pending.id === a.id">
+              <span class="acp-confirm-tip">
+                {{ pending.kind === 'detach' ? '原文保留，回到收件箱' : '移入回收站，可还原' }}
+              </span>
+              <button class="acp-act acp-act--primary" type="button" @click="confirmPending">确认</button>
+              <button class="acp-act" type="button" @click="cancelPending">取消</button>
+            </template>
+            <template v-else>
+              <button class="acp-act" type="button" title="只移出本书，原文保留" @click="askDetach(a.id)">
+                移出本书
+              </button>
+              <button class="acp-act acp-act--danger" type="button" title="移入回收站" @click="askDelete(a.id)">
+                删除
+              </button>
+            </template>
           </template>
 
           <!-- 归架到其它文集 -->

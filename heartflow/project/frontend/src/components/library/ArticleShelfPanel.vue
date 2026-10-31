@@ -324,6 +324,7 @@ function initials(title: string): string {
       v-else
       :collection-id="selected.id"
       :collection-title="selected.title"
+      :scope="selected.kind === 'inbox' ? 'inbox' : selected.kind === 'all' ? 'all' : 'collection'"
       @back="backToShelf"
       @open-article="openArticle"
     />
@@ -332,7 +333,7 @@ function initials(title: string): string {
     <ArticleReaderPanel
       v-if="readingArticle"
       :article="readingArticle"
-      :collection-id="selected?.id ?? null"
+      :collection-id="selected && selected.kind === 'collection' ? selected.id : null"
       :siblings="readingSiblings"
       @close="readingArticle = null"
       @open-article="openArticle"
