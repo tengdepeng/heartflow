@@ -23,6 +23,7 @@ pub mod crypto;
 mod gateway;
 mod graph;
 pub mod index;
+mod library;
 mod sense;
 pub mod sql_guard;
 mod storage;

@@ -1,0 +1,1537 @@
+// ============================================================
+// Heartflow Rust 侧 · 书架式文章收藏（并入阅览殿，INCR-6xx）
+//
+// 职责：
+//   1. 迁移骨架 + 三表 DDL + 文章倒排索引（PRAGMA user_version 控制版本，幂等）
+//   2. 文集 / 文章 / 关联（一文多集）的 CRUD 与软删（回收站三态）
+//   3. 基于既有 index::tokenize 的 CJK bigram 倒排检索
+//
+// 设计要点（对齐架构文档 §A1/§A2/§B/§C-1）：
+//   - IPC 通道禁止 DDL，故所有建表只能走 Rust 侧 migrate（见 storage::get_conn 末段调用）。
+//   - 全部新增命令返回 Result<String, String>（JSON 字符串）或 Result<(), String>，
+//     错误一律中文 Err(String)。
+//   - 核心逻辑均写为接受 &Connection 的私有函数，便于内存库单测（不依赖 AppHandle）。
+// ============================================================
+
+use rand::Rng;
+use rusqlite::{params, Connection};
+use serde::Deserialize;
+use tauri::AppHandle;
+
+// ============================================================
+// 迁移：按 user_version 递增执行
+// ============================================================
+
+pub const CURRENT_SCHEMA_VERSION: u32 = 1;
+
+/// 三表 + 关联表 + 文章倒排索引（见架构文档 §B 完整 DDL）
+pub const LIB_SCHEMA_V1: &str = r#"
+CREATE TABLE IF NOT EXISTS articles (
+  id                TEXT PRIMARY KEY,
+  source_kind       TEXT NOT NULL DEFAULT 'web'
+                    CHECK (source_kind IN ('wechat', 'web', 'note')),
+  source_account    TEXT NOT NULL DEFAULT '',
+  author            TEXT NOT NULL DEFAULT '',
+  title             TEXT NOT NULL DEFAULT '',
+  url               TEXT NOT NULL DEFAULT '',
+  url_canonical     TEXT NOT NULL DEFAULT '',
+  published_at      INTEGER,
+  content_md_path   TEXT NOT NULL DEFAULT '',
+  content_text_path TEXT NOT NULL DEFAULT '',
+  excerpt           TEXT NOT NULL DEFAULT '',
+  word_count        INTEGER NOT NULL DEFAULT 0,
+  cover_path        TEXT NOT NULL DEFAULT '',
+  fetch_status      TEXT NOT NULL DEFAULT 'pending'
+                    CHECK (fetch_status IN ('pending', 'ok', 'partial', 'failed')),
+  fetch_error       TEXT NOT NULL DEFAULT '',
+  assets_partial    INTEGER NOT NULL DEFAULT 0,
+  fetched_at        INTEGER,
+  content_hash      TEXT NOT NULL DEFAULT '',
+  read_status       TEXT NOT NULL DEFAULT 'unread'
+                    CHECK (read_status IN ('unread', 'reading', 'read')),
+  progress          REAL NOT NULL DEFAULT 0,
+  last_read_at      INTEGER,
+  trashed           INTEGER NOT NULL DEFAULT 0,
+  trashed_at        INTEGER,
+  created_at        INTEGER NOT NULL,
+  updated_at        INTEGER NOT NULL,
+  metadata_json     TEXT NOT NULL DEFAULT '{}'
+);
+
+CREATE UNIQUE INDEX IF NOT EXISTS idx_articles_urlc
+  ON articles(url_canonical) WHERE url_canonical <> '';
+CREATE INDEX IF NOT EXISTS idx_articles_hash   ON articles(content_hash);
+CREATE INDEX IF NOT EXISTS idx_articles_kind   ON articles(source_kind);
+CREATE INDEX IF NOT EXISTS idx_articles_acct   ON articles(source_account);
+CREATE INDEX IF NOT EXISTS idx_articles_ctime  ON articles(created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_articles_trash  ON articles(trashed, trashed_at DESC);
+CREATE INDEX IF NOT EXISTS idx_articles_status ON articles(read_status);
+
+CREATE TABLE IF NOT EXISTS collections (
+  id            TEXT PRIMARY KEY,
+  kind          TEXT NOT NULL DEFAULT 'collection'
+                CHECK (kind IN ('inbox', 'all', 'collection')),
+  title         TEXT NOT NULL,
+  subtitle      TEXT NOT NULL DEFAULT '',
+  cover_path    TEXT NOT NULL DEFAULT '',
+  spine_color   TEXT NOT NULL DEFAULT '',
+  sort_order    INTEGER NOT NULL DEFAULT 0,
+  pinned        INTEGER NOT NULL DEFAULT 0,
+  private       INTEGER NOT NULL DEFAULT 0,
+  builtin       INTEGER NOT NULL DEFAULT 0,
+  created_at    INTEGER NOT NULL,
+  updated_at    INTEGER NOT NULL,
+  metadata_json TEXT NOT NULL DEFAULT '{}'
+);
+CREATE INDEX IF NOT EXISTS idx_collections_order
+  ON collections(pinned DESC, sort_order ASC, created_at ASC);
+
+CREATE TABLE IF NOT EXISTS article_collections (
+  article_id     TEXT NOT NULL,
+  collection_id  TEXT NOT NULL,
+  sort_order     INTEGER NOT NULL DEFAULT 0,
+  added_at       INTEGER NOT NULL,
+  added_by       TEXT NOT NULL DEFAULT 'manual',
+  note           TEXT NOT NULL DEFAULT '',
+  PRIMARY KEY (article_id, collection_id),
+  FOREIGN KEY (article_id)    REFERENCES articles(id)    ON DELETE CASCADE,
+  FOREIGN KEY (collection_id) REFERENCES collections(id) ON DELETE CASCADE
+) WITHOUT ROWID;
+CREATE INDEX IF NOT EXISTS idx_ac_collection ON article_collections(collection_id, sort_order);
+CREATE INDEX IF NOT EXISTS idx_ac_article    ON article_collections(article_id);
+
+CREATE TABLE IF NOT EXISTS article_index (
+  term       TEXT NOT NULL,
+  article_id TEXT NOT NULL,
+  field      TEXT NOT NULL DEFAULT 'body',
+  positions  TEXT NOT NULL DEFAULT '[]',
+  PRIMARY KEY (term, article_id, field),
+  FOREIGN KEY (article_id) REFERENCES articles(id) ON DELETE CASCADE
+) WITHOUT ROWID;
+CREATE INDEX IF NOT EXISTS idx_aidx_article ON article_index(article_id);
+
+-- 内置文集（收件箱 / 全部文章）：虚拟视图容器，不可删、不可改名
+INSERT OR IGNORE INTO collections(id, kind, title, subtitle, cover_path, spine_color, sort_order, pinned, private, builtin, created_at, updated_at, metadata_json)
+  VALUES ('inbox', 'inbox', '收件箱', '', '', '', 0, 0, 0, 1, 0, 0, '{}');
+INSERT OR IGNORE INTO collections(id, kind, title, subtitle, cover_path, spine_color, sort_order, pinned, private, builtin, created_at, updated_at, metadata_json)
+  VALUES ('all', 'all', '全部文章', '', '', '', 1000, 0, 0, 1, 0, 0, '{}');
+"#;
+
+/// 迁移脚本：按 user_version 递增执行。每条 = (目标版本号, SQL)
+pub const MIGRATIONS: &[(u32, &str)] = &[(1, LIB_SCHEMA_V1)];
+
+/// 内置文集固定 id（前端据此识别收件箱 / 全部文章视图）
+pub const BUILTIN_INBOX_ID: &str = "inbox";
+pub const BUILTIN_ALL_ID: &str = "all";
+
+/// 幂等迁移入口。get_conn() 每次建连都调用，靠 user_version 短路。
+pub fn migrate(conn: &Connection) -> Result<(), String> {
+    let v: u32 = conn
+        .query_row("PRAGMA user_version", [], |r| r.get(0))
+        .unwrap_or(0);
+    if v >= CURRENT_SCHEMA_VERSION {
+        return Ok(());
+    }
+    for (target, sql) in MIGRATIONS {
+        if *target <= v {
+            continue;
+        }
+        // 单事务执行整段 DDL；失败整条回滚（WITHOUT ROWID / FK 在建表块内一并建好）
+        let tx = conn.unchecked_transaction().map_err(|e| e.to_string())?;
+        tx.execute_batch(sql).map_err(|e| e.to_string())?;
+        tx.commit().map_err(|e| e.to_string())?;
+        // ⚠️ PRAGMA user_version 在事务内不生效，必须 COMMIT 之后单独设置
+        conn.execute_batch(&format!("PRAGMA user_version = {target};"))
+            .map_err(|e| e.to_string())?;
+    }
+    Ok(())
+}
+
+// ============================================================
+// 内部辅助
+// ============================================================
+
+fn now_ms() -> i64 {
+    std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .unwrap_or_default()
+        .as_millis() as i64
+}
+
+/// 生成业务 id（art_ / col_ 前缀，epoch_ms + 随机串，不引入 ulid crate，前端不生成 id）
+fn gen_id(prefix: &str) -> String {
+    let now = now_ms();
+    let mut rng = rand::thread_rng();
+    let rnd: u32 = rng.gen();
+    format!("{prefix}_{now:x}{rnd:x}")
+}
+
+fn sha256_hex(input: &str) -> String {
+    use sha2::{Digest, Sha256};
+    let mut hasher = Sha256::new();
+    hasher.update(input.as_bytes());
+    let result = hasher.finalize();
+    let mut s = String::with_capacity(result.len() * 2);
+    for b in result {
+        s.push_str(&format!("{b:02x}"));
+    }
+    s
+}
+
+/// 归一化文本用于去重：合并空白为单空格（不裁剪长度）
+fn normalize_text(s: &str) -> String {
+    s.split_whitespace().collect::<Vec<_>>().join(" ")
+}
+
+/// 归一化 URL：去 fragment、去尾斜杠、去 utm_* 查询参数（去重键）
+fn normalize_url(u: &str) -> String {
+    let mut s = u.trim().to_string();
+    if let Some(i) = s.find('#') {
+        s.truncate(i);
+    }
+    while s.ends_with('/') {
+        s.pop();
+    }
+    if let Some(qi) = s.find('?') {
+        let (base, qs) = s.split_at(qi);
+        let kept: Vec<&str> = qs[1..]
+            .split('&')
+            .filter(|p| !p.to_lowercase().starts_with("utm_"))
+            .collect();
+        s = if kept.is_empty() {
+            base.to_string()
+        } else {
+            format!("{base}?{}", kept.join("&"))
+        };
+    }
+    s
+}
+
+/// 从 markdown 派生纯文本摘要（去掉常见 markdown 语法，取前 200 字）
+fn derive_excerpt(md: &str) -> String {
+    let stripped: String = md
+        .lines()
+        .map(|l| l.trim())
+        .filter(|l| !l.is_empty())
+        .take(4)
+        .collect::<Vec<_>>()
+        .join(" ");
+    stripped.chars().take(200).collect()
+}
+
+/// 把一行 rusqlite Row 转成 serde_json::Value（列名保持 DB 的 snake_case）
+/// 列名需由调用方从 Statement 预先取出（Row 本身不暴露列名）。
+fn row_to_json(
+    row: &rusqlite::Row,
+    col_names: &[String],
+) -> Result<serde_json::Value, rusqlite::Error> {
+    let col_count = col_names.len();
+    let mut map = serde_json::Map::new();
+    for i in 0..col_count {
+        let col = &col_names[i];
+        let val = match row.get_ref(i)? {
+            rusqlite::types::ValueRef::Null => serde_json::Value::Null,
+            rusqlite::types::ValueRef::Integer(n) => {
+                serde_json::Value::Number(n.into())
+            }
+            rusqlite::types::ValueRef::Real(f) => {
+                serde_json::Number::from_f64(f).map_or(serde_json::Value::Null, serde_json::Value::Number)
+            }
+            rusqlite::types::ValueRef::Text(b) => {
+                serde_json::Value::String(std::str::from_utf8(b).unwrap_or("").to_string())
+            }
+            rusqlite::types::ValueRef::Blob(b) => {
+                serde_json::Value::String(format!("<BLOB {} bytes>", b.len()))
+            }
+        };
+        map.insert(col.clone(), val);
+    }
+    Ok(serde_json::Value::Object(map))
+}
+
+fn aggregate_tokens(tokens: Vec<(String, usize)>) -> std::collections::HashMap<String, Vec<usize>> {
+    let mut map: std::collections::HashMap<String, Vec<usize>> = std::collections::HashMap::new();
+    for (tok, pos) in tokens {
+        map.entry(tok).or_default().push(pos);
+    }
+    map
+}
+
+/// 把一段文本写入 article_index（复用既有 index::tokenize 的 CJK bigram 分词）
+fn index_text(stmt: &mut rusqlite::Statement<'_>, article_id: &str, field: &str, text: &str) {
+    if text.is_empty() {
+        return;
+    }
+    let agg = aggregate_tokens(crate::index::tokenize(text));
+    for (term, positions) in &agg {
+        let pos_json = serde_json::to_string(positions).unwrap_or_else(|_| "[]".to_string());
+        let _ = stmt.execute(rusqlite::params![term, article_id, field, pos_json]);
+    }
+}
+
+// ============================================================
+// 文章检索（基于既有 index::tokenize 的 bigram 倒排）
+// ============================================================
+
+fn reindex_json(conn: &Connection) -> Result<String, String> {
+    conn.execute_batch("DELETE FROM article_index;")
+        .map_err(|e| e.to_string())?;
+    let tx = conn.unchecked_transaction().map_err(|e| e.to_string())?;
+    let mut insert_stmt = tx
+        .prepare("INSERT OR REPLACE INTO article_index(term, article_id, field, positions) VALUES(?1,?2,?3,?4)")
+        .map_err(|e| e.to_string())?;
+    let mut stmt = tx
+        .prepare("SELECT id, title, author, excerpt FROM articles WHERE trashed = 0")
+        .map_err(|e| e.to_string())?;
+    let rows = stmt
+        .query_map([], |row| {
+            Ok((
+                row.get::<_, String>(0)?,
+                row.get::<_, String>(1)?,
+                row.get::<_, String>(2)?,
+                row.get::<_, String>(3)?,
+            ))
+        })
+        .map_err(|e| e.to_string())?;
+    let mut count = 0i64;
+    for r in rows {
+        let (id, title, author, excerpt) = r.map_err(|e| e.to_string())?;
+        count += 1;
+        index_text(&mut insert_stmt, &id, "title", &title);
+        index_text(&mut insert_stmt, &id, "author", &author);
+        index_text(&mut insert_stmt, &id, "body", &excerpt);
+    }
+    drop(insert_stmt);
+    drop(stmt);
+    tx.commit().map_err(|e| e.to_string())?;
+    Ok(format!("重建文章索引完成：{count} 篇"))
+}
+
+fn index_article_json(conn: &Connection, article_id: &str) -> Result<(), String> {
+    let exists: i64 = conn
+        .query_row("SELECT COUNT(*) FROM articles WHERE id = ?1", params![article_id], |r| r.get(0))
+        .map_err(|e| e.to_string())?;
+    if exists == 0 {
+        return Err("文章不存在".to_string());
+    }
+    conn.execute("DELETE FROM article_index WHERE article_id = ?1", params![article_id])
+        .map_err(|e| e.to_string())?;
+    let (title, author, excerpt): (String, String, String) = conn
+        .query_row(
+            "SELECT title, author, excerpt FROM articles WHERE id = ?1",
+            params![article_id],
+            |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)),
+        )
+        .map_err(|e| e.to_string())?;
+    let tx = conn.unchecked_transaction().map_err(|e| e.to_string())?;
+    let mut insert_stmt = tx
+        .prepare("INSERT OR REPLACE INTO article_index(term, article_id, field, positions) VALUES(?1,?2,?3,?4)")
+        .map_err(|e| e.to_string())?;
+    index_text(&mut insert_stmt, article_id, "title", &title);
+    index_text(&mut insert_stmt, article_id, "author", &author);
+    index_text(&mut insert_stmt, article_id, "body", &excerpt);
+    drop(insert_stmt);
+    tx.commit().map_err(|e| e.to_string())?;
+    Ok(())
+}
+
+fn search_json(conn: &Connection, query: &str, limit: Option<i64>) -> Result<String, String> {
+    if query.trim().is_empty() {
+        return Ok("[]".to_string());
+    }
+    let tokens: Vec<String> = crate::index::tokenize(query)
+        .into_iter()
+        .map(|(t, _)| t)
+        .collect();
+    if tokens.is_empty() {
+        return Ok("[]".to_string());
+    }
+    let mut uniq: Vec<String> = Vec::new();
+    for t in &tokens {
+        if !uniq.contains(t) {
+            uniq.push(t.clone());
+        }
+    }
+    let placeholders: Vec<String> = (0..uniq.len()).map(|i| format!("?{}", i + 1)).collect();
+    let limit = limit.unwrap_or(50).clamp(1, 500);
+    let sql = format!(
+        "SELECT a.id, a.title, a.excerpt,
+                SUM(CASE ai.field WHEN 'title' THEN 3 WHEN 'author' THEN 2 ELSE 1 END) as score
+         FROM article_index ai
+         JOIN articles a ON a.id = ai.article_id
+         WHERE ai.term IN ({}) AND a.trashed = 0
+         GROUP BY a.id
+         ORDER BY score DESC
+         LIMIT ?",
+        placeholders.join(",")
+    );
+    let mut params_vec: Vec<Box<dyn rusqlite::ToSql>> = Vec::new();
+    for t in &uniq {
+        params_vec.push(Box::new(t.clone()));
+    }
+    params_vec.push(Box::new(limit));
+    let refs: Vec<&dyn rusqlite::ToSql> = params_vec.iter().map(|b| b.as_ref()).collect();
+    let mut stmt = conn.prepare(&sql).map_err(|e| e.to_string())?;
+    let rows = stmt
+        .query_map(refs.as_slice(), |row| {
+            Ok((
+                row.get::<_, String>(0)?,
+                row.get::<_, String>(1)?,
+                row.get::<_, String>(2)?,
+                row.get::<_, i64>(3)?,
+            ))
+        })
+        .map_err(|e| e.to_string())?;
+    let mut out: Vec<serde_json::Value> = Vec::new();
+    for r in rows {
+        let (id, title, excerpt, score) = r.map_err(|e| e.to_string())?;
+        out.push(serde_json::json!({
+            "articleId": id,
+            "title": title,
+            "excerpt": excerpt,
+            "score": score,
+            "snippet": excerpt
+        }));
+    }
+    serde_json::to_string(&out).map_err(|e| e.to_string())
+}
+
+// ============================================================
+// 文集 CRUD
+// ============================================================
+
+fn select_collection_json(conn: &Connection, id: &str) -> Result<String, String> {
+    let mut stmt = conn
+        .prepare(
+            "SELECT c.*,
+              (SELECT COUNT(*) FROM article_collections ac WHERE ac.collection_id = c.id) as article_count,
+              (SELECT COUNT(*) FROM article_collections ac JOIN articles a ON a.id = ac.article_id
+                WHERE ac.collection_id = c.id AND a.read_status = 'unread' AND a.trashed = 0) as unread_count
+             FROM collections c WHERE c.id = ?1",
+        )
+        .map_err(|e| e.to_string())?;
+    let col_names: Vec<String> = stmt.column_names().iter().map(|s| s.to_string()).collect();
+    let mut rows = stmt
+        .query_map(params![id], |row| row_to_json(row, &col_names))
+        .map_err(|e| e.to_string())?;
+    match rows.next() {
+        Some(r) => {
+            let v = r.map_err(|e| e.to_string())?;
+            serde_json::to_string(&v).map_err(|e| e.to_string())
+        }
+        None => Err("文集不存在".to_string()),
+    }
+}
+
+fn list_collections_json(conn: &Connection) -> Result<String, String> {
+    let mut stmt = conn
+        .prepare(
+            "SELECT c.*,
+              (SELECT COUNT(*) FROM article_collections ac WHERE ac.collection_id = c.id) as article_count,
+              (SELECT COUNT(*) FROM article_collections ac JOIN articles a ON a.id = ac.article_id
+                WHERE ac.collection_id = c.id AND a.read_status = 'unread' AND a.trashed = 0) as unread_count
+             FROM collections c
+             ORDER BY c.pinned DESC, c.sort_order ASC, c.created_at ASC",
+        )
+        .map_err(|e| e.to_string())?;
+    let col_names: Vec<String> = stmt.column_names().iter().map(|s| s.to_string()).collect();
+    let rows = stmt
+        .query_map([], |row| row_to_json(row, &col_names))
+        .map_err(|e| e.to_string())?;
+    let mut out: Vec<serde_json::Value> = Vec::new();
+    for r in rows {
+        out.push(r.map_err(|e| e.to_string())?);
+    }
+    serde_json::to_string(&out).map_err(|e| e.to_string())
+}
+
+fn create_collection_json(
+    conn: &Connection,
+    title: String,
+    subtitle: Option<String>,
+    spine_color: Option<String>,
+) -> Result<String, String> {
+    if title.trim().is_empty() {
+        return Err("文集标题不能为空".to_string());
+    }
+    let id = gen_id("col");
+    let now = now_ms();
+    let max_so: i64 = conn
+        .query_row(
+            "SELECT COALESCE(MAX(sort_order),0) FROM collections WHERE kind = 'collection'",
+            [],
+            |r| r.get(0),
+        )
+        .unwrap_or(0);
+    let sort_order = max_so + 1000;
+    conn.execute(
+        "INSERT INTO collections(id, kind, title, subtitle, cover_path, spine_color, sort_order, pinned, private, builtin, created_at, updated_at, metadata_json)
+         VALUES(?1,'collection',?2,?3,'',?4,?5,0,0,0,?6,?7,'{}')",
+        params![id, title, subtitle.unwrap_or_default(), spine_color.unwrap_or_default(), sort_order, now, now],
+    )
+    .map_err(|e| e.to_string())?;
+    select_collection_json(conn, &id)
+}
+
+fn update_collection_json(conn: &Connection, id: &str, patch_str: &str) -> Result<(), String> {
+    let patch: serde_json::Value =
+        serde_json::from_str(patch_str).map_err(|e| format!("patch 解析失败：{e}"))?;
+    let kind: String = conn
+        .query_row("SELECT kind FROM collections WHERE id = ?1", params![id], |r| r.get(0))
+        .map_err(|_| "文集不存在".to_string())?;
+    if kind == "builtin" && patch.get("title").is_some() {
+        return Err("内置文集不可改名".to_string());
+    }
+    let mut sets: Vec<String> = Vec::new();
+    let mut p: Vec<Box<dyn rusqlite::ToSql>> = Vec::new();
+    if let Some(v) = patch.get("title").and_then(|x| x.as_str()) {
+        sets.push("title = ?".into());
+        p.push(Box::new(v.to_string()));
+    }
+    if let Some(v) = patch.get("subtitle").and_then(|x| x.as_str()) {
+        sets.push("subtitle = ?".into());
+        p.push(Box::new(v.to_string()));
+    }
+    if let Some(v) = patch.get("cover_path").and_then(|x| x.as_str()) {
+        sets.push("cover_path = ?".into());
+        p.push(Box::new(v.to_string()));
+    }
+    if let Some(v) = patch.get("spine_color").and_then(|x| x.as_str()) {
+        sets.push("spine_color = ?".into());
+        p.push(Box::new(v.to_string()));
+    }
+    if let Some(v) = patch.get("pinned").and_then(|x| x.as_bool()) {
+        sets.push("pinned = ?".into());
+        p.push(Box::new(if v { 1i64 } else { 0i64 }));
+    }
+    if let Some(v) = patch.get("private").and_then(|x| x.as_bool()) {
+        sets.push("private = ?".into());
+        p.push(Box::new(if v { 1i64 } else { 0i64 }));
+    }
+    if let Some(v) = patch.get("sort_order").and_then(|x| x.as_i64()) {
+        sets.push("sort_order = ?".into());
+        p.push(Box::new(v));
+    }
+    if let Some(v) = patch.get("metadata_json").and_then(|x| x.as_str()) {
+        sets.push("metadata_json = ?".into());
+        p.push(Box::new(v.to_string()));
+    }
+    sets.push("updated_at = ?".into());
+    p.push(Box::new(now_ms()));
+    p.push(Box::new(id.to_string()));
+    let sql = format!("UPDATE collections SET {} WHERE id = ?", sets.join(", "));
+    let refs: Vec<&dyn rusqlite::ToSql> = p.iter().map(|b| b.as_ref()).collect();
+    conn.execute(&sql, refs.as_slice()).map_err(|e| e.to_string())?;
+    Ok(())
+}
+
+fn delete_collection_json(conn: &Connection, id: &str) -> Result<String, String> {
+    let (kind, builtin): (String, i64) = conn
+        .query_row(
+            "SELECT kind, builtin FROM collections WHERE id = ?1",
+            params![id],
+            |r| Ok((r.get(0)?, r.get(1)?)),
+        )
+        .map_err(|_| "文集不存在".to_string())?;
+    if builtin == 1 {
+        return Err("内置文集不可删除".to_string());
+    }
+    let _ = kind;
+    let removed: i64 = conn
+        .query_row(
+            "SELECT COUNT(*) FROM article_collections WHERE collection_id = ?1",
+            params![id],
+            |r| r.get(0),
+        )
+        .map_err(|e| e.to_string())?;
+    conn.execute("DELETE FROM collections WHERE id = ?1", params![id])
+        .map_err(|e| e.to_string())?;
+    serde_json::to_string(&serde_json::json!({ "removed_links": removed }))
+        .map_err(|e| e.to_string())
+}
+
+fn reorder_collections_json(conn: &Connection, ordered_ids: &[String]) -> Result<(), String> {
+    let tx = conn.unchecked_transaction().map_err(|e| e.to_string())?;
+    for (i, cid) in ordered_ids.iter().enumerate() {
+        tx.execute(
+            "UPDATE collections SET sort_order = ?1 WHERE id = ?2",
+            params![(i as i64 + 1) * 1000, cid],
+        )
+        .map_err(|e| e.to_string())?;
+    }
+    tx.commit().map_err(|e| e.to_string())?;
+    Ok(())
+}
+
+// ============================================================
+// 文章 CRUD + 软删（回收站三态）
+// ============================================================
+
+fn select_article_json(conn: &Connection, id: &str) -> Result<serde_json::Value, String> {
+    let mut stmt = conn
+        .prepare(
+            "SELECT a.*, (SELECT COUNT(*) FROM article_collections x WHERE x.article_id = a.id) as collection_count
+             FROM articles a WHERE a.id = ?1",
+        )
+        .map_err(|e| e.to_string())?;
+    let col_names: Vec<String> = stmt.column_names().iter().map(|s| s.to_string()).collect();
+    let mut rows = stmt
+        .query_map(params![id], |row| row_to_json(row, &col_names))
+        .map_err(|e| e.to_string())?;
+    match rows.next() {
+        Some(r) => r.map_err(|e| e.to_string()),
+        None => Err("文章不存在".to_string()),
+    }
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct AddArticleInput {
+    #[serde(default)]
+    source_kind: String,
+    title: String,
+    author: Option<String>,
+    source_account: Option<String>,
+    url: Option<String>,
+    published_at: Option<i64>,
+    markdown: Option<String>,
+    excerpt: Option<String>,
+}
+
+fn add_article_json(conn: &Connection, input_json: &str) -> Result<String, String> {
+    let input: AddArticleInput =
+        serde_json::from_str(input_json).map_err(|e| format!("参数解析失败：{e}"))?;
+    let source_kind = if input.source_kind == "wechat" || input.source_kind == "note" {
+        input.source_kind.clone()
+    } else {
+        "web".to_string()
+    };
+    let url = input.url.clone().unwrap_or_default();
+    let url_canonical = if url.is_empty() {
+        String::new()
+    } else {
+        normalize_url(&url)
+    };
+    // 去重基准：note 用 url；其余用 markdown（回退 excerpt）
+    let basis = if source_kind == "note" && !url.is_empty() {
+        url.clone()
+    } else {
+        input
+            .markdown
+            .clone()
+            .unwrap_or_else(|| input.excerpt.clone().unwrap_or_default())
+    };
+    let content_hash = if basis.is_empty() {
+        String::new()
+    } else {
+        sha256_hex(&normalize_text(&basis))
+    };
+
+    // 去重：命中未软删的同内容文章 → 返回已有文章，duplicated = true
+    if !content_hash.is_empty() {
+        let existing: i64 = conn
+            .query_row(
+                "SELECT COUNT(*) FROM articles WHERE content_hash = ?1 AND trashed = 0",
+                params![content_hash],
+                |r| r.get(0),
+            )
+            .map_err(|e| e.to_string())?;
+        if existing > 0 {
+            let id: String = conn
+                .query_row(
+                    "SELECT id FROM articles WHERE content_hash = ?1 AND trashed = 0 LIMIT 1",
+                    params![content_hash],
+                    |r| r.get(0),
+                )
+                .map_err(|e| e.to_string())?;
+            let art = select_article_json(conn, &id)?;
+            return Ok(serde_json::json!({ "article": art, "duplicated": true }).to_string());
+        }
+    }
+
+    let id = gen_id("art");
+    let now = now_ms();
+    let markdown = input.markdown.clone().unwrap_or_default();
+    let excerpt = input
+        .excerpt
+        .clone()
+        .unwrap_or_else(|| derive_excerpt(&markdown));
+    let word_count = markdown.chars().filter(|c| !c.is_whitespace()).count() as i64;
+    let fetched_at: Option<i64> = if markdown.is_empty() { None } else { Some(now) };
+    conn.execute(
+        "INSERT INTO articles(
+            id, source_kind, source_account, author, title, url, url_canonical, published_at,
+            content_md_path, content_text_path, excerpt, word_count, cover_path,
+            fetch_status, fetch_error, assets_partial, fetched_at, content_hash,
+            read_status, progress, last_read_at, trashed, trashed_at, created_at, updated_at, metadata_json
+         ) VALUES(?1,?2,?3,?4,?5,?6,?7,?8,'','',?9,?10,'','ok','',0,?11,?12,'unread',0,NULL,0,NULL,?13,?14,'{}')",
+        params![
+            id,
+            source_kind,
+            input.source_account.clone().unwrap_or_default(),
+            input.author.clone().unwrap_or_default(),
+            input.title,
+            url,
+            url_canonical,
+            input.published_at.unwrap_or(0),
+            excerpt,
+            word_count,
+            fetched_at,
+            content_hash,
+            now,
+            now
+        ],
+    )
+    .map_err(|e| e.to_string())?;
+    let art = select_article_json(conn, &id)?;
+    Ok(serde_json::json!({ "article": art, "duplicated": false }).to_string())
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct ArticleFilter {
+    read_status: Option<String>,
+    source_kind: Option<String>,
+    fetch_status: Option<String>,
+    keyword: Option<String>,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct ArticleQuery {
+    scope: String,
+    collection_id: Option<String>,
+    filter: Option<ArticleFilter>,
+    sort: Option<String>,
+    offset: Option<i64>,
+    limit: Option<i64>,
+}
+
+fn list_articles_json(conn: &Connection, query_json: &str) -> Result<String, String> {
+    let q: ArticleQuery =
+        serde_json::from_str(query_json).map_err(|e| format!("查询参数解析失败：{e}"))?;
+    let mut where_clauses: Vec<String> = Vec::new();
+    let mut params_vec: Vec<Box<dyn rusqlite::ToSql>> = Vec::new();
+    let mut join_ac = false;
+
+    match q.scope.as_str() {
+        "inbox" => {
+            where_clauses.push("a.trashed = 0".to_string());
+            where_clauses.push(
+                "NOT EXISTS (SELECT 1 FROM article_collections ac JOIN collections c ON c.id = ac.collection_id WHERE ac.article_id = a.id AND c.kind = 'collection')".to_string(),
+            );
+        }
+        "trash" => {
+            where_clauses.push("a.trashed = 1".to_string());
+        }
+        "all" => {
+            where_clauses.push("a.trashed = 0".to_string());
+        }
+        "collection" => {
+            let cid = q
+                .collection_id
+                .clone()
+                .ok_or("collection 作用域需要 collectionId")?;
+            where_clauses.push("a.trashed = 0".to_string());
+            where_clauses.push("ac.collection_id = ?".to_string());
+            params_vec.push(Box::new(cid));
+            join_ac = true;
+        }
+        other => return Err(format!("未知 scope：{other}")),
+    }
+
+    if let Some(f) = &q.filter {
+        if let Some(rs) = &f.read_status {
+            where_clauses.push("a.read_status = ?".to_string());
+            params_vec.push(Box::new(rs.clone()));
+        }
+        if let Some(sk) = &f.source_kind {
+            where_clauses.push("a.source_kind = ?".to_string());
+            params_vec.push(Box::new(sk.clone()));
+        }
+        if let Some(fs) = &f.fetch_status {
+            where_clauses.push("a.fetch_status = ?".to_string());
+            params_vec.push(Box::new(fs.clone()));
+        }
+        if let Some(kw) = &f.keyword {
+            if !kw.is_empty() {
+                where_clauses.push("(a.title LIKE ? OR a.excerpt LIKE ?)".to_string());
+                let pat = format!("%{kw}%");
+                params_vec.push(Box::new(pat.clone()));
+                params_vec.push(Box::new(pat));
+            }
+        }
+    }
+
+    let order = match q.sort.as_deref() {
+        Some("added_at") if join_ac => "ac.added_at ASC",
+        Some("last_read_at") => "a.last_read_at ASC",
+        Some("published_at") => "a.published_at ASC",
+        _ => {
+            if join_ac {
+                "ac.sort_order ASC"
+            } else {
+                "a.created_at DESC"
+            }
+        }
+    };
+
+    let col_expr = if join_ac {
+        "a.*, ac.sort_order, ac.added_at, (SELECT COUNT(*) FROM article_collections x WHERE x.article_id = a.id) as collection_count"
+    } else {
+        "a.*, (SELECT COUNT(*) FROM article_collections x WHERE x.article_id = a.id) as collection_count"
+    };
+
+    let join = if join_ac {
+        "JOIN article_collections ac ON ac.article_id = a.id"
+    } else {
+        ""
+    };
+
+    let mut sql = format!(
+        "SELECT {col_expr} FROM articles a {join} WHERE {w} ORDER BY {order}",
+        col_expr = col_expr,
+        join = join,
+        w = where_clauses.join(" AND "),
+        order = order
+    );
+    let limit = q.limit.unwrap_or(50).clamp(1, 500);
+    let offset = q.offset.unwrap_or(0).max(0);
+    sql.push_str(&format!(" LIMIT {limit} OFFSET {offset}"));
+
+    let refs: Vec<&dyn rusqlite::ToSql> = params_vec.iter().map(|b| b.as_ref()).collect();
+    let mut stmt = conn.prepare(&sql).map_err(|e| e.to_string())?;
+    let col_names: Vec<String> = stmt.column_names().iter().map(|s| s.to_string()).collect();
+    let rows = stmt
+        .query_map(refs.as_slice(), |row| row_to_json(row, &col_names))
+        .map_err(|e| e.to_string())?;
+    let mut out: Vec<serde_json::Value> = Vec::new();
+    for r in rows {
+        out.push(r.map_err(|e| e.to_string())?);
+    }
+    serde_json::to_string(&out).map_err(|e| e.to_string())
+}
+
+fn update_article_json(conn: &Connection, id: &str, patch_str: &str) -> Result<(), String> {
+    let patch: serde_json::Value =
+        serde_json::from_str(patch_str).map_err(|e| format!("patch 解析失败：{e}"))?;
+    let exists: i64 = conn
+        .query_row("SELECT COUNT(*) FROM articles WHERE id = ?1", params![id], |r| r.get(0))
+        .map_err(|e| e.to_string())?;
+    if exists == 0 {
+        return Err("文章不存在".to_string());
+    }
+    let mut sets: Vec<String> = Vec::new();
+    let mut p: Vec<Box<dyn rusqlite::ToSql>> = Vec::new();
+    // (列名, JSON key, 类型)
+    let spec: &[(&str, &str, &str)] = &[
+        ("title", "title", "text"),
+        ("author", "author", "text"),
+        ("source_account", "sourceAccount", "text"),
+        ("url", "url", "text"),
+        ("url_canonical", "urlCanonical", "text"),
+        ("excerpt", "excerpt", "text"),
+        ("word_count", "wordCount", "int"),
+        ("cover_path", "coverPath", "text"),
+        ("read_status", "readStatus", "text"),
+        ("progress", "progress", "real"),
+        ("last_read_at", "lastReadAt", "int"),
+        ("fetch_status", "fetchStatus", "text"),
+        ("fetch_error", "fetchError", "text"),
+        ("assets_partial", "assetsPartial", "bool"),
+        ("content_hash", "contentHash", "text"),
+        ("metadata_json", "metadataJson", "text"),
+    ];
+    for (col, key, ty) in spec {
+        if let Some(val) = patch.get(*key) {
+            if val.is_null() {
+                continue;
+            }
+            sets.push(format!("{col} = ?"));
+            match *ty {
+                "text" => p.push(Box::new(val.as_str().unwrap_or("").to_string())),
+                "int" => p.push(Box::new(val.as_i64().unwrap_or(0))),
+                "real" => p.push(Box::new(val.as_f64().unwrap_or(0.0))),
+                "bool" => p.push(Box::new(if val.as_bool().unwrap_or(false) {
+                    1i64
+                } else {
+                    0i64
+                })),
+                _ => p.push(Box::new(val.to_string())),
+            }
+        }
+    }
+    sets.push("updated_at = ?".into());
+    p.push(Box::new(now_ms()));
+    p.push(Box::new(id.to_string()));
+    let sql = format!("UPDATE articles SET {} WHERE id = ?", sets.join(", "));
+    let refs: Vec<&dyn rusqlite::ToSql> = p.iter().map(|b| b.as_ref()).collect();
+    conn.execute(&sql, refs.as_slice()).map_err(|e| e.to_string())?;
+    Ok(())
+}
+
+/// 软删：置 trashed=1，保留 article_collections（还原时顺序不丢）
+fn delete_article_json(conn: &Connection, id: &str) -> Result<(), String> {
+    let exists: i64 = conn
+        .query_row("SELECT COUNT(*) FROM articles WHERE id = ?1", params![id], |r| r.get(0))
+        .map_err(|e| e.to_string())?;
+    if exists == 0 {
+        return Err("文章不存在".to_string());
+    }
+    let now = now_ms();
+    conn.execute(
+        "UPDATE articles SET trashed = 1, trashed_at = ?1, updated_at = ?2 WHERE id = ?3 AND trashed = 0",
+        params![now, now, id],
+    )
+    .map_err(|e| e.to_string())?;
+    Ok(())
+}
+
+fn restore_article_json(conn: &Connection, id: &str) -> Result<(), String> {
+    let exists: i64 = conn
+        .query_row("SELECT COUNT(*) FROM articles WHERE id = ?1", params![id], |r| r.get(0))
+        .map_err(|e| e.to_string())?;
+    if exists == 0 {
+        return Err("文章不存在".to_string());
+    }
+    let now = now_ms();
+    conn.execute(
+        "UPDATE articles SET trashed = 0, trashed_at = NULL, updated_at = ?1 WHERE id = ?2",
+        params![now, id],
+    )
+    .map_err(|e| e.to_string())?;
+    Ok(())
+}
+
+/// 真删：删 articles 行；FK CASCADE 自动清理 article_collections 与 article_index
+fn purge_article_json(conn: &Connection, id: &str) -> Result<(), String> {
+    let exists: i64 = conn
+        .query_row("SELECT COUNT(*) FROM articles WHERE id = ?1", params![id], |r| r.get(0))
+        .map_err(|e| e.to_string())?;
+    if exists == 0 {
+        return Err("文章不存在".to_string());
+    }
+    conn.execute("DELETE FROM articles WHERE id = ?1", params![id])
+        .map_err(|e| e.to_string())?;
+    Ok(())
+}
+
+// ============================================================
+// 关联：一文多集（每集独立排序）
+// ============================================================
+
+fn current_ordered_aids(conn: &Connection, cid: &str) -> Result<Vec<String>, String> {
+    let mut stmt = conn
+        .prepare("SELECT article_id FROM article_collections WHERE collection_id = ?1 ORDER BY sort_order ASC")
+        .map_err(|e| e.to_string())?;
+    let rows = stmt
+        .query_map(params![cid], |row| row.get::<_, String>(0))
+        .map_err(|e| e.to_string())?;
+    rows.collect::<Result<Vec<_>, _>>().map_err(|e| e.to_string())
+}
+
+/// 把整个文集的行按 ordered_ids 顺序重写为 (i+1)*1000（幂等、单一事务）
+fn renumber_collection(conn: &Connection, cid: &str, ordered_ids: &[String]) -> Result<(), String> {
+    let tx = conn.unchecked_transaction().map_err(|e| e.to_string())?;
+    for (i, aid) in ordered_ids.iter().enumerate() {
+        tx.execute(
+            "UPDATE article_collections SET sort_order = ?1 WHERE article_id = ?2 AND collection_id = ?3",
+            params![(i as i64 + 1) * 1000, aid, cid],
+        )
+        .map_err(|e| e.to_string())?;
+    }
+    tx.commit().map_err(|e| e.to_string())?;
+    Ok(())
+}
+
+fn attach_article_json(
+    conn: &Connection,
+    article_id: &str,
+    collection_id: &str,
+    to_index: Option<i64>,
+) -> Result<(), String> {
+    let cnt: i64 = conn
+        .query_row(
+            "SELECT COUNT(*) FROM articles WHERE id = ?1 AND trashed = 0",
+            params![article_id],
+            |r| r.get(0),
+        )
+        .map_err(|e| e.to_string())?;
+    if cnt == 0 {
+        return Err("文章不存在".to_string());
+    }
+    let kind: String = conn
+        .query_row(
+            "SELECT kind FROM collections WHERE id = ?1",
+            params![collection_id],
+            |r| r.get(0),
+        )
+        .map_err(|_| "文集不存在".to_string())?;
+    if kind != "collection" {
+        return Err("只能将文章加入普通文集（收件箱/全部文章为虚拟视图）".to_string());
+    }
+    // 已在该集 → 幂等
+    let exists: i64 = conn
+        .query_row(
+            "SELECT COUNT(*) FROM article_collections WHERE article_id = ?1 AND collection_id = ?2",
+            params![article_id, collection_id],
+            |r| r.get(0),
+        )
+        .map_err(|e| e.to_string())?;
+    if exists > 0 {
+        return Ok(());
+    }
+    let now = now_ms();
+    let max_so: i64 = conn
+        .query_row(
+            "SELECT COALESCE(MAX(sort_order),0) FROM article_collections WHERE collection_id = ?1",
+            params![collection_id],
+            |r| r.get(0),
+        )
+        .map_err(|e| e.to_string())?;
+    let sort_order = max_so + 1000;
+    conn.execute(
+        "INSERT INTO article_collections(article_id, collection_id, sort_order, added_at, added_by, note)
+         VALUES(?1,?2,?3,?4,'manual','')",
+        params![article_id, collection_id, sort_order, now],
+    )
+    .map_err(|e| e.to_string())?;
+
+    if let Some(idx) = to_index {
+        let mut aids = current_ordered_aids(conn, collection_id)?;
+        if !aids.iter().any(|x| x == article_id) {
+            aids.push(article_id.to_string());
+        }
+        let pos = (idx.max(0) as usize).min(aids.len().saturating_sub(1));
+        aids.retain(|x| x != article_id);
+        aids.insert(pos, article_id.to_string());
+        renumber_collection(conn, collection_id, &aids)?;
+    }
+    Ok(())
+}
+
+fn detach_article_json(
+    conn: &Connection,
+    article_id: &str,
+    collection_id: &str,
+) -> Result<String, String> {
+    conn.execute(
+        "DELETE FROM article_collections WHERE article_id = ?1 AND collection_id = ?2",
+        params![article_id, collection_id],
+    )
+    .map_err(|e| e.to_string())?;
+    let remaining: i64 = conn
+        .query_row(
+            "SELECT COUNT(*) FROM article_collections WHERE article_id = ?1",
+            params![article_id],
+            |r| r.get(0),
+        )
+        .map_err(|e| e.to_string())?;
+    serde_json::to_string(&serde_json::json!({ "remaining_collections": remaining }))
+        .map_err(|e| e.to_string())
+}
+
+fn copy_article_to_json(conn: &Connection, article_id: &str, collection_id: &str) -> Result<(), String> {
+    // 复制到目标集 = 在目标集 attach（已存在则幂等）
+    attach_article_json(conn, article_id, collection_id, None)
+}
+
+fn move_article_to_json(
+    conn: &Connection,
+    article_id: &str,
+    from_collection_id: &str,
+    to_collection_id: &str,
+) -> Result<(), String> {
+    let cnt: i64 = conn
+        .query_row(
+            "SELECT COUNT(*) FROM articles WHERE id = ?1 AND trashed = 0",
+            params![article_id],
+            |r| r.get(0),
+        )
+        .map_err(|e| e.to_string())?;
+    if cnt == 0 {
+        return Err("文章不存在".to_string());
+    }
+    let to_kind: String = conn
+        .query_row(
+            "SELECT kind FROM collections WHERE id = ?1",
+            params![to_collection_id],
+            |r| r.get(0),
+        )
+        .map_err(|_| "目标文集不存在".to_string())?;
+    if to_kind != "collection" {
+        return Err("只能移动到普通文集".to_string());
+    }
+    let tx = conn.unchecked_transaction().map_err(|e| e.to_string())?;
+    // 仅删 1 行：从来源集移除
+    tx.execute(
+        "DELETE FROM article_collections WHERE article_id = ?1 AND collection_id = ?2",
+        params![article_id, from_collection_id],
+    )
+    .map_err(|e| e.to_string())?;
+    // 追加到目标集（已存在则忽略，避免重复）
+    let max_so: i64 = tx
+        .query_row(
+            "SELECT COALESCE(MAX(sort_order),0) FROM article_collections WHERE collection_id = ?1",
+            params![to_collection_id],
+            |r| r.get(0),
+        )
+        .map_err(|e| e.to_string())?;
+    tx.execute(
+        "INSERT OR IGNORE INTO article_collections(article_id, collection_id, sort_order, added_at, added_by, note)
+         VALUES(?1,?2,?3,?4,'manual','')",
+        params![article_id, to_collection_id, max_so + 1000, now_ms()],
+    )
+    .map_err(|e| e.to_string())?;
+    tx.commit().map_err(|e| e.to_string())?;
+    Ok(())
+}
+
+fn reorder_articles_json(
+    conn: &Connection,
+    collection_id: &str,
+    ordered_article_ids: &[String],
+) -> Result<(), String> {
+    renumber_collection(conn, collection_id, ordered_article_ids)
+}
+
+fn list_article_collections_json(conn: &Connection, article_id: &str) -> Result<String, String> {
+    let mut stmt = conn
+        .prepare(
+            "SELECT c.*, (SELECT COUNT(*) FROM article_collections x WHERE x.collection_id = c.id) as article_count
+             FROM collections c
+             JOIN article_collections ac ON ac.collection_id = c.id
+             WHERE ac.article_id = ?1
+             ORDER BY ac.sort_order ASC",
+        )
+        .map_err(|e| e.to_string())?;
+    let col_names: Vec<String> = stmt.column_names().iter().map(|s| s.to_string()).collect();
+    let rows = stmt
+        .query_map(params![article_id], |row| row_to_json(row, &col_names))
+        .map_err(|e| e.to_string())?;
+    let mut out: Vec<serde_json::Value> = Vec::new();
+    for r in rows {
+        out.push(r.map_err(|e| e.to_string())?);
+    }
+    serde_json::to_string(&out).map_err(|e| e.to_string())
+}
+
+// ============================================================
+// Tauri Command 包装层（每个命令对应架构文档 C-1 一条）
+// 核心逻辑见上方接受 &Connection 的函数，便于内存库单测。
+// ============================================================
+
+#[tauri::command]
+pub fn cmd_lib_list_collections(app: AppHandle) -> Result<String, String> {
+    let guard = crate::storage::get_conn(&app)?;
+    let conn = crate::storage::conn_of(&guard)?;
+    list_collections_json(conn)
+}
+
+#[tauri::command]
+pub fn cmd_lib_create_collection(
+    app: AppHandle,
+    title: String,
+    subtitle: Option<String>,
+    spine_color: Option<String>,
+) -> Result<String, String> {
+    let guard = crate::storage::get_conn(&app)?;
+    let conn = crate::storage::conn_of(&guard)?;
+    create_collection_json(conn, title, subtitle, spine_color)
+}
+
+#[tauri::command]
+pub fn cmd_lib_update_collection(app: AppHandle, id: String, patch: String) -> Result<(), String> {
+    let guard = crate::storage::get_conn(&app)?;
+    let conn = crate::storage::conn_of(&guard)?;
+    update_collection_json(conn, &id, &patch)
+}
+
+#[tauri::command]
+pub fn cmd_lib_delete_collection(app: AppHandle, id: String) -> Result<String, String> {
+    let guard = crate::storage::get_conn(&app)?;
+    let conn = crate::storage::conn_of(&guard)?;
+    delete_collection_json(conn, &id)
+}
+
+#[tauri::command]
+pub fn cmd_lib_reorder_collections(app: AppHandle, ordered_ids: Vec<String>) -> Result<(), String> {
+    let guard = crate::storage::get_conn(&app)?;
+    let conn = crate::storage::conn_of(&guard)?;
+    reorder_collections_json(conn, &ordered_ids)
+}
+
+#[tauri::command]
+pub fn cmd_lib_add_article(app: AppHandle, input: String) -> Result<String, String> {
+    let guard = crate::storage::get_conn(&app)?;
+    let conn = crate::storage::conn_of(&guard)?;
+    add_article_json(conn, &input)
+}
+
+#[tauri::command]
+pub fn cmd_lib_update_article(app: AppHandle, id: String, patch: String) -> Result<(), String> {
+    let guard = crate::storage::get_conn(&app)?;
+    let conn = crate::storage::conn_of(&guard)?;
+    update_article_json(conn, &id, &patch)
+}
+
+#[tauri::command]
+pub fn cmd_lib_delete_article(app: AppHandle, id: String) -> Result<(), String> {
+    let guard = crate::storage::get_conn(&app)?;
+    let conn = crate::storage::conn_of(&guard)?;
+    delete_article_json(conn, &id)
+}
+
+#[tauri::command]
+pub fn cmd_lib_restore_article(app: AppHandle, id: String) -> Result<(), String> {
+    let guard = crate::storage::get_conn(&app)?;
+    let conn = crate::storage::conn_of(&guard)?;
+    restore_article_json(conn, &id)
+}
+
+#[tauri::command]
+pub fn cmd_lib_purge_article(app: AppHandle, id: String) -> Result<(), String> {
+    let guard = crate::storage::get_conn(&app)?;
+    let conn = crate::storage::conn_of(&guard)?;
+    purge_article_json(conn, &id)
+}
+
+#[tauri::command]
+pub fn cmd_lib_list_articles(app: AppHandle, query: String) -> Result<String, String> {
+    let guard = crate::storage::get_conn(&app)?;
+    let conn = crate::storage::conn_of(&guard)?;
+    list_articles_json(conn, &query)
+}
+
+#[tauri::command]
+pub fn cmd_lib_attach_article(
+    app: AppHandle,
+    article_id: String,
+    collection_id: String,
+    to_index: Option<i64>,
+) -> Result<(), String> {
+    let guard = crate::storage::get_conn(&app)?;
+    let conn = crate::storage::conn_of(&guard)?;
+    attach_article_json(conn, &article_id, &collection_id, to_index)
+}
+
+#[tauri::command]
+pub fn cmd_lib_detach_article(
+    app: AppHandle,
+    article_id: String,
+    collection_id: String,
+) -> Result<String, String> {
+    let guard = crate::storage::get_conn(&app)?;
+    let conn = crate::storage::conn_of(&guard)?;
+    detach_article_json(conn, &article_id, &collection_id)
+}
+
+#[tauri::command]
+pub fn cmd_lib_copy_article_to(
+    app: AppHandle,
+    article_id: String,
+    collection_id: String,
+) -> Result<(), String> {
+    let guard = crate::storage::get_conn(&app)?;
+    let conn = crate::storage::conn_of(&guard)?;
+    copy_article_to_json(conn, &article_id, &collection_id)
+}
+
+#[tauri::command]
+pub fn cmd_lib_move_article_to(
+    app: AppHandle,
+    article_id: String,
+    from_collection_id: String,
+    to_collection_id: String,
+) -> Result<(), String> {
+    let guard = crate::storage::get_conn(&app)?;
+    let conn = crate::storage::conn_of(&guard)?;
+    move_article_to_json(conn, &article_id, &from_collection_id, &to_collection_id)
+}
+
+#[tauri::command]
+pub fn cmd_lib_reorder_articles(
+    app: AppHandle,
+    collection_id: String,
+    ordered_article_ids: Vec<String>,
+) -> Result<(), String> {
+    let guard = crate::storage::get_conn(&app)?;
+    let conn = crate::storage::conn_of(&guard)?;
+    reorder_articles_json(conn, &collection_id, &ordered_article_ids)
+}
+
+#[tauri::command]
+pub fn cmd_lib_list_article_collections(app: AppHandle, article_id: String) -> Result<String, String> {
+    let guard = crate::storage::get_conn(&app)?;
+    let conn = crate::storage::conn_of(&guard)?;
+    list_article_collections_json(conn, &article_id)
+}
+
+#[tauri::command]
+pub fn cmd_lib_reindex(app: AppHandle) -> Result<String, String> {
+    let guard = crate::storage::get_conn(&app)?;
+    let conn = crate::storage::conn_of(&guard)?;
+    reindex_json(conn)
+}
+
+#[tauri::command]
+pub fn cmd_lib_index_article(app: AppHandle, article_id: String) -> Result<(), String> {
+    let guard = crate::storage::get_conn(&app)?;
+    let conn = crate::storage::conn_of(&guard)?;
+    index_article_json(conn, &article_id)
+}
+
+#[tauri::command]
+pub fn cmd_lib_search(app: AppHandle, query: String, limit: Option<i64>) -> Result<String, String> {
+    let guard = crate::storage::get_conn(&app)?;
+    let conn = crate::storage::conn_of(&guard)?;
+    search_json(conn, &query, limit)
+}
+
+// ============================================================
+// 单测：内存库直接调核心函数（不依赖 AppHandle）
+// 覆盖：迁移幂等 / 一文多集独立排序 / 删文集回流收件箱 /
+//       detach 计数 / 软删三态 / content_hash 去重
+// ============================================================
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use rusqlite::Connection;
+
+    fn mem() -> Connection {
+        let conn = Connection::open_in_memory().unwrap();
+        // 外键级联在测试库需手动开启（get_conn 生产路径已开启）
+        conn.execute_batch("PRAGMA foreign_keys=ON;").unwrap();
+        migrate(&conn).unwrap();
+        conn
+    }
+
+    #[test]
+    fn migrate_is_idempotent_and_sets_user_version() {
+        let conn = Connection::open_in_memory().unwrap();
+        conn.execute_batch("PRAGMA foreign_keys=ON;").unwrap();
+        migrate(&conn).unwrap();
+        migrate(&conn).unwrap(); // 第二次调用必须幂等
+        let v: u32 = conn
+            .query_row("PRAGMA user_version", [], |r| r.get(0))
+            .unwrap();
+        assert_eq!(v, 1);
+        for t in [
+            "articles",
+            "collections",
+            "article_collections",
+            "article_index",
+        ] {
+            let n: i64 = conn
+                .query_row(
+                    &format!(
+                        "SELECT COUNT(*) FROM sqlite_master WHERE type='table' AND name='{t}'"
+                    ),
+                    [],
+                    |r| r.get(0),
+                )
+                .unwrap();
+            assert_eq!(n, 1, "表 {t} 应存在");
+        }
+        let nb: i64 = conn
+            .query_row("SELECT COUNT(*) FROM collections WHERE builtin=1", [], |r| r.get(0))
+            .unwrap();
+        assert_eq!(nb, 2, "应有 2 个内置文集");
+    }
+
+    #[test]
+    fn article_in_two_collections_independent_sort_order() {
+        let conn = mem();
+        let c1 = serde_json::from_str::<serde_json::Value>(
+            &create_collection_json(&conn, "C1".to_string(), None, None).unwrap(),
+        )
+        .unwrap();
+        let c1id = c1["id"].as_str().unwrap().to_string();
+        let c2 = serde_json::from_str::<serde_json::Value>(
+            &create_collection_json(&conn, "C2".to_string(), None, None).unwrap(),
+        )
+        .unwrap();
+        let c2id = c2["id"].as_str().unwrap().to_string();
+        let art = serde_json::from_str::<serde_json::Value>(
+            &add_article_json(&conn, r#"{"title":"A","markdown":"hello world"}"#).unwrap(),
+        )
+        .unwrap();
+        let aid = art["article"]["id"].as_str().unwrap().to_string();
+
+        attach_article_json(&conn, &aid, &c1id, None).unwrap();
+        attach_article_json(&conn, &aid, &c2id, None).unwrap();
+
+        // 在 c1 中重排（单独一篇，sort_order 应为 1000）
+        reorder_articles_json(&conn, &c1id, &[aid.clone()]).unwrap();
+        // 在 c2 中重排（单独一篇，sort_order 应为 1000）
+        reorder_articles_json(&conn, &c2id, &[aid.clone()]).unwrap();
+
+        // 再给 c1 加一篇文章并放到最前
+        let art2 = serde_json::from_str::<serde_json::Value>(
+            &add_article_json(&conn, r#"{"title":"B","markdown":"foo bar"}"#).unwrap(),
+        )
+        .unwrap();
+        let aid2 = art2["article"]["id"].as_str().unwrap().to_string();
+        attach_article_json(&conn, &aid2, &c1id, None).unwrap();
+        reorder_articles_json(&conn, &c1id, &[aid2.clone(), aid.clone()]).unwrap();
+
+        let so1: i64 = conn
+            .query_row(
+                "SELECT sort_order FROM article_collections WHERE article_id=?1 AND collection_id=?2",
+                params![aid, c1id],
+                |r| r.get(0),
+            )
+            .unwrap();
+        let so2: i64 = conn
+            .query_row(
+                "SELECT sort_order FROM article_collections WHERE article_id=?1 AND collection_id=?2",
+                params![aid, c2id],
+                |r| r.get(0),
+            )
+            .unwrap();
+        assert_eq!(so1, 2000, "c1 中应为第二顺位 = 2000");
+        assert_eq!(so2, 1000, "c2 中的 sort_order 应独立为 1000");
+    }
+
+    #[test]
+    fn delete_collection_keeps_article_and_inbox_view() {
+        let conn = mem();
+        let c = serde_json::from_str::<serde_json::Value>(
+            &create_collection_json(&conn, "C".to_string(), None, None).unwrap(),
+        )
+        .unwrap();
+        let cid = c["id"].as_str().unwrap().to_string();
+        let art = serde_json::from_str::<serde_json::Value>(
+            &add_article_json(&conn, r#"{"title":"A","markdown":"x"}"#).unwrap(),
+        )
+        .unwrap();
+        let aid = art["article"]["id"].as_str().unwrap().to_string();
+        attach_article_json(&conn, &aid, &cid, None).unwrap();
+
+        let res =
+            serde_json::from_str::<serde_json::Value>(&delete_collection_json(&conn, &cid).unwrap())
+                .unwrap();
+        assert_eq!(res["removed_links"].as_i64().unwrap(), 1);
+
+        // 文章仍存在
+        let cnt: i64 = conn
+            .query_row("SELECT COUNT(*) FROM articles WHERE id=?1", params![aid], |r| r.get(0))
+            .unwrap();
+        assert_eq!(cnt, 1);
+        // 关联行已删（FK 级联）
+        let ac: i64 = conn
+            .query_row(
+                "SELECT COUNT(*) FROM article_collections WHERE collection_id=?1",
+                params![cid],
+                |r| r.get(0),
+            )
+            .unwrap();
+        assert_eq!(ac, 0);
+        // 回到收件箱视图（不在任何 'collection' 文集内）
+        let inbox: i64 = conn
+            .query_row(
+                "SELECT COUNT(*) FROM articles a
+                 WHERE a.id=?1 AND a.trashed=0
+                   AND NOT EXISTS (SELECT 1 FROM article_collections ac JOIN collections c ON c.id=ac.collection_id WHERE ac.article_id=a.id AND c.kind='collection')",
+                params![aid],
+                |r| r.get(0),
+            )
+            .unwrap();
+        assert_eq!(inbox, 1, "文章应回到收件箱视图");
+    }
+
+    #[test]
+    fn detach_remaining_collections_count() {
+        let conn = mem();
+        let mk = |title: &str| -> String {
+            let v = create_collection_json(&conn, title.to_string(), None, None)
+                .unwrap();
+            serde_json::from_str::<serde_json::Value>(&v)
+                .unwrap()["id"]
+                .as_str()
+                .unwrap()
+                .to_string()
+        };
+        let c1 = mk("C1");
+        let c2 = mk("C2");
+        let c3 = mk("C3");
+        let art = serde_json::from_str::<serde_json::Value>(
+            &add_article_json(&conn, r#"{"title":"A","markdown":"x"}"#).unwrap(),
+        )
+        .unwrap();
+        let aid = art["article"]["id"].as_str().unwrap().to_string();
+        attach_article_json(&conn, &aid, &c1, None).unwrap();
+        attach_article_json(&conn, &aid, &c2, None).unwrap();
+        attach_article_json(&conn, &aid, &c3, None).unwrap();
+
+        let res = serde_json::from_str::<serde_json::Value>(
+            &detach_article_json(&conn, &aid, &c1).unwrap(),
+        )
+        .unwrap();
+        assert_eq!(res["remaining_collections"].as_i64().unwrap(), 2);
+    }
+
+    #[test]
+    fn article_lifecycle_trash_restore_purge() {
+        let conn = mem();
+        let art = serde_json::from_str::<serde_json::Value>(
+            &add_article_json(&conn, r#"{"title":"A","markdown":"x"}"#).unwrap(),
+        )
+        .unwrap();
+        let aid = art["article"]["id"].as_str().unwrap().to_string();
+
+        delete_article_json(&conn, &aid).unwrap();
+        let trashed: i64 = conn
+            .query_row("SELECT trashed FROM articles WHERE id=?1", params![aid], |r| r.get(0))
+            .unwrap();
+        assert_eq!(trashed, 1);
+
+        restore_article_json(&conn, &aid).unwrap();
+        let trashed2: i64 = conn
+            .query_row("SELECT trashed FROM articles WHERE id=?1", params![aid], |r| r.get(0))
+            .unwrap();
+        assert_eq!(trashed2, 0);
+
+        purge_article_json(&conn, &aid).unwrap();
+        let cnt: i64 = conn
+            .query_row(
+                "SELECT COUNT(*) FROM articles WHERE id=?1",
+                params![aid],
+                |r| r.get(0),
+            )
+            .unwrap_or(0);
+        assert_eq!(cnt, 0);
+    }
+
+    #[test]
+    fn content_hash_dedup_returns_duplicated() {
+        let conn = mem();
+        let a = serde_json::from_str::<serde_json::Value>(
+            &add_article_json(&conn, r#"{"title":"A","markdown":"same content here"}"#).unwrap(),
+        )
+        .unwrap();
+        let id1 = a["article"]["id"].as_str().unwrap().to_string();
+        assert_eq!(a["duplicated"].as_bool().unwrap(), false);
+
+        let b = serde_json::from_str::<serde_json::Value>(
+            &add_article_json(&conn, r#"{"title":"B","markdown":"same content here"}"#).unwrap(),
+        )
+        .unwrap();
+        assert_eq!(b["duplicated"].as_bool().unwrap(), true, "应去重");
+        assert_eq!(
+            b["article"]["id"].as_str().unwrap(),
+            id1,
+            "应返回已有文章"
+        );
+
+        let cnt: i64 = conn
+            .query_row(
+                "SELECT COUNT(*) FROM articles WHERE content_hash <> ''",
+                [],
+                |r| r.get(0),
+            )
+            .unwrap();
+        assert_eq!(cnt, 1, "只应落一条文章");
+    }
+}

@@ -73,6 +73,10 @@ pub fn get_conn(app: &AppHandle) -> Result<std::sync::MutexGuard<'static, Option
         // 首次连接建表 + 开启 WAL 模式（并发读写性能）
         conn.execute_batch(CREATE_KV_TABLE).map_err(|e| e.to_string())?;
         let _ = conn.execute_batch("PRAGMA journal_mode=WAL;");
+        // 启用外键（连接级设置，重开连接需重设；见 library.rs 的 ON DELETE CASCADE 约定）
+        let _ = conn.execute_batch("PRAGMA foreign_keys=ON;");
+        // 书架式文章收藏迁移（INCR-6xx）：建三表 + article_index + 内置文集，幂等于 user_version
+        crate::library::migrate(&conn).map_err(|e| e.to_string())?;
         *guard = Some(conn);
     }
     Ok(guard)
