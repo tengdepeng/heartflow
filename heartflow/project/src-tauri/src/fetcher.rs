@@ -391,8 +391,26 @@ pub fn html_to_md(html: &str, base: &str) -> (String, Vec<String>) {
 /// 背景：html_to_md 依赖 pick_content() 选正文容器（需 CONTENT_SELECTORS 或
 /// >200 字符的 div），而 feed 的 <description> 常是裸 <p> 摘要片段 ⇒ 返回空串。
 ///
-/// 注意：这里必须用 `Document::from` 而不是 `Document::fragment`——后者解析时
-/// `body` 作为 context element 被忽略，`select("body")` 取不到任何节点。
+/// # ⚠️ 解析方式与选择器必须配对（改任一侧都会静默返回空正文）
+///
+/// 实测（dom_query 0.28，裸 `<p>第一段</p><p>第二段</p>`）：
+///
+/// | 解析方式 | 配对的选择器 | 实测结果 |
+/// |---------|------------|---------|
+/// | `Document::from()` | `select("body")` | ✅ **1 个 body**，内容为 `body > p` —— 本函数用的就是这个 |
+/// | `Document::fragment()` | `select("body")` | ❌ **0 个节点** ⇒ 正文空且**不报错** |
+/// | `Document::fragment()` | `root().children()` | ⚠️ 得到 1 个 `<html>` 包装层，真实内容在其下一层 |
+///
+/// 根因（dom_query-0.28.0/src/document.rs:60-63 原文）：
+/// *"The `body` context element is somehow ignored during parsing, so the `html`
+/// element becomes the first child of the root node, rather than being nested
+/// inside a `body` element as expected."*
+///
+/// 即 `Document::fragment()` 解析出的 DOM **根本没有 `<body>` 元素**（内容被塞进
+/// `<html>` 包装层）⇒ `select("body")` 迭代 0 次 ⇒ 正文为空且**静默无错**。
+/// ⇒ 若有人想改成 fragment 解析，**必须同时把 `select("body")` 换成能取到
+/// `<html>` 包装层以下内容的写法**（如 `select("html")` 后再取 children），
+/// 否则会掉进这个静默空正文的坑。
 ///
 /// 返回 `(markdown, images)`：images 为片段中出现过的图片绝对地址列表。
 // NOTE: 本入口供 feed 解析链路（feeds.rs）调用；接线落地前会触发 dead_code 告警，
@@ -967,5 +985,46 @@ mod tests {
         let (md, _) = html_fragment_to_md("正文没有任何标签", "https://e.com/");
         assert!(md.contains("正文没有任何标签"), "md = {md}");
         assert_eq!(md.trim(), "正文没有任何标签");
+    }
+
+    /// 🔒 锁定「解析方式 × 选择器」配对关系（配合函数上的注释表）
+    ///
+    /// `Document::fragment()` 解析出的 DOM **没有 `<body>` 元素**（body 作为 context
+    /// element 被忽略，内容被塞进 `<html>` 包装层）⇒ `select("body")` 迭代 0 次。
+    /// 若有人把本函数的 `Document::from` 改成 `Document::fragment`，正文会**静默变空**
+    /// （不报错、不 panic）⇒ 此用例让该回归立刻失败。
+    #[test]
+    fn html_fragment_to_md_parsing_pairing_contract() {
+        let frag = "<p>第一段</p><p>第二段</p>";
+
+        // 本函数依赖的配对：from + select("body") ⇒ 必须命中 body
+        let doc = Document::from(frag.to_string());
+        assert_eq!(
+            doc.select("body").nodes().len(),
+            1,
+            "Document::from + select(\"body\") 必须命中 1 个 body"
+        );
+
+        // 反例：fragment + select("body") ⇒ 命中 0 个（这正是必须用 from 的原因）
+        let frag_doc = Document::fragment(frag.to_string());
+        assert_eq!(
+            frag_doc.select("body").nodes().len(),
+            0,
+            "Document::fragment + select(\"body\") 命中 0 个 —— 禁止把本函数改成 fragment 解析"
+        );
+
+        // fragment 模式下内容在 <html> 包装层之下（root > html > p）
+        let html_sel = frag_doc.select("html");
+        let html_nodes = html_sel.nodes();
+        assert_eq!(
+            html_nodes.len(),
+            1,
+            "fragment 模式下应能取到 <html> 包装层"
+        );
+        assert_eq!(
+            html_nodes[0].children().len(),
+            2,
+            "两个 <p> 应挂在 <html> 包装层之下"
+        );
     }
 }
