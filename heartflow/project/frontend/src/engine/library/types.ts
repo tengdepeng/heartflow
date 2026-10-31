@@ -104,6 +104,29 @@ export interface AddArticleResult {
   duplicated: boolean
 }
 
+/** 文章级划线 / 想法（阅读层） */
+export interface ArticleAnnotation {
+  id: string
+  articleId: string
+  startOffset: number
+  endOffset: number
+  quotedText: string
+  color: string
+  note: string
+  createdAt: number
+  updatedAt: number
+}
+
+/** 划线写回参数 */
+export interface AddAnnotationInput {
+  articleId: string
+  startOffset: number
+  endOffset: number
+  quotedText: string
+  color?: string
+  note?: string
+}
+
 /** 导入模式：merge = 跳过已存在（按 id / url_canonical / content_hash 判定）；replace = 先清空再导入 */
 export type BundleMode = 'merge' | 'replace'
 

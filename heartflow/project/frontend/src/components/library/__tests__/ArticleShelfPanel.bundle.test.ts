@@ -21,6 +21,11 @@ const apiMock = vi.hoisted(() => ({
   deleteArticle: vi.fn(),
   reorderArticles: vi.fn(),
   readMarkdown: vi.fn(),
+  readTextFile: vi.fn(),
+  listAnnotations: vi.fn(),
+  addAnnotation: vi.fn(),
+  updateAnnotation: vi.fn(),
+  deleteAnnotation: vi.fn(),
   updateArticle: vi.fn(),
   fetchUrl: vi.fn(),
 }))
@@ -97,6 +102,9 @@ describe('书架层 检索 / 导入导出（T08）', () => {
     apiMock.listArticles.mockResolvedValue({ success: true, data: [] })
     apiMock.searchArticles.mockResolvedValue({ success: true, data: [] })
     apiMock.readMarkdown.mockResolvedValue({ success: true, data: '# 正文' })
+    // 阅读层（划线/TTS 增量）依赖的接口
+    apiMock.readTextFile.mockResolvedValue({ success: true, data: '正文' })
+    apiMock.listAnnotations.mockResolvedValue({ success: true, data: [] })
     apiMock.exportBundle.mockResolvedValue({ success: true, data: 'C:/exports/out.zip' })
     apiMock.importBundle.mockResolvedValue({
       success: true,

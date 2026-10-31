@@ -8,7 +8,9 @@
 
 import { safeInvoke, type CommandResult } from '../tauri-bridge'
 import type {
+  AddAnnotationInput,
   Article,
+  ArticleAnnotation,
   ArticleQuery,
   AddArticleInput,
   AddArticleResult,
@@ -295,6 +297,76 @@ export function readMarkdown(path: string): Promise<CommandResult<string>> {
 /** 写入 Markdown 正文（相对 library/ 的路径，Rust 侧自动建父目录） */
 export function writeMarkdown(path: string, content: string): Promise<CommandResult<void>> {
   return safeInvoke<void>('cmd_lib_write_markdown', { path, content })
+}
+
+/** 读取库内纯文本正文（复用同一条读取通道，路径指向 txt/ 下的文件） */
+export function readTextFile(path: string): Promise<CommandResult<string>> {
+  return safeInvoke<string>('cmd_lib_read_markdown', { path })
+}
+
+// ───────────────────────── 文章级划线 / 想法 ─────────────────────────
+
+/** 后端 annotations 行 → ArticleAnnotation */
+function mapAnnotation(raw: Record<string, unknown>): ArticleAnnotation {
+  return {
+    id: raw.id as string,
+    articleId: raw.article_id as string,
+    startOffset: (raw.start_offset as number) ?? 0,
+    endOffset: (raw.end_offset as number) ?? 0,
+    quotedText: (raw.quoted_text as string) ?? '',
+    color: (raw.color as string) ?? 'mark',
+    note: (raw.note as string) ?? '',
+    createdAt: (raw.created_at as number) ?? 0,
+    updatedAt: (raw.updated_at as number) ?? 0,
+  }
+}
+
+/** 列出某篇文章的全部划线 */
+export function listAnnotations(articleId: string): Promise<CommandResult<ArticleAnnotation[]>> {
+  return safeInvoke<string>('cmd_lib_list_annotations', { articleId }).then((res) => {
+    if (!res.success || !res.data) return { success: false, error: res.error ?? 'unknown' }
+    return {
+      success: true,
+      data: tryParse<Record<string, unknown>[]>(res.data, []).map(mapAnnotation),
+    }
+  })
+}
+
+/** 新增一条划线 */
+export function addAnnotation(
+  input: AddAnnotationInput,
+): Promise<CommandResult<ArticleAnnotation>> {
+  return safeInvoke<string>('cmd_lib_add_annotation', {
+    articleId: input.articleId,
+    startOffset: input.startOffset,
+    endOffset: input.endOffset,
+    quotedText: input.quotedText,
+    color: input.color ?? null,
+    note: input.note ?? null,
+  }).then((res) => {
+    if (!res.success || !res.data) return { success: false, error: res.error ?? 'unknown' }
+    return {
+      success: true,
+      data: mapAnnotation(tryParse<Record<string, unknown>>(res.data, {})),
+    }
+  })
+}
+
+/** 更新划线的颜色 / 想法 */
+export function updateAnnotation(
+  id: string,
+  patch: { color?: string; note?: string },
+): Promise<CommandResult<void>> {
+  return safeInvoke<void>('cmd_lib_update_annotation', {
+    id,
+    color: patch.color ?? null,
+    note: patch.note ?? null,
+  })
+}
+
+/** 删除一条划线 */
+export function deleteAnnotation(id: string): Promise<CommandResult<void>> {
+  return safeInvoke<void>('cmd_lib_delete_annotation', { id })
 }
 
 // ───────────────────────── 检索 ─────────────────────────

@@ -1,17 +1,22 @@
 // ============================================================
-// 书架式文章收藏 · 阅读层测试（T07）
-// 覆盖：Markdown 渲染 / 读取失败回退摘要 / 上下篇导航
+// 书架式文章收藏 · 阅读层测试（T07 + 划线/TTS 增量）
+// 覆盖：Markdown 渲染 / 读取失败回退摘要 / 上下篇导航 / 划线清单与高亮回放
 // ============================================================
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { mount, flushPromises } from '@vue/test-utils'
 
 const apiMock = vi.hoisted(() => ({
   readMarkdown: vi.fn(),
+  readTextFile: vi.fn(),
   updateArticle: vi.fn(),
   copyArticleTo: vi.fn(),
   detachArticle: vi.fn(),
   listCollections: vi.fn(),
   listArticles: vi.fn(),
+  listAnnotations: vi.fn(),
+  addAnnotation: vi.fn(),
+  updateAnnotation: vi.fn(),
+  deleteAnnotation: vi.fn(),
 }))
 
 vi.mock('../../../engine/library/api', () => apiMock)
@@ -27,7 +32,7 @@ function article(overrides: Record<string, any> = {}) {
     urlCanonical: 'https://mp.weixin.qq.com/s/xxx',
     publishedAt: null,
     contentMdPath: 'md/a1.md',
-    contentTextPath: '',
+    contentTextPath: 'txt/a1.txt',
     excerpt: '这是摘要',
     wordCount: 1200,
     coverPath: '',
@@ -49,6 +54,21 @@ function article(overrides: Record<string, any> = {}) {
   }
 }
 
+function annotation(overrides: Record<string, any> = {}) {
+  return {
+    id: 'anno_1',
+    articleId: 'a1',
+    startOffset: 0,
+    endOffset: 4,
+    quotedText: '正文标题',
+    color: 'mark',
+    note: '',
+    createdAt: 0,
+    updatedAt: 0,
+    ...overrides,
+  }
+}
+
 async function mountPanel(props: Record<string, any> = {}) {
   vi.resetModules()
   const mod = await import('../ArticleReaderPanel.vue')
@@ -66,7 +86,9 @@ describe('阅读层 ArticleReaderPanel', () => {
       success: true,
       data: '# 正文标题\n\n这是第一段正文。',
     })
+    apiMock.readTextFile.mockResolvedValue({ success: true, data: '正文标题\n这是第一段正文。' })
     apiMock.listCollections.mockResolvedValue({ success: true, data: [] })
+    apiMock.listAnnotations.mockResolvedValue({ success: true, data: [] })
   })
 
   it('把落盘 Markdown 渲染为 HTML', async () => {
@@ -105,5 +127,47 @@ describe('阅读层 ArticleReaderPanel', () => {
     const wrapper = await mountPanel({ siblings: [article(), article({ id: 'a2' })] })
     const prevBtn = wrapper.findAll('button').find((b) => b.text().includes('上一篇'))
     expect(prevBtn!.attributes('disabled')).toBeDefined()
+  })
+
+  it('渲染划线清单并把高亮回放到正文', async () => {
+    apiMock.listAnnotations.mockResolvedValue({
+      success: true,
+      data: [annotation()],
+    })
+    const wrapper = await mountPanel()
+    expect(wrapper.text()).toContain('我的划线 · 1')
+    expect(wrapper.text()).toContain('正文标题')
+    const mark = wrapper.find('mark[data-anno-id="anno_1"]')
+    expect(mark.exists()).toBe(true)
+    expect(mark.text()).toBe('正文标题')
+  })
+
+  it('划线引文与正文对不上时给出提示且不高亮', async () => {
+    apiMock.listAnnotations.mockResolvedValue({
+      success: true,
+      data: [annotation({ quotedText: '完全不同的引文' })],
+    })
+    const wrapper = await mountPanel()
+    expect(wrapper.text()).toContain('与当前正文对不上')
+    expect(wrapper.find('mark[data-anno-id="anno_1"]').exists()).toBe(false)
+  })
+
+  it('删除划线走后端并刷新清单', async () => {
+    apiMock.listAnnotations.mockResolvedValue({
+      success: true,
+      data: [annotation()],
+    })
+    apiMock.deleteAnnotation.mockResolvedValue({ success: true, data: undefined })
+    const wrapper = await mountPanel()
+    const del = wrapper.findAll('button').find((b) => b.text() === '✕')
+    await del!.trigger('click')
+    await flushPromises()
+    expect(apiMock.deleteAnnotation).toHaveBeenCalledWith('anno_1')
+  })
+
+  it('环境不支持语音合成时不显示朗读条', async () => {
+    const wrapper = await mountPanel()
+    // jsdom 无 speechSynthesis → 朗读条应隐藏
+    expect(wrapper.find('.arp-tts').exists()).toBe(false)
   })
 })
