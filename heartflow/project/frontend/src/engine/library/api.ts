@@ -247,6 +247,42 @@ export function listArticleCollections(articleId: string): Promise<CommandResult
   })
 }
 
+// ───────────────────────── 抓取层 ─────────────────────────
+
+/** 把后端返回的 { article, duplicated } 映射成前端类型 */
+function mapAddResult(data: string | undefined): CommandResult<AddArticleResult> {
+  if (!data) return { success: false, error: 'unknown' }
+  const r = tryParse<{ article: Record<string, unknown>; duplicated: boolean }>(data, {
+    article: {},
+    duplicated: false,
+  })
+  return { success: true, data: { article: mapArticle(r.article), duplicated: r.duplicated } }
+}
+
+/** 抓取一个链接（公众号文章 / 网页）→ 去广告 → Markdown → 落盘 → 入库 */
+export function fetchUrl(url: string): Promise<CommandResult<AddArticleResult>> {
+  return safeInvoke<string>('cmd_lib_fetch_url', { url }).then((res) => {
+    if (!res.success || res.data == null) return { success: false, error: res.error ?? 'unknown' }
+    return mapAddResult(res.data)
+  })
+}
+
+/** 重新抓取已存在的文章（按库里的原链接） */
+export function retryFetch(articleId: string): Promise<CommandResult<AddArticleResult>> {
+  return safeInvoke<string>('cmd_lib_retry_fetch', { articleId }).then((res) => {
+    if (!res.success || res.data == null) return { success: false, error: res.error ?? 'unknown' }
+    return mapAddResult(res.data)
+  })
+}
+
+/** 新增一条本地笔记（source_kind = note） */
+export function addNote(title: string, markdown: string): Promise<CommandResult<AddArticleResult>> {
+  return safeInvoke<string>('cmd_lib_add_note', { title, markdown }).then((res) => {
+    if (!res.success || res.data == null) return { success: false, error: res.error ?? 'unknown' }
+    return mapAddResult(res.data)
+  })
+}
+
 // ───────────────────────── 正文文件（离线读写） ─────────────────────────
 
 /** 读取落盘的 Markdown 正文（相对 library/ 的路径，Rust 侧做路径穿越防护） */

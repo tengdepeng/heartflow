@@ -17,6 +17,7 @@ const apiMock = vi.hoisted(() => ({
   reorderArticles: vi.fn(),
   readMarkdown: vi.fn(),
   updateArticle: vi.fn(),
+  fetchUrl: vi.fn(),
 }))
 
 vi.mock('../../../engine/library/api', () => apiMock)
@@ -76,8 +77,8 @@ describe('书架层 ArticleShelfPanel', () => {
 
   it('新建文集：填标题后落到后端', async () => {
     const wrapper = await mountPanel()
-    await wrapper.find('.asp-new').trigger('click')
-    const input = wrapper.find('.asp-input')
+    await wrapper.find('.asp-tools .asp-new').trigger('click')
+    const input = wrapper.find('.asp-create .asp-input--title')
     expect(input.exists()).toBe(true)
     await input.setValue('产品笔记')
     await wrapper.find('.asp-create-actions .asp-act--primary').trigger('click')
@@ -101,6 +102,30 @@ describe('书架层 ArticleShelfPanel', () => {
     await flushPromises()
     expect(apiMock.reorderCollections).toHaveBeenCalledTimes(1)
     expect(apiMock.reorderCollections.mock.calls[0][0]).toEqual(['c2', 'c1'])
+  })
+
+  it('粘贴链接抓取：成功后提示已入库并清空输入框', async () => {
+    apiMock.fetchUrl.mockResolvedValue({
+      success: true,
+      data: { article: { id: 'a1', title: '抓来的文章' }, duplicated: false },
+    })
+    const wrapper = await mountPanel()
+    const input = wrapper.find('.asp-capture .asp-input')
+    await input.setValue('https://mp.weixin.qq.com/s/abc')
+    await wrapper.find('.asp-capture .asp-capture-btn').trigger('click')
+    await flushPromises()
+    expect(apiMock.fetchUrl).toHaveBeenCalledWith('https://mp.weixin.qq.com/s/abc')
+    expect(wrapper.text()).toContain('已存入收件箱')
+    expect((wrapper.find('.asp-capture .asp-input').element as HTMLInputElement).value).toBe('')
+  })
+
+  it('抓取失败时展示错误文案且不吞错', async () => {
+    apiMock.fetchUrl.mockResolvedValue({ success: false, error: '未能抽取到正文' })
+    const wrapper = await mountPanel()
+    await wrapper.find('.asp-capture .asp-input').setValue('https://example.com/x')
+    await wrapper.find('.asp-capture .asp-capture-btn').trigger('click')
+    await flushPromises()
+    expect(wrapper.text()).toContain('未能抽取到正文')
   })
 
   it('删除文集走两步确认，且提示原文保留', async () => {

@@ -117,6 +117,30 @@ async function onDrop(index: number, e: DragEvent): Promise<void> {
   await refreshCollections()
 }
 
+// ───────────────── 采集入口（粘贴链接抓取） ─────────────────
+
+const captureUrl = ref('')
+const capturing = ref(false)
+const captureMsg = ref('')
+const captureErr = ref('')
+
+async function doCapture(): Promise<void> {
+  const url = captureUrl.value.trim()
+  if (!url || capturing.value) return
+  capturing.value = true
+  captureMsg.value = ''
+  captureErr.value = ''
+  const r = await api.fetchUrl(url)
+  capturing.value = false
+  if (!r.success) {
+    captureErr.value = r.error ?? '抓取失败'
+    return
+  }
+  captureUrl.value = ''
+  captureMsg.value = r.data?.duplicated ? '已收藏过这篇，正文已更新' : '已存入收件箱'
+  await refreshCollections()
+}
+
 // ───────────────── 下钻 ─────────────────
 
 function openCollection(c: Collection): void {
@@ -168,6 +192,23 @@ function initials(title: string): string {
   <section class="asp" aria-label="文章书架">
     <!-- ========== 书架层 ========== -->
     <template v-if="!selected">
+      <!-- 采集入口：粘贴公众号文章 / 网页链接 -->
+      <div class="asp-capture">
+        <input
+          v-model="captureUrl"
+          class="asp-input"
+          type="url"
+          placeholder="粘贴公众号文章或网页链接，回车收藏"
+          aria-label="采集链接"
+          @keyup.enter="doCapture"
+        />
+        <button class="asp-capture-btn" type="button" :disabled="capturing" @click="doCapture">
+          {{ capturing ? '抓取中…' : '收藏这篇' }}
+        </button>
+      </div>
+      <p v-if="captureMsg" class="asp-msg">{{ captureMsg }}</p>
+      <p v-if="captureErr" class="asp-error">{{ captureErr }}</p>
+
       <div class="asp-tools">
         <div class="asp-stats">
           <span class="asp-stat">共 {{ userCollections.length }} 本文集</span>
@@ -194,7 +235,7 @@ function initials(title: string): string {
       <div v-if="creating" class="asp-create">
         <input
           v-model="draftTitle"
-          class="asp-input"
+          class="asp-input asp-input--title"
           type="text"
           placeholder="文集名，如「设计随笔」"
           aria-label="文集名"
@@ -313,6 +354,22 @@ function initials(title: string): string {
   gap: var(--hf-s-md);
 }
 
+.asp-capture {
+  display: flex;
+  align-items: center;
+  gap: var(--hf-s-xs);
+}
+
+.asp-capture .asp-input {
+  flex: 1;
+}
+
+.asp-msg {
+  margin: 0;
+  font-size: var(--hf-f-xs);
+  color: rgba(var(--accent-text-rgb), 0.9);
+}
+
 .asp-stats {
   display: flex;
   gap: var(--hf-s-sm);
@@ -324,7 +381,8 @@ function initials(title: string): string {
   white-space: nowrap;
 }
 
-.asp-new {
+.asp-new,
+.asp-capture-btn {
   border: 1px solid rgba(var(--accent-rgb), 0.3);
   background: rgba(var(--accent-rgb), 0.12);
   color: var(--accent-text);
@@ -336,9 +394,15 @@ function initials(title: string): string {
   white-space: nowrap;
 }
 
-.asp-new:hover {
+.asp-new:hover,
+.asp-capture-btn:hover:not(:disabled) {
   background: rgba(var(--accent-rgb), 0.2);
   border-color: rgba(var(--accent-rgb), 0.85);
+}
+
+.asp-capture-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
 .asp-error {
