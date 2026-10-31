@@ -25,6 +25,7 @@ mod gateway;
 mod graph;
 pub mod index;
 mod library;
+mod library_bundle;
 mod sense;
 pub mod sql_guard;
 mod storage;
@@ -842,6 +843,9 @@ pub fn run() {
             fetcher::cmd_lib_fetch_url,
             fetcher::cmd_lib_retry_fetch,
             fetcher::cmd_lib_add_note,
+            // 书架式文章收藏：库内容打包 / 还原（zip bundle，含正文与离线图）
+            library_bundle::cmd_lib_export_bundle,
+            library_bundle::cmd_lib_import_bundle,
             // 桌面快捷方式（仅 Windows 桌面端可用，移动端命令不存在）
             // ⚠️ mod shortcuts 被 #[cfg(desktop)] 门控（lib.rs:17），移动端编译该模块不存在，
             //    故这四条命令必须同步门控，否则 Android 构建 E0433 use of unresolved module。

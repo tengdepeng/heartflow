@@ -1377,6 +1377,11 @@ pub(crate) fn lib_index_article(conn: &Connection, id: &str) -> Result<(), Strin
     index_article_json(conn, id)
 }
 
+/// 文章检索（供导入后自检索引可用性：library_bundle 的单测复用同一条检索路径）
+pub(crate) fn lib_search(conn: &Connection, query: &str) -> Result<String, String> {
+    search_json(conn, query, None)
+}
+
 pub(crate) fn lib_root(app: &AppHandle) -> Result<std::path::PathBuf, String> {
     library_root(app)
 }
