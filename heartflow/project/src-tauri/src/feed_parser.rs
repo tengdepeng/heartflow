@@ -130,8 +130,16 @@ pub struct FeedEntry {
     pub published_at: Option<i64>,
     /// `<description>` / `<summary>` 原文（可能是 HTML 片段）
     pub summary: String,
+    /// `summary` 是否来自 **CDATA** 段落
+    ///
+    /// ⚠️ CDATA 内容**原样保留**（XML 层未反转义）；Text 节点的实体**已反转义一层**。
+    ///    正文层据此决定该字段是否需要「保住 `&amp;` 这一层」再交给 HTML 转换，
+    ///    否则会二次反转义把 HTML 标签吃掉。
+    pub summary_from_cdata: bool,
     /// `<content:encoded>` / `<content>` 原文
     pub content: String,
+    /// `content` 是否来自 **CDATA** 段落（语义同 `summary_from_cdata`）
+    pub content_from_cdata: bool,
 }
 
 /// feed 元信息 + 条目
@@ -199,6 +207,10 @@ struct Draft {
     updated: Option<i64>,
     summary: String,
     content: String,
+    /// `summary` 是否来自 **CDATA** 段落（CDATA 原样保留，未反转义）
+    summary_from_cdata: bool,
+    /// `content` 是否来自 **CDATA** 段落
+    content_from_cdata: bool,
 }
 
 impl Draft {
@@ -224,7 +236,9 @@ impl Draft {
             // Atom 的 `published` 优先于 `updated`；RSS 用 `pubDate`
             published_at: self.published.or(self.pub_date).or(self.updated),
             summary: self.summary,
+            summary_from_cdata: self.summary_from_cdata,
             content: self.content,
+            content_from_cdata: self.content_from_cdata,
         }
     }
 }
@@ -236,6 +250,11 @@ struct Frame {
     local: String,
     /// 累积文本（含子元素回填的文本）
     text: String,
+    /// 该帧内是否出现过 **CDATA** 段落
+    ///
+    /// ⚠️ CDATA 与普通 Text 的 HTML 语义不同：CDATA 内容**原样保留**（未反转义），
+    ///    Text 节点的实体**已反转义一层**。正文层据此决定是否需要「保住 `&amp;` 这一层」。
+    has_cdata: bool,
     /// `<link href="...">` 的 href
     href: Option<String>,
     /// `<link rel="...">` 的 rel
@@ -325,6 +344,7 @@ impl FeedParser {
         self.stack.push(Frame {
             local,
             text: String::new(),
+            has_cdata: false,
             href,
             rel,
         });
@@ -342,6 +362,10 @@ impl FeedParser {
     fn on_text(&mut self, ev: &Event) {
         let s = take_text(ev);
         if let Some(frame) = self.stack.last_mut() {
+            // 记录是否出现过 CDATA（正文层据此决定实体处理策略）
+            if matches!(ev, Event::CData(_)) {
+                frame.has_cdata = true;
+            }
             frame.text.push_str(&s);
         }
     }
@@ -359,8 +383,14 @@ impl FeedParser {
             .unwrap_or_default();
 
         // 子元素文本回填给父元素（父元素自己的文本 + 子元素的文本）
+        // ⚠️ CDATA 标记必须与文本**走同一条回填路径**：父元素的文本里混入了子元素的
+        //    CDATA 内容，若不同步标记，父元素会被误判为 Text 来源 ⇒ 下游对裸 `&`
+        //    多做一次转义 ⇒ 正文里出现 `&amp;`。
         if let Some(p) = self.stack.last_mut() {
             p.text.push_str(&frame.text);
+            if frame.has_cdata {
+                p.has_cdata = true;
+            }
         }
 
         let in_entry = matches!(parent.as_str(), "item" | "entry");
@@ -457,6 +487,7 @@ impl FeedParser {
                 if !t.is_empty() {
                     if let Some(d) = self.draft.as_mut() {
                         d.summary = t.to_string();
+                        d.summary_from_cdata = frame.has_cdata;
                     }
                 }
             }
@@ -466,6 +497,7 @@ impl FeedParser {
                 if !t.is_empty() {
                     if let Some(d) = self.draft.as_mut() {
                         d.content = t.to_string();
+                        d.content_from_cdata = frame.has_cdata;
                     }
                 }
             }
@@ -720,6 +752,52 @@ mod tests {
         let xml = r#"<rss><channel><item><description><![CDATA[<p>正文 &amp; 引用</p>]]></description></item></channel></rss>"#;
         let f = parse_feed(xml).unwrap();
         assert_eq!(f.entries[0].summary, "<p>正文 &amp; 引用</p>");
+    }
+
+    /// CDATA 来源标记：下游 `library_feed::feed_body_to_md` 据此决定
+    /// 是否需要把裸 `&` 转义回 `&amp;`（Text 来源已在 XML 层反转义过一次）。
+    #[test]
+    fn cdata_origin_flag_is_reported_per_field() {
+        // CDATA 来源
+        let xml = r#"<rss><channel><item>
+          <description><![CDATA[<p>CDATA 正文</p>]]></description>
+          <content:encoded><![CDATA[<div>CDATA 全文</div>]]></content:encoded>
+        </item></channel></rss>"#;
+        let f = parse_feed(xml).unwrap();
+        assert!(f.entries[0].summary_from_cdata, "CDATA 的 summary 应标记为 CData 来源");
+        assert!(
+            f.entries[0].content_from_cdata,
+            "CDATA 的 content 应标记为 CData 来源"
+        );
+
+        // Text 来源（无 CDATA）
+        let xml = r#"<rss><channel><item>
+          <description>纯文本摘要</description>
+          <content:encoded>纯文本全文</content:encoded>
+        </item></channel></rss>"#;
+        let f = parse_feed(xml).unwrap();
+        assert!(
+            !f.entries[0].summary_from_cdata,
+            "Text 的 summary 不应标记为 CData 来源"
+        );
+        assert!(
+            !f.entries[0].content_from_cdata,
+            "Text 的 content 不应标记为 CData 来源"
+        );
+    }
+
+    /// 嵌套元素的 CDATA 标记必须与文本走同一条回填路径：
+    /// `<description><span><![CDATA[...]]></span></description>` 父元素也应标记为 CData。
+    #[test]
+    fn nested_cdata_propagates_to_parent_field() {
+        let xml = r#"<rss><channel><item>
+          <description>前缀 <span><![CDATA[<b>加粗</b>]]></span> 后缀</description>
+        </item></channel></rss>"#;
+        let f = parse_feed(xml).unwrap();
+        assert!(
+            f.entries[0].summary_from_cdata,
+            "嵌套 CDATA 应传播到父元素字段"
+        );
     }
 
     // ---------- 6. content:encoded ----------

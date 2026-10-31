@@ -22,6 +22,7 @@ mod batch;
 pub mod crypto;
 mod fetcher;
 mod feed_parser;
+mod feeds;
 mod gateway;
 mod graph;
 pub mod index;
@@ -614,6 +615,8 @@ pub fn run() {
         .setup(|app| {
             touchpoints::init();
             gateway::init();
+            // T13-03：订阅源自动跟进后台调度器（错峰 + 有界并发 + 失败退避）
+            feeds::start(app.handle().clone());
 
             // aura 透明窗改由代码在桌面创建（conf 不再声明，避免移动端创建 transparent 窗报错）
             #[cfg(desktop)]
@@ -859,6 +862,14 @@ pub fn run() {
             library_bundle::cmd_lib_import_bundle,
             // 书架式文章收藏：Obsidian 兼容 Markdown 导出（T10）
             library_markdown::cmd_lib_export_markdown,
+            // T13-03：订阅源自动跟进（列出 / 添加 / 更新 / 删除 / 立即刷新 / 条目 / 已读）
+            feeds::cmd_feed_list,
+            feeds::cmd_feed_add,
+            feeds::cmd_feed_update,
+            feeds::cmd_feed_delete,
+            feeds::cmd_feed_refresh,
+            feeds::cmd_feed_list_entries,
+            feeds::cmd_feed_mark_read,
             // 桌面快捷方式（仅 Windows 桌面端可用，移动端命令不存在）
             // ⚠️ mod shortcuts 被 #[cfg(desktop)] 门控（lib.rs:17），移动端编译该模块不存在，
             //    故这四条命令必须同步门控，否则 Android 构建 E0433 use of unresolved module。
