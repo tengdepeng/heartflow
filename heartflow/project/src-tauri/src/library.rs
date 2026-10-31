@@ -22,7 +22,7 @@ use tauri::{AppHandle, Manager};
 // 迁移：按 user_version 递增执行
 // ============================================================
 
-pub const CURRENT_SCHEMA_VERSION: u32 = 2;
+pub const CURRENT_SCHEMA_VERSION: u32 = 3;
 
 /// 三表 + 关联表 + 文章倒排索引（见架构文档 §B 完整 DDL）
 pub const LIB_SCHEMA_V1: &str = r#"
@@ -118,7 +118,11 @@ INSERT OR IGNORE INTO collections(id, kind, title, subtitle, cover_path, spine_c
 "#;
 
 /// 迁移脚本：按 user_version 递增执行。每条 = (目标版本号, SQL)
-pub const MIGRATIONS: &[(u32, &str)] = &[(1, LIB_SCHEMA_V1), (2, LIB_SCHEMA_V2)];
+pub const MIGRATIONS: &[(u32, &str)] = &[
+    (1, LIB_SCHEMA_V1),
+    (2, LIB_SCHEMA_V2),
+    (3, LIB_SCHEMA_V3),
+];
 
 /// v2：文章级划线 / 想法（阅读层 TTS+划线增量）。
 /// 锚点用「纯文本字符偏移」而非 DOM 路径：文章正文渲染成 HTML 后 DOM 结构会变，
@@ -137,6 +141,63 @@ CREATE TABLE IF NOT EXISTS article_annotations (
   FOREIGN KEY (article_id) REFERENCES articles(id) ON DELETE CASCADE
 );
 CREATE INDEX IF NOT EXISTS idx_anno_article ON article_annotations(article_id, start_offset);
+"#;
+
+/// v3：订阅源自动跟进（T13）。
+/// 迁移入口：MIGRATIONS 追加 (3, LIB_SCHEMA_V3)，CURRENT_SCHEMA_VERSION 改 3。
+///
+/// ⚠️ `articles.source_kind` 沿用 `'web'`：该字段的 CHECK 约束写死在建表语句里，
+///    SQLite 不支持 `ALTER TABLE ADD CONSTRAINT`，加 `'feed'` 必须重建 articles 表
+///    （4 索引 + 1 UNIQUE + 被 article_collections / article_index 外键引用）→ 迁移风险高。
+///    订阅归属改由 `feed_entries` 关联表承载，前端 LEFT JOIN 即可区分来源。
+///
+/// ⚠️ IPC 通道禁止 DDL（见 sql_guard.rs 拦截 CREATE/ALTER/DROP），
+///    建表只能走 Rust 侧 `migrate()`，绝不能让前端调 `cmd_sqlite_exec` 建表。
+pub const LIB_SCHEMA_V3: &str = r#"
+-- 订阅源
+CREATE TABLE IF NOT EXISTS feeds (
+  id                  TEXT PRIMARY KEY,
+  feed_url            TEXT NOT NULL,
+  feed_url_canonical  TEXT NOT NULL DEFAULT '',
+  title               TEXT NOT NULL DEFAULT '',   -- feed 自带 <title>
+  site_name           TEXT NOT NULL DEFAULT '',   -- 站点名（RSS channel/title 或 Atom feed title）
+  site_url            TEXT NOT NULL DEFAULT '',   -- 站点主页
+  kind                TEXT NOT NULL DEFAULT 'rss' CHECK (kind IN ('rss','atom')),
+  enabled             INTEGER NOT NULL DEFAULT 1,
+  fetch_interval_min  INTEGER NOT NULL DEFAULT 30,
+  last_fetch_at       INTEGER,                    -- 上次发起拉取（用于到期间隔判断）
+  last_success_at     INTEGER,                    -- 上次成功（展示 + 失败退避基准）
+  etag                TEXT NOT NULL DEFAULT '',   -- HTTP ETag 原样存（含引号/W- 前缀）
+  last_modified       TEXT NOT NULL DEFAULT '',   -- HTTP Last-Modified 原样存
+  consecutive_failures INTEGER NOT NULL DEFAULT 0,
+  last_error          TEXT NOT NULL DEFAULT '',
+  new_count           INTEGER NOT NULL DEFAULT 0, -- 自上次成功后新增条目数
+  entry_count         INTEGER NOT NULL DEFAULT 0, -- 累计条目数
+  created_at          INTEGER NOT NULL,
+  updated_at          INTEGER NOT NULL,
+  metadata_json       TEXT NOT NULL DEFAULT '{}'
+);
+CREATE UNIQUE INDEX IF NOT EXISTS idx_feeds_urlc
+  ON feeds(feed_url_canonical) WHERE feed_url_canonical <> '';
+CREATE INDEX IF NOT EXISTS idx_feeds_due
+  ON feeds(enabled, last_fetch_at);
+
+-- 订阅条目 ↔ 文章 关联（与 article_collections 同构的 M:N 归属模型）
+CREATE TABLE IF NOT EXISTS feed_entries (
+  feed_id      TEXT NOT NULL,
+  article_id   TEXT NOT NULL,
+  entry_guid   TEXT NOT NULL DEFAULT '',   -- feed 内 <guid>/<id> 原值
+  entry_link   TEXT NOT NULL DEFAULT '',   -- feed 内 <link>/link@href 原值
+  dedup_key    TEXT NOT NULL DEFAULT '',   -- 归一化去重键（见架构 §1.3）
+  content_hash TEXT NOT NULL DEFAULT '',   -- 正文哈希（辅助校验，不单独作 key）
+  fetched_at   INTEGER NOT NULL,
+  added_at     INTEGER NOT NULL,
+  PRIMARY KEY (feed_id, dedup_key),
+  FOREIGN KEY (feed_id)    REFERENCES feeds(id)    ON DELETE CASCADE,
+  FOREIGN KEY (article_id) REFERENCES articles(id) ON DELETE CASCADE
+) WITHOUT ROWID;
+CREATE INDEX IF NOT EXISTS idx_fe_article ON feed_entries(article_id);
+CREATE INDEX IF NOT EXISTS idx_fe_feed    ON feed_entries(feed_id, added_at DESC);
 "#;
 
 /// 内置文集固定 id（前端据此识别收件箱 / 全部文章视图）
@@ -236,6 +297,300 @@ fn derive_excerpt(md: &str) -> String {
         .collect::<Vec<_>>()
         .join(" ");
     stripped.chars().take(200).collect()
+}
+
+// ============================================================
+// 订阅源链接归一化（架构文档 §1.3）
+//
+// ⚠️ 与既有 `lib_normalize_url` **并存但独立**：
+//    lib_normalize_url 是 articles.url_canonical 的去重键，有历史数据，
+//    其语义**绝不可改动**；feed 侧另写一套强化归一化。
+//
+// 强化点：
+//   1. 追加清理 tracking 参数（from / source / ref / ... 见 FEED_TRACKING_PARAMS）
+//   2. 查询参数按 key 排序（?b=2&a=1 ≡ ?a=1&b=2）
+//   3. scheme + host 小写、去掉默认端口（http:80 / https:443）
+//   4. 相对路径按 feed 的 site_url（base）resolve 成绝对 URL 后再归一
+// ============================================================
+
+/// feed 链接归一化时需要剔除的 tracking 参数（与 key 小写后比较）
+#[allow(dead_code)] // 由 feeds.rs（T13-03）经 lib_normalize_feed_link 间接使用
+const FEED_TRACKING_PARAMS: &[&str] = &[
+    "from",
+    "source",
+    "ref",
+    "referrer",
+    "spm",
+    "scene",
+    "clicktime",
+    "fbclid",
+    "gclid",
+    "msclkid",
+    "share_token",
+    "_hsenc",
+    "_hsmi",
+    "ref_src",
+    "mc_cid",
+    "mc_eid",
+];
+
+/// 极简 URL 视图：只保留归一化需要的字段（不引入 url crate，避免新增依赖）
+#[derive(Debug, Default, Clone, PartialEq, Eq)]
+#[allow(dead_code)] // 由 feeds.rs（T13-03）经 lib_normalize_feed_link 间接使用
+struct FeedUrlView {
+    /// 小写 scheme；协议相对地址（//host/x）为空
+    scheme: String,
+    /// 是否为协议相对地址（//host/x）——决定输出时是否补回 "//" 前缀
+    protocol_relative: bool,
+    /// userinfo（含结尾 '@'），原样保留
+    userinfo: String,
+    /// 小写 host
+    host: String,
+    /// 端口（数字字符串），无则为空
+    port: String,
+    /// 路径（不含 query）
+    path: String,
+    /// 查询串（不含 '?'）
+    query: String,
+}
+
+/// 拆出 scheme 与其余部分；仅认 `scheme://` 形态（scheme 形如 [a-zA-Z][a-zA-Z0-9+-.]*）
+#[allow(dead_code)] // 由 feeds.rs（T13-03）经 lib_normalize_feed_link 间接使用
+fn split_url_scheme(s: &str) -> Option<(&str, &str)> {
+    let idx = s.find("://")?;
+    let scheme = &s[..idx];
+    if scheme.is_empty() {
+        return None;
+    }
+    let mut chars = scheme.chars();
+    let first = chars.next().unwrap_or(' ');
+    if !first.is_ascii_alphabetic() {
+        return None;
+    }
+    if !chars.all(|c| c.is_ascii_alphanumeric() || c == '+' || c == '-' || c == '.') {
+        return None;
+    }
+    Some((scheme, &s[idx + 3..]))
+}
+
+/// 拆 host[:port]；支持 IPv6 字面量 [::1]:8080
+#[allow(dead_code)] // 由 feeds.rs（T13-03）经 lib_normalize_feed_link 间接使用
+fn split_host_port(hostport: &str) -> (String, String) {
+    if let Some(close) = hostport.find(']') {
+        let host = hostport[..=close].to_string();
+        let port = hostport[close + 1..]
+            .strip_prefix(':')
+            .unwrap_or_default()
+            .to_string();
+        return (host, port);
+    }
+    match hostport.rfind(':') {
+        Some(i) => (hostport[..i].to_string(), hostport[i + 1..].to_string()),
+        None => (hostport.to_string(), String::new()),
+    }
+}
+
+/// 把 URL 字符串拆成归一化所需的最小视图（不做任何清洗）
+#[allow(dead_code)] // 由 feeds.rs（T13-03）经 lib_normalize_feed_link 间接使用
+fn parse_feed_url(s: &str) -> FeedUrlView {
+    let s = s.trim();
+    // fragment 一律丢弃（对去重无意义）
+    let s = match s.find('#') {
+        Some(i) => &s[..i],
+        None => s,
+    };
+    let (scheme, rest, has_authority, protocol_relative) = match split_url_scheme(s) {
+        Some((sch, r)) => (sch.to_ascii_lowercase(), r, true, false),
+        None => match s.strip_prefix("//") {
+            Some(r) => (String::new(), r, true, true),
+            None => (String::new(), s, false, false),
+        },
+    };
+    let (authority, tail) = if has_authority {
+        // authority 结束于第一个 '/' 或 '?'（`http://h?a=1` 的 query 不算 authority）
+        let end = rest
+            .find('/')
+            .into_iter()
+            .chain(rest.find('?'))
+            .min()
+            .unwrap_or(rest.len());
+        (&rest[..end], &rest[end..])
+    } else {
+        ("", rest)
+    };
+    // userinfo 保留原样，仅 host 部分小写
+    let (userinfo, hostport) = match authority.rfind('@') {
+        Some(i) => (&authority[..=i], &authority[i + 1..]),
+        None => ("", authority),
+    };
+    let (host, port) = split_host_port(hostport);
+    let (path, query) = match tail.find('?') {
+        Some(i) => (&tail[..i], &tail[i + 1..]),
+        None => (tail, ""),
+    };
+    FeedUrlView {
+        scheme,
+        protocol_relative,
+        userinfo: userinfo.to_string(),
+        host: host.to_ascii_lowercase(),
+        port,
+        path: path.to_string(),
+        query: query.to_string(),
+    }
+}
+
+/// 去掉默认端口：http:80 / https:443
+#[allow(dead_code)] // 由 feeds.rs（T13-03）经 lib_normalize_feed_link 间接使用
+fn strip_default_port(view: &mut FeedUrlView) {
+    let is_default = match view.scheme.as_str() {
+        "http" => view.port == "80",
+        "https" => view.port == "443",
+        _ => false,
+    };
+    if is_default {
+        view.port.clear();
+    }
+}
+
+/// 清理 + 排序查询参数：剔除 tracking 与 utm_*，其余按 key 排序
+#[allow(dead_code)] // 由 feeds.rs（T13-03）经 lib_normalize_feed_link 间接使用
+fn clean_feed_query(query: &str) -> String {
+    let mut kept: Vec<(String, String)> = Vec::new();
+    for part in query.split('&') {
+        if part.is_empty() {
+            continue;
+        }
+        let key = match part.find('=') {
+            Some(i) => &part[..i],
+            None => part,
+        };
+        let key_lower = key.to_ascii_lowercase();
+        if key_lower.starts_with("utm_") {
+            continue;
+        }
+        if FEED_TRACKING_PARAMS.contains(&key_lower.as_str()) {
+            continue;
+        }
+        kept.push((key.to_string(), part.to_string()));
+    }
+    // key 升序；key 相同再按原串排序，保证结果确定
+    kept.sort_by(|a, b| a.0.cmp(&b.0).then_with(|| a.1.cmp(&b.1)));
+    kept.iter()
+        .map(|(_, raw)| raw.clone())
+        .collect::<Vec<_>>()
+        .join("&")
+}
+
+/// 相对路径按 base（feed 的 site_url）resolve 成绝对 URL；无法 resolve 时原样返回
+#[allow(dead_code)] // 由 feeds.rs（T13-03）经 lib_normalize_feed_link 间接使用
+fn resolve_feed_url(u: &str, base: &str) -> String {
+    if split_url_scheme(u).is_some() {
+        return u.to_string();
+    }
+    let base = base.trim();
+    if base.is_empty() {
+        return u.to_string();
+    }
+    let Some((base_scheme, base_rest)) = split_url_scheme(base) else {
+        return u.to_string();
+    };
+    // base = scheme://authority/path?query
+    let base_end = base_rest
+        .find('/')
+        .into_iter()
+        .chain(base_rest.find('?'))
+        .min()
+        .unwrap_or(base_rest.len());
+    let base_authority = &base_rest[..base_end];
+    let base_tail = &base_rest[base_end..];
+    let (base_path, base_query) = match base_tail.find('?') {
+        Some(i) => (&base_tail[..i], &base_tail[i + 1..]),
+        None => (base_tail, ""),
+    };
+    if let Some(rest) = u.strip_prefix("//") {
+        // 协议相对地址：沿用 base 的 scheme
+        return format!("{base_scheme}://{rest}");
+    }
+    if u.starts_with('#') {
+        // 仅 fragment：沿用 base 的 path + query（fragment 后续会被丢弃）
+        let mut out = format!("{base_scheme}://{base_authority}{base_path}");
+        if !base_query.is_empty() {
+            out.push('?');
+            out.push_str(base_query);
+        }
+        return out;
+    }
+    if u.starts_with('?') {
+        // 仅 query：沿用 base 的 path，替换 query
+        return format!("{base_scheme}://{base_authority}{base_path}{u}");
+    }
+    if u.starts_with('/') {
+        // 根相对路径：沿用 base 的 scheme + authority
+        return format!("{base_scheme}://{base_authority}{u}");
+    }
+    // 普通相对路径：按 base 所在目录合并
+    let dir = if base_path.is_empty() {
+        "/".to_string()
+    } else if base_path.ends_with('/') {
+        base_path.to_string()
+    } else {
+        match base_path.rfind('/') {
+            Some(i) => base_path[..=i].to_string(),
+            None => "/".to_string(),
+        }
+    };
+    format!("{base_scheme}://{base_authority}{dir}{u}")
+}
+
+/// 订阅条目链接的强化归一化（架构文档 §1.3）
+///
+/// 与 `lib_normalize_url` 的差异：
+///   1. 额外剔除 tracking 参数（见 `FEED_TRACKING_PARAMS`）与 `utm_*`
+///   2. 查询参数按 key 排序
+///   3. scheme + host 小写、去掉默认端口
+///   4. 相对路径按 `base`（feed 的 site_url）resolve 成绝对 URL
+///
+/// 参数：
+///   - `u`：待归一化的链接（可为绝对 URL 或相对路径）
+///   - `base`：站点主页，用于 resolve 相对路径；为空时不做 resolve
+///
+/// 返回：归一化后的链接；入参为空时返回空串。
+#[allow(dead_code)] // 供 feeds.rs（T13-03）调用；待订阅源模块落地后即可去掉
+pub fn lib_normalize_feed_link(u: &str, base: &str) -> String {
+    let raw = u.trim();
+    if raw.is_empty() {
+        return String::new();
+    }
+    let absolute = resolve_feed_url(raw, base);
+    let mut view = parse_feed_url(&absolute);
+    strip_default_port(&mut view);
+
+    // 路径去尾斜杠（与既有 lib_normalize_url 口径一致）
+    let mut path = view.path.clone();
+    while path.ends_with('/') {
+        path.pop();
+    }
+    let query = clean_feed_query(&view.query);
+
+    let mut out = String::new();
+    if !view.scheme.is_empty() {
+        out.push_str(&view.scheme);
+        out.push_str("://");
+    } else if view.protocol_relative {
+        out.push_str("//");
+    }
+    out.push_str(&view.userinfo);
+    out.push_str(&view.host);
+    if !view.port.is_empty() {
+        out.push(':');
+        out.push_str(&view.port);
+    }
+    out.push_str(&path);
+    if !query.is_empty() {
+        out.push('?');
+        out.push_str(&query);
+    }
+    out
 }
 
 /// 把一行 rusqlite Row 转成 serde_json::Value（列名保持 DB 的 snake_case）
@@ -1978,13 +2333,15 @@ mod tests {
         let v: u32 = conn
             .query_row("PRAGMA user_version", [], |r| r.get(0))
             .unwrap();
-        assert_eq!(v, 2);
+        assert_eq!(v, 3);
         for t in [
             "articles",
             "collections",
             "article_collections",
             "article_index",
             "article_annotations",
+            "feeds",
+            "feed_entries",
         ] {
             let n: i64 = conn
                 .query_row(
@@ -2001,6 +2358,287 @@ mod tests {
             .query_row("SELECT COUNT(*) FROM collections WHERE builtin=1", [], |r| r.get(0))
             .unwrap();
         assert_eq!(nb, 2, "应有 2 个内置文集");
+    }
+
+    // ============================================================
+    // T13 订阅源：v3 迁移 + feed URL 强化归一化
+    // ============================================================
+
+    /// 建一个「只到 v2」的老库（模拟历史数据），返回连接
+    fn mem_v2() -> Connection {
+        let conn = Connection::open_in_memory().unwrap();
+        conn.execute_batch("PRAGMA foreign_keys=ON;").unwrap();
+        conn.execute_batch(LIB_SCHEMA_V1).unwrap();
+        conn.execute_batch(LIB_SCHEMA_V2).unwrap();
+        conn.execute_batch("PRAGMA user_version = 2;").unwrap();
+        conn
+    }
+
+    /// 统计 sqlite_master 中指定名字的对象数量（表 / 索引）
+    fn master_count(conn: &Connection, kind: &str, name: &str) -> i64 {
+        conn.query_row(
+            "SELECT COUNT(*) FROM sqlite_master WHERE type=?1 AND name=?2",
+            params![kind, name],
+            |r| r.get(0),
+        )
+        .unwrap()
+    }
+
+    #[test]
+    fn migrate_v3_creates_feed_tables_and_is_idempotent() {
+        let conn = Connection::open_in_memory().unwrap();
+        conn.execute_batch("PRAGMA foreign_keys=ON;").unwrap();
+
+        // 首次迁移：v1 → v3
+        migrate(&conn).unwrap();
+        let v: u32 = conn
+            .query_row("PRAGMA user_version", [], |r| r.get(0))
+            .unwrap();
+        assert_eq!(v, CURRENT_SCHEMA_VERSION, "user_version 应为 3");
+        assert_eq!(CURRENT_SCHEMA_VERSION, 3);
+
+        // 两张新表各存在一次
+        assert_eq!(master_count(&conn, "table", "feeds"), 1, "feeds 表应存在");
+        assert_eq!(
+            master_count(&conn, "table", "feed_entries"),
+            1,
+            "feed_entries 表应存在"
+        );
+
+        // 四个索引都建好（idx_feeds_urlc 为部分唯一索引）
+        assert_eq!(master_count(&conn, "index", "idx_feeds_urlc"), 1);
+        assert_eq!(master_count(&conn, "index", "idx_feeds_due"), 1);
+        assert_eq!(master_count(&conn, "index", "idx_fe_article"), 1);
+        assert_eq!(master_count(&conn, "index", "idx_fe_feed"), 1);
+
+        // 重复执行 migrate() 无副作用：user_version 不变、表 / 索引不重复
+        migrate(&conn).unwrap();
+        migrate(&conn).unwrap();
+        let v2: u32 = conn
+            .query_row("PRAGMA user_version", [], |r| r.get(0))
+            .unwrap();
+        assert_eq!(v2, 3, "重复迁移 user_version 不应变化");
+        for (kind, name) in [
+            ("table", "feeds"),
+            ("table", "feed_entries"),
+            ("index", "idx_feeds_urlc"),
+            ("index", "idx_feeds_due"),
+            ("index", "idx_fe_article"),
+            ("index", "idx_fe_feed"),
+        ] {
+            assert_eq!(
+                master_count(&conn, kind, name),
+                1,
+                "{kind} {name} 重复迁移后不应重复"
+            );
+        }
+
+        // v3 表结构关键约束可用
+        conn.execute(
+            "INSERT INTO feeds(id, feed_url, created_at, updated_at) VALUES('f1','https://x.com/f.xml',0,0)",
+            [],
+        )
+        .unwrap();
+        conn.execute(
+            "INSERT INTO articles(id, source_kind, title, created_at, updated_at) VALUES('a1','web','t',0,0)",
+            [],
+        )
+        .unwrap();
+        conn.execute(
+            "INSERT INTO feed_entries(feed_id, article_id, dedup_key, fetched_at, added_at)
+             VALUES('f1','a1','l:abc',0,0)",
+            [],
+        )
+        .unwrap();
+        // 主键 (feed_id, dedup_key) 去重
+        let dup = conn.execute(
+            "INSERT OR IGNORE INTO feed_entries(feed_id, article_id, dedup_key, fetched_at, added_at)
+             VALUES('f1','a1','l:abc',0,0)",
+            [],
+        );
+        assert_eq!(dup.unwrap(), 0, "同 (feed_id, dedup_key) 应被忽略");
+        let cnt: i64 = conn
+            .query_row("SELECT COUNT(*) FROM feed_entries", [], |r| r.get(0))
+            .unwrap();
+        assert_eq!(cnt, 1);
+        // kind 的 CHECK 约束生效
+        assert!(conn
+            .execute(
+                "INSERT INTO feeds(id, feed_url, kind, created_at, updated_at)
+                 VALUES('f2','https://x.com/g.xml','rss2',0,0)",
+                [],
+            )
+            .is_err());
+    }
+
+    #[test]
+    fn migrate_upgrades_v2_database_to_v3() {
+        let conn = mem_v2();
+
+        // 老库初始状态：user_version = 2，两张新表都不存在
+        let v: u32 = conn
+            .query_row("PRAGMA user_version", [], |r| r.get(0))
+            .unwrap();
+        assert_eq!(v, 2);
+        assert_eq!(master_count(&conn, "table", "feeds"), 0);
+        assert_eq!(master_count(&conn, "table", "feed_entries"), 0);
+
+        // 放一条历史数据，验证升级不破坏老表
+        conn.execute(
+            "INSERT INTO articles(id, source_kind, title, created_at, updated_at)
+             VALUES('a1','web','历史文章',0,0)",
+            [],
+        )
+        .unwrap();
+
+        // 升级
+        migrate(&conn).unwrap();
+
+        let v2: u32 = conn
+            .query_row("PRAGMA user_version", [], |r| r.get(0))
+            .unwrap();
+        assert_eq!(v2, 3, "user_version 应从 2 升到 3");
+        assert_eq!(master_count(&conn, "table", "feeds"), 1, "feeds 表应新建");
+        assert_eq!(
+            master_count(&conn, "table", "feed_entries"),
+            1,
+            "feed_entries 表应新建"
+        );
+        assert_eq!(master_count(&conn, "index", "idx_feeds_urlc"), 1);
+        assert_eq!(master_count(&conn, "index", "idx_feeds_due"), 1);
+        assert_eq!(master_count(&conn, "index", "idx_fe_article"), 1);
+        assert_eq!(master_count(&conn, "index", "idx_fe_feed"), 1);
+
+        // 老数据仍在
+        let ac: i64 = conn
+            .query_row("SELECT COUNT(*) FROM articles WHERE id='a1'", [], |r| r.get(0))
+            .unwrap();
+        assert_eq!(ac, 1, "历史文章不应丢失");
+
+        // 再迁移一次仍幂等
+        migrate(&conn).unwrap();
+        let v3: u32 = conn
+            .query_row("PRAGMA user_version", [], |r| r.get(0))
+            .unwrap();
+        assert_eq!(v3, 3);
+    }
+
+    #[test]
+    fn feed_link_normalization_cleans_tracking_params() {
+        // tracking 参数被剔除，只剩有效参数
+        assert_eq!(
+            lib_normalize_feed_link("https://site.com/a?utm_source=x&fbclid=y&id=7", ""),
+            "https://site.com/a?id=7"
+        );
+        // 全是 tracking 参数 → 查询串被清空（不留裸 '?'）
+        assert_eq!(
+            lib_normalize_feed_link("https://site.com/a?from=wx&spm=abc&gclid=z", ""),
+            "https://site.com/a"
+        );
+        // 规格里列出的 tracking 参数逐个覆盖
+        for key in [
+            "from",
+            "source",
+            "ref",
+            "referrer",
+            "spm",
+            "scene",
+            "clicktime",
+            "fbclid",
+            "gclid",
+            "msclkid",
+            "share_token",
+            "_hsenc",
+            "_hsmi",
+            "ref_src",
+            "mc_cid",
+            "mc_eid",
+        ] {
+            let out = lib_normalize_feed_link(&format!("https://site.com/p?{key}=v&keep=1"), "");
+            assert_eq!(
+                out, "https://site.com/p?keep=1",
+                "tracking 参数 {key} 应被清理"
+            );
+        }
+    }
+
+    #[test]
+    fn feed_link_normalization_sorts_query_params() {
+        let a = lib_normalize_feed_link("https://site.com/p?b=2&a=1", "");
+        let b = lib_normalize_feed_link("https://site.com/p?a=1&b=2", "");
+        assert_eq!(a, b, "查询参数顺序不同应归一到同一结果");
+        assert_eq!(a, "https://site.com/p?a=1&b=2");
+        // 三个参数也按 key 排序
+        assert_eq!(
+            lib_normalize_feed_link("https://site.com/p?c=3&a=1&b=2", ""),
+            "https://site.com/p?a=1&b=2&c=3"
+        );
+    }
+
+    #[test]
+    fn feed_link_normalization_lowercases_scheme_and_host() {
+        assert_eq!(
+            lib_normalize_feed_link("HTTP://Example.COM/A", ""),
+            "http://example.com/A"
+        );
+        assert_eq!(
+            lib_normalize_feed_link("HTTPS://EXAMPLE.COM/x", ""),
+            "https://example.com/x"
+        );
+    }
+
+    #[test]
+    fn feed_link_normalization_strips_default_port() {
+        assert_eq!(
+            lib_normalize_feed_link("http://example.com:80/x", ""),
+            "http://example.com/x"
+        );
+        assert_eq!(
+            lib_normalize_feed_link("https://example.com:443/x", ""),
+            "https://example.com/x"
+        );
+        // 非默认端口保留
+        assert_eq!(
+            lib_normalize_feed_link("https://example.com:8443/x", ""),
+            "https://example.com:8443/x"
+        );
+    }
+
+    #[test]
+    fn feed_link_normalization_resolves_relative_against_base() {
+        // 根相对路径：沿用 base 的 scheme + host
+        assert_eq!(
+            lib_normalize_feed_link("/a/b", "https://site.com/feed/"),
+            "https://site.com/a/b"
+        );
+        // 普通相对路径：按 base 所在目录合并
+        assert_eq!(
+            lib_normalize_feed_link("a/b", "https://site.com/feed/"),
+            "https://site.com/feed/a/b"
+        );
+        // 协议相对地址：沿用 base 的 scheme
+        assert_eq!(
+            lib_normalize_feed_link("//cdn.site.com/x", "https://site.com/feed/"),
+            "https://cdn.site.com/x"
+        );
+        // 绝对 URL 不受 base 影响
+        assert_eq!(
+            lib_normalize_feed_link("https://other.com/x", "https://site.com/feed/"),
+            "https://other.com/x"
+        );
+        // base 为空时相对路径原样返回（不臆造 host）
+        assert_eq!(lib_normalize_feed_link("/a/b", ""), "/a/b");
+    }
+
+    #[test]
+    fn feed_link_normalization_keeps_articles_normalize_url_semantics() {
+        // 既有 lib_normalize_url 语义未被改动（articles.url_canonical 依赖它）
+        assert_eq!(
+            lib_normalize_url("https://site.com/a?utm_source=x"),
+            "https://site.com/a"
+        );
+        assert_eq!(lib_normalize_url("https://site.com/a/"), "https://site.com/a");
+        assert_eq!(lib_normalize_url("https://site.com/a#frag"), "https://site.com/a");
     }
 
     #[test]
