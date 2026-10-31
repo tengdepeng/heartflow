@@ -68,9 +68,10 @@ describe('room-graph 房间图引擎', () => {
 
   it('getRoomsByGroup 返回系统房间', () => {
     const systemRooms = getRoomsByGroup('system')
-    // 6 = 原有 5 个 + 外链房 /external（Item 8 新增）
-    expect(systemRooms.length).toBe(6)
+    // 7 = 原有 5 个 + 外链房 /external（Item 8 新增）+ 交互配置 /interaction-config（G4 补入）
+    expect(systemRooms.length).toBe(7)
     expect(systemRooms.some((r) => r.id === 'external')).toBe(true)
+    expect(systemRooms.some((r) => r.id === 'interaction-config')).toBe(true)
   })
 
   // ------- 主链路 -------

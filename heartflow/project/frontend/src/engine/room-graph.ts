@@ -850,6 +850,23 @@ const ROOM_GRAPH: Record<string, RoomNode> = {
     isMainPath: false,
     mainPathOrder: -1,
   },
+  // G4（审计 P1 缺口）：/interaction-config 已建成可用（InteractionConfig.vue +
+  // interaction-engine），但此前未注册进房间图 —— 侧栏/星盘/命令面板均不可达，
+  // 用户只能在 app-space-manager 里偶遇。补入后与其余配置类房间一致可导航。
+  'interaction-config': {
+    id: 'interaction-config',
+    path: '/interaction-config',
+    name: '交互配置',
+    icon: '🖐️',
+    color: '#8a9ab8',
+    group: 'system',
+    domain: 'system',
+    description: '配置手势、快捷键、触觉反馈等交互规则',
+    adjacentTo: ['settings', 'home-space'],
+    isMainPath: false,
+    mainPathOrder: -1,
+    branchFrom: 'settings',
+  },
 
   // ================================================================
   // 接入层收口：已建但未注册到房间图的功能空间
