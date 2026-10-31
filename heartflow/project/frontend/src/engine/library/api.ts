@@ -18,6 +18,8 @@ import type {
   Collection,
   DetachResult,
   ImportBundleResult,
+  MarkdownExportScope,
+  MarkdownExportSummary,
   SearchHit,
 } from './types'
 
@@ -439,6 +441,45 @@ export function importBundle(
         linksSkipped: num(r.linksSkipped),
         bodyFiles: num(r.bodyFiles),
         assetFiles: num(r.assetFiles),
+      },
+    }
+  })
+}
+
+// ───────────────────────── Obsidian 兼容 Markdown 导出（T10） ─────────────────────────
+
+/**
+ * 把书库导出为 Obsidian 兼容的 Markdown 目录。
+ *
+ * @param targetDir 用户经系统文件夹对话框选定的目录（建议作为 Obsidian 库根）
+ * @param scope     all / inbox / collection
+ * @param collectionId scope=collection 时的文集 id
+ * @returns 导出摘要（篇数 / 笔记数 / 图片数 / 索引路径）
+ */
+export function exportMarkdown(
+  targetDir: string,
+  scope: MarkdownExportScope = 'all',
+  collectionId?: string,
+): Promise<CommandResult<MarkdownExportSummary>> {
+  return safeInvoke<string>('cmd_lib_export_markdown', {
+    targetDir,
+    scope,
+    collectionId: collectionId ?? null,
+  }).then((res) => {
+    if (!res.success || !res.data) return { success: false, error: res.error ?? 'unknown' }
+    const r = tryParse<Record<string, unknown>>(res.data, {})
+    const num = (v: unknown): number => {
+      const n = typeof v === 'number' ? v : Number(v ?? 0)
+      return Number.isFinite(n) ? n : 0
+    }
+    return {
+      success: true,
+      data: {
+        articlesExported: num(r.articlesExported),
+        notesWritten: num(r.notesWritten),
+        assetsCopied: num(r.assetsCopied),
+        indexPath: typeof r.indexPath === 'string' ? r.indexPath : '',
+        targetDir: typeof r.targetDir === 'string' ? r.targetDir : targetDir,
       },
     }
   })

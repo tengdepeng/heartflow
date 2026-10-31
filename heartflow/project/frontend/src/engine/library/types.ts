@@ -155,3 +155,15 @@ export interface ImportBundleResult {
   bodyFiles: number
   assetFiles: number
 }
+
+/** Obsidian 兼容 Markdown 导出摘要（Rust 端 camelCase 序列化） */
+export interface MarkdownExportSummary {
+  articlesExported: number
+  notesWritten: number
+  assetsCopied: number
+  indexPath: string
+  targetDir: string
+}
+
+/** Markdown 导出作用域（与列表 scope 一致） */
+export type MarkdownExportScope = 'all' | 'inbox' | 'collection'

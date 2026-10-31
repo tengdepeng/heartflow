@@ -194,6 +194,56 @@ const bundleBusy = ref(false)
 const bundleMsg = ref('')
 const bundleErr = ref('')
 
+// ───────────────── Obsidian 兼容 Markdown 导出（T10） ─────────────────
+
+const mdBusy = ref(false)
+const mdMsg = ref('')
+const mdErr = ref('')
+
+/** 让用户选一个目标文件夹；取消或对话框不可用返回 null */
+async function pickTargetDir(): Promise<string | null> {
+  try {
+    const { open } = await import('@tauri-apps/plugin-dialog')
+    const p = await open({ directory: true, multiple: false })
+    return typeof p === 'string' && p ? p : null
+  } catch (e) {
+    console.error('[library] 打开文件夹对话框失败:', e)
+    return null
+  }
+}
+
+/**
+ * 导出为 Obsidian 兼容 Markdown。
+ * 后端直接写到用户选定的目录（不经 fs 插件，规避 scope 授权）；
+ * 导出内容为每篇文章一篇 .md（含 YAML frontmatter + 离线图 + 划线）+ 一个 MOC 索引。
+ */
+async function doExportMarkdown(): Promise<void> {
+  if (mdBusy.value) return
+  mdBusy.value = true
+  mdMsg.value = ''
+  mdErr.value = ''
+  try {
+    const dir = await pickTargetDir()
+    if (!dir) {
+      mdMsg.value = '已取消导出'
+      return
+    }
+    const r = await api.exportMarkdown(dir, 'all')
+    if (!r.success || !r.data) {
+      mdErr.value = r.error ?? '导出失败'
+      return
+    }
+    const d = r.data
+    mdMsg.value =
+      `已导出 ${d.notesWritten} 篇笔记（共 ${d.articlesExported} 篇）、${d.assetsCopied} 张离线图到 ${d.targetDir}；` +
+      `用 Obsidian 打开该目录即可，索引见「藏书阁导出索引.md」`
+  } catch (e) {
+    mdErr.value = e instanceof Error ? e.message : String(e)
+  } finally {
+    mdBusy.value = false
+  }
+}
+
 /** 让用户选保存位置；返回路径，取消或对话框不可用返回 null */
 async function pickSavePath(defaultName: string): Promise<string | null> {
   try {
@@ -500,8 +550,13 @@ function initials(title: string): string {
         <button class="asp-act" type="button" :disabled="bundleBusy" @click="doImport">
           导入书库
         </button>
+        <button class="asp-act" type="button" :disabled="mdBusy" @click="doExportMarkdown">
+          导出 Markdown
+        </button>
         <span v-if="bundleMsg" class="asp-msg">{{ bundleMsg }}</span>
         <span v-if="bundleErr" class="asp-error">{{ bundleErr }}</span>
+        <span v-if="mdMsg" class="asp-msg">{{ mdMsg }}</span>
+        <span v-if="mdErr" class="asp-error">{{ mdErr }}</span>
       </div>
 
       <!-- 检索结果 -->

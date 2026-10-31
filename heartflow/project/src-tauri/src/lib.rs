@@ -26,6 +26,7 @@ mod graph;
 pub mod index;
 mod library;
 mod library_bundle;
+mod library_markdown;
 mod sense;
 pub mod sql_guard;
 mod storage;
@@ -853,6 +854,8 @@ pub fn run() {
             // 书架式文章收藏：库内容打包 / 还原（zip bundle，含正文与离线图）
             library_bundle::cmd_lib_export_bundle,
             library_bundle::cmd_lib_import_bundle,
+            // 书架式文章收藏：Obsidian 兼容 Markdown 导出（T10）
+            library_markdown::cmd_lib_export_markdown,
             // 桌面快捷方式（仅 Windows 桌面端可用，移动端命令不存在）
             // ⚠️ mod shortcuts 被 #[cfg(desktop)] 门控（lib.rs:17），移动端编译该模块不存在，
             //    故这四条命令必须同步门控，否则 Android 构建 E0433 use of unresolved module。
