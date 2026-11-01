@@ -89,6 +89,12 @@
               @click="writeGoal = !writeGoal"
               :title="writeGoal ? '写作目标：字数 / 分钟目标与进度环（已开启）' : '开启写作目标：字数 / 分钟目标与进度环'"
             >🎯 目标</button>
+            <!-- G10 角色/场景卡开关（默认关） -->
+            <button
+              :class="['tool-btn', { active: characterCardsOn }]"
+              @click="characterCardsOn = !characterCardsOn"
+              :title="characterCardsOn ? '角色/场景卡：人物与场景索引（已开启）' : '开启角色/场景卡：人物与场景索引'"
+            >🎭 角色卡</button>
           </div>
 
           <!-- 正文区：编辑/预览 + 可选大纲侧栏（G3） -->
@@ -156,6 +162,42 @@
                   </div>
                 </div>
                 <p v-else class="outline-empty">还没有标题，用 # 写个标题试试</p>
+              </aside>
+            </Transition>
+
+            <!-- G10 角色/场景卡侧栏（可收起） -->
+            <Transition name="outline">
+              <aside v-if="characterCardsOn" class="outline-sidebar character-cards-sidebar" aria-label="角色/场景卡">
+                <div class="outline-head">
+                  <span class="outline-title">角色/场景卡</span>
+                  <button class="outline-close" @click="characterCardsOn = false" aria-label="关闭角色卡">✕</button>
+                </div>
+                <div class="cc-body">
+                  <button class="cc-add" @click="addCharacterCard">+ 新增卡片</button>
+                  <div v-if="characterCards.length === 0" class="cc-empty">还没有卡片，点上方新增</div>
+                  <div v-for="card in characterCards" :key="card.id" class="cc-card">
+                    <div class="cc-card-head">
+                      <input v-model="card.name" class="cc-name" placeholder="名称" aria-label="卡片名称" />
+                      <select v-model="card.kind" class="cc-kind" aria-label="卡片类型">
+                        <option value="character">角色</option>
+                        <option value="scene">场景</option>
+                        <option value="other">其他</option>
+                      </select>
+                      <button class="cc-del" @click="deleteCharacterCard(card.id)" aria-label="删除卡片">🗑</button>
+                    </div>
+                    <input v-model="card.role" class="cc-field" placeholder="身份/角色（可选）" aria-label="身份" />
+                    <textarea v-model="card.desc" class="cc-field cc-desc" placeholder="描述（可选）" aria-label="描述"></textarea>
+                    <div class="cc-related">
+                      <button class="cc-link" @click="linkCurrentNote(card)">关联当前笔记</button>
+                      <div v-if="card.relatedNoteIds.length" class="cc-links">
+                        <span v-for="rid in card.relatedNoteIds" :key="rid" class="cc-link-chip">
+                          {{ noteTitleById(rid) }}
+                          <button class="cc-link-x" @click="unlinkNote(card, rid)" :aria-label="'取消关联 ' + rid">×</button>
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
               </aside>
             </Transition>
           </div>
@@ -613,6 +655,72 @@ watch([writeGoal, () => props.visible], () => {
   else stopGoalTimer()
 })
 onBeforeUnmount(stopGoalTimer)
+
+// ============================================================
+// G10 角色/场景卡（默认关，本地持久化 hf:note:character-cards）
+// 在编辑器内维护人物/场景/其他卡片，纯本地 KV 存储，可关联到当前笔记。
+// 不改动 Note 模型与 useNote()。form 无 id 字段 ⇒ 关联目标取自 props.note.id。
+// 说明：开关布尔态与卡片数组不能共用同一 KV 键，故开关单独存于
+//      hf:note:character-cards:on（默认 false，宪法默认关），
+//      卡片数据存于 hf:note:character-cards（默认 []，即验收要求的 3 个键之一）。
+// ============================================================
+const CARDS_ON_KEY = 'hf:note:character-cards:on'
+const CARDS_KEY = 'hf:note:character-cards'
+interface CharacterCard {
+  id: string
+  name: string
+  kind: 'character' | 'scene' | 'other'
+  role?: string
+  desc?: string
+  relatedNoteIds: string[]
+  createdAt: string
+}
+const characterCardsOn = ref<boolean>(storage.getKV(CARDS_ON_KEY, false))
+watch(characterCardsOn, (v) => storage.setKV(CARDS_ON_KEY, v))
+const characterCards = ref<CharacterCard[]>(storage.getKV(CARDS_KEY, []))
+watch(characterCards, (v) => storage.setKV(CARDS_KEY, v), { deep: true })
+
+/** 新增卡片（名称经 prompt 获取，默认 kind=character） */
+function addCharacterCard(): void {
+  const raw = window.prompt('卡片名称（角色 / 场景名）', '')
+  if (raw === null) return
+  const name = raw.trim()
+  if (!name) return
+  const card: CharacterCard = {
+    id: 'cc' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+    name,
+    kind: 'character',
+    relatedNoteIds: [],
+    createdAt: new Date().toISOString(),
+  }
+  characterCards.value = [...characterCards.value, card]
+}
+
+/** 删除卡片 */
+function deleteCharacterCard(id: string): void {
+  characterCards.value = characterCards.value.filter(c => c.id !== id)
+}
+
+/** 关联当前笔记（去重） */
+function linkCurrentNote(card: CharacterCard): void {
+  const noteId = props.note?.id
+  if (!noteId) return
+  if (card.relatedNoteIds.includes(noteId)) return
+  const updated: CharacterCard = { ...card, relatedNoteIds: [...card.relatedNoteIds, noteId] }
+  characterCards.value = characterCards.value.map(c => c.id === card.id ? updated : c)
+}
+
+/** 取消关联某笔记 */
+function unlinkNote(card: CharacterCard, noteId: string): void {
+  const updated: CharacterCard = { ...card, relatedNoteIds: card.relatedNoteIds.filter(id => id !== noteId) }
+  characterCards.value = characterCards.value.map(c => c.id === card.id ? updated : c)
+}
+
+/** 关联笔记的标题（用于展示；找不到显示已删除） */
+function noteTitleById(id: string): string {
+  const n = study.notes.value.find(x => x.id === id)
+  return n ? (n.title || '未命名笔记') : '（已删除）'
+}
 
 /** 预览区点击：G5 待办勾选优先；否则既有内联双链打开 */
 function onPreviewClick(e: MouseEvent) {
@@ -1423,6 +1531,166 @@ function chipStyle(tag: string) {
   font-size: var(--hf-f-xs);
   color: rgba(var(--hf-ink-white-rgb), 0.3);
   margin: 0;
+}
+
+/* ---- G10 角色/场景卡侧栏 ---- */
+.cc-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--hf-s-sm);
+  display: flex;
+  flex-direction: column;
+  gap: var(--hf-s-sm);
+}
+
+.cc-add {
+  padding: var(--hf-s-xs) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
+  border: 1px dashed var(--glass-border-faint);
+  background: transparent;
+  color: rgba(var(--hf-ink-white-rgb), 0.7);
+  font-size: var(--hf-f-xs);
+  font-family: inherit;
+  cursor: pointer;
+  transition: all var(--hf-motion-sm);
+}
+.cc-add:hover { background: var(--hf-overlay-white-4); color: rgba(var(--hf-ink-white-rgb), 0.95); }
+
+.cc-empty {
+  font-size: var(--hf-f-xs);
+  color: rgba(var(--hf-ink-white-rgb), 0.3);
+  padding: var(--hf-s-sm);
+  margin: 0;
+}
+
+.cc-card {
+  border: 1px solid var(--glass-border-faint);
+  border-radius: var(--hf-r-sm);
+  padding: var(--hf-s-sm);
+  display: flex;
+  flex-direction: column;
+  gap: var(--hf-s-xs);
+  background: rgba(var(--accent-rgb), 0.03);
+}
+
+.cc-card-head {
+  display: flex;
+  align-items: center;
+  gap: var(--hf-s-xs);
+}
+
+.cc-name {
+  flex: 1;
+  min-width: 0;
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border: 1px solid var(--glass-border-faint);
+  border-radius: var(--hf-r-xs);
+  background: transparent;
+  color: rgba(var(--hf-ink-white-rgb), 0.85);
+  font-size: var(--hf-f-xs);
+  font-family: inherit;
+  outline: none;
+  box-sizing: border-box;
+}
+.cc-name:focus { border-color: var(--glass-border); }
+
+.cc-kind {
+  padding: var(--hf-s-xxs) var(--hf-s-xs);
+  border: 1px solid var(--glass-border-faint);
+  border-radius: var(--hf-r-xs);
+  background: transparent;
+  color: rgba(var(--hf-ink-white-rgb), 0.85);
+  font-size: var(--hf-f-xs);
+  font-family: inherit;
+  outline: none;
+  cursor: pointer;
+}
+.cc-kind:focus { border-color: var(--glass-border); }
+
+.cc-del {
+  width: 22px;
+  height: 22px;
+  flex: 0 0 auto;
+  border: none;
+  background: transparent;
+  color: rgba(var(--hf-ink-white-rgb), 0.4);
+  cursor: pointer;
+  border-radius: 50%;
+  font-size: var(--hf-f-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--hf-motion-sm);
+}
+.cc-del:hover { background: var(--hf-overlay-white-6); color: rgba(var(--hf-ink-white-rgb), 0.8); }
+
+.cc-field {
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border: 1px solid var(--glass-border-faint);
+  border-radius: var(--hf-r-xs);
+  background: transparent;
+  color: rgba(var(--hf-ink-white-rgb), 0.75);
+  font-size: var(--hf-f-xs);
+  font-family: inherit;
+  outline: none;
+  box-sizing: border-box;
+  resize: vertical;
+}
+.cc-field:focus { border-color: var(--glass-border); }
+.cc-desc { min-height: 48px; }
+
+.cc-related {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hf-s-xxs);
+}
+
+.cc-link {
+  align-self: flex-start;
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-xs);
+  border: 1px solid rgba(var(--accent-rgb), 0.3);
+  background: rgba(var(--accent-rgb), 0.08);
+  color: var(--accent, #d4a574);
+  font-size: var(--hf-f-xs);
+  font-family: inherit;
+  cursor: pointer;
+  transition: all var(--hf-motion-sm);
+}
+.cc-link:hover { background: rgba(var(--accent-rgb), 0.16); }
+
+.cc-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--hf-s-xxs);
+}
+
+.cc-link-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--hf-s-xxs);
+  padding: var(--hf-s-xxs) var(--hf-s-xs);
+  border-radius: var(--hf-r-xs);
+  background: rgba(var(--accent-rgb), 0.06);
+  color: rgba(var(--hf-ink-white-rgb), 0.7);
+  font-size: var(--hf-f-micro);
+}
+
+.cc-link-x {
+  border: none;
+  background: transparent;
+  color: inherit;
+  opacity: 0.5;
+  cursor: pointer;
+  font-size: var(--hf-f-base);
+  line-height: 1;
+  padding: 0;
+}
+.cc-link-x:hover { opacity: 1; }
+
+/* 窄屏：角色卡侧栏同大纲改为底部横排 */
+@media (max-width: 600px) {
+  .character-cards-sidebar { flex-basis: auto; max-width: none; max-height: 30vh; }
 }
 
 /* 窄屏：大纲侧栏改为底部横排，避免挤压正文 */

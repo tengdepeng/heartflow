@@ -54,6 +54,19 @@
           :class="['filter-chip', 'archive-toggle', { active: showArchived }]"
           @click="showArchived = !showArchived"
         >📦 已归档 {{ archivedCount }}</button>
+        <!-- G9 文稿库状态机筛选（仅状态机开启时显示；'' = 全部） -->
+        <div class="status-filter" v-if="statusMachine">
+          <button
+            :class="['filter-chip', 'hf-press', { active: activeStatus === '' }]"
+            @click="activeStatus = ''"
+          >全部</button>
+          <button
+            v-for="s in STATUS_ORDER"
+            :key="s"
+            :class="['filter-chip', 'hf-press', { active: activeStatus === s }]"
+            @click="activeStatus = s"
+          >{{ STATUS_LABELS[s] }}</button>
+        </div>
       </div>
     </header>
 
@@ -239,6 +252,18 @@
                   class="book-tag"
                 >{{ t }}</span>
               </span>
+            </div>
+            <!-- G9 状态徽标 + 切换（仅状态机开启时显示） -->
+            <div v-if="statusMachine" class="book-status">
+              <span class="status-badge">{{ STATUS_LABELS[statusMap[note.id] ?? 'draft'] }}</span>
+              <select
+                class="status-select"
+                :value="statusMap[note.id] ?? 'draft'"
+                @change="onStatusChange($event, note)"
+                title="设置写作状态"
+              >
+                <option v-for="s in STATUS_ORDER" :key="s" :value="s">{{ STATUS_LABELS[s] }}</option>
+              </select>
             </div>
           </div>
           <!-- 删除 -->
@@ -433,6 +458,8 @@ watch(
 // 筛选
 const activeTag = ref('')
 const showArchived = ref(false)
+// G9 状态机筛选：当前选中的状态（'' = 全部）
+const activeStatus = ref<string>('')
 
 // G6 嵌套标签（默认关，本地持久化 hf:tag:nested）：
 // 标签支持 a/b/c 层级写法，存储保持字符串兼容（旧扁平标签 a 仍可用）。
@@ -440,6 +467,30 @@ const showArchived = ref(false)
 const NESTED_TAGS_KEY = 'hf:tag:nested'
 const nestedTags = ref<boolean>(storage.getKV(NESTED_TAGS_KEY, false))
 watch(nestedTags, v => storage.setKV(NESTED_TAGS_KEY, v))
+
+// G9 文稿库状态机（默认关，本地持久化 hf:note:status-machine）：
+// 给笔记一个独立的写作状态（草稿/写作中/修订/定稿），与归档概念解耦；
+// 状态存于单独的 KV 映射，不改动 Note 模型与 useNote().update() 签名。
+const STATUS_MACHINE_KEY = 'hf:note:status-machine'
+const STATUS_MAP_KEY = 'hf:note:status-map'
+type NoteStatus = 'draft' | 'writing' | 'review' | 'final'
+const STATUS_ORDER: NoteStatus[] = ['draft', 'writing', 'review', 'final']
+const STATUS_LABELS: Record<NoteStatus, string> = {
+  draft: '草稿',
+  writing: '写作中',
+  review: '修订',
+  final: '定稿',
+}
+const statusMachine = ref<boolean>(storage.getKV(STATUS_MACHINE_KEY, false))
+watch(statusMachine, v => storage.setKV(STATUS_MACHINE_KEY, v))
+const statusMap = ref<Record<string, NoteStatus>>(storage.getKV(STATUS_MAP_KEY, {}))
+watch(statusMap, v => storage.setKV(STATUS_MAP_KEY, v), { deep: true })
+
+/** 设置某笔记的写作状态（写回 statusMap，deep watch 自动持久化） */
+function onStatusChange(e: Event, note: Note): void {
+  const val = (e.target as HTMLSelectElement).value as NoteStatus
+  statusMap.value = { ...statusMap.value, [note.id]: val }
+}
 
 /** 标签树节点（就地结构） */
 interface TagNode {
@@ -548,7 +599,11 @@ function selectTagNode(node: TagNode): void {
 }
 
 const filteredNotes = computed(() => {
-  const base = study.notes.value.filter(n => !!n.archived === showArchived.value)
+  let base = study.notes.value.filter(n => !!n.archived === showArchived.value)
+  // G9 状态机筛选（仅开启且选中具体状态时生效；'' = 全部）
+  if (statusMachine.value && activeStatus.value) {
+    base = base.filter(n => (statusMap.value[n.id] ?? 'draft') === activeStatus.value)
+  }
   if (!activeTag.value) return base
   if (nestedTags.value) return base.filter(n => tagInSubtree(n, activeTag.value))
   return base.filter(n => n.tags.includes(activeTag.value))
@@ -931,6 +986,13 @@ function toggleArchive(note: Note) {
   flex-wrap: wrap;
 }
 
+/* ---- G9 状态机筛选 ---- */
+.status-filter {
+  display: flex;
+  gap: var(--hf-s-xs);
+  flex-wrap: wrap;
+}
+
 .filter-chip {
   display: inline-flex;
   align-items: center;
@@ -1052,6 +1114,35 @@ function toggleArchive(note: Note) {
 .book-tags {
   display: flex;
   gap: var(--hf-s-xxs);
+}
+
+/* ---- G9 笔记卡片状态徽标 + 切换 ---- */
+.book-status {
+  display: flex;
+  align-items: center;
+  gap: var(--hf-s-xs);
+  margin-top: var(--hf-s-xs);
+}
+
+.status-badge {
+  font-size: var(--hf-f-micro);
+  padding: var(--hf-s-xxs) var(--hf-s-xs);
+  border-radius: var(--hf-r-hair);
+  border: 1px solid rgba(var(--accent-rgb), 0.2);
+  color: var(--accent-text, #d4a574);
+  white-space: nowrap;
+}
+
+.status-select {
+  font-size: var(--hf-f-micro);
+  padding: var(--hf-s-xxs);
+  border: 1px solid rgba(var(--accent-rgb), 0.2);
+  border-radius: var(--hf-r-xs);
+  background: transparent;
+  color: rgba(var(--accent-text-rgb), 0.7);
+  font-family: inherit;
+  cursor: pointer;
+  max-width: 84px;
 }
 
 .book-tag {
