@@ -222,15 +222,6 @@ onBeforeUnmount(() => {
   }
 })
 
-onBeforeUnmount(() => {
-  window.removeEventListener('keydown', handleKeydown, true)
-  // 卸载兜底：若面板在可见状态下被销毁，确保释放滚动锁
-  if (ownsScrollLock) {
-    unlockBodyScroll()
-    ownsScrollLock = false
-  }
-})
-
 const actions = [
   {
     id: 'focus',
