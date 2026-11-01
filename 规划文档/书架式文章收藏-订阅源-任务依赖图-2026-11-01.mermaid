@@ -1,0 +1,26 @@
+graph TD
+    T1301["T13-01 · 依赖 + v3 迁移骨架<br/>Cargo.toml / library.rs"]
+    T1302["T13-02 · 解析层<br/>feed_parser.rs"]
+    T1303["T13-03 · 抓取编排 + 命令 + 调度器<br/>feeds.rs / fetcher.rs / lib.rs"]
+    T1304["T13-04 · 前端 engine/feeds + 面板<br/>FeedPanel.vue"]
+    T1305["T13-05 · 前端接线<br/>ArticleShelfPanel 二级视图"]
+    T1306["T13-06 · 测试收口"]
+    QA["QA 验证"]
+
+    T1301 --> T1302
+    T1301 --> T1303
+    T1302 --> T1303
+    T1303 --> T1304
+    T1304 --> T1305
+    T1301 --> T1306
+    T1303 --> T1306
+    T1304 --> T1306
+    T1305 --> T1306
+    T1306 --> QA
+
+    style T1301 fill:#e8f4ff,stroke:#3b82f6
+    style T1302 fill:#e8f4ff,stroke:#3b82f6
+    style T1303 fill:#fff4e6,stroke:#f59e0b
+    style T1304 fill:#e8f4ff,stroke:#3b82f6
+    style T1305 fill:#e8f4ff,stroke:#3b82f6
+    style T1306 fill:#f0fdf4,stroke:#22c55e
