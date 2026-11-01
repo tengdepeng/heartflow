@@ -53,36 +53,88 @@
               @click="openLinkPicker"
               title="插入 [[笔记]] 双链：选择目标笔记后于光标处插入引用"
             >📎 插入双链</button>
+            <!-- G1 打字机滚动开关（默认关） -->
+            <button
+              :class="['tool-btn', { active: typewriter }]"
+              @click="typewriter = !typewriter"
+              :title="typewriter ? '打字机滚动：光标行恒居视口上 1/3（已开启）' : '开启打字机滚动：光标行恒居视口上 1/3'"
+            >⌨ 打字机滚动</button>
+            <!-- G3 大纲导航开关（默认关） -->
+            <button
+              :class="['tool-btn', { active: outlineOn }]"
+              @click="outlineOn = !outlineOn"
+              :title="outlineOn ? '大纲导航：侧栏大纲树（已开启）' : '开启大纲导航：侧栏大纲树'"
+            >🗂 大纲</button>
           </div>
 
-          <!-- 编辑/预览模式切换 -->
-          <div class="editor-tabs">
-            <button
-              :class="['tab-btn', { active: editMode === 'edit' }]"
-              @click="editMode = 'edit'"
-            >编辑</button>
-            <button
-              :class="['tab-btn', { active: editMode === 'preview' }]"
-              @click="editMode = 'preview'"
-            >预览</button>
-          </div>
+          <!-- 正文区：编辑/预览 + 可选大纲侧栏（G3） -->
+          <div class="editor-body">
+            <div class="editor-main">
+              <!-- 编辑/预览模式切换 -->
+              <div class="editor-tabs">
+                <button
+                  :class="['tab-btn', { active: editMode === 'edit' }]"
+                  @click="editMode = 'edit'"
+                >编辑</button>
+                <button
+                  :class="['tab-btn', { active: editMode === 'preview' }]"
+                  @click="editMode = 'preview'"
+                >预览</button>
+              </div>
 
-          <!-- 正文编辑区 -->
-          <textarea
-            v-if="editMode === 'edit'"
-            ref="contentRef"
-            v-model="form.content"
-            class="content-area"
-            placeholder="支持 Markdown 语法：**加粗** *斜体* `代码` [链接](url)"
-            @keydown="handleKeydown"
-          />
-          <!-- 预览区 -->
-          <div
-            v-else
-            class="preview-area"
-            v-html="renderedContent"
-            @click="onPreviewClick"
-          />
+              <!-- 正文编辑区 -->
+              <textarea
+                v-if="editMode === 'edit'"
+                ref="contentRef"
+                v-model="form.content"
+                :class="['content-area', { 'typewriter-on': typewriter }]"
+                placeholder="支持 Markdown 语法：**加粗** *斜体* `代码` [链接](url)"
+                @keydown="handleKeydown"
+                @input="updateTypewriterScroll"
+                @keyup="updateTypewriterScroll"
+                @click="updateTypewriterScroll"
+                @select="updateTypewriterScroll"
+              />
+              <!-- 预览区 -->
+              <div
+                v-else
+                class="preview-area"
+                v-html="renderedContent"
+                @click="onPreviewClick"
+              />
+            </div>
+
+            <!-- G3 文档大纲侧栏（可收起） -->
+            <Transition name="outline">
+              <aside v-if="outlineOn" class="outline-sidebar" aria-label="文档大纲">
+                <div class="outline-head">
+                  <span class="outline-title">大纲</span>
+                  <button class="outline-close" @click="outlineOn = false" aria-label="关闭大纲">✕</button>
+                </div>
+                <div class="outline-list" v-if="visibleOutline.length">
+                  <div
+                    v-for="item in visibleOutline"
+                    :key="outlineNodeKey(item.node)"
+                    class="outline-item"
+                    :class="'lv-' + item.node.level"
+                    :style="{ paddingLeft: (item.depth * 14 + 8) + 'px' }"
+                    @click="jumpToHeading(item.node)"
+                  >
+                    <button
+                      v-if="item.node.children.length"
+                      class="outline-caret"
+                      :class="{ collapsed: isOutlineCollapsed(item.node) }"
+                      @click.stop="toggleOutlineCollapse(item.node)"
+                      :aria-label="isOutlineCollapsed(item.node) ? '展开' : '折叠'"
+                    >▸</button>
+                    <span v-else class="outline-caret-placeholder" />
+                    <span class="outline-text">{{ item.node.text }}</span>
+                  </div>
+                </div>
+                <p v-else class="outline-empty">还没有标题，用 # 写个标题试试</p>
+              </aside>
+            </Transition>
+          </div>
 
           <!-- 双向链接面板 -->
           <BacklinksPanel
@@ -157,6 +209,7 @@ import { useStudy } from '../modules/study'
 import { resolveTargetId, useNoteLinks } from '../modules/study/note-links'
 import { useEscapeDismiss } from '../composables/useEscapeDismiss'
 import BacklinksPanel from './BacklinksPanel.vue'
+import { storage } from '../engine/storage'
 
 const props = defineProps<{
   visible: boolean
@@ -196,6 +249,133 @@ const editorOutgoing = computed(() => props.note ? getOutgoingLinks(props.note.i
 const renderedContent = computed(() => renderMarkdown(form.content))
 const wordCount = computed(() => countWords(form.content))
 const charCount = computed(() => countChars(form.content))
+
+// ============================================================
+// G1 打字机滚动（默认关，本地持久化 hf:note:typewriter）
+// 编辑时让当前光标行恒居视口约 1/3 高度（文字上滚、光标固定）。
+// 纯原生 scroll + 光标/selection 监听，零联网。
+// ============================================================
+const TYPEWRITER_KEY = 'hf:note:typewriter'
+const typewriter = ref<boolean>(storage.getKV(TYPEWRITER_KEY, false))
+watch(typewriter, (v) => {
+  storage.setKV(TYPEWRITER_KEY, v)
+  // 开启瞬间把当前光标行对齐到 1/3（若编辑器已打开）
+  if (v && contentRef.value) {
+    nextTick(() => updateTypewriterScroll())
+  }
+})
+
+/** 读取 textarea 单行像素高度（兼容 line-height 为 normal 的情况） */
+function getLineHeightPx(el: HTMLTextAreaElement): number {
+  const style = getComputedStyle(el)
+  const lh = parseFloat(style.lineHeight)
+  if (!Number.isNaN(lh) && lh > 0) return lh
+  const fs = parseFloat(style.fontSize) || 16
+  return fs * 1.7
+}
+
+/** 让当前光标行对齐到视口约 1/3 高度 */
+function updateTypewriterScroll(): void {
+  const ta = contentRef.value
+  if (!ta || !typewriter.value) return
+  const caret = ta.selectionStart ?? 0
+  const lineIndex = form.content.slice(0, caret).split('\n').length - 1
+  const lineHeight = getLineHeightPx(ta)
+  const target = lineIndex * lineHeight - ta.clientHeight / 3
+  ta.scrollTop = Math.max(0, target)
+}
+
+// ============================================================
+// G3 文档大纲导航（默认关，本地持久化 hf:note:outline）
+// 从正文 Markdown 标题（# … ######）解析生成大纲树，点击跳锚、节点折叠。
+// 就地小函数解析标题，不污染 mind-map.ts（其 parseOutline 解析缩进大纲、非 MD 标题）。
+// ============================================================
+const OUTLINE_KEY = 'hf:note:outline'
+const outlineOn = ref<boolean>(storage.getKV(OUTLINE_KEY, false))
+watch(outlineOn, (v) => storage.setKV(OUTLINE_KEY, v))
+
+/** 大纲节点（就地结构，不进入全局类型） */
+interface OutlineNode {
+  level: number
+  text: string
+  /** 0 起行号（用于跳锚） */
+  line: number
+  /** 该行在 form.content 中的字符偏移（用于 setSelectionRange） */
+  charStart: number
+  children: OutlineNode[]
+}
+
+/** 从 Markdown 正文提取标题层级树。
+ *  忽略围栏代码块（``` / ~~~）内的 #；支持 # ~ ######；要求 # 后至少一个空格。 */
+function extractOutline(md: string): OutlineNode[] {
+  const lines = md.split('\n')
+  const roots: OutlineNode[] = []
+  const stack: OutlineNode[] = []
+  let inFence = false
+  lines.forEach((raw, idx) => {
+    const trimmed = raw.trim()
+    if (trimmed.startsWith('```') || trimmed.startsWith('~~~')) {
+      inFence = !inFence
+      return
+    }
+    if (inFence) return
+    const m = raw.match(/^(#{1,6})\s+(.+?)\s*#*\s*$/)
+    if (!m) return
+    const level = m[1].length
+    const text = m[2].trim()
+    const charStart = lines.slice(0, idx).reduce((acc, l) => acc + l.length + 1, 0)
+    const node: OutlineNode = { level, text, line: idx, charStart, children: [] }
+    while (stack.length > 0 && stack[stack.length - 1].level >= level) stack.pop()
+    if (stack.length === 0) roots.push(node)
+    else stack[stack.length - 1].children.push(node)
+    stack.push(node)
+  })
+  return roots
+}
+
+const outlineTree = computed<OutlineNode[]>(() => extractOutline(form.content))
+
+/** 折叠态仅会话内记忆（不持久化，避免与内容漂移）；键含行号+文本以稳定身份 */
+const outlineCollapsed = ref<Record<string, boolean>>({})
+function outlineNodeKey(node: OutlineNode): string {
+  return `${node.level}:${node.text}:${node.line}`
+}
+function isOutlineCollapsed(node: OutlineNode): boolean {
+  return !!outlineCollapsed.value[outlineNodeKey(node)]
+}
+function toggleOutlineCollapse(node: OutlineNode): void {
+  const k = outlineNodeKey(node)
+  outlineCollapsed.value = { ...outlineCollapsed.value, [k]: !outlineCollapsed.value[k] }
+}
+
+/** 扁平化可见大纲（遵循折叠态），供模板 v-for 渲染 */
+const visibleOutline = computed<Array<{ node: OutlineNode; depth: number }>>(() => {
+  const out: Array<{ node: OutlineNode; depth: number }> = []
+  const walk = (nodes: OutlineNode[], depth: number) => {
+    for (const n of nodes) {
+      out.push({ node: n, depth })
+      if (!isOutlineCollapsed(n) && n.children.length) walk(n.children, depth + 1)
+    }
+  }
+  walk(outlineTree.value, 0)
+  return out
+})
+
+/** 点击大纲节点：跳到对应锚点（编辑态定位光标并滚动；预览态切回编辑后定位） */
+async function jumpToHeading(node: OutlineNode): Promise<void> {
+  if (editMode.value !== 'edit') {
+    editMode.value = 'edit'
+    await nextTick()
+  }
+  const ta = contentRef.value
+  if (!ta) return
+  ta.focus()
+  ta.setSelectionRange(node.charStart, node.charStart)
+  const lineHeight = getLineHeightPx(ta)
+  // 标题行靠近视口顶部；若打字机开启则对齐 1/3（光标高亮更明显）
+  const y = node.line * lineHeight - ta.clientHeight * (typewriter.value ? 1 / 3 : 0.12)
+  ta.scrollTop = Math.max(0, y)
+}
 
 /** 预览区点击内联双链 [[token]] / [[token#块锚点]] → 解析目标并打开 */
 function onPreviewClick(e: MouseEvent) {
@@ -288,6 +468,7 @@ watch(() => props.visible, async (v) => {
     tagInput.value = ''
     await nextTick()
     titleRef.value?.focus()
+    if (typewriter.value) updateTypewriterScroll()
     if (props.blockId) {
       editMode.value = 'edit'
       await nextTick()
@@ -867,5 +1048,129 @@ function chipStyle(tag: string) {
 @media (max-width: 600px) {
   .editor-footer { flex-direction: column; align-items: stretch; gap: var(--hf-s-sm); }
   .word-count { text-align: left; }
+}
+
+/* ---- G1 打字机滚动：开启态约束正文框为固定高度、内部滚动 ---- */
+.content-area.typewriter-on {
+  max-height: 45vh;
+  overflow-y: auto;
+  resize: none;
+}
+
+/* ---- G3 文档大纲侧栏 ---- */
+.editor-body {
+  display: flex;
+  align-items: stretch;
+  gap: var(--hf-s-md);
+  min-height: 0;
+}
+
+.editor-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--hf-s-md);
+}
+
+.outline-sidebar {
+  flex: 0 0 200px;
+  max-width: 40vw;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--glass-border-faint);
+  border-radius: var(--hf-r-md);
+  background: var(--bg-surface);
+  overflow: hidden;
+}
+
+.outline-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  border-bottom: 1px solid var(--glass-border-faint);
+}
+
+.outline-title {
+  font-size: var(--hf-f-xs);
+  letter-spacing: 2px;
+  color: rgba(var(--hf-ink-white-rgb), 0.5);
+}
+
+.outline-close {
+  width: 22px;
+  height: 22px;
+  border: none;
+  background: transparent;
+  color: rgba(var(--hf-ink-white-rgb), 0.4);
+  cursor: pointer;
+  border-radius: 50%;
+  font-size: var(--hf-f-base);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--hf-motion-sm);
+}
+.outline-close:hover { background: var(--hf-overlay-white-6); color: rgba(var(--hf-ink-white-rgb), 0.8); }
+
+.outline-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--hf-s-xs) 0;
+}
+
+.outline-item {
+  display: flex;
+  align-items: center;
+  gap: var(--hf-s-xs);
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  cursor: pointer;
+  font-size: var(--hf-f-xs);
+  color: rgba(var(--hf-ink-white-rgb), 0.7);
+  transition: background var(--hf-motion-sm), color var(--hf-motion-sm);
+}
+.outline-item:hover { background: var(--hf-overlay-white-4); color: rgba(var(--hf-ink-white-rgb), 0.95); }
+.outline-item.lv-1 { font-weight: var(--hf-fw-semibold); color: rgba(var(--hf-ink-white-rgb), 0.85); }
+.outline-item.lv-2 { font-size: 11px; }
+.outline-item.lv-3,
+.outline-item.lv-4,
+.outline-item.lv-5,
+.outline-item.lv-6 { font-size: 11px; opacity: 0.85; }
+
+.outline-caret {
+  flex: 0 0 auto;
+  width: 14px;
+  height: 14px;
+  border: none;
+  background: transparent;
+  color: rgba(var(--hf-ink-white-rgb), 0.5);
+  cursor: pointer;
+  font-size: 10px;
+  line-height: 1;
+  padding: 0;
+  transition: transform var(--hf-motion-sm);
+}
+.outline-caret.collapsed { transform: rotate(0deg); }
+.outline-caret:not(.collapsed) { transform: rotate(90deg); }
+.outline-caret-placeholder { flex: 0 0 auto; width: 14px; }
+
+.outline-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.outline-empty {
+  padding: var(--hf-s-md);
+  font-size: var(--hf-f-xs);
+  color: rgba(var(--hf-ink-white-rgb), 0.3);
+  margin: 0;
+}
+
+/* 窄屏：大纲侧栏改为底部横排，避免挤压正文 */
+@media (max-width: 600px) {
+  .editor-body { flex-direction: column; }
+  .outline-sidebar { flex-basis: auto; max-width: none; max-height: 30vh; }
 }
 </style>

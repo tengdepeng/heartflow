@@ -22,17 +22,31 @@
     <header class="study-header">
       <div class="header-actions">
         <!-- 标签筛选 -->
-        <div class="tag-filter" v-if="study.allTags.value.length > 0">
+        <div class="tag-filter" v-if="(nestedTags ? tagTree.length : study.allTags.value.length) > 0">
           <button
             :class="['filter-chip', 'hf-press', { active: activeTag === '' }]"
             @click="activeTag = ''"
           >全部</button>
-          <button
-            v-for="t in study.allTags.value"
-            :key="t"
-            :class="['filter-chip', 'hf-press', { active: activeTag === t }]"
-            @click="activeTag = t"
-          >{{ t }}</button>
+          <!-- 扁平（默认）：直接列全部标签 -->
+          <template v-if="!nestedTags">
+            <button
+              v-for="t in study.allTags.value"
+              :key="t"
+              :class="['filter-chip', 'hf-press', { active: activeTag === t }]"
+              @click="activeTag = t"
+            >{{ t }}</button>
+          </template>
+          <!-- 嵌套：层级树，点击展开 + 子树聚合筛选 -->
+          <template v-else>
+            <button
+              v-for="item in visibleTagNodes"
+              :key="item.node.path"
+              :class="['filter-chip', 'hf-press', { active: activeTag === item.node.path }]"
+              :style="{ paddingLeft: (item.depth * 12 + 10) + 'px' }"
+              :title="item.hasChildren ? '展开/折叠 · 子树聚合筛选' : '子树聚合筛选'"
+              @click="selectTagNode(item.node)"
+            >{{ item.hasChildren ? (isTagExpanded(item.node.path) ? '▾ ' : '▸ ') : '' }}{{ item.node.name }}</button>
+          </template>
         </div>
         <button class="st-btn-new" @click="openCreate">+ 新笔记</button>
         <button class="st-btn-random" @click="randomRecall">🎲 随机回顾</button>
@@ -112,15 +126,29 @@
         <span class="tag-cloud-title">标签云</span>
         <button class="tag-cloud-hide hf-touch-target" @click="tagCloudVisible = false">隐藏</button>
       </div>
-      <div class="tag-cloud" v-if="cloudItems.length > 0">
-        <button
-          v-for="item in cloudItems"
-          :key="item.tag"
-          :class="['cloud-tag', { active: activeTag === item.tag }]"
-          :style="{ fontSize: item.size + 'px' }"
-          :title="`${item.tag} · ${item.count}`"
-          @click="toggleCloudTag(item.tag)"
-        >{{ item.tag }}</button>
+      <div class="tag-cloud" v-if="(nestedTags ? cloudNestedItems.length : cloudItems.length) > 0">
+        <!-- 扁平（默认） -->
+        <template v-if="!nestedTags">
+          <button
+            v-for="item in cloudItems"
+            :key="item.tag"
+            :class="['cloud-tag', { active: activeTag === item.tag }]"
+            :style="{ fontSize: item.size + 'px' }"
+            :title="`${item.tag} · ${item.count}`"
+            @click="toggleCloudTag(item.tag)"
+          >{{ item.tag }}</button>
+        </template>
+        <!-- 嵌套：层级云，点击展开 + 子树聚合筛选 -->
+        <template v-else>
+          <button
+            v-for="item in cloudNestedItems"
+            :key="item.path"
+            :class="['cloud-tag', { active: activeTag === item.path }]"
+            :style="{ fontSize: item.size + 'px', paddingLeft: (item.depth * 10 + 4) + 'px' }"
+            :title="`${item.path} · ${item.count}`"
+            @click="selectCloudNode(item)"
+          >{{ tagHasChildren(item.path) ? (isTagExpanded(item.path) ? '▾ ' : '▸ ') : '' }}{{ item.name }}</button>
+        </template>
       </div>
       <p v-else class="tag-cloud-empty">还没有标签，写笔记时加 #标签 试试</p>
     </section>
@@ -405,9 +433,124 @@ watch(
 // 筛选
 const activeTag = ref('')
 const showArchived = ref(false)
+
+// G6 嵌套标签（默认关，本地持久化 hf:tag:nested）：
+// 标签支持 a/b/c 层级写法，存储保持字符串兼容（旧扁平标签 a 仍可用）。
+// 默认扁平兼容（不强制层级）；开关开启后标签筛选与标签云按层级展开/聚合。
+const NESTED_TAGS_KEY = 'hf:tag:nested'
+const nestedTags = ref<boolean>(storage.getKV(NESTED_TAGS_KEY, false))
+watch(nestedTags, v => storage.setKV(NESTED_TAGS_KEY, v))
+
+/** 标签树节点（就地结构） */
+interface TagNode {
+  /** 完整路径，如 'a/b/c' */
+  path: string
+  /** 末级名，如 'c' */
+  name: string
+  /** 子树覆盖的去重笔记数 */
+  count: number
+  children: TagNode[]
+}
+
+/** 由一组笔记构建标签层级树（/ 分隔层级）。
+ *  每个前缀路径都成为节点；count = 子树下覆盖的去重笔记数。 */
+function buildTagTree(notes: Note[]): TagNode[] {
+  const idSets = new Map<string, Set<string>>()
+  for (const n of notes) {
+    for (const tag of n.tags) {
+      if (!tag) continue
+      const parts = tag.split('/')
+      let acc = ''
+      for (let i = 0; i < parts.length; i++) {
+        acc = i === 0 ? parts[0] : acc + '/' + parts[i]
+        if (!idSets.has(acc)) idSets.set(acc, new Set())
+        idSets.get(acc)!.add(n.id)
+      }
+    }
+  }
+  const nodes = new Map<string, TagNode>()
+  const get = (path: string): TagNode => {
+    let node = nodes.get(path)
+    if (!node) {
+      const idx = path.lastIndexOf('/')
+      node = {
+        path,
+        name: idx === -1 ? path : path.slice(idx + 1),
+        count: idSets.get(path)?.size ?? 0,
+        children: [],
+      }
+      nodes.set(path, node)
+    }
+    return node
+  }
+  const roots: TagNode[] = []
+  for (const path of idSets.keys()) {
+    const node = get(path)
+    const idx = path.lastIndexOf('/')
+    if (idx === -1) roots.push(node)
+    else get(path.slice(0, idx)).children.push(node)
+  }
+  const sortRec = (arr: TagNode[]) => {
+    arr.sort((a, b) => (b.count - a.count) || a.path.localeCompare(b.path))
+    arr.forEach(c => sortRec(c.children))
+  }
+  sortRec(roots)
+  return roots
+}
+
+/** 扁平化标签树 */
+function flattenTagTree(nodes: TagNode[]): TagNode[] {
+  return nodes.flatMap(n => [n, ...flattenTagTree(n.children)])
+}
+
+/** 判断某路径是否存在子级（用于展开指示） */
+function tagHasChildren(path: string): boolean {
+  return flattenTagTree(tagTree.value).some(n => n.path.startsWith(path + '/'))
+}
+
+/** 笔记是否命中某标签子树（点 a 聚合命中 a、a/b、a/c） */
+function tagInSubtree(note: Note, path: string): boolean {
+  return note.tags.some(t => t === path || t.startsWith(path + '/'))
+}
+
+// 标签树的数据源（受"已归档"开关影响，但不按标签过滤）
+const tagScopeNotes = computed(() =>
+  study.notes.value.filter(n => !!n.archived === showArchived.value),
+)
+const tagTree = computed(() => buildTagTree(tagScopeNotes.value))
+
+// 折叠态仅会话内记忆（不持久化）；键为路径
+const tagExpanded = ref<Record<string, boolean>>({})
+function isTagExpanded(path: string): boolean { return !!tagExpanded.value[path] }
+
+/** 扁平化可见标签节点（遵循折叠态） */
+function visibleTagNodesOf(roots: TagNode[]): Array<{ node: TagNode; depth: number; hasChildren: boolean }> {
+  const out: Array<{ node: TagNode; depth: number; hasChildren: boolean }> = []
+  const walk = (nodes: TagNode[], depth: number) => {
+    for (const n of nodes) {
+      const hasChildren = n.children.length > 0
+      out.push({ node: n, depth, hasChildren })
+      if (isTagExpanded(n.path) && hasChildren) walk(n.children, depth + 1)
+    }
+  }
+  walk(roots, 0)
+  return out
+}
+
+const visibleTagNodes = computed(() => visibleTagNodesOf(tagTree.value))
+
+/** 点 a 展开 a/b、a/c，同时按子树聚合筛选 */
+function selectTagNode(node: TagNode): void {
+  if (node.children.length) {
+    tagExpanded.value = { ...tagExpanded.value, [node.path]: !isTagExpanded(node.path) }
+  }
+  activeTag.value = activeTag.value === node.path ? '' : node.path
+}
+
 const filteredNotes = computed(() => {
   const base = study.notes.value.filter(n => !!n.archived === showArchived.value)
   if (!activeTag.value) return base
+  if (nestedTags.value) return base.filter(n => tagInSubtree(n, activeTag.value))
   return base.filter(n => n.tags.includes(activeTag.value))
 })
 const archivedCount = computed(() => study.notes.value.filter(n => n.archived && !n.deletedAt).length)
@@ -464,6 +607,30 @@ const cloudItems = computed(() => {
     })
     .sort((a, b) => b.count - a.count)
 })
+
+// G6 嵌套标签云：复用 tagTree + 可见扁平化，按子树聚合计数 + 缩进
+const cloudNestedItems = computed(() => {
+  const items = visibleTagNodes.value
+  if (items.length === 0) return []
+  const counts = items.map(i => i.node.count)
+  const min = Math.min(...counts)
+  const max = Math.max(...counts)
+  return items
+    .map(({ node, depth }) => {
+      const ratio = max === min ? 0.6 : (node.count - min) / (max - min)
+      const size = Math.round(CLOUD_MIN_PX + ratio * (CLOUD_MAX_PX - CLOUD_MIN_PX))
+      return { path: node.path, name: node.name, count: node.count, size, depth }
+    })
+    .sort((a, b) => b.count - a.count)
+})
+
+/** 标签云（嵌套态）点击：展开 + 子树聚合筛选 */
+function selectCloudNode(item: { path: string; name: string; count: number; depth: number }): void {
+  if (tagHasChildren(item.path)) {
+    tagExpanded.value = { ...tagExpanded.value, [item.path]: !isTagExpanded(item.path) }
+  }
+  activeTag.value = activeTag.value === item.path ? '' : item.path
+}
 
 // ---- 标签云可见性（storage key: hf:tagcloud_visible，默认 true） ----
 const TAG_CLOUD_KEY = 'hf:tagcloud_visible'
