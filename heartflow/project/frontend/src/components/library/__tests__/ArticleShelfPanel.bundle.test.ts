@@ -28,6 +28,10 @@ const apiMock = vi.hoisted(() => ({
   deleteAnnotation: vi.fn(),
   updateArticle: vi.fn(),
   fetchUrl: vi.fn(),
+  // T12「相似文章推荐」在 library/api.ts 新增了 relatedArticles 导出，
+  // 该 mock 当时未同步 —— 补一个空结果的 mock 让测试不再报
+  // "No relatedArticles export is defined on the mock"。
+  relatedArticles: vi.fn().mockResolvedValue({ success: true, data: [] }),
 }))
 
 const dialogMock = vi.hoisted(() => ({
