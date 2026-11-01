@@ -171,3 +171,10 @@ artifacts/
 .pm-verify/
 # 全量 vitest JSON 报告（guard 现场临时件，留盘不入库）
 vitest-full.json
+
+# ---- 2026-11-01: 真机探针 / 验证产物（留盘不入库） ----
+# 模式相对本文件目录(heartflow/)解析; 锚定 / 避免误伤其他目录
+# 探针 JSON 快照(数万行 diff)、截图、临时扫描/校准脚本均为验证副产物,
+# 不应进入 git, 也防止误 git add -A 把几百个审计文件卷进去。
+/audit/
+/project/frontend/audit/
