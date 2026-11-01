@@ -595,6 +595,46 @@ fn parse_reader<R: BufRead>(mut reader: Reader<R>, lenient: bool) -> Result<Feed
 /// - 非法 XML 返回 Err（中文错误信息），不 panic
 /// - 需要处理 GB2312 等非 UTF-8 编码时，请改用 [`parse_feed_bytes`]
 pub fn parse_feed(xml: &str) -> Result<Feed, String> {
+    guard(|| parse_feed_inner(xml))
+}
+
+/// 解析一个 RSS 2.0 或 Atom 1.0 **字节流**
+///
+/// 与 [`parse_feed`] 的区别：按 XML 声明里的 `encoding="..."` 解码，
+/// 因此能正确处理 `encoding="GB2312"` 的中文 feed。
+/// 声明缺失或编码未知时退化为 UTF-8（lossy），不 panic。
+pub fn parse_feed_bytes(bytes: &[u8]) -> Result<Feed, String> {
+    guard(|| parse_feed_bytes_inner(bytes))
+}
+
+/// 容错解析：畸形 XML（标签不匹配 / 裸 `&`）不整体失败，尽量返回已解析到的内容
+///
+/// 用于线上抓取真实 feed —— 现实中的 feed 经常有轻微结构错误，
+/// 直接整体失败会让用户看到「订阅源失效」。仅在能识别出根元素时返回 Ok。
+pub fn parse_feed_lenient(bytes: &[u8]) -> Result<Feed, String> {
+    guard(|| parse_feed_lenient_inner(bytes))
+}
+
+/// panic 隔离包装（硬约束 ⑬）
+///
+/// ⚠️ **为什么必须隔离**：解析层的输入全部来自网络（不可信）。任何未来新增的
+///    解析代码都可能 panic（字节切片越界 / 索引越界 / 整数溢出），
+///    而 panic 一旦冒泡到 IPC 边界就是**整个应用崩溃**，不只是这一个订阅源失效。
+///
+/// ⚠️ **这一层是「粗粒度」**：它保证「解析整个 feed」不会 panic。
+///    「单个畸形条目不该废掉整条 feed」需要**调用侧逐条目**再包一层
+///    （见 `feeds.rs` 的条目循环）—— 粗粒度保护不了那个语义。
+///
+/// ⚠️ `AssertUnwindSafe` 是必需的：闭包捕获了 `&str` / `&[u8]`
+///    等非 `UnwindSafe` 状态。
+fn guard<T>(f: impl FnOnce() -> Result<T, String>) -> Result<T, String> {
+    match std::panic::catch_unwind(std::panic::AssertUnwindSafe(f)) {
+        Ok(r) => r,
+        Err(_) => Err("feed 解析异常（已隔离）".to_string()),
+    }
+}
+
+fn parse_feed_inner(xml: &str) -> Result<Feed, String> {
     let trimmed = xml.trim_start_matches('\u{feff}');
     if trimmed.trim().is_empty() {
         return Err("XML 为空".to_string());
@@ -604,23 +644,14 @@ pub fn parse_feed(xml: &str) -> Result<Feed, String> {
     parse_reader(Reader::from_str(trimmed), false)
 }
 
-/// 解析一个 RSS 2.0 或 Atom 1.0 **字节流**
-///
-/// 与 [`parse_feed`] 的区别：按 XML 声明里的 `encoding="..."` 解码，
-/// 因此能正确处理 `encoding="GB2312"` 的中文 feed。
-/// 声明缺失或编码未知时退化为 UTF-8（lossy），不 panic。
-pub fn parse_feed_bytes(bytes: &[u8]) -> Result<Feed, String> {
+fn parse_feed_bytes_inner(bytes: &[u8]) -> Result<Feed, String> {
     if bytes.iter().all(|b| b.is_ascii_whitespace()) {
         return Err("XML 为空".to_string());
     }
     parse_reader(Reader::from_reader(bytes), false)
 }
 
-/// 容错解析：畸形 XML（标签不匹配 / 裸 `&`）不整体失败，尽量返回已解析到的内容
-///
-/// 用于线上抓取真实 feed —— 现实中的 feed 经常有轻微结构错误，
-/// 直接整体失败会让用户看到「订阅源失效」。仅在能识别出根元素时返回 Ok。
-pub fn parse_feed_lenient(bytes: &[u8]) -> Result<Feed, String> {
+fn parse_feed_lenient_inner(bytes: &[u8]) -> Result<Feed, String> {
     if bytes.iter().all(|b| b.is_ascii_whitespace()) {
         return Err("XML 为空".to_string());
     }

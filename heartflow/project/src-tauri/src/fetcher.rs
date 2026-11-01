@@ -391,7 +391,7 @@ pub fn html_to_md(html: &str, base: &str) -> (String, Vec<String>) {
 /// 背景：html_to_md 依赖 pick_content() 选正文容器（需 CONTENT_SELECTORS 或
 /// >200 字符的 div），而 feed 的 <description> 常是裸 <p> 摘要片段 ⇒ 返回空串。
 ///
-/// # ⚠️ 解析方式与选择器必须配对（改任一侧都会静默返回空正文）
+/// # ⚠️ 解析方式与选择器必须配对（改任一侧都会静默出错）
 ///
 /// 实测（dom_query 0.28，裸 `<p>第一段</p><p>第二段</p>`）：
 ///
@@ -408,15 +408,29 @@ pub fn html_to_md(html: &str, base: &str) -> (String, Vec<String>) {
 ///
 /// 即 `Document::fragment()` 解析出的 DOM **根本没有 `<body>` 元素**（内容被塞进
 /// `<html>` 包装层）⇒ `select("body")` 迭代 0 次 ⇒ 正文为空且**静默无错**。
-/// ⇒ 若有人想改成 fragment 解析，**必须同时把 `select("body")` 换成能取到
-/// `<html>` 包装层以下内容的写法**（如 `select("html")` 后再取 children），
-/// 否则会掉进这个静默空正文的坑。
+///
+/// # ⚠️⚠️ 更隐蔽的坑：改成 fragment 解析会**污染正文**（不空，但多出一坨）
+///
+/// 整页解析会把 `<title>` / `<meta>` 放进 `<head>` ⇒ `select("body")` **天然排除**
+/// head 内容；而片段解析走 body 上下文 ⇒ 这些标签**会混进正文文本**。
+///
+/// 实测（输入 `<html><head><title>TITLE</title></head><body><p>正文</p></body></html>`）：
+///
+/// | 解析方式 | 取到的文本 |
+/// |---------|----------|
+/// | `Document::from()` + `select("body")` | `"正文"` ✅ title 被排除 |
+/// | `Document::fragment()` + `root().children()` | `"TITLE正文"` ❌ **title 混进正文** |
+///
+/// ⇒ 这个坑比「层级不对」**更难发现**：层级不对会正文全空（一眼可见），
+/// 而这个是**悄悄多了一坨标题/元信息**。`content:encoded` / `<description>` 里
+/// 出现 `<title>` / `<meta>`（转义 HTML 或源站整页片段）并不罕见。
+///
+/// ⇒ **保持 `Document::from()` + `select("body")` 的理由比"层级要对"更强**：
+/// 它同时规避了「层级不对」**和**「内容污染」两个坑。
+/// ⇒ 若有人想改成 fragment 解析，**必须同时**把 `select("body")` 换成能取到
+/// `<html>` 包装层以下内容的写法，**并**显式排除 head 类标签。
 ///
 /// 返回 `(markdown, images)`：images 为片段中出现过的图片绝对地址列表。
-// NOTE: 本入口供 feed 解析链路（feeds.rs）调用；接线落地前会触发 dead_code 告警，
-// 先行抑制以保持编译输出干净。**接线时需移除本行的 `#[allow(dead_code)]`**，
-// 否则会掩盖真正的 dead_code 告警。
-#[allow(dead_code)]
 pub fn html_fragment_to_md(html: &str, base: &str) -> (String, Vec<String>) {
     let doc = Document::from(html.to_string());
     let mut images = Vec::new();
@@ -1026,5 +1040,25 @@ mod tests {
             2,
             "两个 <p> 应挂在 <html> 包装层之下"
         );
+    }
+
+    /// 🔒 锁定「head 内容不得混入正文」（防止有人把 from 改成 fragment 解析）
+    ///
+    /// 整页解析把 `<title>` / `<meta>` 放进 `<head>` ⇒ `select("body")` 天然排除；
+    /// 而片段解析走 body 上下文 ⇒ 这些标签会混进正文文本。
+    /// 实测 fragment 路径会得到 `"TITLE正文"`，比「正文全空」更隐蔽（悄悄多一坨）。
+    #[test]
+    fn html_fragment_to_md_excludes_head_content_from_body() {
+        let full = "<html><head><title>TITLE</title></head><body><p>正文</p></body></html>";
+        let (md, _) = html_fragment_to_md(full, "https://e.com/");
+        assert!(!md.contains("TITLE"), "head 标题不得混入正文: {md}");
+        assert!(md.contains("正文"), "正文必须保留: {md}");
+
+        // meta 同样应被排除（属性值不进正文文本）
+        let with_meta =
+            "<html><head><meta name=\"desc\" content=\"METADESC\"/></head><body><p>正文</p></body></html>";
+        let (md2, _) = html_fragment_to_md(with_meta, "https://e.com/");
+        assert!(!md2.contains("METADESC"), "meta 内容不得混入正文: {md2}");
+        assert!(md2.contains("正文"), "正文必须保留: {md2}");
     }
 }

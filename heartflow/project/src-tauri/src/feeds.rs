@@ -543,12 +543,114 @@ fn entry_base_url(entry: &FeedEntry, site_url: &str) -> String {
     site_url.to_string()
 }
 
+/// 正文转换前允许的最大 HTML 嵌套深度
+const MAX_HTML_NESTING: usize = 100;
+
+/// 粗略估算 HTML 嵌套深度（超过阈值就拒绝转换）
+///
+/// ⚠️ **为什么必须有它**（这是实测踩到的坑，不是理论风险）：
+///    **`catch_unwind` 抓不住栈溢出** —— Rust 的 stack overflow 是 **abort**
+///    而不是 unwind，所以 panic 隔离对「递归爆栈」**完全无效**。
+///    而深层嵌套的畸形 HTML（`<div><div>…` 数千层）会让 DOM 解析器递归爆栈，
+///    **直接终止整个进程**（不是返回 Err，panic 隔离救不了）。
+///    ⇒ 必须在进 HTML 转换**之前**把这类输入挡掉。
+///
+/// 算法：扫描开标签 / 闭标签，维护深度计数，取最大值。
+/// - `<tag ...>` 开标签 ⇒ 深度 +1；`<tag ... />` 自闭合 ⇒ 不变
+/// - `</tag>` 闭标签 ⇒ 深度 -1
+/// - 注释 / doctype / 声明不计入
+fn html_nesting_depth(html: &str) -> usize {
+    let bytes = html.as_bytes();
+    let mut depth: usize = 0;
+    let mut max_depth: usize = 0;
+    let mut i = 0usize;
+    while i < bytes.len() {
+        if bytes[i] != b'<' {
+            i += 1;
+            continue;
+        }
+        let Some(rel_end) = html[i..].find('>') else {
+            break;
+        };
+        let end = i + rel_end;
+        let inner = html[i + 1..end].trim_start();
+        if inner.starts_with('/') {
+            // 闭标签
+            depth = depth.saturating_sub(1);
+        } else if inner.starts_with('!') || inner.starts_with('?') {
+            // 注释 / doctype / 处理指令 —— 不计入深度
+        } else if !inner.ends_with('/') {
+            depth += 1;
+            if depth > max_depth {
+                max_depth = depth;
+            }
+        }
+        i = end + 1;
+    }
+    max_depth
+}
+
 /// 组装条目正文（纯文本 / HTML 分流 → Markdown）
+///
+/// ⚠️ `origin` 决定实体处理策略：
+///   - `HtmlOrigin::CData` —— 内容是**原始 HTML 源**（XML 层未反转义）
+///   - `HtmlOrigin::Text`  —— 内容**已在 XML 层反转义过一次**，再进 HTML 层会二次反转义
+///     ⇒ 必须让正文层「保住 `&amp;` 这一层」，否则 HTML 标签会被吃掉
+///
+/// ⚠️ 这里做**细粒度 panic 隔离**（硬约束 ⑬ 的第二层）：
+///   解析层的 `guard()` 只保证「整个 feed 解析」不 panic；本函数是**每条条目**
+///   各调一次的同步转换，是正文链路上风险最高的一环。
+///   ⇒ 单条转换 panic 时返回空正文 ⇒ 上层计入 skipped 并**继续处理后续条目**，
+///     不会因为一条畸形内容废掉整条 feed。
+///
+/// ⚠️ 但**栈溢出 catch_unwind 抓不住**（abort 而非 unwind）⇒ 转换前先做
+///    嵌套深度预检（见 `html_nesting_depth`），超限直接拒绝转换。
 fn body_to_markdown(raw: &str, base: &str, origin: crate::library_feed::HtmlOrigin) -> String {
     if raw.trim().is_empty() {
         return String::new();
     }
-    crate::library_feed::feed_body_to_md(raw, base, origin).0
+    // ① 预检：嵌套过深 ⇒ 拒绝（防递归爆栈终止进程）
+    if html_nesting_depth(raw) > MAX_HTML_NESTING {
+        return String::new();
+    }
+    // ② 静默执行 + 捕获 panic：单条失败返回空正文，上层计入 skipped 并继续下一条
+    match try_silent_panic(|| crate::library_feed::feed_body_to_md(raw, base, origin).0) {
+        Ok(md) => md,
+        Err(_) => String::new(),
+    }
+}
+
+/// panic hook 抑制 + panic 捕获（配合 `catch_unwind` 使用）
+///
+/// ⚠️ **为什么要抑制**：默认 panic hook 会把 `panicked at ...` 与调用栈打到 stderr。
+///    一个脏 feed 若反复触发 panic，日志会被噪音淹没，真错误反而看不见
+///    （PM 验收第 34 条明确要求「不刷屏」）。
+///
+/// ⚠️ **为什么加锁**：panic hook 是**进程级全局状态**，多线程下替换会互相影响
+///    ⇒ 用互斥锁把「替换 → 执行 → 恢复」串成临界区，保证同一时刻只有一个
+///    线程在改 hook。临界区只包住一次同步转换（微秒级），不会成为瓶颈。
+static PANIC_HOOK_LOCK: Mutex<()> = Mutex::new(());
+
+/// 在静默 panic hook 下执行 `f`，把它的 panic 捕获成 `Err`
+///
+/// ⚠️⚠️ **恢复 hook 的时机是本函数的关键**：
+///    必须在 `catch_unwind` **之后**恢复，**绝不能**放在 panic 的 unwind 路径上。
+///    若在 unwind 期间调用 `std::panic::set_hook`，它内部一旦再 panic 就是
+///    **double panic → abort**（实测现象：`STATUS_STACK_BUFFER_OVERRUN`，
+///    进程直接终止、连 `catch_unwind` 都接不住）。
+///    现在 `catch_unwind` 在**内部**捕获 panic ⇒ unwind 在它返回时**已经结束**
+///    ⇒ 此刻恢复 hook 是安全的。
+///
+/// ⚠️ `AssertUnwindSafe` 是必需的：闭包捕获了 `&str` 等非 `UnwindSafe` 状态。
+fn try_silent_panic<T>(f: impl FnOnce() -> T) -> Result<T, ()> {
+    let _lock = PANIC_HOOK_LOCK.lock().unwrap_or_else(|e| e.into_inner());
+    let prev = std::panic::take_hook();
+    std::panic::set_hook(Box::new(|_| { /* 静默：不打印 panic 栈 */ }));
+    // 在这里捕获 panic ⇒ unwind 于此结束，不会在后续的 set_hook 里 double panic
+    let result = std::panic::catch_unwind(std::panic::AssertUnwindSafe(f));
+    // 安全时机：unwind 已结束，恢复原 hook
+    std::panic::set_hook(prev);
+    result.map_err(|_| ())
 }
 
 /// 构建条目正文（含 `content_strategy` 的「回源」判定）
@@ -1755,6 +1857,130 @@ pub fn start(app: AppHandle) {
 // ============================================================
 // 单测
 // ============================================================
+
+/// 解析层 panic 隔离（硬约束 ⑬）
+///
+/// 这组用例的定位：**把「隔离契约」钉死**，防止后人重构时把 `catch_unwind` 删掉。
+/// 注释会随重构丢失，守卫不会。
+#[cfg(test)]
+mod panic_guard_tests {
+    use super::*;
+
+    /// 解析层三入口都必须 panic 隔离（粗粒度）
+    ///
+    /// 用「一定会 panic 的输入」验证：即便解析层内部某天引入了字节切片越界，
+    /// 也不会冒泡到 IPC 边界变成应用崩溃。
+    #[test]
+    fn parse_entrypoints_never_panic_on_hostile_input() {
+        // 各类畸形输入：未闭合标签、超长属性、非法数字实体、深度嵌套
+        let hostile: Vec<Vec<u8>> = vec![
+            b"<rss><channel><title>".to_vec(),
+            b"<!DOCTYPE x [<!ENTITY e SYSTEM \"file:///etc/passwd\">]><rss>&e;</rss>".to_vec(),
+            b"<rss><channel><item><title>\xff\xfe</title></item></channel></rss>".to_vec(),
+            format!("<rss>{}</rss>", "<a>".repeat(5000)).into_bytes(),
+            b"<?xml version='1.0' encoding='GB2312'?><rss><channel><title>\xD6\xD0</title></channel></rss>".to_vec(),
+        ];
+        for bytes in hostile {
+            // 三个入口都不得 panic（无论返回 Ok 还是 Err 都算通过）
+            let _ = crate::feed_parser::parse_feed_bytes(&bytes);
+            let _ = crate::feed_parser::parse_feed_lenient(&bytes);
+            let _ = crate::feed_parser::parse_feed(&String::from_utf8_lossy(&bytes));
+        }
+    }
+
+    /// 细粒度隔离：单条正文转换 panic 不得冒泡
+    ///
+    /// `body_to_markdown` 的契约：任何输入都只返回字符串，绝不 panic。
+    #[test]
+    fn body_to_markdown_never_panics() {
+        let cases = [
+            "<p>正常</p>",
+            "",
+            "   ",
+            "<![CDATA[字面量 CDATA]]>",
+            "<title>混入标题</title><p>正文</p>",
+            "<p>未闭合",
+            // ⚠️ 深层嵌套：**不能**真的送进 HTML 转换器 ——
+            //    DOM 解析会递归爆栈（stack overflow 是 abort，catch_unwind 抓不住）
+            //    ⇒ 必须被 `html_nesting_depth` 预检挡掉
+            &"<div>".repeat(3000),
+        ];
+        for c in cases {
+            let out = body_to_markdown(c, "https://example.com/", crate::library_feed::HtmlOrigin::Text);
+            // 契约：返回类型是 String（能走到这里就没 panic）
+            let _ = out.len();
+            let _ = body_to_markdown(
+                c,
+                "https://example.com/",
+                crate::library_feed::HtmlOrigin::CData,
+            );
+        }
+    }
+
+    /// ⚠️ 深层嵌套必须在**转换之前**被挡掉（栈溢出 catch_unwind 抓不住）
+    ///
+    /// 这条是实测踩出来的：`<div>` × 3000 曾让测试进程直接
+    /// `STATUS_STACK_OVERFLOW` 终止 —— 不是 panic，是 abort，隔离无效。
+    #[test]
+    fn deeply_nested_html_is_rejected_before_conversion() {
+        // 深度预检本身要能正确识别深度
+        assert_eq!(html_nesting_depth("<div><p>文字</p></div>"), 2);
+        assert_eq!(html_nesting_depth("<p>文字</p>"), 1);
+        assert_eq!(html_nesting_depth("纯文本"), 0);
+        assert_eq!(html_nesting_depth("<br/><img src='x'/>"), 0, "自闭合标签不计入深度");
+        assert_eq!(
+            html_nesting_depth("<!-- <div> --><p>文字</p>"),
+            1,
+            "注释里的标签不计入深度"
+        );
+        assert_eq!(
+            html_nesting_depth("<div><div><div></div></div></div>"),
+            3,
+            "深度取的是嵌套最大值，不是标签总数"
+        );
+
+        // 超深输入 ⇒ 返回空正文（被拒绝），而不是崩掉
+        let deep = "<div>".repeat(3000);
+        assert_eq!(
+            body_to_markdown(&deep, "https://example.com/", crate::library_feed::HtmlOrigin::Text),
+            String::new(),
+            "超深嵌套必须被拒绝"
+        );
+    }
+
+    /// 静默 hook 不得把 panic 吞掉（不终止进程），且锁不得死锁
+    ///
+    /// ⚠️ **为什么不用 `try_lock` 断言「锁已释放」**：
+    ///    Rust 测试默认多线程并行，本模块其它用例也会调用 `body_to_markdown`
+    ///    → `try_silent_panic`（持有同一把 `PANIC_HOOK_LOCK`）。并行下
+    ///    `try_lock` 会被别的线程短暂干扰而失败 ⇒ **flaky**（见上方预警）。
+    ///    ⇒ 改为**连续多次混合调用**：若实现有死锁 bug，第二次调用就卡死
+    ///      （hang），信号比偶发 assert 失败更明确，且不再 flaky。
+    ///
+    /// ⚠️ 「hook 是否恢复」同样不靠断言 —— 那是全局状态，并行下必然 flaky；
+    ///    恢复正确性由代码结构保证（`catch_unwind` 内部捕获 panic，unwind
+    ///    结束后才 `set_hook(prev)`，放在 unwind 路径上会 double panic → abort）。
+    #[test]
+    fn silent_panic_hook_does_not_swallow_panic_and_releases_lock() {
+        // ① 闭包 panic 必须被捕获成 Err（不终止进程）
+        assert!(
+            try_silent_panic(|| panic!("闭包内 panic")).is_err(),
+            "静默 hook 只应抑制日志，不应让 panic 逃逸"
+        );
+        // ③ 正常路径：值原样返回
+        assert_eq!(try_silent_panic(|| 1 + 1), Ok(2));
+
+        // ② 「锁释放」的间接证明：连续多次混合调用不得死锁
+        //    （若锁未释放，下一次调用会卡死本测试）
+        for i in 0..8 {
+            assert!(
+                try_silent_panic(|| panic!("再 panic #{i}")).is_err(),
+                "第 {i} 次 panic 调用须被捕获（且不得死锁）"
+            );
+            assert_eq!(try_silent_panic(|| i * 2), Ok(i * 2));
+        }
+    }
+}
 
 #[cfg(test)]
 mod tests {
