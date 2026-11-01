@@ -26,6 +26,8 @@ const busyId = ref<string>('')
 const error = ref('')
 /** 顶部成功提示（操作级） */
 const notice = ref('')
+/** 全局操作进行中（刷新全部 / 全部已读），置灰所有按钮 */
+const busyAll = ref(false)
 
 onMounted(() => {
   void load()
@@ -117,6 +119,64 @@ async function doDelete(f: FeedListItem): Promise<void> {
   await load()
 }
 
+/** 立即刷新全部源（id 传空串 = 全部；与后台调度器共用同一把抓取互斥锁） */
+async function doRefreshAll(): Promise<void> {
+  if (busyAll.value || busyId.value) return
+  busyAll.value = true
+  error.value = ''
+  notice.value = ''
+  const res = await api.refreshFeed('')
+  busyAll.value = false
+  if (!res.success) {
+    error.value = res.error ?? '刷新全部失败'
+    return
+  }
+  const r = res.data
+  notice.value = r
+    ? `全部源：新增 ${r.added} 条，跳过 ${r.skipped} 条，失败 ${r.failed} 个`
+    : '已全部刷新'
+  await load()
+}
+
+/** 标记单个源未读为已读 */
+async function doMarkRead(f: FeedListItem): Promise<void> {
+  if (busyId.value || busyAll.value || f.unreadCount <= 0) return
+  busyId.value = f.id
+  error.value = ''
+  notice.value = ''
+  const res = await api.markFeedRead(f.id)
+  busyId.value = ''
+  if (!res.success) {
+    error.value = res.error ?? '标记已读失败'
+    return
+  }
+  notice.value = `已将「${displayName(f)}」标记为已读`
+  await load()
+}
+
+/** 全部源的未读标记为已读 */
+async function doMarkAllRead(): Promise<void> {
+  if (busyAll.value || busyId.value) return
+  if (!window.confirm('将全部订阅源的未读标记为已读？')) return
+  busyAll.value = true
+  error.value = ''
+  notice.value = ''
+  let ok = 0
+  let fail = 0
+  for (const f of feeds.value) {
+    if (f.unreadCount <= 0) continue
+    const res = await api.markFeedRead(f.id)
+    if (res.success) ok += 1
+    else fail += 1
+  }
+  busyAll.value = false
+  notice.value =
+    fail === 0
+      ? `已将 ${ok} 个源的未读标记为已读`
+      : `已处理 ${ok} 个源，${fail} 个失败`
+  await load()
+}
+
 /** 展示名：自定义标题 > 站点名 > feed 地址（对 Feed 与 FeedListItem 都适用） */
 function displayName(f: Feed): string {
   return f.title || f.siteName || f.feedUrl
@@ -161,6 +221,15 @@ function fmt(ts: number | null): string {
       />
       <button class="afs-btn afs-btn-primary" type="button" :disabled="adding || !newUrl.trim()" @click="doAdd">
         {{ adding ? '添加中…' : '添加订阅源' }}
+      </button>
+    </div>
+
+    <div class="afs-toolbar">
+      <button class="afs-btn" type="button" :disabled="busyAll || !!busyId" @click="doRefreshAll">
+        {{ busyAll ? '刷新中…' : '刷新全部' }}
+      </button>
+      <button class="afs-btn" type="button" :disabled="busyAll || !!busyId" @click="doMarkAllRead">
+        全部标记已读
       </button>
     </div>
 
@@ -209,13 +278,22 @@ function fmt(ts: number | null): string {
             <span class="afs-switch-track"><span class="afs-switch-knob" /></span>
             <span class="afs-switch-text">{{ f.enabled ? '已启用' : '已停用' }}</span>
           </label>
-          <button class="afs-btn" type="button" :disabled="busyId === f.id" @click="doRefresh(f)">
+          <button class="afs-btn" type="button" :disabled="busyId === f.id || busyAll" @click="doRefresh(f)">
             立即刷新
+          </button>
+          <button
+            class="afs-btn"
+            type="button"
+            :disabled="(busyId === f.id || busyAll) || f.unreadCount === 0"
+            :title="f.unreadCount === 0 ? '无未读' : '标记该源未读为已读'"
+            @click="doMarkRead(f)"
+          >
+            标记已读
           </button>
           <button
             class="afs-btn afs-btn-danger"
             type="button"
-            :disabled="busyId === f.id"
+            :disabled="busyId === f.id || busyAll"
             @click="doDelete(f)"
           >
             删除
@@ -238,6 +316,14 @@ function fmt(ts: number | null): string {
   display: flex;
   gap: var(--hf-s-xs);
   align-items: center;
+}
+
+/* ---------- 批量操作工具条 ---------- */
+.afs-toolbar {
+  display: flex;
+  gap: var(--hf-s-xs);
+  align-items: center;
+  flex-wrap: wrap;
 }
 
 .afs-input {
