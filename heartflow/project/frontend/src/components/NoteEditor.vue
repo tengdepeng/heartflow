@@ -1,8 +1,8 @@
 <template>
   <Teleport to="body">
     <Transition name="modal">
-      <div v-if="visible" class="modal-overlay" @click.self="cancel">
-        <div class="editor-card" role="dialog" aria-modal="true" aria-label="笔记编辑">
+      <div v-if="visible" class="modal-overlay" :class="{ 'focus-mode': focus }" @click.self="onOverlaySelfClick">
+        <div class="editor-card" :class="{ 'focus-mode': focus }" role="dialog" aria-modal="true" aria-label="笔记编辑">
           <div class="editor-header">
             <input
               ref="titleRef"
@@ -65,6 +65,30 @@
               @click="outlineOn = !outlineOn"
               :title="outlineOn ? '大纲导航：侧栏大纲树（已开启）' : '开启大纲导航：侧栏大纲树'"
             >🗂 大纲</button>
+            <!-- G4 专注/沉浸全屏开关（默认关） -->
+            <button
+              :class="['tool-btn', { active: focus }]"
+              @click="focus = !focus"
+              :title="focus ? '专注模式：全屏沉浸写作，Esc 退出（已开启）' : '开启专注模式：全屏沉浸写作，Esc 退出'"
+            >🔍 专注</button>
+            <!-- G5 待办交互勾选开关（默认关） -->
+            <button
+              :class="['tool-btn', { active: taskCheck }]"
+              @click="taskCheck = !taskCheck"
+              :title="taskCheck ? '待办勾选：预览区任务清单可点击写回正文（已开启）' : '开启待办勾选：预览区任务清单可点击写回正文'"
+            >☑ 待办</button>
+            <!-- G7 块引用内联嵌入开关（默认关） -->
+            <button
+              :class="['tool-btn', { active: blockEmbed }]"
+              @click="blockEmbed = !blockEmbed"
+              :title="blockEmbed ? '块嵌入：预览区 ![[笔记#锚点]] 内联显示块内容（已开启）' : '开启块嵌入：预览区 ![[笔记#锚点]] 内联显示块内容'"
+            >🧩 嵌入</button>
+            <!-- G8 写作目标开关（默认关） -->
+            <button
+              :class="['tool-btn', { active: writeGoal }]"
+              @click="writeGoal = !writeGoal"
+              :title="writeGoal ? '写作目标：字数 / 分钟目标与进度环（已开启）' : '开启写作目标：字数 / 分钟目标与进度环'"
+            >🎯 目标</button>
           </div>
 
           <!-- 正文区：编辑/预览 + 可选大纲侧栏（G3） -->
@@ -99,7 +123,7 @@
               <div
                 v-else
                 class="preview-area"
-                v-html="renderedContent"
+                v-html="previewHtml"
                 @click="onPreviewClick"
               />
             </div>
@@ -182,6 +206,27 @@
             <span class="word-count">
               {{ wordCount }} 字 · {{ charCount }} 字符
             </span>
+            <span v-if="writeGoal" class="goal-wrap">
+              <span class="goal-ring" v-html="goalRingSvg" />
+              <input
+                class="goal-input"
+                type="number"
+                min="1"
+                v-model.number="targetWords"
+                placeholder="字数目标"
+                aria-label="写作字数目标"
+              />
+              <input
+                class="goal-input"
+                type="number"
+                min="1"
+                v-model.number="targetMins"
+                placeholder="分钟目标"
+                aria-label="写作分钟目标"
+              />
+              <span class="goal-stat">{{ wordCount }}/{{ targetWords || 0 }} 字 · {{ elapsedMin }}/{{ targetMins || 0 }} 分</span>
+              <span v-if="goalMet" class="goal-done">🎉 目标达成</span>
+            </span>
             <div class="editor-actions">
               <button class="btn-cancel" @click="cancel">取消</button>
               <button
@@ -195,21 +240,23 @@
             </div>
           </div>
         </div>
+        <button v-if="focus" class="focus-exit" @click="exitFocus" aria-label="退出专注模式">退出专注 · Esc</button>
       </div>
     </Transition>
   </Teleport>
 </template>
 
 <script setup lang="ts">
-import { ref, reactive, watch, computed, nextTick } from 'vue'
+import { ref, reactive, watch, computed, nextTick, onBeforeUnmount } from 'vue'
 import type { Note } from '../types'
 import { SPINE_COLORS } from '../modules/study/types'
 import { renderMarkdown, countWords, countChars } from '../utils/markdown'
 import { useStudy } from '../modules/study'
-import { resolveTargetId, useNoteLinks } from '../modules/study/note-links'
+import { resolveTargetId, useNoteLinks, getBlockContent, splitBlockRef } from '../modules/study/note-links'
 import { useEscapeDismiss } from '../composables/useEscapeDismiss'
 import BacklinksPanel from './BacklinksPanel.vue'
 import { storage } from '../engine/storage'
+import { escapeHtml } from '../utils/html'
 
 const props = defineProps<{
   visible: boolean
@@ -246,7 +293,6 @@ const { getBacklinks, getOutgoingLinks } = useNoteLinks()
 const editorBacklinks = computed(() => props.note ? getBacklinks(props.note.id) : [])
 const editorOutgoing = computed(() => props.note ? getOutgoingLinks(props.note.id) : [])
 
-const renderedContent = computed(() => renderMarkdown(form.content))
 const wordCount = computed(() => countWords(form.content))
 const charCount = computed(() => countChars(form.content))
 
@@ -377,8 +423,210 @@ async function jumpToHeading(node: OutlineNode): Promise<void> {
   ta.scrollTop = Math.max(0, y)
 }
 
-/** 预览区点击内联双链 [[token]] / [[token#块锚点]] → 解析目标并打开 */
+// ============================================================
+// G4 专注/沉浸全屏（默认关，本地持久化 hf:note:focus）
+// 编辑器进入全屏沉浸态：隐去页面 chrome、放大写作区、背景加深模糊；Esc 退出。
+// ============================================================
+const FOCUS_KEY = 'hf:note:focus'
+const focus = ref<boolean>(storage.getKV(FOCUS_KEY, false))
+watch(focus, (v) => {
+  storage.setKV(FOCUS_KEY, v)
+  if (v && editMode.value === 'edit') {
+    nextTick(() => contentRef.value?.focus())
+  }
+})
+
+/** 退出专注态（Esc / 点击背景 / 浮动按钮共用） */
+function exitFocus(): void {
+  focus.value = false
+}
+
+/** 专注态下点击背景：退出专注而非关闭编辑器 */
+function onOverlaySelfClick(): void {
+  if (focus.value) {
+    focus.value = false
+    return
+  }
+  cancel()
+}
+
+// ============================================================
+// G5 待办交互勾选（默认关，本地持久化 hf:note:task-check）
+// 预览区把 - [ ] / - [x] 渲染为可点击 checkbox；点击写回 form.content
+// （笔记正文工作副本），经现有保存流程（@save → Study.handleSave）持久化，
+// 不另造存储。任务行按「源文顺序、跳过围栏代码块」与渲染顺序对齐。
+// ============================================================
+const TASK_CHECK_KEY = 'hf:note:task-check'
+const taskCheck = ref<boolean>(storage.getKV(TASK_CHECK_KEY, false))
+watch(taskCheck, (v) => storage.setKV(TASK_CHECK_KEY, v))
+
+/** 把渲染后的任务清单 checkbox 变为可点击（去掉 disabled，带上源文序号） */
+function decorateTaskCheckboxes(html: string): string {
+  let idx = 0
+  return html.replace(
+    /<li class="task-item( done)?">\s*<input type="checkbox" disabled( checked)?>/g,
+    (_m: string, doneCls: string, checked: string) => {
+      const i = idx++
+      const cls = doneCls ? ' done' : ''
+      const chk = checked ? ' checked' : ''
+      return `<li class="task-item${cls}" data-task-index="${i}"><input type="checkbox" class="task-cb" data-task-index="${i}"${chk}>`
+    },
+  )
+}
+
+/** 按渲染顺序切换第 i 个任务行的勾选状态，写回 form.content */
+function toggleTaskByIndex(i: number): void {
+  const lines = form.content.split('\n')
+  let count = -1
+  let inFence = false
+  for (let li = 0; li < lines.length; li++) {
+    const trimmed = lines[li].trim()
+    if (trimmed.startsWith('```') || trimmed.startsWith('~~~')) {
+      inFence = !inFence
+      continue
+    }
+    if (inFence) continue
+    const m = lines[li].match(/^[-*+]\s+\[([ xX])\]\s/)
+    if (!m) continue
+    count++
+    if (count === i) {
+      const isChecked = m[1].toLowerCase() === 'x'
+      const mark = isChecked ? '[ ]' : '[x]'
+      lines[li] = lines[li].replace(/^([-*+]\s+)\[[ xX]\](\s)/, `$1${mark}$2`)
+      break
+    }
+  }
+  form.content = lines.join('\n')
+}
+
+// ============================================================
+// G7 块引用内联嵌入（默认关，本地持久化 hf:note:block-embed）
+// 解析 ![[noteId#anchor]]，用 note-links 的 getBlockContent 取块内容，
+// 以只读镜像内联渲染（源改即变）。对不含 ![[ 的块复用 renderMarkdown 防递归。
+// ============================================================
+const BLOCK_EMBED_KEY = 'hf:note:block-embed'
+const blockEmbed = ref<boolean>(storage.getKV(BLOCK_EMBED_KEY, false))
+watch(blockEmbed, (v) => storage.setKV(BLOCK_EMBED_KEY, v))
+
+/** 安全渲染嵌入块正文（剥离内层 ![[ 防递归，复用既有 renderMarkdown） */
+function renderEmbedContent(content: string): string {
+  const stripped = content.replace(/!\[\[[^\]]+\]\]/g, '⟦嵌入块⟧')
+  return renderMarkdown(stripped)
+}
+
+/** 将正文中的 ![[token]] 替换为只读内联嵌入块（找不到则降级提示） */
+function transformBlockEmbeds(md: string): string {
+  return md.replace(/!\[\[([^\]]+)\]\]/g, (_m: string, raw: string) => {
+    const token = raw.trim()
+    const { ref, blockId } = splitBlockRef(token)
+    const id = resolveTargetId(ref, study.notes.value)
+    if (!id) {
+      return `<div class="hf-block-embed hf-block-embed--missing">⚠ 未找到引用：${escapeHtml(token)}</div>`
+    }
+    const note = study.notes.value.find((n) => n.id === id)
+    if (!note) {
+      return `<div class="hf-block-embed hf-block-embed--missing">⚠ 引用已失效：${escapeHtml(token)}</div>`
+    }
+    const block = blockId ? getBlockContent(note.content, blockId) : note.content
+    if (!block) {
+      return `<div class="hf-block-embed hf-block-embed--missing">⚠ 块未找到：${escapeHtml(token)}</div>`
+    }
+    const body = renderEmbedContent(block)
+    return (
+      `<div class="hf-block-embed" data-embed-note="${escapeHtml(id)}" data-embed-block="${escapeHtml(blockId || '')}">` +
+      `<div class="hf-block-embed__head">▸ ${escapeHtml(note.title || '未命名笔记')}</div>` +
+      `<div class="hf-block-embed__body">${body}</div></div>`
+    )
+  })
+}
+
+// ============================================================
+// 预览 HTML（G5/G7 增强后的最终产物）
+// ============================================================
+const previewHtml = computed<string>(() => {
+  const md = blockEmbed.value ? transformBlockEmbeds(form.content) : form.content
+  const html = renderMarkdown(md)
+  return taskCheck.value ? decorateTaskCheckboxes(html) : html
+})
+
+// ============================================================
+// G8 写作目标（默认关，本地持久化 hf:note:write-goal）
+// 字数 / 分钟目标 + 进度环，达标提示；纯本地。目标数值另行持久化。
+// ============================================================
+const WRITE_GOAL_KEY = 'hf:note:write-goal'
+const WRITE_GOAL_WORDS_KEY = 'hf:note:write-goal:words'
+const WRITE_GOAL_MINS_KEY = 'hf:note:write-goal:mins'
+const writeGoal = ref<boolean>(storage.getKV(WRITE_GOAL_KEY, false))
+const targetWords = ref<number>(storage.getKV<number>(WRITE_GOAL_WORDS_KEY, 0))
+const targetMins = ref<number>(storage.getKV<number>(WRITE_GOAL_MINS_KEY, 0))
+watch(writeGoal, (v) => storage.setKV(WRITE_GOAL_KEY, v))
+watch(targetWords, (v) => storage.setKV(WRITE_GOAL_WORDS_KEY, Number.isFinite(v) && v >= 0 ? v : 0))
+watch(targetMins, (v) => storage.setKV(WRITE_GOAL_MINS_KEY, Number.isFinite(v) && v >= 0 ? v : 0))
+
+const elapsedSec = ref(0)
+let goalTimer: ReturnType<typeof setInterval> | null = null
+const elapsedMin = computed(() => Math.floor(elapsedSec.value / 60))
+
+function startGoalTimer(): void {
+  stopGoalTimer()
+  if (writeGoal.value && props.visible) {
+    goalTimer = setInterval(() => {
+      elapsedSec.value++
+    }, 1000)
+  }
+}
+function stopGoalTimer(): void {
+  if (goalTimer !== null) {
+    clearInterval(goalTimer)
+    goalTimer = null
+  }
+}
+
+const wordsMet = computed(() => targetWords.value > 0 && wordCount.value >= targetWords.value)
+const minsMet = computed(() => targetMins.value > 0 && elapsedMin.value >= targetMins.value)
+const goalMet = computed(
+  () =>
+    (targetWords.value > 0 || targetMins.value > 0) &&
+    (!targetWords.value || wordsMet.value) &&
+    (!targetMins.value || minsMet.value),
+)
+const goalProgress = computed(() => {
+  if (!targetWords.value || targetWords.value <= 0) return 0
+  return Math.min(1, wordCount.value / targetWords.value)
+})
+const goalRingSvg = computed(() => {
+  const p = goalProgress.value
+  const r = 9
+  const circ = 2 * Math.PI * r
+  const off = circ * (1 - p)
+  return (
+    `<svg width="22" height="22" viewBox="0 0 22 22" class="goal-ring-svg" aria-hidden="true">` +
+    `<circle cx="11" cy="11" r="${r}" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="3"/>` +
+    `<circle cx="11" cy="11" r="${r}" fill="none" stroke-width="3" stroke-linecap="round" ` +
+    `stroke-dasharray="${circ.toFixed(2)}" stroke-dashoffset="${off.toFixed(2)}" transform="rotate(-90 11 11)" style="stroke: var(--accent, #d4a574)"/>` +
+    `</svg>`
+  )
+})
+
+watch([writeGoal, () => props.visible], () => {
+  if (writeGoal.value && props.visible) startGoalTimer()
+  else stopGoalTimer()
+})
+onBeforeUnmount(stopGoalTimer)
+
+/** 预览区点击：G5 待办勾选优先；否则既有内联双链打开 */
 function onPreviewClick(e: MouseEvent) {
+  if (taskCheck.value) {
+    const hit = (e.target as HTMLElement).closest('[data-task-index]')
+    if (hit) {
+      const raw = hit.getAttribute('data-task-index')
+      const i = raw == null ? NaN : Number(raw)
+      if (!Number.isNaN(i)) {
+        toggleTaskByIndex(i)
+        return
+      }
+    }
+  }
   const target = e.target as HTMLElement | null
   const link = target?.closest('.wikilink') as HTMLElement | null
   if (!link) return
@@ -454,6 +702,7 @@ function focusBlockAnchor(blockId: string) {
 watch(() => props.visible, async (v) => {
   if (v) {
     editMode.value = 'edit'
+    elapsedSec.value = 0
     if (props.note) {
       form.title = props.note.title
       form.content = props.note.content
@@ -474,6 +723,8 @@ watch(() => props.visible, async (v) => {
       await nextTick()
       focusBlockAnchor(props.blockId)
     }
+  } else {
+    stopGoalTimer()
   }
 })
 
@@ -483,8 +734,13 @@ function handleKeydown(e: KeyboardEvent) {
     e.preventDefault()
     save()
   }
-  // Escape → 取消
+  // Escape → 专注态优先退出；否则取消
   if (e.key === 'Escape') {
+    if (focus.value) {
+      e.preventDefault()
+      focus.value = false
+      return
+    }
     cancel()
   }
 }
@@ -526,6 +782,7 @@ function cancel() {
 // 现在：编辑器先入栈，双链浮层后入栈 ⇒ 一次 Esc 只关最上层（浮层优先）。
 useEscapeDismiss(() => props.visible, cancel)
 useEscapeDismiss(() => showLinkPicker.value, closeLinkPicker)
+useEscapeDismiss(() => focus.value, exitFocus)
 
 function chipStyle(tag: string) {
   const hash = tag.split('').reduce((acc, c) => acc + c.charCodeAt(0), 0)
@@ -1172,5 +1429,168 @@ function chipStyle(tag: string) {
 @media (max-width: 600px) {
   .editor-body { flex-direction: column; }
   .outline-sidebar { flex-basis: auto; max-width: none; max-height: 30vh; }
+}
+
+/* ---- G4 专注/沉浸全屏 ---- */
+.modal-overlay.focus-mode {
+  background: rgba(0, 0, 0, 0.96);
+  backdrop-filter: blur(14px);
+}
+.editor-card.focus-mode {
+  width: 100vw;
+  max-width: 100vw;
+  max-height: 100vh;
+  height: 100vh;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  background: #0d0d12;
+  overflow: hidden;
+}
+.editor-card.focus-mode .editor-header,
+.editor-card.focus-mode .tag-section,
+.editor-card.focus-mode .editor-tools,
+.editor-card.focus-mode .editor-tabs,
+.editor-card.focus-mode .editor-footer,
+.editor-card.focus-mode .outline-sidebar {
+  display: none;
+}
+.editor-card.focus-mode :deep(.backlinks-panel) {
+  display: none;
+}
+.editor-card.focus-mode .editor-body {
+  flex: 1;
+  min-height: 0;
+  padding: 8vh 0;
+}
+.editor-card.focus-mode .editor-main {
+  max-width: 760px;
+  margin: 0 auto;
+  width: 100%;
+  height: 100%;
+}
+.editor-card.focus-mode .content-area,
+.editor-card.focus-mode .preview-area {
+  height: 100%;
+  min-height: 60vh;
+  max-height: none;
+  border: none;
+  background: transparent;
+  color: rgba(var(--hf-ink-white-rgb), 0.82);
+  font-size: 1.05em;
+  line-height: 1.9;
+  resize: none;
+}
+.focus-exit {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  padding: var(--hf-s-xs) var(--hf-s-lg);
+  border-radius: var(--hf-r-pill, 999px);
+  border: 1px solid var(--glass-border);
+  background: var(--hf-overlay-white-6);
+  color: rgba(var(--hf-ink-white-rgb), 0.85);
+  font-size: var(--hf-f-xs);
+  font-family: inherit;
+  cursor: pointer;
+  transition: background var(--hf-motion-sm), color var(--hf-motion-sm);
+}
+.focus-exit:hover {
+  background: var(--hf-overlay-white-12);
+  color: var(--hf-white);
+}
+
+/* ---- G5 待办交互勾选（预览区可点击 checkbox） ---- */
+.preview-area :deep(.task-item) {
+  cursor: pointer;
+  list-style: none;
+}
+.preview-area :deep(.task-item.done) {
+  opacity: 0.65;
+  text-decoration: line-through;
+  text-decoration-color: rgba(var(--hf-ink-white-rgb), 0.4);
+}
+.preview-area :deep(.task-cb) {
+  margin-right: 6px;
+  vertical-align: middle;
+  cursor: pointer;
+  accent-color: var(--accent, #d4a574);
+}
+
+/* ---- G7 块引用内联嵌入 ---- */
+.preview-area :deep(.hf-block-embed) {
+  margin: 0.6em 0;
+  border-left: 3px solid var(--accent, #d4a574);
+  border-radius: 0 var(--hf-r-sm) var(--hf-r-sm) 0;
+  background: rgba(var(--accent-rgb), 0.06);
+  overflow: hidden;
+}
+.preview-area :deep(.hf-block-embed__head) {
+  padding: var(--hf-s-xs) var(--hf-s-md);
+  font-size: var(--hf-f-xs);
+  letter-spacing: 1px;
+  color: rgba(var(--hf-ink-white-rgb), 0.45);
+  border-bottom: 1px solid var(--glass-border-faint);
+}
+.preview-area :deep(.hf-block-embed__body) {
+  padding: var(--hf-s-sm) var(--hf-s-md);
+  color: rgba(var(--hf-ink-white-rgb), 0.78);
+}
+.preview-area :deep(.hf-block-embed--missing) {
+  margin: 0.6em 0;
+  padding: var(--hf-s-xs) var(--hf-s-md);
+  font-size: var(--hf-f-xs);
+  font-style: italic;
+  color: rgba(var(--hf-ink-white-rgb), 0.4);
+  border-left: 3px solid rgba(var(--hf-ink-white-rgb), 0.2);
+  border-radius: 0 var(--hf-r-sm) var(--hf-r-sm) 0;
+  background: rgba(var(--hf-ink-white-rgb), 0.04);
+}
+
+/* ---- G8 写作目标 ---- */
+.goal-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--hf-s-sm);
+  flex-wrap: wrap;
+}
+.goal-ring {
+  display: inline-flex;
+  width: 22px;
+  height: 22px;
+  line-height: 0;
+}
+.goal-ring-svg {
+  display: block;
+}
+.goal-input {
+  width: 84px;
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border: 1px solid var(--glass-border-faint);
+  border-radius: var(--hf-r-sm);
+  background: transparent;
+  color: rgba(var(--hf-ink-white-rgb), 0.75);
+  font-size: var(--hf-f-xs);
+  font-family: inherit;
+  outline: none;
+  box-sizing: border-box;
+}
+.goal-input:focus {
+  border-color: var(--glass-border);
+}
+.goal-stat {
+  font-size: var(--hf-f-xs);
+  color: var(--text-muted, rgba(var(--text-primary-rgb), 0.44));
+}
+.goal-done {
+  font-size: var(--hf-f-xs);
+  color: var(--accent, #d4a574);
+  font-weight: var(--hf-fw-medium);
+}
+
+@media (max-width: 600px) {
+  .goal-wrap { justify-content: flex-start; }
 }
 </style>
