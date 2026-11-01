@@ -9,11 +9,35 @@ import { computed, onMounted, ref } from 'vue'
 import EmptyState from '../EmptyState.vue'
 import ArticleCollectionPanel from './ArticleCollectionPanel.vue'
 import ArticleReaderPanel from './ArticleReaderPanel.vue'
+import FeedPanel from './FeedPanel.vue'
 import { useArticleShelf } from '../../engine/library/useArticleShelf'
 import * as api from '../../engine/library/api'
+import * as feedApi from '../../engine/feeds/api'
 import type { Article, Collection, SearchHit } from '../../engine/library/types'
 
 const { collections, loading, error, refreshCollections, createCollection } = useArticleShelf()
+
+/**
+ * 二级视图切换（T13-05 · 订阅源）
+ *
+ * `'shelf'` = 书架层（文集网格，既有视图，默认）
+ * `'feeds'` = 订阅源二级视图（FeedPanel）
+ *
+ * ⚠️ 为什么做成**二级视图**而不是阅览殿的新增一级页签：
+ *   订阅产出的文章最终落在同一套文集/收件箱里，它属于「藏书阁」语义；
+ *   且二级视图不需要改 `ReadingHall.vue` 的 tabs 数组与联合类型，改动面最小。
+ */
+const shelfView = ref<'shelf' | 'feeds'>('shelf')
+
+/** 全部订阅源的未读合计（顶部 chip 徽标用） */
+const feedUnread = ref(0)
+
+/** 拉取订阅源未读合计（失败静默 —— 不影响书架层主流程） */
+async function loadFeedUnread(): Promise<void> {
+  const res = await feedApi.listFeeds()
+  if (!res.success || !res.data) return
+  feedUnread.value = res.data.reduce((sum, f) => sum + (f.unreadCount ?? 0), 0)
+}
 
 /** 下钻状态：null = 书架层；有值 = 文集内层 */
 const selectedId = ref<string | null>(null)
@@ -31,6 +55,7 @@ const selected = computed(() => collections.value.find((c) => c.id === selectedI
 onMounted(() => {
   void refreshCollections()
   void loadAllArticles()
+  void loadFeedUnread()
 })
 
 // ───────────────── 新建文集 ─────────────────
@@ -507,8 +532,33 @@ function initials(title: string): string {
 
 <template>
   <section class="asp" aria-label="文章书架">
+    <!-- ========== 二级视图切换条（T13-05 · 书架 ↔ 订阅源） ========== -->
+    <div class="asp-views" role="tablist" aria-label="藏书阁视图">
+      <button
+        class="asp-view-tab"
+        :class="{ on: shelfView === 'shelf' }"
+        type="button"
+        role="tab"
+        :aria-selected="shelfView === 'shelf'"
+        @click="shelfView = 'shelf'"
+      >📚 书架</button>
+      <button
+        class="asp-view-tab"
+        :class="{ on: shelfView === 'feeds' }"
+        type="button"
+        role="tab"
+        :aria-selected="shelfView === 'feeds'"
+        @click="shelfView = 'feeds'"
+      >
+        📡 订阅源<em v-if="feedUnread > 0" class="asp-view-badge">{{ feedUnread }}</em>
+      </button>
+    </div>
+
+    <!-- ========== 订阅源二级视图 ========== -->
+    <FeedPanel v-if="shelfView === 'feeds'" />
+
     <!-- ========== 书架层 ========== -->
-    <template v-if="!selected">
+    <template v-else-if="!selected">
       <!-- 采集入口：粘贴公众号文章 / 网页链接 -->
       <div class="asp-capture">
         <input
@@ -635,8 +685,8 @@ function initials(title: string): string {
 
       <p v-if="error" class="asp-error">{{ error }}</p>
 
-      <!-- 内置容器 -->
-      <div v-if="builtinCollections.length" class="asp-builtin">
+      <!-- 内置容器 + 订阅源入口（PRD §E-1：第三枚 chip 同样可切视图） -->
+      <div v-if="builtinCollections.length || feedUnread > 0" class="asp-builtin">
         <button
           v-for="c in builtinCollections"
           :key="c.id"
@@ -645,6 +695,14 @@ function initials(title: string): string {
           @click="openCollection(c)"
         >
           {{ c.kind === 'inbox' ? '📥 收件箱' : '📚 全部文章' }}
+        </button>
+        <button
+          class="asp-chip asp-chip--feeds"
+          type="button"
+          title="查看订阅源"
+          @click="shelfView = 'feeds'"
+        >
+          📡 订阅源<em v-if="feedUnread > 0">{{ feedUnread }}</em>
         </button>
       </div>
 
@@ -992,6 +1050,60 @@ function initials(title: string): string {
 .asp-chip:hover {
   border-color: rgba(var(--accent-rgb), 0.85);
   color: var(--accent-text);
+}
+
+/* ---------- 二级视图切换条（T13-05） ---------- */
+
+.asp-views {
+  display: flex;
+  align-items: center;
+  gap: var(--hf-s-xs);
+  margin-bottom: var(--hf-s-sm);
+}
+
+.asp-view-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--hf-s-xxs);
+  border: 1px solid transparent;
+  background: transparent;
+  color: rgba(var(--accent-text-rgb), 0.7);
+  font-size: var(--hf-f-sm);
+  font-family: inherit;
+  padding: var(--hf-s-xxs) var(--hf-s-sm);
+  border-radius: var(--hf-r-sm);
+  cursor: pointer;
+}
+
+.asp-view-tab:hover {
+  color: var(--accent-text);
+}
+
+/* 选中态：实线描边 + 主色文字（与既有 asp-chip 的虚线描边区分） */
+.asp-view-tab.on {
+  border-color: rgba(var(--accent-rgb), 0.55);
+  background: rgba(var(--accent-rgb), 0.08);
+  color: var(--accent-text);
+}
+
+/* 未读徽标 */
+.asp-view-badge {
+  font-style: normal;
+  font-size: var(--hf-f-xs);
+  min-width: 1.4em;
+  padding: 0 0.35em;
+  border-radius: 999px;
+  background: rgba(var(--accent-rgb), 0.22);
+  color: var(--accent-text);
+  text-align: center;
+}
+
+/* 订阅源 chip 的徽标 */
+.asp-chip--feeds em {
+  font-style: normal;
+  margin-left: 0.35em;
+  font-size: var(--hf-f-xs);
+  opacity: 0.8;
 }
 
 .asp-create {
