@@ -54,11 +54,11 @@ describe('publishSharedSnapshot', () => {
     expect(invokeFn).not.toHaveBeenCalled()
   })
 
-  it('桌面端 invoke 成功返回 success 并透传 snapshot', async () => {
+  it('桌面端 invoke 成功返回 success 并透传 payload（对齐 Rust set_share_payload）', async () => {
     const snapshot = '{"format":"hf-snapshot/v1"}'
     const res = await publishStable(snapshot)
     expect(res.success).toBe(true)
-    expect(invokeFn).toHaveBeenCalledWith('cmd_lan_set_shared_snapshot', { snapshot })
+    expect(invokeFn).toHaveBeenCalledWith('set_share_payload', { payload: snapshot })
   })
 
   it('桌面端 invoke 抛错降级为 failure（带错误信息）', async () => {

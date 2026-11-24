@@ -186,12 +186,15 @@ describe('CrossDevicePanel · 局域网接续（B1.4）', () => {
     await push.trigger('click')
     await new Promise(r => setTimeout(r, 0))
     await wrapper.vm.$nextTick()
-    expect(createLanTransportAdapter).toHaveBeenCalledWith({ peerUrl: 'http://192.168.1.20:54321' })
+    expect(createLanTransportAdapter).toHaveBeenCalledWith({
+      peerUrl: 'http://192.168.1.20:54321',
+      token: '',
+    })
     expect(setTransportAdapter).toHaveBeenCalled()
     expect(exportSnapshot).toHaveBeenCalled()
   })
 
-  it('点击本机开启接收 → 把本机 LAN IP 作 bind_host 传给后端桥接', async () => {
+  it('点击本机开启接收 → 把端口/LAN 地址/会话 token 传给配对服务桥接', async () => {
     vi.mocked(startLanSnapshotServer).mockResolvedValue({ success: true })
     const wrapper = mount(CrossDevicePanel)
     await enableLan(wrapper)
@@ -199,7 +202,8 @@ describe('CrossDevicePanel · 局域网接续（B1.4）', () => {
     await recv.trigger('click')
     await new Promise(r => setTimeout(r, 0))
     await wrapper.vm.$nextTick()
-    expect(startLanSnapshotServer).toHaveBeenCalledWith(54321, '127.0.0.1')
+    // 第 3 参数为 ensureActiveSessionToken() 生成的会话 token，与 QR 内嵌 token 同源
+    expect(startLanSnapshotServer).toHaveBeenCalledWith(54321, '127.0.0.1', expect.any(String))
   })
 
   it('点击从对端拉取 → 经后端桥接取回 incoming 快照并接续本机', async () => {

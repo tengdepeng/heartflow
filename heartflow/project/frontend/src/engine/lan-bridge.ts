@@ -2,17 +2,16 @@
 // 局域网接续 · 后端桥接（B1.4）
 // 仅桌面端：在本机启动一个仅绑定 localhost / 私有网段的临时 HTTP 服务，
 // 供对端经局域网拉取/推送快照（守宪法第1条本地私有）。
-// 独立成文件以避免改动并行会话占用的 tauri-bridge.ts；后端命令
-// （cmd_lan_snapshot_serve / cmd_lan_snapshot_stop / cmd_lan_set_shared_snapshot /
-//  cmd_lan_take_incoming_snapshot）尚未实现时，safeInvoke 返回 error，由前端 UI 提示，
-// 不影响其它功能。
+// 独立成文件以避免改动并行会话占用的 tauri-bridge.ts；桥接 Rust 已注册的
+// pairing 命令（start_pairing_server / stop_pairing_server / set_share_payload）
+// 并通过 snapshot-incoming 事件接收对端推送，桌面端开箱即用。
 //
 // 跨设备闭环（入站模型）：
-//  - 接收端「本机开启接收」：startLanSnapshotServer(port, bindHost) 把本机 LAN IP 作 bind_host，
-//    使对端能推送进来（默认 127.0.0.1 仅本机可达）。
+//  - 接收端「本机开启接收」：startLanSnapshotServer(port, bindHost, token) 以非回环
+//    bindHost 推导 bind_lan=true，使对端能推送进来（默认 127.0.0.1 仅本机可达）。
 //  - 发送端「推送到对端」：由 CrossDevicePanel 经 createLanTransportAdapter 把快照 PUT 到对端
-//    /snapshot（对端 incoming）。
-//  - 接收端「从对端拉取」：importIncomingSnapshot() 取回对端推送进本机 incoming 的快照并接续。
+//    /snapshot（携带 x-hf-pair-token）。
+//  - 接收端「从对端拉取」：Rust emit snapshot-incoming → 前端监听缓存 → importIncomingSnapshot 接续。
 // ============================================================
 
 import { hasCapability } from '../utils/platform'
@@ -54,18 +53,59 @@ async function safeInvoke<T>(cmd: string, args?: Record<string, unknown>): Promi
   }
 }
 
+// ---- snapshot-incoming 事件接收（对端 PUT /snapshot 后由 Rust emit）----
+// Rust touchpoints.rs 收到快照后只 emit("snapshot-incoming", body)，不落盘；
+// 前端在此注册一次监听并缓存载荷，由 takeIncomingSnapshot() 一次性消费。
+let incomingSnapshot: string | null = null
+let _incomingListenerRegistered = false
+
+type ListenFn = typeof import('@tauri-apps/api/event').listen
+let _listen: ListenFn | null = null
+let _listenInitialized = false
+
+/** 懒加载 Tauri 事件 listen（与 getInvoke 同构，避免非 Tauri 环境顶层导入崩） */
+async function getListener(): Promise<ListenFn | null> {
+  if (_listenInitialized) return _listen
+  _listenInitialized = true
+  try {
+    const mod = await import('@tauri-apps/api/event')
+    _listen = mod.listen
+  } catch {
+    _listen = null
+  }
+  return _listen
+}
+
+/** 确保 snapshot-incoming 监听已注册（幂等，仅 Tauri 环境） */
+async function ensureIncomingListener(): Promise<void> {
+  if (_incomingListenerRegistered || !hasCapability('tauriApi')) return
+  const listen = await getListener()
+  if (!listen) return
+  try {
+    await listen<string>('snapshot-incoming', (e) => {
+      incomingSnapshot = e.payload as string
+    })
+    _incomingListenerRegistered = true
+  } catch {
+    // 注册失败不阻断，下次仍可重试
+  }
+}
+
 /** 在本机指定端口开启局域网快照接收服务（仅本地边界绑定） */
 export async function startLanSnapshotServer(
   port: number,
   bindHost?: string,
+  token = '',
 ): Promise<CommandResult<void>> {
   if (!hasCapability('tauriApi')) {
     return { success: false, error: '局域网接续在移动端不可用' }
   }
-  // bindHost 透传至后端；后端 is_local_bind_host 守门，仅放行 localhost / 私有网段 /
-  // .local/.lan/.home，公网/0.0.0.0 一律拒绝（fail-closed，绝不监听全部网卡）。
-  // 不传则后端默认 127.0.0.1（仅本机可达，用于同机调试）。
-  return safeInvoke<void>('cmd_lan_snapshot_serve', { port, bindHost })
+  // bind_lan：仅当显式指定非回环地址时为 true（绑 0.0.0.0 供局域网配对）；
+  // 不传 / 127.0.0.1 / localhost / ::1 一律仅绑本机。token 必填且非空——
+  // Rust 侧 auth_guard 对空 token 拒绝全部请求（fail-closed）。
+  const host = (bindHost ?? '').trim().toLowerCase()
+  const bindLan = !!bindHost && !['127.0.0.1', 'localhost', '::1'].includes(host)
+  return safeInvoke<void>('start_pairing_server', { port, bind_lan: bindLan, token })
 }
 
 /** 关闭本机局域网快照接收服务 */
@@ -73,15 +113,22 @@ export async function stopLanSnapshotServer(): Promise<CommandResult<void>> {
   if (!hasCapability('tauriApi')) {
     return { success: true }
   }
-  return safeInvoke<void>('cmd_lan_snapshot_stop')
+  return safeInvoke<void>('stop_pairing_server')
 }
 
-/** 取回对端经局域网推送进本机 incoming 的快照（原始 JSON 字符串；无则 null） */
+/** 取回对端经局域网推送进本机 incoming 的快照（一次性消费；无则 failure） */
 export async function takeIncomingSnapshot(): Promise<CommandResult<string | null>> {
   if (!hasCapability('tauriApi')) {
     return { success: false, error: '局域网接续在移动端不可用' }
   }
-  return safeInvoke<string | null>('cmd_lan_take_incoming_snapshot')
+  await ensureIncomingListener()
+  const value = incomingSnapshot
+  if (value === null) {
+    return { success: false, error: '没有待接续的快照（对端尚未推送）' }
+  }
+  // 一次性消费：取回后立即清空，避免重复导入覆盖本机新数据
+  incomingSnapshot = null
+  return { success: true, data: value }
 }
 
 /**
@@ -118,13 +165,12 @@ export async function importIncomingSnapshot(): Promise<CommandResult<boolean>> 
 
 /**
  * 本机发布一份待对端「扫码拉取」的快照（写入后端 shared，供对端经 GET /snapshot 取得）。
- * 用于「扫码即配对」：源端把完整 SnapshotBlob JSON 发布到本机 LAN 服务，
+ * 用于「扫码即配对」：源端把完整 SnapshotBlob JSON 发布到本机 pairing 服务，
  * 目标端扫码得到本机 URL 后直接 GET /snapshot 拉取并导入，全程零手动填 IP。
- * 后端命令未实现时 safeInvoke 返回 error，由 UI 提示，不影响其它功能。
  */
 export async function publishSharedSnapshot(snapshotJson: string): Promise<CommandResult<void>> {
   if (!hasCapability('tauriApi')) {
     return { success: false, error: '局域网接续在移动端不可用' }
   }
-  return safeInvoke<void>('cmd_lan_set_shared_snapshot', { snapshot: snapshotJson })
+  return safeInvoke<void>('set_share_payload', { payload: snapshotJson })
 }

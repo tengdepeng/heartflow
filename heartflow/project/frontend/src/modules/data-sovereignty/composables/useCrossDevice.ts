@@ -326,12 +326,13 @@ export function useCrossDevice() {
    * 目标端：经 LAN 二维码 URL 拉取并导入源端快照（GET 对端 /snapshot）。
    * 守宪法第1条：URL 必须是本地边界地址，否则拒绝。
    */
-  async function receiveFromLanUrl(url: string): Promise<{ success: boolean; error?: string }> {
+  async function receiveFromLanUrl(url: string, token?: string): Promise<{ success: boolean; error?: string }> {
     if (!isLocalBoundaryUrl(url)) {
       return { success: false, error: '拒绝非本地地址（违反宪法第1条本地私有）' }
     }
     try {
-      const adapter = createLanTransportAdapter({ peerUrl: url })
+      // token 来自扫码载荷，透传给 LAN 适配器作为 x-hf-pair-token 头（Rust 配对服务强制鉴权）
+      const adapter = createLanTransportAdapter({ peerUrl: url, token })
       // adapter.import 会 GET 对端 /snapshot 并导入；传入占位 blob 仅用于格式门控
       await adapter.import({
         format: SNAPSHOT_FORMAT,

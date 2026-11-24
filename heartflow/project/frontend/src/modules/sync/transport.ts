@@ -75,6 +75,8 @@ export function createLocalSnapshotAdapter(): TransportAdapter {
 export interface LanAdapterOptions {
   /** 对等节点接收/提供快照的本地 URL，如 http://192.168.1.20:54321 */
   peerUrl: string
+  /** 配对凭据：Rust pairing 服务强制 x-hf-pair-token 头，空 token 拒绝全部请求 */
+  token?: string
 }
 
 /**
@@ -124,7 +126,10 @@ export function createLanTransportAdapter(opts: LanAdapterOptions): TransportAda
       const blob = await createLocalSnapshotAdapter().export()
       const res = await fetch(`${base}/snapshot`, {
         method: 'PUT',
-        headers: { 'content-type': 'application/json' },
+        headers: {
+          'content-type': 'application/json',
+          'x-hf-pair-token': opts.token ?? '',
+        },
         body: JSON.stringify(blob),
       })
       if (!res.ok) throw new Error(`局域网发送快照失败：${res.status}`)
@@ -137,7 +142,10 @@ export function createLanTransportAdapter(opts: LanAdapterOptions): TransportAda
       if (blob.format !== SNAPSHOT_FORMAT) {
         throw new Error(`不支持的快照格式：${String(blob.format)}`)
       }
-      const res = await fetch(`${base}/snapshot`, { method: 'GET' })
+      const res = await fetch(`${base}/snapshot`, {
+        method: 'GET',
+        headers: { 'x-hf-pair-token': opts.token ?? '' },
+      })
       if (!res.ok) throw new Error(`局域网接收快照失败：${res.status}`)
       const remote = (await res.json()) as SnapshotBlob
       if (remote.format !== SNAPSHOT_FORMAT) {

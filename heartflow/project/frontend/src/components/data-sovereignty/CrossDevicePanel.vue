@@ -335,13 +335,31 @@ function isLanBindReady(): boolean {
   )
 }
 
+// 确保存在活跃接续会话以取得配对 token：启动 LAN 服务的 token 与 QR 内嵌 token
+// 必须同源，否则对端扫码后拿到的凭据无法通过 Rust 配对服务鉴权。
+function ensureActiveSessionToken(): string {
+  if (!activeSession.value) {
+    cd.createSession(
+      currentRoom.value.trim() || 'home-space',
+      currentRoute.value.trim() || '/home-space',
+    )
+    pairError.value = ''
+    tickRemaining()
+    if (timer) clearInterval(timer)
+    timer = window.setInterval(tickRemaining, 1000)
+  }
+  return activeSession.value?.token ?? ''
+}
+
 async function startLanReceive() {
   lanStatus.value = ''
   if (!isLanBindReady()) {
     lanStatus.value = '请先启用并填写合法的本机接收地址（LAN IP，如 192.168.1.30）'
     return
   }
-  const res = await startLanSnapshotServer(LAN_PORT, localBindHost.value.trim())
+  // 启动服务的 token 必须与后续发布的 QR 内嵌 token 一致
+  const token = ensureActiveSessionToken()
+  const res = await startLanSnapshotServer(LAN_PORT, localBindHost.value.trim(), token)
   if (res.success) {
     lanServing.value = true
     lanStatus.value = `本机已在 ${localBindHost.value.trim()}:${LAN_PORT} 开启接收，等待对端推送`
@@ -357,7 +375,10 @@ async function exportLan() {
     return
   }
   try {
-    setTransportAdapter(createLanTransportAdapter({ peerUrl: peerUrl.value.trim() }))
+    setTransportAdapter(createLanTransportAdapter({
+      peerUrl: peerUrl.value.trim(),
+      token: activeSession.value?.token ?? '',
+    }))
     const blob = await exportSnapshot()
     if (!blob) {
       lanStatus.value = '推送失败：未配置传输通道'
@@ -396,7 +417,9 @@ async function generateLanQr() {
     return
   }
   try {
-    const serve = await startLanSnapshotServer(LAN_PORT, localBindHost.value.trim())
+    // 与「本机开启接收」同源：若尚无会话先建一个，服务 token = QR 内嵌 token
+    const token = ensureActiveSessionToken()
+    const serve = await startLanSnapshotServer(LAN_PORT, localBindHost.value.trim(), token)
     if (!serve.success) {
       lanQrStatus.value = '开启局域网服务失败：' + (serve.error ?? '未知错误')
       return
@@ -425,7 +448,7 @@ async function onScanDetected(text: string) {
     return
   }
   try {
-    const res = await cd.receiveFromLanUrl(parsed.url)
+    const res = await cd.receiveFromLanUrl(parsed.url, parsed.token)
     if (res.success) {
       lanQrStatus.value = '已从对端拉取并接续本机'
     } else {
