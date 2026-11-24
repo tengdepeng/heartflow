@@ -178,3 +178,10 @@ vitest-full.json
 # 不应进入 git, 也防止误 git add -A 把几百个审计文件卷进去。
 /audit/
 /project/frontend/audit/
+
+# ---- 2026-11-25: 上一批遗漏的零散 QA 验证产物（留盘不入库） ----
+# dump 脚本 2 + qa-probes 探针 2 + shots-walkthrough 窄屏截图 8
+/project/frontend/_dump-bundle.mjs
+/project/frontend/dump-entry.mjs
+/project/frontend/scripts/qa-probes/
+/project/frontend/scripts/shots-walkthrough/qa-narrow-*.png
