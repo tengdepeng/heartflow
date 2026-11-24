@@ -76,8 +76,12 @@ async function getListener(): Promise<ListenFn | null> {
   return _listen
 }
 
-/** 确保 snapshot-incoming 监听已注册（幂等，仅 Tauri 环境） */
-async function ensureIncomingListener(): Promise<void> {
+/**
+ * 确保 snapshot-incoming 监听已注册（幂等，仅 Tauri 环境）。
+ * 导出供开服路径在 invoke 之前预注册：Rust 收到 PUT 当刻即 emit 且不缓存事件，
+ * Tauri 事件不缓冲——若等用户点「拉取」才注册，emit 已发生、快照丢失（R1 竞态）。
+ */
+export async function ensureIncomingListener(): Promise<void> {
   if (_incomingListenerRegistered || !hasCapability('tauriApi')) return
   const listen = await getListener()
   if (!listen) return
@@ -100,6 +104,10 @@ export async function startLanSnapshotServer(
   if (!hasCapability('tauriApi')) {
     return { success: false, error: '局域网接续在移动端不可用' }
   }
+  // R1：必须在开服前完成监听注册。Rust 收到对端 PUT 当刻就 emit("snapshot-incoming")，
+  // 且 Tauri 事件不缓冲；若等用户点「从对端拉取」才注册，事件早已丢失。
+  // ensureIncomingListener 幂等，重复开服不会重复注册。
+  await ensureIncomingListener()
   // bind_lan：仅当显式指定非回环地址时为 true（绑 0.0.0.0 供局域网配对）；
   // 不传 / 127.0.0.1 / localhost / ::1 一律仅绑本机。token 必填且非空——
   // Rust 侧 auth_guard 对空 token 拒绝全部请求（fail-closed）。

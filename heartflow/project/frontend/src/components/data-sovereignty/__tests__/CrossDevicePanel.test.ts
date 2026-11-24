@@ -9,7 +9,12 @@ import {
   setTransportAdapter,
 } from '../../../modules/sync'
 import type { TransportAdapter } from '../../../modules/sync'
-import { startLanSnapshotServer, importIncomingSnapshot } from '../../../engine/lan-bridge'
+import {
+  startLanSnapshotServer,
+  stopLanSnapshotServer,
+  importIncomingSnapshot,
+  publishSharedSnapshot,
+} from '../../../engine/lan-bridge'
 
 // 用内联 vi.fn() 工厂模拟 sync 传输抽象层；test 直接 import 同一模块，
 // 拿到的就是组件所用的同一个 mock 实例，断言 toHaveBeenCalled 可靠。
@@ -29,6 +34,7 @@ vi.mock('../../../engine/lan-bridge', () => ({
   startLanSnapshotServer: vi.fn(),
   stopLanSnapshotServer: vi.fn(),
   importIncomingSnapshot: vi.fn(),
+  publishSharedSnapshot: vi.fn(),
 }))
 
 beforeEach(() => {
@@ -46,6 +52,12 @@ beforeEach(() => {
   vi.mocked(createLanTransportAdapter).mockReturnValue({ kind: 'network' } as TransportAdapter)
   vi.mocked(importIncomingSnapshot).mockReset()
   vi.mocked(importIncomingSnapshot).mockResolvedValue({ success: true, data: true })
+  vi.mocked(startLanSnapshotServer).mockReset()
+  vi.mocked(startLanSnapshotServer).mockResolvedValue({ success: true })
+  vi.mocked(stopLanSnapshotServer).mockReset()
+  vi.mocked(stopLanSnapshotServer).mockResolvedValue({ success: true })
+  vi.mocked(publishSharedSnapshot).mockReset()
+  vi.mocked(publishSharedSnapshot).mockResolvedValue({ success: true })
 })
 
 // 直接驱动公开响应式状态：jsdom 中禁用按钮不派发 click 事件，
@@ -221,5 +233,60 @@ describe('CrossDevicePanel · 局域网接续（B1.4）', () => {
     await wrapper.vm.$nextTick()
     expect(importIncomingSnapshot).toHaveBeenCalled()
     expect(wrapper.text()).toContain('已从对端拉取并接续本机')
+  })
+})
+
+describe('CrossDevicePanel · 扫码即配对 token 闭环', () => {
+  it('generateLanQr：发布合法快照，开服 token 与 QR 内嵌 token 同源', async () => {
+    vi.mocked(createLocalSnapshotAdapter).mockReturnValue({
+      kind: 'local',
+      export: vi.fn(async () => ({
+        format: 'hf-snapshot/v1',
+        exportedAt: '',
+        schema: {},
+      })),
+    } as unknown as TransportAdapter)
+    const wrapper = mount(CrossDevicePanel)
+    const vm = wrapper.vm as any
+    vm.localBindHost = '192.168.1.30'
+    await vm.$nextTick()
+
+    await vm.generateLanQr()
+    await vm.$nextTick()
+
+    // 快照已发布
+    expect(publishSharedSnapshot).toHaveBeenCalledTimes(1)
+    const published = JSON.parse(vi.mocked(publishSharedSnapshot).mock.calls[0][0])
+    expect(published.format).toBe('hf-snapshot/v1')
+    // 开服 token 与 QR 内嵌 token 来自同一活跃会话（同源）——R1 鉴权闭环前提
+    expect(startLanSnapshotServer).toHaveBeenCalledWith(
+      54321, '192.168.1.30', expect.any(String),
+    )
+    const servedToken = vi.mocked(startLanSnapshotServer).mock.calls[0][2]
+    const qr = JSON.parse(vm.lanQrData)
+    expect(qr.token).toBe(servedToken)
+  })
+
+  it('onScanDetected：把 QR 内嵌 token 透传给适配器（x-hf-pair-token 闭环）', async () => {
+    vi.mocked(createLanTransportAdapter).mockReturnValue({
+      kind: 'network',
+      import: vi.fn(async () => {}),
+    } as unknown as TransportAdapter)
+    const wrapper = mount(CrossDevicePanel)
+    const vm = wrapper.vm as any
+    const qrText = JSON.stringify({
+      type: 'heartflow-lan',
+      url: 'http://192.168.1.20:54321',
+      token: 'SCAN-TOKEN',
+      version: 1,
+    })
+
+    await vm.onScanDetected(qrText)
+    await vm.$nextTick()
+
+    expect(createLanTransportAdapter).toHaveBeenCalledWith({
+      peerUrl: 'http://192.168.1.20:54321',
+      token: 'SCAN-TOKEN',
+    })
   })
 })

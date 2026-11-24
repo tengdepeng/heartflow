@@ -129,6 +129,16 @@ describe('LAN 接收 · receiveFromLanUrl', () => {
     )
   })
 
+  it('携带 token 时把 token 透传给适配器（配对鉴权头闭环）', async () => {
+    const cd = useCrossDevice()
+    const res = await cd.receiveFromLanUrl('http://192.168.1.20:54321', 'TOK-1234')
+    expect(res.success).toBe(true)
+    expect(createLanTransportAdapter).toHaveBeenCalledWith({
+      peerUrl: 'http://192.168.1.20:54321',
+      token: 'TOK-1234',
+    })
+  })
+
   it('公网 URL 在入口被拒绝，绝不创建适配器（fail-closed）', async () => {
     const cd = useCrossDevice()
     const res = await cd.receiveFromLanUrl('http://8.8.8.8:54321')

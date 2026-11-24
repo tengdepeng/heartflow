@@ -43,16 +43,25 @@ describe('B1.4 局域网边界传输适配器', () => {
     expect(isLocalBoundaryUrl('http://fe80::1:54321')).toBe(false)
   })
 
-  it('export() 推送快照到本地 peer（PUT）', async () => {
+  it('export() 推送快照到本地 peer（PUT）且携带配对鉴权头', async () => {
     const fetchMock = vi.fn().mockResolvedValue({ ok: true, status: 200 })
     vi.stubGlobal('fetch', fetchMock)
 
-    const adapter = createLanTransportAdapter({ peerUrl: 'http://192.168.1.20:54321' })
+    const adapter = createLanTransportAdapter({
+      peerUrl: 'http://192.168.1.20:54321',
+      token: 'ABC123',
+    })
     const blob = await adapter.export()
     expect(blob.format).toBe('hf-snapshot/v1')
     expect(fetchMock).toHaveBeenCalledWith(
       'http://192.168.1.20:54321/snapshot',
-      expect.objectContaining({ method: 'PUT' }),
+      expect.objectContaining({
+        method: 'PUT',
+        headers: {
+          'content-type': 'application/json',
+          'x-hf-pair-token': 'ABC123',
+        },
+      }),
     )
   })
 
@@ -65,18 +74,24 @@ describe('B1.4 局域网边界传输适配器', () => {
     expect(fetchMock).not.toHaveBeenCalled()
   })
 
-  it('import() 从本地 peer 拉取快照并导入本机', async () => {
+  it('import() 从本地 peer 拉取快照并导入本机，且携带配对鉴权头', async () => {
     const remote = { format: 'hf-snapshot/v1', exportedAt: '', schema: { kvStore: {} } }
     const fetchMock = vi.fn().mockResolvedValue({
       ok: true, status: 200, json: async () => remote,
     })
     vi.stubGlobal('fetch', fetchMock)
 
-    const adapter = createLanTransportAdapter({ peerUrl: 'http://192.168.1.20:54321' })
+    const adapter = createLanTransportAdapter({
+      peerUrl: 'http://192.168.1.20:54321',
+      token: 'ABC123',
+    })
     await adapter.import({ format: 'hf-snapshot/v1', exportedAt: '', schema: {} })
     expect(fetchMock).toHaveBeenCalledWith(
       'http://192.168.1.20:54321/snapshot',
-      expect.objectContaining({ method: 'GET' }),
+      expect.objectContaining({
+        method: 'GET',
+        headers: { 'x-hf-pair-token': 'ABC123' },
+      }),
     )
     expect(h.importAllData).toHaveBeenCalledWith(remote.schema)
   })
