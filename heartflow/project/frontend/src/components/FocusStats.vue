@@ -103,8 +103,11 @@ const progressPercent = computed(() => Math.round(Math.max(0, Math.min(1, props.
 
 .stat-label {
   font-size: var(--hf-f-xs);
-  opacity: 0.68;
+  /* W2 第48批：原 opacity:0.68 × 继承色 0.56 ⇒ 有效 α≈0.38（深 3.58 / 浅 2.31）。
+     去容器弱化，改元素级语义色：深底提亮、浅底深墨，浅底覆写只改本组件。 */
+  color: var(--w2-fs-statlabel-fg, rgba(var(--hf-ink-white-rgb), 0.8));
 }
+[data-bg="light"] .stat-label { --w2-fs-statlabel-fg: rgba(31, 27, 22, 0.85); }
 
 .stat-copy--progress {
   min-width: 56px;

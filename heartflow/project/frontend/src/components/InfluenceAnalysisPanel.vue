@@ -274,9 +274,9 @@ const healthRing = computed(() => {
 .iap-rank-head { display: flex; align-items: center; gap: var(--hf-s-sm); }
 .iap-rank-head b { font-size: var(--hf-f-xs); color: var(--text-high, rgba(232, 224, 216, 0.88)); font-weight: var(--hf-fw-medium); }
 .iap-rank-trend { font-size: var(--hf-f-micro); padding: var(--hf-s-xxs) var(--hf-s-xs); border-radius: var(--hf-r-xs); }
-.iap-rank-trend.is-rising { background: rgba(138,154,122,0.18); color: #8a9a7a; }
-.iap-rank-trend.is-declining { background: rgba(196,106,90,0.16); color: #c46a5a; }
-.iap-rank-trend.is-stable { background: rgba(138,154,168,0.14); color: #8a9aa8; }
+.iap-rank-trend.is-rising { background: rgba(138,154,122,0.18); color: #a8b898; }
+.iap-rank-trend.is-declining { background: rgba(196,106,90,0.16); color: #e08a78; }
+.iap-rank-trend.is-stable { background: rgba(138,154,168,0.14); color: #a8b8c6; }
 .iap-rank-score { margin-left: auto; font-size: var(--hf-f-base); font-weight: var(--hf-fw-medium); color: #ecd6b5; font-variant-numeric: tabular-nums; }
 .iap-rank-bar { height: 5px; border-radius: var(--hf-r-pill); background: rgba(255,255,255,0.05); overflow: hidden; }
 .iap-rank-bar i { display: block; height: 100%; border-radius: var(--hf-r-pill); background: linear-gradient(90deg, rgba(138,154,122,0.5), #8a9a7a); }

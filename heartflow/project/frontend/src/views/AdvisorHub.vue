@@ -469,11 +469,11 @@ const AFFINITY_BG = [
   'rgba(220,180,60,0.3)',
 ]
 const AFFINITY_TEXT = [
-  'rgba(255,255,255,0.35)',
-  'rgba(255,255,255,0.45)',
-  'rgba(255,255,255,0.55)',
-  'rgba(200,180,255,0.75)',
-  'rgba(255,220,120,0.85)',
+  'rgba(255,255,255,0.78)',
+  'rgba(255,255,255,0.84)',
+  'rgba(255,255,255,0.9)',
+  'rgba(200,180,255,0.85)',
+  'rgba(255,220,120,0.9)',
   'rgba(255,200,80,1)',
 ]
 function affinityTierLabel(id: string): string {
@@ -482,7 +482,7 @@ function affinityTierLabel(id: string): string {
 function affinityTierStyle(id: string): Record<string, string> {
   const tier = advisor.getAffinityTier(id)
   const idx = tier?.index ?? 0
-  return { background: AFFINITY_BG[idx] ?? AFFINITY_BG[0], color: AFFINITY_TEXT[idx] ?? AFFINITY_TEXT[0] }
+  return { background: AFFINITY_BG[idx] ?? AFFINITY_BG[0], '--a-affinity-tier-src': AFFINITY_TEXT[idx] ?? AFFINITY_TEXT[0] }
 }
 
 // ---- 创建 / 编辑 / 沉睡 / 删除（全部走真实档案层） ----
@@ -845,6 +845,7 @@ function onStickyPin(id: string) {
   border-radius: var(--hf-r-md);
   font-size: var(--hf-f-micro);
   font-weight: var(--hf-fw-medium);
+  color: var(--w2-a-tier-fg, var(--a-affinity-tier-src, rgba(255,255,255,0.78)));
   pointer-events: none;
 }
 
@@ -1434,6 +1435,6 @@ function onStickyPin(id: string) {
 [data-bg="light"] .a-personality { --w2-a-personality-fg: rgba(32, 20, 123, 0.9); }
 [data-bg="light"] .ah-aura-desc { --w2-ah-aura-desc-fg: rgba(var(--accent-text-rgb), 0.38); } /* W2 第39批锁原值 */
 
-/* W2 第十批-C（补）：白色继承文本在浅底不可读，浅底改深墨 */
-[data-bg="light"] .a-affinity-tier { color: var(--text-secondary); }
+/* W2 第48批：内联只传 --a-affinity-tier-src，浅底在此改语义键；原 color 覆写被内联压过故失效 */
+[data-bg="light"] .a-affinity-tier { --w2-a-tier-fg: rgba(32, 20, 123, 0.92); }
 </style>

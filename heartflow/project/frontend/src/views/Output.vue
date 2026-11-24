@@ -871,4 +871,5 @@ function truncateContent(text: string, maxLen: number): string {
 [data-bg="light"] .stats-panel .stat-pct { color: rgba(var(--hf-white-rgb), 0.75); } /* 1.16→9.90 */
 [data-bg="light"] .stats-panel .stat-label { color: rgba(var(--hf-white-rgb), 0.75); } /* 1.02→9.90（附带修复） */
 [data-bg="light"] .st-btn-export { color: rgba(var(--hf-white-rgb), 0.75); } /* 1.16→9.90 */
+[data-bg="light"] .overview-num { color: rgba(var(--hf-white-rgb), 0.8); } /* 深卡浅底 1.16→~9.9；深底零变化 */
 </style>

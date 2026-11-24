@@ -1743,7 +1743,7 @@ function tierLabel(t: PluginTier): string {
 .pm-doc-row.pm-doc-head {
   font-size: var(--hf-f-xs);
   font-weight: var(--hf-fw-semibold);
-  color: rgba(200, 180, 150, 0.55);
+  color: rgba(200, 180, 150, 0.82);
   text-transform: uppercase;
   letter-spacing: 0.05em;
   background: rgba(237, 224, 212, 0.04);

@@ -107,7 +107,7 @@
 .overview-num {
   font-size: var(--hf-f-lg);
   font-weight: var(--hf-fw-medium);
-  color: var(--accent);
+  color: var(--accent-text, var(--accent));
   line-height: 1.2;
 }
 
