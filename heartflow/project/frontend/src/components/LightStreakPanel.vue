@@ -152,7 +152,7 @@ const heatmapMonthLabel = computed(() => {
 }
 .section-note {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--hf-ink-white-rgb), 0.35);
+  color: rgba(var(--hf-ink-white-rgb), 0.72);
 }
 
 /* ---- 统计卡 ---- */
@@ -237,7 +237,7 @@ const heatmapMonthLabel = computed(() => {
   gap: var(--hf-s-xs);
   margin-top: var(--hf-s-xs);
   font-size: var(--hf-f-micro);
-  color: rgba(var(--hf-ink-white-rgb), 0.3);
+  color: rgba(var(--hf-ink-white-rgb), 0.72);
 }
 .ls-legend-dots {
   display: flex;
@@ -323,6 +323,9 @@ const heatmapMonthLabel = computed(() => {
 /* W2 第十批-C：浅底对比度收编（深底逐字节不变）。
    失败类经真机探针实测浅底 ratio<4.5，改用组件级令牌 + 浅底后代选择器翻深；
    fallback 取原值 ⇒ 深底渲染不变；覆写用 [data-bg="light"] 后代选择器（data-bg 挂 documentElement）。 */
+/* 第60批 A4/A3：section-note α0.35 / 图例"少/多" α0.3 在浅底下不足 ⇒ 提 α */
+[data-bg="light"] .section-note { color: rgba(31, 27, 22, 1); }
+[data-bg="light"] .ls-heatmap-legend { color: rgba(31, 27, 22, 1); }
 [data-bg="light"] .ls-heatmap-title { --w2-ls-heatmap-title-fg: rgba(31, 27, 22, 0.9); }
 [data-bg="light"] .ls-weekday { --w2-ls-weekday-fg: rgba(31, 27, 22, 0.9); }
 [data-bg="light"] .ls-milestones-title { --w2-ls-milestones-title-fg: rgba(31, 27, 22, 0.9); }

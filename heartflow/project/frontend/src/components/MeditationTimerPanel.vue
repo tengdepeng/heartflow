@@ -230,7 +230,7 @@ function onSelectType(t: MeditationType) {
 }
 .section-note {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--hf-ink-white-rgb), 0.35);
+  color: rgba(var(--hf-ink-white-rgb), 0.72);
 }
 
 /* ---- 主体卡片 ---- */
@@ -310,7 +310,7 @@ function onSelectType(t: MeditationType) {
 .mt-dur-btn.active {
   background: rgba(var(--accent-rgb, 200, 180, 140), 0.2);
   border-color: var(--accent, #c8b48c);
-  color: var(--accent, #c8b48c);
+  color: rgba(var(--hf-white-rgb), 0.92);
 }
 .mt-dur-btn:disabled { opacity: 0.4; cursor: not-allowed; }
 
@@ -539,6 +539,11 @@ function onSelectType(t: MeditationType) {
    失败类经真机探针实测浅底 ratio<4.5 且底色 lum<0.6（深底深字/中灰底深字），
    改用组件级令牌 + 浅底后代选择器调整文字；fallback 取原值 ⇒ 深底渲染不变；
    覆写用 [data-bg="light"] 后代选择器（data-bg 挂 documentElement）。 */
+/* 第60批 A4/A3：section-note α0.35 / 音效说明 α0.6 压中灰卡不足 ⇒ 浅底提 α */
+[data-bg="light"] .section-note { color: rgba(31, 27, 22, 1); }
+[data-bg="light"] .mt-audio-row { color: rgba(31, 27, 22, 1); }
+/* mt-dur-btn.active 直接写 var(--accent) 绕过 base 令牌，浅底 accent 翻深靛 3.30 ⇒ 补覆写 */
+[data-bg="light"] .mt-dur-btn.active { color: rgb(0,0,0); }
 [data-bg="light"] .mt-type-name { --w2-mt-type-name-fg: rgba(31, 27, 22, 0.96); }
 [data-bg="light"] .mt-duration-label { --w2-mt-duration-label-fg: rgba(31, 27, 22, 1.00); }
 /* 浅底按钮底为中性灰(rgb139,138,137/144,143,142)，原深蓝 rgb(32,20,123)/(26,16,100)

@@ -378,5 +378,8 @@ function buildInsights(plans: SpecialPlan[], now: number): string[] {
    失败类经真机探针实测浅底 ratio<4.5，改用组件级令牌 + 浅底后代选择器翻深；
    fallback 取原值 ⇒ 深底渲染不变；覆写用 [data-bg="light"] 后代选择器（data-bg 挂 documentElement）。 */
 [data-bg="light"] .spp-title { --w2-spp-title-fg: #8a6a3a; }
+/* 第60批 A4：spp-badge-neutral 硬编码 #a8b0a0 绕过 base 令牌 ⇒ 补浅底覆写；
+   section-label 来自子组件，用 :deep 穿透覆写。 */
+[data-bg="light"] .spp-badge-neutral { color: #5e6b54; }
 [data-bg="light"] .spp-badge { --w2-spp-badge-fg: #5e6b54; }
 </style>

@@ -2291,6 +2291,8 @@ function pct(n: number): number {
    改用组件级令牌 + 浅底后代选择器调整文字；fallback 取原值 ⇒ 深底渲染不变；
    覆写用 [data-bg="light"] 后代选择器（data-bg 挂 documentElement）。 */
 [data-bg="light"] .lp-btn { --w2-lp-btn-fg: rgb(18, 11, 68); }
+/* 第60批 A4：.section-label 压中灰卡 rgb146 深墨 0.85 仅 4.37 ⇒ 浅底全不透明 */
+[data-bg="light"] .section-label { color: rgba(31, 27, 22, 1); }
 [data-bg="light"] .section-count { --w2-section-count-fg: rgba(31, 27, 22, 1.00); }
 [data-bg="light"] .section-add-btn { --w2-section-add-btn-fg: rgb(20, 12, 75); }
 </style>
