@@ -1885,3 +1885,27 @@
     font-size: var(--hf-f-xs);
   }
 }
+
+/* W2 第70批 · guard 浅底中灰卡：LIGHT_FLIP 翻 --bg-card 本体漏翻 --bg-card-rgb 通道，rgba(var(--bg-card-rgb),α) 浅底叠成中灰卡；--success 浅底未翻致绿字 1.15。本块全在 [data-bg="light"] 内 ⇒ 深底零影响。 */
+[data-bg="light"] .guard-sub-tabs,
+[data-bg="light"] .guard-sub-tab:hover {
+  background: rgba(255, 255, 255, 0.6);
+}
+[data-bg="light"] .guard-sub-tab.active {
+  background: rgba(255, 255, 255, 0.9);
+}
+[data-bg="light"] .sub-card {
+  background: rgba(255, 255, 255, 0.75);
+}
+[data-bg="light"] .sub-card:hover {
+  background: rgba(255, 255, 255, 0.9);
+}
+[data-bg="light"] .setting-row {
+  color: rgba(31, 27, 22, 0.78);
+}
+[data-bg="light"] .setting-status {
+  color: rgba(31, 27, 22, 0.85);
+}
+[data-bg="light"] .setting-status.on {
+  color: #0f7b56;
+}
