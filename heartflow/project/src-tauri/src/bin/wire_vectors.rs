@@ -11,13 +11,17 @@
 // 这验证的是「两侧自洽且互兼容」，各自的往返测试证不了后者。
 // ================================================================
 
-use heartflow_core::crypto::{decrypt_with_passphrase, encrypt_with_passphrase, wire_vector};
+use heartflow_core::crypto::{
+    decrypt_with_passphrase, encrypt_with_passphrase_versioned, wire_vector_with_version,
+};
 use serde::Serialize;
 use std::io::Write;
 
 #[derive(Serialize)]
 struct Vector {
     name: String,
+    v: u8,
+    iterations: u32,
     salt_b64: String,
     iv_b64: String,
     key_hex: String,
@@ -81,38 +85,48 @@ fn main() {
         ("nul-ish", "pw", "控制字符 \u{0001}\u{001f} 测试"),
     ];
 
+    let versions: Vec<u8> = vec![1, 2];
     let mut vectors: Vec<Vector> = Vec::new();
-    for (name, pw, pt) in &cases {
-        let v = wire_vector(pw, &salt_b64, &iv_b64, pt).expect("固定 salt/IV 必合法");
-        vectors.push(Vector {
-            name: (*name).to_string(),
-            salt_b64: v.salt_b64,
-            iv_b64: v.iv_b64,
-            key_hex: v.key_hex,
-            ciphertext_b64: v.ciphertext_b64,
-            plaintext: v.plaintext,
-            passphrase: (*pw).to_string(),
-        });
+    for v in &versions {
+        for (name, pw, pt) in &cases {
+            let vtag = format!("{}-v{}", name, v);
+            let wv = wire_vector_with_version(pw, &salt_b64, &iv_b64, pt, *v).expect("固定 salt/IV 必合法");
+            vectors.push(Vector {
+                name: vtag,
+                v: wv.v,
+                iterations: wv.iterations,
+                salt_b64: wv.salt_b64,
+                iv_b64: wv.iv_b64,
+                key_hex: wv.key_hex,
+                ciphertext_b64: wv.ciphertext_b64,
+                plaintext: wv.plaintext,
+                passphrase: (*pw).to_string(),
+            });
+        }
     }
 
     // 额外产出：Rust 侧「随机盐/IV」的完整载荷（验证前端能解开真实落盘数据）
+    // 同时覆盖 v1(150K) 与 v2(600K) 两个版本的旧/新数据。
     let mut payload_samples: Vec<serde_json::Value> = Vec::new();
-    for (name, pw, pt) in &cases {
-        let p = encrypt_with_passphrase(pt, pw).expect("加密应成功");
-        // 自洽校验：Rust 自己能解回
-        let back = decrypt_with_passphrase(&p, pw).expect("解密应成功");
-        assert_eq!(&back, pt, "Rust 侧往返失败");
-        payload_samples.push(serde_json::json!({
-            "name": name,
-            "passphrase": pw,
-            "plaintext": pt,
-            "payload": {
-                "v": p.v,
-                "salt": p.salt,
-                "iv": p.iv,
-                "data": p.data,
-            },
-        }));
+    for v in &versions {
+        for (name, pw, pt) in &cases {
+            let p = encrypt_with_passphrase_versioned(pt, pw, *v).expect("加密应成功");
+            // 自洽校验：Rust 自己能解回
+            let back = decrypt_with_passphrase(&p, pw).expect("解密应成功");
+            assert_eq!(&back, pt, "Rust 侧往返失败 (v={})", v);
+            payload_samples.push(serde_json::json!({
+                "name": format!("{}-v{}", name, v),
+                "version": v,
+                "passphrase": pw,
+                "plaintext": pt,
+                "payload": {
+                    "v": p.v,
+                    "salt": p.salt,
+                    "iv": p.iv,
+                    "data": p.data,
+                },
+            }));
+        }
     }
 
     let out = serde_json::json!({

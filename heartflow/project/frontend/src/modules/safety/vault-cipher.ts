@@ -14,13 +14,30 @@
 // 导致以 BOM 开头的文本在加密→解密往返中静默丢首字符，且与 Rust 侧不一致）
 import { decodeUtf8PreservingBom } from './utf8-codec'
 
-const PBKDF2_ITERATIONS = 150_000
+// wire format 版本 → PBKDF2 迭代次数（与 Rust crypto.rs 完全同构）。
+// 迭代次数不写入载荷，由 v 隐式决定：v1=150K（兼容历史数据）/ v2=600K（当前）。
+const PBKDF2_ITERATIONS_V1 = 150_000
+const PBKDF2_ITERATIONS_V2 = 600_000
+const PBKDF2_VERSION_CURRENT = 2 as const
+
+/** 按载荷版本选择 PBKDF2 迭代次数。未知版本回落当前最强（v2），避免降安全。 */
+function iterationsForVersion(v: number): number {
+  switch (v) {
+    case 1:
+      return PBKDF2_ITERATIONS_V1
+    case 2:
+      return PBKDF2_ITERATIONS_V2
+    default:
+      return PBKDF2_ITERATIONS_V2
+  }
+}
+
 const SALT_BYTES = 16
 const IV_BYTES = 12
 
-/** 密文载荷（持久化结构）。salt/iv/data 均为 base64。 */
+/** 密文载荷（持久化结构）。salt/iv/data 均为 base64。v 为 wire 版本（1|2）。 */
 export interface VaultCipherPayload {
-  v: 1
+  v: 1 | 2
   salt: string
   iv: string
   data: string
@@ -64,7 +81,7 @@ function b64ToBytesSafe(b64: string): Uint8Array {
   }
 }
 
-async function deriveKey(passphrase: string, salt: Uint8Array): Promise<CryptoKey> {
+async function deriveKey(passphrase: string, salt: Uint8Array, iterations: number): Promise<CryptoKey> {
   const baseKey = await crypto.subtle.importKey(
     'raw',
     new TextEncoder().encode(passphrase),
@@ -73,7 +90,7 @@ async function deriveKey(passphrase: string, salt: Uint8Array): Promise<CryptoKe
     ['deriveKey'],
   )
   return crypto.subtle.deriveKey(
-    { name: 'PBKDF2', salt, iterations: PBKDF2_ITERATIONS, hash: 'SHA-256' },
+    { name: 'PBKDF2', salt, iterations, hash: 'SHA-256' },
     baseKey,
     { name: 'AES-GCM', length: 256 },
     false,
@@ -81,21 +98,22 @@ async function deriveKey(passphrase: string, salt: Uint8Array): Promise<CryptoKe
   )
 }
 
-/** 用口令加密明文，返回可持久化的密文载荷。 */
+/** 用口令加密明文，返回可持久化的密文载荷（当前版本 v2 / 600K 迭代）。 */
 export async function encryptWithPassphrase(
   plaintext: string,
   passphrase: string,
+  version: 1 | 2 = PBKDF2_VERSION_CURRENT,
 ): Promise<VaultCipherPayload> {
   const salt = crypto.getRandomValues(new Uint8Array(SALT_BYTES))
   const iv = crypto.getRandomValues(new Uint8Array(IV_BYTES))
-  const key = await deriveKey(passphrase, salt)
+  const key = await deriveKey(passphrase, salt, iterationsForVersion(version))
   const ciphertext = await crypto.subtle.encrypt(
     { name: 'AES-GCM', iv },
     key,
     new TextEncoder().encode(plaintext),
   )
   return {
-    v: 1,
+    v: version,
     salt: bufToB64(salt),
     iv: bufToB64(iv),
     data: bufToB64(new Uint8Array(ciphertext)),
@@ -104,13 +122,27 @@ export async function encryptWithPassphrase(
 
 /**
  * 用口令解密密文载荷。
- * 口令错误或数据被篡改会抛 VaultDecryptError。
+ * 按载荷自带版本选迭代次数（v1→150K 解旧数据 / v2→600K 解新数据），
+ * 保证与 Rust 侧完全同构、旧 v1 数据零成本可读。
+ * 口令错误、数据被篡改或版本不支持会抛 VaultDecryptError。
  */
 export async function decryptWithPassphrase(
   payload: VaultCipherPayload,
   passphrase: string,
 ): Promise<string> {
-  const key = await deriveKey(passphrase, b64ToBytesSafe(payload.salt))
+  // 先裁决版本：未知版本直接回落 VaultDecryptError（与 Rust 早期返回同构，
+  // 也避免用错误迭代次数白白跑一轮 PBKDF2）。
+  if (payload.v !== 1 && payload.v !== 2) {
+    throw new VaultDecryptError()
+  }
+  const iterations = iterationsForVersion(payload.v)
+  let key: CryptoKey
+  try {
+    key = await deriveKey(passphrase, b64ToBytesSafe(payload.salt), iterations)
+  } catch {
+    // salt 畸形 ⇒ 与 Rust 错误面同构
+    throw new VaultDecryptError()
+  }
   try {
     const plaintext = await crypto.subtle.decrypt(
       { name: 'AES-GCM', iv: b64ToBytesSafe(payload.iv) },

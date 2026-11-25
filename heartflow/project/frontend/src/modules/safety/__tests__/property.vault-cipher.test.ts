@@ -86,11 +86,11 @@ describe('属性测试 · 保险库加密不变量', () => {
     )
   }, 90000)
 
-  it('P3 载荷结构不变量：v=1 / salt 16 字节 / iv 12 字节', async () => {
+  it('P3 载荷结构不变量：v=2 / salt 16 字节 / iv 12 字节', async () => {
     await fc.assert(
       fc.asyncProperty(arbText(), fc.string({ maxLength: 20 }), async (plain, pass) => {
         const payload = await encryptWithPassphrase(plain, pass)
-        expect(payload.v).toBe(1)
+        expect(payload.v).toBe(2)
         expect(atob(payload.salt).length).toBe(16)
         expect(atob(payload.iv).length).toBe(12)
         // 密文至少含 16 字节 GCM auth tag

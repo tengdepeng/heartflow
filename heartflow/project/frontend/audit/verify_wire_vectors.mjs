@@ -35,7 +35,20 @@ const enc = new TextEncoder()
  */
 const dec = new TextDecoder('utf-8', { ignoreBOM: true })
 
-const PBKDF2_ITERATIONS = 150_000
+const PBKDF2_ITERATIONS_V1 = 150_000
+const PBKDF2_ITERATIONS_V2 = 600_000
+
+/** 按向量携带的版本选择迭代次数（与 Rust crypto.rs / vault-cipher.ts 同构）。 */
+function iterationsForVersion(v) {
+  switch (v) {
+    case 1:
+      return PBKDF2_ITERATIONS_V1
+    case 2:
+      return PBKDF2_ITERATIONS_V2
+    default:
+      return PBKDF2_ITERATIONS_V2
+  }
+}
 
 function b64ToBytes(b64) {
   const bin = Buffer.from(b64, 'base64').toString('binary')
@@ -48,8 +61,8 @@ function bytesToB64(buf) {
   return Buffer.from(new Uint8Array(buf)).toString('base64')
 }
 
-/** Web Crypto 派生密钥（与 vault-cipher.ts 同参） */
-async function deriveKey(passphrase, salt) {
+/** Web Crypto 派生密钥（与 vault-cipher.ts 同参，迭代次数按版本） */
+async function deriveKey(passphrase, salt, iterations) {
   const baseKey = await subtle.importKey(
     'raw',
     enc.encode(passphrase),
@@ -58,7 +71,7 @@ async function deriveKey(passphrase, salt) {
     ['deriveKey'],
   )
   return subtle.deriveKey(
-    { name: 'PBKDF2', salt, iterations: PBKDF2_ITERATIONS, hash: 'SHA-256' },
+    { name: 'PBKDF2', salt, iterations, hash: 'SHA-256' },
     baseKey,
     { name: 'AES-GCM', length: 256 },
     false,
@@ -67,12 +80,12 @@ async function deriveKey(passphrase, salt) {
 }
 
 /** 导出可比较的原始密钥字节（Web Crypto 的 CryptoKey 不可导出 ⇒ 用 raw key 重导出） */
-async function deriveRawKey(passphrase, salt) {
+async function deriveRawKey(passphrase, salt, iterations) {
   // 用同一参数派生一把**可导出**的密钥，仅用于比对密钥字节
   const baseKey = await subtle.importKey('raw', enc.encode(passphrase), 'PBKDF2', false, ['deriveKey'])
   return new Uint8Array(
     await subtle.deriveKey(
-      { name: 'PBKDF2', salt, iterations: PBKDF2_ITERATIONS, hash: 'SHA-256' },
+      { name: 'PBKDF2', salt, iterations, hash: 'SHA-256' },
       baseKey,
       { name: 'AES-GCM', length: 256 },
       true, // extractable
@@ -108,9 +121,10 @@ async function main() {
   for (const v of data.vectors) {
     const salt = b64ToBytes(v.salt_b64)
     const iv = b64ToBytes(v.iv_b64)
+    const iterations = v.iterations ?? iterationsForVersion(v.v)
 
     // D1：密钥字节一致
-    const nodeKey = await deriveRawKey(v.passphrase, salt)
+    const nodeKey = await deriveRawKey(v.passphrase, salt, iterations)
     const nodeKeyHex = Buffer.from(nodeKey).toString('hex')
     check(
       `D1 ${v.name}: Web Crypto 派生出同一密钥`,
@@ -119,7 +133,7 @@ async function main() {
     )
 
     // D2：Rust 密文 → Web Crypto 解出同一明文
-    const key = await deriveKey(v.passphrase, salt)
+    const key = await deriveKey(v.passphrase, salt, iterations)
     try {
       const pt = await subtle.decrypt(
         { name: 'AES-GCM', iv },
@@ -146,7 +160,8 @@ async function main() {
 
   console.log(`\n=== D4 真实载荷（Rust 随机 salt/IV）可被 Web Crypto 解开（${data.payloadSamples.length} 条）`)
   for (const s of data.payloadSamples) {
-    const key = await deriveKey(s.passphrase, b64ToBytes(s.payload.salt))
+    const iterations = iterationsForVersion(s.payload.v)
+    const key = await deriveKey(s.passphrase, b64ToBytes(s.payload.salt), iterations)
     try {
       const pt = await subtle.decrypt(
         { name: 'AES-GCM', iv: b64ToBytes(s.payload.iv) },

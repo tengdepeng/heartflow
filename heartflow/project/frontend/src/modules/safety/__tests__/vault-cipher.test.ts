@@ -10,10 +10,10 @@ import {
 } from '../vault-cipher'
 
 describe('vault-cipher', () => {
-  it('往返：加密后可用同一口令解密还原', async () => {
+  it('往返：加密后可用同一口令解密还原（默认 v2/600K）', async () => {
     const secret = '我的资产明细：银行卡尾号 8891，房产证在书房抽屉'
     const payload = await encryptWithPassphrase(secret, 'correct horse battery')
-    expect(payload.v).toBe(1)
+    expect(payload.v).toBe(2)
     expect(typeof payload.salt).toBe('string')
     expect(typeof payload.iv).toBe('string')
     expect(typeof payload.data).toBe('string')
@@ -21,6 +21,21 @@ describe('vault-cipher', () => {
 
     const back = await decryptWithPassphrase(payload, 'correct horse battery')
     expect(back).toBe(secret)
+  })
+
+  it('v1 旧格式仍可解密（向后兼容 150K）', async () => {
+    const payload = await encryptWithPassphrase('历史存量', 'pw', 1)
+    expect(payload.v).toBe(1)
+    const back = await decryptWithPassphrase(payload, 'pw')
+    expect(back).toBe('历史存量')
+  })
+
+  it('v1 与 v2 密文不同（迭代次数已升）', async () => {
+    const p1 = await encryptWithPassphrase('x', 'pw', 1)
+    const p2 = await encryptWithPassphrase('x', 'pw', 2)
+    expect(p1.v).toBe(1)
+    expect(p2.v).toBe(2)
+    expect(p1.data).not.toBe(p2.data)
   })
 
   it('不同口令解密失败（抛 VaultDecryptError）', async () => {

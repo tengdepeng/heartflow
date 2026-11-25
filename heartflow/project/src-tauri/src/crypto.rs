@@ -4,11 +4,15 @@
 //
 // 设计原则：
 //   1. **wire format 必须与前端 vault-cipher.ts 完全兼容**——PBKDF2-SHA256
-//      (150K iterations) + AES-GCM-256 + base64(salt/iv/data)，否则现有加密数据
-//      会变成不可解密（数据丢失灾难）
+//      (迭代次数由 `v` 隐式决定：v1=150K / v2=600K) + AES-GCM-256 +
+//      base64(salt/iv/data)，否则现有加密数据会变成不可解密（数据丢失灾难）
 //   2. **不是 argon2id**——台账原设想 argon2id，但前端实际用 PBKDF2（Web Crypto
 //      无 argon2id 内置），此处对齐前端。argon2id 加固模式留作 documented future
-//   3. 加密数据结构 VaultCipherPayload: { v:1, salt:b64, iv:b64, data:b64 }
+//   3. 加密数据结构 VaultCipherPayload: { v, salt:b64, iv:b64, data:b64 }
+//      - v=1：PBKDF2 150K（历史存量数据，必须兼容读）
+//      - v=2：PBKDF2 600K（2026-11 起新加密，离线暴力破解成本 ×4）
+//      - 迭代次数不写入载荷，由版本号隐式决定 ⇒ 载荷形状不变、与前端完全同构、
+//        旧 v1 数据零成本解密
 //      Rust 输出格式 JSON 字符串，与前端 importKey / deriveKey / encrypt / decrypt
 //      完全同构
 //   4. 零文件操作 / 不引入网络 crate
@@ -32,10 +36,30 @@ use serde::{Deserialize, Serialize};
 use sha2::Sha256;
 
 // 与前端 vault-cipher.ts 对齐的常量
-const PBKDF2_ITERATIONS: u32 = 150_000;
 const SALT_BYTES: usize = 16;
 const IV_BYTES: usize = 12;
 const KEY_BYTES: usize = 32; // AES-256
+
+// —— wire format 版本 → PBKDF2 迭代次数映射（INCR-PBKDF2-600K）——
+// v1 = 150_000：历史存量数据，必须兼容读（不能让旧密文变砖）
+// v2 = 600_000：2026-11 起新加密，离线暴力破解成本 ×4
+// 迭代次数**不**写入载荷，由 `v` 字段隐式决定 —— 这样载荷形状
+// {v,salt,iv,data} 保持不变，与前端 vault-cipher.ts 完全同构，
+// 旧 v1 数据零成本解密，新数据更强。
+pub const PBKDF2_ITERATIONS_V1: u32 = 150_000;
+pub const PBKDF2_ITERATIONS_V2: u32 = 600_000;
+pub const VAULT_CIPHER_VERSION_CURRENT: u8 = 2;
+pub const PBKDF2_ITERATIONS_CURRENT: u32 = PBKDF2_ITERATIONS_V2;
+
+/// 按 wire version 选择 PBKDF2 迭代次数。
+/// v1 → 150K（兼容历史数据）；v2 → 600K（当前最强）；其它版本 → 报错。
+fn iterations_for_version(v: u8) -> Result<u32, String> {
+    match v {
+        1 => Ok(PBKDF2_ITERATIONS_V1),
+        2 => Ok(PBKDF2_ITERATIONS_V2),
+        other => Err(format!("不支持的 vault 版本: {}", other)),
+    }
+}
 
 // ============================================================
 // 与前端 VaultCipherPayload 完全同构的结构
@@ -70,8 +94,8 @@ pub fn gen_iv_b64() -> String {
 /// PBKDF2-SHA256 派生密钥（32 bytes），与前端 deriveKey 行为一致
 ///
 /// `iterations` 参数仅供测试/模糊测试降低开销使用；
-/// 生产路径一律走下方固定 150_000 的 `derive_key_pbkdf2`，
-/// 以保证与前端 vault-cipher.ts 的 wire format 严格一致。
+/// 生产路径一律走下方版本感知的 `derive_key_pbkdf2_for_version`，
+/// 以保证与前端 vault-cipher.ts 的 wire format 严格一致（按 v 选迭代次数）。
 pub fn derive_key_pbkdf2_with_iterations(
     passphrase: &str,
     salt_b64: &str,
@@ -86,9 +110,20 @@ pub fn derive_key_pbkdf2_with_iterations(
     Ok(key)
 }
 
-/// PBKDF2-SHA256 派生密钥（32 bytes），与前端 deriveKey 行为一致（150K 迭代）
+/// 版本感知的密钥派生：按 `v` 选择迭代次数（v1=150K / v2=600K）。
+/// 解密路径使用：payload 自带 v，必须用它派生才能解出旧密文。
+pub fn derive_key_pbkdf2_for_version(
+    passphrase: &str,
+    salt_b64: &str,
+    v: u8,
+) -> Result<[u8; KEY_BYTES], String> {
+    let iterations = iterations_for_version(v)?;
+    derive_key_pbkdf2_with_iterations(passphrase, salt_b64, iterations)
+}
+
+/// PBKDF2-SHA256 派生密钥（32 bytes），v1（150K）—— 保留作 v1 回归与低级原语。
 pub fn derive_key_pbkdf2(passphrase: &str, salt_b64: &str) -> Result<[u8; KEY_BYTES], String> {
-    derive_key_pbkdf2_with_iterations(passphrase, salt_b64, PBKDF2_ITERATIONS)
+    derive_key_pbkdf2_for_version(passphrase, salt_b64, 1)
 }
 
 /// AES-GCM-256 加密（密钥 32 bytes, IV 12 bytes, 明文 UTF-8 字符串）
@@ -135,6 +170,8 @@ pub fn decrypt_aes_gcm(key: &[u8; KEY_BYTES], iv_b64: &str, ciphertext_b64: &str
 ///   - ciphertext_b64：Rust 侧 AES-GCM 密文（前端应解出 plaintext）
 ///   - plaintext：明文
 pub struct WireVector {
+    pub v: u8,
+    pub iterations: u32,
     pub salt_b64: String,
     pub iv_b64: String,
     pub key_hex: String,
@@ -143,11 +180,22 @@ pub struct WireVector {
     pub passphrase: String,
 }
 
-/// 生成一条确定性 wire format 验证向量（生产参数：PBKDF2 150K 迭代）。
-pub fn wire_vector(passphrase: &str, salt_b64: &str, iv_b64: &str, plaintext: &str) -> Result<WireVector, String> {
-    let key = derive_key_pbkdf2(passphrase, salt_b64)?;
+/// 生成一条确定性 wire format 验证向量（按 `v` 选择迭代次数）。
+/// v1=150K（历史兼容）、v2=600K（当前）。前端 verify_wire_vectors.mjs
+/// 用 `iterations` 字段逐版本派生密钥，验证跨端互兼容。
+pub fn wire_vector_with_version(
+    passphrase: &str,
+    salt_b64: &str,
+    iv_b64: &str,
+    plaintext: &str,
+    v: u8,
+) -> Result<WireVector, String> {
+    let key = derive_key_pbkdf2_for_version(passphrase, salt_b64, v)?;
     let ciphertext_b64 = encrypt_aes_gcm(&key, iv_b64, plaintext)?;
+    let iterations = iterations_for_version(v)?;
     Ok(WireVector {
+        v,
+        iterations,
         salt_b64: salt_b64.to_string(),
         iv_b64: iv_b64.to_string(),
         key_hex: key.iter().map(|b| format!("{:02x}", b)).collect(),
@@ -157,21 +205,36 @@ pub fn wire_vector(passphrase: &str, salt_b64: &str, iv_b64: &str, plaintext: &s
     })
 }
 
-/// 完整的口令加密流程（与前端 encryptWithPassphrase 等价）
-pub fn encrypt_with_passphrase(plaintext: &str, passphrase: &str) -> Result<VaultCipherPayload, String> {
+/// 兼容别名：默认按当前版本（v2/600K）产出向量。
+pub fn wire_vector(passphrase: &str, salt_b64: &str, iv_b64: &str, plaintext: &str) -> Result<WireVector, String> {
+    wire_vector_with_version(passphrase, salt_b64, iv_b64, plaintext, VAULT_CIPHER_VERSION_CURRENT)
+}
+
+/// 按指定版本加密（v1=150K / v2=600K）。
+/// 仅用于测试/跨端向量产出；生产路径走下方 `encrypt_with_passphrase`（当前版本）。
+pub fn encrypt_with_passphrase_versioned(
+    plaintext: &str,
+    passphrase: &str,
+    v: u8,
+) -> Result<VaultCipherPayload, String> {
     let salt_b64 = gen_salt_b64();
     let iv_b64 = gen_iv_b64();
-    let mut key = derive_key_pbkdf2(passphrase, &salt_b64)?;
+    let mut key = derive_key_pbkdf2_for_version(passphrase, &salt_b64, v)?;
     // 派生密钥用完即清零：避免密钥材料长期驻留进程内存/崩溃转储。
     // 先算出结果再 zeroize，保证 `?` 提前返回路径同样清零（返回值不含密钥）。
     let result = encrypt_aes_gcm(&key, &iv_b64, plaintext).map(|data_b64| VaultCipherPayload {
-        v: 1,
+        v,
         salt: salt_b64.clone(),
         iv: iv_b64.clone(),
         data: data_b64,
     });
     zeroize::Zeroize::zeroize(&mut key);
     result
+}
+
+/// 完整的口令加密流程（与前端 encryptWithPassphrase 等价），当前版本 v2（600K）。
+pub fn encrypt_with_passphrase(plaintext: &str, passphrase: &str) -> Result<VaultCipherPayload, String> {
+    encrypt_with_passphrase_versioned(plaintext, passphrase, VAULT_CIPHER_VERSION_CURRENT)
 }
 
 /// 完整的口令解密流程（与前端 decryptWithPassphrase 等价）
@@ -185,7 +248,10 @@ pub fn encrypt_with_passphrase(plaintext: &str, passphrase: &str) -> Result<Vaul
 ///   （前端抛 VaultDecryptError('VAULT_DECRYPT_FAILED')），
 ///   跨端调用方无法用统一方式判失败。
 pub fn decrypt_with_passphrase(payload: &VaultCipherPayload, passphrase: &str) -> Result<String, String> {
-    let mut key = derive_key_pbkdf2(passphrase, &payload.salt).map_err(|_| "VAULT_DECRYPT_FAILED".to_string())?;
+    // 按载荷自带版本派生密钥：v1→150K 解旧数据，v2→600K 解新数据。
+    // 版本不支持（如未来 v99）统一回落 VAULT_DECRYPT_FAILED，与前端错误面同构。
+    let mut key = derive_key_pbkdf2_for_version(passphrase, &payload.salt, payload.v)
+        .map_err(|_| "VAULT_DECRYPT_FAILED".to_string())?;
     let out = decrypt_aes_gcm(&key, &payload.iv, &payload.data);
     // 同上：口令派生出的密钥用完即清零
     zeroize::Zeroize::zeroize(&mut key);
@@ -277,7 +343,7 @@ mod tests {
         let pt = "你好世界 Hello Heartflow 心流工坊 2026!";
         let pw = "我的超级口令 passphrase 123";
         let payload = encrypt_with_passphrase(pt, pw).unwrap();
-        assert_eq!(payload.v, 1);
+        assert_eq!(payload.v, VAULT_CIPHER_VERSION_CURRENT);
         assert!(!payload.salt.is_empty());
         assert!(!payload.iv.is_empty());
         assert!(!payload.data.is_empty());
@@ -362,12 +428,67 @@ mod tests {
     }
 
     #[test]
+    fn v1_and_v2_keys_differ_for_same_input() {
+        // 同一口令/盐 → v1(150K) 与 v2(600K) 必须派生出不同密钥；
+        // 否则版本号就失去区分意义，旧 v1 密文会被新代码用错迭代次数解。
+        let k1 = derive_key_pbkdf2_for_version("same-pw", "c2FsdA==", 1).unwrap();
+        let k2 = derive_key_pbkdf2_for_version("same-pw", "c2FsdA==", 2).unwrap();
+        assert_ne!(k1, k2);
+    }
+
+    #[test]
+    fn v1_payload_decrypts_with_version_aware_path() {
+        // 向后兼容：旧 v1(150K) 密文必须能被版本感知解密路径解开。
+        let payload = encrypt_with_passphrase_versioned("历史存量数据", "pw", 1).unwrap();
+        assert_eq!(payload.v, 1);
+        let back = decrypt_with_passphrase(&payload, "pw").unwrap();
+        assert_eq!(back, "历史存量数据");
+    }
+
+    #[test]
+    fn v2_payload_decrypts_and_differs_from_v1() {
+        // 新 v2(600K) 密文可解，且与同输入的 v1 密文不同（迭代次数已升）。
+        let p1 = encrypt_with_passphrase_versioned("x", "pw", 1).unwrap();
+        let p2 = encrypt_with_passphrase_versioned("x", "pw", 2).unwrap();
+        assert_eq!(p1.v, 1);
+        assert_eq!(p2.v, 2);
+        assert_ne!(p1.data, p2.data);
+        assert_eq!(decrypt_with_passphrase(&p2, "pw").unwrap(), "x");
+    }
+
+    #[test]
+    fn unsupported_version_fails_with_vault_error() {
+        // 不支持的版本号必须统一回落 VAULT_DECRYPT_FAILED（与前端错误面同构），
+        // 不可暴露内部错误细节或 panic。
+        let payload = VaultCipherPayload {
+            v: 99,
+            salt: STANDARD.encode([0u8; 16]),
+            iv: STANDARD.encode([0u8; 12]),
+            data: "AAAA".to_string(),
+        };
+        let err = decrypt_with_passphrase(&payload, "pw");
+        assert!(err.is_err());
+        assert_eq!(err.unwrap_err(), "VAULT_DECRYPT_FAILED");
+        // derive 层单独也应报错（供其它调用方直接判定）
+        assert!(derive_key_pbkdf2_for_version("pw", "c2FsdA==", 99).is_err());
+    }
+
+    #[test]
+    fn current_encrypt_emits_v2() {
+        // 生产加密路径默认产出 v2(600K)。
+        let payload = encrypt_with_passphrase("新加密", "pw").unwrap();
+        assert_eq!(payload.v, VAULT_CIPHER_VERSION_CURRENT);
+        assert_eq!(payload.v, 2);
+        assert_eq!(decrypt_with_passphrase(&payload, "pw").unwrap(), "新加密");
+    }
+
+    #[test]
     fn payload_json_roundtrip_matches_frontend_format() {
         let payload = encrypt_with_passphrase("测试 JSON 序列化", "pw").unwrap();
         let json = serde_json::to_string(&payload).unwrap();
         // 应该有 v / salt / iv / data 四个 key，完全匹配前端 VaultCipherPayload
         let parsed: serde_json::Value = serde_json::from_str(&json).unwrap();
-        assert_eq!(parsed["v"].as_u64().unwrap(), 1);
+        assert_eq!(parsed["v"].as_u64().unwrap(), VAULT_CIPHER_VERSION_CURRENT as u64);
         assert!(parsed["salt"].is_string());
         assert!(parsed["iv"].is_string());
         assert!(parsed["data"].is_string());
