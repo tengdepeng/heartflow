@@ -48,7 +48,7 @@ use serde::Deserialize;
 use serde_json::Value;
 use tauri::AppHandle;
 
-use crate::feed_parser::{parse_feed, Feed, FeedEntry};
+use crate::feed_parser::{parse_feed, parse_feed_lenient, Feed, FeedEntry};
 
 // ============================================================
 // 常量
@@ -369,14 +369,15 @@ async fn fetch_page_html(client: &reqwest::Client, url: &str) -> Result<String, 
 // 解码：字节 → 字符串
 // ============================================================
 
-/// 把订阅源原始字节解码成字符串
+/// 把订阅源原始字节解码成字符串（仅保留作历史 / 测试用途）
 ///
 /// - 先剥 UTF-8 BOM（quick-xml 的 `from_str` 不处理 BOM）
 /// - 优先按 UTF-8 严格解码；失败则回退有损解码（保内容不中断流程）
 ///
-/// ⚠️ 非 UTF-8 编码（如 GB2312）的 feed 会退化为有损解码 —— 这是
-///    `feed_parser::parse_feed(&str)` 入口形态（只接受 &str）的固有限制，
-///    待解析层支持字节流后可彻底解决。
+/// ⚠️ 生产入口（`fetch_and_prepare` / `probe_feed`）已改走 `parse_feed_lenient(&[u8])`：
+///    它按 XML 声明里的 `encoding` 解码，GB2312 等非 UTF-8 源已能正确解析出中文，
+///    且对畸形 XML 容错（保住已解析内容，不整体失败）。本函数对非 UTF-8 仍是有损
+///    解码，只因历史测试仍在使用而保留；新代码不应再在生产路径调用它。
 fn decode_feed_body(bytes: &[u8]) -> String {
     let body = bytes.strip_prefix(&[0xEF, 0xBB, 0xBF]).unwrap_or(bytes);
     match std::str::from_utf8(body) {
@@ -1272,8 +1273,7 @@ async fn fetch_and_prepare(
         return Err((format!("订阅源返回 HTTP {}", resp.status), code.to_string()));
     }
 
-    let text = decode_feed_body(&resp.body);
-    let doc = parse_feed(&text).map_err(|e| (e, "not_feed".to_string()))?;
+    let doc = parse_feed_lenient(&resp.body).map_err(|e| (e, "not_feed".to_string()))?;
     let (prepared, skipped) = prepare_entries(client, feed, &doc, known).await;
     Ok(FetchOutcome::Ready {
         prepared,
@@ -1453,8 +1453,7 @@ async fn probe_feed(
     if !(200..300).contains(&resp.status) {
         return Err(format!("订阅源返回 HTTP {}", resp.status));
     }
-    let text = decode_feed_body(&resp.body);
-    let doc = parse_feed(&text).map_err(|e| format!("不是有效的 RSS/Atom 订阅源：{e}"))?;
+    let doc = parse_feed_lenient(&resp.body).map_err(|e| format!("不是有效的 RSS/Atom 订阅源：{e}"))?;
     Ok((doc, resp))
 }
 
@@ -2002,6 +2001,36 @@ mod tests {
   </item>
 </channel>
 </rss>"#;
+
+    /// 回归：GB2312 声明的 feed 必须按声明编码解析出正确中文（生产入口与字节解析同源）
+    ///
+    /// 两处生产入口（`fetch_and_prepare` / `probe_feed`）已由 `decode_feed_body + parse_feed`
+    /// 改为直接调用 `parse_feed_lenient(&resp.body)`。旧路径的 `from_utf8_lossy` 会把
+    /// GB2312 中文变成乱码并导致 dedup key 漂移、重复入库；本用例锁住字节解析入口
+    /// 的解码能力。
+    #[test]
+    fn gb2312_feed_via_lenient_byte_parser_yields_correct_title() {
+        // XML 声明的 encoding 作用于整个文档，中文必须是 GB2312 字节（参照
+        // feed_parser.rs 的 gb2312_declared_feed_decodes_chinese 用例）。
+        let mut bytes: Vec<u8> = Vec::new();
+        bytes.extend_from_slice(
+            br#"<?xml version="1.0" encoding="GB2312"?><rss version="2.0"><channel><title>"#,
+        );
+        bytes.extend_from_slice(&[0xD6, 0xD0, 0xCE, 0xC4, 0xB2, 0xE2, 0xCA, 0xD4]); // 中文测试
+        bytes.extend_from_slice(b"</title><item><title>");
+        bytes.extend_from_slice(&[0xCC, 0xF5, 0xC4, 0xBF]); // 条目
+        bytes.extend_from_slice(b"</title></item></channel></rss>");
+
+        // 旧路径确实乱码（锁住回归动机）
+        let legacy = decode_feed_body(&bytes);
+        assert!(!legacy.contains("中文测试"), "旧有损解码路径应产生乱码");
+
+        // 生产入口与字节解析同源：lenient 字节入口按 XML 声明解码
+        let doc = parse_feed_lenient(&bytes).unwrap();
+        assert_eq!(doc.title, "中文测试");
+        assert_eq!(doc.entries.len(), 1);
+        assert_eq!(doc.entries[0].title, "条目");
+    }
 
     /// 内存库（含 v3 迁移）
     fn mem() -> Connection {
