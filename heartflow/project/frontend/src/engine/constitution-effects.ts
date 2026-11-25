@@ -874,6 +874,10 @@ export const CONSUMED_TARGETS: ReadonlySet<EffectTarget> = new Set<EffectTarget>
   // 经 isTargetActive 运行时门控；默认由 elastic-safety disable 规则关闭，入口不渲染。
   // 归入真实消费集，与 effect-consumer-map 的 module-gate 分类保持一致（反漂移同源）。
   'data:cleanup',
+  // data:unfinished：未完成花园自动流转（modules/unfinished/index.ts collectLightDots 首行
+  // isTargetActive 门控）；默认 elastic-self-care enabled ⇒ 光点照常浮现，零行为变化；
+  // 关闭后只停自动浮现，既有 KV 数据与手动放入不受影响。归入真实消费集，与账本 module-gate 同源。
+  'data:unfinished',
   // data:forget：第45条 遗忘的权利——sovereignty-engine.executeForgetting 经 isTargetActive
   // 在遗忘权关闭时拦截全部遗忘操作（老化/封存/释放/冬眠/仪式）。
   'data:forget',
@@ -887,6 +891,10 @@ export const CONSUMED_TARGETS: ReadonlySet<EffectTarget> = new Set<EffectTarget>
   // 启用该弹性条款后→隐去淡点，只呈现不评判。归入真实消费集，与 effect-consumer-map
   // 的 composable 分类保持一致（反漂移同源）。
   'almanac:neutral',
+  // note:fragment：flomo 式片段速记入口（views/Study.vue QuickCapture v-if useEffect 门控）；
+  // 默认 elastic-light-memory enabled ⇒ 入口照常渲染，零行为变化；关闭后隐藏入口，
+  // study.quickCapture() API 直调不变。归入真实消费集，与账本 composable 同源。
+  'note:fragment',
 ])
 
 /** 规则是否对运行时产生可见效果（其效果目标中至少有一个已被消费） */

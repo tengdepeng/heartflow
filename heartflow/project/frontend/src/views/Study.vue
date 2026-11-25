@@ -168,7 +168,7 @@
     <button v-else class="tag-cloud-show" @click="tagCloudVisible = true">显示标签云</button>
 
     <!-- 快速记录（flomo 式无压力速记：无标题 / 输入即存 / #标签 涌现） -->
-    <QuickCapture @capture="onQuickCapture" />
+    <QuickCapture v-if="fragmentGate.active.value" @capture="onQuickCapture" />
 
     <!-- 每日随机回顾：flomo 式 3 条历史笔记偶遇 -->
     <section v-if="dailySerendipity.length > 0" class="serendipity-section">
@@ -407,6 +407,10 @@ import { useEscapeDismiss } from '../composables/useEscapeDismiss'
 import RoomLayout from '../components/RoomLayout.vue'
 import EmptyState from '../components/EmptyState.vue'
 import { useRoomResonance, ROOM_LABELS } from '../modules/room-resonance'
+import { useEffect } from '../modules/constitution/use-effect'
+
+// 宪法 note:fragment：片段速记入口受门控，默认 enabled ⇒ 零行为变化；关闭后隐藏入口，API 直调不变。
+const fragmentGate = useEffect('note:fragment')
 
 const { entranceRef, entranceClass } = useViewEntrance()
 const study = useStudy()

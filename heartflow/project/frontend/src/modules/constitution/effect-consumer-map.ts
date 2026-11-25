@@ -15,13 +15,16 @@
 //   与 pending 区别——pending 表示「尚未审计/接线」，declared 表示「已审计、确认无门控、诚实声明式」。
 //   declared 在状态层恒渲染为「声明式」，永不显示「生效中」（名实诚实，不伪造宪法之实）。
 //
-// 现状（2026-10-22 更新）：50 个目标全部已解析（consumed:true）——其中 37 个经运行时真实消费
-// （css-var/composable/compliance-override/module-gate），13 个经诚实审计确认无真实门控可接、标 declared
+// 现状（2026-11-25 B1 评审后更新）：50 个目标全部已解析（consumed:true）——其中 39 个经运行时真实消费
+// （css-var/composable/compliance-override/module-gate），11 个经诚实审计确认无真实门控可接、标 declared
 // （scene:preset / timer:pause-interval / gesture:haptic / focus:interrupt / focus:return /
-// data:unfinished / behavior:tracking / relation:unbounded / note:auto-categorize /
-// note:fragment / stats:comparison / sanctuary:enable / sanctuary:auto-exit）；pending（待审计）计数归零。
+// behavior:tracking / relation:unbounded / note:auto-categorize /
+// stats:comparison / sanctuary:enable / sanctuary:auto-exit）；pending（待审计）计数归零。
 // 2026-10-22 新增「真太阳时四形态」（time:solar-clock / solar-timeline / solar-rebucket /
 // solar-shichen）⇒ 46→50，运行时真实消费 33→37，declared 不变。
+// 2026-11-25 B1 评审改判 2 条 declared → 真实消费：data:unfinished（module-gate，
+// collectLightDots 首行门控）、note:fragment（composable，Study.vue QuickCapture v-if 门控）；
+// 运行时真实消费 37→39，declared 13→11。两条均默认 enabled ⇒ 零行为变化。
 // ============================================================
 
 import type { EffectTarget } from '../../engine/constitution-effects'
@@ -98,8 +101,8 @@ export const EFFECT_CONSUMER_MAP: EffectConsumer[] = [
   // ===== 数据 / 记录呈现（pending）=====
   { target: 'data:auto-archive', label: getTargetLabel('data:auto-archive'), form: 'data', consumed: true, mechanism: 'module-gate', consumer: 'modules/archive/auto-archive.ts（runAutoArchive 门控 isTargetActive；默认 elastic-eternal 禁用→零动作）', note: '任务②落地：自动归档特性已建（modules/archive/auto-archive.ts + useAutoArchive.ts）。由默认 elastic-eternal「数据不自动归档」disable 规则门控——仅当用户显式启用 data:auto-archive 才按 90 天阈值自动归档留光阁冥想/释怀 + 笔记（第34条归档而非删除），本地审计日志、可逆、纯本地零网络；默认关闭→绝不静默动数据。mechanism 由 declared→module-gate，与引擎 CONSUMED_TARGETS 同步。' },
   { target: 'data:cleanup', label: getTargetLabel('data:cleanup'), form: 'data', consumed: true, mechanism: 'module-gate', consumer: 'modules/data-sovereignty/manual-cleanup.ts（isCleanupEnabled 门控；默认 elastic-safety 禁用→入口不渲染）', note: '任务② B 类样板落地：手动数据整理特性已建（modules/data-sovereignty/manual-cleanup.ts + components/DataCleanupPanel.vue）。由默认 elastic-safety「不自动清理历史数据」disable 规则门控——仅当用户显式启用 data:cleanup 才出现「逐项勾选+显式确认」入口，列出超期已完成会话、软归档（标记 archived、可还原、非硬删）、纯本地零网络、绝不自动运行；默认关闭→入口不渲染。mechanism 由 declared→module-gate，与引擎 CONSUMED_TARGETS 同步。' },
-  { target: 'data:unfinished', label: getTargetLabel('data:unfinished'), form: 'data', consumed: true, mechanism: 'declared', consumer: '（诚实声明式·无运行时门控·已封口）', note: 'A2 账本封口：经诚实审计无对应可门控特征（仅手动 confirmCleanup，无 force-complete/auto-archive 逻辑），诚实声明式·不影响运行时·不伪造宪法之实【决策已定·永久诚实声明·永不建】' },
-  { target: 'behavior:tracking', label: getTargetLabel('behavior:tracking'), form: 'behavior', consumed: true, mechanism: 'declared', consumer: '（诚实声明式·无运行时门控·已封口）', note: 'A2 账本封口：行为追踪无对应可门控运行时逻辑（无 tracking 实现），诚实声明式·不影响运行时·不伪造宪法之实' },
+  { target: 'data:unfinished', label: getTargetLabel('data:unfinished'), form: 'data', consumed: true, mechanism: 'module-gate', consumer: 'modules/unfinished/index.ts（collectLightDots 首 isTargetActive 门控）', note: '2026-11-25 B1 评审改判：declared→module-gate。默认 elastic-self-care enabled ⇒ 光点照常产出（零行为变化）；关闭后只停自动浮现新光点，不删既有 KV 数据、手动放入未完成花园照常可用。与引擎 CONSUMED_TARGETS 同源。' },
+  { target: 'behavior:tracking', label: getTargetLabel('behavior:tracking'), form: 'behavior', consumed: true, mechanism: 'declared', consumer: '（诚实声明式·无干净门控点·已封口）', note: 'B1 评审（2026-11-25）维持 declared：确有素镜墙行为记录/hf:word_history 管线，但由用户触发的字镜/定音分析产生，写入在独立模块；宪法门控只能遮显示、不能截写入，非干净门控点。攀比游戏化侧已由 useGrowthToggles fail-closed 覆盖。诚实声明式，不伪造宪法之实。' },
   { target: 'behavior:reminder', label: getTargetLabel('behavior:reminder'), form: 'behavior', consumed: true, mechanism: 'module-gate', consumer: 'modules/anchor/celebration.ts (checkReminders 门控默认诱导型提醒 time/idle/streak)', note: 'A2 批② 已接线：isTargetActive 活跃时抑制 App 默认诱导型提醒（固定频率/因间隔/鼓励），用户自建规则不受影响，不造宪法陷阱' },
   { target: 'emotion:visualization', label: getTargetLabel('emotion:visualization'), form: 'data', consumed: true, mechanism: 'composable', consumer: 'views/EmotionGarden.vue (trend/calendar sections v-if 门控 isTargetActive)', note: 'A2.3 批3 已接线（情绪可视化显隐受宪法条款门控，默认启用零行为变化）' },
   { target: 'emotion:neutral', label: getTargetLabel('emotion:neutral'), form: 'data', consumed: true, mechanism: 'composable', consumer: "views/EmotionGarden.vue (ambient mood tint gated by isTargetActive('emotion:neutral')；启用后去除冷暖/明暗倾向性辉光，落实第4条只呈现不评判)", note: '任务②落地：情绪中性呈现特性已建（views/EmotionGarden.vue 根容器 ambient 类受 isTargetActive 门控）。启用宪法条款 emotion:neutral 后，情绪花房以均匀中性辉光呈现，去除 warm/bright/dim 倾向性着色——直接服务第4条「只呈现不评判」。默认关闭→保持原有氛围辉光，零行为变化。mechanism 由 declared→composable，与引擎 CONSUMED_TARGETS 同步。' },
@@ -107,8 +110,8 @@ export const EFFECT_CONSUMER_MAP: EffectConsumer[] = [
   { target: 'relation:auto-analyze', label: getTargetLabel('relation:auto-analyze'), form: 'data', consumed: true, mechanism: 'composable', consumer: 'modules/relation/bond-bridge.ts (bondRecommendations 门控 isTargetActive；disable 型默认抑制自动分析)', note: 'A2.3 批3 已接线（自动分析推荐受宪法条款门控，默认抑制、用户关闭约束后放开）' },
   { target: 'relation:unbounded', label: getTargetLabel('relation:unbounded'), form: 'data', consumed: true, mechanism: 'declared', consumer: '（诚实声明式·无运行时门控·已封口）', note: 'A2 账本封口：关系留白无对应可门控运行时特征（关系数据未做自动分析即天然留白，relation:auto-analyze 已消费），诚实声明式·不影响运行时·不伪造宪法之实【决策已定·永久诚实声明·永不建】' },
   { target: 'note:auto-categorize', label: getTargetLabel('note:auto-categorize'), form: 'data', consumed: true, mechanism: 'declared', consumer: '（诚实声明式·无运行时门控·已封口）', note: 'A2 账本封口：笔记自动分类无对应可门控运行时逻辑（无 auto-categorize 实现），诚实声明式·不影响运行时·不伪造宪法之实' },
-  { target: 'note:fragment', label: getTargetLabel('note:fragment'), form: 'data', consumed: true, mechanism: 'declared', consumer: '（诚实声明式·无运行时门控·已封口）', note: 'A2 账本封口：片段记录无对应可门控运行时特征（笔记已支持片段形式，无宪法门控点），诚实声明式·不影响运行时·不伪造宪法之实' },
-  { target: 'stats:comparison', label: getTargetLabel('stats:comparison'), form: 'data', consumed: true, mechanism: 'declared', consumer: '（诚实声明式·无运行时门控·已封口）', note: 'A2 账本封口：统计比较性展示无对应可门控组件（无排行/比较 UI），第51条禁攀比由 elastic-no-comparison 约束，诚实声明式·不影响运行时·不伪造宪法之实【决策已定·永久诚实声明·永不建】' },
+  { target: 'note:fragment', label: getTargetLabel('note:fragment'), form: 'data', consumed: true, mechanism: 'composable', consumer: "views/Study.vue（QuickCapture v-if useEffect('note:fragment')）", note: '2026-11-25 B1 评审改判：declared→composable。fragment 式快速记录入口受门控，默认 elastic-light-memory enabled ⇒ 入口照常渲染、零变化；关闭后隐藏入口，study.quickCapture() / API 直调不变。与引擎 CONSUMED_TARGETS 同源。' },
+  { target: 'stats:comparison', label: getTargetLabel('stats:comparison'), form: 'data', consumed: true, mechanism: 'declared', consumer: '（诚实声明式·无攀比门控点·已封口）', note: 'B1 评审（2026-11-25）维持 declared：确有分支对比/策略对比/收支排行/年度对比 UI，但均为用户自身数据对比，符合第51条「成长只与自己比较」；社交攀比已由 growth-toggles 默认 false + RankChannel 不呈现排行覆盖。诚实声明式，不伪造宪法之实。' },
   { target: 'stats:show-panel', label: getTargetLabel('stats:show-panel'), form: 'data', consumed: true, mechanism: 'composable', consumer: 'components/StatsPanel.vue (root v-if 门控 isTargetActive)', note: 'A2.3 批3 已接线（统计面板显隐受宪法条款门控，默认启用零行为变化）' },
 
   // ===== 真太阳时四形态（跨房间 · 2026-10-22）=====
@@ -118,7 +121,7 @@ export const EFFECT_CONSUMER_MAP: EffectConsumer[] = [
   { target: 'time:solar-shichen', label: getTargetLabel('time:solar-shichen'), form: 'data', consumed: true, mechanism: 'module-gate', consumer: 'modules/solar-time/use-solar-time.ts（shichenOfSolarMinutes 十二时辰；shichen 开启时才换算）', note: '真太阳时·对照十二时辰（形态④）：打通黄历时辰口径 —— 子时**起于 23:00、止于次日 01:00 跨零点**（这是十二时辰最易写错的一处，已被单测锁定）。用钟表时算时辰会整体错位约等于经度时差（可达数小时），故必须用真太阳时。默认关闭⇒不做时辰换算。' },
 
   // ===== 安全岛（pending）=====
-  { target: 'sanctuary:enable', label: getTargetLabel('sanctuary:enable'), form: 'behavior', consumed: true, mechanism: 'declared', consumer: '（诚实声明式·规则级 elastic-sanctuary 门控·非 isTargetActive 运行时）', note: 'A2 账本封口：安全岛可用性由规则级 useRuleEnabled("elastic-sanctuary") 门控（非 isTargetActive 效果目标系统），诚实声明式·不影响「效果目标」运行时；与引擎 CONSUMED_TARGETS 一致（不在其中）【决策已定·永久诚实声明·永不建】' },
+  { target: 'sanctuary:enable', label: getTargetLabel('sanctuary:enable'), form: 'behavior', consumed: true, mechanism: 'declared', consumer: '（诚实声明式·规则级 elastic-sanctuary 门控·非 isTargetActive 运行时）', note: 'B1 评审（2026-11-25）维持 declared：确有运行时特性 useDesktopSilentOverlay，门控走规则级 useRuleEnabled("elastic-sanctuary")，已有等价门控，重复接线造双闸；不在引擎 CONSUMED_TARGETS（该集合仅登记经 isTargetActive 消费的效果目标）。诚实声明式，不伪造宪法之实。' },
   { target: 'sanctuary:auto-exit', label: getTargetLabel('sanctuary:auto-exit'), form: 'behavior', consumed: true, mechanism: 'declared', consumer: '（诚实声明式·无运行时门控·已封口）', note: 'A2 账本封口：安全岛自动退出仅类型联合占位（DEFAULT_EFFECT_MAP 无效果条目、无消费点），诚实声明式·不影响运行时·不伪造宪法之实【决策已定·永久诚实声明·永不建】' },
 
   // ===== 传递 / 分享边界（module-gate）=====

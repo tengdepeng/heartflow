@@ -16,7 +16,8 @@ describe('消费账本完整性', () => {
   it('枚举全部 50 个 EffectTarget 且无重复（含真太阳时四形态）', () => {
     // 2026-10-22：新增真太阳时四形态（time:solar-clock / solar-timeline /
     // solar-rebucket / solar-shichen）⇒ 46 → 50。四者均为运行时真实消费，
-    // 故 runtime 数同步 33 → 37，declared 仍是 13（未变）。
+    // 故 runtime 数同步 33 → 37。2026-11-25 B1 评审改判 data:unfinished /
+    // note:fragment 两条 declared → 真实消费 ⇒ runtime 37 → 39、declared 13 → 11。
     expect(EFFECT_CONSUMER_MAP.length).toBe(50)
     const uniq = new Set(EFFECT_CONSUMER_MAP.map(c => c.target))
     expect(uniq.size).toBe(50)
@@ -41,17 +42,24 @@ describe('与 CONSUMED_TARGETS 的真实消费语义一致', () => {
     }
   })
 
-  it('已解析 50 个、待接线 0 个（37 运行时真实消费 + 13 诚实声明式 declared）', () => {
-    // 2026-10-22：真太阳时四形态接入 ⇒ resolved 46→50、runtime 33→37，
-    // declared 仍 13（那批「诚实审计确认无门控可接」的目标未变）。
+  it('已解析 50 个、待接线 0 个（39 运行时真实消费 + 11 诚实声明式 declared）', () => {
+    // 2026-10-22：真太阳时四形态接入 ⇒ resolved 46→50、runtime 33→37；
+    // 2026-11-25 B1 评审改判 data:unfinished / note:fragment ⇒ runtime 37→39、declared 13→11。
     const resolved = EFFECT_CONSUMER_MAP.filter(c => c.consumed)
     expect(resolved.length).toBe(50)
     // 无待接线目标（全部 consumed:true，pending 计数归零，由账本头注释诚实声明）
     expect(EFFECT_CONSUMER_MAP.filter(c => !c.consumed)).toHaveLength(0)
     const declared = EFFECT_CONSUMER_MAP.filter(c => c.mechanism === 'declared')
-    expect(declared.length).toBe(13)
+    expect(declared.length).toBe(11)
     const runtime = EFFECT_CONSUMER_MAP.filter(c => c.consumed && c.mechanism !== 'declared')
-    expect(runtime.length).toBe(37)
+    expect(runtime.length).toBe(39)
+  })
+
+  it('B1 改判两条已接线：data:unfinished=module-gate、note:fragment=composable', () => {
+    expect(getEffectConsumer('data:unfinished')?.mechanism).toBe('module-gate')
+    expect(getEffectConsumer('note:fragment')?.mechanism).toBe('composable')
+    expect(CONSUMED_TARGETS.has('data:unfinished')).toBe(true)
+    expect(CONSUMED_TARGETS.has('note:fragment')).toBe(true)
   })
 
   it('已消费条目 mechanism 不得为 pending', () => {

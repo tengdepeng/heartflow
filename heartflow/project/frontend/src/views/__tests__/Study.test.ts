@@ -6,6 +6,9 @@ import { mount } from '@vue/test-utils'
 import { ref, computed, nextTick } from 'vue'
 import { storage } from '../../engine/storage'
 
+// 宪法 note:fragment 门控：可控 ref（默认 true，保持既有用例行为不变）
+const mockFragmentActive = ref(true)
+
 // ---- 模拟数据 ----
 const mockNotes = ref<NoteType[]>([])
 const mockLoad = vi.fn()
@@ -73,6 +76,11 @@ vi.mock('../../modules/study/types', () => ({
   formatNoteDate: vi.fn(() => '7/20'),
 }))
 
+// 宪法门控原语：返回可控 active ref，Study.vue 模板读 fragmentGate.active.value
+vi.mock('../../modules/constitution/use-effect', () => ({
+  useEffect: vi.fn((target: string) => ({ target, active: mockFragmentActive })),
+}))
+
 // 模拟 NoteEditor 组件（简化版）
 vi.mock('../../components/NoteEditor.vue', () => ({
   default: {
@@ -138,6 +146,7 @@ describe('Study 视图', () => {
   beforeEach(() => {
     vi.clearAllMocks()
     mockNotes.value = []
+    mockFragmentActive.value = true
   })
 
   // ---- 渲染 ----
@@ -149,6 +158,22 @@ describe('Study 视图', () => {
 
   it('渲染"新笔记"按钮', async () => {
     const wrapper = await getWrapper()
+    expect(wrapper.text()).toContain('新笔记')
+  })
+
+  // ---- 宪法 note:fragment：QuickCapture 速记入口门控 ----
+
+  it('note:fragment 开启时渲染 QuickCapture 速记入口', async () => {
+    mockFragmentActive.value = true
+    const wrapper = await getWrapper()
+    expect(wrapper.find('.qc').exists()).toBe(true)
+  })
+
+  it('note:fragment 关闭时隐藏 QuickCapture，但书房其它内容照常渲染', async () => {
+    mockFragmentActive.value = false
+    const wrapper = await getWrapper()
+    expect(wrapper.find('.qc').exists()).toBe(false)
+    expect(wrapper.text()).toContain('思绪书房')
     expect(wrapper.text()).toContain('新笔记')
   })
 

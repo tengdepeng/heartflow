@@ -7,6 +7,7 @@
 import { useGoal } from '../goal'
 import { getAnchors } from '../../engine/storage/anchor'
 import { storage } from '../../engine/storage'
+import { isTargetActive } from '../../engine/constitution-effect'
 
 export const UNFINISHED_KEY = 'hf:unfinished_v2'
 
@@ -56,6 +57,8 @@ function fmt(iso: string): string {
  * 汇聚为半透明光点。返回空数组时表示当前无需浮现。
  */
 export function collectLightDots(): LightDot[] {
+  // 宪法 data:unfinished：关闭后不再自动浮现新光点；既有 KV 数据不动，手动放入照常可用。
+  if (!isTargetActive('data:unfinished')) return []
   const dots: LightDot[] = []
   const goal = useGoal()
 
