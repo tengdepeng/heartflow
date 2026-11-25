@@ -10,7 +10,7 @@
 //      控制字符 / BOM / 空串 / 超长串）
 //   P2 错误口令必失败：任意明文 + 任意口令 ⇒ 错口令必抛 VaultDecryptError，
 //      且错误信息恒为 'VAULT_DECRYPT_FAILED'
-//   P3 载荷结构不变量：v 恒为 1，salt 解码 16 字节，iv 解码 12 字节
+//   P3 载荷结构不变量：v 恒为 2，salt 解码 16 字节，iv 解码 12 字节
 //   P4 随机化：两次加密同明文 ⇒ salt/iv/data 三者都不同
 //   P5 畸形载荷：任意畸形 base64 ⇒ 必抛 VaultDecryptError（不泄漏 DOMException）
 //   P6 HTML 转义（utils/html.ts）：转义后不可能出现可执行标签/事件属性
