@@ -240,4 +240,23 @@ function layerLabel(layer: string): string {
   font-size: var(--hf-f-xs);
   color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.5);
 }
+
+/* 第67批 A4：浅底无覆写，暖墨低 α 与深卡背景泄漏到浅底中灰卡。
+   .vt-panel/.vt-block 翻浅面；卡上标题/说明/按钮统一走暖墨通道（浅底自动翻深墨）。 */
+[data-bg="light"] .vt-panel { background: rgba(255, 255, 255, 0.88); }
+[data-bg="light"] .vt-block { background: rgba(31, 27, 22, 0.05); }
+[data-bg="light"] .vt-layout-btn:not(.vt-layout-btn--active) { background: rgba(31, 27, 22, 0.05); }
+
+[data-bg="light"] .vt-panel-sub,
+[data-bg="light"] .vt-block-label,
+[data-bg="light"] .vt-layout-btn,
+[data-bg="light"] .vt-hint,
+[data-bg="light"] .vt-gen-count,
+[data-bg="light"] .vt-gen-strength,
+[data-bg="light"] .vt-gen-layer { color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.9); }
+[data-bg="light"] .vt-panel-title,
+[data-bg="light"] .vt-layout-btn--active,
+[data-bg="light"] .vt-btn,
+[data-bg="light"] .vt-btn-danger,
+[data-bg="light"] .vt-gen-name { color: rgb(var(--hf-ink-warm-232-228-216-rgb)); }
 </style>

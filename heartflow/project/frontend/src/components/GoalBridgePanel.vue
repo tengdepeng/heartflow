@@ -221,4 +221,20 @@ function healthLabel(level: string): string {
 .gbp-li-tag--critical { color: #c46a5a; background: rgba(196, 106, 90, 0.15); }
 .gbp-li-tag--healthy { color: #8a9a7a; background: rgba(138, 154, 122, 0.15); }
 .gbp-hint { margin: 0; color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.5); font-size: var(--hf-f-xs); }
+
+/* W2 A4 第67批：同 gv-panel 变体——.gbp rgba(20,24,20,0.35) 浅底叠中灰 rgb(166,166,162)，
+   .gbp-block var(--bg-surface) 叠浅灰 rgb(211,211,208)，低 α 暖墨物理无解。
+   浅底翻浅面 + 文字翻深墨；深底 base 一字不改（值守恒）。 */
+[data-bg="light"] .gbp { background: rgba(255, 255, 255, 0.92); }
+[data-bg="light"] .gbp-block { background: rgba(255, 255, 255, 0.92); }
+
+[data-bg="light"] .gbp-badge,
+[data-bg="light"] .gbp-block-label,
+[data-bg="light"] .gbp-hint { color: rgba(43, 38, 32, 0.82); }
+
+/* 第67批补漏：.gbp-sum background rgba(10,12,10,0.5) 浅底叠 rgb(110,111,109) 深卡，
+   其无 class 的标签 span（探针前缀抓不到）仍 1.6:1；b 为硬编码暖白 #e8e4d8，翻浅面后须一并翻深墨防新回归。 */
+[data-bg="light"] .gbp-sum { background: rgba(255, 255, 255, 0.92); }
+[data-bg="light"] .gbp-sum b { color: #2b2620; }
+[data-bg="light"] .gbp-sum span { color: rgba(43, 38, 32, 0.82); }
 </style>
