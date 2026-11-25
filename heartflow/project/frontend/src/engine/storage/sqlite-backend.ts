@@ -9,17 +9,25 @@
 // 方案 A（INCR-596 止血）：本后端**不自动接入** getBackend() 主路径——加密信封
 // {__hf_enc, primary, device} 是不透明 blob，与本后端「按域展开 schema」的契约
 // 不兼容且无 peekRaw()，自动接入会让加密静默失效。书架/订阅等独立用途仍可显式
-// 通过 getSQLiteBackend() 使用本后端。如需让 SQLite 重新作主存储，须显式开关，
-// 留待方案 B 统一设计。
+// 通过 getSQLiteBackend() 使用本后端。方案 B 改用文件末尾的
+// SQLiteEnvelopeStorageBackend（单键信封 + peekRaw），仅在显式开关下接入主路径。
 // ============================================================
 
 import type { StorageBackend, StorageSchema } from './core'
 import { STORAGE_DEBOUNCE_MS, STORAGE_MAX_WAIT_MS } from './persist-policy'
 import {
+  sqliteGetKv,
+  sqliteSetKv,
   sqliteGetKvBatch,
   sqliteSetKvBatch,
   sqliteDeleteKvBatch,
 } from '../tauri-bridge'
+
+/**
+ * 单键信封在 SQLite kv_store 中的键名。
+ * 必须与 Rust `storage.rs::STORAGE_ENVELOPE_KEY` 完全一致（Rust 侧拒绝删除此键）。
+ */
+export const STORAGE_ENVELOPE_KEY = '__hf_storage_envelope'
 
 // Schema 中各域字段对应的 KV 键名
 const DOMAIN_KEYS = [
@@ -252,4 +260,157 @@ export function getSQLiteBackend(): SQLiteStorageBackend {
     _sqliteBackend = new SQLiteStorageBackend()
   }
   return _sqliteBackend
+}
+
+// ============================================================
+// 方案 B：单键信封后端
+// ------------------------------------------------------------
+// 与上面的 SQLiteStorageBackend（按域展开 schema:* 多键）语义完全不同：
+// 本后端把「整个 Schema / 加密信封」作为一个不透明 JSON blob 存进 kv_store
+// 的单个键 __hf_storage_envelope，满足 EncryptedStorageBackend 对内层后端
+// 「单键整体 blob + peekRaw()」的契约。仅在显式开关打开时才接入主路径。
+// ============================================================
+
+export class SQLiteEnvelopeStorageBackend implements StorageBackend {
+  readonly name = 'sqlite-envelope'
+
+  private _cache: StorageSchema | null = null
+  /** 单键原文（含加密信封），供启动期 peekRaw() 判断加密态 */
+  private _rawCache: string | null = null
+  private _initialized = false
+  private _loadedData = false
+  // 与 PlaintextFileStorageBackend / SQLiteStorageBackend 同款：写串行队列 + 防抖 + maxWait
+  private _writeChain: Promise<void> = Promise.resolve()
+  private _saveTimer: ReturnType<typeof setTimeout> | null = null
+  private _firstScheduleAt = 0
+  private _saveSeq = 0
+  private _dirty = false
+
+  /** 同步读取缓存；本后端不做惰性异步加载，统一由 initStorage() 预热。 */
+  load(): StorageSchema | null {
+    return this._cache
+  }
+
+  /** 读取单键（绝不读 schema:*）并解析到缓存。 */
+  async init(): Promise<void> {
+    if (this._initialized) return
+    this._initialized = true
+    try {
+      const result = await sqliteGetKv(STORAGE_ENVELOPE_KEY)
+      this._applyRaw(result.success && typeof result.data === 'string' ? result.data : null)
+    } catch {
+      this._applyRaw(null)
+    }
+  }
+
+  private _applyRaw(raw: string | null): void {
+    // clear() 写入的空字符串与「无键」等价
+    this._rawCache = raw && raw !== '' ? raw : null
+    this._cache = null
+    if (this._rawCache) {
+      try {
+        this._cache = JSON.parse(this._rawCache) as unknown as StorageSchema
+      } catch {
+        this._cache = null
+      }
+    }
+    this._loadedData = this._cache !== null
+  }
+
+  /** 返回最近一次读到的单键原文（含信封），供 readEnvelope() 使用。 */
+  peekRaw(): string | null {
+    return this._rawCache
+  }
+
+  save(schema: StorageSchema): void {
+    this._cache = schema
+    this._rawCache = JSON.stringify(schema)
+    this._loadedData = true
+    this._dirty = true
+    this._schedulePersist()
+  }
+
+  private _schedulePersist(): void {
+    const now = Date.now()
+    if (this._saveTimer === null) this._firstScheduleAt = now
+    if (this._saveTimer !== null) clearTimeout(this._saveTimer)
+    const remaining = STORAGE_MAX_WAIT_MS - (now - this._firstScheduleAt)
+    const delay = Math.max(0, Math.min(STORAGE_DEBOUNCE_MS, remaining))
+    this._saveTimer = setTimeout(() => {
+      this._saveTimer = null
+      this._firstScheduleAt = 0
+      void this._flushNow()
+    }, delay)
+  }
+
+  private _flushNow(): Promise<void> {
+    this._dirty = false
+    const snapshot = this._cache
+    if (snapshot === null) return this._writeChain
+    const seq = ++this._saveSeq
+    this._writeChain = this._writeChain.then(async () => {
+      if (seq !== this._saveSeq) return
+      await this._persist(snapshot)
+    })
+    return this._writeChain
+  }
+
+  private async _persist(schema: StorageSchema): Promise<void> {
+    try {
+      await sqliteSetKv(STORAGE_ENVELOPE_KEY, JSON.stringify(schema))
+    } catch (e) {
+      console.error('[SQLiteEnvelopeBackend] 持久化失败:', e)
+    }
+  }
+
+  /**
+   * 清除：Rust 侧拒绝删除信封键（fail-closed），因此写空字符串而非 delete。
+   */
+  clear(): void {
+    this._cache = null
+    this._rawCache = null
+    this._loadedData = false
+    this._dirty = false
+    this._firstScheduleAt = 0
+    if (this._saveTimer !== null) {
+      clearTimeout(this._saveTimer)
+      this._saveTimer = null
+    }
+    this._writeChain = this._writeChain.then(() => this._writeEmpty())
+  }
+
+  private async _writeEmpty(): Promise<void> {
+    try {
+      await sqliteSetKv(STORAGE_ENVELOPE_KEY, '')
+    } catch (e) {
+      console.error('[SQLiteEnvelopeBackend] 清空信封失败:', e)
+    }
+  }
+
+  async flush(): Promise<void> {
+    if (this._saveTimer !== null) {
+      clearTimeout(this._saveTimer)
+      this._saveTimer = null
+      this._firstScheduleAt = 0
+      await this._flushNow()
+    } else if (this._dirty) {
+      await this._flushNow()
+    } else {
+      await this._writeChain
+    }
+  }
+
+  hasLoadedData(): boolean {
+    return this._loadedData
+  }
+}
+
+let _sqliteEnvelopeBackend: SQLiteEnvelopeStorageBackend | null = null
+
+/** 获取单键信封后端实例（单例） */
+export function getSQLiteEnvelopeBackend(): SQLiteEnvelopeStorageBackend {
+  if (!_sqliteEnvelopeBackend) {
+    _sqliteEnvelopeBackend = new SQLiteEnvelopeStorageBackend()
+  }
+  return _sqliteEnvelopeBackend
 }

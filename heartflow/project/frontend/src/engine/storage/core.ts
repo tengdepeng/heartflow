@@ -6,7 +6,9 @@
 import type { StorageSchema, AppConfig, WorldShellConfig } from '../../types'
 import { ref } from 'vue'
 import { isTauri } from '../../utils/platform'
+import { sqliteGetKv, sqliteSetKv } from '../tauri-bridge'
 import { STORAGE_DEBOUNCE_MS, STORAGE_MAX_WAIT_MS } from './persist-policy'
+import { getSQLiteEnvelopeBackend, STORAGE_ENVELOPE_KEY } from './sqlite-backend'
 import { DEFAULT_GESTURE_BINDINGS } from '../../modules/gesture/defaultBindings'
 import {
   encryptEnvelope,
@@ -29,6 +31,8 @@ import {
 export type { StorageSchema }
 
 const STORAGE_KEY = 'heartflow:storage'
+/** 方案 B 显式开关：只有该键为 '1' 且运行在 Tauri 下才改用单键信封后端 */
+const SQLITE_ENVELOPE_FLAG = 'hf:storage:sqlite-envelope'
 
 // 持久化节流参数（与 sqlite-backend.ts 共用同一口径，见 persist-policy.ts）
 export { STORAGE_DEBOUNCE_MS, STORAGE_MAX_WAIT_MS } from './persist-policy'
@@ -319,17 +323,37 @@ class EncryptedStorageBackend implements StorageBackend {
 let _inner: StorageBackend | null = null
 let _wrapped: StorageBackend | null = null
 
-// INCR-596 / 方案 A（止血）：SQLiteStorageBackend 不再自动接入主存储路径。
-// 加密信封是 {__hf_enc, primary, device} 不透明 blob，与 SQLiteStorageBackend
-// 「按域展开 schema」的契约不兼容（且无 peekRaw），一旦被选为主存储会导致
-// 密文写不进去、启动不弹解锁、明文 schema:* 常驻、备份连 device_secret 带走。
-// Tauri 固定走明文 JSON 文件后端（cmd_save_storage / cmd_load_storage），
-// 它实现了 peekRaw()/save() 信封契约；Web 端始终 localStorage。
-// 如需显式启用 SQLite 作主存储，须另加开关，留待方案 B 统一设计。
+// 方案 A（INCR-596 止血）仍是默认：SQLiteStorageBackend 不接入主存储路径。
+// 加密信封 {__hf_enc, primary, device} 是不透明 blob，与它「按域展开 schema」
+// 的契约不兼容（且无 peekRaw），会自动让密文写不进去、启动不弹解锁。
+// 方案 B 二者并存：在显式开关（localStorage hf:storage:sqlite-envelope='1'）
+// 下，Tauri 改用 SQLiteEnvelopeStorageBackend——单键存整blob 且实现 peekRaw()，
+// 满足 EncryptedStorageBackend 契约；Web 端无论开关如何始终 localStorage。
+// 开关默认关闭，改动不自动重载/迁移（重启生效，见下方迁移函数）。
+
+/** 方案 B 开关是否打开（只反映 flag，不触碰任何后端/数据）。 */
+export function isSqliteEnvelopeMode(): boolean {
+  try {
+    return localStorage.getItem(SQLITE_ENVELOPE_FLAG) === '1'
+  } catch {
+    return false
+  }
+}
+
+/** 只写/删开关 flag；不重载后端、不迁移数据（调用方负责重启生效）。 */
+export function setSqliteEnvelopeMode(enabled: boolean): void {
+  try {
+    if (enabled) localStorage.setItem(SQLITE_ENVELOPE_FLAG, '1')
+    else localStorage.removeItem(SQLITE_ENVELOPE_FLAG)
+  } catch { /* localStorage 不可用时静默失败 */ }
+}
+
 function getInner(): StorageBackend {
   if (!_inner) {
     if (isTauri()) {
-      _inner = new PlaintextFileStorageBackend()
+      _inner = isSqliteEnvelopeMode()
+        ? getSQLiteEnvelopeBackend()
+        : new PlaintextFileStorageBackend()
     } else {
       _inner = new LocalStorageBackend()
     }
@@ -866,7 +890,7 @@ export function invalidateCache(): void {
   _schemaCache = null
 }
 
-/** 获取当前物理存储后端名称（localStorage / tauri-plaintext）。
+/** 获取当前物理存储后端名称（localStorage / tauri-plaintext / sqlite-envelope）。
  *  加密层是转换装饰，不在此反映；加密态由 encActive 单独表达。 */
 export function getStorageBackend(): string {
   return getInner().name
@@ -878,10 +902,92 @@ export async function flushStorage(): Promise<void> {
   if (b.flush) await b.flush()
 }
 
+/**
+ * 方案 B 数据迁移：把现有明文存储写入 SQLite kv_store 的单键信封（Rust 侧命令）。
+ * fail-soft：任何失败都只返回错误，不抛异常、**不自动打开开关**。
+ */
+export async function migrateToSqliteEnvelope(): Promise<{ ok: boolean; status?: string; error?: string }> {
+  if (!isTauri()) return { ok: false, error: '仅在桌面端可用' }
+  try {
+    const { invoke } = await import('@tauri-apps/api/core')
+    const raw = await invoke<string>('cmd_sqlite_migrate_storage')
+    if (typeof raw !== 'string') return { ok: false, error: '迁移返回格式异常' }
+    let parsed: unknown
+    try {
+      parsed = JSON.parse(raw)
+    } catch {
+      return { ok: false, error: '迁移返回非法 JSON' }
+    }
+    if (!parsed || typeof parsed !== 'object') return { ok: false, error: '迁移返回格式异常' }
+    const result = parsed as { status?: unknown; error?: unknown }
+    if (typeof result.status !== 'string') return { ok: false, error: '迁移返回缺少 status' }
+    if (result.status === 'error') {
+      return { ok: false, error: typeof result.error === 'string' ? result.error : '迁移失败' }
+    }
+    return { ok: true, status: result.status }
+  } catch (e) {
+    return { ok: false, error: e instanceof Error ? e.message : String(e) }
+  }
+}
+
+/**
+ * 开启 SQLite 信封模式的端到端搬运（顺序不可颠倒）：
+ *   1. 先迁移 kv_store 里的旧 schema:* 域（默认主存储是 JSON 文件，Rust 迁移不覆盖它）；
+ *   2. 读 SQLite 单键现状；已有值（Rust 刚迁移写入）则不覆盖，只记 status；
+ *   3. 单键为空才取当前数据写入：明文态用 loadSchema()，加密且已解锁用 peekRaw() 信封原文；
+ *   4. 全部成功后才打开开关（重启生效）。
+ * 全程 fail-soft：不抛异常，任一步失败都不打开开关。
+ */
+export async function enableSqliteEnvelopeMode(): Promise<{ ok: boolean; error?: string; status?: string }> {
+  // 1. 迁移旧 schema:*；失败不继续、不写 flag
+  const migrated = await migrateToSqliteEnvelope()
+  if (!migrated.ok) return { ok: false, error: migrated.error, status: migrated.status }
+
+  // 2. SQLite 单键现状（CommandResult 兼容：失败按空串处理）
+  let current = ''
+  try {
+    const read = await sqliteGetKv(STORAGE_ENVELOPE_KEY)
+    current = read.success ? (read.data ?? '') : ''
+  } catch {
+    current = ''
+  }
+
+  // 3. 仅当为空才写入当前数据，避免用旧内存态冲掉刚迁移的结果
+  if (!current) {
+    // 加密态未解锁时内存只有默认 schema，贸然搬运会把空白写进 SQLite ⇒ 拒绝
+    if (isUnlockRequired()) {
+      return { ok: false, error: '存储仍处于加密锁定状态，请先解锁后再切换', status: migrated.status }
+    }
+    const raw = getBackend().peekRaw?.() ?? null
+    let encrypted = false
+    if (raw) {
+      try {
+        encrypted = isEncryptedPayload(JSON.parse(raw))
+      } catch { /* 非 JSON → 按明文处理 */ }
+    }
+    // 已加密：原样搬运信封（含 __hf_enc/primary/device），绝不写解密后的明文，避免降级泄露
+    const payload = encrypted && raw ? raw : JSON.stringify(loadSchema())
+    try {
+      const written = await sqliteSetKv(STORAGE_ENVELOPE_KEY, payload)
+      if (!written.success) {
+        return { ok: false, error: written.error ?? '写入 SQLite 信封键失败', status: migrated.status }
+      }
+    } catch (e) {
+      return { ok: false, error: e instanceof Error ? e.message : String(e), status: migrated.status }
+    }
+  }
+
+  // 4. 迁移/搬运都成功后才打开 flag
+  setSqliteEnvelopeMode(true)
+  return { ok: true, status: migrated.status }
+}
+
 /** 初始化存储（应用启动时调用） */
 export async function initStorage(): Promise<void> {
-  // 方案 A：主路径已固定为 PlaintextFileStorageBackend，无需再探测 Rust SQLite
+  // 方案 A 默认：主路径固定为 PlaintextFileStorageBackend，不再探测 Rust SQLite
   // （原 detectSqliteAvailable() 是一次无意义 IPC 且拖慢启动）。
+  // 方案 B：仅当显式开关打开时，getInner() 才切到 SQLiteEnvelopeStorageBackend；
+  // 两者共用同一套信封探测/解锁流程，开关不影响本函数的探测逻辑。
   const backend = getBackend()
   // 先预热底层，填 _rawCache（含原始磁盘字符串）
   await backend.init?.()

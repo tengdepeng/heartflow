@@ -142,6 +142,11 @@ export async function sqliteGetAllKv(): Promise<CommandResult<string>> {
   return safeInvoke<string>('cmd_sqlite_get_all_kv')
 }
 
+/** 方案 B：将现有明文存储迁移到 SQLite kv_store 单键信封（返回 JSON 字符串） */
+export async function sqliteMigrateStorage(): Promise<CommandResult<string>> {
+  return safeInvoke<string>('cmd_sqlite_migrate_storage')
+}
+
 /** 备份数据库 */
 export async function sqliteBackup(): Promise<CommandResult<string>> {
   return safeInvoke<string>('cmd_sqlite_backup')

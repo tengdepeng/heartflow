@@ -27,6 +27,25 @@
         <button class="panel-btn danger" @click="disableConfirmOpen = true">关闭加密</button>
       </div>
 
+      <!-- 方案 B：SQLite 单键信封主存储（实验性，默认关闭，需重启生效） -->
+      <div class="setting-row">
+        <span class="setting-label">SQLite 信封主存储（实验）</span>
+        <label class="toggle">
+          <input
+            type="checkbox"
+            :checked="sqliteEnvelopeOn"
+            :disabled="sqliteBusy"
+            @change="toggleSqliteEnvelope"
+          />
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+      <p class="enc-hint">
+        默认关闭。该模式把加密信封存进 SQLite kv_store 单键，开启时会先迁移旧数据并搬运当前存储，完成后需重启应用生效。
+      </p>
+      <p v-if="sqliteNotice" class="enc-hint">{{ sqliteNotice }}</p>
+      <p v-if="sqliteError" class="modal-err">{{ sqliteError }}</p>
+
       <!-- 自动备份 -->
       <div class="setting-row">
         <span class="setting-label">自动备份</span>
@@ -149,6 +168,11 @@ import { useViewEntrance } from '../../composables/useViewEntrance'
 import { useDataSecurity } from '../../modules/safety/composables/useDataSecurity'
 import { getSafetyConfig, updateDataSecurity } from '../../modules/safety'
 import { useUnlockStore } from '../../stores/unlock'
+import {
+  isSqliteEnvelopeMode,
+  enableSqliteEnvelopeMode,
+  setSqliteEnvelopeMode,
+} from '../../engine/storage/core'
 
 useViewEntrance()
 
@@ -160,6 +184,44 @@ const unlockStore = useUnlockStore()
 const encryptionOn = computed(() => unlockStore.isEncryptionActive)
 
 const busy = ref(false)
+
+// 方案 B 显式开关（实验性）：迁移成功才打开；任何失败都不打开
+const sqliteEnvelopeOn = ref(isSqliteEnvelopeMode())
+const sqliteBusy = ref(false)
+const sqliteError = ref('')
+const sqliteNotice = ref('')
+
+async function toggleSqliteEnvelope(e: Event) {
+  const input = e.target as HTMLInputElement
+  const checked = input.checked
+  sqliteError.value = ''
+  sqliteNotice.value = ''
+  if (!checked) {
+    setSqliteEnvelopeMode(false)
+    sqliteEnvelopeOn.value = false
+    sqliteNotice.value = '已关闭 SQLite 信封主存储，请重启应用后生效。'
+    return
+  }
+  sqliteBusy.value = true
+  try {
+    const result = await enableSqliteEnvelopeMode()
+    if (!result.ok) {
+      input.checked = false
+      sqliteEnvelopeOn.value = false
+      sqliteError.value = `开启失败：${result.error ?? '未知错误'}`
+      return
+    }
+    // enableSqliteEnvelopeMode 内部已打开开关（仅在搬运/迁移全部成功后）
+    sqliteEnvelopeOn.value = true
+    sqliteNotice.value = `数据搬运完成（${result.status ?? 'ok'}），请重启应用后生效。`
+  } catch (err) {
+    input.checked = false
+    sqliteEnvelopeOn.value = false
+    sqliteError.value = `开启失败：${err instanceof Error ? err.message : String(err)}`
+  } finally {
+    sqliteBusy.value = false
+  }
+}
 
 // 启用加密模态
 const setModalOpen = ref(false)
