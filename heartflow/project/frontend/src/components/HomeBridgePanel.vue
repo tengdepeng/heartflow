@@ -31,7 +31,7 @@
       <div class="hbp-heat-row">
         <div v-for="r in heatmapRows" :key="r.roomId" class="hbp-heat" data-test="hbp-heat">
           <div class="hbp-heat-head">
-            <span class="hbp-heat-icon" :style="{ background: r.color }">{{ r.roomName.charAt(0) }}</span>
+            <span class="hbp-heat-icon" :style="{ '--hbp-heat-src': r.color }">{{ r.roomName.charAt(0) }}</span>
             <span class="hbp-heat-name">{{ r.roomName }}</span>
           </div>
           <div class="hbp-heat-metrics">
@@ -208,7 +208,7 @@ function tlPct(count: number): string {
 .hbp-heat-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(126px, 1fr)); gap: var(--hf-s-sm); }
 .hbp-heat { border: 1px solid rgba(var(--hf-black-rgb), 0.05); border-radius: var(--hf-r-md); padding: var(--hf-s-sm); background: var(--w2-hbp-heat-bg, rgba(var(--hf-white-rgb), 0.5)); }
 .hbp-heat-head { display: flex; align-items: center; gap: var(--hf-s-xs); margin-bottom: var(--hf-s-xs); }
-.hbp-heat-icon { width: 20px; height: 20px; border-radius: var(--hf-r-xs); display: grid; place-items: center; font-size: 0.7rem; color: var(--hf-white); }
+.hbp-heat-icon { width: 20px; height: 20px; border-radius: var(--hf-r-xs); display: grid; place-items: center; font-size: 0.7rem; color: var(--hf-white); background: var(--hbp-heat-src, var(--hf-white)); }
 .hbp-heat-name { font-size: 0.8rem; font-weight: var(--hf-fw-semibold); }
 .hbp-heat-metrics { display: flex; flex-wrap: wrap; gap: var(--hf-s-sm); }
 .hbp-heat-m { font-size: 0.7rem; opacity: var(--w2-hbp-heat-m-op, 0.7); color: var(--w2-hbp-heat-m-fg, inherit); }
@@ -307,4 +307,14 @@ html:not([data-bg="light"]) .hbp-health--growing { color: #93b8dc; }
 html:not([data-bg="light"]) .hbp-health--sprout { color: #dd9889; }
 html:not([data-bg="light"]) .hbp-health--idle { color: #aeb4bc; }
 
+
+/* 第55批 A4 浅底：heat-icon 内联房间色是中亮彩色，白字 2.32~4.00 不足；黑字对最暗色 rgb(106,90,74) 上限仅 3.16 物理无解。
+   根治：inline 只传 CSS 变量，浅底用 color-mix 把房间色浅化到 30%（探针读 backgroundColor 可见），文字翻深墨。深底仍由既有 !important 暗底覆盖，值守恒。 */
+[data-bg="light"] .hbp-heat-icon { background: color-mix(in srgb, var(--hbp-heat-src, #888) 30%, white); color: #17130d; }
+/* recs-tag 白字压中亮优先级色不足 ⇒ 浅底翻深墨；深墨 α 弱文字提 α */
+[data-bg="light"] .hbp-recs-tag { color: #17130d; }
+[data-bg="light"] .hbp-recs-act { --w2-hbp-recs-act-op: 1; --w2-hbp-recs-act-fg: rgba(43,47,54,0.92); }
+[data-bg="light"] .hbp-block-label { --w2-hbp-block-label-op: 1; --w2-hbp-block-label-fg: rgba(43,47,54,0.92); }
+[data-bg="light"] .hbp-sub { --w2-hbp-sub-op: 1; --w2-hbp-sub-fg: rgba(43,47,54,0.92); }
+[data-bg="light"] .hbp-health { color: #3a4050; }
 </style>
