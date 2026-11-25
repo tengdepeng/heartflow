@@ -73,7 +73,7 @@ function onCta() {
 .hf-empty__icon {
   font-size: var(--hf-f-6xl);
   line-height: 1;
-  opacity: 0.55;
+  opacity: 0.9;
 }
 .hf-empty__glow {
   position: absolute;
