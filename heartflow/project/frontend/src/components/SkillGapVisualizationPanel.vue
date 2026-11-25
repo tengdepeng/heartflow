@@ -397,7 +397,7 @@ onMounted(refresh)
 .sgv-matrix-ann em.is-critical { background: rgba(196,106,90,0.16); color: #c46a5a; }
 .sgv-matrix-ann em.is-warning { background: rgba(216,154,90,0.16); color: #d89a5a; }
 .sgv-matrix-ann em.is-success { background: rgba(138,154,122,0.16); color: #8a9a7a; }
-.sgv-matrix-ann em.is-info { background: rgba(107,159,196,0.16); color: var(--accent-blue); }
+.sgv-matrix-ann em.is-info { background: rgba(107,159,196,0.16); color: var(--accent-text); }
 
 .sgv-insights { list-style: none; margin: var(--hf-s-xs) 0 0; padding: var(--hf-s-sm) 0 0; border-top: 1px dashed rgba(var(--accent-rgb), 0.14); display: flex; flex-direction: column; gap: var(--hf-s-xs); }
 .sgv-insights li { font-size: var(--hf-f-xs); color: rgba(232, 221, 208, 0.55); }

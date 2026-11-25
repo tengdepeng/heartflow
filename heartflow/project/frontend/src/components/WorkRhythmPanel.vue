@@ -197,7 +197,7 @@ onMounted(() => worklog.load())
   color: #e8b64c;
 }
 .wrh-rhythm-tag.rt-marathoner { background: rgba(138, 154, 122, 0.18); color: #8a9a7a; }
-.wrh-rhythm-tag.rt-steady { background: rgba(107, 159, 196, 0.18); color: var(--accent-blue); }
+.wrh-rhythm-tag.rt-steady { background: rgba(107, 159, 196, 0.18); color: var(--accent-text); }
 .wrh-rhythm-tag.rt-irregular { background: rgba(196, 106, 90, 0.18); color: #c46a5a; }
 .wrh-rhythm-main { flex: 1; display: flex; flex-direction: column; gap: var(--hf-s-xs); min-width: 0; }
 .wrh-rhythm-desc { font-size: var(--hf-f-xs); font-weight: var(--hf-fw-medium); color: rgba(240, 210, 150, 0.85); line-height: 1.5; }
@@ -243,7 +243,7 @@ onMounted(() => worklog.load())
   background: rgba(107, 159, 196, 0.08); border: 1px solid rgba(107, 159, 196, 0.15);
   font-size: var(--hf-f-micro);
 }
-.wrh-focus-time { color: var(--accent-blue); font-weight: var(--hf-fw-semibold); }
+.wrh-focus-time { color: var(--accent-text); font-weight: var(--hf-fw-semibold); }
 .wrh-focus-day { color: rgba(232, 182, 76, 0.6); }
 .wrh-focus-reliability { color: rgba(232, 182, 76, 0.4); }
 

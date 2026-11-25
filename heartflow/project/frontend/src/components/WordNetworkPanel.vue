@@ -451,7 +451,7 @@ function relationLabel(r: SemanticRelation): string {
   padding: var(--hf-s-xs) var(--hf-s-sm);
   border-radius: var(--hf-r-md);
   font-size: var(--hf-f-xs);
-  color: var(--accent-blue);
+  color: var(--accent-text);
   background: rgba(107, 159, 196, 0.1);
   border: 1px solid rgba(107, 159, 196, 0.3);
 }

@@ -124,7 +124,8 @@ function confirm(): void {
 .imp-file input { display: none; }
 .imp-src { font-size: var(--hf-f-xs); color: #8a9a7a; }
 .imp-src--alipay { color: #8a9a7a; }
-.imp-src--wechat { color: var(--accent-blue); }
+.imp-src--wechat { color: var(--accent-text); }
+[data-bg="light"] .imp-src--wechat { color: color-mix(in srgb, var(--accent) 35%, white); }
 .imp-src--unionpay { color: #e0a96d; }
 .imp-count { font-size: var(--hf-f-xs); color: #8a9a7a; }
 

@@ -199,7 +199,7 @@ function fmtTime(iso: string): string {
 .pe-btn-primary {
   background: rgba(107, 159, 196, 0.12);
   border-color: rgba(107, 159, 196, 0.3);
-  color: var(--accent-blue);
+  color: var(--accent-text);
 }
 .pe-btn-danger {
   background: rgba(196, 106, 90, 0.1);

@@ -418,7 +418,7 @@ function submit() {
 .sp-corr-vs { opacity: 0.4; font-size: var(--hf-f-xs); }
 .sp-corr-delta { font-size: var(--hf-f-xs); opacity: 0.7; }
 .sp-corr-delta.is-up { color: #e06c8a; }
-.sp-corr-delta.is-down { color: var(--accent-blue); }
+.sp-corr-delta.is-down { color: var(--accent-text); }
 .sp-corr-insufficient { opacity: 0.85; font-size: var(--hf-f-xs); }
 .sp-corr-hint {
   margin: var(--hf-s-sm) 0 0;

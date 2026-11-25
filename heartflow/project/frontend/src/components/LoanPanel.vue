@@ -203,7 +203,8 @@ function doSettle(id: string): void {
 .lnp-sum-label { font-size: var(--hf-f-xs); color: #8a9a7a; }
 .lnp-sum-val { font-weight: var(--hf-fw-bold); font-size: var(--hf-f-base); }
 .lnp-sum-val--lend { color: var(--warning); }
-.lnp-sum-val--borrow { color: var(--accent-blue); }
+.lnp-sum-val--borrow { color: var(--accent-text); }
+[data-bg="light"] .lnp-sum-val--borrow { color: color-mix(in srgb, var(--accent) 35%, white); }
 .lnp-sum-overdue { display: flex; gap: var(--hf-s-xs); margin-left: auto; }
 .lnp-overdue-tag {
   font-size: var(--hf-f-xs); color: #c46a5a; border: 1px solid #7a4538; border-radius: var(--hf-r-xs); padding: var(--hf-s-xxs) var(--hf-s-xs);

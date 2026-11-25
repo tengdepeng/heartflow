@@ -243,7 +243,7 @@ function formatRange(range: { start: string; end: string }): string {
 .hrp-card-head { display: flex; justify-content: space-between; align-items: center; gap: var(--hf-s-sm); }
 .hrp-card-main { display: flex; align-items: center; gap: var(--hf-s-sm); flex-wrap: wrap; }
 .hrp-card-title { font-size: var(--hf-f-sm); font-weight: var(--hf-fw-semibold); color: #1a1a2e; }
-.hrp-card-period { font-size: var(--hf-f-xs); color: var(--accent-blue); background: rgba(107, 159, 196, 0.12); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-pill); }
+.hrp-card-period { font-size: var(--hf-f-xs); color: var(--accent-text); background: rgba(107, 159, 196, 0.12); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-pill); }
 .hrp-card-range { font-size: var(--hf-f-xs); color: #8a9a7a; }
 .hrp-card-meta { display: flex; align-items: center; gap: var(--hf-s-xs); }
 .hrp-score { font-size: var(--hf-f-md); font-weight: var(--hf-fw-bold); }

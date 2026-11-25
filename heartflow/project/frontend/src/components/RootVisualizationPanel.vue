@@ -165,7 +165,7 @@ function nodeY(id: string): number {
 .rvp-vitality-info { display: flex; flex-direction: column; gap: var(--hf-s-xs); }
 .rvp-vitality-rating { font-size: var(--hf-f-sm); font-weight: var(--hf-fw-semibold); padding: var(--hf-s-xxs) var(--hf-s-sm); border-radius: var(--hf-r-sm); width: fit-content; }
 .rvp-vitality-rating.vr-excellent { background: rgba(138,154,122,0.2); color: #8a9a7a; }
-.rvp-vitality-rating.vr-good { background: rgba(107,159,196,0.2); color: var(--accent-blue); }
+.rvp-vitality-rating.vr-good { background: rgba(107,159,196,0.2); color: var(--accent-text); }
 .rvp-vitality-rating.vr-fair { background: rgba(232,182,76,0.2); color: #e8b64c; }
 .rvp-vitality-rating.vr-poor, .rvp-vitality-rating.vr-critical { background: rgba(196,106,90,0.2); color: #c46a5a; }
 .rvp-vitality-weak { font-size: var(--hf-f-micro); color: rgba(138,154,122,0.6); }

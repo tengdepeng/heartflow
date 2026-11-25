@@ -410,7 +410,7 @@ function formatTime(ts: string): string {
 }
 .sev-info .cop-sug-sev {
   background: rgba(107, 159, 196, 0.14);
-  color: var(--accent-blue);
+  color: var(--accent-text);
 }
 .sev-positive .cop-sug-sev {
   background: rgba(138, 154, 122, 0.14);

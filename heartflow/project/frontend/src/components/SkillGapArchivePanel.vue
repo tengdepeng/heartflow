@@ -302,7 +302,7 @@ function gapWidth(g: { gapSize: number }): string {
 
 .sgp-priority--urgent { color: #c46a5a; border-color: rgba(196, 106, 90, 0.3); background: rgba(196, 106, 90, 0.08); }
 .sgp-priority--high { color: var(--warning); border-color: rgba(240, 192, 64, 0.3); background: rgba(240, 192, 64, 0.08); }
-.sgp-priority--medium { color: var(--accent-blue); border-color: rgba(107, 159, 196, 0.3); background: rgba(107, 159, 196, 0.08); }
+.sgp-priority--medium { color: var(--accent-text); border-color: rgba(107, 159, 196, 0.3); background: rgba(107, 159, 196, 0.08); }
 .sgp-priority--low { color: var(--text-secondary); border-color: rgba(var(--accent-rgb), 0.2); background: rgba(var(--accent-rgb), 0.06); }
 
 .sgp-gap-meta {

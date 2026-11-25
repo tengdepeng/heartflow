@@ -258,7 +258,7 @@ function restoreSnapshot(id: string) {
 .ca-btn-primary {
   background: rgba(107, 159, 196, 0.12);
   border-color: rgba(107, 159, 196, 0.3);
-  color: var(--accent-blue);
+  color: var(--accent-text);
 }
 .ca-btn:disabled {
   opacity: 0.35;
@@ -348,7 +348,7 @@ function restoreSnapshot(id: string) {
 .ca-chip.active {
   background: rgba(107, 159, 196, 0.12);
   border-color: rgba(107, 159, 196, 0.35);
-  color: var(--accent-blue);
+  color: var(--accent-text);
 }
 .ca-empty {
   margin: 0;

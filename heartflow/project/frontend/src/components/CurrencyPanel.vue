@@ -106,7 +106,8 @@ function fmt(n: number): string {
 .cu-input { flex: 1; min-width: 120px; background: #101310; border: 1px solid #374136; border-radius: var(--hf-r-sm); color: #d9decf; padding: var(--hf-s-xs) var(--hf-s-sm); font-size: var(--hf-f-xs); font-family: inherit; }
 .cu-btn { border-radius: var(--hf-r-sm); padding: var(--hf-s-xs) var(--hf-s-md); font-size: var(--hf-f-xs); cursor: pointer; font-family: inherit; }
 .cu-btn--ghost { background: transparent; border: 1px solid #4a5243; color: #d9decf; }
-.cu-btn--ghost:hover { border-color: var(--accent-blue); color: var(--accent-blue); }
+.cu-btn--ghost:hover { border-color: var(--accent-blue); color: var(--accent-text); }
+[data-bg="light"] .cu-btn--ghost:hover { color: color-mix(in srgb, var(--accent) 35%, white); }
 
 .cu-table { display: flex; flex-direction: column; gap: var(--hf-s-xs); margin-bottom: var(--hf-s-sm); }
 .cu-trow { display: grid; grid-template-columns: 1fr 90px 120px; gap: var(--hf-s-sm); align-items: center; background: #161a15; border-radius: var(--hf-r-sm); padding: var(--hf-s-xs) var(--hf-s-sm); }

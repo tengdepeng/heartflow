@@ -217,7 +217,7 @@ function commitGoal() {
   margin-bottom: var(--hf-s-xs);
 }
 .sp-title { font-size: var(--hf-f-base); font-weight: var(--hf-fw-semibold); }
-.sp-hint { font-size: var(--hf-f-xs); color: var(--accent-blue); }
+.sp-hint { font-size: var(--hf-f-xs); color: var(--accent-text); }
 .sp-note {
   margin: 0 0 var(--hf-s-md);
   font-size: var(--hf-f-xs);

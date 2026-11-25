@@ -497,7 +497,7 @@ function handleResolveAlert(id: string): void {
   border-radius: var(--hf-r-xs);
 }
 .shp-alert-level.lvl-info {
-  color: var(--accent-blue);
+  color: var(--accent-text);
   background: rgba(107, 159, 196, 0.12);
 }
 .shp-alert-level.lvl-warning {

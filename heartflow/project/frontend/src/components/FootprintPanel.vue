@@ -241,7 +241,7 @@ function typeColor(t: VisitType): string {
 .fp-btn-primary {
   background: rgba(107, 159, 196, 0.12);
   border-color: rgba(107, 159, 196, 0.3);
-  color: var(--accent-blue);
+  color: var(--accent-text);
 }
 .fp-btn:disabled {
   opacity: 0.35;

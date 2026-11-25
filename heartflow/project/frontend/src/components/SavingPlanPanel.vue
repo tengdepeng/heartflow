@@ -298,7 +298,8 @@ function onRemove(id: string): void {
 .sv-deposit { display: flex; gap: var(--hf-s-sm); margin-top: var(--hf-s-xs); flex-wrap: wrap; }
 .sv-logs { margin-top: var(--hf-s-sm); font-size: var(--hf-f-xs); }
 .sv-logs-t { color: #8a9a7a; margin-right: var(--hf-s-xs); }
-.sv-log-toggle { background: none; border: none; color: var(--accent-blue); cursor: pointer; font-size: var(--hf-f-xs); padding: 0; }
+.sv-log-toggle { background: none; border: none; color: var(--accent-text); cursor: pointer; font-size: var(--hf-f-xs); padding: 0; }
+[data-bg="light"] .sv-log-toggle { color: color-mix(in srgb, var(--accent) 35%, white); }
 .sv-log-list { margin: var(--hf-s-xs) 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: var(--hf-s-xxs); }
 .sv-log-list li { display: flex; gap: var(--hf-s-sm); font-size: var(--hf-f-xs); color: #b7c0a8; }
 .sv-log-list b { color: #e8c060; width: 90px; text-align: right; }

@@ -386,7 +386,7 @@ function pct(v: number): string {
 .hpp-rate-pred {
   font-size: var(--hf-f-md);
   font-weight: var(--hf-fw-bold);
-  color: var(--accent-blue);
+  color: var(--accent-text);
 }
 .hpp-arrow {
   color: #b5ab97;
@@ -500,7 +500,7 @@ small {
 }
 .dir-improving { color: #4c8a5a; }
 .dir-declining { color: #c46a5a; }
-.dir-stable { color: var(--accent-blue); }
+.dir-stable { color: var(--accent-text); }
 .dir-volatile { color: #b08020; }
 .hpp-trend-desc {
   color: #6b6353;
@@ -530,6 +530,6 @@ small {
 }
 .hpp-turning-prob {
   font-weight: var(--hf-fw-bold);
-  color: var(--accent-blue);
+  color: var(--accent-text);
 }
 </style>

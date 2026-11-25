@@ -1067,7 +1067,7 @@ const collectionSeeds = computed<CollectionSeed[]>(() => {
   font-weight: var(--hf-fw-semibold);
 }
 .dist-badge--lt10 { background: rgba(52, 211, 153, 0.15); color: var(--success); }
-.dist-badge--10to50 { background: rgba(107, 159, 196, 0.15); color: var(--accent-blue); }
+.dist-badge--10to50 { background: rgba(107, 159, 196, 0.15); color: var(--accent-text); }
 .dist-badge--50to100 { background: rgba(240, 192, 64, 0.15); color: var(--warning); }
 .dist-badge--100p { background: rgba(239, 68, 68, 0.15); color: var(--error); }
 .dist-count {
@@ -1214,7 +1214,7 @@ const collectionSeeds = computed<CollectionSeed[]>(() => {
   white-space: nowrap;
 }
 .value-tag--mint { background: rgba(52, 211, 153, 0.15); color: var(--success); }
-.value-tag--light { background: rgba(107, 159, 196, 0.15); color: var(--accent-blue); }
+.value-tag--light { background: rgba(107, 159, 196, 0.15); color: var(--accent-text); }
 .value-tag--used { background: rgba(240, 192, 64, 0.15); color: var(--warning); }
 .value-tag--display { background: rgba(160, 124, 140, 0.15); color: var(--accent-purple); }
 

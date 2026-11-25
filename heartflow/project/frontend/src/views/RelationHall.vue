@@ -1862,7 +1862,7 @@ function savePerson() {
 }
 
 .cadence-ok {
-  color: var(--accent-blue);
+  color: var(--accent-text);
   background: rgba(107, 159, 196, 0.08);
   border-color: rgba(107, 159, 196, 0.18);
 }

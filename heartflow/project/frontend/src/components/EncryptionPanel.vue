@@ -127,6 +127,7 @@ function fmtDate(iso: string): string {
 
 .en-actions { display: flex; gap: var(--hf-s-sm); flex-wrap: wrap; }
 .en-mini { background: transparent; border: 1px solid #4a5243; color: #d9decf; border-radius: var(--hf-r-sm); padding: var(--hf-s-xs) var(--hf-s-md); font-size: var(--hf-f-xs); cursor: pointer; font-family: inherit; }
-.en-mini:hover { border-color: var(--accent-blue); color: var(--accent-blue); }
+.en-mini:hover { border-color: var(--accent-blue); color: var(--accent-text); }
+[data-bg="light"] .en-mini:hover { color: color-mix(in srgb, var(--accent) 35%, white); }
 .en-mini--danger:hover { border-color: #c46a5a; color: #c46a5a; }
 </style>

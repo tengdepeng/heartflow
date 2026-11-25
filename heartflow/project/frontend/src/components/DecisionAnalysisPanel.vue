@@ -376,7 +376,7 @@ onMounted(() => {
   color: #8a9a7a;
 }
 .da-grade.g-b {
-  color: var(--accent-blue);
+  color: var(--accent-text);
 }
 .da-grade.g-c {
   color: var(--warning);
