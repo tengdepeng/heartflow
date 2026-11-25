@@ -6,9 +6,11 @@
 // 注意：依据《融合版 · 心流工坊完整蓝图15》第一层，主存储引擎必须是
 // 「明文 JSON/Markdown，用户可直接查看编辑」——因此主引擎在 Tauri 下
 // 使用 core.ts 的 PlaintextFileStorageBackend（cmd_save_storage/cmd_load_storage）。
-// 本 SQLite 后端暂不接入 getBackend() 主路径，预留给蓝图第八层「保险库房间」
-// 的 L3 加密存储（蓝图15 附录B/正文 line 1807：加密存储基础设施已在第一阶段
-// 数据治理层预留 L3 接口，保险库是首个完整实现，优先级 P2 第四阶段）。
+// 方案 A（INCR-596 止血）：本后端**不自动接入** getBackend() 主路径——加密信封
+// {__hf_enc, primary, device} 是不透明 blob，与本后端「按域展开 schema」的契约
+// 不兼容且无 peekRaw()，自动接入会让加密静默失效。书架/订阅等独立用途仍可显式
+// 通过 getSQLiteBackend() 使用本后端。如需让 SQLite 重新作主存储，须显式开关，
+// 留待方案 B 统一设计。
 // ============================================================
 
 import type { StorageBackend, StorageSchema } from './core'

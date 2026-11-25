@@ -9,7 +9,7 @@
     </div>
 
     <div class="panel-body">
-      <!-- 数据加密开关（B0：接活为真正的整库加密） -->
+      <!-- 数据加密开关（B0：主存储加密，schema v10） -->
       <div class="setting-row">
         <span class="setting-label">数据加密（本地存储）</span>
         <label class="toggle">
@@ -19,7 +19,7 @@
       </div>
 
       <p v-if="encryptionOn" class="enc-hint">
-        已启用：整库 AES-GCM-256 加密落盘。本机已开启设备兜底解锁——即使忘记口令，也能在本机恢复数据。
+        已启用：主存储（schema v10）AES-GCM-256 加密落盘。书架正文、订阅与 SQLite 结构化表不在加密范围。本机已开启设备兜底解锁——即使忘记口令，也能在本机恢复数据。
       </p>
 
       <div v-if="encryptionOn" class="panel-actions inline">
@@ -132,7 +132,7 @@
     <div v-if="disableConfirmOpen" class="modal-mask" @click.self="disableConfirmOpen = false">
       <div class="modal-card" role="dialog" aria-modal="true" aria-label="关闭本地存储加密">
         <h4 class="modal-title">关闭本地存储加密</h4>
-        <p class="modal-warn">关闭后整库将以明文 JSON 落盘，任何能访问本机文件者均可读取。确定继续？</p>
+        <p class="modal-warn">关闭后主存储将以明文 JSON 落盘，任何能访问本机文件者均可读取。确定继续？</p>
         <div class="modal-actions">
           <button class="panel-btn" @click="disableConfirmOpen = false">取消</button>
           <button class="panel-btn danger" :disabled="busy" @click="confirmDisable">关闭加密</button>

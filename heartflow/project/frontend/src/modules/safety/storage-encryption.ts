@@ -1,8 +1,8 @@
 // ============================================================
-// 存储信封加密（B0 整库加密工具）
+// 主存储信封加密（B0 主存储加密工具，schema v10）
 // ------------------------------------------------------------
-// 复用 vault-cipher 的成熟 AES-GCM-256 能力，把「整库 JSON」封装为
-// 双密文信封：
+// 复用 vault-cipher 的成熟 AES-GCM-256 能力，把「主存储 JSON（schema v10）」
+// 封装为双密文信封（书架正文/订阅/SQLite 结构化表不在加密范围）：
 //   - primary：用户口令加密（主防护，PBKDF2 派生）
 //   - device ：设备密钥加密（兜底，防口令丢失锁死）
 //
@@ -64,7 +64,7 @@ export async function decryptWithDeviceKey(payload: VaultCipherPayload, key: Cry
   return decodeUtf8PreservingBom(pt)
 }
 
-/** 整库加密：同一明文同时用口令（primary）与设备密钥（device）加密，落盘为信封。 */
+/** 主存储加密（schema v10）：同一明文同时用口令（primary）与设备密钥（device）加密，落盘为信封。书架正文/订阅/SQLite 结构化表不在加密范围。 */
 export async function encryptEnvelope(plaintext: string, pw: string, devKey: CryptoKey): Promise<StorageEnvelope> {
   const [primary, device] = await Promise.all([
     encryptWithPassphrase(plaintext, pw),

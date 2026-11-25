@@ -6,7 +6,6 @@
 import type { StorageSchema, AppConfig, WorldShellConfig } from '../../types'
 import { ref } from 'vue'
 import { isTauri } from '../../utils/platform'
-import { SQLiteStorageBackend } from './sqlite-backend'
 import { STORAGE_DEBOUNCE_MS, STORAGE_MAX_WAIT_MS } from './persist-policy'
 import { DEFAULT_GESTURE_BINDINGS } from '../../modules/gesture/defaultBindings'
 import {
@@ -320,35 +319,16 @@ class EncryptedStorageBackend implements StorageBackend {
 let _inner: StorageBackend | null = null
 let _wrapped: StorageBackend | null = null
 
-/**
- * Rust 侧 SQLite 后端可用性探测缓存（INCR-596）
- * null = 未探测；true = Rust 侧 8 个 SQLite command 已注册；false = 不可用
- */
-let _sqliteAvailable: boolean | null = null
-
-/** 启动时探测 Rust SQLite 后端是否可用（调一次轻量命令） */
-async function detectSqliteAvailable(): Promise<boolean> {
-  if (_sqliteAvailable !== null) return _sqliteAvailable
-  if (!isTauri()) { _sqliteAvailable = false; return false }
-  try {
-    // 动态导入避免循环依赖
-    const { sqliteGetAllKv } = await import('../tauri-bridge')
-    const r = await sqliteGetAllKv()
-    _sqliteAvailable = r.success
-  } catch {
-    _sqliteAvailable = false
-  }
-  return _sqliteAvailable
-}
-
+// INCR-596 / 方案 A（止血）：SQLiteStorageBackend 不再自动接入主存储路径。
+// 加密信封是 {__hf_enc, primary, device} 不透明 blob，与 SQLiteStorageBackend
+// 「按域展开 schema」的契约不兼容（且无 peekRaw），一旦被选为主存储会导致
+// 密文写不进去、启动不弹解锁、明文 schema:* 常驻、备份连 device_secret 带走。
+// Tauri 固定走明文 JSON 文件后端（cmd_save_storage / cmd_load_storage），
+// 它实现了 peekRaw()/save() 信封契约；Web 端始终 localStorage。
+// 如需显式启用 SQLite 作主存储，须另加开关，留待方案 B 统一设计。
 function getInner(): StorageBackend {
   if (!_inner) {
-    // INCR-596：Tauri 端优先走 Rust SQLite（已注册 8 command），
-    // 不可用时回退明文 JSON（cmd_save_storage / cmd_load_storage）。
-    // Web 端无 Rust 命令，始终 localStorage。
-    if (isTauri() && _sqliteAvailable) {
-      _inner = new SQLiteStorageBackend()
-    } else if (isTauri()) {
+    if (isTauri()) {
       _inner = new PlaintextFileStorageBackend()
     } else {
       _inner = new LocalStorageBackend()
@@ -900,8 +880,8 @@ export async function flushStorage(): Promise<void> {
 
 /** 初始化存储（应用启动时调用） */
 export async function initStorage(): Promise<void> {
-  // INCR-596：先探测 Rust SQLite 后端是否可用，让 getInner() 选对分支
-  await detectSqliteAvailable()
+  // 方案 A：主路径已固定为 PlaintextFileStorageBackend，无需再探测 Rust SQLite
+  // （原 detectSqliteAvailable() 是一次无意义 IPC 且拖慢启动）。
   const backend = getBackend()
   // 先预热底层，填 _rawCache（含原始磁盘字符串）
   await backend.init?.()
