@@ -1,0 +1,72 @@
+[
+  {
+    "id": "s1",
+    "label": "晨间专注",
+    "values": { "elapsedMin": 45, "plannedMin": 60, "focusRatio": 0.75, "weight": 8, "driftCount": 3, "tagCount": 4, "titleLen": 18 },
+    "categories": { "type": "focused", "period": "morning" },
+    "timestamp": 1732550400000
+  },
+  {
+    "id": "s2",
+    "label": "午休小憩",
+    "values": { "elapsedMin": 15, "plannedMin": 30, "focusRatio": 0.50, "weight": 5, "driftCount": 7, "tagCount": 2, "titleLen": 12 },
+    "categories": { "type": "bored", "period": "noon" },
+    "timestamp": 1732572000000
+  },
+  {
+    "id": "s3",
+    "label": "深度工作",
+    "values": { "elapsedMin": 90, "plannedMin": 90, "focusRatio": 0.95, "weight": 9, "driftCount": 1, "tagCount": 6, "titleLen": 24 },
+    "categories": { "type": "focused", "period": "afternoon" },
+    "timestamp": 1732590000000
+  },
+  {
+    "id": "s4",
+    "label": "情绪低潮",
+    "values": { "elapsedMin": 20, "plannedMin": 45, "focusRatio": 0.30, "weight": -3, "driftCount": 12, "tagCount": 1, "titleLen": 8 },
+    "categories": { "type": "anxious", "period": "evening" },
+    "timestamp": 1732608000000
+  },
+  {
+    "id": "s5",
+    "label": "夜间学习",
+    "values": { "elapsedMin": 60, "plannedMin": 60, "focusRatio": 0.80, "weight": 7, "driftCount": 4, "tagCount": 5, "titleLen": 20 },
+    "categories": { "type": "calm", "period": "night" },
+    "timestamp": 1732626000000
+  },
+  {
+    "id": "s6",
+    "label": "周末长跑",
+    "values": { "elapsedMin": 0, "plannedMin": 40, "focusRatio": 0.00, "weight": 6, "driftCount": 0, "tagCount": 3, "titleLen": 14 },
+    "categories": { "type": "happy", "period": "morning" },
+    "timestamp": 1732636800000
+  },
+  {
+    "id": "s7",
+    "label": "项目攻坚",
+    "values": { "elapsedMin": 120, "plannedMin": 120, "focusRatio": 0.92, "weight": 8, "driftCount": 2, "tagCount": 8, "titleLen": 32 },
+    "categories": { "type": "focused", "period": "afternoon" },
+    "timestamp": 1732654800000
+  },
+  {
+    "id": "s8",
+    "label": "团队讨论",
+    "values": { "elapsedMin": 30, "plannedMin": 30, "focusRatio": 0.65, "weight": 4, "driftCount": 5, "tagCount": 7, "titleLen": 28 },
+    "categories": { "type": "happy", "period": "morning" },
+    "timestamp": 1732672800000
+  },
+  {
+    "id": "s9",
+    "label": "复盘整理",
+    "values": { "elapsedMin": 40, "plannedMin": 30, "focusRatio": 0.70, "weight": 2, "driftCount": 3, "tagCount": 12, "titleLen": 40 },
+    "categories": { "type": "calm", "period": "evening" },
+    "timestamp": 1732690800000
+  },
+  {
+    "id": "s10",
+    "label": "灵感闪现",
+    "values": { "elapsedMin": 25, "plannedMin": 20, "focusRatio": 0.88, "weight": 10, "driftCount": 1, "tagCount": 9, "titleLen": 35 },
+    "categories": { "type": "happy", "period": "night" },
+    "timestamp": 1732708800000
+  }
+]

@@ -71,7 +71,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, watch } from 'vue'
+import { ref, computed, watch, onMounted } from 'vue'
 import type { SevenDimensionDataItem } from '../modules/visualization/dimension-mapping/seven-dimensions'
 import {
   getInterpolator,
@@ -88,6 +88,29 @@ import {
 } from '../modules/visualization/svg'
 
 const props = defineProps<{ items: SevenDimensionDataItem[] }>()
+
+// ---- 开发模式空态兜底：当真实数据源为空时，自动 fetch sample.json 让 VCP 可见 ----
+// 仅 import.meta.env.DEV 时启用，生产构建会被 tree-shake 掉
+const devFallbackItems = ref<SevenDimensionDataItem[]>([])
+async function tryDevFallback(): Promise<void> {
+  if (!import.meta.env.DEV) return
+  if (props.items.length > 0) return
+  try {
+    const res = await fetch('/data/sample.json')
+    if (res.ok) {
+      const data = await res.json() as SevenDimensionDataItem[]
+      if (Array.isArray(data) && data.length > 0) devFallbackItems.value = data
+    }
+  } catch {
+    // fetch 失败静默忽略，空态引导依然可见
+  }
+}
+const _items = computed<SevenDimensionDataItem[]>(() => {
+  if (props.items.length > 0) return props.items
+  return devFallbackItems.value
+})
+onMounted(tryDevFallback)
+watch(() => props.items.length, tryDevFallback)
 
 // ---- 温暖调色板（与工坊星金同源） ----
 const PALETTE = ['#d4a574', '#e87030', '#80b8d0', '#8a9a7a', '#f0c040', '#c46a5a', '#9080b8', '#5ab8a0']
@@ -113,7 +136,7 @@ const fit = ref(true)
 // ---- 可用数值字段 ----
 const fields = computed<string[]>(() => {
   const set = new Set<string>()
-  for (const it of props.items) for (const k of Object.keys(it.values)) set.add(k)
+  for (const it of _items.value) for (const k of Object.keys(it.values)) set.add(k)
   return [...set]
 })
 const field = ref<string>('')
@@ -126,7 +149,7 @@ syncField()
 // 主题/数据源切换后 items.values 键集合变化时，自动把 field 同步到新集合的第一个
 watch(fields, syncField)
 
-const isEmpty = computed(() => props.items.length === 0 || fields.value.length === 0)
+const isEmpty = computed(() => _items.value.length === 0 || fields.value.length === 0)
 
 function fieldLabel(f: string): string {
   return { elapsedMin: '专注分钟', plannedMin: '计划分钟', focusRatio: '专注达成', weight: '情绪强度', driftCount: '漂移次数', tagCount: '标签数', titleLen: '标题长度' }[f] ?? f
@@ -157,7 +180,7 @@ const plotH = SIZE.height - pad.top - pad.bottom
 // ---- 数值序列（DataPoint） ----
 const series = computed(() => {
   if (isEmpty.value) return []
-  return props.items.map((it, i) => ({
+  return _items.value.map((it, i) => ({
     x: i,
     y: it.values[field.value] ?? 0,
     label: it.label ?? `#${i + 1}`,
@@ -312,7 +335,7 @@ function buildCartesianSvg(): string {
 
 // ---- 环影（按类别字段归组汇总） ----
 function catField(): string {
-  const first = props.items[0]
+  const first = _items.value[0]
   const keys = first ? Object.keys(first.categories ?? {}) : []
   return keys[0] ?? 'type'
 }
@@ -320,7 +343,7 @@ function catField(): string {
 function donutSegments(): { key: string; value: number; color: string }[] {
   const key = catField()
   const map = new Map<string, number>()
-  for (const it of props.items) {
+  for (const it of _items.value) {
     const k = (it.categories && it.categories[key]) || '未分组'
     const v = it.values[field.value] ?? 0
     map.set(k, (map.get(k) ?? 0) + v)
@@ -384,7 +407,7 @@ const svgMarkup = computed(() => {
 })
 
 const note = computed(() => {
-  const n = props.items.length
+  const n = _items.value.length
   const typeLabel = chartTypes.find((c) => c.key === chartType.value)?.label
   const interpLabel = chartType.value === 'line' ? ' · ' + interpModes.find((m) => m.key === interp.value)?.label : ''
   // 仅折线受「边界适配」影响；柱条恒零基准，环影无坐标轴
