@@ -705,4 +705,10 @@ function importAll(e: Event) {
   .gw-stat-value { margin-left: auto; }
 }
 :deep(.room-layout){position:relative;z-index: var(--hf-z-raised)}
+
+/* 第65批：gw-stat-value var(--text-high) 浅底解析为粉/橙原色（1.75~2.01）⇒ 深墨；
+   gw-empty α0.15 双主题近乎不可见 ⇒ 深底提至 0.72、浅底深墨 */
+[data-bg="light"] .gw-stat-value { color: rgba(43, 38, 32, 0.92); }
+[data-bg="light"] .gw-empty { color: rgba(43, 38, 32, 0.85); }
+html:not([data-bg="light"]) .gw-empty { color: rgba(232, 224, 216, 0.72); }
 </style>

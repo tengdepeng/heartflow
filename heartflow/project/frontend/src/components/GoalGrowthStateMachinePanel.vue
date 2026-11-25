@@ -275,4 +275,27 @@ function edgeLabel(from: GoalStatus, to: GoalStatus): string {
 .gsm-focus-name { font-size: var(--hf-f-sm); color: rgba(232, 221, 208, 0.9); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .gsm-focus-sub { font-size: var(--hf-f-xs); color: rgba(232, 221, 208, 0.5); }
 .gsm-focus-score { font-size: var(--hf-f-xs); font-weight: var(--hf-fw-bold); }
+
+/* 第65批 A4：.gsm 卡底 linear-gradient(var(--bg-surface),...) 浅底为浅面，
+   但卡上文字全为暖白 rgba(232,221,208,α)（深底设计）⇒ 浅底翻深墨；
+   深底低α（edge-label/footnote/empty 3.08~4.25）⇒ 深底限定提亮 */
+[data-bg="light"] .gsm-title,
+[data-bg="light"] .gsm-sub,
+[data-bg="light"] .gsm-stage-label,
+[data-bg="light"] .gsm-edge-label,
+[data-bg="light"] .gsm-edge-arrow,
+[data-bg="light"] .gsm-footnote,
+[data-bg="light"] .gsm-empty,
+[data-bg="light"] .gsm-pick-label,
+[data-bg="light"] .gsm-pick-text,
+[data-bg="light"] .gsm-pick-status,
+[data-bg="light"] .gsm-detail-domain { color: rgba(43, 38, 32, 0.9); }
+[data-bg="light"] .gsm-side,
+[data-bg="light"] .gsm-side-label { color: rgb(15,9,56); }
+[data-bg="light"] .gw-stat-value { color: #8a3a6a; }
+[data-bg="light"] .gw-empty { color: rgba(43, 38, 32, 0.9); }
+html:not([data-bg="light"]) .gsm-edge-label,
+html:not([data-bg="light"]) .gsm-edge-arrow,
+html:not([data-bg="light"]) .gsm-footnote,
+html:not([data-bg="light"]) .gsm-empty { color: rgba(232, 221, 208, 0.75); }
 </style>
