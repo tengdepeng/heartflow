@@ -239,4 +239,39 @@ describe('VisualChartPanel（INCR-413：图表渲染 svg.ts 零消费引擎薄�
     await wrapper.get('[data-testid="vcp-field"]').setValue('v2')
     expect(wrapper.find('[data-testid="vcp-note"]').text()).toContain('v2')
   })
+
+  it('主题切换后数值字段自动同步（避免静默全零）', async () => {
+    // 初始 items 只有 value 字段
+    const items = [makeItem({ id: 'a', values: { value: 3 } })]
+    const wrapper = mount(VisualChartPanel, { props: { items } })
+    // 换主题：新 items 只有 weight 字段（value 键不存在）
+    const newItems = [makeItem({ id: 'x', values: { weight: 7 }, categories: { type: 'joy' } })]
+    await wrapper.setProps({ items: newItems })
+    // field 应自动从已失效的 value 同步到新集合的第一个 weight
+    // fieldLabel 映射表里 weight → 情绪强度
+    const noteText = wrapper.find('[data-testid="vcp-note"]').text()
+    expect(noteText).toContain('情绪强度')
+    expect(noteText).not.toContain('value')
+    // 数据边界的 y 值应反映真实数据（7），而非全零
+    expect(wrapper.find('[data-testid="vcp-bbox"]').text()).toContain('y 7')
+  })
+
+  it('环影全零时中心显示 0（不假兜底成 1）', async () => {
+    // 所有段值都是 0
+    const items = [
+      makeItem({ id: 'a', values: { value: 0 }, categories: { type: 'a' } }),
+      makeItem({ id: 'b', values: { value: 0 }, categories: { type: 'b' } }),
+    ]
+    const wrapper = mount(VisualChartPanel, { props: { items } })
+    const chips = wrapper.findAll('[data-testid="vcp-charttype"] .vcp-chip')
+    await chips[2].trigger('click') // 环影
+    const svg = wrapper.get('[data-testid="vcp-svg"]').html()
+    // 中心汇总应为 0，不是被 || 1 假兜底成 1
+    expect(svg).toContain('>0</text>')
+    // 中心子标签应显示当前字段名（默认 value，label 映射无对应条目故直接显示 key）
+    expect(svg).toContain('>value</text>')
+    // 图例里的占比也应为 0%（donutLegend 用真实 total，不受 || 1 影响）
+    const legend = svg.match(/<svg class="vcp-legend"[\s\S]*?<\/svg>/)?.[0] ?? ''
+    expect(legend).toContain('0 · 0%')
+  })
 })

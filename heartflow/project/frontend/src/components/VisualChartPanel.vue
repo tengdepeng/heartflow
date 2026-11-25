@@ -71,7 +71,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed } from 'vue'
+import { ref, computed, watch } from 'vue'
 import type { SevenDimensionDataItem } from '../modules/visualization/dimension-mapping/seven-dimensions'
 import {
   getInterpolator,
@@ -123,6 +123,8 @@ function syncField(): void {
   if (!fields.value.includes(field.value)) field.value = fields.value[0] ?? ''
 }
 syncField()
+// 主题/数据源切换后 items.values 键集合变化时，自动把 field 同步到新集合的第一个
+watch(fields, syncField)
 
 const isEmpty = computed(() => props.items.length === 0 || fields.value.length === 0)
 
@@ -294,7 +296,8 @@ function donutSegments(): { key: string; value: number; color: string }[] {
 
 function buildDonutSvg(): string {
   const segs = donutSegments()
-  const total = segs.reduce((s, g) => s + g.value, 0) || 1
+  // 去掉 || 1 假兜底：全零时中心应显示 0，而非假装 1；空扇区由 generateRingSectors 正确返回 []
+  const total = segs.reduce((s, g) => s + g.value, 0)
   const cx = SIZE.width / 2
   const cy = SIZE.height / 2 + 10
   const innerR = 58
