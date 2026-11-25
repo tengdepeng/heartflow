@@ -184,6 +184,101 @@ function roomGroups(roomId: string): string[] {
     .map((id) => store.groups.find((g) => g.id === id)?.name)
     .filter(Boolean) as string[]
 }
+
+// ---- 零风险一键预设 ----
+// 只写 store.global（现有 setGlobalToken API：持久化 + 实时应用 :root），
+// 不改 schema.ts 的 default、不动 group / room 覆盖层。
+// 「推荐」档直接用 TOKEN_DEFS 的 default 构造，保证「默认值 = 现状」同源。
+
+interface PresetOption {
+  id: string
+  label: string
+  hint: string
+  /** 是否为「恢复推荐刻度」档（选中 = 现状） */
+  recommended?: boolean
+  /** 该档要写入的全局令牌值（CSS 变量名 → 数值） */
+  values: Record<string, number>
+}
+
+/** 从 schema 默认值取一组令牌的推荐值（单一事实源，避免预设值与 schema 漂移） */
+function defaultsOf(varNames: string[]): Record<string, number> {
+  const out: Record<string, number> = {}
+  for (const name of varNames) {
+    const def = TOKEN_DEFS.find((d) => d.varName === name)
+    if (def) out[name] = def.default
+  }
+  return out
+}
+
+const RADIUS_VARS = [
+  '--hf-r-hair', '--hf-r-xs', '--hf-r-sm', '--hf-r-md',
+  '--hf-r-lg', '--hf-r-badge', '--hf-r-device', '--hf-r-pill',
+]
+const ENTER_VARS = [
+  '--hf-enter-distance', '--hf-enter-stagger', '--hf-enter-duration',
+]
+
+/** 圆角风格：pill 恒 999（药丸语义档），其余按档位递进 */
+const radiusPresets: PresetOption[] = [
+  {
+    id: 'square', label: '方角', hint: '利落硬朗',
+    values: {
+      '--hf-r-hair': 0, '--hf-r-xs': 0, '--hf-r-sm': 2, '--hf-r-md': 4,
+      '--hf-r-lg': 6, '--hf-r-badge': 8, '--hf-r-device': 12, '--hf-r-pill': 999,
+    },
+  },
+  {
+    id: 'micro', label: '微圆', hint: '推荐刻度', recommended: true,
+    values: defaultsOf(RADIUS_VARS),
+  },
+  {
+    id: 'round', label: '大圆', hint: '柔和圆润',
+    values: {
+      '--hf-r-hair': 4, '--hf-r-xs': 6, '--hf-r-sm': 10, '--hf-r-md': 14,
+      '--hf-r-lg': 20, '--hf-r-badge': 24, '--hf-r-device': 36, '--hf-r-pill': 999,
+    },
+  },
+]
+
+/** 入场节奏：位移 / 分段间隔 / 时长三令牌；标准档 = schema default */
+const enterPresets: PresetOption[] = [
+  {
+    id: 'restrained', label: '克制', hint: '轻微位移 · 快速落位',
+    values: {
+      '--hf-enter-distance': 8, '--hf-enter-stagger': 35, '--hf-enter-duration': 320,
+    },
+  },
+  {
+    id: 'standard', label: '标准', hint: '推荐刻度', recommended: true,
+    values: defaultsOf(ENTER_VARS),
+  },
+  {
+    id: 'relaxed', label: '舒展', hint: '大幅位移 · 舒缓落位',
+    values: {
+      '--hf-enter-distance': 24, '--hf-enter-stagger': 90, '--hf-enter-duration': 700,
+    },
+  },
+]
+
+/** 全局层某令牌的生效值（缺失时回落 schema default） */
+function globalValueOf(varName: string): number {
+  const v = store.global[varName]
+  if (typeof v === 'number') return v
+  return TOKEN_DEFS.find((d) => d.varName === varName)?.default ?? 0
+}
+
+/** 该档是否与当前全局刻度逐项一致 */
+function presetMatches(p: PresetOption): boolean {
+  return Object.entries(p.values).every(([k, v]) => globalValueOf(k) === v)
+}
+
+/** 套用预设：逐项写入全局层（复用 store API 与持久化），不动分组 / 房间层 */
+function applyPreset(p: PresetOption): void {
+  for (const [varName, value] of Object.entries(p.values)) {
+    store.setGlobalToken(varName, value)
+  }
+  showToast(p.recommended ? `已恢复「${p.label}」推荐刻度` : `已应用「${p.label}」预设`)
+}
 </script>
 
 <template>
@@ -218,6 +313,58 @@ function roomGroups(roomId: string): string[] {
         <span class="dt-scope-hint">每间各不相同</span>
       </button>
     </div>
+
+    <!-- 零风险一键预设：只写全局层，不动分组 / 房间覆盖 -->
+    <section class="dt-block dt-presets">
+      <div class="dt-block-head">
+        <h3 class="dt-block-title">一键预设</h3>
+        <span class="dt-block-sub">仅写入全局刻度 · 不影响分组 / 房间覆盖 · 选「推荐」即回到现状</span>
+      </div>
+
+      <div class="dt-preset-group">
+        <div class="dt-preset-group-head">
+          <span class="dt-preset-group-title">圆角风格</span>
+          <span class="dt-preset-group-note">8 项圆角令牌</span>
+        </div>
+        <div class="dt-preset-options">
+          <button
+            v-for="p in radiusPresets"
+            :key="p.id"
+            type="button"
+            class="dt-preset-btn"
+            :class="{ 'is-active': presetMatches(p) }"
+            :aria-pressed="presetMatches(p)"
+            @click="applyPreset(p)"
+          >
+            <span class="dt-preset-label">{{ p.label }}</span>
+            <span class="dt-preset-hint">{{ p.hint }}</span>
+            <span v-if="presetMatches(p)" class="dt-preset-current">当前</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="dt-preset-group">
+        <div class="dt-preset-group-head">
+          <span class="dt-preset-group-title">入场节奏</span>
+          <span class="dt-preset-group-note">位移 · 间隔 · 时长</span>
+        </div>
+        <div class="dt-preset-options">
+          <button
+            v-for="p in enterPresets"
+            :key="p.id"
+            type="button"
+            class="dt-preset-btn"
+            :class="{ 'is-active': presetMatches(p) }"
+            :aria-pressed="presetMatches(p)"
+            @click="applyPreset(p)"
+          >
+            <span class="dt-preset-label">{{ p.label }}</span>
+            <span class="dt-preset-hint">{{ p.hint }}</span>
+            <span v-if="presetMatches(p)" class="dt-preset-current">当前</span>
+          </button>
+        </div>
+      </div>
+    </section>
 
     <!-- 分组管理（仅分组作用域显示） -->
     <section v-if="scope === 'group'" class="dt-block">
@@ -591,6 +738,63 @@ function roomGroups(roomId: string): string[] {
   text-align: center;
 }
 .dt-hint { margin: 0; font-size: var(--hf-f-xs, 12px); color: var(--text-faint); }
+
+/* ---- 一键预设（浅底深底均用现有 --text-* / --bg-* 令牌，不引入新低对比度文字） ---- */
+.dt-presets { gap: var(--hf-s-md, 12px); }
+.dt-preset-group { display: flex; flex-direction: column; gap: var(--hf-s-xs, 4px); }
+.dt-preset-group-head { display: flex; align-items: baseline; gap: var(--hf-s-sm, 8px); }
+.dt-preset-group-title {
+  font-size: var(--hf-f-sm, 13px);
+  font-weight: var(--hf-fw-semibold);
+  color: var(--text-primary);
+}
+.dt-preset-group-note { font-size: var(--hf-f-xs, 12px); color: var(--text-dim); }
+.dt-preset-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--hf-s-sm, 8px);
+}
+.dt-preset-btn {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 2px;
+  min-height: var(--hf-ctrl-btn, 40px);
+  padding: var(--hf-s-sm, 8px) var(--hf-s-md, 12px);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--hf-r-sm, 8px);
+  color: var(--text-medium);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color calc(var(--hf-motion-md) - 20ms) var(--hf-ease-base),
+              background-color calc(var(--hf-motion-md) - 20ms) var(--hf-ease-base),
+              color calc(var(--hf-motion-md) - 20ms) var(--hf-ease-base);
+}
+.dt-preset-btn:hover { border-color: var(--accent-dim); }
+.dt-preset-btn.is-active {
+  border-color: var(--accent-dim);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+}
+.dt-preset-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.dt-preset-label { font-size: var(--hf-f-sm, 13px); font-weight: var(--hf-fw-semibold); }
+.dt-preset-hint { font-size: var(--hf-f-xs, 12px); color: var(--text-dim); }
+.dt-preset-current {
+  position: absolute;
+  top: var(--hf-s-xxs, 2px);
+  right: var(--hf-s-xxs, 2px);
+  padding: 0 var(--hf-s-xs, 4px);
+  border-radius: var(--hf-r-xs, 4px);
+  background: var(--accent);
+  color: #1a1208;
+  font-size: var(--hf-f-xs, 12px);
+  line-height: 1.5;
+}
+
 .dt-footnote {
   margin: 0;
   font-size: var(--hf-f-xs, 12px);
