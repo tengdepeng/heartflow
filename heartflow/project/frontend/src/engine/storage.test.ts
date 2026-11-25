@@ -36,6 +36,12 @@ async function freshStorage() {
   return storage
 }
 
+/** 写盘已改为防抖（300ms + maxWait 2s），断言 localStorage 内容前须显式 flush。 */
+async function flush() {
+  const { flushStorage } = await import('./storage')
+  await flushStorage()
+}
+
 afterEach(() => {
   delete (globalThis as any).localStorage
   delete (globalThis as any).window
@@ -333,6 +339,7 @@ describe('storage 模块 · Config 读写', () => {
       overrideUserTouched: [],
     }
     storage.setConfig(newConfig)
+    await flush()
     const saved = JSON.parse(mockLocalStorage.getItem(STORAGE_KEY)!)
     expect(saved.config).toEqual(newConfig)
   })
@@ -534,6 +541,7 @@ describe('storage 模块 · 持久化', () => {
   it('写入操作应调用 localStorage.setItem', async () => {
     const storage = await freshStorage()
     storage.addSession(makeSession())
+    await flush()
     expect(mockLocalStorage.setItem).toHaveBeenCalled()
   })
 
@@ -739,16 +747,36 @@ describe('storage 模块 · 内部缓存', () => {
     expect(mockLocalStorage.getItem).toHaveBeenCalledTimes(1)
   })
 
-  it('写入操作后应重新读取 localStorage', async () => {
+  it('写入操作后应保留缓存（消除写后读放大，不重复 parse 整库）', async () => {
     const storage = await freshStorage()
     storage.getConfig() // 缓存命中
     mockLocalStorage.getItem.mockClear()
 
     storage.addSession(makeSession())
-    // 写入后缓存失效，下次读取应重新加载
-    mockLocalStorage.getItem.mockClear()
+    // ★ 新语义：saveSchema 保留 _schemaCache（写后读放大治理）⇒ 下次读仍走缓存，
+    //   不再 getItem + parse 整库（实测 900KB 库单次 parse ≈30ms）。
+    //   允许 1 次 getItem：EncryptedStorageBackend.save 明文态用 peekRaw 做「磁盘是否
+    //   信封」守卫（不 parse）；旧实现这里会再触发一次整库 load+parse ⇒ 共 2 次。
     storage.getSessions()
-    expect(mockLocalStorage.getItem).toHaveBeenCalledWith(STORAGE_KEY)
+    expect(mockLocalStorage.getItem).toHaveBeenCalledTimes(1)
+    // 但读到的是刚写入的最新数据（缓存已被 saveSchema 更新）
+    expect(storage.getSessions()).toHaveLength(1)
+  })
+
+  it('写放大治理：连续 N 次 setKV 只落盘 1 次（防抖合并）', async () => {
+    const storage = await freshStorage()
+    storage.getConfig() // 缓存命中
+    mockLocalStorage.setItem.mockClear()
+
+    for (let i = 0; i < 23; i++) storage.setKV('bench:counter', i)
+    // 防抖窗口内只有内存态更新，磁盘零写入
+    expect(mockLocalStorage.setItem).not.toHaveBeenCalled()
+    // flush 后仅 1 次整库写（旧实现：23 次 stringify + 23 次 setItem）
+    await flush()
+    expect(mockLocalStorage.setItem).toHaveBeenCalledTimes(1)
+    // 落盘的是最后一次的值
+    const saved = JSON.parse(mockLocalStorage.getItem(STORAGE_KEY)!)
+    expect(saved.kvStore['bench:counter']).toBe(22)
   })
 })
 
@@ -842,6 +870,7 @@ describe('storage 模块 · Ledger 读写', () => {
     const storage = await freshStorage()
     storage.addLedgerRecord(makeLedgerRecord())
     storage.addLedgerRecord(makeLedgerRecord({ id: 'r2' }))
+    await flush()
     const saved = JSON.parse(mockLocalStorage._getStore()[STORAGE_KEY])
     expect(saved.ledger).toHaveLength(2)
   })

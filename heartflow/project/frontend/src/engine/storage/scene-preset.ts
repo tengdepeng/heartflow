@@ -1,9 +1,9 @@
-import { loadSchema, saveSchema } from './core'
+import { loadSchema, saveSchema, snapshotList } from './core'
 import type { ScenePreset, BackgroundMediaConfig } from '../../types'
 
 /** 获取所有场景预设 */
 export function getScenePresets(): ScenePreset[] {
-  return loadSchema().scenePresets ?? []
+  return snapshotList(loadSchema().scenePresets) as ScenePreset[]
 }
 
 /** 覆盖写入场景预设列表 */

@@ -18,10 +18,11 @@ let mockLocalStorage: ReturnType<typeof createMockStorage>
 async function freshKV() {
   mockLocalStorage = createMockStorage()
   ;(globalThis as any).localStorage = mockLocalStorage
-  const { invalidateCache } = await import('../core')
+  vi.resetModules()
+  const { invalidateCache, flushStorage } = await import('../core')
   invalidateCache()
   const { getKV, setKV } = await import('../kv')
-  return { getKV, setKV }
+  return { getKV, setKV, flush: () => flushStorage() }
 }
 
 afterEach(() => {
@@ -80,8 +81,9 @@ describe('storage/kv', () => {
   })
 
   it('写入后应持久化到 localStorage', async () => {
-    const { setKV } = await freshKV()
+    const { setKV, flush } = await freshKV()
     setKV('hello', 'world')
+    await flush()
     const raw = mockLocalStorage.getItem('heartflow:storage')
     expect(raw).not.toBeNull()
     const parsed = JSON.parse(raw!)

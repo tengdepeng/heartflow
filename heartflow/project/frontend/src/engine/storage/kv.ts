@@ -13,9 +13,29 @@ export function getKV<T>(key: string, defaultValue: T): T {
   const val = s.kvStore?.[key]
   if (val === undefined) return defaultValue
   if (Array.isArray(defaultValue) && !Array.isArray(val)) return defaultValue
+  // ✅ 返回新身份（数组/对象浅拷贝）：
+  //   1) 防缓存污染 —— 大量消费方写 `x.value = storage.getKV(K, [])` 后再
+  //      `x.value.push(...)`；返回缓存里的同一数组会让 push 直接改到缓存。
+  //   2) 保 Vue 响应式 —— 大量 computed 直接返回 getKV() 的结果，Vue 靠
+  //      「值身份变化」通知下游；同一引用 ⇒ 写入后界面不更新（静默缺陷）。
+  //   3) 保「读-改-写」语义 —— 改副本后调 setKV 写回，与旧实现（每次 parse
+  //      出全新对象）行为一致。
+  if (Array.isArray(val)) return val.slice() as unknown as T
+  if (val !== null && typeof val === 'object') {
+    // 对象浅拷贝：保住顶层身份变化；嵌套结构按需深拷贝由消费方负责（旧实现是全量深拷贝）
+    return { ...(val as object) } as unknown as T
+  }
   return val as T
 }
-export function setKV(key: string, value: any): void { const s = loadSchema(); if (!s.kvStore) s.kvStore = {}; s.kvStore[key] = value; saveSchema(s) }
+export function setKV(key: string, value: any): void {
+  const s = loadSchema()
+  if (!s.kvStore) s.kvStore = {}
+  // ★ 写入**副本**：value 可能是消费方持有的对象（getKV 已返回副本，但消费方可能
+  //   又持有自己的引用）。若直接存引用，消费方事后的修改会静默改到缓存，
+  //   而缓存此刻就是 loadSchema() 返回的对象 ⇒ 内存态与磁盘态悄悄分叉。
+  s.kvStore[key] = Array.isArray(value) ? value.slice() : (value !== null && typeof value === 'object' ? { ...value } : value)
+  saveSchema(s)
+}
 export function removeKV(key: string): void {
   const s = loadSchema()
   if (s.kvStore && key in s.kvStore) {
@@ -62,7 +82,12 @@ export function listKVKeys(): string[] {
  * 序列化为可迁移的快照，绝不触网，符合宪法第1条「本地私有·默认关闭」。
  */
 export function exportAllData(): ReturnType<typeof loadSchema> {
-  return structuredClone(loadSchema())
+  // ★ 用 JSON round-trip 而非 structuredClone：
+  //   写后读放大治理后明文态也保留 _schemaCache，而部分消费方（如 stores/config.ts
+  //   的 watch）会把 Vue reactive Proxy 传回 setter ⇒ 缓存里可能持有 Proxy。
+  //   structuredClone(Proxy) 会抛 DataCloneError（实测），而 schema 本就是 JSON 落盘的，
+  //   JSON round-trip 语义等价且能穿透 Proxy（stringify 走 get trap 取到unwrap后的值）。
+  return JSON.parse(JSON.stringify(loadSchema()))
 }
 
 /**

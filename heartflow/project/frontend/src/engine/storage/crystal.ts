@@ -1,6 +1,6 @@
-import { loadSchema, saveSchema } from './core'
+import { loadSchema, saveSchema, snapshotList } from './core'
 import type { TimeCrystal } from '../../types'
-export function getCrystals(): TimeCrystal[] { return loadSchema().crystals ?? [] }
+export function getCrystals(): TimeCrystal[] { return snapshotList(loadSchema().crystals) }
 export function addCrystal(crystal: TimeCrystal): void { const s = loadSchema(); s.crystals.push(crystal); saveSchema(s) }
 export function setCrystals(crystals: TimeCrystal[]): void { const s = loadSchema(); s.crystals = crystals; saveSchema(s) }
 export function updateCrystal(id: string, data: Partial<TimeCrystal>): boolean {

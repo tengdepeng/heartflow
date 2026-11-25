@@ -22,6 +22,9 @@ describe('storage core', () => {
   })
 
   async function fresh() {
+    // ★ 后端是模块级单例（含防抖 pending）：换 mockStore 前必须重置模块，
+    //   否则上一个测试未落盘的 pending 会串到本测试。
+    vi.resetModules()
     const core = await import('../core')
     core.invalidateCache()
     return core
@@ -59,6 +62,7 @@ describe('storage core', () => {
     const schema = core.loadSchema()
     schema.sessions.push({ id: 'test' } as any)
     core.saveSchema(schema)
+    await core.flushStorage()
     // 写入后 localStorage 应包含数据
     expect(mockStore['heartflow:storage']).toBeDefined()
     const parsed = JSON.parse(mockStore['heartflow:storage'])
@@ -78,6 +82,7 @@ describe('storage core', () => {
     const schema = core.loadSchema()
     schema.sessions.push({ id: 'test' } as any)
     core.saveSchema(schema)
+    await core.flushStorage()
     expect(mockStore['heartflow:storage']).toBeDefined()
     core.clearAll()
     expect(mockStore['heartflow:storage']).toBeUndefined()
@@ -135,6 +140,7 @@ describe('storage core', () => {
 
     const schema = core.loadSchema()
     core.saveSchema(schema)
+    await core.flushStorage()
 
     expect(core.lastWriteError.value).toBeTruthy()
     expect(core.lastWriteError.value).toContain('存储空间不足')

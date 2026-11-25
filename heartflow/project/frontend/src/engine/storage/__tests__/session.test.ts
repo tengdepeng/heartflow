@@ -19,10 +19,14 @@ let mockLocalStorage: ReturnType<typeof createMockStorage>
 async function freshSession() {
   mockLocalStorage = createMockStorage()
   ;(globalThis as any).localStorage = mockLocalStorage
-  const { invalidateCache } = await import('../core')
+  // ★ 后端实例是模块级单例（含防抖 pending）。换 localStorage mock 必须同时重置
+  //   模块，否则上一个测试未落盘的 pending 会在本测试 load() 时被 flush 进来 ⇒ 串数据。
+  vi.resetModules()
+  const { invalidateCache, flushStorage } = await import('../core')
   invalidateCache()
   const { getSessions, addSession, updateSession, setSessions } = await import('../session')
-  return { getSessions, addSession, updateSession, setSessions }
+  const flush = () => flushStorage()
+  return { getSessions, addSession, updateSession, setSessions, flush }
 }
 
 function makeSession(overrides?: Partial<FocusSession>): FocusSession {
@@ -103,8 +107,9 @@ describe('storage/session', () => {
   })
 
   it('写入后应持久化到 localStorage', async () => {
-    const { addSession } = await freshSession()
+    const { addSession, flush } = await freshSession()
     addSession(makeSession())
+    await flush()
     const raw = mockLocalStorage.getItem('heartflow:storage')
     expect(raw).not.toBeNull()
     const parsed = JSON.parse(raw!)
@@ -137,11 +142,12 @@ describe('storage/session', () => {
   })
 
   it('getSessions 返回的数组不能被外部修改影响', async () => {
-    const { getSessions, addSession } = await freshSession()
+    const { getSessions, addSession, flush } = await freshSession()
     addSession(makeSession({ id: 'orig' }))
     // 获取数组并外部修改
     const leaked = getSessions()
     leaked.push({ id: 'hacked' } as any)
+    await flush()
     // 底层存储不受影响
     const raw = mockLocalStorage.getItem('heartflow:storage')
     const parsed = JSON.parse(raw!)

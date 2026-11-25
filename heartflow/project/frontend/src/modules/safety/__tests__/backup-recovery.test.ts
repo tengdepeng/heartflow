@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest'
-import { storage } from '../../../engine/storage'
+import { storage, flushStorage } from '../../../engine/storage'
 import { useBackupRecovery } from '../backup-recovery'
 
 describe('useBackupRecovery 加密落库与恢复', () => {
@@ -72,6 +72,9 @@ describe('useBackupRecovery 加密落库与恢复', () => {
     // 统计恢复期间真实整库落盘次数（LocalStorageBackend.save = 一次 setItem）
     const setItemSpy = vi.spyOn(globalThis.localStorage, 'setItem')
     const result = await restoreBackup(meta!.id, 'test-pass')
+    // ★ Web 端存储已改为防抖落盘：setKVs 只调用一次 saveSchema，
+    //   实际 setItem 延后到 flush。显式 flush 后才可数整库落盘次数。
+    await flushStorage()
     const writeCount = setItemSpy.mock.calls.length
     setItemSpy.mockRestore()
 

@@ -1,5 +1,5 @@
 import type { PluginManifest } from '../../modules/plugin/types'
-import { loadSchema, saveSchema } from './core'
+import { loadSchema, saveSchema, snapshotRecord } from './core'
 
 export interface PluginRegistryEntry {
   enabled: boolean
@@ -13,7 +13,7 @@ export type PluginRegistry = Record<string, PluginRegistryEntry>
 
 export function getPluginRegistry(): PluginRegistry {
   const s = loadSchema()
-  return (s as any).pluginRegistry ?? {}
+  return (snapshotRecord((s as any).pluginRegistry as PluginRegistry) ?? {}) as PluginRegistry
 }
 
 export function setPluginRegistry(registry: PluginRegistry): void {

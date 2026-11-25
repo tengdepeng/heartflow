@@ -18,10 +18,11 @@ let mockLocalStorage: ReturnType<typeof createMockStorage>
 async function freshConfig() {
   mockLocalStorage = createMockStorage()
   ;(globalThis as any).localStorage = mockLocalStorage
-  const { invalidateCache } = await import('../core')
+  vi.resetModules()
+  const { invalidateCache, flushStorage } = await import('../core')
   invalidateCache()
   const { getConfig, setConfig, getActiveStylePack, setActiveStylePack } = await import('../config')
-  return { getConfig, setConfig, getActiveStylePack, setActiveStylePack }
+  return { getConfig, setConfig, getActiveStylePack, setActiveStylePack, flush: () => flushStorage() }
 }
 
 afterEach(() => {
@@ -75,10 +76,11 @@ describe('storage/config', () => {
   })
 
   it('配置写入应持久化到 localStorage', async () => {
-    const { getConfig, setConfig } = await freshConfig()
+    const { getConfig, setConfig, flush } = await freshConfig()
     const config = getConfig()
     config.theme = 'light'
     setConfig(config)
+    await flush()
     const raw = mockLocalStorage.getItem('heartflow:storage')
     expect(raw).not.toBeNull()
     const parsed = JSON.parse(raw!)

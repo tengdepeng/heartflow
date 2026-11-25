@@ -62,7 +62,23 @@ export interface StorageBackend {
 class LocalStorageBackend implements StorageBackend {
   readonly name = 'localStorage'
 
+  // ---- 写放大治理（与 PlaintextFileStorageBackend / sqlite-backend 同口径）----
+  // Web 端是**单键全量**存储：每次 save 都要 JSON.stringify 整库 + setItem 整库。
+  // 实测（900KB 库）：单次 setKV ≈ 113.6ms，其中 stringify 28.0ms + setItem 51.0ms。
+  // 高频连续写（逐字输入、批量导入、跨模块连续写）会把这些开销叠成主线程长任务。
+  // ⇒ 与桌面端同一口径做防抖：窗口内多次 save 合并为一次全量落盘。
+  private _saveTimer: ReturnType<typeof setTimeout> | null = null
+  /** ★ maxWait 锚点：记录「首次待写」时刻。纯 debounce 在持续输入下会被无限重置 ⇒ 可能一次都不落盘（崩溃/断电即丢全部输入）。 */
+  private _firstScheduleAt = 0
+  /** 待落盘的最新 schema（防抖窗口内被反复覆盖，只落最后一次） */
+  private _pending: StorageSchema | null = null
+  private _dirty = false
+
   load(): StorageSchema | null {
+    // ★ 读磁盘前先落盘 pending：防抖窗口内磁盘可能是旧值，而调用方
+    //   （invalidateCache / 跨标签页 storage 事件 / 启动预热）会据此重建缓存。
+    //   不先落盘就会用磁盘旧值覆盖内存里的最新数据 ⇒ 静默丢数据。
+    if (this._dirty) this._flushNow()
     try {
       const raw = localStorage.getItem(STORAGE_KEY)
       return raw ? JSON.parse(raw) as StorageSchema : null
@@ -72,8 +88,38 @@ class LocalStorageBackend implements StorageBackend {
   }
 
   save(schema: StorageSchema): void {
+    // 同步更新待写快照 + 记录脏标记（供 flush 判定），实际落盘走防抖
+    this._pending = schema
+    this._dirty = true
+    this._schedulePersist()
+  }
+
+  /**
+   * 防抖落盘：STORAGE_DEBOUNCE_MS 内的多次 save 合并为一次全量写入。
+   * ★ 同时带 maxWait（STORAGE_MAX_WAIT_MS）：纯 debounce 在持续输入下会被无限重置，
+   *   导致「一次都没落盘」——此时崩溃/断电会丢掉全部输入。加 maxWait 后，
+   *   距首次待写超过上限即强制落盘，把最坏数据丢失窗口从「无限」压到有界。
+   */
+  private _schedulePersist(): void {
+    const now = Date.now()
+    if (this._saveTimer === null) this._firstScheduleAt = now
+    if (this._saveTimer !== null) clearTimeout(this._saveTimer)
+    const remaining = STORAGE_MAX_WAIT_MS - (now - this._firstScheduleAt)
+    const delay = Math.max(0, Math.min(STORAGE_DEBOUNCE_MS, remaining))
+    this._saveTimer = setTimeout(() => {
+      this._saveTimer = null
+      this._firstScheduleAt = 0
+      this._flushNow()
+    }, delay)
+  }
+
+  /** 把待写快照落盘（同步）。localStorage.setItem 本身是同步 API，故 flush 也是同步完成。 */
+  private _flushNow(): void {
+    const snapshot = this._pending
+    if (snapshot === null) return
+    this._dirty = false
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(schema))
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(snapshot))
       lastWriteError.value = null
     } catch (e) {
       // 写入失败（含超配额）：置位可观测状态，业务层据此提示用户，
@@ -86,6 +132,14 @@ class LocalStorageBackend implements StorageBackend {
   }
 
   clear(): void {
+    // 先取消挂起写入并丢弃待写快照：clear 之后再落盘旧快照会把已清除的数据「复活」
+    if (this._saveTimer !== null) {
+      clearTimeout(this._saveTimer)
+      this._saveTimer = null
+    }
+    this._firstScheduleAt = 0
+    this._pending = null
+    this._dirty = false
     try {
       localStorage.removeItem(STORAGE_KEY)
     } catch { /* 忽略 */ }
@@ -99,8 +153,20 @@ class LocalStorageBackend implements StorageBackend {
     }
   }
 
-  /** localStorage 为同步写入，无需异步 flush */
-  async flush(): Promise<void> { /* no-op */ }
+  /**
+   * 等待所有挂起的持久化完成（关闭前调用，避免数据丢失）。
+   * ★ localStorage.setItem 是**同步** API，故此处同步落盘：
+   *   页面卸载（beforeunload/pagehide）时异步续体可能来不及执行，
+   *   同步写才能保证「关闭前一定落盘」。
+   */
+  async flush(): Promise<void> {
+    if (this._saveTimer !== null) {
+      clearTimeout(this._saveTimer)
+      this._saveTimer = null
+    }
+    this._firstScheduleAt = 0
+    if (this._dirty) this._flushNow()
+  }
 }
 
 // ---- Tauri 明文 JSON 文件后端（蓝图第一层：本地文件存储引擎 = 明文 JSON/Markdown，用户可直接查看编辑） ----
@@ -857,7 +923,25 @@ export function hydrate(raw: Partial<StorageSchema>): StorageSchema {
   return raw as StorageSchema
 }
 
-/** 读取全部存储 */
+/**
+ * 读取全部存储
+ *
+ * ★ 写后读放大治理：`_schemaCache` 在**明文态也保留**（旧实现明文态每次 save 都
+ * 置 null ⇒ 下次读必须重新 JSON.parse 整库）。实测（900KB 库）：单次 setKV ≈113.6ms，
+ * 其中「写完再读」的那次整库 parse ≈ 30ms。频繁写+读的场景（输入、批量写后刷新）
+ * 会把这份开销叠成主线程长任务。
+ *
+ * 保留缓存的前提是**缓存内容与磁盘内容一致**——这由 LocalStorageBackend 的防抖
+ * 保证：防抖窗口内磁盘可能是旧的，但内存缓存始终是最新，故读内存永远比读磁盘新。
+ *
+ * ⚠️ 跨标签页同步：明文态下缓存不再因 save 自动失效，故必须由 `storage` 事件
+ *   驱动失效（见下方 attachStorageEventListener）。否则另一个标签页的写入
+ *   在本标签页永远读不到。
+ *
+ * ⚠️ 引用共享：缓存内的数组是**同一个对象**，getter 必须返回新身份副本
+ *   （见 storage/*.ts 的 getXxx 系列与 snapshotList/snapshotRecord），
+ *   否则消费方就地修改会污染缓存。
+ */
 export function loadSchema(): StorageSchema {
   if (_schemaCache) return _schemaCache
 
@@ -873,15 +957,44 @@ export function loadSchema(): StorageSchema {
   return _schemaCache
 }
 
-/** 写入全部存储 */
+/**
+ * 数组快照：返回**新数组**（元素引用共享），供各 getXxx 使用。
+ *
+ * ★ 为什么必须返回新身份：
+ *   1) 防缓存污染 —— 消费方常写 `const all = getAdvisors(); all.push(x)`（见
+ *      stores/advisor.ts addAdvisorProfile）。返回缓存里的同一数组会让这次 push
+ *      直接改到缓存，即使后续没有 setAdvisors 也已污染内存态。
+ *   2) 保 Vue 响应式 —— 大量 computed 直接返回 getXxx() 的结果
+ *      （见 stores/stats.ts）。Vue 的 computed 靠 **值身份变化** 通知下游；
+ *      若每次返回同一数组，写入后 computed 不重算 ⇒ 界面数字不更新（静默缺陷）。
+ *
+ * 元素对象本身共享引用（浅拷贝）：避免深拷贝大数组的 CPU/内存开销；
+ * 元素级字段的修改仍会穿透到缓存——但那属于「读-改-写」模式，消费方本就要
+ * 通过 setXxx 落盘，与旧实现（每次 parse 出全新对象）相比风险等价。
+ */
+export function snapshotList<T>(list: T[] | undefined | null): T[] {
+  return list ? list.slice() : []
+}
+
+/** 对象快照：返回**新对象**（浅拷贝），供 getConfig/getConstitution 等使用。 */
+export function snapshotRecord<T extends object>(record: T | undefined | null): T | null {
+  return record ? ({ ...record } as T) : null
+}
+
+/**
+ * 写入全部存储
+ *
+ * ★ 明文态保留 `_schemaCache`（消除写后读放大，见 loadSchema 注释）。
+ *   代价：缓存里的数组是**同一个对象**，若消费方就地修改它（push/splice/字段赋值）
+ *   会直接改到缓存。⇒ 所有 getter 必须返回**新身份**的副本（见 storage/*.ts 的
+ *   getXxx 系列），否则「读—改—写」模式会静默污染缓存。
+ */
 export function saveSchema(schema: StorageSchema): void {
   getBackend().save(schema)
-  // 加密态：内存保留解密 schema（load 同步返回，避免重复异步解密）
-  if (encActive.value) {
-    _schemaCache = schema
-  } else {
-    _schemaCache = null
-  }
+  // 内存保留最新 schema（明文/加密一致）：
+  // - 加密态：原实现即如此（load 同步返回，避免重复异步解密）
+  // - 明文态：新实现，保留缓存以消除写后读放大
+  _schemaCache = schema
   storageVersion.value++
 }
 
@@ -889,6 +1002,41 @@ export function saveSchema(schema: StorageSchema): void {
 export function invalidateCache(): void {
   _schemaCache = null
 }
+
+/**
+ * 跨标签页同步：另一个标签页写入 `heartflow:storage` 后，本标签页必须失效缓存。
+ *
+ * ★ 为什么必需：明文态现在**保留** `_schemaCache`（消除写后读放大，见 loadSchema），
+ *   而 `storage` 事件**只在其它标签页触发**（本标签页自己的写入不会触发）⇒
+ *   另一个标签页的写入，本标签页若不主动失效缓存就永远读不到。
+ *   旧实现靠「明文态每次 save 都清缓存」隐式绕过（副作用式、不完整），现已改为显式失效。
+ *
+ * ★ 顺序要紧：**先 flush 再失效**。
+ *   防抖窗口内本标签页可能有「已 saveSchema 但尚未落盘」的 pending 写入，
+ *   若直接失效缓存，下一次 loadSchema() 会从磁盘读到**旧值**（磁盘还没落盘），
+ *   本标签页刚存的数据就静默消失了（内存最新值被磁盘旧值覆盖）。
+ *   先 flush 把 pending 落盘，再失效缓存读磁盘 ⇒ 读到的是本标签页最新内容。
+ *   （flush 内部同步完成，localStorage.setItem 是同步 API。）
+ *
+ * 事件在**写入落盘后**由浏览器派发，因此失效后重新读 localStorage 能读到对方的新数据。
+ * 多标签页并发写同一单键仍是「后落盘者胜」——单键存储的固有语义，与旧实现等价。
+ */
+function attachStorageEventListener(): void {
+  if (typeof window === 'undefined') return
+  if (typeof window.addEventListener !== 'function') return
+  window.addEventListener('storage', (e: StorageEvent) => {
+    // key 为 null 表示整个存储被清（localStorage.clear()）
+    if (e.key !== null && e.key !== STORAGE_KEY) return
+    if (_schemaCache === null) return
+    // 先把本标签页未落盘的 pending 同步落盘，避免丢数据（见上方注释）
+    void getBackend().flush?.()
+    _schemaCache = null
+    // 通知订阅方重新读取（storageVersion 是既有的响应式变更通知通道）
+    storageVersion.value++
+  })
+}
+// 模块加载即挂载（浏览器环境；SSR/Node 下自动跳过）
+attachStorageEventListener()
 
 /** 获取当前物理存储后端名称（localStorage / tauri-plaintext / sqlite-envelope）。
  *  加密层是转换装饰，不在此反映；加密态由 encActive 单独表达。 */
@@ -1071,6 +1219,9 @@ export async function enableEncryption(pw: string): Promise<void> {
   const devKey = await getDeviceKey()
   const env = await encryptEnvelope(JSON.stringify(schema), pw, devKey)
   getInner().save(env as unknown as StorageSchema) // 直接写底层信封，绕过加密装饰
+  // ★ 加密态切换必须**立即落盘**（不等防抖窗口）：
+  //   切换瞬间崩溃/断电会导致「内存认为已加密、磁盘仍是明文」⇒ 用户的隐私数据以明文留在磁盘上。
+  await getInner().flush?.()
   setEncryptionActive(true)
   setUnlockedState({ passphrase: pw, deviceKey: devKey, encryptionActive: true })
   _schemaCache = schema
@@ -1081,6 +1232,9 @@ export async function enableEncryption(pw: string): Promise<void> {
 export async function disableEncryption(): Promise<void> {
   const schema = loadSchema() // 当前解密 schema
   getInner().save(schema) // 明文写回
+  // ★ 同上：必须立即落盘。否则磁盘上仍是密文信封，而内存已切到明文态 ⇒
+  //   后续明文写会被 EncryptedStorageBackend.save 的「磁盘是信封就跳过」守卫拦掉 ⇒ 静默丢数据。
+  await getInner().flush?.()
   setEncryptionActive(false)
   clearUnlockedState()
   _schemaCache = schema
@@ -1096,6 +1250,9 @@ export async function changePassphrase(oldPw: string, newPw: string): Promise<bo
     const devKey = await getDeviceKey()
     const newEnv = await encryptEnvelope(plaintext, newPw, devKey)
     getInner().save(newEnv as unknown as StorageSchema)
+    // ★ 同上：改口令必须立即落盘。否则崩溃后磁盘仍是旧口令的信封 ⇒
+    //   用户以为口令已改，实际仍能用旧口令打开（安全预期与现实不符）。
+    await getInner().flush?.()
     setUnlockedState({ passphrase: newPw, deviceKey: devKey, encryptionActive: true })
     return true
   } catch {
