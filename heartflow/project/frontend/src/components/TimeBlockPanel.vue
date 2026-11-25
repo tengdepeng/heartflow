@@ -1189,7 +1189,7 @@ function blockTimeLabel(b: { startMin: number; durationMin: number }): string {
   padding: var(--hf-s-xs) var(--hf-s-xl); border-radius: var(--hf-r-pill); cursor: pointer; font-size: var(--hf-f-sm); letter-spacing: 1px;
   border: 1px solid rgba(var(--accent-rgb), 0.15); background: rgba(255, 255, 255, 0.04); color: var(--w2-tbp-mode-fg, var(--text-secondary));
 }
-.tbp-mode--active { background: rgba(var(--accent-rgb), 0.16); color: var(--accent); border-color: rgba(var(--accent-rgb), 0.35); }
+.tbp-mode--active { background: rgba(var(--accent-rgb), 0.16); color: var(--accent-text); border-color: rgba(var(--accent-rgb), 0.35); }
 
 .tbp-week-wrap { display: flex; flex-direction: column; gap: var(--hf-s-sm); }
 .tbp-week-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--hf-s-xs); font-size: var(--hf-f-xs); color: var(--text-secondary); letter-spacing: 1px; }
@@ -1295,4 +1295,6 @@ function blockTimeLabel(b: { startMin: number; durationMin: number }): string {
 [data-bg="light"] .tbp-empty { --w2-tbp-empty-fg: rgba(31, 27, 22, 1.00); }
 [data-bg="light"] .tbp-gridlabel { --w2-tbp-gridlabel-fg: rgba(32, 20, 123, 1.00); }
 [data-bg="light"] .tbp-manual-head { --w2-tbp-manual-head-fg: rgba(31, 27, 22, 1.00); }
+/* 第61批：accent 变体绕过令牌 ⇒ 补浅底深靛覆写 */
+[data-bg="light"] .tbp-mode--active, [data-bg="light"] .tbp-btn--primary, [data-bg="light"] .tbp-coverage { color: rgb(11,7,41); }
 </style>

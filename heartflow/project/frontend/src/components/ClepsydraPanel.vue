@@ -760,7 +760,7 @@ onUnmounted(() => {
   padding: var(--hf-s-xs) var(--hf-s-md); border-radius: var(--hf-r-pill); font-size: var(--hf-f-xs); cursor: pointer;
   border: 1px solid rgba(var(--accent-rgb), 0.1); background: transparent; color: var(--w2-clp-tab-fg, var(--text-secondary));
 }
-.clp-tab.active { background: rgba(var(--accent-rgb), 0.14); color: var(--accent); border-color: rgba(var(--accent-rgb), 0.3); }
+.clp-tab.active { background: rgba(var(--accent-rgb), 0.14); color: var(--accent-text); border-color: rgba(var(--accent-rgb), 0.3); }
 
 .clp-summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--hf-s-sm); }
 .clp-summary-stat {
@@ -810,7 +810,7 @@ onUnmounted(() => {
 }
 .clp-btn:hover:not(:disabled) { background: rgba(var(--accent-rgb), 0.12); color: var(--w2-clp-btn-fg, var(--text-primary)); }
 .clp-btn:disabled { opacity: 0.4; cursor: not-allowed; }
-.clp-btn--primary { background: rgba(var(--accent-rgb), 0.14); color: var(--accent); border-color: rgba(var(--accent-rgb), 0.3); }
+.clp-btn--primary { background: rgba(var(--accent-rgb), 0.14); color: var(--accent-text); border-color: rgba(var(--accent-rgb), 0.3); }
 .clp-btn--stop { color: var(--w2-clp-btn-fg, #c46a5a); border-color: rgba(196, 106, 90, 0.3); }
 .clp-btn--danger { color: var(--w2-clp-btn-fg, #c46a5a); border-color: rgba(196, 106, 90, 0.2); }
 
@@ -981,4 +981,6 @@ onUnmounted(() => {
 [data-bg="light"] .clp-bar-name { --w2-clp-bar-name-fg: rgba(31, 27, 22, 1.00); }
 [data-bg="light"] .clp-goal-set-label { --w2-clp-goal-set-label-fg: rgba(31, 27, 22, 1.00); }
 [data-bg="light"] .clp-empty { --w2-clp-empty-fg: rgba(31, 27, 22, 1.00); }
+/* 第61批：accent 变体（var(--accent)）绕过 base 令牌 ⇒ 补浅底深靛覆写 */
+[data-bg="light"] .clp-tab.active, [data-bg="light"] .clp-btn--primary, [data-bg="light"] .clp-cd-status { color: rgb(15,9,56); }
 </style>

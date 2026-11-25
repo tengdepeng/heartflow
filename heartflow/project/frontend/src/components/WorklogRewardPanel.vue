@@ -173,7 +173,7 @@ watch(() => reward.records.value, () => {
 .wrp-stat b { font-size: var(--hf-f-base); font-weight: var(--hf-fw-semibold); color: #e8c060; font-variant-numeric: tabular-nums; }
 .wrp-stat span { font-size: var(--hf-f-micro); color: rgba(255, 246, 224, 0.4); }
 
-.wrp-block-label { font-size: var(--hf-f-micro); color: var(--w2-wrp-block-label-fg, rgba(255, 246, 224, 0.45)); letter-spacing: 1px; }
+.wrp-block-label { font-size: var(--hf-f-micro); color: var(--w2-wrp-block-label-fg, rgba(255, 246, 224, 0.75)); letter-spacing: 1px; }
 
 .wrp-bridge { display: flex; align-items: center; gap: var(--hf-s-md); padding: var(--hf-s-md); border-radius: var(--hf-r-md); background: rgba(232, 192, 96, 0.04); border: 1px solid rgba(232, 192, 96, 0.08); margin-bottom: var(--hf-s-md); }
 .wrp-bridge-info { flex: 1; display: flex; flex-direction: column; gap: var(--hf-s-xxs); }
@@ -224,8 +224,10 @@ watch(() => reward.records.value, () => {
    覆写用 [data-bg="light"] 后代选择器（data-bg 挂 documentElement）。 */
 [data-bg="light"] .wrp-title { --w2-wrp-title-fg: rgb(255, 255, 255); }
 [data-bg="light"] .wrp-sub { --w2-wrp-sub-fg: rgb(255, 255, 255); }
-[data-bg="light"] .wrp-tag { --w2-wrp-tag-fg: rgb(50,62,45); }
-[data-bg="light"] .wrp-block-label { --w2-wrp-block-label-fg: rgb(60,55,45); }
+/* 第61批：wrp 深卡浅底叠 rgb119 中灰，亮字上限 4.45 ⇒ 翻近黑全不透明（tag 底同为中灰） */
+[data-bg="light"] .wrp-tag { --w2-wrp-tag-fg: rgb(8, 8, 5); }
+/* block-label 跨 wrp-bridge(rgb119)/wrp-config(rgb185) 两种底，近黑全不透明两处均达标 */
+[data-bg="light"] .wrp-block-label { --w2-wrp-block-label-fg: rgb(0, 0, 0); }
 [data-bg="light"] .wrp-bridge-estimate { --w2-wrp-bridge-estimate-fg: rgb(255, 255, 255); }
 [data-bg="light"] .wrp-config-label { --w2-wrp-config-label-fg: rgb(70, 67, 61); }
 [data-bg="light"] .wrp-btn { --w2-wrp-btn-fg: rgb(80, 66, 33); }
