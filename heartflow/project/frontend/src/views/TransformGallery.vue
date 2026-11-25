@@ -61,7 +61,7 @@
         >
           <span class="type-icon">{{ group.icon }}</span>
           <span class="type-label">{{ group.label }}</span>
-          <span class="type-count" :style="{ background: group.color + '22', color: group.color }">{{ group.count }}</span>
+          <span class="type-count" :style="{ background: group.color + '22', '--tg-type-color': group.color }">{{ group.count }}</span>
         </div>
       </div>
     </section>
@@ -567,6 +567,7 @@ function remove(id: string) {
   border-radius: var(--hf-r-xs);
   min-width: 20px;
   text-align: center;
+  color: var(--tg-type-color, rgb(160, 124, 140));
 }
 
 /* ===== 时间线 ===== */
@@ -893,4 +894,12 @@ input[type="number"].duration-input::-webkit-outer-spin-button {
 .dist-bar-fill { height: 100%; border-radius: var(--hf-r-xs); transition: width var(--hf-motion-xl); }
 .dist-count { width: 24px; text-align: right; font-size: var(--hf-f-xs); font-weight: var(--hf-fw-semibold); color: rgba(var(--hf-ink-warm-232-213-192-rgb), 0.6); }
 :deep(.room-layout){position:relative;z-index: var(--hf-z-raised)}
+
+/* W2 A4 第75批：.tg-type-chip 用 rgba(var(--bg-card-rgb),0.3) 浅底叠 rgb182 中灰；
+   .type-count 品红 rgb(160,124,140) 压中灰 1.71。浅底翻 chip 浅面 + 同卡前景走深墨；
+   深底 base 不动（值守恒）。type-count 同名也在 InsightPanel，本条仅作用于 tg-type-chip 内。 */
+[data-bg="light"] .tg-type-chip { background: rgba(255, 255, 255, 0.92); }
+[data-bg="light"] .tg-type-chip .type-label,
+[data-bg="light"] .tg-type-chip .type-count { color: rgba(43, 38, 32, 0.85); }
+[data-bg="light"] .tg-type-chip.active { background: rgba(138, 154, 122, 0.22); }
 </style>

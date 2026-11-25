@@ -440,4 +440,9 @@ function formatTime(ts: string): string {
     grid-template-columns: 1fr;
   }
 }
+
+/* W2 A4 第75批：rnp-badge-neutral / rnp-empty 深墨 α0.85 压浅底中灰卡 rgb(139,137,143)/rgb(146,145,145) 仅 4.05/4.37 擦线。
+   浅底提 α 到 1.0 ⇒ 深墨不透明；未翻 .rnp-panel 整卡（badge-warn/positive 是彩色通道），深底 base 不动（值守恒）。 */
+[data-bg="light"] .rnp-badge-neutral,
+[data-bg="light"] .rnp-empty { color: rgb(31, 27, 22); }
 </style>

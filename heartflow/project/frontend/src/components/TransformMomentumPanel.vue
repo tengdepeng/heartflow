@@ -286,4 +286,10 @@ function levelLabel(level: string): string {
 @media (max-width: 480px) {
   .tmp-cad-grid { grid-template-columns: 1fr; }
 }
+
+/* W2 A4 第75批：tmp-panel 用 rgba(var(--bg-card-rgb),0.35) 浅底叠 rgb176 中灰卡；
+   .tmp-sub 深靛 α0.35 / .tmp-empty p 暖墨 α0.35 压中灰 1.88/1.69。
+   浅底提 α 到 1.0 走深墨；深底 base 不动（值守恒）。 */
+[data-bg="light"] .tmp-sub { color: rgb(var(--accent-text-rgb)); }
+[data-bg="light"] .tmp-empty p { color: rgb(var(--hf-ink-warm-232-213-192-rgb)); }
 </style>
