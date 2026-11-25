@@ -284,4 +284,20 @@ onUnmounted(() => {
   font-size: var(--hf-f-xs);
   color: rgba(var(--text-primary-rgb), 0.35);
 }
+
+/* W2 A4 中灰卡变体：.slk-panel rgba(--bg-card-rgb,0.5) / .slk-cell 0.6 在浅底未翻浅面，
+   实测中灰 rgb(146,145,145) / 深灰 rgb(87,86,88) 卡；卡上 accent-text 深靛与低 α 暖墨物理无解。
+   浅底翻高不透明浅面 + 文字翻深墨；深底 base 规则一字不改（值守恒）。 */
+[data-bg="light"] .slk-panel { background: rgba(255, 255, 255, 0.92); }
+[data-bg="light"] .slk-cell { background: rgba(255, 255, 255, 0.92); }
+
+[data-bg="light"] .slk-hint,
+[data-bg="light"] .slk-label,
+[data-bg="light"] .slk-tip { color: rgba(31, 27, 22, 0.82); }
+
+[data-bg="light"] .slk-phase-on { color: #1e40af; }
+
+/* 翻浅面后 var(--accent-text) 深靛压白 ≥14:1，.slk-num / .slk-btn 保留令牌联动，无需覆写。 */
+/* .slk-btn-stop 的 #e08c8c 在浅面仅约 2.3:1，按同语义翻深红（对齐 cep-btn-danger）。 */
+[data-bg="light"] .slk-btn-stop { color: #8a3226; }
 </style>

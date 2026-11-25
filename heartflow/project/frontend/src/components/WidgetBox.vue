@@ -177,4 +177,21 @@ onUnmounted(() => {
 
 /* 卡片内容样式统一由 WidgetCard 承担（首页画布 / 系统小窗同源），此处只留画布外壳样式 */
 .wb-note-empty { margin: 0; font-size: var(--hf-f-xs); color: #7c86a0; }
+
+/* 第67批 A4：本组件原为深蓝硬编码主题、无浅底覆写 ⇒ 深底值泄漏到浅底。
+   A 类（.wb-title/.wb-sub/.wb-btn 坐在浅底页面上）：翻深墨通道。
+   B 类（.wb-add/.wb-canvas 半透明深卡在浅底叠成中灰）：整卡翻浅面，
+   卡上文字（.wb-add-label/.wb-add-chip/.wb-empty，含 emoji 字形）同步翻深墨。
+   卡内 .wb-item 自带恒深背景，文字不受波及，深底 base 规则保持不动。 */
+[data-bg="light"] .wb-title { color: rgb(var(--hf-ink-azure-240-242-255-rgb)); }
+[data-bg="light"] .wb-sub { color: rgb(var(--hf-ink-azure-138-151-173-rgb)); }
+[data-bg="light"] .wb-btn { color: rgb(var(--hf-ink-azure-220-228-240-rgb)); }
+[data-bg="light"] .wb-btn-active { color: rgb(var(--hf-ink-azure-240-242-255-rgb)); }
+
+[data-bg="light"] .wb-add,
+[data-bg="light"] .wb-canvas { background: rgba(255, 255, 255, 0.88); }
+[data-bg="light"] .wb-add-label,
+[data-bg="light"] .wb-empty { color: rgb(var(--hf-ink-azure-122-135-156-rgb)); }
+[data-bg="light"] .wb-add-chip { color: rgb(var(--hf-ink-azure-220-228-240-rgb)); }
+[data-bg="light"] .wb-add-chip:hover { color: rgb(var(--hf-ink-azure-240-242-255-rgb)); }
 </style>
