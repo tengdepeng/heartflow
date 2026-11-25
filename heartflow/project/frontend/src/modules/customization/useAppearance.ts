@@ -58,6 +58,35 @@ function createSimple<T>(storageKey: string, def: T): SimpleControl<T> {
   return { state: state as Ref<UnwrapRef<T>>, set }
 }
 
+// ---- 动效速度三档预设（--hf-animate-speed 的用户侧 owner） ----
+// 宪法层写 --hf-animate-speed-constitution，本控件只写 --hf-animate-speed-user；
+// 两者在 design-tokens.css 的 :root 相乘合成消费端只读的 --hf-animate-speed。
+// 语义为速度倍率：值越大动画越快（时长 = 基时长 ÷ 合成倍率）。
+type AnimateSpeedPreset = 'calm' | 'standard' | 'brisk'
+
+const ANIMATE_SPEED_VALUES: Record<AnimateSpeedPreset, number> = {
+  calm: 0.8,
+  standard: 1,
+  brisk: 1.25,
+}
+
+function createSpeedControl(storageKey: string, def: AnimateSpeedPreset) {
+  const state = ref<AnimateSpeedPreset>(storage.getKV<AnimateSpeedPreset>(storageKey, def))
+  const set = (value: AnimateSpeedPreset): void => {
+    state.value = value
+    if (typeof document !== 'undefined') {
+      document.documentElement.style.setProperty(
+        '--hf-animate-speed-user',
+        String(ANIMATE_SPEED_VALUES[value]),
+      )
+    }
+    storage.setKV(storageKey, value)
+  }
+  // 模块加载即写入 :root（首屏生效，无需等待设置页打开）
+  set(state.value)
+  return { state, set }
+}
+
 // ---- 各项视觉强度控制（storageKey → CSS 变量 → 默认值） ----
 const canvasAlphaCtrl = createAlphaControl('ui:canvas-alpha', '--canvas-alpha', 100)
 const ambientGlowAlphaCtrl = createAlphaControl('ui:ambient-glow-alpha', '--ambient-glow-alpha', 100)
@@ -115,6 +144,9 @@ const edgeBarAlphaCtrl = createSimple<number>('ui:edge-bar-alpha', 95)
 // ---- 背景视频播放速度（超级自定义 · 背景介质） ----
 // 应用到全局背景视频与设置页预览：0.5 / 0.75 / 1 / 1.25 / 1.5 / 2，默认 1。
 const bgVideoRateCtrl = createSimple<number>('ui:bg-video-rate', 1)
+
+// ---- 动效速度三档预设：calm 0.8 / standard 1 / brisk 1.25（默认 standard = 现状） ----
+const animateSpeedPresetCtrl = createSpeedControl('ui:animate-speed-preset', 'standard')
 
 // ---- 正向反馈（超级自定义 · 默认关闭的例外：零强制原则） ----
 // 用户明确要求默认关闭。开启后仅在本地呈现 if-then 奖励契约与完成时轻庆祝：
@@ -181,6 +213,7 @@ export function useAppearance() {
     navFloatPos: navFloatPosCtrl.state,
     edgeBarAlpha: edgeBarAlphaCtrl.state,
     bgVideoRate: bgVideoRateCtrl.state,
+    animateSpeedPreset: animateSpeedPresetCtrl.state,
     barBreathEnabled: barBreathEnabledCtrl.state,
     barBreathSpeed: barBreathSpeedCtrl.state,
     positiveFeedbackEnabled: positiveFeedbackCtrl.state,
@@ -211,6 +244,7 @@ export function useAppearance() {
     setNavFloatPos: navFloatPosCtrl.set,
     setEdgeBarAlpha: edgeBarAlphaCtrl.set,
     setBgVideoRate: bgVideoRateCtrl.set,
+    setAnimateSpeedPreset: animateSpeedPresetCtrl.set,
     setBarBreathEnabled: barBreathEnabledCtrl.set,
     setBarBreathSpeed: barBreathSpeedCtrl.set,
     setPositiveFeedbackEnabled: positiveFeedbackCtrl.set,
@@ -232,4 +266,5 @@ export function initAppearance(): void {
   ambientDustAlphaCtrl.set(ambientDustAlphaCtrl.state.value)
   appBgAlphaCtrl.set(appBgAlphaCtrl.state.value)
   glassClearAlphaCtrl.set(glassClearAlphaCtrl.state.value)
+  animateSpeedPresetCtrl.set(animateSpeedPresetCtrl.state.value)
 }

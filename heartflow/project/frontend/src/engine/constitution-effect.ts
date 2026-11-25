@@ -427,7 +427,7 @@ export function applyConstitutionVisualEffects(): void {
   if (typeof document === 'undefined') return
   const root = document.documentElement
   root.style.setProperty('--hf-particle-density', String(getEffectMultiplier('ui:particle-density')))
-  root.style.setProperty('--hf-animate-speed', String(getEffectMultiplier('ui:animate-speed')))
+  root.style.setProperty('--hf-animate-speed-constitution', String(getEffectMultiplier('ui:animate-speed')))
   root.style.setProperty('--hf-breathing-speed', String(getEffectMultiplier('ui:breathing-speed')))
   root.style.setProperty('--hf-scene-transition', String(getEffectMultiplier('scene:transition')))
   // 夜静调暗 / 数字安息日：强度倍率（默认 1，宪法 set/reduce/increase 可调）。

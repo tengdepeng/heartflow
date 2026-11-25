@@ -3,6 +3,15 @@
    深夜食堂 · 暖琥珀主题
    ============================================================ */
 
+/* 动效速度合成值：宪法层写 --hf-animate-speed-constitution，用户预设写
+   --hf-animate-speed-user，二者在 :root 相乘得到本变量。注册为数字类型，
+   使计算值在 computed-value 阶段即为数值，非法值回退为 1。 */
+@property --hf-animate-speed {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 1;
+}
+
 /* ---- 基础色调 — 温暖深色 ---- */
 :root {
   --bg-primary: #0d0b09;
@@ -339,6 +348,10 @@
   --hf-duration-xl: 300ms;
   --hf-duration-2xl: 400ms;
   --hf-duration-3xl: 600ms;
+
+  --hf-animate-speed-constitution: 1;
+  --hf-animate-speed-user: 1;
+  --hf-animate-speed: calc(var(--hf-animate-speed-constitution, 1) * var(--hf-animate-speed-user, 1));
 
   --hf-motion-xs: calc(var(--hf-duration-xs, 100ms) / var(--hf-animate-speed, 1));
   --hf-motion-sm: calc(var(--hf-duration-sm, 150ms) / var(--hf-animate-speed, 1));

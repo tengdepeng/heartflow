@@ -60,7 +60,7 @@ describe('constitution-effect · 视觉/通知软效果接线（宪法之实）'
     applyConstitutionVisualEffects()
     const s = document.documentElement.style
     expect(s.getPropertyValue('--hf-breathing-speed')).toBe('0.8')
-    expect(s.getPropertyValue('--hf-animate-speed')).toBe('0.9')
+    expect(s.getPropertyValue('--hf-animate-speed-constitution')).toBe('0.9')
     expect(s.getPropertyValue('--hf-particle-density')).toBe('0.4')
     expect(s.getPropertyValue('--hf-silence')).toBe('1')
     expect(s.getPropertyValue('--hf-empty-space')).toBe('1')

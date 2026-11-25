@@ -17,6 +17,7 @@ import { ref, computed } from 'vue'
 import { showToast } from '../modules/toast'
 import { useDesignTokensStore } from '../stores/designTokens'
 import { getAllRooms } from '../engine/room-graph'
+import { useAppearance } from '../modules/customization/useAppearance'
 import {
   TOKEN_DEFS,
   TOKEN_GROUP_LABELS,
@@ -24,6 +25,7 @@ import {
 } from '../modules/design-tokens/schema'
 
 const store = useDesignTokensStore()
+const { animateSpeedPreset, setAnimateSpeedPreset } = useAppearance()
 
 /** 分组维度：全局 / 分组 / 房间 */
 type Scope = 'global' | 'group' | 'room'
@@ -260,6 +262,26 @@ const enterPresets: PresetOption[] = [
   },
 ]
 
+/** 动效速度：不走 store.setGlobalToken（该变量非长度令牌，会被拼 px），
+ *  改由 useAppearance 用户侧 owner 写 --hf-animate-speed-user。 */
+interface SpeedPresetOption {
+  id: 'calm' | 'standard' | 'brisk'
+  label: string
+  hint: string
+  recommended?: boolean
+}
+
+const speedPresets: SpeedPresetOption[] = [
+  { id: 'calm', label: '从容', hint: '放慢 20%' },
+  { id: 'standard', label: '标准', hint: '推荐速度', recommended: true },
+  { id: 'brisk', label: '轻快', hint: '加快 25%' },
+]
+
+function applySpeedPreset(p: SpeedPresetOption): void {
+  setAnimateSpeedPreset(p.id)
+  showToast(p.recommended ? `已恢复「${p.label}」推荐速度` : `已应用「${p.label}」动效速度`)
+}
+
 /** 全局层某令牌的生效值（缺失时回落 schema default） */
 function globalValueOf(varName: string): number {
   const v = store.global[varName]
@@ -361,6 +383,27 @@ function applyPreset(p: PresetOption): void {
             <span class="dt-preset-label">{{ p.label }}</span>
             <span class="dt-preset-hint">{{ p.hint }}</span>
             <span v-if="presetMatches(p)" class="dt-preset-current">当前</span>
+          </button>
+        </div>
+      </div>
+      <div class="dt-preset-group">
+        <div class="dt-preset-group-head">
+          <span class="dt-preset-group-title">动效速度</span>
+          <span class="dt-preset-group-note">从容 · 标准 · 轻快</span>
+        </div>
+        <div class="dt-preset-options">
+          <button
+            v-for="p in speedPresets"
+            :key="p.id"
+            type="button"
+            class="dt-preset-btn"
+            :class="{ 'is-active': animateSpeedPreset === p.id }"
+            :aria-pressed="animateSpeedPreset === p.id"
+            @click="applySpeedPreset(p)"
+          >
+            <span class="dt-preset-label">{{ p.label }}</span>
+            <span class="dt-preset-hint">{{ p.hint }}</span>
+            <span v-if="animateSpeedPreset === p.id" class="dt-preset-current">当前</span>
           </button>
         </div>
       </div>
