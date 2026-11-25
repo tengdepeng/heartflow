@@ -586,6 +586,9 @@ pub fn run() {
 
         // 第09类时光序：系统保存对话框 + 文件写入（让用户选备份路径再写 JSON/MD）
         // dialog.save() → 用户选路径 → fs.writeTextFile() 落盘
+        // 本期不做移动端（仓库无 native 脚手架：无 gen/android、gen/apple），dialog/fs 桌面专用；
+        // capabilities 里的跨端授权不等于移动端已可用。未来若交付移动端，须重审 URI 路径模型
+        // （tauri-plugin-fs 移动端路径语义与桌面不同）并补齐 native 脚手架。
         builder = builder.plugin(tauri_plugin_dialog::init());
         builder = builder.plugin(tauri_plugin_fs::init());
 
