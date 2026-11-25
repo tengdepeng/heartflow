@@ -38,6 +38,13 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      # 文档 SQL 闸门（check-doc-sql-executable.mjs）依赖 python3 + 标准库 sqlite3。
+      # 不装 ⇒ 闸门在 CI 里必然红灯（fail-closed），必须显式提供解释器。
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
       - name: Run guard (vue-tsc → eslint → madge → vitest 反漂移 → vite build)
         run: npm run guard
 
