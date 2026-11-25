@@ -32,12 +32,16 @@ import { getLocalDateKey } from '../../../utils/time'
 import { pxToFloatPos, floatPosToPx, ZERO_SAFE } from '../../../utils/float-pos'
 
 // fast-check 默认 100 次；这里适度提高以覆盖更多形状。
-// ⚠️ P1/P2/P3 因 PBKDF2 迭代 = 150_000（安全常量，不可降），单次加密/解密即昂贵；
-//    300 runs 实测约 15s/测试。已给这三项的 it() 显式 90s timeout，防止全量并发
+// ⚠️ P1/P2/P3 因 PBKDF2 派生昂贵：v1=150K、v2=600K（安全常量，不可降），
+//    单次加密/解密即昂贵。已给这三项的 it() 显式 90s timeout，防止全量并发
 //    CPU 争抢时顶穿默认 30s 造成假红（2026-10-29 P3-2 收口）。
 //    ⚠️ 位置必须是 it() 的第 3 个实参（回调闭合之后），写在 fc.assert(...) 里会被当作
 //    被忽略的多余实参——实测把 90000 误放进 fc.assert 时，1ms 突变也照样通过（假绿）。
 const RUNS = { numRuns: 300 }
+// P1/P2 每轮含 2 次派生（encrypt + decrypt），v2 升到 600K 后成本 ×4：
+// 300 runs 在并发 CPU 争抢下实测顶穿 90s。降为 100（fast-check 默认，不变量覆盖
+// 充分），P3 只 1 次派生仍走 RUNS=300。此为基础迭代加固（aca0fac2）的测试适配。
+const EXPENSIVE_RUNS = { numRuns: 100 }
 
 // 任意 UTF-8 字符串（含 emoji / 组合字符 / 控制字符 / 代理对边缘）
 const arbText = () =>
@@ -58,7 +62,7 @@ describe('属性测试 · 保险库加密不变量', () => {
         const back = await decryptWithPassphrase(payload, pass)
         expect(back).toBe(plain)
         }),
-      RUNS,
+      EXPENSIVE_RUNS,
     )
   }, 90000)
 
@@ -82,7 +86,7 @@ describe('属性测试 · 保险库加密不变量', () => {
           expect(msg).toBe('VAULT_DECRYPT_FAILED')
         },
       ),
-      RUNS,
+      EXPENSIVE_RUNS,
     )
   }, 90000)
 
