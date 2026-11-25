@@ -410,4 +410,9 @@ function useTemplate(type: DialogueTemplateType): void {
   font-size: var(--hf-f-micro);
   color: var(--text-low);
 }
+
+/* W2 A4 第74批：浅底中灰卡 dtp-title 擦线（4.39:1）。
+   深底 base 一字不改；浅底仅把标题 α 从 0.92 提到 1.0，
+   纯深靛压 rgb(148) 中灰卡 ≈4.75:1 达标。 */
+[data-bg="light"] .dtp-title { color: rgb(var(--hf-ink-azure-240-242-255-rgb)); }
 </style>

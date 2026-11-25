@@ -458,4 +458,68 @@ function intentLabel(i: TaskIntent): string {
 .mdp-step-title { flex: 1; font-size: var(--hf-f-xs); color: rgba(240, 242, 255, 0.88); }
 .mdp-step-est { font-size: var(--hf-f-micro); color: rgba(255, 255, 255, 0.35); }
 .mdp-step-prio { font-size: var(--hf-f-micro); color: var(--accent); border: 1px solid rgba(var(--accent-rgb), 0.3); border-radius: var(--hf-r-sm); padding: 0 var(--hf-s-xs); }
+
+/* ===== W2 A4 第74批：浅底整卡翻浅面 + 全前景深墨（深底 base 一字未改）=====
+   原组件为硬深主题、无浅底覆写：rgba(12,14,22,0.55) 硬深卡在浅色 body 上
+   叠成中灰 rgb(117)，卡上暖白/纯白前景全面失对比。浅底整卡翻浅面后，
+   所有原「白/暖白」前景同步翻深墨；走 --accent 的文字在浅底已被
+   deepenForLight 压深（实测 rgb(32,20,123)），压浅面对比充足，保持不动。 */
+
+/* 卡片翻浅面 */
+[data-bg="light"] .mirror-deep {
+  background: rgba(255, 255, 255, 0.92);
+  border-color: rgba(31, 27, 22, 0.12);
+}
+
+/* 标题 / tabs / 字段标签 */
+[data-bg="light"] .mdp-title { color: rgb(var(--hf-ink-azure-240-242-255-rgb)); }
+[data-bg="light"] .mdp-tab:not(.is-active) { color: rgb(var(--hf-ink-azure-122-135-156-rgb)); border-color: rgba(31, 27, 22, 0.14); }
+[data-bg="light"] .mdp-tab:not(.is-active):hover { color: rgb(var(--hf-ink-azure-240-242-255-rgb)); }
+[data-bg="light"] .mdp-tab.is-active { border-color: rgba(var(--accent-rgb), 0.35); }
+[data-bg="light"] .mdp-field-label { color: rgb(var(--hf-ink-azure-122-135-156-rgb)); }
+
+/* 输入 / 占位符 */
+[data-bg="light"] .mdp-input {
+  color: rgb(var(--hf-ink-azure-240-242-255-rgb));
+  background: rgba(31, 27, 22, 0.04);
+  border-color: rgba(31, 27, 22, 0.14);
+}
+[data-bg="light"] .mdp-input::placeholder { color: rgb(var(--hf-ink-azure-122-135-156-rgb)); }
+
+/* 按钮：--accent 文字浅底已压深，保持；仅翻 ghost 与描边 */
+[data-bg="light"] .mdp-btn { border-color: rgba(var(--accent-rgb), 0.35); }
+[data-bg="light"] .mdp-btn-ghost { color: rgb(var(--hf-ink-azure-122-135-156-rgb)); border-color: rgba(31, 27, 22, 0.16); }
+
+/* 空态 / 年度信 */
+[data-bg="light"] .mdp-empty,
+[data-bg="light"] .mdp-letter-empty { color: rgb(var(--hf-ink-azure-122-135-156-rgb)); }
+[data-bg="light"] .mdp-letter {
+  color: rgb(var(--hf-ink-azure-240-242-255-rgb));
+  border-top-color: rgba(31, 27, 22, 0.14);
+}
+[data-bg="light"] .mdp-letter-milestone-tag { color: rgb(var(--hf-ink-azure-138-151-173-rgb)); }
+[data-bg="light"] .mdp-letter-notes li { border-left-color: rgba(var(--accent-rgb), 0.35); }
+
+/* 幕僚调度 / 任务拆解 */
+[data-bg="light"] .mdp-chip:not(.is-on) { color: rgb(var(--hf-ink-azure-138-151-173-rgb)); border-color: rgba(31, 27, 22, 0.16); }
+[data-bg="light"] .mdp-chip.is-on { border-color: rgba(var(--accent-rgb), 0.5); }
+[data-bg="light"] .mdp-strategy,
+[data-bg="light"] .mdp-plan-intent,
+[data-bg="light"] .mdp-step-est { color: rgb(var(--hf-ink-azure-122-135-156-rgb)); }
+[data-bg="light"] .mdp-dispatch-order,
+[data-bg="light"] .mdp-plan-task,
+[data-bg="light"] .mdp-step-title { color: rgb(var(--hf-ink-azure-240-242-255-rgb)); }
+[data-bg="light"] .mdp-plan-remove { color: rgb(var(--hf-ink-azure-122-135-156-rgb)); }
+[data-bg="light"] .mdp-plan-remove:hover { color: rgb(var(--hf-ink-azure-240-242-255-rgb)); }
+[data-bg="light"] .mdp-step-check { border-color: rgba(31, 27, 22, 0.2); }
+[data-bg="light"] .mdp-step-pill { color: rgb(var(--hf-ink-azure-138-151-173-rgb)); background: rgba(31, 27, 22, 0.06); }
+[data-bg="light"] .mdp-dispatch-item,
+[data-bg="light"] .mdp-plan-item { border-color: rgba(31, 27, 22, 0.12); }
+[data-bg="light"] .mdp-plan-step.st-done .mdp-step-title { opacity: 0.75; }
+
+/* 状态徽标：深底浅绿/浅橙在浅面失对比，翻同色相深墨 */
+[data-bg="light"] .st-queued { color: rgb(var(--hf-ink-azure-122-135-156-rgb)); }
+[data-bg="light"] .st-done { color: rgb(var(--hf-ink-sand-124-182-142-rgb)); }
+[data-bg="light"] .st-halted { color: rgb(var(--hf-ink-warm-196-106-90-rgb)); }
+[data-bg="light"] .mdp-step-pill.st-done { color: rgb(var(--hf-ink-sand-124-182-142-rgb)); }
 </style>
