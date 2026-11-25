@@ -282,4 +282,15 @@ function rowPct(count: number): string {
 @media (max-width: 480px) {
   .hgp-metrics { grid-template-columns: repeat(2, 1fr); }
 }
+
+/* 第54批 A4：.hgp 根卡 rgba(--bg-card-rgb,0.5) 浅底叠出 rgb(146,145,145) 中灰卡，
+   text-dim/faint α 文字 4.01~4.30 不足、hgp-empty α0.15 灾难。浅底翻卡底为浅面 + 文字提 α/翻深墨；深底值守恒。 */
+[data-bg="light"] .hgp { background: rgba(255, 255, 255, 0.85); border-color: rgba(43, 38, 32, 0.14); }
+[data-bg="light"] .hgp-sub { color: rgba(43, 38, 32, 0.85); }
+[data-bg="light"] .hgp-tab { color: rgba(43, 38, 32, 0.85); }
+[data-bg="light"] .hgp-tab.active { color: #2b2620; }
+[data-bg="light"] .hgp-arch-label,
+[data-bg="light"] .hgp-arch-n,
+[data-bg="light"] .hgp-insights li { color: rgba(43, 38, 32, 0.85); }
+[data-bg="light"] .hgp-empty { color: rgba(43, 38, 32, 0.85); }
 </style>
