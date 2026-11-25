@@ -575,4 +575,60 @@ watch(adaptedRecords, () => {
 .fap-budget-row { display: flex; align-items: center; gap: var(--hf-s-sm); }
 .fap-budget-label { width: 90px; font-size: var(--hf-f-xs); color: rgba(255, 246, 224, 0.7); flex-shrink: 0; }
 .fap-budget-value { width: 120px; text-align: right; font-size: var(--hf-f-micro); color: rgba(255, 246, 224, 0.5); font-variant-numeric: tabular-nums; }
+
+/* 第68批 A4：整组件硬编码金/暖白、无浅底覆写 ⇒ 深卡底在浅底叠成 rgb116 中灰卡。
+   .fap 翻浅面，卡上全部前景走墨色通道（浅底自动翻深墨）；含变体与隐藏 tab、
+   输入/下拉/占位，防翻底新回归。深底 base 一字不动。 */
+[data-bg="light"] .fap { background: rgba(255, 255, 255, 0.92); }
+
+[data-bg="light"] .fap-title,
+[data-bg="light"] .fap-preset-name,
+[data-bg="light"] .fap-result-cat,
+[data-bg="light"] .fap-period-name,
+[data-bg="light"] .fap-chart-label,
+[data-bg="light"] .fap-budget-label { color: rgb(var(--hf-ink-warm-255-246-224-rgb)); }
+
+[data-bg="light"] .fap-sub,
+[data-bg="light"] .fap-block-label,
+[data-bg="light"] .fap-result-count,
+[data-bg="light"] .fap-empty,
+[data-bg="light"] .fap-result-desc,
+[data-bg="light"] .fap-result-date,
+[data-bg="light"] .fap-highlight-label,
+[data-bg="light"] .fap-highlight-period,
+[data-bg="light"] .fap-stat span,
+[data-bg="light"] .fap-period-meta span,
+[data-bg="light"] .fap-trend-label,
+[data-bg="light"] .fap-legend-item,
+[data-bg="light"] .fap-chart-value,
+[data-bg="light"] .fap-budget-value { color: rgba(var(--hf-ink-warm-255-246-224-rgb), 0.9); }
+
+[data-bg="light"] .fap-tab,
+[data-bg="light"] .fap-period-tab { color: rgba(var(--hf-ink-warm-255-246-224-rgb), 0.9); }
+[data-bg="light"] .fap-tab:hover,
+[data-bg="light"] .fap-period-tab:hover { color: rgb(var(--hf-ink-warm-255-246-224-rgb)); }
+[data-bg="light"] .fap-tab.is-active,
+[data-bg="light"] .fap-period-tab.is-active,
+[data-bg="light"] .fap-btn,
+[data-bg="light"] .fap-btn:hover:not(:disabled),
+[data-bg="light"] .fap-btn:disabled,
+[data-bg="light"] .fap-btn--ghost,
+[data-bg="light"] .fap-stat b,
+[data-bg="light"] .fap-budget-total { color: rgb(var(--hf-ink-warm-232-192-96-rgb)); }
+
+[data-bg="light"] .fap-result-amount.pos,
+[data-bg="light"] .fap-stat b.pos,
+[data-bg="light"] .fap-highlight-item b.pos,
+[data-bg="light"] .fap-period-balance.pos,
+[data-bg="light"] .fap-period-meta .pos { color: rgb(var(--hf-ink-moss-138-154-122-rgb)); }
+[data-bg="light"] .fap-result-amount.neg,
+[data-bg="light"] .fap-stat b.neg,
+[data-bg="light"] .fap-highlight-item b.neg,
+[data-bg="light"] .fap-period-balance.neg,
+[data-bg="light"] .fap-period-meta .neg { color: rgb(var(--hf-ink-warm-196-106-90-rgb)); }
+
+[data-bg="light"] .fap-input,
+[data-bg="light"] .fap-select { background: rgba(255, 255, 255, 0.7); color: rgb(var(--hf-ink-warm-255-246-224-rgb)); }
+[data-bg="light"] .fap-input::placeholder { color: rgba(var(--hf-ink-warm-255-246-224-rgb), 0.85); }
+[data-bg="light"] .fap-select option { background: #fffdf8; color: rgb(var(--hf-ink-warm-255-246-224-rgb)); }
 </style>
