@@ -423,7 +423,7 @@ function domainLabel(domain: string): string {
 }
 .gv-hint {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.5);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.55);
 }
 
 /* W2 A4 第67批：浅底无覆写，深底卡 rgba(20,24,20,0.35) /tab rgba(10,12,10,0.5) /

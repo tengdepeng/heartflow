@@ -220,7 +220,7 @@ function healthLabel(level: string): string {
 .gbp-li-tag--warning { color: #c4a05a; background: rgba(196, 160, 90, 0.15); }
 .gbp-li-tag--critical { color: #c46a5a; background: rgba(196, 106, 90, 0.15); }
 .gbp-li-tag--healthy { color: #8a9a7a; background: rgba(138, 154, 122, 0.15); }
-.gbp-hint { margin: 0; color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.5); font-size: var(--hf-f-xs); }
+.gbp-hint { margin: 0; color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.55); font-size: var(--hf-f-xs); }
 
 /* W2 A4 第67批：同 gv-panel 变体——.gbp rgba(20,24,20,0.35) 浅底叠中灰 rgb(166,166,162)，
    .gbp-block var(--bg-surface) 叠浅灰 rgb(211,211,208)，低 α 暖墨物理无解。

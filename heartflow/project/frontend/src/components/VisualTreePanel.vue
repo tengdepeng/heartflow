@@ -238,7 +238,7 @@ function layerLabel(layer: string): string {
 }
 .vt-hint {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.5);
+  color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.55);
 }
 
 /* 第67批 A4：浅底无覆写，暖墨低 α 与深卡背景泄漏到浅底中灰卡。

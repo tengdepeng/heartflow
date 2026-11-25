@@ -148,7 +148,7 @@ onUnmounted(() => {
 .slk-hint {
   margin: var(--hf-s-xxs) 0 0;
   font-size: var(--hf-f-xs);
-  color: rgba(var(--text-primary-rgb), 0.45);
+  color: rgba(var(--text-primary-rgb), 0.6);
 }
 .slk-phase {
   flex-shrink: 0;
@@ -190,7 +190,7 @@ onUnmounted(() => {
 }
 .slk-label {
   font-size: var(--hf-f-xs);
-  color: rgba(var(--text-primary-rgb), 0.45);
+  color: rgba(var(--text-primary-rgb), 0.6);
 }
 
 .slk-progress {
@@ -282,7 +282,7 @@ onUnmounted(() => {
 .slk-tip {
   margin: var(--hf-s-sm) 0 0;
   font-size: var(--hf-f-xs);
-  color: rgba(var(--text-primary-rgb), 0.35);
+  color: rgba(var(--text-primary-rgb), 0.6);
 }
 
 /* W2 A4 中灰卡变体：.slk-panel rgba(--bg-card-rgb,0.5) / .slk-cell 0.6 在浅底未翻浅面，

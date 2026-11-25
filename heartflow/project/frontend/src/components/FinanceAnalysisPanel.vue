@@ -399,7 +399,7 @@ watch(adaptedRecords, () => {
 .fap-head { margin-bottom: var(--hf-s-md); }
 .fap-title-wrap { display: flex; flex-direction: column; gap: var(--hf-s-xxs); }
 .fap-title { font-size: var(--hf-f-base); color: rgba(255, 246, 224, 0.92); letter-spacing: 2px; font-weight: var(--hf-fw-semibold); }
-.fap-sub { font-size: var(--hf-f-xs); color: rgba(232, 192, 96, 0.5); letter-spacing: 0.5px; }
+.fap-sub { font-size: var(--hf-f-xs); color: rgba(232, 192, 96, 0.65); letter-spacing: 0.5px; }
 
 .fap-tabs { display: flex; gap: var(--hf-s-xs); flex-wrap: wrap; margin-bottom: var(--hf-s-md); }
 .fap-tab {
@@ -422,7 +422,7 @@ watch(adaptedRecords, () => {
 
 .fap-body { display: flex; flex-direction: column; gap: var(--hf-s-md); }
 
-.fap-block-label { font-size: var(--hf-f-micro); color: rgba(255, 246, 224, 0.45); letter-spacing: 1px; }
+.fap-block-label { font-size: var(--hf-f-micro); color: rgba(255, 246, 224, 0.55); letter-spacing: 1px; }
 
 .fap-input {
   background: rgba(0, 0, 0, 0.25);
@@ -473,7 +473,7 @@ watch(adaptedRecords, () => {
 }
 .fap-btn--ghost { background: transparent; border-color: rgba(232, 192, 96, 0.15); }
 
-.fap-empty { margin: var(--hf-s-sm) 0; font-size: var(--hf-f-xs); color: rgba(255, 246, 224, 0.45); text-align: center; padding: var(--hf-s-lg) 0; }
+.fap-empty { margin: var(--hf-s-sm) 0; font-size: var(--hf-f-xs); color: rgba(255, 246, 224, 0.55); text-align: center; padding: var(--hf-s-lg) 0; }
 
 /* 筛选 */
 .fap-filter-form { display: flex; flex-direction: column; gap: var(--hf-s-sm); padding: var(--hf-s-md); border-radius: var(--hf-r-md); background: rgba(232, 192, 96, 0.04); border: 1px solid rgba(232, 192, 96, 0.08); }
@@ -491,7 +491,7 @@ watch(adaptedRecords, () => {
 .fap-preset-actions { display: flex; gap: var(--hf-s-xs); }
 
 .fap-result-head { display: flex; align-items: center; justify-content: space-between; }
-.fap-result-count { font-size: var(--hf-f-xs); color: rgba(232, 192, 96, 0.5); }
+.fap-result-count { font-size: var(--hf-f-xs); color: rgba(232, 192, 96, 0.65); }
 .fap-results { display: flex; flex-direction: column; gap: var(--hf-s-xs); }
 .fap-result { display: flex; align-items: center; gap: var(--hf-s-sm); padding: var(--hf-s-sm) var(--hf-s-sm); border-radius: var(--hf-r-md); background: var(--bg-surface); border: 1px solid rgba(232, 192, 96, 0.06); }
 .fap-result-icon { font-size: var(--hf-icon-micro); }
