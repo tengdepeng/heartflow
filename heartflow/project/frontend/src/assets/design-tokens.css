@@ -771,7 +771,7 @@ button {
   --text-dim: rgba(31, 27, 22, 0.84);
   --text-bright: rgba(31, 27, 22, 0.90);
   --text-faint: rgba(31, 27, 22, 0.80);
-  --text-low: rgba(31, 27, 22, 0.82);
+  --text-low: rgba(31, 27, 22, 0.92);
   --text-muted: rgba(31, 27, 22, 0.85);
   /* W2 第十批-B：弱化文字令牌的浅底 alpha 整体上调（原 0.55~0.82 区间）。
      起因：v5c 修正探针 alpha 合成口径（颜色 alpha × 祖先 opacity）后，

@@ -163,7 +163,7 @@ const LIGHT_FLIP: Record<string, string> = {
   '--text-dim': 'rgba(31,27,22,0.84)',
   '--text-bright': 'rgba(31,27,22,0.90)',
   '--text-faint': 'rgba(31,27,22,0.80)',
-  '--text-low': 'rgba(31,27,22,0.82)',
+  '--text-low': 'rgba(31,27,22,0.92)',
   '--bg-secondary': 'rgba(0,0,0,0.03)',
   '--bg-card': 'rgba(255,255,255,0.65)',
   '--bg-card-hover': 'rgba(255,255,255,0.9)',
