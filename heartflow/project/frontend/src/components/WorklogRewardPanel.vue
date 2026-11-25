@@ -231,4 +231,9 @@ watch(() => reward.records.value, () => {
 [data-bg="light"] .wrp-bridge-estimate { --w2-wrp-bridge-estimate-fg: rgb(255, 255, 255); }
 [data-bg="light"] .wrp-config-label { --w2-wrp-config-label-fg: rgb(70, 67, 61); }
 [data-bg="light"] .wrp-btn { --w2-wrp-btn-fg: rgb(80, 66, 33); }
+/* 第73批：wrp-stat 中灰卡(rgb122)叠暖白0.05，span α0.4=1.94 / b 金色=2.61 ⇒ 单卡翻浅面并把 b/span 一并翻深墨。
+   不动 .wrp 整卡及 title/sub/bridge-estimate 白色通道。 */
+[data-bg="light"] .wrp-stat { background: rgba(255, 255, 255, 0.92); }
+[data-bg="light"] .wrp-stat b { color: rgb(22, 13, 83); }
+[data-bg="light"] .wrp-stat span { color: rgba(31, 27, 22, 1); }
 </style>

@@ -1297,4 +1297,8 @@ function blockTimeLabel(b: { startMin: number; durationMin: number }): string {
 [data-bg="light"] .tbp-manual-head { --w2-tbp-manual-head-fg: rgba(31, 27, 22, 1.00); }
 /* 第61批：accent 变体绕过令牌 ⇒ 补浅底深靛覆写 */
 [data-bg="light"] .tbp-mode--active, [data-bg="light"] .tbp-btn--primary, [data-bg="light"] .tbp-coverage { color: rgb(11,7,41); }
+/* 第73批：3 个 head 无类 span 继承 --text-secondary α0.85 压 rgb148 仅 4.49 ⇒ α→1.0（深墨全不透明） */
+[data-bg="light"] .tbp-pool-head > span:not([class]),
+[data-bg="light"] .tbp-templates-head > span:not([class]),
+[data-bg="light"] .tbp-timeline-head > span:not([class]) { color: rgba(31, 27, 22, 1); }
 </style>
