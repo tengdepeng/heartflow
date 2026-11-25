@@ -51,7 +51,7 @@ const { tours, isCompleted, start, reset } = useGuideTour()
 
 .gtp-head { margin-bottom: var(--hf-s-sm); }
 .gtp-kicker { font-size: var(--hf-f-xs); letter-spacing: 0.14em; color: rgba(var(--accent-rgb), 0.85); }
-.gtp-title { margin: var(--hf-s-xxs) 0 0; font-size: var(--hf-f-base); font-weight: var(--hf-fw-medium); color: var(--accent); letter-spacing: 1px; }
+.gtp-title { margin: var(--hf-s-xxs) 0 0; font-size: var(--hf-f-base); font-weight: var(--hf-fw-medium); color: var(--accent-text); letter-spacing: 1px; }
 .gtp-sub { margin: var(--hf-s-xs) 0 0; font-size: var(--hf-f-xs); color: rgba(var(--text-primary-rgb), 0.42); }
 
 .gtp-list {
@@ -125,4 +125,16 @@ const { tours, isCompleted, start, reset } = useGuideTour()
   background: rgba(var(--accent-rgb), 0.14);
   color: var(--accent-text);
 }
+
+/* 第63批 A4：.gtp-panel rgba(--bg-card-rgb,0.45) 浅底叠中灰 ⇒ 翻浅面；
+   accent 原色/低α暖白逐类翻深墨；深底既有低α（3.39~3.72）用 html:not 提亮 */
+[data-bg="light"] .gtp-panel { background: rgba(255, 255, 255, 0.88); }
+[data-bg="light"] .gtp-kicker,
+[data-bg="light"] .gtp-meta { color: rgb(15,9,56); }
+[data-bg="light"] .gtp-sub,
+[data-bg="light"] .gtp-desc { color: rgba(31, 27, 22, 0.85); }
+html:not([data-bg="light"]) .gtp-kicker,
+html:not([data-bg="light"]) .gtp-meta { color: rgba(var(--accent-text-rgb), 0.95); }
+html:not([data-bg="light"]) .gtp-sub,
+html:not([data-bg="light"]) .gtp-desc { color: rgba(var(--text-primary-rgb), 0.68); }
 </style>

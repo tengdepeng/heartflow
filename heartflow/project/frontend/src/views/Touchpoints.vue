@@ -1084,7 +1084,7 @@ onMounted(() => {
 
 .lock-hint {
   font-size: var(--hf-f-micro);
-  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.25);
+  color: rgba(var(--hf-ink-warm-232-221-208-rgb), 0.7);
   margin-top: var(--hf-s-md);
   letter-spacing: 0.5px;
 }
@@ -1348,4 +1348,8 @@ onMounted(() => {
     right: 0;
   }
 }
+
+
+/* 第63批：lock-date 深墨 α0.6 压浅面 3.57 ⇒ 浅底提至 0.9 */
+[data-bg="light"] .lock-date { color: rgba(62, 52, 40, 0.9); }
 </style>

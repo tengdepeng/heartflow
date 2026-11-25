@@ -179,7 +179,7 @@ function onCanvasUp() {
 }
 
 .whz-zone-label { font-size: var(--hf-f-xs); font-weight: var(--hf-fw-semibold); }
-.whz-zone-action { font-size: var(--hf-f-micro); color: rgba(var(--accent-rgb), 0.85); }
+.whz-zone-action { font-size: var(--hf-f-micro); color: var(--w2-whz-za-fg, rgba(var(--accent-text-rgb), 0.85)); }
 
 .whz-empty {
   position: absolute;
@@ -262,4 +262,10 @@ function onCanvasUp() {
   font-family: inherit;
   cursor: pointer;
 }
+
+/* 第63批：whz-zone-action 压中灰 rgb143，深底 accent α0.85 仅 2.95 ⇒ 走 accent-text；
+   浅底翻深靛。whz-del 赭红压浅面 3.41 ⇒ 深赭红 */
+html:not([data-bg="light"]) .whz-zone-action { --w2-whz-za-fg: rgba(var(--accent-text-rgb), 0.95); }
+[data-bg="light"] .whz-zone-action { --w2-whz-za-fg: rgb(15,9,56); }
+[data-bg="light"] .whz-del { color: #8a3a2a; }
 </style>

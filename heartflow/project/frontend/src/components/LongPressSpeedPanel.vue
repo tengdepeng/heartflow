@@ -226,7 +226,7 @@ function onReset() {
   padding: var(--hf-s-xxs) var(--hf-s-sm);
   border-radius: var(--hf-r-pill);
   background: var(--hf-overlay-black-9);
-  color: rgba(var(--accent-text-rgb), 0.85);
+  color: var(--w2-lps-badge-fg, rgba(var(--accent-text-rgb), 0.85));
   font-size: var(--hf-f-base);
   font-weight: var(--hf-fw-semibold);
   transition: background var(--hf-motion-md) var(--hf-ease-base), transform var(--hf-motion-md) var(--hf-ease-base);
@@ -286,4 +286,7 @@ function onReset() {
 }
 
 .lps-reset:hover { color: var(--text-primary); }
+
+/* 第63批：lps-badge 压中灰 rgb137 浅底 3.51 ⇒ 翻深靛；深底 base 达标不动 */
+[data-bg="light"] .lps-badge { --w2-lps-badge-fg: rgb(15,9,56); }
 </style>
