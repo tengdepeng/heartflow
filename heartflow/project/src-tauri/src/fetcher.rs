@@ -29,6 +29,8 @@ const UA_WECHAT: &str = "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) 
 const MAX_ASSETS: usize = 12;
 /// 单张图片最大字节数
 const MAX_ASSET_BYTES: u64 = 5 * 1024 * 1024;
+/// 单篇抓取响应体硬上限（8MB）——流式读取，超限立刻中止（与 feeds 对齐）
+const MAX_FETCH_BODY_BYTES: usize = 8 * 1024 * 1024;
 
 /// 正文容器候选选择器（按优先级）
 const CONTENT_SELECTORS: &[&str] = &[
@@ -99,6 +101,19 @@ fn build_client(ua: &str) -> Result<reqwest::Client, String> {
     reqwest::Client::builder()
         .timeout(std::time::Duration::from_secs(25))
         .connect_timeout(std::time::Duration::from_secs(10))
+        .redirect(reqwest::redirect::Policy::custom(|attempt| {
+            // 重定向最多 3 跳；每一跳都重新校验目标地址（防重定向打内网）
+            if attempt.previous().len() >= 3 {
+                return attempt.stop();
+            }
+            if let Err(msg) = fetch_validate_url(attempt.url().as_str()) {
+                return attempt.error(std::io::Error::new(
+                    std::io::ErrorKind::PermissionDenied,
+                    msg,
+                ));
+            }
+            attempt.follow()
+        }))
         .user_agent(ua)
         .build()
         .map_err(|e| format!("HTTP 客户端初始化失败：{e}"))
@@ -107,7 +122,7 @@ fn build_client(ua: &str) -> Result<reqwest::Client, String> {
 /// 抓取 HTML（纯本地直连目标站点）
 async fn http_get(url: &str, ua: &str) -> Result<String, String> {
     let client = build_client(ua)?;
-    let resp = client
+    let mut resp = client
         .get(url)
         .send()
         .await
@@ -116,7 +131,23 @@ async fn http_get(url: &str, ua: &str) -> Result<String, String> {
     if !status.is_success() {
         return Err(format!("目标站点返回 HTTP {}", status.as_u16()));
     }
-    resp.text().await.map_err(|e| format!("读取响应正文失败：{e}"))
+    // 流式累计，超限立刻中止（不用 resp.text() 整读，8MB 上限才有效）
+    let mut buf: Vec<u8> = Vec::new();
+    while let Some(chunk) = resp
+        .chunk()
+        .await
+        .map_err(|e| format!("读取响应正文失败：{e}"))?
+    {
+        if buf.len() + chunk.len() > MAX_FETCH_BODY_BYTES {
+            return Err(format!(
+                "抓取响应体超过 {}MB 上限，已中止",
+                MAX_FETCH_BODY_BYTES / 1024 / 1024
+            ));
+        }
+        buf.extend_from_slice(&chunk);
+    }
+    // html_to_md 接受 &str；lossy 解码与 resp.text() 的容错语义等价
+    Ok(String::from_utf8_lossy(&buf).into_owned())
 }
 
 // ============================================================
@@ -187,6 +218,84 @@ fn normalize_fetch_url(raw: &str) -> String {
 
 fn is_wechat(url: &str) -> bool {
     url.contains("mp.weixin.qq.com")
+}
+
+/// 校验抓取地址：只允许 http / https，且不得直连内网 / 回环 / 链路本地 / 组播
+///
+/// ⚠️ 这里只拦**IP 字面量**（如 `http://127.0.0.1:8080/a`）。
+///    域名解析到私网 IP（含 `localhost`）与 DNS rebinding 属已知残余风险，
+///    本版接受，后续可引入自定义 resolver 收紧。
+fn fetch_validate_url(url: &str) -> Result<(), String> {
+    let trimmed = url.trim();
+    let lower = trimmed.to_ascii_lowercase();
+    if !(lower.starts_with("http://") || lower.starts_with("https://")) {
+        return Err("抓取地址必须以 http:// 或 https:// 开头".to_string());
+    }
+    let host = match fetch_extract_host(trimmed) {
+        Some(h) => h,
+        None => return Err("抓取地址缺少主机名".to_string()),
+    };
+    // IP 字面量 → 私网 / 回环 / 链路本地 / 组播一律拒绝
+    if let Ok(ip) = host.parse::<std::net::IpAddr>() {
+        if fetch_is_private_ip(ip) {
+            return Err("抓取地址不得指向内网 / 回环 / 链路本地地址".to_string());
+        }
+    }
+    Ok(())
+}
+
+/// 从 URL 中取出主机名（去掉 userinfo 与端口；IPv6 保留方括号内内容）
+fn fetch_extract_host(url: &str) -> Option<String> {
+    let rest = url.split_once("://")?.1;
+    let authority = rest.split(['/', '?', '#']).next().unwrap_or("");
+    // 去掉 userinfo（最后一个 '@' 之后）
+    let host_port = match authority.rfind('@') {
+        Some(i) => &authority[i + 1..],
+        None => authority,
+    };
+    if host_port.is_empty() {
+        return None;
+    }
+    // IPv6 字面量：[::1]:8080
+    if let Some(stripped) = host_port.strip_prefix('[') {
+        let end = stripped.find(']')?;
+        return Some(stripped[..end].to_string());
+    }
+    let host = match host_port.rfind(':') {
+        Some(i) => &host_port[..i],
+        None => host_port,
+    };
+    if host.is_empty() {
+        None
+    } else {
+        Some(host.to_string())
+    }
+}
+
+/// 判断 IP 是否属于私网 / 回环 / 链路本地 / 组播
+fn fetch_is_private_ip(ip: std::net::IpAddr) -> bool {
+    match ip {
+        std::net::IpAddr::V4(v4) => {
+            let o = v4.octets();
+            o[0] == 0 // 0.0.0.0/8
+                || o[0] == 10 // 10/8
+                || o[0] == 127 // 127/8
+                || (o[0] == 169 && o[1] == 254) // 169.254/16
+                || (o[0] == 172 && (16..=31).contains(&o[1])) // 172.16/12
+                || (o[0] == 192 && o[1] == 168) // 192.168/16
+                || (o[0] == 100 && (64..=127).contains(&o[1])) // 100.64/10 CGNAT
+                || o[0] >= 224 // 组播 / 保留
+        }
+        std::net::IpAddr::V6(v6) => {
+            let seg = v6.segments();
+            let is_zero = seg == [0, 0, 0, 0, 0, 0, 0, 0];
+            let is_loopback = seg == [0, 0, 0, 0, 0, 0, 0, 1];
+            let is_unicast_local = (seg[0] & 0xfe00) == 0xfc00; // fc00::/7
+            let is_link_local = (seg[0] & 0xffc0) == 0xfe80; // fe80::/10
+            let is_multicast = (seg[0] & 0xff00) == 0xff00; // ff00::/8
+            is_zero || is_loopback || is_unicast_local || is_link_local || is_multicast
+        }
+    }
 }
 
 // ============================================================
@@ -586,7 +695,12 @@ async fn cache_assets(
     }
     let dir = root.join("assets").join(article_id);
     for (i, url) in images.iter().take(MAX_ASSETS).enumerate() {
-        let resp = match client.get(url).send().await {
+        // 图片地址也要过 SSRF 校验（正文里可含指向内网的 img src）
+        if fetch_validate_url(url).is_err() {
+            partial = true;
+            continue;
+        }
+        let mut resp = match client.get(url).send().await {
             Ok(r) => r,
             Err(_) => {
                 partial = true;
@@ -597,14 +711,26 @@ async fn cache_assets(
             partial = true;
             continue;
         }
-        let bytes = match resp.bytes().await {
-            Ok(b) => b,
-            Err(_) => {
-                partial = true;
-                continue;
+        // 流式累计，超限立刻丢弃（不用 bytes() 整读后才比上限）
+        let mut bytes: Vec<u8> = Vec::new();
+        let mut too_large = false;
+        loop {
+            match resp.chunk().await {
+                Ok(Some(chunk)) => {
+                    if bytes.len() as u64 + chunk.len() as u64 > MAX_ASSET_BYTES {
+                        too_large = true;
+                        break;
+                    }
+                    bytes.extend_from_slice(&chunk);
+                }
+                Ok(None) => break,
+                Err(_) => {
+                    too_large = true;
+                    break;
+                }
             }
-        };
-        if bytes.len() as u64 > MAX_ASSET_BYTES {
+        }
+        if too_large {
             partial = true;
             continue;
         }
@@ -651,6 +777,8 @@ async fn fetch_and_store(app: &AppHandle, raw_url: &str) -> Result<String, Strin
     if url.is_empty() {
         return Err("链接为空".into());
     }
+    // 入口 SSRF 校验：规范化后、发起任何请求前拦截私网 / 非 http(s) 地址
+    fetch_validate_url(&url)?;
     let ua = if is_wechat(&url) { UA_WECHAT } else { UA_DESKTOP };
     let html = http_get(&url, ua).await?;
     let ex = extract(&html, &url);
@@ -900,6 +1028,68 @@ mod tests {
             "https://mp.weixin.qq.com/s/abc"
         );
         assert_eq!(normalize_fetch_url("https://x.com"), "https://x.com");
+    }
+
+    // --------------------------------------------------------
+    // SSRF 防护：URL 校验 / host 提取 / 私网 IP 判定
+    // --------------------------------------------------------
+
+    #[test]
+    fn fetch_validate_url_rejects_private_and_loopback_ip() {
+        for u in [
+            "http://127.0.0.1:8080/a",
+            "http://192.168.1.1/a",
+            "http://10.0.0.1/a",
+            "http://[::1]/a",
+        ] {
+            assert!(fetch_validate_url(u).is_err(), "应拒绝私网地址: {u}");
+        }
+    }
+
+    #[test]
+    fn fetch_validate_url_allows_public_ip_and_normal_scheme() {
+        assert!(fetch_validate_url("http://8.8.8.8/a").is_ok());
+        assert!(fetch_validate_url("https://1.1.1.1/a").is_ok());
+        assert!(fetch_validate_url("http://example.com/a").is_ok());
+        assert!(fetch_validate_url("https://example.com/a").is_ok());
+    }
+
+    #[test]
+    fn fetch_validate_url_rejects_non_http_scheme() {
+        assert!(fetch_validate_url("file:///etc/passwd").is_err());
+        assert!(fetch_validate_url("ftp://example.com/a").is_err());
+    }
+
+    #[test]
+    fn fetch_extract_host_strips_userinfo_and_port() {
+        assert_eq!(
+            fetch_extract_host("https://user:pass@example.com:8080/a?b=1#c").as_deref(),
+            Some("example.com")
+        );
+        assert_eq!(
+            fetch_extract_host("http://[::1]:8080/a").as_deref(),
+            Some("::1")
+        );
+    }
+
+    #[test]
+    fn fetch_is_private_ip_covers_key_ranges() {
+        use std::net::IpAddr;
+        for s in [
+            "127.0.0.1", "192.168.1.1", "10.0.0.1", "172.16.0.1", "169.254.1.1",
+            "100.64.0.1", "224.0.0.1", "0.0.0.0",
+        ] {
+            let ip: IpAddr = s.parse().unwrap();
+            assert!(fetch_is_private_ip(ip), "应判为私网: {s}");
+        }
+        for s in ["::1", "::", "fc00::1", "fe80::1", "ff00::1"] {
+            let ip: IpAddr = s.parse().unwrap();
+            assert!(fetch_is_private_ip(ip), "应判为私网: {s}");
+        }
+        for s in ["8.8.8.8", "1.1.1.1", "2606:4700:4700::1111"] {
+            let ip: IpAddr = s.parse().unwrap();
+            assert!(!fetch_is_private_ip(ip), "应判为公网: {s}");
+        }
     }
 
     #[test]
