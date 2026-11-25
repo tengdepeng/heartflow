@@ -68,7 +68,13 @@ FPS 跌到 0–2 的路由（`/reward` `/anchor` `/worklog` `/map` `/body-wisdom
 | `(program)` | 1874.8ms | 33.1% | 脚本编译/解析 + 渲染管线（入口 1.79MB 的代价） |
 | `(idle)` | 1378.7ms | 24.3% | 等网络 |
 | **`M9`** | **1216.7ms** | **21.5%** | `detectDeviceTier()` → **创建 WebGL 上下文** |
-| **`D`** | **363.7ms** | **6.4%** | `getAdvisors()` → **整库 `JSON.parse`** |
+| **`D`** | **363.7ms** | **6.4%** | 脚本/依赖初始化片段；**非** `getAdvisors()`（见下方勘误） |
+
+> **勘误（2026-11-25 复测）**：初版把 `D`=363.7ms 归因为 `getAdvisors()` 的整库 parse，
+> 实为误判。`getAdvisors()` 只是普通 getter；真正的同步阻塞是 ① `getContext('webgl')`
+> 首次建上下文（API 探针实测 **461.1ms**，与 `M9` 同一来源），② 存储写放大：900KB 库
+> 下单次 `setKV` 的整库 `stringify`+`setItem`+写后重读 `parse` ≈ **113.6ms**。
+> `D` 应按「启动期脚本编译 + 存储初始化」理解，不能当作某个 getter 的开销。
 
 长任务条目：`start=139ms dur=2127ms` —— 一条连续 2.1 秒的主线程阻塞，**发生在首帧之前**。
 
@@ -101,14 +107,24 @@ if (!override.value && bp.isPhone.value) return 'low'
 
 > 注：958ms 是软件渲染（SwiftShader）下的最坏值；真机 GPU 通常 50–200ms。但低端 Android WebView 上首次建上下文仍可达数百毫秒，机制成立。
 
-### 根因 2 · 模块级初始化就整库解析
+### 根因 2 · Web 端单键全量存储的写后读放大（勘误后）
 
+初版此处归因为「`getAdvisors()` 模块级初始化触发整库 parse」，**该归因不成立**：
+`getAdvisors()` 经 `loadSchema()` 命中 `_schemaCache` 时并不 parse，模块级调用只付一次
+冷启动 parse，实测仅 10–30ms 量级，不足以解释 363.7ms。
+
+真正的放大来自写路径（与根因 3 同源）：
 ```ts
-// modules/advisor/coordinator.ts:59   ← 类属性初始化 = import 时执行
-advisors: AdvisorProfile[] = storage.getAdvisors(),
+// engine/storage/core.ts（优化前）
+saveSchema(schema) {
+  getBackend().save(schema)      // → setItem(STORAGE_KEY, JSON.stringify(整库))
+  _schemaCache = null            // 明文态清缓存 ⇒ 下次读必须再整库 parse
+}
 ```
-→ `loadSchema()` → `localStorage.getItem` + **整库 `JSON.parse`** + `hydrate`。
-放在模块顶层意味着**任何页面只要 import 到它就在首屏前付这笔钱**，与路由无关。
+900KB 库实测：单次 `setKV` ≈ **113.6ms**（`getItem` 0.0 + `parse` 4.6 + `stringify` 28.0
++ `setItem` 51.0 + 写后重读 `getItem` 1.0 + **`parse` 30.0**）。首屏连续 23 次写即
+23×stringify(351.5ms) + 23×setItem(534.2ms) ≈ **885ms**，叠加写后重读 parse ≈690ms。
+这才是「点一下卡一下」的量化来源。修复见本报告「优化后复测」章节的 ②。
 
 ### 根因 3 · Web 端存储是「单 key 全量库」，且写后清缓存
 
@@ -202,7 +218,7 @@ main.ts → App.vue
 | # | 优化项 | 依据 | 预估收益 |
 |---|---|---|---|
 | **1** | **手机端跳过 WebGL 探测**（先判 `bp.isPhone` 再决定是否 `detectDeviceTier`；或改惰性 `computed`） | 根因 1，微基准 958ms | 首屏前主线程 **−0.5~1.2s** |
-| **2** | **`getAdvisors()` 移出模块级初始化**（改惰性 getter / 移到组件 onMounted） | 根因 2，实测 363.7ms | 首屏前 **−0.36s** |
+| **2** | **存储写放大治理**：Web 端 `LocalStorageBackend` 加防抖（300ms+maxWait 2s）、`saveSchema` 保留明文缓存消除写后重读 parse、getter 返回浅拷贝快照保 Vue 身份变化 | 根因 2/3（勘误后），实测单次 `setKV` 113.6ms；**已实施** | 连续 23 写：`setItem` **23→1**、写后重读 parse **23→0** |
 | **3** | **three.js 从入口 chunk 剥离**（`App.vue` 里 CanvasRoom/SurfaceStage 改 `defineAsyncComponent`；`world-shell` 桶文件拆开 three 的 re-export） | 根因 4 | 首屏 gzip **−约 200–300KB**，并让 `three` 只在 3D 路由下载 |
 | **4** | **共享 CSS 去重**（`<style scoped src>` → 拆成「全局一次 + 组件只留差异化部分」，或用 CSS 变量/组合类替代重复规则） | 根因 5 | 单路由 CSS **963KB → 约 60KB** |
 | **5** | **Web 端存储引入 IndexedDB**（异步、不阻塞主线程）+ 写去抖 + 保留缓存 | 根因 3 | 交互卡顿 **−100~200ms/次** |
@@ -210,7 +226,7 @@ main.ts → App.vue
 | **7** | **接线 `routePrefetch`**（默认开），但**必须先在生产构建下重做 A/B** | 根因 6 | 首进房间分片下载前置 |
 | **8** | **接线 `PerfGovernor` / `dprCap`** | 根因 6 | 3D 路由弱机保帧率 |
 | **9** | **首屏骨架 + 关键 CSS 内联**（entry CSS 275KB → 只内联首屏所需） | 根因 4 | LCP **−0.3~0.6s** |
-| **10** | **把 `getAdvisors` 类模块级存储读取统一改为惰性**（全仓扫描顶层副作用） | 根因 2 同类 | 防止复发 |
+| **10** | ~~把 `getAdvisors` 类模块级存储读取统一改为惰性~~ **已撤销**：该归因经复测证伪（getter 命中缓存不 parse），无需改动 | 勘误 | 零行为变化 |
 
 ---
 
@@ -244,3 +260,87 @@ NODE_PATH="..." node audit/_perf_micro_bench.mjs
 2. 存储写放大曲线用的是**合成数据**；真实 schema 字段更多，`hydrate` 已确认很轻（无深拷贝）。
 3. TBT 采用 INP 口径（长任务超出 50ms 的部分求和），非 Chrome DevTools 原生 TBT 实现。
 4. 探针跑的是 **Web 端**（localStorage 路径）。Tauri 桌面端走 SQLite，根因 3 不适用——这也解释了桌面端实测 119 FPS / 0 长任务而手机端如此之差。
+
+---
+
+## 七、优化后复测（2026-11-25 · ①②③ 已实施）
+
+用户批准按「差距清单」实施 ①②③，均已完成。复测用**与首轮完全相同**的口径：
+生产构建 + 移动端仿真（390×844 / DPR3 / isMobile / Android UA / CPU 4× 节流 /
+4Mbps↓1Mbps↑ / RTT 100ms / gzip 静态服务），全量 89 路由逐一加载。
+
+### 7.1 实施项
+
+| 项 | 改动 | 验证 |
+|---|---|---|
+| **① 跳过手机端 WebGL 探测** | `useAdaptiveQuality` 的 `detectedTier` 改惰性；`device-tier` 在「基础档已为 low」时短路跳过 WebGL，并对 GPU 探测加记忆化 + `WEBGL_lose_context` 释放 | adaptive 测试 **18/18**；API 探针 `getContext` 调用 **1→0** |
+| **② 存储写放大治理** | `LocalStorageBackend` 加防抖（300ms + maxWait 2s，单一真源 `persist-policy.ts`）；`saveSchema` 明文态保留缓存；15 个 getter + `getKV` 返回浅拷贝快照；跨标签页 `storage` 事件失效缓存；加密态切换立即 flush；`exportAllData` 改 JSON round-trip 防 Proxy `DataCloneError` | storage 测试 **103/103**；单元测试「23 次 setKV → 1 次 setItem」通过 |
+| **③ three.js 从入口剥离** | `world-shell` 桶文件拆出 `three.ts`；`Hall3DSurface`/`SurfaceStage` 改 `defineAsyncComponent` + 动态 `import()` | world-shell+canvas **142/142**；入口 chunk 内 three 符号全 0 |
+
+### 7.2 API 级归因对比（单路由冷启动，CPU 4×）
+
+| API | 基线（dist-perf） | 优化后（dist-opt2） | 变化 |
+|---|---|---|---|
+| `getContext('webgl')` | **461.1ms**（n=1） | **0**（n=0） | 完全消除（①） |
+| `gl.getParameter` / `getExtension` | 0.9 / 0.4ms | 0 / 0 | 消除 |
+| `JSON.parse` | 69 次 / 10.3ms | **18 次 / 1.7ms** | −74%（②写后重读） |
+| `localStorage.setItem` | 29 次 / 6.4ms | **2 次 / 0.8ms** | −93%（②防抖） |
+| `JSON.stringify` | 29 次 / 3.5ms | **2 次 / 0.5ms** | −93%（②防抖） |
+| 首条长任务 | `start=145 dur=1666ms` | `start=109 dur=871ms` | **−795ms（−48%）** |
+
+首条长任务从 1.67s 降到 0.87s，是 ①（WebGL）+ ②（写放大）+ ③（脚本编译量下降）
+叠加的直接结果——这是「首帧前冻住」体感改善的最强证据。
+
+### 7.3 全量 89 路由统计（p50，同口径）
+
+| 指标 | 基线 | 优化后 | 变化 |
+|---|---|---|---|
+| 首屏入口 gzip | 575,377 B | **385,155 B** | **−190,222 B（−33%）** |
+| 首屏 transfer | 688,377 B | **498,064 B** | **−190,313 B（−27.7%）** |
+| 首屏 heap | 10,562,597 B | **8,124,749 B** | **−2,437,848 B（−23%）** |
+| 首屏 load | 2,952ms | **2,576ms** | −376ms（−12.7%） |
+| 全路由 load p50 | 1,568ms | 1,586ms | +18ms（噪声内） |
+| 全路由 TBT p50 | 1,249ms | 1,244ms | −5ms（噪声内） |
+| 全路由长任务 max p50 | 1,062ms | 1,071ms | +9ms（噪声内） |
+| 全路由 FPS p50 | 14 | 13 | −1（噪声内） |
+
+### 7.4 如何解读「首屏大涨、全路由 p50 持平」
+
+这是**预期且诚实**的结果，不是失败：
+
+1. **①③ 是一次性启动成本**，只在冷启动（首路由 `/`）发生。89 路由里 88 个是同一 SPA
+   内的 hash 跳转，`getContext` 与入口 chunk 下载都已付过，故 p50 被其余 88 个路由稀释。
+2. **② 的收益依赖"有连续写入"**。89 路由探针每条都是全新页面、空 localStorage，
+   触发的写入仅 2 次，写放大（原本 23+ 次）无从体现；其收益在真实用户「数据积累后
+   点一下卡一下」的交互路径上，而非冷启动空库。
+3. **配对比较**：89 路由中 42 条 TBT 改善、47 条恶化，剔除 >2500ms 明显噪声后
+   TBT 差 p50 仅 +2ms、均值 −12.8ms ⇒ 稳态（非首屏）本轮三项不解决，符合"启动优化"定位。
+4. 首屏示例路由 `/timeline`：TBT 1285→1043ms、长任务 max 1114→921ms、load 1674→1455ms，
+   降幅清晰；但 `/time-corridor` 出现 TBT 3205ms 的离群值（3D 路由 + SwiftShader 帧率抖动），
+   说明**软件渲染的 3D 稳态成本仍是下一阶段主要矛盾**，非本轮三项范围。
+
+### 7.5 结论
+
+- **首帧前冻住 1.67s → 0.87s**：①②③ 对"用户开 App 第一次卡"这个问题是有效的，
+  归因与修复闭环。
+- **首屏传输 −190KB / 堆 −2.4MB**：③ 的收益是确定性的、与路由无关。
+- **写放大**：单元测试证明 23 次写从 23 次整库落盘压到 1 次；此项收益要在真实数据
+  积累后的交互中体现，冷启动空库探针看不到。
+- **稳态 FPS 14→13**：本轮未触及，仍是抖音对标 4× 差距的主因；后续应走
+  「PerfGovernor/dprCap 接线 + 共享 CSS 去重 + 3D 路由按需降级」，不在本轮承诺范围。
+
+### 7.6 复测命令
+
+```bash
+# 构建
+NODE_OPTIONS="--max-old-space-size=8192" npx vite build --outDir dist-opt2
+# 全量 89 路由
+NODE_PATH="C:/Users/tengxiaosu/.workbuddy/binaries/node/workspace/node_modules" \
+  node audit/_perf_mobile_probe.mjs dist-opt2 audit/_perf_mobile_result_opt2.json
+# API 级归因
+NODE_PATH="..." node audit/_perf_diag_api.mjs dist-opt2
+# 存储测试
+NODE_OPTIONS="--max-old-space-size=8192" npx vitest run src/engine/storage.test.ts \
+  src/engine/storage/__tests__ --no-file-parallelism
+```
+原始结果：`audit/_perf_mobile_result.json`（基线）· `audit/_perf_mobile_result_opt2.json`（优化后）。
