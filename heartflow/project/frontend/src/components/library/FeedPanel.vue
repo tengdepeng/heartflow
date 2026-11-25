@@ -9,7 +9,7 @@
      （架构文档 §2.3 约束）；不新造 `--hf-*` CSS 变量，只复用既有 design token。
 -->
 <script setup lang="ts">
-import { onMounted, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import * as api from '../../engine/feeds/api'
 import type { Feed, FeedListItem, FeedStatus } from '../../engine/feeds/types'
 import { formatDateTime } from '../../utils/time'
@@ -28,6 +28,8 @@ const error = ref('')
 const notice = ref('')
 /** 全局操作进行中（刷新全部 / 全部已读），置灰所有按钮 */
 const busyAll = ref(false)
+/** 是否展开「查看桥接指南」说明 */
+const showBridgeGuide = ref(false)
 
 onMounted(() => {
   void load()
@@ -48,6 +50,9 @@ async function load(): Promise<void> {
 
 /** 添加框里的地址 */
 const newUrl = ref('')
+
+/** 公众号链接命中时只告知、不阻止（PM v1.3：不做域名嗅探拦截） */
+const isWechatUrl = computed(() => /mp\.weixin\.qq\.com|weixin\.qq\.com/i.test(newUrl.value))
 
 /** 添加订阅源（后端会先探测一次确认是合法 feed，失败不落库） */
 async function doAdd(): Promise<void> {
@@ -182,6 +187,18 @@ function displayName(f: Feed): string {
   return f.title || f.siteName || f.feedUrl
 }
 
+/** 第三方提供：仅 metadata.provider='third_party' 时显示徽标（用户原生源无噪声） */
+function isThirdParty(f: FeedListItem): boolean {
+  return f.metadata?.provider === 'third_party'
+}
+
+/** 第三方徽标 tooltip：内容经该服务中转 */
+function thirdPartyTip(f: FeedListItem): string {
+  const name = f.metadata?.provider_name
+  const provider = typeof name === 'string' && name.trim() ? name.trim() : '第三方服务'
+  return `内容经 ${provider} 中转`
+}
+
 /** 状态徽章文案 */
 function statusLabel(s: FeedStatus): string {
   switch (s) {
@@ -224,6 +241,20 @@ function fmt(ts: number | null): string {
       </button>
     </div>
 
+    <!-- 公众号链接：按 PRD L954 原文如实告知，只告知不阻止 -->
+    <div v-if="isWechatUrl" class="afs-alert afs-alert--info afs-wechat-tip">
+      <p class="afs-wechat-text">公众号没有官方 RSS。本应用只订阅标准 RSS/Atom 源。若要追更公众号，请先用 RSSHub / WeRSS 等桥接服务生成 feed 地址再填到这里。桥接服务由你自备，内容会经过那台服务器。你也可以直接粘贴单篇公众号链接手动存入（随时可用，无需任何服务）。</p>
+      <button class="afs-btn" type="button" @click="showBridgeGuide = !showBridgeGuide">
+        查看桥接指南
+      </button>
+      <div v-if="showBridgeGuide" class="afs-guide">
+        <p>RSSHub：需自建实例与服务器；公共实例大陆常不可直连或限速，公众号路由依赖 Cookie、随时可能失效。</p>
+        <p>WeRSS / we-mp-rss：需自建并扫码，接口已被官方修补，随时可能失效。</p>
+        <p>商业托管（如 Wechat2RSS）：收费，上游封堵即失效。</p>
+        <p>本应用不代建、不代理、不保证这些服务可用；桥接内容会经过第三方服务器。</p>
+      </div>
+    </div>
+
     <div class="afs-toolbar">
       <button class="afs-btn" type="button" :disabled="busyAll || !!busyId" @click="doRefreshAll">
         {{ busyAll ? '刷新中…' : '刷新全部' }}
@@ -247,6 +278,11 @@ function fmt(ts: number | null): string {
           <div class="afs-head">
             <span class="afs-name">{{ displayName(f) }}</span>
             <span class="afs-badge" :class="statusClass(f.status)">{{ statusLabel(f.status) }}</span>
+            <span
+              v-if="isThirdParty(f)"
+              class="afs-badge afs-badge--third"
+              :title="thirdPartyTip(f)"
+            >第三方</span>
             <span v-if="f.unreadCount > 0" class="afs-unread" :title="`${f.unreadCount} 条未读`">
               {{ f.unreadCount > 99 ? '99+' : f.unreadCount }}
             </span>
@@ -393,6 +429,32 @@ function fmt(ts: number | null): string {
   background: rgba(var(--hf-c-jade-rgb), 0.12);
 }
 
+/* 中性告知（公众号提示）：只复用既有令牌，不新造色 */
+.afs-alert--info {
+  color: var(--hf-ink-strong-3);
+  background: var(--hf-ctrl-mini);
+  border: 1px solid var(--hf-border);
+}
+
+.afs-wechat-tip {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hf-s-xxs);
+  align-items: flex-start;
+}
+
+.afs-wechat-text,
+.afs-guide p {
+  margin: 0;
+  line-height: 1.6;
+}
+
+.afs-guide {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hf-s-xxs);
+}
+
 /* ---------- 空态 ---------- */
 .afs-empty {
   padding: var(--hf-s-lg) var(--hf-s-sm);
@@ -466,6 +528,11 @@ function fmt(ts: number | null): string {
 }
 
 .afs-badge--pending {
+  color: var(--hf-ink-strong-3);
+}
+
+/* 第三方来源：与运行状态徽标区分，用次级墨色 */
+.afs-badge--third {
   color: var(--hf-ink-strong-3);
 }
 
