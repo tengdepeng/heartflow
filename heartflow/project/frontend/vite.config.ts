@@ -43,6 +43,26 @@ export default defineConfig(async () => ({
       "@": resolve(__dirname, "src"),
     },
   },
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks(id: string) {
+          // 只拆「常驻且极少变动」的框架运行时：业务代码迭代时 vendor hash 不变 ⇒ 长期缓存命中。
+          // three/pdf 已由动态 import() 自动拆为懒加载独立 chunk（index.html 无 preload），
+          // 手动指定它们零收益且有破坏懒加载边界的风险，故不在此处理。
+          const p = id.replace(/\\/g, "/");
+          if (
+            p.includes("/node_modules/vue/") ||
+            p.includes("/node_modules/@vue/") ||
+            p.includes("/node_modules/vue-router/") ||
+            p.includes("/node_modules/pinia/")
+          ) {
+            return "vendor-vue";
+          }
+        },
+      },
+    },
+  },
   test: {
     environment: "happy-dom",
     setupFiles: ["./src/test/setup.ts"],

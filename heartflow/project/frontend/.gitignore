@@ -11,6 +11,8 @@ dist-fix/
 dist-fix3/
 dist-sm/
 dist-opt2/
+dist-vc-base/
+dist-vc-opt/
 *.local
 .output/
 coverage/
