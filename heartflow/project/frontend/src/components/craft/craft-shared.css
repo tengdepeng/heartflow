@@ -333,6 +333,7 @@
   font-variant-numeric: tabular-nums;
   line-height: 1.2;
 }
+[data-bg="light"] .stat-value { color: rgba(43, 38, 32, 0.82); }
 
 .stat-label {
   font-size: var(--hf-f-xs);
@@ -718,6 +719,7 @@
   border-color: rgba(212, 106, 106, 0.15);
   background: rgba(212, 106, 106, 0.06);
 }
+[data-bg="light"] .work-btn--delete { color: #a32727; }
 
 .work-btn--delete:hover {
   background: rgba(212, 106, 106, 0.15);
@@ -1909,3 +1911,7 @@
     font-size: var(--hf-f-micro);
   }
 }
+
+/* W2 A4：稀有度徽章色由组件内联传 CSS 变量；深底用原色，浅底翻语义深墨色。 */
+.mat-rarity { color: var(--w2-mat-fg, var(--mat-color, #9ca3af)); }
+[data-bg="light"] .mat-rarity { color: var(--w2-mat-fg-light, var(--w2-mat-fg, #4b5563)); }

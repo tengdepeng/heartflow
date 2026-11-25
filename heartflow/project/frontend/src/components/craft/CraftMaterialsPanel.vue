@@ -94,7 +94,8 @@
           <span
             class="mat-rarity"
             :style="{
-              color: rarityMeta(m).color,
+              '--mat-color': rarityMeta(m).color,
+              '--w2-mat-fg-light': RARITY_FG_LIGHT[m.rarity],
               borderColor: rarityMeta(m).color + '44',
               background: rarityMeta(m).color + '14',
             }"
@@ -192,6 +193,14 @@ const defaultForm: MaterialForm = {
 }
 
 const form = ref<MaterialForm>({ ...defaultForm })
+
+const RARITY_FG_LIGHT: Record<MaterialRarity, string> = {
+  common: '#4b5563',
+  uncommon: '#146c34',
+  rare: '#1d4ed8',
+  epic: '#9d174d',
+  legendary: '#9a3412',
+}
 
 function rarityMeta(m: Material) {
   return MATERIAL_RARITY_META[m.rarity]
