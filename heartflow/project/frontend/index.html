@@ -13,10 +13,25 @@
       开启路径：宪法页面 → 「允许远程字体加载」→ 运行时动态注入 <link>。
       关闭时全部回落系统字体栈（--font-* 令牌已带 fallback，不会白屏）。
     -->
+    <!--
+      静态首屏骨架（差距清单第 9 项）：#app 在 bootstrap() 挂载前完全为空，
+      4xCPU+4G 实测 FCP 比 load 晚约 2s ⇒ 用户看到长段空白。此处放通用占位
+      （只用 ✦ 与「正在进入…」，不写死品牌名以守「超级自定义」：品牌可改），
+      Vue app.mount() 会整体替换容器内容。
+      ★ 只内联骨架所需样式（~0.5KB）：严禁全量内联 design-tokens.css 的 :root，
+        其中 --ac-trad-noise 的 data-URI feTurbulence 会让 headless Chrome 卡死（实测）。
+      ★ 静态 HTML 零外链（宪法第 1 条本地私有）。
+    -->
+    <style>
+      html,body{margin:0;height:100%;background:#0d0b09;color:#e8e0d8;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+      .hf-boot{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;letter-spacing:.08em}
+      .hf-boot-mark{font-size:40px;line-height:1;color:#d4a574}
+      .hf-boot-title{font-size:20px;font-weight:600;color:#e8e0d8}
+    </style>
   </head>
 
   <body>
-    <div id="app"></div>
+    <div id="app"><div class="hf-boot" aria-hidden="true"><div class="hf-boot-mark">✦</div><strong class="hf-boot-title">正在进入…</strong></div></div>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
