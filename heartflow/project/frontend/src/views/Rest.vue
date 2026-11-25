@@ -910,6 +910,9 @@ const restTips: RestTip[] = [
   color: var(--accent-text);
   opacity: 0.8;
 }
+/* W2 A4 尾部：.orn-diamond 深靛 --accent-text 压极深卡 rgb(60,57,52) 仅 1.25（glyph）。
+   深卡两主题都深 ⇒ 浅底文字改暖亮 glyph；深底 base 不动（值守恒）。 */
+[data-bg="light"] .orn-diamond { color: rgba(255, 246, 224, 0.92); }
 
 /* ---- 面包屑 ---- */
 .rest-breadcrumb {

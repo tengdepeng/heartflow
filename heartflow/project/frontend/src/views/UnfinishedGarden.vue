@@ -900,4 +900,9 @@ section h3 { font-size: var(--hf-f-base); color: var(--amber-text-secondary); ma
   .stat-card .stat-label { font-size: var(--hf-f-xs); }
 }
 :deep(.room-layout){position:relative;z-index: var(--hf-z-raised)}
+
+/* W2 A4 尾部：.stat-label 走 --amber-text-secondary=var(--text-secondary)（浅底深墨 0.85），
+   压 --amber-card-bg（运行时 deriveVars 覆盖为深卡 rgb97）仅 2.73。深卡两主题都深 ⇒
+   浅底文字改暖白；深底 base 不动（值守恒）。 */
+[data-bg="light"] .stat-card.accent .stat-label { color: rgba(255, 246, 230, 0.92); }
 </style>

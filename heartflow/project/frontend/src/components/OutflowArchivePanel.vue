@@ -347,4 +347,11 @@ function shortDate(iso: string): string {
     flex-basis: 76px;
   }
 }
+
+/* W2 A4 尾部：.oap-badge-neutral 暖灰 #a89a8a 压浅底中灰卡 rgb177 仅 1.21。
+   浅底翻该 badge 浅面 + 深墨字；深底 base 不动（值守恒）。 */
+[data-bg="light"] .oap-badge-neutral {
+  background: rgba(255, 255, 255, 0.92);
+  color: rgba(43, 38, 32, 0.85);
+}
 </style>

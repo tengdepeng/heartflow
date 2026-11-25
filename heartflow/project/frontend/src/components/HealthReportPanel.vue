@@ -304,4 +304,8 @@ function formatRange(range: { start: string; end: string }): string {
    改用组件级令牌 + 浅底后代选择器调整文字；fallback 取原值 ⇒ 深底渲染不变；
    覆写用 [data-bg="light"] 后代选择器（data-bg 挂 documentElement）。 */
 [data-bg="light"] .hrp-period { --w2-hrp-period-fg: rgb(40,40,40); }
+/* W2 A4 尾部：.hrp-period.active 白字压 --accent-blue 派生浅紫底 rgb(148,135,252) 仅 2.95
+   （A5 已证 --accent-blue 派生色压白字物理无解）⇒ 浅底改深墨字压浅紫底；
+   非 active 态走上面的 --w2 令牌。深底 base 不动（值守恒）。 */
+[data-bg="light"] .hrp-period.active { color: rgb(15, 9, 56); }
 </style>

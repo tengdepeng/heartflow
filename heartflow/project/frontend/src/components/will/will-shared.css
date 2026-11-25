@@ -212,3 +212,12 @@
 .will-chain-arrow {
   color: var(--text-low);
 }
+
+/* W2 A4 尾部：.will-panel 硬深卡 rgba(14,16,24,0.42) 浅底叠 rgb148 中灰，
+   title 暖白0.92 仅 2.55。浅底翻卡浅面 + 4 处暖白硬编码前景走深墨令牌；
+   var(--text-*) 令牌浅底段已翻深墨无需动；深底 base 不动（值守恒）。 */
+[data-bg="light"] .will-panel { background: rgba(255, 255, 255, 0.92); }
+[data-bg="light"] .will-panel-title,
+[data-bg="light"] .will-stat-num,
+[data-bg="light"] .will-item-name,
+[data-bg="light"] .will-select { color: rgb(var(--hf-ink-azure-240-242-255-rgb)); }

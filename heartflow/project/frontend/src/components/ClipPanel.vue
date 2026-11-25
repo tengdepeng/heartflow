@@ -341,4 +341,8 @@ function saveClip() {
 .cl-confirm-actions {
   justify-content: flex-end;
 }
+
+/* W2 A4 尾部：.cl-panel-title 深靛 α0.92 压浅底中灰卡 rgb(148,148,148) 4.39 擦线。
+   浅底提 α 到 1.0 ⇒ 深墨不透明达标；深底 base 不动（值守恒）。 */
+[data-bg="light"] .cl-panel-title { color: rgb(var(--hf-ink-azure-240-242-255-rgb)); }
 </style>

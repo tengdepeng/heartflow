@@ -65,4 +65,8 @@ const emit = defineEmits<{ (e: 'click'): void }>()
 /* W2 浅底对比度：FAB 为橙金渐变底(rgb166,106,36)，深棕字 #1a1208 仅 4.15 未达 4.5；
    浅底改白字 rgb(255,255,255) ⇒ 4.5+ 达标；深底保持深棕字不变（令牌 fallback）。 */
 [data-bg="light"] .hf-fab { --w2-hf-fab-fg: rgb(255,255,255); }
+/* W2 A4 尾部：FAB 渐变橙端 --amber-600 rgb(166,106,36) 白字仅 4.46 擦线（渐变探针取最浅色标）。
+   不动全局 --amber-600（100+ 消费），仅浅底在本组件把橙端压深至 #8a531a ⇒ 白字 6+；
+   深底 base 不动（值守恒）。 */
+[data-bg="light"] .hf-fab { background: linear-gradient(135deg, var(--accent), #8a531a); }
 </style>
