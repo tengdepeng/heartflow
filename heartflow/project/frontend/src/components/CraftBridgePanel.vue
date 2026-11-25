@@ -158,7 +158,7 @@ function recTypeLabel(t: string): string { return REC_TYPE_LABEL[t] ?? t }
 .crbp-health--sprout { background: rgba(196, 106, 90, 0.18); color: #d98f7c; }
 .crbp-health--idle { background: rgba(120, 120, 128, 0.16); color: #9a9aa2; }
 .crbp-block { display: flex; flex-direction: column; gap: var(--hf-s-sm); }
-.crbp-block-label { font-size: var(--hf-f-xs); font-weight: var(--hf-fw-semibold); letter-spacing: 0.5px; color: #6f6b60; }
+.crbp-block-label { font-size: var(--hf-f-xs); font-weight: var(--hf-fw-semibold); letter-spacing: 0.5px; color: #8f897b; }
 .crbp-dims { display: flex; flex-direction: column; gap: var(--hf-s-xs); }
 .crbp-dim { display: grid; grid-template-columns: 64px 1fr 46px; align-items: center; gap: var(--hf-s-sm); font-size: var(--hf-f-xs); }
 .crbp-dim-name { color: #b6b0a2; }
@@ -194,4 +194,34 @@ function recTypeLabel(t: string): string { return REC_TYPE_LABEL[t] ?? t }
 .crbp-recs-title { font-size: var(--hf-f-sm); font-weight: var(--hf-fw-semibold); color: #e0dacb; }
 .crbp-recs-desc, .crbp-recs-benefit { font-size: var(--hf-f-xs); color: #8b877a; }
 .crbp-empty { margin: 0; padding: var(--hf-s-md); border-radius: var(--hf-r-md); text-align: center; font-size: var(--hf-f-sm); color: #8b877a; background: var(--bg-surface); }
+
+/* W2 A4：本卡 base 用 rgba(22,22,26,0.5) 半透明深卡，浅底下叠出 rgb(134,133,132) 中灰块，
+   卡上暖白文字与中灰底双向失败。浅底翻卡底为浅面并把卡上文字全部翻深墨（含当前未失败元素，
+   避免翻底后浅色文字压浅面产生新回归）；深底 base 保持原样。 */
+[data-bg="light"] .crbp { background: rgba(255, 255, 255, 0.85); border-color: rgba(43, 38, 32, 0.16); }
+[data-bg="light"] .crbp-title { color: #2b2620; }
+[data-bg="light"] .crbp-sub,
+[data-bg="light"] .crbp-dim-value i,
+[data-bg="light"] .crbp-metric-label,
+[data-bg="light"] .crbp-synth-cat,
+[data-bg="light"] .crbp-synth-meta,
+[data-bg="light"] .crbp-recs-desc,
+[data-bg="light"] .crbp-recs-benefit,
+[data-bg="light"] .crbp-empty { color: rgba(43, 38, 32, 0.78); }
+[data-bg="light"] .crbp-block-label { color: rgba(43, 38, 32, 0.82); }
+[data-bg="light"] .crbp-dim-name,
+[data-bg="light"] .crbp-sug-item { color: rgba(43, 38, 32, 0.85); }
+[data-bg="light"] .crbp-dim-value,
+[data-bg="light"] .crbp-metric-value,
+[data-bg="light"] .crbp-synth-name,
+[data-bg="light"] .crbp-recs-title { color: #2b2620; }
+[data-bg="light"] .crbp-health--flourish { color: #2f6b32; }
+[data-bg="light"] .crbp-health--stable,
+[data-bg="light"] .crbp-synth-rate,
+[data-bg="light"] .crbp-recs-tag.tag-medium { color: #6b5a12; }
+[data-bg="light"] .crbp-health--growing,
+[data-bg="light"] .crbp-recs-tag.tag-low { color: #2c5580; }
+[data-bg="light"] .crbp-health--sprout,
+[data-bg="light"] .crbp-recs-tag.tag-high { color: #a04434; }
+[data-bg="light"] .crbp-health--idle { color: #55555e; }
 </style>
