@@ -254,6 +254,7 @@ function buildCartesianSvg(): string {
     '数值',
   )
   let body = ''
+  let zeroLine = ''
   if (chartType.value === 'line') {
     const interpFn = getInterpolator(interp.value)
     const baseY = pad.top + plotH
@@ -270,6 +271,12 @@ function buildCartesianSvg(): string {
     // 旧实现柱底固定 minV 对应的绘图区底部，0 值也会画一根柱子（Math.max(1,…)），
     // 与「零基准」语义矛盾。
     const zeroY = pad.top + plotH - ((0 - minV) / range) * plotH
+    // 同时有正负值时，在 zeroY 画一条明确的零线分隔，让 0 基准清晰可见
+    const hasNegative = minV < 0
+    const hasPositive = maxV > 0
+    if (hasNegative && hasPositive) {
+      zeroLine = `<line x1="${pad.left}" y1="${zeroY}" x2="${pad.left + plotW}" y2="${zeroY}" stroke="currentColor" stroke-opacity="0.45" stroke-width="1" stroke-dasharray="2,3" />`
+    }
     const bars = pts
       .map((p, i) => {
         const x = pad.left + (i / n) * plotW + (plotW / n - barW) / 2
@@ -285,7 +292,7 @@ function buildCartesianSvg(): string {
       .filter((b): b is NonNullable<typeof b> => b !== null)
     body += generateBarRects(bars)
   }
-  return `${legendBlock()}<svg viewBox="0 0 ${SIZE.width} ${SIZE.height}" role="img" aria-label="${chartType.value === 'line' ? '折线图' : '柱状图'}">${grid}${ticks}${axis}${body}</svg>`
+  return `${legendBlock()}<svg viewBox="0 0 ${SIZE.width} ${SIZE.height}" role="img" aria-label="${chartType.value === 'line' ? '折线图' : '柱状图'}">${grid}${zeroLine}${ticks}${axis}${body}</svg>`
 }
 
 // ---- 环影（按类别字段归组汇总） ----
@@ -317,7 +324,10 @@ function buildDonutSvg(): string {
   const sectors = generateRingSectors(segs.map((g) => ({ value: g.value, color: g.color })), cx, cy, innerR, outerR, 1.2)
   const arcs = sectors.map((s) => `<path d="${s.path}" fill="${s.color}" stroke="#171310" stroke-width="2" />`).join('')
   const outline = `<path d="${generateArcPath(cx, cy, innerR - 3, outerR + 3, 0, 360)}" fill="none" stroke="${PALETTE[0]}" stroke-opacity="0.25" stroke-width="1" />`
-  const center = `<text x="${cx}" y="${cy - 4}" text-anchor="middle" font-size="26" font-weight="600" fill="currentColor">${Math.round(total)}</text>`
+  // 中心总数字体大小随数值位数自适应，避免长数字挤爆环心
+  const totalText = total === 0 ? '0' : total >= 10 ? Math.round(total).toString() : total.toFixed(1)
+  const fontSize = totalText.length > 6 ? 18 : totalText.length > 4 ? 22 : 26
+  const center = `<text x="${cx}" y="${cy - 4}" text-anchor="middle" font-size="${fontSize}" font-weight="600" fill="currentColor">${totalText}</text>`
   const centerSub = `<text x="${cx}" y="${cy + 18}" text-anchor="middle" font-size="11" fill="currentColor" opacity="0.55">${fieldLabel(field.value)}</text>`
   return `${legendBlock()}<svg viewBox="0 0 ${SIZE.width} ${SIZE.height}" role="img" aria-label="环状图">${outline}${arcs}${center}${centerSub}</svg>`
 }
