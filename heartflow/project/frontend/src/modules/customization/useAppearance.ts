@@ -116,6 +116,24 @@ const edgeBarAlphaCtrl = createSimple<number>('ui:edge-bar-alpha', 95)
 // 应用到全局背景视频与设置页预览：0.5 / 0.75 / 1 / 1.25 / 1.5 / 2，默认 1。
 const bgVideoRateCtrl = createSimple<number>('ui:bg-video-rate', 1)
 
+// ---- 正向反馈（超级自定义 · 默认关闭的例外：零强制原则） ----
+// 用户明确要求默认关闭。开启后仅在本地呈现 if-then 奖励契约与完成时轻庆祝：
+// 不联网、不积分排行、不焦虑通知、不自动开启、不预设物质奖励清单。
+// 两个控件均为 createSimple —— 模块加载时只读 KV，不写 KV、不注入 CSS 变量、
+// 不启 timer，故开关关闭时零行为变化（开关自身除外）。
+export interface RewardContract {
+  id: string
+  taskLabel: string
+  rewardText: string
+  createdAt: number
+  paused: boolean
+  completions: number
+  lastCompletedAt?: number
+}
+
+const positiveFeedbackCtrl = createSimple<boolean>('ui:positive-feedback', false)
+const rewardContractsCtrl = createSimple<RewardContract[]>('ui:reward-contracts', [])
+
 // ---- 悬浮液态栏 · 呼吸动画（超级自定义 · 液态玻璃 sheen） ----
 // 玻璃通透度改由「悬浮浮岛通透度」(edgeBarAlpha) 统管，与全局「琉璃通透度」同源。
 // 呼吸动画开关（默认开启）
@@ -165,6 +183,8 @@ export function useAppearance() {
     bgVideoRate: bgVideoRateCtrl.state,
     barBreathEnabled: barBreathEnabledCtrl.state,
     barBreathSpeed: barBreathSpeedCtrl.state,
+    positiveFeedbackEnabled: positiveFeedbackCtrl.state,
+    rewardContracts: rewardContractsCtrl.state,
     navMode: navModeCtrl.state,
     clockMode: clockModeCtrl.state,
     immersiveTimer: immersiveTimerCtrl.state,
@@ -193,6 +213,8 @@ export function useAppearance() {
     setBgVideoRate: bgVideoRateCtrl.set,
     setBarBreathEnabled: barBreathEnabledCtrl.set,
     setBarBreathSpeed: barBreathSpeedCtrl.set,
+    setPositiveFeedbackEnabled: positiveFeedbackCtrl.set,
+    setRewardContracts: rewardContractsCtrl.set,
     setNavMode: navModeCtrl.set,
     setClockMode: clockModeCtrl.set,
     setImmersiveTimer: immersiveTimerCtrl.set,

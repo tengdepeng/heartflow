@@ -917,6 +917,38 @@
           <span v-if="cfgMsg" class="cfgbackup-msg" :class="cfgMsgType">{{ cfgMsg }}</span>
         </div>
       </div>
+
+      <!-- 正向反馈（超级自定义 · 默认关闭的例外）：不渲染/不计时/不写额外 KV，直到用户主动开启 -->
+      <div class="sub-group" :class="{ 'is-collapsed': !openSections.feedback }" :data-section="'feedback'">
+        <div class="sub-group__head" role="button" tabindex="0" @click="toggleSection('feedback')" @keydown.enter="toggleSection('feedback')" @keydown.space.prevent="toggleSection('feedback')">
+          <span class="sub-group__chevron">{{ openSections.feedback ? '▾' : '▸' }}</span>
+          <div class="sub-group__heading">
+            <h3 class="sub-title">正向反馈</h3>
+            <p class="sub-desc">可选的 if-then 奖励契约与完成时轻庆祝；默认关闭，不排行、不催促、不联网。</p>
+          </div>
+        </div>
+        <div class="sub-group__body">
+          <div
+            class="toggle-row"
+            role="switch"
+            :aria-checked="positiveFeedbackEnabled"
+            tabindex="0"
+            @click="setPositiveFeedbackEnabled(!positiveFeedbackEnabled)"
+            @keydown.enter="setPositiveFeedbackEnabled(!positiveFeedbackEnabled)"
+            @keydown.space.prevent="setPositiveFeedbackEnabled(!positiveFeedbackEnabled)"
+          >
+            <div class="toggle-info">
+              <span class="toggle-label">开启正向反馈</span>
+              <span class="toggle-desc">{{ positiveFeedbackEnabled ? '已开启：奖励契约与完成微反馈仅在本机生效' : '默认关闭：不渲染反馈 UI、不写入额外数据' }}</span>
+            </div>
+            <span class="switch" :class="{ on: positiveFeedbackEnabled }" aria-hidden="true">
+              <span class="switch-knob"></span>
+            </span>
+          </div>
+          <!-- 功能主体仅在开启时挂载：关闭时零 DOM / 零 timer / 零 CSS 注入 -->
+          <PositiveFeedbackPanel v-if="positiveFeedbackEnabled" />
+        </div>
+      </div>
     </div>
     </div>
     </div>
@@ -945,6 +977,7 @@ export const SETTINGS_NAV_ITEMS = [
   { key: 'appicon', label: '应用图标' },
   { key: 'widget', label: '桌面小组件' },
   { key: 'cfgbackup', label: '配置备份' },
+  { key: 'feedback', label: '正向反馈' },
 ] as const
 </script>
 
@@ -969,6 +1002,7 @@ import ABTestPanel from '../components/ABTestPanel.vue'
 import AuraThemePicker from '../modules/aura/AuraThemePicker.vue'
 import RoomSettingsPanel from '../components/RoomSettingsPanel.vue'
 import LanguageSettingsPanel from '../components/LanguageSettingsPanel.vue'
+import PositiveFeedbackPanel from '../components/PositiveFeedbackPanel.vue'
 import FontLibraryPanel from '../components/FontLibraryPanel.vue'
 import IconPicker from '../components/IconPicker.vue'
 import DesktopIconWizard from '../components/DesktopIconWizard.vue'
@@ -1049,6 +1083,7 @@ const openSections = reactive<Record<string, boolean>>({
   appicon: false,
   widget: false,
   cfgbackup: false,
+  feedback: false,
 })
 function toggleSection(key: string) {
   openSections[key] = !openSections[key]
@@ -1538,6 +1573,8 @@ const {
   setBgVideoRate,
   setDialogueShape,
   setCrystalStyle,
+  positiveFeedbackEnabled,
+  setPositiveFeedbackEnabled,
 } = useAppearance()
 
 // ---- 对话框形态 / 结晶风格可选项（宪法第二条超级自定义 · 全部保留、设置可切换） ----
