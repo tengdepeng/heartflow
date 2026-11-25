@@ -135,6 +135,21 @@ function fieldLabel(f: string): string {
 const SIZE = { width: 640, height: 320, padding: { top: 28, right: 26, bottom: 48, left: 62 } }
 // 网格线：暖金淡描（默认的 rgba(255,255,255,0.06) 在深色画布上几乎不可见）
 const GRID_COLOR = 'rgba(212, 165, 116, 0.18)'
+
+// ---- 硬编码常量收敛（环影/柱条几何参数） ----
+/** 柱条宽度占槽位宽度的比例 */
+const BAR_WIDTH_RATIO = 0.62
+/** 环影内径（像素） */
+const DONUT_INNER_R = 58
+/** 环影外径（像素） */
+const DONUT_OUTER_R = 96
+/** 环影描边圆相对扇区的内外偏移（像素） */
+const DONUT_OUTLINE_OFFSET = 3
+/** 环影中心整体纵向偏移（略低于几何中心，视觉更稳） */
+const DONUT_CENTER_Y_OFFSET = 10
+/** 环影扇区间隙角度（度） */
+const DONUT_GAP_DEG = 1.2
+
 const pad = SIZE.padding
 const plotW = SIZE.width - pad.left - pad.right
 const plotH = SIZE.height - pad.top - pad.bottom
@@ -264,7 +279,7 @@ function buildCartesianSvg(): string {
     body += mapped.map((p) => `<circle cx="${p.x}" cy="${p.y}" r="3" fill="${PALETTE[0]}" />`).join('')
   } else {
     const n = pts.length || 1
-    const barW = (plotW / n) * 0.62
+    const barW = (plotW / n) * BAR_WIDTH_RATIO
     const range = maxV - minV || 1
     // 柱底固定在数值 0 对应的坐标（而非绘图区底部），才能真·零基准：
     // 正值柱条向上从 0 线延伸，负值柱条向下延伸，0 值跳过不画。
@@ -317,26 +332,26 @@ function buildDonutSvg(): string {
   const segs = donutSegments()
   const total = segs.reduce((s, g) => s + g.value, 0)
   const cx = SIZE.width / 2
-  const cy = SIZE.height / 2 + 10
-  const innerR = 58
-  const outerR = 96
+  const cy = SIZE.height / 2 + DONUT_CENTER_Y_OFFSET
+  const innerR = DONUT_INNER_R
+  const outerR = DONUT_OUTER_R
 
   // 全零总和：扇区全空（generateRingSectors 守卫 sum===0 返回 []），
   // 此时不应继续渲染金色描边圆 + 中心 0 + 图例全 0%——既误导又无信息密度。
   // 改为轻量空态：低透明度虚线描边 + 提示文案，图例隐藏。
   if (total === 0) {
     const subMsg = segs.length === 0 ? '无类别数据' : '总和为 0'
-    const emptyOutline = `<path d="${generateArcPath(cx, cy, innerR - 3, outerR + 3, 0, 360)}" fill="none" stroke="currentColor" stroke-opacity="0.08" stroke-width="1" stroke-dasharray="4,3" />`
+    const emptyOutline = `<path d="${generateArcPath(cx, cy, innerR - DONUT_OUTLINE_OFFSET, outerR + DONUT_OUTLINE_OFFSET, 0, 360)}" fill="none" stroke="currentColor" stroke-opacity="0.08" stroke-width="1" stroke-dasharray="4,3" />`
     const emptyCenter = `<text x="${cx}" y="${cy - 2}" text-anchor="middle" font-size="16" opacity="0.45" fill="currentColor">无有效数据</text>`
     const emptySub = `<text x="${cx}" y="${cy + 14}" text-anchor="middle" font-size="10" opacity="0.35" fill="currentColor">${subMsg}</text>`
     return `<svg viewBox="0 0 ${SIZE.width} ${SIZE.height}" role="img" aria-label="环状图">${emptyOutline}${emptyCenter}${emptySub}</svg>`
   }
 
-  const sectors = generateRingSectors(segs.map((g) => ({ value: g.value, color: g.color })), cx, cy, innerR, outerR, 1.2)
+  const sectors = generateRingSectors(segs.map((g) => ({ value: g.value, color: g.color })), cx, cy, innerR, outerR, DONUT_GAP_DEG)
   const arcs = sectors.map((s) => `<path d="${s.path}" fill="${s.color}" stroke="#171310" stroke-width="2" />`).join('')
-  const outline = `<path d="${generateArcPath(cx, cy, innerR - 3, outerR + 3, 0, 360)}" fill="none" stroke="${PALETTE[0]}" stroke-opacity="0.25" stroke-width="1" />`
+  const outline = `<path d="${generateArcPath(cx, cy, innerR - DONUT_OUTLINE_OFFSET, outerR + DONUT_OUTLINE_OFFSET, 0, 360)}" fill="none" stroke="${PALETTE[0]}" stroke-opacity="0.25" stroke-width="1" />`
   // 中心总数字体大小随数值位数自适应，避免长数字挤爆环心
-  const totalText = total >= 10 ? Math.round(total).toString() : total.toFixed(1)
+  const totalText = total >= 10 ? Math.round(total).toLocaleString('en-US') : total.toFixed(1)
   const fontSize = totalText.length > 6 ? 18 : totalText.length > 4 ? 22 : 26
   const center = `<text x="${cx}" y="${cy - 4}" text-anchor="middle" font-size="${fontSize}" font-weight="600" fill="currentColor">${totalText}</text>`
   const centerSub = `<text x="${cx}" y="${cy + 18}" text-anchor="middle" font-size="11" fill="currentColor" opacity="0.55">${fieldLabel(field.value)}</text>`
