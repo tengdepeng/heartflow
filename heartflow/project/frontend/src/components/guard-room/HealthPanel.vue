@@ -426,4 +426,4 @@ function clearCrashLogs() {
 }
 </script>
 
-<style scoped src="./guard-shared.css"></style>
+<!-- guard-shared.css 由视图全局 import 一次，此处不再 scoped 重复编译。 -->

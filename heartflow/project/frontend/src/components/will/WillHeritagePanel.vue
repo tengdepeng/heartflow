@@ -118,4 +118,5 @@ onMounted(() => {
 })
 </script>
 
-<style scoped src="./will-shared.css"></style>
+<!-- will-shared.css 由 Will.vue 全局 import 一次；此处若再 <style scoped src> 会
+     让同一份 5KB 样式在本组件多编译一份带独立 data-v 的副本（共享 CSS 写放大）。 -->

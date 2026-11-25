@@ -22,7 +22,8 @@
 | | B2 Web 端 localStorage 写放大 + 写后读放大（②） | ✅ | `0ca20387` |
 | | B3 three.js 从首屏入口 chunk 剥离（③） | ✅ | `1fd2f7fb` |
 | | B4 89 路由同口径复测 + 报告勘误 | ✅ | `43e4a4c6`（实验基线 `9ae115a9`） |
-| **C · 差距清单** | C6 `manualChunks` 框架运行时分离 | ✅ | 本批（见第四节 4.1） |
+| **C · 差距清单** | C6 `manualChunks` 框架运行时分离 | ✅ | `c81dad07`（见 4.1） |
+| | C4 共享 CSS 去重（36 处 scoped src → 全局单次） | ✅ | 本批（见 4.2） |
 
 > 台账说明：原 #8–#11 为勘误前旧副本（与 #12–#15 重复，且 ② 的旧归因已被证伪），本轮已删除去重；状态已与真实提交对齐。
 
@@ -115,17 +116,33 @@
 
 **验证**：`vue-tsc EXIT=0`；89 路由探针 `errorRoutes=0 / errRoutes=0`（运行时零报错、懒加载正常）；入口 — 无静态 three 符号。
 
-### 4.2 剩余未实施项
+### 4.2 第 4 项 共享 CSS 去重 — ✅ 已实施（2026-11-26）
+
+**根因实证**：`knowledge-shared.css`（53.6KB）被 18 个组件用 `<style scoped src>` 各自编译一份带不同 `data-v` 哈希的副本 ⇒ 单文件膨胀到 986KB raw。craft 9 处、guard 4 处、will 2 处同理，共 36 处。
+
+**改法**：视图层 `<script>` 全局 `import` 一次共享 CSS（SPA 单路由同时只挂载一个视图，无跨路由污染）；删掉全部 32 个子组件的 `<style scoped src>`（替换为说明注释）。**先以 will 路由试点**验证数值零变化后才推广。
+
+| 路由 CSS chunk | 基线 raw / gzip | 去重后 raw / gzip | 削减 |
+|---|---|---|---|
+| KnowledgeTower | 986,842 / 118,616 | **105,000 / 13,695** | **−882KB（−89%）/ gzip −88%** |
+| Craft | 395,663 / 48,179 | **45,112 / 7,264** | **−351KB（−89%）/ gzip −85%** |
+| GuardRoom | 283,952 / 33,430 | **139,099 / 18,150** | −145KB（−51%）/ gzip −46% |
+| Will | 12,935 / 1,430 | **4,407 / 1,066** | −8.5KB（−66%） |
+
+**视觉零变化验证（非肉眼，逐字段数值 diff）**：自建 computed-style 快照探针（`audit/_shared_css_snapshot.mjs` + `_shared_css_diff.mjs`），对四路由 `.kt*/.craft*/.guard*/.will*` 关键元素的 color/bg/font/padding/margin/border/radius/position/display/width/height/opacity 逐字段对比。首轮 5 处 diff 全是入场动画中间态（opacity 0→1、width/height 随 transform 抖动）；延长等待到 4.5s 后**仅剩 1 处** `guard` 根元素内容高度 14931→14919（0.08%，动态内容数量差异），**所有样式属性字段全零差异**。四路由 `errs=0`。
+
+**前提核验**：4 个 shared.css 类名前缀高度唯一，零 `:deep` 穿透语法；裸单类选择器虽有跨组交集（`.orn-line`/`.stat-label` 等），但 SPA 单路由隔离使其不实践污染（will 路由早已全局 import 且长期无事故，即实证）。
+
+### 4.3 剩余未实施项
 
 | 序 | 项 | 预期收益 | 风险 |
 |---|---|---|---|
-| 4 | 共享 CSS 去重（`<style scoped src>` 拆全局一次 + 差异化） | 单路由 CSS 963KB → 约 60KB | 中（需逐组件核对作用域） |
 | 9 | 首屏骨架 + 关键 CSS 内联 | LCP −0.3~0.6s | 中 |
 | 8 | 接线 `PerfGovernor` / `dprCap` | 3D 路由弱机保帧率 | 中（当前是死代码） |
 | 7 | 接线 `routePrefetch`（默认开） | 首进房间分片下载前置 | 中高（**须先在生产构建重做 A/B**，旧结论基于 dev 模式） |
 | 5 | Web 端存储引入 IndexedDB | 交互卡顿 −100~200ms/次 | **高**（异步化改造，波及全存储层） |
 
-**建议顺序**：先 4（收益最大）→ 9 → 8 → 7（先 A/B）→ 5（架构级，单独立项）。
+**建议顺序**：先 9 → 8 → 7（先 A/B）→ 5（架构级，单独立项）。
 
 ---
 

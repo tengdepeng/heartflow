@@ -64,4 +64,4 @@ const {
   findNode,
 } = useKtUi()
 </script>
-<style scoped src="./knowledge-shared.css"></style>
+<!-- knowledge-shared.css 由 KnowledgeTower.vue 全局 import 一次，此处不再 scoped 重复编译。 -->

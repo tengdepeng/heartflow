@@ -131,6 +131,7 @@
 </template>
 
 <script setup lang="ts">
+import '../components/guard-room/guard-shared.css'
 import { ref, computed, onMounted, watch } from 'vue'
 import { useConfig } from '../resonance/bridges/config'
 import { useGuard } from '../modules/guard'
@@ -265,7 +266,7 @@ const securityLevel = computed(() => {
 })
 </script>
 
-<style scoped src="../components/guard-room/guard-shared.css"></style>
+<!-- guard-shared.css 改由下方 script 全局 import 一次；子组件各自 <style scoped src> 会把同一份共享样式编译 N 份带独立 data-v 的副本。 -->
 
 <style scoped>
 .cross-room-climate {

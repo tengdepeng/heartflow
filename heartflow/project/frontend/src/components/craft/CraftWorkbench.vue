@@ -138,4 +138,4 @@ const ui = useCraftUi()
 const { searchInput, store, openCreateModal, statusFilterChips, configRef, getLightForm, evolutionStages, polishingId, handlePolishWork, openEditModal, handleDeleteWork } = ui
 </script>
 
-<style scoped src="./craft-shared.css"></style>
+<!-- craft-shared.css 由视图全局 import 一次，此处不再 scoped 重复编译。 -->

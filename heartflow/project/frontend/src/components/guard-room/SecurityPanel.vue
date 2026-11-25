@@ -482,4 +482,4 @@ function triggerFakeCall() { alert('假来电将在 5 秒后触发…') }
 function triggerCheckin() { alert('报平安消息已发送给紧急联系人。') }
 </script>
 
-<style scoped src="./guard-shared.css"></style>
+<!-- guard-shared.css 由视图全局 import 一次，此处不再 scoped 重复编译。 -->

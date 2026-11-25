@@ -406,6 +406,7 @@
 </template>
 
 <script setup lang="ts">
+import '../components/knowledge-tower/knowledge-shared.css'
 import { provide } from 'vue'
 import { useRouter } from 'vue-router'
 import { useKnowledgeTowerUi, KT_UI_KEY } from '../modules/knowledge/useKnowledgeTowerUi'
@@ -488,7 +489,7 @@ const {
 const lifeCycle = lifeCyclePerception()
 </script>
 
-<style scoped src="../components/knowledge-tower/knowledge-shared.css"></style>
+<!-- knowledge-shared.css 改由下方 script 全局 import 一次；子组件各自 <style scoped src> 会把同一份 53KB 样式编译 N 份带独立 data-v 的副本。 -->
 
 <style scoped>
 /* 氛围背景层 */

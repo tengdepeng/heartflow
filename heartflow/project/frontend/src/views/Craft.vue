@@ -78,6 +78,7 @@
 </template>
 
 <script setup lang="ts">
+import '../components/craft/craft-shared.css'
 import { computed, provide } from 'vue'
 import { useCraftUi, CRAFT_UI_KEY } from '../modules/craft/useCraftUi'
 import RoomLayout from '../components/RoomLayout.vue'
@@ -108,4 +109,4 @@ function onCrumb(item: BreadcrumbItem) {
 }
 </script>
 
-<style scoped src="../components/craft/craft-shared.css"></style>
+<!-- craft-shared.css 改由下方 script 全局 import 一次；子组件各自 <style scoped src> 会把同一份共享样式编译 N 份带独立 data-v 的副本。 -->

@@ -13,6 +13,8 @@ dist-sm/
 dist-opt2/
 dist-vc-base/
 dist-vc-opt/
+dist-vc-will/
+dist-vc-css/
 *.local
 .output/
 coverage/
