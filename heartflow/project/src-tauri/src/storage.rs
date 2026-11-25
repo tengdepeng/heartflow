@@ -19,7 +19,7 @@
 use std::path::PathBuf;
 use std::sync::Mutex;
 
-use rusqlite::{params, Connection};
+use rusqlite::{params, Connection, OptionalExtension};
 use serde::Deserialize;
 use tauri::{AppHandle, Manager};
 
@@ -32,7 +32,31 @@ pub struct KvEntry {
 
 /// SQLite 单文件名（与 heartflow_storage.json 同目录）
 pub const DB_FILE_NAME: &str = "heartflow.db";
+
+/// 前端与 Rust 共享的**单一存储信封**键名。
+///
+/// 前端 `storage/sqlite-backend.ts` 使用同名常量；启用 SQLite 原生加密信封后，
+/// 全库数据集中写在该键的 value 里（密文 JSON）。通用 KV 命令可以读写它
+/// （信封后端依赖 set/get），但**绝不能删除它**——删除等于整库数据丢失，
+/// 只能走官方「关闭加密 / 清空存储」流程。
+pub const STORAGE_ENVELOPE_KEY: &str = "__hf_storage_envelope";
+
+/// fail-closed：通用 KV 删除命令的统一守卫。
+/// 任何路径试图删除信封键都在此拒绝，错误信息给出官方替代流程。
+fn reject_envelope_delete(key: &str) -> Result<(), String> {
+    if key == STORAGE_ENVELOPE_KEY {
+        return Err("存储信封键禁止通过通用 KV 删除，请用官方关闭加密/清空流程".to_string());
+    }
+    Ok(())
+}
+
 /// KV 表结构
+///
+/// ⚠️ 两条触发器里的 `'__hf_storage_envelope'` 必须与 `STORAGE_ENVELOPE_KEY` 完全一致
+/// （由 storage_envelope_tests 断言兜住）。这是数据库层 fail-closed 兜底：
+/// `cmd_sqlite_execute` 等通用 SQL 路径绕过 Rust KV delete 守卫时，SQLite 自身
+/// 仍会拒绝删除/改名信封键。`BEFORE UPDATE OF key` 只在 key 列被真正更新时触发，
+/// 正常 upsert（只更新 value/updated_at）与 clear() 写空字符串都不受影响。
 const CREATE_KV_TABLE: &str = "
     CREATE TABLE IF NOT EXISTS kv_store (
         key TEXT PRIMARY KEY,
@@ -40,6 +64,14 @@ const CREATE_KV_TABLE: &str = "
         updated_at INTEGER NOT NULL
     );
     CREATE INDEX IF NOT EXISTS idx_kv_prefix ON kv_store(key);
+
+    CREATE TRIGGER IF NOT EXISTS hf_envelope_no_delete
+    BEFORE DELETE ON kv_store WHEN OLD.key = '__hf_storage_envelope'
+    BEGIN SELECT RAISE(ABORT, '存储信封键禁止删除，请用官方关闭加密/清空流程'); END;
+
+    CREATE TRIGGER IF NOT EXISTS hf_envelope_no_rename
+    BEFORE UPDATE OF key ON kv_store WHEN OLD.key = '__hf_storage_envelope'
+    BEGIN SELECT RAISE(ABORT, '存储信封键禁止改名，请用官方关闭加密/清空流程'); END;
 ";
 
 /// 全局 SQLite 连接（Option 包装支持关闭重开，Mutex 保护并发）
@@ -259,6 +291,8 @@ pub fn cmd_sqlite_set_kv(app: AppHandle, key: String, value: String) -> Result<(
 /// 删除 KV
 #[tauri::command]
 pub fn cmd_sqlite_delete_kv(app: AppHandle, key: String) -> Result<(), String> {
+    // fail-closed：信封键只能由官方关闭加密/清空流程删除，通用 KV 删除一律拒绝。
+    reject_envelope_delete(&key)?;
     let conn_guard = get_conn(&app)?; let conn = conn_of(&conn_guard)?;
     conn.execute("DELETE FROM kv_store WHERE key = ?1", params![key])
         .map_err(|e| e.to_string())?;
@@ -346,6 +380,10 @@ pub fn cmd_sqlite_delete_kv_batch(
     keys: Vec<String>,
 ) -> Result<(), String> {
     if keys.is_empty() { return Ok(()) }
+    // fail-closed：整批预检，含信封键则**整体拒绝**，不开启事务、不产生部分删除。
+    for key in &keys {
+        reject_envelope_delete(key)?;
+    }
     let conn_guard = get_conn(&app)?;
     let conn = conn_of(&conn_guard)?;
     conn.execute_batch("BEGIN IMMEDIATE;").map_err(|e| e.to_string())?;
@@ -382,6 +420,125 @@ pub fn cmd_sqlite_get_all_kv(app: AppHandle) -> Result<String, String> {
     serde_json::to_string(&serde_json::Value::Object(map)).map_err(|e| e.to_string())
 }
 
+// ============================================================
+// 方案 B1：旧明文 schema:* 域 → 单一加密信封键的迁移
+// ============================================================
+
+/// 把旧的 `schema:*` 明文域合并进单一信封键，并清理由这些明文派生的倒排索引条目。
+///
+/// 幂等语义：
+///   - 信封已存在且非空 ⇒ `{"status":"already"}`，不改动任何数据；
+///   - 没有任何 schema:* 域 ⇒ `{"status":"empty"}`，不写空信封；
+///   - 成功 ⇒ `{"status":"migrated","domains":N,"indexRowsDeleted":M}`。
+/// 任一步出错都 ROLLBACK 并返回 Err，绝不留下「信封写了但旧键没删」的半成品。
+#[tauri::command]
+pub fn cmd_sqlite_migrate_storage(app: AppHandle) -> Result<String, String> {
+    let conn_guard = get_conn(&app)?;
+    let conn = conn_of(&conn_guard)?;
+    migrate_storage_on_conn(conn)
+}
+
+/// 迁移的纯逻辑（在给定连接上执行，供单测用内存库验证，不依赖 AppHandle）。
+fn migrate_storage_on_conn(conn: &Connection) -> Result<String, String> {
+    // 1. 幂等检查：信封已存在且非空则直接返回，避免二次迁移覆盖已加密的全库数据。
+    let existing: Option<String> = conn
+        .query_row(
+            "SELECT value FROM kv_store WHERE key = ?1",
+            params![STORAGE_ENVELOPE_KEY],
+            |row| row.get(0),
+        )
+        .optional()
+        .map_err(|e| e.to_string())?;
+    if existing.map(|v| !v.is_empty()).unwrap_or(false) {
+        return Ok("{\"status\":\"already\"}".to_string());
+    }
+
+    // 2. 读出全部旧明文域。用 substr 精确匹配前缀，避免 LIKE 的 %/_ 通配符误伤。
+    let mut stmt = conn
+        .prepare("SELECT key, value FROM kv_store WHERE substr(key, 1, 7) = 'schema:' ORDER BY key")
+        .map_err(|e| e.to_string())?;
+    let rows = stmt
+        .query_map([], |row| {
+            Ok((row.get::<_, String>(0)?, row.get::<_, String>(1)?))
+        })
+        .map_err(|e| e.to_string())?;
+    let mut domains: Vec<(String, String)> = Vec::new();
+    for row in rows {
+        domains.push(row.map_err(|e| e.to_string())?);
+    }
+    drop(stmt);
+    if domains.is_empty() {
+        // 空库不写空信封——空信封会被后续 set_kv 当成「已迁移」而跳过真实迁移。
+        return Ok("{\"status\":\"empty\"}".to_string());
+    }
+
+    // 3. 组装信封对象：字段名必须是**去掉 schema: 前缀的域名**，否则前端
+    //    SQLiteEnvelopeStorageBackend.load() 拿到的不是合法 StorageSchema，
+    //    hydrate 按域名（sessions / notes / version ...）取字段会全部落空。
+    //    value 能解析为 JSON 的保留结构，否则按原始字符串存。
+    let mut envelope = serde_json::Map::new();
+    for (key, value) in &domains {
+        let domain = key.strip_prefix("schema:").unwrap_or(key).to_string();
+        let parsed = serde_json::from_str::<serde_json::Value>(value)
+            .unwrap_or_else(|_| serde_json::Value::String(value.clone()));
+        envelope.insert(domain, parsed);
+    }
+    let envelope_json = serde_json::to_string(&serde_json::Value::Object(envelope))
+        .map_err(|e| e.to_string())?;
+
+    // 4. 单事务：写信封 → 删旧键 → 清派生索引；任一步出错整体 ROLLBACK。
+    conn.execute_batch("BEGIN IMMEDIATE;").map_err(|e| e.to_string())?;
+    let outcome = (|| -> Result<i64, String> {
+        let now = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .unwrap_or_default()
+            .as_millis() as i64;
+        conn.execute(
+            "INSERT INTO kv_store(key, value, updated_at) VALUES(?1, ?2, ?3)
+             ON CONFLICT(key) DO UPDATE SET value=excluded.value, updated_at=excluded.updated_at",
+            params![STORAGE_ENVELOPE_KEY, envelope_json, now],
+        )
+        .map_err(|e| e.to_string())?;
+        conn.execute("DELETE FROM kv_store WHERE substr(key, 1, 7) = 'schema:'", [])
+            .map_err(|e| e.to_string())?;
+
+        // inverted_index.doc_key 就是 kv_store 的 key（见 index.rs 的 INSERT 语句），
+        // 故以 doc_key 的 schema: 前缀为精确清理条件：只删明文域派生词条，
+        // 保留 kv:/hf: 等其它域的索引。表不存在（从未 rebuild）时跳过，计 0 行。
+        let index_exists: i64 = conn
+            .query_row(
+                "SELECT COUNT(*) FROM sqlite_master WHERE type='table' AND name='inverted_index'",
+                [],
+                |r| r.get(0),
+            )
+            .unwrap_or(0);
+        let index_rows = if index_exists > 0 {
+            conn.execute(
+                "DELETE FROM inverted_index WHERE substr(doc_key, 1, 7) = 'schema:'",
+                [],
+            )
+            .map_err(|e| e.to_string())? as i64
+        } else {
+            0
+        };
+        Ok(index_rows)
+    })();
+
+    match outcome {
+        Ok(index_rows) => {
+            conn.execute_batch("COMMIT;").map_err(|e| e.to_string())?;
+            Ok(format!(
+                "{{\"status\":\"migrated\",\"domains\":{},\"indexRowsDeleted\":{index_rows}}}",
+                domains.len()
+            ))
+        }
+        Err(e) => {
+            let _ = conn.execute_batch("ROLLBACK;");
+            Err(e)
+        }
+    }
+}
+
 /// 备份：复制当前 DB 文件到 app_data_dir/backups/heartflow_YYYYMMDD_HHMMSS.db
 #[tauri::command]
 pub fn cmd_sqlite_backup(app: AppHandle) -> Result<String, String> {
@@ -393,6 +550,10 @@ pub fn cmd_sqlite_backup(app: AppHandle) -> Result<String, String> {
     let backup_dir = backup_dir(&app)?;
     let now = chrono_now_str();
     let backup_path = backup_dir.join(format!("heartflow_{now}.db"));
+    // 与 cmd_backup_create 同链路：先关闭连接，close_connection 内含
+    // PRAGMA wal_checkpoint(TRUNCATE)，确保 WAL 中未落盘的数据刷入主库后再复制。
+    // 否则直接 copy .db 会漏掉仍在 -wal 里的写入，备份不完整。
+    close_connection();
     std::fs::copy(&db_path, &backup_path).map_err(|e| e.to_string())?;
     Ok(backup_path.to_string_lossy().into_owned())
 }
@@ -763,5 +924,340 @@ mod legacy_gate_regression_evidence {
             crate::sql_guard::gate_write(attach).is_err(),
             "新写门控必须拒绝 ATTACH 绕过"
         );
+    }
+}
+
+// ================================================================
+// 方案 B1：信封删除守卫 + 迁移命令的单测
+// ------------------------------------------------------------
+// 沿用本文件既有方式：在真实内存 SQLite 上复刻 command 的守卫→执行链路，
+// 断言「拒绝」之外还断言数据真的没被删（不是只看 Err）。
+// 迁移直接调用生产函数 migrate_storage_on_conn，不另写一套逻辑。
+// ================================================================
+
+#[cfg(test)]
+mod storage_envelope_tests {
+    use super::*;
+    use rusqlite::params;
+
+    fn mem_db() -> Connection {
+        let conn = Connection::open_in_memory().unwrap();
+        conn.execute_batch(CREATE_KV_TABLE).unwrap();
+        conn
+    }
+
+    fn put(conn: &Connection, key: &str, value: &str) {
+        conn.execute(
+            "INSERT INTO kv_store(key, value, updated_at) VALUES(?1, ?2, 0)
+             ON CONFLICT(key) DO UPDATE SET value=excluded.value",
+            params![key, value],
+        )
+        .unwrap();
+    }
+
+    fn get(conn: &Connection, key: &str) -> Option<String> {
+        conn.query_row("SELECT value FROM kv_store WHERE key = ?1", params![key], |r| r.get(0))
+            .optional()
+            .unwrap()
+    }
+
+    fn count_prefix(conn: &Connection, prefix: &str) -> i64 {
+        let sql = format!("SELECT COUNT(*) FROM kv_store WHERE substr(key, 1, {}) = ?1", prefix.len());
+        conn.query_row(&sql, params![prefix], |r| r.get(0)).unwrap()
+    }
+
+    /// 复刻 cmd_sqlite_delete_kv 的「守卫 → 执行」链路
+    fn delete_through_guard(conn: &Connection, key: &str) -> Result<(), String> {
+        reject_envelope_delete(key)?;
+        conn.execute("DELETE FROM kv_store WHERE key = ?1", params![key])
+            .map_err(|e| e.to_string())?;
+        Ok(())
+    }
+
+    /// 复刻 cmd_sqlite_delete_kv_batch 的「整批预检 → 事务删除」链路
+    fn batch_delete_through_guard(conn: &Connection, keys: &[&str]) -> Result<(), String> {
+        if keys.is_empty() { return Ok(()) }
+        for key in keys { reject_envelope_delete(key)?; }
+        conn.execute_batch("BEGIN IMMEDIATE;").map_err(|e| e.to_string())?;
+        for key in keys {
+            let r = conn.execute("DELETE FROM kv_store WHERE key = ?1", params![key]);
+            if let Err(e) = r {
+                let _ = conn.execute_batch("ROLLBACK;");
+                return Err(e.to_string());
+            }
+        }
+        conn.execute_batch("COMMIT;").map_err(|e| e.to_string())
+    }
+
+    fn make_index_table(conn: &Connection) {
+        conn.execute_batch(
+            "CREATE TABLE inverted_index (
+                term TEXT NOT NULL,
+                doc_key TEXT NOT NULL,
+                positions TEXT NOT NULL,
+                PRIMARY KEY (term, doc_key)
+             );",
+        )
+        .unwrap();
+    }
+
+    fn index_count(conn: &Connection, doc_key: &str) -> i64 {
+        conn.query_row(
+            "SELECT COUNT(*) FROM inverted_index WHERE doc_key = ?1",
+            params![doc_key],
+            |r| r.get(0),
+        )
+        .unwrap()
+    }
+
+    /// 复刻 cmd_sqlite_execute 的「SQL 门控 → execute_batch」链路：
+    /// 这里**不走** Rust KV delete 守卫，专门验证数据库层触发器能独立兜底。
+    fn execute_through_sql_gate(conn: &Connection, stmt: &str) -> Result<String, String> {
+        crate::sql_guard::gate_write(stmt)?;
+        conn.execute_batch(stmt).map_err(|e| e.to_string())?;
+        Ok(conn.changes().to_string())
+    }
+
+    #[test]
+    fn envelope_triggers_exist_and_match_rust_constant() {
+        let conn = mem_db();
+        for name in ["hf_envelope_no_delete", "hf_envelope_no_rename"] {
+            let n: i64 = conn
+                .query_row(
+                    "SELECT COUNT(*) FROM sqlite_master WHERE type='trigger' AND name=?1",
+                    params![name],
+                    |r| r.get(0),
+                )
+                .unwrap();
+            assert_eq!(n, 1, "触发器 {name} 必须在建表时幂等创建");
+        }
+        // 触发器 SQL 里的字面量必须与 Rust 常量同步，否则下面两条通用 SQL 测试会失败。
+        assert_eq!(
+            CREATE_KV_TABLE.matches(STORAGE_ENVELOPE_KEY).count(),
+            2,
+            "两条触发器都应引用 STORAGE_ENVELOPE_KEY 的字面量"
+        );
+    }
+
+    #[test]
+    fn generic_sql_delete_of_envelope_is_rejected_by_trigger() {
+        let conn = mem_db();
+        put(&conn, STORAGE_ENVELOPE_KEY, "ciphertext");
+
+        let err = execute_through_sql_gate(
+            &conn,
+            &format!("DELETE FROM kv_store WHERE key = '{STORAGE_ENVELOPE_KEY}'"),
+        )
+        .unwrap_err();
+        assert!(
+            err.contains("存储信封键禁止删除"),
+            "通用 SQL 路径必须被数据库层触发器拦住：{err}"
+        );
+        assert_eq!(
+            get(&conn, STORAGE_ENVELOPE_KEY).as_deref(),
+            Some("ciphertext"),
+            "信封行必须仍在"
+        );
+    }
+
+    #[test]
+    fn generic_sql_rename_of_envelope_is_rejected_by_trigger() {
+        let conn = mem_db();
+        put(&conn, STORAGE_ENVELOPE_KEY, "ciphertext");
+
+        let err = execute_through_sql_gate(
+            &conn,
+            &format!(
+                "UPDATE kv_store SET key = 'schema:x' WHERE key = '{STORAGE_ENVELOPE_KEY}'"
+            ),
+        )
+        .unwrap_err();
+        assert!(
+            err.contains("存储信封键禁止改名"),
+            "改 key 必须被 BEFORE UPDATE OF key 触发器拦住：{err}"
+        );
+        assert_eq!(
+            get(&conn, STORAGE_ENVELOPE_KEY).as_deref(),
+            Some("ciphertext"),
+            "信封键必须仍在"
+        );
+        assert!(get(&conn, "schema:x").is_none(), "不得产生改名后的行");
+    }
+
+    #[test]
+    fn generic_sql_normal_writes_and_deletes_still_work_with_triggers() {
+        let conn = mem_db();
+        // 普通键的生产同款 upsert（只更新 value/updated_at）连做两次
+        for v in ["v1", "v2"] {
+            execute_through_sql_gate(
+                &conn,
+                &format!(
+                    "INSERT INTO kv_store(key, value, updated_at) VALUES('normal', '{v}', 1)
+                     ON CONFLICT(key) DO UPDATE SET value=excluded.value, updated_at=excluded.updated_at"
+                ),
+            )
+            .unwrap();
+        }
+        assert_eq!(get(&conn, "normal").as_deref(), Some("v2"));
+
+        // 信封键的 value 正常 upsert；clear() 写空字符串同路径，不能被 BEFORE UPDATE OF key 误伤
+        execute_through_sql_gate(
+            &conn,
+            &format!(
+                "INSERT INTO kv_store(key, value, updated_at) VALUES('{STORAGE_ENVELOPE_KEY}', 'cipher', 1)
+                 ON CONFLICT(key) DO UPDATE SET value=excluded.value, updated_at=excluded.updated_at"
+            ),
+        )
+        .unwrap();
+        execute_through_sql_gate(
+            &conn,
+            &format!(
+                "UPDATE kv_store SET value = '', updated_at = 2 WHERE key = '{STORAGE_ENVELOPE_KEY}'"
+            ),
+        )
+        .unwrap();
+        assert_eq!(
+            get(&conn, STORAGE_ENVELOPE_KEY).as_deref(),
+            Some(""),
+            "clear() 写空信封必须成功"
+        );
+
+        // 删除其它键仍成功
+        execute_through_sql_gate(&conn, "DELETE FROM kv_store WHERE key = 'normal'").unwrap();
+        assert!(get(&conn, "normal").is_none());
+        assert!(get(&conn, STORAGE_ENVELOPE_KEY).is_some());
+    }
+
+    #[test]
+    fn single_delete_rejects_envelope_key_and_data_survives() {
+        let conn = mem_db();
+        put(&conn, STORAGE_ENVELOPE_KEY, "ciphertext");
+
+        let err = delete_through_guard(&conn, STORAGE_ENVELOPE_KEY).unwrap_err();
+        assert!(
+            err.contains("存储信封键禁止通过通用 KV 删除"),
+            "错误信息必须指明官方流程：{err}"
+        );
+        assert_eq!(
+            get(&conn, STORAGE_ENVELOPE_KEY).as_deref(),
+            Some("ciphertext"),
+            "信封键必须未被删除"
+        );
+    }
+
+    #[test]
+    fn batch_delete_with_envelope_key_rejects_whole_batch() {
+        let conn = mem_db();
+        put(&conn, STORAGE_ENVELOPE_KEY, "ciphertext");
+        put(&conn, "normal1", "v1");
+        put(&conn, "normal2", "v2");
+
+        let err = batch_delete_through_guard(
+            &conn,
+            &["normal1", STORAGE_ENVELOPE_KEY, "normal2"],
+        )
+        .unwrap_err();
+        assert!(err.contains("存储信封键禁止通过通用 KV 删除"));
+        for key in ["normal1", STORAGE_ENVELOPE_KEY, "normal2"] {
+            assert!(get(&conn, key).is_some(), "整批拒绝不应产生部分删除：{key}");
+        }
+    }
+
+    #[test]
+    fn migrate_is_idempotent_when_envelope_exists() {
+        let conn = mem_db();
+        put(&conn, STORAGE_ENVELOPE_KEY, "existing-cipher");
+        put(&conn, "schema:sessions", "{\"x\":1}");
+
+        let out = migrate_storage_on_conn(&conn).unwrap();
+        let v: serde_json::Value = serde_json::from_str(&out).unwrap();
+        assert_eq!(v["status"], "already");
+        assert_eq!(get(&conn, STORAGE_ENVELOPE_KEY).as_deref(), Some("existing-cipher"));
+        assert_eq!(get(&conn, "schema:sessions").as_deref(), Some("{\"x\":1}"), "幂等路径不得删旧键");
+    }
+
+    #[test]
+    fn migrate_merges_schema_domains_into_single_envelope() {
+        let conn = mem_db();
+        put(&conn, "schema:sessions", "{\"count\":2}");
+        put(&conn, "schema:notes", "plain text note");
+        put(&conn, "kv:unrelated", "keep-me");
+
+        let out = migrate_storage_on_conn(&conn).unwrap();
+        let v: serde_json::Value = serde_json::from_str(&out).unwrap();
+        assert_eq!(v["status"], "migrated");
+        assert_eq!(v["domains"], 2);
+
+        let envelope: serde_json::Value =
+            serde_json::from_str(&get(&conn, STORAGE_ENVELOPE_KEY).unwrap()).unwrap();
+        assert_eq!(envelope["sessions"]["count"], 2, "JSON 值应保留结构且字段名去掉前缀");
+        assert_eq!(envelope["notes"], "plain text note", "非 JSON 值按原字符串存");
+        assert!(envelope.get("schema:sessions").is_none(), "信封内不得残留 schema: 前缀");
+        assert_eq!(count_prefix(&conn, "schema:"), 0, "旧明文键必须清零");
+        assert_eq!(get(&conn, "kv:unrelated").as_deref(), Some("keep-me"), "非 schema 域不得误删");
+    }
+
+    /// 前端 load() 按域名 hydrate StorageSchema：字段名必须去掉 schema: 前缀，
+    /// 且 `schema:version` 必须变成 `version`，值原样保留。
+    #[test]
+    fn migrate_envelope_fields_are_domain_names_without_prefix() {
+        let conn = mem_db();
+        put(&conn, "schema:version", "3");
+        put(&conn, "schema:sessions", "[{\"id\":\"s1\"}]");
+        put(&conn, "schema:notes", "{\"n\":1}");
+        put(&conn, "schema:emotions", "plain text");
+
+        let out = migrate_storage_on_conn(&conn).unwrap();
+        let report: serde_json::Value = serde_json::from_str(&out).unwrap();
+        assert_eq!(report["status"], "migrated");
+        assert_eq!(report["domains"], 4);
+
+        let envelope: serde_json::Value =
+            serde_json::from_str(&get(&conn, STORAGE_ENVELOPE_KEY).unwrap()).unwrap();
+        let obj = envelope.as_object().expect("信封必须是 JSON 对象");
+        let fields: std::collections::BTreeSet<&str> =
+            obj.keys().map(|k| k.as_str()).collect();
+        let expected: std::collections::BTreeSet<&str> =
+            ["version", "sessions", "notes", "emotions"].into_iter().collect();
+        assert_eq!(fields, expected, "字段名集合必须恰好是去掉前缀的域名集合");
+        assert!(obj.keys().all(|k| !k.starts_with("schema:")), "不得残留 schema: 前缀");
+
+        assert_eq!(envelope["version"].as_i64(), Some(3), "schema:version 必须变成 version");
+        assert_eq!(envelope["sessions"][0]["id"], "s1", "JSON 数组值原样保留");
+        assert_eq!(envelope["notes"]["n"].as_i64(), Some(1), "JSON 对象值原样保留");
+        assert_eq!(envelope["emotions"].as_str(), Some("plain text"), "非 JSON 值原样保留");
+    }
+
+    #[test]
+    fn migrate_deletes_only_schema_derived_index_rows() {
+        let conn = mem_db();
+        make_index_table(&conn);
+        conn.execute_batch(
+            "INSERT INTO inverted_index(term, doc_key, positions) VALUES
+             ('note', 'schema:notes', '[0]'),
+             ('sess', 'schema:sessions', '[1]'),
+             ('keep', 'kv:unrelated', '[2]');",
+        )
+        .unwrap();
+        put(&conn, "schema:notes", "note value");
+        put(&conn, "schema:sessions", "sess value");
+        put(&conn, "kv:unrelated", "keep value");
+
+        let out = migrate_storage_on_conn(&conn).unwrap();
+        let v: serde_json::Value = serde_json::from_str(&out).unwrap();
+        assert_eq!(v["status"], "migrated");
+        assert_eq!(v["indexRowsDeleted"], 2, "只删两条 schema:* 派生词条");
+        assert_eq!(index_count(&conn, "schema:notes"), 0);
+        assert_eq!(index_count(&conn, "schema:sessions"), 0);
+        assert_eq!(index_count(&conn, "kv:unrelated"), 1, "其它域索引必须保留");
+    }
+
+    #[test]
+    fn migrate_empty_store_does_not_write_empty_envelope() {
+        let conn = mem_db();
+        let out = migrate_storage_on_conn(&conn).unwrap();
+        let v: serde_json::Value = serde_json::from_str(&out).unwrap();
+        assert_eq!(v["status"], "empty");
+        assert!(get(&conn, STORAGE_ENVELOPE_KEY).is_none(), "空库不得写入空信封");
     }
 }

@@ -104,6 +104,16 @@ pub fn tokenize(text: &str) -> Vec<(String, usize)> {
     tokens
 }
 
+/// 判断一个 KV key 是否值得进倒排索引。
+/// 纵深防御：存储信封键即使将来改成 `hf:` 前缀（语义上满足 useful 条件），
+/// 也绝不能 tokenize——里面是密文，无搜索价值且浪费索引空间。
+fn is_indexable_key(key: &str) -> bool {
+    if key == crate::storage::STORAGE_ENVELOPE_KEY {
+        return false;
+    }
+    key.starts_with("schema:") || key.starts_with("kv:") || key.starts_with("hf:")
+}
+
 /// 去重并聚合：相同 token 的 positions 合并
 fn aggregate(tokens: Vec<(String, usize)>) -> HashMap<String, Vec<usize>> {
     let mut map: HashMap<String, Vec<usize>> = HashMap::new();
@@ -158,11 +168,8 @@ pub fn cmd_index_rebuild(app: AppHandle) -> Result<String, String> {
 
     for r in rows {
         let (key, value) = r.map_err(|e| e.to_string())?;
-        // 只索引有文本价值的 key（schema:* / kv:*），跳过备份元数据等
-        let useful = key.starts_with("schema:")
-            || key.starts_with("kv:")
-            || key.starts_with("hf:");
-        if !useful { continue }
+        // 只索引有文本价值的 key（schema:* / kv:* / hf:*），跳过备份元数据等
+        if !is_indexable_key(&key) { continue }
 
         // 尝试把 value 当 JSON 解析取 title/content；失败则直接 tokenize 原始字符串
         let text = extract_searchable_text(&value);
@@ -452,6 +459,15 @@ mod tests {
         assert!(text.contains("第一条"));
         assert!(text.contains("正念"));
         assert!(text.contains("专注"));
+    }
+
+    #[test]
+    fn envelope_key_is_never_indexable() {
+        assert!(!is_indexable_key(crate::storage::STORAGE_ENVELOPE_KEY));
+        assert!(is_indexable_key("schema:notes"));
+        assert!(is_indexable_key("kv:heartflow:xyz"));
+        assert!(is_indexable_key("hf:something"));
+        assert!(!is_indexable_key("backup.meta.json"));
     }
 
     #[test]

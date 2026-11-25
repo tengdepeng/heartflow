@@ -3,8 +3,9 @@
 // 对标 Obsidian 备份 / Joplin 恢复
 //
 // 设计原则：
-//   1. 覆盖双后端——SQLite (heartflow.db + .db-wal) + 明文 JSON (heartflow_storage.json)
-//      + widget_data.json + device_secret.txt，一个 zip 打包全部。
+//   1. 覆盖双后端——SQLite (heartflow.db + .db-wal/-shm) + 明文 JSON (heartflow_storage.json)
+//      + widget_data.json，一个 zip 打包。设备密钥 device_secret.txt **故意不进备份**：
+//      同机恢复不受影响（本机密钥保留不动）；换机/忘口令只能靠主口令重新配置。
 //   2. 原子恢复——close_connection() 关 SQLite → 用户选 zip → 解压到 tmp →
 //      原子 rename 覆盖 → get_conn() 自动重开并 WAL checkpoint。
 //   3. 安全门控——文件操作限 app_data_dir 内 + 用户选路径经 tauri-plugin-dialog 显式授权。
@@ -15,8 +16,8 @@
 //   heartflow.db-wal       （WAL 日志，如存在；restore 前 checkpoint 过，通常不会有）
 //   heartflow_storage.json （明文 JSON 全库，如存在）
 //   widget_data.json       （桌面小组件快照，如存在）
-//   device_secret.txt      （设备密钥，如存在）
 //   library/...            （书架式文章收藏：md/ txt/ assets/<article_id>/ 三层目录树）
+//   （device_secret.txt 故意不打包：换机需主口令重配，同机恢复密钥仍在原地）
 //   backup.meta.json       （元数据：版本/时间戳/文件清单/大小）
 // ============================================================
 
@@ -42,16 +43,17 @@ fn auto_backup_dir(app: &AppHandle) -> Result<PathBuf, String> {
     Ok(auto)
 }
 
-/// 收集 app_data_dir 下所有需要备份的文件（SQLite + 明文 JSON + widget + device_secret）
+/// 收集 app_data_dir 下所有需要备份的文件（SQLite + 明文 JSON + widget）。
+/// 故意不收集 device_secret.txt：设备密钥属于本机身份，跨机复制会破坏配对绑定。
 fn collect_backup_files(dir: &Path) -> Vec<(PathBuf, String)> {
     // 要备份的文件名（app_data_dir 下相对路径）
+    // ⚠️ device_secret.txt 不在其中——备份 zip 绝不能携带设备密钥。
     let names = [
         "heartflow.db",
         "heartflow.db-wal",
         "heartflow.db-shm",
         "heartflow_storage.json",
         "widget_data.json",
-        "device_secret.txt",
     ];
     let mut out = Vec::new();
     for name in names {
@@ -284,7 +286,8 @@ pub fn cmd_backup_create(
 
 /// 从 zip 备份恢复：解压到临时目录 → close_connection → 原子覆盖 → 重开连接
 /// 恢复前自动 checkpoint WAL 并关闭 SQLite，避免文件锁。
-/// SQLite 和明文 JSON 都会被覆盖；widget/device_secret 同理。
+/// SQLite 和明文 JSON 都会被覆盖；widget 同理。设备密钥 device_secret.txt 不在
+/// 备份清单里，恢复循环也不会删除本机现有的密钥文件——同机恢复不受影响。
 #[tauri::command]
 pub fn cmd_backup_restore(app: AppHandle, zip_path: String) -> Result<String, String> {
     let src = PathBuf::from(&zip_path);
@@ -332,6 +335,8 @@ pub fn cmd_backup_restore(app: AppHandle, zip_path: String) -> Result<String, St
         .map(|(_, n)| n.clone())
         .collect();
 
+    // restored_files 来自 collect_backup_files，已排除 device_secret.txt；
+    // 因此本机现有设备密钥不会被 rename/删除，同机恢复后配对身份保持不变。
     let mut applied = Vec::new();
     for name in &restored_files {
         let tmp = tmp_dir.join(name);
@@ -449,6 +454,34 @@ mod tests {
         let dir = std::env::temp_dir().join(format!("hf-backup-{tag}-{nanos}"));
         fs::create_dir_all(&dir).unwrap();
         dir
+    }
+
+    #[test]
+    fn collect_backup_files_excludes_device_secret() {
+        let root = temp_dir("no-secret");
+        let all = [
+            "heartflow.db",
+            "heartflow.db-wal",
+            "heartflow.db-shm",
+            "heartflow_storage.json",
+            "widget_data.json",
+            "device_secret.txt",
+        ];
+        for name in all {
+            fs::write(root.join(name), b"x").unwrap();
+        }
+
+        let files = collect_backup_files(&root);
+        let names: Vec<&str> = files.iter().map(|(_, n)| n.as_str()).collect();
+        assert!(
+            !names.contains(&"device_secret.txt"),
+            "设备密钥绝不能进备份 zip：{names:?}"
+        );
+        assert_eq!(names.len(), 5, "除设备密钥外其余数据文件都应收集");
+        for name in all.iter().filter(|n| **n != "device_secret.txt") {
+            assert!(names.contains(name), "应收集 {name}");
+        }
+        let _ = fs::remove_dir_all(&root);
     }
 
     #[test]

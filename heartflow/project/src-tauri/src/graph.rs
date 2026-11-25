@@ -375,8 +375,19 @@ fn parse_iso_ms(s: &str) -> i64 {
 // Tauri Command
 // ============================================================
 
+/// 拒绝把存储信封键当图域解析（密文无图结构）。
+fn reject_envelope_domain(domain: &str) -> Result<(), String> {
+    if domain == crate::storage::STORAGE_ENVELOPE_KEY {
+        return Err("存储信封键不能作为图域解析（密文无图结构）".to_string());
+    }
+    Ok(())
+}
+
 #[tauri::command]
 pub fn cmd_compute_graph_metrics(app: AppHandle, domain: String) -> Result<String, String> {
+    // 纵深防御：信封键是密文单键而非图域。若 domain 恰为它，
+    // possible_keys 第一项就会命中并把密文当 notes 解析。入口直接拒绝。
+    reject_envelope_domain(&domain)?;
     let guard = crate::storage::get_conn(&app)?;
     let conn = crate::storage::conn_of(&guard)?;
 
@@ -473,6 +484,14 @@ mod tests {
             created_at: None,
             deleted_at: None,
         }).collect()
+    }
+
+    #[test]
+    fn envelope_key_is_rejected_as_graph_domain() {
+        let err = reject_envelope_domain(crate::storage::STORAGE_ENVELOPE_KEY).unwrap_err();
+        assert!(err.contains("存储信封键不能作为图域解析"));
+        assert!(reject_envelope_domain("schema:notes").is_ok());
+        assert!(reject_envelope_domain("note").is_ok());
     }
 
     #[test]

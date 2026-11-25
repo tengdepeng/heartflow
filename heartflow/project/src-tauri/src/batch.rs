@@ -110,6 +110,11 @@ fn dispatch(app: &AppHandle, name: &str, args: Value) -> Result<String, String> 
         }
         "cmd_sqlite_delete_kv" => {
             let key: String = extract_arg(&args, "key")?;
+            // fail-closed：批量通道是通用 KV 删除的另一条入口，同样禁止删信封键。
+            // 与 storage::cmd_sqlite_delete_kv 内的守卫保持一致，不依赖下游才拒绝。
+            if key == crate::storage::STORAGE_ENVELOPE_KEY {
+                return Err("存储信封键禁止通过通用 KV 删除，请用官方关闭加密/清空流程".to_string());
+            }
             storage::cmd_sqlite_delete_kv(app.clone(), key)
                 .map(|_| "null".to_string())
         }

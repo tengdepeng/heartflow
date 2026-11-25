@@ -780,11 +780,13 @@ pub fn run() {
             storage::cmd_sqlite_set_kv_batch,
             storage::cmd_sqlite_get_kv_batch,
             storage::cmd_sqlite_delete_kv_batch,
+            // 方案 B1：旧明文 schema:* 域 → 单一信封键的一次性迁移（幂等）
+            storage::cmd_sqlite_migrate_storage,
             storage::cmd_sqlite_backup,
             storage::cmd_sqlite_restore,
             // ============================================================
             // INCR-599：本地备份压缩 3 条命令
-            // 覆盖 SQLite db + 明文 JSON + widget_data + device_secret
+            // 覆盖 SQLite db + 明文 JSON + widget_data（device_secret 故意不进备份）
             // zip + deflate + 原子恢复 + 安全门控（路径穿越）
             // ============================================================
             backup::cmd_backup_create,
