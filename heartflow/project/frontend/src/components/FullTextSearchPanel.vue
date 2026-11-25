@@ -197,4 +197,26 @@ function formatTime(iso: string) {
   font-size: var(--hf-f-xs);
   color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.5);
 }
+
+/* W2 A4 第72批：与 AggregationPanel 同构中灰簇 —— 深底卡 rgba(20,24,20,0.35) 在浅底
+   泄漏叠成 rgb(166,166,162)，卡上低 α 暖墨压中灰物理无解。浅底翻浅面 + 同卡前景逐一翻深墨；
+   深底 base 一字不改（值守恒）。 */
+[data-bg="light"] .fts-panel { background: rgba(255, 255, 255, 0.92); }
+[data-bg="light"] .fts-block { background: rgba(255, 255, 255, 0.92); }
+[data-bg="light"] .fts-input { background: rgba(255, 255, 255, 0.92); }
+
+[data-bg="light"] .fts-panel-title,
+[data-bg="light"] .fts-panel-sub,
+[data-bg="light"] .fts-block-label,
+[data-bg="light"] .fts-input,
+[data-bg="light"] .fts-btn,
+[data-bg="light"] .fts-index-note,
+[data-bg="light"] .fts-result-type,
+[data-bg="light"] .fts-result-score,
+[data-bg="light"] .fts-result-snippet,
+[data-bg="light"] .fts-result-meta,
+[data-bg="light"] .fts-hint { color: rgba(43, 38, 32, 0.82); }
+
+/* 高亮语义保留但按浅面翻深棕（暖黄 #f0c040 压白仅约 1.6:1）。 */
+[data-bg="light"] .fts-highlight { color: #8a5916; }
 </style>
