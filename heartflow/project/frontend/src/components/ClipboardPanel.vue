@@ -358,6 +358,17 @@ function fmtTime(iso: string): string {
      它们走赭红 #c46a5a 且本就达标；若不排除，本覆写特异性(0,2,1)高于变体(0,1,1)，
      会把变体的赭红也一并改成藏蓝（误伤）。 */
 [data-bg="light"] .clp-btn:not(.clp-btn-primary):not(.clp-btn-clean) { color: rgb(15,9,56); }
+[data-bg="light"] .clp-btn-clean { color: #8a3a2a; }
+/* 第62批 A4：.clp-panel 用 rgba(--bg-card-rgb,0.45) 浅底叠中灰 rgb150 ⇒ 翻浅面；
+   卡上状态原色/低α深墨随之重算，逐类补覆写 */
+[data-bg="light"] .clp-panel { background: rgba(255, 255, 255, 0.88); }
+[data-bg="light"] .clp-stat-num { color: rgba(31, 27, 22, 1); }
+[data-bg="light"] .clp-stat-pinned { color: #6b5410; }
+[data-bg="light"] .clp-stat-top { color: #4a6b3a; }
+[data-bg="light"] .clp-stat-label,
+[data-bg="light"] .clp-block-label,
+[data-bg="light"] .clp-subtitle,
+[data-bg="light"] .clp-hint { color: rgba(31, 27, 22, 0.9); }
 
 .clp-block-label {
   display: block;
@@ -535,4 +546,11 @@ function fmtTime(iso: string): string {
   font-size: var(--hf-f-xs);
   color: rgba(var(--text-primary-rgb), 0.4);
 }
+
+/* 第62批：深底既有低α暖白（0.4~0.5 压深卡 3.2~4.25）⇒ 提至 0.68；浅底块在前、零变化 */
+html:not([data-bg="light"]) .clp-subtitle,
+html:not([data-bg="light"]) .clp-stat-label,
+html:not([data-bg="light"]) .clp-block-label,
+html:not([data-bg="light"]) .clp-hint { color: rgba(var(--text-primary-rgb), 0.68); }
+html:not([data-bg="light"]) .clp-btn-clean { color: var(--accent-text); }
 </style>
