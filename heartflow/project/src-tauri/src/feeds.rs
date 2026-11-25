@@ -64,6 +64,30 @@ const MAX_FEED_BODY_BYTES: usize = 8 * 1024 * 1024;
 /// 单轮最多处理的条目数（防止超大 feed 拖垮一轮）
 const MAX_ENTRIES_PER_ROUND: usize = 200;
 
+/// 单次拉取的入库策略（首拉 vs 常规刷新）
+///
+/// 首拉只入 5 条且标记为已读；常规刷新维持 200 条上限 + 未读。
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+struct FetchPolicy {
+    /// 本次最多入库条数；`None` 表示沿用 `MAX_ENTRIES_PER_ROUND`
+    limit: Option<usize>,
+    /// 新入库文章的 `read_status`：true 写 'read'，false 写 'unread'
+    mark_read: bool,
+}
+
+impl FetchPolicy {
+    /// 常规刷新：200 条上限 + unread（行为与改动前一致）
+    const NORMAL: Self = Self {
+        limit: None,
+        mark_read: false,
+    };
+    /// 首次订阅：只入 5 条 + 标记为已读
+    const FIRST_FETCH: Self = Self {
+        limit: Some(5),
+        mark_read: true,
+    };
+}
+
 /// 单条正文最大字节数（200KB）
 const MAX_ENTRY_BODY_BYTES: usize = 200 * 1024;
 
@@ -977,6 +1001,7 @@ fn commit_entries(
     root: &Path,
     feed: &FeedRow,
     prepared: &[PreparedEntry],
+    mark_read: bool,
 ) -> Result<IngestStats, String> {
     let mut stats = IngestStats::default();
     if prepared.is_empty() {
@@ -984,6 +1009,7 @@ fn commit_entries(
     }
     let tx = conn.unchecked_transaction().map_err(|e| e.to_string())?;
     let now = crate::library::lib_now_ms();
+    let read_status = if mark_read { "read" } else { "unread" };
     let mut indexed: Vec<String> = Vec::new();
 
     for item in prepared {
@@ -1036,7 +1062,7 @@ fn commit_entries(
                         cover_path, fetch_status, fetch_error, assets_partial, fetched_at,
                         content_hash, read_status, progress, last_read_at, trashed, trashed_at,
                         created_at, updated_at, metadata_json, feed_id, feed_item_id
-                     ) VALUES(?1,'web',?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,'',?12,?13,0,?14,?15,'unread',0,NULL,0,NULL,?14,?14,'{}',?16,?17)",
+                     ) VALUES(?1,'web',?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,'',?12,?13,0,?14,?15,?18,0,NULL,0,NULL,?14,?14,'{}',?16,?17)",
                     params![
                         aid,
                         feed.site_name,
@@ -1055,6 +1081,7 @@ fn commit_entries(
                         content_hash,
                         feed.id,
                         item.item_key,
+                        read_status,
                     ],
                 )
                 .map_err(|e| e.to_string())?;
@@ -1150,11 +1177,12 @@ async fn prepare_entries(
     feed: &FeedRow,
     doc: &Feed,
     known: &HashSet<String>,
+    limit: Option<usize>,
 ) -> (Vec<PreparedEntry>, usize) {
     let mut seen: HashSet<String> = HashSet::new();
     let mut prepared: Vec<PreparedEntry> = Vec::new();
     let mut skipped = 0usize;
-    for entry in doc.entries.iter().take(MAX_ENTRIES_PER_ROUND) {
+    for entry in doc.entries.iter().take(limit.unwrap_or(MAX_ENTRIES_PER_ROUND)) {
         let dedup_key = compute_dedup_key(entry, &feed.site_url);
         let item_key = compute_item_key(&feed.id, &dedup_key);
         if known.contains(&item_key) || !seen.insert(item_key.clone()) {
@@ -1260,6 +1288,7 @@ async fn fetch_and_prepare(
     client: &reqwest::Client,
     feed: &FeedRow,
     known: &HashSet<String>,
+    policy: FetchPolicy,
 ) -> Result<FetchOutcome, (String, String)> {
     let resp = fetch_feed_bytes(client, &feed.feed_url, &feed.etag, &feed.last_modified)
         .await
@@ -1274,7 +1303,7 @@ async fn fetch_and_prepare(
     }
 
     let doc = parse_feed_lenient(&resp.body).map_err(|e| (e, "not_feed".to_string()))?;
-    let (prepared, skipped) = prepare_entries(client, feed, &doc, known).await;
+    let (prepared, skipped) = prepare_entries(client, feed, &doc, known, policy.limit).await;
     Ok(FetchOutcome::Ready {
         prepared,
         skipped,
@@ -1292,12 +1321,13 @@ async fn refresh_feed<D: FeedDb>(
     root: &Path,
     feed: &FeedRow,
     client: &reqwest::Client,
+    policy: FetchPolicy,
 ) -> Result<IngestStats, String> {
     // 作用域 1（只读）
     let known = db.with_conn(|conn| load_known_item_keys(conn, &feed.id))?;
 
     // 网络 IO（不持锁）
-    let outcome = fetch_and_prepare(client, feed, &known).await;
+    let outcome = fetch_and_prepare(client, feed, &known, policy).await;
 
     // 作用域 2（写库，单事务）
     db.with_conn(|conn| {
@@ -1312,7 +1342,7 @@ async fn refresh_feed<D: FeedDb>(
                 etag,
                 last_modified,
             }) => {
-                let mut stats = commit_entries(conn, root, feed, &prepared)?;
+                let mut stats = commit_entries(conn, root, feed, &prepared, policy.mark_read)?;
                 stats.skipped += skipped;
                 mark_feed_ok(conn, feed, &etag, &last_modified, 200)?;
                 Ok(stats)
@@ -1427,9 +1457,9 @@ pub async fn cmd_feed_add(app: AppHandle, feed_url: String) -> Result<String, St
         load_feed(conn, &id)?.ok_or_else(|| "订阅源写入失败".to_string())?
     };
 
-    // 首次入库：把探测到的条目直接落库（避免空订阅源要等下一轮才有内容）
+    // 首次入库：只落 5 条并标记为已读（验收清单 5.10），其余条目留待后续常规刷新补全
     let db = AppDb::new(app.clone());
-    let stats = refresh_feed(&db, &root, &feed, client).await?;
+    let stats = refresh_feed(&db, &root, &feed, client, FetchPolicy::FIRST_FETCH).await?;
 
     // 汇总 JSON
     let guard = crate::storage::get_conn(&app)?;
@@ -1791,7 +1821,7 @@ async fn run_refresh_batch(app: &AppHandle, targets: Vec<FeedRow>) -> RefreshSum
             if stagger > 0 {
                 tokio::time::sleep(Duration::from_secs(stagger)).await;
             }
-            let result = refresh_feed(&db2, &root2, &feed, client).await;
+            let result = refresh_feed(&db2, &root2, &feed, client, FetchPolicy::NORMAL).await;
             release_feed(&feed.id);
             (feed, result)
         });
@@ -2200,7 +2230,7 @@ mod tests {
         let doc = parse_feed(RSS_SAMPLE).unwrap();
         let (prepared, _) = prepare_offline(&feed, &doc);
 
-        let s1 = commit_entries(&conn, &root, &feed, &prepared).unwrap();
+        let s1 = commit_entries(&conn, &root, &feed, &prepared, false).unwrap();
         assert_eq!(s1.added, 1);
         assert_eq!(s1.skipped, 0);
 
@@ -2216,7 +2246,7 @@ mod tests {
         std::fs::write(&md_abs, "改过的正文").unwrap();
 
         // 第二次入库：同一 dedup_key ⇒ 跳过
-        let s2 = commit_entries(&conn, &root, &feed, &prepared).unwrap();
+        let s2 = commit_entries(&conn, &root, &feed, &prepared, false).unwrap();
         assert_eq!(s2.added, 0, "重复条目不得再次入库");
         assert_eq!(s2.skipped, 1);
 
@@ -2251,7 +2281,7 @@ mod tests {
             "裸 <p> 摘要必须转出非空正文，markdown = {markdown:?}"
         );
         let (prepared, _) = prepare_offline(&feed, &doc);
-        commit_entries(&conn, &root, &feed, &prepared).unwrap();
+        commit_entries(&conn, &root, &feed, &prepared, false).unwrap();
         let md_path: String = conn
             .query_row("SELECT content_md_path FROM articles LIMIT 1", [], |r| r.get(0))
             .unwrap();
@@ -2271,7 +2301,7 @@ mod tests {
         let doc = parse_feed(&xml).unwrap();
         assert!(doc.entries[0].published_at.is_none());
         let (prepared, _) = prepare_offline(&feed, &doc);
-        commit_entries(&conn, &root, &feed, &prepared).unwrap();
+        commit_entries(&conn, &root, &feed, &prepared, false).unwrap();
         let published: Option<i64> = conn
             .query_row("SELECT published_at FROM articles LIMIT 1", [], |r| r.get(0))
             .unwrap();
@@ -2295,7 +2325,7 @@ mod tests {
             fetch_state: FetchState::Skipped,
             fetch_error: String::new(),
         }];
-        let stats = commit_entries(&conn, &root, &feed, &prepared).unwrap();
+        let stats = commit_entries(&conn, &root, &feed, &prepared, false).unwrap();
         assert_eq!(stats.added, 0);
         assert_eq!(stats.skipped, 1);
         let article_count: i64 = conn
@@ -2419,7 +2449,7 @@ mod tests {
         let mut feed = seed_feed(&conn, &server.url("/feed.xml"), "https://example.com/");
 
         // 304 ⇒ 未变更 ⇒ 不入库
-        let stats = refresh_feed(&db, &root, &feed, &client).await.unwrap();
+        let stats = refresh_feed(&db, &root, &feed, &client, FetchPolicy::NORMAL).await.unwrap();
         assert_eq!(stats.added, 0);
         assert_eq!(stats.skipped, 0);
         let item_count: i64 = conn
@@ -2437,7 +2467,7 @@ mod tests {
         )
         .unwrap();
         let feed = load_feed(&conn, &feed.id).unwrap().unwrap();
-        let _ = refresh_feed(&db, &root, &feed, &client).await;
+        let _ = refresh_feed(&db, &root, &feed, &client, FetchPolicy::NORMAL).await;
         let after = load_feed(&conn, &feed.id).unwrap().unwrap();
         assert_eq!(after.etag, "\"v1\"", "304 不得覆盖 etag");
         assert_eq!(
@@ -2457,18 +2487,133 @@ mod tests {
         let db = MemDb { conn: &conn };
         let feed = seed_feed(&conn, &server.url("/feed.xml"), "https://example.com/");
 
-        let s1 = refresh_feed(&db, &root, &feed, &client).await.unwrap();
+        let s1 = refresh_feed(&db, &root, &feed, &client, FetchPolicy::NORMAL).await.unwrap();
         assert_eq!(s1.added, 1);
         assert_eq!(s1.skipped, 0);
 
         // 第二轮：同一 dedup_key ⇒ 跳过（文章数不增）
-        let s2 = refresh_feed(&db, &root, &feed, &client).await.unwrap();
+        let s2 = refresh_feed(&db, &root, &feed, &client, FetchPolicy::NORMAL).await.unwrap();
         assert_eq!(s2.added, 0, "重复拉取不得再次入库");
         assert_eq!(s2.skipped, 1);
         let article_count: i64 = conn
             .query_row("SELECT COUNT(*) FROM articles", [], |r| r.get(0))
             .unwrap();
         assert_eq!(article_count, 1);
+
+        let _ = std::fs::remove_dir_all(&root);
+    }
+
+    /// 造 n 条互不相同的 RSS 条目；`prefix` 相同则两次生成的 dedup key 一致（用于模拟服务端裁剪）
+    fn bulk_rss(n: usize, prefix: &str) -> &'static str {
+        let mut rss = String::from(
+            r#"<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>大批次源</title><link>https://bulk.example.com/</link>"#,
+        );
+        for i in 0..n {
+            rss.push_str(&format!(
+                "<item><title>{prefix}条目{i}</title><link>https://bulk.example.com/{prefix}{i}</link>\
+                 <guid isPermaLink=\"false\">{prefix}-guid-{i}</guid>\
+                 <pubDate>Tue, 01 Jan 2024 10:30:00 +0800</pubDate>\
+                 <description><![CDATA[<p>第 {i} 条正文内容，足够长以通过空正文过滤逻辑。</p>]]></description></item>"
+            ));
+        }
+        rss.push_str("</channel></rss>");
+        Box::leak(rss.into_boxed_str())
+    }
+
+    #[tokio::test]
+    async fn first_fetch_ingests_only_five_entries_as_read_and_keeps_ledger() {
+        let conn = mem();
+        let root = tmp_root("firstfetch");
+        // 30 条源用于首拉；5 条源（相同前缀 ⇒ 相同 dedup key）用于验证台账去重
+        let server_all = TestServer::start(bulk_rss(30, "a"), "\"v1\"", 200);
+        let server_five = TestServer::start(bulk_rss(5, "a"), "\"v2\"", 200);
+        let client = build_feed_client().unwrap();
+        let db = MemDb { conn: &conn };
+        let feed = seed_feed(&conn, &server_all.url("/feed.xml"), "https://bulk.example.com/");
+
+        // ① 首拉模式：30 条源只入 5 条
+        let s1 = refresh_feed(&db, &root, &feed, &client, FetchPolicy::FIRST_FETCH)
+            .await
+            .unwrap();
+        assert_eq!(s1.added, 5, "首拉只入 5 条");
+        let article_count: i64 = conn
+            .query_row(
+                "SELECT COUNT(*) FROM articles WHERE feed_id = ?1",
+                params![feed.id],
+                |r| r.get(0),
+            )
+            .unwrap();
+        assert_eq!(article_count, 5, "articles 只应有 5 条");
+
+        // ② 这 5 条全部标记为已读
+        let not_read: i64 = conn
+            .query_row(
+                "SELECT COUNT(*) FROM articles WHERE feed_id = ?1 AND read_status != 'read'",
+                params![feed.id],
+                |r| r.get(0),
+            )
+            .unwrap();
+        assert_eq!(not_read, 0, "首拉条目必须全部 read_status='read'");
+        assert_eq!(count_new_items(&conn, &feed.id).unwrap(), 0, "首拉不应留未读角标");
+
+        // ③ feed_items 台账落 5 行（dedup key 不受 limit 影响，仅限制处理条数）
+        let ledger: i64 = conn
+            .query_row(
+                "SELECT COUNT(*) FROM feed_items WHERE feed_id = ?1",
+                params![feed.id],
+                |r| r.get(0),
+            )
+            .unwrap();
+        assert_eq!(ledger, 5, "台账必须落 5 行供下一轮去重");
+
+        let first_keys: Vec<String> = {
+            let mut stmt = conn
+                .prepare("SELECT item_key FROM feed_items WHERE feed_id = ?1 ORDER BY item_key")
+                .unwrap();
+            stmt.query_map(params![feed.id], |r| r.get::<_, String>(0))
+                .unwrap()
+                .collect::<Result<Vec<_>, _>>()
+                .unwrap()
+        };
+        assert_eq!(first_keys.len(), 5);
+
+        // ④ 常规刷新一轮：首拉的 5 条命中 known 不重复入库，剩余 25 条按常规上限补全
+        let s2 = refresh_feed(&db, &root, &feed, &client, FetchPolicy::NORMAL)
+            .await
+            .unwrap();
+        assert_eq!(s2.skipped, 5, "首拉 5 条应命中去重");
+        assert_eq!(s2.added, 25, "常规轮补全剩余 25 条（首拉只处理前 5 条）");
+        for key in &first_keys {
+            let cnt: i64 = conn
+                .query_row(
+                    "SELECT COUNT(*) FROM feed_items WHERE feed_id = ?1 AND item_key = ?2",
+                    params![feed.id, key],
+                    |r| r.get(0),
+                )
+                .unwrap();
+            assert_eq!(cnt, 1, "首拉 item_key 不得重复入库");
+        }
+        let read_count: i64 = conn
+            .query_row(
+                "SELECT COUNT(*) FROM articles WHERE feed_id = ?1 AND read_status = 'read'",
+                params![feed.id],
+                |r| r.get(0),
+            )
+            .unwrap();
+        assert_eq!(read_count, 5, "首拉 5 条仍为 read，常规新增 25 条为 unread");
+
+        // ⑤ 服务端裁剪到首拉那 5 条后再常规刷新：台账去重 ⇒ added=0
+        conn.execute(
+            "UPDATE feeds SET feed_url=?1, feed_url_canonical=?1 WHERE id=?2",
+            params![server_five.url("/feed.xml"), feed.id],
+        )
+        .unwrap();
+        let feed_five = load_feed(&conn, &feed.id).unwrap().unwrap();
+        let s3 = refresh_feed(&db, &root, &feed_five, &client, FetchPolicy::NORMAL)
+            .await
+            .unwrap();
+        assert_eq!(s3.added, 0, "台账存在的 5 条不得重复入库");
+        assert_eq!(s3.skipped, 5);
 
         let _ = std::fs::remove_dir_all(&root);
     }
@@ -2596,7 +2741,7 @@ mod tests {
         let feed = seed_feed(&conn, "https://example.com/feed.xml", "https://example.com/");
         let doc = parse_feed(RSS_SAMPLE).unwrap();
         let (prepared, _) = prepare_offline(&feed, &doc);
-        commit_entries(&conn, &root, &feed, &prepared).unwrap();
+        commit_entries(&conn, &root, &feed, &prepared, false).unwrap();
 
         conn.execute("DELETE FROM feeds WHERE id = ?1", params![feed.id.clone()])
             .unwrap();
@@ -2619,7 +2764,7 @@ mod tests {
         let feed = seed_feed(&conn, "https://example.com/feed.xml", "https://example.com/");
         let doc = parse_feed(RSS_SAMPLE).unwrap();
         let (prepared, _) = prepare_offline(&feed, &doc);
-        commit_entries(&conn, &root, &feed, &prepared).unwrap();
+        commit_entries(&conn, &root, &feed, &prepared, false).unwrap();
         assert_eq!(count_new_items(&conn, &feed.id).unwrap(), 1);
 
         // 标记已读 ⇒ 角标清零
