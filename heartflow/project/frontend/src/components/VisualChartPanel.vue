@@ -278,7 +278,9 @@ function buildCartesianSvg(): string {
         const h = Math.abs(zeroY - valY)
         if (h <= 0) return null
         // 单系列同色：与图例的单条目一致（彩虹色会暗示分类，而柱条只是同一字段的不同记录）
-        return { x, y: barY, width: barW, height: h, color: PALETTE[0], radius: 2 }
+        // 圆角在远离零线端：正值柱（valY<zeroY）圆角在顶部（默认）、负值柱圆角在底部
+        const roundedEnd: 'top' | 'bottom' = valY < zeroY ? 'top' : 'bottom'
+        return { x, y: barY, width: barW, height: h, color: PALETTE[0], radius: 2, roundedEnd }
       })
       .filter((b): b is NonNullable<typeof b> => b !== null)
     body += generateBarRects(bars)

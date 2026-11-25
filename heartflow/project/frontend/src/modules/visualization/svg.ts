@@ -141,8 +141,12 @@ export function generateAxisPaths(
 
   const tickLen = 5
 
+  // tickCount 须 ≥2，否则 i/(tickCount-1) 除零；面板通过 tickCountFor() 保证了 ≥2，
+  // 但引擎对外是公共入口，须防御零/单档调用。
+  const xTickCount = Math.max(2, Math.floor(config.tickCount ?? 5))
+  const yTickCount = Math.max(2, Math.floor(config.tickCount ?? 5))
+
   // X 轴刻度
-  const xTickCount = config.tickCount ?? 5
   for (let i = 0; i < xTickCount; i++) {
     const t = i / (xTickCount - 1)
     const x = x0 + t * plotW
@@ -151,8 +155,7 @@ export function generateAxisPaths(
     xLabels.push(`<text x="${x}" y="${y1 + tickLen + 14}" text-anchor="middle" font-size="11">${label}</text>`)
   }
 
-  // Y 轴刻度
-  const yTickCount = config.tickCount ?? 5
+  // Y 轴刻度（xTickCount / yTickCount 已在上方统一防御 ≥2）
   for (let i = 0; i < yTickCount; i++) {
     const t = i / (yTickCount - 1)
     const y = y1 - t * plotH
@@ -175,6 +178,9 @@ export function generateGridLines(
   color = 'rgba(255,255,255,0.06)',
   dashArray = '4,4',
 ): string[] {
+  // tickCount 须 ≥2，否则 i/(tickCount-1) 除零；面板通过 tickCountFor() 保证了 ≥2，
+  // 但引擎对外是公共入口，须防御零/单档调用。
+  const n = Math.max(2, Math.floor(tickCount))
   const { padding } = size
   const plotW = size.width - padding.left - padding.right
   const plotH = size.height - padding.top - padding.bottom
@@ -187,15 +193,15 @@ export function generateGridLines(
   const lines: string[] = []
 
   // 水平网格线
-  for (let i = 0; i < tickCount; i++) {
-    const t = i / (tickCount - 1)
+  for (let i = 0; i < n; i++) {
+    const t = i / (n - 1)
     const y = y1 - t * plotH
     lines.push(`<line x1="${x0}" y1="${y}" x2="${x1}" y2="${y}" stroke="${color}" stroke-dasharray="${dashArray}" />`)
   }
 
   // 垂直网格线
-  for (let i = 0; i < tickCount; i++) {
-    const t = i / (tickCount - 1)
+  for (let i = 0; i < n; i++) {
+    const t = i / (n - 1)
     const x = x0 + t * plotW
     lines.push(`<line x1="${x}" y1="${y0}" x2="${x}" y2="${y1}" stroke="${color}" stroke-dasharray="${dashArray}" />`)
   }
@@ -274,14 +280,20 @@ export function mapDataToPlot(
 // ============================================================
 
 /** 生成柱状图矩形 SVG */
+/** 生成圆角柱条 path 字符串。默认圆角在柱顶（远离零线端）；负值柱条
+ * 圆角应在柱底（同样是远离零线端），调用方可传 roundedEnd='bottom' 指定。 */
 export function generateBarRects(
-  bars: { x: number; y: number; width: number; height: number; color: string; radius?: number }[],
+  bars: { x: number; y: number; width: number; height: number; color: string; radius?: number; roundedEnd?: 'top' | 'bottom' }[],
 ): string {
   return bars.map(b => {
     const r = b.radius ?? 2
-    const { x, y, width: w, height: h, color: c } = b
-    // 圆角矩形路径
+    const { x, y, width: w, height: h, color: c, roundedEnd } = b
     if (h <= 0) return ''
+    // roundedEnd='top'（默认）：圆角在 y 小端（顶部）。roundedEnd='bottom'：圆角在 y 大端（底部）。
+    // 柱条零基准下，远离零线端才需要圆角——正值柱在上端圆角，负值柱在下端圆角。
+    if (roundedEnd === 'bottom') {
+      return `<path d="M ${x} ${y} L ${x + w} ${y} L ${x + w} ${y + h - r} Q ${x + w} ${y + h} ${x + w - r} ${y + h} L ${x + r} ${y + h} Q ${x} ${y + h} ${x} ${y + h - r} Z" fill="${c}" />`
+    }
     return `<path d="M ${x} ${y + r} Q ${x} ${y} ${x + r} ${y} L ${x + w - r} ${y} Q ${x + w} ${y} ${x + w} ${y + r} L ${x + w} ${y + h} L ${x} ${y + h} Z" fill="${c}" />`
   }).join('')
 }

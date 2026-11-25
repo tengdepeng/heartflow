@@ -4,7 +4,7 @@
 
 import { describe, it, expect } from 'vitest'
 import { hexToRgb, rgbToHex, rgbToRgba, lerpColor, lerpColorMulti, applyMappingRule, getColorFromMapping, generateGradientStops, generateColorScale, adjustOpacity, lightenColor, darkenColor } from '../color'
-import { catmullRomInterpolate, linearInterpolate, stepInterpolate, getInterpolator, generateArcPath, generateRingSectors, mapDataToPlot, generateAreaPath, getPointsBBox, scalePointsToFit } from '../svg'
+import { catmullRomInterpolate, linearInterpolate, stepInterpolate, getInterpolator, generateArcPath, generateRingSectors, mapDataToPlot, generateAreaPath, getPointsBBox, scalePointsToFit, generateGridLines, generateAxisPaths, generateBarRects } from '../svg'
 import { getMetaphor, getAllMetaphors, METAPHOR_LIGHT, METAPHOR_INK, METAPHOR_WOOD } from '../metaphors'
 import type { Point2D, ChartSize, ColorMapping, MappingRule } from '../types'
 
@@ -411,5 +411,52 @@ describe('metaphor palettes', () => {
     const palette = METAPHOR_WOOD.palette
     expect(palette.primary).toBeTruthy()
     expect(palette.gradient).toHaveLength(3)
+  })
+})
+
+describe('tickCount defensive (avoid divide-by-zero at n=1)', () => {
+  const size = { width: 400, height: 300, padding: { left: 40, right: 20, top: 30, bottom: 30 } }
+
+  it('generateGridLines clamps tickCount<2 to 2', () => {
+    const lines = generateGridLines(size, 1)
+    // n=1 被 clamp 到 2 → 2 水平 + 2 垂直 = 4 条线，不含 NaN
+    expect(lines).toHaveLength(4)
+    for (const l of lines) expect(l).not.toContain('NaN')
+  })
+
+  it('generateGridLines handles tickCount=0 and negative', () => {
+    const lines = generateGridLines(size, 0)
+    expect(lines).toHaveLength(4)
+    const neg = generateGridLines(size, -5)
+    expect(neg).toHaveLength(4)
+  })
+
+  it('generateAxisPaths clamps tickCount<2 to 2', () => {
+    const r = generateAxisPaths(size, { show: true, tickCount: 1 })
+    for (const s of [...r.xTicks, ...r.yTicks, ...r.xLabels, ...r.yLabels]) expect(s).not.toContain('NaN')
+    // tickCount=2 → 每轴 2 档 → 2 个 tick 路径
+    expect(r.xTicks).toHaveLength(2)
+    expect(r.yTicks).toHaveLength(2)
+  })
+})
+
+describe('generateBarRects roundedEnd direction', () => {
+  it('roundedEnd=top（默认）圆角在柱顶 y 小端', () => {
+    // 路径应以 M {x} {y+r} 开头——即 y 位置是 y+r，圆角在顶部
+    const bars = [{ x: 100, y: 150, width: 20, height: 80, color: '#d4a574', radius: 3 }]
+    const out = generateBarRects(bars)
+    // 默认 top，第一行应以 M 100 153 起（y=150 + r=3 = 153）
+    expect(out).toContain('M 100 153')
+  })
+
+  it('roundedEnd=bottom 圆角在柱底 y 大端', () => {
+    // bottom 模式第一行以 M {x} {y} 起（柱顶无圆角，直接直角下降）
+    // 圆角在底部 → 最后几个点是 {x+w-r} {y+h} 的 Q 指令
+    const bars = [{ x: 100, y: 200, width: 20, height: 60, color: '#d4a574', radius: 3, roundedEnd: 'bottom' as const }]
+    const out = generateBarRects(bars)
+    // bottom 的首点应是 y 本身（无 +r 偏移），因为顶部是直角
+    expect(out).toContain('M 100 200')
+    // 底部圆角：应有 Q 指令在 y+h=260 附近
+    expect(out).toContain('Q 120 260')
   })
 })
