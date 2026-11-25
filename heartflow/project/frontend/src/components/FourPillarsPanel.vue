@@ -206,4 +206,9 @@ function resetBirth() {
     grid-template-columns: 1fr;
   }
 }
+
+/* 第57批 A4：.sm-panel rgba(--,0.42) 浅底叠中灰 rgb(148,148,148)；sub/legend α 文字 4.26~4.41。
+   浅底翻卡底浅面 + 文字提 α 0.92；深底值守恒。 */
+[data-bg="light"] .sm-panel { background: rgba(255, 255, 255, 0.85); border-color: rgba(43, 38, 32, 0.14); }
+[data-bg="light"] .sm-panel-sub { color: rgba(43, 38, 32, 0.92); }
 </style>
