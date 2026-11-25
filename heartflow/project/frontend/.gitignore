@@ -6,6 +6,7 @@ node_modules/
 # build output
 dist/
 dist-ssr/
+dist-perf/
 *.local
 .output/
 coverage/
