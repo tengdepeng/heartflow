@@ -217,7 +217,10 @@ import {
   defaultMotifFor,
   defaultPixelFor,
 } from './crystalMotifs'
-import { createShell } from '../../modules/world-shell'
+// ★ 只作**类型**用途（本文件零 createShell 调用；initShell 明确「底层氛围壳三种态均不渲染」）。
+//   故用 type-only 导入：不引入 world-shell 桶的运行时副作用，
+//   避免把 three.js（经桶 → 3D 壳）拖进首屏入口 chunk（2026-11-25 移动端性能收口）。
+import type { WorldShellRenderer } from '../../modules/world-shell/types'
 import { getRoomsBySlot } from '../../engine/room-graph'
 import { setScreenRect, resetScreenRect } from '../../modules/world-shell/screenContract'
 
@@ -271,7 +274,7 @@ const particlesEnabled = computed(() => activeShell.value === 'stars')
 
 const shellCanvasRef = ref<HTMLCanvasElement | null>(null)
 const hitLayerRef = ref<HTMLElement | null>(null)
-let shellInstance: ReturnType<typeof createShell> = null
+let shellInstance: WorldShellRenderer | null = null
 let shellRafId = 0
 
 // 空间递进命中层（底层氛围壳）：底层氛围壳已不渲染（screen 收起 / 中层 SurfaceStage 接管），

@@ -14,18 +14,27 @@
 // ============================================================
 
 import { onMounted, onUnmounted } from 'vue'
-import { createShell, buildShellRoomAnchors } from '../../modules/world-shell'
+import { createShell, ensureShellRegistered, buildShellRoomAnchors } from '../../modules/world-shell'
 import { useConfigStore } from '../../stores/config'
 
 const configStore = useConfigStore()
 let raf = 0
 let shell: ReturnType<typeof createShell> | null = null
+// 异步加载期间组件可能已被卸载 ⇒ 卸载后不得再启动 rAF 循环 / 注册监听
+let disposed = false
 
 function currentConfig() {
   return { ...configStore.config.worldShell.shellConfig }
 }
 
-onMounted(() => {
+onMounted(async () => {
+  // ★ 3D 壳按需加载（2026-11-25 移动端性能收口）：
+  //   courtyard-3d 依赖 three.js（258KB gzip），此前经 world-shell 桶被静态引入
+  //   ⇒ 整包打进首屏入口 chunk。此处改为进入 3D 面时才动态 import 注册，
+  //   首屏（surfaceState='screen'）不再为 three.js 付费。
+  await ensureShellRegistered('courtyard-3d')
+  if (disposed) return
+
   const w = window.innerWidth
   const h = window.innerHeight
   // courtyard-3d 不使用 ctx（自带 WebGL canvas），但 WorldShellRenderer 接口要求 ctx；用占位 2D canvas 满足类型
@@ -58,6 +67,7 @@ function onResize() {
 }
 
 onUnmounted(() => {
+  disposed = true
   cancelAnimationFrame(raf)
   shell?.destroy()
   shell = null

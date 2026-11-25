@@ -18,10 +18,15 @@
 // 自供 .shell-hit-layer 作为 3D/2D 表面的统一交互面（底层已按 screen 态隐藏其命中层）。
 // ============================================================
 
-import { computed } from 'vue'
+import { computed, defineAsyncComponent } from 'vue'
 import { useConfigStore } from '../../stores/config'
-import Hall3DSurface from './Hall3DSurface.vue'
-import Map2DSurface from './Map2DSurface.vue'
+
+// ★ 两个交互面改为**异步组件**（2026-11-25 移动端性能收口）：
+//   默认态 surfaceState='screen' 时两者都不渲染 ⇒ 首屏本就不需要它们的代码。
+//   改为 defineAsyncComponent 后，Hall3DSurface（含 three.js 依赖链）与 Map2DSurface
+//   各自成为独立 chunk，仅在真正进入该态时才下载 ⇒ 首屏入口 chunk 不再携带它们。
+const Hall3DSurface = defineAsyncComponent(() => import('./Hall3DSurface.vue'))
+const Map2DSurface = defineAsyncComponent(() => import('./Map2DSurface.vue'))
 
 const configStore = useConfigStore()
 const surfaceState = computed(() => configStore.config.worldShell.surfaceState ?? 'screen')

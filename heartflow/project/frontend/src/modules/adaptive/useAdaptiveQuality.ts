@@ -31,14 +31,19 @@ const PROFILES: Record<DeviceTier, Omit<QualityProfile, 'tier'>> = {
 const OVERRIDE_KEY = 'hf:adaptive-tier'
 
 export function useAdaptiveQuality() {
-  const detectedTier = detectDeviceTier()
   const override = ref<DeviceTier | null>(storage.getKV<DeviceTier | null>(OVERRIDE_KEY, null))
 
   // 手机（窄屏）强制 low 档以保证流畅（T7.2）；用户显式覆盖仍优先（宪法第2条：超级自定义）
   const bp = useBreakpoint()
   const effectiveTier = computed<DeviceTier>(() => {
+    // ⚡ 手机端**不触碰** detectedTier ⇒ detectDeviceTier() 永不被调用 ⇒ 不创建 WebGL 上下文。
+    //   实测创建 WebGL 上下文在软件渲染环境可达 ~1.1s，且恰好落在首屏长任务里
+    //   （start=131ms dur=2069ms）⇒ 这是「一打开就卡」的主要来源。
+    //   而此处手机端结果恒为 'low'，探测值被完全丢弃 ⇒ 跳过是零行为变化、零收益损失。
+    //   （探测结果本身仍有价值：它用于识别软件渲染并降档，故桌面端保留，
+    //     且 GPU 探测已记忆化 —— 全进程只建一次上下文，而本组合式有 3 处调用点。）
     if (!override.value && bp.isPhone.value) return 'low'
-    return override.value ?? detectedTier
+    return override.value ?? detectDeviceTier()
   })
   const profile = computed<QualityProfile>(() => ({ tier: effectiveTier.value, ...PROFILES[effectiveTier.value] }))
 
@@ -49,7 +54,12 @@ export function useAdaptiveQuality() {
   }
 
   return {
-    detectedTier,
+    /**
+     * 探测到的设备档（惰性求值）。
+     * 用 getter 而非普通值：保留「读它就拿到值」的公开 API 形状不变，
+     * 但把探测推迟到真正被读取的时刻 —— 手机端关键路径不读它 ⇒ 不创建 WebGL 上下文。
+     */
+    get detectedTier(): DeviceTier { return detectDeviceTier() },
     override,
     effectiveTier,
     profile,
