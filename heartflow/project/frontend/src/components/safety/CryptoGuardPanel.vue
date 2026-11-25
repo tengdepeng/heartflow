@@ -346,4 +346,19 @@ function fmtTime(iso: string) {
   font-size: var(--hf-f-xs);
   color: var(--text-low);
 }
+/* 第69批 A4 浅底中灰卡：浅底下 --bg-card-rgb 仍是深色派生通道，
+   .cgp-block/.cgp-key 低 α 叠成 rgb(145~200) 中灰；彩色原色按钮（#3498db/#e74c3c）
+   压浅底物理无解。仅浅底翻浅面 + 前景走令牌深墨通道，深底 base 一字不动。 */
+[data-bg="light"] .cgp-block,
+[data-bg="light"] .cgp-key { background: rgba(255, 255, 255, 0.92); }
+
+[data-bg="light"] .cgp-rsa-btn,
+[data-bg="light"] .cgp-rotate-btn { color: rgb(var(--hf-ink-azure-122-138-184-rgb)); }
+[data-bg="light"] .cgp-revoke-btn { color: rgb(var(--hf-ink-warm-196-106-90-rgb)); }
+
+[data-bg="light"] .cgp-key-label { color: rgba(var(--text-primary-rgb), 0.95); }
+/* 同卡弱文字：翻浅面后原 0.55 α 仍不足 AA，随浅底提 α */
+[data-bg="light"] .cgp-block-label { color: rgba(var(--text-primary-rgb), 0.88); }
+/* <b> 不在标准探针标签集：就绪态绿原色 #2ecc71 压中灰卡 1.01，走苔绿深墨通道 */
+[data-bg="light"] .cgp-stat.ok b { color: rgb(var(--hf-ink-moss-138-154-122-rgb)); }
 </style>

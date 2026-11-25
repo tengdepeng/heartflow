@@ -300,4 +300,8 @@ function fmtTime(ts: number) {
 .ps-item-icon { flex: none; }
 .ps-item-text { flex: 1; color: rgba(240, 242, 255, 0.85); }
 .ps-item-relation { font-size: var(--hf-f-xs); color: var(--text-low); }
+/* 第69批 A4 浅底中灰卡：.ps-panel 硬深卡在浅底叠成 rgb(148)，标题暖白 2.55。
+   浅底翻浅面 + 标题走深墨通道；ps-btn 彩色原色属 A5/GENERIC，登记下批不动。 */
+[data-bg="light"] .ps-panel { background: rgba(255, 255, 255, 0.92); }
+[data-bg="light"] .ps-panel-title { color: rgba(var(--hf-ink-azure-240-242-255-rgb), 0.92); }
 </style>
