@@ -274,4 +274,43 @@ describe('VisualChartPanel（INCR-413：图表渲染 svg.ts 零消费引擎薄�
     const legend = svg.match(/<svg class="vcp-legend"[\s\S]*?<\/svg>/)?.[0] ?? ''
     expect(legend).toContain('0 · 0%')
   })
+
+  it('柱条图跳过 0 值（真零基准：0 值不应有柱）', async () => {
+    // 5 个数据点，其中 2 个为 0
+    const items = [
+      makeItem({ id: 'a', values: { value: 3 } }),
+      makeItem({ id: 'b', values: { value: 0 } }),
+      makeItem({ id: 'c', values: { value: 5 } }),
+      makeItem({ id: 'd', values: { value: 0 } }),
+      makeItem({ id: 'e', values: { value: 2 } }),
+    ]
+    const wrapper = mount(VisualChartPanel, { props: { items } })
+    const chips = wrapper.findAll('[data-testid="vcp-charttype"] .vcp-chip')
+    await chips[1].trigger('click') // 柱条
+    const svg = wrapper.get('[data-testid="vcp-svg"]').html()
+    // 圆角柱条用 Q 指令，数一下：应该只有 3 根（非零的 a/c/e）
+    const barPaths = [...svg.matchAll(/<path d="[^"]*Q[^"]*" fill="#d4a574"/g)]
+    expect(barPaths.length).toBe(3)
+  })
+
+  it('正负混合数据时正值向上负值向下（真零基准）', async () => {
+    const items = [
+      makeItem({ id: 'pos', values: { value: 6 } }),
+      makeItem({ id: 'neg', values: { value: -4 } }),
+    ]
+    const wrapper = mount(VisualChartPanel, { props: { items } })
+    const chips = wrapper.findAll('[data-testid="vcp-charttype"] .vcp-chip')
+    await chips[1].trigger('click') // 柱条
+    const svg = wrapper.get('[data-testid="vcp-svg"]').html()
+    // 两根非零柱条都应渲染
+    const barPaths = [...svg.matchAll(/<path d="([^"]*Q[^"]*)" fill="#d4a574"/g)]
+    expect(barPaths.length).toBe(2)
+    // 正值柱（6）应在上方、负值柱（-4）应在下方（SVG y 小在上）
+    const m1 = barPaths[0][1].match(/M [\d.]+ ([\d.]+)/)!
+    const m2 = barPaths[1][1].match(/M [\d.]+ ([\d.]+)/)!
+    const y1 = Number(m1[1])
+    const y2 = Number(m2[1])
+    const [yTop, yBot] = y1 < y2 ? [y1, y2] : [y2, y1]
+    expect(yTop).toBeLessThan(yBot)
+  })
 })

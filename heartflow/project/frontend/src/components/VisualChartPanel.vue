@@ -265,12 +265,22 @@ function buildCartesianSvg(): string {
     const n = pts.length || 1
     const barW = (plotW / n) * 0.62
     const range = maxV - minV || 1
-    const bars = pts.map((p, i) => {
-      const x = pad.left + (i / n) * plotW + (plotW / n - barW) / 2
-      const h = Math.max(1, ((p.value - minV) / range) * plotH)
-      // 单系列同色：与图例的单条目一致（彩虹色会暗示分类，而柱条只是同一字段的不同记录）
-      return { x, y: pad.top + plotH - h, width: barW, height: h, color: PALETTE[0], radius: 2 }
-    })
+    // 柱底固定在数值 0 对应的坐标（而非绘图区底部），才能真·零基准：
+    // 正值柱条向上从 0 线延伸，负值柱条向下延伸，0 值跳过不画。
+    // 旧实现柱底固定 minV 对应的绘图区底部，0 值也会画一根柱子（Math.max(1,…)），
+    // 与「零基准」语义矛盾。
+    const zeroY = pad.top + plotH - ((0 - minV) / range) * plotH
+    const bars = pts
+      .map((p, i) => {
+        const x = pad.left + (i / n) * plotW + (plotW / n - barW) / 2
+        const valY = pad.top + plotH - ((p.value - minV) / range) * plotH
+        const barY = Math.min(zeroY, valY)
+        const h = Math.abs(zeroY - valY)
+        if (h <= 0) return null
+        // 单系列同色：与图例的单条目一致（彩虹色会暗示分类，而柱条只是同一字段的不同记录）
+        return { x, y: barY, width: barW, height: h, color: PALETTE[0], radius: 2 }
+      })
+      .filter((b): b is NonNullable<typeof b> => b !== null)
     body += generateBarRects(bars)
   }
   return `${legendBlock()}<svg viewBox="0 0 ${SIZE.width} ${SIZE.height}" role="img" aria-label="${chartType.value === 'line' ? '折线图' : '柱状图'}">${grid}${ticks}${axis}${body}</svg>`
