@@ -25,6 +25,9 @@
     "tauri:dev": "node ../scripts/tauri-dev.mjs",
     "tauri:build": "cd ../ && tauri build"
   },
+  "engines": {
+    "node": ">=22"
+  },
   "dependencies": {
     "@tauri-apps/api": "^2.12.4",
     "@tauri-apps/plugin-autostart": "^2.7.0",
