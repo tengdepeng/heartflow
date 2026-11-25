@@ -449,4 +449,23 @@ function isFav(id: string): boolean {
    浅底深墨叠中灰 rgb(156,155,154) 仅 2.0:1，覆写实心深墨 rgb(31,27,22) ⇒ ≈6.2:1。
    独立令牌 --w2-pcp-hint-fg，与 --w2-pcp-meta-fg 隔离，避免浅底覆写互相串味。 */
 [data-bg="light"] .pcp-hint { --w2-pcp-hint-fg: rgb(31,27,22); }
+
+/* 第64批 A4：.pcp-panel rgba(--bg-card-rgb,0.45) 浅底叠中灰 ⇒ 翻浅面；
+   卡上低α深墨/苔绿状态色逐类加深；已有 hint/result-meta/btn 覆写不动 */
+[data-bg="light"] .pcp-panel { background: rgba(255, 255, 255, 0.88); }
+[data-bg="light"] .pcp-subtitle,
+[data-bg="light"] .pcp-poem-line,
+[data-bg="light"] .pcp-poem-meta,
+[data-bg="light"] .pcp-block-label,
+[data-bg="light"] .pcp-fav { color: rgba(31, 27, 22, 0.92); }
+[data-bg="light"] .pcp-tag { color: #3a5a2a; }
+[data-bg="light"] .pcp-result-title { color: rgba(31, 27, 22, 1); }
+[data-bg="light"] .pcp-today-label { color: rgba(31, 27, 22, 0.92); }
+
+/* 第64批：深底既有低α暖白（0.45~0.5 压深卡 3.6~4.25）⇒ 提至 0.7；苔绿原色 4.39 ⇒ accent-text */
+html:not([data-bg="light"]) .pcp-subtitle,
+html:not([data-bg="light"]) .pcp-today-label,
+html:not([data-bg="light"]) .pcp-poem-meta,
+html:not([data-bg="light"]) .pcp-block-label { color: rgba(232, 224, 216, 0.7); }
+html:not([data-bg="light"]) .pcp-tag { color: var(--accent-text); }
 </style>
