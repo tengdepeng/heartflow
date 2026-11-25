@@ -1,6 +1,6 @@
 # 心流工坊 · Heartflow
 
-当前项目使用 `Vue 3 + Vite + TypeScript + Pinia + Tauri 2`，正在落地蓝图中的第一批核心五房间：
+当前项目使用 `Vue 3 + Vite + TypeScript + Pinia + Tauri 2`，蓝图已进入成熟期，现有 93 个 view、80 个房间。核心主链路房间包括：
 
 - 引力场主入口
 - 时间长廊
@@ -14,12 +14,12 @@
 - 桌面壳：`Tauri 2`
 - 前端开发端口：`1001`
 - 后端预留端口：`2001`
-- 当前数据库：未接入独立数据库；桌面端优先使用 Tauri 应用私有目录下的本地 JSON 文件存储，Web 端仍可保留独立适配层
+- 当前数据库：主存储为 Tauri 应用私有目录下的本地 JSON 文件（schema v10，开启加密时为密文信封落盘）；桌面端另有 SQLite 承载书架正文、订阅与索引等结构化库层，但不作为主存储（也不在主存储加密范围内）。Web 端仍保留独立适配层
 - 数据备份方式：桌面端数据位于应用 `app data` 目录下的 `data/`，当前默认包含 `config.json`、`sessions.json`、`crystals.json`、`schema.json`
 
 ## 目录约定
 
-- `doc/`：项目文档
+- `docs/`、`project/docs/`：项目文档（根级通用文档与前端专项文档）
 - `prototype/`：原型与设计稿
 - `project/frontend/`：前端主代码目录（**当前唯一前端真源**，Tauri 桌面端 `frontendDist` 指向此处的 `dist`）
 - `project/backend/`：后端（Tauri/Rust）主代码目录
@@ -44,11 +44,23 @@ npm run tauri:dev
 
 ## 当前阶段说明
 
-当前仓库重点不是把整份超大蓝图一次性做完，而是先打通第一条高保真可交互主链路，让核心房间先形成完整体验闭环，再逐步扩展其余房间。
+当前仓库已越过「先打通主链路」的起步阶段：核心主链路已形成完整体验闭环，房间与 view 覆盖基本到位。当前重点转向功能深化（A 阶段）与治理收口，持续完善宪法接线、订阅源等方向的稳定性与一致性。
 
 ## 开发与质量
 
 - 测试：`npm run test`（Vitest）
 - 类型闸门：`npx vue-tsc --noEmit`（CI 中强制执行，合并前须通过）
+- 全链闸门：`npm run guard`，按顺序串起以下检查，任一失败即中止：
+  - `vue-tsc --noEmit`（类型）
+  - `eslint . --quiet`（静态检查）
+  - `check-circular-deps`（循环依赖）
+  - `check-room-wiring`（房间接线）
+  - `check-no-bare-utcdates`（裸 UTC 日期）
+  - `check-constitution-targets`（宪法目标）
+  - `check-doc-sql-executable`（文档 SQL 可执行性）
+  - `audit/model_check.mjs`（模型检查）
+  - `vitest run --no-file-parallelism`（单测）
+  - `vite build --outDir node_modules/.hf-guard-dist`（构建）
+  - 环境要求：Node >= 22（`package.json` 已配置 `engines`）；另需 python3（Windows 上可为 `python`，SQL 闸门依赖其标准库 `sqlite3`，缺失即红灯不放行）。
 - 提交约定：按特性逐文件 `git add`，不使用 `git add -A`；遵循「本地私有 / 超级自定义」的项目宪法。
 - 前端代码真源位于 `project/frontend/`，Tauri 桌面端 `frontendDist` 指向其 `dist`。

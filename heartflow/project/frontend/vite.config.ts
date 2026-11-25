@@ -56,9 +56,9 @@ export default defineConfig(async () => ({
     // 会膨胀 5~7 倍顶穿 15s ⇒ 偶发假红（2026-10-14 全量 6 文件 7 条 timeout）。
     // 抬到 30s 给负载抖动留余量；真卡死的用例仍会在 30s 内报错，不会掩盖挂死。
     testTimeout: 30000,
-    // 274 个测试文件，forks 池每文件孵化新进程 + 重导整模块图，轻文件累积开销巨大。
-    // 改用 threads 持久线程池（Vitest 4 起 pool 选项提升到顶层），消除每文件进程孵化开销，
-    // 显著压缩全量墙钟时间。注意：Vitest 4 已移除 test.poolOptions，maxThreads/minThreads 须置于顶层。
+    // 测试文件数量多，采用 threads 持久线程池复用线程，避免 forks 池每文件孵化新进程、
+    // 重导整模块图带来的累积开销，显著压缩全量墙钟时间。
+    // Vitest 4 起 pool 选项提升到顶层且已移除 test.poolOptions，maxThreads/minThreads 须置于顶层。
     pool: "threads",
     maxThreads,
     minThreads: 4,
