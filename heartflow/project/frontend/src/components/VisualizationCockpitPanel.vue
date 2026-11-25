@@ -217,6 +217,7 @@ const statusLabel = computed(() => {
 }
 .vzp-cell-value.vzp-warn { color: #d08a7a; }
 .vzp-cell-label { font-size: var(--hf-f-xs); opacity: 0.6; }
+[data-bg="light"] .vzp-cell-label { opacity: 0.9; }
 .vzp-empty {
   margin: var(--hf-s-md) 0 0;
   font-size: var(--hf-f-xs);

@@ -583,6 +583,9 @@ function saveConfig() {
   border-color: rgba(var(--accent-rgb), 0.08);
   color: rgba(var(--text-primary-rgb), 0.6);
 }
+[data-bg="light"] .cm-card-btn--config {
+  color: rgba(var(--text-primary-rgb), 0.9);
+}
 .cm-card-btn--config:hover {
   color: var(--text-primary);
 }

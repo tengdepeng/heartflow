@@ -441,6 +441,13 @@ function formatTime(ts: string): string {
 [data-bg="light"] .amp-tag {
   color: #7a5916;
 }
+[data-bg="light"] .amp-btn--primary {
+  color: #7a5916;
+  background: rgba(240, 192, 64, 0.1);
+}
+[data-bg="light"] .amp-btn--small:hover {
+  color: #7a5916;
+}
 .amp-item-actions {
   display: flex;
   align-items: center;
