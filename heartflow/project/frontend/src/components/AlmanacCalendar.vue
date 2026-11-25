@@ -115,7 +115,11 @@ const {
   palette: traditionalPalette,
   accentHex,
   accentRgb,
+  setTraditional,
+  setPalette,
 } = useSeasonalAccent()
+/** 中式氛围开关：受控写法，经 setter 落盘（v-model 直改 ref 会绕过持久化） */
+const onTraditionalChange = (e: Event) => setTraditional((e.target as HTMLInputElement).checked)
 /** 包4 · 随令变：当前节气主题（纯函数，节气缺失时按月份兜底，恒有值） */
 const seasonal = computed(() => seasonalThemeOf(new Date()))
 const tradPalettes: Array<{ id: TSeasonalPalette; name: string; swatch: string }> = [
@@ -335,7 +339,7 @@ watch([year, month], () => {
       <label class="ac-opt"><input v-model="showShensha" type="checkbox" data-test="ac-opt-shensha" />神煞</label>
       <label class="ac-opt"><input v-model="showBazi" type="checkbox" data-test="ac-opt-bazi" />四柱</label>
       <label class="ac-opt"><input v-model="showFestival" type="checkbox" data-test="ac-opt-festival" />节日</label>
-      <label class="ac-opt"><input v-model="showTraditional" type="checkbox" data-test="ac-opt-traditional" />中式氛围</label>
+      <label class="ac-opt"><input :checked="showTraditional" @change="onTraditionalChange" type="checkbox" data-test="ac-opt-traditional" />中式氛围</label>
       <div v-if="showTraditional" class="ac-palette" role="group" aria-label="中式配色" data-test="ac-palette-group">
         <button
           v-for="p in tradPalettes"
@@ -345,7 +349,7 @@ watch([year, month], () => {
           :class="{ 'is-active': traditionalPalette === p.id }"
           :data-test="'ac-palette-' + p.id"
           :title="p.id === 'season' ? seasonChip.name : p.name"
-          @click="traditionalPalette = p.id"
+          @click="setPalette(p.id)"
         >
           <span class="ac-palette-dot" :style="{ background: p.id === 'season' ? seasonChip.swatch : p.swatch }"></span>
           <span class="ac-palette-name">{{ p.id === 'season' ? seasonChip.name : p.name }}</span>
