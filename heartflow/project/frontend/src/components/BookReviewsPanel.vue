@@ -458,4 +458,17 @@ onMounted(() => {
 [data-bg="light"] .brv-block-label { --w2-brv-block-label-fg: rgb(255, 255, 255); }
 [data-bg="light"] .brv-toggle { --w2-brv-toggle-fg: rgb(255, 255, 255); }
 [data-bg="light"] .brv-empty { --w2-brv-empty-fg: rgb(255, 255, 255); }
+
+/* 第71批 A4 浅底中灰卡：与 brp 同构 —— .brv 硬深卡在浅底下叠成 rgb(119~122)，
+   .brv-tab 透明（active 态叠 rgba(138,122,106,.14)）⇒ 深墨 tab 文字压中灰仅 2.67~2.71；
+   .brv-stat 的 rgba(138,122,106,.05) 叠中灰 rgb(120,117,113)，其无类 span 暖白 .4 仅 1.95。
+   仅浅底把 tab 条与 stat 卡翻浅面，span 翻深墨；卡片其余白字通道不动，深底 base 一字不改。 */
+[data-bg="light"] .brv-tabs {
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: var(--hf-r-lg);
+}
+[data-bg="light"] .brv-stat { background: rgba(255, 255, 255, 0.92); }
+[data-bg="light"] .brv-stat span { color: rgba(var(--text-primary-rgb), 0.95); }
+/* 同卡 <b> 数字：原 #b8a088 压浅面仅 2.27（标准探针不扫 b 标签，容器探针补漏） */
+[data-bg="light"] .brv-stat b { color: rgba(var(--text-primary-rgb), 0.95); }
 </style>

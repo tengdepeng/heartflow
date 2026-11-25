@@ -310,4 +310,13 @@ onMounted(() => {
 [data-bg="light"] .brp-tab { --w2-brp-tab-fg: rgb(60,52,40); }
 [data-bg="light"] .brp-hint { --w2-brp-hint-fg: rgb(255, 255, 255); }
 [data-bg="light"] .brp-empty { --w2-brp-empty-fg: rgb(255, 255, 255); }
+
+/* 第71批 A4 浅底中灰卡：.brp 硬深卡 rgba(16,14,11,.55) 在浅底下叠成 rgb(119~122)，
+   .brp-tab 透明（active 态另叠 rgba(138,122,106,.14)）⇒ 已翻深墨的 tab 文字压中灰仅 2.67~2.71。
+   仅把承载 tab 的 .brp-tabs 翻浅面（active 态叠加后仍是浅面），文字色不动；
+   卡片其余白字通道仍压中灰，保持原有 4.58+ 读数；深底 base 一字不改。 */
+[data-bg="light"] .brp-tabs {
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: var(--hf-r-lg);
+}
 </style>
