@@ -118,7 +118,7 @@ function resetAll() {
 }
 
 .panel-header { margin-bottom: var(--hf-s-lg); }
-.panel-title { font-size: var(--hf-f-md); font-weight: var(--hf-fw-medium); margin: 0 0 var(--hf-s-xs); }
+.panel-title { font-size: var(--hf-f-md); font-weight: var(--hf-fw-medium); margin: 0 0 var(--hf-s-xs); color: rgba(var(--hf-white-rgb), 0.92); }
 /* W2：本面板的 --glass-bg 被全局覆写为深褐 rgba(36,30,23,.86)，且**浅底主题下不翻转**
    （实测深底 rgb(32,27,22)、浅底 rgb(65,60,53)，两态都是深色）—— 这是一块「恒深」面板。
    因此这里的文字必须「恒亮」：--text-secondary 在浅底会翻成墨色（实测 1.57:1，比原来的

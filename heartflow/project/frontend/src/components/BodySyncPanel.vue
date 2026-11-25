@@ -120,13 +120,13 @@ const correlation = computed(() =>
 }
 
 .panel-header { margin-bottom: var(--hf-s-md); }
-.panel-title { font-size: var(--hf-f-md); font-weight: var(--hf-fw-medium); margin: 0 0 var(--hf-s-xs); }
-.panel-subtitle { font-size: var(--hf-f-xs); color: #6b7280; margin: 0; }
+.panel-title { font-size: var(--hf-f-md); font-weight: var(--hf-fw-medium); margin: 0 0 var(--hf-s-xs); color: rgba(var(--hf-white-rgb), 0.92); }
+.panel-subtitle { font-size: var(--hf-f-xs); color: rgba(var(--hf-white-rgb), 0.72); margin: 0; }
 
 .empty-hint {
   text-align: center;
   padding: var(--hf-s-2xl) var(--hf-s-lg);
-  color: #9ca3af;
+  color: rgba(var(--hf-white-rgb), 0.72);
   font-size: var(--hf-f-sm);
   display: flex;
   flex-direction: column;

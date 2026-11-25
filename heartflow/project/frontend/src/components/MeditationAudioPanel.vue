@@ -273,7 +273,7 @@ watch(recommendedId, (id) => {
 }
 
 .panel-header { margin-bottom: var(--hf-s-md); }
-.panel-title { font-size: var(--hf-f-md); font-weight: var(--hf-fw-medium); margin: 0 0 var(--hf-s-xs);  color: var(--w2-panel-title-fg, rgb(31, 27, 22));
+.panel-title { font-size: var(--hf-f-md); font-weight: var(--hf-fw-medium); margin: 0 0 var(--hf-s-xs);  color: rgba(var(--hf-white-rgb), 0.92);
 }
 /* W2：.audio-panel 用 var(--glass-bg)（popover-unify.css :root 覆写为暖琥珀深色
    rgba(36,30,23,.86)，浅底主题下不翻转）——panel-header 位于这块恒深玻璃之内。
@@ -328,7 +328,7 @@ watch(recommendedId, (id) => {
 .cat-tab.active {
   background: rgba(99, 102, 241, 0.15);
   border-color: rgba(99,102,241,0.3);
-  color: #4f46e5;
+  color: rgba(var(--hf-white-rgb), 0.95);
 }
 
 .sound-grid {
@@ -359,7 +359,7 @@ watch(recommendedId, (id) => {
 .sound-item.recommended { border-left: 3px solid #10b981; }
 .sound-item:disabled { opacity: 0.5; cursor: not-allowed; }
 
-.sound-icon { font-size: var(--hf-icon-sm); width: 24px; text-align: center; }
+.sound-icon { font-size: var(--hf-icon-sm); width: 24px; text-align: center; color: rgba(43, 38, 32, 0.92); }
 .sound-body { flex: 1; min-width: 0; }
 /* W2：.sound-item 是恒浅卡（--hf-overlay-white-12 覆盖，探针实测深底 rgb(188,187,185)/
    浅底 rgb(198,196,194) 双态皆浅），同卡 .sound-name 用固定深墨 #1f2937 亦循此范式。
@@ -523,7 +523,11 @@ watch(recommendedId, (id) => {
    失败类经真机探针实测浅底 ratio<4.5 且底色 lum<0.6（深底深字/中灰底深字），
    改用组件级令牌 + 浅底后代选择器调整文字；fallback 取原值 ⇒ 深底渲染不变；
    覆写用 [data-bg="light"] 后代选择器（data-bg 挂 documentElement）。 */
-[data-bg="light"] .panel-title { --w2-panel-title-fg: rgb(40,38,36); }
+/* 第59批 A4 恒深玻璃：标题/副标题位于 --glass-bg 恒深面板内 ⇒ 恒亮白 alpha；
+   非 active cat-tab 位于 rgba(white,.6) 恒浅标签底 ⇒ 保持深墨（浅底实测 6.37）。 */
+[data-bg="light"] .panel-title { color: rgba(var(--hf-white-rgb), 0.92); }
+/* 深底限定：非 active cat-tab 恒浅标签底 rgb(166)，#6b7280 实测 1.94 ⇒ 翻深墨；浅底块在后、零变化。 */
+html:not([data-bg="light"]) .cat-tab:not(.active) { --w2-cat-tab-fg: rgba(43, 38, 32, 0.92); }
 [data-bg="light"] .cat-tab { --w2-cat-tab-fg: rgb(45,45,55); }
-[data-bg="light"] .panel-subtitle { --w2-panel-subtitle-fg: rgb(45,48,55); }
+[data-bg="light"] .panel-subtitle { color: rgba(var(--hf-white-rgb), 0.72); }
 </style>
