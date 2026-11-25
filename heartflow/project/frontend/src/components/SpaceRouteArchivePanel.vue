@@ -292,4 +292,27 @@ function resetAll(): void {
   .spr-grid { grid-template-columns: 1fr; }
   .spr-head { flex-direction: column; }
 }
+
+/* 第56批 A4：.spr-panel rgba(--,0.4) 浅底叠出 rgb(157,158,152) 中灰卡；苔绿原色与 opacity 弱化全崩。
+   浅底翻卡底为浅面 + 去 opacity 改深墨 + 苔绿翻深绿；深底值守恒。 */
+[data-bg="light"] .spr-panel { background: rgba(255, 255, 255, 0.85); border-color: rgba(43, 38, 32, 0.16); }
+[data-bg="light"] .spr-btn,
+[data-bg="light"] .spr-stat-num,
+[data-bg="light"] .spr-rank,
+[data-bg="light"] .spr-row-val,
+[data-bg="light"] .spr-event-flag.is-ok { color: #2f6b32; }
+[data-bg="light"] .spr-sub,
+[data-bg="light"] .spr-stat-label,
+[data-bg="light"] .spr-strategy-label,
+[data-bg="light"] .spr-strategy-val,
+[data-bg="light"] .spr-row-meta,
+[data-bg="light"] .spr-empty,
+[data-bg="light"] .spr-event-time,
+[data-bg="light"] .spr-source-chip i { opacity: 1; color: rgba(43, 38, 32, 0.88); }
+[data-bg="light"] .spr-title,
+[data-bg="light"] .spr-block-title,
+[data-bg="light"] .spr-row-name,
+[data-bg="light"] .spr-source-chip,
+[data-bg="light"] .spr-event-type { color: rgba(43, 38, 32, 0.9); }
+[data-bg="light"] .spr-btn--ghost { color: rgba(43, 38, 32, 0.85); }
 </style>
