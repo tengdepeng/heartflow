@@ -315,17 +315,28 @@ function donutSegments(): { key: string; value: number; color: string }[] {
 
 function buildDonutSvg(): string {
   const segs = donutSegments()
-  // 去掉 || 1 假兜底：全零时中心应显示 0，而非假装 1；空扇区由 generateRingSectors 正确返回 []
   const total = segs.reduce((s, g) => s + g.value, 0)
   const cx = SIZE.width / 2
   const cy = SIZE.height / 2 + 10
   const innerR = 58
   const outerR = 96
+
+  // 全零总和：扇区全空（generateRingSectors 守卫 sum===0 返回 []），
+  // 此时不应继续渲染金色描边圆 + 中心 0 + 图例全 0%——既误导又无信息密度。
+  // 改为轻量空态：低透明度虚线描边 + 提示文案，图例隐藏。
+  if (total === 0) {
+    const subMsg = segs.length === 0 ? '无类别数据' : '总和为 0'
+    const emptyOutline = `<path d="${generateArcPath(cx, cy, innerR - 3, outerR + 3, 0, 360)}" fill="none" stroke="currentColor" stroke-opacity="0.08" stroke-width="1" stroke-dasharray="4,3" />`
+    const emptyCenter = `<text x="${cx}" y="${cy - 2}" text-anchor="middle" font-size="16" opacity="0.45" fill="currentColor">无有效数据</text>`
+    const emptySub = `<text x="${cx}" y="${cy + 14}" text-anchor="middle" font-size="10" opacity="0.35" fill="currentColor">${subMsg}</text>`
+    return `<svg viewBox="0 0 ${SIZE.width} ${SIZE.height}" role="img" aria-label="环状图">${emptyOutline}${emptyCenter}${emptySub}</svg>`
+  }
+
   const sectors = generateRingSectors(segs.map((g) => ({ value: g.value, color: g.color })), cx, cy, innerR, outerR, 1.2)
   const arcs = sectors.map((s) => `<path d="${s.path}" fill="${s.color}" stroke="#171310" stroke-width="2" />`).join('')
   const outline = `<path d="${generateArcPath(cx, cy, innerR - 3, outerR + 3, 0, 360)}" fill="none" stroke="${PALETTE[0]}" stroke-opacity="0.25" stroke-width="1" />`
   // 中心总数字体大小随数值位数自适应，避免长数字挤爆环心
-  const totalText = total === 0 ? '0' : total >= 10 ? Math.round(total).toString() : total.toFixed(1)
+  const totalText = total >= 10 ? Math.round(total).toString() : total.toFixed(1)
   const fontSize = totalText.length > 6 ? 18 : totalText.length > 4 ? 22 : 26
   const center = `<text x="${cx}" y="${cy - 4}" text-anchor="middle" font-size="${fontSize}" font-weight="600" fill="currentColor">${totalText}</text>`
   const centerSub = `<text x="${cx}" y="${cy + 18}" text-anchor="middle" font-size="11" fill="currentColor" opacity="0.55">${fieldLabel(field.value)}</text>`
