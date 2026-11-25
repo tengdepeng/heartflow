@@ -593,4 +593,8 @@ onMounted(() => {
   font-size: var(--hf-f-xs);
   color: rgba(var(--hf-ink-warm-232-228-216-rgb), 0.55);
 }
+
+/* W2 A4 第76批：.da-panel-sub 暖墨 α0.55 压浅底中灰卡 rgb(166,166,162) 仅 2.26:1。
+   浅底把暖墨提到不透明（rgb(59,55,43)）⇒ 4.87:1；深底 base 不动（值守恒）。 */
+[data-bg="light"] .da-panel-sub { color: rgba(var(--hf-ink-warm-232-228-216-rgb), 1); }
 </style>

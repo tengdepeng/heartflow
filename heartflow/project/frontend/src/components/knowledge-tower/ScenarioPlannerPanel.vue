@@ -708,4 +708,10 @@ onMounted(() => {
    压 rgb(145,136,117) 仅 4.13:1。浅底覆写更深藏蓝 rgb(15,9,56) ⇒ 5.3+:1；深底不动（值守恒）。
    注：.scp-btn--primary 只改背景/描边、不设 color ⇒ 覆写基类即可覆盖变体。 */
 [data-bg="light"] .scp-btn { color: rgb(15,9,56); }
+
+/* W2 A4 第76批：.scp-block-label 暖墨压浅底中灰卡 rgb(132,129,125) 1.74:1；
+   实测单提 α 到 1.0 仍仅 3.12（深卡暖墨上限物理无解）⇒ 浅底翻 .scp-block 浅面 +
+   label 走深墨。深底 base 不动（值守恒）。 */
+[data-bg="light"] .scp-block { background: rgba(255, 255, 255, 0.92); }
+[data-bg="light"] .scp-block-label { color: rgba(var(--hf-ink-warm-232-221-208-rgb), 1); }
 </style>

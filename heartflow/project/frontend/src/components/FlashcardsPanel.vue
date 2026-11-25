@@ -394,4 +394,9 @@ function review(cardId: string, q: Sm2Quality) {
   background: rgba(196, 106, 90, 0.18);
   color: #e0a096;
 }
+
+/* W2 A4 第76批：.fc-panel-sub 暖墨 α0.55 压浅底中灰卡 rgb(166,166,162) 仅 2.26:1。
+   浅底把暖墨提到不透明（rgb(59,55,43)）⇒ 4.87:1；深底 base 不动（值守恒）。
+   本组件在 knowledge / morphology 两路由共用，修一次两路由同达标。 */
+[data-bg="light"] .fc-panel-sub { color: rgba(var(--hf-ink-warm-232-228-216-rgb), 1); }
 </style>
