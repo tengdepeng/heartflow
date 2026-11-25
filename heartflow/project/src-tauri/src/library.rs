@@ -1259,7 +1259,8 @@ fn reorder_collections_json(conn: &Connection, ordered_ids: &[String]) -> Result
 fn select_article_json(conn: &Connection, id: &str) -> Result<serde_json::Value, String> {
     let mut stmt = conn
         .prepare(
-            "SELECT a.*, (SELECT COUNT(*) FROM article_collections x WHERE x.article_id = a.id) as collection_count
+            "SELECT a.*, (SELECT COUNT(*) FROM article_collections x WHERE x.article_id = a.id) as collection_count,
+                    (SELECT fi.content_source FROM feed_items fi WHERE fi.item_key = a.feed_item_id) as content_source
              FROM articles a WHERE a.id = ?1",
         )
         .map_err(|e| e.to_string())?;
@@ -1465,10 +1466,14 @@ fn list_articles_json(conn: &Connection, query_json: &str) -> Result<String, Str
         }
     };
 
+    // 订阅源条目通过 articles.feed_item_id = feed_items.item_key 关联取来源标记；
+    // 非订阅文章 feed_item_id 为空 → 子查询返回 NULL（前端映射为 ''，不显示角标）。
+    let source_col =
+        ", (SELECT fi.content_source FROM feed_items fi WHERE fi.item_key = a.feed_item_id) as content_source";
     let col_expr = if join_ac {
-        "a.*, ac.sort_order, ac.added_at, (SELECT COUNT(*) FROM article_collections x WHERE x.article_id = a.id) as collection_count"
+        format!("a.*, ac.sort_order, ac.added_at, (SELECT COUNT(*) FROM article_collections x WHERE x.article_id = a.id) as collection_count{source_col}")
     } else {
-        "a.*, (SELECT COUNT(*) FROM article_collections x WHERE x.article_id = a.id) as collection_count"
+        format!("a.*, (SELECT COUNT(*) FROM article_collections x WHERE x.article_id = a.id) as collection_count{source_col}")
     };
 
     let join = if join_ac {
@@ -2331,6 +2336,52 @@ mod tests {
         conn.execute_batch("PRAGMA foreign_keys=ON;").unwrap();
         migrate(&conn).unwrap();
         conn
+    }
+
+    /// 7.8：文章 JSON 必须带 content_source，角标才有数据可用。
+    /// 订阅条目取 feed_items.content_source；普通文章为 NULL（前端映射为 ''）。
+    #[test]
+    fn article_json_exposes_content_source_from_feed_items() {
+        let conn = mem();
+        conn.execute(
+            "INSERT INTO feeds(id, feed_url, created_at, updated_at) VALUES('f1','https://x/f.xml',0,0)",
+            [],
+        )
+        .unwrap();
+        conn.execute(
+            "INSERT INTO articles(id, source_kind, title, feed_item_id, created_at, updated_at)
+             VALUES('a1','web','摘要条目','k1',0,0)",
+            [],
+        )
+        .unwrap();
+        conn.execute(
+            "INSERT INTO feed_items(feed_id, item_key, article_id, content_source, discovered_at)
+             VALUES('f1','k1','a1','feed_summary',0)",
+            [],
+        )
+        .unwrap();
+        conn.execute(
+            "INSERT INTO articles(id, source_kind, title, created_at, updated_at)
+             VALUES('a2','web','普通全文',0,0)",
+            [],
+        )
+        .unwrap();
+
+        let one = select_article_json(&conn, "a1").unwrap();
+        assert_eq!(one["content_source"], serde_json::json!("feed_summary"));
+        let plain = select_article_json(&conn, "a2").unwrap();
+        assert!(plain["content_source"].is_null());
+
+        let list: serde_json::Value =
+            serde_json::from_str(&list_articles_json(&conn, r#"{"scope":"all"}"#).unwrap()).unwrap();
+        let arr = list.as_array().unwrap();
+        assert_eq!(arr.len(), 2);
+        let by_id = |id: &str| arr.iter().find(|v| v["id"].as_str() == Some(id)).unwrap();
+        assert_eq!(
+            by_id("a1")["content_source"],
+            serde_json::json!("feed_summary")
+        );
+        assert!(by_id("a2")["content_source"].is_null());
     }
 
     #[test]

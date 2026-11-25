@@ -223,6 +223,11 @@ function sourceLabel(a: Article): string {
             <span v-if="a.fetchStatus === 'failed'" class="acp-badge acp-badge--warn" title="抓取失败，正文可能不完整">
               抓取失败
             </span>
+            <span
+              v-if="a.contentSource === 'feed_summary'"
+              class="acp-badge acp-badge--summary"
+              title="源站抓取全文失败，当前为订阅源提供的摘要"
+            >仅摘要</span>
           </div>
           <div class="acp-meta">
             <span class="acp-tag">{{ sourceLabel(a) }}</span>
@@ -448,6 +453,12 @@ function sourceLabel(a: Article): string {
 .acp-badge--warn {
   background: rgba(196, 106, 90, 0.16);
   color: #c46a5a;
+}
+
+/* 订阅源仅摘要：中性灰底，不占用告警色 */
+.acp-badge--summary {
+  background: rgba(var(--text-primary-rgb), 0.1);
+  color: rgba(var(--text-primary-rgb), 0.62);
 }
 
 .acp-meta {

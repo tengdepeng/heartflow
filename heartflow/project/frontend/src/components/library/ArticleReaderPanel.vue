@@ -43,6 +43,8 @@ const targetCollections = computed(() => collections.value.filter((c) => c.kind 
 const rawMd = ref('')
 const html = ref('')
 const loadError = ref('')
+const retryBusy = ref(false)
+const retryError = ref('')
 const fontSize = ref(16)
 const theme = ref<'warm' | 'ink' | 'indigo' | 'night'>('warm')
 
@@ -108,6 +110,28 @@ async function loadContent(a: Article): Promise<void> {
   await loadAnnotations()
   await refreshHighlights()
   await loadRelated()
+}
+
+/** 「仅摘要」条目：回源重抓全文，成功后同步本地来源标记并刷新正文 */
+async function retryFetchFullText(): Promise<void> {
+  if (retryBusy.value) return
+  retryBusy.value = true
+  retryError.value = ''
+  try {
+    const res = await api.retryFetch(props.article.id)
+    if (!res.success || !res.data) {
+      retryError.value = res.error ?? '重新抓取失败'
+      return
+    }
+    // 后端 fetch_and_store 已把 feed_items.content_source 同步为 fetched；
+    // 这里改同一个 article 对象，返回列表后角标也会立即消失。
+    props.article.contentSource = 'fetched'
+    await loadContent(props.article)
+  } catch (e) {
+    retryError.value = e instanceof Error ? e.message : String(e)
+  } finally {
+    retryBusy.value = false
+  }
 }
 
 /** 把渲染结果里的相对图片地址改写为可加载的本地 asset URL */
@@ -407,6 +431,7 @@ onMounted(() => {
 watch(
   () => props.article.id,
   () => {
+    retryError.value = ''
     void loadContent(props.article)
   },
 )
@@ -462,6 +487,15 @@ onBeforeUnmount(() => {
     <p v-if="loadError" class="arp-error">{{ loadError }}</p>
     <p v-if="annoError" class="arp-error">{{ annoError }}</p>
     <p v-if="annoWarn" class="arp-warn">{{ annoWarn }}</p>
+
+    <!-- C5 ③：仅摘要条目提示 + 回源重抓入口 -->
+    <div v-if="article.contentSource === 'feed_summary'" class="arp-summary-notice">
+      <span class="arp-summary-text">源站抓取全文失败，当前为订阅源提供的摘要。</span>
+      <button class="arp-btn" type="button" :disabled="retryBusy" @click="retryFetchFullText">
+        {{ retryBusy ? '重新抓取中…' : '尝试重新抓取全文' }}
+      </button>
+      <span v-if="retryError" class="arp-summary-error">{{ retryError }}</span>
+    </div>
 
     <article class="arp-body" :style="{ fontSize: `${fontSize}px` }">
       <!-- eslint-disable-next-line vue/no-v-html -- 渲染层已做 HTML 转义与协议白名单（markdown.ts） -->
@@ -706,6 +740,29 @@ onBeforeUnmount(() => {
   margin: 0;
   font-size: var(--hf-f-micro);
   color: var(--text-secondary);
+}
+
+.arp-summary-notice {
+  display: flex;
+  align-items: center;
+  gap: var(--hf-s-xs);
+  flex-wrap: wrap;
+  padding: var(--hf-s-xxs) var(--hf-s-xs);
+  border-radius: var(--hf-r-xs);
+  background: rgba(var(--text-primary-rgb), 0.06);
+}
+
+.arp-summary-text {
+  flex: 1;
+  min-width: 160px;
+  font-size: var(--hf-f-micro);
+  color: var(--text-secondary);
+}
+
+.arp-summary-error {
+  flex-basis: 100%;
+  font-size: var(--hf-f-micro);
+  color: #c46a5a;
 }
 
 .arp-body {

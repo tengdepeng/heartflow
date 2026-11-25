@@ -771,6 +771,27 @@ fn lookup_existing(conn: &Connection, url_canonical: &str) -> Option<String> {
     .ok()
 }
 
+/// 重抓成功后同步订阅源台账：正文已换成全文 ⇒ 来源标记改为 fetched、抓取状态归 ok。
+/// 普通文章 feed_item_id 为空，没有对应台账行，直接跳过。
+fn sync_feed_item_after_fetch(conn: &Connection, article_id: &str) -> Result<(), String> {
+    let feed_item_id: String = conn
+        .query_row(
+            "SELECT feed_item_id FROM articles WHERE id = ?1",
+            rusqlite::params![article_id],
+            |r| r.get(0),
+        )
+        .map_err(|e| e.to_string())?;
+    if feed_item_id.is_empty() {
+        return Ok(());
+    }
+    conn.execute(
+        "UPDATE feed_items SET content_source='fetched', fetch_state='ok', fetch_error='' WHERE item_key = ?1",
+        rusqlite::params![feed_item_id],
+    )
+    .map_err(|e| e.to_string())?;
+    Ok(())
+}
+
 /// 抓取并入库一篇网页 / 公众号文章
 async fn fetch_and_store(app: &AppHandle, raw_url: &str) -> Result<String, String> {
     let url = normalize_fetch_url(raw_url);
@@ -859,6 +880,8 @@ async fn fetch_and_store(app: &AppHandle, raw_url: &str) -> Result<String, Strin
                 ],
             )
             .map_err(|e| e.to_string())?;
+            // 订阅源条目重抓成功：同步台账，使列表「仅摘要」角标与阅读器说明条消失
+            sync_feed_item_after_fetch(conn, &article_id)?;
         } else {
             conn.execute(
                 "INSERT INTO articles(
@@ -996,6 +1019,60 @@ pub fn cmd_lib_add_note(app: AppHandle, title: String, markdown: String) -> Resu
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// 7.8：重抓成功后 feed_items 台账必须同步为 fetched，否则角标不会消失。
+    #[test]
+    fn sync_feed_item_after_fetch_marks_summary_as_fetched() {
+        let conn = rusqlite::Connection::open_in_memory().unwrap();
+        conn.execute_batch("PRAGMA foreign_keys=ON;").unwrap();
+        crate::library::migrate(&conn).unwrap();
+        conn.execute(
+            "INSERT INTO feeds(id, feed_url, created_at, updated_at) VALUES('f1','https://x/f.xml',0,0)",
+            [],
+        )
+        .unwrap();
+        conn.execute(
+            "INSERT INTO articles(id, source_kind, title, feed_item_id, created_at, updated_at)
+             VALUES('a1','web','摘要条目','k1',0,0)",
+            [],
+        )
+        .unwrap();
+        conn.execute(
+            "INSERT INTO feed_items(feed_id, item_key, article_id, content_source, fetch_state, fetch_error, discovered_at)
+             VALUES('f1','k1','a1','feed_summary','failed','抓取失败',0)",
+            [],
+        )
+        .unwrap();
+
+        sync_feed_item_after_fetch(&conn, "a1").unwrap();
+        let (src, state, err): (String, String, String) = conn
+            .query_row(
+                "SELECT content_source, fetch_state, fetch_error FROM feed_items WHERE item_key='k1'",
+                [],
+                |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)),
+            )
+            .unwrap();
+        assert_eq!(src, "fetched");
+        assert_eq!(state, "ok");
+        assert_eq!(err, "");
+
+        // 普通文章（feed_item_id 为空）：不报错，也不误改台账
+        conn.execute(
+            "INSERT INTO articles(id, source_kind, title, created_at, updated_at)
+             VALUES('a2','web','普通全文',0,0)",
+            [],
+        )
+        .unwrap();
+        sync_feed_item_after_fetch(&conn, "a2").unwrap();
+        let n: i64 = conn
+            .query_row(
+                "SELECT COUNT(*) FROM feed_items WHERE item_key='k1' AND content_source='fetched'",
+                [],
+                |r| r.get(0),
+            )
+            .unwrap();
+        assert_eq!(n, 1);
+    }
 
     const SAMPLE: &str = r#"<html><head><title>标题页</title>
       <meta property="og:title" content="小标题"/></head><body>

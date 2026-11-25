@@ -43,6 +43,8 @@ export interface Article {
   collectionCount?: number // 列表附加：所属文集数
   sortOrder?: number // 文集内附加：该集排序号
   addedAt?: number // 文集内附加：加入时间
+  /** 订阅源条目正文来源（feed_items.content_source）；feed_summary 表示仅有摘要 */
+  contentSource?: string
 }
 
 /** 文集 */

@@ -75,6 +75,7 @@ function mapArticle(raw: Record<string, unknown>): Article {
     collectionCount: raw.collection_count as number | undefined,
     sortOrder: raw.sort_order as number | undefined,
     addedAt: raw.added_at as number | undefined,
+    contentSource: (raw.content_source as string) ?? '',
   }
 }
 
