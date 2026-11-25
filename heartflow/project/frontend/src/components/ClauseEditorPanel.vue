@@ -804,4 +804,52 @@ function conflictSeverityLabel(s: string): string {
 /* W2 浅底对比度：.cep-clause-number 用 var(--accent)，浅底翻为深靛 rgb(32,20,123)，
    压中灰底 rgb(137,136,136) 仅 4.11:1。浅底覆写更深藏蓝 rgb(15,9,56) ⇒ 5.3+:1；深底不动（值守恒）。 */
 [data-bg="light"] .cep-clause-number { color: rgb(15,9,56); }
+
+/* 第53批 A4：.cep 根卡 rgba(--bg-card-rgb,0.35) 浅底叠出 rgb(137,136,136) 中灰卡，
+     深墨 α 标签与状态原色双向失败。浅底翻卡底为浅面 + 状态色按语义翻深墨；深底值守恒。 */
+
+[data-bg="light"] .cep { background: rgba(255, 255, 255, 0.88); border-color: rgba(43, 38, 32, 0.16); }
+
+[data-bg="light"] .cep-stat,
+[data-bg="light"] .cep-amendment,
+[data-bg="light"] .cep-clause { background: rgba(255, 255, 255, 0.7); }
+
+[data-bg="light"] .cep-subtitle,
+[data-bg="light"] .cep-chapter-count,
+[data-bg="light"] .cep-tab,
+[data-bg="light"] .cep-stat-label,
+[data-bg="light"] .cep-clause-content { color: rgba(43, 38, 32, 0.85); }
+
+[data-bg="light"] .cep-btn,
+[data-bg="light"] .cep-btn-warn,
+[data-bg="light"] .cep-btn-warn:hover,
+[data-bg="light"] .cep-clause-status.st-proposed,
+[data-bg="light"] .cep-clause-severity.sv-constitutional,
+[data-bg="light"] .cep-clause-system,
+[data-bg="light"] .cep-amendment-status.st-proposed,
+[data-bg="light"] .cep-conflict-type.ct-overlap,
+[data-bg="light"] .cep-conflict-severity.cs-major { color: #6b5a12; }
+
+[data-bg="light"] .cep-btn-danger,
+[data-bg="light"] .cep-btn-danger:hover,
+[data-bg="light"] .cep-clause-status.st-repealed,
+[data-bg="light"] .cep-amendment-status.st-rejected,
+[data-bg="light"] .cep-conflict-type.ct-contradiction,
+[data-bg="light"] .cep-conflict-severity.cs-critical { color: #8a3226; }
+
+[data-bg="light"] .cep-stat-num,
+[data-bg="light"] .cep-health.h-healthy,
+[data-bg="light"] .cep-clause-status.st-enacted,
+[data-bg="light"] .cep-clause-severity.sv-regulatory,
+[data-bg="light"] .cep-amendment-status.st-approved,
+[data-bg="light"] .cep-amendment-status.st-enacted,
+[data-bg="light"] .cep-conflict-severity.cs-minor { color: #2f6b32; }
+
+[data-bg="light"] .cep-health.h-caution { color: #6b5a12; }
+[data-bg="light"] .cep-health.h-warning,
+[data-bg="light"] .cep-health.h-critical { color: #8a3226; }
+
+[data-bg="light"] .cep-btn-sm { color: rgba(43, 38, 32, 0.85); }
+/* cep-btn-primary 底是 rgba(--accent-rgb,0.12) 叠浅面成 rgb(153,150,165) 中灰，深金不够深 ⇒ 翻深墨 */
+[data-bg="light"] .cep-btn-primary { color: #2b2620; }
 </style>
