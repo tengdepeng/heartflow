@@ -528,6 +528,9 @@ function onAckAll(): void {
   color: #9a9aa6;
   border: 1px solid rgba(154, 154, 166, 0.22);
 }
+[data-bg="light"] .badge-active { color: #1f7a4d; background: rgba(255, 255, 255, 0.92); }
+[data-bg="light"] .badge-wired-idle { color: #7a5916; background: rgba(255, 255, 255, 0.92); }
+[data-bg="light"] .badge-declarative { color: #52525c; background: rgba(255, 255, 255, 0.92); }
 
 .status-card-target {
   font-size: var(--hf-f-xs);

@@ -1685,6 +1685,7 @@ function onThresholdChange(e: Event): void {
   vertical-align: middle;
   border: 1px solid rgba(64, 192, 128, 0.28);
 }
+[data-bg="light"] .badge-runtime-active { color: #1f7a4d; background: rgba(255, 255, 255, 0.92); }
 
 .badge-runtime-declarative {
   font-size: var(--hf-f-micro);
@@ -2321,7 +2322,7 @@ function onThresholdChange(e: Event): void {
 }
 
 .effect-target-label {
-  color: var(--accent-cyan, #5ab8a0);
+  color: var(--accent-text, var(--accent-cyan, #5ab8a0));
   font-weight: var(--hf-fw-medium);
 }
 
