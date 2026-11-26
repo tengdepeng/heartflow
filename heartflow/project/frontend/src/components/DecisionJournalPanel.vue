@@ -251,6 +251,7 @@ function onRemove(id: string): void {
   color: rgba(var(--accent-text-rgb), 0.35);
   letter-spacing: 1px;
 }
+[data-bg="light"] .djl-sub { color: rgba(32, 20, 123, 0.9); } /* accent α0.35 → 0.9，2.14→8.66 */
 
 .djl-toggle,
 .djl-ghost,

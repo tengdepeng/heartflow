@@ -254,6 +254,9 @@ function alwaysOnLabel(item: string): string {
   color: var(--warning);
   flex-shrink: 0;
 }
+[data-bg="light"] .pcm-badge { color: rgba(62, 52, 40, 0.9); } /* 浅底 2.6→7.92 */
+[data-bg="light"] .pcm-rule-mark { color: #7a5916; } /* 金字形 1.64→5.76 保色相 */
+[data-bg="light"] .pcm-btn { color: #7a5916; } /* 浅底 1.53→5.76 保金语义 */
 
 /* 可配置采集项 */
 .pcm-items {

@@ -322,4 +322,7 @@ function barPct(p: number): string {
   .chp-health-grid { grid-template-columns: 1fr; }
   .chp-streak-grid { grid-template-columns: repeat(3, 1fr); }
 }
+/* W2 cognition 浅底：opacity 稀释型提 0.8 */
+[data-bg="light"] .chp-health-max { opacity: 0.8; } /* 0.55 稀释 3.74→6.01 */
+[data-bg="light"] .chp-k { opacity: 0.8; } /* 0.6 稀释 4.35→6.01 */
 </style>

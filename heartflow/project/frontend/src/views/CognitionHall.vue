@@ -149,9 +149,9 @@
       <div class="crc-list">
         <div v-for="st in lightStates" :key="st.key" class="crc-item">
           <button class="crc-head" @click="toggleChain(st.key)">
-            <span class="crc-icon" :style="{ color: st.color }">{{ st.icon }}</span>
+            <span class="crc-icon" :style="{ '--crc-src': st.color }">{{ st.icon }}</span>
             <span class="crc-label">{{ st.label }}</span>
-            <span class="crc-level" :style="{ color: st.color }">{{ st.level }} · {{ st.score }}</span>
+            <span class="crc-level" :style="{ '--crc-src': st.color }">{{ st.level }} · {{ st.score }}</span>
             <span class="crc-caret">{{ openChains.has(st.key) ? '▾' : '▸' }}</span>
           </button>
           <transition name="crc-fade">
@@ -1168,9 +1168,9 @@ section h3 {
   font-family: inherit;
   text-align: left;
 }
-.crc-icon { font-size: var(--hf-icon-micro); }
+.crc-icon { font-size: var(--hf-icon-micro); color: var(--crc-src, inherit); }
 .crc-label { flex: 1; font-size: var(--hf-f-sm); color: var(--cog-text); font-weight: var(--hf-fw-medium); }
-.crc-level { font-size: var(--hf-f-xs); opacity: 0.85; }
+.crc-level { font-size: var(--hf-f-xs); opacity: 0.85; color: var(--crc-src, inherit); }
 .crc-caret { font-size: var(--hf-f-xs); opacity: 0.4; color: var(--cog-text-muted); }
 .crc-steps { list-style: none; margin: 0; padding: var(--hf-s-xs) var(--hf-s-md) var(--hf-s-md); display: flex; flex-direction: column; gap: var(--hf-s-sm); }
 .crc-step { display: flex; gap: var(--hf-s-sm); font-size: var(--hf-f-xs); line-height: 1.6; color: var(--cog-text-secondary); }
@@ -1239,6 +1239,9 @@ section h3 {
 [data-bg="light"] .cog {
   --cog-text: #1f1b16;
   --cog-text-secondary: rgba(31, 27, 22, 0.62);
-  --cog-text-muted: rgba(31, 27, 22, 0.45);
+  --cog-text-muted: rgba(62, 52, 40, 0.9); /* W2 cognition：0.45 实测 2.8 → 深墨 0.9 = 8.6 */
 }
+[data-bg="light"] .crc-icon,
+[data-bg="light"] .crc-level { color: #6b4710; } /* 内联 st.color 金 rgb(240,192,64) 浅底 1.5 → 深金保语义 */
+[data-bg="light"] .crc-caret { opacity: 0.9; } /* 0.4 稀释 × muted 0.45 过低 → 提 opacity */
 </style>
